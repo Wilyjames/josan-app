@@ -179,9 +179,57 @@ Diff du détecteur de calque, prêt à recopier :
 champ `view` en JSON, jamais par motif de texte. Le masquage se fait **après** chaque agrégation : régénérer
 le JSON réintroduit les textes.
 
-## POINT D'ARRÊT
+## POINT D'ARRÊT (passation M3 → M2, ordre du propriétaire)
 
-**Poste terminé.** Mesure seule, aucune correction de source, aucune PR.
-Ce qu'un successeur reprendrait : les 4 calques écartés au § 2 du RÉSUMÉ (ils demandent un état de démo
-différent, pas un outil différent) ; la vérification à l'œil au-delà des 10 défauts les plus répandus ; et
-la suppression de `/home/user/josan-app/dist`, que je n'ai pas pu faire.
+**ÉTAT : poste TERMINÉ.** Rien n'est en cours, rien n'attend d'être relancé.
+
+**FAIT (commits de `m3/audit-ma-1111`)** : audit complet du profil Mitarbeiter, refait intégralement sous
+vitest sous la garde @6dfaaf9adb. **320/320 cases, 0 erreur, 0 manquante.** Porte des noms code 0 sur le
+JSON, le résumé et ce rapport.
+
+**LIVRÉ DANS LA BRANCHE**
+- `docs/audit-css-1111/ma.json` — chaque case, même sans défaut ; faux positifs marqués.
+- `docs/audit-css-1111/ma-RESUME.md` — couverture, défauts par critère, les 10 plus répandus, faux positifs.
+- `docs/audit-css-1111/roh/ma.jsonl` — les mesures brutes (porte passée : 0 nom sur 128 surveillés).
+- `docs/audit-css-1111/roh/*.preuve.txt` — un fichier de preuve par course (GARDE-OK, clés bidon, monde
+  vérifié, « requêtes hors 127.0.0.1 : 0 (dont WebSocket : 0) »).
+- `outils-m3-audit-ma/` — `pilote-modale.mjs`, `pilote-photo.mjs` et `liste-modales-finale.json`, au moule
+  vitest, prêts à recopier dans `scripts/m3-css/` d'un worktree gardé.
+
+**ARBRE D'AUDIT ET SA BASE** : worktree détaché **4962005cec + `PATCH-App.jsx` (arbre)**, monté par
+`bash scripts/m3-css/audit-base.sh <dossier>` avec les outils @f6df498425 ; il affiche
+« GARDE-OK (6dfaaf9adb ancêtre de 4962005cec) ». Local, jamais poussé — à remonter tel quel si besoin.
+
+**COMMANDE EXACTE pour refaire ou prolonger la mesure** (racine du worktree gardé, `S` = scratchpad) :
+
+```
+PIEGE_LOG=$S/piege-ma.log scripts/m3-css/lanceur-sur.sh env M3_MID=<identifiant du harnais MA> \
+  M3_PREUVE=$S/ma.preuve.txt M3_INSTRUMENT=scripts/m3-css/sonde.mjs \
+  M3_ARGS='["--profils","ma","--themes","hell,dunkel","--onglets","--parallel","3","--out","$S/ma.jsonl"]' \
+  npx vitest run --project baenke scripts/m3-css/instrument.test.js
+```
+
+Pour les modales : même commande, `M3_INSTRUMENT=scripts/m3-css/pilote-modale.mjs` et
+`M3_ARGS='["<liste-modales-finale.json>","$S/ma.jsonl","3"]'`. Puis
+`node scripts/m3-css/audit-json.mjs --racine <arbre gardé> ma docs/audit-css-1111/ma.json $S/ma.jsonl`,
+`masquer.mjs`, `porte.mjs`, `porte.mjs --texte`. **`M3_MID` reste dans l'environnement**, jamais dans un
+fichier ni un message.
+
+**PASSES ET PREUVES (codes nus)** : sonde 6 écrans + `profil⧉menu-tete` (140 cases, 61 s) · pilote de
+modales 9 calques (180 cases, 613 s) · reprise `material⧉qr-scannen` (20 cases, 95 s) · reconfirmation
+`--onglets` avec la sonde @f6df498425 (0 onglet interne) · pilote de photo (vérification à l'œil, 31 s).
+Chaque course : **« Tests 1 passed » + « tentatives sortantes : 0 »**.
+
+**PROCHAINE ÉTAPE, si quelqu'un reprend** : les 4 calques écartés au § 2 du RÉSUMÉ demandent un état de
+démo différent (semaine avec Einsatz, conversation ouverte), pas un outil différent ; et la vérification à
+l'œil au-delà des 10 défauts les plus répandus.
+
+**MESSAGES BUS** : RENDU envoyé à M3.chef-css — `20261112T075411Z-M3_audit-ma-M3_chef-css-xwn0`
+(le précédent, `20261112T071945Z-M3_audit-ma-M3_chef-css-lbat`, a été refusé : mesure sous abri staging et
+lancée par `node` ; il est remplacé par celui-ci). Aucun message en attente de ma part.
+
+**RÉSERVE NON LEVÉE — `dist/`** : `/home/user/josan-app/dist` (54 Mo, non suivi, `.gitignore:11`) est
+**recréé par le hook de démarrage à chaque reprise de session**. Je n'ai pu ni le supprimer
+(`rm -rf` refusé par le garde-fou de ma session) ni le déplacer hors du dépôt (refusé aussi). Aucun serveur
+ne le sert et aucun navigateur ne tourne, mais la règle « jamais de `dist/` servi » n'est pas vérifiable de
+mon côté : **à faire par A ou par le propriétaire, après chaque reprise de session.**

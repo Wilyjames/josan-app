@@ -33,8 +33,10 @@ fait `kopfMenuOeffnen() || setTab("profil")`) : sa case s'appelle `profil⧉menu
 modales. Les ancres `ma-tab-antr`, `ma-tab-fl`, `ma-tab-fremd` existent dans les sources mais ne sont pas
 rendues (`MA_NAV_TABS`).
 
-**Onglets internes : AUCUN**, vérifié par `--onglets` (`[role="tab"]`) et par un balayage plus large
-(`[role="tablist"]`, `.seg`, `.pills`, `.chips`, `.segmented`, `[data-anker*="tab"]`).
+**Onglets internes : AUCUN.** Reconfirmé avec la sonde **@f6df498425**, celle qui voit les barres à deux
+niveaux et les bandes de Reiter *sans* `role="tab"` (constat M3.audit-gf) : aucune case `écran›onglet` sur
+les 6 écrans. Vérifié aussi par un balayage plus large (`[role="tablist"]`, `.seg`, `.pills`, `.chips`,
+`.segmented`, `[data-anker*="tab"]`).
 
 **Modales mesurées (10, chacune 20/20)** : `profil⧉menu-tete` (sonde) · `heute⧉abweichung-melden` ·
 `chat⧉antraege-belege` · `chat⧉neue-nachricht` · `stunden⧉urlaub-beantragen` · `stunden⧉glocke` ·
@@ -50,7 +52,7 @@ ouvrir) · `chat⧉gespraech` (plein écran ≤ 1180 px, aucun calque).
 | critère | occurrences | dont marquées faux positif |
 |---|---|---|
 | `contraste` < 4,5:1 (3:1 gros texte) | **310** | 0 |
-| `var-non-definie` | 112 | 0 |
+| `var-non-definie` | 112 | 0 | 
 | `cible<44` — **souris** (> 1180 px) | **102** | 0 |
 | `cible<44` — **tactile** (≤ 1180 px) | **0** | — |
 | `sticky-transparent` | 100 | **100 (toutes)** |
@@ -61,6 +63,10 @@ ouvrir) · `chat⧉gespraech` (plein écran ≤ 1180 px, aucun calque).
 | défilement horizontal de page | **0** | — |
 
 Aucune cible sous 44 px en **tactile** : les 102 sont toutes à la souris.
+
+`var-non-definie` n'est relevée qu'à la **première largeur de chaque passe** (320 en tactile, 1280 en
+souris) : le compte est donc `variables × passes`, **pas** une propagation sur les 10 largeurs —
+4 variables × 7 vues × 2 thèmes × 2 passes = 112.
 
 ## 4. Les plus graves, et les plus répandus
 
@@ -118,12 +124,9 @@ pendant que la feuille de détail est ouverte, 4 cases) ; `texte-deborde` de 11 
 La porte texte (`porte.mjs --texte`) est passée sur ce résumé et sur le RAPPORT. Aucune photo n'est commitée,
 et l'identifiant du harnais MA n'apparaît dans aucun fichier.
 
-**Une limite du masqueur commun, à dire** : son motif « téléphone » (`\b0\d{2,4}[\s/-]?\d{3,10}\b`)
-attrape les décimales d'une couleur `color(srgb …)` — une suite de chiffres commençant par zéro, juste après
-le point. Les mesures `sticky-transparent` portent donc des composantes remplacées par « [masqué] » : la
-teinte du voile est perdue. **L'alpha, lui, est conservé** (0,38 et 0,72) — et c'est la seule valeur dont le
-critère se sert, donc le jugement « faux positif » tient. Signalé à M3.chef-css pour l'outil commun : un
-`(?<![\d.])` devant le motif suffirait, et ce masquage touchera les 5 profils dès qu'un voile est mesuré.
+Le motif « téléphone » du masqueur attrapait auparavant les décimales d'une couleur `color(srgb …)` et
+effaçait la teinte des voiles ; **corrigé dans l'outil commun** (@0dd94b1f69, `(?<![\d.])` devant le motif).
+Cette sortie est régénérée avec les outils @f6df498425 : les couleurs des voiles sont **intactes**.
 
 ## 7. Comment c'est mesuré
 
@@ -143,4 +146,10 @@ RAPPORT, non commité, au même moule) pour les 9 autres calques. Chaque course 
 `clés bidon vérifiées (7 variables Supabase à 127.0.0.1:9 / bidon)` ·
 `monde vérifié : produktion, projet 127.0.0.1:9, sans bandeau` ·
 **`requêtes hors 127.0.0.1 : 0 (dont WebSocket : 0)`**.
-Agrégation par `audit-json.mjs --racine <arbre gardé>`, puis `masquer.mjs`, puis `porte.mjs` (code 0).
+Agrégation par `audit-json.mjs --racine <arbre gardé>` **@f6df498425** (son `git grep` de porteur et de
+variable définie exclut `src/__tests__/`, `src/diagnose/`, `*.md` et `*.test.jsx` — sans quoi le porteur
+désignait des fixtures de banc), puis `masquer.mjs`, puis `porte.mjs` (code 0), puis `porte.mjs --texte`
+sur ce résumé et sur le RAPPORT.
+
+Les mesures brutes sont dans `docs/audit-css-1111/roh/ma.jsonl` (porte des noms passée : 0 nom sur
+128 surveillés) avec les fichiers de preuve de chaque course ; les pilotes sont dans `outils-m3-audit-ma/`.

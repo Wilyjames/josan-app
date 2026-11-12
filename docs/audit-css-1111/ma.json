@@ -1,7 +1,7 @@
 {
  "profil": "ma",
  "base": "4962005cec + PATCH-App.jsx (arbre)",
- "genere": "2026-11-12T07:47:41.889Z",
+ "genere": "2026-11-12T07:57:05.643Z",
  "matrice": {
   "ecrans": [
    "chat",
@@ -60,7 +60,7 @@
    "stickyTransparentSurCouchesDeModale": {
     "occurrences": 100,
     "familles": 5,
-    "raison": "hote transparent de modale et voiles d assombrissement : le critere vise une barre sticky/fixed, pas une couche de modale"
+    "raison": "hote transparent de modale et voiles d assombrissement"
    }
   }
  },
@@ -358,14 +358,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
-     "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
+     "porteur": "src/modules/ma-design/MaHeute.jsx, src/modules/ma-einreichen/MaC2Einreichen.jsx",
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -382,14 +382,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
-     "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "porteur": "src/modules/ma-design/MaHeute.jsx, src/modules/ma-einreichen/MaC2Einreichen.jsx",
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -406,14 +406,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
-     "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
+     "porteur": "src/modules/ma-design/MaHeute.jsx, src/modules/ma-einreichen/MaC2Einreichen.jsx",
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -430,14 +430,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
-     "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "porteur": "src/modules/ma-design/MaHeute.jsx, src/modules/ma-einreichen/MaC2Einreichen.jsx",
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -454,14 +454,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
-     "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
+     "porteur": "src/modules/ma-design/MaHeute.jsx, src/modules/ma-einreichen/MaC2Einreichen.jsx",
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -478,14 +478,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
-     "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "porteur": "src/modules/ma-design/MaHeute.jsx, src/modules/ma-einreichen/MaC2Einreichen.jsx",
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -502,14 +502,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
-     "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
+     "porteur": "src/modules/ma-design/MaHeute.jsx, src/modules/ma-einreichen/MaC2Einreichen.jsx",
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -526,14 +526,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
-     "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "porteur": "src/modules/ma-design/MaHeute.jsx, src/modules/ma-einreichen/MaC2Einreichen.jsx",
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -550,14 +550,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
-     "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
+     "porteur": "src/modules/ma-design/MaHeute.jsx, src/modules/ma-einreichen/MaC2Einreichen.jsx",
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -574,14 +574,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
-     "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "porteur": "src/modules/ma-design/MaHeute.jsx, src/modules/ma-einreichen/MaC2Einreichen.jsx",
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -598,14 +598,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
-     "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
+     "porteur": "src/modules/ma-design/MaHeute.jsx, src/modules/ma-einreichen/MaC2Einreichen.jsx",
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -622,14 +622,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
-     "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "porteur": "src/modules/ma-design/MaHeute.jsx, src/modules/ma-einreichen/MaC2Einreichen.jsx",
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -646,14 +646,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
-     "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
+     "porteur": "src/modules/ma-design/MaHeute.jsx, src/modules/ma-einreichen/MaC2Einreichen.jsx",
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -670,14 +670,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
-     "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "porteur": "src/modules/ma-design/MaHeute.jsx, src/modules/ma-einreichen/MaC2Einreichen.jsx",
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -694,14 +694,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
-     "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
+     "porteur": "src/modules/ma-design/MaHeute.jsx, src/modules/ma-einreichen/MaC2Einreichen.jsx",
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -718,14 +718,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
-     "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "porteur": "src/modules/ma-design/MaHeute.jsx, src/modules/ma-einreichen/MaC2Einreichen.jsx",
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -742,14 +742,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
-     "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
+     "porteur": "src/modules/ma-design/MaHeute.jsx, src/modules/ma-einreichen/MaC2Einreichen.jsx",
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -766,14 +766,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
-     "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "porteur": "src/modules/ma-design/MaHeute.jsx, src/modules/ma-einreichen/MaC2Einreichen.jsx",
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -790,14 +790,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
-     "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
+     "porteur": "src/modules/ma-design/MaHeute.jsx, src/modules/ma-einreichen/MaC2Einreichen.jsx",
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -814,14 +814,14 @@
      "selecteur": "div[data-anker=\"ma-einreichen.blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/chat/components/MaEinreichen.jsx, src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div#wsheet.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
-     "porteur": "src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx, src/modules/ma-design/MaHeute.jsx",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
+     "porteur": "src/modules/ma-design/MaHeute.jsx, src/modules/ma-einreichen/MaC2Einreichen.jsx",
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -838,14 +838,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "cls",
@@ -868,14 +868,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -892,14 +892,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -916,14 +916,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -940,14 +940,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -964,14 +964,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -988,14 +988,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "cls",
@@ -1018,14 +1018,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -1042,14 +1042,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -1066,14 +1066,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -1090,14 +1090,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -1114,14 +1114,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -1138,14 +1138,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -1162,14 +1162,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -1186,14 +1186,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -1210,14 +1210,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -1234,14 +1234,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -1258,14 +1258,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -1282,14 +1282,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.72)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.72)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -1306,14 +1306,14 @@
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix",
      "mesure": "fixed fond rgba(0, 0, 0, 0)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     },
     {
      "critere": "sticky-transparent",
      "selecteur": "div[data-anker=\"ma-team-b1.neu-blatt\"].ma-c2-hote.ma-c2-fix > div.mx-scrim.on",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
      "porteur": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx, src/modules/maTeamB1/werkzeug/neu-nachricht-senden.cjs",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -2321,7 +2321,7 @@
      "critere": "sombre-casse",
      "selecteur": "button[data-anker=\"material-ma-rueckgabe-einreichen\"].ma-mat-return.no-print",
      "mesure": "fond rgb(228, 234, 242) 460x44",
-     "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/material/components/MaterialMaBereich.jsx"
     }
    ]
   },
@@ -2346,7 +2346,7 @@
      "critere": "sombre-casse",
      "selecteur": "button[data-anker=\"material-ma-rueckgabe-einreichen\"].ma-mat-return.no-print",
      "mesure": "fond rgb(228, 234, 242) 460x44",
-     "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/material/components/MaterialMaBereich.jsx"
     }
    ]
   },
@@ -2407,7 +2407,7 @@
      "critere": "sombre-casse",
      "selecteur": "button[data-anker=\"material-ma-rueckgabe-einreichen\"].ma-mat-return.no-print",
      "mesure": "fond rgb(228, 234, 242) 950x44",
-     "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/material/components/MaterialMaBereich.jsx"
     }
    ]
   },
@@ -2432,7 +2432,7 @@
      "critere": "sombre-casse",
      "selecteur": "button[data-anker=\"material-ma-rueckgabe-einreichen\"].ma-mat-return.no-print",
      "mesure": "fond rgb(228, 234, 242) 950x44",
-     "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/material/components/MaterialMaBereich.jsx"
     }
    ]
   },
@@ -3731,7 +3731,7 @@
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-head > button.nc-alle",
      "mesure": "« Alle als gelesen markieren » 188x22 (souris)",
-     "porteur": "src/diagnose/gate-sweep.json, src/modules/notifications/components/NotificationCenter.jsx"
+     "porteur": "src/modules/notifications/components/NotificationCenter.jsx, src/styles.js"
     },
     {
      "critere": "cible<44",
@@ -3825,7 +3825,7 @@
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-head > button.nc-alle",
      "mesure": "« Alle als gelesen markieren » 188x22 (souris)",
-     "porteur": "src/diagnose/gate-sweep.json, src/modules/notifications/components/NotificationCenter.jsx"
+     "porteur": "src/modules/notifications/components/NotificationCenter.jsx, src/styles.js"
     },
     {
      "critere": "cible<44",
@@ -3937,7 +3937,7 @@
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-head > button.nc-alle",
      "mesure": "« Alle als gelesen markieren » 188x22 (souris)",
-     "porteur": "src/diagnose/gate-sweep.json, src/modules/notifications/components/NotificationCenter.jsx"
+     "porteur": "src/modules/notifications/components/NotificationCenter.jsx, src/styles.js"
     },
     {
      "critere": "cible<44",
@@ -4031,7 +4031,7 @@
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-head > button.nc-alle",
      "mesure": "« Alle als gelesen markieren » 188x22 (souris)",
-     "porteur": "src/diagnose/gate-sweep.json, src/modules/notifications/components/NotificationCenter.jsx"
+     "porteur": "src/modules/notifications/components/NotificationCenter.jsx, src/styles.js"
     },
     {
      "critere": "cible<44",
@@ -4143,7 +4143,7 @@
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-head > button.nc-alle",
      "mesure": "« Alle als gelesen markieren » 188x22 (souris)",
-     "porteur": "src/diagnose/gate-sweep.json, src/modules/notifications/components/NotificationCenter.jsx"
+     "porteur": "src/modules/notifications/components/NotificationCenter.jsx, src/styles.js"
     },
     {
      "critere": "cible<44",
@@ -4237,7 +4237,7 @@
      "critere": "cible<44",
      "selecteur": "div.ncenter > div.nc-head > button.nc-alle",
      "mesure": "« Alle als gelesen markieren » 188x22 (souris)",
-     "porteur": "src/diagnose/gate-sweep.json, src/modules/notifications/components/NotificationCenter.jsx"
+     "porteur": "src/modules/notifications/components/NotificationCenter.jsx, src/styles.js"
     },
     {
      "critere": "cible<44",
@@ -4348,9 +4348,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -4365,9 +4365,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -4382,9 +4382,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -4399,9 +4399,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -4416,9 +4416,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -4433,9 +4433,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -4450,9 +4450,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -4467,9 +4467,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -4484,9 +4484,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -4501,9 +4501,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -4518,9 +4518,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -4535,9 +4535,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -4552,9 +4552,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -4569,9 +4569,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -4586,9 +4586,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -4603,9 +4603,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -4620,9 +4620,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -4637,9 +4637,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -4654,9 +4654,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -4671,9 +4671,9 @@
     {
      "critere": "sticky-transparent",
      "selecteur": "div.app-bg > div.maapp > div.modal-bg.mx-q-ub-bg",
-     "mesure": "fixed fond color(srgb 0.[masqué] 0.[masqué] 0.14902 / 0.38)",
+     "mesure": "fixed fond color(srgb 0.0470588 0.0941176 0.14902 / 0.38)",
      "porteur": "src/legacy/App.jsx, src/modules/maDesign2/urlaubBlatt.css",
-     "fauxPositif": "couche de modale : hôte .ma-c2-hote.ma-c2-fix (fond transparent, conteneur de position) ou voile .mx-scrim/.modal-bg (alpha .38 à .72, assombrissement voulu) — pas une barre collante sous laquelle on lit du contenu"
+     "fauxPositif": "couche de modale : hote transparent .ma-c2-hote.ma-c2-fix ou voile .mx-scrim/.modal-bg (alpha .38 a .72, assombrissement voulu) — pas une barre collante"
     }
    ]
   },
@@ -5149,79 +5149,79 @@
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 06:00-14:00 · 300 SAS » +11px (boite)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 300 SAS » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 100 SI » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Mittwoch » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 06:00-16:00 · 300 SAS » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Mittwoch » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 22:00-06:00 · 300 SAS » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     }
    ]
   },
@@ -5237,79 +5237,79 @@
      "critere": "texte-deborde",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 06:00-14:00 · 300 SAS » +11px (boite)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > b",
      "mesure": "« 07.11.26 » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
      "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 300 SAS » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 2.96:1 (seuil 4.5) rgb(162, 51, 47) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > b",
      "mesure": "« 07.11.26 » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
      "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 100 SI » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 2.96:1 (seuil 4.5) rgb(162, 51, 47) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > b",
      "mesure": "« 11.11.26 » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Mittwoch » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     }
    ]
   },
@@ -5325,73 +5325,73 @@
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 300 SAS » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 100 SI » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Mittwoch » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 06:00-16:00 · 300 SAS » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Mittwoch » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 22:00-06:00 · 300 SAS » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     }
    ]
   },
@@ -5407,73 +5407,73 @@
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > b",
      "mesure": "« 07.11.26 » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
      "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 300 SAS » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 2.96:1 (seuil 4.5) rgb(162, 51, 47) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > b",
      "mesure": "« 07.11.26 » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
      "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 100 SI » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 2.96:1 (seuil 4.5) rgb(162, 51, 47) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > b",
      "mesure": "« 11.11.26 » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Mittwoch » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     }
    ]
   },
@@ -5489,73 +5489,73 @@
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 300 SAS » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 100 SI » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Mittwoch » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 06:00-16:00 · 300 SAS » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Mittwoch » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 22:00-06:00 · 300 SAS » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     }
    ]
   },
@@ -5571,73 +5571,73 @@
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > b",
      "mesure": "« 07.11.26 » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
      "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 300 SAS » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 2.96:1 (seuil 4.5) rgb(162, 51, 47) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > b",
      "mesure": "« 07.11.26 » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
      "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 100 SI » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 2.96:1 (seuil 4.5) rgb(162, 51, 47) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > b",
      "mesure": "« 11.11.26 » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Mittwoch » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     }
    ]
   },
@@ -5653,73 +5653,73 @@
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 300 SAS » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 100 SI » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Mittwoch » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 06:00-16:00 · 300 SAS » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Mittwoch » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 22:00-06:00 · 300 SAS » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     }
    ]
   },
@@ -5735,73 +5735,73 @@
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > b",
      "mesure": "« 07.11.26 » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
      "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 300 SAS » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 2.96:1 (seuil 4.5) rgb(162, 51, 47) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > b",
      "mesure": "« 07.11.26 » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
      "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 100 SI » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 2.96:1 (seuil 4.5) rgb(162, 51, 47) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > b",
      "mesure": "« 11.11.26 » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Mittwoch » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     }
    ]
   },
@@ -5817,73 +5817,73 @@
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 300 SAS » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 100 SI » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Mittwoch » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 06:00-16:00 · 300 SAS » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Mittwoch » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 22:00-06:00 · 300 SAS » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     }
    ]
   },
@@ -5899,73 +5899,73 @@
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > b",
      "mesure": "« 07.11.26 » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
      "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 300 SAS » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 2.96:1 (seuil 4.5) rgb(162, 51, 47) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > b",
      "mesure": "« 07.11.26 » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
      "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 100 SI » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 2.96:1 (seuil 4.5) rgb(162, 51, 47) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > b",
      "mesure": "« 11.11.26 » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Mittwoch » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     }
    ]
   },
@@ -5981,73 +5981,73 @@
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 300 SAS » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 100 SI » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Mittwoch » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 06:00-16:00 · 300 SAS » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Mittwoch » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 22:00-06:00 · 300 SAS » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     }
    ]
   },
@@ -6063,73 +6063,73 @@
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > b",
      "mesure": "« 07.11.26 » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
      "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 300 SAS » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 2.96:1 (seuil 4.5) rgb(162, 51, 47) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > b",
      "mesure": "« 07.11.26 » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
      "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 100 SI » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 2.96:1 (seuil 4.5) rgb(162, 51, 47) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > b",
      "mesure": "« 11.11.26 » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Mittwoch » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     }
    ]
   },
@@ -6145,73 +6145,73 @@
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 300 SAS » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 100 SI » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Mittwoch » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 06:00-16:00 · 300 SAS » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Mittwoch » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 22:00-06:00 · 300 SAS » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     }
    ]
   },
@@ -6227,73 +6227,73 @@
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > b",
      "mesure": "« 07.11.26 » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
      "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 300 SAS » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 2.96:1 (seuil 4.5) rgb(162, 51, 47) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > b",
      "mesure": "« 07.11.26 » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
      "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 100 SI » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 2.96:1 (seuil 4.5) rgb(162, 51, 47) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > b",
      "mesure": "« 11.11.26 » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Mittwoch » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     }
    ]
   },
@@ -6339,73 +6339,73 @@
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 300 SAS » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 100 SI » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Mittwoch » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 06:00-16:00 · 300 SAS » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Mittwoch » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 22:00-06:00 · 300 SAS » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     }
    ]
   },
@@ -6451,73 +6451,73 @@
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > b",
      "mesure": "« 07.11.26 » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
      "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 300 SAS » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 2.96:1 (seuil 4.5) rgb(162, 51, 47) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > b",
      "mesure": "« 07.11.26 » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
      "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 100 SI » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 2.96:1 (seuil 4.5) rgb(162, 51, 47) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > b",
      "mesure": "« 11.11.26 » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Mittwoch » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     }
    ]
   },
@@ -6563,73 +6563,73 @@
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 300 SAS » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 100 SI » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Mittwoch » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 06:00-16:00 · 300 SAS » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Mittwoch » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 22:00-06:00 · 300 SAS » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     }
    ]
   },
@@ -6675,73 +6675,73 @@
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > b",
      "mesure": "« 07.11.26 » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
      "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 300 SAS » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 2.96:1 (seuil 4.5) rgb(162, 51, 47) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > b",
      "mesure": "« 07.11.26 » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
      "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 100 SI » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 2.96:1 (seuil 4.5) rgb(162, 51, 47) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > b",
      "mesure": "« 11.11.26 » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Mittwoch » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     }
    ]
   },
@@ -6787,73 +6787,73 @@
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 300 SAS » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 100 SI » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Mittwoch » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 06:00-16:00 · 300 SAS » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Mittwoch » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 22:00-06:00 · 300 SAS » 3.19:1 (seuil 4.5) rgb(154, 164, 178) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 3.44:1 (seuil 4.5) rgb(227, 154, 150) sur rgb(27,34,45)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     }
    ]
   },
@@ -6899,73 +6899,73 @@
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > b",
      "mesure": "« 07.11.26 » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
      "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 300 SAS » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 2.96:1 (seuil 4.5) rgb(162, 51, 47) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > b",
      "mesure": "« 07.11.26 » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Samstag » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > b",
      "mesure": "« BÜ Wiesloch » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sm > span",
      "mesure": "« 14:00-22:00 · 100 SI » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kf-chip.rot",
      "mesure": "« nicht bestätigt » 2.96:1 (seuil 4.5) rgb(162, 51, 47) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > b",
      "mesure": "« 11.11.26 » 4.35:1 (seuil 4.5) rgb(28, 32, 39) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     },
     {
      "critere": "contraste",
      "selecteur": "button[data-anker=\"kraftstoff.schicht\"].kfs-schicht > span.kfs-sd > em",
      "mesure": "« Mittwoch » 2.54:1 (seuil 4.5) rgb(95, 101, 111) sur rgb(255,255,255)",
-     "porteur": "src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json"
+     "porteur": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx, src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
     }
    ]
   }

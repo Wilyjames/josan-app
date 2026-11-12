@@ -1,0 +1,6 @@
+GARDE-OK (6dfaaf9adb ancêtre de 4962005cec)
+env : aucune adresse Supabase réelle (VITE_SUPABASE_URL_PRODUKTION, VITE_SUPABASE_URL_STAGING, VITE_SUPABASE_URL)
+clés bidon vérifiées (7 variables Supabase à 127.0.0.1:9 / bidon)
+monde vérifié : produktion, projet 127.0.0.1:9, sans bandeau
+requêtes hors 127.0.0.1 : 0 (dont WebSocket : 0)
+instrument scripts/m3-css/sonde.mjs ["--profils","ma","--themes","hell,dunkel","--onglets","--parallel","3","--out","/tmp/claude-0/-home-user-josan-app/7ade674c-a6ee-5f38-b87f-9f0376627e29/scratchpad/ma-v2.jsonl"] · fini 2026-11-12T07:25:31.854Z

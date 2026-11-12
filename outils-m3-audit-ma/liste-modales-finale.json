@@ -1,0 +1,11 @@
+[
+ {"tab":"heute","nom":"abweichung-melden","anker":"heute.abweichung","klasse":"","texte":""},
+ {"tab":"chat","nom":"antraege-belege","anker":"ma-team-b1.antraege","klasse":"","texte":""},
+ {"tab":"chat","nom":"neue-nachricht","anker":"","klasse":".mx-team-fab","texte":""},
+ {"tab":"stunden","nom":"urlaub-beantragen","anker":"ma-stunden-urlaub","klasse":"","texte":""},
+ {"tab":"stunden","nom":"glocke","anker":"schale-glocke-knopf","klasse":"","texte":""},
+ {"tab":"tank","nom":"neue-anfrage","anker":"","klasse":"","texte":"Neue Anfrage"},
+ {"tab":"tank","nom":"kraftstoff-konto","anker":"","klasse":"","texte":"0,00 €Mein Konto"},
+ {"tab":"material","nom":"qr-scannen","anker":"ma-material-scan","klasse":".mx-mt-scan","texte":""},
+ {"tab":"material","nom":"stueck-detail","anker":"","klasse":".mx-mtc","texte":""}
+]
