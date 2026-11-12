@@ -31,6 +31,13 @@
    Aucune taille n'est obtenue par la police. Aucun :has. Aucun !important.
    ============================================================ */
 
+/* ⓪ MARQUEUR DE VÉRITÉ. Cette feuille est empaquetée par l'import de NavFaden.jsx ; si
+      l'import saute, ou si la feuille ne part pas dans le bundle, les règles ① ② ③ ne
+      s'appliquent plus et le banc mesurerait des cibles conformes par accident — un VERT
+      vide. Le banc exige donc de LIRE cette variable sur .nav-faden avant de mesurer.
+      Elle n'est utilisée nulle part ailleurs : c'est une preuve de chargement, pas un style. */
+.nav-faden { --w8-navfaden: 1; }
+
 /* ① 821–1299 px · le morceau de fil et « Link kopieren » n'ont aucun plancher. */
 @media (pointer: fine) and (min-width: 821px) and (max-width: 1299.98px) {
   .shell .main .nav-faden button.nav-faden-teil,

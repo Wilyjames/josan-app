@@ -21,10 +21,18 @@ import { createServer } from "vite";
 import { chromium } from "playwright";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import fs from "node:fs";
 
 const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const BREITEN = [360, 412, 768, 1180, 1280, 1920];
-const KLASSEN = ["nav-faden-teil", "nav-faden-stern", "nav-faden-link"];
+// 12.11 (reprise audit-dispo) : QUATRE classes, pas trois. Mesuré : à 360 et 412 px la liste
+// `.nav-faden-liste` passe en display:none et la commande du fil devient `button.nav-faden-zurueck`
+// (« ‹ <parent> », 150×44). Le banc d'origine ne regardait que les trois autres : au téléphone, il ne
+// mesurait donc AUCUNE cible de fil d'Ariane et rendait un vert partiel. `.nav-faden-zurueck` est
+// conforme (44 px par styles.js, @media max-width:820px) — mais personne ne le vérifiait.
+const KLASSEN = ["nav-faden-teil", "nav-faden-stern", "nav-faden-link", "nav-faden-zurueck"];
+const TOUJOURS = ["nav-faden-stern", "nav-faden-link"];   // présentes à toutes les largeurs
+const REPLI = ["nav-faden-teil", "nav-faden-zurueck"];    // l'une OU l'autre : la liste, ou son repli
 const VUE = "abweichungen";          // Qualitätsmanagement › Abweichungen & Maßnahmen : le fil a 2 niveaux
 const SOLL_FEIN = 24;                 // WCAG 2.5.8
 const SOLL_GROB = 44;                 // cible tactile de la maison (--tap)
@@ -59,6 +67,15 @@ async function seite(theme, tactile) {
   await page.evaluate((v) => document.querySelector(`.side [data-view="${v}"]`).click(), VUE);
   await page.waitForTimeout(1500);
   await page.waitForSelector(".nav-faden", { state: "attached", timeout: 30000 });
+  // GARDE DE VÉRITÉ (1/2) — la feuille est-elle vraiment là ? Si l'import de NavFaden.jsx saute,
+  // ou si la feuille ne part pas dans le bundle, les règles ① ② ③ ne s'appliquent plus. Le banc
+  // mesurerait alors des cibles conformes par accident et rendrait un VERT vide. On exige de LIRE
+  // le marqueur posé par la feuille elle-même, avant toute mesure.
+  const marque = await page.evaluate(() => {
+    const f = document.querySelector(".nav-faden");
+    return f ? getComputedStyle(f).getPropertyValue("--w8-navfaden").trim() : "";
+  });
+  expect(marque, "navFadenCibles.css n'est pas chargée (marqueur --w8-navfaden absent) : toute mesure serait un VERT vide").toBe("1");
   return page;
 }
 
@@ -106,6 +123,17 @@ describe("W8-navfaden — le fil d'Ariane offre une vraie cible", () => {
           await page.setViewportSize({ width: breite, height: breite < 500 ? 780 : 900 });
           await page.waitForTimeout(500);
           const m = await page.evaluate(messen, KLASSEN);
+          // GARDE DE VÉRITÉ (2/2) — a-t-on vraiment mesuré quelque chose ? `zuKlein` reste vide
+          // aussi bien quand tout est conforme que quand RIEN n'a été trouvé. On exige donc au
+          // moins une mesure par classe et par largeur : sans ça, un sélecteur qui ne répond plus
+          // (classe renommée, écran changé) rendrait un VERT au lieu d'un ROUGE.
+          const vues = new Set(m.teile.map((t) => t.k));
+          const nonMesurees = TOUJOURS.filter((k) => !vues.has(k));
+          expect(nonMesurees, `${regime}/${theme}/${breite}px · classes non mesurées — un VERT ici serait vide`).toEqual([]);
+          // le morceau de fil OU son repli au téléphone, jamais ni l'un ni l'autre, jamais les deux :
+          // c'est l'invariant du repli. Deux commandes de fil en même temps serait un défaut aussi.
+          const replis = REPLI.filter((k) => vues.has(k));
+          expect(replis.length, `${regime}/${theme}/${breite}px · commande du fil mesurée : ${replis.join("+") || "AUCUNE"} — il en faut exactement une`).toBe(1);
           for (const t of m.teile) {
             messungen.push({ regime, theme, breite, ...t, fadenHoehe: m.fadenHoehe });
             if (t.h < soll || t.w < soll) zuKlein.push(`${regime}/${theme}/${breite}px · .${t.k} « ${t.text} » ${t.w}×${t.h}`);
@@ -135,10 +163,11 @@ describe("W8-navfaden — le fil d'Ariane offre une vraie cible", () => {
       const e = (c[m.k] ||= { min: Infinity, max: 0 });
       e.min = Math.min(e.min, m.h); e.max = Math.max(e.max, m.h);
     }
-    console.log("RELEVÉ W8-navfaden (hauteur min…max par classe et par régime) :\n" +
+    const releve = "RELEVÉ W8-navfaden (hauteur min…max par classe et par régime) :\n" +
       Object.entries(parRegime).map(([r, c]) => "  " + r + " : " + Object.entries(c)
         .map(([k, e]) => `.${k} ${e.min}…${e.max} px`).join(" · ")).join("\n") +
-      `\n  mesures : ${messungen.length}`);
+      `\n  mesures : ${messungen.length}`;
+    console.log(releve);
     // table complète : une ligne par régime × largeur, hauteur de chaque classe (— = classe absente de l'écran)
     const lignes = [];
     for (const regime of ["souris", "doigt"]) for (const breite of BREITEN) {
@@ -147,7 +176,11 @@ describe("W8-navfaden — le fil d'Ariane offre une vraie cible", () => {
         .map((k) => { const v = sel.filter((m) => m.k === k).map((m) => m.h); return `.${k}=${v.length ? Math.min(...v) : "—"}`; }).join("  ") +
         `  | fil ${sel.length ? sel[0].fadenHoehe : "—"}`);
     }
-    console.log("TABLE W8-navfaden (thème clair ; hauteur la plus petite de chaque classe) :\n" + lignes.join("\n"));
+    const table = "TABLE W8-navfaden (thème clair ; hauteur la plus petite de chaque classe) :\n" + lignes.join("\n");
+    console.log(table);
+    // vitest avale la console d'un test VERT : sans ce fichier, la table du banc n'est lisible
+    // qu'en cas d'échec — c'est-à-dire jamais quand on en a besoin pour un RENDU.
+    if (process.env.W8_RELEVE) fs.writeFileSync(process.env.W8_RELEVE, releve + "\n" + table + "\n");
     expect(messungen.length).toBeGreaterThan(0);
   });
 });
