@@ -25,7 +25,7 @@ import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY, NACHTRAG_STATUS, NACHTRAG_TYP 
 import { AKTEN_KEY, aktenRegisterAus, aktenRegisterZurueck, normAktenRegister } from "../../lib/akte.js"; import { akteKonsolidierenMitServer } from "../../lib/akteNummer.js";   // LOT G 3, suite (11.11.2026)
 import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js";
 import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../lib/roles.js";
-import { nachtragUebergangFehler } from "./nachtrag.js"; import { mengenGenehmigtAnwenden } from "./tracker.js";   // T51 W3 : Menge genehmigt (E4)
+import { nachtragUebergangFehler } from "./nachtrag.js"; import { mengenGenehmigtAnwenden } from "./trackerStatus.js";   // T51 W3 : Menge genehmigt (E4)
 import { varianteBauen, varianteAnnehmenAnwenden, varianteText } from "../../lib/zwilling/variante.js";
 
 export const PROJEKTE_QK = ["projekte"];

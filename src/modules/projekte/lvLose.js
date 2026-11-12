@@ -23,7 +23,7 @@
 //  totale du Los (et du projet entier), 25 % de la quantité totale de chaque
 //  position (LV + Nachtrag).
 // ============================================================
-import { clean, euro } from "../../lib/format.js"; import { mengeGenehmigtVon } from "./tracker.js";   // T51 W3
+import { clean, euro } from "../../lib/format.js"; import { mengeGenehmigtVon } from "./trackerStatus.js";   // T51 W3
 import { isRegStorno, istGutschrift } from "../../lib/geld.js";
 
 export const LV_REST_SCHWELLE = 0.25;

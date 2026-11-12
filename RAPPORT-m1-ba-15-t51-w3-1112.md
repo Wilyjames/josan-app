@@ -6,7 +6,7 @@ Feu vert d'A : …okl6. Aucune migration.
 ## Fichiers
 | Fichier | Geste |
 |---|---|
-| `src/modules/projekte/tracker.js` | NEUF, pur. Statuts app → mots du tableur, registre, Übersicht je Los, filtres, `mengeGenehmigtVon`, `mengenGenehmigtAnwenden` |
+| `src/modules/projekte/trackerStatus.js` | NEUF, pur. Statuts app → mots du tableur, registre, Übersicht je Los, filtres, `mengeGenehmigtVon`, `mengenGenehmigtAnwenden` |
 | `src/modules/projekte/components/TrackerRegister.jsx` | NEUF. Registre en lecture seule |
 | `src/modules/projekte/components/ProjekteBereich.jsx` | 2 lignes modifiées, 0 ajoutée : l'import (l.36) et le montage sous l'interrupteur (l.1072) |
 | `src/modules/projekte/lvLose.js` | 2 lignes modifiées : l'import (l.26) et la l.111 (E4) |
@@ -19,14 +19,14 @@ Feu vert d'A : …okl6. Aucune migration.
 2. Garde AUS **au montage** (ProjekteBereich), pas dans le composant. Avec la garde dans le composant, il rendait `null` hors ligne, et `audit-schirm-rendu ⑨` (liste des écrans muets, hors de mon périmètre) rougissait. Le composant peint toujours ; `an={false}` → rien.
 3. `src/lib/befehle.metier.js:214/254-256` : FAUTE à A.chef-lib (patch du plan §3.3). En attendant, une Menge absente compte comme la Menge demandée (E4).
 4. Fixture nommée `t51-w3-register.js` (et non `t51-vier-lose.js`), pour éviter les add/add avec les autres wagons.
-5. La clé de l'interrupteur vit dans `tracker.js`, parce que W1 n'est pas en prod.
+5. La clé de l'interrupteur vit dans `trackerStatus.js`, parce que W1 n'est pas en prod.
 6. E5 (le max import/app, `lvLose.js:135`) est inchangé et laissé à W6. Le brutto n'apparaît qu'avec `projekt.mwstSatz` : aucun 19 % n'est inventé.
 7. La fiche de l'interrupteur est hors de `src/modules/projekte` : la règle « une fiche par interrupteur » l'exige.
 
 ## Bancs
 - W3, 4 fichiers, 27 tests. **Rouge** sur la prod @41e9dfc9f7 (worktree jetable, sans stash) :
-  - sans tracker.js : 4 fichiers en échec (module absent) ;
-  - avec tracker.js et TrackerRegister, mais lvLose, repository et ProjekteBereich de la prod : 5 rouges (B-POS-011, E5, la porte ×2, le montage). Les bancs « identique à aujourd'hui » y sont verts.
+  - sans trackerStatus.js : 4 fichiers en échec (module absent) ;
+  - avec trackerStatus.js et TrackerRegister, mais lvLose, repository et ProjekteBereich de la prod : 5 rouges (B-POS-011, E5, la porte ×2, le montage). Les bancs « identique à aujourd'hui » y sont verts.
   - **Vert** sur la branche : 27/27.
 - Non-régression **sous le lanceur-piège**, 229 fichiers trouvés par grep projekte + lauf4 kontrollen/liens/leser-anker + design.klassen + audit-schirm-rendu. Un seul fichier atteint un navigateur (scanner transitif) : `rev-papierkorb-1111/papierkorb-revue-browser`, écarté. Résultat sur 228 fichiers : 3477 verts, 7 expected fail, **1 rouge : `lauf4/sceaux-morts ②`, connu de la prod** (pas de moi). **Tentatives sortantes : 0.**
 - eslint `src/modules/projekte` : propre.

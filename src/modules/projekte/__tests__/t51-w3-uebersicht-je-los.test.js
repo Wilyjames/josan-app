@@ -1,10 +1,10 @@
 // ============================================================
 //  T51 · W3 — « ÜBERSICHT JE LOS » ET LE REGISTRE (SPEC §2.5, §9.6) sur le jeu fictif des 4 Lose :
 //  valeurs attendues de docs/T51-BANCS.md §8 (B-REG-010…013, B-REG-E1, B-REG-E2), E16, storniert.
-//  Rouge sans tracker.js, vert avec.
+//  Rouge sans trackerStatus.js, vert avec.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { registerZeilen, uebersichtJeLos, registerFiltern } from "../tracker.js";
+import { registerZeilen, uebersichtJeLos, registerFiltern } from "../trackerStatus.js";
 import { LOSE, NACHTRAEGE, P1, P3 } from "./fixtures/t51-w3-register.js";
 
 const Z = registerZeilen(NACHTRAEGE, LOSE, { mwstSatz: 0.19 });

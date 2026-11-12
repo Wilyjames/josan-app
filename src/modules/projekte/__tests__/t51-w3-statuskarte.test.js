@@ -1,13 +1,13 @@
 // ============================================================
 //  T51 · W3 — LA CORRESPONDANCE DES STATUTS, DÉCLARÉE SANS RIEN ÉCRASER (docs/T51-W3-PLAN.md §1,
-//  docs/T51-TABLEUR-VERS-APP.md §A.1). Rouge sans tracker.js (module absent), vert avec.
+//  docs/T51-TABLEUR-VERS-APP.md §A.1). Rouge sans trackerStatus.js (module absent), vert avec.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { NACHTRAG_STATUS_WORT, NACHTRAG_UEBERGANG } from "../nachtrag.js";
-import { TRACKER_STATUS_AUS_APP, TRACKER_WOERTER, trackerStatus, appStatusWort, NACHTRAG_TRACKER_SCHALTER } from "../tracker.js";
+import { TRACKER_STATUS_AUS_APP, TRACKER_WOERTER, trackerStatus, appStatusWort, NACHTRAG_TRACKER_SCHALTER } from "../trackerStatus.js";
 
-const QUELLE = readFileSync(new URL("../tracker.js", import.meta.url), "utf8");
+const QUELLE = readFileSync(new URL("../trackerStatus.js", import.meta.url), "utf8");
 
 describe("T51 W3 · statuts app → mots du tableur", () => {
   it("chaque statut de l'app a son entrée, et rien d'autre", () => {

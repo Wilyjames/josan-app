@@ -1,7 +1,7 @@
 // ============================================================
 //  T51 · W3 — LE REGISTRE « NACHTRÄGE » DU TRACKER (SPEC §2.5) : une ligne = un Nachtrag × une position,
 //  colonnes B–O du tableur, « Übersicht je Los », filtres Los / Status / Position, pastille du Los,
-//  groupe « ohne Los » (E16), ligne d'aide (B11). Calcul : ../tracker.js (pur).
+//  groupe « ohne Los » (E16), ligne d'aide (B11). Calcul : ../trackerStatus.js (pur).
 //
 //  LECTURE SEULE dans ce wagon : les gestes du circuit (statut, motif, PDF, Bearbeiten) restent sur les
 //  cartes d'aujourd'hui, juste dessous (ProjekteBereich) — une seule porte par geste. La saisie de la
@@ -14,7 +14,7 @@ import { tt } from "../../../i18n.js";
 import {
   TRACKER_WOERTER, TRACKER_HILFE, appStatusWort,
   registerZeilen, uebersichtJeLos, registerFiltern,
-} from "../tracker.js";
+} from "../trackerStatus.js";
 
 const eur = (x) => (x == null ? "—" : (+x).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €");
 const zahl = (x) => (x == null ? "" : (+x).toLocaleString("de-DE", { maximumFractionDigits: 3 }));

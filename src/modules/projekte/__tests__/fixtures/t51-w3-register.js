@@ -1,5 +1,5 @@
 // T51 · W3 — le jeu FICTIF du registre (docs/T51-BANCS.md §0.2 LV, §0.4 registre R1–R6), converti en
-// Nachträge de l'app (statut stocké = celui de l'app ; la correspondance est celle de tracker.js).
+// Nachträge de l'app (statut stocké = celui de l'app ; la correspondance est celle de trackerStatus.js).
 // + un Nachtrag sans Los (E16) et un storniert. Aucun nom réel, aucun montant réel.
 // Nom propre à W3 (pas `t51-vier-lose.js`) : W2 et W4 posent le leur, aucun conflit d'ajout.
 const LV = [

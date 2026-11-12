@@ -12,7 +12,7 @@ import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import TrackerRegister from "../components/TrackerRegister.jsx";
 import { nachtragMengenDesLos } from "../lvLose.js";
-import { TRACKER_HILFE } from "../tracker.js";
+import { TRACKER_HILFE } from "../trackerStatus.js";
 import { PROJEKT, NACHTRAEGE, P1 } from "./fixtures/t51-w3-register.js";
 
 const zeilen = (html) => (html.match(/data-zeile="/g) || []).length;
@@ -23,7 +23,7 @@ describe("T51 W3 · TrackerRegister", () => {
     const src = readFileSync(new URL("../components/ProjekteBereich.jsx", import.meta.url), "utf8");
     expect(src.match(/<TrackerRegister /g)).toHaveLength(1);
     expect(src).toMatch(/\{schalterAn\(NACHTRAG_TRACKER_SCHALTER\) && <TrackerRegister projekt=\{projekt\} nachtraege=\{projektNachtraege\} \/>\}\{\/\*[^*]*\*\/\}<div className="kf-liste">/);
-    expect(src, "la clé de l'interrupteur vient de tracker.js").toMatch(/import \{ NACHTRAG_TRACKER_SCHALTER \} from "\.\.\/tracker\.js";/);
+    expect(src, "la clé de l'interrupteur vient de trackerStatus.js").toMatch(/import \{ NACHTRAG_TRACKER_SCHALTER \} from "\.\.\/trackerStatus\.js";/);
     expect(src, "les cartes et leurs gestes restent").toMatch(/data-anker="projekte\.nachtrag-status" data-wert=\{s\}/);
   });
   it("① AUS : sans `mengeGenehmigt`, le LV compte exactement l'ancienne règle (Menge demandée)", () => {

@@ -8,7 +8,7 @@ import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { MEM, setDemo, sGet, sSet } from "../../../lib/storage.js";
 import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { losStand, nachtragMengenDesLos } from "../lvLose.js";
-import { mengeGenehmigtVon, mengenGenehmigtAnwenden } from "../tracker.js";
+import { mengeGenehmigtVon, mengenGenehmigtAnwenden } from "../trackerStatus.js";
 import { NACHTRAG_KEY } from "../logic.js";
 import { projekteRepository } from "../repository.js";
 import { LOSE, NACHTRAEGE, P1, P2, P3, P4 } from "./fixtures/t51-w3-register.js";
