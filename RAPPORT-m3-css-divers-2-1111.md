@@ -120,6 +120,14 @@ git merge-tree --write-tree origin/coord/train-ecrans-5 HEAD
   → b1ac2e17db8e1f34f69b99dc911be3c344f7d3ea   PROPRE (aucun conflit)
 ```
 
+## POINT D'ARRÊT (07:58Z, 12.11) — passation à M2 (M3 …exzu), écrit par M3.chef-css
+
+- Fait : W4b fondu par MERGE (jamais de rebase) sur la 33a @bcf6e6d236 ; merge-tree propre ; tête de cette passe : voir le commit qui porte ce texte (code vérifié à @09576e46d4).
+- Bancs du wagon + LECTEURS (8) (grep) + v10.loi + wortlaut-*, par vitest sous lanceur-piège (env -u des VITE_SUPABASE_*, tentatives sortantes : 0) : Tests 824 passed (824), code 0. Build (adresses factices) code 0, dist/assets 135.
+- Annoncé à A.chef-train (bus …57bo / …1qds). En attente : verdict au montage du 34.
+- Prochaine étape : aucune côté M3 ; à un « TRAIN 34 en prod » : rien à faire si le wagon est monté, sinon merge de la nouvelle prod (jamais rebase) et rejeu.
+- Rouges : aucun.
+
 ## POINT D'ARRÊT
 
 Wagon **complet et rendu**. Rien en cours.
