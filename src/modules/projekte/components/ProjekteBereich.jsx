@@ -22,7 +22,7 @@ import { projekteRepository, PROJEKTE_QK, NACHTRAG_AENDERBAR } from "../reposito
 import {
   projektIst, budgetStand, budgetHinweis, nachtragKandidaten, unbekannteNummern, fnCode, mitIstKorrektur,
   baustellenRegister, baustellenVorschlaegeFuerProjekt,
-} from "../logic.js"; import { zahlDe, projektIstRand, projektIstGemerkt } from "../logic.js"; import { sollMaterialAusText, sollMaterialText, schreibGeste } from "../eingabe.js"; import { projektForecast } from "../nachtrag.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { P15_SCHALTER } from "../nachtrag.js";   // audit 11.11 ; revue 11.11 (P-15) : l'interrupteur
+} from "../logic.js"; import { zahlDe, projektIstRand, projektIstGemerkt } from "../logic.js"; import { sollMaterialAusText, sollMaterialText, schreibGeste } from "../eingabe.js"; import { projektForecast } from "../nachtrag.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { P15_SCHALTER } from "../nachtrag.js"; import { NACHTRAG_TRACKER_SCHALTER, trackerZielOeffnen } from "../einsatzProjekt.js"; /* T51-W1 */   // audit 11.11 ; revue 11.11 (P-15) : l'interrupteur
 // §9.3 : le chemin des statuts et la vue d'ensemble vivent ici — une seule
 // source pour l'écran et le repository.
 import { NACHTRAG_UEBERGANG, NACHTRAG_STATUS_WORT, nachtragUebersicht, nachtragErkennen } from "../nachtrag.js";
@@ -33,7 +33,7 @@ import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { frage } from "../../../lib/frage.js";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import TarifFeld from "../../../components/TarifFeld.jsx"; import { kommaText } from "../../../lib/tarifZahl.js"; // EXT-08 : même ligne, les citations par numéro tiennent
 import { nachtragEinreichen } from "../../../lib/befehle.metier.js";
-import MachbarkeitPanel from "./MachbarkeitPanel.jsx"; import LvLosePanel from "./LvLosePanel.jsx";
+import MachbarkeitPanel from "./MachbarkeitPanel.jsx"; import LvLosePanel from "./LvLosePanel.jsx"; import TrackerRegister from "./TrackerRegister.jsx"; import TrackerLosWahl from "./TrackerLosWahl.jsx"; import { losPflicht } from "../trackerStatus.js";   /* T51 W3 (la clé NACHTRAG_TRACKER_SCHALTER : l.25, celle de W1) */
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
 const CODES = FUNKTIONEN.map(fnCode);
 // 04.09.2026 — la MÊME couleur dit le même degré partout sur cet écran :
@@ -197,7 +197,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
   const ist = useMemo(() => planIst ? mitIstKorrektur(planIst, projekt, katalog) : null,
     [planIst, projekt, katalog]);
   const projektNachtraege = useMemo(() => nachtraege.filter((n) => projekt && n.projektId === projekt.id)
-    .sort((a, b) => String(b.ts).localeCompare(String(a.ts))), [nachtraege, projekt]);   /* SUCHE-MODULE L6 : même projet → l'événement ; autre projet (ou la liste) → l'écran change et SA barre prend la cible au montage. */ const suchKopf = <SucheKopf modulId="projekte" quellen={projekteSuchQuellen({ projekte, nachtraege, label: { status: (x) => tt(NACHTRAG_STATUS_WORT[x] || x) }, oeffnen: (k, pid) => { const ziel = pid || null; setPjSeg("projekte"); if (ziel === offenId) zuSchirm("projekte", k, { aktuelleView: "projekte" }); else { setOffenId(ziel); zielSetzen("projekte", k); } } })} views={["projekte"]} view="projekte" label={tt("Projekte durchsuchen")} platzhalter={tt("Projekt, Kunde, Nummer oder Nachtrag suchen")} kurz={tt("Projekte durchsuchen")} />;
+    .sort((a, b) => String(b.ts).localeCompare(String(a.ts))), [nachtraege, projekt]);   /* SUCHE-MODULE L6 : même projet → l'événement ; autre projet (ou la liste) → l'écran change et SA barre prend la cible au montage. */ const suchKopf = <SucheKopf modulId="projekte" beimZiel={(z) => { trackerZielOeffnen(z, { an: schalterAn(NACHTRAG_TRACKER_SCHALTER), setPjSeg, setOffenId }); }} quellen={projekteSuchQuellen({ projekte, nachtraege, label: { status: (x) => tt(NACHTRAG_STATUS_WORT[x] || x) }, oeffnen: (k, pid) => { const ziel = pid || null; setPjSeg("projekte"); if (ziel === offenId) zuSchirm("projekte", k, { aktuelleView: "projekte" }); else { setOffenId(ziel); zielSetzen("projekte", k); } } })} views={["projekte"]} view="projekte" label={tt("Projekte durchsuchen")} platzhalter={tt("Projekt, Kunde, Nummer oder Nachtrag suchen")} kurz={tt("Projekte durchsuchen")} />;
   // n°114 : le cadre du jour, avenants accordés compris — pas celui du
   // premier jour. Sans eux, l'écran criait « dépassé » sur un projet que le
   // client venait justement d'élargir.
@@ -1038,7 +1038,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             {!freiOffen
               ? <button className="btn-ghost sm" onClick={() => setFreiOffen(true)}>➕ {tt("Nachtrag frei erfassen")}</button>
               : <div className="fgrid">
-                <label className="f2">{tt("Betreff")}
+                {schalterAn(NACHTRAG_TRACKER_SCHALTER) && <TrackerLosWahl lose={projekt.lose || []} value={frei.losId || ""} onChange={(v) => setFrei({ ...frei, losId: v })} />}{/* T51 W3 · E16 : sous AN, le Los est obligatoire */}<label className="f2">{tt("Betreff")}
                   <input className="inp" value={frei.betreff} onChange={(e) => setFrei({ ...frei, betreff: e.target.value })} /></label>
                 <label>{tt("Menge")}
                   <ZahlFeld className="inp w-menge" value={frei.menge} onChange={(e) => setFrei({ ...frei, menge: e.target.value })} /></label>
@@ -1050,12 +1050,12 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                   <input className="inp" value={frei.begruendung} onChange={(e) => setFrei({ ...frei, begruendung: e.target.value })} /></label>
                 <div className="fakt">
                   <button className="btn-ghost sm" onClick={() => setFreiOffen(false)}>{tt("Abbrechen")}</button>
-                  <button className="btn-dark" onClick={async () => {
-                    try {
-                      const n = await projekteRepository.nachtragErfassen({ projektId: projekt.id, typ: "frei",
+                  <button className="btn-dark" disabled={schalterAn(NACHTRAG_TRACKER_SCHALTER) && !!losPflicht(frei, projekt.lose)} title={schalterAn(NACHTRAG_TRACKER_SCHALTER) && losPflicht(frei, projekt.lose) ? tt(losPflicht(frei, projekt.lose)) : undefined} onClick={async () => {
+                    try { const trackerAn = schalterAn(NACHTRAG_TRACKER_SCHALTER), losFehler = trackerAn ? losPflicht(frei, projekt.lose) : null; if (losFehler) throw new Error(tt(losFehler));   /* T51 W3 · E16 : AUS = la création d'aujourd'hui, sans Los */
+                      const n = await projekteRepository.nachtragErfassen({ projektId: projekt.id, typ: "frei", ...(trackerAn ? { ref: `lv:${frei.losId}` } : {}),
                         betreff: frei.betreff, menge: +frei.menge || 0, einheit: frei.einheit,
                         betrag: +frei.betrag || 0, begruendung: frei.begruendung }, akteur);
-                      setFreiOffen(false); setFrei({ betreff: "", menge: "", einheit: "h", betrag: "", begruendung: "" });
+                      setFreiOffen(false); setFrei({ betreff: "", menge: "", einheit: "h", betrag: "", begruendung: "", losId: "" });
                       toast && toast(n && n.schonVorhanden
                         ? tt("Dieser Nachtrag ist schon erfasst — es wurde kein zweiter angelegt.")
                         : tt("Nachtrag erfasst ✓"));
@@ -1069,7 +1069,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               gauche, l'objet qui replie, le montant à droite en tabulaire.
               Le liseré de la carte porte la couleur du statut : on voit d'un
               coup d'œil ce qui dort en « erfasst » et ce qui est acquis. */}
-          <div className="kf-liste">
+          {schalterAn(NACHTRAG_TRACKER_SCHALTER) && <TrackerRegister projekt={projekt} nachtraege={projektNachtraege} />}{/* T51 W3 : le registre du Tracker, read_from projekte:nachtrag_tracker (AUS : pas monté, la liste reste telle quelle) ; les gestes restent sur les cartes */}<div className="kf-liste">
           {projektNachtraege.map((n) => {
             // §9.3 : le chemin autorisé vit dans nachtrag.js — une seule
             // source, pour que l'écran et le repository ne divergent pas.

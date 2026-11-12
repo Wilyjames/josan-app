@@ -99,7 +99,7 @@ export function lvAusWorkbook(wb) {
 }
 
 /** Fusion dans un projet : un Los déjà présent (même Projekt-Nr.) garde ses Abrufe saisis. */
-export function loseZusammenfuehren(alt = [], neu = []) {
+export function loseZusammenfuehren(alt = [], neu = [], { an = false } = {}) {   // T51 W6 : `an` (interrupteur Tracker) — le ré-import garde les saisies d'écran (Bestell-Nr., Menge NT manuelle) ; absent = règle d'aujourd'hui
   const parNr = new Map((alt || []).map((l) => [l.projektNr, l]));
   const fusion = neu.map((l) => {
     const a = parNr.get(l.projektNr);
@@ -114,7 +114,8 @@ export function loseZusammenfuehren(alt = [], neu = []) {
       if (!vorher) return x;
       return { ...x, rechnungNr: clean(x.rechnungNr) || clean(vorher.rechnungNr) || "", datum: x.datum || vorher.datum || null };
     });
-    return { ...a, ...l, abrufe: [...eigene, ...importiert], rechnungsSchluessel: a.rechnungsSchluessel || [] };
+    const handNT = an ? new Map((a.positionen || []).filter((q) => q && q.mengeNTManuell != null).map((q) => [clean(q.nr), q.mengeNTManuell])) : null; const positionen = handNT && handNT.size ? (l.positionen || []).map((q) => (handNT.has(clean(q.nr)) ? { ...q, mengeNTManuell: handNT.get(clean(q.nr)) } : q)) : l.positionen;   // T51 W6 (AN) : la Menge NT saisie dans l'app suit sa position ; budget, NT manuel €, couleur et libellé court restent par le « ...a »
+    return { ...a, ...l, ...(an ? { positionen, bestellNr: clean(l.bestellNr) || a.bestellNr || "" } : {}), abrufe: [...eigene, ...importiert], rechnungsSchluessel: a.rechnungsSchluessel || [] };
   });
   const neuNr = new Set(neu.map((l) => l.projektNr));
   return [...fusion, ...(alt || []).filter((l) => !neuNr.has(l.projektNr))];

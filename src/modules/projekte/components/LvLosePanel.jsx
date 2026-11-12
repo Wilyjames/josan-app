@@ -16,7 +16,8 @@ import { euro, clean } from "../../../lib/format.js";
 import { sGet } from "../../../lib/storage.js";
 import { RECHNUNG_ZUORDNUNG_KEY } from "../../ln/rechnungRepository.js";
 import { projekteRepository } from "../repository.js";
-import { NACHTRAG_KEY } from "../logic.js";
+import { NACHTRAG_KEY } from "../logic.js"; import { trackerAn, vertragZusammenfuehren } from "../trackerEinstellungen.js"; import TrackerParameter from "./TrackerParameter.jsx"; import TrackerLv from "./TrackerLv.jsx";   // T51 W6
+import TrackerCockpit from "./TrackerCockpit.jsx"; import TrackerLos from "./TrackerLos.jsx"; import TrackerAlarm from "./TrackerAlarm.jsx"; import { trackerStand } from "../trackerDaten.js"; import { heuteIso } from "../../../lib/dates.js";   // T51 W2b (jour de Berlin)
 import { projektLvStand, nachtragVorschlagAusLos } from "../lvLose.js";
 import { lvAusWorkbook, loseZusammenfuehren } from "../lvImport.js"; import DatumFeld from "../../../components/DatumFeld.jsx"; import { lnMengenAusEingabe, schreibGeste } from "../eingabe.js";   // audit 11.11
 
@@ -31,14 +32,14 @@ const CHIP = { ok: "grau", ohne_lv: "grau", nachtrag: "orange", erschoepft: "rot
 const de = (x) => String(Math.round((+x || 0) * 1000) / 1000).replace(".", ",");
 const pct = (q) => (q == null ? "—" : `${Math.round(q * 100)}\u00a0%`);
 
-function Balken({ label, wert, soll, stufe, testid }) {
-  const q = soll > 0 ? wert / soll : 0;
+function Balken({ label, wert, soll, stufe, testid, an = false }) {
+  const q = soll > 0 ? wert / soll : 0; const text = an ? `${tt("Rest")} ${pct(soll > 0 ? 1 - q : null)}: ${euro(soll - wert)}` : `${pct(q)} · ${tt("Rest")}: ${euro(soll - wert)}`;   // T51 E14 : AN → le % qui RESTE
   return (
     <div data-testid={testid} style={{ minWidth: 0 }}>
       <div className="fns">{tt(label)}: {euro(wert)} / {euro(soll)}</div>
-      <div className="pj-balken" title={`${pct(q)} · ${tt("Rest")}: ${euro(soll - wert)}`}>
+      <div className="pj-balken" title={text}>
         <div className={"pj-fuell " + (BALKEN[stufe] || "ok")} style={{ width: Math.min(100, Math.max(0, Math.round(q * 100))) + "%" }} />
-        <span className="pj-balken-t">{pct(q)} · {tt("Rest")}: {euro(soll - wert)}</span>
+        <span className="pj-balken-t">{text}</span>
       </div>
     </div>
   );
@@ -79,7 +80,7 @@ function LnErfassen({ los, onSpeichern }) {
   );
 }
 
-function LosBlock({ s, los, darf, darfNachtrag, onLos, onNachtrag }) {
+function LosBlock({ s, los, darf, darfNachtrag, onLos, onNachtrag, an = false }) {
   const [schl, setSchl] = useState((los.rechnungsSchluessel || []).join(", "));
   const alarm = s.alarmPositionen.length;
   return (
@@ -91,8 +92,8 @@ function LosBlock({ s, los, darf, darfNachtrag, onLos, onNachtrag }) {
         {alarm > 0 && <span className="kf-chip orange" data-testid="lv-alarm-positionen">{alarm} {tt(alarm === 1 ? "Position ≤ 25 % Rest" : "Positionen ≤ 25 % Rest")}</span>}
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 8, margin: "8px 0" }}>
-        <Balken label="abgerechnet (LN + Rechnung)" wert={s.budget.nachAbrechnung} soll={s.budget.soll} stufe={s.budget.stufe} testid="lv-balken-rechnungen" />
-        <Balken label="nach LN-Mengen" wert={s.budget.nachMengen} soll={s.budget.soll} stufe={s.budget.stufe} testid="lv-balken-mengen" />
+        <Balken label="abgerechnet (LN + Rechnung)" wert={s.budget.nachAbrechnung} soll={s.budget.soll} stufe={s.budget.stufe} testid="lv-balken-rechnungen" an={an} />
+        <Balken label="nach LN-Mengen" wert={s.budget.nachMengen} soll={s.budget.soll} stufe={s.budget.stufe} testid="lv-balken-mengen" an={an} />
       </div>
       {s.budget.ohneLn.length > 0 && <div className="hint" data-testid="lv-ohne-ln">{tt("Rechnungen ohne LN — nicht abgezogen, bis ein LN sie nennt")}: {s.budget.ohneLn.join(", ")}</div>}
       {s.budget.abweichung && <div className="hint" data-testid="lv-abweichung">{tt("Rechnungen und bestätigte LN-Mengen weichen voneinander ab — Rechnung ohne LN oder LN ohne Rechnung prüfen.")}</div>}
@@ -101,7 +102,7 @@ function LosBlock({ s, los, darf, darfNachtrag, onLos, onNachtrag }) {
         <table className="tbl" data-testid="lv-positionen">
           <thead><tr>
             <th style={ENG}>{tt("Position")}</th><th className="r" style={ENG} title={tt("LV + Nachtrag")}>{tt("Soll")}</th>
-            <th className="r" style={ENG} title={tt("abgerechnet (Rechnung bestätigt)")}>{tt("Ist")}</th><th className="r" style={ENG}>{tt("Rest")}</th><th className="r" style={ENG}>%</th>
+            <th className="r" style={ENG} title={tt("abgerechnet (Rechnung bestätigt)")}>{tt("Ist")}</th><th className="r" style={ENG}>{tt("Rest")}</th><th className="r" style={ENG}>{an ? tt("% Rest") : "%"}</th>
           </tr></thead>
           <tbody>
             {s.positionen.map((p) => (
@@ -115,7 +116,7 @@ function LosBlock({ s, los, darf, darfNachtrag, onLos, onNachtrag }) {
                 <td className="r tnum" style={ENG}>{de(p.soll)}{p.mengeNT ? <div className="fns">{tt("davon NT")} {de(p.mengeNT)}</div> : null}</td>
                 <td className="r tnum" style={ENG}>{de(p.ist)}</td>
                 <td className="r tnum" style={ENG}>{de(p.rest)}</td>
-                <td className="r tnum" style={ENG}>{pct(p.quote)}</td>
+                <td className="r tnum" style={ENG}>{an ? pct(p.quote == null ? null : 1 - p.quote) : pct(p.quote)}</td>
               </tr>
             ))}
           </tbody>
@@ -152,13 +153,15 @@ function LosBlock({ s, los, darf, darfNachtrag, onLos, onNachtrag }) {
   );
 }
 
-export default function LvLosePanel({ projekt = {}, darf = false, darfNachtrag = false, akteur = null, toast = null }) {
+export default function LvLosePanel({ projekt = {}, darf = false, darfNachtrag = false, akteur = null, toast = null, reiterStart = "cockpit" }) {
   const q = useQuery({ queryKey: LV_QK, queryFn: async () => {
     // Audit 10.11.2026 (baustelle-ln M2) : les Nachträge — la Menge-NT accordée compte dans le Soll et l'alarme.
     const [reg, zuordnung, nachtraege] = await Promise.all([sGet("state:rechnreg", { rows: [] }), sGet(RECHNUNG_ZUORDNUNG_KEY, {}), sGet(NACHTRAG_KEY, [])]);
     return { reg: (reg && reg.rows) || [], zuordnung: zuordnung || {}, nachtraege: Array.isArray(nachtraege) ? nachtraege : [] };
   } });
-  const stand = useMemo(() => projektLvStand(projekt, q.data || { reg: [], zuordnung: {} }), [projekt, q.data]);
+  const an = trackerAn(); const stand = useMemo(() => projektLvStand(projekt, { ...(q.data || { reg: [], zuordnung: {} }), trackerAn: an }), [projekt, q.data, an]);   // T51 W6 : AN → seuil des Parameter du Tracker
+  const [reiter, setReiter] = useState(reiterStart);   // T51 W2b : onglets, AN seulement
+  const tStand = useMemo(() => { if (!an || !stand) return null; try { return trackerStand(projekt, q.data || {}, { heute: heuteIso() }); } catch (e) { return { fehler: String((e && e.message) || e) }; } }, [an, stand, projekt, q.data]);   // un calcul qui casse ne fait pas tomber l'écran : il le dit
   const melde = (t, art) => { if (toast) toast(t, art); };
   const speichern = async (patch) => {
     if (!projekt.id) return false;
@@ -171,7 +174,7 @@ export default function LvLosePanel({ projekt = {}, darf = false, darfNachtrag =
       const { leseWorkbook } = await import("../../../lib/excel.js");   // chunk existant (chargé à la demande) ; lvImport est pur, sans xlsx
       const r = lvAusWorkbook(leseWorkbook(new Uint8Array(await file.arrayBuffer())));
       if (!r.lose.length) { melde(tt("Keine LV-Tabelle gefunden (Spalten Positionen · Kurztext · Preis · Menge - LV)."), "err"); return; }
-      if (!(await speichern((p) => ({ vertrag: { ...(p.vertrag || {}), ...r.vertrag }, lose: loseZusammenfuehren(p.lose || [], r.lose) })))) return;   // audit 11.11 : pas de « importiert » après un refus
+      if (!(await speichern((p) => ({ vertrag: vertragZusammenfuehren(p.vertrag, r.vertrag, an), lose: loseZusammenfuehren(p.lose || [], r.lose, { an }) })))) return;   // audit 11.11 : pas de « importiert » après un refus
       melde(`${r.lose.length} ${tt(r.lose.length === 1 ? "Los importiert" : "Lose importiert")}`);
     } catch (e) { melde(String((e && e.message) || e), "err"); }
   };
@@ -199,10 +202,21 @@ export default function LvLosePanel({ projekt = {}, darf = false, darfNachtrag =
         {(v.vergabeNr || v.massnahme) && <div className="fns">{[v.auftraggeber, v.vergabeNr && `${tt("Vergabe-Nr.")} ${v.vergabeNr}`, v.massnahme].filter(Boolean).join(" · ")}</div>}
         {stand && <div className="fns" data-testid="lv-projekt-summe">{tt("Alle Lose")}: {euro(stand.nachAbrechnung)} / {euro(stand.soll)} · {tt("Rest")} {euro(stand.rest)}{stand.gesamtStufe !== "ok" && stand.gesamtStufe !== "ohne_lv" ? ` · ${tt(WORT[stand.gesamtStufe])}` : ""}</div>}
         {!stand && <div className="hint">{tt("Noch kein LV. Mengenermittlung (xlsx) importieren: ein Blatt je Los.")}</div>}
-        {stand && stand.lose.map((s) => (
+        {an && stand && (
+          <div className="trk-reiter no-print" role="tablist" aria-label={tt("Nachtrag-Tracker")} data-testid="trk-reiter">
+            {[["cockpit", tt("Cockpit")], ...stand.lose.map((s) => [`los:${s.id}`, ((projekt.lose || []).find((l) => l.id === s.id) || {}).kurz || s.projektNr || s.id]), ["alarm", tt("Alarm-Zentrale")], ["lose", tt("LV & Lose")], ["parameter", tt("Parameter")], ["lv", tt("LV")]].map(([id, wort]) => (
+              <button key={id} type="button" role="tab" aria-selected={reiter === id} className={"chip-pick" + (reiter === id ? " on" : "")} data-testid={`trk-reiter-${id}`} onClick={() => setReiter(id)}>{wort}</button>
+            ))}
+          </div>
+        )}
+        {an && tStand && tStand.fehler && reiter.match(/^(cockpit|los:)/) && <div className="hint" role="alert" data-testid="trk-rechenfehler">{tt("Tracker-Berechnung nicht möglich")}: {tStand.fehler}</div>}
+        {an && stand && reiter === "alarm" && <TrackerAlarm projekt={projekt} daten={q.data || { reg: [], zuordnung: {}, nachtraege: [] }} heute={heuteIso()} />}{/* T51 W4 (ba-13) */}
+        {an && tStand && !tStand.fehler && reiter === "cockpit" && <TrackerCockpit projekt={projekt} stand={tStand} onLos={(id) => setReiter(`los:${id}`)} />}
+        {an && tStand && !tStand.fehler && tStand.lose.map((t, i) => reiter === `los:${t.losId}` && <TrackerLos key={t.losId} los={(projekt.lose || []).find((l) => l.id === t.losId) || {}} t={t} rang={i} param={tStand.param} darf={darf} onSpeichern={speichern} />)}
+        {stand && (!an || reiter === "lose") && stand.lose.map((s) => (
           <LosBlock key={s.id} s={s} los={(projekt.lose || []).find((l) => l.id === s.id) || {}} darf={darf} darfNachtrag={darfNachtrag}
-            onLos={losAendern(s.id)} onNachtrag={nachtrag} />
-        ))}
+            onLos={losAendern(s.id)} onNachtrag={nachtrag} an={an} />
+        ))}{an && stand && reiter === "parameter" && <TrackerParameter projekt={projekt} nachtraege={(q.data && q.data.nachtraege) || []} darf={darf} onSpeichern={speichern} />}{an && stand && reiter === "lv" && <TrackerLv projekt={projekt} darf={darf} onSpeichern={speichern} />}{/* T51 W6 : AN seulement — Parameter et LV du Tracker */}
         {darf && (
           <label className="btn-ghost sm no-print" style={{ minHeight: 44, display: "inline-flex", alignItems: "center", cursor: "pointer" }}>
             {tt("Mengenermittlung importieren (xlsx)")}
