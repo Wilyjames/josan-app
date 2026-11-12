@@ -2190,6 +2190,19 @@ export function rueckgabenOhneAusgabe(inventar = [], bewegungen = []) {
   return out;
 }
 
+/** BA-05 · DÉCISION M1 A2 (12.11.2026) — un Verbrauch PLUS GRAND que ce qui
+ *  était dehors est ACCEPTÉ (le chantier consomme parfois sans sortie saisie),
+ *  mais le Lager le VOIT : [{ artikelId, name, baustelle, menge }]. Affichage seul. */
+export function verbrauchOhneAusgabe(inventar = [], bewegungen = []) {
+  const out = [];
+  for (const a of inventar || []) {
+    if (!a) continue;
+    for (const [baustelle, menge] of Object.entries(artikelStand(a, bewegungen).verbrauchUeberDraussen || {}))
+      out.push({ artikelId: a.id, name: a.name || "", baustelle, menge });
+  }
+  return out;
+}
+
 /** Bilan global du suivi (KPIs). */
 export function verfolgungKennzahlen(inventar = [], bewegungen = [], weeks = [], now = new Date(), rueckgaben = []) {
   const offen = offeneRueckgaben(inventar, bewegungen, weeks, now, rueckgaben);
@@ -2201,6 +2214,7 @@ export function verfolgungKennzahlen(inventar = [], bewegungen = [], weeks = [],
     inPruefung: offen.filter((o) => (o.inPruefung || 0) > 0).length,
     // AUD-D09-302 (04.11.2026) : l'excédent de retours, compté à part (jamais soustrait de « draußen »).
     ohneAusgabe: rueckgabenOhneAusgabe(inventar, bewegungen),
+    verbrauchOhneAusgabe: verbrauchOhneAusgabe(inventar, bewegungen),
   };
 }
 
