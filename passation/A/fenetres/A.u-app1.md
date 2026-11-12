@@ -1,4 +1,4 @@
-# A.u-app1 — session_016ocQJbBto8E16FLqaSqETL — 2026-11-12 10:20Z
+# A.u-app1 — session_016ocQJbBto8E16FLqaSqETL — 2026-11-12 12:05Z — PASSÉ à la jumelle M2 (ordre M2 …-xfp0), fenêtre arrêtée
 ## Rôle et fichiers dont je suis le seul auteur
 Fenêtre de A.chef-uniques (session_016ocQJbAK3xyVBTf2pLvKnF). Poste : src/legacy/App.jsx, par remplacements seuls (wc 22520).
 Seul auteur de : src/__tests__/u-app1-*-1111/ (dont u-app1-1111/_app.js), src/__tests__/t36/ (E1/E2 + _analyse.js + fixtures), src/__tests__/_quelle.js, src/modules/stammdaten/StammdatenSchirm.jsx, docs/t36/STAMMDATEN-AUS-APP-JSX.md.
@@ -10,10 +10,12 @@ Seul auteur de : src/__tests__/u-app1-*-1111/ (dont u-app1-1111/_app.js), src/__
   · E1 (texte, sources) et E2 (SSR, 8 cas) verts ; 94 lecteurs et 13 registres transposés ; dispense design-stamm-5 posée.
   · 8 bancs navigateur rejoués par A.chef-uniques sur @ed19cb6e48 : 38/38. Rapport : docs/t36/STAMMDATEN-AUS-APP-JSX.md. Pas en train.
 - Plus tôt (11.11), en attente de train : j @a00889dcc4 · wochejahr @f2a35d32b1 · hotfix-krank-offline @9145b87255 · f @806a725da7 · zero-rouge @002af712a6.
-## EN COURS
-- T36 Stammdaten : la suite complète non navigateur tourne sur @ed19cb6e48 (worktree scratchpad/wd, tâche de fond, sortie scratchpad/t36-voll.json et t36-voll-rot.txt, ≥ 50 min).
-  Commande : cd scratchpad/wd && env -u VITE_SUPABASE_URL_PRODUKTION -u VITE_SUPABASE_KEY_PRODUKTION -u VITE_SUPABASE_URL_STAGING -u VITE_SUPABASE_KEY_STAGING npx vitest run --maxWorkers=4 --exclude <les 136 bancs chromium/playwright> --exclude='**/*browser*' --reporter=json --outputFile=…
-  Ensuite : committer la ligne « rejoués 10:1xZ » du rapport (docs/t36, modifiée et non committée dans wd), puis RENDU final à A.chef-uniques.
+## EN COURS (arrêté à 12:05Z pour la passation)
+- T36 Stammdaten : a/t36-1112 @c1979c3b8d (poussée, propre ; depuis ed19cb6e48, seul le rapport docs/t36 a changé). Tout est fait sauf la SUITE COMPLÈTE non navigateur, qui reste à jouer :
+  · la passe d'un bloc a été tuée par mon délai de 7000 s (> 2 h à 4 workers), aucun FAIL vu dans le log ;
+  · la passe en 3 tranches (scratchpad/shard.sh : --shard i/3, dist/ supprimé entre les tranches) a été arrêtée pendant la tranche 1 par la passation ; aucun résultat.
+  · ATTENTION : un banc de la suite fait un vite build et crée dist/ dans le worktree ; le supprimer après chaque passe.
+- Prochaine étape : jouer la suite (ou la laisser à la porte du train 35), puis RENDU final T36 à A.chef-uniques ; les 8 bancs navigateur sont déjà verts (38/38 sur @ed19cb6e48, joués par A.chef-uniques).
 ## À FAIRE ensuite
 1. T36 : RENDU final Stammdaten (dès la fin de la suite).
 2. T36 : MaPlan (App.jsx l.20492), même plan (i)–(v).
