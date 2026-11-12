@@ -28,7 +28,7 @@ const FOND = [".hinweis-row", ".addr-row", ".kmauto", ".wm-fn", ".stk .st-warnhi
   ".wm-dup-zurueck", ".wm-spur.s-S", ".wm-band-tag.wm-zl-deckung", ".sd-zahl", ".kfs-umweg.miss", ".ma-mat-history-row>span.raus",
   ".wax-tag.sent", ".wax-sentchip", ".conf-badge", ".kfs-dot.done i", ".rg-vs", ".dok-zahl.voll", ".wm-spur.s-F", ".ma-mat-history-row>span.rein",
   ".mcell.tot", ".sumcol", ".lm-row:hover td", ".kf-ocr.laeuft", "button.ki-reset", ".prog-card", ".mat-pruef-foto", "tr.klickbar:hover>td",
-  ".dz-vorschau-bild", ".dz-vorschau-pdf", ".dok-zahl", ".dka-frei", ".dka-zeile-leer td", ".wm-zl-neu", ".wm-tag-knopf.we",
+  ".dz-vorschau-bild", ".dz-vorschau-pdf", ".dok-zahl", ".dka-frei", ".dka-zeile-leer td", ".wm-zl-neu",
   ".k2-detail", ".kf-ocr", ".wm-band-tag.wm-zl-rund", ".ma-mat-card-icon",
   ".antr-btns button", ".mp button", ".kf-abzug", ".ed-in"];
 // texte sombre en dur → encre du thème
@@ -68,6 +68,10 @@ describe("hotfix dark (reste) · chaque surface relevée suit le thème sombre, 
     const ohneF4 = f4 < 0 ? DUNKEL_CSS : DUNKEL_CSS.slice(0, f4);   // le bloc de smart-f4 est le dernier de la feuille
     const sels = [...ohneF4.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{/g)].flatMap((m) => m[1].split(",").map((s) => s.replace(/\s+/g, " ").trim()));
     expect([...new Set(sels.filter((s) => /\.lnp/.test(s)))].sort()).toEqual(["[data-theme=dark] .lnp-uebergang", "[data-theme=dark] .lnp-zahl", "[data-theme=dark] .lnp-zahl b"]);
+  });
+  it("⑦ wm-tag-knopf (et .we) reste au 35 : un fond sombre sans son texte donnait 1,05:1 (chef-preuves, 375 /plan)", () => {
+    const a = DUNKEL_CSS.lastIndexOf("/*", DUNKEL_CSS.indexOf("HOTFIX DU PROPRIÉTAIRE")), b = DUNKEL_CSS.indexOf("/* ---- fin HOTFIX DARK (reste)");
+    expect(DUNKEL_CSS.slice(a, b).replace(/\/\*[\s\S]*?\*\//g, "")).not.toMatch(/wm-tag-knopf/);
   });
   it("⑥ le sous-titre du Bereich actif (fond or --rf-gold) prend l'encre nuit, pas --nacht-dunst (1,31:1 mesuré) ; la rangée du téléphone, sans fond, garde un gris du thème", () => {
     const t = REFONTE_SZENE_CSS.replace(/\/\*[\s\S]*?\*\//g, "");
