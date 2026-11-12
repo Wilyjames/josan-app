@@ -35,7 +35,7 @@ import { baustellenAdresse } from "../lib/baustellen-adresse.js";
 import { LANG, tt, ttSatz, ttFor, activeLocale } from "../i18n.js"; import { fehlerKlartext } from "../lib/fehlerKlartext.js"; import { LeerOderFehler, LeseFehlerHinweis } from "../components/LeseFehler.jsx"; import { leseFehlerRelesenSetzen } from "../lib/leseFehler.js";   // 30.10 G7/G6
 import { supabase } from "../supabase.js";
 import { eigeneUnterweisungen } from "../lib/eigene-unterweisungen.js";
-import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, montagVonWeekTag, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel, heuteIso, zukunftAnker, zukunftsWochen, monatsLeiste, berlinDatum, berlinTag, berlinTageDiff, berlinZeit, anzeigeTag } from "../lib/dates.js";
+import { DAYS, DAYS_S, isoWeek, isoJahr, dateLabel, isoDay, weekTagFor, montagVonWeekTag, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel, heuteIso, zukunftAnker, zukunftsWochen, monatsLeiste, berlinDatum, berlinTag, berlinTageDiff, berlinZeit, anzeigeTag } from "../lib/dates.js";
 // 05.09.2026 · S38 (KONF2) — `akteurPerson` : la garde « un rôle n'est jamais
 // un auteur » (n°159) vit dans lib/verlauf.js, pas chez ses appelants. La
 // procuration du Schichttausch doit NOMMER qui inscrit ; elle lit ce nom à la
@@ -2594,11 +2594,11 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   //  qu'elle ne protège. On REFUSE ce qu'on ne sait pas représenter, et on dit
   //  pourquoi — « un refus exige son motif », et le motif doit être vrai.
   // ============================================================
-  const JAHR_MIN=2000,JAHR_MAX=2099;   // ce que deux chiffres désignent sans ambiguïté
+  const JAHR_MIN=2000,JAHR_MAX=2099; const jahrFrei=useRef(null);   // ce que deux chiffres désignent sans ambiguïté
   const addWeek=(mondayStr)=>{const m=new Date(mondayStr);m.setHours(0,0,0,0);if(!isNaN(m))m.setDate(m.getDate()-((m.getDay()+6)%7));
     if(isNaN(m))return "ungueltig";
     const j=m.getFullYear();
-    if(j<JAHR_MIN||j>JAHR_MAX)return "jahr";
+    if(j<JAHR_MIN||j>JAHR_MAX)return "jahr"; if(jahrFrei.current!==mondayStr&&(kastenKarte()||{})["plan:woche_jahr_garde"]==="ein"){const h=new Date();h.setHours(0,0,0,0);const vor=new Date(h),nach=new Date(h);vor.setFullYear(h.getFullYear()-1);nach.setFullYear(h.getFullYear()+1);if(m<vor||m>nach){frage({titel:tt("Woche mehr als 12 Monate entfernt"),text:`${tt("Jahr")} ${isoJahr(m)} · KW ${isoWeek(m)} — ${tt("Tippfehler im Jahr? Die Woche liegt mehr als 12 Monate vom heutigen Tag entfernt.")}`,okLabel:tt("Ja, Woche anlegen"),gefahr:false}).then(ok=>{if(!ok)return;jahrFrei.current=mondayStr;let r;try{r=addWeek(mondayStr);}finally{jahrFrei.current=null;}if(r==="ok")toast(tt("Woche angelegt"));else toast(tt("Woche existiert schon"),"warn");},()=>{});return "frage";}}   /* train 34 (A, enquête M2 dbik : la semaine 2056 née d’une faute de frappe) · read_from["plan:woche_jahr_garde"] : à plus de 12 mois, on DEMANDE (année + KW), on ne bloque pas ; AUS = comme avant */
     const w={tag:weekTagFor(m),monday:m.toISOString(),blocks:[]};
     const created=!((frisch.current.weeks||[]).some(x=>x&&x.tag===w.tag));
     setData(d=>{if((d?.weeks||[]).some(x=>x.tag===w.tag))return d;
@@ -7770,7 +7770,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         const r=addWeek(newMon);
         if(r==="ok")toast(tt("Woche angelegt"));
         else if(r==="jahr")toast(tt("Nur Jahre von 2000 bis 2099 — die Wochen-Nummer trägt zwei Ziffern."),"warn");
-        else if(r==="ungueltig")toast(tt("Kein gültiges Datum"),"warn");
+        else if(r==="ungueltig")toast(tt("Kein gültiges Datum"),"warn"); else if(r==="frage"){/* plan:woche_jahr_garde : la question est posée, sa réponse dit la suite */}
         else toast(tt("Woche existiert schon"),"warn");}}>{tt("Woche anlegen")}</button></div>
     <div className="hint" style={{marginTop:12}}>{tt("Datum = Montag. Die Planung geschieht direkt in der App — ein Excel-Import bleibt optional.")}</div></Empty>);
 
@@ -11154,7 +11154,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
           const r=addWeek(newMon);
           if(r==="ok")toast(tt("Woche angelegt"));
           else if(r==="jahr")toast(tt("Nur Jahre von 2000 bis 2099 — die Wochen-Nummer trägt zwei Ziffern."),"warn");
-          else if(r==="ungueltig")toast(tt("Kein gültiges Datum"),"warn");
+          else if(r==="ungueltig")toast(tt("Kein gültiges Datum"),"warn"); else if(r==="frage"){/* plan:woche_jahr_garde */}
           else toast(tt("Woche existiert schon"),"warn");
           setNewMon("");}}>{tt("+ Woche")}</button></div>}
     </div>
