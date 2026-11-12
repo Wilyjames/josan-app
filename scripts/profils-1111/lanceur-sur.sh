@@ -16,10 +16,17 @@
 #     échappe au compte. Lancer vitest par `node node_modules/vitest/vitest.mjs run …` ;
 #   ④ GARDE : avant de lancer, s'il reste une variable *proxy* qui vise autre chose que 127.0.0.1:$PIEGE_PORT
 #     (le proxy du conteneur écoute AUSSI sur 127.0.0.1, sur un autre port) → REFUSÉ (code 2).
+#   ⑤ (relecture chef-serveur-2) R1 NODE_USE_ENV_PROXY=1 : sans lui, fetch()/https de node 22 IGNORENT HTTPS_PROXY
+#     (supabase-js sortait en direct, faux zéro) ; R2 port libre tiré au hasard, piège attendu par la preuve « prêt »
+#     (son PID), refus si port pris ou piège mort ; R3 TOUTES les VITE_SUPABASE* et SUPABASE_* retirées.
+#   Limite (R4) : le refus de npx ne lit que la commande lancée ; un « env npx » ou un script qui appelle npx passe,
+#     mais npm est hors ligne (②) : rien ne se télécharge.
 #   Banc : src/__tests__/piege-proxys-1112/lanceur-proxys.test.js
 # ATTENTION : src/supabase.js porte l'hôte de prod en dur comme repli ; ce lanceur ne remplace pas ?demo / PGlite / hôte *.staging.localhost.
 # Usage : scripts/profils-1111/lanceur-sur.sh <commande…>     (PIEGE_PORT, PIEGE_LOG facultatifs)
-D=$(cd "$(dirname "$0")" && pwd); P=${PIEGE_PORT:-18999}; L=${PIEGE_LOG:-/tmp/piege-$$.log}
+D=$(cd "$(dirname "$0")" && pwd); L=${PIEGE_LOG:-/tmp/piege-$$.log}
+# R2 : port libre tiré par le système (sauf PIEGE_PORT imposé)
+P=${PIEGE_PORT:-$(node -e 'const s=require("net").createServer();s.listen(0,"127.0.0.1",()=>{process.stdout.write(String(s.address().port));s.close()})')}
 
 # ③ refus des lanceurs de paquets, AVANT tout (rien ne part, pas de piège à monter)
 b=$(basename -- "${1:-}")
@@ -40,9 +47,12 @@ export CLOUDSDK_PROXY_TYPE=http CLOUDSDK_PROXY_ADDRESS=127.0.0.1 CLOUDSDK_PROXY_
 for v in JAVA_TOOL_OPTIONS JAVA_OPTS _JAVA_OPTIONS; do
   case "${!v:-}" in *[Pp]roxy*) export "$v=-Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=$P -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=$P -Dhttp.nonProxyHosts=localhost|127.0.0.1" ;; esac
 done
+# R1 : node 22 n'applique HTTPS_PROXY à fetch()/https QUE avec ce drapeau (① l'a retiré : on le repose)
+export NODE_USE_ENV_PROXY=1
 # ② gestionnaires de paquets hors ligne
 export npm_config_offline=true YARN_ENABLE_OFFLINE_MODE=1
-unset VITE_SUPABASE_URL_PRODUKTION VITE_SUPABASE_KEY_PRODUKTION VITE_SUPABASE_URL_STAGING VITE_SUPABASE_KEY_STAGING VITE_SUPABASE_URL VITE_SUPABASE_KEY
+# R3 : TOUTES les variables Supabase (VITE_SUPABASE*, SUPABASE_* : clé de service, jeton d'accès…)
+for v in $(compgen -e); do case "$v" in VITE_SUPABASE*|SUPABASE_*) unset "$v" ;; esac; done
 
 # ④ garde : aucune variable *proxy* (ni java) ne vise un autre hôte que le piège ; aucune valeur n'est imprimée
 reste=$(PIEGE_P=$P node -e '
@@ -67,7 +77,11 @@ for(const[k,v]of Object.entries(process.env)){
 process.stdout.write(bad.join(" "));')
 if [ -n "$reste" ]; then echo "lanceur-sur : REFUSÉ — variables proxy hors piège : $reste" >&2; exit 2; fi
 
-: > "$L"
-node "$D/proxy-piege.mjs" "$P" "$L" & PP=$!; sleep 1
+: > "$L"; rm -f "$L.pret"
+node "$D/proxy-piege.mjs" "$P" "$L" & PP=$!
+for _ in $(seq 1 100); do [ -s "$L.pret" ] && break; kill -0 $PP 2>/dev/null || break; sleep 0.05; done
+if [ "$(cat "$L.pret" 2>/dev/null)" != "$PP" ] || ! kill -0 $PP 2>/dev/null; then
+  echo "lanceur-sur : REFUSÉ — le piège n'écoute pas sur 127.0.0.1:$P (port pris ou piège mort)" >&2; kill $PP 2>/dev/null; exit 2
+fi
 "$@"; c=$?
-kill $PP 2>/dev/null; wait $PP 2>/dev/null; n=$(wc -l < "$L"); echo "tentatives sortantes : $n"; [ "$n" -gt 0 ] && cut -d' ' -f2- "$L" | sort | uniq -c | head -20; exit $c
+kill $PP 2>/dev/null; wait $PP 2>/dev/null; rm -f "$L.pret"; n=$(wc -l < "$L"); echo "tentatives sortantes : $n"; [ "$n" -gt 0 ] && cut -d' ' -f2- "$L" | sort | uniq -c | head -20; exit $c

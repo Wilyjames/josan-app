@@ -10,7 +10,8 @@
 //  Aucun navigateur, aucune sortie hors de 127.0.0.1.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { spawnSync } from "node:child_process";
+import { spawnSync, spawn } from "node:child_process";
+import net from "node:net";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -33,6 +34,7 @@ function lancer(args, extra = {}) {
   const sale = Object.fromEntries(OUTILS.map((n) => [n, ETRANGER]));
   const env = { ...process.env, ...sale, ELECTRON_GET_USE_PROXY: "1", CLOUDSDK_PROXY_ADDRESS: "127.0.0.1", CLOUDSDK_PROXY_PORT: "3128",
     JAVA_TOOL_OPTIONS: "-Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=3128", AUTRE_OUTIL_PROXY_URL: ETRANGER, PIEGE_PORT: String(p), PIEGE_LOG: log, PATH: `${CALES}:${process.env.PATH}`, ...extra };
+  for (const [k, v] of Object.entries(env)) if (v === undefined) delete env[k];
   const r = spawnSync("bash", [LANCEUR, ...args], { env, encoding: "utf8", timeout: 60000 });
   const sortie = `${r.stdout || ""}\n${r.stderr || ""}`;
   const n = Number((/tentatives sortantes : (\d+)/.exec(sortie) || [])[1] ?? -1);
@@ -65,6 +67,51 @@ describe("lanceur-piège · les proxys des OUTILS vont au piège", () => {
       expect(r.sortie).not.toMatch(/tentatives sortantes/);
     });
   }
+
+  // ---- relecture chef-serveur-2 (…q7kg) ----
+  it("R1 · fetch() de node passe par le piège (NODE_USE_ENV_PROXY=1 reposé) : compté, jamais en direct", () => {
+    const r = lancer([process.execPath, "-e", "fetch('https://x.invalid/').then(()=>console.log('FETCH-OK'),e=>console.log('FETCH-ERR '+(e.cause&&e.cause.code||e.message)))"],
+      { NODE_USE_ENV_PROXY: undefined });
+    expect(r.sortie, r.sortie).not.toMatch(/ENOTFOUND/);
+    expect(r.n, "le piège compte le fetch").toBeGreaterThanOrEqual(1);
+  });
+
+  it("R1 · https.get de node passe par le piège : compté", () => {
+    const r = lancer([process.execPath, "-e", "require('https').get('https://x.invalid/',()=>{}).on('error',e=>console.log('GET-ERR '+e.code))"]);
+    expect(r.sortie, r.sortie).not.toMatch(/ENOTFOUND/);
+    expect(r.n).toBeGreaterThanOrEqual(1);
+  });
+
+  it("R2 · port du piège déjà pris → REFUSÉ (code 2), la commande ne tourne pas", async () => {
+    const pris = net.createServer(); await new Promise((ok) => pris.listen(0, "127.0.0.1", ok));
+    const p = pris.address().port;
+    try {
+      const r = lancer([process.execPath, "-e", "console.log('COMMANDE-LANCEE')"], { PIEGE_PORT: String(p) });
+      expect(r.statut).toBe(2);
+      expect(r.sortie).toMatch(/REFUSÉ/);
+      expect(r.sortie).not.toMatch(/COMMANDE-LANCEE/);
+    } finally { pris.close(); }
+  });
+
+  it("R2 · sans PIEGE_PORT : port libre au hasard, deux courses EN MÊME TEMPS comptent chacune la leur", async () => {
+    const une = (tag) => new Promise((ok) => {
+      const env = { ...process.env, PATH: `${CALES}:${process.env.PATH}`, PIEGE_LOG: path.join(fs.mkdtempSync(path.join(os.tmpdir(), "piege-banc-")), "p.log") };
+      delete env.PIEGE_PORT;
+      const c = spawn("bash", [LANCEUR, process.execPath, "-e", `setTimeout(()=>fetch('https://${tag}.invalid/').catch(()=>{}),300)`], { env });
+      let o = ""; c.stdout.on("data", (d) => { o += d; }); c.stderr.on("data", (d) => { o += d; });
+      c.on("close", (code) => ok({ code, o, n: Number((/tentatives sortantes : (\d+)/.exec(o) || [])[1] ?? -1) }));
+    });
+    const [a, b] = await Promise.all([une("a"), une("b")]);
+    expect([a.code, b.code]).toEqual([0, 0]);
+    expect([a.n, b.n]).toEqual([1, 1]);
+    expect(a.o).toMatch(/a\.invalid/); expect(b.o).toMatch(/b\.invalid/);
+  }, 60000);
+
+  it("R3 · TOUTES les variables Supabase sont retirées (clé de service, jeton d'accès, VITE_SUPABASE_* d'un autre nom)", () => {
+    const r = lancer([process.execPath, "-e", "console.log('SUPA '+JSON.stringify(Object.keys(process.env).filter(k=>/SUPABASE/.test(k))))"],
+      { SUPABASE_SERVICE_ROLE_KEY: "faux", SUPABASE_ACCESS_TOKEN: "faux", VITE_SUPABASE_URL_AUTRE: "http://127.0.0.1:9", VITE_SUPABASE_URL_PRODUKTION: "http://127.0.0.1:9" });
+    expect(r.sortie).toMatch(/SUPA \[\]/);
+  });
 
   it("témoin : une commande sans réseau passe, code de sortie rendu, zéro tentative", () => {
     const r = lancer([process.execPath, "-e", "process.exit(7)"]);
