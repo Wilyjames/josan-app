@@ -1,7 +1,7 @@
 # Interrupteur · `read_from["chat:nach_abschluss"]` — le fil d'une Baustelle terminée s'écrit encore N jours (T11)
 
 > M1.ba-12, 12.11.2026, branche `m1/ba-12-t11-1112`. Concept `coord/bus-1111:travail/concepts/T11.md` (validé par le propriétaire).
-> Migration `supabase/migrations/<numéro donné par A>_t11_chat_nach_abschluss.sql`. **Standard AUS. Ce document ne bascule rien.** Seul A bascule, staging d'abord.
+> Migration `supabase/migrations/20261112418440_t11_chat_nach_abschluss.sql`. **Standard AUS. Ce document ne bascule rien.** Seul A bascule, staging d'abord.
 
 ## Clés
 - `app_config.read_from["chat:nach_abschluss"]` : `"ein"` = EIN ; absente ou toute autre valeur = AUS.
