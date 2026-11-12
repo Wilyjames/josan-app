@@ -1076,6 +1076,15 @@
    "valeur_ein": "an",
    "fiche": "docs/schalter/komm-zuruecknehmen.md",
    "migration": "20261112418500_komm_zuruecknehmen_nur_autor.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fuhrpark:protokoll_datum",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fuhrpark-protokoll-datum.md",
+   "migration": "20261112418510_t08_fuhrpark_protokoll_datum.sql"
   }
  ]
 }
