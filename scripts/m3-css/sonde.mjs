@@ -109,7 +109,9 @@ const OG_LISTE = (sel) => {
   const label = (e) => { const c = e.cloneNode(true); const puces = c.querySelectorAll('[class*="zahl"],[class*="zaehler"],[class*="chip"],[class*="badge"],[class*="count"],[class*="pill"],sup'); puces.forEach((x) => x.remove()); const roh = (e.textContent || "").replace(/\s+/g, " ").trim(); let t = (c.textContent || "").replace(/\s+/g, " ").trim() || roh; /* chiffres COLLÉS au mot (« Heute5 ») = compteur ; « KW 45 » garde son nombre */ t = t.replace(/([^\d\s])\d+$/, "$1").trim(); return t.slice(0, 30) || roh.slice(0, 30); };
   const clef = (e) => ATTR.filter((a) => e.hasAttribute(a)).map((a) => a + "=" + e.getAttribute(a)).join("&");
   const vus = new Set(); const r = [];
-  [...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length).forEach((e, i) => { const l = label(e); const k = clef(e) || "t:" + l; if (!l || vus.has(k)) return; vus.add(k); r.push({ k, label: l, rang: i }); });
+  /* 12.11 (M3.audit-gf) : barres à DEUX niveaux (kraftstoff modulPremium.js:117, ln lnModul.js:24) — au pointeur fin les onglets
+     des autres groupes sont display:none ; ils restent atteignables (clic du groupe) : on les prend aussi, le clic les fait peindre. */
+  [...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length || e.hasAttribute("data-gruppe")).forEach((e, i) => { const l = label(e); const k = clef(e) || "t:" + l; if (!l || vus.has(k)) return; vus.add(k); r.push({ k, label: l, rang: i }); });
   // deux onglets distincts au même libellé ne doivent pas écrire la même case (M3.audit-dispo) : « Alle », « Alle #2 »
   const zahl = {}; for (const o of r) { zahl[o.label] = (zahl[o.label] || 0) + 1; if (zahl[o.label] > 1) o.name = o.label + " #" + zahl[o.label]; else o.name = o.label; }
   return r;
@@ -118,7 +120,7 @@ const OG_KLICK = ([sel, o]) => {
   const ATTR = ["data-anker", "data-testid", "data-a", "data-horizont", "data-stapel", "data-v", "data-gruppe", "data-periode", "data-woche", "data-code"];
   const label = (e) => { const c = e.cloneNode(true); const puces = c.querySelectorAll('[class*="zahl"],[class*="zaehler"],[class*="chip"],[class*="badge"],[class*="count"],[class*="pill"],sup'); puces.forEach((x) => x.remove()); const roh = (e.textContent || "").replace(/\s+/g, " ").trim(); let t = (c.textContent || "").replace(/\s+/g, " ").trim() || roh; /* chiffres COLLÉS au mot (« Heute5 ») = compteur ; « KW 45 » garde son nombre */ t = t.replace(/([^\d\s])\d+$/, "$1").trim(); return t.slice(0, 30) || roh.slice(0, 30); };
   const clef = (e) => ATTR.filter((a) => e.hasAttribute(a)).map((a) => a + "=" + e.getAttribute(a)).join("&");
-  const tous = [...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length);
+  const tous = [...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length || e.hasAttribute("data-gruppe"));
   const el = tous.find((e) => (clef(e) || "t:" + label(e)) === o.k) || tous.find((e) => label(e) === o.label) || tous[o.rang];
   if (!el) return false; el.click(); return true;
 };
@@ -145,7 +147,8 @@ async function lauf(profil, theme, touch, breiten) {
   const fehlt = (view, fait, e) => { for (const breite of breiten) if (!fait.has(breite)) schreib.write(JSON.stringify({ profil, theme, view, breite, touch, fehler: String(e.message || e).slice(0, 200) }) + "\n"); };
   const neu = async () => { try { await ctx.close(); } catch { /* déjà fermé */ } ({ ctx, page } = await oeffnen(profil, theme, touch)); };
   // --onglets : les onglets internes de l'écran ([role=tab] hors menu latéral et barre MA), un par un → case « écran›onglet »
-  const ONGLETS_SEL = '[role="tab"]:not(.side *):not([data-anker^="ma-tab-"])';
+  // 12.11 : + les bandes de « Reiter » sans role=tab (ln : .ln-reiter>button) — sinon les sous-écrans LN ne sont jamais mesurés.
+  const ONGLETS_SEL = '[role="tab"]:not(.side *):not([data-anker^="ma-tab-"]), [class*="reiter"]>button:not([role="tab"]):not(.side *)';
   for (const view of views) {
     const fait = new Set();
     let onglets = [];
