@@ -517,7 +517,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
       )}
       {offen && darfEntscheiden && hinweise.length > 0 && (
         <div className="kf-abl" role="alert" data-anker="kraftstoff.anfrage.fahrer-hinweis"
-          style={{ background: "var(--kf-hinweis-fl, #FFF6E9)", color: "var(--kf-hinweis-tx, #8A4B00)" }}>
+          style={{ background: "#FFF6E9", color: "#8A4B00" }}>
           {hinweise.map((h) => <div key={h.code}>⚠ {tt(h.text)}</div>)}
         </div>
       )}
@@ -536,7 +536,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
               data-anker="kraftstoff.anfrage.ablehnen" onClick={() => setModus("ablehnen")}>✕ {tt("Ablehnen")}</button>
           </>}
           {modus === "annehmen" && <div className="kf-lt-form">
-            {ohneFahrzeug && <div className="kf-abl" role="note" data-anker="kraftstoff.anfrage.kein-fahrzeug.hinweis" style={{ background: "var(--kf-hinweis-fl, #FFF6E9)", color: "var(--kf-hinweis-tx, #8A4B00)" }}>⚠ {ohneFahrzeugText}</div>}
+            {ohneFahrzeug && <div className="kf-abl" role="note" data-anker="kraftstoff.anfrage.kein-fahrzeug.hinweis" style={{ background: "#FFF6E9", color: "#8A4B00" }}>⚠ {ohneFahrzeugText}</div>}
             <FreigabeFahrten anfrage={a} wahl={fahrtWahl} onChange={(w, nb) => { setFahrtWahl(w); if (nb != null) setBetrag(String(nb)); }} />{(a.baustellen && a.baustellen.length > 1) && <>
               <label className="lbl">{tt("Kraftstoff freigeben für (Baustellen einschränken):")}</label>
               {a.baustellen.map((bb) => (
@@ -552,7 +552,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
               const vs = a.betragVorschlag;
               const diff = (b >= 0 && vs != null) ? Math.round((b - vs) * 100) / 100 : null;
               if (diff == null || Math.abs(diff) < 0.005) return null;
-              return <div className="kf-abl" style={{ background: "var(--kf-hinweis-fl, #FFF6E9)", color: "var(--kf-hinweis-tx, #8A4B00)" }}>
+              return <div className="kf-abl" style={{ background: "#FFF6E9", color: "#8A4B00" }}>
                 ⚠ {tt("Abweichung zum Vorschlag")}: {diff > 0 ? "+" : ""}{euro(diff)} — {tt("bitte unten begründen (für Teamleitung/GF/Administrator sichtbar).")}
               </div>;
             })()}

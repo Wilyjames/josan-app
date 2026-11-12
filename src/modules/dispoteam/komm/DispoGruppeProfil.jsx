@@ -56,7 +56,7 @@ export default function DispoGruppeProfil({ profil, onSpeichern, onZu, toast = n
 
         <span className="lbl">{tt("Gruppenbild")}</span>
         <div className="tg-bild-zeile">
-          {bild ? <span className="av grp km-av-foto" style={{ backgroundImage: "url(" + bild + ")", backgroundSize: "cover", backgroundPosition: "center", backgroundColor: "var(--flaeche)" }} role="img" aria-label={tt("Gruppenbild")} />
+          {bild ? <span className="av grp km-av-foto" style={{ backgroundImage: "url(" + bild + ")", backgroundSize: "cover", backgroundPosition: "center", backgroundColor: "#fff" }} role="img" aria-label={tt("Gruppenbild")} />
             : <span className="av grp" aria-hidden="true" />}
           <label className="tg-knopf tg-datei">{tt("Gruppenbild wählen")}
             <input type="file" accept="image/png,image/jpeg,image/webp" data-anker="team.dispogruppe.bild"

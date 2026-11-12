@@ -9,12 +9,6 @@
 //  thème clair ne change pas d'un pixel. Rien ne touche aux barres.
 // ============================================================
 export const DUNKEL_CSS = `
-/* 12.11.2026 · M2.reste-partiel — HOTFIX SOMBRE, STYLES EN LIGNE (m2/hotfix-dark-inline-1112). Quatre jetons
-   SOMBRES SEULEMENT : en clair, le style en ligne retombe sur son repli var(--…, ancienne couleur), donc
-   aucun pixel ne bouge. Hors impression : le bloc print de styles.js remet le clair, ces jetons ne le
-   défont pas. Valeurs = jetons sombres existants (--st-warn-fl/--st-warn ; --akzent-weich/--akzent-tx).
-   Utilisés : LeitstandAnfragen (notes kf-abl), App.jsx (wchip des jours fériés). Banc : m2-hotfix-dark-1112. */
-@media not print{[data-theme=dark]{--kf-hinweis-fl:#2E2213;--kf-hinweis-tx:#D9A05B;--feiertag-fl:#26221A;--feiertag-tx:#D4BC85}}
 [data-theme=dark] .jd-g-tun,[data-theme=dark] .ef-btn-stark,[data-theme=dark] .pa2-btn-stark{background:var(--akzent);border-color:var(--akzent);color:var(--akzent-tinte)}
 [data-theme=dark] .jd-g-tun:hover,[data-theme=dark] .ef-btn-stark:hover:not(:disabled){background:var(--akzent);border-color:var(--akzent);opacity:.9}
 [data-theme=dark] .wchip.red{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
