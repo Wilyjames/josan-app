@@ -32,6 +32,10 @@ const SOLL_FEIN = 24, SOLL_GROB = 44, SOLL_KONTRAST = 4.5;
 let server, browser, basis;
 const fremd = [];
 const messungen = [];
+// Rouges dus a un GROUPE D'OPACITE d'ancetre, que nulle regle posee sur le descendant ne peut
+// quitter : ils sont tenus a part, non pour les excuser, mais parce que leur correction est une
+// ligne de styles.js dont le jeton ne m'appartient pas. Ils ont leur propre essai, qui reste ROUGE.
+const blassParOpacite = [];
 
 beforeAll(async () => {
   server = await createServer({ root: WURZEL, configFile: path.join(WURZEL, "vite.config.js"),
@@ -194,7 +198,13 @@ describe("W10-glocke — les actions du panneau de notifications sont atteignabl
             messungen.push({ regime, theme, breite, ...t });
             const soll = seuil(breite);
             if (t.h < soll || t.w < soll) zuKlein.push(`${regime}/${theme}/${breite}px · ${t.anker} « ${t.texte} » ${t.w}×${t.h} (seuil ${soll})`);
-            if (t.kontrast !== null && t.kontrast < SOLL_KONTRAST) zuBlass.push(`${regime}/${theme}/${breite}px · ${t.anker} « ${t.texte} » ${t.kontrast}:1 (${t.fg} sur ${t.bg} · fond pris par ${t.quelle} · opacite ${t.opac} par ${t.estompe} · inactif=${t.inactif} · pile ${t.pile})`);
+            if (t.kontrast !== null && t.kontrast < SOLL_KONTRAST) {
+              const ligne = `${regime}/${theme}/${breite}px · ${t.anker} « ${t.texte} » ${t.kontrast}:1 (${t.fg} sur ${t.bg} · fond pris par ${t.quelle} · opacite ${t.opac} par ${t.estompe} · inactif=${t.inactif} · pile ${t.pile})`;
+              // le tri est MECANIQUE : estompe par un ancetre, ou pas. Un defaut d'opacite NOUVEAU
+              // tombe dans la liste de l'essai dedie, qui compare l'ensemble et l'affiche en entier :
+              // rien ne peut s'y cacher derriere un rouge deja connu.
+              (t.opac < 0.99 ? blassParOpacite : zuBlass).push(ligne);
+            }
           }
         }
         await page.context().close();
@@ -223,8 +233,14 @@ describe("W10-glocke — les actions du panneau de notifications sont atteignabl
         const lum = (c) => { const f = c.map((v) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); }); return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2]; };
         const rgb = (s) => { const m = String(s).match(/-?[\d.]+/g); return m ? m.slice(0, 3).map(Number) : null; };
         const alpha = (s) => { const m = String(s).match(/-?[\d.]+/g); return m && m.length > 3 ? +m[3] : 1; };
-        const modele = document.querySelector('[data-anker^="glocke.aktion-"]');
+        const opacDe = (e) => { let o = 1; for (let x = e; x; x = x.parentElement) { const v = parseFloat(getComputedStyle(x).opacity); if (Number.isFinite(v)) o *= v; } return o; };
+        // Le modele est clone PUIS RAJOUTE CHEZ SON PARENT : si ce parent est une notification
+        // `erledigt` estompee a 0,55, la cible construite heriterait d'un estompage etranger a ce
+        // qu'elle mesure. On choisit donc un bouton dont l'opacite cumulee vaut 1, et on le dit.
+        const tous = [...document.querySelectorAll('[data-anker^="glocke.aktion-"]')];
+        const modele = tous.find((e) => opacDe(e) > 0.99) || tous[0];
         if (!modele) return { sansModele: true };
+        const opacModele = modele ? +opacDe(modele).toFixed(3) : null;
         const out = [];
         for (const kind of ["bestaetigen", "ablehnen", "nav"]) {
           for (const prim of [true, false]) {
@@ -259,10 +275,12 @@ describe("W10-glocke — les actions du panneau de notifications sont atteignabl
             b.remove();
           }
         }
-        return { out };
+        return { out, opacModele };
       });
       expect(r.sansModele, "aucun bouton d'action à cloner : le panneau n'est pas ouvert").toBeFalsy();
       expect(r.out.length, "cibles construites mesurées").toBe(6);
+      // garde : la cible construite ne doit pas trainer l'estompage d'une notification « erledigt ».
+      expect(r.opacModele, `cible construite · ${theme} — le modele clone est estompe (opacite ${r.opacModele}) : la mesure ne vaudrait rien`).toBeGreaterThan(0.99);
       for (const c of r.out) messungen.push({ regime: "construit", theme, breite: 1280, anker: "construit:" + c.kind, w: 0, h: c.h, texte: "(construit)", fg: c.fg, bg: c.bg, verlauf: c.verlauf, kontrast: c.kontrast });
       // un dégradé n'est pas jugé : on ne sait pas quel point en lire. Tout le reste l'est.
       const blass = r.out.filter((c) => c.kontrast < SOLL_KONTRAST)
@@ -271,6 +289,19 @@ describe("W10-glocke — les actions du panneau de notifications sont atteignabl
       expect(blass, `cibles construites sous ${SOLL_KONTRAST}:1`).toEqual([]);
     }, 300000);
   }
+
+  // ────────────────────────────────────────────────────────────────────────────
+  //  ESSAI TENU A PART, ET VOLONTAIREMENT ROUGE TANT QUE LE JETON N'EST PAS OUVERT.
+  //  `styles.js:6737` — `.nc-item.erledigt{opacity:.55}` — estompe une notification deja traitee
+  //  EN ENTIER, boutons compris. Les boutons restent ACTIFS (ni `disabled`, ni `aria-disabled`,
+  //  ni `pointer-events:none`) : l'exemption de WCAG 1.4.3 vise le controle DESACTIVE, pas le
+  //  controle DE-EMPHASE. Aucune feuille scopee ne peut corriger cela : un groupe d'opacite ne se
+  //  quitte pas depuis le descendant, pas meme avec `opacity:1`. La correction est un remplacement
+  //  d'une ligne dans styles.js, dont le jeton appartient au chef. Ce rouge est donc un defaut
+  //  OUVERT ET DIT, pas un oubli — et surtout pas un vert obtenu en detournant le regard.
+  it("hors périmètre du wagon — aucun bouton ACTIF estompé sous le seuil (styles.js:6737, en attente du jeton)", () => {
+    expect(blassParOpacite, "boutons actifs rendus illisibles par un groupe d'opacité d'ancêtre").toEqual([]);
+  });
 
   it("relevé", () => {
     expect(messungen.length).toBeGreaterThan(0);
