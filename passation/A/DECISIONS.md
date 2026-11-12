@@ -46,3 +46,5 @@
 - 14:08Z PROPRIÉTAIRE (AskUserQuestion, T18 voie) : (C) Worker Cloudflare planifié SÉPARÉ de l'app (cron 02:17 Berlin, liaison R2 native, rôle Postgres minimal sicherung_robot), chiffrement par clé PUBLIQUE, clé privée hors ligne chez le propriétaire. Pas de workflow GitHub, main intouchée.
 - 14:18Z PROPRIÉTAIRE (AskUserQuestion) : fzteam OUI — le Teamleiter reçoit « Fahrzeuge meines Teams » en LECTURE SEULE (équipe = MA qu'il a dans le plan de la semaine, option A), sous interrupteur AUS, aucun droit d'écriture Fuhrpark.
 - 14:18Z PROPRIÉTAIRE (AskUserQuestion) : plafond Vorschuss = AUCUN plafond ; le Lohnmanager décide au cas par cas. 429110 (antraege.vorschuss_plafond) est ABANDONNÉ.
+- 14:30Z PROPRIÉTAIRE (AskUserQuestion) : géocodage externe (Nominatim, Photon) — « laisse comme c'est actuellement » : aucun changement.
+- 14:30Z PROPRIÉTAIRE (AskUserQuestion) : gs0-d1 — une NOUVELLE demande Kraftstoff sans motif est REFUSÉE (motif obligatoire), message clair, sous interrupteur AUS d'abord.
