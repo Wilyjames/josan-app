@@ -13,9 +13,6 @@
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import fs from "node:fs";
-import path from "node:path";
-import process from "node:process";
 import { r32Base } from "../w4/_r32.js";
 import { ROLLE_ZU_DROLE } from "../../lib/rechteSpeicher.js";
 
@@ -136,20 +133,5 @@ describe("T38 · R9 · EIN : la Rechnungsfreigabe d'un jour exige son LN", () =>
     expect(r.ok, JSON.stringify(r)).toBe(true);
     expect(await zelle(T, 0, 1)).toMatchObject({ ln_nr: "X" });
     expect(await zelle(T, 0, 0)).toMatchObject({ ln_nr: null, rechnung_nr: "X" });
-  });
-});
-
-describe("T38 · R9 · comptage de la fiche (lecture seule)", () => {
-  it("la requête de docs/schalter/db-pflichten.md compte les RE sans LN déjà posés, sans rien écrire", async () => {
-    const fiche = fs.readFileSync(path.join(process.cwd(), "docs/schalter/db-pflichten.md"), "utf8");
-    const sql = fiche.split("<!-- comptage:r9 -->")[1].split("```sql")[1].split("```")[0];
-    expect(sql).toMatch(/begin transaction read only;/);
-    expect(sql).not.toMatch(/\b(insert|update|delete|drop|alter|truncate|grant|revoke)\b/i);
-    const vor = (await q("select md5(string_agg(source_key || coalesce(ln_nr, '') || coalesce(rechnung_nr, ''), '|' order by source_key)) h from public.schichten"))[0].h;
-    const res = await db.exec(sql);
-    const [z] = res.filter((r) => r.rows && r.rows.length).flatMap((r) => r.rows);
-    expect(Number(z.re_ohne_ln)).toBeGreaterThanOrEqual(2);   // W47c t2, W47e t0 (posés sous AUS)
-    expect(Number(z.re_gesamt)).toBeGreaterThanOrEqual(Number(z.re_ohne_ln));
-    expect((await q("select md5(string_agg(source_key || coalesce(ln_nr, '') || coalesce(rechnung_nr, ''), '|' order by source_key)) h from public.schichten"))[0].h).toBe(vor);
   });
 });

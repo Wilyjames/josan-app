@@ -1,11 +1,18 @@
-# Schalter `db:pflichten` (T38, DB-Verpflichtungserklärung) — M2.fautes-serveur, 12.11.2026
+# Schalter `db:pflichten` (T38, DB-Verpflichtungserklärung)
 
-`app_config.read_from["db:pflichten"] = "ein"` → EIN. Fehlt / jeder andere Wert → AUS (Standard) :
-die App von heute, Wort für Wort. Ein Schalter für die Pakete von T38 (R9, dann R10, R16), jeder mit
-eigener Migration ; jedes Paket wirkt erst, wenn seine Migration liegt.
+M2.fautes-serveur (Server) und M2.t-serveur (Client R9). Fiche fusionnée le 12.11.2026 (Entscheid M2).
 
-## R9 — Rechnungsfreigabe nur mit Leistungsnachweis (`20261112431100`)
+`app_config.read_from["db:pflichten"] = "ein"` → EIN. **Ein einziger Wert, `ein`, für Client UND Server.**
+Fehlt / jeder andere Wert (auch `an`, `EIN`, `true`) → AUS (Standard) : die App von heute, Wort für Wort.
+Ein Schalter für alle Pakete von T38 (R9 jetzt, R10 und R16 danach), jedes mit eigener Migration ; jedes Paket
+wirkt erst, wenn seine Migration liegt. Bank « ein Wert, beide Teile » : `src/__tests__/t38-1112/ein-wert-beide-teile-pglite.test.js`.
+
+## R9 — keine Rechnungsfreigabe ohne Leistungsnachweis
 Maßnahme M2 « Nur vertragskonforme Leistungen abrechnen » (Konzept `docs/KONZEPT-DB-VERPFLICHTUNGSERKLAERUNG-2026-09-30.md:81`).
+Zwei Teile, ein Schalter.
+
+### R9-a · Server : RE eines Tages nur mit LN des Tages (Migration `20261112431100` — Nummer bei A.mig angefragt)
+Trigger `trg_05_db_pflichten_re_ln` (BEFORE INSERT OR UPDATE OF `rechnung_nr`, `ln_nr` auf `public.schichten`).
 
 | | AUS (heute) | EIN |
 |---|---|---|
@@ -13,22 +20,37 @@ Maßnahme M2 « Nur vertragskonforme Leistungen abrechnen » (Konzept `docs/KONZ
 | RE mit LN setzen | geht | geht |
 | RE entfernen, LN setzen, andere Felder | geht | geht |
 | LN entfernen, während RE steht | geht | **abgewiesen** |
-| Altzeile « RE ohne LN » (unter AUS entstanden) : andere Felder ändern, Woche unverändert neu schreiben | geht | geht (sie wird nicht angefasst, sie wird gezählt) |
+| Altzeile « RE ohne LN » (unter AUS entstanden) : andere Felder ändern, Woche unverändert neu schreiben | geht | geht (nicht angefasst, gezählt) |
 
-**« LN accepté » = v1 (Entscheid M2, 12.11. 08:05Z) : die LN-Haken des Tages (`ln_nr` nicht leer, auch von Hand
-gesetzt, z. B. « per WhatsApp erhalten »).** Nicht v2 (der im LN-Dossier unterschriebene / geprüfte LN).
-Die Frage liegt beim Inhaber (über A). **EIN wartet auf seine Antwort** ; bei v2 kommt eine eigene Migration.
-
-Entzogen bei EIN : die Möglichkeit, eine Rechnungsfreigabe ohne LN zu setzen — für jede Rolle mit der
-Spaltenfamilie `re` (Prod : u. a. LN-Manager, Planer, Admin/GF). Keine Zeile wird geändert.
 Grenze : im KV-Modus des Plans (`read_from.planung` ≠ `tables`) urteilt der Trigger nur über die Tabellen-Kopie.
-Client (Knopf « RE setzen ✓ » ohne LN grau, mit Grund) : App.jsx:14721 — Datei von A.chef-uniques, FAUTE mit Patch auf dem Bus.
-
 Bank : `src/__tests__/t38-1112/r9-re-ohne-ln-pglite.test.js` (ohne `431100` : ①⑤⑥ rot ; mit : alles grün).
 
-### Vor EIN zählen — NUR LESEN (A, Staging dann Prod)
-Sortie : nur Zahlen (keine Namen, keine Beträge).
+### R9-b · Client : keine Rechnung an einen Kasten ohne akzeptierten LN (M2.t-serveur)
+EIN : `rechnungRepository.bestaetigen` und `zeitraumZuordnen` verweigern die Zuordnung einer Rechnung zu einem
+Baustellenkasten (`<Woche>|<Kasten>`) ohne akzeptierten LN in `state:ln` (`geprueft`, `whatsapp`, `excel` =
+`LN_AKZEPTIERT_ST`). Ein Los : ganz oder gar nicht. Meldung « Keine Rechnung ohne akzeptierten Leistungsnachweis (R9) :
+<Kästen> », Code `R9_OHNE_LN`. Nichts geschrieben.
+Modul `src/modules/ln/rechnungLnPflicht.js` ; Bank `src/__tests__/m2-t38/t38-r9-rechnung-ohne-ln.test.js`.
+Grenzen (v1) : Deckung je Kasten (nicht je Tag) ; im Dossier unterschriebene LN (nicht in `state:ln`) zählen noch nicht ;
+reine Client-Wache (kein Trigger auf `state:rechnungzuordnung`).
 
+### R9-c · Knopf « RE setzen ✓ » (Wochenbilanz, App.jsx:14721)
+Ohne LN des Tages grau, mit Grund (`reOhneLnGrund`, im selben Modul). App.jsx gehört A.chef-uniques : FAUTE mit Patch auf dem Bus.
+
+### « LN accepté »
+Entscheid M2 (12.11. 08:05Z) : **v1 für den RE des Tages (R9-a, R9-c) = die LN-Haken des Tages** (`ln_nr` nicht leer,
+auch von Hand gesetzt, z. B. « per WhatsApp erhalten »). Für die Zuordnung einer Rechnung (R9-b) : der LN-Status in
+`state:ln` (`geprueft` / `whatsapp` / `excel`). Die Frage liegt beim Inhaber (über A). **EIN wartet auf seine Antwort** ;
+bei einer strengeren Lesart (unterschrieben / geprüft im Dossier) kommt eine eigene Migration.
+
+Entzogen bei EIN : R9-a das Setzen einer Rechnungsfreigabe ohne LN (jede Rolle mit der Spaltenfamilie `re` ; Prod u. a.
+LN-Manager, Planer, Admin/GF) ; R9-b die Zuordnung einer Rechnung zu einem Kasten ohne akzeptierten LN. Keine Zeile geändert, nichts gelöscht.
+
+## Vor EIN zählen — NUR LESEN (A, Staging dann Prod)
+Sortie : nur Zahlen (keine Namen, keine Beträge). Beide Blöcke werden von
+`src/__tests__/t38-1112/ein-wert-beide-teile-pglite.test.js` tels quels joués et auf « schreibt nichts » geprüft.
+
+### R9-a : Tage mit RE und ohne LN
 <!-- comptage:r9 -->
 ```sql
 begin transaction read only;
@@ -44,16 +66,34 @@ from public.schichten
 where source_key like 'plan:%';
 rollback;
 ```
+`re_ohne_ln` = Tage, die heute schon ohne LN freigegeben sind. EIN ändert sie nicht ; sie gehören in die Prüfung
+(LN nachreichen oder RE zurücknehmen — im Plan, durch die App, nie per SQL).
 
-`re_ohne_ln` = Tage, die heute schon freigegeben sind ohne LN. EIN ändert sie nicht ; sie gehören in die
-Prüfung (LN nachreichen oder RE zurücknehmen — im Plan, durch die App, nie per SQL).
+### R9-b : bestätigte Zuordnungen, deren Kasten keinen akzeptierten LN hat
+<!-- comptage:r9b -->
+```sql
+begin transaction read only;
+set local statement_timeout = '30s';
+with z as (select e.key k, e.value v from public.app_state a, jsonb_each(case when jsonb_typeof(a.value::jsonb) = 'object' then a.value::jsonb else '{}'::jsonb end) e
+           where a.key = 'state:rechnungzuordnung'),
+     l as (select e.key k, e.value v from public.app_state a, jsonb_each(case when jsonb_typeof(a.value::jsonb) = 'object' then a.value::jsonb else '{}'::jsonb end) e
+           where a.key = 'state:ln')
+select count(*) as zuordnung_ohne_ln from z
+where (z.v ->> 'bestaetigt') = 'true'
+  and not exists (select 1 from l where l.k like z.k || '|%' and l.v ->> 'st' in ('geprueft', 'whatsapp', 'excel'));
+rollback;
+```
+Muss 0 sein, oder jeder Fall wird erklärt (diese hätte EIN verweigert ; EIN ändert sie nicht).
 
-### Ein / zurück
+## Ein / zurück
 ```sql
 insert into public.app_config (key, value) values ('read_from', '{"db:pflichten": "ein"}')
 on conflict (key) do update set value = public.app_config.value || excluded.value;
--- zurück (sofort) :
+-- zurück (sofort ; Client-Cache : 5 min) :
 update public.app_config set value = value - 'db:pflichten' where key = 'read_from';
 ```
 Ganz zurück : siehe Kopf der Migration (`drop trigger trg_05_db_pflichten_re_ln`, zwei Funktionen).
 **Nicht einschalten, bevor `20261112431100` liegt** (Staging, dann Prod).
+
+## Noch nicht da
+R10 (Journal mit Hash-Kette, nur anhängen) und R16 (Prüfer-Zugang, nur lesen, befristet) : eigene Migrationen, derselbe Schalter.
