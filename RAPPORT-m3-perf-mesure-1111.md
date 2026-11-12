@@ -179,3 +179,9 @@ Aucune fenêtre vivante dans le compte M3 côté chef-perf. Reste : la ligne de 
 - 8 des 15 cases de la passe 1 sont faites et poussées (base34-ed6b4c7ad0/l1). Toutes sous vitest, garde, env -u et piège : tentatives sortantes 0, chrome 0.
 - Mise en PAUSE à 08:21Z : bank.mjs sert un BUILD LOCAL (clés bidon, refusé s'il porte un hôte réel) sur 127.0.0.1 ; ce n'est pas un vite de dev. J'attends l'accord de M3 sur cette forme. Rien ne tourne ; le dist est effacé.
 - Pour reprendre : base34.sh en sautant les 8 cases faites (l1 : Dispo ×5, Büro team/stamm/material).
+
+### 08:25Z — LIGNE DE BASE en VITE DEV (consigne M3 08:22Z)
+- Les 8 cases en build servi sont HORS RÈGLE et non publiées (docs/m3-perf-mesure-1111/HORS-REGLE-base34-build-ed6b4c7ad0/).
+- bank.mjs @f07727d6df : option --vite-dev. Aucun build, aucun dist servi : un vite de développement sur 127.0.0.1, clés bidon posées avant son démarrage, monde PGlite. Chiffres RELATIFS (modules non groupés) ; les Ko gz statiques valent 0 dans ce mode.
+- Essai (Dispo, Wochenplan) : vert, N=0. Série en cours : outils/base34dev.sh (3 passes × 15), JSON poussés dans docs/m3-perf-mesure-1111/base34-vitedev-ed6b4c7ad0/.
+- DEMANDE à A …itcr : autoriser la forme build local (chiffres vrais). Rien ne tourne en build avant son OUI.
