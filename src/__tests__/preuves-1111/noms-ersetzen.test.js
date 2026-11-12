@@ -94,6 +94,20 @@ describe("noms-ersetzen", () => {
     const p = plan(tabelleLesen(tabDatei));
     expect(ersetzen("Quirin Erfundmann", p).text).toBe("Person Eins");
   });
+  it("formes collées (Capitale) : échappement, camelCase, texte DOM, génitif — remplacées", () => {
+    const p = plan(tabelleLesen(tabDatei));
+    const ein = '"\\nQuirin" fuerQuirin(d) chezErfundmann 26Quirin ErfundmannMannheim Erfundmann150 SIQuirin Quirins Box';
+    expect(ersetzen(ein, p).text).toBe('"\\nPerson" fuerPerson(d) chezEins 26Person EinsMannheim Eins150 SIPerson Persons Box');
+  });
+  it("formes collées : JAMAIS devant une minuscule, jamais en MAJUSCULES ou minuscules collées, jamais dans un bloc base64", () => {
+    const p = plan(tabelleLesen(tabDatei));
+    const b64 = "q79qACGqqaGdohBBdl3znOOOA9y5RQuirin8vVXEAcGjkOC2NEUBERAREQFRzQ5pa4Ag8";
+    for (const t of ["Quirinus", "Erfundmannshof", "Quirint", "xQUIRIN2", "fuerquirin", b64]) expect(ersetzen(t, p).text).toBe(t);
+  });
+  it("le génitif explicite de la table gagne sur le génitif déduit", () => {
+    const p = plan([{ nr: 1, von: "Ottilie", nach: "der Inhaber" }, { nr: 2, von: "Ottilies", nach: "des Inhabers" }]);
+    expect(ersetzen("Ottilies Plan", p).text).toBe("des Inhabers Plan");
+  });
   it("l'outil lui-même ne contient aucun nom de la table", () => {
     const quelle = fs.readFileSync(new URL("../../../scripts/noms-ersetzen.mjs", import.meta.url), "utf8");
     for (const e of TAB) expect(quelle).not.toContain(e.von);

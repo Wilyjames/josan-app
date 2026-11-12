@@ -15,6 +15,9 @@
 //   · un `von` de plusieurs mots trouve aussi les séparateurs « _ », « - », « . » et l'absence de
 //     séparateur ; `slug: true` ajoute la forme minuscule « prenom-nom » / « prenom_nom » / « prenom.nom »
 //     / « prenomnom » → la même forme de `nach` (les ids et ?mid= suivent les noms) ;
+//   · une forme en Capitale (« Xxxx ») est aussi trouvée COLLÉE : à gauche de n'importe quoi (« \nXxxx »,
+//     camelCase « fuerXxxx », texte DOM « 26Xxxx »), et à droite de tout sauf une minuscule (« XxxxMannheim »,
+//     « Xxxx26 ») ; plus son génitif « Xxxxs ». Jamais à l'intérieur d'un bloc base64/jeton de 40 signes ou plus ;
 //   · les entrées les plus LONGUES passent d'abord (le nom complet avant son prénom) ;
 //   · refus si un `nach` contient un `von` : l'outil serait non idempotent.
 //
@@ -70,6 +73,16 @@ export function tabelleLesen(datei) {
   return roh.map((e, i) => ({ nr: i + 1, von: e.von, nach: e.nach, slug: e.slug === true }));
 }
 
+// FORMES COLLÉES (relecture du 12.11) : une forme en Capitale (« Xxxx », pas « XXXX » ni « xxxx ») se
+// trouve aussi collée à GAUCHE (« \nXxxx », « \tXxxx », camelCase « fuerXxxx », texte DOM « 26Xxxx »,
+// « SIXxxx ») et à droite d'une majuscule ou d'un chiffre (« XxxxMannheim », « Xxxx26 ») : jamais devant une
+// minuscule, ce qui garde « Xxxxt », « Xxxxerechnung ». Jamais dans un long bloc base64/jeton (GARDE_BLOC).
+const KAPITAL = /^\p{Lu}\p{Ll}/u;
+const LOSE_NACH = "(?!\\p{Ll})";
+const GARDE_BLOC = 40;
+const BLOC_ZEICHEN = /[A-Za-z0-9+/=]/;
+const istKapital = (v) => KAPITAL.test(v) && v !== v.toUpperCase();
+
 /** Les formes d'une entrée : [motif, remplacement]. */
 export function formen(e) {
   const teile = e.von.split(/\s+/).filter(Boolean);
@@ -77,6 +90,8 @@ export function formen(e) {
   const out = [];
   if (teile.length === 1) {
     out.push([e.von, e.nach]);
+    // génitif allemand « Xxxxs » (si la table ne le donne pas elle-même : les entrées explicites passent avant)
+    if (istKapital(e.von)) out.push([e.von + "s", e.nach + "s", true]);
   } else {
     out.push([teile.join(" "), e.nach]);
     for (const sep of ["_", "-", "."]) out.push([teile.join(sep), ziel.join(sep)]);
@@ -92,23 +107,40 @@ export function formen(e) {
 /** Le plan : toutes les formes, les plus longues d'abord, chacune avec le numéro de son entrée. */
 export function plan(tabelle) {
   const alle = [];
-  for (const e of tabelle) for (const [von, nach] of formen(e)) alle.push({ nr: e.nr, von, nach });
+  for (const e of tabelle) for (const [von, nach, gen] of formen(e)) alle.push({ nr: e.nr, von, nach, gen: !!gen });
+  alle.sort((a, b) => a.gen - b.gen);            // les formes explicites gagnent sur les génitifs déduits
   const seen = new Set();
   const uniq = alle.filter((f) => (seen.has(f.von) ? false : (seen.add(f.von), true)));
   uniq.sort((a, b) => b.von.length - a.von.length || a.nr - b.nr);
-  // idempotence : aucun remplacement ne doit redonner un texte cherché
+  for (const f of uniq) f.lose = istKapital(f.von);
+  const muster = (f) => (f.lose ? esc(f.von) + LOSE_NACH : RAND_VOR + esc(f.von) + RAND_NACH);
+  // idempotence : aucun remplacement ne doit redonner un texte cherché (avec les mêmes bords que la recherche)
   for (const f of uniq) for (const g of uniq) {
-    if (new RegExp(RAND_VOR + esc(g.von) + RAND_NACH, "u").test(f.nach)) throw new Error(`entrée ${f.nr} : son remplacement contient le texte cherché de l'entrée ${g.nr} (non idempotent)`);
+    if (new RegExp(muster(g), "u").test(f.nach)) throw new Error(`entrée ${f.nr} : son remplacement contient le texte cherché de l'entrée ${g.nr} (non idempotent)`);
   }
-  const re = new RegExp(RAND_VOR + "(" + uniq.map((f) => esc(f.von)).join("|") + ")" + RAND_NACH, "gu");
+  const re = new RegExp(uniq.map((f) => "(?:" + muster(f) + ")").join("|"), "gu");
   const map = new Map(uniq.map((f) => [f.von, f]));
   return { re, map, formen: uniq.length };
+}
+
+const W = /[\p{L}\p{N}]/u;
+/** Vrai si la trouvaille est collée (pas en mot entier) ET dans un long bloc base64/jeton : on n'y touche pas. */
+function imBloc(text, at, len) {
+  const vor = at > 0 && W.test(text[at - 1]), nach = at + len < text.length && W.test(text[at + len]);
+  if (!vor && !nach) return false;
+  let a = at, b = at + len;
+  while (a > 0 && BLOC_ZEICHEN.test(text[a - 1])) a--;
+  while (b < text.length && BLOC_ZEICHEN.test(text[b])) b++;
+  return b - a >= GARDE_BLOC;
 }
 
 /** Remplace dans un texte. Rend { text, je: Map(nr → n) }. */
 export function ersetzen(text, p) {
   const je = new Map();
-  const out = text.replace(p.re, (m) => { const f = p.map.get(m); je.set(f.nr, (je.get(f.nr) || 0) + 1); return f.nach; });
+  const out = text.replace(p.re, (m, at, s) => {
+    if (imBloc(s, at, m.length)) return m;
+    const f = p.map.get(m); je.set(f.nr, (je.get(f.nr) || 0) + 1); return f.nach;
+  });
   return { text: out, je };
 }
 
