@@ -118,11 +118,49 @@ pose sur `statusWort` en une ligne.
 Aucun skip, aucun `.todo`, aucune assertion retirée, aucune borne montée,
 aucun délai allongé. Aucun rouge préexistant rencontré.
 
-## POINT D'ARRÊT
+## POINT D'ARRÊT (à jour 08:03Z — passation à M2)
 
-Livré et poussé. La FAUTE T27-1 attend A.
-Si on veut aller plus loin sous T27 : passer les quatre tables concurrentes à
-`statusWort` (cela CHANGE des mots d'écran — « in Prüfung » → « In Prüfung »
-dans la recherche MA, « offen » → « Eingereicht » dans les rubriques du
-Dispo-Team) ; c'est un choix de mots, pas une faute, et il vaut un accord
-avant d'être fait.
+**Branche** `m3/t27-1112` @ `504062ceca`, poussée. 4 devant / 0 derrière la prod
+(`origin/coord/train-ecrans-5` @ `ed6b4c7ad0`, fusionnée par merge).
+`git merge-tree --write-tree` : propre.
+
+**Fait (commits)**
+1. `T27 : une table unique statut → mot allemand (gemeinsam/statusWort.js)…`
+2. `T27 : le congé de la Verwaltung nomme l'état (UrlaubTab) ; banc de rendu…`
+3. `T27 : banc gardien … + RAPPORT`
+4. merge de la tête du train.
+
+**En cours** : rien. Le lot est livré, rien n'est à moitié fait, l'arbre de
+travail est propre (`git status --porcelain` vide).
+
+**Bancs (codes nus)**
+- `src/modules/gemeinsam/__tests__/t27-keine-rohschluessel-am-schirm.test.jsx` → **0** (8/8 verts)
+- 119 lecteurs de `VerwaltungBereich` → **0** (1270/1270 verts), rejoués APRÈS le merge
+- `docs/m3/t27-1112/FAUTE-T27-1-banc.test.jsx.txt` (hors branche, voyage avec la FAUTE) → **0** avec le patch, **1** sans
+
+Commande exacte pour tout rejouer :
+```
+env -u VITE_SUPABASE_URL_PRODUKTION -u VITE_SUPABASE_KEY_PRODUKTION \
+    -u VITE_SUPABASE_URL_STAGING -u VITE_SUPABASE_KEY_STAGING \
+  npx vitest run $(grep -rl "VerwaltungBereich" --include=*.test.* src/ scripts/ | tr '\n' ' ') \
+  src/modules/gemeinsam/__tests__/t27-keine-rohschluessel-am-schirm.test.jsx
+```
+
+**Messages bus en attente de réponse**
+- `20261112T080115Z-M3_t27-M3_chef-perf-ot8p` — RENDU T27 (au chef)
+- `20261112T080146Z-M3_t27-A-ytcm` — **FAUTE T27-1** chez A (App.jsx:21556) : ouverte, attend A
+- `20261112T080152Z-M3_t27-A-tjtn` — PREUVE T27 chez A : ouverte
+- `20261112T080200Z-M3_t27-M3_chef-perf-49gp` — copie de la FAUTE au chef
+
+**Prochaine étape, si on la veut** (elle n'est PAS commencée, et elle demande
+un accord parce qu'elle change des mots d'écran) : faire passer les quatre
+tables concurrentes à `statusWort` —
+`src/modules/antraege/timeline.js`, `src/modules/chat/gesendetAnsicht.js`,
+`src/modules/dispoteam/komm/kommRubriken.js`, `src/components/MaSearch.jsx`.
+Effet visible : « in Prüfung » → « In Prüfung » dans la recherche MA,
+« offen » → « Eingereicht » dans les rubriques du Dispo-Team. C'est un choix
+de mots, pas une faute.
+
+**Reprendre par** : `git checkout m3/t27-1112` (@504062ceca), lire ce
+POINT D'ARRÊT, puis attendre le VERDICT de A sur la FAUTE T27-1 ; rien
+d'autre n'est en suspens.
