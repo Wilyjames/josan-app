@@ -45,11 +45,8 @@ export function signieren({ methode, url, kopf = {}, koerperSha, schluesselId, g
   return { ...h, authorization: `AWS4-HMAC-SHA256 Credential=${schluesselId}/${bereich},SignedHeaders=${namen.join(";")},Signature=${sig}` };
 }
 
-/** Les deux clés d'un jour : la quotidienne, et la mensuelle du même mois. */
-export function schluesselFuer(tag) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(tag)) throw new Error("T18: --tag AAAA-MM-JJ erwartet");
-  return { taeglich: `taeglich/josan-sicherung-${tag}.jsc`, monatlich: `monatlich/josan-sicherung-${tag.slice(0, 7)}.jsc` };
-}
+export { schluesselFuer } from "./schluessel.mjs";
+import { schluesselFuer } from "./schluessel.mjs";
 
 /** Ce que le compartiment garde à la date `heute`, pour une suite de jours d'export : miroir de la
  *  règle du compartiment (taeglich ≤ 30 jours ; monatlich = 1er export du mois, ≤ 12 mois). */

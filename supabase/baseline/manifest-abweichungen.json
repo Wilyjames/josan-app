@@ -175,6 +175,10 @@
       "spalte:sicherungen.geleert_am",
       "spalte:sicherungen.r2_geprueft_am",
       "spalte:sicherungen.r2_pruefsumme"
+    ],
+    "20261112401810": [
+      "funktion:sicherung_nacht_abschluss(p_tag date, p_pruefsumme text)",
+      "koerper:sicherung_nacht_abschluss(p_tag date, p_pruefsumme text)"
     ]
   },
   "jamais": {

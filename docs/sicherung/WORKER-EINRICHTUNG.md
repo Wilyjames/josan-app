@@ -1,0 +1,60 @@
+# T18 (C) — Ce que le propriétaire règle lui-même (Worker de sauvegarde)
+
+Décision du propriétaire (12.11.2026, 14:08Z) : **un Worker Cloudflare planifié, séparé de l'app**, liaison R2 native,
+rôle Postgres minimal `sicherung_robot`, chiffrement hybride par **clé publique**, clé privée **hors ligne** chez le
+propriétaire. Le workflow GitHub est abandonné. `main` n'est pas touché.
+
+Ici : les **noms** seulement. Aucune valeur (mot de passe, clé, identifiant de compte) ne va dans un fichier, un
+commit ou un message. **Rien n'est déployé** tant que le propriétaire n'a pas dit OUI au geste de déploiement.
+
+## 0. Avant tout (lecture seule, A) — préalables de l'étude
+1. Taille de l'export en prod : `select octet_length(public.sicherung_export_buendel()::text);`
+   Le Worker s'ARRÊTE au-delà de 64 Mo, avec un message (« nach Tabellen teilen ») : au-delà, il faudra découper par table.
+2. Le plan Workers du compte (le temps CPU des tâches planifiées en dépend).
+3. R2 et l'app sur **le même compte** Cloudflare (sinon pas de liaison native).
+
+## 1. La paire de clés (le propriétaire, chez lui, une fois)
+- `node scripts/sicherung/schluesselpaar.mjs --privat <fichier HORS du dépôt>.jwk`
+- La **clé privée** va dans ce fichier (droits 600). L'outil refuse un chemin dans le dépôt et refuse d'écraser.
+  Il faut en garder **une copie hors ligne** : sans elle, aucune restauration n'est possible.
+- L'outil imprime la **clé publique** (une ligne JSON). C'est la seule clé que le Worker reçoit.
+
+## 2. Le compartiment R2
+- Nom : `josan-sicherung`, **juridiction UE**, sur le même compte que l'app.
+- Verrou (Bucket lock rules) et cycle de vie (Object lifecycle rules) : 30 jours pour `taeglich/`, 12 mois pour
+  `monatlich/`. Ce sont les mêmes règles que dans `docs/sicherung/R2-EINRICHTUNG.md` § 1.
+- **Aucun jeton S3** : le Worker écrit par la liaison `SICHERUNG` (wrangler.toml).
+
+## 3. Le rôle Postgres `sicherung_robot`
+- Il est créé par la migration T18 (C) (numéro donné par A.mig), **sans mot de passe**.
+- Le propriétaire lui pose un mot de passe dans sa propre session SQL : `alter role sicherung_robot password …`.
+  Ce mot de passe ne va nulle part ailleurs que dans Hyperdrive (§ 4).
+- Droits : `execute` sur `sicherung_taeglich`, `sicherung_export_buendel`, `sicherung_nacht_abschluss`, et rien d'autre.
+  Aucune table. Au plus 2 connexions, requête bornée à 10 min.
+
+## 4. La liaison Postgres (Hyperdrive)
+- `wrangler hyperdrive create josan-sicherung-db` avec la connexion de l'utilisateur `sicherung_robot`.
+- L'**identifiant** que rend la commande remplace `HYPERDRIVE_ID_A_REMPLACER` dans `workers/sicherung/wrangler.toml`.
+  Ce n'est pas un secret. Tant qu'il n'est pas remplacé, le déploiement échoue : c'est voulu.
+
+## 5. La clé publique dans le Worker
+- `wrangler secret put SICHERUNG_OEFFENTLICH --config workers/sicherung/wrangler.toml`, puis coller la ligne du § 1.
+- Le Worker **refuse** une clé privée à cet endroit (il ne fait alors rien).
+
+## 6. L'heure (cron)
+- Déjà réglée dans `wrangler.toml` : `17 1 * * *`. Cloudflare compte en UTC : 02:17 à Berlin l'hiver, 03:17 l'été.
+  C'est la même heure que le pg_cron de 401800. Rien à faire, sauf pour la changer.
+
+## 7. Le déploiement — geste À PART, avec sa question au propriétaire
+- Dans `workers/sicherung/` : `npm install`, puis `npx wrangler deploy`. L'app (`wrangler.jsonc` à la racine) n'est pas touchée.
+- Le Worker n'a **aucune adresse** (pas de route, `workers_dev = false`). Il ne se réveille que par son cron.
+
+## 8. Contrôler (lecture seule)
+- Le journal du Worker (Cloudflare, Observability) : une ligne JSON par nuit, avec des nombres et des noms d'objets.
+- En base : `select source_key, r2_geprueft_am, geleert_am from public.sicherungen where art::text = 'taeglich' order by source_key desc limit 5;`
+- Une restauration d'essai, chez le propriétaire : télécharger l'objet, puis
+  `node scripts/sicherung/wiederherstellen.mjs --datei <objet>.jsc --pruefen --privat <fichier>.jwk`.
+
+## 9. Éteindre
+- Dans Cloudflare : retirer le déclencheur cron du Worker `josan-sicherung`, ou supprimer le Worker. Les copies R2 restent, sous leur verrou.
+- En base : `revoke execute … from sicherung_robot`, et `alter role sicherung_robot nologin`.

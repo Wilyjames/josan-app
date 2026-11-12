@@ -1,7 +1,7 @@
 // =============================================================================
 // T18 · restauration depuis une copie chiffrée.
 //
-//   node scripts/sicherung/wiederherstellen.mjs --datei X.jsc --pruefen
+//   node scripts/sicherung/wiederherstellen.mjs --datei X.jsc --pruefen [--privat CLE-PRIVEE.jwk]
 //       → déchiffre, contrôle le paquet, imprime le résumé (rien n'est écrit)
 //   node scripts/sicherung/wiederherstellen.mjs --datei X.jsc --sql restore.sql
 //       → écrit le SQL de restauration (UNE transaction) ; on le joue avec
@@ -15,6 +15,8 @@
 // CONTRÔLE : compte et empreinte md5 de chaque table relus dans la base et
 // comparés au paquet. Un seul écart → exception → TOUT est annulé.
 // La base cible doit porter la migration 20261112401800 (mêmes fonctions).
+// T18 (C) : une copie « JOSAN-SICHERUNG-2 » (Worker, chiffrement hybride) se lit avec la clé PRIVÉE du
+// propriétaire : --privat FICHIER.jwk (ou SICHERUNG_PRIVAT_DATEI) ; une copie v1 garde SICHERUNG_SCHLUESSEL.
 // ATTENTION : le restore.sql contient les données EN CLAIR : le créer dans un
 // dossier temporaire, le jouer, le détruire (shred) ; jamais dans le dépôt.
 // =============================================================================
@@ -22,6 +24,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { randomBytes } from "node:crypto";
 import { schluesselAus, entschluesseln } from "./krypto.mjs";
+import { istHybrid, hybridEntschluesseln } from "./hybrid.mjs";
 import { buendelPruefen, zusammenfassung } from "./exportieren.mjs";
 
 // Vit le temps de la transaction de restauration, dans pg_temp de la session.
@@ -87,11 +90,23 @@ export function wiederherstellungsSql(b) {
   return zeilen.join("\n") + "\n";
 }
 
+/** v1 (clé symétrique) ou v2 (clé privée), selon le kopf du fichier. */
+export async function lesen(datei, { privatJwk = null, schluessel = null } = {}) {
+  if (istHybrid(datei)) {
+    if (!privatJwk) throw new Error("T18: Sicherung v2 — privater Schlüssel nötig (--privat DATEI.jwk oder SICHERUNG_PRIVAT_DATEI)");
+    return hybridEntschluesseln(new Uint8Array(datei), privatJwk);
+  }
+  return entschluesseln(datei, schluessel || schluesselAus());
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const arg = (n) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
   const datei = arg("--datei");
   if (!datei) { console.error("Aufruf: wiederherstellen.mjs --datei X.jsc (--pruefen | --sql AUS.sql)"); process.exit(2); }
-  const b = buendelPruefen(entschluesseln(readFileSync(datei), schluesselAus()));
+  const privatPfad = arg("--privat") || process.env.SICHERUNG_PRIVAT_DATEI || null;
+  const roh = readFileSync(datei);
+  const privatJwk = istHybrid(roh) && privatPfad ? JSON.parse(readFileSync(privatPfad, "utf8")) : null;
+  const b = buendelPruefen(await lesen(roh, { privatJwk }));
   const sql = arg("--sql");
   if (sql) writeFileSync(sql, wiederherstellungsSql(b), { mode: 0o600 });
   console.log(JSON.stringify({ geprueft: true, sql: sql || null, ...zusammenfassung(b) }));
