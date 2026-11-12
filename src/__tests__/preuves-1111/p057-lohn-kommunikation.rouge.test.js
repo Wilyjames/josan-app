@@ -1,5 +1,6 @@
 // @vitest-environment node
 // ROUGE VOULU : Lohnbuchhaltung · la page d'accueil dit « Alle Nachrichten gelesen » et « Anträge entscheiden 2 » pendant que Team › Postfach porte 1 message non lu et Team › Anträge 1 décision ; le bandeau push colle « erhaltenIm Browser » ; le Postfach écrit « DO » pour Dorian Hellmann — à verdir par la correction dans src/legacy/App.jsx (l. 593, 4334, 4335 : import, openA, unread — remplacement ligne pour ligne), src/modules/dispoteam/komm/KommTeam.jsx (l. 1119) et src/modules/dispoteam/komm/KommRubriken.jsx (l. 19 et 92)
+// RÉÉCRITURE DÉCLARÉE 12.11 (M2.chef-preuves) : témoin seul — Team au bureau s'ouvre barre repliée (88504a86bd, kopfZuStart), le témoin la déplie. 10 expect, inchangé.
 // ============================================================
 //  PARCOURS 057 (11.11.2026) · Lohnbuchhaltung · Team, Chat, Mitteilungen, cloche — banc NAVIGATEUR.
 //  L'app GEBAUTE + monde PGlite de toutes les migrations (_welt.mjs), compte p-rolle-lohn@bank.test,
@@ -36,6 +37,10 @@ async function teamOeffnen() {
   if (team) return team;
   await W.klick(page, "Kommunikation"); await warten(1500);
   await W.klick(page, "Team"); await page.waitForSelector('[data-anker="team.chat"]', { timeout: 30000 }); await warten(2500);
+  // 12.11 (M2.reste-partiel) : au bureau, Team s'ouvre la barre des rubriques REPLIÉE (ordre du propriétaire du 11.11,
+  // komm/kommAnsicht.js kopfZuStart) ; le bouton ⌄ « Bereiche einblenden » la rend. Le témoin la déplie d'abord.
+  const zu = await page.evaluate(() => document.querySelector("#app") && document.querySelector("#app").getAttribute("data-kopf") === "zu");
+  if (zu) { await page.locator('[data-anker^="team.kopf.umschalten."]').first().click(); await warten(800); }
   const rail = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll(".rail .rb")].map((b) => {
     const t = b.innerText.split("\n").map((x) => x.trim()).filter(Boolean); const n = t.find((x) => /^\d+$/.test(x)); return [t.find((x) => !/^\d+$/.test(x)), n ? Number(n) : 0]; })));
   team = { rail };
