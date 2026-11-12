@@ -26,6 +26,15 @@ Joués en local, plusieurs profils sur LA MÊME base (PGlite), à 390 px, sur la
 | Plan senden HORS LIGNE → reconnexion | Einsatzleiter + Mitarbeiter | MARCHE (une remarque mineure) | réseau coupé dans le banc (requêtes refusées) : toast « Plan für 5 Mitarbeiter: Noch nicht gesendet — wird übertragen, sobald wieder Netz da ist. » ; à la reconnexion, state:msgs part UNE fois (app_state ×3, 0 doublon) ; le MA peut ensuite confirmer. Remarque O2 : la Sendekopie (`planSenden.js:444`, `plan_woche_schreiben_zeile`) n'est pas rejouée. C'est voulu (commentaire l.442 : « un échec … se DIT, et l'homme reste veraltet jusqu'au prochain envoi »), mais le toast dit « bitte erneut versuchen » en même temps que « wird übertragen ». Suggestion, pas faute : rejouer la copie à l'événement `online` |
 | avis d'affectation au bon jour | Dispo → MA | FAUX → corrigé par A (047fe30ce) | F-PLAN-11 : mon express est retiré, c'est un doublon |
 
+## 0 ter. RÈGLE BANC NAVIGATEUR (alerte d'A 06:04Z, via M1 ; vérifiée « propre » chez ba-02)
+- Le conteneur fournit lui-même VITE_SUPABASE_URL/KEY _PRODUKTION et _STAGING. Tout vite / build / preview / Playwright passe donc par `env -u` de ces 4 variables ; seul STAGING est remis sur l'hôte factice du banc.
+- Banc : PGlite seulement, et dans le contexte du navigateur :
+  - `page.route` aborte tout hors 127.0.0.1 et l'hôte factice
+  - `routeWebSocket(/.*/)` répond lui-même, sans connectToServer
+  - `serviceWorkers: "block"`
+- Les dist construits sans cette précaution sont supprimés (12.11 06:10Z), y compris le dist/ racine ignoré, daté du 06.11.
+- `src/supabase.js:43` met l'URL de prod en repli dans tout bundle : transmis à A par M1 (…ktd6).
+
 ## 1. Ne rien refaire : ce qui existe déjà
 - Branches vivantes sur mes modules (commits absents de la prod) : a/rev-dispoteam-1111 (14), a/rev-koordination-1111 (L2-1, PR-gf-c-05), m1/t-dispoteam-postfach-1111 (P067-2/3, P057-1), m2/zero-pr-dispo-c-07-1111 (MaFaden), m2/zero-pr-dispo-f-05-1111 (kommRahmen.css), m2/zero-pr-dispo-l-04-1111.
   Je ne touche pas aux fichiers qu'elles modifient. Une faute dans ces fichiers part en FAUTE à leur porteur.
