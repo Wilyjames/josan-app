@@ -34,6 +34,9 @@ import { kapitelFuer, kapitelNach, PROFIL_TEXT, PROFILE } from "../../lib/tutori
 import { fortschrittLesen, fortschrittMerken } from "../../lib/tutorial/lauf.js";
 import { auftragSetzen, profilVon, sichtAnker } from "../../lib/tutorial/welt.js";
 import { sichtKapitel } from "../../lib/tutorial/sichtRegister.js";
+// T46 · 12.11.2026, phase 2 : l'anneau PAR MODULE, derrière son interrupteur,
+// éteint. Éteint, `modulRinge` rend une liste vide et la page ne change pas.
+import { phase2Aktiv, modulRinge } from "./phase2.js";
 import SeitenFuehrung from "../tutorial-integriert/SeitenFuehrung.jsx";
 import { sitzung, tutorialAuftrag, tutorialBeenden } from "./sitzung.js";
 import { sichtOeffnen, fuehrungsAngebot } from "./hostGesten.js";
@@ -76,6 +79,11 @@ export default function TutorialHost({ session, demoOn, data, offen, sicht = nul
     ? PROFILE.filter((p) => p !== profil).map((p) => ({ profil: p, name: PROFIL_TEXT[p].name, kapitel: kapitelFuer(p) })).filter((g) => g.kapitel.length)
     : []), [auftrag, profil]);
   const [fortschritt, setFortschritt] = useState(() => fortschrittLesen(geraet()));
+  // T46 · phase 2 : un anneau par module, sur TOUT ce que la page montre
+  // (les chapitres du profil et, pour qui les voit, ceux des autres profils).
+  const ringe = useMemo(() => modulRinge(
+    [...kapitel, ...weitere.flatMap((g) => g.kapitel)], fortschritt, { aktiv: phase2Aktiv(geraet()) },
+  ), [kapitel, weitere, fortschritt]);
   const [spielt, setSpielt] = useState(null);
   // La liste de tous les chapitres (Wortlaut 360 tenu pour Administrator et
   // Geschäftsführung), ouverte depuis la fin d'une visite, jamais d'office.
@@ -144,7 +152,7 @@ export default function TutorialHost({ session, demoOn, data, offen, sicht = nul
     // pleine première installation ne choisit pas encore de chapitre) ; la
     // visite de l'écran, elle, s'ouvre toujours : un bouton d'aide n'est jamais mort.
     if (uebersicht && bereit) {
-      return <TutorialStart profil={profil} profilText={PROFIL_TEXT[profil] || null} kapitel={kapitel} weitere={weitere} fortschritt={fortschritt} sicht={sicht}
+      return <TutorialStart profil={profil} profilText={PROFIL_TEXT[profil] || null} kapitel={kapitel} weitere={weitere} fortschritt={fortschritt} ringe={ringe} sicht={sicht}
         uebung={false} onKapitel={kapitelStarten} onSchliessen={() => { setUebersicht(false); onSchliessen(); }} onBeenden={tutorialBeenden} />;
     }
     const hier = sicht || aktuelleSicht(), angebot = fuehrungsAngebot({ bereit, hier: sichtKapitel(profil, hier), eigene: kapitel, weitere });
@@ -153,7 +161,7 @@ export default function TutorialHost({ session, demoOn, data, offen, sicht = nul
       onFertig={(id) => { const neu = fortschrittMerken(geraet(), id); if (neu) setFortschritt(neu); }} />;
   }
   return (
-    <TutorialStart profil={profil} profilText={PROFIL_TEXT[profil] || null} kapitel={kapitel} weitere={weitere} fortschritt={fortschritt} sicht={sicht}
+    <TutorialStart profil={profil} profilText={PROFIL_TEXT[profil] || null} kapitel={kapitel} weitere={weitere} fortschritt={fortschritt} ringe={ringe} sicht={sicht}
       uebung={!!auftrag} onKapitel={kapitelStarten} onSchliessen={onSchliessen} onBeenden={tutorialBeenden} />
   );
 }
