@@ -12,6 +12,12 @@
 // ============================================================
 import { starten, warten } from "./gf-c-harnais.mjs";
 
+// 12.11.2026 · M2.chef-profils-2 — réécriture DÉCLARÉE (règle A …dvpj : un navigateur de banc ne part QUE de vitest).
+// Le corps de la sonde est inchangé ; process.exit(c) devient `return { code: c }`. Lancée par
+// src/__tests__/profils-1111/<profil>-sondes.rouge.test.js. Code : 0 vert ; 1/3/4/5 rouge ; 2 banc cassé.
+export async function lauf() {
+  const __fin = (code) => ({ code: code ?? 0 });
+  try {
 let h;
 try {
   h = await starten();
@@ -44,5 +50,8 @@ try {
   const n = h.seit(ab, /app_state\?key=eq\.state%3Adatencenter|rpc\//).length;
   console.log(JSON.stringify({ faute: "PR-gf-c-13", kategorie_A_ouverture: katA, kategorie_B: katB, ecritures: n, name_final: fin.name, kategorie_finale: fin.kategorie, attendu: katB, toast_A: await h.toasts(p), hors_127: h.fremd.length }));
   await h.schliessen();
-  process.exit(fin.name === "Name von A (erfunden)" && fin.kategorie === katB ? 0 : 1);
-} catch (e) { console.error("BANK KAPUTT: " + (e && e.stack || e).toString().slice(0, 600)); try { await h.schliessen(); } catch { /* */ } process.exit(2); }
+  return __fin(fin.name === "Name von A (erfunden)" && fin.kategorie === katB ? 0 : 1);
+} catch (e) { console.error("BANK KAPUTT: " + (e && e.stack || e).toString().slice(0, 600)); try { await h.schliessen(); } catch { /* */ } return __fin(2); }
+  } catch (e) { if (e && e.__sortie != null) return { code: e.__sortie }; throw e; }
+  return { code: 0 };
+}
