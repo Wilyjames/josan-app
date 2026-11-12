@@ -27,7 +27,7 @@ const WIRKUNG_TABLEUR = { keine: "entwurf", beantragt: "beantragt", genehmigt: "
 /** Les Parameter du Tracker sous la forme de tracker.js. */
 export function trackerParam(projekt) {
   const w = w6Parameter(projekt || {});
-  return { alarm: w.alarm, warn: w.warn, ziel: w.ziel, mwst: w.mwst, beginn: w.beginn || "", ende: w.ende || "", toleranzEur: w.toleranzEur };   // toleranzEur : lu par tracker.js quand ba-14 l'aura ajouté (demandé), ignoré d'ici là
+  return { alarm: w.alarm, warn: w.warn, ziel: w.ziel, mwst: w.mwst, beginn: w.beginn || "", ende: w.ende || "", toleranzEur: w.toleranzEur, ohneDatumZaehltValidiert: false };   // E2 (décision du propriétaire) : un LN compte AU PAIEMENT ; « validé, pas payé » reste RE offen, affiché à part   // toleranzEur : lu par tracker.js quand ba-14 l'aura ajouté (demandé), ignoré d'ici là
 }
 
 /** Le registre (une ligne = un NT × une position), depuis les Nachträge de l'app. */

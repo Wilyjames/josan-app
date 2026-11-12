@@ -2,7 +2,7 @@
 //  T51 · W6 (12.11.2026) — LE « NACHTRAG-TRACKER » : PARAMETER ET LV.
 //  (Fichier séparé à la fusion avec W2 calcul : tracker.js est le CALCUL de ba-14, intact ; ici les Parameter W6.)
 //  Construit d'après docs/NACHTRAG-TRACKER-SPEC.md (§2.1, §2.2, §6) et
-//  docs/T51-TABLEUR-VERS-APP.md (§W6, écarts E5, E12, E13, E15).
+//  docs/T51-TABLEUR-VERS-APP.md (§W6, écarts E5, E12, E15). E13 (propriétaire, 12.11) : les libellés « 25 % » restent FIXES — rien ici ne les génère.
 //
 //  Tout est derrière read_from["projekte:nachtrag_tracker"] = "an".
 //  AUS (absent ou autre valeur) : rien de ce fichier ne change un calcul
@@ -57,8 +57,6 @@ export function lvSchwelleVon(projekt, ctx = {}) {
 /** « 25 % », « 30 % », « 27,5 % ». */
 export const prozentText = (x) => `${String(Math.round(num(x) * 1000) / 10).replace(".", ",")} %`;
 
-/** E13 : le libellé du seuil. AN → lu du paramètre ; AUS → le texte d'aujourd'hui, mot pour mot. */
-export const schwelleText = (schwelle, an) => (an && gesetzt(schwelle) ? prozentText(schwelle) : "25 %");
 
 /** LV netto d'un Los = Σ Preis × Menge LV, hors NT (SPEC §2.1 H18). */
 export const lvNetto = (los) => R2(((los && los.positionen) || []).reduce((s, p) => s + num(p.preis) * num(p.mengeLV), 0));
