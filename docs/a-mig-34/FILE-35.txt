@@ -1,4 +1,4 @@
-# FILE-35 v2 — A.mig (jumelle M2.mig-a), 12.11.2026 16:10Z. Composition TRANCHÉE (A.chef-train) : 418630 et 431250 SORTENT. Base : 34 EN PROD (28/28) + 431220.
+# FILE-35 v3 (16:20Z : 418580 → 5c40317b, 418620 → 8beb08af, garde to_regprocedure ; catalogue identique, sonde v2 inchangée) — v2 A.mig (jumelle M2.mig-a), 12.11.2026 16:10Z. Composition TRANCHÉE (A.chef-train) : 418630 et 431250 SORTENT. Base : 34 EN PROD (28/28) + 431220.
 # Ordre de pose = ordre ci-dessous = numérique. Un fichier par appel ; staging, sonde, prod, sonde. Colonnes : n | fichier | md5 complet | branche @hash | OUI | déclencheurs app_state
 # L = dans la liste d'A.chef-train (8d3f) ; C = CANDIDAT hors liste, OUI donné : à TOI de dire s'il monte. Si un C sort, je régénère sondes-35.sql (ne pas l'éditer).
 # PREUVE : les 52 fichiers posés en ordre numérique sur PG16 = prod fidèle (p34d) : 0 erreur ; app_state 82 → 97 ; jumeaux probe réalignés (57).
@@ -32,11 +32,11 @@
 25 | 20261112418550_s_chantier_ln_idempotenz_je_ln.sql | 665f6dea7d17ec24b6b37d86a1cc6028 | m1/ba-02-itfails-c1-1112 @0bce51dbd2 | L OUI …2n9c | 0
 26 | 20261112418560_s_chantier_ln_anfrage_empfaenger_schalter.sql | 957c37d47fbf034424bf249ac2e2975a | m1/ba-02-itfails-c1-1112 @0bce51dbd2 | C OUI …6nps | 0
 27 | 20261112418570_itfails_c2_ln_policies_vorab.sql | 832689760a081ae83c11a880991a98ff | m1/ba-04-itfails-c2-1112 @a1c0ef0166 | L OUI …4zuk | 0
-28 | 20261112418580_itfails_c2_app_state_gardes_schalter.sql | b8d87f4a57629d0130adfcc36913d200 | m1/ba-04-itfails-c2-1112 @a1c0ef0166 | C OUI …gsxa (v2 WHEN) | +2 trg_98_version_halten, trg_98_doku_linie_einmal
+28 | 20261112418580_itfails_c2_app_state_gardes_schalter.sql | 5c40317b30dfafb9cf7370b8f6708d64 | m1/ba-04-itfails-c2-1112 @dbeffcec30 | C OUI …(16:20Z, garde to_regprocedure) | +2 trg_98_version_halten, trg_98_doku_linie_einmal
 29 | 20261112418590_itfails_c2_kvs_ist_occupant.sql | 2a483a86b5afeb870443d954ef9a1b6f | m1/ba-04-itfails-c2-1112 @a1c0ef0166 | L OUI …4zuk | 0
 30 | 20261112418600_s_chantier_datei_segment_zeilen.sql | a9d3beeaec7ec5198a1aa4d81c9ceb1a | m1/ba-02-itfails-c1-1112 @0bce51dbd2 | C OUI …896m (v3) | 0
 31 | 20261112418610_s_chantier_ln_gf_pruefen_schalter.sql | 89e94bdce52bd0da946302ebefc5a2bb | m1/ba-02-itfails-c1-1112 @0bce51dbd2 | C OUI …6nps | 0
-32 | 20261112418620_itfails_c2_projekt_loeschen_nur_mit_nachtrag.sql | 4b8ccf9a74d2707d78c677052c6bfc89 | m1/ba-04-itfails-c2-1112 @a1c0ef0166 | C OUI …urhk | +1 trg_18c_pd05_projekt_loeschen
+32 | 20261112418620_itfails_c2_projekt_loeschen_nur_mit_nachtrag.sql | 8beb08af15c323e8b361d140eb3c0767 | m1/ba-04-itfails-c2-1112 @dbeffcec30 | C OUI …(16:20Z, garde to_regprocedure) | +1 trg_18c_pd05_projekt_loeschen
 33 | 20261112420100_smart_konto_ablage.sql | a21bf8b33e7cc564f962fe90f4bb7364 | a/chef-uniques-smart35-inv2-1112 @d1a9770432 | L OUI …4j7z | 0
 34 | 20261112420200_audit_probe_ablage.sql | 4f8062f31d5cf0646a48eafe69b44f24 | a/chef-uniques-smart35-inv2-1112 @d1a9770432 | L OUI …4j7z | 0
 35 | 20261112420300_smart_relais.sql | fc103fcaf09fcda61438541ef319a344 | a/chef-uniques-smart35-inv2-1112 @d1a9770432 | L OUI …4j7z | 0
