@@ -113,7 +113,7 @@ export async function welt({ log = () => {} } = {}) {
 export async function starten() {
   const CHROME = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && fs.existsSync(p));
   // rien hors de la machine : tout nom autre que 127.0.0.1 est introuvable
-  return chromium.launch({ ...(CHROME ? { executablePath: CHROME } : {}), args: ["--no-sandbox", `--host-resolver-rules=MAP ${HOST} 127.0.0.1, MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE ${HOST}`] });
+  return chromium.launch({ args: ["--no-sandbox", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--disable-default-apps", `--host-resolver-rules=MAP ${HOST} 127.0.0.1, MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE ${HOST}`] });
 }
 /** Contexte SANS interception. `netz` est celui du monde (partagé) ; les tentatives vers l'extérieur y sont comptées. */
 export async function kontext(browser, { netz, PORT, breite = 390, hoehe = 844, mobil = true, storageState } = {}) {
