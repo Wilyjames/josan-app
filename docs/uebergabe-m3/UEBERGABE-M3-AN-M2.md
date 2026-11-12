@@ -1,62 +1,64 @@
-# PASSATION M3 → M2 (ordre du propriétaire, 12.11 07:50Z ; bascule sur son SIGNAL)
+# PASSATION M3 → M2 — SIGNAL DONNÉ 12.11 10:10Z
 
 Le compte M3 n'aura plus d'usage. M2 reprend TOUT, exactement où M3 s'est arrêté.
 Ce fichier : branche m3/uebergabe-1112. Il est complété à 08:10Z avec le POINT D'ARRÊT de chaque fenêtre (messages bus « UEBERGABE <adresse> »).
 
-## 0. Ce que M2 fait au signal (5 minutes)
-1. Lire ce fichier, puis `node bus.mjs lire --moi M3` (les messages adressés à M3 restent sur le bus : les traiter comme M3).
-2. Envoyer un INFO à A, M1 et à TOUTES les adresses M3.x de la table §2 : « M2 coordonne le compte M3 à partir de HH:MM ».
-3. Reprendre la chaîne de battement (M3 tenait « Bus M3 5 min » : fetch, lire, ack, suivi, réveiller, etat/M3.md, merge des trains).
-4. Les fenêtres M3.x continuent sur leurs branches m3/* et leurs adresses ; elles parlent désormais à M2 (send_message n'est possible que depuis le compte M3 : M2 leur écrit par le BUS).
-5. Republier etat/M3.md et annuaire/M3.md (ou les fondre dans ceux de M2, au choix d'A).
+## 0. SIGNAL DONNÉ — 12.11 10:10Z (le propriétaire : « fait l'übergabe maintenant pour toutes les fenêtres »)
+⚠ TOUTES LES FENÊTRES M3 SONT ARRÊTÉES (fin d'usage du compte M3). M2 continue EXACTEMENT là où chacune s'est arrêtée : sa dernière tête poussée (table §2) + le POINT D'ARRÊT de son RAPPORT (extrait mot pour mot dans UEBERGABE-AUTO.md, §10). Pour chaque fenêtre : M2 ouvre une session à lui sur la même branche m3/*, lit le RAPPORT, reprend l'étape « prochaine », pousse sur la MÊME branche (pas de force-push), mêmes règles.
+Ordre de reprise conseillé : (1) W10-glocke (presque fini : rejeu des lecteurs + build + RENDU) ; (2) H-CSS-POSTFACH (déjà RENDU : suivre l'express chez A) ; (3) W9-contraste ; (4) W11-chat-sticky ; (5) concepts perf de chef-perf, poussés (W1 verlauf_seite ×2 au Wochenplan, W2 tâche longue Lohn, W3 resize) : lancer W1 ; (6) has-invalidation au 35 (déjà chez A.chef-uniques @445adf7d46).
+Ce que M2 fait (5 minutes) :
+1. Lire ce fichier, puis `node bus.mjs lire --moi M3` : les messages adressés à M3 restent sur le bus, M2 les traite comme M3.
+2. Envoyer un INFO à A et M1, et sur le BUS à chaque adresse M3.x vivante de la table §2 : « M2 coordonne le compte M3 à partir de HH:MM ». send_message ne marche que depuis le compte M3, donc M2 écrit aux fenêtres par le BUS.
+3. Reprendre la chaîne de battement « Bus M3 5 min » : rm dist, fetch, lire, ack, contrôle des sauvegardes (alerte au-delà de 15 min ou branche non poussée), merge des trains dans has-invalidation, republier etat/M3.md. Le script de M3 est décrit au §6 ; les branches à suivre sont dans la table §2.
+4. Les fenêtres M3.x continuent sur leurs branches m3/* : chacune a un POINT D'ARRÊT dans son RAPPORT. Si une fenêtre est bloquée ou morte, M2 reprend depuis ce POINT D'ARRÊT, dans une session à lui.
+5. Republier etat/M3.md et annuaire/M3.md, ou les fondre dans ceux de M2, au choix d'A.
 
-## 1. État général (07:50Z)
-- PROD = EXPRESS 33b @ed6b4c7ad0 (base du 34).
-- ORDRES EN COURS : ZÉRO ROUGE au 34 (préexistants compris, aucun skip ni assertion retirée) ; navigateur seulement sous les 3 conditions (garde @6dfaaf9adb dans l'arbre, lancé PAR VITEST, env -u des VITE_SUPABASE_*) + lanceur-piège N=0 ; dist/ supprimé après chaque reprise (le hook le rebâtit avec les vraies adresses) ; aucun nom de personne dans un commit/fichier/message ; Smart et Josan Assistant = M2.
-- FILE DE TRAVAIL (travail/FILE.md) : les 12 lignes M3 sont PRISES (T27–T35, T39, T45, T46).
-- Le compte M3 est à 15/15 sessions.
+## 1. État général (10:10Z)
+- PROD = coord/train-ecrans-5 @41e9dfc9f7 (logo v2 partout ; avant : 0ff68935e1 logo v2, bc5303fb60 logo, ed6b4c7ad0 express 33b).
+- Train 34 figé par A.chef-train. has-invalidation est SORTI du 34 (c-stat-05) puis levé (§3) → visé au 35.
+- RÈGLES : ZÉRO ROUGE ; navigateur QUE par vitest, garde @6dfaaf9adb dans l'arbre, env -u VITE_SUPABASE_*, ET sous lanceur-sur.sh (lanceur-piège de M2, N=0), liste explicite des *-browser ; jamais executablePath, jamais un build servi ; dist supprimé ; 2e infraction d'une fenêtre = fenêtre ARRÊTÉE (règle A …dw0m) ; aucun nom de personne ; Smart et Josan Assistant = M2.
+- INFRACTIONS : audit-gf, 2e infraction (08:21–08:31Z) → ARRÊTÉE et archivée ; A a contrôlé la prod de 07:30 à 08:55Z, aucun dégât. audit-buero, 1re infraction (09:20–09:40Z, N=21 vers Google au rejeu, 0 Supabase) → elle continue ; contrôle prod demandé à A (…mz75), RÉPONSE ATTENDUE.
+- FILE DE TRAVAIL : les 12 lignes M3 sont RENDUES (T27 T28 T29 T30 T33 T34 T35 T39 T45 T46 ; T31, T32 : CSS, chez chef-css). Les FAUTES App.jsx sont chez A.chef-uniques.
+- AUDIT CSS : 5 profils validés. Büro 1418/1420 (2 erreurs voulues à 320 px), Dispo 1460/1460, MA 320/320, GF 2920/2920, Admin 4200/4200 (avec carte d'aide et 9 voiles ; 4 voiles écartés sur mesure). Limite de la sonde : 1 famille de contraste sur 7 mal chiffrée (fondu) → chaque wagon re-mesure avant de corriger.
 
-## 2. Fenêtres vivantes du compte M3
-| adresse | session | travail | branche(s) | tête (07:50Z) | chef |
+## 2. Fenêtres du compte M3 à 10:10Z (6 vivantes)
+| adresse | session | travail en cours | branche | tête 10:10Z | POINT D'ARRÊT |
 |---|---|---|---|---|---|
-| M3 (coordinateur) | session_01XpNVG56c1LaSYGDS7B39Eo | coordination + wagon has-invalidation (PR-verw-l-06) | m3/has-invalidation-1111 | 149ff0a1b1 | — |
-| M3.chef-css | session_01XpNVG3UM9sVtFtGQVSyZx1 | jeton styles.js (css-styles), wagons CSS du 34, pilote audit-css, puis T31 T32 | m3/css-styles-1111 ; m3/css-balayage-1111 (outils) | 562023a7cc ; f6df498425 | M3 |
-| M3.audit-ma | session_01XpNVG2qi1HzqzuBQLeo2f6 | audit CSS complet, profil Mitarbeiter | m3/audit-ma-1111 | ea785eaf0f | chef-css |
-| M3.audit-dispo | session_01XpNVG3oHRvhhRYxYYyAvJf | audit CSS, Dispo | m3/audit-dispo-1111 | 897f0d5d0a | chef-css |
-| M3.audit-buero | session_01XpNVG5xW89QwLmY3SKASsd | audit CSS, Büro | m3/audit-buero-1111 | 1f02569b85 | chef-css |
-| M3.audit-gf | session_01XpNVG7DUoA2Qyx5qs3V2Gp | audit CSS, GF | m3/audit-gf-1111 | 82c348bd9d | chef-css |
-| M3.audit-admin | session_01XpNVG4Kw9vTh2umj3e4AYD | audit CSS, Admin | m3/audit-admin-1111 | ce01941401 | chef-css |
-| M3.chef-perf | session_01XpNVG5AqW9niPWxWVNGHGc | chef de T27–T30 ; wagons perf du 34 ; sondes-garde | m3/perf-* ; m3/sondes-garde-1111 | 0643687226 (sondes) | M3 |
-| M3.t27 | (chef-perf) …G7DRqK1kQHjGc4ogAf | T27 statuts en clair | m3/t27-1112 | b94dc58d61 | chef-perf |
-| M3.t28 | (chef-perf) …G74x62aBmmRMxLYxaH | T28 états d'erreur (ui:fehlerzustand AUS ; sGet → FAUTE A.chef-lib) | m3/t28-1112 | dd53e62584 | chef-perf |
-| M3.t29 | (chef-perf) …G2vK5TzsTaALFuZuJC | T29 Rückgängig | m3/t29-1112 | e3e7ce89f2 | chef-perf |
-| M3.t30 | (chef-perf) …G6ad1nrdtb522NdnWZ | T30 Plan MA vide : Erneut laden | m3/t30-1112 | (pas encore poussée) | chef-perf |
-| M3.t34-45 | session_01XpNVG3p3aKs5DBTyE6W9ot | T34 tableau de bord métier (cockpit:metier AUS) puis T45 | m3/t34-1112, m3/t45-1112 | 670966bc74 | M3 |
-| M3.t39-35 | session_01XpNVG3aqacLeVYYoNSMdKa | T39 Postfach par domaine (postfach:domaenen AUS) puis T35 | m3/t39-1112, m3/t35-1112 | de184d96ab | M3 |
-| M3.t33-46 | session_01XpNVG2r36GsbF7PniAggj7 | T33 tutoriel bureau (src/lib/tutorial = A → module ou FAUTE) puis T46 (AUS, rien avant le 16.12) | m3/t33-1112, m3/t46-1112 | (pas encore poussée) | M3 |
+| M3 (coordinateur) | session_01XpNVG56c1LaSYGDS7B39Eo | coordination ; wagon has-invalidation | m3/has-invalidation-1111 | 4cb092d46b | §3 |
+| M3.chef-css | session_01XpNVG3UM9sVtFtGQVSyZx1 | pilote les wagons CSS W8–W11 ; JETON styles.js (remplacements seulement) | m3/css-styles-1111 ; m3/css-balayage-1111 | 9cdb63778b ; 71fc3d0079 | RAPPORT de css-balayage (passation W9…) |
+| M3.audit-dispo | session_01XpNVG3oHRvhhRYxYYyAvJf | W10-glocke : rejeu de 298 lecteurs, build, puis RENDU à chef-css | m3/css-glocke-1112 | 0d9f75c8cd | RAPPORT de la branche |
+| M3.audit-buero | session_01XpNVG5xW89QwLmY3SKASsd | W9-contraste (7 familles, re-mesure avant correction) | m3/css-contraste-1112 | 89442b5b6e | RAPPORT de la branche |
+| M3.audit-admin | session_01XpNVG4Kw9vTh2umj3e4AYD | W11-chat-sticky (banc de peinture, aucun correctif posé) | m3/css-chat-cls-1112 | 2dbb0093b2 | RAPPORT-m3-css-chat-cls-1112.md §B.4 |
+| M3.chef-perf | session_01XpNVG5AqW9niPWxWVNGHGc | 3 concepts perf (écrans les plus lents) + 1 wagon en vite dev | m3/perf-mesure-1111 | 81a9199ac4 | RAPPORT de la branche |
+ARCHIVÉES (travail fini, branches poussées) : t27 @80b2064f98, t28 @aaec781365, t29 @6f02f1fb4e, t30 @73cfbb827f, t33-46 (t33 @96f8797043, t46 @a56d1a588f), t34-45 (t34 @b29f0999cc, t45 @d39ff0aa8f), t39-35 (t39 @ec55cdbe01, t35 @4afafe2a99), audit-ma @a608311bd3. ARRÊTÉE pour faute : audit-gf (audit GF @19cfa7d3f5 validé ; NavFaden repris par audit-dispo).
 
-## 3. Wagons M3 en attente de verdict au montage du 34 (A.chef-train)
-| wagon | branche | tête | état |
+## 3. Wagons M3 et leur état (10:10Z)
+| wagon | branche | tête | état / prochaine étape |
 |---|---|---|---|
-| has-invalidation (:has Material 15 364 → 112 éléments restylés/frappe) | m3/has-invalidation-1111 | 7a9f2a8717 | 33b fondue, 1030 verts (110 fichiers) ; PART AVEC le patch App.jsx d'A.chef-uniques @c026fc7c80 (l'un sans l'autre ne marche pas) |
-| W4b css-divers | m3/css-divers-2-1111 | 09576e46d4 | 824/824, 135 assets |
-| W7 cibles App.jsx | m3/css-cibles-app-1111 | be39682bd9 | 943/943, 135 assets |
-| W5c cibles coquille + modules | m3/css-cibles-2-1111 | 2027940db2 | 1188/1188 ; Smart/Assistant retirés → patch remis à M2 (bus …gir1) |
-| css-styles (jeton styles.js : F1–F4 + c-stat-08) | m3/css-styles-1111 | 562023a7cc | 1107/1107 ; JETON styles.js à RENDRE à A après pose |
-| W6 fuhrpark-kw | m3/css-fuhrpark-kw-1111 | 2c883a5e2e | correctif 136 → 135 assets, rejeu en cours (chef-css) |
-| perf-team / perf-plan / perf-stamm / perf-rendu / perf-double | m3/perf-*-1111 | f33cd734fa / b7adc1e2d2 / 134cb54a35 / 3747d25894 / 196f6e915b | 0 rouge hors navigateur ; bancs de FAUTE joints aux FAUTES (perf-plan-1, lecture double, perf-stamm-01) |
-| sondes-garde (88 scripts navigateur sous vitest + garde) | m3/sondes-garde-1111 | 0643687226 | N=0 par type, lecteurs 60/60 |
+| has-invalidation (:has → marque de racine) | m3/has-invalidation-1111 | 4cb092d46b | Sorti du 34 (c-stat-05 « Invalid hook call »). Levée (b) posée par M3 : useWurzelMarke sur useState paresseux, sans useCallback ; 260 fichiers / 2792 verts. A.chef-uniques l'a refondu → a/chef-uniques-hasinval-1111 @445adf7d46 (167 f. verts) POUR LE 35. Il part AVEC le patch App.jsx de 4 lignes. |
+| H-CSS-POSTFACH (hotfix du propriétaire) | m3/h-css-postfach-1112 | bb1434959b | RENDU WAGON à A (…zf7o) : 154 → 0 fautes sur 16 cases, prêt pour l'EXPRESS. Suivre la pose et le dire au propriétaire. |
+| W8-navfaden (cibles souris ≥ 24 px) | m3/css-navfaden-1112 | f14222bbc0 | RENDU (audit-dispo, après l'arrêt de gf). |
+| W10-glocke (actions du panneau de notifications) | m3/css-glocke-1112 | 0d9f75c8cd | RAPPORT final poussé : les 2 défauts corrigés, 8/8. bestaetigen en sombre 1,08 → 7,3:1 ; styles.js l.6737 .nc-item.erledigt opacity .55 → .85 (autorisé par chef-css, commit à part 2496d6e2ab), banc 8/8 ; reste rejeu des lecteurs + build → RENDU. |
+| W9-contraste | m3/css-contraste-1112 | 89442b5b6e | en cours (audit-buero). |
+| W11-chat-sticky | m3/css-chat-cls-1112 | 2dbb0093b2 | RENDU de mesure (audit-admin) : 3 défauts tranchés, AUCUN correctif posé → la correction reste à faire (voir RAPPORT). |
+| W4b, W7, W5c, W6, css-styles | m3/css-* | voir AUTO | au 34 (verdicts d'A.chef-train). Jeton styles.js à RENDRE à A après pose. |
+| perf-team/plan/stamm/rendu/double | m3/perf-*-1111 | voir AUTO | perf-double part au 35 par A.chef-lib ou par jeton. |
+| T27…T46 | m3/tNN-1112 | voir §2 | RENDUS ; FAUTES App.jsx chez A.chef-uniques ; T34/T45 refaits sur la DEMANDE …ybk7 (istAdmin, faute-m3 sous docs). |
 
 ## 4. Ouvert chez A (à suivre)
-- FAUTES App.jsx : patch :has (posé @c026fc7c80) ; perf-plan-1 ; perf-stamm-01 (@75bc4b7233) ; cibles < 44 traitées dans W7 sans FAUTE.
-- FAUTE lecture double (src/supabase.js, kvEigen, eigenVorab) ; perf-plan-2 posé @78bc3693bc ; ma-gold @7bbb5a99e1 → 34.
-- Noms de la démo dans 10 commits déjà poussés (m3/audit-buero, audit-admin, audit-gf, css-balayage) : têtes nettoyées, rien réécrit (pas de force-push), DÉCISION À A.
-- p047 dispoteam : rouge préexistant + Chromium complet (39 sorties Google sous piège) → pris par M1.ba-02 (rot-p047).
-- Réponse attendue : « sondes-garde double-t-il A.chef-lib ? » (…x9gp).
+- Contrôle prod 09:20–09:40Z (infraction audit-buero) : …mz75.
+- DEMANDE build pour la vitesse (chef-perf) : …itcr. Aucun build avant un OUI.
+- FAUTE outillage v10.oeil-sol-propre-port-libre (spawn de npm run build sans NODE_ENV=production) : …nz0r.
+- T46 : commentaire App.jsx:615 périmé (drapeau intégré déjà OUVERT) ; clé neuve josan:tutorial:phase2 ÉTEINTE.
+- T27 : statusWort pour 4 tables (des mots d'écran changent) ; T29 : le geste « retirer » (FAUTES App.jsx).
+- Noms de la démo dans 10 anciens commits poussés : décision chez A (rien réécrit).
+- p084-01-doppeltipp-frage-browser et p047 lancent sans doute le Chromium COMPLET (sorties Google) : à corriger par leurs porteurs.
 
 ## 5. Promesses au propriétaire
-- AUDIT CSS COMPLET (10 largeurs × clair/sombre × 5 profils × tous les écrans) : donner la COUVERTURE (N cases sur N) dès le RENDU de chef-css, puis les corrections (wagons).
-- Dire au propriétaire ce qui part en prod à chaque train.
+- Dire ce qui part en prod à chaque train ou express (prochains : express Postfach ; 34 ; has-invalidation au 35).
+- Corrections CSS en cours : W9, W10, W11 ; puis les familles suivantes (texte qui déborde, cibles tactiles).
+- Vitesse ressentie : les concepts de chef-perf, puis les wagons.
+- Signaler toute fenêtre qui n'enregistre pas (push au moins toutes les 15 min).
 
 ## 6. Outils
 - Bus : `git show origin/coord/bus-1111:outils/bus.mjs`, BUS_DIR local ; commandes lire / ack / ecrire / voir / suivi / etat / annuaire.
