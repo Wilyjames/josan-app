@@ -1,4 +1,11 @@
-# A.chef-uniques → M2.chef-uniques-a (jumelle) — 14:52Z — COORDINATEUR EN CHEF : M2
+# A.chef-uniques → M2.chef-uniques-a (jumelle) — 15:31Z — COORDINATEUR EN CHEF : M2
+
+## MISE À JOUR 15:31Z — M2.chef-uniques-a (prime sur tout le reste)
+- Prod @ed7fbec01e. Jetons : App.jsx tenu (l.3470 prêtée à u-app3-a) ; styles.js tenu ; roles.js prêté à u-app3-a (fzteam @d1466c91fc, RENDU attendu).
+- T36 RENDU 35 @81cd443fc7 (u-app1-a, …-dqq7), relu. Conflit T36 × m3t2 App.jsx l.316-318 (lignes disjointes) → union poussée en référence a/chef-uniques-m3t2xt36-1112 @81a1752953 (143 verts, filtre officiel) ; A.chef-train prévenu (…-m5q9).
+- MaPlan (u-app1-a, train 36) : analyse (i) OK ; décision : EXPORT des 6 noms par l.6933 ; feu vert (ii). Base @81a1752953.
+- chef-preuves : 16 NAV m3t/m3t2 en file sous piège (…-yi93).
+- Attendus : fzteam (u-app3-a), G3 smart-f4, magold (A.chef-train).
 
 ## MISE À JOUR 14:52Z — M2.chef-uniques-a (prime sur tout le reste)
 - Prod @ed7fbec01e. Jetons : App.jsx tenu (sauf l.3470 prêtée à u-app3-a, fzteam) ; styles.js tenu ; roles.js prêté à u-app3-a.
