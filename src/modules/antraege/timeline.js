@@ -22,16 +22,16 @@ import { clean, euro } from "../../lib/format.js";
 // 05.09.2026 — et l'autorité du TEMPS DE LA MAISON pour ce module : le jour
 // et l'heure de Berlin se lisent là où `abzugFaelligkeit` les lit déjà
 // (logic.js), jamais dans une seconde lecture recopiée ici.
-import { antragOffen, berlinTag, berlinUhr, schichtBenannt } from "./logic.js";
+import { antragOffen, berlinTag, berlinUhr, schichtBenannt } from "./logic.js"; import { STATUS_WORT_ANTRAG } from "../gemeinsam/statusWort.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
-export const ANTRAG_TIMELINE_WORT = {
-  beantragt: "Eingereicht", kollege: "Wartet auf Kollegen", pruefung: "In Prüfung",
-  rueckfrage: "Rückfrage", genehmigt: "Genehmigt", abgelehnt: "Abgelehnt",
-  abgezogen: "Umgesetzt", umgesetzt: "Im Plan getauscht",
+export const ANTRAG_TIMELINE_WORT = {   // T27 (M2 13:00Z) : les mots viennent de LA table statusWort ; ni clé ni mot ne change
+  beantragt: STATUS_WORT_ANTRAG.beantragt, kollege: STATUS_WORT_ANTRAG.kollege, pruefung: STATUS_WORT_ANTRAG.pruefung,
+  rueckfrage: STATUS_WORT_ANTRAG.rueckfrage, genehmigt: STATUS_WORT_ANTRAG.genehmigt, abgelehnt: STATUS_WORT_ANTRAG.abgelehnt,
+  abgezogen: STATUS_WORT_ANTRAG.abgezogen, umgesetzt: STATUS_WORT_ANTRAG.umgesetzt,
   // 03.09.2026 — le mot de la fin non décidée (voir ANTRAG_STATUS, logic.js).
-  entfallen: "Entfallen",
+  entfallen: STATUS_WORT_ANTRAG.entfallen,
 };
 
 /** Le chemin autorisé. « Rückfrage » revient toujours au demandeur, et

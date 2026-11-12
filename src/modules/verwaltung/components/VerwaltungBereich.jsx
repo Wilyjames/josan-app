@@ -48,7 +48,7 @@ import { urlaubAnspruchStandardFest } from "../urlaubSaisieFest.js";   // « nic
 import PflichtenDeckung from "../../pflichten/components/PflichtenDeckung.jsx";
 import AufgabenKetteBlock from "../../ketten/components/AufgabenKetteBlock.jsx";
 import { KETTE_AUFNAHME, aufnahmeLage } from "../../../lib/ketten/aufnahme.js"; import { angefragteSperrZeile } from "../angefragteSperren.js"; import { useLeseFehler, quelleNeuLaden } from "../../../lib/leseFehlerHook.js"; import { wartetInSchlange, WARTET_TEXT } from "../../../lib/ehrlicheRueckmeldung.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // R29A-8
-import { funktionsKuerzel, funktionsCode, FUNKTIONS_KATALOG, normFunktion } from "../../../lib/funktionen.js";
+import { funktionsKuerzel, funktionsCode, FUNKTIONS_KATALOG, normFunktion } from "../../../lib/funktionen.js"; import { statusWort } from "../../gemeinsam/statusWort.js";   // T27 : LA table statut → mot allemand (collé à cette ligne : le fichier est gardé à 3114 lignes, t6p ⑥)
 // clause 519 : la MEME garde du catalogue que la porte de la Zuordnung.
 import { normCodes } from "../../../lib/funktionsliste.js"; import { medizinSicht, liestGesundheit, MEDIZIN_GESPERRT_TEXT } from "../medizinSicht.js"; import { antragGehoertZu } from "../antragZuordnung.js"; import { antragGruende } from "../../abwesenheit/regeln.js";
 import {
@@ -2017,7 +2017,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                 <div key={a.id} className="kf-item" style={{ marginTop: 6 }}>
                   <div className="kf-item-h">
                     <b className="kf-item-t">🏖 {tag(a.von)} – {tag(a.bis || a.von)}</b>
-                    <span className={"kf-chip " + chip(a.status)}>{tt(a.status)}</span>
+                    <span className={"kf-chip " + chip(a.status)}>{statusWort(a.status)}</span>{/* T27 : `tt()` est l'identité — c'est LA table qui nomme l'état, sinon l'homme lit « in_pruefung » sur sa demande */}
                     {a.fileId
                       ? <button className="linkbtn" onClick={() => formularOeffnen(a)}>📎 {tt("Formular")}</button>
                       : <span className="fns">({tt("kein Formular beigefügt")})</span>}
