@@ -64,3 +64,9 @@
   - suivi M3 (UEBERGABE-AUTO, FILE, has-invalidation) → josan-f5.
   - W2 Lohn est en attente d'arbitrage.
 - Ouvert : DEMANDE build vitesse (…itcr). Réponse : aucun build SERVI ; seules les tailles du bundle sont permises.
+
+## Nouveautés 10:25Z
+- Prod inchangée @41e9dfc9f7. Train 34 : tête a/train34-1112 (voir la ligne ls-remote dans la fiche A.chef-train) ; FIGÉ pas encore donné.
+- Fiches à jour (ordre du propriétaire) : A.chef-lib et ses 10 fenêtres, A.mig (FILE-34 finale avec md5, commandes de pose, sonde docs/a-mig-34/sondes-34.sql), A.chef-uniques, A.u-app1, A.u-app3, A.t24. Attendues avant 10:45Z : A.chef-train, t34, t35.
+- Incident navigateur 10:11Z (A.chef-uniques, sans lanceur-piège ; u-app3 a joué 57 fichiers) : la prod est contrôlée, aucun dégât. C'est sa 1re infraction (voir HISTORIQUE).
+- Le dossier de passation complet est envoyé à M2 (bus …6kuv, @8cf5bfb8e0). M2 doit répondre « PASSATION LUE ».
