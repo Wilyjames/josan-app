@@ -44,9 +44,11 @@ const geraet = () => { try { return window.localStorage; } catch { return null; 
  *  Le bandeau du monde d'exercice (concept, 4.2) : il le dit EN PERMANENCE.
  *  L'app le pose à la place de la barre de démonstration.
  */
+// M3 11.11 (PR-verw-l-06) : le bandeau marque <html data-tut-leiste> tant qu il est monté — remplace body:has(.tut-leiste) (styles.js), même spécificité (0,1,1).
+const leisteMarke = (el) => { if (typeof document !== "undefined") document.documentElement.toggleAttribute("data-tut-leiste", !!el); };
 export function TutorialLeiste({ onUebersicht }) {
   return (
-    <div className="tut-leiste no-print" data-anker="tutorial.leiste" role="status">
+    <div className="tut-leiste no-print" data-anker="tutorial.leiste" role="status" ref={leisteMarke}>
       <span className="tut-leiste-t">🎓 {tt("Übungsmodus: Beispieldaten, nichts wird gespeichert.")}</span>
       <button type="button" className="tut-leiste-b" data-anker="tutorial.leiste-kapitel" onClick={onUebersicht}>{tt("Kapitel")}</button>
       <button type="button" className="tut-leiste-b" data-anker="tutorial.leiste-beenden" onClick={tutorialBeenden}>{tt("Beenden")}</button>

@@ -15,6 +15,7 @@
 //  Une ligne par catégorie, triée par ce qu'elle coûte : on règle d'abord là où
 //  il y a de l'argent.
 // ============================================================
+import { useWurzelMarke } from "../../gemeinsam/wurzelMarke.js";
 import { useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
@@ -221,7 +222,7 @@ export default function KostenInventar({ st, toast, periode = null, ankerIso = n
   // troisième. Deux moitiés d'un même écran ne peuvent pas répondre deux
   // choses à la même question. Absente, la surcharge retombe sur le standard :
   // le comportement d'hier, mot pour mot.
-  schreibRechte = null }) {
+  schreibRechte = null }) { const kinvMarke = useWurzelMarke("data-rf-kinv"); /* M3 11.11 PR-verw-l-06 : remplace .kf-lt.stk:has(.ki-tabelle) */
   const darf = darfSchreiben("kosten", drole, schreibRechte);
   // Le mois AFFICHÉ : quand la vue est posée sur un mois clos, le réglage se
   // refuse à la porte au lieu de rejouer une paie déjà versée.
@@ -272,7 +273,7 @@ export default function KostenInventar({ st, toast, periode = null, ankerIso = n
             l'œil devait recoller pour lire une colonne. Un seul cadre, une
             seule ombre, des lignes séparées par un filet — l'en-tête tient
             au-dessus des mêmes gouttières. */}
-        <div className="ki-tabelle">
+        <div className="ki-tabelle" ref={kinvMarke}>
           {/* 06.09.2026 — CINQ EN-TÊTES COURTS. « Wirkung einstellen » faisait
               dix-huit capitales dans une colonne de 176 px : le verbe est dans
               le geste (la liste s'ouvre), le nom suffit à l'en-tête. Et la
