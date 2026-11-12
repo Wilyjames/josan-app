@@ -33,7 +33,7 @@ import {
 } from "../miete.js";
 import { mieteEndeLeser, mieteHinweiseVoll, mieteKennzahlenVoll } from "../mieteEnde.js";   // 11.11 · décision Mietmaterial (ii)/(iii)
 import { kautionStand, kautionFehler, kautionOffenListe, KAUTION_STATUS_WORT } from "../mieteKaution.js";   // 11.11 · décision Mietmaterial (i)
-import { mieteMengeSpalteAn, mieteMengeText } from "../mieteMengeSpalte.js"; import MaterialWochenRueckblick from "./MaterialWochenRueckblick.jsx";   // HOTFIX-FLOTTE 11.11 : récapitulatif de la semaine (complément 2, point 4)
+import { mieteMengeSpalteAn, mieteMengeText } from "../mieteMengeSpalte.js"; import { mieteFormularZeigen } from "../mieteFormularZeigen.js"; import MaterialWochenRueckblick from "./MaterialWochenRueckblick.jsx";   // HOTFIX-FLOTTE 11.11 : récapitulatif de la semaine (complément 2, point 4)
 
 const OHNE_RECHT = "Nur die Materialverwaltung (Materialwirtschaft, Einsatzleitung, Geschäftsführung, Administrator) erfasst Mietmaterial";
 const GELD_HINWEIS = "Beträge nur für Materialwirtschaft, Einsatzleitung, Lohnbuchhaltung, Geschäftsführung und Administrator";
@@ -62,6 +62,7 @@ export default function MaterialMiete({ mat = {}, weeks = [], stammdaten = null,
   const [vorschau, setVorschau] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
   const ruf = useRef(null);
+  const formularRef = useRef(null); const formularSchluessel = entwurf ? (entwurf.id || "neu") : null; useEffect(() => { if (formularSchluessel) mieteFormularZeigen(formularRef.current); }, [formularSchluessel]);   // P064-01 (interrupteur material:miete_formular_zeigen, AUS) : le formulaire ouvert se montre à l'écran
   const sperre = useRef(false);   // relecture C10 : la garde du double clic est synchrone (une ref), l'état `laeuft` ne fait que griser
 
   const aktive = useMemo(() => liste.filter((m) => m && !istArchiviert(m)), [liste]);
@@ -231,7 +232,7 @@ export default function MaterialMiete({ mat = {}, weeks = [], stammdaten = null,
   };
 
   const formular = entwurf && (
-    <section className="sec mat-miete-form" data-anker="material-miete-formular">
+    <section ref={formularRef} className="sec mat-miete-form" data-anker="material-miete-formular">
       <div className="sec-h"><span className="sec-n">{secIkone("✍")}</span>
         <span className="sec-t">{tt(entwurf.id ? "MIETVORGANG BEARBEITEN" : "MIETMATERIAL ERFASSEN")}</span></div>
       <div className="sec-b">
