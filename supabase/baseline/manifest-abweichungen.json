@@ -344,6 +344,33 @@
       "funktion:smart_bilanz_lesen_recht_an()",
       "koerper:app_state_lesbar(p_key text)",
       "koerper:smart_bilanz_lesen_recht_an()"
+    ],
+    "20261112431320": [
+      "constraint:josan_gedaechtnis.josan_gedaechtnis_art_check",
+      "constraint:josan_gedaechtnis.josan_gedaechtnis_konto_fkey",
+      "constraint:josan_gedaechtnis.josan_gedaechtnis_pkey",
+      "constraint:josan_gedaechtnis.josan_gedaechtnis_wert_check",
+      "funktion:josan_gedaechtnis_an()",
+      "funktion:josan_gedaechtnis_garde(p_art text)",
+      "funktion:josan_gedaechtnis_lesen(p_art text)",
+      "funktion:josan_gedaechtnis_schreiben(p_art text, p_wert jsonb, p_stand integer, p_leeren boolean)",
+      "funktion:josan_gedaechtnis_sichtbar(p_art text, p_wert jsonb, p_geleert timestamp with time zone)",
+      "index:josan_gedaechtnis_pkey",
+      "koerper:josan_gedaechtnis_an()",
+      "koerper:josan_gedaechtnis_garde(p_art text)",
+      "koerper:josan_gedaechtnis_lesen(p_art text)",
+      "koerper:josan_gedaechtnis_schreiben(p_art text, p_wert jsonb, p_stand integer, p_leeren boolean)",
+      "koerper:josan_gedaechtnis_sichtbar(p_art text, p_wert jsonb, p_geleert timestamp with time zone)",
+      "recht:josan_gedaechtnis anon",
+      "recht:josan_gedaechtnis authenticated",
+      "recht:josan_gedaechtnis service_role",
+      "spalte:josan_gedaechtnis.art",
+      "spalte:josan_gedaechtnis.geaendert_am",
+      "spalte:josan_gedaechtnis.geleert_am",
+      "spalte:josan_gedaechtnis.konto",
+      "spalte:josan_gedaechtnis.stand",
+      "spalte:josan_gedaechtnis.wert",
+      "tabelle:josan_gedaechtnis"
     ]
   },
   "jamais": {
