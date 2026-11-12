@@ -95,5 +95,42 @@ update public.app_config set value = value - 'db:pflichten' where key = 'read_fr
 Ganz zurück : siehe Kopf der Migration (`drop trigger trg_05_db_pflichten_re_ln`, zwei Funktionen).
 **Nicht einschalten, bevor `20261112431100` liegt** (Staging, dann Prod).
 
+## R10 — revisionssicheres Journal : Hash-Kette, nur anhängen (Migration `20261112431110`, Nummer bei A.mig angefragt)
+Maßnahme M3 « revisionssicher aufbewahren » (Konzept :87). Befund heute : `src/lib/audit/db-anforderungen.js:179` (« nicht_vorhanden »).
+
+| | AUS (heute) | EIN |
+|---|---|---|
+| Ereignis in `event_log` | wie heute | wie heute **+ ein Glied** in `public.audit_kette` (sha256, an das vorige gekettet) |
+| Ereignis nachträglich geändert / gelöscht (Dienstsitzung) | merkt niemand | `audit_kette_pruefen()` nennt das erste gebrochene Glied (`inhalt` / `fehlt` / `kette`) |
+| `audit_kette` ändern, löschen, leeren | — | für jede Rolle abgewiesen (auch den Eigentümer) ; kein Client schreibt hinein |
+| `audit_kette` lesen, prüfen | — | nur mit `verlauf.select` (Prod : Admin, GF, QM, Teamleiter) ; Ausgabe nur Zahlen |
+
+Niemandem wird ein Recht entzogen. Neu ist nur die Kette.
+Kosten bei EIN : ein Insert mehr je Ereignis. Die Kette wird serialisiert (`pg_advisory_xact_lock`), gleichzeitige Schreibungen mit Journal warten also aufeinander. Vor EIN deshalb die Last zählen (unten).
+
+Grenzen :
+- Die Kette beginnt beim Einschalten. Das Alte bekommt kein Glied.
+- Eine Pflege, die `event_log` umschreibt (z. B. `20261103180300`, PIN-Maske), erscheint danach als Bruch. Das ist gewollt : sie muss erklärt werden.
+- Wer die Datenbank besitzt, kann Trigger abschalten. Darum den letzten `hash` regelmäßig außerhalb der App festhalten (Vorschlag für die Ausfuhr von T18).
+
+Bank : `src/__tests__/t38-1112/r10-journal-kette-pglite.test.js`. Ohne `431110` sind ① bis ④ und ⑥ rot, mit ihr ist alles grün.
+
+### Vor EIN zählen — NUR LESEN : Last des Journals
+<!-- comptage:r10 -->
+```sql
+begin transaction read only;
+set local statement_timeout = '30s';
+select
+  coalesce(sum(n), 0)                                             as ereignisse_7_tage,
+  max(n)                                                          as max_je_minute,
+  (select to_regclass('public.audit_kette') is not null)         as kette_da
+from (select date_trunc('minute', am) m, count(*) n from public.event_log
+      where am >= now() - interval '7 days' group by 1) x;
+rollback;
+```
+`max_je_minute` gibt die Spitze der Schreibungen, die bei EIN hintereinander warten.
+
+Nach EIN prüfen (nur lesen, beliebig oft) : `select * from public.audit_kette_pruefen();`. Erwartet wird `bruch_seq = null`.
+
 ## Noch nicht da
-R10 (Journal mit Hash-Kette, nur anhängen) und R16 (Prüfer-Zugang, nur lesen, befristet) : eigene Migrationen, derselbe Schalter.
+R16 (Prüfer-Zugang, nur lesen, befristet) : eigene Migration, derselbe Schalter.

@@ -92,7 +92,7 @@ describe("T38 · R9 · une seule valeur pour le client et le serveur", () => {
 
 describe("T38 · R9 · comptages de la fiche (lecture seule)", () => {
   it("les deux blocs s'ouvrent en read only et ne contiennent aucune écriture", () => {
-    for (const n of ["r9", "r9b"]) {
+    for (const n of ["r9", "r9b", "r10"]) {
       expect(block(n), n).toMatch(/begin transaction read only;/);
       expect(block(n), n).not.toMatch(/\b(insert|update|delete|drop|alter|truncate|grant|revoke)\b/i);
     }
@@ -115,6 +115,15 @@ describe("T38 · R9 · comptages de la fiche (lecture seule)", () => {
     const vor = await empreinte();
     const [z] = (await db.exec(block("r9b"))).filter((r) => r.rows && r.rows.length).flatMap((r) => r.rows);
     expect(Number(z.zuordnung_ohne_ln)).toBe(1);
+    expect(await empreinte()).toEqual(vor);
+  });
+
+  it("R10 compte la charge du journal, sans rien écrire", async () => {
+    const vor = await empreinte();
+    const [z] = (await db.exec(block("r10"))).filter((r) => r.rows && r.rows.length).flatMap((r) => r.rows);
+    expect(z).toHaveProperty("ereignisse_7_tage");
+    expect(z).toHaveProperty("max_je_minute");
+    expect(z.kette_da).toBe(true);
     expect(await empreinte()).toEqual(vor);
   });
 });
