@@ -77,6 +77,12 @@ Stichtag.
 | 13 | `b6545093a` | T-01 (suite) — copies privées d'`isoJahr` | `src/lib/lnw.js`, `src/lib/bedarfsprognose.js` |
 | 14 | `d34c31498` | F-01 / F-02 — `calcFuelWeek` ne rejoignait pas l'écran FuelSec | `src/lib/geld.js` + `docs/schalter/flotte-fuelwk-treffpunkt.md` |
 
+Deux commits suivent ces quatorze : `7516dd0b1` (carte temps réel refabriquée
+par son générateur — `geld.js` importe désormais `baustellenOrt`, donc le
+domaine `fin` atteint `chat:bilanz`) et `415d6efe7` (fusion de la prod 32q,
+conflit de `geld.js` résolu en gardant LES DEUX côtés : le bloc M2 « marge sur
+factures » de la prod et mon bloc F-01/F-02 en fin de module).
+
 Trois choses à savoir sur ces quatre-là :
 
 1. **Faute 13, `lnw.js` : je n'ai pas trouvé de dégât, et je le dis.** La copie
@@ -122,6 +128,31 @@ retirée ni affaiblie, et ma part est prouvée par un banc à moi.
    reste de `geo.js` :
    `vi.mock("../../lib/geo.js", async (echt) => ({ ...(await echt()), distanceKm }))`.
    Aucune assertion à retirer.
+
+   **Décision de A.chef-lib (12.11)** : le banc d'audit reste HORS de la branche
+   et l'interrupteur reste AUS — seul A l'allume. Le correctif d'une ligne
+   ci-dessus entrera AVEC l'allumage, pas avant. Il est écrit ici pour qu'il ne
+   se reperde pas : au moment d'allumer, remplacer dans
+   `src/__tests__/audit-flotte-1111/calcfuelweek-treffpunkt-und-verbrauch.rouge.test.js`
+
+   ```js
+   vi.mock("../../lib/geo.js", () => ({
+     distanceKm: vi.fn(async (start, ziel) => { appels.push(ziel); return 10; }),
+   }));
+   ```
+
+   par
+
+   ```js
+   vi.mock("../../lib/geo.js", async (echt) => ({
+     ...(await echt()),
+     distanceKm: vi.fn(async (start, ziel) => { appels.push(ziel); return 10; }),
+   }));
+   ```
+
+   Sans quoi son cas F-01 reste rouge même interrupteur allumé : la règle du
+   Treffpunkt lit `plzVon` dans `lib/geo.js`, et un mock qui ne rend que
+   `distanceKm` l'en prive. Mesuré.
 
 ## Migrations
 
