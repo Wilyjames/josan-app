@@ -13,7 +13,7 @@
 //  exactement un groupe, et toutes les adresses (`lnZiel`, recherche,
 //  cloches) ouvrent le même onglet qu'hier. Runbook : docs/schalter/ln-ordre-reiter.md.
 // ============================================================
-import { schalterAn } from "../../data/backendFlag.js";
+import { schalterAn, readFromKarte } from "../../data/backendFlag.js";
 
 export const LN_ORDRE_REITER_SCHALTER = "ln:ordre_reiter";
 let ERZWUNGEN;   // undefined = la carte read_from ; true/false = forcé par un banc
@@ -81,7 +81,9 @@ let ENTSCHEID_ERZWUNGEN;
 export function lnOrdreEntscheidSetzen(an) { ENTSCHEID_ERZWUNGEN = an == null ? undefined : !!an; }
 export function lnOrdreEntscheidAn() {
   if (ENTSCHEID_ERZWUNGEN !== undefined) return ENTSCHEID_ERZWUNGEN;
-  try { return schalterAn(LN_ORDRE_ENTSCHEID_SCHALTER) === true; } catch { return false; }
+  // 12.11 : la base lit le MÊME interrupteur (migration umlauf-natur ②, forme « schalter » = "ein") ;
+  // l'écran accepte donc « an » ET « ein », pour qu'une seule valeur allume l'écran et la base.
+  try { return schalterAn(LN_ORDRE_ENTSCHEID_SCHALTER) === true || readFromKarte()[LN_ORDRE_ENTSCHEID_SCHALTER] === "ein"; } catch { return false; }
 }
 /** Les gestes de DÉCISION du Postfach, réservés au droit `ln` sous AN. */
 export const LN_ENTSCHEID_GESTEN = Object.freeze(["annehmen", "korrektur", "archivieren"]);
