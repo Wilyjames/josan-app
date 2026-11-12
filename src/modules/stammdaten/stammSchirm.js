@@ -12,6 +12,13 @@
 //  Abschnitte ohne Eintrag behalten ihre Stelle im Quelltext.
 // ============================================================
 
+import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
+
+// 019-F1/F2 : un seul juge pour les gestes « Personalakte » (renommer, retirer un Mitarbeiter),
+// le même que le serveur (mitarbeiter_umbenennen exige schreiben.verwaltung ; le retrait passe la porte
+// `verwaltung`). `stammGruppeDarf("mitarbeiter")` laisse passer le Teamleiter : il ne juge pas ces deux gestes.
+export const darfPersonalakte = (drole) => darfSchreiben("verwaltung", drole, schreibRechteAktuell());
+
 // Kleinere Zahl = weiter oben. Alles ohne Eintrag hat 0.
 export const STAMM_ORDNUNG = Object.freeze({
   sprungleiste: -20,
