@@ -42,7 +42,7 @@ Un adaptateur du même fichier, `einsatzAusKasten(b, d)`, rend cet objet à part
 |---|---|---|
 | `"los"` | `projekt`, `los` | la Projekt-Nr. du Kasten est celle d'un Los, et d'un seul |
 | `"ohne_los"` | `projekt`, `los: null` | le projet est trouvé (pnr du projet, A-Nr. ou Baustelle), mais aucun Los ne porte cette Projekt-Nr. |
-| `"mehrdeutig"` | `projekt: null`, `los: null`, `kandidaten: [projektId…]` | deux projets ou plus répondent ; **on ne devine pas** |
+| `"mehrdeutig"` | `projekt: null`, `los: null`, `kandidaten: [{ projektId, losId \| null }…]` | deux Lose ou plus répondent (même projet ou non), ou deux projets ; **on ne devine pas** et on rend la liste des candidats (décision M1, E3) |
 | `"kein_projekt"` | `projekt: null`, `los: null` | rien ne répond (c'est l'état d'aujourd'hui pour tout Kasten hors projet) |
 
 Le cas « ohne Los » demandé par M1 correspond à `art === "ohne_los"`.
@@ -51,8 +51,7 @@ Le cas « ohne Los » demandé par M1 correspond à `art === "ohne_los"`.
 
 1. **Los d'abord, le plus précis.** Pour chaque projet non archivé et chacun de ses `projekt.lose[]`, `e.pnr` est comparé à `los.projektNr`.
    - Un seul Los répond : `art: "los"`.
-   - Deux Lose du **même** projet répondent (même feuille importée deux fois) : `art: "ohne_los"` sur ce projet. Le Los est ambigu, mais le projet est sûr.
-   - Des Lose de **deux projets** répondent : `art: "mehrdeutig"`.
+   - Deux Lose ou plus répondent, du même projet ou de plusieurs : `art: "mehrdeutig"`, `kandidaten` = chaque `{ projektId, losId }` (décision M1, 12.11, E3 : jamais deviner).
 2. **Sinon, `gehoertZuProjekt(projekt, e)`**, sans le modifier (`logic.js:75` : pnr du projet, puis A-Nr., puis Baustelle rattachée).
    - Un seul projet répond : `art: "ohne_los"`.
    - Plusieurs répondent : `art: "mehrdeutig"`.
@@ -77,8 +76,8 @@ W1 corrige donc l'**appartenance affichée** (pastille et filtre), derrière l'i
 | C3 | P1 `pnr` « 9000 » avec Lose ; Kasten pnr « 9000 » | `ohne_los` · P1 |
 | C4 | P1 `anrs` [« A-7 »] ; Kasten pnr vide, anr « A-7 » | `ohne_los` · P1 |
 | C5 | P1 `baustellen` [« Strecke Nord »] ; Kasten sans numéro, titre « Strecke Nord » | `ohne_los` · P1 |
-| C6 | Kasten pnr « 9001 » : Los L10 de P1 ET Los de P2 portent « 9001 » | `mehrdeutig` · [P1, P2] |
-| C7 | Kasten pnr « 9001 » : deux Lose de P1 portent « 9001 » | `ohne_los` · P1 |
+| C6 | Kasten pnr « 9001 » : Los L10 de P1 ET Los de P2 portent « 9001 » | `mehrdeutig` · kandidaten [{P1,L10},{P2,L2x}] |
+| C7 | Kasten pnr « 9001 » : deux Lose de P1 portent « 9001 » | `mehrdeutig` · kandidaten [{P1,L10},{P1,L11}] (E3) |
 | C8 | Kasten pnr « 9001 » = Los de P1 ; et anr = `anrs` de P2 | `los` · P1 (l'étape 1 gagne, la plus précise) |
 | C9 | P1 archivé, son Los porte « 9001 » ; Kasten « 9001 » | `kein_projekt` |
 | C10 | Kasten pnr vide ; un Los avec `projektNr` vide | `kein_projekt` (le vide ne répond jamais) |
@@ -99,7 +98,7 @@ W1 corrige donc l'**appartenance affichée** (pastille et filtre), derrière l'i
 - **Rendu**, selon `art` :
   - `los` : pastille « 📁 <Projekt> · <Los-Titel> » ;
   - `ohne_los` : « 📁 <Projekt> · ohne Los » ;
-  - `mehrdeutig` : « ⚠ Projekt-Nr. mehrdeutig », non cliquable, avec en `title` la liste des projets ;
+  - `mehrdeutig` : « ⚠ Projekt-Nr. mehrdeutig », non cliquable, avec la liste des Lose possibles (« <Projekt> · Los <Titel> », un par candidat) dans la pastille dépliée et en `title` ;
   - `kein_projekt` ou chargement en cours : rien.
 - **Attributs** : `data-anker="kasten-projekt-chip"`, `data-art=<art>`.
 - **Clic** : `zuSchirm("projekte", "projekt:" + projekt.id, { extra: { oeffnen: "nachtraege", losId } })` (`src/modules/suche/ziel.js:35`). C'est le mécanisme que `ProjekteBereich.jsx:200` utilise déjà ; la clé `projekt:<id>` est celle de la carte projet, `ProjekteBereich.jsx:524`.
@@ -261,11 +260,13 @@ Après :
 5. La FAUTE F1 à F6 envoyée à A.chef-uniques, avec le banc `app-zeilen`. Ce banc reste ROUGE sur ma branche tant que la FAUTE n'est pas posée ; je l'écris pour qu'il soit vert avec la FAUTE, et je ne le livre pas au train sans elle.
 6. La fiche `docs/schalter/projekte-nachtrag-tracker.md`, le RAPPORT et le RENDU WAGON à A.
 
-## 7. Écarts ouverts (déclarés, non tranchés ici)
+## 7. Écarts — tranchés par M1 (12.11.2026, PROTOCOLE §5)
 
-- **T51-W1-E1** : faut-il que `projektIst` et le budget comptent les Einsätze trouvés par Los (§1.4) ? Il y faudrait un interrupteur propre et un banc de chiffres. Décision : M1 ou A.
-- **T51-W1-E2** : la pastille sur la carte compacte de la grille (WochenboardGrid). Elle demanderait une ligne de plus dans App.jsx (FAUTE), plus un banc de lisibilité à 390 px. Je la laisse hors de W1 : M1 a cadré W1 comme « pastille + filtre », et la pastille est déjà dans le Kasten.
-- **T51-W1-E3** : deux Lose avec la même Projekt-Nr., dans un projet ou entre deux projets. W1 ne devine pas (cas C6/C7) ; un contrôle à l'import (`lvImport.js`) serait le bon endroit, dans un autre wagon.
+- **E1 : NON.** W1 ne touche ni `projektIst` ni le budget ; la pastille n'est que de l'affichage. Rattacher les Einsätze d'un Los au budget est un autre sujet, transmis à A par M1. Le banc `gehoert-unveraendert` le garde.
+- **E2 : NON pour W1.** La pastille va dans le Kasten seulement. La carte de la grille viendra dans un wagon suivant, si le propriétaire le veut.
+- **E3 : « mehrdeutig » avec la liste des Lose possibles, jamais deviner.** §1.2, §1.3, les cas C6 et C7 et §2.1 sont corrigés en conséquence. Banc dédié : `einsatz-projekt-los.test.js` › « E3 : Projekt-Nr. en double entre Lose ». Il couvre le même projet (C7) et deux projets (C6), vérifie la liste des candidats rendue, et vérifie que la pastille ne porte pas de clic. Un contrôle à l'import (`lvImport.js`) reste hors de W1.
+
+**Base** : la prod est à @bc5303fb60 (hotfix du logo). Je fusionnerai au moment de coder (git merge, jamais rebase).
 
 ## POINT D'ARRÊT
-Plan écrit, aucun code. J'attends la relecture d'A (SPEC + ce plan), puis le feu vert de M1 pour le §6.
+Plan écrit, E1, E2 et E3 tranchés, aucun code. **Point d'arrêt 1** : j'attends la relecture d'A, puis le feu vert de M1 pour le §6.
