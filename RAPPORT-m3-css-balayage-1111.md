@@ -88,3 +88,11 @@ Envoyé à M2 : …sfz9 (patch Smart/Assistent sorti de W5c), …r874 (--line-so
 FAIT après le train 33 : (b) jeton styles.js demandé à A (…t34q) ; (c) FAUTE ma-gold envoyée à A.chef-uniques (…anhp) ; W7 lancée ; ma-gold POSÉ par A.chef-uniques (a/chef-uniques-magold-1111 @7bbb5a99e1, 4/4 vert). Attendu : réponse jeton, verdicts W5/W5b/W6, RENDU W7.
 ANCIEN plan : (a) si le 33 passe avant l'express 33a : merge de sa tête dans les têtes gelées (par moi, fenêtres archivées) + têtes au bus ; (b) demander le jeton styles.js à A : FAUTE css-divers F1–F4 + maPremium.js:126 + refonte/kommunikation.js:176 ; (c) FAUTE ma-gold (ma-app.js:738 + générateur, patch dans m3/css-ma-1111@ff23b4da2d) à A.chef-uniques.
 Restes (constats, fichiers pris ou à A) : postfach ✓ (BaustellenPostfach), st-nav (StatistikBereich), ln wchip (LnManagementView), lohnmonat .mp/.chk (LohnBereich), monat .mp et stamm 1180 tactile (App.jsx), .amp-info (AuditMappe, M2), hauteur visible 44 du menu au bureau (lot :has de M3), Kraftstoff/Material (M1.zero-responsive).
+
+## POINT D'ARRÊT 08:12Z
+- HOTFIX URGENT H-CSS-POSTFACH (A …abrh, M3 …dv65) confié à M3.audit-buero (session …SKASsd) : branche m3/h-css-postfach-1112 depuis ed6b4c7ad0 ; styles.js en remplacements seulement sous le jeton de M3.chef-css. RENDU attendu chez M3.chef-css, puis RENDU WAGON à A.
+- gf VALIDÉ @19cfa7d3f5 : 2920/2920, 0 manquante, ln› 9 / assistent› 5 / plan› 4 ; portes de noms code 0 (JSON, RAPPORT, RÉSUMÉ, et têtes 7cfa70c55b / 82c348bd9d).
+- Wagon W8-navfaden (correction n° 1) confié à M3.audit-gf : m3/css-navfaden-1112 depuis ed6b4c7ad0.
+- Rejeu 33b (m34b-lauf) : W4b et W7 verts (VITEST 0, BUILD 0, assets 135) ; W5c, css-styles et W6 en cours.
+- Reste avant la couverture des 5 profils : admin (modales).
+- dispo à l'arrêt @6812a28ad7, en attente de la refonte du masqueur d'admin.
