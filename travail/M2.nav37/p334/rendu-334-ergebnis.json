@@ -1,0 +1,349 @@
+{
+ "aus": {
+  "ein": false,
+  "nur315": false,
+  "nur334": true,
+  "schluessel334": null,
+  "schluessel315": null,
+  "read_from_schluessel": 0,
+  "schirme": [
+   {
+    "nr": "334-chefin",
+    "drole": "chefin",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary absent"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 35,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 370
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "domaenen": [],
+    "stumm": [],
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    },
+    "text": "DATENCENTER (3) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info Dokumente Dossiers 3 Zu klären 2 NEU 0 IN BEARBEITUNG 1 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte (2) 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (3) 📄 Leistungsnachweise (2) 🩺 Krank- & Urlaubsnachweise (1) 📄 Leistungsnachweise ln_wiesloch.jpg BÜ Wiesloch 13.11.26 Timon Neuber ● Neu ▾ 👁 Ansehen ⓘ Details 🔍 Prüfen ✎ Bearbeiten 🗑 📄 Leistungsnachweise LN_kaiserslautern_hbf.jpg Karlsruhe Gbf 13.11.26 Dorian Hellmann ✓ Bearbeitet ▾ 👁 Ansehen ⓘ Details 🔍 Prüfen ✎ Bearbeiten 🗑 🩺 Krank- & Urlaubsnachweise AU_Milan_Alder.pdf krank 13.11.26 Milan Alder ● Neu ▾ 👁 Ansehen ⓘ Details 🔍 Prüfen ✎ Bearbeiten 🗑 PRÜFUNG ◔ 2 unvollständig Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-lohn",
+    "drole": "lohn",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary absent"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 15,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 370
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "domaenen": [],
+    "stumm": [],
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    },
+    "text": "DATENCENTER (0) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info Dokumente Dossiers 7 Zu klären 21 0 NEU 0 IN BEARBEITUNG 0 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (0) 🗄 In deinem Bereich liegt nichts. 🗄 Ganzes Haus zeigen (2) Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-material",
+    "drole": "material",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary absent"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 22,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 370
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "domaenen": [],
+    "stumm": [],
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    },
+    "text": "DATENCENTER (2) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info Dokumente Dossiers 7 Zu klären 21 1 NEU 0 IN BEARBEITUNG 1 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte (1) 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (2) 📄 Leistungsnachweise (2) 📄 Leistungsnachweise ln_wiesloch.jpg BÜ Wiesloch 13.11.26 Timon Neuber ● Neu ▾ 👁 Ansehen ⓘ Details 📄 Leistungsnachweise LN_kaiserslautern_hbf.jpg Karlsruhe Gbf 13.11.26 Dorian Hellmann ✓ Bearbeitet ▾ 👁 Ansehen ⓘ Details PRÜFUNG ◔ 2 unvollständig Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-einsatzleiter",
+    "drole": "einsatzleiter",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary absent"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 15,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 370
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "domaenen": [],
+    "stumm": [],
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    },
+    "text": "DATENCENTER (0) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info Dokumente Dossiers 7 Zu klären 21 0 NEU 0 IN BEARBEITUNG 0 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (0) 🗄 In deinem Bereich liegt nichts. 🗄 Ganzes Haus zeigen (2) Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   }
+  ],
+  "anmeldung": {
+   "chefin": {
+    "konsole": [],
+    "fremd": []
+   },
+   "lohn": {
+    "konsole": [],
+    "fremd": []
+   },
+   "material": {
+    "konsole": [],
+    "fremd": []
+   },
+   "einsatzleiter": {
+    "konsole": [],
+    "fremd": []
+   }
+  }
+ },
+ "ein": {
+  "ein": true,
+  "nur315": false,
+  "nur334": true,
+  "schluessel334": "an",
+  "schluessel315": null,
+  "read_from_schluessel": 0,
+  "schirme": [
+   {
+    "nr": "334-chefin",
+    "drole": "chefin",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 41,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 370
+    },
+    "fokus": [],
+    "zeichen": 1,
+    "domaenen": [
+     "kraftstoff",
+     "material",
+     "lohn"
+    ],
+    "stumm": [],
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    },
+    "text": "DATENCENTER (3) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info 📥 Postfach Kraftstoff-Postfach Material-Postfach Lohn-Postfach Zu erledigen Nach Zeitraum Abdeckung Nichts zu erledigen. Dokumente Dossiers 3 Zu klären 2 NEU 0 IN BEARBEITUNG 1 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte (2) 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (3) 📄 Leistungsnachweise (2) 🩺 Krank- & Urlaubsnachweise (1) 📄 Leistungsnachweise ln_wiesloch.jpg BÜ Wiesloch 13.11.26 Timon Neuber ● Neu ▾ 👁 Ansehen ⓘ Details 🔍 Prüfen ✎ Bearbeiten 🗑 📄 Leistungsnachweise LN_kaiserslautern_hbf.jpg Karlsruhe Gbf 13.11.26 Dorian Hellmann ✓ Bearbeitet ▾ 👁 Ansehen ⓘ Details 🔍 Prüfen ✎ Bearbeiten 🗑 🩺 Krank- & Urlaubsnachweise AU_Milan_Alder.pdf krank 13.11.26 Milan Alder ● Neu ▾ 👁 Ansehen ⓘ Details 🔍 Prüfen ✎ Bearbeiten 🗑 PRÜFUNG ◔ 2 unvollständig Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": {
+     "knoepfe": 6,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 340
+    },
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-lohn",
+    "drole": "lohn",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 20,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 370
+    },
+    "fokus": [],
+    "zeichen": 1,
+    "domaenen": [
+     "kraftstoff",
+     "lohn"
+    ],
+    "stumm": [],
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    },
+    "text": "DATENCENTER (0) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info 📥 Postfach Kraftstoff-Postfach Lohn-Postfach Zu erledigen Nach Zeitraum Abdeckung Nichts zu erledigen. Dokumente Dossiers 7 Zu klären 21 0 NEU 0 IN BEARBEITUNG 0 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (0) 🗄 In deinem Bereich liegt nichts. 🗄 Ganzes Haus zeigen (2) Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": {
+     "knoepfe": 5,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 340
+    },
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-material",
+    "drole": "material",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 26,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 370
+    },
+    "fokus": [],
+    "zeichen": 1,
+    "domaenen": [
+     "material"
+    ],
+    "stumm": [],
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    },
+    "text": "DATENCENTER (2) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info 📥 Postfach Material-Postfach Zu erledigen Nach Zeitraum Abdeckung Nichts zu erledigen. Dokumente Dossiers 7 Zu klären 21 1 NEU 0 IN BEARBEITUNG 1 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte (1) 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (2) 📄 Leistungsnachweise (2) 📄 Leistungsnachweise ln_wiesloch.jpg BÜ Wiesloch 13.11.26 Timon Neuber ● Neu ▾ 👁 Ansehen ⓘ Details 📄 Leistungsnachweise LN_kaiserslautern_hbf.jpg Karlsruhe Gbf 13.11.26 Dorian Hellmann ✓ Bearbeitet ▾ 👁 Ansehen ⓘ Details PRÜFUNG ◔ 2 unvollständig Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": {
+     "knoepfe": 4,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 340
+    },
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-einsatzleiter",
+    "drole": "einsatzleiter",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 19,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 370
+    },
+    "fokus": [],
+    "zeichen": 1,
+    "domaenen": [
+     "material"
+    ],
+    "stumm": [],
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    },
+    "text": "DATENCENTER (0) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info 📥 Postfach Material-Postfach Zu erledigen Nach Zeitraum Abdeckung Nichts zu erledigen. Dokumente Dossiers 7 Zu klären 21 0 NEU 0 IN BEARBEITUNG 0 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (0) 🗄 In deinem Bereich liegt nichts. 🗄 Ganzes Haus zeigen (2) Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": {
+     "knoepfe": 4,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 340
+    },
+    "konsole": [],
+    "fremd": []
+   }
+  ],
+  "anmeldung": {
+   "chefin": {
+    "konsole": [],
+    "fremd": []
+   },
+   "lohn": {
+    "konsole": [],
+    "fremd": []
+   },
+   "material": {
+    "konsole": [],
+    "fremd": []
+   },
+   "einsatzleiter": {
+    "konsole": [],
+    "fremd": []
+   }
+  }
+ }
+}
