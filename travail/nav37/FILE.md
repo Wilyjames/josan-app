@@ -83,7 +83,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 73 | M2.nav37 | 3 | M1.a3-sql (…hxbz) | 2400a5b4df | 69 | voir liste | travail/nav37/listes/a3sql.txt |
 | 74 | M2.nav37b | 3 | M1.a3-app (…lg31) | 2a96c66f8b | 93 | 288132e4 | travail/nav37/listes/a3app.txt |
 | 75 | M2.nav37c | 3 | M3.app37 paie part2+3 (…qhgn) ; colonne de comparaison = 5899d6dff3 | 60fd119355 | 94 | 0bd45b61 | travail/nav37/listes/paie23.txt | **FAIT 09:18Z**
-| 76 | M2.nav37 | 3 | M2.s-droits37 FAUTE-A2-droits-03 (…857v) | 18fa264373 | 103 | f3475fb9 | travail/nav37/listes/d03.txt |
+| 76 | M2.nav37 | 3 | M2.s-droits37 A2-droits-03 p2, TRAIN 38 (…f3f8, remplace 857v) ; RENDU → s-droits37, M1, M1.ba-24 | 124cebf467 | 246 | 52c8cda3 | travail/nav37/listes/d03b.txt |
 | 77 | M2.nav37b | 3 | M1.ba-23 T51 +1 oeil-sol-propre (…bqmd) ; colonne ee18 | 263f5914c0 | 1 | e3cc3b31 | travail/nav37/listes/oeil.txt | → REMPLACÉE par 86 (…y7j0)
 | 78 | **M2.nav37** (urgent gel, en cours) | 1 | M2.s-noms37 (…1gxu, …118y, …ngem) ; colonne = a/train37 @915e36e0d6 | a1cdfba2b0 | 30 | dd5bc539 | travail/nav37/listes/nomsm37.txt |
 | 79 | **M2.nav37** FAIT 08:24Z | 1 | M2.s-rouges37 p086 (…idoi) | 305194620c | 1 | — | parcours-086 |
@@ -98,7 +98,9 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 88 | M2.nav37 | 3 | M2.a2-partiels mineures (…seig) | b523896b14 | 124 | voir liste | travail/nav37/listes/partielsmin.txt |
 | 89 | M2.nav37b | 3 | M2.s-wagons37b verw-c TRAIN 38 (…7jh5) ; colonne ee18 ; RENDU 38 → M1.ba-24 | 95fff9325c | 275 | bbafd341 (confirmé …dpn6) | travail/nav37/listes/verwc.txt |
 | 90 | M2.nav37 | 2 | M3.rech rejeu banc v5 (…6dv5, script corrigé) | 03eaf03d1b | 1 | — | travail/nav37/listes/rechv5.txt |
-| 91 | M2.nav37 | 3 | M1.ba-20 G20 : 7 hotfix-* retirés (…2opw) | 1c22425b7f | 7 | 79f31737 (annoncé) | travail/nav37/listes/g20hot.txt |
+| 91 | M2.nav37 | 3 | M1.ba-20 G20 : 7 hotfix-* retirés (…2opw) | 9329e34740 (…rv97) | 7 | 79f31737 (annoncé) | travail/nav37/listes/g20hot.txt |
+| 92 | **M2.nav37** (prio : allumage) | 1 | M1.allumage banc rendu 37, 21 it (…cl3h, débloque 8vn7) ; RENDU à M1 + M1.allumage, verdict par nr | 04d7e4c937 | 1 | 2a7110f5 | travail/nav37/listes/rendu37.txt |
+| 93 | M2.nav37 | 3 | M1.ba-20 G20 p0.design-premium (…rv97) : tête ET ee18 | 9329e34740 + ee18deeb2c | 1 | — | travail/nav37/listes/designprem.txt |
 
 En attente : W9-37 @67a8f1ccff et W11-37 @af5d7aff74 (listes demandées à M3.css-finir, …0tjc) → passes 33 (W9, nav37) et 34 (W11, nav37b) quand elles arrivent. Toute demande neuve : ajoutée en bas, numéro suivant.
 État : passes 1 et 32 FAITES par M2.nav37 ; passe 9 (ba-18) EN COURS chez M2.nav37. Exceptions au partage : 9 et 32 sont à M2.nav37 (elles étaient déjà lancées). Chaque porteur écrit « FAIT hh:mmZ » dans sa ligne quand le RENDU est parti.
