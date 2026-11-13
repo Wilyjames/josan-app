@@ -680,8 +680,7 @@ function minutenSeitBasisRoh(basis, tage, minuten) {
   const b = revDate(basis);
   const t = Number(tage), m = Number(minuten);
   if (!b || !Number.isFinite(t) || !Number.isFinite(m)) return null;
-  if (datesSchalterAn(MINUTEN_BERLIN)) { const bt = berlinTeile(b); const n0 = bt && berlinInstant(bt.jahr, bt.monat, bt.tag); const z = bt && berlinInstant(bt.jahr, bt.monat, bt.tag + t, 0, m); if (n0 && z) return Math.round((z.getTime() - n0.getTime()) / 60000); }   /* audit-1111 lot 2 ⑦ (interrupteur AUS) */
-  if (DATUM_STRENG) return minutenSeitBasisBerlin(b, t, m); const nullpunkt = new Date(b); nullpunkt.setHours(0, 0, 0, 0);   // D3 (datum_streng) : minuit de BERLIN, pas celui de l'appareil
+  if (datesSchalterAn(MINUTEN_BERLIN)) { const bt = berlinTeile(b); const n0 = bt && berlinInstant(bt.jahr, bt.monat, bt.tag); const z = bt && berlinInstant(bt.jahr, bt.monat, bt.tag + t, 0, m); if (n0 && z) return Math.round((z.getTime() - n0.getTime()) / 60000); } if (DATUM_STRENG) return minutenSeitBasisBerlin(b, t, m); const nullpunkt = new Date(b); nullpunkt.setHours(0, 0, 0, 0);   // D3 (datum_streng) : minuit de BERLIN, pas celui de l'appareil   /* audit-1111 lot 2 ⑦ (interrupteur AUS, 1er if) */
   const ziel = new Date(nullpunkt); ziel.setDate(ziel.getDate() + t); ziel.setMinutes(m);
   return Math.round((ziel.getTime() - nullpunkt.getTime()) / 60000);
 }
@@ -737,13 +736,4 @@ function minutenSeitBasisBerlin(b, t, m) {
   const null0 = berlinInstant(tl.jahr, tl.monat, tl.tag, 0, 0), ziel = berlinInstant(tl.jahr, tl.monat, tl.tag + t, 0, m);
   if (!null0 || !ziel) return null;
   return Math.round((ziel.getTime() - null0.getTime()) / 60000);
-}
-// audit-1111 lot 2 ⑦ (lohn.md:116) — `minutenSeitBasisRoh` posait les heures sur le minuit de la MACHINE : hors de Berlin
-// (serveur, export, banc CI en TZ=UTC) la nuit du 24./25.10.2026 valait 7,5 h au lieu de 8,5 h. Interrupteur
-// `lohn:minuten_seit_basis_berlin` (read_from d'app_config), AUS par défaut = lecture d'avant (identique sous Europe/Berlin) ;
-// EIN = minuit et heure murale de BERLIN, quel que soit le fuseau de la machine. Fiche : docs/schalter/lohn-minuten-seit-basis-berlin.md.
-// Le lecteur est posé par src/data/backendFlag.js ; sans lecteur : AUS.
-export const MINUTEN_BERLIN = "lohn:minuten_seit_basis_berlin";
-var DATES_SCHALTER = null;
-export function datesSchalterLeserSetzen(fn) { DATES_SCHALTER = typeof fn === "function" ? fn : null; }
-export function datesSchalterAn(name) { try { return !!DATES_SCHALTER && DATES_SCHALTER(name) === true; } catch { return false; } }
+} export const MINUTEN_BERLIN = "lohn:minuten_seit_basis_berlin"; var DATES_SCHALTER = null; export function datesSchalterLeserSetzen(fn) { DATES_SCHALTER = typeof fn === "function" ? fn : null; } export function datesSchalterAn(name) { try { return !!DATES_SCHALTER && DATES_SCHALTER(name) === true; } catch { return false; } }   // audit-1111 lot 2 ⑦ : fiche docs/schalter/lohn-minuten-seit-basis-berlin.md
