@@ -1,6 +1,6 @@
 // ============================================================
 //  09.11.2026 · LAUF 4, FUHRPARK-SUCHE — BANC DE <ModulSuche> (partagé).
-//  Wilfrid : « dans le module fuhrpark tu dois instaurer un systeme de
+//  Proprietaire : « dans le module fuhrpark tu dois instaurer un systeme de
 //  recherche » ; élargi : « dans les modules où il y a beaucoup de données ».
 //  Ce banc tient la règle commune : normalisation (casse, accents, espaces,
 //  tirets), groupes dans l'ordre déclaré, borne par groupe, clavier, ARIA.

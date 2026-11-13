@@ -190,7 +190,7 @@ describe("n°148 · face ① — un échec peut enfin se déclarer", () => {
 
 describe("n°148 · face ② — un échec se voit", () => {
   it("⑦ l'Ausgabe échouée porte son marqueur, avec motif et auteur", () => {
-    // 06.09.2026 (Wilfrid : « storniert ne se voit pas bien ») — le jeton a quitte la colonne
+    // 06.09.2026 (Proprietaire : « storniert ne se voit pas bien ») — le jeton a quitte la colonne
     // Dokumentation pour la colonne AKTION et porte son nom (`mv-storno` rouge plein, `mv-fehl`
     // ambre) ; le chip existe toujours — RESSERRE ici, jamais desarme.
     expect(VERF).toMatch(/\{b\.fehlgeschlagen && <span className="wchip amber mv-fehl"[\s\S]{0,160}tt\("fehlgeschlagen"\)/);

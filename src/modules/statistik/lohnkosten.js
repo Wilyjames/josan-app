@@ -106,7 +106,7 @@ export function normLohnkosten(roh) {
 //  rend À DESSEIN dans des SEAUX NOMMÉS tout ce qui n'a pas de chantier : les
 //  absences payées (décision 29 / n°277 — une absence n'a pas de Baustelle) et
 //  le plancher 8 h (volet 4 : l'Aufstockung n'est PAS attribuée par chantier
-//  tant que Wilfrid n'a pas tranché). Un seau n'a pas de chantier. Il ne
+//  tant que Proprietaire n'a pas tranché). Un seau n'a pas de chantier. Il ne
 //  montait donc pas, et le coût de l'entreprise était faux de son montant.
 //
 //  CE QUI A ÉTÉ TRANCHÉ (CONSIGNES §0 bis, 22.10 22 h 38) : les seaux sont

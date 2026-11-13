@@ -22,7 +22,7 @@
 //     nachreichen » au même étage « kritisch ». Le n°213 avait donné la PORTE
 //     pour vider la liste ; il manquait la FIN. C'était la liste que personne
 //     ne peut vider.
-//     → RÉPARÉ (Q12, règle tranchée par Wilfrid) : `AU_ABSCHLUSS_TAGE = 30`
+//     → RÉPARÉ (Q12, règle tranchée par Proprietaire) : `AU_ABSCHLUSS_TAGE = 30`
 //       jours après la FIN de l'arrêt, la ligne porte `abgeschlossen` et le mot
 //       `AU_ABSCHLUSS_GRUND` = « AU nie erhalten ». Elle RESTE visible (n°112 :
 //       un Vorgang ohne Beleg ne disparaît pas), elle cesse d'être relancée
@@ -141,7 +141,7 @@ describe("R04 · A3/A4 — le cycle de vie d'une Krankmeldung sans AU", () => {
     // Scénario mesuré le 02.09 : arrêt du 03 au 07.11.2025, jamais justifié. Le
     // 03.06.2026 — deux exercices de paie plus loin, le Steuerberater a bouclé
     // — la ligne repartait « kritisch » avec « bitte umgehend nachreichen ».
-    // Q12, règle tranchée par Wilfrid : passé AU_ABSCHLUSS_TAGE jours après la
+    // Q12, règle tranchée par Proprietaire : passé AU_ABSCHLUSS_TAGE jours après la
     // FIN de l'arrêt, on cesse de réclamer et le dossier est nommé perdu.
     const [f] = krankOhneAU(alt, JETZT);
     expect(f.abgeschlossen, "un dossier de sept mois est ARCHIVÉ, pas relancé à l'identique").toBe(true);
@@ -170,7 +170,7 @@ describe("R04 · A3/A4 — le cycle de vie d'une Krankmeldung sans AU", () => {
     expect(f.grund).toBeNull();
   });
 
-  it("RÉPARÉ — la borne est celle de Wilfrid, aux deux côtés : 30 jours ouverts, 31 clos", () => {
+  it("RÉPARÉ — la borne est celle de Proprietaire, aux deux côtés : 30 jours ouverts, 31 clos", () => {
     expect(AU_ABSCHLUSS_TAGE).toBe(30);
     const bis = (b) => krankOhneAU([{ ...alt[0], von: "2026-05-01", bis: b }], JETZT)[0];
     const auDerGrenze = bis("2026-05-04");   // 30 jours après la fin

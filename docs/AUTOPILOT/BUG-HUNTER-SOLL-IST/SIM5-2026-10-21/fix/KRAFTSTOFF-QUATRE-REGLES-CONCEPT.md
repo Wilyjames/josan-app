@@ -1,6 +1,6 @@
 # Les quatre règles Kraftstoff — concept, écrit AVANT de coder
 
-**Ligne :** O6, branche `sim5/korrektur-o6`. **Ordre :** Wilfrid, 22.10 à 23 h 45
+**Ligne :** O6, branche `sim5/korrektur-o6`. **Ordre :** Proprietaire, 22.10 à 23 h 45
 (trois règles) et 23 h 50 (la quatrième).
 
 Les quatre disent **« à prouver à l'écran d'abord par le train Kraftstoff »**.
@@ -52,14 +52,14 @@ payée trois fois dans cette campagne. Chaque champ comparé doit être **absent
 | **③ identité de l'achat** | même `datum` **et** même `station` **et** même `betrag` **et** même `menge` | **doublon certain** |
 | **④ ressemblance** | même `maId` **et** même `datum` **et** même `betrag` (sans `menge` ni `ticketNr` lus) | **à vérifier** — signalé, jamais certain |
 
-**Pourquoi `menge` au rang ③ et pas seulement le montant.** Wilfrid propose
+**Pourquoi `menge` au rang ③ et pas seulement le montant.** Proprietaire propose
 « même Mitarbeiter + même véhicule + même date + même montant ». Deux pleins le
 même jour au même montant **arrivent** (un aller, un retour, deux véhicules).
 Mais deux pleins du même montant **et des mêmes litres** à la **même station**
 le **même jour**, c'est le même ticket : le prix au litre ferait diverger l'un
 des deux sinon. Le montant seul est le rang ④ — il **avertit**, il ne conclut
 pas. C'est la différence entre « ça doit signaler » et « ça doit refuser », et
-Wilfrid dit **signaler**.
+Proprietaire dit **signaler**.
 
 **Le `fahrzeug` n'entre dans aucun rang de certitude.** L'OCR le lit sur le
 ticket (`KENNZEICHEN_RE`), mais une plaque lue sur un justificatif de carte
@@ -80,7 +80,7 @@ n'est pas une alerte**, donc le conflit remonte **avec** le Beleg, comme
 ### Un garde existe déjà, et il ne couvre pas ce cas
 
 `belegEinreichen` refuse un second Beleg sur la **même transaction**
-(« Tankbeleg bereits eingereicht »). Le Doppelbeleg de Wilfrid est donc l'autre
+(« Tankbeleg bereits eingereicht »). Le Doppelbeleg de Proprietaire est donc l'autre
 cas : **le même justificatif déposé sous DEUX transactions différentes.** Le
 garde actuel ne le voit pas, et ne pouvait pas le voir.
 
@@ -115,7 +115,7 @@ si elle en perd. `ABW-KRAFTSTOFF-ZWEITBELEG-01` reste au train Kraftstoff.
   wird korrigiert »* (`repository.js:1605`).
 
 Actualiser le montant d'une demande **pas encore acceptée** est donc **refusé**.
-L'ordre de Wilfrid dit l'inverse : le montant posé **vaut** Freigabe, dans le même
+L'ordre de Proprietaire dit l'inverse : le montant posé **vaut** Freigabe, dans le même
 geste, sans seconde validation.
 
 **Ma proposition :** un seul geste côté logique. Poser un montant freigegeben sur
@@ -245,11 +245,11 @@ l'argent), règle 1 (Zweitbeleg, dont l'écran n'est pas ma main).
 
 ---
 
-## Addendum 2 — JE ME SUIS TROMPÉ SUR LA RÈGLE 2, et la clause de Wilfrid est posée
+## Addendum 2 — JE ME SUIS TROMPÉ SUR LA RÈGLE 2, et la clause de Proprietaire est posée
 
 ### La correction d'abord : il n'y a pas le défaut que j'ai annoncé
 
-J'ai écrit plus haut, et répété deux fois à Wilfrid, que la règle 2 portait un
+J'ai écrit plus haut, et répété deux fois à Proprietaire, que la règle 2 portait un
 **défaut réel** : `freigabeKorrigieren` exige `status === "angenommen"`, donc
 « actualiser le montant d'une demande pas encore acceptée est refusé, alors que
 l'ordre dit que le montant posé vaut Freigabe ».
@@ -284,11 +284,11 @@ Je préfère dire cela que livrer une correction à un défaut que je n'ai pas s
 montrer. J'avais annoncé un défaut mesuré ; je n'avais mesuré qu'une moitié du
 chemin.
 
-### La clause du cas exact de Wilfrid (règle 4)
+### La clause du cas exact de Proprietaire (règle 4)
 
 Le coordinateur a posé une condition juste : mon raffinement — les **litres**
 pour la certitude, `unsicher` qui n'identifie jamais — ne doit **jamais** pouvoir
-**taire** le cas que Wilfrid a nommé (« même Mitarbeiter + même véhicule + même
+**taire** le cas que Proprietaire a nommé (« même Mitarbeiter + même véhicule + même
 date + même montant »). Trois clauses le tiennent maintenant, et la première
 version **a rougi** :
 
@@ -297,7 +297,7 @@ version **a rougi** :
   encore « à vérifier ». **C'était rouge** — et c'est un vrai trou que la
   condition du coordinateur a exposé : `maId` n'est pas écrit sur un Beleg, donc
   un appelant qui ne le joint pas rendait son cas **muet**. Le véhicule, lui,
-  **est** sur le ticket (`KENNZEICHEN_RE`), et Wilfrid le nomme. Il identifie
+  **est** sur le ticket (`KENNZEICHEN_RE`), et Proprietaire le nomme. Il identifie
   donc le plein à défaut du salarié — **sans jamais fonder une certitude** : une
   plaque lue sur un justificatif de carte carburant n'est pas celle du véhicule
   conduit, et cela reste vrai.
@@ -310,7 +310,7 @@ seul identifiant. Elle dit maintenant : **sans aucun identifiant, ni salarié ni
 plaque lue, le rang ne s'évalue pas.** On ne s'apparie jamais sur un inconnu ;
 sinon tous les pleins d'une même journée à 60 € seraient doublons entre eux.
 
-**Deux sondes** sur le chemin neuf : couper le véhicule tue le cas de Wilfrid
+**Deux sondes** sur le chemin neuf : couper le véhicule tue le cas de Proprietaire
 (1 rouge) ; transformer la ressemblance en certitude allume **six** clauses. La
 frontière entre « certain » et « à vérifier » est donc gardée des deux côtés.
 
@@ -380,7 +380,7 @@ l'index.
 **Reste des quatre règles.** ① ZWEITBELEG : le magasin ne masque rien (il
 remplace par `transaktionId`, et c'est juste) — la règle porte sur les écrans qui
 résument, routée au train Kraftstoff. ② FREIGABE : **aucun défaut de code**, je
-l'ai corrigé au concept et deux fois à Wilfrid — question d'écran, routée.
+l'ai corrigé au concept et deux fois à Proprietaire — question d'écran, routée.
 
 ---
 

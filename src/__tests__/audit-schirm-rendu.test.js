@@ -1,6 +1,6 @@
 // ============================================================
 //  AUDIT · LE RENDU HORS LIGNE DE TOUS LES ÉCRANS DE MODULE
-//  (ordre de Wilfrid du 11.09.2026 : « tu peux également examiner toute
+//  (ordre de Proprietaire du 11.09.2026 : « tu peux également examiner toute
 //   l'app pour voir des erreurs et les corriger » — l'examen se fait avec
 //   des instruments, jamais à l'œil.)
 //
@@ -198,8 +198,8 @@ function propNamen(src) {
 const rien = () => {};
 const SAC = {
   toast: rien, tt, drole: "master", rolle: "master",
-  akteur: "Wilfrid", wer: "Wilfrid", bearbeiter: "Wilfrid", me: "Wilfrid", name: "Wilfrid",
-  maName: MA[0] && MA[0].name, benutzerVorname: "Wilfrid", who: "Wilfrid", mich: "Wilfrid",
+  akteur: "Proprietaire", wer: "Proprietaire", bearbeiter: "Proprietaire", me: "Proprietaire", name: "Proprietaire",
+  maName: MA[0] && MA[0].name, benutzerVorname: "Proprietaire", who: "Proprietaire", mich: "Proprietaire",
   maId: MA[0] && MA[0].id, userId: MA[0] && MA[0].id, kontoId: MA[0] && MA[0].id,
   mitarbeiter: MA, gesamtMitarbeiter: MA, personen: MA,
   data: { weeks: WEEKS, stammdaten: SD }, sd: SD, stammdaten: SD,
@@ -255,11 +255,11 @@ const { useStatistik } = await import("../modules/statistik/hooks.js");
 
 /** nom de l'écran → hook qui fabrique sa prop, et le nom de cette prop. */
 const HOTES = {
-  "kraftstoff/LeitstandAnfragen": ["lt", () => useLeitstand({ bearbeiter: "Wilfrid", rolle: "kraftstoff" })],
-  "kraftstoff/LeitstandBelege": ["lt", () => useLeitstand({ bearbeiter: "Wilfrid", rolle: "kraftstoff" })],
-  "kraftstoff/LeitstandBericht": ["lt", () => useLeitstand({ bearbeiter: "Wilfrid", rolle: "kraftstoff" })],
-  "kraftstoff/LeitstandRueckzahlungen": ["lt", () => useLeitstand({ bearbeiter: "Wilfrid", rolle: "kraftstoff" })],
-  "kraftstoff/LeitstandZuordnung": ["lt", () => useLeitstand({ bearbeiter: "Wilfrid", rolle: "kraftstoff" })],
+  "kraftstoff/LeitstandAnfragen": ["lt", () => useLeitstand({ bearbeiter: "Proprietaire", rolle: "kraftstoff" })],
+  "kraftstoff/LeitstandBelege": ["lt", () => useLeitstand({ bearbeiter: "Proprietaire", rolle: "kraftstoff" })],
+  "kraftstoff/LeitstandBericht": ["lt", () => useLeitstand({ bearbeiter: "Proprietaire", rolle: "kraftstoff" })],
+  "kraftstoff/LeitstandRueckzahlungen": ["lt", () => useLeitstand({ bearbeiter: "Proprietaire", rolle: "kraftstoff" })],
+  "kraftstoff/LeitstandZuordnung": ["lt", () => useLeitstand({ bearbeiter: "Proprietaire", rolle: "kraftstoff" })],
   "material/MaterialVerfolgung": ["mat", () => useMaterial()],
   "material/MaterialVorschlaege": ["mat", () => useMaterial()], "material/LagerAbgleich": ["mat", () => useMaterial()],
   "statistik/KostenInventar": ["st", () => useStatistik()],
@@ -558,7 +558,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // `DokumentPruefDialog` juste en dessous. Cet écran PEINT dès qu'on lui
       // passe les deux ; ses bancs de livraison le mesurent autrement
       // (modules/dateien/__tests__/f4-dokument-ansicht-charte-und-sprachen).
-      "dateien/DokumentAnsicht",
+      "dateien/DokumentAnsicht", "diagnose/DivergenzAufheben",   // DivergenzAufheben : aucune marque ouverte, rien à lever (M1 13.11 06:20Z, AUDIT2-1113 reprise ba-08 ; posé sur une ligne existante : ce fichier est cité par numéro)
       "datencenter/DokumentPruefDialog",   // `if (!dok) return null` — boîte fermée
       "datencenter/DokumentPruefung",      // aucun document à contrôler
       // 29.09.2026 · W2 — « wer plant gerade ». Sans liste MESURÉE, le
@@ -664,7 +664,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // nourris, ils peignent et disent ce qui manque
       // (modules/smart/__tests__/w455-c-schirme-gerendert).
       "smart/JosanTiroir",
-      "assistent/AuftragKarte",
+      "assistent/AuftragKarte", "assistent/AntwortDimensionen", /* 12.11. · G6/G7 (RAPPORT m2-josan-suite) : sans entrée de réponse qui nomme un objet, et sans read_from["josan.dimensionen"] = "ein" chez l'hôte, rien ne se peint ; peint dans modules/assistent/__tests__/dimensionen-g567. */
       // 08.10.2026 · lot G (FG §20) — l'indicateur d'une Schicht sans plan de
       // covoiturage se tait (`KEIN_PLAN`) : un « 0 voiture » affirmerait un
       // plan qui n'existe pas. Il peint dès qu'une Schicht a son plan.
@@ -749,24 +749,25 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // maHeute/__tests__/ma-cablage-checkin et ma-cablage-held-unterschrift ; ChatStatus dans chat/__tests__/ma-chat-status-ui.
       "maHeute/FuerDichPlatz", "maHeute/HeuteHeld", "maHeute/SchichtFahrgemeinschaft",
       "anforderungen/MaFuerDich", "chat/ChatStatus", "chat/MaGesendet",
-      // 09.11.2026 · G1 (Wilfrid : « Lohn/Büro importe le Rechnungsausgang chaque mois ») : `lohn/RechnungsausgangImport`
+      // 09.11.2026 · G1 (Proprietaire : « Lohn/Büro importe le Rechnungsausgang chaque mois ») : `lohn/RechnungsausgangImport`
       // rend `null` sans `setRechnreg` ou sans le droit rechnung.register.import — le sac de ce banc n'a ni l'un ni l'autre.
       // Il PEINT nourri (profil Lohn, registre) : modules/lohn/__tests__/g1-rechnungsausgang-import ④.
       "lohn/RechnungsausgangImport",
-      // 10.11.2026 · HOTFIX Ablehnung (Wilfrid : « rattraper une Schicht abgelehnt, avec Grund ») : `bestaetigung/AblehnungKorrigieren`
+      // 10.11.2026 · HOTFIX Ablehnung (Proprietaire : « rattraper une Schicht abgelehnt, avec Grund ») : `bestaetigung/AblehnungKorrigieren`
       // rend `null` sans Schicht dont le statut courant est « abgelehnt » — le sac de ce banc n'en a pas. Il PEINT nourri :
       // modules/bestaetigung/__tests__/hotfix-1011-ablehnung-korrigieren.
       "bestaetigung/AblehnungKorrigieren",
-      // 10.11.2026 · KOMM-12 ⑨ (Wilfrid : anniversaires dans « Alle Mitarbeiter ») : `chat/GeburtstagKarte` rend `null` sans
+      // 10.11.2026 · KOMM-12 ⑨ (Proprietaire : anniversaires dans « Alle Mitarbeiter ») : `chat/GeburtstagKarte` rend `null` sans
       // anniversaire du jour (team_alle_geburtstage_heute) — le sac de ce banc n'en a pas. Il PEINT nourri : chat/__tests__/geburtstag-feier.
       "chat/GeburtstagKarte",
       // Audit 10.11.2026 (baustelle-ln M4) : `ln/NachtraegeAbrechenbar` rend `null` tant qu'aucun Nachtrag n'est genehmigt
       // (rien à facturer, le sac de ce banc n'en a pas). Il PEINT nourri : projekte/__tests__/audit-1011-m4-nachtrag-zur-rechnung ②.
-      "ln/NachtraegeAbrechenbar",
-      // 12.11.2026 · T06 (M1.ba-02) : `abwesenheit/MaUrlaubAenderung` et `abwesenheit/UrlaubAenderungen` rendent `null`
-      // derrière read_from["abwesenheit:aenderung_nach_genehmigung"] (STANDARD AUS) et sans Urlaub genehmigt / sans demande
-      // ouverte. Ils PEIGNENT nourris, interrupteur allumé : abwesenheit/__tests__/ba02-t06-aenderung-schirm.
-      "abwesenheit/MaUrlaubAenderung", "abwesenheit/UrlaubAenderungen",
+      "ln/NachtraegeAbrechenbar", "abwesenheit/MaUrlaubAenderung", "abwesenheit/UrlaubAenderungen", /* 12.11.2026 · T06 (M1.ba-02) : les deux rendent `null` derrière read_from["abwesenheit:aenderung_nach_genehmigung"] (STANDARD AUS) et sans Urlaub genehmigt / sans demande ouverte ; ils PEIGNENT nourris, interrupteur allumé : abwesenheit/__tests__/ba02-t06-aenderung-schirm. Union au train 38 (chef M1.ba-24) posée sur la ligne d'une voisine : aucune ligne ne bouge. */ "projekte/EinsatzProjektChip", "projekte/ProjektFacette", /* T51 W1 (12.11.2026, M1.ba-14) : `if (!schalterAn(NACHTRAG_TRACKER_SCHALTER)) return null` (l.12 et l.13) — l'interrupteur read_from["projekte:nachtrag_tracker"] est AUS par défaut, et AUS doit rester l'écran d'aujourd'hui à l'identique (docs/schalter/projekte-nachtrag-tracker.md) ; les deux se taisent aussi sans le droit `projekte` ou sans liste de projets lue. Les deux PEIGNENT allumés et nourris : src/__tests__/t51-w1-1112/chip-facette-aus-an. Posée sur la ligne d'une voisine : aucune ligne citée ne bouge. */
+      // 12.11.2026 · T51 W4 (Alarm-Zentrale, M1.ba-13, FAUTE z84v posée par M1.ba-14) : `projekte/TrackerAlarm` rend `null` sous l'interrupteur AUS
+      // (read_from["projekte:nachtrag_tracker"]) ou sans Los — le sac de ce banc n'en a pas. Il PEINT nourri :
+      // modules/projekte/__tests__/t51-w4-onglet (AN, un Los). Le nom n'est attendu que si le fichier existe (W4 pas encore
+      // fusionné sur W1) : sitôt présent, il doit se taire ici, et il rougit ce banc le jour où il peint ou disparaît d'un arbre qui l'a.
+      ...(Object.keys(SOURCES).some((p) => nomDe(p) === "projekte/TrackerAlarm") ? ["projekte/TrackerAlarm"] : []),
     ];
     const vides = RAPPORT.filter((r) => r.art === "ok" && r.laenge === 0).map((r) => r.nom).sort();
     expect(vides,

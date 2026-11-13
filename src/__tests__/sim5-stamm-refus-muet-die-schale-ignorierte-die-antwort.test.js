@@ -5,7 +5,7 @@
 //  CE QUI A ETE MESURE (S1-bureau, staging du train 2, kampagne 8cc2ba352) :
 //  sous `einsatzleiter`, l'ecriture du Telefon d'Alice Muster dans les
 //  Stammdaten est REFUSEE et ne persiste pas — et l'ecran ne dit RIEN. Un clic
-//  sans reponse est exactement ce que Wilfrid ne veut plus voir.
+//  sans reponse est exactement ce que Proprietaire ne veut plus voir.
 //
 //  CE QUE JE PEUX FERMER DE MON COTE, et c'est un vrai trou de ma coque :
 //  `stammdatenSchreiben` (src/lib/lohnsaetze.js:645-650) rend `ok` et peut

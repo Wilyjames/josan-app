@@ -18,14 +18,14 @@ import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { DAYS_S, dateLabel, dayDate, isoDay, heuteIso } from "../../../lib/dates.js";
-import { clean, uid, euro } from "../../../lib/format.js"; import { betragFormat } from "../postfachGeld.js";   // décision Wilfrid 10.11 (écrans M6) : les montants aux profils argent seulement
+import { clean, uid, euro } from "../../../lib/format.js"; import { betragFormat } from "../postfachGeld.js";   // décision Proprietaire 10.11 (écrans M6) : les montants aux profils argent seulement
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { maByName } from "../../../lib/lohn.js";
 import { getFile, prepFile, saveFile } from "../../../lib/files.js";
 import { sGet } from "../../../lib/storage.js";
 import { herkunftFuerRechnung } from "../../../lib/herkunft.js";
 import { doppelteZuordnung, doppeltMitFuer, manuelleRechnungenFuer } from "../../../lib/geld.js";
-import { DROLE_LABEL, schreibRechteAktuell, darfSchreiben } from "../../../lib/roles.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { useSchreibWache } from "../../verwaltung/components/schreibWache.js"; import { darfDoppelbelegFreigeben } from "../../kraftstoff/logic.js";
+import { DROLE_LABEL, schreibRechteAktuell, darfSchreiben } from "../../../lib/roles.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { lnPostfachDatei, lnPapierErhaltenDarf, lnPapierOhnePlantagGilt, lnPapierOhnePlantagAblegen, LN_PAPIER_OHNE_PLANTAG, LN_PAPIER_SCHON_ERFASST } from "../../../lib/lnPapier.js"; import { useSchreibWache } from "../../verwaltung/components/schreibWache.js"; import { darfDoppelbelegFreigeben } from "../../kraftstoff/logic.js";
 import ContactActions from "../../../components/ContactActions.jsx"; import LohnSperrenBaustelle from "../../lohn/components/LohnSperrenBaustelle.jsx";   // QCM C10 (30.10.2026) : Lohnsperren je Baustelle, ohne Beträge
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { NOTATION_KEY } from "../../notation/repository.js"; import { nichtkonformitaetenRepository, NK_QK } from "../../../lib/audit/nichtkonformitaeten.js";   // EXT-04 · PF2
@@ -67,7 +67,7 @@ import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 import { klickbar } from "../../koordination/logic.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { offeneRueckgaben, normName as matNormName } from "../../material/logic.js";
-// 11.09.2026 · ORDRE DE WILFRID — « le Baustellen-Postfach doit pouvoir être
+// 11.09.2026 · ORDRE DE PROPRIETAIRE — « le Baustellen-Postfach doit pouvoir être
 // téléchargeable ». Le bouton vit dans le module Dokumentation, avec celui du
 // Fahrzeugpostfach : un seul comportement, un seul journal.
 import { PostfachDownload } from "../../dokumentation/components/DokumentationBereich.jsx";
@@ -105,7 +105,7 @@ function Sec({ ic, t, sub, chip, children }) {
 const eur = (v) => (v == null || v === "") ? "—" : (Math.round(+v * 100) / 100).toLocaleString(activeLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
 
 // ------------------------------------------------------------
-//  11.09.2026 · ORDRE DE WILFRID — LES PIÈCES DU DOSSIER, RASSEMBLÉES.
+//  11.09.2026 · ORDRE DE PROPRIETAIRE — LES PIÈCES DU DOSSIER, RASSEMBLÉES.
 //
 //  Elles sont déjà toutes à l'écran, chacune dans son volet ; il manquait
 //  seulement la LISTE. Un Tankbeleg peut porter plusieurs pièces (`dateien`,
@@ -328,7 +328,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
    *  recopié : on réutilise le fichier existant, on ne fait que le rattacher. */
   const addLn = async (file, vorhanden = null) => {
     if (!file && !vorhanden) return;
-    if (!ziele.length) return toast && toast(keinZielWort(), "warn");
+    if (!ziele.length) return file && !vorhanden && lnPapierOhnePlantagGilt({ befund, baustelle: zielName, drole }) ? postfachLnOhnePlantag({ file, kasten, zielName, von: vD_iso, bis: bD_iso, akteur, toast, setBusy, onDone }) : toast && toast(keinZielWort(), "warn");   // HOTFIX LN-PAPIER phase 2 (AN, lnb/master/chefin) : chantier sans jour au plan → Papier-LN (fin de fichier) ; sinon le refus d'aujourd'hui
     setBusy(true);
     // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CE DEPOT, ET
     // POURQUOI ELLE PORTE SA CIBLE. Un depot vise N cases (`ziele`) : une seule
@@ -358,13 +358,13 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
       let pf, fileId;
       if (vorhanden) { fileId = vorhanden.dateiId; pf = { name: vorhanden.name }; }
       else {
-        pf = await prepFile(file, 1600);
+        pf = await lnPostfachDatei(file);   // HOTFIX LN-PAPIER 12.11 (AN) : photo → PDF ; AUS : comme c502 (lib/lnPapier.js, lnPostfachDatei)
         fileId = uid();
         await saveFile(fileId, pf);
       }
       for (const z of zuSenden) {
         const zKey = lnZielKey(z);
-        await lnManagementRepository.lnHochladen({
+        const lnR = await lnManagementRepository.lnHochladen({
           key: zKey, fileId, fname: pf.name,
           akteur, baustelle: z.title, von: vD_iso, bis: bD_iso, tage: z.tage,
           clientRequestId: `${lotRuf}-${zKey}`, ersetzenBestaetigt: ersetzt.has(zKey),
@@ -373,7 +373,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
           tag: z.weekTag, bi: z.bi, von: vD_iso, bis: bD_iso,
           vonD: z.tage[0], bisD: z.tage[z.tage.length - 1], tage: z.tage, baustelle: z.title, akteur,
         });
-        if (lnPruefer) lnPlanMarkeSetzen(updateWeek, z);   // 016-F5 : la marque du plan suit la porte du plan (Teamleiter : pas d'écriture refusée, pas de toast rouge)
+        if (lnPruefer) lnPlanMarkeSetzen(updateWeek, z); if (lnPapierErhaltenDarf() && lnR && lnR.rec) await lnManagementRepository.alsErhalten({ key: zKey, rec: lnR.rec, akteur, baustelle: z.title, wer: akteur });   // HOTFIX LN-PAPIER 12.11 (AN) : le papier reçu est « erhalten » ; 016-F5 : la marque du plan suit la porte du plan (Teamleiter : pas d'écriture refusée, pas de toast rouge)
       }
       // La clef du lot retombe : le PROCHAIN depot est un envoi neuf.
       lnRufRef.current = null;
@@ -678,7 +678,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
 }
 
 export default function BaustellenPostfach(props) {
-  const { data, lnState = {}, toast, embedded = false, onClose, drole = "", updateWeek, setLnState } = props; const eurG = betragFormat(drole, eur), euroG = betragFormat(drole, euro);   // décision Wilfrid 10.11 (écrans M6) : « ••• » hors profils argent
+  const { data, lnState = {}, toast, embedded = false, onClose, drole = "", updateWeek, setLnState } = props; const eurG = betragFormat(drole, eur), euroG = betragFormat(drole, euro);   // décision Proprietaire 10.11 (écrans M6) : « ••• » hors profils argent
   const weeks = useMemo(() => (data && data.weeks) || [], [data]);
   const sd = (data && data.stammdaten) || null;
   const rechnreg = props.rechnreg || null;
@@ -871,7 +871,7 @@ export default function BaustellenPostfach(props) {
   //  Deux blocs plus haut, la ligne LN et la ligne Tankbeleg ont chacune leur
   //  « 📎 öffnen » ; la ligne 🧾, qui porte le MONTANT, n'avait aucun geste. La
   //  facture émise ne vit pas ici (elle vit au Rechnungsausgang / Finanzen) et
-  //  ce Postfach n'a pas de `goto` : la règle (2) de Wilfrid prévoit alors la
+  //  ce Postfach n'a pas de `goto` : la règle (2) de Proprietaire prévoit alors la
   //  BOÎTE DE LECTURE — tout ce que la ligne tronque, en toutes lettres, avec
   //  « Schließen » pour seule issue.
   // ------------------------------------------------------------
@@ -1042,7 +1042,7 @@ export default function BaustellenPostfach(props) {
   // 04.09.2026, ronde des audits · A2-11 — LA BOÎTE SE RÉDUISAIT À SON TITRE.
   // Une question réduite à son titre, dans le MÊME fichier où `delFoto` montre
   // le modèle complet : ni le décompte des pièces, ni le motif, ni ce qu'il
-  // advient des fichiers. Règle de Wilfrid du 04.09 : la question dit CE QU'ON
+  // advient des fichiers. Règle de Proprietaire du 04.09 : la question dit CE QU'ON
   // PERD. Ici `lnManagementRepository.dateiLoeschen` met au PAPIERKORB (audit
   // §0.3) — la boîte ne promet donc PAS un irréversible qu'elle n'a pas ; elle
   // nomme en revanche ce qui, lui, ne revient pas tout seul : les haken LN de
@@ -1249,7 +1249,7 @@ export default function BaustellenPostfach(props) {
           <div className="ln-card-g">
             {[kasten.kunde, kasten.addr, (kasten.anrs || []).join(", "), zeitraum].filter(Boolean).join(" · ")}
           </div>
-          {/* 11.09.2026 · ORDRE DE WILFRID — « le Baustellen-Postfach doit
+          {/* 11.09.2026 · ORDRE DE PROPRIETAIRE — « le Baustellen-Postfach doit
               pouvoir être téléchargeable ». TOUT le dossier part en une seule
               archive : les Leistungsnachweise, les Tankbelege (chacun pouvant
               porter plusieurs pièces) et les photos du chantier, plus un
@@ -1672,4 +1672,29 @@ async function tankbelegAnlegenMitDoppelFrage(drole, args) {
     return kraftstoffRepository.tankbelegDirektAnlegen({ ...args,
       doppelFreigabe: { grund: (a.text || "").trim() }, rolle: drole, schreibRechte: schreibRechteAktuell() });
   }
+}
+
+// ============================================================
+//  HOTFIX LN-PAPIER · PHASE 2 (12.11.2026, plan …qlvq, OK M2) — UN CHANTIER
+//  SANS JOUR AU PLAN DANS LA PÉRIODE. Appelé par `addLn` (AktionenPanel)
+//  quand aucune cible n'existe et que lib/lnPapier.js le permet (AN,
+//  lnb/master/chefin). Le Papier-LN porte le Kasten ouvert quand c'est son
+//  chantier (il se lit alors dans le LEISTUNGSNACHWEIS-POSTFACH de ce
+//  chantier), sinon le nom choisi (il se lit au LnPostfach et au Datencenter,
+//  à confirmer). Aucune case du plan n'est cochée : le plan n'a pas de jour.
+// ============================================================
+async function postfachLnOhnePlantag({ file, kasten, zielName, von, bis, akteur, toast, setBusy, onDone }) {
+  const name = clean(zielName);
+  const baustelle = kasten && kasten.key && clean(kasten.title) === name ? kasten.key : name;
+  setBusy(true);
+  try {
+    const r = await lnPapierOhnePlantagAblegen({ file, baustelle, von, bis, akteur: akteur || null });
+    if (r && r.refus) { toast && toast(tt(r.refus.text || "Nicht gespeichert."), "err"); return null; }
+    toast && toast(tt(r && r.wiederholung ? LN_PAPIER_SCHON_ERFASST : LN_PAPIER_OHNE_PLANTAG));
+    onDone && onDone();
+    return r;
+  } catch (e) {
+    toast && toast(tt("Upload fehlgeschlagen") + (e && e.message ? `: ${e.message}` : ""), "err");
+    return null;
+  } finally { setBusy(false); }
 }

@@ -21,7 +21,7 @@
 //  est « nicht bewertet ») et la nuit — une question sans réponse ne refuse
 //  pas une écriture, elle reste un avertissement du plan.
 // ============================================================
-import { arbzgMessung, arbzgPruefung, arbzgAusnahme, ruheLueckenAmTag, ARBZG_URTEIL } from "./arbzg.js";
+import { arbzgMessung, arbzgPruefung, arbzgAusnahme, ruheLueckenAmTag, ARBZG_URTEIL, ARBZG_MINUTEN } from "./arbzg.js";
 import { weekEinsaetze, geplanteSchicht } from "./woche.js";
 import { namensSchluessel } from "./format.js";
 
@@ -51,9 +51,39 @@ function personen(...wochen) {
   return [...m.values()];
 }
 
-const spur = (messung, tag) => messung && messung.gemessen
-  ? JSON.stringify([messung.jeTag[tag] || 0, ruheLueckenAmTag(messung, tag).map((l) => l.minuten)])
+const spur = (messung, tag, nach = null) => messung && messung.gemessen
+  ? JSON.stringify([messung.jeTag[tag] || 0, ruheLueckenAmTag(messung, tag).map((l) => l.minuten), tag === 6 ? nach : null])
   : null;
+
+// FAUTE-A2-plan-02/04 : la lecture de la porte écrite, la même que le serveur (arbzg.js `arbzgArbeitsMinuten`).
+const REGEL = "porte";
+
+/** FAUTE-A2-plan-03 (audit 13.11) — LES SEMAINES VOISINES d'une semaine, dans une
+ *  liste de semaines (l'écran : `data.weeks` ; le dépôt : les bases lues) : celle
+ *  dont le lundi est sept jours avant, et sept jours après. `null` quand elle n'est
+ *  pas dans la liste — la porte du serveur juge alors seule ce bord-là. */
+export function wochenNachbarn(wochen, woche) {
+  const tagVon = (w) => { const d = w && w.monday ? new Date(w.monday) : null;
+    return d && !Number.isNaN(d.getTime()) ? new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() : null; };
+  const m = tagVon(woche);
+  const aus = { vorwoche: null, nachwoche: null };
+  if (m == null) return aus;
+  for (const w of wochen || []) {
+    if (!w || w === woche || !Array.isArray(w.blocks)) continue;
+    const t = tagVon(w); if (t == null) continue;
+    const tage = Math.round((t - m) / 86400000);
+    if (tage === -7) aus.vorwoche = w; else if (tage === 7) aus.nachwoche = w;
+  }
+  return aus;
+}
+
+/** Le repos du dimanche de `woche` jusqu'au premier service de `nachwoche` (minutes), ou `null`. */
+function ruheZurNachwoche(woche, nachwoche, name) {
+  if (!woche || !nachwoche || !Array.isArray(nachwoche.blocks)) return null;
+  const m = arbzgMessung(nachwoche, name, woche, { regel: REGEL });
+  const l = m.gemessen && m.ruheLuecken.find((x) => x.vonVorwoche);
+  return l ? l.minuten : null;
+}
 
 /**
  *  LE JUGEMENT D'UNE ÉCRITURE, PUR. Rend `{ verstoesse }` : une entrée par
@@ -61,18 +91,22 @@ const spur = (messung, tag) => messung && messung.gemessen
  *  Une infraction déjà présente dans `alt` et que le geste ne touche pas ne
  *  bloque pas l'écriture d'un autre Kasten.
  */
-export function arbzgSchreibPruefung({ alt = null, neu = null } = {}) {
+export function arbzgSchreibPruefung({ alt = null, neu = null, vorwoche = null, nachwoche = null } = {}) {   // FAUTE-A2-plan-03 : les semaines voisines (wochenNachbarn), facultatives
   const verstoesse = [];
   if (!neu || !Array.isArray(neu.blocks)) return Object.freeze({ verstoesse });
   for (const name of personen(neu)) {
-    const mNeu = arbzgMessung(neu, name);
-    const mAlt = alt && Array.isArray(alt.blocks) ? arbzgMessung(alt, name) : null;
+    const mNeu = arbzgMessung(neu, name, vorwoche, { regel: REGEL });
+    const mAlt = alt && Array.isArray(alt.blocks) ? arbzgMessung(alt, name, vorwoche, { regel: REGEL }) : null;
+    const nachNeu = ruheZurNachwoche(neu, nachwoche, name);
+    const nachAlt = mAlt ? ruheZurNachwoche(alt, nachwoche, name) : null;
     for (let tag = 0; tag < 7; tag++) {
-      if (mAlt && spur(mAlt, tag) === spur(mNeu, tag)) continue;   // rien de changé pour elle ce jour-là
-      const pruefung = arbzgPruefung({ name, tag, woche: neu, einstellungen: REGELN });
-      if (!pruefung.befunde.some((b) => b.urteil === ARBZG_URTEIL.verweigert)) continue;
-      verstoesse.push(Object.freeze({ name, tag, pruefung,
-        regeln: Object.freeze(pruefung.befunde.filter((b) => b.urteil === ARBZG_URTEIL.verweigert).map((b) => b.regel)) }));
+      if (mAlt && spur(mAlt, tag, nachAlt) === spur(mNeu, tag, nachNeu)) continue;   // rien de changé pour elle ce jour-là
+      const pruefung = arbzgPruefung({ name, tag, woche: neu, einstellungen: REGELN, vorwoche, regel: REGEL });
+      const regeln = pruefung.befunde.filter((b) => b.urteil === ARBZG_URTEIL.verweigert).map((b) => b.regel);
+      // Le repos du dimanche soir vers le lundi de la semaine suivante (le serveur le lit : ±2 jours).
+      if (tag === 6 && nachNeu != null && nachNeu < ARBZG_MINUTEN.ruhe && !regeln.includes("ruhe")) regeln.push("ruhe");
+      if (!regeln.length) continue;
+      verstoesse.push(Object.freeze({ name, tag, pruefung, regeln: Object.freeze(regeln) }));
     }
   }
   return Object.freeze({ verstoesse: Object.freeze(verstoesse) });
@@ -84,7 +118,11 @@ let vorgemerkt = [];
 export function arbzgAusnahmeVormerken(a) { if (a && typeof a === "object") vorgemerkt.push({ ...a }); }
 export function _arbzgAusnahmenLeeren() { vorgemerkt = []; }
 
-const passt = (a, v) => namensSchluessel(text(a.name)) === namensSchluessel(v.name) && Number(a.tag) === v.tag;
+// FAUTE-A2-plan-07 : l'exception posée pour une semaine (`woche`) ne sert qu'à elle.
+const passt = (a, v, wochenTag = null) => namensSchluessel(text(a.name)) === namensSchluessel(v.name) && Number(a.tag) === v.tag
+  && (!text(a.woche) || wochenTag == null || text(a.woche) === text(wochenTag));
+/** FAUTE-A2-plan-01 : l'écran demande si une exception est déjà posée pour ce constat. */
+export function arbzgAusnahmeVorgemerkt(v, wochenTag = null) { return !!v && vorgemerkt.some((x) => passt(x, v, wochenTag)); }
 
 /**
  *  LA PORTE, côté écriture. `null` = l'écriture passe ; sinon le motif du
@@ -92,17 +130,17 @@ const passt = (a, v) => namensSchluessel(text(a.name)) === namensSchluessel(v.na
  *  défaut elles se lisent dans l'app (interrupteur, journal).
  */
 export async function arbzgSchreibTor({ tag: wochenTag = null, alt = null, neu = null, akteur = null,
-  schalter = null, protokoll = null, recht = null } = {}) {   // T37b : `recht(name, drole)` pour les bancs ; par défaut hatRecht (rechte.js)
+  schalter = null, protokoll = null, recht = null, vorwoche = null, nachwoche = null } = {}) {   // T37b : `recht(name, drole)` pour les bancs ; par défaut hatRecht (rechte.js)
   const an = schalter ? schalter(ARBZG_STRENG) : (await import("../data/backendFlag.js")).schalterAn(ARBZG_STRENG);
   if (!an) return null;   // AUS : l'app d'aujourd'hui, rien n'est jugé
-  const { verstoesse } = arbzgSchreibPruefung({ alt, neu });
+  const { verstoesse } = arbzgSchreibPruefung({ alt, neu, vorwoche, nachwoche });
   if (!verstoesse.length) return null;
   const rolle = text(akteur && akteur.drole);   // le CODE de la matrice (verlauf.js), pas le libellé
   const von = text(akteur && akteur.name);
   const genommen = [];
   const offen = [];
   for (const v of verstoesse) {
-    const a = vorgemerkt.find((x) => passt(x, v));
+    const a = vorgemerkt.find((x) => passt(x, v, wochenTag));
     if (!a) { offen.push(v); continue; }
     if (!(await darfAusnahme(recht, rolle))) return ARBZG_SCHREIB_TEXT.nur_gf;   // T37b : le droit sonder.arbzg_ausnahme, plus le drole écrit en dur
     const r = arbzgAusnahme({ pruefung: v.pruefung, von, grund: a.grund, rechtsgrundlage: a.rechtsgrundlage });
@@ -118,7 +156,7 @@ export async function arbzgSchreibTor({ tag: wochenTag = null, alt = null, neu =
     await log({ aktion: "arbzg_ausnahme", akteur: von, rolle, domaene: "planung", ref: wochenTag,
       grund: ausnahme.grund, details: { name: v.name, tag: v.tag, regeln: ausnahme.regeln,
         rechtsgrundlage: ausnahme.rechtsgrundlage } });
-    vorgemerkt = vorgemerkt.filter((x) => x !== a && !passt(x, v));
+    vorgemerkt = vorgemerkt.filter((x) => x !== a && !passt(x, v, wochenTag));
   }
   return null;
 }

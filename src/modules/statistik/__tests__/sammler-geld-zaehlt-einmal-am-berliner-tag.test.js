@@ -1,5 +1,5 @@
 // ============================================================
-//  27.10.2026 · ORDRE DE WILFRID — « corrige tout … Material, Kraftstoff ».
+//  27.10.2026 · ORDRE DE PROPRIETAIRE — « corrige tout … Material, Kraftstoff ».
 //  Trois défauts du collecteur de coûts de la Statistik (audit du 27.10,
 //  sondes exécutées sur release/2) :
 //  ① MATERIAL — une Rückgabe REFUSÉE comptait la pièce une seconde fois :

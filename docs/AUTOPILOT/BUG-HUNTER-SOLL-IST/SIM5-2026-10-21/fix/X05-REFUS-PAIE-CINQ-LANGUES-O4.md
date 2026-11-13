@@ -125,6 +125,6 @@ français et l'anglais, je les tiens.
   i18n, ni touché `src/i18n.auto.js`.
 - **Je n'ai pas traduit les autres phrases de la famille** : `n428`/`n429`
   citent cette phrase, mais les autres refus du Lohn sont le **point (13)** de
-  la liste de Wilfrid, **attribué à O1** (`b2e69a5d7`, 04 h 46). Je m'arrête à
+  la liste de Proprietaire, **attribué à O1** (`b2e69a5d7`, 04 h 46). Je m'arrête à
   la phrase que **mon** lot a rendue visible, et je ne prends pas le point d'une
   autre ligne.

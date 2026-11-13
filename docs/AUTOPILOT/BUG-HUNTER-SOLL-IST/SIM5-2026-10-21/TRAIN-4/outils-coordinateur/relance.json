@@ -67,11 +67,11 @@
   },
   "session_01A2uSquoz26SBEbTkrCUW53": {
    "nom": "QM+Checkliste",
-   "pas": "BLOQUÉ SUR SON HUMAIN (03:52 UTC) : son utilisateur demande qui a autorisé SIM5 et décide du sort de 37 commits locaux non poussés (sim5/kap-21-qm). Ne PAS pousser cette session ; attendre la décision de Wilfrid dans cette session."
+   "pas": "BLOQUÉ SUR SON HUMAIN (03:52 UTC) : son utilisateur demande qui a autorisé SIM5 et décide du sort de 37 commits locaux non poussés (sim5/kap-21-qm). Ne PAS pousser cette session ; attendre la décision de Proprietaire dans cette session."
   },
   "session_01NihsA2ZkC6mALmNuSrmwre": {
    "nom": "S1-bureau",
-   "pas": "Mesure T3 après S1-planung. Mot de Wilfrid (34d7d9a81) : les 10 domaines einsatzleiter sont voulus ; l'interdit d'écriture Stammdaten est LEVÉ (gestes sur Muster/Beispiel seulement)."
+   "pas": "Mesure T3 après S1-planung. Mot de Proprietaire (34d7d9a81) : les 10 domaines einsatzleiter sont voulus ; l'interdit d'écriture Stammdaten est LEVÉ (gestes sur Muster/Beispiel seulement)."
   },
   "session_01ABWLpwPExaaTPkQskZ6WFM": {
    "nom": "Essai cloud",
@@ -83,10 +83,10 @@
  "regle_serrure": "SERRURE D'ABORD, fichier par fichier (jamais la fusion de r26) : git checkout c018d8e19 -- src/__tests__/setup-netzsperre.mjs src/__tests__/netzsperre.test.js + ligne setupFiles de vite.config.js remplacée 1:1 ; netzsperre.test.js vert ; heures UTC des bancs larges joués sans serrure dans etat/*.json. ",
  "regle_ecriture": "Avant TOUT geste qui écrit : le sujet doit être Alice/Benoit/Cem/Daria Muster ou Elena Beispiel, sinon aucun clic (CONSIGNES §0 bis, 9129ea56c).",
  "etat_pose": "POSE FAITE train 2 (principale) : production 8f29fe42-d02f-4007-ac93-99f694e3f541, migration 20261022130000, sondes conformes index-6_SYAMZ3.js md5 05689dad3178. Relais normal repris, Material 1er.",
- "question_wilfrid_ouverte": [
-  "PURGE D'HISTORIQUE : 17 captures avec noms hors jeu + Krankmeldungen nominatives retirées de la tête de kampagne (e9e8079ee) mais présentes dans l'historique — purge (réécriture forcée) à décider par Wilfrid"
+ "question_proprietaire_ouverte": [
+  "PURGE D'HISTORIQUE : 17 captures avec noms hors jeu + Krankmeldungen nominatives retirées de la tête de kampagne (e9e8079ee) mais présentes dans l'historique — purge (réécriture forcée) à décider par Proprietaire"
  ],
- "blancs_ouverts": "BLANC-O4-NOTIF-02 (clef 'nx-' de glocke_senden) ; BLANC-O4-KASTEN-01 (refus de droit de tabellenLesen rendu comme semaine vide planifiable, sans motif — X05 ; demande planung.js + écran) ; SAP à la copie de semaine (question Wilfrid, O1 0ce925389). ; ESCALADE STRUCTURELLE : schreibrechte vit dans app:stammdaten, écrivable par le domaine plan (trigger app_state_override_uebernehmen) -> garde Essai cloud T4 ; séparer stammdaten du domaine plan = §9 plus tard",
+ "blancs_ouverts": "BLANC-O4-NOTIF-02 (clef 'nx-' de glocke_senden) ; BLANC-O4-KASTEN-01 (refus de droit de tabellenLesen rendu comme semaine vide planifiable, sans motif — X05 ; demande planung.js + écran) ; SAP à la copie de semaine (question Proprietaire, O1 0ce925389). ; ESCALADE STRUCTURELLE : schreibrechte vit dans app:stammdaten, écrivable par le domaine plan (trigger app_state_override_uebernehmen) -> garde Essai cloud T4 ; séparer stammdaten du domaine plan = §9 plus tard",
  "etat_train3": "SUITE VERTE d509bfd07 (37 228 verts, 0 rouge, 04:33 UTC) ; preuve + manifeste 46f89d200 poussés ; envoyé à la principale -> pose staging à elle",
  "relais_normal": "Fahrgemeinschaft RENDU (DRY_RUN, 774b3faae). Relais en pause : les lignes restantes attendent la pose du train 3 ; chaîne M01/ÜZ suspendue",
  "train3_integrer_apres_suite": [
@@ -97,7 +97,7 @@
  ],
  "regle_libelles": "Principale 23.10 : un libellé neuf se livre dans les cinq langues le jour même.",
  "ecarts_retires": "ABW-LOHNKOSTEN-NULL-OHNE-IST-01 retiré par la principale (lot A cb26cd470 : Istzeit absente paie le plan).",
- "ordre_wilfrid_0443": "construit stp c est urgent et corrige tout..optimise — répartition af0d5a784",
+ "ordre_proprietaire_0443": "construit stp c est urgent et corrige tout..optimise — répartition af0d5a784",
  "tenu_train4": [
   "ced4a6a73 + bb7a9e0d0 principale adresse (AVANT Kraftstoff)",
   "891411ba1 O4 NOTIF-02",
@@ -164,7 +164,7 @@
   "App.jsx:14347 O1 × batch-b : PAS une union — O1 déclare lnMonatStop (8 occurrences) à côté de nurLesenStop ; batch-b replie le contrôle dans nurLesenStop (lnMonatStop absent). Prendre batch-b efface la déclaration -> no-undef/ReferenceError. Analyse demandée au lot B (O1 fiche T4 15cf29384, FICHE-T4-O1.md)",
   "styles.js : O1 n'y a qu'un geste 1:1 (16079, réparation de afd66bc1a) ; integration touche 5182 ; pas de collision ; périmètre passé à O8",
   "App.jsx:14347 TRANCHÉ (décision déléguée, lot B ba4d8ff76) : prendre le côté O1 pour TOUTE la région LNView (batch-b est sans T3 et porte encore updateWeek(wi,…) — le prendre réintroduirait la perte de plan). Durcissement 1 ligne écrit par O1 : nurLesenStop délègue à lnMonatStop.",
-  "Wilfrid via principale (34d7d9a81) : les 10 domaines einsatzleiter sont VOULUS ; la garde schreibrechte d'Essai cloud (1ced00468, migration 20261023040000) RESTE au T4 — seuls master et chefin changent schreibrechte"
+  "Proprietaire via principale (34d7d9a81) : les 10 domaines einsatzleiter sont VOULUS ; la garde schreibrechte d'Essai cloud (1ced00468, migration 20261023040000) RESTE au T4 — seuls master et chefin changent schreibrechte"
  ],
  "repartition_schulung": "(1) BENACHRICHTIGUNG -> O4 ; (2) TAG-NICHT-PLANBAR DÉJÀ CONSTRUIT (principale : logic.js:501-504, 18/18) ; (3) KONFLIKT-BESTEHENDE-SCHICHT -> O1 ; mesures annexes : lot A (Verwaltung), Lohn (paie), LN (statistique), Essai cloud (lecture adverse lib) ; preuves écran T4 : S1-bureau, S1-ma, S1-planung",
  "perte_plan": "CAUSE CONFIRMÉE : App.jsx:2421 sortie muette, mut vise par indice (O1 6c23038be + S1-planung c997c098e). Correctif O1 en cours (tag + motif), T4.",

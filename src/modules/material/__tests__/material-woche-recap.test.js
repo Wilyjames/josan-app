@@ -1,6 +1,6 @@
 // ============================================================
 //  11.11.2026 · RÉCAPITULATIF DE LA SEMAINE — MATERIAL (HOTFIX-FLOTTE,
-//  complément 2 de Wilfrid, point 4). Lecture et analyse seulement.
+//  complément 2 de Proprietaire, point 4). Lecture et analyse seulement.
 //  TOUTES LES DONNÉES SONT FICTIVES : « Muster-* », « Bahnhof Nord »,
 //  aucun nom de personne réel, aucune donnée de paie.
 // ============================================================
@@ -200,7 +200,7 @@ describe("la semaine SUIVANTE : le besoin anticipé, si le plan le dit", () => {
   //  11.11.2026 · REVUE DE MON PROPRE WAGON 5 — L'UNITÉ VOYAGE AVEC LA
   //  QUANTITÉ. Audit JOSAN-P1-027 · n°109(b) (`logic.js:340`) : « chaque
   //  ligne de matériel porte son UNITÉ à côté de la Menge et s'affiche
-  //  PARTOUT où la Menge se montre » ; et l'ordre de Wilfrid du 16.10 :
+  //  PARTOUT où la Menge se montre » ; et l'ordre de Proprietaire du 16.10 :
   //  « 60 Meter ATWS au plan s'abgleicht avec 60 + Meter », le désaccord SE
   //  DIT au lieu de comparer deux nombres qui ne parlent pas de la même
   //  chose. `planBedarfJeArtikelBaustelle` porte le nécessaire

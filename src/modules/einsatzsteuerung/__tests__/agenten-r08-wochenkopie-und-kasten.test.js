@@ -58,7 +58,7 @@ const dupB = corps("const dupB=async(bi)=>{", "const delB=async(bi,{nurZeile=fal
 // ------------------------------------------------------------
 //  LA TRANSFORMATION, REJOUEE VERBATIM.
 //  02.09.2026, agents — le rejeu suit la source REPAREE (Q54 et Q55,
-//  tranchees par Wilfrid : « effacer aussi rechnr et shareId a la copie de
+//  tranchees par Proprietaire : « effacer aussi rechnr et shareId a la copie de
 //  semaine », « copier gemeldet seulement, vider abgerechnet »). App.jsx :
 //    const blocks=JSON.parse(JSON.stringify(src.blocks));
 //    blocks.forEach(b=>{b.rechnr="";b.days.forEach(D=>{D.status="";D.kritisch="";D.ln="";D.lo="";D.re="";D.shareId="";});
@@ -101,7 +101,7 @@ describe("R08 · la copie de semaine ne consulte jamais la porte (Wortlaut 171 /
     expect(copyWeek).toContain("Zielwoche existiert bereits");
   });
 
-  // REPARE le 02.09.2026 — decision de Wilfrid, les 245 : « la copie de
+  // REPARE le 02.09.2026 — decision de Proprietaire, les 245 : « la copie de
   // semaine pose la question a la porte (darfEingeplantWerden / sperrText)
   // pour chaque personne copiee et vide ce que la porte refuse, avec trace ».
   // Cela renverse la lecture qui excusait le geste (« la copie est un

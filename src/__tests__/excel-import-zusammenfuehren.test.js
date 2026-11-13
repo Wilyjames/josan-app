@@ -31,7 +31,7 @@ function maison() {
     imports: [{ name: "JOSAN_Einsatzplanung_DB_Import.xlsx", ts: "2026-09-14T07:42:56.564Z", n: 2 }],
     mitarbeiter: [
       { id: "reza-ansari", name: "Reza Ansari", start: "Mannheim", tel: "+49 171 1", pin: "1111", geburtstag: "1990-01-01", sprache: "fr", email: "reza@example.org", vertrag: "vollzeit", setupOk: true },
-      { id: "pn1accl", name: "Wilfrid Romuald Nya", start: "", tel: "+49 172 2", pin: "2222", sprache: "de", email: "w@example.org" },
+      { id: "pn1accl", name: "Proprietaire Romuald Nya", start: "", tel: "+49 172 2", pin: "2222", sprache: "de", email: "w@example.org" },
     ],
   };
 }

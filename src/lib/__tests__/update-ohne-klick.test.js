@@ -1,5 +1,5 @@
 // ============================================================
-//  02.10.2026 · ORDRE DE WILFRID — « l update de l app doit se faire
+//  02.10.2026 · ORDRE DE PROPRIETAIRE — « l update de l app doit se faire
 //  automatiquement.. ce n est pas nécessaire que quelqu un l accepte ».
 //
 //  Les deux cas qui attendaient encore un clic se font seuls : la saisie fait

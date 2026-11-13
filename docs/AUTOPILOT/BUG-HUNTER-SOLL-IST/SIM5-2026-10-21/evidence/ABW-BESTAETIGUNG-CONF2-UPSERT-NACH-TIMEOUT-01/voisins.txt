@@ -43,7 +43,7 @@ export const istVerweigert=(fehler)=>{
   return Number.isFinite(st)&&st>=400&&st<500&&st!==401&&st!==408&&st!==429&&!istSitzungTot(fehler);
 };
 // Les motifs de file qui ne repartent JAMAIS seuls : ils attendent un geste (`ausstandBestaetigen`).
-// 14.10.2026, Wilfrid : « un changement doit s'appliquer en Echtzeit sans demander mon avis » — « sitzung » n'en fait plus partie : la saisie repart seule dès qu'une session est là (sa version lue voyage toujours avec elle : une collision reste retenue).
+// 14.10.2026, Proprietaire : « un changement doit s'appliquer en Echtzeit sans demander mon avis » — « sitzung » n'en fait plus partie : la saisie repart seule dès qu'une session est là (sa version lue voyage toujours avec elle : une collision reste retenue).
 const HALTEGRUENDE=new Set([\"kollision\",\"verweigert\"]);const BEKANNTE_GRUENDE=new Set([\"sitzung\",\"kollision\",\"verweigert\"]);
 // ============================================================
 //  12.08 · DÉFAUT n°98 — L'APP ENTIÈRE ÉTAIT RETOMBÉE SUR LE localStorage.
@@ -576,7 +576,7 @@ function meldeSchreiben(key){
 }
 
 // ============================================================
-//  GARDE ANTI-ÉCHO (06.08, bug réel signalé par Wilfrid : « la saisie est
+//  GARDE ANTI-ÉCHO (06.08, bug réel signalé par Proprietaire : « la saisie est
 //  compromise et s'efface seule »). Chaque écriture LOCALE est horodatée ;
 //  le cycle temps réel d'App consulte kuerzlichGeschrieben() et NE recharge
 //  PAS une clé que CE client vient d'écrire — l'écho du serveur arrivait
@@ -672,7 +672,7 @@ export function setzeSchreibBeobachter(fn){ schreibBeobachter = typeof fn === \"
 //  28.09 · DÉFAUT n°460 ① — DEUX GESTES RAPPROCHÉS SUR LA MÊME CLÉ SE
 //  REFUSAIENT L'UN L'AUTRE, ET L'ÉCRAN ACCUSAIT UN APPAREIL ABSENT.
 //
-//  LE FAIT (Wilfrid, 28.09.2026) : « a peine on change quelque choses dans
+//  LE FAIT (Proprietaire, 28.09.2026) : « a peine on change quelque choses dans
 //  l app il ya ce genre d erreur ».
 //
 //  `spiegelSchreiben` (App.jsx) écrit l'état React tel quel, hors de la file

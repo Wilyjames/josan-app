@@ -1,5 +1,5 @@
 // ============================================================
-//  26.10.2026 · ORDRE DE WILFRID — « le circuit Unterkunft … doit être
+//  26.10.2026 · ORDRE DE PROPRIETAIRE — « le circuit Unterkunft … doit être
 //  optimisé ». LU DANS LE CODE : « Einquartieren » (UnterkunftHaeuser.jsx)
 //  appelait `unterkunftZuordnen` SANS `clientRequestId`. La moitié magasin
 //  de la garde existe (`unterkunftRepository.belegen`, BUGS-947 « un second

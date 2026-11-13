@@ -33,7 +33,7 @@
   ],
   "offen": [
     "12 cellules du tableau d'impact S70 restent NON LUES (six langues, dates/nombres, Wochenplan KW40, Bestaetigung, 5 cloches, Anschlag ro, Chat P-4105, Unterkunft Mainblick 96,00 EUR, Personalakte tr/pl/ro, choix conserve apres login, Verlauf, Lohn inchange). La porte etant maintenant parlante, le scenario est REJOUABLE et doit l'etre : la sonde s70 corrigee est prete.",
-    "DOCTRINE NON TRANCHEE, deja epinglee par le banc voisin (agenten-nachspiel-abmeldung-die-nicht-stattfand, « NICHT SPIELBAR ») : QUELLE langue gagne entre l'appareil (josan_login_lang, choisi a l'AuthGate) et l'homme (me.sprache de la Personalakte) ? Le S70 exige les DEUX (« choix conserve apres login » ET « la Personalakte est la seule source »). Les deux magasins ne se parlent pas aujourd'hui. Je ne tranche pas : c'est une regle de fond, elle revient a Wilfrid.",
+    "DOCTRINE NON TRANCHEE, deja epinglee par le banc voisin (agenten-nachspiel-abmeldung-die-nicht-stattfand, « NICHT SPIELBAR ») : QUELLE langue gagne entre l'appareil (josan_login_lang, choisi a l'AuthGate) et l'homme (me.sprache de la Personalakte) ? Le S70 exige les DEUX (« choix conserve apres login » ET « la Personalakte est la seule source »). Les deux magasins ne se parlent pas aujourd'hui. Je ne tranche pas : c'est une regle de fond, elle revient a Proprietaire.",
     "ROUGE ETRANGER CONSTATE, non touche : src/__tests__/i18n.coverage.test.js est rouge sur 4 textes hors tt() et sur la clef « Wochen-Übersicht » — modules abschluss/lohn/verwaltung, travaux concurrents d'autres correcteurs, aucun rapport avec S70 (l'ecran d'accueil n'a recu aucune clef neuve)."
   ],
   "fichiers": [

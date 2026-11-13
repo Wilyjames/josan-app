@@ -1,4 +1,4 @@
-// 09.10.2026 · Wilfrid : « c'est le nom abgerechnet als qui va tatsächlich au
+// 09.10.2026 · Proprietaire : « c'est le nom abgerechnet als qui va tatsächlich au
 // chantier, c'est lui qui est payé… tout sauf la Doppelschicht se calcule avec
 // abgerechnet als, il n'y a pas d'alternative ».
 import { describe, it, expect } from "vitest";
@@ -8,7 +8,7 @@ import { zellenEntscheidung } from "../modules/einsatzsteuerung/logic.js";
 
 const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
 const zelle = (anker) => { const i = APP.indexOf(`anker="${anker}"`); return APP.slice(i, APP.indexOf("</td>", i)); };
-const SD = { mitarbeiter: [{ id: "a", name: "Antoine Kamdem" }, { id: "f", name: "Franck Nami" }, { id: "r", name: "Reza Ansari" }] };
+const SD = { mitarbeiter: [{ id: "a", name: "Antoine Kamdem" }, { id: "f", name: "Fabian Nack" }, { id: "r", name: "Reza Ansari" }] };
 
 describe("la personne effective est « Abgerechnet als », sans alternative", () => {
   it("abgerechnet décide dès qu'il est écrit, même contre gemeldet", () => {
@@ -21,12 +21,12 @@ describe("la personne effective est « Abgerechnet als », sans alternative", ()
   });
 
   it("… et le suit quand il portait l'ancien nom", () => {
-    const e = zellenEntscheidung({ zelle: { gemeldet: "Antoine Kamdem", maId: "a", abgerechnet: "Antoine Kamdem", abMaId: "a" }, feld: "gemeldet", wert: "Franck Nami", stammdaten: SD });
-    expect(e.patch).toMatchObject({ gemeldet: "Franck Nami", abgerechnet: "Franck Nami", abMaId: "f" });
+    const e = zellenEntscheidung({ zelle: { gemeldet: "Antoine Kamdem", maId: "a", abgerechnet: "Antoine Kamdem", abMaId: "a" }, feld: "gemeldet", wert: "Fabian Nack", stammdaten: SD });
+    expect(e.patch).toMatchObject({ gemeldet: "Fabian Nack", abgerechnet: "Fabian Nack", abMaId: "f" });
   });
 
   it("… mais n'écrase jamais un remplaçant déjà écrit", () => {
-    const e = zellenEntscheidung({ zelle: { gemeldet: "Antoine Kamdem", maId: "a", abgerechnet: "Reza Ansari", abMaId: "r" }, feld: "gemeldet", wert: "Franck Nami", stammdaten: SD });
+    const e = zellenEntscheidung({ zelle: { gemeldet: "Antoine Kamdem", maId: "a", abgerechnet: "Reza Ansari", abMaId: "r" }, feld: "gemeldet", wert: "Fabian Nack", stammdaten: SD });
     expect(e.patch.abgerechnet).toBeUndefined();
   });
 });
@@ -51,7 +51,7 @@ describe("Kasten · tout s'affiche sous « Abgerechnet als », sauf le Doppel", 
     // `clean(...)` et relue BRUTE — n°321/n°393, la puce se taisait sur un
     // nom a double espace). L'assertion exige EXACTEMENT la forme
     // normalisee de la MEME colonne, et n'accepte aucune autre forme :
-    // `Gemeldet als` reste la colonne du Doppel (Wilfrid, 09.10).
+    // `Gemeldet als` reste la colonne du Doppel (Proprietaire, 09.10).
     expect(APP).toMatch(/dayCount\[namensSchluessel\(pd\.gemeldet\)\+"\|"\+d\]/);
     expect(APP, "la concatenation brute n'est plus acceptee").not.toMatch(/dayCount\[pd\.gemeldet\+/);
     expect(APP, "et le Doppel ne se lit jamais sur abgerechnet").not.toMatch(/dayCount\[[^\]]*abgerechnet/);

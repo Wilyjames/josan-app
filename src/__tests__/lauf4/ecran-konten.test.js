@@ -70,7 +70,7 @@ describe("LAUF 4 · K9 · les comptes et leurs contextes", () => {
   it("③ le dossier des états vit hors du dépôt, par défaut sous %USERPROFILE%\\JosanV10\\lauf4-state", () => {
     // stateDir résout (resolve) : la comparaison résout aussi, pour valoir
     // sur Windows (le lecteur ajoute « C: ») comme sur Linux.
-    expect(stateDir({ env: { USERPROFILE: "/u/wilfrid" } })).toBe(resolve("/u/wilfrid", "JosanV10", "lauf4-state"));
+    expect(stateDir({ env: { USERPROFILE: "/u/proprietaire" } })).toBe(resolve("/u/proprietaire", "JosanV10", "lauf4-state"));
     expect(stateDir({ env: { JOSAN_LAUF4_STATE: "/tmp/x" } })).toBe(resolve("/tmp/x"));
     expect(() => stateDir({ stateDir: join(process.cwd(), "docs") })).toThrow(/jamais dans le dépôt/);
   });

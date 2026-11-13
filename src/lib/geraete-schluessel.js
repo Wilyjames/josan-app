@@ -51,7 +51,7 @@ export const PUSH_INHABER_KEY = "josan:push:inhaber";
  *  Elle n'est PAS du cache : vider le cache de l'app ne lève pas un verrou,
  *  et `wirdVomCacheGeleert` le sait déjà, puisqu'il ne nomme que ce qui part. */
 export const KUNDENMODUS_KEY = "josan:kundenmodus";
-/** 14.10.2026 · URGENCE (Wilfrid) — LE MONDE CHOISI À LA PORTE.
+/** 14.10.2026 · URGENCE (Proprietaire) — LE MONDE CHOISI À LA PORTE.
  *  « Mitarbeiter » ou « Disposition », l'onglet de l'Anmeldung, lié à
  *  l'adresse saisie (lib/profil-laden.js, `merkbareWelt`). Ni une décision ni
  *  une copie : un VERROU, comme le mode client. Il tient la session dans le

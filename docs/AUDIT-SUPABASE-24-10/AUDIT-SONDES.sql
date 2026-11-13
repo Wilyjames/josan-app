@@ -1503,7 +1503,7 @@ select grantee, table_name, privilege_type
 --           foi du message du commit 73690aba, « POSEE AU STAGING SEULEMENT ».
 --           C'était vrai à l'heure où ce message a été écrit, et faux ensuite :
 --           le correctif 20261024220000 a été posé EN PRODUCTION le 24.10 à
---           20 h 45 UTC, sur le mot direct de Wilfrid.
+--           20 h 45 UTC, sur le mot direct de Proprietaire.
 --           ⇒ **UN MESSAGE DE COMMIT DATE DE SON ÉCRITURE.** Il dit ce qui était
 --           vrai à cette minute, jamais ce qui est vrai aujourd'hui. Seule une
 --           mesure dit l'état d'un monde — c'est la leçon que cette sonde porte

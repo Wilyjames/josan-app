@@ -1,5 +1,5 @@
 // ============================================================
-//  10.11.2026 · HOTFIX Wilfrid (« que cette zone ressemble vraiment à WhatsApp en tout point… dans Team Dispo et Team
+//  10.11.2026 · HOTFIX Proprietaire (« que cette zone ressemble vraiment à WhatsApp en tout point… dans Team Dispo et Team
 //  Mitarbeiter… pareil même en dark mode ») — le 🙂 à GAUCHE dans la pilule de saisie des fils Team du Mitarbeiter
 //  (.mx-comp : Alle Mitarbeiter, fil d'équipe / de chantier, Disposition, groupe). Un clic ouvre une grille d'émojis au-dessus
 //  de la saisie ; un émoji choisi s'ajoute au texte. Échap ou un toucher dehors la ferme. Rien n'est envoyé d'ici.

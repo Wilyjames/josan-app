@@ -1,11 +1,11 @@
 // ============================================================
-//  03.09.2026 — REJEU DES REFUTES (ordre de Wilfrid : « tout ce qui a ete
+//  03.09.2026 — REJEU DES REFUTES (ordre de Proprietaire : « tout ce qui a ete
 //  mis en faux positif doit etre REJOUE et RE-EVALUE »).
 //
 //  CAS REJOUE — R16 : « Supprimer un Aushang efface les signatures que le
 //  dossier R16 A10 dit de GARDER, et n'ecrit rien au Verlauf ».
 //  Verdict du 02.09 : REFUTE « pour le defaut tel qu'il est formule », rendu
-//  en LISANT le code. Wilfrid ne l'accepte plus : on tente de PRODUIRE l'etat
+//  en LISANT le code. Proprietaire ne l'accepte plus : on tente de PRODUIRE l'etat
 //  denonce par les portes reelles du module, sur le magasin en memoire.
 //
 //  PORTES ESSAYEES (les vraies, aucune donnee fabriquee a la main dans le

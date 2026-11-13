@@ -43,7 +43,7 @@ export const UNTERKUNFT_ENTSCHEIDUNG_ANKER = Object.freeze([
   "unterkunft-entscheidung.fall",
   "unterkunft-entscheidung.fall.aktion",
   "unterkunft-entscheidung.fall.angebot.fix",
-  "unterkunft-entscheidung.fall.angebot.geprueft",
+  "unterkunft-entscheidung.fall.angebot.geprueft", "unterkunft-entscheidung.fall.anreise-vorabend", "unterkunft-entscheidung.fall.abreise-folgetag", "unterkunft-entscheidung.fall.als-unterkunft",   // M1.ba-01 12.11 · T42
   "unterkunft-entscheidung.fall.angebot.gesamt",
   "unterkunft-entscheidung.fall.angebot.haus",
   "unterkunft-entscheidung.fall.angebot.kapazitaet",

@@ -12,7 +12,7 @@
 //
 //  ON NE CALCULE RIEN DE NEUF : la même question que la porte, une fois par
 //  fonction du catalogue (S24 — une seule règle, jamais recopiée). Les
-//  données ne bougent pas (ordre de Wilfrid : les types d'exercice du staging
+//  données ne bougent pas (ordre de Proprietaire : les types d'exercice du staging
 //  restent tels quels) ; l'écran dit seulement ce que le plan refusera.
 //
 //  Fichier NEUF : `logic.js` et `VerwaltungBereich.jsx` sont cités par ligne
