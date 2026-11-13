@@ -39,3 +39,4 @@ L10-B-formes :  Test Files 13 passed (13)  Tests 109 passed (109) tentatives sor
 L11-B-divers :  Test Files 12 passed (12)  Tests 151 passed (151) tentatives sortantes : 0 
 ```
 L06 : les 32 tentatives viennent du banc navigateur stamm-oeffnen-browser (sondes Google de Chromium, toutes refusées) ; à rejouer par nav37. L07 et L08 : 1 « expected fail » chacun = it.fails déclaré (rouge sans le correctif).
+material.ma_bewegungen_eng (L08, ajouté 05:08Z) : 1 fichier, 22/22, tentatives sortantes : 0

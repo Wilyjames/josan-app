@@ -4,7 +4,7 @@ Base : ee18deeb2c (prod = train 36). Source de la liste : RECAP-OUVERT §C (125 
 
 **Valeurs live** : lues par M1 (SQL-LECTURE.sql, bus @532bc90bba, passation/A/allumage/RESULTATS-LECTURE-1113.md), 13.11 ≈04:55Z, colonnes « staging » et « prod » (read_from). Migrations : 110 des 111 citées sont posées des deux côtés ; seule 20261111421500 manque (staging et prod).
 
-Résumé v2 (05:15Z, après lecture live) : à allumer A = 33 (L01–L06) · B = 34 (L07–L11) · C = 36 (C1–C6) · DÉJÀ actifs = 9 (7 ln:ordre_* en prod, familles eigen_eintrag 3/3 et eigen_zeile 9/9) · E freins actifs = 7 · D = 6 (dont kraftstoff:wochen_archiv et chantier:spiegel_lesen_wie_kv). Total 125. Le détail des lots fait foi dans LOTS.json.
+Résumé v2 (05:15Z, après lecture live) : à allumer A = 33 (L01–L06) · B = 35 (L07–L11) · C = 36 (C1–C6) · DÉJÀ actifs = 9 (7 ln:ordre_* en prod, familles eigen_eintrag 3/3 et eigen_zeile 9/9) · E freins actifs = 7 · D = 5 (dont kraftstoff:wochen_archiv et chantier:spiegel_lesen_wie_kv). Total 125. Le détail des lots fait foi dans LOTS.json.
 
 Classes : A fonction visible · B garde sans perte de geste légitime · C retire un droit/une vue (qui perd quoi) · D pas allumable · E frein « aus » (absent = actif).
 
@@ -148,5 +148,5 @@ Classes : A fonction visible · B garde sans perte de geste légitime · C retir
 7. `kraftstoff:wochen_archiv` passe en D : c'est l'interrupteur interdit au train 35, car gate-sweep ee18 marque wocheArchivieren IDEMPOTENCE « rot ». `planung:woche_archivieren` est allumable (402100 et 431170 posées) et entre dans L05.
 8. Freins E : ∅ en prod, donc ACTIFS. En staging, `dokumente:fristen_server`, `ln:unterschrift_server` et `unterweisung:fristen_server` valent « aus » : ÉCART staging/prod, à trancher par M1.
 9. `kvs:lohnsaetze` : « tables » en staging, ∅ en prod (écart, classe D).
-10. `material.ma_bewegungen_eng` : la greffe 429300 est vraie (Q5). Il reste à lire `material:uebergabe_tuer`.
+10. `material.ma_bewegungen_eng` : greffe 429300 vraie (Q5) et material:uebergabe_tuer = an (Q6), en staging et en prod → classe B, lot L08 (banc 22/22, 0 sortie).
 11. Banc navigateur `stamm-oeffnen-browser.test.js` (L06) : joué ici par erreur ; 32 CONNECT Google, tous refusés, 0 accepté. Sa preuve revient à nav37.

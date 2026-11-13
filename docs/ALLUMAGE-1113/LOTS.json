@@ -771,6 +771,24 @@
     "src/__tests__/m2-s-edge/konfig-read-from-atomar-pglite.test.js"
    ],
    "konten_betroffen": null
+  },
+  {
+   "nr": 214,
+   "schluessel": "material.ma_bewegungen_eng",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('material.ma_bewegungen_eng','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'material.ma_bewegungen_eng' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'material.ma_bewegungen_eng' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "B",
+   "fiche": "docs/schalter/material-ma-bewegungen-eng.md",
+   "sonde_fiche": true,
+   "migration": "20261111429300_m2_material_ma_bewegungen_eng.sql",
+   "bancs": [
+    "src/__tests__/audit-1111/material-ma-entlastet-sich-selbst-pglite.test.js"
+   ],
+   "konten_betroffen": null,
+   "notiz": "Prérequis lus par M1 : greffe 429300 vraie (Q5), material:uebergabe_tuer = an (Q6), staging et prod."
   }
  ],
  "L08-B-eigen-lotL_notiz": "eigen_eintrag (3 clés) et eigen_zeile (9 clés) dans la forme de LOTS.json nr 13/14 ; gardes lot L sans retrait.",
@@ -1854,10 +1872,6 @@
   {
    "schluessel": "kvs:lohnsaetze",
    "grund": "mode de lecture (absent = kv), pas un EIN ; aucune fiche ni sonde ; live : staging « tables », prod ∅ (écart)"
-  },
-  {
-   "schluessel": "material.ma_bewegungen_eng",
-   "grund": "Q5 greffe 429300 = vrai (staging et prod). Reste : read_from material:uebergabe_tuer = an (Q6 à lire). Si oui → classe B, lot L10."
   },
   {
    "schluessel": "bestaetigung.homonyme_getrennt",
