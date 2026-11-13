@@ -12,7 +12,7 @@ import { Ic, Sheet } from "./MaHeute.jsx";
 import { nichtStoerenLesen } from "../notifications/nichtStoeren.js";
 import { tt } from "../../i18n.js";
 import { kopfDatum, heuteSchichten, heuteHauptSchicht, schichtPhase } from "../maHeute/logic.js";
-import { kopfGruss, initialen, kopfTitel, kopfOhneKw, nichtStoerenAbfrage } from "./kopfLogik.js";
+import { kopfGruss, initialen, kopfTitel, kopfOhneKw, nichtStoerenAbfrage, grussVorname } from "./kopfLogik.js";   // AUDIT2-1113 : jamais un identifiant dans le salut
 import { KopfSlotPlatz } from "./MaKopfSlot.jsx";
 import { kopfAlt } from "./heuteSchalter.js";
 import { josanUeberKnopf } from "./josanOeffnen.js";
@@ -130,7 +130,7 @@ export default function MaKopfTor({ altEl = null, name = "", daten = null, meId 
       <span className="mx-hi">
         <small data-anker="ma-kopf-datum">{titel ? kopfOhneKw(kopfDatum(jetzt)) : kopfDatum(jetzt)}{!nurLesen && ns && ns.moeglich && ns.an ? <span data-anker="ma-kopf-nicht-stoeren"> · 🌙 {tt("Nicht stören")}</span> : null}</small>
         {titel ? <b data-anker="ma-kopf-titel">{tt(titel)}</b>
-          : <b data-anker="ma-gruss">{tt(kopfGruss(jetzt, phase))}{name ? `, ${String(name).split(" ")[0]}` : ""}</b>}
+          : <b data-anker="ma-gruss">{tt(kopfGruss(jetzt, phase))}{grussVorname(name) ? `, ${grussVorname(name)}` : ""}</b>}
       </span>
       <KopfSlotPlatz />
       {!saatBereit ? null : glocke}
