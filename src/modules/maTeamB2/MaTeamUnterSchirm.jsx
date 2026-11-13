@@ -66,7 +66,7 @@ function GruppeSchirm({ id, nurLesen, server, jetzt, onZurueck }) {
     setLaeuft(nid);
     try {
       const r = await bestaetigen(nid);
-      setGrund(r.ok ? null : r.grund);
+      setGrund(r.ok ? (r.grund || null) : r.grund);   // FAUTE-A2-modules-10 : « Bestätigt — Ansicht nicht aktualisiert » quand la relecture manque
     } catch {
       setGrund("Bestätigung fehlgeschlagen. Bitte erneut versuchen.");
     } finally { setLaeuft(null); }
