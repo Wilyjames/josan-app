@@ -35,6 +35,12 @@ const POSES = {
     'data-anker="fg-regeln" data-wert="aendern"',
     'data-anker="fg-regeln" data-wert="speichern"',
   ],
+  // 07.11.2026, arbitrage C (llik) : chefin-rentab-defizit PAR LIGNE, sur ses cellules (le <tr> garde pm-rentabilitaet).
+  "statistik/components/StatistikBereich.jsx": [
+    'data-anker="chefin-rentab-defizit" data-id={r.baustelle} data-wert="erloes"',
+    'data-anker="chefin-rentab-defizit" data-id={r.baustelle} data-wert="kosten"',
+    'data-anker="chefin-rentab-defizit" data-id={r.baustelle} data-wert="gewinn"',
+  ],
   "statistik/components/KostenInventar.jsx": [
     'data-anker="statistiker-kostenmodell-aendern" data-id={z.kategorie}',
   ],
