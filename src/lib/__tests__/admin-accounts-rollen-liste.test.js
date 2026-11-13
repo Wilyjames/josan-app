@@ -2,7 +2,7 @@
 //  01.10.2026 · Wortlaut 328 — LA LISTE DE RÔLES DE LA FONCTION DE BORD
 //  `admin-accounts` SUIT `roles.js`.
 //
-//  Signalé par Wilfrid à l'écran le 01.10 à 19h13 : « Unbekannte Rolle: qm ».
+//  Signalé par Proprietaire à l'écran le 01.10 à 19h13 : « Unbekannte Rolle: qm ».
 //  L'écran proposait le Qualitätsmanagement, la base le connaissait (trois
 //  migrations QM1), et la fonction qui enregistre les comptes le refusait :
 //  sa liste `ALLOWED` est écrite à la main. C'était la troisième fois (06.08

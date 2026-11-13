@@ -341,11 +341,11 @@ const kv = {
       if (schonVor) return schonVor;
     }
     // ------------------------------------------------------------
-    //  05.09.2026 — DÉCISION 9 DE WILFRID, ENFIN À LA PORTE : « UN PAR JOUR ».
+    //  05.09.2026 — DÉCISION 9 DE PROPRIETAIRE, ENFIN À LA PORTE : « UN PAR JOUR ».
     //
     //  Le bilan des 100 l'a mesuré (§ 5, point 6) : la fenêtre de 24 h posée
     //  au matin ne juge que les appelants SANS `id`, et l'écran du
-    //  Mitarbeiter en porte un depuis S10. La décision de Wilfrid vivait donc
+    //  Mitarbeiter en porte un depuis S10. La décision de Proprietaire vivait donc
     //  dans une constante que la seule porte d'entrée réelle ne consultait
     //  jamais — un second Vorschuss identique déposé deux heures plus tard
     //  passait encore, avec ses deux accords et ses deux coupes possibles.
@@ -367,7 +367,7 @@ const kv = {
     //  Mesuré le 03.09 (R18/A5) : elles coexistaient jusqu'au bout, les deux
     //  allaient jusqu'à l'accord, et les deux s'écrivaient au plan l'une sur
     //  l'autre — la case revenait au DERNIER qui cliquait. Le dossier nommait
-    //  le bord sans donner la règle ; Wilfrid a tranché sur recommandation.
+    //  le bord sans donner la règle ; Proprietaire a tranché sur recommandation.
     //
     //  LA RÈGLE : une Schicht ne porte qu'UN échange en cours. Au dépôt, la
     //  seconde demande est REFUSÉE avec son motif — c'est le moment le moins
@@ -454,7 +454,7 @@ const kv = {
 
   /** 11.08 — LA RÉPONSE DU COLLÈGUE, AVANT TOUTE DÉCISION.
    *
-   *  Wilfrid a tranché : « il doit accepter d'abord ». Ce n'est pas une
+   *  Proprietaire a tranché : « il doit accepter d'abord ». Ce n'est pas une
    *  politesse — c'est SA Schicht qui change. Un refus ferme l'Antrag avec
    *  son motif (décision du 09.08 : un refus exige son motif) ; un accord le
    *  remet à l'Einsatzleitung, qui reste seule à décider.
@@ -665,7 +665,7 @@ const kv = {
 
   /** 11.08 — LE VORSCHLAG DEVIENT UN ÉCHANGE RÉEL.
    *
-   *  Wilfrid a tranché : « Vorschlag puis confirmation ». L'accord ne touche
+   *  Proprietaire a tranché : « Vorschlag puis confirmation ». L'accord ne touche
    *  pas le plan ; c'est CE geste-ci qui l'écrit, et il est tracé.
    *
    *  `anwenden` est fourni par l'appelant — lui seul tient la semaine et son
@@ -865,7 +865,7 @@ const kv = {
     //  11.08 — LE PLAFOND DU MOIS.
     //
     //  Mesuré à l'écran : 450,12 € retenus sur un mois qui produit 333,28 €,
-    //  et un versement de −116,84 €. Décision de Wilfrid : « refuse la coupe
+    //  et un versement de −116,84 €. Décision de Proprietaire : « refuse la coupe
     //  qui dépasse, reporte le reste au mois suivant ».
     //
     //  On ne renonce à rien : la dette reste entière, elle s'étale. Et si le
@@ -903,7 +903,7 @@ const kv = {
     await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.map((x) => x.id === id ? neu : x) });
     // n°73 — LES MONTANTS DE PAIE NE SONT PAS DANS CE JOURNAL.
     //
-    // Wilfrid : « enlève ça du protokol global … ça doit être dans Lohn ».
+    // Proprietaire : « enlève ça du protokol global … ça doit être dans Lohn ».
     // J'avais écrit ici « Lohn ohne Abzüge X €, mit Abzügen Y € ». C'était le
     // mauvais endroit : le Protokoll dit QUI a fait QUOI, pas ce que quelqu'un
     // touche. Les deux montants vivent dans le Mitarbeiter-Verlauf du module
@@ -942,7 +942,7 @@ const kv = {
   },
 
   // ============================================================
-  //  04.09.2026 — WILFRID TRANCHE : UNE DÉCISION SE ROUVRE.
+  //  04.09.2026 — PROPRIETAIRE TRANCHE : UNE DÉCISION SE ROUVRE.
   //
   //  Le module écrit déjà la doctrine, en toutes lettres (timeline.js) :
   //  `abgelehnt: ["pruefung"]` — « une décision se rouvre, elle ne s'efface
@@ -1012,7 +1012,7 @@ const kv = {
   },
 
   // ============================================================
-  //  24.09.2026 — ORDRE DE WILFRID (« fais tout pour avoir 100 % de
+  //  24.09.2026 — ORDRE DE PROPRIETAIRE (« fais tout pour avoir 100 % de
   //  Seitenabdeckung ») : LE DEMANDEUR NE POUVAIT PAS RETIRER SA PROPRE
   //  DEMANDE.
   //
@@ -1266,7 +1266,7 @@ const kv = {
       grund: clean(grund), ref: { antragId: id, typ: alt.typ, name: alt.name } });
     // ------------------------------------------------------------
     //  Q33 · « L'Antrag supprimé laisse ses cloches sonner, et personne n'est
-    //  prévenu » — 02.09.2026, agents (R18/A10-A4). Wilfrid : bug franc, on
+    //  prévenu » — 02.09.2026, agents (R18/A10-A4). Proprietaire : bug franc, on
     //  répare comme recommandé.
     //
     //  La ligne partait, ses cloches restaient : le collègue nommé continuait
@@ -1611,7 +1611,7 @@ const kv = {
       rolle: "mitarbeiter", nachher: neu.stufe,
       ref: { checkinId: neu.id, zuweisungRef: neu.zuweisungRef, baustelle: neu.baustelle },
       details: { am: neu.am, startIso: neu.startIso, minuten: neu.minuten } });
-    // 05.09.2026 — DÉCISION n°20 DE WILFRID : cette cascade ne POSE plus le
+    // 05.09.2026 — DÉCISION n°20 DE PROPRIETAIRE : cette cascade ne POSE plus le
     // point de note, elle le PROPOSE (`notation#puenktlichkeitBuchen` écrit
     // désormais un `notenVorschlag`, la note ne bouge qu'après un OK humain).
     // Rien ne change ici sauf DEUX CHAMPS : le chantier et le jour voyagent
@@ -1768,7 +1768,7 @@ const _sonstigeAntraegeRepositoryRoh = {
   async antragWiederherstellen(a) { return kv.antragWiederherstellen(a); },
   async papierkorb() { return kv.papierkorb(); },
   async tauschKollegeAntwortZuruecknehmen(a) { return kv.tauschKollegeAntwortZuruecknehmen(a); },
-  // 04.09.2026 — les deux portes de retour (Wilfrid : « une décision tranchée
+  // 04.09.2026 — les deux portes de retour (Proprietaire : « une décision tranchée
   // reste révisable »). Sérialisées comme leurs voisines : une reprise et une
   // décision simultanées ne se chevauchent pas.
   async genehmigungZuruecknehmen(a) { return kv.genehmigungZuruecknehmen(a); },

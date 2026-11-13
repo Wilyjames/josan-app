@@ -39,7 +39,7 @@
 //  AUCUNE SOURCE N'EST TOUCHÉE : le semis ne supprime aucun original et
 //  n'écrit dans aucun des quinze magasins. Les anciennes formes restent
 //  lisibles, et `sammleDokumente` continue de servir le centre tant que la
-//  bascule de lecture n'est pas décidée (décision ① de Wilfrid).
+//  bascule de lecture n'est pas décidée (décision ① de Proprietaire).
 // ============================================================
 import { datencenterRepository } from "./repository.js";
 import { registerRepository } from "./registerRepository.js";

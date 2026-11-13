@@ -227,7 +227,7 @@ describe("S015 · Team vom Vortag repris puis modifié", () => {
 });
 
 describe("S016 · début avancé de 2 heures", () => {
-  it("l'horaire change → la Bestätigung TIENT (ordre de Wilfrid du 22.10, 15 h 12) ; la Baustelle, elle, redemande", async () => {
+  it("l'horaire change → la Bestätigung TIENT (ordre de Proprietaire du 22.10, 15 h 12) ; la Baustelle, elle, redemande", async () => {
     // Avant le 22.10, l'heure avancée repassait orange. L'ordre (famille
     // clause 553, volet 5 Istzeiten) : l'Uhrzeit ne périme plus une
     // Bestätigung — rien à re-signer, le Mitarbeiter voit le nouvel horaire.

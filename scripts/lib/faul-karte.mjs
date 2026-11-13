@@ -13,11 +13,17 @@
 import fs from "node:fs";
 
 export const MARQUEUR = "__JOSAN_FAUL_URLS__";
+export const MARQUEUR_MA = "__JOSAN_FAUL_URLS_MA__";   // 11.11.2026 · PR-ma-l-03 : la liste du Mitarbeiter (FAUL_ZIELE_MA)
 const norm = (id) => String(id).split("\\").join("/");
 
 /** Les chemins (sous src/) de FAUL_ZIELE, lus dans le texte du module. */
 export function zieleAus(text) {
   const bloc = /export const FAUL_ZIELE = Object\.freeze\(\[([\s\S]*?)\]\);/.exec(String(text));
+  return bloc ? [...bloc[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]) : [];
+}
+/** PR-ma-l-03 : les chemins de FAUL_ZIELE_MA (sous-liste du MA). */
+export function zieleMaAus(text) {
+  const bloc = /export const FAUL_ZIELE_MA = Object\.freeze\(\[([\s\S]*?)\]\);/.exec(String(text));
   return bloc ? [...bloc[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]) : [];
 }
 
@@ -45,8 +51,11 @@ export function faulKarte({ quelle = new URL("../../src/lib/faulVorladen.js", im
     name: "lenteur-faul-karte",
     apply: "build",
     generateBundle(opts, bundle) {
-      const ziele = zieleAus(fs.readFileSync(quelle, "utf8"));
+      const text = fs.readFileSync(quelle, "utf8");
+      const ziele = zieleAus(text); const zieleMa = zieleMaAus(text);
       if (ziele.length === 0) this.error("faul-karte : FAUL_ZIELE introuvable dans faulVorladen.js");
+      if (zieleMa.length === 0) this.error("faul-karte : FAUL_ZIELE_MA introuvable dans faulVorladen.js");
+      if (zieleMa.some((z) => !ziele.includes(z))) this.error("faul-karte : FAUL_ZIELE_MA doit être une sous-liste de FAUL_ZIELE");
       const chunks = Object.values(bundle).filter((c) => c.type === "chunk");
       const { urls, fehlt } = faulUrlsAus(chunks, ziele, "/");
       if (fehlt.length) this.error("faul-karte : écran sans chunk : " + fehlt.join(", "));
@@ -54,6 +63,10 @@ export function faulKarte({ quelle = new URL("../../src/lib/faulVorladen.js", im
       if (traeger.length !== 1) this.error(`faul-karte : marqueur trouvé dans ${traeger.length} chunk(s), 1 attendu`);
       const lit = JSON.stringify(JSON.stringify(urls));
       traeger[0].code = traeger[0].code.replace(/(["'`])__JOSAN_FAUL_URLS__\1/g, lit);
+      const ma = faulUrlsAus(chunks, zieleMa, "/");
+      const traegerMa = chunks.filter((c) => c.code.includes(MARQUEUR_MA));
+      if (traegerMa.length > 1) this.error(`faul-karte : marqueur MA trouvé dans ${traegerMa.length} chunk(s), 1 au plus`);
+      if (traegerMa.length) traegerMa[0].code = traegerMa[0].code.replace(/(["'`])__JOSAN_FAUL_URLS_MA__\1/g, JSON.stringify(JSON.stringify(ma.urls)));
     },
   };
 }

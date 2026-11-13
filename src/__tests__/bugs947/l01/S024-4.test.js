@@ -9,8 +9,9 @@
 // ============================================================
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
+import { quelle } from "../../_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
-const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 
 describe("S024-4 · une tolerance Ist reglee a 0 devenait 15", () => {
   it("zero est lu comme zero", () => {

@@ -7,7 +7,7 @@
 import { sGet } from "../../lib/storage.js";
 import { PROJEKTE_KEY, NACHTRAG_KEY } from "./logic.js";
 import { RECHNUNG_ZUORDNUNG_KEY } from "../ln/rechnungRepository.js";
-import { projektLvStand } from "./lvLose.js";
+import { projektLvStand } from "./lvLose.js"; import { trackerAn } from "./trackerEinstellungen.js";
 
 export const LV_COCKPIT_QK = ["projekte", "lv-cockpit"];
 
@@ -23,7 +23,7 @@ export function lvCockpitStand(d) {
   if (!mit.length) return null;
   let lose = 0, alarmLose = 0, alarmPositionen = 0, ueber = 0, knappster = null;
   mit.forEach((p) => {
-    const s = projektLvStand(p, { reg: d.reg, zuordnung: d.zuordnung, nachtraege: d.nachtraege });
+    const s = projektLvStand(p, { reg: d.reg, zuordnung: d.zuordnung, nachtraege: d.nachtraege, trackerAn: trackerAn() });   // T51 W6 : AN → le seuil des Parameter du Tracker
     s.lose.forEach((l) => {
       lose += 1;
       if (l.alarm) alarmLose += 1;

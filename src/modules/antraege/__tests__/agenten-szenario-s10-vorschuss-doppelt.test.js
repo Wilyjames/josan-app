@@ -158,7 +158,7 @@ describe("S10 ② la porte : 19:40, l'écran tourne, 19:41", () => {
   //  et l'`id` l'emportait toujours sur elle. Le bilan des 100 l'a mesuré
   //  (SZENARIEN-100-BILANZ-FINAL, § 5, point 6) — « la fenêtre de 24 h ne
   //  juge que les appelants sans `id`, et l'écran du Mitarbeiter en porte
-  //  un » : la décision 9 de Wilfrid (« un Vorschuss par jour ») vivait dans
+  //  un » : la décision 9 de Proprietaire (« un Vorschuss par jour ») vivait dans
   //  une constante que la seule porte réelle ne consultait jamais.
   //
   //  Elle est désormais jugée À LA PORTE, par HOMME et par JOUR CIVIL DE

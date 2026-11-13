@@ -8,13 +8,14 @@ import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
+import { quelle, appAllein } from "../_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
-const APP = fs.readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8");
+const APP = quelle();
 const BOARD = fs.readFileSync(path.join(process.cwd(), "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx"), "utf8");
 const PK = fs.readFileSync(path.join(process.cwd(), "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx"), "utf8");
 
 describe("App.jsx — invariant", () => {
-  it("22520 lignes", () => { expect(APP.split("\n").length - 1).toBe(22520); });
+  it("22520 lignes", () => { expect(appAllein().split("\n").length - 1).toBe(22520); });   // T36 MaPlan : le compte de lignes lit App.jsx SEUL
 });
 
 describe("AUD-D07-G2-001 · le verrou « Monat abgeschlossen » du Cockpit lit la date construite", () => {

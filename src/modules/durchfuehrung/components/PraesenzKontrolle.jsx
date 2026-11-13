@@ -71,7 +71,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
   useEffect(() => { istRef.current = ist; }, [ist]); const anwesenRef = useRef(anwesen); useEffect(() => { anwesenRef.current = anwesen; }, [anwesen]);   // PR-tl-c-02 : la présence relue APRÈS la boîte
   // §14.2 — meme matrice que la Durchfuehrung : une seule liste de profils.
   // ============================================================
-  //  06.09.2026 · ORDRE DE WILFRID (03 h 15) — « ce module doit egalement
+  //  06.09.2026 · ORDRE DE PROPRIETAIRE (03 h 15) — « ce module doit egalement
   //  etre vu et bearbeitet par le Lohn ».
   //
   //  LE DROIT EXISTAIT DEJA DES DEUX COTES, et c'est la mesure : la vue
@@ -247,7 +247,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
         // entre au Verlauf. La réponse est { ok, text } — un texte vide n'est PAS
         // une annulation, et une annulation n'écrit rien du tout.
         // ============================================================
-        //  RÈGLE DE WILFRID, 04.09.2026 · audit A2-24.
+        //  RÈGLE DE PROPRIETAIRE, 04.09.2026 · audit A2-24.
         //  La boîte existait, la PHRASE manquait — et c'est elle qui dit ce
         //  qu'on perd. Le commentaire de cet écran le dit déjà de lui-même :
         //  les Ist-Zeiten « portent l'argent », elles sont « die Grundlage
@@ -440,7 +440,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
           {" "}{tt("abwesend")}: <b>{g.bilanz.abwesend}</b> · {tt("mit Ist-Zeit")}: <b>{g.bilanz.mitIst}</b>
         </div>
         {/* ============================================================
-            06.09.2026 · ORDRE DE WILFRID — « l onglet Praesenz doit egalement
+            06.09.2026 · ORDRE DE PROPRIETAIRE — « l onglet Praesenz doit egalement
             etre mieux formate ».
 
             CE QUI ETAIT MESURE : la ligne portait QUATRE colonnes de grille
@@ -558,7 +558,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
             //  si bien que `grund` restait vide, que `praesenzGrundFehler`
             //  refusait le geste, et que PLUS PERSONNE ne pouvait écrire
             //  « abwesend » sur un mois clos. Le n°239 et la décision 16 de
-            //  Wilfrid disent l'inverse : un mois clos SE corrige, avec un
+            //  Proprietaire disent l'inverse : un mois clos SE corrige, avec un
             //  motif et un nom. Pire encore, le `return grund || true` posé
             //  le matin même n'était jamais atteint depuis cette porte — du
             //  code mort derrière un refus, et c'est très exactement le

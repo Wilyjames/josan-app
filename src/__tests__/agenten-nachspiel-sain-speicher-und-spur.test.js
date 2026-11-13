@@ -4,7 +4,7 @@
 //  POURQUOI CE BANC EXISTE. Quatre entrées de la campagne du 02-03.09 ont été
 //  classées SAINES ici, et TROIS d'entre elles l'ont été en LISANT le code ou
 //  le TEXTE des sources — deux d'entre elles réparent même le banc plutôt que
-//  l'app (« c'est le BANC qui lisait la mauvaise fonction »). Wilfrid n'accepte
+//  l'app (« c'est le BANC qui lisait la mauvaise fonction »). Proprietaire n'accepte
 //  plus ces verdicts-là. Chacun est rejoué ici par les portes RÉELLES :
 //   · SPUR A10 — `fuhrparkRepository.loeschen` : on FABRIQUE un véhicule et ses
 //     collections liées avec les vraies portes du module, on supprime, et on
@@ -59,7 +59,7 @@ describe("SPUR · rejeu FONCTIONNEL — les suppressions écrivent-elles vraimen
     await fuhrparkRepository.versicherungSpeichern({ fahrzeugId: fz.id,
       versicherungsnummer: "V-4711", von: "2026-01-01", bis: "2026-12-31", beitrag: 900 });
     await fuhrparkRepository.fahrzeugDokumentAnlegen({ fahrzeugId: fz.id, art: "schein",
-      titel: "Fahrzeugschein", dateiId: "file:fzs-1", dateiName: "schein.pdf", wer: "Wilfrid" });
+      titel: "Fahrzeugschein", dateiId: "file:fzs-1", dateiName: "schein.pdf", wer: "Proprietaire" });
 
     const avant = (await sGet(EVENTLOG_KEY, [])).length;
     const res = await fuhrparkRepository.loeschen(fz.id, null, { grund: "Banc: geprüfte Löschung" });
@@ -116,11 +116,11 @@ describe("SPUR · rejeu FONCTIONNEL — les suppressions écrivent-elles vraimen
     // second argument — sans quoi la mesure prouverait le repli, pas la façade.
     setVerlaufAkteur(null);
     try {
-      await fuhrparkRepository.loeschen(fz.id, "Wilfrid", { grund: "Banc: geprüfte Löschung" });
+      await fuhrparkRepository.loeschen(fz.id, "Proprietaire", { grund: "Banc: geprüfte Löschung" });
       const ligne = (await sGet(EVENTLOG_KEY, []))
         .find((e) => e && e.aktion === "fahrzeug_geloescht" && e.ref === fz.id);
       expect(ligne, "la trace existe").toBeTruthy();
-      expect(ligne.akteur, "l'acteur passé à la façade arrive au Verlauf").toBe("Wilfrid");
+      expect(ligne.akteur, "l'acteur passé à la façade arrive au Verlauf").toBe("Proprietaire");
     } finally { setVerlaufAkteur(null); }
   });
 

@@ -39,7 +39,7 @@ const glocken = async () => (await notificationsRepository.list(MA))
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(false);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
   _resetDemo();
 });
 
@@ -50,8 +50,8 @@ describe("la décision de l'Einsatzleitung solde « Bitte bestätigen »", () =>
       await notificationsRepository.sende(schichtZuweisungNotif("ma-ak", "Lohr Am Main", { wi: 0, weekTag: w.tag, block: 0, tag }));
     expect(await glocken()).toEqual([1, 2]);
     const r = await rueckRepository.erfassen(neueRueckmeldung({ tag: w.tag, name: "Antoine Kamdem",
-      umfang: "woche", antwort: "bestaetigt", grund: "telefonisch", quelle: "telefon", erfasstVon: "Wilfrid" }), { week: w });
-    await rueckRepository.validieren({ id: r.id, week: w, entschiedenVon: "Wilfrid", maId: "ma-ak" });
+      umfang: "woche", antwort: "bestaetigt", grund: "telefonisch", quelle: "telefon", erfasstVon: "Proprietaire" }), { week: w });
+    await rueckRepository.validieren({ id: r.id, week: w, entschiedenVon: "Proprietaire", maId: "ma-ak" });
     expect(await glocken()).toEqual([]);
   });
 
@@ -61,8 +61,8 @@ describe("la décision de l'Einsatzleitung solde « Bitte bestätigen »", () =>
       await notificationsRepository.sende(schichtZuweisungNotif("ma-ak", "Lohr Am Main", { wi: 0, weekTag: w.tag, block: 0, tag }));
     const r = await rueckRepository.erfassen(neueRueckmeldung({ tag: w.tag, name: "Antoine Kamdem",
       umfang: "schicht", schichtKey: "b0:t1:p0", antwort: "bestaetigt", grund: "telefonisch",
-      quelle: "telefon", erfasstVon: "Wilfrid" }), { week: w });
-    await rueckRepository.validieren({ id: r.id, week: w, entschiedenVon: "Wilfrid", maId: "ma-ak" });
+      quelle: "telefon", erfasstVon: "Proprietaire" }), { week: w });
+    await rueckRepository.validieren({ id: r.id, week: w, entschiedenVon: "Proprietaire", maId: "ma-ak" });
     expect(await glocken()).toEqual([2]);
   });
 

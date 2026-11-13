@@ -14,7 +14,7 @@ const annie = { email: "Annie@Josan.app", name: "Annie Kunz", drole: "chefin", k
 const profiles = { "annie@josan.app": { email: "annie@josan.app", drole: "chefin", name: "Annie Kunz" },
   "thierry@josan.app": { email: "thierry@josan.app", drole: "einsatzleiter", name: "Thierry" },
   "medard@josan.app": { email: "medard@josan.app", drole: "lohn", name: "Medard" },
-  "master@josan.local": { email: "master@josan.local", drole: "master", name: "Wilfrid" } };
+  "master@josan.local": { email: "master@josan.local", drole: "master", name: "Proprietaire" } };
 const seit = (ms) => new Date(T0 + ms).toISOString();
 
 describe("Präsenz (privater Realtime-Kanal, nichts geschrieben)", () => {
@@ -48,7 +48,7 @@ describe("Präsenz (privater Realtime-Kanal, nichts geschrieben)", () => {
   it("teamListe : ohne mich, online zuerst (auch ohne Adresse, mit Namen), offline mit « zuletzt » (Tab), Zähler je Kollege", () => {
     const personen = praesenzAusKanal({
       "k-annie": [praesenzNutzlast(annie, "plan", seit(0))],
-      "k-master": [praesenzNutzlast({ name: "Wilfrid" }, "cockpit", seit(0))],
+      "k-master": [praesenzNutzlast({ name: "Proprietaire" }, "cockpit", seit(0))],
       "k-fremd": [praesenzNutzlast({ name: "Fremd" }, "x", seit(9))],
     }, profiles, { email: "master@josan.local", kontoId: "k-master" });
     const t = teamListe({ dispoProfiles: profiles, praesenz: { personen, zuletzt: { "thierry@josan.app": T0 - 3000000 } },
@@ -96,7 +96,7 @@ describe("Adressierung über das Konto (state:dispoprofiles trägt id, 202611031
 
 describe("Nachrichten", () => {
   const m1 = nachrichtBauen({ id: "a", von: "annie@josan.app", vonName: "Annie", an: ["master@josan.local"], text: "Hallo", ts: "2026-11-03T09:00:00Z" });
-  const m2 = nachrichtBauen({ id: "b", von: "master@josan.local", vonName: "Wilfrid", an: "annie@josan.app", text: "Hi", ts: "2026-11-03T09:01:00Z" });
+  const m2 = nachrichtBauen({ id: "b", von: "master@josan.local", vonName: "Proprietaire", an: "annie@josan.app", text: "Hi", ts: "2026-11-03T09:01:00Z" });
   const m3 = nachrichtBauen({ id: "c", von: "thierry@josan.app", an: ["master@josan.local"], text: "anderes", ts: "2026-11-03T08:00:00Z" });
   const alt = { id: "d", from: "annie@josan.app", to: ["master@josan.local", "medard@josan.app"], cc: [], text: "alt (Showroom)", ts: "2026-11-02T10:00:00Z", readBy: ["annie@josan.app"] };
 

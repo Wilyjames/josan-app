@@ -14,7 +14,7 @@
 //     lecture refusee ne leve pas — la policy rend zero ligne et le client
 //     retombe sur sa valeur par defaut — donc un verrou pose sans mesure vide
 //     un ecran EN SILENCE. La migration arrive donc desarmee, cle par cle.
-//   ② ARMEE (ce que Wilfrid fera apres avoir mesure ses ecrans), la BASE
+//   ② ARMEE (ce que Proprietaire fera apres avoir mesure ses ecrans), la BASE
 //     refuse : le Mitarbeiter ne lit plus `state:finanzen`, et celui qui
 //     porte la permission le lit encore.
 //   ③ les quatre branches nommees du 09.10 gardent leur mot : la paie, les

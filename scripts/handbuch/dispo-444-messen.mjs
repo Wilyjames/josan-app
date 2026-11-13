@@ -128,7 +128,7 @@ try {
           // Les noms INVENTES de la demo (clause 350) se masquent aussi : un
           // document ne montre aucun nom de personne, meme invente (427).
           await page.evaluate(() => {
-            const re = /\b(Dorian|Hellmann|Timon|Neuber|Fabian|Nack|Milan|Alder|Bertil|Bornemann|Annie|Leo|Medard|Thierry|Wilfrid)\b/g;
+            const re = /\b(Dorian|Hellmann|Timon|Neuber|Fabian|Nack|Milan|Alder|Bertil|Bornemann|Annie|Leo|Medard|Thierry|Proprietaire)\b/g;
             const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
             let n; while ((n = w.nextNode())) if (re.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(re, "▒▒▒");
             document.querySelectorAll("input, textarea").forEach((e) => { if (re.test(e.value)) e.value = e.value.replace(re, "▒▒▒"); });

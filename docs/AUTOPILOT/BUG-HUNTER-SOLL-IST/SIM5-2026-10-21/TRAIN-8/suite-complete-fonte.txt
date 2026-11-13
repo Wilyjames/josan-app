@@ -127,4 +127,4 @@ AVERTISSEMENT DE LECTURE
   fichier. Vérification :
      git diff --stat 09aa18e9f <tête> → une seule ligne, ce document.
 
-PRODUCTION : au guichet, sur l'ordre de Wilfrid seul.
+PRODUCTION : au guichet, sur l'ordre de Proprietaire seul.

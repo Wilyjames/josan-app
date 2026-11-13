@@ -94,7 +94,7 @@ export function useDispoPraesenzKanal(ich, { ansicht = "", dispoProfiles = {} } 
   const kanalRef = useRef(null);   // { kanal, bereit, sync, supabase }
 
   useEffect(() => {
-    // 06.11 (Regel Wilfrid) : ein Testkonto tritt dem Kanal nicht bei — niemand sieht es, niemand hört sein « schreibt ».
+    // 06.11 (Regel Proprietaire) : ein Testkonto tritt dem Kanal nicht bei — niemand sieht es, niemand hört sein « schreibt ».
     if (!kontoId || !email || istTestkonto(email) || DEMO || !istTeamModus()) return undefined;
     let zu = false, uhr = null, versuche = 0;
     const schliessen = (k) => {

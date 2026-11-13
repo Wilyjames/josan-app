@@ -6,7 +6,7 @@
 //  La liste « Zu tun » posait UNE ligne par poste ouvert : un seul chantier
 //  de sept postes faisait sept lignes identiques au mot près (« Di., 13.10.
 //  Ludwigshafen · 150 SA · Posten offen », trois fois de suite). La capture
-//  de Wilfrid en montre seize pour deux Baustellen.
+//  de Proprietaire en montre seize pour deux Baustellen.
 //
 //  CE QUE CE FICHIER FAIT, ET RIEN DE PLUS. Il range les points de `zuTun`
 //  (lib/planung/wochenVorschlag.js), sans en perdre ni en inventer :

@@ -1,7 +1,7 @@
 // ============================================================
 //  BANC — RONDE DES AUDITS DU 04.09.2026, TERRITOIRE app-jsx
 //
-//  Les quatre règles de Wilfrid (04.09.2026, 13 h 30 – 14 h 15) :
+//  Les quatre règles de Proprietaire (04.09.2026, 13 h 30 – 14 h 15) :
 //    (1) avant un acte irréversible ou très important, la boîte demande
 //        « Bist du sicher ? » ET DIT que c'est irréversible ;
 //    (2) toute tuile qui résume un objet s'ouvre ;
@@ -219,7 +219,7 @@ describe("règle (2) — les tuiles du Cockpit s'ouvrent", () => {
       .toContain(':{className:"kpi"}');
   });
 
-  it("« Offene Anträge » mène à son écran ; « Neue Mitteilungen » retiré (ordre de Wilfrid 08.11 23:52Z : Team remplace Mitteilungen)", () => {
+  it("« Offene Anträge » mène à son écran ; « Neue Mitteilungen » retiré (ordre de Proprietaire 08.11 23:52Z : Team remplace Mitteilungen)", () => {
     expect(APP).toMatch(/Kpi l="Offene Anträge"[^/]*onOpen=\{\(\)=>goto\("antr"\)\}/);
     expect(APP).not.toMatch(/Kpi l="Neue Mitteilungen"/);
     expect(APP).not.toMatch(/goto\("msgs"\)/);   // aucune tuile ne mène plus à l'ancien écran : Team › Postfach le porte

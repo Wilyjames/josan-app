@@ -33,8 +33,9 @@ import { BUERO_KEY } from "../../lohn/buero.js";
 import { lnManagementRepository } from "../managementRepository.js";
 import { lnRepository, LN_KEY } from "../repository.js";
 import { lnLohnWirkungText, lnLohnMonatZu, ersterZuMonat } from "../lnMonatSperre.js";
+import { quelle } from "../../../__tests__/_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
-const APP = fs.readFileSync(path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8");
+const APP = quelle();
 const LNM = fs.readFileSync(path.resolve(process.cwd(), "src/modules/ln/components/LnManagementView.jsx"), "utf8");
 
 // KW 40/2026 : lundi 28.09 → dimanche 04.10 ; jour 3 = jeudi 01.10.2026.

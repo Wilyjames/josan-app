@@ -1,6 +1,6 @@
 // ============================================================
 //  Q24 — LE MANDAT DE A8 EST ÉCRIT, ET SES TROIS CONDITIONS AVEC LUI.
-//  Décision de Wilfrid, 02.09.2026 : la bascule de langue se joue.
+//  Décision de Proprietaire, 02.09.2026 : la bascule de langue se joue.
 //
 //  CE QUI L'A FAIT NAÎTRE : `app:ui` est un blob SERVEUR unique, partagé par
 //  toute la maison — le basculer change la langue de tout le monde le temps de
@@ -14,7 +14,7 @@
 //  programme que les ticks lisent, et ses trois conditions y sont nommées.
 //  Elles ne sont pas décoratives : sans la remise en état, une mesure laisse la
 //  maison en turc ; sans le profil de campagne, elle touche le compte de
-//  Wilfrid ; sans l'interdit sur les données, ce n'est plus une lecture.
+//  Proprietaire ; sans l'interdit sur les données, ce n'est plus une lecture.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
@@ -30,13 +30,13 @@ const MANDAT = PROGRAMME.slice(PROGRAMME.indexOf("MANDAT DE A8"), PROGRAMME.inde
 describe("Q24 — le mandat de A8 est écrit dans le programme que les ticks lisent", () => {
   it("① le mandat existe, daté, et dit que la bascule SE JOUE", () => {
     expect(PROGRAMME).toContain("MANDAT DE A8");
-    expect(MANDAT).toMatch(/tranche par Wilfrid le 02\.09\.2026 \(Q24\)/);
+    expect(MANDAT).toMatch(/tranche par Proprietaire le 02\.09\.2026 \(Q24\)/);
     expect(MANDAT).toMatch(/SE JOUE en production/);
   });
 
-  it("② condition 1 — le profil de campagne, jamais le compte de Wilfrid", () => {
+  it("② condition 1 — le profil de campagne, jamais le compte de Proprietaire", () => {
     expect(MANDAT).toMatch(/PROFIL DE CAMPAGNE/);
-    expect(MANDAT).toMatch(/jamais sur le compte de Wilfrid/);
+    expect(MANDAT).toMatch(/jamais sur le compte de Proprietaire/);
   });
 
   it("③ condition 2 — la valeur d'origine est relue avant et remise dans un finally", () => {

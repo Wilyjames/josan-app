@@ -31,7 +31,7 @@ s'affiche côté Mitarbeiter.
 `antragStellen`, `antragBearbeiten`, `antragLoeschen`,
 `checkinBuchen`. **`liste` n'existe pas.**
 
-**Reproduction** — profil Mitarbeiter (Daniel Hebinger) → Anträge → Vorschuss →
+**Reproduction** — profil Mitarbeiter (Dorian Hellmann) → Anträge → Vorschuss →
 250 € → « Antrag senden » (l'écran confirme `BEANTRAGT`) → basculer sur le profil
 Lohnbuchhaltung → Lohn (automatisch) → Abzüge.
 
@@ -188,7 +188,7 @@ ne pouvait pas lever — et la réponse est bonne.
 valent encore `true`. Ce sont des DROITS DE TABLE, neutralisés par la RLS tant
 qu'elle tourne — ils ne donnent rien aujourd'hui. Mais ils rendraient la table
 immédiatement ouverte si la RLS était un jour désactivée. La ligne `revoke` de
-`supabase/migrations/20260807000000_app_state_rls.sql` les retire. Wilfrid
+`supabase/migrations/20260807000000_app_state_rls.sql` les retire. Proprietaire
 applique plus tard, avec la migration CAS.
 
 ---
@@ -240,9 +240,9 @@ sans trace, sans que personne s'en aperçoive.
    le motif n'est pas exigé, mais le destinataire l'est toujours.
 
 **Vérifié au navigateur** (Bf Bruchsal, ATWS-Signalgeber) : 2 planifiés / 62
-autres dans deux `optgroup` ; sans destinataire → bouton bloqué ; Franck Nami
+autres dans deux `optgroup` ; sans destinataire → bouton bloqué ; Fabian Nack
 (non planifié) → champ motif affiché, bouton bloqué ; motif saisi → bouton
-libéré ; Daniel Hebinger (planifié) → champ motif retiré, bouton libéré.
+libéré ; Dorian Hellmann (planifié) → champ motif retiré, bouton libéré.
 
 **Test** — `interaktion.material-empfaenger.test.js` (9 tests), dont la
 non-régression du transfert.
@@ -459,7 +459,7 @@ l'application la produit — sinon il est un miroir, pas une epreuve.
 
 ## Audit des 37 `eslint-disable` sans justification écrite · VÉRIFIÉ SANS DÉFAUT (07.08)
 
-**Demande de Wilfrid** : option B — auditer chacun des 37 `eslint-disable
+**Demande de Proprietaire** : option B — auditer chacun des 37 `eslint-disable
 react-hooks/exhaustive-deps` qui ne portent pas de commentaire `--`, pour voir
 si l'un masque une dépendance manquante réelle (closure périmée).
 

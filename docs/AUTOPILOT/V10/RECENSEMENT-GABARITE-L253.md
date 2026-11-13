@@ -74,13 +74,13 @@ la rend seulement plus difficile a voir. La face l.261 reste entiere.
 CLE + DONNEES (traduite au rendu, juste pour chaque lecteur) est le
 pendant stocke de la cle a trous. La file l.261 l ecrit noir sur blanc :
 « la reponse change le format stocke de TOUTES les notifications — donc
-question a Wilfrid avant toute ligne de code. » Aucune ligne n est ecrite.
+question a Proprietaire avant toute ligne de code. » Aucune ligne n est ecrite.
 
-## La question posee a Wilfrid (sans urgence)
+## La question posee a Proprietaire (sans urgence)
 
 Introduire la cle a trous est une regle de MAISON (elle engage le format du
 dictionnaire et le travail de traduction futur) : elle se porte au Wortlaut
-par une decision de Wilfrid, pas au registre. Proposition motivee : **cle a
+par une decision de Proprietaire, pas au registre. Proposition motivee : **cle a
 trous**, avec migration progressive (les gabarits mesures a l'ecran d'abord),
 sans jamais toucher les exports par contrat (DATEV, ICS, WhatsApp).
 En attente de decision, AUCUN gabarit n'est reecrit — regle l.253 respectee.
