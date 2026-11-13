@@ -69,8 +69,9 @@ import {
 } from "../../../../scripts/v10/schirm/proben/_s21-stammdaten-lesen.mjs";
 import { neuerMitarbeiterMitSpur as ficheMitSpurAnlegen } from "../mitarbeiterAnlegen.js";
 import { standardFunktion } from "../../../lib/funktionen.js";
+import { quelle } from "../../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 const ANLEGEN = readFileSync(new URL("../mitarbeiterAnlegen.js", import.meta.url), "utf8");
 
 // FEHLER 82 / B1 (31.10.2026) — un extrait borne par deux reperes. Si un
@@ -299,7 +300,7 @@ describe("S21/KONF2 ④ — L6 : le geste de creation est une LIGNE, et il se re
       .toMatch(/^const neuerMitarbeiterMitSpur=\(\)=>ficheMitSpurAnlegen\(\{sperre:stammNeueFiche,uid,standardFunktion,logEreignis\b/);
     expect(blocTuer, "ni boite ni Speichern dans la closure").not.toMatch(HALT);
     expect(APP, "et ce module-la est bien celui qu'App.jsx importe")
-      .toContain('import { neuerMitarbeiterMitSpur as ficheMitSpurAnlegen } from "../modules/verwaltung/mitarbeiterAnlegen.js";');
+      .toContain('import { neuerMitarbeiterMitSpur as ficheMitSpurAnlegen } from "../verwaltung/mitarbeiterAnlegen.js";');
     const blocModule = ausschnitt(ANLEGEN, "export function neueMitarbeiterFiche(",
       "/** Eine Zeile im Verlauf der Stammdaten", "mitarbeiterAnlegen.js");
     expect(blocModule, "le module ne demande rien et n'enregistre rien").not.toMatch(HALT);

@@ -206,7 +206,7 @@
 #komm-maquette.teamapp .km-kopfknopf{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-1);width:auto;min-width:var(--tap);height:var(--tap);padding:0 var(--sp-2);border-radius:var(--tap);box-sizing:border-box}
 #komm-maquette.teamapp .km-kopfknopf>svg{transition:transform var(--km-kopf-zeit)}
 #komm-maquette.teamapp .km-kopfknopf[aria-expanded="true"]>svg{transform:rotate(180deg)}
-#komm-maquette.teamapp .km-kopfzahl{min-width:var(--sp-4);height:var(--sp-4);padding:0 var(--sp-1);border-radius:var(--sp-4);box-sizing:border-box;background:var(--badge);color:var(--tm-auf-nacht);font-size:var(--fs-xxs);font-weight:var(--fw-stark);line-height:var(--sp-4);text-align:center}
+#komm-maquette.teamapp .km-kopfzahl{min-width:var(--sp-4);height:var(--sp-4);padding:0 var(--sp-1);border-radius:var(--sp-4);box-sizing:border-box;background:var(--badge);color:var(--akzent-tinte);font-size:var(--fs-xxs);font-weight:var(--fw-stark);line-height:var(--sp-4);text-align:center}
 #komm-maquette.teamapp .km-kopfzahl.urg{background:var(--crit)}
 #komm-maquette.teamapp{--km-kopf-zeit:.18s}
 @media (prefers-reduced-motion:no-preference){

@@ -22,7 +22,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 
-const CHROME = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && fs.existsSync(p));
+const CHROME = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell"].find((p) => p && fs.existsSync(p));   // M2 12.11 : CHROME_PATH d abord, sinon le headless-shell ; plus jamais le chrome complet (qui appelle Google)
 const NAME = "Dorian Hellmann", KEY = "09.11-15.11.26_0_0_0";
 let w = null, tl = null, el = null, menue = null;
 const feld = (s, f) => s.page.locator(`div:has(> .pkx-name b:text-is("${NAME}"))`).first().locator(`input[aria-label="Ist ${f}"]`);

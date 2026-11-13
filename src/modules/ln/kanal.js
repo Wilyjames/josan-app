@@ -64,9 +64,18 @@ export function sakraKanalMitglieder(data) {
   });
 }
 
+/** T49 (12.11.2026) — un message RETIRÉ par son auteur (kanalRepository.zuruecknehmen) reste dans le magasin
+ *  (on archive) ; à l'écran, pour tous, il ne dit plus que « Nachricht zurückgenommen » : ni texte, ni pièce, ni
+ *  épingle. Lecture non gardée par l'interrupteur : éteindre komm:zuruecknehmen ne remet pas un texte retiré à l'écran. */
+export const ZURUECKGENOMMEN_TEXT = "Nachricht zurückgenommen";
+export function nachrichtAnzeige(m) {
+  if (!(m && m.zurueckgenommen)) return m;
+  return { ...m, text: ZURUECKGENOMMEN_TEXT, dateien: [], gepinnt: false };
+}
+
 /** Messages triés du plus ancien au plus récent (affichage type chat). */
 export function kanalNachrichten(store) {
-  const arr = (store && Array.isArray(store.messages) ? store.messages : []).slice();
+  const arr = (store && Array.isArray(store.messages) ? store.messages : []).map(nachrichtAnzeige);
   arr.sort((a, b) => String(a.ts || "").localeCompare(String(b.ts || "")));
   return arr;
 }

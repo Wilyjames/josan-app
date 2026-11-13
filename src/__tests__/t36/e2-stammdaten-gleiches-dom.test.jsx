@@ -1,0 +1,85 @@
+// T36 · E2 (12.11.2026, A.u-app1) — Stammdaten sort d'App.jsx À COMPORTEMENT ÉGAL, preuve 2/2 : le RENDU.
+// Mêmes données inventées, même horloge → même HTML, avant (App.jsx) et après (module, réexporté par App.jsx l.6933).
+// Importer App.jsx prouve aussi que le cycle App.jsx ↔ StammdatenSchirm.jsx s'évalue sans lire un nom trop tôt.
+// Limite déclarée : rendu serveur (pas d'useEffect, pas de clic) — E1 couvre le reste, le texte étant identique.
+// T36_FIXTURE=schreiben réécrit les HTML attendus — à ne faire QUE sur la base, jamais après le déplacement.
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
+import { readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import process from "node:process";
+
+const FIX = new URL("./fixtures/stammdaten-e2.json", import.meta.url);
+const sha = (t) => createHash("sha256").update(t).digest("hex");
+const neu = {};
+const noop = () => {};
+const mitarbeiter = [
+  { id: "t-1", name: "Testperson Eins", vertrag: "vollzeit_168", urlaubTage: 26, telefon: "0151 000", eintritt: "2024-03-01" },
+  { id: "t-2", name: "Testperson Zwei", vertrag: "teilzeit", aktiv: false, austritt: "2026-09-30" },
+];
+const voll = { weeks: [], stammdaten: { mitarbeiter, baustellen: [{ id: "b-1", name: "Baustelle Probe", ort: "Musterstadt" }], fahrzeuge: [{ id: "f-1", kennzeichen: "XX-T 1" }], zielStunden: 40, chefTel: "0000" } };
+const leer = { weeks: [], stammdaten: { mitarbeiter: [] } };
+const FAELLE = [
+  ["master-voll", { data: voll, drole: "master" }],
+  ["master-leer", { data: leer, drole: "master" }],
+  ["master-demo", { data: voll, drole: "master", demoOn: true }],
+  ["qm-voll", { data: voll, drole: "qm" }],
+  ["lohn-voll", { data: voll, drole: "lohn" }],
+  ["einsatzleiter-voll", { data: voll, drole: "einsatzleiter" }],
+  ["buero-voll", { data: voll, drole: "buero" }],
+  ["master-ziel", { data: voll, drole: "master", onZiel: { abschnitt: "mitarbeiter" } }],
+];
+
+describe("T36 · E2 — Stammdaten : même DOM pour les mêmes données", () => {
+  let h, renderToString;
+  beforeAll(async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-11-12T09:00:00Z"));
+    const ls = new Map();
+    vi.stubGlobal("localStorage", { getItem: (k) => (ls.has(k) ? ls.get(k) : null), setItem: (k, v) => ls.set(k, String(v)),
+      removeItem: (k) => ls.delete(k), key: (i) => [...ls.keys()][i] ?? null, get length() { return ls.size; } });
+    vi.stubGlobal("window", { addEventListener: () => {}, removeEventListener: () => {}, dispatchEvent: () => true,
+      location: { pathname: "/", search: "", hostname: "localhost", href: "http://localhost/" },
+      history: { pushState: () => {}, replaceState: () => {} }, localStorage: globalThis.localStorage });
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    ({ createElement: h } = await import("react"));
+    ({ renderToString } = await import("react-dom/server"));
+  }, 300000);
+  afterAll(() => { if (process.env.T36_FIXTURE === "schreiben") writeFileSync(FIX, JSON.stringify(neu, null, 1) + "\n"); vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+
+  const rendern = async (props) => {
+    const { Stammdaten } = await import("../../legacy/App.jsx");
+    const { QueryClient, QueryClientProvider } = await import("@tanstack/react-query");
+    return renderToString(h(QueryClientProvider, { client: new QueryClient() }, h(Stammdaten, {
+      setStammdaten: noop, mutiereStammdaten: noop, onExport: noop, onImport: noop, toast: noop, qualis: [],
+      setQualis: noop, clearWeeks: noop, importSharePoint: noop, demoOn: false, setDemoMode: noop, updateWeek: noop,
+      mitarbeiterUmbenennen: noop, ...props })));
+  };
+
+  // Les écrans `faul()` (lazy) se chargent au premier rendu : on rend tous les cas jusqu'à ce que plus rien ne change
+  // (tous les modules posés), sinon le HTML dépendrait de l'heure d'arrivée d'un import.
+  beforeAll(async () => {
+    let vorher = "";
+    for (let runde = 0; runde < 60; runde++) {
+      let jetzt = "";
+      for (const [, props] of FAELLE) jetzt += sha(await rendern(props));
+      if (jetzt === vorher) return;
+      vorher = jetzt;
+      await new Promise((r) => setTimeout(r, 50));
+    }
+    throw new Error("le rendu de Stammdaten ne se stabilise pas");
+  }, 600000);
+
+  for (const [name, props] of FAELLE) {
+    it(`${name} : le HTML est celui de la base`, async () => {
+      const html = await rendern(props);
+      if (process.env.T36_FIXTURE === "schreiben") { neu[name] = { laenge: html.length, sha: sha(html) }; return; }
+      const soll = JSON.parse(readFileSync(FIX, "utf8"))[name];
+      if (sha(html) !== soll.sha) writeFileSync(path.join(tmpdir(), `t36-e2-${name}.html`), html);   // l'écart se lit à côté
+      expect(html.length).toBe(soll.laenge);
+      expect(sha(html)).toBe(soll.sha);
+    }, 300000);
+  }
+});
