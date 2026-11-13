@@ -19,7 +19,7 @@
 //  Une seule allumée → l'écran se tait : il ne dit jamais un refus que
 //  l'écriture ne ferait pas. AUS → `{ erlaubt: true }` sans rien lire.
 // ============================================================
-import { arbzgSchreibPruefung, arbzgAusnahmeVorgemerkt, wochenNachbarn, ARBZG_SCHREIB_TEXT, ARBZG_STRENG, ARBZG_AUSNAHME_RECHT } from "../../lib/arbzgSchreiben.js";
+import { arbzgSchreibPruefung, arbzgAusnahmeVorgemerkt, wochenNachbarn, ARBZG_SCHREIB_TEXT, ARBZG_STRENG, ARBZG_AUSNAHME_RECHT, ARBZG_AUSNAHME_GF, arbzgAusnahmeErfasst, arbzgAusnahmeFolgeZuLangFuer } from "../../lib/arbzgSchreiben.js";
 import { schalterAn } from "../../data/backendFlag.js";
 import { hatRecht } from "../../lib/rechte.js";
 import { JOSAN_SCHALTER, josanSchalterAn } from "./josanSchalter.js";
@@ -68,7 +68,14 @@ export function arbzgZelle({ week = null, bi = 0, pi = 0, d = 0, feld = "", wert
   const { verstoesse } = arbzgSchreibPruefung({ alt: week, neu, ...wochenNachbarn(wochen, week) });
   if (!verstoesse.length) return FREI;
   const pruefen = recht || hatRecht;
-  if (drole && pruefen(ARBZG_AUSNAHME_RECHT, drole)) return FREI;   // l'exception se pose à la porte de T37
+  if (drole && pruefen(ARBZG_AUSNAHME_RECHT, drole)) {   // l'exception se pose à la porte de T37
+    // HOTFIX GF (règle du propriétaire 13.11) : au plus 4 jours de suite par personne — refus AVANT la boîte.
+    const offen = verstoesse.filter((v) => !arbzgAusnahmeErfasst(v, neu));
+    if ((schalter || schalterAn)(ARBZG_AUSNAHME_GF) && arbzgAusnahmeFolgeZuLangFuer(offen, neu)) {
+      return { erlaubt: false, grund: `${ARBZG_SCHREIB_TEXT.verweigert} — ${ARBZG_SCHREIB_TEXT.vier_tage}`, verstoesse: offen };
+    }
+    return FREI;
+  }
   return { erlaubt: false, grund: arbzgRefusText(verstoesse), verstoesse };
 }
 

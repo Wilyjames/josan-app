@@ -3,3 +3,16 @@
 .shell .zentrale .zentrale-glieder[data-ueberlauf=start]{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent)}
 .shell .zentrale .zentrale-glieder[data-ueberlauf=mitte]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent)}
 .shell .zentrale .zentrale-glieder[data-ueberlauf=ende]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 20px);mask-image:linear-gradient(90deg,transparent,#000 20px)}
+/* HOTFIX 13.11 (propriétaire, contrôle visuel nav37) — un Ressort d'UN seul module du même nom (Leistungsnachweise) :
+   la bande compacte lisait « Leistungsnachweise | Leistungsnachweise ». Le nom du Ressort reste ; la pastille qui le
+   répète, sans autre module où aller, se retire (data-einzeln, posé par ZentraleBand.jsx). */
+.shell .zentrale[data-kompakt][data-einzeln] .zentrale-glieder{display:none}
+/* HOTFIX 13.11 (propriétaire, contrôle visuel nav37b, clé postfach:domaenen) — à 390 les rangées d'onglets du Postfach
+   (« Material-Postfach L… », « Abdeckun… ») étaient coupées au bord droit sans indice : elles défilent mais ne le disaient
+   pas. Même recette que la bande des Zentralen (KOMM-11) : data-ueberlauf posé par gemeinsam/ueberlauf.js, fondu du côté
+   qui continue ; rien quand tout tient. Posé ICI, feuille déjà chargée par la coque : un fichier CSS neuf faisait un
+   141e asset (borne k4-asset-grenze, 140, jamais montée). */
+[data-anker="datencenter.postfach"] .dc-blicke[data-ueberlauf=start]{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+[data-anker="datencenter.postfach"] .dc-blicke[data-ueberlauf=mitte]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+[data-anker="datencenter.postfach"] .dc-blicke[data-ueberlauf=ende]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px);mask-image:linear-gradient(90deg,transparent,#000 28px)}
+[data-anker="datencenter.postfach"] .dc-blicke{scroll-padding-inline:28px;overscroll-behavior-x:contain}
