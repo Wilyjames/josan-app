@@ -106,7 +106,9 @@ export async function handelnBefehl(befehl, { tueren = null, karte = null } = {}
     if (typeof t[ANTRAG_TUER] !== "function") return befehl;   // sans la porte de l'hôte : le formulaire, comme avant
     const von = zeitWort(l.zeit);
     zeilen = [["Antrag", "Urlaub"], ["Wann", von]].filter(([, w]) => w);
-    if (!von) pruefungen.push({ art: "zeit", stand: PRUEFUNG.VERWEIGERT, text: "Ohne Datum: welcher Tag ist gemeint?" });
+    // AUDIT2-1113 A2-outils-05 — DÉCISION DU PROPRIÉTAIRE 13.11 05:00Z : sans date, le formulaire Urlaub
+    //  S'OUVRE et le MA y choisit ses dates. Le contrôle ne refuse plus : il dit où se choisit le jour.
+    if (!von) pruefungen.push({ art: "zeit", stand: PRUEFUNG.OFFEN, text: "Ohne Datum: du wählst die Tage im Formular." });
     auftrag = {
       id: "antrag-vorbereiten", titel: "Urlaubsformular öffnen", stufe: STUFE.AUSFUEHREN,
       schritte: [{ porte: ANTRAG_TUER, args: { art: "urlaub", zeit: l.zeit || null }, text: "Das Urlaubsformular öffnen" }],
