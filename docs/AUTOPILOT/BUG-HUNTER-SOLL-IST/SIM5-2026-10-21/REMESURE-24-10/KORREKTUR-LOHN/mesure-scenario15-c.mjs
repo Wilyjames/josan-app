@@ -152,7 +152,7 @@ try {
   const resultat = {
     schema: "sim5-korrektur-lohn-scenario15-v3", ligne: "KORREKTUR-LOHN", konto: "p-rolle-lohn",
     niveau_preuve: "BROWSER_STAGING", staging: STAGING, t0: new Date().toISOString(),
-    ordre: "d2 (25.10) sur ordre de Wilfrid : mesurer le module Lohn contre le Grand scénario n°15, docs/ANFORDERUNGEN-WORTLAUT.md:3178",
+    ordre: "d2 (25.10) sur ordre de Proprietaire : mesurer le module Lohn contre le Grand scénario n°15, docs/ANFORDERUNGEN-WORTLAUT.md:3178",
     tete_annoncee_par_la_coordination: "5dacd70bd (train 12 + hotfix)",
     fautes_de_mes_passes_precedentes: [
       "passe 05 : /lohnmonat au lieu de /lohnauto (écran legacy sans détail)",

@@ -4,7 +4,7 @@
 // ============================================================
 //  LA TYPOGRAPHIE, RÉGLABLE PAR CELUI QUI LIT.
 //
-//  Ordre de Wilfrid (12.09.2026) : « on doit pouvoir agrandir et baisser la
+//  Ordre de Proprietaire (12.09.2026) : « on doit pouvoir agrandir et baisser la
 //  taille à volonté de la police, et changer également la police d'écriture,
 //  à volonté. »
 //
@@ -44,7 +44,7 @@ export const SCHRIFTEN = [
   { id: "serif", label: "Serif", stack: "Georgia,'Times New Roman','Liberation Serif',serif" },
   { id: "schmal", label: "Schmal", stack: "'Arial Narrow','Liberation Sans Narrow','Segoe UI',sans-serif" },
   { id: "mono", label: "Feste Breite", stack: FONT_MONO },
-  // 12.09.2026, ordre de Wilfrid : « ajoute également une multitude de polices,
+  // 12.09.2026, ordre de Proprietaire : « ajoute également une multitude de polices,
   // même 20 polices très stylées ». Toutes prises sur la machine — l'app
   // fonctionne hors ligne et ne va chercher aucune fonte sur un serveur. Chaque
   // pile nomme d'abord la fonte de Windows, puis son équivalent macOS et Linux,
@@ -210,7 +210,7 @@ export function anzeigeBeiKontowechsel(kontoId) {
 // ============================================================
 //  Wortlaut n°207 — L'AFFICHAGE APPARTIENT À L'APPAREIL, PAS À L'ENTREPRISE.
 //
-//  ORDRE DE WILFRID : « la sélection de la taille ou de la fonte ne doit agir
+//  ORDRE DE PROPRIETAIRE : « la sélection de la taille ou de la fonte ne doit agir
 //  que sur la session locale et pas influencer tout le monde qui se connecte…
 //  chacun doit être libre de sélectionner la fonte ou la taille pour sa propre
 //  session, ça ne serait valable que pour sa propre session. »
@@ -231,7 +231,7 @@ export function anzeigeBeiKontowechsel(kontoId) {
 //
 //  Wortlaut n°208 — LA LANGUE SUIT LA MÊME RÈGLE QUE LA TAILLE ET LA POLICE. Elle était d'abord restée dans
 //  `app:ui` : même fuite, mais elle sort aussi dans des libellés que d'autres
-//  bancs surveillent, et je ne voulais pas la déplacer sans décision. Wilfrid
+//  bancs surveillent, et je ne voulais pas la déplacer sans décision. Proprietaire
 //  a tranché le 12.09.2026 : « la langue se change aussi localement. » Elle
 //  rejoint donc l'appareil. Celui qui lit en polonais ne met plus toute
 //  l'entreprise en polonais, et un poste neuf démarre dans la langue de la
@@ -252,7 +252,7 @@ export function anzeigeBeiKontowechsel(kontoId) {
 export { UI_LOKAL_KEY };
 export const UI_LOKALE_FELDER = ["theme", "fs", "fsProzent", "schrift", "lang"];
 
-// 21.10.2026 · DÉCISION DE WILFRID, lecture (c) — PAR COMPTE, SUR L'APPAREIL.
+// 21.10.2026 · DÉCISION DE PROPRIETAIRE, lecture (c) — PAR COMPTE, SUR L'APPAREIL.
 // « Chacun retrouve SON choix sur CE poste ; le compte suivant n'hérite plus
 // de rien. » Wortlaut 207 et 208 tiennent entiers : rien ne monte au serveur,
 // la clef ne change ni de nom ni de forme pour ses lecteurs. Le cloisonnement
@@ -372,7 +372,7 @@ export function ohneAnzeige(u) {
 
 // ------------------------------------------------------------
 //  LE STANDARD DE LA MAISON, POSÉ PAR L'ADMINISTRATEUR.
-//  Ordre de Wilfrid (12.09.2026) : « mais l'admin, de son profil, peut setzen
+//  Ordre de Proprietaire (12.09.2026) : « mais l'admin, de son profil, peut setzen
 //  la fonte standard qui s'impose à tout le monde, ainsi que la taille
 //  standard qui s'impose à tout le monde, dans ses réglages. »
 //
@@ -383,7 +383,7 @@ export function ohneAnzeige(u) {
 //      monde », et il est le seul réglage d'affichage qui voyage ;
 //    ③ le choix PERSONNEL, sur l'appareil, qui l'emporte sur les deux autres
 //      pour celui qui l'a fait, et pour lui seul.
-//  12.09.2026, ordre de Wilfrid : « seul le master peut changer ces détails
+//  12.09.2026, ordre de Proprietaire : « seul le master peut changer ces détails
 //  pour toute l'app ». La LANGUE fait donc partie du standard, au même titre
 //  que la police et la taille : un poste qui n'a rien choisi démarre dans la
 //  langue que le master a posée. Le THÈME, lui, n'a pas de standard : clair

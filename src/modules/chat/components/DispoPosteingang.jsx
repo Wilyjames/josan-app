@@ -1,7 +1,7 @@
 // ============================================================
 //  L'ÉCRAN DE RÉCEPTION DE LA DISPOSITION — le courrier des Mitarbeiter.
 //
-//  ORDRE DE WILFRID (12.09.2026) : « le chat des Mitarbeiter doit pouvoir être
+//  ORDRE DE PROPRIETAIRE (12.09.2026) : « le chat des Mitarbeiter doit pouvoir être
 //  modernisé et écrire à toutes les Abteilungen, et il doit avoir un écran de
 //  réception au niveau de la Disposition. »
 //
@@ -23,7 +23,7 @@
 //  (même motif que `PostfachWahl`, 24.10).
 //
 //  CE QU'IL NE FAIT PAS : ouvrir une adresse vers quelqu'un qui n'a pas de
-//  lien direct avec les hommes (correction de Wilfrid le même jour :
+//  lien direct avec les hommes (correction de Proprietaire le même jour :
 //  statistique, Teamleiter, Projektmanager n'y sont pas). La liste vit dans
 //  `logic.js#CHAT_ABTEILUNGEN`, une seule autorité pour les deux bouts.
 // ============================================================

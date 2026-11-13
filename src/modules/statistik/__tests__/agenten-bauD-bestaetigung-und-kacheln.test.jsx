@@ -1,5 +1,5 @@
 // ============================================================
-//  BANC — TERRITOIRE STATISTIK · LES DEUX RÈGLES DE WILFRID DU 04.09.2026
+//  BANC — TERRITOIRE STATISTIK · LES DEUX RÈGLES DE PROPRIETAIRE DU 04.09.2026
 //  (13 h 30) : « avant un acte important, on demande si la personne est
 //  sûre — et on dit ce qu'elle perd » · « toute tuile qui résume un objet
 //  s'ouvre sur lui ».

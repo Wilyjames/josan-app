@@ -7,7 +7,7 @@
 // ============================================================
 import { assurerAdministrator, naviZu, aufDerMaison } from "./_a9-navi.mjs";
 
-const HOMMES = ["Adem Kılıç", "Ionuț Barbu", "Daniel Frei", "Yusuf Demir", "Grzegorz Wójcik", "Elena Popa"];
+const HOMMES = ["Adem Kılıç", "Ionuț Barbu", "Dorian Frei", "Yusuf Demir", "Grzegorz Wójcik", "Elena Popa"];
 const CHANTIERS = ["B-A2-01", "B-A2-02", "B-A2-03", "B-A2-04"];
 
 export const probe = {

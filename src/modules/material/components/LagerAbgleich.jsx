@@ -1,5 +1,5 @@
 // ============================================================
-//  21.10.2026 · Wortlaut 555 · Wilfrid — L'ONGLET « LAGER-ABGLEICH ».
+//  21.10.2026 · Wortlaut 555 · Proprietaire — L'ONGLET « LAGER-ABGLEICH ».
 //
 //  « il faut egalement que le laga sache calculer avec les messures..les
 //  metres , stuck box usw...pour que le lagariste sache exactement ce qui

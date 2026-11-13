@@ -237,7 +237,7 @@ describe("n°313 · KETTE aval — ce que la feuille de style et les autres lect
     // cela aurait fait basculer ces avis de « Infos » vers « Zu erledigen »
     // SANS décision. Ce cas gardait donc la mesure d'alors : `istOffen` ne
     // bougeait pas, et la question partait en file (Q13).
-    // Le 27.08, Wilfrid a tranché — Wortlaut 173, branche (a) : « partout où
+    // Le 27.08, Proprietaire a tranché — Wortlaut 173, branche (a) : « partout où
     // la cloche et ses suites jugent une priorité, `hoch` est entendu comme
     // `wichtig` ». Le n°344 l'exécute. Le cas garde son objet (l'AUTRE
     // lecteur), il porte maintenant la règle décidée.

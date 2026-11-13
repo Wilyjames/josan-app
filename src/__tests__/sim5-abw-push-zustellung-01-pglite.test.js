@@ -51,7 +51,7 @@
 //       est NOMMÉE dans `ohne_empfaenger` (clauses ②③⑪). Un refus n'a jamais eu
 //       besoin d'être accepté pour cesser de se taire.
 //       Tranché par la coordination principale le 22.10 à 23 h 29
-//       (COORDINATION.md:3659, délégation ; Wilfrid informé, libre de
+//       (COORDINATION.md:3659, délégation ; Proprietaire informé, libre de
 //       renverser). Clause ①.
 //
 //  ③ AU TIC, TROIS PORTES SE REFERMAIENT SANS RIEN DIRE. Chaque condition
@@ -74,9 +74,9 @@
 //     exigeait `role = 'disposition'`, le lecteur acceptait tout `role` portant
 //     le drole, et un compte pouvait donc LIRE un avis qu'on ne lui POUSSAIT
 //     jamais. TRANCHÉ par la coordination principale le 22.10 à 23 h 29
-//     (COORDINATION.md:3659, délégation ; Wilfrid informé, libre de renverser) :
+//     (COORDINATION.md:3659, délégation ; Proprietaire informé, libre de renverser) :
 //     aligner l'ÉMETTEUR sur le LECTEUR, jamais l'inverse — « les droles sont
-//     des droits déjà donnés par Wilfrid, le correctif n'en ajoute ni n'en
+//     des droits déjà donnés par Proprietaire, le correctif n'en ajoute ni n'en
 //     retire aucun, il livre ce que la lecture permet déjà ».
 //     → Le `p.role = 'disposition'` tombe. La clause ⑤ exige les deux moitiés :
 //       le compte qui PORTE le drole lit ET reçoit ; celui qui ne le porte pas
@@ -269,7 +269,7 @@ describe("ABW-PUSH-ZUSTELLUNG-01 · maillon 1 : l'adresse, et ses deux moitiés"
     // BLANC-O4-PUSH-02, tranché par la coordination principale le 22.10 à
     // 23 h 29 (COORDINATION.md:3659) : « ALIGNER L'ÉMETTEUR SUR LE LECTEUR.
     // Qui a le droit de lire un avis doit le recevoir ; les droles sont des
-    // droits déjà donnés par Wilfrid, le correctif n'en ajoute ni n'en retire
+    // droits déjà donnés par Proprietaire, le correctif n'en ajoute ni n'en retire
     // aucun, il livre ce que la lecture permet déjà. Interdit : restreindre le
     // lecteur. »
     //

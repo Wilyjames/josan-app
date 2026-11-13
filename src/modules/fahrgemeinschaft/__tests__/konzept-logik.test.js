@@ -104,7 +104,7 @@ describe("§7 — les économies : la formule du concept, mot à mot", () => {
     const e = ersparnisRechnen({ kmReferenz: 264, kmFahrgemeinschaft: 92 });
     expect(e.kmErsparnis).toBe(172);
     expect(e.liter, "172 × 8,5 / 100 = 14,62 → 14,6 affichés").toBe(14.6);
-    // Q25 (02.09.2026, agents ; Wilfrid : bug franc, on répare) — les euros
+    // Q25 (02.09.2026, agents ; Proprietaire : bug franc, on répare) — les euros
     // partaient des 14,62 L que l'écran ne montre PAS, et 26,32 € ne se
     // recomposait pas depuis le chiffre affiché. Un seul chiffre fait autorité
     // pour ce centime : les litres rendus. 14,6 × 1,80 = 26,28 €.
@@ -431,7 +431,7 @@ describe("les gardes et les règles réglables", () => {
 // ============================================================
 //  Test final 09.08 — LE TÜV SE JUGE AU JOUR DU TRAJET.
 //
-//  Signalé par Wilfrid en essayant d'affecter un véhicule : « il faut
+//  Signalé par Proprietaire en essayant d'affecter un véhicule : « il faut
 //  d'abord régler la TÜV ». Le verrou existait, mais il posait la mauvaise
 //  question — `sperreFn(fz)` sans date demande « expiré MAINTENANT ? ».
 //  On pouvait donc planifier pour demain une voiture dont le TÜV tombe ce

@@ -8,7 +8,7 @@ sont effacés en fin de lot.
 ## État
 
 - 06.11 · étape 1 livrée : `PAIE-REELLE-INVENTAIRE.md` (règles de l'app, sur le code). Harnais
-  `scripts/ln-dokumente` prêt, banc 20/20 vert. En attente des 147 fichiers de Wilfrid.
+  `scripts/ln-dokumente` prêt, banc 20/20 vert. En attente des 147 fichiers de Proprietaire.
 - 06.11 · CHANGEMENT (coordinateur B, 20:59Z) : aucun fichier réel ici ; A analyse les 147 fiches chez lui,
   le rapport ANONYME arrive par le bus à `B.paie`. Harnais d'un cas synthétique livré :
   `src/modules/lohn/__tests__/paie-reelle/fall.js` (`rejoueFall`, mêmes portes que le Schirm) et son banc
@@ -19,7 +19,7 @@ sont effacés en fin de lot.
     (`buildGeld` `lohnZaehlt`, `useLohnZaehlt`, sans `bisTag`) · m7 `geld.sd` → `sd.mindestAusAb` · m5 Schicht
     Beginn = Ende : 0 € tenu (ArbZG) + anomalie Prüfassistent « hoch ».
   - L-B3 : module `datevGrundlage.js` livré ; la porte App.jsx (17 remplacements purs, 22520 tenu) attend le JETON de A.
-  - NON RETENUS, avec raison : L-M5 (l'ÜZ journalier 25 % > 8 h reste : décisions de Wilfrid des 30.10 et 04.11,
+  - NON RETENUS, avec raison : L-M5 (l'ÜZ journalier 25 % > 8 h reste : décisions de Proprietaire des 30.10 et 04.11,
     postérieures au Wortlaut 154 qui vise les heures au-delà du contrat ; et ses fiches réelles le paient) · m4
     (Wortlaut 153 : la grille de prod est la règle, « aucune donnée à changer » ; 10 bancs tiennent le standard) ·
     m9 (le DATEV sort SZ et FZ sur deux Lohnarten ; la part steuerfrei est l'affaire du Steuerberater, Wortlaut 159).

@@ -9,10 +9,10 @@
 //    ① Kosten & Erlöse ▸ carte : ⬇ 250,00 € · ⬆ 88,00 € · GEWINN 162,00 €
 //       (le sol était 0 MIT ERLÖS · 0,00 € · VERLUST -88,00 €) ;
 //    ② Baustellen-Postfach ▸ RECHNUNG : « P-N279-M · MANUELL ERFASST ·
-//       250,00 € · BEZAHLT · wilfried_r@yahoo.fr » (OHNE RE 2 → 1) ;
+//       250,00 € · BEZAHLT · ma-4@example.invalid » (OHNE RE 2 → 1) ;
 //    ③ LN ▸ Rechnungen : ZUGEORDNET 0/5 → 1/5, la ligne apparaît bien —
 //       « P-TEST17-STORNO · NR. P-N279-M · nicht im Register · manuell ·
-//       wilfried_r@yahoo.fr · RE ✓ » — mais SANS UN SEUL EURO. Le nombre
+//       ma-4@example.invalid · RE ✓ » — mais SANS UN SEUL EURO. Le nombre
 //       250 n'existait nulle part sur cet écran (6 occurrences, toutes dans
 //       la liste déroulante du Rechnungsausgang).
 //
@@ -44,7 +44,7 @@ const TAG = "17.08-23.08.26";
 const BAUSTELLE = "P-TEST17-STORNO";
 const NACHBAR = "P-TEST48-ZUSCHLAG";
 const NR = "P-N279-M";
-const AKTEUR = "wilfried_r@yahoo.fr";
+const AKTEUR = "ma-4@example.invalid";
 const TAG_ISO = "2026-08-20";          // le jeudi d'Einsatz — ce que la carte pré-remplit
 
 /** La semaine mesurée : deux chantiers, un jour d'Einsatz chacun. */

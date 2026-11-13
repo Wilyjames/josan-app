@@ -117,8 +117,8 @@ export const ZENTRALEN = Object.freeze([
     ] },
   { id: "kommunikation", ic: "💬", linie: "chat", titel: "Kommunikation", eigner: "einsatzleiter",
     satz: "Team, Bestätigungen, Anträge und Abwesenheiten — alles, was mit dem Team gesprochen wird.",
-    // 08.11.2026 · KOMM (Wilfrid) : « Team » remplace Showroom et Mitteilungen.
-    // Anträge RESTE une carte avec son écran de prod (Wilfrid, 00:42Z : « Anträge peut rester »).
+    // 08.11.2026 · KOMM (Proprietaire) : « Team » remplace Showroom et Mitteilungen.
+    // Anträge RESTE une carte avec son écran de prod (Proprietaire, 00:42Z : « Anträge peut rester »).
     // `msgs` reste un écran de la Zentrale (menu, droits, liens profonds inchangés) mais se range
     // SOUS Team (`team: true`) : la bande le montre comme onglet de Team (zentraleSicht → `team`).
     // WhatsApp, Bestätigungen, Durchführung, Anträge, Abwesenheiten : la version en ligne, intacte.
@@ -126,7 +126,7 @@ export const ZENTRALEN = Object.freeze([
       // Ordre : Team, puis son écran, puis les autres dans l'ordre de prod — la tête du menu et le
       // clic de la pastille (zentraleZiel) gardent leur ordre d'avant (msgs avant wa).
       { view: "showroom", unter: "Chats, Postfach und Anfragen der Mitarbeiter." },
-      // msgs (Mitteilungen) retiré : ordre de Wilfrid 08.11 23:52Z, « Mitteilungen löschen partout… Team le remplace » — son contenu est
+      // msgs (Mitteilungen) retiré : ordre de Proprietaire 08.11 23:52Z, « Mitteilungen löschen partout… Team le remplace » — son contenu est
       // dans Team › Postfach (App, portail) ; une cible {view:"msgs"} ouvre Team (App.jsx, sitzung.ansicht).
       { view: "wa", unter: "Der Wochenplan für WhatsApp." },
       { view: "unbest", unter: "Wer seinen Einsatz noch nicht bestätigt hat." },
@@ -241,7 +241,7 @@ export function menueIkonen(nav) {
 }
 
 /** KOMM 08.11 : la carte « Team » et les noms de ses onglets (Chats = le chat, ex-Showroom).
- *  Anträge n'en fait pas partie : sa propre carte (Wilfrid, 00:42Z). */
+ *  Anträge n'en fait pas partie : sa propre carte (Proprietaire, 00:42Z). */
 export const TEAM_KOPF = "showroom";
 export const TEAM_WORT = Object.freeze({ showroom: "Chats", msgs: "Mitteilungen" });
 

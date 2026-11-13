@@ -1,7 +1,7 @@
 // ============================================================
 //  BÜRO-KALENDER — LA SAISIE PAR EXCEPTION (Wortlaut 227, update 17 bis).
 //
-//  CE QUE WILFRID A DIT, le 29.09.2026, à la suite de la clause 226 :
+//  CE QUE PROPRIETAIRE A DIT, le 29.09.2026, à la suite de la clause 226 :
 //  « pour erfassen les heures des mitarbeiter qui travaillent au bureau,
 //    pour le confort du lohn manager une autre option doit pouvoir lui être
 //    proposée […] un panel visuel à sa disposition où il choisit plutôt les

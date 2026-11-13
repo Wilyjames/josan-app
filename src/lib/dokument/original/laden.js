@@ -1,7 +1,7 @@
 // ============================================================
 //  01.10.2026 · Wortlaut 336 et 337 — ALLER CHERCHER L'ORIGINAL.
 //
-//  Les formulaires vierges de Wilfrid vivent dans `src/assets/vorlagen/` et
+//  Les formulaires vierges de Proprietaire vivent dans `src/assets/vorlagen/` et
 //  voyagent avec l'application : Vite les sert sous un nom haché, et ils ne se
 //  chargent qu'au moment d'une sortie PDF, jamais au démarrage.
 //
@@ -11,7 +11,7 @@
 //  doublure.
 //
 //  UN ORIGINAL QUI NE SE CHARGE PAS LÈVE. Il ne se remplace pas en silence par
-//  la feuille redessinée : l'ordre de Wilfrid est le formulaire original, et
+//  la feuille redessinée : l'ordre de Proprietaire est le formulaire original, et
 //  une sortie qui retomberait sur l'ancien dessin sans le dire serait un faux.
 // ============================================================
 const ADRESSEN = Object.freeze({

@@ -67,7 +67,7 @@
 //      5 Prognose · 6 Status · 7 Potenzial · 8 Entscheidung
 //
 //  CE QUE CE LOT ECRIT DANS LE MONDE, ET CE QU IL NE DEFAIT PAS.
-//  Wilfrid a ordonne le 13.09 de ne pas effacer les donnees de test. Ce lot
+//  Proprietaire a ordonne le 13.09 de ne pas effacer les donnees de test. Ce lot
 //  n efface, n annule et ne rouvre RIEN de ce qu il trouve. Il n ecrit que
 //  quatre choses, toutes sous sa propre marque `BE-ST2` :
 //   ① une Entscheidung « Vorgeschlagen » par lauf (ancre `…-vorschlagen`).
@@ -221,7 +221,7 @@
 //  `darfSchreiben("anschlaege", r, schreibRechte)`, grep
 //  `darfSchreiben("durchfuehrung", rolle, schreibRechte)`). CONSEQUENCE : le
 //  Wirtschafts-Cockpit n est PAS configurable depuis les Stammdaten, et AUCUN
-//  reglage ne debloque cette ancre. Seule une decision de Wilfrid le peut :
+//  reglage ne debloque cette ancre. Seule une decision de Proprietaire le peut :
 //  soit le document retire cette fonction au statistiker, soit `src/` change
 //  (passer la surcharge au cockpit, et/ou sortir le bouton du bloc). Tant que
 //  la question n est pas tranchee, `src/` ne bouge pas depuis ce lot.
@@ -2394,7 +2394,7 @@ export const GESTE = {
   //     qu au TROISIEME (lib/roles.js, grep `export function darfSchreiben`).
   //     Le geste complet reste ecrit en dessous, mais il ne se jouera que le
   //     jour ou le document d Abbildung ou src/ aura tranche — decision de
-  //     Wilfrid, portee par `lu.zu_entscheiden`, pas par ce lot.
+  //     Proprietaire, portee par `lu.zu_entscheiden`, pas par ce lot.
   // ----------------------------------------------------------
   "statistiker-entscheidung-korrigieren": async (page, o, g) => {
     await anfangLot(page);
@@ -2480,12 +2480,12 @@ export const GESTE = {
       // PAS UNE : mesuree, elle ouvre la porte et PAS l ecran. On ne promet
       // donc plus un reglage qui ne debloquerait rien.
       keine_einstellung_hilft: "cocher « Statistiker » dans Stammdaten › 🔑 SCHREIBRECHTE ouvrirait la PORTE et PAS l ECRAN : `darfSchreiben(bereich, drole, overrides)` (lib/roles.js, grep `export function darfSchreiben`) ne lit la surcharge que par son TROISIEME argument et `schreibRollen` (grep) retombe sur `def.standard` sans lui ; la garde le passe (grep `darfSchreiben(b, drole, schreibRechteAktuell())` dans lib/torwache.js), le Wirtschafts-Cockpit NON (grep `darfEntscheiden = darfSchreiben` : deux arguments). La maison connait cette forme de defaut et l a nommee ailleurs (grep `LA SURCHARGE N` dans modules/antraege/repository.js) ; les portes reparees passent les trois (grep `darfSchreiben(\"anschlaege\", r, schreibRechte)`)",
-      zu_entscheiden: "decision de Wilfrid, pas de ce lot : soit le document retire cette fonction au statistiker, soit src/ change (passer la surcharge au cockpit, et/ou sortir le bouton du bloc `darfEntscheiden`)",
+      zu_entscheiden: "decision de Proprietaire, pas de ce lot : soit le document retire cette fonction au statistiker, soit src/ change (passer la surcharge au cockpit, et/ou sortir le bouton du bloc `darfEntscheiden`)",
       nicht_von_diesem_los: "ce lot ne pose aucune surcharge : la matrice des Schreibrechte est un reglage PARTAGE du monde de la campagne (regle du 13.09), et les trois recettes qui visitent cet ecran (master-3 `master-schreibrecht-case`, gf-3 `chefin-schreibrechte`, teamleiter-3 `teamleiter-schreibrechte`) cochent puis DECOCHENT",
     };
     if (recht === false) {
       return { statut: "BLOCKED", lu: { ...rechtLu, karten: liste.karten.map((k) => ({ massnahme: k.massnahme, pastille: k.statusFarbe, akt_block: k.aktBlock, knoepfe: k.knoepfe.map((b) => b.text), hinweis: k.hinweis })) },
-        grund: "LE DOMAINE « entscheidung » EST REFUSE AU STATISTIKER PAR L ECRAN ET PAR LA PORTE — les deux, pas l un contre l autre. A L ECRAN : le bloc d actions `.uk-akt` manque sur TOUTES les Entscheidung et chaque carte porte l indice « Nur Geschäftsführung, Administrator und Teamleiter … » ; le bouton « ✏ Vorschlag korrigieren » vit dans ce bloc (modules/statistik/components/WirtschaftCockpit.jsx, grep `darfEntscheiden && <div className=\"uk-akt`, droit pris par grep `darfEntscheiden = darfSchreiben`), et le domaine a pour standard master, chefin, teamleiter (lib/roles.js, grep `Entscheidungen umsetzen`). A LA PORTE : le corps de `korrigieren` (modules/statistik/entscheidungen.js, grep `async korrigieren(`) ne teste aucun droit, mais tout le repository est enveloppe par grep `torWache(\"entscheidung\")` et l enveloppe LEVE avant la methode (lib/storage.js, grep `const fehler=wache(name)`) ; la garde ne se tait que hors session ou devant un mot qui n est pas un profil Dispo (lib/torwache.js, grep `if (!istProfil`), et « statistiker » en est un (lib/roles.js, grep `statistiker:[`). CE QUI RESTE OUVERT EST DONC LE DOCUMENT D ABBILDUNG, qui attribue cette fonction a un profil auquel la maison entiere refuse le domaine — la fiche decrit pourtant l auteur de la proposition (« une faute de frappe dans une proposition qu il vient de faire »), et l ecran lui laisse CLIQUER sur « + Entscheidung vorschlagen » (hors du bloc) alors que `vorschlagen` est sous la meme garde : cette asymetrie-la est ecran contre porte, et elle appartient a l ancre jumelle. AUCUN REGLAGE NE DEBLOQUE CETTE ANCRE : cocher « Statistiker » dans Stammdaten › 🔑 SCHREIBRECHTE ouvrirait la porte et pas l ecran, parce que le cockpit appelle `darfSchreiben` a DEUX arguments et que la surcharge ne se lit qu au troisieme (lib/roles.js, grep `export function darfSchreiben` et grep `export function schreibRollen`) tandis que la garde le passe (grep `darfSchreiben(b, drole, schreibRechteAktuell())`). A TRANCHER PAR WILFRID : soit le document retire cette fonction au statistiker, soit src/ change. La recette ne fabrique AUCUNE proposition ici, puisqu elle ne pourrait ensuite ni la corriger ni la retirer" };
+        grund: "LE DOMAINE « entscheidung » EST REFUSE AU STATISTIKER PAR L ECRAN ET PAR LA PORTE — les deux, pas l un contre l autre. A L ECRAN : le bloc d actions `.uk-akt` manque sur TOUTES les Entscheidung et chaque carte porte l indice « Nur Geschäftsführung, Administrator und Teamleiter … » ; le bouton « ✏ Vorschlag korrigieren » vit dans ce bloc (modules/statistik/components/WirtschaftCockpit.jsx, grep `darfEntscheiden && <div className=\"uk-akt`, droit pris par grep `darfEntscheiden = darfSchreiben`), et le domaine a pour standard master, chefin, teamleiter (lib/roles.js, grep `Entscheidungen umsetzen`). A LA PORTE : le corps de `korrigieren` (modules/statistik/entscheidungen.js, grep `async korrigieren(`) ne teste aucun droit, mais tout le repository est enveloppe par grep `torWache(\"entscheidung\")` et l enveloppe LEVE avant la methode (lib/storage.js, grep `const fehler=wache(name)`) ; la garde ne se tait que hors session ou devant un mot qui n est pas un profil Dispo (lib/torwache.js, grep `if (!istProfil`), et « statistiker » en est un (lib/roles.js, grep `statistiker:[`). CE QUI RESTE OUVERT EST DONC LE DOCUMENT D ABBILDUNG, qui attribue cette fonction a un profil auquel la maison entiere refuse le domaine — la fiche decrit pourtant l auteur de la proposition (« une faute de frappe dans une proposition qu il vient de faire »), et l ecran lui laisse CLIQUER sur « + Entscheidung vorschlagen » (hors du bloc) alors que `vorschlagen` est sous la meme garde : cette asymetrie-la est ecran contre porte, et elle appartient a l ancre jumelle. AUCUN REGLAGE NE DEBLOQUE CETTE ANCRE : cocher « Statistiker » dans Stammdaten › 🔑 SCHREIBRECHTE ouvrirait la porte et pas l ecran, parce que le cockpit appelle `darfSchreiben` a DEUX arguments et que la surcharge ne se lit qu au troisieme (lib/roles.js, grep `export function darfSchreiben` et grep `export function schreibRollen`) tandis que la garde le passe (grep `darfSchreiben(b, drole, schreibRechteAktuell())`). A TRANCHER PAR PROPRIETAIRE : soit le document retire cette fonction au statistiker, soit src/ change. La recette ne fabrique AUCUNE proposition ici, puisqu elle ne pourrait ensuite ni la corriger ni la retirer" };
     }
     if (recht === null) {
       return { statut: "BLOCKED", lu: { ...rechtLu, zeilen: cockpit.pilot.zeilen.map((z) => `${z.baustelle}: ${z.entscheidung}`) },

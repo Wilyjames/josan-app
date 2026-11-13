@@ -6,7 +6,7 @@ import { menueZentrale, zentraleZiel } from "../../modules/gemeinsam/zentralen.j
 import { gruppenZaehler, menueZaehler } from "../../lib/menue.js";
 
 const e = (id) => [id, id, ""];
-// Ordre de Wilfrid 08.11 23:52Z : Mitteilungen (msgs) n'est plus un écran de la Zentrale ; Team (showroom) en est la tête. Même mécanisme.
+// Ordre de Proprietaire 08.11 23:52Z : Mitteilungen (msgs) n'est plus un écran de la Zentrale ; Team (showroom) en est la tête. Même mécanisme.
 const NAV = [["KOMMUNIKATION", ["showroom", "wa", "unbest", "durchfuehrung", "antr", "abwesenheiten"].map(e)]];
 const file = { unbest: 7 };
 

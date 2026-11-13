@@ -6,7 +6,7 @@
 //  Alles, was MaPlan als benannte Funktion hat (antworte, wocheOk, saveIst,
 //  upLn, sendProblem, askNotif), kommt über `k` und wird NICHT nachgebaut.
 //
-//  Entscheidungen (cmp/INTERACTIONS.md, Wilfrid 08.11) :
+//  Entscheidungen (cmp/INTERACTIONS.md, Proprietaire 08.11) :
 //   · D1 A : Kann nicht / Problem / Notfall bleiben msgs + Glocke maMeldung.
 //   · D2 A : der Präsenz-Status schreibt state:anwesen (Durchführung) UND
 //     ma_checkin_status (statusMelden) — eine Geste, zwei Magasins.
@@ -20,7 +20,7 @@ import { notificationsRepository } from "../../notifications/repository.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { durchfuehrungRepository } from "../../durchfuehrung/repository.js";
 import { statusMelden as statusMeldenEcht } from "../../antraege/checkinStatus.js";
-import { checkinRef, schichtStartIso } from "../../antraege/logic.js";
+import { checkinRef, schichtStartIso } from "../../antraege/logic.js"; import { abZeit } from "../../maHeute/logic.js";
 import { lnLohnWirkungText, lnNachAbschlussText } from "../../ln/lnMonatSperre.js";
 import { dateiEntfernen } from "../../../lib/files.js";
 import { entfernenAnkuendigen } from "../../../lib/schrumpfRefus.js";
@@ -90,13 +90,13 @@ export async function praesenz({ e, s, week, me, name, mutiereAnwesen, toast, st
   let r;
   try {
     r = await statusMelden({ ref: checkinRef(week, e, me && me.id), status: s,
-      startIso: dd ? schichtStartIso(dd, e.von) : null, baustelle: e.baustelle || null });
+      startIso: dd && (e.von || abZeit(e.uhrzeit)) ? schichtStartIso(dd, e.von || abZeit(e.uhrzeit)) : null, baustelle: e.baustelle || null });   // AUDIT2-1113 A2-ma-04 : « ab 09:00 » → 09:00 ; sans heure, rien n'est mesuré
   } catch (err) { r = { ok: false, fehler: err && err.message }; }
   if (r && !r.ok && r.fehler !== "Demo") toast(tt(r.fehler || "Status nicht gespeichert"), "warn");
 }
 
 /** Sakra meldet sein Team (PR-04) — gleiche Schlüssel wie die Präsenz-Kontrolle. */
-export function sakraMelden({ e, k2, s, d, dd, week, name, anwesen, mutiereAnwesen }) {
+export function sakraMelden({ e, k2, s, d, dd, week, name, anwesen, mutiereAnwesen, toast = null }) { /* AUDIT2-1113 A2-ma-10 : le refus de la Sakra-Meldung (Durchführung) se dit — state:anwesen le disait déjà (App) */ const nichtGespeichert = (err) => { if (err && err.message !== "Demo" && toast) toast(tt("Status nicht gespeichert"), "warn"); };
   const a2 = anwesen && anwesen[k2.id];
   const vorher2 = (a2 && typeof a2 === "object") ? a2 : null;
   mutiereAnwesen(k2.id, { st: s, ts: jetzt(), name, von: "sakra",
@@ -105,7 +105,7 @@ export function sakraMelden({ e, k2, s, d, dd, week, name, anwesen, mutiereAnwes
   durchfuehrungRepository.sakraMeldung({ weekTag: week.tag, bi: e.block, d, pi: k2.pi,
     schichtDatum: dd ? isoDay(dd) : null, baustelle: e.baustelle,
     name: k2.name, melder: name, status: s, vorher: a2 })
-    .catch((err) => console.warn("[ma] Sakra-Meldung", err));
+    .catch((err) => { console.warn("[ma] Sakra-Meldung", err); nichtGespeichert(err); });
 }
 
 /** LN « digital erfasst ✓ ». */

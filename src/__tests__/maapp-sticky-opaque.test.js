@@ -1,5 +1,5 @@
 // ============================================================
-//  16.10.2026 · WILFRID, PHOTO DU TÉLÉPHONE — « Ici ca beugue » : dans
+//  16.10.2026 · PROPRIETAIRE, PHOTO DU TÉLÉPHONE — « Ici ca beugue » : dans
 //  l'app Mitarbeiter, l'en-tête d'écran et les filtres de la Zeiterfassung
 //  (tous deux STICKY) avaient reçu « background:none » par la règle « plus
 //  d'aplats beiges », et le contenu défilait dessous en transparence.

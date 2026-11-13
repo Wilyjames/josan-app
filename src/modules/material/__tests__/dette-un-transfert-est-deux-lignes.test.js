@@ -19,7 +19,7 @@
 //  « le delta s'applique AUX DEUX lignes » — la seconde est une règle neuve
 //  (plafonds pesés des deux côtés, chaîne d'acceptation recalculée derrière)
 //  et une erreur y ÉCRIT du stock ; le refus, lui, ne peut rien casser et il
-//  DIT le fait. Wilfrid absent le 11.11, c'est la voie que je prends.
+//  DIT le fait. Proprietaire absent le 11.11, c'est la voie que je prends.
 //
 //  ET LA PORTE NE DÉBORDE PAS (⑤ ⑥) : une Ausgabe ordinaire et une Rückgabe
 //  ordinaire se corrigent comme avant. Seul le couple se refuse.

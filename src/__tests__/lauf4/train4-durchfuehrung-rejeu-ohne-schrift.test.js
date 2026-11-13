@@ -20,7 +20,7 @@
 //  pas un Wortlaut. L'oracle de la famille des verrous (vt2609-welt :
 //  « aucune ligne acceptée sans rien écrire » dans un mois clos) a compté la
 //  porte comme acceptant sans écrire, et cette famille appartient à la
-//  décision de phase F de Wilfrid. Dans un mois clos, la règle de correction
+//  décision de phase F de Proprietaire. Dans un mois clos, la règle de correction
 //  (korrekturKontext) juge donc AVANT la reconnaissance du no-op : refus ou
 //  porte de service motivée, même pour une répétition.
 // ============================================================

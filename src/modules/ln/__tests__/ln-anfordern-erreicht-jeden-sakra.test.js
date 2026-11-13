@@ -1,5 +1,5 @@
 // ============================================================
-//  26.10.2026 · ORDRE DE WILFRID — « corrige tous les autres modules ».
+//  26.10.2026 · ORDRE DE PROPRIETAIRE — « corrige tous les autres modules ».
 //  BALAYAGE DE FAMILLE (le défaut mesuré le même jour dans
 //  unterkunft/repository.js#entscheidungFesthalten) : une boucle de
 //  destinataires qui pose des avis au MÊME id. La cloche remplace l'entrée de

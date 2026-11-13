@@ -1,7 +1,7 @@
 // ============================================================
 //  SIM5 · KRAFTSTOFF, 4e REGLE — RECONNAITRE UN DOPPELBELEG.
 //
-//  Wilfrid, 22.10 a 23 h 50 : « l application doit avoir un systeme pour
+//  Proprietaire, 22.10 a 23 h 50 : « l application doit avoir un systeme pour
 //  reconnaitre les doppelbeleg.. si un tankbeleg est doppel ca doit
 //  signaler ».
 //
@@ -21,7 +21,7 @@
 //    ③ meme datum+station+betrag+menge -> doublon certain (identite de l'achat)
 //    ④ meme maId + datum + betrag   -> « a verifier » SEULEMENT
 //
-//  POURQUOI `menge` AU RANG ③. Wilfrid propose « meme MA + vehicule + date +
+//  POURQUOI `menge` AU RANG ③. Proprietaire propose « meme MA + vehicule + date +
 //  montant ». Deux pleins du meme montant le meme jour ARRIVENT (un aller, un
 //  retour, deux vehicules). Les memes LITRES a la meme station le meme jour,
 //  non : le prix au litre ferait diverger l'un des deux. Le montant seul
@@ -129,7 +129,7 @@ describe("Doppelbeleg ③ — la ressemblance avertit, elle ne conclut pas", () 
 
   it("⑩ sans AUCUN identifiant — ni salarie ni vehicule lu — le rang NE S'EVALUE PAS", () => {
     // 23.10 — CETTE CLAUSE DISAIT « sans maId », ET C'ETAIT JUSTE TANT QUE LE
-    // SALARIE ETAIT LE SEUL IDENTIFIANT. Depuis que le cas de Wilfrid est tenu
+    // SALARIE ETAIT LE SEUL IDENTIFIANT. Depuis que le cas de Proprietaire est tenu
     // (clause ⑫ ter), le VEHICULE identifie aussi le plein. L'intention, elle,
     // n'a pas bouge d'un pouce et c'est elle que je remesure : ON NE S'APPARIE
     // JAMAIS SUR UN INCONNU. Sans salarie joint ET sans plaque lue, deux Belege
@@ -154,8 +154,8 @@ describe("Doppelbeleg ③ — la ressemblance avertit, elle ne conclut pas", () 
   });
 });
 
-describe("Doppelbeleg ③ bis — LE CAS EXACT QUE WILFRID A NOMME", () => {
-  // Wilfrid, 22.10 a 23 h 50, en proposant le critere : « meme Mitarbeiter +
+describe("Doppelbeleg ③ bis — LE CAS EXACT QUE PROPRIETAIRE A NOMME", () => {
+  // Proprietaire, 22.10 a 23 h 50, en proposant le critere : « meme Mitarbeiter +
   // meme vehicule + meme date + meme montant ». Mon raffinement (les LITRES
   // pour la certitude, `unsicher` qui n'identifie jamais) ne doit JAMAIS
   // pouvoir TAIRE son cas : il vaut au moins un « a verifier ». Cette clause
@@ -170,7 +170,7 @@ describe("Doppelbeleg ③ bis — LE CAS EXACT QUE WILFRID A NOMME", () => {
     const b = doppelBefund(
       beleg({ maId: "milan-alder", dateien: ["a.jpg"], ticket: sonCas() }),
       zwilling({ maId: "milan-alder", dateien: ["b.jpg"], ticket: sonCas() }));
-    expect(b, "le cas de Wilfrid ne doit JAMAIS se taire").not.toBe(null);
+    expect(b, "le cas de Proprietaire ne doit JAMAIS se taire").not.toBe(null);
     expect(b.rang).toBe("aehnlich");
     expect(b.sicher).toBe(false);
   });
@@ -178,7 +178,7 @@ describe("Doppelbeleg ③ bis — LE CAS EXACT QUE WILFRID A NOMME", () => {
   it("⑫ ter SANS le salarie mais avec LE MEME VEHICULE : son cas donne encore « a verifier »", () => {
     // `maId` n'est pas ecrit sur un Beleg (repository.js:713-755) : un appelant
     // qui ne le joint pas rendrait son cas MUET. Or le vehicule, lui, EST sur
-    // le ticket (KENNZEICHEN_RE) — et Wilfrid le nomme. Il identifie donc le
+    // le ticket (KENNZEICHEN_RE) — et Proprietaire le nomme. Il identifie donc le
     // plein a defaut du salarie, SANS jamais fonder une certitude : une plaque
     // lue sur un justificatif de carte carburant n'est pas celle du vehicule
     // conduit, et cela reste vrai.

@@ -138,16 +138,16 @@ const ERWARTET = {
   "Personalakte": "LS– LS– ––– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– ––– e–– ––·",
   // r35 (27.10.2026, 20261029180500) — A4 : sans menu, « e » = la projection Dispo (notation/fuhrpark/verwaltung) ;
   // lohn lit les trois entières (exceptions nommées : schreiben.durchfuehrung, schreiben.abschluss).
-  // DROITS-FUITES B2 (06.11.2026, décision de Wilfrid) : la ligne entière seulement avec dokumente.medizinisch.select ;
+  // DROITS-FUITES B2 (06.11.2026, décision de Proprietaire) : la ligne entière seulement avec dokumente.medizinisch.select ;
   // teamleiter, einsatzleiter, lohn et qm lisent la part « dispo » (tout sauf le médical) et écrivent par elle.
   "Verwaltung (Dossiers, Urlaub, Schulung, PSA)": "LSM LSM eS– eS– e–– e–– e–– e–– e–– LSM eSM e–– e–– e–– e–M e–·",   // QCM B7 b (30.10.2026) : lohn LS– → LSM (menu « Urlaub »)
   "Gesundheit (AU/medizinisch)": "L–M L–M L–– L–– ––– ––– ––– ––– ––– L–M ––– ––– ––– ––– ––Mᵗ ––·",
-  "Lohn (Freigabe, Nachweis, Konfig)": "LSM LSM ––– ––– ––– ––– ––– ––– ––– ––– LSM ––– ––– ––– ––Mᵗ ––·",   // G40 (Wilfrid 09.11, 20261109110000) : einsatzleiter L–M → ––– — l EL ne voit en aucun cas les salaires (remplace Q23)
+  "Lohn (Freigabe, Nachweis, Konfig)": "LSM LSM ––– ––– ––– ––– ––– ––– ––– ––– LSM ––– ––– ––– ––Mᵗ ––·",   // G40 (Proprietaire 09.11, 20261109110000) : einsatzleiter L–M → ––– — l EL ne voit en aucun cas les salaires (remplace Q23)
   "Lohnsätze (Stundensätze je Person)": "LS– LS– ––– ––– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– ––– ––·",
   "€ je Person (Monatsabschluss, Zeitbefunde)": "LS– LS– e–– e–– e–– e–– e–– e–– e–– e–– LS– e–– e–– e–– e–– e–·",
   // 27.10.2026 A12 (coordination) : qm lit l'agrégat state:lohnkosten (personalkosten.select rendu).
-  "Lohnkosten (aggregiert)": "LSM LSM ––– ––– ––– ––– L–M ––– ––– ––– LS– ––– ––– L–– L–M ––·",   // G40 (Wilfrid 09.11) : einsatzleiter L–– → ––– — des euros de salaire, même agrégés
-  "Büro-Stunden": "LS– LS– ––– ––– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– ––– ––·",   // G40 (Wilfrid 09.11) : einsatzleiter L–– → ––– — state:buero est une clé de paie (serrure 13.08) ; l EL ne la lisait que par Q23
+  "Lohnkosten (aggregiert)": "LSM LSM ––– ––– ––– ––– L–M ––– ––– ––– LS– ––– ––– L–– L–M ––·",   // G40 (Proprietaire 09.11) : einsatzleiter L–– → ––– — des euros de salaire, même agrégés
+  "Büro-Stunden": "LS– LS– ––– ––– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– ––– ––·",   // G40 (Proprietaire 09.11) : einsatzleiter L–– → ––– — state:buero est une clé de paie (serrure 13.08) ; l EL ne la lisait que par Q23
   "Kraftstoff": "LsM LsM esM es– e–– e–– e–– LsM es– es– LsM e–– es– e–– e–M es·",
   "Fuhrpark (Führerscheine, Protokolle)": "LSM LSM e–– LSM e–– L–M e–– L–M LSM LSM L–– e–– e–– e–– L–M es·",
   "Notation (Bewertungen, Stellungnahmen)": "LSM LSM LSM LSM e–– e–– e–– e–– e–– e–– LS– e–– e–– e–– L–M es·",

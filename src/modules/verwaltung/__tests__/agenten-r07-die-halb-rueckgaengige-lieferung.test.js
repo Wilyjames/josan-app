@@ -67,7 +67,7 @@ describe("R07 · supprimer une Bestellung livrée", () => {
   });
 
   // Q52, 02.09.2026, agents — RÉPARÉ : la mesure disait « dix paires restent au
-  // Bestand, sans aucune ligne pour les payer ». Décision de Wilfrid : la
+  // Bestand, sans aucune ligne pour les payer ». Décision de Proprietaire : la
   // suppression défait les DEUX gestes de la livraison, le stock comme le coût.
   it("MESURE — l'état exact APRÈS la suppression : zéro paire, zéro euro", async () => {
     const { a, b } = await livrer();

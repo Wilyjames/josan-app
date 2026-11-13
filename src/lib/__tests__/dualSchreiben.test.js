@@ -38,7 +38,7 @@ describe("dualSchreiben (miroir tables COUPÉ par défaut — rollback 24.07)", 
 
 // ============================================================
 //  Écho de nos propres écritures (correctif SAISIE 24.07)
-//  Wilfrid : « quand on ecrit par exemple le nom d un chantier ou son adresse
+//  Proprietaire : « quand on ecrit par exemple le nom d un chantier ou son adresse
 //  ca beugue..les ecriture beugent ».
 //  Cause : le temps réel renvoie NOS PROPRES écritures ; l'app relisait alors
 //  le serveur et remplaçait l'écran par la version d'AVANT les dernières

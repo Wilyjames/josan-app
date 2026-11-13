@@ -168,7 +168,7 @@ Le releve complet des lecteurs de `zweitfunktion` hors bancs confirme qu'aucun n
 | Sakra | `src/lib/lohn.js:672` `isSakraEinsatz` |
 | Excel et serialisation | `src/lib/excel.js:54`, `:155`, `:170`, `src/lib/woche.js:221`, `src/data/repositories/planung.js:187` et `:245` |
 
-Le revers a nommer : le Funktionszusatz de la SECONDE fonction n'est jamais paye. C'est conforme a la decision citee, mais ce n'est ecrit nulle part a l'ecran de paie ; inconnu si Wilfrid veut que le bulletin le dise.
+Le revers a nommer : le Funktionszusatz de la SECONDE fonction n'est jamais paye. C'est conforme a la decision citee, mais ce n'est ecrit nulle part a l'ecran de paie ; inconnu si Proprietaire veut que le bulletin le dise.
 
 Banc existant : `src/__tests__/zweitfunktion-eine-person-zwei-funktionen.test.js`.
 
@@ -505,7 +505,7 @@ Un mot de prudence sur le sens de ce constat : envoyer une adresse a un geocodeu
 
 ---
 
-## Ce qui reste a trancher par Wilfrid
+## Ce qui reste a trancher par Proprietaire
 
 Voici les questions que ce releve ne peut pas trancher seul, parce qu'elles engagent une regle de maison et non un defaut de code.
 

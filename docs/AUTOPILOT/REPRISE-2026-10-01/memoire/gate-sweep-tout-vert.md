@@ -12,7 +12,7 @@ metadata:
 
 Mesure par module : `node <scratchpad>/plan.mjs <module>` (vide = zéro).
 
-**Why:** ordre de Wilfrid « GATE SWEEP doit être corrigé et tout vert ». Les gardes ne s'affaiblissent jamais : chaque tolérance du moteur est LUE dans le code (jamais déclarée), et chaque banc qui mesure une décision contraire gagne (on rend le correctif et on trouve la forme honnête).
+**Why:** ordre de Proprietaire « GATE SWEEP doit être corrigé et tout vert ». Les gardes ne s'affaiblissent jamais : chaque tolérance du moteur est LUE dans le code (jamais déclarée), et chaque banc qui mesure une décision contraire gagne (on rend le correctif et on trouve la forme honnête).
 
 **How to apply :**
 - Canaux ajoutés au moteur le 23.09 (tous vérifiés) : G4 procès-verbal, G5 `@grund-am-schirm <fichier>` (bouton mort OU `eingabe.pflicht` + l'écran appelle cette porte), G6 archive (`archiviert: true`, sans filter), G7 sa propre marque de lecture, G8 retrait de cloche par l'émetteur (§11.1), N4 réponse à une cloche, N6 refus d'un Vorschlag machine (banc S16 ⑧), D2 `unveraendert` (K1690), D3 seule écriture = ligne de journal, D4 clé entière remplacée par la valeur reçue, D5 Ablösung (`ersetztDurch`), P5 primitif de la couche data dont chaque appelant journalise le domaine ; cartes lues dans les définitions : validateurs de motif (`xxxFehler`), prédicats `darfXxx`, cloches locales (`materialMelden`) ; table `backends[…]` suivie vers kv/demo seulement (`tables` = serveur, hors portée).

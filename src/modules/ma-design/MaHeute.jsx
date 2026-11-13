@@ -27,7 +27,7 @@ import { startKw } from "../../lib/smart/startseite.js";
 import { heuteSchichten, heuteHauptSchicht, schichtPhase, wocheMoSo, alleszurSchichtZeilen, aufgabenGruppieren,
   aufgabenRing, fristHeuteZahl, fgDerSchicht } from "../maHeute/logic.js";
 import { fahrgemeinschaftenRepository } from "../fahrgemeinschaft/repository.js";
-import { isoDay } from "../../lib/dates.js";
+import { isoDay } from "../../lib/dates.js"; import { heuteAntraegeLesen } from "./heuteAntraege.js"; import { buildAbsences, isAbsent } from "../../lib/woche.js";   // A2-ma-15
 import { useHeuteAufgaben } from "../maHeute/aufgabenQuellen.js";
 import { useMaBaustellen, useSchichtUnread } from "../chat/hooks.js";
 import { useSonstigeAntraege } from "../antraege/hooks.js";
@@ -103,7 +103,7 @@ function CheckinKnopf({ me, schicht, nurLesen, toast, phase, jetzt = null }) {
     onClick={() => checkinAusfuehren({ sa, me, schicht, nurLesen, tagFehler, toast })}>📍 {tt("Ich bin vor Ort")}</button>;
 }
 
-export function HeldSchicht({ schicht, jetzt, me, nurLesen = false, toast = null, zuUnterschrift = null, onUnterschrift = null, onFahrgemeinschaft = null, onChat = null, fgText = "", anr = "" }) {
+export function HeldSchicht({ schicht, jetzt, me, nurLesen = false, toast = null, zuUnterschrift = null, zuWartet = 0, onUnterschrift = null, onFahrgemeinschaft = null, onChat = null, fgText = "", anr = "" }) {
   const ph = schichtPhase(schicht, jetzt);
   const kick = ph.phase === "vor" ? (ph.minuten != null && ph.minuten <= 180 ? `${tt("Beginn in")} ${dauer(ph.minuten)}` : tt("Heute im Einsatz"))
     : ph.phase === "laeuft" ? `${tt("Läuft")} · ${tt("noch")} ${dauer(ph.minuten || 0)}` : tt("Schicht beendet");
@@ -126,7 +126,7 @@ export function HeldSchicht({ schicht, jetzt, me, nurLesen = false, toast = null
       <div className="mx-acts">
         {ph.phase === "nach" && typeof zuUnterschrift === "number" ? (zuUnterschrift > 0
           ? (onUnterschrift ? <button type="button" className="mx-btn gold" data-anker="heute.zur-unterschrift" onClick={onUnterschrift}><Ic n="pen" />{tt("Zur Unterschrift")} · {zuUnterschrift}</button> : null)
-          : <span className="mx-btn here" data-anker="heute.zur-unterschrift"><Ic n="check" />{tt("Alles unterschrieben")}</span>) : null}
+: zuWartet > 0 ? null   /* AUDIT2-1113 A2-ma-18 : sa signature reste due (zone « wartet ») — pas de coche verte */           : <span className="mx-btn here" data-anker="heute.zur-unterschrift"><Ic n="check" />{tt("Alles unterschrieben")}</span>) : null}
         {ph.phase !== "nach" || schicht.vortag ? <CheckinKnopf me={me} schicht={schicht} nurLesen={nurLesen} toast={toast} phase={ph.phase} jetzt={jetzt} /> : null}
         {route && ph.phase !== "nach" ? <a className="mx-btn glass" data-anker="heute.route" href={route} target="_blank" rel="noreferrer"><Ic n="route" />{tt("Route")}</a> : null}
         {/* Téléphone, vor : check-in + Route, puis le Chat seul sur la ligne suivante (heute-vor.png) ;
@@ -444,7 +444,7 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
   const meId = (q && q.me && q.me.id) || "";
   const daten = q ? q.data : null;
   const minute = Math.floor(zeit.getTime() / 60000);
-  const gerechnet = useMemo(() => (daten ? heuteSchichten(daten, name, meId, new Date(minute * 60000)) : []), [daten, name, meId, minute]);
+  /* AUDIT2-1113 A2-ma-15 : un jour d'absence ACCORDÉE (Urlaub, Krank — buildAbsences, la même table que le Plan « abwesend »), */ /* Heute ne montre pas la Schicht (ni « Ich bin vor Ort », ni PSA « vor Beginn »). Liste illisible : rien n'est retiré. */ const [antraegeH, setAntraegeH] = useState(null); useEffect(() => { let ok = true; heuteAntraegeLesen().then((l) => { if (ok) setAntraegeH(Array.isArray(l) ? l : null); }, () => {}); return () => { ok = false; }; }, [daten]); const absH = useMemo(() => (antraegeH ? buildAbsences(antraegeH) : null), [antraegeH]); const gerechnet = useMemo(() => (daten ? heuteSchichten(daten, name, meId, new Date(minute * 60000)).filter((s) => !(absH && s.dd && isAbsent(absH, name, s.dd))) : []), [daten, name, meId, minute, absH]);
   const heute = V.heute || gerechnet;
   const s0 = heuteHauptSchicht(heute, zeit);
   const ph = s0 ? schichtPhase(s0, zeit) : null;
@@ -466,9 +466,9 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
   const liste = s0 || !Array.isArray(alle) ? alle : alle.filter((z) => !(z && ((z.id === "unterschreiben" && zuKarte) || (z.id === "unterweisung" && aushangKarte))));
   const fgQ = RQ.useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste() });
   const fgS = s0 ? fgDerSchicht(fgQ.data, { maId: meId, name, datum: isoDay(s0.dd instanceof Date && !isNaN(s0.dd) ? s0.dd : zeit), baustelle: s0.baustelle }) : null;
-  const fgText = V.fgText || (fgS ? (fgS.binFahrer ? tt("Fahrgemeinschaft: du fährst") : `${tt("Fahrgemeinschaft")}: ${(fgS.fg.fahrer && fgS.fg.fahrer.name) || "—"} ${tt("fährt")}`) : "");
+  const fgText = V.fgText || (fgS ? (fgS.abgesagt && !fgS.binFahrer ? `${tt("Fahrgemeinschaft")}: ${tt("abgesagt")}` : fgS.binFahrer ? tt("Fahrgemeinschaft: du fährst") : `${tt("Fahrgemeinschaft")}: ${(fgS.fg.fahrer && fgS.fg.fahrer.name) || "—"} ${tt("fährt")}`) : "");
   const zuListe = zurUnterschrift && zurUnterschrift.gemessen ? zurUnterschrift.liste.filter((d) => d.art === ZU_ART.UNTERSCHREIBEN) : [];
-  // audit 11.11 : l'id d'abord, la Baustelle en repli (mappeSchicht.js) — deux Schichten du jour sur la même Baustelle.
+const zuWartetN = zurUnterschrift && zurUnterschrift.gemessen ? zurUnterschrift.liste.filter((d) => d && d.art === ZU_ART.WARTET).length : 0;   /* A2-ma-18 */   // audit 11.11 : l'id d'abord, la Baustelle en repli (mappeSchicht.js) — deux Schichten du jour sur la même Baustelle.
   const ms = mappeSchichtVon(q && q.mappe, s0);
   // Schicht-Chat (heute-*.png « 3 ») : les non-lus du fil de CETTE Schicht, comme la pastille Team les compte
   // (useMaBaustellen + useSchichtUnread) ; en vue empruntée (nurLesen), rien n'est lu.
@@ -481,7 +481,7 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
   const nurLesen = !!(q && q.nurLesen);
 
   const held = s0
-    ? <HeldSchicht schicht={s0} jetzt={zeit} me={q.me} nurLesen={nurLesen} toast={q.toast} zuUnterschrift={zurUnterschrift && zurUnterschrift.gemessen ? zuListe.length : null}
+    ? <HeldSchicht schicht={s0} jetzt={zeit} me={q.me} nurLesen={nurLesen} toast={q.toast} zuUnterschrift={zurUnterschrift && zurUnterschrift.gemessen ? zuListe.length : null} zuWartet={zuWartetN}
       onUnterschrift={zuZeigen} onFahrgemeinschaft={q.onSchicht} onChat={q.onChat ? () => q.onChat(s0) : null} fgText={fgText} anr={ms && ms.einsatz ? ms.einsatz.anr : ""} />
     : <HeldFrei jetzt={zeit} naechste={naechste} onPlan={onPlan}
       fristHeute={fristHeuteZahl({ aufgaben: liste, fuerDich: null, gelesen, jetzt: zeit })} />;

@@ -1,5 +1,5 @@
 // ============================================================
-//  KRAFTSTOFF, 4e REGLE DE WILFRID — RECONNAITRE UN DOPPELBELEG.
+//  KRAFTSTOFF, 4e REGLE DE PROPRIETAIRE — RECONNAITRE UN DOPPELBELEG.
 //
 //  « l application doit avoir un systeme pour reconnaitre les doppelbeleg..
 //  si un tankbeleg est doppel ca doit signaler » (22.10, 23 h 50).
@@ -23,7 +23,7 @@
 //    ③ `einkauf`  meme datum + station + betrag + MENGE
 //    ④ `aehnlich` meme maId + datum + betrag — « A VERIFIER », jamais certain
 //
-//  POURQUOI `menge` AU RANG ③. Wilfrid propose « meme Mitarbeiter + meme
+//  POURQUOI `menge` AU RANG ③. Proprietaire propose « meme Mitarbeiter + meme
 //  vehicule + meme date + meme montant ». Deux pleins du meme montant le meme
 //  jour ARRIVENT (un aller, un retour, deux vehicules). Les memes LITRES a la
 //  meme station le meme jour, non : le prix au litre ferait diverger l'un des
@@ -127,15 +127,15 @@ export function doppelBefund(a, b) {
     return { rang: best.rang, sicher: true, felder: best.felder,
       grund: DOPPEL_GRUND[best.rang], andere: b, ticket: best.y };
 
-  // ④ LA RESSEMBLANCE — LE CAS QUE WILFRID A NOMME, et il ne doit jamais se
+  // ④ LA RESSEMBLANCE — LE CAS QUE PROPRIETAIRE A NOMME, et il ne doit jamais se
   //    taire : « meme Mitarbeiter + meme vehicule + meme date + meme montant ».
   //
   //    QUI identifie le plein : le SALARIE quand l'appelant le joint, ou LE
   //    VEHICULE quand le ticket le porte. `maId` n'est pas ecrit sur un Beleg
-  //    (repository.js:713-755) : s'en tenir a lui rendrait le cas de Wilfrid
+  //    (repository.js:713-755) : s'en tenir a lui rendrait le cas de Proprietaire
   //    MUET des qu'un appelant ne le joint pas — un banc l'a montre en
   //    rougissant. Le vehicule, lui, EST sur le ticket (KENNZEICHEN_RE), et
-  //    Wilfrid le nomme.
+  //    Proprietaire le nomme.
   //
   //    IL N'EN DEVIENT PAS UNE CERTITUDE POUR AUTANT : une plaque lue sur un
   //    justificatif de carte carburant n'est pas celle du vehicule conduit.

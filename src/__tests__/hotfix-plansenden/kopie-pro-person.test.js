@@ -2,7 +2,7 @@
 //  07.11.2026 · HOTFIX « PLAN SENDEN » — LA COPIE ENVOYÉE RESTE VALIDE,
 //  ET LE JUGE EST PAR PERSONNE.
 //
-//  WORTLAUT (Wilfrid, 07.11) : « la modification ne doit pas effacer ce qui
+//  WORTLAUT (Proprietaire, 07.11) : « la modification ne doit pas effacer ce qui
 //  avait deja ete envoyer anterieurement...tant que la modification n es pas
 //  envoyer...ce qui a ete envoyer anterieurement reste valide...et le plan
 //  senden n envoie que la modification » ; « un änderung sans plan senden

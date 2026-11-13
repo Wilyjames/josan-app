@@ -100,7 +100,7 @@ function GruppeZeile({ an, onWahl, info, tab = false }) {
     <button type="button" className={"dt-zeile dt-gruppe-zeile" + (an ? " an" : "")} onClick={() => onWahl(GRUPPE_ID)} aria-current={an ? "true" : undefined} data-anker="dispoteam.gruppe.zeile">
       <span className="dt-gruppe-ic" aria-hidden="true"><DtIcon name="team" groesse={22} /></span>
       <span className="dt-zeile-text">
-        {/* 07.11 · Team : le même fil (gruppe:dispo, mêmes membres, mêmes droits), sous le nom voulu par Wilfrid. */}
+        {/* 07.11 · Team : le même fil (gruppe:dispo, mêmes membres, mêmes droits), sous le nom voulu par Proprietaire. */}
         <b className="dt-zeile-name">{tab ? tt("Ganzes Team") : tt("Dispo")} <span className="dt-gruppe-marke">{tt("Gruppe")}</span></b>
         <span className={"dt-zeile-profil dt-vorschau" + (info.ungelesen > 0 ? " dt-neu" : "")}>{v ? (v.fromName ? v.fromName.split(" ")[0] + ": " : "") + (v.text || v.titel || "") : tab ? tt("Alle in der Disposition sehen alles") : tt("Die ganze Disposition")}</span>
       </span>

@@ -1,0 +1,90 @@
+// ============================================================
+//  T51 · W3 — LE REGISTRE « NACHTRÄGE » DU TRACKER (SPEC §2.5) : une ligne = un Nachtrag × une position,
+//  colonnes B–O du tableur, « Übersicht je Los », filtres Los / Status / Position, pastille du Los,
+//  groupe « ohne Los » (E16), ligne d'aide (B11). Calcul : ../trackerStatus.js (pur).
+//
+//  LECTURE SEULE dans ce wagon : les gestes du circuit (statut, motif, PDF, Bearbeiten) restent sur les
+//  cartes d'aujourd'hui, juste dessous (ProjekteBereich) — une seule porte par geste. La saisie de la
+//  Menge genehmigt à la décision attend que la commande de src/lib la transmette (FAUTE à A.chef-lib,
+//  docs/T51-W3-PLAN.md §3.3) ; d'ici là, la Menge accordée affichée = la Menge demandée (E4).
+//  AUS (read_from["projekte:nachtrag_tracker"] absent) : ProjekteBereich ne le monte pas ; `an={false}` : rien.
+// ============================================================
+import { useMemo, useState } from "react";
+import { tt } from "../../../i18n.js"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de liste native
+import {
+  TRACKER_WOERTER, TRACKER_HILFE, appStatusWort,
+  registerZeilen, uebersichtJeLos, registerFiltern,
+} from "../trackerStatus.js";
+
+const eur = (x) => (x == null ? "—" : (+x).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €");
+const zahl = (x) => (x == null ? "" : (+x).toLocaleString("de-DE", { maximumFractionDigits: 3 }));
+const tag = (ts) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(ts || "")); return m ? `${m[3]}.${m[2]}.${m[1]}` : ""; };
+
+export default function TrackerRegister({ projekt, nachtraege = [], an = true }) {
+  const ein = an !== false;   // la garde de l'interrupteur est au montage (ProjekteBereich)
+  const lose = useMemo(() => (projekt && projekt.lose) || [], [projekt]);
+  const mwstSatz = projekt && projekt.mwstSatz != null ? projekt.mwstSatz : null;   // W6 (Parameter) ; sans taux : pas de brutto
+  const [filter, setFilter] = useState({ losId: "", wort: "", position: "", stornierteZeigen: false });
+  const zeilen = useMemo(() => registerZeilen(nachtraege, lose, { mwstSatz }), [nachtraege, lose, mwstSatz]);
+  if (!ein) return null;
+  const uebersicht = uebersichtJeLos(zeilen, lose, { mwstSatz });
+  const sichtbar = registerFiltern(zeilen, filter);
+  const positionen = [...new Set(zeilen.map((z) => z.position))].sort();
+  const mitBrutto = mwstSatz != null;
+  const setF = (p) => setFilter((f) => ({ ...f, ...p }));
+  return (
+    <div className="kf-item" data-tracker="register">
+      <b className="kf-item-t">{tt("Nachträge — Register")}</b>
+      <div className="tbl-wrap">
+        <table className="tbl" data-tracker="uebersicht"><thead><tr>
+          <th>{tt("Los")}</th><th>{tt("beantragt offen (Anz.)")}</th><th>{tt("genehmigt (Anz.)")}</th><th>{tt("abgelehnt (Anz.)")}</th>
+          <th>{tt("Beantragt offen netto")}</th><th>{tt("Genehmigt netto")}</th>{mitBrutto && <th>{tt("Genehmigt brutto")}</th>}<th>{tt("Nachträge · Positionen")}</th>
+        </tr></thead><tbody>
+          {uebersicht.map((g) => (
+            <tr key={g.losId || "__ohne"} data-los={g.losId || "__ohne"}>
+              <td>{g.los}</td><td>{g.beantragtOffen}</td><td>{g.genehmigt}</td><td>{g.abgelehnt}</td>
+              <td>{eur(g.beantragtOffenNetto)}</td><td>{eur(g.genehmigtNetto)}</td>{mitBrutto && <td>{eur(g.genehmigtBrutto)}</td>}
+              <td>{g.nachtraege} · {g.positionen}</td>
+            </tr>))}
+        </tbody></table>
+      </div>
+      <div className="kf-item-z no-print">
+        <label className="lbl">{tt("Los")}
+          <JosanWahl className="inp" value={filter.losId} onChange={(e) => setF({ losId: e.target.value })}>
+            <option value="">{tt("alle")}</option>
+            {lose.map((l) => <option key={l.id} value={l.id}>{uebersicht.find((g) => g.losId === l.id)?.los || l.id}</option>)}
+            {zeilen.some((z) => !z.losId) && <option value="__ohne">{tt("ohne Los")}</option>}
+          </JosanWahl></label>
+        <label className="lbl">{tt("Status")}
+          <JosanWahl className="inp" value={filter.wort} onChange={(e) => setF({ wort: e.target.value })}>
+            <option value="">{tt("alle")}</option>
+            {TRACKER_WOERTER.map((w) => <option key={w} value={w}>{tt(w)}</option>)}
+          </JosanWahl></label>
+        <label className="lbl">{tt("Position")}
+          <JosanWahl className="inp" value={filter.position} onChange={(e) => setF({ position: e.target.value })}>
+            <option value="">{tt("alle")}</option>
+            {positionen.map((p) => <option key={p} value={p}>{p}</option>)}
+          </JosanWahl></label>
+        <label className="lbl"><input type="checkbox" checked={filter.stornierteZeigen} onChange={(e) => setF({ stornierteZeigen: e.target.checked })} /> {tt("stornierte zeigen")}</label>
+      </div>
+      <div className="tbl-wrap">
+        <table className="tbl" data-tracker="zeilen"><thead><tr>
+          <th>{tt("Los")}</th><th>{tt("NT-Nr.")}</th><th>{tt("Position")}</th><th>{tt("Kurztext")}</th><th>{tt("Preis €")}</th>
+          <th>{tt("Menge beantragt")}</th><th>{tt("Betrag beantragt netto")}</th><th>{tt("beantragt am")}</th><th>{tt("Status")}</th>
+          <th>{tt("Menge genehmigt")}</th><th>{tt("genehmigt am")}</th><th>{tt("Betrag genehmigt netto")}</th>{mitBrutto && <th>{tt("Budget-Wirkung brutto")}</th>}<th>{tt("Bemerkung")}</th>
+        </tr></thead><tbody>
+          {sichtbar.map((z) => (
+            <tr key={z.schluessel} data-zeile={z.schluessel} data-wort={z.wort || "storniert"}>
+              <td><span className={"kf-chip " + z.farbe}>{z.los}</span></td>
+              <td>{z.nr}{z.nrKunde ? ` · ${z.nrKunde}` : ""}</td><td>{z.position}</td><td>{z.kurztext}</td><td>{z.preis == null ? "—" : eur(z.preis)}</td>
+              <td>{zahl(z.mengeBeantragt)}</td><td>{eur(z.betragBeantragt)}</td><td>{tag(z.beantragtAm)}</td>
+              <td title={appStatusWort(z.status)}>{z.wort ? tt(z.wort) : ""}{z.unter ? <span className="fns"> ({tt(z.unter)})</span> : null}</td>
+              <td className={z.mengeFehlt ? "rot" : undefined} data-menge-fehlt={z.mengeFehlt ? "1" : undefined}>{z.wirkung === "genehmigt" ? (z.mengeFehlt ? tt("fehlt") : zahl(z.mengeGenehmigt)) : ""}</td>
+              <td>{tag(z.genehmigtAm)}</td><td>{eur(z.betragGenehmigt)}</td>{mitBrutto && <td>{eur(z.brutto)}</td>}<td>{z.bemerkung}</td>
+            </tr>))}
+        </tbody></table>
+      </div>
+      <div className="hint">{tt(TRACKER_HILFE)}</div>
+    </div>
+  );
+}

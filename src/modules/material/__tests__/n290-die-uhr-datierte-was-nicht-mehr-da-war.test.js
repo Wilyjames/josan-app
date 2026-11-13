@@ -34,7 +34,7 @@
 //  `BaustellenPostfach`, et deux lectures du monolithe `legacy/App.jsx`.
 //
 //  LE SOLL N'EST PAS TIRÉ DU CODE CORRIGÉ :
-//   · Wortlaut 137 (Wilfrid) : « il doit pouvoir suivre tt ces materiel en
+//   · Wortlaut 137 (Proprietaire) : « il doit pouvoir suivre tt ces materiel en
 //     temps reel … stock restant au Lager mis à jour à chaque mouvement » —
 //     un suivi TEMPS RÉEL décrit ce qui est, pas ce qui fut ;
 //   · la phrase de l'écran elle-même : « <menge> draußen · seit <date> » —

@@ -9,7 +9,7 @@ import "./team-b2.css"; // palette MA (ma-app.js, déjà dans la feuille de la m
 import TeamGruppe from "./TeamGruppe.jsx";
 import { TeamB2Icon } from "./teamB2Icons.jsx";
 import { useMaGruppe, NICHT_IN_ANSICHT } from "./useMaGruppe.js";
-import { teamNamen, nameFuer } from "../dispoteam/komm/teamNamen.js";   // HOTFIX 10.11 (Wilfrid : « chez les Mitarbeiter, ça prend toujours l'e-mail ») : noms complets (112400/112500)
+import { teamNamen, nameFuer } from "../dispoteam/komm/teamNamen.js";   // HOTFIX 10.11 (Proprietaire : « chez les Mitarbeiter, ça prend toujours l'e-mail ») : noms complets (112400/112500)
 import TeamSakra, { NUR_LESEN_SENDEN } from "./TeamSakra.jsx";
 import { maSakraAnsicht } from "./maSakraAnsicht.js";
 import { useSakraKanal } from "../ln/hooks.js";
@@ -66,7 +66,7 @@ function GruppeSchirm({ id, nurLesen, server, jetzt, onZurueck }) {
     setLaeuft(nid);
     try {
       const r = await bestaetigen(nid);
-      setGrund(r.ok ? null : r.grund);
+      setGrund(r.ok ? (r.grund || null) : r.grund);   // FAUTE-A2-modules-10 : « Bestätigt — Ansicht nicht aktualisiert » quand la relecture manque
     } catch {
       setGrund("Bestätigung fehlgeschlagen. Bitte erneut versuchen.");
     } finally { setLaeuft(null); }

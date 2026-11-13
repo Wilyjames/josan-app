@@ -51,7 +51,7 @@
 //     points ouverts qu elle a lus — c est un resultat honnete, pas un
 //     silence.
 //
-//  ⑤  CE QUE CE LOT S INTERDIT (ordre de Wilfrid du 13.09, « ne pas effacer
+//  ⑤  CE QUE CE LOT S INTERDIT (ordre de Proprietaire du 13.09, « ne pas effacer
 //     les donnees de test »). Le staging porte la campagne VT2609 : quinze
 //     Mitarbeiter, sept Baustellen, des Schichten, des Leistungsnachweise et
 //     des DECISIONS DE PAIE jouees sur quatorze jours. Une recette a le droit
@@ -1534,7 +1534,7 @@ export const GESTE = {
     lu.frage_felder = boite.felder;
     if (!boite.boite) {
       return { statut: "FAIL", lu,
-        grund: "couper un salaire n a ouvert AUCUNE boite « Vom Lohn abziehen? » : la regle (1) de Wilfrid du 04.09 (LohnabzuegeTab.jsx l.336-349) n est plus tenue" };
+        grund: "couper un salaire n a ouvert AUCUNE boite « Vom Lohn abziehen? » : la regle (1) de Proprietaire du 04.09 (LohnabzuegeTab.jsx l.336-349) n est plus tenue" };
     }
     if (boite.abgebrochen) {
       return { statut: "FAIL", lu, grund: `${boite.grund} (rien n a ete ecrit : la boite a ete fermee par « Abbrechen »)` };
@@ -2052,7 +2052,7 @@ export const GESTE = {
   //  PRECONDITION : personne aujourd hui — il faudrait que la clôture accepte
   //  un motif (comme la reouverture l exige deja), ou qu un mois de rebut,
   //  sans consequence sur la campagne, soit designe. La decision appartient a
-  //  Wilfrid (docs/AUTOPILOT/VT2609/BE-BEFUNDE/offene-anker.json).
+  //  Proprietaire (docs/AUTOPILOT/VT2609/BE-BEFUNDE/offene-anker.json).
   //
   //  ET SI LE MOIS DE L HORLOGE EST TROUVE DEJA CLOS (une cloture posee par
   //  une recette — la campagne, elle, n arrete jamais le mois courant), cette
@@ -2097,7 +2097,7 @@ export const GESTE = {
         grund: `${kandidaten.length} mois offre(nt) « 🔒 Monat schließen » (${kandidaten.map((m) => m.monat).join(", ")}), ET AUCUN N EST TOUCHE. `
           + "(a) CE QUE LE « REFAIRE » ECRIRAIT DE NEUF : `abschluss/repository.js#schliessen` archive « endgueltig » le livre du mois de CHAQUE Abteilung (`dokumentationRepository.monatArchivieren`) et sonne deux cloches (`dispo:chefin`, `dispo:lohn`) ; `oeffnen` ne desarchive rien. Fermer PUIS rouvrir n est donc pas un retour, c est une ecriture NEUVE et irreversible sur un objet de la CAMPAGNE. "
           + "(b) PRECONDITION QUI RENDRAIT LE GESTE JOUABLE : un mois marque par ce lot dans un texte VISIBLE — elle n est pas atteignable, la boite de clôture ne demande que le mot « SCHLIESSEN » (MonatsAbschluss.jsx l.171-186), aucun motif, la clôture n ecrit donc NULLE PART le nom du lot. "
-          + "(c) QUI POSERAIT CETTE PRECONDITION : personne aujourd hui — decision de Wilfrid (docs/AUTOPILOT/VT2609/BE-BEFUNDE/offene-anker.json). RIEN N A ETE FERME PAR CETTE EXECUTION." };
+          + "(c) QUI POSERAIT CETTE PRECONDITION : personne aujourd hui — decision de Proprietaire (docs/AUTOPILOT/VT2609/BE-BEFUNDE/offene-anker.json). RIEN N A ETE FERME PAR CETTE EXECUTION." };
     }
     const offen = monate.filter((m) => m.panel && !m.panel.geschlossen);
     return { statut: "BLOCKED", lu,
@@ -2133,7 +2133,7 @@ export const GESTE = {
   //  reouverture n efface de la photo gardee (repository.js l.302-391,
   //  « La photo RESTE ») ; (b) PRECONDITION : un mois marque par ce lot dans
   //  un texte VISIBLE — meme constat que l ancre voisine, la boite ne
-  //  demande que le mot « SCHLIESSEN », aucun motif ; (c) DECISION : Wilfrid
+  //  demande que le mot « SCHLIESSEN », aucun motif ; (c) DECISION : Proprietaire
   //  (docs/AUTOPILOT/VT2609/BE-BEFUNDE/offene-anker.json).
   //
   //  ET SI LE MOIS DE L HORLOGE EST TROUVE DEJA CLOS, elle le REPARE (le
@@ -2172,7 +2172,7 @@ export const GESTE = {
         grund: `${kandidaten.length} mois offre(nt) « 🔒 Trotzdem schließen » (${kandidaten.map((m) => `${m.monat} : ${m.panel.offen_gesamt} point(s) ouvert(s) [${m.panel.offene_punkte.join(", ")}]`).join(" · ")}), ET AUCUN N EST TOUCHE. `
           + "(a) CE QUE LE « REFAIRE » ECRIRAIT DE NEUF : `abschluss/repository.js#schliessen` archive « endgueltig » le livre du mois de CHAQUE Abteilung (`dokumentationRepository.monatArchivieren`), pose `erzwungen: true` et la note « ⚠ Beim Schließen waren noch N Punkte offen », et sonne deux cloches — `oeffnen` ne desarchive rien, ne retire pas la note de la photo gardee, et remet seulement le statut a « offen ». "
           + "(b) PRECONDITION QUI RENDRAIT LE GESTE JOUABLE : un mois marque par ce lot dans un texte VISIBLE — la boite « Trotzdem schließen » ne demande que le mot « SCHLIESSEN » (MonatsAbschluss.jsx l.171-186), aucun motif. "
-          + "(c) QUI POSERAIT CETTE PRECONDITION : personne aujourd hui — decision de Wilfrid (docs/AUTOPILOT/VT2609/BE-BEFUNDE/offene-anker.json). RIEN N A ETE FERME PAR CETTE EXECUTION." };
+          + "(c) QUI POSERAIT CETTE PRECONDITION : personne aujourd hui — decision de Proprietaire (docs/AUTOPILOT/VT2609/BE-BEFUNDE/offene-anker.json). RIEN N A ETE FERME PAR CETTE EXECUTION." };
     }
     return { statut: "BLOCKED", lu,
       grund: "aucun mois ouvert ne porte de point reste ouvert : l ecran n offre nulle part « 🔒 Trotzdem schließen » (.kf-beleg-row button.btn-ghost:not(.sm)). "
@@ -2779,7 +2779,7 @@ export const SAAT = {
 // ============================================================
 //  24.09.2026 — LA SEQUENCE FINALE (JOSAN_V10_SCHLUSSSEQUENZ=spielen).
 //
-//  ORDRE DE WILFRID (24.09) : « fais tout pour avoir 100 % ». L ordre du
+//  ORDRE DE PROPRIETAIRE (24.09) : « fais tout pour avoir 100 % ». L ordre du
 //  13.09 est leve pour UNE fenetre, staging seulement : photo A, gestes
 //  irreversibles, restauration de A (be-schluss.mjs, BE-SCHLUSS.md). Dans
 //  cette fenetre, ce que ce lot refusait « par conception » devient jouable,

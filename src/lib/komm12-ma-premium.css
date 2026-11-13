@@ -1,6 +1,6 @@
 /* ============================================================
    09.11.2026 · KOMM-12 — TEAM CÔTÉ MITARBEITER, MÊME DIRECTION QUE TEAM DISPO.
-   Ordre direct de Wilfrid (« relance tout, tu dois tout traiter, n'oublie rien » ; « Team mobile pour
+   Ordre direct de Proprietaire (« relance tout, tu dois tout traiter, n'oublie rien » ; « Team mobile pour
    collaborateur doit être également fix » ; « où sont les couleurs … le 95 % transparent des gradients
    multicolores ? » ; « enlève ce rectangle marron autour de Chats / Für dich »).
    Feuille À PART : aucun fichier de MA-13 n'est touché (ma-app.js, maTeamB1/B2, palette-zu-modul.cjs).
@@ -80,13 +80,13 @@
   background:linear-gradient(145deg,color-mix(in srgb,var(--kc,var(--mx-gold)) 26%,var(--flaeche)),color-mix(in srgb,var(--kc,var(--mx-gold)) 10%,var(--flaeche)))}
 [data-theme=dark] .maapp.maapp .mx-sheet.on .mx-x{box-shadow:inset 0 0 0 1px color-mix(in srgb,#fff 12%,transparent)}
 
-/* ---- 7 · « rien de figé, tout défile » (la règle de Wilfrid pour Team Dispo, ici côté Mitarbeiter) : sur l'écran Team,
+/* ---- 7 · « rien de figé, tout défile » (la règle de Proprietaire pour Team Dispo, ici côté Mitarbeiter) : sur l'écran Team,
    l'en-tête (téléphone : Team · Anträge · cloche · avatar) et le bloc Chats / Für dich (bureau) partent avec la liste.
    Restent fixes, exprès : la barre du bas (navigation) et le bouton « + » (l'action). ---- */
 .maapp.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-top{position:static}
 .maapp.maapp .mx-team-kopfblock,.maapp.maapp .mx-team-dk .mx-team-kopfblock{position:static;box-shadow:none;background:transparent}
 
-/* ---- 8 · le Baustelle du jour mis en exergue (Wilfrid) : sa ligne dans la liste Team porte « Heute », un voile à SA couleur
+/* ---- 8 · le Baustelle du jour mis en exergue (Proprietaire) : sa ligne dans la liste Team porte « Heute », un voile à SA couleur
    (≤ 14 %, comme une ligne choisie), un trait fin arrondi et un halo doux ; au Plan, les noms planifiés mènent au chat privé. ---- */
 .maapp.maapp :is(.mx-team,.mx-team-dk) .mx-trow[data-heute]{position:relative;margin:6px 8px;width:calc(100% - 16px);box-sizing:border-box;border-radius:18px;
   background-image:linear-gradient(105deg,color-mix(in srgb,var(--c,var(--mx-gold)) 12%,transparent) 0%,color-mix(in srgb,var(--tm-name-5,#7a4fb5) 4%,transparent) 62%,color-mix(in srgb,var(--mx-gold) 3%,transparent) 100%);
@@ -110,7 +110,7 @@
 .maapp.maapp .mx-cav:has(>.mx-cav-bild){overflow:hidden;padding:0;background:var(--flaeche)}
 .maapp.maapp .mx-cav>.mx-cav-bild{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
 
-/* ---- 10 · KOMM-12 (Wilfrid : « répondre à un message en particulier ») : le fil avec la Disposition ----
+/* ---- 10 · KOMM-12 (Proprietaire : « répondre à un message en particulier ») : le fil avec la Disposition ----
    la citation en tête de bulle (sans barre de côté : un voile arrondi), « ↩ Antworten » au survol ou quand on touche
    la bulle, le bandeau « Antwort an … » au-dessus de la saisie ; le message cité brille quand on touche la citation. */
 .maapp.maapp :is(.mx-team-dispo,.mx-team-alle,.mx-team-gruppe) .mx-zitat{display:flex;flex-direction:column;gap:2px;width:100%;margin:0 0 var(--sp-1);padding:var(--sp-1) var(--sp-2);border:0;border-radius:var(--sp-2);font:inherit;font-size:var(--mx-fs-sm);text-align:left;color:inherit;background:color-mix(in srgb,currentColor 8%,transparent);cursor:pointer}
@@ -126,7 +126,7 @@
 .maapp.maapp :is(.mx-team-dispo,.mx-team-alle,.mx-team-gruppe) .mx-bm[data-glanz] .mx-bb{box-shadow:0 0 0 3px color-mix(in srgb,var(--mx-gold) 60%,transparent);transition:box-shadow .2s}
 
 /* ============================================================
-   §11 · 09.11.2026 — L'INTÉRIEUR DES FILS COMME UNE MESSAGERIE (Wilfrid, via A : « exactement comme WhatsApp »), côté MA.
+   §11 · 09.11.2026 — L'INTÉRIEUR DES FILS COMME UNE MESSAGERIE (Proprietaire, via A : « exactement comme WhatsApp »), côté MA.
    Mêmes règles que Team Dispo (kommRahmen.css §34) : envoyé vert clair à droite, reçu blanc à gauche, queue sur le premier
    d'une suite, coins 8 px, ombre légère, texte sombre ; heure DANS la bulle en bas à droite ; réactions en pastille sous le
    bord ; citation à barre colorée ; séparateurs et bandeau discrets ; fond doux à motif léger. Jetons --wa-* clair / sombre.
@@ -171,10 +171,10 @@
 .maapp.maapp.maapp.maapp.maapp .mx-chat>.mx-comp>.mx-ib0{color:var(--wa-meta);background:none}
 .maapp.maapp.maapp.maapp.maapp .mx-chat>.mx-comp>.mx-sendb,.maapp.maapp.maapp.maapp.maapp .mx-chat>.mx-comp>.mx-sendb:disabled{width:44px;height:44px;min-width:44px;border:0;border-radius:50%;background:var(--wa-knopf);color:#fff;opacity:1;box-shadow:var(--wa-schatten)}
 
-/* §12 · KOMM-12 ⑥ — LA LISTE TEAM, SOBRE COMME UNE MESSAGERIE (Wilfrid : « rends tout ça premium, Team Dispo et Team Mitarbeiter…
+/* §12 · KOMM-12 ⑥ — LA LISTE TEAM, SOBRE COMME UNE MESSAGERIE (Proprietaire : « rends tout ça premium, Team Dispo et Team Mitarbeiter…
    ultra premium… là ça donne mal aux yeux » ; « les couleurs qu'on a mises doivent être à 98 % transparentes »).
    Lignes plates de 72 px (avatar 49, nom 16, aperçu 14, heure 12), plus de voile ni de cadre de couleur par ligne, recherche en
-   pilule grise, bandeau et bouton d'action au vert de la messagerie. La CARTE DU JOUR verte reste telle quelle (Wilfrid : « n'enlève pas
+   pilule grise, bandeau et bouton d'action au vert de la messagerie. La CARTE DU JOUR verte reste telle quelle (Proprietaire : « n'enlève pas
    mon dashboard vert »). */
 .maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk){--km-linie:color-mix(in srgb,#111b21 10%,transparent);--km-hover:color-mix(in srgb,#111b21 4%,transparent);--km-gewaehlt:color-mix(in srgb,#111b21 7%,transparent);--km-feld:color-mix(in srgb,#111b21 5%,#fff);--km-an:#d9fdd3;--km-an-tx:#0a5c44}
 [data-theme="dark"] .maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk){--km-linie:color-mix(in srgb,#e9edef 11%,transparent);--km-hover:color-mix(in srgb,#e9edef 5%,transparent);--km-gewaehlt:color-mix(in srgb,#e9edef 10%,transparent);--km-feld:color-mix(in srgb,#e9edef 7%,#111b21);--km-an:#0a332c;--km-an-tx:#d9fdd3}
@@ -202,7 +202,7 @@
 .maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-tseg>button:is([aria-pressed="true"],[aria-selected="true"],.on){background:var(--km-an);color:var(--km-an-tx)}
 .maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-tseg>button>i{background:var(--wa-knopf);color:#fff}
 
-/* §13 · iPhone, l'ouverture en haut de l'écran (encoche / Dynamic Island) — Wilfrid : « Antrag stellen peut poser des problèmes pour
+/* §13 · iPhone, l'ouverture en haut de l'écran (encoche / Dynamic Island) — Proprietaire : « Antrag stellen peut poser des problèmes pour
    les utilisateurs iPhone, avec l'ouverture sur l'écran en haut ». L'en-tête commençait EXACTEMENT au bord de la zone sûre : le
    bouton, centré, touchait l'ouverture. Il garde désormais 10 px d'air sous la zone sûre (rien ne change sans encoche). */
 @media (max-width:1023px){
@@ -215,7 +215,7 @@
   .maapp.maapp.maapp .mx-top .mx-einr{padding:0 12px 0 10px;gap:4px;font-size:14px}
 }
 
-/* §20 · HOTFIX Wilfrid, 10.11 (« que cette zone ressemble vraiment à WhatsApp en tout point… dans Team Dispo et Team
+/* §20 · HOTFIX Proprietaire, 10.11 (« que cette zone ressemble vraiment à WhatsApp en tout point… dans Team Dispo et Team
    Mitarbeiter… pareil même en dark mode ») — la saisie des fils Team du Mitarbeiter comme WhatsApp : UNE pilule (🙂 à gauche,
    le texte, 📎 et 📷 à droite DANS la pilule — 📷 se retire dès qu'on écrit) et, à côté, le rond vert de l'envoi.
    La même chose que Team Dispo (kommRahmen.css §55), avec les mêmes --wa-* en clair et en sombre. */
@@ -241,7 +241,7 @@
 .maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp .mx-wa-emopop>button{width:40px;height:40px;padding:0;border:0;border-radius:10px;background:none;font-size:22px;line-height:1}
 .maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp .mx-wa-emopop>button:hover{background:color-mix(in srgb,var(--wa-tx) 8%,transparent)}
 @media (max-width:420px){ .maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp .mx-wa-emopop{grid-template-columns:repeat(6,40px)} }
-/* §21 · HOTFIX Wilfrid, 10.11 (« quand on zoome… ») — la saisie du Mitarbeiter, comme Team Dispo (kommRahmen §60) : texte en
+/* §21 · HOTFIX Proprietaire, 10.11 (« quand on zoome… ») — la saisie du Mitarbeiter, comme Team Dispo (kommRahmen §60) : texte en
    16 px (sous 16 px, Safari zoome la page au toucher du champ et la rangée sort de l'écran) ; la rangée ne déborde jamais. */
 .maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp{min-width:0;max-width:100%;box-sizing:border-box;flex-wrap:nowrap}
 .maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp>input:not([type="file"]){flex:1 1 0;min-width:0;box-sizing:border-box;font-size:16px}

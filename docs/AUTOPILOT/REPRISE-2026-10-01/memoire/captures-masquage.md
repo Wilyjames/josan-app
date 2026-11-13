@@ -5,7 +5,7 @@ metadata:
   type: feedback
 ---
 
-Wilfrid, 10.09.2026, pendant la campagne de captures des Unterweisungen : « on ne doit pas
+Proprietaire, 10.09.2026, pendant la campagne de captures des Unterweisungen : « on ne doit pas
 voir abgerechnet als / gemeldet als, masque cela ; masque également la colonne des
 Aufenthaltserlaubnis. » Vaut pour toute capture qui sort de l'app (notices, Unterweisungen,
 dossiers DB, courriers), pas seulement pour celle de ce jour-là.

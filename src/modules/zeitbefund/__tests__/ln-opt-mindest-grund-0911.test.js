@@ -1,6 +1,6 @@
 // ============================================================
 //  09.11.2026 · LN-OPTIMIERUNG ⑨ — UNTER DEM 8-H-MINIMUM BRAUCHT DAS DECOMPTE DES LOHN-MANAGERS EINEN GRUND.
-//  Wilfrid (QCM) : « sa saisie gagne, MAIS il faut un RAPPEL et un MOTIF OBLIGATOIRE pour que ça passe ».
+//  Proprietaire (QCM) : « sa saisie gagne, MAIS il faut un RAPPEL et un MOTIF OBLIGATOIRE pour que ça passe ».
 //  Die Kette : die Porte (zeitbefundRepository.abrechnungSetzen / abrechnungNachtragen) verweigert ohne Grund ;
 //  mit Grund : gespeichert, im Verlauf, und die Paie zahlt 6 h (kein Boden). Datiert ab 09.11.2026 wie der Boden (« mindestGrundAb » verschiebt).
 //  Mutant : MINDEST_GRUND_PFLICHT = false.

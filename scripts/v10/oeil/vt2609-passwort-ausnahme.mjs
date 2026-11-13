@@ -4,7 +4,7 @@
 //
 //  LA DECISION. REZEPTE §1.3 : « aucun mot de passe n est jamais tape, lu
 //  ni ecrit par une recette ». L ancre mitarbeiter-passwort restait donc
-//  BLOCKED. Le 24.09.2026, Wilfrid a accorde l exception proposee (« corrige
+//  BLOCKED. Le 24.09.2026, Proprietaire a accorde l exception proposee (« corrige
 //  et fait selon ton vorschlag ») : sur le staging seulement, derriere
 //  JOSAN_BE_PASSWORT_AUSNAHME=1, un compte Mitarbeiter de la campagne change
 //  son mot de passe par l ecran, le prouve, et reprend l ancien par le meme
@@ -72,7 +72,7 @@ import process from "node:process";
 import { schirmLesen, schirmDeutung, schirmUrteil, chromePfad } from "../gemeinsam.mjs";
 import { geheimnisLesen } from "./vt2609-profile.mjs";
 import { kampagneKarteLesen, kampagneCoffreVorhanden } from "./vt2609-anmeldung.mjs";
-// L ECLUSE DU NAVIGATEUR (29.08, decision de Wilfrid ; banc v10.ecluse-navigateur) :
+// L ECLUSE DU NAVIGATEUR (29.08, decision de Proprietaire ; banc v10.ecluse-navigateur) :
 // --zurueck ouvre son propre Chrome, il prend donc le jeton CHROME comme tout
 // lanceur, sous un nom unique par processus, et le rend dans son finally.
 import { nimmWennFrei, gib } from "../moteur/schleuse.mjs";
@@ -123,7 +123,7 @@ export function ausnahmeTor({ env = {}, url = "" } = {}) {
   const v = String((env && env[AUSNAHME_VAR]) ?? "").trim();
   if (v !== "1") {
     return { offen: false, code: "keine_variable",
-      grund: `REZEPTE §1.3 tient : ${AUSNAHME_VAR} n'est pas posee a 1 (lu « ${v || "vide"} »). L'exception accordee par Wilfrid le 24.09.2026 ne joue que sous cette variable, sur le staging` };
+      grund: `REZEPTE §1.3 tient : ${AUSNAHME_VAR} n'est pas posee a 1 (lu « ${v || "vide"} »). L'exception accordee par Proprietaire le 24.09.2026 ne joue que sous cette variable, sur le staging` };
   }
   const journal = debugJournal(env);
   if (!journal.offen) return journal;
@@ -200,7 +200,7 @@ export function geheimnisErzeugen(alt) {
 
 /** Ce qu il faut faire si le retour a l ancien secret n est pas prouve. */
 export function rettungsText({ kurz, konto, pfad }) {
-  return `le compte ${konto} peut porter le secret TEMPORAIRE. Il est garde au coffre DPAPI de ce compte Windows : entree « ${TEMP_PRAEFIX}${kurz} », fichier ${pfad} (utilisateur ${konto}). A faire : node ${SKRIPT} --zurueck ${kurz} (staging seulement). Il essaie d'abord l'ancien secret dans un navigateur neuf ; sinon il se connecte avec le secret temporaire, remet l'ancien par « Passwort ändern », le prouve par une connexion neuve, puis efface l'entree. Tant que l'entree existe, la recette refuse de rejouer. Si --zurueck echoue aussi : ne rien effacer, le dire a Wilfrid`;
+  return `le compte ${konto} peut porter le secret TEMPORAIRE. Il est garde au coffre DPAPI de ce compte Windows : entree « ${TEMP_PRAEFIX}${kurz} », fichier ${pfad} (utilisateur ${konto}). A faire : node ${SKRIPT} --zurueck ${kurz} (staging seulement). Il essaie d'abord l'ancien secret dans un navigateur neuf ; sinon il se connecte avec le secret temporaire, remet l'ancien par « Passwort ändern », le prouve par une connexion neuve, puis efface l'entree. Tant que l'entree existe, la recette refuse de rejouer. Si --zurueck echoue aussi : ne rien effacer, le dire a Proprietaire`;
 }
 
 // ------------------------------------------------------------
@@ -938,7 +938,7 @@ async function zurueckHolen(kurz) {
     const t = await schirm.frischAnmelden(nav, { base: STAGING_URL, konto: kp.konto, geheimnis: temp, offenLassen: true });
     console.log(`  secret temporaire, connexion neuve : ${t.ergebnis}${t.fehler ? ` (« ${t.fehler} »)` : ""}`);
     if (t.ergebnis !== "angenommen") {
-      console.log(`ECHEC  ni l'ancien secret ni le secret temporaire n'ouvrent de session pour ${kp.konto}. L'entree ${pfad} est GARDEE. A dire a Wilfrid (tableau de bord Supabase du staging, Authentication › Users › ${kp.konto}).`);
+      console.log(`ECHEC  ni l'ancien secret ni le secret temporaire n'ouvrent de session pour ${kp.konto}. L'entree ${pfad} est GARDEE. A dire a Proprietaire (tableau de bord Supabase du staging, Authentication › Users › ${kp.konto}).`);
       return 1;
     }
     try {
@@ -960,7 +960,7 @@ async function zurueckHolen(kurz) {
     } finally { await t.kontext.close().catch(() => {}); }
     const b = await schirm.frischAnmelden(nav, { base: STAGING_URL, konto: kp.konto, geheimnis: alt });
     console.log(`  ancien secret, connexion neuve : ${b.ergebnis}${b.fehler ? ` (« ${b.fehler} »)` : ""}`);
-    if (b.ergebnis !== "angenommen") { console.log(`ECHEC  l'ancien secret n'est pas prouve. L'entree ${pfad} est GARDEE. A dire a Wilfrid.`); return 1; }
+    if (b.ergebnis !== "angenommen") { console.log(`ECHEC  l'ancien secret n'est pas prouve. L'entree ${pfad} est GARDEE. A dire a Proprietaire.`); return 1; }
     coffre.tempLoeschen(kurz);
     console.log(`OK     ${kp.konto} porte de nouveau l'ancien secret (prouve) ; entree ${basename(pfad)} ${coffre.tempVorhanden(kurz) ? "ENCORE LA" : "effacee"}`);
     return coffre.tempVorhanden(kurz) ? 1 : 0;

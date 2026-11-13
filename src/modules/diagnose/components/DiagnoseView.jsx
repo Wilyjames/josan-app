@@ -9,7 +9,7 @@
 //  Réutilise les compteurs d'anomalies DÉJÀ calculés ailleurs (mêmes
 //  sources que le coin todo / cockpit Teamleiter) — on n'en recalcule aucun.
 //
-//  03.09.2026 — WILFRID TRANCHE (Q3) : les DEUX boutons rouges de la carte
+//  03.09.2026 — PROPRIETAIRE TRANCHE (Q3) : les DEUX boutons rouges de la carte
 //  « Zurücksetzen » demandent la même chose. « Nur Protokolle leeren »
 //  n'ouvrait qu'une boîte à un mot et appelait `adminProtokolleLoeschen()`
 //  sans un seul argument ; il exige désormais un MOTIF (le champ du voisin,
@@ -39,7 +39,7 @@ import { kanalZustand } from "../../../lib/kanalstatus.js";
 import { werksresetToastZeile } from "../../../lib/resetMeldung.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 // Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
-import { istGlobalDemo } from "../../../lib/storage.js";
+import { istGlobalDemo } from "../../../lib/storage.js"; import DivergenzAufheben from "./DivergenzAufheben.jsx"; import { wirksameLesequelle, kvKopieAus, lesequelleHinweis } from "../lesequelle.js";   // M1.ba-08 11.11 : Audit K4 30 #6, G29 (30 #1, #2, #11) — posés sur une ligne existante (fichier cité par numéro)
 import { globalDemoAktivieren, globalDemoDeaktivieren, werksReset, WERKSRESET_BACKUP_KEY } from "../../demo/global.js"; import { werksResetNichtGelesenText } from "../../demo/werksResetSicher.js";   // H3 · tour 6
 import { useVerwaltung } from "../../verwaltung/hooks.js";
 import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
@@ -87,7 +87,7 @@ import { useFuhrpark } from "../../fuhrpark/hooks.js";
 // Sentinelle (les constats, dont le centime de la paie), Datei-Integrität
 // (l'invariant du R21) et la Warteschlange (ce qui n'est pas parti).
 import SystemLupe from "./SystemLupe.jsx";
-// 11.09.2026 — ORDRE DE WILFRID : les deux registres du cahier V10 (§16,
+// 11.09.2026 — ORDRE DE PROPRIETAIRE : les deux registres du cahier V10 (§16,
 // blocs BF et BE) doivent EXISTER et se LIRE À L'ÉCRAN, par le Master. Ils
 // sont produits au banc et déposés dans src/diagnose/*.json ; ces deux
 // sections les affichent, sans rien recalculer.
@@ -254,7 +254,7 @@ function AutoPruefung({ befunde, toast, kontenGrund = null }) {
                 )}
               </div>
               {/* 08.10.2026 · WORTLAUT 519 — UN ÉCRAN QUI NOMME UNE RÉPARATION
-                  DOIT POUVOIR LA FAIRE. Wilfrid, capture à l'appui : « 2
+                  DOIT POUVOIR LA FAIRE. Proprietaire, capture à l'appui : « 2
                   Benachrichtigung(en) erreichen niemanden — TECHNISCH
                   REPARIERBAR — → entfernen ». Le mot « entfernen » était un
                   simple `span` : l'écran classait le constat comme réparable,
@@ -412,7 +412,7 @@ export default function DiagnoseView(props) {
   //  L'import est DYNAMIQUE et c'est voulu : `notifications/repository.js` est
   //  déjà chargé par presque tous les autres modules, on ne lui ajoute pas une
   //  arête statique depuis un écran réservé au seul Administrator.
-  // 24.09.2026 — ⑫ LA MARQUE DE DIVERGENCE, décidée par Wilfrid.
+  // 24.09.2026 — ⑫ LA MARQUE DE DIVERGENCE, décidée par Proprietaire.
   //  On lit la TABLE et non `divergenz_offen()`, qui ne rend qu'un booléen :
   //  un écran qui dirait « divergence ouverte » sans le motif ni la date
   //  n'aiderait personne à décider, et inviterait même à lever la marque sans
@@ -427,7 +427,7 @@ export default function DiagnoseView(props) {
       try {
         if (!supabase || !supabase.from) return;
         const { data, error } = await supabase.from("divergenz_marken")
-          .select("gesetzt_am, geste, wer, grund, aufgehoben_am").is("aufgehoben_am", null)
+          .select("id, gesetzt_am, geste, wer, grund, aufgehoben_am").is("aufgehoben_am", null)
           .order("gesetzt_am", { ascending: true }).limit(200);   // S-INDEX-18 : seules les ouvertes, la plus ancienne d'abord (« seit » juste au-delà de 200)
         if (lebt) setDivergenzRoh(!error && Array.isArray(data) ? data : null);
       } catch { if (lebt) setDivergenzRoh(null); }
@@ -631,9 +631,9 @@ export default function DiagnoseView(props) {
     try {
       const { pruefeBereitschaft, pruefeJwtRolle } = await import("../../../data/backendFlag.js");
       const [p, j] = await Promise.all([pruefeBereitschaft(), pruefeJwtRolle()]);
-      setRfPruef({ ...p, jwt: j });
+      const pr = { ...p, jwt: j }; setRfPruef(pr); setRfBusy(false); return pr;   // M1.ba-08 (30 #11) : le résultat sert aussi au geste qui l'a demandé
     } catch (e) { toast && toast(tt(e.message || "Prüfung fehlgeschlagen"), "err"); }
-    setRfBusy(false);
+    setRfBusy(false); return null;
   };
   // Attribution des rôles v2 : simulation puis application (2 clics).
   const [rvPlan, setRvPlan] = useState(null);
@@ -663,8 +663,8 @@ export default function DiagnoseView(props) {
     // Garde-fou : basculer un domaine « non prêt » viderait les écrans de
     // ceux dont le compte n'est pas encore relié (RLS) — on prévient.
     const brauchtRolle = domain !== "notifications" && domain !== "chat";
-    const nichtBereit = rfPruef && (rfPruef.bereit?.[domain] === false
-      || (brauchtRolle && rfPruef.jwt && !rfPruef.jwt.hookAktiv));
+    const pruef = wert === "tables" && !rfPruef ? await rfPruefen() : rfPruef; const nichtBereit = pruef && (pruef.bereit?.[domain] === false   // M1.ba-08 (30 #11) : sans « Bereitschaft prüfen » préalable, la prüfung part d elle-même avant « tables »
+      || (brauchtRolle && pruef.jwt && !pruef.jwt.hookAktiv)); if (wert === "kv" && kvKopieAus(rfMap, domain) && !await frage({ titel: tt("ACHTUNG — die KV-Kopie dieses Bereichs ist abgeschaltet"), text: tt("Seit dem Abschalten wird der KV nicht mehr geschrieben. Zurück auf KV zeigt dem ganzen Team den alten Stand — kein sofortiger Rollback."), okLabel: tt("Trotzdem auf KV") })) return;   // M1.ba-08 (30 #1) : la copie KV éteinte rend le retour sur KV périmé — il se dit et se confirme
     if (wert === "tables" && nichtBereit
       && !await frage({ titel: tt("ACHTUNG — dieser Bereich ist laut Prüfung NICHT bereit"),
         text: tt("Einige Konten würden leere Listen sehen."), okLabel: tt("Trotzdem umstellen") })) return;
@@ -697,7 +697,7 @@ export default function DiagnoseView(props) {
   };
 
   // ---- Datensicherung (Backup / Wiederherstellung) — Wortlaut « restauration » ----
-  // 03.09.2026 — WILFRID TRANCHE (Q3) : LE NOM RÉEL, EN UN SEUL ENDROIT.
+  // 03.09.2026 — PROPRIETAIRE TRANCHE (Q3) : LE NOM RÉEL, EN UN SEUL ENDROIT.
   // La même chaîne `meta.full_name || meta.name || email` était recopiée à
   // chaque bouton d'administration ; le troisième bouton, lui, ne la copiait
   // pas du tout et n'envoyait RIEN. Elle vit maintenant ici. Elle rend "" —
@@ -896,7 +896,7 @@ export default function DiagnoseView(props) {
   };
 
   const protokolleLeeren = async () => {
-    // 03.09.2026 — WILFRID TRANCHE (Q3) : CE BOUTON DEMANDE CE QUE SON VOISIN
+    // 03.09.2026 — PROPRIETAIRE TRANCHE (Q3) : CE BOUTON DEMANDE CE QUE SON VOISIN
     // DEMANDE. Ce qui est remplacé : une boîte à un seul mot (« LÖSCHEN »),
     // sans champ motif, suivie de `adminProtokolleLoeschen()` — appelée SANS
     // aucun argument. Mesuré : l'audit portait alors `grund: null` et
@@ -949,7 +949,7 @@ export default function DiagnoseView(props) {
     if (!namen.length) { toast && toast(tt("Keine verwaisten Baustellendaten gefunden")); return; }
     const liste = namen.slice(0, 12).join(" · ")
       + (namen.length > 12 ? ` … (+${namen.length - 12})` : "");
-    // 04.09.2026, audit A2-26 (règle 1 de Wilfrid) — LE NETTOYAGE DE MASSE NE
+    // 04.09.2026, audit A2-26 (règle 1 de Proprietaire) — LE NETTOYAGE DE MASSE NE
     // DISAIT PAS QU'IL EST SANS RETOUR. Il nomme déjà les chantiers (n°122) et
     // annonce le backup ; il manquait la phrase — le backup est un filet, pas
     // une annulation : hors de lui, rien ne revient. Et le bouton nomme son
@@ -1029,11 +1029,11 @@ export default function DiagnoseView(props) {
     // quoi que ce soit. La réponse devient `{ ok, text }` (lib/frage.js).
     const a = await frage({
       titel: tt("Werksreset ausführen?"),
-      text: tt("Alle Test-Eingaben werden gelöscht (Plan, Bestätigungen, LN, Belege, Chats, Protokolle)."),
+      text: tt("Alle Bewegungsdaten werden gelöscht — echte Eingaben genauso wie Tests (Plan, Bestätigungen, LN, Belege, Chats, Protokolle)."),   // M1.ba-08 (Audit K4 30 #7) : « Test-Eingaben » taisait que les données RÉELLES partent aussi
       // 04.09.2026, audit A2-25 — LE TEXTE DISAIT L'INVERSE DE LA RÈGLE.
       // « umkehrbar » est vrai, mais SEULEMENT par le backup : si la photo
       // manque, échoue ou est écrasée, plus rien ne revient. La phrase que
-      // Wilfrid exige (13 h 30) se pose donc là où elle est exacte, juste
+      // Proprietaire exige (13 h 30) se pose donc là où elle est exacte, juste
       // après celle qui promet le filet.
       gefahr: true,
       details: tt("Stammdaten, Fuhrpark, Lager, Unterkünfte und Konten BLEIBEN.")
@@ -1082,7 +1082,7 @@ export default function DiagnoseView(props) {
   return (
     <fieldset className="diagnose" disabled={!!props.nurLesen} style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>   {/* W4 · 27.10.2026 : QM lit System-Health (Inhaber « alle Menüs »), chaque geste grisé */}
       {/* Konzept Optimierung 08.08 §13.2 — les douze auto-contrôles. */}
-      <AutoPruefung befunde={autoPruefung} bump={bump} toast={toast} kontenGrund={kontenGrund} />
+      <AutoPruefung befunde={autoPruefung} bump={bump} toast={toast} kontenGrund={kontenGrund} /><DivergenzAufheben marken={divergenzRoh} supabase={supabase} frage={frage} toast={toast} wer={adminName()} nurLesen={!!props.nurLesen} nachher={() => setBump((b) => b + 1)} />{/* M1.ba-08 (Audit K4 30 #6) : le geste que « Ein Mensch hebt sie mit einem Grund auf » promettait */}
       {/* Bloc 6 (Wortlaut 41/42) : les interrupteurs du master. */}
       <section className="sec" data-anker="dg.master-schalter">
         <div className="sec-h"><span className="sec-n">{secIkone("🎛")}</span>
@@ -1126,7 +1126,7 @@ export default function DiagnoseView(props) {
                 un banc voisin (`lib/__tests__/agenten-zeit-anzeige-der-zeit`)
                 compte ses appels un par un pour surveiller les surfaces qu'il
                 sert. Le tiret est écrit ici, la mesure du voisin reste juste. */}
-            <span className="grow fns">{tt("Werksreset: Test-Eingaben weg, Referenz-Daten (Mitarbeiter, Funktionen, Fuhrpark, Lager, Unterkünfte, Konten, Einstellungen) bleiben. Vollbackup vorher:")} {(resetBackup && tsLabel(resetBackup.erstelltAm)) || (props.nurLesen ? tt("Inhalt nur für den Administrator") : "—")}</span>
+            <span className="grow fns">{tt("Werksreset: alle Bewegungsdaten weg (auch echte), Referenz-Daten (Mitarbeiter, Funktionen, Fuhrpark, Lager, Unterkünfte, Konten, Einstellungen) bleiben. Vollbackup vorher:")} {(resetBackup && tsLabel(resetBackup.erstelltAm)) || (props.nurLesen ? tt("Inhalt nur für den Administrator") : "—")}</span>
             <button className="btn-mini red" disabled={busy6 || demoAn} title={demoAn ? tt("Erst die Demo ausschalten") : ""}
               onClick={resetStarten}>{tt("Werksreset ausführen")}</button>
           </div>
@@ -1291,17 +1291,17 @@ export default function DiagnoseView(props) {
           {rfMap && ["planung", "notifications", "chat", "kraftstoff"].map((d) => (
             <div key={d} className="fns dg-bereit">
               <span className="dg-mono-k">{d}</span>
-              <button className={"btn-ghost sm" + ((rfMap[d] || "kv") !== "tables" ? " dg-an" : "")}
+              <button className={"btn-ghost sm" + (wirksameLesequelle(rfMap, d) === "kv" ? " dg-an" : "")}
                 disabled={rfBusy}
-                onClick={() => rfSetzen(d, "kv")}>{(rfMap[d] || "kv") !== "tables" ? "✓ " : ""}{tt("KV")}</button>
-              <button className={"btn-ghost sm" + (rfMap[d] === "tables" ? " dg-an" : "")}
+                onClick={() => rfSetzen(d, "kv")}>{wirksameLesequelle(rfMap, d) === "kv" ? "✓ " : ""}{tt("KV")}</button>
+              <button className={"btn-ghost sm" + (wirksameLesequelle(rfMap, d) === "tables" ? " dg-an" : "")}
                 disabled={rfBusy || rfVeraltet(d)} title={rfVeraltet(d) ? tt("Veraltet — würde leer lesen") : undefined}
-                onClick={() => rfSetzen(d, "tables")}>{rfMap[d] === "tables" ? "✓ " : ""}{tt("Tables")}</button>
+                onClick={() => rfSetzen(d, "tables")}>{wirksameLesequelle(rfMap, d) === "tables" ? "✓ " : ""}{tt("Tables")}</button><span className="dg-mono-z leise" data-testid={"dg-lesequelle-" + d}>{wirksameLesequelle(rfMap, d) === "dual" ? "✓ dual · " : ""}{tt(lesequelleHinweis(rfMap, d))}</span>{/* M1.ba-08 (30 #2) : ce qui VAUT, même sans valeur posée */}
               {rfVeraltet(d) && <span className="dg-mono-z leise">{tt("veraltet — würde leer lesen")}</span>}
             </div>
           ))}
           {rfMap && <div className="fns dg-mono leise">
-            {tt("Gilt für das GANZE Team beim nächsten Laden (max. 5 Min). Zurück auf KV = sofortiger Rollback.")}</div>}
+            {tt("Gilt für das GANZE Team beim nächsten Laden (max. 5 Min). Zurück auf KV ist ein sofortiger Rollback — außer die KV-Kopie des Bereichs ist abgeschaltet (<Bereich>:kv = aus): dann wäre der KV veraltet.")}</div>}
           <div className="fns dg-bereit">
             <button className="btn-ghost sm" disabled={rfBusy} onClick={sdAbgleichen}>{tt("Stammdaten und Löhne abgleichen")}</button>
           </div>
@@ -1358,7 +1358,7 @@ export default function DiagnoseView(props) {
       <Sec n="💾" t="DATENSICHERUNG & WIEDERHERSTELLUNG"
         sub="Vollständige Momentaufnahme des gesamten Anwendungsstands (Planung, Stammdaten, alle Bereiche) als JSON-Datei — lokal gespeichert, wird nirgendwohin gesendet. Zum Wiederherstellen die Datei einlesen.">
         {/* ============================================================
-            05.09.2026 — DÉCISION n°24 DE WILFRID (S39, « Backup et droit à
+            05.09.2026 — DÉCISION n°24 DE PROPRIETAIRE (S39, « Backup et droit à
             l'effacement »). La doctrine est écrite en tête de `lib/backup.js` :
             une restauration est un RETOUR DANS LE TEMPS, entier et sans
             filtre ; une purge n'est donc pas annulée, elle SE REJOUE APRÈS.
@@ -1481,7 +1481,7 @@ export default function DiagnoseView(props) {
         <div className="hint dg-teil">
           ⚠ {tt("Die Wiederherstellung überschreibt den aktuellen Stand. Vorher am besten ein frisches Backup herunterladen.")}
         </div>
-        {/* 05.09.2026 · décision n°24 de Wilfrid (S39, « Backup et droit à
+        {/* 05.09.2026 · décision n°24 de Proprietaire (S39, « Backup et droit à
             l'effacement ») : la doctrine est écrite en tête de `lib/backup.js`
             — une restauration est un retour dans le temps, une purge se rejoue
             après. Celui qui appuie ici doit le LIRE, sinon la doctrine ne vit

@@ -1,5 +1,5 @@
 // ============================================================
-//  09.11.2026 · KOMM-12 ⑥ — les DIMENSIONS d'une messagerie, Team Dispo et Team Mitarbeiter (référence de Wilfrid :
+//  09.11.2026 · KOMM-12 ⑥ — les DIMENSIONS d'une messagerie, Team Dispo et Team Mitarbeiter (référence de Proprietaire :
 //  « voici comment doit être le chat en termes de dimension… les couleurs doivent être à 98 % transparentes… respecte les
 //  espaces… ultra premium… là ça donne mal aux yeux » ; puis « n'enlève pas mon dashboard vert »).
 //   ① Dispo : panneaux bord à bord (liste 43 %), UN voile plat à 2 %, lignes de 72 px (avatar 49, 16/14/12), en-tête 60,
@@ -57,7 +57,7 @@ describe("KOMM-12 ⑥ · dimensions d'une messagerie", () => {
     expect(R).toContain(P + " #rail{height:76px;gap:0;padding:0 12px;align-items:center}");
     expect(R).toContain(P + " #rail .rb:not(.sm){position:relative;flex:0 1 88px;width:88px;min-width:0;");   // « trop espacé » : 88 px
     expect(K).toContain('{rb("bell", "Benachrichtigungen", null, "Meldungen")}');
-    // au téléphone (capture de Wilfrid, « Ben… Pos… », 224 sur l'icône voisine) : les onglets ne rétrécissent plus, la barre défile
+    // au téléphone (capture de Proprietaire, « Ben… Pos… », 224 sur l'icône voisine) : les onglets ne rétrécissent plus, la barre défile
     const T = D.slice(D.indexOf("/* §47 · KOMM-12 ⑭c"));
     expect(T).toContain("@media (max-width:760px){");
     expect(T).toContain(P + " #rail{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;");

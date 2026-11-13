@@ -1,5 +1,5 @@
 // ============================================================
-//  G1 · DÉCISION DE WILFRID (09.11.2026, audit Business) : « Lohn/Büro
+//  G1 · DÉCISION DE PROPRIETAIRE (09.11.2026, audit Business) : « Lohn/Büro
 //  importe le Rechnungsausgang chaque mois ».  Migration : 20261109110500.
 //
 //  ① le profil Lohn lit et remplace state:rechnreg (le geste de l'import) ;

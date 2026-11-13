@@ -1,7 +1,7 @@
 // ============================================================
 //  BANC · LA SESSION S'ÉTEINT APRÈS VINGT-CINQ MINUTES SANS UN GESTE.
 //
-//  07.10.2026, Wilfrid : « il faut aussi que lorsque quelqu'un ouvre une
+//  07.10.2026, Proprietaire : « il faut aussi que lorsque quelqu'un ouvre une
 //  session et est inactif pendant 25 min, la session se déconnecte
 //  automatiquement ».
 //
@@ -21,7 +21,7 @@ import SitzungsWache from "../../components/SitzungsWache.jsx";
 const T0 = Date.parse("2026-10-07T09:00:00.000Z");
 const min = (n) => T0 + n * 60 * 1000;
 
-describe("UNITÉ · ① le délai est celui de Wilfrid, et il est tenu", () => {
+describe("UNITÉ · ① le délai est celui de Proprietaire, et il est tenu", () => {
   it("vingt-cinq minutes, nommées une fois", () => {
     expect(SITZUNG_FRIST_MIN).toBe(25);
     expect(SITZUNG_FRIST_MS).toBe(25 * 60 * 1000);

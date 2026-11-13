@@ -23,18 +23,18 @@ import { DROLE_LABEL } from "../../../lib/roles.js";
 import { useMeineTodos } from "../hooks.js";
 import { useKoordination } from "../../koordination/hooks.js";
 import Kalender from "./Kalender.jsx";
-// 04.09.2026 (16 h 35) — WILFRID : « les Ziele fixés doivent être REÇUS par
+// 04.09.2026 (16 h 35) — PROPRIETAIRE : « les Ziele fixés doivent être REÇUS par
 // les différentes Abteilungen ». Le bloc de LECTURE des objectifs du profil
 // courant vit ici, à côté du formulaire de Bericht, parce que « todos » est
 // la seule vue que les quatorze profils possèdent tous (roles.js).
 import MeineZiele from "../../koordination/components/MeineZiele.jsx";
-// 04.09.2026 (17 h 45) — WILFRID : « ça doit être un rapport soit journalier
+// 04.09.2026 (17 h 45) — PROPRIETAIRE : « ça doit être un rapport soit journalier
 // soit de la semaine ». La période, sa date et le refus d'une période inventée
 // vivent dans la logique de koordination — l'écran refuse EXACTEMENT ce que la
 // porte refuse (A1), avec la même fonction, pas avec une copie de ses règles.
 import { berichtFehler, berichtPeriode, montagVon, BERICHT_PERIODEN } from "../../koordination/logic.js";
 import BerichtChips from "../../koordination/components/BerichtChips.jsx";
-// 05.09.2026 (09 h 05), ordre de Wilfrid — la pièce jointe d'un Bericht et
+// 05.09.2026 (09 h 05), ordre de Proprietaire — la pièce jointe d'un Bericht et
 // l'accusé de lecture chez l'auteur : les MÊMES morceaux que la boîte de la
 // GF et du Teamleiter, pas une seconde mise en page pour les mêmes faits.
 import { BerichtGelesenZeile, BerichtAnlagen } from "../../koordination/components/BerichtEingang.jsx";
@@ -55,7 +55,7 @@ import {
   bereichZaehler, meinArbeitstag, offeneFristen,
   autoTodos, neueVorschlaege, vorschlaegeFuer, todosKalender, monatVerschieben,
   // deadlineTag : la seule autorite du module sur « ce jour est-il lisible ».
-  deadlineTag, aufgabenZonen, organisationMoeglich, kostenAnomalieTitel,
+  deadlineTag, aufgabenZonen, organisationMoeglich, kostenAnomalieTitel, nurDiePerson,
 } from "../logic.js";
 
 const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
@@ -64,7 +64,7 @@ const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
 //  La vue GF « Berichte » agrège ce que les Abteilungen remontent : chaque
 //  profil peut envoyer ici sa Lage (titre + texte) — 1 clic, horodaté.
 // ============================================================
-//  04.09.2026 (17 h 45) · DÉCISION DE WILFRID — « ÇA DOIT ÊTRE UN RAPPORT
+//  04.09.2026 (17 h 45) · DÉCISION DE PROPRIETAIRE — « ÇA DOIT ÊTRE UN RAPPORT
 //  SOIT JOURNALIER SOIT DE LA SEMAINE. Ce sont juste les trois qui reçoivent
 //  les Berichte (GF, Teamleiter, Admin) ; les rapports ne peuvent s'envoyer
 //  qu'à ces trois profils, uniquement. »
@@ -127,7 +127,7 @@ function BerichtBox({ drole, toast, akteur = "" }) {
         // n'appelle quand le fait arrive. Les deux restent FACULTATIFS : une
         // Lage d'Abteilung ne parle pas toujours d'un chantier.
         baustelle: f.baustelle, sid: f.sid,
-        // 05.09.2026 · ORDRE DE WILFRID — « tous les Berichte doivent pouvoir
+        // 05.09.2026 · ORDRE DE PROPRIETAIRE — « tous les Berichte doivent pouvoir
         // porter un Anlage ». Le binaire est DÉJÀ dans `file:<id>` (déposé par
         // la porte de fichiers au moment du choix) : le rapport ne transporte
         // que sa référence, comme le Leistungsnachweis et l'Aushang.
@@ -138,7 +138,7 @@ function BerichtBox({ drole, toast, akteur = "" }) {
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
   // ------------------------------------------------------------
-  //  05.09.2026 (09 h 05) · ORDRE DE WILFRID — « accusé visible chez
+  //  05.09.2026 (09 h 05) · ORDRE DE PROPRIETAIRE — « accusé visible chez
   //  l'AUTEUR ». Il envoyait sa Lage dans le vide : rien, sur son écran, ne
   //  disait qu'elle avait été ouverte. Ses derniers rapports s'affichent
   //  maintenant sous le formulaire, avec leur état et le « gelesen von … ».
@@ -275,7 +275,7 @@ export function BerichtFormular({ f, patch, onSenden, onAbbrechen, toast }) {
         ? tt("Wochenbericht: Das Datum wird auf den Montag der gewählten Woche gesetzt.")
         : tt("Tagesbericht: der Tag, über den berichtet wird.")} · {pi.zeitraum}</div>
       {/* ------------------------------------------------------------
-          05.09.2026 (09 h 05) · ORDRE DE WILFRID — « tous les Berichte doivent
+          05.09.2026 (09 h 05) · ORDRE DE PROPRIETAIRE — « tous les Berichte doivent
           pouvoir porter un Anlage (on doit pouvoir uploader un document)
           lorsqu'un profil envoie un Bericht au GF, à l'Admin ou au Teamleiter ».
           Le fichier passe par la PORTE DE FICHIERS de la maison
@@ -466,7 +466,7 @@ export async function aufgabeLoeschenMitFrage(t, loeschen) {
 // ============================================================
 //  Le DÉTAIL d'une tâche — tout ce qui a été écrit pour elle.
 //
-//  05.09.2026 · WILFRID : « quand on clique sur les Aufgaben qui sont
+//  05.09.2026 · PROPRIETAIRE : « quand on clique sur les Aufgaben qui sont
 //  zugewiesen, ça doit s'ouvrir pour qu'on voie le détail de TOUT ce qui a été
 //  écrit pour l'Aufgabe ».
 //
@@ -561,7 +561,7 @@ export function AufgabeKarte({ t, td, wer, toast }) {
   }
   const [threadOpen, setThreadOpen] = useState(false);
   // ============================================================
-  //  05.09.2026 · WILFRID — « quand on clique sur les Aufgaben qui sont
+  //  05.09.2026 · PROPRIETAIRE — « quand on clique sur les Aufgaben qui sont
   //  zugewiesen, ça doit s'ouvrir pour qu'on voie le détail de TOUT ce qui a
   //  été écrit pour l'Aufgabe ».
   //
@@ -615,7 +615,7 @@ export function AufgabeKarte({ t, td, wer, toast }) {
       {detailOffen && <AufgabeDetail t={t} td={td} wer={wer} toast={toast} />}
 
 
-      {/* 04.09.2026 (20 h 00) · WILFRID — « le même cycle de suivi » pour une
+      {/* 04.09.2026 (20 h 00) · PROPRIETAIRE — « le même cycle de suivi » pour une
           Aufgabe. La tâche est REVENUE : celui qui l'a donnée l'a jugée
           insuffisante et a écrit ce qui manque. Sans cette ligne, le porteur
           verrait sa tâche redevenue ouverte sans savoir pourquoi — le tort que
@@ -655,8 +655,8 @@ export function AufgabeKarte({ t, td, wer, toast }) {
             `rolle` de la session lui dit qui rend compte (il refuse un service
             tiers). Le toast le dit aussi, sinon le porteur croirait avoir
             simplement coché une case. */}
-        {t.status !== "erledigt" && !abgeschlossen &&
-          <button className="btn-ghost sm" onClick={() => wrap(() => td.todoStatus({ id: t.id, status: "erledigt", rolle: wer.rolle }),
+        {t.status !== "erledigt" && !abgeschlossen && !(nurDiePerson(t) && wer.id !== t.besitzerId) &&
+          <button className="btn-ghost sm" onClick={() => wrap(() => td.todoStatus({ id: t.id, status: "erledigt", rolle: wer.rolle, konto: wer.id || "" }),
             t.zugewiesenVon || t.gesetztVon ? "Erledigt gemeldet — der Auftraggeber prüft" : "Aufgabe erledigt")}>✓ {tt("Erledigt")}</button>}
         {t.status === "erledigt" &&
           <button className="btn-ghost sm" onClick={() => wrap(() => td.todoStatus({ id: t.id, status: "offen" }), "Aufgabe aktualisiert")}>↺ {tt("Wieder öffnen")}</button>}
@@ -920,7 +920,7 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
           </div>
         </section>}
 
-      {/* 04.09.2026, 16 h 35 — Wilfrid : les Ziele que la Leitung fixe à CETTE
+      {/* 04.09.2026, 16 h 35 — Proprietaire : les Ziele que la Leitung fixe à CETTE
           Abteilung, en lecture. Sans condition de rôle : chaque profil y voit
           les siens, et rien que les siens (`z.rolle === drole`). Le verdict
           reste au Teamleiter — ce bloc n'écrit rien. */}

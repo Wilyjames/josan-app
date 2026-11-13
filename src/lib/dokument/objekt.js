@@ -801,7 +801,7 @@ export function feldSetzen(dok, name, wert, schicht, herkunft = null, stempel = 
 //
 //  « une fois que le leistungsnachweis a ete vorbereitet par l app..le
 //  leistungsnachweis manager peut modifier manuellement toutes les infos »
-//  (Wilfrid, 30.09, vers 17h40). TOUTES : les champs de tête, mais aussi
+//  (Proprietaire, 30.09, vers 17h40). TOUTES : les champs de tête, mais aussi
 //  chaque cellule de chaque feuille — heure, pause, lettre de fonction,
 //  remarque, colonnes de matériel — et la table du matériel.
 //

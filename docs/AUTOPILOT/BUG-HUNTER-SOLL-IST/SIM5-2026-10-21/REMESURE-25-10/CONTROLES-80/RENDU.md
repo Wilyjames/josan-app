@@ -119,5 +119,5 @@ produit à DEUX témoins, pas deux verdicts. BLOCKED_ENV dirait « la mesure n'a
 pas pu jouer » ; or elle a joué (0 suggestion ouverte, 9 problèmes lus) et
 l'objet prescrit par la source des 39 pages manque. La lecture stricte de la
 source a déjà prévalu à l'arbitrage DEP du bilan de couverture. Ce verdict ne
-redevient « variante de fixture acceptée » que sur le mot de Wilfrid.
+redevient « variante de fixture acceptée » que sur le mot de Proprietaire.
 Compte après arbitrage : 44 PASS / 33 BLOCKED_ENV / 3 FAILED.

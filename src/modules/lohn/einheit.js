@@ -51,7 +51,7 @@
 //  ET LA DIVERGENCE NE SE MASQUE PAS. `lohnDivergenz` compare des mesures
 //  venues de plusieurs surfaces et NOMME l'écart au lieu de le recalculer :
 //  « Une divergence de chiffres doit apparaître comme écart à résoudre, non
-//  être masquée par une somme recalculée » (Wilfrid, update 10). Elle
+//  être masquée par une somme recalculée » (Proprietaire, update 10). Elle
 //  distingue une mesure ABSENTE (`null`, « nicht gemessen ») d'une mesure à
 //  zéro : les deux ne se racontent pas pareil.
 //
@@ -141,7 +141,7 @@ export function lohnMonatKarte(res) {
       katStunden: A.katStunden, katBetrag: A.katBetrag, katJe: A.katJe, katTage: A.katTage,
       ausfallMin: A.ausfallMin, istCount: A.istCount,
       vmaTage: A.vmaTage, vma: A.vma, vmaLohnart: A.vmaLohnart,
-      // 22.10, ordre de Wilfrid (15 h 05) : le plancher de 8 h — la ligne
+      // 22.10, ordre de Proprietaire (15 h 05) : le plancher de 8 h — la ligne
       // voyage avec son compte de jours et ses minutes (champ absent quand la
       // règle n'a rien aplani : les sorties d'hier restent à l'octet près).
       ...(A.mindest != null ? { mindest: A.mindest, mindestTage: A.mindestTage, mindestMin: A.mindestMin, mindestLohnart: A.mindestLohnart } : {}),

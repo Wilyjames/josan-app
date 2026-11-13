@@ -1,7 +1,7 @@
-# KONZEPT — Istzeiten zentral (ordre de Wilfrid du 22.10, 15 h 05 et 15 h 12)
+# KONZEPT — Istzeiten zentral (ordre de Proprietaire du 22.10, 15 h 05 et 15 h 12)
 
 Chantier `sim5/feature-istzeiten-zentral` (base `sim5/integration`). Les mots de
-Wilfrid sont au §0 bis de `CONSIGNES-SIM5.md`. Concept poussé AVANT
+Proprietaire sont au §0 bis de `CONSIGNES-SIM5.md`. Concept poussé AVANT
 l'implémentation ; les décisions non couvertes par ses mots sont tranchées ici
 selon ma recommandation (délégation du 22.10, 10 h 20) et marquées **[décision]**.
 
@@ -52,7 +52,7 @@ magasin ni nouveau module : on achève la centralisation.
   (`lnw.js:50-53`) — c'est une règle de facturation client, pas une Istzeit ;
   l'unifier changerait des montants facturés sans ordre.
 
-## 3. Les accès (volet 2 — le mot de Wilfrid, hors réserve « droit »)
+## 3. Les accès (volet 2 — le mot de Proprietaire, hors réserve « droit »)
 
 La matrice `SCHREIB_BEREICHE.zeitbefund` (roles.js:1137) nomme DÉJÀ exactement
 les six : `master` (Administrator), `chefin` (Geschäftsführung), `teamleiter`,
@@ -62,7 +62,7 @@ liste de droits n'est créée** ; un banc rouge-d'abord PROUVE que chacun des si
 lecture passe par les vues existantes (`DISPO_ALLOW`) : chacun des six atteint
 une vue qui monte la Zeiterfassung (durchfuehrung / lohn / ln) — vérifié au
 banc ; si une vue manque à l'un des six, elle s'ouvre en LECTURE (le mot de
-Wilfrid couvre « lire et corriger »).
+Proprietaire couvre « lire et corriger »).
 
 ## 4. Le miroir Mitarbeiter (volet 3)
 
@@ -87,7 +87,7 @@ visibles, **rien n'attend un OK** (règle dite trois fois).
   relevé « offen » (wird geprüft) reste au PLAN dans les totaux — le miroir
   dit les minutes que la paie retient, jamais une 2e vérité (ce « OK »-là est
   celui de la paie sur la déclaration du Mitarbeiter, pas un OK du
-  Mitarbeiter sur une correction — la règle de Wilfrid interdit le second) ;
+  Mitarbeiter sur une correction — la règle de Proprietaire interdit le second) ;
   carte pas encore chargée → le plan tient lieu de reflet et `gemessen:false`
   le dit.
 
@@ -140,7 +140,7 @@ d'horaire.
   de plan existante continue de partir.
 - Bancs existants qui exigent l'ANCIEN comportement
   (`optimierung.bestaetigung-abschluss.test.js:29`, `logic.test.js`) : mis à
-  jour en NOMMANT l'ordre de Wilfrid du 22.10 — jamais supprimés.
+  jour en NOMMANT l'ordre de Proprietaire du 22.10 — jamais supprimés.
 
 ## 7. Ce que ce chantier ne fait pas
 

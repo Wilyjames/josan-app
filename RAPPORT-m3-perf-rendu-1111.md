@@ -86,7 +86,7 @@ Les 40–53 ms qui restent sur Wochenplan Dispo viennent du `ResizeObserver` de 
 - `src/modules/dispoteam/komm/KommVollbild.jsx:78` — 95 ms sur Team Dispo : un `useLayoutEffect` lit
   `scrollLeft` sur cinq sélecteurs puis **dispatche un `resize` synthétique**, pendant le commit ; tous
   les auditeurs de resize de l'app repartent alors (dont `useResthoehe`). C'est le hotfix KOMM-12 de A
-  (ordre de Wilfrid du 09.11) : je ne le défais pas sans instruction.
+  (ordre de Proprietaire du 09.11) : je ne le défais pas sans instruction.
 - `src/modules/dispoteam/komm/KommTeam.jsx:367` (`useResthoehe`) — 32 ms : `getComputedStyle` +
   `getBoundingClientRect` + `elementFromPoint` dans un `useLayoutEffect`.
 - Stammdaten Büro : rien de gros côté JS applicatif (react-dom 218 ms en tête) — son coût est ailleurs.

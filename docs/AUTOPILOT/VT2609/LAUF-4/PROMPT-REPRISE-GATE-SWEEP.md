@@ -1,12 +1,12 @@
 # Reprise du travail « gate-sweep » (LAUF 4) — josan-app (Wilyjames/josan-app)
 
 Tu reprends le travail de la session gate-sweep / epic-hamilton (session_013TyqLGzFx4iA3D7s4vzo9N), arrêtée le 05.11.2026 à 08:45 UTC.
-Réponds court, en français, au propriétaire Wilfrid.
+Réponds court, en français, au propriétaire Proprietaire.
 
 - Branche de travail : **`claude/epic-hamilton-bfiuy1`**, tête **a48b9bf7c**. Tout y est poussé.
 - La coordination (trains, déploiements, base) est tenue par le compte K2, selon le prompt `docs/BUSINESS-AUDIT-20261104/PROMPT-REPRISE-COORDINATEUR.md` de la branche `docs/business-audit-20261104` (sections 8 et 9).
 
-## 0. Le mandat de Wilfrid
+## 0. Le mandat de Proprietaire
 « Tout doit être vert » :
 
 - **Gate Sweep à 0 rouge** : `src/diagnose/gate-sweep.json`, `summe.rot` = 0. Les `ohne` sont permis s'ils sont motivés.
@@ -14,7 +14,7 @@ Réponds court, en français, au propriétaire Wilfrid.
 - **Seiten-Abdeckung à 100 %.**
 - **Tout rejouer sur le code neuf** : banc de 28 jours et écran de 28 jours.
 - « Tout FAIL, rouge, non joué doit être corrigé. »
-- Délégation : « décide selon ton Vorschlag » pour les petites décisions. Paie, suppressions, droits et prod restent à Wilfrid.
+- Délégation : « décide selon ton Vorschlag » pour les petites décisions. Paie, suppressions, droits et prod restent à Proprietaire.
 
 ## 1. Règles
 - **Branche.** Ne développe et ne pousse que sur `claude/epic-hamilton-bfiuy1`. Pas de PR, pas de fusion vers l'intégration : seul le coordinateur fusionne et déploie. Ne pousse jamais sur `audit/integration-20261104`.

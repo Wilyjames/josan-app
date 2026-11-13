@@ -2,7 +2,7 @@
 
 S'ajoutent à `src/__tests__/mod-tutorial-1111/HORS-PERIMETRE-1111.md` (H1–H15 de l'audit, relu : juste).
 
-## HR1 · « Ersteinrichtung ansehen » ouvre la visite de l'écran Profil — TRANCHÉ selon la recommandation (délégation de Wilfrid)
+## HR1 · « Ersteinrichtung ansehen » ouvre la visite de l'écran Profil — TRANCHÉ selon la recommandation (délégation de Proprietaire)
 
 | gravité | fichier:ligne | obtenu → attendu |
 |---|---|---|

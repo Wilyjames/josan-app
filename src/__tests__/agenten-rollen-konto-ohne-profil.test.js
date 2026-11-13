@@ -22,7 +22,7 @@
 //      if(!droleList.includes(start))start=droleList[0]||"master";
 //      setSession({role:"dispo",drole:start});
 //
-//  LE SCÉNARIO, entrées → sortie fausse. Wilfrid retire son profil à un
+//  LE SCÉNARIO, entrées → sortie fausse. Proprietaire retire son profil à un
 //  compte — il vide `profiles.drole`, ou il le met à un nom qui n'est plus
 //  dans `DISPO_ALLOW` (un profil renommé, un profil supprimé, une faute de
 //  frappe, `"gast"`, `"einsatzplaner"` — ce dernier est nommé dans la
@@ -41,7 +41,7 @@
 //  CE QUE CE BANC NE TRANCHE PAS. Le repli EST documenté : `roles.test.js`
 //  l.31 le mesure en toutes lettres sous le nom « repli sûr ["master"] ».
 //  C'est donc une décision, pas un oubli — et une décision de DROITS (qui a
-//  le droit, quand), donc de Wilfrid. Ce banc mesure ce que la décision
+//  le droit, quand), donc de Proprietaire. Ce banc mesure ce que la décision
 //  produit quand le compte est rétrogradé au lieu d'être neuf, et il pose la
 //  question qu'elle laisse ouverte : le repli d'un compte SANS profil
 //  doit-il être le profil le plus fort, ou aucun ?
@@ -57,7 +57,7 @@ const LIB = readFileSync(new URL("../lib/profil-laden.js", import.meta.url), "ut
 
 describe("ROLLEN · garde-fou du banc — la porte est bien celle-là", () => {
   it("les deux lignes mesurées existent encore telles quelles dans App.jsx", () => {
-    // 03.09.2026 — WILFRID TRANCHE (renvoi (a) de la vague 3) : LES REPLIS
+    // 03.09.2026 — PROPRIETAIRE TRANCHE (renvoi (a) de la vague 3) : LES REPLIS
     // LITTERAUX « master » DE LA PORTE D'ENTREE SONT PARTIS. Ce banc epinglait
     // l'ETAT D'AVANT, pour que la question reste mesurable ; la question est
     // tranchee, et un banc n'a pas le droit d'interdire ce qui l'a ete. La
@@ -98,7 +98,7 @@ describe("ROLLEN · garde-fou du banc — la porte est bien celle-là", () => {
 });
 
 describe("ROLLEN · A3/A5 — le compte rétrogradé, à l'instant où il l'est", () => {
-  // 02.09.2026 — décision de Wilfrid, les 245 : la question que ce banc
+  // 02.09.2026 — décision de Proprietaire, les 245 : la question que ce banc
   // posait est tranchée. \`droleListe\` replie sur KEIN_PROFIL, jamais sur
   // master ; les trois preuves passent en \`it\` ordinaires.
   it("① un compte dont le profil a été VIDÉ n'hérite pas de l'Administrator", () => {

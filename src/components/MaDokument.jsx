@@ -422,7 +422,7 @@ export default function MaDokument({
     //  « auf dem Gerät des Sakra ». À « Fertig » ou au ✕ du lecteur, le verrou
     //  part (`kundenModusVergessen`) : la sortie ne demande plus le mot de
     //  passe (décision 456 : la Sakra est à côté, le geste dure un trait, et
-    //  c'est cette étape que Wilfrid a nommée trop longue). Hors ligne, le
+    //  c'est cette étape que Proprietaire a nommée trop longue). Hors ligne, le
     //  geste part dans la file de l'appareil comme dans le mode explicite.
     // ------------------------------------------------------------
     kundenDirekt: {

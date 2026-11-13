@@ -1,6 +1,6 @@
 // ============================================================
 //  MOD-COMPONENTS 16 (11.11.2026) — OHNE NETZ VERSPRICHT DAS BAND NICHT ZU VIEL.
-//  TRANCHÉ selon la recommandation (délégation de Wilfrid du 10.11).
+//  TRANCHÉ selon la recommandation (délégation de Proprietaire du 10.11).
 //  Eine Eingabe, die der Server abgelehnt hat und die NICHT mehr automatisch
 //  versucht wird (`teilAutoAus`), bleibt in der Warteschlange. Fiel dann das
 //  Netz weg, zählte die graue Zeile sie mit : « 1 Änderung wartet — nichts geht

@@ -1,4 +1,4 @@
-// 09.11.2026 · FIX-TEAM — ORDRE DE WILFRID (A 00:31Z, point 7) : la densité de team-app.html#ma (mesurée à 412 :
+// 09.11.2026 · FIX-TEAM — ORDRE DE PROPRIETAIRE (A 00:31Z, point 7) : la densité de team-app.html#ma (mesurée à 412 :
 // ligne 74, avatar 46 rendu, titre 15 / 600 encre, heure 11,5 / 500, aperçu 13 gris). Sonde app à 412 après : ligne 72,
 // avatar 44, titre 15 / 600 rgb(26,39,56), heure 11,5, aperçu 13 rgb(95,101,111). Lignes de Team seulement (.mx-cav sert ailleurs).
 import { describe, it, expect } from "vitest";

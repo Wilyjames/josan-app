@@ -12,7 +12,7 @@ import { Ic, Sheet } from "./MaHeute.jsx";
 import { nichtStoerenLesen } from "../notifications/nichtStoeren.js";
 import { tt } from "../../i18n.js";
 import { kopfDatum, heuteSchichten, heuteHauptSchicht, schichtPhase } from "../maHeute/logic.js";
-import { kopfGruss, initialen, kopfTitel, kopfOhneKw, nichtStoerenAbfrage } from "./kopfLogik.js";
+import { kopfGruss, initialen, kopfTitel, kopfOhneKw, nichtStoerenAbfrage, grussVorname } from "./kopfLogik.js";   // AUDIT2-1113 : jamais un identifiant dans le salut
 import { KopfSlotPlatz } from "./MaKopfSlot.jsx";
 import { kopfAlt } from "./heuteSchalter.js";
 import { josanUeberKnopf } from "./josanOeffnen.js";
@@ -123,14 +123,14 @@ export default function MaKopfTor({ altEl = null, name = "", daten = null, meId 
   // Menü »), pour l'écran comme pour le lecteur d'écran — le salut, lui, ne dit que le prénom.
   const menuWort = [String(name || "").trim(), tt("Menü")].filter(Boolean).join(" · ");
   const kopfWort = [tt("Kopfzeile"), String(name || "").trim()].filter(Boolean).join(" · ");
-  // Hors Heute : le titre de l'écran (date sans KW) ; Team aussi, avec son geste à droite (ordre de Wilfrid 09.11).
+  // Hors Heute : le titre de l'écran (date sans KW) ; Team aussi, avec son geste à droite (ordre de Proprietaire 09.11).
   const titel = kopfTitel(tab);
   return (<>
     <header className="mx-top" data-anker="ma-kopf" data-tab={tab || undefined} aria-label={kopfWort}>
       <span className="mx-hi">
         <small data-anker="ma-kopf-datum">{titel ? kopfOhneKw(kopfDatum(jetzt)) : kopfDatum(jetzt)}{!nurLesen && ns && ns.moeglich && ns.an ? <span data-anker="ma-kopf-nicht-stoeren"> · 🌙 {tt("Nicht stören")}</span> : null}</small>
         {titel ? <b data-anker="ma-kopf-titel">{tt(titel)}</b>
-          : <b data-anker="ma-gruss">{tt(kopfGruss(jetzt, phase))}{name ? `, ${String(name).split(" ")[0]}` : ""}</b>}
+          : <b data-anker="ma-gruss">{tt(kopfGruss(jetzt, phase))}{grussVorname(name) ? `, ${grussVorname(name)}` : ""}</b>}
       </span>
       <KopfSlotPlatz />
       {!saatBereit ? null : glocke}

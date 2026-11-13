@@ -1,5 +1,5 @@
 // ============================================================
-//  06.11.2026 · ORDRE DE WILFRID (hotfix prod) — UN SEUL BOUTON
+//  06.11.2026 · ORDRE DE PROPRIETAIRE (hotfix prod) — UN SEUL BOUTON
 //  « WOCHENPLAN BESTÄTIGEN », ET APRÈS UN UPDATE, SEULEMENT L'UPDATE.
 //
 //  Mot pour mot : « non ca doit etre eindeutig..ca doit etre comprehensible

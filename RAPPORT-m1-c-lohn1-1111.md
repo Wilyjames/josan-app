@@ -115,7 +115,7 @@ Bancs : vitest src/modules/lohn → 0 (301 / 2897) ; eslint src/modules/lohn →
 nachweis.js : remplacements SUR PLACE (l.34, 1219, 1277), 1374 lignes, sim5 ⑩ et e2b-octets verts.
 buero.js : des bancs hors module citent ses lignes par numéro (src/__tests__/lauf4/banc-doublon.test.js : registre « DOUBLE CLICK » → `if (sperre) throw new Error(sperre)` ; src/__tests__/sim5-verlauf-spanne-appelants.test.js : l.810 `verlaufListe(`). Mes insertions du lot 1/2 les rendaient ROUGES (verts sur la base). Tête 7f0eb72214 : toutes mes corrections de buero.js recompactées SUR PLACE (chaque hunk 1→1 ligne, les helpers déplacés en fin de fichier) — la passe de vérification a été INTERROMPUE par l'ordre de transmission : NON REJOUÉE.
 
-## POINT D'ARRÊT — TRANSMISSION À M2 (ordre de Wilfrid 09:50Z, PROTOCOLE §9)
+## POINT D'ARRÊT — TRANSMISSION À M2 (ordre de Proprietaire 09:50Z, PROTOCOLE §9)
 Tête poussée : voir le dernier commit de m1/c-lohn1-1111 (WIP). AUCUN travail non committé.
 État des bancs À CETTE TÊTE :
 - `npx vitest run src/modules/lohn` : dernier jeu complet 305 fichiers / 2911 verts, code 0 — AVANT le recompactage de buero.js (non rejoué depuis).

@@ -28,4 +28,4 @@ Et c'est le cœur de la mission du Qualitätsmanagement. Son concept décrit le 
 
 ## Ce que je n'ai pas fait
 
-Je n'ai pas construit cet écran. La clause 311 demande de redessiner ce qui est laid, pas de bâtir ce qui manque, et un écran neuf avec ses six étapes, ses refus nommés et ses six langues est une mission à part entière. La mesure est portée ; la décision revient à Wilfrid.
+Je n'ai pas construit cet écran. La clause 311 demande de redessiner ce qui est laid, pas de bâtir ce qui manque, et un écran neuf avec ses six étapes, ses refus nommés et ses six langues est une mission à part entière. La mesure est portée ; la décision revient à Proprietaire.

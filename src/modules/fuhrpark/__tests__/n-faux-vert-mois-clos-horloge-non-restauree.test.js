@@ -65,7 +65,7 @@ const FAHRZEUGE = () => ({
 beforeEach(async () => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "master" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "master" });
   await sSet(FUHRPARK_KEY, FAHRZEUGE());
   vi.useFakeTimers();
 });
@@ -78,8 +78,8 @@ afterEach(() => { vi.useRealTimers(); });
 async function fermeDecembre() {
   vi.setSystemTime(folgeMonat3(MOIS));
   const a = await abschlussRepository.schliessen({ monat: MOIS, schnappschuss: {},
-    akteur: "Wilfrid", rolle: "master", notiz: "banc : mois clos" });
-  const b = await bueroRepository.monatSchliessen(MOIS, "Wilfrid", "master");
+    akteur: "Proprietaire", rolle: "master", notiz: "banc : mois clos" });
+  const b = await bueroRepository.monatSchliessen(MOIS, "Proprietaire", "master");
   expect(a.status, "préalable : la clôture générale a réussi").toBe("geschlossen");
   expect(b, "préalable : la clôture Büro a réussi").toBeTruthy();
 }

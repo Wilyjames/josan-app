@@ -1,5 +1,5 @@
 // ============================================================
-//  04.11.2026 · CSS-SWEEP (Inhaber Wilfrid : « Css problem.. corrige tous
+//  04.11.2026 · CSS-SWEEP (Inhaber Proprietaire : « Css problem.. corrige tous
 //  les problèmes de css version desktop et mobile », capture au téléphone
 //  ≈ 412 px, Statistik › Rentabilität je Baustelle).
 //  ① WIRTSCHAFTS-ALARME : la pastille du chantier se mettait À CÔTÉ du texte
@@ -17,19 +17,19 @@
 //    en dur) rendait son texte illisible ; il prend --akzent-weich.
 //  Jetons seulement.
 // ============================================================
-const ALARM = ".stk .sec-b>.drow:has(>.wchip:first-child+.grow):not(:has(>:nth-child(4)))";
+const ALARM = ".stk .sec-b>.drow:has(>.wchip:first-child+.grow):not(:has(>:nth-child(4)))"; const D = ".stk .sec-b>.drow>"; /* M3 11.11 (PR-verw-l-06) : enfants de ALARM sans :has hors sujet, même spécificité (0,8,0) */ const A_WCHIP = D + ".wchip.wchip:first-child:has(+.grow):nth-last-child(-n+3)"; const A_GROW = D + ".wchip:first-child+.grow.grow:nth-last-child(-n+2)," + D + ".wchip:first-child+.grow+.grow:last-child"; const A_FNS = D + ".wchip:first-child+.grow+.fns:last-child";
 
 export const CSS_SWEEP_0411_CSS = `
 /* ---- 04.11 · CSS-SWEEP ---- */
 ${ALARM}{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr) auto;align-items:baseline;column-gap:var(--sp-3);row-gap:var(--sp-1)}
 .stk .sec-b>.drow:has(>.wchip:first-child+.grow):not(.klickbar){padding-left:var(--sp-2);padding-right:var(--sp-2)}
 [data-theme=dark] .drow.klickbar:hover{background:var(--akzent-weich)}
-${ALARM}>.wchip{justify-self:start;max-width:100%;overflow-wrap:normal;line-height:var(--lh-eng)}
-${ALARM}>.grow{min-width:0;overflow-wrap:break-word}
-${ALARM}>.fns{white-space:nowrap;justify-self:end}
+${A_WCHIP}{justify-self:start;max-width:100%;overflow-wrap:normal;line-height:var(--lh-eng)}
+${A_GROW}{min-width:0;overflow-wrap:break-word}
+${A_FNS}{white-space:nowrap;justify-self:end}
 @media (max-width:620px){
  ${ALARM}{grid-template-columns:minmax(0,1fr);padding-top:var(--sp-2);padding-bottom:var(--sp-2)}
- ${ALARM}>.fns{justify-self:start;min-height:var(--tap);display:inline-flex;align-items:center}
+ ${A_FNS}{justify-self:start;min-height:var(--tap);display:inline-flex;align-items:center}
 }
 .content .sec-b:has(>.drow){scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent;padding-bottom:var(--sp-5);-webkit-mask-image:var(--voile-fin);mask-image:var(--voile-fin)}
 @media print{.content .sec-b:has(>.drow){-webkit-mask-image:none;mask-image:none}}

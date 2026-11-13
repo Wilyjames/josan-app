@@ -1,5 +1,5 @@
 // ============================================================
-//  08.11.2026 · KOMM-DESIGN-3 — les RUBRIQUES de Team (palette de Wilfrid :
+//  08.11.2026 · KOMM-DESIGN-3 — les RUBRIQUES de Team (palette de Proprietaire :
 //  « Chats, Mitteilungen, Postfach, Aufgaben, Anträge et Anforderungen sont des
 //  rubriques de Team »). Ici, la lecture seule : les données réelles de l'app →
 //  les lignes des panneaux bellPanel / postPanel / antrPanel de la maquette.

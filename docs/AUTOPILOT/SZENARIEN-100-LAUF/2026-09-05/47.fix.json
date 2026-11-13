@@ -34,7 +34,7 @@
       "frage": "DE QUELLE PORTE SE COMPTE LE TRAJET ANNONCE — celle du conducteur, ou le Treffpunkt de l'equipage ?",
       "warum": "La cellule S47 « 1 Vorschlag, 4 places, 83,6 km A/R » contredit son propre terrain. 83,6 = 2 x 41,8, soit le trajet mesure DEPUIS l'Unterkunft. Mais le terrain du meme scenario dit que le seul conducteur possible, Braun, « habite Hannover » — pas au Lindenweg. Le module, lui, mesure depuis le point de depart REEL du conducteur (§5C) et chiffre le detour (§6.6) : sur ce terrain il annoncera toujours 95,6 km, jamais 83,6. Aucune correction de calcul ne peut rapprocher les deux : c'est un choix de fond.",
       "chiffres": "Sur le sol du banc, par jour : depuis la porte du conducteur 95,6 km ; depuis le Treffpunkt 83,6 km ; ecart 12,0 km. Aux taux de reglage de la maison (8,5 L/100 km, 1,80 EUR/L) : 1,02 L et 1,84 EUR par jour. Sur KW37 (Mo-Fr, un equipage) : 60 km, 5,1 L, 9,18 EUR. Ces montants sont ADDITIONNES par la FgStatistik (§19.4) — l'ecart se multiplie par le nombre d'equipages et de jours.",
-      "was_ich_nicht_entschieden_habe": "Je n'ai pas tranche. J'ai repare le triple comptage (defaut franc) et laisse la question du point de mesure a Wilfrid : les kilometres du conducteur avant le ramassage sont-ils une economie du chantier, ou son trajet domicile-travail ?"
+      "was_ich_nicht_entschieden_habe": "Je n'ai pas tranche. J'ai repare le triple comptage (defaut franc) et laisse la question du point de mesure a Proprietaire : les kilometres du conducteur avant le ramassage sont-ils une economie du chantier, ou son trajet domicile-travail ?"
     }
   ],
 

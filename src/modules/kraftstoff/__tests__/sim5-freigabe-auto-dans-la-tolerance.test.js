@@ -1,10 +1,10 @@
 // ============================================================
-//  SIM5 — Kraftstoff, NOUVEL ORDRE DE WILFRID (23.10 05h05, §0 bis,
+//  SIM5 — Kraftstoff, NOUVEL ORDRE DE PROPRIETAIRE (23.10 05h05, §0 bis,
 //  CONSIGNES-SIM5.md, commit 6acf3aacf — source primaire relue) :
 //  « la Freigabe automatique d'une Tankanfrage à la mise à jour du
 //    montant (règle KRAFTSTOFF du 22.10) : un montant DANS LA TOLERANCE
 //    se libère SEUL, HORS TOLERANCE il attend une main. »
-//  Base de comparaison (mots de Wilfrid) : « l'écart admis entre
+//  Base de comparaison (mots de Proprietaire) : « l'écart admis entre
 //  l'estimation (case Auto, trajets, consommation du véhicule, prix du
 //  litre) et le Tankgeld demandé ou versé » — c'est a.betragVorschlag
 //  (déjà le km × verbrauch/100 × prix calculé à l'écran de l'Anfrage,

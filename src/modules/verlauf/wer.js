@@ -2,15 +2,15 @@
 //  06.09.2026 — QUI A FAIT QUOI : LE « QUI » EST UN HOMME, PAS UNE BOÎTE
 //  AUX LETTRES.
 //
-//  ORDRE DE WILFRID (03 h 40), mot à mot : « qui (nom de la personne,
+//  ORDRE DE PROPRIETAIRE (03 h 40), mot à mot : « qui (nom de la personne,
 //  jamais une adresse e-mail seule : si la ligne ne porte qu'un e-mail,
 //  montre le nom devant et l'e-mail en petit) ».
 //
 //  LE FAIT, ÉCRIT NOIR SUR BLANC DANS UN BANC EXISTANT. Le n°128
 //  (`n128-audit-tient-debout.test.js`, ①) éprouve le cas qui a cassé la
 //  production, et sa valeur d'épreuve est celle-ci :
-//      personText({ name: "wilfried_r@yahoo.fr", rolle: "master" })
-//        → "wilfried_r@yahoo.fr"
+//      personText({ name: "ma-4@example.invalid", rolle: "master" })
+//        → "ma-4@example.invalid"
 //  Le journal est append-only : cette entrée-là restera. L'écran qui prouve
 //  « qui a fait quoi » nommait donc une adresse là où il doit nommer un
 //  homme — et deux lignes du même auteur, l'une signée de son nom, l'autre
@@ -44,7 +44,7 @@ export function istNurMail(text) {
  * Un nom véritable est rendu tel qu'il est écrit. Une adresse seule donne
  * ce qui précède l'arobase, coupé sur les séparateurs usuels (point,
  * souligné, tiret, plus) et remis en capitales initiales :
- *      "wilfried_r@yahoo.fr"      → "Wilfried R"
+ *      "ma-4@example.invalid"      → "Ma 4"
  *      "kevin.braun@josan.de"     → "Kevin Braun"
  *      "n.roth+verlauf@josan.de"  → "N Roth Verlauf"
  * Si la partie locale ne laisse rien de lisible (que des séparateurs),

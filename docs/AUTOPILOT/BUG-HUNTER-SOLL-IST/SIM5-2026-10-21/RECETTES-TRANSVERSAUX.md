@@ -1051,7 +1051,7 @@ externe reel. »
 Unterschrift vom Scan"` (commentaire juste au-dessus, lignes 265-269 : « Si
 l'analyse du scan ne permet pas de conclure, afficher « à vérifier » » :
 un papier recu dont les zones ne se lisent pas par machine reste « à
-vérifier », JAMAIS « complet »). Deuxieme porte, la decision de Wilfrid du
+vérifier », JAMAIS « complet »). Deuxieme porte, la decision de Proprietaire du
 21.10 sur le modele LNW (`CONSIGNES-SIM5.md` §0 bis) : le chantier B joue
 « le refus du gabarit a l'envoi et le depot d'un scan signe », un GESTE
 HUMAIN independant du champ `lnwTyp` (`src/lib/kunden.js:375`,
@@ -1079,12 +1079,12 @@ qu'aucun ecran n'affiche un libelle qui affirme l'acte externe comme un
 FAIT, alors que l'app n'a fait qu'une preparation.
 
 **5. Ligne et comptes.** Porte par **S1**, sur les portes qu'elle traverse
-(LNW au chapitre 17 notamment, decision de Wilfrid du 21.10 a appliquer
+(LNW au chapitre 17 notamment, decision de Proprietaire du 21.10 a appliquer
 telle quelle, §0 bis de `CONSIGNES-SIM5.md`).
 
 **6. Pieges connus.** La decision du 0 bis le dit explicitement : la ligne
 qui mesure le chapitre 17 ne compte PAS comme un ecart le fait que le type de
-LNW ne diverge pas par chantier (c'est la decision de Wilfrid) ; en revanche,
+LNW ne diverge pas par chantier (c'est la decision de Proprietaire) ; en revanche,
 si l'envoi n'offre AUCUN moyen de refuser le gabarit et de deposer un scan a
 la place, c'est un vrai ecart. Deuxieme piege : un libelle d'ecran optimiste
 (« Dokument versandt », « signiert ») pose des la preparation, avant tout

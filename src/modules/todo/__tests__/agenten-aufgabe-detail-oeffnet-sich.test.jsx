@@ -1,5 +1,5 @@
 // ============================================================
-//  05.09.2026 · WILFRID — « quand on clique sur les Aufgaben qui sont
+//  05.09.2026 · PROPRIETAIRE — « quand on clique sur les Aufgaben qui sont
 //  zugewiesen, ça doit s'ouvrir pour qu'on voie le détail de TOUT ce qui a été
 //  écrit pour l'Aufgabe ».
 //

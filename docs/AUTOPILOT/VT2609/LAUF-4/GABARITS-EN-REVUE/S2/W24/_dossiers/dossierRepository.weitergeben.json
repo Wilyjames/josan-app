@@ -27,7 +27,7 @@
   },
   "eingabe": {
    "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
-   "wer": "Wilfrid Nya",
+   "wer": "Proprietaire",
    "rolle": "master",
    "jetzt": "2026-11-28T10:00:00.000Z",
    "an": "kraftstoff",
@@ -48,7 +48,7 @@
     }
    ]
   },
-  "text": "Wilfrid Nya : le dossier passe le témoin à un autre profil : la cloche part d'abord (id dossier-relais:<id>:v<version>), puis le dossier note le destinataire (dossierRepository.weitergeben), passage du geste"
+  "text": "Proprietaire : le dossier passe le témoin à un autre profil : la cloche part d'abord (id dossier-relais:<id>:v<version>), puis le dossier note le destinataire (dossierRepository.weitergeben), passage du geste"
  },
  "varianten": [
   {

@@ -40,7 +40,7 @@ describe("MaNav · bureau (≥ 1024 px) : le menu de gauche .mx-side", () => {
   it("logo JOSAN, six onglets, bloc profil ; pas de barre du bas ; pastilles une seule fois", () => {
     const aufrufe = [];
     const html = renderToStaticMarkup(<MaNav tab="chat" setTab={() => {}} breit pastille={mitPastillen(aufrufe)} name="MA-13" rolle="Sakra" />);
-    // 08.11 2c (Wilfrid) : le logo au trait blanc et or et « JOSAN COCKPIT » remplacent la pastille « J JOSAN »
+    // 08.11 2c (Proprietaire) : le logo au trait blanc et or et « JOSAN COCKPIT » remplacent la pastille « J JOSAN »
     expect(html).toMatch(/^<aside class="mx-side" data-anker="ma-tabbar"><div class="mx-brand"><span class="linien-logo"[^>]*><svg [^>]*aria-label="Josan-Bahnbetrieb"[\s\S]*?<\/svg><span class="linien-schrift"[^>]*><b>JOSAN<\/b><i>COCKPIT<\/i><\/span><\/span><\/div><nav>/);
     expect(html).not.toContain("mx-tabbar");
     expect(html).toContain('aria-current="page" data-anker="ma-tab-chat"');

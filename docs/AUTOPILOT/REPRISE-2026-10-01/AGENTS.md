@@ -12,9 +12,9 @@ Règles de tous les agents (missions dans `missions/`) : Opus 5 (`model: 'claude
 
 | Agent | Mission | Branche (origin) | Sha | État et reste |
 |---|---|---|---|---|
-| L2 | `mission-l2-ln-digital.md`, `mission-l2-reprise.md` | `worktree-wf_d87d08a6-cf5-1` | 18d4b99d | LIVRÉ, fusionné (814bf4b1). Rapport `docs/AUTOPILOT/PHASE-L/RAPPORT-L2.md`, cinq décisions pour Wilfrid. |
-| W5 | `mission-w5-reprise-2.md`, `mission-w5-reprise-3.md` | `worktree-wf_10be9656-cf4-1` | 3371a662 | LIVRÉ, fusionné (808cf5a3). Ouvert : registre `abbildung-seiten.json` (décision Wilfrid) ; banc de source qui parse chaque écran ajouté. |
-| M1 | `mission-m1-sakra-mappe-unterschrift.md` (+ nachtrag : fil `onZurueckAnManager`) | `worktree-wf_10be9656-cf4-2` | 48577cb0 | LIVRÉ, fusionné (80b16ddf), ses quatre gestes posés dans App.jsx (953fa6d6). Ouvert : preuve d'écran sur staging (pad, Mappe qui se retire, LNW à 375 px, retour au manager) ; Postfach du Mitarbeiter (263 ③, mission à part) ; partage WhatsApp tracé ou non (Wilfrid) ; `sakra-mappe.js` derrière `faul`. |
+| L2 | `mission-l2-ln-digital.md`, `mission-l2-reprise.md` | `worktree-wf_d87d08a6-cf5-1` | 18d4b99d | LIVRÉ, fusionné (814bf4b1). Rapport `docs/AUTOPILOT/PHASE-L/RAPPORT-L2.md`, cinq décisions pour Proprietaire. |
+| W5 | `mission-w5-reprise-2.md`, `mission-w5-reprise-3.md` | `worktree-wf_10be9656-cf4-1` | 3371a662 | LIVRÉ, fusionné (808cf5a3). Ouvert : registre `abbildung-seiten.json` (décision Proprietaire) ; banc de source qui parse chaque écran ajouté. |
+| M1 | `mission-m1-sakra-mappe-unterschrift.md` (+ nachtrag : fil `onZurueckAnManager`) | `worktree-wf_10be9656-cf4-2` | 48577cb0 | LIVRÉ, fusionné (80b16ddf), ses quatre gestes posés dans App.jsx (953fa6d6). Ouvert : preuve d'écran sur staging (pad, Mappe qui se retire, LNW à 375 px, retour au manager) ; Postfach du Mitarbeiter (263 ③, mission à part) ; partage WhatsApp tracé ou non (Proprietaire) ; `sakra-mappe.js` derrière `faul`. |
 | L3 | `mission-l3-ln-postfach.md` (paliers 1 et 2 du concept Postfach enrichi) | `worktree-wf_ec874c74-53e-1` | 51a21547 (WIP) | COUPÉ. Commits : 08f87376 (palier 1, source unique), b7b166e1 (paliers 1 et 2 : portes du rangement et du contrôle), bdf5e3e7 (banc de chaîne contre le vrai storage.js), c9ee436a (écran du Postfach et même lecture dans le Baustellen-Postfach), 51a21547 WIP (section LN du Baustellen-Postfach, banc de rendu `wortlaut-266-postfach-rendu`, registre des écrans, WORTLAUT-ABDECKUNG). Reste : finir l'écran et le banc de rendu, les quatre tris (Tag/Woche/Monat/Jahr), la lecture « Deckung », l'inscription au registre des écrans, le rapport ; la convergence avec `dokumentLeser` (K0) à la fusion. |
 | I1 | `mission-i1-lohn-e2-e4.md` | `worktree-wf_10be9656-cf4-3` | 892d0e47 (WIP) | COUPÉ. E4 câblé dans App.jsx (8d1a2a52, update 16, Wortlaut 222) ; WIP : `Zeiterfassung.jsx`, `styles.js`. Reste : E2 (ce que la mission nomme), vérification, rapport. Base ancienne (e21fc26c) : fusionner v2-socle d'abord. |
 | I2 | `mission-i2-ln-material-verwaltung-e3-f1-w7.md` | `worktree-wf_10be9656-cf4-4` | fc104f0f (WIP) | COUPÉ. E3 câblé (d60514a0, update 11 : le LN-Dossier entre dans l'écran) ; WIP : F1 (Material) dans App.jsx et `material/index.js`, i18n. Reste : F1, W7, vérification, rapport. Base c641de80 : fusionner v2-socle d'abord. |
@@ -31,7 +31,7 @@ Règles de tous les agents (missions dans `missions/`) : Opus 5 (`model: 'claude
 | L5 | `mission-l5-kundenmodus.md` | aucune | aucun | ÉCRIT (01.10, 05h). Le mode client dans MaDokument (LN digital v1 §3.5, Wortlaut 260, 263 ④). |
 | L3b | `mission-l3b-postfach-folgepaliers.md` | aucune | aucun | ÉCRIT. Postfach v1 §7 à §13 (radar des LN attendus, file commune, raisons, gestes, vues et droits, passerelle, scène). |
 | K1 | `mission-k1-datencenter.md` | aucune | aucun | ÉCRIT. Datencenter v3 phase K1 (modèle, migration en fichier, portes, semis, passerelle). |
-| G1 | `mission-g1-db-erklaerung.md` | aucune | aucun | ÉCRIT. Texte de la déclaration DB du 13.10 pour Wilfrid, matrice preuve ↔ exigence, missions de la phase G. |
+| G1 | `mission-g1-db-erklaerung.md` | aucune | aucun | ÉCRIT. Texte de la déclaration DB du 13.10 pour Proprietaire, matrice preuve ↔ exigence, missions de la phase G. |
 | L6 | `mission-l6-offline-ln.md` | aucune | aucun | ÉCRIT. LN digital palier 4, hors ligne (stockage local conçu d'abord). |
 | S9 | `mission-s9-echtzeit-resilienz.md` | aucune | aucun | ÉCRIT. Smart dimensions 8 (temps réel, « Ich bin da », Notfall) et 14 (résilience). |
 | S10 | `mission-s10-wissen-sprache-fuersorge.md` | aucune | aucun | ÉCRIT. Smart dimensions 9, 10, 12. |
@@ -53,7 +53,7 @@ L3 réveillé + L4 ; puis I1 + I2 réveillés ; puis S1 + S2 ; puis S3 + S4 ; pu
 |---|---|---|
 | L3, I1 | leurs missions de reprise | RELANCÉS le 01.10 à 05h45 depuis leurs branches et leurs WIP (Opus 5, deux à la fois) |
 | I2 | `mission-i2-reprise.md` | attend le créneau suivant (deux agents à la fois, rien sous 500 Mo libres) |
-| QM1 | `mission-qm1-profil-qualitaetsmanager.md` | ÉCRITE et complétée par la mesure de la fenêtre 5 (sections 17 à 21 du concept). **Hors vagues** : elle commence par « À NE LANCER QU'APRÈS LE OUI DE WILFRID » (sept questions au §21 du concept), donc elle n'entre dans aucune vague du workflow et se lance seule, le jour de ce oui. Ordre contraint dans la mission : la matrice avant les cloches, parce qu'une cloche adressée à un profil que `DISPO_ALLOW` ne connaît pas n'atterrit chez personne |
+| QM1 | `mission-qm1-profil-qualitaetsmanager.md` | ÉCRITE et complétée par la mesure de la fenêtre 5 (sections 17 à 21 du concept). **Hors vagues** : elle commence par « À NE LANCER QU'APRÈS LE OUI DE PROPRIETAIRE » (sept questions au §21 du concept), donc elle n'entre dans aucune vague du workflow et se lance seule, le jour de ce oui. Ordre contraint dans la mission : la matrice avant les cloches, parce qu'une cloche adressée à un profil que `DISPO_ALLOW` ne connaît pas n'atterrit chez personne |
 | F3 | `mission-f3-stammdaten-zeilenweise.md` | ÉCRITE le 01.10 (update 14, la dernière part entière des dix-huit) : l'écriture ligne par ligne, le message de collision qui nomme la ligne, le drapeau par domaine, le déversement rejoué deux fois, la preuve à l'écran. À placer après la vague B (I1 et I2 sont dans App.jsx) |
 | K1 | `mission-k1-datencenter.md` | PRISE PAR LA FENÊTRE 3 le 01.10 : elle livre d'abord la couche sans écran du Nachweis-Paket, puis K1. La vague H ne porte donc plus que G1, sans quoi le registre de K1 s'écrirait deux fois |
 | S5 | `mission-s5-audit-probe-nachweis-paket.md` | garde le bouton d'écran (« Audit-Probe » et « Nachweis-Paket vorbereiten ») : un seul bouton, et c'est le sien. Au lancement, lui donner l'API de la couche livrée par la fenêtre 3 |
@@ -73,7 +73,7 @@ Les quatre fenêtres rouvertes sont de la capacité, pas seulement des fenêtres
 | Fenêtre 2 | la preuve au navigateur sur staging (269 à 273 faits, M1 et L2 en cours), puis la suite de son concept | elle tient la session du navigateur ; deux navigateurs tueraient le jeton |
 | Fenêtre 1 | le Wortlaut, les fusions, les rouges, la chaîne, le déploiement, et la pose des lignes d'App.jsx que les agents écrivent | elle seule fusionne, pousse et déploie |
 
-Reste sans titulaire, dans l'ordre du dossier : L4, S1 à S4, S6 à S8, L5, L3b, L6, S9 à S12, F3, et QM1 qui attend le oui de Wilfrid.
+Reste sans titulaire, dans l'ordre du dossier : L4, S1 à S4, S6 à S8, L5, L3b, L6, S9 à S12, F3, et QM1 qui attend le oui de Proprietaire.
 
 ## L'état à 07h30 le 01.10 (après vingt-deux fusions)
 
@@ -85,8 +85,8 @@ Reste sans titulaire, dans l'ordre du dossier : L4, S1 à S4, S6 à S8, L5, L3b,
 | G1, G2, G5 | LIVRÉES et fusionnées (le projet de déclaration, la mesure de l'ArbZG sans rien qui refuse, la prévision qui compte avant de fermer) |
 | L4, S1, S2, S3 | EN VOL (agents) |
 | G3, G4 | à la fenêtre 5 : G3 maintenant, G4 avec les durées en paramètre dont le défaut est « non choisie » |
-| K2, K3 | ÉCRITES par la fenêtre 3. K2 attend la décision de Wilfrid sur la bascule de lecture vers les tables |
-| QM1 | ÉCRITE, hors vagues, attend le oui de Wilfrid sur le profil (sept questions au §21 du concept) |
+| K2, K3 | ÉCRITES par la fenêtre 3. K2 attend la décision de Proprietaire sur la bascule de lecture vers les tables |
+| QM1 | ÉCRITE, hors vagues, attend le oui de Proprietaire sur le profil (sept questions au §21 du concept) |
 | F3 | ÉCRITE (update 14, la dernière part entière des dix-huit) |
 | B1 | ÉCRITE : les 49 portes de dokumentAblage hors du corpus du balayage. Précédent mesuré par K1 : la façade peut rester, c'est l'export qui doit être canonique |
 | B2 | ÉCRITE : la loi du pouce ne compte pas les dépliants. À ne pas lancer pendant une bascule |

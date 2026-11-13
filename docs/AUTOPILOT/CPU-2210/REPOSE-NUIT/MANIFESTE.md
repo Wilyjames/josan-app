@@ -2,7 +2,7 @@
 
 Composée par le coordinateur cloud le 22.10.2026, sur l'ordre de la coordination
 principale (base nommée). La suite complète et l'heure de pose restent à la
-fenêtre locale et au mot de Wilfrid.
+fenêtre locale et au mot de Proprietaire.
 
 | Morceau | Commits | Ce qu'il fait |
 |---|---|---|

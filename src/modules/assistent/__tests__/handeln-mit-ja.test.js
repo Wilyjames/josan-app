@@ -105,7 +105,9 @@ describe("④ un contrôle qui refuse bloque le oui", () => {
     const b2 = await handelnBefehl(befehlVon({ ...RELANCE, person: "Niemand Hier" }), { tueren: tueren().t });
     expect(b2.blockiert).toBe(true);
     const b3 = await handelnBefehl(befehlVon({ ...URLAUB, zeit: null }), { tueren: tueren({ antragVorbereiten: async () => ({ ok: true }) }).t });
-    expect(b3.blockiert).toBe(true);
+    // Décision du propriétaire 13.11 05:00Z (AUDIT2-1113 A2-outils-05) : sans date, le formulaire Urlaub s'ouvre
+    //  et le MA y choisit ses dates — l'Antrag sans date n'est plus bloqué (il était attendu `true` avant).
+    expect(b3.blockiert).toBe(false);
     expect(a.ruf.planSchreiben).toBe(0);
   });
 });

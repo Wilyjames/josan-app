@@ -2,7 +2,7 @@
 // ============================================================
 //  11.08 · n°73 — LES ABZÜGE DANS LE MODULE LOHN, PAS AILLEURS.
 //
-//  Wilfrid, en trois temps :
+//  Proprietaire, en trois temps :
 //    « on doit voir les Abzüge là concrètement … qu'on voie le montant SANS
 //      Abzüge, après le montant AVEC Abzüge … sehr sehr wichtig »
 //    « nn ça ne doit pas être là-bas — ça doit être toujours dans le module

@@ -220,7 +220,7 @@ export async function anmeldenImFenster(page, opts = {}) {
   // On releve aussi le texte du formulaire AVANT : c'est le temoin qui
   // permettra de nommer un refus sans dependre d'une langue (l'ecran de
   // connexion passe toutes ses chaines par tt, six langues).
-  // 14.10.2026 · URGENCE (Wilfrid, Wortlaut 550) — LA PORTE A DEUX MONDES.
+  // 14.10.2026 · URGENCE (Proprietaire, Wortlaut 550) — LA PORTE A DEUX MONDES.
   // L'onglet allumé LIE la session (AuthGate, lib/profil-laden.js « DEUX
   // PORTES, DEUX MONDES ») et « Mitarbeiter » l'est d'avance : un compte
   // Disposition laissé sur lui est refusé. Le coffre porte un compte

@@ -48,7 +48,7 @@ describe("R20 · FRONTIERE R1 — ce que le bareme coute a la PAIE", () => {
       baustelle: "P-Baustelle-R1", betreff: "Verstoss", verursacher: [MA] });
     await notationRepository.schuldEntscheiden({ id: st.id, mitarbeiterId: MA,
       entscheidung: "verschuldet", begruendung: "Motif", entschiedenVon: "P-el" });
-    // 05.09.2026 — DECISION n°20 DE WILFRID (S65) : le retard se PROPOSE, la
+    // 05.09.2026 — DECISION n°20 DE PROPRIETAIRE (S65) : le retard se PROPOSE, la
     // note ne bouge qu'apres un OK humain. La frontiere se mesure donc sur les
     // DEUX temps — le constat, puis la decision — et pas un seul magasin de
     // paie ne s'ouvre ni a l'un ni a l'autre.

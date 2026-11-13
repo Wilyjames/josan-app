@@ -1,6 +1,6 @@
 # ABW-A14-PORTE + ABW-A14-GESTE — la coche existe maintenant pour de bon
 
-**Clause.** Wortlaut, note 29, amendée le 22.10.2026 sur la parole de Wilfrid,
+**Clause.** Wortlaut, note 29, amendée le 22.10.2026 sur la parole de Proprietaire,
 donnée directement : « oui, la personne qui a contrôlé peut cocher elle-même
 dans l'app avec son nom et l'heure ».
 

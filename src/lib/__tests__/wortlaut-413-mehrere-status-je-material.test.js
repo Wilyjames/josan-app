@@ -4,7 +4,7 @@
 //
 //  « pour les leistungsnachweis dans schicht detail on doit pouvoir mettre
 //  plusieurs  statut par material ( vorhalten , usw...) et ca doit ressortir
-//  dans les leistungsnachweisvorbereitung » (Wilfrid, 07.10.2026).
+//  dans les leistungsnachweisvorbereitung » (Proprietaire, 07.10.2026).
 //
 //  Ce que ce banc défend : la forme ne change pas (une chaîne par jour, les
 //  statuts séparés par « · »), donc une semaine d'avant se relit telle quelle ;

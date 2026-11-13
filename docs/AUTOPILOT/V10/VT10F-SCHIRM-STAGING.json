@@ -6628,7 +6628,7 @@
           "ok": true
         },
         "p3_toast_apres_annehmen": "✓ Vorschlag angenommen",
-        "p3_dump_apres_decision": "Notation & Stellungnahme 99+ 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 📝 STELLUNGNAHMEN (0 offen) ＋ Erfassen Einen Vorfall festhalten und die betroffenen Mitarbeiter nennen. Genannt zu sein senkt KEINE Note: die Schuldfrage wird für jeden einzeln von Hand entschieden — und eine Entscheidung lässt sich zurücknehmen. ⚙ Bewertungsregeln 📝 Keine offenen Stellungnahmen. ⚖ Notenpunkt vorgeschlagen (1) VORGESCHLAGEN 👤 P-R01-VOLLZEIT PÜNKTLICHKEIT (CHECK-IN) +1 0′ P-KETTE-K5-NOTE 09.09.26 ✓ Annehmen ✕ Ablehnen ★ NOTEN-ÜBERSICHT (1) Nur für Disposition & Leitung sichtbar — nie für den Mitarbeiter (§3.4 DSGVO). Objektive Note = Bestätigungs-Quote + Pünktlichkeit + LN-Termintreue + Tankbelege + Dokumente. P-R01-VOLLZEIT OBJEKTIV: 0 BESTÄTIGUNGS-QUOTE: 0% (0/1) GESAMT: 80 PÜNKTLICHKEIT (CHECK-IN): -20 ✎ Bearbeiten (4) 📄 LN verspätet -3 ⛽ Tankbeleg fehlt -2 🗂 Dokument spät -2 ☆ Noch keine Bewertungen. (96) Mitarbeiter auswählen … Alain Pierre Nguemnang Alex Nguefack Annie Begue Antoine Kamdem Artem Zuentin Aziz Daoudi Bashar Behzad Khairi Bertan Bogazkaya Besjan Berisha Christian Tekoh Daniel Deniz Kevin Bubrowski Dino Islamovic Edem Sleima Emmanuele Waffo Engin Muhacir Ephraim Okbai Fahad Ahmad Flaubert Patio Franck Nami Franck Tobi Manga Ndi Garcia Lontsi Gaspard Ngameleu Gökhan Boybeyi Hayreddin Öztürk Hazir Aliaj Hiruy Mehari Honnore Nzoupet Kaptuemen Iljas Pirzada Ishaq Gran Job Franck Njanwouo Jojo Marco Taguela Vougmo Juri Karavasileiadis Georgios Khodr Khodr Kolbasar Alparslan Lili Nidelle Diffo Eya´ane Lulzim Marc Aurel Tatchim Kamgne Mehmet Bozkurt Melih Müfettisoglu Mesut Akbas Michel Noute Mohamed Yusuf mohammad Aitmad Ahmad Khan Mohammad Haqnwaz Khan Mustafa Al Baroodi Nazarius Ndong Njuhu Nietcho Callicles Merlo Nour Mieri P-KETTE-K2V2-fxhff P-KETTE-K2V2-i644z P-KETTE-K2V2-oeyyl P-KETTE-K17-V1 P-KETTE-K77-B-g36up P-KETTE-S15CONF P-R01-BUERO P-R01-GERING36 P-R01-TEILZEIT80 P-R01-TZ80-OHNE-Z P-R01-WERKSTUDENT Patherson Yonkeu Reza Ansari Roman Sayee",
+        "p3_dump_apres_decision": "Notation & Stellungnahme 99+ 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 📝 STELLUNGNAHMEN (0 offen) ＋ Erfassen Einen Vorfall festhalten und die betroffenen Mitarbeiter nennen. Genannt zu sein senkt KEINE Note: die Schuldfrage wird für jeden einzeln von Hand entschieden — und eine Entscheidung lässt sich zurücknehmen. ⚙ Bewertungsregeln 📝 Keine offenen Stellungnahmen. ⚖ Notenpunkt vorgeschlagen (1) VORGESCHLAGEN 👤 P-R01-VOLLZEIT PÜNKTLICHKEIT (CHECK-IN) +1 0′ P-KETTE-K5-NOTE 09.09.26 ✓ Annehmen ✕ Ablehnen ★ NOTEN-ÜBERSICHT (1) Nur für Disposition & Leitung sichtbar — nie für den Mitarbeiter (§3.4 DSGVO). Objektive Note = Bestätigungs-Quote + Pünktlichkeit + LN-Termintreue + Tankbelege + Dokumente. P-R01-VOLLZEIT OBJEKTIV: 0 BESTÄTIGUNGS-QUOTE: 0% (0/1) GESAMT: 80 PÜNKTLICHKEIT (CHECK-IN): -20 ✎ Bearbeiten (4) 📄 LN verspätet -3 ⛽ Tankbeleg fehlt -2 🗂 Dokument spät -2 ☆ Noch keine Bewertungen. (96) Mitarbeiter auswählen … Alain Pierre Nguemnang Alex Nguefack Annie Begue Antoine Kamdem Artem Zuentin Aziz Daoudi Bashar Behzad Khairi Bertil Bornemann Besjan Berisha Christian Tekoh Dorian Deniz Kevin Bubrowski Dino Islamovic Edem Sleima Emmanuele Waffo Engin Muhacir Ephraim Okbai Fahad Ahmad Flaubert Patio Fabian Nack Fabian Tobi Manga Ndi Garcia Lontsi Gaspard Ngameleu Gökhan Boybeyi Hayreddin Öztürk Hazir Aliaj Hiruy Mehari Honnore Nzoupet Kaptuemen Iljas Pirzada Ishaq Gran Job Fabian Njanwouo Jojo Marco Taguela Vougmo Juri Karavasileiadis Georgios Khodr Khodr Kolbasar Alparslan Lili Nidelle Diffo Eya´ane Lulzim Marc Aurel Tatchim Kamgne Mehmet Bozkurt Melih Müfettisoglu Milan Alder Michel Noute Mohamed Yusuf mohammad Aitmad Ahmad Khan Mohammad Haqnwaz Khan Mustafa Al Baroodi Nazarius Ndong Njuhu Nietcho Callicles Merlo Nour Mieri P-KETTE-K2V2-fxhff P-KETTE-K2V2-i644z P-KETTE-K2V2-oeyyl P-KETTE-K17-V1 P-KETTE-K77-B-g36up P-KETTE-S15CONF P-R01-BUERO P-R01-GERING36 P-R01-TEILZEIT80 P-R01-TZ80-OHNE-Z P-R01-WERKSTUDENT Patherson Yonkeu Reza Ansari Roman Sayee",
         "p3_encore_dans_vorgeschlagen_apres_decision": true,
         "navi_wahl_protokoll_verlauf_wer_hat_was_getan_": {
           "wo": "gruppe",
@@ -7453,7 +7453,7 @@
           ],
           "K028": [
             {
-              "akt": "L'EN-TETE CONTRAIRE EST CORRIGE — `fahrzeugNutzungssperre` cite desormais la decision de Wilfrid ; LA SERRURE ELLE-MEME N'A PAS BOUGE D'UN CARACTERE (dixit le correcteur)",
+              "akt": "L'EN-TETE CONTRAIRE EST CORRIGE — `fahrzeugNutzungssperre` cite desormais la decision de Proprietaire ; LA SERRURE ELLE-MEME N'A PAS BOUGE D'UN CARACTERE (dixit le correcteur)",
               "bildschirm": "n/a — commentaire de code (src/modules/fuhrpark/logic.js, doctrine de `fahrzeugNutzungssperre`)",
               "knopf": "n/a",
               "gelesen": "ligne du registre : « LA SERRURE ELLE-MÊME N'A PAS BOUGÉ D'UN CARACTÈRE » — aucun comportement neuf distinct de K026/027/030 (deja lus a l'ecran ci-dessus)",
@@ -7465,7 +7465,7 @@
               "akt": "logEreignis(aktion:'anfrage_tuev_abgelehnt') + melde({an:'dispo:fuhrpark', prioritaet:'hoch', ...}) DANS tuevTor (repository.js:419-431) — trace ET cloche, jamais chez le Mitarbeiter",
               "bildschirm": "PROTOKOLL > Verlauf (wer hat was getan) — recherche « TÜV abgelaufen »",
               "knopf": "n/a (lecture)",
-              "gelesen": "{\"echantillon\":[\"10.09.2026, 18:52 🚐 Fuhrpark Führerschein hinterlegt 👤 Wilfried Rwilfried_r@yahoo.fr · Administrator mitarbeiterId: acnll2j · klasse: B · nummer: P-KETTE-K025-VALIDE · nummerVorher: P-KETTE-K025-PERIME · gueltigBis: 2031-08-14 · geprueftAm: 2026-09-10 · privatAuto: false · #acnll2j 2026-07-31 → 2031-08-14 ✎ Diese Eintragung richtigstellen\",\"10.09.2026, 18:52 🚐 Fuhrpark Führerschein hinterlegt 👤 Wilfried Rwilfried_r@yahoo.fr · Administrator mitarbeiterId: acnll2j · klasse: B · nummer: P-KETTE-K025-PERIME · gueltigBis: 2026-07-31 · geprueftAm: 2026-09-10 · privatAuto: false · #acnll2j — → 2026-07-31 ✎ Diese Eintragung richtigstellen\",\"10.09.2026, 18:51 • stammdaten Mitarbeiter angelegt 👤 Wilfried Rwilfried_r@yahoo.fr · Administrator id: acnll2j · #acnll2j — → Neuer Mitarbeiter ✎ Diese Eintragung richtigstellen\",\"10.09.2026, 18:49 • notifications Mitteilung gesendet 👤 Wilfried Rwilfried_r@yahoo.fr · Geschäftsführung nx-1789058991723-qlbc5a — → Organisation akzeptiert ✎ Diese Eintragung richtigstellen\",\"10.09.2026, 18:49 🎯 Koordination Organisation der Aufgabe angenommen 👤 Wilfried Rwilfried_r@yahoo.fr · Geschäftsführung titel: P-KETTE-K5-FRIST-202609101649 — Frist opposable, decision 22 · besitzerRolle: lnb · zugewiesenVon: chefin · status: in_arbeit · organisationDeadline: 2026-09-01T00:00:00.000Z · akzeptiertAm: 2026-09-10T16:49:50.461Z · #9db92ca6 vorgeschlagen → akzeptiert ✎ Diese Eintragung richtigstellen\"]}",
+              "gelesen": "{\"echantillon\":[\"10.09.2026, 18:52 🚐 Fuhrpark Führerschein hinterlegt 👤 Wilfried ma-3@example.invalid · Administrator mitarbeiterId: acnll2j · klasse: B · nummer: P-KETTE-K025-VALIDE · nummerVorher: P-KETTE-K025-PERIME · gueltigBis: 2031-08-14 · geprueftAm: 2026-09-10 · privatAuto: false · #acnll2j 2026-07-31 → 2031-08-14 ✎ Diese Eintragung richtigstellen\",\"10.09.2026, 18:52 🚐 Fuhrpark Führerschein hinterlegt 👤 Wilfried ma-3@example.invalid · Administrator mitarbeiterId: acnll2j · klasse: B · nummer: P-KETTE-K025-PERIME · gueltigBis: 2026-07-31 · geprueftAm: 2026-09-10 · privatAuto: false · #acnll2j — → 2026-07-31 ✎ Diese Eintragung richtigstellen\",\"10.09.2026, 18:51 • stammdaten Mitarbeiter angelegt 👤 Wilfried ma-3@example.invalid · Administrator id: acnll2j · #acnll2j — → Neuer Mitarbeiter ✎ Diese Eintragung richtigstellen\",\"10.09.2026, 18:49 • notifications Mitteilung gesendet 👤 Wilfried ma-3@example.invalid · Geschäftsführung nx-1789058991723-qlbc5a — → Organisation akzeptiert ✎ Diese Eintragung richtigstellen\",\"10.09.2026, 18:49 🎯 Koordination Organisation der Aufgabe angenommen 👤 Wilfried ma-3@example.invalid · Geschäftsführung titel: P-KETTE-K5-FRIST-202609101649 — Frist opposable, decision 22 · besitzerRolle: lnb · zugewiesenVon: chefin · status: in_arbeit · organisationDeadline: 2026-09-01T00:00:00.000Z · akzeptiertAm: 2026-09-10T16:49:50.461Z · #9db92ca6 vorgeschlagen → akzeptiert ✎ Diese Eintragung richtigstellen\"]}",
               "verdikt": "ROUGE — aucune ligne Verlauf « anfrage_tuev_abgelehnt »/« Anfrage abgelehnt — TÜV abgelaufen » retrouvee ce passage : le chemin RESEAU qui l'ecrit (tuevTor, appele par einreichen) n'a pas ete atteint — le garde-fou ECRAN du Stepper intercepte AVANT einreichen sous un clic normal (voir K026) ; verifie en source que le code EST bien present et correctement place (repository.js:419-431, verbatim cite), mais aucune execution reelle de ce chemin n'a laisse de trace sur l'ecran ce passage"
             }
           ],
@@ -7666,21 +7666,21 @@
         "k029_recherche_elargie": {
           "total": 150,
           "hitsTuev": [
-            "10.09.2026, 18:48 • notifications Mitteilung gesendet 👤 Wilfried Rwilfried_r@yahoo.fr · Administrator notenvorschlag:0b629481-f692-417d-a944-0ba83f2e9089 — → Notenpunkt vorgeschlagen ✎ Diese Eintragung richtigstellen",
-            "10.09.2026, 18:48 ⭐ Bewertung Notenpunkt vorgeschlagen 👤 Wilfried Rwilfried_r@yahoo.fr · Administrator mitarbeiterId: w3a8s42 · quelle: puenktlichkeit · delta: 1 · minutenVerspaetung: -465 · refId: 4d12374a-3411-4e1d-abc7-47a62cf4ddbd · erneuert: false · #0b629481 1 → 2 ✎ Diese Eintragung richtigstellen",
+            "10.09.2026, 18:48 • notifications Mitteilung gesendet 👤 Wilfried ma-3@example.invalid · Administrator notenvorschlag:0b629481-f692-417d-a944-0ba83f2e9089 — → Notenpunkt vorgeschlagen ✎ Diese Eintragung richtigstellen",
+            "10.09.2026, 18:48 ⭐ Bewertung Notenpunkt vorgeschlagen 👤 Wilfried ma-3@example.invalid · Administrator mitarbeiterId: w3a8s42 · quelle: puenktlichkeit · delta: 1 · minutenVerspaetung: -465 · refId: 4d12374a-3411-4e1d-abc7-47a62cf4ddbd · erneuert: false · #0b629481 1 → 2 ✎ Diese Eintragung richtigstellen",
             "10.09.2026, 18:48 • notifications Mitteilung gesendet 👤 P-R01-VOLLZEIT · mitarbeiter notenvorschlag:27dbf2d6-fcd4-4bd4-bcab-149fe4c7a75d — → Notenpunkt vorgeschlagen ✎ Diese Eintragung richtigstellen",
             "10.09.2026, 18:48 ⭐ Bewertung Notenpunkt vorgeschlagen 👤 P-R01-VOLLZEIT · mitarbeiter mitarbeiterId: w3a8s42 · quelle: puenktlichkeit · delta: -5 · minutenVerspaetung: 708 · refId: 4d12374a-3411-4e1d-abc7-47a62cf4ddbd · erneuert: false · #27dbf2d6 1 → 2 ✎ Diese Eintragung richtigstellen",
-            "10.09.2026, 18:09 • notifications Mitteilung gesendet 👤 Wilfried Rwilfried_r@yahoo.fr · Administrator notenvorschlag:74ed8a5d-c757-4abf-af53-0064940e0b00 — → Notenpunkt vorgeschlagen ✎ Diese Eintragung richtigstellen",
-            "10.09.2026, 18:09 ⭐ Bewertung Notenpunkt vorgeschlagen 👤 Wilfried Rwilfried_r@yahoo.fr · Administrator mitarbeiterId: w3a8s42 · quelle: puenktlichkeit · delta: 1 · minutenVerspaetung: -465 · refId: bf93ab7c-9962-4339-8c95-6ef03587383a · erneuert: false · #74ed8a5d 0 → 1 ✎ Diese Eintragung richtigstellen",
+            "10.09.2026, 18:09 • notifications Mitteilung gesendet 👤 Wilfried ma-3@example.invalid · Administrator notenvorschlag:74ed8a5d-c757-4abf-af53-0064940e0b00 — → Notenpunkt vorgeschlagen ✎ Diese Eintragung richtigstellen",
+            "10.09.2026, 18:09 ⭐ Bewertung Notenpunkt vorgeschlagen 👤 Wilfried ma-3@example.invalid · Administrator mitarbeiterId: w3a8s42 · quelle: puenktlichkeit · delta: 1 · minutenVerspaetung: -465 · refId: bf93ab7c-9962-4339-8c95-6ef03587383a · erneuert: false · #74ed8a5d 0 → 1 ✎ Diese Eintragung richtigstellen",
             "10.09.2026, 18:09 • notifications Mitteilung gesendet 👤 P-R01-VOLLZEIT · mitarbeiter notenvorschlag:a56ea7fd-e5e6-4b32-9c6a-868d7cd950a6 — → Notenpunkt vorgeschlagen ✎ Diese Eintragung richtigstellen",
             "10.09.2026, 18:09 ⭐ Bewertung Notenpunkt vorgeschlagen 👤 P-R01-VOLLZEIT · mitarbeiter mitarbeiterId: w3a8s42 · quelle: puenktlichkeit · delta: -5 · minutenVerspaetung: 669 · refId: bf93ab7c-9962-4339-8c95-6ef03587383a · erneuert: false · #a56ea7fd 0 → 1 ✎ Diese Eintragung richtigstellen",
             "10.09.2026, 18:02 • notifications Mitteilung gesendet 👤 P-R01-VOLLZEIT · mitarbeiter notenvorschlag:40d46362-cc6b-4c92-9069-8455d83995ea — → Notenpunkt vorgeschlagen ✎ Diese Eintragung richtigstellen",
             "10.09.2026, 18:02 ⭐ Bewertung Notenpunkt vorgeschlagen 👤 P-R01-VOLLZEIT · mitarbeiter mitarbeiterId: w3a8s42 · quelle: puenktlichkeit · delta: -5 · minutenVerspaetung: 663 · refId: 99482ff0-ce06-4f95-b911-8052edc309e9 · erneuert: false · #40d46362 0 → 1 ✎ Diese Eintragung richtigstellen",
             "10.09.2026, 17:54 • notifications Mitteilung gesendet 👤 P-R01-VOLLZEIT · mitarbeiter notenvorschlag:3f540d00-ae01-496b-9386-f486fb7a6489 — → Notenpunkt vorgeschlagen ✎ Diese Eintragung richtigstellen",
             "10.09.2026, 17:54 ⭐ Bewertung Notenpunkt vorgeschlagen 👤 P-R01-VOLLZEIT · mitarbeiter mitarbeiterId: w3a8s42 · quelle: puenktlichkeit · delta: -5 · minutenVerspaetung: 655 · refId: 210c520d-1d08-4d9a-8d78-919df8d51ef2 · erneuert: false · #3f540d00 0 → 1 ✎ Diese Eintragung richtigstellen",
-            "10.09.2026, 17:51 📎 Dateien Lohn-Export abgelegt 👤 Wilfried Rwilfried_r@yahoo.fr · Administrator modul: Lohn-Monat · monat: 2026-10 · typ: DATEV · datei: Josan_DATEV_Lohn_2026-10.csv — → aktuell ✎ Diese Eintragung richtigstellen",
-            "10.09.2026, 17:51 💶 Lohn DATEV-Export erstellt 👤 Wilfried Rwilfried_r@yahoo.fr · Administrator modul: Lohn-Monat · monat: 2026-10 · datei: Josan_DATEV_Lohn_2026-10.csv · mitarbeiter: 0 · ohneFreigabe: 6 ✎ Diese Eintragung richtigstellen",
-            "10.09.2026, 17:51 📎 Dateien Lohn-Export ersetzt 👤 Wilfried Rwilfried_r@yahoo.fr · Administrator modul: Lohn-Monat · monat: 2026-09 · typ: DATEV · datei: Josan_DATEV_Lohn_2026-09.csv aktuell → archiviert ✎ Diese Eintragung richtigstellen"
+            "10.09.2026, 17:51 📎 Dateien Lohn-Export abgelegt 👤 Wilfried ma-3@example.invalid · Administrator modul: Lohn-Monat · monat: 2026-10 · typ: DATEV · datei: Josan_DATEV_Lohn_2026-10.csv — → aktuell ✎ Diese Eintragung richtigstellen",
+            "10.09.2026, 17:51 💶 Lohn DATEV-Export erstellt 👤 Wilfried ma-3@example.invalid · Administrator modul: Lohn-Monat · monat: 2026-10 · datei: Josan_DATEV_Lohn_2026-10.csv · mitarbeiter: 0 · ohneFreigabe: 6 ✎ Diese Eintragung richtigstellen",
+            "10.09.2026, 17:51 📎 Dateien Lohn-Export ersetzt 👤 Wilfried ma-3@example.invalid · Administrator modul: Lohn-Monat · monat: 2026-09 · typ: DATEV · datei: Josan_DATEV_Lohn_2026-09.csv aktuell → archiviert ✎ Diese Eintragung richtigstellen"
           ]
         },
         "k029_nav_glocke": {
@@ -7914,10 +7914,10 @@
             "Aziz Daoudi",
             "Bashar",
             "Behzad Khairi",
-            "Bertan Bogazkaya",
+            "Bertil Bornemann",
             "Besjan Berisha",
             "Christian Tekoh",
-            "Daniel",
+            "Dorian",
             "Deniz Kevin Bubrowski",
             "Dino Islamovic",
             "Edem Sleima"
@@ -8148,7 +8148,7 @@
     },
     {
       "nom": "k052-063-konf2-voie4",
-      "origine": "KORREKTUREN-REGISTER.json K052..K063 — territoire verwaltung/documents/berichte (ordre de Wilfrid 05.09 09h05 : boite des Berichte recus, piece jointe, gelesen von, droit berichte_lesen ; ordre du 05.09 19h30 : retester a l'ecran, meme les correctifs deja verts)",
+      "origine": "KORREKTUREN-REGISTER.json K052..K063 — territoire verwaltung/documents/berichte (ordre de Proprietaire 05.09 09h05 : boite des Berichte recus, piece jointe, gelesen von, droit berichte_lesen ; ordre du 05.09 19h30 : retester a l'ecran, meme les correctifs deja verts)",
       "verdict": "VERT",
       "assertions": [
         {
@@ -8273,11 +8273,11 @@
         },
         {
           "ok": true,
-          "phrase": "k057 : la piece jointe du Bericht entre au Datencenter (recherche « P-KETTE-K057-Anlage.txt ») — lu « 📥 BerichteP-KETTE-K057-Anlage.txt P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure)10.09.26wilfried_r@yahoo.fr● Neu◐ In Bearbeitung✓ Bearbeitet📦 Archiviert👁 Ansehen 🔍 Prüfen ✎ Bearbeiten 🗑 ✕ Stand entfernen »"
+          "phrase": "k057 : la piece jointe du Bericht entre au Datencenter (recherche « P-KETTE-K057-Anlage.txt ») — lu « 📥 BerichteP-KETTE-K057-Anlage.txt P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure)ma-2@example.invalid● Neu◐ In Bearbeitung✓ Bearbeitet📦 Archiviert👁 Ansehen 🔍 Prüfen ✎ Bearbeiten 🗑 ✕ Stand entfernen »"
         },
         {
           "ok": true,
-          "phrase": "k057 : sa categorie/origine porte le mot « Bericht » — lu « 📥 BerichteP-KETTE-K057-Anlage.txt P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure)10.09.26wilfried_r@yahoo.fr● Neu◐ In Bearbeitung✓ Bearbeitet📦 Archiviert👁 Ansehen 🔍 Prüfen ✎ Bearbeiten 🗑 ✕ Stand entfernen »"
+          "phrase": "k057 : sa categorie/origine porte le mot « Bericht » — lu « 📥 BerichteP-KETTE-K057-Anlage.txt P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure)ma-2@example.invalid● Neu◐ In Bearbeitung✓ Bearbeitet📦 Archiviert👁 Ansehen 🔍 Prüfen ✎ Bearbeiten 🗑 ✕ Stand entfernen »"
         },
         {
           "ok": true,
@@ -8492,7 +8492,7 @@
           "imGruppe": 10,
           "imMenu": 61
         },
-        "k057_datencenter_ligne": "📥 BerichteP-KETTE-K057-Anlage.txt P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure)10.09.26wilfried_r@yahoo.fr● Neu◐ In Bearbeitung✓ Bearbeitet📦 Archiviert👁 Ansehen 🔍 Prüfen ✎ Bearbeiten 🗑 ✕ Stand entfernen",
+        "k057_datencenter_ligne": "📥 BerichteP-KETTE-K057-Anlage.txt P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure)ma-2@example.invalid● Neu◐ In Bearbeitung✓ Bearbeitet📦 Archiviert👁 Ansehen 🔍 Prüfen ✎ Bearbeiten 🗑 ✕ Stand entfernen",
         "k052_s48_date_datencenter_vue": null,
         "navi_wahl_protokoll_verlauf_wer_hat_was_getan_": {
           "wo": "gruppe",
@@ -10756,15 +10756,15 @@
         },
         {
           "ok": true,
-          "phrase": "une entrée « grundlohn geaendert » existe pour P-R01-TZ80-OHNE-Z — lu: [{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\\n18 → 17\",\"zeit\":\"10.09.2026, 17:34\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\\n17 → 18\",\"zeit\":\"10.09.2026, 17:34\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\\n18 → 17\",\"zeit\":\"10.09.2026, 14:45\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\\n17 → 18\",\"zeit\":\"10.09.2026, 14:45\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"}]"
+          "phrase": "une entrée « grundlohn geaendert » existe pour P-R01-TZ80-OHNE-Z — lu: [{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 Wilfried ma-3@example.invalid · Administrator\\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\\n18 → 17\",\"zeit\":\"10.09.2026, 17:34\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 Wilfried ma-3@example.invalid · Administrator\\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\\n17 → 18\",\"zeit\":\"10.09.2026, 17:34\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 Wilfried ma-3@example.invalid · Administrator\\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\\n18 → 17\",\"zeit\":\"10.09.2026, 14:45\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 Wilfried ma-3@example.invalid · Administrator\\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\\n17 → 18\",\"zeit\":\"10.09.2026, 14:45\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"}]"
         },
         {
           "ok": true,
-          "phrase": "l'entrée porte l'ANCIEN (17) ET le NOUVEAU (18) — lu: \"👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\\n18 → 17\""
+          "phrase": "l'entrée porte l'ANCIEN (17) ET le NOUVEAU (18) — lu: \"👤 Wilfried ma-3@example.invalid · Administrator\\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\\n18 → 17\""
         },
         {
           "ok": true,
-          "phrase": "l'entrée nomme un ACTEUR réel, pas « System » — lu: \"👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\\n18 → 17\""
+          "phrase": "l'entrée nomme un ACTEUR réel, pas « System » — lu: \"👤 Wilfried ma-3@example.invalid · Administrator\\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\\n18 → 17\""
         },
         {
           "ok": true,
@@ -10792,11 +10792,11 @@
         },
         {
           "ok": true,
-          "phrase": "n°378 : le clic sur CSV laisse une entrée Verlauf « export csv » dans le domaine « lohn » (60 entrées lues) — échantillon: [{\"aktion\":\"Export: csv\",\"meta\":\"👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6\",\"zeit\":\"10.09.2026, 19:03\",\"bezug\":\"modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\\n18 → 17\",\"zeit\":\"10.09.2026, 19:03\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\\n17 → 18\",\"zeit\":\"10.09.2026, 19:03\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"}]"
+          "phrase": "n°378 : le clic sur CSV laisse une entrée Verlauf « export csv » dans le domaine « lohn » (60 entrées lues) — échantillon: [{\"aktion\":\"Export: csv\",\"meta\":\"👤 Wilfried ma-3@example.invalid · Administrator\\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6\",\"zeit\":\"10.09.2026, 19:03\",\"bezug\":\"modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 Wilfried ma-3@example.invalid · Administrator\\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\\n18 → 17\",\"zeit\":\"10.09.2026, 19:03\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"},{\"aktion\":\"Grundlohn geändert\",\"meta\":\"👤 Wilfried ma-3@example.invalid · Administrator\\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\\n17 → 18\",\"zeit\":\"10.09.2026, 19:03\",\"bezug\":\"mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\"}]"
         },
         {
           "ok": true,
-          "phrase": "l'entrée d'export nomme QUI — lu: \"👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6\""
+          "phrase": "l'entrée d'export nomme QUI — lu: \"👤 Wilfried ma-3@example.invalid · Administrator\\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6\""
         },
         {
           "ok": true,
@@ -10825,25 +10825,25 @@
         "a13_verlauf_apres_edition": [
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\n18 → 17",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\n18 → 17",
             "zeit": "10.09.2026, 17:34",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\n17 → 18",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\n17 → 18",
             "zeit": "10.09.2026, 17:34",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\n18 → 17",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\n18 → 17",
             "zeit": "10.09.2026, 14:45",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\n17 → 18",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\n17 → 18",
             "zeit": "10.09.2026, 14:45",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           }
@@ -10857,37 +10857,37 @@
         "a13_verlauf_apres_restauration": [
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\n18 → 17",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\n18 → 17",
             "zeit": "10.09.2026, 19:03",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\n17 → 18",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\n17 → 18",
             "zeit": "10.09.2026, 19:03",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\n18 → 17",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\n18 → 17",
             "zeit": "10.09.2026, 17:34",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\n17 → 18",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\n17 → 18",
             "zeit": "10.09.2026, 17:34",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\n18 → 17",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\n18 → 17",
             "zeit": "10.09.2026, 14:45",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\n17 → 18",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\n17 → 18",
             "zeit": "10.09.2026, 14:45",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           }
@@ -10907,193 +10907,193 @@
         "a13_verlauf_domaine_lohn_apres_export": [
           {
             "aktion": "Export: csv",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6",
             "zeit": "10.09.2026, 19:03",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\n18 → 17",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\n18 → 17",
             "zeit": "10.09.2026, 19:03",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\n17 → 18",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\n17 → 18",
             "zeit": "10.09.2026, 19:03",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "DATEV-Export erstellt",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Lohnbuchhaltung\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6",
+            "meta": "👤 Wilfried ma-3@example.invalid · Lohnbuchhaltung\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6",
             "zeit": "10.09.2026, 19:02",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Lohnbuchhaltung\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6",
+            "meta": "👤 Wilfried ma-3@example.invalid · Lohnbuchhaltung\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6",
             "zeit": "10.09.2026, 19:01",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Lohnbuchhaltung\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6",
+            "meta": "👤 Wilfried ma-3@example.invalid · Lohnbuchhaltung\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6",
             "zeit": "10.09.2026, 19:01",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6"
           },
           {
             "aktion": "Fester Stundensatz geändert",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Lohnbuchhaltung\nmitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h\n12.5 → —",
+            "meta": "👤 Wilfried ma-3@example.invalid · Lohnbuchhaltung\nmitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h\n12.5 → —",
             "zeit": "10.09.2026, 19:01",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "Fester Stundensatz geändert",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Lohnbuchhaltung\nmitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h\n— → 12.5",
+            "meta": "👤 Wilfried ma-3@example.invalid · Lohnbuchhaltung\nmitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h\n— → 12.5",
             "zeit": "10.09.2026, 19:01",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "Zuschlagsregel hinzugefügt",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nregel: Neuer Zuschlag\n— → 10% nacht (inaktiv) · Lohnart 8104",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nregel: Neuer Zuschlag\n— → 10% nacht (inaktiv) · Lohnart 8104",
             "zeit": "10.09.2026, 19:00",
             "bezug": "regel: Neuer Zuschlag"
           },
           {
             "aktion": "Fall als entschieden markiert",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nnummer: K-2026-09-011 · name: P-R01-BUERO · monat: 2026-09 · schicht: P-KETTE-K3V3-rodhq Schicht-Marker · entscheidung: Confirmation K049 (voie3) — geklärt par telephone. · #26b12060\nKlärung erforderlich → geklärt",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nnummer: K-2026-09-011 · name: P-R01-BUERO · monat: 2026-09 · schicht: P-KETTE-K3V3-rodhq Schicht-Marker · entscheidung: Confirmation K049 (voie3) — geklärt par telephone. · #26b12060\nKlärung erforderlich → geklärt",
             "zeit": "10.09.2026, 18:54",
             "bezug": "nummer: K-2026-09-011 · name: P-R01-BUERO · monat: 2026-09 · schicht: P-KETTE-K3V3-rodhq Schicht-Marker · entscheidung: Confirmation K049 (voie3) — geklärt par telephone. · #26b12060"
           },
           {
             "aktion": "Fall angelegt — Klärung erforderlich",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nnummer: K-2026-09-011 · name: P-R01-BUERO · monat: 2026-09 · schicht: P-KETTE-K3V3-rodhq Schicht-Marker · grund: P-KETTE-K3V3-rodhq — confirmation K049 (voie3), Frist volontairement passee pour lire « überfällig » immediatement. · frist: 2026-08-01 · #26b12060\n— → Klärung erforderlich",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nnummer: K-2026-09-011 · name: P-R01-BUERO · monat: 2026-09 · schicht: P-KETTE-K3V3-rodhq Schicht-Marker · grund: P-KETTE-K3V3-rodhq — confirmation K049 (voie3), Frist volontairement passee pour lire « überfällig » immediatement. · frist: 2026-08-01 · #26b12060\n— → Klärung erforderlich",
             "zeit": "10.09.2026, 18:54",
             "bezug": "nummer: K-2026-09-011 · name: P-R01-BUERO · monat: 2026-09 · schicht: P-KETTE-K3V3-rodhq Schicht-Marker · grund: P-KETTE-K3V3-rodhq — confirmation K049 (voie3), Frist volontairement passee pour lire « überfällig » immediatement. · frist: 2026-08-01 · #26b12060"
           },
           {
             "aktion": "DATEV-Export erstellt",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6",
             "zeit": "10.09.2026, 18:54",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6"
           },
           {
             "aktion": "DATEV-Export erstellt",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nmodul: Lohn-Monat · monat: 2026-10 · datei: Josan_DATEV_Lohn_2026-10.csv · mitarbeiter: 0 · ohneFreigabe: 6",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nmodul: Lohn-Monat · monat: 2026-10 · datei: Josan_DATEV_Lohn_2026-10.csv · mitarbeiter: 0 · ohneFreigabe: 6",
             "zeit": "10.09.2026, 17:51",
             "bezug": "modul: Lohn-Monat · monat: 2026-10 · datei: Josan_DATEV_Lohn_2026-10.csv · mitarbeiter: 0 · ohneFreigabe: 6"
           },
           {
             "aktion": "DATEV-Export erstellt",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6",
             "zeit": "10.09.2026, 17:51",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6"
           },
           {
             "aktion": "DATEV-Export erstellt",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Lohnbuchhaltung\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6",
+            "meta": "👤 Wilfried ma-3@example.invalid · Lohnbuchhaltung\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6",
             "zeit": "10.09.2026, 17:50",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Lohnbuchhaltung\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6",
+            "meta": "👤 Wilfried ma-3@example.invalid · Lohnbuchhaltung\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6",
             "zeit": "10.09.2026, 17:50",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6"
           },
           {
             "aktion": "DATEV-Export erstellt",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nmodul: Lohn-Monat · monat: 2026-10 · datei: Josan_DATEV_Lohn_2026-10.csv · mitarbeiter: 0 · ohneFreigabe: 6",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nmodul: Lohn-Monat · monat: 2026-10 · datei: Josan_DATEV_Lohn_2026-10.csv · mitarbeiter: 0 · ohneFreigabe: 6",
             "zeit": "10.09.2026, 17:39",
             "bezug": "modul: Lohn-Monat · monat: 2026-10 · datei: Josan_DATEV_Lohn_2026-10.csv · mitarbeiter: 0 · ohneFreigabe: 6"
           },
           {
             "aktion": "DATEV-Export erstellt",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6",
             "zeit": "10.09.2026, 17:39",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6",
             "zeit": "10.09.2026, 17:34",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\n18 → 17",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\n18 → 17",
             "zeit": "10.09.2026, 17:34",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\n17 → 18",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\n17 → 18",
             "zeit": "10.09.2026, 17:34",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Lohnbuchhaltung\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6",
+            "meta": "👤 Wilfried ma-3@example.invalid · Lohnbuchhaltung\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6",
             "zeit": "10.09.2026, 17:32",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Lohnbuchhaltung\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6",
+            "meta": "👤 Wilfried ma-3@example.invalid · Lohnbuchhaltung\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6",
             "zeit": "10.09.2026, 17:32",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6"
           },
           {
             "aktion": "Fester Stundensatz geändert",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Lohnbuchhaltung\nmitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h\n12.5 → —",
+            "meta": "👤 Wilfried ma-3@example.invalid · Lohnbuchhaltung\nmitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h\n12.5 → —",
             "zeit": "10.09.2026, 17:32",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "Fester Stundensatz geändert",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Lohnbuchhaltung\nmitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h\n— → 12.5",
+            "meta": "👤 Wilfried ma-3@example.invalid · Lohnbuchhaltung\nmitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h\n— → 12.5",
             "zeit": "10.09.2026, 17:32",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "Zuschlagsregel hinzugefügt",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nregel: Neuer Zuschlag\n— → 10% nacht (inaktiv) · Lohnart 8104",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nregel: Neuer Zuschlag\n— → 10% nacht (inaktiv) · Lohnart 8104",
             "zeit": "10.09.2026, 17:30",
             "bezug": "regel: Neuer Zuschlag"
           },
           {
             "aktion": "Lohn freigegeben",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nnummer: K-2026-09-010 · name: P-R01-BUERO · monat: 2026-09 · schicht: P-KETTE-K3V3-oi3vg Schicht-Marker · #87a9e94e\ngeklärt → für Lohn freigegeben",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nnummer: K-2026-09-010 · name: P-R01-BUERO · monat: 2026-09 · schicht: P-KETTE-K3V3-oi3vg Schicht-Marker · #87a9e94e\ngeklärt → für Lohn freigegeben",
             "zeit": "10.09.2026, 17:25",
             "bezug": "nummer: K-2026-09-010 · name: P-R01-BUERO · monat: 2026-09 · schicht: P-KETTE-K3V3-oi3vg Schicht-Marker · #87a9e94e"
           },
           {
             "aktion": "Fall als entschieden markiert",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nnummer: K-2026-09-010 · name: P-R01-BUERO · monat: 2026-09 · schicht: P-KETTE-K3V3-oi3vg Schicht-Marker · entscheidung: Confirmation K049 (voie3) — geklärt par telephone. · #87a9e94e\nKlärung erforderlich → geklärt",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nnummer: K-2026-09-010 · name: P-R01-BUERO · monat: 2026-09 · schicht: P-KETTE-K3V3-oi3vg Schicht-Marker · entscheidung: Confirmation K049 (voie3) — geklärt par telephone. · #87a9e94e\nKlärung erforderlich → geklärt",
             "zeit": "10.09.2026, 17:25",
             "bezug": "nummer: K-2026-09-010 · name: P-R01-BUERO · monat: 2026-09 · schicht: P-KETTE-K3V3-oi3vg Schicht-Marker · entscheidung: Confirmation K049 (voie3) — geklärt par telephone. · #87a9e94e"
           },
           {
             "aktion": "Fall angelegt — Klärung erforderlich",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nnummer: K-2026-09-010 · name: P-R01-BUERO · monat: 2026-09 · schicht: P-KETTE-K3V3-oi3vg Schicht-Marker · grund: P-KETTE-K3V3-oi3vg — confirmation K049 (voie3), Frist volontairement passee pour lire « überfällig » immediatement. · frist: 2026-08-01 · #87a9e94e\n— → Klärung erforderlich",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nnummer: K-2026-09-010 · name: P-R01-BUERO · monat: 2026-09 · schicht: P-KETTE-K3V3-oi3vg Schicht-Marker · grund: P-KETTE-K3V3-oi3vg — confirmation K049 (voie3), Frist volontairement passee pour lire « überfällig » immediatement. · frist: 2026-08-01 · #87a9e94e\n— → Klärung erforderlich",
             "zeit": "10.09.2026, 17:25",
             "bezug": "nummer: K-2026-09-010 · name: P-R01-BUERO · monat: 2026-09 · schicht: P-KETTE-K3V3-oi3vg Schicht-Marker · grund: P-KETTE-K3V3-oi3vg — confirmation K049 (voie3), Frist volontairement passee pour lire « überfällig » immediatement. · frist: 2026-08-01 · #87a9e94e"
           },
           {
             "aktion": "DATEV-Export erstellt",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6",
             "zeit": "10.09.2026, 17:25",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6"
           },
           {
             "aktion": "DATEV-Export erstellt",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nmodul: Lohn-Monat · monat: 2026-10 · datei: Josan_DATEV_Lohn_2026-10.csv · mitarbeiter: 0 · ohneFreigabe: 6",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nmodul: Lohn-Monat · monat: 2026-10 · datei: Josan_DATEV_Lohn_2026-10.csv · mitarbeiter: 0 · ohneFreigabe: 6",
             "zeit": "10.09.2026, 17:06",
             "bezug": "modul: Lohn-Monat · monat: 2026-10 · datei: Josan_DATEV_Lohn_2026-10.csv · mitarbeiter: 0 · ohneFreigabe: 6"
           },
           {
             "aktion": "DATEV-Export erstellt",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6",
             "zeit": "10.09.2026, 17:06",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_DATEV_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6"
           },
@@ -11135,31 +11135,31 @@
           },
           {
             "aktion": "Steuerklasse geändert",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Lohnbuchhaltung\nmitarbeiter: P-R01-VOLLZEIT\n5 → 1",
+            "meta": "👤 Wilfried ma-3@example.invalid · Lohnbuchhaltung\nmitarbeiter: P-R01-VOLLZEIT\n5 → 1",
             "zeit": "10.09.2026, 14:46",
             "bezug": "mitarbeiter: P-R01-VOLLZEIT"
           },
           {
             "aktion": "Steuerklasse geändert",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Lohnbuchhaltung\nmitarbeiter: P-R01-VOLLZEIT\n1 → 5",
+            "meta": "👤 Wilfried ma-3@example.invalid · Lohnbuchhaltung\nmitarbeiter: P-R01-VOLLZEIT\n1 → 5",
             "zeit": "10.09.2026, 14:45",
             "bezug": "mitarbeiter: P-R01-VOLLZEIT"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 0",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 0",
             "zeit": "10.09.2026, 14:45",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 0"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\n18 → 17",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\n18 → 17",
             "zeit": "10.09.2026, 14:45",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
           {
             "aktion": "Grundlohn geändert",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\n17 → 18",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nmitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h\n17 → 18",
             "zeit": "10.09.2026, 14:45",
             "bezug": "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h"
           },
@@ -11177,7 +11177,7 @@
           },
           {
             "aktion": "Fall beantwortet",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Lohnbuchhaltung\nnummer: K-2026-09-009 · name: P-R01-TEILZEIT80 · monat: 2026-09 · schicht: P-R01-A6-KLAERUNG-F5 · antwort: Ja, rien perdu — carte relue identique après F5, prise en compte par l'Einsatzleitung. · #f26acc6c\nFrage gesendet → Antwort erhalten",
+            "meta": "👤 Wilfried ma-3@example.invalid · Lohnbuchhaltung\nnummer: K-2026-09-009 · name: P-R01-TEILZEIT80 · monat: 2026-09 · schicht: P-R01-A6-KLAERUNG-F5 · antwort: Ja, rien perdu — carte relue identique après F5, prise en compte par l'Einsatzleitung. · #f26acc6c\nFrage gesendet → Antwort erhalten",
             "zeit": "10.09.2026, 14:43",
             "bezug": "nummer: K-2026-09-009 · name: P-R01-TEILZEIT80 · monat: 2026-09 · schicht: P-R01-A6-KLAERUNG-F5 · antwort: Ja, rien perdu — carte relue identique après F5, prise en compte par l'Einsatzleitung. · #f26acc6c"
           },
@@ -11195,7 +11195,7 @@
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Lohnbuchhaltung\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 0",
+            "meta": "👤 Wilfried ma-3@example.invalid · Lohnbuchhaltung\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 0",
             "zeit": "10.09.2026, 14:41",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 0"
           },
@@ -11213,7 +11213,7 @@
           },
           {
             "aktion": "Fall beantwortet",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Lohnbuchhaltung\nnummer: K-2026-09-008 · name: P-R01-VOLLZEIT · monat: 2026-09 · schicht: P-R01-TEST51-KLAERUNG · antwort: Ja, bestätigt — Mann war einsatzbereit vor Ort, Einsatz konnte nicht stattfinden. Ausfall korrekt. · #a8067fd5\nFrage gesendet → Antwort erhalten",
+            "meta": "👤 Wilfried ma-3@example.invalid · Lohnbuchhaltung\nnummer: K-2026-09-008 · name: P-R01-VOLLZEIT · monat: 2026-09 · schicht: P-R01-TEST51-KLAERUNG · antwort: Ja, bestätigt — Mann war einsatzbereit vor Ort, Einsatz konnte nicht stattfinden. Ausfall korrekt. · #a8067fd5\nFrage gesendet → Antwort erhalten",
             "zeit": "10.09.2026, 14:41",
             "bezug": "nummer: K-2026-09-008 · name: P-R01-VOLLZEIT · monat: 2026-09 · schicht: P-R01-TEST51-KLAERUNG · antwort: Ja, bestätigt — Mann war einsatzbereit vor Ort, Einsatz konnte nicht stattfinden. Ausfall korrekt. · #a8067fd5"
           },
@@ -11231,44 +11231,44 @@
           },
           {
             "aktion": "Zuschlagsregel gelöscht",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nregel: P-R01-INTEGRITE-EXPORT-TEST\n10% nacht · Lohnart 8104 → —",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nregel: P-R01-INTEGRITE-EXPORT-TEST\n10% nacht · Lohnart 8104 → —",
             "zeit": "10.09.2026, 14:40",
             "bezug": "regel: P-R01-INTEGRITE-EXPORT-TEST"
           },
           {
             "aktion": "Zuschlagsregel hinzugefügt",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nregel: Neuer Zuschlag\n— → 10% nacht (inaktiv) · Lohnart 8104",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nregel: Neuer Zuschlag\n— → 10% nacht (inaktiv) · Lohnart 8104",
             "zeit": "10.09.2026, 14:40",
             "bezug": "regel: Neuer Zuschlag"
           },
           {
             "aktion": "Export: csv",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Lohnbuchhaltung\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 0",
+            "meta": "👤 Wilfried ma-3@example.invalid · Lohnbuchhaltung\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 0",
             "zeit": "10.09.2026, 14:39",
             "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 0"
           },
           {
             "aktion": "Fester Stundensatz geändert",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Lohnbuchhaltung\nmitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h\n12.5 → —",
+            "meta": "👤 Wilfried ma-3@example.invalid · Lohnbuchhaltung\nmitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h\n12.5 → —",
             "zeit": "10.09.2026, 14:38",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "Fester Stundensatz geändert",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Lohnbuchhaltung\nmitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h\n— → 12.5",
+            "meta": "👤 Wilfried ma-3@example.invalid · Lohnbuchhaltung\nmitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h\n— → 12.5",
             "zeit": "10.09.2026, 14:38",
             "bezug": "mitarbeiter: P-R01-GERING36 · funktion: 150 SA · einheit: EUR/h"
           },
           {
             "aktion": "Zuschlagsregel hinzugefügt",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nregel: Neuer Zuschlag\n— → 10% nacht (inaktiv) · Lohnart 8104",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nregel: Neuer Zuschlag\n— → 10% nacht (inaktiv) · Lohnart 8104",
             "zeit": "10.09.2026, 14:36",
             "bezug": "regel: Neuer Zuschlag"
           }
         ],
         "a13_export_trace": {
           "aktion": "Export: csv",
-          "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6",
+          "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nmodul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6",
           "zeit": "10.09.2026, 19:03",
           "bezug": "modul: Lohn-Monat · monat: 2026-09 · datei: Josan_Lohn_2026-09.csv · mitarbeiter: 0 · ohneFreigabe: 6"
         },
@@ -11317,31 +11317,31 @@
         "a13_verlauf_recherche_regel": [
           {
             "aktion": "Zuschlagsregel hinzugefügt",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nregel: Neuer Zuschlag\n— → 10% nacht (inaktiv) · Lohnart 8104",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nregel: Neuer Zuschlag\n— → 10% nacht (inaktiv) · Lohnart 8104",
             "zeit": "10.09.2026, 19:00",
             "bezug": "regel: Neuer Zuschlag"
           },
           {
             "aktion": "Zuschlagsregel hinzugefügt",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nregel: Neuer Zuschlag\n— → 10% nacht (inaktiv) · Lohnart 8104",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nregel: Neuer Zuschlag\n— → 10% nacht (inaktiv) · Lohnart 8104",
             "zeit": "10.09.2026, 17:30",
             "bezug": "regel: Neuer Zuschlag"
           },
           {
             "aktion": "Zuschlagsregel gelöscht",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nregel: P-R01-INTEGRITE-EXPORT-TEST\n10% nacht · Lohnart 8104 → —",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nregel: P-R01-INTEGRITE-EXPORT-TEST\n10% nacht · Lohnart 8104 → —",
             "zeit": "10.09.2026, 14:40",
             "bezug": "regel: P-R01-INTEGRITE-EXPORT-TEST"
           },
           {
             "aktion": "Zuschlagsregel hinzugefügt",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nregel: Neuer Zuschlag\n— → 10% nacht (inaktiv) · Lohnart 8104",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nregel: Neuer Zuschlag\n— → 10% nacht (inaktiv) · Lohnart 8104",
             "zeit": "10.09.2026, 14:40",
             "bezug": "regel: Neuer Zuschlag"
           },
           {
             "aktion": "Zuschlagsregel hinzugefügt",
-            "meta": "👤 Wilfried Rwilfried_r@yahoo.fr · Administrator\nregel: Neuer Zuschlag\n— → 10% nacht (inaktiv) · Lohnart 8104",
+            "meta": "👤 Wilfried ma-3@example.invalid · Administrator\nregel: Neuer Zuschlag\n— → 10% nacht (inaktiv) · Lohnart 8104",
             "zeit": "10.09.2026, 14:36",
             "bezug": "regel: Neuer Zuschlag"
           }
@@ -11828,7 +11828,7 @@
         },
         {
           "ok": true,
-          "phrase": "la table MITARBEITER se lit avant tout geste — 5 ligne(s) lue(s) : [\"Bertan Bogazkaya\",\"Daniel Hebinger\",\"Franck Nami\",\"Mesut Akbas\",\"Teddy Noumsi\"]"
+          "phrase": "la table MITARBEITER se lit avant tout geste — 5 ligne(s) lue(s) : [\"Bertil Bornemann\",\"Dorian Hellmann\",\"Fabian Nack\",\"Milan Alder\",\"Timon Neuber\"]"
         },
         {
           "ok": true,
@@ -11848,7 +11848,7 @@
         },
         {
           "ok": true,
-          "phrase": "le sol est deja rendu : le semis « P-M8-mtvs28dh » n a pas survecu au reload franc (MEM/DEMO re-seme au boot) — lu : [\"Bertan Bogazkaya\",\"Daniel Hebinger\",\"Franck Nami\",\"Mesut Akbas\",\"Teddy Noumsi\"]"
+          "phrase": "le sol est deja rendu : le semis « P-M8-mtvs28dh » n a pas survecu au reload franc (MEM/DEMO re-seme au boot) — lu : [\"Bertil Bornemann\",\"Dorian Hellmann\",\"Fabian Nack\",\"Milan Alder\",\"Timon Neuber\"]"
         }
       ],
       "mesures": {
@@ -11884,29 +11884,29 @@
         },
         "k1541_table_rendue": true,
         "k1541_noms_avant": [
-          "Bertan Bogazkaya",
-          "Daniel Hebinger",
-          "Franck Nami",
-          "Mesut Akbas",
-          "Teddy Noumsi"
+          "Bertil Bornemann",
+          "Dorian Hellmann",
+          "Fabian Nack",
+          "Milan Alder",
+          "Timon Neuber"
         ],
         "k1541_pose": {
           "semis": "P-M8-mtvs28dh",
           "ok": true
         },
         "k1541_noms_apres_reload": [
-          "Bertan Bogazkaya",
-          "Daniel Hebinger",
-          "Franck Nami",
-          "Mesut Akbas",
-          "Teddy Noumsi"
+          "Bertil Bornemann",
+          "Dorian Hellmann",
+          "Fabian Nack",
+          "Milan Alder",
+          "Timon Neuber"
         ],
         "k1541_reload_befund_nicht_diskriminierend": {
           "objekte": 5,
           "mindestens": 1,
           "erwartet": 1,
           "urteil": false,
-          "phrase": "LE FAIT CENTRAL DE K-1541 : le Mitarbeiter semis « P-M8-mtvs28dh » est TOUJOURS LA apres reload franc (elision a tort de lohnsaetze.js:190 refutee si vrai, confirmee si absent) — lu : [\"Bertan Bogazkaya\",\"Daniel Hebinger\",\"Franck Nami\",\"Mesut Akbas\",\"Teddy Noumsi\"]"
+          "phrase": "LE FAIT CENTRAL DE K-1541 : le Mitarbeiter semis « P-M8-mtvs28dh » est TOUJOURS LA apres reload franc (elision a tort de lohnsaetze.js:190 refutee si vrai, confirmee si absent) — lu : [\"Bertil Bornemann\",\"Dorian Hellmann\",\"Fabian Nack\",\"Milan Alder\",\"Timon Neuber\"]"
         },
         "k1541_nettoyage": {
           "ok": false,
@@ -12268,7 +12268,7 @@
           ],
           "statutValeur": "Erfolgreich"
         },
-        "s04_p3_dump_wochenplan_apres": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 64 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 6 Material Material-QR Leistungsnachweise 58 Notation & Stellungnahme KOMMUNIKATION 3 WhatsApp Bestätigungen 2 Durchführung Mitteilungen Anträge 1 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten PERSONAL & KOSTEN Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne Speicher Stammdaten PROJEKTMANAGEMENT Projekte & Nachträge PROTOKOLL Verlauf (wer hat was getan) SYSTEM System-Health TEAM Mein Konto Showroom MITARBEITER-ANSICHT › AP Alain Pierre Nguemnang AN Alex Nguefack AB Annie Begue AK Antoine Kamdem AZ Artem Zuentin AD Aziz Daoudi B Bashar BK Behzad Khairi BB Bertan Bogazkaya BB Besjan Berisha CT Christian Tekoh D Daniel DK Deniz Kevin Bubrowski DI Dino Islamovic ES Edem Sleima EW Emmanuele Waffo EM Engin Muhacir EO Ephraim Okbai FA Fahad Ahmad FP Flaubert Patio FN Franck Nami FT Franck Tobi Manga Ndi GL Garcia Lontsi GN Gaspard Ngameleu GB Gökhan Boybeyi HÖ Hayreddin Öztürk HA Hazir Aliaj HM Hiruy Mehari HN Honnore Nzoupet Kaptuemen IP Iljas Pirzada IG Ishaq Gran JF Job Franck Njanwouo JM Jojo Marco Taguela Vougmo JK Juri Karavasileiadis Georgios KK Khodr Khodr KA Kolbasar Alparslan LN Lili Nidelle Diffo Eya´ane L Lulzim MA Marc Aurel Tatchim Kamgne MB Mehmet Bozkurt MM Melih Müfettisoglu MA Mesut Akbas MN Michel Noute MY Mohamed Yusuf MA mohammad Aitmad Ahmad Khan MH Mohammad Haqnwaz Khan MA Mustafa Al Baroodi NN Nazarius Ndong Njuhu NC Nietcho Callicles Merlo NM Nour Mieri P P-KETTE-K2V2-fxhff P P-KETTE-K2V2-i644z P P-KETTE-K2V2-oeyyl P P-KETTE-K2V2-rl9l2 P P-KETTE-K17-V1 P P-KETTE-K77-B-g36up P P-KETTE-S15CONF P P-R01-BUERO P P-R01-GERING36 P P-R01-TEILZEIT80 P P-R01-TZ80-OHNE-Z P P-R01-VOLLZEIT P P-R01-WERKSTUDENT PY Patherson Yonkeu RA Reza Ansari RS Roman Sayeedi SM Saad Mohammed SN Simon Ntoumba Ngosso TA T01 Adrian Kessler TC T02 Camille Perrin TO T03 Oliver Grant TE T04 Emre Yıldız T T4-MA-S",
+        "s04_p3_dump_wochenplan_apres": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 64 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 6 Material Material-QR Leistungsnachweise 58 Notation & Stellungnahme KOMMUNIKATION 3 WhatsApp Bestätigungen 2 Durchführung Mitteilungen Anträge 1 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten PERSONAL & KOSTEN Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne Speicher Stammdaten PROJEKTMANAGEMENT Projekte & Nachträge PROTOKOLL Verlauf (wer hat was getan) SYSTEM System-Health TEAM Mein Konto Showroom MITARBEITER-ANSICHT › AP Alain Pierre Nguemnang AN Alex Nguefack AB Annie Begue AK Antoine Kamdem AZ Artem Zuentin AD Aziz Daoudi B Bashar BK Behzad Khairi BB Bertil Bornemann BB Besjan Berisha CT Christian Tekoh D Dorian DK Deniz Kevin Bubrowski DI Dino Islamovic ES Edem Sleima EW Emmanuele Waffo EM Engin Muhacir EO Ephraim Okbai FA Fahad Ahmad FP Flaubert Patio FN Fabian Nack FT Fabian Tobi Manga Ndi GL Garcia Lontsi GN Gaspard Ngameleu GB Gökhan Boybeyi HÖ Hayreddin Öztürk HA Hazir Aliaj HM Hiruy Mehari HN Honnore Nzoupet Kaptuemen IP Iljas Pirzada IG Ishaq Gran JF Job Fabian Njanwouo JM Jojo Marco Taguela Vougmo JK Juri Karavasileiadis Georgios KK Khodr Khodr KA Kolbasar Alparslan LN Lili Nidelle Diffo Eya´ane L Lulzim MA Marc Aurel Tatchim Kamgne MB Mehmet Bozkurt MM Melih Müfettisoglu MA Milan Alder MN Michel Noute MY Mohamed Yusuf MA mohammad Aitmad Ahmad Khan MH Mohammad Haqnwaz Khan MA Mustafa Al Baroodi NN Nazarius Ndong Njuhu NC Nietcho Callicles Merlo NM Nour Mieri P P-KETTE-K2V2-fxhff P P-KETTE-K2V2-i644z P P-KETTE-K2V2-oeyyl P P-KETTE-K2V2-rl9l2 P P-KETTE-K17-V1 P P-KETTE-K77-B-g36up P P-KETTE-S15CONF P P-R01-BUERO P P-R01-GERING36 P P-R01-TEILZEIT80 P P-R01-TZ80-OHNE-Z P P-R01-VOLLZEIT P P-R01-WERKSTUDENT PY Patherson Yonkeu RA Reza Ansari RS Roman Sayeedi SM Saad Mohammed SN Simon Ntoumba Ngosso TA T01 Adrian Kessler TC T02 Camille Perrin TO T03 Oliver Grant TE T04 Emre Yıldız T T4-MA-S",
         "s04_p3_kasten_present_apres_fermeture": true,
         "navi_wahl_kommunikation_durchf_hrung": {
           "wo": "gruppe",
@@ -12281,7 +12281,7 @@
           "nOptions": 5,
           "fleches": 2
         },
-        "s04_p1_durchfuehrung_dump_avant_choix_semaine": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 64 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 6 Material Material-QR Leistungsnachweise 58 Notation & Stellungnahme KOMMUNIKATION 3 WhatsApp Bestätigungen 2 Durchführung Mitteilungen Anträge 1 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten PERSONAL & KOSTEN Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne Speicher Stammdaten PROJEKTMANAGEMENT Projekte & Nachträge PROTOKOLL Verlauf (wer hat was getan) SYSTEM System-Health TEAM Mein Konto Showroom MITARBEITER-ANSICHT › AP Alain Pierre Nguemnang AN Alex Nguefack AB Annie Begue AK Antoine Kamdem AZ Artem Zuentin AD Aziz Daoudi B Bashar BK Behzad Khairi BB Bertan Bogazkaya BB Besjan Berisha CT Christian Tekoh D Daniel DK Deniz Kevin Bubrowski DI Dino Islamovic ES Edem Sleima EW Emmanuele Waffo EM Engin Muhacir EO Ephraim Okbai FA Fahad Ahmad FP Flaubert Patio FN Franck Nami FT Franck Tobi Manga Ndi GL Garcia Lontsi GN",
+        "s04_p1_durchfuehrung_dump_avant_choix_semaine": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 64 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 6 Material Material-QR Leistungsnachweise 58 Notation & Stellungnahme KOMMUNIKATION 3 WhatsApp Bestätigungen 2 Durchführung Mitteilungen Anträge 1 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten PERSONAL & KOSTEN Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne Speicher Stammdaten PROJEKTMANAGEMENT Projekte & Nachträge PROTOKOLL Verlauf (wer hat was getan) SYSTEM System-Health TEAM Mein Konto Showroom MITARBEITER-ANSICHT › AP Alain Pierre Nguemnang AN Alex Nguefack AB Annie Begue AK Antoine Kamdem AZ Artem Zuentin AD Aziz Daoudi B Bashar BK Behzad Khairi BB Bertil Bornemann BB Besjan Berisha CT Christian Tekoh D Dorian DK Deniz Kevin Bubrowski DI Dino Islamovic ES Edem Sleima EW Emmanuele Waffo EM Engin Muhacir EO Ephraim Okbai FA Fahad Ahmad FP Flaubert Patio FN Fabian Nack FT Fabian Tobi Manga Ndi GL Garcia Lontsi GN",
         "s04_p1_semaine_lue": {
           "ok": true,
           "valeur": "KW 37 · 07.09-13.09.26"
@@ -12345,17 +12345,17 @@
         },
         "s05_p1_verlauf_lignes_praesenz": [
           "🧾 VERLAUF — WER HAT WAS GETAN ⬇ CSV Jede Entscheidung der App steht hier: wer, wann, was — vorher und nachher, mit Grund. Nur Lesen: ein Verlauf wird nie korrigiert. 500+ EINTRÄGE (AKTUELL) 231 HEUTE 18 BEREICHE 2284 IM ARCHIV BEREICH alle Bereiche 📨 Anträge",
-          "10.09.2026, 19:06 ✓ Durchführung Präsenz: korrigiert 👤 Wilfried Rwilfried_r@yahoo.fr · Administrator tag: 07.09-13.09.26 · bi: 2 · d: 0 · schichtDatum: 2026-09-07 · baustelle: P-KETTE-V2-S0456 · name: P-KETTE-S15CONF abwesend · unentschuldigt · nicht erschien",
-          "10.09.2026, 19:06 ✓ Durchführung Präsenz: korrigiert 👤 Wilfried Rwilfried_r@yahoo.fr · Administrator tag: 07.09-13.09.26 · bi: 2 · d: 0 · schichtDatum: 2026-09-07 · baustelle: P-KETTE-V2-S0456 · name: P-KETTE-S15CONF abwesend · unentschuldigt · nicht erschien",
+          "10.09.2026, 19:06 ✓ Durchführung Präsenz: korrigiert 👤 Wilfried ma-3@example.invalid · Administrator tag: 07.09-13.09.26 · bi: 2 · d: 0 · schichtDatum: 2026-09-07 · baustelle: P-KETTE-V2-S0456 · name: P-KETTE-S15CONF abwesend · unentschuldigt · nicht erschien",
+          "10.09.2026, 19:06 ✓ Durchführung Präsenz: korrigiert 👤 Wilfried ma-3@example.invalid · Administrator tag: 07.09-13.09.26 · bi: 2 · d: 0 · schichtDatum: 2026-09-07 · baustelle: P-KETTE-V2-S0456 · name: P-KETTE-S15CONF abwesend · unentschuldigt · nicht erschien",
           "10.09.2026, 19:06 ✓ Durchführung Präsenz: korrigiert",
           "Präsenz: korrigiert",
-          "10.09.2026, 19:06 ✓ Durchführung Präsenz: korrigiert 👤 Wilfried Rwilfried_r@yahoo.fr · Administrator tag: 07.09-13.09.26 · bi: 2 · d: 0 · schichtDatum: 2026-09-07 · baustelle: P-KETTE-V2-S0456 · name: P-KETTE-S15CONF abwesend · Krank (AU) → abwesend · unentsc",
+          "10.09.2026, 19:06 ✓ Durchführung Präsenz: korrigiert 👤 Wilfried ma-3@example.invalid · Administrator tag: 07.09-13.09.26 · bi: 2 · d: 0 · schichtDatum: 2026-09-07 · baustelle: P-KETTE-V2-S0456 · name: P-KETTE-S15CONF abwesend · Krank (AU) → abwesend · unentsc",
           "10.09.2026, 19:06 ✓ Durchführung Präsenz: korrigiert",
           "Präsenz: korrigiert",
-          "10.09.2026, 17:37 ✓ Durchführung Präsenz: korrigiert 👤 Wilfried Rwilfried_r@yahoo.fr · Administrator tag: 07.09-13.09.26 · bi: 2 · d: 0 · schichtDatum: 2026-09-07 · baustelle: P-KETTE-V2-S0456 · name: P-KETTE-S15CONF abwesend · unentschuldigt · nicht erschien",
+          "10.09.2026, 17:37 ✓ Durchführung Präsenz: korrigiert 👤 Wilfried ma-3@example.invalid · Administrator tag: 07.09-13.09.26 · bi: 2 · d: 0 · schichtDatum: 2026-09-07 · baustelle: P-KETTE-V2-S0456 · name: P-KETTE-S15CONF abwesend · unentschuldigt · nicht erschien",
           "10.09.2026, 17:37 ✓ Durchführung Präsenz: korrigiert"
         ],
-        "s05_p1_verlauf_dump": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 64 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 6 Material Material-QR Leistungsnachweise 58 Notation & Stellungnahme KOMMUNIKATION 3 WhatsApp Bestätigungen 2 Durchführung Mitteilungen Anträge 1 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten PERSONAL & KOSTEN Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne Speicher Stammdaten PROJEKTMANAGEMENT Projekte & Nachträge PROTOKOLL Verlauf (wer hat was getan) SYSTEM System-Health TEAM Mein Konto Showroom MITARBEITER-ANSICHT › AP Alain Pierre Nguemnang AN Alex Nguefack AB Annie Begue AK Antoine Kamdem AZ Artem Zuentin AD Aziz Daoudi B Bashar BK Behzad Khairi BB Bertan Bogazkaya BB Besjan Berisha CT Christian Tekoh D Daniel DK Deniz Kevin Bubrowski DI Dino Islamovic ES Edem Sleima EW Emmanuele Waffo EM Engin Muhacir EO Ephraim Okbai FA Fahad Ahmad FP Flaubert Patio FN Franck Nami FT Franck Tobi Manga Ndi GL Garcia Lontsi GN Gaspard Ngameleu GB Gökhan Boybeyi HÖ Hayreddin Öztürk HA Hazir Aliaj HM Hiruy Mehari HN Honnore Nzoupet Kaptuemen IP Iljas Pirzada IG Ishaq Gran JF Job Franck Njanwouo JM Jojo Marco Taguela Vougmo JK Juri Karavasileiadis Georgios KK Khodr Khodr KA Kolbasar Alparslan LN Lili Nidelle Diffo Eya´ane L Lulzim MA Marc Aurel Tatchim Kamgne MB Mehmet Bozkurt MM Melih Müfettisoglu MA Mesut Akbas MN Michel Noute MY Mohamed Yusuf MA mohammad Aitmad Ahmad Khan MH Mohammad Haqnwaz Khan MA Mustafa Al Barood",
+        "s05_p1_verlauf_dump": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 64 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 6 Material Material-QR Leistungsnachweise 58 Notation & Stellungnahme KOMMUNIKATION 3 WhatsApp Bestätigungen 2 Durchführung Mitteilungen Anträge 1 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten PERSONAL & KOSTEN Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne Speicher Stammdaten PROJEKTMANAGEMENT Projekte & Nachträge PROTOKOLL Verlauf (wer hat was getan) SYSTEM System-Health TEAM Mein Konto Showroom MITARBEITER-ANSICHT › AP Alain Pierre Nguemnang AN Alex Nguefack AB Annie Begue AK Antoine Kamdem AZ Artem Zuentin AD Aziz Daoudi B Bashar BK Behzad Khairi BB Bertil Bornemann BB Besjan Berisha CT Christian Tekoh D Dorian DK Deniz Kevin Bubrowski DI Dino Islamovic ES Edem Sleima EW Emmanuele Waffo EM Engin Muhacir EO Ephraim Okbai FA Fahad Ahmad FP Flaubert Patio FN Fabian Nack FT Fabian Tobi Manga Ndi GL Garcia Lontsi GN Gaspard Ngameleu GB Gökhan Boybeyi HÖ Hayreddin Öztürk HA Hazir Aliaj HM Hiruy Mehari HN Honnore Nzoupet Kaptuemen IP Iljas Pirzada IG Ishaq Gran JF Job Fabian Njanwouo JM Jojo Marco Taguela Vougmo JK Juri Karavasileiadis Georgios KK Khodr Khodr KA Kolbasar Alparslan LN Lili Nidelle Diffo Eya´ane L Lulzim MA Marc Aurel Tatchim Kamgne MB Mehmet Bozkurt MM Melih Müfettisoglu MA Milan Alder MN Michel Noute MY Mohamed Yusuf MA mohammad Aitmad Ahmad Khan MH Mohammad Haqnwaz Khan MA Mustafa Al Barood",
         "navi_wahl_kommunikation_antr_ge": {
           "wo": "gruppe",
           "imGruppe": 6,
@@ -12373,13 +12373,13 @@
           "ok": true
         },
         "s05_p3_toast_apres_erfassen": "Mitarbeiter und Datum wählen",
-        "s05_p3_dump_antraege_apres": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 64 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 6 Material Material-QR Leistungsnachweise 58 Notation & Stellungnahme KOMMUNIKATION 3 WhatsApp Bestätigungen 2 Durchführung Mitteilungen Anträge 1 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten PERSONAL & KOSTEN Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne Speicher Stammdaten PROJEKTMANAGEMENT Projekte & Nachträge PROTOKOLL Verlauf (wer hat was getan) SYSTEM System-Health TEAM Mein Konto Showroom MITARBEITER-ANSICHT › AP Alain Pierre Nguemnang AN Alex Nguefack AB Annie Begue AK Antoine Kamdem AZ Artem Zuentin AD Aziz Daoudi B Bashar BK Behzad Khairi BB Bertan Bogazkaya BB Besjan Berisha CT Christian Tekoh D Daniel DK Deniz Kevin Bubrowski DI Dino Islamovic ES Edem Sleima EW Emmanuele Waffo EM Engin Muhacir EO Ephraim Okbai FA Fahad Ahmad FP Flaubert Patio FN Franck Nami FT Franck Tobi Manga Ndi GL Garcia Lontsi GN",
+        "s05_p3_dump_antraege_apres": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 64 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 6 Material Material-QR Leistungsnachweise 58 Notation & Stellungnahme KOMMUNIKATION 3 WhatsApp Bestätigungen 2 Durchführung Mitteilungen Anträge 1 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten PERSONAL & KOSTEN Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne Speicher Stammdaten PROJEKTMANAGEMENT Projekte & Nachträge PROTOKOLL Verlauf (wer hat was getan) SYSTEM System-Health TEAM Mein Konto Showroom MITARBEITER-ANSICHT › AP Alain Pierre Nguemnang AN Alex Nguefack AB Annie Begue AK Antoine Kamdem AZ Artem Zuentin AD Aziz Daoudi B Bashar BK Behzad Khairi BB Bertil Bornemann BB Besjan Berisha CT Christian Tekoh D Dorian DK Deniz Kevin Bubrowski DI Dino Islamovic ES Edem Sleima EW Emmanuele Waffo EM Engin Muhacir EO Ephraim Okbai FA Fahad Ahmad FP Flaubert Patio FN Fabian Nack FT Fabian Tobi Manga Ndi GL Garcia Lontsi GN",
         "navi_wahl_kommunikation_abwesenheiten": {
           "wo": "gruppe",
           "imGruppe": 6,
           "imMenu": 61
         },
-        "s05_p3_abwesenheiten_dump_avant": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 64 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 6 Material Material-QR Leistungsnachweise 58 Notation & Stellungnahme KOMMUNIKATION 3 WhatsApp Bestätigungen 2 Durchführung Mitteilungen Anträge 1 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten PERSONAL & KOSTEN Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne Speicher Stammdaten PROJEKTMANAGEMENT Projekte & Nachträge PROTOKOLL Verlauf (wer hat was getan) SYSTEM System-Health TEAM Mein Konto Showroom MITARBEITER-ANSICHT › AP Alain Pierre Nguemnang AN Alex Nguefack AB Annie Begue AK Antoine Kamdem AZ Artem Zuentin AD Aziz Daoudi B Bashar BK Behzad Khairi BB Bertan Bogazkaya BB Besjan Berisha CT Christian Tekoh D Daniel DK Deniz Kevin Bubrowski DI Dino Islamovic ES Edem Sleima EW Emmanuele Waffo EM Engin Muhacir EO Ephraim Okbai FA Fahad Ahmad FP Flaubert Patio FN Franck Nami FT Franck Tobi Manga Ndi GL Garcia Lontsi GN Gaspard Ngameleu GB Gökhan Boybeyi HÖ Hayreddin Öztürk HA Hazir Aliaj HM Hiruy Mehari HN Honnore Nzoupet Kaptuemen IP Iljas Pirzada IG Ishaq Gran JF Job Franck Njanwouo JM Jojo Marco Taguela Vougmo JK Juri Karavasileiadis Georgios KK Khodr Khodr KA Kolbasar Alparslan LN Lili Nidelle Diffo Eya´ane L Lulzim MA Marc Aurel Tatchim Kamgne MB Mehmet Bozkurt MM Melih Müfettisoglu MA Mesut Akbas MN Michel Noute MY Mohamed Yusuf MA mohammad Aitmad Ahmad Khan MH Mohammad Haqnwaz Khan MA Mustafa Al Baroodi NN Nazarius Ndong Njuhu NC Nietcho Callicles Merlo NM Nour Mieri P P-KETTE-K2V2-fxhff P P-KETTE-K2V2-i644z P P-KETTE-K2V2-oeyyl P P-KETTE-K2V2-rl9l2 P P-KETTE-K17-V1 P P-KETTE-K77-B-g36up P P-KETTE-S15CONF P P-R01-BUERO P P-R01-GERING36 P P-R01-TEILZEIT80 P P-R01-TZ80-OHNE-Z P P-R01-VOLLZEIT P P-R01-WERKSTUDENT PY Patherson Yonkeu RA Reza Ansari RS Roman Sayeedi SM Saad Mohammed SN Simon Ntoumba Ngosso TA T01 Adrian Kessler TC T02 Camille Perrin TO T03 Oliver Grant TE T04 Emre Yıldız T T4-MA-STORNO TK T05 Kamil Nowak TA T06 Andrei Popescu T T14-MA-B T T14-MA-C TN Teddy Noumsi TK Thierry Kaka Yaffo UV Umut Vedat WN Wandji Nkami Marc WR Wilfrid Romuald Nya YB Yannick Bertin Foko Foko YN Yannick Ngomo Fongang YY Yasar Yaman YB Yasser Bervary YM Yusuf Maslah YF Yves Fabrice Ngassom Tchoukouassi YM Yves Mendoza NM Neuer Mitarbeiter NM Neuer Mitarbeiter NM Neuer Mitarbeiter NM Neuer Mitarbeiter NM Neuer Mitarbeiter NM Neuer Mitarbeiter NM Neuer Mitarbeiter NM Neuer Mitarbeiter NM Neuer Mit",
+        "s05_p3_abwesenheiten_dump_avant": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 64 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 6 Material Material-QR Leistungsnachweise 58 Notation & Stellungnahme KOMMUNIKATION 3 WhatsApp Bestätigungen 2 Durchführung Mitteilungen Anträge 1 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten PERSONAL & KOSTEN Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne Speicher Stammdaten PROJEKTMANAGEMENT Projekte & Nachträge PROTOKOLL Verlauf (wer hat was getan) SYSTEM System-Health TEAM Mein Konto Showroom MITARBEITER-ANSICHT › AP Alain Pierre Nguemnang AN Alex Nguefack AB Annie Begue AK Antoine Kamdem AZ Artem Zuentin AD Aziz Daoudi B Bashar BK Behzad Khairi BB Bertil Bornemann BB Besjan Berisha CT Christian Tekoh D Dorian DK Deniz Kevin Bubrowski DI Dino Islamovic ES Edem Sleima EW Emmanuele Waffo EM Engin Muhacir EO Ephraim Okbai FA Fahad Ahmad FP Flaubert Patio FN Fabian Nack FT Fabian Tobi Manga Ndi GL Garcia Lontsi GN Gaspard Ngameleu GB Gökhan Boybeyi HÖ Hayreddin Öztürk HA Hazir Aliaj HM Hiruy Mehari HN Honnore Nzoupet Kaptuemen IP Iljas Pirzada IG Ishaq Gran JF Job Fabian Njanwouo JM Jojo Marco Taguela Vougmo JK Juri Karavasileiadis Georgios KK Khodr Khodr KA Kolbasar Alparslan LN Lili Nidelle Diffo Eya´ane L Lulzim MA Marc Aurel Tatchim Kamgne MB Mehmet Bozkurt MM Melih Müfettisoglu MA Milan Alder MN Michel Noute MY Mohamed Yusuf MA mohammad Aitmad Ahmad Khan MH Mohammad Haqnwaz Khan MA Mustafa Al Baroodi NN Nazarius Ndong Njuhu NC Nietcho Callicles Merlo NM Nour Mieri P P-KETTE-K2V2-fxhff P P-KETTE-K2V2-i644z P P-KETTE-K2V2-oeyyl P P-KETTE-K2V2-rl9l2 P P-KETTE-K17-V1 P P-KETTE-K77-B-g36up P P-KETTE-S15CONF P P-R01-BUERO P P-R01-GERING36 P P-R01-TEILZEIT80 P P-R01-TZ80-OHNE-Z P P-R01-VOLLZEIT P P-R01-WERKSTUDENT PY Patherson Yonkeu RA Reza Ansari RS Roman Sayeedi SM Saad Mohammed SN Simon Ntoumba Ngosso TA T01 Adrian Kessler TC T02 Camille Perrin TO T03 Oliver Grant TE T04 Emre Yıldız T T4-MA-STORNO TK T05 Kamil Nowak TA T06 Andrei Popescu T T14-MA-B T T14-MA-C TN Timon Neuber TK Thierry Kaka Yaffo UV Umut Vedat WN Wandji Nkami Marc WR Proprietaire Romuald Nya YB Yannick Bertin Foko Foko YN Yannick Ngomo Fongang YY Yasar Yaman YB Yasser Bervary YM Yusuf Maslah YF Yves Fabrice Ngassom Tchoukouassi YM Yves Mendoza NM Neuer Mitarbeiter NM Neuer Mitarbeiter NM Neuer Mitarbeiter NM Neuer Mitarbeiter NM Neuer Mitarbeiter NM Neuer Mitarbeiter NM Neuer Mitarbeiter NM Neuer Mitarbeiter NM Neuer Mit",
         "s05_p3_temoin_dans_liste_ohne_au": false,
         "s05_p3_kf_item_trouve": {
           "nItems": 2,
@@ -12395,7 +12395,7 @@
           "avant": "KW 37 · 07.09-13.09.26",
           "apres": "KW 37 · 07.09-13.09.26"
         },
-        "s06_ln_dump_avant": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 64 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 6 Material Material-QR Leistungsnachweise 58 Notation & Stellungnahme KOMMUNIKATION 3 WhatsApp Bestätigungen 2 Durchführung Mitteilungen Anträge 1 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten PERSONAL & KOSTEN Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne Speicher Stammdaten PROJEKTMANAGEMENT Projekte & Nachträge PROTOKOLL Verlauf (wer hat was getan) SYSTEM System-Health TEAM Mein Konto Showroom MITARBEITER-ANSICHT › AP Alain Pierre Nguemnang AN Alex Nguefack AB Annie Begue AK Antoine Kamdem AZ Artem Zuentin AD Aziz Daoudi B Bashar BK Behzad Khairi BB Bertan Bogazkaya BB Besjan Berisha CT Christian Tekoh D Daniel DK Deniz Kevin Bubrowski DI Dino Islamovic ES Edem Sleima EW Emmanuele Waffo EM Engin Muhacir EO Ephraim Okbai FA Fahad Ahmad FP Flaubert Patio FN Franck Nami FT Franck Tobi Manga Ndi GL Garcia Lontsi GN Gaspard Ngameleu GB Gökhan Boybeyi HÖ Hayreddin Öztürk HA Hazir Aliaj HM Hiruy Mehari HN Honnore Nzoupet Kaptuemen IP Iljas Pirzada IG Ishaq Gran JF Job Franck Njanwouo JM Jojo Marco Taguela Vougmo JK Juri Karavasileiadis Georgios KK Khodr Khodr KA Kolbasar Alparslan LN Lili Nidelle Diffo Eya´ane L Lulzim MA Marc Aurel Tatchim Kamgne MB Mehmet Bozkurt MM Melih Müfettisoglu MA Mesut Akbas MN Michel Noute MY Mohamed Yusuf MA mohammad Aitmad Ahmad Khan MH Mohammad Haqnwaz Khan MA Mustafa Al Baroodi NN Nazarius Ndong Njuhu NC Nietcho Callicles Merlo NM Nour Mieri P P-KETTE-K2V2-fxhff P P-KETTE-K2V2-i644z P P-KETTE-K2V2-oeyyl P P-KETTE-K2V2-rl9l2 P P-KETTE-K17-V1 P P-KETTE-K77-B-g36up P P-KETTE-S15CONF P P-R01-BUERO P P-R01-GERING36 P P-R01-TEILZEIT80 P P-R01-TZ80-OHNE-Z P P-R01-VOLLZEIT P P-R01-WERKSTUDENT PY Patherson Yonkeu RA Reza Ansari RS Roman Sayeedi SM Saad Mohammed SN Simon Ntoumba Ngosso TA T01 Adrian Kessler TC T02 Camille Perrin TO T03 Oliver Grant TE T04 Emre Yıldız T T4-MA-S",
+        "s06_ln_dump_avant": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 64 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 6 Material Material-QR Leistungsnachweise 58 Notation & Stellungnahme KOMMUNIKATION 3 WhatsApp Bestätigungen 2 Durchführung Mitteilungen Anträge 1 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten PERSONAL & KOSTEN Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne Speicher Stammdaten PROJEKTMANAGEMENT Projekte & Nachträge PROTOKOLL Verlauf (wer hat was getan) SYSTEM System-Health TEAM Mein Konto Showroom MITARBEITER-ANSICHT › AP Alain Pierre Nguemnang AN Alex Nguefack AB Annie Begue AK Antoine Kamdem AZ Artem Zuentin AD Aziz Daoudi B Bashar BK Behzad Khairi BB Bertil Bornemann BB Besjan Berisha CT Christian Tekoh D Dorian DK Deniz Kevin Bubrowski DI Dino Islamovic ES Edem Sleima EW Emmanuele Waffo EM Engin Muhacir EO Ephraim Okbai FA Fahad Ahmad FP Flaubert Patio FN Fabian Nack FT Fabian Tobi Manga Ndi GL Garcia Lontsi GN Gaspard Ngameleu GB Gökhan Boybeyi HÖ Hayreddin Öztürk HA Hazir Aliaj HM Hiruy Mehari HN Honnore Nzoupet Kaptuemen IP Iljas Pirzada IG Ishaq Gran JF Job Fabian Njanwouo JM Jojo Marco Taguela Vougmo JK Juri Karavasileiadis Georgios KK Khodr Khodr KA Kolbasar Alparslan LN Lili Nidelle Diffo Eya´ane L Lulzim MA Marc Aurel Tatchim Kamgne MB Mehmet Bozkurt MM Melih Müfettisoglu MA Milan Alder MN Michel Noute MY Mohamed Yusuf MA mohammad Aitmad Ahmad Khan MH Mohammad Haqnwaz Khan MA Mustafa Al Baroodi NN Nazarius Ndong Njuhu NC Nietcho Callicles Merlo NM Nour Mieri P P-KETTE-K2V2-fxhff P P-KETTE-K2V2-i644z P P-KETTE-K2V2-oeyyl P P-KETTE-K2V2-rl9l2 P P-KETTE-K17-V1 P P-KETTE-K77-B-g36up P P-KETTE-S15CONF P P-R01-BUERO P P-R01-GERING36 P P-R01-TEILZEIT80 P P-R01-TZ80-OHNE-Z P P-R01-VOLLZEIT P P-R01-WERKSTUDENT PY Patherson Yonkeu RA Reza Ansari RS Roman Sayeedi SM Saad Mohammed SN Simon Ntoumba Ngosso TA T01 Adrian Kessler TC T02 Camille Perrin TO T03 Oliver Grant TE T04 Emre Yıldız T T4-MA-S",
         "s06_notre_baustelle_dans_ln": false,
         "s06_ligne_ln_trouvee": {
           "idx": -1,
@@ -12406,7 +12406,7 @@
           "imGruppe": 4,
           "imMenu": 61
         },
-        "s06_p1_koordination_dump": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 64 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 6 Material Material-QR Leistungsnachweise 58 Notation & Stellungnahme KOMMUNIKATION 3 WhatsApp Bestätigungen 2 Durchführung Mitteilungen Anträge 1 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten PERSONAL & KOSTEN Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne Speicher Stammdaten PROJEKTMANAGEMENT Projekte & Nachträge PROTOKOLL Verlauf (wer hat was getan) SYSTEM System-Health TEAM Mein Konto Showroom MITARBEITER-ANSICHT › AP Alain Pierre Nguemnang AN Alex Nguefack AB Annie Begue AK Antoine Kamdem AZ Artem Zuentin AD Aziz Daoudi B Bashar BK Behzad Khairi BB Bertan Bogazkaya BB Besjan Berisha CT Christian Tekoh D Daniel DK Deniz Kevin Bubrowski DI Dino Islamovic ES Edem Sleima EW Emmanuele Waffo EM Engin Muhacir EO Ephraim Okbai FA Fahad Ahmad FP Flaubert Patio FN Franck Nami FT Franck Tobi Manga Ndi GL Garcia Lontsi GN Gaspard Ngameleu GB Gökhan Boybeyi HÖ Hayreddin Öztürk HA Hazir Aliaj HM Hiruy Mehari HN Honnore Nzoupet Kaptuemen IP Iljas Pirzada IG Ishaq Gran JF Job Franck Njanwouo JM Jojo Marco Taguela Vougmo JK Juri Karavasileiadis Georgios KK Khodr Khodr KA Kolbasar Alparslan LN Lili Nidelle Diffo Eya´ane L Lulzim MA Marc Aurel Tatchim Kamgne MB Mehmet Bozkurt MM Melih Müfettisoglu MA Mesut Akbas MN Michel Noute MY Mohamed Yusuf MA mohammad Aitmad Ahmad Khan MH Mohammad Haqnwaz Khan MA Mustafa Al Baroodi NN Nazarius Ndong Njuhu NC Nietcho Callicles Merlo NM Nour Mieri P P-KETTE-K2V2-fxhff P P-KETTE-K2V2-i644z P P-KETTE-K2V2-oeyyl P P-KETTE-K2V2-rl9l2 P P-KETTE-K17-V1 P P-KETTE-K77-B-g36up P P-KETTE-S15CONF P P-R01-BUERO P P-R01-GERING36 P P-R01-TEILZEIT80 P P-R01-TZ80-OHNE-Z P P-R01-VOLLZEIT P P-R01-WERKSTUDENT PY Patherson Yonkeu RA Reza Ansari RS Roman Sayeedi SM Saad Mohammed SN Simon Ntoumba Ngosso TA T01 Adrian Kessler TC T02 Camille Perrin TO T03 Oliver Grant TE T04 Emre Yıldız T T4-MA-STORNO TK T05 Kamil Nowak TA T06 Andrei Popescu T T14-MA-B T T14-MA-C TN Teddy Noumsi TK Thierry Kaka Yaffo UV Umut Vedat WN Wandji Nkami Marc WR Wilfrid Romuald Nya YB Yannick Bertin Foko Foko YN Yannick Ngomo Fongang YY Yasar Yaman YB Yasser Bervary YM Yusuf Maslah YF Yves Fabrice Ngassom Tchoukouassi YM Yves Mendoza NM Neuer Mitarbeiter NM Neuer Mitarbeiter NM Neuer Mitarbeiter NM Neuer Mitarbeiter NM Neuer Mitarbeiter NM Neuer Mitarbeiter NM Neuer Mitarbeiter NM Neuer Mitarbeiter NM Neuer Mit",
+        "s06_p1_koordination_dump": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 64 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 6 Material Material-QR Leistungsnachweise 58 Notation & Stellungnahme KOMMUNIKATION 3 WhatsApp Bestätigungen 2 Durchführung Mitteilungen Anträge 1 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten PERSONAL & KOSTEN Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne Speicher Stammdaten PROJEKTMANAGEMENT Projekte & Nachträge PROTOKOLL Verlauf (wer hat was getan) SYSTEM System-Health TEAM Mein Konto Showroom MITARBEITER-ANSICHT › AP Alain Pierre Nguemnang AN Alex Nguefack AB Annie Begue AK Antoine Kamdem AZ Artem Zuentin AD Aziz Daoudi B Bashar BK Behzad Khairi BB Bertil Bornemann BB Besjan Berisha CT Christian Tekoh D Dorian DK Deniz Kevin Bubrowski DI Dino Islamovic ES Edem Sleima EW Emmanuele Waffo EM Engin Muhacir EO Ephraim Okbai FA Fahad Ahmad FP Flaubert Patio FN Fabian Nack FT Fabian Tobi Manga Ndi GL Garcia Lontsi GN Gaspard Ngameleu GB Gökhan Boybeyi HÖ Hayreddin Öztürk HA Hazir Aliaj HM Hiruy Mehari HN Honnore Nzoupet Kaptuemen IP Iljas Pirzada IG Ishaq Gran JF Job Fabian Njanwouo JM Jojo Marco Taguela Vougmo JK Juri Karavasileiadis Georgios KK Khodr Khodr KA Kolbasar Alparslan LN Lili Nidelle Diffo Eya´ane L Lulzim MA Marc Aurel Tatchim Kamgne MB Mehmet Bozkurt MM Melih Müfettisoglu MA Milan Alder MN Michel Noute MY Mohamed Yusuf MA mohammad Aitmad Ahmad Khan MH Mohammad Haqnwaz Khan MA Mustafa Al Baroodi NN Nazarius Ndong Njuhu NC Nietcho Callicles Merlo NM Nour Mieri P P-KETTE-K2V2-fxhff P P-KETTE-K2V2-i644z P P-KETTE-K2V2-oeyyl P P-KETTE-K2V2-rl9l2 P P-KETTE-K17-V1 P P-KETTE-K77-B-g36up P P-KETTE-S15CONF P P-R01-BUERO P P-R01-GERING36 P P-R01-TEILZEIT80 P P-R01-TZ80-OHNE-Z P P-R01-VOLLZEIT P P-R01-WERKSTUDENT PY Patherson Yonkeu RA Reza Ansari RS Roman Sayeedi SM Saad Mohammed SN Simon Ntoumba Ngosso TA T01 Adrian Kessler TC T02 Camille Perrin TO T03 Oliver Grant TE T04 Emre Yıldız T T4-MA-STORNO TK T05 Kamil Nowak TA T06 Andrei Popescu T T14-MA-B T T14-MA-C TN Timon Neuber TK Thierry Kaka Yaffo UV Umut Vedat WN Wandji Nkami Marc WR Proprietaire Romuald Nya YB Yannick Bertin Foko Foko YN Yannick Ngomo Fongang YY Yasar Yaman YB Yasser Bervary YM Yusuf Maslah YF Yves Fabrice Ngassom Tchoukouassi YM Yves Mendoza NM Neuer Mitarbeiter NM Neuer Mitarbeiter NM Neuer Mitarbeiter NM Neuer Mitarbeiter NM Neuer Mitarbeiter NM Neuer Mitarbeiter NM Neuer Mitarbeiter NM Neuer Mitarbeiter NM Neuer Mit",
         "s06_p1_entree_ln_dans_koordination": false,
         "s05_p3_cloche_verwaltung_bascule_bouton": true,
         "s05_p3_cloche_verwaltung_tuile_choisie": {
@@ -13530,7 +13530,7 @@
         "Failed to load resource: net::ERR_CONNECTION_CLOSED @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.foto%3At06",
         "Failed to load resource: net::ERR_CONNECTION_CLOSED @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.foto%3At14-ma-b",
         "Failed to load resource: net::ERR_CONNECTION_CLOSED @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.foto%3At14-ma-c",
-        "Failed to load resource: net::ERR_CONNECTION_CLOSED @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.foto%3Ateddy-noumsi",
+        "Failed to load resource: net::ERR_CONNECTION_CLOSED @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.foto%3Atimon-neuber",
         "Failed to load resource: net::ERR_CONNECTION_CLOSED @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.foto%3A0mujy15",
         "Failed to load resource: net::ERR_CONNECTION_CLOSED @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.foto%3Aumut-vedat",
         "Failed to load resource: net::ERR_CONNECTION_CLOSED @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.foto%3Awandji-nkami-marc",
@@ -15182,7 +15182,7 @@
   "anmeldung_im_fenster": {
     "ja": false,
     "code": "kein_couloir",
-    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Proprietaire (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
     "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-staging\\JOSAN-COULOIR.json absent)"
   },
   "profilwahl": {

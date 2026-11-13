@@ -1,5 +1,5 @@
 // ============================================================
-//  lv-lose L4 (09.11.2026, Wilfrid) — LA CLOCHE DU SUIVI LV.
+//  lv-lose L4 (09.11.2026, Proprietaire) — LA CLOCHE DU SUIVI LV.
 //  « Quand le budget ou une position arrive à 25 % de son total, le système
 //  doit faire une alarme. » Ce Wächter calcule, sur les VRAIES sources
 //  (state:projekte, state:rechnreg, state:rechnungzuordnung), les alarmes de
@@ -20,7 +20,7 @@ import { waechterTor, sollSignatur, istVerweigerung } from "../../notifications/
 import { rechteDienst } from "../../../lib/dienste.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { lvCockpitLesen, LV_COCKPIT_QK } from "../lvCockpit.js";
-import { lvAlarme, LV_ALARM_PRAEFIX, LV_ALARM_TYP } from "../lvLose.js";
+import { lvAlarme, LV_ALARM_PRAEFIX, LV_ALARM_TYP } from "../lvLose.js"; import { trackerAn } from "../trackerEinstellungen.js"; import { lvAlarmeTracker } from "../alarmZentrale.js"; import { berlinTag } from "../../../lib/dates.js";   // T51 W6 + W4
 
 export default function LvWaechter({ drole = null }) {
   const rolle = drole || ((verlaufAkteur() || {}).drole) || null;
@@ -31,7 +31,7 @@ export default function LvWaechter({ drole = null }) {
 
   useEffect(() => {
     if (!aktiv || !q.isSuccess || !q.data) return;
-    const { meldungen, soll } = lvAlarme(q.data.projekte, { reg: q.data.reg, zuordnung: q.data.zuordnung, nachtraege: q.data.nachtraege });   // audit 10.11 (ln M2)
+    const an = trackerAn(), { meldungen, soll } = (an ? lvAlarmeTracker : lvAlarme)(q.data.projekte, { reg: q.data.reg, zuordnung: q.data.zuordnung, nachtraege: q.data.nachtraege, trackerAn: an, heute: berlinTag(new Date()) });   // audit 10.11 (ln M2) ; T51 W6 : AN → seuil et libellé des Parameter ; T51 W4 : AN → les cloches du Tracker (alarmZentrale.js)
     const lot = meldungen.filter((m) => !gesendet.current.has(m.id));
     tor.lauf(sollSignatur(meldungen.map((m) => m.id), soll), async () => {
       if (lot.length) {

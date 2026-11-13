@@ -247,7 +247,7 @@ describe("n°317 · UNIT — quel geste est offert, et sur quel plafond", () => 
 describe("n°317 · ÉCRAN — le refus est écrit AVANT la boîte, et le bouton reste", () => {
   it("⑦ le Storno de ligne refuse avant `frage`, avec le mot de la porte", () => {
     const i = VERFOLGUNG.indexOf('const rueck=Math.min(gesamt, k?stand.jeBaustelle[k]:0);');
-    // 04.09.2026 (règle 1 de Wilfrid : « avant un acte, on demande si la
+    // 04.09.2026 (règle 1 de Proprietaire : « avant un acte, on demande si la
     // personne est sûre ») — le titre de cette boîte était « Grund des
     // Stornos? », qui réclamait un motif sans jamais POSER de question
     // (audit A2-34). Il demande maintenant la confirmation et nomme l'acte.

@@ -29,7 +29,7 @@ AssertionError: sans `datum`, la différence écrite au Lohn se compte au tour d
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
 
  FAIL  src/__tests__/sim5-x18-die-schicht-kennt-ihren-tag-im-wochenplan.test.js > X18 · les deux appels d'App.jsx passent le jour de la Schicht > ② `istAbweichung` — celui qui MONTRE la différence sur la cellule du plan
-AssertionError: sans `datum`, la cellule affiche un chiffre que la décision de Wilfrid écarte: expected 'istAbweichung({plan:{von:e.von,bis:e.…' to match /datum:/
+AssertionError: sans `datum`, la cellule affiche un chiffre que la décision de Proprietaire écarte: expected 'istAbweichung({plan:{von:e.von,bis:e.…' to match /datum:/
 
 - Expected:
 /datum:/

@@ -120,7 +120,7 @@ export function geaenderteSchichten(data, schichten, tor = bestaetigungsTorLesen
 
 export function lageMitarbeiter({
   data = null, person = null, jetzt = null, welt = null,
-  vorschau = null, auftraege = null, dossiers = undefined,
+  vorschau = null, auftraege = null, dossiers = undefined, zaehlt = null,   /* AUDIT2-1113 A2-ma-16 : (e) → bool, ce que le Plan laisse confirmer ; absent = comportement d'avant */
 } = {}) {
   const name = txt(person && person.name);
   const maId = txt(person && person.maId);
@@ -196,7 +196,7 @@ export function lageMitarbeiter({
     // MA : les Schichten non confirmées de toutes les semaines publiées à venir (semaine en cours + suivantes), pas
     // seulement les 7 jours. Les horizons ne changent pas (le bandeau du Plan compte la semaine affichée). Sans plan : null.
     bestaetigen: planGelesen
-      ? { unbestaetigt: schichten.filter((e) => schichtTag(e) >= heute && e.unbestaetigt).length,
+      ? { unbestaetigt: schichten.filter((e) => schichtTag(e) >= heute && e.unbestaetigt && (typeof zaehlt !== "function" || zaehlt(e))).length,
         geaendert: geaenderteSchichten(data, schichten.filter((e) => schichtTag(e) >= heute)) }
       : null,
     // r363.8 · DIE STARTSEITE, WARM : die nächste Schicht, die `nextShifts`

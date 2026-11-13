@@ -1,7 +1,7 @@
 // ============================================================
 //  SIM5 ligne CORRECTION PERF — LE BANC QUI PROUVE UN CORRECTIF SQL.
 //
-//  ORDRE DE WILFRID (23.10, 04 h 43, CONSIGNES-SIM5.md §0 bis, point 15) :
+//  ORDRE DE PROPRIETAIRE (23.10, 04 h 43, CONSIGNES-SIM5.md §0 bis, point 15) :
 //  « toute requete > 100 ms vue dans pg_stat_statements du staging se nomme
 //  et se corrige ». La coordination passe les requetes une à une ; ce module
 //  est le harnais qui sert à CHACUNE, pas un banc pour une requête précise.

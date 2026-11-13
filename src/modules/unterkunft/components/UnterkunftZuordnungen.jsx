@@ -99,7 +99,7 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
     // plus — la boîte annonçait donc toujours un UUID. Elle nomme maintenant
     // la maison, le chantier et la période, comme la ligne du tableau.
     // ============================================================
-    //  04.09.2026, règle (1) de Wilfrid · audit A2-19 — LA QUESTION NE
+    //  04.09.2026, règle (1) de Proprietaire · audit A2-19 — LA QUESTION NE
     //  DISAIT PAS CE QU'ELLE COÛTE, ET N'EXIGEAIT RIEN.
     //
     //  Son voisin `wiederOeffnen` (vingt lignes plus bas) sait dire l'effet
@@ -229,7 +229,7 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
                   {b.nichtGenutzt > 0 && <span className="wchip amber">{b.nichtGenutzt} {tt("reserviert, ungenutzt")}</span>}
                 </div>
                 <div className="table-scroll" style={{ marginTop: 8 }}>
-                  {/* 05.09.2026, ronde PREMIUM (loi L2 de Wilfrid) — SIX
+                  {/* 05.09.2026, ronde PREMIUM (loi L2 de Proprietaire) — SIX
                       COLONNES DONT DEUX CHAMPS DE NOMBRE. Sous 620 px la
                       Zuordnung devient une carte nommee (`.tbl-karten`,
                       `data-label`) ; au bureau le tableau ne bouge pas. */}

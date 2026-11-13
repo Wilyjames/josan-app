@@ -116,7 +116,7 @@ describe("② la liste STRICTE (normKombinationen)", () => {
   it("le sigle et le nom se déduisent des deux fonctions quand ils manquent — jamais le code", () => {
     const [k] = normKombinationen([{ code: "306", erste: "300", zweite: "250" }]);
     expect(k.kuerzel).toBe("SAS/BAE");
-    expect(k.name).toBe("Schaltantragsteller / Bahnerder");   // 14.10.2026, Wilfrid : SAS = Schaltantragsteller
+    expect(k.name).toBe("Schaltantragsteller / Bahnerder");   // 14.10.2026, Proprietaire : SAS = Schaltantragsteller
   });
   it("`aktiv` vaut vrai sauf refus explicite ; une date d'effet illisible vaut « depuis toujours »", () => {
     const [a, b] = normKombinationen([

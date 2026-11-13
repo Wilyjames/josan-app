@@ -140,7 +140,7 @@ const sprachCode = (name) => { const z = LANGS_TOR.find(([, l]) => l === String(
 const msg = (e) => String((e && e.message) || e).slice(0, 200);
 
 // ============================================================
-//  24.09.2026 — LA SEQUENCE FINALE (ordre de Wilfrid : « fais tout pour
+//  24.09.2026 — LA SEQUENCE FINALE (ordre de Proprietaire : « fais tout pour
 //  avoir 100 % » ; l ordre du 13.09 est leve pour la sequence photo A,
 //  gestes irreversibles, restauration de A, staging seulement).
 //
@@ -898,7 +898,7 @@ export const GESTE = {
   //  `if(DEMO){meldeSchreiben(key);return;}`, posé AVANT le `istTeamModus()`
   //  qui appellerait `window.storage.set`). Le `setupOk:false` est posé sur les
   //  données de démonstration (grep
-  //  src/lib/demoData.js : les fiches `daniel-hebinger`, `teddy-noumsi` …),
+  //  src/lib/demoData.js : les fiches `dorian-hellmann`, `timon-neuber` …),
   //  jamais sur une fiche de la campagne. Et LA PORTE DE RETOUR EXISTE, elle
   //  est visible et active dans le même écran : le « ✕ » de la barre de démo,
   //  que l'on grep par `className="demo-exit"`.
@@ -1578,7 +1578,7 @@ export const GESTE = {
   //  S22 · mitarbeiter-neue-version — le bandeau de mise à jour.
   //
   //  CE BANDEAU N'EXISTE PLUS, ET CE N'EST PAS UNE PANNE. Le document
-  //  d'Abbildung date du 05.09.2026 ; le 06.09, sur deux mots de Wilfrid
+  //  d'Abbildung date du 05.09.2026 ; le 06.09, sur deux mots de Proprietaire
   //  (« l'application doit pouvoir s'actualiser sans demander l'avis d'un
   //  utilisateur »), le composant NeueVersionBanner a été retiré — le dossier
   //  src/modules/pwa/components/ ne le porte plus — et la nouvelle version se

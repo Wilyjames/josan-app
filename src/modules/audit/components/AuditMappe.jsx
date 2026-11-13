@@ -1,7 +1,7 @@
 // ============================================================
 //  08.10.2026 · CLAUSE 396 — L'ÉCRAN DE L'AUDIT-MAPPE.
 //
-//  ORDRE DE WILFRID (Q6, 07.10) : « il doi avoir tout les outils necessaires
+//  ORDRE DE PROPRIETAIRE (Q6, 07.10) : « il doi avoir tout les outils necessaires
 //  pour preparer un audit de la DB. ( et ence moment cette preparation est
 //  tres mediocre et pas conforfortable) ». Clause 396 : les lots Q5, Q6 et Q7
 //  entrent ensemble ; restaient « l'écran de l'Audit-Mappe et son magasin, et
@@ -31,7 +31,7 @@ import { tt } from "../../../i18n.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { darfSchreiben, SCHREIB_BEREICHE } from "../../../lib/roles.js";
 import { isoDay, berlinZeit } from "../../../lib/dates.js";
-import { clean } from "../../../lib/format.js";
+import { clean } from "../../../lib/format.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { MAPPE_PDF_SCHALTER, mappePdfHerunterladen } from "../mappePdf.js";   // T35 : la Mappe en PDF, AUS par défaut
 import { FUNKTION_SCHEIN } from "../../../lib/planungsAssistent.js";
 import { SICHERUNGSPLAN_FORMEN } from "../../../lib/gleissicherung.js";
 import {
@@ -517,7 +517,7 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
                 <span className="amp-z amp-z-stumm">{pakete.summe.ungemessen}</span><span>{tt("nicht gemessen")}</span>
               </div>
               : null}
-            <p className="amp-satz">{tt("Das Nachweis-Paket entsteht im Datencenter. Die Mappe übergibt ihren Umfang und ihre Lücken, ohne einen Teil davon zu verschweigen.")}</p>
+            <p className="amp-satz">{tt("Das Nachweis-Paket entsteht im Datencenter. Die Mappe übergibt ihren Umfang und ihre Lücken, ohne einen Teil davon zu verschweigen.")}</p>{schalterAn(MAPPE_PDF_SCHALTER) ? <button type="button" className="amp-btn" data-anker="auditmappe.pdf" disabled={busy} title={busy ? tt("Wird gespeichert …") : undefined} onClick={() => mappePdfHerunterladen({ mappe, ketten, lueckenListe, pakete, stichtag }).catch((e) => setMeldung(tt("PDF nicht erstellt") + ": " + String((e && e.message) || e)))}> {tt("Als PDF")}</button> : null}
             {onGehZu
               ? <button type="button" className="amp-btn" data-anker="auditmappe.paket.datencenter"
                 onClick={() => onGehZu("datencenter")}>{tt("Zum Datencenter")}</button>

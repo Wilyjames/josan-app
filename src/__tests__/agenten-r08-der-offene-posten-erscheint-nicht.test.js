@@ -8,7 +8,7 @@
 //  VIDE. `lignes_a_l_ecran: []`, `offen_sur_la_carte: 0`. Il n'existe aucun
 //  champ ou taper un nom : on ne peut plus planifier personne.
 //
-//  CAUSE. Q25 (K-1429/K-1430, tranchee par Wilfrid le 02.09) a retire le
+//  CAUSE. Q25 (K-1429/K-1430, tranchee par Proprietaire le 02.09) a retire le
 //  pre-choix de la fonction : `addP` ne pose plus que `leereZelle()`, dont
 //  tous les champs sont vides. Or le corps de la table (App.jsx) filtre
 //  chaque ligne par
@@ -17,7 +17,7 @@
 //  Ce filtre est NECESSAIRE — `b.pers` est commun aux sept jours, sans lui
 //  chaque jour montrerait les lignes de tous les autres. Mais avant Q25 la
 //  fonction pre-choisie (« 100 SI ») rendait `has` vrai a la naissance ; en la
-//  retirant, la ligne neuve est devenue invisible. La decision de Wilfrid
+//  retirant, la ligne neuve est devenue invisible. La decision de Proprietaire
 //  reste juste (« le selecteur porte deja son "— Funktion —" vide ») : elle
 //  supposait la ligne VISIBLE. C'est son execution qui etait incomplete.
 //

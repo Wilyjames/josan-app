@@ -1,6 +1,6 @@
 // ============================================================
 //  AUDIT FONCTIONS 09.11 (B) · « Quelle fehlt : Chat (≈60) » chez l'Administrator,
-//  au téléphone (relais KOMM-12 / Wilfrid, demande de A gltn).
+//  au téléphone (relais KOMM-12 / Proprietaire, demande de A gltn).
 //
 //  MÉCANISME : sGetViele lit les fils de chat par lots de 60 clés (VIELE_MAX) en
 //  une requête. Si le lot tombe (délai de 30 s, 5xx, porte), le repli `einzeln`

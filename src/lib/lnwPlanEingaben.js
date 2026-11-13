@@ -14,7 +14,7 @@
 //  la clé du chantier, les Pflichtangaben que la dérivation ajoute, et le
 //  brouillon lui-même (`lnwPlanFassung`). Fonctions pures.
 //
-//  Les heures sont celles du WOCHENPLAN (Wilfrid, 26.10.2026 : « le
+//  Les heures sont celles du WOCHENPLAN (Proprietaire, 26.10.2026 : « le
 //  Ln-vorbereitung doit suivre les heures mit ds le wochenplan..mais le ln
 //  manager peut les changer a sa guise...le istzeiten n a erstmal rien avoir
 //  avec »). L'Ist n'entre que par le réglage du Kunde `lnwMitIstzeiten`.
@@ -159,7 +159,7 @@ const LEER = Object.freeze({ material: null, sakraProTag: null, gemeldetProTag: 
  */
 export function lnwPlanEingaben(weeks, gruppe) {
   if (!gruppe) return { ...LEER };
-  // 01.10.2026 · Wilfrid : le matériel se planifie UNE fois, au Kasten. Les
+  // 01.10.2026 · Proprietaire : le matériel se planifie UNE fois, au Kasten. Les
   // jours de la grappe donnent la commande (`materialAusPlan`), puis chaque
   // Kasten ajoute ce qui avait été saisi au Schicht-Detail avant ce jour et
   // que le plan ne porte pas (`nachweisMaterial`), avec son statut posé.

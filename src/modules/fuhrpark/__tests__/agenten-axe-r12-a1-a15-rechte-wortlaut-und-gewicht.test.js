@@ -64,7 +64,7 @@ import {
 // Le jour de Berlin d aujourd hui, puis `berlinTagPlus` (l autorite de lib/dates.js) :
 // la promesse mesuree ne bouge pas d un mot.
 const tag = (t) => berlinTagPlus(berlinTag(new Date()), t);
-// RESSERRÉ 05.09.2026 — DÉCISION DE WILFRID n°26c-date (ENTSCHEIDUNGEN-26 §C) :
+// RESSERRÉ 05.09.2026 — DÉCISION DE PROPRIETAIRE n°26c-date (ENTSCHEIDUNGEN-26 §C) :
 // le refus des quatre portes cite sa date EN CLAIR (« abgelaufen seit
 // 30.06.2026 »). La clause (170) que ⑫ défend — « le refus PORTE SA DATE » —
 // n'est pas desserrée : elle se mesure sur la forme que l'homme lit.
@@ -96,7 +96,7 @@ const basis = () => ({
 beforeEach(async () => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
   await sSet(FUHRPARK_KEY, basis());
 });
 

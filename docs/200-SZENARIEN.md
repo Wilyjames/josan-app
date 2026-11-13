@@ -22,7 +22,7 @@
 
 ## ① L'INFINIMENT PETIT (1 à 40)
 
-*Demande de Wilfrid (07.08) : « 200 scénarios qui simulent tous les workflows de tous les modules et fonctions — de l'action infiniment petite à l'infiniment grande ». Ce premier fichier tient le bas de l'échelle : UN geste, UN champ, UNE valeur limite. Ce sont les briques sur lesquelles tout le reste repose — une heure mal découpée, un zéro pris pour un vide, et la paie ment.*
+*Demande de Proprietaire (07.08) : « 200 scénarios qui simulent tous les workflows de tous les modules et fonctions — de l'action infiniment petite à l'infiniment grande ». Ce premier fichier tient le bas de l'échelle : UN geste, UN champ, UNE valeur limite. Ce sont les briques sur lesquelles tout le reste repose — une heure mal découpée, un zéro pris pour un vide, et la paie ment.*
 
 
 **① l'infiniment petit — un geste, un champ, une valeur limite**
@@ -107,21 +107,21 @@
 
 ## ③ UNE JOURNÉE ORDINAIRE CHEZ JOSAN (66 à 95)
 
-*Ici on ne teste plus des fonctions : on suit des GENS. Lundi 03.08.2026, chantier Kaiserslautern Hbf. Daniel et Teddy y sont planifiés, Anna tient la Verwaltung, Romuald la Materialwirtschaft, Lili la paie. Chaque scénario est un geste que quelqu'un fait vraiment dans l'app, et ce que ce geste déclenche AILLEURS. C'est cette traversée qui compte : un module qui marche seul ne prouve rien.*
+*Ici on ne teste plus des fonctions : on suit des GENS. Lundi 03.08.2026, chantier Kaiserslautern Hbf. Dorian et Timon y sont planifiés, Anna tient la Verwaltung, Romuald la Materialwirtschaft, Lili la paie. Chaque scénario est un geste que quelqu'un fait vraiment dans l'app, et ce que ce geste déclenche AILLEURS. C'est cette traversée qui compte : un module qui marche seul ne prouve rien.*
 
 
 **③ 05 h 30 — le départ : qui monte avec qui**
 
 - `066` l'Einsatzleitung demande quels chantiers valent la question du covoiturage
 - `067` l'app recommande de faire monter ensemble ceux qui HABITENT ensemble
-- `068` Franck, qui habite Karlsruhe, n'est pas embarqué de force — et on dit pourquoi
+- `068` Fabian, qui habite Karlsruhe, n'est pas embarqué de force — et on dit pourquoi
 - `069` sans permis au dossier, le Fuhrpark ne peut pas affecter la voiture
-- `070` Anna saisit le permis de Daniel — l'affectation passe alors
-- `071` Daniel est prévenu par la cloche qu'il a la voiture
-- `072` le Fuhrpark retire la voiture à Daniel pour la donner à Teddy — Daniel l'apprend
+- `070` Anna saisit le permis de Dorian — l'affectation passe alors
+- `071` Dorian est prévenu par la cloche qu'il a la voiture
+- `072` le Fuhrpark retire la voiture à Dorian pour la donner à Timon — Dorian l'apprend
 - `073` une voiture AU GARAGE ne peut pas partir en covoiturage (§12)
 - `074` une voiture au TÜV expiré non plus — c'est une interdiction légale
-- `075` la Fahrt part avec la bonne voiture, et Teddy monte dedans
+- `075` la Fahrt part avec la bonne voiture, et Timon monte dedans
 - `076` une deuxième voiture vers le MÊME chantier exige un motif (Bloc 25)
 
 **③ 06 h 15 — le matériel quitte le Lager**
@@ -134,17 +134,17 @@
 - `082` le double scan dans les 10 secondes est reconnu et refusé (Bloc 19)
 - `083` une quantité différente, elle, passe tout de suite — ce n'est pas un double
 - `084` le stock du Lager baisse de ce qui est sorti
-- `085` le matériel DÉPOSÉ sur place attend l'accusé de Daniel — et il le donne
+- `085` le matériel DÉPOSÉ sur place attend l'accusé de Dorian — et il le donne
 - `085b` une remise en main propre n'attend AUCUN accusé — la confirmer n'a pas de sens
 - `086` le matériel transféré vers un AUTRE chantier garde ses deux bouts
 - `087` un transfert vers un chantier qui n'existe plus est refusé
 - `088` une sortie annulée rend le matériel — et l'écriture d'origine RESTE
 - `089` un storno SANS motif est refusé — il ne se défend pas devant un contrôleur
-- `090` le soir, Daniel rend le matériel avec photo — la Prüfung s'ouvre
+- `090` le soir, Dorian rend le matériel avec photo — la Prüfung s'ouvre
 
-**③ 12 h 00 — l'avance sur salaire de Teddy**
+**③ 12 h 00 — l'avance sur salaire de Timon**
 
-- `091` Teddy demande 300 € d'avance depuis son téléphone
+- `091` Timon demande 300 € d'avance depuis son téléphone
 - `092` la Verwaltung approuve — la demande passe en genehmigt
 - `093` le Lohn VOIT l'avance dans son onglet Abzüge (n°114)
 - `094` Lili coche « déduit au 15 » — et le bouton ne plante PAS (n°115)
@@ -193,7 +193,7 @@
 
 **④ le Kraftstoff — l'argent du carburant**
 
-- `120` Daniel demande du carburant pour son trajet
+- `120` Dorian demande du carburant pour son trajet
 - `121` le gestionnaire accepte — et DOIT écrire une note (documentation)
 - `122` avec la note, l'acceptation passe et libère le montant
 - `123` l'acceptation entre au Verlauf — qui a payé quoi, et quand
@@ -240,7 +240,7 @@
 - `148` une règle DÉSACTIVÉE fait retomber le Nachweis sur le taux du gabarit
 - `149` un contrat « ohne Zuschläge » voit ses heures, mais l'argent ne suit pas
 
-**⑤ le Stundenzettel de Daniel — août 2026**
+**⑤ le Stundenzettel de Dorian — août 2026**
 
 - `150` l'en-tête porte son nom, son mois et son contrat
 - `151` une ligne par jour travaillé, avec sa pause déduite

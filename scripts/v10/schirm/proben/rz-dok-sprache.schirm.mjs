@@ -63,7 +63,7 @@ const ROLLE = process.env.JOSAN_V10_DOK_ROLLE || "Verwaltung";
 const PROBE_SPRACHE = process.env.JOSAN_V10_DOK_SPRACHE || "fr";
 
 //  AUDIT DU 08.10.2026 (lot 2), relu dans App.jsx. Depuis le 12.09 (ordre de
-//  Wilfrid) la langue ne se règle plus au pied du tiroir mais dans la barre
+//  Proprietaire) la langue ne se règle plus au pied du tiroir mais dans la barre
 //  du haut, et depuis la clause 459 ce sélecteur est une JosanWahl
 //  (`<JosanWahl className="mbt-lang">`, options LANGS de i18n.js :
 //  « Deutsch », « Français », …). `select.lang-sel` et `select.mbt-lang`

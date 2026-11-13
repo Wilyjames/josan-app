@@ -36,6 +36,7 @@ import { clean, namensSchluessel } from "./format.js";
 import { funktionsCode, normFunktion } from "./funktionen.js";
 import { revDate, isoDay } from "./dates.js";
 import { isSakraFn } from "./lohn.js";
+import { istStorniert } from "./istStorniert.js";
 
 /** En dessous de trois semaines qui parlent, il n'y a pas d'habitude — il y
  *  a une coincidence. Le nombre est NOMME pour qu'un banc parle de lui et
@@ -70,6 +71,8 @@ function zeilenPerson(pd) {
  *  deux conditions pour un meme fait, c'est deux endroits ou il diverge. */
 function tagBesetzt(b, d) {
   const D = (b.days && b.days[d]) || {};
+  // FAUTE-A2-plan-12 : un jour annulé n'est pas une habitude (n°177).
+  if (istStorniert(D.status)) return false;
   return !!(clean(D.uhrzeit) || clean(D.kunde) || clean(D.anr) || clean(b.titles && b.titles[d]));
 }
 

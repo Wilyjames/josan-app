@@ -8,7 +8,7 @@
   "sondes": [
     {
       "nom": "rz-kein-wortbruch",
-      "origine": "Aucun écran ne coupe un mot en deux (ordre de Wilfrid du 13.09, capture « GESPERR / T FÜR / BÜP »)",
+      "origine": "Aucun écran ne coupe un mot en deux (ordre de Proprietaire du 13.09, capture « GESPERR / T FÜR / BÜP »)",
       "verdict": "VERT",
       "assertions": [
         {
@@ -651,7 +651,7 @@
   "anmeldung_im_fenster": {
     "ja": false,
     "code": "kein_couloir",
-    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Proprietaire (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
     "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)"
   },
   "profilwahl": {

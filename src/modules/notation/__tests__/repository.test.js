@@ -25,7 +25,7 @@ describe("bewertung", () => {
     await expect(notationRepository.bewertungHinzufuegen({ delta: -1 })).rejects.toThrow(/Mitarbeiter/);
   });
   // ============================================================
-  //  05.09.2026 — DÉCISION n°20 DE WILFRID (S65), ≠ recommandation :
+  //  05.09.2026 — DÉCISION n°20 DE PROPRIETAIRE (S65), ≠ recommandation :
   //  « le retard mesuré au check-in devient une PROPOSITION d'événement, la
   //  note ne bouge qu'après un OK humain, comme la Schuldfrage ».
   //  Ces deux clauses épinglaient l'écriture directe. Elles ne se désarment
@@ -58,7 +58,7 @@ describe("bewertung", () => {
   });
 });
 
-// DÉCISION 08.08.2026 (Wilfrid) : « on doit manuellement trancher si c'est
+// DÉCISION 08.08.2026 (Proprietaire) : « on doit manuellement trancher si c'est
 // notre Mitarbeiter qui a eu tort et dans ce cas sa note diminue. » Ces
 // trois cas encodaient l'ancienne règle — nommer quelqu'un le punissait.
 // Le détail de la nouvelle règle est prouvé dans schuldfrage.test.js.

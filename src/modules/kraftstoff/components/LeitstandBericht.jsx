@@ -15,8 +15,13 @@ const PERIODEN_UI = [["tag", "Tag"], ["woche", "Woche"], ["monat", "Monat"], ["j
 
 function Kpi({ l, v, sub, c }) {
   return (
-    <div className="kpi"><div className="ka" style={{ background: c || C.ink }} />
-      <div className="kpi-row"><div className="kv" style={{ color: c || C.ink }}>{v}</div></div>
+    <div className="kpi"><div className="ka" style={{ background: c || "var(--tinte)" }} />
+      {/* W9-CONTRASTE, famille 5 : plus de teinte en ligne sur le chiffre.
+          `c` vient de la palette CLAIRE et battait [data-theme=dark] :
+          mesure 2,29:1 sur la surface sombre. La feuille dit deja
+          `.kpi .kv{color:var(--tinte)}` ; le repere de couleur reste la
+          barre `.ka`, juste au-dessus. */}
+    <div className="kpi-row"><div className="kv">{v}</div></div>
       <div className="kl">{l}</div>
       {sub && <div className="kl" style={{ marginTop: 2 }}>{sub}</div>}
     </div>

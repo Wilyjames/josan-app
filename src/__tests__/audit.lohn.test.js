@@ -8,7 +8,7 @@
 //    Schicht planifié → confirmé (ou non) → effectué (ou non) → heures →
 //    majorations → carburant retenu → total du mois → export.
 //
-//  Deux règles décidées par Wilfrid encadrent tout :
+//  Deux règles décidées par Proprietaire encadrent tout :
 //   · « s'il ne confirme pas, RIEN ne se calcule à son nom » — une Schicht non
 //     confirmée ne doit produire aucun euro ;
 //   · une Schicht constatée NON effectuée ne doit rien produire non plus,

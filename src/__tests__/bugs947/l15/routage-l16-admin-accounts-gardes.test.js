@@ -107,7 +107,7 @@ describe("routage L16 — admin-accounts, les six gardes", () => {
   it("ce qui N'A PAS ete tranche a l'aveugle est reste tel quel", () => {
     // L16 range « une Chefin peut creer un Master » dans « A TRANCHER, pas a
     // corriger a l'aveugle » : la passe 2 avait classe « chefin vs master »
-    // dans ses REJETEES (roles egaux par conception). Tant que Wilfrid n'a
+    // dans ses REJETEES (roles egaux par conception). Tant que Proprietaire n'a
     // pas tranche, `ALLOWED` garde `master` et `isAdmin` garde `chefin` — y
     // toucher serait decider a sa place.
     expect(SRC).toContain('"master", "chefin", "teamleiter"');

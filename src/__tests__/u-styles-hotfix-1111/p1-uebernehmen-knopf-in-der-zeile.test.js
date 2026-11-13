@@ -1,4 +1,4 @@
-// HOTFIX TEAM CSS (ordre de Wilfrid, 11.11 : « hotfix css Team dispo (computer et tel) c'est une catastrophe ») — point 1.
+// HOTFIX TEAM CSS (ordre de Proprietaire, 11.11 : « hotfix css Team dispo (computer et tel) c'est une catastrophe ») — point 1.
 // ============================================================
 //  Team › Aufgaben : le bouton « Für meine Abteilung übernehmen » (KommRubriken.jsx:158,
 //  `button.btn.sm.pri` frère direct de `button.row.au-prow` dans

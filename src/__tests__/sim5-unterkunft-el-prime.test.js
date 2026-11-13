@@ -1,7 +1,7 @@
 // ============================================================
 //  SIM5 · lot t9-unterkunft-el-prime — L'EINSATZLEITER COCHE, ET SON COCHER PRIME.
 //
-//  ORDRE DE WILFRID, 24.10.2026 (correction du concept du 22.10) :
+//  ORDRE DE PROPRIETAIRE, 24.10.2026 (correction du concept du 22.10) :
 //  « pour le module Unterkunft, tout doit d'abord passer par l'Einsatzleiter
 //    et le Wochenplan. C'est l'Einsatzleiter qui indique EN COCHANT
 //    "Unterkunft" qui a droit à l'Unterkunft ou pas — une simple case à
@@ -93,7 +93,7 @@ const MARKE = { baustelle: BAUSTELLE, mitarbeiterId: MANN.maId, mitarbeiterName:
 const DOSSIER = { id: "e1", wahl: "unterkunft", schritt: "bedarf_bestaetigt", baustelle: BAUSTELLE,
   mitarbeiterId: MANN.maId, mitarbeiterName: MANN.name, von: "2026-11-02", bis: "2026-11-06" };
 
-describe("SIM5 · t9 — l'Einsatzleiter coche l'Unterkunft, et son cocher prime (Wilfrid, 24.10)", () => {
+describe("SIM5 · t9 — l'Einsatzleiter coche l'Unterkunft, et son cocher prime (Proprietaire, 24.10)", () => {
   it("① la case de l'Einsatzleiter existe : un magasin, une règle, et la case DANS le Kasten", async () => {
     const em = await marke();
     expect(em, "src/modules/unterkunft/elMarke.js manque : aucun magasin pour la case de l'Einsatzleiter — il n'a AUCUN geste pour dire qui a droit à l'Unterkunft")
@@ -199,7 +199,7 @@ describe("SIM5 · t9 — l'Einsatzleiter coche l'Unterkunft, et son cocher prime
     //  RE-VISÉE DU 24.10.2026 — LE COCHER NE PEINT PLUS LE PLAN.
     //
     //  Cette clause exigeait une puce ROUGE pour « coché mais pas logé »
-    //  (`fehlt` + `berechtigt`). Le hotfix de Wilfrid du 24.10
+    //  (`fehlt` + `berechtigt`). Le hotfix de Proprietaire du 24.10
     //  (`hotfix-uk-jeton-manuell`, posé en production à 13:35 UTC, Version ID
     //  813b1a8f-6c4a-43f4-9e11-b1a4906fa4d8) décide l'inverse : `ukPlanAnzeige`
     //  ne peint QUE `vorhanden` et `andere_baustelle` avec un nom d'Unterkunft
@@ -215,7 +215,7 @@ describe("SIM5 · t9 — l'Einsatzleiter coche l'Unterkunft, et son cocher prime
     //  rouge. C'est précisément le symptôme que le hotfix a été posé pour
     //  supprimer — « la maison rouge dérivée disparaît du plan ».
     //
-    //  Les deux clauses sont de Wilfrid et elles se contredisaient ; la plus
+    //  Les deux clauses sont de Proprietaire et elles se contredisaient ; la plus
     //  récente et la plus nommée gagne. Ce qui n'est PAS touché : le vert et
     //  l'ambre, qui viennent d'un lit RÉEL (`uh`) et non d'une présomption,
     //  et le refus de peindre sur une présomption, que cette clause disait
@@ -351,7 +351,7 @@ describe("SIM5 · t9 — l'Einsatzleiter coche l'Unterkunft, et son cocher prime
     expect(leer.geschlossen).toEqual([]);
 
     // LA CASE SE MONTRE COCHÉE SANS AUCUNE MARQUE quand l'Unterkunftmanager a
-    // freigegeben SEUL — une case, un fait (Wilfrid, 24.10). Et la décocher
+    // freigegeben SEUL — une case, un fait (Proprietaire, 24.10). Et la décocher
     // clôt SON dossier et le prévient, exactement comme la sienne.
     const pb = await charger("../modules/unterkunft/planBedarf.js");
     const vomManager = await pb.bedarfMelden({ repo: entscheidungRepo, dossier: await dossierVomPlan(), akteur: "Unterkunft" });

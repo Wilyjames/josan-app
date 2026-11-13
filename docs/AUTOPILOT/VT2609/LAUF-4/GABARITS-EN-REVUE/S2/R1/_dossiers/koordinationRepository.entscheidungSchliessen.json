@@ -37,7 +37,7 @@
    "besitzer": "kraftstoff",
    "text": "Tankbeleg fehlt",
    "grund": "Beleg liegt vor, die Quittung vom 24.11. ist nachgereicht",
-   "wer": "Wilfrid Nya",
+   "wer": "Proprietaire",
    "ziel": "fuel",
    "basis": {
     "art": "rest",
@@ -61,7 +61,7 @@
     }
    ]
   },
-  "text": "Wilfrid Nya : une décision nommée au registre entscheidungen de state:koordination : un fait de la file est clos avec son motif (id, grund, wer, regel, besitzer) (koordinationRepository.entscheidungSchliessen), passage du geste"
+  "text": "Proprietaire : une décision nommée au registre entscheidungen de state:koordination : un fait de la file est clos avec son motif (id, grund, wer, regel, besitzer) (koordinationRepository.entscheidungSchliessen), passage du geste"
  },
  "varianten": [
   {

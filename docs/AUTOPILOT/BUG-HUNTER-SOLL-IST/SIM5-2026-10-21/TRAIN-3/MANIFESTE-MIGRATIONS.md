@@ -25,7 +25,7 @@ classement lexicographique de Supabase suffit, aucune ne se déplace à la main)
 | 4 | `20261022224000_sim5_push_probe_geht_sofort.sql` | O4 | `push_probe_anfordern` : l'essai part tout de suite | `create or replace function` |
 | 5 | `20261022233000_istzeiten_azk_sonderfall_schreibmatrix.sql` | Istzeiten | `app_state_schreibmatrix` += (`state:azkkorrektur`, lohn), (`state:lohnsonderfall`, lohn) | `insert … on conflict do nothing` |
 | 6 | `20261023000000_sim5_ein_gleicher_hinweis_schreibt_sich_einmal.sql` | O4 | `notification_upsert` : une seule règle de longueur, idempotence sur le sens | `create or replace function` |
-| 7 | `20261023001500_sim5_o6_nachfassen_in_der_rechtematrix.sql` — **POSÉE, mot de Wilfrid du 23.10** | O6 | `app_state_schreibmatrix` += (`state:nachfassen`, nachfassen) ; `app_state_bereich_standard` += nachfassen × (master, chefin, qm) | `insert … on conflict do nothing` |
+| 7 | `20261023001500_sim5_o6_nachfassen_in_der_rechtematrix.sql` — **POSÉE, mot de Proprietaire du 23.10** | O6 | `app_state_schreibmatrix` += (`state:nachfassen`, nachfassen) ; `app_state_bereich_standard` += nachfassen × (master, chefin, qm) | `insert … on conflict do nothing` |
 
 **Toutes rejouables.** Les cinq d'O4 : `create or replace` ou retrait de contrainte, rejoués
 deux fois de suite sans changement (banc `sim5-o4-migrationen-zweimal-pglite.test.js` 10/10,
@@ -39,17 +39,17 @@ sont indépendantes de toutes les autres.
 
 **Pourquoi les deux migrations de matrice sont NÉCESSAIRES à la pose du code :** sans elles, la
 porte REST refuse ce que l'écran propose — au Lohnbüro les deux réglages de paie (ordres de
-Wilfrid du 22.10, 15 h 05 et 23 h), au QM le seul geste d'écriture que Wilfrid lui donne
+Proprietaire du 22.10, 15 h 05 et 23 h), au QM le seul geste d'écriture que Proprietaire lui donne
 (« Nachfassen », 22.10, 21 h 05). Le banc l15 (josan-v2-001, clause ⑥ « le semis ne peut pas
 dériver du code ») les garde. **Le code du train 3 et ces deux migrations se posent ensemble.**
 
 ## 2. La fonction Edge modifiée — SE DÉPLOIE AVEC LE TRAIN (tranché par la principale, 23.10)
 
 `supabase/functions/notify/index.ts` — O4, **`78d7f7bc8`** (ABW-NOTIF-FZ-TUEV-DOPPELT-01) :
-`slice(0,120)` → `slice(0,160)`, +11/−1. Elle fait partie du correctif push de Wilfrid : la
+`slice(0,120)` → `slice(0,160)`, +11/−1. Elle fait partie du correctif push de Proprietaire : la
 laisser hors ligne serait une pose à moitié.
 - **Pose** : `supabase functions deploy notify --project-ref sbiwnyrmfroabvnbjslj`, par le
-  terminal de Wilfrid, APRÈS les migrations du staging ; preuve par la ligne S1-ma (un push
+  terminal de Proprietaire, APRÈS les migrations du staging ; preuve par la ligne S1-ma (un push
   d'essai arrive) ; puis production avec le reste.
 - **Retour en arrière** : redéployer la version précédente, celle du train 2 =
   **`899106f12`** (dernier commit qui touche ce fichier avant `78d7f7bc8`, identique à
@@ -59,7 +59,7 @@ laisser hors ligne serait une pose à moitié.
 ## 3. L'ordre de pose proposé (§0 bis, 22.10, 22 h 43)
 
 1. `deploy` du build du train 3 sur le staging ; octets et md5 du build servi = build local.
-2. Les SEPT migrations, **dans l'ordre ci-dessus**, sur le staging ; relevé après chacune (la n° 7 sur le mot de Wilfrid, §4).
+2. Les SEPT migrations, **dans l'ordre ci-dessus**, sur le staging ; relevé après chacune (la n° 7 sur le mot de Proprietaire, §4).
 3. `notify` sur le staging (`supabase functions deploy notify --project-ref sbiwnyrmfroabvnbjslj`), preuve par S1-ma.
 4. Mesures d'écran des ordres que le train porte (lignes de mesure).
 5. Production, à l'identique : build, sept migrations, `notify`, sondes REST/auth/CPU,
@@ -99,18 +99,18 @@ chaque occurrence lue :
 | 6 · `20261023000000` | — | — | — (`security definer`, comme avant) | **libre** |
 | 7 · `20261023001500` (O6) | — | — | `app_state_bereich_standard` += `nachfassen` × (master, chefin, **qm**) : **UN DOMAINE D'ÉCRITURE NEUF DONNÉ AU PROFIL QM côté serveur** (miroir de roles.js `SCHREIB_BEREICHE.nachfassen`, déjà au code) | **TOUCHE UN DROIT DE PROFIL** |
 
-**MOT DE WILFRID (23.10, 03 h 58 Berlin, ses mots, CONSIGNES §0 bis kampagne 7e3542f45) : « Oui, le QM peut écrire un Nachfassen pour pointer une demande qui traîne : pose la migration n° 7 avec le train 3. » → n° 7 POSÉE avec le train 3**, staging d'abord, avec les six autres et `notify`. L'ordre du 22.10 21 h 05 reste entier : le QM pointe, il ne décide rien (aucun accord, refus ni validation).
+**MOT DE PROPRIETAIRE (23.10, 03 h 58 Berlin, ses mots, CONSIGNES §0 bis kampagne 7e3542f45) : « Oui, le QM peut écrire un Nachfassen pour pointer une demande qui traîne : pose la migration n° 7 avec le train 3. » → n° 7 POSÉE avec le train 3**, staging d'abord, avec les six autres et `notify`. L'ordre du 22.10 21 h 05 reste entier : le QM pointe, il ne décide rien (aucun accord, refus ni validation).
 
-*Historique, gardé tel quel :* la principale l'avait d'abord RETENUE (« mot de Wilfrid, poser seule ensuite »).
-Elle donne un domaine d'écriture neuf à un profil : c'est la réserve de Wilfrid. La principale lui pose la
+*Historique, gardé tel quel :* la principale l'avait d'abord RETENUE (« mot de Proprietaire, poser seule ensuite »).
+Elle donne un domaine d'écriture neuf à un profil : c'est la réserve de Proprietaire. La principale lui pose la
 question. **Le train 3 se pose sans elle : n° 1 à 6 + `notify`, staging d'abord.** Tant qu'elle n'est pas
 posée, le geste « Nachfassen » est refusé côté REST — c'est propre, le bouton n'est pas encore à l'écran.
 
-**Contexte, tel que relevé avant la décision :** la n° 7 attend le mot de Wilfrid. Elle porte
-pourtant un ordre de Wilfrid (22.10, 21 h 05, ses mots : « nn il ne decident rien mais il dois
+**Contexte, tel que relevé avant la décision :** la n° 7 attend le mot de Proprietaire. Elle porte
+pourtant un ordre de Proprietaire (22.10, 21 h 05, ses mots : « nn il ne decident rien mais il dois
 lire pour pouvoir voir ce qui n a pas ete vite repondu et pointer cela pour que ca soit
 rapidemnt fait », CONSIGNES §0 bis l.278). La décision de la poser sur ce mot ou d'attendre un
-mot neuf revient à la principale et à Wilfrid, pas au coordinateur. **Sans la n° 7, le geste
+mot neuf revient à la principale et à Proprietaire, pas au coordinateur. **Sans la n° 7, le geste
 « Nachfassen » du QM est refusé par la porte REST** (banc l15 ⑥) : le code se pose, le
 bouton n'existe d'ailleurs pas encore à l'écran (décision d'ancre `qmcockpit.nachfassen` :
 « ancre à poser, aucun appelant hors bancs »). Rien d'autre ne dépend d'elle.

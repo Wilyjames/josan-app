@@ -484,7 +484,7 @@ const _dateienRepositoryRoh = {
     // n°158 : une écriture sans témoin est une faute. Le dépôt portait son
     // auteur (`von`) et son heure (`ts`) ; le RETRAIT ne disait personne —
     // quand une photo de chantier disparaissait, plus rien dans l'application
-    // ne nommait qui l'avait retirée (R21 A13, Q37 ; Wilfrid : « bug franc,
+    // ne nommait qui l'avait retirée (R21 A13, Q37 ; Proprietaire : « bug franc,
     // réparer comme la recommandation de la page des 59 »).
     // 16.10.2026 · BUGS-947 S102-1 — LE JOURNAL POUVAIT EMPORTER LA PHOTO
     // AVEC LUI. Cet appel etait le SEUL `logEreignis` nu de ce fichier : ses

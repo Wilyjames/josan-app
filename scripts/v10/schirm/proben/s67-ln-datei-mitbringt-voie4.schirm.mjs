@@ -1,7 +1,7 @@
 // ============================================================
 //  05.09.2026 — S67 · « Der LN, der seine Datei mitbringt » (voie4, JOUE).
 //
-//  Le recit fait deposer la photo par le Mitarbeiter (Daniel Hebinger),
+//  Le recit fait deposer la photo par le Mitarbeiter (Dorian Hellmann),
 //  hors ligne. Aucune SECONDE identite Supabase (p-rolle-mitarbeiter,
 //  temoin unique de la campagne) n'a pu etre ouverte dans le budget de
 //  cette voie SANS risquer la session master pour S66/S70 du meme lot

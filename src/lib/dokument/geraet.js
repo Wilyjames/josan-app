@@ -159,7 +159,7 @@ export async function pdfAnsehen(datei, { breite = 1200 } = {}) {
 // ------------------------------------------------------------
 //  08.10.2026 · Wortlaut 475 — LA FEUILLE SE REPEINT À L'ÉCHELLE DU LECTEUR.
 //  « Au moment de la signature le sakra comme le bauüberwacher doivent
-//  pouvoir voir le leistungsnachweis dans toute sa taille » (Wilfrid).
+//  pouvoir voir le leistungsnachweis dans toute sa taille » (Proprietaire).
 //
 //  `pdfAnsehen` peint chaque page UNE fois, à 1 200 pixels : assez pour une
 //  vignette, flou dès qu'on agrandit une ligne au doigt. Le lecteur plein

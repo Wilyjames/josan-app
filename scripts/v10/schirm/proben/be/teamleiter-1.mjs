@@ -1157,7 +1157,7 @@ async function verlaufSpurLesen(page, o, titel) {
 
 // ============================================================
 //  24.09.2026 — LE SEMOIR « aufgabe-gestern » (DECISION N°30 DU PUPITRE,
-//  ENTSCHEIDUNG_30 de teamleiter-2.mjs, TRANCHEE PAR WILFRID LE 24.09).
+//  ENTSCHEIDUNG_30 de teamleiter-2.mjs, TRANCHEE PAR PROPRIETAIRE LE 24.09).
 //
 //  LA PANNE. be-lauf pose l horloge de la page a `${TAG}T10:00:00+02:00` a
 //  CHAQUE lancement — la meme pour poser une Aufgabe et pour la relire.
@@ -1168,7 +1168,7 @@ async function verlaufSpurLesen(page, o, titel) {
 //  simulee). Dans un seul lancement, l age est toujours nul : la regle ne se
 //  franchit jamais, quel que soit ce que la recette ecrirait.
 //
-//  LA REPARATION, DECIDEE PAR WILFRID : semer la tache sous une horloge
+//  LA REPARATION, DECIDEE PAR PROPRIETAIRE : semer la tache sous une horloge
 //  ANTERIEURE. BE-SEMOIRE.json porte sur cette entree un champ optionnel
 //  « uhr » (2026-10-06T08:00:00+02:00, 26 h avant l horloge normale du
 //  07.10 10:00) ; be-treiben.mjs (saatSpielen) le relaie a

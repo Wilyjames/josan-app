@@ -1,4 +1,4 @@
-// cs4n (09.11.2026, Wilfrid) — l'accord partiel (`fahrtenFreigegeben`) est au
+// cs4n (09.11.2026, Proprietaire) — l'accord partiel (`fahrtenFreigegeben`) est au
 // Manager seul. MESURÉ : AUCUNE MIGRATION N'EST NÉCESSAIRE (le 110800 réservé
 // est rendu). La règle d'écriture du MA (app_state_ma_schreibregel
 // state:fuelreq, 035900/050000) ne lui laisse, sur une demande déposée, que le

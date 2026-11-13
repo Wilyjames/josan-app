@@ -210,7 +210,7 @@ export function konstateUebersicht(konstate) {
   for (const k of liste) nachArt[k.art] = (nachArt[k.art] || 0) + 1;
   const neueste = liste.slice().sort((a, b) => String(b.am || "").localeCompare(String(a.am || "")));
   const stufe = schlimmsteStufe(liste.map((k) => KONSTAT_STUFE[k.art] || STUFE.WARN));
-  // La somme des ecarts de paie — le chiffre que Wilfrid demande en premier.
+  // La somme des ecarts de paie — le chiffre que Proprietaire demande en premier.
   const centSumme = Math.round(liste.filter((k) => k.art === "lohn_cent")
     .reduce((s, k) => s + Math.abs(+k.diff || 0), 0) * 100) / 100;
   return { gesamt: liste.length, nachArt, neueste, stufe, centSumme,

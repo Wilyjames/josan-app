@@ -1,7 +1,7 @@
 // ============================================================
 //  baustellenOrt — L'ADRESSE D'UN CHANTIER, EN UN SEUL ENDROIT.
 //
-//  ORDRE DE WILFRID du 11.11.2026 (12:05Z et 12:15Z, HOTFIX-FLOTTE), §3 de la
+//  ORDRE DE PROPRIETAIRE du 11.11.2026 (12:05Z et 12:15Z, HOTFIX-FLOTTE), §3 de la
 //  spec : « Partout (Fuhrpark, Kraftstoff, Unterkunft, Fahrgemeinschaft,
 //  distances), l'adresse du chantier est celle du Treffpunkt de ce chantier …
 //  UNE SEULE fonction centrale pour tous les modules … Elle prend le
@@ -197,7 +197,7 @@ async function treffpunktAufloesen(tp, deps) {
 }
 
 /**
- *  L'ADRESSE D'UN CHANTIER. Ordre de Wilfrid §3 : le Treffpunkt du JOUR, sinon
+ *  L'ADRESSE D'UN CHANTIER. Ordre de Proprietaire §3 : le Treffpunkt du JOUR, sinon
  *  celui de la BAUSTELLE, sinon l'adresse de BASE — et la source est toujours
  *  marquée.
  *

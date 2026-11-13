@@ -17,7 +17,7 @@
 //      sinon (y compris un geste jamais mesuré : le compter mort inventerait
 //      un défaut — c'est l'outil lui-même qui le dit en tête) ;
 //   ② le registre signé est APPEND-ONLY au schéma : `sorties` s'ajoute,
-//      `historique` et `unterschrift_wilfrid` traversent intacts, un tour
+//      `historique` et `unterschrift_proprietaire` traversent intacts, un tour
 //      sans rien à sortir ne perd pas la preuve d'un tour d'avant (la faute
 //      réelle du 13.10, commise presque, qu'un essai manuel avait trouvée
 //      avant qu'elle n'atteigne le registre) ;
@@ -73,7 +73,7 @@ const ecrireJour = (gesten) => writeFileSync(join(drehbuchDir, `${TAG}.v3.json`)
 const ecrireListe = (extra) => writeFileSync(listePfad, JSON.stringify({
   titel: "DOUBLURE pour le banc", regel: "même règle que le registre réel",
   quelle: "liesDrehbuch sur la tête courante ; mort = banc.spielbar ET ecran.spielbar faux",
-  unterschrift_wilfrid: { am: "2026-10-12", wortlaut: "le reste tu decides selon ton vorschlag" },
+  unterschrift_proprietaire: { am: "2026-10-12", wortlaut: "le reste tu decides selon ton vorschlag" },
   summe: { gesten: 0, gestenMorts: 0, elemente: (extra.elemente || []).length, sorten: {} },
   elemente: [], sorties: [],
   ...extra,
@@ -190,19 +190,19 @@ describe("porte6-maigrir · ④ construireMiseAJour est APPEND-ONLY au schéma d
   const baseListe = () => ({
     titel: "t", regel: "r",
     historique: [{ quand: "2026-10-12", quoi: "écrasement par un autre lot", corrige_par: "M7" }],
-    unterschrift_wilfrid: { am: "2026-10-12", wortlaut: "le reste tu decides selon ton vorschlag" },
+    unterschrift_proprietaire: { am: "2026-10-12", wortlaut: "le reste tu decides selon ton vorschlag" },
     quelle: "q",
     summe: { gesten: 100, gestenMorts: 10, elemente: 2, sorten: { "tor": 1, "funktion": 1 } },
     elemente: [{ element: "tor:g", motif: "m" }, { element: "funktion:h", motif: "m" }],
     sorties: [{ quand: "2026-10-13", elements: [{ element: "schirm-p5:ancien", motif: "m", preuve_sortie: "p" }] }],
   });
 
-  it("rien à sortir : sorties, historique et unterschrift_wilfrid traversent À L'IDENTIQUE", () => {
+  it("rien à sortir : sorties, historique et unterschrift_proprietaire traversent À L'IDENTIQUE", () => {
     const liste = baseListe();
     const neu = construireMiseAJour({ liste, restent: liste.elemente, sortent: [], gestenTotal: 100, gestenMorts: 10, jour: "2026-10-14" });
     expect(neu.sorties).toEqual(liste.sorties);            // RIEN effacé, rien ajouté
     expect(neu.historique).toEqual(liste.historique);      // traverse par ...liste
-    expect(neu.unterschrift_wilfrid).toEqual(liste.unterschrift_wilfrid);
+    expect(neu.unterschrift_proprietaire).toEqual(liste.unterschrift_proprietaire);
     expect(neu.elemente).toEqual(liste.elemente);
   });
 
@@ -251,7 +251,7 @@ describe("porte6-maigrir · ④ construireMiseAJour est APPEND-ONLY au schéma d
 //  chaque retrait futur — aucun effort de plus que ce que le tour fait déjà.
 //  Il ne doit JAMAIS avoir besoin de monter : si `summe.elemente` dépasse
 //  cette ligne, c'est qu'un ajout a eu lieu SANS passer par ce banc — exactement
-//  le cas qu'une nouvelle signature de Wilfrid devrait accompagner. Ce banc
+//  le cas qu'une nouvelle signature de Proprietaire devrait accompagner. Ce banc
 //  ne juge pas si une telle signature existe (il n'a pas de lecteur de
 //  signature datée dans ce schéma) ; il NOMME le fait et laisse la
 //  coordination juger, au lieu de laisser le dépassement passer en silence.

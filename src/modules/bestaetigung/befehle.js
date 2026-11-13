@@ -110,7 +110,7 @@ export const schichtBestaetigen = befehlDefinieren("schichtBestaetigen", {
   //  s'écrit, le Verlauf le note (`recht-geaendert:bestaetigung`)… et aucune
   //  porte ne le relit. Le Teamleiter restait refusé après le F5 — un droit
   //  accordé n'ouvrait rien, et le retrait du droit n'enlevait rien non plus.
-  //  C'est EXACTEMENT le défaut que Wilfrid a tranché le 02.09 pour le
+  //  C'est EXACTEMENT le défaut que Proprietaire a tranché le 02.09 pour le
   //  domaine `abschluss` (MonatsAbschluss.jsx l.83-89 : « elle rendait la
   //  matrice réglable pour rien ») ; il vivait encore ici.
   //
@@ -127,7 +127,7 @@ export const schichtBestaetigen = befehlDefinieren("schichtBestaetigen", {
   },
 
   // ② Ce que le métier interdit, quel que soit le profil.
-  pruefen: ({ einsatz, week, status, grund, quelle, stellvertretend, erfasstVon }) => {
+  pruefen: async ({ einsatz, week, status, grund, quelle, stellvertretend, erfasstVon }) => {
     if (!week || !einsatz) return tt("Schicht oder Woche fehlt");
     if (!STATI.includes(status)) return tt("Unbekannte Antwort");
     // Un refus fait passer la relance au niveau `ersatz` : l'Einsatzleitung
@@ -157,7 +157,7 @@ export const schichtBestaetigen = befehlDefinieren("schichtBestaetigen", {
       if (!clean(erfasstVon))
         return tt("Wer trägt nach? Eine stellvertretende Bestätigung braucht den Namen der Einsatzleitung");
       const rFehler = rueckwirkendFehler({ istEinsatzleiter: true, grund, quelle });
-      if (rFehler) return tt(rFehler);
+      if (rFehler) return tt(rFehler); const { abschlussRepository } = await import("../abschluss/repository.js"); const mon = monthKey(dayDate(week.monday, einsatz.tag)); if (mon && await abschlussRepository.istGeschlossen(mon)) return tt("Monat abgeschlossen: keine Änderung mehr möglich.");   // AUDIT2-1113 A2-gestes-03 : la procuration ne rouvre pas un mois clos
     }
     // §3.4 : après la fin de la Schicht, le Mitarbeiter ne répond plus
     // lui-même — seule l'Einsatzleitung inscrit, et elle passe par le
@@ -211,7 +211,7 @@ export const wocheBestaetigen = befehlDefinieren("wocheBestaetigen", {
   pruefen: ({ week, name, faellige }) => {
     if (!week || !clean(name)) return tt("Woche oder Name fehlt");
     if (!(faellige || []).length) return tt("nichts zu bestätigen");
-    // 02.09.2026 — décision de Wilfrid, les 245 : la porte de la SEMAINE dit
+    // 02.09.2026 — décision de Proprietaire, les 245 : la porte de la SEMAINE dit
     // le §3.4 comme la porte unitaire (l.74-78). Ce que cela remplace : « ici
     // on ne vérifie que — la liste est-elle vide ? », la règle rétroactive
     // étant laissée au seul hook React. Le Mitarbeiter ne signe pas lui-même
@@ -316,7 +316,7 @@ export const rueckmeldungValidieren = befehlDefinieren("rueckmeldungValidieren",
 
 // ------------------------------------------------------------
 //  12.10.2026 — rueckmeldungZuruecknehmen : le chemin retour d'une décision
-//  de l'Einsatzleitung (Wilfrid : « le chemin retour doit pouvoir se faire »).
+//  de l'Einsatzleitung (Proprietaire : « le chemin retour doit pouvoir se faire »).
 //  Même domaine que valider : qui décide peut revenir sur sa décision.
 // ------------------------------------------------------------
 export const rueckmeldungZuruecknehmen = befehlDefinieren("rueckmeldungZuruecknehmen", {
@@ -362,7 +362,7 @@ export { wKey };
 // ------------------------------------------------------------
 //  HOTFIX 10.11.2026 — ablehnungKorrigieren : UNE ABLEHNUNG SE CORRIGE.
 //
-//  Wilfrid, mot pour mot : « lorsque quelqu'un a abgelehnt une Schicht dans
+//  Proprietaire, mot pour mot : « lorsque quelqu'un a abgelehnt une Schicht dans
 //  son app et après est quand même allé travailler, ce n'est plus possible par
 //  l'Einsatzleiter de corriger son Ablehnung, et quand on clique qu'il a
 //  durchgeführt la Schicht ses heures ne sont pas comptées ».

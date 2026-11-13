@@ -1,4 +1,4 @@
-// lv-lose L4 (09.11.2026, Wilfrid) — la cloche LV sur les VRAIES clés :
+// lv-lose L4 (09.11.2026, Proprietaire) — la cloche LV sur les VRAIES clés :
 // state:projekte + state:rechnreg + state:rechnungzuordnung → lvAlarme →
 // cloche posée chez Projektmanager et GF ; Nachtrag genehmigt (Menge-NT) →
 // la cloche est rangée. Données inventées.

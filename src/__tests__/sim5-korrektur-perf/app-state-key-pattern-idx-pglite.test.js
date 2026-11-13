@@ -3,7 +3,7 @@
 //  trou, prouvé sur sa vraie cause (la collation), pas sur une coïncidence
 //  de PGlite.
 //
-//  Point 15 de l'ordre de Wilfrid (23.10 04 h 43). Requête mesurée au
+//  Point 15 de l'ordre de Proprietaire (23.10 04 h 43). Requête mesurée au
 //  staging par la coordination principale (pg_stat_statements, lecture
 //  seule — je n'ai AUCUN accès staging) :
 //    select key,value from app_state where key like $1 order by key asc

@@ -42,7 +42,7 @@
 //    · `blockierend` — `true`, `false`, ou `null` quand personne ne l'a
 //      décidé. Le §16 (« Obligations : nommer les autorités, échéances,
 //      exigences bloquantes et exceptions autorisées ») en fait une décision de
-//      Wilfrid : un `false` posé à sa place serait un jugement que personne n'a
+//      Proprietaire : un `false` posé à sa place serait un jugement que personne n'a
 //      rendu. Seul le régime de blocage des documents est DÉCIDÉ dans l'app
 //      (`dokumentRegel`), et c'est le seul endroit où ce champ vaut `false`.
 //    · `frist` — `{ am, grund }` ou `null` avec son `fristGrund`. Un domaine
@@ -823,7 +823,7 @@ export function pflichtenFuer({ objekt = null, taetigkeit = null, zeitraum = nul
   };
 }
 
-/** Les champs que le §16 laisse à Wilfrid, comptés sur un résultat. L'écran et
+/** Les champs que le §16 laisse à Proprietaire, comptés sur un résultat. L'écran et
  *  l'Audit-Probe les montrent SÉPARÉMENT des faits : une autorité non nommée
  *  n'est pas un manquement, c'est une décision qui n'a pas été prise. */
 export function offeneEntscheidungen(ergebnis) {

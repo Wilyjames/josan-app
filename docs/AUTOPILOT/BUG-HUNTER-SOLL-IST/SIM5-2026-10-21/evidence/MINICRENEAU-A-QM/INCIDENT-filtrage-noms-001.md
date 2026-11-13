@@ -27,7 +27,7 @@ refus ni redirection — contraire à ma mesure précédente (créneau 11,
 22.10 20h46-20h50 UTC) où `/antr` redirigeait vers `/fuel` avec le refus
 « Diese Ansicht ist für dein Profil nicht freigegeben
 (Qualitätsmanagement) ». C'est donc une confirmation POSITIVE, à l'écran,
-du nouveau droit de lecture accordé par Wilfrid — pas une simple absence
+du nouveau droit de lecture accordé par Proprietaire — pas une simple absence
 de refus.
 
 **Pour la prochaine fois** : filtrer AVANT toute capture plein-écran d'un

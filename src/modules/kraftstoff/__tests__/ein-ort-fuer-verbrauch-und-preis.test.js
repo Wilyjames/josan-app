@@ -1,5 +1,5 @@
 // ============================================================
-//  27.10.2026 · ORDRE DE WILFRID — « rien ne doit être redondant » ; choix du
+//  27.10.2026 · ORDRE DE PROPRIETAIRE — « rien ne doit être redondant » ; choix du
 //  jour : « Module Carburant ». Verbrauch, Verbrauch Bus et Kraftstoffpreis
 //  se modifiaient à DEUX endroits : Kraftstoff › Auswertung › Woche (FuelSec,
 //  master/chefin/kraftstoff) et Stammdaten › PARAMETER. Le gestionnaire

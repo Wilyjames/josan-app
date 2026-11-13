@@ -1,5 +1,5 @@
 // ============================================================
-//  27.10.2026 — LISTE DES MODULES DE WILFRID, n°6 : le Gewinn d'une période,
+//  27.10.2026 — LISTE DES MODULES DE PROPRIETAIRE, n°6 : le Gewinn d'une période,
 //  tel que la Statistik le calcule, pour les écrans qui l'affichent sans être
 //  la Statistik (Kosten & Erlöse, le Cockpit). Mêmes entrées que la Statistik
 //  « Rentabilität je Baustelle » et le GF-Cockpit : `useStatistik` (coûts et

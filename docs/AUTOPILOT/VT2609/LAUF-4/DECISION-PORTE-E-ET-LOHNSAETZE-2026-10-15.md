@@ -17,7 +17,7 @@ de choisir, selon la règle « le boss tranche selon son Vorschlag » :
 - ① la lettre exige l'égalité, et la porte **n'est pas fermée** malgré le
   classement des 16 écarts ;
 - ② la porte exige qu'aucune différence ne soit un défaut, et le classement
-  (14 sol, 1 fait pour Wilfrid, **0 défaut d'app**) **la ferme**.
+  (14 sol, 1 fait pour Proprietaire, **0 défaut d'app**) **la ferme**.
 
 ### Le Wortlaut, lu à sa source
 
@@ -71,7 +71,7 @@ franchit pas en relisant son panneau.
 arrangeait tout le monde. Le Wortlaut dit « égale ». Il ne dit pas « n'a
 aucune différence inexpliquée ». **Un classement n'est pas une égalité**, et
 relire « égale » comme « expliqué » n'est pas une interprétation, c'est une
-réécriture déguisée en lecture. Wilfrid a posé la règle : **le Wortlaut fait
+réécriture déguisée en lecture. Proprietaire a posé la règle : **le Wortlaut fait
 foi.** La coordination cloud a eu raison de ne pas choisir seule ; j'aurais eu
 tort de choisir à sa place dans ce sens-là.
 
@@ -85,9 +85,9 @@ celle des 128 `erwartet` que j'ai tranchée ce matin.** Une attente écrite qui
 ne peut pas être vraie se retire ; elle ne se contourne pas et elle ne se
 subit pas. **Mais une attente se retire par celui à qui le texte appartient.**
 Les 128 vivaient dans un instrument, et un instrument est à moi. La porte E
-vit dans le concept, et **le concept est à Wilfrid**. Je n'y touche pas.
+vit dans le concept, et **le concept est à Proprietaire**. Je n'y touche pas.
 
-### Ce que je porte à Wilfrid — une question, pas une proposition déguisée
+### Ce que je porte à Proprietaire — une question, pas une proposition déguisée
 
 La clause satisfaisable que la mesure suggère, **et que je ne pose pas** :
 
@@ -109,7 +109,7 @@ inachevé de la colonne de gauche ferme la question de la colonne de droite** :
 E reste ouverte, quelle que soit la réponse au Wortlaut.
 
 **Conséquence d'ordonnancement, et c'est le seul gain pratique du jour :** la
-question de lettre **n'est plus urgente**. Elle n'interrompt pas Wilfrid
+question de lettre **n'est plus urgente**. Elle n'interrompt pas Proprietaire
 séparément, elle voyage avec le paquet de signature.
 
 ---
@@ -210,7 +210,7 @@ la passation.
 
 | Quoi | Chez qui | État |
 |---|---|---|
-| La question de lettre de la porte E | **Wilfrid**, avec le paquet de signature | rédigée ici, **non posée** |
+| La question de lettre de la porte E | **Proprietaire**, avec le paquet de signature | rédigée ici, **non posée** |
 | La moitié ORACLE du §12 décision 3 | K3 | routée par la coordination cloud |
 | La variante du sol : un montant du cahier contre Sol / B+ | à mesurer avant le jour 1 | **remplace** la « décision » des 15 taux |
 | Cloche et Lohnkosten (relevé M2 incohérent) | coordination cloud (M2 orpheline) | un relevé à corriger, pas un objet à traiter |

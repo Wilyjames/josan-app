@@ -1,5 +1,5 @@
 // ============================================================
-//  MA-13 · 09.11.2026 — TEAM MA EN PLEIN ÉCRAN, AU BUREAU (ordre de Wilfrid : « il faut également
+//  MA-13 · 09.11.2026 — TEAM MA EN PLEIN ÉCRAN, AU BUREAU (ordre de Proprietaire : « il faut également
 //  le vollbild modus… en vollbild ça doit être très très classe »). Le pendant, côté Mitarbeiter,
 //  de KommVollbild du Team Dispo — sans en recopier une ligne : les besoins diffèrent.
 //

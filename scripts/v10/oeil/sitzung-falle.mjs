@@ -3,7 +3,7 @@
 //
 //  Le defaut vivait sur le profil V10 par accident : un jeton reste sur
 //  le disque quand l'app ne pouvait plus s'en servir. On ne l'attend
-//  pas — on le POSE, sur un profil JETABLE, jamais sur celui de Wilfrid
+//  pas — on le POSE, sur un profil JETABLE, jamais sur celui de Proprietaire
 //  ni sur celui de la campagne.
 //
 //  LE PIEGE : un profil neuf recoit sur son disque une cle

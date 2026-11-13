@@ -27,7 +27,7 @@ export const probe = {
     if (navSt.ok) {
       await o.attendre(1500);
       const c = await corps(page);
-      const hommes = ["Kadir Yıldız", "Tomasz Wójcik", "Ionuț Marinescu", "Ayşe Demir", "Daniel Hebinger", "Marek Nowak"].filter((n) => c.includes(n));
+      const hommes = ["Kadir Yıldız", "Tomasz Wójcik", "Ionuț Marinescu", "Ayşe Demir", "Dorian Hellmann", "Marek Nowak"].filter((n) => c.includes(n));
       const chantiers = ["P-4101", "P-4102", "P-4103", "P-4104", "P-4105", "Hanau-Nord", "Offenbach Süd", "Frankfurt Ost", "Aschaffenburg Brücke"].filter((n) => c.includes(n));
       o.mesure("recon_hommes_presents", hommes);
       o.mesure("recon_chantiers_presents", chantiers);

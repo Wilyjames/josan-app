@@ -97,7 +97,7 @@ exigences « visibles » (la classe de trous du jour : mécanisme sans écran).
 
 | Vague | Résultat |
 |---|---|
-| Questions de Wilfrid (06.08) | 5 vrais manques trouvés → TOUS comblés : Übersicht Abwesenheiten (n°103), saisie ☎ bureau (n°103), panneau Absenz×Lohn (n°104), Steuerklasse → DATEV/CSV + libellés légaux (n°102), démarrage sans Excel (n°105) |
+| Questions de Proprietaire (06.08) | 5 vrais manques trouvés → TOUS comblés : Übersicht Abwesenheiten (n°103), saisie ☎ bureau (n°103), panneau Absenz×Lohn (n°104), Steuerklasse → DATEV/CSV + libellés légaux (n°102), démarrage sans Excel (n°105) |
 | Sondage d''ancres n°12-76 (13 exigences UI) | 13/13 présentes — n°16 (réclamation LN côté MA), n°22 (aperçu DateiVorschau), n°57 (LN multi-PDF `dateien[]`) confirmées après recherche élargie |
 | Formulaires-soupe / lignes-serpents | 0 restant (modules + App.jsx) après la 3e vague design |
 | Suite de tests | 2838 verts / 146 fichiers — chaînes inter-modules (szenario.30), recette 28, Nachweis charge maximale |

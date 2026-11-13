@@ -26,7 +26,7 @@
 // et `nw-material-add` ont quitté le panneau avec leurs gestes : le Kunde, la
 // Vorlage et les numéros se saisissent au Baustellenkasten (ancres
 // `kasten-auftrag.*`), le matériel se planifie au Kasten. Le même jour, sur la
-// parole de Wilfrid (« c est la bas que tu devais mettre les infos
+// parole de Proprietaire (« c est la bas que tu devais mettre les infos
 // complementaires »), ces champs reviennent au Schicht-Detail : la section
 // `nw-kasten` monte le bloc `kasten-auftrag`, et `nw-kunde`, `nw-auftragnehmer`
 // et `nw-kopf` (sa lecture seule) disparaissent avec lui.

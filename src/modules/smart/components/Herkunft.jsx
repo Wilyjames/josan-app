@@ -32,7 +32,7 @@ const STAND_WORT = Object.freeze({
 const datumZeit = (iso) => {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return String(iso);
-  try { return d.toLocaleString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }); } catch { return d.toISOString(); }
+  try { return d.toLocaleString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }); } catch { return d.toISOString(); }   // AUDIT2-1113 A2-outils-15 : l heure de la maison (Berlin), pas celle de l appareil
 };
 
 const zahlText = (z) => (z === null || z === undefined || !Number.isFinite(Number(z)) ? "—" : String(z));

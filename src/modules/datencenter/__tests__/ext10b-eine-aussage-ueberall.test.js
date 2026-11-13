@@ -15,7 +15,7 @@
 //
 //  CE QUE LA MESURE A TROUVÉ, ET CE QUI EST CORRIGÉ (deckungLage.js) :
 //   ② une cellule à DEUX fonctions : la porte exige les pièces des deux
-//     (décision de Wilfrid, 17.09), la couverture ne lisait que la première ;
+//     (décision de Proprietaire, 17.09), la couverture ne lisait que la première ;
 //   ③ une cellule SANS fonction : la porte juge les fonctions inscrites, la
 //     couverture ne jugeait que les Pflicht.
 //  Rouges sans `einsatzFunktionen`.
@@ -138,7 +138,7 @@ describe("EXT-10b · une seule affirmation, je Mitarbeiter × Funktion", () => {
   });
 
   it("④ la Frist est le premier Einsatz, l'échéance de la pièce voyage à part — et c'est celle de la porte", () => {
-    // HOTFIX SPERRE 10.11.2026 — décision du propriétaire (Wilfrid), mot pour mot : « La fonction SAS et Bahnerder et
+    // HOTFIX SPERRE 10.11.2026 — décision du propriétaire (Proprietaire), mot pour mot : « La fonction SAS et Bahnerder et
     // Helfer n'ont pas de Sperre sur le Bahnarzt et le Psycho. Donc, quand on va mettre la Sperre, ça ne doit pas être
     // un facteur bloquant pour ces trois fonctions-là. » Le Pflicht échu de m06 est de ceux-là : comme Helfer (200)
     // ni la porte ni la couverture ne le lèvent plus ; il se mesure donc comme BÜP (325), et le cas Helfer juste après.

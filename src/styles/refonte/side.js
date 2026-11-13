@@ -22,7 +22,7 @@ export const REFONTE_SIDE_CSS = `
 .side.no-print{--rf-nacht:#1B2537;--rf-nacht-hoch:#243049;--rf-nacht-linie:#2F3C57;--rf-nacht-tief:#15202F;--rf-nacht-text:#C9D1DC;--rf-nacht-leise:#8A97AB;--rf-nacht-etikett:color-mix(in srgb,var(--rf-nacht-text) 35%,var(--rf-nacht-leise));--rf-nacht-zahl:#DCE3EC;
  color:var(--rf-nacht-text);padding:18px 16px 16px;gap:18px}
 [data-theme=dark] .side.no-print{background:var(--navy)}
-.side.no-print,.side.no-print.open{border-radius:0}.side.no-print .side-brand{border-radius:0}   /* 06.11.2026, Wilfrid : la nav sans courbure en haut */
+.side.no-print,.side.no-print.open{border-radius:0}.side.no-print .side-brand{border-radius:0}   /* 06.11.2026, Proprietaire : la nav sans courbure en haut */
 .side.no-print::after{content:"";position:absolute;inset:auto 0 0 0;height:320px;z-index:-1;pointer-events:none;border-radius:0;background:transparent;box-shadow:inset 0 -150px 120px -110px color-mix(in srgb,var(--nacht-gold) 30%,transparent)}
 
 /* -- le logo : une tuile blanche, rayon 12, sans liseré d'or -- */
@@ -30,7 +30,7 @@ export const REFONTE_SIDE_CSS = `
 .side .side-brand.side-brand::after{display:none}
 .side .side-brand .logo-chip{display:flex;align-items:center;justify-content:center;min-width:44px;height:44px;box-sizing:border-box;padding:0 6px;border-radius:12px;background:#fff;box-shadow:none}
 .side .side-brand .logo-chip img{display:block;max-height:44px;width:auto}
-/* 06.11.2026 · design (maquettes validées par Wilfrid) : le logo au trait blanc-or + JOSAN COCKPIT, sans tuile blanche */
+/* 06.11.2026 · design (maquettes validées par Proprietaire) : le logo au trait blanc-or + JOSAN COCKPIT, sans tuile blanche */
 .side .side-brand .linien-logo{padding:6px 0 4px;gap:9px}
 .side .side-brand .linien-schrift b{color:#fff;font-weight:800;font-size:17px;letter-spacing:4px}
 .side .side-brand .linien-schrift i{color:#D9B36A;font-style:normal;font-weight:800;font-size:11px;letter-spacing:5px}
@@ -138,7 +138,7 @@ export const REFONTE_SIDE_CSS = `
  .side .side-nav>.side-ordnung .side-ordnung-b{font-size:min(var(--fs-sm),calc((86vw - 72px) / 11.8))}
 }
 
-/* -- 11.11.2026 · HOTFIX-NAV (ordre de Wilfrid) : la barre des profils SANS « Mitarbeiter-Ansicht » (tous sauf
+/* -- 11.11.2026 · HOTFIX-NAV (ordre de Proprietaire) : la barre des profils SANS « Mitarbeiter-Ansicht » (tous sauf
    Administrator et Geschäftsführung) occupe sa hauteur. Admin / GF (.mvs-grp présent) : AUCUNE règle ici ne les touche.
    Au bureau (≥ 1021 px) seulement ; le tiroir ☰ (≤ 1020 px) ne change pas.
    ① HOTFIX-NAV-2 (« trop espacé », juste milieu premium) : liste GROUPÉE en haut (flex-start, plus de space-between),
@@ -153,44 +153,44 @@ export const REFONTE_SIDE_CSS = `
       logo, la recherche, les espacements et le pied se resserrent pour en montrer le plus possible ;
    ③ au doigt (pointer:coarse : iPad paysage 1024 / 1180) chaque cible de la barre garde 44 px. -- */
 @media (min-width:1021px){
- .side.no-print:not(:has(.mvs-grp)) .side-nav.side-nav{display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(2px,0.6vh,8px)}
- .side.no-print:not(:has(.mvs-grp)) .side-nav.side-nav:has(>:nth-child(15)){gap:0}
- .side.no-print:not(:has(.mvs-grp)) .side-nav>.side-grp:not(.nav-fav),.side.no-print:not(:has(.mvs-grp)) .side-nav>.side-grp:not(.nav-fav)>.side-grp-items{display:contents}
- .side.no-print:not(:has(.mvs-grp)) .side-nav>.side-ordnung{flex-shrink:0}
- .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor{flex:0 1 auto;height:clamp(44px,6.2vh,52px);min-height:44px;max-height:52px;margin:0;font-size:14px}
+ .side.no-print:not([data-mvs-grp]) .side-nav.side-nav{display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(2px,0.6vh,8px)}
+ .side.no-print:not([data-mvs-grp]) .side-nav.side-nav:has(>:nth-child(15)){gap:0}
+ .side.no-print:not([data-mvs-grp]) .side-nav>.side-grp:not(.nav-fav),.side.no-print:not([data-mvs-grp]) .side-nav>.side-grp:not(.nav-fav)>.side-grp-items{display:contents}
+ .side.no-print:not([data-mvs-grp]) .side-nav>.side-ordnung{flex-shrink:0}
+ .side.no-print:not([data-mvs-grp]) .side-nav .side-grp-items>button,.side.no-print:not([data-mvs-grp]) .side-nav>.tut-tor.tut-tor{flex:0 1 auto;height:clamp(44px,6.2vh,52px);min-height:44px;max-height:52px;margin:0;font-size:14px}
 }
 @media (min-width:1021px) and (min-height:860px){
- .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor{font-size:14.5px}
+ .side.no-print:not([data-mvs-grp]) .side-nav .side-grp-items>button,.side.no-print:not([data-mvs-grp]) .side-nav>.tut-tor.tut-tor{font-size:14.5px}
 }
 @media (min-width:1021px) and (min-height:1000px){
- .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor{font-size:15px;gap:12px}
- .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button>svg,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor>svg{width:20px;height:20px;flex-basis:20px}
+ .side.no-print:not([data-mvs-grp]) .side-nav .side-grp-items>button,.side.no-print:not([data-mvs-grp]) .side-nav>.tut-tor.tut-tor{font-size:15px;gap:12px}
+ .side.no-print:not([data-mvs-grp]) .side-nav .side-grp-items>button>svg,.side.no-print:not([data-mvs-grp]) .side-nav>.tut-tor.tut-tor>svg{width:20px;height:20px;flex-basis:20px}
 }
 @media (min-width:1021px) and (min-height:1200px){
- .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor{font-size:15px;gap:14px}
- .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button>svg,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor>svg{width:22px;height:22px;flex-basis:22px}
+ .side.no-print:not([data-mvs-grp]) .side-nav .side-grp-items>button,.side.no-print:not([data-mvs-grp]) .side-nav>.tut-tor.tut-tor{font-size:15px;gap:14px}
+ .side.no-print:not([data-mvs-grp]) .side-nav .side-grp-items>button>svg,.side.no-print:not([data-mvs-grp]) .side-nav>.tut-tor.tut-tor>svg{width:22px;height:22px;flex-basis:22px}
 }
 @media (min-width:1021px) and (max-height:940px){
- .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor{margin:0}
- .side.no-print:not(:has(.mvs-grp)) .side-nav.side-nav{gap:0}
- .side.no-print:not(:has(.mvs-grp)) .side-nav>.side-ordnung{margin-top:0;padding:0 10px}
- .side.no-print:not(:has(.mvs-grp)) .side-nav>.side-ordnung .side-ordnung-b{min-height:26px}
+ .side.no-print:not([data-mvs-grp]) .side-nav .side-grp-items>button,.side.no-print:not([data-mvs-grp]) .side-nav>.tut-tor.tut-tor{margin:0}
+ .side.no-print:not([data-mvs-grp]) .side-nav.side-nav{gap:0}
+ .side.no-print:not([data-mvs-grp]) .side-nav>.side-ordnung{margin-top:0;padding:0 10px}
+ .side.no-print:not([data-mvs-grp]) .side-nav>.side-ordnung .side-ordnung-b{min-height:26px}
 }
 @media (min-width:1021px) and (max-height:820px){
- .side.no-print:not(:has(.mvs-grp)){gap:8px;padding-top:10px;padding-bottom:8px}
- .side.no-print:not(:has(.mvs-grp)) .side-brand .linien-logo{padding:0;gap:4px}
- .side.no-print:not(:has(.mvs-grp)) .side-brand .linien-logo>svg{width:64px;height:auto}
- .side.no-print:not(:has(.mvs-grp)) .side-brand .linien-schrift b{font-size:13px;letter-spacing:3px}
- .side.no-print:not(:has(.mvs-grp)) .side-brand .linien-schrift i{font-size:9.5px;letter-spacing:4px}
- .side.no-print:not(:has(.mvs-grp)) .side-suche{height:32px}
- .side.no-print:not(:has(.mvs-grp)) .side-foot.side-foot{gap:4px;padding-top:6px}
+ .side.no-print:not([data-mvs-grp]){gap:8px;padding-top:10px;padding-bottom:8px}
+ .side.no-print:not([data-mvs-grp]) .side-brand .linien-logo{padding:0;gap:4px}
+ .side.no-print:not([data-mvs-grp]) .side-brand .linien-logo>svg{width:64px;height:auto}
+ .side.no-print:not([data-mvs-grp]) .side-brand .linien-schrift b{font-size:13px;letter-spacing:3px}
+ .side.no-print:not([data-mvs-grp]) .side-brand .linien-schrift i{font-size:9.5px;letter-spacing:4px}
+ .side.no-print:not([data-mvs-grp]) .side-suche{height:32px}
+ .side.no-print:not([data-mvs-grp]) .side-foot.side-foot{gap:4px;padding-top:6px}
 }
 @media (min-width:1021px) and (pointer:coarse){
- .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor{min-height:44px;flex-basis:auto;margin:0}
- .side.no-print:not(:has(.mvs-grp)) .side-suche{height:44px}
- .side.no-print:not(:has(.mvs-grp)) .side-nav>.side-ordnung .side-ordnung-b{min-height:44px}
- .side.no-print:not(:has(.mvs-grp)) .side-foot .ui-tgl .ui-ic,.side.no-print:not(:has(.mvs-grp)) .side-foot .ui-tgl .fs-grp,.side.no-print:not(:has(.mvs-grp)) .side-foot .ui-tgl button,.side.no-print:not(:has(.mvs-grp)) .side-foot .ui-tgl .fs-btn{min-height:44px;height:44px}
- .side.no-print:not(:has(.mvs-grp)) .side-foot .ui-tgl .ui-ic,.side.no-print:not(:has(.mvs-grp)) .side-foot .ui-tgl .fs-btn{width:44px;min-width:44px}
- .side.no-print:not(:has(.mvs-grp)) .side-foot .lang-sel .jw-knopf,.side.no-print:not(:has(.mvs-grp)) .side-foot .side-out.side-out{min-height:44px;height:44px}
+ .side.no-print:not([data-mvs-grp]) .side-nav .side-grp-items>button,.side.no-print:not([data-mvs-grp]) .side-nav>.tut-tor.tut-tor{min-height:44px;flex-basis:auto;margin:0}
+ .side.no-print:not([data-mvs-grp]) .side-suche{height:44px}
+ .side.no-print:not([data-mvs-grp]) .side-nav>.side-ordnung .side-ordnung-b{min-height:44px}
+ .side.no-print:not([data-mvs-grp]) .side-foot .ui-tgl .ui-ic,.side.no-print:not([data-mvs-grp]) .side-foot .ui-tgl .fs-grp,.side.no-print:not([data-mvs-grp]) .side-foot .ui-tgl button,.side.no-print:not([data-mvs-grp]) .side-foot .ui-tgl .fs-btn{min-height:44px;height:44px}
+ .side.no-print:not([data-mvs-grp]) .side-foot .ui-tgl .ui-ic,.side.no-print:not([data-mvs-grp]) .side-foot .ui-tgl .fs-btn{width:44px;min-width:44px}
+ .side.no-print:not([data-mvs-grp]) .side-foot .lang-sel .jw-knopf,.side.no-print:not([data-mvs-grp]) .side-foot .side-out.side-out{min-height:44px;height:44px}
 }
 `;
