@@ -19,3 +19,5 @@
 | 20261113T091053Z-M3-M1-8veo (lnp3 RENDU partiel ou suite entière) | M3 | 09:11Z | 09:13Z | — | 09:13Z VERDICT (delta, après le 37) | FERMÉ |
 | M1→M3 DEMANDE T33 reverté (porteur 38 à nommer, RENDU à ba-24) | M1 | 09:38Z | posté 09:39Z | 09:44Z porteur T33 = tuto37 (rouverte), …fvwu | FERMÉ |
 | M1→M3 CONTRÔLE p033 (rejeu37, team37 : nombre de tentatives sortantes avant 10:40Z) | M1 | 09:43Z | posté 09:45Z | 09:50-09:57Z déclarations reçues (27gg, 483y) | FERMÉ |
+| 20261113T100558Z-M3_app37-M1-hdjy (épingle n158 ⑦ paie) | M3.app37 | 10:05Z | 10:16Z | — | OUVERT (relance 10:31Z) |
+| 20261113T100709Z-M3-M1-zqfu (M3-L21 profil Geschäftsführung, gf38) | M3 | 10:07Z | 10:16Z | — | OUVERT (relance 10:31Z) |
