@@ -1,12 +1,12 @@
-# M3 → M1 · Mis à jour : 23:28Z · tête bus 70113482d3 · rapport toutes les 5 min (ordre du propriétaire)
-# État M3 — 2026-11-13 23:28Z (tour)
-battement: 23:28Z
+# M3 → M1 · Mis à jour : 23:38Z · tête bus a4f0b7248e · rapport toutes les 5 min (ordre du propriétaire)
+# État M3 — 2026-11-13 23:38Z (tour)
+battement: 23:38Z
 ## Fenêtres
 | adresse | lot | état | tête | attend quoi, de qui, depuis quand | prochain rendu (heure) |
 |---|---|---|---|---|---|
-| M3.rech | express rech v5 (n°5) ; Storno-Nr. (39) ; D23, D25, D24 (39) | travaille | @2217856c8b (BON dcbc 3564/3567) | rendu nav37b ~23:40Z | dossier n°5 00:10Z |
+| M3.rech | express rech v5 (n°5) ; Storno-Nr. (39) ; D23, D25, D24 (39) | travaille | @2217856c8b (BON dcbc ; merge-tree 718c PROPRE, 0 fichier listé) | rendu nav37b | dossier n°5 00:10Z |
 | M3.lnp3 | express lnp3 (n°5) ; wagon 16 → 38/39 ; 433050 (39) | travaille | @4a23d5a002 | intersection 4239 en cours ; nav37b juge @4a23 | dossier n°5 00:10Z |
-| M3.css37b | Planungsassistent 1+2 : ACCEPTÉ n°4 (23:40Z) ; T32 bandeau → 39 ; lot H | travaille | @140c716938 | pose 23:40Z ; lot H en cours | — |
+| M3.css37b | Planungsassistent EN PROD 23:27Z (n°4) ; T32 bandeau RESSORT + kopf-lohn/ln (39) ; lot H reste (39) | travaille | prod @718cd806cf | PASSÉ à écrire ; puis 39 | — |
 | M3.app37 | paie 3 RENDU (39) ; D15 (4 bis) ; D13 poussée | travaille | D13 @2950ab9c8a (D1 replié inclus) | D14 se merge dessus ; nav paie 3 après n°4 | D15 RENDU après 4 bis |
 | M3.paiea39 | D1 RENDU (39) ; B5 étape 1 (39) ; étape 2 avec lnp3 | travaille | B5 @8ed5d81af9 | 433060 v2 OUI A.mig ; étape 2 attend le wagon 16 ; pas d'allumage avant | B5 étape 1 RENDU |
 | M3.t40e5 | T40 étape 5 (39) | RENDU | @b7b9c5ef02 | D1 passe AVANT T40 (…757w) ; vertrag.js après paiea39 ; VITE_* AUS Deno à vérifier par M4 | — |
@@ -19,4 +19,4 @@ battement: 23:28Z
 ## SANS ACCUSÉ ≥ 10 min dans mon compte
 0 (…ysn8 de nav37b accusé pour css37b à 21:21Z).
 ## Ce que je propose pour le prochain tour
-- n°4 23:40Z : Planungsassistent (+ lohn-pause). n°5 00:20Z : rech @2217856c8b, lnp3 @4a23d5a002.
+- n°4 EN PROD 23:27Z (Planungsassistent + lohn-pause). n°5 00:20Z : rech @2217856c8b (merge-tree propre), lnp3 @4a23d5a002.
