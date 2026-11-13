@@ -132,3 +132,21 @@ describe("la migration A2 ne change ni la signature ni les droits du juge", () =
     expect(code).toBe("42501");
   });
 });
+
+describe("FAUTE-A2-sql-02 (portée ici) — abgelehnt → offen est jugé", () => {
+  it("interrupteur AN : une Zuweisung refusée qui revient « offen » repasse par la porte", async () => {
+    await db.query(`update public.app_config set value = value || '{"planung:arbzg_streng":"an"}' where key = 'read_from'`);
+    try {
+      const a = (await db.query(`insert into public.schichten (baustelle_id, datum, von, bis, source_key)
+        values ($1, '2026-12-15', '06:00', '12:00', 'a2:abg1') returning id`, [BAU])).rows[0].id;
+      const z = (await db.query("insert into public.zuweisungen (schicht_id, mitarbeiter_id, status) values ($1, $2, 'abgelehnt') returning id", [a, MA])).rows[0].id;
+      await schicht("2026-12-15", "13:00", "19:00", "a2:abg2");   // passe : la Zuweisung refusée ne compte pas
+      let fehler = null;
+      try { await db.query("update public.zuweisungen set status = 'offen' where id = $1", [z]); } catch (e) { fehler = String(e.message); }
+      // ROUGE sur ee18deeb2c : le déclencheur ne regarde pas `status` — la personne revient sur 12 h sans jugement.
+      expect(fehler).toMatch(/ArbZG: Speichern verweigert.*tag_plafond/);
+    } finally {
+      await db.query(`update public.app_config set value = value - 'planung:arbzg_streng' where key = 'read_from'`);
+    }
+  });
+});

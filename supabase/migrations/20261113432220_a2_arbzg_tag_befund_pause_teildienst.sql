@@ -13,11 +13,16 @@
 --  ② deux services qui commencent le MÊME jour sans se chevaucher = une journée
 --     coupée : l'intervalle n'est pas un repos (le plafond juge le total du jour).
 --     Un chevauchement reste un repos de zéro.
--- Rien d'autre : même signature, SECURITY DEFINER, search_path, mêmes droits
+--  ③ FAUTE-A2-sql-02 (M2.a2-sql, portée ici sur son accord) : une Zuweisung
+--     « abgelehnt » ne compte plus ; et le déclencheur des Zuweisungen juge aussi
+--     un changement de STATUT (abgelehnt → offen remet la personne au plan).
+-- Rien d'autre pour la fonction : même signature, SECURITY DEFINER, search_path, mêmes droits
 --  (revoke public, anon, authenticated reposé à l'identique). Aucune table, aucun
---  helper neuf. Les déclencheurs (arbzg_zuweisung_tor, arbzg_schicht_tor) ne
+--  helper neuf. Le déclencheur arbzg_zuweisung_tor est recréé à l'identique, plus
+--  la colonne `status` dans `update of`. Les déclencheurs (arbzg_zuweisung_tor, arbzg_schicht_tor) ne
 --  jugent rien tant que read_from["planung:arbzg_streng"] n'est pas « an » (AUS).
--- ROLLBACK : rejouer la définition de 20261112402110 l.57-86 (create or replace).
+-- ROLLBACK : rejouer la définition de 20261112402110 l.57-86 (create or replace)
+--  et son déclencheur l.130-134.
 -- Rejouable : create or replace.
 -- Banc : src/__tests__/audit-a2-plan-1113/arbzg-client-serveur-pglite.rouge.test.js
 -- =============================================================================
@@ -34,6 +39,7 @@ as $$
       from public.zuweisungen z
       join public.schichten sc on sc.id = z.schicht_id
      where z.mitarbeiter_id = p_ma
+       and z.status <> 'abgelehnt'
        and sc.von is not null and sc.bis is not null
        and sc.status in ('geplant', 'bestaetigt', 'abgeschlossen')
        and sc.datum between p_datum - 2 and p_datum + 2
@@ -58,3 +64,16 @@ as $$
   ], null);
 $$;
 revoke all on function public.arbzg_tag_befund(uuid, date) from public, anon, authenticated;
+
+-- Le déclencheur n'est recréé que là où 20261112402110 a posé sa fonction.
+do $do$
+begin
+  if to_regprocedure('public.arbzg_zuweisung_tor()') is not null then
+    drop trigger if exists arbzg_zuweisung_tor on public.zuweisungen;
+    create constraint trigger arbzg_zuweisung_tor
+      after insert or update of schicht_id, mitarbeiter_id, status on public.zuweisungen
+      deferrable initially deferred
+      for each row execute function public.arbzg_zuweisung_tor();
+  end if;
+end
+$do$;
