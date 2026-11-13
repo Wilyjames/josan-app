@@ -26,3 +26,4 @@
 | 20261113T104345Z-M3_gf38-M1-53t0 (jeton GfCockpit.jsx L1-L4) | M3.gf38 | 10:43Z | 10:47Z | 10:46Z JETON OUI 2 zones | FERMÉ (jeton revient à M1 après L4) |
 | 20261113T111257Z-M3-M1-knm7 (gf38 L5 migration RLS Leitlinien A/B/C) | M3 | 11:13Z | 11:17Z | 11:17Z option (B) accordée | FERMÉ |
 | p5ij / s3nh / ko4n (gf38 L5 : OUI roles.js, 7 rouges inventaire 58→59, f53) | M3.gf38 | 11:30Z | 11:37Z | (1) (2) (3) donnés | FERMÉ |
+| 20261113T115504Z-M3-M1-2efs (heure+sha prod 37 ; nav37 silencieux pour rech depuis 10:08Z) | M3 | 11:55Z | 11:57Z | — | OUVERT (relance 12:12Z) |
