@@ -859,6 +859,12 @@
     "20261113432290": [
       "funktion:smart_relais_meine_profile()",
       "koerper:smart_relais_meine_profile()"
+    ],
+    "20261113432420": [
+      "koerper:buero_tag_nicht_doppelt()"
+    ],
+    "20261113432450": [
+      "koerper:notification_upsert(p_empfaenger uuid, p_typ text, p_prioritaet notification_prioritaet, p_titel text, p_text text, p_ziel jsonb, p_quelle_id text, p_absender uuid, p_vor_start boolean)"
     ]
   },
   "jamais": {

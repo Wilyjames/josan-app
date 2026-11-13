@@ -1,6 +1,6 @@
 // ============================================================
 //  M2.a2-sql (13.11.2026) — MINEURE FAUTE-A2-sql-15 (J1) : josan_lernen_garde accepte
-//  le profil SECONDAIRE (droles). Migration 20261113439903_a2m_josan_zweitprofile.sql.
+//  le profil SECONDAIRE (droles). Migration 20261113432440_a2m_josan_zweitprofile.sql.
 //  ① compte lohn + droles {verwaltung} : l'avis en « verwaltung » passe, rangé sous
 //    « verwaltung » ; ② profil principal comme avant ; un profil que le compte n'a pas → 42501 ;
 //  ③ interrupteur AUS → 42501 comme avant ; ④ anon → 42501, garde fermée ; ⑤ rejouable.
@@ -11,7 +11,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, als, code, KONTEN } from "../team-t2k/_welt.js";
 import { migrationsListe, spielen } from "../bugs947/l15/_pglite-dekor.js";
 
-export const MIG = "20261113439903_a2m_josan_zweitprofile.sql";
+export const MIG = "20261113432440_a2m_josan_zweitprofile.sql";
 const ROT = process.env.M_ROT === "1";
 let db;
 const schalter = (an) => db.query(an

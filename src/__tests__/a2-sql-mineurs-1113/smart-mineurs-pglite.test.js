@@ -1,6 +1,6 @@
 // ============================================================
 //  M2.a2-sql (13.11.2026) — MINEURES de l'audit SQL : FAUTE-A2-sql-12 (S2), -13 (S3), -14 (S4).
-//  Migration 20261113439902_a2m_smart_mineurs.sql. DONNÉES INVENTÉES, PGlite locale.
+//  Migration 20261113432430_a2m_smart_mineurs.sql. DONNÉES INVENTÉES, PGlite locale.
 //  ① S2 : la même question (même id) posée par deux comptes du même profil = UNE entrée
 //    « wartet » dans la Lage du destinataire ;
 //  ② S3 : un ordre pausé puis repris ne reçoit pas l'échéance tombée pendant la pause ;
@@ -14,7 +14,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, als, code, KONTEN } from "../team-t2k/_welt.js";
 import { migrationsListe, spielen } from "../bugs947/l15/_pglite-dekor.js";
 
-export const MIG = "20261113439902_a2m_smart_mineurs.sql";
+export const MIG = "20261113432430_a2m_smart_mineurs.sql";
 const ROT = process.env.M_ROT === "1";
 let db;
 const schalter = (k) => db.query("update public.app_config set value = coalesce(value, '{}'::jsonb) || jsonb_build_object($1::text, 'ein') where key = 'read_from'", [k]);

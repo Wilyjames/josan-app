@@ -1,6 +1,6 @@
 // ============================================================
 //  M2.a2-sql (13.11.2026) — MINEURES FAUTE-A2-sql-16 (N1) et -17 (N2) : notification_upsert.
-//  Migration 20261113439904_a2m_notification_upsert.sql. DONNÉES INVENTÉES, PGlite locale.
+//  Migration 20261113432450_a2m_notification_upsert.sql. DONNÉES INVENTÉES, PGlite locale.
 //  ① N2 : un avis refusé puis réémis avec un contenu CHANGÉ revient non lu ET non refusé ;
 //    réémis à l'identique : rien ne bouge (inchangé) ;
 //  ② N1 : la branche sans quelle_id prend un verrou consultatif AVANT de chercher le doublon ;
@@ -13,7 +13,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../team-t2k/_welt.js";
 import { migrationsListe, spielen } from "../bugs947/l15/_pglite-dekor.js";
 
-export const MIG = "20261113439904_a2m_notification_upsert.sql";
+export const MIG = "20261113432450_a2m_notification_upsert.sql";
 const ROT = process.env.M_ROT === "1";
 let db;
 const upsert = async (text, quelle) => (await db.query(

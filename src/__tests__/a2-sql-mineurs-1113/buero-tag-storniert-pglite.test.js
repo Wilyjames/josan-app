@@ -1,6 +1,6 @@
 // ============================================================
 //  M2.a2-sql (13.11.2026) — MINEURE FAUTE-A2-sql-11 (B3) : buero_tag_nicht_doppelt ignore
-//  une Schicht STORNIERT. Migration 20261113439901_a2m_buero_tag_storniert.sql.
+//  une Schicht STORNIERT. Migration 20261113432420_a2m_buero_tag_storniert.sql.
 //  ① Schicht storniert, Zuweisung bestätigt : le jour d'Urlaub au bureau passe (rouge avant) ;
 //  ② Schicht geplant : refus 23514 comme avant ; ③ ausfall_bezahlt : refus comme avant
 //    (non tranché par l'audit, inchangé) ; ④ rejouable. DONNÉES INVENTÉES, PGlite locale.
@@ -11,7 +11,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { basisAufbauen, code } from "../droits-fuites/_basis.js";
 import { migrationsListe, spielen } from "../bugs947/l15/_pglite-dekor.js";
 
-export const MIG = "20261113439901_a2m_buero_tag_storniert.sql";
+export const MIG = "20261113432420_a2m_buero_tag_storniert.sql";
 const ROT = process.env.M_ROT === "1";
 let db, ma;
 const eins = async (sql, p) => (await db.query(sql, p)).rows[0];
