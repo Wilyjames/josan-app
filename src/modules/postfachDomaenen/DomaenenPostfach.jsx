@@ -22,7 +22,7 @@ const LESUNG_WORT = Object.freeze({ erledigen: "Zu erledigen", zeitraum: "Nach Z
 function Zeile({ e }) {
   return (
     <li data-postfach-eintrag={e.id}>
-      <button type="button" className="btn-ghost sm" disabled={!e.geste}
+      <button type="button" className="btn-ghost sm" disabled={!e.geste} title={!e.geste ? tt("Kein Ziel zum Öffnen") : ""}
         onClick={() => e.geste && zuSchirm(e.geste.ansicht, e.geste.id)}>
         {e.titel}{e.objekt ? ` · ${e.objekt}` : ""}{e.zeitraum ? ` · ${e.zeitraum}` : ""}
         {" "}<span className="hint">({tt(STAND_WORT[e.stand])})</span>
