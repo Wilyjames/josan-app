@@ -304,3 +304,11 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
   - smart.bilanz_lesen_recht : 11 profils ne lisent plus l'instantané Bilanz ;
   - suche:ma_privat_nur_stamm : 10 profils ne trouvent plus l'adresse ni l'e-mail par la recherche.
   Retour : zurueck_sql. err24 à 06:07Z, puis C4.
+- 06:18:46Z M1 : PROD lot C4-gestes v4 (RETRAITS DE GESTES) : 195, 196, 199, 200, 201, 202 ; 197 et 198 en D. err24 avant (0,3 h) : 4 lignes de niveau info « Hook ran successfully » (api), 0 erreur. Qui perd quoi :
+  - admin.passwort_nur_rechte : la GF ne pose plus de mot de passe sur un compte GF ou Lohn, seul l'Admin le fait ;
+  - lo_setzen_nur_schreiber : qm, teamleiter et statistiker perdent « übernehmen », lohn perd « LO setzen » (le serveur refusait déjà l'écriture) ;
+  - dispoprofile_fremd_fest : plus d'écriture des dispoprofiles d'un autre ;
+  - inaktiv_ohne_identitaet : un compte désactivé n'est plus « lui-même », même avec un jeton valide ;
+  - werksreset.nur_sonderrecht : la remise à zéro est réservée au droit spécial ;
+  - projekte:loeschen-nur-mit-nachtrag : la suppression de projet n'est possible qu'avec Nachtrag (décision du propriétaire du 12.11 13:48Z).
+  Retour : zurueck_sql. err24 à 06:25Z, puis C5.
