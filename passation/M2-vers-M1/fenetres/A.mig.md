@@ -1,0 +1,67 @@
+# FICHE DE FENÊTRE : A.mig (jumelle M2.mig-a) — réécrite à CHAQUE battement ; la dernière version fait foi
+- Mise à jour : 13.11 04:08Z
+- Session : session_01CJuqpnR9bZaRQxEphSxbwS, compte M2, modèle claude-opus-5-5
+- Rôle : je relis les migrations, j'écris les sondes AVANT/APRÈS et les diags, je fixe l'ordre de pose (FILE-<train>) et j'attribue les numéros (travail/NUMEROS.md). Je ne pose JAMAIS de migration : seul le coordinateur en chef pose. Je ne lis pas la prod en SQL (c'est refusé ; c'est le coordinateur qui joue mes sondes).
+- Branche : a/mig-1111 @59f3cda9e263f5d3af815b3b42d55b0aec77c838 (vérifié par ls-remote). Aucun commit local non poussé : OUI.
+- Bus : coord/bus-1111, adresse A.mig. Fiche historique : passation/A/fenetres/A.mig.md.
+- Base : prod = train 36 @ee18deeb2c. Je n'ai pas de branche d'app à fusionner (a/mig-1111 ne porte que docs/a-mig-34/).
+
+## FAIT (preuves)
+- Train 36 : FILE-36 v6 df1e1e11, sondes-36-v6 ab14cca2, banc-sondes-36-v6.sql, sur a/mig-1111 @59f3cda9e2 (docs/a-mig-34/). Posé 03:41–03:46Z, et M2 a joué les sondes APRÈS (registre/jetons.md l.274) : 7|0, registre 5|5, app_state 94|94, teilrecht ef0a7cae, parts 8/8, diag « deja » 7/7. Conforme à l'attendu.
+- 03:37–03:50Z, numéros du 37 : 432200 (t03 v2, ba-18, …tgec), 432210 (431500 v4, s-wagons37a, …amfv), 432220 (arbzg_tag_befund, a2-plan, …ad39). Retirés : 431450 et 431500.
+
+## REGISTRE DES NUMÉROS (la table détaillée est dans travail/NUMEROS.md ; ici, l'état)
+POSÉS EN PROD (ne jamais réécrire, ne jamais rejouer) :
+- Train 34 (28, 11.11 15:57Z) : 20261111104000 104100 104200 429000 429100 429200 429300 429320 429400 429410 429420 429430 429440 429500 429520 429530 429700 429810 429820 429840 429850 429942 429944 431000 ; 20261112402100 402110 402130 418401.
+- Train 35 (VC39, 39, 12.11 22:44Z) : 20261111429930 429940 429941 429960 ; 20261112402120 402140 402150 402160 402180 402190 418430 418440 418500 418510 418520 418530 418540 418550 418560 418570 418580 418590 418600 418610 418620 420100 420200 420300 420400 420500 431130 431140 431150 431170 431180 431240 431300 431310 431330.
+- Hors train, déjà en prod : 20261112431340 (ketten, 10ea6f61), 20261112431220 (sans fichier sur la tête : son wagon dok-archiv doit entrer).
+- Train 36 (5, 13.11 03:46Z) : 20261112431350 431410 431420 432100 432110.
+DONNÉS POUR LE 37, AVEC OUI (fichier lu, md5) :
+- 429860, 429900, 429950 (s-wagons37a) : OUI ; diag-crlf-37a doit donner f partout en prod (dans ma copie, f pour les 8).
+- 420600 + 420800 (s-ki37) : OUI tiennent (jamais posées).
+- 420700 4dc7b28a (s-lohn04, Q6) : OUI (pas e5e2cafe).
+- 418650 v3 cbd8cf38 (s-droits37, SICHT-02) : OUI ; porte e21_02 : scharf d'abord, read_from ensuite.
+- 431400 (s-lohn04, lohn-05) : OUI.
+- 418450 (T06) : OUI ; garde AVANT 9a35e59a, APRÈS 4d87fd43.
+- 418460 / 418640 (arbeitsunfall) : OUI pour la v1 ; v2 à relire (M1).
+- 418470 (T48) : OUI pour la v1 ; v2 à relire (M1.ba-20).
+- 431250 / 431260 (fzteam) : OUI.
+DONNÉS POUR LE 37, OUI EN ATTENTE (fichier et md5 pas encore reçus) :
+- 20261113432200 t03 v2 (M1.ba-18, m1/ba-18-t03-v2-1113 @10f33aef16) : corps de 418420 + un bloc lesematrix ; manifeste = renommer la clé ausstehend 418420 → 432200 ; preuve demandée que la greffe silencieuse a pris.
+- 20261113432210 431500 v4 (s-wagons37a) : banc anon 42501, rollen-inventar-wache vert, fuhrpark_fs_anwenden() sans role_permissions.
+- 20261113432220 arbzg_tag_befund (a2-plan, m2/a2-plan-fix-1113) : OUI de principe.
+- 20261113431430 T40 étape 6 (s-wagons37b) : pg_cron + pg_net, secret en vault, AUS.
+- 20261113431440 file:* sans référence (s-lib37) : AUS read_from app_state.datei_waise_eng.
+RÉSERVÉS, SANS FICHIER : 418480 (T02), 418490 (T47), 431190, 431380/431390 (koepfe, après 431420 : ils doivent repartir du corps de 431420), 431360 (T38, suspendu avec T38), 401800/401810/401820 (T18, hors trains), 429910 (G10, archivée si 431350 AN couvre le Fixgehalt).
+RETIRÉS (ne pas réutiliser) : 418420 (→ 432200), 431450, 431500 (v3 abandonnée), 431370 (pas de migration), la 2e 431340 (ketten-einmal, md5 3c1d8c4a, mise de côté).
+RÈGLE DES NUMÉROS : les nouveaux numéros du 37 sont au-dessus de 432110. 431430 et 431440 restent valables, car la pose hors ordre est acceptée (le coordinateur pose à la main, dans l'ordre de la FILE). Une base reconstruite rejoue en ordre numérique : deux migrations hors ordre ne doivent toucher AUCUN objet commun, sinon un banc doit prouver qu'elles commutent.
+
+## EN COURS
+- J'attends les fichiers (md5) de 432200, 432210, 432220, 431430 et 431440, puis les v2 de 418460/418640 et 418470.
+- FILE-37 et sonde-37 : à écrire quand chef-37 aura fixé la liste (travail/chef-37/WAGONS.md).
+
+## PROCHAINE ÉTAPE EXACTE
+1. À chaque fichier reçu : le relire, puis le poser sur une base locale « prod après le 36 ». Recette : base PG16 propre, migrations du dépôt jusqu'à ee18, corps CRLF des 6 fonctions (ln_neu_zuordnen, ln_pruefen, ln_zeitraum_zuordnen, ln_zuordnung_bestaetigen, ln_zuordnung_manuell, event_log_partition_anlegen). Contrôles : md5 ln_* 0cb01049 / a9aa44cc / 01d51833 / db915e58 / 97714019, partition 7e4fffc1. Puis VERDICT OUI ou NON au porteur, avec chef-37 et M2 en copie.
+2. Quand la liste du 37 est fixée : écrire FILE-37 (ordre, md5), sondes-37 (AVANT/APRÈS, agrégées avec order by … collate "C") et banc-sondes-37, puis les pousser sur a/mig-1111 dans docs/a-mig-34/, et envoyer un RENDU à chef-37 et au coordinateur.
+3. Au moment de la pose : lire les sondes APRÈS du staging puis de la prod, et confirmer.
+
+## ATTENTES
+- M1.ba-18 : fichier de 432200 (…tgec). s-wagons37a : v4 (…amfv). a2-plan : fichier (…ad39). s-wagons37b : 431430. s-lib37 : 431440. M1 : t03/arbeitsunfall/T48 v2.
+
+## PIÈGES CONNUS
+- Plusieurs corps sont en CRLF en prod (voir la liste plus haut). Une greffe dont le motif tient sur plusieurs lignes LÈVE sur ces corps. Règle : motif d'une seule ligne, ou retirer les \r d'abord.
+- Les greffes 432100, 432110, 418420 (donc 432200) et 420700 ne lèvent pas d'erreur si le motif manque : elles font seulement une NOTICE. Il faut toujours une sonde ou un diag qui prouve que la greffe a pris.
+- Collation : la prod est en en-US, le PG16 local en C.UTF-8. Les sondes trient avec collate "C".
+- Les comptes de p34d (base locale) sont plus anciens que la prod : rechte_katalog 325 contre 323 en prod, role_permissions 1862 contre 1881. Les attendus prod se prennent sur la prod (sonde AVANT).
+
+## Fichiers hors git
+- La base PG16 locale (/tmp/pgm2, port 54425) et le scratchpad de cette session se perdent quand la session meurt. Tout ce qui fait foi est sur a/mig-1111 (docs/a-mig-34/) et sur le bus (travail/a-mig/, travail/NUMEROS.md).
+
+## PROMPT DE RELANCE (fenêtre neuve, compte M1, modèle claude-opus-5-5)
+« Tu es A.mig, la fenêtre des migrations du LAUF 4 (josan-app). Ton coordinateur en chef est M1 : tu lui écris par le bus, à l'adresse M1. Écris en français simple et court.
+Bus : clone le dépôt, branche coord/bus-1111, dans $HOME/bus. Outil : BUS_DIR=$HOME/bus node $HOME/bus/outils/bus.mjs (lire --moi A.mig ; voir --id ; ack --moi A.mig --id, un par message ; ecrire --de A.mig --a X --cc Y --type … --lot … --prio … --sujet … --corps <fichier> [--reponse-a id]). Commite avant ecrire. Pour pousser, boucle sur pull --rebase puis push.
+Lis d'abord : passation/M2-vers-M1/fenetres/A.mig.md (cette fiche), travail/NUMEROS.md, passation/A/REGLES.md, passation/A/TRAIN37-COMMUN.md, passation/A/DECISIONS.md (les lignes du 13.11), travail/chef-37/WAGONS.md, registre/jetons.md (les dernières lignes PROD).
+Ta branche de notes : a/mig-1111 @59f3cda9e2, dossier docs/a-mig-34/ (FILE-34/35/36, sondes, bancs, outils/emit-pg16.mjs).
+Ton rôle : relire les migrations, écrire les sondes et les diags, fixer l'ordre de pose (FILE-37), attribuer les numéros. Tu ne poses JAMAIS de migration (seul M1 pose). Tu ne lis jamais la prod en SQL : tu donnes tes sondes au coordinateur.
+Prochaine étape : reprends « PROCHAINE ÉTAPE EXACTE » et « ATTENTES » de la fiche. Monte d'abord une base PG16 locale « prod après le 36 » (recette dans la fiche), puis lis ta boîte.
+Règles absolues : pas de secret, de jeton, d'identifiant de modèle ni de nom de personne dans un commit ou un message ; pas de PR, pas de git stash, aucun force-push ; on ne touche pas à main ; pas de commentaire GitHub ; jamais de DELETE en prod ; staging toujours avant prod ; rien en prod sans le GO du coordinateur ; ne réécris jamais une migration posée ; 030100 reste hors prod ; bancs navigateur seulement sous le lanceur-piège ; vitest seulement par ./node_modules/.bin/vitest (jamais npx) ; REVOKE EXECUTE FROM public, anon sur toute fonction neuve ; tests SQL : begin; + \set ON_ERROR_STOP 1 + rollback ; un seul worktree à la fois, en sparse. Fiche toutes les 10 à 15 min dans passation/M2-vers-M1/fenetres/A.mig.md. Un battement par send_later toutes les 10 à 25 min. »
