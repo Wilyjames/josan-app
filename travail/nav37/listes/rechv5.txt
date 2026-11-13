@@ -1,0 +1,1 @@
+src/modules/ln/__tests__/hotfix-1113-register-v5-browser.test.js

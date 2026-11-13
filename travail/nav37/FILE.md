@@ -1,4 +1,5 @@
 # FILE NAVIGATEUR DU 37
+**SUITE 37 (09:00Z)** : tête gelée a/train37-1113 @5d19e0c919 ; prod = 89ccf69722. gn-00 = nav37, gn-01 = nav37b, gn-02 = nav37c (travail/chef-37/suite-37/LISEZ-MOI.md). EN PREMIER.
 **RÈGLE M1 07:53Z** : la nav de la SUITE ENTIÈRE du 37 (à partir de 09:05Z) fait foi. D'ici là seulement : 23, 40, 47 (nav37) ; 20, 41 (nav37b) ; 42 (nav37c). Le reste après le 37.
  (M2.nav37, 05:20Z, ordre M1 05:22Z)
 Partage : passes 1,4,7,… = M2.nav37 ; 2,5,8,… = M2.nav37b ; 3,6,9,… = M2.nav37c. RENDU au demandeur, copie M1.
@@ -87,6 +88,10 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 79 | **M2.nav37** FAIT 08:24Z | 1 | M2.s-rouges37 p086 (…idoi) | 305194620c | 1 | — | parcours-086 |
 | 80 | M2.nav37b | 3 | M2.s-wagons37b transitifs, train 38 (…18hg) | ca94bc5303 | 182 | fd5636a1 | travail/nav37/listes/w37b38.txt |
 | 81 | — REFUSÉE | — | M3.rech Rechnungsausgang v5 (…jor4) : exploration d'écran à la main, pas un banc vitest → hors règle (navigateur par vitest seul). Attente d'un banc vitest. | b650e06386 | — | — | — |
+| 82 | M2.nav37 | 1 | M2.chef-37 suite 37 gn-00 (…b6kn) ; colonne prod 89ccf69722 | 5d19e0c919 | 180 | 9ea9a755 | travail/nav37/listes/gn00.txt |
+| 83 | M2.nav37 | 2 | M2.s-ki37 p033 (…3xx3) | 3af1091e43 | 1 | — | travail/nav37/listes/p033.txt |
+| 84 | M2.nav37 | 2 | M3.rech banc vitest Rechnungsausgang v5 (…5jjn, remplace jor4) ; tête ET 5899d6dff3 ; captures à rendre | 715a9ad661 + 5899d6dff3 | 1 | — | travail/nav37/listes/rechv5.txt |
+| 85 | M2.nav37 | 3 | M2.s-wagons37a v4 permis (…x2vg) ; + les 45 de …kszm | 5b78091fa3 | 83 | 7dfbc4ea | travail/nav37/listes/v4permis.txt |
 
 En attente : W9-37 @67a8f1ccff et W11-37 @af5d7aff74 (listes demandées à M3.css-finir, …0tjc) → passes 33 (W9, nav37) et 34 (W11, nav37b) quand elles arrivent. Toute demande neuve : ajoutée en bas, numéro suivant.
 État : passes 1 et 32 FAITES par M2.nav37 ; passe 9 (ba-18) EN COURS chez M2.nav37. Exceptions au partage : 9 et 32 sont à M2.nav37 (elles étaient déjà lancées). Chaque porteur écrit « FAIT hh:mmZ » dans sa ligne quand le RENDU est parti.
