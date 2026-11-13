@@ -880,6 +880,10 @@
     "20261113432480": [
       "koerper:rechnung_zeitraum_zuordnen(p_rechnung_id uuid, p_von date, p_bis date, p_request_id text)",
       "koerper:rechnung_zuordnen(p_rechnung_id uuid, p_baustelle_id uuid, p_betrag_anteil numeric, p_request_id text)"
+    ],
+    "20261113432490": [
+      "koerper:uebernahme_ln_und_rechnungen_zuruecknehmen()",
+      "koerper:uebernahme_zuruecknehmen()"
     ]
   },
   "jamais": {
