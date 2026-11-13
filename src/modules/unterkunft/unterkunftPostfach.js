@@ -1,7 +1,7 @@
 // ============================================================
 //  WORTLAUT 525 — L'UNTERKUNFT-POSTFACH. « il doit egalement avoir un
 //  lohnpostfach , un unterkunftpoßfach , bref chaque profil doit avoir un
-//  postfach » (Wilfrid, CEO, 09.10.2026). Concept
+//  postfach » (Proprietaire, CEO, 09.10.2026). Concept
 //  docs/KONZEPT-POSTFACH-PRO-PROFIL-2026-10-09.md §4 (Unterkunft : Fälle à
 //  décider, Verträge, échéances).
 //

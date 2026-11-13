@@ -1593,7 +1593,7 @@ function lnHochladenRecBauen(alt, { fileId, fname, akteur, von, bis, tage, clien
   // déjà posée à la corbeille et écrivait une ligne de plus.
   if (alt && alt.fileId && alt.fileId === fileId && alt.st === "hochgeladen")
     return { gleich: true };
-  // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — ET QUAND
+  // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — ET QUAND
   // LE DEPOT NE NOMME PAS SON FICHIER. La garde du dessus est armee par le
   // `fileId` : un depot SANS fileId — le chemin du Drehbuch, que la mesure de
   // K2 nomme `state:ln.undefined` — la laissait inerte. Mesure du banc rouge :
