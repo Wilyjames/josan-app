@@ -7,7 +7,7 @@
 //  filtrer, nommer et bâtir la demande de « stellen » ; le serveur juge tout
 //  (droit Dispo, type, Frist obligatoire, destinataires avec compte).
 // ============================================================
-import { ANFORDERUNG_TYP, neueAnforderungId } from "./anforderungen.js";
+import { ANFORDERUNG_TYP, neueAnforderungId } from "./anforderungen.js"; import { berlinTag } from "../../lib/dates.js";
 
 /** Les filtres du panneau (maquette : Alle · Überfällig · Heute & morgen). */
 export const ANFORDERUNG_FILTER = Object.freeze([
@@ -72,10 +72,14 @@ export function anforderungenPastille(lesung) {
 }
 
 /** Les Mitarbeiter proposés comme destinataires (Stammdaten), actifs, triés, filtrés par la recherche. */
-export function empfaengerWahl(mitarbeiter, suche = "") {
+// FAUTE-A2-partiels-30 (audit 13.11) : une sortie s'écrit `austritt: "AAAA-MM-JJ"` (décision n°25 ; comme
+// stammdaten/ficheLuecken.js `ficheAktiv`) ; `ausgetreten` n'existe sur aucune fiche. Sorti AVANT aujourd'hui
+// (jour de Berlin) = pas destinataire ; le jour même de la sortie, il l'est encore.
+const ausgetretenAm = (m, heute) => { const a = String((m && m.austritt) || ""); return /^\d{4}-\d{2}-\d{2}$/.test(a) && !!heute && a < heute; };
+export function empfaengerWahl(mitarbeiter, suche = "", heute = berlinTag(new Date())) {
   const q = String(suche || "").trim().toLowerCase();
   return (Array.isArray(mitarbeiter) ? mitarbeiter : [])
-    .filter((m) => m && m.id && m.name && m.aktiv !== false && !m.ausgetreten)
+    .filter((m) => m && m.id && m.name && m.aktiv !== false && !m.ausgetreten && !ausgetretenAm(m, heute))
     .filter((m) => !q || String(m.name).toLowerCase().includes(q))
     .map((m) => ({ id: String(m.id), name: String(m.name) }))
     .sort((x, y) => x.name.localeCompare(y.name, "de"));
