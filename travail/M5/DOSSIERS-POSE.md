@@ -13,13 +13,15 @@ perf index @af47370afa, plan-update @05751add35, crédit de connexion @f8f6b0823
 Base : 718cd806cf. Re-merge demandé SEULEMENT à qui touche lohn.js, weekEinsaetzeCache.js, echtzeitKarte.js, PlanungsVergleich.jsx, styles/refonte/dispo.js ; sinon M4 merge lui-même.
 | hotfix | branche @tête | état | manque |
 |---|---|---|---|
-| rech v5 | m3/rechnung-register-v5-1113 @2217856c8b | BON express 23:21Z (3564/3567, 0 rouge neuf) ; nav 6/6 | rendu nav37b « défauts vus : 0 » (~23:40Z) |
-| Datencenter + lueur | m4/hotfix-credit-1113 @a4addd2f01 | BON | rendu nav37b 390 |
+| rech v5 | m3/rechnung-register-v5-1113 @2217856c8b | BON express 23:21Z ; merge-tree 718c propre ; rendu nav37b 23:40Z : défauts vus 2, dont 1 dit NEUF (cartes par jour coupées à 390) ; rech répond : défilement interne voulu | M4 tranche « neuf » ou « voulu » |
+| Datencenter + lueur | m4/hotfix-credit-1113 @6c91413b4c (TÊTE NEUVE 23:4xZ ; sur 718c, 0 auteur « Claude », 0 signature, 22520/21440/1901) | BON donné sur a4ad | dire ce que change 6c91 ; BON sur 6c91 ; rendu nav37b 390 |
 | lnp3 | m3/ln-papier-mehrfach-37-1113 @4a23d5a002 | propre | BON ; nav37b (8 rouges sur l'ancienne tête) |
 | ausgabe-art | m4/hotfix-ausgabe-art-1113 @17a2ffd91d | propre | BON ; re-rendu nav (2 mineurs 390) |
 | arbzg-schalter | m4/hotfix-arbzg-schalter-1113 @dc868511ab | pas sur dcbc | merge ; bloc Stammdaten AVANT/APRÈS ; 432680 (OUI A.mig ?) |
-## TRAIN 38 (pose par UN commit de M4)
-a/train38-1113 toujours @4d2b6100ca à 23:31Z (pas de regel). Visuel nav37 23:29Z : rien ne bloque la pose (3 sous EIN, 4 anciens, 1 non prouvé). MANQUE : regel (voie A 298 → 300, ancres T07, WORTLAUT-ABDECKUNG, wagon 16 ?) + suite + BON de M1.ba-24. ALERTE : ba-24 n'a rien écrit depuis 22:08Z.
+## TRAIN 38 (pose par UN commit de M4) — 23:50Z
+a/train38-1113 toujours @4d2b6100ca. Visuel : CLOS, rien ne bloque la pose. M1.ba-24 a répondu à 23:42Z : BLOQUÉE par les permissions de sa session (l'acte 298 → 300 et le push des ancres T07 lui sont refusés) ; elle propose de passer le regel. Ordre de M4 (23:41Z, point 1) appliqué par M5 à 23:50Z : REGEL DU 38 → M2.chef-serveur-2 (recette de ba-24 : inbox/M4 …umwq).
+MANQUE : tête de regel, suite (parts), BON. RÉSERVE : si la session de chef-serveur-2 refuse aussi l'acte 298 → 300, personne ne contourne : c'est le propriétaire qui ouvre la permission.
+INTERDITS D'ALLUMAGE après la pose (M4 23:41Z) : ui:zentrale_kopf, fuhrpark:fahrzeug_notiz_eng, josan.vorwarnen.
 
 ## CONTRÔLE de 22:27Z pour le déploiement n°3 de 22:40Z (têtes : fetch + merge-base ; signatures et auteur « Claude » sur 46b5..tête)
 | hotfix | TÊTE EXACTE | 46b5 | signatures | auteur « Claude » | pièces | verdict M5 |

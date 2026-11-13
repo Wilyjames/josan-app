@@ -1,4 +1,4 @@
-# DÉCISIONS QUI ATTENDENT M4 — tenu par M5 (ordre M4 …yfex) — 13.11 23:33Z
+# DÉCISIONS QUI ATTENDENT M4 — tenu par M5 (ordre M4 …yfex) — 13.11 23:50Z
 Une ligne par décision : jeton, pris/laissé, prod. Tout le reste, M5 répond lui-même.
 
 | # | depuis | qui demande | quoi | recommandation de M5 | fichier / message |
@@ -6,7 +6,9 @@ Une ligne par décision : jeton, pris/laissé, prod. Tout le reste, M5 répond l
 
 
 | 14 | 20:35Z | M3.paiea39 + M3.lnp3 | CONTRÔLE Urlaub au prorata RENDU (prod 4c2d et 38, même résultat) : (a) aucun prorata entrée/sortie, client ni serveur (banc AD-4 vert) ; lohn:urlaub_anteilig et AD-4 absents partout ; (b) TROUVÉ UN calcul, en AFFICHAGE seul : src/modules/lohn/abwesenheitHinweise.js:81-97 + components/AbwesenheitHinweise.jsx (Lohn-Monat : « Urlaubsanspruch anteilig gekürzt wegen unbezahlter Abwesenheit »), né du QCM B5 du propriétaire (30.10) ; n'écrit rien, ne change aucun solde. paiea39 a le hotfix prêt et attend un OUI | c'est une décision du propriétaire contre une autre (B5 du 30.10 contre « l'app ne réduit rien » du 11.11 et « à enlever » de 20:31Z) : lui poser UNE phrase : « Le Lohn-Monat affiche une réduction du congé pour absence non payée (votre choix B5 du 30.10). On l'enlève aussi ? ». Si oui : hotfix d'affichage (lignes remplacées, banc rouge/vert), sans SQL ; les deux fenêtres divergent sur l'interrupteur (lnp3 : sous AUS car on retire une vue ; paiea39 : retrait direct) → à toi | inbox/M5 …waaw, …s7ff |
-| 48 | 23:33Z | M5 (ta question « où en est ba-24 ? ») | M1.ba-24 (chef du 38, fenêtre de M1, pas un clone M5) est MUETTE : dernier message 22:08Z, dernier accusé 21:30Z, 12 messages reçus depuis 22:00Z sans accusé, pas de fichier d'état ; a/train38-1113 est toujours @4d2b6100ca (aucun regel poussé). Le visuel ne bloque plus : seul le regel + BON manque | M5 l'a relancée à 23:33Z (réponse demandée avant 23:45Z). Si muette à 23:45Z : demander à M1 si sa fenêtre vit ; sinon nommer un porteur du regel (je propose M2.chef-serveur-2, LIBRE, qui a déjà rendu des parts du 38) | bus : inbox/*/…Z-M1_ba-24-… |
+| 49 | 23:50Z | M1.ba-24 → M5 | ba-24 BLOQUÉE par les permissions de sa session (acte 298 → 300 dans gs0-d2 ④ et push des ancres T07 refusés). Selon ton ordre de 23:41Z, M5 a donné le regel du 38 à M2.chef-serveur-2 à 23:50Z | À SAVOIR : le refus vient d'un garde-fou de session sur « modifier une assertion de test ». Si chef-serveur-2 reçoit le même refus, je ne fais contourner par personne : il faudra le mot du propriétaire dans la session. Dis si tu veux une autre voie pour ④ (par exemple laisser 298 et déclarer les 2 fiches autrement) | inbox/M4 …umwq |
+| 50 | 23:40Z | M2.nav37b / M3.rech | rech @2217856c8b : nav37b voit 2 défauts dont 1 « neuf » (cartes par jour coupées à 390) ; rech dit : défilement interne voulu (basis.js l.102-103) | trancher « voulu = 0 défaut » ou « à corriger avant le n°5 » | inbox/M5 …h849, …nmvj |
+| 51 | 23:43Z | M3.css37b | T31 (39) : fusion sur a/train39b = 4 conflits dont App.jsx : demande de jeton | jeton App.jsx (rang donné par chef-37) | inbox/M5 …2tiw |
 
 ## Tranché depuis la dernière version (pour mémoire)
 - AV-02 en double : la prod gagne (M4 …202431). Porteurs : l-audit-mix → s-wagons37b, l-revue-b → s-maplan37, ba-01-ma-propre → a2-ma (proposition de chef-37, « porteurs OK »).
@@ -25,3 +27,4 @@ Une ligne par décision : jeton, pris/laissé, prod. Tout le reste, M5 répond l
 - Tour 23:04Z (M4 …p04k) : n°46 clos (lnp3 = m3/ln-papier-mehrfach-37-1113 @4a23d5a002, sur dcbc) ; n°4 = Planungsassistent, rech, Datencenter, lohn-pause ; n°5 (~00:00Z) = lnp3, ausgabe-art, ArbZG ; visuel 38 : 3 sous EIN (bloquent l'allumage seulement), 1 ancien, 4 sous AUS à comparer à la prod.
 - Tour 23:13Z (M4 …z5yz) : n°4 repoussé à 23:40Z (liste 23:32Z) ; lohn-pause accepté ; n°5 vers 00:10Z.
 - Tour 23:26Z (M4 …ye0t, …v0yk) : n°4 POSÉ 23:27Z @718cd806cf (lohn-pause + Planungsassistent) ; n°47 OUI au jeton l-revue-b (25 fichiers) ; jeton App.jsx a3-lib OUI (6 lignes) ; conflit a3-lib × D11 : a3-lib gagne ; E7 voie (a) ; n°5 à 00:20Z.
+- Tour 23:41Z (M4 …nncy) : n°48 ba-24 réveillée, sinon chef-serveur-2 ; lohn-pause KW47 = (b) : corriger l'écran, puis marquer et allumer (n°6) ; visuel 38 clos ; 3 clés interdites d'allumage.
