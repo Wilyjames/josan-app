@@ -8,7 +8,7 @@ Aucun conflit ne touche drehbuch, BEWEIS, JOURS-BANC ni JOUBAR. App.jsx est touc
 La plus haute migration du 37 est 20261113432400. Toute migration d'un wagon du 38 qui a un numéro PLUS PETIT
 est hors ordre, comme T24 au 37. A.mig dit, pour chacune : renommage par `git mv` (corps identique, md5 gardé)
 ou ordre de pose déclaré.
-- Plus petites que 432400 : 401800/401810/401820 (T18) · 418450 (t06 via ba-02) · 418480 (T02) · 420600/420800 (smart-ki) ·
+- Plus petites que 432400 : 401800/401810/401820 (T18) · 418480 (T02) · 420600/420800 (smart-ki) ·
   420700/431250/431260 (ba-03 lot 1) · 431440 (A2') · 432320 (t06) · 432350 (fileindex) · 432360 (a2-droits) · 432370 (T07).
 - Plus grande : 432410 (A3-01).
 
@@ -16,16 +16,15 @@ ou ordre de pose déclaré.
 | ordre | lot | tête | migration(s) | merge à blanc sur b003a4f881 |
 |---|---|---|---|---|
 | 1 | T18 sauvegardes | m1/t18-sicherung-1113 @cb8000f4a5 | 401800, 401810, 401820 | conflit : manifest-abweichungen.json |
-| 2 | t06 (via ba-02) | m1/ba-02-train37-1113 @7f38fdf8fc | 418450 | conflit : src/__tests__/audit-schirm-rendu.test.js — ⚠ t06 a DEUX têtes (voir 7) : choisir avec ba-13 |
 | 3 | T02 | m1/ba-13-t02-37-1113 @03f8b15442 | 418480 | conflits : ANKER-APP-A-POSER.md, fuhrpark/components/FahrzeugProtokollSheet.jsx, fuhrpark/repository.js, ma-profil/ProfilMaquette.jsx, manifest — Gate Sweep |
 | 4 | smart-ki (s-ki37) | m2/s-ki37-1113 @3af1091e43 | 420600, 420800 | conflits : ANKER-APP-A-POSER.md, scripts/w4/rechte-saat.mjs, src/lib/rechteKatalog.js (src/lib : porteur M1.a3-lib) |
 | 5 | ba-03 + É1 + lot 1 | m2/s-lohn04-1113 @73b8e70f30 | 420700, 431250, 431260 | conflits : WORTLAUT-ABDECKUNG.md, ANKER-APP-A-POSER.md, LIENS-LAUF-4.json, LIENS-PLAN.json, ETAT-CIBLE.json, sim5-teamleiter-nur-lesen.test.js, w4-reihenfolge, src/lib/rechte.js, manifest (porteuse archivée) |
 | 6 | A2' (s-lib37) | m2/s-lib37-waise-1113 @a83815d7d6 | 431440 | conflits : c-eventlog-stand-ohne-transition (épingle 94→95), w4-reihenfolge |
-| 7 | t06 | m1/ba-13-t06-37-1113 @26d9e14cb8 | 432320 | conflit : audit-schirm-rendu.test.js |
+| 7 | t06 | m1/ba-13-t06-37-1113 @94e6a0b13a (contient ba-02 @7f38fdf8fc ; 418450 renommée 432320 par git mv, md5 gardé) | 432320 | conflit : audit-schirm-rendu.test.js — RENDU …4jfd : 4 bis 4413, 0 rouge neuf ; ⚠ 2 portes neuves → gate-sweep + kette.sh à régénérer, et 2 FAKTEN avec jours DREHBUCH/BEWEIS : ARRÊT, décision M1/propriétaire (règle : on ne touche ni drehbuch ni BEWEIS) |
 | 8 | fileindex Dispo (contient A2') | m1/ba-24-fileindex-dispo-37-1113 @032f92d0c0 | (431440) + 432350 | conflits : c-eventlog, w4-reihenfolge, manifest — APRÈS 6 ; RENDU vert …hu9l |
 | 9 | a2-droits verlauf | m2/a2-droits-verlauf-1113 @7c8cb15515 | 432360 | conflits : w4-reihenfolge, manifest — RENDU vert …x9sr |
 | 10 | T07 Bußgeld | m1/ba-22-T07-37-1113 @c1418bcfd5 | 432370 | conflits : WORTLAUT-ABDECKUNG.md, ANKER-APP-A-POSER.md, LIENS-LAUF-4.json, LIENS-PLAN.json, audit-schirm-rendu.test.js |
-| 11 | A3-01 (a3-sql) | m1/a3-sql-fix-1113 @8884569c49 | 432410 | propre |
+| 11 | A3-01 (a3-sql) | m1/a3-sql-fix-1113 @ce4a8bd17b | 432410 | conflit : manifest-abweichungen.json — RENDU …jwut : 0 rouge neuf ; 69 nav EN ATTENTE (tête de file nav) |
 
 Conflits mécaniques qui reviendront à chaque wagon à migration : w4-reihenfolge (une ligne NACH_32 par migration : garder toutes les lignes),
 manifest-abweichungen.json (un bloc ausstehend par migration : garder tous les blocs), ETAT-CIBLE.json (une entrée par interrupteur).
@@ -33,7 +32,7 @@ WORTLAUT-ABDECKUNG.md, ANKER-APP-A-POSER.md, LIENS-*.json : fichiers produits pa
 
 ## 2. Dépendances
 - 8 (fileindex) contient 6 (A2') : monter 6 puis 8 (8 n'apporte alors que 432350).
-- t06 : 2 et 7 sont deux têtes du même lot → une seule à monter (ba-13 / A.mig).
+- t06 : UNE tête, @94e6a0b13a (ba-02 incluse).
 - ba-03 : lot 1 (5), puis paie (12), puis C6 + preuve (13).
 - smart-ki (4) et ba-03 (5) touchent tous deux src/lib (rechteKatalog.js, rechte.js) : porteur src/lib M1.a3-lib.
 - src/modules/lohn/components/LohnBereich.jsx est touché par TROIS wagons : ba-03 paie (12), a2-durch (16), T32 (20) → à monter l'un après l'autre, avec rejeu des lecteurs à chaque fois.
@@ -43,7 +42,7 @@ WORTLAUT-ABDECKUNG.md, ANKER-APP-A-POSER.md, LIENS-*.json : fichiers produits pa
 |---|---|---|---|---|
 | 12 | ba-03 paie | m2/s-lohn04-paie-1113 @60fd119355 | conflit : lohn/components/LohnBereich.jsx | ? |
 | 13 | C6 + preuve paie | m2/s-lohn04-c6-preuve-1113 @a5c64b3738 | propre | porteur s-noms37 |
-| 14 | A2-droits-03 | m2/s-droits03-37-1113 @18fa264373 | propre | partie 2 (label par migration) : numéro A.mig à venir |
+| 14 | A2-droits-03 partie 1 | m2/s-droits03-37-1113 @18fa264373 | propre (sa base m2/s-droits37 @6a9f4dd36f est DÉJÀ dans le 37) | RENDU …fafw : 5901 hors nav, 0 rouge neuf ; 103 nav EN ATTENTE ; partie 2 = wagon à part, numéro A.mig attendu |
 | 15 | a2-modules mineures | m2/a2-modules-min-1113 @ebd47be25b | propre | RENDU 4 bis 2421, 0 rouge neuf |
 | 16 | a2-durch min3 | m2/a2-durch-min3-1113 @6a976de877 | conflits : abschluss/logic.js, anforderungen/components/MaFuerDich.jsx, anforderungen/fuerDichAnsicht.js, lohn/components/LohnBereich.jsx | OUI M1 08:21Z ; épingle anfragen-premium.test.jsx:83 |
 | 17 | a2-ma ajout | m1/a2-ma-fix-1113 @11ea25aa2a | propre | ? |
@@ -60,11 +59,16 @@ Têtes non vues (« ? » d'ENTREE-38, pas de merge à blanc) : a2-droits mineure
 a2-partiels 06, T36 W2…, verw-c, T50 (RENDU L5 @ff5ea54c81 à essayer), piste ma-l-04 −2.
 
 ## 4. Ordre proposé (après le OUI d'A.mig sur les numéros)
-1) migrations 1 → 11 (une seule tête t06) ; 2) dépendances 12, 13, puis 14 ; 3) wagons sans migration verts et sans nav en attente : 15, 17, 24 ;
+1) migrations 1 → 11 (t06 seulement après la décision sur les FAKTEN) ; 2) dépendances 12, 13, puis 14 ; 3) wagons sans migration verts et sans nav en attente : 15, 17, 24 ;
 4) ceux qui attendent la nav ou une décision : 16, 18, 20, 21, 23, puis 19 et 22 quand ils seront verts.
 À chaque wagon : 4 bis (lecteurs-complets) sur la tête du train, sous le piège ; chaque rouge avec sa colonne prod.
 
 ## 5. File nav du 38 (M2.nav37)
 1. a3-sql : 69 bancs (en tête) ;
 2. fileindex Dispo @032f92d0c0 : 73 bancs, md5 f391116db768140787cb324369c6e73c (DEMANDE …4csr) ;
+3. A2-droits-03 partie 1 : 103 bancs (…857v) ; t06 : en cours chez nav37 ;
 puis, dans l'ordre de montage, les listes navigateur de chaque wagon.
+
+## RENDUs reçus (accusés par M1.ba-24 sur SON adresse, 09:50Z)
+- A3-01 @ce4a8bd17b (…jwut) · t06 @94e6a0b13a (…4jfd) · A2-droits-03 p.1 @18fa264373 (…fafw).
+- Inbox M2.chef-38 NON accusée : …x9sr (432360), …hu9l (fileindex).
