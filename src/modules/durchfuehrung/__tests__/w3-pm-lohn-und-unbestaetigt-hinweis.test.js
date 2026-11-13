@@ -22,7 +22,8 @@ import { berechneLohnMonat } from "../../lohn/logic.js";
 import { welt, einsaetzeVon, SD, MA_A } from "../../lohn/__tests__/e2b-welt.js";
 
 const lies = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
-const APP = lies("../../../legacy/App.jsx");
+// T36 W2 (train 37) : MonatView est sorti d'App.jsx vers modules/statistik/MonatView.jsx (octet pour octet, E1) : APP = quelle().
+const APP = quelle();
 const BOARD = lies("../components/DurchfuehrungBoard.jsx");
 
 describe("W3c (1) · un montant de paie PAR PERSONNE ne se lit que par Admin, GF et Lohn", () => {
@@ -75,6 +76,7 @@ describe("W3c (2) · Konstat d'une Schicht non confirmée : permis, et le board 
 // bestätigt » à côté de l'avertissement « Schicht nicht bestätigt » : deux
 // faits différents, deux mots (décision du coordinateur).
 import { durchMeta } from "../logic.js";
+import { quelle } from "../../../__tests__/_quelle.js";
 describe("W3d · le constat ouvert a son propre mot", () => {
   it("« Noch nicht festgestellt »", () => {
     expect(durchMeta("offen").label).toBe("Noch nicht festgestellt");
