@@ -157,6 +157,7 @@ function LosBlock({ s, los, darf, darfNachtrag, onLos, onNachtrag, an = false, t
       {darf && <LnErfassen los={s} onSpeichern={(abruf) => onLos((l) => ({ ...l, abrufe: [...(l.abrufe || []), abruf] }))} />}
       {darfNachtrag && losAlarm && (
         <button type="button" className="btn-ghost sm" data-testid="lv-nachtrag-beantragen" style={{ minHeight: 44 }} disabled={an && !!gesperrt}
+          title={an && gesperrt ? gesperrt : ""}
           onClick={() => onNachtrag(s)}>{tt("Nachtrag beantragen")}</button>
       )}
       {darfNachtrag && losAlarm && an && gesperrt && <div className="hint" data-testid="lv-nachtrag-gesperrt">{gesperrt}</div>}{/* T51 F3 : un NT du Los déjà eingereicht / in Prüfung → pas de doublon ; le dépôt n'est pas touché */}

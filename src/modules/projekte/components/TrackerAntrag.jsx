@@ -119,6 +119,7 @@ export default function TrackerAntrag({ projekt: pP = null, lose: lP = null, los
           <div className="fakt no-print">
             <button type="button" className="btn-ghost sm" style={{ minHeight: 44 }} data-testid="nt-antrag-pdf" disabled={laeuft} onClick={pdf}>{tt("PDF")}</button>
             {darf && <button type="button" className="btn-prim" style={{ minHeight: 44 }} data-testid="nt-antrag-register" disabled={!a.fertig || laeuft || !!gespeichertId}
+              title={gespeichertId ? tt("Bereits ins Register übernommen.") : !a.fertig ? tt("Mindestens eine Menge NT eintragen und alle Fehler in den Zeilen beheben.") : ""}
               onClick={uebernehmen}>{tt("Ins Register übernehmen")}</button>}
           </div>
         </>}
