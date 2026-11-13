@@ -1,0 +1,85 @@
+diff --git a/src/legacy/App.jsx b/src/legacy/App.jsx
+index d253454910..579ea30fe9 100644
+--- a/src/legacy/App.jsx
++++ b/src/legacy/App.jsx
+@@ -93,7 +93,7 @@ import { kollisionsMeldung, schreibFehlerSatz, haltZeile, schluesselText, zeitTe
+ // 28.09.2026 · UPDATE 14, n°461 — les deux clefs qui ne portent aucune saisie.
+ import { istProjektion, projektionAufFrisch } from "../lib/projektionen.js";
+ // 05.09.2026 · S10 — la file d'écriture qui se vide avant que la page ne meure.
+-import { schreibFile } from "../lib/schreibfile.js"; import { antwortUmbasieren, serverWocheUebernehmen, umbasierteKonflikte, umbasierteKonflikteVerwerfen } from "../lib/planAntwortUebernehmen.js";
++import { schreibFile } from "../lib/schreibfile.js"; import { eingabeBeginnt } from "../modules/pwa/neue-version.js"; import { antwortUmbasieren, serverWocheUebernehmen, umbasierteKonflikte, umbasierteKonflikteVerwerfen } from "../lib/planAntwortUebernehmen.js";
+ import { letzteSchreibfolge } from "../lib/letzteSchreibfolge.js";
+ import { distanceKm, naehe, adresseAusPunkt } from "../lib/geo.js"; import { baustellenOrt } from "../lib/baustellenOrt.js"; import { kurzLinkPunkt } from "../lib/kartenlink.js";   // HOTFIX-FLOTTE 11.11 : Adresse der Baustelle = Treffpunkt (ligne remplacée)
+ import { demoData } from "../lib/demoData.js"; import { fehlerInSicht } from "../lib/fehlerInSicht.js"; import MaC2Antrag from "../modules/ma-einreichen/MaC2Antrag.jsx"; import { MQ_EINR } from "../modules/ma-einreichen/mq.js"; import { C2_ANTRAG_TYPEN } from "../modules/ma-einreichen/ma-c2-verdrahtung.js"; import { teamServer } from "../modules/chat/teamRechte.js"; import { EINGANG_ART } from "../modules/ma-einreichen/ma-c2-verdrahtung.js"; import MaC2SucheTor from "../modules/ma-suche/MaC2SucheTor.jsx"; import { teamAbteilungZiel } from "../modules/maTeamB1/teamZiel.js"; import { vorschussHeuteSchonText } from "../modules/antraege/timeline.js"; // EXT-11 (28.10) : le refus d une modale sort de sous la rangee collante
+@@ -1684,7 +1684,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
+       // suivants. Un vrai changement distant est rattrapé au tick suivant.
+       // 05.09.2026 · S10 — la file sait dire elle-même ce qui attend
+       // (`hatOffene`) depuis qu'elle sait se vider (src/lib/schreibfile.js).
+-      const inTipparbeit=(tag)=>!!(saveT.current&&saveT.current.hatOffene&&saveT.current.hatOffene(tag))
++      const inTipparbeit=(tag)=>!!(saveT.current&&saveT.current.hatOffene&&saveT.current.hatOffene(tag))||!!(saveT.current&&saveT.current.schreibtGerade&&saveT.current.schreibtGerade(tag))   // HOTFIX 13.11 plan : l'écriture EN VOL aussi (RPC, aucune marque avant la réponse)
+         ||kuerzlichGeschrieben("plan:week:"+tag);
+       const wochenTags=tout||(keys.has("plan:index")&&!indexStand.current)?[]:[...keys].filter(k=>k.startsWith("plan:week:")).map(k=>k.slice("plan:week:".length));
+       for(const tag of wochenTags){
+@@ -2361,7 +2361,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
+   //      est une saisie perdue avec l'air d'avoir été enregistrée.
+   // ============================================================
+   const[planKonflikte,setPlanKonflikte]=useState(null);
+-  if(!saveT.current||!saveT.current.plane)saveT.current=schreibFile({
++  if(!saveT.current||!saveT.current.plane)saveT.current=schreibFile({belegen:(k)=>eingabeBeginnt("plan:schreiben:"+k),   // HOTFIX 13.11 plan : une mise à jour ne recharge pas la page tant qu une semaine attend ou vole
+     schreiben:async(tag,w)=>{
+       const r=await planungRepository.writeWeekZusammengefuehrt(tag,w);
+       // ① La semaine FUSIONNÉE redevient la vérité de l'écran. `setData` est
+diff --git a/src/lib/schreibfile.js b/src/lib/schreibfile.js
+index 26d75a34c3..cced59f6cd 100644
+--- a/src/lib/schreibfile.js
++++ b/src/lib/schreibfile.js
+@@ -68,7 +68,10 @@
+  *        souffle : appelé en SYNCHRONE, il doit déposer sans réseau. Jamais
+  *        appelé par le minuteur ordinaire — seulement par `spuelen(k,{letzterAtem:true})`.
+  */
+-export function schreibFile({ schreiben, verzoegerung = 400, aufFehler = null, vormerken = null } = {}) {
++export function schreibFile({ schreiben, verzoegerung = 400, aufFehler = null, vormerken = null, belegen = null } = {}) {   // HOTFIX 13.11 plan : `belegen(k)` inscrit la clé au registre des saisies (modules/pwa/neue-version.js, eingabeBeginnt) tant qu'elle attend OU vole, et rend sa libération — le rechargement d'une mise à jour attend
++  const belegt = new Map();      // clé → libération rendue par `belegen`
++  const halten = (k) => { if (!belegen || belegt.has(k)) return; try { const frei = belegen(k); belegt.set(k, typeof frei === "function" ? frei : () => {}); } catch { /* le registre ne bloque jamais la saisie */ } };
++  const loslassen = (k) => { if (wartend.has(k) || laeuft.has(k)) return; const frei = belegt.get(k); if (!frei) return; belegt.delete(k); try { frei(); } catch { /* témoin */ } };
+   const minuteure = new Map();   // clé → id de setTimeout
+   const wartend = new Map();     // clé → valeur en attente d'écriture
+   const imFlug = new Map();      // D-1 (11.11.2026) : clé → valeur EN VOL (retirée de `wartend`, réseau pendant)
+@@ -130,7 +133,7 @@ export function schreibFile({ schreiben, verzoegerung = 400, aufFehler = null, v
+     // Une écriture de CETTE clé vole déjà : on attend sa fin plutôt que d'en
+     // lancer une seconde à côté. C'est la seule ligne qui manquait.
+     if (laeuft.has(k)) { try { await laeuft.get(k); } catch { /* la voix a déjà parlé */ } }
+-    if (!wartend.has(k)) return false;
++    if (!wartend.has(k)) { loslassen(k); return false; }
+     const wert = wartend.get(k);
+     // On retire AVANT d'écrire : si l'écriture prend du temps et qu'une
+     // nouvelle frappe arrive entre-temps, elle repose sa propre attente et
+@@ -142,7 +145,7 @@ export function schreibFile({ schreiben, verzoegerung = 400, aufFehler = null, v
+       catch (e) { if (aufFehler) { try { aufFehler(e, k, wert); } catch { /* la voix ne casse rien */ } } }
+     })();
+     laeuft.set(k, vol); imFlug.set(k, wert);
+-    try { await vol; } finally { if (laeuft.get(k) === vol) { laeuft.delete(k); imFlug.delete(k); } }
++    try { await vol; } finally { if (laeuft.get(k) === vol) { laeuft.delete(k); imFlug.delete(k); } loslassen(k); }
+     return true;
+   };
+ 
+@@ -150,7 +153,7 @@ export function schreibFile({ schreiben, verzoegerung = 400, aufFehler = null, v
+     /** Poser une valeur : elle partira après le repos, ou au premier souffle. */
+     plane(schluessel, wert) {
+       const k = String(schluessel);
+-      wartend.set(k, wert);
++      wartend.set(k, wert); halten(k);
+       stoppen(k);
+       minuteure.set(k, setTimeout(() => { jetztSchreiben(k); }, verzoegerung));
+     },
+@@ -182,6 +185,10 @@ export function schreibFile({ schreiben, verzoegerung = 400, aufFehler = null, v
+     },
+     /** Cette clé est-elle en cours de frappe ? (garde anti-écho du 06.08) */
+     hatOffene(schluessel) { return wartend.has(String(schluessel)); },
++    /** HOTFIX 13.11 plan : cette clé a-t-elle une écriture EN VOL (partie, réponse pas encore là) ?
++     *  La garde anti-écho d'App.jsx la compte : une relecture pendant le vol remettait l'état d'AVANT
++     *  à l'écran, et la réponse du serveur, qui ne se pose que sur la semaine envoyée, était jetée. */
++    schreibtGerade(schluessel) { return laeuft.has(String(schluessel)); },
+     /** Ce qui attend encore — pour un écran qui veut le dire. */
+     offeneSchluessel() { return [...wartend.keys()]; },
+     /** La valeur encore en attente sous cette clé (ou `undefined`). */
