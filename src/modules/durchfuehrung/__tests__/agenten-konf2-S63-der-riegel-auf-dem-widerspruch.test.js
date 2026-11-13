@@ -191,7 +191,7 @@ describe("S63 ③ LA PORTE — le cadenas refuse le silence, avant toute écritu
     // 04.11.2026 · AUD-D07-G2-007 : « bestätigt » a désormais SA garde (début de Schicht, liste des
     // non-contrôlés) — à part ; le cadenas, lui, ne bloque toujours ni bestätigt ni offen.
     const garde = PORTE.slice(PORTE.indexOf('if (status === "abgeschlossen")'),
-      PORTE.indexOf('if (status === "bestaetigt")'));
+      PORTE.indexOf('if (pruefungGilt(status))'));   // 13.11 OUI M1 (…5maz) : repère de fin seul (faute 11, même ligne 204)
     expect(garde).not.toMatch(/bestaetigt/);
     expect(garde).not.toMatch(/"offen"/);
   });
