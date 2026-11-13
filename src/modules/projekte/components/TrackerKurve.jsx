@@ -11,7 +11,7 @@ import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { losFarbe } from "../trackerEinstellungen.js";
 import { pct1 } from "../trackerDaten.js";
-import "./tracker.css";
+import "./trackerStil.js";   // tracker.css + trackerLoseVergleich.css, posées dans <head> (MAX_ASSETS, train 37)
 
 const B = 640, H = 220, L = 44, R = 92, O = 12, U = 28;   // largeur, hauteur, marges gauche / droite / haut / bas
 const STRICH = ["", "6 3", "2 3", "8 3 2 3"];

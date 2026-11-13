@@ -10,7 +10,7 @@ import { losFarbe } from "../trackerEinstellungen.js";
 import { pct1, statusKlasse } from "../trackerDaten.js";
 import { fixedDe } from "../tracker.js";
 import TrackerKurve from "./TrackerKurve.jsx"; import TrackerLoseVergleich from "./TrackerLoseVergleich.jsx";   // F6 (ba-14)
-import "./tracker.css";
+import "./trackerStil.js";   // tracker.css + trackerLoseVergleich.css, posées dans <head> (MAX_ASSETS, train 37)
 
 function Kachel({ label, wert, unter, testid, status }) {
   return (

@@ -10,7 +10,7 @@ import { tt } from "../../../i18n.js";
 import { euro, clean } from "../../../lib/format.js";
 import { losFarbe } from "../trackerEinstellungen.js";
 import { pct1, mengeDe, tagDe, statusKlasse, lnFeldPatch } from "../trackerDaten.js";
-import "./tracker.css";
+import "./trackerStil.js";   // tracker.css + trackerLoseVergleich.css, posées dans <head> (MAX_ASSETS, train 37)
 
 const St = ({ s }) => (s ? <span className={`trk-st trk-st-${statusKlasse(s)}`}>{tt(s)}</span> : null);
 const KPI = [
