@@ -53,7 +53,7 @@ export const SCHIRME = [
   { nr: "303", drole: "verwaltung", view: "kosten", schritte: [".kos-akt"], wurzel: '[data-anker="kosten"]', zeichen: '[data-anker="kosten.auch-archivierte"]', zeichenEin: true },
   { nr: "305", drole: "statistiker", view: "assistent", tippen: ['[data-anker="assistent.eingabe"]', "Was kommt diese Woche?"], schritte: ['[data-anker="assistent.fragen"]'], wurzel: '[data-anker="assistent.feld"]', zeichen: '[data-anker="assistent.satz"]', zeichenEin: null },
   { nr: "306", drole: "projektmanager", view: "projekte", wurzel: DISPO_WURZEL, zeichen: null },
-  { nr: "307", drole: "mitarbeiter", tab: "plan", wurzel: '[data-anker="ma-woche"]', zeichen: null },
+  { nr: "307", drole: "mitarbeiter", tab: "plan", wurzel: '.macontent[data-ma-tab="plan"]', zeichen: null },   // passe 92 : ma-woche n'est pas monté au Plan
   { nr: "308", drole: "mitarbeiter", tab: "heute", schritte: ['[data-anker="schale-glocke-knopf"]'], wurzel: '[data-anker="schale-glocke-panel"]', zeichen: null },
   { nr: "309", drole: "master", view: "notation", wurzel: '[data-anker="notation"]', zeichen: null },
   { nr: "310", drole: "master", view: "verlauf", wurzel: '[data-anker="verlauf"]', zeichen: null },
@@ -183,14 +183,17 @@ async function anmelden(drole) {
 }
 
 const klick = (page, sel) => page.evaluate((s) => { const el = document.querySelector(s); if (el) el.click(); return !!el; }, sel);
+// passe 92 : l'écran Team (KommTeam) se charge à la demande ; on attend l'élément avant de le cliquer.
+const klickWarten = async (page, sel, ms = 20000) => { await page.waitForSelector(sel, { timeout: ms, state: "attached" }).catch(() => {}); return klick(page, sel); };
 
 async function schirm(sitz, s) {
   const { page } = sitz; const k0 = sitz.konsole.length; const f0 = sitz.fremd.length;
   const r = { nr: s.nr, drole: s.drole, wo: s.view || "ma-tab-" + s.tab, schritte: [] };
-  r.navigiert = s.view ? await klick(page, `[data-view="${s.view}"]`) : await klick(page, `[data-anker="ma-tab-${s.tab}"]`);
+  // passe 92 : l'entrée du menu latéral d'abord (le 1er [data-view] du DOM peut être une copie), sinon le 1er [data-view].
+  r.navigiert = s.view ? ((await klick(page, `[data-anker="menue-eintrag-${s.view}"]`)) || (await klick(page, `[data-view="${s.view}"]`))) : await klick(page, `[data-anker="ma-tab-${s.tab}"]`);
   await warten(2500);
   if (s.tippen) { await page.fill(s.tippen[0], s.tippen[1]).catch(() => r.schritte.push("tippen: " + s.tippen[0] + " absent")); }
-  for (const sel of s.schritte || []) { const ok = await klick(page, sel); r.schritte.push(sel + (ok ? " ✓" : " absent")); await warten(1500); }
+  for (const sel of s.schritte || []) { const ok = await klickWarten(page, sel); r.schritte.push(sel + (ok ? " ✓" : " absent")); await warten(1500); }
   r.wurzel = await page.waitForSelector(s.wurzel, { timeout: 20000 }).then(() => true).catch(() => false);
   await warten(1500);
   r.mass = await page.evaluate(messen, s.wurzel);
