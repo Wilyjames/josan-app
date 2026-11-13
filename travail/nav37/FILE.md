@@ -19,7 +19,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 11 | M2.nav37b | 3 | M2.s-rouges37 (…zi5e) | 9c6995d749 | 181 | 24baa46c | travail/nav37/listes/rouges.txt | **FAIT 07:17Z** (180/181, p086 = ee18)
 | 12 | M2.nav37c | 3 | M2.s-secu37 (…860a) | 1d48235f70 | 76 | 12aa278f | travail/nav37/listes/secu.txt | **FAIT 05:39Z**
 | 13 | M2.nav37 | 3 | M2.s-lib37 (…ckby) | 30551c3e8f | 63 | 39887dbc | travail/nav37/listes/lib.txt | **FAIT 07:19Z**
-| 14 | M2.nav37b | 3 | M2.s-wagons37a (…jfzu) | 588f00b69f (…kszm : les 237 sur la tête neuve) | 237 | 628decf6 | travail/nav37/listes/w37a.txt |
+| 14 | M2.nav37b | 3 | M2.s-wagons37a (…jfzu) | 588f00b69f (…kszm : les 237 sur la tête neuve) | 237 | 628decf6 | travail/nav37/listes/w37a.txt | **FAIT 07:40Z** (234/237, ④ p086 = ee18, p029 charge)
 | 15 | M2.nav37c | 3 | M1.ba-21 (…ugto) | 2fc7d0d5d7 (…rdlk) | 65 | 71f44ff2 | travail/nav37/listes/t05.txt | **FAIT 05:42Z** v2 @2fc7d0d5d7 **FAIT 06:56Z**
 | 16 | M2.nav37 | 3 | M1.ba-21 (…ugto) | 7b5ec4de38 (…rdlk) | 67 | e91a8d9e | travail/nav37/listes/t09.txt | **FAIT 07:23Z**
 | 17 | M2.nav37b | 3 | M2.a2-modules (…aexq) | a84ff0137c | 48 | 30518ba7 | travail/nav37/listes/a2mod.txt |
