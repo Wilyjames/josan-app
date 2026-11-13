@@ -906,6 +906,16 @@
       "funktion:dokumente_ketten_filter_vorher_an()",
       "koerper:dokumente_ketten_der_ids(p_ids text[])",
       "koerper:dokumente_ketten_filter_vorher_an()"
+    ],
+    "20261113432340": [
+      "constraint:audit_kette.audit_kette_art_check",
+      "funktion:audit_kette_reprise_inhalt(p_sicherung_id uuid, p_bis_id bigint)",
+      "koerper:audit_kette_anhaengen()",
+      "koerper:audit_kette_pruefen()",
+      "koerper:audit_kette_reprise_inhalt(p_sicherung_id uuid, p_bis_id bigint)",
+      "koerper:wiederherstellung_tabellen(p_sicherung_id uuid, p_bestaetigt boolean)",
+      "spalte:audit_kette.art",
+      "spalte:audit_kette.sicherung_id"
     ]
   },
   "jamais": {
