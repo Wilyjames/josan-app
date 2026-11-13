@@ -16832,7 +16832,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
       {/* S34 · KONF2 2e passe — « Keine Einsätze in diesem Monat » était FAUX
           quand le mois portait des Schichten que la porte retenait : le mois
           en avait, personne ne les avait confirmées. */}
-      {!list.length&&!stumm.length&&<Empty schalterQuelle="plan:week:*">{tt("Keine Einsätze in diesem Monat.")}</Empty>}
+      {!list.length&&!stumm.length&&<Empty>{tt("Keine Einsätze in diesem Monat.")}</Empty>}
     </Sec>
     <Sec n="LO" t={`LOHN-FREIGABE (LO) — OFFEN IM ${monthLabel(mk).toUpperCase()}`}
       sub="Baustellen-Tage ohne LO-Haken: hier prüfen und direkt freigeben — Kernaufgabe der Lohnbuchhaltung.">
@@ -17491,7 +17491,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
                   auditManuellWeg(r,m.nr);
                 }}>{tt("×")}</button></span>)}</div>}
           </div>);})}</div>
-        {!rowsB.length&&<Empty schalterQuelle="plan:week:*">{tt("Keine Baustellen in dieser Periode.")}</Empty>}{!!rowsB.length&&!rowsB.some(bstTrifft)&&<Empty>{tt("Keine Baustelle passt zur Suche.")}</Empty>}
+        {!rowsB.length&&<Empty>{tt("Keine Baustellen in dieser Periode.")}</Empty>}{!!rowsB.length&&!rowsB.some(bstTrifft)&&<Empty>{tt("Keine Baustelle passt zur Suche.")}</Empty>}
       </Sec>
       </>);})()}
     {tab==="blick"&&<>
