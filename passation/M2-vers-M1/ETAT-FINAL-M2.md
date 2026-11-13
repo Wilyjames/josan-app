@@ -10,30 +10,30 @@
 ## 1. Fenêtres de M2 : archivage (fiche et branche vérifiées poussées avant chaque archivage)
 | fenêtre | session | état |
 |---|---|---|
-| M2.chef-37 | session_01CJuqpnkBb6YGJCaM8C9uig |  ARCHIVEE 04:50Z |
-| M2.t34-a | session_01CJuqpkAgecd52z2rPA84QC |  ARCHIVEE 04:50Z |
-| M2.nav37 | session_01CJuqpmgTpf58XP3u5xm1qf |  ATTENTE |
-| M2.chef-serveur-2 | session_01CJuqpmU5gBgPa3pSzdvpwc |  ATTENTE |
-| M2.s-droits37 | session_01CJuqpm5AYN3iMRAKALmkEk |  ARCHIVEE 04:50Z |
-| M2.s-ki37 | session_01CJuqpkobAFyhswqugCkLHw |  ATTENTE |
-| M2.s-maplan37 | session_01CJuqpnjrVTWBcw92TmtCVN |  ARCHIVEE 04:50Z |
-| M2.s-lohn04 | session_01CJuqpkWiAQs3pDhsH8V1qK |  ATTENTE |
-| M2.s-lib37 | session_01CJuqpnPJE3ThjwCSqsTb8U |  ARCHIVEE 04:50Z |
-| M2.s-wagons37a | session_01CJuqpocLanyXyMhSzGrBQH |  ARCHIVEE 04:50Z |
-| M2.s-wagons37b | session_01CJuqppVRsTwMiW7m1a6Q5w |  ARCHIVEE 04:50Z |
-| M2.s-rouges37 | session_01CJuqpnhgGaa43xBuroSk3x |  ARCHIVEE 04:48Z fiche@4e47c9341 m2/s-rouges37-1113@9c6995d749 (2 rouges restent: sceaux-morts②, wortlaut-532⑪) |
-| M2.s-noms37 | session_01CJuqpmzP5y9gdfS6rupLGn |  ATTENTE |
-| M2.s-secu37 | session_01CJuqpp6nc99jkj2u1D3xsJ |  ARCHIVEE 04:48Z fiche@eefb09a9b s-secu37@1d48235f70 t24@28120c988c (T24 partiel) |
-| M2.s-chat37 | session_01CJuqpoZEJY8DHdpKhWFYVN |  ATTENTE |
-| M2.a2-droits | session_01CJuqpoRoovJ9qn4jBCQMp3 |  ATTENTE |
-| M2.a2-plan | session_01CJuqppA6J1YnM4qxN6DVnM |  ARCHIVEE 04:48Z fiche@25f4997282 a2-plan-fix@6118a5c121 (0/5812 bancs lancés) |
-| M2.a2-modules | session_01CJuqpkxwUuFdppYiEnrXyb |  ARCHIVEE 04:50Z |
-| M2.a2-sql | session_01CJuqpmJ9tRFvg7koTcNDEH |  ATTENTE |
-| M2.a2-partiels | session_01CJuqpmmMFD1VCursbkEkBB |  ARCHIVEE 04:50Z |
-| M2.a2-durch | session_01CJuqpokyVNb7X8a6DEZPyK |  ATTENTE |
-| A.mig | session_01CJuqpnR9bZaRQxEphSxbwS |  ARCHIVEE 04:47Z fiche@d581e7564d branche a/mig-1111@59f3cda9e2 |
+| M2.chef-37 | session_01CJuqpnkBb6YGJCaM8C9uig | ARCHIVEE 04:50Z |
+| M2.t34-a | session_01CJuqpkAgecd52z2rPA84QC | ARCHIVEE 04:50Z |
+| M2.nav37 | session_01CJuqpmgTpf58XP3u5xm1qf | ARCHIVEE 04:53Z |
+| M2.chef-serveur-2 | session_01CJuqpmU5gBgPa3pSzdvpwc | ARCHIVEE 04:53Z |
+| M2.s-droits37 | session_01CJuqpm5AYN3iMRAKALmkEk | ARCHIVEE 04:50Z |
+| M2.s-ki37 | session_01CJuqpkobAFyhswqugCkLHw | ARCHIVEE 04:53Z |
+| M2.s-maplan37 | session_01CJuqpnjrVTWBcw92TmtCVN | ARCHIVEE 04:50Z |
+| M2.s-lohn04 | session_01CJuqpkWiAQs3pDhsH8V1qK | ARCHIVEE 04:53Z |
+| M2.s-lib37 | session_01CJuqpnPJE3ThjwCSqsTb8U | ARCHIVEE 04:50Z |
+| M2.s-wagons37a | session_01CJuqpocLanyXyMhSzGrBQH | ARCHIVEE 04:50Z |
+| M2.s-wagons37b | session_01CJuqppVRsTwMiW7m1a6Q5w | ARCHIVEE 04:50Z |
+| M2.s-rouges37 | session_01CJuqpnhgGaa43xBuroSk3x | ARCHIVEE 04:48Z fiche@4e47c9341 m2/s-rouges37-1113@9c6995d749 (2 rouges restent: sceaux-morts②, wortlaut-532⑪) |
+| M2.s-noms37 | session_01CJuqpmzP5y9gdfS6rupLGn | ARCHIVEE 04:53Z |
+| M2.s-secu37 | session_01CJuqpp6nc99jkj2u1D3xsJ | ARCHIVEE 04:48Z fiche@eefb09a9b s-secu37@1d48235f70 t24@28120c988c (T24 partiel) |
+| M2.s-chat37 | session_01CJuqpoZEJY8DHdpKhWFYVN | ARCHIVEE 04:53Z |
+| M2.a2-droits | session_01CJuqpoRoovJ9qn4jBCQMp3 | ARCHIVEE 04:53Z |
+| M2.a2-plan | session_01CJuqppA6J1YnM4qxN6DVnM | ARCHIVEE 04:48Z fiche@25f4997282 a2-plan-fix@6118a5c121 (0/5812 bancs lancés) |
+| M2.a2-modules | session_01CJuqpkxwUuFdppYiEnrXyb | ARCHIVEE 04:50Z |
+| M2.a2-sql | session_01CJuqpmJ9tRFvg7koTcNDEH | ARCHIVEE 04:53Z |
+| M2.a2-partiels | session_01CJuqpmmMFD1VCursbkEkBB | ARCHIVEE 04:50Z |
+| M2.a2-durch | session_01CJuqpokyVNb7X8a6DEZPyK | ARCHIVEE 04:53Z |
+| A.mig | session_01CJuqpnR9bZaRQxEphSxbwS | ARCHIVEE 04:47Z fiche@d581e7564d branche a/mig-1111@59f3cda9e2 |
 
-Les fenêtres encore en ATTENTE répondront « PRÊTE À ARCHIVER ». M2 les archive à réception et tient ce tableau à jour.
+**Les 22 fenêtres sont ARCHIVÉES (04:53Z).** Chacune avait poussé sa fiche et sa branche avant l'archivage, et M2 l'a vérifié. Il ne reste AUCUNE fenêtre active chez M2.
 
 **Tout ce que les jumelles M1 doivent RELANCER (rien n'est supposé vert) :**
 - express LN papier @c97ac90542 : la suite entière est à rejouer. moitie-0 (chef-37) n'est pas finie ; moitie-0-fin a pour md5 b39d7d87. moitie-1 était chez t34-a. 246 bancs navigateur chez nav37. Ensuite : GO, deploy:beide, interrupteur `ln:vorbereitet_nur_auf_wunsch`, err24.
