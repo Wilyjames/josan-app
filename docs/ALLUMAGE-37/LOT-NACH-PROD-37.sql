@@ -2,8 +2,8 @@
 --  ALLUMAGE APRÈS LA PROD DU 37 — M1.allumage, 13.11.2026 12:2xZ, décision M1 12:20Z.
 --  M1 EXÉCUTE, STAGING D'ABORD, puis prod. Valeurs EIN exactes lues dans le code (an = schalterAn/=== "an" ; ein = smartSchalterAn/josanSchalterAn).
 --  Bancs : rendu-37 (m1/rendu-37-1113 @e77a1fd87b, 21/21) et rendu-vorwarnung + E9 (m1/rendu-vorwarnung-1113 @6b651ecef4, 25/25), joués par nav37, 0 sortie.
---  HORS LOT : josan.vorwarnen (attend l'OK du propriétaire) ; josan.woher, zustaendig, handeln, lernen, deutsch_zuerst, arbzg_tor (pas jugés
---  au rendu, ou lernen sans RPC en prod) ; 315 ; C6 ; 334 (fiche absente).
+--  HORS LOT : josan.vorwarnen (attend l'OK du propriétaire) ; josan.woher, zustaendig, handeln, deutsch_zuerst, arbzg_tor (pas jugés
+--  au rendu) ; josan.lernen à part en ③b (attend son banc) ; 315 ; C6 ; 334 (fiche absente).
 --  Croisé avec les lignes INTERDIT de registre/jetons.md : aucune.
 -- ============================================================
 
@@ -36,9 +36,15 @@ update public.app_config set value = value || jsonb_build_object(
 ) where key='read_from'
 returning value->>'ma:plan_nur_echter_storno' as "ma:plan_nur_echter_storno", value->>'komm:anfragen_nur_mit_recht' as "komm:anfragen_nur_mit_recht", value->>'smart.zwilling_woche' as "smart.zwilling_woche", value->>'smart.ma_pastille' as "smart.ma_pastille", value->>'josan.ma_heute' as "josan.ma_heute", value->>'smart.morgen_abend' as "smart.morgen_abend", value->>'smart.kette_kompass' as "smart.kette_kompass", value->>'smart.vorschau_kette' as "smart.vorschau_kette", value->>'smart.staffelstab_lage' as "smart.staffelstab_lage", value->>'smart.radar_lage' as "smart.radar_lage";
 
--- ②b OPTION (vertes au même banc, pas nommées dans la décision 12:20Z : à confirmer par M1)
+-- ②b OPTION ACCEPTÉE par M1 12:22Z (vertes au même banc)
 update public.app_config set value = value || jsonb_build_object('smart.ziele_44','ein', 'smart.dauerauftrag_server','ein') where key='read_from'
 returning value->>'smart.ziele_44' as "smart.ziele_44", value->>'smart.dauerauftrag_server' as "smart.dauerauftrag_server";
+
+-- ③b josan.lernen — LIGNE SÉPARÉE (M1 12:24Z) : seulement si le banc lernen-rendu-browser (m1/rendu-vorwarnung-1113) est VERT.
+--     Les 3 RPC josan_rueckmeldung_* sont en prod (sonde M1 12:24Z).
+select coalesce((select value ->> 'josan.lernen' from public.app_config where key='read_from'),'∅') as wert;   -- attendu ∅ (sinon DÉJÀ)
+update public.app_config set value = value || jsonb_build_object('josan.lernen','ein') where key='read_from' returning value->>'josan.lernen' as wert;
+-- retour : update public.app_config set value = value - 'josan.lernen' where key='read_from' returning coalesce(value->>'josan.lernen','∅') as wert;
 
 -- ③ SONDE APRÈS : relancer ①, attendu = colonne ein ; puis err24.mjs staging ≤ 0,3 après 15 min.
 
