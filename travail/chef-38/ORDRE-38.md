@@ -57,7 +57,7 @@ WORTLAUT-ABDECKUNG.md, ANKER-APP-A-POSER.md, LIENS-*.json : fichiers produits pa
 | 23 bis | L07 Josan G3 (tête neuve) | m3/josan-g3-37-1113 @d631e38201 (contient L06 @d7e6df3295) | conflits : LIENS-LAUF-4.json, AssistentFrage.jsx, handeln.js | RENDU …r5nh : 2776 blancs, 0 rouge neuf ; 304 nav EN ATTENTE (passe 46) ; jeton App.jsx (2 remplacements) |
 | 25 | T50 mesure (tuto37) | m3/t50-mesure-37-1113 @ff5ea54c81 | propre | 2 rouges ; ne pas fondre la regex seule |
 | 26 | L10 glocke | m3/w10-glocke-37-1113 @355cf9e1ba | propre | si non pris au 37 (non ancêtre de 9a31) |
-| ✗ | T51 assets (ba-23) | m1/ba-23-T51-37-1113 @1b1f2a83c7 | conflits : 4 Tracker*.jsx + trackerStil.js | DOUBLON : le 37 a déjà 469779fc57 (M2.t34-a, 142 → 140, même fichiers, par src/lib/stilEinsetzen.js). À NE PAS monter sans décision M1 |
+| ✗ | T51 assets (ba-23) | m1/ba-23-T51-37-1113 @1b1f2a83c7 | conflits : 4 Tracker*.jsx + trackerStil.js | DOUBLON, NON MONTÉ (décision M1 09:41Z) : le 37 a déjà 469779fc57 (M2.t34-a, 142 → 140) |
 | ✗ | a2-outils fix + premier-tour-b | @4a5d554c54, @9e10e2f557 | — | DÉJÀ dans a/train37-1113 : rien au 38 |
 | — | T45 | @c87c1ca2e8 | DÉJÀ dans a/train37-1113 | NE PAS LIVRER e7ad8b75dc |
 
@@ -83,3 +83,11 @@ puis, dans l'ordre de montage, les listes navigateur de chaque wagon.
 - a/train37-1113 a bougé : @9a31a62649 (T42 + kette.sh). Les 22 merges à blanc refaits sur 9a31 : MÊMES conflits qu'à b003.
 - Têtes neuves essayées sur 9a31 : A2-sql mineures (11b), L07 @d631 (23 bis), T50 (25), L10 (26), T51 (✗ doublon), a2-outils (✗ déjà au 37).
 - File nav : + A2-sql mineures 63 (…y522), + L07 304 (passe 46), + T51 137 (…y7j0, inutile si T51 n'est pas monté).
+
+## Décisions M1 (09:33Z et 09:41Z)
+- Numéros < 432400 : DEMANDE posée à A.mig (…iaxc). Une migration NON posée est renommée au-delà de 432400 par son porteur ; une migration déjà posée ne se renomme jamais. Attendre la FILE-38 d'A.mig.
+- t06 : reste dans la file. Étape « gel 38 : régénération officielle (kette) » — les FAKTEN des jours DREHBUCH/BEWEIS sont générés UNE fois, par le chef du 38, avec l'outil officiel, sur la tête du 38 au moment du gel. Jamais à la main, jamais par le porteur.
+- LohnBereich.jsx : ba-03 paie (12) → a2-durch (16) → T32 (20), un par un, lecteurs rejoués entre chaque.
+- T51 @1b1f2a83c7 : doublon, non monté.
+- Inbox M2.chef-38 (…x9sr, …hu9l) : reçus par chef-38 / ba-24, aucun accusé de plus.
+- Sha de base du 38 : à la prod du 37. a/train38-1113 non créée.
