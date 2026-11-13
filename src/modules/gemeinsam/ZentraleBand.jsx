@@ -55,7 +55,7 @@ export default function ZentraleBand({ view, nav, go, konto = null }) {
   const z = konto ? kontoBand(konto) : zentraleBand(view, nav);
   if (!z) return null;
   return (
-    <section className="zentrale no-print" data-anker={`zentrale.${z.id}`} aria-label={tt(z.titel)} data-kompakt={EIGENER_KOPF.includes(view) ? "ja" : undefined}>
+    <section className="zentrale no-print" data-anker={`zentrale.${z.id}`} aria-label={tt(z.titel)} data-kompakt={EIGENER_KOPF.includes(view) ? "ja" : undefined} data-einzeln={z.glieder.length === 1 && tt(z.glieder[0].label) === tt(z.titel) ? "" : undefined}>
       <div className="zentrale-kopf">
         <span className="zentrale-ic" aria-hidden="true" data-kurz={KURZ[z.id]}><LinienIcon name={z.linie} size={24} /></span>
         <div className="zentrale-text">
