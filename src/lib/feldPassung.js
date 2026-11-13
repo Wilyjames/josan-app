@@ -141,10 +141,17 @@ let SCHRIFTEN_WACHE = false;
 function schriftGeneration() {
   try {
     const w = typeof document !== "undefined" && document ? document.documentElement : null;
-    if (!w) return "";
-    const d = w.dataset;
-    const fs = typeof w.getAttribute === "function" ? w.getAttribute("data-fs") : null;
-    return `${d.fsProzent || ""}/${d.schrift || ""}/${fs || ""}`;
+    // (UNION avec le 32b fa32f1b221 : même intention — pas de repli `|| {}` — le n°54 la couvre en entier.)
+    // n°54 (11.11.2026) — PAS DE REPLI SUR `{}` POUR `dataset`. Personne n'écrit
+    // jamais `dataset` (on écrit `dataset.schrift`), donc `w.dataset || {}` était
+    // une garde sur un manque qui ne peut pas arriver : elle ne protégeait rien
+    // et cachait le seul vrai cas, un <html> sans `getAttribute` (environnement
+    // node). Les trois réglages se lisent maintenant par la MÊME porte, en
+    // attributs — `dataset.fsProzent` EST l'attribut `data-fs-prozent`
+    // (ui-schrift.js l.143-144), la clé rendue ne change donc pas d'un caractère.
+    if (!w || typeof w.getAttribute !== "function") return "";
+    return [w.getAttribute("data-fs-prozent"), w.getAttribute("data-schrift"), w.getAttribute("data-fs")]
+      .map((v) => v || "").join("/");
   } catch { return ""; }
 }
 function schriftVon(feld) {
