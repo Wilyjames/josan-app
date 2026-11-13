@@ -68,7 +68,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 60 | M2.nav37c | 3 | M3.tuto37 T46 (…gtno) | c936d7721f | 83 | voir liste | travail/nav37/listes/t46.txt | **FAIT 07:33Z**
 | 61 | M2.nav37 | 3 | M3.qmpost37 T39 gris (…83zx) | 58f7132906 (…t5la) | 784 | 1d539e05 | travail/nav37/listes/t39gris.txt |
 | 62 | M2.nav37b | 3 | M3.rejeu37 L10 W10-glocke (…l5y9) | 7f9a9c3ca1 | 240 | voir liste | travail/nav37/listes/l10.txt |
-| 63 | M2.nav37c (GEL 08:45Z) | 3 | M1.ba-17 W2 (…m2fs) : tête ET ee18deeb2c | 5c62902551 + ee18deeb2c | 144 | 56ec739c | travail/nav37/listes/w2.txt |
+| 63 | M2.nav37c (GEL 08:45Z) | 3 | M1.ba-17 W2 (…m2fs) : tête ET ee18deeb2c | 5c62902551 + ee18deeb2c | 144 | 56ec739c | travail/nav37/listes/w2.txt | **FAIT 07:51Z**
 | 64 | M2.nav37 | 3 | M1.a3-lib (…joi2) | ca0e6ef270 | 54 | a39ba626 | travail/nav37/listes/a3lib.txt |
 | 65 | **M2.nav37b** (GEL 08:45Z) | 3 | M1.a2-gestes (…g3vg) | 9300887d15 | 74 | 0bd4ee54 | travail/nav37/listes/a2gestes.txt |
 | 66 | M2.nav37c | 3 | M2.a2-durch mineures (…su33) | 8c3519df77 | 492 | 20cd5e8f | travail/nav37/listes/a2durchmin.txt |
