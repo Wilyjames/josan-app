@@ -234,7 +234,7 @@ function ausSonstigen(antraege, drole, jetzt) {
         id: `sonstig:${a.id}`, maName: a.name, maId: a.mitarbeiterId || null,
         titel: (SONSTIGE_WORT[a.typ] || "Antrag") + (genehmigt ? " · genehmigt, Umsetzung offen" : ""),
         detail: [betrag, clean(a.grund)].filter(Boolean).join(" · "),
-        baustelle: ref.baustelle || "", seit: a.createdAt || null, faellig: ref.tag || ref.datum || null,
+        baustelle: ref.baustelle || "", seit: a.createdAt || null, faellig: ref.datum || (/^\d{4}-\d{2}-\d{2}/.test(String(ref.tag == null ? "" : ref.tag)) ? ref.tag : null),   /* FAUTE-A2-partiels-02 : `tag` est le numéro du jour (0–6), pas une date — lu en premier, il rendait le Tausch « dringend » et « KW 1 » */
         ziel: { view: "antr" }, aktionen: [{ id: "oeffnen", label: genehmigt ? "Umsetzen" : "Entscheiden", ziel: "antr" }],
       }, jetzt);
     });
