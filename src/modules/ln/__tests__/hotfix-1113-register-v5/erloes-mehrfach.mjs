@@ -105,7 +105,7 @@ async function lauf(breite, handeln = true) {
   await warten(2500);
   const schirm = page.locator('[data-anker="erloes-schirm"]');
   const r = { breite, schichten: await page.locator('[data-anker^="erloes-schicht-"]').count(),
-    selects: await schirm.locator("tbody select").count(), mehrfach: await page.locator('[data-anker="erloes-mehrfach"]').count() };
+    selects: await page.locator('[data-anker^="erloes-schicht-"] td:nth-child(5)').filter({ hasText: "keine" }).count()   /* JosanWahl n'est pas un <select> natif : la cellule « Rechnung (Schicht) » montre « — keine — » */, mehrfach: await page.locator('[data-anker="erloes-mehrfach"]').count() };
   const bild = async (n) => { if (BILDER) { fs.mkdirSync(BILDER, { recursive: true }); await schirm.screenshot({ path: path.join(BILDER, `${EIN ? "ein" : "aus"}-${breite}-${n}.png`) }); } };
   await bild("0");
   if (EIN && r.schichten && !handeln) r.puce = await page.locator('[data-anker^="erloes-schicht-"]').first().locator('[data-anker*="erloes-nr-"]').allTextContents();
