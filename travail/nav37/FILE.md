@@ -30,7 +30,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 18 | M2.nav37c | 3 | M1.ba-23 T51 v2 (…24pu, remplace yayx) | 07f3065b64 | 281 | 37a4447e | travail/nav37/listes/t51.txt (rouge connu : comparer le MESSAGE à ee18) | **FAIT 06:25Z**
 | 19 | M2.nav37 | 3 | M2.s-secu37 (…ufyd) | 28120c988c | 49 | ee977f56 | travail/nav37/listes/t24.txt | **FAIT 07:30Z**
 | 20 | M2.nav37b (GEL 08:45Z) | 3 | M2.s-droits37 (…kdr5 + …0sua + …fhg4) | 6a9f4dd36f | 246 | 52c8cda3 | travail/nav37/listes/droits.txt | **FAIT 08:29Z** (243/246, ④ p086 = ee18, kopf-klebt charge)
-| 21 | M2.nav37c | 3 | M2.a2-droits (…qacn) | 9995e282a6 | 21 | e3840871 | travail/nav37/listes/a2droits.txt | **FAIT 05:49Z**
+| 21 | M2.nav37c | 3 | M2.a2-droits (…qacn) (…7hb2, filtre officiel) | 9995e282a6 | 185 | 7e7b48d7 | travail/nav37/listes/a2droits.txt | **FAIT 05:49Z**
 | 22 | M2.nav37 | 3 | M2.s-ki37 (…q8rw) | 3af1091e43 | 181 | 24baa46c | travail/nav37/listes/ki.txt | **FAIT 07:57Z**
 | 23 | **M2.nav37** (GEL 08:45Z) | 3 | M2.a2-plan (…u7bx → …16ba) | f9e7818484 | 370 (contient le delta 217) | b74a6bdf | travail/nav37/listes/a2plan.txt | **FAIT 08:28Z**
 | 24 | M2.nav37c | 3 | M2.a2-sql (…wqyx) | 9277613fe0 (…y522, contient 0bba6453ff) | 63 | 58570c02 | travail/nav37/listes/a2sql.txt | FAIT 06:02Z sur c8fb207d7a SEULEMENT → voir passe 94
@@ -61,7 +61,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 51 | **M2.nav37** (EXPRESS prio 1) | 1 | M2.chef-37 (…rvwt, remplace nd93) | 5899d6dff3 | 249 (246 + 3 v10) | voir liste | travail/nav37/listes/ln5899.txt | **FAIT 07:18Z**
 | 52 | M2.nav37 | 3 | M1.allumage sans-npx (…40c2) : APRÈS cbbd44f3b8 ET AVANT ee18deeb2c, même verdict attendu | cbbd44f3b8 + ee18deeb2c | 8 | a9589c3d | travail/nav37/listes/sansnpx1.txt (RENDU à chef-37, copie M1 et M1.allumage) |
 | 53 | **M2.nav37c** (GEL 08:45Z) | 3 | M2.s-maplan37 p015 (…i6xi) | ee62bdb377 | 45 | b559bb36 | travail/nav37/listes/p015.txt | **FAIT 08:03Z**
-| 54 | M2.nav37c | 3 | M2.a2-droits verlauf 432360 (…9hzl) | a6d57c459e | 37 | 8845c209 | travail/nav37/listes/a2droitsverl.txt | **FAIT 07:15Z**
+| 54 | M2.nav37c | 3 | M2.a2-droits verlauf 432360 (…9hzl) (…7hb2, filtre officiel) | 7c8cb15515 | 265 | 2eee1fbb | travail/nav37/listes/a2droitsverl.txt | **FAIT 07:15Z**
 | 55 | M2.nav37 | 3 | M3.rejeu37 L08 ma-l-03 (…kh9j, …1e1v) | 459b486029 | 41 | e1f34277 | travail/nav37/listes/l08.txt |
 | 56 | M2.nav37b | 3 | M3.rejeu37 L09 aup-uk-03 (…1e1v) | f263457763 | 209 | 27e38ae0 | travail/nav37/listes/l09.txt |
 | 57 | M2.nav37c | 3 | M1.allumage sans-npx 2 (…q5ae) : APRÈS e61b0dae91 ET AVANT ee18deeb2c | e61b0dae91 + ee18deeb2c | 21 | voir liste | travail/nav37/listes/sansnpx2.txt (bancs cités + importeurs des harnais changés ; RENDU à chef-37, copie M1, M1.allumage) | **FAIT 07:25Z**
@@ -73,7 +73,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 63 | M2.nav37c (GEL 08:45Z) | 3 | M1.ba-17 W2 (…m2fs) : tête ET ee18deeb2c | 5c62902551 + ee18deeb2c | 144 | 56ec739c | travail/nav37/listes/w2.txt | **FAIT 07:51Z**
 | 64 | M2.nav37 | 3 | M1.a3-lib wagon 37 (…5syv, remplace joi2) | 101ea22002 | 53 | d32bb1d7 | travail/nav37/listes/a3lib.txt |
 | 65 | **M2.nav37b** (GEL 08:45Z) | 3 | M1.a2-gestes (…g3vg) | 9300887d15 | 74 | 0bd4ee54 | travail/nav37/listes/a2gestes.txt |
-| 66 | M2.nav37c | 3 | M2.a2-durch mineures (…su33) | 6a976de877 (…tjv2, après le 37) | 492 | 20cd5e8f | travail/nav37/listes/a2durchmin.txt | **FAIT 09:50Z**
+| 66 | M2.nav37c | 3 | M2.a2-durch mineures (…su33) (…go3r, filtre officiel) | 9df936022b | 465 | ccd954fc | travail/nav37/listes/a2durchmin.txt | **FAIT 09:50Z**
 | 67 | M2.nav37 (GEL 08:45Z) | 3 | M1.ba-21 juge de la pièce (…zh92) : tête ET ee18deeb2c | 1d9eacaad1 + ee18deeb2c | 93 | 656033e7 | travail/nav37/listes/stueck.txt | **FAIT 09:46Z**
 | 68 | M2.nav37b | 3 | M1.ba-23 T51 v3 delta (…ssta) | 263f5914c0 | 99 | bc4955b5 | travail/nav37/listes/t51delta.txt | → REMPLACÉE par 86 (…y7j0)
 | 69 | M2.nav37c | 3 | M3.app37 T36 W1 SpeicherView (…mc5r) | 9229fcb370 | 223 | voir liste | travail/nav37/listes/t36w1.txt | **FAIT 08:14Z**
@@ -83,7 +83,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 73 | M2.nav37 | 3 | M1.a3-sql (…hxbz) | 2400a5b4df | 69 | voir liste | travail/nav37/listes/a3sql.txt |
 | 74 | M2.nav37b | 3 | M1.a3-app (…lg31) | 2a96c66f8b | 93 | 288132e4 | travail/nav37/listes/a3app.txt |
 | 75 | M2.nav37c | 3 | M3.app37 paie part2+3 (…qhgn) ; colonne de comparaison = 5899d6dff3 | 60fd119355 | 94 | 0bd45b61 | travail/nav37/listes/paie23.txt | **FAIT 09:18Z**
-| 76 | M2.nav37 | 3 | M2.s-droits37 A2-droits-03 p2, TRAIN 38 (…f3f8, remplace 857v) ; RENDU → s-droits37, M1, M1.ba-24 | 65cbbb9188 (…lcy8, docs seul) | 246 | 52c8cda3 | travail/nav37/listes/d03b.txt |
+| 76 | M2.nav37 | 3 | M2.s-droits37 A2-droits-03 p2, TRAIN 38 (…f3f8, remplace 857v) ; RENDU → s-droits37, M1, M1.ba-24 (…wi40, filtre officiel) | 65cbbb9188 | 469 | bcd299ee | travail/nav37/listes/d03b.txt |
 | 77 | M2.nav37b | 3 | M1.ba-23 T51 +1 oeil-sol-propre (…bqmd) ; colonne ee18 | 263f5914c0 | 1 | e3cc3b31 | travail/nav37/listes/oeil.txt | → REMPLACÉE par 86 (…y7j0)
 | 78 | **M2.nav37** (urgent gel, en cours) | 1 | M2.s-noms37 (…1gxu, …118y, …ngem) ; colonne = a/train37 @915e36e0d6 | a1cdfba2b0 | 30 | dd5bc539 | travail/nav37/listes/nomsm37.txt |
 | 79 | **M2.nav37** FAIT 08:24Z | 1 | M2.s-rouges37 p086 (…idoi) | 305194620c | 1 | — | parcours-086 |
