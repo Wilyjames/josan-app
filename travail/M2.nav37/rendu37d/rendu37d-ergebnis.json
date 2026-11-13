@@ -1,0 +1,1197 @@
+{
+ "aus": {
+  "ein": false,
+  "read_from_schluessel": 0,
+  "schirme": [
+   {
+    "nr": "301",
+    "drole": "master",
+    "wo": "auditmappe",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     "Audit-Mappe"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 1,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1260
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "302",
+    "drole": "lohn",
+    "wo": "lage",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     "Lage"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 35,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [
+      "sx-gruppen"
+     ],
+     "breite": 1260
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "303",
+    "drole": "verwaltung",
+    "wo": "kosten",
+    "schritte": [
+     ".kos-akt ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Kosten"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 10,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [
+      "kos-vpf-liste"
+     ],
+     "breite": 0
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "305",
+    "drole": "statistiker",
+    "wo": "assistent",
+    "schritte": [
+     "[data-anker=\"assistent.fragen\"] ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Josan-Assistent"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 22,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [
+      "ja-art-antwort"
+     ],
+     "breite": 1260
+    },
+    "fokus": [],
+    "zeichen": 4,
+    "zeichenMass": {
+     "knoepfe": 0,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 760
+    },
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "306",
+    "drole": "projektmanager",
+    "wo": "projekte",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     "Projekte & Nachträge"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 7,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1320
+    },
+    "fokus": [],
+    "zeichen": null,
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "307",
+    "drole": "mitarbeiter",
+    "wo": "ma-tab-plan",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     ""
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 10,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 390
+    },
+    "fokus": [],
+    "zeichen": null,
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "308",
+    "drole": "mitarbeiter",
+    "wo": "ma-tab-heute",
+    "schritte": [
+     "[data-anker=\"schale-glocke-knopf\"] ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     ""
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 5,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 370
+    },
+    "fokus": [],
+    "zeichen": null,
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "309",
+    "drole": "master",
+    "wo": "notation",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     "Notation & Stellungnahme"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 6,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1260
+    },
+    "fokus": [],
+    "zeichen": null,
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "310",
+    "drole": "master",
+    "wo": "verlauf",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     "Verlauf (wer hat was getan)"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 12,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1260
+    },
+    "fokus": [],
+    "zeichen": null,
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "312",
+    "drole": "unterkunft",
+    "wo": "unterkunft",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     "Unterkunft"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 51,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1320
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "313",
+    "drole": "mitarbeiter",
+    "wo": "ma-tab-chat",
+    "schritte": [
+     "[data-anker=\"ma-team-b1.antraege\"] ✓",
+     "button[data-a=\"w-form\"][data-v=\"problem\"] ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     ""
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 7,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 390
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "313-verbandbuch",
+    "drole": "verwaltung",
+    "wo": "medizinisch",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     "Medizin. Unterlagen"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 1,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 0
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "314",
+    "drole": "mitarbeiter",
+    "wo": "ma-tab-tank",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     ""
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 11,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 390
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "318",
+    "drole": "material",
+    "wo": "material",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     "Material"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 19,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1320
+    },
+    "fokus": [],
+    "zeichen": null,
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "321",
+    "drole": "verwaltung",
+    "wo": "dokumente",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     "Dokumente & Befähigungen"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 13,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1260
+    },
+    "fokus": [],
+    "zeichen": 1,
+    "zeichenMass": {
+     "knoepfe": 0,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 720
+    },
+    "konsole": [
+     "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+     "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+     "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    ],
+    "fremd": []
+   },
+   {
+    "nr": "324",
+    "drole": "verwaltung",
+    "wo": "medizinisch",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     "Medizin. Unterlagen"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 1,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 0
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "326",
+    "drole": "teamleiter",
+    "wo": "showroom",
+    "schritte": [
+     "[data-anker=\"team.rail.anfr\"] ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Bestätigungen",
+     "Team"
+    ],
+    "menueOk": false,
+    "menueKopf": {
+     "zentrale": "kommunikation",
+     "kopf": "ja"
+    },
+    "zentrale": true,
+    "menue": [
+     "menue-eintrag-showroom",
+     "zentrale.kommunikation.showroom",
+     "mobbar-showroom"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 16,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [
+      "bald"
+     ],
+     "breite": 1600
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "327",
+    "drole": "mitarbeiter",
+    "wo": "ma-tab-chat",
+    "schritte": [
+     "[data-anker=\"ma-team-b1.antraege\"] ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     ""
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 35,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 390
+    },
+    "fokus": [],
+    "zeichen": null,
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "328",
+    "drole": "chefin",
+    "wo": "todos",
+    "schritte": [
+     "[data-anker=\"aufgabe-panel-filter-meine\"] ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Meine Aufgaben"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 4,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1260
+    },
+    "fokus": [],
+    "zeichen": null,
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "329",
+    "drole": "einsatzleiter",
+    "wo": "todos",
+    "schritte": [
+     "[data-anker=\"aufgabe-panel-zeile\"] absent"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Meine Aufgaben"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 4,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1260
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   }
+  ],
+  "anmeldung": {
+   "master": {
+    "konsole": [],
+    "fremd": []
+   },
+   "lohn": {
+    "konsole": [],
+    "fremd": []
+   },
+   "verwaltung": {
+    "konsole": [],
+    "fremd": []
+   },
+   "statistiker": {
+    "konsole": [],
+    "fremd": []
+   },
+   "projektmanager": {
+    "konsole": [],
+    "fremd": []
+   },
+   "mitarbeiter": {
+    "konsole": [],
+    "fremd": []
+   },
+   "unterkunft": {
+    "konsole": [],
+    "fremd": []
+   },
+   "material": {
+    "konsole": [],
+    "fremd": []
+   },
+   "teamleiter": {
+    "konsole": [],
+    "fremd": []
+   },
+   "chefin": {
+    "konsole": [],
+    "fremd": []
+   },
+   "einsatzleiter": {
+    "konsole": [],
+    "fremd": []
+   }
+  }
+ },
+ "ein": {
+  "ein": true,
+  "read_from_schluessel": 28,
+  "schirme": [
+   {
+    "nr": "301",
+    "drole": "master",
+    "wo": "auditmappe",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     "Audit-Mappe"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 1,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1260
+    },
+    "fokus": [],
+    "zeichen": 1,
+    "zeichenMass": {
+     "knoepfe": 0,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1260
+    },
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "302",
+    "drole": "lohn",
+    "wo": "lage",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     "Lage"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 35,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [
+      "sx-gruppen"
+     ],
+     "breite": 1260
+    },
+    "fokus": [],
+    "zeichen": 1,
+    "zeichenMass": {
+     "knoepfe": 0,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1260
+    },
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "303",
+    "drole": "verwaltung",
+    "wo": "kosten",
+    "schritte": [
+     ".kos-akt ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Kosten"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 10,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [
+      "kos-vpf-liste",
+      "kos-archiv"
+     ],
+     "breite": 0
+    },
+    "fokus": [],
+    "zeichen": 1,
+    "zeichenMass": {
+     "knoepfe": 0,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 13
+    },
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "305",
+    "drole": "statistiker",
+    "wo": "assistent",
+    "schritte": [
+     "[data-anker=\"assistent.fragen\"] ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Josan-Assistent"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 23,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [
+      "ja-art-antwort"
+     ],
+     "breite": 1260
+    },
+    "fokus": [],
+    "zeichen": 5,
+    "zeichenMass": {
+     "knoepfe": 0,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 760
+    },
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "306",
+    "drole": "projektmanager",
+    "wo": "projekte",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     "Projekte & Nachträge"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 7,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1320
+    },
+    "fokus": [],
+    "zeichen": null,
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "307",
+    "drole": "mitarbeiter",
+    "wo": "ma-tab-plan",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     ""
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 10,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 390
+    },
+    "fokus": [],
+    "zeichen": null,
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "308",
+    "drole": "mitarbeiter",
+    "wo": "ma-tab-heute",
+    "schritte": [
+     "[data-anker=\"schale-glocke-knopf\"] ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     ""
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 5,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 370
+    },
+    "fokus": [],
+    "zeichen": null,
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "309",
+    "drole": "master",
+    "wo": "notation",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     "Notation & Stellungnahme"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 6,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1260
+    },
+    "fokus": [],
+    "zeichen": null,
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "310",
+    "drole": "master",
+    "wo": "verlauf",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     "Verlauf (wer hat was getan)"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 12,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1260
+    },
+    "fokus": [],
+    "zeichen": null,
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "312",
+    "drole": "unterkunft",
+    "wo": "unterkunft",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     "Unterkunft"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 51,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1320
+    },
+    "fokus": [],
+    "zeichen": 1,
+    "zeichenMass": {
+     "knoepfe": 0,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1260
+    },
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "313",
+    "drole": "mitarbeiter",
+    "wo": "ma-tab-chat",
+    "schritte": [
+     "[data-anker=\"ma-team-b1.antraege\"] ✓",
+     "button[data-a=\"w-form\"][data-v=\"problem\"] ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     ""
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 8,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 390
+    },
+    "fokus": [],
+    "zeichen": 1,
+    "zeichenMass": {
+     "knoepfe": 0,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 354
+    },
+    "danach": {
+     "wurzel": true,
+     "mass": {
+      "knoepfe": 7,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 390
+     },
+     "fokus": []
+    },
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "313-verbandbuch",
+    "drole": "verwaltung",
+    "wo": "medizinisch",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     "Medizin. Unterlagen"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 2,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 0
+    },
+    "fokus": [],
+    "zeichen": 1,
+    "zeichenMass": {
+     "knoepfe": 1,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1260
+    },
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "314",
+    "drole": "mitarbeiter",
+    "wo": "ma-tab-tank",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     ""
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 12,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 390
+    },
+    "fokus": [],
+    "zeichen": 1,
+    "zeichenMass": {
+     "knoepfe": 0,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 322
+    },
+    "danach": {
+     "wurzel": true,
+     "mass": {
+      "knoepfe": 0,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 390
+     },
+     "fokus": []
+    },
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "318",
+    "drole": "material",
+    "wo": "material",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     "Material"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 19,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1320
+    },
+    "fokus": [],
+    "zeichen": null,
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "321",
+    "drole": "verwaltung",
+    "wo": "dokumente",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     "Dokumente & Befähigungen"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 25,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1260
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "zeichenMass": null,
+    "konsole": [
+     "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+     "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+     "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    ],
+    "fremd": []
+   },
+   {
+    "nr": "324",
+    "drole": "verwaltung",
+    "wo": "medizinisch",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     "Medizin. Unterlagen"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 2,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 0
+    },
+    "fokus": [],
+    "zeichen": 1,
+    "zeichenMass": {
+     "knoepfe": 1,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1260
+    },
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "326",
+    "drole": "teamleiter",
+    "wo": "showroom",
+    "schritte": [
+     "[data-anker=\"team.rail.anfr\"] ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Bestätigungen",
+     "Team"
+    ],
+    "menueOk": false,
+    "menueKopf": {
+     "zentrale": "kommunikation",
+     "kopf": "ja"
+    },
+    "zentrale": true,
+    "menue": [
+     "menue-eintrag-showroom",
+     "zentrale.kommunikation.showroom",
+     "mobbar-showroom"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 16,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [
+      "bald"
+     ],
+     "breite": 1600
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "327",
+    "drole": "mitarbeiter",
+    "wo": "ma-tab-chat",
+    "schritte": [
+     "[data-anker=\"ma-team-b1.antraege\"] ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     ""
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 35,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 390
+    },
+    "fokus": [],
+    "zeichen": null,
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "328",
+    "drole": "chefin",
+    "wo": "todos",
+    "schritte": [
+     "[data-anker=\"aufgabe-panel-filter-meine\"] ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Meine Aufgaben"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 4,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1260
+    },
+    "fokus": [],
+    "zeichen": null,
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "329",
+    "drole": "einsatzleiter",
+    "wo": "todos",
+    "schritte": [
+     "[data-anker=\"aufgabe-panel-zeile\"] absent"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Meine Aufgaben"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 4,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1260
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   }
+  ],
+  "anmeldung": {
+   "master": {
+    "konsole": [],
+    "fremd": []
+   },
+   "lohn": {
+    "konsole": [],
+    "fremd": []
+   },
+   "verwaltung": {
+    "konsole": [],
+    "fremd": []
+   },
+   "statistiker": {
+    "konsole": [],
+    "fremd": []
+   },
+   "projektmanager": {
+    "konsole": [],
+    "fremd": []
+   },
+   "mitarbeiter": {
+    "konsole": [],
+    "fremd": []
+   },
+   "unterkunft": {
+    "konsole": [],
+    "fremd": []
+   },
+   "material": {
+    "konsole": [],
+    "fremd": []
+   },
+   "teamleiter": {
+    "konsole": [],
+    "fremd": []
+   },
+   "chefin": {
+    "konsole": [],
+    "fremd": []
+   },
+   "einsatzleiter": {
+    "konsole": [],
+    "fremd": []
+   }
+  }
+ }
+}
