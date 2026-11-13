@@ -60,3 +60,8 @@ Résumé :
 
 
 Règles A.mig (…8eko) appliquées : « à reprendre » = repartir du DERNIER corps de prod (derniere-definition-fonctions-prod.txt), jamais tel quel ; droits retirés sous AUS ; fonction neuve REVOKE public, anon, authenticated + banc anon 42501 ; numéros neufs > 432950 par A.mig.
+
+## PREUVE A5 (reste) + k4_g24 — ABANDON (M4 …nsd7, A.mig …y5em), 13.11 22:17Z
+- Couvert par G25 20261109110200 (trg_18b : genehmigt/abgerechnet ARCHIVÉ, jamais supprimé ; dernière définition prod de app_state_nachtrag_archiv) + g4b 20261104070000 (non décidé → Papierkorb, restaurable).
+- Bancs sur m1/e7-qcm-1113 @fe1d27b648, piège v2, tentatives 0 : audit-g4b-20261104/g25-nachtrag-archiv-pglite + aud-d14-001-006-nachtrag-server-pglite = 19/19 ; mutant G25_OHNE=1 → 3 rouges / 7.
+- storniert (g24) sans rôle : l'annulation tracée est archiviert = true (statut + montant gardés). Aucun numéro, aucune migration.
