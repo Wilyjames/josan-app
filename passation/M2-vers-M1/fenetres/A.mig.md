@@ -6,6 +6,7 @@
 - Base : prod = train 36 @ee18deeb2c.
 
 ## FAIT (preuves)
+- 08:02Z : M1 (07:56Z) : v7 reçue et transmise à chef-37 ; koepfe passe la mesure (425,6 ms > 150) → 432390/432400 RESTENT (REGISTRE 40) ; mineures A2-sql au 38 : OK.
 - 08:00Z : 432530 → s-maplan37 (TRAIN 38, torWache/MA) : GREFFE sur app_state_schreibbar (md5(prosrc) c36 3bd9779b → après v7 ced15f33, 432350 greffe la tête), pas de create or replace depuis 180000 (…o2u7, correction md5 …fg05). Synchro M1 (…2e7d2b716).
 - 07:55Z : FILE-37 v7 @e2ca5bd257 (FILE a906a2d2, sondes c351c081) : 40 migrations = v6 + 432210 (31dbb23f) + 432350 + 432380 + 432390/432400 (CONDITIONNELLE) + 432410 (84ba51d1). c36 GARDES 21/21, AVANT 177/0 ; c37s APRÈS 177/0, ANON 0, app_state 99, REGISTRE 40. RENDU chef-37 (…587615ea4), M1 en direct. OUI 432210 (croisement t03 v2 prouvé, CRLF 0) et 432410 corrigé (relacl+attacl). gen7.py.
 - 07:38Z : décision M1 (07:33Z) : T18 401800/401810/401820 → train 38, HORS FILE-37 (porteur M1.a2-gestes, m1/t18-sicherung-1113, fichiers non réécrits). Réponse à M1 : koepfe déjà répondu (…2qmx, …cszw).
