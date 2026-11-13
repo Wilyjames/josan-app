@@ -18,3 +18,5 @@ lot-05 : 7410 verts / 1 rouge / 4 sautés ; 0 tentative sortante
     Le banc compare le sha du texte de la fonction à la fixture fixtures/stammdaten-e1.json (texte d'App.jsx @d819f17877). L'autre test (aufloesung) est vert.
     BLOQUÉ : décision M1 — (a) StammdatenSchirm.jsx devient une exception (on remet ses 13 mots, comme kontrollen.mjs), ou (b) OUI écrit pour réécrire le sha de la fixture.
 lot-06 : ARRÊTÉ à 04:48Z (relève), non fini. Lots 06 à 12 : NON LANCÉS.
+lot-06 : 6224 verts / 1 rouge ; 0 tentative sortante (compte M1, @1f6aa2c056, lanceur v2)
+  wortlaut-532-stammdaten-fiche-pglite ⑪ — rouge sur ee18 (prod) OUI → préexistant (rouge déclaré du 35, sous AUS)
