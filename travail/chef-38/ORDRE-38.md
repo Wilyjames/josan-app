@@ -209,3 +209,9 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 - 4 · smart-ki : tête neuve m1/a3-lib-ki-1113 @e7a04744df (420800 retirée par git rm ; reste 420600, < 432400 → FILE-38). 5 conflits à blanc sur @ee03cd97cb : ANKER-APP-A-POSER.md (régénéré), rechte-saat.mjs, rechteKatalog.js (src/lib, porteur a3-lib), auftragsbuch-pglite.test.js, auftragRepository.js. Le porteur refait son merge sur la tête du 38 quand je la donne, puis RENDU.
 
 ## Mise à jour 11:26Z — a/train37-1113 @3d15475f77 (431120 alias initplan) : 33 merges à blanc refaits, AUCUN changement.
+
+## Mise à jour 11:31Z — wagon paie (orphelin ba-03, à moi depuis M1 11:13Z)
+- 12 · ba-03 paie : tête REMPLACÉE par m3/paie-rouges-38-1113 @9a72ad28b3 (M3.app37, RENDU …kc9x via s-noms37 …72bi) : contient @60fd119355 ; 5/5 rouges paie réglés (n158 en dette, OUI M1) ; nav37 en attente.
+- Merge à blanc sur @3d15475f77 : WORTLAUT-ABDECKUNG.md, ANKER-APP-A-POSER.md (générés : régénérés au gel), lohn/components/LohnBereich.jsx (ordre M1 : 1er des 4).
+- ⚠ touche src/lib/echtzeitKarte.js (mon jeton = T02 SEUL), src/lib/woche.js et un banc src/lib/__tests__ : jeton src/lib à vérifier avant montage (question à M1).
+- Ne contient pas le lot 1 (@73b8e70f30) : monter lot 1 (5) avant.
