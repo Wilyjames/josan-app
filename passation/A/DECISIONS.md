@@ -168,3 +168,18 @@
 - 13.11 05:27Z · M1 · D-1113-0527 : la migration 109000 geld_sicht_rechte entre au 37 (8 lignes role_permissions + 2 lignes de catalogue). Elle recopie les droits que le code applique déjà ; rien ne change tant que geld_sicht.* reste AUS. 420400 (paie_09, même résultat, plus rapide) et 421500 entrent aussi au 37. 030100 : JAMAIS (règle du propriétaire), passe en « jamais » dans le manifeste (chef-37).
 - 13.11 05:52Z · M1 · Auteur « Claude » sur 5 commits de a/t18 : DÉCLARÉ, pas réécrit. Pas de force-push, l'historique reste tel quel ; aucune donnée sensible dans ces commits. Les nouveaux commits suivent la règle de l'auteur de fenêtre. (M2-A-FAIRE n°25)
 - 13.11 05:52Z · M1 · Porteurs neufs (M2-A-FAIRE) : garde p099+p015 et torWache/MA → s-maplan37 ; npx dans 6 bancs navigateur et carte de couverture de l'audit → allumage ; diagnostic md5/CR de 432280/432290 → A.mig (sonde AVANT du 37).
+
+## 07:20Z — M1 : mes erreurs ne se répètent plus (ordre du propriétaire)
+Erreurs de M1 ce matin :
+- (E1) clé allumée en staging et oubliée en prod (kraftstoff:beleg_nur_eigene, 05:21Z → 07:12Z) ;
+- (E2) demandes des fenêtres laissées sans réponse 1 à 2 h, et une soixantaine sans accusé ;
+- (E3) auftragsbuch allumé en staging malgré l'INTERDIT ;
+- (E4) affirmation fausse à ba-22 ;
+- (E5) battement en retard du planificateur, non rattrapé.
+Remèdes, appliqués à CHAQUE battement :
+1. `$S/ecart.sh` : écart staging ↔ prod des interrupteurs. Une clé en staging et pas en prod doit avoir une raison écrite au registre, sinon elle passe en prod ou retourne en arrière. Le même script liste les DEMANDE/JETON/BLOQUE/URGENT sans accusé.
+2. Toute DEMANDE reçue a une réponse (OUI, NON ou date) dans les 15 min, et un accusé sur le bus. Aucune exception.
+3. Avant chaque lot : croiser les clés avec INTERDITS_registre (déjà en place depuis E3).
+4. Je n'affirme rien sur le code sans l'avoir lu à la ligne près.
+5. Si un battement est en retard de plus de 5 min, je fais le contrôle à la main, sans l'attendre.
+6. L'express LN papier (priorité n° 1 du propriétaire) a un point à chaque battement, jusqu'à ALLUMÉ en prod.
