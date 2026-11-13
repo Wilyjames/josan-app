@@ -26,7 +26,7 @@ import { chromium } from "playwright";
 import { alleKapitel } from "../../lib/tutorial/kapitel/index.js";
 
 const BASE = process.env.JOSAN_URL || "http://localhost:5199/?dev=dispo";
-const nur = process.argv[2] ? process.argv[2].split(",") : null;
+const nur = process.argv.length > 2 ? process.argv.slice(2).join(",").split(",").filter(Boolean) : null;   // virgules OU espaces
 const mobil = process.env.MOBIL === "1";
 const kap = alleKapitel().filter((k) => !nur || nur.includes(k.profil) || nur.includes(k.id));
 const browser = await chromium.launch();
