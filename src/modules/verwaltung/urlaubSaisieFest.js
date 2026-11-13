@@ -72,7 +72,7 @@ export const URLAUB_NICHT_ERFASST = "nicht erfasst";
  *  urlaubRestAnzeige / urlaubGenehmigungVorschau. AUS : `urlaubsAnspruchStandard`
  *  (Urlaub/J., sinon Vollzeit 24 · Teilzeit 12). EIN : la saisie « Urlaub/J. »
  *  seule — `null` sans saisie, jamais le contrat. */
-export function urlaubAnspruchStandardFest(ma, jahr) {   // `jahr` : l'année du Konto (D1 m1, lu sous lohn:urlaub_anteilig seulement)
-  if (!urlaubSaisieFestAn()) return urlaubsAnspruchStandard(ma, jahr);
+export function urlaubAnspruchStandardFest(ma) {
+  if (!urlaubSaisieFestAn()) return urlaubsAnspruchStandard(ma);
   return urlaubsAnspruchStandard({ urlaubTage: ma ? ma.urlaubTage : null });
 }

@@ -66,33 +66,10 @@ const eigenerAnspruch = (ma) => {
   const n = Number(kommaZahl(v));   // audit 11.11 (mod-lib K7, interrupteur vertrag_komma) : « 12,5 » est douze jours et demi, pas « illisible »
   return Number.isFinite(n) && n >= 0 ? n : null;
 };
-// 07.11.2026 · MINEURS PAIE m1 (AUDIT-lohn) — § 5 BUrlG : le droit du CONTRAT se proratise l'année d'entrée quand
-// les 6 mois d'attente (§ 4) n'y sont pas remplis, et l'année de sortie si la sortie tombe au 1er semestre ou avant
-// les 6 mois : 1/12 par mois ENTIER d'emploi (compté de la date d'entrée), une fraction ≥ ½ jour → 1 jour (Abs. 2).
-// `jahr` : l'année du Konto (défaut : l'année en cours). Une saisie « Urlaub/J. » reste la décision humaine (n°64).
-const _jourIso = (v) => { const s = String(v || "").slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : ""; };
-const _plusMois = (iso, n) => { const [y, m, d] = iso.split("-").map(Number); const x = new Date(Date.UTC(y, m - 1 + n, 1)); const fin = new Date(Date.UTC(x.getUTCFullYear(), x.getUTCMonth() + 1, 0)).getUTCDate(); x.setUTCDate(Math.min(d, fin)); return x.toISOString().slice(0, 10); };
-const _veille = (iso) => { const x = new Date(iso + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() - 1); return x.toISOString().slice(0, 10); };
-const _moisEntiers = (von, bis) => { let n = 0; while (n < 13 && _veille(_plusMois(von, n + 1)) <= bis) n++; return n; };
-export function urlaubAnteilig(voll, ma, jahr) {
-  if (voll == null) return null;
-  const j = String(jahr || new Date().getFullYear()), ein = _jourIso(ma && ma.eintritt), aus = _jourIso(ma && ma.austritt);
-  if ((ein && ein > `${j}-12-31`) || (aus && aus < `${j}-01-01`)) return 0;
-  const wartezeitBis = ein ? _veille(_plusMois(ein, 6)) : "";   // les 6 mois du § 4 sont remplis ce jour-là
-  const eintrittsjahr = ein && ein.slice(0, 4) === j, austrittsjahr = aus && aus.slice(0, 4) === j;
-  const teil = (eintrittsjahr && wartezeitBis > `${j}-12-31`) || (austrittsjahr && (aus <= `${j}-06-30` || (wartezeitBis && aus < wartezeitBis)));
-  if (!teil) return voll;
-  const von = eintrittsjahr ? ein : `${j}-01-01`, bis = austrittsjahr ? aus : `${j}-12-31`;
-  const roh = (voll * _moisEntiers(von, bis)) / 12, ganz = Math.floor(roh);
-  return roh - ganz >= 0.5 ? ganz + 1 : Math.round(roh * 100) / 100;
-}
-//  D1 (13.11, train 39) : sous AUS de `lohn:urlaub_anteilig`, le droit plein du contrat, comme avant m1.
-export const urlaubsAnspruchStandard = (ma, jahr) => {
-  const voll = istVollzeit(ma) ? 24 : istTeilzeit(ma) ? 12 : null;
-  return eigenerAnspruch(ma) ?? (lohnMineurAn(LOHN_MINEURS.URLAUB_ANTEILIG) ? urlaubAnteilig(voll, ma, jahr) : voll);
-};
+export const urlaubsAnspruchStandard = (ma) =>
+  eigenerAnspruch(ma) ?? (istVollzeit(ma) ? 24 : istTeilzeit(ma) ? 12 : null);
 /** Le défaut du CONTRAT seul (sans la saisie de la personne) — le gris du champ. */
-export const vertragsAnspruch = (ma, jahr) => urlaubsAnspruchStandard({ ...(ma || {}), urlaubTage: null }, jahr);
+export const vertragsAnspruch = (ma) => urlaubsAnspruchStandard({ ...(ma || {}), urlaubTage: null });
 
 /** Le contrat d'un Mitarbeiter — `null` si rien n'est réglé : l'AZK et la
  *  suppression de Zuschläge ne s'inventent pas sans décision humaine. */

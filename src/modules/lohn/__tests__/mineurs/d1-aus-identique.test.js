@@ -19,8 +19,8 @@ beforeAll(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new D
 afterAll(() => { lohnMineureAlleSetzen(null); vi.useRealTimers(); });
 
 describe("D1 · sous AUS, la paie d'aujourd'hui, au caractère près", () => {
-  it("les huit clés lohn:… sont AUS", () => {
-    expect(Object.keys(LOHN_MINEURS)).toHaveLength(8);
+  it("les sept clés lohn:… sont AUS", () => {
+    expect(Object.keys(LOHN_MINEURS)).toHaveLength(7);
     for (const k of Object.values(LOHN_MINEURS)) expect(lohnMineurAn(k), k).toBe(false);
   });
   it("sans valeur posée (carte vide), chaque clé est AUS", () => {

@@ -12,7 +12,6 @@ import { schalterAn } from "../data/backendFlag.js";
 
 export const LOHN_MINEURS = Object.freeze({
   WARTEZEIT_KRANK: "lohn:wartezeit_krank_baustelle",   // EFZG § 3 Abs. 3 aussi pour le Krank du chantier
-  URLAUB_ANTEILIG: "lohn:urlaub_anteilig",             // m1 · § 5 BUrlG, droit du contrat au prorata
   BUERO_FIXGEHALT: "lohn:buero_fixgehalt_unbezahlt",   // m2/m3/m12 + C.aud n°4/n°5 (Feiertag dans un Unbezahlt)
   UEZ_JE_TAG: "lohn:uez_je_tag",                       // m6 + C.aud n°2 · ÜZ 25 % par jour civil
   GRUNDLOHN_JE_SATZ: "lohn:grundlohn_je_satz",         // m11 + C.aud n°1 · une ligne Grundlohn par taux
