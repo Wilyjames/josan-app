@@ -1,0 +1,4 @@
+tentatives sortantes : 0
+fichiers 1674 tests ok 4860 ko 2 fichiers rouges 2
+ROUGE src/__tests__/lauf4/liens.test.js :: LAUF 4 · liens entre modules (Wortlaut 543) ⑧ la table de jeu ne nomme que des liens du registre et des gestes qui existent
+ROUGE src/__tests__/lauf4/sceaux-morts-aucun-de-plus.test.js :: LAUF 4 · les sceaux dont le geste est mort ② AUCUN SCEAU MORT DE PLUS que les vingt-et-un connus
