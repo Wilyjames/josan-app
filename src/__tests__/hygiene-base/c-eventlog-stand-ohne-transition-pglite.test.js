@@ -136,6 +136,8 @@ describe("C · même compteur, sans table de transition", () => {
     const noms = (await neu.query(`select tgname from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal
       and tgname in ('trg_15v_app_state_antraege_ma', 'trg_15t_kraftstoff_werkstatt_termin', 'trg_95k_kraftstoff_anfrage_nummer') order by tgname`)).rows.map((r) => r.tgname);
     expect(noms).toEqual(["trg_15t_kraftstoff_werkstatt_termin", "trg_15v_app_state_antraege_ma", "trg_95k_kraftstoff_anfrage_nummer"]);
+    expect((await neu.query(`select tgname from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal
+      and tgname = 'trg_97_app_state_datei_waise_demarque'`)).rows.map((r) => r.tgname)).toEqual(["trg_97_app_state_datei_waise_demarque"]);   // A2' 431440
     const ta = (await alt.query(`select count(*) filter (where tgnewtable is not null or tgoldtable is not null)::int tr
       from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal`)).rows[0];
     expect(ta.tr).toBe(3);   // l'ancien monde, pour que ⑤ prouve quelque chose

@@ -268,6 +268,24 @@
   },
   {
    "quelle": "read_from",
+   "cle": "app_state.datei_waise_eng",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/app-state-datei-waise-eng.md",
+   "migration": "20261113432750_app_state_datei_waise_marke.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "app_state.fileindex_dispo_eng",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/app-state-fileindex-dispo-eng.md",
+   "migration": "20261113432770_app_state_fileindex_dispo_eng.sql"
+  },
+  {
+   "quelle": "read_from",
    "cle": "app_state:stempel",
    "prod": null,
    "staging": null,
