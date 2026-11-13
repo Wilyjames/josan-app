@@ -56,3 +56,49 @@ describe("hotfix 13.11 · Josan warnt vor, regroupé", () => {
     expect(malen(false)).toBe("");
   });
 });
+
+//  2e PASSE (propriétaire, 11:28 locale) : plus de carte à part. Une ligne par nature DANS « Heute zuerst ».
+import { vorwarnZeilen } from "../modules/assistent/components/JosanVorwarnung.jsx";
+import LageSchirm from "../modules/smart/components/Lage.jsx";
+import fs from "node:fs";
+import path from "node:path";
+
+const { lageFuer } = await import("../lib/smart/lage.js");
+const LAGE = lageFuer("chefin", null, { jetzt: JETZT });
+describe("hotfix 13.11 (2e passe) · Josan warnt vor dans « Heute zuerst »", () => {
+  afterEach(() => setJosanSchalterLeser(null));
+  it("vorwarnZeilen : UNE ligne ArbZG, 5 personnes, deux noms puis +3", () => {
+    setJosanSchalterLeser(() => ({ "josan.vorwarnen": "ein" }));
+    const z = vorwarnZeilen({ drole: "chefin", week: WOCHE, jetzt: JETZT });
+    expect(z.length).toBe(1);
+    expect(z[0]).toMatchObject({ art: "arbzg", text: "Arbeitszeitgesetz verletzt", anzahl: 5, mehr: 3 });
+    expect(z[0].namen).toEqual(["Anna Muster", "Bert Muster"]);
+  });
+  it("AUS : vorwarnZeilen rend [] (rien)", () => {
+    setJosanSchalterLeser(() => ({}));
+    expect(vorwarnZeilen({ drole: "chefin", week: WOCHE, jetzt: JETZT })).toEqual([]);
+  });
+  it("la Lage pose la ligne DANS la carte « Heute zuerst », au dessin de ses lignes, une seule fois", () => {
+    setJosanSchalterLeser(() => ({ "josan.vorwarnen": "ein" }));
+    const warnungen = vorwarnZeilen({ drole: "chefin", week: WOCHE, jetzt: JETZT });
+    const html = renderToStaticMarkup(createElement(LageSchirm, { lage: LAGE, drole: "chefin", jetzt: JETZT, warnungen,
+      onGehZu: () => {}, radarLaden: () => [], relaisLaden: () => [] }));
+    const karte = html.split('data-anker="lage.heute-zuerst"')[1] || "";
+    expect(karte).toContain('data-anker="lage.heute-zuerst.warnung"');
+    expect(karte).toContain("Arbeitszeitgesetz verletzt");
+    expect(karte).toContain("Anna Muster, Bert Muster +3");
+    expect(zahl(html, /lage\.heute-zuerst\.warnung/g)).toBe(1);
+    expect(html).not.toContain("Arbeitszeitgesetz: diese Schicht verletzt eine Grenze");
+    expect(html).not.toContain('class="sx-karte josan-vorwarnung"');
+  });
+  it("sans avertissement, la Lage est celle d'avant (aucune ligne ajoutée)", () => {
+    const html = renderToStaticMarkup(createElement(LageSchirm, { lage: LAGE, drole: "chefin", jetzt: JETZT, warnungen: [],
+      onGehZu: () => {}, radarLaden: () => [], relaisLaden: () => [] }));
+    expect(html).not.toContain("lage.heute-zuerst.warnung");
+  });
+  it("App ne monte plus la grosse carte à part : elle passe les lignes à la Lage", () => {
+    const app = fs.readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8");
+    expect(app).not.toMatch(/<JosanVorwarnung\b/);
+    expect(app).toMatch(/<LageSchirm drole=\{drole\} warnungen=\{vorwarnZeilen\(\{drole,week,/);
+  });
+});
