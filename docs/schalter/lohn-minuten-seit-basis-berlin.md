@@ -3,7 +3,7 @@
 **Position par défaut : AUS.** Règle de PAIE (les heures écoulées d'une nuit de changement d'heure) : **seule A allume**,
 staging puis prod avec l'accord du propriétaire. Aucune migration, aucun déploiement pour basculer ; le SQL ne pose que l'interrupteur.
 
-## Ce qu'il change (src/lib/dates.js `minutenSeitBasisRoh`, seul)
+## Ce qu'il change (src/lib/dates.js `minutenSeitBasisRoh` ; src/lib/lohn.js `gelebteMinuten`)
 | Machine | AUS (aujourd'hui) | `"an"` |
 |---|---|---|
 | navigateur à Berlin (cas de l'app) | 22:00→06:00 le 24.10.2026 = 540 min (8,5 h nettes) | identique |
@@ -32,3 +32,4 @@ update public.app_config set value = value - 'lohn:minuten_seit_basis_berlin' wh
 
 ## Banc
 `npx vitest run src/lib/__tests__/audit-1111/lot2-07-minuten-seit-basis-tz.test.js --project baenke` — EIN sous UTC, Berlin, New York ; AUS sous Berlin.
+`src/lib/__tests__/audit-1111/lot2-07b-gelebte-minuten-tz.test.js` — `gelebteMinuten` et les Zuschläge : EIN sous UTC et Berlin ; AUS sous Berlin. Un fuseau à l'ouest d'UTC n'est pas couvert pour les Zuschläge.
