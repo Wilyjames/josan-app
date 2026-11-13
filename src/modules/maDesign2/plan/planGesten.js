@@ -96,16 +96,18 @@ export async function praesenz({ e, s, week, me, name, mutiereAnwesen, toast, st
 }
 
 /** Sakra meldet sein Team (PR-04) — gleiche Schlüssel wie die Präsenz-Kontrolle. */
-export function sakraMelden({ e, k2, s, d, dd, week, name, anwesen, mutiereAnwesen }) {
+export function sakraMelden({ e, k2, s, d, dd, week, name, anwesen, mutiereAnwesen, toast = null }) {
+  // AUDIT2-1113 A2-ma-10 : le refus de la Sakra-Meldung (Durchführung) ne se tait plus — seul state:anwesen le disait.
+  const nichtGespeichert = (err) => { if (err && err.message !== "Demo" && toast) toast(tt("Status nicht gespeichert"), "warn"); };
   const a2 = anwesen && anwesen[k2.id];
   const vorher2 = (a2 && typeof a2 === "object") ? a2 : null;
   mutiereAnwesen(k2.id, { st: s, ts: jetzt(), name, von: "sakra",
     grund: (s === "abwesend" && vorher2 && vorher2.grund) || null },
-  { heute: isoDay(new Date()), melderTeam: e.baustelle || "" }).catch(() => {});
+  { heute: isoDay(new Date()), melderTeam: e.baustelle || "" }).catch(() => {});   // mutiereAnwesen (App) dit déjà son refus
   durchfuehrungRepository.sakraMeldung({ weekTag: week.tag, bi: e.block, d, pi: k2.pi,
     schichtDatum: dd ? isoDay(dd) : null, baustelle: e.baustelle,
     name: k2.name, melder: name, status: s, vorher: a2 })
-    .catch((err) => console.warn("[ma] Sakra-Meldung", err));
+    .catch((err) => { console.warn("[ma] Sakra-Meldung", err); nichtGespeichert(err); });
 }
 
 /** LN « digital erfasst ✓ ». */

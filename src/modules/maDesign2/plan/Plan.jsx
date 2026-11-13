@@ -684,7 +684,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
                       <span className="mx-pres">
                         {[["anwesend", <Emo z="🟢" />], ["abwesend", <Emo z="🔴" />]].map(([s, z]) => (
                           <button key={s} aria-pressed={st2 === s} disabled={nurLesen} title={lesenGrund(nurLesen)}
-                            onClick={() => sakraMelden({ e, k2, s, d, dd, week, name, anwesen, mutiereAnwesen })}>{z} {tt(s)}</button>
+                            onClick={() => sakraMelden({ e, k2, s, d, dd, week, name, anwesen, mutiereAnwesen, toast })}>{z} {tt(s)}</button>
                         ))}
                       </span>
                     </div>
