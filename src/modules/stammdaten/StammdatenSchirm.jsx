@@ -377,7 +377,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
     // 31.10 · K1-M16-BAU : die Anlage — Fiche {id:uid(),name:"Neuer Mitarbeiter",start,tel,email leer, Standardfunktion Helfer (Meldung 10, 30.10, änderbar wie bisher)} und
     // ihre Verlauf-Zeile mitarbeiter_angelegt — lebt in modules/verwaltung/mitarbeiterAnlegen.js, exportiert : gleiches Verhalten, dieselbe Sperre, dieselbe uid. So legt auch das
     // Drehbuch einen Mitarbeiter mit fester Kennung an (stammdaten.neuerMitarbeiterMitSpur, M16) ; kein Recht wandert.
-    });const neueFicheZeigen=(id)=>{if(typeof document==="undefined")return;setTimeout(()=>{const tr=document.querySelector('table.stamm-mitarbeiter tbody tr[data-ma-id="'+id+'"]');const el=tr&&tr.querySelector("input");if(!el)return;try{tr.scrollIntoView({block:"center",behavior:"smooth"});}catch{tr.scrollIntoView();}el.focus();if(el.select)el.select();},80);};   // 25.10 (Proprietaire, « on ne peut pas ajouter de nouveaux Mitarbeiter ») : avec 87 fiches, la carte neuve naissait hors de l ecran — on l amene sous les yeux et on pose le curseur dans son Name. Le champ a le FOCUS : la garde de `StammTextFeld` (ecriture programmee) ne part donc pas toute seule.
+    });const neueFicheZeigen=(id)=>{if(typeof document==="undefined")return;setTimeout(()=>{const tr=document.querySelector('table.stamm-mitarbeiter tbody tr[data-ma-id="'+id+'"]');const el=tr&&tr.querySelector("input");if(!el)return;try{tr.scrollIntoView({block:"center",behavior:"smooth"});}catch{tr.scrollIntoView();}el.focus();if(el.select)el.select();},80);};   // 25.10 (Wilfrid, « on ne peut pas ajouter de nouveaux Mitarbeiter ») : avec 87 fiches, la carte neuve naissait hors de l ecran — on l amene sous les yeux et on pose le curseur dans son Name. Le champ a le FOCUS : la garde de `StammTextFeld` (ecriture programmee) ne part donc pas toute seule.
   // n°168 : le retrait EMPORTE les réglages propres à la personne (son taux
   // horaire, que plus aucun écran ne montrerait) et LAISSE les faits — plan,
   // Verlauf, Nachweise, paie déjà produite. La boîte le dit maintenant, au
@@ -450,7 +450,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
         +"\n"+`${offeneZusagen.length} ${tt("Schichten nicht bestätigt — Lohn vorläufig")}`
         +"\n"+tt("Dieser Schritt ist unwiderruflich."),
       wort:tt("LÖSCHEN")})){
-      try{await verwaltungRepository.mitarbeiterEntfernt(m.id,verlaufAkteur(),(m&&m.name)||null,"Austritt",{nurPruefen:true}); // T6-U · cascade ⑯ (décision de Proprietaire, 23.10) : la cascade est DEMANDÉE avant que l'homme ne soit retiré — un séjour qui touche un mois clos refuse, le motif nomme le mois et passe par le catch ci-dessous comme tout refus d'écriture ; rien n'est fait
+      try{await verwaltungRepository.mitarbeiterEntfernt(m.id,verlaufAkteur(),(m&&m.name)||null,"Austritt",{nurPruefen:true}); // T6-U · cascade ⑯ (décision de Wilfrid, 23.10) : la cascade est DEMANDÉE avant que l'homme ne soit retiré — un séjour qui touche un mois clos refuse, le motif nomme le mois et passe par le catch ci-dessous comme tout refus d'écriture ; rien n'est fait
         await mitarbeiterSchreiben(frisch=>{const fi=(frisch.mitarbeiter||[]).findIndex(x=>x&&x.id===m.id);
           return mitarbeiterEntfernen(frisch,fi,stichtag);});
       }catch(e){toast(tt(schreibFehlerText(e)),"err");return;}
@@ -504,7 +504,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
           stundenlohn:(m&&m.id&&sd.loehne&&sd.loehne[m.id])?sd.loehne[m.id].std??null:null}}).catch(()=>{});
       // n°430 : ses Dokumente partent avec lui — archivés (deletedAt) et tracés,
       // jamais orphelins (l'alarme redescend, le Dokumenttyp redevient supprimable).
-      // 03.09.2026 — PROPRIETAIRE TRANCHE (renvoi (c) de la vague 3) : ON RELIT
+      // 03.09.2026 — WILFRID TRANCHE (renvoi (c) de la vague 3) : ON RELIT
       // `state:qualis` APRES L'ARCHIVAGE. `mitarbeiterEntfernt` archive AUSSI
       // les Nachweise (repository.js, `nachweiseArchivieren`) — il ecrit
       // `state:qualis` DIRECTEMENT sur le magasin. L'ecran, lui, tenait
@@ -770,7 +770,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
       <div className="hint" style={{marginTop:10}}>{tt("Export enthält Stammdaten, alle Wochen (Marker-Struktur inkl. Treffpunkt & Ansprechpartner — re-importierbar) und eine flache Einsatzliste.")}</div></Sec>
     <Sec n="€" t="PARAMETER"><fieldset disabled={!stammDarf} className="nur-lesen param-grid">
       <label className="lbl">{tt("Verbrauch l/100 km")}<input className="inp" type="number" value={sd.verbrauch} readOnly disabled title={tt("Wird im Modul Kraftstoff geändert (Auswertung › Woche)")}
-        />{/* 27.10.2026 · ORDRE DE PROPRIETAIRE (« rien ne doit être redondant », choix « module Carburant ») : ces trois valeurs ne se modifient plus qu'au module Kraftstoff ; ici on les LIT */}</label>
+        />{/* 27.10.2026 · ORDRE DE WILFRID (« rien ne doit être redondant », choix « module Carburant ») : ces trois valeurs ne se modifient plus qu'au module Kraftstoff ; ici on les LIT */}</label>
       <label className="lbl">{tt("Verbrauch Bus l/100 km")}<input className="inp" type="number" step="0.1" value={sd.verbrauchBus??12} readOnly disabled title={tt("Wird im Modul Kraftstoff geändert (Auswertung › Woche)")}
         /></label>
       <label className="lbl">{tt("Kraftstoffpreis €/l")}<input className="inp" type="number" step="0.01" value={sd.preis} readOnly disabled title={tt("Wird im Modul Kraftstoff geändert (Auswertung › Woche)")}
@@ -805,7 +805,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
     {/* ============================================================
         14.09.2026 — LE CATALOGUE DES FONCTIONS SE RÈGLE ICI.
 
-        Ordre de Proprietaire : « tu dois permettre qu on einstellen les fonction
+        Ordre de Wilfrid : « tu dois permettre qu on einstellen les fonction
         dans l app ». Le motif est venu du plan réel : la Dispo de KW 37 et
         KW 38 porte « FLAPO », absent du catalogue, et une fonction sans code
         est effacée (Wortlaut 04.08). Trois Schichten auraient disparu.
@@ -851,7 +851,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
         <button className="btn-ghost" onClick={()=>{const nr=[...((sd.funktionen)||[]),{code:"",kuerzel:"",name:""}];
           setStammdaten({...sd,funktionen:nr});}}>＋ {tt("Funktion hinzufügen")}</button></div>
       <div className="hint" style={{marginTop:6}}>{tt("Ein Code ist dreistellig und darf keinem der dreizehn Nachweis-Codes gleichen. Eine Zeile wirkt erst, wenn Code und Kürzel stehen — danach wird das Kürzel auch in importierten Plänen wiedererkannt.")}</div></Sec>}
-    {/* 17.09.2026 — DOPPELFUNKTIONEN. Proprietaire, après la Zweitfunktion : « choisir la
+    {/* 17.09.2026 — DOPPELFUNKTIONEN. Wilfrid, après la Zweitfunktion : « choisir la
         seconde fonction en bas ne me plaît pas, ça sort SA/BE ». Les paires se
         règlent ici et entrent dans le menu Funktion du Wochenplan comme UNE
         entrée (« SA/BE »). Sans réglage : les paires de la Dispo (standard) ;
@@ -1042,7 +1042,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
         et la prévision du besoin en dérive son horizon en semaines pour que
         deux nombres ne puissent pas diverger.
 
-        DEUX CHOSES RESTENT À PROPRIETAIRE, et elles sont dans sa liste : trente
+        DEUX CHOSES RESTENT À WILFRID, et elles sont dans sa liste : trente
         jours est-il le bon horizon pour l'Einsatzleitung, et faut-il un horizon
         par profil ? Et qui a le droit de le changer ? La ligne est posée avec le
         cercle des règles d'exploitation plutôt que celui de la Sperrregel,
@@ -1077,7 +1077,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
             <td><b>{tt(SCHREIB_BEREICHE[b].label)}</b></td>
             <td><div style={{display:"flex",flexWrap:"wrap",gap:8}}>{["master",...DROLE_ORDER].map(r=>(
               <label key={r} className="lbl" style={{display:"flex",gap:4,alignItems:"center",margin:0}}>
-                {/* Q9 (03.09, Proprietaire) : les profils qui changent les droits gardent
+                {/* Q9 (03.09, Wilfrid) : les profils qui changent les droits gardent
                     le leur la ou le standard les porte — plus seulement l Administrator. */}
                 <input type="checkbox" data-anker={"schreibrecht."+b+"."+r} disabled={unentziehbar(b).includes(r)} checked={aktiv.includes(r)}
                   onChange={e=>rechtUmschalten(b,r,e.target.checked)}/>
@@ -1087,7 +1087,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
     <Sec anker="stammdaten.mitarbeiter" sprung="mitarbeiter" ordnung={STAMM_ORDNUNG.mitarbeiter} n="MA" t={`Mitarbeiter (${sd.mitarbeiter.length})`}>
       {/* ============================================================
           04.09.2026 — RONDE RESPONSIVE · LE GRAND TABLEAU MITARBEITER.
-          Proprietaire, 20 h 25 : « rends d'urgence toute l'application mobile
+          Wilfrid, 20 h 25 : « rends d'urgence toute l'application mobile
           responsive, c'est tres tres moche ». Cette table porte HUIT colonnes
           de champs de SAISIE. Dans `.table-scroll` elle ne debordait pas la
           page (loi L1 tenue) mais elle etait inutilisable au doigt : sur
@@ -1107,13 +1107,13 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
         return <div className="ma-suche" style={{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap",margin:"0 0 10px"}}>
           <input className="inp" type="search" data-anker="stammdaten.mitarbeiter-suche" value={maSuche} onChange={e=>setMaSuche(e.target.value)}
             placeholder={maSuchePh} ref={maSucheFeld} title={maSucheTitel} aria-label={tt("Mitarbeiter suchen")}
-            style={{flex:"1 1 auto"}}/><button type="button" className="btn-addp" style={{width:"auto",marginTop:0}} disabled={!maDarf} title={!maDarf?tt("Mitarbeiter-Stammdaten pflegt hier nur, wer das Recht dazu hat (mitarbeiter.write / Schreibrecht Planung, Verwaltung oder Import)."):""} data-anker="verwaltung-stamm-nouveau-mitarbeiter" onClick={add}>{tt("+ Mitarbeiter")}</button>{/* 25.10 (Proprietaire) : le MEME geste qu en bas de la liste. Avec 87 fiches en cartes sur un telephone, le bouton du bas est a des ecrans de distance — un geste qu on ne peut pas atteindre est un geste qui « ne marche pas ». Pose ICI, juste apres le champ de recherche : sa ligne ne porte AUCUNE garde, et le banc S21 ⑨ lit exactement cela. */}
+            style={{flex:"1 1 auto"}}/><button type="button" className="btn-addp" style={{width:"auto",marginTop:0}} disabled={!maDarf} title={!maDarf?tt("Mitarbeiter-Stammdaten pflegt hier nur, wer das Recht dazu hat (mitarbeiter.write / Schreibrecht Planung, Verwaltung oder Import)."):""} data-anker="verwaltung-stamm-nouveau-mitarbeiter" onClick={add}>{tt("+ Mitarbeiter")}</button>{/* 25.10 (Wilfrid) : le MEME geste qu en bas de la liste. Avec 87 fiches en cartes sur un telephone, le bouton du bas est a des ecrans de distance — un geste qu on ne peut pas atteindre est un geste qui « ne marche pas ». Pose ICI, juste apres le champ de recherche : sa ligne ne porte AUCUNE garde, et le banc S21 ⑨ lit exactement cela. */}
           {maSuche.trim()?<span className="muted" style={{fontSize:13}}>{n} / {alle}</span>:null}
           {maSuche.trim()?<button type="button" className="linkbtn" onClick={()=>setMaSuche("")}>{tt("Suche leeren")}</button>:null}
           {maSuche.trim()&&!n?<span className="muted" style={{fontSize:13}}>{tt("Kein Mitarbeiter gefunden")}</span>:null}
         </div>;})()}
       <FicheLueckenHinweis sd={sd} maFunktionen={vwFn.laedt?null:vwFn.maFunktionen} laedt={!!vwFn.laedt} heute={heuteIso()}/>{/* AUD-D02-G1-003 (05.11.2026) : la fiche active incomplète se dit, champs nommés */}<BueroPersonal sd={sd} drole={drole} toast={toast} mutiere={mitarbeiterSchreiben} schreibRechte={sd.schreibrechte||null} urlaubKonto={vwFn.laedt?null:vwFn.urlaubKonto}/><div className="table-scroll ts-karten"><table className="tbl tbl-karten stamm-mitarbeiter">
-        <thead><tr><th>{tt("Name")}</th><th>{tt("Startpunkt")}</th><th>{tt("Telefon")}</th><th>{tt("Geburtstag")}</th><th>{tt("Eintritt")}</th><th>E-Mail</th><th>{tt("Urlaub/J.")}</th>{(isAdmin||darfEinladen)&&<th>{tt("Konto")}</th>}<th>{tt("Einsatzbereich")}</th><th/></tr></thead>{/* 25.10 (Proprietaire) : les colonnes SAP-Nr. et Share-ID sont RETIREES — ces deux numeros appartiennent a la Baustelle du jour, pas a l homme : ils se lisent au Wochenplan (lib/maKennungen.js) */}
+        <thead><tr><th>{tt("Name")}</th><th>{tt("Startpunkt")}</th><th>{tt("Telefon")}</th><th>{tt("Geburtstag")}</th><th>{tt("Eintritt")}</th><th>E-Mail</th><th>{tt("Urlaub/J.")}</th>{(isAdmin||darfEinladen)&&<th>{tt("Konto")}</th>}<th>{tt("Einsatzbereich")}</th><th/></tr></thead>{/* 25.10 (Wilfrid) : les colonnes SAP-Nr. et Share-ID sont RETIREES — ces deux numeros appartiennent a la Baustelle du jour, pas a l homme : ils se lisent au Wochenplan (lib/maKennungen.js) */}
         {/* ============================================================
             06.09.2026 · S75/KONF2 — LA LIGNE QU'AUCUN INSTRUMENT NE SAVAIT
             DÉSIGNER. Le nom d'un Mitarbeiter vit dans un `<input>` (ligne
@@ -1141,7 +1141,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
           {/* la largeur nommee `.w-menge` (6ch) remplace le 62 px en dur — elle
               retombe a 100 % sous 390 px par la regle de la maison (l.89). */}
           <td data-lbl={tt("Urlaub/J.")}><GeduldigesFeld className="inp cell w-menge" disabled={!maDarf} ankerName="ma-urlaubtage" type="number" min="0" value={m.urlaubTage??""} placeholder={urlaubSaisieFestAn()?tt(URLAUB_NICHT_ERFASST):(vertragsAnspruch(m)==null?"—":String(vertragsAnspruch(m)))} title={urlaubSaisieFestAn()?tt("Urlaubsanspruch pro Jahr — leer = nicht erfasst (kein Wert aus dem Vertrag)"):tt("Urlaubsanspruch pro Jahr (leer = aus dem Vertrag: Vollzeit 24, Teilzeit 12)")}
-            pruefen={(v)=>zahlUrteil(v,{min:0,max:365,ganz:true})} onCommit={(v)=>{upd(m.id,"urlaubTage",zahlWert(v));urlaubAnspruchAusFiche(m.id,zahlWert(v)).catch((e)=>console.warn("[urlaub] Konto",e));}}/></td>{/* 25.10 (Proprietaire) : les deux champs SAP-Nr. et Share-ID du train 5 sont RETIRES d ici — un numero de mesure n appartient pas a une personne, il appartient a la Schicht : il se saisit au Wochenplan (colonnes du n°107) et se lit sur la carte de Schicht et dans « MEINE DATEN » */}
+            pruefen={(v)=>zahlUrteil(v,{min:0,max:365,ganz:true})} onCommit={(v)=>{upd(m.id,"urlaubTage",zahlWert(v));urlaubAnspruchAusFiche(m.id,zahlWert(v)).catch((e)=>console.warn("[urlaub] Konto",e));}}/></td>{/* 25.10 (Wilfrid) : les deux champs SAP-Nr. et Share-ID du train 5 sont RETIRES d ici — un numero de mesure n appartient pas a une personne, il appartient a la Schicht : il se saisit au Wochenplan (colonnes du n°107) et se lit sur la carte de Schicht et dans « MEINE DATEN » */}
           {(isAdmin||darfEinladen)&&<td data-lbl={tt("Konto")}>{(()=>{const stand=einladeStand(m);const a=stand.acc;if(stand.st==="doppelt")return(<button className="btn-ghost sm" title={stand.titel} disabled>{tt("Einladen")}</button>);
             // S32 — LE MENSONGE MENAIT A UN ACTE. Liste des comptes non lue
             // (401 mesuré le 04.09) → `accOf` ne trouve personne → l'écran
@@ -1261,7 +1261,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
         et c'est sa signature d'échec.
 
         CE N'EST PAS UNE DECISION SUR QUI REGLE LES TAUX : celle-là reste
-        entière et posée à Proprietaire (S08.fix.json, `offen`). C'est la fuite
+        entière et posée à Wilfrid (S08.fix.json, `offen`). C'est la fuite
         d'une VUE que le profil n'a pas — même règle que `go()`, qui refuse
         une vue hors du profil.
 
