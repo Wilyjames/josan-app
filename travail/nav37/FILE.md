@@ -50,7 +50,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 40 | M2.nav37 | 3 | M2.s-lib37 A2' (…dzmw) | 7033ef0ddd | 85 | 1047e0e1 | travail/nav37/listes/libwaise.txt | **FAIT 08:47Z**
 | 41 | M2.nav37b | 3 | M2.s-lohn04 (…gi8g) | 73b8e70f30 (…cgih) | 585 | d03f1315 | travail/nav37/listes/lohn04.txt | **FAIT 11:13Z** (582/585, aucun neuf)
 | 42 | M2.nav37c | 3 | M2.s-lohn04 paie (…gi8g) | 927e0e0005 | 585 | d03f1315 | travail/nav37/listes/paie.txt | **FAIT 08:58Z**
-| 43 | M2.nav37 | 3 | M3.tuto37 T33 (…fper) | e8248a5b8e | 83 | 91d3a07c | travail/nav37/listes/t33.txt |
+| 43 | M2.nav37 | 3 | M3.tuto37 T33 (…fper) | e8248a5b8e | 83 | 91d3a07c | travail/nav37/listes/t33.txt | **FAIT 14:58Z**
 | 44 | M2.nav37b | 3 | M2.a2-droits mineures (…d15u, filtre officiel, remplace a0xd) | fca815c8fa | 296 | e6efa7b6 | travail/nav37/listes/a2droitsmin.txt |
 | 45 | **M2.nav37** (EXPRESS, prio 1 ; nav37c la saute) | 1 | M2.chef-37 (…nd93, remplace kw9d) | 6f5be38c3b | 47 | 4b178ce6 | travail/nav37/listes/ln6f5.txt | **FAIT 06:22Z**
 | 46 | M2.nav37 | 3 | M3.josan37 L07 G3 (…6cze), couvre L06 (…3tpm, …hu2d) | d631e38201 (…rvwr) | 304 | 1412a127 | travail/nav37/listes/g3.txt |
