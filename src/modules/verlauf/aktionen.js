@@ -1057,7 +1057,7 @@ export const AKTION_LABEL = {
   pausenregel_stufe_entfernt: "Pausenstufe entfernt",
   pausenregel_stufe_hinzugefuegt: "Pausenstufe hinzugefügt",
   steuerklasse_geaendert: "Steuerklasse geändert", datev_personalnr_geaendert: "DATEV-Personalnummer geändert",
-  vertragsart_geaendert: "Vertragsart geändert",
+  vertragsart_geaendert: "Vertragsart geändert", urlaubkuerzung_entschieden: "Kürzung des Urlaubsanspruchs entschieden", urlaubkuerzung_zurueckgenommen: "Entscheidung zur Urlaubskürzung zurückgenommen",   // B5 (13.11) : lohn/urlaubKuerzungRepository.js
   verwaister_stundenlohn_entfernt: "Verwaister Stundenlohn entfernt",
   zuschlag_regel_geaendert: "Zuschlagsregel geändert",
   zuschlag_regel_geloescht: "Zuschlagsregel gelöscht",

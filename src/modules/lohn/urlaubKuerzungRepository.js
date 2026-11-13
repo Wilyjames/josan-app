@@ -1,0 +1,65 @@
+// ============================================================
+//  13.11.2026 · B5 — les portes d'écriture de la décision du Lohnmanager
+//  (logique pure : ./urlaubKuerzung.js). Trois gardes, dans cet ordre :
+//  la clé `lohn:urlaub_kuerzung_entscheidung` (AUS = refus), le droit
+//  `lohn.urlaubkuerzung_entscheiden`, le mois ouvert. Le serveur juge les deux
+//  dernières à nouveau (migration B5). Un refus s'écrit (`zugriff_verweigert`).
+// ============================================================
+import { sGet, sSet, sSeriell } from "../../lib/storage.js";
+import { logEreignis, zugriffVerweigert } from "../../lib/verlauf.js";
+import { clean } from "../../lib/format.js";
+import { queryClient } from "../../data/queryClient.js";
+import { URLAUB_KUERZUNG_KEY, urlaubKuerzungEntscheidungAn, darfKuerzungEntscheiden, kuerzungEintragen, kuerzungZuruecknehmen, kuerzungSchluessel } from "./urlaubKuerzung.js";
+
+export const URLAUB_KUERZUNG_QK = ["lohn", "urlaubkuerzung"];
+
+async function gardes({ drole, monat, porte }) {
+  if (!urlaubKuerzungEntscheidungAn()) throw new Error("Diese Entscheidung ist ausgeschaltet.");
+  if (!darfKuerzungEntscheiden(drole)) {
+    const grund = "Nur das Lohnbüro entscheidet über eine Kürzung des Urlaubsanspruchs.";
+    try { await zugriffVerweigert({ domaene: "lohn", porte, rolle: drole || null, grund }); } catch { /* le refus ne dépend pas de la trace */ }
+    throw new Error(grund);
+  }
+  if (clean(monat)) {
+    const { abschlussRepository } = await import("../abschluss/repository.js");   // dynamique : aucun import statique lohn ↔ abschluss de plus
+    if (await abschlussRepository.istGeschlossen(monat)) throw new Error(`Der Monat ${monat} ist geschlossen.`);
+  }
+}
+
+const neuLaden = () => { try { queryClient.invalidateQueries({ queryKey: URLAUB_KUERZUNG_QK }); } catch { /* hors React */ } };
+
+export const urlaubKuerzungRepository = {
+  async liste() { const s = await sGet(URLAUB_KUERZUNG_KEY, {}); return s && typeof s === "object" && !Array.isArray(s) ? s : {}; },
+
+  /** { maId, name, jahr, monat, vorschlag, entscheidung: "anwenden"|"nicht", tage, grund, anspruch, drole, akteur } */
+  async entscheiden(a) {
+    await gardes({ drole: a.drole, monat: a.monat, porte: "urlaubkuerzung_entscheiden" });
+    const neu = await sSeriell(URLAUB_KUERZUNG_KEY, async () => {
+      const s = await this.liste();
+      const n = kuerzungEintragen(s, { ...a, von: a.akteur || a.drole });
+      await sSet(URLAUB_KUERZUNG_KEY, n);
+      return n[kuerzungSchluessel(a.maId, a.jahr)];
+    });
+    logEreignis({ domaene: "lohn", aktion: "urlaubkuerzung_entschieden", ref: { mitarbeiter: neu.name },
+      details: { maId: neu.maId, jahr: neu.jahr, monat: neu.monat, entscheidung: neu.entscheidung, tage: neu.tage, vorschlag: neu.vorschlag, grund: neu.grund },
+      nachher: JSON.stringify({ entscheidung: neu.entscheidung, tage: neu.tage }) }).catch(() => {});
+    neuLaden();
+    return neu;
+  },
+
+  /** { maId, jahr, monat, grund, drole, akteur } — tant que le mois est ouvert. */
+  async zuruecknehmen(a) {
+    await gardes({ drole: a.drole, monat: a.monat, porte: "urlaubkuerzung_zuruecknehmen" });
+    const alt = await sSeriell(URLAUB_KUERZUNG_KEY, async () => {
+      const s = await this.liste();
+      const n = kuerzungZuruecknehmen(s, { ...a, von: a.akteur || a.drole });
+      await sSet(URLAUB_KUERZUNG_KEY, n);
+      return n[kuerzungSchluessel(a.maId, a.jahr)];
+    });
+    logEreignis({ domaene: "lohn", aktion: "urlaubkuerzung_zurueckgenommen", ref: { mitarbeiter: alt.name },
+      details: { maId: alt.maId, jahr: alt.jahr, monat: a.monat, grund: clean(a.grund) },
+      vorher: JSON.stringify({ entscheidung: alt.entscheidung, tage: alt.tage }), nachher: JSON.stringify({ status: "zurueckgenommen" }) }).catch(() => {});
+    neuLaden();
+    return alt;
+  },
+};
