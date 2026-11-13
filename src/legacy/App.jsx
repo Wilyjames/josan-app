@@ -108,7 +108,7 @@ import { bedarfsprognose } from "../lib/bedarfsprognose.js";
 /* eslint-disable no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { vorschauHorizont, VORSCHAU_HORIZONT_LABEL, VORSCHAU_HORIZONT_MIN,
   VORSCHAU_HORIZONT_MAX, VORSCHAU_HORIZONT_STANDARD } from "../lib/vorschauAblauf.js"; /* eslint-enable no-unused-vars */
 import Bestaetigen from "../components/Bestaetigen.jsx"; import { kontenAusCache, kontenMerken, kontenCacheBinden } from "../lib/kontenCache.js"; import ZahlFeld from "../components/ZahlFeld.jsx"; import SichtAnker from "../components/SichtAnker.jsx"; import { zahlAnzeige } from "../lib/zahlEingabe.js"; /* AUD-D09-301 (04.11.2026) : la saisie décimale du lot g3 */
-import FrageHost from "../components/FrageHost.jsx"; import { arbzgZelle } from "../modules/assistent/arbzgZelle.js";   // JA4 (12.11) : l écran demande à la porte ArbZG de T37 avant le geste (josan.arbzg_tor ET planung:arbzg_streng ; AUS = comme avant)
+import FrageHost from "../components/FrageHost.jsx"; import { arbzgZelle, arbzgAusnahmeOffen, arbzgRefusText } from "../modules/assistent/arbzgZelle.js"; import { arbzgAusnahmeVormerken } from "../lib/arbzgSchreiben.js";   // JA4 (12.11) : l écran demande à la porte ArbZG de T37 avant le geste (josan.arbzg_tor ET planung:arbzg_streng ; AUS = comme avant)
 import { frage } from "../lib/frage.js"; import { urlaubImVergangenen, URLAUB_VERGANGEN_TEXT } from "../modules/abwesenheit/arbeitStattUrlaub.js";
 // Wortlaut 531 : la rafale du temps réel et le relevé quand le canal est mort.
 import { echtzeitSammler, relesenAuftrag, relesenVereinen, aenderungsAbgleich, abgleichNoetig, ABGLEICH_MS, invalidierungFuer, echtzeitPlaner, alleDrossel } from "../lib/echtzeitAbgleich.js"; import { einzelLauf, leseBuendel, wochenBehalten, wochenGleich } from "../lib/refreshLauf.js"; import { versionsTout } from "../lib/versionsTout.js";   // EGRESS-TOUT 29.10.2026   // W2 P03
@@ -7895,8 +7895,8 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   // W5 (clause 241 ④) : `funktion` vient du FILTRE du panneau quand il est
   // posé, de la première fonction ouverte sinon. Sans cela le filtre ne
   // toucherait que les cartes et pas le classement (⑦ du rapport W4).
-  const sakraAbgesagtZeile=(bi,pi,d)=>{const pd=week&&week.blocks[bi]&&week.blocks[bi].pers[pi]&&week.blocks[bi].pers[pi].perDay[d];return !!(pd&&isSakraFn(pd.funktion)&&effektiveZelle(pd).name&&(best.statusVon({id:`${week.tag}_${bi}_${d}_${pi}`})||{}).st==="abgelehnt");};/* AUD-D07-G2-003 (04.11.2026) : le Sakra de la ligne a refusé sa Schicht (conf2) */const befundJeRender=new Map();const befundFor=(bi,d,bAddr,fnFest="")=>{const fn=clean(fnFest)||clean(assistFn[`${bi}_${d}`])||offeneFunktion(bi,d);/* AUD-D06-G2-006 : l'Ersatz cherche pour la Funktion de la ligne absente */const k=`${d}|${fn}|${clean(bAddr)}`;if(!befundJeRender.has(k))befundJeRender.set(k,kandidatenBefund(week,d,   // 27.10.2026 : un calcul par (jour, fonction, adresse) et par rendu — l'en-tête du jour et le Kasten ouvert le demandaient chacun
-    assistCtx(dayDate(week.monday,d)),{funktion:fn,adresse:bAddr,gewichte}));return befundJeRender.get(k);};
+  const sakraAbgesagtZeile=(bi,pi,d)=>{const pd=week&&week.blocks[bi]&&week.blocks[bi].pers[pi]&&week.blocks[bi].pers[pi].perDay[d];return !!(pd&&isSakraFn(pd.funktion)&&effektiveZelle(pd).name&&(best.statusVon({id:`${week.tag}_${bi}_${d}_${pi}`})||{}).st==="abgelehnt");};/* AUD-D07-G2-003 (04.11.2026) : le Sakra de la ligne a refusé sa Schicht (conf2) */const befundJeRender=new Map();const befundFor=(bi,d,bAddr,fnFest="")=>{const fn=clean(fnFest)||clean(assistFn[`${bi}_${d}`])||offeneFunktion(bi,d);/* AUD-D06-G2-006 : l'Ersatz cherche pour la Funktion de la ligne absente */const k=`${bi}|${d}|${fn}|${clean(bAddr)}`;/* FAUTE-A2-plan-05 : le Kasten visé juge l'ArbZG */if(!befundJeRender.has(k))befundJeRender.set(k,kandidatenBefund(week,d,   // 27.10.2026 : un calcul par (jour, fonction, adresse) et par rendu — l'en-tête du jour et le Kasten ouvert le demandaient chacun
+    assistCtx(dayDate(week.monday,d)),{funktion:fn,adresse:bAddr,gewichte,ziel:{bi}}));return befundJeRender.get(k);};
   // ============================================================
   //  W5 · 30.09.2026, clause 241 ④ — LE STYLE DE LA MAISON, MÉMOÏSÉ.
   //
@@ -8240,9 +8240,9 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     const inNaechste=alleZiele.includes(7)&&!monatSperrt(7);
     if(!ziele.length&&!inNaechste){setDupBogen(null);return;}
     const vorher=JSON.parse(JSON.stringify(week.blocks[bi]));
-    let raus=[];let bericht={personen:0,material:0};let nachher=null;let personenIds=new Map();
-    mut(w=>{let b=w.blocks[bi];if(!b)return;const r0=[];const rep={personen:0,material:0};const ids=new Map();
-      for(const d of ziele){const r=tagDuplizieren(b,von,d,{modus:bogen.modi[d],teile});if(r.refus)continue;b=r.block;
+    let raus=[];let bericht={personen:0,material:0};let nachher=null;let personenIds=new Map();const dupEntfernt=[];/* FAUTE-A2-plan-06 : les retirés par l'écrasement */
+    mut(w=>{let b=w.blocks[bi];if(!b)return;const r0=[];const rep={personen:0,material:0};const ids=new Map();dupEntfernt.length=0;
+      for(const d of ziele){const r=tagDuplizieren(b,von,d,{modus:bogen.modi[d],teile});if(r.refus)continue;b=r.block;for(const e of (r.entfernt||[]))dupEntfernt.push({...e,tag:d});
         rep.personen+=r.kopiert.personen;rep.material+=r.kopiert.material;
         (b.pers||[]).forEach(pp=>{const pd=pp.perDay&&pp.perDay[d];if(!pd)return;
           for(const x of kopieDurchDieTuer(pd,(nm)=>tuerFuerName(nm,dayDate(week.monday,d),clean(pd.funktion),clean(pd.zweitfunktion))))
@@ -8250,7 +8250,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
           const eff=effektivePerson(pd,data.stammdaten);
           if(eff.maId){if(!ids.has(eff.maId))ids.set(eff.maId,[]);ids.get(eff.maId).push(d);}});}
       w.blocks[bi]=b;nachher=JSON.parse(JSON.stringify(b));raus=r0;bericht=rep;personenIds=ids;});
-    setDupBogen(null);
+    setDupBogen(null);for(const e of [...new Map(dupEntfernt.map(x=>[x.pi+"|"+x.tag,x])).values()]){const eff=effektivePerson(e,data.stammdaten);meldeEntfernt(bi,e.pi,e.tag,eff.name,eff.maId);if(eff.name)zuweisNotifFreigeben(bi,e.pi,e.tag,eff.name);}/* FAUTE-A2-plan-06 : comme Übertragen (l.8218), le retiré est prévenu */
     // UN message par personne pour toute la duplication (concept §5.9).
     const baustelle=clean((vorher.titles||[])[von])||clean((vorher.titles||[]).find(Boolean))||"—";
     personenIds.forEach((tage,id)=>{const key=`${week.tag}:${bi}:dup:${id}:${tage.join(",")}`;
@@ -9661,7 +9661,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     const e=zellenEntscheidung({zelle,feld,wert,stammdaten:data.stammdaten,
       tuer:(ma,funktion,name,zweitfunktion)=>tuer(ma,dayDate(week.monday,d),funktion,name,zweitfunktion,nachtEnde(bi,d)),
       funktion:zelle.funktion,zweitfunktion:zelle.zweitfunktion,nurLesen});
-    if(e.erlaubt){const az=arbzgZelle({week,bi,pi,d,feld,wert,drole});if(!az.erlaubt)return{erlaubt:false,grund:az.grund};} return e.erlaubt?{erlaubt:true}:{erlaubt:false,grund:zellenRefusText(e,tt,dateLabel)||""};};   // JA4 (12.11) : l essai à blanc dit le refus de T37
+    if(e.erlaubt){const az=arbzgZelle({week,bi,pi,d,feld,wert,drole,wochen:(data.weeks)});if(!az.erlaubt)return{erlaubt:false,grund:az.grund};} return e.erlaubt?{erlaubt:true}:{erlaubt:false,grund:zellenRefusText(e,tt,dateLabel)||""};};   // JA4 (12.11) : l essai à blanc dit le refus de T37
   const setP=(bi,pi,d,f,v)=>{
     // S13 — LE MOIS CLOS REFUSE LA CELLULE. C'est la porte qui écrit le NOM
     // d'un homme sur un jour : elle fabrique la paie. Aucune exception, pas
@@ -9709,7 +9709,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     const e=zellenEntscheidung({zelle,feld:f,wert:v,stammdaten:data.stammdaten,
       tuer:(ma,funktion,name,zweitfunktion)=>tuer(ma,dayDate(week.monday,d),funktion,name,zweitfunktion,nachtEnde(bi,d)),
       funktion:zelle.funktion,zweitfunktion:zelle.zweitfunktion,nurLesen});
-    if(!e.erlaubt){const txt=zellenRefusText(e,tt,dateLabel);if(txt)toast(txt,"err");return false;} const az=arbzgZelle({week,bi,pi,d,feld:f,wert:v,drole});if(!az.erlaubt){toast(az.grund,"err");return false;}   // JA4 (12.11) : la Schicht que T37 refuserait n est pas posée ; l exception (droit sonder.arbzg_ausnahme) va à la porte de T37
+    if(!e.erlaubt){const txt=zellenRefusText(e,tt,dateLabel);if(txt)toast(txt,"err");return false;} const az=arbzgZelle({week,bi,pi,d,feld:f,wert:v,drole,wochen:(data.weeks)});if(!az.erlaubt){toast(az.grund,"err");return false;} const azOffen=arbzgAusnahmeOffen({week,bi,pi,d,feld:f,wert:v,drole,wochen:(data.weeks)});if(azOffen.length){(async()=>{/* FAUTE-A2-plan-01 : la GF pose l'exception (base légale, motif) AVANT le geste, liée à la semaine ; la porte T37 la prend et la trace */const rg=await frage({titel:tt("ArbZG-Ausnahme setzen?"),gefahr:true,text:arbzgRefusText(azOffen),details:tt("Eine Ausnahme braucht die Angabe ihrer Rechtsgrundlage."),eingabe:{label:tt("Rechtsgrundlage"),pflicht:true},okLabel:tt("Weiter")});if(!rg||!rg.ok||!clean(rg.text))return;const gr=await frage({titel:tt("ArbZG-Ausnahme setzen?"),gefahr:true,text:arbzgRefusText(azOffen),details:tt("Eine Ausnahme braucht ihre schriftliche Begründung."),eingabe:{label:tt("Grund (Pflicht)"),pflicht:true,mehrzeilig:true},okLabel:tt("Speichern")});if(!gr||!gr.ok||!clean(gr.text))return;for(const x of azOffen)arbzgAusnahmeVormerken({name:x.name,tag:x.tag,woche:week.tag,rechtsgrundlage:clean(rg.text),grund:clean(gr.text)});setP(bi,pi,d,f,v);})();return false;}   // JA4 (12.11) : la Schicht que T37 refuserait n est pas posée ; l exception (droit sonder.arbzg_ausnahme) va à la porte de T37
     // n°422 (K-0263, confirmé à l'écran le 29.08) : la pose d'un nom au plan
     // — et son retrait — n'écrivaient AUCUNE ligne au Verlauf. La rubrique A13
     // (la trace) l'exige : qui a mis qui, où, quel jour.
