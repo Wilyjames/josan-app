@@ -26,7 +26,7 @@ import { kapitelPruefen, kapitelAnker } from "../../../lib/tutorial/lauf.js";
 import { sichtAnker, PROFIL_MITARBEITER } from "../../../lib/tutorial/welt.js";
 import { DISPO_ALLOW } from "../../../lib/roles.js";
 import { BUERO_PROFILE, DOMAENEN, domaeneVonSicht, domaenenVon } from "../kapitel/domaenen.js";
-import { modulKapitelFuer, kapitelFuerAlle, alleKapitelAlle, kapitelNachAlle, sichtKapitelAlle } from "../kapitel/index.js";
+import { modulKapitelFuer, kapitelFuerAlle, alleKapitelAlle, kapitelNachAlle, sichtKapitelAlle } from "../kapitel/register.js";
 
 const WURZEL = process.cwd();
 const SRC = path.join(WURZEL, "src");

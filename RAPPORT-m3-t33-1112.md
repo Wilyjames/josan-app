@@ -24,7 +24,7 @@ Aucune FAUTE à adresser à A.chef-lib : elle n'a pas lieu d'être.
 | `src/modules/tutorial/kapitel/haus.js` | 10 chapitres des domaines que tout le bureau traverse (Lage, Wochenplan, Bilanz, Postfach, Datencenter, Dokumentation, Abweichungen, Team, Aufgaben, Konto) |
 | `src/modules/tutorial/kapitel/beruf-fuehrung.js` | 11 chapitres de pilotage (Stammdaten, System-Health, Verlauf, Speicher, Cockpit, Wirtschaft, Projekte, Entscheidungen, QM, Audit-Mappe, Stellungnahme) |
 | `src/modules/tutorial/kapitel/beruf-betrieb.js` | 9 chapitres d'exploitation (LN, Durchführung, Material, Fuhrpark, Kraftstoff, Unterkunft, Fahrgemeinschaft, Lohn, Personalakte) |
-| `src/modules/tutorial/kapitel/index.js` | le registre élargi : la maison d'abord, le module ensuite, JAMAIS deux fois le même domaine pour un profil |
+| `src/modules/tutorial/kapitel/register.js` (pas `index.js` : aucun barrel dans la coque statique d'App.jsx, banc perf/ma-weg-direkt ①) | le registre élargi : la maison d'abord, le module ensuite, JAMAIS deux fois le même domaine pour un profil |
 | `src/modules/tutorial/__tests__/t33-ein-kapitel-je-domaene.test.js` | le banc (15 contrôles) |
 
 Branchement (remplacement d'import, aucune insertion dans un fichier unique) :

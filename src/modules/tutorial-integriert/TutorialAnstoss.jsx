@@ -41,7 +41,7 @@ import { tt } from "../../i18n.js";
 import { integriertAktiv, seiteId } from "../../lib/tutorial/sichtRegister.js";
 // T33 · 12.11.2026 : les chapitres d'un écran viennent du registre ÉLARGI (maison +
 // un chapitre par grand domaine). L'amorce d'un écran de bureau n'est donc plus muette.
-import { sichtKapitelAlle as sichtKapitel } from "../tutorial/kapitel/index.js";
+import { sichtKapitelAlle as sichtKapitel } from "../tutorial/kapitel/register.js";
 // T46 · 12.11.2026, phase 2 : l'invitation de la première fois, DERRIÈRE son
 // interrupteur, éteint. Éteint, `einladungStand` rend null et rien ne change.
 import { phase2Aktiv, einladungStand, einladungMerken } from "./phase2.js";
