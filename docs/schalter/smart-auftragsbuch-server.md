@@ -4,6 +4,11 @@
 Migration `20261112420100_smart_konto_ablage.sql` (numéro provisoire, à confirmer par A.mig). **Défaut : AUS** (clé absente).
 Seul l'agent de déploiement bascule : Staging d'abord, puis Prod.
 
+> **INTERDIT D'ALLUMAGE tant que `20261113432560_pt409_konto_gedaechtnis.sql` (train 37, qui remplace 420800, retirée) n'est pas posée** (staging ET prod).
+> Avant elle, `smart_konto_schreiben` dit une collision par errcode 40001 ; PostgREST 14 rejoue les 40001
+> sans fin (règle CPU du 21.10, e12cd37681). Contrôle avant d'allumer (attendu : 0) :
+> `select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'smart_konto_schreiben' and p.prosrc ~ '40001';`
+
 ## Clé
 
 `app_config.read_from["smart.auftragsbuch_server"]`
@@ -42,5 +47,5 @@ Après le rollback, chaque appareil relit son localStorage (la copie par compte 
 
 ## Bancs
 
-- `src/__tests__/smart-srv/auftragsbuch-pglite.test.js` — vrai Postgres + vrai client : AUS refuse, deux appareils du même compte, deux comptes, MA, compte inactif, anon, écritures simultanées (40001 → fusion), reprise de la vieille liste. Rouge sans la migration (`M_ROT=1`).
+- `src/__tests__/smart-srv/auftragsbuch-pglite.test.js` — vrai Postgres + vrai client : AUS refuse, deux appareils du même compte, deux comptes, MA, compte inactif, anon, écritures simultanées (PT409 → fusion, depuis 420800), reprise de la vieille liste. Rouge sans la migration (`M_ROT=1`).
 - `src/modules/smart/__tests__/ch3-speicher-schalter.test.js` — AUS rend le localStorage lui-même ; EIN l'enveloppe.
