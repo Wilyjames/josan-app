@@ -1,4 +1,4 @@
-# RELANCE : recréer chez M4 toutes les fenêtres du compte M1 (13.11, 14:00Z, ordre du propriétaire)
+# RELANCE : recréer chez A (alias M4) toutes les fenêtres du compte M1 (13.11, 14:00Z, ordre du propriétaire)
 
 Le propriétaire veut que M4 transfère TOUTES les fenêtres de M1 sur son compte et continue exactement là où elles en sont.
 Une session ne change pas de compte. On la CLONE : M4 crée une fenêtre neuve sur son compte, qui reprend depuis sa fiche, ses branches poussées et le bus. Les conversations brutes des fenêtres M1 ne sont pas copiées dans le dépôt, parce qu'elles contiennent des noms et des données de paie (règle permanente). Tout ce qui compte pour reprendre est dans le dépôt : branches poussées, bus, fiches.
@@ -15,7 +15,7 @@ Une session ne change pas de compte. On la CLONE : M4 crée une fenêtre neuve s
 
 ## PROMPT TYPE (copier tel quel, remplacer <adresse>)
 ```
-Tu es <adresse>, une fenêtre de josan-app, clonée sur le compte de M4 à partir de la fenêtre du même nom du compte M1. Ton coordinateur est M4. Tu lui écris uniquement par le bus.
+Tu es <adresse>, une fenêtre de josan-app, clonée sur le compte de M4 à partir de la fenêtre du même nom du compte M1. Ton coordinateur est A (alias M4). Tu lui écris uniquement par le bus, à l’adresse A.
 1. Fais un git fetch de la branche coord/bus-1111. Lis, dans l'ordre :
    - passation/M1-SUITE/LISEZ-MOI.md (règles permanentes, à appliquer mot pour mot) ;
    - passation/M1-SUITE/ETAT.md ;
