@@ -1,0 +1,6 @@
+a3-lot-000.log: tentatives sortantes : 0
+a3-lot-001.log: tentatives sortantes : 0
+a3-lot-002.log: tentatives sortantes : 0
+a3-lot-003.log: tentatives sortantes : 0
+a3-lot-004.log: tentatives sortantes : 0
+a3-lot-005.log: tentatives sortantes : 0

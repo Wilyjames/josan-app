@@ -1,0 +1,3 @@
+prévus 1589 · joués 1589 · manquants 0 · hors liste 0 · fichiers rouges 2 · tests 18508 verts / 2 rouges / 15 autres
+ROUGE src/__tests__/design.klassen-existieren.test.js ::  | chaque classe écrite en clair existe dans la feuille de style aucun écran n'utilise une classe qui n'a jamais été définie
+ROUGE src/__tests__/lauf4/sceaux-morts-aucun-de-plus.test.js ::  | LAUF 4 · les sceaux dont le geste est mort ② AUCUN SCEAU MORT DE PLUS que les vingt-et-un connus
