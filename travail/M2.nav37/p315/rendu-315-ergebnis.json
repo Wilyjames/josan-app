@@ -1,0 +1,122 @@
+{
+ "aus": {
+  "ein": false,
+  "nur315": true,
+  "nur334": false,
+  "schluessel334": null,
+  "schluessel315": null,
+  "read_from_schluessel": 0,
+  "schirme": [
+   {
+    "nr": "315-ma-heute",
+    "drole": "mitarbeiter",
+    "wo": "ma-tab-heute",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     ""
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 13,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 390
+    },
+    "fokus": [],
+    "zeichen": null,
+    "text": "HEUTE · FR., 13.11. Heute frei Erhol dich gut. Nächste Schicht: Mo., 07:00 · Karlsruhe Gbf Ab morgen KW 46 · 2 Schichten Zum Plan Mo 09 Karlsruhe Gbf Di 10 Karlsruhe Gbf Mi 11 frei Do 12 frei Fr 13 frei Sa 14 frei So 15 frei Für dich 2 offen 0/2 HEUTE & MORGEN Schichten bestätigen 2 offen ab heute Verfügbarkeit pflegen Nächste 3 Wochen · im Profil kein Termin Abweichung melden Frag Josan",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "315-ma-profil",
+    "drole": "mitarbeiter",
+    "wo": "ma-tab-heute",
+    "schritte": [
+     "[data-anker=\"ma-avatar\"] absent"
+    ],
+    "navigiert": true,
+    "titel": [
+     ""
+    ],
+    "wurzel": false,
+    "mass": null,
+    "fokus": null,
+    "zeichen": null,
+    "text": null,
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   }
+  ],
+  "anmeldung": {
+   "mitarbeiter": {
+    "konsole": [],
+    "fremd": []
+   }
+  }
+ },
+ "ein": {
+  "ein": true,
+  "nur315": true,
+  "nur334": false,
+  "schluessel334": null,
+  "schluessel315": "ein",
+  "read_from_schluessel": 0,
+  "schirme": [
+   {
+    "nr": "315-ma-heute",
+    "drole": "mitarbeiter",
+    "wo": "ma-tab-heute",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     ""
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 13,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 390
+    },
+    "fokus": [],
+    "zeichen": null,
+    "text": "HEUTE · FR., 13.11. Heute frei Erhol dich gut. Nächste Schicht: Mo., 07:00 · Karlsruhe Gbf Ab morgen KW 46 · 2 Schichten Zum Plan Mo 09 Karlsruhe Gbf Di 10 Karlsruhe Gbf Mi 11 frei Do 12 frei Fr 13 frei Sa 14 frei So 15 frei Für dich 2 offen 0/2 HEUTE & MORGEN Schichten bestätigen 2 offen ab heute Verfügbarkeit pflegen Nächste 3 Wochen · im Profil kein Termin Abweichung melden Frag Josan",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "315-ma-profil",
+    "drole": "mitarbeiter",
+    "wo": "ma-tab-heute",
+    "schritte": [
+     "[data-anker=\"ma-avatar\"] absent"
+    ],
+    "navigiert": true,
+    "titel": [
+     ""
+    ],
+    "wurzel": false,
+    "mass": null,
+    "fokus": null,
+    "zeichen": null,
+    "text": null,
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   }
+  ],
+  "anmeldung": {
+   "mitarbeiter": {
+    "konsole": [],
+    "fremd": []
+   }
+  }
+ }
+}
