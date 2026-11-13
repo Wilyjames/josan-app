@@ -1,0 +1,2188 @@
+diff --git a/src/__tests__/l-refus-9b/ba06-b2-urlaub-ohne-vertrag.test.js b/src/__tests__/l-refus-9b/ba06-b2-urlaub-ohne-vertrag.test.js
+index a6f31f1c27..939e03a5cb 100644
+--- a/src/__tests__/l-refus-9b/ba06-b2-urlaub-ohne-vertrag.test.js
++++ b/src/__tests__/l-refus-9b/ba06-b2-urlaub-ohne-vertrag.test.js
+@@ -13,7 +13,7 @@
+ // ============================================================
+ import { describe, it, expect, afterEach, vi } from "vitest";
+ const KARTE = vi.hoisted(() => ({ werte: {}, kaputt: false }));
+-vi.mock("../../data/backendFlag.js", () => ({ schalterAn: (k) => { if (KARTE.kaputt) throw new Error("carte illisible"); return KARTE.werte[k] === "an"; } }));
++vi.mock("../../lib/schalterKarte.js", () => ({ schalterAn: (k) => { if (KARTE.kaputt) throw new Error("carte illisible"); return KARTE.werte[k] === "an"; } }));
+ import { absenzBezahlt, urlaubOhneVertragUnbezahlt, urlaubOhneVertragUnbezahltSetzen, URLAUB_OHNE_VERTRAG_SCHALTER } from "../../lib/vertrag.js";
+ 
+ const OHNE = { id: "m1", name: "Bank Ohne", vertrag: "" };
+diff --git a/src/__tests__/preuves-1111/p052-4-nachweis-festsatz-schalter.test.js b/src/__tests__/preuves-1111/p052-4-nachweis-festsatz-schalter.test.js
+index e5bfe74524..0fa747b0e0 100644
+--- a/src/__tests__/preuves-1111/p052-4-nachweis-festsatz-schalter.test.js
++++ b/src/__tests__/preuves-1111/p052-4-nachweis-festsatz-schalter.test.js
+@@ -22,7 +22,7 @@
+ // ============================================================
+ import { describe, it, expect, vi } from "vitest";
+ const schalter = vi.hoisted(() => ({ an: true }));
+-vi.mock("../../data/backendFlag.js", async (orig) => { const m = await orig(); return { ...m, schalterAn: (k) => (k === "lohn_nachweis_festsatz_zeile" ? schalter.an : m.schalterAn(k)) }; });
++vi.mock("../../data/backendFlag.js", async (orig) => { const m = await orig(); return { ...m, schalterAn: (k) => (k === "lohn_nachweis_festsatz_zeile" ? schalter.an : m.schalterAn(k)) }; }); vi.mock("../../lib/schalterKarte.js", async (orig) => { const m = await orig(); return { ...m, schalterAn: (k) => (k === "lohn_nachweis_festsatz_zeile" ? schalter.an : m.schalterAn(k)) }; });   // T40 B : nachweisFestsatz lit le lecteur pur
+ import { normSd, statusWirkung, geldLinie } from "../../lib/lohn.js";
+ import { nachweisMonat } from "../../modules/lohn/nachweis.js";
+ import { berechneLohnMonat } from "../../modules/lohn/logic.js";
+diff --git a/src/__tests__/t40/ks-normaliseurs-gleich.test.js b/src/__tests__/t40/ks-normaliseurs-gleich.test.js
+new file mode 100644
+index 0000000000..77b7b012d3
+--- /dev/null
++++ b/src/__tests__/t40/ks-normaliseurs-gleich.test.js
+@@ -0,0 +1,97 @@
++// ============================================================
++//  T40 · étape 5 (M3.t40e5, 13.11.2026, OUI M4 …zv0x) — BANC D'ÉGALITÉ AVANT/APRÈS DES NORMALISEURS EXTRAITS.
++//  Le vrai repository (son sGet servi par un monde inventé) = le module pur que l'edge importera, sur des mondes
++//  justes, vides, absents et abîmés. Joué AVANT le remplacement des lignes chez le porteur (le module pur est une
++//  copie : il doit dire pareil) puis APRÈS (le porteur l'importe : il doit toujours dire pareil).
++// ============================================================
++import { describe, it, expect, vi } from "vitest";
++
++const h = vi.hoisted(() => ({ welt: new Map(), lesungen: [], karte: {}, fzZeilen: [], fzFehler: null, fzAnfrage: [] }));
++vi.mock("../../data/backendFlag.js", async (orig) => ({ ...(await orig()), backendFuer: (d) => (h.karte[d] === "tables" ? "tables" : "kv") }));
++vi.mock("../../supabase.js", () => {
++  const kette = (tab) => { const k = { _t: tab }; for (const m of ["select", "neq", "order", "eq", "in"]) k[m] = (...a) => { h.fzAnfrage.push([m, ...a]); return k; };
++    k.then = (ok, nein) => Promise.resolve(h.fzFehler ? { data: null, error: { message: h.fzFehler } } : { data: JSON.parse(JSON.stringify(h.fzZeilen)), error: null }).then(ok, nein); return k; };
++  return { supabase: { from: (t) => { h.fzAnfrage.push(["from", t]); return kette(t); }, auth: {} } };
++});
++vi.mock("../../lib/storage.js", async (orig) => {
++  const m = await orig();
++  const sGet = async (key, fb) => { h.lesungen.push(key); const v = h.welt.has(key) ? h.welt.get(key) : null; return v == null ? JSON.parse(JSON.stringify(fb ?? null)) : JSON.parse(JSON.stringify(v)); };
++  return { ...m, sGet };
++});
++
++import { kraftstoffRepository, FUELREQ_KEY } from "../../modules/kraftstoff/repository.js";
++import { norm, leitstandAus, verbrauchRegelnAus, fahrzeugZeileAus, FAHRZEUG_SPALTEN, FAHRZEUG_AUSSER_DIENST } from "../../modules/kraftstoff/fuelreqRein.js";
++import { FUHRPARK_KEY } from "../../modules/fuhrpark/repository.js";
++import { norm as fuhrNorm } from "../../modules/fuhrpark/fuhrparkRein.js";
++import { listeFuerAnfrage } from "../../modules/fuhrpark/logic.js";
++
++const FUELREQ = [
++  ["absent", undefined],
++  ["null", null],
++  ["tableau", []],
++  ["vide", {}],
++  ["abîmé", { anfragen: "x", transaktionen: 3, belege: null, bewegungen: {}, konten: [], chats: "y", rueckzahlungen: 1 }],
++  ["juste", {
++    anfragen: [{ id: "a1", maId: "ma-1", status: "angenommen", schichtId: "KW41-2026_0_0_0", betragFreigegeben: 40 },
++      { id: "a2", maId: "ma-2", status: "eingereicht" }, { id: "a3", maId: "ma-1", status: "angenommen", betragFreigegeben: 12 }],
++    transaktionen: [{ id: "t1", anfrageId: "a1" }, { id: "t3", anfrageId: "a3" }],
++    belege: [{ id: "b1", transaktionId: "t1" }, { id: "b3", transaktionId: "t3", geloescht: true, deletedAt: "2026-10-02" },
++      { id: "b4", transaktionId: "t9", geloescht: true, deletedAt: "2026-10-05" }],
++    rueckzahlungen: [{ anfrageId: "a1", status: "erledigt", erledigtAm: "2026-10-03" }, { anfrageId: "a1", status: "erledigt", erledigtAm: "2026-10-09" },
++      { anfrageId: "a3", status: "offen" }, null],
++    bewegungen: [{ id: "m1" }], konten: { "ma-1": 3 }, chats: [{ id: "c1" }], lohnabzuege: [{ id: "l1" }], belegverluste: [{ id: "v1" }],
++    verbrauchRegeln: { schwelleProzent: 35, wegToleranzProzent: 0, wegToleranzVon: "K", wegToleranzAm: "2026-10-01", gesetztVon: "K", gesetztAm: "2026-10-01" },
++  }],
++  ["règles illisibles", { verbrauchRegeln: { schwelleProzent: "zehn", wegToleranzProzent: "zehn" } }],
++  ["règles négatives", { verbrauchRegeln: { schwelleProzent: -5, wegToleranzProzent: -1 } }],
++  ["règles nulles", { verbrauchRegeln: null }],
++];
++
++describe("T40 e5 · kraftstoff : repository = fuelreqRein (leitstand, verbrauchRegeln)", () => {
++  for (const [name, roh] of FUELREQ) {
++    it(`monde « ${name} »`, async () => {
++      h.welt.clear(); if (roh !== undefined) h.welt.set(FUELREQ_KEY, roh);
++      h.lesungen = [];
++      const lt = await kraftstoffRepository.leitstand();
++      const rg = await kraftstoffRepository.verbrauchRegeln();
++      expect(h.lesungen.every((k) => k === FUELREQ_KEY)).toBe(true);
++      const S = norm(roh === undefined ? null : JSON.parse(JSON.stringify(roh)));
++      expect(leitstandAus(S)).toEqual(lt);
++      expect(verbrauchRegelnAus(S)).toEqual(rg);
++    });
++  }
++});
++
++const FUHRPARK = [
++  ["absent", undefined], ["vide", {}], ["tableau nu (seed P3)", [{ id: "f1", kennzeichen: "SP-XX 2", verbrauch: 7 }, { id: "f0", kennzeichen: "AA-XX 1", status: "stillgelegt" }]],
++  ["juste", { fahrzeuge: [{ id: "f1", kennzeichen: "SP-XX 2", verbrauch: 7, mitarbeiterId: "ma-1", tuevBis: "2026-02-01" }, { id: "f2", kennzeichen: "KA-XX 3", typ: "transporter" }, null],
++    einstellungen: { standardVerbrauch: 9 } }],
++];
++const ZEILEN = [
++  { id: "u1", kennzeichen: "SP-XX 2", typ: "auto", verbrauch_l_100km: 6.5, status: "verfuegbar", aktueller_mitarbeiter_id: "uuid-1", tuev_bis: "2026-02-01" },
++  { id: "u2", kennzeichen: "KA-XX 3", typ: "transporter", verbrauch_l_100km: null, status: "werkstatt", aktueller_mitarbeiter_id: null, tuev_bis: null },
++];
++
++describe("T40 e5 · fahrzeuge : repository = fuhrparkRein / fuelreqRein, selon read_from.kraftstoff", () => {
++  for (const [name, roh] of FUHRPARK) {
++    it(`kv, monde « ${name} »`, async () => {
++      h.karte = {}; h.welt.clear(); if (roh !== undefined) h.welt.set(FUHRPARK_KEY, roh);
++      const app = await kraftstoffRepository.fahrzeuge();
++      const S = fuhrNorm(roh === undefined ? null : JSON.parse(JSON.stringify(roh)));
++      expect(listeFuerAnfrage(S.fahrzeuge, S.einstellungen)).toEqual(app);
++    });
++  }
++  it("tables : la projection et la forme des lignes", async () => {
++    h.karte = { kraftstoff: "tables" }; h.fzZeilen = ZEILEN; h.fzFehler = null; h.fzAnfrage = [];
++    const app = await kraftstoffRepository.fahrzeuge();
++    expect(app).toEqual(ZEILEN.map(fahrzeugZeileAus));
++    expect(h.fzAnfrage).toEqual([["from", "fahrzeuge"], ["select", FAHRZEUG_SPALTEN], ["neq", "status", FAHRZEUG_AUSSER_DIENST], ["order", "kennzeichen"]]);
++  });
++  it("tables en panne : l'app retombe sur le KV", async () => {
++    h.karte = { kraftstoff: "tables" }; h.fzFehler = "boom"; h.welt.clear(); h.welt.set(FUHRPARK_KEY, FUHRPARK[3][1]);
++    const app = await kraftstoffRepository.fahrzeuge();
++    const S = fuhrNorm(JSON.parse(JSON.stringify(FUHRPARK[3][1])));
++    expect(app).toEqual(listeFuerAnfrage(S.fahrzeuge, S.einstellungen));
++    h.fzFehler = null; h.karte = {};
++  });
++});
+diff --git a/src/__tests__/t40/ks-schaetz-lauf-gleich.test.js b/src/__tests__/t40/ks-schaetz-lauf-gleich.test.js
+new file mode 100644
+index 0000000000..d1e5939085
+--- /dev/null
++++ b/src/__tests__/t40/ks-schaetz-lauf-gleich.test.js
+@@ -0,0 +1,158 @@
++// ============================================================
++//  T40 · #6 — ÉGALITÉ ÉCRAN = SERVEUR (M2.t-serveur, 12.11.2026). DONNÉES INVENTÉES. Aucun navigateur.
++//  Le VRAI composant VerbrauchAlarm (VerbrauchWoche.jsx) et le VRAI hook useVerbrauchsWochen (hooks.js) tournent
++//  comme des fonctions : React est réduit à ses effets immédiats (useMemo / useState / useEffect), useQuery sert
++//  les données du monde inventé. On capte le lot que l'écran envoie (notificationsRepository.sendeAlle) et les
++//  balayages (raeumeAuf), puis on fait tourner schaetzLauf (kraftstoff/schaetzLauf.js) sur le MÊME monde :
++//   ① dépassement : même lot de cloches (id, destinataire, titre, texte), mêmes semaines balayées, mêmes soll ;
++//   ② sous le seuil : aucune cloche des deux côtés, mêmes semaines balayées (soll vide) ;
++//   ③ semaines dans le désordre, jour hors de toute semaine, Unterkunft illisible, matrice vide, règles avec
++//     seuil et Weg-Toleranz : égalité dans chaque cas ;
++//   ④ une source illisible (règles) : l'écran n'émet RIEN, et schaetzLauf rend bereit:false sans lot ;
++//   ⑤ schaetzLauf n'importe que verbrauchSchaetzung.js et wegToleranz.js (aucune règle recopiée).
++// ============================================================
++import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
++import fs from "node:fs";
++
++const W = { daten: new Map(), fehler: new Set() };
++vi.mock("react", async (orig) => {
++  const r = await orig();
++  const useMemo = (f) => f();
++  const useState = (i) => [typeof i === "function" ? i() : i, () => {}];
++  const useEffect = (f) => { f(); };
++  return { ...r, default: { ...r.default, useMemo, useState, useEffect }, useMemo, useState, useEffect };
++});
++vi.mock("@tanstack/react-query", async (orig) => {
++  const r = await orig();
++  return { ...r, useQuery: ({ queryKey, enabled = true }) => {
++    const k = JSON.stringify(queryKey);
++    if (!enabled) return { data: undefined, isSuccess: false, isError: false, isLoading: false };
++    if (W.fehler.has(k)) return { data: undefined, isSuccess: false, isError: true, isLoading: false };
++    return { data: W.daten.get(k), isSuccess: true, isError: false, isLoading: false };
++  } };
++});
++const gesendet = [], geraeumt = [];
++vi.mock("../../modules/notifications/repository.js", async (orig) => {
++  const r = await orig();
++  return { ...r, notificationsRepository: { ...r.notificationsRepository,
++    sendeAlle: async (lot) => { gesendet.push(...lot); return lot.length; },
++    raeumeAuf: async (a) => { geraeumt.push(a); return 0; } } };
++});
++
++const { VerbrauchAlarm } = await import("../../modules/kraftstoff/components/VerbrauchWoche.jsx");
++const { schaetzLauf } = await import("../../modules/kraftstoff/schaetzLauf.js");
++const { DISTANZ_QK } = await import("../../modules/einsatzsteuerung/repository.js");
++const { UNTERKUNFT_QK } = await import("../../modules/unterkunft/repository.js");
++const { VERBRAUCH_REGELN_QK } = await import("../../modules/kraftstoff/hooks.js");
++const { matrixSchreiben, MATRIX_ART, LAGE } = await import("../../modules/einsatzsteuerung/logic.js");
++
++const MA = [{ id: "ma-1", name: "Anna Fahrer", start: "Hauptstr. 1, 67346 Speyer" }, { id: "ma-2", name: "Bert Zwei", start: "Ringstr. 2, 68159 Mannheim" }];
++const BAU = "Bahnhofstr. 5, 76131 Karlsruhe";
++const tagX = (maId, name) => ({ gemeldet: name, maId, auto: "X", funktion: "SAKRA" });
++const woche = (tag, monday) => ({ tag, monday, blocks: [{ titles: ["Karlsruhe Hbf", "", "", "", "", "", ""], addr: BAU,
++  days: [{ uhrzeit: "06:00-14:00", status: "Erfolgreich" }, { uhrzeit: "06:00-14:00", status: "Erfolgreich" }, {}, {}, {}, {}, {}],
++  pers: [{ perDay: [tagX("ma-1", "Anna Fahrer"), tagX("ma-1", "Anna Fahrer"), {}, {}, {}, {}, {}] }, { perDay: [tagX("ma-2", "Bert Zwei"), {}, {}, {}, {}, {}, {}] }] }] });
++const WEEKS = [woche("KW46-2026", "2026-11-09"), woche("KW44-2026", "2026-10-26"), woche("KW45-2026", "2026-11-02")];   // dans le désordre
++const MATRIX = matrixSchreiben(matrixSchreiben({}, { art: MATRIX_ART.MA_BAU, von: MA[0].start, nach: BAU }, { km: 50, lage: LAGE.BERECHNET || "berechnet", quelle: "test", am: "2026-10-01" }),
++  { art: MATRIX_ART.MA_BAU, von: MA[1].start, nach: BAU }, { km: 70, lage: LAGE.BERECHNET || "berechnet", quelle: "test", am: "2026-10-01" });
++const FZ = [{ id: "fz-1", kennzeichen: "SP-JS 1", mitarbeiterId: "ma-1", verbrauch: 6 }, { id: "fz-2", kennzeichen: "MA-JS 2", mitarbeiterId: "ma-2", verbrauch: 8 }];
++const anfrage = (id, maId, name, schichtId, betrag) => ({ id, maId, name, status: "angenommen", schichtId, betragFreigegeben: betrag });
++
++function welt({ anfragen, regeln = { schwelleProzent: 20, wegToleranzProzent: 5 }, matrix = MATRIX, uk = [], ukFehler = false, regelnFehler = false, weeks = WEEKS }) {
++  const anwenden = () => {   // le monde de l'ÉCRAN, posé au moment de SON tour (jamais à la construction)
++    W.daten.clear(); W.fehler.clear();
++    W.daten.set(JSON.stringify(DISTANZ_QK), matrix);
++    W.daten.set(JSON.stringify(UNTERKUNFT_QK), uk);
++    W.daten.set(JSON.stringify(VERBRAUCH_REGELN_QK), regeln);
++    W.daten.set(JSON.stringify(["kraftstoff", "fahrzeuge"]), FZ);
++    if (ukFehler) W.fehler.add(JSON.stringify(UNTERKUNFT_QK));
++    if (regelnFehler) W.fehler.add(JSON.stringify(VERBRAUCH_REGELN_QK));
++  };
++  const props = { lt: { anfragen }, weeks, mitarbeiter: MA, preisEurL: 2 };
++  const quellen = {
++    weeks: async () => weeks, mitarbeiter: async () => MA, preisEurL: async () => 2, anfragen: async () => anfragen,
++    matrix: async () => matrix, fahrzeuge: async () => FZ,
++    unterkuenfte: async () => { if (ukFehler) throw new Error("uk"); return uk; },
++    regeln: async () => { if (regelnFehler) throw new Error("regeln"); return regeln; },
++  };
++  return { props, quellen, anwenden };
++}
++/** La porte de l'écran (waechterTor) tourne en asynchrone : attendre que plus rien n'arrive (400 ms de calme
++ *  après le dernier envoi ou balayage) — sinon l'envoi d'un cas tomberait dans le suivant. */
++async function ruhig() {
++  let n = -1, stabil = 0;
++  for (let i = 0; i < 200 && stabil < 40; i++) {
++    await new Promise((r) => setTimeout(r, 10));
++    const m = gesendet.length + geraeumt.length;
++    stabil = m === n ? stabil + 1 : 0; n = m;
++  }
++}
++async function beideSeiten(w, heute) {
++  gesendet.length = 0; geraeumt.length = 0;
++  vi.setSystemTime(new Date(`${heute}T10:00:00Z`));
++  w.anwenden();
++  VerbrauchAlarm(w.props);
++  await ruhig();
++  const server = await schaetzLauf({ quellen: w.quellen, heuteIsoTag: heute });
++  return { ecran: { lot: [...gesendet], jeWoche: geraeumt.map((g) => ({ praefix: g.praefix, sollIds: g.sollIds })) }, server };
++}
++const vergleich = (e, s) => {
++  expect(s.lot).toEqual(e.lot);
++  expect(s.jeWoche.map((w) => ({ praefix: w.praefix, sollIds: w.sollIds }))).toEqual(e.jeWoche);
++};
++
++beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); });
++afterEach(() => { vi.useRealTimers(); });
++
++describe("T40 · schaetzLauf = VerbrauchAlarm", () => {
++  it("① dépassement : même lot, mêmes semaines, mêmes soll", async () => {
++    const w = welt({ anfragen: [anfrage("a1", "ma-1", "Anna Fahrer", "KW46-2026_0_0_0", 90), anfrage("a2", "ma-2", "Bert Zwei", "KW45-2026_0_1_0", 80)] });
++    const { ecran, server } = await beideSeiten(w, "2026-11-10");
++    expect(server.bereit).toBe(true);
++    expect(server.wochen).toEqual(["KW45-2026", "KW46-2026"]);
++    expect(ecran.lot.length).toBeGreaterThan(0);
++    vergleich(ecran, server);
++  });
++
++  it("② sous le seuil : rien des deux côtés, mêmes semaines balayées", async () => {
++    const w = welt({ anfragen: [anfrage("a1", "ma-1", "Anna Fahrer", "KW46-2026_0_0_0", 10)] });
++    const { ecran, server } = await beideSeiten(w, "2026-11-10");
++    expect(ecran.lot).toEqual([]);
++    expect(ecran.jeWoche.length).toBe(2);
++    vergleich(ecran, server);
++  });
++
++  it("③ cas de bord : jour hors semaines, Unterkunft illisible, matrice vide, autres règles", async () => {
++    const A = [anfrage("a1", "ma-1", "Anna Fahrer", "KW46-2026_0_0_0", 90), anfrage("a3", "ma-1", "Anna Fahrer", "KW44-2026_0_0_0", 70)];
++    let mitGlocke = 0;
++    for (const [w, heute] of [
++      [welt({ anfragen: A }), "2026-12-24"],                                             // hors de toute semaine
++      [welt({ anfragen: A }), "2026-10-27"],                                             // première semaine : pas de précédente
++      [welt({ anfragen: A, ukFehler: true }), "2026-11-10"],
++      [welt({ anfragen: A, matrix: null }), "2026-11-10"],
++      [welt({ anfragen: A, regeln: { schwelleProzent: 5, wegToleranzProzent: 0 } }), "2026-11-10"],
++      [welt({ anfragen: A, regeln: {} }), "2026-11-03"],
++    ]) {
++      const { ecran, server } = await beideSeiten(w, heute);
++      expect(server.bereit, heute).toBe(true);
++      vergleich(ecran, server);
++      mitGlocke += ecran.lot.length ? 1 : 0;
++    }
++    expect(mitGlocke).toBeGreaterThanOrEqual(4);   // des cas qui SONNENT, pas seulement des silences égaux
++  });
++
++  it("④ une source illisible : l'écran n'émet rien, schaetzLauf rend bereit:false sans lot", async () => {
++    const w = welt({ anfragen: [anfrage("a1", "ma-1", "Anna Fahrer", "KW46-2026_0_0_0", 90)], regelnFehler: true });
++    const { ecran, server } = await beideSeiten(w, "2026-11-10");
++    expect(ecran).toEqual({ lot: [], jeWoche: [] });
++    expect(server).toEqual({ bereit: false, fehlt: ["regeln"], lot: [], jeWoche: [], ohneId: 0 });
++    const ohne = welt({ anfragen: null });
++    expect(await schaetzLauf({ quellen: ohne.quellen, heuteIsoTag: "2026-11-10" })).toMatchObject({ bereit: false, fehlt: ["anfragen"], lot: [] });
++  });
++
++  it("⑤ aucune règle recopiée : schaetzLauf n'importe que verbrauchSchaetzung.js et wegToleranz.js", () => {
++    const src = fs.readFileSync("src/modules/kraftstoff/schaetzLauf.js", "utf8");
++    expect([...src.matchAll(/^import .* from "([^"]+)";$/gm)].map((m) => m[1])).toEqual(["./verbrauchSchaetzung.js", "./wegToleranz.js"]);
++    expect(src).not.toMatch(/ueberSchwelle|abweichungPz|schwelle\s*\*/);
++  });
++});
+diff --git a/src/__tests__/t40/ks-schaetz-quellen.test.js b/src/__tests__/t40/ks-schaetz-quellen.test.js
+new file mode 100644
+index 0000000000..a26fe6e0a7
+--- /dev/null
++++ b/src/__tests__/t40/ks-schaetz-quellen.test.js
+@@ -0,0 +1,94 @@
++// ============================================================
++//  T40 · #6 — LES SOURCES DU GARDIEN = LES PORTES DE L'ÉCRAN (M2.t-serveur, 12.11.2026). DONNÉES INVENTÉES.
++//   ① chaque source appelle la porte que l'écran/l'app appellent (repositories simulés, appels comptés) ;
++//      preisEurL = +stammdaten.preis || null (App.jsx l.15059) ; stammdaten et leitstand lus UNE fois ;
++//   ② nahe() : les tags réels « JJ.MM-JJ.MM.AA » qui finissent entre J−21 et J+7 ; doublon lu une fois ;
++//      tag illisible gardé (prudence, comme wochenFenster) ;
++//   ③ un index illisible (listWeeks → null) ou une semaine en échec → la source LÈVE (le gardien ne fait rien) ;
++//   ④ bout à bout : schaetzLauf(schaetzQuellen) sur ces portes rend le lot de verbrauchAlarmGlocken.
++// ============================================================
++import { describe, it, expect, vi, beforeEach } from "vitest";
++
++const zaehler = {};
++const zaehle = (n) => { zaehler[n] = (zaehler[n] || 0) + 1; };
++const W = {};
++vi.mock("../../data/repositories/planung.js", () => ({
++  planungRepository: { listWeeks: async () => { zaehle("listWeeks"); return W.idx; } },
++  wochenLesen: async (tags, opt) => { zaehle("wochenLesen"); W.gelesen = { tags, opt }; if (W.wocheFehler) throw new Error("woche"); return tags.map((t) => W.wochen[t] || null); },
++}));
++vi.mock("../../lib/lohnsaetze.js", () => ({ stammdatenLesen: async () => { zaehle("stammdatenLesen"); return W.sd; } }));
++vi.mock("../../modules/kraftstoff/repository.js", () => ({ kraftstoffRepository: {
++  leitstand: async () => { zaehle("leitstand"); return { anfragen: W.anfragen, bewegungen: [] }; },
++  verbrauchRegeln: async () => { zaehle("verbrauchRegeln"); return W.regeln; },
++  fahrzeuge: async () => { zaehle("fahrzeuge"); return W.fz; },
++} }));
++vi.mock("../../modules/einsatzsteuerung/repository.js", async (orig) => ({ ...(await orig()), distanzRepository: { lesen: async () => { zaehle("distanz"); return W.matrix; } } }));
++vi.mock("../../modules/unterkunft/repository.js", async (orig) => ({ ...(await orig()), unterkunftRepository: { liste: async () => { zaehle("unterkunft"); return W.uk; } } }));
++
++const { schaetzQuellen, nahe } = await import("../../modules/kraftstoff/schaetzQuellen.js");
++const { schaetzLauf } = await import("../../modules/kraftstoff/schaetzLauf.js");
++const { verbrauchAlarmGlocken } = await import("../../modules/kraftstoff/verbrauchSchaetzung.js");
++const { verbrauchsWochen, alarmWochenWahl } = await import("../../modules/kraftstoff/schaetzLauf.js");
++const { matrixSchreiben, MATRIX_ART, LAGE } = await import("../../modules/einsatzsteuerung/logic.js");
++
++const BAU = "Bahnhofstr. 5, 76131 Karlsruhe";
++const MA = [{ id: "ma-1", name: "Anna Fahrer", start: "Hauptstr. 1, 67346 Speyer" }];
++const woche = (tag, monday) => ({ tag, monday, blocks: [{ titles: ["Karlsruhe Hbf", "", "", "", "", "", ""], addr: BAU,
++  days: [{ uhrzeit: "06:00-14:00", status: "Erfolgreich" }, { uhrzeit: "06:00-14:00", status: "Erfolgreich" }, {}, {}, {}, {}, {}],
++  pers: [{ perDay: [{ gemeldet: "Anna Fahrer", maId: "ma-1", auto: "X", funktion: "SAKRA" }, { gemeldet: "Anna Fahrer", maId: "ma-1", auto: "X", funktion: "SAKRA" }, {}, {}, {}, {}, {}] }] }] });
++const T44 = "26.10-01.11.26", T45 = "02.11-08.11.26", T46 = "09.11-15.11.26", T40 = "28.09-04.10.26", T50 = "07.12-13.12.26";
++
++beforeEach(() => {
++  for (const k of Object.keys(zaehler)) delete zaehler[k];
++  Object.assign(W, {
++    idx: [T40, T44, T45, T46, T46, T50, "kaputt"], wocheFehler: false,
++    wochen: { [T45]: woche(T45, "2026-11-02"), [T46]: woche(T46, "2026-11-09"), [T44]: woche(T44, "2026-10-26") },
++    sd: { mitarbeiter: MA, preis: "2" }, anfragen: [{ id: "a1", maId: "ma-1", name: "Anna Fahrer", status: "angenommen", schichtId: `${T46}_0_0_0`, betragFreigegeben: 90 }],
++    regeln: { schwelleProzent: 20, wegToleranzProzent: 5 }, fz: [{ id: "fz-1", kennzeichen: "SP-JS 1", mitarbeiterId: "ma-1", verbrauch: 6 }],
++    matrix: matrixSchreiben({}, { art: MATRIX_ART.MA_BAU, von: MA[0].start, nach: BAU }, { km: 50, lage: LAGE.BERECHNET || "berechnet", quelle: "test", am: "2026-10-01" }),
++    uk: [],
++  });
++});
++
++describe("T40 · schaetzQuellen", () => {
++  it("① chaque source par la porte de l'écran ; stammdaten et leitstand une fois", async () => {
++    const q = schaetzQuellen("2026-11-10");
++    expect(await q.mitarbeiter()).toEqual(MA);
++    expect(await q.preisEurL()).toBe(2);
++    expect(await q.anfragen()).toEqual(W.anfragen);
++    expect(await q.regeln()).toEqual(W.regeln);
++    expect(await q.fahrzeuge()).toEqual(W.fz);
++    expect(await q.matrix()).toBe(W.matrix);
++    expect(await q.unterkuenfte()).toBe(W.uk);
++    expect(zaehler).toEqual({ stammdatenLesen: 1, leitstand: 1, verbrauchRegeln: 1, fahrzeuge: 1, distanz: 1, unterkunft: 1 });
++    W.sd = { mitarbeiter: [], preis: "" };
++    expect(await schaetzQuellen("2026-11-10").preisEurL()).toBe(null);           // +"" || null, comme App.jsx
++  });
++
++  it("② nahe() : J−21..J+7, doublon une fois, illisible gardé ; wochenLesen avec werfen", async () => {
++    expect(nahe(W.idx, "2026-11-10")).toEqual([T44, T45, T46, "kaputt"]);
++    const wochen = await schaetzQuellen("2026-11-10").weeks();
++    expect(W.gelesen).toEqual({ tags: [T44, T45, T46, "kaputt"], opt: { werfen: true } });
++    expect(wochen.map((w) => w.tag)).toEqual([T44, T45, T46]);
++  });
++
++  it("③ index illisible ou semaine en échec → la source lève", async () => {
++    W.idx = null;
++    await expect(schaetzQuellen("2026-11-10").weeks()).rejects.toThrow(/plan:index nicht lesbar/);
++    W.idx = [T46]; W.wocheFehler = true;
++    await expect(schaetzQuellen("2026-11-10").weeks()).rejects.toThrow(/woche/);
++    const r = await schaetzLauf({ quellen: schaetzQuellen("2026-11-10"), heuteIsoTag: "2026-11-10" });
++    expect(r).toMatchObject({ bereit: false, fehlt: ["weeks"], lot: [] });
++  });
++
++  it("④ bout à bout : le lot = verbrauchAlarmGlocken sur les mêmes données", async () => {
++    const r = await schaetzLauf({ quellen: schaetzQuellen("2026-11-10"), heuteIsoTag: "2026-11-10" });
++    expect(r.bereit).toBe(true);
++    expect(r.wochen).toEqual([T45, T46]);
++    const soll = verbrauchAlarmGlocken(verbrauchsWochen({ weeks: alarmWochenWahl([W.wochen[T44], W.wochen[T45], W.wochen[T46]], "2026-11-10"),
++      mitarbeiter: MA, preisEurL: 2, anfragen: W.anfragen, matrix: W.matrix, unterkuenfte: [], fahrzeuge: W.fz, regeln: W.regeln }));
++    expect(r.lot).toEqual(soll.lot);
++    expect(r.lot.length).toBe(1);
++    expect(r.lot[0].id).toBe(`ks-schaetzung:${T46}:ma-1`);
++  });
++});
+diff --git a/src/__tests__/t40/ks-schaetz-waechter-gleich-pglite.test.js b/src/__tests__/t40/ks-schaetz-waechter-gleich-pglite.test.js
+new file mode 100644
+index 0000000000..4d8094092f
+--- /dev/null
++++ b/src/__tests__/t40/ks-schaetz-waechter-gleich-pglite.test.js
+@@ -0,0 +1,154 @@
++// ============================================================
++//  T40 · étape 5 (M3.t40e5, 13.11.2026, OUI M4 …zv0x) — LE BANC D'ÉGALITÉ AVEC L'ÉCRAN, SUR PGlite.
++//  Un seul monde (PGlite, toutes les migrations, app_state rempli de DONNÉES INVENTÉES). Deux lecteurs :
++//   · l'APP : schaetzQuellen.js (les portes de l'écran : planungRepository, stammdatenLesen, kraftstoffRepository,
++//     distanzRepository, unterkunftRepository), le magasin servi par app_state de la MÊME base ;
++//   · le SERVEUR : supabase/functions/ks-schaetz-waechter/serverQuellen.js sur la même base.
++//  ① les 8 sources sont égales, sous plusieurs cartes (planung kv/dual, kraftstoff kv/tables, kvs:* kv/dual/tables) ;
++//  ② bout à bout : schaetzLauf rend le MÊME lot des deux côtés ; le gardien (waechterLauf) le remet à la vraie
++//     ks_schaetz_glocken_fuehren : 1 cloche ; deux passages → 1 ; AUS → rien lu au-delà de la carte ;
++//  ③ les taux de paie (LOHN_FELDER) ne changent ni mitarbeiter ni preis : le serveur ne lit pas state:lohnsaetze ;
++//  ④ planung=tables (et carte sans planung = TEAM_STANDARD « tables ») : la source weeks LÈVE → rien d'écrit.
++//  DIFFÉRENCES DÉCLARÉES : (a) côté app, vitest n'a pas de window.storage : la planung y lit en mode « poste »
++//  (KV), ce qui est le chemin KV du serveur ; (b) la porte kv_tabellen_lesen refuse un appel sans compte : le serveur
++//  lit app_state (kvQuelle.js) ; (c) aucune écriture de rapprochement (fichenAbgleichen, tabellenAbgleichen) côté serveur.
++// ============================================================
++import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
++import { PGlite } from "@electric-sql/pglite";
++import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
++import fs from "node:fs";
++
++const h = vi.hoisted(() => ({ db: null, karte: {}, lesungen: [], fzZeilen: [] }));
++const lies = async (key) => { h.lesungen.push(key); const r = (await h.db.query("select value from public.app_state where key = $1", [key])).rows; return r.length && r[0].value != null ? JSON.parse(r[0].value) : null; };
++vi.mock("../../lib/storage.js", async (orig) => {
++  const m = await orig();
++  const kopie = (v) => JSON.parse(JSON.stringify(v ?? null));
++  return { ...m,
++    sGet: async (key, fb) => { const v = await lies(key); return v == null ? kopie(fb) : v; },
++    sGetStand: async (key, fb) => { const v = await lies(key); return { wert: v == null ? kopie(fb) : v, gefallen: null }; },
++    sGetViele: async (keys, fb) => { const o = {}; for (const k of keys) { const v = await lies(k); o[k] = v == null ? kopie(fb) : v; } return o; },
++  };
++});
++vi.mock("../../data/backendFlag.js", async (orig) => ({ ...(await orig()), backendFuer: (d) => (h.karte[d] === "tables" ? "tables" : "kv") }));
++vi.mock("../../supabase.js", () => {
++  const kette = () => { const k = {}; for (const m of ["select", "neq", "order", "eq", "in", "not", "is"]) k[m] = () => k;
++    k.then = (ok, nein) => Promise.resolve({ data: JSON.parse(JSON.stringify(h.fzZeilen)), error: null }).then(ok, nein); return k; };
++  return { supabase: { from: () => kette(), rpc: async () => ({ data: null, error: { code: "PGRST202" } }), auth: {} } };
++});
++
++import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
++import { schaetzQuellen } from "../../modules/kraftstoff/schaetzQuellen.js";
++import { schaetzLauf } from "../../modules/kraftstoff/schaetzLauf.js";
++import { packWeek } from "../../lib/woche.js";
++import { normSd } from "../../lib/lohn.js";
++import { verschmelzen } from "../../lib/lohnsaetze.js";
++import { matrixSchreiben, MATRIX_ART, LAGE } from "../../modules/einsatzsteuerung/logic.js";
++import { serverQuellen, planungModus } from "../../../supabase/functions/ks-schaetz-waechter/serverQuellen.js";
++import { waechterLauf, SCHALTER } from "../../../supabase/functions/ks-schaetz-waechter/kern.js";
++
++const KF = "00000000-0000-4000-8000-0000000a4e15";
++const BAU = "Probestr. 5, 76131 Karlsruhe";
++const MA = [{ id: "ma-1", name: "Testa Fahrerin", start: "Musterweg 1, 67346 Speyer" }, { id: "ma-2", name: "Probe Zwei", start: "Teststr. 9, 68159 Mannheim" }];
++const T44 = "26.10-01.11.26", T45 = "02.11-08.11.26", T40 = "28.09-04.10.26";
++const HEUTE = "2026-11-04";
++const tagX = (n, id) => ({ gemeldet: n, maId: id, auto: "X", funktion: "SAKRA" });
++const woche = (tag, monday) => ({ tag, monday, blocks: [{ titles: ["Karlsruhe Hbf", "", "", "", "", "", ""], addr: BAU,
++  days: [{ uhrzeit: "06:00-14:00", status: "Erfolgreich" }, { uhrzeit: "06:00-14:00", status: "Erfolgreich" }, {}, {}, {}, {}, {}],
++  pers: [{ perDay: [tagX(MA[0].name, "ma-1"), tagX(MA[0].name, "ma-1"), {}, {}, {}, {}, {}] }] }] });
++const matrix = matrixSchreiben({}, { art: MATRIX_ART.MA_BAU, von: MA[0].start, nach: BAU }, { km: 50, lage: LAGE.BERECHNET || "berechnet", quelle: "test", am: "2026-10-01" });
++const WELT = (betrag) => ({
++  "plan:index": [T40, T44, T45, "kaputt"],
++  [`plan:week:${T44}`]: packWeek(woche(T44, "2026-10-26")),
++  [`plan:week:${T45}`]: packWeek(woche(T45, "2026-11-02")),
++  [`plan:week:${T40}`]: packWeek(woche(T40, "2026-09-28")),
++  "app:stammdaten": { mitarbeiter: MA, preis: "2" },
++  "state:lohnsaetze": { loehne: { "ma-1": { std: 17 } }, zuschlaege: {}, vma: {} },
++  "state:fuelreq": { anfragen: [{ id: "a1", maId: "ma-1", name: MA[0].name, status: "angenommen", schichtId: `${T45}_0_0_0`, betragFreigegeben: betrag }],
++    transaktionen: [{ id: "t1", anfrageId: "a1" }], verbrauchRegeln: { schwelleProzent: 20, wegToleranzProzent: 0 } },
++  "state:fuhrpark": { fahrzeuge: [{ id: "fz-1", kennzeichen: "SP-XX 1", mitarbeiterId: "ma-1", verbrauch: 6 }, { id: "fz-0", kennzeichen: "AA-XX 0", status: "stillgelegt" }] },
++  "state:distanzmatrix": { eintraege: matrix },
++  "state:unterkunft": { unterkuenfte: [] },
++});
++const q = async (sql, p) => (await h.db.query(sql, p)).rows;
++const weltSetzen = async (w) => { for (const [k, v] of Object.entries(w)) await q(`insert into public.app_state (key, value) values ($1, $2) on conflict (key) do update set value = excluded.value`, [k, JSON.stringify(v)]); };
++const db = {
++  appState: async (key) => { h.lesungen.push("srv:" + key); const r = await q("select value from public.app_state where key = $1", [key]); return r.length ? r[0].value : null; },
++  tuer: async (keys) => { try { return await q("select * from public.kv_tabellen_lesen($1::text[])", [keys]); } catch { return null; } },
++  fahrzeugeZeilen: async () => JSON.parse(JSON.stringify(h.fzZeilen)),
++};
++const NAMEN = ["weeks", "mitarbeiter", "preisEurL", "anfragen", "regeln", "fahrzeuge", "matrix", "unterkuenfte"];
++const alle = async (quellen) => { const o = {}; for (const n of NAMEN) o[n] = await quellen[n](); return o; };
++
++beforeAll(async () => {
++  h.db = new PGlite({ extensions: { pgcrypto } });
++  await h.db.exec(DECOR);
++  for (const f of migrationsListe()) await spielen(h.db, f);
++  await h.db.exec(fs.readFileSync(SEED, "utf8"));
++  await supabaseTischrechte(h.db);
++  await q("insert into auth.users (id, email) values ($1, 'kf@t40e5g.test')", [KF]);
++  await q("insert into public.profiles (id, email, role, drole, name, aktiv) values ($1, 'kf@t40e5g.test', 'disposition', 'kraftstoff', 'Kara Kraft', true)", [KF]);
++  await weltSetzen(WELT(40));
++}, 600000);
++afterAll(async () => { if (h.db) await h.db.close(); });
++
++const KARTEN = [
++  { planung: "kv" }, { planung: "dual" }, { planung: "kv", kraftstoff: "tables" },
++  { planung: "kv", "kvs:unterkunft": "tables", "kvs:distanzmatrix": "dual" },
++];
++
++describe("T40 e5 · le serveur lit comme l'écran (PGlite)", () => {
++  for (const karte of KARTEN) {
++    it(`① 8 sources égales — ${JSON.stringify(karte)}`, async () => {
++      h.karte = karte;
++      h.fzZeilen = [{ id: "u1", kennzeichen: "SP-XX 1", typ: "auto", verbrauch_l_100km: 6, status: "verfuegbar", aktueller_mitarbeiter_id: "uuid-1", tuev_bis: null }];
++      const app = await alle(schaetzQuellen(HEUTE));
++      const srv = await alle(serverQuellen({ db, karte, heuteIsoTag: HEUTE }));
++      for (const n of NAMEN) expect(srv[n], n).toEqual(app[n]);
++      expect(app.weeks.map((w) => w.tag).sort()).toEqual([T44, T45].sort());
++      expect(app.anfragen.length).toBe(1);
++    });
++  }
++
++  it("② bout à bout : même lot ; le gardien pose 1 cloche, deux passages → 1 ; AUS → la carte seule", async () => {
++    const karte = { planung: "kv" }; h.karte = karte;
++    const lApp = await schaetzLauf({ quellen: schaetzQuellen(HEUTE), heuteIsoTag: HEUTE });
++    const lSrv = await schaetzLauf({ quellen: serverQuellen({ db, karte, heuteIsoTag: HEUTE }), heuteIsoTag: HEUTE });
++    expect(lSrv).toEqual(lApp);
++    expect(lApp.lot.length).toBe(1);
++    const fuehren = async (p) => (await q("select public.ks_schaetz_glocken_fuehren($1::jsonb) r", [JSON.stringify(p)]))[0].r;
++    const setzen = (w) => q(`update public.app_config set value = coalesce(value,'{}'::jsonb) || $1::jsonb where key = 'read_from'`, [JSON.stringify(w)]);
++    const karteLesen = async () => { h.lesungen.push("srv:read_from"); return (await q("select value from public.app_config where key = 'read_from'"))[0].value; };
++    const lauf = () => waechterLauf({ karteLesen, quellenBauen: ({ karte: k, heuteIsoTag }) => serverQuellen({ db, karte: k, heuteIsoTag }), lauf: schaetzLauf, fuehren, heuteIsoTag: HEUTE });
++    await setzen({ planung: "kv", [SCHALTER]: "aus" });
++    h.lesungen = [];
++    expect(await lauf()).toEqual({ aus: true });
++    expect(h.lesungen).toEqual(["srv:read_from"]);
++    await setzen({ [SCHALTER]: "an" });
++    expect(await lauf()).toMatchObject({ aus: false, bereit: true, ergebnis: { gesetzt: 1 } });
++    expect(await lauf()).toMatchObject({ aus: false, bereit: true, ergebnis: { gesetzt: 0 } });
++    const g = await q("select empfaenger_id, quelle_id from public.notifications where typ = 'kraftstoff_ueber_schaetzung' and zurueckgezogen_am is null");
++    expect(g).toEqual([{ empfaenger_id: KF, quelle_id: lApp.lot[0].id }]);
++    await setzen({ [SCHALTER]: "aus" });
++  });
++
++  it("③ la paie ne change ni mitarbeiter ni preis ; le serveur ne lit pas state:lohnsaetze", async () => {
++    const W = WELT(40);
++    for (const ls of [null, W["state:lohnsaetze"], { loehne: { "ma-1": { std: 99 } }, funktionsZusaetze: { x: 1 }, vma: { y: 2 } }]) {
++      const a = normSd(verschmelzen(W["app:stammdaten"], ls)), b = normSd(W["app:stammdaten"]);
++      expect(a.mitarbeiter).toEqual(b.mitarbeiter);
++      expect(+a.preis || null).toBe(+b.preis || null);
++    }
++    h.lesungen = [];
++    await alle(serverQuellen({ db, karte: { planung: "kv" }, heuteIsoTag: HEUTE }));
++    expect(h.lesungen.some((k) => k.includes("lohnsaetze"))).toBe(false);
++  });
++
++  it("④ planung=tables, ou planung absente (TEAM_STANDARD) : weeks lève, rien n'est écrit", async () => {
++    expect(planungModus({})).toBe("tables");
++    for (const karte of [{}, { planung: "tables" }, { planung: "n'importe" }]) {
++      await expect(serverQuellen({ db, karte, heuteIsoTag: HEUTE }).weeks()).rejects.toThrow("planung=tables");
++      const r = await schaetzLauf({ quellen: serverQuellen({ db, karte, heuteIsoTag: HEUTE }), heuteIsoTag: HEUTE });
++      expect(r).toMatchObject({ bereit: false, fehlt: ["weeks"], lot: [] });
++    }
++  });
++});
+diff --git a/src/__tests__/t40/ks-schaetz-waechter-kv-gleich-pglite.test.js b/src/__tests__/t40/ks-schaetz-waechter-kv-gleich-pglite.test.js
+new file mode 100644
+index 0000000000..9ab3ed88b0
+--- /dev/null
++++ b/src/__tests__/t40/ks-schaetz-waechter-kv-gleich-pglite.test.js
+@@ -0,0 +1,103 @@
++// ============================================================
++//  T40 · étape 5 (M3.t40e5, 13.11.2026) — BANC D'ÉGALITÉ : unterkunft et distanz/matrix lues par l'edge
++//  (supabase/functions/ks-schaetz-waechter/kvQuelle.js) = lues par l'app (unterkunftRepository.liste,
++//  distanzRepository.lesen), sur le MÊME monde PGlite (toutes les migrations). DONNÉES INVENTÉES.
++//  Côté app : le vrai repository, son sGet servi par app_state de la même base (JSON.parse du texte, repli fb).
++//  Modes : read_from["kvs:<d>"] absent / kv / dual / tables. En dual/tables, l'edge passe par la vraie porte
++//  kv_tabellen_lesen ; si elle refuse ou manque, elle relit app_state comme l'app.
++//  DÉCLARÉ : côté app, la porte n'est pas jouée (sGet est servi au niveau de storage.js) ; l'égalité porte donc sur
++//  la décision, le repli et la normalisation, pas sur la recomposition serveur de la porte.
++// ============================================================
++import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
++import { PGlite } from "@electric-sql/pglite";
++import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
++import fs from "node:fs";
++
++const h = vi.hoisted(() => ({ db: null, lesungen: [] }));
++vi.mock("../../lib/storage.js", async (orig) => {
++  const m = await orig();
++  const sGet = async (key, fb) => {
++    h.lesungen.push(key);
++    const r = (await h.db.query("select value from public.app_state where key = $1", [key])).rows;
++    const v = r.length && r[0].value != null ? JSON.parse(r[0].value) : null;
++    return v == null ? JSON.parse(JSON.stringify(fb)) : v;
++  };
++  return { ...m, sGet };
++});
++
++import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
++import { unterkuenfteLesen, matrixLesen, kvLesen, modusVonKarte, UNTERKUNFT_KEY, DISTANZ_KEY } from "../../../supabase/functions/ks-schaetz-waechter/kvQuelle.js";
++import { unterkunftRepository, UNTERKUNFT_KEY as APP_UK } from "../../modules/unterkunft/repository.js";
++import { distanzRepository, DISTANZ_KEY as APP_DZ } from "../../modules/einsatzsteuerung/repository.js";
++
++const q = async (sql, p) => (await h.db.query(sql, p)).rows;
++const tuerLog = [];
++const db = {
++  appState: async (key) => { const r = await q("select value from public.app_state where key = $1", [key]); return r.length ? r[0].value : null; },
++  tuer: async (keys) => { tuerLog.push(keys.join(",")); try { return await q("select * from public.kv_tabellen_lesen($1::text[])", [keys]); } catch { return null; } },
++};
++const setzen = (key, wert) => q(`insert into public.app_state (key, value) values ($1, $2) on conflict (key) do update set value = excluded.value`, [key, wert == null ? null : JSON.stringify(wert)]);
++const loeschen = (key) => q("delete from public.app_state where key = $1", [key]);   // PGlite local seulement (monde du banc)
++
++const WELTEN = [
++  ["absente", null, null],
++  ["vide", {}, {}],
++  ["forme juste", { unterkuenfte: [{ id: "u1", name: "Haus Probe", adresse: "Testweg 2, 76131 Karlsruhe", plaetze: 3 }] },
++    { eintraege: { "ma-bau|Musterweg 1|Probestr. 5": { km: 50, lage: "berechnet", quelle: "test", am: "2026-10-01" } } }],
++  ["forme fausse", { unterkuenfte: "pas une liste" }, { eintraege: "pas un objet" }],
++  ["valeur null", { unterkuenfte: null }, { eintraege: null }],
++];
++const KARTEN = [{}, { "kvs:unterkunft": "kv", "kvs:distanzmatrix": "kv" }, { "kvs:unterkunft": "dual", "kvs:distanzmatrix": "dual" },
++  { "kvs:unterkunft": "tables", "kvs:distanzmatrix": "tables" }, { "kvs:unterkunft": "tables", "kvs:distanzmatrix": "kv" }];
++
++beforeAll(async () => {
++  h.db = new PGlite({ extensions: { pgcrypto } });
++  await h.db.exec(DECOR);
++  for (const f of migrationsListe()) await spielen(h.db, f);
++  await h.db.exec(fs.readFileSync(SEED, "utf8"));
++  await supabaseTischrechte(h.db);
++}, 600000);
++afterAll(async () => { if (h.db) await h.db.close(); });
++
++describe("T40 e5 · unterkunft et matrice : l'edge lit comme l'app", () => {
++  it("mêmes clés que l'app", () => {
++    expect(UNTERKUNFT_KEY).toBe(APP_UK);
++    expect(DISTANZ_KEY).toBe(APP_DZ);
++  });
++
++  it("la décision kv / porte suit read_from[\"kvs:<d>\"] comme backendFlag.modusFuer", () => {
++    const m = modusVonKarte({ "kvs:unterkunft": "tables", "kvs:distanzmatrix": "dual", x: "ein" });
++    expect([m("kvs:unterkunft"), m("kvs:distanzmatrix"), m("x"), m("absent")]).toEqual(["tables", "dual", "kv", "kv"]);
++    expect(modusVonKarte(null)("kvs:unterkunft")).toBe("kv");
++  });
++
++  for (const [name, uk, dz] of WELTEN) {
++    it(`monde « ${name} » : égalité sous ${KARTEN.length} cartes`, async () => {
++      if (uk == null) { await loeschen(UNTERKUNFT_KEY); await loeschen(DISTANZ_KEY); }
++      else { await setzen(UNTERKUNFT_KEY, uk); await setzen(DISTANZ_KEY, dz); }
++      h.lesungen = [];
++      const app = { uk: await unterkunftRepository.liste(), dz: await distanzRepository.lesen() };
++      expect(h.lesungen).toEqual([UNTERKUNFT_KEY, DISTANZ_KEY]);
++      for (const karte of KARTEN) {
++        tuerLog.length = 0;
++        expect(await unterkuenfteLesen(db, karte), JSON.stringify(karte)).toEqual(app.uk);
++        expect(await matrixLesen(db, karte), JSON.stringify(karte)).toEqual(app.dz);
++        const porte = Object.values(karte).filter((v) => v === "dual" || v === "tables").length;
++        expect(tuerLog.length, "la porte n'est appelée qu'en dual/tables").toBe(porte);
++      }
++    });
++  }
++
++  it("mesuré : sans compte (clé service), la porte refuse la clé ; l'edge relit app_state", async () => {
++    await setzen(UNTERKUNFT_KEY, { unterkuenfte: [{ id: "u9" }] });
++    const z = await db.tuer([UNTERKUNFT_KEY]);
++    expect(z).toEqual([expect.objectContaining({ key: UNTERKUNFT_KEY, da: false, quelle: "verweigert" })]);
++    expect(await unterkuenfteLesen(db, { "kvs:unterkunft": "tables" })).toEqual([{ id: "u9" }]);
++  });
++
++  it("une lecture tombée lève (la source manque : rien ne sera écrit)", async () => {
++    const panne = { appState: async () => { throw new Error("netz"); }, tuer: async () => null };
++    await expect(unterkuenfteLesen(panne, {})).rejects.toThrow("netz");
++    await expect(kvLesen(panne, DISTANZ_KEY, { "kvs:distanzmatrix": "tables" }, {})).rejects.toThrow("netz");
++  });
++});
+diff --git a/src/__tests__/t40/ks-schaetz-waechter-tor-pglite.test.js b/src/__tests__/t40/ks-schaetz-waechter-tor-pglite.test.js
+new file mode 100644
+index 0000000000..f769dfb9b8
+--- /dev/null
++++ b/src/__tests__/t40/ks-schaetz-waechter-tor-pglite.test.js
+@@ -0,0 +1,136 @@
++// ============================================================
++//  T40 · étape 5 (M3.t40e5, 13.11.2026) — LA PORTE DU GARDIEN SERVEUR (supabase/functions/ks-schaetz-waechter/kern.js).
++//  PGlite, toutes les migrations jusqu'à 20261112402140. DONNÉES INVENTÉES.
++//   ① même interrupteur que l'app : alarmServerAn(carte) === schalterKarte.schalterAn("kraftstoff:alarm_server")
++//     pour la carte posée par backendFlag (12 cartes, dont illisibles) ;
++//   ② AUS (absente, « aus », « ein », carte illisible) : UNE seule lecture (app_config.read_from), aucune source lue,
++//     aucune écriture, réponse { aus: true } ;
++//   ③ AN sans sources branchées : rien d'écrit ;
++//   ④ AN, une source manque : rien d'écrit (comme l'écran) ;
++//   ⑤ AN, monde inventé : le lot remis à la base est EXACTEMENT celui de la règle de l'écran
++//     (wochenVerbrauch → verbrauchAlarmGlocken), et la base pose 1 cloche ; deux passages → toujours 1.
++// ============================================================
++import { describe, it, expect, beforeAll, afterAll } from "vitest";
++import { PGlite } from "@electric-sql/pglite";
++import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
++import fs from "node:fs";
++import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
++import { waechterLauf, alarmServerAn, SCHALTER, berlinTag } from "../../../supabase/functions/ks-schaetz-waechter/kern.js";
++import { schalterLeserSetzen, schalterAn } from "../../lib/schalterKarte.js";
++import { schaetzLauf } from "../../modules/kraftstoff/schaetzLauf.js";
++import { wochenVerbrauch, verbrauchAlarmGlocken } from "../../modules/kraftstoff/verbrauchSchaetzung.js";
++import { matrixSchreiben, MATRIX_ART, LAGE } from "../../modules/einsatzsteuerung/logic.js";
++
++const MIG = "20261112402140";
++const KF = "00000000-0000-4000-8000-0000000a4e05";
++const MA = [{ id: "ma-1", name: "Testa Fahrerin", start: "Musterweg 1, 67346 Speyer" }];
++const BAU = "Probestr. 5, 76131 Karlsruhe";
++const tagX = (gemeldet, maId) => ({ gemeldet, maId, auto: "X", funktion: "SAKRA" });
++const woche = () => ({
++  tag: "KW41-2026", monday: "2026-10-05",
++  blocks: [{
++    titles: ["Karlsruhe Hbf", "", "", "", "", "", ""], addr: BAU,
++    days: [{ uhrzeit: "06:00-14:00", status: "Erfolgreich" }, { uhrzeit: "06:00-14:00", status: "Erfolgreich" }, {}, {}, {}, {}, {}],
++    pers: [{ perDay: [tagX("Testa Fahrerin", "ma-1"), tagX("Testa Fahrerin", "ma-1"), {}, {}, {}, {}, {}] }],
++  }],
++});
++const matrix = matrixSchreiben({}, { art: MATRIX_ART.MA_BAU, von: MA[0].start, nach: BAU },
++  { km: 50, lage: LAGE.BERECHNET || "berechnet", quelle: "test", am: "2026-10-01" });
++const FZ = [{ id: "fz-1", kennzeichen: "SP-XX 1", mitarbeiterId: "ma-1", verbrauch: 6 }];
++const anfragen = (betrag) => [{ id: "a1", maId: "ma-1", name: "Testa Fahrerin", status: "angenommen", schichtId: "KW41-2026_0_0_0", betragFreigegeben: betrag }];
++const HEUTE = "2026-10-07";
++// la règle de l'écran, telle quelle
++const lotEcran = (betrag) => verbrauchAlarmGlocken([wochenVerbrauch({ week: woche(), mitarbeiter: MA, matrix, fahrzeuge: FZ, preisEurL: 2, anfragen: anfragen(betrag),
++  unterkuenfte: [], schwelleProzent: 20, wegToleranzProzent: 0 })]);
++const welt = (betrag, over = {}) => ({
++  weeks: async () => [woche()], mitarbeiter: async () => MA, preisEurL: async () => 2, anfragen: async () => anfragen(betrag),
++  regeln: async () => ({ schwelleProzent: 20, wegToleranzProzent: 0 }), fahrzeuge: async () => FZ, matrix: async () => matrix,
++  unterkuenfte: async () => [], ...over,
++});
++
++let db;
++let lesungen = [];
++const q = async (sql, p) => (await db.query(sql, p)).rows;
++const setzen = (wert) => q(`insert into public.app_config (key, value) values ('read_from', $1::jsonb)
++  on conflict (key) do update set value = excluded.value`, [JSON.stringify(wert)]);
++const karteLesen = async () => { lesungen.push("read_from"); const r = await q("select value from public.app_config where key = 'read_from'"); return r.length ? r[0].value : {}; };
++const fuehren = async (p) => { lesungen.push("fuehren"); return (await q("select public.ks_schaetz_glocken_fuehren($1::jsonb) r", [JSON.stringify(p)]))[0].r; };
++const glocken = () => q("select empfaenger_id, quelle_id, zurueckgezogen_am from public.notifications where typ = 'kraftstoff_ueber_schaetzung' order by quelle_id");
++const spion = (quellen) => { const o = {}; for (const [k, f] of Object.entries(quellen)) o[k] = async () => { lesungen.push("quelle:" + k); return f(); }; return o; };
++
++beforeAll(async () => {
++  db = new PGlite({ extensions: { pgcrypto } });
++  await db.exec(DECOR);
++  for (const f of migrationsListe()) if (f.split("_")[0] <= MIG) await spielen(db, f);
++  await db.exec(fs.readFileSync(SEED, "utf8"));
++  await supabaseTischrechte(db);
++  await q("insert into auth.users (id, email) values ($1, 'kf@t40e5.test')", [KF]);
++  await q("insert into public.profiles (id, email, role, drole, name, aktiv) values ($1, 'kf@t40e5.test', 'disposition', 'kraftstoff', 'Kara Kraft', true)", [KF]);
++}, 300000);
++afterAll(async () => { schalterLeserSetzen(null); if (db) await db.close(); });
++
++describe("T40 e5 · la porte du gardien serveur", () => {
++  it("① même interrupteur que l'app (schalterKarte, lecteur posé par backendFlag)", () => {
++    const karten = [undefined, null, [], "an", 7, {}, { [SCHALTER]: "an" }, { [SCHALTER]: "aus" }, { [SCHALTER]: "ein" },
++      { [SCHALTER]: "AN" }, { [SCHALTER]: true }, { planung: "tables", [SCHALTER]: "an" }];
++    for (const k of karten) {
++      schalterLeserSetzen(() => k);
++      expect(alarmServerAn(k), JSON.stringify(k)).toBe(schalterAn(SCHALTER));
++    }
++    schalterLeserSetzen(() => { throw new Error("illisible"); });
++    expect(schalterAn(SCHALTER)).toBe(false);
++    schalterLeserSetzen(null);
++  });
++
++  it("② AUS : une seule lecture, aucune source, aucune écriture", async () => {
++    for (const k of [{}, { [SCHALTER]: "aus" }, { [SCHALTER]: "ein" }, { planung: "tables" }]) {
++      await setzen(k);
++      lesungen = [];
++      const r = await waechterLauf({ karteLesen, quellenBauen: () => spion(welt(40)), lauf: schaetzLauf, fuehren, heuteIsoTag: HEUTE });
++      expect(r).toEqual({ aus: true });
++      expect(lesungen).toEqual(["read_from"]);
++    }
++    lesungen = [];
++    expect(await waechterLauf({ karteLesen: async () => { lesungen.push("read_from"); throw new Error("panne"); }, quellenBauen: () => spion(welt(40)), lauf: schaetzLauf, fuehren, heuteIsoTag: HEUTE }))
++      .toMatchObject({ aus: true });
++    expect(lesungen).toEqual(["read_from"]);
++    expect(await glocken()).toEqual([]);
++  });
++
++  it("③ AN sans sources branchées : rien d'écrit", async () => {
++    await setzen({ [SCHALTER]: "an" });
++    lesungen = [];
++    expect(await waechterLauf({ karteLesen, fuehren, heuteIsoTag: HEUTE })).toMatchObject({ aus: false, bereit: false });
++    expect(lesungen).toEqual(["read_from"]);
++    expect(await glocken()).toEqual([]);
++  });
++
++  it("④ AN, une source manque : rien d'écrit (comme l'écran)", async () => {
++    lesungen = [];
++    const r = await waechterLauf({ karteLesen, quellenBauen: () => spion(welt(40, { fahrzeuge: async () => { throw new Error("weg"); } })), lauf: schaetzLauf, fuehren, heuteIsoTag: HEUTE });
++    expect(r).toMatchObject({ aus: false, bereit: false, fehlt: ["fahrzeuge"] });
++    expect(lesungen).not.toContain("fuehren");
++    expect(await glocken()).toEqual([]);
++  });
++
++  it("⑤ AN, monde inventé : le lot remis = le lot de l'écran ; 1 cloche ; deux passages → 1", async () => {
++    let remis = null;
++    const garde = async (p) => { remis = p; return fuehren(p); };
++    const r = await waechterLauf({ karteLesen, quellenBauen: () => welt(40), lauf: schaetzLauf, fuehren: garde, heuteIsoTag: HEUTE });
++    expect(r).toMatchObject({ aus: false, bereit: true, wochen: ["KW41-2026"] });
++    const e = lotEcran(40);
++    expect(e.lot.length).toBe(1);
++    expect(remis).toEqual({ lot: e.lot, jeWoche: e.jeWoche });
++    expect(r.ergebnis).toMatchObject({ gesetzt: 1, zurueckgezogen: 0 });
++    expect(await waechterLauf({ karteLesen, quellenBauen: () => welt(40), lauf: schaetzLauf, fuehren, heuteIsoTag: HEUTE })).toMatchObject({ ergebnis: { gesetzt: 0 } });
++    const g = await glocken();
++    expect(g.length).toBe(1);
++    expect(g[0]).toMatchObject({ empfaenger_id: KF, quelle_id: "ks-schaetzung:KW41-2026:ma-1", zurueckgezogen_am: null });
++    expect(lotEcran(20).lot.length).toBe(0);
++  });
++
++  it("le jour de Berlin (la semaine de l'écran)", () => {
++    expect(berlinTag(new Date("2026-10-07T22:30:00Z"))).toBe("2026-10-08");
++    expect(berlinTag(new Date("2026-10-07T21:30:00Z"))).toBe("2026-10-07");
++  });
++});
+diff --git a/src/__tests__/t40/t40-regel-graph-rein.test.js b/src/__tests__/t40/t40-regel-graph-rein.test.js
+new file mode 100644
+index 0000000000..09a321b052
+--- /dev/null
++++ b/src/__tests__/t40/t40-regel-graph-rein.test.js
+@@ -0,0 +1,89 @@
++// ============================================================
++//  T40 voie (B) · étape 3 (M2 GO 16:20Z) — LE GRAPHE DE LA RÈGLE EST PUR.
++//  L'edge ks-schaetz-waechter (Deno) n'importera QUE la règle et les normaliseurs purs. Il faut donc que
++//  leur graphe d'imports STATIQUE (import … from / export … from) n'atteigne AUCUN module du navigateur :
++//  le magasin (storage.js), la carte des interrupteurs et son client (backendFlag.js), le cache react-query
++//  (queryClient.js), le client Supabase (supabase.js), ni les écrivains de journal (sentinelle.js, verlauf.js,
++//  verlaufTabelle.js, schreibZeile.js), ni geo.js (géocodage réseau) — et aucune dépendance npm.
++//  Racines : la règle (verbrauchSchaetzung.js), sa colle (schaetzLauf.js), wegToleranz.js, et les normaliseurs
++//  que l'edge appliquera (normSd : lib/lohn.js ; unpackWeek : lib/woche.js).
++//  Banc STATIQUE : aucun module n'est chargé (lecture des fichiers seulement).
++// ============================================================
++import { describe, it, expect } from "vitest";
++import fs from "node:fs";
++import path from "node:path";
++
++const WURZELN = [
++  "src/modules/kraftstoff/verbrauchSchaetzung.js",
++  "src/modules/kraftstoff/schaetzLauf.js",
++  "src/modules/kraftstoff/wegToleranz.js",
++  "src/lib/lohn.js",
++  "src/lib/woche.js",
++  // T40 e5 (M3.t40e5) : l'edge elle-même — son noyau et sa lecture KV (qui importe kvTabellenLesen.js → kvLeseQuellen.js).
++  "supabase/functions/ks-schaetz-waechter/kern.js",
++  "supabase/functions/ks-schaetz-waechter/kvQuelle.js",
++  "supabase/functions/ks-schaetz-waechter/serverQuellen.js",
++];
++const VERBOTEN = [
++  "src/lib/storage.js", "src/data/backendFlag.js", "src/data/queryClient.js", "src/supabase.js",
++  "src/lib/sentinelle.js", "src/lib/verlauf.js", "src/lib/verlaufTabelle.js", "src/lib/schreibZeile.js", "src/lib/geo.js",
++];
++// TOUS les imports, pas seulement en début de ligne : la maison ajoute ses imports SUR une ligne existante
++// (« …; import { x } from "…"; ») pour ne pas décaler les lignes citées (verdict chef-lib-a 0wqo). Aussi les
++// imports DYNAMIQUES à chemin littéral (import("…")) : l'edge les chargerait à l'exécution.
++const RE = /(?:^|[;{}()\s])(?:import|export)\s[^"';]*?from\s*["']([^"']+)["']|(?:^|[;{}()\s])import\s*["']([^"']+)["']|\bimport\(\s*["']([^"']+)["']\s*\)/gm;
++
++/** Le graphe statique : { module → [modules importés] } et les imports non relatifs (npm). */
++function graph(wurzeln) {
++  const kanten = new Map(), npm = [];
++  const geh = (f) => {
++    if (kanten.has(f)) return;
++    kanten.set(f, []);
++    const text = fs.readFileSync(f, "utf8");
++    for (const m of text.matchAll(RE)) {
++      const sp = m[1] || m[2] || m[3];
++      if (!sp.startsWith(".")) { npm.push(`${f} → ${sp}`); continue; }
++      let ziel = path.relative(".", path.resolve(path.dirname(f), sp));
++      if (!/\.(m?js|jsx|json)$/.test(ziel)) ziel += ".js";
++      kanten.get(f).push(ziel);
++      if (!VERBOTEN.includes(ziel) && fs.existsSync(ziel)) geh(ziel);   // un module interdit est un point de coupe : on n'y entre pas
++    }
++  };
++  for (const w of wurzeln) geh(w);
++  return { kanten, npm };
++}
++
++describe("T40 voie (B) · le graphe de la règle est pur", () => {
++  it("aucun chemin statique vers un module du navigateur, aucune dépendance npm", () => {
++    const { kanten, npm } = graph(WURZELN);
++    expect(kanten.size).toBeGreaterThan(20);                                    // la règle est bien lue
++    for (const w of WURZELN) expect(kanten.has(w), w).toBe(true);
++    const verboten = new Set(VERBOTEN);
++    const eintritte = [];
++    for (const [von, nach] of kanten) for (const z of nach) if (verboten.has(z) && !verboten.has(von)) eintritte.push(`${von} → ${z}`);
++    // UNE exception DÉCLARÉE : medizinUrteil.rufen charge supabase.js par import DYNAMIQUE, seulement si aucun RPC
++    // n'est posé (medizinRpcSetzen). L'edge en posera un qui LÈVE : un appel se verrait (banc d'égalité, étape 5).
++    // DEUX autres DÉCLARÉES (M3.t40e5, tête du 38) : arbzgSchreiben.js (HOTFIX GF) charge supabase.js et verlauf.js par
++    // import DYNAMIQUE, et SEULEMENT si l'appelant n'a pas posé son lecteur / son écrivain (`lesen ?`, `protokoll ||`,
++    // `schreiben`). Ce sont des chemins d'ÉCRITURE de l'ArbZG, jamais pris par la règle carburant ; l'edge ne les appelle
++    // pas (banc d'égalité, étape 5). La forme exacte de chaque ligne est vérifiée.
++    const AUSNAHMEN = ["src/modules/verwaltung/medizinUrteil.js → src/supabase.js", "src/lib/arbzgSchreiben.js → src/supabase.js", "src/lib/arbzgSchreiben.js → src/lib/verlauf.js"];
++    expect(eintritte.filter((e) => !AUSNAHMEN.includes(e)).sort()).toEqual([]);
++    expect(fs.readFileSync(AUSNAHMEN[0].split(" → ")[0], "utf8")).toMatch(/if \(RPC\) return RPC\(fragen\);\n\s*const \{ supabase \} = await import\("\.\.\/\.\.\/supabase\.js"\);/);
++    const arbzg = fs.readFileSync("src/lib/arbzgSchreiben.js", "utf8");
++    expect(arbzg.match(/import\("\.\.\/supabase\.js"\)/g)).toHaveLength(2);
++    expect(arbzg).toMatch(/const zeilen = lesen \? await lesen\(von, bis\) : await \(async \(\) => \{ const \{ supabase \} = await import\("\.\.\/supabase\.js"\);/);
++    expect(arbzg).toMatch(/\}\); else \{ const \{ supabase \} = await import\("\.\.\/supabase\.js"\); const \{ error \} = await supabase\.rpc\("arbzg_ausnahme_setze/);
++    expect(arbzg.match(/import\("\.\/verlauf\.js"\)/g)).toHaveLength(1);
++    expect(arbzg).toMatch(/const log = protokoll \|\| \(await import\("\.\/verlauf\.js"\)\)\.logEreignis;/);
++    expect(npm.sort()).toEqual([]);
++  });
++
++  it("les lecteurs injectés (schalterKarte.js, akteurKarte.js, planbarkeitMelder.js) sont PURS : ils n'importent rien", () => {
++    for (const f of ["src/lib/schalterKarte.js", "src/lib/akteurKarte.js", "src/lib/planbarkeitMelder.js"]) {
++      const text = fs.readFileSync(f, "utf8");
++      expect(text.match(RE), f).toBeNull();
++      expect(text, f).not.toMatch(/\bwindow\b|localStorage|import\.meta/);
++    }
++  });
++});
+diff --git a/src/__tests__/t40/t40-schalter-karte-gleich.test.js b/src/__tests__/t40/t40-schalter-karte-gleich.test.js
+new file mode 100644
+index 0000000000..8faab2bf90
+--- /dev/null
++++ b/src/__tests__/t40/t40-schalter-karte-gleich.test.js
+@@ -0,0 +1,61 @@
++// ============================================================
++//  T40 voie (B) · étape 4 — LE LECTEUR PUR DIT CE QUE DIT backendFlag.
++//  La règle lit ses interrupteurs (lohn:urlaub_ohne_vertrag_unbezahlt dans vertrag.js,
++//  tuer_nachtschicht_ende dans einsatzsteuerung/logic.js) par schalterKarte.js. Dans l'app, backendFlag.js y pose
++//  son lecteur : pour CHAQUE carte, schalterKarte.schalterAn === backendFlag.schalterAn, et la règle elle-même
++//  (urlaubOhneVertragUnbezahlt, nachtschichtEndeAn…) suit la carte posée par la porte de banc de backendFlag.
++//  Sans lecteur : AUS. Un lecteur qui lève : AUS.
++// ============================================================
++import { describe, it, expect, afterEach } from "vitest";
++import { schalterAn as flagAn, readFromKarte as flagKarte, _readFromFuerBank } from "../../data/backendFlag.js";
++import { schalterAn as karteAn, readFromKarte as karteKarte, schalterLeserSetzen } from "../../lib/schalterKarte.js";
++import { setVerlaufAkteur, verlaufAkteur as journalAkteur } from "../../lib/verlauf.js";
++import { verlaufAkteur as karteAkteur, akteurLeserSetzen } from "../../lib/akteurKarte.js";
++import { datevPnrSperre } from "../../lib/datevPersonalnr.js";
++import { urlaubOhneVertragUnbezahlt, URLAUB_OHNE_VERTRAG_SCHALTER } from "../../lib/vertrag.js";
++
++const KARTEN = [
++  {},
++  { [URLAUB_OHNE_VERTRAG_SCHALTER]: "an" },
++  { [URLAUB_OHNE_VERTRAG_SCHALTER]: "aus", tuer_nachtschicht_ende: "an" },
++  { tuer_nachtschicht_ende: "ein", "kraftstoff:alarm_server": "an" },
++  { "geld_sicht.lohn": "ein", "funktion.sipo_425": "ein", "plansperre.je_funktion": "ein" },
++];
++
++afterEach(() => { _readFromFuerBank(null); });
++
++describe("T40 B · schalterKarte = backendFlag", () => {
++  it("pour chaque carte, même réponse que backendFlag.schalterAn, et la règle suit", () => {
++    for (const k of KARTEN) {
++      _readFromFuerBank(k);
++      for (const d of [URLAUB_OHNE_VERTRAG_SCHALTER, "tuer_nachtschicht_ende", "kraftstoff:alarm_server", "gibt_es_nicht"]) {
++        expect(karteAn(d), `${JSON.stringify(k)} ${d}`).toBe(flagAn(d));
++      }
++      expect(urlaubOhneVertragUnbezahlt(), JSON.stringify(k)).toBe(k[URLAUB_OHNE_VERTRAG_SCHALTER] === "an");
++      expect(karteKarte(), JSON.stringify(k)).toEqual(flagKarte());                // la carte entière (clés « ein »)
++    }
++  });
++
++  it("sans lecteur ou lecteur en panne : AUS ; un lecteur posé hors app (edge) est suivi", () => {
++    schalterLeserSetzen(null);
++    expect(karteAn("tuer_nachtschicht_ende")).toBe(false);
++    expect(karteKarte()).toEqual({});
++    schalterLeserSetzen(() => { throw new Error("carte illisible"); });
++    expect([karteAn("tuer_nachtschicht_ende"), karteKarte()]).toEqual([false, {}]);
++    schalterLeserSetzen(() => ({ tuer_nachtschicht_ende: "an", "geld_sicht.lohn": "ein" }));
++    expect([karteAn("tuer_nachtschicht_ende"), karteAn("x"), karteKarte()["geld_sicht.lohn"]]).toEqual([true, false, "ein"]);
++  });
++
++  it("l'acteur : akteurKarte = verlauf.verlaufAkteur (posé par verlauf.js), et datevPnrSperre suit", () => {
++    for (const a of [null, { name: "Erfunden", drole: "lohnbuchhaltung" }, { name: "Erfunden B", drole: "mitarbeiter" }]) {
++      setVerlaufAkteur(a);
++      expect(karteAkteur()).toEqual(journalAkteur());
++    }
++    const mit = datevPnrSperre();
++    akteurLeserSetzen(null);
++    expect(karteAkteur()).toBeNull();
++    akteurLeserSetzen(() => { throw new Error("x"); });
++    expect(karteAkteur()).toBeNull();
++    expect(typeof mit).not.toBe("undefined");
++  });
++});
+diff --git a/src/data/backendFlag.js b/src/data/backendFlag.js
+index 83de15e7d0..6ba314b5b0 100644
+--- a/src/data/backendFlag.js
++++ b/src/data/backendFlag.js
+@@ -17,7 +17,7 @@
+ // ============================================================
+ import { DEMO, schreibQuittungTeamSetzen, offlineSensibelSetzen } from "../lib/storage.js"; import { kollisionSpurSetzen } from "../lib/kollisionSpur.js";   // 29.10 Kollisions-Spur (ligne neutre : fichier cité par numéro de ligne)
+ import { istSitzungTot, sitzungTotMelden } from "../lib/sitzung-tot.js"; import { sitzungsPoll, sitzungDa } from "./sitzungsPoll.js";   // 30.10 K1-ABGEMELDET-POLL (ligne neutre)
+-import { spiegelStandSetzen } from "./quellenRegister.js"; import { cacheQuelle } from "./queryClient.js"; import { setRollenSchalter } from "../lib/roles.js"; setRollenSchalter(readFromKarte);   // 28.10 EXT-33 A04 : le cache suit la source ; 11.11 U-ROLES-D1 : roles.js reçoit le lecteur de la carte (stammdaten.schreiben_ohne_plan, AUS par défaut)
++import { spiegelStandSetzen } from "./quellenRegister.js"; import { cacheQuelle } from "./queryClient.js"; import { setRollenSchalter } from "../lib/roles.js"; setRollenSchalter(readFromKarte); import { schalterLeserSetzen } from "../lib/schalterKarte.js"; schalterLeserSetzen(readFromKarte);   // T40 B : la règle lit la MÊME carte par le lecteur pur ;   // 28.10 EXT-33 A04 : le cache suit la source ; 11.11 U-ROLES-D1 : roles.js reçoit le lecteur de la carte (stammdaten.schreiben_ohne_plan, AUS par défaut)
+ 
+ let konfig = null;
+ let geladen = false; let konfigLesung = null; let ersteLesung = null;   // K4-WELLE 30.10 (Audit 34 Nr. 6) : la lecture groupée du démarrage, partagée avec la planung (appConfigZeilen)
+diff --git a/src/lib/akteurKarte.js b/src/lib/akteurKarte.js
+new file mode 100644
+index 0000000000..56152fdf7a
+--- /dev/null
++++ b/src/lib/akteurKarte.js
+@@ -0,0 +1,17 @@
++// ============================================================
++//  T40 voie (B) · étape 4 (PROPOSITION M2.t-serveur, 12.11.2026, verdict chef-lib-a 0wqo) — L'ACTEUR, LU SANS
++//  LE JOURNAL. datevPersonalnr.js (dans le graphe de la règle) lisait verlauf.verlaufAkteur(), et verlauf.js tire
++//  le magasin et react-query. verlauf.js pose ici son lecteur (`() => AKTEUR`) à son chargement : dans l'app,
++//  même acteur, même instant. Hors de l'app (edge, banc sans verlauf) : aucun acteur (null), comme avant tout
++//  setVerlaufAkteur. AUCUN import.
++// ============================================================
++let leser = null;
++
++/** Pose le lecteur : `() => acteur | null`. `null` le retire. */
++export function akteurLeserSetzen(fn) { leser = typeof fn === "function" ? fn : null; }
++
++/** Même contrat que verlauf.verlaufAkteur : l'acteur courant, ou null. */
++export function verlaufAkteur() {
++  if (!leser) return null;
++  try { return leser() ?? null; } catch { return null; }
++}
+diff --git a/src/lib/arbzgSchreiben.js b/src/lib/arbzgSchreiben.js
+index ab8cd45dcd..e9e44cb5d6 100644
+--- a/src/lib/arbzgSchreiben.js
++++ b/src/lib/arbzgSchreiben.js
+@@ -131,10 +131,10 @@ export function arbzgAusnahmeVorgemerkt(v, wochenTag = null) { return !!v && vor
+  */
+ export async function arbzgSchreibTor({ tag: wochenTag = null, alt = null, neu = null, akteur = null,
+   schalter = null, protokoll = null, recht = null, vorwoche = null, nachwoche = null, ausnahmenLesen = null, ausnahmeSchreiben = null } = {}) {   // T37b : `recht(name, drole)` pour les bancs ; par défaut hatRecht (rechte.js)   // HOTFIX GF : `ausnahmenLesen(von, bis)` pour les bancs
+-  const an = schalter ? schalter(ARBZG_STRENG) : (await import("../data/backendFlag.js")).schalterAn(ARBZG_STRENG);
++  const an = schalter ? schalter(ARBZG_STRENG) : (await import("./schalterKarte.js")).schalterAn(ARBZG_STRENG);
+   if (!an) return null;   // AUS : l'app d'aujourd'hui, rien n'est jugé
+   const { verstoesse } = arbzgSchreibPruefung({ alt, neu, vorwoche, nachwoche });
+-  if (!verstoesse.length) return null; const gf = schalter ? !!ausnahmenLesen && !!schalter(ARBZG_AUSNAHME_GF) : (await import("../data/backendFlag.js")).schalterAn(ARBZG_AUSNAHME_GF);   /* un banc injecte schalter ET ausnahmenLesen ensemble : jamais de réseau */ if (gf) { try { await arbzgAusnahmenLaden(neu, { lesen: ausnahmenLesen }); } catch { erfasst = new Set(); } }   // HOTFIX GF : lecture impossible → aucune exception (la porte refuse comme avant)
++  if (!verstoesse.length) return null; const gf = schalter ? !!ausnahmenLesen && !!schalter(ARBZG_AUSNAHME_GF) : (await import("./schalterKarte.js")).schalterAn(ARBZG_AUSNAHME_GF);   /* un banc injecte schalter ET ausnahmenLesen ensemble : jamais de réseau */ if (gf) { try { await arbzgAusnahmenLaden(neu, { lesen: ausnahmenLesen }); } catch { erfasst = new Set(); } }   // HOTFIX GF : lecture impossible → aucune exception (la porte refuse comme avant)
+   const rolle = text(akteur && akteur.drole);   // le CODE de la matrice (verlauf.js), pas le libellé
+   const von = text(akteur && akteur.name);
+   const genommen = []; const erfasstGenommen = [];
+diff --git a/src/lib/datevPersonalnr.js b/src/lib/datevPersonalnr.js
+index db80a5ee82..a2de983521 100644
+--- a/src/lib/datevPersonalnr.js
++++ b/src/lib/datevPersonalnr.js
+@@ -24,7 +24,7 @@ import { lohnStamm } from "./lohn.js";
+ import { ausgeschiedenerStamm, austritte } from "./stammdaten.js";
+ import { tt } from "../i18n.js";
+ import { hatRecht } from "./rechte.js";
+-import { verlaufAkteur } from "./verlauf.js";
++import { verlaufAkteur } from "./akteurKarte.js";   // T40 B : posé par verlauf.js
+ 
+ /** Ce que le champ laisse entrer pendant la frappe : des chiffres, cinq au plus. */
+ export function datevPnrEingabe(roh) {
+diff --git a/src/lib/geldSicht.js b/src/lib/geldSicht.js
+index ca9e01f98f..1c853996e1 100644
+--- a/src/lib/geldSicht.js
++++ b/src/lib/geldSicht.js
+@@ -25,7 +25,7 @@
+ //  du code, qui EST la semence de la migration (banc w4-rechte-listen-gleich-
+ //  katalog). Le client dit donc la même chose avant et après la pose.
+ // ============================================================
+-import { readFromKarte } from "../data/backendFlag.js";
++import { readFromKarte } from "./schalterKarte.js";   // T40 B : lecteur pur, posé par backendFlag
+ import { rechtOderStandard, ansichtOffen } from "./rechteSpeicher.js";
+ import { DISPO_ALLOW, siehtLohnJePerson } from "./roles.js";
+ 
+diff --git a/src/lib/geo.js b/src/lib/geo.js
+index 4f37a9c4ba..a95a60d88b 100644
+--- a/src/lib/geo.js
++++ b/src/lib/geo.js
+@@ -408,29 +408,29 @@ export async function distanceKm(start,ziel){
+   const B=await geocode(ziel);if(!B)return null;
+   return routeKm(A,B);}
+ 
+-// ---- Proximité SYNCHRONE (sans réseau) — pour trier « qui vit près du
+-// chantier » en temps réel pendant la planification. Heuristique PLZ + Ort :
+-// même PLZ = nah ; même Leitregion (2 premiers chiffres PLZ) = mittel ; sinon
+-// fern. Repli sur l'égalité de ville si pas de PLZ des deux côtés. ----
+-export function plzVon(s){const m=String(s||"").match(/\b(\d{5})\b/);return m?m[1]:"";}
+-export function ortVon(s){
+-  const parts=String(s||"").split(",").map(x=>clean(x)).filter(Boolean);
+-  let c=parts.length?parts[parts.length-1]:clean(s);
+-  c=c.replace(/\b\d{5}\b/g,"").trim();
+-  return c.toLowerCase();
+-}
+-export function naehe(maAddr,bAddr){
+-  const p1=plzVon(maAddr),p2=plzVon(bAddr);
+-  if(p1&&p2){
+-    if(p1===p2)return{stufe:"nah",grund:"gleiche PLZ"};
+-    if(p1.slice(0,2)===p2.slice(0,2))return{stufe:"mittel",grund:"nahe Region"};
+-    return{stufe:"fern",grund:""};
+-  }
+-  const o1=ortVon(maAddr),o2=ortVon(bAddr);
+-  if(o1&&o2&&o1===o2)return{stufe:"nah",grund:"gleicher Ort"};
+-  return{stufe:null,grund:""};
+-}
+-export const NAEHE_BONUS={nah:40,mittel:15,fern:-8};
++// ---- Proximité SYNCHRONE (sans réseau) : DÉPLACÉE mot pour mot dans geoNaehe.js (T40 voie B :
++// la règle l'importe sans tirer le magasin ni le réseau). Réexportée ici : les importeurs de geo.js
++// ne changent pas. ----
++export { plzVon, ortVon, naehe, NAEHE_BONUS } from "./geoNaehe.js";
++//
++//
++//
++//
++//
++//
++//
++//
++//
++//
++//
++//
++//
++//
++//
++//
++//
++//
++//
+ 
+ // ---- Vérification d'adresse RÉELLE (Wortlaut 47.3, cahier §7) ----
+ // « adresses allemandes réelles vérifiées » : l'adresse se contrôle contre
+diff --git a/src/lib/geoNaehe.js b/src/lib/geoNaehe.js
+new file mode 100644
+index 0000000000..e45c623380
+--- /dev/null
++++ b/src/lib/geoNaehe.js
+@@ -0,0 +1,31 @@
++// ============================================================
++//  T40 voie (B) · étape 4 (PROPOSITION M2.t-serveur, 12.11.2026) — LA PROXIMITÉ SYNCHRONE, SEULE.
++//  Déplacée MOT POUR MOT de geo.js (qui la réexporte : ses importeurs ne changent pas). geo.js tire le
++//  magasin, le journal et le géocodage réseau ; la règle (via unterkunft/logic.js, planungsAssistent.js,
++//  einsatzsteuerung/logic.js) n'a besoin que de ceci. Seul import : format.js (pur).
++// ============================================================
++import { clean } from "./format.js";
++
++// ---- Proximité SYNCHRONE (sans réseau) — pour trier « qui vit près du
++// chantier » en temps réel pendant la planification. Heuristique PLZ + Ort :
++// même PLZ = nah ; même Leitregion (2 premiers chiffres PLZ) = mittel ; sinon
++// fern. Repli sur l'égalité de ville si pas de PLZ des deux côtés. ----
++export function plzVon(s){const m=String(s||"").match(/\b(\d{5})\b/);return m?m[1]:"";}
++export function ortVon(s){
++  const parts=String(s||"").split(",").map(x=>clean(x)).filter(Boolean);
++  let c=parts.length?parts[parts.length-1]:clean(s);
++  c=c.replace(/\b\d{5}\b/g,"").trim();
++  return c.toLowerCase();
++}
++export function naehe(maAddr,bAddr){
++  const p1=plzVon(maAddr),p2=plzVon(bAddr);
++  if(p1&&p2){
++    if(p1===p2)return{stufe:"nah",grund:"gleiche PLZ"};
++    if(p1.slice(0,2)===p2.slice(0,2))return{stufe:"mittel",grund:"nahe Region"};
++    return{stufe:"fern",grund:""};
++  }
++  const o1=ortVon(maAddr),o2=ortVon(bAddr);
++  if(o1&&o2&&o1===o2)return{stufe:"nah",grund:"gleicher Ort"};
++  return{stufe:null,grund:""};
++}
++export const NAEHE_BONUS={nah:40,mittel:15,fern:-8};
+diff --git a/src/lib/lnOptimierung.js b/src/lib/lnOptimierung.js
+index 71645100d0..e3b2e15d5a 100644
+--- a/src/lib/lnOptimierung.js
++++ b/src/lib/lnOptimierung.js
+@@ -35,7 +35,7 @@
+ //  Rein : weder Magazin noch Netz. Kein Import aus lib/lohn.js (lohn.js und vertrag.js lesen diese Datei).
+ // ============================================================
+ import { clean, parseHM, rund2 } from "./format.js";
+-import { lnTag, lnAbgleichGilt, lnOptAb, LN_OPT_AB } from "./lnAbgleich.js"; import { schalterAn as fzSchalterAn } from "../data/backendFlag.js";   // T47 : lohn:feiertag_stundengenau, lu dans app_config au moment du calcul
++import { lnTag, lnAbgleichGilt, lnOptAb, LN_OPT_AB } from "./lnAbgleich.js"; import { schalterAn as fzSchalterAn } from "./schalterKarte.js";   // T47 : lohn:feiertag_stundengenau, lu dans app_config au moment du calcul
+ 
+ export const LN_OPTIMIERUNG_AB = LN_OPT_AB;
+ 
+diff --git a/src/lib/planbarkeitMelder.js b/src/lib/planbarkeitMelder.js
+new file mode 100644
+index 0000000000..1576b58836
+--- /dev/null
++++ b/src/lib/planbarkeitMelder.js
+@@ -0,0 +1,17 @@
++// ============================================================
++//  T40 voie (B) · étape 4 (PROPOSITION M2.t-serveur, 12.11.2026) — LE TÉMOIN DE PLANIFIABILITÉ, INJECTÉ.
++//  planungsAssistent.js signalait « tous bloqués » par sentinelle.meldePlanbarkeit, qui écrit au magasin :
++//  la règle (qui importe planungsAssistent) tirait donc storage.js. sentinelle.js pose ici son témoin à son
++//  chargement (main.jsx l'importe au démarrage) ; hors de l'app (edge, banc) personne ne le pose et le
++//  signalement est muet. AUCUN import.
++// ============================================================
++let melder = null;
++
++/** Pose le témoin : `({ gesperrt, gesamt, quelle }) => void`. `null` le retire. */
++export function planbarkeitMelderSetzen(fn) { melder = typeof fn === "function" ? fn : null; }
++
++/** Même signature que sentinelle.meldePlanbarkeit ; ne lève jamais. */
++export function meldePlanbarkeit(lage) {
++  if (!melder) return;
++  try { melder(lage); } catch { /* un témoin ne casse jamais la planification */ }
++}
+diff --git a/src/lib/planungsAssistent.js b/src/lib/planungsAssistent.js
+index f4bf64a774..fa2f548f7d 100644
+--- a/src/lib/planungsAssistent.js
++++ b/src/lib/planungsAssistent.js
+@@ -13,13 +13,13 @@
+ //  notes, charge, disponibilités) sont passées en argument au lieu d'être
+ //  capturées par la fermeture du composant.
+ // ============================================================
+-import { meldePlanbarkeit } from "./sentinelle.js";
++import { meldePlanbarkeit } from "./planbarkeitMelder.js";   // T40 B : témoin injecté (sentinelle.js le pose)
+ import { slug, clean, namensSchluessel, arbzgSchluessel, arbzgHinweise } from "./format.js";
+ import { isoDay, dayDate, minutenSeitBasis } from "./dates.js";
+ import { maByName, rateFor } from "./lohn.js";
+ import { weekEinsaetze, geplanteSchicht } from "./woche.js";
+ import { istAbgeleiteteSid } from "./schichtId.js";
+-import { naehe, NAEHE_BONUS } from "./geo.js";
++import { naehe, NAEHE_BONUS } from "./geoNaehe.js";
+ import { funktionsCode } from "./funktionen.js"; import { voraussetzungAuchVon } from "../modules/verwaltung/sipo425.js"; import { scheinTitelPasst } from "./pflichten/scheinTitel.js"; import { voraussetzungsFunktionen, dokumentPruefung } from "../modules/verwaltung/logic.js";
+ // U0.2 : LA porte de la couche A. L'assistant ne rejuge rien — il demande.
+ import { darfEingeplantWerden, expiredCerts, notenBeitrag, planungsDistanz, MATRIX_ART } from "../modules/einsatzsteuerung/logic.js"; import { baustellenPersonal } from "./einsatzbereich.js";   // EXT-15
+diff --git a/src/lib/rechteKatalog.js b/src/lib/rechteKatalog.js
+index 71013c6517..6ad87afb2e 100644
+--- a/src/lib/rechteKatalog.js
++++ b/src/lib/rechteKatalog.js
+@@ -278,7 +278,7 @@ export function standardMatrix() {
+ //  l'éditeur ne donnent plus ce droit au Mitarbeiter. Personne ne perd un écran.
+ //  Fiche : docs/schalter/rechte-verdienst-eigen-leer.md.
+ // ============================================================
+-import { schalterAn } from "../data/backendFlag.js";
++import { schalterAn } from "./schalterKarte.js";   // T40 B : lecteur pur, posé par backendFlag
+ export const VERDIENST_EIGEN_LEER_SCHALTER = "rechte:verdienst_eigen_leer";
+ export const VERDIENST_EIGEN_RECHT = "sonder.verdienst_eigen";
+ function verdienstEigenLeerAn() { try { return schalterAn(VERDIENST_EIGEN_LEER_SCHALTER) === true; } catch { return false; } }
+diff --git a/src/lib/schalterKarte.js b/src/lib/schalterKarte.js
+new file mode 100644
+index 0000000000..3f60fc4e5f
+--- /dev/null
++++ b/src/lib/schalterKarte.js
+@@ -0,0 +1,26 @@
++// ============================================================
++//  T40 voie (B) · étape 4 (PROPOSITION M2.t-serveur, 12.11.2026, v2 après le verdict chef-lib-a 0wqo)
++//  — LE LECTEUR PUR DE LA CARTE DES INTERRUPTEURS (app_config.read_from).
++//  La règle (verbrauchSchaetzung.js et son graphe) lit des interrupteurs PENDANT le calcul : schalterAn (« an » :
++//  vertrag, einsatzsteuerung/logic, lohn/nachweis, lnOptimierung, minijobMindest) et readFromKarte()[clé]
++//  (« ein » : geldSicht, verwaltung/plansperreFunktion, verwaltung/sipo425). Elle les lisait dans backendFlag.js,
++//  qui tire le magasin, le client Supabase et react-query. Ici, AUCUN import : celui qui détient la carte pose
++//  son lecteur, qui rend la carte ENTIÈRE.
++//   · dans l'app : backendFlag.js pose SON readFromKarte (sa carte, chargée et rafraîchie comme avant) — mêmes
++//     valeurs que backendFlag.schalterAn / backendFlag.readFromKarte, qui restent exportés pour leurs appelants ;
++//   · dans l'edge ks-schaetz-waechter : la carte lue en base AU MOMENT de l'exécution.
++//  Sans lecteur posé, ou si le lecteur échoue : carte vide → tout AUS (le défaut de toute la carte).
++// ============================================================
++let leser = null;
++
++/** Pose le lecteur : `() => carte` (objet clé → valeur). `null` le retire. */
++export function schalterLeserSetzen(fn) { leser = typeof fn === "function" ? fn : null; }
++
++/** Même contrat que backendFlag.readFromKarte : une carte (objet), {} si rien n'est lisible. */
++export function readFromKarte() {
++  if (!leser) return {};
++  try { const k = leser(); return k && typeof k === "object" ? k : {}; } catch { return {}; }
++}
++
++/** Même contrat que backendFlag.schalterAn : vrai seulement si la carte dit « an ». */
++export function schalterAn(domain) { return readFromKarte()[domain] === "an"; }
+diff --git a/src/lib/sentinelle.js b/src/lib/sentinelle.js
+index 97e5d07f32..f8cdfd9668 100644
+--- a/src/lib/sentinelle.js
++++ b/src/lib/sentinelle.js
+@@ -26,7 +26,7 @@
+ //  dans la même session (§39, pas de bruit) ; le journal est borné
+ //  (les 200 derniers constats) ; la Sentinelle n'écrit QUE son journal.
+ // ============================================================
+-import { sGet, sSet } from "./storage.js";
++import { sGet, sSet } from "./storage.js"; import { planbarkeitMelderSetzen } from "./planbarkeitMelder.js"; planbarkeitMelderSetzen((lage) => meldePlanbarkeit(lage));   // T40 B : planungsAssistent signale par le témoin injecté
+ // 03.09.2026 — les deux Lohnarten de retenue viennent de la porte qui les
+ // ÉCRIT, elles ne sont plus recopiées ici (voir `ABZUG_LOHNARTEN` plus bas).
+ // 03.09 (midi) : la constante vit dans lib — plus d inversion de couche.
+diff --git a/src/lib/verlauf.js b/src/lib/verlauf.js
+index a7ca382976..77e3126be1 100644
+--- a/src/lib/verlauf.js
++++ b/src/lib/verlauf.js
+@@ -228,7 +228,7 @@ export function akteurErwarten(an = true) { AKTEUR_ERWARTET = !!an; }
+ export function akteurWirdErwartet() { return AKTEUR_ERWARTET; }
+ /** Appelée à chaque acteur qui porte un profil ; rend sa désinscription. */
+ export function aufAkteur(f) { AKTEUR_HOERER.add(f); return () => AKTEUR_HOERER.delete(f); }
+-export function verlaufAkteur() { return AKTEUR; }
++export function verlaufAkteur() { return AKTEUR; } import { akteurLeserSetzen } from "./akteurKarte.js"; akteurLeserSetzen(() => AKTEUR);   // T40 B : datevPersonalnr lit l'acteur sans tirer le journal
+ 
+ const rid = () =>
+   (typeof crypto !== "undefined" && crypto.randomUUID)
+diff --git a/src/lib/vertrag.js b/src/lib/vertrag.js
+index c484c055dd..f6deb473e8 100644
+--- a/src/lib/vertrag.js
++++ b/src/lib/vertrag.js
+@@ -1,4 +1,4 @@
+-import { schalterAn as uovSchalterAn } from "../data/backendFlag.js"; import { lnAbgleichGilt } from "./lnAbgleich.js"; import { werkstudentOhneZulagen, VERTRAG_WERKSTUDENT_MIT_ZULAGEN } from "./lnOptimierung.js";   // 05.11.2026 · LN-KONFORMITÄT (Zuschläge / VMA je Vertrag) · 09.11.2026 · LN-OPTIMIERUNG ⑥   · Q4 (A 06:41Z) : uovSchalterAn = lohn:urlaub_ohne_vertrag_unbezahlt, lu dans app_config au moment du calcul
++import { schalterAn as uovSchalterAn } from "./schalterKarte.js"; import { lnAbgleichGilt } from "./lnAbgleich.js"; import { werkstudentOhneZulagen, VERTRAG_WERKSTUDENT_MIT_ZULAGEN } from "./lnOptimierung.js";   // 05.11.2026 · LN-KONFORMITÄT (Zuschläge / VMA je Vertrag) · 09.11.2026 · LN-OPTIMIERUNG ⑥   · Q4 (A 06:41Z) : uovSchalterAn = lohn:urlaub_ohne_vertrag_unbezahlt, lu dans app_config au moment du calcul
+ // ============================================================
+ //  VERTRAGSARTEN & AZK — cahier §6 (Bloc 2.2) + Lohnsteuerklasse (Bloc 2.5)
+ //
+diff --git a/src/modules/assistent/arbzgZelle.js b/src/modules/assistent/arbzgZelle.js
+index 5d690ed66b..e10b4dace5 100644
+--- a/src/modules/assistent/arbzgZelle.js
++++ b/src/modules/assistent/arbzgZelle.js
+@@ -20,7 +20,7 @@
+ //  l'écriture ne ferait pas. AUS → `{ erlaubt: true }` sans rien lire.
+ // ============================================================
+ import { arbzgSchreibPruefung, arbzgAusnahmeVorgemerkt, wochenNachbarn, ARBZG_SCHREIB_TEXT, ARBZG_STRENG, ARBZG_AUSNAHME_RECHT, ARBZG_AUSNAHME_GF, arbzgAusnahmeErfasst, arbzgAusnahmeFolgeZuLangFuer } from "../../lib/arbzgSchreiben.js";
+-import { schalterAn } from "../../data/backendFlag.js";
++import { schalterAn } from "../../lib/schalterKarte.js";   // T40 B : lecteur pur, posé par backendFlag
+ import { hatRecht } from "../../lib/rechte.js";
+ import { JOSAN_SCHALTER, josanSchalterAn } from "./josanSchalter.js";
+ 
+diff --git a/src/modules/assistent/josanSchalter.js b/src/modules/assistent/josanSchalter.js
+index 08bf6d1b97..8d11695713 100644
+--- a/src/modules/assistent/josanSchalter.js
++++ b/src/modules/assistent/josanSchalter.js
+@@ -10,7 +10,7 @@
+ //  Le lecteur est injectable (`setJosanSchalterLeser`) pour les bancs : un banc
+ //  n'écrit jamais dans app_config, il pose un lecteur, mesure, et le rend.
+ // ============================================================
+-import { readFromKarte } from "../../data/backendFlag.js";
++import { readFromKarte } from "../../lib/schalterKarte.js";   // T40 B : lecteur pur, posé par backendFlag
+ 
+ /** Les interrupteurs de la fenêtre F5 (une clé par étape JA). */
+ export const JOSAN_SCHALTER = Object.freeze({
+diff --git a/src/modules/einsatzsteuerung/__tests__/u4-3-nur-die-matrix.test.js b/src/modules/einsatzsteuerung/__tests__/u4-3-nur-die-matrix.test.js
+index b934d46568..8b9667c4c5 100644
+--- a/src/modules/einsatzsteuerung/__tests__/u4-3-nur-die-matrix.test.js
++++ b/src/modules/einsatzsteuerung/__tests__/u4-3-nur-die-matrix.test.js
+@@ -223,7 +223,7 @@ describe("U4.3 — la garde structurelle : zéro réseau dans le module", () =>
+   const OHNE_NETZ = ["naehe", "NAEHE_BONUS", "plzVon", "ortVon"];
+ 
+   it("F14 · de lib/geo.js, le module n'importe que ce qui ne touche pas le réseau", () => {
+-    const zeilen = [...src.matchAll(/import\s*\{([^}]*)\}\s*from\s*["'][^"']*lib\/geo\.js["']/g)];
++    const zeilen = [...src.matchAll(/import\s*\{([^}]*)\}\s*from\s*["'][^"']*lib\/geo(?:Naehe)?\.js["']/g)];   // T40 B : geoNaehe.js = la proximité seule
+     const namen = zeilen.flatMap((m) => m[1].split(",").map((s) => s.trim()).filter(Boolean));
+     expect(namen.length).toBeGreaterThan(0);      // sinon l'assertion ne garde rien
+     for (const n of namen) expect(OHNE_NETZ).toContain(n);
+diff --git a/src/modules/einsatzsteuerung/logic.js b/src/modules/einsatzsteuerung/logic.js
+index 6987ccde4d..153eb51e84 100644
+--- a/src/modules/einsatzsteuerung/logic.js
++++ b/src/modules/einsatzsteuerung/logic.js
+@@ -43,13 +43,13 @@ import { zuverlaessigkeitWert } from "../notation/logic.js";
+ // elle ne deplace pas un seul chiffre.
+ import { GEWICHT, SCHEIN_GEWICHT, qualifikationFuer, naeheStufe, zuverlaessigkeitFuer } from "../../lib/planungsAssistent.js";
+ import { maByName, rateFor } from "../../lib/lohn.js";
+-import { NAEHE_BONUS } from "../../lib/geo.js";
++import { NAEHE_BONUS } from "../../lib/geoNaehe.js";
+ import { slug, namensSchluessel, gleicherName, arbzgHinweise } from "../../lib/format.js";
+ // S34 (05.09.2026) — la porte de confirmation, pour savoir ce qu'un départ
+ // laisse SANS PROMESSE. `weekEinsaetze` est le seul endroit qui pose
+ // `unbestaetigt` ; on le LIT, on ne le recalcule pas (loi du n°97).
+ import { weekEinsaetze } from "../../lib/woche.js";
+-import { schalterAn } from "../../data/backendFlag.js";   // P026-1 : interrupteur AUS de la porte
++import { schalterAn } from "../../lib/schalterKarte.js";   // P026-1 : interrupteur AUS de la porte (T40 B : lecteur pur, posé par backendFlag)
+ 
+ // Deux champs portent un nom, donc deux portent un identifiant. La
+ // convention de `weekEinsaetze` est reprise telle quelle : `abgerechnet`
+diff --git a/src/modules/fuhrpark/fuhrparkRein.js b/src/modules/fuhrpark/fuhrparkRein.js
+new file mode 100644
+index 0000000000..94948e0f65
+--- /dev/null
++++ b/src/modules/fuhrpark/fuhrparkRein.js
+@@ -0,0 +1,9 @@
++// ============================================================
++//  T40 · étape 5 (M3.t40e5, 13.11.2026, OUI M4 …zv0x) — LE NORMALISEUR PUR DE state:fuhrpark.
++//  Déplacé de fuhrpark/repository.js (LEER l.203, norm l.206) SANS changement : le repository l'importe,
++//  l'edge ks-schaetz-waechter aussi. Aucun import.
++// ============================================================
++export const LEER = { fahrzeuge: [], zuordnungen: [], einstellungen: {}, ereignisse: [], kfzKosten: [], versicherungen: [],
++  fuehrerscheine: {}, protokolle: [], dokumente: [], fahrzeugAnfragen: [] }; // Wortlaut 23.07
++/** Compat : les seeds P3 antérieurs stockaient un tableau nu de véhicules. */
++export const norm = (s) => Array.isArray(s) ? { ...LEER, fahrzeuge: s } : { ...LEER, ...(s || {}) };
+diff --git a/src/modules/fuhrpark/repository.js b/src/modules/fuhrpark/repository.js
+index f017b2d326..4a310d61b1 100644
+--- a/src/modules/fuhrpark/repository.js
++++ b/src/modules/fuhrpark/repository.js
+@@ -200,10 +200,10 @@ const uid = () =>
+     ? crypto.randomUUID()
+     : "fp-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
+ 
+-const LEER = { fahrzeuge: [], zuordnungen: [], einstellungen: {}, ereignisse: [], kfzKosten: [], versicherungen: [],
+-  fuehrerscheine: {}, protokolle: [], dokumente: [], fahrzeugAnfragen: [] }; // Wortlaut 23.07
+-/** Compat : les seeds P3 antérieurs stockaient un tableau nu de véhicules. */
+-const norm = (s) => Array.isArray(s) ? { ...LEER, fahrzeuge: s } : { ...LEER, ...(s || {}) };
++import { LEER, norm } from "./fuhrparkRein.js";   // T40 e5 (M3.t40e5, OUI M4 …zv0x) : le normaliseur pur de state:fuhrpark, partagé avec l'edge ks-schaetz-waechter
++//   ↳ déplacé vers ./fuhrparkRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuhrparkRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuhrparkRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+ 
+ // ============================================================
+ //  Backend KV — sidecar state:fuhrpark (source de lecture partout)
+diff --git a/src/modules/kraftstoff/fuelreqRein.js b/src/modules/kraftstoff/fuelreqRein.js
+new file mode 100644
+index 0000000000..cbd56cb8a0
+--- /dev/null
++++ b/src/modules/kraftstoff/fuelreqRein.js
+@@ -0,0 +1,79 @@
++// ============================================================
++//  T40 · étape 5 (M3.t40e5, 13.11.2026, OUI M4 …zv0x) — LES NORMALISEURS PURS DE state:fuelreq.
++//  Déplacés de kraftstoff/repository.js (norm l.115, leitstand l.1228, verbrauchRegeln l.1091,
++//  rueckzahlungAmVon / rueckzahlungStatusVon l.3257) SANS changement : le repository les importe, et
++//  l'edge ks-schaetz-waechter les importe aussi. Une seule source, aucun second calcul.
++//  AUCUN import du navigateur : seulement la règle (verbrauchSchaetzung.js, wegToleranz.js).
++//  Banc d'égalité avant/après : src/__tests__/t40/ks-normaliseurs-gleich.test.js.
++// ============================================================
++import { VERBRAUCH_SCHWELLE_STANDARD } from "./verbrauchSchaetzung.js";
++import { wegToleranzWert } from "./wegToleranz.js";
++
++export const LEER = { anfragen: [], transaktionen: [], belege: [], bewegungen: [], konten: {}, chats: [],
++  rueckzahlungen: [], lohnabzuege: [], belegverluste: [] };
++// 03.09.2026 · R15/A7 — un magasin abîmé ne fait plus exploser les portes (voir repository.js l.105).
++export const ALS_LISTE = (x) => (Array.isArray(x) ? x : []);
++export const LISTEN = ["anfragen", "transaktionen", "belege", "bewegungen", "chats",
++  "rueckzahlungen", "lohnabzuege", "belegverluste"];
++export const norm = (s) => {
++  const o = { ...LEER, ...(s && typeof s === "object" && !Array.isArray(s) ? s : {}) };
++  for (const k of LISTEN) o[k] = ALS_LISTE(o[k]);
++  o.konten = (o.konten && typeof o.konten === "object" && !Array.isArray(o.konten)) ? o.konten : {};
++  return o;
++};
++
++/** HOTFIX bureau ③ (11.11) — le jour où l'argent est REVENU (la réclamation
++ *  « erledigt » la plus récente), pour ranger la Rückgabe ; `null` sinon. */
++export function rueckzahlungAmVon(S, anfrageId) {
++  const am = ((S && S.rueckzahlungen) || []).filter((r) => r && r.anfrageId === anfrageId && r.status === "erledigt" && r.erledigtAm)
++    .map((r) => String(r.erledigtAm)).sort();
++  return am.length ? am[am.length - 1] : null;
++}
++
++export function rueckzahlungStatusVon(S, anfrageId) {
++  const rz = ((S && S.rueckzahlungen) || []).filter((r) => r && r.anfrageId === anfrageId);
++  if (rz.some((r) => r.status === "offen")) return "offen";
++  if (rz.some((r) => r.status === "erledigt")) return "erledigt";
++  return null;
++}
++
++/** Le modèle de lecture du Leitstand, sur un S DÉJÀ normalisé (corps de repository.leitstand). */
++export function leitstandAus(S) {
++  const txVon = new Map(S.transaktionen.map((t) => [t.anfrageId, t]));
++  // 04.09.2026 — la corbeille du Tankbeleg : le Leitstand ne montre pas ce qui a été retiré.
++  const belegVon = new Map(S.belege.filter((b) => !b.geloescht).map((b) => [b.transaktionId, b]));
++  const anfragen = S.anfragen.map((a) => {
++    const transaktion = txVon.get(a.id) || null;
++    return { ...a, transaktion, beleg: transaktion ? belegVon.get(transaktion.id) || null : null, rueckzahlungStatus: rueckzahlungStatusVon(S, a.id), rueckzahlungAm: rueckzahlungAmVon(S, a.id) };
++  });
++  // DEFAUT n248 — §4.3 : le Verlauf de la perte voyage avec le modèle de lecture.
++  return { anfragen, bewegungen: S.bewegungen, konten: S.konten || {}, chats: S.chats || [],
++    rueckzahlungen: S.rueckzahlungen || [], lohnabzuege: S.lohnabzuege || [],
++    belegverluste: S.belegverluste || [],
++    // 04.09.2026 — le Papierkorb voyage AVEC le modèle de lecture du gestionnaire.
++    tankbelegPapierkorb: (S.belege || [])
++      .filter((b) => b.geloescht)
++      .sort((a, b) => String(b.deletedAt || "").localeCompare(String(a.deletedAt || ""))) };
++}
++
++/** Les règles de l'alarme, sur un S DÉJÀ normalisé (corps de repository.verbrauchRegeln).
++ *  Weg-Toleranz (24.10) : `wegToleranzWert` est la seule autorité du défaut ; 0 réglé = 0 voulu (S151-7). */
++export function verbrauchRegelnAus(S) {
++  const r = S.verbrauchRegeln || {};
++  return { schwelleProzent: +r.schwelleProzent > 0 ? +r.schwelleProzent : VERBRAUCH_SCHWELLE_STANDARD,
++    wegToleranzProzent: wegToleranzWert(r),
++    wegToleranzVon: r.wegToleranzVon || null, wegToleranzAm: r.wegToleranzAm || null,
++    gesetztVon: r.gesetztVon || null, gesetztAm: r.gesetztAm || null };
++}
++
++// ---- Les véhicules de la Kraftstoff-Anfrage, backend « tables » (corps de repository.tablesFahrzeuge, l.2565) ----
++// 03.11.2026 (audit serveur) : l'enum fahrzeug_status = verfuegbar, unterwegs, werkstatt, stillgelegt.
++export const FAHRZEUG_AUSSER_DIENST = "stillgelegt";
++// Test final 09.08 — `tuev_bis` fait partie de la projection (l'avertissement TÜV de la Kraftstoff-Anfrage).
++export const FAHRZEUG_SPALTEN = "id,kennzeichen,typ,verbrauch_l_100km,status,aktueller_mitarbeiter_id,tuev_bis";
++export const fahrzeugZeileAus = (f) => ({
++  id: f.id, kennzeichen: f.kennzeichen, typ: f.typ,
++  verbrauch: f.verbrauch_l_100km, status: f.status,
++  mitarbeiterUuid: f.aktueller_mitarbeiter_id,
++  tuevBis: f.tuev_bis || null,
++});
+diff --git a/src/modules/kraftstoff/repository.js b/src/modules/kraftstoff/repository.js
+index 9d9c31374f..9e127e5e57 100644
+--- a/src/modules/kraftstoff/repository.js
++++ b/src/modules/kraftstoff/repository.js
+@@ -100,8 +100,8 @@ const erstStation = (tickets) => {
+   return "";
+ };
+ 
+-const LEER = { anfragen: [], transaktionen: [], belege: [], bewegungen: [], konten: {}, chats: [],
+-  rueckzahlungen: [], lohnabzuege: [], belegverluste: [] };
++import { LEER, ALS_LISTE, LISTEN, norm, rueckzahlungAmVon, rueckzahlungStatusVon, leitstandAus, verbrauchRegelnAus } from "./fuelreqRein.js";   // T40 e5 (M3.t40e5, OUI M4 …zv0x) : les normaliseurs purs de state:fuelreq, partagés avec l'edge ks-schaetz-waechter
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+ // 03.09.2026 · R15/A7 — UN MAGASIN ABÎMÉ FAISAIT EXPLOSER TOUTES LES PORTES.
+ // L'étalement `{...LEER, ...(s||{})}` ne remplaçait une collection que si elle
+ // était ABSENTE : un `state:fuelreq` dont `transaktionen` n'est pas un tableau
+@@ -109,15 +109,15 @@ const LEER = { anfragen: [], transaktionen: [], belege: [], bewegungen: [], kont
+ // normalisation et faisait lever `.map is not a function` à `uebersicht`,
+ // `leitstand`, `einreichen` — l'écran du Mitarbeiter tombait en blanc au lieu
+ // de montrer une liste vide. La panne doit se LIRE, pas exploser.
+-const ALS_LISTE = (x) => (Array.isArray(x) ? x : []);
+-const LISTEN = ["anfragen", "transaktionen", "belege", "bewegungen", "chats",
+-  "rueckzahlungen", "lohnabzuege", "belegverluste"];
+-const norm = (s) => {
+-  const o = { ...LEER, ...(s && typeof s === "object" && !Array.isArray(s) ? s : {}) };
+-  for (const k of LISTEN) o[k] = ALS_LISTE(o[k]);
+-  o.konten = (o.konten && typeof o.konten === "object" && !Array.isArray(o.konten)) ? o.konten : {};
+-  return o;
+-};   let fuelreqLesung = null; try { aufSchreiben(() => { fuelreqLesung = null; }); } catch { /* doublure de banc sans bus d'écritures */ } const seitherGeschrieben = (ab) => { try { return kuerzlichGeschrieben(FUELREQ_KEY, Date.now() - ab + 1); } catch { return true; } }; const fuelreqGeteilt = (lesen) => { const l = fuelreqLesung; if (l && !seitherGeschrieben(l.ab)) return l.p; const e = fuelreqLesung = { ab: Date.now(), p: null }; e.p = lesen(); const fertig = () => { if (fuelreqLesung === e) fuelreqLesung = null; }; Promise.resolve(e.p).then(fertig, fertig); return e.p; };   // K4-PERF-KRAFTSTOFF (30.10.2026) : les LECTURES PURES lancées dans le même tour (le Leitstand ouvre leitstand + verbrauchRegeln + doppelVersuche ensemble) partagent UNE lecture de state:fuelreq au lieu de trois — seulement TANT QU'ELLE EST EN VOL : rendue, elle est oubliée, et toute écriture de CE poste l'oublie aussi : achevée (`aufSchreiben`) ou seulement COMMENCÉE depuis son départ (`kuerzlichGeschrieben`) — la réponse d'une lecture partie avant l'écriture porte l'état d'avant (30.10, K4-ROT : une lecture gardée jusqu'au tour suivant rendait l'état d'AVANT l'écriture) ; les écritures lisent toujours par `sGet`
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++     let fuelreqLesung = null; try { aufSchreiben(() => { fuelreqLesung = null; }); } catch { /* doublure de banc sans bus d'écritures */ } const seitherGeschrieben = (ab) => { try { return kuerzlichGeschrieben(FUELREQ_KEY, Date.now() - ab + 1); } catch { return true; } }; const fuelreqGeteilt = (lesen) => { const l = fuelreqLesung; if (l && !seitherGeschrieben(l.ab)) return l.p; const e = fuelreqLesung = { ab: Date.now(), p: null }; e.p = lesen(); const fertig = () => { if (fuelreqLesung === e) fuelreqLesung = null; }; Promise.resolve(e.p).then(fertig, fertig); return e.p; };   // K4-PERF-KRAFTSTOFF (30.10.2026) : les LECTURES PURES lancées dans le même tour (le Leitstand ouvre leitstand + verbrauchRegeln + doppelVersuche ensemble) partagent UNE lecture de state:fuelreq au lieu de trois — seulement TANT QU'ELLE EST EN VOL : rendue, elle est oubliée, et toute écriture de CE poste l'oublie aussi : achevée (`aufSchreiben`) ou seulement COMMENCÉE depuis son départ (`kuerzlichGeschrieben`) — la réponse d'une lecture partie avant l'écriture porte l'état d'avant (30.10, K4-ROT : une lecture gardée jusqu'au tour suivant rendait l'état d'AVANT l'écriture) ; les écritures lisent toujours par `sGet`
+ 
+ // ------------------------------------------------------------
+ //  COUPURE SUR SALAIRE (Wortlaut 25.07, point 24)
+@@ -1090,20 +1090,20 @@ const kv = {
+    *  l estimation de la semaine. Absent = le defaut de la maison (20 %). */
+   async verbrauchRegeln() {
+     const S = norm(await fuelreqGeteilt(() => sGet(FUELREQ_KEY, null)));
+-    const r = S.verbrauchRegeln || {};
+-    return { schwelleProzent: +r.schwelleProzent > 0 ? +r.schwelleProzent : VERBRAUCH_SCHWELLE_STANDARD,
+-      // Weg-Toleranz (ordre du 24.10) : % ajouté au TRAJET dans le Vorschlag
+-      // (logic.js#betragVorschlag). `== null`, jamais `> 0` : un 0 réglé est
+-      // un 0 voulu (la formule d'hier), pas un retour au défaut (S151-7).
+-      // REVUE DU 24.10 (relève KW44) : UNE SEULE autorité pour ce défaut.
+-      // Ce lecteur jugeait `== null` seul : une valeur illisible dans le
+-      // magasin sortait en 0 (`+""`) ou en NaN (`+"zehn"`), et l'écran des
+-      // réglages, qui lit le champ NU pour son placeholder, montrait ce NaN
+-      // au Kraftstoff-Manager. `wegToleranzWert` est la règle — absente,
+-      // illisible ou négative → le défaut ; 0 réglé = 0 voulu (S151-7).
+-      wegToleranzProzent: wegToleranzWert(r),
+-      wegToleranzVon: r.wegToleranzVon || null, wegToleranzAm: r.wegToleranzAm || null,
+-      gesetztVon: r.gesetztVon || null, gesetztAm: r.gesetztAm || null };
++    return verbrauchRegelnAus(S);   // T40 e5 : corps déplacé vers fuelreqRein.js (Weg-Toleranz : wegToleranzWert, seule autorité)
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+   },
+ 
+   /** Le Kraftstoff-Manager regle le seuil : rien n est bloque pour l alarme
+@@ -1227,28 +1227,28 @@ const kv = {
+ 
+   async leitstand() {
+     const S = norm(await fuelreqGeteilt(() => sGet(FUELREQ_KEY, null)));
+-    const txVon = new Map(S.transaktionen.map((t) => [t.anfrageId, t]));
+-    // 04.09.2026 — la corbeille du Tankbeleg (voir `uebersicht`) : le Leitstand
+-    // ne montre pas ce qui a été retiré. Le Papierkorb a sa propre porte.
+-    const belegVon = new Map(S.belege.filter((b) => !b.geloescht).map((b) => [b.transaktionId, b]));
+-    const anfragen = S.anfragen.map((a) => {
+-      const transaktion = txVon.get(a.id) || null;
+-      return { ...a, transaktion, beleg: transaktion ? belegVon.get(transaktion.id) || null : null, rueckzahlungStatus: rueckzahlungStatusVon(S, a.id), rueckzahlungAm: rueckzahlungAmVon(S, a.id) }; // HOTFIX bureau ③ : le jour du remboursement range la Rückgabe · 27.10.2026 (défaut 4) : la réclamation voyage avec la carte — `belegFehlt` la lit
+-    });
+-    // DEFAUT n248 — §4.3 exige un VERLAUF de la perte (« qui, quand, pourquoi »).
+-    // Le Belegverlust s'ecrivait dans `belegverluste`, mais le modele de lecture
+-    // du Leitstand ne le rapportait pas : l'ecran n'avait aucun moyen de dire
+-    // autre chose que le drapeau booleen pose sur l'Anfrage.
+-    return { anfragen, bewegungen: S.bewegungen, konten: S.konten || {}, chats: S.chats || [],
+-      rueckzahlungen: S.rueckzahlungen || [], lohnabzuege: S.lohnabzuege || [],
+-      belegverluste: S.belegverluste || [],
+-      // 04.09.2026 — le Papierkorb voyage AVEC le modèle de lecture du
+-      // gestionnaire : une corbeille qu'il faut aller chercher ailleurs n'est
+-      // pas une corbeille, c'est un tiroir fermé (leçon de la ronde 7 sur les
+-      // portes sans écran).
+-      tankbelegPapierkorb: (S.belege || [])
+-        .filter((b) => b.geloescht)
+-        .sort((a, b) => String(b.deletedAt || "").localeCompare(String(a.deletedAt || ""))) };
++    return leitstandAus(S);   // T40 e5 : corps déplacé vers fuelreqRein.js
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+   },
+ 
+   /** Miroir de la RPC anfrage_annehmen : notiz OBLIGATOIRE, betrag fixé par
+@@ -2562,7 +2562,7 @@ async function rpcLeitstand(name, params, uuidNoetig) {
+   return data;
+ }
+ 
+-export const FAHRZEUG_AUSSER_DIENST = "stillgelegt"; export async function tablesFahrzeuge() {   // 03.11.2026 (audit serveur) : l'enum fahrzeug_status (20260717200000) = verfuegbar, unterwegs, werkstatt, stillgelegt ; « ausgemustert » n'existe pas (22P02 dès read_from.kraftstoff = tables) ; le chemin KV exclut « stillgelegt » — même règle ici (ligne neutre : registres LAUF 4)
++import { FAHRZEUG_AUSSER_DIENST, FAHRZEUG_SPALTEN, fahrzeugZeileAus } from "./fuelreqRein.js"; export { FAHRZEUG_AUSSER_DIENST }; export async function tablesFahrzeuge() {   // T40 e5 : constante, projection et forme des lignes dans fuelreqRein.js (partagées avec l'edge) ;   // 03.11.2026 (audit serveur) : l'enum fahrzeug_status (20260717200000) = verfuegbar, unterwegs, werkstatt, stillgelegt ; « ausgemustert » n'existe pas (22P02 dès read_from.kraftstoff = tables) ; le chemin KV exclut « stillgelegt » — même règle ici (ligne neutre : registres LAUF 4)
+   const supabase = await sb();
+   // Test final 09.08 — `tuev_bis` MANQUAIT à cette projection.
+   //
+@@ -2578,15 +2578,15 @@ export const FAHRZEUG_AUSSER_DIENST = "stillgelegt"; export async function table
+   // darf nicht genutzt/zugeordnet werden ». Le Fuhrpark savait ; le
+   // Kraftstoff, lui, ne recevait pas de quoi le dire.
+   const { data, error } = await supabase.from("fahrzeuge")
+-    .select("id,kennzeichen,typ,verbrauch_l_100km,status,aktueller_mitarbeiter_id,tuev_bis")
++    .select(FAHRZEUG_SPALTEN)
+     .neq("status", FAHRZEUG_AUSSER_DIENST).order("kennzeichen");
+   if (error) throw new Error("fahrzeuge: " + error.message);
+-  return (data || []).map((f) => ({
+-    id: f.id, kennzeichen: f.kennzeichen, typ: f.typ,
+-    verbrauch: f.verbrauch_l_100km, status: f.status,
+-    mitarbeiterUuid: f.aktueller_mitarbeiter_id,
+-    tuevBis: f.tuev_bis || null,
+-  }));
++  return (data || []).map(fahrzeugZeileAus);
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+ }
+ 
+ // ============================================================
+@@ -3254,18 +3254,18 @@ function freigabeKorrekturBewegung(S, tx, auszahlungNeu, maId, notiz, jetzt) {
+ // ------------------------------------------------------------
+ /** HOTFIX bureau ③ (11.11) — le jour où l'argent est REVENU (la réclamation
+  *  « erledigt » la plus récente), pour ranger la Rückgabe ; `null` sinon. */
+-function rueckzahlungAmVon(S, anfrageId) {
+-  const am = ((S && S.rueckzahlungen) || []).filter((r) => r && r.anfrageId === anfrageId && r.status === "erledigt" && r.erledigtAm)
+-    .map((r) => String(r.erledigtAm)).sort();
+-  return am.length ? am[am.length - 1] : null;
+-}
+-
+-function rueckzahlungStatusVon(S, anfrageId) {
+-  const rz = ((S && S.rueckzahlungen) || []).filter((r) => r && r.anfrageId === anfrageId);
+-  if (rz.some((r) => r.status === "offen")) return "offen";
+-  if (rz.some((r) => r.status === "erledigt")) return "erledigt";
+-  return null;
+-}
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
++//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+ 
+ async function belegGlockenZurueckziehen(S, anfrageId) {
+   try {
+diff --git a/src/modules/kraftstoff/schaetzLauf.js b/src/modules/kraftstoff/schaetzLauf.js
+new file mode 100644
+index 0000000000..b4d7636cb0
+--- /dev/null
++++ b/src/modules/kraftstoff/schaetzLauf.js
+@@ -0,0 +1,70 @@
++// ============================================================
++//  T40 · #6 (M2.t-serveur, 12.11.2026) — LA CLOCHE DE LA WOCHENSCHÄTZUNG, SANS NAVIGATEUR.
++//
++//  Le serveur doit poser la cloche « Kraftstoff über der Wochenschätzung » que pose aujourd'hui
++//  VerbrauchAlarm (VerbrauchWoche.jsx) quand un écran Kraftstoff est ouvert. RÈGLE NON RECOPIÉE
++//  (T40, Wortlaut l.6093 « une seule source, aucun second calcul ») : ce module n'appelle QUE
++//  verbrauchSchaetzung.js (wochenTage, aktuelleWoche, wochenVerbrauch, verbrauchAlarmGlocken) et
++//  wegToleranz.js — exactement les fonctions de l'écran.
++//
++//  Ce qu'il porte, c'est la COLLE de l'écran, rendue jouable hors React :
++//   ① alarmWochenWahl : la semaine du jour (Berlin) et la précédente, triées par lundi
++//     (VerbrauchAlarm : sortiertNachLundi → aktuelleWoche → slice(i-1, i+1)) ;
++//   ② verbrauchsWochen : le corps du useMemo de useVerbrauchsWochen (hooks.js) — mêmes défauts
++//     (unterkuenfte null sur lecture échouée, matrice {} absente, schwelle et Weg-Toleranz LUES) ;
++//   ③ schaetzLauf({ quellen, heuteIsoTag }) : lit les sources (fonctions async données par
++//     l'appelant : l'edge les lie au magasin, le banc à un monde inventé), puis ① ② et
++//     verbrauchAlarmGlocken. Rend { lot, jeWoche, ohneId } — l'entrée EXACTE de
++//     public.ks_schaetz_glocken_fuehren (migration 20261112402140).
++//  Une source qui MANQUE (null / erreur) → AUCUNE sortie (`bereit: false`) : comme l'écran, on
++//  n'émet ni ne retire rien avant la lecture (un soll vide sur une source absente retirerait la
++//  cloche d'un dépassement vrai). Seule l'Unterkunft peut manquer (le lit du soir : domicile).
++//  Banc d'égalité avec l'écran : src/__tests__/t40/ks-schaetz-lauf-gleich.test.js.
++// ============================================================
++import { wochenTage, aktuelleWoche, wochenVerbrauch, verbrauchAlarmGlocken } from "./verbrauchSchaetzung.js";
++import { wegToleranzWert } from "./wegToleranz.js";
++
++/** ① les semaines que VerbrauchAlarm regarde. */
++export function alarmWochenWahl(weeks = [], heuteIsoTag = "") {
++  const sortiert = [...(weeks || [])]
++    .filter((w) => w && wochenTage(w).length)
++    .sort((a, b) => wochenTage(a)[0].localeCompare(wochenTage(b)[0]));
++  const j = aktuelleWoche(sortiert, heuteIsoTag);
++  if (!j) return [];
++  const i = sortiert.indexOf(j);
++  return sortiert.slice(Math.max(0, i - 1), i + 1);
++}
++
++/** ② le calcul de useVerbrauchsWochen, une fois les sources lues. */
++export function verbrauchsWochen({ weeks = [], mitarbeiter = [], preisEurL = null, anfragen = [],
++  matrix = null, unterkuenfte = null, fahrzeuge = [], regeln = null } = {}) {
++  const schwelleProzent = regeln ? regeln.schwelleProzent : null;
++  const wegToleranzProzent = regeln ? wegToleranzWert(regeln) : 0;
++  return (weeks || []).filter(Boolean).map((week) => wochenVerbrauch({
++    week, mitarbeiter, unterkuenfte: Array.isArray(unterkuenfte) ? unterkuenfte : null, matrix: matrix || {},
++    fahrzeuge, preisEurL, anfragen, schwelleProzent, wegToleranzProzent,
++  }));
++}
++
++const lies = async (f) => { try { return { ok: true, v: await f() }; } catch (e) { return { ok: false, fehler: String((e && e.message) || e) }; } };
++
++/** ③ un passage du gardien. `quellen` : { weeks, mitarbeiter, preisEurL, anfragen, matrix, unterkuenfte,
++ *  fahrzeuge, regeln }, chacune une fonction async. */
++export async function schaetzLauf({ quellen, heuteIsoTag } = {}) {
++  if (!quellen || !/^\d{4}-\d{2}-\d{2}$/.test(String(heuteIsoTag || ""))) throw new Error("T40: schaetzLauf braucht quellen und heuteIsoTag (AAAA-MM-JJ)");
++  const namen = ["weeks", "mitarbeiter", "preisEurL", "anfragen", "matrix", "unterkuenfte", "fahrzeuge", "regeln"];
++  const r = {};
++  for (const n of namen) r[n] = await lies(quellen[n]);
++  // comme `bereit` de useVerbrauchsWochen : une LECTURE échouée bloque (sauf l'Unterkunft), et les Anfragen
++  // doivent être là (`liste != null`) ; une valeur vide lue reprend le défaut de l'écran ({} / [] / null).
++  const fehlt = namen.filter((n) => n !== "unterkuenfte" && !r[n].ok);
++  if (r.anfragen.ok && r.anfragen.v == null) fehlt.push("anfragen");
++  if (fehlt.length) return { bereit: false, fehlt, lot: [], jeWoche: [], ohneId: 0 };
++  const wochenListe = alarmWochenWahl(r.weeks.v || [], heuteIsoTag);
++  const wochen = verbrauchsWochen({
++    weeks: wochenListe, mitarbeiter: r.mitarbeiter.v || [], preisEurL: r.preisEurL.v ?? null, anfragen: r.anfragen.v,
++    matrix: r.matrix.v || {}, unterkuenfte: r.unterkuenfte.ok ? r.unterkuenfte.v : null, fahrzeuge: r.fahrzeuge.v || [], regeln: r.regeln.v || null,
++  });
++  const g = verbrauchAlarmGlocken(wochen);
++  return { bereit: true, wochen: wochenListe.map((w) => w.tag), ...g };
++}
+diff --git a/src/modules/kraftstoff/schaetzNahe.js b/src/modules/kraftstoff/schaetzNahe.js
+new file mode 100644
+index 0000000000..00a34e9dad
+--- /dev/null
++++ b/src/modules/kraftstoff/schaetzNahe.js
+@@ -0,0 +1,20 @@
++// ============================================================
++//  T40 · étape 5 (M3.t40e5, 13.11.2026) — LES SEMAINES PROCHES, PUR. Déplacé de schaetzQuellen.js (l.26-39) sans
++//  changement : schaetzQuellen.js (référence navigateur) et l'edge ks-schaetz-waechter l'importent tous deux.
++// ============================================================
++import { tagEnde } from "../../lib/ladeplan.js";
++
++const TAG = 86400000;
++
++/** Les tags de l'index dont la semaine finit entre heute−21 j et heute+7 j (un tag illisible est gardé). */
++export function nahe(idx, heuteIsoTag) {
++  const h = Date.parse(`${heuteIsoTag}T12:00:00Z`);
++  const vu = new Set(), aus = [];
++  for (const t of idx || []) {
++    if (vu.has(t)) continue;
++    vu.add(t);
++    const e = tagEnde(t);
++    if (!e || (e.getTime() >= h - 21 * TAG && e.getTime() <= h + 7 * TAG)) aus.push(t);
++  }
++  return aus;
++}
+diff --git a/src/modules/kraftstoff/schaetzQuellen.js b/src/modules/kraftstoff/schaetzQuellen.js
+new file mode 100644
+index 0000000000..6fdb40557c
+--- /dev/null
++++ b/src/modules/kraftstoff/schaetzQuellen.js
+@@ -0,0 +1,60 @@
++// ============================================================
++//  T40 · #6 (M2.t-serveur, 12.11.2026) — LES SOURCES DU GARDIEN, LUES PAR LES MÊMES PORTES QUE L'ÉCRAN.
++//  schaetzLauf (schaetzLauf.js) reçoit des fonctions ; ici, chacune appelle la porte que l'écran ou l'app
++//  appellent DÉJÀ — aucune lecture parallèle, aucun second normaliseur :
++//   weeks        : planungRepository.listWeeks() → les tags proches d'aujourd'hui → wochenLesen(tags)
++//                  (App.jsx : listWeeks → wochenFenster → wochenLesen). Le gardien ne regarde que la semaine du
++//                  jour et la précédente : il lit les tags qui finissent entre J−21 et J+7 (largement assez,
++//                  alarmWochenWahl choisit ensuite exactement comme VerbrauchAlarm) ;
++//   mitarbeiter  : normSd(stammdatenLesen()).mitarbeiter            (App : data.stammdaten.mitarbeiter)
++//   preisEurL    : +normSd(stammdatenLesen()).preis || null         (App.jsx l.15059, mot pour mot)
++//   anfragen     : kraftstoffRepository.leitstand().anfragen         (useLeitstand → VerbrauchAlarm lt.anfragen)
++//   regeln       : kraftstoffRepository.verbrauchRegeln()            (useVerbrauchsWochen, VERBRAUCH_REGELN_QK)
++//   fahrzeuge    : kraftstoffRepository.fahrzeuge()                  (useFahrzeuge)
++//   matrix       : distanzRepository.lesen()                         (DISTANZ_QK)
++//   unterkuenfte : unterkunftRepository.liste()                      (UNTERKUNFT_QK)
++//  Dans l'edge, ces portes lisent le magasin par la clé service (supabase/functions/ks-schaetz-waechter).
++// ============================================================
++import { planungRepository, wochenLesen } from "../../data/repositories/planung.js";
++import { stammdatenLesen } from "../../lib/lohnsaetze.js";
++import { normSd } from "../../lib/lohn.js";
++import { tagEnde } from "../../lib/ladeplan.js";
++import { kraftstoffRepository } from "./repository.js";
++import { distanzRepository } from "../einsatzsteuerung/repository.js";
++import { unterkunftRepository } from "../unterkunft/repository.js";
++
++import { nahe } from "./schaetzNahe.js"; export { nahe };   // T40 e5 : déplacé (pur), partagé avec l'edge
++
++//   ↳ déplacé vers ./schaetzNahe.js (T40 e5)
++//   ↳ déplacé vers ./schaetzNahe.js (T40 e5)
++//   ↳ déplacé vers ./schaetzNahe.js (T40 e5)
++//   ↳ déplacé vers ./schaetzNahe.js (T40 e5)
++//   ↳ déplacé vers ./schaetzNahe.js (T40 e5)
++//   ↳ déplacé vers ./schaetzNahe.js (T40 e5)
++//   ↳ déplacé vers ./schaetzNahe.js (T40 e5)
++//   ↳ déplacé vers ./schaetzNahe.js (T40 e5)
++//   ↳ déplacé vers ./schaetzNahe.js (T40 e5)
++//   ↳ déplacé vers ./schaetzNahe.js (T40 e5)
++//   ↳ déplacé vers ./schaetzNahe.js (T40 e5)
++//   ↳ déplacé vers ./schaetzNahe.js (T40 e5)
++
++export function schaetzQuellen(heuteIsoTag) {
++  let sd = null;
++  const stamm = async () => (sd ||= normSd(await stammdatenLesen()));
++  let lt = null;
++  const leitstand = async () => (lt ||= await kraftstoffRepository.leitstand());
++  return {
++    weeks: async () => {
++      const idx = await planungRepository.listWeeks();
++      if (idx == null) throw new Error("plan:index nicht lesbar");
++      return (await wochenLesen(nahe(idx, heuteIsoTag), { werfen: true })).filter(Boolean);
++    },
++    mitarbeiter: async () => (await stamm()).mitarbeiter,
++    preisEurL: async () => +((await stamm()) || {}).preis || null,
++    anfragen: async () => (await leitstand()).anfragen,
++    regeln: () => kraftstoffRepository.verbrauchRegeln(),
++    fahrzeuge: () => kraftstoffRepository.fahrzeuge(),
++    matrix: () => distanzRepository.lesen(),
++    unterkuenfte: () => unterkunftRepository.liste(),
++  };
++}
+diff --git a/src/modules/lohn/__tests__/lohn1-n1-n2-feiertag-vertrag-und-verlauf.test.js b/src/modules/lohn/__tests__/lohn1-n1-n2-feiertag-vertrag-und-verlauf.test.js
+index 64c42cc896..e7facb1701 100644
+--- a/src/modules/lohn/__tests__/lohn1-n1-n2-feiertag-vertrag-und-verlauf.test.js
++++ b/src/modules/lohn/__tests__/lohn1-n1-n2-feiertag-vertrag-und-verlauf.test.js
+@@ -3,7 +3,7 @@
+ // N2 : `kategorienVerlauf` ne découvrait pas les fériés CALCULÉS (la liste de la maison s'arrête à 2026).
+ import { describe, it, expect, beforeEach, vi } from "vitest";
+ const schalter = vi.hoisted(() => ({ an: {} }));
+-vi.mock("../../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (d) => schalter.an[d] === true }));
++vi.mock("../../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (d) => schalter.an[d] === true })); vi.mock("../../../lib/schalterKarte.js", async (orig) => ({ ...(await orig()), schalterAn: (d) => schalter.an[d] === true }));   // T40 B : nachweis lit le lecteur pur
+ const { normSd } = await import("../../../lib/lohn.js");
+ const { kategorienAusDaten, kategorienVerlauf, NACHWEIS_FEIERTAG_VERTRAG_AM_SCHALTER, NACHWEIS_VERLAUF_FEIERTAGE_SCHALTER } = await import("../nachweis.js");
+ 
+diff --git a/src/modules/lohn/bestaetigtRichter.js b/src/modules/lohn/bestaetigtRichter.js
+index a5e7886cee..54c1f5e73b 100644
+--- a/src/modules/lohn/bestaetigtRichter.js
++++ b/src/modules/lohn/bestaetigtRichter.js
+@@ -12,7 +12,7 @@
+ //  normalisées que la porte. AUS : la paie d'aujourd'hui, mot pour mot.
+ //  `zweiRichterAbweichung` NOMME l'écart restant (Prüfassistent), quelle que soit la position.
+ // ============================================================
+-import { schalterAn } from "../../data/backendFlag.js";
++import { schalterAn } from "../../lib/schalterKarte.js";
+ import { schluesselKarteNormalisieren } from "../../lib/format.js";
+ import { statusWirkung } from "../../lib/lohn.js";
+ import * as wocheLib from "../../lib/woche.js";
+diff --git a/src/modules/lohn/minijobMindest.js b/src/modules/lohn/minijobMindest.js
+index 81d00dcba5..adcd5cf0dc 100644
+--- a/src/modules/lohn/minijobMindest.js
++++ b/src/modules/lohn/minijobMindest.js
+@@ -12,7 +12,7 @@
+ //  AN  : le Minijob a le plancher comme les autres, aux mêmes conditions (jour ≥ 09.11.2026, Schicht
+ //        de chantier, ni Ausfall ni Sonderfall ni décompte du Lohnmanager).
+ // ============================================================
+-import { schalterAn } from "../../data/backendFlag.js";
++import { schalterAn } from "../../lib/schalterKarte.js";
+ 
+ export const MINIJOB_BAUSTELLE_MINDEST_SCHALTER = "lohn:minijob_baustelle_mindest";
+ var MINIJOB_BAUSTELLE_MINDEST;   // undefined = la carte app_config ; true/false = forcé par un banc
+diff --git a/src/modules/lohn/nachweis.js b/src/modules/lohn/nachweis.js
+index 89c9cabc93..a2607a1996 100644
+--- a/src/modules/lohn/nachweis.js
++++ b/src/modules/lohn/nachweis.js
+@@ -31,7 +31,7 @@ import { dayDate, isoDay, berlinTag } from "../../lib/dates.js";
+ import { gleicherName, euro } from "../../lib/format.js"; import { krankVerdraengtUrlaub, urlaubUnbezahlt, abwesenheitInKraft } from "../abwesenheit/regeln.js"; import { urlaubStundensatz, urlaubsentgelt13Wochen } from "./urlaubsentgelt.js"; import { mindestJeTag, mindestZeileIstBuero } from "./logic.js"; // 22.10 : le plancher de 8 h — la MÊME règle que la paie, jamais recopiée
+ import { statusWirkung, feiertageFuerJahr, prozentSatz, rateFor, zuschlaegeFuer, maByName, lohnStamm, satzHerkunft, kategorienLohn, grundlohnAm, geldLinie, zuschlagPflicht, istEinsatz, ZUSCHLAG_DEF, zuschlagAusserKraftAm, regelStichtag, VMA_DEF, vmaRegelAm, vmaTagesSatz, vmaMonatLinie, konstatOffen, UEZ_TYP, zuschlagBasisAm } from "../../lib/lohn.js";
+ import { funktionsCode, funktionsLabel, funktionAnzeige, funktionenTeilen, abrechnungsCode, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie } from "../../lib/funktionen.js";
+-import { absenzBezahlt, maVertragAm, vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat, upRegelNeu, istVollzeit, zuschlagVertragGesperrt, vmaVertragErlaubt } from "../../lib/vertrag.js"; import { schalterAn as nwSchalterAn } from "../../data/backendFlag.js"; export const NACHWEIS_FEIERTAG_VERTRAG_AM_SCHALTER = "lohn:nachweis_feiertag_vertrag_am", NACHWEIS_VERLAUF_FEIERTAGE_SCHALTER = "lohn:nachweis_verlauf_feiertage_berechnet"; const nwSchalter = (k) => { try { return nwSchalterAn(k) === true; } catch { return false; } };   /* c-lohn1 11.11.2026 : N1 / N2, interrupteurs AUS (paie) */
++import { absenzBezahlt, maVertragAm, vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat, upRegelNeu, istVollzeit, zuschlagVertragGesperrt, vmaVertragErlaubt } from "../../lib/vertrag.js"; import { schalterAn as nwSchalterAn } from "../../lib/schalterKarte.js"; export const NACHWEIS_FEIERTAG_VERTRAG_AM_SCHALTER = "lohn:nachweis_feiertag_vertrag_am", NACHWEIS_VERLAUF_FEIERTAGE_SCHALTER = "lohn:nachweis_verlauf_feiertage_berechnet"; const nwSchalter = (k) => { try { return nwSchalterAn(k) === true; } catch { return false; } };   /* c-lohn1 11.11.2026 : N1 / N2, interrupteurs AUS (paie) */
+ // Z3 (clause 226) — la porte de lecture du Zeitbefund. Pure : ni magasin, ni
+ // réseau ; le Nachweis reste aussi calculable hors app qu'auparavant.
+ import { festsatzMerken, festsatzAufteilen, festsatzZeileAn } from "./nachweisFestsatz.js"; import { azkAuszahlungFuer, azkBrauchtGuthaben, azkGuthabenAusJournal } from "./azkAuszahlungRegel.js"; import { istBueroName, istBuero } from "../../lib/einsatzbereich.js"; import { lnAbgleichGilt } from "../../lib/lnAbgleich.js"; import { azkFolgemonat, azkFolgemonatGeld, azkSchlussauszahlung } from "./azkFolgemonat.js";   /* 04.11.2026 · LN-ABGLEICH */ import { azkEntscheidAnwenden, entscheidAbschliessen } from "./azkMonatsentscheidRegel.js";   /* 05.11.2026 · AZK-Monatsentscheid des Lohnmanagers */ import { karteOder } from "../zeitbefund/leser.js"; import { azkImKontoGilt, minijobDeckelGilt, minijobDeckeln, minijobGrenze, vmaAussendienstZeilen, vmaAussendienstSumme, vmaAussendienstBueroZeilen } from "../../lib/lnOptimierung.js"; /* 09.11.2026 · LN-OPTIMIERUNG ① ② ⑦ */ import { azkEinstellungAm, azkStartpunkte, azkMerkmale, azkEinstellungenFuer, azkStandardReferenz } from "./azkEinstellungenRegel.js";   // 30.10.2026 · K1-AZK : les réglages de l'AZK (Soll, Startsaldo, Grenzen), « gültig ab » — sans ligne, rien ne change
+diff --git a/src/modules/lohn/nachweisFestsatz.js b/src/modules/lohn/nachweisFestsatz.js
+index 221ed1fab6..8b57abe738 100644
+--- a/src/modules/lohn/nachweisFestsatz.js
++++ b/src/modules/lohn/nachweisFestsatz.js
+@@ -21,7 +21,7 @@
+ //  docs/schalter/lohn-nachweis-festsatz-zeile.md. AUS : octet pour octet
+ //  comme avant (aucun champ neuf).
+ // ============================================================
+-import { schalterAn } from "../../data/backendFlag.js";
++import { schalterAn } from "../../lib/schalterKarte.js";
+ import { geldLinie } from "../../lib/lohn.js";
+ 
+ export const NACHWEIS_FESTSATZ_SCHALTER = "lohn_nachweis_festsatz_zeile";
+diff --git a/src/modules/notation/logic.js b/src/modules/notation/logic.js
+index fad1d9c14a..fc8178fc06 100644
+--- a/src/modules/notation/logic.js
++++ b/src/modules/notation/logic.js
+@@ -17,7 +17,7 @@
+ //      qu'une note trop douce.
+ // ============================================================
+ import { clean } from "../../lib/format.js"; import { berlinTag } from "../../lib/dates.js";   // mod-notation 1111 ① : le mois d'un point est celui de Berlin
+-import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; import { schalterAn } from "../../data/backendFlag.js";   // W4 · 27.10.2026 : droits nommés (role_permissions) ; AUDIT2-1113 A2-gestes-08 : schalterAn
++import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; import { schalterAn } from "../../lib/schalterKarte.js";   // W4 · 27.10.2026 : droits nommés (role_permissions) ; AUDIT2-1113 A2-gestes-08 : schalterAn
+ 
+ export const NOTE_START = 100;
+ 
+diff --git a/src/modules/unterkunft/logic.js b/src/modules/unterkunft/logic.js
+index 32995c4ad4..2799d5a44f 100644
+--- a/src/modules/unterkunft/logic.js
++++ b/src/modules/unterkunft/logic.js
+@@ -20,7 +20,7 @@ import { tt } from "../../i18n.js";
+ // 24.09.2026 · n°453 — `berlinDatum` : le titre d'une cloche dit la DATE,
+ // jamais un compte à rebours. Voir le pavé devant `vertragGlockeTitel`.
+ import { isoDay, heuteIso, berlinDatum } from "../../lib/dates.js";
+-import { naehe } from "../../lib/geo.js";
++import { naehe } from "../../lib/geoNaehe.js";
+ 
+ /* ------------------------------------------------------------
+  *  BUGS-947 · S196 — UN NOMBRE ALLEMAND SE LIT AVEC UN ANALYSEUR,
+diff --git a/src/modules/verwaltung/plansperreFunktion.js b/src/modules/verwaltung/plansperreFunktion.js
+index 27ea2403b8..db799fda59 100644
+--- a/src/modules/verwaltung/plansperreFunktion.js
++++ b/src/modules/verwaltung/plansperreFunktion.js
+@@ -44,7 +44,7 @@
+ //  ici (« Pflicht » ferme toutes les fonctions ; Bahnarzt / Psycho exemptent
+ //  Helfer, BAE, SAS — décision du 10.11, pflichtAusnahme.js).
+ // ============================================================
+-import { readFromKarte } from "../../data/backendFlag.js";
++import { readFromKarte } from "../../lib/schalterKarte.js";   // T40 B : lecteur pur, posé par backendFlag
+ import { funktionsCode } from "../../lib/funktionen.js";
+ import { istPflichtAusnahmeTyp, istAusgenommeneFunktion } from "./pflichtAusnahme.js";
+ import { serverTyp } from "./medizinUrteil.js";
+diff --git a/src/modules/verwaltung/pruefungNachAenderung.js b/src/modules/verwaltung/pruefungNachAenderung.js
+index 53e12b88e9..38a62316a6 100644
+--- a/src/modules/verwaltung/pruefungNachAenderung.js
++++ b/src/modules/verwaltung/pruefungNachAenderung.js
+@@ -10,7 +10,7 @@
+ //  Absent ou toute autre valeur : AUS, la prod à l'octet (aucun champ écrit,
+ //  aucun champ lu). Fiche : docs/schalter/verwaltung-pruefung-nach-aenderung.md
+ // ============================================================
+-import { schalterAn } from "../../data/backendFlag.js";
++import { schalterAn } from "../../lib/schalterKarte.js";
+ 
+ export const PRUEFUNG_NACH_AENDERUNG_SCHALTER = "verwaltung:pruefung_nach_aenderung";
+ 
+diff --git a/src/modules/verwaltung/sipo425.js b/src/modules/verwaltung/sipo425.js
+index c306fd7d06..3e101606d5 100644
+--- a/src/modules/verwaltung/sipo425.js
++++ b/src/modules/verwaltung/sipo425.js
+@@ -19,7 +19,7 @@
+ //  Interrupteur read_from["funktion.sipo_425"] = "ein" (absent = AUS = comme
+ //  avant, byte-gleich). Fiche : docs/schalter/funktion-sipo-425.md.
+ // ============================================================
+-import { readFromKarte } from "../../data/backendFlag.js";
++import { readFromKarte } from "../../lib/schalterKarte.js";   // T40 B : lecteur pur, posé par backendFlag
+ import { funktionsCode, funktionsLabel } from "../../lib/funktionen.js";
+ 
+ export const SIPO_CODE = "100";
+diff --git a/supabase/functions/ks-schaetz-waechter/index.ts b/supabase/functions/ks-schaetz-waechter/index.ts
+new file mode 100644
+index 0000000000..fb5f1d3238
+--- /dev/null
++++ b/supabase/functions/ks-schaetz-waechter/index.ts
+@@ -0,0 +1,61 @@
++// Edge Function "ks-schaetz-waechter" — T40 étape 5 (M3.t40e5, 13.11.2026).
++// La cloche « Kraftstoff über der Wochenschätzung » posée par le SERVEUR, plus seulement par l'écran.
++//  · kern.js         : la porte (read_from["kraftstoff:alarm_server"] lu d'abord ; AUS → rien d'autre lu, rien écrit) ;
++//  · serverQuellen.js : les 8 sources, relues selon le MÊME interrupteur que l'app, normaliseurs de l'app importés ;
++//  · schaetzLauf.js  : la colle de l'écran ; public.ks_schaetz_glocken_fuehren (402140) : l'écriture, une fois.
++// Bancs : src/__tests__/t40/ks-schaetz-waechter-tor-pglite.test.js, -kv-gleich-pglite, -gleich-pglite (égalité avec l'écran sur PGlite).
++// DÉCLARÉ : planung=tables (et planung absente = TEAM_STANDARD) n'est pas branché : la source lève, rien n'est écrit.
++// PAS D'HORLOGE NI DE HMAC ici (étape 6, pas commencée, NON de M4 pour l'instant). En attendant, seul un appel portant
++// la clé service (Authorization: Bearer <SUPABASE_SERVICE_ROLE_KEY>, injectée par la plateforme) est servi ; sinon 401.
++// DÉPLOIEMENT : M4 seulement, staging d'abord. Jamais par le lot.
++// Env (injectés par la plateforme, aucun secret dans le dépôt) : SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY.
++
++import { createClient } from "npm:@supabase/supabase-js@2";
++import { waechterLauf, berlinTag, FUNKTION_VERSION } from "./kern.js";
++import { serverQuellen } from "./serverQuellen.js";
++import { schaetzLauf } from "../../../src/modules/kraftstoff/schaetzLauf.js";
++import { FAHRZEUG_SPALTEN, FAHRZEUG_AUSSER_DIENST } from "../../../src/modules/kraftstoff/fuelreqRein.js";
++
++Deno.serve(async (req: Request) => {
++  if (req.method !== "POST") return new Response("Method Not Allowed", { status: 405 });
++  const url = Deno.env.get("SUPABASE_URL") || "";
++  const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
++  if (!url || !key) return Response.json({ fehler: "env fehlt" }, { status: 500 });
++  if ((req.headers.get("authorization") || "") !== `Bearer ${key}`) return new Response("Unauthorized", { status: 401 });
++  const sb = createClient(url, key, { auth: { persistSession: false } });
++  const db = {
++    appState: async (k: string) => {
++      const { data, error } = await sb.from("app_state").select("value").eq("key", k).maybeSingle();
++      if (error) throw new Error("app_state: " + error.message);
++      return data ? data.value : null;
++    },
++    tuer: async (keys: string[]) => {
++      const { data, error } = await sb.rpc("kv_tabellen_lesen", { p_keys: keys });
++      return error ? null : data;
++    },
++    fahrzeugeZeilen: async () => {
++      const { data, error } = await sb.from("fahrzeuge").select(FAHRZEUG_SPALTEN).neq("status", FAHRZEUG_AUSSER_DIENST).order("kennzeichen");
++      if (error) throw new Error("fahrzeuge: " + error.message);
++      return data || [];
++    },
++  };
++  const karteLesen = async () => {
++    const { data, error } = await sb.from("app_config").select("value").eq("key", "read_from").maybeSingle();
++    if (error) throw error;
++    return data ? data.value : {};
++  };
++  const fuehren = async (p: unknown) => {
++    const { data, error } = await sb.rpc("ks_schaetz_glocken_fuehren", { p });
++    if (error) throw new Error("ks_schaetz_glocken_fuehren: " + error.message);
++    return data;
++  };
++  try {
++    const r = await waechterLauf({
++      karteLesen, lauf: schaetzLauf, fuehren, heuteIsoTag: berlinTag(),
++      quellenBauen: ({ karte, heuteIsoTag }: { karte: Record<string, unknown>; heuteIsoTag: string }) => serverQuellen({ db, karte, heuteIsoTag }),
++    });
++    return Response.json({ version: FUNKTION_VERSION, ...r });
++  } catch (e) {
++    return Response.json({ version: FUNKTION_VERSION, fehler: String((e as Error)?.message || e) }, { status: 500 });
++  }
++});
+diff --git a/supabase/functions/ks-schaetz-waechter/kern.js b/supabase/functions/ks-schaetz-waechter/kern.js
+new file mode 100644
+index 0000000000..9d67cd2d32
+--- /dev/null
++++ b/supabase/functions/ks-schaetz-waechter/kern.js
+@@ -0,0 +1,46 @@
++// ============================================================
++//  T40 · étape 5 (M3.t40e5, 13.11.2026) — LE NOYAU DU GARDIEN SERVEUR « ks-schaetz-waechter ».
++//  JS pur, SANS import : le même fichier est chargé par l'edge (Deno, index.ts) et par le banc (vitest + PGlite).
++//
++//  ① L'INTERRUPTEUR D'ABORD. `app_config.read_from` est lu AU MOMENT de l'exécution, et c'est la SEULE lecture
++//     tant que `read_from["kraftstoff:alarm_server"]` ne vaut pas exactement "an" (même contrat que
++//     backendFlag.schalterAn / schalterKarte.schalterAn : une carte illisible = {} = AUS). Sous AUS : rien d'autre
++//     n'est lu, rien n'est écrit, la réponse est { aus: true } — l'écran pose la cloche comme aujourd'hui.
++//  ② SOUS AN : les sources sont bâties par `quellenBauen({ karte, heuteIsoTag })` (chaque source relue selon le MÊME
++//     interrupteur de domaine que l'app, `karte` en main), puis `lauf` (= schaetzLauf.js, la colle de l'écran) et
++//     `fuehren` (= rpc public.ks_schaetz_glocken_fuehren, migration 20261112402140, qui relit l'interrupteur).
++//     Une source qui manque → AUCUNE écriture (comme l'écran : `bereit: false`).
++//  ÉTAT 13.11 : les 8 sources sont branchées (serverQuellen.js, OUI M4 …zv0x) ; planung=tables ne l'est pas (la source lève).
++//  Sans `quellenBauen`, sous AN, le gardien rend { aus: false, bereit: false } et n'écrit RIEN.
++//  Pas d'horloge, pas de HMAC ici : étape 6 (pg_cron + HMAC, migration réservée 20261113431430), pas commencée.
++// ============================================================
++export const SCHALTER = "kraftstoff:alarm_server";
++export const FUNKTION_VERSION = "ks-schaetz-waechter 2026-11-13.1 (8 sources ; planung=tables non branché)";
++
++/** La carte telle que l'app la voit : un objet, sinon {} (illisible = AUS). */
++export function karteNorm(k) {
++  return k && typeof k === "object" && !Array.isArray(k) ? k : {};
++}
++
++/** Même contrat que schalterAn(SCHALTER) dans l'app : vrai seulement si la carte dit « an ». */
++export function alarmServerAn(karte) {
++  return karteNorm(karte)[SCHALTER] === "an";
++}
++
++/** Un passage. `karteLesen` : () => carte (lecture de app_config.read_from). Le reste n'est appelé que sous AN. */
++export async function waechterLauf({ karteLesen, quellenBauen = null, lauf = null, fuehren = null, heuteIsoTag = "" } = {}) {
++  let karte;
++  try { karte = karteNorm(await karteLesen()); } catch { return { aus: true, grund: "read_from nicht lesbar" }; }
++  if (!alarmServerAn(karte)) return { aus: true };
++  if (typeof quellenBauen !== "function" || typeof lauf !== "function" || typeof fuehren !== "function") {
++    return { aus: false, bereit: false, grund: "T40 e5 : Quellen nicht angeschlossen" };
++  }
++  const r = await lauf({ quellen: quellenBauen({ karte, heuteIsoTag }), heuteIsoTag });
++  if (!r || !r.bereit) return { aus: false, bereit: false, fehlt: (r && r.fehlt) || null };
++  return { aus: false, bereit: true, wochen: r.wochen || [], ergebnis: await fuehren({ lot: r.lot, jeWoche: r.jeWoche }) };
++}
++
++/** Le jour de Berlin (AAAA-MM-JJ) d'un instant : la semaine du jour est celle de l'écran à Berlin. */
++export function berlinTag(jetzt = new Date()) {
++  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(jetzt);
++}
+diff --git a/supabase/functions/ks-schaetz-waechter/kvQuelle.js b/supabase/functions/ks-schaetz-waechter/kvQuelle.js
+new file mode 100644
+index 0000000000..bdd4e26a26
+--- /dev/null
++++ b/supabase/functions/ks-schaetz-waechter/kvQuelle.js
+@@ -0,0 +1,52 @@
++// ============================================================
++//  T40 · étape 5 (M3.t40e5, 13.11.2026) — LIRE UNE CLÉ KV COMME L'APP, CÔTÉ SERVEUR.
++//  L'app (src/supabase.js get → src/data/kvTabellenLesen.js) lit une clé par la porte kv_tabellen_lesen quand
++//  read_from["kvs:<domaine>"] vaut dual ou tables (domaine du registre kvLeseQuellen.js, ouvert), sinon app_state.
++//  Ici : la MÊME décision (leseModusFuer, importé tel quel, pur) sur la carte lue au moment de l'exécution.
++//  `db` (posé par l'appelant : l'edge sur la clé service, le banc sur PGlite) :
++//    db.appState(key) → texte de app_state.value, ou null si la ligne manque ; lève si la lecture tombe ;
++//    db.tuer(keys)    → lignes de kv_tabellen_lesen, ou null si la porte manque / refuse (l'app relit app_state).
++//  DIFFÉRENCES DÉCLARÉES avec le navigateur : (1) une lecture tombée lève (la source « manque », rien n'est écrit) ;
++//  le navigateur, lui, peut servir son miroir local. Le serveur n'en a pas. (2) La porte refuse un appel sans compte
++//  (voir kvLesen) : le serveur lit alors app_state.
++// ============================================================
++import { leseModusFuer } from "../../../src/data/kvTabellenLesen.js";
++
++/** backendFlag.modusFuer sur une carte donnée. */
++export function modusVonKarte(karte) {
++  const k = karte && typeof karte === "object" && !Array.isArray(karte) ? karte : {};
++  return (d) => { const w = k[d]; return w === "tables" || w === "dual" ? w : "kv"; };
++}
++
++const roh = (t) => (t == null ? null : JSON.parse(t));
++
++/** sGet(key, fb) du point de vue du serveur. */
++export async function kvLesen(db, key, karte, fb) {
++  const modus = leseModusFuer(key, modusVonKarte(karte));
++  if (modus !== "kv") {
++    const zeilen = await db.tuer([key]);
++    if (Array.isArray(zeilen)) {
++      // « verweigert » / « eigen » : la porte juge la clé pour un COMPTE (auth.uid) ; l'edge n'en a pas (clé service).
++      // Mesuré sur PGlite (13.11) : sans compte, la porte rend da=false, quelle « verweigert », en kv4 dual ET tables.
++      // DÉCLARÉ : le serveur relit alors app_state, qui reste l'écrivain (kvTabellenLesen.js : « le KV reste l'écrivain »).
++      const z = zeilen.find((x) => x && x.key === key && x.quelle !== "eigen" && x.quelle !== "verweigert");
++      if (z) return z.da === false || z.value == null ? fb : roh(z.value);
++    }
++  }
++  const v = roh(await db.appState(key));
++  return v == null ? fb : v;
++}
++
++// Les deux sources sans normaliseur enfermé (M3 …b1pw : « peuvent déjà être branchées »). Le corps est celui de
++// _roh.liste (unterkunft/repository.js:93) et de _roh.lesen (einsatzsteuerung/repository.js:281), mot pour mot ;
++// le banc d'égalité les compare aux vrais repositories sur le même monde.
++export const UNTERKUNFT_KEY = "state:unterkunft";
++export const DISTANZ_KEY = "state:distanzmatrix";
++export async function unterkuenfteLesen(db, karte) {
++  const s = await kvLesen(db, UNTERKUNFT_KEY, karte, {});
++  return Array.isArray(s.unterkuenfte) ? s.unterkuenfte : [];
++}
++export async function matrixLesen(db, karte) {
++  const s = await kvLesen(db, DISTANZ_KEY, karte, {});
++  return (s && typeof s.eintraege === "object" && s.eintraege) ? s.eintraege : {};
++}
+diff --git a/supabase/functions/ks-schaetz-waechter/serverQuellen.js b/supabase/functions/ks-schaetz-waechter/serverQuellen.js
+new file mode 100644
+index 0000000000..b813085af5
+--- /dev/null
++++ b/supabase/functions/ks-schaetz-waechter/serverQuellen.js
+@@ -0,0 +1,64 @@
++// ============================================================
++//  T40 · étape 5 (M3.t40e5, 13.11.2026, OUI M4 …zv0x) — LES 8 SOURCES DU GARDIEN, CÔTÉ SERVEUR.
++//  Même contrat que src/modules/kraftstoff/schaetzQuellen.js (la référence « navigateur ») : 8 fonctions async.
++//  Chaque source relit selon le MÊME interrupteur que l'app (la carte lue au moment de l'exécution) et n'applique
++//  QUE les normaliseurs de l'app, importés tels quels (modules purs) :
++//   weeks        : read_from.planung (kv | dual | tables ; absent = « tables », TEAM_STANDARD de planung.js).
++//                  kv / dual : plan:index puis plan:week:<tag> → unpackWeek (planung.js wochenLesen, branche KV).
++//                  tables : PAS ENCORE BRANCHÉ (porte plan_wochen_lesen + tabellenAbgleichen, qui ÉCRIT) → la source
++//                  lève, rien n'est écrit. DÉCLARÉ.
++//   mitarbeiter, preisEurL : normSd(app:stammdaten). L'app lit verschmelzen(sd, lohnsaetze) dans TOUS les modes ;
++//                  les taux (LOHN_FELDER) ne touchent ni mitarbeiter ni preis : le serveur ne lit pas la paie. Le banc le prouve.
++//   anfragen, regeln : state:fuelreq → norm → leitstandAus / verbrauchRegelnAus (kraftstoff/fuelreqRein.js).
++//   fahrzeuge    : read_from.kraftstoff = « tables » → table fahrzeuges (FAHRZEUG_SPALTEN, fahrzeugZeileAus), en panne → KV ;
++//                  sinon state:fuhrpark → norm (fuhrpark/fuhrparkRein.js) → listeFuerAnfrage (fuhrpark/logic.js).
++//   matrix, unterkuenfte : kvQuelle.js.
++//  `db` : appState(key), tuer(keys) (voir kvQuelle.js), fahrzeugeZeilen() → lignes de fahrzeuges (projection,
++//  status ≠ stillgelegt, triées par kennzeichen) ; lève sur erreur.
++// ============================================================
++import { kvLesen, unterkuenfteLesen, matrixLesen } from "./kvQuelle.js";
++import { nahe } from "../../../src/modules/kraftstoff/schaetzNahe.js";
++import { unpackWeek } from "../../../src/lib/woche.js";
++import { normSd } from "../../../src/lib/lohn.js";
++import { norm as fuelNorm, leitstandAus, verbrauchRegelnAus, fahrzeugZeileAus } from "../../../src/modules/kraftstoff/fuelreqRein.js";
++import { norm as fuhrNorm } from "../../../src/modules/fuhrpark/fuhrparkRein.js";
++import { listeFuerAnfrage } from "../../../src/modules/fuhrpark/logic.js";
++
++const BACKENDS = ["kv", "dual", "tables"];
++/** planungBackend() sans navigateur : la décision d'équipe lue, sinon « tables » (TEAM_STANDARD). */
++export const planungModus = (karte) => { const v = karte && karte.planung; return BACKENDS.includes(v) ? v : "tables"; };
++/** backendFuer("kraftstoff"). */
++export const kraftstoffModus = (karte) => (karte && karte.kraftstoff === "tables" ? "tables" : "kv");
++
++export function serverQuellen({ db, karte, heuteIsoTag }) {
++  let sd = null;
++  const stamm = async () => (sd ||= normSd(await kvLesen(db, "app:stammdaten", karte, null)));
++  let fr = null;
++  const fuelreq = async () => (fr ||= fuelNorm(await kvLesen(db, "state:fuelreq", karte, null)));
++  return {
++    weeks: async () => {
++      if (planungModus(karte) === "tables") throw new Error("T40 e5: planung=tables serverseitig noch nicht angeschlossen");
++      const idx = await kvLesen(db, "plan:index", karte, null);
++      if (idx == null) throw new Error("plan:index nicht lesbar");
++      const wochen = [];
++      for (const tag of nahe(idx, heuteIsoTag)) {
++        const p = await kvLesen(db, "plan:week:" + tag, karte, null);
++        wochen.push(p ? unpackWeek(p) : null);
++      }
++      return wochen.filter(Boolean);
++    },
++    mitarbeiter: async () => (await stamm()).mitarbeiter,
++    preisEurL: async () => +((await stamm()) || {}).preis || null,
++    anfragen: async () => leitstandAus(await fuelreq()).anfragen,
++    regeln: async () => verbrauchRegelnAus(await fuelreq()),
++    fahrzeuge: async () => {
++      if (kraftstoffModus(karte) === "tables") {
++        try { return (await db.fahrzeugeZeilen()).map(fahrzeugZeileAus); } catch { /* comme l'app : retombe sur le KV */ }
++      }
++      const S = fuhrNorm(await kvLesen(db, "state:fuhrpark", karte, null));
++      return listeFuerAnfrage(S.fahrzeuge, S.einstellungen);
++    },
++    matrix: () => matrixLesen(db, karte),
++    unterkuenfte: () => unterkuenfteLesen(db, karte),
++  };
++}
