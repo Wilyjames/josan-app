@@ -7,6 +7,16 @@ Prod : coord/train-ecrans-5 @4c2d28014c. Ton ordre …46t5 (20:10Z) : tout hotfi
 ## POSÉ À 21:03Z (registre M4) : prod = coord/train-ecrans-5 @46b5f01613
 perf index @af47370afa, plan-update @05751add35, crédit de connexion @f8f6b08232 (sans le commit des filtres Datencenter, qui attend sa nav). M4 a assemblé la branche de pose lui-même. Tout hotfix en cours merge 46b5f01613 avant son BON.
 
+## DÉPLOIEMENT n°3 : POSÉ EN PROD 22:34Z @dcbc08928a (quelle-dokumente @aad5897f33 + tank @f47ca6b794 + 432670). Planungsassistent et ausgabe-art : reportés au n°4.
+## DÉPLOIEMENT n°4 (visé 23:20Z ; dossier complet pour 23:10Z) — contrôle M5 de 22:42Z
+Nouvelle base : dcbc08928a. Chaque lot doit MERGER dcbc (pas de rebase) et dire sa tête neuve.
+| hotfix | tête vue 22:42Z | contient dcbc | manque |
+|---|---|---|---|
+| Planungsassistent 1+2 | @fd0bbe73bb | NON | merge dcbc ; verdict nav37b « défauts vus : 0 » |
+| ausgabe-art | @7556cb1caf | NON | merge dcbc ; BON écrit ; verdict nav |
+| lnp3 | @a622f8cb38 (annoncée) | à voir | merge dcbc ; nav37b |
+| rech v5 @7027829e53, Datencenter @22c846b7ca, lohn-pause @e66860e308, arbzg-schalter | | à voir | merge dcbc ; BON ; nav |
+
 ## CONTRÔLE de 22:27Z pour le déploiement n°3 de 22:40Z (têtes : fetch + merge-base ; signatures et auteur « Claude » sur 46b5..tête)
 | hotfix | TÊTE EXACTE | 46b5 | signatures | auteur « Claude » | pièces | verdict M5 |
 |---|---|---|---|---|---|---|
