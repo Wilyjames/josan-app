@@ -1,0 +1,64 @@
+diff --git a/src/lib/backup.js b/src/lib/backup.js
+index 0a2e7614c4..890c3a7f36 100644
+--- a/src/lib/backup.js
++++ b/src/lib/backup.js
+@@ -203,6 +203,8 @@ export const ZUSATZ_BACKUP_KEYS = [
+   "state:monatsabschluss", "state:datencenter", "state:durchfuehrung",
+   // 12.09.2026 — les seuils des Auffälligkeiten de la Dokumentation (décision ⑥) : réglés par la GF, ils se sauvegardent.
+   "state:dokumentation_regeln",
++  // 13.11.2026 · gf38 L5 — la vision de la GF (Leitlinien, Schwerpunkte, Schwellen, Verlauf) : se sauvegarde, le reset n'y touche pas.
++  "state:gfleitlinien",
+   "state:dokumentationen",
+   // 29.09.2026 — F1, le registre des dossiers AKTE (lib/akte.js) : ses
+   // entrées se sauvegardent ici ; son COMPTEUR vit dans
+diff --git a/src/lib/echtzeitKarte.js b/src/lib/echtzeitKarte.js
+index d76b641125..33122eb770 100644
+--- a/src/lib/echtzeitKarte.js
++++ b/src/lib/echtzeitKarte.js
+@@ -79,10 +79,10 @@ export const ECHTZEIT_KARTE = {
+   "state:elkontrolle": [["bestaetigung"],["durchfuehrung"],["unbestaetigt"]],
+   "state:erinner": [["abschluss"],["bestaetigung"],["ketten"],["kraftstoff"],["lohn"],["nachweis"],["sonstige_antraege"],["unbestaetigt"],["verwaltung"]],
+   "state:erloeszuordnung": [["alle-profil"],["erloeszuordnung"],["fin"],["kraftstoff"]],
+-  "state:eventlog": [["abschluss"],["akten"],["anschlaege"],["auditmappen"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["dokumente"],["dokumentregister"],["durchfuehrung"],["einsatzsteuerung"],["erfahrung"],["eventlog"],["fahrgemeinschaft"],["fuhrpark"],["ketten"],["koordination"],["kraftstoff"],["lehren"],["ln"],["lohn"],["lohnkosten"],["material"],["nichtkonformitaeten"],["notation"],["notifications"],["projekte"],["qm-freigaben"],["smart"],["sonstige_antraege"],["statistik"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"]],
+-  "state:eventlog_archiv": [["abschluss"],["akten"],["anschlaege"],["auditmappen"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["dokumente"],["dokumentregister"],["durchfuehrung"],["einsatzsteuerung"],["erfahrung"],["eventlog"],["fahrgemeinschaft"],["fuhrpark"],["ketten"],["koordination"],["kraftstoff"],["lehren"],["ln"],["lohn"],["lohnkosten"],["material"],["nichtkonformitaeten"],["notation"],["notifications"],["projekte"],["qm-freigaben"],["smart"],["sonstige_antraege"],["statistik"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"]],
+-  "state:eventlog_archiv_stand": [["abschluss"],["akten"],["anschlaege"],["auditmappen"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["dokumente"],["dokumentregister"],["durchfuehrung"],["einsatzsteuerung"],["erfahrung"],["eventlog"],["fahrgemeinschaft"],["fuhrpark"],["ketten"],["koordination"],["kraftstoff"],["lehren"],["ln"],["lohn"],["lohnkosten"],["material"],["nichtkonformitaeten"],["notation"],["notifications"],["projekte"],["qm-freigaben"],["smart"],["sonstige_antraege"],["statistik"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"]],
+-  "state:eventlog_stand": [["abschluss"],["akten"],["anschlaege"],["auditmappen"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["dokumente"],["dokumentregister"],["durchfuehrung"],["einsatzsteuerung"],["erfahrung"],["eventlog"],["fahrgemeinschaft"],["fuhrpark"],["ketten"],["koordination"],["kraftstoff"],["lehren"],["ln"],["lohn"],["lohnkosten"],["material"],["nichtkonformitaeten"],["notation"],["notifications"],["projekte"],["qm-freigaben"],["smart"],["sonstige_antraege"],["statistik"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"]],
++  "state:eventlog": [["abschluss"],["akten"],["anschlaege"],["auditmappen"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["dokumente"],["dokumentregister"],["durchfuehrung"],["einsatzsteuerung"],["erfahrung"],["eventlog"],["fahrgemeinschaft"],["fuhrpark"],["gfleitlinien"],["ketten"],["koordination"],["kraftstoff"],["lehren"],["ln"],["lohn"],["lohnkosten"],["material"],["nichtkonformitaeten"],["notation"],["notifications"],["projekte"],["qm-freigaben"],["smart"],["sonstige_antraege"],["statistik"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"]],
++  "state:eventlog_archiv": [["abschluss"],["akten"],["anschlaege"],["auditmappen"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["dokumente"],["dokumentregister"],["durchfuehrung"],["einsatzsteuerung"],["erfahrung"],["eventlog"],["fahrgemeinschaft"],["fuhrpark"],["gfleitlinien"],["ketten"],["koordination"],["kraftstoff"],["lehren"],["ln"],["lohn"],["lohnkosten"],["material"],["nichtkonformitaeten"],["notation"],["notifications"],["projekte"],["qm-freigaben"],["smart"],["sonstige_antraege"],["statistik"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"]],
++  "state:eventlog_archiv_stand": [["abschluss"],["akten"],["anschlaege"],["auditmappen"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["dokumente"],["dokumentregister"],["durchfuehrung"],["einsatzsteuerung"],["erfahrung"],["eventlog"],["fahrgemeinschaft"],["fuhrpark"],["gfleitlinien"],["ketten"],["koordination"],["kraftstoff"],["lehren"],["ln"],["lohn"],["lohnkosten"],["material"],["nichtkonformitaeten"],["notation"],["notifications"],["projekte"],["qm-freigaben"],["smart"],["sonstige_antraege"],["statistik"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"]],
++  "state:eventlog_stand": [["abschluss"],["akten"],["anschlaege"],["auditmappen"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["dokumente"],["dokumentregister"],["durchfuehrung"],["einsatzsteuerung"],["erfahrung"],["eventlog"],["fahrgemeinschaft"],["fuhrpark"],["gfleitlinien"],["ketten"],["koordination"],["kraftstoff"],["lehren"],["ln"],["lohn"],["lohnkosten"],["material"],["nichtkonformitaeten"],["notation"],["notifications"],["projekte"],["qm-freigaben"],["smart"],["sonstige_antraege"],["statistik"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"]],
+   "state:fahrgemeinschaft": [["chat-unread"],["durchfuehrung"],["fahrgemeinschaft"],["kraftstoff"],["verwaltung"]],
+   "state:fahrgemeinschaft_papierkorb": [["durchfuehrung"],["fahrgemeinschaft"],["verwaltung"]],
+   "state:fahrgemeinschaft_probleme": [["durchfuehrung"],["fahrgemeinschaft"],["verwaltung"]],
+@@ -93,6 +93,7 @@ export const ECHTZEIT_KARTE = {
+   "state:fuelreq": [["abschluss"],["alle-profil"],["anschlaege"],["dateien"],["datencenter"],["durchfuehrung"],["erloeszuordnung"],["eventlog"],["fahrgemeinschaft"],["kraftstoff"],["ln"],["nichtkonformitaeten"],["sonstige_antraege"],["unterkunft"]],
+   "state:fuelwk": [["abschluss"],["durchfuehrung"]],
+   "state:fuhrpark": [["abschluss"],["dateien"],["datencenter"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["fahrgemeinschaft"],["fuhrpark"],["kraftstoff"],["verwaltung"]],
++  "state:gfleitlinien": [["gfleitlinien"]],
+   "state:hinweise": [["abschluss"],["akten"],["alle-profil"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["dokumente"],["dokumentregister"],["durchfuehrung"],["eventlog"],["fahrgemeinschaft"],["fuhrpark"],["ketten"],["koordination"],["kraftstoff"],["lehren"],["ln"],["lohn"],["material"],["nichtkonformitaeten"],["notation"],["notifications"],["postfach"],["projekte"],["qm-freigaben"],["smart"],["sonstige_antraege"],["statistik"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"]],
+   "state:ist": [["abschluss"],["bestaetigung"],["durchfuehrung"],["lohn"],["unbestaetigt"],["verwaltung"],["zeitbefund"]],
+   "state:kaskade_journal": [["chat-unread"],["kraftstoff"]],
+@@ -169,8 +170,8 @@ export const ECHTZEIT_KARTE_PRAEFIX = {
+   "lohn:": [["datencenter"]],
+   "plan:praesenz:": [["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["ketten"],["kraftstoff"],["sonstige_antraege"]],
+   "plan:week:": [["alle-profil"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["erloeszuordnung"],["eventlog"],["ketten"],["kraftstoff"],["ln"],["sonstige_antraege"],["team-alle"],["team-gruppen-meine"],["unterkunft"],["verwaltung"],["zeitbefund"]],
+-  "state:eventlog_archiv_tag_": [["abschluss"],["akten"],["anschlaege"],["auditmappen"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["dokumente"],["dokumentregister"],["durchfuehrung"],["einsatzsteuerung"],["erfahrung"],["eventlog"],["fahrgemeinschaft"],["fuhrpark"],["ketten"],["koordination"],["kraftstoff"],["lehren"],["ln"],["lohn"],["lohnkosten"],["material"],["nichtkonformitaeten"],["notation"],["notifications"],["projekte"],["qm-freigaben"],["smart"],["sonstige_antraege"],["statistik"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"]],
+-  "state:eventlog_tag_": [["abschluss"],["akten"],["anschlaege"],["auditmappen"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["dokumente"],["dokumentregister"],["durchfuehrung"],["einsatzsteuerung"],["erfahrung"],["eventlog"],["fahrgemeinschaft"],["fuhrpark"],["ketten"],["koordination"],["kraftstoff"],["lehren"],["ln"],["lohn"],["lohnkosten"],["material"],["nichtkonformitaeten"],["notation"],["notifications"],["projekte"],["qm-freigaben"],["smart"],["sonstige_antraege"],["statistik"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"]],
++  "state:eventlog_archiv_tag_": [["abschluss"],["akten"],["anschlaege"],["auditmappen"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["dokumente"],["dokumentregister"],["durchfuehrung"],["einsatzsteuerung"],["erfahrung"],["eventlog"],["fahrgemeinschaft"],["fuhrpark"],["gfleitlinien"],["ketten"],["koordination"],["kraftstoff"],["lehren"],["ln"],["lohn"],["lohnkosten"],["material"],["nichtkonformitaeten"],["notation"],["notifications"],["projekte"],["qm-freigaben"],["smart"],["sonstige_antraege"],["statistik"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"]],
++  "state:eventlog_tag_": [["abschluss"],["akten"],["anschlaege"],["auditmappen"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["dokumente"],["dokumentregister"],["durchfuehrung"],["einsatzsteuerung"],["erfahrung"],["eventlog"],["fahrgemeinschaft"],["fuhrpark"],["gfleitlinien"],["ketten"],["koordination"],["kraftstoff"],["lehren"],["ln"],["lohn"],["lohnkosten"],["material"],["nichtkonformitaeten"],["notation"],["notifications"],["projekte"],["qm-freigaben"],["smart"],["sonstige_antraege"],["statistik"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"]],
+ };
+ 
+ /** Clés nommées par le code et lues par AUCUNE requête TanStack. */
+diff --git a/src/modules/verlauf/aktionen.js b/src/modules/verlauf/aktionen.js
+index b02664d0f8..d1cfd763fc 100644
+--- a/src/modules/verlauf/aktionen.js
++++ b/src/modules/verlauf/aktionen.js
+@@ -601,6 +601,8 @@ export const AKTION_LABEL = {
+   funktionen_zurueckgenommen: "Funktionen zurückgenommen",
+   geaendert: "Geändert",
+   geloescht: "Gelöscht",
++  // 13.11.2026 · gf38 L5 — la GF change ses Leitlinien, Schwerpunkte ou Ampel-Schwellen (koordination/gfLeitlinien.js).
++  gf_leitlinien_geaendert: "Unternehmensleitlinien geändert",
+   // S04 (05.09.2026) — la SAISIE de l'Ist-Zeit par le salarié. Le cahier
+   // attend DEUX lignes au Verlauf pour cette Schicht : la saisie (akteur
+   // Marek) PUIS la décision (akteur Nadine, `kontrolle_bestaetigt`). La
