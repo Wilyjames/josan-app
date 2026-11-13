@@ -28,7 +28,7 @@ import {
   // 05.09.2026 — décision n°20 : la ponctualité est une PROPOSITION jugée par
   // un humain. `vorschlagEntscheiden` (l.409) appelait cette porte de logic.js
   // sans que la vague coupée en ait posé l'import.
-  vorschlagEntscheidungFehler,
+  vorschlagEntscheidungFehler, schuldStand,   // AUDIT2-1113 A2-gestes-13
 } from "./logic.js";
 // 04.09.2026 — R6 : le verrou du mois clos. Une note est DATÉE ; un mois
 // photographié ne se réécrit pas par la bande (règle posée par Wilfrid).
@@ -838,6 +838,7 @@ const kv = {
           beantwortet: !!(a && clean(a.text)),
           antwort: a ? { text: a.text, sprache: a.sprache || null,
             beantwortetAm: a.beantwortetAm || null } : null,
+          ...(bewertetSchliesst() ? { bewertet: schuldStand(s, maId, S.bewertungEreignisse).status !== "offen" } : {}),   // AUDIT2-1113 A2-gestes-13 (AUS) : jugé = le champ se ferme ; un booléen, jamais le chiffre (n°32)
         };
       })
       // La plus récente d'abord : c'est celle qu'on lui réclame.
@@ -1215,4 +1216,13 @@ export function seedeDemoNotation(mitarbeiter = []) {
 export const BITTE_ZUR_KARTE_SCHALTER = "notation:bitte_zur_karte";
 function bitteZurKarte() {
   try { return schalterAn(BITTE_ZUR_KARTE_SCHALTER); } catch { return false; }
+}
+
+// AUDIT2-1113 · A2-gestes-13 — UNE FOIS LA FAUTE JUGÉE, LA CARTE DU MA DIT « bewertet » ET FERME LE CHAMP
+// (décision du propriétaire, 13.11 05:00Z, choix a). Aujourd'hui la cloche dit « Stellungnahme abgeschlossen » pendant
+// que la carte réclame encore « Antwort steht aus » avec son champ. Sous l'interrupteur `notation:bewertet_schliesst`
+// (AUS = aujourd'hui, la lecture étroite ne porte pas le champ `bewertet`). Fiche : docs/schalter/notation-bewertet-schliesst.md.
+export const BEWERTET_SCHLIESST_SCHALTER = "notation:bewertet_schliesst";
+function bewertetSchliesst() {
+  try { return schalterAn(BEWERTET_SCHLIESST_SCHALTER); } catch { return false; }
 }

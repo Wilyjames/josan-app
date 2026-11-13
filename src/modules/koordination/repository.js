@@ -440,7 +440,7 @@ const kv = {
   //     elles refusent la Rückmeldung d'un service tiers et la Prüfung de qui
   //     n'a pas donné la tâche.
   // ------------------------------------------------------------
-  async todoStatus({ id, status, wer, rolle, nachbesserung, blockGrund, nachweis, grund }) {
+  async todoStatus({ id, status, wer, rolle, nachbesserung, blockGrund, nachweis, grund, konto = "" }) {   // AUDIT2-1113 A2-gestes-14 : `konto` (compte de l'écran) pour la tâche Team d'une personne
     if (!TODO_STATUS.includes(status)) throw new Error("Unbekannter Status");
     const S = norm(await sGet(KOORD_KEY, null));
     const t = S.todos.find((x) => x.id === id);
@@ -474,7 +474,7 @@ const kv = {
     const alsRolle = urteilRolle(rolle);
     const nb = clean(nachbesserung);
     const verbot = aufgabeStatusFehler(t, { status, rolle: alsRolle, wer,
-      nachbesserung: nb, blockGrund, nachweis, todos: S.todos, grund });
+      nachbesserung: nb, blockGrund, nachweis, todos: S.todos, grund, konto });
     if (verbot) throw new Error(verbot);
     // 05.11.2026 — LE MÊME STATUT, DEUX FOIS, N'EST PAS DEUX ÉTAPES. Un rejeu
     // (ou un double clic) de « erledigt » sur une tâche déjà « erledigt »

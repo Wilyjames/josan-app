@@ -76,7 +76,7 @@ import { clean } from "../../lib/format.js";
 // lecture que la maison a tranchée au n°252 — trancher un ISO rend le jour
 // UTC, « entre 00:00 et 02:00 UTC est encore la veille ».
 import { isoDay } from "../../lib/dates.js";
-import { verlaufAkteur } from "../../lib/verlauf.js"; import { schalterAn } from "../../data/backendFlag.js";   // AUDIT2-1113 A2-gestes-04
+import { verlaufAkteur } from "../../lib/verlauf.js"; import { schalterAn } from "../../data/backendFlag.js"; import { nurDiePerson } from "./logic.js";   // AUDIT2-1113 A2-gestes-04 / -14
 import { istProfil, DROLE_LABEL } from "../../lib/roles.js";
 import {
   TODO_STATUS, massgeblicheFrist, aufgabePoseur, istUeberfaellig,
@@ -250,7 +250,7 @@ export function poseurIstTraeger(t) {
  *  fonction reste pure et rejouable au banc. */
 export function aufgabeStatusFehler(t, {
   status, rolle = "", wer = "", nachbesserung = "",
-  blockGrund = undefined, nachweis = undefined, todos = null, grund = "" } = {}) {
+  blockGrund = undefined, nachweis = undefined, todos = null, grund = "", konto = "" } = {}) {
   if (!TODO_STATUS.includes(status)) return "Unbekannter Status";
   if (!t) return "Aufgabe nicht gefunden";
   const r = text(rolle);
@@ -279,6 +279,7 @@ export function aufgabeStatusFehler(t, {
       return "Nur die zuständige Abteilung kann diese Aufgabe melden";
     if ((status === "geprueft" || status === "unzureichend") && !darfAufgabePruefen(t, r))
       return "Nur wer die Aufgabe gegeben hat, kann sie prüfen";
+    if (status === "erledigt" && text(konto) && nurDiePerson(t) && text(konto) !== text(t.besitzerId) && !darfAufgabePruefen(t, r)) return "Nur die genannte Person meldet diese Aufgabe";   // AUDIT2-1113 A2-gestes-14 (AUS)
     if (FREMDE_ABTEILUNG_STATUS.includes(status) && fremdeAbteilungGesperrt(t, r)) return "Nur die zuständige Abteilung (oder wer die Aufgabe gegeben hat) ändert ihren Stand";   // AUDIT2-1113 A2-gestes-04, interrupteur AUS : docs/schalter/todo-fremde-abteilung-sperre.md
   }
 
@@ -558,7 +559,7 @@ export function aufgabenFiltern(todos, wahl = {}, { rolle = "", id = "", now = n
   const verant = alsText(wahl.verantwortlich);
   return (todos || []).filter((t) => {
     if (!t) return false;
-    if (wahl.meine && !((rolle && t.besitzerRolle === rolle) || (id && t.besitzerId === id)))
+    if (wahl.meine && !((rolle && t.besitzerRolle === rolle && !nurDiePerson(t)) || (id && t.besitzerId === id)))   // AUDIT2-1113 A2-gestes-14 (AUS)
       return false;
     // BUGS-947 S193-2 — ce filtre comparait l'horodatage de l'echeance a
     // l'instant present. Une echeance nee d'un champ date dort en minuit UTC,

@@ -100,7 +100,7 @@ export function useMeineStellungnahmen(mitarbeiterId) {
     laedt: q.isLoading,
     liste: liste || [],
     // Ce qu'on attend ENCORE de lui — le seul compteur dont il ait besoin.
-    offen: (liste || []).filter((s) => s.status === "offen" && !s.beantwortet),
+    offen: (liste || []).filter((s) => s.status === "offen" && !s.beantwortet && s.bewertet !== true),   // AUDIT2-1113 A2-gestes-13 : jugé = plus attendu (champ absent sous AUS)
     antworten: async (a) => {
       const r = await notationRepository.stellungnahmeAntworten(a);
       queryClient.invalidateQueries({ queryKey: ["notation"] });
