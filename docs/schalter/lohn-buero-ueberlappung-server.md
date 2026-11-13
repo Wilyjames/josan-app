@@ -17,7 +17,7 @@ M1.a3-sql, train 39, E7 (audit trains 1–37). Migration `20261113432990_e7_w1d1
 - **Tout compte qui écrit `state:buero`** (mesurés au banc : lohn et master ; le refus vaut pour tout compte connecté) perd la possibilité d'enregistrer deux fenêtres qui se recouvrent pour la même personne le même jour. Il garde tout le reste.
 - Aucune lecture ne change. anon : rien avant, rien après.
 
-Banc : `src/__tests__/e7-1113/w1d1-buero-ueberlappung-pglite.test.js` (AUS = prod ; AN ; recouvrement ancien ; retour = AUS ; anon 42501). Mutants tués : garde AUS retirée, passage de minuit retiré, filtre des lignes effacées retiré.
+Banc : `src/__tests__/e7-1113/w1d1-buero-ueberlappung-pglite.test.js` (AUS = prod ; AN ; recouvrement ancien ; retour = AUS ; anon 42501). Mutants tués : garde AUS retirée, passage de minuit retiré, filtre des lignes effacées retiré, relecture de la ligne en place sur INSERT retirée (v1). v2 : un upsert relit la ligne en place (A.mig …adje).
 
 ## Avant de basculer (staging, puis prod), en lecture seule
 ```sql

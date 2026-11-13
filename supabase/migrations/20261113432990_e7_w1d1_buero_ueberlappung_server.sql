@@ -11,7 +11,8 @@
 --   recouvrent (bis ≤ von = passe minuit, + 24 h) → refus P0001
 --   « buero_ueberlappung ». Une ligne sans von/bis ne chevauche rien. Seules les
 --   lignes que l'écriture POSE ou CHANGE sont jugées : un recouvrement ancien
---   déjà stocké n'empêche pas d'écrire autre chose.
+--   déjà stocké n'empêche pas d'écrire autre chose — aussi par upsert (v2 : sur
+--   BEFORE INSERT, l'ancienne valeur est relue dans la ligne en place).
 -- INTERRUPTEUR : app_config.read_from["lohn:buero_ueberlappung_server"] = "an".
 --   AUS : le déclencheur rend la ligne telle quelle (la prod d'aujourd'hui).
 --   Fiche : docs/schalter/lohn-buero-ueberlappung-server.md.
@@ -57,7 +58,13 @@ begin
   v_rolle := case when v_claims = '' then '' else coalesce(v_claims::jsonb ->> 'role', '') end;
   if v_rolle not in ('authenticated', 'anon') then return new; end if;
   begin
-    if tg_op = 'UPDATE' then v_alt := old.value::jsonb; end if;
+    if tg_op = 'INSERT' then
+      -- v2 (A.mig …adje) : un upsert (insert … on conflict do update) passe d'abord par BEFORE INSERT ;
+      -- l'ancienne valeur est alors celle de la ligne en place, sinon toute la liste serait jugée neuve.
+      begin select a.value::jsonb into v_alt from public.app_state a where a.key = new.key; exception when others then v_alt := null; end;
+    else
+      v_alt := old.value::jsonb;
+    end if;
     v_neu := new.value::jsonb;
   exception when others then
     return new;   -- illisible : rien à juger
