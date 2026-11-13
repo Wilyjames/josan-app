@@ -92,3 +92,5 @@ M3 est sur son propre compte et reste à M3 : au signal, M1 devient le coordinat
 - chef-serveur-2 : relectures de t03 (b), A2' (s-lib37, PLAN-A2prime.md md5 9169c570) et 431500 v4 ; lectures 431220/431420 à 07:13Z.
 - M1 : « UEBERGABE LUE » et le test des accès ; ses 3 audits du 2e tour (ma hors modules ma/ma-suche, gestes, outils).
 - Les 22 fenêtres : « FICHE OK ».
+- EXPRESS LN PAPIER (ordre direct du propriétaire, relayé par M3 …pyda) : chef-37 ouvre a/express-ln-papier-1113 = ee18 + m2/hotfix-ln-papier-36-1112 @8a4761fffe. Ensuite 4 bis, navigateur (nav37), GO, pose, puis allumage de ln:vorbereitet_nur_auf_wunsch, staging puis prod.
+- WAGONS M3, reçus mais PAS ACCEPTÉS par M2 : W1 @b25cca7dfd (vitesse), W9 + ① @67a8f1ccff et W11 @af5d7aff74 (css-finir). Il manque le 4 bis de chaque tête. W2 a été remis à M1.ba-17 (m3/vitesse-w2-37-1112 @76c9396c97), qui en porte la preuve.
