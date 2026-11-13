@@ -10,7 +10,7 @@ export const ECHTZEIT_KARTE = {
   "app:aufgabenfilter": [["koordination"]],
   "app:berichtleser": [["koordination"],["nichtkonformitaeten"]],
   "app:stammdaten": [["abschluss"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["durchfuehrung"],["erloeszuordnung"],["fahrgemeinschaft"],["fuhrpark"],["ketten"],["lohn"],["statistik"],["verwaltung"]],
-  "chat:bilanz": [["akten"],["antraege"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dokumente"],["erloeszuordnung"],["eventlog"],["fuhrpark"],["koordination"],["kraftstoff"],["ln"],["lohn"],["material"],["nachweis"],["nichtkonformitaeten"],["notation"],["notifications"],["postfach"],["smart"],["unbestaetigt"],["verwaltung"],["zeitbefund"]],
+  "chat:bilanz": [["akten"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dokumente"],["erloeszuordnung"],["eventlog"],["fuhrpark"],["koordination"],["kraftstoff"],["ln"],["lohn"],["material"],["nachweis"],["nichtkonformitaeten"],["notation"],["notifications"],["postfach"],["smart"],["unbestaetigt"],["verwaltung"],["zeitbefund"]],
   "chat:nach_abschluss": [["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"]],
   "chat:nach_abschluss_tage": [["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"]],
   "chat:schreiben": [["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["team-alle"],["team-gruppen-meine"]],

@@ -44,7 +44,7 @@
 //  ici (« Pflicht » ferme toutes les fonctions ; Bahnarzt / Psycho exemptent
 //  Helfer, BAE, SAS — décision du 10.11, pflichtAusnahme.js).
 // ============================================================
-import { readFromKarte } from "../../data/backendFlag.js";
+import { readFromKarte } from "../../lib/schalterKarte.js";   // T40 B : lecteur pur, posé par backendFlag
 import { funktionsCode } from "../../lib/funktionen.js";
 import { istPflichtAusnahmeTyp, istAusgenommeneFunktion } from "./pflichtAusnahme.js";
 import { serverTyp } from "./medizinUrteil.js";
