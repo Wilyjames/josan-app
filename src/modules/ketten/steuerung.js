@@ -41,7 +41,7 @@ export function schrittWiederholbarAnzeige(kette, code) {
   if (!kette || kette.abgebrochen) return false;
   const s = (Array.isArray(kette.schritte) ? kette.schritte : []).find((x) => x && x.code === code);
   if (!s || s.stand !== "fehlgeschlagen") return false;
-  const def = definitionVon(kette.kette);
+  const def = definitionVon(kette.kette, kette.kontext);   // CH10 : la définition du dossier, étapes de leçon comprises
   return !!def && !schrittWiederholbar(def, kette, code).refus;
 }
 

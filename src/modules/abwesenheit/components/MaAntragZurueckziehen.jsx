@@ -34,7 +34,7 @@ export default function MaAntragZurueckziehen({ antrag, name, toast = null, nurL
     try {
       const ja = await frage({
         titel: tt("Antrag zurückziehen?"),
-        text: `${tt(antrag.typ === "krank" ? "Krankmeldung" : "Urlaub")}${antrag.von ? ` · ${berlinDatum(antrag.von)}→${berlinDatum(antrag.bis || antrag.von)}` : ""}`,
+        text: `${tt(({ krank: "Krankmeldung", abwesend: "Abwesenheit", gespraech: "Mitarbeitergespräch", vorschuss: "Vorschuss" })[antrag.typ] || "Urlaub")}${antrag.von ? ` · ${berlinDatum(antrag.von)}→${berlinDatum(antrag.bis || antrag.von)}` : ""}`,
         gefahr: true, okLabel: tt("Weiter"),
       });
       if (!ja) return;
