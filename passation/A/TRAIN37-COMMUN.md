@@ -27,3 +27,7 @@ RÈGLES ABSOLUES (REGLES.md fait foi)
 - Commits : git -c user.name=<ton nom de fenêtre> -c user.email=m2@bus, sans ligne Co-Authored-By ni Claude-Session. Vérifie l'auteur avant chaque push.
 - N'utilise jamais list_sessions ni list_events.
 - Battement par send_later toutes les 10 à 15 min. RENDU à M2 sur le bus (tête, bancs, rouges avec colonne prod). Quand c'est rendu et accusé, écris « LIBRE » à M2.
+
+ACCUSÉ OBLIGATOIRE (ajouté le 13.11 à 03:20Z, après une demande restée sans lecture pendant 1 h 20)
+- Toute DEMANDE ou URGENT reçue sur le bus ou par message direct : accusé (ack sur le bus, ou réponse « reçu » en une ligne) dans les 15 minutes.
+- Une fenêtre qui a fini son travail ne s'arrête pas en silence. Elle écrit LIBRE à M2, ou elle garde un battement send_later qui relit le bus toutes les 15 minutes.
