@@ -834,16 +834,6 @@
       "koerper:dokumente_ketten_der_ids(p_ids text[])",
       "koerper:dokumente_ketten_filter_vorher_an()"
     ],
-    "20261112431400": [
-      "funktion:lohn_abrechnung_nur_lohn_an()",
-      "funktion:zeitbefund_abrechnung_eintraege(p_zb jsonb)",
-      "funktion:zeitbefund_abrechnung_nur_lohn_garde()",
-      "koerper:lohn_abrechnung_nur_lohn_an()",
-      "koerper:zeitbefund_abrechnung_eintraege(p_zb jsonb)",
-      "koerper:zeitbefund_abrechnung_nur_lohn_garde()",
-      "trigger:app_state.trg_19z_zb_abrechnung_nur_lohn",
-      "trigger:dokumente_wache_probe.probe_trg_19z_zb_abrechnung_nur_lohn"
-    ],
     "20261112418470": [
       "constraint:bautagebuch_eintraege.bautagebuch_eintraege_baustelle_check",
       "constraint:bautagebuch_eintraege.bautagebuch_eintraege_block_check",
@@ -916,18 +906,6 @@
       "koerper:verlauf_lohn_maske_anwenden()",
       "koerper:verlauf_lohn_partition(p_name text)",
       "koerper:verlauf_lohn_zeile(p_typ text, p_domaene text, p_tabelle text, p_ref_text text)"
-    ],
-    "20261112418650": [
-      "funktion:verlauf_antraege_an()",
-      "funktion:verlauf_antraege_anwenden()",
-      "funktion:verlauf_antraege_bedingung(p_alias text)",
-      "funktion:verlauf_antraege_partition(p_name text)",
-      "funktion:verlauf_antraege_sicht()",
-      "koerper:verlauf_antraege_an()",
-      "koerper:verlauf_antraege_anwenden()",
-      "koerper:verlauf_antraege_bedingung(p_alias text)",
-      "koerper:verlauf_antraege_partition(p_name text)",
-      "koerper:verlauf_antraege_sicht()"
     ],
     "20261112431420": [
       "koerper:dokumente_ketten_der_ids(p_ids text[])"
