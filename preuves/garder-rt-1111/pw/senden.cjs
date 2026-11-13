@@ -1,0 +1,22 @@
+const { chromium } = require("playwright");
+(async () => {
+  const br = await chromium.launch();
+  const p = await (await br.newContext({ viewport: { width: 390, height: 900 } })).newPage();
+  await p.route(/^(?!http:\/\/127\.0\.0\.1)/, (r) => r.abort());
+  const cons = []; p.on("console", (m) => { if (m.type() === "error") cons.push(m.text().slice(0, 200)); }); p.on("pageerror", (e) => cons.push("PE " + String(e).slice(0, 200)));
+  await p.goto("http://127.0.0.1:5174/?dev=dispo", { waitUntil: "domcontentloaded" }); await p.waitForTimeout(7000);
+  await p.getByText("Geschäftsführung", { exact: true }).first().click().catch(() => {}); await p.waitForTimeout(4000);
+  const go = (v) => p.evaluate((v) => document.querySelector(`[data-view="${v}"]`).click(), v);
+  const zaehl = async () => { await go("verlauf"); await p.waitForTimeout(2500); return p.evaluate(() => (document.body.innerText.match(/Dokumentation[^\n]{0,30}(gesendet|versendet|verschickt)/gi) || []).length); };
+  const vor = await zaehl();
+  await go("dokumentation"); await p.waitForTimeout(2000);
+  await p.getByRole("button", { name: /Inhalt anzeigen/ }).first().click(); await p.waitForTimeout(2500);
+  const s = p.locator("button.btn-prim", { hasText: /Senden|senden/ }).last();
+  console.log("bouton", await s.innerText().catch(() => "?"), await s.isEnabled().catch(() => "?"));
+  await s.dblclick(); await p.waitForTimeout(4000);
+  const meldungen = await p.evaluate(() => [...document.querySelectorAll(".toast, [role=status], [role=alert]")].map((e) => e.innerText.slice(0, 120)));
+  console.log("TOASTS", JSON.stringify(meldungen));
+  const nach = await zaehl();
+  console.log("VERLAUF gesendet avant", vor, "après", nach, "console", JSON.stringify(cons));
+  await br.close();
+})();

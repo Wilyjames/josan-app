@@ -1,0 +1,2 @@
+17012aeed561f2d6a58b36fa80507bc88fd0221bfbbd9e27587e2bf2b909a03a  ./vite.log
+# vite.log (11357 octets) NON POUSSÉ : il contient 4 fois un prénom réel (akteur=…) dans une trace React. Il prouve que le serveur de dev vite a tourné sur 127.0.0.1:5174 le 11.11 de 22:45 à 00:01 (heure locale, hmr et redémarrage), sans aucune ligne de connexion ni de jeton. Original gardé hors dépôt ; ce hash est celui de la ligne ./vite.log de SHA256SUMS.
