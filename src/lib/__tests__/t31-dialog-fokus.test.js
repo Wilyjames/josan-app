@@ -94,3 +94,19 @@ describe("T31 · fenêtres et boutons × accessibles", () => {
     expect(() => dialogTab({ key: "Escape", currentTarget: box, preventDefault: () => { throw new Error("non"); } })).not.toThrow();
   });
 });
+
+// Relecture s-lib37 (…wsx3) : ① Tab déjà traité par une fenêtre fille → la mère ne fait rien ; ② la boîte n'a pas de contour.
+import { dialogFokus as _f, dialogTab as _t } from "../dialogFokus.js";
+describe("T31 · remarques s-lib37", () => {
+  it("① dialogTab ignore un Tab déjà prévenu", () => {
+    let pris = false;
+    _t({ key: "Tab", defaultPrevented: true, preventDefault() { pris = true; }, currentTarget: { querySelectorAll: () => [] } });
+    expect(pris).toBe(false);
+  });
+  it("② dialogFokus éteint le contour de la boîte, sans écraser un contour posé", () => {
+    const box = { style: { outline: "" }, ownerDocument: { activeElement: null }, contains: () => false, focus() {} };
+    _f(box); expect(box.style.outline).toBe("none");
+    const b2 = { style: { outline: "1px solid red" }, ownerDocument: { activeElement: null }, contains: () => false, focus() {} };
+    _f(b2); expect(b2.style.outline).toBe("1px solid red");
+  });
+});

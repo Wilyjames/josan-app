@@ -27,13 +27,14 @@ export function dialogFokus(el) {
   try {
     const doc = el.ownerDocument;
     if (doc && el.contains(doc.activeElement)) return;   // un champ (autoFocus) l'a déjà
+    if (el.style && !el.style.outline) el.style.outline = "none";   // s-lib37 ② : pas de contour :focus-visible sur la boîte (tabIndex -1, jamais atteinte au Tab)
     el.focus({ preventScroll: true });
   } catch { /* un focus refusé ne casse pas la fenêtre */ }
 }
 
 /** onKeyDown : Tab et Maj+Tab tournent dans la fenêtre. */
 export function dialogTab(e) {
-  if (!e || e.key !== "Tab") return;
+  if (!e || e.key !== "Tab" || e.defaultPrevented) return;   // s-lib37 ① : une fenêtre fille a déjà agi
   const box = e.currentTarget;
   const liste = fokussierbare(box);
   if (!liste.length) { e.preventDefault(); return; }
