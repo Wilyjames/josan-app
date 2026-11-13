@@ -54,7 +54,8 @@ const so = new Date(lu.getTime() + 6 * 86400000);
 const TAG = `${pad(lu.getDate())}.${pad(lu.getMonth() + 1)}-${pad(so.getDate())}.${pad(so.getMonth() + 1)}.${String(so.getFullYear()).slice(2)}`;
 const wRow = (await db.query("select value from public.app_state where key = $1", ["plan:week:" + TAG])).rows[0];
 let ANR = "";
-if (wRow) { const w = JSON.parse(wRow.value); for (const b of w.blocks || []) { for (const D of b.days || []) if (D && D.anr) { ANR = D.anr; break; } if (ANR) break; } }
+// La semaine du KV est COMPACTÉE (packWeek : `d` = tableaux, l'A-Nr. en 3e place, « A-2270 ») : on lit la première A-Nr. dans la valeur brute.
+if (wRow) { const roh = typeof wRow.value === "string" ? wRow.value : JSON.stringify(wRow.value); ANR = ((/"anr"\s*:\s*"([^"]+)"/.exec(roh) || /"(A-?\d{3,})"/.exec(roh) || [])[1]) || ""; }
 const RE = (nr, ein, extra = {}) => ({ nr, anr: ANR, baustelle: "", netto: 1000, brutto: 1190, eingB: ein * 1.19, eingNetto: ein, offen: 0, status: "bez.",
   kunde: "Kunde Nord GmbH", datum: "2026-11-02T12:00:00.000Z", faellig: "2026-11-16T12:00:00.000Z", zeitraumText: "02 -06.11.2026", bestellnr: "BEST-NAV", blatt: "November", ...extra });
 const REG = { stand: "2026-11-13T08:00:00.000Z", rows: [RE("NAV-1", 100), RE("NAV-2", 200), RE("NAV-3", 300), RE("NAV-9", 50, { status: "storniert" })] };
