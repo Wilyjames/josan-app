@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// CONVERSION BRUTE maquette → JSX (ordre de Wilfrid, 08.11.2026, via A).
+// CONVERSION BRUTE maquette → JSX (ordre de Proprietaire, 08.11.2026, via A).
 //
 // La maquette (maquettes/ma-mitarbeiter-app.html, branche coord/uebergabe) fabrique
 // son HTML en JavaScript. Ce script l'ouvre dans Chromium à 390×844, choisit l'onglet

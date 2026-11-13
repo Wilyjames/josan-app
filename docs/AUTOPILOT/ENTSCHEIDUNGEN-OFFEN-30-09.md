@@ -1,4 +1,4 @@
-# Décisions ouvertes pour Wilfrid — 30.09.2026 au soir
+# Décisions ouvertes pour Proprietaire — 30.09.2026 au soir
 
 Ce que les agents des phases E et F, W7 et l'intégration ont laissé ouvert parce que c'est un DROIT, une CONCEPTION ou de l'ARGENT : rien de tout cela n'est décidé à ta place. Une ligne par question, la source entre parenthèses, et ce qui se passe tant que la réponse manque.
 
@@ -36,7 +36,7 @@ Ce que les agents des phases E et F, W7 et l'intégration ont laissé ouvert par
 
 ## Ajouts de la nuit du 30.09 au 01.10 (fenêtre 1, pour la reprise depuis l'autre compte)
 
-### Tranchés par Wilfrid cette nuit
+### Tranchés par Proprietaire cette nuit
 - 272 : le temps de trajet n'est pas payé comme temps de travail (fenêtre Tankgeld).
 - 273 : seuils Tankgeld 150 € / 2 j / 400 € / 5 j ; règle de trajet = Tankgeld sur les valeurs de Kraftstoff ; pas de blocage de la publication du planning ; pas de plafond fixe par nuit (limite = prix de bascule de chaque dossier, dépassement avec motif).
 - 274 : les versions 1 des concepts font foi, les versions 2 de la fenêtre 1 sont refusées.

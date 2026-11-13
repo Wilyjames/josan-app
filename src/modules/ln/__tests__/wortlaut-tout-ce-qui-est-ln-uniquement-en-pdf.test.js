@@ -1,5 +1,5 @@
 // ============================================================
-//  23.10.2026 · Wortlaut de Wilfrid — ET LES DEUX DEPOTS DU LN-MANAGEMENT
+//  23.10.2026 · Wortlaut de Proprietaire — ET LES DEUX DEPOTS DU LN-MANAGEMENT
 //  AUSSI.
 //
 //  La premiere livraison avait ferme les DEUX chemins du Sakra et LAISSE
@@ -8,7 +8,7 @@
 //  seuls (« les leistungsnachweis uploade par les sakra »). La question lui a
 //  ete posee telle quelle, et il a tranche :
 //
-//      « oui tout ce qui est LN uniquement en pdf » (Wilfrid, 23.10.2026)
+//      « oui tout ce qui est LN uniquement en pdf » (Proprietaire, 23.10.2026)
 //
 //  CE QUI RESTAIT OUVERT, ET QUI SE FERME ICI :
 //   ⓐ `mgmt.lnSelbstHochladen` — le LN-Manager depose lui-meme le Nachweis
@@ -21,7 +21,7 @@
 //  photo de telephone, et l image etait le format naturel de ce geste. Avec
 //  cette clause, celui qui range un papier doit le convertir en PDF d abord.
 //  Ce n est pas un effet de bord que j aurais laisse passer : c est la
-//  consequence de la regle, et Wilfrid l a tranchee en connaissant le mot
+//  consequence de la regle, et Proprietaire l a tranchee en connaissant le mot
 //  « tout ».
 //
 //  L AUTORITE NE CHANGE PAS : `lib/dokument/nurPdf.js`, et le verdict se
@@ -124,7 +124,7 @@ describe("ⓒ les QUATRE depots de Leistungsnachweis lisent la MEME autorite", (
   });
 
   it("aucun des quatre ne garde un `accept` qui propose encore l image", () => {
-    const APP = readFileSync(join(HIER, "..", "..", "..", "legacy", "App.jsx"), "utf8");
+    const APP = readFileSync(join(HIER, "..", "..", "ma", "MaPlan.jsx"), "utf8");   // T36 (12.11, M2.u-app1-a) : MaPlan (et son upLn) vit désormais dans src/modules/ma/MaPlan.jsx
     const SAKRA = readFileSync(join(HIER, "..", "components", "SakraLnBereich.jsx"), "utf8");
     for (const [nom, src, ancre] of [
       ["SakraLnBereich", SAKRA, "<input ref={fileRef} type=\"file\""],

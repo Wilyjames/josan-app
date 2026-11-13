@@ -515,7 +515,7 @@ const behandeln = async (req: Request): Promise<Response> => {
       "master", "chefin", "teamleiter", "einsatzleiter", "statistiker",
       "lohn", "kraftstoff", "fuhrpark", "verwaltung", "material", "lnb",
       "projektmanager", "unterkunft", "fahrgemeinschaft",
-      // 01.10.2026 (Wortlaut 328, capture de Wilfrid 19h13 : « Unbekannte
+      // 01.10.2026 (Wortlaut 328, capture de Proprietaire 19h13 : « Unbekannte
       // Rolle: qm ») : + "qm". TROISIÈME fois que cette liste manque un profil.
       // QM1 avait posé l'enum, `rolle_aus_drole` et roles.js, pas cette liste.
       // Le banc `admin-accounts-rollen-liste` la compare désormais à
@@ -680,7 +680,7 @@ const behandeln = async (req: Request): Promise<Response> => {
         //  causes très différentes passent par là :
         //    · la LIMITE D'ENVOI d'Auth (429, « email rate limit exceeded »),
         //      atteinte précisément quand on invite plusieurs personnes de
-        //      suite : elle est TEMPORAIRE, et c'est le cas de Wilfrid ;
+        //      suite : elle est TEMPORAIRE, et c'est le cas de Proprietaire ;
         //    · l'adresse DÉJÀ INSCRITE (422) : le compte existe, il faut
         //      renvoyer l'invitation, pas en créer une seconde ;
         //    · le reste (adresse refusée par le serveur, SMTP cassé).

@@ -104,7 +104,7 @@ b,strong{color:var(--ink); font-weight:700}
 .btn-ic svg{width:19px; height:19px}
 
 /* ---------- En-tête ---------- */
-/* Le bandeau reste en haut de la page et part avec le défilement (Wilfrid,
+/* Le bandeau reste en haut de la page et part avec le défilement (Proprietaire,
    24.09 : « enlève le bandeau d'en haut lorsqu'on scrolle »). */
 .kopf{position:relative; z-index:40; background:rgba(8,16,28,.66); backdrop-filter:saturate(1.4) blur(18px); -webkit-backdrop-filter:saturate(1.4) blur(18px); border-bottom:1px solid rgba(255,255,255,.06)}
 .kopf::after{content:""; position:absolute; left:0; right:0; bottom:-1px; height:1px; background:linear-gradient(90deg,transparent,rgba(212,188,133,.35),transparent)}
@@ -188,7 +188,7 @@ b,strong{color:var(--ink); font-weight:700}
 .laptop{position:absolute; left:0; top:13%; width:80%; animation:schweben 9s ease-in-out -2s infinite}
 /* Les écrans prennent EXACTEMENT le format de la capture (16/10, 390/844) et le
    cadre suit leur hauteur : plus aucun recadrage, l'image commence au bord
-   (Wilfrid : « la photo sur le téléphone n'est pas alignée et ne commence pas
+   (Proprietaire : « la photo sur le téléphone n'est pas alignée et ne commence pas
    au bord du tel »). */
 .l-schirm{position:relative; padding:2.2%; border-radius:16px 16px 5px 5px; background:linear-gradient(160deg,#3B4452 0%,#151B24 45%,#0B0F16 100%); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12), 0 50px 100px -40px rgba(0,0,0,.95)}
 .l-schirm::before{content:""; position:absolute; top:1%; left:50%; width:5px; height:5px; margin-left:-2.5px; border-radius:50%; background:#2A3240}
@@ -208,7 +208,7 @@ b,strong{color:var(--ink); font-weight:700}
 .schirm{position:relative; aspect-ratio:390/844; border-radius:14.6% / 6.8%; overflow:hidden; background:#000}
 .schirm img{display:block; width:100%; height:100%; object-fit:cover}
 /* Dans le téléphone : l'écran de connexion de l'app, capturé en largeur
-   téléphone (390 × 844) sur son image d'attente, droite. Wilfrid, 24.09, après
+   téléphone (390 × 844) sur son image d'attente, droite. Proprietaire, 24.09, après
    avoir vu l'écran « Profil wählen » : « remets l'écran du login, c'est mieux ». */
 .insel{position:absolute; top:1.9%; left:50%; width:31%; height:3.6%; transform:translateX(-50%); border-radius:99px; background:#000; box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
 .glanz{position:absolute; inset:0; pointer-events:none; background:linear-gradient(118deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.05) 28%,transparent 42%)}
@@ -491,7 +491,7 @@ h2 em{font-style:italic; font-weight:500; padding-right:.08em; background:var(--
   .held-text > .erkannt{order:6; justify-content:center}
   .geraete{order:7; display:block; width:100%; max-width:440px; aspect-ratio:1/.66; margin:26px auto 0}
   .held-text > .vertrauen{order:8}
-  /* Le portable et le téléphone CÔTE À CÔTE, tous deux lisibles (Wilfrid : « la
+  /* Le portable et le téléphone CÔTE À CÔTE, tous deux lisibles (Proprietaire : « la
      capture à côté du téléphone n'est pas à sa place » quand le téléphone la
      recouvrait). Le téléphone ne mord que sur le bord droit du portable, jamais
      sur sa carte de connexion ; le groupe occupe toute la largeur, donc son
@@ -605,7 +605,7 @@ h2 em{font-style:italic; font-weight:500; padding-right:.08em; background:var(--
   .blatt-in{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 }
 /* ---------- Raffinement téléphone (24.09 au soir) ----------
-   Wilfrid : « sur l'ordi c'est très beau, mais sur le téléphone ça a l'air
+   Proprietaire : « sur l'ordi c'est très beau, mais sur le téléphone ça a l'air
    grossier, pas raffiné, trop serré ». Sur un petit écran, les mêmes graisses
    et les mêmes tailles qu'au bureau deviennent lourdes. Ici tout descend d'un
    cran : écriture plus fine et plus petite, plus d'air entre les blocs,
@@ -704,7 +704,7 @@ h2 em{font-style:italic; font-weight:500; padding-right:.08em; background:var(--
   .meldung{font-size:13.5px; padding:12px 16px}
 }
 /* ---------- Tenue téléphone (24.09, 19 h 40) ----------
-   Wilfrid : « ça doit être premium, très beau, bien formaté et professionnel,
+   Proprietaire : « ça doit être premium, très beau, bien formaté et professionnel,
    je ne suis pas satisfait du standing ». Sur un téléphone, une page premium
    montre PEU : un visuel fort, un seul bouton doré, des cartes sobres, aucune
    pastille ni chiffre de vitrine. Tout ce bloc ne vaut qu'en dessous de 640 px ;
@@ -1163,7 +1163,7 @@ h2 em{font-style:italic; font-weight:500; padding-right:.08em; background:var(--
 <footer class="fuss">
   <div class="huelle fuss-in">
     <img src="/logo.png" alt="Josan-Bahnbetrieb" width="169" height="96">
-    <span class="wer">© 2026 · Entwickelt von <b>Romuald Wilfrid Nya</b></span>
+    <span class="wer">© 2026 · Entwickelt von <b>Romuald Proprietaire</b></span>
     <nav class="fuss-links" aria-label="Josan Cockpit">
       <a href="/" data-t="anmelden">Anmelden</a>
       <a href="/impressum" data-t="impressum">Impressum</a>

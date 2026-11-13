@@ -7,7 +7,7 @@ vérifiées par `node scripts/v10/lauf4/leser-anker-poser.mjs`. Il remplace
 | table | tête de la mesure | noms | citations |
 |---|---|---|---|
 | `ANKER-LECTEUR-K7` (woche3 + stoerung) | `30855b13d` | 6 | 17 |
-| `ANKER-LECTEUR-KONTROLLE` (kontrolle) | `30855b13d` | 53 | 529 |
+| `ANKER-LECTEUR-KONTROLLE` (kontrolle) | `30855b13d` | 56 | 549 |
 | `ANKER-LECTEUR-V3` (v3) | `30855b13d` | 124 | 577 |
 
 Verdict : `node scripts/v10/lauf4/leser-anker.mjs --pruefen` (puis `--lots kontrolle`, `--lots v3`),
@@ -33,10 +33,10 @@ l’ancre (`[data-anker="antrag"][data-id="…"]`), ce que `selektorVon` accepte
 
 | forme | lignes |
 |---|---|
-| `data-anker="…"` littéral | 4 006 |
+| `data-anker="…"` littéral | 4 056 |
 | dont au schéma K16 (`data-id` à côté) | 198 |
 | `data-anker={… + …}` **cuite** | 301 |
-| `data-testid={… + …}` **cuite** | 73 |
+| `data-testid={… + …}` **cuite** | 93 |
 
 La forme cuite existe donc déjà — `SonstigeAntraegeBereich.jsx:164` en est l’exemple cité par la
 coordination. Elle n’est pas à défaire dans cette fenêtre ; elle n’est pas non plus à recopier
@@ -46,15 +46,15 @@ dans une pose neuve.
 
 | | |
 |---|---|
-| lignes dans les trois tables | 183 |
-| noms distincts | 159 |
+| lignes dans les trois tables | 186 |
+| noms distincts | 162 |
 | dont cités dans plus d’un lot | 24 |
-| **ancres d’app à poser** | **41 noms, 238 citations** |
-| dont sur un écran que le Drehbuch ne déclare pas sans écran | **237** |
-| sur | 16 fichiers, **27 endroits** |
+| **ancres d’app à poser** | **44 noms, 258 citations** |
+| dont sur un écran que le Drehbuch ne déclare pas sans écran | **257** |
+| sur | 17 fichiers, **28 endroits** |
 
-Un nom cité dans deux lots est **une seule pose**. Les 41 noms à poser ne font que
-**27 endroits** : c’est le volume réel de la fenêtre, pas le nombre de lignes.
+Un nom cité dans deux lots est **une seule pose**. Les 44 noms à poser ne font que
+**28 endroits** : c’est le volume réel de la fenêtre, pas le nombre de lignes.
 
 ## `hoch474-*` n’est pas une ancre : c’est l’id d’une recette (28 nom(s) dans ce tas)
 
@@ -218,6 +218,14 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 | `unterkunft-belegung-datum` | 7 | KONTROLLE | UnterkunftHaeuser (683+) | les deux champs « von » / « bis » du panneau de Belegung, par lesquels un sejour se deplace |
 | `unterkunft-zahlung-loeschen-legacy` | 7 | KONTROLLE | UnterkunftHaeuser (565+) | le bouton « × » de suppression d'une Zahlung, et le motif obligatoire qu'il demande (« Zahlung löschen — Grund ist Pflicht ») |
 
+### `src/modules/maB3/TankNachtraeglich.jsx` — 3 ancre(s), 20 citation(s)
+
+| nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
+|---|---|---|---|---|
+| `mitarbeiter-kraftstoff-beleg-verloren` | 8 | KONTROLLE | TankMaAktionen (125+) | le bouton « Beleg verloren » d'une Anfrage payée dont le Tankbeleg manque (le motif est demandé par frage()) |
+| `mitarbeiter-kraftstoff-korrigieren` | 6 | KONTROLLE | TankMaAktionen (123+) | le bouton « Korrigieren » d'une Anfrage encore ouverte du Mitarbeiter |
+| `mitarbeiter-kraftstoff-zurueckziehen` | 6 | KONTROLLE | TankMaAktionen (124+) | le bouton « Zurückziehen » d'une Anfrage encore ouverte du Mitarbeiter (le motif est demandé par frage()) |
+
 ### `src/modules/koordination/components/TeamleiterBereich.jsx` — 4 ancre(s), 13 citation(s)
 
 | nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
@@ -304,11 +312,11 @@ glouton déterministe : le fichier le plus lourd d'abord, toujours au paquet le 
 
 | paquet | fichiers | endroits | noms | citations |
 |---|---|---|---|---|
-| **ANC1** | 8 | 9 | 14 | 80 |
+| **ANC1** | 8 | 9 | 17 | 88 |
 | **ANC2** | 1 | 10 | 13 | 39 |
-| **ANC3** | 7 | 8 | 14 | 119 |
+| **ANC3** | 8 | 9 | 14 | 131 |
 
-### ANC1 — 8 fichier(s), 9 endroit(s), 80 citation(s)
+### ANC1 — 8 fichier(s), 9 endroit(s), 88 citation(s)
 
 Le détail de chaque fichier (noms cités, composant, ce qu'il faut pouvoir lire) est à la
 section ③ ci-dessus.
@@ -318,11 +326,11 @@ section ③ ci-dessus.
 | `src/modules/koordination/components/TeamleiterBereich.jsx` | 1 | 13 |
 | `src/modules/verwaltung/components/VerwaltungBereich.jsx` | 2 | 6 |
 | `src/modules/unterkunft/components/UnterkunftBereich.jsx` | 1 | 38 |
-| `src/modules/lohn/components/LohnBereich.jsx` | 1 | 13 |
-| `src/modules/diagnose/components/DiagnoseView.jsx` | 1 | 4 |
-| `src/modules/projekte/components/ProjekteBereich.jsx` | 1 | 4 |
-| `docs/AUTOPILOT/VT2609/LAUF-4/APP-STRUKTUR-LAUF-4.json` | 1 | 1 |
-| `src/modules/todo/components/AufgabeSchirm.jsx` | 1 | 1 |
+| `src/modules/maB3/TankNachtraeglich.jsx` | 1 | 20 |
+| `src/modules/bestaetigung/components/UnbestaetigtBoard.jsx` | 1 | 4 |
+| `src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx` | 1 | 4 |
+| `src/modules/fuhrpark/components/FuhrparkBereich.jsx` | 1 | 2 |
+| `src/modules/abwesenheit/components/AbwesenheitenView.jsx` | 1 | 1 |
 
 ### ANC2 — 1 fichier(s), 10 endroit(s), 39 citation(s)
 
@@ -333,7 +341,7 @@ section ③ ci-dessus.
 |---|---|---|
 | `src/legacy/App.jsx` | 10 | 39 |
 
-### ANC3 — 7 fichier(s), 8 endroit(s), 119 citation(s)
+### ANC3 — 8 fichier(s), 9 endroit(s), 131 citation(s)
 
 Le détail de chaque fichier (noms cités, composant, ce qu'il faut pouvoir lire) est à la
 section ③ ci-dessus.
@@ -343,8 +351,9 @@ section ③ ci-dessus.
 | `src/modules/statistik/components/StatistikBereich.jsx` | 2 | 36 |
 | `src/modules/dateien/components/BaustellenPostfach.jsx` | 1 | 43 |
 | `src/modules/unterkunft/components/UnterkunftHaeuser.jsx` | 1 | 29 |
-| `src/modules/bestaetigung/components/UnbestaetigtBoard.jsx` | 1 | 4 |
-| `src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx` | 1 | 4 |
-| `src/modules/fuhrpark/components/FuhrparkBereich.jsx` | 1 | 2 |
-| `src/modules/abwesenheit/components/AbwesenheitenView.jsx` | 1 | 1 |
+| `src/modules/lohn/components/LohnBereich.jsx` | 1 | 13 |
+| `src/modules/diagnose/components/DiagnoseView.jsx` | 1 | 4 |
+| `src/modules/projekte/components/ProjekteBereich.jsx` | 1 | 4 |
+| `docs/AUTOPILOT/VT2609/LAUF-4/APP-STRUKTUR-LAUF-4.json` | 1 | 1 |
+| `src/modules/todo/components/AufgabeSchirm.jsx` | 1 | 1 |
 

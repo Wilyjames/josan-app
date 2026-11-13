@@ -5,7 +5,7 @@
 //
 //  POURQUOI CE BANC EXISTE. Le 02-03.09 le cas a été écarté à la LECTURE : « le
 //  jour storniert est exclu partout, donc ni un euro ni un LN ne bougent ».
-//  Wilfrid n'accepte plus un verdict rendu à la lecture. On ne relit donc pas
+//  Proprietaire n'accepte plus un verdict rendu à la lecture. On ne relit donc pas
 //  les exclusions : on DÉPOSE le Tausch, on l'approuve, on ANNULE la Schicht, et
 //  on APPUIE sur « umsetzen » — puis on demande aux lecteurs d'aval (la paie, le
 //  plan) ce qu'ils voient.

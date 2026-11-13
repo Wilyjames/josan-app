@@ -2,7 +2,7 @@
 //  W2 · 29.09.2026 (clause 241 ② du Wortlaut) — PLUSIEURS PLANIFICATEURS
 //  SUR LA MÊME SEMAINE, SANS COLLISION.
 //
-//  CE QUE WILFRID A DIT : « Plusieur personne doivent pouvoir programmer le
+//  CE QUE PROPRIETAIRE A DIT : « Plusieur personne doivent pouvoir programmer le
 //  plan en meme temps sans qu il y ai collision. »
 //
 //  LE FAIT, MESURÉ DANS LE CODE LE 29.09. Une semaine entière est UN seul
@@ -435,7 +435,7 @@ function blockFusion(lauf, pfad, b, m, s) {
     zelleFusion(lauf, `${pfad}.days.${i}`, (b.days || [])[i], (m.days || [])[i], (s.days || [])[i]));
   raus.pers = personenFusion(lauf, `${pfad}.pers`, b.pers, m.pers, s.pers);
   raus.mat = listeFusion(lauf, `${pfad}.mat`, b.mat, m.mat, s.mat, objektFusion, materialAnker);
-  // 01.10.2026 · Wortlaut 293 — Wilfrid : « quand on choisi josan ca ne se
+  // 01.10.2026 · Wortlaut 293 — Proprietaire : « quand on choisi josan ca ne se
   // choisi tjrs po ». LES DEUX CHAMPS DU KASTEN QUE CETTE FUSION OUBLIAIT. Elle
   // reconstruit le Kasten champ par champ, et `eigentum` (la marque Josan ou
   // Fremdfirma) comme `nachweis` (Kunde, Vorlage, numéros du donneur d'ordre)

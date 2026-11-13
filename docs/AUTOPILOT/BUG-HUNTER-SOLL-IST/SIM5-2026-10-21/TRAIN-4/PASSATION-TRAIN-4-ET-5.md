@@ -2,8 +2,8 @@
 
 > **LE TRAIN 3 EST EN PRODUCTION depuis 07:05 UTC** (production version `3ade9fb6-a965-46f9-a697-c87f8b4de0b8`, staging `41c96392-…`, 7/7 migrations, notify, sondes vertes, cron push à 0,0 s ; journal `b7c639e16`).
 > **La coordination principale pose ; le coordinateur ne pose jamais.**
-> **Ordre de Wilfrid (§0 bis `581a8d620`) : « dès que le train 4 est prêt déploie immédiatement ».** Suite verte sous serrure sur la tête exacte → « SUITE VERTE <sha> » → la principale pose staging puis production sans attendre les preuves d'écran.
-> **Sessions cloud de Wilfrid ARCHIVÉES** (23.10 ~07:15 UTC, ordre « stop les agents qui n'ont plus lieu d'être ») : toutes sauf **QM+Checkliste**, qui garde **37 commits LOCAUX NON POUSSÉS** sur `sim5/kap-21-qm` — Wilfrid doit lui dire, DANS SA session, de pousser, sinon ce travail est perdu. Tout le reste est poussé sur les branches `sim5/*`.
+> **Ordre de Proprietaire (§0 bis `581a8d620`) : « dès que le train 4 est prêt déploie immédiatement ».** Suite verte sous serrure sur la tête exacte → « SUITE VERTE <sha> » → la principale pose staging puis production sans attendre les preuves d'écran.
+> **Sessions cloud de Proprietaire ARCHIVÉES** (23.10 ~07:15 UTC, ordre « stop les agents qui n'ont plus lieu d'être ») : toutes sauf **QM+Checkliste**, qui garde **37 commits LOCAUX NON POUSSÉS** sur `sim5/kap-21-qm` — Proprietaire doit lui dire, DANS SA session, de pousser, sinon ce travail est perdu. Tout le reste est poussé sur les branches `sim5/*`.
 
 > **TÊTE FINALE DU TRAIN 4 : `03b2d725e`** (23.10 ~07:40 UTC) = `9064acfa3` + la chaîne LAUF-4 commitée. LEÇON : le banc `gate-sweep.test.js` RÉÉCRIT `src/diagnose/gate-sweep.json` ; il faut donc le jouer AVANT `kontrollen.mjs`, sinon les fichiers de jour gardent d'anciens numéros (900 au lieu de 972) et `kontrollen.test.js` ① rougit. Ordre tenu : Gate Sweep 38/38 → kontrollen point fixe 2 passes → chaîne → portes 0/0 → banc 192/192 → commit. Suite complète lancée sur `03b2d725e` (`outils-coordinateur/suite.sh` : netzsperre, build, 4 tranches). Si elle n'a pas rendu `TRAIN-4/suite-complete.txt`, la rejouer depuis `03b2d725e` avec `suite.sh`.
 
@@ -29,11 +29,11 @@ Contrôles : `App.jsx` 22593 lignes ; `lnMonatStop` présent ; `updateWeek(wi,` 
 
 **Course :** relancée ~07:20 UTC sur `9064acfa3` (`TRAIN-4/outils-coordinateur/run.sh`). Si elle ne rend pas `TRAIN-4/suite-complete.txt`, **REJOUER** depuis `9064acfa3` avec ce script (chaîne, portes, banc, netzsperre, build, 4 tranches `--maxWorkers=1`, ~1 h 05), sous la serrure `c018d8e19` présente dans la tête.
 
-**Migrations du train 4** (écrites, jamais appliquées ; brouillon Essai cloud `b67286342`, banc T3+T4 `ee33f3fb4`) : `20261023002000` (O4 ; existe en DOUBLE identique sur korrektur-o4 et korrektur-perf → une seule pose), `20261023030000` (index `app_state.key`, sans concurrently), `20261023040000` (garde `schreibrechte` : seuls master et chefin la changent ; à garder, mot de Wilfrid `34d7d9a81`).
+**Migrations du train 4** (écrites, jamais appliquées ; brouillon Essai cloud `b67286342`, banc T3+T4 `ee33f3fb4`) : `20261023002000` (O4 ; existe en DOUBLE identique sur korrektur-o4 et korrektur-perf → une seule pose), `20261023030000` (index `app_state.key`, sans concurrently), `20261023040000` (garde `schreibrechte` : seuls master et chefin la changent ; à garder, mot de Proprietaire `34d7d9a81`).
 
 **Dette 1:1 connue, sans effet en production** : Istzeiten (`d1e12e225`) compte 25 écarts qui décalent des pointeurs VIVANTS (critère §0 bis `a8b04343a`) dans les têtes du train 4 — à réparer par leurs propriétaires au train 5 (détail fichier:ligne dans `fix/FEATURE-ISTZEITEN-TRAIN-2.md` de sa branche).
 
-## 2. TRAIN 5 — tout ce qui est sorti du train 4 (mot de Wilfrid : « mets dans le train 5 »)
+## 2. TRAIN 5 — tout ce qui est sorti du train 4 (mot de Proprietaire : « mets dans le train 5 »)
 
 | sujet | branche / tête | état | à faire |
 |---|---|---|---|
@@ -48,10 +48,10 @@ Contrôles : `App.jsx` 22593 lignes ; `lnMonatStop` présent ; `updateWeek(wi,` 
 | ABW-PUSH-GERAET-ANMELDUNG-01 : « aktivieren » inactif 50 s, aucune écriture `push_subscriptions` | S1-ma `cbd9861ee` | INCONCLUANT | refaire l'essai sur le staging posé ; si c'est le produit → O4 |
 | Fuhrpark A12 / ABW-FUHRPARK-02/03 | `sim5/kap-11-fuhrpark` `14aa9cd5b` | toujours ouverts | — |
 | Fahrgemeinschaft S065 écriture réelle | `sim5/kap-13-fahrgemeinschaft` | jamais faite (permission du harnais) | permission humaine dans la session |
-| QM : âge/marquage, case cochée nom+heure ; 37 commits locaux | `sim5/kap-21-qm` | NON MESURÉ / NON POUSSÉ | Wilfrid dans la session QM |
+| QM : âge/marquage, case cochée nom+heure ; 37 commits locaux | `sim5/kap-21-qm` | NON MESURÉ / NON POUSSÉ | Proprietaire dans la session QM |
 | Preuves d'écran T3 restantes : S1-planung (Doppelbelegung), S1-bureau (Stammdaten) | — | non faites (sessions archivées) | tout défaut → train 5 |
 | Dette 1:1 : 25 pointeurs vivants décalés | Istzeiten `d1e12e225` | listés | propriétaires |
-| Purge d'historique des 17 captures (noms hors jeu, Krankmeldungen) | — | retirées de la tête `e9e8079ee` ; historique NON purgé (décision `06a172f9d`) | Wilfrid, en fin de campagne |
+| Purge d'historique des 17 captures (noms hors jeu, Krankmeldungen) | — | retirées de la tête `e9e8079ee` ; historique NON purgé (décision `06a172f9d`) | Proprietaire, en fin de campagne |
 
 ## 3. Ce qui est tranché (CONSIGNES §0 bis)
 

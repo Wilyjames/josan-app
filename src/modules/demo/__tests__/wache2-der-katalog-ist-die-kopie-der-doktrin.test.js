@@ -23,7 +23,7 @@
 //  dans les migrations. Si les deux ne disent plus la même chose, il nomme la
 //  table, la clef et le sens de l écart.
 //
-//  LES DEUX EXCEPTIONS DE WILFRID, DU 12.09, QU IL FAUT CONNAÎTRE PAR LEUR
+//  LES DEUX EXCEPTIONS DE PROPRIETAIRE, DU 12.09, QU IL FAUT CONNAÎTRE PAR LEUR
 //  NOM SOUS PEINE DE ROUGIR SUR UNE DÉCISION LÉGITIME :
 //   ① la grille des forfaits de coûts (« kostenmodell_saetze ») est du
 //      paramétrage, alors qu elle partage un tiroir du magasin avec les
@@ -73,21 +73,21 @@ const GLOBAL_QUELLE = fs.readFileSync(
 
 // ------------------------------------------------------------
 //  LES DEUX DÉCISIONS DU 12.09, ET RIEN D AUTRE. Cette liste est fermée : un
-//  troisième nom qui y entrerait sans une décision de Wilfrid ferait taire le
+//  troisième nom qui y entrerait sans une décision de Proprietaire ferait taire le
 //  contrôle ① exactement là où il sert.
 // ------------------------------------------------------------
 const AUSNAHMEN = [
   {
     tabelle: "kostenmodell_saetze",
     magasin: "state:finanzen",
-    motif: "Décision de Wilfrid du 12.09.2026 : « les forfaits de coûts restent, les factures et les dépenses partent ». "
+    motif: "Décision de Proprietaire du 12.09.2026 : « les forfaits de coûts restent, les factures et les dépenses partent ». "
       + "Ce sont des réglages posés une fois pour toutes ; ils ne se relisent nulle part ailleurs, et une grille vide "
       + "se calcule très bien en rendant zéro, donc la perte serait silencieuse.",
   },
   {
     tabelle: "dokumentation_nummernkreise",
     magasin: "state:dokumentationen",
-    motif: "Décision de Wilfrid du 12.09.2026. Un compteur remis à zéro redistribue un numéro déjà parti sur du papier : "
+    motif: "Décision de Proprietaire du 12.09.2026. Un compteur remis à zéro redistribue un numéro déjà parti sur du papier : "
       + "la documentation remise à un client, un assureur ou une administration se retrouverait avec un sosie. "
       + "Le conserver ne coûte rien : ni nom, ni euro, ni chantier, seulement une année et un dernier numéro.",
   },
@@ -262,14 +262,14 @@ describe("garde ② ② · les magasins mixtes, mesurés en faisant le geste", (
   });
 });
 
-describe("garde ② ③ · les deux décisions de Wilfrid, nommées, et pas une de plus", () => {
+describe("garde ② ③ · les deux décisions de Proprietaire, nommées, et pas une de plus", () => {
   it("les deux tables sont bien du paramétrage dans le catalogue", () => {
     const perdues = AUSNAHMEN
       .map((a) => ({ ...a, klasse: (bild.klassen.get(a.tabelle) || {}).klasse || "absente" }))
       .filter((a) => a.klasse !== "referenz")
       .map((a) => ({ tabelle: a.tabelle, klasse: a.klasse, motif: a.motif }));
     expect(perdues, "Une décision prise sur dossier le 12.09 vient d être défaite par une migration. Ce ne sont pas des "
-      + "lignes de catalogue comme les autres : chacune a été posée à Wilfrid parce que les deux réponses se défendaient, "
+      + "lignes de catalogue comme les autres : chacune a été posée à Proprietaire parce que les deux réponses se défendaient, "
       + "et le motif est écrit ici pour que personne n ait à la reprendre de mémoire. Si elle doit changer, elle se "
       + `retranche, elle ne se corrige pas. ${JSON.stringify(perdues)}`).toEqual([]);
   });

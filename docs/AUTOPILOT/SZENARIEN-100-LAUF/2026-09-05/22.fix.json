@@ -39,13 +39,13 @@
     {
       "was": "S22 attend une cloche CHEZ L'HOMME, en sa langue (« Notifications | trois cloches | cloche MA1, en turc »). Aujourd'hui dokumentAblaufMelden n'envoie qu'au canal « dispo:verwaltung » : l'homme n'est jamais prévenu que SON papier expire — il l'apprend le jour où le Wochenplan le refuse.",
       "chiffres": "La porte balaie laeuftAbListe() sur TOUTE la maison. Ouvrir un second destinataire ferait sonner, au premier chargement d'un écran Verwaltung, chaque palier déjà franchi de chaque document des 66 Mitarbeiter réels en exploitation — sur leurs téléphones, sans que personne l'ait demandé. Les identifiants sont déterministes (dok-ablauf:<doc>:<échéance>:<palier>), donc le rattrapage historique partirait d'un coup.",
-      "frage": "Wilfrid : le collaborateur doit-il recevoir lui-même l'alerte d'échéance de ses propres papiers, en sa langue ? Et si oui, à partir de quel palier (tous, ou seulement J-30 et J-7), et faut-il taire les paliers déjà franchis avant la mise en service (un Stichtag, comme PRUEF_STICHTAG le fait déjà pour le contrôle) ?",
+      "frage": "Proprietaire : le collaborateur doit-il recevoir lui-même l'alerte d'échéance de ses propres papiers, en sa langue ? Et si oui, à partir de quel palier (tous, ou seulement J-30 et J-7), et faut-il taire les paliers déjà franchis avant la mise en service (un Stichtag, comme PRUEF_STICHTAG le fait déjà pour le contrôle) ?",
       "nicht_getan": "Rien n'a été construit : une cloche vers des personnes réelles est une décision d'exploitation, pas une réparation."
     },
     {
       "was": "Le réglage des paliers est désormais saisissable, mais il vaut pour TOUTE la maison sur ce type (il n'y a pas de palier par personne ni par exemplaire) — c'est bien la doctrine du module (« on juge par TYPE, pas par exemplaire », confirmée VERTE par la mesure du 05.09), et le scénario ne la contredit pas. Reste à décider si les six types Pflicht réels doivent passer à 60/30/7 : le geste est un clic par type, personne ne l'a demandé.",
       "chiffres": "Les types du semis standard (dt-sipo, dt-buep, dt-sas, dt-fs, dt-g25, dt-vertrag, dt-eh) naissent tous à [30, 7] — inchangé par cette réparation.",
-      "frage": "Wilfrid : veux-tu que le SiPO-, le BÜP- et le SAS-Schein passent à 60, 30, 7 (deux mois de préavis pour un renouvellement qui prend des semaines) ?",
+      "frage": "Proprietaire : veux-tu que le SiPO-, le BÜP- et le SAS-Schein passent à 60, 30, 7 (deux mois de préavis pour un renouvellement qui prend des semaines) ?",
       "nicht_getan": "Aucun type réel n'a été modifié — le correcteur n'écrit pas dans la base d'exploitation."
     }
   ],

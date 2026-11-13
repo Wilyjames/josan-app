@@ -385,7 +385,7 @@ describe("BEFUNDE — ce que la clôture a mis au jour", () => {
     // des points restent ouverts (« la vie ne s'arrête pas »). Mais la porte
     // promet en toutes lettres que « c'est ÉCRIT » — et pour un appelant qui
     // n'apporte pas de photo, rien ne l'est. C'est dit en `offen`, pas épinglé
-    // comme défaut : la règle de conduite appartient à Wilfrid.
+    // comme défaut : la règle de conduite appartient à Proprietaire.
     const offen = offeneFaelleImMonat(await lohnKlaerungRepository.liste(), "2026-09");
     expect(offen, "les trois cas du cahier §10 n'ont jamais été tranchés ici")
       .toHaveLength(3);

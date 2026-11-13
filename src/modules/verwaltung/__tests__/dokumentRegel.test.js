@@ -118,7 +118,7 @@ describe("régime STRICT — un justificatif absent bloque aussi", () => {
       "Bahnarzt et Sehtest ne sont exigés que du Sakra — l'Arbeiter travaille").toBe(true);
     expect(maPlanbar([], TYPEN, ["150 SA"], new Date(), streng).planbar,
       "…et le Sakra, lui, doit les produire").toBe(false);
-    // HOTFIX SPERRE 10.11.2026 — décision du propriétaire (Wilfrid), mot pour mot : « La fonction SAS et
+    // HOTFIX SPERRE 10.11.2026 — décision du propriétaire (Proprietaire), mot pour mot : « La fonction SAS et
     // Bahnerder et Helfer n'ont pas de Sperre sur le Bahnarzt et le Psycho. Donc, quand on va mettre la Sperre, ça ne
     // doit pas être un facteur bloquant pour ces trois fonctions-là. »
     // Le « vrai Pflicht » qui ferme tout, 200 ARB compris, est donc un AUTRE papier que le Bahnarzt…

@@ -79,6 +79,8 @@ export async function zustandLesen(id, { nav = typeof navigator !== "undefined" 
 }
 
 const REFUS = new Set(["NotAllowedError", "SecurityError", "PermissionDeniedError"]);
+// FAUTE-A2-modules-08 (13.11) : aucun appareil (pas de caméra, pas de micro, ou aucun ne répond aux contraintes) — « nicht verfügbar », pas « unbekannt » : on ne redemande pas sans fin.
+const KEIN_GERAET = new Set(["NotFoundError", "DevicesNotFoundError", "OverconstrainedError", "ConstraintNotSatisfiedError"]);
 
 /** Demande — À N'APPELER QUE D'UN GESTE. Rend l'état après la demande ; le flux ouvert est fermé tout de suite. */
 export async function anfragen(id, { nav = typeof navigator !== "undefined" ? navigator : null, NotificationApi = typeof Notification !== "undefined" ? Notification : null } = {}) {
@@ -100,7 +102,7 @@ export async function anfragen(id, { nav = typeof navigator !== "undefined" ? na
       return ZUSTAND.ERTEILT;
     }
   } catch (e) {
-    return e && REFUS.has(e.name) ? ZUSTAND.VERWEIGERT : ZUSTAND.UNBEKANNT;
+    return e && REFUS.has(e.name) ? ZUSTAND.VERWEIGERT : e && KEIN_GERAET.has(e.name) ? ZUSTAND.NICHT_MOEGLICH : ZUSTAND.UNBEKANNT;
   }
   return ZUSTAND.UNBEKANNT;
 }

@@ -120,7 +120,7 @@ let KANAL = null;
  *  « Speichern » de 20 droits = 40+ lignes) se lisent en UNE lecture, au plus
  *  `entprellen` après le premier (Audit 20-M7). */
 export function starteRechte(supabase, { entprellen = 2000 } = {}) {
-  if (!supabase || KANAL) return;
+  if (!supabase || KANAL || RT_GESTARTET) return; const nurMitSitzung = RT_SITZUNG; if (nurMitSitzung) RT_GESTARTET = true;   // 12.11.2026 · M2 : interrupteur rechte_rt_sitzung (fin de fichier) ; AUS : comme avant
   // R3.4 · 28.10.2026 (perf boot) — UNE lecture au démarrage, pas deux.
   // Boot-bank (RTT 250) : `role_permissions` (60 Ko) lu deux fois de suite —
   // l'événement de session initial ET `getSession` plus bas. Une lecture en
@@ -162,12 +162,12 @@ export function starteRechte(supabase, { entprellen = 2000 } = {}) {
     uhr = setTimeout(() => { uhr = null; (imFlug || Promise.resolve()).then(() => lesen(gelesenFuer)); }, entprellen);
   };
   try {
-    supabase.auth.onAuthStateChange((evt, s) => { if (s) sitzung(s); else { gelesenFuer = null; ruhend = null; setRechteBedarf(null); setRechteZeilen([]); } });
-    KANAL = supabase.channel("rechte_rt")
-      .on("postgres_changes", { event: "*", schema: "public", table: "role_permissions" }, geaendert)
-      .subscribe();
+    supabase.auth.onAuthStateChange((evt, s) => { if (s) { if (nurMitSitzung) rtKanalAuf(supabase, geaendert); sitzung(s); } else { if (nurMitSitzung) rtKanalZu(supabase); gelesenFuer = null; ruhend = null; setRechteBedarf(null); setRechteZeilen([]); } });
+    if (!nurMitSitzung) rtKanalAuf(supabase, geaendert);   // AUS : le canal « rechte_rt » s'ouvre au chargement, comme avant ; AN : à la connexion (rtKanalAuf / rtKanalZu, fin de fichier)
+    // (le canal lui-même : rtKanalAuf, en fin de fichier — même canal, même filtre role_permissions, même rappel)
+    // 12.11.2026 · M2 (RAPPORT-m2-realtime-anon-1112) : AN, une page sans session ne garde plus de websocket.
   } catch (e) { console.warn("[rechte] temps réel", e); }
-  Promise.resolve(supabase.auth.getSession?.()).then((r) => { if (r?.data?.session) sitzung(r.data.session); }).catch(() => {});   // 27.10.2026 : pas de lecture anon avant login (401 role_permissions)
+  Promise.resolve(supabase.auth.getSession?.()).then((r) => { if (r?.data?.session) { if (nurMitSitzung) rtKanalAuf(supabase, geaendert); sitzung(r.data.session); } }).catch(() => {});   // 27.10.2026 : pas de lecture anon avant login (401 role_permissions)
 }
 
 /** L-REFUS · 11.11.2026 — le catalogue pour un ÉCRAN (Module je Profil, Rechte-Matrix) : même garde de session que
@@ -199,4 +199,30 @@ export function schreibListeSetzen(supabase, bereich, alt, neu) {
     ...[...a].filter((r) => !n.has(r)).map((drole) => ({ drole, recht, an: false })),
   ];
   return aenderungen.length ? rechteSetzen(supabase, aenderungen) : Promise.resolve(false);
+}
+
+// ============================================================
+//  12.11.2026 · M2 (RAPPORT-m2-realtime-anon-1112) — LE CANAL « rechte_rt »
+//  SEULEMENT AVEC UNE SESSION. Interrupteur `rechte_rt_sitzung`
+//  (VITE_RECHTE_RT_SITZUNG=an, AUS par défaut ; banc : rechteRtSitzungSetzen).
+//  AUS : « rechte_rt » s'ouvre au chargement, sans session (aujourd'hui : chaque
+//  page anonyme garde un websocket). AN : le canal s'ouvre à la connexion et se
+//  retire à la déconnexion ; connecté, c'est le même canal qu'avant.
+//  Fiche : docs/schalter/rechte-rt-sitzung.md. Mise en forme A.chef-lib : lignes
+//  de starteRechte changées sur place, le code neuf ici (src/lib, LIENS ⑦).
+// ============================================================
+let RT_SITZUNG = String(import.meta.env?.VITE_RECHTE_RT_SITZUNG || "").toLowerCase() === "an";
+export const rechteRtSitzungSetzen = (an) => { RT_SITZUNG = !!an; };
+let RT_GESTARTET = false;
+function rtKanalAuf(supabase, geaendert) {
+  if (KANAL) return;
+  try {
+    KANAL = supabase.channel("rechte_rt")
+      .on("postgres_changes", { event: "*", schema: "public", table: "role_permissions" }, geaendert)
+      .subscribe();
+  } catch (e) { console.warn("[rechte] temps réel", e); }
+}
+function rtKanalZu(supabase) {   // AN seulement : à la déconnexion, plus de socket pour une page sans session
+  const k = KANAL; if (!k) return; KANAL = null;
+  try { Promise.resolve(supabase.removeChannel(k)).catch(() => {}); } catch { /* déjà retiré */ }
 }

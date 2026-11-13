@@ -1,6 +1,6 @@
 # ✅ SUITE COMPLÈTE VERTE — 0 rouge, tête `079c31e99`
 
-> « corrige tout » (Wilfrid, 23.10.2026) — **tenu, et mesuré.**
+> « corrige tout » (Proprietaire, 23.10.2026) — **tenu, et mesuré.**
 
 | | |
 |---|---|
@@ -29,14 +29,14 @@ que la course entière est plus légère, et ils restent verts 3/3 joués seuls.
 écrit et éprouvé, **volontairement non commis**, parce qu'il bloquerait la pose
 et que onze des vingt-et-un sont dans les domaines d'autres lots. Dossier :
 [VINGT-ET-UN-SCEAUX-MORTS.md](VINGT-ET-UN-SCEAUX-MORTS.md), correctif prêt :
-`correctif-pret-register-spalten.mjs.txt`. **Décision due à Wilfrid et à la
+`correctif-pret-register-spalten.mjs.txt`. **Décision due à Proprietaire et à la
 session de pose.**
 
 ---
 
 # La suite complète sur la tête finale — les 10 rouges attribués un par un
 
-> Demandé par Wilfrid : « Rejoue la suite complète sur la tête finale, sous la
+> Demandé par Proprietaire : « Rejoue la suite complète sur la tête finale, sous la
 > serrure, et attribue tout rouge clause par clause comme tu viens de le faire. »
 
 ## La course
@@ -50,7 +50,7 @@ session de pose.**
 | résultat | **8 fichiers rouges / 10 clauses** · 2 912 fichiers verts · 37 884 clauses vertes |
 | sortie brute | `suite-complete-tete-finale.txt` |
 
-Wilfrid a nommé la tête `52ad8734f` dans sa demande ; la tête réelle au moment
+Proprietaire a nommé la tête `52ad8734f` dans sa demande ; la tête réelle au moment
 de la course était `f7dc6bdd3`, qui ajoute **un commit de documentation
 seulement** (les deux sorties des huit fichiers). Le code mesuré est donc bien
 celui qu'il visait.
@@ -76,7 +76,7 @@ et que j'ai réparées à la cause**, plus une des instables :
 | `kontrollen` ② bis, ③, `ecran-netz` ⑦ | instables : sorties cette fois |
 
 **Les six qui étaient à moi ne reviennent pas.** C'est la vérification qui
-manquait, et c'est elle que Wilfrid a demandée.
+manquait, et c'est elle que Proprietaire a demandée.
 
 ## Les 10 clauses de cette course
 

@@ -2,7 +2,7 @@
 //  HOTFIX SPERRE (10.11.2026) — BAHNARZT UND PSYCHO SPERREN HELFER, BAHNERDER
 //  (BAE) UND SAS NICHT.
 //
-//  Ordre du propriétaire (Wilfrid, 10.11.2026), mot pour mot : « La fonction
+//  Ordre du propriétaire (Proprietaire, 10.11.2026), mot pour mot : « La fonction
 //  SAS et Bahnerder et Helfer n'ont pas de Sperre sur le Bahnarzt et le
 //  Psycho. Donc, quand on va mettre la Sperre, ça ne doit pas être un facteur
 //  bloquant pour ces trois fonctions-là. »

@@ -103,8 +103,8 @@ describe("la porte — akzeptanzZuruecknehmen", () => {
   it("rien n'est effacé : la reprise NOMME qui, quand, pourquoi — et qui avait accepté", async () => {
     const rec = await akzeptiert();
     const r = await lnManagementRepository.akzeptanzZuruecknehmen({
-      key: KEY, rec, grund: "Falsche Baustelle", akteur: "Wilfrid", rolle: "master" });
-    expect(r.rec.akzeptanzZurueck.von).toBe("Wilfrid");
+      key: KEY, rec, grund: "Falsche Baustelle", akteur: "Proprietaire", rolle: "master" });
+    expect(r.rec.akzeptanzZurueck.von).toBe("Proprietaire");
     expect(r.rec.akzeptanzZurueck.grund).toBe("Falsche Baustelle");
     expect(r.rec.akzeptanzZurueck.warPruefer, "qui avait accepté reste au dossier").toBe("Tobias");
     expect(r.rec.akzeptanzZurueck.ts).toBeTruthy();
@@ -150,7 +150,7 @@ describe("la porte — akzeptanzZuruecknehmen", () => {
   // toThrow(/geschlossen/)` puis la même reprise après réouverture.
   it("MOIS CLOS : la porte passe et le NOTE — ohne Lohnwirkung", async () => {
     const rec = await akzeptiert();
-    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Wilfrid", rolle: "master",
+    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Proprietaire", rolle: "master",
       erzwungen: true, schnappschuss: null });
     const r = await lnManagementRepository.akzeptanzZuruecknehmen({
       key: KEY, rec, grund: "Eine Seite fehlte", akteur: "Tobias", rolle: "lnb", monat: MONAT });

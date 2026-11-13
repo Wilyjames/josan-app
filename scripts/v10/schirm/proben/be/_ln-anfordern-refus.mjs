@@ -2,7 +2,7 @@
 //  24.09.2026 · BLOC BE, teamleiter-ln-anfordern — CE QUE DIT UN REFUS DE
 //  « LN anfordern », LU SANS NAVIGATEUR.
 //
-//  LA DECISION (Wilfrid, 24.09, « droit etroit ») : la porte des boutons
+//  LA DECISION (Proprietaire, 24.09, « droit etroit ») : la porte des boutons
 //  « 📨 LN anfordern » / « 📨 Erneut erinnern », `lnAnfrageRepository.anfordern`
 //  (src/modules/ln/anfrageRepository.js, carte `je` de torWache), juge le
 //  domaine etroit `ln_anforderung` (src/lib/roles.js : master, chefin, lnb,
@@ -69,7 +69,7 @@ export function refusDeuten(text) {
   return { art: "anderes_recht", bereich };
 }
 
-const DOMAINE = "la porte `lnAnfrageRepository.anfordern` juge depuis la decision de Wilfrid du 24.09 le domaine etroit "
+const DOMAINE = "la porte `lnAnfrageRepository.anfordern` juge depuis la decision de Proprietaire du 24.09 le domaine etroit "
   + "`ln_anforderung` (« LN anfordern » : master, chefin, lnb, teamleiter ; src/lib/roles.js, et la carte `je` de "
   + "src/modules/ln/anfrageRepository.js)";
 

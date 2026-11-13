@@ -24,7 +24,7 @@ Cela coûte 25 px de hauteur au téléphone. C'est le prix d'un verdict qui se l
 
 La phrase « 936,00 € Kosten sind nur pauschal umgelegt, nicht direkt zugeordnet » était rendue deux fois sur le même écran — compte vérifié dans le texte de la page, pas estimé à l'œil : une fois comme manque dans la bande rouge, une fois à l'intérieur de la phrase du verdict. Au téléphone cela coûtait trois lignes sur les sept de la boîte.
 
-Je ne l'avais pas coupée de moi-même, parce que cette seconde occurrence appartenait à la garde de la clause 249, « la complétude avant le mot déficit », et que retirer un mot d'une garde est une décision. La mesure a été portée à Wilfrid, qui a répondu « corrige » (Wortlaut 318).
+Je ne l'avais pas coupée de moi-même, parce que cette seconde occurrence appartenait à la garde de la clause 249, « la complétude avant le mot déficit », et que retirer un mot d'une garde est une décision. La mesure a été portée à Proprietaire, qui a répondu « corrige » (Wortlaut 318).
 
 C'est fait. La phrase vit maintenant dans la bande des manques, une seule fois, et le verdict y renvoie sans la réciter ni répéter son montant. La garde n'a pas bougé d'un mot : le verrou reste fermé, le mot reste « vermutet », et la condition de sa levée est toujours écrite.
 

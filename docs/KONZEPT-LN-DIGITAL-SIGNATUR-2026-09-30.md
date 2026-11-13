@@ -1,6 +1,6 @@
 # KONZEPT — LN digital : le dossier vivant de la prestation
 
-Version de concept du 30.09.2026, enrichie à la demande de Wilfrid : « améliore ce concept… rends-le dans une autre dimension ».
+Version de concept du 30.09.2026, enrichie à la demande de Proprietaire : « améliore ce concept… rends-le dans une autre dimension ».
 
 **Chaque Leistungsnachweis porte la prestation, sa version, ses responsables et ses preuves. À chaque instant, le Cockpit indique ce qui est établi, ce qui manque et la prochaine action utile.**
 

@@ -1,6 +1,6 @@
 // ============================================================
 //  FORMAT — « VERLAUF — WER HAT WAS GETAN doit être mieux formaté »
-//  (Wilfrid, 04.09.2026, 17 h 20).
+//  (Proprietaire, 04.09.2026, 17 h 20).
 //
 //  Ce banc ne juge PAS le comportement du journal : quatre bancs voisins s'en
 //  chargent déjà (n°128 tient debout, n°129/130 nomme ce qui a été supprimé,

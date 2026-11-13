@@ -32,7 +32,7 @@
   "eingabe": {
    "id": "dok-vt2609-ln-b01-kw48",
    "grund": "LAUF 4, essai : Fassung durch eine neuere ersetzt",
-   "von": "Wilfrid Nya",
+   "von": "Proprietaire",
    "basis": {
     "art": "rest",
     "tabelle": "app_state",
@@ -55,7 +55,7 @@
     }
    ]
   },
-  "text": "Wilfrid Nya : l'archivage d'un Leistungsnachweis : état archiviert, la fiche reste au magasin avec ses versions et son PDF (dokumentAblage.archivieren), passage du geste"
+  "text": "Proprietaire : l'archivage d'un Leistungsnachweis : état archiviert, la fiche reste au magasin avec ses versions et son PDF (dokumentAblage.archivieren), passage du geste"
  },
  "varianten": [
   {

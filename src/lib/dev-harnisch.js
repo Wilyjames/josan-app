@@ -102,7 +102,7 @@ export function harnischKonto(suche, istEntwicklung) {
   return null;
 }
 
-/** 14.10.2026 · URGENCE (Wilfrid) — le monde que la porte aurait lié à la
+/** 14.10.2026 · URGENCE (Proprietaire) — le monde que la porte aurait lié à la
  *  session (onglet « Mitarbeiter » / « Disposition »), joué sans porte :
  *  `&welt=ma` ou `&welt=dispo`. Absent = le monde du rôle, comme une session
  *  ouverte avant la règle. Rien de plus : le harnais ne refuse personne, il

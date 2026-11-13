@@ -1,4 +1,4 @@
-// 09.11.2026 · FIX-TEAM (ordre de Wilfrid, A 00:12Z) — LA table d'émoticônes des Abteilungen (src/lib/abteilungIkonen.js),
+// 09.11.2026 · FIX-TEAM (ordre de Proprietaire, A 00:12Z) — LA table d'émoticônes des Abteilungen (src/lib/abteilungIkonen.js),
 //  partagée par le Team MA et la Dispo (KOMM-11).
 //  ① chaque Abteilung de CHAT_ABTEILUNGEN a son entrée, plus Disposition, Qualitätsstelle, Schwarzes Brett ;
 //  ② une couleur PAR service (toutes différentes) ; ③ le pictogramme blanc se lit : contraste blanc / couleur ≥ 4,5:1 ;

@@ -19,7 +19,7 @@
 //    saute. Décision du lot (456) : le défaut reste l'ordre de création et
 //    non « par premier jour d'activité » (§2.4) ; le commentaire de la
 //    grille (App.jsx, WochenboardGrid) le dit déjà : un tri par premier jour
-//    ferait bouger une ligne à chaque jour ajouté, et Wilfrid a accepté ce
+//    ferait bouger une ligne à chaque jour ajouté, et Proprietaire a accepté ce
 //    dessin (clauses 421 à 426).
 //
 //  ② L'IDENTITÉ DE LIGNE (§8.2). Une ligne est reconnue d'une semaine à
