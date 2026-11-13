@@ -34,7 +34,7 @@ import { FEHLER_WORT, fehlerText } from "../wortlaut.js"; import { zwillingWoche
 //  passait pour un succès : « Zurückziehen » refusé ne peignait rien du tout.
 const refusText = (r) => {
   if (r && r.refus) return r.refus.text || r.refus.code || "";
-  if (r && r.art === "fehlgeschlagen") return fehlerText(r.fehler) || FEHLER_WORT.unbekannt;
+  if (r && r.art === "fehlgeschlagen") return fehlerText(r.fehler) || FEHLER_WORT.unbekannt; if (r && Array.isArray(r.gegeben) && !r.gegeben.length && !(Array.isArray(r.schon) && r.schon.length) && ((Array.isArray(r.verweigert) && r.verweigert.length) || r.plan)) return (r.verweigert || []).some((v) => v && v.grund === "schon_erledigt") ? "Dieser Schritt ist schon erledigt." : "Nicht freigegeben — dieses Profil darf diesen Schritt nicht freigeben.";   // FAUTE-A2-partiels-12 (13.11) : « Ja geben » / « starten » sans droit — la porte rend `verweigert` sans `refus` : il se dit aussi
   return "";
 };
 
