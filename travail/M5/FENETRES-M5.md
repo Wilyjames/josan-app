@@ -17,8 +17,8 @@ Ordre : M4 …knqu (transfert, vague 1) ; règle …j60a : le clone attend le PA
 | 10 | M1.ba-18 | session_013TyqLGVRcZ44mDvNfGnED1 | m1/ba-18-d7-d9-1113 | 20:24Z | 20:34Z @fce614a889 | 20:51Z @8a927ca6e4 | ACTIF (a repris) ; origine À ARCHIVER (dit à M4 21:02Z) |
 | 11 | M1.ba-22 | session_013TyqLHmwKFfEv4C7mxPm9X | m1/ba-22-d5-39-1113 | 20:26Z | 20:34Z @8298fc304c | 20:46Z @344f7ef721 | ACTIF (a repris) ; origine À ARCHIVER (dit à M4 20:50Z) |
 | 12 | M2.s-wagons37b | session_013TyqLHNYPeJmvVaoCKXwyM | m2/verw-c-38-1113 | 20:26Z | 20:37Z @5963b21cbd | 20:46Z @5963b21cbd | ACTIF (a repris) ; origine À ARCHIVER (dit à M4 20:50Z) |
-| 13 | M1.allumage | session_013TyqLHe6Y6MbP5PhmAvAT5 | m1/rendu-37-1113 | 20:27Z | 20:35Z @d8077b4cb9 | | attend le PASSÉ |
-| 14 | M4.r-paie-39 | session_013TyqLJJ34PgSj7yA1x7kWQ | m4/r-paie-d14-39-1113 | 20:31Z | 20:39Z @a80bd902ec | | attend le PASSÉ |
+| 13 | M1.allumage | session_013TyqLHe6Y6MbP5PhmAvAT5 | m1/rendu-37-1113 | 20:27Z | 20:35Z @d8077b4cb9 | 20:55Z | ACTIF ; origine archivée |
+| 14 | M4.r-paie-39 | session_013TyqLJJ34PgSj7yA1x7kWQ | m4/r-paie-d14-39-1113 | 20:31Z | 20:39Z @a80bd902ec | avant 21:04Z | ACTIF ; origine archivée ; NE LANCE AUCUN NAVIGATEUR (incident chromium de l'origine : 55 tentatives refusées) |
 | — | M2.a2-droits | session_013TyqLHg7a8xudNk7wN5zZw (ARCHIVÉE 20:31Z, n'a rien fait) | m2/a2-droits-d4-39-1113 | 20:29Z | — | — | clone ANNULÉ : l'origine (compte M4) reste la fenêtre active ; reclonée à la prochaine place |
 
 ## PLAFOND ATTEINT (20:31Z) : 14 clones + M5 = 15 sessions
@@ -30,4 +30,5 @@ Ordre : M4 …knqu (transfert, vague 1) ; règle …j60a : le clone attend le PA
 - M2.s-maplan37 : CLONE PRÊT 20:32Z + PASSÉ 20:33Z → « À ARCHIVER » écrit à M4 à 20:36Z.
 - 20:50Z : chef-serveur-2, s-wagons37b, ba-22, a2-ma, s-noms37, chef-37 → « À ARCHIVER » écrit à M4.
 - 21:02Z : ba-18, s-droits37, a2-durch → « À ARCHIVER » écrit à M4.
-(14 CLONE PRÊT sur 14 ; 11 PASSÉ ; sans PASSÉ : a3-sql, allumage, r-paie-39)
+- 21:04Z, M4 : 13 origines ARCHIVÉES chez lui (chef-37, chef-serveur-2, s-wagons37b, ba-22, a2-ma, s-noms37, allumage, ba-18, s-droits37, a2-durch, r-paie-39, liaison-m3, s-maplan37) + a3-lib (PASSÉ à a3-sql).
+(14 CLONE PRÊT sur 14 ; 13 PASSÉ ; reste à passer : a3-sql ; à cloner : a2-droits, quand une place se libère)

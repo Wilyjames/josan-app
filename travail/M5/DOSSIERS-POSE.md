@@ -4,6 +4,23 @@ Prod : coord/train-ecrans-5 @4c2d28014c. Ton ordre …46t5 (20:10Z) : tout hotfi
 **DÉCISION M4 20:45Z** : à 21:15Z partent perf index @af47370afa, plan-update @05751add35, crédit @9a60907080 (accepté 5/6, le rouge 360 est préexistant) ; lohn-pause @fb5a57345c SEULEMENT si OUI s-lib37 sur fb5a + verdict visuel avant 21:05Z. Déploiement suivant (~22:15Z) : tank + 432670, arbzg-schalter + 432680 (jetons donnés a posteriori), Planungsassistent, rech, quelle-dokumente, ausgabe-art, lnp3.
 **Reste à voir par M5 pour 21:15Z** : merge de 4c2d poussé pour perf index et plan-update ; jeton schluessel.js au registre ; OUI s-lib37 fb5a.
 
+## POSÉ À 21:03Z (registre M4) : prod = coord/train-ecrans-5 @46b5f01613
+perf index @af47370afa, plan-update @05751add35, crédit de connexion @f8f6b08232 (sans le commit des filtres Datencenter, qui attend sa nav). M4 a assemblé la branche de pose lui-même. Tout hotfix en cours merge 46b5f01613 avant son BON.
+
+## PROCHAIN DÉPLOIEMENT ~22:15Z — ce qui manque à 21:10Z (M5 revérifie à chaque tour)
+| hotfix | tête connue | manque |
+|---|---|---|
+| lohn-pause | @0176375eab | merge de 46b5 ; suite sur la tête finale ; verdict visuel |
+| tank + 432670 | @d27ae22d8b | bouton désactivé qui doit avoir l'air fermé (M4) ; BON ; nav 284 ; merge de 46b5 |
+| arbzg-schalter + 432680 | @190919a84c | BON (suite en 8 morceaux) ; merge de 46b5 ; jetons : donnés a posteriori (20:45Z) |
+| Planungsassistent | @62f8420556 (+ banc @79da8254b4) | nav37b joue le banc ; captures ; merge de 46b5 |
+| rech v5 | @0963a84c22 | BON reçu 21:04Z (3823/3826, 0 rouge neuf) sur 4c2d ; nav + contrôle visuel demandés à nav37b (…fh6b) ; merge de 46b5 |
+| quelle-dokumente strict | @849783e1d7 | verdict nav ; merge de 46b5 |
+| ausgabe-art | @0bf6d3de2c | BON ; nav ; merge de 46b5 |
+| crédit, suite (filtres Datencenter 390) | @30320782dc | verdict nav |
+| lnp3 | @3f55f60ca6 | re-merge sur la prod ; nav |
+| affichage B5 (prorata) | prêt chez M3.paiea39 | réponse du propriétaire |
+
 ## CONTRÔLE DE 21:00Z pour le déploiement de 21:15Z (ls-remote + merge-base, dépôt de l'app)
 | hotfix | tête 21:00Z | contient la prod 4c2d ? | pièces | verdict M5 |
 |---|---|---|---|---|
