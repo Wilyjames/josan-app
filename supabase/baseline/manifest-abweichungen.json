@@ -1119,6 +1119,19 @@
       "koerper:arbzg_ausnahme_setzen_ref(p_ma_ref text, p_datum date, p_grund text, p_rechtsgrundlage text)",
       "koerper:arbzg_ausnahmen_tage(p_von date, p_bis date)"
     ],
+    "20261113432650": [
+      "funktion:arbzg_ausnahme_setzen_bs(p_mitarbeiter uuid, p_datum date, p_grund text, p_rechtsgrundlage text, p_baustelle text)",
+      "funktion:arbzg_ausnahme_setzen_ref_bs(p_ma_ref text, p_datum date, p_grund text, p_rechtsgrundlage text, p_baustelle text)",
+      "funktion:arbzg_ausnahmen_tage_bs(p_von date, p_bis date)",
+      "koerper:arbzg_ausnahme_setzen(p_mitarbeiter uuid, p_datum date, p_grund text, p_rechtsgrundlage text)",
+      "koerper:arbzg_ausnahme_setzen_bs(p_mitarbeiter uuid, p_datum date, p_grund text, p_rechtsgrundlage text, p_baustelle text)",
+      "koerper:arbzg_ausnahme_setzen_ref_bs(p_ma_ref text, p_datum date, p_grund text, p_rechtsgrundlage text, p_baustelle text)",
+      "koerper:arbzg_ausnahmen_tage_bs(p_von date, p_bis date)",
+      "spalte:arbzg_ausnahmen.baustelle"
+    ],
+    "20261113432660": [
+      "koerper:arbzg_tag_befund(p_ma uuid, p_datum date)"
+    ],
     "20261113432680": [
       "funktion:arbzg_regelung_setzen(p_an boolean)",
       "koerper:arbzg_regelung_setzen(p_an boolean)"
