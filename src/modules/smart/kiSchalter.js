@@ -15,12 +15,14 @@
 // ============================================================
 import { readFromKarte } from "../../data/backendFlag.js";
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
+import { standardRollen } from "../../lib/rechteKatalog.js";
 
 export const KI_KNOPF = "smart.ki_knopf";
 export const KEIN_MODELL = "smart.kein_modell";
 export const KI_RECHT = "sonder.josan_ki";
-/** Le STANDARD du droit (rechteKatalog.js) ; la table lue passe avant. */
-export const KI_RECHT_STANDARD = Object.freeze(["master", "chefin"]);
+// Train 37 (rollen-inventar-wache ①) : AUCUN nom de rôle ici. Le standard du
+// droit vient du catalogue (rechteKatalog.js, standardRollen) ; la table
+// role_permissions lue (posée par la migration, sous AUS) passe avant.
 
 const karteVon = (karte) => {
   try { const k = karte || readFromKarte(); return k && typeof k === "object" ? k : {}; } catch { return {}; }
@@ -29,7 +31,7 @@ const karteVon = (karte) => {
 /** L'interrupteur de la fonction est-il sur « ein » ? Toute erreur = AUS. */
 export const kiKnopfAn = (karte = null) => karteVon(karte)[KI_KNOPF] === "ein";
 /** Ce profil porte-t-il le droit de basculer ? */
-export const kiRecht = (drole) => rechtOderStandard(KI_RECHT, String(drole == null ? "" : drole).trim(), [...KI_RECHT_STANDARD]);
+export const kiRecht = (drole) => rechtOderStandard(KI_RECHT, String(drole == null ? "" : drole).trim(), standardRollen(KI_RECHT) || []);
 /** Le bouton se montre-t-il ? Interrupteur EIN ET droit. */
 export const kiSchalterSichtbar = (drole, karte = null) => kiKnopfAn(karte) && kiRecht(drole);
 /** L'IA est-elle allumée selon cette carte ? (« kein_modell » absent = an) */
