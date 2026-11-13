@@ -21,3 +21,14 @@ where not exists (select 1 from supabase_migrations.schema_migrations s where s.
 
 -- Q5 · prérequis material.ma_bewegungen_eng (fiche) : greffe 429300 C1 dans 428700
 select position('20261111429300 C1' in pg_get_functiondef('public.material_uebergabe_beantworten(text,jsonb,jsonb,jsonb)'::regprocedure)) > 0 as greffe_429300;
+
+-- Q7 (v3, 05:30Z) · les 6 clés ajoutées par M1 + prérequis
+select k as cle, coalesce((select value ->> k from public.app_config where key = 'read_from'), '∅') as read_from
+from unnest(array['wirtschaft:marge_rechnung','suche:ma_privat_nur_stamm','kraftstoff:beleg_nur_eigene','material.ma_nicht_erhalten','antraege_eigen_strikt','lot_l.antraege_eigen_strikt','verlauf:antraege_wie_bildschirm']) as t(k) order by 1;
+
+-- Q8 · migration de material.ma_nicht_erhalten posée ?
+select count(*) as posee_429310 from supabase_migrations.schema_migrations where version = '20261111429310';
+
+-- Q9 · garde de la fiche antraege_eigen_strikt (doit rendre true AVANT EIN)
+select position('LOT L F-L2-2' in prosrc) > 0 as garde_f_l2_2 from pg_proc
+ where oid = to_regprocedure('public.app_state_ma_antraege_sicht(text, jsonb, text, text)');

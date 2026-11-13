@@ -1,9 +1,10 @@
 {
- "stand": "M1.allumage, 13.11 — base ee18deeb2c (prod 36). Format de passation/A/outils/LOTS.json (schalter-lot.cjs) + champs klasse, fiche, migration, bancs. Valeurs live NON LUES (sql-mondes refusé à cette session). · 13.11 05:10Z : mis à jour avec RESULTATS-LECTURE-1113 (bus @532bc90bba).",
+ "stand": "M1.allumage, 13.11 — base ee18deeb2c (prod 36). Format de passation/A/outils/LOTS.json (schalter-lot.cjs) + champs klasse, fiche, migration, bancs. Valeurs live NON LUES (sql-mondes refusé à cette session). · 13.11 05:10Z : mis à jour avec RESULTATS-LECTURE-1113 (bus @532bc90bba). · v3 05:30Z : auftragsbuch_server et kein_modell en D, 6 clés ajoutées (M1 05:22Z), commandes --nur.",
  "regel_beweis": "beweis_sql rend 1 ligne, 1 colonne « wert » (texte) ; ∅ = clé absente. OK si wert = *_erwartet, sinon STOP.",
  "bancs_lancement": "env -u CHROME_PATH -u VITE_SUPABASE_URL -u VITE_SUPABASE_ANON_KEY -u VITE_SUPABASE_KEY -u VITE_SUPABASE_URL_STAGING -u VITE_SUPABASE_KEY_STAGING -u VITE_SUPABASE_URL_PRODUKTION -u VITE_SUPABASE_KEY_PRODUKTION <lanceur-piège v2 @497c453ffc> node node_modules/vitest/vitest.mjs run <bancs>",
  "apres": "err24.mjs staging 0.3 après 15 min ; retour : zurueck_sql de chaque clé, dans l ordre inverse",
  "ordre": [
+  "L00-marge",
   "L01-SMART-client",
   "L02-SMART-serveur",
   "L03-Josan",
@@ -15,6 +16,7 @@
   "L09-B-mois-clos",
   "L10-B-formes",
   "L11-B-divers",
+  "L12-ajouts",
   "C1-LN-droits",
   "C2-antraege",
   "C3-vues",
@@ -132,24 +134,6 @@
  ],
  "L01-SMART-client_notiz": "SMART CH2, CH11, ziele-44 (sans migration), puis CH7 et ses dépendants CH8 et CH9. Code client seul, cache read_from 5 min.",
  "L02-SMART-serveur": [
-  {
-   "nr": 107,
-   "schluessel": "smart.auftragsbuch_server",
-   "ein_sql": "update public.app_config set value = value || jsonb_build_object('smart.auftragsbuch_server','ein') where key = 'read_from';",
-   "zurueck_sql": "update public.app_config set value = value - 'smart.auftragsbuch_server' where key = 'read_from';",
-   "beweis_sql": "select coalesce((select value ->> 'smart.auftragsbuch_server' from public.app_config where key = 'read_from'), '∅') as wert",
-   "beweis_vorher_erwartet": "∅",
-   "beweis_nachher_erwartet": "ein",
-   "klasse": "A",
-   "fiche": "docs/schalter/smart-auftragsbuch-server.md",
-   "sonde_fiche": true,
-   "migration": "20261112420100_smart_konto_ablage.sql",
-   "bancs": [
-    "src/__tests__/smart-srv/auftragsbuch-pglite.test.js",
-    "src/modules/smart/__tests__/ch3-speicher-schalter.test.js"
-   ],
-   "konten_betroffen": null
-  },
   {
    "nr": 108,
    "schluessel": "smart.staffelstab_lage",
@@ -1387,6 +1371,24 @@
     "src/__tests__/lot-l-f-l2-2/antraege-homonym-eigen-strikt-pglite.test.js"
    ],
    "konten_betroffen": "MA : son vieil Antrag sans maId n est plus lisible en entier (fichier) jusqu à la maId"
+  },
+  {
+   "nr": 219,
+   "schluessel": "antraege_eigen_strikt",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('antraege_eigen_strikt','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'antraege_eigen_strikt' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'antraege_eigen_strikt' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "C",
+   "fiche": "docs/schalter/lot-l-antraege-eigen-strikt.md",
+   "sonde_fiche": false,
+   "migration": "20261111419500_lot_l_antraege_eigen_nur_mit_id.sql (posée, Q3)",
+   "bancs": [
+    "src/__tests__/lot-l-f-l2-2/antraege-homonym-eigen-strikt-pglite.test.js"
+   ],
+   "konten_betroffen": "Mitarbeiter : son VIEIL Antrag sans maId n est plus lisible en entier (au plus l absence) tant que la maId manque ; l homonyme ne lit plus detail, grund, AU de l autre",
+   "notiz": "Nom de clé RÉEL lu par le SQL : « antraege_eigen_strikt » (« lot_l.antraege_eigen_strikt » est le nom du lot). AVANT EIN : la garde de la fiche (prosrc contient « LOT L F-L2-2ˮ) doit rendre true → Q7."
   }
  ],
  "C2-antraege_notiz": "STAGING SEUL. Retraits Anträge.",
@@ -1518,6 +1520,24 @@
     "src/__tests__/zero-smart-bilanz-1111/smart-bilanz-lesen-recht-pglite.test.js"
    ],
    "konten_betroffen": "11 profils (einsatzleiter, unterkunft, fahrgemeinschaft, statistiker, projektmanager, lohn, kraftstoff, fuhrpark, verwaltung, materialwirtschaft, lnb) : lecture de l instantané Bilanz (aucun écran ne le montrait)"
+  },
+  {
+   "nr": 218,
+   "schluessel": "suche:ma_privat_nur_stamm",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('suche:ma_privat_nur_stamm','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'suche:ma_privat_nur_stamm' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'suche:ma_privat_nur_stamm' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "C",
+   "fiche": "docs/schalter/suche-ma_privat_nur_stamm.md",
+   "sonde_fiche": false,
+   "migration": null,
+   "bancs": [
+    "src/__tests__/m2-audit-lib-1112/p090-01-sicht-01-lupe-schalter.test.js"
+   ],
+   "konten_betroffen": "10 profils sur 15 sans stamm ni bestaetigungen (material, lnb, lohn…) : la loupe ne cherche plus l adresse de départ ni l e-mail d un Mitarbeiter (nom, téléphone, fonction restent)",
+   "notiz": "SICHT-01. Client seul."
   }
  ],
  "C3-vues_notiz": "STAGING SEUL. Retraits de vue (Verlauf, Personalakte, Statistik, cloches, Bilanz).",
@@ -1755,24 +1775,6 @@
     "src/__tests__/m2-s-komm/lot3-chat-tabellen-pglite.test.js"
    ],
    "konten_betroffen": "appel direct : modifier/retirer le message d un autre (fiche : demander d abord si une modération bureau est voulue)"
-  },
-  {
-   "nr": 208,
-   "schluessel": "smart.kein_modell",
-   "ein_sql": "update public.app_config set value = value || jsonb_build_object('smart.kein_modell','ein') where key = 'read_from';",
-   "zurueck_sql": "update public.app_config set value = value - 'smart.kein_modell' where key = 'read_from';",
-   "beweis_sql": "select coalesce((select value ->> 'smart.kein_modell' from public.app_config where key = 'read_from'), '∅') as wert",
-   "beweis_vorher_erwartet": "∅",
-   "beweis_nachher_erwartet": "ein",
-   "klasse": "C",
-   "fiche": "docs/schalter/smart-kein-modell.md",
-   "sonde_fiche": true,
-   "migration": null,
-   "bancs": [
-    "src/modules/assistent/__tests__/kein-modell-netz-16.test.js",
-    "src/modules/assistent/__tests__/kein-modell.test.js"
-   ],
-   "konten_betroffen": "les 16 profils : plus aucun appel au modèle KI (bouton KI muet) — CH13, décision du propriétaire"
   }
  ],
  "C5-plan-ki_notiz": "STAGING SEUL. ArbZG strict (T37 + JA4), motif Kraftstoff, homonymes paie, moderation chat, KI coupé.",
@@ -1884,6 +1886,18 @@
   {
    "schluessel": "chantier:spiegel_lesen_wie_kv",
    "grund": "migration 20261111421500 NON POSÉE, staging et prod (Q3/Q4). Seule clé qui en dépend (C1)."
+  },
+  {
+   "schluessel": "smart.auftragsbuch_server",
+   "grund": "INTERDIT (registre 21:05Z et 21:08Z) avant le correctif PT409 de M2.smart-ki : smart_konto_schreiben lève 40001 (420100:127) ; 420800 absente d ee18. Retiré du staging par M1 à 05:15:38Z. Les autres clés de L02 sont indépendantes (aucune fiche ne lit smart.auftragsbuch_server)."
+  },
+  {
+   "schluessel": "smart.kein_modell",
+   "grund": "décision M1 05:22Z : coupe le KI alors que le propriétaire veut le KI allumé (CH13 : IA pseudonymisée GARDÉE, DECISIONS ~10:45Z). NE PAS ALLUMER."
+  },
+  {
+   "schluessel": "verlauf:antraege_wie_bildschirm",
+   "grund": "aucun code lecteur dans ee18 : la clé n existe que dans la fixture du banc 431410 (fixture-20261112418650.sql), c est-à-dire SICHT-02 (418650), revert du 36, au 37 chez M2.s-droits37."
   }
  ],
  "E_bremse_schon_aktiv": [
@@ -2028,5 +2042,84 @@
    "konten_betroffen": null
   }
  ],
- "L04-LN-chantier_notiz": "Gains LN : le MA voit SA demande LN, la GF peut vérifier les LN, signature sur le compte (T41). Les 7 ln:ordre_* sont DÉJÀ en prod (Q1) → DEJA_aktiv."
+ "L04-LN-chantier_notiz": "Gains LN : le MA voit SA demande LN, la GF peut vérifier les LN, signature sur le compte (T41). Les 7 ln:ordre_* sont DÉJÀ en prod (Q1) → DEJA_aktiv.",
+ "L00-marge": [
+  {
+   "nr": 215,
+   "schluessel": "wirtschaft:marge_rechnung",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('wirtschaft:marge_rechnung','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'wirtschaft:marge_rechnung' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'wirtschaft:marge_rechnung' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "A",
+   "fiche": "docs/schalter/wirtschaft-marge-rechnung.md",
+   "sonde_fiche": false,
+   "migration": null,
+   "bancs": [
+    "src/__tests__/m2-hotfix-marge-1111/marge-auf-rechnung.test.js"
+   ],
+   "konten_betroffen": null,
+   "notiz": "Hotfix marge demandé par le propriétaire : la marge est la même sur tous les écrans (sur facturé). Client seul, aucune migration, aucun droit changé. Seule valeur EIN : « ein » (le banc ② prouve que « an » = AUS)."
+  }
+ ],
+ "L00-marge_notiz": "EN TÊTE (demande du propriétaire). Une clé seule, exception voulue à la règle 3 à 8.",
+ "L12-ajouts": [
+  {
+   "nr": 216,
+   "schluessel": "material.ma_nicht_erhalten",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('material.ma_nicht_erhalten','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'material.ma_nicht_erhalten' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'material.ma_nicht_erhalten' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "A",
+   "fiche": "docs/schalter/material-ma-nicht-erhalten.md",
+   "sonde_fiche": false,
+   "migration": "20261111429310_m2_material_ma_nicht_erhalten.sql (POSÉE ? → Q7)",
+   "bancs": [
+    "src/__tests__/audit-1111/material-ma-nicht-erhalten-pglite.test.js",
+    "src/__tests__/audit-1111/material-ma-nicht-erhalten-leer-pglite.test.js",
+    "src/__tests__/audit-1111/material-429305-schalter-form-pglite.test.js"
+   ],
+   "konten_betroffen": null,
+   "notiz": "Droit AJOUTÉ : le MA signale « Material nicht erhalten » (bloquant terrain sous AUS). Personne ne perd. Banc navigateur a7-und-verlust-browser → nav37."
+  },
+  {
+   "nr": 217,
+   "schluessel": "kraftstoff:beleg_nur_eigene",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('kraftstoff:beleg_nur_eigene','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'kraftstoff:beleg_nur_eigene' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'kraftstoff:beleg_nur_eigene' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "B",
+   "fiche": null,
+   "sonde_fiche": false,
+   "migration": null,
+   "bancs": [
+    "src/modules/kraftstoff/__tests__/audit-ba01-beleg-nur-eigene-aus.test.js"
+   ],
+   "konten_betroffen": null,
+   "notiz": "FAUTE-KRAFTSTOFF-02 (ba-01) : un justificatif sur la transaction d un AUTRE Mitarbeiter est refusé, rien n est écrit ; sur SA transaction, même résultat sous AUS et sous AN. Client seul. Pas de fiche (banc seul)."
+  }
+ ],
+ "L12-ajouts_notiz": "Ajouts M1 05:22Z (A + B), deux clés liées au terrain MA. material.ma_nicht_erhalten attend Q7 (429310 posée ?).",
+ "INTERDITS_registre": [
+  "smart.auftragsbuch_server (21:05Z/21:08Z, avant PT409)",
+  "kraftstoff:wochen_archiv (21:20Z, avant correctif idempotence)",
+  "verlauf:lohn_verdeckt (23:30Z, avant 431410 : posée, Q3 → levé)",
+  "smart.kein_modell (M1 05:22Z)"
+ ],
+ "commandes": {
+  "L00": "node schalter-lot.cjs staging L00-marge",
+  "L12": "node schalter-lot.cjs staging L12-ajouts --nur 217  (puis 216 après Q7 : 429310 posée)",
+  "C1": "node schalter-lot.cjs staging C1-LN-droits",
+  "C2": "node schalter-lot.cjs staging C2-antraege --nur 182,183,184,185,186,187  (puis 219 après Q7 : garde F-L2-2 vraie)",
+  "C3": "node schalter-lot.cjs staging C3-vues",
+  "C4": "node schalter-lot.cjs staging C4-gestes",
+  "C5": "node schalter-lot.cjs staging C5-plan-ki",
+  "C6": "PAS DE COMMANDE : preuve AVANT/APRÈS par mois et par employé (pseudonymisée) de M2.s-lohn04 d abord ; lohn:bestaetigt_ein_richter attend aussi le wagon É1. Ensuite : --nur 210,211,212,213, puis 209.",
+  "L06": "stamm:faul (nr 137) attend la preuve de M2.nav37"
+ }
 }

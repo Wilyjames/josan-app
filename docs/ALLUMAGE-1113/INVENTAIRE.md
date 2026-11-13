@@ -150,3 +150,9 @@ Classes : A fonction visible · B garde sans perte de geste légitime · C retir
 9. `kvs:lohnsaetze` : « tables » en staging, ∅ en prod (écart, classe D).
 10. `material.ma_bewegungen_eng` : greffe 429300 vraie (Q5) et material:uebergabe_tuer = an (Q6), en staging et en prod → classe B, lot L08 (banc 22/22, 0 sortie).
 11. Banc navigateur `stamm-oeffnen-browser.test.js` (L06) : joué ici par erreur ; 32 CONNECT Google, tous refusés, 0 accepté. Sa preuve revient à nav37.
+
+## v3 (05:30Z, décisions M1 de 05:22Z)
+12. `smart.auftragsbuch_server` → D : INTERDIT avant le correctif PT409 (registre 21:05Z et 21:08Z). C'était ma faute : je n'avais pas croisé les clés avec les lignes INTERDIT du registre. À partir de v3, LOTS.json porte la liste `INTERDITS_registre`, et chaque lot est croisé avec elle.
+13. `smart.kein_modell` → D, à ne PAS allumer : le propriétaire veut le KI allumé.
+14. 6 clés ajoutées : `wirtschaft:marge_rechnung` (A, L00 en tête, « ein »), `material.ma_nicht_erhalten` (A, L12, « ein », 429310 à lire), `kraftstoff:beleg_nur_eigene` (B, L12, « an »), `suche:ma_privat_nur_stamm` (C3, « an »), `antraege_eigen_strikt` (C2, « ein » ; c'est le vrai nom de la clé lue par le SQL), `verlauf:antraege_wie_bildschirm` (D : aucun lecteur dans ee18, SICHT-02 au 37).
+15. Compte v3 sur 131 clés : A 34, B 36, C 37, DÉJÀ 9, E 7, D 8.
