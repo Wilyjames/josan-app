@@ -228,6 +228,9 @@ async function schirm(sitz, s) {
   for (const sel of s.schritte || []) { const ok = await klickWarten(page, sel); r.schritte.push(sel + (ok ? " ✓" : " absent")); await warten(1500); }
   r.wurzel = await page.waitForSelector(s.wurzel, { timeout: 20000 }).then(() => true).catch(() => false);
   await warten(1500);
+  // nav37b …q1eo : le script d'init seul ne tenait pas (thème « light » mesuré) ; on pose le sombre juste avant de mesurer et de capturer.
+  if (DUNKEL) { await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark")); await warten(600); }
+  r.thema = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
   r.mass = await page.evaluate(messen, s.wurzel);
   await page.keyboard.press("Tab");
   r.fokus = r.wurzel ? await page.evaluate(fokusMessen, s.wurzel) : null;
@@ -238,9 +241,10 @@ async function schirm(sitz, s) {
     r.breite = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, sicht: window.innerWidth }));
   }
   if (!r.breite) r.breite = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, sicht: window.innerWidth }));
-  r.thema = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
+  r.themaEnd = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
   r.text = r.wurzel ? await page.evaluate((w) => ((document.querySelector(w) || {}).innerText || "").replace(/\s+/g, " ").trim(), s.wurzel) : null;
   r.zeichenMass = s.zeichen && r.zeichen ? await page.evaluate(messen, s.zeichen) : null;
+  if (DUNKEL) await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
   if (BILDER) { fs.mkdirSync(BILDER, { recursive: true }); await page.screenshot({ path: path.join(BILDER, `${EIN ? "ein" : "aus"}-${s.nr}${SUFFIX}.png`), fullPage: SUFFIX ? true : false }).catch(() => {}); }
   if (s.danach && r.zeichen) {
     await klick(page, s.danach.klick); await warten(2000);
