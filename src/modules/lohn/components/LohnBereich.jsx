@@ -100,7 +100,7 @@ import { useLohnabzuege, useVerbrauchsWochen } from "../../kraftstoff/hooks.js";
 // Pruefassistent, lue par la meme porte que le Leitstand du Kraftstoff.
 import { verbrauchPruefPunkte, wochenTage } from "../../kraftstoff/verbrauchSchaetzung.js";
 // P8 : la clôture vit là où les chiffres du mois se forment.
-import MonatsAbschluss from "../../abschluss/components/MonatsAbschluss.jsx"; import { abschlussPruefung, abweichungZumSchnappschuss } from "../../abschluss/logic.js"; import { abschlussRepository } from "../../abschluss/repository.js";
+import MonatsAbschluss from "../../abschluss/components/MonatsAbschluss.jsx"; import { abschlussPruefung, abweichungZumSchnappschuss } from "../../abschluss/logic.js"; import { durchfuehrungSperreAn } from "../../abschluss/konstatSperre.js"; import { abschlussRepository } from "../../abschluss/repository.js";
 import {
   PERIODEN, periodeLabel, periodenKey, periodenTitel,
   berechneLohnMonat, maVerlauf, maMonatDetail, monateVerfuegbar,
@@ -549,9 +549,9 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     () => offeneFaelleImMonat(klaerQ.data || [], mk), [klaerQ.data, mk]);
 
   const pruefung = useMemo(() => abschlussPruefung({ einsaetze, statusMap, monat: mk,
-    offeneIstZeiten, lnState, lohnBlocker: lohnBlocker.gesamt,
+    offeneIstZeiten, lnState, lohnBlocker: lohnBlocker.gesamt, offeneKonstate: durchfuehrungSperreAn() ? konstatOffenAnzahl : null,   // A2-partiels-21
     offeneKlaerungen: offeneKlaerungen.length, nachweisTage, nurBestaetigt: !!(konfig && konfig.nurBestaetigt) }),
-  [einsaetze, statusMap, mk, offeneIstZeiten, lnState, lohnBlocker, offeneKlaerungen, nachweisTage, konfig]);
+  [einsaetze, statusMap, mk, offeneIstZeiten, lnState, lohnBlocker, offeneKlaerungen, nachweisTage, konfig, konstatOffenAnzahl]);
 
   // BUGS-947 · S165-2 / S165-5 — LE MOIS D'AVANT EST CELUI DU CALENDRIER,
   // pas « la case précédente de la barre ». `monate` ne liste que les mois

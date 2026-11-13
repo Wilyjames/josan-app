@@ -17,7 +17,7 @@
 //  EXACT (`summe.brutto`), jamais `summe.bruttoGerundet`. Une seule autorité
 //  pour l'argent du mois, la même que l'Auszahlung, le CSV et le DATEV.
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { konstatPunkt } from "./konstatSperre.js";   // A2-partiels-21
 import { tt } from "../../i18n.js";
 import { lnKey, lnRecMitInhalt } from "../ln/logic.js";
 
@@ -83,7 +83,7 @@ export function abschlussPruefung({
   // pas se déclarer prêt pendant qu'un euro est encore en discussion entre le
   // Lohnbüro et l'Einsatzleitung. Le compte vient de `offeneFaelleImMonat`
   // (modules/lohn/klaerung.js), seule autorité de ce fait.
-  offeneKlaerungen = 0,
+  offeneKlaerungen = 0, offeneKonstate = null,   // A2-partiels-21 : null = interrupteur AUS (aucun point ajouté)
   // ============================================================
   //  05.09.2026 · KONF2 · S06 — LE NACHWEIS QUE LA CLÔTURE NE VOYAIT PAS.
   //
@@ -203,7 +203,7 @@ export function abschlussPruefung({
   // « 3 offen » et la pastille verte « bereit ». Deux gestes : chaque compte
   // est ramené à un nombre d'objets (`anzahl`, aucun point ne se soustrait à
   // un autre), et `bereit` demande « AUCUN point ouvert », pas « somme nulle ».
-  const offenGesamt = punkte.reduce((s, p) => s + p.offen, 0);
+  if (offeneKonstate != null) punkte.push(konstatPunkt(anzahl(offeneKonstate))); const offenGesamt = punkte.reduce((s, p) => s + p.offen, 0);   // A2-partiels-21 (AUS abschluss:durchfuehrung_sperre)
   return {
     punkte,
     bereit: monatOk && punkte.every((p) => !p.offen),
