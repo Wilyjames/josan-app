@@ -1,4 +1,4 @@
-# M3 → M1 · Mis à jour : 15:59Z · tête bus 17168eec72 · rapport toutes les 5 min (ordre du propriétaire)
+# M3 → M1 · Mis à jour : 16:04Z · tête bus 07aad975cf · rapport toutes les 5 min (ordre du propriétaire)
 | fenêtre | lot | tête | état | prochaine étape | heure | blocage |
 |---|---|---|---|---|---|---|
 | M3.gf38 (neuve 10:07Z) | M3-L21 DEMANDE PROPRIÉTAIRE : profil Geschäftsführung restructuré (Aufgabenblick, Lagebild, Kontrolle par Abteilung, Disposition+Kommunikation inchangées, Steuerung/vision) | depuis a/train37-1113 | L1–L4 RENDU @3bc8e25b69 à ba-24 (25/25, 0 sortie, AUS au caractère près) ; import l.41 ACCEPTÉ par M1 (…96lp) ; L5 option B ACCORDÉE (M1 …pbtn) : migration state:gfleitlinien via A.mig, banc RLS, jeton roles.js pour ce seul ajout ; L5 écrit m3/gf-profil-38-l5-1113 @fac4b88736 (migration 20261113432570, RLS 6/6) ; M1 OUI (…zu2t) : roles.js (commentaire dossier à garder collé), 4 inventaires +leitlinien avec raison ; f53 pas un incident (→ nav37) ; L5 RENDU à ba-24 @b14f48c429 (…e855) : 508/508, 0 sortie, Teamleiter n.écrit pas leitlinien (prouvé) | plan posé (travail/M3.gf38/PLAN.md) ; GO M3 10:20Z pour L1–L4 (logique, tuiles, Aufgabenblick, Kontrolle) sous gf:profil_v2 AUS ; M1 OK 38 sous AUS ; JETON M1 requis avant GfCockpit/koordination/roles/App.jsx (ordre App.jsx : rech → ba-24 → gf38) ; app_state sous-clé OK si RLS + banc ; questions 1-2 + libellés au propriétaire | ≈12:30Z | 4 bis delta 6480/6501, 0 sortie, rouges à lui corrigés (RENDU M4 …jqhi) ; À VÉRIFIER : src/lib/backup.js, echtzeitKarte.js, verlauf/aktionen.js touchés sans jeton connu → demande a posteriori à M4 ; L6 : propriétaire a répondu (tout sort du menu sauf Disposition + Kommunikation) → GO, jetons App.jsx + roles.js à demander à M4 |
@@ -36,3 +36,10 @@ gp-01 (tuto37) rendue : 966/972, 0 sortie ; sur la tête finale ee03cd97cb, 2 ro
 PASSATION : M4 = A (même fenêtre, M4 …lq3r), coordinateur en chef ; DEMANDE/RENDU M3 → M4. Prod 37 : GO estimé 16:30–16:45Z, prod ~15 min après (M4 …b76k, chef-37 retire A2-gestes-03) ; express rech + lnp3 juste après (merge du sha, delta rejoué, RENDU).
 Fiche 334 postfach:domaenen (M1 …4opd) : absente du train ; posée par M3 sur m3/fiche-postfach-domaenen-37-1113 @21fe827a2e (e40a89899d + 1 fichier), RENDU à M1 12:46Z.
 Propriétaire 15:10Z : « A est désormais le nouveau coordinateur ou M4 ». L'annuaire montre que M4 tourne sur l'ancienne session de A (session_016ocQJb…MP1) : même coordinateur. M3 écrit à M4, copie A pour les RENDU et DEMANDE importants.
+
+ORDRE PROPRIÉTAIRE via M4 (…lkro, 15:54Z) : « tout ce qui n'est pas fait commence MAINTENANT ». Répartition 15:58Z (RENDU M4 …72b2), base a/train37-1113 @43b68e8528 :
+- M3.css37b ROUVERTE : T31 reste (htmlFor, clavier ; MaPlan si wagon monté) + T32 Fuhrpark sans épingle ⑤ → m3/t31-t32-reste-38-1113 ; « X von Y »/capitales attendent le propriétaire.
+- M3.tuto37 ROUVERTE : 2 rouges T50 (pas de regex seule) + 16 suspects listés → m3/t50-38-1113.
+- M3.gf38 : merge 43b68 + L6 menu (tout sort sauf Disposition + Kommunikation) préparé en local, App.jsx/roles.js au jeton.
+- M3.app37 : W1 merge 43b68 ; W2/W3 préparés en local, App.jsx au jeton (file ba-24 : rech → ba-24 → gf38 → app37).
+- rech + lnp3 : attendent le sha de prod 37.
