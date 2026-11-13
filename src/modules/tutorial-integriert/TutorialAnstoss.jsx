@@ -42,10 +42,12 @@ import { integriertAktiv, sichtKapitel, seiteId } from "../../lib/tutorial/sicht
 import { fortschrittLesen, profilStand, kapitelStand } from "../../lib/tutorial/lauf.js";
 import { seiteAngeboten, seiteAngebotenMerken } from "../../lib/tutorial/seiten.js";
 import { fortsetzenVormerken } from "../../lib/tutorial/fortsetzen.js";
+import { tutorialSpeicher } from "../../lib/geraete-konto.js";
 // (le paquet qui tourne, laufendesBuendel, se lit dans reprise.js)
 import LinienIcon from "../gemeinsam/LinienIcon.jsx"; import { angebotHolen, angebotNachKlick } from "./reprise.js";
 
-const geraet = () => { try { return window.localStorage; } catch { return null; } };
+let LAGER = { ls: null, sp: null };   // FAUTE-A2-modules-06 : le magasin du COMPTE (geraete-konto), un par localStorage, stable d un rendu à l autre
+const geraet = () => { try { const ls = window.localStorage; if (!ls) return null; if (LAGER.ls !== ls) LAGER = { ls, sp: tutorialSpeicher(ls) }; return LAGER.sp; } catch { return null; } };
 
 // 05.11.2026 · « le tutoriel doit faire attention aux updates de front end en
 // cours ». Une visite coupée par le rechargement d'une nouvelle version (ou

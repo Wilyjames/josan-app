@@ -32,13 +32,15 @@ import TutorialStart from "./TutorialStart.jsx";
 import TutorialSpieler from "./TutorialSpieler.jsx";
 import { kapitelFuer, kapitelNach, PROFIL_TEXT, PROFILE } from "../../lib/tutorial/kapitel/index.js";
 import { fortschrittLesen, fortschrittMerken } from "../../lib/tutorial/lauf.js";
+import { tutorialSpeicher } from "../../lib/geraete-konto.js";
 import { auftragSetzen, profilVon, sichtAnker } from "../../lib/tutorial/welt.js";
 import { sichtKapitel } from "../../lib/tutorial/sichtRegister.js";
 import SeitenFuehrung from "../tutorial-integriert/SeitenFuehrung.jsx";
 import { sitzung, tutorialAuftrag, tutorialBeenden } from "./sitzung.js";
 import { sichtOeffnen, fuehrungsAngebot } from "./hostGesten.js";
 
-const geraet = () => { try { return window.localStorage; } catch { return null; } };
+let LAGER = { ls: null, sp: null };   // FAUTE-A2-modules-06 : le magasin du COMPTE (geraete-konto), un par localStorage, stable d un rendu à l autre
+const geraet = () => { try { const ls = window.localStorage; if (!ls) return null; if (LAGER.ls !== ls) LAGER = { ls, sp: tutorialSpeicher(ls) }; return LAGER.sp; } catch { return null; } };
 
 /**
  *  Le bandeau du monde d'exercice (concept, 4.2) : il le dit EN PERMANENCE.
