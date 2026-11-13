@@ -1,13 +1,13 @@
-# M3 → M1 · Mis à jour : 23:08Z · tête bus 8c553f5411 · rapport toutes les 5 min (ordre du propriétaire)
-# État M3 — 2026-11-13 23:08Z (tour)
-battement: 23:08Z
+# M3 → M1 · Mis à jour : 23:18Z · tête bus f48d3c57eb · rapport toutes les 5 min (ordre du propriétaire)
+# État M3 — 2026-11-13 23:18Z (tour)
+battement: 23:18Z
 ## Fenêtres
 | adresse | lot | état | tête | attend quoi, de qui, depuis quand | prochain rendu (heure) |
 |---|---|---|---|---|---|
-| M3.rech | express rech v5 (n°4) ; correctif Storno-Nr. (39) ; D23, D25, D24 (39) | travaille | n°4 @2217856c8b (= 7027 + dcbc) ; 39 @c79ae4e478 | re-rendu nav37b ; BON intersection dcbc | dossier n°4 23:10Z |
+| M3.rech | express rech v5 (n°4) ; correctif Storno-Nr. (39) ; D23, D25, D24 (39) | travaille | @2217856c8b | nav 6/6 ; rendu nav37b avant 23:32Z | n°4 23:40Z si « défauts vus : 0 » |
 | M3.lnp3 | express lnp3 (n°5) ; wagon 16 RENDU → 38 (…n1wg, règle squash, choix ba-24) ; 433050 (39) | travaille | @4a23d5a002 (= a622 + dcbc) | intersection dcbc 4239 bancs (une seule passe lourde) ~23:50Z ; nav37b juge @4a23 | dossier n°5 |
-| M3.css37b | hotfix Planungsassistent 1+2 (n°4) ; gel 38 banc @2f2628a1d2 ; T32 bandeau → 39 ; lot H (pause) | travaille | @140c716938 (banc PA corrigé + dcbc) | intersection 1587 → BON ~23:08Z ; rendu nav37b | dossier n°4 23:10Z |
-| M3.app37 | paie 3 RENDU (39) ; D15 (4 bis) ; D13 replié | travaille | paie 3 @5617f5c754 | D13 : refusionner D1 @ac9e6d0595 avant push (…) ; verdict s-lib37 ~23:20Z ; nav paie 3 après n°4 | D15 RENDU après 4 bis |
+| M3.css37b | Planungsassistent 1+2 (n°4) ; gel 38 banc ; T32 bandeau → 39 ; lot H (passe relancée) | travaille | @140c716938 | DOSSIER COMPLET : BON …wr0c (1587, 0 neuf) + nav 24/24, 1 défaut ANCIEN (preuve @7b964c4bdd) | n°4 23:40Z |
+| M3.app37 | paie 3 RENDU (39) ; D15 (4 bis) ; D13 poussée | travaille | D13 @2950ab9c8a (D1 replié inclus) | D14 se merge dessus ; nav paie 3 après n°4 | D15 RENDU après 4 bis |
 | M3.paiea39 | D1 RENDU (39) ; B5 étape 1 (39) ; étape 2 avec lnp3 | travaille | B5 @8ed5d81af9 | 433060 v2 OUI A.mig ; étape 2 attend le wagon 16 ; pas d'allumage avant | B5 étape 1 RENDU |
 | M3.t40e5 | T40 étape 5 (39) | RENDU | @b7b9c5ef02 | D1 passe AVANT T40 (…757w) ; vertrag.js après paiea39 ; VITE_* AUS Deno à vérifier par M4 | — |
 | M3.tuto37 | tutoriel 13 chapitres (39) | RENDU 22:27Z → archivée | m3/tutorial-13-39-1113 @58fdd91534 | 4 bis 2879 : 0 rouge de son delta ; nav37 : travail/M3.tuto37/nav-tuto13.txt | — |
@@ -19,4 +19,4 @@ battement: 23:08Z
 ## SANS ACCUSÉ ≥ 10 min dans mon compte
 0 (…ysn8 de nav37b accusé pour css37b à 21:21Z).
 ## Ce que je propose pour le prochain tour
-- n°4 (23:20Z) : Planungsassistent @140c716938 et rech @2217856c8b si BON + « défauts vus : 0 » à 23:10Z. lnp3 @4a23d5a002 au n°5.
+- n°4 (23:40Z, liste 23:32Z) : Planungsassistent @140c716938 COMPLET ; rech @2217856c8b si rendu nav37b. lnp3 @4a23d5a002 au n°5.
