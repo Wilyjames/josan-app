@@ -88,17 +88,8 @@ import { stammdatenUnterschied, maZeileNennen, zeilenZuerstSchreiben }
 // Verwaltung qui entrait ensuite, jusqu'au prochain rechargement. Le souvenir
 // est donc tenu là où `AuthGate.jsx` peut le vider au changement de compte —
 // un module sans aucun import, que l'écran de connexion joint pour rien.
-import { rechtVerweigertMerken, rechtWiederFragen, nichtJetzt, rueckschlagMerken as rueckschlagRoh, erfolgMerken,
-  RECHT_FICHEN, RECHT_LOHN, rechteGeaendert, istNetzAusfall } from "./recht-gedaechtnis.js";
-import { rechteAbonnieren, rechteTabelle } from "./rechteSpeicher.js";
-// FAUTE-A2-droits-05 (13.11.2026) : (a) une panne réseau ne compte plus vers le 7e refus
-// (le serveur n'a rien refusé) ; (b) un refus de DROIT tombe quand la table des droits
-// CHANGE pour de vrai (rechte_setzen en direct) — une relecture à l'identique n'oublie rien.
-// Bancs : src/__tests__/m2-a2-droits/a2-droits-05-panne-und-rechtewechsel.test.js.
-const rueckschlagMerken = (bereich, e) => rueckschlagRoh(bereich, Date.now(), { netz: istNetzAusfall((e && e.cause) || e) || istNetzAusfall(e) });
-const rechteSignatur = () => { const t = rechteTabelle(); return t ? [...t].map(([p, s]) => p + ":" + [...s].sort().join(",")).sort().join("|") : null; };
-let letzteRechteSignatur = rechteSignatur();
-rechteAbonnieren(() => { const s = rechteSignatur(); if (s === null) { letzteRechteSignatur = null; return; } if (letzteRechteSignatur !== null && s !== letzteRechteSignatur) rechteGeaendert(); letzteRechteSignatur = s; });
+import { rechtVerweigertMerken, rechtWiederFragen, nichtJetzt, rueckschlagMerken as rueckschlagRoh, erfolgMerken, rechteGeaendert, istNetzAusfall } from "./recht-gedaechtnis.js"; import { rechteAbonnieren, rechteTabelle } from "./rechteSpeicher.js";   // FAUTE-A2-droits-05 (13.11.2026) : (a) une panne réseau ne compte plus vers le 7e refus (le serveur n'a rien refusé) ; (b) un refus de DROIT tombe quand la table des droits CHANGE pour de vrai (rechte_setzen en direct) — une relecture à l'identique n'oublie rien. Banc : src/__tests__/m2-a2-droits/a2-droits-05-panne-und-rechtewechsel.test.js. Lignes remplacées en place (registre des liens).
+import { RECHT_FICHEN, RECHT_LOHN } from "./recht-gedaechtnis.js"; const rueckschlagMerken = (bereich, e) => rueckschlagRoh(bereich, Date.now(), { netz: istNetzAusfall((e && e.cause) || e) || istNetzAusfall(e) }); const rechteSignatur = () => { const t = rechteTabelle(); return t ? [...t].map(([p, s]) => p + ":" + [...s].sort().join(",")).sort().join("|") : null; }; let letzteRechteSignatur = rechteSignatur(); rechteAbonnieren(() => { const s = rechteSignatur(); if (s === null) { letzteRechteSignatur = null; return; } if (letzteRechteSignatur !== null && s !== letzteRechteSignatur) rechteGeaendert(); letzteRechteSignatur = s; });
 
 export const STAMMDATEN_KEY = "app:stammdaten";
 /** `state:lohn…` : la serrure du 13.08 la couvre par son LIKE, dès sa naissance. */
