@@ -2535,7 +2535,7 @@ export async function unterkunftProblemUebernehmen(id, { kommentar, akteur, drol
   await logEreignis({ domaene: "unterkunft", aktion: "problem_in_bearbeitung", akteur, grund: k || null, ref: id,
     details: { haus: p.haus || null, text: p.text } });
   if (p.maId) await melde({ id: `uk-problem-status:${id}:in_bearbeitung`, an: "ma:" + p.maId, typ: "unterkunft_problem_status", prioritaet: "info",
-    titel: `Unterkunft-Problem in Bearbeitung${p.haus ? ": " + p.haus : ""}`, text: k || "Das Büro kümmert sich darum.", ziel: { view: "profil" } });
+    titel: `Unterkunft-Problem in Bearbeitung${p.haus ? ": " + p.haus : ""}`, text: k || "Das Büro kümmert sich darum.", ziel: { tab: "profil" } });
   queryClient.invalidateQueries({ queryKey: UK_PROBLEM_QK });
   return neu;
 }
@@ -2554,7 +2554,7 @@ export async function unterkunftProblemErledigen(id, { antwort, akteur, drole, s
   await logEreignis({ domaene: "unterkunft", aktion: "problem_erledigt", akteur, grund: a, ref: id,
     details: { haus: p.haus || null, text: p.text } });
   if (p.maId) await melde({ id: `uk-problem-antwort:${id}`, an: "ma:" + p.maId, typ: "unterkunft_problem_erledigt", prioritaet: "info",
-    titel: `Unterkunft-Problem erledigt${p.haus ? ": " + p.haus : ""}`, text: a, ziel: { view: "profil" } });
+    titel: `Unterkunft-Problem erledigt${p.haus ? ": " + p.haus : ""}`, text: a, ziel: { tab: "profil" } });
   try { await notificationsRepository.zurueckziehenAlle(UNTERKUNFT_PROBLEM_EMPFAENGER.map((d) => ukProblemGlockenId(id, d))); }
   catch (e) { console.warn("[unterkunft] notification zurückziehen", e); }
   queryClient.invalidateQueries({ queryKey: UK_PROBLEM_QK });
