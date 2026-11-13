@@ -218,7 +218,7 @@ const montagIso = (d) => {
  *  rendue à part dans `unlesbar`, jamais devinée. */
 export function auftragNaechte(auftrag) {
   const a = auftrag && typeof auftrag === "object" ? auftrag : null;
-  if (!a) return { naechte: [], unlesbar: [], gekuerzt: 0 };
+  if (!a) return { naechte: [], unlesbar: [] };
   let gekuerzt = 0;
   let roh;
   if (Array.isArray(a.naechte) && a.naechte.length) roh = a.naechte;
@@ -240,7 +240,8 @@ export function auftragNaechte(auftrag) {
     const s = text(r).slice(0, 10);
     if (ISO.test(s) && isoDay(lokal(s)) === s) gut.add(s); else unlesbar.push(text(r));
   }
-  return { naechte: [...gut].sort(), unlesbar, gekuerzt };
+  // `gekuerzt` n'apparaît QUE s'il y a une coupe : la forme d'avant reste la même (épinglée par s7 ⑦).
+  return gekuerzt > 0 ? { naechte: [...gut].sort(), unlesbar, gekuerzt } : { naechte: [...gut].sort(), unlesbar };
 }
 
 /** Les vacations demandées par nuit, en codes du catalogue. Une fonction
