@@ -71,7 +71,7 @@ import { erzeugePremiumExcel } from "../../../lib/export/excel.js";
 import { exEuro, dateiName, FARBEN } from "../../../lib/export/brand.js";
 import { DROLE_LABEL, darfSchreiben, siehtLohnJePerson } from "../../../lib/roles.js"; import { torWache } from "../../../lib/torwache.js";   // audit 10.11 (écrans M4)
 import { herkunftText } from "../../../lib/herkunft.js";
-import DatumFeld from "../../../components/DatumFeld.jsx";
+import DatumFeld from "../../../components/DatumFeld.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; const STAT_QUELLEN = ["state:statistik", "state:verwaltung", "state:fuhrpark", "state:material", "state:fuelreq", "state:tankbelegzuordnung", "app:stammdaten", "state:unterkunft", "state:unterkunft_zuordnungen", "state:unterkunft_vertraege", "state:unterkunft_zahlungen"];   // T28 (12.11) : la panne n'est pas « rien »
 import { normFin, isRegStorno, registerNummern, margeRechnungAnwenden } from "../../../lib/geld.js"; import { margeRechnungAn } from "../../../lib/margeRechnungSchalter.js"; import { sortiereRentabilitaet as margeSortierung } from "../logic.js";   // M2 hotfix marge : `wirtschaft:marge_rechnung`
 import {
   csvDownload,
@@ -623,9 +623,9 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
               etait la consigne et lequel le constat. `.empty` (bord tirete,
               icone de la section, texte centre) dit « il n'y a rien ici »
               sans rien changer au mot. */}
-          {!offen.length && <div className="empty">
+          {!offen.length && <LeerOderFehlerSchalter quelle={STAT_QUELLEN}><div className="empty">
             <span className="empty-ic" aria-hidden="true">📥</span>
-            {tt("Keine offenen Vorschläge — alle Kosten sind zugeordnet.")}</div>}
+            {tt("Keine offenen Vorschläge — alle Kosten sind zugeordnet.")}</div></LeerOderFehlerSchalter>}
           <div className="kf-liste">
             {offen.map((kp) => (
               <ZuordnungItem key={kp.id} kp={kp} namen={namen} onEntscheide={entscheide} darf={darf}
@@ -643,9 +643,9 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
             <button data-anker="statistiker-alle-zuruecksetzen" className="btn ghost" style={{ marginBottom: 8 }} disabled={busy} onClick={alleZuruecksetzen}>
               ↩ {busy ? tt("…") : tt("Alle Zuordnungen zurücksetzen")} ({rueckbar.length})
             </button>}
-          {!erledigt.length && <div className="empty">
+          {!erledigt.length && <LeerOderFehlerSchalter quelle={STAT_QUELLEN}><div className="empty">
             <span className="empty-ic" aria-hidden="true">✅</span>
-            {tt("Noch nichts entschieden.")}</div>}
+            {tt("Noch nichts entschieden.")}</div></LeerOderFehlerSchalter>}
           <div className="kf-liste">
             {erledigt.map((kp) => (
               <ZuordnungItem key={kp.id} kp={kp} namen={namen} onEntscheide={entscheide} darf={darf} erledigt />
@@ -1345,9 +1345,9 @@ export function RentabilitaetTab({ ctx, goto }) {
               {fehlend > 0 ? " · " + fehlend + " " + tt("Baustelle(n) ohne hinterlegte Lohnkosten") : ""}
             </div>}
 
-          {!res.zeilen.length && <div className="empty">
+          {!res.zeilen.length && <LeerOderFehlerSchalter quelle={STAT_QUELLEN}><div className="empty">
             <span className="empty-ic" aria-hidden="true">📈</span>
-            {tt("Keine Baustellen mit Aktivität in diesem Zeitraum.")}</div>}
+            {tt("Keine Baustellen mit Aktivität in diesem Zeitraum.")}</div></LeerOderFehlerSchalter>}
           {/* 05.09.2026, langue de design §9.2 — LES DOUZE COLONNES D'ARGENT
               NE SE LISENT PAS SUR 390 px. Le tableau reste un vrai `table`
               dans son cadre `.tbl-wrap` (la sonde a9-r19 et le banc
@@ -1737,9 +1737,9 @@ export function KostenTab({ st, data, toast, drole = "statistiker", schreibRecht
         <div className="sec-h"><span className="sec-n">{secIkone("📋")}</span>
           <span className="sec-t">{tt("EIGENE KOSTEN")} ({st.eigeneKosten.length})</span></div>
         <div className="sec-b">
-          {!st.eigeneKosten.length && <div className="empty">
+          {!st.eigeneKosten.length && <LeerOderFehlerSchalter quelle={"state:statistik"}><div className="empty">
             <span className="empty-ic" aria-hidden="true">📋</span>
-            {tt("Noch keine eigenen Kosten erfasst.")}</div>}
+            {tt("Noch keine eigenen Kosten erfasst.")}</div></LeerOderFehlerSchalter>}
           <div className="kf-liste">
             {st.eigeneKosten.map((k) => (
               <div key={k.id} className="kf-item blau" data-such-key={"eigene:" + k.id}>
@@ -1854,9 +1854,9 @@ export function KostenTab({ st, data, toast, drole = "statistiker", schreibRecht
               de 99,90 € posée côté Fuhrpark n'apparaissait nulle part ici,
               alors que le dossier R12 promet « chaque coût a sa ligne et
               remonte aux statistiques » (frontière R19). */}
-          {!st.verwaltungKosten.length && !(st.fuhrparkKosten || []).length && <div className="empty">
+          {!st.verwaltungKosten.length && !(st.fuhrparkKosten || []).length && <LeerOderFehlerSchalter quelle={["state:verwaltung", "state:fuhrpark"]}><div className="empty">
             <span className="empty-ic" aria-hidden="true">↗</span>
-            {tt("Keine Kosten aus den Abteilungen.")}</div>}
+            {tt("Keine Kosten aus den Abteilungen.")}</div></LeerOderFehlerSchalter>}
           <div className="kf-liste">
             {[...st.verwaltungKosten, ...(st.fuhrparkKosten || [])].map((k) => (
               <div key={k.id} className="kf-item">
@@ -1899,8 +1899,8 @@ function DefizitTab({ ctx }) {
   const summe = res.summe;
 
   if (!zeilen.length) return <div className="kf-lt stk"><section className="sec"><div className="sec-b">
-    <div className="empty"><span className="empty-ic" aria-hidden="true">🔎</span>
-      {tt("Keine Baustellen mit Aktivität in diesem Zeitraum.")}</div>
+    <LeerOderFehlerSchalter quelle={STAT_QUELLEN}><div className="empty"><span className="empty-ic" aria-hidden="true">🔎</span>
+      {tt("Keine Baustellen mit Aktivität in diesem Zeitraum.")}</div></LeerOderFehlerSchalter>
   </div></section></div>;
 
   return (
@@ -1939,9 +1939,9 @@ function DefizitTab({ ctx }) {
                   </button>);
               })}
             </div>
-          </> : <div className="empty">
+          </> : <LeerOderFehlerSchalter quelle={STAT_QUELLEN}><div className="empty">
             <span className="empty-ic" aria-hidden="true">✅</span>
-            {tt("Keine defizitäre Baustelle in diesem Zeitraum.")}</div>}
+            {tt("Keine defizitäre Baustelle in diesem Zeitraum.")}</div></LeerOderFehlerSchalter>}
         </div>
       </section>
 
@@ -2028,9 +2028,9 @@ function DefizitTab({ ctx }) {
 
               {/* Mesures chiffrées */}
               <div className="sec-sub">🛠️ {tt("MASSNAHMEN & HEBEL")}</div>
-              {!an.massnahmen.length && <div className="empty">
+              {!an.massnahmen.length && <LeerOderFehlerSchalter quelle={STAT_QUELLEN}><div className="empty">
                 <span className="empty-ic" aria-hidden="true">💡</span>
-                {tt("Keine auffälligen Hebel — Baustelle im grünen Bereich.")}</div>}
+                {tt("Keine auffälligen Hebel — Baustelle im grünen Bereich.")}</div></LeerOderFehlerSchalter>}
               <div className="kf-liste">
                 {an.massnahmen.map((m, i) => (
                   <div key={m.hebel + i} className="kf-item orange">
