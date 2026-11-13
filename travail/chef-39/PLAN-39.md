@@ -126,3 +126,4 @@ File du jeton App.jsx du 39 (mise à jour) : lot j → A2-ma-19 → css m2 → T
 - L07 Josan G3 (M3.josan37 …8fwx, M3 …o45g) : sorti du 38 sans gel → PRIS AU 39. m3/josan-g3-38-1113 @a60b32b57b, AUS josan.antrag_arten, patch App.jsx md5 4e0d3e7a (2 remplacements) → jeton App.jsx RANG 11 ; nav 177 + visuel inscrits chez nav37 (DEMANDE 22:17Z).
 - l-audit-mix vague 1 (…914a) : m2/l-audit-mix-39-1113 @cb14660bfc sur a/train39b, 0 signature ; node 4059 + nav 224 en cours ; RENDU après OUI s-lib37.
 - L07 : josan37 ARCHIVÉE ; M3 la désarchive quand chef-39 lui donne le jeton rang 11 → écrire à M3 (pas à josan37) au moment du jeton.
+- 22:30Z : TUTORIEL 13 chapitres (M3.tuto37 …s3x3) MONTÉ en squash → a/train39b-1113 @9e0d3a17ff ; bancs tutoriel 18/18 ; nav-tuto13 demandée à nav37. Restes hors périmètre : src/lib/tutorial/seiten.js non revu, HORS-PERIMETRE-1111.md, scripts/tutorial/texte.mjs cassé (src/i18n.auto.js absent).
