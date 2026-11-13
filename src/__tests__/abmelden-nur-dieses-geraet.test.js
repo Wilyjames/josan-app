@@ -250,6 +250,9 @@ describe("A · chaque départ de la personne ferme l'appareil courant", () => {
     const ecran = rendre();
     const champ = cherche(ecran, (p) => typeof p.onChange === "function" && "value" in p);
     champ.props.onChange({ target: { value: "MeinNeuesPasswort1" } });
+    // M1.ba-08 (11.11, Audit K4 31 #14) : l'écran demande la répétition — même saisie dans le second champ.
+    const wiederholen = cherche(rendre(), (p) => p["aria-label"] === "Passwort wiederholen");
+    wiederholen.props.onChange({ target: { value: "MeinNeuesPasswort1" } });
     const form = cherche(rendre(), (p) => typeof p.onSubmit === "function");
     await form.props.onSubmit({ preventDefault() {} });
     expect(etat.abmeldungen, "le changement de mot de passe ferme toutes les sessions du compte")

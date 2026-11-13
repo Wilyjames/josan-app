@@ -182,7 +182,7 @@ function Zeile({ z, setzen, zuruecksetzen, toast, akteur, drole, darf = true, mo
           <button data-anker="statistiker-kostenmodell-standard" className="wchip ki-reset" disabled={busy}
             title={`${tt("Standard")}: ${tt(wirkungMeta(KOSTENMODELL_STANDARD[z.kategorie] || "pauschal_tage").label)}`}
             onClick={aufStandard}>↺ {tt("Standard")}</button>
-        )}
+        )}{z.istStandard && !(z.eigeneRegel > 0) && (<span className="wchip" data-anker="statistiker-kostenmodell-ist-standard">✓ {tt("Standard")}</span>)}{!z.istStandard && !darf && (<span className="wchip" title={`${tt("Standard")}: ${tt(wirkungMeta(KOSTENMODELL_STANDARD[z.kategorie] || "pauschal_tage").label)}`}>{tt("angepasst")}</span>)}{/* BA-07 F4 (11.11.2026) : la cellule « Status » ne reste plus vide — au standard « ✓ Standard », réglée sans droit d écrire « angepasst » (posé sur une ligne existante) */}
         {/* Une position qui porte SA propre règle échappe au réglage de la
             catégorie. Le taire donnerait l'illusion d'avoir tout réglé. */}
         {z.eigeneRegel > 0 && (
