@@ -195,6 +195,6 @@ Remèdes, appliqués à CHAQUE battement :
 - M1.liaison-m3 (Sonnet) : exige de M3 la synchronisation de toutes ses fenêtres et un rapport toutes les 5 min (M3-VERS-M1.md), puis tient passation/M1-M3/SUIVI-PROD-M3.md.
 - Un lot n est fermé qu EN PROD et ALLUMÉ.
 - 13.11 10:45Z · PROPRIÉTAIRE (porté par M1.synchro, ordre de M1) : question 09 « nuit ArbZG » = option A, sous interrupteur AUS planung:arbzg_nacht, au train 38, porteur M2.a2-plan (fenêtre rouverte).
-- 13.11 10:45Z · PROPRIÉTAIRE : logo : EN ATTENTE DU PROPRIÉTAIRE (« JC » n'est pas un logo du projet ; existants : logo couleur bleu Josan-Bahnbetrieb = icône actuelle choisie le 17.09, logo au trait or ou blanc, et le « J »). Le propriétaire doit préciser ou envoyer le fichier.
+- 13.11 10:45Z · PROPRIÉTAIRE : logo JC Aurore : web fait (« JC · Aurore », JC blanc sur dégradé cyan-bleu-violet, décidé le 12.11 vers 11:3xZ, commit 5c0d490e0d, en prod sur le web) ; exe 1.0.1 et APK versionCode 3 à RECOMPILER au bureau par le propriétaire (fiche desktop/LOGO-1112-AUF-DEM-PC.md). La maquette « JC » or et nuit de M1 est ANNULÉE. (CORRECTION M1 du logo « en attente »)
 - 13.11 10:45Z · PROPRIÉTAIRE : Worker T18 = installé par le propriétaire avec la fiche FR, après le train 38.
 - 13.11 10:45Z · PROPRIÉTAIRE : koepfe P2 = ABANDONNÉ. CORRECTION de la ligne 17:45Z (12.11) « P2 OUI (36) », qui était fausse (voir aussi 05:10Z).
