@@ -13,7 +13,7 @@
 //    Entscheidung ») ; un refus se dit avec son motif.
 // ============================================================
 import { useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import DatumFeld from "../../../components/DatumFeld.jsx";
 import { berlinDatum } from "../../../lib/dates.js";
 import { abwesenheitAenderungTor } from "../repository.js";
 import { aenderungAn, aenderungFehler } from "../aenderung.js";
@@ -56,8 +56,8 @@ export default function MaUrlaubAenderung({ antrag, name, toast = null, nurLesen
         <label><input type="radio" name={"ae-art-" + antrag.id} checked={art === "kuerzen"} onChange={() => setArt("kuerzen")} /> {tt("Verkürzen")}</label>
         <label><input type="radio" name={"ae-art-" + antrag.id} checked={art === "storno"} onChange={() => setArt("storno")} /> {tt("Ganz stornieren")}</label>
         {art === "kuerzen" && <>
-          <label className="lbl">{tt("Von")}<input className="inp" type="date" value={von} min={String(antrag.von).slice(0, 10)} max={String(antrag.bis || antrag.von).slice(0, 10)} onChange={(e) => setVon(e.target.value)} /></label>
-          <label className="lbl">{tt("Bis")}<input className="inp" type="date" value={bis} min={String(antrag.von).slice(0, 10)} max={String(antrag.bis || antrag.von).slice(0, 10)} onChange={(e) => setBis(e.target.value)} /></label>
+          <label className="lbl">{tt("Von")}<DatumFeld className="inp" value={von} min={String(antrag.von).slice(0, 10)} max={String(antrag.bis || antrag.von).slice(0, 10)} onChange={(e) => setVon(e.target.value)} /></label>
+          <label className="lbl">{tt("Bis")}<DatumFeld className="inp" value={bis} min={String(antrag.von).slice(0, 10)} max={String(antrag.bis || antrag.von).slice(0, 10)} onChange={(e) => setBis(e.target.value)} /></label>
         </>}
         <label className="lbl">{tt("Grund")} *<textarea className="inp" rows={2} value={grund} onChange={(e) => setGrund(e.target.value)} /></label>
         {fehler && <span className="hint" data-anker="ma-urlaub-aenderung-fehler">{tt(fehler)}</span>}
