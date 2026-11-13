@@ -1,6 +1,6 @@
 # Schalter `read_from["abwesenheit:aenderung_nach_genehmigung"]` — genehmigten Urlaub verkürzen oder stornieren (T06)
 
-M1.ba-02, 12.11.2026. Migration `20261112418450_t06_urlaub_aenderung_garde.sql` (Nummer von A). Frontend: `src/modules/abwesenheit/aenderung.js`, `repository.js` (`abwesenheitAenderungTor`), `wirkung.js` (`urlaubAenderungWirkung`), `MaUrlaubAenderung.jsx`, `UrlaubAenderungen.jsx`.
+M1.ba-02, 12.11.2026. Migration `20261113432320_t06_urlaub_aenderung_garde.sql` (Nummer von A). Frontend: `src/modules/abwesenheit/aenderung.js`, `repository.js` (`abwesenheitAenderungTor`), `wirkung.js` (`urlaubAenderungWirkung`), `MaUrlaubAenderung.jsx`, `UrlaubAenderungen.jsx`.
 Bänke: `src/modules/abwesenheit/__tests__/ba02-t06-*.test.js(x)`, `src/__tests__/t06-1112/t06-aenderung-garde-pglite.test.js` (ohne Migration rot, mit grün).
 
 ## Was der Schalter tut
