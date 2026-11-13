@@ -18,7 +18,6 @@ const welt = () => ({ tag: TAG, monday: "2026-09-28", blocks: [{
     { perDay: [{}, {}, {}, {}, { gemeldet: "Karim Muster", maId: "ma-karim", funktion: "150 SA" }, {}, {}] },
     { perDay: [{}, {}, {}, {}, { gemeldet: "Nora Beispiel", maId: "ma-nora", funktion: "100 SiPO" }, {}, {}] },
   ] }] });
-const LAGE = { darfEingeplant: () => true, kundenregelGeprueft: true };
 const ID = ketteId(KETTE_ABWESENHEIT, KONTEXT);
 
 beforeEach(async () => {
