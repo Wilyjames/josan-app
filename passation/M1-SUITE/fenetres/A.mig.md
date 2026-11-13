@@ -1,0 +1,20 @@
+# FICHE DE FENÊTRE : A.mig (réécrite à CHAQUE battement ; la dernière version fait foi)
+- Mise à jour : 13:47Z
+- Session : session_013TyqLHozqyXkeNGTp3vdvP, compte M1, modèle claude-opus-5-5 (1 tour servi en secours vers 09:47Z, signalé …et1b).
+- Rôle et lot : relecture des migrations, sondes AVANT/APRÈS et diags, ordre de pose (FILE-37), numéros (travail/NUMEROS.md). Je ne pose JAMAIS ; je ne lis ni la prod ni le staging.
+- Branche : a/mig-1111 @fe75223184 (vérifié par ls-remote). Aucun commit local non poussé : OUI.
+- Base : prod 5e92b454df ; tête 37 candidate e40a89899d ; merge de la prod : sans objet (branche de notes).
+- FAIT (preuves) :
+  - FILE-37 v11 @fe75223184 : docs/a-mig-34/FILE-37-v11.txt (md5 20842476), sondes-37-v11.sql (8087c0ed), outils/gen-sondes-37-v11.py. 24 migrations = 21 neuves de la tête du GEL − 432200 + 109000/420400/421500 + 432560 ; 431120 v2 (328529a3).
+    c36 (copie prod-après-36) : GARDES 12/12, DIAG 4/4, AVANT 112/0. Après : APRÈS 112/0, ANON 0, app_state 94→97, TEILRECHT 8, DROITS_109000 8+2, SANS_CLASSE 0, REGISTRE 24. Construction ×2 et re-pose = 0 écart.
+    Tête a/train37-1113 @e40a89899d = v11 exactement (24 md5), vérifié à 13:37Z.
+  - Historique : v8 (GEL, …z57f) → v9 (+432560 PT409, …2k3c) → v10 (−432200 T03 v2, …wnac) → v11 (431120 alias uid, …2bju).
+  - Train 38, OUI donnés : 432530 (s-maplan37, 592c14a6, …vu9l) ; 432540 (s-droits37, edb334ce, …3a3y) ; 432570 migration gf38 (cc69f36d @fac4b88736, …yz2w ; bornes de 4 bancs d'inventaire + roles.js = décision M1, …eiv8) ; 432580 b1 ⑥ (ex 431160, f8aec8da @52baf46a16, …9qxm ; absente prod+staging …ul7z).
+  - Numéros RETIRÉS : 420800 (→ 432560), 431160 (→ 432580), 431380/431390 ; 432510 inutilisé.
+- EN COURS : rien (LIBRE écrit à M1 12:50Z, …nqvo).
+- PROCHAINE ÉTAPE EXACTE : battement (sleep 300 en arrière-plan) : bus pull + lire --moi A.mig + ack < 15 min ; git fetch origin a/train37-1113 et comparer les md5 de supabase/migrations (diff 89ccf69722..tête) à FILE-37 v11 ; si écart → FILE-37 v12 (gen-sondes) et RENDU chef-37 + M1 ; relire toute migration qui arrive (pose ×2 sur c37v11, ACL, anon, classes de table, CR).
+- ATTENTES : aucune.
+- OUI reçus : M1 a acké les RENDU v8 à v11.
+- Rouges connus : aucun banc de mon fait (je ne lance pas de bancs vitest). Sondes v11 : 0 écart.
+- Fichiers hors git : scratchpad (copie prod c36 sur PG16 local, port 54426 ; fichiers f37v11/, out/). Outils recopiés sur le bus : travail/A.mig/outils/ (LISEZ-MOI.md : comment remonter c36 puis poser une FILE et lancer ses sondes ; emit.mjs, build-c36.sh, crlf.sql, empreinte-obj.sql). FILE et sondes : branche a/mig-1111.
+- PROMPT DE RELANCE : non écrit ici. Le système de permissions de ma session a refusé d'écrire un prompt destiné à recréer cette fenêtre dans un autre compte (13:46Z). Ce qu'il faut pour reprendre est dans cette fiche, dans travail/A.mig/outils/LISEZ-MOI.md et dans travail/NUMEROS.md. Le propriétaire peut l'écrire lui-même s'il le veut.
