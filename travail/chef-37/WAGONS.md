@@ -159,3 +159,9 @@ REGISTRE (au gel, OUI M1 demandé) : c-eventlog ⑤ compte des déclencheurs 94 
 
 ## 07:45Z — PROD = express LN @5899d6dff3 (posée 07:40:49Z). Mergée dans a/train37-1113 @849bd1de1e. BASE DE PROD DU 37 = 5899d6dff3 (4 bis et comparaisons de rouges désormais contre 5899).
 | T50 regex IDIOM.anhaengen (scripts/v10/gardes/gate-sweep.mjs l.247) | → 38 : la regex reclasse les 587 portes du Gate Sweep (gate-sweep.json, contrôles, sceaux-morts ②) ; la décision d'A du 12.11 (…aigo) exige de MESURER les portes reclassées AVANT de fondre — impossible avant le gel 08:45Z sans retenir le train (ordre du propriétaire). Porteur : M2.chef-37, au 38, première tâche après le GO du 37. |
+
+## 08:15Z — a/train37-1113 @09ec1b0b4c (48 wagons) · GEL 08:45Z (M1)
+MONTÉS depuis 07:45Z : A2-plan @9fe82863a5 (432220) · s-wagons37a @588f00b69f (429860/429900/429950, 3 gardes AUS ; 431500 v4 hors tête) · rechte-rt (s-droits37) @ef3eca30b4 · L06 Josan G1–G8 nouvelle tête @d7e6df3295 · W2-VITESSE ba-17 @5c62902551 · W3 Team @70f74bacff · koepfe-p1 @fd013a7799 (432390, 432400). Migrations contrôlées contre FILE-37 v7 (40).
+BLOQUANT : build 142 assets > 140 (T45 +1, T51 +1, ma-l-04 +1) → correctif sans fichier neuf avant 08:35Z, sinon T45 et T51 sortent (proposition à M1, …g9om/ddr1/ordq).
+ATTENDU avant 08:45Z (RENDU non-nav vert) : s-ki37 (nav vert …11m, suite non-nav non rendue), s-wagons37b sans T18 (@ca94bc5303), s-lib37 A2' (@a83815d7d6), uk-06/07, T07, T10, T42 v2, a3-lib, a3-sql, a2-ma, T36 W1, T28/T31, s-lohn04 lot 1, s-secu37 T24 nav, ba-24.
+→ 38 (M1 07:48Z, avis des porteurs) : t06 et T02 (ba-13) · ba-03 + É1 (s-lohn04) · a2-droits mineures 02/04/05/06 · A2-droits-03 · A3-lib-07/09 · perf b1 ⑥ (ba-22) · a2-plan 08 (tête f9e7818484 non finie) · L07 Josan G3 (fin de passe 09:40Z) · T50 · T18 · a2-partiels 06 · a2-plan 09 (propriétaire), 14 · verw-c · koepfe P2 · M3-L13 lnp3 · s-noms37 (ORAKEL, BLOQUÉ) sauf nouvelle tête verte avant 08:45Z.
