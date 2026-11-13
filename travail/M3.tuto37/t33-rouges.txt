@@ -1,0 +1,5 @@
+src/__tests__/audit-gesten-und-gardes.test.js
+src/__tests__/audit-knopf-ohne-grund.test.js
+src/__tests__/wortlaut-532-stammdaten-fiche-pglite.test.js
+src/__tests__/banc-ohne-prod/build-ohne-variablen.test.js
+src/__tests__/lauf4/sceaux-morts-aucun-de-plus.test.js
