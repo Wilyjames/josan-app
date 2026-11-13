@@ -7,8 +7,8 @@
 --  app_state_eigen_spec ne la nomme). G40 (20261109110000) a retiré lohn.select à l'einsatzleiter seul ; les autres
 --  porteurs le gardent.
 --
---  DÉCISION À CITER (A.mig …s9hh, point 4) : « à qui le Brutto doit-il disparaître ? » — EN ATTENTE de M4 / du
---  propriétaire. Cette migration NE TRANCHE PAS : elle pose l'interrupteur, AUS = tout le monde garde sa lecture.
+--  DÉCISION ÉCRITE DE M4 (13.11 20:45Z, bus …ey7i) : à la pose, PERSONNE ne perd le Brutto libéré. Ensuite, le droit
+--  est retiré d'abord au rôle qualitaetsmanagement, par l'écran des droits, par le propriétaire (tracé, réversible).
 --
 --  LA FORME AUS (A.mig …s9hh) : l'interrupteur est un DROIT.
 --   ① droit neuf `lohn.freigabe_brutto_lesen` au catalogue (standard = celui de lohn.select, master inamovible) ;
