@@ -19,8 +19,11 @@ neuve depuis `ed6b4c7ad0`, avec `m3/css-postfach-sombre-1112` @`fee73911f7` **fo
 - Branche : revert du revert f2a5cf3507 (styles.js à part), puis les 13 remplacements styles.js un commit chacun
   (21440 lignes), puis la correction. Auteur M3, 0 signature.
 - Bancs node du wagon : 252/252 (contraste-modules 6/6 : w9-zone est dans le 36).
-- En cours : l'ensemble exigé par M2 (…9et8) sous le lanceur-piège @fe84f2af50 : balayage-62, étape 4 (x31b, hotfix-*, diagnose,
-  wortlaut-*, v10.loi*, lib/__tests__, rechte*, design*, banc-ohne-prod), 13 c15, tests changés, lecteurs = 1099 fichiers.
+- Ensemble exigé par M2 (…9et8), lanceur-piège @fe84f2af50, tentatives sortantes 0 : balayage-62, étape 4 (x31b, hotfix-*,
+  diagnose, wortlaut-*, v10.loi*, lib/__tests__, rechte*, design*, banc-ohne-prod), 13 c15, tests changés, lecteurs = 1099 fichiers :
+  13640/13644. Rouges : audit-knopf-ohne-grund, wortlaut-532 ⑪, lauf4/sceaux-morts ② — ROUGES aussi sur ee18deeb2c ET a5949920d9
+  (rejoués) ; lauf4/liens ⑦ — NEUF (citations de ligne de GlobalSearch/LeitstandBericht), réglé : LIENS-LAUF-4.json refait par son
+  instrument, ses 10 lecteurs 140/140.
 - Bancs NAVIGATEUR (M2.preuves) : smart-ziele44/ziele-44-browser.test.js (attendu 5/5) ; css-contraste-1112/banc-contraste.nav.test.js.
 
 ## POINT D'ARRÊT FINAL — M3.css-finir (12.11, ~21:20Z) — RENDU W9 + ① pour le 36
