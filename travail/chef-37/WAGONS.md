@@ -74,3 +74,11 @@ REFUSÉS : G20 432270 (A.mig : NON, REVOKE manquant + renommage).
 OUVERT : 030100 « jamais » → OUI (a) ou (b) de M1 (…xowp).
 
 06:41Z : s-wagons37a — OUI (a) chef-37 pour 588f00b69f (3 gardes AUS déclarées dans ETAT-CIBLE, t12-etat-cible) ; monté après son RENDU vert.
+
+## ÉTAT 07:30Z (M2.chef-37) — a/train37-1113 @759ee90c5d (poussée, ls-remote vérifié)
+EXPRESS LN PAPIER : GO envoyé à M1 à 07:22Z (…yjbz), tête 5899d6dff3 ; détail travail/chef-37/GO-EXPRESS-LN.txt. Après la pose : merge de la prod dans le 37.
+MONTÉS (25) : s-methode · ba-19 AU v2 · T15 · T19 · W1 · W9+① · W11 · s-maplan37 · s-secu37 · T38/R16 @11e63b0cb1 · 030100 « jamais » · T22 @d733536472 · T24 @28120c988c (manifeste par manifest-union) · T33 @e8248a5b8e · T34 @3ea5badb9f · T42 @89a299742a · T45 @c87c1ca2e8 · T46 @c936d7721f (imports T33+T46 unis, tutoriel 21/21) · L08 ma-l-03 @459b486029 · 431320 Josan G8 @794f8a36e6 · A2-sql @0bba6453ff · a2-gestes @9300887d15 · a2-droits-01 @9995e282a6 · a2-modules @7a34054e35 (contient a84ff0137c) · t03 v2 @e9b408e4c0.
+Migrations neuves du 37 contrôlées contre FILE-37 v5 (md5) : 432240, 432250, 431100, 431110, 431120, 432340, 432310, 431320, 432280, 432290, 432200 — toutes conformes.
+Conflits résolus par instrument : WORTLAUT-ABDECKUNG (wortlaut-abdeckung.mjs), ANKER-APP-A-POSER (leser-anker-poser.mjs, o9on), LIENS-LAUF-4 (liens.mjs), manifeste (manifest-union.py, 0 feuille perdue).
+ATTENDUS : T35 (tête ?), T04, uk-06/07, s-droits37, s-lib37 (A2'), s-wagons37a (588f00b69f), s-wagons37b, s-rouges37, s-noms37, s-ki37, s-lohn04, s-chat37, a2-plan, a2-partiels, a2-durch, ba-20, ba-21, ba-23, T36 W1 (M3.app37), L07, L10, T28, T39, L11 ; t06/T02/T04 : Gate Sweep par chef-37.
+REFUSÉS : aucun (G20 corrigé en FILE v5, attend son RENDU).
