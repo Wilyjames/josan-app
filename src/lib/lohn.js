@@ -1,4 +1,4 @@
-import { clean, gleicherName, parseHM, rund2 } from "./format.js"; import { einsatzWeltGeaendert } from "./einsatzWelt.js"; import { PAUSE_AUS_SCHICHTMODELL, schichtmodellPauseMin, schichtPausenTafel, zuschlagStundenOpt } from "./lnOptimierung.js"; import { lnTag, lnOptAb } from "./lnAbgleich.js";   // 09.11.2026 · LN-OPTIMIERUNG ③ ④ ⑤
+import { clean, gleicherName, parseHM, rund2 } from "./format.js"; import { einsatzWeltGeaendert } from "./einsatzWelt.js"; import { PAUSE_AUS_SCHICHTMODELL, schichtmodellPauseMin, schichtPausenTafel, zuschlagStundenOpt } from "./lnOptimierung.js"; import { lnTag, lnOptAb } from "./lnAbgleich.js"; import { schalterAn as lohnFlagAn } from "../data/backendFlag.js";   // 09.11.2026 · LN-OPTIMIERUNG ③ ④ ⑤
 import { revDate, isoDay, minutenSeitBasis, berlinTag, berlinTeile, berlinInstant, datesSchalterAn, MINUTEN_BERLIN } from "./dates.js";   // audit-1111 ⑦ : la lecture murale de Berlin (interrupteur AUS)
 import { ROLLEN_DEF } from "./roles.js";
 import { mitStandardStammdaten, ausgeschiedenerStamm } from "./stammdaten.js";
@@ -1498,35 +1498,4 @@ export const pauseSchichtmodellAb=()=>PAUSE_MODELL_AB_SD||lnOptAb(null,"pauseSch
 function pauseFuerSchicht(von,bis,brutto,datum,quelle){
   if(PAUSE_AUS_SCHICHTMODELL&&datum!=null&&datum!==""){const t=lnTag(datum);
     if(t&&t>=pauseSchichtmodellAb()){const p=schichtmodellPauseMin(von,bis,{quelle,tafel:SCHICHT_PAUSEN_SD||null});if(p!=null&&p>=0&&p<brutto)return p;}}
-  return pauseMinFor(brutto,datum);}
-
-// audit-1111 L02 (MAJEURE, montant) — « 00:00–24:00 » se payait 1380 min : la règle « aucune Schicht de 24 h n'est
-// légale, une telle saisie vaut zéro » (07:00–07:00 = 0) ne voyait pas 24:00. RÈGLE DE PAIE → interrupteur
-// `lohn:netminutes_24h_null` (read_from d'app_config), AUS par défaut = paie d'avant (docs/schalter/lohn-netminutes-24h-null.md).
-// Le lecteur est posé par src/data/backendFlag.js (lohn.js ne charge pas la carte lui-même) ; sans lecteur : AUS.
-export const NETMIN_24H_NULL="lohn:netminutes_24h_null";
-// D14 (train 39) : L01, L03 et ⑩ n'avaient pas de clé dans la source ; ils montent ÉTEINTS comme L02 (AUS = calcul d'avant).
-export const LNW_ZUSCHLAEGE_WIE_PAIE="lohn:lnw_zuschlaege_wie_paie",LNW_BIS_2400="lohn:lnw_bis_2400",RENTABILITAET_WIE_PAIE="lohn:rentabilitaet_wie_paie";
-var LOHN_SCHALTER=null;
-export function lohnSchalterLeserSetzen(fn){LOHN_SCHALTER=typeof fn==="function"?fn:null;}
-export function lohnSchalterAn(name){try{return !!LOHN_SCHALTER&&LOHN_SCHALTER(name)===true;}catch{return false;}}
-
-// audit-1111 lot 2 ⑦ (suite) — `gelebteMinuten` lisait l'heure murale de la MACHINE (`getHours`, minuit local) :
-// sous TZ=UTC, la nuit du 24./25.10.2026 donnait NZ 8 h au lieu de 8,5 h même avec des minutes justes. Interrupteur
-// `lohn:minuten_seit_basis_berlin` EIN (AUS = rien ne passe ici) : chaque minute vécue porte l'heure et le jour de BERLIN.
-// `null` quand la Schicht ne se lit pas : `gelebteMinuten` reprend alors sa lecture d'avant.
-// À la fusion avec m2/lohn-entscheide-1111 (décision C, `uhrzeitStattGelebt`) : quand C s'applique, C passe devant.
-const GELEBT_BERLIN_MERK=new Map();
-function gelebteBerlin(base,a,b0,vt){
-  if(!(base instanceof Date)||isNaN(base))return null;
-  const bt=berlinTeile(base);const n0=bt&&berlinInstant(bt.jahr,bt.monat,bt.tag);if(!n0)return null;
-  const von=minutenSeitBasis(base,vt,a),bis=minutenSeitBasis(base,vt+(b0<=a?1:0),b0);
-  if(von==null||bis==null||bis<=von)return null;
-  const k=n0.getTime()+"|"+von+"|"+bis;const alt=GELEBT_BERLIN_MERK.get(k);if(alt)return alt;
-  const out=[];let dk="",dd=null,tz=null,tzBis=-Infinity;
-  for(let i=von;i<bis;i++){const ms=n0.getTime()+i*60000;
-    if(ms>=tzBis){const p=berlinTeile(new Date(ms));tz={ms,min:p.stunde*60+p.minute,jahr:p.jahr,monat:p.monat,tag:p.tag};tzBis=ms+(60-p.minute)*60000;}   // une lecture Intl par heure : un changement d'heure tombe toujours sur une heure pleine
-    const m=tz.min+Math.round((ms-tz.ms)/60000);const key=tz.jahr+"-"+tz.monat+"-"+tz.tag;
-    if(key!==dk){dk=key;dd=new Date(tz.jahr,tz.monat-1,tz.tag);}
-    out.push({t:m,d:dd});}
-  if(GELEBT_BERLIN_MERK.size>=2000)GELEBT_BERLIN_MERK.clear();GELEBT_BERLIN_MERK.set(k,out);return out;}
+  return pauseMinFor(brutto,datum);} export const NETMIN_24H_NULL="lohn:netminutes_24h_null"; export const LNW_ZUSCHLAEGE_WIE_PAIE="lohn:lnw_zuschlaege_wie_paie",LNW_BIS_2400="lohn:lnw_bis_2400",RENTABILITAET_WIE_PAIE="lohn:rentabilitaet_wie_paie"; let LOHN_SCHALTER=null; export function lohnSchalterLeserSetzen(fn){LOHN_SCHALTER=typeof fn==="function"?fn:null;} export function lohnSchalterAn(name){try{return (LOHN_SCHALTER||lohnFlagAn)(name)===true;}catch{return false;}} const GELEBT_BERLIN_MERK=new Map(); function gelebteBerlin(base,a,b0,vt){ if(!(base instanceof Date)||isNaN(base))return null; const bt=berlinTeile(base);const n0=bt&&berlinInstant(bt.jahr,bt.monat,bt.tag);if(!n0)return null; const von=minutenSeitBasis(base,vt,a),bis=minutenSeitBasis(base,vt+(b0<=a?1:0),b0); if(von==null||bis==null||bis<=von)return null; const k=n0.getTime()+"|"+von+"|"+bis;const alt=GELEBT_BERLIN_MERK.get(k);if(alt)return alt; const out=[];let dk="",dd=null,tz=null,tzBis=-Infinity; for(let i=von;i<bis;i++){const ms=n0.getTime()+i*60000; if(ms>=tzBis){const p=berlinTeile(new Date(ms));tz={ms,min:p.stunde*60+p.minute,jahr:p.jahr,monat:p.monat,tag:p.tag};tzBis=ms+(60-p.minute)*60000;}/* une lecture Intl par heure : un changement d heure tombe toujours sur une heure pleine */ const m=tz.min+Math.round((ms-tz.ms)/60000);const key=tz.jahr+"-"+tz.monat+"-"+tz.tag; if(key!==dk){dk=key;dd=new Date(tz.jahr,tz.monat-1,tz.tag);} out.push({t:m,d:dd});} if(GELEBT_BERLIN_MERK.size>=2000)GELEBT_BERLIN_MERK.clear();GELEBT_BERLIN_MERK.set(k,out);return out;}   /* audit-1111 L02/L01/L03/⑩/⑦ (interrupteurs AUS) : fiches docs/schalter/lohn-*.md ; lu par backendFlag.schalterAn importé ici (plus d import lohn.js dans backendFlag : cycle) ; le setter ne sert qu aux bancs */

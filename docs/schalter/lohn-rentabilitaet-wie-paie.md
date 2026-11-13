@@ -7,7 +7,7 @@ Toute correction de paie passe par l'app, jamais par SQL : le SQL ci-dessous ne 
 ## Ce qu'il change
 src/modules/statistik/logic.js : EIN = chaque ligne (mois, Lohnart) arrondie par `geldLinie` (37,605 → 37,61, comme la paie), `lohnVma` sur chaque ligne, « inkl. VMA » à l'écran, colonne CSV « davon VMA » en dernière position quand un VMA est versé. AUS = arrondi binaire d'avant (banc s59 : 269,50 €), pas de lohnVma, CSV à l'octet d'avant. Statistik seule ; la paie ne bouge pas.
 
-Lecture : `schalterAn("lohn:rentabilitaet_wie_paie")` (src/data/backendFlag.js), posé dans lohn.js par `lohnSchalterLeserSetzen`.
+Lecture : `schalterAn("lohn:rentabilitaet_wie_paie")` (src/data/backendFlag.js), importé par lohn.js (13.11 : plus d import lohn.js dans backendFlag, le cycle remettait le lecteur à null) ; `lohnSchalterLeserSetzen` ne sert qu aux bancs.
 Seul le texte `"an"` allume ; absent ou autre valeur = AUS (comportement d'avant, à l'identique).
 Aucun chiffre déjà enregistré ne bouge (clôtures et instantanés) ; seuls les calculs refaits suivent la règle.
 

@@ -7,7 +7,7 @@ Toute correction de paie passe par l'app, jamais par SQL : le SQL ci-dessous ne 
 ## Ce qu'il change
 src/lib/lnw.js `bruttoMinuten` et src/lib/lnwMaterial.js `pauseMinuten` : EIN = « 24:00 » vaut 1440 comme dans la paie (16:00–24:00 : 8 h brut, 30 min de pause, 7,5 h). AUS = « 24:00 » refusé (0 / null), comme avant. Le LN seul ; aucun chiffre de paie.
 
-Lecture : `schalterAn("lohn:lnw_bis_2400")` (src/data/backendFlag.js), posé dans lohn.js par `lohnSchalterLeserSetzen`.
+Lecture : `schalterAn("lohn:lnw_bis_2400")` (src/data/backendFlag.js), importé par lohn.js (13.11 : plus d import lohn.js dans backendFlag, le cycle remettait le lecteur à null) ; `lohnSchalterLeserSetzen` ne sert qu aux bancs.
 Seul le texte `"an"` allume ; absent ou autre valeur = AUS (comportement d'avant, à l'identique).
 Aucun chiffre déjà enregistré ne bouge (clôtures et instantanés) ; seuls les calculs refaits suivent la règle.
 

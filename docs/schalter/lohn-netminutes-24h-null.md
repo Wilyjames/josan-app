@@ -10,8 +10,8 @@ le SQL ci-dessous ne pose que l'interrupteur.
 | `00:00–24:00` | 1380 min nettes payées (23 h) | **0** — comme `07:00–07:00` : aucune Schicht de 24 h n'est légale, la saisie est fausse et se voit |
 | `22:00–24:00`, `22:00–06:00`, `07:00–07:00` | inchangés (120, 450, 0) | inchangés |
 
-Lecture : `schalterAn("lohn:netminutes_24h_null")` (src/data/backendFlag.js), posé dans lohn.js par
-`lohnSchalterLeserSetzen`. Seul le texte `"an"` allume ; absent ou autre valeur = AUS. Les navigateurs relisent `read_from` toutes les 5 min.
+Lecture : `schalterAn("lohn:netminutes_24h_null")` (src/data/backendFlag.js), importé par lohn.js (13.11 : plus d import
+lohn.js dans backendFlag, le cycle remettait le lecteur à null) ; `lohnSchalterLeserSetzen` ne sert qu aux bancs. Seul le texte `"an"` allume ; absent ou autre valeur = AUS. Les navigateurs relisent `read_from` toutes les 5 min.
 Aucun chiffre déjà enregistré ne bouge (clôtures et instantanés) ; seuls les calculs refaits suivent la règle.
 
 ## Avant (lecture seule)
