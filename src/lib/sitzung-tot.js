@@ -121,10 +121,10 @@ let gemeldet = false;
 //  Schirm mit deutschem Text, die Warteschlange bleibt (signOut lokal, n°404).
 // ------------------------------------------------------------
 export const SITZUNG_SCHONFRIST_MS = 5000;
-let erneuertOhneWirkung = 0; let sperreBis = 0; let erzwingen = false;
+let erneuertOhneWirkung = 0; let sperreBis = 0; let erzwingen = false; let meldungen = 0;   // D5 (39, ma-erreichbarkeit tour 7 m2) : COMPTEUR de signalements, grâce comprise — ne change rien à la fonction ; dit à un lecteur qu'un 401 est passé PENDANT sa lecture (verwaltung/urlaubFreigabenLesen.js)
 
-/** Rendu : `true` si c'est CE signalement qui a mis fin à la session. */
-export function sitzungTotMelden(jetzt = Date.now()) {
+export function sitzungTotMeldungen() { return meldungen; }   /** Rendu (sitzungTotMelden) : `true` si c'est CE signalement qui a mis fin à la session. */
+export function sitzungTotMelden(jetzt = Date.now()) { meldungen += 1;
   if (gemeldet || jetzt < sperreBis) return false;
   gemeldet = true;
   lesungGefallenMerken();   // LENTEUR T2 (M-1bis) : collant. Ici et pas plus haut : le premier 401 depuis le chargement passe toujours (gemeldet/sperreBis à zéro) — et la 1re ligne de la fonction est celle de ma-erreichbarkeit

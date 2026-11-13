@@ -28,7 +28,7 @@
 //     n'annule pas une Schicht déjà enregistrée. Ce qui rate est signalé
 //     dans le retour (`fehlerNachher`), jamais avalé.
 // ============================================================
-import { rechteDienst, verlaufDienst, meldungsDienst, invalidierungsDienst } from "./dienste.js";
+import { rechteDienst, verlaufDienst, meldungsDienst, invalidierungsDienst } from "./dienste.js"; import { ablehnungProtokollieren } from "../modules/verlauf/ablehnungProtokoll.js";   // D5 (39) : le refus se journalise, sous mae:client
 
 /** Les sept étapes, dans l'ordre. Le tableau EST le contrat. */
 export const SCHRITTE = ["rechte", "pruefen", "schreiben", "auswirkungen",
@@ -101,16 +101,16 @@ export function befehlDefinieren(name, def) {
   return async function ausfuehren(eingabe = {}) {
     const ctx = { ...eingabe, befehl: name, bereich: d.bereich };
 
-    // ① DROITS — avant tout. Un refus ne doit rien laisser derrière lui.
+    // ① DROITS — avant tout. Un refus ne doit rien laisser derrière lui (sous mae:client, la seule trace permise est celle du refus).
     const rechteFehler = await wert(d.rechte, ctx, rechteDienst);
-    if (rechteFehler) throw new BefehlFehler(name, "rechte", rechteFehler);
+    if (rechteFehler) { await ablehnungProtokollieren(d, ctx, "rechte", rechteFehler, verlaufDienst); throw new BefehlFehler(name, "rechte", rechteFehler); }
 
     // ② VALIDATIONS métier
     const pruefFehler = await wert(d.pruefen, ctx);
-    if (pruefFehler) throw new BefehlFehler(name, "pruefen", pruefFehler);
+    if (pruefFehler) { await ablehnungProtokollieren(d, ctx, "pruefen", pruefFehler, verlaufDienst); throw new BefehlFehler(name, "pruefen", pruefFehler); }
 
     // ③ ÉCRITURE — la seule étape autorisée à toucher un magasin
-    const ergebnis = await wert(d.schreiben, ctx);
+    let ergebnis; try { ergebnis = await wert(d.schreiben, ctx); } catch (e) { await ablehnungProtokollieren(d, ctx, "schreiben", String((e && e.message) || e), verlaufDienst); throw e; }   // D6 : un refus du magasin ou du serveur est un refus du geste
 
     // ④ IMPACTS — ce que l'acte touche, CALCULÉ ici et rendu à l'appelant.
     //    Un impact deviné plus tard par un écran est un second calcul.

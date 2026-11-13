@@ -16,7 +16,7 @@ import { bestaetigungRepository, rueckRepository } from "./repository.js";
 // §14.1 — l'écran n'écrit plus : il COMMANDE. Les règles (qui a le droit,
 // ce que le métier interdit, ce que l'acte entraîne, ce qu'il faut
 // rafraîchir) vivent dans la commande, une fois, pour tous ses appelants.
-import { schichtBestaetigen, wocheBestaetigen as wocheBefehl, projektionAus } from "./befehle.js";
+import { schichtBestaetigen, wocheBestaetigen as wocheBefehl, projektionAus, antwortProjektion } from "./befehle.js"; import { maeClientAn } from "./maeClient.js"; import { wochenAuftraege } from "./logic.js";   // D5 (39) : sous mae:client, une écriture par nom de CELLULE (M3)
 import { unbestaetigteZeilen } from "./rueck.js"; import { weekEinsaetze } from "../../lib/woche.js";
 import { wochenplanListe, wochenplanBestaetigen } from "./wochenplanBestaetigen.js";
 import {
@@ -52,8 +52,13 @@ export function useMinutenTakt() {
   return minute;
 }
 
-export function useBestaetigung(week, name, { onLegacy, ausser = null } = {}) {
+export function useBestaetigung(week, name, { onLegacy, ausser = null, maId = null } = {}) {
   const tag = (week && week.tag) || null;
+  // LAUF 4 · ma-erreichbarkeit · M3 (décision de la coordination, 06.11) — QUI
+  // est la session : son maId d'abord (cellule au nom divergent, homonymes), le
+  // nom en repli. La CLÉ de conf2 reste celle de la CELLULE (wKey(tag, e.name)) :
+  // Dispo, Lohn, rappels D4 et droits-fuites la lisent déjà ainsi.
+  const wer = name && maId && maeClientAn() ? { name, maId } : name;   // D5 : AUS → le nom seul, comme au 38
   const minute = useMinutenTakt();
   const q = useQuery({
     queryKey: ["bestaetigung", tag || "?"],
@@ -101,9 +106,9 @@ export function useBestaetigung(week, name, { onLegacy, ausser = null } = {}) {
         throw err;
       }
       // La projection v1 vient des IMPACTS de la commande — plus de seconde
-      // lecture du magasin pour recalculer ce qu'elle vient de calculer.
-      const gruen = projektionAus(auswirkungen);
-      if (onLegacyRef.current && gruen != null) onLegacyRef.current(gruen);
+      // lecture du magasin. Tour 3 (R6) : sous le nom de la CELLULE (befehle.js).
+      const projektion = antwortProjektion(auswirkungen, e);
+      if (onLegacyRef.current && projektion) onLegacyRef.current(...(maeClientAn() ? projektion : [projektion[0]]));   // D5 : AUS → la projection seule, comme au 38
       refresh();
     };
 
@@ -113,7 +118,7 @@ export function useBestaetigung(week, name, { onLegacy, ausser = null } = {}) {
       if (!name || !tag) return 0;
       // Le même juge que le compteur du bouton : sans ça la barre annonce (2)
       // et l'acte n'en confirme aucune.
-      const liste = wochenplanListe(week, name, statusMap, { ausser, conf2: daten.conf2 });
+      const liste = wochenplanListe(week, wer, statusMap, { ausser, conf2: daten.conf2 });   // D5 : `wer` = le nom seul sous AUS
       if (!liste.faellige.length && !liste.aktualisiert.length) return 0;
       // M1.ba-10 (11.11.2026) : comme `antworten` (R34 · B4), le clic se voit avant la réponse du magasin —
       // sans cela l'écran restait « 2 Schichten warten auf deine Antwort » / « offen » jusqu'au rechargement,
@@ -128,8 +133,15 @@ export function useBestaetigung(week, name, { onLegacy, ausser = null } = {}) {
       try { n = await wochenplanBestaetigen({ liste,
         woche: async (faellige) => {
           // 477 : l'identifiant effectif voyage, pour solder les cloches.
-          ({ auswirkungen } = await wocheBefehl({ week, name, faellige: faellige
-            .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday), maId: e.maId || null })) }));
+          const eigene = faellige.map((e) => ({ name: e.name, schichtKey: sKey(e), snap: schnappschuss(e, week.monday), maId: e.maId || null }));
+          if (!maeClientAn()) { ({ auswirkungen } = await wocheBefehl({ week, name, faellige: eigene.map(({ name: _n, ...f }) => f) })); return; }
+          // D5 · M3 (sous mae:client) : une écriture par nom de CELLULE, chacune sous sa clé conf2 ; la projection v1 de chaque clé va à l'hôte.
+          for (const { name: zelle, faellige: teil } of wochenAuftraege(eigene)) {
+            const r = await wocheBefehl({ week, name: zelle, faellige: teil, maId: maId || null });
+            const g = projektionAus(r && r.auswirkungen);
+            if (onLegacyRef.current && g != null && zelle !== name) onLegacyRef.current(g, zelle);
+            if (zelle === name || auswirkungen == null) auswirkungen = r && r.auswirkungen;
+          }
         },
         einzeln: async (e) => {
           ({ auswirkungen } = await schichtBestaetigen({ week, einsatz: e, name: e.name, status: "bestaetigt", grund: null }));
@@ -148,24 +160,24 @@ export function useBestaetigung(week, name, { onLegacy, ausser = null } = {}) {
       statusVon: (e) => statusMap.get(e.id) || { st: "offen" },
       farbeVonId: (id) => { const s = statusMap.get(id); return s ? farbeFuer(s.st) : null; },
       // §3.4 — ce qui est arrivé APRÈS « Ganze Woche bestätigen ».
-      neueSeit: (wen) => neueSeitBestaetigung(week, wen || name, daten.conf2, statusMap),
-      offene: name ? offeneVon(week, name, statusMap) : [],
+      neueSeit: (wen) => neueSeitBestaetigung(week, wen || wer, daten.conf2, statusMap),
+      offene: name ? offeneVon(week, wer, statusMap) : [],
       // TEST 27 — ce que le clic confirmera vraiment, et les jours qu'il ne
       // peut pas confirmer. Le hook rend l'INDEX du jour (`tag`) et le motif ;
       // c'est l'écran qui les nomme via son DAYS traduit — le hook reste sans
       // i18n, et la langue peut changer sans invalider ce useMemo.
-      faellige: name ? wochenplanListe(week, name, statusMap, { ausser, conf2: daten.conf2 }).faellige : [],   // hotfix 06.11 b) : le juge du clic
-      nichtBestaetigbar: name ? nichtBestaetigbareTage(week, name, statusMap) : [],
-      geaenderte: name ? geaenderteVon(week, name, statusMap) : [],
-      abgelehnte: name ? abgelehnteVon(week, name, statusMap) : [],
-      alleGruen: name ? legacyProjektion(week, name, statusMap) : false,
+      faellige: name ? wochenplanListe(week, wer, statusMap, { ausser, conf2: daten.conf2 }).faellige : [],   // hotfix 06.11 b) : le juge du clic
+      nichtBestaetigbar: name ? nichtBestaetigbareTage(week, wer, statusMap) : [],
+      geaenderte: name ? geaenderteVon(week, wer, statusMap) : [],
+      abgelehnte: name ? abgelehnteVon(week, wer, statusMap) : [],
+      alleGruen: name ? legacyProjektion(week, wer, statusMap) : false,
       bilanz: wochenBilanz(week, statusMap), minute,   // rev 11.11 (D4) : le battement, pour le board qui lit l'heure (un seul batteur par écran)
       antworten, wocheBestaetigen, refresh,
     };
     // tag + statusMap résument week/données ; onLegacy est stable côté appelant.
     // `minute` (S096-7) : `faellige` et `nichtBestaetigbar` lisent l'heure.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tag, statusMap, q.isLoading, name, minute, ausserSig]);   // rev 11.11 (D6) : `ausser` (absence accordée) par sa SIGNATURE — une fonction neuve à chaque rendu ne casse pas le memo
+  }, [tag, statusMap, q.isLoading, name, maId, minute, ausserSig]);   // rev 11.11 (D6) : `ausser` (absence accordée) par sa SIGNATURE — une fonction neuve à chaque rendu ne casse pas le memo
 }
 
 // ============================================================
