@@ -182,6 +182,16 @@ function Zeile({ z, setzen, zuruecksetzen, toast, akteur, drole, darf = true, mo
             title={`${tt("Standard")}: ${tt(wirkungMeta(KOSTENMODELL_STANDARD[z.kategorie] || "pauschal_tage").label)}`}
             onClick={aufStandard}>↺ {tt("Standard")}</button>
         )}
+        {/* BA-07 F4 (11.11.2026) : sous 820 px la cellule porte l'étiquette
+            « Status » ; vide, elle se lisait comme une donnée manquante. Au
+            standard elle le DIT (pastille calme, pas un geste) ; réglée sans
+            droit d'écrire, elle dit « angepasst ». */}
+        {z.istStandard && !(z.eigeneRegel > 0) && (
+          <span className="wchip" data-anker="statistiker-kostenmodell-ist-standard">✓ {tt("Standard")}</span>
+        )}
+        {!z.istStandard && !darf && (
+          <span className="wchip" title={`${tt("Standard")}: ${tt(wirkungMeta(KOSTENMODELL_STANDARD[z.kategorie] || "pauschal_tage").label)}`}>{tt("angepasst")}</span>
+        )}
         {/* Une position qui porte SA propre règle échappe au réglage de la
             catégorie. Le taire donnerait l'illusion d'avoir tout réglé. */}
         {z.eigeneRegel > 0 && (
