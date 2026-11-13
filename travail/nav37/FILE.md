@@ -53,7 +53,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 44 | M2.nav37b | 3 | M2.a2-droits mineures v2 (…a0xd, remplace 4ry4) | fca815c8fa | 43 | a672f338 | travail/nav37/listes/a2droitsmin.txt |
 | 45 | **M2.nav37** (EXPRESS, prio 1 ; nav37c la saute) | 1 | M2.chef-37 (…nd93, remplace kw9d) | 6f5be38c3b | 47 | 4b178ce6 | travail/nav37/listes/ln6f5.txt | **FAIT 06:22Z**
 | 46 | M2.nav37 | 3 | M3.josan37 L07 G3 (…6cze), couvre L06 (…3tpm, …hu2d) | d631e38201 (…rvwr) | 304 | 1412a127 | travail/nav37/listes/g3.txt |
-| 47 | **M2.nav37** (règle 07:53Z) | 3 | M2.s-droits37 rechte-rt (…9mrh) | ef3eca30b4 | 103 | f3475fb9 | travail/nav37/listes/rechtert.txt |
+| 47 | **M2.nav37** (règle 07:53Z) | 3 | M2.s-droits37 rechte-rt (…9mrh) | ef3eca30b4 | 103 | f3475fb9 | travail/nav37/listes/rechtert.txt | **FAIT 08:59Z**
 | 48 | M2.nav37c | 3 | M1.ba-24 fileindex Dispo (…f0hk) | 032f92d0c0 (…4csr) | 73 | f391116d | travail/nav37/listes/fileindex.txt | **FAIT 07:10Z**
 | 49 | M2.nav37 | 3 | M3.team37 W3 (…t7i2) | 70f74bacff | 255 (142 + 113 de …nlk4) | 86820f6a | travail/nav37/listes/w3.txt |
 | 50 | M2.nav37b | 3 | M3.team37 koepfe-p1 (…t7i2) | fd013a7799 (…d3v7) | 481 (330 + 151 de …nlk4) | 4653d65e | travail/nav37/listes/koepfe.txt |
