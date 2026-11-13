@@ -276,14 +276,15 @@ const SCHIRME_315 = [
 // M3.css37b : écrans du CONTRÔLE VISUEL DU GEL 38 (travail/chef-38/VISUEL-38.md, demande M1.ba-24 …6k0d), ceux qu'on ouvre
 // par le menu. zeichen null partout : écran ouvert, mesures et captures ; les états (semaine archivée, saisie ArbZG)
 // n'existent pas dans le monde du banc et sont RELEVÉS, pas jugés.
+// nav37 …m8w6 : la vue « plan » rouvre la dernière sous-vue de Disposition (Baustellen-Postfach) : clic Wochenplan d'abord.
 const SCHIRME_UI = [
   { nr: "uk-chefin", drole: "chefin", view: "unterkunft", wurzel: DISPO_WURZEL, zeichen: null },
   { nr: "uk-verwaltung", drole: "verwaltung", view: "unterkunft", wurzel: DISPO_WURZEL, zeichen: null },
   { nr: "a2droits03-stamm-master", drole: "master", view: "stamm", wurzel: DISPO_WURZEL, zeichen: null },
   { nr: "a2ma07-ma-material", drole: "mitarbeiter", tab: "material", wurzel: '.macontent[data-ma-tab="material"]', zeichen: null },
-  { nr: "a2sql-plan-chefin", drole: "chefin", view: "plan", wurzel: DISPO_WURZEL, zeichen: null },
-  { nr: "arbzg-plan-chefin", drole: "chefin", view: "plan", wurzel: DISPO_WURZEL, zeichen: null },
-  { nr: "arbzg-plan-master", drole: "master", view: "plan", wurzel: DISPO_WURZEL, zeichen: null },
+  { nr: "a2sql-plan-chefin", schritte: ['[data-anker^="zentrale."][data-anker$=".plan"]'], drole: "chefin", view: "plan", wurzel: DISPO_WURZEL, zeichen: null },
+  { nr: "arbzg-plan-chefin", schritte: ['[data-anker^="zentrale."][data-anker$=".plan"]'], drole: "chefin", view: "plan", wurzel: DISPO_WURZEL, zeichen: null },
+  { nr: "arbzg-plan-master", schritte: ['[data-anker^="zentrale."][data-anker$=".plan"]'], drole: "master", view: "plan", wurzel: DISPO_WURZEL, zeichen: null },
 ];
 const ALLE = [...SCHIRME, ...SCHIRME_334, ...SCHIRME_315, ...SCHIRME_UI, { ...SCHIRME.find((x) => x.nr === "326"), nr: "326-qm", drole: "qm" }];   // contrôle visuel : 326 vu aussi par QM
 const WAHL = NUR ? NUR.map((nr) => ALLE.find((x) => x.nr === nr) || { nr, fehler: "nr inconnu" }) : (NUR315 ? SCHIRME_315 : NUR334 ? SCHIRME_334 : SCHIRME);
