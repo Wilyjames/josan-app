@@ -49,8 +49,8 @@ def block(name, src, aclnew):
 vers=[f[:14] for f in files]
 out=[]
 out.append("""-- =============================================================================
--- sondes-37-v3.sql — A.mig, 13.11.2026. LECTURE SEULE (aucune écriture). Générée : ne pas l'éditer à la main.
--- FILE-37 v3 : %d migrations (docs/a-mig-34/FILE-37-v3.txt), ordre = ordre des numéros.
+-- sondes-37-v4.sql — A.mig, 13.11.2026. LECTURE SEULE (aucune écriture). Générée : ne pas l'éditer à la main.
+-- FILE-37 v4 : %d migrations (docs/a-mig-34/FILE-37-v4.txt), ordre = ordre des numéros.
 -- Base = prod après le 36 (@ee18deeb2c), corps CRLF de la prod (5 ln_* + event_log_partition_anlegen),
 --  app_state 94 déclencheurs. Attendus calculés sur PG16 local (transaction annulée, 0 erreur), avec les
 --  privilèges par défaut de Supabase simulés (anon, authenticated, service_role sur tout objet neuf).
@@ -64,10 +64,10 @@ out.append("""-- ===============================================================
 out.append("""-- GARDES (à lire AVANT la pose ; une seule fausse = on ne pose pas, prévenir A.mig)
 select 'GARDES' as sonde,
   (select md5(prosrc) = '72ecdaf9685a11c83615622047a6b7c2' and strpos(prosrc, chr(13)) = 0 from pg_proc where oid = 'public.app_state_lesbar(text)'::regprocedure) as lesbar_431440,
-  (select md5(prosrc) from pg_proc where oid = 'public.buero_monat_offen()'::regprocedure) = 'c3e2bf1eedd2b4a195837cd9b43286c8' as buero_monat_offen_432280,
-  (select md5(prosrc) from pg_proc where oid = 'public.buero_freigabe_frei()'::regprocedure) = 'ea2722670967f4a4eef98d56b5b76455' as buero_freigabe_frei_432280,
-  (select md5(prosrc) from pg_proc where oid = 'public.smart_relais_beantworten(text,text)'::regprocedure) = 'c6fde8a9463981b31a9afca1c330aed6' as relais_beantworten_432290,
-  (select md5(prosrc) from pg_proc where oid = 'public.smart_relais_lage()'::regprocedure) = '3378059bb4b8dfd8da6ce10d1323d441' as relais_lage_432290,
+  (select md5(prosrc) from pg_proc where oid = 'public.buero_monat_offen()'::regprocedure) = 'c3e2bf1eedd2b4a195837cd9b43286c8' and (select strpos(prosrc, chr(13)) = 0 from pg_proc where oid = 'public.buero_monat_offen()'::regprocedure) as buero_monat_offen_432280,
+  (select md5(prosrc) from pg_proc where oid = 'public.buero_freigabe_frei()'::regprocedure) = 'ea2722670967f4a4eef98d56b5b76455' and (select strpos(prosrc, chr(13)) = 0 from pg_proc where oid = 'public.buero_freigabe_frei()'::regprocedure) as buero_freigabe_frei_432280,
+  (select md5(prosrc) from pg_proc where oid = 'public.smart_relais_beantworten(text,text)'::regprocedure) = 'c6fde8a9463981b31a9afca1c330aed6' and (select strpos(prosrc, chr(13)) = 0 from pg_proc where oid = 'public.smart_relais_beantworten(text,text)'::regprocedure) as relais_beantworten_432290,
+  (select md5(prosrc) from pg_proc where oid = 'public.smart_relais_lage()'::regprocedure) = '3378059bb4b8dfd8da6ce10d1323d441' and (select strpos(prosrc, chr(13)) = 0 from pg_proc where oid = 'public.smart_relais_lage()'::regprocedure) as relais_lage_432290,
   (select (length(prosrc) - length(replace(prosrc, '    else null end;', ''))) / length('    else null end;') = 1 from pg_proc where oid = 'public.app_state_ma_projektion(text,text,jsonb)'::regprocedure) as projektion_432200,
   (select (length(prosrc) - length(replace(prosrc, 'v_gk in (''state:chatindex'',', ''))) / length('v_gk in (''state:chatindex'',') = 1 from pg_proc where oid = 'public.app_state_ma_verborgen(text)'::regprocedure) as verborgen_432200,
   (select md5(prosrc) = '234ebc4ef1fb2564e4edf79bbb0a1c1b' and strpos(prosrc, chr(13)) = 0 from pg_proc where oid = 'public.app_state_pfad_ohne(jsonb,jsonb,text[],text[],jsonb)'::regprocedure) as pfad_ohne_420400,
@@ -78,6 +78,18 @@ select 'GARDES' as sonde,
   to_regclass('public.josan_gedaechtnis') is null as josan_431320_absente,
   (select count(*) from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal) = 94 as app_state_94,
   (select count(*) from supabase_migrations.schema_migrations where version in (%s)) = 0 as aucune_deja_posee;
+
+-- DIAG 432280 / 432290 (M1 05:51Z, inventaire M2-A-FAIRE n°19) : les 4 corps que ces deux migrations remplacent.
+-- Attendu : 4 lignes, ok = true partout (md5 attendu ET aucun CR). Un seul écart = la pose S'ARRÊTE.
+select 'DIAG_432280_432290' as sonde, p.oid::regprocedure::text as fonction, md5(p.prosrc) as md5,
+       strpos(p.prosrc, chr(13)) > 0 as crlf, a.attendu,
+       md5(p.prosrc) = a.attendu and strpos(p.prosrc, chr(13)) = 0 as ok
+  from (values ('public.buero_monat_offen()', 'c3e2bf1eedd2b4a195837cd9b43286c8'),
+               ('public.buero_freigabe_frei()', 'ea2722670967f4a4eef98d56b5b76455'),
+               ('public.smart_relais_beantworten(text,text)', 'c6fde8a9463981b31a9afca1c330aed6'),
+               ('public.smart_relais_lage()', '3378059bb4b8dfd8da6ce10d1323d441')) a(f, attendu)
+  left join pg_proc p on p.oid = to_regprocedure(a.f)
+ order by a.f collate "C";
 
 -- AVANT (prod après le 36)
 """%", ".join(q(v) for v in vers))
@@ -113,10 +125,10 @@ select 'DROITS_109000' as sonde,
 select 'REGISTRE' as sonde, count(*) as inscrites, %d as attendues
   from supabase_migrations.schema_migrations where version in (%s);
 """%(", ".join(q(x) for x in newF), len(files), len(files), ", ".join(q(v) for v in vers)))
-open(S+'/out/sondes-37-v3.sql','w').write("".join(out))
-fl=["FILE-37 v3 — ordre de pose (A.mig, 13.11.2026). PROVISOIRE : la liste des wagons n'est pas encore fixée par M2.chef-37 (travail/chef-37/WAGONS.md).",
+open(S+'/out/sondes-37-v4.sql','w').write("".join(out))
+fl=["FILE-37 v4 — ordre de pose (A.mig, 13.11.2026). PROVISOIRE : la liste des wagons n'est pas encore fixée par M2.chef-37 (travail/chef-37/WAGONS.md).",
     "Base = prod après le 36 @ee18deeb2c. Ordre = ordre des numéros (432240 avant 432250 : tenu). Pose et rejeu en ordre numérique : 0 écart d'objets (commutation prouvée).",
     "Essai : %d/%d posées sans erreur, aucune greffe sautée, rejeu ×2 = 0 écart (5619 lignes d'empreinte)."%(len(files),len(files))]
 for i,f in enumerate(files,1): fl.append("%d. %s %s"%(i,f,md5[f]))
-open(S+'/out/FILE-37-v3.txt','w').write("\n".join(fl)+"\n")
+open(S+'/out/FILE-37-v4.txt','w').write("\n".join(fl)+"\n")
 print(len(files),len(delta),len(newF))
