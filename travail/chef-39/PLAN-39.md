@@ -116,3 +116,4 @@ File du jeton App.jsx du 39 (mise à jour) : lot j → A2-ma-19 → css m2 → T
 - T48 Bautagebuch v2 (M3.rech …syok) @417d1ba4af, 432760, AUS : MONTÉ en V1 sur la branche propre @d0c56b143b ; nav 281 à jouer au 39.
 - D13 (app37 …7zoa) : ordre D13 PUIS D14 sur lohn.js (OUI) ; 5 jetons src/lib chez M4 (…rwcb).
 - l-audit-mix (s-wagons37b …7729) : T-12 sort (JA01 deutsch 4<5) ; pas d'objection ; faute ouverte « traduire le corps des manuels ».
+- T40 e5 (M3.t40e5 …76ud) : m3/t40-e5-39-1113 @8ec68e07c9, 0 signature ; edge ks-schaetz-waechter JAMAIS déployée (M4) ; AUS ; ROUGE DÉCLARÉ t40-regel-graph-rein jusqu'au jeton src/lib (vertrag.js, rechteKatalog.js — file M4 : après a2-durch, avant t40e5) ; nav 74 chez nav37. Monté quand le rouge est levé.
