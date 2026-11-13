@@ -134,7 +134,7 @@ export function useBestaetigung(week, name, { onLegacy, ausser = null } = {}) {
         einzeln: async (e) => {
           ({ auswirkungen } = await schichtBestaetigen({ week, einsatz: e, name: e.name, status: "bestaetigt", grund: null }));
         } });
-      } catch (err) { if (vorher) queryClient.setQueryData(qk, vorher); else queryClient.removeQueries({ queryKey: qk, exact: true }); throw err; }
+      } catch (err) { if (vorher) queryClient.setQueryData(qk, vorher); else queryClient.removeQueries({ queryKey: qk, exact: true }); try { refresh(); } catch { /* relecture best-effort */ } throw err; }   // AUDIT2-1113 A2-gestes-15 : un échec PARTIEL (semaine écrite, une Schicht refusée) relit le magasin — l'écran ne remontre pas « offen » ce qui est confirmé
       const gruen = projektionAus(auswirkungen);
       if (onLegacyRef.current && gruen != null) onLegacyRef.current(gruen);
       refresh();

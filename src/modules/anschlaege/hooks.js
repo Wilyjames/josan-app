@@ -202,7 +202,7 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
         // vise un RÔLE (dispo:<drole>) que d'autres porteurs n'ont peut-être
         // pas signé ; elle reste.
         if (!(L && L.istDispo)) {
-          await glockenZurueckziehen(anschlagGlockenIds(id, ["ma:" + id2], ["anschlag", "anschlag_erinnerung"]));
+          await glockenZurueckziehen(anschlagGlockenIds(id, ["ma:" + id2], GLOCKEN_ARTEN));   // AUDIT2-1113 A2-gestes-12 : « Anschlag geändert » tombe aussi à la re-signature
         }
         await refetch();
       },
