@@ -23,7 +23,7 @@ const spur = async (aktion) => (await verlaufListe()).find((e) => e.aktion === a
 beforeEach(async () => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "P-Bank-Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "P-Bank-Proprietaire", rolle: "Administrator" });
   await sSet(FUHRPARK_KEY, ETAT());
 });
 
