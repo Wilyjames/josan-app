@@ -145,6 +145,13 @@ await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const APP = `http://${HOST}:${server.address().port}/`;
 const { db } = await weltBauen({ log: (s) => console.error("[welt] " + s) });
 await db.query(`update public.app_config set value = coalesce(value, '{}'::jsonb) || $1::jsonb where key = 'read_from'`, [JSON.stringify({ ...BASIS, ...(EIN ? { [CLE]: WERT } : {}) })]);
+// notiz : le monde n'a aucun véhicule ; 3 véhicules INVENTÉS (une note libre, un objet daten, un TÜV expiré), mêmes dans AUS et EIN.
+if (SATZ === "notiz") {
+  for (const [kz, typ, l100, tuev, notiz] of [["RB-RN 101", "auto", 6.5, "2027-06-30", "Rendu Notiz eins"], ["RB-RN 202", "bus", 9.8, "2026-02-01", "Rendu Notiz zwei"], ["RB-RN 303", "auto", null, "2027-12-31", null]]) {
+    await db.query(`insert into public.fahrzeuge (kennzeichen, typ, verbrauch_l_100km, tuev_bis, notiz, daten) values ($1, $2::public.fahrzeug_typ, $3, $4::date, $5, $6::jsonb)`,
+      [kz, typ, l100, tuev, notiz, JSON.stringify({ kennzeichen: kz, notiz })]);
+  }
+}
 // austritt : une sortie INVENTÉE avec Stundenlohn (même forme que la ligne a2e-satz du banc pglite de a2-droits).
 if (SATZ === "austritt") {
   const akteur = KONTEN.find((k) => k.drole === "master").id;
