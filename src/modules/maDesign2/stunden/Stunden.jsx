@@ -106,10 +106,7 @@ export function zeile(e, heute) {
     plan: spanne(e.von, e.bis), planNet: e.net || 0,
     ist: src === "ist" || src === "korr" || src === "pruef" ? (!sp.istZeit && sp.gemeldet ? spanne(sp.gemeldet.von, sp.gemeldet.bis) : spanne(sp.von, sp.bis)) : null,
     korr: sp.abrechnung || null, night: !!(e.von && e.bis && e.bis <= e.von),
-    // AUDIT2-1113 A2-ma-01 : une Schicht retenue par la paie (« konstat ») SANS aucune Ist (ni déclarée, ni posée) reste « Ist fehlt »
-    // pour le MA — un pointage suffit à la débloquer (lib/lohn.js konstatOffen) ; la tuile et la feuille le disent et offrent la saisie.
-    istFehlt: src === "plan" || (src === "konstat" && !sp.istZeit && !sp.pruef && !sp.gemeldet),
-    net: sp.echt || 0, ziel: { wi: e.wi, block: e.block, tag: e.tag },
+/* AUDIT2-1113 A2-ma-01 : une Schicht retenue par la paie (« konstat ») SANS aucune Ist (ni déclarée, ni posée) reste « Ist fehlt » */ /* pour le MA — un pointage suffit à la débloquer (lib/lohn.js konstatOffen) ; la tuile et la feuille le disent et offrent la saisie. */ istFehlt: src === "plan" || (src === "konstat" && !sp.istZeit && !sp.pruef && !sp.gemeldet),     net: sp.echt || 0, ziel: { wi: e.wi, block: e.block, tag: e.tag },
   };
 }
 

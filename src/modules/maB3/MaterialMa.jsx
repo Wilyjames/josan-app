@@ -43,10 +43,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
   const wartend = () => { try { return ausstehendeRueckgaben().map((r) => r.id); } catch { return []; } };
   const rueckgaben = useMemo(() => mitGeparkten(mat.rueckgaben || [], geparkt), [mat.rueckgaben, geparkt]);
   const ungesendet = useMemo(() => new Set([...nichtGesendetIds(geparkt), ...wartend()]), [geparkt, mat.rueckgaben]); // eslint-disable-line react-hooks/exhaustive-deps
-  // AUDIT2-1113 A2-ma-02 : une Rückgabe qui n'est que sur ce téléphone (garée ou en file) ne se dit jamais « Rückgabe in Prüfung » dans
-  // « Mein Verlauf » — elle porte le mot de la porte (NICHT_GESENDET_WORT), comme le compteur « in Prüfung » qui l'exclut déjà.
-  const nieGesendet = (x) => !!x && x.typ === "pruefung" && ungesendet.has(String(x.id || "").replace(/^pruefung:/, ""));
-  const mirZugeordnet = useMemo(() => {
+/* AUDIT2-1113 A2-ma-02 : une Rückgabe qui n'est que sur ce téléphone (garée ou en file) ne se dit jamais « Rückgabe in Prüfung » dans */ /* « Mein Verlauf » — elle porte le mot de la porte (NICHT_GESENDET_WORT), comme le compteur « in Prüfung » qui l'exclut déjà. */ const nieGesendet = (x) => !!x && x.typ === "pruefung" && ungesendet.has(String(x.id || "").replace(/^pruefung:/, ""));   const mirZugeordnet = useMemo(() => {
     const id = clean(maId); const name = clean(maName).toLowerCase();
     return (zeileId, zeileName) => (!!id && clean(zeileId) === id) || (!!name && clean(zeileName).toLowerCase() === name);
   }, [maId, maName]);
@@ -63,12 +60,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
   }).filter((m) => m.menge > 0).map((m) => ({ ...m, _ord: bewegungen.findIndex((b) => b.typ === "ausgabe" && b.artikelId === m.artikelId && (clean(b.baustelle) || "—") === m.baustelle) }))
     // Reihenfolge der Zuordnung (material.png : Handlampe, Signalhorn, Funkgerät, Absperrgitter), nicht nach dem Artikelcode
     .sort((x, y) => x._ord - y._ord), [meinRoh, bewegungen, maName]);
-  // AUDIT2-1113 A2-ma-08 : « Teile bei dir » compte des PIÈCES — une position en Stück compte ses pièces (arrondies),
-  // une position en m / kg / l… compte pour UNE (25 m de câble = 1 Teil) ; jamais « 2.3000000000000003 ».
-  const gesamt = useMemo(() => mein.reduce((sum, m) => {
-    const e = String(((inventar.find((x) => x.id === m.artikelId) || {}).einheit) || "Stück").trim();
-    return sum + (/^(st(ü|ue)ck|stk\.?)$/i.test(e) ? Math.round(Number(m.menge) || 0) : 1);
-  }, 0), [mein, inventar]);
+  /* AUDIT2-1113 A2-ma-08 : « Teile bei dir » compte des PIÈCES — une position en Stück compte ses pièces (arrondies), */ /* une position en m / kg / l… compte pour UNE (25 m de câble = 1 Teil) ; jamais « 2.3000000000000003 ». */ const gesamt = useMemo(() => mein.reduce((sum, m) => { const e = String(((inventar.find((x) => x.id === m.artikelId) || {}).einheit) || "Stück").trim(); return sum + (/^(st(ü|ue)ck|stk\.?)$/i.test(e) ? Math.round(Number(m.menge) || 0) : 1); }, 0), [mein, inventar]);
   const baustellenAnzahl = useMemo(() => new Set(mein.map((m) => m.baustelle)).size, [mein]);
   const pruefung = useMemo(() => ohneUngesendete(rueckgaben, ungesendet).filter((r) => r.status === "pruefung" && mirZugeordnet(r.maId, r.maName)), [rueckgaben, ungesendet, mirZugeordnet]);
   const uebergaben = useMemo(() => bewegungen.filter((b) => uebergabeNochUnterwegs(b, bewegungen) && mirZugeordnet(b.empfaengerId, b.empfaenger)), [bewegungen, mirZugeordnet]);
@@ -417,10 +409,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
           {blatt === "pr" && <MaterialBlattPr offen={pruefung.map((r) => ({ id: r.id, artikelId: r.artikelId, menge: r.menge, baustelle: r.baustelle, ts: r.ts || r.createdAt }))}
             entschieden={verlauf.filter((x) => x.typ === "pruefung" && x.status !== "pruefung").slice(0, 5)} artikelVon={artikelVon} berlinZeit={berlinZeit}
             onClose={() => setBlatt(null)} onArt={(id) => { setBlatt(null); setAlt({ id }); }} onJump={() => { setBlatt(null); springe("mt-bei"); }} />}
-          {blatt && blatt.art === "foto" && (() => { const b = bewegungen.find((x) => x.id === blatt.id); return b ? (   /* AUDIT2-1113 A2-ma-07 : la photo, vraiment */
-            <MaterialBlattFoto key={"foto|" + b.id} fotoId={b.fotoId} name={b.fotoName} onClose={() => setBlatt(null)}
-              onGesehen={() => setFotoGesehen((x) => (x[b.id] ? x : { ...x, [b.id]: true }))} />) : null; })()}
-          {blatt && ["voll", "teil", "ab"].includes(blatt.art) && (() => { const b = bewegungen.find((x) => x.id === blatt.id); return b ? (
+{blatt && blatt.art === "foto" && (() => { const b = bewegungen.find((x) => x.id === blatt.id); return b ? (   /* AUDIT2-1113 A2-ma-07 : la photo, vraiment */ <MaterialBlattFoto key={"foto|" + b.id} fotoId={b.fotoId} name={b.fotoName} onClose={() => setBlatt(null)} onGesehen={() => setFotoGesehen((x) => (x[b.id] ? x : { ...x, [b.id]: true }))} />) : null; })()}           {blatt && ["voll", "teil", "ab"].includes(blatt.art) && (() => { const b = bewegungen.find((x) => x.id === blatt.id); return b ? (
             <MaterialBlattUebergabe key={blatt.art + "|" + b.id} art={blatt.art} b={b} artikel={artikelVon(b.artikelId)} draussen={uebergabeUnterwegsMenge(b, bewegungen)} strittigAuf={transferQuelle(b, bewegungen)}
               maName={maName} onBestaetigen={mat.uebergabeBestaetigen} toast={toast} onClose={() => setBlatt(null)} />) : null; })()}
         </Blatt>

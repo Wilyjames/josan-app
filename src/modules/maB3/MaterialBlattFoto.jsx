@@ -17,7 +17,7 @@ export default function MaterialBlattFoto({ fotoId, name, onGesehen, onClose, la
   }, [fotoId, laden]);
   useEffect(() => { if (datei === null || fehler) onGesehen && onGesehen(); }, [datei, fehler, onGesehen]);
   return (
-    <div className="mx-sh-b" data-anker="ma-material-foto">
+    <div className="mx-sh-b" data-foto="ablageort">
       <div className="mx-sh-h"><b>{tt("Foto des Ablageorts")}</b>
         <button className="mx-x" onClick={onClose} aria-label={tt("Schließen")}>×</button></div>
       {datei === undefined ? <div className="mx-none">{tt("Foto wird geladen …")}</div>

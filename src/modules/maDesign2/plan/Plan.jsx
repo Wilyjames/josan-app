@@ -806,15 +806,10 @@ export function ProblemBlatt({ k }) {   // exportée pour le banc de comportemen
 }
 
 function LnBlatt({ k }) {
-  const { lnForm, setLnForm, lnFileRef, upLn, week } = k;
-  // AUDIT2-1113 A2-ma-09 : le dépôt (upLn) ne couvre QUE les jours de la semaine affichée — le Zeitraum s'y borne et le texte le dit.
-  const wMo = week && week.monday ? dayDate(week.monday, 0) : null, wSo = week && week.monday ? dayDate(week.monday, 6) : null;
-  const wVon = wMo ? isoDay(wMo) : "", wBis = wSo ? isoDay(wSo) : "";
-  const ausserhalb = (d) => !!(d && wVon && wBis && (String(d) < wVon || String(d) > wBis));
+  const { lnForm, setLnForm, lnFileRef, upLn, week } = k; /* AUDIT2-1113 A2-ma-09 : le dépôt (upLn) ne couvre QUE les jours de la semaine affichée — le Zeitraum s'y borne et le texte le dit. */ const wMo = week && week.monday ? dayDate(week.monday, 0) : null, wSo = week && week.monday ? dayDate(week.monday, 6) : null; const wVon = wMo ? isoDay(wMo) : "", wBis = wSo ? isoDay(wSo) : ""; const ausserhalb = (d) => !!(d && wVon && wBis && (String(d) < wVon || String(d) > wBis));
   // MA-DESIGN-2c : « bis » avant « von » → état d'erreur de la palette (aria-invalid + message), envoi bloqué avec son motif
   const lnFehler = lnForm && lnForm.von && lnForm.bis && String(lnForm.bis) < String(lnForm.von) ? tt("Bis-Datum liegt vor Von-Datum.") : "";
-  const lnWoche = lnForm && (ausserhalb(lnForm.von) || ausserhalb(lnForm.bis)) ? `${tt("Nur die Tage dieser Woche werden erfasst")} (${dateLabel(wMo)} – ${dateLabel(wSo)}).` : "";   // A2-ma-09
-  return (
+const lnWoche = lnForm && (ausserhalb(lnForm.von) || ausserhalb(lnForm.bis)) ? `${tt("Nur die Tage dieser Woche werden erfasst")} (${dateLabel(wMo)} – ${dateLabel(wSo)}).` : "";   /* A2-ma-09 */   return (
     <>
       <input ref={lnFileRef} type="file" accept={PDF_ACCEPT} hidden onChange={upLn} />
       <Blatt offen={!!lnForm} onClose={() => setLnForm(null)} label={tt("Leistungsnachweis hochladen")}>

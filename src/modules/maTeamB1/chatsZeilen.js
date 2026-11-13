@@ -100,9 +100,7 @@ export function chatsZeilen({ baustellen = [], unread = {}, letzte = {}, alle = 
     if (!g || !g.id) continue;
     const unt = g.typ === "unterweisung";
     team.push({ id: "gruppe:" + g.id, art: unt ? "unterweisung" : "gruppe", gruppeId: g.id, titel: String(g.name || "Gruppe"),
-      // AUDIT2-1113 A2-ma-05 : le serveur (team_gruppen_meine) nomme l'auteur dans `letzte.wer` et compte les non-lus dans `ungelesen` ;
-      // `offen` (confirmations dues) reste compté : la pastille prend le plus grand des deux. `von` / « Disposition » : repli d'avant.
-      vorschau: g.letzte && g.letzte.text ? mitVon(g.letzte.wer || g.letzte.von || (unt ? "Disposition" : ""), g.letzte.text) : "", ts: g.letzte ? g.letzte.am : null,
+      /* AUDIT2-1113 A2-ma-05 : le serveur (team_gruppen_meine) nomme l'auteur dans `letzte.wer` et compte les non-lus dans `ungelesen` ; */ /* `offen` (confirmations dues) reste compté : la pastille prend le plus grand des deux. `von` / « Disposition » : repli d'avant. */ vorschau: g.letzte && g.letzte.text ? mitVon(g.letzte.wer || g.letzte.von || (unt ? "Disposition" : ""), g.letzte.text) : "", ts: g.letzte ? g.letzte.am : null,
       ungelesen: Math.max(Number(g.ungelesen) || 0, Number(g.offen) || 0), archiviert: false, ...(uGlocke.has(String(g.id)) ? { bestaetigt: uGlocke.get(String(g.id)).bestaetigt } : {}) });
   }
   for (const a of abtFaeden || []) {
@@ -178,10 +176,7 @@ export function hinweisStelle(n) {
 const STELLE_ZIEL = Object.freeze({ disposition: { tab: "plan" }, kraftstoff: { tab: "tank" }, material: { tab: "material" },
   ln: { bereich: "ln" }, verwaltung: { ansicht: "sent" }, lohn: { tab: "profil" }, brett: { team: { art: "brett" } } });
 export function hinweisZiel(n) {
-  // AUDIT2-1113 A2-ma-12 : un avis de MESSAGE (« Neue Nachricht: <Stelle> », ziel.tab « chat », notifications/ereignisse.js
-  // chatNachrichtNotifs) mène aux Chats de Team — jamais à l'écran que le NOM de la Stelle évoque (Lohn → Profil, Einsatz → Plan…).
-  if (n && n.ziel && n.ziel.tab === "chat") return { ansicht: "list" };
-  const st = hinweisStelle(n);
+/* AUDIT2-1113 A2-ma-12 : un avis de MESSAGE (« Neue Nachricht: <Stelle> », ziel.tab « chat », notifications/ereignisse.js */ /* chatNachrichtNotifs) mène aux Chats de Team — jamais à l'écran que le NOM de la Stelle évoque (Lohn → Profil, Einsatz → Plan…). */ if (n && n.ziel && n.ziel.tab === "chat") return { ansicht: "list" };   const st = hinweisStelle(n);
   if (st && STELLE_ZIEL[st]) return STELLE_ZIEL[st];
   const tab = n && n.ziel && typeof n.ziel.tab === "string" ? n.ziel.tab : "";
   if (tab === "antr") return { ansicht: "sent" };

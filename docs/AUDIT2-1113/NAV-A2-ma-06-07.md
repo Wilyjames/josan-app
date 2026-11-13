@@ -16,6 +16,6 @@ Fichiers : src/modules/maB3/MaterialMaEinstieg.jsx ; material/components/Materia
 Monde : une Übergabe au MA avec `fotoId` d'une image de banc (PNG 2×2), non confirmée.
 1. Onglet Material : la carte Übergabe montre « ✓ Alles annehmen » DÉSACTIVÉ.
 2. Taper « Foto des Ablageorts ansehen » (data-a="mtFoto").
-- Attendu (fix) : une feuille montre l'image (data-anker="ma-material-foto", <img> chargée) ; après fermeture, « Alles annehmen » est actif.
+- Attendu (fix) : une feuille montre l'image (.mx-sh-b[data-foto="ablageort"], <img> chargée) ; après fermeture, « Alles annehmen » est actif.
 - ee18 : l'ancien écran s'ouvre en haut, sans photo ; au retour « ‹ Material », « Alles annehmen » est actif sans photo vue.
 Témoin : photo introuvable (fotoId sans fichier) → la feuille dit « Foto nicht verfügbar … » et débloque (même règle que l'ancien écran).

@@ -82,15 +82,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   const [marke, setMarke] = useState(0);
   const [fehler, setFehler] = useState("");
   const [blatt, setBlatt] = useState(false);   // FIX-TEAM n°5 : la feuille « Anträge & Belege »
-  // AUDIT2-1113 A2-ma-20 : un formulaire ouvert DEPUIS cette feuille y revient par « Zurück » (EINREICHEN_ZURUECK_EVENT).
-  const ausBlatt = useRef(false);
-  useEffect(() => {
-    if (typeof window === "undefined") return undefined;
-    const h = () => { if (ausBlatt.current && !nurLesen) { ausBlatt.current = false; setBlatt(true); } };
-    window.addEventListener(EINREICHEN_ZURUECK_EVENT, h);
-    return () => window.removeEventListener(EINREICHEN_ZURUECK_EVENT, h);
-  }, [nurLesen]);
-  const michId = (me && me.id) || null;
+/* AUDIT2-1113 A2-ma-20 : un formulaire ouvert DEPUIS cette feuille y revient par « Zurück » (EINREICHEN_ZURUECK_EVENT). */ const ausBlatt = useRef(false); useEffect(() => { if (typeof window === "undefined") return undefined; const h = () => { if (ausBlatt.current && !nurLesen) { ausBlatt.current = false; setBlatt(true); } }; window.addEventListener(EINREICHEN_ZURUECK_EVENT, h); return () => window.removeEventListener(EINREICHEN_ZURUECK_EVENT, h); }, [nurLesen]);   const michId = (me && me.id) || null;
   const { zeilen, zahlen } = useTeamMaChats({ data, name, me, msgs, marke, nurLesen, glocke: glocke.list || [] });
 
   const { held, checkin, offen } = useTeamMaHeld({ data, name, me, nurLesen, toast, eigeneLesung: false });   // rev-mateam : le chiffre vient de Für dich (fd), une lecture
@@ -103,10 +95,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   const vb = useTeamVollbild();
   const qc = useQueryClient();
   // B1-r8 : le retour à la liste invalide CIBLÉ les deux lectures de l'écran (Alle Mitarbeiter, groupes) — la clé change aussi (marke), mais Heute lit « team-gruppen-meine » sous une autre clé
-  // AUDIT2-1113 (Team) : au téléphone le fil cache la liste où vit l'alerte — l'échec de « Privat schreiben » se dit aussi par toast,
-  // et le retour à la liste efface l'alerte périmée.
-  const sagFehler = useCallback((m) => { setFehler(m); if (typeof toast === "function") toast(m, "err"); }, [toast]);
-  const zurueck = useCallback(() => { setFehler(""); setAktiv(null); setVoll(false); setAnsicht("list"); setMarke((m) => m + 1); qc.invalidateQueries({ queryKey: ["team-alle"] }); qc.invalidateQueries({ queryKey: ["team-gruppen-meine"] }); }, [qc]); useTeamZurueckGeste(ansicht !== "list" && !breit && !nurLesen, zurueck);   // rev-mateam P007-1 : Retour ferme le sous-écran
+  /* AUDIT2-1113 (Team) : au téléphone le fil cache la liste où vit l'alerte — l'échec de « Privat schreiben » se dit aussi par toast, */ /* et le retour à la liste efface l'alerte périmée. */ const sagFehler = useCallback((m) => { setFehler(m); if (typeof toast === "function") toast(m, "err"); }, [toast]); const zurueck = useCallback(() => { setFehler(""); setAktiv(null); setVoll(false); setAnsicht("list"); setMarke((m) => m + 1); qc.invalidateQueries({ queryKey: ["team-alle"] }); qc.invalidateQueries({ queryKey: ["team-gruppen-meine"] }); }, [qc]); useTeamZurueckGeste(ansicht !== "list" && !breit && !nurLesen, zurueck);   // rev-mateam P007-1 : Retour ferme le sous-écran
 
   const oeffne = useCallback(async (z) => {
     setFehler("");
@@ -196,8 +185,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
     const z = blattZiel(e, { nurLesen });
     if (!z) return;
     if (z.art === "dispo") { setDispoThema(z.topic); setAktiv(null); setAnsicht("dispo"); return; }
-    ausBlatt.current = z.art === "formular" && !!einreichen;   // A2-ma-20
-    if (z.art === "formular") { if (einreichen) einreichen(z.formular); return; }
+ausBlatt.current = z.art === "formular" && !!einreichen;   /* A2-ma-20 */     if (z.art === "formular") { if (einreichen) einreichen(z.formular); return; }
     zurAbteilung(z);
   }, [nurLesen, einreichen, zurAbteilung]);
   const blattEl = blatt && !nurLesen ? <MaC2EinreichenBlatt nurLesen={nurLesen} onClose={() => setBlatt(false)} onWahl={wahl} /> : null;

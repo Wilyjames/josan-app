@@ -39,8 +39,7 @@ export default function MaterialBlattUebergabe({ art, b, artikel, draussen, stri
   const fotoRef = useRef(null); const fotoIdRef = useRef(null);   // rev-mab3 : même fichier → même id d'un essai à l'autre (pas d'orphelin au nouvel essai)
   const t = TEXT[art] || TEXT.voll;
   const menge = Number(b && b.menge) || 0;
-  const einheit = (artikel && artikel.einheit) || null; const stk = stueckEinheit(einheit);   // AUDIT2-1113 A2-ma-21
-  const max = teilMax(menge, draussen, einheit);
+  const einheit = (artikel && artikel.einheit) || null; const stk = stueckEinheit(einheit);   /* AUDIT2-1113 A2-ma-21 */ const max = teilMax(menge, draussen, einheit);
   const n = teilMenge(erhalten);
   const fehlt = uebGrund({ art, menge, draussen, erhalten, grund, zustand, maengel, einheit });
   const name = (artikel && artikel.name) || (b && b.artikelId) || "";
