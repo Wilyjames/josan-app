@@ -314,3 +314,10 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 - 19 · T36 W1 @c591f91d18 : nav37b rejoue ses 3 rouges sur e40a (…qhhw) → ROUGES aussi : ils viennent de la tête du 37, pas de W1. M3.app37 (…zu5t) : 0 rouge neuf, nav 265/269, « prêt pour le 38 ». ⚠ Règle 13:38Z : un rouge n'est préexistant que s'il est rouge, même message, sur la PROD 5e92b454df. Ces 3 rouges sont des rouges du 37 candidat (kontrollen ② bis réglé dans 0028 par les FAKTEN ; css-contraste abri.mjs absent ; A2-ma-07 photo, wagon reverté au 37 et revenu au 38 par @a16508cf87) → à faire trancher : W1 monte-t-il avec eux ? Question M1.
 - 36 · gemeldet390 : tête @faf9dfb1ab = refonte (src/styles/refonte/dispo.js, +13) + 1 ligne REMPLACÉE dans src/styles.js (.nwahl-refus : min-width:0 ; max-width:min(22rem,80vw,calc(100vw - 118px))), 21440 → 21440 lignes, jeton S1. Merge à blanc PROPRE sur 0028. Bancs en cours (AUS et EIN).
 - M1 13:50Z : chef-37 juge css-contraste (abri.mjs) et A2-ma-07 sur 0028 contre 5e92 (nav37 si navigateur). W1 EN ATTENTE du verdict.
+
+## Mise à jour 13:53Z — tête candidate du 37 @a0b819812a (remplace 0028 ; prod ~15:05Z)
+- a0b8 = 0028 + scripts/m3-css/abri.mjs (banc-contraste.nav) + « it A2-ma-07 retirés avec le revert d'A2-ma-07 » dans a2-ma-06-07-material-browser.test.js (verdict M1 13:53Z).
+- 39 merges à blanc refaits : AUCUN changement.
+- 19 · W1 : 2 de ses 3 rouges sont réglés DANS le 37 (abri.mjs ajouté ; it A2-ma-07 retirés) et ② bis par 0028 → W1 peut monter une fois le verdict chef-37 écrit (attente M1/M4).
+- ⚠ 29 · A2-ma-07 @a16508cf87 : sa branche ne touche pas a2-ma-06-07-material-browser.test.js → au merge, le fichier prend la version du 37 SANS les it A2-ma-07. Le wagon 38 perdrait ses propres bancs. Le porteur (M1.a2-ma) doit merger a0b8 et REMETTRE les it A2-ma-07 dans sa branche (aucune assertion retirée).
+- PASSATION (…u4r9, 13:46Z) : M4 est coordinateur en chef à la place de M1 ; le bus est le seul canal vers M4.
