@@ -14837,7 +14837,7 @@ function LnDossierMontage({data,lnState,rechnreg,toast,drole,onKlassischOeffnen}
 
 // ---------- SPEICHER — Übersicht & Freigeben (Dateien löschen, Nachweis-Metadaten bleiben) ----------
 import { SpeicherView } from "../modules/dateien/SpeicherView.jsx";   // T36 W1 (train 37) : SpeicherView vit dans ../modules/dateien/SpeicherView.jsx — lignes 14841–14976 vides pour garder la numérotation
-export { Empty, Kpi, SpeicherView, lnFreigabeDateien, qualisMitDatei, wirdVomCacheGeleert }; /* eslint-disable-line react-refresh/only-export-components -- T36 W1 : réexport des imports lus par le module */   // T36 W1 : Empty et Kpi lus par modules/dateien/SpeicherView.jsx ; SpeicherView réexporté (banc E2)
+export { Kpi, SpeicherView, lnFreigabeDateien, qualisMitDatei, wirdVomCacheGeleert }; /* eslint-disable-line react-refresh/only-export-components -- T36 W1 : réexport des imports lus par le module */   // T36 W1 : Kpi lu par modules/dateien/SpeicherView.jsx ; SpeicherView réexporté (banc E2)
 
 
 

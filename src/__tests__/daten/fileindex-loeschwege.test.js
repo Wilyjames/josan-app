@@ -19,7 +19,6 @@
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync, readdirSync, statSync } from "node:fs";
-import { quelle } from "../_quelle.js";
 import { join, relative } from "node:path";
 import { MEM, setDemo, sGet } from "../../lib/storage.js";
 import { saveFile, dateiEntfernen } from "../../lib/files.js";
