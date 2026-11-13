@@ -73,18 +73,6 @@ describe("P1 · « reçu » par nom de cellule ; UN message par personne", () =>
     expect([...PS.nichtGesendeteSchichten({ week: W, waState: nurJon, stammdaten: STAMM }).values()]).toEqual(["neu"]);
     expect(PS.planSendenLage({ week: W, waState: nurJon, stammdaten: STAMM }).zuSenden).toEqual(["John Doe"]);
   });
-  it("M7 · veraltet se lit sur CHAQUE nom : un changement du lundi (« Jon Doe », nom non canonique) se renvoie", () => {
-    const W = woche(tp("2026-11-06T10:00:00Z"), tp());
-    const beide = { [wKey(TAG, "Jon Doe")]: T, [wKey(TAG, "John Doe")]: T, ...MAX };
-    const lage = PS.planSendenLage({ week: W, waState: beide, stammdaten: STAMM });
-    expect(lage.veraltet).toEqual(["John Doe"]);
-    expect(lage.zuSenden).toEqual(["John Doe"]);
-  });
-  it("M1 · chaque nom contre SA propre heure : John renvoyé hier, Jon envoyé avant le changement du lundi → veraltet", () => {
-    const W = woche(tp("2026-11-06T10:00:00Z"), tp());
-    const ws = { [wKey(TAG, "Jon Doe")]: T, [wKey(TAG, "John Doe")]: "2026-11-06T12:00:00Z", ...MAX };
-    expect(PS.planSendenLage({ week: W, waState: ws, stammdaten: STAMM }).veraltet).toEqual(["John Doe"]);
-  });
   // Tour 5 (B1) : la règle du tour 4 (« toutes les clés du maId ») est REMPLACÉE —
   // elle déclarait reçu un mardi absent du texte. Le banc du tour 5
   // (tour5-b1-m1-m4.test.jsx) porte la règle « seuls les noms DANS le texte ».

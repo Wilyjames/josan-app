@@ -148,7 +148,7 @@ describe("M3 · deux homonymes : chacun ne confirme que SES cellules (par maId)"
 
 describe("M3 · le branchement : le hook et l'écran passent par ce chemin", () => {
   it("hooks.js : la sélection par `wer` (maId de session) et l'écriture par wocheNachZellenBestaetigen", () => {
-    expect(HOOK).toMatch(/const wer = name && maId && maeClientAn\(\) \? \{ name, maId \} : name;/);   // D5 (39) : sous la clé mae:client
+    expect(HOOK).toMatch(/const wer = werFuer\(name, maId\);/); expect(HOOK).toMatch(/return name && maId && maeClientAn\(\) \? \{ name, maId \} : name;/);   // D5 (39) : sous la clé mae:client
     expect(HOOK).toMatch(/const liste = wochenplanListe\(week, wer, statusMap/);   // D5 (39) : au 38 la liste du clic vient de wochenplanListe (même juge que le bouton), avec `wer`
     expect(HOOK).toMatch(/const eigene = faellige\.map\(\(e\) => \(\{ name: e\.name, schichtKey: sKey\(e\)[^\n]*\n[^\n]*\n[^\n]*\n\s+await wocheNachZellenBestaetigen\(\{ week, maId, eigene,/);
     expect(HOOK).toMatch(/faellige: name \? wochenplanListe\(week, wer, statusMap, \{ ausser, conf2: daten\.conf2 \}\)\.faellige : \[\]/);   // D5 (39) : le juge du clic du 38 (hotfix 06.11 b), avec `wer`

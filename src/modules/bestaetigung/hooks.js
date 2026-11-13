@@ -52,13 +52,17 @@ export function useMinutenTakt() {
   return minute;
 }
 
+/** D5 (39) · LAUF 4 · M3 — QUI est la session : sous mae:client, son maId d'abord ({ name, maId }) ;
+ *  AUS (ou sans maId), EXACTEMENT `name` — même valeur, même type que le 38 (banc d5-wer-unter-aus). */
+export function werFuer(name, maId) { return name && maId && maeClientAn() ? { name, maId } : name; }
+
 export function useBestaetigung(week, name, { onLegacy, ausser = null, maId = null } = {}) {
   const tag = (week && week.tag) || null;
   // LAUF 4 · ma-erreichbarkeit · M3 (décision de la coordination, 06.11) — QUI
   // est la session : son maId d'abord (cellule au nom divergent, homonymes), le
   // nom en repli. La CLÉ de conf2 reste celle de la CELLULE (wKey(tag, e.name)) :
   // Dispo, Lohn, rappels D4 et droits-fuites la lisent déjà ainsi.
-  const wer = name && maId && maeClientAn() ? { name, maId } : name;   // D5 : AUS → le nom seul, comme au 38
+  const wer = werFuer(name, maId);   // D5 : AUS → le nom seul, comme au 38
   const minute = useMinutenTakt();
   const q = useQuery({
     queryKey: ["bestaetigung", tag || "?"],
