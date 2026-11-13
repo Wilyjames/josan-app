@@ -21,7 +21,7 @@
 //  est « nicht bewertet ») et la nuit — une question sans réponse ne refuse
 //  pas une écriture, elle reste un avertissement du plan.
 // ============================================================
-import { arbzgMessung, arbzgPruefung, arbzgAusnahme, ruheLueckenAmTag, ARBZG_URTEIL } from "./arbzg.js";
+import { arbzgMessung, arbzgPruefung, arbzgAusnahme, ruheLueckenAmTag, ARBZG_URTEIL, ARBZG_NACHT } from "./arbzg.js";
 import { weekEinsaetze, geplanteSchicht } from "./woche.js";
 import { namensSchluessel } from "./format.js";
 
@@ -52,7 +52,9 @@ function personen(...wochen) {
 }
 
 const spur = (messung, tag) => messung && messung.gemessen
-  ? JSON.stringify([messung.jeTag[tag] || 0, ruheLueckenAmTag(messung, tag).map((l) => l.minuten)])
+  ? JSON.stringify(messung.nachtJeTag   // FAUTE-A2-plan-09 (EIN seulement) : glisser un service vers la nuit est un changement
+    ? [messung.jeTag[tag] || 0, ruheLueckenAmTag(messung, tag).map((l) => l.minuten), messung.nachtJeTag[tag] || 0]
+    : [messung.jeTag[tag] || 0, ruheLueckenAmTag(messung, tag).map((l) => l.minuten)])
   : null;
 
 /**
@@ -61,15 +63,16 @@ const spur = (messung, tag) => messung && messung.gemessen
  *  Une infraction déjà présente dans `alt` et que le geste ne touche pas ne
  *  bloque pas l'écriture d'un autre Kasten.
  */
-export function arbzgSchreibPruefung({ alt = null, neu = null } = {}) {
+export function arbzgSchreibPruefung({ alt = null, neu = null, nacht = false } = {}) {   // FAUTE-A2-plan-09 : `nacht` = planung:arbzg_nacht (AUS par défaut)
   const verstoesse = [];
   if (!neu || !Array.isArray(neu.blocks)) return Object.freeze({ verstoesse });
+  const mo = nacht === true ? { nacht: true } : undefined;
   for (const name of personen(neu)) {
-    const mNeu = arbzgMessung(neu, name);
-    const mAlt = alt && Array.isArray(alt.blocks) ? arbzgMessung(alt, name) : null;
+    const mNeu = mo ? arbzgMessung(neu, name, null, mo) : arbzgMessung(neu, name);
+    const mAlt = alt && Array.isArray(alt.blocks) ? (mo ? arbzgMessung(alt, name, null, mo) : arbzgMessung(alt, name)) : null;
     for (let tag = 0; tag < 7; tag++) {
       if (mAlt && spur(mAlt, tag) === spur(mNeu, tag)) continue;   // rien de changé pour elle ce jour-là
-      const pruefung = arbzgPruefung({ name, tag, woche: neu, einstellungen: REGELN });
+      const pruefung = nacht === true ? arbzgPruefung({ name, tag, woche: neu, einstellungen: REGELN, nacht: true }) : arbzgPruefung({ name, tag, woche: neu, einstellungen: REGELN });
       if (!pruefung.befunde.some((b) => b.urteil === ARBZG_URTEIL.verweigert)) continue;
       verstoesse.push(Object.freeze({ name, tag, pruefung,
         regeln: Object.freeze(pruefung.befunde.filter((b) => b.urteil === ARBZG_URTEIL.verweigert).map((b) => b.regel)) }));
@@ -92,10 +95,11 @@ const passt = (a, v) => namensSchluessel(text(a.name)) === namensSchluessel(v.na
  *  défaut elles se lisent dans l'app (interrupteur, journal).
  */
 export async function arbzgSchreibTor({ tag: wochenTag = null, alt = null, neu = null, akteur = null,
-  schalter = null, protokoll = null, recht = null } = {}) {   // T37b : `recht(name, drole)` pour les bancs ; par défaut hatRecht (rechte.js)
+  schalter = null, protokoll = null, recht = null, nachtSchalter = null } = {}) {   // FAUTE-A2-plan-09 : `nachtSchalter()` pour les bancs ; par défaut schalterAn(ARBZG_NACHT)   // T37b : `recht(name, drole)` pour les bancs ; par défaut hatRecht (rechte.js)
   const an = schalter ? schalter(ARBZG_STRENG) : (await import("../data/backendFlag.js")).schalterAn(ARBZG_STRENG);
   if (!an) return null;   // AUS : l'app d'aujourd'hui, rien n'est jugé
-  const { verstoesse } = arbzgSchreibPruefung({ alt, neu });
+  const nacht = nachtSchalter ? nachtSchalter() === true : (await import("../data/backendFlag.js")).schalterAn(ARBZG_NACHT);
+  const { verstoesse } = nacht ? arbzgSchreibPruefung({ alt, neu, nacht: true }) : arbzgSchreibPruefung({ alt, neu });
   if (!verstoesse.length) return null;
   const rolle = text(akteur && akteur.drole);   // le CODE de la matrice (verlauf.js), pas le libellé
   const von = text(akteur && akteur.name);
