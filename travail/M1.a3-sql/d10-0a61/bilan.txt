@@ -1,0 +1,6 @@
+prévus 906 · joués 906 · manquants 0 · hors liste 0 · fichiers rouges 5 · tests 10280 verts / 10 rouges / 2 autres
+ROUGE src/__tests__/lauf4/kontrollen.test.js ::  | LAUF 4 · les essais du Gate Sweep (Wortlaut 541) ① les fichiers de jour sont exactement ce que le générateur rend ; LAUF 4 · les essais du Gate Sweep (Wortlaut 541) ⑦ chaque motif cité se lit à sa lig
+ROUGE src/__tests__/lauf4/leser-anker-poser.test.js ::  | LAUF 4 · l'extraction par fichier, les trois lots ⑬ l'artefact sur disque est au niveau de son générateur
+ROUGE src/__tests__/lauf4/liens.test.js ::  | LAUF 4 · liens entre modules (Wortlaut 543) ④ aucune porte d'écriture du Gate Sweep n'est oubliée ; LAUF 4 · liens entre modules (Wortlaut 543) ⑧ la table de jeu ne nomme que des liens du registre et 
+ROUGE src/__tests__/lauf4/sceaux-morts-aucun-de-plus.test.js ::  | LAUF 4 · les sceaux dont le geste est mort ② AUCUN SCEAU MORT DE PLUS que les vingt-et-un connus
+ROUGE src/__tests__/w2-datenschicht.test.js ::  | P04 — chaque clé nommée par le code a ses lecteurs, et la carte est à jour la carte générée est identique au relevé du code d'aujourd'hui

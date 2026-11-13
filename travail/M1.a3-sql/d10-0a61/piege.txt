@@ -1,0 +1,4 @@
+d10-lot-000.log: tentatives sortantes : 0
+d10-lot-001.log: tentatives sortantes : 0
+d10-lot-002.log: tentatives sortantes : 0
+d10-lot-003.log: tentatives sortantes : 0
