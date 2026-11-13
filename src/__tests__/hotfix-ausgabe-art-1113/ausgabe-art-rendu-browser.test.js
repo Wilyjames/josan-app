@@ -173,7 +173,14 @@ async function ausgabeOeffnen(page) {
   if (da) await gruppe.first().locator('[data-anker="material-sammel-ausgabe-baustelle"]').click();
   else {
     await page.locator(".jw-knopf, button", { hasText: "Ausgabe: Baustelle wählen" }).locator("visible=true").first().click();
-    await page.locator('[role="option"]', { hasText: BAUSTELLE }).locator("visible=true").first().click();
+    await page.locator('[role="option"]').locator("visible=true").first().waitFor({ timeout: 15000 });
+    // la Baustelle du plan si la liste la porte ; sinon la première vraie Baustelle de la liste (RENDU nav37b …7lxa)
+    const opt = '[role="option"]:not([disabled]):not([data-wert=""])';
+    const alle = await page.locator(opt).locator("visible=true").evaluateAll((xs) => xs.map((x) => x.getAttribute("data-wert") || ""));
+    const wahl = alle.find((w) => w === BAUSTELLE) || alle.find((w) => w.includes(BAUSTELLE)) || alle[0];
+    befund.push({ optionen: alle.slice(0, 12), gewaehlt: wahl || null });
+    if (!wahl) throw new Error("aucune Baustelle dans la liste « Ausgabe: Baustelle wählen »");
+    await page.locator(`[role="option"][data-wert="${wahl.replace(/"/g, '\\"')}"]`).locator("visible=true").first().click();
   }
   await form.first().waitFor({ timeout: 30000 });
   await form.first().locator("label", { hasText: "Empfänger" }).locator("button").first().click();
