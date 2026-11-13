@@ -201,7 +201,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
       // 04.11.2026 · AUD-D07-G2-007 — « bestätigt » se juge aussi : pas avant
       // le début de la Schicht ; et la boîte nomme qui n'est pas contrôlé et
       // qui est présent malgré une absence ACCORDÉE (relue avant de juger).
-      if (status === "bestaetigt" || (status === "abgeschlossen" && abschlussPruefungAn())) {   // FAUTE-A2-partiels-11 (13.11) : sous EIN, le cadenas (geste plus fort) passe par les mêmes gardes que « bestätigen » — pas avant le début, les « noch nicht geprüft » nommés
+      if (pruefungGilt(status)) {   // FAUTE-A2-partiels-11 (13.11) : sous EIN, le cadenas (geste plus fort) passe par les mêmes gardes que « bestätigen » — pas avant le début, les « noch nicht geprüft » nommés
         const antraege = await sGet("state:antraege", []).catch(() => []);
         const proId = new Map(wocheEinsaetzeG2(week).map((e) => [e.id, e]));
         const abw = abwesenheitsPruefer({ antraege: Array.isArray(antraege) ? antraege : [], monday: week.monday });
@@ -721,4 +721,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
 // cadenas d'avant, mot pour mot. Écrit en fin de fichier : ses numéros de
 // ligne sont cités ailleurs.
 export const ABSCHLUSS_PRUEFUNG_SCHALTER = "durchfuehrung.abschluss_pruefung";
-function abschlussPruefungAn() { try { return schalterAn(ABSCHLUSS_PRUEFUNG_SCHALTER); } catch { return false; } }
+export function abschlussPruefungAn() { try { return schalterAn(ABSCHLUSS_PRUEFUNG_SCHALTER); } catch { return false; } }
+/** La garde AUD-D07-G2-007 joue-t-elle pour ce geste ? « bestätigt » toujours ;
+ *  « abgeschlossen » sous EIN seulement ; « offen » jamais. */
+export function pruefungGilt(status) { return status === "bestaetigt" || (status === "abgeschlossen" && abschlussPruefungAn()); }

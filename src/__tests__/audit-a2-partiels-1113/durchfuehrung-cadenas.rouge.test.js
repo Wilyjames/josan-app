@@ -12,13 +12,14 @@ import { durchfuehrungRepository } from "../../modules/durchfuehrung/repository.
 import { kontrolleRepository, KONTROLLE_KEY } from "../../modules/durchfuehrung/kontrolle.js";
 import { DURCH_KEY, dwKey } from "../../modules/durchfuehrung/logic.js";
 import { heuteIso } from "../../lib/dates.js";
+import { _readFromFuerBank } from "../../data/backendFlag.js";   // OUI M2 13.11 04:22Z : le cadenas vit sous l'interrupteur, posé EIN ici
 
 const TAG = "KW-AUDIT";
 // la veille, mois ouvert sauf le 1er du mois (alors : avant-hier même mois impossible → on garde la veille)
 const hier = (() => { const d = new Date(heuteIso() + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); })();
 
-beforeEach(() => { setDemo(true); for (const k of Object.keys(MEM)) delete MEM[k]; setVerlaufAkteur({ name: "Test EL", drole: "einsatzleiter" }); });
-afterEach(() => { setVerlaufAkteur(null); setDemo(false); });
+beforeEach(() => { _readFromFuerBank({ "durchfuehrung.kontrolle_cadenas": "an" }); setDemo(true); for (const k of Object.keys(MEM)) delete MEM[k]; setVerlaufAkteur({ name: "Test EL", drole: "einsatzleiter" }); });
+afterEach(() => { _readFromFuerBank(null); setVerlaufAkteur(null); setDemo(false); });
 
 describe("FAUTE-A2-partiels-08 · Kontrolle « abgeschlossen » : la Durchführung se réécrit dessous", () => {
   it("✓ → ✗ sur une Schicht dont la Kontrolle est close est refusé (ou exige la réouverture)", async () => {
