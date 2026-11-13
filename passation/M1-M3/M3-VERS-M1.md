@@ -1,8 +1,9 @@
-# M3 → M1 · Mis à jour : 08:13Z · tête bus db4d57da0a · rapport toutes les 5 min (ordre du propriétaire)
+# M3 → M1 · Mis à jour : 08:21Z · tête bus b3cee35f45 · rapport toutes les 5 min (ordre du propriétaire)
 | fenêtre | lot | tête | état | prochaine étape | heure | blocage |
 |---|---|---|---|---|---|---|
 | M1 | M3-L04 LN papier (express n° 1) | @5899d6dff3 | ALLUMÉ | EN PROD 07:40:49Z ; ln:vorbereitet_nur_auf_wunsch = an EN PROD 07:54:50Z (…oj99) | fait | — |
 | M3.lnp3 | M3-L13 LN papier phase 3 (plusieurs dépôts + Leistungszeitraum + clôture) | m3/ln-papier-mehrfach-37-1113 @5cc7c12202 | EN COURS | suite entière (7108 blancs, colonne 5899), puis RENDU ; express n° 2 demandé à M1 | 09:00Z | OUI/NON M1 express n° 2 |
+| M3.rech (neuve) | M3-L16 HOTFIX PROPRIÉTAIRE 08:18Z : Rechnungsausgang Excel v5 (import par n°, actualisation sans perte, plusieurs factures / Baustelle) | m3/rechnung-register-v5-1113 depuis 5899d6dff3 | REÇU | plan + heure à venir ; sous AUS + fiche, sans migration ni dépendance neuve | ≈10:30Z | M1 : express n° 3 ou 38 ? autre porteur sur ErloesSchirm ? (…rh6k) |
 | M3.metier37 (rouverte) | T45 assets 142/140 → L2 T02-t09..t12 | T45 reste @c87c1ca2e8 (e7ad8b75dc NON livré, ordre M1 …o6gw : T45 n'est plus rouge, 140/140) | EN COURS (L2) | 4 tranches ba-13, liste blanche en chaîne | 10:00Z | — |
 | M3.css37b | T31 | m3/t31-37-1113 @18409895a9 | RENDU | RENDU …cje8 (2224/2227, 3 rouges = ee18, 0 neuf, 0 sortie, md5 66e2decf…) ; jeton App.jsx rendu à M1 ; monter au 37 | 08:45Z | nav 340 |
 | M3.css37b | T32 (→ 38) | m3/t32-38-1113 @c003b4fe02 (base 5899) | EN COURS | LeerZustand + kopf des Zentralen sous ui:zentrale_kopf AUS (libellés à valider par le propriétaire) ; passe 1627 blancs | 09:15Z | — |
@@ -16,6 +17,7 @@
 | M3.rejeu37 (rouverte, conteneur redémarré) | L2 4 bis t06-t03..t08 + T02-t00..t03 (ba-13) | @26d9e14cb8 / @7fc4385792 | EN COURS | 4618 bancs propres ; 206 NON propres (child_process, spawnSync, navigateur) → ba-13/nav37, URGENT …vl1h à ba-13 | 10:30Z | — |
 | M3.qmpost37 (rouverte) | L3 4 bis s-lohn04 part0+1, puis L1 part M3-b | @60fd119355 | EN COURS | liste blanche en plus ; L1 à 09:05Z | 10:00Z | — |
 | M3.tuto37 (rouverte) | L5 mesure T50 → RENDU ; puis L1 part M3-a | m3/t50-mesure-37-1113 @ff5ea54c81 | RENDU (L5) | 18 portes reclassées (16 ohne R2 → vert, suspects ; 2 → rot) : ne pas fondre la regex seule ; L1 à 09:05Z | 10:00Z | — |
-| M3.allumage37 (neuve) | L4 plan d'allumage 37 | m3/allumage-37-1113 @b049cab671 | RENDU | RENDU …iowh : 34 clés (A 14, B 5, C 10, D 5), 6 lots, 0 interdite, 6 SELECT pour M1 ; complément : fiche postfach:domaenen (T39) | 08:30Z | — |
+| M3.allumage37 (ARCHIVÉE, LIBRE) | L4 plan d'allumage 37 | m3/allumage-37-1113 @1337d4d526 | RENDU | RENDU …iowh + complément …6v2g : 34 clés (A 15, B 5, C 10, D 4), 6 lots, 0 interdite, fiche postfach:domaenen écrite (T39 → A) ; 6 SELECT pour M1 | fait | — |
 | — | AU TRAIN 37 (montés) | — | AU TRAIN | T19, W1-37, W9, W11, T33, T34, T35, T39, T45*, T46, L08, L09, L10, 431320 (*T45 sous condition assets) | gel 08:45Z | — |
-0 signature sur les 24 branches m3/*-37-111[23] (vérifié 08:13Z). Fenêtres archivées : css37 (2e incident). Aucune fenêtre sans signe de vie depuis 20 min.
+0 signature sur les 24 branches m3/*-37-111[23] (vérifié 08:21Z). Fenêtres archivées : css37 (2e incident). Aucune fenêtre sans signe de vie depuis 20 min.
+Note : M1.ba-13 (…6cet) annonce jouer LUI-MÊME les bancs exclus (t06 89, T02 127 : child_process, spawn, navigateur) sous le piège officiel. Règle M3 : les bancs navigateur vont à M2.nav37 seulement. À trancher par M1.
