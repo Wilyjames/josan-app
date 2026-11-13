@@ -57,7 +57,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 51 | **M2.nav37** (EXPRESS prio 1) | 1 | M2.chef-37 (…rvwt, remplace nd93) | 5899d6dff3 | 249 (246 + 3 v10) | voir liste | travail/nav37/listes/ln5899.txt |
 | 52 | M2.nav37 | 3 | M1.allumage sans-npx (…40c2) : APRÈS cbbd44f3b8 ET AVANT ee18deeb2c, même verdict attendu | cbbd44f3b8 + ee18deeb2c | 8 | a9589c3d | travail/nav37/listes/sansnpx1.txt (RENDU à chef-37, copie M1 et M1.allumage) |
 | 53 | M2.nav37b | 3 | M2.s-maplan37 p015 (…i6xi) | ee62bdb377 | 45 | b559bb36 | travail/nav37/listes/p015.txt |
-| 54 | M2.nav37c | 3 | M2.a2-droits verlauf 432360 (…9hzl) | a6d57c459e | 37 | 8845c209 | travail/nav37/listes/a2droitsverl.txt |
+| 54 | M2.nav37c | 3 | M2.a2-droits verlauf 432360 (…9hzl) | a6d57c459e | 37 | 8845c209 | travail/nav37/listes/a2droitsverl.txt | **FAIT 07:15Z**
 | 55 | M2.nav37 | 3 | M3.rejeu37 L08 ma-l-03 (…kh9j, …1e1v) | 459b486029 | 41 | e1f34277 | travail/nav37/listes/l08.txt |
 | 56 | M2.nav37b | 3 | M3.rejeu37 L09 aup-uk-03 (…1e1v) | f263457763 | 209 | 27e38ae0 | travail/nav37/listes/l09.txt |
 | 57 | M2.nav37c | 3 | M1.allumage sans-npx 2 (…q5ae) : APRÈS e61b0dae91 ET AVANT ee18deeb2c | e61b0dae91 + ee18deeb2c | 21 | voir liste | travail/nav37/listes/sansnpx2.txt (bancs cités + importeurs des harnais changés ; RENDU à chef-37, copie M1, M1.allumage) |
