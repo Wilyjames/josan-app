@@ -18,7 +18,7 @@ describe.skipIf(!CHROME)("PARCOURS 033 · F1 — double tap sur la boîte de con
     const dist = fs.mkdtempSync(path.join(os.tmpdir(), "parcours-033-"));
     try {
       const umwelt = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^VITEST|^VITE_|^NODE_ENV$|^TEST$/.test(k)));   // le build de prod, pas l environnement du banc
-      execFileSync("npx", ["vite", "build", "--outDir", dist, "--emptyOutDir", "--logLevel", "error"], { stdio: ["ignore", "ignore", "pipe"],
+      execFileSync("node", ["node_modules/vite/bin/vite.js", "build", "--outDir", dist, "--emptyOutDir", "--logLevel", "error"], { stdio: ["ignore", "ignore", "pipe"],
         env: { ...umwelt, VITE_SUPABASE_URL_STAGING: "https://bank.supabase.co", VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank", VITE_MA_SCHLANK: "aus" } });
       const r = spawnSync(process.execPath, [SONDE, "--dist", dist], { encoding: "utf8", env: { ...process.env, TZ: "UTC" }, timeout: 400000 });
       expect(r.status, "banc cassé : " + (r.stderr || "").slice(0, 300)).not.toBe(2);

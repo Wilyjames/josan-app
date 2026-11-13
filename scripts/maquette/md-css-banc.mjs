@@ -5,7 +5,7 @@
 import { execSync } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-if (!process.argv.includes("--ohne-build")) execSync("npx vite build --logLevel error", { stdio: "inherit" });
+if (!process.argv.includes("--ohne-build")) execSync("node node_modules/vite/bin/vite.js build --logLevel error", { stdio: "inherit" });
 const dir = "dist/assets";
 let n = 0; const wo = [];
 for (const f of readdirSync(dir).filter((x) => x.endsWith(".css"))) {

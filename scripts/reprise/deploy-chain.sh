@@ -30,7 +30,7 @@ if [ "${OHNE_SUITE:-0}" = "1" ]; then
 echo "[$(date +%H:%M:%S)] OHNE_SUITE=1 : suite SAUTEE sur ordre de Wilfrid, a jouer apres" >> "$LOG/chaine.txt"
 else
 echo "[$(date +%H:%M:%S)] suite" >> "$LOG/chaine.txt"
-npx vitest run > "$LOG/vitest.txt" 2>&1; V=$?; echo "VITEST=$V" >> "$LOG/chaine.txt"
+node node_modules/vitest/vitest.mjs run > "$LOG/vitest.txt" 2>&1; V=$?; echo "VITEST=$V" >> "$LOG/chaine.txt"
 grep -E "Test Files|Tests  " "$LOG/vitest.txt" | tail -2 >> "$LOG/chaine.txt"
 [ "$V" -ne 0 ] && exit 94
 fi

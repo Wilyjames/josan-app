@@ -13,14 +13,14 @@ LOG="${TMPDIR:-/tmp}/ext32-probe"; mkdir -p "$LOG"; fehler=0
 probe(){ local id=$1 f=$2 von=$3 nach=$4 t=$5 muster=$6
   git diff --quiet -- "$f" || { echo "$id : $f a des changements non commités, refus"; fehler=1; return; }
   node scripts/r355/ext32-muster-ersetzen.mjs "$f" "$von" "$nach" || { echo "$id : MUSTER FEHLT"; fehler=1; return; }
-  npx vitest run "$t" -t "$muster" > "$LOG/$id-ohne.log" 2>&1; local rot=$?
+  node node_modules/vitest/vitest.mjs run "$t" -t "$muster" > "$LOG/$id-ohne.log" 2>&1; local rot=$?
   git checkout -- "$f"
-  npx vitest run "$t" -t "$muster" > "$LOG/$id-mit.log" 2>&1; local gruen=$?
+  node node_modules/vitest/vitest.mjs run "$t" -t "$muster" > "$LOG/$id-mit.log" 2>&1; local gruen=$?
   echo "$id  ohne Fix EXIT=$rot  ·  mit Fix EXIT=$gruen"
   [ "$rot" -ne 0 ] && [ "$gruen" -eq 0 ] || fehler=1; }
 ohneMigration(){ local id=$1 var=$2 t=$3
-  env "$var=1" npx vitest run "$t" > "$LOG/$id-ohne.log" 2>&1; local rot=$?
-  npx vitest run "$t" > "$LOG/$id-mit.log" 2>&1; local gruen=$?
+  env "$var=1" node node_modules/vitest/vitest.mjs run "$t" > "$LOG/$id-ohne.log" 2>&1; local rot=$?
+  node node_modules/vitest/vitest.mjs run "$t" > "$LOG/$id-mit.log" 2>&1; local gruen=$?
   echo "$id  ohne Migration EXIT=$rot  ·  mit Migration EXIT=$gruen"
   [ "$rot" -ne 0 ] && [ "$gruen" -eq 0 ] || fehler=1; }
 D=src/lib/__tests__/w2-dokumente-p05-p09.test.js

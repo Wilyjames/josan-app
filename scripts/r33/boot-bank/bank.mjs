@@ -56,7 +56,7 @@ const FAKE = "https://bank.supabase.co";
 
 if (flag("neu-bauen") || !fs.existsSync(path.join(DIST, "index.html"))) {
   console.error("vite build → " + DIST);
-  execSync(`npx vite build --outDir ${JSON.stringify(DIST)} --emptyOutDir`, { stdio: ["ignore", "ignore", "inherit"],
+  execSync(`node node_modules/vite/bin/vite.js build --outDir ${JSON.stringify(DIST)} --emptyOutDir`, { stdio: ["ignore", "ignore", "inherit"],
     env: { ...process.env, VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" } });
 }
 

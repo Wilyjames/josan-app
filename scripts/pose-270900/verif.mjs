@@ -25,7 +25,7 @@ execFileSync("git", ["-C", root, "worktree", "add", "-q", "--detach", wt, "HEAD"
 fs.mkdirSync(path.dirname(path.join(wt, BANC_NR)), { recursive: true });
 fs.copyFileSync(path.join(root, BANC_NR), path.join(wt, BANC_NR));
 fs.symlinkSync(path.join(root, "node_modules"), path.join(wt, "node_modules"));
-const vitest = (fichiers) => spawnSync("npx", ["vitest", "run", ...fichiers], { cwd: wt, encoding: "utf8", env: { ...process.env, CI: "1" } });
+const vitest = (fichiers) => spawnSync("node", ["node_modules/vitest/vitest.mjs", "run", ...fichiers], { cwd: wt, encoding: "utf8", env: { ...process.env, CI: "1" } });
 const zeile = (nom, r, attendu) => {
   const ok = (r.status === 0) === attendu;
   console.log(`| ${nom} | EXIT ${r.status} | attendu ${attendu ? "VERT" : "ROUGE"} | ${ok ? "OK" : "ÉCART"} |`);
@@ -42,7 +42,7 @@ try {
   if (!fs.existsSync(path.join(wt, BANC_B))) fs.writeFileSync(path.join(wt, BANC_B), git("show", `${ref}:${BANC_B}`));
   gut = zeile("avec 270900 · non-régression", vitest([BANC_NR]), true) && gut;
   gut = zeile("avec 270900 · banc B.sondes (bornes, DST)", vitest([BANC_B]), true) && gut;
-  const r = spawnSync("npx", ["vitest", "run", BANC_B], { cwd: wt, encoding: "utf8", env: { ...process.env, CI: "1", UKB_MUTANT: "FUSEAU_SESSION" } });
+  const r = spawnSync("node", ["node_modules/vitest/vitest.mjs", "run", BANC_B], { cwd: wt, encoding: "utf8", env: { ...process.env, CI: "1", UKB_MUTANT: "FUSEAU_SESSION" } });
   gut = zeile("avec 270900 · mutant FUSEAU_SESSION", r, false) && gut;
 } finally {
   git("-C", root, "worktree", "remove", "--force", wt);

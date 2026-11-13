@@ -9,7 +9,7 @@ LOG="${TMPDIR:-/tmp}/ext31-mut"; mkdir -p "$LOG"; rot=0
 mut(){ id=$1; f=$2; from=$3; to=$4; shift 4
   FROM="$from" TO="$to" perl -0pi -e 's/\Q$ENV{FROM}\E/$ENV{TO}/g' "$f"
   if git diff --quiet -- "$f"; then echo "$id MUTATION NICHT ANGEWENDET"; return; fi
-  npx vitest run "$@" > "$LOG/$id.log" 2>&1; e=$?; git checkout -- "$f"
+  node node_modules/vitest/vitest.mjs run "$@" > "$LOG/$id.log" 2>&1; e=$?; git checkout -- "$f"
   [ $e -ne 0 ] && rot=$((rot+1)); echo "$id ohne Fix EXIT=$e"; }
 mut P02 src/modules/datencenter/registerSaat.js '{ nur: nurQuellen }' 'undefined' src/modules/datencenter/__tests__/w2-p02-p13-nur-die-noetigen-quellen.test.js
 mut P03 src/lib/refreshLauf.js 'if (!laeuft) return los(arg);' 'return los(arg);' src/__tests__/w2-datenschicht.test.js

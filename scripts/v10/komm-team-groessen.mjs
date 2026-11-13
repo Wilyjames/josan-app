@@ -28,7 +28,7 @@ const GROESSEN = process.env.KT_GROESSE ? [process.env.KT_GROESSE.split("x").map
 const SCHIRME = [["showroom", true], ["msgs", true], ["antr", false], ["wa", false]];
 const BASE = `http://127.0.0.1:${PORT}`;
 
-const vite = spawn("npx", ["vite", "--port", String(PORT), "--host", "127.0.0.1", "--strictPort"], { cwd: ROOT, stdio: "ignore" });
+const vite = spawn("node", ["node_modules/vite/bin/vite.js", "--port", String(PORT), "--host", "127.0.0.1", "--strictPort"], { cwd: ROOT, stdio: "ignore" });
 for (let i = 0; i < 120; i++) { try { if ((await fetch(BASE + "/")).ok) break; } catch { /* pas encore */ } await new Promise((r) => setTimeout(r, 500)); }
 
 const messen = ({ vw, vh, mitTeam, view }) => {

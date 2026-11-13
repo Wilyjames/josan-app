@@ -75,7 +75,7 @@ let gruen = 0;
 for (const m of M) {
   const orig = readFileSync(m.datei, "utf8");
   if (!orig.includes(m.alt)) { console.log(`?     ${m.modul} — motif introuvable`); gruen++; continue; }
-  try { writeFileSync(m.datei, orig.replace(m.alt, m.neu)); const r = spawnSync("npx", ["vitest", "run", m.banc], { encoding: "utf8" });
+  try { writeFileSync(m.datei, orig.replace(m.alt, m.neu)); const r = spawnSync("node", ["node_modules/vitest/vitest.mjs", "run", m.banc], { encoding: "utf8" });
     const rot = r.status !== 0; if (!rot) gruen++; console.log(`${rot ? "ROUGE" : "VERT "}  ${m.modul}`);
   } finally { writeFileSync(m.datei, orig); }
 }

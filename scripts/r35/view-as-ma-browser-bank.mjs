@@ -115,7 +115,7 @@ const freierPort = () => new Promise((r) => { const s = net.createServer(); s.li
 
 async function viteStarten() {
   const port = await freierPort();
-  const kind = spawn("npx", ["vite", "--host", "127.0.0.1", "--port", String(port), "--strictPort"], {
+  const kind = spawn("node", ["node_modules/vite/bin/vite.js", "--host", "127.0.0.1", "--port", String(port), "--strictPort"], {
     cwd: ROOT, stdio: ["ignore", "pipe", "pipe"],
     env: { ...process.env, VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank", BROWSER: "none" } });
   let log = "";

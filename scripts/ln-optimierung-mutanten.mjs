@@ -23,7 +23,7 @@ const MUTANTEN = [
   ["P10", "src/modules/lohn/logic.js", BANK, "export const MINDEST_NUR_BAUSTELLE = true;", "export const MINDEST_NUR_BAUSTELLE = false;"],
   ["P11", OPT, BANK, "export const AUSSENDIENST_MARKIERUNG = true;", "export const AUSSENDIENST_MARKIERUNG = false;"],
 ];
-const lauf = (bank, filter) => spawnSync("npx", ["vitest", "run", bank, "-t", filter], { encoding: "utf8" }).status;
+const lauf = (bank, filter) => spawnSync("node", ["node_modules/vitest/vitest.mjs", "run", bank, "-t", filter], { encoding: "utf8" }).status;
 let fehler = 0;
 for (const [p, datei, bank, alt, neu] of MUTANTEN) {
   const original = readFileSync(datei, "utf8");

@@ -2,7 +2,7 @@
 # Mutants du lot B2-r : chacun doit rendre son banc ROUGE (EXIT=1), puis la source est restaurée.
 cd "$(git rev-parse --show-toplevel)" || exit 2
 D=src/modules/maTeamB2; rc=0
-lauf() { npx vitest run "$D/__tests__/$1" >/tmp/mut.log 2>&1; echo $?; }
+lauf() { node node_modules/vitest/vitest.mjs run "$D/__tests__/$1" >/tmp/mut.log 2>&1; echo $?; }
 mut() { # nom fichier sed banc
   cp "$2" /tmp/mut.bak; sed -i "$3" "$2"
   if cmp -s "$2" /tmp/mut.bak; then echo "MUTANT $1 : sed sans effet"; rc=1; else

@@ -11,11 +11,11 @@ CIBLES="src/__tests__/m2-s-chantier/ln-kv-schreiben-perf-pglite.test.js src/__te
 E="env -u VITE_SUPABASE_URL_PRODUKTION -u VITE_SUPABASE_KEY_PRODUKTION -u VITE_SUPABASE_URL_STAGING -u VITE_SUPABASE_KEY_STAGING -u SUPABASE_ACCESS_TOKEN TZ=Europe/Berlin"
 : > "$O"
 for i in $(seq 1 ${N:-20}); do
-  setsid bash -c "$E npx vitest run $(cat "$L" | tr '\n' ' ') > /dev/null 2>&1" &
+  setsid bash -c "$E node node_modules/vitest/vitest.mjs run $(cat "$L" | tr '\n' ' ') > /dev/null 2>&1" &
   LAST=$!
   sleep 25
   la=$(cut -d' ' -f1 /proc/loadavg)
-  r=$($E npx vitest run $CIBLES 2>&1 | grep -E 'Tests |×' | tr -s ' ' | tr '\n' ' ')
+  r=$($E node node_modules/vitest/vitest.mjs run $CIBLES 2>&1 | grep -E 'Tests |×' | tr -s ' ' | tr '\n' ' ')
   echo "passage $i · load $la · $r" >> "$O"
   kill -- -$LAST 2>/dev/null; wait $LAST 2>/dev/null
 done

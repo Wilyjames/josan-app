@@ -70,7 +70,7 @@ async function schichtHeute(tags) {
 }
 
 beforeAll(async () => {
-  execFileSync("npx", ["vite", "build", "--outDir", DIST, "--emptyOutDir"], { cwd: WURZEL, stdio: ["ignore", "ignore", "inherit"],
+  execFileSync("node", ["node_modules/vite/bin/vite.js", "build", "--outDir", DIST, "--emptyOutDir"], { cwd: WURZEL, stdio: ["ignore", "ignore", "inherit"],
     env: { ...process.env, NODE_ENV: "production", VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" } });
   let tags;
   ({ db, tags } = await weltBauen({ log: () => {} }));

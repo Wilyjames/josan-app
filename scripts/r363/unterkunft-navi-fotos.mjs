@@ -73,7 +73,7 @@ const querlauf = (page) => page.evaluate(() => document.documentElement.scrollWi
 
 async function lauf() {
   console.error(`vite dev → ${BASIS}`);
-  server = spawn("npx", ["vite", "--port", String(PORT), "--strictPort", "--host", "127.0.0.1"],
+  server = spawn("node", ["node_modules/vite/bin/vite.js", "--port", String(PORT), "--strictPort", "--host", "127.0.0.1"],
     { stdio: ["ignore", "ignore", "inherit"], detached: true, env: { ...process.env, TZ: "Europe/Berlin" } });
   if (!await warte(BASIS + "/")) { console.error("Vite antwortet nicht."); return 2; }
 

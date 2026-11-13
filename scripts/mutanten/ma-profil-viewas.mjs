@@ -10,7 +10,7 @@ import { spawnSync } from "node:child_process";
 const DATEI = process.argv[2] || "src/modules/ma-profil/ProfilMaquette.jsx"; const BANK = process.argv.slice(3).join(" ").split(" ").filter(Boolean).length ? process.argv.slice(3) : ["src/modules/ma-profil/__tests__/profil-maquette.test.jsx"];
 const PROFIL = /ProfilMaquette/.test(DATEI);
 const orig = readFileSync(DATEI, "utf8"); const zeile = (i) => orig.slice(0, i).split("\n").length;
-const lauf = (code) => { writeFileSync(DATEI, code); const r = spawnSync("npx", ["vitest", "run", ...BANK], { encoding: "utf8" }); return r.status; };
+const lauf = (code) => { writeFileSync(DATEI, code); const r = spawnSync("node", ["node_modules/vitest/vitest.mjs", "run", ...BANK], { encoding: "utf8" }); return r.status; };
 const M = [];
 // 1) les gardes internes : « const NAME = … { » puis la 1re garde qui suit
 const GARDEN = [["updMe", "const updMe = ", "if (nurLesen) return sperrHinweis();"], ["speichern", "const speichern = ", "if (nurLesen) return sperrHinweis();"], ["cycVerf", "const cycVerf = ", "if (nurLesen) return sperrHinweis();"],

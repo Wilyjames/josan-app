@@ -59,7 +59,7 @@ const PERSON_GESPERRT = { idx: 0 }, PERSON_VORSCHAU = { idx: 3 };
 beforeAll(async () => {
   {   // TOUJOURS reconstruit (≈ 10 s) : un build gardé d'un autre état du code jugerait autre chose que le code présent
     // comme scripts/r33/boot-bank/bank.mjs : un vrai `vite build` de production, hors du processus de vitest
-    execFileSync("npx", ["vite", "build", "--outDir", DIST, "--emptyOutDir"], { cwd: WURZEL, stdio: ["ignore", "ignore", "inherit"],
+    execFileSync("node", ["node_modules/vite/bin/vite.js", "build", "--outDir", DIST, "--emptyOutDir"], { cwd: WURZEL, stdio: ["ignore", "ignore", "inherit"],
       env: { ...process.env, NODE_ENV: "production", VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" } });
   }
   ({ db } = await weltBauen({ log: () => {} }));
