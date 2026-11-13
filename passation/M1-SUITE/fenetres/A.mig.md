@@ -1,9 +1,9 @@
 # FICHE DE FENÊTRE : A.mig (réécrite à CHAQUE battement ; la dernière version fait foi)
-- Mise à jour : 16:30Z (jumelle compte M4)
+- Mise à jour : 16:33Z (jumelle compte M4)
 - Session : jumelle sur le compte M4 (ancienne session du compte M1 arrêtée après PASSÉ 14:06Z), modèle claude-opus-5-5.
 - Coordinateur : M4 depuis 13:46Z (passation M1, confirmée par M1 13:51Z) ; RENDU, DEMANDE, BLOQUÉ → M4 par le bus.
 - Rôle et lot : relecture des migrations, sondes AVANT/APRÈS et diags, ordre de pose (FILE-37), numéros (travail/NUMEROS.md). Je ne pose JAMAIS ; je ne lis ni la prod ni le staging.
-- Branche : a/mig-1111 @fe75223184 (vérifié par ls-remote 14:14Z). Aucun commit local non poussé : OUI.
+- Branche : a/mig-1111 @65ea9b6714 (sondes 432610 ; vérifié ls-remote 16:33Z). Aucun commit local non poussé : OUI.
 - Base : prod 5e92b454df ; tête 37 a/train37-1113 @3bba51ba4b (vs 656f : 0 changement sous supabase/ → FILE-37 v11 tient, contrôlé 15:53Z).
 - FAIT (preuves) :
   - FILE-37 v11 @fe75223184 : docs/a-mig-34/FILE-37-v11.txt (md5 20842476), sondes-37-v11.sql (8087c0ed), outils/gen-sondes-37-v11.py. 24 migrations = 21 neuves de la tête du GEL − 432200 + 109000/420400/421500 + 432560 ; 431120 v2 (328529a3).
@@ -14,7 +14,7 @@
   - Numéros RETIRÉS : 420800 (→ 432560), 431160 (→ 432580), 431380/431390 ; 432510 inutilisé.
 - EN COURS : 432590 (t03 v2) OUI @71c384c88f ; 432600 (permis v4) OUI 15:59Z @8e52233705 md5 31dbb23f. FILE-38 provisoire : 432530, 432540, 432570, 432580, 432590, 432600 (432590 AVANT 432600). Liste complète du 38 demandée au chef du 38 pour écrire la FILE-38 et ses sondes.
 - PROCHAINE ÉTAPE EXACTE : battement (sleep 300 en arrière-plan) : bus pull + lire --moi A.mig + ack < 15 min ; git fetch origin a/train37-1113 et comparer les md5 de supabase/migrations (diff 89ccf69722..tête) à FILE-37 v11 ; si écart → FILE-37 v12 (gen-sondes) et RENDU chef-37 + M1 ; relire toute migration qui arrive (pose ×2 sur c37v11, ACL, anon, classes de table, CR).
-- ATTENTES : liste complète des migrations du 38 (chef-38) ; hotfix ArbZG GF 432610 : OUI SOUS CONDITION 16:30Z (…ld2n, preuve …) : contrôle sonder.arbzg_ausnahme en tête de _ref ; nouvelle tête attendue → recontrôle, sondes (scratchpad s610/gen.py), OUI final, push des sondes sur a/mig-1111.
+- ATTENTES : liste complète des migrations du 38 (chef-38). 432610 hotfix ArbZG GF : OUI FINAL 16:33Z md5 d91d829a @636abf1f21, sondes docs/a-mig-34/sondes-432610.sql ; pose par M4 après FILE-37 v11. PG16 jetable : /home/postgres/pg610 port 54461 (scratchpad s610 : stubs.sql, inner.sql, gen.py).
 - OUI reçus : M1 a acké les RENDU v8 à v11.
 - Rouges connus : aucun banc de mon fait (je ne lance pas de bancs vitest). Sondes v11 : 0 écart.
 - Fichiers hors git : scratchpad (copie prod c36 sur PG16 local, port 54426 ; fichiers f37v11/, out/). Outils recopiés sur le bus : travail/A.mig/outils/ (LISEZ-MOI.md : comment remonter c36 puis poser une FILE et lancer ses sondes ; emit.mjs, build-c36.sh, crlf.sql, empreinte-obj.sql). FILE et sondes : branche a/mig-1111.
