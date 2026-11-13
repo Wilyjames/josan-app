@@ -731,3 +731,94 @@ plus tardive** (`String(q.ablauf) > String(spaet.ablauf)` — vérifié : `ablau
 est de l'ISO, `isoDay`, donc le classement texte est le bon), et
 `quellenGelesen` / `zeitraum` disent ce qui a été lu et sur quelle fenêtre, au
 lieu de laisser un nombre se lire comme un total de carrière (n°449/n°450).
+
+## LOT 17 — n°55, n°57 et n°59 POSÉS (commit `9d205aa4c1`)
+
+Sur ordre du chef (« PAUSE MAINTENANT, priorité zéro erreur en prod. Pose ce
+qui est vert… même sans série large : codes nus des séries ciblées »).
+
+| # | Fichier | Le défaut | Le banc |
+|---|---|---|---|
+| 55 | `herkunft.js` | `von` a un TROISIÈME sens — une **heure**. Une ligne de Durchführung est bâtie sur l'Einsatz du plan, ses `von`/`bis` sortent de `splitUhrzeit` : le board écrivait « Erfasst von **06:00** · 24.07.26 ». Un faux NOM qui a l'air d'un fait (n°449). | `l-revue-b-eine-uhrzeit-ist-kein-name` (7 cas ; 2 rouges avant) |
+| 57 | `dokument/register.js` | Un rôle de fichier inconnu devenait **« original »** — le fichier qui PROUVE la pièce. `"rueckgabe_scan"` → « original », et `"Rueckgabe"` → « original ». Désormais : la casse se plie (règle des noms n°321), l'inconnu rend `null`, l'absent reste « original ». | `l-revue-b-eine-unbekannte-rolle-ist-nicht-das-original` (5 cas ; 3 rouges avant) |
+| 59 | `dokument/vertrauen.js` | Deux instants comparés comme du **texte** gardaient une ACCEPTATION : une correction postérieure disparaissait du dossier, une correction antérieure rouvrait un contrôle que personne n'avait rouvert. Corrigé par `Date.parse` + `Number.isFinite`, le corps que le fichier emploie déjà 200 lignes plus haut. | `l-revue-b-eine-annahme-haelt-keine-spaetere-korrektur-auf` (6 cas ; 3 rouges avant) |
+
+**Codes nus.** Rouge AVANT : **8 rouges / 18 cas, exit 1**. Vert APRÈS : **18
+cas, exit 0**. **51 bancs lecteurs** des trois fichiers : **961 verts / 963,
+exit 1** — les deux rouges sont `kraftstoff/KraftstoffAusgabeRueckgabe` dans
+`audit-schirm-rendu`, **composant NEUF du train 31p**, et ils étaient déjà
+rouges à `410eca5389`, avant ces trois correctifs (relevé des quatre premières
+lignes de la série large de ce head). Pas à moi.
+`eslint` sur les six fichiers : **exit 0**. `npm run build` : **exit 0**.
+
+**Aucune borne de banc existante montée**, aucun fixture touché, trois fichiers
+de bancs NEUFS.
+
+**Lecteurs vérifiés avant de poser n°57** (le rôle peut maintenant valoir
+`null`) : `register.js` l.424 et l.429 comparent `x.rolle === d.rolle` et
+continuent de s'apparier (`null === null`, au lieu de confondre un inconnu avec
+un vrai original) ; `zeigerVereinen` l.497 parle des **Zeiger**, pas des
+fichiers. Rien d'autre ne lit le rôle d'un fichier du registre.
+
+**SÉRIE LARGE ARRÊTÉE, et pourquoi** : elle tournait depuis ~17:05 sur
+`410eca5389` (87 lignes, 35 rouges, dans les bancs de temps lourds). Poser ces
+trois correctifs l'invalidait ; la laisser brûler du calcul pour un résultat
+périmé n'avait pas de sens. Aucune série neuve n'a été lancée — seulement les
+séries CIBLÉES ci-dessus, dont le chef demande les codes nus.
+
+## POINT D'ARRÊT — **EN PAUSE** (11.11, ~19:10Z)
+
+- Branche **`a/l-revue-b-1111`** @ **`9d205aa4c1`**, poussée. Train **31p
+  `c074bf6fbd` fusionné** (jamais rebasé, aucun conflit) : **0 derrière**.
+  Arbre propre (`.bus/` est le worktree de la branche de bus, exclu localement
+  par `.git/info/exclude` — il ne se commite jamais dans le wagon).
+- **Corrections de cette fenêtre : n°37 à n°59**, chacune avec son banc
+  rouge-avant / vert-après. **Aucune borne de banc montée.** Trois déclarations
+  faites et motivées : les blocs ÉTEINT des bancs de n°39/n°41, le fixture de
+  `pr-dispo-c-13`, le faux `<html>` de `feldpassung-schrift-geaendert` rendu
+  fidèle au DOM (attentes inchangées dans les trois cas).
+- **Fichiers neufs, tous dans ma part** : `src/lib/istStorniert.js`,
+  `src/lib/dokument/schonUnterwegsStreng.js`, plus la fiche
+  `docs/schalter/dokumente-schon-unterwegs-streng.md`.
+- **ÉCRIT ET NON POSÉ** (le chef ne les a pas demandés ; patchs et mesures
+  prêts dans mon scratchpad) :
+  - **n°56** `fileindex.js` — un Kopf **sans taille** lu comme une absence
+    (`sDateiMeta` prévoit `groesse: null`, `Number()` d'une valeur non
+    numérique rend `NaN`) : « 1 Zeile(n) ohne Datei », `stimmt: false`.
+  - **n°58** `dokument/suche.js` — le repli « cherche dans le nom » de la
+    famille KENNZEICHEN fait un `includes` nu : **« B-MU 12 » rend les papiers
+    d'un AUTRE véhicule** (« Tankbeleg B-MU 123 »). L'A-Nummer était déjà
+    protégée (S056-6). **Celui-là mérite son attention.**
+- **CONSTATS À ROUTER** (aucun n'est corrigeable dans ma part) :
+  `passwortFehlerText` est une **seconde copie** de `fehlerKlartext.js` et
+  elles divergent déjà (il manque la limite d'envoi, donc un 429 invite à
+  recommencer tout de suite) → la bonne correction RETIRE une copie et tient en
+  une ligne d'`App.jsx` · `faltName` de `funktionsliste.js` est **exactement**
+  `namensSchluessel` (une copie de la clé des noms, sans divergence, donc sans
+  banc rouge possible) · `umlaufStand` garde les faits **sans version** pour la
+  version courante alors que `korrekturAnfragen` a cessé de le faire
+  (**question** au chef) · deux lectures de « cette version est-elle partie ? »
+  (vérifié : aucune porte en désaccord) · `VERTEIL_WEG.HERUNTERLADEN` encore
+  accepté en lecture alors qu'aucun écrivain ne le pose · les constats des lots
+  précédents (`anrOffen`, `kostenmodellRechnen`, l'id de Mangel, `pdf.js` et
+  `s.geraet`, `sammelKandidaten` qui dédoublonne par `name.toLowerCase()`,
+  `akte_ohne_kaesten`, les deux lectures des codes d'une cellule — le chef :
+  ne pas unifier).
+- **CE QUI RESTE SUR MA PART : 43 fichiers** de l'inventaire du lot 7. Ordre
+  pour la reprise : `kontenFehler.js` ✔ et `dokument/vertrauen.js` ✔ et la fin
+  de `funktionsliste.js` ✔ sont **faits** ; restent `gleissicherung.js` (156),
+  `dokument/suche.js` (n°58 écrit), `fileindex.js` (n°56 écrit),
+  `dokument/versionenArchiv.js`, puis le reste de l'inventaire.
+- **REGISTRES DÉRIVÉS : voie (i) du chef** — le train régénère
+  `LIENS-LAUF-4.json`, les fichiers de jour du drehbuch et
+  `WORTLAUT-ABDECKUNG` après les fusions. Je ne lance **ni** `liens.mjs` **ni**
+  `wortlaut-abdeckung.mjs`. Les trois rouges correspondants restent donc rouges
+  sur mon wagon, et c'est voulu.
+- **En attente d'un tiers** : `src/lib/pflichten/scheinTitel.js` (FAUTE
+  d'A.l-revue-d sur `funktionsliste.js:213` — je corrige dès que le train porte
+  leur fichier) · `src/diagnose/gate-sweep.json` (DEMANDE …lbhw) · la FAUTE
+  `rechtVon` (routée à A par le chef) · la borne vidéo de `files.js`
+  (M1.t-serveur) · `StabilesFeld.jsx` (M1.c-components) · les deux questions du
+  RENDU HOTFIX-FLOTTE. `a/hotfix-flotte-ort-1111` reste **GELÉE**.
+- **JE M'ARRÊTE ICI**, sur ordre du chef. Rien n'est en vol : aucune série,
+  aucun processus de fond, rien qui ne soit poussé.
