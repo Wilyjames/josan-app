@@ -27,7 +27,7 @@ import { startKw } from "../../lib/smart/startseite.js";
 import { heuteSchichten, heuteHauptSchicht, schichtPhase, wocheMoSo, alleszurSchichtZeilen, aufgabenGruppieren,
   aufgabenRing, fristHeuteZahl, fgDerSchicht } from "../maHeute/logic.js";
 import { fahrgemeinschaftenRepository } from "../fahrgemeinschaft/repository.js";
-import { isoDay } from "../../lib/dates.js";
+import { isoDay } from "../../lib/dates.js"; import { sGet } from "../../lib/storage.js"; import { buildAbsences, isAbsent } from "../../lib/woche.js";   // A2-ma-15
 import { useHeuteAufgaben } from "../maHeute/aufgabenQuellen.js";
 import { useMaBaustellen, useSchichtUnread } from "../chat/hooks.js";
 import { useSonstigeAntraege } from "../antraege/hooks.js";
@@ -444,7 +444,12 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
   const meId = (q && q.me && q.me.id) || "";
   const daten = q ? q.data : null;
   const minute = Math.floor(zeit.getTime() / 60000);
-  const gerechnet = useMemo(() => (daten ? heuteSchichten(daten, name, meId, new Date(minute * 60000)) : []), [daten, name, meId, minute]);
+  // AUDIT2-1113 A2-ma-15 : un jour d'absence ACCORDÉE (Urlaub, Krank — buildAbsences, la même table que le Plan « abwesend »),
+  // Heute ne montre pas la Schicht (ni « Ich bin vor Ort », ni PSA « vor Beginn »). Liste illisible : rien n'est retiré.
+  const [antraegeH, setAntraegeH] = useState(null);
+  useEffect(() => { let ok = true; sGet("state:antraege", []).then((l) => { if (ok) setAntraegeH(Array.isArray(l) ? l : null); }, () => {}); return () => { ok = false; }; }, [daten]);
+  const absH = useMemo(() => (antraegeH ? buildAbsences(antraegeH) : null), [antraegeH]);
+  const gerechnet = useMemo(() => (daten ? heuteSchichten(daten, name, meId, new Date(minute * 60000)).filter((s) => !(absH && s.dd && isAbsent(absH, name, s.dd))) : []), [daten, name, meId, minute, absH]);
   const heute = V.heute || gerechnet;
   const s0 = heuteHauptSchicht(heute, zeit);
   const ph = s0 ? schichtPhase(s0, zeit) : null;
