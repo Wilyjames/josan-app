@@ -18,7 +18,7 @@ import { verlaufImFenster, rueckgabeDoppelt, verlaufEtikett, gegenbuchungAblehnu
 import Blatt from "./Blatt.jsx";
 import MaterialBlattBs from "./MaterialBlattBs.jsx";
 import MaterialBlattPr from "./MaterialBlattPr.jsx";
-import MaterialBlattFoto from "./MaterialBlattFoto.jsx"; import MaterialBlattUebergabe from "./MaterialBlattUebergabe.jsx"; import { teilMax } from "./materialUebergabe.js"; import { useRueckTaste } from "./rueckTaste.js";
+import MaterialBlattFoto from "./MaterialBlattFoto.jsx"; import MaterialBlattUebergabe from "./MaterialBlattUebergabe.jsx"; import { teilMax, stueckEinheit } from "./materialUebergabe.js"; import { useRueckTaste } from "./rueckTaste.js";
 import MaterialMaBereich from "../material/components/MaterialMaBereich.jsx"; import MaterialScan from "../material/components/MaterialScan.jsx";
 import "./ma-b3.css";
 
@@ -244,7 +244,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                   {!nurLesen && <button className="mx-btn gold" data-a="mtUeb" data-v={b.id + "|all"} disabled={!!b.fotoId && !fotoGesehen[b.id]} title={(!!b.fotoId && !fotoGesehen[b.id]) ? tt("Öffne zuerst das Foto des Ablageorts.") : ""} onClick={() => setBlatt({ art: "voll", id: b.id })}>
                     {"✓ Alles annehmen"}
                   </button>}
-                  {!nurLesen && teilMax(Number(b.menge) || 0, draussen) >= 1 && <button className="mx-btn line" data-a="mtUeb" data-v={b.id + "|teil"} disabled={!!b.fotoId && !fotoGesehen[b.id]} title={(!!b.fotoId && !fotoGesehen[b.id]) ? tt("Öffne zuerst das Foto des Ablageorts.") : ""} onClick={() => setBlatt({ art: "teil", id: b.id })}>
+                  {!nurLesen && (stueckEinheit((artikelVon(b.artikelId) || {}).einheit) ? teilMax(Number(b.menge) || 0, draussen) >= 1 : teilMax(Number(b.menge) || 0, draussen, (artikelVon(b.artikelId) || {}).einheit) > 0) && <button className="mx-btn line" data-a="mtUeb" data-v={b.id + "|teil"} disabled={!!b.fotoId && !fotoGesehen[b.id]} title={(!!b.fotoId && !fotoGesehen[b.id]) ? tt("Öffne zuerst das Foto des Ablageorts.") : ""} onClick={() => setBlatt({ art: "teil", id: b.id })}>
                     {"◐ Nur teilweise …"}
                   </button>}
                   {!nurLesen && <button className="mx-btn line mx-no" data-a="mtUeb" data-v={b.id + "|ab"} disabled={!!b.fotoId && !fotoGesehen[b.id]} title={(!!b.fotoId && !fotoGesehen[b.id]) ? tt("Öffne zuerst das Foto des Ablageorts.") : ""} onClick={() => setBlatt({ art: "ab", id: b.id })}>
