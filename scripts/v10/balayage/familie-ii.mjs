@@ -19,7 +19,7 @@
 //  Verlauf). Ce balayage parle du premier, jamais du second.
 //
 //  ÉTAT MESURÉ (03.09.2026, après les 15 agents qui ont posé les 31 règles
-//  tranchées par Wilfrid ; refait, jamais recopié) : 2057 exports lus dans
+//  tranchées par Proprietaire ; refait, jamais recopié) : 2057 exports lus dans
 //  293 fichiers de production — 407 candidats sans lecteur de production
 //  hors de leur propre fichier, dont 95 que pas même un banc ne nomme.
 //  Bancs ordinaires : 673 ; bancs d'agents : 118 (c'étaient 100 — la vague

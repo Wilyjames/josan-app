@@ -715,7 +715,7 @@ function ausnahmeGilt(aus, pflicht) {
   return true;
 }
 
-/** 11.11.2026 — D4, TRANCHÉ (délégation de Wilfrid du 10.11) : UNE PIÈCE QUI
+/** 11.11.2026 — D4, TRANCHÉ (délégation de Proprietaire du 10.11) : UNE PIÈCE QUI
  *  EXPIRE AU MILIEU DE LA PÉRIODE NE LA COUVRE PAS ENTIÈRE. Une obligation sur
  *  une période (`umfang.von` → `umfang.bis`) sans découpe par jour se jugeait
  *  au seul premier jour : un Schein échu le 15 couvrait tout le mois. Les

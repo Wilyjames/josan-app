@@ -1,6 +1,6 @@
 # KONZEPT La navigation : aller partout, revenir, savoir où l'on est
 
-Clause 407. Concept court, à juger par Wilfrid avant toute ligne de code. Rien n'est posé dans `src/` par ce document ; il ne déclare aucune fonction livrée.
+Clause 407. Concept court, à juger par Proprietaire avant toute ligne de code. Rien n'est posé dans `src/` par ce document ; il ne déclare aucune fonction livrée.
 
 ## 0 Le Wortlaut qui fait foi
 
@@ -107,7 +107,7 @@ La barre du bas garde ses deux ou trois écrans et « Mehr » : aucune case nouv
 
 Chaque lot entre au registre P5, joue ses bancs seul, et ne rejoint la suite complète que par la fenêtre qui coordonne.
 
-## 7 Les questions à Wilfrid, en QCM
+## 7 Les questions à Proprietaire, en QCM
 
 Chaque question porte une recommandation. Un mot suffit par réponse (par exemple « 1A 2B 3A … »).
 
@@ -159,7 +159,7 @@ B. Une case « Suche » de plus dans la barre du bas.
 C. « Mehr » ouvre une feuille qui réunit palette, favoris et menu.
 Recommandation : A. Ta clause 215 dit la barre du bas surchargée ; on n'y ajoute rien.
 
-## 8 Les réponses de Wilfrid
+## 8 Les réponses de Proprietaire
 
 Clause 417 (07.10.2026, au soir), mot pour mot : 1 « Dans le chemin, lisible (Recommandé) » ; 2 « L'écran et la chose ouverte (Recommandé) » ; 3 « La loupe existante s'étend (Recommandé) » ; 4 « Sur l'appareil d'abord (Recommandé) » ; 5 « Groupe « Favoriten » en tête du menu (Recommandé) » ; 6 « Toujours visible sous le titre (Recommandé) » ; 7 « Le jeu court (Recommandé) » ; 8 « Barre du bas inchangée, loupe en haut, geste retour (Recommandé) ».
 

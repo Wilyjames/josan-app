@@ -1,6 +1,6 @@
 ---
 name: konzepte-warteschlange
-description: "File des refontes décidées par Wilfrid le 07.08 : ① Unterkunft (EN COURS) puis ② Fahrgemeinschaft (EN ATTENTE)"
+description: "File des refontes décidées par Proprietaire le 07.08 : ① Unterkunft (EN COURS) puis ② Fahrgemeinschaft (EN ATTENTE)"
 metadata: 
   node_type: memory
   type: project
@@ -8,7 +8,7 @@ metadata:
   modified: 2026-08-06T20:29:33.779Z
 ---
 
-Le 07.08.2026, Wilfrid a transmis deux concepts d'autorité, archivés mot à
+Le 07.08.2026, Proprietaire a transmis deux concepts d'autorité, archivés mot à
 mot dans le dépôt :
 
 1. **Unterkunft** — `docs/KONZEPT-UNTERKUNFT-2026-08-07.md` — **LIVRÉ le
@@ -16,7 +16,7 @@ mot dans le dépôt :
    4 clés sœurs + Statistik éclatée + cockpit 4 vues + 🏠 4 états +
    panneau MA. 3315 tests verts. Vérifié au navigateur côté Dispo ;
    le panneau MA « Meine Unterkunft » n'a pas été ouvert en session MA
-   réelle (ne pas déconnecter la session de Wilfrid).
+   réelle (ne pas déconnecter la session de Proprietaire).
    Version « simple » : capacité globale, PAS de chambres/lits (« pas un
    système hôtelier », règle 20). Une première version « 360 » détaillée a
    été explicitement retirée (« stop ignore ») — ne jamais la ressortir.
@@ -54,7 +54,7 @@ mot dans le dépôt :
    Mitarbeiterstunde, §K timeline du Verlauf sur les cartes de décision).
    3429 tests. NOTE : la vérification navigateur POST-correctifs n'a pas
    pu se faire (session déconnectée, je ne saisis pas de mot de passe) —
-   l'avant-correctifs était validée. À vérifier par Wilfrid à sa
+   l'avant-correctifs était validée. À vérifier par Proprietaire à sa
    prochaine connexion : vue Rentabilität, profil Statistiker.
 
 4. **Optimisation transversale** —

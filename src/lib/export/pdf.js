@@ -153,7 +153,7 @@ function zeichneKpis(doc, kpis, y, contentW, masse = kpiMasse(doc, kpis, content
 //  11.09.2026 · DOKUMENTATION — LE MÊME PDF, TROIS SORTIES.
 //
 //  `erzeugePremiumPdf` faisait DEUX choses en une : composer la page et
-//  appeler `doc.save()`. Or l'ordre de Wilfrid du 11.09 demande la même
+//  appeler `doc.save()`. Or l'ordre de Proprietaire du 11.09 demande la même
 //  pièce sous deux autres formes — ENVOYÉE (elle doit exister comme fichier
 //  du magasin, `file:<id>`, pour voyager avec la cloche) et JOINTE (dans
 //  l'archive d'un Postfach). Rendre le document deux fois avec deux moteurs,

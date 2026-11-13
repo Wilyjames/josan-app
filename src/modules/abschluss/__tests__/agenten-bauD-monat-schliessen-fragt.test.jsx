@@ -1,7 +1,7 @@
 // ============================================================
 //  BAU-D · 04.09.2026 — FERMER UN MOIS DE PAIE SE DEMANDE, ET SE DIT.
 //
-//  RÈGLE DE WILFRID (04.09.2026, 13 h 30) : « avant un acte qui peut être très
+//  RÈGLE DE PROPRIETAIRE (04.09.2026, 13 h 30) : « avant un acte qui peut être très
 //  important, on doit demander si elle est sûre ET dire que c'est
 //  irréversible. » L'audit du même jour (A1-2, § E point 2) a trouvé que le
 //  geste que la règle cite MOT POUR MOT — « ferme un mois » — n'avait rien du

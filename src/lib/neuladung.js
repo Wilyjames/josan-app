@@ -22,7 +22,7 @@
 //  tourner la page en boucle.
 // ============================================================
 
-// 02.10.2026 · ordre de Wilfrid : la mise à jour se fait seule, la saisie
+// 02.10.2026 · ordre de Proprietaire : la mise à jour se fait seule, la saisie
 // la fait seulement ATTENDRE.
 import { nachDerEingabe } from "./updateOhneKlick.js";
 import { eingabeGehtVerloren, zuletztNeuGeladen, neuladenBeginnt } from "./neuLadenNachDeploy.js";   // HOTFIX NEU-LADEN 11.11.

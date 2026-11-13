@@ -76,7 +76,7 @@ const _anschlaegeRepositoryRoh = {
     const sperre = rollenSperre(vonRolle, schreibRechte);   // S72 — la matrice, pas `allTopics`
     if (sperre) throw sperre;
     const store = await sGet(ANSCHLAEGE_KEY, { items: [] });
-    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN
+    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — UN
     // DOUBLE ENVOI N'EST PAS DEUX ANNONCES. Mesure du banc rouge : deux
     // departs du meme clic posaient 2 annonces identiques, et ce n'est pas
     // seulement du bruit au tableau — chacune reclame sa Lesebestaetigung a
@@ -109,7 +109,7 @@ const _anschlaegeRepositoryRoh = {
     // NON PLUS. La clef reste le chemin fort (deux clefs = deux publications
     // voulues) ; mais un emetteur qui n'en frappe pas — rejeu hors ligne,
     // F5 pendant l'envoi — posait encore deux annonces identiques, et
-    // didem-19 le mesurait. La forme est celle que Wilfrid a tranchee pour
+    // didem-19 le mesurait. La forme est celle que Proprietaire a tranchee pour
     // buero (14-16.10) : l'egalite de contenu ENTIERE dans la minute, en
     // sautant les pieces a clef. Deux publications deliberees du meme texte
     // a plus d'une minute d'ecart restent deux annonces.
@@ -317,7 +317,7 @@ const _anschlaegeRepositoryRoh = {
 
   /** Retirer une annonce du Brett — ses signatures RESTENT (voir ci-dessous). */
   // 04.09.2026 — `grund` optionnel dans la signature, obligatoire à l'écran
-  // (règle 1 de Wilfrid). Il n'est pas gardé par une exception ici : refuser
+  // (règle 1 de Proprietaire). Il n'est pas gardé par une exception ici : refuser
   // le geste des appelants techniques d'avant ce jour retirerait une trace au
   // lieu d'en ajouter une.
   async loeschen({ id, von, vonRolle, grund = null, schreibRechte = null, clientRequestId = null }) {
@@ -326,7 +326,7 @@ const _anschlaegeRepositoryRoh = {
     if (!id) return;
     const store = await sGet(ANSCHLAEGE_KEY, { items: [] });
     const alte = (store && store.items) || [];
-    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — LE MEME
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — LE MEME
     // RETRAIT REJOUE NE RETIRE PAS UNE SECONDE ANNONCE.
     //
     // CE QUE LA GARDE DU DESSOUS SAIT DEJA FAIRE, et ce banc le mesure en
@@ -360,7 +360,7 @@ const _anschlaegeRepositoryRoh = {
     const items = alte.filter((a) => a && a.id !== id);
     await sSet(ANSCHLAEGE_KEY, { ...store, items,
       ...(ruf ? { rufe: [...rufe, ruf].slice(-MAX) } : {}) });
-    // 02.09.2026 — décision de Wilfrid, les 245 : retirer un Aushang GARDE ses
+    // 02.09.2026 — décision de Proprietaire, les 245 : retirer un Aushang GARDE ses
     // signatures (elles datent un fait) et écrit au Verlauf.
     //
     // ANCIENNE RÈGLE REMPLACÉE — l'en-tête disait « Supprimer une annonce
@@ -410,7 +410,7 @@ const _anschlaegeRepositoryRoh = {
   },
 
   /** Marquer une annonce lue par ce lecteur (idempotent). */
-  // 03.09.2026 — Q8, tranchée par Wilfrid : une LECTURE ne va pas au journal
+  // 03.09.2026 — Q8, tranchée par Proprietaire : une LECTURE ne va pas au journal
   // universel. Cet accusé est déjà daté par personne dans `state:anschlag_
   // lesungen` (c'est là que l'écran le lit, et que `loeschen` le compte) ;
   // le doubler au Verlauf écrirait une ligne par Aushang ouvert par chacun —

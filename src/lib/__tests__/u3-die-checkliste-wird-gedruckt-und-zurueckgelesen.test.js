@@ -176,7 +176,7 @@ describe("U3 chaîne · le PDF relu par pdfjs-dist", () => {
       "B.3 DOKUMENTATION", "B.4 MATERIAL", "PERSONAL-ANLAGE", "EINSATZDETAILS"]) {
       expect(lu.text, t).toContain(t);
     }
-    // 02.10.2026 · Wortlaut 336 — LA FEUILLE EST L'ORIGINAL DE WILFRID. Les
+    // 02.10.2026 · Wortlaut 336 — LA FEUILLE EST L'ORIGINAL DE PROPRIETAIRE. Les
     // colonnes sont donc les siennes, en capitales, telles que le vierge les
     // imprime — et non plus celles que la maison dessinait.
     for (const c of ["POSITION", "ANGABE", "NR. / STAND", "MATERIAL", "SOLL", "IST", "OK",
@@ -191,7 +191,7 @@ describe("U3 chaîne · le PDF relu par pdfjs-dist", () => {
     const a = await dokumentPdfAusgabe(gabarit, dok);
     expect(a.original).toBe("baustellen-checkliste");
     expect(a.formularSeiten, "les deux pages du formulaire").toBe(2);
-    // 08.10.2026 · Wortlaut 451 : l'original de Wilfrid, et rien après lui.
+    // 08.10.2026 · Wortlaut 451 : l'original de Proprietaire, et rien après lui.
     expect(a.beiblattSeiten, "aucune feuille annexe (Wortlaut 451)").toBe(0);
     expect(a.seiten).toBe(a.formularSeiten);
   });

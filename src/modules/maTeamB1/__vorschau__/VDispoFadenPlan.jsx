@@ -1,4 +1,4 @@
-// MA-13 · 09.11.2026 — LE CAS DE WILFRID, reproductible : le fil « Disposition · Allgemein » avec le
+// MA-13 · 09.11.2026 — LE CAS DE PROPRIETAIRE, reproductible : le fil « Disposition · Allgemein » avec le
 // PLAN DE SEMAINE que la Disposition envoie en texte brut, comme sur un téléphone — *gras*, _italique_,
 // ~barré~, des liens de carte entiers, une quarantaine de lignes d'un bloc. C'est l'écran qu'il a
 // photographié (« ça a l'air vraiment très très touffu »). Aucune donnée réelle : chantiers inventés,

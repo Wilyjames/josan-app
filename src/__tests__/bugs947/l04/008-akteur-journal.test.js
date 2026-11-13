@@ -12,7 +12,7 @@
 //       est interdit par src/modules/lohn/__tests__/
 //       agenten-nachspiel-lohn-konfig-akteur.test.js ② — « un acteur passe
 //       explicitement gagne toujours — c'est lui qui a clique » :
-//       session = « Wilfrid Nya », appel = « Anna Weber », attendu
+//       session = « Proprietaire », appel = « Anna Weber », attendu
 //       « Anna Weber ». Mesure (b) ci-dessous rejoue cette regle sur la
 //       porte universelle.
 //
@@ -52,15 +52,15 @@ describe("BUGS-947 L04 · 008 · l'auteur du journal, tel que la maison l'a tran
   });
 
   it("② un role passe comme auteur ne s'inscrit pas comme personne : il rejoint sa colonne", async () => {
-    setVerlaufAkteur({ name: "Wilfrid Nya", rolle: "Administrator" });
+    setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
     await logEreignis({ aktion: "l04_008_rolle", akteur: "Einsatzleitung" });
     const ev = await eintrag("l04_008_rolle");
-    expect(ev.akteur).toBe("Wilfrid Nya");
+    expect(ev.akteur).toBe("Proprietaire");
     expect(ev.rolle).toBe("Administrator");
   });
 
   it("③ REFUS (a) — un acteur nomme par l'appelant gagne sur l'acteur de session : c'est lui qui a clique", async () => {
-    setVerlaufAkteur({ name: "Wilfrid Nya", rolle: "Administrator" });
+    setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
     await logEreignis({ aktion: "l04_008_person", akteur: "Anna Weber" });
     expect((await eintrag("l04_008_person")).akteur).toBe("Anna Weber");
   });

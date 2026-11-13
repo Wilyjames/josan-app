@@ -15,7 +15,7 @@
 //     longueur ; le contenu reste dans le fil, son seul endroit.
 //   · `bloeckeVerschieben` se dit — c'est la seule ecriture du module qui
 //     puisse faire croire qu'un message a ete dit sur un AUTRE chantier.
-//   · `alsGelesen` ne se trace PAS : Q8, tranchee par Wilfrid. Prouve ici,
+//   · `alsGelesen` ne se trace PAS : Q8, tranchee par Proprietaire. Prouve ici,
 //     pas declare.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
@@ -26,7 +26,7 @@ import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);                    // DEMO ⇒ backend kv en memoire
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 afterEach(() => { setVerlaufAkteur(null); setDemo(false); });
 
@@ -89,7 +89,7 @@ describe("SPUR chat · senden laisse une trace", () => {
   it("n°159 · un envoi SANS auteur nomme retombe sur l'acteur de session, jamais sur « — »", async () => {
     await chatRepository.senden(FADEN, { text: "Anonymer Zuruf" });
     const e = (await verlaufListe("chat")).find((x) => x.aktion === "nachricht_gesendet");
-    expect(e.akteur, "un tiret s'est inscrit dans la colonne « qui »").toBe("Wilfrid");
+    expect(e.akteur, "un tiret s'est inscrit dans la colonne « qui »").toBe("Proprietaire");
     expect(e.rolle).toBe("Administrator");
   });
 
@@ -118,7 +118,7 @@ describe("SPUR chat · bloeckeVerschieben laisse une trace", () => {
 
     const e = (await verlaufListe("chat")).find((x) => x.aktion === "faeden_verschoben");
     expect(e, "le deplacement des fils est passe en silence").toBeTruthy();
-    expect(e.akteur).toBe("Wilfrid");
+    expect(e.akteur).toBe("Proprietaire");
     expect(e.rolle).toBe("Administrator");
     expect(e.ref).toBe(WOCHE);
     expect(e.details.abBi).toBe(1);

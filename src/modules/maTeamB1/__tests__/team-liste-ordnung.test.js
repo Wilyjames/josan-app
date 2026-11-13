@@ -1,4 +1,4 @@
-// 09.11.2026 · FIX-TEAM · ORDRE DE WILFRID (A 00:12Z) — la liste Team MA :
+// 09.11.2026 · FIX-TEAM · ORDRE DE PROPRIETAIRE (A 00:12Z) — la liste Team MA :
 //  ① d'abord le chat de SON chantier : les fils Baustelle en tête, même plus anciens qu'un autre fil ;
 //  ② puis ses autres conversations qui ont des messages, par dernier message ;
 //  ③ ENSUITE l'annuaire « Abteilungen » : la Disposition puis TOUTES les Abteilungen (même sans message), dans l'ordre des services.
@@ -17,7 +17,7 @@ const z = chatsZeilen({
 });
 const gezeigt = z.filter((r) => !r.archiviert && !r.leer).map((r) => r.titel);
 
-describe("Team MA · ordre de la liste (Wilfrid)", () => {
+describe("Team MA · ordre de la liste (Proprietaire)", () => {
   it("① le chantier en tête, même s'il est plus ancien", () => { expect(gezeigt[0]).toBe("Kaiserslautern Hbf"); });
   it("② puis les conversations par dernier message ; les fils vides ne sont pas des conversations", () => {
     expect(gezeigt).toEqual(["Kaiserslautern Hbf", "Kraftstoff", "Alle Mitarbeiter", "Disposition"]);

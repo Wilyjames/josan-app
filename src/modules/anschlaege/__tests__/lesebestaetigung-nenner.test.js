@@ -2,7 +2,7 @@
 //  Test final 11.08 · DÉFAUT n°61 — L'ACCUSÉ DE LECTURE NE POUVAIT PAS DIRE
 //  « SUR COMBIEN ».
 //
-//  Wilfrid, à l'écran : « le Lesebestätigung est obsolète ». Il l'était, et
+//  Proprietaire, à l'écran : « le Lesebestätigung est obsolète ». Il l'était, et
 //  pour une raison précise : le dénominateur testait un TABLEAU
 //
 //      zielgruppe === "alle" || (Array.isArray(z) && z.includes("mitarbeiter"))

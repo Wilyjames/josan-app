@@ -34,7 +34,7 @@ modifiés non commités dans l'arbre :
   src/__tests__/agenten-fix-instrument-k1925-k1928-2026-09-04.test.js
   src/__tests__/agenten-fix-instrument-k1928-daumen-ohne-ziel.test.js
 
-FICHIERS DE WILFRID, jamais touchés par le chantier : .claude/launch.json,
+FICHIERS DE PROPRIETAIRE, jamais touchés par le chantier : .claude/launch.json,
 package.json, package-lock.json, capacitor.config.json, la Stellungnahme.
 
 L'ORDRE DU CHANTIER : ① le Greffier (cette page) · ② la pré-phase
@@ -46,7 +46,7 @@ mesure, 245 défauts rapportés dont 112 graves (73 CONFIRMÉS, registre
 K-1452..K-1524 ; 39 réfutés) ; le dossier des règles K-1525 est CLOS par
 K-1542 ; 45 agents en ont réparé 194 et refusé 37 faute de producteur
 (bancs devenus SAINS) ; puis 42 agents, un par banc : 146 preuves
-réparées, 39 saines, 13 laissées debout, 31 questions de règle. Wilfrid a
+réparées, 39 saines, 13 laissées debout, 31 questions de règle. Proprietaire a
 répondu EN BLOC et 15 agents ont posé les 31 règles le matin du 03.09
 (migrations 20260903031700 / 090000 / 091000 / 092000, garde à 57, empreinte
 des droits e1334423811b). Détail : AGENTEN-BILAN-2026-09-02.md,
@@ -84,7 +84,7 @@ VII/VIII du dossier AVANT de jouer une rubrique. Les 31 règles sont
 POSÉES — une sonde qui mesure encore la règle d'hier ne rapporte pas un
 défaut, elle rapporte son propre retard.
 
-LES CINQ DÉCISIONS DE DOCTRINE de Wilfrid (concept, ch. 15) restent
+LES CINQ DÉCISIONS DE DOCTRINE de Proprietaire (concept, ch. 15) restent
 ouvertes, sans urgence : liste blanche de l'Exécuteur, fréquences de la
 Beweisrunde, horizon de la Morgenlage, environnement d'essai jetable,
 approbation du référentiel de l'Œil (posée le 28.08, à confirmer).

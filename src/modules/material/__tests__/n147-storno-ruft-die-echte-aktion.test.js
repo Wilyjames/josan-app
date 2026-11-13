@@ -11,7 +11,7 @@
 //
 //    Stock : rendu (4 im Lager). Journal, ligne d'origine, HTML relevé :
 //        <b>einsatzbereit</b> · P-TEST46 — Ausgabe zum Stornieren
-//        <span class="fns"> · erfasst von wilfried_r@yahoo.fr</span>
+//        <span class="fns"> · erfasst von ma-4@example.invalid</span>
 //    AUCUN marqueur. L'Ausgabe annulée se lit comme une Ausgabe valide.
 //
 //  CAUSE, famille (iii) — LE DÉCLENCHEUR MANQUANT.
@@ -149,7 +149,7 @@ describe("n°147 · ce que l'action métier garantit, et qui devient enfin attei
   });
 
   it("⑨ et l'écran peut l'afficher : le chip existe déjà", () => {
-    // 06.09.2026 (Wilfrid : « storniert ne se voit pas bien ») — le jeton a quitte la colonne
+    // 06.09.2026 (Proprietaire : « storniert ne se voit pas bien ») — le jeton a quitte la colonne
     // Dokumentation pour la colonne AKTION et porte son nom (`mv-storno` rouge plein, `mv-fehl`
     // ambre) ; le chip existe toujours — RESSERRE ici, jamais desarme.
     expect(VERF).toMatch(/\{b\.storniert && <span className="wchip red mv-storno"/);

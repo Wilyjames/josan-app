@@ -296,7 +296,7 @@ describe("④ S97/KONF2 · la file se garnit au SECOND geste — et jamais ne re
     expect(z.warum).toMatch(/automatisch zusammengeführt/);
     expect(z.wann, "et QUAND").toBeTruthy();
 
-    // `repariert[5]` RELU LE 22.10 (Wilfrid : « tout automatiquement, sans
+    // `repariert[5]` RELU LE 22.10 (Proprietaire : « tout automatiquement, sans
     // OK »). Le rejeu ne renvoie pas la valeur refusée TELLE QUELLE : il relit
     // le serveur et fusionne. Ici, le même champ des deux côtés : la saisie de
     // Marlène, faite APRÈS celle de Krzysztof, gagne (doctrine B), et la valeur

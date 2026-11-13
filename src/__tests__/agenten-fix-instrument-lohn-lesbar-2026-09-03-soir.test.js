@@ -37,9 +37,9 @@ const PROBEN = join(RACINE, "scripts/v10/schirm/proben");
 // Les entrees du Verlauf, telles que la sonde les a LUES a l'ecran le
 // 03.09 a 20:25 (assertion « une entrée grundlohn geaendert existe »).
 const ENTREES_LUES = [
-  { aktion: "Grundlohn geändert", meta: "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18", zeit: "03.09.2026, 20:25", bezug: "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h" },
-  { aktion: "Grundlohn geändert", meta: "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n18 → 17", zeit: "03.09.2026, 18:17", bezug: "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h" },
-  { aktion: "Grundlohn geändert", meta: "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n17 → 18", zeit: "03.09.2026, 18:17", bezug: "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h" },
+  { aktion: "Grundlohn geändert", meta: "👤 ma-4@example.invalid · Administrator\n17 → 18", zeit: "03.09.2026, 20:25", bezug: "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h" },
+  { aktion: "Grundlohn geändert", meta: "👤 ma-4@example.invalid · Lohnbuchhaltung\n18 → 17", zeit: "03.09.2026, 18:17", bezug: "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h" },
+  { aktion: "Grundlohn geändert", meta: "👤 ma-4@example.invalid · Lohnbuchhaltung\n17 → 18", zeit: "03.09.2026, 18:17", bezug: "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h" },
 ];
 
 describe("K-1397 · le motif du Verlauf ne peut plus rater l'umlaut", () => {

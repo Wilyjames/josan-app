@@ -22,7 +22,7 @@
   },
   "eingabe": {
    "monat": "2026-11",
-   "akteur": "Wilfrid Nya",
+   "akteur": "Proprietaire",
    "drole": "master"
   },
   "erwartet": {
@@ -34,7 +34,7 @@
     }
    ]
   },
-  "text": "Wilfrid Nya : l'archivage du mois pour TOUTES les Abteilungen (chaque livre produit et archivé pour lui-même), nommant celles qui échouent (dokumentationRepository.monatArchivieren), passage du geste"
+  "text": "Proprietaire : l'archivage du mois pour TOUTES les Abteilungen (chaque livre produit et archivé pour lui-même), nommant celles qui échouent (dokumentationRepository.monatArchivieren), passage du geste"
  },
  "varianten": [
   {

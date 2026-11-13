@@ -134,7 +134,7 @@ export const siehtBueroPersonal = (drole) => BUERO_PERSONAL_ROLLEN.includes(Stri
 // Die FICHE — zwei Türen, EINE Regel, dieselbe wie am Server (Feldprojektion
 // app:stammdaten, 20261028020400 + 20261030150000) :
 //   · `mitarbeiter.write` (Stammdaten-Tür) — jede Fiche, wie bisher ;
-//   · `lohn.write` (ordre Wilfrid 28.10 « oui, même au lohn ») — eine Fiche
+//   · `lohn.write` (ordre Proprietaire 28.10 « oui, même au lohn ») — eine Fiche
 //     ANLEGEN, die als Büro entsteht ; eine Fiche ÄNDERN, die schon Büro ist ;
 //     den Einsatzbereich JEDER Fiche umstellen — sonst nichts an Baustellen-Fiches.
 export const ficheRechtVoll = (drole) => !!drole && drole !== "mitarbeiter"

@@ -63,7 +63,7 @@ export function maFahrtAm(fahrten, maIdOderName, datum) {
 //  conception, pas de calcul : la clause 269 ④ parle de celui qui CONDUIT
 //  (« un Mitarbeiter ne conduit pas du lundi au dimanche »), et un passager
 //  ne conduit pas. Elle rend donc le FAIT — combien de jours comme passager —
-//  et laisse le signal décider ; la question est posée à Wilfrid.
+//  et laisse le signal décider ; la question est posée à Proprietaire.
 // ------------------------------------------------------------
 /**
  * Le rôle d'un homme sur une liste de jours : conducteur, passager, ou ni
@@ -758,7 +758,7 @@ export function fuehrerscheinPruefen(fahrerId, fuehrerscheine, datumIso) {
     throw new Error(`Kein Fahrer mit abgelaufenem Führerschein — ${st.label}`);
   // ------------------------------------------------------------
   //  n°347 — L'ABSENT REFUSE COMME LE PÉRIMÉ (Wortlaut 170, décision de
-  //  Wilfrid du 26.08 : « Q16)a », qui CONFIRME sa décision du 07.08,
+  //  Proprietaire du 26.08 : « Q16)a », qui CONFIRME sa décision du 07.08,
   //  JOSAN-P1-033 : « pas de Zuordnung sans permis valable »).
   //
   //  La doctrine d'avant (« fehlt : on le DIT, on ne condamne pas ») est
@@ -794,7 +794,7 @@ export function ersparnisRechnen({ kmReferenz, kmFahrgemeinschaft, regeln } = {}
   const km = Math.max(0, kmReferenz - kmFahrgemeinschaft);
   // « Les euros sont calculés sur des litres que l'écran n'affiche pas —
   // l'argent arrondi à deux endroits » — Q25, 02.09.2026, agents ; règle
-  // retenue par Wilfrid : bug franc, on répare.
+  // retenue par Proprietaire : bug franc, on répare.
   // Les litres SORTAIENT arrondis au dixième (R1) pendant que les euros
   // partaient de la valeur non arrondie : 8,6 L affichés × 1,80 €/L = 15,48 €
   // alors que l'app annonçait 15,45 €. Trois centimes qu'on ne peut pas
@@ -1148,7 +1148,7 @@ export function fgAnalyse({
           // intégrée définitivement (le repository refuse de la valider).
           simulation: alle.some((p) => p.unbestaetigt),
           // ============================================================
-          //  05.09.2026 — DÉCISION n°12 DE WILFRID (S47) : « Depuis le
+          //  05.09.2026 — DÉCISION n°12 DE PROPRIETAIRE (S47) : « Depuis le
           //  départ réel du conducteur (95,6 km), détour compté ET
           //  AFFICHÉ. » Le trajet sortait déjà (`kmFahrgemeinschaft`,
           //  dans `ersparnis`) ; LE DÉTOUR, LUI, MOURAIT ICI. `gesamtUmweg`
