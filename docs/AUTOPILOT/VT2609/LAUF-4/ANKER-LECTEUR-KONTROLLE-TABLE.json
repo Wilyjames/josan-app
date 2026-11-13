@@ -2419,17 +2419,17 @@
   "a_lire": "0 noms / 0 citation — le lot est a 100 % de decide (les deux noms arrives au train 3 sont decides par leurs porteurs, O6 et lot C).",
   "retrait_k4": "K4 a retire 243 citations « sans ecran » PAR CITATION (tete 7ae787d45) : objekt 228, material-mitarbeiter-entfernt 8, master-personalakte-trennen 7. La relecture du 14.10 au soir, qui lit aussi le `ort` de chaque citation, en trouve SEPT de plus chez objekt (Unterkunft › Vertraege & Zahlungen, « aucun bouton n'appelle cette porte ») : 235 sans ecran et non 228. Les 30 qui restent a objekt nomment un vrai chemin et passent a « ancre a poser »."
  },
- "erzeugtAm": "2026-11-13T10:41:44.312Z",
- "gesten": 7938,
+ "erzeugtAm": "2026-11-13T15:28:28.476Z",
+ "gesten": 7937,
  "releve": 4596,
  "noms": 56,
- "citations": 549,
+ "citations": 548,
  "parProposition": {
   "resolu": 45,
   "ancre-a-poser": 11
  },
  "citationsParProposition": {
-  "resolu": 389,
+  "resolu": 388,
   "ancre-a-poser": 160
  },
  "zeilen": [
@@ -23335,134 +23335,6 @@
    ]
   },
   {
-   "nom": "unbest",
-   "n": 7,
-   "lots": [
-    "kontrolle"
-   ],
-   "valeurs": [],
-   "zustands": [],
-   "estFiche": false,
-   "fiche": null,
-   "ecrans": [
-    {
-     "schirm": "unbest",
-     "n": 7,
-     "ohneOrt": 0,
-     "art": "sicht",
-     "id": "unbest",
-     "wurzeln": [
-      "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
-      "src/legacy/App.jsx#WeekPicker",
-      "src/legacy/App.jsx#BestaetigungsStand",
-      "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
-      "src/legacy/App.jsx#KeineWoche"
-     ],
-     "fichiers": [
-      "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
-      "src/legacy/App.jsx",
-      "src/modules/suche/SucheKopf.jsx",
-      "src/modules/gemeinsam/JosanWahl.jsx",
-      "src/modules/bestaetigung/components/AblehnungKorrigieren.jsx",
-      "src/modules/gemeinsam/ModulSuche.jsx",
-      "src/components/LeseFehler.jsx"
-     ],
-     "ancres": [
-      ".blatt@src/modules/gemeinsam/JosanWahl.jsx:217[ausdruck]",
-      "bestaetigung.abgelehnte@src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:790",
-      "bestaetigung.ablehnung-korrigieren@src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:71",
-      "bestaetigung.entschieden@src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:817",
-      "bestaetigung.fall-erledigt@src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:876",
-      "bestaetigung.fall@src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:870",
-      "bestaetigung.personen@src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:803",
-      "bestaetigung.rueck-validieren@src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:857",
-      "bestaetigung.rueck-verwerfen@src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:858",
-      "bestaetigung.rueck-zuruecknehmen@src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:828",
-      "bestaetigung.rueckmeldung@src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:846",
-      "einsatzleiter-plan-semaine-naviguer@src/legacy/App.jsx:3409",
-      "einsatzleiter-unbest-board-lecture@src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:575",
-      "einsatzleiter-unbest-erinnern@src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:581",
-      "einsatzleiter-unbest-rueckmeldung-erfassen@src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:691",
-      "ub-erst-senden@src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:679"
-     ]
-    }
-   ],
-   "citations": [
-    {
-     "geste": "2026-11-29|einsatzleiter|recht-entzogen|rueckRepository.zuruecknehmen#kontrolle",
-     "tag": "2026-11-29",
-     "lot": "kontrolle",
-     "profil": "einsatzleiter",
-     "schirm": "unbest",
-     "ort": "Bestätigungen › Entschieden › ↩ Rückgängig"
-    },
-    {
-     "geste": "2026-11-29|einsatzleiter|ohne-grund|rueckRepository.zuruecknehmen#kontrolle",
-     "tag": "2026-11-29",
-     "lot": "kontrolle",
-     "profil": "einsatzleiter",
-     "schirm": "unbest",
-     "ort": "Bestätigungen › Entschieden › ↩ Rückgängig"
-    },
-    {
-     "geste": "2026-11-29|einsatzleiter|passage|rueckRepository.zuruecknehmen#kontrolle",
-     "tag": "2026-11-29",
-     "lot": "kontrolle",
-     "profil": "einsatzleiter",
-     "schirm": "unbest",
-     "ort": "Bestätigungen › Entschieden › ↩ Rückgängig"
-    },
-    {
-     "geste": "2026-11-29|lohn|falscher-akteur|rueckRepository.zuruecknehmen#kontrolle",
-     "tag": "2026-11-29",
-     "lot": "kontrolle",
-     "profil": "lohn",
-     "schirm": "unbest",
-     "ort": "Bestätigungen › Entschieden › ↩ Rückgängig"
-    },
-    {
-     "geste": "2026-11-29|gf|veraltet|rueckRepository.zuruecknehmen#kontrolle",
-     "tag": "2026-11-29",
-     "lot": "kontrolle",
-     "profil": "einsatzleiter",
-     "schirm": "unbest",
-     "ort": "Bestätigungen › Entschieden › ↩ Rückgängig"
-    },
-    {
-     "geste": "2026-11-29|gf|veraltet|rueckRepository.zuruecknehmen#kontrolle",
-     "tag": "2026-11-29",
-     "lot": "kontrolle",
-     "profil": "gf",
-     "schirm": "unbest",
-     "ort": "Bestätigungen › Entschieden › ↩ Rückgängig"
-    },
-    {
-     "geste": "2026-12-03|einsatzleiter|monat-zu|rueckRepository.zuruecknehmen#kontrolle",
-     "tag": "2026-12-03",
-     "lot": "kontrolle",
-     "profil": "einsatzleiter",
-     "schirm": "unbest",
-     "ort": "Bestätigungen › Entschieden › ↩ Rückgängig"
-    }
-   ],
-   "proposition": "resolu",
-   "anker": [
-    "einsatzleiter-unbest-board-lecture"
-   ],
-   "motif": "MEME FAMILLE QUE LES TREIZE AUTRES — le nom est l'id de la vue ou il est lu, et il ne lit aucune valeur : il affirme que l'ecran est affiche. MAIS CELUI-CI N'A RIEN A POSER : la racine de `UnbestaetigtBoard` porte deja une ancre inconditionnelle, `<section className=\"sec\" data-anker=\"einsatzleiter-unbest-board-lecture\">` (UnbestaetigtBoard.jsx:445), rendue des que l'ecran l'est. On ne pose pas ce qui existe : le lecteur a deja de quoi affirmer que l'ecran est la.",
-   "vocabulaire": "nom-de-vue",
-   "sansEcran": 0,
-   "surEcranReel": 7,
-   "preuveVerifiee": [
-    {
-     "anker": "einsatzleiter-unbest-board-lecture",
-     "quelle": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:575",
-     "wie": "attribut",
-     "par": "relevé"
-    }
-   ]
-  },
-  {
    "nom": "unterkunft-aendern",
    "n": 7,
    "lots": [
@@ -30986,6 +30858,126 @@
    "vocabulaire": "fiche",
    "sansEcran": 0,
    "surEcranReel": 6
+  },
+  {
+   "nom": "unbest",
+   "n": 6,
+   "lots": [
+    "kontrolle"
+   ],
+   "valeurs": [],
+   "zustands": [],
+   "estFiche": false,
+   "fiche": null,
+   "ecrans": [
+    {
+     "schirm": "unbest",
+     "n": 6,
+     "ohneOrt": 0,
+     "art": "sicht",
+     "id": "unbest",
+     "wurzeln": [
+      "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
+      "src/legacy/App.jsx#WeekPicker",
+      "src/legacy/App.jsx#BestaetigungsStand",
+      "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
+      "src/legacy/App.jsx#KeineWoche"
+     ],
+     "fichiers": [
+      "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
+      "src/legacy/App.jsx",
+      "src/modules/suche/SucheKopf.jsx",
+      "src/modules/gemeinsam/JosanWahl.jsx",
+      "src/modules/bestaetigung/components/AblehnungKorrigieren.jsx",
+      "src/modules/gemeinsam/ModulSuche.jsx",
+      "src/components/LeseFehler.jsx"
+     ],
+     "ancres": [
+      ".blatt@src/modules/gemeinsam/JosanWahl.jsx:217[ausdruck]",
+      "bestaetigung.abgelehnte@src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:790",
+      "bestaetigung.ablehnung-korrigieren@src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:71",
+      "bestaetigung.entschieden@src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:817",
+      "bestaetigung.fall-erledigt@src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:876",
+      "bestaetigung.fall@src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:870",
+      "bestaetigung.personen@src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:803",
+      "bestaetigung.rueck-validieren@src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:857",
+      "bestaetigung.rueck-verwerfen@src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:858",
+      "bestaetigung.rueck-zuruecknehmen@src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:828",
+      "bestaetigung.rueckmeldung@src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:846",
+      "einsatzleiter-plan-semaine-naviguer@src/legacy/App.jsx:3409",
+      "einsatzleiter-unbest-board-lecture@src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:575",
+      "einsatzleiter-unbest-erinnern@src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:581",
+      "einsatzleiter-unbest-rueckmeldung-erfassen@src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:691",
+      "ub-erst-senden@src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:679"
+     ]
+    }
+   ],
+   "citations": [
+    {
+     "geste": "2026-11-29|einsatzleiter|recht-entzogen|rueckRepository.zuruecknehmen#kontrolle",
+     "tag": "2026-11-29",
+     "lot": "kontrolle",
+     "profil": "einsatzleiter",
+     "schirm": "unbest",
+     "ort": "Bestätigungen › Entschieden › ↩ Rückgängig"
+    },
+    {
+     "geste": "2026-11-29|einsatzleiter|ohne-grund|rueckRepository.zuruecknehmen#kontrolle",
+     "tag": "2026-11-29",
+     "lot": "kontrolle",
+     "profil": "einsatzleiter",
+     "schirm": "unbest",
+     "ort": "Bestätigungen › Entschieden › ↩ Rückgängig"
+    },
+    {
+     "geste": "2026-11-29|einsatzleiter|passage|rueckRepository.zuruecknehmen#kontrolle",
+     "tag": "2026-11-29",
+     "lot": "kontrolle",
+     "profil": "einsatzleiter",
+     "schirm": "unbest",
+     "ort": "Bestätigungen › Entschieden › ↩ Rückgängig"
+    },
+    {
+     "geste": "2026-11-29|lohn|falscher-akteur|rueckRepository.zuruecknehmen#kontrolle",
+     "tag": "2026-11-29",
+     "lot": "kontrolle",
+     "profil": "lohn",
+     "schirm": "unbest",
+     "ort": "Bestätigungen › Entschieden › ↩ Rückgängig"
+    },
+    {
+     "geste": "2026-11-29|gf|veraltet|rueckRepository.zuruecknehmen#kontrolle",
+     "tag": "2026-11-29",
+     "lot": "kontrolle",
+     "profil": "einsatzleiter",
+     "schirm": "unbest",
+     "ort": "Bestätigungen › Entschieden › ↩ Rückgängig"
+    },
+    {
+     "geste": "2026-11-29|gf|veraltet|rueckRepository.zuruecknehmen#kontrolle",
+     "tag": "2026-11-29",
+     "lot": "kontrolle",
+     "profil": "gf",
+     "schirm": "unbest",
+     "ort": "Bestätigungen › Entschieden › ↩ Rückgängig"
+    }
+   ],
+   "proposition": "resolu",
+   "anker": [
+    "einsatzleiter-unbest-board-lecture"
+   ],
+   "motif": "MEME FAMILLE QUE LES TREIZE AUTRES — le nom est l'id de la vue ou il est lu, et il ne lit aucune valeur : il affirme que l'ecran est affiche. MAIS CELUI-CI N'A RIEN A POSER : la racine de `UnbestaetigtBoard` porte deja une ancre inconditionnelle, `<section className=\"sec\" data-anker=\"einsatzleiter-unbest-board-lecture\">` (UnbestaetigtBoard.jsx:445), rendue des que l'ecran l'est. On ne pose pas ce qui existe : le lecteur a deja de quoi affirmer que l'ecran est la.",
+   "vocabulaire": "nom-de-vue",
+   "sansEcran": 0,
+   "surEcranReel": 6,
+   "preuveVerifiee": [
+    {
+     "anker": "einsatzleiter-unbest-board-lecture",
+     "quelle": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:575",
+     "wie": "attribut",
+     "par": "relevé"
+    }
+   ]
   },
   {
    "nom": "unterkunft-anlegen",
