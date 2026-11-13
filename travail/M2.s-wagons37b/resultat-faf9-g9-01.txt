@@ -1,0 +1,3 @@
+tentatives sortantes : 0
+fichiers 1278 tests ok 3217 ko 1 fichiers rouges 1
+ROUGE src/__tests__/v10.ein-wort-bricht-nicht-in-der-mitte.test.js :: aucune règle de mots ne coupe n'importe où les seules règles en « anywhere » sont les douze qui portent un jeton insécable
