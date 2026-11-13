@@ -31,7 +31,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 23 | M2.nav37b | 3 | M2.a2-plan (…u7bx) | 6e7638722d ou 8c9bbb7c25 (…5l6z, doc seule) | 370 | b74a6bdf | travail/nav37/listes/a2plan.txt |
 | 24 | M2.nav37c | 3 | M2.a2-sql (…wqyx) | c8fb207d7a | 63 | 58570c02 | travail/nav37/listes/a2sql.txt | **FAIT 06:02Z**
 | 25 | M2.nav37 | 3 | M3.qmpost37 (…0lad) | 3767d5a0e4 (…igtp) | 65 | f4ce75fb | travail/nav37/listes/t35.txt |
-| 26 | M2.nav37b | 3 | M3.css37 (…chsd → …tfpo) | 89f3207a25 | 231 (…k1qv, liste blanche) | fcfaf819 | travail/nav37/listes/t28.txt |
+| 26 | M2.nav37b | 3 | M3.css37b T28 (…koto, remplace chsd/tfpo/k1qv) | 03598822a5 | 315 | 52cbff9c | travail/nav37/listes/t28.txt |
 | 27 | M2.nav37c | 3 | M3.metier37 (…jhvk) | 3ea5badb9f (…m4iw) | 41 | 6faadcf1 | travail/nav37/listes/t34.txt | **FAIT 06:28Z**
 | 28 | M2.nav37 | 3 | M3.qmpost37 (…v3rh) | 1dade023c2 (…za4r) | 64 | 825a4404 | travail/nav37/listes/t39.txt | + GRIS : travail/nav37/listes/t39gris.txt (784, md5 1d539e05, …83zx) joué en passe 61
 | 29 | M2.nav37b | 3 | M2.a2-durch (…k4gy) | d82e2d16c8 | 492 | 20cd5e8f | travail/nav37/listes/a2durch.txt |
@@ -65,6 +65,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 59 | M2.nav37b | 3 | M3.metier37 T45 (…lvi8) | c87c1ca2e8 | 54 (A 49 ∪ B 54) | e5a5f285 | travail/nav37/listes/t45.txt |
 | 60 | M2.nav37c | 3 | M3.tuto37 T46 (…gtno) | c936d7721f | 83 | voir liste | travail/nav37/listes/t46.txt |
 | 61 | M2.nav37 | 3 | M3.qmpost37 T39 gris (…83zx) | 1dade023c2 | 784 | 1d539e05 | travail/nav37/listes/t39gris.txt |
+| 62 | M2.nav37b | 3 | M3.rejeu37 L10 W10-glocke (…l5y9) | 7f9a9c3ca1 | 240 | voir liste | travail/nav37/listes/l10.txt |
 
 En attente : W9-37 @67a8f1ccff et W11-37 @af5d7aff74 (listes demandées à M3.css-finir, …0tjc) → passes 33 (W9, nav37) et 34 (W11, nav37b) quand elles arrivent. Toute demande neuve : ajoutée en bas, numéro suivant.
 État : passes 1 et 32 FAITES par M2.nav37 ; passe 9 (ba-18) EN COURS chez M2.nav37. Exceptions au partage : 9 et 32 sont à M2.nav37 (elles étaient déjà lancées). Chaque porteur écrit « FAIT hh:mmZ » dans sa ligne quand le RENDU est parti.
