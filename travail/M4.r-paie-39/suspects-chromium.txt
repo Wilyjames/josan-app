@@ -1,0 +1,10 @@
+src/__tests__/agenten-fix-instrument-schirm-2026-09-03-soir.test.js
+src/__tests__/agenten-responsive-legacy-dispo.test.jsx
+src/__tests__/messung-v10-k1802-p5-sans-profil.test.js
+src/__tests__/n411-das-kreuz-der-modale-unter-dem-daumen.test.js
+src/__tests__/seiten-abdeckung.test.js
+src/__tests__/sim5-o8-feuille-six-langues.test.js
+src/__tests__/v10.daumen-misst-was-der-finger-trifft.test.js
+src/__tests__/v10.ecluse-navigateur.test.js
+src/__tests__/v10.moteur.test.js
+src/modules/antraege/__tests__/agenten-responsive-kommunikation.test.jsx
