@@ -22,7 +22,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 14 | M2.nav37b | 3 | M2.s-wagons37a (…jfzu) | 588f00b69f (…kszm : les 237 sur la tête neuve) | 237 | 628decf6 | travail/nav37/listes/w37a.txt | **FAIT 07:40Z** (234/237, ④ p086 = ee18, p029 charge)
 | 15 | M2.nav37c | 3 | M1.ba-21 (…ugto) | 2fc7d0d5d7 (…rdlk) | 65 | 71f44ff2 | travail/nav37/listes/t05.txt | **FAIT 05:42Z** v2 @2fc7d0d5d7 **FAIT 06:56Z**
 | 16 | M2.nav37 | 3 | M1.ba-21 (…ugto) | 7b5ec4de38 (…rdlk) | 67 | e91a8d9e | travail/nav37/listes/t09.txt | **FAIT 07:23Z**
-| 17 | M2.nav37b | 3 | M2.a2-modules (…aexq) | a84ff0137c | 48 | 30518ba7 | travail/nav37/listes/a2mod.txt |
+| 17 | M2.nav37b | 3 | M2.a2-modules (…aexq) | a84ff0137c | 48 | 30518ba7 | travail/nav37/listes/a2mod.txt | **FAIT 07:43Z** (46/48, p086 = ee18, h2bis-tour7 charge)
 | 18 | M2.nav37c | 3 | M1.ba-23 T51 v2 (…24pu, remplace yayx) | 07f3065b64 | 281 | 37a4447e | travail/nav37/listes/t51.txt (rouge connu : comparer le MESSAGE à ee18) | **FAIT 06:25Z**
 | 19 | M2.nav37 | 3 | M2.s-secu37 (…ufyd) | 28120c988c | 49 | ee977f56 | travail/nav37/listes/t24.txt | **FAIT 07:30Z**
 | 20 | M2.nav37b | 3 | M2.s-droits37 (…kdr5 + …0sua + …fhg4) | 6a9f4dd36f | 246 | 52c8cda3 | travail/nav37/listes/droits.txt |
