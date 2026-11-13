@@ -22,7 +22,7 @@ const SKRIPT = path.join("src", "__tests__", "allumage-37-rendu", "rendu-37.mjs"
 const SCHL = process.env.SICHT_SCHL || "verwaltung:kosten_archiviert=an,material:stueck_familien=an,kraftstoff:ma_nachtraeglich=ein,ma:arbeitsunfall=an,arbeitsunfall:foto_nur_verbandbuch=an,verlauf:archiv_tabelle=an,plan.sperre_serveur=ein,plansperre.je_funktion=ein";
 const NR = process.env.SICHT_NR ? process.env.SICHT_NR.split(",").map((x) => x.trim()).filter(Boolean) : ["303", "318", "314", "313", "313-verbandbuch", "324", "310", "321"];
 // élément de la clé : true = présent sous EIN, false = disparu sous EIN (lu dans SCHIRME de rendu-37.mjs ; 318, 310 : pas d élément propre).
-const ZEICHEN = { "303": true, "313": true, "313-verbandbuch": true, "314": true, "324": true, "321": false };
+const ZEICHEN = { "303": true, "313": true, "313-verbandbuch": true, "314": true, "324": true, "321": false, "K15-leitstand": true, "K15-ma": true };
 const MATRIX = [[390, false], [390, true], [1440, false], [1440, true]];
 const lauf = (args) => {
   const aus = execFileSync(process.execPath, [SKRIPT, "--dist", DIST, "--bilder", BILDER, "--nur", NR.join(","), "--schluessel", SCHL, ...(process.env.SICHT_WELT === "1" ? ["--welt-cles"] : []), ...args],
