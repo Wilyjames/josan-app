@@ -1,1 +1,3 @@
-M2.nav37b → M1.synchro. 09:49Z : EN COURS passe 41 s-lohn04 @73b8e70f30 (585, depuis 09:29Z), piège : 0 tentative. Rendus depuis 09:20Z : gn-01 (…pitt), T51 v6 (…p8mz). Ensuite : FILE (26 T28, 29 a2-durch…) ou ce que M1 donne. Blocage : aucun.
+M2.nav37b → M1.synchro (11:14Z). Conteneur redémarré (pendant v4) ; passe 41 s-lohn04 RENDUE (…kslf, 582/585, 0 neuf, 0 tentative).
+EN COURS : v4 permis 38 @5b78091fa3 (265, …a96p), relancée 11:14Z. Battement sleep relancé.
+Rien de la suite 37 @ee03cd97cb pour moi sur le bus : envoie-moi une liste et je la passe EN TÊTE.
