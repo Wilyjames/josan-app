@@ -297,6 +297,18 @@ async function geste(page, titel, pi, name) {
     await warten(500);
   }
   r.refus = await page.evaluate((s) => { const x = document.querySelector(`${s} [data-anker="k2-gemeldet-refus"]`); return x ? (x.textContent || "").trim() : ""; }, sel);
+  // M1 12:56Z : le motif sous le champ doit être visible à 390 px, sans débordement, et lu (aria-live / role status|alert)
+  // ou rattaché au champ par aria-describedby.
+  r.refusA11y = await page.evaluate((s) => {
+    const x = document.querySelector(`${s} [data-anker="k2-gemeldet-refus"]`); if (!x) return null;
+    const f = document.querySelector(`${s} [data-anker="k2-gemeldet-feld"]`) || document.querySelector(`${s} input`);
+    const b = x.getBoundingClientRect(); const cs = getComputedStyle(x);
+    const desc = f ? (f.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean) : [];
+    return { role: x.getAttribute("role"), ariaLive: x.getAttribute("aria-live") || (x.closest("[aria-live]") || { getAttribute: () => null }).getAttribute("aria-live"),
+      describedby: !!(x.id && desc.includes(x.id)),
+      sichtbar: b.width > 0 && b.height > 0 && cs.visibility !== "hidden" && cs.display !== "none" && Number(cs.opacity) > 0,
+      links: Math.round(b.left), rechts: Math.round(b.right), sicht: window.innerWidth, ueberlauf: x.scrollWidth > x.clientWidth + 1 };
+  }, sel);
   r.wertNach = await feld.inputValue().catch(() => null);
   // « à la cellule » = le toast de setP, émis dans le même rendu que la touche (≤ 150 ms) ; celui de la porte de T37
   // au dépôt (planung.js l.847, import dynamique + aller serveur) vient après. Seuil relevé, à confirmer au 1er passage.

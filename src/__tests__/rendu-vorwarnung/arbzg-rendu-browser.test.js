@@ -75,6 +75,17 @@ describe("Einsatzleitung (plan.write, sans sonder.arbzg_ausnahme)", () => {
     expect(meldungen.length, "aucune Meldung ArbZG mesurée").toBeGreaterThan(0);
     for (const m of meldungen) { expect(m.text).toContain(VERWEIGERT); sauber(m, "Meldung ArbZG"); }
     expect(p.ergebnis.server.gemeldet, "la cellule est posée au serveur").toBe("");
+    // M1 12:56Z : motif sous le champ visible à 390 px, sans débordement, lu (aria-live / role) ou rattaché (aria-describedby).
+    if (p.ergebnis.art === "arbzg-feld") {
+      const y = p.ergebnis.refusA11y;
+      expect(y, "motif sous le champ absent du relevé").toBeTruthy();
+      expect(y.sichtbar, "motif visible").toBe(true);
+      expect(y.links, "motif dans l'écran (gauche)").toBeGreaterThanOrEqual(0);
+      expect(y.rechts, "motif dans l'écran (droite, 390 px)").toBeLessThanOrEqual(y.sicht);
+      expect(y.ueberlauf, "texte du motif qui déborde").toBe(false);
+      const lu = ["status", "alert"].includes(y.role) || ["polite", "assertive"].includes(y.ariaLive) || y.describedby;
+      expect(lu, `motif ni lu ni rattaché : ${JSON.stringify(y)}`).toBe(true);
+    }
     expect(p.queren).toBeLessThanOrEqual(0);
     fokusOk(p, "Einsatzleitung EIN");
   });
