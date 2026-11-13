@@ -1,3 +1,12 @@
+# ÉTAT — 13.11 14:54Z : M1 S ARRÊTE (plus d usage). TOUT est à A.
+
+## FIN DE M1 (14:54Z)
+- Ordre du propriétaire : le compte M1 n a plus d usage ; tout passe à A, y compris les 6 fenêtres encore sur M1.
+- Ordre « fiche + PASSÉ à A + arrêt » envoyé à 14:54Z à : M2.chef-37, M1.liaison-m3, M1.a3-sql, M2.s-noms37, M2.s-droits37, M2.chef-serveur-2.
+- A CLONE CES 6 sur son compte (RELANCE.md, PROMPT TYPE), en commençant par chef-37 (suite du 37 puis GO). Si la limite de 15 bloque : archive d abord des fenêtres finies chez A.
+- PROD : M1 ne peut plus exécuter. Le propriétaire doit mettre dans l environnement de A les variables (NOMS seulement) SUPABASE_ACCESS_TOKEN, CLOUDFLARE_API_TOKEN, VITE_SUPABASE_URL_PRODUKTION, VITE_SUPABASE_KEY_PRODUKTION, VITE_SUPABASE_URL_STAGING, VITE_SUPABASE_KEY_STAGING. Gestes du GO : section TRAIN 37 ci-dessous.
+- Déjà archivées après leur PASSÉ : synchro, a2-droits, s-lib37, allumage, ba-22, a3-lib, nav37, nav37b, ba-18, a2-durch, s-wagons37b, s-maplan37, A.mig, ba-24, a2-ma.
+
 # ÉTAT — 13.11 13:51Z (M4, coordinateur en chef à la place de M1 depuis 13:46Z)
 
 ## NOUVEAU (M4)
