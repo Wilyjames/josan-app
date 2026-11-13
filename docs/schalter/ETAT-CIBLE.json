@@ -1139,6 +1139,15 @@
    "valeur_ein": "ein",
    "fiche": "docs/schalter/plansperre-je-funktion.md",
    "migration": "20261111429900_m2_plansperre_serveur.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fuhrpark:fuehrerschein_tl_el",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fuhrpark-fuehrerschein-tl-el.md",
+   "migration": "20261113432210_m2_fuhrpark_fuehrerschein_tl_el_v4.sql"
   }
  ]
 }
