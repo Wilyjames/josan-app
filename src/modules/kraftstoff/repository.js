@@ -641,7 +641,7 @@ const kv = {
     // gestionnaire devait ouvrir l'ecran par hasard pour la decouvrir.
     await melde({ an: "dispo:kraftstoff", typ: "kraftstoff_anfrage", prioritaet: "wichtig",
       id: "ks-anfrage:" + neu.id,
-      titel: "Neue Kraftstoff-Anfrage",
+      titel: neu.nachtraeglich ? "Nachträgliche Tankung — zu prüfen" : "Neue Kraftstoff-Anfrage",   // T04 (12.11) : la Notfall-Tankung du MA (maNachtraeglich.js) ; sans elle, mot pour mot comme avant
       text: `${clean(neu.name) || "Mitarbeiter"} — ${neu.betragVorschlag != null ? euro(neu.betragVorschlag) : "Betrag offen"}`
         + (neu.besonderheit ? " · Besondere Fahrt" : ""),
       ziel: { view: "fuel" } });

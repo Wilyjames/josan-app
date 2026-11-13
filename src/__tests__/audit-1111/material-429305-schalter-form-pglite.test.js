@@ -22,6 +22,8 @@ const PRUEF = "public.app_state_ma_pruefen(jsonb, jsonb, jsonb, text, text, json
 // constat « 429305 est inerte » (sans 429305 ils se taisent, avec elle ils posent leurs règles).
 const SCHALTER_NUTZER = ["20261112432100_ln_ordre_umlauf_natur.sql", "20261112432110_ln_ordre_w6_porte_ln.sql"].filter((f) => fs.existsSync(path.join(MIG, f)));
 const OHNE_C1 = fs.existsSync(path.join(MIG, "20261111429300_m2_material_ma_bewegungen_eng.sql")) ? ["20261111429300_m2_material_ma_bewegungen_eng.sql"] : [];
+// T04 (M1.ba-12, 12.11) : la migration T04 range aussi une partie sous « schalter » (state:fuelreq.anfragen) et s'arrête (P0001) sans la forme — même retrait que 429300.
+const OHNE_T04 = fs.readdirSync(MIG).filter((f) => /_t04_ma_nachtraeglich\.sql$/.test(f));
 
 async function welt(ohne) {
   const db = new PGlite({ extensions: { pgcrypto } });
@@ -42,14 +44,14 @@ const abdruck = async (db) => ({
 
 describe("429305 · forme « schalter » seule (express 33a)", () => {
   it("① sans 429305, 429310 s'arrête en P0001 (preuve d'A.mig rejouée)", async () => {
-    const db = await welt([F305, F310, ...OHNE_C1]);
+    const db = await welt([F305, F310, ...OHNE_C1, ...OHNE_T04]);
     await expect(db.exec(fs.readFileSync(path.join(MIG, F310), "utf8"))).rejects.toThrow(/forme « schalter » \(20261111429300\) manque/);
     await db.close();
   }, 600000);
 
   it("② 429305 est inerte : règles, triggers, policies, fonctions et config identiques ; seule ma_pruefen gagne le bloc marqué", async () => {
-    const ohne = await welt([F305, F310, ...OHNE_C1, ...SCHALTER_NUTZER]);
-    const mit = await welt([F310, ...OHNE_C1, ...SCHALTER_NUTZER]);
+    const ohne = await welt([F305, F310, ...OHNE_C1, ...OHNE_T04, ...SCHALTER_NUTZER]);
+    const mit = await welt([F310, ...OHNE_C1, ...OHNE_T04, ...SCHALTER_NUTZER]);
     expect(await abdruck(mit)).toEqual(await abdruck(ohne));
     const [a, b] = [await def(ohne), await def(mit)];
     expect(a.includes("20261111429300 C1")).toBe(false);
@@ -85,7 +87,7 @@ describe("429305 · forme « schalter » seule (express 33a)", () => {
 const F300 = "20261111429300_m2_material_ma_bewegungen_eng.sql";
 describe.runIf(fs.existsSync(path.join(MIG, F300)))("429305 → 429300 → 429310, rejoués deux fois (train 34)", () => {
   it("⑤ aucune erreur, ① de 429300 sautée (un seul bloc marqué), aucun double effet au second tour", async () => {
-    const db = await welt([F300, F305, F310]);
+    const db = await welt([F300, F305, F310, ...OHNE_T04]);
     await spielen(db, F305); await spielen(db, F300); await spielen(db, F310);
     const [d1, r1] = [await def(db), await regeln(db)];
     expect(d1.split("elsif v_form = 'schalter' then").length - 1).toBe(1);

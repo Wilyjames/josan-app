@@ -44,6 +44,9 @@ export const AKTION_LABEL = {
   anfrage_abgelehnt: "Anfrage abgelehnt",
   anfrage_angenommen: "Anfrage angenommen",
   anfrage_eingereicht: "Anfrage eingereicht",
+  // 13.11.2026 · T04 (kraftstoff/maNachtraeglich.js) : le Mitarbeiter corrige ou retire lui-même sa demande, derrière l'interrupteur AUS.
+  anfrage_ma_korrigiert: "Anfrage vom Mitarbeiter korrigiert",
+  anfrage_ma_zurueckgezogen: "Anfrage vom Mitarbeiter zurückgezogen",
   // 05.09.2026 — DÉCISION n°11 de Wilfrid (S44) : une Kraftstoff-Anfrage qui
   // cite un véhicule sans TÜV valable est REFUSÉE à la porte. Le refus est un
   // acte : il se relit avec le véhicule et sa date (`kraftstoff/repository.js`
@@ -308,6 +311,7 @@ export const AKTION_LABEL = {
   belegt: "Belegt",
   belegung_geaendert: "Belegung geändert",
   belegverlust: "Beleg verloren gemeldet",
+  belegverlust_gemeldet: "Belegverlust vom Mitarbeiter gemeldet", // 13.11.2026 · T04, maNachtraeglich.belegVerlustMelden
   // 30.09.2026 · §E1 (update 9 du concept, Wortlaut 219) — LES SIX CODES DU
   // BEFUND de l'écran Wirtschaft. Un Befund nomme une cause et porte une
   // tâche : les six gestes qui le font vivre doivent se lire dans les cinq
