@@ -1,7 +1,7 @@
 // ============================================================
 //  n°344 — LE MOT `hoch` NE PORTAIT AUCUN DEVOIR.
 //
-//  Wortlaut 173 (réponse de Wilfrid à Q13, branche (a), 27.08.2026) :
+//  Wortlaut 173 (réponse de Proprietaire à Q13, branche (a), 27.08.2026) :
 //  « partout où la cloche et ses suites jugent une priorité, `hoch` est
 //  entendu comme `wichtig` — le devoir de traitement (`istOffen`), le
 //  classement (`hoch` se range comme `wichtig`, plus jamais après `info`),

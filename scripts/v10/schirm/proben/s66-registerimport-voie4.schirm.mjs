@@ -208,7 +208,7 @@ export const probe = {
       await page.evaluate(() => { const b = [...document.querySelectorAll("main.main button")].find((x) => (x.innerText || "").trim() === "Mitarbeiter"); if (b) b.click(); });
       await o.attendre(1200);
       const c = await corpsMain(page);
-      const noms = ["Alain Pierre Nguemnang", "Chris Tekoh", "Daniel Hebinger", "Annie Begue"];
+      const noms = ["Alain Pierre Nguemnang", "Chris Tekoh", "Dorian Hellmann", "Annie Begue"];
       const presents = Object.fromEntries(noms.map((n) => [n, c.includes(n)]));
       o.mesure("s66_garde_fou_mitarbeiter_reels_intacts", presents);
       o.ok(Object.values(presents).some(Boolean), `au moins un Mitarbeiter reel connu est visible dans Stammdaten > Mitarbeiter (roster intact)${Object.values(presents).some(Boolean) ? "" : " — AUCUN retrouve, extrait : " + c.slice(0, 500)}`);

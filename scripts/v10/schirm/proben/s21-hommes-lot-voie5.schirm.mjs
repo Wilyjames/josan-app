@@ -116,7 +116,7 @@ export const probe = {
     if (!navSt.ok) return;
     await o.attendre(1500);
     let c = await corps(page);
-    const troupeA2 = ["Adem Kılıç", "Grzegorz Wójcik", "Ionuț Barbu", "Daniel Frei", "Yusuf Demir", "Elena Popa"].filter((n) => c.includes(n));
+    const troupeA2 = ["Adem Kılıç", "Grzegorz Wójcik", "Ionuț Barbu", "Dorian Frei", "Yusuf Demir", "Elena Popa"].filter((n) => c.includes(n));
     o.mesure("s21_troupe_a2_avant", troupeA2);
     const elenaDejaLa = c.includes("Elena Popa");
     o.ok(!elenaDejaLa, `S21 : Elena Popa absente au depart (sol propre a semer)${elenaDejaLa ? " — DEJA PRESENTE, une voie precedente l'a semee" : ""}`);

@@ -10,7 +10,7 @@ import { Fragment, useRef, useState } from "react";
 import { teamZitatVon } from "../chat/teamZitate.js";   // 09.11 KOMM-12 · lot ② : répondre à un message précis
 import { zuZitat } from "../chat/msgZitat.js";
 import { TeamB2Icon as I } from "./teamB2Icons.jsx";
-import WaEmoji from "../chat/components/WaEmoji.jsx";   // HOTFIX 10.11 (Wilfrid) : la saisie comme WhatsApp — 🙂 à gauche dans la pilule
+import WaEmoji from "../chat/components/WaEmoji.jsx";   // HOTFIX 10.11 (Proprietaire) : la saisie comme WhatsApp — 🙂 à gauche dans la pilule
 
 export const SCHREIBEN_GRUND = "In einer Unterweisung schreibt nur die Disposition. Du liest und bestätigst."; const SCHREIBEN_VERWALTER = "In dieser Gruppe schreibt die Gruppenverwaltung. Du liest mit.";
 

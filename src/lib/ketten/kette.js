@@ -16,7 +16,7 @@
 //  ce fichier AUCUN chemin qui pose un effet sans ce oui — c'est la seule
 //  propriété que le banc d'unité mesure dans les deux sens.
 //
-//  LE OUI COLLECTIF EST UNE DÉCISION OUVERTE DE WILFRID. Le §6 écrit « Le
+//  LE OUI COLLECTIF EST UNE DÉCISION OUVERTE DE PROPRIETAIRE. Le §6 écrit « Le
 //  bouton “Valider le remplacement et lancer la chaîne” autorise les gestes
 //  relevant de l'Einsatzleiter » ; le §16 inscrit la question dans la liste
 //  des décisions à trancher — « Chaînes : définir lesquelles peuvent être
@@ -24,7 +24,7 @@
 //  deux phrases ne se recouvrent pas, et on ne les tranche pas à sa place :
 //  `SAMMEL_JA_ERLAUBT` vaut `false`, donc le bouton n'autorise QUE l'étape
 //  qui porte son propre libellé (`kernSchritt`, le remplacement lui-même).
-//  Chaque autre geste garde son oui. Le jour où Wilfrid répond, la constante
+//  Chaque autre geste garde son oui. Le jour où Proprietaire répond, la constante
 //  passe à `true` et le même bouton couvre les étapes dont le profil a le
 //  droit — sans qu'une seule ligne de logique change. Le banc mesure les
 //  DEUX états, pour que la bascule ne soit pas une surprise.
@@ -117,10 +117,10 @@ const txt = (v) => String(v == null ? "" : v).trim();
 const liste = (v) => (Array.isArray(v) ? v : []);
 
 // ------------------------------------------------------------
-//  LE OUI COLLECTIF — LA DÉCISION QUI ATTEND WILFRID (§16).
+//  LE OUI COLLECTIF — LA DÉCISION QUI ATTEND PROPRIETAIRE (§16).
 // ------------------------------------------------------------
 
-/** `false` tant que Wilfrid n'a pas tranché le §16 (« Chaînes : définir
+/** `false` tant que Proprietaire n'a pas tranché le §16 (« Chaînes : définir
  *  lesquelles peuvent être approuvées en une fois et les gestes nécessitant
  *  un autre accord »). Tant qu'elle est fausse, le bouton unique n'autorise
  *  QUE l'étape noyau — celle que son libellé nomme. */

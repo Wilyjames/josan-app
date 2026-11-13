@@ -4,7 +4,7 @@
 //
 //  « sur lentelephone dans l app beugue ..on arrive pas a scroller
 //  normalement » puis « surtout au niveau de unterschreiben le
-//  leistungsnachweis ca beugue..on arrive pas a scroller » (Wilfrid, CEO,
+//  leistungsnachweis ca beugue..on arrive pas a scroller » (Proprietaire, CEO,
 //  08.10.2026, 12 h 55 et 12 h 58, sur son téléphone, app en ligne).
 //
 //  CE QUI A ÉTÉ MESURÉ (docs/AUTOPILOT/LN-507/MESSUNG.md), à 390 x 844 en

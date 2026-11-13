@@ -20,7 +20,7 @@ porte `antragFehler` (`src/modules/antraege/logic.js` l. 339) s'est alignée
 cette nuit sur `tauschUmsetzbarFehler` : un Schichttausch qui ne nomme ni son
 motif, ni sa case, ni son collègue n'entre plus au magasin. Douze témoins de
 bancs déposaient encore un Tausch à l'ancienne — motif seul, ou motif et
-collègue sans la case. Ils mesuraient donc un comportement que Wilfrid a
+collègue sans la case. Ils mesuraient donc un comportement que Proprietaire a
 retiré.
 
 **Le geste, partout le même : le banc mesure la règle d'aujourd'hui.** Le
@@ -112,17 +112,17 @@ aucun rouge intermittent.
 
 ---
 
-## Ce qui reste à trancher — pour Wilfrid
+## Ce qui reste à trancher — pour Proprietaire
 
 **Le seed de démo contredit la décision 37 et la règle du 11.08.**
 `seedeDemoSonstigeAntraege` (`src/modules/antraege/repository.js` l. 1554-1558)
 écrit `sa-tausch-demo` **directement dans le magasin**, sans passer par la
-porte : `schichtRef: null`, `zielMitarbeiterId: bertan`,
+porte : `schichtRef: null`, `zielMitarbeiterId: bertil`,
 `status: "beantragt"`. Deux règles que le produit applique désormais sont
-donc fausses dans la démo que Wilfrid regarde :
+donc fausses dans la démo que Proprietaire regarde :
 
 1. il nomme un collègue mais naît `beantragt` au lieu de `kollege` — la règle du
-   11.08 le ferait attendre chez Bertan, pas à la Disposition ;
+   11.08 le ferait attendre chez Bertil, pas à la Disposition ;
 2. sans `schichtRef`, il ne peut **jamais** être `umgesetzt` :
    `tauschUmsetzbarFehler` répondra « Ohne benannte Schicht… ». Le bouton « im
    Plan eintragen » de la démo est mort.
@@ -130,9 +130,9 @@ donc fausses dans la démo que Wilfrid regarde :
 Le seed reçoit déjà la `week` en paramètre — et l'ignore (`void week;`
 l. 1575) : la case est à portée de main. Mais le corriger **change la démo** :
 l'en-tête du seed annonce « 1 Tausch (→ Einsatzleiter) », et un Tausch qui naît
-`kollege` quitte le bureau de l'Einsatzleiter pour la poche de Bertan. Ce n'est
+`kollege` quitte le bureau de l'Einsatzleiter pour la poche de Bertil. Ce n'est
 pas une correction de banc, c'est le choix de ce que la démo enseigne — il
-revient à Wilfrid. Chiffres : 1 seule référence à `sa-tausch-demo` dans tout
+revient à Proprietaire. Chiffres : 1 seule référence à `sa-tausch-demo` dans tout
 `src/` (le seed lui-même), 2 lignes à changer.
 
 ---

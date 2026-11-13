@@ -32,7 +32,7 @@
 //  bibliothèque, pas le mien. Le « une seule ligne pour trois refus » vient
 //  du relevé (trois refus consécutifs), pas d'un seuil choisi. Et aucune
 //  attente ne porte sur un écran : mettre un bandeau serait une règle
-//  d'affaires, elle appartient à Wilfrid — le banc VÉRIFIE au contraire que
+//  d'affaires, elle appartient à Proprietaire — le banc VÉRIFIE au contraire que
 //  le module ne touche à aucun écran (⑩).
 //
 //  DEUX ÉTAGES.
@@ -184,7 +184,7 @@ describe("n°342 — UNIT : lire le statut d'un canal, et n'en rien inventer", (
     expect(K.kanalZustand("tabellen_rt").status).toBe("CHANNEL_ERROR");
   });
 
-  it("⑩ le module ne touche AUCUN écran — la règle d'affaires reste à Wilfrid", () => {
+  it("⑩ le module ne touche AUCUN écran — la règle d'affaires reste à Proprietaire", () => {
     // Ce que la mesure a montré manquant, c'est un LECTEUR, pas un bandeau.
     // Décider ce qu'un canal mort doit afficher serait une règle nouvelle.
     expect(SRC_KANAL).not.toMatch(/document\./);

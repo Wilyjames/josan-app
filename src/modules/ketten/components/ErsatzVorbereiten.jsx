@@ -47,7 +47,7 @@ import { OHNE_TUER } from "../../../lib/ketten/kette.js";
 // préfixe changé d'un côté rougit l'autre.
 import { KETTEN_KANDIDAT_ANKER } from "../anker.js";
 import {
-  SCHRITT_WORT, WIRKUNG_WORT, UNUMKEHRBAR_WORT, STAND_WORT, STAND_FARBE,
+  SCHRITT_WORT, WIRKUNG_WORT, UNUMKEHRBAR_WORT, STAND_WORT, KETTE_STAND_WORT, STAND_FARBE,
   SICHTBAR_WORT, SICHTBAR_FARBE, VERFUEGBAR_WORT, VERFUEGBAR_FARBE,
   QUELLE_WORT, QUELLE_UNGELESEN, SCHIRM_WORT, fehlerText, TUER_WORT, BEREICH_WORT, GESPERRT_WORT, VORBEDINGUNG_WORT,
 } from "../wortlaut.js";
@@ -100,10 +100,10 @@ export default function ErsatzVorbereiten({
         <div className="kf-item-h">
           <b className="kf-item-t">{tt(titel || SCHIRM_WORT.titel)}</b>
           {!!zaehler && (
-            <span className={"kf-chip " + (zaehler.fehlgeschlagen.anzahl ? "rot"
+            <span className={"kf-chip " + ((zaehler.fehlgeschlagen.anzahl || zaehler.stand === "abgebrochen") ? "rot"
               : zaehler.blockiert.anzahl ? "blau"
-                : zaehler.stand === "erledigt" ? "gruen" : "orange")}>
-              {tt(STAND_WORT[zaehler.stand] || zaehler.stand)}
+                : zaehler.stand === "erledigt" ? "gruen" : "orange")}>{/* FAUTE-A2-partiels-18 (13.11) : une chaîne interrompue est ROUGE */}
+              {tt(KETTE_STAND_WORT[zaehler.stand] || STAND_WORT[zaehler.stand] || zaehler.stand)}{/* FAUTE-A2-partiels-18 : le mot de la chaîne, pas son code */}
             </span>)}
         </div>
         {!!ktx && (

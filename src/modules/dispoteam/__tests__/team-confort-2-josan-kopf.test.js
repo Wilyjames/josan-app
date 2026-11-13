@@ -1,6 +1,6 @@
 // ============================================================
 //  10.11.2026 · TEAM CONFORT 2 — Josan reste à portée pendant qu'on écrit.
-//  Wilfrid : « Bouton Josan : au téléphone, il est masqué tant qu'une conversation est ouverte.
+//  Proprietaire : « Bouton Josan : au téléphone, il est masqué tant qu'une conversation est ouverte.
 //  C'est voulu, mais on n'y a plus accès pendant qu'on écrit. »
 //  DÉCISION : le rond flottant reste masqué (il couvrait l'envoi) ; l'en-tête du fil porte une
 //  entrée « Josan » qui ouvre le MÊME tiroir, sans quitter le fil.

@@ -24,11 +24,11 @@ export const STANDARD_NACH_W4 = Object.freeze({
   "ansicht.todosall": { neu: ["einsatzleiter"], migration: "20261031150000_qcm_r1_rechte.sql" },     // C5 b
   "ansicht.urlaubverw": { neu: ["lohn"], migration: "20261031150000_qcm_r1_rechte.sql" },            // B7 b
   "sonder.antrag_urlaub": { neu: ["verwaltung"], migration: "20261031150000_qcm_r1_rechte.sql" },    // B7 b
-  // 09.11.2026 · G40 (décision EXPLICITE de Wilfrid) : un Standard de la W4 PERD un profil après elle — `weg`.
+  // 09.11.2026 · G40 (décision EXPLICITE de Proprietaire) : un Standard de la W4 PERD un profil après elle — `weg`.
   //  Le bloc W4 reste byte-égal (il est rejoué AVEC ce profil) ; le retrait et la ligne de catalogue sont
   //  portés par la migration nommée, et `standardNachW4Fehlt` reste rouge si elle ne nomme pas le droit.
   "ansicht.lohnauto": { neu: [], weg: ["einsatzleiter"], migration: "20261109110000_g40_einsatzleitung_ohne_lohn.sql" },
-  // 11.11.2026 · HOTFIX-FLOTTE (Wilfrid : « quand le PLANIFICATEUR coche Auto ») : + les rôles de schreiben.plan.
+  // 11.11.2026 · HOTFIX-FLOTTE (Proprietaire : « quand le PLANIFICATEUR coche Auto ») : + les rôles de schreiben.plan.
   "sonder.plan_mit_auto": { neu: ["master", "chefin", "einsatzleiter"], migration: "20261111400500_a_plan_mit_auto_planer.sql" },
   "sonder.plan_lohnschaetzung": { neu: [], weg: ["einsatzleiter"], migration: "20261109110000_g40_einsatzleitung_ohne_lohn.sql" },
 });
@@ -40,7 +40,26 @@ export const w4StandardVon = (recht, standard) => {
   if (!(n.weg || []).length) return ohne;
   return [...ohne, ...n.weg.filter((d) => !ohne.includes(d))].sort((x, y) => W4_ORDNUNG.indexOf(x) - W4_ORDNUNG.indexOf(y));
 };
-const w4Stand = (e) => (STANDARD_NACH_W4[e.recht] ? { ...e, standard: w4StandardVon(e.recht, e.standard) } : e);
+/** 13.11.2026 · FAUTE-A2-droits-03 partie 2 (OUI M1 h9oz) : un droit de la W4 change de TEXTE (label, erklaerung) APRÈS elle.
+ *  Le bloc W4 reste byte-égal (il est rejoué avec le texte de la W4, ci-dessous) ; le texte neuf est porté par la migration
+ *  nommée, et `textNachW4Fehlt` reste rouge si elle ne nomme pas le droit. Même voie que STANDARD_NACH_W4. */
+export const TEXT_NACH_W4 = Object.freeze({
+  "sonder.verdienst_eigen": { label: "Eigenen Verdienst in € sehen (Mitarbeiter-App)",
+    erklaerung: "Der Mitarbeiter sieht in seiner App die Euro-Beträge seines eigenen Verdienstes.",
+    migration: "20261113432540_m2_verdienst_eigen_ohne_wirkung.sql" },
+});
+const w4Text = (e) => (TEXT_NACH_W4[e.recht] ? { ...e, label: TEXT_NACH_W4[e.recht].label, erklaerung: TEXT_NACH_W4[e.recht].erklaerung } : e);
+const w4Stand = (e) => w4Text(STANDARD_NACH_W4[e.recht] ? { ...e, standard: w4StandardVon(e.recht, e.standard) } : e);
+/** Les textes d'après la W4 dont la migration manque, ne nomme pas le droit ou ne porte pas le texte du code. */
+export function textNachW4Fehlt(katalog = rechteKatalog()) {
+  return Object.entries(TEXT_NACH_W4).filter(([r, { migration }]) => {
+    const f = path.join(process.cwd(), "supabase", "migrations", migration);
+    const e = katalog.find((x) => x.recht === r);
+    if (!e || !fs.existsSync(f)) return true;
+    const sql = fs.readFileSync(f, "utf8");
+    return !sql.includes("'" + r + "'") || !sql.includes("'" + e.label.replace(/'/g, "''") + "'") || !sql.includes("'" + e.erklaerung.replace(/'/g, "''") + "'");
+  }).map(([r]) => r);
+}
 /** Die Nachträge, deren Migration fehlt oder das Recht nicht nennt. */
 export function standardNachW4Fehlt() {
   return Object.entries(STANDARD_NACH_W4).filter(([r, { migration }]) => {
@@ -56,7 +75,7 @@ export function saatFehlt(katalog = rechteKatalog(), migrationen = fs.readdirSyn
 }
 /** Droits serveur déjà semés par leurs migrations : on ne les ressème pas. */
 export const SERVER_VORHANDEN = new Set(["rechte.write", "mitarbeiter.write", "schreiben.chat_gruppen",   // 07.11.2026 · semé par 20261108203200 (team_gruppen, ghbb)
-  "sonder.aufgabe_geben", "sonder.smart_radar",   // 07.11.2026 : semé par 20261108210000 (Wilfrid 8ost, 2) ; sonder.smart_radar : semé par 20261112420200 (SMART CH6, 12.11.2026)
+  "sonder.aufgabe_geben", "sonder.smart_radar",   // 07.11.2026 : semé par 20261108210000 (Proprietaire 8ost, 2) ; sonder.smart_radar : semé par 20261112420200 (SMART CH6, 12.11.2026)
   "sonder.arbzg_ausnahme",   // 12.11.2026 · T37b : semé par 20261112402180 (standard chefin)
   "lohn.vertragsstunden_pflegen",   // 27.10.2026 : semé par 20261028040000 (Stundenkonto)
   "sonder.doku_schwellen", "sonder.papierkorb_lesen", "baustellen.adresse_bearbeiten", "schreiben.erloes_zuordnung", "sonder.baustelle_ueberall_loeschen", "sonder.kontrolle_vorbereiten", "sonder.lohnsperren_baustelle", "lohn.saetze_pflegen", "lohn.zuschlaege_bearbeiten"]);   // 27.10.2026 · r33 : semé par 20261029130000 (Dokumentation, Schwellen) · 29.10.2026 Koordinator #36 6493013719 (A5) : sonder.papierkorb_lesen semé par 20261031097010 · 30.10.2026 K1 : baustellen.adresse_bearbeiten semé par 20261031146100  +  30.10.2026 QCM A1 (K1-ERLOES) : schreiben.erloes_zuordnung semé par 20261031099910 ;   // 27.10.2026 · r33 : semé par 20261029130000 (Dokumentation, Schwellen) · 29.10.2026 Koordinator #36 6493013719 (A5) : sonder.papierkorb_lesen semé par 20261031097010  +  QCM LOS-R2 (30.10.2026) : semés par 20261031137000   // 27.10.2026 · r33 : semé par 20261029130000 (Dokumentation, Schwellen) · 29.10.2026 Koordinator #36 6493013719 (A5) : sonder.papierkorb_lesen semé par 20261031097010

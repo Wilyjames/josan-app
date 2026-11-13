@@ -2,7 +2,7 @@
 //  DOKUMENTATION — la porte : elle LIT les magasins, elle ÉCRIT la trace,
 //  elle fait partir la cloche. Tout ce qui pense vit dans `logic.js`.
 //
-//  ORDRE DE WILFRID (11.09.2026) — Wortlaut n°189 ; voir l'en-tête de
+//  ORDRE DE PROPRIETAIRE (11.09.2026) — Wortlaut n°189 ; voir l'en-tête de
 //  `logic.js` pour le texte complet.
 //
 //  TROIS RÈGLES DE CE FICHIER :
@@ -146,7 +146,7 @@ const SAMMLER = {
     alle.sort((a, b) => String(a.datum).localeCompare(String(b.datum))
       || String(a.baustelle).localeCompare(String(b.baustelle)));
     const gefiltert = einsatzZeilen(alle);
-    // 12.09.2026 : la pièce ne dit pas d'où vient le nom (ordre de Wilfrid).
+    // 12.09.2026 : la pièce ne dit pas d'où vient le nom (ordre de Proprietaire).
     const hinweis = `Schichten im Zeitraum: ${gefiltert.gesamt}, alle aufgeführt.`;
     return [{
       titel: "Schichten je Tag",
@@ -718,6 +718,8 @@ async function lohnMonateLesen(spanne, weeks, sd) {
   const konfig = lohnMonatKonfig(konfigRoh || {}); const statusMap = konfig.nurBestaetigt ? statusMapAlle({ weeks }, conf || {}, conf2 || {}) : null; const einsaetze = lohnZaehltMarkiert(allEinsaetze({ weeks, stammdaten: sd }).map((e) => ({ ...e, date: dayDate(e.monday, e.tag) })).filter((e) => e.date), konfig, statusMap);   // audit 10.11 (lot « reste », suite de Lohn M1) : la porte du Lohn-Monat — « nur bestätigt », bisTag/bisJetzt — et la marque lohnZaehltNicht, comme l'écran
   const sonstige = (sonstigeU && sonstigeU.antraege) || [];
   const monate = {}; const rechne = lohnMonatRechner({ einsaetze, sd, konfig, statusMap, lager: { ist: ist || {}, anwesen, durchfuehrung, antraege: antraege || [], conf2: conf2 || {}, zeitbefunde, verwaltung: u, azkEinstellungen, merk, azkKorrekturen, abschluesse, sonderfaelle } });
+  // T07 : retenues Fuhrpark CONFIRMÉES par le Lohn (toutes, filtrées par mois plus bas) ; bestaetigte() rend [] sans lecture quand fuhrpark:bussgeld_abzug est AUS
+  let fpa; try { const fpm = await import("../lohn/fuhrparkAbzug.js"); fpa = (await fpm.fuhrparkAbzugRepository.bestaetigte()) || []; } catch { fpa = []; }
   let m = spanne.von.slice(0, 7); let schutz = 0;
   while (m <= spanne.bis.slice(0, 7) && schutz++ < 400) {
     // paie A1 (10.11.2026) : LA RECETTE DE L'ÉCRAN, entière (lohn/lohnMonatRezept.js). Hier ce livre refaisait la carte des
@@ -730,7 +732,7 @@ async function lohnMonateLesen(spanne, weeks, sd) {
       res = rechne(m);
       let ks = [];
       try { ks = await kraftstoffRepository.lohnabzuege(m); } catch { ks = []; }
-      res = mitAbzuegen(res, abzuegeJeMitarbeiter({ antraege: sonstige, kraftstoff: ks || [], monat: m }));
+      res = mitAbzuegen(res, abzuegeJeMitarbeiter({ antraege: sonstige, kraftstoff: ks || [], monat: m, fuhrpark: fpa }));
     } catch (e) { console.warn("[dokumentation] Lohn-Monat", m, e); }
     if (res) monate[m] = res;
     const j = Number(m.slice(0, 4)), mo = Number(m.slice(5, 7));
@@ -1276,7 +1278,7 @@ const _dokumentationRepositoryRoh = {
     return { archiviert, fehler, unveraendert };
   },
 
-  // 12.09.2026 — la porte « Mein Buch » est RETIRÉE : ordre de Wilfrid, la
+  // 12.09.2026 — la porte « Mein Buch » est RETIRÉE : ordre de Proprietaire, la
   // documentation d'un homme ne se lit plus chez lui mais chez le Teamleiter,
   // l'Administrator et la Geschäftsführung (Abteilung « Mitarbeiter-Chronik »).
   /** Assemble ET journalise — l'acte que le bouton « Erstellen » accomplit.

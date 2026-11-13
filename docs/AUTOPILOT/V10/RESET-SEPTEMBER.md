@@ -1,6 +1,6 @@
 # LE RESET DE SEPTEMBRE — CE QUI SURVIT, CE QUI PART
 
-**Décision de Wilfrid**, 02.09.2026, verbatim : « on va commencer l'exploitation
+**Décision de Proprietaire**, 02.09.2026, verbatim : « on va commencer l'exploitation
 de l'app en septembre.. tout ce qui es la comme donnée de test seront
 completement effacer ..sauf les stamdaten , les bases de donnes des mitarbeiter
 ou tout ce qui etait entrer avant le tout pemier test », précisée le même soir :

@@ -40,7 +40,7 @@ import { SentinelleKonstate, DateiIntegritaet, Warteschlange } from "../componen
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 
 async function zeile(aktion) {
@@ -64,10 +64,10 @@ describe("① Une copie complète de l'entreprise ne sort plus en silence", () =
 
   it("le TÉLÉCHARGEMENT écrit sa ligne — qui, combien, quel monde", async () => {
     await sSet("state:finanzen", { rechnungen: [{ nr: "RE-1" }] });
-    const bk = await backupHerunterladen({ wer: "Wilfrid" });
+    const bk = await backupHerunterladen({ wer: "Proprietaire" });
     const z = await zeile("backup_erstellt");
     expect(z).toBeTruthy();
-    expect(z.akteur).toBe("Wilfrid");
+    expect(z.akteur).toBe("Proprietaire");
     expect(z.details.schluessel).toBe(bk.schluessel);
     expect(z.details.quelle).toBe("download");
     expect(z.details.gewicht).toBeGreaterThan(0);
@@ -75,16 +75,16 @@ describe("① Une copie complète de l'entreprise ne sort plus en silence", () =
 
   it("…et la cloche part à la chefin, qui répond de la donnée qui sort", async () => {
     await sSet("state:finanzen", { rechnungen: [{ nr: "RE-1" }] });
-    await backupHerunterladen({ wer: "Wilfrid" });
+    await backupHerunterladen({ wer: "Proprietaire" });
     const n = await cloche("backup_erstellt");
     expect(n).toBeTruthy();
     expect(n.titel).toContain("Vollbackup");
-    expect(n.text).toContain("Wilfrid");
+    expect(n.text).toContain("Proprietaire");
   });
 
   it("la ligne est écrite APRÈS la photo — elle n'est jamais DANS la photo", async () => {
     await sSet("state:finanzen", { rechnungen: [{ nr: "RE-1" }] });
-    const bk = await backupHerunterladen({ wer: "Wilfrid" });
+    const bk = await backupHerunterladen({ wer: "Proprietaire" });
     const log = bk.keys["state:eventlog"] || [];
     expect(log.some((e) => e && e.aktion === "backup_erstellt")).toBe(false);
   });
@@ -106,23 +106,23 @@ describe("② Le geste le moins réversible de l'app dit enfin POURQUOI", () => 
     // WERKSRESET) ; la fonction, elle, ne refuse pas ce qu'elle ne sait pas —
     // même doctrine que `rollenWache(drole)`. Ce qu'elle garantit : jamais un
     // motif inventé. La case dit franchement qu'elle est vide.
-    await werksReset("Wilfrid", "master");
+    await werksReset("Proprietaire", "master");
     const z = await zeile("werksreset");
     expect(z.grund ?? null).toBeNull();
   });
 
   it("l'acte fondateur du journal neuf porte le MOTIF et l'avant/après", async () => {
     await sSet("state:finanzen", { rechnungen: [{ nr: "RE-1" }] });
-    await werksReset("Wilfrid", "master", "Übergabe an den echten Betrieb");
+    await werksReset("Proprietaire", "master", "Übergabe an den echten Betrieb");
     const z = await zeile("werksreset");
     expect(z).toBeTruthy();
     expect(z.grund).toBe("Übergabe an den echten Betrieb");
-    expect(z.akteur).toBe("Wilfrid");
+    expect(z.akteur).toBe("Proprietaire");
     expect(z.nachher).toContain("Werkszustand");
   });
 
   it("…et la chefin l'apprend par sa cloche, pas par un écran qu'elle n'ouvre pas", async () => {
-    await werksReset("Wilfrid", "master", "Übergabe an den echten Betrieb");
+    await werksReset("Proprietaire", "master", "Übergabe an den echten Betrieb");
     const n = await cloche("werksreset");
     expect(n).toBeTruthy();
     expect(n.prioritaet).toBe("hoch");
@@ -233,7 +233,7 @@ describe("④ …et les trois écrans se RENDENT sous le menu Diagnose", () => {
     const html = renderToStaticMarkup(createElement(Warteschlange, {
       wartend: [{ key: "state:ist", ts: Date.now(), grund: "konflikt", wartetAufBestaetigung: true }],
       fremd: [], verworfen: [{ key: "state:lohn", verworfenAm: "2026-09-03T07:00:00Z",
-        verworfenVon: "Wilfrid", grund: "Doppelte Eingabe" }] }));
+        verworfenVon: "Proprietaire", grund: "Doppelte Eingabe" }] }));
     expect(html).toContain("WARTESCHLANGE");
     expect(html).toContain("Papierkorb");
     expect(html).toContain("Doppelte Eingabe");

@@ -173,7 +173,7 @@
         "s07c_verlauf_corps": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingegeben hast) Prüfen & senden Jetzt senden JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 38 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff Material Material-QR Leistungsnachweise 38 Notation & Stellungnahme KOMMUNIKATION 5 WhatsApp Bestätigungen 3 Durchführung Mitteilungen Anträge 2 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse F",
         "s07c_verlauf_trace_nachweis_erzeugt": {
           "present": true,
-          "extrait_main": " Tag Woche (KW) Monat Jahr alles SUCHE 🗄 Archiv einblenden (1408) 500 Einträge · angezeigt: 150 SAMSTAG · 05.09.2026 · 150 05.09.2026, 10:31 💶 Lohn Stundenzettel erzeugt 👤 wilfried_r@yahoo.fr · Lohnbuchhaltung — → Nachweis_Ali_Demir_2026-09.pdf ✎ Diese Eintragung richtigstellen 2026-09|21yx2w6 05.09.2026, 10:30 💶 Lohn lohnklaerung angelegt 👤 wilfried_r@yahoo.fr · Administrator — → Klärung erf"
+          "extrait_main": " Tag Woche (KW) Monat Jahr alles SUCHE 🗄 Archiv einblenden (1408) 500 Einträge · angezeigt: 150 SAMSTAG · 05.09.2026 · 150 05.09.2026, 10:31 💶 Lohn Stundenzettel erzeugt 👤 ma-4@example.invalid · Lohnbuchhaltung — → Nachweis_Ali_Demir_2026-09.pdf ✎ Diese Eintragung richtigstellen 2026-09|21yx2w6 05.09.2026, 10:30 💶 Lohn lohnklaerung angelegt 👤 ma-4@example.invalid · Administrator — → Klärung erf"
         },
         "s07c_bilan": {
           "motif": "CONFIRMATION rejouee : (1) persistance des noms « Gemeldet als » re-testee au geste EXACT du premier passage, verifiee par RECHARGEMENT COMPLET (NE PERSISTE TOUJOURS PAS) ; (2) porte nachweisErzeugt testee en generant un PDF Stundenzettel pour Ali Demir et en relisant le Verlauf (ligne nachweis_erzeugt trouvee)."
@@ -1022,7 +1022,7 @@
   "anmeldung_im_fenster": {
     "ja": true,
     "code": "ja",
-    "grund": "couloir « s100-voie2 » sans session copiee, formulaire de connexion tenu, coffre pose : la session naitra DANS cette fenetre, avec sa propre famille de refresh token — le maitre de Wilfrid n'est pas touche (K-1715 §2)",
+    "grund": "couloir « s100-voie2 » sans session copiee, formulaire de connexion tenu, coffre pose : la session naitra DANS cette fenetre, avec sa propre famille de refresh token — le maitre de Proprietaire n'est pas touche (K-1715 §2)",
     "karte": "carte de couloir « s100-voie2 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-05T08:18:31.219Z (session copiee : non)",
     "versucht": true,
     "geste": "angemeldet",

@@ -45,8 +45,8 @@
 //  CE QUE CE DÉFAUT NE TRANCHE PAS. Le recensement du 20.08 montre que
 //  la vue empruntée peut AGIR partout ailleurs sans garde (Anträge,
 //  Bestätigung, adresse, disponibilité, matériel…). Savoir si elle en a
-//  le DROIT est une règle de droits : elle appartient à Wilfrid, et la
-//  question lui est posée avec la liste (FRAGEN-WILFRID). Aucune réponse
+//  le DROIT est une règle de droits : elle appartient à Proprietaire, et la
+//  question lui est posée avec la liste (FRAGEN-PROPRIETAIRE). Aucune réponse
 //  ne peut en revanche rendre VRAIE la phrase « il l'a lu » quand il
 //  n'était pas là. Les actes métier restent donc intacts — ce banc le
 //  vérifie explicitement, pour que la correction ne préjuge de rien.

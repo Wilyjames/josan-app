@@ -74,7 +74,7 @@
       "apres": { "lauf": "2026-09-04T03:59:03.852Z", "total_mo": 11.6, "code_mo": 9.5, "medien_mo": 2.1 },
       "delta": { "total_mo": 0.4, "code_mo": 0.3, "medien_mo": 0.0 },
       "ce_n_est_pas_un_defaut_et_voici_pourquoi": "M4 est declare BUDGET INFORMATIF en v1 par mobil.mjs lui-meme (« le premier chiffre devient l'etalon ») : son verdict est `true` par construction, aucun seuil n'est franchi parce qu'aucun seuil n'est pose. Et la cause est connue et voulue : la ronde 6 a CONSTRUIT 57 ecrans/portes de retour et la ronde 7 en a ajoute 9 + la matrice des droits — +0,3 Mo de code pour ~66 ecrans neufs. Les medias ne bougent pas d'un octet (2,1 Mo). Je le CONSIGNE ici pour que l'etalon ne derive pas en silence, je ne le rapporte pas en rouge : rapporter un budget qui n'existe pas serait rapporter mon propre zele.",
-      "ce_qui_le_rendrait_rouge_un_jour": "un seuil pose par Wilfrid (decision de doctrine). Tant qu'il ne l'est pas, la seule chose honnete est la serie des chiffres."
+      "ce_qui_le_rendrait_rouge_un_jour": "un seuil pose par Proprietaire (decision de doctrine). Tant qu'il ne l'est pas, la seule chose honnete est la serie des chiffres."
     },
     "ce_que_le_volet_ne_prouve_toujours_pas_et_le_dit": {
       "gestes_vitaux": "EN ATTENTE de la session du profil v10 (pointer, scanner, confirmer, chat) — hors du volet, hors de ce couloir.",
@@ -106,12 +106,12 @@
   "4_la_maison_a_ete_rendue_propre": {
     "ecluses": "~/JosanV10/schleuse/ est VIDE apres le couloir (MESS rendue par mitSchleuse, CHROME rendue par l'Oeil et par mobil dans leurs finally).",
     "ports": "4173 libre (aucun ABHOEREN) ; le vite preview de chaque lauf etait FILS du script et est mort avec lui — jamais de nohup, jamais de &.",
-    "processus": "aucun chrome.exe du couloir ne survit (seul le ChromeNativeHost de Wilfrid, qui n'est pas a nous, reste)."
+    "processus": "aucun chrome.exe du couloir ne survit (seul le ChromeNativeHost de Proprietaire, qui n'est pas a nous, reste)."
   },
 
   "5_ce_que_ce_couloir_N_A_PAS_mesure_et_le_dit": [
     "les ecrans AUTHENTIFIES : l'Oeil garde l'ecran public (anmeldung), et ecrans.json interdit d'ajouter un pfad sans session (ce serait le doublon de K-0084 refabrique a la main). Ils appartiennent au SCHIRM.",
-    "le theme sombre de l'anmeldung : ecran d'IMAGE UNIQUE (einzelbild), tranche par Wilfrid le 02.09 (Q28) — l'axe des themes n'y change rien.",
+    "le theme sombre de l'anmeldung : ecran d'IMAGE UNIQUE (einzelbild), tranche par Proprietaire le 02.09 (Q28) — l'axe des themes n'y change rien.",
     "la production : sol du reset de septembre, lecture seule ; ce couloir n'a touche que le build local."
   ]
 }

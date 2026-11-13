@@ -1,6 +1,6 @@
 // ============================================================
 //  09.11.2026 · LN-OPTIMIERUNG ① — AZK-AUFBAU JE MITARBEITER : VORTRAGEN ODER AUSZAHLEN (Lohn › AZK).
-//  Wilfrid (QCM, 09.11.2026) : « A (reporté par défaut). EN PLUS, il doit être RÉGLABLE PAR MITARBEITER ».
+//  Proprietaire (QCM, 09.11.2026) : « A (reporté par défaut). EN PLUS, il doit être RÉGLABLE PAR MITARBEITER ».
 //  Schreibt `sd.azkModus[maId]` ("vortragen" | "auszahlen" ; kein Eintrag = Standard « vortragen »). Gilt für
 //  Monate ab 01.12.2026 ; der Monatsentscheid des Lohn-Managers geht weiter vor. Nur Baustellen-Personal (das Büro
 //  hat kein AZK-Geld). Eigene Datei : LohnBereich.jsx wird mit Zeilennummern zitiert.

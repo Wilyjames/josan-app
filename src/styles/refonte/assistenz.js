@@ -12,7 +12,7 @@
 // racines (modèle side.js). Le clair vient de Main/Assistent/Entscheidungen.dc.html, le sombre de
 // LageDunkel.dc.html (planche 04, LA référence du sombre de la Lage) ; la seule teinte que la
 // planche sombre ne donne pas (pastille « info ») reprend les jetons sombres de la maison.
-// Tailles de texte : les px EXACTS des planches (décision de Wilfrid, « px exacts partout ») ; un
+// Tailles de texte : les px EXACTS des planches (décision de Proprietaire, « px exacts partout ») ; un
 // jeton --fs-* ne reste que sur un élément propre à l'app, sans pendant dans la planche ; rayons,
 // marges et hauteurs : les px de la planche. Pas de !important, rien de fixe ni de collant neuf.
 
@@ -125,11 +125,19 @@ ${LAGE} .sx-pille-gelb>i{width:6px;height:6px;background:currentColor}
 ${LAGE} .sx-pille-ok{background:var(--rfa-ok-fl);color:var(--rfa-ok)}
 ${LAGE} .sx-pille-ok .sx-ic{color:var(--rfa-ok)}
 ${LAGE} .sx-mehr-zeile{margin:0;padding:10px 20px;border-top:1px solid var(--rfa-weich);font-size:var(--fs-sm);color:var(--rfa-leise)}
+/* HOTFIX 13.11.2026 (propriétaire) : le bilan du soir de « Heute zuerst » (lage.abend) était nu dans la carte à padding 0 :
+   titre et phrases collés au bord gauche. Même dessin que les autres lignes de la carte : filet, 20 px, chiffre à droite. */
+${LAGE} [data-anker="lage.abend"]{border-top:1px solid var(--rfa-weich)}
+${LAGE} [data-anker="lage.abend"]>.sx-h{display:flex;align-items:center;margin:0;padding:14px 20px 4px;font-size:14px;font-weight:650;line-height:1.3;color:var(--rfa-tinte)}
+${LAGE} [data-anker="lage.abend"] .sx-zeile-li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0;padding:10px 20px;font-size:13.5px;line-height:1.4;color:var(--rfa-leise)}
+${LAGE} [data-anker="lage.abend"] .sx-zeile-li>b{font-size:15px;font-weight:700;color:var(--rfa-tinte);font-variant-numeric:tabular-nums}
 @media (min-width:760px){
 ${LAGE} .sx-zeile{grid-template-columns:110px minmax(0,1fr) auto auto}
 }
 @media (max-width:759px){
 ${LAGE} .sx-zeile{padding:12px 16px}
+${LAGE} [data-anker="lage.abend"]>.sx-h{padding:12px 16px 4px}
+${LAGE} [data-anker="lage.abend"] .sx-zeile-li{padding:10px 16px}
 ${LAGE} .sx-tun-zeile{padding:12px 16px;gap:12px}
 ${LAGE} .sx-karte-kopf,${LAGE} .sx-ziele>.lage-h{padding:14px 16px}
 ${LAGE} .sx-stats{padding:14px 16px}
@@ -173,6 +181,50 @@ ${LAGE} .sx-mehr-knopf:hover{background:var(--rfa-papier)}
 ${LAGE} .sx-mehr-t{font-size:var(--fs-lg);font-weight:650;color:var(--rfa-tinte)}
 ${LAGE} .sx-mehr-wer{font-size:var(--fs-md);color:var(--rfa-leise)}
 ${LAGE} .sx-mehr-inhalt{padding:0 20px 20px}
+
+/* HOTFIX 13.11.2026 (Prod, Telefon, Inhaber) — les cartes SMART allumées ce matin (Ketten CH7, Fristen-Ketten CH8,
+   Radar CH6, Staffelstab CH4) : la carte porte padding:0 (ci-dessus) et chaque enfant son propre polster ; leurs
+   enfants (bouton nu, ligne sans .sx-tun-zeile, .kf-item, .lage-h, .jd-*) n'en avaient pas → collés au bord, bouton
+   gris natif. Même polster que les autres cartes (20 px, 16 px au téléphone), aspect seulement, aucun texte. */
+${LAGE} .lage-ketten>button.sx-alle-knopf{${GHOST};min-height:44px;margin:4px 20px 16px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+${LAGE} .lage-ketten>button.sx-alle-knopf:hover{background:var(--rfa-papier)}
+${LAGE} .lage-ketten>button.sx-alle-knopf:focus-visible{outline:2px solid var(--rfa-gold);outline-offset:2px}
+${LAGE} .lage-fristketten .sx-tun-li{display:flex;flex-direction:column;gap:10px;padding:14px 20px}
+${LAGE} .lage-fristketten .kf-item{box-shadow:none;border-color:var(--rfa-weich);background:var(--rfa-papier);color:var(--rfa-tinte)}
+${LAGE} .lage-fristketten .kf-item-g{font-size:13px;color:var(--rfa-leise)}
+${unter(LAGE, ".lage-radar>.lage-h,.lage-relais>.lage-h")}{display:flex;align-items:center;margin:0;padding:16px 20px;border-bottom:1px solid var(--rfa-weich);font-size:17px;font-weight:650;line-height:1.3;letter-spacing:0;text-transform:none;color:var(--rfa-tinte)}
+${unter(LAGE, ".lage-radar>p,.lage-relais>p")}{margin:0;padding:16px 20px;font-size:13px;color:var(--rfa-leise)}
+${unter(LAGE, ".lage-radar>.jd-liste>li,.lage-relais>.jd-liste>li")}{padding:12px 20px;font-size:14px;color:var(--rfa-tinte)}
+${unter(LAGE, ".lage-radar>.jd-liste>li+li,.lage-relais>.jd-liste>li+li")}{border-top:1px solid var(--rfa-weich)}
+@media (max-width:759px){
+${LAGE} .lage-ketten>button.sx-alle-knopf{margin:4px 16px 14px}
+${unter(LAGE, ".lage-fristketten .sx-tun-li,.lage-radar>.lage-h,.lage-relais>.lage-h,.lage-radar>p,.lage-relais>p,.lage-radar>.jd-liste>li,.lage-relais>.jd-liste>li")}{padding-left:16px;padding-right:16px}
+}
+
+/* HOTFIX 13.11.2026 (Prod, Telefon, Inhaber) — « Josan warnt vor » : la carte vit HORS de .sx.start-seite (sœur de la
+   Lage, data-anker lage.tor), donc sans aucun polster de la Lage. Une carte, un groupe par nature, lignes courtes. */
+.shell .josan-vorwarnung{${KARTE};margin:0 0 16px;padding:0;overflow:hidden}
+.shell .josan-vorwarnung .jv-kopf{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:16px 20px;border-bottom:1px solid var(--rfa-weich)}
+.shell .josan-vorwarnung .jv-kopf .sx-h{margin:0;font-size:17px;font-weight:650;line-height:1.3;letter-spacing:0;text-transform:none;color:var(--rfa-tinte)}
+.shell .josan-vorwarnung .sx-zaehler{${CHIP};min-width:0;background:var(--rfa-bad-fl);color:var(--rfa-bad)}
+.shell .josan-vorwarnung .jv-gruppe{padding:14px 20px}
+.shell .josan-vorwarnung .jv-gruppe+.jv-gruppe{border-top:1px solid var(--rfa-weich)}
+.shell .josan-vorwarnung .jv-gruppe-kopf{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.shell .josan-vorwarnung .jv-text{font-size:15px;font-weight:650;line-height:1.35;color:var(--rfa-tinte)}
+.shell .josan-vorwarnung .jv-liste{list-style:none;margin:8px 0 0;padding:0}
+.shell .josan-vorwarnung .jv-zeile{display:flex;justify-content:space-between;gap:8px;padding:6px 0;font-size:13.5px;line-height:1.4;color:var(--rfa-leise);overflow-wrap:break-word}
+.shell .josan-vorwarnung .jv-zeile+.jv-zeile{border-top:1px solid var(--rfa-weich)}
+.shell .josan-vorwarnung .jv-n{color:var(--rfa-tinte)}
+.shell .josan-vorwarnung .jv-namen{min-width:0;overflow-wrap:break-word}
+.shell .josan-vorwarnung .jv-mehr>summary{min-height:44px;display:flex;align-items:center;font-size:13.5px;font-weight:600;color:var(--rfa-tinte);cursor:pointer}
+.shell .josan-vorwarnung .jv-mehr>summary:focus-visible{outline:2px solid var(--rfa-gold);outline-offset:2px}
+.shell .josan-vorwarnung .jv-aktionen{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-top:10px}
+.shell .josan-vorwarnung .jv-oeffnen{${GHOST};min-height:44px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.shell .josan-vorwarnung .jv-oeffnen:hover{background:var(--rfa-papier)}
+.shell .josan-vorwarnung .jv-oeffnen:focus-visible{outline:2px solid var(--rfa-gold);outline-offset:2px}
+@media (max-width:759px){
+.shell .josan-vorwarnung .jv-kopf,.shell .josan-vorwarnung .jv-gruppe{padding-left:16px;padding-right:16px}
+}
 
 /* ==== 02 · JOSAN-ASSISTENT : le fil sur papier, la question en bulle de nuit, la réponse en carte ==== */
 ${ASSI}{${KARTE};max-width:none;gap:14px;padding:0 24px;background:var(--rfa-papier)}

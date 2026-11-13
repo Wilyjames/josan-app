@@ -1,6 +1,6 @@
 # K0 · instruction de la famille classe A « le banc rend REFUS, l'erwartet attend ok »
 
-Ordre de Wilfrid relayé par la fenêtre coordinatrice (mobilisation totale) : instruire, sans toucher ni au Drehbuch ni à l'app, la famille des écarts classe A où le banc obtient un refus alors que l'erwartet du Drehbuch (relu via l'oracle) attend « ok ». K3 relève le compte sur les 28 `VERGLEICH-<jour>.json`, K2 joue le banc en parallèle ; ce rapport instruit, il ne corrige pas.
+Ordre de Proprietaire relayé par la fenêtre coordinatrice (mobilisation totale) : instruire, sans toucher ni au Drehbuch ni à l'app, la famille des écarts classe A où le banc obtient un refus alors que l'erwartet du Drehbuch (relu via l'oracle) attend « ok ». K3 relève le compte sur les 28 `VERGLEICH-<jour>.json`, K2 joue le banc en parallèle ; ce rapport instruit, il ne corrige pas.
 
 Base : fusion de `origin/v2-socle` à `3b96d032b` (commit `3b96d032b` sur `lauf4-phase-a`, sans conflit).
 

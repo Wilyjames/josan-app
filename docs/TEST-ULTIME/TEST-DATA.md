@@ -14,7 +14,7 @@ Règles :
 | — (P1, TEST 45) | `P-TEST45-Schulung` | Schulung (T14-MA-B, 12.08.26) | Verwaltung → Schulungen | créée au tick, SUPPRIMÉE au tick (modale « wirklich entfernen? ») | TEST 45 (UP) | fait | **NETTOYÉ** |
 | — | date `2026-08-11` dans 🎌 FEIERTAGE | réglage (PAS un objet P-*) | `sd.zuschlaege.feiertage` | posée puis RETIRÉE — liste revenue à 9 dates | TEST 45 (n223) | fait dans le même tick | **RESTAURÉ** |
 | — | T14-MA-B : Std=18 + Vertrag=Vollzeit + grille Krank OFF | réglages | Stundenlöhne / Konditionen | tous rendus : Std vide, « — kein Vertrag — », grille Vollzeit standard (5/5, sans badge) | TEST 45 (B1–B3) | fait | **RESTAURÉ** |
-| — | grille : 7 contrats non-Vollzeit avec URLAUB décoché (ABWEICHEND) | constat pré-existant | `sd.absenzRegeln` | trouvé ainsi AVANT le tick — PAS touché (config réelle possible) | TEST 45 (constat B3) | NON — à trancher par Wilfrid si voulu | **CONSTATÉ** |
+| — | grille : 7 contrats non-Vollzeit avec URLAUB décoché (ABWEICHEND) | constat pré-existant | `sd.absenzRegeln` | trouvé ainsi AVANT le tick — PAS touché (config réelle possible) | TEST 45 (constat B3) | NON — à trancher par Proprietaire si voulu | **CONSTATÉ** |
 | — (P1, TEST 45-D) | T14-MA-B : Std=18 + Vertrag=Vollzeit (sonde n225) | réglages | Stundenlöhne | posés à l'écran, mesures d1–d4, puis rendus : Std vide (`input.value=""`), « — kein Vertrag — » ; Lohn-Monat re-mesuré au sol (`1× ohne Satz · 7:30 · 0,00 €`, Somme 88,00 €) | TEST 45 (n225) | fait dans le même tick | **RESTAURÉ** |
 | — (P1, TEST 46) | T14-MA-B : Std=18 + Vertrag=teilzeit_80→vollzeit_168 + StKl=3 + volume teilzeit_80=90 | réglages sonde | Stundenlöhne | TOUS rendus le même tick : Std vide (`input.value=""`), « — kein Vertrag — », StKl « — », volume vide (miroir = `{vollzeit_168:168}` pré-existant) ; sol re-mesuré Lohn-Monat `1× ohne Satz · 0,00 €`, Somme 88,00 € | TEST 46 (A–D) | fait | **RESTAURÉ** |
 | — (P1, TEST 46, n226 re-mesure) | grille n°104 : case Krank Vollzeit décochée puis « Standard » | réglage global (bref) | Lohn → Konditionen | rendu au standard exact dans la même minute (5/5, badge éteint, `absenzRegeln.vollzeit_168` absent du miroir) ; les 2 Einträge du Verlauf sont la PREUVE, pas un résidu | n226 | fait | **RESTAURÉ** (le journal, append-only, garde ses 2 lignes — voulu) |
@@ -28,8 +28,8 @@ Règles :
 | — (cloches Einsatzleitung et Lohn) | 2 notifications `lohn_klaerung` : la question (vers `dispo:einsatzleiter`) et la réponse (vers `dispo:lohn`) | conséquence du circuit ci-dessus | cloches des deux profils | conservées : ce sont les preuves des deux bouts de la charnière (âges `1 Min.` et `Jetzt` au moment de la mesure). Aucune n'est bloquante — priorités `wichtig`/`normal`, toutes deux munies de `Öffnen` | TEST 51 | à la sortie d'usine | **CONSERVÉ** |
 | P-TEST52-ABZUG (P1, TEST 52) | Kraftstoff-Lohnabzug sur `T4-MA-STORNO`, 6,98 €, mois 2026-08 — proposé, REFUSÉ avec motif, re-proposé, CONFIRMÉ | acte métier réel sur objet de campagne | Kraftstoff → Belege & Konten ; Lohn → Abzüge | **IRRÉVERSIBLE ET ASSUMÉ** : la confirmation est le seul geste qui prouve « effet sur le mois » (Wortlaut 24). Le compte carburant de `T4-MA-STORNO` est passé `−6,98 € → 0,00 €` et le mois d'août `88,00 € → 81,02 €`. **LE SOL DE RÉFÉRENCE DE LA CAMPAGNE CHANGE** : `Summe 19:00 / 88,00 € brut / −6,98 € / 81,02 €` remplace `19:00 / 88,00 €` cité aux TEST 48–51 | TEST 52 (montant, trace, effet sur le mois) | à la sortie d'usine | **CONSERVÉ — NOUVEAU SOL** |
 | P-TEST52-ABLEHNUNG (P1, TEST 52) | 1ᵉʳ Lohnabzug du même 6,98 €, laissé en `abgelehnt` avec le motif « P-TEST52 : Beleg wurde nachgereicht, Differenz wird geprüft » | objet de campagne (preuve du motif obligatoire) | Lohn → Abzüge | **CONSERVÉ, INERTE** : un refus n'écrit aucun mouvement d'argent (mesuré : compte resté `−6,98 €`, mois resté `88,00 €`). C'est la preuve écran de la clause « motif obligatoire » | TEST 52 | à la sortie d'usine | **CONSERVÉ, INERTE** |
-| P-TEST52-N237-A (P1, n°237) | Lohnabzug `22zxqsj` 0,59 € — proposé puis refusé sur le chunk NEUF, motif « P-TEST52 n237 Re-Messung … » | re-mesure du correctif, côté Lohn | Lohn → Abzüge | **CONSERVÉ, INERTE** — aucun argent déplacé. `22zxqsj` est un id ORPHELIN (absent de `sd.mitarbeiter`) : sa cloche n'est lue par aucun écran, d'où le report de la preuve sur `daniel-hebinger` | n°237 (re-mesure côté Lohn) | à la sortie d'usine | **CONSERVÉ, INERTE** |
-| P-TEST52-N237-B (P1, n°237) | Lohnabzug `daniel-hebinger` **28,48 €, mois 2026-08 — REFUSÉ le 18.08 ~01:50** avec le motif « P-TEST52 n237 : Beleg nachgereicht, Differenz wird mit dem Mitarbeiter geklaert » | preuve écran du correctif n237, les deux côtés de la charnière | Lohn → Abzüge (ligne `✕ ABGELEHNT`) ; cloche de Daniel Hebinger | **CONSERVÉ, INERTE — aucun argent déplacé.** Le compte carburant reste `−28,48 €` et le badge `⏳ VORGESCHLAGEN` a cédé la place au bouton `💶 Vom Lohn abziehen` : la dette reste offerte à une prochaine proposition. La cloche du Mitarbeiter porte désormais UNE entrée « Kein Abzug vom Lohn … Die Differenz bleibt offen » à la place de la promesse (badge 6 → 6). Rien à nettoyer : un refus motivé est un état métier légitime | n°237 **CLOS** ; TEST 52 clause « trace » | à la sortie d'usine | **CONSERVÉ, INERTE** |
+| P-TEST52-N237-A (P1, n°237) | Lohnabzug `22zxqsj` 0,59 € — proposé puis refusé sur le chunk NEUF, motif « P-TEST52 n237 Re-Messung … » | re-mesure du correctif, côté Lohn | Lohn → Abzüge | **CONSERVÉ, INERTE** — aucun argent déplacé. `22zxqsj` est un id ORPHELIN (absent de `sd.mitarbeiter`) : sa cloche n'est lue par aucun écran, d'où le report de la preuve sur `dorian-hellmann` | n°237 (re-mesure côté Lohn) | à la sortie d'usine | **CONSERVÉ, INERTE** |
+| P-TEST52-N237-B (P1, n°237) | Lohnabzug `dorian-hellmann` **28,48 €, mois 2026-08 — REFUSÉ le 18.08 ~01:50** avec le motif « P-TEST52 n237 : Beleg nachgereicht, Differenz wird mit dem Mitarbeiter geklaert » | preuve écran du correctif n237, les deux côtés de la charnière | Lohn → Abzüge (ligne `✕ ABGELEHNT`) ; cloche de Dorian Hellmann | **CONSERVÉ, INERTE — aucun argent déplacé.** Le compte carburant reste `−28,48 €` et le badge `⏳ VORGESCHLAGEN` a cédé la place au bouton `💶 Vom Lohn abziehen` : la dette reste offerte à une prochaine proposition. La cloche du Mitarbeiter porte désormais UNE entrée « Kein Abzug vom Lohn … Die Differenz bleibt offen » à la place de la promesse (badge 6 → 6). Rien à nettoyer : un refus motivé est un état métier légitime | n°237 **CLOS** ; TEST 52 clause « trace » | à la sortie d'usine | **CONSERVÉ, INERTE** |
 | P-K54 (TEST 54) | Kraftstoff-Anfrage de `T14-MA-B` sur `P-TEST17-STORNO · Do 20.08.26` — Umweg `Industriestr. 40, 68169 Mannheim`, Auto `DA-AB 1100`, `≈ 53,9 km`, **Vorschlag 8,62 € → freigegeben 7,00 €**, motif « P-K54 Arbitrage: Umweg Mannheim nur zur Haelfte betrieblich … » | acte métier réel sur objet de campagne | Kraftstoff → Leitstand ; MITARBEITER-ANSICHT `T14-MA-B` → Anträge → ⛽ Kraftstoff ; Auswertung (Wochen-Tabelle) | **CONSERVÉ — L'ARGENT A BOUGÉ.** `angenommen`, `Gesendet: 7,00 €`, **Tankbeleg dû** (bandeau `🚨 2 Tankbeleg(e) FEHLEN … T4-MA-STORNO, T14-MA-B`). Le cumul carburant d'août passe de `6,98 €` à **`13,98 €`** : c'est l'effet mesuré du test. Le compte du Mitarbeiter reste `0,00 €` tant qu'aucun Beleg n'est déposé (le compte porte la *différence*, pas le versement). La paie d'août n'est **pas** touchée (`88,00 € · −6,98 € · 81,02 €`) | TEST 54 (dépôt, contrôle, arbitrage, approbation, paiement, notifications, compte) | à la sortie d'usine | **CONSERVÉ — NOUVEAU CUMUL CARBURANT 13,98 €** |
 | P-K54-B (TEST 54) | Kraftstoff-Anfrage **Besonderheit** de `T14-MA-B` — « P-K54-B Werkzeug beim Haendler abgeholt — keine Schicht », Bus `DA-AB 3900` (12 l/100 km), `≈ 24 km` nur Hinfahrt, `Vorschlag 5,76 €`, **REFUSÉE** avec le motif « P-K54-B Ablehnung: Werkzeugabholung war nicht beauftragt — bitte vorher bei der Einsatzleitung anmelden » | objet de campagne (preuve du refus motivé) | Kraftstoff → Leitstand ; écran du Mitarbeiter ; cloche du Mitarbeiter | **CONSERVÉ, INERTE — aucun argent déplacé** : `Freigegeben —`, cumul du mois inchangé à `13,98 €`, compte du Mitarbeiter `0,00 €`. C'est la preuve écran de la clause « refus **avec motif** » et de son arrivée chez l'homme (cloche `11 → 12`, motif mot pour mot). Rien à nettoyer : un refus motivé est un état métier légitime | TEST 54 (branche refus) | à la sortie d'usine | **CONSERVÉ, INERTE** |
 | P-T55 (TEST 55) | `P-T55-beleg-A-aral.pdf` · `P-T55-beleg-B-zwei-tankungen.pdf` (2 pages) · `P-T55-beleg-C-unleserlich.pdf` | justificatifs PDF semes | attaches au Beleg de la demande `P-K54` de `T14-MA-B` (transaction `Gesendet 7,00 €`) ; ids `file:*` internes ; sha256(16) `44ca458f8cace63a` / `3fed57aabd2f95d9` / `1ab2969d28512854` | demande `ANGENOMMEN · TANKBELEG FEHLT` | TEST 55 (depot, lecture OCR, n°242) | **OUI** — trois `file:*` + le Beleg restent en production ; le Beleg est volontairement laisse **`BELEG ERHALTEN`** (non tranche) pour garder a l'ecran la preuve vivante du n°242. Generateur : `docs/AUTOPILOT/local/t55-belege.cjs` (regenerable) | ACTIF |
@@ -244,7 +244,7 @@ restent en place, comme au TEST 48) :
 
 | sujet | rôle dans ce tick |
 |---|---|
-| `plan:week:10.08-16.08.76` (semaine **2076**) | artefact de campagne **vide** avant et après — choisi précisément parce qu'aucune donnée de Wilfrid n'y vit |
+| `plan:week:10.08-16.08.76` (semaine **2076**) | artefact de campagne **vide** avant et après — choisi précisément parce qu'aucune donnée de Proprietaire n'y vit |
 | `P-TEST17-STORNO` (Baustelle) | porte la Schicht du jeudi 20.08 dont l'Ist-Zeit a servi de témoin monétaire |
 | `T4-MA-STORNO` (`74mhuf0`) | Mitarbeiter de cette Schicht — `std 15,00 € + Funktionszusatz « 100 » 7,00 €` = 22,00 €/h |
 
@@ -262,7 +262,7 @@ rendre le sol si le superviseur avait tué celui-ci en cours de mesure.
 
 | objet | où | valeurs | état final |
 |---|---|---|---|
-| recette manuelle **`P-N286-C`** | carte `Kosten & Erlöse ▸ Baustellen ▸ août 2026`, chantier `P-TEST17-STORNO`, porte « 2 · Manuell » | `Betrag 250.49` · période **pré-remplie gardée** `2026-08-20 → 2026-08-20` · `bezahlt` coché · auteur `wilfried_r@yahoo.fr` | **RETIRÉE** — `×` sur la puce de la carte, puis `✕ aufheben` au module LN |
+| recette manuelle **`P-N286-C`** | carte `Kosten & Erlöse ▸ Baustellen ▸ août 2026`, chantier `P-TEST17-STORNO`, porte « 2 · Manuell » | `Betrag 250.49` · période **pré-remplie gardée** `2026-08-20 → 2026-08-20` · `bezahlt` coché · auteur `ma-4@example.invalid` | **RETIRÉE** — `×` sur la puce de la carte, puis `✕ aufheben` au module LN |
 | numéro `P-N286-C` posé sur le **Kasten** `17.08-23.08.26 \| 2` | effet de bord de la porte manuelle (`propagateNr`) | — | **RETIRÉ** — champ relu **vide à `input.value`** |
 
 **SOL RENDU, VÉRIFIÉ SUR LES TROIS SURFACES** : carte `0 MIT ERLÖS · 2 NOCH
@@ -342,7 +342,7 @@ planche est une fenêtre d'impression éphémère), aucun compte touché. Les
 deux seules écritures du tick sont l'aller-retour de `qrAnzahl`
 (`state:material` 114 → 115 → 116), tracées dans `STATE-DIFFS`.
 
-⚠ **À signaler à Wilfrid, pas à corriger par le worker** : `FA Magnet` et
+⚠ **À signaler à Proprietaire, pas à corriger par le worker** : `FA Magnet` et
 `Gleismagnet bis 1000 Hz` portent réellement le même code court `M-MAGNET`
 en production. L'application le NOMME désormais partout (chip + refus de
 scan) ; la **donnée** reste ambiguë. Changer le nom d'un article de
@@ -465,7 +465,7 @@ une destruction, pas un nettoyage.
 
 | objet | porte | valeurs | sort |
 |---|---|---|---|
-| recette manuelle **`P-N286-D`** | carte `Kosten & Erlöse ▸ Baustellen ▸ août 2026`, chantier `P-TEST17-STORNO`, porte « 2 · Manuell » | `Betrag 250.49` · période **pré-remplie gardée** `2026-08-20 → 2026-08-20` · `bezahlt` coché · auteur `wilfried_r@yahoo.fr` | **RETIRÉ** par le `×` de la puce — `fin.rechnungen = []` |
+| recette manuelle **`P-N286-D`** | carte `Kosten & Erlöse ▸ Baustellen ▸ août 2026`, chantier `P-TEST17-STORNO`, porte « 2 · Manuell » | `Betrag 250.49` · période **pré-remplie gardée** `2026-08-20 → 2026-08-20` · `bezahlt` coché · auteur `ma-4@example.invalid` | **RETIRÉ** par le `×` de la puce — `fin.rechnungen = []` |
 | numéro `P-N286-D` posé sur le **Kasten** `17.08-23.08.26 \| 2` | effet de bord de la porte manuelle (`propagateNr`) | — | **RETIRÉ** par `✕ aufheben` au LN — deux champs relus **vides à `input.value`** |
 | document Datencenter « Rechnung P-N286-D » | créé par la même porte (conséquence, non demandée) | catégorie `🧾 Rechnungen` | **DISPARU** avec la recette — `Alle (7) → (6)` |
 
@@ -661,7 +661,7 @@ l.166), jamais `T11-BAU-NACHTRAG` sur cet article (**témoin permanent du `n°31
 
 | corrélation | objets créés en production | état final |
 |---|---|---|
-| `P-N314-20260821-001` | `Ausgabe` 4 `T10-BAU-CONFIRM` (Daniel Hebinger) · `Transfer` → `P-TEST13-BAU` (P-TEST13-ABR, crée la remise `depot`) · `Rückgabe` 2 comptoir · `Rückgabe` 2 **Fehlschlag** | **soldé** — 0 dehors |
+| `P-N314-20260821-001` | `Ausgabe` 4 `T10-BAU-CONFIRM` (Dorian Hellmann) · `Transfer` → `P-TEST13-BAU` (P-TEST13-ABR, crée la remise `depot`) · `Rückgabe` 2 comptoir · `Rückgabe` 2 **Fehlschlag** | **soldé** — 0 dehors |
 | `P-N314-20260821-002` | `Ausgabe` 3 `P-TEST13-BAU` (P-TEST13-ABR) · `Rückgabe` 1 comptoir · `Rückgabe` 2 **Storno** | **soldé** |
 | `P-N314-20260821-003` | idem `-002`, **re-mesure sur le chunk final** | **soldé** |
 | `P-N314-20260821-004` | idem `-001`, **re-mesure sur le chunk final** | **soldé** |
@@ -797,7 +797,7 @@ exactement le loyer de `P-TEST49-Unterkunft`), **puis 3200,00 € -> 2300,00 €
 periode est repoussee au 2027-02-01. Ce n'est **pas un defaut** — c'est la regle du `n°150`
 (« hors de sa vie, une maison ne coute rien ») qui fonctionne. Mais tout semis d'occupation
 doit desormais choisir une maison **deja vivante dans le mois**, sous peine de deplacer un
-chiffre d'argent chez Wilfrid.
+chiffre d'argent chez Proprietaire.
 
 ## `n°319` — RETEST `P3` l.186 · OBJETS DE SEMIS, ET CE QU'IL EN RESTE · 21.08.2026
 
@@ -1034,7 +1034,7 @@ terrain de la langue.
 `T12-A`, `T12-B`, `T12-C`, `T12-D-APRES`, `P-TEST17-STORNO`,
 `T10-BAU-CONFIRM`, `T8-BAU-KASKADE`, `T4-BAU-STORNO`, `T6-BAU-AUSFALL`,
 `T14-BAU-PRAESENZ`, `T11-BAU-NACHTRAG`. Coéquipiers nommés : `T14-MA-B`,
-`T14-MA-C`, `Daniel Hebinger`.
+`T14-MA-C`, `Dorian Hellmann`.
 
 **AUCUN OBJET `P-*` CRÉÉ CE TICK.** Aucune écriture métier : la seule donnée
 touchée est le **nom** de `T4-MA-STORNO`, flippé et **restauré dans le même
@@ -1042,7 +1042,7 @@ tick** (`app:stammdaten` 292 → 293 → 294).
 
 **MANQUE CONNU, POUR LE TICK QUI JOUERA LE TÉLÉPHONE** : aucun objet de
 campagne ne porte de numéro. 28 des 69 Mitarbeiter en ont un
-(`Daniel Hebinger` = `00491603341804`, etc.), mais ce sont de **vraies
+(`Dorian Hellmann` = `00491603341804`, etc.), mais ce sont de **vraies
 personnes**. Le tick du téléphone devra **semer** un numéro d'essai sur
 `T4-MA-STORNO` et l'effacer dans le même tick.
 
@@ -1052,7 +1052,7 @@ personnes**. Le tick du téléphone devra **semer** un numéro d'essai sur
 |---|---|---|---|
 | Mitarbeiter `T14-MA-B` | `3r9br6e` | sujet du flip de nom | **restauré**, 8 car. |
 | Fahrt `T10-BAU-CONFIRM 08:00` | `4443f0cc-ef4d-4866-b29e-3a5732fad762` | voiture d'essai (`DA-AB 1130`, 4 places) | **vide**, comme à l'ouverture |
-| Fahrt `T10-BAU-CONFIRM 07:00` | `c36b4f93-0791-46c9-8080-d7f139cfe0f5` | témoin non touché | `Daniel Hebinger`, 3 libres |
+| Fahrt `T10-BAU-CONFIRM 07:00` | `c36b4f93-0791-46c9-8080-d7f139cfe0f5` | témoin non touché | `Dorian Hellmann`, 3 libres |
 | Fahrt `2026-08-14 06:00` | `c85ae509-6c70-4262-ae09-0b63ac2f4cb8` | témoin non touché | `Alex Nguefack` |
 
 **RIEN À NETTOYER** : aucun objet `P-*` créé ce tick. Les deux écritures de
@@ -1099,7 +1099,7 @@ Verwaltung, catégorie `sonstiges`, créé par le formulaire `＋ Typ` de l'écr
 demandait « une preuve d'écran sur un type `P-*` jetable ». Il était le seul
 moyen de faire jouer la chaîne `pflichtUmschalten → dokumentTypSpeichern →
 pflicht → maPlanbar/nichtPlanbar` à l'écran **sans toucher un seul des cinq
-`Pflicht` de Wilfrid**, ce que la ligne interdisait explicitement.
+`Pflicht` de Proprietaire**, ce que la ligne interdisait explicitement.
 
 **CE QU'IL A FAIT PENDANT SA VIE** : quatre écritures dans `state:verwaltung`
 (**v142 → v146**) — créer, `Pflicht` ON, `Pflicht` OFF, supprimer. Pendant
@@ -1143,7 +1143,7 @@ empfänger T4-MA-STORNO · einsatzbereit`, posée le **21.08.2026 05:23**, notiz
 1. `↩ Rückgabe · P-TEST40-Kegel · 1 · T12-A → Lager`, **22.08.2026 02:46**,
    `quelle: "storno"`, `stornoVon: <id de l'Ausgabe du 21.08>`, notiz
    « Storno der Ausgabe — **P-K64-20260822-001** Baustelle T12-A storniert -
-   Material nie abgeholt », `wer: wilfried_r@yahoo.fr`. **C'est la
+   Material nie abgeholt », `wer: ma-4@example.invalid`. **C'est la
    compensation du Storno.**
 2. `➡ Ausgabe · P-TEST40-Kegel · 1 · T12-A · T4-MA-STORNO`, **22.08.2026
    ~02:53**, notiz `P-RETEST-L7-20260822-001 Saat fuer Zweig alter NEU GESETZT
@@ -1407,7 +1407,7 @@ permis sans porteur — `22zxqsj` (`FT-FS-01 · B · 2029-12-31`, résidu FINALT
 et `p-saat-alpha` / `p-saat-bravo` / `p-saat-delta` (résidus de semis `?saat=1`,
 sans numéro). **Le worker n'efface pas de données** ; depuis le `n°333` elles
 sont **visibles et nommées** à l'écran (chip `4 EINTRÄGE OHNE MITARBEITER`,
-`title` = les quatre ids). Leur sort appartient au werksreset ou à Wilfrid.
+`title` = les quatre ids). Leur sort appartient au werksreset ou à Proprietaire.
 
 ### Corrélation `P-L204-20260822-001` — RETEST `P0` (Wortlaut 165)
 

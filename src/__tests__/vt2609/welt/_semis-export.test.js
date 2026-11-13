@@ -1,7 +1,7 @@
 // ============================================================
 //  VT2609 · EXPORT DU J0 — le STOCK seul, pour le semis du staging.
 //
-//  Le test réel (ordre de Wilfrid du 10.09) se joue sur l'application : le
+//  Le test réel (ordre de Proprietaire du 10.09) se joue sur l'application : le
 //  mouvement des 14 jours est l'affaire des agents et du Drehbuch, pas d'un
 //  semis. Ce banc photographie donc MEM après `weltBauen()` SEUL — les
 //  Stammdaten des quinze, les dossiers Pflicht, les congés, les huit
