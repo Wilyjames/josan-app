@@ -9,7 +9,7 @@ let db;
 const todo = { id: "t-1", titel: "Ordner prüfen", besitzerRolle: "verwaltung", zugewiesenVon: "teamleiter",
   quelle: "zugewiesen", status: "erledigt", statusVerlauf: [] };
 beforeAll(async () => {
-  db = await weltAufbauen(); await koordGarde(db, "an"); /* D3 (39) : garde T1 sous la clé AUS, allumée ici */
+  db = await weltAufbauen(); await koordGarde(db, "an"); /* D3 (39) : garde T1 derrière la porte C15 e18_01, scharf ici */
   await db.exec("set session_replication_role = replica");
   await db.query("insert into public.app_state (key, value, version) values ('state:koordination', $1, 1) on conflict (key) do update set value = excluded.value",
     [JSON.stringify({ todos: [todo], ziele: [], berichte: [], entscheidungen: [], entscheidungAufschuebe: [] })]);

@@ -13,7 +13,7 @@ const basis = () => ({
   ],
   ziele: [], berichte: [{ id: "b-1", abteilung: "verwaltung", titel: "Woche" }], entscheidungen: [], entscheidungAufschuebe: [],
 });
-beforeAll(async () => { db = await weltAufbauen(); await koordGarde(db, "an"); /* D3 (39) : garde T1 sous la clé AUS, allumée ici */ }, 600000);
+beforeAll(async () => { db = await weltAufbauen(); await koordGarde(db, "an"); /* D3 (39) : garde T1 derrière la porte C15 e18_01, scharf ici */ }, 600000);
 afterAll(async () => db && db.close());
 beforeEach(async () => {
   await db.exec("set session_replication_role = replica");

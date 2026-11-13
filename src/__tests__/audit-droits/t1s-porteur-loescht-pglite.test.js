@@ -20,7 +20,7 @@ async function versuch(rolle, todos) {
   });
   return code;
 }
-beforeAll(async () => { db = await weltAufbauen(); await koordGarde(db, "an"); /* D3 (39) : garde T1 sous la clé AUS, allumée ici */ }, 600000);
+beforeAll(async () => { db = await weltAufbauen(); await koordGarde(db, "an"); /* D3 (39) : garde T1 derrière la porte C15 e18_01, scharf ici */ }, 600000);
 afterAll(async () => db && db.close());
 it("R3 : la Verwaltung (porteur) efface la tâche que le Teamleiter lui a donnée → doit être refusé", async () => {
   await setzen([tl, selbst]);

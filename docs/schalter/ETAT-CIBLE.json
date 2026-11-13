@@ -1293,11 +1293,10 @@
    "migration": "20261113432580_m2_ma_zellen_index.sql"
   },
   {
-   "quelle": "read_from",
-   "cle": "koordination:aufgaben_garde",
-   "prod": null,
-   "staging": null,
-   "valeur_ein": "an",
+   "quelle": "c15",
+   "cle": "e18_01",
+   "prod": false,
+   "staging": false,
    "fiche": "docs/schalter/koordination-aufgaben-garde.md",
    "migration": "20261113432920_t1_koord_aufgaben_garde.sql"
   }

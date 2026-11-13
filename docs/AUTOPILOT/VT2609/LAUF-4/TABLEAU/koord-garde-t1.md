@@ -12,4 +12,4 @@
 - R3 (porteur efface la tâche donnée) sur coord/koord-garde-r3 depuis 01112c648 : migration 20261107135400 (numéro proposé à A, 20261107T083517Z), c15_e18_garde mot pour mot de 135300 sauf la règle de suppression. t1s rouge 1/3 → vert ; T1 17/17 ; mutants 3/3 ; voisins 449 ; droits-fuites 231/231.
 
 État 2026-11-07 : RENDU R3 chez C.aud-vorschl (copie A, B).
-- 13.11.2026 (D3, train 39) : revient comme UNE migration 20261113432920 (corps final de 135400 + clé AUS koordination:aufgaben_garde), fiche docs/schalter/koordination-aufgaben-garde.md.
+- 13.11.2026 (D3, train 39) : revient comme UNE migration 20261113432920 (corps final de 135400 derrière la porte C15 e18_01, v2 option A décision M4 ib1d), fiche docs/schalter/koordination-aufgaben-garde.md.

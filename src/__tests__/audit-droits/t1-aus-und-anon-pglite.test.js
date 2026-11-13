@@ -1,9 +1,10 @@
-// D3 (train 39, 13.11.2026, M2.s-droits37, ordre M4 hy1q) — R3 koord / T1 revient SOUS la clé AUS
-// read_from["koordination:aufgaben_garde"]. Ce banc prouve :
-//  ① sous AUS (clé absente ou « aus »), c15_e18_garde laisse passer ce qu'elle laisse passer aujourd'hui
-//     (aucun droit retiré sans interrupteur) ;
-//  ② sous AN, la même écriture est refusée (42501) ;
-//  ③ la fonction neuve koord_aufgaben_garde_an() n'est appelable ni par anon ni par authenticated (42501) ;
+// D3 (train 39, 13.11.2026, M2.s-droits37, ordre M4 hy1q ; v2 = option A, décision M4 ib1d) — R3 koord / T1
+// revient DERRIÈRE SA PORTE C15 e18_01 (scharf = false par défaut). Ce banc prouve :
+//  ① sous AUS (porte posée par la migration, scharf = false ; ou remise à false), c15_e18_garde laisse
+//     passer ce qu'elle laisse passer aujourd'hui (aucun droit retiré sans interrupteur) ;
+//  ② porte scharf (AN) : la même écriture est refusée (42501) ;
+//  ③ la fonction neuve koord_t1_urteil(...) n'est appelable ni par anon ni par authenticated (42501) ;
+//  ③b la migration pose la porte e18_01 à scharf = false, sans écraser une porte déjà réglée ;
 //  ④ sous AUS, 5 écritures (T1, T1b, R1, R3, témoin donneur) rendent le MÊME code et la MÊME valeur
 //     que dans le monde SANS 20261113432920 (= corps posé 20261031160200) — demande A.mig vyqf.
 // Données inventées.
@@ -30,27 +31,37 @@ async function kraftstoffPrueft() {
 beforeAll(async () => { db = await weltAufbauen(); }, 600000);
 afterAll(async () => db && db.close());
 
-it("① AUS (clé absente) : kraftstoff passe la tâche du Teamleiter à « geprueft » → passe, comme aujourd'hui", async () => {
+it("①⁰ la migration pose la porte e18_01, scharf = false", async () => {
+  const r = (await db.query("select scharf from public.app_state_c15_schalter where tuer = 'e18_01'")).rows;
+  expect(r).toEqual([{ scharf: false }]);
+});
+it("① AUS (porte posée par la migration) : kraftstoff passe la tâche du Teamleiter à « geprueft » → passe, comme aujourd'hui", async () => {
   await poser();
   expect(await kraftstoffPrueft()).toEqual({ code: "ok", geprueft: true });
 });
-it("① AUS (clé « aus ») : même écriture → passe, comme aujourd'hui", async () => {
+it("① AUS (porte remise à false) : même écriture → passe, comme aujourd'hui", async () => {
   await koordGarde(db, "aus"); await poser();
   expect(await kraftstoffPrueft()).toEqual({ code: "ok", geprueft: true });
 });
-it("② AN : même écriture → 42501, la valeur ne bouge pas", async () => {
+it("② AN (porte e18_01 scharf) : même écriture → 42501, la valeur ne bouge pas", async () => {
   await koordGarde(db, "an"); await poser();
   expect(await kraftstoffPrueft()).toEqual({ code: "42501", geprueft: false });
   await koordGarde(db, "aus");
 });
 for (const rolle of ["anon", "authenticated"]) {
-  it(`③ ${rolle} n'appelle pas koord_aufgaben_garde_an() → 42501`, async () => {
+  it(`③ ${rolle} n'appelle pas koord_t1_urteil(...) → 42501`, async () => {
     let code = "ok";
     await db.exec(`set role ${rolle}`);
-    try { await db.query("select public.koord_aufgaben_garde_an()"); } catch (e) { code = e.code; } finally { await db.exec("reset role"); }
+    try { await db.query("select public.koord_t1_urteil('UPDATE', 'state:koordination', null, null)"); } catch (e) { code = e.code; } finally { await db.exec("reset role"); }
     expect(code).toBe("42501");
   });
 }
+it("③b rejouer l'insert de la migration n'écrase pas une porte déjà scharf", async () => {
+  await koordGarde(db, "an");
+  await db.exec(`insert into public.app_state_c15_schalter (tuer, scharf, notiz) values ('e18_01', false, 'rejeu') on conflict (tuer) do nothing`);
+  expect((await db.query("select scharf from public.app_state_c15_schalter where tuer = 'e18_01'")).rows).toEqual([{ scharf: true }]);
+  await koordGarde(db, "aus");
+});
 
 // ④ AUS comparé au corps posé 160200 (monde sans 20261113432920)
 const OHNE = "20261113432920_t1_koord_aufgaben_garde.sql";
