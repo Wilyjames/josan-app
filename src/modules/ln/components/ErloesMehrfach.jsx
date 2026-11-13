@@ -74,7 +74,7 @@ export default function ErloesMehrfach({ schichten = [], zuordnung = {}, rechnre
     </span>;
   };
   return <div data-anker="erloes-mehrfach">
-    <div className="table-scroll"><table className="tbl">
+    <div className="table-scroll ts-karten"><table className="tbl tbl-karten">
       <thead><tr>
         <th>{tt("Tag")}</th><th>{tt("Baustelle")}</th><th>{tt("A-Nr.")}</th>
         <th>{tt("Rechnung (Kasten)")}</th><th>{tt("Rechnungen (Schicht)")}</th>
@@ -83,11 +83,11 @@ export default function ErloesMehrfach({ schichten = [], zuordnung = {}, rechnre
         {schichten.map((s) => {
           const nrs = schichtNummern(zuordnung[s.key]);
           return <tr key={s.key} data-anker={"erloes-schicht-" + s.key}>
-            <td>{`${DAYS_S[s.d] || ""} ${s.datum}`}</td>
-            <td>{s.baustelle || "—"}</td>
-            <td>{s.anr || "—"}</td>
-            <td>{s.kastenNr || "—"}</td>
-            <td>
+            <td data-lbl={tt("Tag")}>{`${DAYS_S[s.d] || ""} ${s.datum}`}</td>
+            <td data-lbl={tt("Baustelle")}>{s.baustelle || "—"}</td>
+            <td data-lbl={tt("A-Nr.")}>{s.anr || "—"}</td>
+            <td data-lbl={tt("Rechnung (Kasten)")}>{s.kastenNr || "—"}</td>
+            <td data-lbl={tt("Rechnungen (Schicht)")}>
               {nrs.length ? nrs.map((nr) => chip(s, nr)) : <span>—</span>}
               {darf && (offen === s.key
                 ? <NummerFeld id={s.key} rechnreg={rechnreg} ausgang={ausgang} busy={busy} label={tt("Rechnungsnummer")}
@@ -99,12 +99,12 @@ export default function ErloesMehrfach({ schichten = [], zuordnung = {}, rechnre
         })}
       </tbody>
     </table></div>
-    {darf && baustellen.length > 0 && <div className="table-scroll"><table className="tbl" data-anker="erloes-baustelle-zuordnen">
+    {darf && baustellen.length > 0 && <div className="table-scroll ts-karten"><table className="tbl tbl-karten" data-anker="erloes-baustelle-zuordnen">
       <thead><tr><th>{tt("Baustelle")}</th><th>{tt("Rechnung für alle Schichten der Baustelle")}</th></tr></thead>
       <tbody>
         {baustellen.map(([name, ss]) => <tr key={name}>
-          <td>{`${name} (${ss.length})`}</td>
-          <td>{offen === "bst:" + name
+          <td data-lbl={tt("Baustelle")}>{`${name} (${ss.length})`}</td>
+          <td data-lbl={tt("Rechnung für alle Schichten der Baustelle")}>{offen === "bst:" + name
             ? <NummerFeld id={"bst-" + name} rechnreg={rechnreg} ausgang={ausgang} busy={busy} label={tt("Rechnungsnummer")}
                 vorschlaege={vorschlaegeFuerSchicht(rechnreg, ss.map((s) => s.anr).filter(Boolean).join(","), [])}
                 onSetzen={(nr) => onZuordnen(ss.map((s) => s.key), nr, name)} />

@@ -117,16 +117,16 @@ export default function ErloesSchirm({ data, week: weekProp = null, rechnreg, fi
               </tbody>
             </table></div>}
         {geld && geld.zeilen.length > 0 &&
-          <div className="table-scroll"><table className="tbl" data-anker="erloes-geldeingang-je-baustelle">
+          <div className={mehrfach ? "table-scroll ts-karten" : "table-scroll"}><table className={mehrfach ? "tbl tbl-karten" : "tbl"} data-anker="erloes-geldeingang-je-baustelle">
             <thead><tr>
               <th>{tt("Baustelle")}</th><th>{tt("Schichten mit Nummer")}</th><th>{tt("Rechnungen")}</th><th>{tt("Geldeingang")}</th>
             </tr></thead>
             <tbody>
               {geld.zeilen.map((z) => <tr key={z.baustelle}>
-                <td>{z.baustelle}</td>
-                <td>{`${z.schichtenMitNr} / ${z.schichten}`}</td>
-                <td>{z.rechnungen.length ? z.rechnungen.map((r) => `${r.nr} (${mehrfach && r.storniert ? tt("storniert") : eur(r.eingNetto)}${!(mehrfach && r.storniert) && r.offen > 0.005 ? ", " + tt("offen") + " " + eur(r.offen) : ""})`).join(" · ") : "—"}</td>
-                <td><b>{eur(z.geldeingang)}</b></td>
+                <td data-lbl={mehrfach ? tt("Baustelle") : undefined}>{z.baustelle}</td>
+                <td data-lbl={mehrfach ? tt("Schichten mit Nummer") : undefined}>{`${z.schichtenMitNr} / ${z.schichten}`}</td>
+                <td data-lbl={mehrfach ? tt("Rechnungen") : undefined}>{z.rechnungen.length ? z.rechnungen.map((r) => `${r.nr} (${mehrfach && r.storniert ? tt("storniert") : eur(r.eingNetto)}${!(mehrfach && r.storniert) && r.offen > 0.005 ? ", " + tt("offen") + " " + eur(r.offen) : ""})`).join(" · ") : "—"}</td>
+                <td data-lbl={mehrfach ? tt("Geldeingang") : undefined}><b>{eur(z.geldeingang)}</b></td>
               </tr>)}
               <tr><td><b>{tt("Summe")}</b></td><td /><td /><td><b>{eur(geld.gesamt)}</b></td></tr>
             </tbody>
