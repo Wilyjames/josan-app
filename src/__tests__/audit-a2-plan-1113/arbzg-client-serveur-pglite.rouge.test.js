@@ -20,7 +20,8 @@ import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
 import { emptyBlock } from "../../lib/woche.js";
-import { arbzgSchreibPruefung } from "../../lib/arbzgSchreiben.js";
+import * as T37 from "../../lib/arbzgSchreiben.js";
+const { arbzgSchreibPruefung } = T37;
 
 const MA = "00000000-0000-4000-8000-0000000a2a01";
 const BAU = "00000000-0000-4000-8000-0000000a2b01";
@@ -54,27 +55,80 @@ beforeAll(async () => {
   await db.query("insert into public.mitarbeiter (id, name) values ($1, 'P-A2 Muster')", [MA]);
   await db.query("insert into public.baustellen (id, name) values ($1, 'P-A2-Baustelle')", [BAU]);
   // l'interrupteur reste AUS : on interroge le juge du serveur directement (arbzg_tag_befund)
-  await schicht("2026-12-08", "06:00", "17:00", "a2:pause");   // mardi : 11 h brutes, 10 h de travail
+  await schicht("2026-12-08", "06:00", "16:30", "a2:pause");   // mardi : 10 h 30 brutes, 9 h 45 de travail (pause légale 45 min)
+  await schicht("2026-12-10", "06:00", "17:00", "a2:pause2");  // jeudi : 11 h brutes, 10 h 15 de travail (pause légale 45 min)
+  await schicht("2026-12-11", "06:00", "10:00", "a2:teil1");   // vendredi : service coupé
+  await schicht("2026-12-11", "11:00", "15:00", "a2:teil2");
   await schicht("2026-12-06", "14:00", "23:00", "a2:so");      // dimanche (semaine d'avant)
   await schicht("2026-12-07", "06:00", "14:00", "a2:mo");      // lundi
 }, 240000);
 
 describe("client et serveur jugent la même journée de la même façon", () => {
-  it("FAUTE-A2-plan-02 — mardi 06:00-17:00 (pause 60 min) : même verdict", async () => {
-    const neu = { tag: "KW50", monday: MONTAG, blocks: [kasten({ 1: "06:00-17:00" }, NAME)] };
+  it("FAUTE-A2-plan-02 — mardi 06:00-16:30 (9 h 45 de travail) : même verdict", async () => {
+    const neu = { tag: "KW50", monday: MONTAG, blocks: [kasten({ 1: "06:00-16:30" }, NAME)] };
     const client = arbzgSchreibPruefung({ alt: vorher, neu }).verstoesse.filter((v) => v.tag === 1).flatMap((v) => v.regeln);
     const serveur = await befund("2026-12-08");
-    expect(client).toEqual([]);                 // le client : 600 min nettes, pas plus de dix heures
-    // ROUGE : le serveur rend ['tag_plafond'] (660 min brutes) — l'écran dit oui, l'écriture est refusée.
+    expect(client).toEqual([]);                 // le client : pas plus de dix heures de travail
+    // ROUGE sur ee18deeb2c : le serveur rend ['tag_plafond'] (630 min brutes) — l'écran dit oui, l'écriture est refusée.
     expect(serveur).toEqual(client);
+  });
+  it("FAUTE-A2-plan-02 — jeudi 06:00-17:00 (10 h 15 de travail) : les deux refusent", async () => {
+    const neu = { tag: "KW50", monday: MONTAG, blocks: [kasten({ 3: "06:00-17:00" }, NAME)] };
+    const client = arbzgSchreibPruefung({ alt: vorher, neu }).verstoesse.filter((v) => v.tag === 3).flatMap((v) => v.regeln);
+    expect(client).toEqual(["tag_plafond"]);
+    expect(await befund("2026-12-10")).toEqual(client);
+  });
+  it("FAUTE-A2-plan-04 — vendredi 06-10 puis 11-15 : ni l'un ni l'autre ne refuse", async () => {
+    const neu = { tag: "KW50", monday: MONTAG, blocks: [kasten({ 4: "06:00-10:00" }, NAME), kasten({ 4: "11:00-15:00" }, NAME)] };
+    const client = arbzgSchreibPruefung({ alt: vorher, neu }).verstoesse.filter((v) => v.tag === 4).flatMap((v) => v.regeln);
+    expect(client).toEqual([]);
+    // ROUGE sur ee18deeb2c : le serveur rend ['ruhe'] pour la journée coupée.
+    expect(await befund("2026-12-11")).toEqual(client);
   });
 
   it("FAUTE-A2-plan-03 — lundi 06:00 après dimanche 23:00 : même verdict", async () => {
     const neu = { tag: "KW50", monday: MONTAG, blocks: [kasten({ 0: "06:00-14:00" }, NAME)] };
-    const client = arbzgSchreibPruefung({ alt: vorher, neu }).verstoesse.filter((v) => v.tag === 0).flatMap((v) => v.regeln);
+    const vorwoche = { tag: "KW49", monday: new Date(2026, 10, 30).toISOString(), blocks: [kasten({ 6: "14:00-23:00" }, NAME)] };
+    // le chemin réel : les semaines voisines que la page a lues (planung.js:847, App.jsx setP)
+    // ROUGE sur ee18deeb2c : `wochenNachbarn` n'existe pas, et la porte ignore la semaine d'avant.
+    const nachbarn = T37.wochenNachbarn([vorwoche, neu], neu);
+    const client = arbzgSchreibPruefung({ alt: vorher, neu, ...nachbarn }).verstoesse.filter((v) => v.tag === 0).flatMap((v) => v.regeln);
     const serveur = await befund("2026-12-07");
     expect(serveur).toContain("ruhe");          // le serveur voit les 7 h de repos
     // ROUGE : le client rend [] — il ne lit jamais la semaine précédente.
     expect(client).toEqual(serveur);
+  });
+});
+
+describe("FAUTE-A2-plan-03 — le dimanche juge aussi le lundi de la semaine suivante", () => {
+  it("dimanche 14-23 posé alors que le lundi suivant commence à 06:00 : refus « ruhe » comme le serveur", async () => {
+    const vorwoche = { tag: "KW49", monday: new Date(2026, 10, 30).toISOString(), blocks: [kasten({})] };
+    const neuV = { ...vorwoche, blocks: [kasten({ 6: "14:00-23:00" }, NAME)] };
+    const nach = { tag: "KW50", monday: MONTAG, blocks: [kasten({ 0: "06:00-14:00" }, NAME)] };
+    const client = arbzgSchreibPruefung({ alt: vorwoche, neu: neuV, ...T37.wochenNachbarn([neuV, nach], neuV) })
+      .verstoesse.filter((v) => v.tag === 6).flatMap((v) => v.regeln);
+    expect(await befund("2026-12-06")).toContain("ruhe");
+    expect(client).toContain("ruhe");
+  });
+});
+
+describe("la migration A2 ne change ni la signature ni les droits du juge", () => {
+  it("prosecdef, search_path, acl, signature : comme 20261112402110", async () => {
+    const r = (await db.query(`select p.prosecdef, p.proconfig, p.proacl::text as acl, pg_get_function_identity_arguments(p.oid) as args,
+      pg_get_function_result(p.oid) as res from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+      where n.nspname = 'public' and p.proname = 'arbzg_tag_befund'`)).rows;
+    expect(r.length).toBe(1);
+    expect(r[0].prosecdef).toBe(true);
+    expect(r[0].proconfig).toEqual(["search_path=public, pg_temp"]);
+    expect(r[0].args).toBe("p_ma uuid, p_datum date");
+    expect(r[0].res).toBe("text[]");
+    expect(String(r[0].acl)).not.toMatch(/(^|[{,])=X|anon=|authenticated=/);
+  });
+  it("anon ne peut pas l'appeler (42501)", async () => {
+    await db.exec("set role anon");
+    let code = null;
+    try { await db.query("select public.arbzg_tag_befund($1, '2026-12-08')", [MA]); } catch (e) { code = e.code; }
+    finally { await db.exec("reset role"); }
+    expect(code).toBe("42501");
   });
 });
