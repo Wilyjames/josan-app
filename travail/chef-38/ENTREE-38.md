@@ -17,7 +17,7 @@ Règle : rien n'est oublié au 38. Une ligne par lot : porteur | tête | état |
 | A2' (s-lib37) | M2.s-lib37 | @a83815d7d6 | → 38, RENDU …alhb reçu | 4636/4636 md5 eb0501a4, 0 rouge neuf |
 | perf b1 ⑥ (431160) | M1.ba-22 | origine m2/b1-eigen-viele-1112 @3200589e9e (M2.t-serveur) | → 38, PAS COMMENCÉ | après RENDU T07 (~12:30Z), non daté ; ba-22 demande si M1 veut l'avancer |
 | T07 Bußgeld | M1.ba-22 | @c1418bcfd5 | → 38 | migration 432370 |
-| a2-plan 09 | M2.a2-plan | ? | → 38 | décision propriétaire attendue |
+| a2-plan 09 (nuit ArbZG) | M2.a2-plan (fenêtre rouverte) | ? | → 38 | décision du propriétaire : option A sous AUS planung:arbzg_nacht |
 | a2-plan 14 | M2.a2-plan (non archivée, code la faute 14) | ? | → 38 | décision a2-plan ; FAUTE 09 : question au propriétaire |
 | a2-partiels 06 | M2.a2-partiels | ? | → 38 | casse liens ⑧ ; règle PR-ma-f-06 n°116 |
 | A2-partiels mineures | M2.a2-partiels | @12a982274a | → 38, RENDU …fjk1 reçu | 0 rouge neuf ; 124 nav en attente |
@@ -27,7 +27,7 @@ Règle : rien n'est oublié au 38. Une ligne par lot : porteur | tête | état |
 | a2-modules mineures | sans porteur (a2-modules archivée) | @ebd47be25b sur sa branche | → 38 | chef-38 les prend ; RENDU 4 bis 2421, 0 rouge neuf |
 | a2-ma ajout | M1.a2-ma | @11ea25aa2a | → 38 | |
 | A2-ma-19 + 3 fautes | M1.a2-ma | @084692c291 | → 38 | interrupteur zeiten:ist_offen_bis_antwort |
-| T18 sauvegardes (401800/401810/401820) | M1.a2-gestes | m1/t18-sicherung-1113 @cb8000f4a5 | → 38 | heure de Berlin à corriger ; 4 bis 1923 |
+| T18 sauvegardes (401800/401810/401820) | orphelin → M1.ba-24 | m1/t18-sicherung-1113 @cb8000f4a5 | → 38 | heure de Berlin à corriger ; 4 bis 1923 ; Worker T18 installé par le propriétaire avec la fiche FR APRÈS le 38 |
 | T36 W1 + T6-03 | M3.app37 | @0f3af77350 | → 38 | 6 rouges neufs sur l'union |
 | T33 (perf/ma-weg-direkt ①) | M3.tuto37 | @e8248a5b8e | → 38 (revert fait dans a/train37 @c499ae7dcf) | barrel ajouté dans la coque d'App.jsx |
 | A2-ma-07 | M1.a2-ma | @51da46b404 | → 38 (revert fait dans a/train37 @c499ae7dcf) | attend un OUI d'épingle (gesten-klick mtFoto) |
@@ -67,3 +67,7 @@ Tous les RENDUs ci-dessus et …x9sr, …hu9l : « reçu par chef-38 / ba-24 ».
 | A2-droits-03 partie 2 | M2.s-droits03b | m2/s-droits03b-38-1113 @65cbbb9188 (OUI s-lib37) | → 38, OUI final A.mig 432540 | touche src/lib/rechteKatalog.js : jeton à vérifier ; RENDU attendu |
 | T33 | M3.tuto37 | revert au 37 (f76f1b17ca) | → 38 | branche neuve nécessaire (revert du revert + chapitres sans barrel) |
 | A2-ma-07 | M1.a2-ma | revert au 37 (4915668ef9) | → 38 | branche neuve + OUI d'épingle gesten-klick mtFoto |
+
+## Décisions du propriétaire 13.11 (M1 10:45Z)
+- logo = « JC », maquette M1 validée par le propriétaire avant le code.
+- Worker T18 : installé par le propriétaire avec la fiche FR, après le 38.

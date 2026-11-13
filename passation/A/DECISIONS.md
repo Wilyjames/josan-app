@@ -194,3 +194,7 @@ Remèdes, appliqués à CHAQUE battement :
 - M1.liaison-fenetres (Sonnet) : synchronise les 39 fenêtres M1/M2 et A.mig (demande d état toutes les 15 min par fenêtre), tient passation/A/SUIVI-PROD.md et envoie un rapport à M1 toutes les 5 min.
 - M1.liaison-m3 (Sonnet) : exige de M3 la synchronisation de toutes ses fenêtres et un rapport toutes les 5 min (M3-VERS-M1.md), puis tient passation/M1-M3/SUIVI-PROD-M3.md.
 - Un lot n est fermé qu EN PROD et ALLUMÉ.
+- 13.11 10:45Z · PROPRIÉTAIRE (porté par M1.synchro, ordre de M1) : question 09 « nuit ArbZG » = option A, sous interrupteur AUS planung:arbzg_nacht, au train 38, porteur M2.a2-plan (fenêtre rouverte).
+- 13.11 10:45Z · PROPRIÉTAIRE : logo = « JC » ; la maquette de M1 est validée par le propriétaire avant tout code.
+- 13.11 10:45Z · PROPRIÉTAIRE : Worker T18 = installé par le propriétaire avec la fiche FR, après le train 38.
+- 13.11 10:45Z · PROPRIÉTAIRE : koepfe P2 = ABANDONNÉ. CORRECTION de la ligne 17:45Z (12.11) « P2 OUI (36) », qui était fausse (voir aussi 05:10Z).
