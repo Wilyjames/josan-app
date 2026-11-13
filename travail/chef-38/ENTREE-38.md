@@ -31,7 +31,10 @@ Règle : rien n'est oublié au 38. Une ligne par lot : porteur | tête | état |
 | T36 W1 + T6-03 | M3.app37 | @0f3af77350 | → 38 | 6 rouges neufs sur l'union |
 | T33 (perf/ma-weg-direkt ①) | M3.tuto37 | @e8248a5b8e | → 38 (revert fait dans a/train37 @c499ae7dcf) | barrel ajouté dans la coque d'App.jsx |
 | A2-ma-07 | M1.a2-ma | @51da46b404 | → 38 (revert fait dans a/train37 @c499ae7dcf) | attend un OUI d'épingle (gesten-klick mtFoto) |
-| T36 W2 MonatView et suivants | M3.app37 | ? | → 38 | un écran par wagon |
+| T36 W2 MonatView | M3.app37 | tête LOCALE 26cc4ec7c2 (m3/t36-w2-37-1113), NON poussée | → 38 | à refaire sur la tête prod du 37 (conflits t28, noms-c4) ; RENDU ≈ 2 h après le sha de prod du 37 + jeton App.jsx W2 |
+| T36 W3 MsgsView + T5-03 | M3.app37 | préparé seulement | → 38 | sous AUS ; après W2 |
+| T36 W1-38 | M3.app37 | @b02f01967f | → 38 | au sha de prod du 37 |
+| rouges paie (5) | M3.app37 | m3/paie-rouges-38-1113 @2f6b7096de | express lnp3, 4 bis en cours | n158 attend un OUI de M1 (…hdjy) |
 | T28 / T31 / T32 | M3.css37b | T28 @c8d52e866e ; T31 @6853ede4cd ; T32 @a975f07025 | → 38 | T28 2 rouges neufs ; T31 jeton App.jsx |
 | T45 e7ad8b75dc | M3.metier37 | e7ad8b75dc (le wagon reste @c87c1ca2e8) | → 38 | NE PAS LIVRER dans le 37 |
 | T50 regex IDIOM.anhaengen | M2.chef-37 | RENDU L5 @ff5ea54c81 | → 38 | 18 portes RÜCKWEG reclassées ; première tâche après le GO du 37 |
