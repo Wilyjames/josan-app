@@ -23,7 +23,7 @@ export async function welt({ ohne = false } = {}) {
   await db.exec(DECOR);
   // LOT B 03.11.2026 : die Dateien 20261103171xxx_lotb_* bauen auf diesem Los auf (dokumente_zeilen_stand …) — « vorher » ohne sie
   // 12.11.2026 (M2.fautes-serveur, P1 koepfe) : 431380 / 431390 reposent sur le lot B (colonne de dokumente_kopf_zeile) — « vorher » sans elles aussi
-  const NACH_LOTB = ["20261112431380_m2_dokumente_kopf_beteiligt_spalte.sql", "20261113432990_m3_koepfe_p1_schluessel_lesen_v2.sql"];
+  const NACH_LOTB = ["20261113432390_m2_dokumente_kopf_beteiligt_spalte.sql", "20261113432400_m3_koepfe_p1_schluessel_lesen_v2.sql"];
   for (const f of migrationsListe()) if (!(ohne && (LOS.includes(f) || /^20261103171\d{3}_lotb_/.test(f) || NACH_LOTB.includes(f)))) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);

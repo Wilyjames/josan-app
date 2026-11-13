@@ -1,7 +1,7 @@
 # Interrupteur · Les têtes d'un Mitarbeiter jugées par des clés pré-calculées · `read_from["dokumente:ma_beteiligt_schluessel"]`
 
 > M2.fautes-serveur, 12.11.2026, branche `m2/koepfe-schluessel-1112` (base `m2/ketten-500-1112` @b068147008 = prod + le 35 + le filtre 431340).
-> Migrations `20261112431380_m2_dokumente_kopf_beteiligt_spalte.sql` et `20261113432990_m3_koepfe_p1_schluessel_lesen_v2.sql` (numéros à confirmer par A.mig).
+> Migrations `20261113432390_m2_dokumente_kopf_beteiligt_spalte.sql` et `20261113432400_m3_koepfe_p1_schluessel_lesen_v2.sql` (numéros à confirmer par A.mig).
 > **Ce document ne bascule rien.** Seul A bascule : staging d'abord, puis prod.
 > **Condition de pose (ordre M2)** : seulement si, 30 min après la bascule du filtre 431340, `pg_stat_statements` montre encore `dokumente_ma_koepfe_lesen` au-dessus de 150 ms en moyenne. Pose en heure creuse.
 
@@ -74,6 +74,6 @@ Aucun droit neuf, aucun droit retiré, aucune donnée réécrite. `dokumente_kop
 
 ## 6. Train 37 (13.11.2026, M3.team37) — rejeu sur la prod ee18deeb2c
 - Branche `m3/koepfe-p1-37-1113`, neuve depuis `ee18deeb2c`. 431380 : corps inchangé.
-- **431390 → v2, numéro PROVISOIRE 432990** (demandé à A.mig, bus …d418). Raison : 431420 (posée au 36) réécrit `dokumente_ketten_der_ids` ; un fichier 431390 serait joué AVANT elle et son chemin EIN serait perdu. La v2 reprend ①②③ de 431390 mot pour mot ; ④ repart du corps de 431420 mot pour mot (AUS, 431340 et 431345 inchangés), avec sous EIN un appel unique à `dokumente_ma_wurzeln_schluessel` (aucun appel sans racine demandée, même règle que 431345).
+- **431390 → v2, numéro 20261113432400 ; 431380 → 20261113432390, corps inchangé** (A.mig, bus …2qmx). Raison : 431420 (posée au 36) réécrit `dokumente_ketten_der_ids` ; un fichier 431390 serait joué AVANT elle et son chemin EIN serait perdu. La v2 reprend ①②③ de 431390 mot pour mot ; ④ repart du corps de 431420 mot pour mot (AUS, 431340 et 431345 inchangés), avec sous EIN un appel unique à `dokumente_ma_wurzeln_schluessel` (aucun appel sans racine demandée, même règle que 431345).
 - Banc : 7/7 (⑦ neuf : anon → 42501 sur les 3 fonctions) ; sans les deux migrations : 1/7 (③ vert, comme avant).
 - Retour : inchangé (l'interrupteur). La pose reste CONDITIONNELLE (§ en tête).

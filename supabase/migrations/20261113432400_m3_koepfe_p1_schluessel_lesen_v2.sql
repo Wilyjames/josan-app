@@ -1,7 +1,7 @@
 -- =============================================================================
 -- M2.fautes-serveur · 12.11.2026 — P1 koepfe : ② LA LECTURE par les clés pré-calculées (431380).
--- 13.11.2026 · M3.team37 (train 37) : v2 de 20261112431390 (jamais posée). NUMÉRO PROVISOIRE 432990, demandé à
---  A.mig (…d418) : 431390 serait jouée AVANT 431420, qui réécrit dokumente_ketten_der_ids (EIN perdu).
+-- 13.11.2026 · M3.team37 (train 37) : v2 de 20261112431390 (jamais posée). numéro 20261113432400 attribué par
+--  A.mig (…2qmx, 06:39Z) : 431390 serait jouée AVANT 431420, qui réécrit dokumente_ketten_der_ids (EIN perdu).
 --  Seul ④ change : il repart du corps de 20261112431420 MOT POUR MOT (AUS et 431340/431345 inchangés) ;
 --  sous EIN, sans racine demandée, aucun appel (même règle que 431345). ①, ② et ③ : mot pour mot de 431390.
 --  Pose CONDITIONNELLE, après 431380 (koepfe_lesen > 150 ms en moyenne, mesure du coordinateur).

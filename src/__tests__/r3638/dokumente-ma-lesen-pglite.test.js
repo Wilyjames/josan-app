@@ -29,7 +29,7 @@ import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../b
 const NEU = "20261101566000_r3638_dokumente_ma_lesen.sql";
 const A1 = "20261101566100_r3638_dokumente_ma_beteiligt.sql";
 // 12.11.2026 (M2.fautes-serveur, P1 koepfe) : 431380 / 431390 reposent sur le lot B (colonne de dokumente_kopf_zeile) : le monde « avant », sans le lot B, ne les joue pas non plus
-const NACH_LOTB = ["20261112431380_m2_dokumente_kopf_beteiligt_spalte.sql", "20261113432990_m3_koepfe_p1_schluessel_lesen_v2.sql"];
+const NACH_LOTB = ["20261113432390_m2_dokumente_kopf_beteiligt_spalte.sql", "20261113432400_m3_koepfe_p1_schluessel_lesen_v2.sql"];
 const OHNE = process.env.DOKSCHUTZ_OHNE === "1";
 const A1_OHNE = process.env.DOKSCHUTZ_A1_OHNE === "1";
 const MA = "00000000-0000-4000-8000-00003638d501";
