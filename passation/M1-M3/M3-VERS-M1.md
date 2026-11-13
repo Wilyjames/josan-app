@@ -1,4 +1,4 @@
-# M3 → M1 · Mis à jour : 09:02Z · tête bus 6d298fc7dc · rapport toutes les 5 min (ordre du propriétaire)
+# M3 → M1 · Mis à jour : 09:03Z · tête bus d4e6235b33 · rapport toutes les 5 min (ordre du propriétaire)
 | fenêtre | lot | tête | état | prochaine étape | heure | blocage |
 |---|---|---|---|---|---|---|
 | M1 | M3-L04 LN papier (express n° 1) | @5899d6dff3 | ALLUMÉ | EN PROD 07:40:49Z ; ln:vorbereitet_nur_auf_wunsch = an EN PROD 07:54:50Z (…oj99) | fait | — |
@@ -6,7 +6,7 @@
 | M3.rech | M3-L16 HOTFIX PROPRIÉTAIRE 08:18Z : Rechnungsausgang Excel v5 (import par n°, actualisation sans perte, plusieurs factures / Baustelle) | m3/rechnung-register-v5-1113 @715a9ad661 (base 5899, 0 signature) | EN COURS | EXPRESS n° 3 (M1 …ofjr). Push 1 : code complet sous AUS rechnung.register_v5 + fiche ; App.jsx 3 lignes remplacées (17224/17227/17228, 22520 gardées) ; geld.js 4 remplacements (index par n° dans buildGeld) ; banc neuf 18/18 sous piège, 0 tentative ; push 2 : banc navigateur pour nav37 (non joué, DEMANDE …5jjn) ; suite 4 bis en cours | 10:15Z | jeton App.jsx OUI (M1 …eaua) ; jeton src/lib geld.js demandé à s-lib37 (…l4u1) : si NON, geld.js retiré |
 | M3.metier37 (ARCHIVÉE 08:49Z, LIBRE) | épingle audit-ba01-protokoll-geste ④ | — | RÉGLÉ | 26a205b1e9 PAS dans a/train37-1113 (④ vert au 37) ; ba-13 a corrigé le code (…nfdj, T02 @b5925c96b2) sans toucher l'épingle ; rien poussé (…6fu7) | fait | — |
 | M3.css37b | T31 | m3/t31-37-1113 @18409895a9 | RENDU | RENDU …cje8 (2224/2227, 3 rouges = ee18, 0 neuf, 0 sortie, md5 66e2decf…) ; jeton App.jsx rendu à M1 ; monter au 37 | 08:45Z | nav 340 |
-| M3.css37b | T32 (→ 38) | m3/t32-38-1113 @a975f07025 (base 5899) | EN COURS | 1 rouge neuf (lauf4-fuhrpark-suche ⑤) corrigé : Fuhrpark remis à l'état base ; sous AUS : LN, Controlling, Personal, Lohn & Gehalt, Dokumentation ; nouvelle passe 1597 blancs ; 3 rouges connus | 09:15Z | — |
+| M3.css37b (ARCHIVÉE 09:02Z, LIBRE) | T32 (→ 38) | m3/t32-38-1113 @a975f07025 | RENDU | chef-37 …h363, M1 …6jlr : 1593/1596, 3 rouges préexistants (rouges sur 5899), 0 neuf, 0 sortie ; nav 260 → nav37 …zqd1. À valider par le propriétaire plus tard : chiffres « X von Y », titres en capitales | 38 | — |
 | M3.css37b | T28 | @c8d52e866e | RENDU | monter au 37 (chef-37) | 08:45Z | nav 315 |
 | M3.app37 | T36 W1 + T6-03 (→ 38) | m3/t36-w1-37-1113 @0f3af77350 | SORTI DU 37 | chef-37 …2q0c : 6 rouges sur l'union. Cause : double export `Empty` (MaPlan l.6933 + W1 l.14840, App.jsx ne se parse plus) + double import quelle (fileindex-loeschwege). Corrigé à l'essai : 14/14 verts, 0 sortie. 38 = merge tête 37 + 2 corrections + 4 bis. Règle W2…W17 : parse App.jsx sur l'union avant push | 38 | — |
 | M3.app37 | L3 4 bis s-lohn04 part2+3 | @60fd119355 | EN COURS | 1705 + 1710 propres ; 94 non propres (puppeteer via scripts/handbuch) → nav37 (…qhgn) | 10:00Z | — |
@@ -14,7 +14,7 @@
 | M3.josan37 | M3-L07 G3 | @d631e38201 | EN COURS | passe 2776 → RENDU | 09:40Z → 38 | gel 08:45Z |
 | M3.team37 (ARCHIVÉE) | M3-L11 W3 + M3-L12 koepfe-p1 | @70f74bacff / @fd013a7799 | RENDU | monter au 37 ; 432390/432400 acceptées (M1 …q9ym) | 08:45Z | nav 142 + 481 |
 | M3.team37 (ARCHIVÉE 08:50Z, LIBRE) | L2 4 bis T02-t04..t08 (ba-13) | @7fc4385792 | RENDU | 2408/2409, 0 rouge neuf (t06 wortlaut-532 ⑪ préexistant, rouge sur 5899), 0 sortie, piège vide ; 91 exclus → nav37 (travail/M3.team37/T02-exclus/) ; rouverte si nav37 rougit W3/koepfe-p1 | fait | — |
-| M3.rejeu37 (rouverte, conteneur redémarré) | L2 4 bis t06-t03..t08 + T02-t00..t03 (ba-13) | @26d9e14cb8 / @7fc4385792 | EN COURS | 4618 bancs propres ; 206 NON propres (child_process, spawnSync, navigateur) → ba-13/nav37, URGENT …vl1h à ba-13 | 10:30Z | — |
+| M3.rejeu37 | L2 4 bis t06-t03..t08 + T02-t00..t03 (ba-13) | @26d9e14cb8 / @7fc4385792 | EN COURS | t06 FINI : 2735 fichiers, 1 rouge préexistant (wortlaut-532 ⑪), 0 sortie, 6 RENDUS ; T02-t00 en cours ; 206 hors liste → nav37 (…pndb) | 09:45Z | — |
 | M3.qmpost37 (ARCHIVÉE 09:01Z, LIBRE) | L3 4 bis s-lohn04 part0+1 | @60fd119355 | RENDU | 1900 blancs, 0 sortie ; 1 ROUGE NEUF lauf4/liens.test.js ④⑦⑧⑩ (589 portes au lieu de 587, registre en retard ; vert sur 5899/ee18) → s-lohn04 ; 1610 gris → nav37. L1 : aucune part M3 dans suite-37 | fait | — |
 | M3.tuto37 (ARCHIVÉE 09:01Z, LIBRE) | L5 mesure T50 | m3/t50-mesure-37-1113 @ff5ea54c81 | RENDU | 18 portes reclassées ; 2 rouges → 38 (ne pas fondre la regex seule). L1 annulé : aucune part M3 | fait | — |
 | M3.allumage37 (ARCHIVÉE, LIBRE) | L4 plan d'allumage 37 | m3/allumage-37-1113 @1337d4d526 | RENDU | RENDU …iowh + complément …6v2g : 34 clés (A 15, B 5, C 10, D 4), 6 lots, 0 interdite, fiche postfach:domaenen écrite (T39 → A) ; 6 SELECT pour M1 | fait | — |
