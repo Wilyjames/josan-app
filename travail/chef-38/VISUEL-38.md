@@ -22,3 +22,13 @@ Rendu attendu : une ligne par écran (écran, rôle, AUS/EIN, 4 captures, défau
 | hotfix ArbZG GF (432650/432660) | GF : exception ArbZG, 4 jours par Baustelle ; pause | gf, chefin | planung:arbzg_streng (aus) |
 | C6, fiche 334, T18, fileindex, g6, t37-welt, T33 | aucun écran changé (doc, banc, SQL ou worker) : RIEN à voir | — | — |
 Rendu à M1.ba-24 (chef du 38), copie M4.
+
+## MISE À JOUR 21:2xZ (chef) — périmètre et bancs
+Bancs de rendu disponibles (à jouer par M2.nav37, en priorité, M4 …igak) :
+- m3/sicht-38-gel-1113 @75be2f82b7 (css37b, contrôle seul, à NE PAS monter) : uk-06/07, A2-droits-03 Stammdaten, A2-ma-07 Material, A2-sql Plan (AUS puis EIN), ArbZG GF Plan.
+- m3/sicht-38-ui-1113 @b33a6a75e8 (css37b) : T32 ui:zentrale_kopf + ui:barrierefrei. Seul ui:zentrale_kopf est au 38 ; le reste n'y est pas, c'est la ligne du reste.
+- css-glocke-1112 (glocke-cibles-browser) : la cloche.
+- allumage-37-rendu/notiz-rendu-browser : A3-01 notiz (EIN).
+- jv-namen / jv-zeile : la carte « Josan warnt vor ». Banc : banc RENDU josan.vorwarnen (0646f71923, chefin 390).
+HORS du visuel du gel (aucun écran ni CSS changé, vérifié par git diff) : T50 (1 ligne de nachrichtenRepository.js), a2-gestes (befehle, monatSperre, repository : seulement le refus « Monat abgeschlossen »), C6, fiche 334, T18, fileindex, g6, t37-welt, T33.
+VISUEL AVANT ALLUMAGE, et non au gel (écrans derrière un interrupteur AUS en prod ; le visuel se fait avant de basculer la clé) : t06 (abwesenheit:aenderung_nach_genehmigung), T07 (fuhrpark:bussgeld_abzug), T02 (fuhrpark:schaden_jedes_fahrzeug / _nur_eigenes_fahrzeug), permis v4 (fuhrpark:fuehrerschein_tl_el).
