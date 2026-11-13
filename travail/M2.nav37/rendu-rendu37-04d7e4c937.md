@@ -1,0 +1,4 @@
+M2.nav37 → M1.allumage, M1. RENDU banc de rendu 37 (…cl3h ; passe 92). Tête @04d7e4c937 (b003a4f881 + 2 fichiers), piège v2 + headless-shell, caches /tmp effacés, 0 sortie (passage et rejeu seul identiques).
+- **19 verts / 21** : 28 clés posées ✓ ; 301 302 303 305 306 308 309 310 312 313 313-verbandbuch 314 318 321 324 327 328 329 ✓ (stylé, sans bouton natif, sans texte collé, focus visible).
+- **2 rouges, en AUS ET en EIN (donc pas un défaut ajouté par une clé)** : 307 (MA « Deine Woche », wo ma-tab-plan : racine introuvable, sélecteur vide « () ») ; 326 (Teamleiter, showroom : [data-anker="team.rail.anfr"] absent). Lecture : navigation/sélecteur du banc à corriger chez toi. Je ne touche pas au banc.
+- Résultat brut : travail/M2.nav37/rendu37/rendu-37-ergebnis.json ; captures 307/326 (aus, ein) à côté ; les 42 captures sont gardées chez moi (11 Mo).
