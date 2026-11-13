@@ -352,7 +352,7 @@ export default function Checkliste({
   weeks = [], gruppe = null, aktenRegister = null, projekte = null,
   quellen = null, dokumente = null, darfSchreiben = false, pruefungen = null, material = null,
   ketten = null, darfZeitraum = false, onZeitraum,
-  onAkteAnlegen, onEntwurfSpeichern, onDokumentOeffnen, onSchliessen, onPunktGeprueft,
+  onAkteAnlegen, onAkteWaehlen, onEntwurfSpeichern, onDokumentOeffnen, onSchliessen, onPunktGeprueft,
 }) {
   const [zeigeAlles, setZeigeAlles] = useState(false);
   const [fehler, setFehler] = useState("");
@@ -389,6 +389,7 @@ export default function Checkliste({
   const kette = Array.isArray(dokumente) ? dokumente : null;
   const geschrieben = kette ? kette.filter((d) => d && d.zustand === "unterschrieben") : null;
 
+  const [waehlen, setWaehlen] = useState("");   // A3-lib-08 : le dossier armé par un premier clic
   const geste = (fn) => {
     setFehler("");
     try { fn(); } catch (e) { setFehler(tt(e && e.message ? e.message : "Unbekannter Fehler")); }
@@ -450,6 +451,12 @@ export default function Checkliste({
 
         {abgleich.stand === ABGLEICH.MEHRDEUTIG && (
           <div className="ckl-hinweis ckl-warn" role="alert">
+            {/* A3-lib-08 (13.11) : le geste qui tranche — un bouton par dossier, confirmé par un second clic (aucune fenêtre système). */}
+            {darfSchreiben && onAkteWaehlen && abgleich.nummern.map((nr) => (
+              <button key={nr} className="ckl-akt-btn" type="button"
+                onClick={() => (waehlen === nr ? geste(() => { setWaehlen(""); onAkteWaehlen(gruppe, nr); }) : setWaehlen(nr))}>
+                {waehlen === nr ? `${tt("Wirklich diese Akte nehmen?")} ${nr}` : `${tt("Diese Akte nehmen")}: ${nr}`}
+              </button>))}
             {tt("Diese Baustelle berührt mehrere Akten. Es wird nichts zusammengeführt: ein Mensch entscheidet.")}
             <div className="ckl-nummern">{abgleich.nummern.join(" · ")}</div>
           </div>
