@@ -153,3 +153,5 @@ TOTAL MONTÉS : 37.
 BLOQUÉS : s-noms37 @aaba581c00 (réécrit 6 ORAKEL-*.json, interdit ; …dd9e ; blocage confirmé M1). s-wagons37b @c73b739f6a : T18 → 38 (M1 07:33Z, porteur M1.a2-gestes) ; le wagon revient SANS 401800/401810/401820.
 REGISTRE (au gel, OUI M1 demandé) : c-eventlog ⑤ compte des déclencheurs 94 → 97 ; t12-etat-cible : gardes neuves en AUS dans ETAT-CIBLE.json. Rouges par accumulation sur la tête, pas la faute d'un wagon.
 | T18 sauvegardes (401800, 401810, 401820) | M1 07:33Z : → 38, porteur M1.a2-gestes (m1/t18-sicherung-1113, heure de Berlin à corriger) |
+
+## 07:40Z — a/train37-1113 @075fdac7a4 : + W10-glocke M3-L10 @7f9a9c3ca1 · A2-partiels @983d589c16 (01 02 03 04 07 09 ; 06 → 38) · T09 ba-21 @7b5ec4de38. TOTAL MONTÉS : 40.
