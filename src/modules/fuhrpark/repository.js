@@ -42,6 +42,7 @@ import {
   fahrzeugKaskadeUmfang, fahrzeugKostenBleibt, offeneFahrzeugAnfragen, fahrzeugAndersBesetzt, fahrzeugeVon, zweitesFahrzeugText, uebernahmeStatusSperre,
   protokollZuordnungsPlan, protokollZuordnungMeldung,
 } from "./logic.js"; import { FS_PFLEGE_REFUS } from "./logic.js";
+import { bussgeldAbzugAn, bussgeldFehler, abzugArtFuerEreignis } from "./bussgeld.js";   // T07 — derrière fuhrpark:bussgeld_abzug
 
 /** S46 (05.09.2026) — le motif de fermeture d'une demande dont la voiture
  *  n'existe plus. Un seul littéral pour la ligne, la trace et la cloche : le
@@ -595,7 +596,8 @@ const kv = {
     // champ par champ — le droit n'entre pas dans le dossier du véhicule.
     const rfE = fuhrparkRechtFehler(ereignis && ereignis.rolle, ereignis && ereignis.schreibRechte);
     if (rfE) throw new Error(rfE);
-    const fehler = ereignisFehler(ereignis);
+    const bgAn = bussgeldAbzugAn();   // T07 : AUS → le contrôle et les champs d'aujourd'hui, tels quels
+    const fehler = ereignisFehler(ereignis, { bussgeld: bgAn }) || (bgAn ? bussgeldFehler(ereignis) : null);
     if (fehler) throw new Error(fehler);
     // 17.09.2026 (Gate Sweep (4)) — un evenement porte ses frais : ils tombent
     // dans le mois de sa date, et un mois clos ne les reprend plus. APRES la
@@ -617,7 +619,23 @@ const kv = {
       dateiId: ereignis.dateiId || null,
       fname: ereignis.fname || null,
     };
+    // T07 — l'heure de l'infraction et le conducteur CONFIRMÉ par le bureau
+    // (la proposition de `fahrerZurTatzeit` n'est qu'une aide à la saisie).
+    // AUS : aucun champ en plus, l'Ereignis s'écrit comme avant.
+    if (bgAn && abzugArtFuerEreignis(ereignis)) {
+      if (ereignis.typ === "bussgeld") felder.uhrzeit = clean(ereignis.uhrzeit) || null;
+      if (ereignis.fahrerMaId !== undefined) {
+        felder.fahrerMaId = clean(ereignis.fahrerMaId) || null;
+        felder.fahrerName = felder.fahrerMaId ? (clean(ereignis.fahrerName) || felder.fahrerMaId) : null;
+        felder.fahrerQuelle = felder.fahrerMaId ? (clean(ereignis.fahrerQuelle) || "manuell") : null;
+        felder.fahrerBestaetigtVon = felder.fahrerMaId ? (clean(ereignis.wer) || null) : null;
+      }
+    }
     const alt = ereignis.id && S.ereignisse.find((e) => e.id === ereignis.id);
+    // T07 : une retenue proposée fige le conducteur et le montant — on retire d'abord la proposition.
+    if (bgAn && alt && alt.abzug && alt.abzug.status === "vorgeschlagen"
+      && (String(felder.fahrerMaId === undefined ? alt.fahrerMaId : felder.fahrerMaId) !== String(alt.fahrerMaId) || +felder.kosten !== +alt.kosten || felder.typ !== alt.typ))
+      throw new Error("Lohnabzug ist vorgeschlagen — zuerst zurückziehen, dann Fahrer, Typ oder Betrag ändern");
     // BUGS-947 S138-6 — ET LE MOIS D OU IL VIENT. La garde ne lisait que la
     // date NEUVE : un evenement et ses frais pouvaient donc etre modifies dans
     // un mois arrete, ou en SORTIR vers un mois ouvert — le mois clos ne
@@ -694,6 +712,8 @@ const kv = {
     // sinon la trace n'aurait qu'un id à montrer (n°129, la suppression nomme).
     const alt = (S.ereignisse || []).find((e) => e.id === id) || null;
     if (!alt) return { id, schon: true };
+    if (alt.abzug && alt.abzug.status === "vorgeschlagen" && bussgeldAbzugAn())   // T07 : la proposition au Lohn ne disparaît pas avec l'Ereignis
+      throw new Error("Lohnabzug ist vorgeschlagen — zuerst zurückziehen");
     await monatsWache(alt.datum || alt.ts, "Ereignis loeschen");
     await sSet(FUHRPARK_KEY, { ...S, ereignisse: S.ereignisse.filter((e) => e.id !== id) });
     await spure({ aktion: "fahrzeug_ereignis_geloescht", ref: id,

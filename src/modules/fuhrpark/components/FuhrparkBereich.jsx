@@ -76,7 +76,7 @@ import { druckeQrEtiketten } from "../../../components/QrCode.jsx";
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx"; // AUD-D10-301 (04.11.2026) : la virgule ne tombe plus
-import FahrzeugProtokollSheet from "./FahrzeugProtokollSheet.jsx"; import FahrzeugBedarf from "./FahrzeugBedarf.jsx";   // HOTFIX-FLOTTE F-BEDARF
+import FahrzeugProtokollSheet from "./FahrzeugProtokollSheet.jsx"; import { BussgeldFormTeil, BussgeldZeileTeil } from "./BussgeldTeil.jsx"; import { bussgeldAbzugAn, EREIGNIS_TYP_BUSSGELD } from "../bussgeld.js";   /* T07 — derrière fuhrpark:bussgeld_abzug */ import FahrzeugBedarf from "./FahrzeugBedarf.jsx";   // HOTFIX-FLOTTE F-BEDARF
 import { periodeGrundKlaeren } from "../periodeGrund.js"; import { inTagenWort, tageZahl, ueberfaelligWort } from "../tageWort.js";
 // 11.09.2026 · ORDRE DE PROPRIETAIRE — « le Fahrzeug-Postfach doit pouvoir être
 // téléchargeable ». Le bouton vit dans le module Dokumentation, avec celui du
@@ -1670,7 +1670,7 @@ function WartungTab({ fp, toast, nurLesen = false }) {
 // ============================================================
 //  ⑤ Ereignisse (Panne / Unfall / Wartung / TÜV) — CRUD + Anhang
 // ============================================================
-function EreignisseTab({ fp, toast }) {
+function EreignisseTab({ fp, toast, mitarbeiter = [], akteur = "" }) { const bgAn = bussgeldAbzugAn();   // T07 : mitarbeiter/akteur ne servent qu'au Bußgeld (interrupteur)
   const fileRef = useRef(null);
   const [form, setForm] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -1819,14 +1819,14 @@ function EreignisseTab({ fp, toast }) {
                 </JosanWahl></label>
               <label className="lbl">{tt("Ereignistyp")} *
                 <JosanWahl className="inp" value={form.typ} onChange={(e) => setForm({ ...form, typ: e.target.value })}>
-                  {EREIGNIS_TYPEN.map((t) => <option key={t} value={t}>{tt(ereignisTypLabel(t))}</option>)}
+                  {(bgAn ? [...EREIGNIS_TYPEN, EREIGNIS_TYP_BUSSGELD] : EREIGNIS_TYPEN).map((t) => <option key={t} value={t}>{tt(ereignisTypLabel(t))}</option>)}
                 </JosanWahl></label>
               <label className="lbl">{tt("Datum")} *
                 <DatumFeld className="inp" value={form.datum || ""} onChange={(e) => setForm({ ...form, datum: e.target.value })} /></label>
               <label className="lbl">{tt("Kosten (€)")}
                 <ZahlFeld className="inp" min="0" geld value={form.kosten} onChange={(e) => setForm({ ...form, kosten: e.target.value })} /></label>
               <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Beschreibung")} *
-                <textarea className="inp ta" rows={2} value={form.beschreibung} onChange={(e) => setForm({ ...form, beschreibung: e.target.value })} /></label>
+                <textarea className="inp ta" rows={2} value={form.beschreibung} onChange={(e) => setForm({ ...form, beschreibung: e.target.value })} /></label>{bgAn && <BussgeldFormTeil form={form} setForm={setForm} fp={fp} mitarbeiter={mitarbeiter} akteur={akteur} />}
             </div>
             <div className="kf-lt-akt" style={{ marginTop: 8 }}>
               <button className="btn-ghost sm" disabled={busy} onClick={filePick}>📎 {form.fname ? form.fname : tt("Datei anhängen")}</button>
@@ -1857,7 +1857,7 @@ function EreignisseTab({ fp, toast }) {
                   <button className="linkbtn no-print" onClick={() => setForm({ ...e, kosten: e.kosten })}>✎</button>
                   <button className="linkbtn no-print" data-anker="fuhrpark.fuhrpark.ereignis-loeschen" onClick={() => loeschen(e)}>🗑</button>
                 </div>
-                <div className="kf-item-g">{e.beschreibung}</div>
+                <div className="kf-item-g">{e.beschreibung}</div>{bgAn && <BussgeldZeileTeil e={e} fp={fp} toast={toast} akteur={akteur} />}
                 {/* Wortlaut 23.07 — cycle PANNE : MA meldet → Manager schätzt die
                     Reparaturkosten → Rechnung an die LEITUNG → erledigt. */}
                 {e.typ === "panne" && e.panneStatus && (() => {
@@ -2253,7 +2253,7 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole 
       // que l'id devient { id, rolle, schreibRechte }, jamais au site d'appel.
       einstellungenSpeichern: (a) => fpRoh.einstellungenSpeichern({ ...a, ...recht }),
       ereignisSpeichern: (a) => fpRoh.ereignisSpeichern({ ...a, ...recht }),
-      ereignisLoeschen: (a) => fpRoh.ereignisLoeschen(mitRecht(a, recht)),
+      ereignisLoeschen: (a) => fpRoh.ereignisLoeschen(mitRecht(a, recht)), abzugVorschlagen: (a) => fpRoh.abzugVorschlagen({ ...a, ...recht }), abzugZurueckziehen: (a) => fpRoh.abzugZurueckziehen({ ...a, ...recht }),   // T07
       kfzKostenSpeichern: (a) => fpRoh.kfzKostenSpeichern({ ...a, ...recht }),
       kfzKostenLoeschen: (a) => fpRoh.kfzKostenLoeschen(mitRecht(a, recht)),
       versicherungSpeichern: (a) => fpRoh.versicherungSpeichern({ ...a, ...recht }),
@@ -2325,7 +2325,7 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole 
     case "fzfuehrerschein": return <div className="jt-tor rf-fuhrpark rf-fuhrpark-fuehrerschein" data-anker="fzfuehrerschein"><FuehrerscheinPanel fp={fp} mitarbeiter={ma} toast={toast} drole={drole} /></div>;
     case "fzadac":     return <div className="jt-tor rf-fuhrpark rf-fuhrpark-adac" data-anker="fzadac"><AdacTab fp={fp} toast={toast} drole={drole} akteur={akteur} /></div>;
     case "fzwartung":  return <WartungTab fp={fp} toast={toast} nurLesen={nurLesen} />;
-    case "fzereignis": return <EreignisseTab fp={fp} toast={toast} />;
+    case "fzereignis": return <EreignisseTab fp={fp} toast={toast} mitarbeiter={ma} akteur={akteur} />;
     case "fzbedarf":   return <FahrzeugBedarf fp={fp} data={data} mitarbeiter={ma} akteur={akteur} toast={toast} nurLesen={nurLesen} drole={drole} />; case "fzfahrten":  return <FahrtenTab fp={fp} mitarbeiter={ma} data={data} drole={drole} />;
     case "fzversicherung": return <VersicherungTab fp={fp} toast={toast} />;
     case "fzkosten":   return <KfzKostenTab fp={fp} toast={toast} />;
