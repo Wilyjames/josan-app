@@ -30,12 +30,12 @@ export default function ModulSuche({ modulId = "modul", quellen = [], label, pla
   const feld = useRef(null);
   const [text, setText] = useState("");
   const [offen, setOffen] = useState(false);
-  const [aktiv, setAktiv] = useState(0);
+  const [aktiv, setAktiv] = useState(0); const [oeffnenFehler, setOeffnenFehler] = useState("");   // A2-partiels-16 : un clic qui casse le dit
   const basis = `msuche-${modulId}-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const listId = `${basis}-liste`;
 
   const gruppen = useMemo(() => modulSuchen(quellen, text), [quellen, text]);
-  const flach = useMemo(() => trefferFlach(gruppen), [gruppen]);
+  const flach = useMemo(() => trefferFlach(gruppen), [gruppen]); const gestoert = (gruppen && gruppen.gestoert) || [];   // A2-partiels-16 : une source muette n'est pas « Keine Treffer »
   // Le rang de chaque catégorie dans la liste à plat (pour ↑ ↓ et aria-activedescendant).
   const ab = useMemo(() => gruppen.reduce((acc, g, i) => [...acc, i ? acc[i - 1] + gruppen[i - 1].treffer.length : 0], []), [gruppen]);
   const gesamt = gruppen.reduce((s, g) => s + g.gesamt, 0);
@@ -71,7 +71,7 @@ export default function ModulSuche({ modulId = "modul", quellen = [], label, pla
     if (!t) return;
     setOffen(false);
     if (feld.current && feld.current.blur) feld.current.blur();
-    try { t.quelle.oeffnen(t.objekt); } catch (err) { console.warn("[ModulSuche] öffnen", err); }
+    try { setOeffnenFehler(""); t.quelle.oeffnen(t.objekt); } catch (err) { console.warn("[ModulSuche] öffnen", err); setOeffnenFehler(tt("Konnte nicht geöffnet werden — bitte erneut versuchen.")); }
   };
   const leeren = () => { setText(""); setAktiv(0); setOffen(false); };
 
@@ -104,20 +104,20 @@ export default function ModulSuche({ modulId = "modul", quellen = [], label, pla
           aria-activedescendant={sichtbar && aktivIdx >= 0 ? `${basis}-o-${aktivIdx}` : undefined}
           placeholder={ph} title={phTitel} value={text}
           onFocus={() => setOffen(true)}
-          onChange={(e) => { setText(e.target.value); setAktiv(0); setOffen(true); }}
+          onChange={(e) => { setText(e.target.value); setAktiv(0); setOffen(true); setOeffnenFehler(""); }}
           onKeyDown={taste} />
         {text
           ? <button type="button" className="fsearch-x" aria-label={tt("Suche leeren")} title={tt("Leeren")}
               onClick={() => { leeren(); if (feld.current) feld.current.focus(); }}>×</button>
           : <kbd className="msuche-kbd" aria-hidden="true">/</kbd>}
       </div>
-      <span className="msuche-sr" role="status" aria-live="polite">
-        {sucht ? (gesamt ? `${gesamt} ${tt("Treffer")}` : tt("Keine Treffer")) : ""}
+      {oeffnenFehler ? <p className="msuche-leer" role="alert" data-anker="msuche-fehler">{oeffnenFehler}</p> : null}<span className="msuche-sr" role="status" aria-live="polite">
+        {sucht ? (gesamt ? `${gesamt} ${tt("Treffer")}` : gestoert.length ? tt("Suche gestört") : tt("Keine Treffer")) : ""}{oeffnenFehler ? " · " + oeffnenFehler : ""}
       </span>
       {sichtbar && (
         <div className="msuche-pop">
           {flach.length === 0
-            ? <div className="msuche-leer">{tt("Keine Treffer für")} „{text.trim()}“</div>
+            ? <div className="msuche-leer">{gestoert.length ? `${tt("Suche gestört — nicht durchsucht:")} ${gestoert.map((x) => tt(x)).join(", ")}` : <>{tt("Keine Treffer für")} „{text.trim()}“</>}</div>
             : (
               <div id={listId} role="listbox" aria-label={label || lang}>
                 {gruppen.map((g, gi) => {

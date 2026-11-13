@@ -72,10 +72,11 @@ export function suchGewicht(felder, anfrage) {
 export function modulSuchen(quellen, anfrage, { jeGruppe = JE_GRUPPE } = {}) {
   if (!suchAktiv(anfrage)) return [];
   const gruppen = [];
+  const gestoert = [];   // FAUTE-A2-partiels-16 : une source qui casse n'est pas « rien trouvé » (§3.1, postfachLogik.js)
   for (const quelle of quellen || []) {
     if (!quelle || typeof quelle.lesen !== "function") continue;
     let objekte;
-    try { objekte = quelle.lesen() || []; } catch { objekte = []; }
+    try { objekte = quelle.lesen() || []; } catch { objekte = []; gestoert.push(String(quelle.titel || quelle.id || "")); }
     const gefunden = [];
     objekte.forEach((o, i) => {
       if (o == null) return;
@@ -100,6 +101,8 @@ export function modulSuchen(quellen, anfrage, { jeGruppe = JE_GRUPPE } = {}) {
     }
     if (treffer.length) gruppen.push({ id: quelle.id, titel: quelle.titel, gesamt: gefunden.length - kaputt, treffer });
   }
+  // Les sources muettes voyagent avec la liste, HORS de ses éléments (non énumérable) : la forme lue par les appelants ne change pas.
+  Object.defineProperty(gruppen, "gestoert", { value: gestoert, enumerable: false });
   return gruppen;
 }
 
