@@ -269,6 +269,15 @@
   },
   {
    "quelle": "read_from",
+   "cle": "app_state.fileindex_dispo_eng",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/app-state-fileindex-dispo-eng.md",
+   "migration": "20261113432350_app_state_fileindex_dispo_eng.sql"
+  },
+  {
+   "quelle": "read_from",
    "cle": "app_state:stempel",
    "prod": null,
    "staging": null,
