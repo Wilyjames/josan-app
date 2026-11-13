@@ -88,6 +88,14 @@ export function telefonZiel(css) {
 // Hors champ : la messagerie (rf-komm*) et Dispo-Team (dt-*), que A corrige.
 const QUER_GESTE = "button,[role=button],.btn,.btn-ghost,.btn-prim,.btn-dark,.linkbtn:not(.warn-gross>.linkbtn),.iconbtn,.chip,.filebtn,summary,select,input:not([type=checkbox],[type=radio],[type=range],[type=hidden],[type=color])";
 const HORS = ":not(:where([class*=rf-komm],[class*=dt-tab],.dispoteam) *)";
+// 13.11.2026 · M3 (W9 pour le 37, cause du rouge ziele-44-browser du 36) — LES CIBLES DE L'INTERRUPTEUR smart.ziele_44.
+// La Lage (« Tagesplan öffnen », .sx-link, 32 px) et les gestes du Josan Assistant ont leur feuille à eux, posée par
+// l'interrupteur (src/modules/smart/zieleStil.js) : « AUS = les écrans sont ceux d'aujourd'hui ». Les cures tactiles de
+// ce fichier les agrandissaient SANS l'interrupteur. Elles les laissent donc à lui ; tout le reste est inchangé.
+// :where() a un poids nul : la spécificité des règles ne bouge pas. Banc : __tests__/w9-ziele44-aus.test.js.
+export const ZIELE_44_EIGEN = [".sx.start-seite .sx-link", ".ja-reiter>button", ".ja.ja-gross .ja-chip", ".ja.ja-gross .ja-btn", ".ja.ja-gross .jar-btn"];
+const ZIELE_44_AUSSER = `:not(:where(${ZIELE_44_EIGEN.join(",")}))`;
+const ZIELE_44_SUJET = /(?:\.sx-link|\.ja-chip|\.ja-btn|\.jar-btn|\.ja-reiter\s*>\s*button)$/;
 export const TELEFON_QUER_CSS = `@media (pointer:coarse) and (max-height:500px){`
   + `.shell:not(#tel-quer) .main :is(${QUER_GESTE})${HORS},.shell:not(#tel-quer) .side-nav :is(button),.shell:not(#tel-quer) .main>.mainbar :is(.mbt,.nbell,.tut-anstoss)`
   + `{min-height:var(--tap)}`
@@ -132,7 +140,7 @@ export function zuKleinTablet(css) {
   const rot = []; const gesehen = new Set();
   for (const [media, sel, decl] of regeln(css)) {
     if (!tablet(media)) continue;
-    const teile = teileOben(sel).filter(gesteTablet);
+    const teile = teileOben(sel).filter(gesteTablet).filter((x) => !ZIELE_44_SUJET.test(x.trim()));
     if (!teile.length) continue;
     const h = KLEIN(decl, "height"), mh = KLEIN(decl, "min-height");
     if (h === null && mh === null) continue;
@@ -162,7 +170,7 @@ export function tabletZiel(css) {
 // identifiant, aucun !important), sans la condition de hauteur : sur tout écran tactile, hauteur ET largeur au jeton.
 // Les liens à classe de bouton (a.btn-wa, a.ca-btn) en sont. Souris : rien. Coque (.side) : lot suivant.
 export const TABLET_GESTE_CSS = `@media (pointer:coarse){`
-  + `.shell:not(#tel-tablet) .main :is(a[class*=btn],${QUER_GESTE})${HORS}{min-height:var(--tap);min-width:var(--tap)}}`;
+  + `.shell:not(#tel-tablet) .main :is(a[class*=btn],${QUER_GESTE})${HORS}${ZIELE_44_AUSSER}{min-height:var(--tap);min-width:var(--tap)}}`;
 
 // 12.11.2026 · M2.reste-non-fait (403 tactile, la COQUE, après le RENDU W9 de smart-f3) — le menu latéral et son pied
 // (menue-eintrag-* 40, ordnung 36, profils 40, Hell/Dunkel et A−/A+ 32×32, « Standard ▾ » 34, « Abmelden » 34 au doigt,
