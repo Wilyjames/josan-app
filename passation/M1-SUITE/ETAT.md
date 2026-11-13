@@ -1,6 +1,8 @@
 # ÉTAT — 13.11 13:51Z (M4, coordinateur en chef à la place de M1 depuis 13:46Z)
 
 ## NOUVEAU (M4)
+- 14:24Z : err24 prod 1 h propre (info seulement). 95 anciennes fenêtres du compte M4 archivées ; 14 jumelles créées (FENETRES-M4.md). PASSÉ reçus : a2-droits, synchro, ba-24, s-lib37, s-maplan37, allumage, ba-22, a2-durch, A.mig, a3-lib, s-wagons37b, a2-ma, nav37 ; reprises faites sauf nav37 (en cours), nav37b et chef-37 (après le GO).
+- 14:24Z : chef-37 tête 656f5a40ce. M4 tranche : garder 206423872a (it 07 au 38), garder abri.mjs, OUI répartition lots 009-024 (s-lib37, a2-droits, s-maplan37, a3-lib). OUI ba-22 registre b1. GO 37 attendu ~15:00Z.
 - 13:46Z : passation M1 → M4 (ordre du propriétaire). INFO aux 23 adresses. Prod lue @5e92b454df, index-OgM5kDJN.js, err24 propre, 6 variables présentes (noms seulement).
 - 13:50Z : josan.arbzg_tor = "aus" en staging PUIS en prod (OK du propriétaire « OK éteins arbzg »). Sondes ein→aus. planung:arbzg_streng reste "an". err24 à 14:05Z.
 
