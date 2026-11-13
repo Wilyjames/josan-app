@@ -1,7 +1,7 @@
 # TABLEAU DE L'AUDIT — trains 1 à 37 → prod (tenu par M5, adjoint de M4)
-Mise à jour : 13.11 21:21Z (v7). Prochaine : à chaque battement (12 min).
+Mise à jour : 13.11 21:34Z (v8). Prochaine : à chaque battement (12 min).
 Sources : travail/M4/AUDIT-TRAIN1-37.md, travail/chef-38/REPARTITION-AUDIT-38-39.md (verdict M4 …j6hw), travail/chef-39/PLAN-39.md (verdicts M4 …yoda, …h0qw), travail/M1.allumage/PROGRAMME-COMPLET.md, registre/jetons.md.
-Repères : prod = coord/train-ecrans-5 @46b5f01613 (21:03Z : + perf index, plan-update, crédit de connexion). Train 38 = a/train38-1113, gel 21:30Z (chef M1.ba-24). Train 39 = a/train39-1113, créée au gel du 38 (chef M2.chef-37).
+Repères : prod = coord/train-ecrans-5 @46b5f01613 (21:03Z : + perf index, plan-update, crédit de connexion). Train 38 = a/train38-1113, GELÉ @4d2b6100ca (21:13Z, chef M1.ba-24 ; suite entière en parts en cours). Train 39 = a/train39-1113, CRÉÉE @4d2b6100ca (chef M2.chef-37) ; elle contient la prod 46b5 (vérifié par M5 à 21:32Z).
 Les têtes de cette v1 viennent des documents ; M5 les confirme par ls-remote à chaque RENDU (colonne « état » : « tête vue » quand c'est fait).
 
 Lecture des colonnes : décision = pris / laissé / clos (M4) · manque : rep = reprise, mig = OUI A.mig, 4b = 4 bis (lecteurs complets), nav = banc navigateur + contrôle visuel, jeton = App.jsx / styles.js / roles.js / src/lib, accord = phrase du propriétaire.
@@ -9,7 +9,7 @@ Lecture des colonnes : décision = pris / laissé / clos (M4) · manque : rep = 
 ## En bref (pour le propriétaire)
 - 26 oubliés (D) : 3 clos ou déjà en prod (D2, D7, D10), 1 à vérifier seulement (D12), 6 au train 38, 13 au train 39, 3 hors train (D6, D8 : gestes de M4 seul ; D26 en partie).
 - 8 « jamais tranchés » (E) : 4 hors train chez M4 (E1 à E4), 3 au 39 (E5, E7, reste de E8), 1 acte du propriétaire (E6).
-- Interrupteurs (F) : lot L1 allumé en prod à 20:12Z (2 clés restent allumées ; la 3e, 326, a été remise à aus à 20:22Z en attendant son rejeu). Restent L2 (affichage), L3 (serveur), L4 (droits), L5 (paie).
+- Interrupteurs (F) : lot L1 allumé en prod à 20:12Z (les 3 clés sont allumées ; 326 a été éteinte de 20:22Z à 21:21Z le temps de son rejeu). Restent L2 (affichage), L3 (serveur), L4 (droits), L5 (paie).
 - Abandonnés (G) : chaque ligne est tranchée « pris » ou « laissé » avec sa raison ; rien n'est laissé sans raison écrite.
 - Rien n'est sans train, sauf ce qui est un geste de M4 seul (données, staging, allumage).
 
@@ -29,11 +29,11 @@ Lecture des colonnes : décision = pris / laissé / clos (M4) · manque : rep = 
 | D11 | mineurs acceptés (7 reprises) | pris | 39 (V1 ; ZF-m1/2/3/5 en V2) | M2.chef-37 (clone M5 lancé 20:18Z) | m2/d11-39-1113 @17bd42136e | 4b à la tête du 39 ; css m2 : jeton App.jsx (rang 3) ; ZF : src/lib lnw.js | 223/223 |
 | D12 | rouges-charge 3/4 | vérification seule | 38 (au gel) | M1.ba-24 | m2/charge-rouges-1112 (train 35) | suite entière du gel | à vérifier 21:30Z |
 | D13 | décisions Lohn A–G (7 clés) | pris, ÉTEINT | 39 (V2) | M3.app37 | origin/m2/lohn-entscheide-1111 @f430fb0cae | rep, 4b, nav | pas rendu |
-| D14 | l-audit-lohn lots 1/2/3 | pris | 39 (V2) | M4.r-paie-39 | m4/r-paie-d14-39-1113 @9216be83ea (17 commits, 3 clés AUS ; merge de paiea39 ; rouge « 167 » corrigé) | jetons src/lib : dates.js, lnw.js, lnwMaterial.js donnés ; lohn.js et vertrag.js après paieA39 ; suite entière en cours ; nav | en cours |
-| D15 | paquet s-lohn04 / ba-03 | pris : C6 au 38 ; paie 3 au 38 si jetons, sinon 39 ; le reste au 39 | 38 + 39 (V2) | M3.app37 | C6 m3/paie-38-c6-1113 @1a0ad48e04 ; reste : 7 têtes (PLAN-39) | C6 : 199 nav ; reste : mig neuves, src/lib (echtzeitKarte.js, woche.js), 4b, nav | C6 accepté |
+| D14 | l-audit-lohn lots 1/2/3 | pris | 39 (V2) | M4.r-paie-39 | m4/r-paie-d14-39-1113 @9216be83ea (17 commits, 3 clés AUS ; merge de paiea39 ; rouge « 167 » corrigé) | suite entière sous piège v2 : OUI M4 21:22Z (après l'incident vitest de 21:12Z) ; lohn.js à 0 ligne en plus ; nav | en cours |
+| D15 | paquet s-lohn04 / ba-03 | pris : C6 au 38 ; paie 3 au 38 si jetons, sinon 39 ; le reste au 39 | 38 + 39 (V2) | M3.app37 | C6 m3/paie-38-c6-1113 @1a0ad48e04 ; reste : 7 têtes (PLAN-39) | reste (D15) : rechte.js donné 21:22Z, App.jsx au rang de la file, 432720/730/740 ; l'écran fzteam passe derrière le lot chunk-plan (borne 140) ; 4b, nav | paie 3 rendue @5617f5c754 ; D15 en cours |
 | D16 | Verwaltung AV-02 / AD-2 / AD-3 | pris | 38 (wagon 16) | M3.lnp3 | m3/av02-38-1113 | 4b, nav ; AV-02 : la prod (p046) gagne (M4 20:24Z) | en cours |
 | D17 | T18 sauvegardes SQL | clos pour l'audit : déjà monté au 38 (432690/700/710) | 38 | M1.ba-24 | m1/ba-24-t18w-38-1113 @41f042a2c2 | — | monté |
-| D18 | T48 Bautagebuch v2 (→ 432760) | pris | 38 si rendu avant 21:00Z, sinon 39 | M3.rech | @5eb5aae7b2 (audit) | 4b, nav | à confirmer à 21:00Z |
+| D18 | T48 Bautagebuch v2 (→ 432760) | pris | 39 (pas rendu avant le gel du 38) | M3.rech | @417d1ba4af | RENDU 21:31Z : 0 rouge neuf (4 bis par josan37) ; reste nav + contrôle visuel | rendu node |
 | D19 | T03 v2 Unterkunft (432590) | pris | 38 | M1.ba-18 | @71c384c88f | jeton src/lib backup.js (après gf38), 515 nav | node 7270/7270 |
 | D20 | purge 432380 / austritt 432360 / Notiz 432410 / maregel | pris | 38 : austritt → 432780, Notiz → 432910, torWache 432530 ; purge → 432790 : 38 si avant 21:00Z, sinon 39 | M2.a2-droits ; M1.ba-24 ; M2.s-maplan37 ; M3.rech | Notiz @86009df0b3 | austritt : 4b ; torWache : nav ; purge : 4b | en cours |
 | D21 | A2-sql mineures ; a2-partiels 06 ; A2-ma-19 | A2-sql : pris (38, 432800…) ; a2-partiels : DOUBLON prouvé ; A2-ma-19 : pris sous AUS zeiten:ist_offen_bis_antwort | 38 + 39 (V1) | M3.lnp3 ; M1.a2-ma (clone M5 lancé 20:19Z) | A2-ma-19 : m1/a2-ma-fix-1113 @83b62c0d26 | A2-ma-19 : jeton App.jsx (rang 2), 4b (s-noms37), nav (nav37, ~21:45Z) | en cours |
@@ -58,7 +58,7 @@ Lecture des colonnes : décision = pris / laissé / clos (M4) · manque : rep = 
 ## F — interrupteurs (programme de M1.allumage)
 | lot | clés | classe | décision | manque | état |
 |---|---|---|---|---|---|
-| L1 | ma:plan_nur_echter_storno (307), komm:anfragen_nur_mit_recht (326), postfach:domaenen (334) | affichage | ALLUMÉ en prod 20:12Z (accord permanent 20:11Z) ; 326 REMISE à aus à 20:22Z par M4 | 326 : « PRÊTE » rendue à 21:16Z (28/28, 1 défaut mineur hors clé) → geste de M4 | 307 et 334 : fait ; 326 : prête à rallumer |
+| L1 | ma:plan_nur_echter_storno (307), komm:anfragen_nur_mit_recht (326), postfach:domaenen (334) | affichage | ALLUMÉ en prod 20:12Z (accord permanent 20:11Z) ; 326 REMISE à aus à 20:22Z par M4 | 326 RALLUMÉE en prod 21:21Z (28/28 ; 1 défaut mineur hors clé, préexistant → faute CSS) | L1 COMPLET : 307, 326, 334 allumées |
 | L2 | smart.band_sieben, smart.verbunden_alle, smart.erfahrung_verbunden, anschlaege:nur_besetzte_rollen, material:stueck_familien, verwaltung:kosten_archiviert, projekte:nachtrag_tracker (+ lot 1 du jour : 9 clés smart/josan à sonder) | affichage | pris | contrôle visuel par clé : band_sieben prêt ; verbunden_alle et erfahrung en attente (nav37) ; anschlaege : rendu nav à écrire ; nachtrag_tracker : W1 pas monté (M3.app37) | en préparation |
 | L3 | verlauf:archiv_tabelle, kraftstoff:wochen_archiv, josan.gedaechtnis, chat:nach_abschluss(+_tage), eigen_zeile, eigen_eintrag, nk:zweite_meldung, kraftstoff:ma_nachtraeglich, ma:arbeitsunfall, funktion.code_normalisieren, kvs:dokumente, dokumente:ma_beteiligt_schluessel | serveur | pris, une clé à la fois, staging d'abord | 4b du banc de chaque fiche ; kvs:dokumente : question D2 du propriétaire jamais tranchée ; funktion.code_normalisieren : comptage avant | pas commencé |
 | L4 | c15 e42_40 : ARMÉE en prod 21:01Z (266 tables ; 18 comptes désactivés sur 115, 0 sans profil ; à rejouer après la prod du 38) ; puis chantier:spiegel_lesen_wie_kv, verlauf:antraege_wie_bildschirm, arbeitsunfall:foto_nur_verbandbuch, stunden_ohne_plan_write, plan.sperre_serveur + plansperre.je_funktion, c15 e21_02, e23, db:pflichten | droits | ÉTEINT jusqu'à preuve | comptage des comptes qui perdent, banc AUS/EIN, phrase d'accord | pas commencé |
@@ -83,6 +83,7 @@ Lecture des colonnes : décision = pris / laissé / clos (M4) · manque : rep = 
 | 57 migrations renumérotées, branches dépassées (h3*, train-A, refonte-fix, kaskade), 429910, ketten-einmal 431340, T45, k3/deploy-t27, s-lib37-waise-brouillon, ZF-m4, dispoteam_praesenz, glocke_droits…liste | LAISSÉS : doublons, déjà en prod sous un autre numéro ou par une autre tête | — | A.mig (preuve écrite des doublons) | preuve à écrire |
 | 10 abandonnés sans description | à donner par M4 à chef-37 | 39 (tri) | M2.chef-37 | liste attendue |
 | wagon sans-npx @cbbd44f3b8 (retrouvé par le tri de la boîte M4) | PRIS (M4 20:45Z) | 39 (V1) | M2.chef-37 (merge) | nav 8/8 verts déjà rendue ; 4b à la tête du 39 |
+| lot « chunk-plan » (né de la borne de 140 fichiers : D15 fzteam + hotfix perf 2) | PRIS (M4 21:22Z) : aucune hausse de la borne | 39 | M2.chef-serveur-2 | jeton scripts/lib/chunk-plan.mjs, lecteurs de vite.config rejoués, mesure nav37 |
 | gf38 L6 (roles.js l.223, GfCockpit) | PRIS, au 39 (pas de jeton roles.js ce soir) | 39 | M3.gf38 | jetons App.jsx + roles.js |
 
 ## Points à trancher par M4

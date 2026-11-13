@@ -7,19 +7,20 @@ Prod : coord/train-ecrans-5 @4c2d28014c. Ton ordre …46t5 (20:10Z) : tout hotfi
 ## POSÉ À 21:03Z (registre M4) : prod = coord/train-ecrans-5 @46b5f01613
 perf index @af47370afa, plan-update @05751add35, crédit de connexion @f8f6b08232 (sans le commit des filtres Datencenter, qui attend sa nav). M4 a assemblé la branche de pose lui-même. Tout hotfix en cours merge 46b5f01613 avant son BON.
 
-## PROCHAIN DÉPLOIEMENT ~22:15Z — ce qui manque à 21:10Z (M5 revérifie à chaque tour)
-| hotfix | tête connue | manque |
-|---|---|---|
-| lohn-pause | @0176375eab | merge de 46b5 ; suite sur la tête finale ; verdict visuel |
-| tank + 432670 | @d27ae22d8b | bouton désactivé qui doit avoir l'air fermé (M4) ; BON ; nav 284 ; merge de 46b5 |
-| arbzg-schalter + 432680 | @190919a84c | BON (suite en 8 morceaux) ; merge de 46b5 ; jetons : donnés a posteriori (20:45Z) |
-| Planungsassistent | @62f8420556 (+ banc @79da8254b4) | nav37b joue le banc ; captures ; merge de 46b5 |
-| rech v5 | @3a77d3a84e (banc de rendu posé 21:18Z : 13 écrans × 390/1440 × clair/sombre × AUS/EIN ; code d'écran identique) | BON reçu 21:04Z sur 0963 (3823/3826, 0 rouge neuf) ; nav37b doit jouer le banc de rendu + le banc nav ; merge de 46b5 |
-| quelle-dokumente strict | @849783e1d7 | verdict nav ; merge de 46b5 |
-| ausgabe-art | @0bf6d3de2c | BON ; nav ; merge de 46b5 |
-| crédit, suite (filtres Datencenter 390) | @30320782dc | verdict nav |
-| lnp3 | @3f55f60ca6 | re-merge sur la prod ; nav |
-| affichage B5 (prorata) | prêt chez M3.paiea39 | réponse du propriétaire |
+## DÉPLOIEMENT n°3, ~22:15Z — contrôle de 21:32Z (ls-remote + merge-base dans le dépôt de l'app)
+Règle M4 (21:22Z) : BON sur 46b5f01613 + nav « défauts vus : 0 » avant 22:05Z ; sinon déploiement suivant.
+| hotfix | tête 21:32Z | contient 46b5 ? | manque à 21:32Z |
+|---|---|---|---|
+| tank + 432670 | @f47ca6b794 | oui | BON final ; nav37b (1er de sa file) ; 432670 : OUI FINAL A.mig acquis (md5 à revérifier sur f47c) |
+| lohn-pause | @e66860e308 | oui | lecteurs CROISÉS du merge verts à 22:00Z (condition M4) ; verdict visuel |
+| arbzg-schalter + 432680 | @39de7211fe (M4 cite 999400572e : a bougé) | oui | BON ; nav37b (2e) sur la tête actuelle ; 432680 OUI FINAL acquis (md5 à revérifier) |
+| rech v5 | @3a77d3a84e | oui | banc de rendu + banc nav par nav37b (~21:50Z) ; BON complété sur 3a77 |
+| filtres Datencenter (suite crédit) | @22c846b7ca (M4 cite 9a60907080 : a bougé) | oui | verdict nav sur la tête actuelle ; BON |
+| lnp3 | @d3ca880d6b (d'après M4) | à vérifier (branche pas trouvée sous ce nom par M5) | nav37b après rech ; BON |
+| ausgabe-art | @de34455bc7 | oui | BON ; verdict nav |
+| quelle-dokumente strict | @aad5897f33 | oui | verdict nav (BON et OUI s-lib37 acquis sur le code, inchangé) |
+| Planungsassistent | @d728266d11 | oui | banc de rendu cassé (import welt.mjs) à réparer par M3.css37b ; nav ; captures |
+| affichage B5 (prorata) | prêt chez M3.paiea39 | — | réponse du propriétaire (question posée 20:49Z) |
 
 ## CONTRÔLE DE 21:00Z pour le déploiement de 21:15Z (ls-remote + merge-base, dépôt de l'app)
 | hotfix | tête 21:00Z | contient la prod 4c2d ? | pièces | verdict M5 |
