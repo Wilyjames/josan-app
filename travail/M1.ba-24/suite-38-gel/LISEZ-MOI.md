@@ -15,8 +15,8 @@ Rouge DÉCLARÉ au gel : lauf4/sceaux-morts ② (12 = 10 de la prod + 2 rueck co
 |---|---|---|
 | gp-000 | 4bb56e37 | M2.chef-serveur-2 |
 | gp-001 | cc946b6c | M2.chef-serveur-2 |
-| gp-002 | 6bcdea25 | M2.chef-serveur-2 |
-| gp-003 | cc0f509b | M2.chef-serveur-2 |
+| gp-002 | 6bcdea25 | M1.ba-24 (repris 21:3xZ) |
+| gp-003 | cc0f509b | M1.ba-24 (repris 21:3xZ) |
 | gp-004 | d05fb50d | M2.s-lib37 — FAIT, vert (…a9pa) |
 | gp-005 | 5e90c425 | M2.s-lib37 — FAIT, vert (…a9pa) |
 | gp-006 | c4a1ab8c | M2.a2-droits — FAIT 882/882, 0 rouge (…2jln) |
