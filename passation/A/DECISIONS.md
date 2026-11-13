@@ -128,3 +128,4 @@
 - GO d'A.chef-train à 23:13Z (@2b993af9b4, 0 rouge). A.mig : pose sûre (CRLF sur event_log_partition_anlegen, aucune greffe sous AUS).
 - Décision M2 : pas de pose séparée. Il est AUS, donc sans effet pour les utilisateurs, et cela fait un geste de prod de moins. M2.chef-36 fusionne @2b993af9b4.
 - Allumage de verlauf:lohn_verdeckt INTERDIT avant 431410 (v2 de anwenden : fin de ligne lue sur le corps en place). Porteur : M2.s-sicht02.
+- 00:23Z W11 : revert -m 1 de 2fa717be2a, déclaré. Il ne contient que des outils, des bancs et le RAPPORT (10 fichiers, 0 fichier de l'app, vérifié) ; ses 2 bancs NAV n'ont jamais été verts (M3_MID absent). « Ce qui n'est pas vert ne part pas. » Le correctif CSS de la barre du chat est à identifier par chef-36. Les bancs reviennent au train suivant avec leur variable.
