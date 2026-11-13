@@ -49,8 +49,8 @@ def block(name, src, aclnew):
 vers=[f[:14] for f in files]
 out=[]
 out.append("""-- =============================================================================
--- sondes-37-v6.sql — A.mig, 13.11.2026. LECTURE SEULE (aucune écriture). Générée : ne pas l'éditer à la main.
--- FILE-37 v6 : %d migrations (docs/a-mig-34/FILE-37-v6.txt), ordre = ordre des numéros.
+-- sondes-37-v7.sql — A.mig, 13.11.2026. LECTURE SEULE (aucune écriture). Générée : ne pas l'éditer à la main.
+-- FILE-37 v7 : %d migrations (docs/a-mig-34/FILE-37-v7.txt), ordre = ordre des numéros.
 -- Base = prod après le 36 (@ee18deeb2c), corps CRLF de la prod (5 ln_* + event_log_partition_anlegen),
 --  app_state 94 déclencheurs. Attendus calculés sur PG16 local (transaction annulée, 0 erreur), avec les
 --  privilèges par défaut de Supabase simulés (anon, authenticated, service_role sur tout objet neuf).
@@ -77,6 +77,9 @@ select 'GARDES' as sonde,
   (select md5(prosrc) from pg_proc where oid = 'public.verlauf_direkt_verdeckt(text,jsonb)'::regprocedure) = '6629e5510c558cb515c75a0ee24fbd0a' as direkt_verdeckt_432360,
   to_regclass('public.josan_gedaechtnis') is null as josan_431320_absente,
   to_regclass('public.audit_kette') is null and to_regclass('public.pruefer_zugang') is null as t38_tables_absentes,
+  (select md5(prosrc) = 'd504d020b93e6c1c0ab477b207641469' and strpos(prosrc, chr(13)) = 0 from pg_proc where oid = 'public.app_state_ma_projektion(text,text,jsonb)'::regprocedure) as projektion_432200_432210_432350,
+  (select md5(prosrc) = 'cb63e3edfa9c0938c82d2dd916db3295' and strpos(prosrc, chr(13)) = 0 from pg_proc where oid = 'public.app_state_eigen_schreiben(text,text,bigint)'::regprocedure) as eigen_schreiben_432210,
+  (select array_to_string(relacl, ',') = 'postgres=arwdDxt/postgres,authenticated=arwd/postgres,service_role=arwdDxt/postgres' from pg_class where oid = 'public.fahrzeuge'::regclass) and not exists (select 1 from pg_attribute where attrelid = 'public.fahrzeuge'::regclass and attnum > 0 and attacl is not null) as fahrzeuge_acl_432410,
   (select md5(prosrc) = '9a52db591c514506758f7bd5206b7254' from pg_proc where oid = 'public.wiederherstellung_tabellen(uuid,boolean)'::regprocedure) as wiederherstellung_432340,
   not exists (select 1 from public.app_state_schreibmatrix where grundschluessel = 'state:lohnabzug_fuhrpark') as lohnabzug_432370_absent,
   (select count(*) from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal) = 94 as app_state_94,
@@ -133,10 +136,10 @@ select 'SANS_CLASSE' as sonde, count(*) as tables, 0 as attendu, string_agg(c.re
 select 'REGISTRE' as sonde, count(*) as inscrites, %d as attendues
   from supabase_migrations.schema_migrations where version in (%s);
 """%(", ".join(q(x) for x in newF), len(files), len(files), ", ".join(q(v) for v in vers)))
-open(S+'/out/sondes-37-v6.sql','w').write("".join(out))
-fl=["FILE-37 v6 — ordre de pose (A.mig, 13.11.2026). PROVISOIRE : la liste des wagons n'est pas encore fixée par M2.chef-37 (travail/chef-37/WAGONS.md).",
+open(S+'/out/sondes-37-v7.sql','w').write("".join(out))
+fl=["FILE-37 v7 — ordre de pose (A.mig, 13.11.2026). PROVISOIRE : la liste des wagons n'est pas encore fixée par M2.chef-37 (travail/chef-37/WAGONS.md).",
     "Base = prod après le 36 @ee18deeb2c. Ordre = ordre des numéros (432240 avant 432250 : tenu). Pose et rejeu en ordre numérique : 0 écart d'objets (commutation prouvée).",
-    "Essai : %d/%d posées sans erreur, aucune greffe sautée, rejeu ×2 = 0 écart (6536 lignes d'empreinte). v6 = v5 avec 432360 v2 (cf3f9976, clé neuve verlauf:austritt_satz_maske, décision M1) à la place de v1 (a239b9dc). v5 = v4 + T38 (431100, 431110, 431120, 432340) + T07 432370 ; G20 432270 corrigé."%(len(files),len(files))]
+    "Essai : %d/%d posées sans erreur, aucune greffe sautée, rejeu ×2 = 0 écart (6557 lignes d'empreinte). v7 = v6 + 432210 (permis v4), 432350 (fileindex Dispo), 432380 (T38 R2), 432390/432400 (koepfe, CONDITIONNELLE), 432410 (a3 notiz). v6 = v5 avec 432360 v2 (cf3f9976, clé neuve verlauf:austritt_satz_maske, décision M1) à la place de v1 (a239b9dc). v5 = v4 + T38 (431100, 431110, 431120, 432340) + T07 432370 ; G20 432270 corrigé."%(len(files),len(files))]
 for i,f in enumerate(files,1): fl.append("%d. %s %s"%(i,f,md5[f]))
-open(S+'/out/FILE-37-v6.txt','w').write("\n".join(fl)+"\n")
+open(S+'/out/FILE-37-v7.txt','w').write("\n".join(fl)+"\n")
 print(len(files),len(delta),len(newF))
