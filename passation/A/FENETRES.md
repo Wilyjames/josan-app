@@ -93,3 +93,4 @@ Restent actives : chef-serveur-2, fautes-app (noms v3, lots 02–11), t-urgent, 
 - 13.11 03:56Z · M2.s-methode ARCHIVÉE (wagon outil @1f154915b2 rendu, …bprl ; carte audit + lecteurs-complets).
 - 13.11 03:55Z · M2.chef-36 devient CHEF-37 (a/train37-1113 depuis ee18deeb2c) ; M2.t34-a reste son aide (pré-vol, B, pglite).
 - 13.11 03:52Z · M2.a2-droits et M2.a2-plan : audit rendu, ils deviennent porteurs de leurs fautes pour le 37 (m2/a2-droits-fix-1113, m2/a2-plan-fix-1113).
+- 13.11 04:05Z · M2.nav37 CRÉÉE (session_01CJuqpmgTpf58XP3u5xm1qf, Opus 5.5) : bancs navigateur / npx du 37 écartés par --propres, méthode headless-shell, 0 sonde ; chef direct chef-37.
