@@ -35,7 +35,7 @@ export function RechnungFiche({ row }) {
 
 /** Le champ « Nummer » : saisie libre + liste du registre ; la fiche
  *  s'affiche dès que le numéro existe. */
-function NummerFeld({ id, rechnreg, ausgang, busy, vorschlaege, onSetzen, label }) {
+function NummerFeld({ id, rechnreg, ausgang = [], busy, vorschlaege = [], onSetzen, label }) {
   const [wert, setWert] = useState("");
   const row = rechnungZuNr(rechnreg, wert);
   const listId = "erloes-nr-" + id;
@@ -57,7 +57,7 @@ function NummerFeld({ id, rechnreg, ausgang, busy, vorschlaege, onSetzen, label 
   </div>;
 }
 
-export default function ErloesMehrfach({ schichten, zuordnung, rechnreg, ausgang, darf, busy, onZuordnen, onEntfernen }) {
+export default function ErloesMehrfach({ schichten = [], zuordnung = {}, rechnreg = null, ausgang = [], darf = false, busy = false, onZuordnen = async () => false, onEntfernen = () => {} }) {
   const [offen, setOffen] = useState("");
   const baustellen = useMemo(() => {
     const m = new Map();
@@ -93,7 +93,7 @@ export default function ErloesMehrfach({ schichten, zuordnung, rechnreg, ausgang
                 ? <NummerFeld id={s.key} rechnreg={rechnreg} ausgang={ausgang} busy={busy} label={tt("Rechnungsnummer")}
                     vorschlaege={vorschlaegeFuerSchicht(rechnreg, s.anr, nrs)}
                     onSetzen={(nr) => onZuordnen([s.key], nr, s.baustelle)} />
-                : <button type="button" className="btn" disabled={busy} onClick={() => setOffen(s.key)}>{tt("+ Rechnung")}</button>)}
+                : <button type="button" className="btn" disabled={busy} onClick={() => setOffen(s.key)}>{tt("Rechnung zuordnen …")}</button>)}
             </td>
           </tr>;
         })}
@@ -108,7 +108,7 @@ export default function ErloesMehrfach({ schichten, zuordnung, rechnreg, ausgang
             ? <NummerFeld id={"bst-" + name} rechnreg={rechnreg} ausgang={ausgang} busy={busy} label={tt("Rechnungsnummer")}
                 vorschlaege={vorschlaegeFuerSchicht(rechnreg, ss.map((s) => s.anr).filter(Boolean).join(","), [])}
                 onSetzen={(nr) => onZuordnen(ss.map((s) => s.key), nr, name)} />
-            : <button type="button" className="btn" disabled={busy} onClick={() => setOffen("bst:" + name)}>{tt("+ Rechnung")}</button>}</td>
+            : <button type="button" className="btn" disabled={busy} onClick={() => setOffen("bst:" + name)}>{tt("Rechnung zuordnen …")}</button>}</td>
         </tr>)}
       </tbody>
     </table></div>}

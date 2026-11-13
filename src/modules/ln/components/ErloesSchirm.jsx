@@ -23,9 +23,7 @@ import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import { ausgangNummern } from "../rechnung.js";
 import { ERLOES_SCHICHT_QK, ERLOES_BEREICH, schichtenDerWoche, geldeingangJeBaustelle } from "../erloesSchicht.js";
-import { erloesSchichtRepository } from "../erloesSchichtRepository.js";
-import { registerV5An } from "../registerV5.js";
-import ErloesMehrfach from "./ErloesMehrfach.jsx";   // HOTFIX 13.11 (propriétaire) : plusieurs factures par Schicht / Baustelle, numéro tapé + fiche
+import { erloesSchichtRepository } from "../erloesSchichtRepository.js"; import { registerV5An } from "../registerV5.js"; import ErloesMehrfach from "./ErloesMehrfach.jsx";   // HOTFIX 13.11 (propriétaire) : plusieurs factures par Schicht / Baustelle, numéro tapé + fiche (interrupteur rechnung.register_v5)
 
 const eur = euroOderStrich;
 
@@ -56,51 +54,28 @@ export default function ErloesSchirm({ data, week: weekProp = null, rechnreg, fi
     try { return geldeingangJeBaustelle({ data, fin: fin || null, rechnreg, zuordnung, week }); }
     catch (e) { console.warn("[erloes] Geldeingang je Baustelle", e); return null; }
   }, [data, fin, rechnreg, zuordnung, week]);
-  const [busy, setBusy] = useState(false);
-  const mehrfach = registerV5An();
+  const [busy, setBusy] = useState(false); const mehrfach = registerV5An();
 
   const melde = (text, art = "ok") => { if (toast) toast(text, art); };
   const akteur = () => (verlaufAkteur() && verlaufAkteur().name) || "";
-  const setzen = async (s, nr) => {
-    if (busy) return;
-    setBusy(true);
-    try {
-      if (clean(nr)) {
-        await erloesSchichtRepository.zuordnen({ keys: [s.key], nr, rechnreg, akteur: akteur(), baustelle: s.baustelle });
-        melde(`${tt("Rechnung der Schicht zugeordnet")}: ${clean(nr)} · ${s.baustelle}`);
-      } else {
-        const a = await frage({ titel: tt("Rechnung von der Schicht entfernen"),
-          text: `${s.baustelle} · ${s.datum}`, okLabel: tt("Entfernen"), gefahr: true,
-          eingabe: { label: tt("Begründung"), pflicht: true } });
-        if (!a || !a.ok) return;
-        await erloesSchichtRepository.entfernen({ keys: [s.key], akteur: akteur(), baustelle: s.baustelle, grund: a.text });
-        melde(`${tt("Rechnung von der Schicht entfernt")} · ${s.baustelle}`);
-      }
-    } catch (e) {
-      melde(String((e && e.message) || e), "err");
-    } finally { setBusy(false); }
-  };
-  // HOTFIX 13.11 · EIN : une facture s'AJOUTE (une Schicht, ou toutes celles d'une Baustelle) ; le retrait vise UN numéro.
-  const hinzu = async (keys, nr, baustelle) => {
+  const setzen = async (s, nr, wegNr = "") => {   // HOTFIX 13.11 · EIN : `s.keys` = toutes les Schichten d'une Baustelle ; `wegNr` = le numéro à retirer (les autres restent) ; rend true si posé
     if (busy) return false;
     setBusy(true);
     try {
-      const r = await erloesSchichtRepository.zuordnen({ keys, nr, rechnreg, akteur: akteur(), baustelle, mehrere: true });
-      melde(`${tt("Rechnung der Schicht zugeordnet")}: ${clean(nr)} · ${baustelle} (${r.geaendert})`);
-      return true;
-    } catch (e) { melde(String((e && e.message) || e), "err"); return false; } finally { setBusy(false); }
-  };
-  const weg = async (s, nr) => {
-    if (busy) return;
-    const a = await frage({ titel: tt("Rechnung von der Schicht entfernen"),
-      text: `Nr. ${nr} · ${s.baustelle} · ${s.datum}`, okLabel: tt("Entfernen"), gefahr: true,
-      eingabe: { label: tt("Begründung"), pflicht: true } });
-    if (!a || !a.ok) return;
-    setBusy(true);
-    try {
-      await erloesSchichtRepository.entfernen({ keys: [s.key], nr, akteur: akteur(), baustelle: s.baustelle, grund: a.text });
-      melde(`${tt("Rechnung von der Schicht entfernt")} · ${s.baustelle}`);
-    } catch (e) { melde(String((e && e.message) || e), "err"); } finally { setBusy(false); }
+      if (clean(nr)) {
+        await erloesSchichtRepository.zuordnen({ keys: s.keys || [s.key], nr, rechnreg, akteur: akteur(), baustelle: s.baustelle, mehrere: mehrfach });
+        melde(`${tt("Rechnung der Schicht zugeordnet")}: ${clean(nr)} · ${s.baustelle}`); return true;
+      } else {
+        const a = await frage({ titel: tt("Rechnung von der Schicht entfernen"),
+          text: `${wegNr ? "Nr. " + wegNr + " · " : ""}${s.baustelle} · ${s.datum}`, okLabel: tt("Entfernen"), gefahr: true,
+          eingabe: { label: tt("Begründung"), pflicht: true } });
+        if (!a || !a.ok) return false;
+        await erloesSchichtRepository.entfernen({ keys: [s.key], akteur: akteur(), baustelle: s.baustelle, grund: a.text, nr: wegNr });
+        melde(`${tt("Rechnung von der Schicht entfernt")} · ${s.baustelle}`);
+      }
+    } catch (e) {
+      melde(String((e && e.message) || e), "err"); return false;
+    } finally { setBusy(false); }
   };
 
   return (
@@ -116,10 +91,7 @@ export default function ErloesSchirm({ data, week: weekProp = null, rechnreg, fi
         {darf && !ausgang.length && <div className="hint">{tt("Kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen.")}</div>}
         {!schichten.length
           ? <div className="hint">{tt("Keine Schicht in dieser Woche.")}</div>
-          : mehrfach
-          ? <ErloesMehrfach schichten={schichten} zuordnung={zuordnung} rechnreg={rechnreg} ausgang={ausgang}
-              darf={darf} busy={busy} onZuordnen={hinzu} onEntfernen={weg} />
-          : <div className="table-scroll"><table className="tbl">
+          : mehrfach ? <ErloesMehrfach schichten={schichten} zuordnung={zuordnung} rechnreg={rechnreg} ausgang={ausgang} darf={darf} busy={busy} onZuordnen={(keys, nr, baustelle) => setzen({ key: keys[0], keys, baustelle }, nr)} onEntfernen={(s, nr) => setzen(s, "", nr)} /> : <div className="table-scroll"><table className="tbl">
               <thead><tr>
                 <th>{tt("Tag")}</th><th>{tt("Baustelle")}</th><th>{tt("A-Nr.")}</th>
                 <th>{tt("Rechnung (Kasten)")}</th><th>{tt("Rechnung (Schicht)")}</th>

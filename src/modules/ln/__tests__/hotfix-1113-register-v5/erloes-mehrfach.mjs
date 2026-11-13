@@ -113,20 +113,20 @@ async function lauf(breite, handeln = true) {
     const zeile = page.locator('[data-anker^="erloes-schicht-"]').first();
     r.puce = []; r.fiche = "";
     for (const nr of ["NAV-1", "NAV-2", "NAV-3"]) {
-      await zeile.getByRole("button", { name: "+ Rechnung" }).click().catch(() => {});
+      await zeile.getByRole("button", { name: "Rechnung zuordnen …" }).click().catch(() => {});
       const feld = zeile.locator("input.inp");
       await feld.fill(nr);
       await warten(300);
       if (nr === "NAV-1") r.fiche = (await zeile.locator('[data-anker="rechnung-fiche-NAV-1"]').textContent().catch(() => "")) || "";
       if (nr === "NAV-1") await bild("1-fiche");
-      await zeile.getByRole("button", { name: "Zuordnen" }).click();
+      await zeile.getByRole("button", { name: "Zuordnen", exact: true }).click();
       await warten(1500);
     }
     r.puce = await zeile.locator('[data-anker*="erloes-nr-"]').allTextContents();
     // Storno : refusé, aucune puce de plus.
-    await zeile.getByRole("button", { name: "+ Rechnung" }).click().catch(() => {});
+    await zeile.getByRole("button", { name: "Rechnung zuordnen …" }).click().catch(() => {});
     await zeile.locator("input.inp").fill("NAV-9");
-    await zeile.getByRole("button", { name: "Zuordnen" }).click();
+    await zeile.getByRole("button", { name: "Zuordnen", exact: true }).click();
     await warten(1500);
     r.pucesNachStorno = await zeile.locator('[data-anker*="erloes-nr-"]').count();
     r.geldeingang = await page.locator('[data-anker="erloes-geldeingang-je-baustelle"] tbody tr').allTextContents();
