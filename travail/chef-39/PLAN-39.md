@@ -131,3 +131,6 @@ File du jeton App.jsx du 39 (mise à jour) : lot j → A2-ma-19 → css m2 → T
 - 22:36Z : SMART-KI (a2-durch …iv62) MONTÉ → a/train39b-1113 @dbdebc79b4 (merge propre, 0 auteur tiers, migration 432960, clés éteintes) ; 28 lecteurs de rechteKatalog : 264/264 ; nav 517 chez nav37 en attente. a2-durch LIBRE.
 - A2-ma-19 nav (nav37 …j80s, s-noms37 …gzbd) : 2568/2571, 1 rouge v10.loi ③c = WORTLAUT-ABDECKUNG dérivé (du 38) → régénéré au gel du 39 (kette). A2-ma-19 PROPRE.
 - nav37 (…34m6) : L07 et tutoriel inscrits après la passe 102.
+- 22:47Z : D4 rueckzahlung-garde (a2-droits …3uxl) MONTÉ → a/train39b-1113 @ec626b1503 ; conflit manifest-abweichungen.json = côté train + seule entrée D4 (ausstehend 432930) ; bancs D4 + lecteurs du manifeste 9/9, 113/113 ; nav 294 chez nav37 ; migration 432930 : pose M4. Acte c-eventlog ⑤ (101→102) au gel.
+- a2-ma-fix (…t98l) : merge du 38 gelé en cours chez a2-ma ; nouvelle tête à remonter quand rendue (delta = 38 seulement).
+- D1 (M3 …0e8e) : doublon du RENDU …b72x, déjà jugé (…pxdd).
