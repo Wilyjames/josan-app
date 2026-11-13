@@ -35,7 +35,7 @@ export const EIGEN_SCHLUESSEL = Object.freeze(["state:fuelreq", "state:notation"
   // r35 27.10.2026 — le Mitarbeiter ne lit que ses lignes ; « * » : toute la famille (20261029180600)
   "state:msgs", "state:material", "state:anwesen", "state:ln", "state:psaq", "state:fahrgemeinschaften", "plan:week:*",
   // r35 Nachzug — die drei Schwesterschlüssel der Fahrgemeinschaft (20261029180700)
-  "state:fahrgemeinschaft", "state:fahrgemeinschaft_vorschlaege", "state:fahrgemeinschaft_probleme", "state:unterkunft_probleme",   // M1.ba-01 12.11.2026 — Unterkunft : le MA ne lit que ses signalements (20261112418420 ; accord A.chef-lib …kn8m : en fin de ligne, sans insertion)
+  "state:fahrgemeinschaft", "state:fahrgemeinschaft_vorschlaege", "state:fahrgemeinschaft_probleme",
   // Hotfix 03.11.2026 — Tankbeleg-Zuordnung : die Dispo liest die Zeile, der MA nur seine Belege (20261103160000)
   "state:tankbelegzuordnung",
   // LAUF 4 ln-l123 L-2 — Kanal SAKRA, LN-Klärung, LN-Anfragen : le MA lit ce qui le regarde (20261107192600)

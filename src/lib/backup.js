@@ -276,7 +276,7 @@ export const ZUSATZ_BACKUP_KEYS = [
   "state:unterkunft_zahlungen", "state:unterkunft_regeln",
   // …et celles du module Fahrgemeinschaft.
   "state:fahrgemeinschaft_vorschlaege", "state:fahrgemeinschaften",
-  "state:fahrgemeinschaft_regeln", "state:fahrgemeinschaft_probleme", "state:unterkunft_probleme",   // M1.ba-01 12.11.2026 · T03 : les signalements Unterkunft (cas)
+  "state:fahrgemeinschaft_regeln", "state:fahrgemeinschaft_probleme",
   // Konzept Statistik 07.08 : décisions suivies (§K) et seuils réglables (§H).
   "state:statistik_entscheidungen", "state:statistik_wirtschaftregeln",
   "state:projekte", "state:nachtraege", "state:kundenkataloge",
