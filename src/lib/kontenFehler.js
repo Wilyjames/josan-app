@@ -144,15 +144,29 @@ export async function adminAntwortFehler(error) {
 }
 
 // ============================================================
-//  l-revue-b (11.11.2026) · P100-11 — LA COPIE EST PARTIE.
-//  Ce module a porté un moment `passwortFehlerText`, une SECONDE table des
-//  refus d'Auth. A.chef-uniques a posé la part App.jsx (a/u-app1-e-1111
-//  @266ea098ea) sur la table UNIQUE, `src/lib/fehlerKlartext.js` :
-//  App.jsx:3606 dit maintenant `setErr(tt(fehlerKlartext(error)))`.
-//  Deux copies d'une règle finissent par différer — celle-ci s'en va.
-//  Reste dit (FAUTE routée à A.chef-uniques) : la table unique juge sur le
-//  TEXTE, pas sur `error.code`, et le mot d'Auth « Password should contain at
-//  least one character of each: … » (code `weak_password`,
-//  AuthWeakPasswordError) n'y est reconnu par rien — il arrive à l'écran en
-//  anglais. C'est le seul des cinq refus mesurés qui passe encore.
+//  l-revue-b (11.11.2026) · P100-11 — « Passwort ändern » : LE REFUS DU SERVEUR
+//  AUTH SE DIT EN ALLEMAND. L'écran montrait `error.message` tel quel (« New
+//  password should be different from the old password. »). Règle pure, par
+//  `error.code` (puis, sans code, par le message connu) ; jamais le mot brut du
+//  serveur. Appelant : src/legacy/App.jsx (PasswordModal).
 // ============================================================
+const PASSWORT_FEHLER = {
+  same_password: "Das neue Passwort muss sich vom alten unterscheiden.",
+  weak_password: "Das Passwort ist zu schwach.",
+  session_not_found: "Sitzung abgelaufen — bitte neu anmelden.",
+  session_expired: "Sitzung abgelaufen — bitte neu anmelden.",
+  refresh_token_not_found: "Sitzung abgelaufen — bitte neu anmelden.",
+};
+const PASSWORT_FEHLER_SONST = "Das Passwort konnte nicht geändert werden — bitte erneut versuchen.";
+const PASSWORT_OHNE_NETZ = "Keine Verbindung — bitte später erneut versuchen.";
+export function passwortFehlerText(error) {
+  const e = error && typeof error === "object" ? error : {};
+  const code = String(e.code || "");
+  if (Object.hasOwn(PASSWORT_FEHLER, code)) return tt(PASSWORT_FEHLER[code]);
+  const roh = String(e.message || "");
+  if (e.status === 0 || e.name === "AuthRetryableFetchError" || /failed to fetch|networkerror|load failed/i.test(roh)) return tt(PASSWORT_OHNE_NETZ);
+  if (/different from the old password/i.test(roh)) return tt(PASSWORT_FEHLER.same_password);
+  if (e.name === "AuthWeakPasswordError" || /password should (contain|be at least)/i.test(roh)) return tt(PASSWORT_FEHLER.weak_password);
+  if (e.name === "AuthSessionMissingError" || /session missing|jwt expired/i.test(roh)) return tt(PASSWORT_FEHLER.session_not_found);
+  return tt(PASSWORT_FEHLER_SONST);
+}
