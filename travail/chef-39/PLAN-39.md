@@ -151,3 +151,5 @@ File du jeton App.jsx du 39 (mise à jour) : lot j → A2-ma-19 → css m2 → T
 - T31 (css37b …f6p8) : les 2 rouges nav = vieille base (verts depuis le 37). Branche m3/t31-39-1113 depuis a/train39b-1113, 3 conflits hors App.jsx réglés, App.jsx CÔTÉ 39 ; puis la part a11y d'App.jsx (4 dialogues) au jeton RANG 13.
 - l-revue-b (s-maplan37 …bypd) @9a17bb3528 repliée, jeton n°47 ; relecture s-lib37 + suite node (~02:00Z) + nav 522 (rang nav : après les passes du 39 déjà en file) ; RENDU complet ensuite.
 - D5 (…ut8r) : RENDU repoussé ~01:35Z ; 1 rouge neuf corrigé (gardien f2-08, commentaire) @81c0bf3908. Chef-39 demande le retour du JETON App.jsx tout de suite (part App.jsx finie) pour débloquer la file (css37b rang 6).
+- 23:58Z : a/train39b-1113 @6e8c3d108e (prod n°4 718c mergée, 0 conflit) POUSSÉE ; lecteurs node du delta prod (3066, liste par nom) relancés en 3 tranches JSON dans un worktree à part (1re passe coupée par la limite de 20 min, sans résumé) ; rejeu complet au gel de toute façon.
+- LOT H reste (css37b …gyvi) MONTÉ → @5a99c078f1 (0 auteur tiers ; s1-waechter-uhr 11/11).
