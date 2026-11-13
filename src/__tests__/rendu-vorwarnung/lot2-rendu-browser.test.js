@@ -76,3 +76,24 @@ describe("josan.deutsch_zuerst = ein : la réponse du manuel se rend proprement 
     sauber(ein.karten["assistent-nach"], "assistent après les questions");
   });
 });
+
+// M1 12:41Z (PRIORITÉ 1) : les 4 clés sont DÉJÀ à "ein" en prod. Même parcours sur les 3 profils, 390 px.
+describe("LOT 2 · 3 profils (chefin, einsatzleiter, unterkunft), 390×844, sous EIN", () => {
+  for (const drole of ["chefin", "einsatzleiter", "unterkunft"]) {
+    it(`${drole} : l'Assistent s'ouvre, les questions passent, tout est propre, rien ne déborde`, () => {
+      const p = (ein.profile || {})[drole] || {};
+      expect(p.assistent, `Assistent de ${drole}`).toBe(true);
+      expect((p.fragen || []).filter((f) => !f.ok), `questions non posées (${drole})`).toEqual([]);
+      sauber(p.karte, `Assistent de ${drole}`);
+      expect(p.breite.scroll, `débordement horizontal (${drole})`).toBeLessThanOrEqual(p.breite.sicht);
+      if (p.woher) sauber(p.karte_woher, `woher (${drole})`);
+      if (p.befehlEntwurf) sauber(p["karte_befehl-entwurf"], `befehl-entwurf (${drole})`);
+      if (p.relais) sauber(p.karte_relais, `relais (${drole})`);
+    });
+  }
+  it("relevé (non jugé) : ce que chaque profil reçoit sous EIN et sous AUS", () => {
+    const z = (r) => Object.fromEntries(Object.entries(r.profile || {}).map(([d, p]) => [d, { woher: p.woher, befehl: p.befehlEntwurf, relais: p.relais, zustaendig: p.zustaendig }]));
+    console.log("LOT2-PROFILE", JSON.stringify({ ein: z(ein), aus: z(aus) }));
+    expect(Object.keys(ein.profile || {}).length).toBe(3);
+  });
+});

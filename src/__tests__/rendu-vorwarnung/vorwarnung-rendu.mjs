@@ -324,6 +324,33 @@ try {
     out.zustaendig = await zahl(uk.page, '[data-anker="assistent.niemand-zustaendig"], [data-anker="assistent.zustaendig-person"]');
     if (out.relais) out.karten.relais = await karte(uk.page, "relais", '[data-anker="assistent.relais"]');
     await uk.ctx.close();
+    // M1 12:41Z (PRIORITÉ 1) : les 4 clés sont DÉJÀ allumées en prod → le même parcours sur les 3 profils, 390 px :
+    // chefin (Geschäftsführung), einsatzleiter (plan.write), unterkunft (sans le plan). Mêmes questions, on relève et on mesure.
+    out.profile = {};
+    for (const drole of ["chefin", "einsatzleiter", "unterkunft"]) {
+      const p = { };
+      const sz = await sitzung(drole);
+      p.assistent = (await gehZu(sz.page, "assistent")) && (await da(sz.page, '[data-anker="assistent.feld"]', 30000));
+      await warten(2500);
+      if (p.assistent) {
+        const wk2 = Object.values(FRAGEN).find((q) => q.id === "wer_kann");
+        p.fragen = [];
+        for (const t of [out.woherFrage, "Erinnere Anna Muster an den Leistungsnachweis", "Wie weise ich ein Fahrzeug zu?", wk2 ? wk2.beispiel : null].filter(Boolean)) {
+          p.fragen.push({ frage: t.slice(0, 60), ok: await frage(sz.page, t) });
+        }
+        p.woher = await zahl(sz.page, '[data-anker="assistent.woher"]');
+        p.befehlEntwurf = await zahl(sz.page, '[data-anker="assistent.befehl.entwurf"]');
+        p.relais = await zahl(sz.page, '[data-anker="assistent.relais"]');
+        p.zustaendig = await zahl(sz.page, '[data-anker="assistent.niemand-zustaendig"], [data-anker="assistent.zustaendig-person"]');
+        p.breite = await sz.page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, sicht: window.innerWidth }));
+        p.karte = await karte(sz.page, "profil-" + drole, '[data-anker="assistent.feld"]');
+        for (const [n, sel] of [["woher", '[data-anker="assistent.woher"]'], ["befehl-entwurf", '[data-anker="assistent.befehl.entwurf"]'], ["relais", '[data-anker="assistent.relais"]']]) {
+          if (p[n === "befehl-entwurf" ? "befehlEntwurf" : n]) p["karte_" + n] = await karte(sz.page, `profil-${drole}-${n}`, sel);
+        }
+      }
+      await sz.ctx.close();
+      out.profile[drole] = p;
+    }
     throw "fertig";
   }
   if (LERNEN) {
