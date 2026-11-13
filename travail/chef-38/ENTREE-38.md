@@ -66,7 +66,7 @@ Tous les RENDUs ci-dessus et …x9sr, …hu9l : « reçu par chef-38 / ba-24 ».
 ## Mise à jour 09:40Z
 | lot | porteur | tête | état | note |
 |---|---|---|---|---|
-| T18 sauvegardes | M1.a2-gestes | @cb8000f4a5 | → 38, RENDU …5tgm reçu | 0 rouge neuf ; 68 nav ; numéros < 432400 |
+| T18 sauvegardes | M1.ba-24 (orphelin) | m1/ba-24-t18-38-1113 @cfe7a65093 | → 38, RENDU …5tgm reçu | 0 rouge neuf ; 68 nav ; numéros < 432400 |
 | A2-droits-03 partie 2 | M2.s-droits03b | m2/s-droits03b-38-1113 @65cbbb9188 (OUI s-lib37) | → 38, OUI final A.mig 432540 | touche src/lib/rechteKatalog.js : jeton à vérifier ; RENDU attendu |
 | T33 | M3.tuto37 | revert au 37 (f76f1b17ca) | → 38 | branche neuve nécessaire (revert du revert + chapitres sans barrel) |
 | A2-ma-07 | M1.a2-ma | revert au 37 (4915668ef9) | → 38 | branche neuve + OUI d'épingle gesten-klick mtFoto |

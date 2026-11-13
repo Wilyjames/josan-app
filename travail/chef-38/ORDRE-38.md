@@ -194,3 +194,7 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 - T18 : le Worker est installé PAR LE PROPRIÉTAIRE au bureau, APRÈS la prod du 38. Fiche FR simple (≈15 min, test final = sauvegarde arrivée) préparée par M1.ba-24 sur la branche du wagon T18.
 - koepfe P2 : ABANDONNÉ (ligne retirée d'ENTREE-38).
 - Logo APK/exe « JC » : maquette de M1 au propriétaire AVANT tout code ; aucun wagon tant que ce n'est pas validé.
+
+## T18 — tête neuve (porteur M1.ba-24) 10:55Z
+- m1/ba-24-t18-38-1113 @cfe7a65093 = @cb8000f4a5 + 1 commit docs seul : docs/sicherung/INSTALLATION-SIMPLE.md (fiche FR du propriétaire, ≈15 min + test final le lendemain : objets R2 du jour, r2_geprueft_am rempli, relecture --pruefen). Sans captures (pas de navigateur).
+- lecteurs-complets cb8000f4a5..cfe7a65093 : 824 (md5 c3a2042f, travail/M1.ba-24/lecteurs-t18-fiche-cfe7a65093.txt), balayeurs de docs. NON joués (régime économe : pas de suite avant la prod du 37) → joués au montage du 38 sur la tête du train.
