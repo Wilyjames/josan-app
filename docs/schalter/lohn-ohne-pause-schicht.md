@@ -15,11 +15,12 @@ La cellule horaire du Kasten, par jour (`D.uhrzeit`) : `06:00-18:00 ohne Pause`,
 | `06:00-18:00 ohne Pause` / `18:00-06:00 P0` | 11 h (pause de l'app : 60 min) | 12 h |
 | `06:00-18:00` (sans marqueur) | 11 h | 11 h |
 | `21:00-07:45 P45`, `07:00-15:00`, tout le reste | inchangé | inchangé |
-- src/lib/lohn.js `pauseFuerSchicht` (fin du fichier) : AN + marqueur → pause 0. Sans Stichtag. Le chemin ③
+| `07:00-15:00 P0` (pas de borne de durée : le marqueur est un geste explicite de la Dispo) | 7,5 h | 8 h |
+- Code : src/lib/ohnePauseSchicht.js (fichier neuf). src/lib/lohn.js `pauseFuerSchicht` (fin du fichier) : AN + marqueur → pause 0. Sans Stichtag. Le chemin ③
   (PAUSE_AUS_SCHICHTMODELL) reste éteint.
 - src/lib/lohn.js `istEinsatz` (l. 848) : un Ist saisi sur le poste marqué ne remet pas la pause.
 - src/lib/weekEinsaetzeCache.js : l'interrupteur fait partie de la clé du cache.
-- src/legacy/App.jsx 10203 / 10231 : l'écran du Kasten ne prend plus le marqueur pour une faute de format (affichage).
+- src/legacy/App.jsx 290 / 10203 / 10231 (remplacées, jeton à part) : l'écran du Kasten ne prend plus le marqueur pour une faute de format (affichage).
 
 ## Lecteurs
 Tous lisent `e.net` (woche.js:837) : Lohn-Monat / Brutto / DATEV (lohnVoll), majorations (lohn.js:700, pause = brut − net),
@@ -34,3 +35,5 @@ Absent, autre valeur, carte illisible : AUS. Retour : retirer la valeur. Banc : 
 Marquage d'une semaine : `scripts/hotfix-1113/ohne-pause-markieren.mjs` (à blanc, sans réseau) → arguments de
 `plan_woche_schreiben_zeile`, envoyés par le coordinateur, staging puis prod.
 Bancs : src/lib/__tests__/hotfix-lohn-ohne-pause-1113.test.js, src/__tests__/hotfix-lohn-ohne-pause-markieren-1113.test.js.
+
+Note pour ③ : le jour où PAUSE_AUS_SCHICHTMODELL s'allume, l'Ist (lohn.js:848) lira aussi la pause du plan (« P45 »).

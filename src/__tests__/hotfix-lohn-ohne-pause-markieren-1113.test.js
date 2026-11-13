@@ -3,7 +3,7 @@
 import { describe, it, expect, afterEach } from "vitest";
 import { ohnePauseMarkieren } from "../../scripts/hotfix-1113/ohne-pause-markieren.mjs";
 import { emptyBlock, packWeek, unpackWeek, weekEinsaetze } from "../lib/woche.js";
-import { ohnePauseSchichtSetzen } from "../lib/lnOptimierung.js";
+import { ohnePauseSchichtSetzen } from "../lib/ohnePauseSchicht.js";
 
 afterEach(() => ohnePauseSchichtSetzen(null));
 const woche = () => {

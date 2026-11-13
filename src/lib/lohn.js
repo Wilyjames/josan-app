@@ -1,4 +1,4 @@
-import { clean, gleicherName, parseHM, rund2 } from "./format.js"; import { einsatzWeltGeaendert } from "./einsatzWelt.js"; import { PAUSE_AUS_SCHICHTMODELL, ohnePauseSchicht, schichtmodellPauseMin, schichtPausenTafel, zuschlagStundenOpt } from "./lnOptimierung.js"; import { lnTag, lnOptAb } from "./lnAbgleich.js";   // 09.11.2026 · LN-OPTIMIERUNG ③ ④ ⑤
+import { clean, gleicherName, parseHM, rund2 } from "./format.js"; import { einsatzWeltGeaendert } from "./einsatzWelt.js"; import { PAUSE_AUS_SCHICHTMODELL, schichtmodellPauseMin, schichtPausenTafel, zuschlagStundenOpt } from "./lnOptimierung.js"; import { lnTag, lnOptAb } from "./lnAbgleich.js"; import { ohnePauseSchicht } from "./ohnePauseSchicht.js";   // 09.11.2026 · LN-OPTIMIERUNG ③ ④ ⑤
 import { revDate, isoDay, minutenSeitBasis, berlinTag } from "./dates.js";
 import { ROLLEN_DEF } from "./roles.js";
 import { mitStandardStammdaten, ausgeschiedenerStamm } from "./stammdaten.js";

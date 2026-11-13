@@ -15,7 +15,7 @@
 //  longueur en place, l'entrée est recalculée.
 // ============================================================
 import { weekEinsaetze } from "./woche.js";
-import { einsatzWeltStand } from "./einsatzWelt.js"; import { ohnePauseSchichtAn } from "./lnOptimierung.js";   // hotfix 13.11 : l'interrupteur lohn:ohne_pause_schicht change le net d'un poste marqué
+import { einsatzWeltStand } from "./einsatzWelt.js"; import { ohnePauseSchichtAn } from "./ohnePauseSchicht.js";   // hotfix 13.11 : l'interrupteur lohn:ohne_pause_schicht change le net d'un poste marqué
 import { istEntwurf } from "./wocheEntwurf.js";
 
 const CACHE = new WeakMap();

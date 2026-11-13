@@ -6,7 +6,8 @@ import { describe, it, expect, afterEach } from "vitest";
 import { emptyBlock, weekEinsaetze } from "../woche.js";
 import { weekEinsaetzeGemerkt } from "../weekEinsaetzeCache.js";
 import { netMinutes, istEinsatz } from "../lohn.js";
-import { ohnePauseSchichtSetzen, ohnePauseMarke, uhrzeitOhnePauseMarke, ohnePauseSchicht, OHNE_PAUSE_SCHICHT_SCHALTER, PAUSE_AUS_SCHICHTMODELL } from "../lnOptimierung.js";
+import { ohnePauseSchichtSetzen, ohnePauseMarke, uhrzeitOhnePauseMarke, ohnePauseSchicht, OHNE_PAUSE_SCHICHT_SCHALTER } from "../ohnePauseSchicht.js";
+import { PAUSE_AUS_SCHICHTMODELL } from "../lnOptimierung.js";
 import { ECHTZEIT_KARTE } from "../echtzeitKarte.js";
 
 afterEach(() => ohnePauseSchichtSetzen(null));
@@ -91,6 +92,7 @@ describe("hotfix 13.11 · poste ohne Pause", () => {
       expect(uhrzeitOhnePauseMarke(z)).toBe(k); expect(FORMAT.test(uhrzeitOhnePauseMarke(z)), z).toBe(true);
     }
     for (const z of ["21:00-07:45 P45", "06:00-18:00", "25:99-15:00", "", "abc"]) expect(uhrzeitOhnePauseMarke(z)).toBe(z);
+    ohnePauseSchichtSetzen(true); expect(netMinutes("07:00", "15:00", "2026-11-16", "07:00-15:00 P0")).toBe(480);   // pas de borne de durée : le marqueur décide
     expect(uhrzeitOhnePauseMarke(null)).toBe("");
     expect(FORMAT.test(uhrzeitOhnePauseMarke("21:00-07:45 P45"))).toBe(false);   // P45 : l'écran avertit comme avant
   });
