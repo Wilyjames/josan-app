@@ -49,3 +49,5 @@ Base : a/train37-1113 (WAGONS.md 07:58Z : 40+ montés). GEL 08:45Z. Prod actuell
 | ba-24 | T15, T22 ; file:* Dispo | @089c43b328, @d733536472 | MONTÉ ; file:* EN COURS | après 431440 | ? | ? |
 | t34-a | pré-vol, pglite | — | EN COURS | — | — | ? |
 (Les « ? » seront remplis par les réponses aux demandes d'état.)
+
+- 13.11 16:35Z : TRAIN 37 EN PROD @3bba51ba4b — index-DlNG-Nnx.js — FILE-37 v11 24/24 — err24 propre. Prochain : allumage après err24 16:50Z.
