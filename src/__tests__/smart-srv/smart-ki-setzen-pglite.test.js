@@ -1,7 +1,7 @@
 // ============================================================
-//  12.11.2026 · SMART · LE BOUTON « ASSISTENT KI » (20261112420600) — BANC SERVEUR.
+//  12.11.2026 · SMART · LE BOUTON « ASSISTENT KI » (20261113432960) — BANC SERVEUR.
 //  Sous un vrai Postgres (PGlite) : toutes les migrations du dépôt, le seed, les droits
-//  de PRODUCTION (supabase/baseline/rollenrechte-produktion.json), puis 420600 rejouée
+//  de PRODUCTION (supabase/baseline/rollenrechte-produktion.json), puis 432960 rejouée
 //  comme à son premier passage en prod. Seize profils (un compte par valeur de l'enum
 //  `rolle`), plus anon. DONNÉES INVENTÉES.
 //   ① AUS (smart.ki_knopf absent, défaut) : 42501 pour les 16 et anon, read_from inchangé ;
@@ -27,7 +27,7 @@ import { ROLLEN_16 } from "../../../scripts/w4/rollen-tabelle.mjs";
 import { rechteKatalog } from "../../lib/rechteKatalog.js";
 import { ROLLE_ZU_DROLE } from "../../lib/rechteSpeicher.js";
 
-export const MIG = "20261112420600_smart_ki_schalter.sql";
+export const MIG = "20261113432960_smart_ki_schalter.sql";
 const S1_EIN = "20261103180290_s1_schalter_ein.sql";
 const RECHT = "sonder.josan_ki";
 const SCHREIBER = ["administrator", "geschaeftsfuehrung"];
@@ -66,7 +66,7 @@ beforeAll(async () => {
   await db.exec("delete from public.role_permissions");
   await q("insert into public.role_permissions (rolle, permission) select (r ->> 0)::public.rolle, r ->> 1 from jsonb_array_elements($1::jsonb) r on conflict do nothing", [JSON.stringify(prod.zeilen)]);
   await db.exec("set session_replication_role = origin");
-  // le premier passage de 420600 en prod : le catalogue ne connaît pas encore le droit
+  // le premier passage de 432960 en prod : le catalogue ne connaît pas encore le droit
   await q("delete from public.rechte_katalog where recht = $1", [RECHT]);
   await spielen(db, MIG);
   for (const k of Object.values(K)) {

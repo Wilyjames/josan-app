@@ -1,7 +1,7 @@
 # Schalter `read_from["smart.ki_knopf"]` — der Knopf „Assistent KI: an / aus“ (SMART, Zug 36, vorbereitet, NICHT umgelegt)
 
 M2.smart-ki, 12.11.2026. Plan validé par M2 (17:43Z, …ckl7 + …bcjr).
-Migration : `supabase/migrations/20261112420600_smart_ki_schalter.sql` (droit neuf `sonder.josan_ki`, RPC `smart_ki_setzen`).
+Migration : `supabase/migrations/20261113432960_smart_ki_schalter.sql` (droit neuf `sonder.josan_ki`, RPC `smart_ki_setzen`).
 Code : `src/modules/smart/kiSchalter.js`, `src/modules/smart/components/KiSchalter.jsx`, monté dans
 `src/modules/assistent/components/AssistentFrage.jsx` (écran « Josan-Assistent », taille `gross`).
 Bancs : `src/__tests__/smart-srv/smart-ki-setzen-pglite.test.js` (16 profils + anon, serveur),
@@ -26,7 +26,7 @@ Andere Browser lesen die Änderung mit ihrem Cache von `read_from` (höchstens 5
 
 ## Reihenfolge
 
-Migration 420600 (A.mig, Koordinator) → App mit dem Knopf → Staging : Zählung → Umlegen → Probe GF → Prod nach GO.
+Migration 432960 (A.mig, Koordinator) → App mit dem Knopf → Staging : Zählung → Umlegen → Probe GF → Prod nach GO.
 
 ## Zählung (nur lesend)
 
@@ -42,7 +42,7 @@ Erwartet vor dem Umlegen : `knopf` null, `rollen` 2 (administrator, geschaeftsfu
 update public.app_config set value = value || '{"smart.ki_knopf": "ein"}'::jsonb where key = 'read_from' returning value->>'smart.ki_knopf' as v;
 ```
 
-Der Code liest genau `"ein"` (`git grep "smart.ki_knopf"` : `kiSchalter.js`, Migration 420600).
+Der Code liest genau `"ein"` (`git grep "smart.ki_knopf"` : `kiSchalter.js`, Migration 432960).
 
 ## Zurück
 

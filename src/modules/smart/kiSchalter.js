@@ -5,7 +5,7 @@
 //  son écran, au lieu d'une ligne SQL. Le bouton change le réglage qui
 //  existe déjà : `read_from["smart.kein_modell"]` (« ein » = aucun appel au
 //  modèle, ki.js). Il ne l'écrit jamais directement : il passe par la RPC
-//  `smart_ki_setzen` (migration 20261112420600), qui juge le droit et
+//  `smart_ki_setzen` (migration 20261113432960), qui juge le droit et
 //  journalise (event_log « smart.ki_schalter »).
 //
 //  INTERRUPTEUR `read_from["smart.ki_knopf"]` (AUS par défaut) : AUS →
