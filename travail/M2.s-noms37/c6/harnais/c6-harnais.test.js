@@ -7,6 +7,7 @@
 //  statusMapAlle, la porte de Bestätigung) une fois AUS puis une fois EIN, clé par clé, sur chaque mois qui a
 //  des Einsätze, et n'IMPRIME QUE DES COMPTES : lignes de paie (MA × mois) qui montent, qui baissent, inchangées.
 //  Aucun nom, aucun montant. Sans C6_EINGABE : le banc se tait (skip), il ne lit rien.
+//  C6_TEST_OHNE_BIS / C6_TEST_TOR_AB : pour la validation locale sur un jeu inventé SEULEMENT ; le passage prod les laisse vides.
 //  Limites (dites dans le RENDU) : sans kategorienJeMa (Urlaub/Krank/Schulung), sans AZK ni Ausgleich ; Ist lu
 //  dans la copie app_state ; même Konfig (state:lohnkonfig) pour AUS et EIN ; bisTag = aujourd'hui.
 // ============================================================
@@ -35,13 +36,19 @@ describe.skipIf(!PFAD)("C6 · harnais sur la copie de prod (comptes seulement)",
     const data = { weeks, stammdaten: sd };
     const conf = Object.keys(E.conf_tab || {}).length ? E.conf_tab : (A["state:conf"] || {});
     const conf2 = Object.keys(E.conf2_tab || {}).length ? E.conf2_tab : (A["state:conf2"] || {});
-    const konfig = lohnMonatKonfig(A["state:lohnkonfig"] || {});
+    const konfig = process.env.C6_TEST_OHNE_BIS ? lohnMonatKonfig(A["state:lohnkonfig"] || {}, null) : lohnMonatKonfig(A["state:lohnkonfig"] || {});   // C6_TEST_* : validation locale SEULEMENT (jeu inventé), jamais pour le passage prod
     const ist = A["state:ist"] || {};
-    const einsaetze = lohnEinsaetzeAus(data);
-    const monate = [...new Set(einsaetze.map((e) => { const d = e.date; return d ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}` : null; }).filter(Boolean))].sort();
-    setBestaetigungsTor({ conf: schluesselKarteNormalisieren(conf), conf2: schluesselKarteNormalisieren(conf2) });
-    const statusMap = konfig.nurBestaetigt ? statusMapAlle(data, conf, conf2) : null;
-    const jeZeile = (monat) => { const r = berechneLohnMonat({ einsaetze, sd, konfig, ist, monat, statusMap }); const m = new Map(); for (const z of (r.rows || [])) m.set(String(z.name || z.maId || ""), Math.round((+z.brutto || 0) * 100)); return m; };
+    // Comme l'app : la porte de Bestätigung est posée AVANT de bâtir les Einsätze (woche.js lit TOR en dépliant la
+    // semaine : zusagePflicht) ; on rebâtit donc Einsätze et statusMap à CHAQUE calcul, après le réglage AUS/EIN.
+    const tor = () => setBestaetigungsTor({ conf: schluesselKarteNormalisieren(conf), conf2: schluesselKarteNormalisieren(conf2), ...(process.env.C6_TEST_TOR_AB ? { ab: process.env.C6_TEST_TOR_AB } : {}) });   // comme l'app (repository.js:160)
+    tor(); const einsaetze0 = lohnEinsaetzeAus(data);
+    const monate = [...new Set(einsaetze0.map((e) => { const d = e.date; return d ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}` : null; }).filter(Boolean))].sort();
+    const jeZeile = (monat) => {
+      tor(); const einsaetze = lohnEinsaetzeAus(data);
+      const statusMap = konfig.nurBestaetigt ? statusMapAlle(data, conf, conf2) : null;
+      const r = berechneLohnMonat({ einsaetze, sd, konfig, ist, monat, statusMap });
+      const m = new Map(); for (const z of (r.rows || [])) m.set(String(z.name || z.maId || ""), Math.round((+z.brutto || 0) * 100)); return m;
+    };
     const vergleich = (setze) => {
       const z = { lignes_montent: 0, lignes_baissent: 0, lignes_inchangees: 0, ma_qui_gagnent: new Set(), ma_qui_perdent: new Set(), mois_touches: new Set() };
       for (const monat of monate) {
@@ -57,7 +64,7 @@ describe.skipIf(!PFAD)("C6 · harnais sur la copie de prod (comptes seulement)",
         ma_qui_gagnent: z.ma_qui_gagnent.size, ma_qui_perdent: z.ma_qui_perdent.size, mois_touches: z.mois_touches.size };
     };
     const res = {
-      base: { semaines: weeks.length, einsaetze: einsaetze.length, mois: monate.length, nurBestaetigt: !!konfig.nurBestaetigt },
+      base: { semaines: weeks.length, einsaetze: einsaetze0.length, mois: monate.length, nurBestaetigt: !!konfig.nurBestaetigt },
       "#209 lohn:bestaetigt_ein_richter": vergleich((an) => bestaetigtEinRichterSetzen(an)),
       "#210 lohn:feiertag_stundengenau": vergleich((an) => { if (an == null || an === false) delete KARTE.werte["lohn:feiertag_stundengenau"]; else KARTE.werte["lohn:feiertag_stundengenau"] = "an"; }),
       "#211 lohn:minijob_baustelle_mindest": vergleich((an) => minijobBaustelleMindestSetzen(an)),
