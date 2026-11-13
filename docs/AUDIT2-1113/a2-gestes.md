@@ -69,7 +69,7 @@ Résultat : 4 fichiers rouges, 5 tests rouges, 1 témoin vert. « tentatives sor
 ### A2-gestes-05 — moyenne — « Fahrt bearbeiten » : le nouveau Fahrer peut rester passager, ici ou ailleurs
 - **Geste.** Onglet Fahrten, ✎, changer « Fahrer » pour un passager de cette Fahrt, ou d'une autre Fahrt du même jour.
 - **Obtenu.**
-  - Cas 1 : `fahrer = mitfahrer` (Bruno conduit et reste assis) : une place est perdue et il reçoit deux cloches.
+  - Cas 1 : `fahrer = mitfahrer` (le même MA conduit et reste assis) : une place est perdue et il reçoit deux cloches.
   - Cas 2 : la personne est dans deux voitures.
   - `fahrerWechselStand` fait ce retrait pour les FG, pas pour les Fahrten.
 - **Où.** `fahrgemeinschaft/repository.js:153` (`aendern` ne fait que `belegungsFehler`), `logic.js:1717` (compare seulement `fahrerId`), sélecteur `FahrgemeinschaftBereich.jsx:503`.

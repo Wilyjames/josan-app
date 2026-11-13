@@ -14,17 +14,17 @@ beforeEach(() => { setDemo(true); setGlobalDemo(false); Object.keys(MEM).forEach
 describe("A2-gestes-01 · une personne, une voiture par jour, quel que soit le registre", () => {
   it("① le conducteur d'une FG confirmée ne peut pas être Fahrer d'une Fahrt le même jour", async () => {
     await fahrgemeinschaftenRepository.bestaetigen({ datum: TAG, baustelle: "Worms Hbf",
-      fahrer: { maId: "ma-a", name: "Anton" }, mitfahrer: [{ maId: "ma-b", name: "Bruno" }], plaetze: 3 }, "EL");
+      fahrer: { maId: "ma-a", name: "MA A" }, mitfahrer: [{ maId: "ma-b", name: "MA B" }], plaetze: 3 }, "EL");
     await expect(fahrgemeinschaftRepository.anlegen({ datum: TAG, baustelle: "Bingen",
-      fahrerId: "ma-a", fahrerName: "Anton", plaetze: 3 }, "EL")).rejects.toThrow();
+      fahrerId: "ma-a", fahrerName: "MA A", plaetze: 3 }, "EL")).rejects.toThrow();
   });
 
   it("② une FG ne se confirme pas avec un passager déjà assis dans une Fahrt du même jour", async () => {
     const f = await fahrgemeinschaftRepository.anlegen({ datum: TAG, baustelle: "Mainz Hbf",
-      fahrerId: "ma-c", fahrerName: "Cem", plaetze: 3 }, "EL");
-    await fahrgemeinschaftRepository.einsteigen(f.id, { maId: "ma-d", name: "Dora" }, "EL");
+      fahrerId: "ma-c", fahrerName: "MA C", plaetze: 3 }, "EL");
+    await fahrgemeinschaftRepository.einsteigen(f.id, { maId: "ma-d", name: "MA D" }, "EL");
     await expect(fahrgemeinschaftenRepository.bestaetigen({ datum: TAG, baustelle: "Alzey",
-      fahrer: { maId: "ma-e", name: "Emil" }, mitfahrer: [{ maId: "ma-d", name: "Dora" }], plaetze: 3 }, "EL"))
+      fahrer: { maId: "ma-e", name: "MA E" }, mitfahrer: [{ maId: "ma-d", name: "MA D" }], plaetze: 3 }, "EL"))
       .rejects.toThrow();
   });
 });
