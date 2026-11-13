@@ -24,7 +24,7 @@ import { fahrerZurTatzeit, abzugArtFuerEreignis, abzugVorschlagFehler, FAHRER_QU
 
 const zahl = (v) => { const n = Number(String(v == null ? "" : v).replace(",", ".")); return Number.isFinite(n) ? n : NaN; };
 
-export function BussgeldFormTeil({ form, setForm, fp, mitarbeiter = [], akteur = "" }) {
+export function BussgeldFormTeil({ form = {}, setForm, fp = {}, mitarbeiter = [], akteur = "" }) {   // T07 (13.11) : défauts {} — peinte sans props par audit-schirm-rendu (« ohne-default »), elle tombait sur fp.zuordnungen
   const art = abzugArtFuerEreignis(form);
   const vorschlag = useMemo(() => (art
     ? fahrerZurTatzeit({ zuordnungen: fp.zuordnungen || [], protokolle: fp.protokolle || [] }, form.fahrzeugId, form.datum, form.uhrzeit)
