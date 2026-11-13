@@ -1,5 +1,5 @@
 # FICHE DE FENÊTRE : A.mig (réécrite à CHAQUE battement ; la dernière version fait foi)
-- Mise à jour : 15:09Z (jumelle compte M4)
+- Mise à jour : 15:15Z (jumelle compte M4)
 - Session : jumelle sur le compte M4 (ancienne session du compte M1 arrêtée après PASSÉ 14:06Z), modèle claude-opus-5-5.
 - Coordinateur : M4 depuis 13:46Z (passation M1, confirmée par M1 13:51Z) ; RENDU, DEMANDE, BLOQUÉ → M4 par le bus.
 - Rôle et lot : relecture des migrations, sondes AVANT/APRÈS et diags, ordre de pose (FILE-37), numéros (travail/NUMEROS.md). Je ne pose JAMAIS ; je ne lis ni la prod ni le staging.
@@ -12,7 +12,7 @@
   - Historique : v8 (GEL, …z57f) → v9 (+432560 PT409, …2k3c) → v10 (−432200 T03 v2, …wnac) → v11 (431120 alias uid, …2bju).
   - Train 38, OUI donnés : 432530 (s-maplan37, 592c14a6, …vu9l) ; 432540 (s-droits37, edb334ce, …3a3y) ; 432570 migration gf38 (cc69f36d @fac4b88736, …yz2w ; bornes de 4 bancs d'inventaire + roles.js = décision M1, …eiv8) ; 432580 b1 ⑥ (ex 431160, f8aec8da @52baf46a16, …9qxm ; absente prod+staging …ul7z).
   - Numéros RETIRÉS : 420800 (→ 432560), 431160 (→ 432580), 431380/431390 ; 432510 inutilisé.
-- EN COURS : t03 v2 → 20261113432590 (…7ux2 accusé ; RENDU …evkj ; INFO M4 …uhun, ba-24 …c8w7). J'attends la tête de ba-18 après git mv (contrôle : md5 7834f9f3, manifeste, vergleich 0). Point d'ordre 38 : 432210 v4 sous les poses du 37 → 432600 proposé, à poser APRÈS t03.
+- EN COURS : t03 v2 432590 : OUI 15:15Z (md5 7834f9f3 @5beb0fe3f2, …p3ij). 432210 → 432600 (OUI chef-38 …gbpj), à poser APRÈS 432590 ; j'attends le git mv de s-wagons37a sur m2/fuehrerschein-v4-38-1113 pour contrôler md5 + manifeste. FILE-38 à écrire quand les têtes du 38 sont connues.
 - PROCHAINE ÉTAPE EXACTE : battement (sleep 300 en arrière-plan) : bus pull + lire --moi A.mig + ack < 15 min ; git fetch origin a/train37-1113 et comparer les md5 de supabase/migrations (diff 89ccf69722..tête) à FILE-37 v11 ; si écart → FILE-37 v12 (gen-sondes) et RENDU chef-37 + M1 ; relire toute migration qui arrive (pose ×2 sur c37v11, ACL, anon, classes de table, CR).
 - ATTENTES : aucune. Reprise annoncée à M4.
 - OUI reçus : M1 a acké les RENDU v8 à v11.
