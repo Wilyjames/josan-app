@@ -7,7 +7,7 @@
 //  A2/A11, ecarte « scenario sans producteur ») et « la garde du depot n'est
 //  pas facultative » (R06 ⑥, ecarte « hors consigne »). Le premier rejeu du
 //  jour (agenten-nachspiel-verrou-ohne-foto-und-rolle) les a joues aux portes
-//  reelles et les a rendus SAINS. Wilfrid : « corrige tous les problemes,
+//  reelles et les a rendus SAINS. Proprietaire : « corrige tous les problemes,
 //  TOUS » — un rejeu qui s'arrete au premier chemin n'est pas un rejeu. Ce
 //  banc reprend les MEMES deux etats denonces par les bords laisses de cote :
 //
@@ -105,7 +105,7 @@ describe("NACHSPIEL R05 (2e tour) — le verrou nu, deux cycles et le mois voisi
 // ------------------------------------------------------------
 //  R06 ⑥ — LA GARDE AUX BORDS : NI ABSENT, NI VALIDE.
 //
-//  Depuis Q29 (03.09, tranchee par Wilfrid) `rolleFehler` refuse `!rolle`.
+//  Depuis Q29 (03.09, tranchee par Proprietaire) `rolleFehler` refuse `!rolle`.
 //  Restait a mesurer ce que la garde fait des valeurs qui ne sont NI un
 //  profil connu NI une valeur falsy : un blanc, un nombre, un booleen, un
 //  objet. Toutes doivent etre refusees — la premiere par `darfSchreiben`

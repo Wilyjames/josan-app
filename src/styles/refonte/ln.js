@@ -275,7 +275,7 @@ ${V} .lnwv-akt{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 }
 /* ---- fin ANKER-css-seite-ln-ordnung ---- */
 
-/* 09.11.2026, Wilfrid (captures téléphone) : « en bas des entêtes il ne doit y avoir AUCUN dashboard », « les entêtes sous
+/* 09.11.2026, Proprietaire (captures téléphone) : « en bas des entêtes il ne doit y avoir AUCUN dashboard », « les entêtes sous
    forme de lignes ». Au téléphone : ni la tête (.ln-kopf) ni les tuiles de chiffres (.kpis) ; les cinq Bereiche deviennent
    UNE ligne de pilules qui défile (titre et compteur ; la phrase reste pour le lecteur d'écran). « Fehlende anmahnen »
    reste dans la liste (seg offen/zeitraum) : aucun geste perdu. */
@@ -291,7 +291,7 @@ ${V} .lnwv-akt{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .shell ${LN} .ln-bereiche>.ln-bereich .ln-bereich-zahl{position:static;margin:0;min-width:18px;height:18px;padding:0 5px;border-radius:9px;font-size:11px;font-weight:700;background:color-mix(in srgb,var(--tinte) 7%,transparent);color:var(--tx-muted)}
 .shell ${LN} .ln-bereiche>.ln-bereich.an{background:transparent;border-bottom-color:var(--akzent);color:var(--tinte)}
 .shell ${LN} .ln-bereiche>.ln-bereich.an .ln-card-t{color:var(--tinte);font-weight:700}
-.shell ${LN} .ln-bereiche>.ln-bereich.an .ln-bereich-zahl{background:var(--akzent);color:var(--rf-nacht)}
+.shell ${LN} .ln-bereiche>.ln-bereich.an .ln-bereich-zahl{background:var(--akzent);color:var(--akzent-tinte)}
 .shell ${LN} .ln-bereiche>.ln-bereich .ln-card-t{white-space:nowrap}
 .shell ${LN} .ln-bereiche>.ln-bereich .ln-bereich-unter{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 }

@@ -83,7 +83,7 @@
 //  L'HORIZON EST UN PARAMÈTRE, PAS UN NOMBRE ÉCRIT DANS LE CODE.
 //
 //  Trente jours est la valeur DE DÉPART (§7 du concept Smart : « l'horizon par
-//  défaut (trente jours ?) » — la question est posée à Wilfrid, pas tranchée
+//  défaut (trente jours ?) » — la question est posée à Proprietaire, pas tranchée
 //  ici). Elle se lit par `vorschauHorizont(sd)` exactement comme la maison lit
 //  déjà `dokumentRegel(sd)` : la valeur réglée si elle est connue, sinon le
 //  défaut nommé. Un appelant peut passer `horizontTage` à la main (un banc

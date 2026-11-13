@@ -6,7 +6,7 @@ import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : O
 //  POURQUOI CE FICHIER EXISTE. Les trois entrées « sains » de ce banc ont été
 //  rendues le 02–03.09 en LISANT le code et en appelant `nachweisMonat` /
 //  `berechneLohnMonat` sur des Einsätze fabriqués à la main dans le fichier de
-//  test. Wilfrid n'accepte plus ce genre de verdict : « tout ce qui a été mis
+//  test. Proprietaire n'accepte plus ce genre de verdict : « tout ce qui a été mis
 //  en faux positif doit être REJOUÉ ». Un objet littéral n'est pas une porte —
 //  il ne prouve rien sur ce que l'app produit vraiment.
 //

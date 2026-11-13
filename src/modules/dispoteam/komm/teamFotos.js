@@ -1,5 +1,5 @@
 // ============================================================
-//  10.11.2026 · KOMM-12 · HOTFIX (Wilfrid : « lorsqu'on upload la photo dans le profil de l'app, le profil de Team ne la
+//  10.11.2026 · KOMM-12 · HOTFIX (Proprietaire : « lorsqu'on upload la photo dans le profil de l'app, le profil de Team ne la
 //  übernimmt pas ») — la photo d'un compte Dispo vit sous `foto:` + dpAvatarId(email) (= `foto:d:<email>`), posée par le
 //  profil de l'app (KontoView, App.jsx) ; c'est elle que montrent la messagerie et le Showroom. Team ne la lisait pas : il
 //  peignait des initiales partout. Ici, la MÊME clé, par le MÊME chargeur en lot (lib/fotoLader.js : une lecture par

@@ -3,16 +3,16 @@ le 24.10 : banc nommé `plan-senden-urgence-kw44` **14 verts sous Europe/Berlin,
 America/Los_Angeles**, et einsatzsteuerung + material + lib/dispo + i18n.coverage + banc
 Kraftstoff **180 fichiers / 2285 tests / 0 rouge**. Un cas du banc est devenu rouge et a été
 RÉÉCRIT, pas rafistolé : il affirmait que le portail CACHE la semaine non envoyée, ce que le
-cinquième ordre de Wilfrid (60e28611c) a renversé — l'assertion suit la règle là où elle vit
+cinquième ordre de Proprietaire (60e28611c) a renversé — l'assertion suit la règle là où elle vit
 maintenant, `schichtFreigegeben`, qui est l'autorité que la Bestätigung interroge et où vit
 ma correction Ⓐ. Merge et non rebase : la coordination avait poussé deux commits ici.
 Réponse de la coordination lue et appliquée : `REPONSE-COORDINATION.md`.
 
 ---
 
-# ⟵ COORDINATION : TON MOT, AVANT TOUTE GREFFE (demande de Wilfrid, 24.10 au soir) — RÉPONDU
+# ⟵ COORDINATION : TON MOT, AVANT TOUTE GREFFE (demande de Proprietaire, 24.10 au soir) — RÉPONDU
 
-Wilfrid a demandé que tu donnes ton mot sur ce travail AVANT qu'il parte, et que tout
+Proprietaire a demandé que tu donnes ton mot sur ce travail AVANT qu'il parte, et que tout
 passe par toi. **Je n'ai pas pu te joindre** : `send_message` vers ta session et vers
 le relais rend `elevated_session_untrusted_device` (ma fenêtre n'est pas sur un
 appareil approuvé ; rien n'a été envoyé), la fenêtre pont est `session_inactive`, et
@@ -96,7 +96,7 @@ chantier.
 ## Ⓒ La séquence, pour la main qui tient les clés
 
 Depuis une fenêtre qui a le `.env` de production (la session pont vers la machine de
-Wilfrid) :
+Proprietaire) :
 
     git fetch origin kw44-releve
     git checkout v2-socle && git pull --ff-only
@@ -203,7 +203,7 @@ en ~23512, tr ~37433, pl ~51376, ro ~65294) :
   ancres, à cause de l'ancre neuve) : **92 fichiers, 1234 tests, 0 rouge** ;
   `src/modules/einsatzsteuerung/` rejouée : **89 fichiers, 1073 tests, 0 rouge**.
 
-## Ⓒ Les trois restes nommés, POSÉS eux aussi (ordre de Wilfrid : « finis »)
+## Ⓒ Les trois restes nommés, POSÉS eux aussi (ordre de Proprietaire : « finis »)
 
 - **La garde de la ligne « Plan senden »** (`PlanSendenKnopf.jsx:31`) lisait
   `mitFiche` : si AUCUN eingeplanter n'avait de fiche, la ligne entière disparaissait,
@@ -295,7 +295,7 @@ PAR SON NOM, perd sa ligne. **Et — voir ③ — ces hommes sont invisibles à 
 tout le monde l'a reçu.**
 
 **La liste exacte, à blanc (POSE).** Le jeu à blanc réimprime la section « NOMS
-SANS FICHE, écrits tels que le classeur les porte, à trancher par Wilfrid »
+SANS FICHE, écrits tels que le classeur les porte, à trancher par Proprietaire »
 (`scripts/dispo/woche-ersetzen.mjs:190-192`) :
 
     node scripts/dispo/woche-ersetzen.mjs --welt=prod --montag=26.10 --klassor="<le classeur KW44>"
@@ -304,7 +304,7 @@ SANS FICHE, écrits tels que le classeur les porte, à trancher par Wilfrid »
 fichier de sauvegarde daté sous `docs/AUTOPILOT/`, `:154-158`.)
 
 **La correction proposée.** Pour chaque nom de cette liste, la question est celle
-de la clause 528 et elle revient à Wilfrid, nom par nom : « ce nom désigne-t-il
+de la clause 528 et elle revient à Proprietaire, nom par nom : « ce nom désigne-t-il
 cette fiche-là ? » Une fois tranché, la pose est celle que l'outil connaît déjà —
 ajouter la paire dans `NAMEN_ENTSCHIEDEN`
 (`src/lib/dispo/wocheErsetzenPlan.js:37-47`, champs `von` / `nach` / `maId` /
@@ -360,7 +360,7 @@ semaine en paramètre et imprime « n× « <nom> » LAISSÉ TEL QUEL » :
 plusieurs. La couper en autant de lignes de matériel qu'elle nomme — même `tag`,
 même `standort`, la `menge` de chacun — puis rattacher chaque morceau par la
 règle normale. C'est une décision de contenu (combien de quoi) : elle revient à
-Wilfrid, et la pose se fait par l'outil, pas à la main. Si l'une des deux est en
+Proprietaire, et la pose se fait par l'outil, pas à la main. Si l'une des deux est en
 réalité un seul article mal orthographié, elle relève alors de la table
 `artikelVon` (`scripts/dispo/kw43-material-artikel.mjs:56-76`), où les règles des
 classeurs précédents vivent déjà.
@@ -412,7 +412,7 @@ e-mail.
    Dispo, pas un nom. Sa place est `bemerkungen` de la Schicht (forme déjà posée
    par l'import : `{ id, text, kategorie, geltung: "schicht", quelle: "import",
    roh }`, visible dans la sauvegarde KW43 `blocks[4].d[4][14]`), ou le champ
-   `a`/`rn` du Kasten. À trancher par Wilfrid, pas à inventer.
+   `a`/`rn` du Kasten. À trancher par Proprietaire, pas à inventer.
 3. **La fiche ensuite, et seulement ensuite** : retirer `dzhwyb0` de
    `app:stammdaten.mitarbeiter`. Dans cet ordre, parce que l'outil le dit lui-même
    (`scripts/dispo/woche-ersetzen.mjs:223-225`) : une case qui nommerait une fiche

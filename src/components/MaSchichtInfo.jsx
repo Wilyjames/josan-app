@@ -1,7 +1,7 @@
 // ============================================================
 //  21.10.2026 · WORTLAUT 552 — CE QUE LA CARTE DE SCHICHT DIT AU MITARBEITER.
 //
-//  Wilfrid, mot pour mot : « dans l info du schicht que le mitarbeiter
+//  Proprietaire, mot pour mot : « dans l info du schicht que le mitarbeiter
 //  recoit dans son app ..tu dois ajouter le materiel planifier pour le
 //  baustelle. ce n est que le Sakra , le SAS , et le Büp qui recoit tout les
 //  infos avec les ansprechpartner et tout les autres infos. mais tout les
@@ -25,7 +25,7 @@
 //   · pour tous, TOUJOURS : la ligne du véhicule, soulignée (le jeton lilas
 //     de la voiture, celui de « 🚗 Fahrzeug · Start » au-dessus des cartes) ;
 //   · pour tous : le matériel planifié de CE jour sur CETTE Baustelle ;
-//   · pour tous (A4, Wilfrid 23.10 04 h 43) : la SAP-Nummer et la Share-ID
+//   · pour tous (A4, Proprietaire 23.10 04 h 43) : la SAP-Nummer et la Share-ID
 //     du jour, deux lignes nommées, « — » quand le plan ne les porte pas ;
 //   · pour Sakra, SAS et BÜP seulement : Einweisung, Betra, SiPla,
 //     Unterlagen, les consignes et les remarques du Kasten.
@@ -44,7 +44,7 @@ export default function MaSchichtInfo({ m, tt = (x) => x }) {
   return (<>
     {m.addr ? <div className="mc-line" data-anker="ma-schicht-adresse"><MaIcon n="karte" />{tt("Adresse")}: <b>{m.addr}</b></div> : null}
     {m.artDerArbeit ? <div className="mc-line"><MaIcon n="doc" />{tt("Art der Arbeit")}: {m.artDerArbeit}</div> : null}
-    {/* A4 (Wilfrid 23.10, 04 h 43) : SAP-Nummer et Share-ID pour CHAQUE
+    {/* A4 (Proprietaire 23.10, 04 h 43) : SAP-Nummer et Share-ID pour CHAQUE
         Mitarbeiter, en lecture seule — ce sont les numéros de la SCHICHT, lus
         du jour du Wochenplan (D.sap / D.shareId). 03.11 (Inhaber : « le Share-ID
         et le SAP-Nummer font quoi dans le Konto ? … c'est le SAP-Nummer du

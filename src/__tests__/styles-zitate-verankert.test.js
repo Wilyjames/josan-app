@@ -76,13 +76,13 @@ export const TRACES = Object.freeze([
     "citant": "src/modules/verwaltung/__tests__/sim5-x05-missing-reason-ein-verweigern-schweigt-nie.test.jsx",
     "ligneCitante": 310,
     "citee": 5240,
-    "jeton": "/* Ziele/Aufgaben : la consigne « Nachzubessern » (Wilfrid 1"
+    "jeton": "/* Ziele/Aufgaben : la consigne « Nachzubessern » (Proprietaire 1"
   },
   {
     "citant": "src/modules/verwaltung/__tests__/sim5-s010-droit-01-der-schirm-fragt-die-wache.test.jsx",
     "ligneCitante": 143,
     "citee": 5240,
-    "jeton": "/* Ziele/Aufgaben : la consigne « Nachzubessern » (Wilfrid 1"
+    "jeton": "/* Ziele/Aufgaben : la consigne « Nachzubessern » (Proprietaire 1"
   },
   {
     "citant": "src/modules/ln/__tests__/agenten-bauE-kachel-mehrerloes.test.js",
@@ -136,7 +136,7 @@ export const TRACES = Object.freeze([
     "citant": "src/modules/lohn/__tests__/sim5-x05-lohn-dateien-ein-verweigern-schweigt-nie.test.jsx",
     "ligneCitante": 259,
     "citee": 5240,
-    "jeton": "/* Ziele/Aufgaben : la consigne « Nachzubessern » (Wilfrid 1"
+    "jeton": "/* Ziele/Aufgaben : la consigne « Nachzubessern » (Proprietaire 1"
   },
   {
     "citant": "src/modules/diagnose/components/DiagnoseView.jsx",

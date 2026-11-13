@@ -69,7 +69,7 @@ const FZ = "P-FZ-KETTE-K035";
 const MA = { id: "pkk035", name: "P-KETTE-K035 (Michel Leroy)" };
 
 // Le rôle NOMMÉ à qui la maison a retiré le domaine : la surcharge du tableau
-// SCHREIBRECHTE des Stammdaten, exactement celle que Wilfrid pose à l'écran.
+// SCHREIBRECHTE des Stammdaten, exactement celle que Proprietaire pose à l'écran.
 const OHNE_FUHRPARK = { fuhrpark: ["master", "chefin"] };
 const SANS_DROIT = { rolle: "fuhrpark", schreibRechte: OHNE_FUHRPARK };
 

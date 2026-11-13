@@ -97,7 +97,7 @@ const LESE_NAMEN = [
 // nommée, et on mesure le registre entier avant et après.
 const SCHREIB_MARKEN = /\bsSet\s*\(|\bsRemove\s*\(|\bsDel\s*\(|\bsSeriell\s*\(|\.setItem\s*\(|\blogEreignis\s*\(|\bsaveFile\s*\(|\bschreiben\s*\(/;
 // Les verbes qui FERMENT. Une porte qui les porte ne se tolère jamais au
-// motif « outil » ou « migration » (règle de Wilfrid, 04.09 : rien de
+// motif « outil » ou « migration » (règle de Proprietaire, 04.09 : rien de
 // terminal ne se range dans un tiroir).
 const ENDGUELTIG = /(loesch|entfern|reset|abschliess|schliess|sperr|freigab|freigeb|ablehn|storn|verwerf|bereinig|zuruecksetz|austritt)/i;
 
@@ -131,7 +131,7 @@ function sammleDateien(wurzel, endung, aus = []) {
  *  la vie ne s'arrête pas ») et « seulement » (kraftstoff:1538). Une
  *  garde qui invente des noms ne se relit pas deux fois. L'état du bloc
  *  se porte donc d'une ligne à l'autre. */
-//  11.09.2026 — ORDRE DE WILFRID : le Gate Sweep des portes (cahier §16,
+//  11.09.2026 — ORDRE DE PROPRIETAIRE : le Gate Sweep des portes (cahier §16,
 //  bloc BF) doit exister et se lire à l'écran. Son banc
 //  (src/__tests__/gate-sweep.test.js) a besoin des DEUX outils de lecture
 //  ci-dessous, déjà éprouvés ici depuis le 04.09 : `nacktAlle` (le code sans

@@ -78,7 +78,7 @@
 //  ── MATIN DU 03.09.2026 · Q10 — LE PAPIER PORTE LA CASE « (offen) » ────
 //  La campagne est finie (245 défauts, 194 réparés, 69 des 73 clefs closes ;
 //  7 « expected fail » dans ~790 fichiers et ~10 975 tests verts — un expected
-//  fail n'est PAS un rouge) et Wilfrid a tranché les 31 règles en bloc. UNE
+//  fail n'est PAS un rouge) et Proprietaire a tranché les 31 règles en bloc. UNE
 //  d'entre elles vit exactement sous cette sonde :
 //
 //  Q10 — depuis Q25, une Schicht peut naître SANS code de fonction (« +
@@ -88,7 +88,7 @@
 //  l.327/332) — et depuis ce matin le PDF aussi : `nachweisVorlage.js` l.74-75
 //  produit la case, `nachweisPdf.js` lui donne la case libre sous Büro, et la
 //  laisse ABSENTE quand elle ne porte pas d'heures. Le gabarit officiel de
-//  Wilfrid reste donc intact tant que chaque Schicht a son code.
+//  Proprietaire reste donc intact tant que chaque Schicht a son code.
 //  MESURE QUI L'A FAIT NAÎTRE : une journée 06:45–15:20 (485 min nettes, sans
 //  fonction) — « Gesamt 8,08 » au tableau journalier, damier à 0,00 h dix
 //  lignes plus haut, sur LE MÊME feuillet remis à un salarié.
@@ -338,7 +338,7 @@ export const probe = {
         o.ok(items.includes("Krank"), "le damier du PDF porte la catégorie « Krank » (le statut semé par TEST 45, Wortlaut 63)");
 
         // ---------- Q10 : ÉCRAN ET PAPIER MONTRENT LE MÊME DAMIER ----------
-        // 03.09.2026, décision de Wilfrid. La case « (offen) » n'existe QUE si
+        // 03.09.2026, décision de Proprietaire. La case « (offen) » n'existe QUE si
         // des heures n'ont pas de code : la sonde n'en fabrique aucune, elle
         // exige seulement que le PDF dise ce que l'écran dit. Un damier qui
         // contredit le tableau journalier du MÊME feuillet est le défaut que

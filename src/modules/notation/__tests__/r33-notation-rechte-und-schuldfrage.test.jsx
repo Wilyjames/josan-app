@@ -1,7 +1,7 @@
 // ============================================================
 //  R33 · NOTATION — wer darf hier schreiben?
 //
-//  Seit dem 24.10.2026 (Hotfix, Ordre de Wilfrid, lib/roles.js
+//  Seit dem 24.10.2026 (Hotfix, Ordre de Proprietaire, lib/roles.js
 //  `notation.standard`) schreiben NUR master, chefin und einsatzleiter
 //  Bewertungen und Schuldfragen. Der Teamleiter behält die ANSICHT
 //  (« il peut voir sans écrire »). Das Écran zeigte ihm trotzdem jeden

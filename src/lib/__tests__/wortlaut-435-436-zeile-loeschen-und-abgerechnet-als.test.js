@@ -1,5 +1,5 @@
 // ============================================================
-//  WORTLAUT 435 ET 436 (07.10.2026, Wilfrid, dans la fenêtre de coordination).
+//  WORTLAUT 435 ET 436 (07.10.2026, Proprietaire, dans la fenêtre de coordination).
 //
 //  435 : « on doit egalement pouvoir löschen un baustelle..ce n est pas le
 //  cas actuelement...on doit pouvoir löschen une ligne.. »
@@ -85,7 +85,7 @@ describe("Wortlaut 436 · tout se fonde sur « abgerechnet als », sauf la Doppe
     // `clean(...)` et relue BRUTE — n°321/n°393, la puce se taisait sur un
     // nom a double espace). L'assertion exige EXACTEMENT la forme
     // normalisee de la MEME colonne, et n'accepte aucune autre forme :
-    // `Gemeldet als` reste la colonne du Doppel (Wilfrid, 09.10).
+    // `Gemeldet als` reste la colonne du Doppel (Proprietaire, 09.10).
     expect(APP).toMatch(/const dbl=pd\.gemeldet&&dayCount\[namensSchluessel\(pd\.gemeldet\)\+"\|"\+d\]>1/);
     expect(APP, "la concatenation brute n'est plus acceptee").not.toMatch(/dayCount\[pd\.gemeldet\+/);
     expect(APP).toMatch(/doppelt:!!\(pd\.gemeldet&&dayCount\[namensSchluessel\(pd\.gemeldet\)\+"\|"\+d\]>1\)/);

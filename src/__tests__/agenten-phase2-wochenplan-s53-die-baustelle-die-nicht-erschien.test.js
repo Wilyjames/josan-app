@@ -27,7 +27,7 @@
 //      fenêtre de chargement, parce que `weekIndexForDate` rendait −1 et que
 //      `wi` restait à 0. C'est la lecture que S99 et S100 ont rendue deux
 //      fois (« Kasten semé puis introuvable »), et c'est la décision 25 de
-//      Wilfrid qui la tranche. La règle et ses bords se mesurent dans
+//      Proprietaire qui la tranche. La règle et ses bords se mesurent dans
 //      `src/lib/__tests__/agenten-phase2-wochenplan-e25-die-laufende-woche.test.js` ;
 //      ici on ne vérifie que le CÂBLAGE au démarrage.
 //

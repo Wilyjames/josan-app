@@ -1,6 +1,6 @@
 # Wortlaut 507 · la mesure du défilement au téléphone (08.10.2026)
 
-Les mots de Wilfrid, 12 h 55 et 12 h 58 : « sur lentelephone dans l app beugue ..on arrive pas a scroller normalement » puis « surtout au niveau de unterschreiben le leistungsnachweis ca beugue..on arrive pas a scroller ».
+Les mots de Proprietaire, 12 h 55 et 12 h 58 : « sur lentelephone dans l app beugue ..on arrive pas a scroller normalement » puis « surtout au niveau de unterschreiben le leistungsnachweis ca beugue..on arrive pas a scroller ».
 
 ## Le banc
 
@@ -48,11 +48,11 @@ Bancs : src/__tests__/wortlaut-507-ln-unterschrift-scroll.test.js (27) ; 442 et 
 
 ## ② Les écrans de signature n'existaient qu'en démo : la naissance du document
 
-Wilfrid, 13 h 05 : « il ya pas les ecrans neccessaire pour la signature...ca existe seulement dans la demo..mais pas en production ».
+Proprietaire, 13 h 05 : « il ya pas les ecrans neccessaire pour la signature...ca existe seulement dans la demo..mais pas en production ».
 
 Lu dans le code : l'écran de signature (DokumentAnsicht avec le lecteur 475 et le pad, hébergé par MaDokument pour la Mappe de la Sakra, par le Postfach et la Disposition) existe pour les trois catégories et il est atteignable par un geste (« Zur Unterschrift » de la Mappe, Postfach, Checkliste, Kontrolle). Mais il ne s'ouvre que sur un document de la Dokumentenablage. En démo, lib/demo/dokumente.demodata.js sème un Leistungsnachweis libéré et trois Checklisten ; en production, seul un geste manuel de la Disposition (« Vorbereitung anlegen » de l'onglet Leistungsnachweis, ou l'ouverture de l'écran de la Checkliste par la Disposition) posait un document, et personne ne l'avait fait. Aucun document, donc aucune ligne « Zur Unterschrift » : les écrans « n'existaient pas ».
 
-Ce qui change : src/lib/dokument/planFolger.js dérive du Wochenplan, pour chaque grappe de chantier, le Leistungsnachweis (par `lnwVorbereiten`, sur l'original de Wilfrid) et la Checkliste (par `checklisteEntwurf`), et les range par la porte idempotente `dokumentAblage.nachfuehren` (rien d'écrit sans changement, version neuve reliée quand le plan a bougé, document signé intact). App.jsx l'appelle pour le profil Disposition à chaque changement du plan, après 2 s, chargé à la demande ; la porte juge le droit. La Baustellenkontrolle n'est pas dérivée (décision 456 : un contrôle est décidé par une personne pour un jour et une étendue ; une par Schicht noierait le Postfach), son écran de préparation reste le geste de la Disposition. Rien n'est libéré (`freigeben` reste la décision du LN-Managers, 02.10).
+Ce qui change : src/lib/dokument/planFolger.js dérive du Wochenplan, pour chaque grappe de chantier, le Leistungsnachweis (par `lnwVorbereiten`, sur l'original de Proprietaire) et la Checkliste (par `checklisteEntwurf`), et les range par la porte idempotente `dokumentAblage.nachfuehren` (rien d'écrit sans changement, version neuve reliée quand le plan a bougé, document signé intact). App.jsx l'appelle pour le profil Disposition à chaque changement du plan, après 2 s, chargé à la demande ; la porte juge le droit. La Baustellenkontrolle n'est pas dérivée (décision 456 : un contrôle est décidé par une personne pour un jour et une étendue ; une par Schicht noierait le Postfach), son écran de préparation reste le geste de la Disposition. Rien n'est libéré (`freigeben` reste la décision du LN-Managers, 02.10).
 
 Preuve au navigateur (scripts/handbuch/ln-507/beweis-dispo-sakra.mjs, captures 10 à 12, 20 à 25, 31 à 32) : `?dev=dispo`, profil master, après 9 s la console porte `[planFolger] grappen 11, ln angelegt 5, unveraendert 1 (le LN semé par la démo, retrouvé tel quel), checkliste angelegt 10, uebersprungen : Neustadt et Mannheim kunde_nicht_geregelt, Bruchsal, Wörth et Germersheim keine_sakra, Karlsruhe checkliste_anr_2`. Cinq Leistungsnachweise et dix Checklisten nés du seul plan, que la démo ne semait pas. Le banc src/lib/dokument/__tests__/wortlaut-507-dokumente-aus-dem-plan.test.js (13) le mesure sans magasin, avec le plan de la maison et une doublure de porte, et vérifie qu'aucune clé de la démo n'est lue.
 

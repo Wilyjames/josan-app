@@ -1,6 +1,6 @@
 # SIM5 — ligne de correction PERF (optimisation, point 15)
 
-**Ordre** : Wilfrid, 23.10 04 h 43 (réel), `CONSIGNES-SIM5.md` §0 bis,
+**Ordre** : Proprietaire, 23.10 04 h 43 (réel), `CONSIGNES-SIM5.md` §0 bis,
 commit `38267cb2f`, point (15) — « toute requête > 100 ms vue dans
 `pg_stat_statements` du staging se nomme et se corrige ». Relayé par le
 coordinateur cloud (`session_01CDZeM7WKAVjr3981bFWJjz`), confirmé à la
@@ -61,7 +61,7 @@ non-`C`.
   fichiers dans `BEGIN`/`COMMIT` échouerait. Redescendu en index ordinaire
   (`app_state` : 1 085 lignes, verrou de quelques ms) et renommé
   `app_state_key_prefix_idx` (nom demandé par la revue). En production, le
-  terminal de Wilfrid peut toujours la rejouer en `concurrently` hors
+  terminal de Proprietaire peut toujours la rejouer en `concurrently` hors
   transaction si besoin — commit `fe3e2874a`.
 - **Banc** : `src/__tests__/sim5-korrektur-perf/app-state-key-pattern-idx-pglite.test.js`,
   10/10 vert. **Trouvaille en écrivant ce banc, vérifiée avant d'écrire le

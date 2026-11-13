@@ -27,7 +27,7 @@ export const DREHBUCH_DIR = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4"
 export const FENSTER = Object.freeze({ von: "2026-11-26", bis: "2026-12-16", j0: "2026-11-25" });
 
 /**
- * Les jours d'hiver ciblés, après les 21 jours (décision de Wilfrid du 11.10.2026
+ * Les jours d'hiver ciblés, après les 21 jours (décision de Proprietaire du 11.10.2026
  * au soir, après la clause 546 : « 21 jours avec les jours d'hiver ciblés »).
  * Ils ne jouent que ce qui n'arrive jamais avant le 16.12 : Noël et ses Feiertage
  * (le 26.12 tombe un samedi), la fin de l'année, la reprise et le changement

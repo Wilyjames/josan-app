@@ -1,5 +1,5 @@
 {
-  "mission": "Créneau Lohn (RELAIS, ordre : S1-planung -> S1-ma -> Lohn -> ...) : UNE connexion couvrant Soll + clause 143 + PREUVE ÜZ (ordre PAIE n°2 de Wilfrid, §0 bis 23h20 narratif)",
+  "mission": "Créneau Lohn (RELAIS, ordre : S1-planung -> S1-ma -> Lohn -> ...) : UNE connexion couvrant Soll + clause 143 + PREUVE ÜZ (ordre PAIE n°2 de Proprietaire, §0 bis 23h20 narratif)",
   "connexion": {
     "compte": "p-rolle-lohn",
     "debut_reel_utc": "2026-10-22T18:35:50Z",
@@ -22,7 +22,7 @@
   "preuve_uez_ordre_paie_2": {
     "resultat": "BLOCKED_ENV -- preuve impossible a obtenir cette passe",
     "detail": "Après le même build correct, navigation vers /lohnauto a réussi (écran atteint), mais l'onglet « Nachweis » n'est jamais apparu avant les timeouts (60 s puis vérif directe) -- échec identique en nature au blocage de /loehne juste avant (ni 503 ni 429 explicite observé côté script, mais comportement d'une requête qui ne finit jamais, cohérent avec ABW-CPU-SIGNAL-FANOUT déjà documenté par S1-bureau et par la coordination).",
-    "verdict_ABW_LOHN_UEZ_01": "PAS DE VERDICT CETTE PASSE (ni PASS ni FAILED) -- la preuve d'écran est un prérequis absolu avant toute conclusion (règle rappelée explicitement par Wilfrid : « Ne corrige rien : Istzeiten (calcul) et O4 (écran) attendent ta preuve. »). Le candidat de lecture de code (nachweis.js n°282, uez figé à 0 depuis la rétractation du régime Zuschlag, Wortlaut 154) RESTE un candidat, pas une preuve, tant que l'écran n'a pas pu être lu.",
+    "verdict_ABW_LOHN_UEZ_01": "PAS DE VERDICT CETTE PASSE (ni PASS ni FAILED) -- la preuve d'écran est un prérequis absolu avant toute conclusion (règle rappelée explicitement par Proprietaire : « Ne corrige rien : Istzeiten (calcul) et O4 (écran) attendent ta preuve. »). Le candidat de lecture de code (nachweis.js n°282, uez figé à 0 depuis la rétractation du régime Zuschlag, Wortlaut 154) RESTE un candidat, pas une preuve, tant que l'écran n'a pas pu être lu.",
     "script_utilisé": "scripts/sim5/chap-paie-uez-azk-preuve.mjs (étendu cette passe avec le geste clause 143), aucune modification de code applicatif, lecture seule intégrale",
     "ecritures_reseau": "aucune capture d'écran prise (rien n'a assez rendu pour filtrer en sécurité un sujet unique) -- aucun risque §7"
   },

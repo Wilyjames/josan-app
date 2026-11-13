@@ -1,6 +1,6 @@
 # SIM5 · S3 · RE-MESURE DU 24.10.2026 — droits de projektmanager, statistiker, kraftstoff
 
-Tête de ce rendu : `sim5-remesure-s3`, commit en cours. Ordre de Wilfrid du
+Tête de ce rendu : `sim5-remesure-s3`, commit en cours. Ordre de Proprietaire du
 24.10 : correctifs posés, RE-MESURER à l'écran et comparer IST contre SOLL.
 Staging déjà semé, rien re-semé. Niveau de preuve `BROWSER_STAGING`
 uniquement (aucun test ENGINE/PGLITE/STATIC ne ferme une étape d'écran).
@@ -14,7 +14,7 @@ profil par profil : **IST = SOLL partout, zéro écart démontré.**
 
 ## 1. Ce que le correctif du 24.10 a changé, lu dans le code (pas supposé)
 
-Commits `21a10c0c` et `8812d76e` (« ORDRE DE WILFRID du 24.10 (hotfix) »,
+Commits `21a10c0c` et `8812d76e` (« ORDRE DE PROPRIETAIRE du 24.10 (hotfix) »,
 déjà fusionnés sur la branche de départ de cette session) : **le Teamleiter
 perd l'écriture sur 6 domaines** (`plan`, `material`, `nachtrag`,
 `abwesenheit`, `notation`, `projekte`) **et la garde sur 3 autres**

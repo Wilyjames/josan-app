@@ -17,7 +17,7 @@
       "beweis": "meme banc, ⑥ : sur 20 colonnes traversant le 25.10.2026, chaque monday propose est un lundi a minuit, « 25.10-31.10.26 » n'apparait plus, « 26.10-01.11.26 » y est."
     },
     {
-      "was": "LE MOIS OU L'ON VIT NE S'OUVRAIT PAS AU LOHN. Le mesureur a lu, role Lohnbuchhaltung : « mois par defaut Februar 2027 », et a note la cellule Lohn du tableau d'impact (`lohnmonat` 09/2026, fiche Kowalski) comme non mesurable. En code : la barre de LohnMonatView se construit sur les mois QUI PORTENT DES JOURNEES (n°188) — septembre 2026 n'en porte aucune, il n'etait donc PAS DANS LA LISTE. Le mois courant etait injoignable, donc aussi inexportable (n°188 : DATEV et CSV portent sur le mois AFFICHE). C'est exactement la decision de Wilfrid du 02.09 (K-1417) — « le mois dans lequel on vit doit s'ouvrir » — deja tenue par MonatView (App.jsx l.6626-6640) et jamais recue par le Lohn-Monat. Le mois courant entre desormais TOUJOURS dans la barre ; les mois vides du PASSE restent absents ; l'ATTERRISSAGE NE BOUGE PAS (il se decide sur les mois qui portent des donnees) ; aucun montant ne change.",
+      "was": "LE MOIS OU L'ON VIT NE S'OUVRAIT PAS AU LOHN. Le mesureur a lu, role Lohnbuchhaltung : « mois par defaut Februar 2027 », et a note la cellule Lohn du tableau d'impact (`lohnmonat` 09/2026, fiche Kowalski) comme non mesurable. En code : la barre de LohnMonatView se construit sur les mois QUI PORTENT DES JOURNEES (n°188) — septembre 2026 n'en porte aucune, il n'etait donc PAS DANS LA LISTE. Le mois courant etait injoignable, donc aussi inexportable (n°188 : DATEV et CSV portent sur le mois AFFICHE). C'est exactement la decision de Proprietaire du 02.09 (K-1417) — « le mois dans lequel on vit doit s'ouvrir » — deja tenue par MonatView (App.jsx l.6626-6640) et jamais recue par le Lohn-Monat. Le mois courant entre desormais TOUJOURS dans la barre ; les mois vides du PASSE restent absents ; l'ATTERRISSAGE NE BOUGE PAS (il se decide sur les mois qui portent des donnees) ; aucun montant ne change.",
       "wo": "src/lib/dates.js — `monatsLeiste(monateMitDaten, heute)` ; src/legacy/App.jsx l.9362-9370 (LohnMonatView, `lohnMonateMitDaten` / `months` / atterrissage).",
       "beweis": "meme banc, ⑥-⑨ : le defaut REJOUE (2026-09 absent de la liste des mois a donnees), la barre reparee (2026-08, 2026-09, 2026-12, 2027-01, 2027-02, 2027-03), aucun mois vide du passe ajoute, atterrissage inchange (2027-03). n188 (les 8 tests) toujours vert."
     },
@@ -31,7 +31,7 @@
   "pas_un_defaut": [
     {
       "was": "« Le ruban du Wochenplan ne propose pas KW38 »",
-      "warum": "DOCTRINE ECRITE, App.jsx l.1682-1684 (n°60/62, capture de Wilfrid du 04.08) : « UNE seule navigation : les fleches + le selecteur KW. Le futur sans fin vit dans la Wochen-Übersicht (colonnes ＋ KW cliquables). » Le ruban dit ce que le plan PORTE ; la creation vit ailleurs. Ce qui etait casse, c'est cet ailleurs — repare ci-dessus."
+      "warum": "DOCTRINE ECRITE, App.jsx l.1682-1684 (n°60/62, capture de Proprietaire du 04.08) : « UNE seule navigation : les fleches + le selecteur KW. Le futur sans fin vit dans la Wochen-Übersicht (colonnes ＋ KW cliquables). » Le ruban dit ce que le plan PORTE ; la creation vit ailleurs. Ce qui etait casse, c'est cet ailleurs — repare ci-dessus."
     },
     {
       "was": "« Fahrgemeinschaft : 0 Vorschlag lu le 05.09 » et « Unterkunft LINDEN absent »",

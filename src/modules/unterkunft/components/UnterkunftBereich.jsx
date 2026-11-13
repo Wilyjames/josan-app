@@ -70,7 +70,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
     preisEurL: (kraftstoffStamm && kraftstoffStamm.preisEurL) || null,
   };
   // ============================================================
-  //  04.09.2026 · RÈGLE (2) DE WILFRID, audit C-10 — LA PORTE DES ALERTES.
+  //  04.09.2026 · RÈGLE (2) DE PROPRIETAIRE, audit C-10 — LA PORTE DES ALERTES.
   //  L'Übersicht nomme des maisons et des montants ; le cockpit est le seul
   //  qui sache où elles vivent. Il ouvre l'onglet « Unterkünfte » ET dit
   //  LAQUELLE — sans le second, on retombe sur une liste à parcourir.
@@ -176,7 +176,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   // ============================================================
   //  WORTLAUT 322 — LA PRÜFUNG N'HABITE PLUS CE RENDU.
   //
-  //  Wilfrid : « le prüfung doit se faire tout seul...pas manuellement..en
+  //  Proprietaire : « le prüfung doit se faire tout seul...pas manuellement..en
   //  hintergrund ». Ces cent soixante lignes de calcul pur vivaient ICI, dans
   //  un `useMemo` : elles ne s'exécutaient donc que si quelqu'un OUVRAIT
   //  l'écran. Elles sont passées telles quelles dans `pruefung.js`, pour que
@@ -222,7 +222,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   // ============================================================
   //  CE QU'UN HOMME RELÈVE ICI S'ENREGISTRE — Wortlaut 341.
   //
-  //  Wilfrid a répondu « oui » à la question que j'avais laissée ouverte le
+  //  Proprietaire a répondu « oui » à la question que j'avais laissée ouverte le
   //  02.10 : ce relevé ne vivait que dans l'état de ce composant, donc le
   //  veilleur d'arrière-plan — qui ne lit que des magasins — ne le voyait
   //  JAMAIS. Un homme pouvait lire 78 km à l'écran sur un dossier que la
@@ -291,7 +291,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
       <SucheKopf modulId="unterkunft" quellen={suchQuellen} views={["unterkunft"]} view="unterkunft" beimZiel={(z) => { const x = (z && z.extra) || {}; if (x.hausId) oeffneHaus(x.hausId); else if (x.seg) setSeg(x.seg); }} label={tt("Unterkunft durchsuchen")} platzhalter={tt("Unterkunft, Adresse, Baustelle, Eigentümer oder Vertrag suchen")} kurz={tt("Unterkunft durchsuchen")} /><div className="seg2 wide no-print" data-reiter="uk" style={{ marginBottom: 12 }}>
         {/* F2 (update 13, Wortlaut 219) : « Unterkunft-Entscheidung entre dans
             Unterkunft comme premier onglet ». Il est PREMIER ; l'écran
-            d'arrivée reste l'Übersicht tant que Wilfrid n'a pas tranché où
+            d'arrivée reste l'Übersicht tant que Proprietaire n'a pas tranché où
             l'on atterrit, parce que déplacer un atterrissage sans le dire
             ferait passer un choix pour une conséquence. */}
         <button className={seg === "entscheidung" ? "on" : ""} data-gruppe="entscheiden" data-anker="unterkunft.seg-entscheidung" onClick={() => setSeg("entscheidung")}>🧭 {tt("Entscheidung")}</button>

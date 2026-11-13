@@ -4,7 +4,7 @@ Wortlaut 540 et 541. Concept : `docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10
 
 Ce dossier joue à l'écran, dans Chrome par Playwright, les gestes structurés du Drehbuch (`docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/`, lus par `liesDrehbuch` de `scripts/v10/lauf4/geste-schema.mjs`), contre la base du staging, sur une copie figée du paquet en ligne. Il écrit une ligne de preuve par geste dans `docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-<jour>.jsonl`, au format du LAUF 2.
 
-Rien ici ne se lance au cloud de construction : le jeu d'écran se fait sur le PC de Wilfrid, où vivent les comptes de test, ou dans l'environnement du cloud « Josan LAUF 4 Écran » quand Wilfrid y a rangé le mot de passe de campagne.
+Rien ici ne se lance au cloud de construction : le jeu d'écran se fait sur le PC de Proprietaire, où vivent les comptes de test, ou dans l'environnement du cloud « Josan LAUF 4 Écran » quand Proprietaire y a rangé le mot de passe de campagne.
 
 ## Les fichiers
 
@@ -164,7 +164,7 @@ ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome
 node -e 'import("./scripts/v10/lauf4/ecran/chromium-resoudre.mjs").then((m) => console.log(m.resoudreCheminChromium()))'
 ```
 
-`--chrome-pfad <binaire>` reste là pour imposer un autre navigateur. Le mot de passe de campagne vient de `JOSAN_V10_KAMPAGNE_PASSWORT`, posée par Wilfrid dans les réglages de l'environnement, jamais ailleurs.
+`--chrome-pfad <binaire>` reste là pour imposer un autre navigateur. Le mot de passe de campagne vient de `JOSAN_V10_KAMPAGNE_PASSWORT`, posée par Proprietaire dans les réglages de l'environnement, jamais ailleurs.
 
 La répartition des comptes entre le PC et le cloud se donne à chaque commande, par `--konten` (une liste, ou `@fichier` avec un compte par ligne) et `--maschine` (le nom porté au BEWEIS). Un geste dont l'acteur est sur l'autre machine est `SKIP` avec ce motif ; un lecteur sur l'autre machine est noté « autre machine », sans être ouvert.
 
@@ -198,7 +198,7 @@ Les pas :
 | `{ "warte": "<ancre>" }` | Attendre une ancre | joué |
 | `{ "lies": "<ancre>", "wert": …, "zustand": … }` | Une relecture en cours de geste | présence seule |
 
-**Un pas peut porter une condition**, lue dans la page juste avant lui : `"wenn": "<ancre>"` (le pas ne se joue que si l'ancre montre un élément visible) ou `"wennNicht": "<ancre>"` (seulement si elle n'en montre aucun). C'est une lecture : elle se lit aussi à blanc, avec jusqu'à 4 s d'attente pour ne pas prendre une page encore en chargement pour une absence. Un pas sauté s'écrit au journal du geste (`uebersprungen`), avec l'ancre et ce qui a été lu. Usage : `rz-el-schicht` ouvre la ligne du chantier si elle existe (`wenn`) et ne pose un Kasten neuf que sinon (`wennNicht`) — décision de Wilfrid du 05.11, plus aucun jumeau. Les deux clefs sur un même pas, ou une condition sans ancre, sont refusées par `pruefeSchritte`.
+**Un pas peut porter une condition**, lue dans la page juste avant lui : `"wenn": "<ancre>"` (le pas ne se joue que si l'ancre montre un élément visible) ou `"wennNicht": "<ancre>"` (seulement si elle n'en montre aucun). C'est une lecture : elle se lit aussi à blanc, avec jusqu'à 4 s d'attente pour ne pas prendre une page encore en chargement pour une absence. Un pas sauté s'écrit au journal du geste (`uebersprungen`), avec l'ancre et ce qui a été lu. Usage : `rz-el-schicht` ouvre la ligne du chantier si elle existe (`wenn`) et ne pose un Kasten neuf que sinon (`wennNicht`) — décision de Proprietaire du 05.11, plus aucun jumeau. Les deux clefs sur un même pas, ou une condition sans ancre, sont refusées par `pruefeSchritte`.
 
 **Un pas peut mesurer** (05.11.2026) : `{ "miss": "<ancre>", "als": "<nom>" }` retient le nombre d'éléments visibles de l'ancre ; avec `"attr": "data-zeile"`, la plus grande valeur numérique de cet attribut parmi eux. Les pas suivants citent la mesure par `${mess.<nom>}` (ou `$mess.<nom>` entier). Avec `"soll"` (un nombre ou une mesure) et `"plus"` (un entier), la mesure est EXIGÉE et attendue jusqu'au délai. C'est une lecture : jouée aussi à blanc. Une mesure citée avant d'être prise est une faute de `pruefeSchritte` ; une mesure absente au jeu (pas sauté) est un rouge `rezept`. `rz-el-schicht` s'en sert pour viser la ligne que « + Mitarbeiter » vient d'ajouter (une ligne de plus, `data-zeile` la plus grande) et exiger une ligne de cet homme de plus qu'avant, au lieu de se satisfaire d'une ancienne ligne du Kasten réutilisé.
 
@@ -293,7 +293,7 @@ Deux autres précautions tiennent déjà, et il vaut la peine de dire pourquoi :
 
 ### La répétition à sec, sans navigateur
 
-Le jeu à blanc réel (`spielen.mjs --trocken`) demande trois choses qui vivent sur le PC de Wilfrid et nulle part ailleurs : la copie figée servie en local, les trente états de session, et un Chrome. `probe.mjs` ne les remplace pas : il joue les **mêmes jours sur la doublure**, pour qu'on arrive au PC sans traîner une faute qui n'avait pas besoin d'un navigateur pour se voir.
+Le jeu à blanc réel (`spielen.mjs --trocken`) demande trois choses qui vivent sur le PC de Proprietaire et nulle part ailleurs : la copie figée servie en local, les trente états de session, et un Chrome. `probe.mjs` ne les remplace pas : il joue les **mêmes jours sur la doublure**, pour qu'on arrive au PC sans traîner une faute qui n'avait pas besoin d'un navigateur pour se voir.
 
 ```
 node scripts/v10/lauf4/ecran/probe.mjs --ab 2026-12-10 --bis 2026-12-16

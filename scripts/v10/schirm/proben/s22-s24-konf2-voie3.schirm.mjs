@@ -1,6 +1,6 @@
 // ============================================================
 //  05.09.2026 (soir) — CONFIRMATION KONF2, lot voie3 (S22, S23, S24 ·
-//  ordre de Wilfrid 19h50 : confirmer les LIGNES repariert[] des
+//  ordre de Proprietaire 19h50 : confirmer les LIGNES repariert[] des
 //  <nr>.fix.json a l'ecran, jamais rejouer le scenario entier).
 //
 //  Reprend et complete la sonde de confirmation precedente
@@ -255,7 +255,7 @@ async function jouerS22(page, o) {
 //
 //  05.09.2026 (correcteur) — CE QUE CETTE SONDE NE PEUT PAS PROUVER, ET
 //  POURQUOI. La ligne repariert② de S23 corrige `belegteTageAusFakten` pour
-//  une Schulung SANS destinataire (« leer = alle », decision de Wilfrid du
+//  une Schulung SANS destinataire (« leer = alle », decision de Proprietaire du
 //  02.09, n°425). Or cette sonde nomme un destinataire (TEMOIN_MA) — a raison :
 //  une Schulung sans nom sonne chez `ma:*`, c'est-a-dire chez les SOIXANTE-SIX
 //  Mitarbeiter reels de la base de production, et ferme deux jours du plan
@@ -263,7 +263,7 @@ async function jouerS22(page, o) {
 //  viendrait de l'ANCIEN chemin (`wer === ma.id`), qui marchait deja avant la
 //  correction : la lecture serait verte sans rien prouver.
 //  Il n'existe donc PAS de facon de prouver la ligne② a l'ecran sans toucher
-//  aux 66 — c'est un arbitrage de Wilfrid, rendu dans S23.fix.json (offen).
+//  aux 66 — c'est un arbitrage de Proprietaire, rendu dans S23.fix.json (offen).
 //  La preuve, elle, est au banc : src/modules/abwesenheit/__tests__/
 //  agenten-konf2-s23-das-datum-das-keine-tuer-las.test.js ⑤③.
 const SCHUL_THEMA = "P-KETTE-S23-KONF2-CLOCHE";
@@ -783,7 +783,7 @@ async function jouerS24(page, o) {
   //  On lit donc deux surfaces de plus, EN LECTURE SEULE, sans rien ecrire :
   //   (1) le bandeau du Lohn-Monat ;
   //   (2) le radar « WER IST NICHT PLANBAR » (Verwaltung > Dokumente &
-  //       Scheine), ou le temoin « P-A2-MA4 (Daniel Frei) » siege DEJA avec
+  //       Scheine), ou le temoin « P-A2-MA4 (Dorian Frei) » siege DEJA avec
   //       l'exemplaire perime laisse au sol le 05.09 (24.json, champ `sol`,
   //       bis 06.08.26). Ce radar disait le type SANS la date jusqu'au
   //       correctif du 06.09 — c'est la cellule qui s'y lit.
@@ -852,7 +852,7 @@ async function restaurerTypeS22(page, o) {
 export const probe = {
   nom: "s22-s24-konf2-voie3",
   braucht: "sitzung",
-  origine: "ordre de Wilfrid 05.09 19h50 — confirmation a l'ecran des repariert[] de 22/23/24.fix.json (2026-09-05)",
+  origine: "ordre de Proprietaire 05.09 19h50 — confirmation a l'ecran des repariert[] de 22/23/24.fix.json (2026-09-05)",
   joue: async (page, o) => {
     if (!(await preambule(page, o, "s22s24k2"))) return;
 

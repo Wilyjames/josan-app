@@ -1,7 +1,7 @@
 // ============================================================
 //  BANC DE FORMAT — « WELCHES FAHRZEUG » ET SON « SCHLIESSEN » (04.09.2026)
 //
-//  CE QU'IL MESURE, ET POURQUOI IL EXISTE. Wilfrid, 04.09.2026, 17 h 20 :
+//  CE QU'IL MESURE, ET POURQUOI IL EXISTE. Proprietaire, 04.09.2026, 17 h 20 :
 //  « WELCHES FAHRZEUG … Schließen doit être mieux formaté. »
 //
 //  CE QUI ÉTAIT MESURÉ AVANT LE GESTE, dans ce seul panneau

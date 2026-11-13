@@ -66,7 +66,7 @@ export function unbestaetigteZeilen(week, statusMap, { waState = {}, erinnerunge
         abgelehntEntschieden: [], gesamt: 0 });
     const z = proName.get(nk);
     z.gesamt++;
-    // 12.10.2026 — Wilfrid : « la proposition traitée par l'Einsatzleiter ne
+    // 12.10.2026 — Proprietaire : « la proposition traitée par l'Einsatzleiter ne
     // doit pas paraître comme si elle était non traitée ». Un refus que
     // l'Einsatzleitung a ELLE-MÊME inscrit (`stellvertretend`, posé par
     // `wendeRueckAn` et par `antwort` en procuration) est une décision prise :
@@ -225,7 +225,7 @@ export function wendeRueckAn(schichten, rueck, anwendungen) {
 }
 
 // ------------------------------------------------------------
-//  12.10.2026 — Wilfrid : « le chemin retour doit pouvoir se faire ».
+//  12.10.2026 — Proprietaire : « le chemin retour doit pouvoir se faire ».
 //  Une décision de l'Einsatzleitung se reprend : chaque Schicht qu'elle a
 //  écrite retrouve l'entrée d'AVANT (`rueck.vorher`, gardé à la validation),
 //  ou redevient « offen » si elle n'en avait pas. Une Schicht sur laquelle

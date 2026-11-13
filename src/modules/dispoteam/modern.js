@@ -430,7 +430,7 @@ export function teamFiltern(gruppen, filter, gInfo = null) {
   return { gruppen, mitGruppe: !!gInfo };
 }
 
-//  07.11.2026 · Team, règle de Wilfrid : le bandeau « activer les notifications »
+//  07.11.2026 · Team, règle de Proprietaire : le bandeau « activer les notifications »
 //  n'est visible QUE tant qu'elles sont désactivées sur cet appareil ; une fois
 //  actives, plus aucun rappel. Aucun « Später » enregistré (aucune clé écrite :
 //  la clé de l'accueil MA n'est jamais touchée — question M1 close).

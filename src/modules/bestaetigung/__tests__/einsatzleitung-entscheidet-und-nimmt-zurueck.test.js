@@ -2,7 +2,7 @@
 //  12.10.2026 — CE QUE L'EINSATZLEITUNG A DÉCIDÉ NE PARAÎT PLUS À FAIRE,
 //  ET SE REPREND.
 //
-//  Wilfrid : « quand l'Einsatzleiter bestätigen ou refuse, la proposition
+//  Proprietaire : « quand l'Einsatzleiter bestätigen ou refuse, la proposition
 //  doit diminuer et être enlevée ; on doit voir les bestätigt et les non
 //  bestätigt ; le chemin retour doit pouvoir se faire ; la proposition
 //  traitée ne doit pas paraître comme si elle était non traitée ».
