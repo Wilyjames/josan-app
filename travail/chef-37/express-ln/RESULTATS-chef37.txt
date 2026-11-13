@@ -22,3 +22,4 @@ TÊTE EXPRESS FINALE CANDIDATE : 5899d6dff3c63b35fe77e448f6dc76a7edac5dea. 4 bis
 Parts sp-00..03 : chef-37, lancées 05:47Z. sp-04..07 : demandées à M1.t34-a. nav 246 : demandée à nav37.
 sp-00 (0abeb55b, 1068) sur 5899 : 1066 verts, 2 rouges (audit-gesten-und-gardes, audit-knopf-ohne-grund : rouges aussi sur ee18), 0 sortie.
 06:16Z : sp-03 PRISE par t34-a. chef-37 : sp-01 (en cours), sp-02 (après).
+sp-01 (49606f6c, 991) sur 5899 : 985 verts, 4 sautés, 2 rouges, 0 sortie. sceaux-morts ② = ee18 (connu). dokumente-seit-pglite (« unverändert … Bruchteil », mesure de temps 15,3 ms vs 10,6 ms) : VERT seul sur 5899 (7/7) et sur ee18 (7/7) = rouge de charge.
