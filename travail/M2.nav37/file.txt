@@ -43,7 +43,13 @@ g390avant g390avant e40a89899d /root/bus/travail/nav37/listes/g390.txt
 g390apres g390apres 544c139639 /root/bus/travail/nav37/listes/g390.txt
 p315 p315 d3edfd70c5 /root/bus/travail/nav37/listes/p315.txt
 p315b p315b 9db10613f1 /root/bus/travail/nav37/listes/p315.txt
+w1contraste w1contraste a0b819812a /root/bus/travail/nav37/listes/contraste37.txt
+a2ma06 a2ma06 a0b819812a /root/bus/travail/nav37/listes/a2ma06.txt
 t31 t31 18409895a9 /root/bus/travail/nav37/listes/t31.txt
+g390cavant g390cavant e40a89899d /root/bus/travail/nav37/listes/g390.txt
+g390capres g390capres faf9dfb1ab /root/bus/travail/nav37/listes/g390.txt
+arbzgfaf arbzgfaf faf9dfb1ab /root/bus/travail/nav37/listes/arbzg.txt
+p5e92 p5e92 5e92b454df /root/bus/travail/nav37/listes/rouges-5e92.txt
 t06 t06 94e6a0b13a /root/bus/travail/nav37/listes/t06.txt
 t33 t33 e8248a5b8e /root/bus/travail/nav37/listes/t33.txt
 g3 g3 d631e38201 /root/bus/travail/nav37/listes/g3.txt
@@ -61,5 +67,5 @@ partielsmin partielsmin b523896b14 /root/bus/travail/nav37/listes/partielsmin.tx
 g20hot g20hot 9329e34740 /root/bus/travail/nav37/listes/g20hot.txt
 dprem dprem 9329e34740 /root/bus/travail/nav37/listes/designprem.txt
 dpremp prod ee18deeb2c /root/bus/travail/nav37/listes/designprem.txt
-g390nav g390nav 544c139639 /root/bus/travail/M2.s-wagons37b/gemeldet390-nav.txt
+g390nav2 g390nav2 faf9dfb1ab /root/bus/travail/M2.s-wagons37b/gemeldet390-nav-faf9.txt
 t36w1 t36w1 c591f91d18 /root/bus/travail/nav37/listes/t36w1.txt
