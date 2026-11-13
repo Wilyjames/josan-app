@@ -77,11 +77,15 @@ export function schichtPhase(s, jetzt = new Date()) {
   const hm = (t) => { const m = /^(\d{1,2})[:.](\d{2})/.exec(String(t || "")); return m ? +m[1] * 60 + +m[2] : null; };
   const v = hm(s.von), b = hm(s.bis);
   if (v == null) return { phase: "vor", prozent: 0 };
-  const jetztMin = jetzt.getHours() * 60 + jetzt.getMinutes() + (s.vortag ? 24 * 60 : 0);   // H1 : commencée hier
   let ende = b == null ? v + 8 * 60 : b; if (ende <= v) ende += 24 * 60;
-  if (jetztMin < v) return { phase: "vor", prozent: 0, minuten: v - jetztMin };
-  if (jetztMin >= ende) return { phase: "nach", prozent: 100 };
-  return { phase: "laeuft", prozent: Math.round(((jetztMin - v) / (ende - v)) * 100), minuten: ende - jetztMin };
+  // AUDIT2-1113 (changement d'heure) : les minutes RÉELLES — l'heure murale « + 24 × 60 » faisait d'une nuit de 9 h une nuit de 8 h
+  // (« noch 4 Std. 30 Min. » au lieu de 5 h 30). Le jour de base reste celui de `jetzt` (hier si la Schicht a commencé hier, H1).
+  const basis = new Date(jetzt); basis.setHours(0, 0, 0, 0); if (s.vortag) basis.setDate(basis.getDate() - 1);
+  const um = (min) => { const d = new Date(basis); d.setMinutes(min); return d.getTime(); };
+  const t0 = um(v), t1 = um(ende), t = jetzt.getTime();
+  if (t < t0) return { phase: "vor", prozent: 0, minuten: Math.round((t0 - t) / 60000) };
+  if (t >= t1) return { phase: "nach", prozent: 100 };
+  return { phase: "laeuft", prozent: Math.round(((t - t0) / (t1 - t0)) * 100), minuten: Math.round((t1 - t) / 60000) };
 }
 
 const WT = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
