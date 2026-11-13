@@ -15,7 +15,8 @@
 //  Toujours lancer la suite elle-même sous le lanceur-piège de M2 (N=0).
 // ============================================================
 import fs from "node:fs"; import path from "node:path";
-const RE = /playwright|chromium|puppeteer|executablePath|CHROME_PATH/;
+// 13.11 08:28Z M1 : + sous-processus (spawn/exec/fork/child_process, pw-browsers) — bancs qui lancent une sonde navigateur sans import (p033).
+const RE = /playwright|chromium|puppeteer|executablePath|CHROME_PATH|pw-browsers|child_process|\bexeca\b/;
 const IMP = /(?:import\s[^'"]*?from\s*|import\s*\(\s*|require\s*\(\s*|^\s*import\s*)["'`](\.{1,2}\/[^"'`]+)["'`]/gm;
 const memo = new Map();
 function res(von, spec) { const b = path.resolve(path.dirname(von), spec); for (const c of [b, b + ".js", b + ".mjs", b + ".jsx", b + "/index.js"]) if (fs.existsSync(c) && fs.statSync(c).isFile()) return c; return null; }
