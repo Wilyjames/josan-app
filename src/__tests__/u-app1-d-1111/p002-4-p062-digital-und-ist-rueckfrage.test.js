@@ -42,7 +42,7 @@ describe("u-app1-d · TRANCHÉ P062 — saveIst demande avant d'enregistrer une 
     expect(fragen.length).toBe(1);
     expect(fragen[0].text).toBe(istRueckfrage(tag, "15:00", "07:00"));
     expect(fragen[0].okLabel).toBe("So speichern");
-    expect(r).toBe(undefined);
+    expect(r).toBe(false);   // AUDIT2-1113 PATCH-A2-ma-19 (OUI M1 08:29Z) : « non » → saveIst le dit (false) ; rien n'est enregistré (les attentes ci-dessus)
   });
   it("« So speichern » : la saisie continue (l'app ne bloque pas)", async () => {
     expect((await saveIst(tag, "15:00", "07:00", true)).r).toBe("weiter");
