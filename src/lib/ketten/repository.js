@@ -209,9 +209,7 @@ export const KETTEN_REFUS = Object.freeze({
   ohne_ziel: "Ohne Akte oder Baustelle wird keine Audit-Probe vorbereitet.",
   ohne_ersatz: "Ohne benannten Ersatz wird keine Kette geöffnet.", ohne_objekt: "Ohne die Frist, um die es geht, wird keine Kette geöffnet.",   // SMART CH8
   ohne_grund: "Ohne Grund wird nichts zurückgenommen.",
-  schon_abgebrochen: "Diese Kette ist schon abgebrochen.",
-  // FAUTE-A2-partiels-01 (audit 13.11) : une étape est partie — le remplaçant ne change plus, et cela se DIT.
-  ersatz_gesperrt: "Der Ersatz ist schon eingeplant — ein anderer Ersatz geht erst, wenn Schritt 1 zurückgezogen ist.",
+  schon_abgebrochen: "Diese Kette ist schon abgebrochen.", ersatz_gesperrt: "Der Ersatz ist schon eingeplant — ein anderer Ersatz geht erst, wenn Schritt 1 zurückgezogen ist.",   // FAUTE-A2-partiels-01 (audit 13.11) : une étape est partie — le remplaçant ne change plus, et cela se DIT
 });
 const kRefus = (code, extra) => ({ refus: { code, text: KETTEN_REFUS[code], ...(extra || null) } });
 
@@ -690,11 +688,7 @@ const _kettenRoh = {
     // Le contexte ne se réécrit que tant que RIEN n'est parti. Changer le
     // remplaçant d'un dossier dont le plan est déjà écrit ferait croire que la
     // personne au plan est l'autre.
-    const angefangen = !!da && nurListe(da.schritte).some((s) => s.stand !== "offen" && s.stand !== "zu_genehmigen");
-    // FAUTE-A2-partiels-01 (audit 13.11) : un AUTRE remplaçant sur un dossier commencé rendait `unveraendert`
-    // sans un mot — le Dispo croyait l'autre personne prévue. kette.js:345 : « il refuse le changement ».
-    if (angefangen && !ende && txt(ktx.ersatz) && txt((da.kontext || {}).ersatz)
-      && txt(da.kontext.ersatz).toLowerCase() !== txt(ktx.ersatz).toLowerCase()) return kRefus("ersatz_gesperrt", { ersatz: txt(da.kontext.ersatz) });
+    const angefangen = !!da && nurListe(da.schritte).some((s) => s.stand !== "offen" && s.stand !== "zu_genehmigen"); if (angefangen && !ende && txt(ktx.ersatz) && txt((da.kontext || {}).ersatz) && txt(da.kontext.ersatz).toLowerCase() !== txt(ktx.ersatz).toLowerCase()) return { ...kRefus("ersatz_gesperrt", { ersatz: txt(da.kontext.ersatz) }), neu: false, geaendert: false, unveraendert: true, kette: { ...da, stand: ketteStand(da), zaehler: ketteZaehler(da) } };   // FAUTE-A2-partiels-01 (audit 13.11) : un AUTRE remplaçant sur un dossier commencé rendait `unveraendert` sans un mot (kette.js:345 « il refuse le changement ») — rien n'a changé (F47 ⑤), et le refus dit pourquoi
     // Une étape dont un effet a pu partir (un refus « blockiert » n'en est pas une).
     const effektWeg = !!da && nurListe(da.schritte).some((s) => s.stand === "erledigt" || s.stand === "fehlgeschlagen" || !!s.ergebnis);
     // F47 : un contexte gelé se COMPLÈTE, il ne se réécrit pas. Le `sid` de la

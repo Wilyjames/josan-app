@@ -222,10 +222,7 @@ function ausAntraegen(antraege, drole, jetzt) {
 
 const SONSTIGE_WORT = { tausch: "Schichttausch", vorschuss: "Vorschuss" };
 
-// FAUTE-A2-partiels-02 (audit 13.11) : `schichtRef.tag` est l'INDEX du jour (0-6, App.jsx:9388), pas une date —
-// `Date.parse("3")` tombait en 2001 et classait « Dringend ». Seule une date AAAA-MM-JJ est une échéance.
-const isoTagOderNull = (x) => (typeof x === "string" && /^\d{4}-\d{2}-\d{2}/.test(x) ? x : null);
-function ausSonstigen(antraege, drole, jetzt) {
+const isoTagOderNull = (x) => (typeof x === "string" && /^\d{4}-\d{2}-\d{2}/.test(x) ? x : null); function ausSonstigen(antraege, drole, jetzt) {   // FAUTE-A2-partiels-02 (audit 13.11) : `schichtRef.tag` est l'INDEX du jour (0-6, App.jsx:9388), pas une date — `Date.parse("3")` tombait en 2001 et classait « Dringend ». Seule une date AAAA-MM-JJ est une échéance.
   return (antraege || []).filter((a) => a && !a.geloescht && !a.deletedAt
     && !SONSTIGE_ERLEDIGT.has(clean(a.status)) && !WARTET_AUF_ANDERE.has(clean(a.status)) && kannBearbeiten(drole, a.typ))
     .map((a) => {

@@ -46,6 +46,7 @@ describe("FAUTE-A2-partiels-01 · autre remplaçant après l'étape 1", () => {
     expect(r.refus, "avant la correction : unveraendert:true, aucun refus").toBeTruthy();
     expect(r.refus.code).toBe("ersatz_gesperrt");
     expect(r.refus.text).toBeTruthy();
+    expect(r.unveraendert, "et le récit reste « rien n'a changé » (F47 ⑤)").toBe(true);
     // … et le remplaçant du dossier n'a pas changé.
     const k = (await sGet("state:ketten", [])).find((x) => x.id === ID);
     expect(k.kontext.ersatz).toBe("Adel Muster");
