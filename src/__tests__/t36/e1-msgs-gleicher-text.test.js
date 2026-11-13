@@ -12,9 +12,9 @@ const MODUL = "src/modules/mitteilungen/MsgsView.jsx";
 const FIX = new URL("./fixtures/msgs-e1.json", import.meta.url);
 // CORRECTIFS DÉCLARÉS après le déplacement (chacun sous son interrupteur AUS, chacun nommé ici mot pour mot) : E1 les
 // défait avant l'empreinte. Tout le reste du corps doit rester octet pour octet celui de la base.
-//   · A3-app-T5-03 (komm:nur_eigene_nachrichten) : `frisch` exige en plus eigeneNachricht(m,drole) — AUS : toujours vrai.
+//   · A3-app-T5-03 (komm:nur_eigene_nachrichten) : `frisch` exige en plus eigeneNachricht({from:m.from,von:m.von},drole) — AUS : toujours vrai.
 const RUECKBAU = [
-  ['const frisch=mine&&eigeneNachricht(m,drole)&&(new Date()-new Date(m.ts))<30*60000;   /* A3-app-T5-03 : sous komm:nur_eigene_nachrichten="an", seul l\'auteur ; AUS = comme avant */',
+  ['const frisch=mine&&eigeneNachricht({from:m.from,von:m.von},drole)&&(new Date()-new Date(m.ts))<30*60000;   /* A3-app-T5-03 : sous komm:nur_eigene_nachrichten="an", seul l\'auteur ; AUS = comme avant */',
    "const frisch=mine&&(new Date()-new Date(m.ts))<30*60000;", "eigeneNachricht"],
 ];
 const roh = analyse("MsgsView", MODUL);

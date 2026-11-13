@@ -32,7 +32,7 @@ describe("A3-app-T5-03 · seul l'auteur édite ou efface son message", () => {
   });
   it("l'écran passe par la garde (une seule ligne : `frisch`), et l'envoi écrit le même auteur", () => {
     const src = readFileSync(new URL("../../modules/mitteilungen/MsgsView.jsx", import.meta.url), "utf8");
-    expect(src).toContain("const frisch=mine&&eigeneNachricht(m,drole)&&(new Date()-new Date(m.ts))<30*60000;");
+    expect(src).toContain("const frisch=mine&&eigeneNachricht({from:m.from,von:m.von},drole)&&(new Date()-new Date(m.ts))<30*60000;");
     expect(src).toContain('von:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Disposition"');
     expect(readFileSync(new URL("../../../docs/schalter/komm-nur-eigene-nachrichten.md", import.meta.url), "utf8")).toContain("komm:nur_eigene_nachrichten");
   });
