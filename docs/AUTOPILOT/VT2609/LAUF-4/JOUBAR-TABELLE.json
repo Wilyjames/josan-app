@@ -7,14 +7,14 @@
   "wintertage": 7
  },
  "hinweis": "sans --banc-anker, les ancres ne sont pas confrontées : elles se mesurent à l'écran",
- "gemessenAm": "2026-11-13T09:31:03.995Z",
- "kopf": "f76f1b17cad5c8c575b4794ff3a75937f6a8fc46",
+ "gemessenAm": "2026-11-13T13:40:01.007Z",
+ "kopf": "0de814f4ba9c800229db6c4d80e0af94b0af2b5a",
  "sockel": "71d168f346bc7d7fcc036f99ee8a46e85d37535b",
- "ligneEtat": "5425 des 7936 gestes jouables, 68,4 %, socle 71d168f346bc7d7fcc036f99ee8a46e85d37535b",
+ "ligneEtat": "5428 des 7939 gestes jouables, 68,4 %, socle 71d168f346bc7d7fcc036f99ee8a46e85d37535b",
  "synthese": {
-  "text": "jouables 5425/7936 (68,4 %), à blanc 563 de plus (recette à écrire), écartés 1142, fautifs 1369, fautes de schéma 0, fautes d'ordre 0, sur 28 jours",
-  "gesamt": 7936,
-  "spielbar": 5425,
+  "text": "jouables 5428/7939 (68,4 %), à blanc 563 de plus (recette à écrire), écartés 1142, fautifs 1369, fautes de schéma 0, fautes d'ordre 0, sur 28 jours",
+  "gesamt": 7939,
+  "spielbar": 5428,
   "prozent": 68.4,
   "nurTrocken": 563,
   "ausgeschlossen": 1142,
@@ -24,7 +24,7 @@
   "tageGesamt": 28,
   "tageFertig": 12,
   "tageLeer": 0,
-  "gestenGelesen": 7936,
+  "gestenGelesen": 7939,
   "ursachen": {
    "aucune recette": 905,
    "essai interdit sans ancre": 308,
@@ -1071,8 +1071,8 @@
     "ursachen": {}
    },
    "kontrolle": {
-    "gesamt": 3812,
-    "spielbar": 2072,
+    "gesamt": 3815,
+    "spielbar": 2075,
     "ausgeschlossen": 396,
     "fehlerhaft": 1344,
     "nurTrocken": 562,
@@ -1450,8 +1450,8 @@
   },
   {
    "tag": "2026-11-27",
-   "gesamt": 562,
-   "spielbar": 368,
+   "gesamt": 563,
+   "spielbar": 369,
    "ausgeschlossen": 112,
    "fehlerhaft": 82,
    "nurTrocken": 29,
@@ -1488,8 +1488,8 @@
      "ursachen": {}
     },
     "kontrolle": {
-     "gesamt": 253,
-     "spielbar": 146,
+     "gesamt": 254,
+     "spielbar": 147,
      "ausgeschlossen": 29,
      "fehlerhaft": 78,
      "nurTrocken": 29,
@@ -1830,8 +1830,8 @@
   },
   {
    "tag": "2026-12-03",
-   "gesamt": 514,
-   "spielbar": 449,
+   "gesamt": 516,
+   "spielbar": 451,
    "ausgeschlossen": 10,
    "fehlerhaft": 55,
    "nurTrocken": 4,
@@ -1862,8 +1862,8 @@
      "ursachen": {}
     },
     "kontrolle": {
-     "gesamt": 300,
-     "spielbar": 235,
+     "gesamt": 302,
+     "spielbar": 237,
      "ausgeschlossen": 10,
      "fehlerhaft": 55,
      "nurTrocken": 4,

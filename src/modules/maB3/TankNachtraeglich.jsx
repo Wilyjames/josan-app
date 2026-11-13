@@ -77,7 +77,7 @@ export function TankBlattNotfall({ me, name, toast, onClose, onFertig, einreiche
       </div>
       <div className="mx-sh-f">
         <button type="button" className="mx-btn line" onClick={onClose}>{tt("Abbrechen")}</button>
-        <button type="button" className="mx-btn gold" data-a="tkNotfallSenden" disabled={busy || !!fehler} onClick={senden}>{busy ? tt("Wird gesendet …") : tt("Senden")}</button>
+        <button type="button" className="mx-btn gold" data-a="tkNotfallSenden" disabled={busy || !!fehler} title={busy ? tt("Wird gerade gesendet") : fehler ? tt(fehler) : undefined} onClick={senden}>{busy ? tt("Wird gesendet …") : tt("Senden")}</button>
       </div>
     </>
   );

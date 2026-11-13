@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-11-13T09:31:04.749Z",
+  "erzeugt": "2026-11-13T13:40:01.898Z",
   "regle": "Un écran P5 n'a pas d'adresse : le joueur arrive par sa vue hôte et ouvre son volet par ses ancres. L'ordre est celui du Drehbuch (uhr, puis nach) ; un passage réunit les lectures d'un même compte sur un même écran, et un geste qui écrit ferme tous les passages ouverts : ce qui se lit après lui est une relecture.",
   "quelle": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/, lu par scripts/v10/lauf4/ecran/leseplan.mjs",
   "anzahl": {
@@ -32179,7 +32179,7 @@
           "lesungen": [
             {
               "geste": "2026-12-03|mitarbeiter|monat-zu|zeitbefundRepository.melden#kontrolle",
-              "uhr": "2026-12-03T21:08",
+              "uhr": "2026-12-03T21:09",
               "p5": "zeiterfassung",
               "anker": "ze-praesenz-wahl",
               "wert": null,
@@ -32206,7 +32206,7 @@
           "lesungen": [
             {
               "geste": "2026-12-03|master|passage|abschlussRepository.oeffnen#kontrolle",
-              "uhr": "2026-12-03T22:49",
+              "uhr": "2026-12-03T22:51",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "lohn_monat_wieder_geoeffnet",
@@ -32233,7 +32233,7 @@
           "lesungen": [
             {
               "geste": "2026-12-03|master|passage|abschlussRepository.oeffnen#kontrolle",
-              "uhr": "2026-12-03T22:49",
+              "uhr": "2026-12-03T22:51",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "lohn_monat_wieder_geoeffnet",
@@ -32260,7 +32260,7 @@
           "lesungen": [
             {
               "geste": "2026-12-03|qm|passage|nichtkonformitaetenRepository.erklaerungZurueckziehen#kontrolle",
-              "uhr": "2026-12-03T22:52",
+              "uhr": "2026-12-03T22:54",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "nichtkonformitaet",
@@ -32287,7 +32287,7 @@
           "lesungen": [
             {
               "geste": "2026-12-03|lohn|passage|lohnRepository.konditionenZuruecknehmen#kontrolle",
-              "uhr": "2026-12-03T22:54",
+              "uhr": "2026-12-03T22:56",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "lohn_kondition",
@@ -32314,7 +32314,7 @@
           "lesungen": [
             {
               "geste": "2026-12-03|lohn|passage|lohnRepository.konditionenZuruecknehmen#kontrolle",
-              "uhr": "2026-12-03T22:54",
+              "uhr": "2026-12-03T22:56",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "lohn_kondition",

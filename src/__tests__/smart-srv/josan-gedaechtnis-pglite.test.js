@@ -7,7 +7,7 @@
 //  ② EIN : une question posée sur l'appareil A se lit sur l'appareil B du même compte,
 //     sans les phrases de la réponse ; un autre compte ne lit rien ; anon et un compte
 //     inactif sont refusés ; la table est illisible en direct ; aucun droit DELETE ;
-//  ③ plafonds et formes refusés (22023), `saetze` refusé ; `stand` périmé → 40001 ;
+//  ③ plafonds et formes refusés (22023), `saetze` refusé ; `stand` périmé → PT409 (40001 avant 432560) ;
 //  ④ fusion de deux appareils : une étoile ôtée reste ôtée ; une veille annoncée le reste ;
 //  ⑤ « Verlauf leeren » pose geleert_am, rien n'est effacé ; 90 jours ;
 //  ⑥ la migration : additive, rejouable, droits.
@@ -104,9 +104,9 @@ describe("③ formes, plafonds, stand", () => {
     expect(await code(geraet("eva").rpc("josan_gedaechtnis_schreiben", { p_art: "verlauf", p_wert: [{ text: "x", zeit: JETZT, saetze: ["y"] }], p_stand: 0, p_leeren: false }))).toBe("22023");
     expect(await code(geraet("eva").rpc("josan_gedaechtnis_schreiben", { p_art: "wachen", p_wert: [{ id: "w", art: "ln", stand: "erfunden" }], p_stand: 0, p_leeren: false }))).toBe("22023");
   });
-  it("une écriture d'après un stand périmé : 40001", async () => {
+  it("une écriture d'après un stand périmé : PT409 (et non 40001, que PostgREST 14 rejoue sans fin)", async () => {
     expect(await code(ecrire(["Was fehlt?"], 0))).toBe("ok");
-    expect(await code(ecrire(["Was fehlt?", "Wer kann?"], 0))).toBe("40001");
+    expect(await code(ecrire(["Was fehlt?", "Wer kann?"], 0))).toBe("PT409");
   });
 });
 
