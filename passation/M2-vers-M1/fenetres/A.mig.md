@@ -1,11 +1,12 @@
 # FICHE DE FENÊTRE : A.mig — réécrite à CHAQUE battement ; la dernière version fait foi
-- Mise à jour : 13.11 09:49Z — fenêtre RECRÉÉE dans le compte M1 (relève …cufy lue à 04:50Z). Coordinateur = M1.
+- Mise à jour : 13.11 09:56Z — fenêtre RECRÉÉE dans le compte M1 (relève …cufy lue à 04:50Z). Coordinateur = M1.
 - Rôle : je relis les migrations, j'écris les sondes AVANT/APRÈS et les diags, je fixe l'ordre de pose (FILE-<train>) et j'attribue les numéros (travail/NUMEROS.md). Je ne pose JAMAIS de migration : seul M1 pose. Je ne lis pas la prod en SQL.
 - Branche : a/mig-1111 @4d681cebed. Aucun commit local non poussé.
 - Bus : coord/bus-1111, adresse A.mig. Commits : git -c user.name=A.mig -c user.email=m2@bus, sans Co-Authored-By ni Claude-Session.
 - Base : prod = train 36 @ee18deeb2c.
 
 ## FAIT (preuves)
+- 09:56Z : RÈGLES M1 09:50Z/09:51Z : alerte compte (rapports 3 lignes, pas de rejeu de confort, LIBRE + ID de session sans tâche, pas de suite entière avant la prod du 37) ; E8 : `date -u` avant toute heure. Repli modèle 1 tour (Opus 4.8 ~09:47Z) signalé à M1 (…et1b).
 - 09:49Z : 432530 OUI CONFIRMÉ sur md5 592c14a6 @c35045cfbb (bkvs acké). 4 bis = NOTICE au lieu d'EXCEPTION quand repli/v_u absents (monde de banc sans S1), seul changement vs 62f4cbe8 ; vérifié sur c37v8 (0 CR, rejouable, greffe 1×, NOTICE sans erreur, anon 0). → s-maplan37 …vu9l, ba-24 …1wds, M1 …52jo. 432540 : ba-24 a confirmé la réception (…q9kl acké).
 - 09:40Z : RÈGLE M1 (10:10Z) : bancs lancés SEULEMENT via blanche.mjs ou filtre-transitif.mjs ; aucun filtre maison ; p033 ABSENT au `vitest list` avant tout lancement ; 2e incident = arrêt de la fenêtre.
 - 09:37Z : 432540 OUI FINAL (edb334ce @124cebf467, condition remplie) → s-droits37 …3a3y, ba-24 …019o, M1 …01dk ; NUMEROS mis à jour. Tête 37 c499ae7dcf (reverts T33, A2-ma-07 : 0 migration) = v8. LEÇON : bus.mjs ecrire échoue si l'arbre du bus est sale → commiter AVANT ecrire.
