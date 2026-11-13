@@ -1420,8 +1420,7 @@ export function zuschlagBasisAm(sd,maId,datum,satz){
  *  d'avant, sur `brut` minutes. */
 export function gelebteMinuten(base,a,b0,brut,versatz){   // ZF-01 (06.11.2026) : `versatz` — l Ist commence au jour VÉCU (±1 jour du plan, `istTagVersatz`) ; sans lui, rien ne bouge
   const vt=versatz===1||versatz===-1?versatz:0;   // 05.11.2026 · D19-G1 (Lohn-Monatswechsel 2,8 s) : gemerkt je (Instant, a, b0, brut) — die AZK-Kette fragt dieselbe Schicht dutzendfach ; `d` ist EIN Datum je Kalendertag (gelesen werden nur getDay/isoDay), nur gelesen, nie verändert
-  const uhr=uhrzeitStattGelebt(base);   // 11.11.2026 · ENTSCHEID (C) : ab 01.10.2026 die Minuten der UHR (die Lesung ohne Datum, Tag des Kalenders) — wie netMinutes
-  const k=base instanceof Date&&!isNaN(base)?base.getTime()+"|"+a+"|"+b0+"|"+brut+(vt?"|"+vt:"")+(uhr?"|u":""):null;const alt=k!=null?GELEBT_MERK.get(k):undefined;if(alt)return alt;const out=[];const merk=()=>{if(k!=null){if(GELEBT_MERK.size>=2000)GELEBT_MERK.clear();GELEBT_MERK.set(k,out);}return out;};
+  const uhr=uhrzeitStattGelebt(base); const k=base instanceof Date&&!isNaN(base)?base.getTime()+"|"+a+"|"+b0+"|"+brut+(vt?"|"+vt:"")+(uhr?"|u":""):null;const alt=k!=null?GELEBT_MERK.get(k):undefined;if(alt)return alt;const out=[];const merk=()=>{if(k!=null){if(GELEBT_MERK.size>=2000)GELEBT_MERK.clear();GELEBT_MERK.set(k,out);}return out;};   // 11.11.2026 · ENTSCHEID (C) : ab 01.10.2026 die Minuten der UHR (die Lesung ohne Datum, Tag des Kalenders) — wie netMinutes
   const von=base&&!uhr?minutenSeitBasis(base,vt,a):null;
   const bis=base&&!uhr?minutenSeitBasis(base,vt+(b0<=a?1:0),b0):null;
   if(von==null||bis==null||bis<=von){let dk=null,dd=null;
@@ -1495,6 +1494,12 @@ export const MINDEST_PFLICHT_AB = "2026-10-22";
 var SCHICHT_PAUSEN_SD, PAUSE_MODELL_AB_SD, UHRZEIT_AB_SD;   // UHRZEIT_AB_SD : 11.11.2026 · ENTSCHEID (C), `sd.uhrzeitStattGelebtAb` (normSd setzt ihn, mitPausenregelAb stellt ihn wieder her)
 export function setSchichtmodellPausen(sd){SCHICHT_PAUSEN_SD=sd&&sd.schichtPausen?schichtPausenTafel(sd):null;PAUSE_MODELL_AB_SD=sd&&(sd.pauseSchichtmodellAb||sd.lnAbgleichAb)?lnOptAb(sd,"pauseSchichtmodellAb"):null;UHRZEIT_AB_SD=sd&&(sd.uhrzeitStattGelebtAb||sd.lnAbgleichAb)?{uhrzeitStattGelebtAb:sd.uhrzeitStattGelebtAb,lnAbgleichAb:sd.lnAbgleichAb}:null;einsatzWeltGeaendert("schichtPausen",JSON.stringify(SCHICHT_PAUSEN_SD||null)+"|"+String(PAUSE_MODELL_AB_SD)+"|"+JSON.stringify(UHRZEIT_AB_SD||null));}
 export function schichtmodellZustand(z){if(z===undefined)return[SCHICHT_PAUSEN_SD,PAUSE_MODELL_AB_SD,UHRZEIT_AB_SD];SCHICHT_PAUSEN_SD=z[0];PAUSE_MODELL_AB_SD=z[1];UHRZEIT_AB_SD=z[2];einsatzWeltGeaendert("schichtPausen",JSON.stringify(SCHICHT_PAUSEN_SD||null)+"|"+String(PAUSE_MODELL_AB_SD)+"|"+JSON.stringify(UHRZEIT_AB_SD||null));return z;}
+export const pauseSchichtmodellAb=()=>PAUSE_MODELL_AB_SD||lnOptAb(null,"pauseSchichtmodellAb");
+function pauseFuerSchicht(von,bis,brutto,datum,quelle){
+  if(PAUSE_AUS_SCHICHTMODELL&&datum!=null&&datum!==""){const t=lnTag(datum);
+    if(t&&t>=pauseSchichtmodellAb()){const p=schichtmodellPauseMin(von,bis,{quelle,tafel:SCHICHT_PAUSEN_SD||null});if(p!=null&&p>=0&&p<brutto)return p;}}
+  return pauseMinFor(brutto,datum);}
+
 /** 11.11.2026 · ENTSCHEID DES INHABERS (C), interrupteur `lohn:entscheide_1111_uhrzeit` (AUS par défaut = le temps vécu
  *  d'aujourd'hui, partout ; docs/schalter/lohn-entscheide-1111.md) — LA NUIT DU CHANGEMENT D'HEURE SE PAIE EN HEURE D'HORLOGE, pour les
  *  Schichten à partir du 01.10.2026 (`sd.uhrzeitStattGelebtAb`, Standard lib/lnAbgleich.js#LN_OPT_FELD_STANDARD) :
@@ -1502,8 +1507,3 @@ export function schichtmodellZustand(z){if(z===undefined)return[SCHICHT_PAUSEN_S
  *  01.10.2026, rien ne bouge. Un jour illisible garde la lecture d'avant. `function` : lue par netMinutes, plus haut. */
 export function uhrzeitStattGelebtAb(){return lnOptAb(UHRZEIT_AB_SD||null,"uhrzeitStattGelebtAb");}
 function uhrzeitStattGelebt(datum){if(datum==null||datum===""||!lohnEntscheidAn(LOHN_ENTSCHEIDE_SCHALTER.uhrzeit))return false;const t=lnTag(datum);return !!t&&t>=uhrzeitStattGelebtAb();}
-export const pauseSchichtmodellAb=()=>PAUSE_MODELL_AB_SD||lnOptAb(null,"pauseSchichtmodellAb");
-function pauseFuerSchicht(von,bis,brutto,datum,quelle){
-  if(PAUSE_AUS_SCHICHTMODELL&&datum!=null&&datum!==""){const t=lnTag(datum);
-    if(t&&t>=pauseSchichtmodellAb()){const p=schichtmodellPauseMin(von,bis,{quelle,tafel:SCHICHT_PAUSEN_SD||null});if(p!=null&&p>=0&&p<brutto)return p;}}
-  return pauseMinFor(brutto,datum);}

@@ -35,9 +35,7 @@
 //  Rein : weder Magazin noch Netz. Kein Import aus lib/lohn.js (lohn.js und vertrag.js lesen diese Datei).
 // ============================================================
 import { clean, parseHM, rund2 } from "./format.js";
-import { lnTag, lnAbgleichGilt, lnOptAb, LN_OPT_AB } from "./lnAbgleich.js"; import { schalterAn as fzSchalterAn } from "../data/backendFlag.js";   // T47 : lohn:feiertag_stundengenau, lu dans app_config au moment du calcul
-import { funktionsCode, funktionsLabel } from "./funktionen.js";
-import { lohnEntscheidAn, LOHN_ENTSCHEIDE_SCHALTER } from "./lohnEntscheide1111.js";   // 11.11.2026 : die Entscheide hinter Schaltern (AUS)   // ⑧ (11.11.2026) : die Lohngruppe ist ein Code des Katalogs
+import { lnTag, lnAbgleichGilt, lnOptAb, LN_OPT_AB } from "./lnAbgleich.js"; import { schalterAn as fzSchalterAn } from "../data/backendFlag.js"; import { funktionsCode, funktionsLabel } from "./funktionen.js"; import { lohnEntscheidAn, LOHN_ENTSCHEIDE_SCHALTER } from "./lohnEntscheide1111.js";   // T47 : lohn:feiertag_stundengenau, lu dans app_config au moment du calcul   // 11.11.2026 : die Entscheide hinter Schaltern (AUS)   // ⑧ (11.11.2026) : die Lohngruppe ist ein Code des Katalogs
 
 export const LN_OPTIMIERUNG_AB = LN_OPT_AB;
 
@@ -45,20 +43,11 @@ export const LN_OPTIMIERUNG_AB = LN_OPT_AB;
 //  09.11.2026 (abends) · ANTWORTEN PROPRIETAIRES AUF DAS QCM : ① A + je Mitarbeiter einstellbar ; ② A ; ③ B (die Pause der
 //  App bleibt — PAUSE_AUS_SCHICHTMODELL aus, der Code bleibt) ; ④ B (NZ 23–06 ohne Deckel — NZ_MAX_6H aus) ; ⑤ A ;
 //  ⑥ Werkstudent A ; ⑦ VMA Außendienst 8 € (nicht 25), global einstellbar (`sd.vmaAussendienstEur`).
-//  11.11.2026 · ENTSCHEIDE DES INHABERS (m2/lohn-entscheide-1111) — eigene Stichtage je Regel (lib/lnAbgleich.js#LN_OPT_FELD_STANDARD) :
-//  ① vortragen ab 01.09.2026 · ④ nur der 6-h-Deckel (NZ_DECKEL_6H) ab 01.10.2026 · ⑥ ab 01.10.2026 · ⑦ ab 01.10.2026 ·
-//  ⑧ Lohngruppe des Vertrags ab 01.10.2026 · Zeitumstellung : Uhrzeit ab 01.10.2026 (lib/lohn.js#uhrzeitStattGelebtAb).
-//  Jeder dieser Stichtage gilt NUR mit seinem Schalter EIN (lib/lohnEntscheide1111.js, Standard AUS = die Rechnung von heute).
-//  ② ③ ⑤ bleiben beim 01.12.2026 (nicht entschieden).
 export const AZK_STANDARD_VORTRAGEN = true;
 export const AZK_MODUS_JE_MA = true;
 export const MINIJOB_REST_INS_AZK = true;
 export const PAUSE_AUS_SCHICHTMODELL = false;
 export const NZ_MAX_6H = false;
-/** 11.11.2026 · ENTSCHEID DES INHABERS (A), Schalter `lohn:entscheide_1111_nz6h` (AUS = kein Deckel, wie heute) : NZ höchstens 6 h je Schicht, ab 01.10.2026 (`sd.nachtDeckelAb`,
- *  Standard LN_OPT_FELD_STANDARD). NUR der Deckel : die Pause geht von den Nachtstunden ab wie bisher
- *  (NZ_MAX_6H bleibt aus — dessen « Pause nur nach Mitternacht » ist NICHT entschieden). */
-export const NZ_DECKEL_6H = true;
 export const FZ_GANZE_SCHICHT = true;
 export const WERKSTUDENT_OHNE_ZULAGEN = true;
 export const VMA_AUSSENDIENST_EUR = 8;
@@ -195,8 +184,7 @@ export function zuschlagStundenOpt(sd, r, base, ctx, alt) {
     const roh = ctx.mitternacht ? (ctx.m - ctx.mNach) + Math.max(0, ctx.mNach - (+ctx.pauseMin || 0)) : ctx.m;
     return Math.max(0, Math.min(+ctx.net || 0, NZ_MAX_STUNDEN * 60, roh)) / 60;
   }
-  if (r.typ === "nacht" && NZ_DECKEL_6H && lohnEntscheidAn(LOHN_ENTSCHEIDE_SCHALTER.nz6h) && lnOptGilt(sd, "nachtDeckelAb", base)) return Math.min(+alt || 0, NZ_MAX_STUNDEN);   // (A) 11.11.2026 : nur der Deckel, die Stunden (Pause inklusive) wie bisher
-  if (r.typ === "feiertag" && FZ_GANZE_SCHICHT && ctx.fensterLos && lnOptGilt(sd, "feiertagGanzeSchichtAb", base)) { if (feiertagStundengenau()) return alt;   // T47 (propriétaire, correction 12.11 12:21Z) : AN, le FZ = les heures faites pendant un jour réglé férié, coupées à minuit, la pause retirée SELON LES RÉGLAGES de l'app (`alt` de zuschlaegeFuer) ; AUS, ⑤ à l'identique
+  if (r.typ === "nacht" && NZ_DECKEL_6H && lohnEntscheidAn(LOHN_ENTSCHEIDE_SCHALTER.nz6h) && lnOptGilt(sd, "nachtDeckelAb", base)) return Math.min(+alt || 0, NZ_MAX_STUNDEN); if (r.typ === "feiertag" && FZ_GANZE_SCHICHT && ctx.fensterLos && lnOptGilt(sd, "feiertagGanzeSchichtAb", base)) { if (feiertagStundengenau()) return alt;   // (A) 11.11.2026 : nur der Deckel, die Stunden (Pause inklusive) wie bisher   // T47 (propriétaire, correction 12.11 12:21Z) : AN, le FZ = les heures faites pendant un jour réglé férié, coupées à minuit, la pause retirée SELON LES RÉGLAGES de l'app (`alt` de zuschlaegeFuer) ; AUS, ⑤ à l'identique
     return ctx.fey && ctx.startTag && ctx.fey.has(ctx.startTag) ? Math.max(0, +ctx.net || 0) / 60 : 0;
   }
   return alt;
@@ -368,3 +356,13 @@ export function lohngruppeZeile(sd, ma, funktion, code, datum) {
   const c = funktionsCode(lg);
   return c && String(c) !== String(code || "") ? { lohngruppe: c } : {};
 }
+
+//  11.11.2026 · ENTSCHEIDE DES INHABERS (m2/lohn-entscheide-1111) — eigene Stichtage je Regel (lib/lnAbgleich.js#LN_OPT_FELD_STANDARD) :
+//  ① vortragen ab 01.09.2026 · ④ nur der 6-h-Deckel (NZ_DECKEL_6H) ab 01.10.2026 · ⑥ ab 01.10.2026 · ⑦ ab 01.10.2026 ·
+//  ⑧ Lohngruppe des Vertrags ab 01.10.2026 · Zeitumstellung : Uhrzeit ab 01.10.2026 (lib/lohn.js#uhrzeitStattGelebtAb).
+//  Jeder dieser Stichtage gilt NUR mit seinem Schalter EIN (lib/lohnEntscheide1111.js, Standard AUS = die Rechnung von heute).
+//  ② ③ ⑤ bleiben beim 01.12.2026 (nicht entschieden).
+/** 11.11.2026 · ENTSCHEID DES INHABERS (A), Schalter `lohn:entscheide_1111_nz6h` (AUS = kein Deckel, wie heute) : NZ höchstens 6 h je Schicht, ab 01.10.2026 (`sd.nachtDeckelAb`,
+ *  Standard LN_OPT_FELD_STANDARD). NUR der Deckel : die Pause geht von den Nachtstunden ab wie bisher
+ *  (NZ_MAX_6H bleibt aus — dessen « Pause nur nach Mitternacht » ist NICHT entschieden). */
+export const NZ_DECKEL_6H = true;
