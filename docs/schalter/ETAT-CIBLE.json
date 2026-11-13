@@ -1121,6 +1121,15 @@
    "valeur_ein": "an",
    "fiche": "docs/schalter/verlauf-lohn-verdeckt.md",
    "migration": "20261112431350_m2_verlauf_lohn_verdeckt.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "verlauf:antraege_wie_bildschirm",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/verlauf-antraege-wie-bildschirm.md",
+   "migration": "20261112418650_m2_verlauf_antraege_wie_bildschirm.sql"
   }
  ]
 }
