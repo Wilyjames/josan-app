@@ -30,3 +30,5 @@ W10 n'est PAS en prod. Le message de M2 « W10 au 35 » (…87cw) est faux. W10-
 | M3-L12 | koepfe-p1 (sans porteur) | P1 seulement. P2 n'a jamais été accepté (DECISIONS 05:10Z) | EN PROD |
 
 Règles : REGLES.md, PROCEDURES.md (4 bis) et TRAIN37-COMMUN.md. Tous les modèles sont claude-opus-5-5. Bancs navigateur : seulement M2.nav37.
+
+- 06:34Z M1 : C2-antraege EN PROD (182-187). Classe C : C1 à C5 allumés. C6 attend la preuve s-lohn04 et le wagon É1.
