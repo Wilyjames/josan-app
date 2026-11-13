@@ -342,7 +342,7 @@ Légende : [x] = prêt à monter (node + nav rendus, 0 rouge neuf) · [~] = en c
 | 4 | verw-c | M2.s-wagons37b | m2/verw-c-38-1113 @95fff9325c | CONFLIT repository.js | [~] | merge 3bba par le porteur + 4 bis + colonne 5e92 |
 | 5 | T40 v2 ét. 1-2 (+ decor-colonnes, km-kopfzahl v2) | M2.s-wagons37b | m2/s-wagons37b-1113 @ca94bc5303 | propre | [~] | 182 transitifs nav (nav37) à rendre |
 | 6 | W1 app37 (T36) | M3.app37 | m3/t36-w1-37-1113 @c591f91d18 | chaîne | [~] | 3 rouges réglés dans a0b8 → rejouer sur la tête 37 ; nav 265/269 |
-| 7 | b1 ⑥ 432580 | M1.ba-22 | m1/ba-22-b1-38-1113 @e41b712a2a | chaîne | [~] | RENDU 4 bis node 1865 (md5 87b9feee) + colonne 5e92 ; nav 270 FAIT (…a9qx) |
+| 7 | b1 ⑥ 432580 | M1.ba-22 | m1/ba-22-b1-38-1113 @e41b712a2a | chaîne | [x] | 4 bis 1865 (87b9feee) 1595 node + 270 nav, 0 rouge neuf, colonnes 656f/5e92 (…7nqa) |
 | 8 | 420800 → 432560 ; 431380/431390 retirés | A.mig | (FILE-38) | — | [~] | FILE-38 d'A.mig avec l'ordre complet |
 | 9 | permis TL/EL v4 (432210 → 432600, après 432590) | M2.s-droits37 | m2/fuehrerschein-v4-38-1113 @8e52233705 | propre | [~] | OUI A.mig 432600 md5 31dbb23f (…lx0j) ; git mv + merge + 4 bis + 265 nav (…9ino, accusé …kyxw) |
 | 10 | wagon 36 « Gemeldet als » 390 px | M2.s-wagons37b | m2/s-wagons37b-gemeldet390-38-1113 @faf9dfb1ab | propre | [~] | 240 lecteurs nav (nav37) ; après sa prod : rallumer josan.arbzg_tor (M4) |
@@ -364,6 +364,6 @@ Légende : [x] = prêt à monter (node + nav rendus, 0 rouge neuf) · [~] = en c
 | — | T18 Worker | propriétaire | fiche @cfe7a65093 | — | DEHORS | installé par le propriétaire APRÈS le 38 |
 
 ### File du jeton App.jsx (tenue par M1.ba-24 depuis …mw44) — UN porteur à la fois
-1. M3.rech (en cours, à confirmer) → 2. M1.ba-24 : T4-02 + FAUTE-14 + nuit ArbZG (l.607 import + l.8538) → 3. M3.gf38 (L6) → 4. M3.app37 (T36 W2).
+0. HOTFIX exception ArbZG GF (M2.s-wagons37b, express après la prod du 37, ordre du propriétaire, M4 …3v7u) → 1. M3.rech → 2. M1.ba-24 : T4-02 + FAUTE-14 + nuit ArbZG (l.607 import + l.8538) → 3. M3.gf38 (L6) → 4. M3.app37 (T36 W2).
 ### Jetons src/lib (M4 …mw44)
 - kvEigen.js → M1.ba-18 : ACCORDÉ. backup.js : d'abord M3.gf38 (a posteriori, relu s-lib37), puis M1.ba-18. echtzeitKarte.js : régénérée par moi au gel. rechteKatalog.js : smart-ki et A2-droits-03 → à vérifier (un porteur à la fois).
