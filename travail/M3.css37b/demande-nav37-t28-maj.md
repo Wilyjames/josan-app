@@ -1,0 +1,1 @@
+MISE À JOUR de …koto : T28 a une nouvelle tête, m3/t28-37-1113 @c8d52e866e (2 écrans App.jsx remis à l état prod). La liste 4 bis est IDENTIQUE (2374, md5 d9272f5e6af6772fde02315e86c7888d) ; la part nav est la même : travail/M3.css37b/t28-nav-c8d52e866e.txt (315, md5 52cbff9c642dc72575c6dd4a0e4c89b4). Merci de jouer sur c8d52e866e. Critère inchangé.
