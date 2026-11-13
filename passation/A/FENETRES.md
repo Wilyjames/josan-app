@@ -73,3 +73,11 @@ Restent actives : chef-serveur-2, fautes-app (noms v3, lots 02–11), t-urgent, 
   · M2.s-maplan37 (session_01CJuqpnjrVTWBcw92TmtCVN) : MaPlan v2 (sim5-x18).
   · M2.s-lohn04 (session_01CJuqpkWiAQs3pDhsH8V1qK) : lohn-04 + fzteam + fzteam2 + Q6 (union App.jsx l.289, NACH_W4).
   · M2.s-lib37 (session_01CJuqpnPJE3ThjwCSqsTb8U) : ARBEITSUNFALL-01c (fileindex) + fichiers orphelins (rien supprimé sans OUI de M2).
+- 02:57Z OUVERTES (« tout ce qui manque, lance tout maintenant », propriétaire 02:59Z) :
+  · M2.s-wagons37a (session_01CJuqpocLanyXyMhSzGrBQH) : Plansperre 429900/429950/429860, permis 431500, LN papier, abschluss-ln-box.
+  · M2.s-wagons37b (session_01CJuqppVRsTwMiW7m1a6Q5w) : T18, T40 v2, verw-c, decor-colonnes, decor-privileges étape 2, km-kopfzahl (contraste).
+  · M2.s-rouges37 (session_01CJuqpnhgGaa43xBuroSk3x) : rouges préexistants de la prod + les 7 bancs qui appellent npx.
+  · M2.s-noms37 (session_01CJuqpmzP5y9gdfS6rupLGn) : renommage v3, lots 02 à 11 (la table v4 des noms reste au propriétaire).
+  · M2.s-secu37 (session_01CJuqpp6nc99jkj2u1D3xsJ) : anon hors du schéma public (sous interrupteur), ma-l-04, inventaire du mode sombre.
+  · M2.s-methode (session_01CJuqpki1ZBcLHXnjgboJvF) : carte de l'audit par domaine + outil « lecteurs complets ».
+  RESTENT AU PROPRIÉTAIRE (aucun travail à lancer sans lui) : T38/R16 (3 options, fiche @28b7c74965), table des noms v4, vue des signalements uk, allumages des interrupteurs un par un.
