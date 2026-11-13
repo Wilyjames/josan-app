@@ -105,7 +105,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
     if (u && u.unter) { setUnter(u.unter); return setAnsicht("unter"); }
     if (u) return setAnsicht(u.ansicht);
     if (z.art === "dispo") return setAnsicht("dispo");   // M4 : le fil MA ↔ Dispo (sendDispo de prod)
-    if (z.art === "abt") { setAktiv({ art: "abteilung", konvId: z.konvId, abteilung: { id: z.schluessel, label: z.titel }, archiviert: !!z.archiviert }); return setAnsicht("fil"); }
+    if (z.art === "abt") { setAktiv({ art: "abteilung", konvId: z.konvId, abteilung: { id: z.schluessel, label: z.titel }, archiviert: false }); return setAnsicht("fil"); }   // AUDIT2-1113 A2-ma-11 : un fil d'Abteilung classé par le bureau s'écrit encore (chat/logic.js konvArchiviert : null pour une Abteilung ; senden le rouvre)
     if (z.art === "bau") {
       // R7 : le fil d'une Baustelle s'ouvre par schichtKonvId (en mode tables, l'id logique ne désigne aucune conversation)
       // FIX-TEAM 09.11 : l'id du fil vient de z.konvId (la ligne porte id « bau:… ») ; le titre de la ligne pour le héros

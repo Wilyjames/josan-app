@@ -144,7 +144,7 @@ const rangVon = (z) => { const i = STELLEN_REIHE.indexOf(z.schluessel); return i
 /** L'annuaire « Abteilungen » (ordre de Wilfrid) : la Disposition puis TOUTES les Abteilungen qu'il peut contacter, même sans message,
  *  dans l'ordre des services (STELLEN_REIHE). Pur : une sélection des lignes de chatsZeilen. */
 export function verzeichnisZeilen(zeilen = []) {
-  const v = (zeilen || []).filter((z) => z && !z.archiviert && (z.art === "abt" || z.art === "dispo"));
+  const v = (zeilen || []).filter((z) => z && (z.art === "abt" || (z.art === "dispo" && !z.archiviert)));   // AUDIT2-1113 A2-ma-11 : une Abteilung reste joignable même si le bureau a classé le fil
   return v.sort((x, y) => (x.art === "dispo" ? -1 : y.art === "dispo" ? 1 : rangVon(x) - rangVon(y) || x.titel.localeCompare(y.titel)));
 }
 

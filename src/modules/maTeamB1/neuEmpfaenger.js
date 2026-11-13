@@ -4,6 +4,6 @@
 const SEKTIONEN = [["Meine Baustellen", (z) => z.art === "bau"], ["Disposition", (z) => z.art === "dispo"],
   ["Abteilungen", (z) => z.art === "abt"], ["Gruppen", (z) => z.art === "gruppe"]];
 export function neuEmpfaenger(zeilen = []) {
-  const offen = (zeilen || []).filter((z) => z && !z.archiviert);
+  const offen = (zeilen || []).filter((z) => z && (!z.archiviert || z.art === "abt"));   // AUDIT2-1113 A2-ma-11 : idem « Abteilungen »
   return SEKTIONEN.map(([titel, pass]) => ({ titel, zeilen: offen.filter(pass) })).filter((s) => s.zeilen.length);
 }
