@@ -37,6 +37,7 @@ const warten = (ms) => new Promise((r) => { setTimeout(r, ms); });
 
 let server, browser, db, APP, rest, MA = null, SCHICHT = null, BAUSTELLE = "", TAG = 0;
 const fremd = [];
+const seitenFehler = [];   // page.on("pageerror") : une ReferenceError au rendu remplaçait toute la page Stammdaten (@39de7211fe)
 const befund = [];
 const admin = async (text, p) => { await db.exec("reset role"); await db.query("select set_config('request.jwt.claims', '', false)"); return (await db.query(text, p)).rows; };
 
@@ -91,7 +92,7 @@ beforeAll(async () => {
 }, 900000);
 afterAll(async () => {
   if (browser) await browser.close(); if (server) server.close(); if (db) await db.close();
-  if (DIR) fs.writeFileSync(path.join(DIR, "arbzg-regelung-befund.json"), JSON.stringify({ nachher: NACHHER, befund, fremd }, null, 2));
+  if (DIR) fs.writeFileSync(path.join(DIR, "arbzg-regelung-befund.json"), JSON.stringify({ nachher: NACHHER, befund, fremd, seitenFehler }, null, 2));
 });
 
 async function angemeldet(drole, viewport, theme) {
@@ -112,6 +113,7 @@ async function angemeldet(drole, viewport, theme) {
     return route.fulfill({ status: a.status, headers: { "content-type": "application/json", "access-control-allow-origin": "*", ...(a.headers || {}) }, body: a.body });
   });
   const page = await ctx.newPage();
+  page.on("pageerror", (e) => seitenFehler.push({ drole, fehler: String(e && e.message || e).slice(0, 300) }));
   const konto = KONTEN.find((k) => k.drole === drole);
   await page.goto(APP + "/", { waitUntil: "domcontentloaded" });
   await page.waitForSelector("input[type=email]", { timeout: 120000 });
@@ -194,6 +196,7 @@ describe("hotfix Arbeitszeitregelung 13.11 — rendu (plan et Stammdaten)", () =
         const sek = page.locator('[data-anker="stammdaten.arbzg_regelung"]');
         if (await sek.count()) { await sek.first().scrollIntoViewIfNeeded().catch(() => {}); await warten(800); }
         expect(await bild(page, k(4, rolle), breite, theme)).toBeLessThanOrEqual(breite);
+        expect(await page.locator("text=Dieser Bereich konnte nicht geladen werden").count()).toBe(0);
         if (NACHHER) {
           if (rolle === "einsatzleiter") { expect(await sek.count()).toBe(0); return; }
           expect(await sek.count()).toBe(1);
@@ -211,6 +214,10 @@ describe("hotfix Arbeitszeitregelung 13.11 — rendu (plan et Stammdaten)", () =
       } finally { await schalter(null); await ctx.close(); }
     }, 600000);
   }
+
+  it("aucune erreur de page (pageerror)", () => {
+    expect(seitenFehler).toEqual([]);
+  });
 
   it("aucune requête hors de l'app et du double", () => {
     expect(fremd).toEqual([]);

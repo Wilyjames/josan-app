@@ -55,8 +55,20 @@ describe("hotfix 13.11 · écran Arbeitszeitregelung", () => {
 
   it("④ Stammdaten : la section n'existe que sous le droit sonder.arbzg_regelung (App.jsx, au-dessus des Stammdaten ; StammdatenSchirm inchangé)", () => {
     const app = R("src/legacy/App.jsx");
-    expect(app).toMatch(/\{view==="stamm"&&arbzgRegelungRecht\("sonder\.arbzg_regelung",drole\)&&<Sec anker="stammdaten\.arbzg_regelung"[^>]*t=\{ARBZG_REGELUNG_TEXT\.titel\}[^>]*><ArbzgRegelungSchalter toast=\{toast\}\/><\/Sec>\}\{view==="stamm"&&<Stammdaten /);
+    expect(app).toMatch(/\{view==="stamm"&&arbzgRegelungRecht\("sonder\.arbzg_regelung",drole\)&&<Sec anker="stammdaten\.arbzg_regelung"[^>]*t=\{ARBZG_REGELUNG_TEXT\.titel\}[^>]*><ArbzgRegelungSchalter toast=\{props\.toast\}\/><\/Sec>\}\{view==="stamm"&&<Stammdaten /);
     expect(app).toMatch(/import \{ hatRecht as arbzgRegelungRecht \} from "\.\.\/lib\/rechte\.js";/);
     expect(R("src/modules/stammdaten/StammdatenSchirm.jsx")).not.toMatch(/arbzg_regelung/);
+  });
+  it("⑤ App.jsx · Dispo : la section n'utilise que des noms qui existent (Stammdaten plantait : `toast` nu, ReferenceError)", () => {
+    const app = R("src/legacy/App.jsx");
+    const a = app.indexOf("function Dispo(props){");
+    const b = app.indexOf("\nfunction ", a + 10);
+    const dispo = app.slice(a, b > a ? b : undefined);
+    expect(a).toBeGreaterThan(0);
+    //  Dispo ne déclare pas `toast` : il le lit dans props. Un `toast={toast}` y lance une ReferenceError au rendu,
+    //  et la frontière d'erreur remplace TOUTE la page Stammdaten (vu par nav37b @39de7211fe, chefin et master).
+    expect(/(?:const|let|var)\s*(?:\{[^}]*\btoast\b[^}]*\}|\btoast\b)\s*=/.test(dispo)).toBe(false);
+    expect(dispo).not.toMatch(/toast=\{toast\}/);
+    expect(dispo).toMatch(/<ArbzgRegelungSchalter toast=\{props\.toast\}\/>/);
   });
 });
