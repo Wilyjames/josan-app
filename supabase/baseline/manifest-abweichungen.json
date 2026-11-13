@@ -865,6 +865,9 @@
     ],
     "20261113432450": [
       "koerper:notification_upsert(p_empfaenger uuid, p_typ text, p_prioritaet notification_prioritaet, p_titel text, p_text text, p_ziel jsonb, p_quelle_id text, p_absender uuid, p_vor_start boolean)"
+    ],
+    "20261113432460": [
+      "koerper:uk_fristen_glocken(p_heute date)"
     ]
   },
   "jamais": {
