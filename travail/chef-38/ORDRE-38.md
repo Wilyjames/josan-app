@@ -309,3 +309,7 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 
 ## Mise à jour 13:46Z — tête candidate du 37 @0028fc5edb (e40a + FAKTEN idempotenz wocheArchivieren, docs ; prod du 37 visée ~15:05Z)
 - 39 têtes en merge à blanc : 37 inchangées. Changent (fichiers GÉNÉRÉS seulement, régénérés au gel) : a2-durch @427a1caba3 (+ WORTLAUT-ABDECKUNG.md), T36 W1 @c591f91d18 (+ WORTLAUT-ABDECKUNG.md, LIENS-LAUF-4.json).
+
+## Mise à jour 13:48Z (base @0028fc5edb)
+- 19 · T36 W1 @c591f91d18 : nav37b rejoue ses 3 rouges sur e40a (…qhhw) → ROUGES aussi : ils viennent de la tête du 37, pas de W1. M3.app37 (…zu5t) : 0 rouge neuf, nav 265/269, « prêt pour le 38 ». ⚠ Règle 13:38Z : un rouge n'est préexistant que s'il est rouge, même message, sur la PROD 5e92b454df. Ces 3 rouges sont des rouges du 37 candidat (kontrollen ② bis réglé dans 0028 par les FAKTEN ; css-contraste abri.mjs absent ; A2-ma-07 photo, wagon reverté au 37 et revenu au 38 par @a16508cf87) → à faire trancher : W1 monte-t-il avec eux ? Question M1.
+- 36 · gemeldet390 : tête @faf9dfb1ab = refonte (src/styles/refonte/dispo.js, +13) + 1 ligne REMPLACÉE dans src/styles.js (.nwahl-refus : min-width:0 ; max-width:min(22rem,80vw,calc(100vw - 118px))), 21440 → 21440 lignes, jeton S1. Merge à blanc PROPRE sur 0028. Bancs en cours (AUS et EIN).
