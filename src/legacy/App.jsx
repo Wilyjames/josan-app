@@ -124,7 +124,7 @@ import OfflineLeiste from "../components/OfflineLeiste.jsx"; import * as ausstan
 // qui redeclare un nom NE SE PARSE PAS. App.jsx etait casse sur v2-socle, le
 // lint le disait en un mot et aucun banc ne le lisait.
 import SitzungsWache from "../components/SitzungsWache.jsx";
-import { expiredCerts, arbzgMap, kandidatenBefund, qualisMitDokumenten } from "../lib/planungsAssistent.js";
+import { expiredCerts, kandidatenBefund, qualisMitDokumenten } from "../lib/planungsAssistent.js"; import { arbzgMapGeregelt as arbzgMap, beifahrerPlanQuelleGeregelt as beifahrerPlanQuelle, arbzgRegelungAn } from "../modules/assistent/arbzgRegelung.js";   // HOTFIX 13.11 : Arbeitszeitregelung AUS (planung:arbzg_streng) → aucun avertissement ArbZG (puces, conflits, Einsatzsteuerung, Assistent, Beifahrer)
 import { qualisVon, qualisMit, qualisOhne, qualisMitDatei, qualisAusLesung, QUALIS_UNGELESEN_TEXT } from "../lib/qualisStand.js";
 import { frischGelesen, kontoAktuell } from "../lib/storage.js"; import { entfernenAnkuendigen } from "../lib/schrumpfRefus.js"; import { krankIstKonflikte, krankIstDetails, krankIstZuruecksetzen } from "../modules/abwesenheit/krankIst.js"; import { useAbwesenheitsPruefer } from "../modules/abwesenheit/useAbwesenheitsPruefer.js"; const BILANZ_GEFRAGT={current:""};   /* AUD-G2 04.11.2026 : krankIst (D06-G2-009), Abwesenheits-Prüfer (D04-G2-008), garde de la photo au niveau module (D04-G2-005) */   // EXT-19 3.5.4 (Listen-Wache) : un retrait voulu s'annonce
 import { anzeigeDokumente } from "../lib/unterwegs-mappe.js"; import { nachweisSicht, qualisZumSchreiben } from "../lib/befaehigungen.js";   // Dokumente & Befähigungen (27.10.2026)
@@ -224,7 +224,7 @@ import MaSearch from "../components/MaSearch.jsx";
 // reports du Kompass gardés sur l'appareil.
 import { JosanMarke } from "../modules/smart/components/JosanBand.jsx"; import { JosanBandImTakt as JosanBand, MinutenTakt } from "../hooks/MinutenTakt.js";   /* PERF 03.11 : le tic de la minute vit dans la bande, la Lage et le bouton Josan */ import JosanKnopf from "../modules/smart/components/JosanKnopf.jsx"; import { maPastille } from "../modules/smart/maPastille.js";   /* SMART CH2 12.11 : pastille du MA, interrupteur smart.ma_pastille (AUS = zahl null comme avant) */ import LageSchirm from "../modules/smart/components/Lage.jsx"; import CockpitMetier from "../modules/cockpitMetier/CockpitMetier.jsx";   /* T34 (M3, 12.11) : le tableau de bord métier sous la Lage, derrière read_from["cockpit:metier"] AUS */ import { dispoHeute, dispoBestaetigung, dispoErledigen } from "../lib/smart/startTag.js"; const LageMitarbeiter=faul(()=>import("../modules/smart/components/LageMitarbeiter.jsx")); const KatalogSchirm=faul(()=>import("../modules/smart/components/KatalogSchirm.jsx")); import WoerterbuchSchirm from "../modules/smart/components/WoerterbuchSchirm.jsx"; import { geraeteSpeicher as smartSpeicher } from "../modules/smart/speicher.js"; const WochePruefen=faul(()=>import("../modules/einsatzsteuerung/components/WochePruefen.jsx"),{still:true}); import { zwillingWocheAn } from "../modules/einsatzsteuerung/zwillingWocheSchalter.js";   /* SMART CH9 (12.11.) : « Diese Woche prüfen » au Wochenplan, AUS smart.zwilling_woche */
 import { beifahrerFuer } from "../lib/smart/beifahrer.js"; import { bandSiebenAn, bandSiebenSaetze, bandSiebenMischen } from "../modules/smart/bandSieben.js";   /* PLAN SMART 12.11 · CH1 : la bande parle les sept dimensions (AUS smart.band_sieben) */
-import { kastenAnker, beifahrerPlanQuelle } from "../lib/smart/beifahrerPlan.js";
+import { kastenAnker } from "../lib/smart/beifahrerPlan.js";   // HOTFIX 13.11 : beifahrerPlanQuelle vient de arbzgRegelung.js (l.127)
 // 07.10.2026 · SMART v2, lot J partie 2 — les leçons de la semaine (Erfahrung)
 // pour la Lage et la bande, la Vorschau RESTREINTE du Mitarbeiter et sa bande.
 import { useErfahrungLageQuellen, baustellenDerWoche } from "../modules/erfahrung/hooks.js";
@@ -7832,7 +7832,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       p.n++;if(v.gap<p.min)p.min=v.gap;}}
   // n°321 : clé de personne des deux côtés — l'avertissement de repos ne peut
   // pas dépendre d'une espace.
-  const ruheChip=(name,weekTag,tag)=>{const r=name&&ruheJeTag[`${namensSchluessel(name)}|${weekTag}|${tag}`];if(!r)return null;
+  const ruheChip=(name,weekTag,tag)=>{if(!arbzgRegelungAn())return null;const r=name&&ruheJeTag[`${namensSchluessel(name)}|${weekTag}|${tag}`];if(!r)return null;
     return<span className="wchip" title={`${tt("Ruhezeit unter 11 h zwischen zwei Schichten")} — ${tt("Referenz ArbZG")} §5`}
       style={{background:"var(--flaeche-tief)",color:"var(--st-gefahr)"}}>⏱ {stunden(r.min)}</span>;};/* AUD-D17-007 : heures au format de-DE */
   // Leistungsnote als Chip (★, Ampel). Nur Dispo/Leitung — nie beim Mitarbeiter.

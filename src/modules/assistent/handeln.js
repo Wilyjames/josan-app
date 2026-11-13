@@ -41,6 +41,7 @@
 // ============================================================
 import { readFromKarte } from "../../data/backendFlag.js";
 import { STUFE, auftragNeu, auftragMerken, auftragSetzen, STAND } from "../../lib/assistent/auftraege.js";
+import { arbzgRegelungAn } from "./arbzgRegelung.js";   // HOTFIX 13.11 : la Arbeitszeitregelung
 
 export const HANDELN_SCHALTER = "josan.handeln";
 export const HANDELN_ART = Object.freeze({ SCHICHT: "schicht", ANTRAG: "antrag", NACHFASSEN: "nachfassen" });
@@ -110,7 +111,7 @@ export async function handelnBefehl(befehl, { tueren = null, karte = null } = {}
       const u = txt(r && r.urteil);
       pruefungen.push({ art: "arbzg", stand: u === "verweigert" ? PRUEFUNG.VERWEIGERT : (u === "frei" || u === "hinweis") ? PRUEFUNG.OK : PRUEFUNG.OFFEN,
         text: u === "verweigert" ? (txt(r && r.grund) || "Arbeitszeitgesetz: so nicht erlaubt.") : u ? "Arbeitszeitgesetz geprüft." : "Arbeitszeitgesetz: nicht bewertet." });
-    } else {
+    } else if (arbzgRegelungAn(t.arbzgSchalter || null)) {   // HOTFIX 13.11 : Arbeitszeitregelung AUS → aucune ligne ArbZG
       pruefungen.push({ art: "arbzg", stand: PRUEFUNG.OFFEN, text: "Arbeitszeitgesetz: hier nicht geprüft (die ArbZG-Tür ist aus)." });
     }
     if (typeof t[ZWILLING_TUER] === "function") {

@@ -26,6 +26,7 @@
 //  rien et rien n'est calculé.
 // ============================================================
 import { arbzgMap } from "../../lib/planungsAssistent.js";
+import { arbzgRegelungAn } from "./arbzgRegelung.js";   // HOTFIX 13.11 : Arbeitszeitregelung AUS → aucune phrase ArbZG
 import { auditKennzahlen } from "../../lib/audit/kennzahlen.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { namensSchluessel } from "../../lib/format.js";
@@ -102,6 +103,7 @@ const satz = (art, id, { anzahl = null, namen = [], drole, jetzt, filter }) => (
  *
  *  @param drole              le profil qui regarde.
  *  @param week               la semaine affichée (ArbZG) ; absente = pas de phrase ArbZG.
+ *  @param arbzgSchalter      `(cle) => bool` (bancs) ; Arbeitszeitregelung AUS = pas de phrase ArbZG.
  *  @param kennzahlenQuellen  les sources de `auditKennzahlen` que l'hôte a lues.
  *  @param anomalie           le résultat de `anomalien()`, ou `null`.
  *  @param wachen             le résultat de `wachenPruefen()`, ou `null`.
@@ -110,12 +112,12 @@ const satz = (art, id, { anzahl = null, namen = [], drole, jetzt, filter }) => (
  *           n'a PAS été mesuré).
  */
 export function vorwarnungen({ drole = null, week = null, kennzahlenQuellen = null, anomalie = null,
-  wachen = null, jetzt = null } = {}) {
+  wachen = null, jetzt = null, arbzgSchalter = null } = {}) {
   const zeit = jetzt || new Date().toISOString();
   const saetze = [];
   const opts = { drole, jetzt: zeit };
 
-  if (week && zielFuer(VORWARN_ART.ARBZG, drole)) {
+  if (week && zielFuer(VORWARN_ART.ARBZG, drole) && arbzgRegelungAn(arbzgSchalter)) {
     const karte = arbzgMap(week);
     const anzeige = {};
     for (const e of weekEinsaetze(week)) if (e && e.name) anzeige[namensSchluessel(e.name)] = e.name;

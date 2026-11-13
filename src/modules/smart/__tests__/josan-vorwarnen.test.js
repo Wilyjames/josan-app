@@ -20,6 +20,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { arbzgMap } from "../../../lib/planungsAssistent.js";
 import { anomalien } from "../../../lib/assistent/anomalien.js";
 import { wachenPruefen } from "../../../lib/assistent/veille.js";
+import { _readFromFuerBank } from "../../../data/backendFlag.js";
+//  HOTFIX 13.11 : les phrases ArbZG ne vivent que Arbeitszeitregelung AN (planung:arbzg_streng) ;
+//  ce banc les attend, il pose donc la clé. Le cas AUS : src/__tests__/hotfix-arbzg-regelung-1113.test.js.
+_readFromFuerBank({ "planung:arbzg_streng": "an" });
 
 const modul = await import("../../assistent/vorwarnen.js").catch(() => null);
 const karte = await import("../../assistent/components/JosanVorwarnung.jsx").catch(() => null);

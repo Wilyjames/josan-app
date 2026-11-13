@@ -15,7 +15,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 let KARTE = {};
-vi.mock("../../../data/backendFlag.js", () => ({ readFromKarte: () => KARTE }));
+vi.mock("../../../data/backendFlag.js", () => ({ readFromKarte: () => KARTE, schalterAn: (k) => KARTE[k] === "an" }));   // HOTFIX 13.11 : la Arbeitszeitregelung se lit par schalterAn
 const { handelnBefehl, entwurfMerken, entwurfSchliessen, PRUEFUNG, HANDELN_ART } = await import("../handeln.js");
 const { zuAuftrag } = await import("../../../lib/assistent/auftragKatalog.js");
 const { auftragAusfuehren, rueckgaengigAusfuehren } = await import("../../../lib/assistent/auftragLauf.js");
@@ -53,7 +53,7 @@ describe("① AUS", () => {
 });
 
 describe("② ③ EIN : brouillon, 0 écriture sans oui, 1 écriture et 1 retour avec oui", () => {
-  beforeEach(() => { KARTE = { "josan.handeln": "ein" }; });
+  beforeEach(() => { KARTE = { "josan.handeln": "ein", "planung:arbzg_streng": "an" }; });   // HOTFIX 13.11 : Regelung AN (la ligne ArbZG est attendue)
   it("Schicht : brouillon + ArbZG dit + Zwilling « nicht simuliert » ; oui → 1 écriture ; retour → 1 retour", async () => {
     const { t, ruf } = tueren();
     const b = await handelnBefehl(befehlVon(SCHICHT), { tueren: t });
@@ -96,7 +96,7 @@ describe("② ③ EIN : brouillon, 0 écriture sans oui, 1 écriture et 1 retour
 });
 
 describe("④ un contrôle qui refuse bloque le oui", () => {
-  beforeEach(() => { KARTE = { "josan.handeln": "ein" }; });
+  beforeEach(() => { KARTE = { "josan.handeln": "ein", "planung:arbzg_streng": "an" }; });   // HOTFIX 13.11 : Regelung AN (la ligne ArbZG est attendue)
   it("ArbZG verweigert (porte d'aperçu de l'hôte) ; destinataire inconnu ; Antrag sans date", async () => {
     const a = tueren({ arbzgVorschau: async () => ({ urteil: "verweigert", grund: "Mehr als zehn Stunden." }) });
     const b1 = await handelnBefehl(befehlVon(SCHICHT), { tueren: a.t });
@@ -113,7 +113,7 @@ describe("④ un contrôle qui refuse bloque le oui", () => {
 });
 
 describe("⑤ « wartet auf Ja » au livre des ordres", () => {
-  beforeEach(() => { KARTE = { "josan.handeln": "ein" }; });
+  beforeEach(() => { KARTE = { "josan.handeln": "ein", "planung:arbzg_streng": "an" }; });   // HOTFIX 13.11 : Regelung AN (la ligne ArbZG est attendue)
   it("le brouillon entre ouvert ; le oui le solde, le non l'écarte avec son motif", async () => {
     const sp = speicher();
     const b = await handelnBefehl(befehlVon(SCHICHT), { tueren: tueren().t });
@@ -128,7 +128,7 @@ describe("⑤ « wartet auf Ja » au livre des ordres", () => {
 });
 
 describe("⑥ l'écran", () => {
-  beforeEach(() => { KARTE = { "josan.handeln": "ein" }; });
+  beforeEach(() => { KARTE = { "josan.handeln": "ein", "planung:arbzg_streng": "an" }; });   // HOTFIX 13.11 : Regelung AN (la ligne ArbZG est attendue)
   it("brouillon et contrôles rendus ; pas de « Ja » quand c'est bloqué ; l'assistant ne lance rien de bloqué", async () => {
     const ok = await handelnBefehl(befehlVon(SCHICHT), { tueren: tueren().t });
     const h1 = renderToStaticMarkup(createElement(AuftragKarte, { befehl: ok, onJa: () => {}, onNein: () => {} }));
