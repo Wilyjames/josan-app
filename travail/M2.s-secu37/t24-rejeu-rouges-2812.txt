@@ -1,0 +1,12 @@
+wt-t24 audit-gesten-und-gardes rc=1  Tests 1 failed | 5 passed (6) | tentatives sortantes : 0
+wt-ee18 audit-gesten-und-gardes rc=1  Tests 1 failed | 5 passed (6) | tentatives sortantes : 0
+wt-t24 audit-knopf-ohne-grund rc=1  Tests 1 failed | 2 passed (3) | tentatives sortantes : 0
+wt-ee18 audit-knopf-ohne-grund rc=1  Tests 1 failed | 2 passed (3) | tentatives sortantes : 0
+wt-t24 wortlaut-532-stammdaten-fiche-pglite rc=1  Tests 1 failed | 16 passed (17) | tentatives sortantes : 0
+wt-ee18 wortlaut-532-stammdaten-fiche-pglite rc=1  Tests 1 failed | 16 passed (17) | tentatives sortantes : 0
+wt-t24 build-ohne-variablen rc=1  Tests 1 failed | 16 passed (17) | tentatives sortantes : 0
+wt-ee18 build-ohne-variablen rc=1  Tests 1 failed | 16 passed (17) | tentatives sortantes : 0
+wt-t24 sceaux-morts-aucun-de-plus rc=1  Tests 1 failed | 4 passed (5) | tentatives sortantes : 0
+wt-ee18 sceaux-morts-aucun-de-plus rc=1  Tests 1 failed | 4 passed (5) | tentatives sortantes : 0
+wt-t24 lot4-dispo-gruppe-seit-pglite rc=0  Tests 4 passed (4) | tentatives sortantes : 0
+wt-ee18 lot4-dispo-gruppe-seit-pglite rc=0  Tests 4 passed (4) | tentatives sortantes : 0

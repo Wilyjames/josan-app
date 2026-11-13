@@ -1,0 +1,43 @@
+{
+ "tete": "28120c988c",
+ "fichiers": 6290,
+ "tests": 21205,
+ "rouges": [
+  {
+   "fichier": "src/__tests__/audit-gesten-und-gardes.test.js",
+   "echecs": [
+    "③ tout champ replié sur {} ou [] est écrit quelque part"
+   ]
+  },
+  {
+   "fichier": "src/__tests__/audit-knopf-ohne-grund.test.js",
+   "echecs": [
+    "aucun bouton ne refuse pour une règle ou un état sans le dire"
+   ]
+  },
+  {
+   "fichier": "src/__tests__/wortlaut-532-stammdaten-fiche-pglite.test.js",
+   "echecs": [
+    "⑪ plus une seule fonction de la maison ne lève 40001, et les deux écrivains portent PT409"
+   ]
+  },
+  {
+   "fichier": "src/__tests__/banc-ohne-prod/build-ohne-variablen.test.js",
+   "echecs": [
+    "monde produktion, VITE_SUPABASE_URL_PRODUKTION et VITE_SUPABASE_URL vides : erreur qui les nomme"
+   ]
+  },
+  {
+   "fichier": "src/__tests__/lauf4/sceaux-morts-aucun-de-plus.test.js",
+   "echecs": [
+    "② AUCUN SCEAU MORT DE PLUS que les vingt-et-un connus"
+   ]
+  },
+  {
+   "fichier": "src/__tests__/m2-s-komm/lot4-dispo-gruppe-seit-pglite.test.js",
+   "echecs": [
+    "mesure (5000 messages, 50000 Vermerke) : la lecture partielle est au moins 2 fois plus rapide"
+   ]
+  }
+ ]
+}
