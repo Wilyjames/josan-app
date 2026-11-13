@@ -27,3 +27,5 @@
 | 20261113T111257Z-M3-M1-knm7 (gf38 L5 migration RLS Leitlinien A/B/C) | M3 | 11:13Z | 11:17Z | 11:17Z option (B) accordée | FERMÉ |
 | p5ij / s3nh / ko4n (gf38 L5 : OUI roles.js, 7 rouges inventaire 58→59, f53) | M3.gf38 | 11:30Z | 11:37Z | (1) (2) (3) donnés | FERMÉ |
 | 20261113T115504Z-M3-M1-2efs (heure+sha prod 37 ; nav37 silencieux pour rech depuis 10:08Z) | M3 | 11:55Z | 11:57Z | 11:58Z tête 37 @3d15475f77, nav37b et nav37c désignés | FERMÉ |
+| (M1→rech) incident n°1 + question « AUS select » sur 5e92 | M1 | 12:15Z | 12:17Z | attendu : réponse de rech | OUVERT |
+| RELANCE nav37c (complément paie app37), accusé avant 12:30Z sinon nav37b | M1 | 12:15Z | 12:17Z | attendu : accusé nav37c | OUVERT (12:30Z) |
