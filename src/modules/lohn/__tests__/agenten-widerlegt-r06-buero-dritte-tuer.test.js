@@ -4,7 +4,7 @@
 //
 //  POURQUOI CE BANC EXISTE. Le refus du 02.09 avait ete rendu a la LECTURE
 //  (« la surcharge n'existe nulle part dans l'app : grep ne rend que trois
-//  lecteurs »). Wilfrid n'accepte plus un verdict lu. Le rejeu du 03.09 a
+//  lecteurs »). Proprietaire n'accepte plus un verdict lu. Le rejeu du 03.09 a
 //  mesure les DEUX etages nommes par le cas — la logique `darfSchreiben` et
 //  le depot `abschlussRepository` (banc agenten-widerlegt-r05-r06 du module
 //  abschluss). Il reste une porte que PERSONNE n'a jouee et qui fige la MEME

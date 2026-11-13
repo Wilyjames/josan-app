@@ -207,7 +207,7 @@ export const istDispoLesung = (k) => /^(d:|drole:)/.test(String(k || ""));
 //  "tout le monde a lu" un texte que personne n a lu) ».
 //
 //  DEUX DOCTRINES ECRITES SEMBLAIENT S OPPOSER — ELLES NE S OPPOSENT PAS.
-//  Le depot dit depuis le 02.09 (decision de Wilfrid, les 245) et le 04.09
+//  Le depot dit depuis le 02.09 (decision de Proprietaire, les 245) et le 04.09
 //  (R7, `aendern`) qu une signature DATE UN FAIT : Ayse a bien lu, le 24.09 a
 //  11 h 05, le texte d alors ; l effacer detruirait une preuve VRAIE, et
 //  `aendern` ne touche pas `state:anschlag_lesungen` d un octet.

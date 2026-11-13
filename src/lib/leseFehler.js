@@ -27,7 +27,7 @@ const VON_UNS_IM_BAND = new Set();
 let leser = null;
 
 // ============================================================
-//  HOTFIX 10.11.2026 (Wilfrid, Prod, Telefon) — « QUELLE FEHLT » AUF « PROFIL
+//  HOTFIX 10.11.2026 (Proprietaire, Prod, Telefon) — « QUELLE FEHLT » AUF « PROFIL
 //  WÄHLEN ». Die Startwelle (ladeplan.js#BOOT_ZUSTAND) läuft, BEVOR ein Profil
 //  gewählt ist — die Profilwahl wartet sogar auf ihre Daten (App.jsx, Router :
 //  `if(!data)return`). Fiel sie (Netz, 408, 5xx ; ein 401 geht nie hierher),

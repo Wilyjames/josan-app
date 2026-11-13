@@ -31,6 +31,6 @@ Le cliché de 1440 px montre la charnière : le profil Qualitätsmanagement éva
 
 ## Ce que ces captures ne prouvent pas
 
-Elles ne disent pas si l'écran est agréable au pouce, ni si un homme pressé trouve son geste du premier coup d'œil. Elles disent ce qui a été mesuré. Le jugement revient à Wilfrid.
+Elles ne disent pas si l'écran est agréable au pouce, ni si un homme pressé trouve son geste du premier coup d'œil. Elles disent ce qui a été mesuré. Le jugement revient à Proprietaire.
 
 Et elles ne montrent qu'un dossier à une seule étape. Les quatre autres états — correction déclarée, efficacité confirmée, mesure sans effet, dossier clos — sont tenus par le banc à dix-sept cas et par les cinq recettes du registre des écrans, pas par une image.

@@ -200,7 +200,7 @@ function letzterVerdikt(profil, anker) {
   } catch { return null; }
 }
 /** 24.09.2026 — LA DECISION N°30 DU PUPITRE, NOMMEE LA OU ELLE BLOQUE. */
-const ENTSCHEIDUNG_30 = "DECISION DU PUPITRE n°30 (rapport de conception) : une Aufgabe ne peut avoir plus de 24 h que si elle est posee a une AUTRE horloge — be-lauf fixe la page a `${TAG}T10:00:00+02:00` a chaque lancement, et `createdAt` est pris a cette horloge. Il faut autoriser une passe de semis `be-lauf --profil teamleiter --uhr 2026-10-06T08:00:00+02:00` (ou jouer cette ancre a une horloge posterieure) : a trancher par Wilfrid";
+const ENTSCHEIDUNG_30 = "DECISION DU PUPITRE n°30 (rapport de conception) : une Aufgabe ne peut avoir plus de 24 h que si elle est posee a une AUTRE horloge — be-lauf fixe la page a `${TAG}T10:00:00+02:00` a chaque lancement, et `createdAt` est pris a cette horloge. Il faut autoriser une passe de semis `be-lauf --profil teamleiter --uhr 2026-10-06T08:00:00+02:00` (ou jouer cette ancre a une horloge posterieure) : a trancher par Proprietaire";
 
 // ------------------------------------------------------------
 //  LES OUTILS DE CE LOT. Tout ce qui lit vise une classe, jamais un mot.
@@ -2090,7 +2090,7 @@ export const GESTE = {
   //  la precondition est posee PAR ce profil ET POUR lui.
   //
   //  LA PRECONDITION EST UN SEMOIR, PAS UN GESTE D ICI (DECISION N°30 DU
-  //  PUPITRE, TRANCHEE PAR WILFRID LE 24.09). be-lauf pose l horloge de la page
+  //  PUPITRE, TRANCHEE PAR PROPRIETAIRE LE 24.09). be-lauf pose l horloge de la page
   //  a `${TAG}T10:00:00+02:00` a CHAQUE lancement, et `createdAt` est pris a
   //  cette horloge-la (koordination/repository.js l.120 `jetzt()`, l.227) :
   //  dans un seul lancement, une tache posee ici aurait toujours l age zero et

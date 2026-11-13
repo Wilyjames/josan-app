@@ -1,5 +1,5 @@
 // ============================================================
-//  21.10.2026 · Wortlaut 555 · Wilfrid — LE LAGER CALCULE AVEC SES UNITÉS.
+//  21.10.2026 · Wortlaut 555 · Proprietaire — LE LAGER CALCULE AVEC SES UNITÉS.
 //
 //  « il faut egalement que le laga sache calculer avec les messures..les
 //  metres , stuck box usw...pour que le lagariste sache exactement ce qui
@@ -8,7 +8,7 @@
 //  CE QUE L'ALERTE FAISAIT. `materialEngpass` (« Lagerbestand reicht
 //  nicht ») ADDITIONNAIT les jours : 130 m de FA en Vorhaltung sur trois
 //  jours devenaient 390 m, quand l'écran du Bedarf (`planBedarf`, clause 220)
-//  et le radar (16.10, ordre de Wilfrid : « 10 Sh2 Scheibe de lundi à
+//  et le radar (16.10, ordre de Proprietaire : « 10 Sh2 Scheibe de lundi à
 //  vendredi, c'est 10, pas 50 ») disaient 130. Elle comparait le nombre du
 //  plan au stock sans regarder l'unité, et les Box d'un ATWS ne comptaient
 //  sur aucun article.

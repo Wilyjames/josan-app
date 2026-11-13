@@ -63,7 +63,7 @@
 //  « deja traitee » se prouve en comptant, jamais en supposant).
 //
 //  CE QU UNE RECETTE A LE DROIT DE DEFAIRE, ET CE QU ELLE N A PAS.
-//  Ordre de Wilfrid du 13.09 : ne pas effacer les donnees de test. Le staging
+//  Ordre de Proprietaire du 13.09 : ne pas effacer les donnees de test. Le staging
 //  porte quatorze jours de campagne VT2609. Une recette peut defaire CE QU ELLE
 //  A FAIT ELLE-MEME ; elle ne supprime, n annule, ne reclot ni ne rouvre AUCUN
 //  objet TROUVE dans le monde — ni pour jouer la fonction, ni pour se fabriquer
@@ -193,7 +193,7 @@ const gleich = (a, b) => a != null && b != null && Math.abs(Number(a) - Number(b
  *  remboursement deja encaisse). Une carte de la campagne s y trouve aussi
  *  souvent qu une carte de ce lot, et rien ne les distinguait.
  *
- *  La semence prevue (hors de ce lot, plan a Wilfrid) est la chaine
+ *  La semence prevue (hors de ce lot, plan a Proprietaire) est la chaine
  *  « BE-KS1-S » : un Vorschlag non nul sur la Schicht BE-EL2 du 09.10 de m01,
  *  accepte, puis la Schicht passee « Storniert » par l einsatzleiter
  *  (`.k2-foot select.st-sel`) — ce Storno fait naitre le « cas reconnu », donc
@@ -1233,7 +1233,7 @@ async function zuordnenTun(page, karte, { ziel = null, note }) {
  *  boutons) est une decision de droit, pas de recette. Le verdict reste FAIL
  *  et le dit.
  *
- *  24.09.2026, LA DECISION EST PRISE (Wilfrid : « corrige et fait selon ton
+ *  24.09.2026, LA DECISION EST PRISE (Proprietaire : « corrige et fait selon ton
  *  vorschlag ») : la porte s ouvre, les boutons restent. `tankbelegZuordnen`
  *  prend le domaine etroit `tankbeleg_zuordnung` (src/lib/roles.js : master,
  *  chefin, lnb, kraftstoff ; managementRepository.js, `je`). Le garde-fou
@@ -1245,7 +1245,7 @@ const istRechtsAbsage = (t) => /Keine Berechtigung/i.test(String(t || ""));
 const rechtsGrund = (fehler) => `la porte refuse le droit, mot pour mot : « ${fehler} ». `
   + "DEFAUT D APPLICATION, PAS DE RECETTE : le volet « 🛠 Zuordnung » offre le geste au profil kraftstoff "
   + "(KraftstoffLeitstand.jsx, `kannZuordnen` ; App.jsx, `tbZuordnen` → `lnManagementRepository.tankbelegZuordnen`), "
-  + "et depuis la decision de Wilfrid du 24.09 la porte le lui ouvre : `tankbelegZuordnen` est sous `tankbeleg_zuordnung` "
+  + "et depuis la decision de Proprietaire du 24.09 la porte le lui ouvre : `tankbelegZuordnen` est sous `tankbeleg_zuordnung` "
   + "(master, chefin, lnb, kraftstoff ; src/lib/roles.js et src/modules/ln/managementRepository.js, `je`). "
   + (/Leistungsnachweise/.test(String(fehler || ""))
     ? "Le refus nomme encore « Leistungsnachweise » : le paquet servi est ANTERIEUR au correctif (comparer BE-BUILD.txt au commit)"
@@ -2289,7 +2289,7 @@ export const GESTE = {
         grund: "le nom du chantier propose ne se lit pas dans la ligne de la carte bleue (attendu « 🛠 <nom> — … ») :"
           + " sans lui, la reprise ne pourrait etre verifiee que sur la couleur, et un PASS ne dirait plus sur QUEL chantier l argent est alle" };
 
-    // 24.09.2026 (decision de Wilfrid) — LA MEME ATTENTE ET LE MEME GARDE-FOU
+    // 24.09.2026 (decision de Proprietaire) — LA MEME ATTENTE ET LE MEME GARDE-FOU
     // QUE `zuordnenTun`. « ✓ Vorschlag übernehmen » passe par la MEME porte
     // que « ✓ Zuordnen » (`onZuordnen` → App.jsx `tbZuordnen` →
     // `lnManagementRepository.tankbelegZuordnen`) : sa confirmation traverse

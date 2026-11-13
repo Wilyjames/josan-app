@@ -95,7 +95,7 @@ describe("M3-HARMONIE chantier D · App.jsx — les wchip en dur sortent au prof
     // ton imperceptible — mesure, jamais suppose.
     const vert = TOKENS.match(/green:"(#[0-9A-Fa-f]{6})"/);
     const vertDoux = TOKENS.match(/greenSoft:"(#[0-9A-Fa-f]{6})"/);
-    // palette canvas v32 validée par Wilfrid le 05.11.2026 : vert #2A6B45, fond #E6F1EA.
+    // palette canvas v32 validée par Proprietaire le 05.11.2026 : vert #2A6B45, fond #E6F1EA.
     expect(vert[1]).toBe("#2A6B45");
     expect(vertDoux[1]).toBe("#E6F1EA");
     expect(vertDoux[1]).not.toBe("#E9F3EA");

@@ -294,7 +294,7 @@ const UkeFall = memo(function UkeFall({ d, eintrag: eintragP, api, regeln, darfI
                 {/* QUI A POSÉ CETTE FICHE — corrigé le 02.10, mesuré à l'écran.
                     Cette pastille disait « von Hand » pour TOUTE fiche, y compris
                     celle que la Prüfung automatique venait d'écrire. C'est le
-                    contraire de la clause 322 : Wilfrid veut que la machine
+                    contraire de la clause 322 : Proprietaire veut que la machine
                     sélectionne et qu'un homme examine ENSUITE, et l'examen
                     commence par savoir qui propose. Pire, le travail de la
                     machine était attribué à un collègue. La source est portée
@@ -319,7 +319,7 @@ const UkeFall = memo(function UkeFall({ d, eintrag: eintragP, api, regeln, darfI
 
               {/* ============================================================
                   25.10.2026, D2 — « LA TAILLE DES INFO DOIT AVOIR UN TAILLE
-                  STANDART » (Wilfrid, le même ordre que celui du défilement).
+                  STANDART » (Proprietaire, le même ordre que celui du défilement).
 
                   MESURE AU NAVIGATEUR (staging train 12, compte master,
                   1440 x 900) : la liste des cas rendait 91 033 px pour 90
@@ -1377,7 +1377,7 @@ export default function UnterkunftEntscheidung({
             ))}
           </ul>
         )}
-        {/* 07.10.2026 — LES VALEURS SE CHANGENT ICI (Wilfrid : « paramétrer en
+        {/* 07.10.2026 — LES VALEURS SE CHANGENT ICI (Proprietaire : « paramétrer en
             profondeur les paramètres qui sélectionnent les candidats »). Le
             formulaire part des règles ENREGISTRÉES (`qP.data`), jamais de
             celles que Kraftstoff complète : sinon le premier enregistrement

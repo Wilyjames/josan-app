@@ -1,6 +1,6 @@
 # KONZEPT Le Kraftstoff de la semaine : estimer, défalquer, compter à part
 
-Clauses 416 et 419. Concept court, écrit d'après les cinq réponses de Wilfrid, puis exécuté lot par lot sur la branche w416-kraftstoff (worktree josan-kraft, base origin/v2-socle c9005ce86). Le prompt de reprise nommait ce fichier KONZEPT-KRAFTSTOFF-VERBRAUCH-2026-10-07.md ; la fenêtre coordinatrice l'a nommé ainsi, c'est le même concept.
+Clauses 416 et 419. Concept court, écrit d'après les cinq réponses de Proprietaire, puis exécuté lot par lot sur la branche w416-kraftstoff (worktree josan-kraft, base origin/v2-socle c9005ce86). Le prompt de reprise nommait ce fichier KONZEPT-KRAFTSTOFF-VERBRAUCH-2026-10-07.md ; la fenêtre coordinatrice l'a nommé ainsi, c'est le même concept.
 
 ## 0 Le Wortlaut qui fait foi
 
@@ -48,7 +48,7 @@ Le seuil vit dans le magasin des demandes (`state:fuelreq`, clé `verbrauchRegel
 
 Les feuilles sont dans le bloc « CLAUSES 416 ET 419 » à la fin de `src/styles.js`, après « fin WORTLAUT 437 », jetons seulement. Les mots neufs sont dans les six langues.
 
-## 4 Ce qui reste à Wilfrid
+## 4 Ce qui reste à Proprietaire
 
 Le seuil par défaut : 20 %, comme sa réponse ④ le dit ; il se règle dans le volet « Verbrauch », sans déploiement. La liste des motifs : Materialabholung, Werkstatt, Fahrt für das Büro, Sonstiges, comme sa réponse ③ le dit ; un cinquième motif est une ligne de `FAHRT_MOTIVE` et ses six traductions. Les deux sont à confirmer par lui sur clichés.
 
@@ -58,6 +58,6 @@ La cloche. L'alerte se lit en tête du Leitstand et au Prüfassistent ; elle ne 
 
 Les trajets depuis une Unterkunft. La matrice ne se remplit aujourd'hui que pour les paires domicile et Baustelle ; un trajet qui part d'une Unterkunft dit donc « nicht berechnet » tant que la file de remplissage ne connaît pas ces paires. C'est honnête, et c'est un manque de la file, pas de l'estimation.
 
-Les Fahrgemeinschaften. La colonne « mit Auto » dit qui conduit ; un passager déclaré seulement par une Fahrgemeinschaft validée, sans la colonne, n'a pas de trajet, ce qui est juste (son carburant n'est pas le sien). Un conducteur de Fahrgemeinschaft sans la colonne cochée n'a pas non plus de trajet estimé : le plan est la source, comme Wilfrid l'a dit.
+Les Fahrgemeinschaften. La colonne « mit Auto » dit qui conduit ; un passager déclaré seulement par une Fahrgemeinschaft validée, sans la colonne, n'a pas de trajet, ce qui est juste (son carburant n'est pas le sien). Un conducteur de Fahrgemeinschaft sans la colonne cochée n'a pas non plus de trajet estimé : le plan est la source, comme Proprietaire l'a dit.
 
 La vérification au navigateur (375 et 1280 px, clair et sombre) n'a pas été jouée par cette fenêtre (pas de serveur de développement) ; elle revient à la fenêtre qui pose la branche.

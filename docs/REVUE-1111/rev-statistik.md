@@ -8,7 +8,7 @@
   semaine du même mois montre 7 Schichten / 5 Mitarbeiter. MonatView ne compte
   que `e.wirk.zaehlt` (l. 12532) ; une Schicht planifiée non konstatiert
   (depuis `KONSTAT_PFLICHT_AB`, 01.10.2026) disparaît sans un mot.
-- Attendu (recommandation la plus prudente, délégation de Wilfrid du 10.11) :
+- Attendu (recommandation la plus prudente, délégation de Proprietaire du 10.11) :
   aucun calcul ne change ; si N > 0, la tuile dit « + N noch nicht konstatiert ».
 - Correction proposée — REMPLACER la ligne 12616 (une pour une, 22520 lignes
   gardées) :
@@ -30,7 +30,7 @@
 - Attendu : c'est une perte. Décision métier (le même verdict pilote l'écran
   Rentabilität et le Cockpit) — non changé ici.
 
-## Décisions tranchées (délégation de Wilfrid du 10.11, recommandation la plus prudente)
+## Décisions tranchées (délégation de Proprietaire du 10.11, recommandation la plus prudente)
 
 1. **P018-D1** : pas de décision à prendre ici. La correction vit dans `App.jsx`, hors du
    périmètre statistik : la ligne de remplacement ci-dessus est à appliquer par la fenêtre
@@ -39,10 +39,10 @@
    Bewegung ») est gardé, le même au Rentabilität et au GF-Cockpit. Banc
    `rev-1111-02-erloes-negativ-verdikt`. Alternative écartée : le compter « im Minus », qui
    change la tuile et la liste de chaque profil.
-3. **Interrupteur de la cloche d'un Befund (audit 31)** : POUR WILFRID, non tranché. C'est un
+3. **Interrupteur de la cloche d'un Befund (audit 31)** : POUR PROPRIETAIRE, non tranché. C'est un
    interrupteur, et le faire passer au motif `app_config` le règlerait en prod. Il reste
    ÉTEINT, dans le `localStorage`.
-4. **Position du sammler sans date (H1)** : POUR WILFRID, non tranché. `sammler.js` est tenu
+4. **Position du sammler sans date (H1)** : POUR PROPRIETAIRE, non tranché. `sammler.js` est tenu
    par un autre lot, et la correction change des montants de la Statistik. Rien n'est modifié.
 
 ## Relecture demandée (00:10Z) — Wirtschaftsbuch VT2609 : 130 830,00 → 175 885,22 €
@@ -75,7 +75,7 @@ Les deux seaux absents du tableau (Gemeinkosten / Leerstand ; Nicht zugeordnet) 
   commit 9161536ed4). Il exige l'oracle chantier par chantier, les quatre postes nommés, et
   Kosten = chantiers + ohne Baustelle au centime.
 
-## Tout est tranché (ordre de Wilfrid, 00:25Z)
+## Tout est tranché (ordre de Proprietaire, 00:25Z)
 
 - **n° 1 — Wirtschaftsbuch = Kosten de l'écran : GARDÉ.** W6+W7 reste tel quel ; le banc de
   l'oracle (rev 4) le tient.

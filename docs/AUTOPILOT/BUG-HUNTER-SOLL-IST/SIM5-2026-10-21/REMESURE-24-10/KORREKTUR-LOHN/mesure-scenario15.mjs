@@ -1,7 +1,7 @@
 // ============================================================
 //  SIM5 · KORREKTUR-LOHN · ⑤ GRAND SCÉNARIO N°15 « LOHN COMPLET » (25.10.2026)
 //
-//  Ordre de d2 (25.10, 00 h 28), sur ordre de Wilfrid : le « Wortlaut 18 »
+//  Ordre de d2 (25.10, 00 h 28), sur ordre de Proprietaire : le « Wortlaut 18 »
 //  n'existe pas — la règle à utiliser est le **Grand scénario n°15**,
 //  `docs/ANFORDERUNGEN-WORTLAUT.md:3178`, item 20 de la dictée du 09.08.2026 :
 //
@@ -157,7 +157,7 @@ try {
   const resultat = {
     schema: "sim5-korrektur-lohn-scenario15-v1", ligne: "KORREKTUR-LOHN", konto: "p-rolle-lohn",
     niveau_preuve: "BROWSER_STAGING", staging: STAGING, t0: new Date().toISOString(),
-    ordre: "d2 (25.10) sur ordre de Wilfrid : mesurer le module Lohn contre le Grand scénario n°15 « Lohn complet », docs/ANFORDERUNGEN-WORTLAUT.md:3178",
+    ordre: "d2 (25.10) sur ordre de Proprietaire : mesurer le module Lohn contre le Grand scénario n°15 « Lohn complet », docs/ANFORDERUNGEN-WORTLAUT.md:3178",
     tete_annoncee_par_la_coordination: "5dacd70bd (train 12 + hotfix)",
     build_servi_lu_sur_la_page: cartes[0] && cartes[0].build_servi,
     soll_source: "docs/ANFORDERUNGEN-WORTLAUT.md:3178 (item 20, dictée du 09.08.2026) ; règles de chaque ligne : src/lib/lohn.js:89-98 et :141, src/modules/lohn/logic.js:64 et :186-190, src/lib/funktionen.js:192-203, src/lib/lohn.js:1097-1115 ; ligne ② appuyée par le Wortlaut daté du 18.07.2026 « s'il ne confirme pas, il reste au rouge »",

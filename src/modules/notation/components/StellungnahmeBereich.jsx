@@ -1,4 +1,4 @@
-/* eslint-disable react-refresh/only-export-components -- 04.09.2026, règle (1) de Wilfrid : `stellungnahmeLoeschenMitFrage` est la GARDE de ce 🗑 (la question posée avant `stellungnahmeLoeschen`) ; elle vit ici parce qu'elle appartient à ce bouton-ci, et elle est exportée pour que le banc puisse la mettre à l'épreuve — répondre NON et vérifier que rien n'est supprimé — sans rendre l'écran. Même patron que todo/TodoEcke.jsx:210. */
+/* eslint-disable react-refresh/only-export-components -- 04.09.2026, règle (1) de Proprietaire : `stellungnahmeLoeschenMitFrage` est la GARDE de ce 🗑 (la question posée avant `stellungnahmeLoeschen`) ; elle vit ici parce qu'elle appartient à ce bouton-ci, et elle est exportée pour que le banc puisse la mettre à l'épreuve — répondre NON et vérifier que rien n'est supprimé — sans rendre l'écran. Même patron que todo/TodoEcke.jsx:210. */
 // ============================================================
 //  StellungnahmeBereich — écran « Notation & Stellungnahme » (P5 §2.6).
 //    · Stellungnahme erfassen : Baustelle + Mitarbeiter CONCERNÉ(s).
@@ -244,7 +244,7 @@ function RegelnPanel({ regeln, eigen, onSave, onReset, toast, verlauf, onVerlauf
           try { await onSave(r); toast && toast("✓ " + tt("Bewertungsregeln gespeichert")); setOffen(false); }
           catch (e) { toast && toast(tt(e.message), "err"); }
         }}>{tt("Speichern")}</button>
-        {/* 04.09.2026 — RÈGLE (1) DE WILFRID. Ce bouton remet le barème de
+        {/* 04.09.2026 — RÈGLE (1) DE PROPRIETAIRE. Ce bouton remet le barème de
             TOUTE LA MAISON au standard : les réglages propres de l'entreprise
             disparaissent d'un clic. Acte « qui emporte beaucoup » → question,
             rouge, phrase d'irréversibilité ET mot à saisir.
@@ -512,7 +512,7 @@ export function NotenPosten({ ereignisse, drole, onLoeschen }) {
 }
 
 // ============================================================
-//  04.09.2026 — RÈGLE (1) DE WILFRID · EFFACER UNE STELLUNGNAHME.
+//  04.09.2026 — RÈGLE (1) DE PROPRIETAIRE · EFFACER UNE STELLUNGNAHME.
 //  (audit CONFIRMATION AVANT L'IRRÉVERSIBLE, A1-25 : « Rien du tout, et le
 //  geste efface aussi les `bewertungEreignisse` (malus de note) attachés ».)
 //
@@ -861,7 +861,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
       </section>
 
       {/* ============================================================
-          05.09.2026 — DÉCISION n°20 DE WILFRID (S65), ≠ RECO : « Pünktlichkeit
+          05.09.2026 — DÉCISION n°20 DE PROPRIETAIRE (S65), ≠ RECO : « Pünktlichkeit
           — PROPOSITION PUIS DÉCISION HUMAINE ».
 
           La porte était écrite (repository `puenktlichkeitBuchen` ne pose plus
@@ -992,7 +992,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
           <div className="sec-h"><span className="sec-n">{secIkone("✓")}</span>
             <span className="sec-t">{tt("ERLEDIGT")} ({erledigt.length})</span></div>
           <div className="sec-b"><div className="kf-liste">
-            {/* 04.09.2026 — RÈGLE (2) DE WILFRID, relevé C-18. La carte
+            {/* 04.09.2026 — RÈGLE (2) DE PROPRIETAIRE, relevé C-18. La carte
                 « erledigt » ne montrait QUE le titre, la Baustelle et le
                 statut : le texte de l'affaire, les hommes nommés et la
                 Schuldfrage — que la MÊME Stellungnahme affichait tant qu'elle

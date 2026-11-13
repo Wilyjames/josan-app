@@ -484,7 +484,7 @@ un rouge intermittent qui ne serait pas sorti cette fois. Sur cette tête, rien 
 
 ## 16. Mesure 7 — 12.10.2026 : **le socle n'est plus vert**, le registre est en retard
 
-Mesure faite sans signal de la coordination, sur demande de Wilfrid, parce que le vert de la
+Mesure faite sans signal de la coordination, sur demande de Proprietaire, parce que le vert de la
 §15 ne couvrait plus la tête : trois commits étaient tombés depuis `77c7f4acf`.
 
 ### Suite complète sur `060aeea00` (tête au hotfix `bestaetigung`)
@@ -684,13 +684,13 @@ verts sur 108**. Les trois littéraux du Drehbuch, les deux ancres de ligne et l
 de charte sont éteints. De 8 rouges à 1 — et le passage complet confirme qu'il n'y en a pas
 d'autre ailleurs : **l'unique rouge du socle est celui de la famille 4**.
 
-### Le rouge qui reste n'est pas un défaut : c'est une question posée à Wilfrid
+### Le rouge qui reste n'est pas un défaut : c'est une question posée à Proprietaire
 
 `vt2609-welt` l. 564 compare les gestes d'argent des sept fichiers de K7 à
 `ORAKEL.k7Konflikt.gesten`, la liste mesurée le jour de la décision. Le banc porte la décision
 en clair :
 
-> 12.10.2026 · LAUF 4 — Wilfrid a tranché : mon sol fait foi, K7 déplace ses gestes d'argent
+> 12.10.2026 · LAUF 4 — Proprietaire a tranché : mon sol fait foi, K7 déplace ses gestes d'argent
 > hors de la fenêtre. […] DEUX états sont justes, et les deux sont verts : les gestes connus
 > sont encore là (K7 n'a pas bougé), ou il n'y en a plus (il a bougé). Rouge seulement si un
 > geste d'argent NOUVEAU paraît : le banc le nomme alors par son id et son fichier, et c'est le
@@ -704,7 +704,7 @@ Le banc fonctionne donc exactement comme prévu : il a réveillé quelqu'un. La 
 est re-dérivé et le banc reverdit ; si non, K7 retire le geste. L'analyse de la coordination est
 que le geste suit le calendrier du sol (`WOCHE3.auftrag.planung` au 14.12, B08 travaillé en
 2027). Ce n'est pas une mesure que je peux trancher : c'est une décision, et elle est portée à
-Wilfrid.
+Proprietaire.
 
 ### Lecture pour la coordination
 
@@ -715,7 +715,7 @@ sans autre occurrence dans la suite complète**. Rien d'autre ne retient le test
 
 Mesure ciblée, comme proposé en §21 : inutile de rejouer 31 464 essais pour un oracle
 re-dérivé. Arbre vérifié propre, build fait. Tête réelle identique à celle nommée :
-`0a8d30c99` (21:19:36, « La décision de Wilfrid appliquée : le geste d'argent de K7 entre à
+`0a8d30c99` (21:19:36, « La décision de Proprietaire appliquée : le geste d'argent de K7 entre à
 l'oracle, et les portes 5 et 6 tranchées »). `npm ci` exit 0.
 
 Périmètre élargi au-delà du seul banc de la famille 4 : **les sept lecteurs de l'oracle**, pour
@@ -751,7 +751,7 @@ hors du périmètre de jugement de vitest.
 
 ### Lecture pour la coordination
 
-La décision de Wilfrid est appliquée et mesurée : **le socle est sain sans réserve connue**.
+La décision de Proprietaire est appliquée et mesurée : **le socle est sain sans réserve connue**.
 Des 6 fichiers et 9 essais rouges de la 1re quittance, il ne reste rien. Huit quittances, une
 carte des rouges et cinq contrôles ciblés y ont mené, sans qu'une seule ligne de code soit
 touchée depuis ce poste.

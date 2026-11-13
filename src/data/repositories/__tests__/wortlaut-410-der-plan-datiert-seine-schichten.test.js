@@ -2,7 +2,7 @@
 //  WORTLAUT 410 ① · SECOND ÉTAGE (CHAÎNE) — LA VRAIE PORTE DU PLAN DATE
 //  CHAQUE SCHICHT QU'ELLE CHANGE.
 //
-//  « c est le dernier etat modifier qui prime » (Wilfrid, 07.10.2026). Le
+//  « c est le dernier etat modifier qui prime » (Proprietaire, 07.10.2026). Le
 //  premier étage (src/lib/__tests__/wortlaut-410-der-letzte-stand.test.js)
 //  mesure la fonction pure ; ici, la porte `planungRepository` contre le
 //  magasin versionné du banc W2 (mécanique de `supabase.js`) : la date et

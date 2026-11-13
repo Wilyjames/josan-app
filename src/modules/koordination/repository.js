@@ -15,7 +15,7 @@
 //  « notifié » (log) → il peut passer 'akzeptiert' ; à la clôture,
 //  retour au demandeur (überwachung de l'avancée).
 //
-//  03.09.2026 — WILFRID TRANCHE (« toutes les corrections », banc SPUR A13) :
+//  03.09.2026 — PROPRIETAIRE TRANCHE (« toutes les corrections », banc SPUR A13) :
 //  les DEUX décisions muettes du module écrivent au journal universel.
 //  `todoStatus` gardait son histoire dans l'objet (`statusVerlauf`),
 //  `zielStatus` n'en gardait aucune ; les deux nomment désormais ancien →
@@ -68,7 +68,7 @@ import { darfAufgabeZuweisen, todoFehler, zielFehler, berichtFehler, TODO_STATUS
   // 04.09.2026 (14 h 25 / 14 h 32) - la cloche des trois lecteurs, et
   // l archive d un rapport (qui a le droit, et ce que l archive change).
   berichtGemeldetNotifs, darfBerichtArchivieren,
-  // 05.09.2026 (09 h 05), ORDRE DE WILFRID - LA BOITE DES BERICHTE RECUS :
+  // 05.09.2026 (09 h 05), ORDRE DE PROPRIETAIRE - LA BOITE DES BERICHTE RECUS :
   // le droit de lecture (`berichte_lesen`), le classement (neu -> gelesen ->
   // in Bearbeitung -> erledigt), l accuse de reception chez l auteur et la
   // piece jointe. La porte ne recopie AUCUNE de ces regles : elle les lit.
@@ -99,7 +99,7 @@ import { aufgabeZugewiesenNotif, organisationVorgeschlagenNotif, organisationAkz
   aufgabeGeloeschtNotif,
   // 04.09.2026 - R6 : le porteur apprend que l acceptation est reprise.
   organisationZurueckgezogenNotif,
-  // 04.09.2026 (16 h 35) - WILFRID : « les Ziele fixes doivent etre RECUS
+  // 04.09.2026 (16 h 35) - PROPRIETAIRE : « les Ziele fixes doivent etre RECUS
   // par les differentes Abteilungen ».
   zielZugewiesenNotif,
   // 04.09.2026 (19 h 55 / 20 h 00) - les cloches qui REMONTENT vers celui qui
@@ -205,7 +205,7 @@ function schonGelesenVon(liste, wer, rolle) {
 
 const kv = {
   // ------------------------------------------------------------
-  //  05.09.2026 (09 h 05) · ORDRE DE WILFRID — « les Berichte reçus ne
+  //  05.09.2026 (09 h 05) · ORDRE DE PROPRIETAIRE — « les Berichte reçus ne
   //  peuvent être lus QUE PAR CEUX QUI ONT LE DROIT DE LIRE LES BERICHTE ».
   //
   //  CE QUI ÉTAIT MESURÉ : cette lecture rendait la TOTALITÉ des rapports de
@@ -424,7 +424,7 @@ const kv = {
    *  HISTORIQUE par tâche (statusVerlauf : ancien → nouveau, qui, quand),
    *  et la VALIDATION FINALE (« geprüft » porte son prüfer). */
   // ------------------------------------------------------------
-  //  04.09.2026 (20 h 00) · WILFRID — « ÇA DOIT ÊTRE PAREIL QUAND UNE AUFGABE
+  //  04.09.2026 (20 h 00) · PROPRIETAIRE — « ÇA DOIT ÊTRE PAREIL QUAND UNE AUFGABE
   //  EST DONNÉE : LE MÊME CYCLE DE SUIVI. »
   //
   //  QUATRE AJOUTS, dans la porte qui existait déjà — parce que le cycle des
@@ -524,7 +524,7 @@ const kv = {
         : { nachbesserung: null, nachbesserungAm: null, nachbesserungVon: null }),
       ...(status === "geprueft" ? { geprueftVon: wer || null, geprueftAm: jetzt() } : {}) };
     await sSet(KOORD_KEY, { ...S, todos: S.todos.map((x) => x.id === id ? neu : x) });
-    // 03.09.2026 — WILFRID TRANCHE (« toutes les corrections », A13) : une
+    // 03.09.2026 — PROPRIETAIRE TRANCHE (« toutes les corrections », A13) : une
     // DECISION ne s'écrit plus en silence. `statusVerlauf` est l'histoire
     // PRIVÉE de la tâche — l'écran Verlauf, dont le titre annonce « Jede
     // Entscheidung der App steht hier », ne la lisait pas ; les deux
@@ -604,7 +604,7 @@ const kv = {
     const t = S.todos.find((x) => x.id === id);
     if (!t) throw new Error("Aufgabe nicht gefunden");
     // Q34 · « Une organisation ACCEPTEE se retrograde en silence par une
-    // re-proposition » (02.09.2026, agents). Wilfrid a tranché : on REFUSE
+    // re-proposition » (02.09.2026, agents). Proprietaire a tranché : on REFUSE
     // une re-proposition sur une organisation acceptée tant qu'elle n'est
     // pas retirée explicitement, et le refus dit son motif. L'acceptation
     // du demandeur n'est pas au porteur de l'effacer.
@@ -999,7 +999,7 @@ const kv = {
       gesetztVon: uebernehmen("gesetztVon", ZIEL_POSEUR_STANDARD),
     };
     if (felder.rolle === ZIEL_AN_ALLE || (z.empfaenger && typeof z.empfaenger === "object")) return zielAnAlleSchreiben(S, felder, alt, z);   // HOTFIX Nr. 3 : plusieurs Empfänger = un Ziel par cible, UNE écriture (voir fin de fichier)
-    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE ENVOI N'EST PAS DEUX OBJECTIFS. La garde du dessus est armee par l'id : elle
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — UN DOUBLE ENVOI N'EST PAS DEUX OBJECTIFS. La garde du dessus est armee par l'id : elle
     // tient sur une MODIFICATION rejouee et reste inerte sur une CREATION, le
     // seul chemin qu'un double clic emprunte. Mesure du banc rouge : deux envois du meme objectif posaient 2 objectifs dans la semaine 48, et le taux d'atteinte comptait deux fois le meme objectif.
     // L'envoi porte donc sa propre clef, frappee par l'EMETTEUR a chaque envoi
@@ -1030,7 +1030,7 @@ const kv = {
         periode: neu.periode || null, datum: neu.datum || null,
         status: neu.status || null, gesetztVon: neu.gesetztVon || null,
         ...(alt && alt.status !== neu.status ? { statusVorher: alt.status || null } : {}) } });
-    // 04.09.2026 (16 h 35) — WILFRID : « LES ZIELE FIXÉS DOIVENT ÊTRE REÇUS
+    // 04.09.2026 (16 h 35) — PROPRIETAIRE : « LES ZIELE FIXÉS DOIVENT ÊTRE REÇUS
     // PAR LES DIFFÉRENTES ABTEILUNGEN ». La trace disait au JOURNAL qu'un
     // objectif était posé ; l'Abteilung visée, elle, n'en savait rien — et
     // l'écran `ziele` n'est ouvert qu'à master / chefin / teamleiter
@@ -1054,7 +1054,7 @@ const kv = {
   },
 
   // ------------------------------------------------------------
-  //  04.09.2026 (19 h 55) · WILFRID — LA RÜCKMELDUNG DE L'ABTEILUNG.
+  //  04.09.2026 (19 h 55) · PROPRIETAIRE — LA RÜCKMELDUNG DE L'ABTEILUNG.
   //  « Celui chez qui c'est fixé doit pouvoir faire une Rückmeldung comme quoi
   //  le Ziel est erledigt. »
   //
@@ -1107,7 +1107,7 @@ const kv = {
     return neu;
   },
 
-  // 03.09.2026 — WILFRID TRANCHE (« toutes les corrections », A13) : `wer` est
+  // 03.09.2026 — PROPRIETAIRE TRANCHE (« toutes les corrections », A13) : `wer` est
   // ACCEPTÉ ici, jamais exigé. Aucun appelant ne le passe encore
   // (components/TeamleiterBereich.jsx l.500 appelle `ko.zielStatus({ id,
   // status })`) ; quand il manque, `logEreignis` reprend l'acteur de session
@@ -1139,13 +1139,13 @@ const kv = {
     // tombent dans NEUF bancs (agenten-jede-abteilung-ziele,
     // agenten-nachspiel-ziel-bleibt-erreicht, repository.test, …). Ce n'est
     // pas une forme perimee, c'est une DECISION, ecrite en toutes lettres
-    // vingt lignes plus haut : « 03.09.2026 — WILFRID TRANCHE (toutes les
+    // vingt lignes plus haut : « 03.09.2026 — PROPRIETAIRE TRANCHE (toutes les
     // corrections, A13) : `wer` est ACCEPTE ici, jamais exige » — et `rolle`
     // a suivi la meme regle le 04.09 (« facultative comme `wer` l'est depuis
     // le matin »). La garde s'applique des que l'ecran NOMME sa rolle, et les
     // ecrans de la maison la nomment (`ZieleTab#setStatus` passe
     // `rolle: akteur`). Rendre le champ obligatoire est un changement de
-    // politique, pas une correction de defaut : il appartient a Wilfrid, et
+    // politique, pas une correction de defaut : il appartient a Proprietaire, et
     // il demande un balayage de tous les appelants.
     if (rolle !== undefined && rolle !== null && rolle !== "" && !darfZielPruefen(z, rolle))
       throw new Error("Nur wer das Ziel gesetzt hat, kann es prüfen");
@@ -1192,7 +1192,7 @@ const kv = {
         ? { nachbesserung: nb, nachbesserungAm: jetzt(), nachbesserungVon: clean(rolle) || clean(wer) || null }
         : { nachbesserung: null, nachbesserungAm: null, nachbesserungVon: null }) };
     await sSet(KOORD_KEY, { ...S, ziele: S.ziele.map((x) => x.id === id ? neu : x) });
-    // 03.09.2026 — WILFRID TRANCHE (« toutes les corrections », A13) :
+    // 03.09.2026 — PROPRIETAIRE TRANCHE (« toutes les corrections », A13) :
     // DÉCISION MUETTE réparée. `zielLoeschen` nommait déjà son objet ; le
     // passage « offen → erreicht / verfehlt » — celui que la GF relit au
     // trimestre pour juger une Abteilung — ne laissait RIEN. Un objectif
@@ -1217,7 +1217,7 @@ const kv = {
         // c'est là que « le passé ne se réécrit pas » devient lisible.
         erreichtAm: neu.erreichtAm || null,
         ...(status === "unzureichend" ? { nachbesserung: nb } : {}) } });
-    // 04.09.2026 (16 h 35) — WILFRID : L'ABTEILUNG APPREND LE VERDICT PORTÉ
+    // 04.09.2026 (16 h 35) — PROPRIETAIRE : L'ABTEILUNG APPREND LE VERDICT PORTÉ
     // SUR ELLE. « offen → erreicht / verfehlt » est la ligne que la GF relit
     // au trimestre pour juger un service ; ce service-là était le seul à ne
     // pas la voir passer. Sa cloche porte son PROPRE id
@@ -1257,7 +1257,7 @@ const kv = {
     // suivant doit savoir si l'objectif était faux, dépassé ou abandonné.
     if (!clean(grund)) throw new Error("Grund der Löschung ist Pflicht");
     await sSet(KOORD_KEY, { ...S, ziele: S.ziele.filter((x) => x.id !== id) });
-    // 03.09.2026 — WILFRID TRANCHE (« toutes les corrections ») : la trace
+    // 03.09.2026 — PROPRIETAIRE TRANCHE (« toutes les corrections ») : la trace
     // nomme les champs QUE LE ZIEL PORTE. Elle citait `abteilung` et `frist`,
     // deux noms que `zielSpeichern` n'écrit nulle part (les champs réels sont
     // periode / datum / rolle) : la ligne du Verlauf affichait donc deux
@@ -1343,7 +1343,7 @@ const kv = {
       baustelle: behalten("baustelle"), sid: behalten("sid"),
     };
     // ------------------------------------------------------------
-    //  05.09.2026 (09 h 05) · ORDRE DE WILFRID — L'ANLAGE, ET LE STATUT.
+    //  05.09.2026 (09 h 05) · ORDRE DE PROPRIETAIRE — L'ANLAGE, ET LE STATUT.
     //
     //  ① LA PIÈCE JOINTE. Le rapport ne transporte que la RÉFÉRENCE
     //    (`dateiId` + nom + type + poids) : le binaire vit dans `file:<id>`,
@@ -1412,7 +1412,7 @@ const kv = {
         // leurs noms — la pièce vit au Datencenter). Un rapport qui perd son
         // PDF d'une correction à l'autre se lit alors dans le Verlauf.
         anlagen: (neu.anlagen || []).filter((a) => a && !a.archiviert).length } });
-    // 04.09.2026 (14 h 25) — WILFRID : un Bericht remonte « au Teamleiter, a
+    // 04.09.2026 (14 h 25) — PROPRIETAIRE : un Bericht remonte « au Teamleiter, a
     // la Geschaeftsfuehrung ou a l Admin ». La trace disait au JOURNAL qu un
     // rapport etait arrive ; personne n en etait AVERTI. Les trois cloches
     // partent apres l ecriture reussie, best-effort (`melde` n echoue jamais
@@ -1422,7 +1422,7 @@ const kv = {
     return neu;
   },
 
-  // ---------- ARCHIV (04.09.2026, 14 h 32 — Wilfrid : « le Bericht doit
+  // ---------- ARCHIV (04.09.2026, 14 h 32 — Proprietaire : « le Bericht doit
   //  aussi etre ARCHIVABLE ») ----------
   //  Archiver n EFFACE rien : le rapport garde son texte, ses Kennzahlen, sa
   //  date et son autrice ; il quitte seulement les listes courantes
@@ -1478,7 +1478,7 @@ const kv = {
   },
 
   // ============================================================
-  //  05.09.2026 (09 h 05) · ORDRE DE WILFRID — LE CLASSEMENT DE LA BOÎTE :
+  //  05.09.2026 (09 h 05) · ORDRE DE PROPRIETAIRE — LE CLASSEMENT DE LA BOÎTE :
   //  « neu → gelesen → in Bearbeitung → erledigt / archiviert … “gelesen von
   //  <nom> le <date>” tracé, accusé visible chez l'auteur ».
   //
@@ -1633,7 +1633,7 @@ const kv = {
   //  AVANT d'appeler — l'écran ne recopie pas la règle, il l'appelle.
   //
   //  SON CHEMIN DE RETOUR est sa sœur `berichtAnlageEntfernen`, qui ARCHIVE
-  //  la pièce au lieu de la détruire (Wilfrid : « jamais détruite »).
+  //  la pièce au lieu de la détruire (Proprietaire : « jamais détruite »).
   // ============================================================
   async berichtAnlageNachreichen({ id, anlage = null, akteur = null, rolle = null, schreibRechte = null } = {}) {
     const S = norm(await sGet(KOORD_KEY, null));
@@ -1673,7 +1673,7 @@ const kv = {
   },
 
   // ------------------------------------------------------------
-  //  05.09.2026 · WILFRID — « retirable par l'auteur tant que le Bericht
+  //  05.09.2026 · PROPRIETAIRE — « retirable par l'auteur tant que le Bericht
   //  n'est pas lu ; ARCHIVÉE, jamais détruite ».
   //
   //  La pièce garde son `dateiId` : le binaire reste dans `file:<id>` et la

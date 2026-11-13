@@ -62,7 +62,7 @@ export { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA }; import { SIGNATUR_QU
 //  pixel pres ; aucune autre largeur de l'app ne bouge.
 // ============================================================
 //  08.10.2026 · CLAUSES 443 ET 459 — LA COLONNE S'ELARGIT AU CRAN NORMAL.
-//  Wilfrid : « Je trouve le menu mobile trop serrer... c est a redesigner »,
+//  Proprietaire : « Je trouve le menu mobile trop serrer... c est a redesigner »,
 //  puis « tout doit etre premium ultra beau et raffine ». Mesure au cran
 //  100 % sur un ecran de 1440 px, APRES la correction de l'en-tete de groupe :
 //  il manquait 36 px a « UNTERKUNFT & FAHRTEN » et 19 px a « Nach Nutzung
@@ -154,7 +154,7 @@ input,select,textarea{font-family:inherit}
 .inp[type=number],.inp.num{text-align:right;font-variant-numeric:tabular-nums}
 .inp.sm{padding:9px 13px;font-size:var(--fs-md)} /* R3 : .sm etait ecrase par .inp — 18 champs mentaient */
 .inp.mini{height:auto;padding:7px 9px;font-size:var(--fs-md);border-radius:9px;width:9ch} /* R4 : plus le .mini du bouton-icone */
-.inp.w-menge{width:calc(6ch + 24px)}.inp.w-zeit{width:calc(8ch + 24px)}.inp.w-betrag{width:calc(10ch + 24px)}.inp.w-kurz{width:20ch}.inp.w-text{width:100%;min-width:24ch} /* R8 : largeurs nommees en ch — + le padding de .inp (border-box), sinon « 100 » ne tient pas (Wilfrid 17 h 10, Bewertungsregeln) */
+.inp.w-menge{width:calc(6ch + 24px)}.inp.w-zeit{width:calc(8ch + 24px)}.inp.w-betrag{width:calc(10ch + 24px)}.inp.w-kurz{width:20ch}.inp.w-text{width:100%;min-width:24ch} /* R8 : largeurs nommees en ch — + le padding de .inp (border-box), sinon « 100 » ne tient pas (Proprietaire 17 h 10, Bewertungsregeln) */
 @media(max-width:390px){.inp[class*="w-"]{max-width:100%}}
 .lbl{font-size:var(--fs-xxs);font-weight:var(--fw-text);color:var(--tx-muted);letter-spacing:.5px;text-transform:uppercase;margin:8px 0 5px;display:block}
 .hint{font-size:var(--fs-sm);color:var(--tx-muted);line-height:1.55;background:${C.lineSoft};padding:10px 12px;border-radius:10px;margin-top:8px}
@@ -273,7 +273,7 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
 .side-nav button.on svg{opacity:1;color:${C.primSoft}}
 .side-nav .badge{margin-left:auto;background:${C.red};color:#fff;font-size:var(--fs-xxs);font-weight:900;min-width:17px;height:17px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;padding:0 4px}
 /* ============================================================
-   12.09.2026 — LE PIED DE LA BARRE, RAFFINÉ (ordre de Wilfrid : « rends cela
+   12.09.2026 — LE PIED DE LA BARRE, RAFFINÉ (ordre de Proprietaire : « rends cela
    plus raffiné, plus premium, plus chic »). Le vocabulaire est celui de la
    maison, pas un style de plus : le filet d'or de l'en-tête, le verre dépoli
    des cartes, le liseré intérieur clair qui donne l'épaisseur, et les chiffres
@@ -301,7 +301,7 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
 .ring-wrap{display:flex;flex-direction:column;align-items:center;gap:4px}
 .ring-label{font-size:var(--fs-xxs);font-weight:800;color:var(--tx-muted);text-transform:uppercase;letter-spacing:.4px}
 .cock-cols{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-top:16px;align-items:start}
-/* 17.10.2026, Wilfrid : « c est trop long, ca doit avoir une taille normale et
+/* 17.10.2026, Proprietaire : « c est trop long, ca doit avoir une taille normale et
    on doit scroller ». Les deux cartes du cockpit (HEUTE IM EINSATZ, WARNUNGEN
    & KONFLIKTE) rendaient leurs listes entieres et faisaient la page. La borne
    est derivee de l ecran (part de la hauteur visible), jamais un pixel fige,
@@ -312,7 +312,7 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
 .warnrow{border-left:4px solid;background:${C.lineSoft};border-radius:9px;padding:10px 12px;font-size:var(--fs-md);font-weight:600;margin-bottom:8px}
 .okrow{display:flex;gap:9px;align-items:center;color:${C.green};font-weight:700;font-size:var(--fs-md);padding:8px 2px}
 /* UN JETON NE DOIT PAS ELARGIR SON CONTENEUR — MAIS IL DOIT RESTER LISIBLE.
-   Premiere tentative : max-width + ellipse. Wilfrid l'a vu tout de suite —
+   Premiere tentative : max-width + ellipse. Proprietaire l'a vu tout de suite —
    « Ausfallschicht unbezahlt » devenait « Ausfallschicht unbez… ». Un statut
    tronque est PIRE qu'un statut sur deux lignes : on ne sait plus si la
    Schicht est payee ou non, et c'est exactement ce que le libelle existe pour
@@ -322,7 +322,7 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
    Attention : PAS de backtick dans ce fichier — le CSS vit dans un template
    literal, et un backtick de commentaire ferme la chaine. Fait deux fois. */
 /* 13.09.2026 — UN MOT NE SE COUPE PAS EN DEUX, ET LA MAISON L AVAIT DEJA
-   PAYE DEUX FOIS. « NI / CHT / IM / BEST / AN / D » a l ecran de Wilfrid, puis
+   PAYE DEUX FOIS. « NI / CHT / IM / BEST / AN / D » a l ecran de Proprietaire, puis
    la pastille de covoiturage cassee entre son pictogramme et sa lettre. Les
    deux fois, une rustine LOCALE : elargir une colonne, forcer nowrap sur une
    classe. La racine restait ici. Troisieme fois le 13.09 : « GESPERR / T FUR /
@@ -614,7 +614,7 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 .wm-prow{display:flex;align-items:center;gap:6px;font-size:var(--fs-xs);line-height:1.25}
 .wm-fn{font-weight:900;color:var(--tx-gold);background:${C.primPale};padding:1px 6px;border-radius:6px;font-size:var(--fs-3xs);white-space:nowrap;flex-shrink:0}
 .wm-nm{color:var(--tx-body);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
-.wm-car{font-size:var(--fs-xs);flex-shrink:0} /* T7 23.10 (Wilfrid : « ca doit etre bien visuel ») : le jeton 🏠 de la ligne d equipe de la mosaique, a cote du 🚗 — compact, la grille est dense au telephone. Jetons de statut seuls, aucune couleur en dur. */ .wm-zusatz{display:inline-flex;align-items:center;gap:2px;flex-shrink:0;white-space:nowrap} .wm-uk{display:inline-block;flex-shrink:0;font-size:var(--fs-3xs);line-height:1;padding:1px 3px;border-radius:5px;font-weight:var(--fw-zahl)} .wm-uk.ok{background:var(--st-ok-fl);box-shadow:inset 0 0 0 1px var(--st-ok)} .wm-uk.warn{background:var(--st-warn-fl);box-shadow:inset 0 0 0 1px var(--st-warn)} .wm-uk.gefahr{background:var(--st-gefahr-fl);color:var(--st-gefahr);box-shadow:inset 0 0 0 1px var(--st-gefahr)}
+.wm-car{font-size:var(--fs-xs);flex-shrink:0} /* T7 23.10 (Proprietaire : « ca doit etre bien visuel ») : le jeton 🏠 de la ligne d equipe de la mosaique, a cote du 🚗 — compact, la grille est dense au telephone. Jetons de statut seuls, aucune couleur en dur. */ .wm-zusatz{display:inline-flex;align-items:center;gap:2px;flex-shrink:0;white-space:nowrap} .wm-uk{display:inline-block;flex-shrink:0;font-size:var(--fs-3xs);line-height:1;padding:1px 3px;border-radius:5px;font-weight:var(--fw-zahl)} .wm-uk.ok{background:var(--st-ok-fl);box-shadow:inset 0 0 0 1px var(--st-ok)} .wm-uk.warn{background:var(--st-warn-fl);box-shadow:inset 0 0 0 1px var(--st-warn)} .wm-uk.gefahr{background:var(--st-gefahr-fl);color:var(--st-gefahr);box-shadow:inset 0 0 0 1px var(--st-gefahr)}
 .wm-more{font-size:var(--fs-xxs);font-weight:800;color:${C.slate2};margin-top:1px}
 .wm-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;padding-top:6px;border-top:1px solid ${C.lineSoft}}
 .wm-conf{font-size:var(--fs-xs);font-weight:800;color:${C.green}}.wm-conf.muted{color:${C.slate2}}
@@ -657,7 +657,7 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 .k2-hbtns{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px;flex-shrink:0;max-width:100%;min-width:0}
 .k2-mini{background:rgba(255,255,255,.08);border:none;color:${C.primSoft};width:30px;height:30px;border-radius:8px;font-size:var(--fs-lg);display:inline-flex;align-items:center;justify-content:center}
 .k2-mini:hover{background:rgba(255,255,255,.16)}.k2-mini.danger{color:#E3A0A0}
-/* 16.10.2026, Wilfrid (« tt les ecrans modifies doivent etre gepruft css ») :
+/* 16.10.2026, Proprietaire (« tt les ecrans modifies doivent etre gepruft css ») :
    un k2-mini qui PORTE UN MOT (Zwilling, Zeile, Zwilling fertig) n entre pas
    dans un carre de 30 px — le mot debordait sous l icone au telephone. La
    largeur suit le contenu ; le carre reste le plancher des boutons a icone. */
@@ -689,7 +689,7 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
    donc. Le Material y ajoute EN PLUS, parfois, un jeton de statut rouge
    ("nicht im Bestand", "fehlt X") : force dans 46px avec l'overflow-wrap
    anywhere du jeton (.wchip), le mot se repliait lettre par lettre --
-   "NI / CHT / IM / BEST / AN / D" a l'ecran de Wilfrid -- au lieu de revenir
+   "NI / CHT / IM / BEST / AN / D" a l'ecran de Proprietaire -- au lieu de revenir
    a la ligne entre deux MOTS. min-width (au lieu de width) laisse la colonne
    grandir jusqu'au mot le plus long quand il le faut, comme .absenz-tbl le
    fait deja plus bas dans ce fichier ; les lignes qui n'ont que la croix ne
@@ -1015,7 +1015,7 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 .chat-schichtliste{display:flex;flex-direction:column;gap:10px}
 .chat-schicht-karte{display:flex;flex-direction:column;gap:6px;text-align:left;width:100%;background:#fff;border:1px solid ${C.line};border-radius:14px;padding:12px 14px;cursor:pointer;font-family:inherit;transition:box-shadow .15s,border-color .15s;flex-shrink:0}/* 26.10.2026 — « corrige ceci urgemment » : depuis fcf0c2e11 (25.10, D2) la liste est bornée et défile, et au téléphone « button{min-height:44px} » (l.4856) remplace le minimum automatique d'un élément flex — les cartes, des <button>, s'écrasaient à 44 px et l'équipe passait SOUS la carte suivante (mesuré : boîte 47 px, contenu 98 px, 9/9). Une carte ne rétrécit jamais : c'est la liste qui défile. Posé en fin de ligne : le fichier garde ses 21440 lignes. */
 .chat-schicht-karte:hover{border-color:${C.prim};box-shadow:0 3px 12px rgba(16,24,38,.10)}
-/* 12.09.2026 — LE COURRIER DES MITARBEITER (ordre de Wilfrid : écrire à une
+/* 12.09.2026 — LE COURRIER DES MITARBEITER (ordre de Proprietaire : écrire à une
    Abteilung, et un écran de réception côté Disposition). */
 .chat-abt{margin-bottom:14px;padding:12px 14px;border:1px solid ${C.line};border-radius:16px;background:${C.card}}
 .chat-abt-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-bottom:10px}
@@ -1758,7 +1758,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .side-grp.gopen .grp-caret{transform:rotate(-90deg)}
 .side-grp-items{max-height:0;overflow:hidden;transition:max-height .32s ease}
 .side-grp.gopen .side-grp-items{max-height:720px}
-/* 11.08 (Wilfrid) : « à Mitarbeiter-Ansicht on ne voit pas tous les
+/* 11.08 (Proprietaire) : « à Mitarbeiter-Ansicht on ne voit pas tous les
    Mitarbeiter ». La liste les contenait TOUS (data.stammdaten.mitarbeiter,
    71 personnes) — c'est ce bloc qui les coupait : 720 px à ~38 px la ligne,
    soit 19 visibles, et overflow:hidden rendait les 52 autres inatteignables.
@@ -1846,7 +1846,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
  .side-close{display:inline-flex!important;align-items:center;justify-content:center;margin-left:auto;width:38px;height:38px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#C4CEDA;font-size:var(--fs-xl);cursor:pointer;flex:0 0 auto;padding:0;line-height:1}
  .side-close:active{transform:scale(.93)}
  .side-nav{flex-direction:column!important;flex:1 1 auto!important;width:100%;overflow-x:hidden;overflow-y:auto;gap:0;padding:8px 10px 10px;-webkit-overflow-scrolling:touch}
- /* 12.09.2026, ordre de Wilfrid : « arrange bien l'espacement entre les
+ /* 12.09.2026, ordre de Proprietaire : « arrange bien l'espacement entre les
     menus de la nav sur mobile ». Mesuré avant : des écarts de 0, 1 et 3 px
     au hasard entre les entrées, et un titre de groupe qui prenait 44 px
     sans qu'on voie où un groupe finit. Le rythme est désormais explicite :
@@ -1921,7 +1921,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
  .side-foot .lang-sel{display:block!important;grid-column:1/-1;width:100%;min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.06);color:#C4CEDA;font-size:var(--fs-sm);font-weight:700;padding:6px 8px}
  .side-foot .side-out{display:flex!important;align-items:center;justify-content:center;gap:7px;border:1px solid rgba(255,255,255,.14);padding:0 10px;min-height:44px;border-radius:12px;font-size:var(--fs-md);color:#D8DFE9;margin:0;white-space:nowrap}
  .side-foot .side-out span{display:inline!important}
- /* 16.10.2026, ordre de Wilfrid : « Abmelden et Profil wechseln doivent etre
+ /* 16.10.2026, ordre de Proprietaire : « Abmelden et Profil wechseln doivent etre
     sur la meme ligne horizontale ». Les colonnes 1/2 et 2/3 ci-dessous
     existaient depuis le bureau (>=1021px, display:grid) mais le telephone
     restait en colonne flex : une grille sans grille. La voici. */
@@ -2794,7 +2794,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .kf-item.blau{border-left-color:${C.blue}}
 .kf-item-h{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .kf-item-t{font-size:var(--fs-md);min-width:0;overflow-wrap:break-word} /* F2 */
-/* 05.09 (20 h 30) — URGENCE DE WILFRID : « Eskalation et Radar, les Öffnen ne sont pas alignes ». La liste
+/* 05.09 (20 h 30) — URGENCE DE PROPRIETAIRE : « Eskalation et Radar, les Öffnen ne sont pas alignes ». La liste
    partage .kf-item-h (flex-wrap:wrap) : un titre long renvoyait le bouton a la ligne, tantot a droite, tantot
    dessous. Sous .esk-liste l en-tete ne se plie plus : le titre se plie DANS sa colonne, le bouton reste dans
    la sienne, a droite, a la meme largeur minimale sur chaque ligne. Les autres listes ne bougent pas. */
@@ -2955,7 +2955,7 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
 .kanal-b-h{display:flex;gap:8px;align-items:baseline;margin-bottom:2px}
 .kanal-b-von{font-weight:800;font-size:var(--fs-sm);color:${C.ink}}
 .kanal-b-ts{font-size:var(--fs-xxs);color:var(--tx-muted)}
-.kanal-compose{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;border-top:1px solid ${C.line};padding-top:10px}.kanal-compose>.kf-lt-akt{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.kanal-compose>.kf-lt-akt>.inp{flex:1 1 150px;min-width:0;border-radius:999px}   /* 09.11 Wilfrid : la saisie Sakra écrasée en colonne au téléphone (choix sur leur ligne, texte + Senden dessous) */
+.kanal-compose{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;border-top:1px solid ${C.line};padding-top:10px}.kanal-compose>.kf-lt-akt{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.kanal-compose>.kf-lt-akt>.inp{flex:1 1 150px;min-width:0;border-radius:999px}   /* 09.11 Proprietaire : la saisie Sakra écrasée en colonne au téléphone (choix sur leur ligne, texte + Senden dessous) */
 .kanal-compose textarea{flex:1 1 180px;min-width:0;min-height:46px;border-radius:23px;padding:12px 16px;resize:none;line-height:1.35}.kanal-compose>.btn-mini{min-height:46px;padding:0 20px;border-radius:999px;border:0;background:${C.ink};color:${C.card};font-weight:800;box-shadow:0 8px 18px -10px ${C.ink}}.kanal-compose>.btn-mini:disabled{opacity:.4;box-shadow:none}
 [data-theme=dark] .kanal-thread{background:#1B222D;border-color:#28323F}
 [data-theme=dark] .kanal-b{background:#212a36;border-color:#2E3947}
@@ -3067,14 +3067,14 @@ td.red,td.red b{color:${C.red}}
    sa règle réglable, ce que ça donne et ce que ça coûte. Cinq colonnes sur
    grand écran, empilées sur téléphone — « Ergebnis » relit la règle en clair,
    « Betrag » porte l'argent. */
-/* 04.09.2026 (constat de Wilfrid, 14 h) — UNE SEULE ECHELLE DE TYPE. Ce tableau portait quatre tailles pour
+/* 04.09.2026 (constat de Proprietaire, 14 h) — UNE SEULE ECHELLE DE TYPE. Ce tableau portait quatre tailles pour
    quatre colonnes de meme rang (nom --fs-lg, sous-ligne sans taille, selecteur --fs-lg, pastilles --fs-xxs/900,
    retour au standard en .linkbtn or/800) et neuf cartes flottantes. Etiquette --fs-xs, nom --fs-md/600,
    tout le reste --fs-sm — et UNE carte, UNE ombre, des lignes separees par un filet. */
-/* 06.09.2026 (ordre de Wilfrid, 03 h 35 : « les textes sont trop grossiers ») — TROIS MESURES.
+/* 06.09.2026 (ordre de Proprietaire, 03 h 35 : « les textes sont trop grossiers ») — TROIS MESURES.
    (1) L'ETIQUETTE DE COLONNE PESAIT PLUS QUE CELLE DE LA MAISON : --fs-xs (11 px) ici, --fs-xxs
        (10 px) partout ailleurs (.tbl th). Elle rentre dans le rang.
-   (2) DEUX INTERLETTRES : .06em sur l'en-tete, .02em sur la pastille. Wilfrid les a fait retirer
+   (2) DEUX INTERLETTRES : .06em sur l'en-tete, .02em sur la pastille. Proprietaire les a fait retirer
        le 05.09 (« les textes sont moches ») ; il n'en reste aucun dans ce tableau.
    (3) L'ARGENT N'AVAIT PAS DE COLONNE. Le montant d'une categorie courait dans la sous-ligne
        grise — « 3 Position(en) · 600,00 € » — a gauche, en graisse 400, colle a un compte. Neuf
@@ -3247,7 +3247,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .td-cal-b{align-self:flex-end;margin-top:auto;font-size:var(--fs-xxs);font-weight:900;background:${C.prim};color:#221A08;border-radius:999px;min-width:17px;height:17px;display:flex;align-items:center;justify-content:center;padding:0 4px}
 .td-org{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#E7EEF6;border-radius:10px;padding:8px 10px;margin-top:2px}
 .td-org .inp{width:auto;flex:0 0 auto}
-/* 05.09 — LE DETAIL D UNE AUFGABE (Wilfrid : « ca doit s ouvrir pour qu on voie
+/* 05.09 — LE DETAIL D UNE AUFGABE (Proprietaire : « ca doit s ouvrir pour qu on voie
    le detail de tout ce qui a ete ecrit »). L en-tete devient le bouton qui
    deplie : il en porte le curseur et l anneau de focus, sans changer sa forme. */
 .td-karte-h{cursor:pointer;border-radius:var(--r-s)}
@@ -3455,7 +3455,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
    bas) : sa hauteur neuve ne déborde pas la page.
    Preuve avant/après : src/__tests__/lauf4/harmonie-coque-menu.test.js */
 .side-nav .mvs-grp .side-grp-items button:not(.side-grp-h)>span{overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:break-word;line-height:1.25;
- /* 17.10.2026, Wilfrid (capture Mitarbeiter-Ansicht) : un nom passe en deux
+ /* 17.10.2026, Proprietaire (capture Mitarbeiter-Ansicht) : un nom passe en deux
     lignes restait CENTRE dans le reste du bouton — un <button> centre son
     texte par defaut, et la regle ci-dessus n avait ouvert que le renvoi.
     Le nom prend la place restante et s aligne a gauche, contre sa pastille,
@@ -3530,7 +3530,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .matrix-scroll{max-height:min(66vh,620px);overflow:auto}
 /* Longues listes de cartes (Kosten, Anfragen, Belege, Aufgaben…) : bornées. */
 .kf-liste{max-height:min(60vh,560px);overflow-y:auto;padding-right:2px}
-.kf-liste.ganz{max-height:none;overflow:visible;padding-right:0} /* 04.09 (17 h), Wilfrid : « le cadre des Stellungnahmen est petit, on ne voit pas les notes » — les Stellungnahmen et la Noten-Übersicht se lisent en entier, jamais dans une lucarne de 60 vh */
+.kf-liste.ganz{max-height:none;overflow:visible;padding-right:0} /* 04.09 (17 h), Proprietaire : « le cadre des Stellungnahmen est petit, on ne voit pas les notes » — les Stellungnahmen et la Noten-Übersicht se lisent en entier, jamais dans une lucarne de 60 vh */
 
 /* Prévision carburant (P8) : mini-grille de cartes, responsive. */
 .prog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
@@ -3793,7 +3793,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
   radial-gradient(128% 108% at 50% 44%,transparent 44%,rgba(2,6,11,.72) 100%)}
 /* ============================================================
    12.09.2026 — LE CHOIX DU PROFIL, POUR UN COMPTE QUI EN PORTE BEAUCOUP.
-   Ordre de Wilfrid : « quand il y a beaucoup de profils à choisir sur le
+   Ordre de Proprietaire : « quand il y a beaucoup de profils à choisir sur le
    desktop c'est très moche ; rends cette partie très stylée, très chic, même
    sur le mobile, rends cela ultra premium ».
 
@@ -4050,7 +4050,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 [data-theme=dark] .mat-verf .mat-qr-karte{background:#171D26;border-color:#4A3A1E}
 [data-theme=dark] .mat-verf .mat-qr-karte .qr-wrap{background:#fff;border-color:#8E7135}
 /* ---- Cartes de suivi (Rückgaben/Vorschläge/Bericht) : relief + titres serif ---- */
-/* 06.09 (02 h 50) — WILFRID : « a Material › Verlauf il faut arranger les ecritures, et storniert ne se voit pas bien ».
+/* 06.09 (02 h 50) — PROPRIETAIRE : « a Material › Verlauf il faut arranger les ecritures, et storniert ne se voit pas bien ».
    Le journal des mouvements (.mv-journal) : une ligne annulee se lit comme annulee — bande rouge, article barre,
    texte en retrait — et son jeton vit dans la colonne AKTION, la ou l oeil lit le geste ; la colonne Dokumentation
    s ordonne en trois lignes (etat et notiz / auteur / jetons) au lieu d une seule ligne qui court. */
@@ -4175,7 +4175,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 
 /* Vorschlag : aucun cadre ni action ne peut sortir de l'ecran, sur desktop ou mobile. */
 .mat-vorschlag-card{width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow:hidden}
-/* 06.09 (03 h 05) — WILFRID : « a Vorschlag il faut retravailler les textes ». Les faits en grille, la phrase dessous. */
+/* 06.09 (03 h 05) — PROPRIETAIRE : « a Vorschlag il faut retravailler les textes ». Les faits en grille, la phrase dessous. */
 .mat-vorschlag-card .mv-fakten{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px 14px;margin:2px 0 0}
 .mat-vorschlag-card .mv-fakt{min-width:0}
 .mat-vorschlag-card .mv-fakt dt{font-size:var(--fs-xxs);color:var(--tx-muted);text-transform:uppercase}
@@ -4259,7 +4259,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
   .side-foot .ui-tgl .ui-ic{width:40px}
   .side-foot .lang-sel{grid-column:1/-1;width:100%;height:100%;min-height:34px}
   .side-foot .mode-pill{grid-column:1/-1;padding:3px 8px;font-size:var(--fs-3xs);opacity:.85}
-  /* 16.10.2026, ordre de Wilfrid : les deux boutons du pied sur UNE ligne —
+  /* 16.10.2026, ordre de Proprietaire : les deux boutons du pied sur UNE ligne —
      meme grille que le bureau, ici aussi. */
   .side-foot{display:grid;grid-auto-flow:row dense;grid-template-columns:1fr 1fr;gap:7px;align-items:stretch}
   .side-foot .side-wechsel{grid-column:1/2;justify-content:center;padding:9px 6px;font-size:var(--fs-sm);gap:6px}
@@ -4276,7 +4276,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
       commentaire — le mien a fermé la chaîne et cassé cinq bancs.) -- */
 
 /* 12.09.2026 — LE CHOIX DE LA POLICE SE VOIT.
-   Wilfrid, deux fois : « on ne peut plus choisir les fontes de police ? »,
+   Proprietaire, deux fois : « on ne peut plus choisir les fontes de police ? »,
    puis « rends le choix des fontes plus visible ». Il etait la, au meme
    endroit, mais depuis que celui de la langue a quitte le pied il restait seul
    et gris, affichant « Standard » — un mot qui ne dit ni police, ni langue, ni
@@ -4289,7 +4289,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .schrift-sel:hover,.schrift-sel:focus{border-color:rgba(194,154,75,.45)!important;
   color:#F2E3BE!important;
   background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.06))!important}
-/* 12.09.2026, ordre de Wilfrid : « la selection doit etre dans le meme theme
+/* 12.09.2026, ordre de Proprietaire : « la selection doit etre dans le meme theme
    que la nav, bleu nuit or ». La liste deroulante est rendue par le systeme,
    pas par la page : sans ces deux regles Windows la peint en blanc, et le
    choix d'une police ouvrait un rectangle blanc au milieu d'une barre bleu
@@ -4301,7 +4301,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 
 /* -- Multi-profils : « Profil wechseln » dans le pied du tiroir (sans Abmelden) --
    12.09.2026 : redessine en carte doree pendant une heure, puis remis tel quel
-   sur decision de Wilfrid (« remets comme c'etait, c'etait beau »). Ce qui le
+   sur decision de Proprietaire (« remets comme c'etait, c'etait beau »). Ce qui le
    rendait introuvable n'etait pas sa forme : c'etait la QUATRIEME ligne du
    pied, la pastille « Lokal », partie depuis. -- */
 .side-wechsel{border-color:rgba(194,154,75,.4)!important;color:#E4C98D!important}
@@ -4916,7 +4916,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .side-foot>.fuss-warte,.side-foot>.fuss-halt,.side-foot>.fuss-korb,.side-foot>.fuss-fremd{
   grid-column:1/-1;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:break-word;white-space:normal}
 .side-foot .fuss-warte-halt,.side-foot .fuss-grund{white-space:normal;overflow-wrap:break-word}
-/* 16.10.2026 · ORDRE DE WILFRID (« le CSS est falsch », capture du tiroir) —
+/* 16.10.2026 · ORDRE DE PROPRIETAIRE (« le CSS est falsch », capture du tiroir) —
    L'AVIS DE LA FILE ETAIT ILLISIBLE DANS LE TIROIR. La classe .fuss-warte porte
    l'ambre du THEME CLAIR (#8A5119) sur un fond qui, dans le tiroir, est
    TOUJOURS sombre : « 1 Änderung wartet » devenait un murmure. Dans le
@@ -4947,7 +4947,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 [data-theme=dark] .kf-chip.orange{color:#D9A05B!important} /* K-1946 : ANSEHEN gardait l encre claire posee en ligne */
 /* ---- 04.09.2026 (12 h 40), session — classes rendues par les constructeurs de la ronde ABC (css_manquant) ---- */
 .kf-papierkorb{border-left-style:dashed;opacity:.86}
-.kf-item.klickbar{cursor:pointer} /* 04.09 (14 h 30), Wilfrid : la tuile et la ligne d un Bericht s ouvrent au clic */
+.kf-item.klickbar{cursor:pointer} /* 04.09 (14 h 30), Proprietaire : la tuile et la ligne d un Bericht s ouvrent au clic */
 .kf-item.klickbar:hover{border-color:${C.amber}}
 .kf-item.klickbar:focus-visible{outline:2px solid ${C.amber};outline-offset:2px}
 /* ---- 04.09.2026 (15 h 40), session — classes rendues par la ronde des audits (tuiles et lignes qui s ouvrent, etiquettes en ligne flex) ---- */
@@ -4976,7 +4976,7 @@ tr.klickbar:focus-visible{outline:2px solid ${C.amber};outline-offset:-2px}
    impute 61 a deux rangees : .kf-item-h et .kf-lt-akt. Le zero y est pose par
    un selecteur UNIVERSEL (.kf-item-h>*) et par la ligne ci-dessus, et il
    retire a leurs libelles le plancher naturel de CSS — le defaut de la capture
-   de Wilfrid, au meme endroit, dans d autres ecrans.
+   de Proprietaire, au meme endroit, dans d autres ecrans.
    POURQUOI PAS SUR LE SELECTEUR UNIVERSEL : rendre le plancher a TOUS les
    enfants le donnerait aussi aux boutons, et un bouton d une icone deviendrait
    large de dix-huit caracteres. Le zero reste donc leur regle ; seules les
@@ -5013,7 +5013,7 @@ tr.klickbar:focus-visible{outline:2px solid ${C.amber};outline-offset:-2px}
 .stk .kf-item-g{font-style:normal}
 .stk .kf-chip{font-size:var(--fs-xs);font-weight:600;letter-spacing:.02em;text-transform:none}
 .stk .sec-h .wchip{font-size:var(--fs-xs);font-weight:600;letter-spacing:.02em}
-/* ---- 04.09.2026 (13 h 55), Wilfrid : la saisie de date, premium et harmonieuse partout (composant DatumFeld) ---- */
+/* ---- 04.09.2026 (13 h 55), Proprietaire : la saisie de date, premium et harmonieuse partout (composant DatumFeld) ---- */
 /* 311 . LE CHAMP RESERVE ONZE CARACTERES, MAIS LE CALQUE N EN VOIT PAS LA
    MOITIE. Le texte de la date est pose par un calque absolu (.datum-anzeige)
    a 12 px du bord gauche et 40 px du bord droit, les 40 laissant la place a
@@ -5076,7 +5076,7 @@ input[type=date],input[type=datetime-local],input[type=month],input[type=time]{f
 .bub-korr{font-style:italic;opacity:.7}
 .bub-edit{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:4px}
 
-/* ---- 04.09.2026 (18 h), session — ronde FORMATAGE (Wilfrid : « c est grossier »), regles rendues par les constructeurs ---- */
+/* ---- 04.09.2026 (18 h), session — ronde FORMATAGE (Proprietaire : « c est grossier »), regles rendues par les constructeurs ---- */
 /* Lohnabrechnung hochladen : la rangee replie, la date entre dans le cadre (remplace la grille 1fr 150px 1fr auto de la l.799) */
 .lohn-form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 14px}
 .lohn-feld{display:flex;flex-direction:column;gap:5px;min-width:0;flex:0 1 auto}
@@ -5122,7 +5122,7 @@ input[type=date],input[type=datetime-local],input[type=month],input[type=time]{f
  .kos-vpf-z>.inp.w-betrag{grid-column:2;grid-row:2;width:100%;min-width:0}
  .kos-vpf-z>.btn-ghost{grid-column:3;grid-row:2;min-width:var(--tap);min-height:var(--tap);padding:0;justify-content:center}
 }
-/* 06.09.2026 (ordre de Wilfrid, 03 h 35) — LE PIED METTAIT TOUT EN 800. Le mot
+/* 06.09.2026 (ordre de Proprietaire, 03 h 35) — LE PIED METTAIT TOUT EN 800. Le mot
    « Gesamt », le compte des lignes et le montant pesaient le meme poids : trois
    rangs, une seule graisse. Le poids revient a .b — le mot et l argent — et le
    compte redescend au corps de texte.
@@ -5179,7 +5179,7 @@ input[type=date],input[type=datetime-local],input[type=month],input[type=time]{f
 .inp.korr{background:${C.primPale}}
 [data-theme=dark] .inp.korr{background:#26221A}
 @media(max-width:640px){.pj-zahl{margin-left:0;align-items:flex-start;text-align:left}}
-/* Wilfrid 18 h 25 : « toutes les colonnes ou il y a des dates : trop d espace, trop large, grossier » — un champ de date a LA LARGEUR D UNE DATE, jamais celle de sa colonne */
+/* Proprietaire 18 h 25 : « toutes les colonnes ou il y a des dates : trop d espace, trop large, grossier » — un champ de date a LA LARGEUR D UNE DATE, jamais celle de sa colonne */
 .datum-feld.inp{width:calc(16ch + 45px);max-width:100%;flex:0 0 auto;font-weight:400;text-transform:none}
 .datum-feld.inp.w-text,.datum-feld.inp.grow,.datum-feld.inp.voll{width:100%;flex:1 1 auto}
 .datum-feld.inp.cell,.datum-feld.inp.mini{width:calc(16ch + 36px);min-height:40px}
@@ -5187,7 +5187,7 @@ input[type=date],input[type=datetime-local],input[type=month],input[type=time]{f
 .datum-anzeige{left:11px;right:34px;font-size:var(--fs-md);letter-spacing:.1px}
 .datum-icon{right:9px;font-size:var(--fs-sm)}
 input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100%}
-/* 30.09.2026 — LA LARGEUR D UN MOIS. La regle de Wilfrid (« la largeur d une
+/* 30.09.2026 — LA LARGEUR D UN MOIS. La regle de Proprietaire (« la largeur d une
    date, jamais celle de sa colonne ») vaut pour le mois aussi, mais un mois
    ne s ecrit pas en douze signes : « September 2026 » en demande 119 px la
    ou le champ ne lui en laissait qu environ 110, et se lisait « September
@@ -5197,7 +5197,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 input[type=month].inp{width:calc(15ch + 44px)}
 .tbl td .datum-feld.inp{min-height:36px}
 @media(max-width:560px){.datum-feld.inp,input[type=date].inp,input[type=month].inp{width:100%}}
-/* ALLE AUFGABEN — ALLE ABTEILUNGEN (Wilfrid 18 h 15 : « redesign, c est grossier » ; 18 h 20 : « trop d espace aux dates ») */
+/* ALLE AUFGABEN — ALLE ABTEILUNGEN (Proprietaire 18 h 15 : « redesign, c est grossier » ; 18 h 20 : « trop d espace aux dates ») */
 .taa-kopf-akt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .taa-kpis{margin-bottom:12px}
 .taa-kpi .kl{margin:0 0 6px}
@@ -5233,14 +5233,14 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .taa-anhang{cursor:pointer}
 .taa-tagzeile{display:flex;flex-direction:column;gap:2px}
 @media(max-width:560px){.taa-filter .taa-f,.taa-filter .taa-f.wide,.taa-filter .taa-f-datum{flex:1 1 100%}.taa-f>select.inp,.taa-f>input.inp{width:100%;max-width:none}.taa-akt{justify-content:flex-start}}
-/* Baustellen-Chat (Wilfrid 18 h 50 : « mal formate, tres moche quand on ouvre un fil archive ») */
+/* Baustellen-Chat (Proprietaire 18 h 50 : « mal formate, tres moche quand on ouvre un fil archive ») */
 .kf-item-n{flex:0 0 auto;font-size:var(--fs-lg);line-height:1}
 @media(max-width:760px){.dispo-chat .sec-h>.btn-ghost.sm{order:-1;flex:0 0 auto;margin:0 0 6px 12px!important}}
 .dispo-chat .bubbles .dayname{margin-top:6px}
-/* Ziele/Aufgaben : la consigne « Nachzubessern » (Wilfrid 19 h 55) */
+/* Ziele/Aufgaben : la consigne « Nachzubessern » (Proprietaire 19 h 55) */
 .hint.orange{background:${C.amberSoft};color:${C.amber};border-left:3px solid ${C.amber}}
 [data-theme=dark] .hint.orange{background:#2E2213;color:#D9A05B}
-/* ---- ronde RESPONSIVE (Wilfrid 20 h 25 : « toute l app mobile responsive, d urgence ») — regles rendues par les constructeurs ---- */
+/* ---- ronde RESPONSIVE (Proprietaire 20 h 25 : « toute l app mobile responsive, d urgence ») — regles rendues par les constructeurs ---- */
 /* Dispo legacy : la table qui devient carte sous 620 px */
 .table-scroll.ts-karten{overflow:auto}
 .tbl.tbl-karten{width:100%} .tbl.zr-regeln td{vertical-align:middle;padding:7px 6px}.tbl.zr-regeln th{padding:7px 6px}.tbl.zr-regeln td.zr-satz{white-space:nowrap}.tbl.zr-regeln td.zr-satz>.inp.lohn{width:calc(6ch + 24px);margin-right:4px;vertical-align:middle}.tbl.zr-regeln td.zr-satz>.jw{vertical-align:middle;width:calc(4ch + 44px)}.tbl.zr-regeln td.zr-satz .jw-knopf{min-width:0;width:100%}.tbl.zr-regeln .inp.w-zeit{width:calc(5ch + 26px)}.tbl.zr-regeln .datum-feld.inp.cell{width:calc(12ch + 40px)}.tbl.zr-regeln td.zr-tage{white-space:normal;width:20ch;min-width:18ch}.tbl.zr-regeln .inp.w-monat{width:calc(12ch + 26px)}.zr-tage .chk{display:inline-flex;margin:0 6px 2px 0}.tbl.zr-regeln .inp.zr-lohnart{width:calc(5ch + 28px)}.tbl.zr-regeln td.zr-name .wchip{white-space:normal;display:inline-block;margin-top:4px}.zr-wrap.tbl-wrap{max-height:none}.tbl.zr-regeln td.zr-art{width:20ch;min-width:16ch}.tbl.zr-regeln td.zr-art .jw{width:100%}.tbl.zr-regeln td.zr-art .jw-knopf{height:auto;min-height:40px}.tbl.zr-regeln td.zr-art .jw-wert{white-space:normal;text-align:left;line-height:1.2}@media(max-width:620px){.tbl.zr-regeln td.zr-tage,.tbl.zr-regeln td.zr-satz{width:100%;min-width:0}.tbl.zr-regeln td.zr-tage,.tbl.zr-regeln td.zr-name{flex-wrap:wrap;justify-content:flex-start}.tbl.zr-regeln tbody td.zr-tage[data-lbl]:before{flex:0 0 100%;width:100%}.tbl.zr-regeln td.zr-name>.zr-uez{flex:1 1 100%}.tbl.zr-regeln td.zr-satz>.inp.lohn{width:calc(8ch + 24px)}.tbl.zr-regeln td .inp.w-monat{width:100%}.zr-tage .chk{margin:0 12px 6px 0}}   /* K1-LOHN-ZUSCHLAG 30.10.2026 (Inhaber Foto 1) : Zuschlag-Regeln ohne waagerechtes Scrollen, NAME ≥ 12 Zeichen, LOHNART ganz sichtbar, Karten unter 620 px */
@@ -5265,7 +5265,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 /* les largeurs nommees qui remplacent les px du JSX */
 .row2.row2-eng{max-width:380px;margin:0 auto}
 @media(max-width:560px){.row2.row2-eng{max-width:100%}}
-.k2-in.k2-in-uk{min-width:78px} /* T7 23.10 (Wilfrid : « ca doit etre bien visuel ») : JosanWahl pose style et classe sur l ENVELOPPE ; le cadre que l oeil voit est le bouton .jw-knopf. L etat 🏠 descend jusqu a lui par CLASSE (App.jsx:10913), et s ecrit en clair dans la puce .uk-chip. */ .jw.k2-in-uk.k2-uk-vorhanden .jw-knopf{border-color:var(--st-ok);box-shadow:inset 4px 0 0 var(--st-ok)} .jw.k2-in-uk.k2-uk-andere .jw-knopf{border-color:var(--st-warn);box-shadow:inset 4px 0 0 var(--st-warn)} .jw.k2-in-uk.k2-uk-fehlt .jw-knopf{border-color:var(--st-gefahr);background:var(--st-gefahr-fl);box-shadow:0 0 0 1px var(--st-gefahr)} .uk-chip{display:block;width:max-content;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-transform:none;letter-spacing:0} .k2-team td .uk-chip{margin:3px auto 0} .uk-chip.ok{background:var(--st-ok-fl);color:var(--st-ok)} .uk-chip.warn{background:var(--st-warn-fl);color:var(--st-warn)} .uk-chip.gefahr{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
+.k2-in.k2-in-uk{min-width:78px} /* T7 23.10 (Proprietaire : « ca doit etre bien visuel ») : JosanWahl pose style et classe sur l ENVELOPPE ; le cadre que l oeil voit est le bouton .jw-knopf. L etat 🏠 descend jusqu a lui par CLASSE (App.jsx:10913), et s ecrit en clair dans la puce .uk-chip. */ .jw.k2-in-uk.k2-uk-vorhanden .jw-knopf{border-color:var(--st-ok);box-shadow:inset 4px 0 0 var(--st-ok)} .jw.k2-in-uk.k2-uk-andere .jw-knopf{border-color:var(--st-warn);box-shadow:inset 4px 0 0 var(--st-warn)} .jw.k2-in-uk.k2-uk-fehlt .jw-knopf{border-color:var(--st-gefahr);background:var(--st-gefahr-fl);box-shadow:0 0 0 1px var(--st-gefahr)} .uk-chip{display:block;width:max-content;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-transform:none;letter-spacing:0} .k2-team td .uk-chip{margin:3px auto 0} .uk-chip.ok{background:var(--st-ok-fl);color:var(--st-ok)} .uk-chip.warn{background:var(--st-warn-fl);color:var(--st-warn)} .uk-chip.gefahr{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
 @media(max-width:560px){.k2-in.k2-in-uk{min-width:0;width:100%}}
 .inp.w-vertrag{min-width:150px}
 @media(max-width:620px){.inp.w-vertrag{min-width:0;width:100%}}
@@ -5410,7 +5410,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .mat-sheet-kopf>div{flex:1 1 160px;min-width:0}
 .mat-verf .mat-qr-karte>div{flex:1 1 auto;min-width:0}
 .mat-verf .mat-qr-karte>div>b{display:block;overflow-wrap:anywhere}
-/* Dokumente-Matrix (Wilfrid 22 h 40) : le nom et le jeton « gesperrt » ne se touchent plus */
+/* Dokumente-Matrix (Proprietaire 22 h 40) : le nom et le jeton « gesperrt » ne se touchent plus */
 .ma-dok-name{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:100%}
 .ma-dok-name>.kf-chip{flex:0 0 auto}
 /* ---- fin ronde FORMATAGE ---- */
@@ -5429,7 +5429,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 
 /* ============================================================
    04.09.2026 (20 h 25) · RONDE RESPONSIVE — LA COQUILLE (agent SHELL)
-   Wilfrid : « rends d urgence toute l application mobile responsive,
+   Proprietaire : « rends d urgence toute l application mobile responsive,
    c est tres tres moche ».
 
    Ce bloc est le DERNIER de la feuille : a specificite egale il gagne la
@@ -5575,7 +5575,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 
 /* ===================================================================
    V25 · LA LANGUE DE DESIGN PREMIUM DE LA MAISON — 05.09.2026
-   Wilfrid, 08 h : « les couleurs sont deja bonnes, mais le rendu doit
+   Proprietaire, 08 h : « les couleurs sont deja bonnes, mais le rendu doit
    etre plus premium partout ; tout doit etre plus raffine, plus luxueux
    — et mobile responsive ».
 
@@ -5967,7 +5967,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 }
 /* == ANKER-MA-B == fin app mitarbeiter — premium 05.09 == */
 /* ===== unterkunft & fahrgemeinschaft — premium 05.09 =====
-   Ordre de Wilfrid (08 h) : la palette ne bouge pas, la MATIERE monte
+   Ordre de Proprietaire (08 h) : la palette ne bouge pas, la MATIERE monte
    d un cran ; le FOND ne change pas ; tout se tient a 360/390/768/1440.
    Tout est porte par .uk-bereich / .fg-bereich, deux poignees AJOUTEES a
    la racine des deux Bereich : .uk-karte, .uk-kopf, .uk-fakten et
@@ -6020,7 +6020,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 /* ===================================================================
    COCKPIT & TUILES — 05.09.2026, territoire 2/13.
 
-   Ordre de Wilfrid : « les couleurs sont deja bonnes, mais le rendu doit
+   Ordre de Proprietaire : « les couleurs sont deja bonnes, mais le rendu doit
    etre plus premium partout ». Aucune couleur de C.* ne bouge ici, aucune
    classe n est renommee, aucun mot n est change : ce bloc travaille la
    MATIERE du tableau de bord — la surface de l en-tete, la respiration des
@@ -7340,7 +7340,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .richtig-marke{font-variant-numeric:tabular-nums}
 /* ---- fin composants partages & dialogues ---- */
 /* ==== fuhrpark & kraftstoff — premium 05.09 ==== */
-/* Ordre de Wilfrid (05.09.2026, 08 h) : plus premium partout, et toute
+/* Ordre de Proprietaire (05.09.2026, 08 h) : plus premium partout, et toute
    l app responsive. LE FOND NE BOUGE PAS — memes ecrans, memes mots,
    memes gestes : ce bloc ne travaille QUE la matiere (surfaces, ombres,
    bordures, rayons, espacements, poids, etats, mouvement, pouce).
@@ -7592,7 +7592,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
    MATERIAL & QR — PREMIUM 05.09.2026   (territoire 7/13)
 
    « Les couleurs sont deja bonnes, mais le rendu doit etre plus
-   premium partout » (Wilfrid, 05.09, 08 h). La palette ne bouge donc
+   premium partout » (Proprietaire, 05.09, 08 h). La palette ne bouge donc
    pas d un pixel : ce bloc ne travaille que la MATIERE des ecrans du
    materiel et du QR — MaterialLage, Artikel im Lager, Ausgabe et
    Rueckgabe, le Radar, le Journal des Bewegungen, la Pruefung, et
@@ -8016,7 +8016,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
      large defile DANS son cadre ; les longs libelles se coupent au mot. — */
 /* 01.10.2026 (Wortlaut 308) — CETTE REGLE REPOSAIT LE DEFAUT. Elle est plus
      forte que .drow .grow et remettait min-width:0 DANS le territoire, donc
-     sur les ecrans ou la capture de Wilfrid a ete prise : la correction d au
+     sur les ecrans ou la capture de Proprietaire a ete prise : la correction d au
      dessus n y servait a rien. Son intention reste tenue — rien ne defile
      horizontalement, puisque le plancher est borne a 100%. */
 .stk .sec-t,.stk .kf-item-t{overflow-wrap:break-word;min-width:0}
@@ -8145,7 +8145,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 /* ---- fin lohn — premium 05.09 ---- */
 
 /* ===================================================================
-   06.09.2026 (03 h 20) · WILFRID — L ONGLET KLAERUNG SE LIT COMME UNE FICHE.
+   06.09.2026 (03 h 20) · PROPRIETAIRE — L ONGLET KLAERUNG SE LIT COMME UNE FICHE.
    -------------------------------------------------------------------
    ORDRE : « l onglet Klaerung dans Lohn doit etre mieux designe — les
    textes, etc. »
@@ -8314,7 +8314,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 
 /* ============================================================
    VERLAUF — WER HAT WAS GETAN : LE TEXTE ET LA POLICE DE LA LIGNE.
-   Ordre de Wilfrid, 06.09.2026 (03 h 40) : « retravaille le texte, la
+   Ordre de Proprietaire, 06.09.2026 (03 h 40) : « retravaille le texte, la
    police ». Ce bloc ferme la feuille pour ce territoire ; il gagne sur les
    deux passages qui le precedent — le bloc d origine du n°99 et la vague
    premium du 05.09 — sans effacer une seule de leurs lignes.
@@ -8441,7 +8441,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 }
 
 /* ============================================================
-   06.09.2026 · ORDRE DE WILFRID (03 h 15) — « l onglet Praesenz doit
+   06.09.2026 · ORDRE DE PROPRIETAIRE (03 h 15) — « l onglet Praesenz doit
    egalement etre mieux formate ».
 
    CE QUI ETAIT MESURE. La regle .pkx-row declarait QUATRE pistes de grille
@@ -8776,7 +8776,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
    fenetre 5, mesure trois fois ailleurs : 1 090 px pour un mot de 81 dans le
    Kompass, 648 px pour un mot de 48 dans le Bericht-Leser). Soixante-quatre
    fichiers emploient cette classe, et quinze s en servent a bon droit : la
-   corriger a la racine est une decision pour Wilfrid, pas un geste d ecran.
+   corriger a la racine est une decision pour Proprietaire, pas un geste d ecran.
    Elle est donc BORNEE ici, dans sa rangee, comme la fenetre 5 le fait chez
    elle.
 
@@ -9311,7 +9311,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 /* ============================================================   == ANKER-P0-SPRACHE == LE LANGAGE DE DESIGN DE LA MAISON, EN JETONS
    29.09.2026 — clause 228 du Wortlaut, section 4C du concept.
 
-   CE QUE WILFRID A DIT : il n est pas satisfait du design ni du rendu ;
+   CE QUE PROPRIETAIRE A DIT : il n est pas satisfait du design ni du rendu ;
    tout ce qui a ete livre en phases A, B et C et tout ce qui viendra
    doit etre mobile responsive, raffine, beau, premium, sur telephone ET
    sur ordinateur.
@@ -9715,7 +9715,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
    du 13.09 (v10.ein-wort-bricht-nicht-in-der-mitte) reserve « anywhere » aux
    seules regles qui portent un jeton insecable, parce qu il ramene la largeur
    MINIMALE de la boite a un caractere - le defaut « GESPERR / T FUR / BUEP »
-   que Wilfrid a fait corriger partout. Ici les deux valeurs rendent la meme
+   que Proprietaire a fait corriger partout. Ici les deux valeurs rendent la meme
    coupure, parce que .mobbar button porte deja flex:1 1 0 et min-width:0 :
    la largeur du bouton ne vient pas de son contenu, et le mot trop long est
    coupe dans les deux cas. « break-word » est donc le meme rendu sans la
@@ -9744,7 +9744,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
    libelles a plusieurs mots, langue par langue, et le commentaire ci-dessus
    le dit : « jamais au milieu de leur premier mot ». Il avait raison pour
    ces cinq la. Un libelle d UN SEUL mot plus large que son bouton n etait pas
-   du lot, et break-word le casse : la capture de Wilfrid rend
+   du lot, et break-word le casse : la capture de Proprietaire rend
    « Entscheidu / ngen », mesure a 375 px en deux rectangles de 85,8 et 7,3 px.
    Sans cette declaration, la coupure n a plus lieu qu aux points licites, et
    le trait d union en est un : « Baustellen- / Postfach » reste un libelle
@@ -9765,7 +9765,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
    calcul donne 366 px comme largeur ou le pire libelle passe, et le filet est
    donc pose JUSTE EN DESSOUS, a 370. Il a d abord ete ecrit a 380 : c etait
    une faute, puisque 380 couvre 375, c est a dire exactement la largeur de la
-   capture de Wilfrid, celle que la partie ② doit reparer. Le banc l a vu
+   capture de Proprietaire, celle que la partie ② doit reparer. Le banc l a vu
    avant la livraison. Une marge de securite qui avale le cas a corriger
    n est pas une marge, c est une annulation.
    A 370 px la place utile vaut 119,3 px pour un pire libelle de 117,8 : la
@@ -10176,7 +10176,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
    29.09.2026 — clause 228 du Wortlaut, section 4C du concept, posee sur
    les jetons de P0.
 
-   CE QUE WILFRID A DIT : il n est pas satisfait du design ni du rendu ;
+   CE QUE PROPRIETAIRE A DIT : il n est pas satisfait du design ni du rendu ;
    la version telephone comme la version ordinateur doivent etre plus
    raffinees, plus belles, plus premium, et cela vaut pour tout ce qui
    a ete livre comme pour tout ce qui viendra.
@@ -10675,7 +10675,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
    29.09.2026 — clause 228 du Wortlaut, section 4C du concept, sur les
    jetons que P0 vient de poser (ANKER-P0-SPRACHE, plus haut).
 
-   CE QUE WILFRID A DIT : il n est pas satisfait du design ni du rendu ;
+   CE QUE PROPRIETAIRE A DIT : il n est pas satisfait du design ni du rendu ;
    tout ce qui a ete livre en phases A, B et C doit etre mobile
    responsive, raffine, beau, premium, sur telephone ET sur ordinateur.
 
@@ -11168,7 +11168,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
       groupe visible a la fois, la ou la maison les montre tous depuis
       toujours (la regle de bureau .side-grp:not(.mvs-grp) … max-height:none
       est anterieure aux deux lots). Personne ne l avait demande, et le menu
-      est sacre (n 60) : une refonte de son comportement revient a Wilfrid,
+      est sacre (n 60) : une refonte de son comportement revient a Proprietaire,
       pas a une cascade.
 
       CE QUI GARDE SON SENS EST GARDE : un groupe que la personne a FERME est
@@ -12702,14 +12702,14 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
    sur trois ecrans, 85 petits boutons : tous rendus avec padding-left et
    padding-right a ZERO la ou la ligne 76 ecrit 9px 13px, tous en
    flex-direction:column, tous bornes a max-width:666,2px. C est ce que
-   Wilfrid voyait comme un mot colle au bord de son bouton. Le conteneur
+   Proprietaire voyait comme un mot colle au bord de son bouton. Le conteneur
    porte donc le prefixe de sa propre famille, .sm-mappe, et plus le nom nu
    d un modificateur partage. Aucune surcharge n a ete posee : une surcharge
    aurait laisse la collision en place pour la prochaine classe .sm. */
 .sm-mappe{display:flex;flex-direction:column;gap:var(--sp-3);
  max-width:var(--lese);margin:0 auto;
  padding-left:var(--sicher-links);padding-right:var(--sicher-rechts)}
-/* 07.10.2026 - Wilfrid, sur la capture de Heute : « mets egalement la couleur
+/* 07.10.2026 - Proprietaire, sur la capture de Heute : « mets egalement la couleur
    ici a l entete... ca doit etre plus colore ». La tete etait un titre noir
    sur le fond de page. Elle prend le bandeau bleu nuit des tetes de la
    maison (.sec-h, .modal-h) et les teintes de la nuit premium, faites pour
@@ -12782,7 +12782,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 /* 07.10.2026 : ce que la ligne attend de la personne (sa zone attend des
    indications, ou le document lui vient pour information), sur sa ligne. */
 .sm-zu-hinweis{display:block;font-size:var(--fs-sm);color:var(--tx-muted);overflow-wrap:break-word}
-/* 17.10.2026, Wilfrid (capture Zur Unterschrift, bureau) : « ca egalement
+/* 17.10.2026, Proprietaire (capture Zur Unterschrift, bureau) : « ca egalement
    doit etre corriger... css usw ». Les lignes coulaient en vrac — titre,
    dates, compteurs et consigne sur un seul fil, les boutons dores en
    zigzag au bout de chaque ligne, les Oeffnen retombes n importe ou. La
@@ -13586,7 +13586,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
    regards de la Geschaftsfuhrung, du Teamleiter et de l Administrator.
 
    LA REGLE DE MISE EN PAGE, ET ELLE N EST PAS DECORATIVE. Les deux
-   valeurs sont COTE A COTE et de meme taille : c est la phrase de Wilfrid
+   valeurs sont COTE A COTE et de meme taille : c est la phrase de Proprietaire
    (« il doitavoir ce que le systeme propose ET ce que lui il abrechnen »)
    traduite en pixels. Mettre la proposition en petit, ou la cacher apres
    un decompte, rendrait invisible l ecart dont il demande l explication.
@@ -13952,7 +13952,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
    n est pas a moi de le couper : cette seconde occurrence fait partie
    de la garde que la clause 249 a posee, « la completude avant le mot
    deficit ». Retirer un mot d une garde est une decision, pas une
-   retouche. La mesure est portee a Wilfrid, la phrase reste.
+   retouche. La mesure est portee a Proprietaire, la phrase reste.
 
    AUCUN ACCENT GRAVE : styles.js est un GABARIT.
    =================================================================== */
@@ -14732,7 +14732,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 /* ---- fin ANKER-L5-KUNDENMODUS ---- */
 
 /* ============================================================
-   WOCHENPLAN AU TELEPHONE, 01.10.2026. Ordre de Wilfrid : « c est vraiment
+   WOCHENPLAN AU TELEPHONE, 01.10.2026. Ordre de Proprietaire : « c est vraiment
    pas beau ce qui est la ... tu rend chaque ecran responsive ». Quatre
    mesures a 375 px sur le sol de demonstration, chacune avec son avant et
    son apres. Le balisage vit dans src/legacy/App.jsx, qui ne se touche pas :
@@ -14775,7 +14775,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
    vers l horizontal..comme avant..acti c est a la vertical...avec le nombre
    de baustelle..ca fera des lignes verticales interminables ». La regle qui
    se tenait ici posait un jour par rangee : sept jours empiles, chacun avec
-   toutes ses Baustellen, donc une colonne sans fin. Wilfrid la refuse.
+   toutes ses Baustellen, donc une colonne sans fin. Proprietaire la refuse.
    Le plan reprend son sens d avant : sept colonnes cote a cote, dans leur
    cadre a defilement horizontal (la regle de base, plus haut, le pose deja).
    Ce qui reste de la mesure du 01.10 est la LARGEUR : a 152 px rien ne
@@ -14828,7 +14828,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 /* 02.10.2026 · Wortlaut 344 : « tout l ensemble doit etre en haut du planning
    sur le tel ». La regle qui se tenait ici rangeait, au telephone, le plan
    devant et l analyse derriere (order 1 a 4 sur les enfants du conteneur).
-   Wilfrid l a vue sur son telephone et la refuse : la carte Frage an Josan,
+   Proprietaire l a vue sur son telephone et la refuse : la carte Frage an Josan,
    la Planungsqualitaet, la Entfernungs-Matrix, la correction de distance, la
    Reihenfolge der Vorschlaege et le Planungsassistent se montrent AVANT le
    plan, dans l ordre du document, comme avant. La regle est RETIREE, pas
@@ -15060,7 +15060,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 .wm-k1 .wm-dup{margin-left:auto}
 .wm-linien .wm-k1 .wm-dup,.wm-linien .wm-k1 .wm-del{display:none}
 .wm-linien .wm-card:hover .wm-k1 .wm-dup,.wm-linien .wm-card:hover .wm-k1 .wm-del,.wm-linien .wm-card:focus-within .wm-k1 .wm-dup,.wm-linien .wm-card:focus-within .wm-k1 .wm-del{display:inline-flex}
-/* 16.10.2026, Wilfrid : « je ne vois tjrs pas le bouton » — le Zwilling du
+/* 16.10.2026, Proprietaire : « je ne vois tjrs pas le bouton » — le Zwilling du
    jour ne se cache PAS derriere le survol : il reste visible sur chaque case,
    bureau comme telephone, la ou dupliquer et supprimer n'apparaissent qu'a la
    main posee. */
@@ -15130,7 +15130,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
  .wm-linien .wm-foot .wm-warn{order:9;flex-basis:100%;margin-left:0;line-height:1.25}
 }
 /* ============================================================
-   16.10.2026 — LE WOCHENPLAN AU TELEPHONE, REDESSINE. Ordre de Wilfrid :
+   16.10.2026 — LE WOCHENPLAN AU TELEPHONE, REDESSINE. Ordre de Proprietaire :
    « la version mobile doit etre redesignee qu on puisse egalement planifier
    du telephone dans le confort » et « ne change pas la version desktop ».
    Tout vit sous 620 px : au bureau, pas un trait ne bouge.
@@ -15439,7 +15439,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 /* ---- fin LA ZEITERFASSUNG EN FICHES ---- */
 
 /* 16 · LE PANNEAU DE LA QM-FREIGABE : L OR AU GESTE QUI LIBERE, LE PALE AU
-   CHOIX D ETENDUE. Correction de Wilfrid, relayee par la fenetre
+   CHOIX D ETENDUE. Correction de Proprietaire, relayee par la fenetre
    integratrice le 01.10.2026 : « l or revient a la liberation, le fond pale
    au choix d etendue ».
    J AVAIS ECRIT L INVERSE, et c est pourquoi cette correction compte. Le
@@ -15530,7 +15530,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 /* ---- fin LE NOM DE FICHIER DU DATENCENTER ---- */
 
 /* ============================================================
-   LE CHAMP QUI SORTAIT DE L ECRAN, 02.10.2026. Capture de Wilfrid sur le
+   LE CHAMP QUI SORTAIT DE L ECRAN, 02.10.2026. Capture de Proprietaire sur le
    Baustellen-Postfach au telephone : « c est une catastrophe ».
    ============================================================ */
 
@@ -15562,7 +15562,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 }
 /* ---- fin LE CHAMP QUI SORTAIT DE L ECRAN ---- */
 
-/* 20 · LA PETITE ECRITURE QUI CRIAIT PLUS FORT QUE LE TITRE. Wilfrid, devant
+/* 20 · LA PETITE ECRITURE QUI CRIAIT PLUS FORT QUE LE TITRE. Proprietaire, devant
    le meme ecran : « ce n est pas raffinee et harmonieux c est trop grossier ».
    LA MESURE. Sur ce seul ecran, 49 elements .fns s affichaient en QUATRE
    tailles : 11,5, 12, 14 et 16 px. La note du bas, « Das Foto gehoert zu
@@ -15596,7 +15596,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 /* ---- fin LA PETITE ECRITURE ET LE SELECTEUR ---- */
 
 /* 22 · LES MENUS DE CHAQUE MODULE, EN GRILLE AU LIEU D UN ESCALIER.
-   Wilfrid : « meme les menus de chaque modules..corrige tout les modules,
+   Proprietaire : « meme les menus de chaque modules..corrige tout les modules,
    menu, texte ».
    LA MESURE, a 375 px, avant. Le menu du Material prenait 191 px sur QUATRE
    rangees, avec des cases de 133 a 349 px : un escalier. Unterkunft, 144 px
@@ -15780,7 +15780,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 .ze-wo span::before{content:"→ "}
 /* ---- fin REDESIGN-311 · ZEITERFASSUNG OU ---- */
 /* == REDESIGN-311 · NACHWEIS, TROIS TABLEAUX EN CARTES AU TELEPHONE (fenetre 6, 01.10.2026) ==
-   Mesure de Wilfrid sur son telephone (Schicht-Detail, Kunde InfraGO) : Team des
+   Mesure de Proprietaire sur son telephone (Schicht-Detail, Kunde InfraGO) : Team des
    Tages debordait, mots coupes, colonne Buchstabe hors champ. La regle generale
    (.tbl-wrap table min-width:max-content sous 760 px) donne un defilement
    horizontal dans une modale de 375 px. Sous 760 px, Team des Tages, Material
@@ -15992,7 +15992,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 /* == QM3-QMU == l Ubersicht du Qualitaetsmanagement (fenetre 5, 01.10.2026)
    ============================================================
    CE QU IL HABILLE : modules/audit/components/QmUebersicht.jsx, l ecran
-   que Wilfrid a demande le 01.10 — « un module qui guide le
+   que Proprietaire a demande le 01.10 — « un module qui guide le
    Qualitatsmanager a avoir un Ubersicht general de tt ce qu il a a
    faire… un QM assistant qui le guide dans son analyse ».
 
@@ -17411,7 +17411,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 /* ============================================================
    S10 bis . 02.10.2026 - LE JOSAN-ASSISTENT, LA HIERARCHIE REMISE A L ENDROIT.
 
-   Ordre de Wilfrid : " Le module josan-assistant est tres moche...rend ca
+   Ordre de Proprietaire : " Le module josan-assistant est tres moche...rend ca
    harmonieux rafinné..corrige les tailles etc etc ".
 
    CE QUI N ETAIT PAS LE DEFAUT, ET QU IL FAUT DIRE D ABORD. L ecran est
@@ -17478,7 +17478,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 /* ============================================================
    S10 ter . 02.10.2026 - LE MEME ORDRE, TENU AUSSI AU BUREAU.
 
-   Ordre de Wilfrid, clause 353 : " Le module josan-assistant est tres
+   Ordre de Proprietaire, clause 353 : " Le module josan-assistant est tres
    moche...rend ca harmonieux rafinné..corrige les tailles etc etc ".
 
    CE QUE S10 bis A FAIT, ET OU IL S EST ARRETE. Il a remis la reponse devant
@@ -17534,7 +17534,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 /* ============================================================
    UK bis . 02.10.2026 - L UNTERKUNFT, UN CAS QUI TIENT A L ECRAN.
 
-   Ordre de Wilfrid : " Meme le module unterkunft doit etre rafinée..sur le
+   Ordre de Proprietaire : " Meme le module unterkunft doit etre rafinée..sur le
    tel comme sur l ordi ".
 
    CE QUI N ETAIT PAS LE DEFAUT. Mesure a 375 px : zero debordement, zero
@@ -17609,7 +17609,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    " Wirtschaftlichkeitsgrenze: 24,87 EUR pro Nacht ", dont un mot fait 159 px
    a lui seul).
 
-   A la fenetre du module et a Wilfrid de dire si quatre-vingt-un ecrans valent
+   A la fenetre du module et a Proprietaire de dire si quatre-vingt-un ecrans valent
    mieux que soixante et onze. Si la reponse est oui, ces lignes restent
    mortes et la mesure explique pourquoi. */
 /* ---- fin UK bis UNTERKUNFT ---- */
@@ -17680,7 +17680,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 /* ============================================================
    27 . 02.10.2026 - LA CARTE DU TUTORIAL SE POSAIT SUR LA BARRE DU TELEPHONE.
 
-   Clause 357, Wilfrid : " Le tutorial ne fonctionne pas sur le tel..le
+   Clause 357, Proprietaire : " Le tutorial ne fonctionne pas sur le tel..le
    tutorial n est pas mobile responsive ". La production est revenue au paquet
    de 04h14 a cause de cela.
 
@@ -17853,7 +17853,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 /* ============================================================
    07.10.2026 - Q3 · LES TROIS PHASES DU CHANTIER, EN TETE DE LA QM-UEBERSICHT.
 
-   Ordre de Wilfrid : « son profil devrait etre orienté en trois phase » et
+   Ordre de Proprietaire : « son profil devrait etre orienté en trois phase » et
    « le QM übersicht doit etre mieux optimiser ».
 
    LA BANDE EST UNE GRILLE QUI SE REPLIE SEULE. minmax(min(100%,300px),1fr) :
@@ -17865,7 +17865,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    travail du matin sur le 21:9 du bureau. La classe .qmu etait bornee a
    1 080 px :
    trois colonnes y auraient 340 px chacune, moins que leur piste minimale,
-   et la bande serait retombee a une colonne sur l ecran meme ou Wilfrid
+   et la bande serait retombee a une colonne sur l ecran meme ou Proprietaire
    demande trois. Le plafond ne monte qu au-dessus de 1 500 px de fenetre, et
    il reste un PLAFOND : sur un ecran ordinaire rien ne bouge, et la mesure
    de lecture d un paragraphe (--lese) n est pas touchee, parce qu une
@@ -18136,7 +18136,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    comptes en pastilles qui passent a la ligne ; cibles de 44 px.
    ============================================================ */
 .lma{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
-/* 17.10.2026, Wilfrid (« mm version computer desktop regarde ») : la tete
+/* 17.10.2026, Proprietaire (« mm version computer desktop regarde ») : la tete
    de la Lage devient une etiquette — la mise en forme des horizons et des
    puces vit chez .maapp (la doctrine « plus de cadres dans des cadres »
    la recouvre ici de toute facon, un remede pose sous elle mentirait). */
@@ -18410,7 +18410,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    écrivent en même temps. La fenêtre qui tient le style y verse ce bloc d'un
    seul geste (clause 387). Ce fichier est la matière, pas la pose.
 
-   07.10.2026, au soir — LE DOSSIER REDESSINÉ (clause 427, Wilfrid : « la
+   07.10.2026, au soir — LE DOSSIER REDESSINÉ (clause 427, Proprietaire : « la
    partie dossier doit etre mieux designer »). Rendu seul : aucune ancre,
    aucune phrase, aucune règle ne bouge. Ce qui change : la tête devient une
    carte avec un filet de gravité en haut, le signe dans un médaillon, la
@@ -18726,7 +18726,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 /* ============================================================
    LA BANDE DU GARDE DE SESSION — à coller dans src/styles.js.
 
-   07.10.2026, clause de Wilfrid : la session se ferme après vingt-cinq
+   07.10.2026, clause de Proprietaire : la session se ferme après vingt-cinq
    minutes sans un geste, et la dernière minute avertit. La bande se pose en
    HAUT de l'écran et ne recouvre rien d'autre : elle doit se voir sans voler
    le clavier à celui qui écrit — c'est pour cela que ce n'est pas une boîte.
@@ -19033,7 +19033,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 .wm-linie{border-color:var(--linie-weich);border-radius:var(--r-m);box-shadow:var(--sh-1)}
 .wm-linien .wm-fn{background:none;padding:0;border-radius:0;font-weight:var(--fw-text);letter-spacing:.06em;color:var(--tx-muted)}
 .wm-linien .wm-crow b{font-weight:var(--fw-text)}
-/* 12.10.2026, Wilfrid : « le nom bestätigt doit être vert ». La carte de la mosaïque posait bst-nm-gruen/orange/rot sur le nom, et la règle d'encre ci-dessus l'écrasait. */
+/* 12.10.2026, Proprietaire : « le nom bestätigt doit être vert ». La carte de la mosaïque posait bst-nm-gruen/orange/rot sur le nom, et la règle d'encre ci-dessus l'écrasait. */
 .wm-linien .wm-crow b.bst-nm-gruen,[data-theme=dark] .wm-linien .wm-crow b.bst-nm-gruen{color:var(--st-ok)}
 .wm-linien .wm-crow b.bst-nm-orange,[data-theme=dark] .wm-linien .wm-crow b.bst-nm-orange{color:var(--st-warn)}
 .wm-linien .wm-crow b.bst-nm-rot,[data-theme=dark] .wm-linien .wm-crow b.bst-nm-rot{color:var(--st-gefahr)}
@@ -19059,7 +19059,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 .k2-werkzeug-t em{font-style:normal;letter-spacing:0;text-transform:none;font-size:var(--t-klein);color:var(--tinte)}
 .k2-werkzeug-knoepfe{display:inline-flex;gap:6px;flex-wrap:wrap}
 .k2-werkzeug .btn-ghost{font-size:var(--t-klein);padding:0 var(--sp-3);border-radius:var(--r-s);box-shadow:none}
-/* 16.10.2026, Wilfrid : le Zwilling se VOIT — liseré et mot à l'accent de la
+/* 16.10.2026, Proprietaire : le Zwilling se VOIT — liseré et mot à l'accent de la
    maison, sur l'en-tête du Kasten et sur chaque jour. */
 .k2-zwilling{border:1px solid ${C.primSoft};color:${C.primDeep};font-weight:700;font-size:var(--fs-sm)}
 .k2-zwilling:hover{background:${C.primPale}}
@@ -19110,7 +19110,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 
 /* ============================================================
    S10 quater . 07.10.2026 - LE JOSAN-ASSISTENT REDESSINE (Wortlaut 430).
-   Ordre de Wilfrid : " le module josan assistant soit etre redesigner ..la
+   Ordre de Proprietaire : " le module josan assistant soit etre redesigner ..la
    police , les ecriture etc.. ". Le niveau de reference est la finition du
    Wochenplan (418, 421 a 426) et la bande " Josan denkt mit " (420, 423) :
    graisses de la maison (600 et 800, plus de 900), petites capitales
@@ -19430,7 +19430,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    emploient 3, 5, 6, 10, 11, 13, 14 et 18 px, c est-a-dire huit valeurs dont
    AUCUNE n appartient a l echelle de la maison (4, 8, 12, 16, 24). C est
    cette irregularite, accumulee par les campagnes successives, qui donne
-   l impression de tassement que Wilfrid decrit (clause 447).
+   l impression de tassement que Proprietaire decrit (clause 447).
 
    CE QU ON NE FAIT PAS, et le chiffre dit pourquoi : elargir l ecart partout.
    Le menu porte CENT DIX entrees ; passer de 3 a 8 px ajouterait plus de cinq
@@ -19611,7 +19611,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    pieds d actions et les pastilles d etat se posent sur la surface ; ce
    qui demande un repere le recoit par un liseré, a gauche ou autour. */
 .maapp :is(.sm-s-zeit,.sm-kopfpunkte,.sm-abs,.sm-stumm,.aktionen-unten,.schirm-kopf,.ze-filter,.hint,.seg2,.ma-an-item.ungelesen,.okrow.warte,.mc-ln,.frei-strip,.autochip,.mc-sakra,.ma-mat-empty,.uk-fakten span,.ma-mat-meta span){background:none}
-/* 16.10.2026, Wilfrid : « Ici ca beugue » (photo) — une surface COLLANTE ne
+/* 16.10.2026, Proprietaire : « Ici ca beugue » (photo) — une surface COLLANTE ne
    peut pas etre transparente : .schirm-kopf (sticky z-20) et .ze-filter
    (sticky z-4) avaient recu background:none ci-dessus, et le contenu
    defilait DESSOUS en transparence (chips des filtres melees aux boutons de
@@ -19619,7 +19619,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    d aplats beiges » reste : le fond est celui de la PAGE (--grund), plat,
    mais opaque. */
 .maapp :is(.schirm-kopf,.ze-filter,.aktionen-unten){background:var(--grund)}
-/* 16.10.2026, Wilfrid : « quand scrolle le formulaire sur le mobile ca
+/* 16.10.2026, Proprietaire : « quand scrolle le formulaire sur le mobile ca
    beugue et casse tt le css » (compte Mitarbeiter mit Sakra-Funktion). La
    Zeiterfassung est ecrite comme un ECRAN : sa tete (.schirm-kopf, sticky
    z-20), ses filtres (.ze-filter, sticky z-4), son pied (.aktionen-unten,
@@ -19638,7 +19638,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    poids, pour que ce soit elle qui parle dans la carte. */
 .maapp [data-anker="ma-sakra-zeit"] :is(.schirm-kopf,.ze-filter,.aktionen-unten,.ze-historie){position:static;z-index:auto;background:none}
 .maapp [data-anker="ma-sakra-zeit"] .aktionen-unten{padding-bottom:0}
-/* 17.10.2026, Wilfrid : « le zeiterfassung dans l app des sakra c est assez
+/* 17.10.2026, Proprietaire : « le zeiterfassung dans l app des sakra c est assez
    sauvage et pas optimise... ca cache le plan de la semaine ». L ecran
    encastre, meme borne au jour et a l equipe (clause 226), rendait toute sa
    hauteur en tete de la page Mitarbeiter et poussait le plan hors de vue.
@@ -19891,7 +19891,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    pas zugeordnet se peint en VIOLET. C est un etat, pose ICI, apres les trois
    couleurs de la reponse et leur reprise sombre (premiere pose 16 000 lignes
    plus haut : mesuree battue a l ecran par ces trois regles). Il les bat dans
-   les deux themes, parce que l ordre de Wilfrid nomme la couleur du NOM ; la
+   les deux themes, parce que l ordre de Proprietaire nomme la couleur du NOM ; la
    reponse du Mitarbeiter reste lisible au survol (title) et sur le
    Wochenplan. Le jeton lilas porte les deux themes. */
 .k2-team input.k2-in.nwahl-in-fremd,[data-theme=dark] .k2-team input.k2-in.nwahl-in-fremd{color:var(--lila);font-weight:var(--fw-stark)}
@@ -20741,7 +20741,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 /* ============================================================
    WORTLAUT 474 . 08.10.2026 - LE TELEPHONE EN PORTRAIT, LE WOCHENPLAN
    D ABORD. « C est quoi ca? L application n est pas responsive lorsque le
-   telephone est en mode vertical.. » (Wilfrid, 4 h 12, capture sombre du
+   telephone est en mode vertical.. » (Proprietaire, 4 h 12, capture sombre du
    Wochenplan KW 42 : les panneaux de la Dispo empiles en pleine hauteur,
    un geste dore plein, la grille plusieurs ecrans plus bas).
    L ordre vit dans le composant (lib/planung/dispoReihenfolge.js) : au
@@ -20856,7 +20856,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 /* ---- fin WORTLAUT 474 ---- */
 
 /* ============================================================
-   WORTLAUT 489, 08.10.2026 : LE COCKPIT. Les mots de Wilfrid : « rend la
+   WORTLAUT 489, 08.10.2026 : LE COCKPIT. Les mots de Proprietaire : « rend la
    version actuelle du code avec encore un peut plus cette effet ... on
    doit avoir l impression qu on est sur un cockpit d un avion bref l effet
    curve la est tres beau ... rend ca plus premium », puis : « n oublie pas
@@ -20930,7 +20930,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 
 /* ============================================================
    WORTLAUT 495, 08.10.2026 : LE MITARBEITER AU TELEPHONE, MODERNE, AERE,
-   PREMIUM. Les mots de Wilfrid, devant les captures : « non le menu en
+   PREMIUM. Les mots de Proprietaire, devant les captures : « non le menu en
    bas du tel n es pas ok » (494), « sur ton tel l app a l air trop serrer
    et touffu », « sur ton tel tt doit etre moderne et beau » (495).
    Mesure avant ce bloc (docs/AUTOPILOT/MA-495/MESSUNG.md, 375 x 812) :
@@ -21063,7 +21063,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
     petit, pour ne plus recouvrir la derniere ligne d une carte. */
  .maapp .jd-knopf{width:48px;height:48px;right:var(--sp-3);bottom:calc(var(--mobbar-raum) + var(--sp-3) + env(safe-area-inset-bottom))} /* EXT-24, 28.10.2026 (3.5.5, Inhaber Prod 3.5.4.1) : am Telefon kein Puffer unter der letzten Zeile - .macontent haelt unten nur die Reiterleiste frei (64 px wie .mobbar-platz, plus Zone sure) ; die Bestaetigungsleiste .cbar steht im Fluss und klebt nur beim Scrollen ueber der Reiterleiste (sticky), am Ende liegt sie nie ueber dem Notfall-Block. */ /* EXT-24 28.10.2026 : die Reiterleiste ist 65 px hoch ; .cbar klebte mit 58 px unterwegs 7 px unter ihr ; RETEST-355-5-Bank. */ .maapp .macontent{padding-bottom:calc(65px + env(safe-area-inset-bottom))} .maapp .cbar{position:sticky;bottom:calc(65px + env(safe-area-inset-bottom));left:auto;transform:none;margin:0 auto} .macontent>:last-child,.macontent>:last-child>:last-child{margin-bottom:0} /* RETEST-355 R2, 29.10.2026 : MA > Plan bei 360 px scrollt nicht, also blendet sich der J-Knopf nie aus und lag ueber dem Notfall-Block (letzter Block). Der Block haelt rechts den Platz des Knopfs frei - nichts darunter ist verdeckt. */ .maapp .notfall{padding-right:calc(48px + var(--sp-3) + var(--sp-2))}
 
- /* 10 · 17.10.2026, Wilfrid : « la fenetre heute version mobile est trop
+ /* 10 · 17.10.2026, Proprietaire : « la fenetre heute version mobile est trop
     touffu et doit etre premium, rafiner, beau soft ». Les composants de
     l onglet Heute arrives APRES 495 (Deine Lage du lot B, la liste des
     Abweichungen) empilaient chacun ses boites bordees : mesure a 375,
@@ -21112,7 +21112,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
    == ANKER-D2-LANGE-LISTEN == 25.10.2026 — LE DEFILEMENT STANDARD DES
    LONGUES LISTES.
 
-   ORDRE DE WILFRID, 25.10.2026 : « la ou il ya des longues liste qui fait a
+   ORDRE DE PROPRIETAIRE, 25.10.2026 : « la ou il ya des longues liste qui fait a
    ce qu on doit bcp scroller..tu repare cela..je t ai dit que la taille des
    info doit avoir un taille standart..et puis pourque la taille ne soit pas
    indefinie il faut mettre un systeme de scrollage..repere dans tout l
@@ -21145,7 +21145,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
    UNE SEULE REGLE, UN SEUL JETON — pas dix regles ad hoc. La taille standard
    est celle que la maison ecrit DEJA pour .kf-liste, « LA liste de l
    application » (139 emplois dans 45 fichiers, note de la l.17819) : le jour
-   ou Wilfrid veut une autre hauteur, une seule valeur change.
+   ou Proprietaire veut une autre hauteur, une seule valeur change.
 
    ELLE EST INERTE QUAND LA LISTE EST COURTE : max-height ne s active que si
    le contenu depasse (c est la phrase du bloc de la l.3515). Une liste de
@@ -21299,7 +21299,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
    LA SIGNATURE DU LEISTUNGSNACHWEIS.
    « sur lentelephone dans l app beugue ..on arrive pas a scroller
    normalement » puis « surtout au niveau de unterschreiben le
-   leistungsnachweis ca beugue..on arrive pas a scroller » (Wilfrid, CEO,
+   leistungsnachweis ca beugue..on arrive pas a scroller » (Proprietaire, CEO,
    12 h 55 et 12 h 58). Deux causes mesurees a 390 x 844 en emulation
    tactile : ① les corps de liste de 442 (overscroll-behavior:contain) qui
    ne debordent pas gardaient le doigt et ne rendaient rien a la page,
@@ -21326,7 +21326,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
    WORTLAUT 511, 08.10.2026 : AU BUREAU, DANS LA LNW-VORBEREITUNG, ON NE
    PEUT PAS SELECTIONNER LE CHANTIER.
    « ici beuague je ne peux pas selectionner le chantier pour le
-   LN-vorbereitung » (Wilfrid, CEO, 15 h 12). Mesure a 1280 x 900 avec les
+   LN-vorbereitung » (Proprietaire, CEO, 15 h 12). Mesure a 1280 x 900 avec les
    semaines de production : la section .sec porte overflow:hidden (l. 413 et
    1148) et coupait la feuille de la liste de la maison a son bord bas ;
    quatre lignes visibles, sept dessinees nulle part, et le clic a leur
@@ -21345,7 +21345,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
    WORTLAUT 513, 08.10.2026 : LA SIGNATURE DU BAUUEBERWACHER LA PLUS SIMPLE
    POSSIBLE.
    « la signature du  bauüberwacher doit etre le plus simple possible...
-   corrige stp et integre tout.. » (Wilfrid, CEO, 16 h 40). Mesure a
+   corrige stp et integre tout.. » (Proprietaire, CEO, 16 h 40). Mesure a
    390 x 844 : huit taps, six ecrans, 4 728 px a derouler. Ici : le pad du
    Bauueberwacher pose DANS le lecteur 475, sous la feuille quand le
    telephone est debout, a sa droite quand il est couche (le corps
@@ -21386,7 +21386,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 /* ============================================================
    WORTLAUT 512, 08.10.2026 : LES LISTES RENDENT LEURS LIGNES ECRASEES.
    « regarde les erreur c est a corriger....il ya bcp d erreur comme ca
-   dans l application » (Wilfrid, CEO, 16 h 25, deux captures : les
+   dans l application » (Proprietaire, CEO, 16 h 25, deux captures : les
    semaines du Wochenplan en colonne de quelques pixels, les caracteres
    empiles ; la modale Sollbesetzung, « 175 · SA W » sur deux lignes dans
    des cartes de 60 px). Mesure (docs/AUTOPILOT/LISTEN-512) : la feuille

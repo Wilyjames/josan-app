@@ -4,7 +4,7 @@
 //  la prestation » (version du 30.09.2026) : §3.2, §3.3, §3.4, §3.5, §3.6, §4,
 //  §5, §6.1, §6.2, §6.3, §11.
 //
-//  CE QUE WILFRID A DIT. Wortlaut 263 (30.09, vers 17h40) : « une fois que le
+//  CE QUE PROPRIETAIRE A DIT. Wortlaut 263 (30.09, vers 17h40) : « une fois que le
 //  leistungsnachweis a ete vorbereitet par l app..le leistungsnachweis manager
 //  peut modifier manuellement toutes les infos..ensuite le Ln conforme doit
 //  etre envoyer au sakra ou a kide droit via l app et via whassap… le
@@ -385,7 +385,7 @@ describe("UNITÉ · §3.3 — « Zur Unterschrift freigeben » : quatre vérific
       .not.toContain(V.BEREIT_ZUR_UNTERSCHRIFT);
   });
 
-  // 02.10.2026 · DÉCISION DE WILFRID : « tout ne doit pas être complet pour
+  // 02.10.2026 · DÉCISION DE PROPRIETAIRE : « tout ne doit pas être complet pour
   // aller faire signer… dès que le LN-Manager freigeben, ça doit être considéré
   // comme complet ». Une Pflichtangabe ouverte REFUSAIT la libération ; elle ne
   // la refuse plus. Ce qui doit rester vrai, et que ce banc tient : le manque
@@ -1114,7 +1114,7 @@ describe("CHAÎNE · §3.3 — la libération passe la porte, et une correction 
     expect(f.empreinte).toBe(g.ausgabe.empreinte);
   });
 
-  // 02.10.2026 · décision de Wilfrid (voir ① plus haut) : la libération passe
+  // 02.10.2026 · décision de Proprietaire (voir ① plus haut) : la libération passe
   // malgré une Pflichtangabe ouverte, de bout en bout par la porte, et le
   // manque reste sur le document RANGÉ, pas seulement sur celui qu'on a tenu.
   it("une Pflichtangabe ouverte : la libération passe la porte, et le manque reste rangé", async () => {
@@ -1225,7 +1225,7 @@ describe("CHAÎNE · §3.3 et §6.1 — une version partie ne se réécrit plus 
 
   // 01.10.2026 . DÉCISION 21-57 n°22 . CE CAS DISAIT L'INVERSE, ET IL AVAIT
   // RAISON DE LE DIRE TANT QUE LE CONCEPT FAISAIT FOI : « un téléchargement est
-  // un artefact PARTI : il note son fait et fige la version ». Wilfrid a tranché
+  // un artefact PARTI : il note son fait et fige la version ». Proprietaire a tranché
   // autrement, et la raison est une mesure d'usage : « un manager qui descend la
   // feuille pour la RELIRE ne pourrait plus la corriger, et sa correction ferait
   // une v2 pour rien. Un fichier descendu sur son propre appareil n'est pas un
@@ -1543,7 +1543,7 @@ describe("RENDU · DokumentAnsicht — le bouton, ses motifs, les pastilles et l
     ...extra,
   });
 
-  // 02.10.2026 · décision de Wilfrid : une Pflichtangabe ouverte ne grise plus
+  // 02.10.2026 · décision de Proprietaire : une Pflichtangabe ouverte ne grise plus
   // le bouton. La garantie S38 (« un bouton grisé dit pourquoi ») n'est pas
   // perdue pour autant : elle est tenue ci-dessous par une vérification qui
   // refuse ENCORE, une ligne de travail sans fonction du modèle.

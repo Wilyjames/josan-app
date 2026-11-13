@@ -1336,7 +1336,7 @@ export function RentabilitaetTab({ ctx, goto }) {
                   date quand le depot est du jour meme, et un libelle qui promet
                   une date ne se formate jamais avec un formateur qui peut
                   l'omettre (defaut releve le matin meme sur « Erzeugt am 10:29 »,
-                  que Wilfrid a lu comme un 29 octobre).
+                  que Proprietaire a lu comme un 29 octobre).
                   12.10.2026 · n°474 — ce formateur etait RECOPIE ici a la main,
                   alors que la maison en a un : `berlinZeit` (lib/dates.js), le
                   meme qui signe le controle d'un document. Une forme de date
@@ -2139,13 +2139,13 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
   // fait disparaître le précédent oblige à rechercher ce qu'on lisait hier.
   if (view === "defizit")   return (<div data-anker="statistik.wirtschaft">{suchKopf}
     <Wirtschaft ctx={ctx} /><ErloesSchirm data={data} rechnreg={rechnreg} fin={fin} drole={drole} toast={toast} schreibRechte={schreibRechte} />
-    {/* 27.10.2026 · ORDRE DE WILFRID (« rien ne doit être redondant », choix « retirer l'ancien ») : `DefizitTab` n'est plus monté sous Wirtschaft — le détail par poste vit en ④, la liste des déficits au Wirtschafts-Cockpit, et la Baustelle de « Analysieren » est lue par Wirtschaft. */}
+    {/* 27.10.2026 · ORDRE DE PROPRIETAIRE (« rien ne doit être redondant », choix « retirer l'ancien ») : `DefizitTab` n'est plus monté sous Wirtschaft — le détail par poste vit en ④, la liste des déficits au Wirtschafts-Cockpit, et la Baustelle de « Analysieren » est lue par Wirtschaft. */}
   </div>);
   return <>{suchKopf}<RentabilitaetTab ctx={ctx} goto={goto} /></>;
 }
 
 // ============================================================
-//  26.10.2026 · ORDRE DE WILFRID — « surtout si tous les Kosten remontent ».
+//  26.10.2026 · ORDRE DE PROPRIETAIRE — « surtout si tous les Kosten remontent ».
 //  Le résultat de la période, complété des seaux de l'entreprise
 //  (firmenkosten.js#mitFirmenSeaue, la porte du GF-Cockpit aussi).
 //  `lohnSeaue` (null tant que les sources ne sont pas lues, ou sans les taux)

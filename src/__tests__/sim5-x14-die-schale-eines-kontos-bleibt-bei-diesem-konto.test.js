@@ -1,7 +1,7 @@
 // ============================================================
 //  SIM5 · ABW-X14-ACCOUNT-02 — LA COQUE, ELLE AUSSI, EST À UN COMPTE.
 //
-//  DÉCISION DE WILFRID, 21.10.2026 au soir, lecture (c) : « `josan:anzeige`
+//  DÉCISION DE PROPRIETAIRE, 21.10.2026 au soir, lecture (c) : « `josan:anzeige`
 //  se cloisonne PAR COMPTE, SUR L'APPAREIL. Chacun retrouve SON choix sur CE
 //  poste ; le compte suivant n'hérite plus de rien. » `josan:navigation`
 //  (récents et favoris) suit la même règle.

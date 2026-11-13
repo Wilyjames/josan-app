@@ -136,7 +136,7 @@ export function normName(s) {
 // Ergebnis, aus dem Puffer (Muster funktionen.js:27 GROSS_PUFFER).
 const NORM_NAME_PUFFER = new Map();
 function normNameRoh(roh) { return roh.trim().toLowerCase().replace(/\s+/g, " "); }
-/** 16.10.2026 (ordre de Wilfrid) — l'unité se compare par sa famille, pas
+/** 16.10.2026 (ordre de Proprietaire) — l'unité se compare par sa famille, pas
  *  par sa lettre : « m », « Meter », « meter » sont UNE unité ; « Stk »,
  *  « Stück » aussi. Tout le reste se compare tel quel, en minuscules. */
 export function normEinheit(s) {
@@ -259,7 +259,7 @@ export const MATERIAL_STAMMDATEN = [
   ["std-buero-tisch", "Besprechungstisch", "buero_moebel", "Möbel"],
   ["std-buero-schrank", "Aktenschrank", "buero_moebel", "Möbel"],
 ].map(([id, name, kategorie, gruppe, einheit]) => ({
-  //  16.10.2026 (ordre de Wilfrid) : « les mêmes Einheiten doivent être dans
+  //  16.10.2026 (ordre de Proprietaire) : « les mêmes Einheiten doivent être dans
   //  le Lager » — l'ATWS et la FA se planifient en METER (« FA 100 M »,
   //  « ATWS 130 m »), leurs articles d'usine parlent donc Meter aussi.
   id, name, kategorie, gruppe, einheit: einheit || "Stück", bestand: 0, mindest: 0,
@@ -341,7 +341,7 @@ export function materialVerlauf(weeks, { inventar = [], bewegungen = [], rueckga
           // se montre ». L'unite est saisie et serialisee, mais elle s'arretait
           // au Kasten : le Materialwirt lisait « 250 » sans savoir 250 quoi.
           name: m.name || "", menge: m.menge, einheit: clean(m.einheit) || "",
-          //  16.10.2026 (ordre de Wilfrid) : la regle de la ligne voyage —
+          //  16.10.2026 (ordre de Proprietaire) : la regle de la ligne voyage —
           //  « taeglich » fera compter la semaine par jour au lieu du sejour.
           regel: m.regel === "taeglich" ? "taeglich" : "",
           status: m.status || ableitung.status,
@@ -498,7 +498,7 @@ export function materialBestand(verlauf) {
 // ---------- Plan : encore dehors, sur une semaine passée ----------
 /** n°309 — DEUX LISTES PORTAIENT LE MÊME NOM.
  *
- *  WORTLAUT 164 (21.08.2026 — Q9, déléguée par Wilfrid : « q9 et q8 choisi
+ *  WORTLAUT 164 (21.08.2026 — Q9, déléguée par Proprietaire : « q9 et q8 choisi
  *  ce qui est optimal ») : « ① le nom “Rückgabe-Radar” appartient au SEUL
  *  calcul défini par l'entrée 160 : `offeneRueckgaben` sur l'inventaire QR.
  *  ② la tuile de la Geschäftsführung est RENOMMÉE pour dire ce qu'elle
@@ -616,7 +616,7 @@ export function lagerInventar(inventar, verlauf, { bewegungen = null, verbrauch 
       const st = stand ? stand[String(a.id)] : null;
       const d = st ? st.draussen : (draussen[normName(a.name)] || 0);
       const defekt = st ? st.defekt || 0 : 0;
-      // 02.09.2026 — decision de Wilfrid, les 245 : le disponible de ce
+      // 02.09.2026 — decision de Proprietaire, les 245 : le disponible de ce
       // tableau ne descend plus sous zero. L'ANCIENNE REGLE que cela
       // remplace est le choix rendu a l'ecran — `src/legacy/App.jsx`,
       // colonne « Verfügbar » du tableau « INVENTAR — LAGERBESTAND » :
@@ -683,7 +683,7 @@ const INVENTAR_ZAHL_LABEL = { bestand: "Bestand", mindest: "Mindestbestand",
 /** Q57 — « le refus du formulaire ment sur son motif » (02.09.2026, agents).
  *  `!(+x.preis >= 0)` attrapait le NÉGATIF et le MAL FORMÉ, et n'accusait que
  *  le signe : « 12,50 » (la seule virgule qu'un clavier DE produise) renvoyait
- *  le magasinier chercher un moins qui n'existe pas. Wilfrid a tranché « bug
+ *  le magasinier chercher un moins qui n'existe pas. Proprietaire a tranché « bug
  *  franc » : la virgule allemande se LIT, comme `mengeZahl` la lit déjà partout
  *  ailleurs dans le module, et ce qui n'est pas un nombre est refusé en nommant
  *  le FORMAT — un refus dit POURQUOI (doctrine du 09.08, n°289, n°317).
@@ -915,7 +915,7 @@ export function qrEinheiten(artikel, qrEinzelKategorien = {}) {
   // toujours » (02.09.2026, agents) : `bestand: 3 · qrAnzahl: 10` imprimait
   // Nr. 1-10, et sept objets partaient avec une étiquette qu'AUCUNE Ausgabe
   // ne pouvait booker (le plafond du Bestand, repository.js / `einheitFehler`).
-  // Wilfrid a tranché « bug franc » : le Bestand est le PLAFOND des DEUX
+  // Proprietaire a tranché « bug franc » : le Bestand est le PLAFOND des DEUX
   // branches. `qrAnzahl` choisit toujours COMBIEN d'étiquettes on tire — mais
   // jamais au-dessus de ce que le magasin possède, exactement comme la branche
   // de catégorie le fait depuis le n°289 (« 0 Bestand → 0 étiquette »).
@@ -2061,7 +2061,7 @@ export function ueberfaelligGrundLabel(grund) {
 /** Rückgaben offen : chaque (article × Baustelle) encore dehors, depuis quand,
  *  et POURQUOI il est überfällig. Tri : urgents d'abord, puis les plus anciens.
  *
- *  WORTLAUT 160 (21.08.2026 — réponse de Wilfrid à Q5, « corrige le 1 ») :
+ *  WORTLAUT 160 (21.08.2026 — réponse de Proprietaire à Q5, « corrige le 1 ») :
  *  le radar montre TOUT matériel jamais rendu qui remplit L'UNE OU L'AUTRE
  *  condition — ① dernier Stand plus vieux que `RADAR_TAGE` jours, encore
  *  « auf Baustelle » ou « bei Mitarbeiter » (ce que le texte du radar promet
@@ -2591,7 +2591,7 @@ export function planBedarfJeArtikelBaustelle(weeks = [], inventar = []) {
     if (!geplant[k]) geplant[k] = { name: v.name, artikelId: v.artikelId || null, baustelle: v.baustelle, menge: 0, jeTag: {}, einheiten: new Set(), einheitenRoh: new Set(), taeglich: false };
     const tag = v.dateIso || `${v.wi || 0}|${v.d != null ? v.d : v.tag || "?"}`;
     geplant[k].jeTag[tag] = (geplant[k].jeTag[tag] || 0) + (mengeZahl(v.menge) || 0);
-    //  16.10.2026, ordre de Wilfrid — « le einsatzleiter doit pouvoir dire que
+    //  16.10.2026, ordre de Proprietaire — « le einsatzleiter doit pouvoir dire que
     //  c'est le meme materiel qui laufen sur le reste du chantier ou pas » :
     //  une ligne marquee « taeglich » fait compter la semaine PAR JOUR (la
     //  somme) ; sans la marque, c'est le sejour (Vorhaltung, le plus gros
@@ -2601,7 +2601,7 @@ export function planBedarfJeArtikelBaustelle(weeks = [], inventar = []) {
     geplant[k].menge = geplant[k].taeglich
       ? Object.values(geplant[k].jeTag).reduce((s, w2) => s + w2, 0)
       : Math.max(...Object.values(geplant[k].jeTag));
-    //  16.10.2026 · ORDRE DE WILFRID — « les mêmes Einheiten doivent être
+    //  16.10.2026 · ORDRE DE PROPRIETAIRE — « les mêmes Einheiten doivent être
     //  dans le Lager : 60 Meter ATWS au plan s'abgleicht avec 60 + Meter ».
     //  L'unité du plan voyage avec la demande ; elle se comparera à celle de
     //  l'article, et un désaccord SE DIT au lieu de comparer deux nombres
@@ -2656,7 +2656,7 @@ export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], 
       { artikelId: o.artikelId, baustelle: o.baustelle, menge: faellig });
     // ------------------------------------------------------------
     //  n°346 — LA CLÉ PORTE LE FAIT, PAS LA PAIRE À VIE (Wortlaut 166,
-    //  décision de Wilfrid du 26.08 : « Q11) b »).
+    //  décision de Proprietaire du 26.08 : « Q11) b »).
     //
     //  Mesuré le 21.08 : un Vorschlag ACCEPTÉ la veille faisait taire pour
     //  toujours la paire article×Baustelle — la marchandise re-sortie le
@@ -2689,7 +2689,7 @@ export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], 
       grund: o.grund,
       detail: `${faellig} noch draußen — ${vorschlagGrundText(o.grund, o.ende)}.`
         + (o.inPruefung ? ` ${o.inPruefung} bereits zur Prüfung eingereicht.` : ""),
-      // 06.09 (Wilfrid) — les FAITS a cote de la phrase : l ecran les range en grille, la phrase reste pour les bancs.
+      // 06.09 (Proprietaire) — les FAITS a cote de la phrase : l ecran les range en grille, la phrase reste pour les bancs.
       fakten: [["Baustelle", o.baustelle || "—"], ["Menge", faellig], ["Draußen seit", seitTag === "ohne-datum" ? "—" : seitTag],
         ...(o.inPruefung ? [["Zur Prüfung", o.inPruefung]] : [])],
       aktion: { typ: "rueckgabe", artikelId: o.artikelId, baustelle: o.baustelle, menge: faellig },
@@ -2715,7 +2715,7 @@ export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], 
 
   // 3) Ausgeben geplant — le plan prévoit du matériel non (assez) sorti en QR,
   //    pour une Baustelle dont l'Einsatz n'est pas encore terminé.
-  //  16.10.2026 · ORDRE DE WILFRID — « quand un même matériel est dans un même
+  //  16.10.2026 · ORDRE DE PROPRIETAIRE — « quand un même matériel est dans un même
   //  chantier sur une semaine, le Materialmanager ne doit pas hochzählen :
   //  10 Sh2 Scheibe à Frankfurt de lundi à vendredi, c'est 10, pas 50 —
   //  ce sont les mêmes 10 qui restent au chantier ».
@@ -2737,7 +2737,7 @@ export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], 
     const draussenHier = key ? st.jeBaustelle[key] : 0;
     const fehlt = Math.round((g.menge - draussenHier) * 100) / 100;
     if (fehlt <= 0) continue;
-    //  16.10.2026 (ordre de Wilfrid) : la demande parle avec SON unité, et un
+    //  16.10.2026 (ordre de Proprietaire) : la demande parle avec SON unité, et un
     //  plan qui parle Meter contre un article qui compte Stück ne rend pas un
     //  chiffre nu — il nomme le désaccord, pour que le Lager se corrige
     //  (le champ Einheit de l'article est libre) au lieu de comparer faux.

@@ -42,7 +42,7 @@ import { ZuordnungTab } from "../components/StatistikBereich.jsx";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Statistiker" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Statistiker" });
 });
 
 async function zeile(aktion, ref) {
@@ -64,7 +64,7 @@ const DATEN = { "kp-1": "2026-09-02", "kp-2": "2026-08-30" };
 describe("③ « Alle ablehnen → pauschal » est une porte, pas un raccourci", () => {
   it("SANS MOTIF, rien ne bouge — l'argent quitte une Baustelle, on dit pourquoi", async () => {
     await expect(statistikRepository.zuordnungenEntscheiden({
-      kostenIds: LOT, status: "abgelehnt", akteur: "Wilfrid", drole: "statistiker",
+      kostenIds: LOT, status: "abgelehnt", akteur: "Proprietaire", drole: "statistiker",
       grund: "   ", daten: DATEN })).rejects.toThrow(/Grund/i);
     expect(await sGet(STATISTIK_KEY, null)).toBeNull();
     expect(await zeile("kosten_zuordnungen_entschieden")).toBeUndefined();
@@ -79,7 +79,7 @@ describe("③ « Alle ablehnen → pauschal » est une porte, pas un raccourci",
 
   it("le geste écrit, laisse SA ligne par position ET la ligne d'ensemble", async () => {
     const r = await statistikRepository.zuordnungenEntscheiden({
-      kostenIds: LOT, status: "abgelehnt", akteur: "Wilfrid", drole: "statistiker",
+      kostenIds: LOT, status: "abgelehnt", akteur: "Proprietaire", drole: "statistiker",
       grund: "Keine Baustelle zuordenbar", daten: DATEN });
     expect(r.entschieden).toHaveLength(2);
     const S = await sGet(STATISTIK_KEY, null);
@@ -93,7 +93,7 @@ describe("③ « Alle ablehnen → pauschal » est une porte, pas un raccourci",
     expect(einzeln.details.massenaktion).toBe(true);
 
     const gesamt = await zeile("kosten_zuordnungen_entschieden");
-    expect(gesamt.akteur).toBe("Wilfrid");
+    expect(gesamt.akteur).toBe("Proprietaire");
     expect(gesamt.grund).toBe("Keine Baustelle zuordenbar");
     expect(gesamt.vorher).toBe("2 ausgewählt");
     expect(gesamt.nachher).toContain("2 × abgelehnt");
@@ -102,7 +102,7 @@ describe("③ « Alle ablehnen → pauschal » est une porte, pas un raccourci",
   it("le MOIS CLOS retient sa position et la NOMME — jamais avalée", async () => {
     await monatSchliessen("2026-08");
     const r = await statistikRepository.zuordnungenEntscheiden({
-      kostenIds: LOT, status: "abgelehnt", akteur: "Wilfrid", drole: "statistiker",
+      kostenIds: LOT, status: "abgelehnt", akteur: "Proprietaire", drole: "statistiker",
       grund: "Sammelposten", daten: DATEN });
     expect(r.entschieden.map((z) => z.kostenId)).toEqual(["kp-1"]);
     expect(r.gesperrt.map((g) => g.kostenId)).toEqual(["kp-2"]);
@@ -114,7 +114,7 @@ describe("③ « Alle ablehnen → pauschal » est une porte, pas un raccourci",
 
   it("la CLOCHE part au bureau qui tient la rentabilité, avec le motif", async () => {
     await statistikRepository.zuordnungenEntscheiden({
-      kostenIds: LOT, status: "abgelehnt", akteur: "Wilfrid", drole: "statistiker",
+      kostenIds: LOT, status: "abgelehnt", akteur: "Proprietaire", drole: "statistiker",
       grund: "Keine Baustelle zuordenbar", daten: DATEN });
     const ns = await notificationsRepository.list({ art: "dispo", drole: "statistiker" });
     // La boîte de démo vit hors de MEM : on lit la DERNIÈRE cloche de ce type.
@@ -126,16 +126,16 @@ describe("③ « Alle ablehnen → pauschal » est une porte, pas un raccourci",
 
   it("« manuell » et « vorschlag » ne sont PAS des gestes de masse", async () => {
     await expect(statistikRepository.zuordnungenEntscheiden({
-      kostenIds: LOT, status: "manuell", akteur: "Wilfrid", drole: "statistiker",
+      kostenIds: LOT, status: "manuell", akteur: "Proprietaire", drole: "statistiker",
       grund: "x", daten: DATEN })).rejects.toThrow(/annehmen|ablehnen/i);
   });
 
   it("une position DÉJÀ dans cet état ne fabrique pas de ligne de journal", async () => {
     await statistikRepository.zuordnungenEntscheiden({
-      kostenIds: ["kp-1"], status: "abgelehnt", akteur: "Wilfrid", drole: "statistiker",
+      kostenIds: ["kp-1"], status: "abgelehnt", akteur: "Proprietaire", drole: "statistiker",
       grund: "Erstes Mal", daten: DATEN });
     const r = await statistikRepository.zuordnungenEntscheiden({
-      kostenIds: ["kp-1"], status: "abgelehnt", akteur: "Wilfrid", drole: "statistiker",
+      kostenIds: ["kp-1"], status: "abgelehnt", akteur: "Proprietaire", drole: "statistiker",
       grund: "Zweites Mal", daten: DATEN });
     expect(r.entschieden).toHaveLength(0);
     expect(r.unveraendert).toEqual(["kp-1"]);

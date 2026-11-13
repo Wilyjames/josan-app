@@ -241,7 +241,7 @@ const MARKE = "VT2609 BE verwaltung";
  *  hochladen » (id `unterlage-angefordert:<dokId>`) resterait pour toujours
  *  dans la messagerie d un homme reel : rien ne l efface. Rien n est seme ni
  *  reclame ici avant la decision. */
-const ENTSCHEIDUNG_33 = "DECISION DU PUPITRE n°33 (rapport de conception) : semer une piece BE a echeance proche sur m15 laisserait dans sa messagerie une cloche « Dokument läuft ab » que rien n efface — a trancher par Wilfrid";
+const ENTSCHEIDUNG_33 = "DECISION DU PUPITRE n°33 (rapport de conception) : semer une piece BE a echeance proche sur m15 laisserait dans sa messagerie une cloche « Dokument läuft ab » que rien n efface — a trancher par Proprietaire";
 const MOTIF = (quoi) => `${MARKE} — ${quoi}`;
 /** 24.09.2026 — le jeton de CE lauf, et le prefixe du NOM de la piece que S90
  *  (pruefen) seme au Datencenter : c est par ce nom que le centre la montre,

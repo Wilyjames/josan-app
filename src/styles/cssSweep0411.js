@@ -1,5 +1,5 @@
 // ============================================================
-//  04.11.2026 · CSS-SWEEP (Inhaber Wilfrid : « Css problem.. corrige tous
+//  04.11.2026 · CSS-SWEEP (Inhaber Proprietaire : « Css problem.. corrige tous
 //  les problèmes de css version desktop et mobile », capture au téléphone
 //  ≈ 412 px, Statistik › Rentabilität je Baustelle).
 //  ① WIRTSCHAFTS-ALARME : la pastille du chantier se mettait À CÔTÉ du texte

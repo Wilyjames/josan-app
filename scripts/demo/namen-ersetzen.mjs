@@ -2,69 +2,46 @@
 //  LES NOMS DE LA DÉMONSTRATION SONT INVENTÉS. (Wortlaut 350, 02.10.2026 :
 //  « Remplace avec des noms inventés ».)
 //
-//  LE FAIT. `demoData()` et ses semis portaient cinq noms réels. Tant que la
-//  démonstration n'était ouverte qu'au Master, cela passait ; le Tutorial y
-//  fait s'exercer CHAQUE Mitarbeiter, sous le nom de l'un d'eux, avec des
-//  heures et des demandes inventées. Un nom réel sur des faits inventés ne
-//  se montre pas à toute la maison.
+//  LE FAIT. `demoData()` et ses semis portaient cinq noms réels. Le Tutorial y
+//  fait s'exercer CHAQUE Mitarbeiter ; un nom réel sur des faits inventés ne se
+//  montre pas à toute la maison. Les noms inventés gardent les mêmes initiales,
+//  la même longueur et le même ordre alphabétique que les anciens, pour que ni
+//  une pastille d'initiales, ni un tri, ni une coupure ne change.
 //
-//  CE QUE FAIT CE SCRIPT. Il remplace les cinq noms partout sous `src/`,
-//  dans leurs trois casses, mot entier seulement. Les nouveaux noms gardent
-//  les mêmes initiales, la même longueur et le même ordre alphabétique, pour
-//  que ni une pastille d'initiales, ni un tri, ni une coupure ne change.
-//  Il est REJOUABLE : après la fusion d'une branche qui porte encore les
-//  anciens noms, on le relance, et un second passage ne change rien.
+//  12.11.2026 (M2, train 36) — CE SCRIPT NE PORTE PLUS AUCUN NOM. La règle du
+//  dépôt interdit tout nom de personne : la liste [ancien → inventé] vit HORS du
+//  dépôt, dans la table de `scripts/noms-ersetzen.mjs` (même format, mêmes
+//  bords de mot, mêmes formes collées). Ce script n'en est plus que l'enveloppe
+//  pour `src/` (sans `src/diagnose`, régénéré par la chaîne).
+//  SANS TABLE, IL S'ARRÊTE EN ERREUR ET NE FAIT RIEN.
 //
-//  Il ne touche ni `scripts/` ni `docs/` : les recettes d'écran visent le
-//  sol de staging, qui a ses propres personnes, et les preuves rangées sont
-//  de l'histoire.
-//
-//    node scripts/demo/namen-ersetzen.mjs            → remplace, et compte
-//    node scripts/demo/namen-ersetzen.mjs --pruefen  → compte seulement (code 1 s'il en reste)
+//    node scripts/demo/namen-ersetzen.mjs --tabelle <fichier hors dépôt>            → remplace, et compte
+//    node scripts/demo/namen-ersetzen.mjs --tabelle <fichier hors dépôt> --pruefen  → compte seulement (code 1 s'il en reste)
+//    (ou la variable JOSAN_NAMEN_TABELLE à la place de --tabelle)
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
+import { tabelleLesen, plan, ersetzen } from "../noms-ersetzen.mjs";
 
 const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const SRC = path.join(WURZEL, "src");
+export const TABELLE_ENV = "JOSAN_NAMEN_TABELLE";
 
-/** [ancien, nouveau], prénom puis nom. */
-export const PAARE = Object.freeze([
-  ["Daniel", "Dorian"], ["Hebinger", "Hellmann"],
-  ["Teddy", "Timon"], ["Noumsi", "Neuber"],
-  ["Franck", "Fabian"], ["Nami", "Nack"],
-  ["Mesut", "Milan"], ["Akbas", "Alder"],
-  ["Bertan", "Bertil"], ["Bogazkaya", "Bornemann"],
-]);
-
-/** « nami » en minuscules est un mot polonais (« z nami ») : il ne se remplace
- *  que collé au prénom, dans un identifiant. */
-const NUR_IM_VERBUND = new Set(["nami"]);
-
-function regeln() {
-  const out = [];
-  for (const [alt, neu] of PAARE) {
-    // Pas de `\b` : il tient le tiret bas pour une lettre (« _Daniel » restait),
-    // et « \tDaniel » dans une source colle le nom au « t » de l echappement.
-    // On borne par la CASSE : la forme a majuscule initiale ne continue pas en
-    // minuscule ; la forme capitale n est pas au milieu de capitales ; la forme
-    // minuscule n est pas au milieu de minuscules.
-    out.push([new RegExp(alt + "(?![a-zà-ÿ])", "g"), neu]);
-    out.push([new RegExp("(?<![A-Z])" + alt.toUpperCase() + "(?![A-Z])", "g"), neu.toUpperCase()]);
-    const klein = alt.toLowerCase();
-    if (!NUR_IM_VERBUND.has(klein)) out.push([new RegExp("(?<![a-zà-ÿ])" + klein + "(?![a-zà-ÿ])", "g"), neu.toLowerCase()]);
-  }
-  out.push([/\b(fabian|franck)([-_.])nami\b/g, "fabian$2nack"]);
-  return out;
+/** Le plan de remplacement, lu dans la table hors dépôt. Sans table : erreur, rien n'est fait. */
+export function planLaden(pfad = process.env[TABELLE_ENV]) {
+  if (!pfad) throw new Error(`namen-ersetzen : table hors dépôt manquante (--tabelle <fichier> ou ${TABELLE_ENV}) — rien n'est fait`);
+  const abs = path.resolve(pfad);
+  if (abs.startsWith(WURZEL + path.sep)) throw new Error("namen-ersetzen : la table est DANS le dépôt — refusé (elle porte les vrais noms)");
+  return plan(tabelleLesen(abs));
 }
 
 /** Remplace dans un texte ; rend le texte et le nombre de remplacements. */
-export function ersetze(text) {
-  let n = 0; let s = text;
-  for (const [re, neu] of regeln()) s = s.replace(re, (...m) => { n += 1; return typeof neu === "string" && neu.includes("$2") ? "fabian" + m[2] + "nack" : neu; });
-  return { text: s, n };
+export function ersetze(text, p = planLaden()) {
+  const r = ersetzen(text, p);
+  let n = 0; for (const k of r.je.values()) n += k;
+  return { text: r.text, n };
 }
 
 function dateien(dir, out = []) {
@@ -83,13 +60,16 @@ function dateien(dir, out = []) {
 const direkt = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (direkt) {
   const nurPruefen = process.argv.includes("--pruefen");
+  const i = process.argv.indexOf("--tabelle");
+  let p;
+  try { p = planLaden(i > 0 ? process.argv[i + 1] : undefined); } catch (e) { process.stderr.write(e.message + "\n"); process.exit(2); }
   let gesamt = 0; let betroffen = 0;
-  for (const p of dateien(SRC)) {
-    const alt = fs.readFileSync(p, "utf8");
-    const { text, n } = ersetze(alt);
+  for (const f of dateien(SRC)) {
+    const alt = fs.readFileSync(f, "utf8");
+    const { text, n } = ersetze(alt, p);
     if (!n) continue;
     gesamt += n; betroffen += 1;
-    if (!nurPruefen) fs.writeFileSync(p, text, "utf8");
+    if (!nurPruefen) fs.writeFileSync(f, text, "utf8");
   }
   process.stdout.write(`${nurPruefen ? "gefunden" : "ersetzt"}: ${gesamt} Stellen in ${betroffen} Dateien\n`);
   if (nurPruefen && gesamt) process.exit(1);

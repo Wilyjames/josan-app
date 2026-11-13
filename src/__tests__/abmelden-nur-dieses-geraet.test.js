@@ -1,7 +1,7 @@
 // ============================================================
 //  24.09.2026 · « ABMELDEN » FERME L'APPAREIL COURANT, PAS LE COMPTE.
 //
-//  DÉCISION DE WILFRID (24.09, question « Abmelden ») : « Appareil courant ».
+//  DÉCISION DE PROPRIETAIRE (24.09, question « Abmelden ») : « Appareil courant ».
 //
 //  LE FAIT. `AuthGate.signOut` appelait `supabase.auth.signOut()` SANS
 //  argument, et `@supabase/auth-js` 2.110.2 prend alors la portée `global` :

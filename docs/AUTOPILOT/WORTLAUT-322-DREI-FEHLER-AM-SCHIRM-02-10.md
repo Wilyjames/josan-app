@@ -1,7 +1,7 @@
 # Wortlaut 322, quatrième temps : trois défauts que seul l'écran pouvait montrer
 
 02.10.2026, monde de démonstration local, port 5211, profil Administrator.
-Wilfrid : « ouvre l ecran fait des test et corrige ».
+Proprietaire : « ouvre l ecran fait des test et corrige ».
 
 Les bancs étaient verts avant cette séance, et ils le sont restés après : aucun
 des trois défauts ci-dessous ne se voyait d'un banc, parce qu'aucun banc ne
@@ -88,7 +88,7 @@ Le relevé de distance fait depuis l'écran (« Entfernung berechnen ») vit dan
 l'état du composant, jamais dans un magasin. Le veilleur, qui ne lit que des
 magasins, ne le verra donc jamais : un homme peut voir un dossier jugeable à
 l'écran que le tour automatique tient pour injugeable. Le rendre persistant
-est un choix de conception, et il appartient à Wilfrid.
+est un choix de conception, et il appartient à Proprietaire.
 
 Le géocodage n'a pas été lancé pour obtenir une preuve : il enverrait l'adresse
 privée de vrais salariés à un service tiers, et personne ne l'a demandé.
@@ -100,7 +100,7 @@ pastille était mot pour mot celui qu'elle compose, « 5 Tage in Folge … ·
 Ruhezeit … (ArbZG: 11 h) », que personne n'aurait tapé — et l'écran
 l'étiquetait « von Hand ».
 
-C'est le contraire de la clause. Wilfrid : « le prüfung se fait automatiquement
+C'est le contraire de la clause. Proprietaire : « le prüfung se fait automatiquement
 et selectionne les canditats.. ensuite un examen se fait humainement ».
 L'examen commence par savoir QUI propose : une fiche posée par un responsable
 se discute avec lui, une fiche posée par la machine se vérifie. Confondre les
@@ -160,7 +160,7 @@ Le semis a été retiré : rechargée, la démonstration ne porte plus aucune tr
 
 Ce document disait, au chapitre « ce qui reste ouvert » : le relevé de distance
 fait depuis l'écran vit dans l'état du composant, jamais dans un magasin, donc
-le veilleur ne le verra jamais. Wilfrid a répondu « oui » : il s'enregistre.
+le veilleur ne le verra jamais. Proprietaire a répondu « oui » : il s'enregistre.
 
 Il entre dans la matrice des distances et sa porte, avec sa source, son auteur
 et son heure, sous la garde du droit « plan ». Le tour ne géocode rien, il lit.

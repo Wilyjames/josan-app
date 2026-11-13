@@ -1,5 +1,5 @@
 // ============================================================
-//  09.11.2026 · MA-DESIGN-2c (Wilfrid en prod, via A 23:58Z) — Stunden : on passe d'un mois à l'autre, précédent ET
+//  09.11.2026 · MA-DESIGN-2c (Proprietaire en prod, via A 23:58Z) — Stunden : on passe d'un mois à l'autre, précédent ET
 //  suivant, dans le monde palette (données) ET un MA sans aucune donnée (MA-2 du monde palette : fiche, 0 Einsatz — le harnais sans monde n'a pas de fiche MA), 390 et 1440, clair et
 //  sombre. Suite attendue depuis lun. 09.11 : November 2026 → (Vormonat) Oktober 2026 → (Nächster Monat) November 2026
 //  → (Nächster Monat) Dezember 2026.

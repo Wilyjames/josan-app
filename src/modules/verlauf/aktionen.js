@@ -44,7 +44,7 @@ export const AKTION_LABEL = {
   anfrage_abgelehnt: "Anfrage abgelehnt",
   anfrage_angenommen: "Anfrage angenommen",
   anfrage_eingereicht: "Anfrage eingereicht",
-  // 05.09.2026 — DÉCISION n°11 de Wilfrid (S44) : une Kraftstoff-Anfrage qui
+  // 05.09.2026 — DÉCISION n°11 de Proprietaire (S44) : une Kraftstoff-Anfrage qui
   // cite un véhicule sans TÜV valable est REFUSÉE à la porte. Le refus est un
   // acte : il se relit avec le véhicule et sa date (`kraftstoff/repository.js`
   // #tuevTor). Banc k1676 : chaque code émis par un dépôt a son libellé.
@@ -115,7 +115,7 @@ export const AKTION_LABEL = {
   // 04.09 (14 h 40) : les Berichte s archivent et se restaurent (Teamleiter / GF / Admin).
   bericht_archiviert: "Bericht archiviert",
   bericht_wiederhergestellt: "Bericht wiederhergestellt",
-  // 05.09 (09 h 05), ordre de Wilfrid : la BOITE des Berichte recus se classe
+  // 05.09 (09 h 05), ordre de Proprietaire : la BOITE des Berichte recus se classe
   // (neu -> gelesen -> in Bearbeitung -> erledigt), et sa piece jointe se
   // retire sans etre detruite. Sans ces deux codes, le journal aurait affiche
   // l identifiant brut a la place d une phrase (n°336).
@@ -258,7 +258,7 @@ export const AKTION_LABEL = {
   ausgangsdokument_archiviert: "Leistungsnachweis archiviert",
   ausgestiegen: "Aus der Fahrgemeinschaft ausgestiegen",
   azk_korrektur: "Arbeitszeitkonto korrigiert",
-  // 22.10.2026, ordre de Wilfrid (23 h) : la LIGNE de correction manuelle du
+  // 22.10.2026, ordre de Proprietaire (23 h) : la LIGNE de correction manuelle du
   // Lohnmanager a ses deux codes — poser et reprendre se lisent sous leur nom.
   azk_korrektur_gesetzt: "AZK-Korrektur gebucht",
   azk_korrektur_zurueckgenommen: "AZK-Korrektur zurückgenommen",
@@ -330,7 +330,7 @@ export const AKTION_LABEL = {
   bewertung_zurueckgenommen: "Bewertung zurückgenommen",
   bewertungsregeln_geaendert: "Bewertungsregeln geändert",
   bewertungsregeln_zurueckgesetzt: "Bewertungsregeln zurückgesetzt",
-  // 05.09.2026 — décision n°20 de Wilfrid (« Ponctualité : proposition puis
+  // 05.09.2026 — décision n°20 de Proprietaire (« Ponctualité : proposition puis
   // décision humaine »). `notation/repository.js` écrit sous ces deux codes ;
   // la vague coupée avait posé les écritures et pas leurs libellés — le
   // journal rendait le jeton brut, hors tt(), pour les six langues.
@@ -385,7 +385,7 @@ export const AKTION_LABEL = {
   dokumenttyp_geaendert: "Dokumentart geändert",
   dokumenttyp_geloescht: "Dokumentart gelöscht",
   dokumenttyp_endgueltig_geloescht: "Dokumentart endgültig gelöscht",
-  // 11.09.2026 · ORDRE DE WILFRID — la documentation d'une Abteilung. Trois
+  // 11.09.2026 · ORDRE DE PROPRIETAIRE — la documentation d'une Abteilung. Trois
   // actes, trois noms : on la PRODUIT, on l'ENVOIE (à la Geschäftsführung, au
   // Teamleiter ou à l'Administrator — la pièce voyage avec la cloche), et on
   // EMPORTE un Postfach entier. Sans libellé, le journal rendrait le jeton
@@ -412,7 +412,7 @@ export const AKTION_LABEL = {
   personenzeile_geloescht: "Personenzeile gelöscht",
   zeile_verschoben: "Zeile im Wochenplan verschoben", // 08.10 (Wortlaut 455, lot E)
   verbrauch_schwelle_gespeichert: "Verbrauchsschwelle gespeichert",
-  // 24.10.2026 · le lot Weg-Toleranz (ordre de Wilfrid : « quand on calcule le
+  // 24.10.2026 · le lot Weg-Toleranz (ordre de Proprietaire : « quand on calcule le
   // Verbrauch par rapport au kilometre et au prix de l essence, on peut par
   // exemple ajouter 5% sur le trajet ») emet ce code depuis
   // kraftstoff/repository.js:1157. Le nom suit son voisin ci-dessus :
@@ -468,7 +468,7 @@ export const AKTION_LABEL = {
   // langues — sur l'acte qui décide quel Prüfungsschein est obligatoire pour
   // quelle fonction, donc qui peut être planifié.
   dokumenttypen_pruefungsscheine_je_funktion: "Prüfungsscheine je Funktion eingerichtet",
-  // 11.09.2026 (17 h 50) — ORDRE DE WILFRID : « fusionne SA / SA W également
+  // 11.09.2026 (17 h 50) — ORDRE DE PROPRIETAIRE : « fusionne SA / SA W également
   // ARB et ARB W dans les Prüfungsscheine ». Le semis v3 → v4 réunit deux
   // paires de types, déplace des pièces de dossier et range un type en
   // corbeille : trois gestes que la Verwaltung doit pouvoir relire et défaire.
@@ -509,7 +509,7 @@ export const AKTION_LABEL = {
   durchfuehrung_durchgefuehrt: "Durchführung bestätigt",
   durchfuehrung_zurueckgenommen: "Durchführung zurückgenommen",
   durchgefuehrt: "Durchgeführt",
-  // 06.09.2026 — DECISION 38 de Wilfrid (S05) : « marquer un absent depuis le
+  // 06.09.2026 — DECISION 38 de Proprietaire (S05) : « marquer un absent depuis le
   // telephone — trace oui (n°158), motif facultatif ». Le pointage du Sakra
   // (« Team melden ») ecrivait la presence sans une ligne de journal ; il en
   // laisse une, avec l acteur, l heure et le nom de l absent. Emis par
@@ -676,7 +676,7 @@ export const AKTION_LABEL = {
   lohn_konfig_geaendert: "Lohn-Einstellungen geändert",
   lohn_monat_geschlossen: "Lohnmonat geschlossen",
   lohn_monat_wieder_geoeffnet: "Lohnmonat wieder geöffnet",
-  // 22.10.2026, ordre de Wilfrid (plancher 8 h) : le Sonderfall du mois a ses
+  // 22.10.2026, ordre de Proprietaire (plancher 8 h) : le Sonderfall du mois a ses
   // deux codes — poser et lever se lisent sous leur nom (sonderfall.js).
   lohn_sonderfall_gesetzt: "Lohn-Sonderfall gesetzt",
   lohn_sonderfall_aufgehoben: "Lohn-Sonderfall aufgehoben",
@@ -715,7 +715,7 @@ export const AKTION_LABEL = {
   mitarbeiter_entfernt: "Mitarbeiter entfernt",
   mitarbeiter_geaendert: "Mitarbeiter geändert",
   nachricht_gesendet: "Nachricht gesendet",
-  // 12.09.2026 — l'archivage des anciennes conversations (ordre de Wilfrid).
+  // 12.09.2026 — l'archivage des anciennes conversations (ordre de Proprietaire).
   faden_archiviert: "Unterhaltung archiviert",
   faden_wieder_geoeffnet: "Unterhaltung wieder geöffnet",
   nachtrag_erfasst: "Nachtrag erfasst", nachtrag_geaendert: "Nachtrag geändert", azk_monatsentscheid: "AZK-Monatsentscheid",   // AUD-D14-005 + lot AZK (05.11)
@@ -927,7 +927,7 @@ export const AKTION_LABEL = {
   whatsapp_rueckmeldung_verworfen: "WhatsApp-Rückmeldung verworfen",
   whatsapp_rueckmeldung_zurueckgenommen: "WhatsApp-Rückmeldung zurückgenommen",
   wirtschaftregeln_geaendert: "Wirtschaftsregeln geändert",
-  // 05.09.2026 — code neuf de la décision n°25 de Wilfrid (« semaine courante
+  // 05.09.2026 — code neuf de la décision n°25 de Proprietaire (« semaine courante
   // absente du plan : la CRÉER et y sauter », App.jsx l.828). Il est émis
   // depuis ce matin et n'avait pas encore son mot : l'écran Verlauf le rendait
   // par son repli brut « woche angelegt », hors tt(), pour les six langues —
@@ -947,7 +947,7 @@ export const AKTION_LABEL = {
   ziel_geloescht: "Ziel gelöscht",
   ziel_status_geaendert: "Status des Ziels geändert",
   // ------------------------------------------------------------
-  //  04.09.2026 (19 h 55) · WILFRID — LE CYCLE DE SUIVI D'UN ZIEL ET D'UNE
+  //  04.09.2026 (19 h 55) · PROPRIETAIRE — LE CYCLE DE SUIVI D'UN ZIEL ET D'UNE
   //  AUFGABE : « celui chez qui c'est fixé doit pouvoir faire une Rückmeldung
   //  comme quoi le Ziel est erledigt ; ensuite celui qui a fixé le Ziel doit
   //  pouvoir prüfen et complètement abschließen, ou dire que c'est insuffisant,
@@ -1344,7 +1344,7 @@ export const AKTION_LABEL = {
   //  naissance, et personne ne pouvait le voir en lisant le haut de la table.
   //  C est le lint qui l a dit (no-dupe-keys). Les mots gardes sont CEUX QUI
   //  PARLAIENT DEJA a l ecran — changer un libelle en passant aurait fait
-  //  bouger ce que Wilfrid lit, sans que ce soit le sujet.
+  //  bouger ce que Proprietaire lit, sans que ce soit le sujet.
   // ============================================================
   tag_dupliziert: "Tag dupliziert",
   tag_duplizieren_zurueck: "Duplizieren eines Tages zurückgenommen",

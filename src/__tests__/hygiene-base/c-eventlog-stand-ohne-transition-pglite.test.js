@@ -103,7 +103,7 @@ describe("C · même compteur, sans table de transition", () => {
   it("⑤ structure : 0 table de transition, 94 déclencheurs ; une autre clé ne pose aucune marque", async () => {
     const t = (await neu.query(`select count(*)::int n, count(*) filter (where tgnewtable is not null or tgoldtable is not null)::int tr,
       count(*) filter (where tgtype & 1 = 0)::int instr from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal`)).rows[0];
-    // B · 09.11.2026 (audit-decisions, décisions de Wilfrid) : 69 → 71, deux gardes nommées et vérifiées par leur nom :
+    // B · 09.11.2026 (audit-decisions, décisions de Proprietaire) : 69 → 71, deux gardes nommées et vérifiées par leur nom :
     // trg_05_journal_nur_anhaengen (G41, 20261109110100) et trg_18b_app_state_nachtrag_archiv (G25, 20261109110200).
     // A · 08.11.2026 (suite complète, train-ecrans-1) : 66 → 69, trois gardes déjà dans l'arbre, nommées et vérifiées par leur nom :
     // trg_15v_app_state_antraege_ma (20261108250600), trg_15t_kraftstoff_werkstatt_termin (20261108250700) — repris de B.sondes 88ee —

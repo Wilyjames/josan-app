@@ -1,5 +1,5 @@
 // ============================================================
-//  07.10.2026 · Wortlaut 377, la seconde fois. Wilfrid : « le lecteur import
+//  07.10.2026 · Wortlaut 377, la seconde fois. Proprietaire : « le lecteur import
 //  n était pas adapter pour ce fichier excel … il faudra soit trouver une
 //  autre solution soit adapter l import uniquement a ce fichier excel », puis
 //  « il ya certain detail du baustelle qui entre pluot dans schichtdetail ».

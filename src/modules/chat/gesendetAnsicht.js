@@ -1,5 +1,5 @@
 // MA v22 · « Gesendet » — ce que le collaborateur a envoyé, en 3 étapes
-// (Gesendet → In Bearbeitung → Ergebnis ; 1re étape « Gesendet », décision de Wilfrid 08.11). Modèle pur : aucune horloge, aucune écriture.
+// (Gesendet → In Bearbeitung → Ergebnis ; 1re étape « Gesendet », décision de Proprietaire 08.11). Modèle pur : aucune horloge, aucune écriture.
 // « In Bearbeitung » n'existe QUE si le serveur a déjà un statut intermédiaire
 // (in_pruefung, pruefung, rueckfrage, kollege) — rien n'est inventé côté client.
 import { statusWort } from "../gemeinsam/statusWort.js";   // T27 : LA table ; « In Bearbeitung » reste le mot de l'étape 1 (décision du 08.11)

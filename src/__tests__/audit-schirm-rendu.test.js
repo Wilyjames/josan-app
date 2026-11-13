@@ -1,6 +1,6 @@
 // ============================================================
 //  AUDIT · LE RENDU HORS LIGNE DE TOUS LES ÉCRANS DE MODULE
-//  (ordre de Wilfrid du 11.09.2026 : « tu peux également examiner toute
+//  (ordre de Proprietaire du 11.09.2026 : « tu peux également examiner toute
 //   l'app pour voir des erreurs et les corriger » — l'examen se fait avec
 //   des instruments, jamais à l'œil.)
 //
@@ -198,8 +198,8 @@ function propNamen(src) {
 const rien = () => {};
 const SAC = {
   toast: rien, tt, drole: "master", rolle: "master",
-  akteur: "Wilfrid", wer: "Wilfrid", bearbeiter: "Wilfrid", me: "Wilfrid", name: "Wilfrid",
-  maName: MA[0] && MA[0].name, benutzerVorname: "Wilfrid", who: "Wilfrid", mich: "Wilfrid",
+  akteur: "Proprietaire", wer: "Proprietaire", bearbeiter: "Proprietaire", me: "Proprietaire", name: "Proprietaire",
+  maName: MA[0] && MA[0].name, benutzerVorname: "Proprietaire", who: "Proprietaire", mich: "Proprietaire",
   maId: MA[0] && MA[0].id, userId: MA[0] && MA[0].id, kontoId: MA[0] && MA[0].id,
   mitarbeiter: MA, gesamtMitarbeiter: MA, personen: MA,
   data: { weeks: WEEKS, stammdaten: SD }, sd: SD, stammdaten: SD,
@@ -255,11 +255,11 @@ const { useStatistik } = await import("../modules/statistik/hooks.js");
 
 /** nom de l'écran → hook qui fabrique sa prop, et le nom de cette prop. */
 const HOTES = {
-  "kraftstoff/LeitstandAnfragen": ["lt", () => useLeitstand({ bearbeiter: "Wilfrid", rolle: "kraftstoff" })],
-  "kraftstoff/LeitstandBelege": ["lt", () => useLeitstand({ bearbeiter: "Wilfrid", rolle: "kraftstoff" })],
-  "kraftstoff/LeitstandBericht": ["lt", () => useLeitstand({ bearbeiter: "Wilfrid", rolle: "kraftstoff" })],
-  "kraftstoff/LeitstandRueckzahlungen": ["lt", () => useLeitstand({ bearbeiter: "Wilfrid", rolle: "kraftstoff" })],
-  "kraftstoff/LeitstandZuordnung": ["lt", () => useLeitstand({ bearbeiter: "Wilfrid", rolle: "kraftstoff" })],
+  "kraftstoff/LeitstandAnfragen": ["lt", () => useLeitstand({ bearbeiter: "Proprietaire", rolle: "kraftstoff" })],
+  "kraftstoff/LeitstandBelege": ["lt", () => useLeitstand({ bearbeiter: "Proprietaire", rolle: "kraftstoff" })],
+  "kraftstoff/LeitstandBericht": ["lt", () => useLeitstand({ bearbeiter: "Proprietaire", rolle: "kraftstoff" })],
+  "kraftstoff/LeitstandRueckzahlungen": ["lt", () => useLeitstand({ bearbeiter: "Proprietaire", rolle: "kraftstoff" })],
+  "kraftstoff/LeitstandZuordnung": ["lt", () => useLeitstand({ bearbeiter: "Proprietaire", rolle: "kraftstoff" })],
   "material/MaterialVerfolgung": ["mat", () => useMaterial()],
   "material/MaterialVorschlaege": ["mat", () => useMaterial()], "material/LagerAbgleich": ["mat", () => useMaterial()],
   "statistik/KostenInventar": ["st", () => useStatistik()],
@@ -749,15 +749,15 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // maHeute/__tests__/ma-cablage-checkin et ma-cablage-held-unterschrift ; ChatStatus dans chat/__tests__/ma-chat-status-ui.
       "maHeute/FuerDichPlatz", "maHeute/HeuteHeld", "maHeute/SchichtFahrgemeinschaft",
       "anforderungen/MaFuerDich", "chat/ChatStatus", "chat/MaGesendet",
-      // 09.11.2026 · G1 (Wilfrid : « Lohn/Büro importe le Rechnungsausgang chaque mois ») : `lohn/RechnungsausgangImport`
+      // 09.11.2026 · G1 (Proprietaire : « Lohn/Büro importe le Rechnungsausgang chaque mois ») : `lohn/RechnungsausgangImport`
       // rend `null` sans `setRechnreg` ou sans le droit rechnung.register.import — le sac de ce banc n'a ni l'un ni l'autre.
       // Il PEINT nourri (profil Lohn, registre) : modules/lohn/__tests__/g1-rechnungsausgang-import ④.
       "lohn/RechnungsausgangImport",
-      // 10.11.2026 · HOTFIX Ablehnung (Wilfrid : « rattraper une Schicht abgelehnt, avec Grund ») : `bestaetigung/AblehnungKorrigieren`
+      // 10.11.2026 · HOTFIX Ablehnung (Proprietaire : « rattraper une Schicht abgelehnt, avec Grund ») : `bestaetigung/AblehnungKorrigieren`
       // rend `null` sans Schicht dont le statut courant est « abgelehnt » — le sac de ce banc n'en a pas. Il PEINT nourri :
       // modules/bestaetigung/__tests__/hotfix-1011-ablehnung-korrigieren.
       "bestaetigung/AblehnungKorrigieren",
-      // 10.11.2026 · KOMM-12 ⑨ (Wilfrid : anniversaires dans « Alle Mitarbeiter ») : `chat/GeburtstagKarte` rend `null` sans
+      // 10.11.2026 · KOMM-12 ⑨ (Proprietaire : anniversaires dans « Alle Mitarbeiter ») : `chat/GeburtstagKarte` rend `null` sans
       // anniversaire du jour (team_alle_geburtstage_heute) — le sac de ce banc n'en a pas. Il PEINT nourri : chat/__tests__/geburtstag-feier.
       "chat/GeburtstagKarte",
       // Audit 10.11.2026 (baustelle-ln M4) : `ln/NachtraegeAbrechenbar` rend `null` tant qu'aucun Nachtrag n'est genehmigt

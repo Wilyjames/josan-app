@@ -1,4 +1,4 @@
-// 08.11.2026 · KOMM-DESIGN-2 — le monde « komm » (seed dev de l'écran Team d'après la palette de Wilfrid)
+// 08.11.2026 · KOMM-DESIGN-2 — le monde « komm » (seed dev de l'écran Team d'après la palette de Proprietaire)
 // n'existe qu'en DEV et sous ?welt=komm ; ses personnes sont anonymes ; il ne pose que des champs du serveur.
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { kommWeltAktiv, _kommWeltBauen, um, PERSONEN, kommWelt, kommTodos, ICH_EMAIL } from "../kommWelt.js";

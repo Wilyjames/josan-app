@@ -106,27 +106,27 @@ export const DISPO_ZIELE = Object.freeze(["kasten", "tag", "feld"]);
  *  LECTURE du classeur de la Dispo, pas une écriture de la maison ; le banc la
  *  confronte au catalogue réel, sigle par sigle.
  *
- *  07.10.2026 — « BAE » SORT DE LA TABLE. Wilfrid : « BE ( Bahnerder ) doit
+ *  07.10.2026 — « BAE » SORT DE LA TABLE. Proprietaire : « BE ( Bahnerder ) doit
  *  etre BAE ». BAE est désormais le sigle OFFICIEL de 250 : la maison le lit
  *  elle-même, comme « SA », et une table de la Dispo ne traduit que ce que la
  *  maison ne connaît pas. « BED » reste : la maison écrit « ATWS BED ».
  */
 export const DISPO_SCHREIBWEISEN = Object.freeze({ BED: "ATWS BED",
   // 08.10.2026 · Wortlaut 463 ① : « Absperrposten » est SIPO (code 100).
-  // Wilfrid, à la question « Absperrposten vaut-il SIPO, code 100 ? » : « oui ».
+  // Proprietaire, à la question « Absperrposten vaut-il SIPO, code 100 ? » : « oui ».
   // L'original du Tagesnachweis FWD et FSG l'imprime sur la même ligne :
   // « A = Sicherungsposten / Absperrposten ».
   ABSPERRPOSTEN: "SIPO" });
 /**
  *  08.10.2026 · Wortlaut 463 ② : « Helfer ATWS », « ATWS Helfer », « HFE
- *  Helfer » ; Wilfrid : « regarde sur le nachweis pdf ». La fonction qui paie
+ *  Helfer » ; Proprietaire : « regarde sur le nachweis pdf ». La fonction qui paie
  *  est celle qui a sa LETTRE dans la légende « beschäftigt als / Tätigkeit »
  *  des originaux (docs/AUTOPILOT/V10/VORLAGEN/leer/), et « Helfer » n'est que
  *  la précision.
  *    · « HFE » : l'original InfraGO imprime « V: HFE-Bediener ATWS », la
  *      lettre de 425 WS HFE (`ROLLEN_MAPPING`, kunden.js). « HFE Helfer » et
  *      « Helfer HFE » se lisent 425.
- *    · « ATWS » (code 400) : 200 ARB. Wilfrid, le 08.10.2026 : « helfer atws
+ *    · « ATWS » (code 400) : 200 ARB. Proprietaire, le 08.10.2026 : « helfer atws
  *      n est pas hiba » (Wortlaut 464), « athelfer atws et hib n est pas la
  *      meme chose » et « 400 est mit pourquoi? » (Wortlaut 465), puis « je
  *      crois  que Helfer atws = arbeiter » (Wortlaut 466). « Helfer ATWS » et
@@ -137,8 +137,8 @@ export const DISPO_SCHREIBWEISEN = Object.freeze({ BED: "ATWS BED",
 export const DISPO_HELFER_MIT = Object.freeze({ "400": "ARB", "425": "HFE" });
 /**
  *  08.10.2026 · Wortlaut 463 ③ : « RINGO » (05.10!G30, seul dans la colonne
- *  fonction du mardi de « Bf Einsiedlerhof ») est Ringo Fischer ; Wilfrid :
- *  « oui ». Un nom court que la Dispo écrit SEUL sur sa ligne, et que Wilfrid
+ *  fonction du mardi de « Bf Einsiedlerhof ») est Ringo Fischer ; Proprietaire :
+ *  « oui ». Un nom court que la Dispo écrit SEUL sur sa ligne, et que Proprietaire
  *  a nommé : la table ne devine aucun autre nom.
  */
 export const DISPO_KURZNAMEN = Object.freeze({ RINGO: "Ringo Fischer" });
@@ -514,7 +514,7 @@ export function dispoTextErkennen(text) {
 // ------------------------------------------------------------
 //  « <nom> : Von 14.09.2026 bis 25.09.2026 », neuf lignes sur les quatre
 //  onglets, sous un bandeau `Mitarbeiter Abwesendheit`. Elles n'appartiennent à
-//  aucun chantier et à aucun jour. D1 §7 décision 4 laisse à Wilfrid le choix
+//  aucun chantier et à aucun jour. D1 §7 décision 4 laisse à Proprietaire le choix
 //  de les faire entrer au module Urlaub ; tant qu'il n'a pas tranché, elles
 //  sont RENDUES À PART et rien ne les écrit — un rapprochement de noms fait
 //  ici poserait une absence sur la mauvaise personne.
@@ -1161,7 +1161,7 @@ function inhaltsZeile(ws, b, r, d, cur, zellen, gemein, karte) {
         art: "personal", klassifizierung: "vorgeschlagen", feld: `pers[].${feld}`, regel: "person-ohne-funktion" });
     }
   }
-  // 08.10.2026 · Wortlaut 463 ③ : un nom court que Wilfrid a nommé
+  // 08.10.2026 · Wortlaut 463 ③ : un nom court que Proprietaire a nommé
   // (`DISPO_KURZNAMEN`), SEUL sur sa ligne, est cette personne, sans fonction
   // (la cellule n'en dit aucune) ; son mot d'origine reste en remarque.
   const kurzname = !funktion && !etikett && cur && werte.slice(1).every((v) => !clean(v))
@@ -1567,7 +1567,7 @@ function blattLesen(ws, erkannt) {
 //  18:00-06:00, sept jours). Ces Kästen sont la MÊME Baustelle : même nom ET
 //  même A-Nummer. Ils reçoivent la même ligne (`zeile`) et chacun sa Spur.
 //
-//  16.10.2026 · ORDRE DE WILFRID (« non Früh c'est 06h-14h, Spät c'est
+//  16.10.2026 · ORDRE DE PROPRIETAIRE (« non Früh c'est 06h-14h, Spät c'est
 //  14h-22h et Nachtschicht c'est 22h-06h… ça doit être la règle même pour
 //  les prochains ») — LA LOI DES TROIS BANDES. L'ancienne lecture (début
 //  4-11 h = Früh, 11-18 h = Spät, sinon Nacht) classait un 21:00-05:00 hors

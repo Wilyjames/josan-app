@@ -148,7 +148,7 @@ describe("A · mes Schichten & la Bestätigung", () => {
     await antworte(week, doE, "bestaetigt");
     expect((await statusKarte(week)).get(doE.id).st).toBe("bestaetigt");
   });
-  it("A8 · l'heure change après mon vert → l'empreinte la garde, ma coche TIENT (ordre de Wilfrid du 22.10, 15 h 12)", async () => {
+  it("A8 · l'heure change après mon vert → l'empreinte la garde, ma coche TIENT (ordre de Proprietaire du 22.10, 15 h 12)", async () => {
     // Avant le 22.10 la coche sautait. L'ordre (famille clause 553, volet 5
     // Istzeiten) : l'empreinte stockée garde l'heure, la COMPARAISON l'ignore
     // — je vois le nouvel horaire, rien à re-signer.
@@ -214,7 +214,7 @@ describe("C · présence, check-in & absences", () => {
       zuweisungRef: "z2", mitarbeiterId: ANNA.id, startIso: start, baustelle: "Speyer Bf",
     });
     expect(ci.minuten).toBeGreaterThan(30);
-    // 05.09.2026 — décision n°20 de Wilfrid (S65) : « le retard mesuré au
+    // 05.09.2026 — décision n°20 de Proprietaire (S65) : « le retard mesuré au
     // check-in devient une proposition d'événement, la note ne bouge qu'après
     // un OK humain ». La trace est gardée UNE seule fois, là où elle s'écrit.
     const note = await notationRepository.uebersicht();

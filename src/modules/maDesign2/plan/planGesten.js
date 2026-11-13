@@ -6,7 +6,7 @@
 //  Alles, was MaPlan als benannte Funktion hat (antworte, wocheOk, saveIst,
 //  upLn, sendProblem, askNotif), kommt über `k` und wird NICHT nachgebaut.
 //
-//  Entscheidungen (cmp/INTERACTIONS.md, Wilfrid 08.11) :
+//  Entscheidungen (cmp/INTERACTIONS.md, Proprietaire 08.11) :
 //   · D1 A : Kann nicht / Problem / Notfall bleiben msgs + Glocke maMeldung.
 //   · D2 A : der Präsenz-Status schreibt state:anwesen (Durchführung) UND
 //     ma_checkin_status (statusMelden) — eine Geste, zwei Magasins.
