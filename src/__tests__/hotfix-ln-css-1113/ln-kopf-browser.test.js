@@ -1,7 +1,7 @@
 // ============================================================
 //  HOTFIX 13.11 · LN-CSS — BANC DE RENDU (navigateur). À jouer par M2.nav37 / M2.nav37b
 //  SEULEMENT : par vitest, arbre gardé (@6dfaaf9adb), env -u des VITE_SUPABASE_*, sous le
-//  lanceur-piège v2. Monde local ?dev=dispo, aucune requête hors 127.0.0.1 (comptée, refusée).
+//  lanceur-piège v2. Monde local ?dev=dispo (Teamleiter), aucune requête hors 127.0.0.1 (comptée, refusée).
 //  Ce qu'il mesure sur l'écran Leistungsnachweise (view=ln), à 1440 / 1100 / 390, clair et sombre :
 //   ① le fil VISIBLE ne dit pas « Leistungsnachweise » deux fois et ne finit pas par « › » ;
 //   ② la pastille de semaine : flèches ≥ 32 px (≥ 44 px au téléphone), centrée sur le titre (± 2 px)
@@ -41,9 +41,11 @@ async function oeffnen(view, breite, theme) {
   const page = await ctx.newPage();
   await page.route("**/*", (r) => { const u = new URL(r.request().url()); if (u.hostname === "127.0.0.1" || u.protocol === "data:" || u.protocol === "blob:") return r.continue(); fremd.push(u.href); return r.abort(); });
   await page.goto(basis + "/?dev=dispo");
-  await page.getByText("Einsatzleitung", { exact: true }).first().click({ timeout: 180000 });
-  await page.waitForSelector(`.side [data-view="${view}"]`, { state: "attached", timeout: 180000 });
-  await page.evaluate((v) => document.querySelector(`.side [data-view="${v}"]`).click(), view);
+  // 13.11 (rejeu nav37b) : l'Einsatzleitung n'a pas l'écran ln (roles.js) ; le Teamleiter a ln ET plan.
+  await page.getByText("Teamleiter", { exact: true }).first().click({ timeout: 180000 });
+  await page.waitForSelector(".side [data-view]", { state: "attached", timeout: 180000 });
+  // l'entrée du menu si elle est là (même repliée dans sa Zentrale), sinon l'adresse de l'écran (même chemin qu'un lien : popstate)
+  await page.evaluate((v) => { const b = document.querySelector(`[data-view="${v}"]`); if (b) { b.click(); return; } window.history.pushState(null, "", "/" + v); window.dispatchEvent(new PopStateEvent("popstate")); }, view);
   await page.waitForSelector(".shell .main>.mainbar>.wp", { timeout: 60000 });
   await page.waitForTimeout(800);
   return { ctx, page };
