@@ -37,7 +37,7 @@ Légende du « manque » : rep = reprise sur la tête du 38/39 ; mig = OUI/numé
 | D24 | lot j ; T01 hors ligne | lot j : m2/lot-j-39-1113 (s-noms37, JETON App.jsx) ; T01 : m3/t01-warteschlange-38-1113 @3023b2b2ae (FAUTE-ARBEITSUNFALL-01 GARDÉE : pas de photo ; seule la file hors ligne ajoutée) | s-noms37 ; M3.rech | lot j : jeton, 4b, nav ; T01 : 4b, nav | V1 |
 | D25 | ba-06 aup-uk/dt-01 + B3 | m3/ba06-b3-38-1113 @59dc6c7b3d | M3.rech (…oft5) | conflits réglés (unterkunft repository, BaustellenPostfach) ; 4 bis ET nav à faire | V1 |
 | D26 | anciens : s-flotte 422000/422200 = DÉJÀ REMPLACÉ (lot J 109000/109100 + 422400, en prod ; 58/58 ; reste l'ALLUMAGE geld_sicht.material par M4, a2-droits …icar) ; 429920, 429943, 428600, 404700, 421910–421960, 303000, 426100, 431200 W1 | (par item, A.mig) | renfort SQL anciens + A.mig ; W1 : M3.app37 | numéros neufs > 432910, 4b, nav ; ABANDON déclaré : 429910, 429880, 431370 | V3 |
-| D26b | branches de code | travail/chef-39/D26-TRI.md | porteurs à nommer | PRENDRE : l-audit-mix, l-revue-b (src/lib, jetons), fix-verw-2 (sans AV-02/AV-21, rapprocher de D16), ba-01-ma-propre ; LAISSER : mod-tutorial | V4 |
+| D26b | branches de code | travail/chef-39/D26-TRI.md | fix-verw-2 RESTE (AV-08/16/19/20/22/23 ; le reste est au wagon 16 du 38) + banc AD-4 : M3.lnp3 (m3/fix-verw-2-reste-39-1113) ; l-audit-mix, l-revue-b, ba-01-ma-propre : porteurs à nommer | src/lib (jetons) pour l-audit-mix et l-revue-b | V4 |
 | E1 | idle_in_transaction_session_timeout 60 s | 20261103180395 (VORSCHLAG S2) | M4 + chef-serveur-2 | observation staging d'abord ; hors train | V5 |
 | E2 | admin-accounts avec vérification du jeton | — | M4 | redéploiement staging puis prod ; hors train | V5 |
 | E3 | staging : août 2026 geschlossen hors KV, miroir Stammdaten | — | M4 | staging seulement | V5 |
@@ -83,3 +83,5 @@ File du jeton App.jsx du 39 (mise à jour) : lot j → A2-ma-19 → css m2 → T
 
 - 19:58Z : M5 (autre compte) arrive comme adjoint de M4 pour le suivi du 39 (adresse bus M5).
 - A2-ma-19 + FG du jour + brouillon Team : m1/a2-ma-fix-1113 @83b62c0d26 (tous AUS) → 39 sans rien refaire (M4 …9gs3, a2-ma …7vdf) ; 4 bis par s-noms37, nav par nav37 (~21:45Z) ; App.jsx rang 2.
+- 20:08Z : nouvelle prod @4c2d28014c (ln-css, sakra, GF+pause, 432660) : le 39 la contient (merge à la création si le 38 ne l'a pas).
+- D5 : conditions …auih remplies @0c92882c7c (d5-wer-unter-aus 4/4, d5-veraltet-kopie-unter-ein 15/15).
