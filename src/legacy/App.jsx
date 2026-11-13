@@ -9822,7 +9822,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   const delP=(bi,pi,d)=>{
     // S13 — même verrou que `setP` : vider la cellule d'un mois clos, c'est
     // retirer des heures déjà payées.
-    if(monatSperrt(d))return;
+    if(monatSperrt(d))return;if(sim&&!simAus.current){toast(tt("Im Zwilling nicht möglich — erst übernehmen oder verwerfen."),"warn");return;}   /* AUDIT3 A3-app-T4-03 (13.11) : × d'une case pendant la simulation vidait la VRAIE case et prévenait ; fermé jusqu'à « übernehmen » ou « Verwerfen » */
     const zelle=week.blocks[bi]?.pers[pi]?.perDay[d]||{};
     // W5 (30.09.2026, clause 241 ①) — la corbeille prévient celui qui allait
     // VRAIMENT sur le chantier. Elle lisait `zelle.gemeldet` et l'ordre
