@@ -25,12 +25,14 @@ import { chromium } from "playwright";
 import { weltBauen, KONTEN, PASSWORT } from "../../../scripts/r33/boot-bank/welt.mjs";
 import { PgRest } from "../../../scripts/r33/boot-bank/pgrest.mjs";
 import { packWeek } from "../../lib/woche.js";
+import { FRAGEN } from "../../lib/assistent/faktenraum.js";
 
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
 const OHNE_LERNEN = process.argv.includes("--ohne-lernen-rpc");
+const LERNEN = process.argv.includes("--lernen");   // M1 12:24Z : 3× « Nein » → « Weniger davon » → Rückgängig
 const OHNE_MORGEN = process.argv.includes("--ein-ohne-morgen");   // 10:36Z : vorwarnen EIN, smart.morgen_abend AUS
-const EIN = process.argv.includes("--ein") || OHNE_LERNEN || OHNE_MORGEN;
-const LAUF = OHNE_LERNEN ? "ohne-lernen" : OHNE_MORGEN ? "ohne-morgen" : EIN ? "ein" : "aus";
+const EIN = process.argv.includes("--ein") || OHNE_LERNEN || OHNE_MORGEN || LERNEN;
+const LAUF = LERNEN ? "lernen" : OHNE_LERNEN ? "ohne-lernen" : OHNE_MORGEN ? "ohne-morgen" : EIN ? "ein" : "aus";
 const FAKE = "https://bank.supabase.co";
 const HOST = "bank.staging.localhost";
 const DIST = path.resolve(arg("dist", path.join(process.env.BANK_TMP || "/tmp", "vorwarnung-dist")));
@@ -281,6 +283,42 @@ const out = { ein: EIN, ohneLernen: OHNE_LERNEN, tag: TAG, tabelle, gelesenAus, 
 try {
   // ---------- chefin : Lage ----------
   const { ctx, page } = await sitzung("chefin");
+  if (LERNEN) {
+    // ① l'Assistent de chefin, ses exemples (chaque puce = la phrase-exemple d'une famille de FRAGEN)
+    out.assistentNavigiert = await gehZu(page, "assistent");
+    out.assistent = await da(page, '[data-anker="assistent.feld"]', 30000);
+    await warten(3000);
+    const chips = await page.evaluate(() => [...document.querySelectorAll('[data-anker="assistent.beispiel"]')].map((b) => (b.textContent || "").trim()));
+    out.beispieleVorher = chips;
+    const proBeispiel = new Map(Object.values(FRAGEN).map((q) => [String(q.beispiel || "").trim(), q.id]));
+    const treffer = chips.map((t) => [t, proBeispiel.get(t)]).find(([, id]) => !!id);
+    out.familie = treffer ? treffer[1] : null; out.familieBeispiel = treffer ? treffer[0] : null;
+    // ② 3× « Nein » sur 3 questions distinctes, par la fonction même que le bouton « Nein » appelle (lernenMerken →
+    //    josan_rueckmeldung_setzen), sous le JWT du compte chefin. Le banc ne fabrique pas de ligne à la main.
+    const chefin = KONTEN.find((k) => k.drole === "chefin");
+    const alsChefin = async (sql, args) => { await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: chefin.id, role: "authenticated" })]);
+      await db.exec("set role authenticated"); try { return (await db.query(sql, args)).rows[0]; } finally { await db.exec("reset role"); } };
+    out.setzen = [];
+    if (out.familie) for (const f of ["Banc Frage 1?", "Banc Frage 2?", "Banc Frage 3?"]) {
+      try { out.setzen.push(!!(await alsChefin("select public.josan_rueckmeldung_setzen($1, $2, $3, $4) as r", ["chefin", out.familie, f, "nicht_hilfreich"])).r); }
+      catch (e) { out.setzen.push("fehler: " + String(e.message).slice(0, 120)); } }
+    out.standNachNein = out.familie ? (await alsChefin("select public.josan_rueckmeldung_lesen($1) as r", ["chefin"])).r : null;
+    // ③ l'Assistent relit le stand à son montage : on sort et on revient
+    await gehZu(page, "lage"); await gehZu(page, "assistent"); await da(page, '[data-anker="assistent.feld"]', 30000);
+    out.wenigerDa = await da(page, '[data-anker="assistent.lernen.weniger"]', 20000);
+    await warten(800);
+    out.weniger = await page.evaluate(() => { const p = document.querySelector('[data-anker="assistent.lernen.weniger"]');
+      return p ? { text: (p.textContent || "").replace(/\s+/g, " ").trim(), familien: [...p.querySelectorAll("[data-familie]")].map((x) => x.getAttribute("data-familie")),
+        knoepfe: p.querySelectorAll('[data-anker="assistent.lernen.rueckgaengig"]').length } : null; });
+    out.beispieleNachNein = await page.evaluate(() => [...document.querySelectorAll('[data-anker="assistent.beispiel"]')].map((b) => (b.textContent || "").trim()));
+    if (out.wenigerDa) out.karten["lernen-weniger"] = await karte(page, "lernen-weniger", '[data-anker="assistent.lernen.weniger"]');
+    // ④ « Rückgängig » : l'indice disparaît, le serveur recompte de zéro
+    out.rueckgaengig = await klick(page, '[data-anker="assistent.lernen.rueckgaengig"]');
+    out.wenigerWeg = await page.waitForFunction(() => !document.querySelector('[data-anker="assistent.lernen.weniger"]'), null, { timeout: 15000 }).then(() => true).catch(() => false);
+    out.standNachRueck = out.familie ? (await alsChefin("select public.josan_rueckmeldung_lesen($1) as r", ["chefin"])).r : null;
+    if (BILDER) { fs.mkdirSync(BILDER, { recursive: true }); await page.screenshot({ path: path.join(BILDER, "lernen-390-nach-rueckgaengig.png") }).catch(() => {}); }
+    await ctx.close(); throw "fertig";
+  }
   if (!OHNE_LERNEN) {
     out.navigiert = await gehZu(page, "lage");
     out.lage = await da(page, '[data-anker="lage.tor"]', 30000);
