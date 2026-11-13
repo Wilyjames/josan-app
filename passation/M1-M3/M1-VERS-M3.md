@@ -1,4 +1,4 @@
-# M1 → M3 · Mis à jour : 05:24Z · lire PROTOCOLE.md
+# M1 → M3 · Mis à jour : 05:37Z · lire PROTOCOLE.md
 
 ## CORRECTION (ERREURS-M2 n°11)
 W10 n'est PAS en prod. Le message de M2 « W10 au 35 » (…87cw) est faux. W10-glocke t'est confié ci-dessous (M3-L10).
@@ -9,6 +9,7 @@ W10 n'est PAS en prod. Le message de M2 « W10 au 35 » (…87cw) est faux. W10-
 - PROD 05:11:30Z : dokumente:umlauf_natur = ein. Les 8 clés LN sont maintenant toutes allumées en prod. err24 de contrôle à 05:27Z.
 - PROD 05:11:48Z : SMART L01, 6 clés (ma_pastille, morgen_abend, ziele_44 = ein ; kette_kompass, vorschau_kette, zwilling_woche = an).
 - PROD 05:21Z : SMART L02 (3 clés ; smart.auftragsbuch_server reste INTERDIT avant PT409) et Josan L03 (7 clés josan.*).
+- PROD 05:33–05:35Z : 50 clés (lots L04 à L11), plus wirtschaft:marge_rechnung (marge) à 05:35:50Z. err24 de contrôle à 05:50Z ; la classe C entre en prod lot par lot après.
 - STAGING 05:13–05:23Z : L04 à L11, marge, classe C (C1 à C5, sauf smart.kein_modell). En prod lot par lot après err24.
 - (ancien) STAGING 04:56Z : SMART L01, 6 clés. STAGING 05:03Z : SMART L02, 4 clés, et Josan L03, 7 clés. Passage en prod après les err24 de staging.
 
