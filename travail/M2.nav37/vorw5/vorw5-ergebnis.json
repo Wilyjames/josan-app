@@ -1,0 +1,7023 @@
+{
+ "aus": {
+  "ein": false,
+  "ohneLernen": false,
+  "tag": "09.11-15.11.26",
+  "tabelle": {
+   "ok": true,
+   "woche": {
+    "tag": "09.11-15.11.26",
+    "blocks": [
+     {
+      "a": "Güterbahnhof Karlsruhe",
+      "d": [
+       [
+        "07:00-15:00",
+        "InfraGo",
+        "A-2270",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexupw7-35-wnzvno"
+       ],
+       [
+        "20:00-04:30",
+        "InfraGo",
+        "A-2270",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexupw7-36-vzki8l"
+       ],
+       [
+        "08:00-16:00",
+        "InfraGo",
+        "A-2270",
+        "",
+        "",
+        "",
+        "Storniert",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexupw7-37-veg5ur"
+       ],
+       [
+        "08:00-16:00",
+        "InfraGo",
+        "A-2270",
+        "",
+        "",
+        "",
+        "Ausfallschicht",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexupw7-38-n7irs9"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexupw7-39-lhr36y"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexupw7-3a-khwq5n"
+       ],
+       [
+        "06:00-14:00",
+        "InfraGo",
+        "A-2270",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexupw7-3b-5jeb3n"
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "100 SI",
+         "Dorian Hellmann",
+         "Dorian Hellmann",
+         "X"
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "150 SA",
+         "Fabian Nack",
+         "Fabian Nack",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Dorian Hellmann",
+         "Dorian Hellmann",
+         "X"
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Dorian Hellmann",
+         "Dorian Hellmann",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "150 SA",
+         "Fabian Nack",
+         "Fabian Nack",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Milan Alder",
+         "Milan Alder",
+         "X"
+        ]
+       ]
+      ],
+      "t": [
+       "Karlsruhe Gbf",
+       "Karlsruhe Gbf",
+       "Karlsruhe Gbf",
+       "Karlsruhe Gbf",
+       "",
+       "",
+       "Karlsruhe Gbf"
+      ],
+      "rn": "26001"
+     },
+     {
+      "a": "Bahnübergang Wiesloch",
+      "d": [
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexupw7-3c-lx4oj1"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexupw7-3d-xx0hnf"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexupw7-3e-x0b22z"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexupw7-3f-oqx583"
+       ],
+       [
+        "22:00-06:00",
+        "Fwd",
+        "A-2280",
+        "",
+        "",
+        "",
+        "Ausfallschicht bezahlt",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexupw7-3g-abubji"
+       ],
+       [
+        "14:00-22:00",
+        "Fwd",
+        "A-2280",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "JA",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexupw7-3h-cgxxzb"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexupw7-3i-1vzr7k"
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "325 BÜP",
+         "Bertil Bornemann",
+         "Bertil Bornemann",
+         "X"
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "300 SAS",
+         "Timon Neuber",
+         "Timon Neuber",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Timon Neuber",
+         "Timon Neuber",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      ],
+      "t": [
+       "",
+       "",
+       "",
+       "",
+       "BÜ Wiesloch",
+       "BÜ Wiesloch",
+       ""
+      ],
+      "rn": ""
+     },
+     {
+      "a": "",
+      "d": [
+       [
+        "05:00-18:00",
+        "Musterbahn",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "150 SA",
+         "Anna Muster",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ]
+      ],
+      "t": [
+       "Baustelle Muster 1",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "rn": ""
+     },
+     {
+      "a": "",
+      "d": [
+       [
+        "05:00-18:00",
+        "Musterbahn",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "150 SA",
+         "Bert Muster",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ]
+      ],
+      "t": [
+       "Baustelle Muster 2",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "rn": ""
+     },
+     {
+      "a": "",
+      "d": [
+       [
+        "05:00-18:00",
+        "Musterbahn",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "150 SA",
+         "Cem Muster",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ]
+      ],
+      "t": [
+       "Baustelle Muster 3",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "rn": ""
+     },
+     {
+      "a": "",
+      "d": [
+       [
+        "05:00-18:00",
+        "Musterbahn",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "150 SA",
+         "Dora Muster",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ]
+      ],
+      "t": [
+       "Baustelle Muster 4",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "rn": ""
+     },
+     {
+      "a": "",
+      "d": [
+       [
+        "05:00-18:00",
+        "Musterbahn",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "150 SA",
+         "Emil Muster",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ]
+      ],
+      "t": [
+       "Baustelle Muster 5",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "rn": ""
+     }
+    ],
+    "monday": "2026-11-08T23:00:00.000Z"
+   },
+   "gelesen": {
+    "bloecke": [
+     "25b9174577424c613dc3fb157c685096",
+     "23d20299d2a9264076ce789d27843bb3",
+     "13f781b7786f0cbc56cbae5d467758d3",
+     "849d10bdd2204786794f250706cf9a42",
+     "44add3dde1ba7f9cede0a189da84f35f",
+     "16a2bee37e18ff0a72780e4739e7ff44",
+     "815c95cacfd6e247d28fee91aad2cb35"
+    ],
+    "struktur": "e139eb4c7102a5dfdc717511a1392f7d"
+   },
+   "version": 2,
+   "geschrieben": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "gelesenAus": "plan_woche_lesen",
+  "readFrom": null,
+  "lernenFunktionen": null,
+  "lauf": "aus",
+  "morgenAbend": null,
+  "schluessel": 0,
+  "karten": {
+   "heute-zuerst": {
+    "da": false,
+    "fokus": []
+   },
+   "ketten": {
+    "da": false,
+    "fokus": []
+   },
+   "fristketten": {
+    "da": false,
+    "fokus": []
+   },
+   "relais": {
+    "da": false,
+    "fokus": []
+   },
+   "radar": {
+    "da": false,
+    "fokus": []
+   },
+   "assistent": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 14,
+    "polsterR": -32,
+    "nah": [
+     "Verlauf (352/-32 px)",
+     "War das hilfreich? (14/243 px)",
+     "Noch nichts beurteilt. (14/221 px)",
+     "Diese Zahl zählt dieses Gerät. (14/169 px)",
+     "Erkennung in der App; unversta (14/21 px)"
+    ],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 21,
+    "wiederholt": [],
+    "zuOft": [],
+    "gleicheNoten": [],
+    "klassen": "card ja ja-gross",
+    "breite": 370,
+    "fokus": [
+     {
+      "text": "Heute",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Unterhaltung",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Aufträge",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Favoriten",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Verlauf",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "🔊",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "rgba(176, 137, 60, 0.22) 0px 0px 0px 3px"
+     },
+     {
+      "text": "Gemeint: wer",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Zeit: 13.11.2026",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     }
+    ]
+   },
+   "dauer-server": {
+    "da": false,
+    "fokus": []
+   },
+   "zwilling": {
+    "da": false,
+    "fokus": []
+   },
+   "ma-heute": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 30,
+    "polsterR": 32,
+    "nah": [],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 15,
+    "wiederholt": [],
+    "zuOft": [],
+    "gleicheNoten": [
+     "2× Nur zur Information: keine Unterschrift von dir au"
+    ],
+    "klassen": "macontent",
+    "breite": 390,
+    "fokus": [
+     {
+      "text": "Nächste Schicht: Mo., 07:00 · ",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "color(srgb 1 1 1 / 0.14) 0px 0px 0px 1px inset"
+     },
+     {
+      "text": "Zum Plan",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Mo09Karlsruhe Gbf",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Di10Karlsruhe Gbf",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Mi11frei",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Do12frei",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Fr13frei",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Sa14frei",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     }
+    ]
+   }
+  },
+  "navigiert": true,
+  "lage": true,
+  "warnung": {
+   "zeilen": 0,
+   "arbzg": 0,
+   "imHeuteZuerst": 0,
+   "altKarte": 0,
+   "heuteZuerst": 0,
+   "warn": null,
+   "ref": {
+    "pastille": "36x36",
+    "zeilenhoehe": "20.8px",
+    "schrift": "16px",
+    "minHoehe": "0px",
+    "hoehe": 107,
+    "pl": "20px",
+    "pr": "20px",
+    "pt": "14px",
+    "pb": "14px",
+    "links": 11,
+    "breite": 368,
+    "text": "Pflicht nicht gedeckt vor dem Einsatz BÜ Wiesloch · 13.11.2026 · Bertil Bornemann · +20 21",
+    "art": "pflicht"
+   },
+   "abgeschnitten": []
+  },
+  "fokus": null,
+  "ziele44Stil": false,
+  "menueAuditmappe": true,
+  "assistentNavigiert": true,
+  "assistent": true,
+  "beispiele": [
+   "Wer kann am 2. Oktober von 22 bis 6 Uhr in Musterstadt die SA machen?",
+   "Bereite den LN der KW 40 für Musterbahn vor",
+   "Was fehlt für meine Schicht?",
+   "Welche Abweichungen sind offen?",
+   "Wer arbeitet am 2. Oktober?",
+   "Vergleiche Oktober mit September",
+   "Was wäre wenn Adel Muster ausfällt?",
+   "Gibt es Auffälligkeiten?"
+  ],
+  "woherDa": 0,
+  "quelleFehlt": false,
+  "lernenWeniger": 0,
+  "ziele44StilAssistent": false,
+  "heuteReiter": true,
+  "dauerServer": false,
+  "befehlGetippt": true,
+  "befehlEntwurf": 0,
+  "woherNachFrage": 0,
+  "zustaendig": 0,
+  "planNavigiert": true,
+  "planTitel": [
+   "Baustellen-Postfach",
+   "Wochenplan"
+  ],
+  "planMenueOk": false,
+  "planZentrale": true,
+  "zwillingDa": false,
+  "zwillingGeklickt": false,
+  "zwillingErgebnis": false,
+  "maHeute": true,
+  "josanKnopf": {
+   "da": true,
+   "stumm": true,
+   "zahl": false
+  },
+  "maVers": 0,
+  "fremd": [],
+  "konsole": [],
+  "lernenRufe": []
+ },
+ "ein": {
+  "ein": true,
+  "ohneLernen": false,
+  "tag": "09.11-15.11.26",
+  "tabelle": {
+   "ok": true,
+   "woche": {
+    "tag": "09.11-15.11.26",
+    "blocks": [
+     {
+      "a": "Güterbahnhof Karlsruhe",
+      "d": [
+       [
+        "07:00-15:00",
+        "InfraGo",
+        "A-2270",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexy01m-35-vxgoid"
+       ],
+       [
+        "20:00-04:30",
+        "InfraGo",
+        "A-2270",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexy01m-36-e3gdwg"
+       ],
+       [
+        "08:00-16:00",
+        "InfraGo",
+        "A-2270",
+        "",
+        "",
+        "",
+        "Storniert",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexy01m-37-ymo00o"
+       ],
+       [
+        "08:00-16:00",
+        "InfraGo",
+        "A-2270",
+        "",
+        "",
+        "",
+        "Ausfallschicht",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexy01m-38-kikkbu"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexy01m-39-tjg17k"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexy01m-3a-1n09wq"
+       ],
+       [
+        "06:00-14:00",
+        "InfraGo",
+        "A-2270",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexy01m-3b-od9c08"
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "100 SI",
+         "Dorian Hellmann",
+         "Dorian Hellmann",
+         "X"
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "150 SA",
+         "Fabian Nack",
+         "Fabian Nack",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Dorian Hellmann",
+         "Dorian Hellmann",
+         "X"
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Dorian Hellmann",
+         "Dorian Hellmann",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "150 SA",
+         "Fabian Nack",
+         "Fabian Nack",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Milan Alder",
+         "Milan Alder",
+         "X"
+        ]
+       ]
+      ],
+      "t": [
+       "Karlsruhe Gbf",
+       "Karlsruhe Gbf",
+       "Karlsruhe Gbf",
+       "Karlsruhe Gbf",
+       "",
+       "",
+       "Karlsruhe Gbf"
+      ],
+      "rn": "26001"
+     },
+     {
+      "a": "Bahnübergang Wiesloch",
+      "d": [
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexy01m-3c-d0q2xy"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexy01m-3d-nklrp3"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexy01m-3e-lcfu4v"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexy01m-3f-aeh6og"
+       ],
+       [
+        "22:00-06:00",
+        "Fwd",
+        "A-2280",
+        "",
+        "",
+        "",
+        "Ausfallschicht bezahlt",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexy01m-3g-onqz4x"
+       ],
+       [
+        "14:00-22:00",
+        "Fwd",
+        "A-2280",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "JA",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexy01m-3h-ebl25b"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexy01m-3i-0xmk41"
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "325 BÜP",
+         "Bertil Bornemann",
+         "Bertil Bornemann",
+         "X"
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "300 SAS",
+         "Timon Neuber",
+         "Timon Neuber",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Timon Neuber",
+         "Timon Neuber",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      ],
+      "t": [
+       "",
+       "",
+       "",
+       "",
+       "BÜ Wiesloch",
+       "BÜ Wiesloch",
+       ""
+      ],
+      "rn": ""
+     },
+     {
+      "a": "",
+      "d": [
+       [
+        "05:00-18:00",
+        "Musterbahn",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "150 SA",
+         "Anna Muster",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ]
+      ],
+      "t": [
+       "Baustelle Muster 1",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "rn": ""
+     },
+     {
+      "a": "",
+      "d": [
+       [
+        "05:00-18:00",
+        "Musterbahn",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "150 SA",
+         "Bert Muster",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ]
+      ],
+      "t": [
+       "Baustelle Muster 2",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "rn": ""
+     },
+     {
+      "a": "",
+      "d": [
+       [
+        "05:00-18:00",
+        "Musterbahn",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "150 SA",
+         "Cem Muster",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ]
+      ],
+      "t": [
+       "Baustelle Muster 3",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "rn": ""
+     },
+     {
+      "a": "",
+      "d": [
+       [
+        "05:00-18:00",
+        "Musterbahn",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "150 SA",
+         "Dora Muster",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ]
+      ],
+      "t": [
+       "Baustelle Muster 4",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "rn": ""
+     },
+     {
+      "a": "",
+      "d": [
+       [
+        "05:00-18:00",
+        "Musterbahn",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "150 SA",
+         "Emil Muster",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ]
+      ],
+      "t": [
+       "Baustelle Muster 5",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "rn": ""
+     }
+    ],
+    "monday": "2026-11-08T23:00:00.000Z"
+   },
+   "gelesen": {
+    "bloecke": [
+     "ed3900e96113cf16418ceaafa197558c",
+     "bee7d8a0df539b66d1172c484588b009",
+     "13f781b7786f0cbc56cbae5d467758d3",
+     "849d10bdd2204786794f250706cf9a42",
+     "44add3dde1ba7f9cede0a189da84f35f",
+     "16a2bee37e18ff0a72780e4739e7ff44",
+     "815c95cacfd6e247d28fee91aad2cb35"
+    ],
+    "struktur": "e139eb4c7102a5dfdc717511a1392f7d"
+   },
+   "version": 2,
+   "geschrieben": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "gelesenAus": "plan_woche_lesen",
+  "readFrom": "ein",
+  "lernenFunktionen": null,
+  "lauf": "ein",
+  "morgenAbend": "ein",
+  "schluessel": 17,
+  "karten": {
+   "heute-zuerst": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 66,
+    "polsterR": 52,
+    "nah": [],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 2,
+    "wiederholt": [],
+    "zuOft": [],
+    "gleicheNoten": [],
+    "klassen": "sx-karte sx-zuerst",
+    "breite": 370,
+    "fokus": [
+     {
+      "text": "LN abgelehnt — Eskalation (Sak",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "rgba(176, 137, 60, 0.22) 0px 0px 0px 3px"
+     },
+     {
+      "text": "Arbeitszeitgesetz verletztAnna",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "rgba(176, 137, 60, 0.22) 0px 0px 0px 3px"
+     }
+    ]
+   },
+   "ketten": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 16,
+    "polsterR": 26,
+    "nah": [],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 1,
+    "wiederholt": [],
+    "zuOft": [],
+    "gleicheNoten": [],
+    "klassen": "lage-ketten sx-karte",
+    "breite": 370,
+    "fokus": [
+     {
+      "text": "Ketten öffnen",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     }
+    ]
+   },
+   "fristketten": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 16,
+    "polsterR": 26,
+    "nah": [],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 0,
+    "wiederholt": [],
+    "zuOft": [],
+    "gleicheNoten": [],
+    "klassen": "lage-fristketten sx-karte",
+    "breite": 370,
+    "fokus": []
+   },
+   "relais": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 16,
+    "polsterR": 168,
+    "nah": [],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 0,
+    "wiederholt": [],
+    "zuOft": [],
+    "gleicheNoten": [],
+    "klassen": "lage-relais sx-karte",
+    "breite": 370,
+    "fokus": []
+   },
+   "radar": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 16,
+    "polsterR": 150,
+    "nah": [],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 0,
+    "wiederholt": [],
+    "zuOft": [],
+    "gleicheNoten": [],
+    "klassen": "lage-radar sx-karte",
+    "breite": 370,
+    "fokus": []
+   },
+   "assistent": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 14,
+    "polsterR": -32,
+    "nah": [
+     "Verlauf (352/-32 px)",
+     "War das hilfreich? (14/243 px)",
+     "Noch nichts beurteilt. (14/221 px)",
+     "Diese Zahl zählt dieses Gerät. (14/169 px)",
+     "Erkennung in der App; unversta (14/21 px)"
+    ],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 23,
+    "wiederholt": [],
+    "zuOft": [],
+    "gleicheNoten": [],
+    "klassen": "card ja ja-gross",
+    "breite": 370,
+    "fokus": [
+     {
+      "text": "Heute",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Unterhaltung",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Aufträge",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Favoriten",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Verlauf",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "🔊",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "rgba(176, 137, 60, 0.22) 0px 0px 0px 3px"
+     },
+     {
+      "text": "Gemeint: wer",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Zeit: 13.11.2026",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     }
+    ]
+   },
+   "dauer-server": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 0,
+    "polsterR": 152,
+    "nah": [
+     "Vom Server vorbereitet (0/152 px)"
+    ],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 0,
+    "wiederholt": [],
+    "zuOft": [],
+    "gleicheNoten": [],
+    "klassen": "",
+    "breite": 340,
+    "fokus": []
+   },
+   "befehl-entwurf": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 0,
+    "polsterR": 34,
+    "nah": [
+     "Entwurf — so nicht möglich (0/143 px)",
+     "Betreff (0/264 px)"
+    ],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 0,
+    "wiederholt": [],
+    "zuOft": [],
+    "gleicheNoten": [],
+    "klassen": "",
+    "breite": 314,
+    "fokus": []
+   },
+   "zwilling": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 0,
+    "polsterR": 99,
+    "nah": [
+     "✕ (14/311 px)",
+     "In dieser Woche ist kein Poste (0/99 px)"
+    ],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 1,
+    "wiederholt": [],
+    "zuOft": [],
+    "gleicheNoten": [],
+    "klassen": "kf-liste",
+    "breite": 336,
+    "fokus": [
+     {
+      "text": "✕",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     }
+    ]
+   },
+   "ma-heute": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 30,
+    "polsterR": 32,
+    "nah": [],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 15,
+    "wiederholt": [],
+    "zuOft": [],
+    "gleicheNoten": [
+     "2× Nur zur Information: keine Unterschrift von dir au"
+    ],
+    "klassen": "macontent",
+    "breite": 390,
+    "fokus": [
+     {
+      "text": "Nächste Schicht: Mo., 07:00 · ",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "color(srgb 1 1 1 / 0.14) 0px 0px 0px 1px inset"
+     },
+     {
+      "text": "Zum Plan",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Mo09Karlsruhe Gbf",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Di10Karlsruhe Gbf",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Mi11frei",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Do12frei",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Fr13frei",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Sa14frei",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     }
+    ]
+   }
+  },
+  "navigiert": true,
+  "lage": true,
+  "warnung": {
+   "zeilen": 1,
+   "arbzg": 1,
+   "imHeuteZuerst": 1,
+   "altKarte": 0,
+   "heuteZuerst": 1,
+   "warn": {
+    "pastille": "36x36",
+    "zeilenhoehe": "20.8px",
+    "schrift": "16px",
+    "minHoehe": "0px",
+    "hoehe": 68,
+    "pl": "20px",
+    "pr": "20px",
+    "pt": "14px",
+    "pb": "14px",
+    "links": 11,
+    "breite": 368,
+    "text": "Arbeitszeitgesetz verletzt Anna Muster, Bert Muster +3 5",
+    "verb": "Arbeitszeitgesetz verletzt",
+    "namen": "Anna Muster, Bert Muster +3",
+    "n": 5,
+    "punkt": true,
+    "chevron": true,
+    "oeffnen": 1
+   },
+   "ref": {
+    "pastille": "36x36",
+    "zeilenhoehe": "20.8px",
+    "schrift": "16px",
+    "minHoehe": "0px",
+    "hoehe": 110,
+    "pl": "20px",
+    "pr": "20px",
+    "pt": "14px",
+    "pb": "14px",
+    "links": 11,
+    "breite": 368,
+    "text": "LN abgelehnt — Eskalation (Sakra nachfassen) Was zu entscheiden ist 1",
+    "art": "zuerst"
+   },
+   "abgeschnitten": []
+  },
+  "fokus": {
+   "aktiv": true,
+   "sichtbar": true,
+   "outline": "solid 2px",
+   "schatten": "rgba(176, 137, 60, 0.22) 0px 0px 0px 3px"
+  },
+  "ziele44Stil": true,
+  "menueAuditmappe": true,
+  "assistentNavigiert": true,
+  "assistent": true,
+  "beispiele": [
+   "Wer kann am 2. Oktober von 22 bis 6 Uhr in Musterstadt die SA machen?",
+   "Bereite den LN der KW 40 für Musterbahn vor",
+   "Was fehlt für meine Schicht?",
+   "Welche Abweichungen sind offen?",
+   "Wer arbeitet am 2. Oktober?",
+   "Vergleiche Oktober mit September",
+   "Was wäre wenn Adel Muster ausfällt?",
+   "Gibt es Auffälligkeiten?"
+  ],
+  "woherDa": 1,
+  "quelleFehlt": false,
+  "lernenWeniger": 0,
+  "ziele44StilAssistent": true,
+  "heuteReiter": true,
+  "dauerServer": true,
+  "befehlGetippt": true,
+  "befehlEntwurf": 1,
+  "woherNachFrage": 1,
+  "zustaendig": 0,
+  "planNavigiert": true,
+  "planTitel": [
+   "Baustellen-Postfach",
+   "Wochenplan"
+  ],
+  "planMenueOk": false,
+  "planZentrale": true,
+  "zwillingDa": true,
+  "zwillingGeklickt": true,
+  "zwillingErgebnis": true,
+  "maHeute": true,
+  "josanKnopf": {
+   "da": true,
+   "stumm": false,
+   "zahl": false
+  },
+  "maVers": 1,
+  "fremd": [],
+  "konsole": [],
+  "lernenRufe": [
+   {
+    "rpc": "josan_rueckmeldung_lesen",
+    "status": 200
+   },
+   {
+    "rpc": "josan_rueckmeldung_lesen",
+    "status": 200
+   }
+  ]
+ },
+ "ohneMorgen": {
+  "ein": true,
+  "ohneLernen": false,
+  "tag": "09.11-15.11.26",
+  "tabelle": {
+   "ok": true,
+   "woche": {
+    "tag": "09.11-15.11.26",
+    "blocks": [
+     {
+      "a": "Güterbahnhof Karlsruhe",
+      "d": [
+       [
+        "07:00-15:00",
+        "InfraGo",
+        "A-2270",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexzmsp-35-ujtg9s"
+       ],
+       [
+        "20:00-04:30",
+        "InfraGo",
+        "A-2270",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexzmsp-36-pwkc6d"
+       ],
+       [
+        "08:00-16:00",
+        "InfraGo",
+        "A-2270",
+        "",
+        "",
+        "",
+        "Storniert",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexzmsp-37-upyu9m"
+       ],
+       [
+        "08:00-16:00",
+        "InfraGo",
+        "A-2270",
+        "",
+        "",
+        "",
+        "Ausfallschicht",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexzmsp-38-gem03z"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexzmsp-39-wqz9lp"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexzmsp-3a-1gno36"
+       ],
+       [
+        "06:00-14:00",
+        "InfraGo",
+        "A-2270",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexzmsp-3b-w0w10g"
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "100 SI",
+         "Dorian Hellmann",
+         "Dorian Hellmann",
+         "X"
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "150 SA",
+         "Fabian Nack",
+         "Fabian Nack",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Dorian Hellmann",
+         "Dorian Hellmann",
+         "X"
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Dorian Hellmann",
+         "Dorian Hellmann",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "150 SA",
+         "Fabian Nack",
+         "Fabian Nack",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Milan Alder",
+         "Milan Alder",
+         "X"
+        ]
+       ]
+      ],
+      "t": [
+       "Karlsruhe Gbf",
+       "Karlsruhe Gbf",
+       "Karlsruhe Gbf",
+       "Karlsruhe Gbf",
+       "",
+       "",
+       "Karlsruhe Gbf"
+      ],
+      "rn": "26001"
+     },
+     {
+      "a": "Bahnübergang Wiesloch",
+      "d": [
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexzmsp-3c-5fecdq"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexzmsp-3d-oemddy"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexzmsp-3e-gfed2b"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexzmsp-3f-6b7nij"
+       ],
+       [
+        "22:00-06:00",
+        "Fwd",
+        "A-2280",
+        "",
+        "",
+        "",
+        "Ausfallschicht bezahlt",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexzmsp-3g-jkq1a1"
+       ],
+       [
+        "14:00-22:00",
+        "Fwd",
+        "A-2280",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "JA",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexzmsp-3h-ujcz9k"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwexzmsp-3i-tzxigy"
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "325 BÜP",
+         "Bertil Bornemann",
+         "Bertil Bornemann",
+         "X"
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "300 SAS",
+         "Timon Neuber",
+         "Timon Neuber",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Timon Neuber",
+         "Timon Neuber",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      ],
+      "t": [
+       "",
+       "",
+       "",
+       "",
+       "BÜ Wiesloch",
+       "BÜ Wiesloch",
+       ""
+      ],
+      "rn": ""
+     },
+     {
+      "a": "",
+      "d": [
+       [
+        "05:00-18:00",
+        "Musterbahn",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "150 SA",
+         "Anna Muster",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ]
+      ],
+      "t": [
+       "Baustelle Muster 1",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "rn": ""
+     },
+     {
+      "a": "",
+      "d": [
+       [
+        "05:00-18:00",
+        "Musterbahn",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "150 SA",
+         "Bert Muster",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ]
+      ],
+      "t": [
+       "Baustelle Muster 2",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "rn": ""
+     },
+     {
+      "a": "",
+      "d": [
+       [
+        "05:00-18:00",
+        "Musterbahn",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "150 SA",
+         "Cem Muster",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ]
+      ],
+      "t": [
+       "Baustelle Muster 3",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "rn": ""
+     },
+     {
+      "a": "",
+      "d": [
+       [
+        "05:00-18:00",
+        "Musterbahn",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "150 SA",
+         "Dora Muster",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ]
+      ],
+      "t": [
+       "Baustelle Muster 4",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "rn": ""
+     },
+     {
+      "a": "",
+      "d": [
+       [
+        "05:00-18:00",
+        "Musterbahn",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "150 SA",
+         "Emil Muster",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ]
+      ],
+      "t": [
+       "Baustelle Muster 5",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "rn": ""
+     }
+    ],
+    "monday": "2026-11-08T23:00:00.000Z"
+   },
+   "gelesen": {
+    "bloecke": [
+     "245893d0aa7878b9cbb02458a21e4a72",
+     "9a395018467f784a49597f4b0aab297d",
+     "13f781b7786f0cbc56cbae5d467758d3",
+     "849d10bdd2204786794f250706cf9a42",
+     "44add3dde1ba7f9cede0a189da84f35f",
+     "16a2bee37e18ff0a72780e4739e7ff44",
+     "815c95cacfd6e247d28fee91aad2cb35"
+    ],
+    "struktur": "e139eb4c7102a5dfdc717511a1392f7d"
+   },
+   "version": 2,
+   "geschrieben": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "gelesenAus": "plan_woche_lesen",
+  "readFrom": "ein",
+  "lernenFunktionen": null,
+  "lauf": "ohne-morgen",
+  "morgenAbend": null,
+  "schluessel": 16,
+  "karten": {
+   "heute-zuerst": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 66,
+    "polsterR": 52,
+    "nah": [],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 1,
+    "wiederholt": [],
+    "zuOft": [],
+    "gleicheNoten": [],
+    "klassen": "sx-karte sx-zuerst",
+    "breite": 370,
+    "fokus": [
+     {
+      "text": "Arbeitszeitgesetz verletztAnna",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "rgba(176, 137, 60, 0.22) 0px 0px 0px 3px"
+     }
+    ]
+   },
+   "ketten": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 16,
+    "polsterR": 26,
+    "nah": [],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 1,
+    "wiederholt": [],
+    "zuOft": [],
+    "gleicheNoten": [],
+    "klassen": "lage-ketten sx-karte",
+    "breite": 370,
+    "fokus": [
+     {
+      "text": "Ketten öffnen",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     }
+    ]
+   },
+   "fristketten": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 16,
+    "polsterR": 26,
+    "nah": [],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 0,
+    "wiederholt": [],
+    "zuOft": [],
+    "gleicheNoten": [],
+    "klassen": "lage-fristketten sx-karte",
+    "breite": 370,
+    "fokus": []
+   },
+   "relais": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 16,
+    "polsterR": 168,
+    "nah": [],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 0,
+    "wiederholt": [],
+    "zuOft": [],
+    "gleicheNoten": [],
+    "klassen": "lage-relais sx-karte",
+    "breite": 370,
+    "fokus": []
+   },
+   "radar": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 16,
+    "polsterR": 150,
+    "nah": [],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 0,
+    "wiederholt": [],
+    "zuOft": [],
+    "gleicheNoten": [],
+    "klassen": "lage-radar sx-karte",
+    "breite": 370,
+    "fokus": []
+   }
+  },
+  "navigiert": true,
+  "lage": true,
+  "warnung": {
+   "zeilen": 1,
+   "arbzg": 1,
+   "imHeuteZuerst": 1,
+   "altKarte": 0,
+   "heuteZuerst": 1,
+   "warn": {
+    "pastille": "36x36",
+    "zeilenhoehe": "20.8px",
+    "schrift": "16px",
+    "minHoehe": "0px",
+    "hoehe": 68,
+    "pl": "20px",
+    "pr": "20px",
+    "pt": "14px",
+    "pb": "14px",
+    "links": 11,
+    "breite": 368,
+    "text": "Arbeitszeitgesetz verletzt Anna Muster, Bert Muster +3 5",
+    "verb": "Arbeitszeitgesetz verletzt",
+    "namen": "Anna Muster, Bert Muster +3",
+    "n": 5,
+    "punkt": true,
+    "chevron": true,
+    "oeffnen": 1
+   },
+   "ref": {
+    "pastille": "36x36",
+    "zeilenhoehe": "20.8px",
+    "schrift": "16px",
+    "minHoehe": "0px",
+    "hoehe": 107,
+    "pl": "20px",
+    "pr": "20px",
+    "pt": "14px",
+    "pb": "14px",
+    "links": 11,
+    "breite": 368,
+    "text": "Pflicht nicht gedeckt vor dem Einsatz BÜ Wiesloch · 13.11.2026 · Bertil Bornemann · +20 21",
+    "art": "pflicht"
+   },
+   "abgeschnitten": []
+  },
+  "fokus": {
+   "aktiv": true,
+   "sichtbar": true,
+   "outline": "solid 2px",
+   "schatten": "rgba(176, 137, 60, 0.22) 0px 0px 0px 3px"
+  },
+  "ziele44Stil": true,
+  "menueAuditmappe": true,
+  "fremd": [],
+  "konsole": [],
+  "lernenRufe": []
+ },
+ "ohne": {
+  "ein": true,
+  "ohneLernen": true,
+  "tag": "09.11-15.11.26",
+  "tabelle": {
+   "ok": true,
+   "woche": {
+    "tag": "09.11-15.11.26",
+    "blocks": [
+     {
+      "a": "Güterbahnhof Karlsruhe",
+      "d": [
+       [
+        "07:00-15:00",
+        "InfraGo",
+        "A-2270",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwey09y1-35-jojmnc"
+       ],
+       [
+        "20:00-04:30",
+        "InfraGo",
+        "A-2270",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwey09y1-36-pvw3d6"
+       ],
+       [
+        "08:00-16:00",
+        "InfraGo",
+        "A-2270",
+        "",
+        "",
+        "",
+        "Storniert",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwey09y1-37-pc5e9r"
+       ],
+       [
+        "08:00-16:00",
+        "InfraGo",
+        "A-2270",
+        "",
+        "",
+        "",
+        "Ausfallschicht",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwey09y1-38-d74ex6"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwey09y1-39-3lmbuv"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwey09y1-3a-u7aj1g"
+       ],
+       [
+        "06:00-14:00",
+        "InfraGo",
+        "A-2270",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwey09y1-3b-03j8q8"
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "100 SI",
+         "Dorian Hellmann",
+         "Dorian Hellmann",
+         "X"
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "150 SA",
+         "Fabian Nack",
+         "Fabian Nack",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Dorian Hellmann",
+         "Dorian Hellmann",
+         "X"
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Dorian Hellmann",
+         "Dorian Hellmann",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "150 SA",
+         "Fabian Nack",
+         "Fabian Nack",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Milan Alder",
+         "Milan Alder",
+         "X"
+        ]
+       ]
+      ],
+      "t": [
+       "Karlsruhe Gbf",
+       "Karlsruhe Gbf",
+       "Karlsruhe Gbf",
+       "Karlsruhe Gbf",
+       "",
+       "",
+       "Karlsruhe Gbf"
+      ],
+      "rn": "26001"
+     },
+     {
+      "a": "Bahnübergang Wiesloch",
+      "d": [
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwey09y1-3c-pnh3y0"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwey09y1-3d-ysb5zl"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwey09y1-3e-dye1s8"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwey09y1-3f-06nt1x"
+       ],
+       [
+        "22:00-06:00",
+        "Fwd",
+        "A-2280",
+        "",
+        "",
+        "",
+        "Ausfallschicht bezahlt",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwey09y1-3g-et9933"
+       ],
+       [
+        "14:00-22:00",
+        "Fwd",
+        "A-2280",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "JA",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwey09y1-3h-n11ned"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwey09y1-3i-6xhxp1"
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "325 BÜP",
+         "Bertil Bornemann",
+         "Bertil Bornemann",
+         "X"
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "300 SAS",
+         "Timon Neuber",
+         "Timon Neuber",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Timon Neuber",
+         "Timon Neuber",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      ],
+      "t": [
+       "",
+       "",
+       "",
+       "",
+       "BÜ Wiesloch",
+       "BÜ Wiesloch",
+       ""
+      ],
+      "rn": ""
+     },
+     {
+      "a": "",
+      "d": [
+       [
+        "05:00-18:00",
+        "Musterbahn",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "150 SA",
+         "Anna Muster",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ]
+      ],
+      "t": [
+       "Baustelle Muster 1",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "rn": ""
+     },
+     {
+      "a": "",
+      "d": [
+       [
+        "05:00-18:00",
+        "Musterbahn",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "150 SA",
+         "Bert Muster",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ]
+      ],
+      "t": [
+       "Baustelle Muster 2",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "rn": ""
+     },
+     {
+      "a": "",
+      "d": [
+       [
+        "05:00-18:00",
+        "Musterbahn",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "150 SA",
+         "Cem Muster",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ]
+      ],
+      "t": [
+       "Baustelle Muster 3",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "rn": ""
+     },
+     {
+      "a": "",
+      "d": [
+       [
+        "05:00-18:00",
+        "Musterbahn",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "150 SA",
+         "Dora Muster",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ]
+      ],
+      "t": [
+       "Baustelle Muster 4",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "rn": ""
+     },
+     {
+      "a": "",
+      "d": [
+       [
+        "05:00-18:00",
+        "Musterbahn",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "150 SA",
+         "Emil Muster",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ]
+      ],
+      "t": [
+       "Baustelle Muster 5",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "rn": ""
+     }
+    ],
+    "monday": "2026-11-08T23:00:00.000Z"
+   },
+   "gelesen": {
+    "bloecke": [
+     "46e9a8e4930178786bc112ce20ecdc75",
+     "b3b4ce04157cb1790e53711375e3e83e",
+     "13f781b7786f0cbc56cbae5d467758d3",
+     "849d10bdd2204786794f250706cf9a42",
+     "44add3dde1ba7f9cede0a189da84f35f",
+     "16a2bee37e18ff0a72780e4739e7ff44",
+     "815c95cacfd6e247d28fee91aad2cb35"
+    ],
+    "struktur": "e139eb4c7102a5dfdc717511a1392f7d"
+   },
+   "version": 2,
+   "geschrieben": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "gelesenAus": "plan_woche_lesen",
+  "readFrom": "ein",
+  "lernenFunktionen": 0,
+  "lauf": "ohne-lernen",
+  "morgenAbend": "ein",
+  "schluessel": 17,
+  "karten": {
+   "assistent": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 14,
+    "polsterR": -32,
+    "nah": [
+     "Verlauf (352/-32 px)",
+     "War das hilfreich? (14/243 px)",
+     "Noch nichts beurteilt. (14/221 px)",
+     "Diese Zahl zählt dieses Gerät. (14/169 px)",
+     "Erkennung in der App; unversta (14/21 px)"
+    ],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 23,
+    "wiederholt": [],
+    "zuOft": [],
+    "gleicheNoten": [],
+    "klassen": "card ja ja-gross",
+    "breite": 370,
+    "fokus": [
+     {
+      "text": "Heute",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Unterhaltung",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Aufträge",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Favoriten",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Verlauf",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "🔊",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "rgba(176, 137, 60, 0.22) 0px 0px 0px 3px"
+     },
+     {
+      "text": "Gemeint: wer",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Zeit: 13.11.2026",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     }
+    ]
+   }
+  },
+  "assistentNavigiert": true,
+  "assistent": true,
+  "beispiele": [
+   "Wer kann am 2. Oktober von 22 bis 6 Uhr in Musterstadt die SA machen?",
+   "Bereite den LN der KW 40 für Musterbahn vor",
+   "Was fehlt für meine Schicht?",
+   "Welche Abweichungen sind offen?",
+   "Wer arbeitet am 2. Oktober?",
+   "Vergleiche Oktober mit September",
+   "Was wäre wenn Adel Muster ausfällt?",
+   "Gibt es Auffälligkeiten?"
+  ],
+  "woherDa": 1,
+  "quelleFehlt": false,
+  "lernenWeniger": 0,
+  "ziele44StilAssistent": true,
+  "fremd": [],
+  "konsole": [
+   "chefin: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "lernenRufe": [
+   {
+    "rpc": "josan_rueckmeldung_lesen",
+    "status": 404
+   }
+  ]
+ }
+}
