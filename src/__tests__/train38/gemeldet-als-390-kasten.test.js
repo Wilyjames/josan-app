@@ -14,6 +14,11 @@
 //  BANC : le CSS RÉEL de l'app (`css` de src/styles.js, refonte comprise)
 //  et la structure RÉELLE du Kasten (App.jsx : .k2-teamwrap > table.k2-team,
 //  six colonnes, NamensWahl), Chromium. ROUGE sur e40a89899d, VERT après.
+//  DEUX ÉTATS (décision M1 13:36Z) : AUS = sans motif de refus ; EIN
+//  josan.arbzg_tor = le motif ArbZG (.nwahl-refus) sous le champ. Les deux
+//  doivent tenir dans 390 px ; le banc écrit les deux scrollWidth/clientWidth.
+//  Seconde cause (EIN) : .nwahl-refus max-width:min(22rem,80vw) — styles.js,
+//  1 ligne remplacée (jeton S1).
 //  Joué par M2.nav37 seulement (règle navigateur).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -26,10 +31,10 @@ const zeile = (name, refus) => `<tr>
 <td><span class="nwahl"><span class="nwahl-feld"><input class="nwahl-in k2-in cell" placeholder="Name …" value=""></span></span></td>
 <td class="c"><input type="checkbox"></td><td class="c k2-auto"><label><input type="checkbox"></label></td><td class="c"><button class="edp-del">×</button></td>
 </tr>`;
-const SEITE = `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head>
+const SEITE = (ein) => `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head>
 <body><div class="content"><div class="dispo-plan"><div class="k2-detail"><div class="bcard k2"><div class="k2-day">
 <div class="k2-teamwrap"><table class="k2-team"><thead><tr><th>Funktion</th><th>Gemeldet als</th><th>Abgerechnet als</th><th class="c">🏠</th><th class="c">🚗</th><th class="c"></th></tr></thead>
-<tbody>${zeile("Bank Person", true)}${zeile("")}${zeile("")}${zeile("")}</tbody></table></div></div></div></div></div></div></body></html>`;
+<tbody>${zeile("Bank Person", ein)}${zeile("")}${zeile("")}${zeile("")}</tbody></table></div></div></div></div></div></div></body></html>`;
 
 let browser;
 beforeAll(async () => {
@@ -38,9 +43,9 @@ beforeAll(async () => {
 }, 120000);
 afterAll(async () => { if (browser) await browser.close(); });
 
-async function messen(breite, hoehe) {
+async function messen(breite, hoehe, ein = true) {
   const page = await browser.newPage({ viewport: { width: breite, height: hoehe } });
-  await page.setContent(SEITE);
+  await page.setContent(SEITE(ein));
   const m = await page.evaluate(() => {
     const w = document.querySelector(".k2-teamwrap");
     const rw = w.getBoundingClientRect();
@@ -63,14 +68,17 @@ describe("Train 38 · Kasten, « Gemeldet als » tient dans l'écran au téléph
     expect(m.wrapScroll).toBeLessThanOrEqual(m.wrapClient + 1);
   }, 60000);
 
-  it("ROUGE avant / VERT après · 390×844 : aucune ligne « Gemeldet als » ne déborde, rien ne sort du cadre", async () => {
-    const m = await messen(390, 844);
-    expect(m.wrapScroll, `cadre : scrollWidth ${m.wrapScroll} > clientWidth ${m.wrapClient}`).toBeLessThanOrEqual(m.wrapClient + 1);
-    m.zeilen.forEach((z, i) => {
-      expect(z.gemScroll, `ligne ${i + 1} « Gemeldet als » : scrollWidth ${z.gemScroll} > clientWidth ${z.gemClient}`).toBeLessThanOrEqual(z.gemClient + 1);
-      expect(z.trScroll, `ligne ${i + 1} : scrollWidth ${z.trScroll} > clientWidth ${z.trClient}`).toBeLessThanOrEqual(z.trClient + 1);
-      expect(z.fnLinks, `ligne ${i + 1} : le select Funktion commence à ${Math.round(z.fnLinks)} px, le cadre à ${Math.round(m.links)} px`).toBeGreaterThanOrEqual(m.links - 1);
-      expect(z.nameRechts, `ligne ${i + 1} : « Name … » finit à ${Math.round(z.nameRechts)} px, le cadre à ${Math.round(m.rechts)} px`).toBeLessThanOrEqual(m.rechts + 1);
-    });
-  }, 60000);
+  for (const [etat, ein] of [["AUS", false], ["EIN josan.arbzg_tor", true]]) {
+    it(`ROUGE avant / VERT après · 390×844 · ${etat} : aucune ligne « Gemeldet als » ne déborde, rien ne sort du cadre`, async () => {
+      const m = await messen(390, 844, ein);
+      console.info(`${etat} · cadre scrollWidth ${m.wrapScroll} / clientWidth ${m.wrapClient}`);
+      expect(m.wrapScroll, `${etat} · cadre : scrollWidth ${m.wrapScroll} > clientWidth ${m.wrapClient}`).toBeLessThanOrEqual(m.wrapClient + 1);
+      m.zeilen.forEach((z, i) => {
+        expect(z.gemScroll, `${etat} · ligne ${i + 1} « Gemeldet als » : scrollWidth ${z.gemScroll} > clientWidth ${z.gemClient}`).toBeLessThanOrEqual(z.gemClient + 1);
+        expect(z.trScroll, `${etat} · ligne ${i + 1} : scrollWidth ${z.trScroll} > clientWidth ${z.trClient}`).toBeLessThanOrEqual(z.trClient + 1);
+        expect(z.fnLinks, `${etat} · ligne ${i + 1} : le select Funktion commence à ${Math.round(z.fnLinks)} px, le cadre à ${Math.round(m.links)} px`).toBeGreaterThanOrEqual(m.links - 1);
+        expect(z.nameRechts, `${etat} · ligne ${i + 1} : « Name … » finit à ${Math.round(z.nameRechts)} px, le cadre à ${Math.round(m.rechts)} px`).toBeLessThanOrEqual(m.rechts + 1);
+      });
+    }, 60000);
+  }
 });

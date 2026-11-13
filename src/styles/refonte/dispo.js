@@ -260,7 +260,7 @@ ${alle(".kf-item", "padding:12px 14px")}
 .dispo-plan .k2-team th,.dispo-plan .k2-team td,.dispo-plan .k2-team th.c,.dispo-plan .k2-team td.c{min-width:0;padding-left:4px;padding-right:4px}
 .dispo-plan .k2-team td>*,.dispo-plan .k2-team .nwahl,.dispo-plan .k2-team .nwahl-feld{max-width:100%;min-width:0}
 .dispo-plan .k2-team select,.dispo-plan .k2-team .k2-in{min-width:0;max-width:100%}
-.dispo-plan .k2-team .nwahl-refus{white-space:normal;overflow-wrap:anywhere}
+.dispo-plan .k2-team .nwahl-refus{white-space:normal;max-width:100%}
 }
 /* ---- fin ANKER-css-seite-wochenplan ---- */
 /* == ANKER-css-seite-postfach-datencenter == ① Postfach : la phrase d aide des filtres (« Erst „Von
