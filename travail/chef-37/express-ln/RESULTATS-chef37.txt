@@ -13,3 +13,7 @@ Reste aussi : t34-a moitie-0-fin.txt (b39d7d87, 1980, lancé 04:45Z, fin prévue
 04:58Z (mise à jour t34-a) : moitie-0-fin lot 1 = les 400 premiers des 1974 filtrés (= moitie-0-m05.txt moins les écartés), FINI : 2500 verts, 1 rouge n486 ④ (rouge aussi sur ee18), 0 sortie. Lots 2 à 5 (1574 fichiers = m06–m09) : À REJOUER.
 m03 (f7922ce4, 400) : Test Files 400 passed (400) ; Tests 3238 passed | 4 skipped ; tentatives sortantes : 0 — M2.chef-37 (M1)
 05:12Z : reprise par M2.chef-37 (compte M1). m04 (4c4bdb80) EN COURS. moitie-0-fin (b39d7d87) à jouer (aide demandée à M1, …r8jm). 3 v10 navigateur demandés à M2.nav37 (…kw9d).
+m04 (4c4bdb80, 400) sur c97ac90542 : 393 verts, 4 sautés, 3 rouges, 0 sortie. sceaux-morts ② = ee18 (connu). verlauf-lohn-kosten ② : VERT seul sur c97 et sur ee18 (rouge de charge). leser-anker-poser ⑬ : ROUGE seul sur c97, VERT sur ee18 = ROUGE NEUF de l'express.
+05:35Z : CORRIGÉ. ANKER-APP-A-POSER.md refait par scripts/v10/lauf4/leser-anker-poser.mjs (4 007 → 4 009 data-anker), commit 6f5be38c3b poussé sur a/express-ln-papier-1113. leser-anker-poser 21/21 vert.
+NOUVELLE TÊTE EXPRESS : 6f5be38c3b27a5f3b7c49832551df05b3121f5a6. 4 bis c97ac90542..6f5be38c3b : 827 bancs, md5 f09cb7e7781a44d01fe11512c727b9a3 (lecteurs-c97-6f5.txt).
+REJEU SUR 6f5be38c3b : union moitie-0-fin ∪ 827 = 2595 ; propres 2548 (rejeu-6f5-propres.txt, md5 859afcc6), en 5 parts rejeu-6f5-part-00..04 ; nav 47 (rejeu-6f5-nav.txt, md5 4b178ce6) → M2.nav37. Lancé 05:39Z.
