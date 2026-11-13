@@ -66,12 +66,15 @@ l'index des 15 : ils restent ouverts aux 15 (voir « Train 38 »).
 ## Avant la pose (A.mig …4y2h)
 - 431440 posée. Sinon la migration écrit la NOTICE « FILEINDEX-DISPO : 20261113431440 (A2') absente … » et ne greffe rien,
   ne change aucune spec (les 4 fonctions neuves, révoquées, restent inertes) : à chercher dans le journal de pose.
-- Prod, lecture seule : `select md5(prosrc), prosrc like E'%\r%' from pg_proc where oid = 'public.app_state_lesbar(text)'::regprocedure;`
-  → attendu `4da4a53efbac1b38b5efa89357b648a8 | f` (corps après 431440). Sinon : NE PAS POSER, prévenir A.mig.
-- Les deux autres corps greffés, lecture seule, même requête : `app_state_schreibbar(text)` attendu `3bd9779b3e974f9655ffb16e113e8f09 | f`,
-  `app_state_ma_projektion(text,text,jsonb)` attendu `d504d020b93e6c1c0ab477b207641469 | f` (mesurés sur PG16, chaîne complète).
-- Après la pose (sonde) : `app_state_lesbar` 3c5580b7a97cf68c1b8897ee60657436, `app_state_schreibbar` ced15f3384097690c10b5940d080a5f6,
-  `app_state_ma_projektion` 4b91b47ac2c2c1fb2c60cde59ad9bf19 ; déclencheurs d'app_state : inchangés (95 après 431440).
+- Prod, lecture seule : `select proname, md5(prosrc), prosrc like E'%\r%' from pg_proc where proname in ('app_state_lesbar', 'app_state_schreibbar');`
+  → attendu AVANT, d'après l'essai d'A.mig sur c37s (prod après le 36 + FILE-37 v5, 431440 posée ; …eo1n) :
+  `app_state_lesbar` **b1251677…** et `app_state_schreibbar` **6536cacb…**, sans \r. APRÈS : `app_state_lesbar` **5ce299c4…**
+  (seul ajout : fileindex_dispo_urteil avant AUS-06), `app_state_schreibbar` **0f92cace…** (une ligne en tête). Les md5 complets
+  sont dans le verdict d'A.mig. Si l'AVANT diffère : NE PAS POSER, prévenir A.mig (un autre corps est passé entre-temps).
+  Chaîne nue sur PG16 (sans FILE-37) : lesbar 4da4a53e → 3c5580b7, schreibbar 3bd9779b → ced15f33, ma_projektion
+  d504d020 → 4b91b47a — à titre de contrôle seulement.
+- Droits de lesbar, schreibbar, ma_projektion : inchangés ; les 4 fonctions neuves : service_role seul (vérifié par A.mig).
+- Déclencheurs d'app_state : inchangés (aucun déclencheur neuf).
 - Essai PG16 16.15 (chaîne complète ee18 + 431440, emit-pg16 d'A.mig) : posée DEUX fois, mêmes corps ; anon → 42501 sur les
   4 fonctions (appel réel). Script d'essai au format A.mig : bus travail/M1.ba-24/t432350.sql.
 - Trois greffes à motif unique (`app_state_lesbar`, `app_state_ma_projektion`, `app_state_schreibbar`) : motif en double ou
