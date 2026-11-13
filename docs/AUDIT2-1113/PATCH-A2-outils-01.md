@@ -1,4 +1,4 @@
-# PATCH A2-outils-01 — src/lib/audit/nichtkonformitaeten.js (jeton M1 requis)
+# PATCH A2-outils-01 — src/lib/audit/nichtkonformitaeten.js (jeton M1 accordé 13.11 04:58Z, appliqué sur m1/a2-outils-fix-1113)
 
 Faute : un dossier NK dont la vérification d'efficacité est POSITIVE accepte une mesure neuve, puis se ferme sans motif alors que cette mesure est ouverte ; statut « Wirksamkeit bestätigt » + mesure « Offen » (état impossible). Règle R3.3 (Inhaber 27.10) : l'efficacité se juge quand toutes les mesures vivantes sont faites.
 

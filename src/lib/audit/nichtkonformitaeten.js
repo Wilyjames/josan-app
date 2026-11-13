@@ -227,11 +227,14 @@ const jaNein = (v) => (v === true ? true : v === false ? false : null);
 export function nkWirksamkeitVeraltet(n) {
   if (!n || typeof n !== "object") return false;
   const w = n.wirksamkeit;
-  if (!w || w.wirksam === true) return false;
+  if (!w) return false;
+  const lebend = liste(n.massnahmen).filter((m) => m && !m.zurueckgezogenAm);
+  // AUDIT2-1113 A2-outils-01 (R3.3) : un contrôle POSITIF ne décrit plus l'état présent
+  //  dès qu'une mesure vivante est encore ouverte (ajoutée après lui).
+  if (w.wirksam === true && lebend.some((m) => !m.gemeldetAm)) return true;
   const am = txt(w.am);
   if (!am) return false;
-  return liste(n.massnahmen).some((m) => m && m.gemeldetAm && !m.zurueckgezogenAm
-    && txt(m.gemeldetAm) > am);
+  return lebend.some((m) => m.gemeldetAm && txt(m.gemeldetAm) > am);
 }
 
 /** 27.10.2026 R3.3 — INHABER-ENTSCHEID (Etappe 2, point 3) : LA VERIFICATION
