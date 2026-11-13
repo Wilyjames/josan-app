@@ -1,21 +1,21 @@
 # ABW-X12-PERSIST-01 — TRANCHÉ : pas un défaut pour le volet inter-appareils ; le volet par compte est CORRIGÉ
 
-**Ligne** : O2 les règles · **Verdict** : **TRANCHÉ par Wilfrid** (le `SOLL_TO_DECIDE`
+**Ligne** : O2 les règles · **Verdict** : **TRANCHÉ par Proprietaire** (le `SOLL_TO_DECIDE`
 d'O1 a reçu sa réponse) · **Reproduit** : oui, rouge d'abord sur le volet corrigé.
 
 O1 avait posé la question en trois réponses (`fix/ABW-X12-PERSIST-01.md` §5) et
-recommandé **(c)**. Wilfrid a tranché **(c)** le 21.10 au soir (CONSIGNES §0 bis).
+recommandé **(c)**. Proprietaire a tranché **(c)** le 21.10 au soir (CONSIGNES §0 bis).
 L'écart se sépare donc en deux, et les deux moitiés sont closes de deux façons
 différentes — c'est tout l'objet de ce fix.
 
 ## 1. Le volet inter-appareils — PAS UN DÉFAUT, c'est la règle
 
-Le Soll de X12 demande « aucune valeur seulement locale ». Wortlaut n°208, Wilfrid,
+Le Soll de X12 demande « aucune valeur seulement locale ». Wortlaut n°208, Proprietaire,
 12.09.2026, dit l'inverse pour ce réglage : « **la langue se change aussi
 localement.** » La décision (c) **maintient** Wortlaut 208 : la langue d'un profil de
 bureau reste à l'appareil et **ne suivra pas** la personne d'un poste à l'autre.
 
-C'est donc **la règle, pas un défaut**, et c'est Wilfrid qui l'a dit. La mesure de S5
+C'est donc **la règle, pas un défaut**, et c'est Proprietaire qui l'a dit. La mesure de S5
 était exacte ; ce qu'elle a vu est le comportement voulu.
 
 **Ce que la réponse (b) aurait coûté**, et pourquoi elle n'a pas été prise : un champ

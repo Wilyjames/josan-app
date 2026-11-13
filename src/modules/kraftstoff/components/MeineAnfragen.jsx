@@ -11,7 +11,7 @@ import { tt } from "../../../i18n.js";
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { euro, tsLabel, uid } from "../../../lib/format.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
-// 23.10.2026 · Wortlaut de Wilfrid — « tout ce qui est upload dans l app doit
+// 23.10.2026 · Wortlaut de Proprietaire — « tout ce qui est upload dans l app doit
 // pouvoir etre visible etreouvrable..lorsquon clik dessus ». Le geste d ouverture
 // est celui de la maison, une fois : `DateiVorschau` montre, le hook lit et dit.
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
@@ -409,7 +409,7 @@ export function BelegNachreichen({ anfrage, onErgaenzen, toast }) {
 //  salarié — de l'argent — ne se monte pas dans la vue empruntée.
 export default function MeineAnfragen({ me, toast, nurLesen = false }) {
   const { laedt, anfragen, bewegungen, saldo, chats, lohnabzuege, belegEinreichen, belegErgaenzen, chatSenden } = useKraftstoff(me);
-  //  23.10.2026 · Wortlaut de Wilfrid — le Beleg que l homme a envoye, il doit
+  //  23.10.2026 · Wortlaut de Proprietaire — le Beleg que l homme a envoye, il doit
   //  pouvoir le REVOIR. Son propre justificatif de carburant lui revenait en
   //  telechargement muet.
   const ansicht = useDateiAnsicht({ toast });

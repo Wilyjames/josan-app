@@ -1,5 +1,5 @@
 // ============================================================
-//  09.11.2026 · KOMM-12 · lot ④ — « Weiterleiten » et « Kopieren » d'un message, côté Dispo (Wilfrid : « toutes les
+//  09.11.2026 · KOMM-12 · lot ④ — « Weiterleiten » et « Kopieren » d'un message, côté Dispo (Proprietaire : « toutes les
 //  fonctions d'une messagerie sauf l'appel »). Sans migration : le message transféré part par le chemin d'envoi
 //  NORMAL du fil choisi, sous MON nom ; sa première ligne est la marque « ↪ Weitergeleitet », que la bulle affiche
 //  comme une étiquette (et que tout autre lecteur voit comme une ligne de texte — rien ne se perd).

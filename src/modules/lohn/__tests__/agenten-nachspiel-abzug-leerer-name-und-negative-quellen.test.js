@@ -5,7 +5,7 @@
 //  POURQUOI CE BANC EXISTE. Le premier rejeu du jour
 //  (agenten-nachspiel-abzug-negativ-und-namenlos) a ferme le cas « la retenue
 //  sans nom s'evapore » en jouant le nom ABSENT (`maName: null` -> repli sur
-//  l'identifiant). Wilfrid : « corrige tous les problemes, TOUS ». Entre
+//  l'identifiant). Proprietaire : « corrige tous les problemes, TOUS ». Entre
 //  « absent » et « rempli » il reste un troisieme etat, celui que produit un
 //  registre reel : le nom BLANC (« " " », un espace insecable colle a la
 //  saisie, un nom efface caractere par caractere sans que la ligne parte).

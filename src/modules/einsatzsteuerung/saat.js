@@ -562,7 +562,7 @@ export const SAAT_FAHRZEUG_KOSTEN_TAG = 24;
  *  porte d ecran n ecrit l ANCIEN format : sur le staging comme en production
  *  la migration n a plus rien a deplacer (`{ verschoben: 0 }`), et ce bord n a
  *  aucun temoin a l ecran. La fonction « Personalakte trennen » ne se prouvait
- *  donc plus (PLAN-42 fiche 42). Decision Q-310 (Wilfrid) : une semence de
+ *  donc plus (PLAN-42 fiche 42). Decision Q-310 (Proprietaire) : une semence de
  *  verification marquee P-* depose UNE piece a l ancien format pour une
  *  personne d essai, la migration la deplace (et l ecrit au Verlauf,
  *  « personalakte_getrennt »), la purge la retire. L application ne change pas.

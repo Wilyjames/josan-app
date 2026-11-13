@@ -40,4 +40,4 @@ Repris de l'audit, vérifiés : n° 15 `src/modules/material/logic.js` (meinMate
 Invariants : `git diff --numstat` App.jsx / styles.js / roles.js = vide (22520 / 21440 / 1901). Aucune migration. Hors `src/modules/maB3/` : seulement les fichiers apportés par les fusions demandées (audit `a/mod-mab3-1111`, Correctifs G3 `a/corr-g3-divers-1111`). Banc réécrit aussi strict : material-verlauf-fenster (épinglait l'ancien appel `meinMaterial`).
 
 ## (f) Décisions
-n° 12 tranché par le coordinateur (délégation de Wilfrid, 11.11) et appliqué (R8). Décisions material notées : n° 9 (migrations material P004-01/02 en staging dès leur train, numéros au coordinateur) ; n° 34 (Mietmaterial : aucun montant à un profil de plus) — maB3 n'y touche pas. Plus rien en attente dans le périmètre.
+n° 12 tranché par le coordinateur (délégation de Proprietaire, 11.11) et appliqué (R8). Décisions material notées : n° 9 (migrations material P004-01/02 en staging dès leur train, numéros au coordinateur) ; n° 34 (Mietmaterial : aucun montant à un profil de plus) — maB3 n'y touche pas. Plus rien en attente dans le périmètre.

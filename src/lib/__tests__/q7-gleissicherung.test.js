@@ -1,7 +1,7 @@
 // ============================================================
 //  07.10.2026 · Q7 — CE QUE LA GLEISSICHERUNG EXIGE.
 //
-//  ORDRE DE WILFRID : « fait les recherche sur internet pour un
+//  ORDRE DE PROPRIETAIRE : « fait les recherche sur internet pour un
 //  Qualitätsmanager dans le gleichsicherung dans notre contexte et oriente
 //  son profil vers ce sens egalement ».
 //
@@ -59,7 +59,7 @@ describe("Q7 · la qualification meurt de son silence, pas de la date du papier"
       expect(Object.keys(FUNKTION_SCHEIN), `« ${code} » doit être une fonction connue`).toContain(code);
     }
     // La liste reste courte et explicite : l'élargir est une décision
-    // d'entreprise, et elle appartient à Wilfrid.
+    // d'entreprise, et elle appartient à Proprietaire.
     expect(SICHERUNGS_FUNKTIONEN.length).toBeLessThan(6);
   });
 

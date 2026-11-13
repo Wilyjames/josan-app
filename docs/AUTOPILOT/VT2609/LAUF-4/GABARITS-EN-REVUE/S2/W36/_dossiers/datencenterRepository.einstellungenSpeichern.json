@@ -31,7 +31,7 @@
      }
     }
    },
-   "akteur": "Wilfrid Nya",
+   "akteur": "Proprietaire",
    "basis": {
     "art": "rest",
     "tabelle": "app_state",
@@ -54,7 +54,7 @@
     }
    ]
   },
-  "text": "Wilfrid Nya : les préférences du Datencenter dans state:datencenter : le tri, l'ordre des catégories et la couche document (nom, catégorie, corbeille d'une pièce, patch « dokumente », aussi appelée par dokumentSetzen) (datencenterRepository.einstellungenSpeichern), passage du geste"
+  "text": "Proprietaire : les préférences du Datencenter dans state:datencenter : le tri, l'ordre des catégories et la couche document (nom, catégorie, corbeille d'une pièce, patch « dokumente », aussi appelée par dokumentSetzen) (datencenterRepository.einstellungenSpeichern), passage du geste"
  },
  "varianten": [
   {

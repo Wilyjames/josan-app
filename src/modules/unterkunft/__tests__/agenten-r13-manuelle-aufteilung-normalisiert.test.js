@@ -43,7 +43,7 @@
 //
 //  RÈGLE DE FOND (regle_metier) : `anteilProzent` est-il un pourcentage
 //  ABSOLU du loyer, ou un poids relatif à normaliser ? Les deux se
-//  défendent — la doctrine dit que Wilfrid tranche. Ce que le test
+//  défendent — la doctrine dit que Proprietaire tranche. Ce que le test
 //  mesure sans rien supposer, c'est que le mot du code (« Prozent »,
 //  « anteil ») et le calcul ne disent pas la même chose.
 //
@@ -104,7 +104,7 @@ describe("R13 · la répartition manuelle d'un loyer", () => {
   });
 
   it("… et les 500 € non imputés ne sont visibles nulle part", () => {
-    // ASSERTION ADAPTÉE À LA RÈGLE RETENUE (Q24, 02.09.2026) — Wilfrid a
+    // ASSERTION ADAPTÉE À LA RÈGLE RETENUE (Q24, 02.09.2026) — Proprietaire a
     // tranché : `anteilProzent` est un pourcentage ABSOLU, et une répartition
     // dont la somme ne fait pas 100 est REFUSÉE à l'écriture. Le non-imputé
     // ne peut donc pas se confondre avec le Leerstand : la vacance, c'est de
@@ -122,7 +122,7 @@ describe("R13 · la répartition manuelle d'un loyer", () => {
       "aucun centime perdu ni inventé").toBe(100000);
   });
 
-  it("la règle de Wilfrid : une répartition manuelle qui ne fait pas 100 % ne s'écrit pas", () => {
+  it("la règle de Proprietaire : une répartition manuelle qui ne fait pas 100 % ne s'écrit pas", () => {
     // Q24 — le refus est à l'ÉCRITURE, c'est ce qui rend le cas ci-dessus
     // impossible sur des données neuves ; `aufteilungJeBaustelle` reste
     // honnête sur les anciennes au lieu d'étirer les parts.

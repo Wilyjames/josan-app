@@ -1,10 +1,10 @@
 # TEST-ULTIME — PHASE M · MIGRATION DES BEREICHE (KV → tables)
 
-Décision de Wilfrid, 18.08.2026 : chaque Bereich quitte le magasin partagé
+Décision de Proprietaire, 18.08.2026 : chaque Bereich quitte le magasin partagé
 `app_state` et lit ses propres tables — plus aucune collision par le blob
 commun, chaque chemin propre et **vérifié à l'écran**.
 
-Leçon fondatrice (Wilfrid, verbatim) : la tentative de juillet (série p9,
+Leçon fondatrice (Proprietaire, verbatim) : la tentative de juillet (série p9,
 24.07) a été annulée « parce que je n'avais pas pris la peine de vérifier sur
 la console — j'avais juste fait la migration au banc sans vérifier sur l'app
 et les valeurs de la console ». Le banc est le ticket d'entrée, jamais le

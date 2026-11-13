@@ -1,5 +1,5 @@
 // ============================================================
-//  04.09.2026, 20 h 25 — Wilfrid : « rends d'urgence toute l'application
+//  04.09.2026, 20 h 25 — Proprietaire : « rends d'urgence toute l'application
 //  mobile responsive, c'est tres tres moche ».
 //
 //  CE BANC GARDE LES QUATRE MODULES LES PLUS CHARGES EN TABLEAUX DE

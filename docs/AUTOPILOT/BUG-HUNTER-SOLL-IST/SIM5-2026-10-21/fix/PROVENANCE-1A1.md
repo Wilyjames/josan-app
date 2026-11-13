@@ -7,7 +7,7 @@
 
 ## La doctrine est fermée, et la phrase entre
 
-Mot de Wilfrid, relayé par la principale (23.10) :
+Mot de Proprietaire, relayé par la principale (23.10) :
 
 > « Oui : sans Istzeit, la journée se paie sur le plan, avec l'avertissement
 > "Istzeit manquante" sur le Stundenzettel. »

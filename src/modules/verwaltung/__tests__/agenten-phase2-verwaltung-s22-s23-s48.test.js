@@ -1,6 +1,6 @@
 // ============================================================
 //  05.09.2026 — LES TROIS DÉFAUTS DU TERRITOIRE « verwaltung, documents &
-//  berichte », ET LA DÉCISION 19 DE WILFRID. Trois réparations écrites ce
+//  berichte », ET LA DÉCISION 19 DE PROPRIETAIRE. Trois réparations écrites ce
 //  matin par des agents coupés en pleine course : le CODE était là, le BANC
 //  n'existait pas. Une correction sans banc n'est pas une correction — elle
 //  est une intention qui tiendra jusqu'au prochain qui passera par là.
@@ -16,7 +16,7 @@
 //    BESTANDSSCHUTZ daté (`MA_ABLAUF_STICHTAG`), même remède que
 //    `PRUEF_STICHTAG`.
 //
-//  ② DÉCISION 19 DE WILFRID (S23) — « la Gruppenschulung à venir COMPTE POUR
+//  ② DÉCISION 19 DE PROPRIETAIRE (S23) — « la Gruppenschulung à venir COMPTE POUR
 //    TOUTE L'ÉQUIPE NOMMÉE ». Mesuré (23.fix.json ①) : `kommendeSchulungen`
 //    filtrait `s.mitarbeiterId === maId`, donc une Gruppenschulung n'était
 //    dans les formations à venir de PERSONNE — la tuile « kommend » affichait
@@ -139,7 +139,7 @@ describe("① S22 · l'homme apprend que SON papier expire", () => {
 // ============================================================
 //  ② DÉCISION 19 — LA GRUPPENSCHULUNG COMPTE POUR L'ÉQUIPE NOMMÉE
 // ============================================================
-describe("② Décision 19 de Wilfrid · la Gruppenschulung compte PAR TÊTE", () => {
+describe("② Décision 19 de Proprietaire · la Gruppenschulung compte PAR TÊTE", () => {
   it("elle entre dans les formations à venir de CHAQUE homme, et pas dans celles d'un inconnu", async () => {
     await verwaltungRepository.schulungSpeichern({ thema: "S23-Gruppe",
       von: "2026-09-21", bis: "2026-09-22", kosten: 1240 });          // sans mitarbeiterId

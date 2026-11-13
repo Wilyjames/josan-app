@@ -20,14 +20,14 @@
 //   · `leistungsnachweis`, un LN par Schicht, l'attente que le Postfach de
 //     la clause 266 tire du plan (`modules/ln/postfach.js`). Autorité : celle
 //     que la file nomme pour `ln_fehlt`. Son caractère BLOQUANT n'est décidé
-//     nulle part (§15 ⑤, décision de Wilfrid) : il sort `null`, avec son
+//     nulle part (§15 ⑤, décision de Proprietaire) : il sort `null`, avec son
 //     motif, et jamais `false` par commodité.
 //
 //  Les seuils de prévenance (J-30, J-7, `WARNUNG_STANDARD` ou le réglage)
 //  ne sont pas des exigences : ce sont des HORIZONS. Ils voyagent avec le
 //  catalogue, à part, pour que personne ne les compte comme une obligation.
 //
-//  Les exigences du concept DB (R1 à R17) n'entrent PAS : Wilfrid ne les a
+//  Les exigences du concept DB (R1 à R17) n'entrent PAS : Proprietaire ne les a
 //  pas arrêtées. Le jour où il le fera, elles entreront ici comme une famille
 //  de plus, avec leur source, et la version du catalogue changera d'elle-même.
 //

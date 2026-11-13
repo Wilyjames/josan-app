@@ -8,7 +8,7 @@ metadata:
   modified: 2026-08-20T17:48:32.231Z
 ---
 
-**josan-finanzportal** (2e app de Wilfrid, développée avec Claude) ne porte pas son nom sur le disque :
+**josan-finanzportal** (2e app de Proprietaire, développée avec Claude) ne porte pas son nom sur le disque :
 `C:\Users\wilfr\OneDrive - Josan GmbH\Einsatzplanung\Josan GmbH\Dokumente\Josan Eingang&Ausgangsrechnung`
 
 - Pilotage factures entrantes/sortantes Josan GmbH. React 19 + Vite, worker Hono, D1 `josan-ledger`, binding AI, Tesseract/pdfjs côté client.

@@ -45,7 +45,7 @@ export const MA_APP_TOKENS_CSS = `
   --mx-halo-x:calc(var(--sp-7) + var(--sp-1) * 1.5);
   --mx-halo-y:calc(var(--sp-5) + var(--sp-1) / 2);
 }
-/* ---------- TOUT CORRIGER (Wilfrid 08.11 ~06:07Z, consigne A) : les couleurs de l'IMAGE ----------
+/* ---------- TOUT CORRIGER (Proprietaire 08.11 ~06:07Z, consigne A) : les couleurs de l'IMAGE ----------
    ma-app-tokens.json « farben » donne, pour chaque couleur du prototype, le jeton de la maison qui la porte ; la
    maison les rendait PROCHES (C.shell pour le Nachtblau de l'image, C.paper pour son fond…), assez loin pour
    compter à chaque pixel. Ces valeurs sont celles du prototype, telles que la table les nomme, sous .maapp seulement.
@@ -76,7 +76,7 @@ export const MA_APP_TOKENS_CSS = `
      a/b sur le même élément). Aucun autre dégradé dans la coque (banc coque-ohne-verlauf). */
   --mx-grad-team-held:linear-gradient(135deg,var(--mx-team-held-a),var(--mx-team-held-b));
   --mx-grad-team-aktion:linear-gradient(180deg,var(--mx-team-aktion-a),var(--mx-team-aktion-b));
-  /* MA-13 · 09.11.2026 — LES DÉGRADÉS MULTICOLORES DE TEAM MA (Wilfrid, mot pour mot : « quand on ouvre la
+  /* MA-13 · 09.11.2026 — LES DÉGRADÉS MULTICOLORES DE TEAM MA (Proprietaire, mot pour mot : « quand on ouvre la
      messagerie ça doit être multicolore… on doit être inondé de couleur… mets bcp de dégradé », puis
      « le dégradé doit être plus ou moins transparent », « ça doit être presque transparent », puis
      « c'est trop rigide tes gradients, je t'ai dit que ça doit être des gradients multicolores dégradés »).
@@ -99,7 +99,7 @@ export const MA_APP_TOKENS_CSS = `
   --mx-team-rot:${C.teamRot};
   --mx-team-zeit:${C.teamZeit};
   /* Bureau : largeur de la colonne liste de Team (dk-team.png : 450 px d'image à l'échelle 1285/1374 = 421 px CSS, A 10:25Z).
-     FIX-TEAM 09.11 · ORDRE DE WILFRID (A 00:31Z, point 6) : « liste plus large » — 421 reste le plancher, 34 % de la fenêtre
+     FIX-TEAM 09.11 · ORDRE DE PROPRIETAIRE (A 00:31Z, point 6) : « liste plus large » — 421 reste le plancher, 34 % de la fenêtre
      au-delà (490 à 1440), 500 au plus ; écart voulu à dk-team.png. */
   --mx-team-liste-b:clamp(421px,34vw,500px);
   /* Taille d'icône moyenne (A 11:12Z, ma-v22-k5 : .brk-ic / .mtk-ic de B, 18 px sur l'image) ; la palette n'a pas de

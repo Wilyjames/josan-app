@@ -3,7 +3,7 @@
   "verdikt": "ROUGE",
   "sonde": "scripts/v10/schirm/proben/s07-08-09-konf2-voie3.schirm.mjs",
   "fix_source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/08.fix.json",
-  "mandat": "ordre Wilfrid 05.09 19h50 — confirmation ecran des SEULES lignes repariert[], aucune replay du scenario, aucune lecture du tableau d'impact",
+  "mandat": "ordre Proprietaire 05.09 19h50 — confirmation ecran des SEULES lignes repariert[], aucune replay du scenario, aucune lecture du tableau d'impact",
   "akte": [
     {
       "akt": "Recherche du mois portant Piotr Kowal (P-KETTE-OHNE-SATZ) via la barre des mois (.mp) de l'ecran, puis lecture du panneau Pruefassistent (chip d'en-tete, tuile « Null-Euro-Schicht », liste des lignes rouges nominatives).",

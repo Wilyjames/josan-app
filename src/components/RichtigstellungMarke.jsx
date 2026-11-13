@@ -41,7 +41,7 @@ let ARCHIV_CACHE = null;
 let HORCHT = false;
 function logHolen() {
   if (!LOG_CACHE) {
-    // 03.09.2026 — WILFRID TRANCHE (renvoi n°7) : plus de `.catch(() => [])`
+    // 03.09.2026 — PROPRIETAIRE TRANCHE (renvoi n°7) : plus de `.catch(() => [])`
     // ici. Une lecture ratée rendait un tableau VIDE indistinguable d'un
     // journal sans rectification — la marque disparaissait en silence, et
     // l'écran réaffichait la valeur démentie : le n°160 sous un troisième
@@ -88,7 +88,7 @@ function archivHolen() {
 }
 
 // ------------------------------------------------------------
-//  03.09.2026 — WILFRID TRANCHE (renvoi n°7) : LA MARQUE PASSE PAR LA PORTE
+//  03.09.2026 — PROPRIETAIRE TRANCHE (renvoi n°7) : LA MARQUE PASSE PAR LA PORTE
 //  DU MODULE, `richtigstellungenMitArchiv(bezug)`.
 //
 //  Le renvoi disait : la marque appelle la version SANS archives, donc une

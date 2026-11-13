@@ -1,7 +1,7 @@
 // ============================================================
 //  RECETTE · LA RÉCEPTION CHEZ UN DESTINATAIRE (Wortlaut 197 bis, 12.09.2026).
 //
-//  ORDRE DE WILFRID : « et vérifie aussi la réception de la documentation
+//  ORDRE DE PROPRIETAIRE : « et vérifie aussi la réception de la documentation
 //  lorsqu'elle est envoyée au gf, au teamleiter ou à l'admin ». Une
 //  documentation envoyée n'est livrée que si la cloche du destinataire porte
 //  la pièce, si la pièce s'ouvre dans l'aperçu de la maison, et si le PDF reçu

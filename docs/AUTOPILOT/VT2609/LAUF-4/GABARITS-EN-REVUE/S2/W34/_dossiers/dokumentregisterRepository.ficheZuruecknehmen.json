@@ -27,7 +27,7 @@
   },
   "eingabe": {
    "wurzel": "dr:q:re:RE-VT2609-9001",
-   "von": "Wilfrid Nya",
+   "von": "Proprietaire",
    "jetzt": "2026-11-28T09:30:00.000Z",
    "grund": "LAUF 4, essai : fiche déposée par erreur",
    "basis": {
@@ -48,7 +48,7 @@
     }
    ]
   },
-  "text": "Wilfrid Nya : retire du registre une fiche que rien n'a jamais utilisée (aucun Zeiger), avec son motif ; la pièce reste chez sa source (dokumentregisterRepository.ficheZuruecknehmen), passage du geste"
+  "text": "Proprietaire : retire du registre une fiche que rien n'a jamais utilisée (aucun Zeiger), avec son motif ; la pièce reste chez sa source (dokumentregisterRepository.ficheZuruecknehmen), passage du geste"
  },
  "varianten": [
   {

@@ -85,7 +85,7 @@ export function VerlustMaBlatt({ maName, weeks = [], toast, onClose, daten: date
           <MaterialFotoAnhang foto={foto} onFoto={setFoto} onFehler={(m) => setFehler(tt(m))} />
           {erfolg && <div className="hint" role="status" data-anker="ma-material-verlust-erfolg">{erfolg}</div>}
           {fehler && <div className="hint rot" role="alert" data-anker="ma-material-verlust-fehler">{fehler}</div>}
-          <button type="button" className="btn-prim" disabled={busy || !!erfolg} data-anker="ma-material-verlust-senden" onClick={senden}>{tt("Verlust melden")}</button>
+          <button type="button" className="btn-prim" disabled={busy || !!erfolg} title={erfolg ? tt("Dieser Verlust ist bereits gemeldet.") : ""} data-anker="ma-material-verlust-senden" onClick={senden}>{tt("Verlust melden")}</button>
           {meine.length > 0 && <div className="hint" data-anker="ma-material-verlust-meine"><b>{tt(VERLUST_MA_TEXTE.meine)}</b>
             {meine.map((m) => <div key={m.id}>{m.artikel} · {m.baustelle} · {m.menge} — {standWort(m)}</div>)}</div>}
         </div>

@@ -31,7 +31,7 @@ export default function BlasenMenue({ onZu, children }) {
   }, []);
   useEffect(() => {
     const taste = (e) => { if (e.key !== "Escape" || e.defaultPrevented) return; e.preventDefault(); if (typeof onZu === "function") onZu(); };
-    // HOTFIX 10.11 (Wilfrid : « quand on ouvre cet écran, on ne peut plus en sortir ») : un toucher / clic HORS du menu le ferme,
+    // HOTFIX 10.11 (Proprietaire : « quand on ouvre cet écran, on ne peut plus en sortir ») : un toucher / clic HORS du menu le ferme,
     // comme une messagerie. Le ⌄ et le 🙂 de la même bulle restent à leur bascule (sinon : fermé ici, rouvert par leur clic).
     const dehors = (e) => {
       const el = ref.current, t = e.target;
