@@ -23,7 +23,7 @@
 import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, istTeamModus } from "../../lib/storage.js"; import { fuehrerscheineSicht, fuehrerscheinEinsetzen } from "../../lib/befaehigungen.js";   import { d5EinSchreiber } from "../../lib/umzug/d5Zeilen.js";   // K1-UMZUG-D5 : fahrzeuge a UNE main (miroir/porte) dès que schreib_zeile.fuhrpark est allumé — même ligne
 import { torWache } from "../../lib/torwache.js"; import { h3RegisterGeprueft } from "../verwaltung/sichereLesung.js";   // H3 · tour 4 : fuehrerscheinInsZiel, branche locale
 import { herkunftFelder } from "../../lib/herkunft.js"; import { hatRecht } from "../../lib/rechte.js";
-import { queryClient } from "../../data/queryClient.js";
+import { queryClient } from "../../data/queryClient.js"; import { readFromKarte as verwCKarte } from "../../data/backendFlag.js";   // PR-verw-c-08 (12.11) : interrupteur fuhrpark.fiche_fassung (fin du fichier)
 import { isoDay, heuteIso, berlinTag, berlinDatum } from "../../lib/dates.js"; import { genutzteFahrzeuge, schadenFehler, schadenTuerSenden, SCHADEN_ART_WORT } from "./schadenMelden.js";   // T02 (12.11)
 import { clean, euro } from "../../lib/format.js";
 // Q58 (02.09.2026) — la Rückgabe ne se signe pas par n'importe qui : le rôle
@@ -267,7 +267,7 @@ const kv = {
     };
     const alt = fahrzeug.id && S.fahrzeuge.find((f) => f.id === fahrzeug.id); const vor = alt && fahrzeug.vorher; const geaendert = vor ? Object.fromEntries(Object.entries(felder).filter(([k]) => String(fahrzeug[k] ?? "") !== String(vor[k] ?? ""))) : felder; if (alt && JSON.stringify({ ...alt, ...geaendert }) === JSON.stringify(alt)) return alt;   // MOD-FUHRPARK 8 (11.11.2026) : rien de changé (second tap sur « Speichern » de l'ADAC, formulaire rouvert et validé tel quel) → ni écriture ni seconde ligne au Verlauf — même garde que ereignis/kfzKosten/fuehrerschein   // REV-FUHRPARK 11 (P069-09) : avec `vorher` (la fiche telle qu ouverte), seuls les champs TOUCHÉS s écrivent — deux onglets ne s effacent plus ; sans `vorher`, comme avant
     const neu = alt
-      ? { ...alt, ...geaendert }
+      ? (fahrzeugFassungPruefen(alt, fahrzeug), { ...alt, ...geaendert, ...fahrzeugFassungWeiter(alt) })   // PR-verw-c-08 : verrou optimiste du chemin des données (fin du fichier)
       : { id: fahrzeug.id || uid(), ...felder, mitarbeiterId: null,
           createdAt: new Date().toISOString() };
     await sSet(FUHRPARK_KEY, {
@@ -2045,3 +2045,30 @@ const schadenKv = {
     return geschrieben;
   },
 };
+
+// ============================================================
+//  12.11.2026 · PR-verw-c-08 (M2.smart-f1, ordre M2) — LA FICHE VÉHICULE,
+//  CÔTÉ DONNÉES. L'écran envoie `vorher` (REV-FUHRPARK 11) : seuls les champs
+//  touchés s'écrivent. Un appelant SANS `vorher` réécrivait les dix champs :
+//  le TÜV 2028 et le statut « werkstatt » posés par B revenaient à 2026 et
+//  « verfuegbar » quand A n'avait touché qu'à la Notiz.
+//  VERROU OPTIMISTE : chaque fiche porte `fassung` (absente = 0), avancée de 1
+//  à chaque enregistrement de la fiche ; une fiche envoyée sans `vorher` dont
+//  la `fassung` n'est plus celle du magasin est refusée.
+//  INTERRUPTEUR `read_from["fuhrpark.fiche_fassung"] = "ein"` ; absent ou
+//  toute autre valeur : AUS, la porte d'hier au bit près.
+//  Fiche : docs/schalter/fuhrpark-fiche-fassung.md.
+// ============================================================
+const FUHRPARK_FASSUNG = "fuhrpark.fiche_fassung";
+const FAHRZEUG_VERALTET = "Das Fahrzeug wurde inzwischen geändert — bitte neu öffnen";
+function fuhrparkFassungAn() {
+  try { const k = verwCKarte(); return !!k && k[FUHRPARK_FASSUNG] === "ein"; } catch { return false; }
+}
+const fahrzeugFassung = (x) => { const v = Number(x && x.fassung); return Number.isFinite(v) && v > 0 ? v : 0; };
+function fahrzeugFassungPruefen(alt, fahrzeug) {
+  if (!fuhrparkFassungAn() || !fahrzeug || fahrzeug.vorher) return;
+  if (fahrzeugFassung(fahrzeug) !== fahrzeugFassung(alt)) throw new Error(FAHRZEUG_VERALTET);
+}
+function fahrzeugFassungWeiter(alt) {
+  return fuhrparkFassungAn() ? { fassung: fahrzeugFassung(alt) + 1 } : {};
+}
