@@ -125,11 +125,19 @@ ${LAGE} .sx-pille-gelb>i{width:6px;height:6px;background:currentColor}
 ${LAGE} .sx-pille-ok{background:var(--rfa-ok-fl);color:var(--rfa-ok)}
 ${LAGE} .sx-pille-ok .sx-ic{color:var(--rfa-ok)}
 ${LAGE} .sx-mehr-zeile{margin:0;padding:10px 20px;border-top:1px solid var(--rfa-weich);font-size:var(--fs-sm);color:var(--rfa-leise)}
+/* HOTFIX 13.11.2026 (propriétaire) : le bilan du soir de « Heute zuerst » (lage.abend) était nu dans la carte à padding 0 :
+   titre et phrases collés au bord gauche. Même dessin que les autres lignes de la carte : filet, 20 px, chiffre à droite. */
+${LAGE} [data-anker="lage.abend"]{border-top:1px solid var(--rfa-weich)}
+${LAGE} [data-anker="lage.abend"]>.sx-h{display:flex;align-items:center;margin:0;padding:14px 20px 4px;font-size:14px;font-weight:650;line-height:1.3;color:var(--rfa-tinte)}
+${LAGE} [data-anker="lage.abend"] .sx-zeile-li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0;padding:10px 20px;font-size:13.5px;line-height:1.4;color:var(--rfa-leise)}
+${LAGE} [data-anker="lage.abend"] .sx-zeile-li>b{font-size:15px;font-weight:700;color:var(--rfa-tinte);font-variant-numeric:tabular-nums}
 @media (min-width:760px){
 ${LAGE} .sx-zeile{grid-template-columns:110px minmax(0,1fr) auto auto}
 }
 @media (max-width:759px){
 ${LAGE} .sx-zeile{padding:12px 16px}
+${LAGE} [data-anker="lage.abend"]>.sx-h{padding:12px 16px 4px}
+${LAGE} [data-anker="lage.abend"] .sx-zeile-li{padding:10px 16px}
 ${LAGE} .sx-tun-zeile{padding:12px 16px;gap:12px}
 ${LAGE} .sx-karte-kopf,${LAGE} .sx-ziele>.lage-h{padding:14px 16px}
 ${LAGE} .sx-stats{padding:14px 16px}
