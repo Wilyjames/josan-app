@@ -1,28 +1,20 @@
-# SUIVI PROD M3 · 07:46Z · écrit par M1.liaison-m3 (un lot n'est fermé qu'EN PROD, ou ALLUMÉ s'il porte un interrupteur)
-| lot | porteur | tête | état (tableau M3) | prochaine heure |
-|---|---|---|---|---|
-| M3-L01 · T33 | M3.tuto37 (LIBRE) | m3/t33-37-1113 @e8248a5b8e | RENDU | AU TRAIN : chef-37 |
-| M3-L01 · T46 | M3.tuto37 (LIBRE) | m3/t46-37-1113 @c936d7721f | RENDU | AU TRAIN : chef-37 |
-| M3-L01 · T34 | M3.metier37 | m3/t34-37-1113 @3ea5badb9f | RENDU | AU TRAIN : chef-37 |
-| M3-L01 · T45 | M3.metier37 (LIBRE) | m3/t45-37-1113 @c87c1ca2e8 | RENDU | AU TRAIN : chef-37 |
-| M3-L01 · T35 | M3.qmpost37 (LIBRE) | m3/t35-37-1113 @3767d5a0e4 | RENDU | AU TRAIN : chef-37 |
-| M3-L01 · T39 | M3.qmpost37 (LIBRE) | m3/t39-37-1113 @58f7132906 | RENDU | AU TRAIN : chef-37 |
-| M3-L01 · T28 | M3.css37b | m3/t28-37-1113 @c8d52e866e | RENDU | AU TRAIN : chef-37 |
-| M3-L01 · T31 | M3.css37b | m3/t31-37-1113 @18409895a9 | EN COURS | 08:00Z |
-| M3-L01 · T32 | M3.css37b (relève) | m3/t32-37-1113 (après T31) | REÇU | 07:00Z |
-| M3-L02 · T19 | (M3.vitesse, archivée) | m3/t19-37-1113 @fc5181f2ba | AU TRAIN | monté dans a/train37-1113 @606fe3a32c (WAGONS.md, 05:25Z) |
-| M3-L02 · T36 | M3.app37 | W1 : m3/t36-w1-37-1113 @9229fcb370 | RENDU (W1) | 07:50Z |
-| M3-L03 | — | @bb1434959b ⊂ ee18 | EN PROD | fermé |
-| M3-L04 | M3 (principale) | — | ALLUMÉ | fermé |
-| M3-L05 · W1 | M3 (principale) | m3/vitesse-w1-37-1112 @0cf27a05be | AU TRAIN | monté dans a/train37-1113 @606fe3a32c (WAGONS.md, 05:25Z) |
-| M3-L05 · W9 + ① | M3 (principale) | m3/css-contraste-37-1112 @67a8f1ccff | AU TRAIN | monté dans a/train37-1113 @606fe3a32c (WAGONS.md, 05:25Z) |
-| M3-L05 · W11 | M3 (principale) | m3/css-chat-cls-37-1112 @af5d7aff74 | AU TRAIN | monté dans a/train37-1113 @606fe3a32c (WAGONS.md, 05:25Z) |
-| M3-L06 | M3.josan37 | m3/josan-g18-37-1113 @794f8a36e6 | EN COURS | 06:05Z |
-| M3-L07 | M3.josan37 | m3/josan-g3-37-1113 @b64c525deb | EN COURS | 07:15Z |
-| M3-L08 | M3.rejeu37 (LIBRE) | m3/ma-l-03-37-1113 @459b486029 | RENDU | AU TRAIN : chef-37 |
-| M3-L09 | M3.rejeu37 (LIBRE) | m3/aup-uk-03-37-1113 @f263457763 | RENDU | AU TRAIN : chef-37 |
-| M3-L10 | M3.rejeu37 (LIBRE) | m3/w10-glocke-37-1113 @7f9a9c3ca1 | RENDU | AU TRAIN : chef-37 |
-| M3-L11 | M3.team37 | m3/w3-team-37-1113 @70f74bacff | EN COURS | 06:15Z |
-| M3-L12 | M3.team37 | m3/koepfe-p1-37-1113 @fd013a7799 | EN COURS | 07:50Z |
-| M3-L04b · express LN papier (suivi) | M1 | a/express-ln-papier-1113 @5899d6dff3 | ALLUMÉ (prod 07:40:49Z ; clé an en prod 07:54:50Z) | contrôle erreurs 08:10Z |
-| M3-L13 · LN papier phase 3 (PROPRIÉTAIRE 07:05Z) | M3.lnp3 (…WYwf) | m3/ln-papier-mehrfach-37-1113 @5cc7c12202 (base @5899d6dff3) | EN COURS | 09:00Z |
+# SUIVI PROD M3 · 08:05Z · copie du tableau M3 de 08:00Z, écrit par M1.liaison-m3 (un lot n'est fermé qu'EN PROD, ou ALLUMÉ s'il porte un interrupteur)
+| fenêtre | lot | tête | état | prochaine étape | heure | blocage |
+|---|---|---|---|---|---|---|
+| M1 | M3-L04 LN papier (express n° 1) | @5899d6dff3 | ALLUMÉ | EN PROD 07:40:49Z ; ln:vorbereitet_nur_auf_wunsch = an EN PROD 07:54:50Z (…oj99) | fait | — |
+| M3.lnp3 | M3-L13 LN papier phase 3 (plusieurs dépôts + Leistungszeitraum + clôture) | m3/ln-papier-mehrfach-37-1113 @5cc7c12202 | EN COURS | suite entière (7108 blancs, colonne 5899), puis RENDU ; express n° 2 demandé à M1 | 09:00Z | OUI/NON M1 express n° 2 |
+| M3.metier37 (rouverte) | T45 assets 142 > 140 | m3/t45-37-1113 @c87c1ca2e8 | EN COURS | correctif sans fichier neuf + mesure | 08:35Z | — |
+| M3.css37b | T31 | m3/t31-37-1113 @18409895a9 | EN COURS | passe 2228 → RENDU | 08:15Z | — |
+| M3.css37b | T28 | @c8d52e866e | RENDU | monter au 37 (chef-37) | 08:45Z | nav 315 |
+| M3.app37 | T36 W1 + T6-03 + W2 | W1 @9229fcb370 (RENDU) ; T6-03 0f3af77350 | EN COURS | rejeu de 895 → push T6-03 ; W2 MonatView prêt | 08:30Z | nav 223 |
+| M3.josan37 | M3-L06 G1–G8 | @d7e6df3295 | RENDU | monter au 37 (chef-37) | 08:45Z | nav 304 |
+| M3.josan37 | M3-L07 G3 | @d631e38201 | EN COURS | passe 2776 → RENDU | 09:40Z → 38 | gel 08:45Z |
+| M3.team37 (rouverte) | M3-L11 W3 + M3-L12 koepfe-p1 | @70f74bacff / @fd013a7799 | RENDU | monter au 37 ; 432390/432400 acceptées (M1 …q9ym) | 08:45Z | nav 142 + 481 |
+| M3.team37 | L2 4 bis T02-t04..t12 (ba-13) | @7fc4385792 | REÇU | 9 tranches | 09:30Z | — |
+| M3.rejeu37 (rouverte) | L2 4 bis t06-t03..t08 + T02-t00..t03 (ba-13) | @26d9e14cb8 / @7fc4385792 | REÇU | 10 tranches | 09:30Z | — |
+| M3.qmpost37 (rouverte) | L3 4 bis s-lohn04 (½) puis L1 part M3-b | @60fd119355 | REÇU | listes demandées à s-lohn04 ; L1 à 09:05Z | 10:00Z | listes s-lohn04 |
+| M3.tuto37 (rouverte) | L5 mesure T50 puis L1 part M3-a | depuis a/train37-1113 | REÇU | docs/t50/MESURE.md ; L1 à 09:05Z | 10:30Z | — |
+| M3.allumage37 (neuve) | L4 plan d'allumage 37 | m3/allumage-37-1113 | REÇU | LOTS-37.json + CLASSE-C.md | 09:45Z | — |
+| — | AU TRAIN 37 (montés) | — | AU TRAIN | T19, W1-37, W9, W11, T33, T34, T35, T39, T45*, T46, L08, L09, L10, 431320 (*T45 sous condition assets) | gel 08:45Z | — |
+
+L04b express LN papier : ALLUMÉ en prod 07:54:50Z (FERMÉ, contrôle erreurs 08:10Z). T36 W2 : part au 38 (M1 …qydc).
