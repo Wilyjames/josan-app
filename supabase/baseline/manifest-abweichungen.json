@@ -849,6 +849,10 @@
     ],
     "20261112431410": [
       "koerper:verlauf_lohn_maske_anwenden()"
+    ],
+    "20261112431260": [
+      "funktion:team_fahrzeuge_lesen()",
+      "koerper:team_fahrzeuge_lesen()"
     ]
   },
   "jamais": {

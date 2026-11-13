@@ -430,6 +430,15 @@
   },
   {
    "quelle": "read_from",
+   "cle": "fuhrpark:team_sicht",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/fuhrpark-team-sicht.md",
+   "migration": "20261112431260_m2_fzteam_team_fahrzeuge_lesen.sql"
+  },
+  {
+   "quelle": "read_from",
    "cle": "glocke:team_alle",
    "prod": null,
    "staging": null,
