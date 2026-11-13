@@ -16,6 +16,8 @@
 //   §3.4 l'état appartient à l'objet ; le Postfach le lit, ne l'écrit pas.
 // ============================================================
 
+import { berlinTag } from "../../lib/dates.js";
+
 export const POSTFACH_STAND = Object.freeze({ NEU: "neu", IN_ARBEIT: "in_arbeit", ERLEDIGT: "erledigt" });
 export const DRINGLICHKEIT = Object.freeze({ UEBERFAELLIG: "ueberfaellig", HEUTE: "heute", WOCHE: "diese_woche", SPAETER: "spaeter", OHNE: "ohne_frist" });
 export const DRINGLICHKEIT_WORT = Object.freeze({
@@ -24,6 +26,9 @@ export const DRINGLICHKEIT_WORT = Object.freeze({
 const RANG = { ueberfaellig: 0, heute: 1, diese_woche: 2, spaeter: 3, ohne_frist: 4 };
 
 const tag = (x) => (/^\d{4}-\d{2}-\d{2}/.test(String(x || "")) ? String(x).slice(0, 10) : null);
+// FAUTE-A2-partiels-15 (audit 13.11) : un horodatage (« …T…Z ») se range au jour de BERLIN, comme toute la maison
+// (dates.js berlinTag) ; un dépôt du 01.11 à 00:30 à Berlin n'est pas d'octobre. Une date seule reste telle quelle.
+const ortsTag = (x) => (/^\d{4}-\d{2}-\d{2}T/.test(String(x || "")) ? (berlinTag(String(x)) || tag(x)) : tag(x));
 const plusTage = (iso, n) => { const d = new Date(iso + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 
 /** Une source qui a répondu. */
@@ -71,7 +76,7 @@ export function postfach(quellen = [], { heuteIso = "" } = {}) {
       || String(b.datum || "").localeCompare(String(a.datum || "")));
   const jeMonat = new Map();
   for (const e of alle) {
-    const m = (tag(e.datum) || "").slice(0, 7) || "ohne Datum";
+    const m = (ortsTag(e.datum) || "").slice(0, 7) || "ohne Datum";
     if (!jeMonat.has(m)) jeMonat.set(m, []);
     jeMonat.get(m).push(e);
   }
