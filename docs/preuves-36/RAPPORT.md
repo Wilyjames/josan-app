@@ -88,3 +88,34 @@ Note : un premier essai p015 est tombé sur ENOSPC (disque plein, mes arbres de 
 |---|---|---|---|
 | passe-a : 17 fichiers, 258 tests (dont ziele-44-browser) | VERT | 0 | 72 (google) |
 ziele-44-browser revient VERT après le revert de W9 : la cause est confirmée.
+
+## RENDU FINAL — tête GELÉE @099cb681ad
+
+| banc | tête | vert/rouge | N | R |
+|---|---|---|---|---|
+| agenten-11-09-rezepte-dokumentation | @099cb681ad | VERT | 0 | (lot) |
+| design.scroll-ueberall | @099cb681ad | VERT | 0 | (lot) |
+| p030-5 (lupe-doppeltipp-telefon + suche-name-zuerst) | @099cb681ad | VERT | 0 | (lot) |
+| hotfix4-signatur-pad-layout, v10.ladewache | @099cb681ad | VERT | 0 | (lot) |
+| audit-lib : k4-chunk-plan, lauf4/ecran-p5, p067-gf-team-browser, v10.be-monat-schirm-verloren | @099cb681ad | VERT | 0 | (lot) |
+| smart-ki : lauf4/ecran-befehle, v10.be-recettes-310, smart-ziele44/ziele-44-browser | @099cb681ad | VERT (ziele-44 vert après revert W9) | 0 | (lot) |
+| MaPlan NAV (6 jouables sur 9 changés) : seitenleiste-verteilt, p027-team-einsatzleiter, p053-doppeltipp, p067-gf-team, ziele-44, be-semoirs-onglets-310 | @099cb681ad | VERT | 0 | (lot) |
+| p015 ×2 (version du 36 ; ba-02 non monté) | @099cb681ad | VERT | 0 | (lot) |
+| LOT ci-dessus : 19 fichiers, 262 tests | @099cb681ad | VERT | 0 | 219 |
+| LnDossier lauf4/ecran-schritte (30 tests) | @099cb681ad | VERT | 0 | 0 |
+| oeil-sol-propre-port-libre | @099cb681ad | ROUGE | 0 | 0 |
+| W11 sticky-peinture | @099cb681ad + outils @307c3bc25b | ROUGE | 0 | 0 |
+| W11 ma-remesure | @099cb681ad + outils @307c3bc25b | ROUGE | 0 | 0 |
+| rechte-rt (rechte-rt-sitzung + 7 voisins) | a/rechte-rt-session-lib-1112 @f43b9a23ed (PAS dans le 36) | VERT 44/44 | 0 | 0 |
+| rechte-rt preuve navigateur removeChannel | — | ABSENTE (aucun fichier, décision M2) | — | — |
+| W9 banc-contraste.nav | — | SANS OBJET (W9 sorti) | — | — |
+| W1 vitesse navigateur | — | SORTI du 36 (rouge einsatzleiter verlauf_seite ×2) | 0 | 0 |
+| NON JOUÉS, npx interne (décision M2 (a)) : parcours-075/antraege-qm-browser, preuves-1111/p024, rev-dispoteam p057, preuves-1111/p057, zero-pr tl-c-01, tl-c-02-03, u-app3 gf-l-04-schalter | — | NON JOUÉ | — | — |
+
+Causes des rouges (une ligne chacune) :
+- oeil-sol-propre : npm run build refusé sans VITE_SUPABASE_*_STAGING, que le piège retire. Environnement, pas l'app (voie (a) de M1).
+- sticky-peinture : M3_MID non fourni ; maMid() lève, la page MA n'est jamais ouverte (« weltPruefen non appelé »). Demandé à css-finir (…mes6), sans réponse.
+- ma-remesure : même cause, « M3_MID manquant ».
+Liste des 21 NAV MaPlan : jamais reçue d'A.chef-uniques (…ziy9) ; j'ai joué les 9 changés que tu m'as donnés.
+Déclarations : 4 bancs à npx interne joués sans le vouloir avant le balayage (N 0, non retenus) ; un essai p015 tombé sur disque plein, rejoué vert.
+Rapport complet : branche m2/preuves-36-1112, docs/preuves-36/RAPPORT.md.
