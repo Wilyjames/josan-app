@@ -64,7 +64,8 @@ l'index des 15 : ils restent ouverts aux 15 (voir « Train 38 »).
   (ligne invisible), le client relit la part.
 
 ## Avant la pose (A.mig …4y2h)
-- 431440 posée. Sinon la migration lève une EXCEPTION et rien n'est posé.
+- 431440 posée. Sinon la migration écrit la NOTICE « FILEINDEX-DISPO : 20261113431440 (A2') absente … » et ne greffe rien,
+  ne change aucune spec (les 4 fonctions neuves, révoquées, restent inertes) : à chercher dans le journal de pose.
 - Prod, lecture seule : `select md5(prosrc), prosrc like E'%\r%' from pg_proc where oid = 'public.app_state_lesbar(text)'::regprocedure;`
   → attendu `4da4a53efbac1b38b5efa89357b648a8 | f` (corps après 431440). Sinon : NE PAS POSER, prévenir A.mig.
 - Les deux autres corps greffés, lecture seule, même requête : `app_state_schreibbar(text)` attendu `3bd9779b3e974f9655ffb16e113e8f09 | f`,
@@ -73,8 +74,8 @@ l'index des 15 : ils restent ouverts aux 15 (voir « Train 38 »).
   `app_state_ma_projektion` 4b91b47ac2c2c1fb2c60cde59ad9bf19 ; déclencheurs d'app_state : inchangés (95 après 431440).
 - Essai PG16 16.15 (chaîne complète ee18 + 431440, emit-pg16 d'A.mig) : posée DEUX fois, mêmes corps ; anon → 42501 sur les
   4 fonctions (appel réel). Script d'essai au format A.mig : bus travail/M1.ba-24/t432350.sql.
-- Trois greffes à motif unique (`app_state_lesbar`, `app_state_ma_projektion`, `app_state_schreibbar`) : motif absent ou en
-  double, ou corps en CRLF → EXCEPTION, rien de posé. Rejouable (marque `/* 20261113432350 */`).
+- Trois greffes à motif unique (`app_state_lesbar`, `app_state_ma_projektion`, `app_state_schreibbar`) : motif en double ou
+  corps en CRLF → EXCEPTION, rien de posé ; motif absent → NOTICE, rien greffé (la spec ne change que si les trois greffes sont là). Rejouable (marque `/* 20261113432350 */`).
 - Aucune table, aucun déclencheur (les déclencheurs d'app_state ne changent pas), aucune donnée touchée, aucun DELETE.
 
 ## Allumer
@@ -100,5 +101,5 @@ state:baustellenfotos, state:dokumente, chat:konv:*, LN, Belege (kraftstoff), Un
 déclarée ; ② EIN : ligne cachée aux 15, part = ids lisibles, fuite d'aujourd'hui (AU, paie, médical), MA inchangé, droit
 d'écrire inchangé ; ③ écriture par la différence (ajout, retrait d'un id vu, id caché gardé, mêmes écrivains, écriture directe
 sans effet) ; ④ avec WAISE EIN ; retour AUS ; ⑤ anon et authenticated → 42501 sur les 4 fonctions (appel réel) ; ⑥ greffes
-uniques, sans \r, ordre WAISE → 432350 → AUS-06, md5 d'avant, rejouée = mêmes corps, sans 431440 → EXCEPTION ;
+uniques, sans \r, ordre WAISE → 432350 → AUS-06, md5 d'avant, rejouée = mêmes corps, sans 431440 → rien greffé ;
 ⑦ ETAT-CIBLE ; ⑧ coût (610 entrées).

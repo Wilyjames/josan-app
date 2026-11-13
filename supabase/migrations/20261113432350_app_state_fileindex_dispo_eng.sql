@@ -51,9 +51,13 @@
 -- Le client ne fait pas cet appel tant que la ligne est lisible (kvEigen.js l.10-13).
 --
 -- GARDES : 431440 doit être posée (app_state_datei_waise_urteil et sa greffe dans
--- app_state_lesbar), sinon EXCEPTION. Trois greffes : app_state_lesbar, app_state_ma_projektion,
--- app_state_schreibbar. Chaque greffe : motif sur UNE ligne, compté
--- exactement une fois, sinon EXCEPTION ; corps avec \r → EXCEPTION (aucun \r greffé).
+-- app_state_lesbar) ; sinon NOTICE et RIEN n'est greffé ni changé (les fonctions neuves,
+-- révoquées, restent inertes) — comme AUS-06 et A2' dans les mondes de banc partiels.
+-- Trois greffes : app_state_lesbar, app_state_ma_projektion, app_state_schreibbar. Chaque
+-- motif tient sur UNE ligne : absent → NOTICE, rien greffé ; présent plus d'une fois →
+-- EXCEPTION ; corps avec \r → EXCEPTION (aucun \r greffé). La spec ne change que si les
+-- trois greffes sont en place.
+
 -- md5(prosrc) de app_state_lesbar attendu AVANT : 4da4a53efbac1b38b5efa89357b648a8 (après 431440).
 -- REJOUABLE : oui (marques /* 20261113432350 */ ; create or replace ; spec posée par ||).
 -- Aucune table, aucune donnée métier, aucun DELETE.
@@ -66,12 +70,12 @@
 -- Bancs : src/__tests__/ba24-fileindex-dispo/fileindex-dispo-pglite.test.js (rouge avec FDI_ROT=1).
 -- =============================================================================
 
--- garde : 431440 posée ---------------------------------------------------------
+-- garde : 431440 posée (sinon : NOTICE, aucune greffe, aucune spec — les fonctions neuves restent inertes) ----
 do $do$
 begin
   if to_regprocedure('public.app_state_datei_waise_urteil(text)') is null
      or position('/* WAISE 13.11 */' in coalesce(pg_get_functiondef(to_regprocedure('public.app_state_lesbar(text)')), '')) = 0 then
-    raise exception 'FILEINDEX-DISPO : 20261113431440 (A2'') doit être posée avant 20261113432350';
+    raise notice 'FILEINDEX-DISPO : 20261113431440 (A2'') absente de ce monde — rien greffé, spec inchangée (la lecture et l''écriture ne changent pas)';
   end if;
 end
 $do$;
@@ -196,8 +200,16 @@ declare
   v_neu  text := '    when ''fileindex_dispo'' then public.app_state_fileindex_dispo_sicht(p_key, p_wert)   -- 20261113432350' || chr(10) || '    else null end;';
 begin
   if position('20261113432350' in v_def) > 0 then return; end if;   -- rejouable
+  if to_regprocedure('public.app_state_datei_waise_urteil(text)') is null
+     or position('/* WAISE 13.11 */' in coalesce(pg_get_functiondef(to_regprocedure('public.app_state_lesbar(text)')), '')) = 0 then
+    return;   -- 431440 absente : NOTICE de la garde
+  end if;
   if position(chr(13) in v_def) > 0 then
     raise exception 'FILEINDEX-DISPO : app_state_ma_projektion porte des \r, greffe refusée';
+  end if;
+  if (length(v_def) - length(replace(v_def, v_alt, ''))) / length(v_alt) = 0 then
+    raise notice 'FILEINDEX-DISPO : motif de app_state_ma_projektion absent de ce monde, rien greffé';
+    return;
   end if;
   if (length(v_def) - length(replace(v_def, v_alt, ''))) / length(v_alt) <> 1 then
     raise exception 'FILEINDEX-DISPO : motif de app_state_ma_projektion trouvé % fois (attendu 1)',
@@ -217,10 +229,18 @@ declare
   v_n    int;
 begin
   if position('/* 20261113432350 */' in v_def) > 0 then return; end if;   -- rejouable
+  if to_regprocedure('public.app_state_datei_waise_urteil(text)') is null
+     or position('/* WAISE 13.11 */' in coalesce(pg_get_functiondef(to_regprocedure('public.app_state_lesbar(text)')), '')) = 0 then
+    return;   -- 431440 absente : NOTICE de la garde
+  end if;
   if position(chr(13) in v_def) > 0 then
     raise exception 'FILEINDEX-DISPO : app_state_lesbar porte des \r, greffe refusée';
   end if;
   v_n := (length(v_def) - length(replace(v_def, v_alt, ''))) / length(v_alt);
+  if v_n = 0 then
+    raise notice 'FILEINDEX-DISPO : motif AUS-06 absent de app_state_lesbar dans ce monde, rien greffé';
+    return;
+  end if;
   if v_n <> 1 then
     raise exception 'FILEINDEX-DISPO : motif AUS-06 de app_state_lesbar trouvé % fois (attendu 1)', v_n;
   end if;
@@ -239,13 +259,18 @@ declare
   v_n    int;
 begin
   if position('/* 20261113432350 */' in v_def) > 0 then return; end if;   -- rejouable
+  if to_regprocedure('public.app_state_datei_waise_urteil(text)') is null
+     or position('/* WAISE 13.11 */' in coalesce(pg_get_functiondef(to_regprocedure('public.app_state_lesbar(text)')), '')) = 0 then
+    return;   -- 431440 absente : NOTICE de la garde
+  end if;
   if position(chr(13) in v_def) > 0 then
     raise exception 'FILEINDEX-DISPO : app_state_schreibbar porte des \r, greffe refusée';
   end if;
-  if position('v_u  boolean;' in v_def) = 0 then
-    raise exception 'FILEINDEX-DISPO : app_state_schreibbar sans variable v_u boolean, greffe refusée';
-  end if;
   v_n := (length(v_def) - length(replace(v_def, v_alt, ''))) / length(v_alt);
+  if v_n = 0 or position('v_u  boolean;' in v_def) = 0 then
+    raise notice 'FILEINDEX-DISPO : motif de tête de app_state_schreibbar absent de ce monde, rien greffé';
+    return;
+  end if;
   if v_n <> 1 then
     raise exception 'FILEINDEX-DISPO : motif de tête de app_state_schreibbar trouvé % fois (attendu 1)', v_n;
   end if;
@@ -254,15 +279,22 @@ end
 $do$;
 
 -- ⑥ la part « dispo » de state:fileindex ----------------------------------------
+-- Seulement si les TROIS greffes sont en place (sinon NOTICE : une part sans ligne cachée ne servirait à rien).
 do $do$
 begin
+  if position('/* 20261113432350 */' in pg_get_functiondef('public.app_state_lesbar(text)'::regprocedure)) = 0
+     or position('/* 20261113432350 */' in pg_get_functiondef('public.app_state_schreibbar(text)'::regprocedure)) = 0
+     or position('20261113432350' in pg_get_functiondef('public.app_state_ma_projektion(text, text, jsonb)'::regprocedure)) = 0 then
+    raise notice 'FILEINDEX-DISPO : greffes absentes dans ce monde, spec de state:fileindex inchangée';
+    return;
+  end if;
   if not exists (select 1 from public.app_state_eigen_spec where grundschluessel = 'state:fileindex') then
     raise exception 'FILEINDEX-DISPO : app_state_eigen_spec sans ligne state:fileindex (20261108100300 attendue)';
   end if;
+  update public.app_state_eigen_spec
+     set spec = spec || '{"dispo": {"projektor": "fileindex_dispo"}}'::jsonb,
+         notiz = case when notiz like '%20261113432350%' then notiz
+                      else coalesce(notiz, '') || ' · FILEINDEX-DISPO 13.11.2026 (20261113432350) : Dispo = les pièces qu''elle peut ouvrir, sous read_from app_state.fileindex_dispo_eng.' end
+   where grundschluessel = 'state:fileindex';
 end
 $do$;
-update public.app_state_eigen_spec
-   set spec = spec || '{"dispo": {"projektor": "fileindex_dispo"}}'::jsonb,
-       notiz = case when notiz like '%20261113432350%' then notiz
-                    else coalesce(notiz, '') || ' · FILEINDEX-DISPO 13.11.2026 (20261113432350) : Dispo = les pièces qu''elle peut ouvrir, sous read_from app_state.fileindex_dispo_eng.' end
- where grundschluessel = 'state:fileindex';

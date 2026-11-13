@@ -849,6 +849,18 @@
     ],
     "20261112431410": [
       "koerper:verlauf_lohn_maske_anwenden()"
+    ],
+    "20261113432350": [
+      "funktion:app_state_fileindex_dispo_an()",
+      "funktion:app_state_fileindex_dispo_schreib_urteil(p_key text)",
+      "funktion:app_state_fileindex_dispo_sicht(p_key text, p_wert jsonb)",
+      "funktion:app_state_fileindex_dispo_urteil(p_key text)",
+      "koerper:app_state_fileindex_dispo_an()",
+      "koerper:app_state_fileindex_dispo_schreib_urteil(p_key text)",
+      "koerper:app_state_fileindex_dispo_sicht(p_key text, p_wert jsonb)",
+      "koerper:app_state_fileindex_dispo_urteil(p_key text)",
+      "koerper:app_state_ma_projektion(p_art text, p_key text, p_wert jsonb)",
+      "koerper:app_state_schreibbar(p_key text)"
     ]
   },
   "jamais": {

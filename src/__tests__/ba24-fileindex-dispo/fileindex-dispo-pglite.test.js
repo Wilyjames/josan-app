@@ -12,7 +12,7 @@
 //      écrivains qu'en AUS (sans droit : 42501, ligne intacte) ;
 //   ④ EIN + WAISE (431440) EIN : l'orphelin sort de l'index des profils qui ne le lisent plus ;
 //   ⑤ anon et authenticated → 42501 sur les 3 fonctions neuves (appel réel) ;
-//   ⑥ greffes : marque unique, migration rejouée = mêmes corps ; garde : sans 431440 → EXCEPTION ; md5 d'avant ;
+//   ⑥ greffes : marque unique, migration rejouée = mêmes corps ; garde : sans 431440 → rien greffé ; md5 d'avant ;
 //   ⑦ ETAT-CIBLE ; ⑧ coût (600 ids).
 //  Rouge : FDI_ROT=1 → le monde « mit » est construit SANS la migration : ② et ③ tombent (fuite d'aujourd'hui).
 //  DONNÉES INVENTÉES.
@@ -282,15 +282,14 @@ describe("FILEINDEX-DISPO ⑥ greffes et garde", () => {
       JSON.stringify((await mit.query("select spec from public.app_state_eigen_spec where grundschluessel = $1", [KEY])).rows[0].spec)];
     expect(apres).toEqual(avant);
   });
-  it("sans 431440 : EXCEPTION, rien de posé", async () => {
+  it("sans 431440 : NOTICE, rien greffé, spec inchangée (monde de banc partiel, comme AUS-06 et A2')", async () => {
     const db = await basisAufbauen({ ohne: [WAISE, MIG] });
-    const avant = await md5src(db, "app_state_lesbar(text)");
-    await db.exec("begin");
-    const c = await code(db.exec(MIG_SQL));
-    await db.exec("rollback");
-    expect(c).not.toBe("ok");
-    expect(await md5src(db, "app_state_lesbar(text)")).toBe(avant);
-    expect((await db.query("select to_regprocedure('public.app_state_fileindex_dispo_an()') f")).rows[0].f).toBeNull();
+    const corps = async () => [await md5src(db, "app_state_lesbar(text)"), await md5src(db, "app_state_ma_projektion(text,text,jsonb)"),
+      await md5src(db, "app_state_schreibbar(text)"),
+      JSON.stringify((await db.query("select spec from public.app_state_eigen_spec where grundschluessel = $1", [KEY])).rows[0].spec)];
+    const avant = await corps();
+    expect(await code(db.exec(MIG_SQL))).toBe("ok");
+    expect(await corps()).toEqual(avant);
   }, 600000);
 });
 
