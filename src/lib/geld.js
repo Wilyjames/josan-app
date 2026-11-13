@@ -286,7 +286,7 @@ export function buildGeld(data,fin,opts){
   const rnProp={};
   data.weeks.forEach((w)=>{let we=null;w.blocks.forEach((b,bi)=>{const rn=clean(b.rechnr||"");if(!rn)return;   // statistik P1 (10.11.2026) : les Einsätze de la semaine se déplient UNE fois, plus une fois par Kasten numéroté
     (we||(we=weekEinsaetze(w))).filter(e=>e.block===bi&&e.wirk.zaehlt).forEach(e=>{if(e.anr)rnProp[e.baustelle+"|"+e.anr]=rn;});});});
-  const schichtNr=O.schichtRechnung||null;const schichtWeitere=(schichtNr&&schichtNr[Symbol.for("josan.erloes.weitereNr")])||null;const weitereOf=schichtWeitere?(e)=>schichtWeitere[e.weekTag+"|"+e.block+"|"+e.tag]||null:null;const rnOf=(e)=>{   /* HOTFIX 13.11 (propriétaire) : PLUSIEURS factures par Schicht — les numéros après le premier (erloesSchicht.js#schichtRechnungKarte, interrupteur rechnung.register_v5) indexent aussi l'Einsatz ; chaque facture se répartit UNE fois sur toutes ses Schichten */const b=data.weeks[e.wi]&&data.weeks[e.wi].blocks[e.block];const sn=schichtNr&&clean(schichtNr[e.weekTag+"|"+e.block+"|"+e.tag]||"");if(sn)return sn;   // QCM A1 (K1-ERLOES) : la Nr. posée sur la SCHICHT (`<weekTag>|<bi>|<d>`, modules/ln/erloesSchicht.js) passe devant celle du Kasten
+  const schichtNr=O.schichtRechnung||null;const wd=schichtNr&&Object.getOwnPropertyDescriptor(schichtNr,Symbol.for("josan.erloes.weitereNr"));const schichtWeitere=(wd&&wd.value)||null;const weitereOf=schichtWeitere?(e)=>schichtWeitere[e.weekTag+"|"+e.block+"|"+e.tag]||null:null;const rnOf=(e)=>{   /* HOTFIX 13.11 (propriétaire) : PLUSIEURS factures par Schicht — les numéros après le premier (erloesSchicht.js#schichtRechnungKarte, interrupteur rechnung.register_v5) indexent aussi l'Einsatz ; chaque facture se répartit UNE fois sur toutes ses Schichten */const b=data.weeks[e.wi]&&data.weeks[e.wi].blocks[e.block];const sn=schichtNr&&clean(schichtNr[e.weekTag+"|"+e.block+"|"+e.tag]||"");if(sn)return sn;   // QCM A1 (K1-ERLOES) : la Nr. posée sur la SCHICHT (`<weekTag>|<bi>|<d>`, modules/ln/erloesSchicht.js) passe devant celle du Kasten
     const own=clean((b&&b.rechnr)||"");return own||rnProp[e.baustelle+"|"+e.anr]||"";};
   // ------------------------------------------------------------
   //  12.08 — UNE ALARME QUI CRIE 324 NE DIT PLUS RIEN.
@@ -684,7 +684,7 @@ export function kostenmodellRechnen(F,pe,mode){
     zeilen.push({...km,soll});});
   return{kmBy,zeilen};}
 /** statistik P1 (10.11.2026) — l'index des Einsätze retenus, pour le rapprochement des factures.
- *  Chaque liste garde l'ORDRE de `valid` : `nr.get(x)` ≡ `valid.filter(e=>rnOf(e)===x)`, `bst.get(x)` ≡
+ *  Chaque liste garde l'ORDRE de `valid` : `nr.get(x)` ≡ `valid.filter(e=>rnOf(e)===x)` (avec `weitereOf` : ou x parmi ses numéros en plus, hotfix 13.11), `bst.get(x)` ≡
  *  `valid.filter(e=>e.baustelle===x)`, `bstN.get(x)` ≡ `valid.filter(e=>nrmBst(e.baustelle)===x)`,
  *  `mitAnr(set)` ≡ `valid.filter(e=>e.anr&&set.has(clean(e.anr)))` (banc de parité : statistik-p1). */
 export function einsatzIndex(valid,rnOf,weitereOf=null){
