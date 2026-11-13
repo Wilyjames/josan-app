@@ -12,7 +12,7 @@ Ordre : M4 …knqu (transfert, vague 1) ; règle …j60a : le clone attend le PA
 | 5 | M1.a2-ma | session_013TyqLE5XdJocH4h32qgttN | m1/a2-ma-fix-1113 | 20:19Z | 20:30Z @83b62c0d26 | 20:46Z @83b62c0d26 | ACTIF (a repris) ; origine À ARCHIVER (dit à M4 20:50Z) |
 | 6 | M2.s-droits37 | session_013TyqLEQCXJoHNh3C4ysApw | m2/s-koord-d3-39-1113 | 20:20Z | 20:30Z @5b5c6d0fff | 20:51Z @09ecccdb5d | ACTIF (a repris) ; origine À ARCHIVER (dit à M4 21:02Z) |
 | 7 | M2.s-noms37 | session_013TyqLEpNachM38BMFSsE5t | m2/lot-j-39-1113 | 20:22Z | 20:32Z @cbc4410971 | 20:46Z @cbc4410971 | ACTIF (a repris) ; origine À ARCHIVER (dit à M4 20:50Z) |
-| 8 | M1.a3-sql | session_013TyqLJqiJsFRgsnjRogfHF | m1/e7-qcm-1113 | 20:23Z | 20:33Z @8178a1e9c5 | | attend le PASSÉ |
+| 8 | M1.a3-sql | session_013TyqLJqiJsFRgsnjRogfHF | m1/e7-qcm-1113 | 20:23Z | 20:33Z @8178a1e9c5 | ~21:10Z @e55d82a40e | ACTIF (REPRIS 21:13Z) ; origine À ARCHIVER (dit à M4 21:21Z) |
 | 9 | M2.s-maplan37 | session_013TyqLJdEiYUGUnTcVft7wf | m2/s-maplan37-torwache-1113 | 20:23Z | 20:32Z @c2d87c0e97 | 20:33Z @c2d87c0e97 | ACTIF (a repris) ; origine À ARCHIVER (dit à M4 20:36Z) |
 | 10 | M1.ba-18 | session_013TyqLGVRcZ44mDvNfGnED1 | m1/ba-18-d7-d9-1113 | 20:24Z | 20:34Z @fce614a889 | 20:51Z @8a927ca6e4 | ACTIF (a repris) ; origine À ARCHIVER (dit à M4 21:02Z) |
 | 11 | M1.ba-22 | session_013TyqLHmwKFfEv4C7mxPm9X | m1/ba-22-d5-39-1113 | 20:26Z | 20:34Z @8298fc304c | 20:46Z @344f7ef721 | ACTIF (a repris) ; origine À ARCHIVER (dit à M4 20:50Z) |
@@ -31,4 +31,4 @@ Ordre : M4 …knqu (transfert, vague 1) ; règle …j60a : le clone attend le PA
 - 20:50Z : chef-serveur-2, s-wagons37b, ba-22, a2-ma, s-noms37, chef-37 → « À ARCHIVER » écrit à M4.
 - 21:02Z : ba-18, s-droits37, a2-durch → « À ARCHIVER » écrit à M4.
 - 21:04Z, M4 : 13 origines ARCHIVÉES chez lui (chef-37, chef-serveur-2, s-wagons37b, ba-22, a2-ma, s-noms37, allumage, ba-18, s-droits37, a2-durch, r-paie-39, liaison-m3, s-maplan37) + a3-lib (PASSÉ à a3-sql).
-(14 CLONE PRÊT sur 14 ; 13 PASSÉ ; reste à passer : a3-sql ; à cloner : a2-droits, quand une place se libère)
+(14 clones ACTIFS sur 14 à 21:13Z ; à cloner : a2-droits, quand une place se libère)

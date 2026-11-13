@@ -14,7 +14,7 @@ perf index @af47370afa, plan-update @05751add35, crédit de connexion @f8f6b0823
 | tank + 432670 | @d27ae22d8b | bouton désactivé qui doit avoir l'air fermé (M4) ; BON ; nav 284 ; merge de 46b5 |
 | arbzg-schalter + 432680 | @190919a84c | BON (suite en 8 morceaux) ; merge de 46b5 ; jetons : donnés a posteriori (20:45Z) |
 | Planungsassistent | @62f8420556 (+ banc @79da8254b4) | nav37b joue le banc ; captures ; merge de 46b5 |
-| rech v5 | @0963a84c22 | BON reçu 21:04Z (3823/3826, 0 rouge neuf) sur 4c2d ; nav + contrôle visuel demandés à nav37b (…fh6b) ; merge de 46b5 |
+| rech v5 | @3a77d3a84e (banc de rendu posé 21:18Z : 13 écrans × 390/1440 × clair/sombre × AUS/EIN ; code d'écran identique) | BON reçu 21:04Z sur 0963 (3823/3826, 0 rouge neuf) ; nav37b doit jouer le banc de rendu + le banc nav ; merge de 46b5 |
 | quelle-dokumente strict | @849783e1d7 | verdict nav ; merge de 46b5 |
 | ausgabe-art | @0bf6d3de2c | BON ; nav ; merge de 46b5 |
 | crédit, suite (filtres Datencenter 390) | @30320782dc | verdict nav |
