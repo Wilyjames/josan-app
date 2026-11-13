@@ -78,3 +78,11 @@ STAGING SEUL. Rien ne part en prod sans la décision du propriétaire (« un ret
 - `smart.kein_modell` : coupe le KI pour 16 profils (CH13).
 - `chat:tabellen_schutz` : la fiche demande d'abord si une modération bureau est voulue.
 - `werksreset.nur_sonderrecht` : la fiche dit « à trancher ».
+
+## Gestes quotidiens (relecture du 13.11 05:33Z, rôles tirés de supabase/baseline/rollenrechte-produktion.json)
+Base : DECISIONS 05:05Z (le propriétaire : « tranche selon ta proposition ») et M1 05:29Z (C en prod un lot à la fois, dans l'ordre C1, C3, C4, C5, C2 ; C6 bloqué ; kein_modell NON).
+- **À sortir** : `plan:treffpunkt_nur_uk_kraft` (C4). Einsatzleitung et Teamleiter perdent la modification du Treffpunkt. C'est un geste de planification courant, et aucune porte serveur n'offre d'autre chemin.
+- **Lecture d'abord** : `ln_einreichen_streng` (C1). `select count(*) from public.event_log e where e.aktion = 'rpc.ln_einreichen' and e.am > now() - interval '60 days'`. Si le compte est > 0, la clé sort.
+- **Lecture d'abord** : `stunden_ohne_plan_write` (C4). Rôles avec `plan.write` sans `plan.anlegen` : fuhrpark, kraftstoff, ln_manager, materialwirtschaft. Ils perdent la voie REST des 6 clés d'heures ; ln_manager garde `wa`.
+- **Lecture d'abord** : `verlauf_richtigstellung_recht` (C3). `select rolle, count(*) from public.event_log where quelle_key='verlauf' and aktion='eintrag_richtiggestellt' group by 1`.
+- **Un autre chemin existe** : `planung:arbzg_streng` et `josan.arbzg_tor` (exception par `sonder.arbzg_ausnahme`, chefin, avec motif) ; `kraftstoff:motiv_pflicht` (choisir un motif dans la liste).
