@@ -23,7 +23,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 15 | M2.nav37c | 3 | M1.ba-21 (…ugto) | 2fc7d0d5d7 (…rdlk) | 65 | 71f44ff2 | travail/nav37/listes/t05.txt | **FAIT 05:42Z**
 | 16 | M2.nav37 | 3 | M1.ba-21 (…ugto) | 7b5ec4de38 (…rdlk) | 67 | e91a8d9e | travail/nav37/listes/t09.txt |
 | 17 | M2.nav37b | 3 | M2.a2-modules (…aexq) | a84ff0137c | 48 | 30518ba7 | travail/nav37/listes/a2mod.txt |
-| 18 | M2.nav37c | 3 | M1.ba-23 T51 v2 (…24pu, remplace yayx) | 07f3065b64 | 281 | 37a4447e | travail/nav37/listes/t51.txt (rouge connu : comparer le MESSAGE à ee18) |
+| 18 | M2.nav37c | 3 | M1.ba-23 T51 v2 (…24pu, remplace yayx) | 07f3065b64 | 281 | 37a4447e | travail/nav37/listes/t51.txt (rouge connu : comparer le MESSAGE à ee18) | **FAIT 06:25Z**
 | 19 | M2.nav37 | 3 | M2.s-secu37 (…ufyd) | 28120c988c | 49 | ee977f56 | travail/nav37/listes/t24.txt |
 | 20 | M2.nav37b | 3 | M2.s-droits37 (…kdr5 + …0sua) | 6a9f4dd36f | 244 (238 + 7, 1 en double) | bdf56181 | travail/nav37/listes/droits.txt |
 | 21 | M2.nav37c | 3 | M2.a2-droits (…qacn) | 9995e282a6 | 21 | e3840871 | travail/nav37/listes/a2droits.txt | **FAIT 05:49Z**
