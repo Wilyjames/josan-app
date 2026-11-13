@@ -3174,10 +3174,6 @@ export function auditIdFrei(liste, id) {
 //  Ajouté en fin de module : les lignes du haut sont citées par numéro (lauf4/liens ⑦, preuve gf-c-12).
 // ============================================================
 export const ADRESSE_NUR_RECHT_SCHALTER = "stammdaten.adresse_nur_recht";
-// FAUTE-A2-droits-01 (13.11.2026) : le droit se juge sur le profil de la SESSION (celui de la cascade :
-// `drole` déclaré, sinon verlaufAkteur().drole — kaskadeRolle, l.130), comme les autres portes. Avant :
-// hatRecht(name) sans profil = profil AKTUELL de lib/rechte.js, que rien ne pose → refus pour TOUS sous EIN.
-// Aucun profil connu : pas de droit (l'adresse reste, comme sans le droit). Sous AUS : inchangé, mot pour mot.
 export function adresseNurRechtGesperrt({ karte = null, darf = null, drole = null } = {}) {
   let k = karte;
   if (!k) { try { k = readFromKarte(); } catch { k = {}; } }
@@ -3187,3 +3183,7 @@ export function adresseNurRechtGesperrt({ karte = null, darf = null, drole = nul
   return !recht;
 }
 import { readFromKarte } from "../data/backendFlag.js";   // L-REFUS-6 · W4 : import en bas — les lignes du haut sont citées par numéro
+// FAUTE-A2-droits-01 (13.11.2026) — adresseNurRechtGesperrt (l.3177, commentaire en fin de module : les lignes sont citées par numéro, lauf4/liens) : le droit se juge sur le profil de la SESSION (celui de la cascade :
+// `drole` déclaré, sinon verlaufAkteur().drole — kaskadeRolle, l.130), comme les autres portes. Avant :
+// hatRecht(name) sans profil = profil AKTUELL de lib/rechte.js, que rien ne pose → refus pour TOUS sous EIN.
+// Aucun profil connu : pas de droit (l'adresse reste, comme sans le droit). Sous AUS : inchangé, mot pour mot.
