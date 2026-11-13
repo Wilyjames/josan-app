@@ -17,7 +17,11 @@ const s = (r, d) => finde(r, "austritt-" + d).sonde || {};
 // ni compteurs. Une entrée du monde qui disparaît sous EIN reste rouge.
 const eintraege = (t) => new Set(String(t || "").split(/\d{2}\.\d{2}\.\d{4}, \d{2}:\d{2}/).slice(1)
   .map((x) => x.replace(/\b\d{1,2}:\d{2}\b/g, "HH:MM").replace(/#[0-9a-f]{6,}/g, "#ID").replace(/\bdok-[a-z0-9]+/g, "dok-ID")
-    .replace(/\b(FREITAG|MONTAG|DIENSTAG|MITTWOCH|DONNERSTAG|SAMSTAG|SONNTAG) · .*$/, "").trim()));
+    .replace(/\b(FREITAG|MONTAG|DIENSTAG|MITTWOCH|DONNERSTAG|SAMSTAG|SONNTAG) · .*$/, "").trim())
+  // v5 (nav37b …ks2w, DÉCLARÉ à M4) : hors comparaison, les seules lignes que l'app ÉCRIT pendant la session
+  // (« Ausgangsdokument erzeugt », auteur « Wochenplan (automatisch) ») : leur nombre dépend du moment de la mesure
+  // (TL : 4 sous AUS, 2 sous EIN ; QM et master : égales). La clé ne touche que les lignes avec Stundenlohn, jugées par la sonde.
+  .filter((x) => !/Wochenplan \(automatisch\)/.test(x)));
 
 describe("austritt_satz_maske : le monde porte la clé seule (et le masque écran des deux côtés)", () => {
   it("EIN : an ; AUS : absente ; lohnsatz_maske = an des deux côtés", () => {
