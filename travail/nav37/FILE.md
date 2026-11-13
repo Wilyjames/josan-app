@@ -37,7 +37,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 25 | M2.nav37 | 3 | M3.qmpost37 (…0lad) | 3767d5a0e4 (…igtp) | 65 | f4ce75fb | travail/nav37/listes/t35.txt | **FAIT 12:36Z**
 | 26 | M2.nav37b | 3 | M3.css37b T28 (…koto, remplace chsd/tfpo/k1qv) | c8d52e866e (…rfed) | 315 | 52cbff9c | travail/nav37/listes/t28.txt |
 | 27 | M2.nav37c | 3 | M3.metier37 (…jhvk) | 3ea5badb9f (…m4iw) | 41 | 6faadcf1 | travail/nav37/listes/t34.txt | **FAIT 06:28Z**
-| 28 | M2.nav37 | 3 | M3.qmpost37 (…v3rh) | 58f7132906 (…t5la) | 64 | 825a4404 | travail/nav37/listes/t39.txt | + GRIS : travail/nav37/listes/t39gris.txt (784, md5 1d539e05, …83zx) joué en passe 61
+| 28 | M2.nav37 | 3 | M3.qmpost37 (…v3rh) | 58f7132906 (…t5la) | 64 | 825a4404 | travail/nav37/listes/t39.txt | + GRIS : travail/nav37/listes/t39gris.txt (784, md5 1d539e05, …83zx) joué en passe 61 **FAIT 12:42Z**
 | 29 | M2.nav37b | 3 | M2.a2-durch (…k4gy) | d82e2d16c8 | 492 | 20cd5e8f | travail/nav37/listes/a2durch.txt |
 | 30 | M2.nav37c | 3 | M2.s-noms37 (…o1ex) | aaba581c00 | 246 | ea1a0159 | travail/nav37/listes/noms.txt | **FAIT 06:51Z**
 | 31 | M2.nav37 | 3 | M3.css37b T31 (…nwqw, remplace 51ma) | 18409895a9 | 340 | 897f711b | travail/nav37/listes/t31.txt |
