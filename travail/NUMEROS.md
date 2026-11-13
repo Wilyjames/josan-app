@@ -4,7 +4,7 @@
 | 20261112402100 | A.chef-lib (T21) | archivage d'une semaine de plan (déjà rendu) |
 | 20261112418401 | M1.ba-05 | H-MAT-VERLUST (express) |
 | 20261112418410 | M1.ba-12 | T04 Kraftstoff MA (règle state:fuelreq.anfragen sous AUS) |
-| 20261112418420 | M1.ba-01 | T03 Unterkunft signalement |
+| 20261112418420 | M1.ba-01 | T03 Unterkunft signalement | (RENUMÉROTÉ par A.mig 03:40Z → 20261113431450 pour le 37 ; 418420 libéré, jamais posé)
 | 20261112418430 | M1.ba-02 | conf2 (garde fine sous AUS AD-5) |
 | 20261112418440 → 418490 | M1 | réserve M1 (à prendre dans l'ordre, et à écrire ici) |
 | 20261112401800 | A.chef-lib (T18, A.t18) | sauvegardes : cron quotidien, export, rétention (attribué 07:44Z avant la réserve ; unique) |
@@ -84,3 +84,4 @@
 | 20261112431420 | M2.chef-serveur-2 | ketten une fois : dokumente_ketten_der_ids sous dokumente:ketten_filter_vorher=ein appelle dokumente_ma_wurzeln UNE fois (AUS = corps 431340 mot pour mot) — m2/ketten-einmal-vorher-1112 @729bd30a60 (fichier provisoire 431345 md5 e2f3056c, À RENOMMER) — APRÈS 431340 ; train 36 ; OUI A.mig 23:22Z ; koepfe 431390 devra repartir de ce corps |
 | 20261113431430 | M2.s-wagons37b | T40 voie (B) étape 6 : pg_cron 30 min + pg_net vers edge ks-schaetz-waechter, HMAC (secret en vault), seulement si read_from kraftstoff:alarm_server = an (AUS) — train 37 ; attribué par A.mig 03:34Z ; relecture A.mig avant fusion |
 | 20261113431440 | M2.s-lib37 | file:* sans référence → auteur + Admin/GF : app_state_datei_waise_urteil + greffe app_state_lese_rest_urteil/app_state_lesbar, AUS read_from app_state.datei_waise_eng — train 37 ; attribué par A.mig 03:34Z ; relecture A.mig |
+| 20261113431450 | M1.ba-18 (porteur t03) | T03 state:unterkunft_probleme, clé NEUVE, droits restreints dès la création (b) — corps de 418420 sous ce numéro, sans autre changement — train 37 ; attribué par A.mig 03:40Z ; relecture A.mig (diff contre 418420 = le nom seul + la restriction b) |
