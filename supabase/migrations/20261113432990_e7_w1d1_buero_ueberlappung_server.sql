@@ -113,3 +113,12 @@ create trigger trg_19b_app_state_buero_ueberlappung
   for each row
   when (new.key in ('state:buero', 'demo:state:buero'))
   execute function public.app_state_buero_ueberlappung();
+
+-- La sonde de dokumente_wache_probe suit les déclencheurs BEFORE UPDATE d'app_state (jumeau probe_trg_19*), comme 432270.
+do $do$
+begin
+  if to_regprocedure('public.dokumente_probe_wachen_angleichen()') is not null then
+    perform public.dokumente_probe_wachen_angleichen();
+  end if;
+end
+$do$;

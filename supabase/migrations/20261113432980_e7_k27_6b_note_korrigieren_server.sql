@@ -92,3 +92,12 @@ create trigger trg_19_app_state_notation_korrektur
 revoke all on function public.app_state_notation_korrektur_recht() from public, anon, authenticated;
 
 -- REVOKE déjà ci-dessus (public, anon, authenticated) : seul le déclencheur l'appelle.
+
+-- La sonde de dokumente_wache_probe suit les déclencheurs BEFORE UPDATE d'app_state (jumeau probe_trg_19*), comme 432270.
+do $do$
+begin
+  if to_regprocedure('public.dokumente_probe_wachen_angleichen()') is not null then
+    perform public.dokumente_probe_wachen_angleichen();
+  end if;
+end
+$do$;

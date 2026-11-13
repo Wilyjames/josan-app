@@ -642,6 +642,15 @@
   },
   {
    "quelle": "read_from",
+   "cle": "ma:schutz_kontoart",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/ma-schutz-kontoart.md",
+   "migration": "20261113433010_e7_k1_ma_schutz_kontoart.sql"
+  },
+  {
+   "quelle": "read_from",
    "cle": "material:miete_zeilen",
    "prod": null,
    "staging": null,
