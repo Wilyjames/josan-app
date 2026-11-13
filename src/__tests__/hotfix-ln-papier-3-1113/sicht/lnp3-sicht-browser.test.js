@@ -3,7 +3,8 @@
 //  Modèle : planungsassistent-sicht-browser (M3.css37b, m3/hotfix-planungsassistent-css-1113 @79da8254b4), même jugement.
 //  Matrice : ln:vorbereitet_nur_auf_wunsch AN et AUS × 1440 et 390 px × clair et sombre ; lnb, master, chefin.
 //  Écrans : 07 Leistungsnachweise (bouton « 🗂 LN selbst hochladen »), son dialogue Leistungszeitraum (AN seulement),
-//  Baustellen-Postfach. Sous AN, le dialogue dépose un PDF INVENTÉ et les pastilles ✓ sont comptées avant/après.
+//  Baustellen-Postfach. Sous AN, le dialogue dépose un PDF INVENTÉ et les pastilles ✓ sont comptées avant/après
+//  DANS la 1re box qui a encore une pastille « LN? » (nav37b …yx8x : la 1re box du monde était déjà toute ✓).
 //  Jugé : écran ouvert, thème, aucun bouton natif, rien de collé au bord d'une carte, focus visible, aucun débordement,
 //  0 sortie ; sous AUS le dialogue n'existe pas (prod mot pour mot). Captures pleine page dans $BANK_TMP/lnp3-bilder.
 //  Banc NAVIGATEUR : il ne se lance que par nav37/nav37b, sous le lanceur-piège. DONNÉES INVENTÉES (monde du banc).
@@ -51,7 +52,7 @@ for (const [an, b, d] of MATRIX) {
       it(`${nr} : ${dialog && !an ? "dialogue ABSENT sous AUS (prod)" : "ouvert, thème, rien de collé, aucun bouton natif, focus visible, aucun débordement"}, 0 sortie`, () => {
         const e = finde(R[`${schl(an)}-${b}-${d}`], nr);
         console.log("DEFAUTS-VUS", an ? "AN" : "AUS", b, d ? "dunkel" : "hell", nr, "zeichen", e.zeichen,
-          dialog ? `haken ${e.hakenVor}→${e.hakenNach} toast ${JSON.stringify(e.toast || [])}` : "", JSON.stringify(maengel(e)));
+          dialog ? `ziel ${JSON.stringify(e.ziel || null)} haken ${e.hakenVor}→${e.hakenNach} toast ${JSON.stringify(e.toast || [])}` : "", JSON.stringify(maengel(e)));
         expect(e.fehler, nr).toBeUndefined();
         expect(e.fremd, "sorties").toEqual([]);
         if (dialog && !an) { expect(e.wurzel, `dialogue absent sous AUS (${nr})`).toBe(false); return; }
@@ -59,6 +60,7 @@ for (const [an, b, d] of MATRIX) {
         expect(e.thema, "thème").toBe(d ? "dark" : "light");
         expect(maengel(e), `défauts vus (${nr}, ${an ? "AN" : "AUS"}, ${b}, ${d ? "sombre" : "clair"})`).toEqual({ kahl: [], kleber: [], fokus: [], ueberlauf: [] });
         if (dialog) {
+          expect(e.ziel, "une box avec une pastille « LN? » est visée (nav37b …yx8x)").toBeTruthy();
           expect(e.dateiDialog, "« Datei wählen » ouvre le sélecteur").toBe(true);
           expect(e.hakenNach, "pastilles ✓ après le dépôt").toBeGreaterThan(e.hakenVor);
         }

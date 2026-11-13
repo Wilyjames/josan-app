@@ -234,6 +234,7 @@ async function schirm(sitz, s) {
     r.menue = await page.evaluate((v) => [...document.querySelectorAll(`[data-anker="menue-eintrag-${v}"], [data-view="${v}"], [data-anker^="zentrale."][data-anker$=".${v}"]`)].map((e) => e.getAttribute("data-anker") || e.tagName), s.view);
   }
   if (s.tippen) { await page.fill(s.tippen[0], s.tippen[1]).catch(() => r.schritte.push("tippen: " + s.tippen[0] + " absent")); }
+  if (s.zielWaehlen) { r.ziel = await page.waitForSelector('[data-anker="lnb-ln-hochladen"]', { timeout: 20000, state: "attached" }).then(() => zielMarkieren(page)).catch(() => null); r.hakenVor = await haken(page, r.ziel && r.ziel.id); }
   for (const sel of s.schritte || []) { const ok = await klickWarten(page, sel); r.schritte.push(sel + (ok ? " ✓" : " absent")); await warten(1500); }
   r.wurzel = await page.waitForSelector(s.wurzel, { timeout: 20000 }).then(() => true).catch(() => false);
   await warten(1500);
@@ -264,14 +265,14 @@ async function schirm(sitz, s) {
   }
   if (s.hochladen && r.wurzel) {
     // pas « hochladen » (M3.lnp3) : PDF inventé par « Datei wählen », puis pastilles ✓ et toast relevés.
-    r.hakenVor = await haken(page);
+    if (r.hakenVor == null) r.hakenVor = await haken(page, r.ziel && r.ziel.id);
     const wahl = page.waitForEvent("filechooser", { timeout: 15000 }).catch(() => null);
     r.dateiKnopf = await klick(page, '[data-anker="ln.papier.zeitraum.datei"]');
     const fc = await wahl;
     r.dateiDialog = !!fc;
     if (fc) await fc.setFiles({ name: "testdorf-ln.pdf", mimeType: "application/pdf", buffer: PDF }).catch((e) => { r.dateiFehler = String(e).slice(0, 200); });
     await warten(5000);
-    r.hakenNach = await haken(page);
+    r.hakenNach = await haken(page, r.ziel && r.ziel.id);
     r.toast = await page.evaluate(() => [...document.querySelectorAll(".toast, [role=status]")].map((x) => (x.textContent || "").trim().slice(0, 120)).filter(Boolean));
     if (BILDER) await page.screenshot({ path: path.join(BILDER, `${EIN ? "ein" : "aus"}-${s.nr}-nach-dem-hochladen${SUFFIX}.png`), fullPage: !!SUFFIX }).catch(() => {});
   }
@@ -293,13 +294,29 @@ const SCHIRME_315 = [
 // ouvre le dialogue Leistungszeitraum (ln.papier.zeitraum) ; sous AUS il ouvre le sélecteur de fichier (dialogue absent).
 // Le pas « hochladen » dépose un PDF INVENTÉ (testdorf-ln.pdf) par « Datei wählen » et compte les pastilles ✓ avant/après.
 const LN07 = (nr, drole) => ({ nr, drole, view: "ln", wurzel: '[data-anker="ln"]', zeichen: '[data-anker="lnb-ln-hochladen"]', zeichenEin: null });
-const LNDIALOG = (nr, drole) => ({ nr, drole, view: "ln", schritte: ['[data-anker="lnb-ln-hochladen"]'],
+// nav37b …yx8x : le 1er bouton de l'écran peut viser une box déjà toute ✓ (Karlsruhe Gbf du monde du banc) ; on vise la
+// 1re box qui a encore une pastille « LN? » (wchip amber), marquée data-lnp3-ziel, et on compte les ✓ DANS cette box.
+const LNDIALOG = (nr, drole) => ({ nr, drole, view: "ln", zielWaehlen: true, schritte: ['[data-lnp3-ziel]'],
   wurzel: '[data-anker="ln.papier.zeitraum"]', zeichen: '[data-anker="ln.papier.zeitraum.datei"]', zeichenEin: true, hochladen: true });
 const POSTFACH = (nr, drole) => ({ nr, drole, view: "postfach", wurzel: '[data-anker="postfach"]', zeichen: null });
 const SCHIRME_UI = ["lnb", "master", "chefin"].flatMap((d) => [LN07("lnp3-07-" + d, d), LNDIALOG("lnp3-dialog-" + d, d), POSTFACH("lnp3-postfach-" + d, d)]);
 // Un PDF minimal, inventé (aucune donnée réelle).
 const PDF = Buffer.from("%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n");
-const haken = (page) => page.evaluate(() => [...document.querySelectorAll('[data-anker="ln"] .wchip')].filter((c) => (c.textContent || "").includes("✓")).length);
+const haken = (page, id = null) => page.evaluate((id) => {
+  const z = id ? document.querySelector(`[data-anker="lnb-ln-hochladen"][data-id="${CSS.escape(id)}"]`) : document.querySelector("[data-lnp3-ziel]");
+  let k = z; while (k && !k.querySelector(".wchip")) k = k.parentElement;
+  const wo = k || document.querySelector('[data-anker="ln"]');
+  return wo ? [...wo.querySelectorAll(".wchip")].filter((c) => (c.textContent || "").includes("✓")).length : 0;
+}, id);
+// marque le bouton « LN selbst hochladen » de la 1re box qui a une pastille « LN? » ; rend { id, offen } ou null.
+const zielMarkieren = (page) => page.evaluate(() => {
+  for (const b of document.querySelectorAll('[data-anker="lnb-ln-hochladen"]')) {
+    let k = b; while (k && !k.querySelector(".wchip")) k = k.parentElement;
+    const offen = k ? [...k.querySelectorAll(".wchip.amber")].length : 0;
+    if (offen > 0) { b.setAttribute("data-lnp3-ziel", "1"); return { id: b.getAttribute("data-id"), offen }; }
+  }
+  return null;
+});
 const ALLE = [...SCHIRME, ...SCHIRME_334, ...SCHIRME_315, ...SCHIRME_UI, { ...SCHIRME.find((x) => x.nr === "326"), nr: "326-qm", drole: "qm" }];   // contrôle visuel : 326 vu aussi par QM
 const WAHL = NUR ? NUR.map((nr) => ALLE.find((x) => x.nr === nr) || { nr, fehler: "nr inconnu" }) : (NUR315 ? SCHIRME_315 : NUR334 ? SCHIRME_334 : SCHIRME);
 for (const s of WAHL) {
