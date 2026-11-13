@@ -1077,6 +1077,15 @@
   },
   {
    "quelle": "read_from",
+   "cle": "doku:bautagebuch",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/doku-bautagebuch.md",
+   "migration": "20261113432760_t48_bautagebuch_eintrag.sql"
+  },
+  {
+   "quelle": "read_from",
    "cle": "chantier:foto_eigen",
    "prod": null,
    "staging": null,
