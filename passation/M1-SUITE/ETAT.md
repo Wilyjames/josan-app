@@ -10,6 +10,7 @@
 # ÉTAT — 13.11 13:51Z (M4, coordinateur en chef à la place de M1 depuis 13:46Z)
 
 ## NOUVEAU (M4)
+- 15:55Z : OK propriétaire pour l'allumage après prod 37 (12 clés, postfach:domaenen, 315) ET josan.vorwarnen. M4 exécute staging puis prod après err24 propre. Ordres « tout maintenant » envoyés (a3-lib, smart-ki→a2-durch, s-droits37, a2-droits, s-noms37 C6, allumage PROGRAMME, ba-24 ORDRE-38 complet + files de jetons, M3).
 - 15:42Z : HOTFIX KW47 écrit staging puis prod (7 Kasten / 15 Schichten / 47 affectations ; 2 Main KORIDOR 12 h à saisir après exception GF ; Plan senden au planificateur).
 - 15:43Z : chef-37 jumelle a repris à 15:25Z (ancienne archivée). Tête 43b68e8528. Verdict (C) : A2-gestes-03 sort du 37, part au 38. GO estimé 16:30–16:45Z.
 - 15:50Z : 38 : a2-gestes → s-noms37, permis v4 → s-droits37 ; renfort t03 v2 : a3-sql + chef-serveur-2 ; jetons src/lib backup.js/kvEigen.js après prod 37 (collision gf38 sur backup.js).

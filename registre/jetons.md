@@ -344,3 +344,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 13.11 14:01Z M4 : 95 anciennes fenêtres du compte M4 archivées ; 14 jumelles créées (FENETRES-M4.md), en attente des PASSÉ.
 - 13.11 14:52Z M4 : lot 2, 6 jumelles de plus (ordre du propriétaire) ; 21 sessions sur le compte M4.
 - 13.11 15:42Z M4 : HOTFIX KW47 écrit en staging puis en prod (ordre du propriétaire) : semaine 16.11-22.11.26, 7 Kasten / 15 Schichten / 47 affectations, par plan_woche_schreiben_zeile, signé par le compte Dispo choisi par le propriétaire. 2 Kasten Main KORIDOR (12 h) laissés de côté : porte ArbZG, à saisir dans l'app après exception GF. Plan senden : au planificateur.
+- 13.11 15:55Z M4 : OK du propriétaire (QCM, phrases « OK allume le lot après prod 37 » et « OK allume vorwarnen ») : LOT-NACH-PROD-37 (12 clés) + postfach:domaenen + 315 + josan.vorwarnen, staging puis prod, après la prod du 37 et err24 propre.
