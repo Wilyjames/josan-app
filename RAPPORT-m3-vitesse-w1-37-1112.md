@@ -27,7 +27,20 @@ Base : a/train36-1112 @ee18deeb2c (36 figé). Branche NEUVE m3/vitesse-w1-37-111
 - 1er passage (insertion de 2 lignes) : 4 rouges. lauf4/liens ⑦ NEUF (le registre cite des numéros de ligne) → corrigé par une ligne remplacée ; liens ⑦ vert.
 - Rouges restants, AUSSI rouges sur le 36 @ee18deeb2c ET sur la prod @a5949920d9 (même commande) : audit-knopf-ohne-grund (S38), wortlaut-532-stammdaten-fiche-pglite ⑪ (smart_konto_schreiben 40001). Pas de rouge neuf.
 
-## POINT D'ARRÊT (13.11, 03:50Z)
-- Fait : W1-37 complet @a014754d3f ; remise W2 à M1.ba-17 (…6nfo).
-- En cours : 2e passage complet (1290 fichiers) sous le piège : r37-lauf.sh … r37-mit2.json.
-- Prochaine étape : RENDU à M2 et M3 ; enveloppe navigateur à M2.preuves ; LIBRE.
+## Règle 4 bis (PROCEDURES, M2 …lgv0)
+- Outil : scripts/train/lecteurs-complets.mjs de m2/s-methode-1113 @1f154915b2. Commande : `node lecteurs-complets.mjs ee18deeb2c f9f8e386e4 --bus <bus>`. Résultat : 7 fichiers touchés, 5964 bancs, md5 95e7c4bdd6605f89c990b3a00a342bca.
+- 5870 bancs node sous le piège officiel (fe84f2af50), node node_modules/vitest/vitest.mjs : « tentatives sortantes : 0 ». 53 739 tests : 53 726 verts, 8 sautés, 5 rouges. 94 bancs navigateur confiés à M2.nav37 (…8lho).
+- Les 5 rouges, rejoués sous le piège sur la prod @ee18deeb2c et sur ma tête, sont IDENTIQUES : aucun rouge neuf.
+
+| banc rouge | vert sur ee18deeb2c (prod) ? |
+|---|---|
+| audit-gesten-und-gardes ③ | non (rouge aussi) |
+| audit-knopf-ohne-grund (S38) | non (rouge aussi) |
+| wortlaut-532-stammdaten-fiche-pglite ⑪ | non (rouge aussi) |
+| lauf4/banc-vergleich ② | non (rouge aussi) |
+| lauf4/sceaux-morts-aucun-de-plus ② | non (rouge aussi) |
+
+## POINT D'ARRÊT (13.11, 05:05Z)
+- Fait : W1-37 complet, bancs 4 bis faits (0 rouge neuf), RENDU.
+- En cours : rien sur W1-37.
+- Prochaine étape : navigateur par M2.nav37 ; T19 (RGPD) sur m3/t19-37-1113.
