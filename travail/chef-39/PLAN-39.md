@@ -76,7 +76,9 @@ Au gel du 39 : s-lib37, a2-droits, s-maplan37, a3-lib pour la suite entière en 
 | design-stamm5-refus | PRIS, jeton App.jsx + contrôle visuel | M3.css37b | file du jeton App.jsx du 39 : rang 6 (après D5) | V4 |
 | mod-tutorial | PRIS comme base du tutoriel 13 chapitres ; 12 chapitres corrigés avant montage | M3.tuto37 (m3/tutorial-13-39-1113) | jeton src/lib/tutorial + relecture, rendu visé 22:30Z | V4 |
 | zero-g38 PDF (429880), 431360, 20261108990000 | PRIS seulement si apport absent de la prod (A.mig), sinon doublon prouvé | M1.a3-sql (R-sql-anciens) + A.mig | preuve d'apport | V3 |
-| la vidéo (a/video-ma-1111 @52bc451b7a selon M3) | à décrire | — | M3 : aucun code d'app, défauts corrigés ailleurs → proposition LAISSÉ (doublon) | — |
+| la vidéo | ABANDONNÉE, définitif (propriétaire 19:58Z, M4 …u3qg) | — | — | — |
 LAISSÉS (définitif) : 030100 ; 57 numéros remplacés + branches dépassées ; 429910 (sous 431350) ; ketten-einmal (431340 en prod) ; T45 ; k3/deploy-t27 ; R1 unterkunft ; kvs:lohnsaetze ; Q1/Q4 ; s-lib37-waise-brouillon ; ZF-m4.
 Autres rattrapages M3 (…b4he) : T40 étape 5 (M3.t40e5, m3/t40-e5-39-1113, jetons src/lib) ; T36 W3 (gf38, jeton App.jsx après L07) ; lot H reste F-S5 (css37b) ; D1 → M3.paieA39 ; D2 → M3.paieB39 ; app37 : paie 3 → D15 → D13 → D14.
 File du jeton App.jsx du 39 (mise à jour) : lot j → A2-ma-19 → css m2 → T05 → D5 → design-stamm5-refus → T36 W3.
+
+- 19:58Z : M5 (autre compte) arrive comme adjoint de M4 pour le suivi du 39 (adresse bus M5).
