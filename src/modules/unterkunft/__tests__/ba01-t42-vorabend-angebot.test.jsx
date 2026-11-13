@@ -80,7 +80,7 @@ describe("T42 · « Als Unterkunft anlegen » depuis l'offre", () => {
       d: { mitarbeiterName: "P-T42-MA", baustelle: "P-T42-BAUSTELLE" }, aufenthalt: { anreise: "2099-10-04", abreise: "2099-10-10" } });
     expect(vor).toMatchObject({ name: "Pension Muster", baustelle: "P-T42-BAUSTELLE", plaetze: 3, kostenMonat: 0, kontakt: "Portal X",
       verfuegbarVon: "2099-10-04", verfuegbarBis: "2099-10-10", status: "Aktiv", adresse: "", typ: "" });
-    expect(vor.notiz).toContain("Preis/Nacht: 45 €");
+    expect(vor.notiz).toContain("Preis/Nacht: 45,00 €");
     expect(vor.notiz).toContain("Storno: bis 48 h");
     expect(unterkunftAusAngebot({ ang: { name: "X" } }).plaetze).toBe(1);
   });
