@@ -36,7 +36,7 @@ Leur preuve se lie par le TITRE dans les dossiers, jamais par le numero.
 ## Le code sans loi
 
 Modules de src/modules sans UNE citation du Wortlaut :
-cockpitMetier, geraet, ma-einreichen, ma-profil, ma-suche, maHeute, maTabbar, maTabbarB2, maTeamB2, rueckgaengig
+cockpitMetier, geraet, kennzahlenSchirm, ma-einreichen, ma-profil, ma-suche, maHeute, maTabbar, maTabbarB2, maTeamB2, rueckgaengig
 
 ## Les regles prouvees SEULEMENT par une revendication de Revier
 
