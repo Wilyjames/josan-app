@@ -90,3 +90,6 @@ Restent actives : chef-serveur-2, fautes-app (noms v3, lots 02–11), t-urgent, 
 | M2.a2-modules | session_01CJuqpkxwUuFdppYiEnrXyb | m2/a2-modules-1113 | pflichten, schale, tutorial-integriert, geraet, rueckgaengig, maTabbarB2, maTeamB2, audit-kosten |
 | M2.a2-sql | session_01CJuqpmJ9tRFvg7koTcNDEH | m2/a2-sql-1113 | métier SQL des 17 préfixes (bancs PGlite) |
 | M2.a2-partiels | session_01CJuqpmmMFD1VCursbkEkBB | m2/a2-partiels-1113 | 12 modules partiels + écran feed d'App.jsx |
+- 13.11 03:56Z · M2.s-methode ARCHIVÉE (wagon outil @1f154915b2 rendu, …bprl ; carte audit + lecteurs-complets).
+- 13.11 03:55Z · M2.chef-36 devient CHEF-37 (a/train37-1113 depuis ee18deeb2c) ; M2.t34-a reste son aide (pré-vol, B, pglite).
+- 13.11 03:52Z · M2.a2-droits et M2.a2-plan : audit rendu, ils deviennent porteurs de leurs fautes pour le 37 (m2/a2-droits-fix-1113, m2/a2-plan-fix-1113).
