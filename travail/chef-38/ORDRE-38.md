@@ -173,3 +173,14 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 
 ## Mise à jour 10:31Z — a/train37-1113 @051dbd0a7d (hotfix 1f28c6c796 inclus, vérifié par merge-base)
 - Les 32 merges à blanc refaits : AUCUN changement.
+
+## Lots ORPHELINS — porteur M1.ba-24 depuis M1 10:40Z (rien ne sort du 38 sans M1)
+| lot | tête | rang | à faire par moi |
+|---|---|---|---|
+| t06 (ba-13) | m1/ba-13-t06-37-1113 @94e6a0b13a | 7 | migration 432320 : rang FILE-38 ; 2 portes neuves → régénération officielle au gel (gate-sweep, kette, drehbuch, BEWEIS) |
+| T02 (ba-13) | m1/ba-13-t02-37-1113 @8b809a976d | 3 | 432330 ; jeton src/lib/echtzeitKarte.js à moi (à rendre en fin de T02) ; registre c-eventlog 94→95 ; régénérations au gel |
+| a2-partiels 06 | c447b3e261, REVERTÉ dans le 37 par 983d589c16 | après A2-partiels mineures | branche de wagon m1/ba-24-partiels06-38 sur la tête du 38 : revert de 983d589c16 ; migration 432300 NON posée → renommée > 432400 (git mv, numéro A.mig) ; casse Gate Sweep, c15-e21 et liens ⑧ → régénération officielle au gel ; règle PR-ma-f-06 n°116 (6ce69e2711, déjà au 37) à respecter |
+| a2-modules mineures | m2/a2-modules-min-1113 @ebd47be25b | 15 | merge propre ; RENDU 4 bis 2421, 0 rouge neuf |
+| ba-03 + É1 + lot 1 (s-lohn04) | lot 1 @73b8e70f30 ; paie @60fd119355 ; C6 @a5c64b3738 | 5, 12, 13 | passation travail/M2.s-lohn04/PASSATION.md ; migrations 420700/431250/431260 → FILE-38 ; conflits src/lib/rechte.js (jeton à demander) |
+| T18 | m1/t18-sicherung-1113 @cb8000f4a5 | 1 | heure de Berlin DÉJÀ corrigée dans b06363bc44 (incluse) ; 4018xx → FILE-38 ; nav 68 |
+| T4-02 | rien de commité | dernier | jeton App.jsx après M3.rech + OUI M2 konf2-S03 |
