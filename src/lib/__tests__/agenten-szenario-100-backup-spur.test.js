@@ -36,18 +36,18 @@ describe("S100 · la photo A laisse une preuve qui survit au toast", () => {
 
   it("① rend la DERNIÈRE photo volontaire : sa date, son auteur, son poids", () => {
     const spur = letzteBackupSpurAus([
-      ligne({ ts: "2026-09-27T16:05:00.000Z", akteur: "Wilfrid", schluessel: 71, wochen: 12 }),
-      ligne({ ts: "2026-09-27T18:05:00.000Z", akteur: "Wilfrid", schluessel: 74, wochen: 13 }),
+      ligne({ ts: "2026-09-27T16:05:00.000Z", akteur: "Proprietaire", schluessel: 71, wochen: 12 }),
+      ligne({ ts: "2026-09-27T18:05:00.000Z", akteur: "Proprietaire", schluessel: 74, wochen: 13 }),
       ligne({ ts: "2026-09-27T17:00:00.000Z", akteur: "Sandra", schluessel: 72, wochen: 13 }),
     ]);
-    expect(spur).toEqual({ ts: "2026-09-27T18:05:00.000Z", wer: "Wilfrid", schluessel: 74, wochen: 13 });
+    expect(spur).toEqual({ ts: "2026-09-27T18:05:00.000Z", wer: "Proprietaire", schluessel: 74, wochen: 13 });
   });
 
   it("② ne rend JAMAIS un nom de clé — la signature d'échec du scénario", () => {
     // « le toast final qui nomme `backup:werksreset:latest` » : ce que le
     // lecteur rend est une date, un nom de personne et deux comptes. Aucune
     // valeur ne porte de clé technique.
-    const spur = letzteBackupSpurAus([ligne({ ts: "2026-09-27T18:05:00.000Z", akteur: "Wilfrid", schluessel: 74, wochen: 13 })]);
+    const spur = letzteBackupSpurAus([ligne({ ts: "2026-09-27T18:05:00.000Z", akteur: "Proprietaire", schluessel: 74, wochen: 13 })]);
     for (const v of Object.values(spur)) {
       expect(String(v)).not.toMatch(/^(backup|state|plan|app):/);
     }
@@ -62,12 +62,12 @@ describe("S100 · la photo A laisse une preuve qui survit au toast", () => {
       ligne({ ts: "2026-09-27T20:00:00.000Z", akteur: "System", quelle: "wiederherstellung" }),
     ];
     expect(letzteBackupSpurAus(log)).toBe(null);
-    log.push(ligne({ ts: "2026-09-27T18:05:00.000Z", akteur: "Wilfrid", schluessel: 74 }));
-    expect(letzteBackupSpurAus(log).wer).toBe("Wilfrid");
+    log.push(ligne({ ts: "2026-09-27T18:05:00.000Z", akteur: "Proprietaire", schluessel: 74 }));
+    expect(letzteBackupSpurAus(log).wer).toBe("Proprietaire");
   });
 
   it("④ une photo prise en Globale Demo ne prouve rien du monde réel", () => {
-    const log = [ligne({ ts: "2026-09-27T19:20:00.000Z", akteur: "Wilfrid", welt: "demo" })];
+    const log = [ligne({ ts: "2026-09-27T19:20:00.000Z", akteur: "Proprietaire", welt: "demo" })];
     expect(letzteBackupSpurAus(log)).toBe(null);
     // et le drapeau d'entrée du Verlauf suffit aussi, seul
     expect(letzteBackupSpurAus([ligne({ ts: "2026-09-27T19:21:00.000Z", demo: true })])).toBe(null);
@@ -82,7 +82,7 @@ describe("S100 · la photo A laisse une preuve qui survit au toast", () => {
 
   it("⑥ le geste RÉEL écrit la ligne que l'écran relit ensuite", async () => {
     setDemo(true);                       // le monde démo : tout tient dans MEM
-    await backupHerunterladen({ wer: "Wilfrid" });
+    await backupHerunterladen({ wer: "Proprietaire" });
     const log = MEM[EVENTLOG_KEY] || [];
     const posee = log.filter((e) => e.aktion === "backup_erstellt");
     expect(posee.length).toBe(1);                       // la porte a bien tracé

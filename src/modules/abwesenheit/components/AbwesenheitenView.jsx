@@ -22,7 +22,7 @@ import { uid } from "../../../lib/format.js"; import JosanWahl from "../../gemei
 import { logEreignis } from "../../../lib/verlauf.js";
 // S05 (05.09.2026) — l'accusé de réception de l'AU. La relance partait déjà
 // d'ici (AbwesenheitWaechter) ; l'arrivée, elle, ne se disait à personne.
-import { notificationsRepository } from "../../notifications/repository.js"; import UrlaubArbeitHinweis from "./UrlaubArbeitHinweis.jsx";   // audit 10.11 Urlaub B1 (décision A)
+import { notificationsRepository } from "../../notifications/repository.js"; import UrlaubArbeitHinweis from "./UrlaubArbeitHinweis.jsx"; import UrlaubAenderungen from "./UrlaubAenderungen.jsx";   // audit 10.11 Urlaub B1 (décision A) ; T06 (12.11) : les Änderungen d'Urlaub à trancher
 
 // dateLabel attend un OBJET Date — nos périodes sont des chaînes ISO.
 // (Bug vu en direct le 06.08 : colonnes von/bis vides dans l'Übersicht.)
@@ -247,7 +247,7 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
                 ⏳ {tt("Entscheidung: Einsatzleitung")}</div>
             )}
           </div>))}
-        {/* 03.09.2026 — WILFRID TRANCHE (renvoi n°14) : « HINFÄLLIG » N'EST
+        {/* 03.09.2026 — PROPRIETAIRE TRANCHE (renvoi n°14) : « HINFÄLLIG » N'EST
             PAS « ABGELEHNT ». Cette ligne posait un ternaire à deux issues :
             tout ce qui n'était pas `freigegeben` sortait sous le mot
             `abgelehnt`, avec la croix du refus. Or la file porte un TROISIÈME
@@ -270,7 +270,7 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
                 {" "}{tt(FREIGABE_WORT[f.status] || f.status || "")}
                 {f.entschiedenVon ? ` · ${f.entschiedenVon}` : ""}
                 {f.grund ? ` · „${f.grund}“` : ""}
-                {/* 04.09.2026 — WILFRID, 02 h 40 : « ce n'est pas possible de
+                {/* 04.09.2026 — PROPRIETAIRE, 02 h 40 : « ce n'est pas possible de
                     wieder bearbeiten quelque chose de déjà tranché ». Ici,
                     c'était vrai à la lettre : cette ligne était un TEXTE, la
                     porte du repository refusait (« Bereits entschieden ») et
@@ -421,7 +421,7 @@ function AuFehlt({ antraege, setAntraege, toast, akteur, heuteTag = "" }) {
             {" · "}<b>{f.tage}</b> {tt(tageWort(f.tage))} {tt("ohne AU")}
             {f.stufe && !f.abgeschlossen && <span className="wchip" style={{ marginLeft: 6 }}>
               {tt("erinnert")} · {f.stufe.tage} {tt("Tage")}</span>}
-            {/* Q12 (02.09.2026, agents) — RÈGLE DE WILFRID : passé un mois
+            {/* Q12 (02.09.2026, agents) — RÈGLE DE PROPRIETAIRE : passé un mois
                 après la fin de l'arrêt, la relance est close et le dossier
                 porte son mot. La ligne RESTE (n°112 : un Vorgang ohne Beleg ne
                 disparaît pas), la porte du n°213 reste ouverte — on cesse
@@ -551,7 +551,7 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
       </section>}
       <UrlaubArbeitHinweis antraege={antraege} data={data} /><EinsatzFreigaben darfEntscheiden={darfEntscheiden} akteur={akteur} drole={drole}
         schreibRechte={schreibRechte} toast={toast} />
-      <AuFehlt antraege={antraege || []} setAntraege={setAntraege} toast={toast} akteur={akteur} heuteTag={heuteTag} />
+      <AuFehlt antraege={antraege || []} setAntraege={setAntraege} toast={toast} akteur={akteur} heuteTag={heuteTag} /> <UrlaubAenderungen antraege={antraege || []} data={data} akteur={akteur} toast={toast} nurLesen={!setAntraege} />
       <Familie icon="🏖" titel={tt("URLAUB (GENEHMIGT)")} zeilen={gefiltert.urlaub} fam="urlaub" mitQuelle nurAktuelle={nurAkt} />
       <Familie icon="🤒" titel={tt("KRANK (BESTÄTIGT)")} zeilen={gefiltert.krank} fam="krank" mitQuelle nurAktuelle={nurAkt} />
       {/* 27.10.2026 (W4) : l'absence d'un autre sans motif, pour qui ne lit pas la santé */}

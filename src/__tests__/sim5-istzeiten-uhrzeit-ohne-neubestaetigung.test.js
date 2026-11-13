@@ -1,5 +1,5 @@
 // ============================================================
-//  22.10.2026 · ORDRE DE WILFRID (15 h 12, chantier Istzeiten) :
+//  22.10.2026 · ORDRE DE PROPRIETAIRE (15 h 12, chantier Istzeiten) :
 //  « si on change les uhrzeit dans un chantier les mitarbeiter planifier
 //    n ont pas besoin de neuebestätigen ».
 //

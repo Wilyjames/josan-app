@@ -1,6 +1,6 @@
 // ============================================================
 //  09.10.2026 — LA RECHERCHE DANS LA LISTE DES MITARBEITER (Stammdaten).
-//  Wilfrid : « dans la liste des Mitarbeiter on doit pouvoir faire la
+//  Proprietaire : « dans la liste des Mitarbeiter on doit pouvoir faire la
 //  recherche, pour retrouver rapidement un nom ».
 //
 //  La liste compte plus de cent fiches, et le nom vit dans un champ de

@@ -57,7 +57,7 @@ export const quellen = {
       akte: "AKTE-2026-0001", baustelle: K0, sids: ["s1-a0", "s1-a1"],
       zeitraum: { von: "2026-09-28", bis: "2026-09-29" },
       // 08.10.2026 · Wortlaut 451 : une pièce de LN n'entre au centre que si
-      // elle porte la marque de l'original de Wilfrid, sans feuille annexe.
+      // elle porte la marque de l'original de Proprietaire, sans feuille annexe.
       ausgabe: { dateiId: "f-aus", name: "LNW.pdf", am: "2026-09-29T10:00:00.000Z", original: "lnw-fwd", beiblattSeiten: 0 },
       rueckgabe: { dateiId: "f-rueck", name: "LNW signiert.pdf", am: "2026-09-30T10:00:00.000Z" } },
     { id: "dok-2", wurzel: "dok-1", vorgaenger: "dok-1", version: 2, vorlage: "LNW-FWD", zustand: "Entwurf",

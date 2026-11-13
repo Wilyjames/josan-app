@@ -1,14 +1,14 @@
 {
   "global.globalDemoAktivieren": {
     "tag": "2026-11-26",
-    "tagBeleg": "DREHBUCH-14-TAGE.md:19 : Couverture · Diagnose (1/2), VT2609 Master (Wilfrid Nya) — « MASTER-SCHALTER › Demo einschalten [master-demo-globale-on] ; MASTER-SCHALTER › Demo AUSSCHALTEN [master-demo-globale-off] ; ... »",
+    "tagBeleg": "DREHBUCH-14-TAGE.md:19 : Couverture · Diagnose (1/2), VT2609 Master (Proprietaire) — « MASTER-SCHALTER › Demo einschalten [master-demo-globale-on] ; MASTER-SCHALTER › Demo AUSSCHALTEN [master-demo-globale-off] ; ... »",
     "akteur": "master",
     "ansicht": "diagnose",
     "objekt": "Brancher la démo globale : photographie PROFONDE du monde réel entier (BACKUP_KEYS, app:stammdaten, plan:index et chaque semaine, chats, fichiers, photos de Mitarbeiter ET d'accès Dispo, tranches du journal archivé) vers l'espace demo:, puis le drapeau app:demoglobal passe à aktiv:true. Dès cet instant, CHAQUE navigateur bascule seul (boot + temps réel) : toutes les lectures et écritures de toute l'app visent la copie demo:, le monde réel devient inatteignable par l'écran tant que le drapeau tient. Rien n'est détruit dans le réel ; la copie est une vraie copie profonde (JSON.parse/stringify), pas une référence partagée — un champ muté dans la démo ne peut plus se répercuter sur le réel (corrigé R25 03.09.2026).",
     "schirm": "Diagnose › MASTER-SCHALTER › Demo einschalten",
     "anker": "master-demo-globale-on",
     "funktion": ["BE|master|master-demo-globale-on"],
-    "eingabe": { "akteur": "Wilfrid Nya", "rolle": "master" },
+    "eingabe": { "akteur": "Proprietaire", "rolle": "master" },
     "recht": {
       "art": "eigen",
       "falsch": "gf",
@@ -17,7 +17,7 @@
     },
     "doppel": {
       "ergebnis": "ok",
-      "zaehlt": "Q2 (03.09.2026, Wilfrid) : le drapeau DURABLE (serveur), pas le local, décide. Un second appel pendant que le premier tourne encore lit durable.aktiv=false (il ne passe à true qu'à la toute fin, l.205) : les deux copies photographient la même source réelle, donc pas de corruption, mais une photographie redondante — le dernier `von`/`ts` à écrire gagne. Un second appel APRÈS que le premier a terminé (durable.aktiv déjà true) rend tôt { kopiert:0, schonAktiv:true, seit } SANS rephotographier : ce qui a été saisi dans la démo en cours survit (c'est le cas normal d'un reclic sur écran lent)."
+      "zaehlt": "Q2 (03.09.2026, Proprietaire) : le drapeau DURABLE (serveur), pas le local, décide. Un second appel pendant que le premier tourne encore lit durable.aktiv=false (il ne passe à true qu'à la toute fin, l.205) : les deux copies photographient la même source réelle, donc pas de corruption, mais une photographie redondante — le dernier `von`/`ts` à écrire gagne. Un second appel APRÈS que le premier a terminé (durable.aktiv déjà true) rend tôt { kopiert:0, schonAktiv:true, seit } SANS rephotographier : ce qui a été saisi dans la démo en cours survit (c'est le cas normal d'un reclic sur écran lent)."
     },
     "idempotenz": {
       "verhalten": "Un second branchement alors que la démo est déjà active ne rephotographie rien et ne pose aucune seconde ligne de journal : il rend l'état déjà en place (kopiert:0, schonAktiv:true, seit:durable.ts).",

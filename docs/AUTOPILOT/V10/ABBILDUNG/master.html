@@ -326,7 +326,7 @@
 <li>Porte <span class="k">adminProtokolleLoeschen({wer,grund})</span> : backup automatique d'abord, vide <code>state:eventlog</code> + <code>state:eventlog_archiv</code> + <code>material.audit</code>, écrit une entrée d'audit séparée (<code>protokolle_geloescht</code>), PUIS une ligne Verlauf — « la PREMIÈRE entrée du journal neuf est celle de son propre effacement » (src/lib/backup.js:764-821).</li>
 </ol></dd>
 <dt>Ce que voit l'autre côté</dt><dd><b>Personne</b> — contrairement à ses deux voisins (Dashboards, Werksreset), cette porte n'envoie AUCUNE cloche à la chefin.</dd>
-<dt>Et ensuite</dt><dd>L'écran RELIT l'audit au lieu de le vider en local — la liste « Protokoll der Zurücksetzungen » reste visible immédiatement après (choix le plus prudent, non tranché par Wilfrid).</dd>
+<dt>Et ensuite</dt><dd>L'écran RELIT l'audit au lieu de le vider en local — la liste « Protokoll der Zurücksetzungen » reste visible immédiatement après (choix le plus prudent, non tranché par Proprietaire).</dd>
 <dt>Bords</dt><dd>L'audit des remises à zéro (<code>ADMIN_RESET_AUDIT_KEY</code>) N'est PAS effacé par ce geste — « un journal qu'on efface ne prouve plus rien », il survit précisément pour dire qui a vidé le journal du dessus.</dd>
 <dt>Sources</dt><dd>src/lib/backup.js:759-822 · src/modules/diagnose/components/DiagnoseView.jsx:597-630</dd>
 </dl>

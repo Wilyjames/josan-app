@@ -1,6 +1,6 @@
 // ============================================================
 //  09.11.2026 · LN-OPTIMIERUNG ⑦ — DER VMA-SATZ AUSSENDIENST, EINSTELLBAR (Lohn › Konditionen › Absenzen & Lohn).
-//  Wilfrid (QCM, 09.11.2026) : « VMA Außendienst : 8 € (pas 25), et RÉGLABLE DANS L'APP ». Schreibt
+//  Proprietaire (QCM, 09.11.2026) : « VMA Außendienst : 8 € (pas 25), et RÉGLABLE DANS L'APP ». Schreibt
 //  `sd.vmaAussendienstEur` (leer = Standard VMA_AUSSENDIENST_EUR) ; gilt für Tage ab dem 01.12.2026 mit Code 999,
 //  oder Büro-Tag, als Außendienst markiert (Knopf im Nachweis). Neben den AZK-Schaltern montiert — eigene Datei : LohnBereich.jsx wird zitiert.
 // ============================================================

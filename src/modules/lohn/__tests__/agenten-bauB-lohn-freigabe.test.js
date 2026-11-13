@@ -91,12 +91,12 @@ describe("la porte — freigeben", () => {
 
   it("MOIS CLOS : la porte refuse et NOMME la sortie — rouvrir le mois d'abord", async () => {
     await abschlussRepository.schliessen({
-      monat: MONAT, akteur: "Wilfrid", rolle: "master", erzwungen: true,
+      monat: MONAT, akteur: "Proprietaire", rolle: "master", erzwungen: true,
       schnappschuss: { lohn: { mitarbeiter: 1, netMin: 0, brutto: null, auszahlung: null } },
     });
     await expect(frei()).rejects.toThrow(/geschlossen/);
     await abschlussRepository.oeffnen({ monat: MONAT, grund: "Korrektur",
-      akteur: "Wilfrid", rolle: "master" });
+      akteur: "Proprietaire", rolle: "master" });
     expect((await frei()).status).toBe("freigegeben");
   });
 
@@ -176,9 +176,9 @@ describe("la porte — freigabeZuruecknehmen", () => {
   it("rien n'est effacé : la reprise NOMME son auteur, son heure, son motif — et qui avait libéré", async () => {
     await frei();
     const z = await lohnRepository.freigabeZuruecknehmen({ monat: MONAT, mitarbeiterId: MA,
-      grund: "Eine Schicht fehlte", akteur: "Wilfrid", drole: "master" });
+      grund: "Eine Schicht fehlte", akteur: "Proprietaire", drole: "master" });
     expect(z.status).toBe("zurückgenommen");
-    expect(z.freigabeZurueckVon).toBe("Wilfrid");
+    expect(z.freigabeZurueckVon).toBe("Proprietaire");
     expect(z.freigabeZurueckGrund).toBe("Eine Schicht fehlte");
     expect(z.freigabeZurueckTs).toBeTruthy();
     expect(z.freigegebenVon, "qui avait libéré reste au dossier").toBe("Irina");
@@ -204,7 +204,7 @@ describe("la porte — freigabeZuruecknehmen", () => {
   it("MOIS CLOS : la reprise refuse aussi — la photo du mois ne se rouvre pas par la bande", async () => {
     await frei();
     await abschlussRepository.schliessen({
-      monat: MONAT, akteur: "Wilfrid", rolle: "master", erzwungen: true,
+      monat: MONAT, akteur: "Proprietaire", rolle: "master", erzwungen: true,
       schnappschuss: { lohn: { mitarbeiter: 1, netMin: 0, brutto: null, auszahlung: null } },
     });
     await expect(lohnRepository.freigabeZuruecknehmen({ monat: MONAT, mitarbeiterId: MA,

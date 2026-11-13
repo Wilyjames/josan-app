@@ -339,7 +339,7 @@ describe("④ koordinationRepository.entscheidungZuruecknehmen / .entscheidungSc
     baustelle: "VT2609-B03", besitzer: "kraftstoff", text: "Beleg fehlt zur Betankung B03",
   };
   const RETOUR = { id: "beleg_fehlt:VT2609-B03",
-    grund: "der Beleg gehört zu einer anderen Betankung, Fall wieder offen", wer: "Wilfrid Nya" };
+    grund: "der Beleg gehört zu einer anderen Betankung, Fall wieder offen", wer: "Proprietaire" };
 
   const monde = async () => {
     const { koordinationRepository: K } = await import("../modules/koordination/repository.js");
@@ -503,9 +503,9 @@ describe("⑦ dossier : la garde `version` (src/lib/smart/dossierBestand.js:306)
     const B = await import("../lib/smart/dossierBestand.js");
     const a = B.dossierAnlegen([], { fakt: { id: "beleg_fehlt:VT2609-B04", text: "Beleg fehlt B04",
       art: "beleg_fehlt", ziel: { art: "baustelle", id: "VT2609-B04" } },
-      profil: "master", wer: "Wilfrid Nya", rolle: "master", jetzt: "2026-11-28T09:00:00.000Z" });
+      profil: "master", wer: "Proprietaire", rolle: "master", jetzt: "2026-11-28T09:00:00.000Z" });
     const aller = B.dossierEntscheiden(a.liste, a.dossier.id, { text: "Beleg geklärt, Fall entschieden",
-      wer: "Wilfrid Nya", rolle: "master", jetzt: "2026-11-28T10:00:00.000Z", version: Number(a.dossier.version) });
+      wer: "Proprietaire", rolle: "master", jetzt: "2026-11-28T10:00:00.000Z", version: Number(a.dossier.version) });
     return { B, d: a.dossier, aller };
   };
 
@@ -520,7 +520,7 @@ describe("⑦ dossier : la garde `version` (src/lib/smart/dossierBestand.js:306)
   it("(b) le retour tel que le LAUF le rejoue — la même version aux deux jambes : l'inverse est refusé", async () => {
     const { B, d, aller } = await monde();
     const retour = B.dossierWiederOeffnen(aller.liste, d.id, { grund: "LAUF 4, essai R2 : confirmation reprise",
-      wer: "Wilfrid Nya", rolle: "master", jetzt: "2026-11-28T10:05:00.000Z", version: Number(d.version) });
+      wer: "Proprietaire", rolle: "master", jetzt: "2026-11-28T10:05:00.000Z", version: Number(d.version) });
     expect(retour.refus.code, "le rouge du registre est bien reproduit").toBe("version");
   });
 
@@ -528,14 +528,14 @@ describe("⑦ dossier : la garde `version` (src/lib/smart/dossierBestand.js:306)
     const { B, d, aller } = await monde();
     const frais = aller.liste.find((x) => x.id === d.id);
     const retour = B.dossierWiederOeffnen(aller.liste, d.id, { grund: "LAUF 4, essai R2 : confirmation reprise",
-      wer: "Wilfrid Nya", rolle: "master", jetzt: "2026-11-28T10:05:00.000Z", version: Number(frais.version) });
+      wer: "Proprietaire", rolle: "master", jetzt: "2026-11-28T10:05:00.000Z", version: Number(frais.version) });
     expect(retour.refus ?? null, "la garde bloque un retour qui porte la bonne version").toBe(null);
     expect(retour.dossier.stand, "le dossier n'est pas rouvert").toBe("offen");
   });
 
   it("(d) la porte du rouge jumeau, `dossierLoesungBestaetigen`, refuse la version périmée par la MÊME garde", async () => {
     const { B, d, aller } = await monde();
-    const r = B.dossierLoesungBestaetigen(aller.liste, d.id, { wer: "Wilfrid Nya", rolle: "master",
+    const r = B.dossierLoesungBestaetigen(aller.liste, d.id, { wer: "Proprietaire", rolle: "master",
       jetzt: "2026-11-28T10:05:00.000Z", version: Number(d.version) });
     // La garde passe AVANT `erledigt` et avant `keine_loesung` : c'est elle
     // qui parle, et c'est bien le code du rouge.
@@ -545,7 +545,7 @@ describe("⑦ dossier : la garde `version` (src/lib/smart/dossierBestand.js:306)
   it("(e) et sans version, le geste passe : la garde ne juge que ce qu'on lui donne", async () => {
     const { B, d, aller } = await monde();
     const retour = B.dossierWiederOeffnen(aller.liste, d.id, { grund: "sans version",
-      wer: "Wilfrid Nya", rolle: "master", jetzt: "2026-11-28T10:05:00.000Z" });
+      wer: "Proprietaire", rolle: "master", jetzt: "2026-11-28T10:05:00.000Z" });
     expect(retour.refus ?? null).toBe(null);
   });
 });
@@ -569,7 +569,7 @@ describe("⑧ Zeiger : la garde `zeiger_geschlossen` (src/lib/dokument/register.
     const pose = R.zeigerVereinen(null, ZEIGER);
     expect(pose.neu).toBe(true);
     const clos = R.zeigerSchliessen(pose.zeiger, { jetzt: "2026-12-04T09:40:00.000Z",
-      von: "Wilfrid Nya", grund: "LAUF 4, essai R2 : proposition retirée" });
+      von: "Proprietaire", grund: "LAUF 4, essai R2 : proposition retirée" });
     expect(clos.refus ?? null, "la garde bloque la clôture d'un Zeiger ouvert").toBe(null);
     expect(R.zeigerOffen(clos.zeiger)).toBe(false);
   });
@@ -577,14 +577,14 @@ describe("⑧ Zeiger : la garde `zeiger_geschlossen` (src/lib/dokument/register.
   it("(b) sur un Zeiger DÉJÀ CLOS, le semis ne le réouvre pas et la clôture refuse — la doctrine écrite", async () => {
     const R = await import("../lib/dokument/register.js");
     const clos = R.zeigerSchliessen(R.zeigerVereinen(null, ZEIGER).zeiger,
-      { jetzt: "2026-12-04T09:00:00.000Z", von: "Wilfrid Nya", grund: "clos la veille" }).zeiger;
+      { jetzt: "2026-12-04T09:00:00.000Z", von: "Proprietaire", grund: "clos la veille" }).zeiger;
     // Le « semis » (l'aller du banc) : la pose rejouée sur un Zeiger clos.
     const wieder = R.zeigerVereinen(clos, ZEIGER);
     expect(wieder.neu).toBe(false);
     expect(wieder.geaendert, "un semis réouvre un Zeiger clos").toBe(false);
     // Puis l'inverse, qui ne peut que refuser : il est déjà clos.
     expect(R.zeigerSchliessen(wieder.zeiger, { jetzt: "2026-12-04T09:40:00.000Z",
-      von: "Wilfrid Nya", grund: "LAUF 4, essai R2" }).refus.code,
+      von: "Proprietaire", grund: "LAUF 4, essai R2" }).refus.code,
     "le rouge du registre est bien reproduit").toBe("zeiger_geschlossen");
   });
 });

@@ -2,7 +2,7 @@
 //  08.10.2026 · clause 520 : « JETZT REPARIEREN » RETIRE VRAIMENT,
 //  ET LA BOUCLE SE REFERME.
 //
-//  CE QUE WILFRID A MONTRÉ. System-Health : « 2 Benachrichtigung(en)
+//  CE QUE PROPRIETAIRE A MONTRÉ. System-Health : « 2 Benachrichtigung(en)
 //  erreichen niemanden · TECHNISCH REPARIERBAR · → entfernen », et rien pour
 //  le faire. Le constat nommait le défaut, l'écran promettait « technisch
 //  reparierbar », et il fallait sortir de l'app pour y toucher.
@@ -72,7 +72,7 @@ beforeEach(async () => {
   await sSet(KV_NOTIF_V2_KEY, SAAT());
 });
 
-describe("520 ① le constat, tel que l'écran de Wilfrid l'a montré", () => {
+describe("520 ① le constat, tel que l'écran de Proprietaire l'a montré", () => {
   it("deux cloches n'atteignent personne, elles sont NOMMÉES, et le constat se dit réparable", async () => {
     const { b } = await befundAusMagazin();
     expect(b).toBeTruthy();

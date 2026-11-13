@@ -38,9 +38,9 @@
 //  « abgelaufen → on SAIT que le permis n'est plus valable : c'est un fait,
 //  on refuse ; fehlt → on ne sait RIEN : le dossier est incomplet. On le DIT
 //  […] on ne condamne pas ». Le Fuhrpark, lui, refuse LES DEUX, et cela ne
-//  change pas : décision de Wilfrid du 07.08 (JOSAN-P1-033), inscrite dans
+//  change pas : décision de Proprietaire du 07.08 (JOSAN-P1-033), inscrite dans
 //  `repository.js`. Ce qui change est ce que la porte DIT, et QUAND.
-//  La divergence entre les deux modules est portée à `FRAGEN-WILFRID.md` Q16
+//  La divergence entre les deux modules est portée à `FRAGEN-PROPRIETAIRE.md` Q16
 //  (numérotée Q10 jusqu'au 26.08 — collision, defaut n°340) et n'est tranchée
 //  par personne d'autre que lui.
 //
@@ -121,7 +121,7 @@ describe("n°332 · UNIT — les quatre états du permis, un par un", () => {
     expect(sp.art).toBe("abgelaufen");
     expect(sp.grund).toBe("Führerschein abgelaufen");
     expect(sp.hinweis).toBe(FAIT_ETABLI);
-    // RESSERRÉ le 05.09.2026 — DÉCISION DE WILFRID n°26c-date (ENTSCHEIDUNGEN-26
+    // RESSERRÉ le 05.09.2026 — DÉCISION DE PROPRIETAIRE n°26c-date (ENTSCHEIDUNGEN-26
     // §C) : « la maison partout, SAUF LA DATE EN CLAIR — `fuehrerscheinSperrText`
     // dit “abgelaufen seit 30.06.2026” (quatre portes) ». Ce banc épinglait la
     // forme MACHINE « (2026-07-31) » ; il épingle maintenant celle que l'homme
@@ -149,7 +149,7 @@ describe("n°332 · UNIT — les quatre états du permis, un par un", () => {
     expect(fuehrerscheinSperrText(undefined, MA_NOM, AUJ))
       .toBe(`${MA_NOM} · Kein Führerschein erfasst — ${OU_COMPLETER}`);
     // RESSERRÉ 05.09.2026 (n°26c-date) : la ligne complète, mot pour mot, dans
-    // la forme que Wilfrid a tranchée — « <Nom> · Führerschein abgelaufen seit
+    // la forme que Proprietaire a tranchée — « <Nom> · Führerschein abgelaufen seit
     // <JJ.MM.AAAA> — <où compléter> ».
     expect(fuehrerscheinSperrText({ nummer: "X", gueltigBis: "2026-07-31" }, MA_NOM, AUJ))
       .toBe(`${MA_NOM} · Führerschein abgelaufen seit 31.07.2026 — ${FAIT_ETABLI}`);

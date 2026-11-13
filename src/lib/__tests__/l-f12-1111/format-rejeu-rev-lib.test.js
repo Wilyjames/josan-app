@@ -7,7 +7,7 @@
 //     « 07:00 » : champ type=time, comparaisons de texte ;
 //   · P091-4 part lib (f16130df5) — `uhrzeitGueltig`, UN juge de la plage ;
 //   · G2 (bced4c0ab) — `euro()` arrondit comme `rund2` (règle tranchée par
-//     Wilfrid, BLANC-O4-PAIE-04 : le demi vers le haut) ; affichage seulement ;
+//     Proprietaire, BLANC-O4-PAIE-04 : le demi vers le haut) ; affichage seulement ;
 //   · G3/G4 — `zahlAusDe` ne devine plus « 1,234.56 » ni « 0.500 » ;
 //   · K1 (0e5d89256, ade6744356) — initiales d'un nom à émoji ;
 //   · K2 — jamais « -0,0 h ».

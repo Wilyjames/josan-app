@@ -5075,7 +5075,7 @@
      "kontrolle": "AUDIT",
      "stand": "ohne",
      "grund": "P2",
-     "bedeutung": "Lesequittung: eine LESUNG geht nicht ins universelle Verlauf (Q8, von Wilfrid entschieden) — sie ist beim Leser datiert, und eine Zeile je geöffnetem Aushang machte das Journal unlesbar",
+     "bedeutung": "Lesequittung: eine LESUNG geht nicht ins universelle Verlauf (Q8, von Proprietaire entschieden) — sie ist beim Leser datiert, und eine Zeile je geöffnetem Aushang machte das Journal unlesbar",
      "ergebnis": "ok",
      "erwartung": "P1 : aucune ligne de Verlauf (règle n°158), un message entre deux collègues est une conversation, pas un acte métier ; la lecture d'un message encore moins (Q8). Le trou est NOMMÉ, pas comblé ici : l'ajouter serait une décision de la maison"
     },

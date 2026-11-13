@@ -28,7 +28,7 @@ import { notificationsRepository } from "../../../modules/notifications/reposito
 
 const LNB = { name: "VT10F-LNB · Rita Voss", drole: "lnb" };
 const SAKRA = { name: "VT10F-Sakra · Marko Held", drole: "mitarbeiter" };
-const MASTER = { name: "VT10F-Master · Wilfrid Nya", drole: "master" };
+const MASTER = { name: "VT10F-Master · Proprietaire", drole: "master" };
 const TEAMLEITER = { name: "VT10F-Teamleiter · Nadine Roth", drole: "teamleiter" };
 
 let n = 0;

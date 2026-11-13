@@ -61,7 +61,7 @@
 //     05.09 disait que l app ne permettait pas au Teamleiter d exercer ce
 //     droit : la commande ne vivait que dans WirtschaftCockpit, sous quatre
 //     vues absentes de son menu, et la recette rendait un BLOCKED mesure. Le
-//     17.09, Wilfrid a decide que le teamleiter tranche : roles.js accorde
+//     17.09, Proprietaire a decide que le teamleiter tranche : roles.js accorde
 //     « rentab » a DISPO_ALLOW.teamleiter (c8219833, deploye). La recette
 //     ouvre donc la vue, deplie une Baustelle du tableau de pilotage, choisit
 //     UNE decision MARQUEE de ce lot (jamais une decision de la campagne), la
@@ -823,7 +823,7 @@ export const GESTE = {
   //      `lnSpurenLesen`). Une lecture vraie avant le geste ne prouve toujours
   //      rien (9e forme du faux vert).
   //  (3) La porte parle d abord : un toast « err »/« warn » est un refus.
-  //      24.09.2026, DECISION DE WILFRID (« droit etroit ») : la porte juge le
+  //      24.09.2026, DECISION DE PROPRIETAIRE (« droit etroit ») : la porte juge le
   //      domaine `ln_anforderung` (« LN anfordern » : ln plus le Teamleiter).
   //      Un refus de droit n est donc plus une question : son motif dit si le
   //      paquet servi est anterieur au correctif (« Leistungsnachweise »,
@@ -1065,7 +1065,7 @@ export const GESTE = {
     const toasts = await toastAbwarten(page, 200);
     // LA REPONSE DE LA PORTE D ABORD (24.09.2026). Un toast « err »/« warn »
     // est un refus : « Kein Team auf dieser Baustelle » (hooks.js
-    // `lnAnfordern`), ou le motif de la garde. Depuis la decision de Wilfrid
+    // `lnAnfordern`), ou le motif de la garde. Depuis la decision de Proprietaire
     // du meme jour (« droit etroit »), la porte juge `ln_anforderung` (« LN
     // anfordern » : master, chefin, lnb, teamleiter) : un refus qui nomme
     // encore « Leistungsnachweise » vient d un paquet anterieur au correctif,
@@ -1637,7 +1637,7 @@ export const GESTE = {
   //  `entscheidung` portait le Teamleiter (roles.js l.875), sa fiche de profil
   //  le lui promettait, et aucune vue de son menu ne menait a WirtschaftCockpit,
   //  seul ecran qui appelle `entscheidungUmsetzen` (befehle.metier.js l.320).
-  //  Le 17.09, Wilfrid a decide que le teamleiter tranche : DISPO_ALLOW.
+  //  Le 17.09, Proprietaire a decide que le teamleiter tranche : DISPO_ALLOW.
   //  teamleiter porte « rentab » (roles.js l.198, c8219833, deploye). Cette
   //  recette JOUE donc la commande, au lieu de prouver l absence de l ecran.
   //

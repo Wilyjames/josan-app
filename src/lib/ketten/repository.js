@@ -41,7 +41,7 @@
 //  chemin — ni `starten`, ni `vorbereiten`, ni `wiederholen` — qui pose un
 //  effet sans ce oui.
 //
-//  LE OUI COLLECTIF ATTEND WILFRID (§16). `SAMMEL_JA_ERLAUBT` vaut `false` :
+//  LE OUI COLLECTIF ATTEND PROPRIETAIRE (§16). `SAMMEL_JA_ERLAUBT` vaut `false` :
 //  `starten` n'autorise donc QUE l'étape noyau, et les cinq autres passent à
 //  `zu_genehmigen`, chacune avec son propre oui à donner.
 //
@@ -61,7 +61,7 @@ import { sGet, sSet, seriellesRepository, aufSchreiben } from "../storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { torWache } from "../torwache.js";
 import { logEreignis, ohneWarten, akteurPerson, verlaufAkteur } from "../verlauf.js";
-import { clean } from "../format.js";
+import { clean } from "../format.js"; import { schalterAn } from "../../data/backendFlag.js";   // FAUTE-A2-partiels-13 (13.11) : interrupteur en fin de fichier
 import { darfSchreiben, schreibRechteAktuell, schreibRollen, DROLE_LABEL, istProfil } from "../roles.js";
 import {
   SAMMEL_JA_ERLAUBT, ausfuehrungsSchluessel, naechsterRang, freigabe as freigabeMachen,
@@ -209,7 +209,7 @@ export const KETTEN_REFUS = Object.freeze({
   ohne_ziel: "Ohne Akte oder Baustelle wird keine Audit-Probe vorbereitet.",
   ohne_ersatz: "Ohne benannten Ersatz wird keine Kette geöffnet.", ohne_objekt: "Ohne die Frist, um die es geht, wird keine Kette geöffnet.",   // SMART CH8
   ohne_grund: "Ohne Grund wird nichts zurückgenommen.",
-  schon_abgebrochen: "Diese Kette ist schon abgebrochen.",
+  schon_abgebrochen: "Diese Kette ist schon abgebrochen.", ersatz_gesperrt: "Der Ersatz ist schon eingeplant — ein anderer Ersatz geht erst, wenn Schritt 1 zurückgezogen ist.",   // FAUTE-A2-partiels-01 (audit 13.11) : une étape est partie — le remplaçant ne change plus, et cela se DIT
 });
 const kRefus = (code, extra) => ({ refus: { code, text: KETTEN_REFUS[code], ...(extra || null) } });
 
@@ -229,7 +229,7 @@ const kRefus = (code, extra) => ({ refus: { code, text: KETTEN_REFUS[code], ...(
  *   `ersatz_planbar` vaut `null` — NON LU, donc bloquant. On ne déclare pas
  *   quelqu'un planifiable parce qu'on n'a pas su demander.
  * `kundenregelGeprueft` : la règle client de l'étape 6 n'existe pas encore
- *   dans la maison (décision ouverte de Wilfrid). Sans jugement humain
+ *   dans la maison (décision ouverte de Proprietaire). Sans jugement humain
  *   explicite, elle vaut `null` : l'étape 6 reste bloquée et NOMME ce qui
  *   manque, au lieu d'envoyer ou de se taire.
  */
@@ -688,7 +688,7 @@ const _kettenRoh = {
     // Le contexte ne se réécrit que tant que RIEN n'est parti. Changer le
     // remplaçant d'un dossier dont le plan est déjà écrit ferait croire que la
     // personne au plan est l'autre.
-    const angefangen = !!da && nurListe(da.schritte).some((s) => s.stand !== "offen" && s.stand !== "zu_genehmigen");
+    const angefangen = !!da && nurListe(da.schritte).some((s) => s.stand !== "offen" && s.stand !== "zu_genehmigen"); if (angefangen && !ende && txt(ktx.ersatz) && txt((da.kontext || {}).ersatz) && txt(da.kontext.ersatz).toLowerCase() !== txt(ktx.ersatz).toLowerCase()) return { ...kRefus("ersatz_gesperrt", { ersatz: txt(da.kontext.ersatz) }), neu: false, geaendert: false, unveraendert: true, kette: { ...da, stand: ketteStand(da), zaehler: ketteZaehler(da) } };   // FAUTE-A2-partiels-01 (audit 13.11) : un AUTRE remplaçant sur un dossier commencé rendait `unveraendert` sans un mot (kette.js:345 « il refuse le changement ») — rien n'a changé (F47 ⑤), et le refus dit pourquoi
     // Une étape dont un effet a pu partir (un refus « blockiert » n'en est pas une).
     const effektWeg = !!da && nurListe(da.schritte).some((s) => s.stand === "erledigt" || s.stand === "fehlgeschlagen" || !!s.ergebnis);
     // F47 : un contexte gelé se COMPLÈTE, il ne se réécrit pas. Le `sid` de la
@@ -717,15 +717,15 @@ const _kettenRoh = {
     // qui ne change rien se dit `unveraendert`, elle ne disparaît pas du récit).
     if (da && !geaendert) return { neu: false, geaendert: false, unveraendert: true,
       kette: { ...da, stand: ketteStand(da), zaehler: ketteZaehler(da) } };
-    if (da) {
+    if (da) { const jaZurueck = !angefangen && jaAnErsatzAn() && txt(da.kontext && da.kontext.ersatz).toLowerCase() !== txt(neuKtx && neuKtx.ersatz).toLowerCase() ? nurListe(da.schritte).filter((s) => s && s.freigabe).map((s) => s.code) : [];   /* FAUTE-A2-partiels-13 (13.11, OUI M1) : sous EIN, un oui donné pour l'ancien remplaçant ne vaut pas pour le nouveau */
       await sSet(KETTEN_KEY, alt.map((k) => (k.id === da.id
         ? { ...k, id: zielId, ...(zielId !== da.id ? { vorherId: da.id } : null),
-          kontext: neuKtx, basis, geaendertAm: am } : k)));
+          kontext: neuKtx, basis, geaendertAm: am, ...(jaZurueck.length ? { schritte: nurListe(k.schritte).map((s) => (s && s.freigabe ? { ...s, freigabe: null, stand: s.stand === "zu_genehmigen" ? "offen" : s.stand } : s)) } : null) } : k)));
       await spure({ aktion: "kette_kontext_geaendert", akteur: person,
         rolle: DROLE_LABEL[rolle] || rolle, ref: zielId,
         vorher: txt(da.kontext && da.kontext.ersatz) || null,
         nachher: txt(neuKtx && neuKtx.ersatz) || null,
-        details: { kette: def.code, angefangen, ...(zielId !== da.id ? { vorherId: da.id } : null) } });
+        details: { kette: def.code, angefangen, ...(zielId !== da.id ? { vorherId: da.id } : null), ...(jaZurueck.length ? { jaZurueckgesetzt: jaZurueck } : null) } });   if (jaZurueck.length) { try { await glockeFuerFehlendeFreigabe({ ...da, id: zielId, kontext: neuKtx }, jaZurueck.map((code) => { const d = schrittVon(def, code); return { code, grund: "falsche_rolle", bereich: d ? d.bereich : "" }; })); } catch (e) { console.warn("[kette] ja-zurück Glocke", e); } }   // FAUTE-A2-partiels-13 : les oui retombés sont NOMMÉS au Verlauf, et qui peut redonner le oui est prévenu (cloche)
       const frisch = findeK(nurListe(await sGet(KETTEN_KEY, null)), zielId);
       return { neu: false, geaendert: true, unveraendert: false,
         kette: { ...frisch, stand: ketteStand(frisch), zaehler: ketteZaehler(frisch) } };
@@ -1031,7 +1031,7 @@ const _kettenRoh = {
     const kFrisch = findeK(frisch, id) || k;
     const rang = naechsterRang(kFrisch);
     // ------------------------------------------------------------
-    //  16.10.2026 · BUGS-947 (constat L14, tranché par Wilfrid) — UNE ÉTAPE
+    //  16.10.2026 · BUGS-947 (constat L14, tranché par Proprietaire) — UNE ÉTAPE
     //  DÉFAITE NE SE REJOUAIT PLUS JAMAIS DANS SON DOSSIER.
     //
     //  MESURÉ en écrivant le banc de S066-8. L'aller repose `kette.basis` sur
@@ -1245,4 +1245,4 @@ function lektionTitel(kette, code) {
 function lektionAusfuehrer() {
   return Object.fromEntries(["ln", "unterkunft", "material"].map((b) => ["lektion_beachten_" + b, (kette, opt) =>
     aufgabeFuer(kette, "lektion_beachten_" + b, { ...opt, besitzerRolle: lektionTraeger(b), titel: lektionTitel(kette, "lektion_beachten_" + b) })]));
-}
+} export const JA_AN_ERSATZ_SCHALTER = "ketten.ja_an_ersatz"; function jaAnErsatzAn() { try { return schalterAn(JA_AN_ERSATZ_SCHALTER); } catch { return false; } }   // FAUTE-A2-partiels-13 (OUI M1 …zgkh) : interrupteur read_from["ketten.ja_an_ersatz"], fiche docs/schalter/ketten-ja-an-ersatz.md

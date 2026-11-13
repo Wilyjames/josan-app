@@ -1,0 +1,9 @@
+{
+  "name": "josan-sicherung",
+  "private": true,
+  "type": "module",
+  "description": "T18 (C) : copie chiffrée nocturne vers R2. Rien n'est déployé par ce dépôt.",
+  "dependencies": {
+    "postgres": "3.4.7"
+  }
+}

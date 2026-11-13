@@ -13,10 +13,11 @@ import { describe, it, expect, vi } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { css } from "../styles.js";
+import { quelle } from "./_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const lies = (r) => fs.readFileSync(path.join(SRC, r), "utf8");
-const APP = lies("legacy/App.jsx");
+const APP = quelle();
 const ab = (a, b) => APP.slice(APP.indexOf(a), APP.indexOf(b, APP.indexOf(a) + 1));
 const MA = ab("function MA({data:weltRoh", "function MaPlan(");
 const MAPLAN = ab("function MaPlan(", "function MaStunden(");

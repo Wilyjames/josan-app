@@ -339,7 +339,7 @@ describe("R26 · la restauration REND l'état de la photo", () => {
 //      `qualis`, `lohnkonfig`), ce qui se SAISIT part. »
 //  `lib/backup.js` ne connaissait que deux exceptions : `dispoprofiles` et
 //  `lohnkonfig`. Les autres paramètres nommés y passaient à la benne.
-//  02.09 — Wilfrid tranche (Q45/Q46/Q47) : la règle du lieu l'emporte. Les
+//  02.09 — Proprietaire tranche (Q45/Q46/Q47) : la règle du lieu l'emporte. Les
 //  deux boutons de l'écran Diagnose disent maintenant la même chose.
 // ============================================================
 describe("R26 · deux resets, un seul verdict sur le même paramètre", () => {
@@ -352,7 +352,7 @@ describe("R26 · deux resets, un seul verdict sur le même paramètre", () => {
     expect((await sGet("state:verwaltung", {})).maDokumente, "les papiers des Mitarbeiter").toHaveLength(1);
   });
 
-  // 02.09.2026 — décision de Wilfrid, les 245 : `state:qualis` rejoint les
+  // 02.09.2026 — décision de Proprietaire, les 245 : `state:qualis` rejoint les
   // clés gardées par `dashboardsZuruecksetzen`. Ce que cela remplace : la
   // portée de reset « décidée et écrite » de l'AUDIT 06.08 (JOSAN-P1-009),
   // « ce qu'un reset détruit reste décidé par STATE_KEYS ». La règle du lieu
@@ -409,7 +409,7 @@ describe("R26 · deux resets, un seul verdict sur le même paramètre", () => {
 //  demandait ni motif, ni mot, ne prenait aucune photo, n'écrivait aucune
 //  trace — et emportait l'audit des remises à zéro avec le reste.
 //
-//  02.09.2026 — décision de Wilfrid, les 245 : la trace de QUI a remis
+//  02.09.2026 — décision de Proprietaire, les 245 : la trace de QUI a remis
 //  l'app à zéro et POURQUOI survit à l'effacement des protocoles. Ce que
 //  cela remplace : le Wortlaut n°41 (« même les Protokolle » du jeu de
 //  test), qui justifiait `sSet(ADMIN_RESET_AUDIT_KEY, [])`. Les journaux
@@ -422,7 +422,7 @@ describe("R26 · deux resets, un seul verdict sur le même paramètre", () => {
 //  Le Werksreset écrit son acte fondateur juste après son ménage
 //  (`modules/demo/global.js`) ; l'effacement des protocoles écrit le sien (⒬).
 //
-//  03.09.2026 — WILFRID TRANCHE (Q3) : IL RESTAIT LE MOTIF ET LE NOM. Le
+//  03.09.2026 — PROPRIETAIRE TRANCHE (Q3) : IL RESTAIT LE MOTIF ET LE NOM. Le
 //  bouton demandait un mot magique et rien d'autre ; l'audit portait donc
 //  `grund: null` et `wer: "Administrator"` — ni pourquoi, ni qui, pour le
 //  geste qui efface la mémoire de l'app. Le motif devient obligatoire,
@@ -434,10 +434,10 @@ describe("R26 · l'effacement des protocoles laisse ce qu'il faut derrière lui"
   it("⒪ RÉPARÉ — `adminProtokolleLoeschen` LAISSE l'audit des remises à zéro", async () => {
     await dashboardsZuruecksetzen({ rolle: "master",  wer: "Admin", grund: "fin de recette" });
     expect(await dashboardResetAudit(), "l'audit existe avant").toHaveLength(1);
-    // 03.09.2026 — WILFRID TRANCHE (Q3) : l'appel nu n'existe plus, le motif
+    // 03.09.2026 — PROPRIETAIRE TRANCHE (Q3) : l'appel nu n'existe plus, le motif
     // est obligatoire. Cette preuve-ci mesure la SURVIE de l'audit, pas la
     // porte ; elle passe donc le motif que la décision impose.
-    await adminProtokolleLoeschen({ rolle: "master",  wer: "Wilfrid", grund: "fin de recette" });
+    await adminProtokolleLoeschen({ rolle: "master",  wer: "Proprietaire", grund: "fin de recette" });
     expect((await dashboardResetAudit()).map((e) => e.aktion),
       "la remise à zéro reste nommée, et l'effacement des protocoles s'ajoute")
       .toEqual(["dashboards_zurueckgesetzt", "protokolle_geloescht"]);
@@ -445,7 +445,7 @@ describe("R26 · l'effacement des protocoles laisse ce qu'il faut derrière lui"
 
   it("⒫ RÉPARÉ — …et prend bien la sauvegarde préalable que son commentaire promet", async () => {
     // Q3 (03.09) : motif obligatoire — voir la preuve ⒭ plus bas.
-    await adminProtokolleLoeschen({ rolle: "master",  wer: "Wilfrid", grund: "fin de recette" });
+    await adminProtokolleLoeschen({ rolle: "master",  wer: "Proprietaire", grund: "fin de recette" });
     expect(await sGet(AUTO_RESET_BACKUP_KEY, null),
       "le commentaire disait « le backup préalable les garde » en effaçant "
       + "`state:eventlog_archiv`, mais décrivait la sauvegarde d'une AUTRE "
@@ -455,7 +455,7 @@ describe("R26 · l'effacement des protocoles laisse ce qu'il faut derrière lui"
   });
 
   it("⒬ RÉPARÉ — l'effacement du journal ouvre le journal neuf par son propre acte", async () => {
-    await adminProtokolleLoeschen({ rolle: "master",  wer: "Wilfrid", grund: "fin de recette" });
+    await adminProtokolleLoeschen({ rolle: "master",  wer: "Proprietaire", grund: "fin de recette" });
     const journal = await sGet("state:eventlog", []);
     expect(journal,
       "le Werksreset écrit son acte fondateur (`modules/demo/global.js`). Ici, "
@@ -463,7 +463,7 @@ describe("R26 · l'effacement des protocoles laisse ce qu'il faut derrière lui"
       + "effacé : l'écran d'historique s'ouvrait vide et innocent")
       .toHaveLength(1);
     expect(journal[0].aktion, "…et cet acte se nomme").toBe("protokolle_geloescht");
-    expect(journal[0].akteur, "…il nomme la personne, pas un rôle (n°159)").toBe("Wilfrid");
+    expect(journal[0].akteur, "…il nomme la personne, pas un rôle (n°159)").toBe("Proprietaire");
     expect(journal[0].grund, "…et il porte le motif").toBe("fin de recette");
     expect(journal[0].ts, "…daté, comme l'exige le cahier §1").toMatch(/^\d{4}-\d{2}-\d{2}T/);
   });
@@ -478,7 +478,7 @@ describe("R26 · l'effacement des protocoles laisse ce qu'il faut derrière lui"
   });
 
   // --------------------------------------------------------
-  //  03.09.2026 — WILFRID TRANCHE (Q3). Les deux boutons rouges de la carte
+  //  03.09.2026 — PROPRIETAIRE TRANCHE (Q3). Les deux boutons rouges de la carte
   //  « Zurücksetzen » effacent la même mémoire ; ils exigeaient deux choses
   //  différentes. Le voisin (`dashboardsZuruecksetzen`) refuse un motif vide
   //  depuis toujours ; « Alle System- und Materialprotokolle endgültig
@@ -489,9 +489,9 @@ describe("R26 · l'effacement des protocoles laisse ce qu'il faut derrière lui"
   //  l'audit nomme la PERSONNE.
   // --------------------------------------------------------
   it("⒭ Q3 — le motif est obligatoire, blancs compris, et un refus n'écrit RIEN", async () => {
-    await expect(adminProtokolleLoeschen({ rolle: "master",  wer: "Wilfrid", grund: "" })).rejects.toThrow(/Grund/);
-    await expect(adminProtokolleLoeschen({ rolle: "master",  wer: "Wilfrid", grund: "   " })).rejects.toThrow(/Grund/);
-    await expect(adminProtokolleLoeschen({ rolle: "master",  wer: "Wilfrid" })).rejects.toThrow(/Grund/);
+    await expect(adminProtokolleLoeschen({ rolle: "master",  wer: "Proprietaire", grund: "" })).rejects.toThrow(/Grund/);
+    await expect(adminProtokolleLoeschen({ rolle: "master",  wer: "Proprietaire", grund: "   " })).rejects.toThrow(/Grund/);
+    await expect(adminProtokolleLoeschen({ rolle: "master",  wer: "Proprietaire" })).rejects.toThrow(/Grund/);
     await expect(adminProtokolleLoeschen({ rolle: "master" })).rejects.toThrow(/Grund/);
     expect(await sGet("state:eventlog", null),
       "le refus est jeté AVANT la photo et avant le vidage : le journal est intact")
@@ -502,13 +502,13 @@ describe("R26 · l'effacement des protocoles laisse ce qu'il faut derrière lui"
   });
 
   it("⒭ Q3 — l'audit nomme la PERSONNE, jamais « Administrator » par défaut", async () => {
-    const r = await adminProtokolleLoeschen({ rolle: "master",  wer: "Romuald Wilfrid Nya", grund: "fin de recette" });
-    expect(r.eintrag.wer, "le nom réel voyage jusqu'à l'audit").toBe("Romuald Wilfrid Nya");
+    const r = await adminProtokolleLoeschen({ rolle: "master",  wer: "Romuald Proprietaire", grund: "fin de recette" });
+    expect(r.eintrag.wer, "le nom réel voyage jusqu'à l'audit").toBe("Romuald Proprietaire");
     expect(r.eintrag.grund, "…avec le motif exigé, débarrassé de ses blancs").toBe("fin de recette");
     const audit = await dashboardResetAudit();
-    expect(audit.at(-1).wer, "…et c'est ce que l'écran d'audit lira").toBe("Romuald Wilfrid Nya");
+    expect(audit.at(-1).wer, "…et c'est ce que l'écran d'audit lira").toBe("Romuald Proprietaire");
     const journal = await sGet("state:eventlog", []);
-    expect(journal[0].akteur, "…le Verlauf nomme le même être humain").toBe("Romuald Wilfrid Nya");
+    expect(journal[0].akteur, "…le Verlauf nomme le même être humain").toBe("Romuald Proprietaire");
   });
 
   it("⒭ Q3 — un RÔLE passé dans la case « qui » ne devient pas quelqu'un", async () => {

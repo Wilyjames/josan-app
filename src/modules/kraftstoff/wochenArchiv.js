@@ -2,7 +2,7 @@
 //  WORTLAUT 523 ① (09.10.2026) — LE DOSSIER KRAFTSTOFF DU MITARBEITER.
 //  « pour le krafstoß il doit avoir un dossier pour les mitarbeiter qui
 //  archive leurr consomation de carburant par semaine avec leur estimation »
-//  (Wilfrid, CEO). Clause : « pour chaque Mitarbeiter, une archive par
+//  (Proprietaire, CEO). Clause : « pour chaque Mitarbeiter, une archive par
 //  semaine (KW) de sa consommation de carburant : l'estimation de la semaine
 //  (416 ①, 419 ①), le décaissé (Tankgeld envoyé, Tankbeleg validé), le
 //  reste, l'écart, et le hors planning par motif ; chaque semaine passée est

@@ -4,7 +4,7 @@
 //  que rien ne maintient » (R04 ③).
 //
 //  POURQUOI CE BANC EXISTE. Le 02-03.09 ce cas a été écarté en LISANT le code :
-//  « aucune porte ne peut poser un `uebertrag > 0` sans `jahr` ». Wilfrid
+//  « aucune porte ne peut poser un `uebertrag > 0` sans `jahr` ». Proprietaire
 //  n'accepte plus un verdict rendu à la lecture. On ne relit donc rien : on
 //  TENTE de produire l'état dénoncé par les PORTES RÉELLES du module — les
 //  trois écritures du compte d'Urlaub (`urlaubSpeichern`, `urlaubVerbuchen`,

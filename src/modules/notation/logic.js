@@ -8,7 +8,7 @@
 //      ponctualité via check-in) montrée À CÔTÉ de la note manuelle (★ 0–5
 //      des Stammdaten) — jamais visible du Mitarbeiter (§3.4, gate serveur).
 //    · Stellungnahme : chantier + Mitarbeiter CONCERNÉ. Décision 08.08.2026
-//      (Wilfrid) : « on doit manuellement trancher si c'est notre
+//      (Proprietaire) : « on doit manuellement trancher si c'est notre
 //      Mitarbeiter qui a eu tort et dans ce cas sa note diminue. » Être
 //      nommé dans une Stellungnahme n'est donc PAS une faute — c'est une
 //      question ouverte. Tant que personne n'a tranché, la note ne bouge
@@ -17,7 +17,7 @@
 //      qu'une note trop douce.
 // ============================================================
 import { clean } from "../../lib/format.js"; import { berlinTag } from "../../lib/dates.js";   // mod-notation 1111 ① : le mois d'un point est celui de Berlin
-import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; import { schalterAn } from "../../data/backendFlag.js";   // W4 · 27.10.2026 : droits nommés (role_permissions) ; AUDIT2-1113 A2-gestes-08 : schalterAn
 
 export const NOTE_START = 100;
 
@@ -30,7 +30,7 @@ export const BEWERTUNG_QUELLE = [
   "ln_verspaetung", "tankbeleg_fehlt", "dokument_verspaetung",
 ];
 // ============================================================
-//  05.09.2026 — DÉCISION 20 DE WILFRID (S65, « Pünktlichkeit »), CONTRE LA
+//  05.09.2026 — DÉCISION 20 DE PROPRIETAIRE (S65, « Pünktlichkeit »), CONTRE LA
 //  RECOMMANDATION DE LA SESSION : **PROPOSITION PUIS DÉCISION HUMAINE.**
 //
 //  CE QUI ÉTAIT ÉCRIT, ET QUE CETTE DÉCISION DÉFAIT : `puenktlichkeit`
@@ -39,7 +39,7 @@ export const BEWERTUNG_QUELLE = [
 //  check-in, en cascade de `antraege#checkinBuchen`. Signature d'échec
 //  nommée par S65 : « la note tombe à 96 AVANT toute décision humaine ».
 //
-//  CE QUE WILFRID A TRANCHÉ : le retard mesuré au check-in devient une
+//  CE QUE PROPRIETAIRE A TRANCHÉ : le retard mesuré au check-in devient une
 //  PROPOSITION d'événement, en attente d'une décision humaine — le MÊME
 //  mécanisme que la Schuldfrage (décision du 08.08.2026 : « nommer
 //  quelqu'un n'abaisse plus sa note »). La note ne bouge qu'après l'OK ;
@@ -532,7 +532,7 @@ export function ohneBewertung(mitarbeiter, ereignisse) {
 //  homme n'avait donc aucun retour, pour personne, jamais — et la note reste
 //  le seul chiffre de la maison qu'il ne voit pas (Wortlaut 32).
 //
-//  LA RÈGLE POSÉE PAR WILFRID (04.09.2026) : toute décision tranchée reste
+//  LA RÈGLE POSÉE PAR PROPRIETAIRE (04.09.2026) : toute décision tranchée reste
 //  RÉVISABLE par un rôle habilité, avec MOTIF obligatoire, ancien → nouveau
 //  au Verlauf et refus sur mois clos. Ces deux fonctions sont la moitié PURE
 //  de cette règle (la porte les applique, l'écran les redit).
@@ -581,4 +581,22 @@ export function regelZahl(v) {
   if (v === "" || v == null) return "";
   const n = +v;
   return Number.isFinite(n) ? n : "";
+}
+
+// AUDIT2-1113 · A2-gestes-08 — LA PASTILLE « OBJEKTIV » COMPTE LES POINTS OBJECTIFS (décision du propriétaire, 13.11
+// 04:40Z, choix a). L'aide de l'écran dit « Objektive Note = Bestätigungs-Quote + LN-Termintreue + Tankbelege + Dokumente » ;
+// la pastille montrait le taux de réponse SEUL dès qu'il existait (n°201) : « Tankbeleg fehlt −2 » paraissait sans effet.
+// Sous l'interrupteur `notation:objektiv_mit_punkten` (AUS = aujourd'hui) : taux de la semaine + les points des sources
+// objectives posés à la main (LN, Tankbeleg, Dokument), borné 0–100. Le taux remplace la composante « bestaetigungs_quote ».
+// Fiche : docs/schalter/notation-objektiv-mit-punkten.md.
+export const OBJEKTIV_MIT_PUNKTEN_SCHALTER = "notation:objektiv_mit_punkten";
+const OBJEKTIV_PUNKTE_QUELLEN = AUTO_QUELLEN.filter((q) => q !== "bestaetigungs_quote");
+export function objektivAnzeige(objektivLive, n, { an = null } = {}) {
+  const fallback = n ? n.objektiv : null;
+  if (objektivLive == null) return fallback;
+  let ein = an; if (ein == null) { try { ein = schalterAn(OBJEKTIV_MIT_PUNKTEN_SCHALTER); } catch { ein = false; } }
+  if (!ein) return objektivLive;
+  const punkte = ((n && n.ereignisse) || []).filter((e) => e && OBJEKTIV_PUNKTE_QUELLEN.includes(e.quelle))
+    .reduce((x, e) => x + (+e.delta || 0), 0);
+  return clamp(objektivLive + punkte);
 }

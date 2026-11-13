@@ -1,6 +1,6 @@
 # LAUF 4 · lot M3 · LE SOMBRE ET LE RESPONSIVE — l'ampleur, mesurée
 
-Ordre de Wilfrid du 12.10 : « tt ce qui se fait doit etre responsive et adapter a tt type d ecran » et « le dark mode qui doit etre corriger et optimiser pour tt lapplication ».
+Ordre de Proprietaire du 12.10 : « tt ce qui se fait doit etre responsive et adapter a tt type d ecran » et « le dark mode qui doit etre corriger et optimiser pour tt lapplication ».
 
 **Échantillon mesuré** : 8 vues (einsatzleiter), **4 largeurs × 2 thèmes**, volets ouverts — 108 mesures, aucune écriture. Le thème se pose sans rien écrire : l'app lit son réglage dans `localStorage` (`josan:anzeige`, `src/lib/geraete-schluessel.js:27`), jamais en base. Chaque ligne porte le thème **demandé** et le thème **posé** ; l'auditeur crie si les deux diffèrent, et il ne l'a jamais fait.
 
