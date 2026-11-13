@@ -7914,7 +7914,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   // jour actif AVANT d, sans écraser l'existant ; notifs dédupliquées.
   // Bloc 6 (mission 48) : la règle de fusion vit dans lib/vortag.js (testée) —
   // un VORSCHLAG pur : seules les cellules vides sont remplies.
-  const teamVomVortag=(bi,d)=>{if(nurLesen)return;
+  const teamVomVortag=(bi,d)=>{if(nurLesen)return;if(stammSchalterAn("planung:edit_monat_zu")&&monatSperrt(d))return;/* AUDIT3 A3-app-T3-01 (13.11) : le mois clos, sous interrupteur AUS planung:edit_monat_zu — docs/schalter/planung-edit-monat-zu.md */if(sim&&!simAus.current){toast(tt("Im Zwilling nicht möglich — erst übernehmen oder verwerfen."),"warn");return;}   /* AUDIT3 A3-app-T3-04/T4-03 (13.11) : pendant la simulation, ce geste écrivait le VRAI plan et prévenait ; il est fermé jusqu'à « übernehmen » ou « Verwerfen » */
     const b=week.blocks[bi];if(!b)return;
     const p=letzterTagMitTeam(b,d);
     if(p<0){toast(tt("Kein vorheriger Tag mit Team in dieser Baustelle."),"warn");return;}
@@ -8187,7 +8187,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     const zuletzt=uebZuletzt(b,bi,von).filter(p=>kannMaterial||!p.startsWith("material:"));
     const ziele=uebZielTage(b,von,"alle").filter(d=>!monatUrteil(d));
     setUebBogen({bi,von,posten:zuletzt,zuletzt,ziele,modus:UEB_MODUS.UEBERSCHREIBEN});};
-  const uebAusfuehren=(bogen)=>{if(nurLesen||!bogen)return;
+  const uebAusfuehren=(bogen)=>{if(nurLesen||!bogen)return;if(sim&&!simAus.current){toast(tt("Im Zwilling nicht möglich — erst übernehmen oder verwerfen."),"warn");return;}   /* AUDIT3 A3-app-T3-04/T4-03 (13.11) : pendant la simulation, ce geste écrivait le VRAI plan et prévenait ; il est fermé jusqu'à « übernehmen » ou « Verwerfen » */
     const {bi,von,modus}=bogen;if(!week.blocks[bi])return;
     const posten=bogen.posten.filter(p=>kannMaterial||!p.startsWith("material"));
     const ziele=bogen.ziele.filter(d=>d!==von&&!monatUrteil(d));
@@ -8233,7 +8233,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     const ziele=von===6?[]:zielTage(von,"folgetag");
     setDupBogen({bi,von,ziele,teile:{infos:true,team:true,material:true},
       modi:Object.fromEntries(ziele.map(d=>[d,zielBelegt(b,d)?"":DUP_MODUS.UEBERSCHREIBEN]))});};
-  const dupAusfuehren=(bogen)=>{if(nurLesen||!bogen)return;
+  const dupAusfuehren=(bogen)=>{if(nurLesen||!bogen)return;if(sim&&!simAus.current){toast(tt("Im Zwilling nicht möglich — erst übernehmen oder verwerfen."),"warn");return;}   /* AUDIT3 A3-app-T3-04/T4-03 (13.11) : pendant la simulation, ce geste écrivait le VRAI plan et prévenait ; il est fermé jusqu'à « übernehmen » ou « Verwerfen » */
     const {bi,von,teile}=bogen;
     const alleZiele=bogen.ziele.filter(d=>bogen.modi[d]&&bogen.modi[d]!=="ueberspringen");
     const ziele=alleZiele.filter(d=>d<7&&!monatSperrt(d));
@@ -8877,7 +8877,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     //  fertig » n'ecrira qu'aux personnes dont une case a change. Les avis
     //  des autres chantiers passent, intacts.
     const bl=zwillingBlase;const z=n&&n.ziel;
-    if(bl&&z&&z.weekTag===bl.tag&&bl.kaesten.includes(z.block)&&(bl.d==null||z.tag===bl.d)){
+    if(bl&&z&&n.typ!=="schicht_entfernt"&&n.typ!=="baustelle_storniert"&&z.weekTag===bl.tag&&bl.kaesten.includes(z.block)&&(bl.d==null||z.tag===bl.d)){   /* AUDIT3 A3-app-T3-03/T4-01 (13.11) : le RETRAIT et l'ANNULATION ne se retiennent pas — « Zwilling fertig » ne prévient que l'occupant actuel, le retiré n'aurait rien su */
       setZwillingBlase(s=>s?{...s,zahl:(s.zahl||0)+1}:s);
       return Promise.resolve(false);} /* 24.10, ordre de Wilfrid : TOUT commence par « Plan an alle senden » — une cloche de Schicht (zugewiesen/geaendert) vers un homme a qui la semaine A VENIR n'a pas ete envoyee ne part PAS (meme juge que le portail : schichtFreigegeben) ; la dette reste comptee par la ligne Plan senden, et l'envoi la solde. Pose sur une ligne existante : App.jsx est cite par numero de ligne. */ if((n&&(n.typ==="schicht_zuweisung"||n.typ==="schicht_aenderung"))&&z&&z.weekTag&&String(n.an||"").startsWith("ma:")){const w2=z.weekTag===(week&&week.tag)?week:((data&&data.weeks)||[]).find(x=>x&&x.tag===z.weekTag);const m2=(((data&&data.stammdaten&&data.stammdaten.mitarbeiter)||[]).find(x=>x&&x.id===String(n.an).slice(3)));if(w2&&m2&&!schichtFreigegeben({tag:w2.tag,monday:w2.monday,name:m2.name,waState}))return Promise.resolve(false);}
     return notificationsRepository.sende(n).then(()=>true,e=>{console.warn("[plan] notification",e);
@@ -9445,7 +9445,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     logEreignis({domaene:"plan",aktion:"zeile_verschoben",ref:week.tag,vorher:String(r.von+1),nachher:String(r.nach+1),
       details:{woche:week.tag,block:bi,von:r.von,nach:r.nach}}).catch(()=>{});
   };
-  const delPersonenZeile=async(bi,pi)=>{
+  const delPersonenZeile=async(bi,pi)=>{if(sim&&!simAus.current){toast(tt("Im Zwilling nicht möglich — erst übernehmen oder verwerfen."),"warn");return;}   /* AUDIT3 A3-app-T3-04/T4-03 (13.11) : pendant la simulation, ce geste écrivait le VRAI plan et prévenait ; il est fermé jusqu'à « übernehmen » ou « Verwerfen » */
     if(nurLesen)return;
     const row=week&&week.blocks[bi]&&week.blocks[bi].pers[pi];
     if(!row)return;
@@ -9822,7 +9822,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   const delP=(bi,pi,d)=>{
     // S13 — même verrou que `setP` : vider la cellule d'un mois clos, c'est
     // retirer des heures déjà payées.
-    if(monatSperrt(d))return;
+    if(monatSperrt(d))return;if(sim&&!simAus.current){toast(tt("Im Zwilling nicht möglich — erst übernehmen oder verwerfen."),"warn");return;}   /* AUDIT3 A3-app-T4-03 (13.11) : × d'une case pendant la simulation vidait la VRAIE case et prévenait ; fermé jusqu'à « übernehmen » ou « Verwerfen » */
     const zelle=week.blocks[bi]?.pers[pi]?.perDay[d]||{};
     // W5 (30.09.2026, clause 241 ①) — la corbeille prévient celui qui allait
     // VRAIMENT sur le chantier. Elle lisait `zelle.gemeldet` et l'ordre
@@ -16135,12 +16135,12 @@ function printEinsatzplan(week,sagen){
 // contredirait l'écran qui l'a ouvert. `null` = l'appelant n'en a pas passé,
 // et `karteOder` retombe alors sur le seul magasin `ist`, ce qui EST le
 // comportement d'hier, nommé et non deviné.
-function printLohnabrechnung(data,sd,name,mk,ist,sagen,kategorien,befund=null){
+import { zaehltMit as zaehltMitBulletin } from "../modules/lohn/logic.js"; import { lohnMonatKonfig as lohnMonatKonfigBulletin } from "../modules/lohn/lohnMonatQuelle.js";   /* AUDIT3 A3-app-T6-01 (13.11) : la borne du jour du Lohn-Monat (zaehltMit/bisTag), import au niveau module sur la ligne de la fonction (remplacement, pas d'insertion) */ function printLohnabrechnung(data,sd,name,mk,ist,sagen,kategorien,befund=null){
   const dire=(m)=>{ if(sagen)sagen(m,"warn"); else console.warn("[pdf]",m); };
   const bef=karteOder(befund,{ist});
   // n°320 — LE BULLETIN DE PAIE. Une espace surnuméraire et le PDF sortait
   // vide : zéro ligne, zéro heure, pour un homme qui a travaillé.
-  const all=allEinsaetze(data).map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date&&e.wirk.zaehlt&&gleicherName(e.name,name)&&monthKey(e.date)===mk).sort((a,b)=>a.date-b.date);
+  const bisK=stammSchalterAn("lohn:bulletin_bis_heute")?lohnMonatKonfigBulletin(null):null;   /* AUDIT3 A3-app-T6-01 : sous interrupteur AUS, le bulletin ne paie plus une Schicht d'après aujourd'hui (ni celle du jour pas encore finie) — même porte que la table LOHN-GRUNDLAGE ; fiche docs/schalter/lohn-bulletin-bis-heute.md */ const all=allEinsaetze(data).map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date&&e.wirk.zaehlt&&gleicherName(e.name,name)&&monthKey(e.date)===mk&&(!bisK||zaehltMitBulletin(e,bisK,null))).sort((a,b)=>a.date-b.date);
   const maK=maByName(sd,name);
   const kl=(kategorien&&kategorien.length&&maK)?kategorienLohn(sd,maK,kategorien):null;
   const katSum=kl?geldLinie(Object.values(kl.je).filter(k=>k.summe>0).reduce((s,k)=>s+k.summe,0)):0;
