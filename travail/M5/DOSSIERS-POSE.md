@@ -8,20 +8,18 @@ Prod : coord/train-ecrans-5 @4c2d28014c. Ton ordre …46t5 (20:10Z) : tout hotfi
 perf index @af47370afa, plan-update @05751add35, crédit de connexion @f8f6b08232 (sans le commit des filtres Datencenter, qui attend sa nav). M4 a assemblé la branche de pose lui-même. Tout hotfix en cours merge 46b5f01613 avant son BON.
 
 ## DÉPLOIEMENT n°3 : POSÉ EN PROD 22:34Z @dcbc08928a (quelle-dokumente @aad5897f33 + tank @f47ca6b794 + 432670). Planungsassistent et ausgabe-art : reportés au n°4.
-## DÉPLOIEMENT n°4 : REPOUSSÉ à 23:40Z (liste arrêtée par M4 à 23:32Z) — contrôle M5 de 23:21Z
-Base : dcbc08928a. Têtes inchangées par ls-remote à 23:19Z ; toutes sur dcbc, 0 auteur « Claude », 0 signature, 22520/21440/1901.
-| hotfix | branche @tête | pièces sur le bus | verdict M5 |
+## DÉPLOIEMENT n°4 : POSÉ EN PROD 23:27Z @718cd806cf (lohn-pause @c5f8472e85, clé éteinte + Planungsassistent @140c716938). Vérifié par M5 : dcbc..718c = 0 signature, 0 auteur « Claude ».
+## DÉPLOIEMENT n°5 (00:20Z ; dossier complet 00:10Z) — contrôle M5 de 23:33Z
+Base : 718cd806cf. Re-merge demandé SEULEMENT à qui touche lohn.js, weekEinsaetzeCache.js, echtzeitKarte.js, PlanungsVergleich.jsx, styles/refonte/dispo.js ; sinon M4 merge lui-même.
+| hotfix | branche @tête | état | manque |
 |---|---|---|---|
-| lohn-pause | m4/hotfix-lohn-pause-1113 @c5f8472e85 | BON v3, nav 288 0 rouge neuf, clé AUS ; ACCEPTÉ par M4 23:13Z | COMPLET (sauf rouge neuf des croisés avant 23:32Z) |
-| Planungsassistent | m3/hotfix-planungsassistent-css-1113 @140c716938 | rendu 24/24, 1 mineur classé ANCIEN par css37b (même cadre en prod) ; BON écrit 23:16Z | COMPLET si M4 accepte « ancien » |
-| rech v5 | m3/rechnung-register-v5-1113 @2217856c8b | nav 6/6 vert ; rendu « défauts vus : 0 » : pas vu | MANQUE : verdict nav37b |
-| Datencenter + lueur | m4/hotfix-credit-1113 @a4addd2f01 | BON ; rendu nav 390 : pas vu | MANQUE : verdict nav37b |
-## DÉPLOIEMENT n°5 (~00:10Z)
-| hotfix | branche @tête | état |
-|---|---|---|
-| lnp3 | m3/ln-papier-mehrfach-37-1113 @4a23d5a002 | sur dcbc, propre ; nav37b à refaire (8 rouges sur l'ancienne tête) |
-| ausgabe-art | m4/hotfix-ausgabe-art-1113 @17a2ffd91d | sur dcbc, propre ; re-rendu nav (2 mineurs 390 corrigés ?) |
-| arbzg-schalter | m4/hotfix-arbzg-schalter-1113 @dc868511ab | PAS sur dcbc ; bloc Stammdaten AVANT/APRÈS ; 432680 |
+| rech v5 | m3/rechnung-register-v5-1113 @2217856c8b | BON express 23:21Z (3564/3567, 0 rouge neuf) ; nav 6/6 | rendu nav37b « défauts vus : 0 » (~23:40Z) |
+| Datencenter + lueur | m4/hotfix-credit-1113 @a4addd2f01 | BON | rendu nav37b 390 |
+| lnp3 | m3/ln-papier-mehrfach-37-1113 @4a23d5a002 | propre | BON ; nav37b (8 rouges sur l'ancienne tête) |
+| ausgabe-art | m4/hotfix-ausgabe-art-1113 @17a2ffd91d | propre | BON ; re-rendu nav (2 mineurs 390) |
+| arbzg-schalter | m4/hotfix-arbzg-schalter-1113 @dc868511ab | pas sur dcbc | merge ; bloc Stammdaten AVANT/APRÈS ; 432680 (OUI A.mig ?) |
+## TRAIN 38 (pose par UN commit de M4)
+a/train38-1113 toujours @4d2b6100ca à 23:31Z (pas de regel). Visuel nav37 23:29Z : rien ne bloque la pose (3 sous EIN, 4 anciens, 1 non prouvé). MANQUE : regel (voie A 298 → 300, ancres T07, WORTLAUT-ABDECKUNG, wagon 16 ?) + suite + BON de M1.ba-24. ALERTE : ba-24 n'a rien écrit depuis 22:08Z.
 
 ## CONTRÔLE de 22:27Z pour le déploiement n°3 de 22:40Z (têtes : fetch + merge-base ; signatures et auteur « Claude » sur 46b5..tête)
 | hotfix | TÊTE EXACTE | 46b5 | signatures | auteur « Claude » | pièces | verdict M5 |
