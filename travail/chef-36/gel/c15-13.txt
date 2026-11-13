@@ -1,0 +1,13 @@
+src/__tests__/mod-components-1111/c15-leser-fokus.test.jsx
+src/__tests__/rechte/c15-anon-tuer-zu-pglite.test.js
+src/__tests__/rechte/c15/c15-38-10-tankbeleg-sha-anon-pglite.test.js
+src/__tests__/rechte/c15/c15-38-15-notify-drole-parameter.test.js
+src/__tests__/rechte/c15/c15-e16-ma-lesung-pglite.test.js
+src/__tests__/rechte/c15/c15-e18-schreibluecken-pglite.test.js
+src/__tests__/rechte/c15/c15-e19-chat-abteilungen-pglite.test.js
+src/__tests__/rechte/c15/c15-e20-finanzen-pglite.test.js
+src/__tests__/rechte/c15/c15-e21-kennzeichnung-ohne-serverpruefung-pglite.test.jsx
+src/__tests__/rechte/c15/c15-e21-server-entscheiden-pglite.test.js
+src/__tests__/rechte/c15/c15-e22-12-ki-recht-pglite.test.js
+src/__tests__/rechte/c15/c15-e22-14-struktur-nur-dispo-pglite.test.js
+src/__tests__/rechte/c15/c15-e23-bilanz04-hinweis.test.js
