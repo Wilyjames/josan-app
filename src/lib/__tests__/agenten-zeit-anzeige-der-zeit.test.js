@@ -38,6 +38,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { fmtCountdown, tsLabel, fmtH, parseHM } from "../format.js";
+import { quelle } from "../../__tests__/_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const FORMAT_SRC = readFileSync(new URL("../format.js", import.meta.url), "utf8");
 const WOCHE_SRC = readFileSync(new URL("../woche.js", import.meta.url), "utf8");
@@ -103,7 +104,7 @@ describe("① fmtCountdown — RÉPARÉ : ce qui a commencé se dit « seit »",
   it("la chaîne qui produit l'entrée négative existe bel et bien, des deux côtés", () => {
     expect(WOCHE_SRC, "woche.js l.732 : la fenêtre de six heures APRÈS le début")
       .toContain(".filter(e=>e.start>=new Date(now.getTime()-6*36e5))");
-    const app = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+    const app = quelle();
     expect(app, "App.jsx l.9365 : la durée signée").toContain("const diff=next.start-now;");
     expect(app, "App.jsx l.9396 : elle part telle quelle au formateur").toContain("fmtCountdown(diff)");
   });

@@ -16380,7 +16380,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
  font-size:var(--t-klein);font-weight:var(--fw-text);font-style:normal;line-height:var(--lh-text)}
 .ckl-info:hover::after,.ckl-info:focus::after{display:block}
 .ckl-sek>.ckl-info{position:absolute;top:var(--sp-2);right:var(--sp-2)}
-.ckl-sek:has(>.ckl-info)>:first-child{padding-right:calc(var(--tap) + var(--sp-1))}
+.ckl-sek>:first-child:is(.ckl-info,.ckl-info~*,:has(~.ckl-info)){padding-right:calc(var(--tap) + var(--sp-1))}
 .ckl-akt>.ckl-info::after{top:auto;bottom:calc(100% + var(--sp-1));right:auto;left:0}
 /* Au bureau : A et B cote a cote (ce sont deux alternatives), le
    rapprochement a cote de l Auftrag, les manques a cote des versions. */
@@ -17294,7 +17294,7 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
    posee en haut commence sous lui. */
 .tut-leiste{z-index:9615;flex-wrap:nowrap}
 .tut-leiste-t{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-body:has(.tut-leiste) .tut-karte-oben{top:calc(60px + env(safe-area-inset-top,0px))}
+html[data-tut-leiste] .tut-karte-oben{top:calc(60px + env(safe-area-inset-top,0px))}
 /* 02.10.2026 · Wortlaut 373 : « SUR LE DESKTOP IL N Y A PAS LA MISE EN LUMIERE DE
    L ELEMENT ». Mesure au navigateur a 1024 px : le halo etait la, mais une
    section de 726 x 563 laissait presque tout l ecran clair, le voile etait pale
@@ -17305,7 +17305,7 @@ body:has(.tut-leiste) .tut-karte-oben{top:calc(60px + env(safe-area-inset-top,0p
 .tut-halo{border-width:3px;border-radius:var(--r-m);animation-name:tut-puls-stark}
 @keyframes tut-puls-stark{0%,100%{box-shadow:0 0 0 4px var(--akzent-weich),0 0 24px 4px var(--akzent-weich)}50%{box-shadow:0 0 0 12px var(--akzent-weich),0 0 36px 10px var(--akzent-weich)}}
 @media (prefers-reduced-motion:reduce){.tut-halo{animation:none;box-shadow:0 0 0 6px var(--akzent-weich)}}
-body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
+html[data-tut-leiste] [data-anker]{scroll-margin-top:72px}
 /* ---- fin TUTORIAL ---- */
 
 /* == LOT-F-M == la liste des travaux et le retour sous une reponse (02.10.2026)
