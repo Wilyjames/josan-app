@@ -42,6 +42,10 @@ import { integriertAktiv, seiteId } from "../../lib/tutorial/sichtRegister.js";
 // T33 · 12.11.2026 : les chapitres d'un écran viennent du registre ÉLARGI (maison +
 // un chapitre par grand domaine). L'amorce d'un écran de bureau n'est donc plus muette.
 import { sichtKapitelAlle as sichtKapitel } from "../tutorial/kapitel/index.js";
+// T46 · 12.11.2026, phase 2 : l'invitation de la première fois, DERRIÈRE son
+// interrupteur, éteint. Éteint, `einladungStand` rend null et rien ne change.
+import { phase2Aktiv, einladungStand, einladungMerken } from "./phase2.js";
+import TutorialEinladung from "./TutorialEinladung.jsx";
 import { fortschrittLesen, profilStand, kapitelStand } from "../../lib/tutorial/lauf.js";
 import { seiteAngeboten, seiteAngebotenMerken } from "../../lib/tutorial/seiten.js";
 import { fortsetzenVormerken } from "../../lib/tutorial/fortsetzen.js";
@@ -96,7 +100,14 @@ export default function TutorialAnstoss({ profil, sicht, onOeffnen, speicher }) 
   const reprise = speicher === undefined ? angebotHolen() : null;
   const weiterHier = !!reprise && reprise.profil === profil && reprise.sicht === sicht;
   const titel = weiterHier ? tt("Erklärung fortsetzen") : tt("Diese Seite erklären");
+  // T46 · phase 2 : l'invitation, une seule fois par appareil. Éteinte, `laden`
+  // est null : le fragment ne rend que le bouton d'aide, comme aujourd'hui.
+  const laden = einladungStand(lager, { aktiv: phase2Aktiv(lager), profil, kapitel });
   return (
+  <>
+    <TutorialEinladung stand={laden} name={profil}
+      onJa={() => { if (onOeffnen) onOeffnen(sicht); }}
+      onWeg={() => { einladungMerken(lager); }} />
     <button type="button" className={"tut-anstoss no-print" + (an && !weiterHier ? " tut-anstoss-neu" : "") + (weiterHier ? " tut-anstoss-weiter" : "")}
       data-anker="tutorial.anstoss" data-sicht={sicht} title={titel} aria-label={titel}
       onClick={() => {
@@ -109,5 +120,6 @@ export default function TutorialAnstoss({ profil, sicht, onOeffnen, speicher }) 
       {weiterHier ? <span className="tut-anstoss-stand tut-anstoss-fortsetzen" data-anker="tutorial.anstoss-fortsetzen">{tt("Weiter")}</span>
         : zeigtStand ? <span className="tut-anstoss-stand">{stand.gesehen} / {stand.von}</span> : null}
     </button>
+  </>
   );
 }
