@@ -1,0 +1,867 @@
+{
+ "stand": "M3.allumage37, 13.11 — base a/train37-1113 @09ec1b0b4c (train 37) ; prod actuelle 5899d6dff3. Format de docs/ALLUMAGE-1113/LOTS.json (m1/allumage-1113) + champs ein_wert_code, abhaengig, interdit, notiz. Valeurs live NON LUES (lecture seule, aucune base ouverte) : voir SELECT_fuer_M1. Périmètre : clés read_from NEUVES au 37 (code ou migration absents de 5899d6dff3), plus les clés à fiche ou ligne ETAT-CIBLE neuve au 37. Les clés de LOTS-1113 restent dans LOTS-1113.",
+ "regel_beweis": "beweis_sql rend 1 ligne, 1 colonne « wert » (texte) ; ∅ = clé absente. OK si wert = *_erwartet, sinon STOP. beweis_vorher_erwartet = ∅ SUPPOSÉ : à confirmer par Q1 avant chaque lot.",
+ "regel_wert": "Valeur EIN = la chaîne exacte comparée par le code (ein_wert_code). schalterAn (src/data/backendFlag.js:169-172) n'accepte que \"an\" ; josanSchalterAn, les lectures directes et les fonctions SQL citées n'acceptent que \"ein\" quand c'est écrit. Toute autre valeur = AUS.",
+ "bancs_lancement": "env -u CHROME_PATH -u CHROME_BIN -u PUPPETEER_EXECUTABLE_PATH -u VITE_SUPABASE_URL -u VITE_SUPABASE_ANON_KEY -u VITE_SUPABASE_KEY -u VITE_SUPABASE_URL_STAGING -u VITE_SUPABASE_KEY_STAGING -u VITE_SUPABASE_URL_PRODUKTION -u VITE_SUPABASE_KEY_PRODUKTION <lanceur-piège v2> ./node_modules/.bin/vitest run <bancs> (liste explicite vérifiée par vitest list)",
+ "apres": "err24.mjs staging 0.3 après 15 min ; retour : zurueck_sql de chaque clé, dans l ordre inverse",
+ "vorbedingung": "Le train 37 est en prod (tête a/train37-1113 ou sa suite) ET les migrations neuves sont posées staging puis prod (Q3). Une clé dont la migration manque reste AUS.",
+ "ordre": [
+  "L01-A-ecrans",
+  "L02-A-notation-verlauf",
+  "L03-A-avec-migration",
+  "L04-B-serveur",
+  "C1-plan-paie",
+  "C2-vues-gestes"
+ ],
+ "L01-A-ecrans": [
+  {
+   "nr": 301,
+   "schluessel": "audit:kennzahlen_schirm",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('audit:kennzahlen_schirm','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'audit:kennzahlen_schirm' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'audit:kennzahlen_schirm' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "A",
+   "fiche": "docs/schalter/audit-kennzahlen-schirm.md",
+   "ein_wert_code": "src/modules/kennzahlenSchirm/schalter.js:11 · src/data/backendFlag.js:171 (schalterAn : konfig[cle] === \"an\")",
+   "migration": null,
+   "abhaengig": [],
+   "bancs": [],
+   "interdit": false,
+   "notiz": "Page de lecture sous l'Audit-Mappe, GF et Administrator seulement. Aucun droit retiré.",
+   "konten_betroffen": null
+  },
+  {
+   "nr": 302,
+   "schluessel": "cockpit:metier",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('cockpit:metier','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'cockpit:metier' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'cockpit:metier' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "A",
+   "fiche": "docs/schalter/cockpit-metier.md",
+   "ein_wert_code": "src/modules/cockpitMetier/schalter.js:11 · src/data/backendFlag.js:171 (schalterAn : konfig[cle] === \"an\")",
+   "migration": null,
+   "abhaengig": [],
+   "bancs": [],
+   "interdit": false,
+   "notiz": "Bloc de chiffres en lecture pour lohn, verwaltung, lnb, material. Aucun droit retiré.",
+   "konten_betroffen": null
+  },
+  {
+   "nr": 303,
+   "schluessel": "verwaltung:kosten_archiviert",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('verwaltung:kosten_archiviert','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'verwaltung:kosten_archiviert' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'verwaltung:kosten_archiviert' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "A",
+   "fiche": "docs/schalter/verwaltung-kosten-archiviert.md",
+   "ein_wert_code": "src/modules/verwaltung/kostenArchiv.js:19 · src/data/backendFlag.js:171 (schalterAn : konfig[cle] === \"an\")",
+   "migration": null,
+   "abhaengig": [],
+   "bancs": [
+    "src/modules/verwaltung/__tests__/ba02-t09-kosten-archivierte-baustelle.test.js"
+   ],
+   "interdit": false,
+   "notiz": "Case « auch archivierte » dans le formulaire Kosten. Gain seul.",
+   "konten_betroffen": null
+  },
+  {
+   "nr": 304,
+   "schluessel": "lesen:fehler_gnade",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('lesen:fehler_gnade','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'lesen:fehler_gnade' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'lesen:fehler_gnade' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "A",
+   "fiche": "docs/schalter/lesen-fehler-gnade.md",
+   "ein_wert_code": "src/lib/leseFehlerGnade.js:17 · src/data/backendFlag.js:171 (schalterAn : konfig[cle] === \"an\")",
+   "migration": null,
+   "abhaengig": [],
+   "bancs": [
+    "src/__tests__/s-chat37-1113/quelle-fehlt-gnade.test.jsx"
+   ],
+   "interdit": false,
+   "notiz": "Un échec de lecture passager au réveil ne va plus tout de suite au bandeau. Client seul.",
+   "konten_betroffen": null
+  },
+  {
+   "nr": 305,
+   "schluessel": "josan.dimensionen",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('josan.dimensionen','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'josan.dimensionen' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'josan.dimensionen' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "A",
+   "fiche": "docs/schalter/josan-dimensionen.md",
+   "ein_wert_code": "src/modules/assistent/dimensionen.js:28 → src/modules/assistent/josanSchalter.js:37 (karte[cle] === \"ein\")",
+   "migration": null,
+   "abhaengig": [],
+   "bancs": [
+    "src/modules/assistent/__tests__/dimensionen-g567.test.jsx"
+   ],
+   "interdit": false,
+   "notiz": "Assistant G5–G7. Aucun droit donné ni retiré.",
+   "konten_betroffen": null
+  },
+  {
+   "nr": 306,
+   "schluessel": "projekte:nachtrag_tracker",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('projekte:nachtrag_tracker','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'projekte:nachtrag_tracker' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'projekte:nachtrag_tracker' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "A",
+   "fiche": "docs/schalter/projekte-nachtrag-tracker.md",
+   "ein_wert_code": "src/modules/projekte/components/EinsatzProjektChip.jsx:12 · src/data/backendFlag.js:171 (schalterAn : konfig[cle] === \"an\")",
+   "migration": null,
+   "abhaengig": [],
+   "bancs": [],
+   "interdit": false,
+   "notiz": "Tracker des Nachträge (T51), droit projekte. Aucun geste retiré (le dépôt reste permissif).",
+   "konten_betroffen": null
+  },
+  {
+   "nr": 307,
+   "schluessel": "ma:plan_nur_echter_storno",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('ma:plan_nur_echter_storno','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'ma:plan_nur_echter_storno' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'ma:plan_nur_echter_storno' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "A",
+   "fiche": "docs/schalter/ma-plan-nur-echter-storno.md",
+   "ein_wert_code": "src/modules/ma/stornoSchalter.js:9 · src/data/backendFlag.js:171 (schalterAn : konfig[cle] === \"an\")",
+   "migration": null,
+   "abhaengig": [],
+   "bancs": [
+    "src/__tests__/audit-a2-partiels-1113/ma-plan-echter-storno.test.jsx"
+   ],
+   "interdit": false,
+   "notiz": "« Deine Woche » du MA montre le vrai statut (Ausfall…) au lieu de « frei ». Décision du propriétaire 13.11 05:06Z.",
+   "konten_betroffen": null
+  }
+ ],
+ "L02-A-notation-verlauf": [
+  {
+   "nr": 308,
+   "schluessel": "notation:bitte_zur_karte",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('notation:bitte_zur_karte','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'notation:bitte_zur_karte' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'notation:bitte_zur_karte' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "A",
+   "fiche": "docs/schalter/notation-bitte-zur-karte.md",
+   "ein_wert_code": "src/modules/notation/repository.js:1217 · src/data/backendFlag.js:171 (schalterAn : konfig[cle] === \"an\")",
+   "migration": null,
+   "abhaengig": [],
+   "bancs": [
+    "src/__tests__/audit2-1113/a2-gestes/a2-gestes-07-08-notation-entscheide.test.js"
+   ],
+   "interdit": false,
+   "notiz": "La cloche « Stellungnahme erbeten » mène à la carte. Personne ne perd le formulaire Gespräch. Décision 04:40Z.",
+   "konten_betroffen": null
+  },
+  {
+   "nr": 309,
+   "schluessel": "notation:objektiv_mit_punkten",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('notation:objektiv_mit_punkten','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'notation:objektiv_mit_punkten' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'notation:objektiv_mit_punkten' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "A",
+   "fiche": "docs/schalter/notation-objektiv-mit-punkten.md",
+   "ein_wert_code": "src/modules/notation/logic.js:597 · src/data/backendFlag.js:171 (schalterAn : konfig[cle] === \"an\")",
+   "migration": null,
+   "abhaengig": [],
+   "bancs": [
+    "src/__tests__/audit2-1113/a2-gestes/a2-gestes-07-08-notation-entscheide.test.js"
+   ],
+   "interdit": false,
+   "notiz": "La pastille compte aussi les points objectifs. Décision 04:40Z.",
+   "konten_betroffen": null
+  },
+  {
+   "nr": 310,
+   "schluessel": "verlauf:archiv_tabelle",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('verlauf:archiv_tabelle','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'verlauf:archiv_tabelle' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'verlauf:archiv_tabelle' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "A",
+   "fiche": "docs/schalter/verlauf-archiv-tabelle.md",
+   "ein_wert_code": "src/lib/verlaufArchivTabelle.js:25 (readFromKarte()[cle] === \"an\")",
+   "migration": [
+    "supabase/migrations/20261112402120_t20_verlauf_archiv_tabelle.sql (déjà en prod 5899d6dff3)"
+   ],
+   "abhaengig": [],
+   "bancs": [
+    "src/__tests__/t20/t20-verlauf-archiv-tabelle-pglite.test.js"
+   ],
+   "interdit": false,
+   "notiz": "Fiche neuve au 37, code et migration déjà en prod : peut être DÉJÀ ein → Q2.",
+   "konten_betroffen": null
+  }
+ ],
+ "L03-A-avec-migration": [
+  {
+   "nr": 311,
+   "schluessel": "josan.gedaechtnis",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('josan.gedaechtnis','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'josan.gedaechtnis' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'josan.gedaechtnis' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "A",
+   "fiche": "docs/schalter/josan-gedaechtnis.md",
+   "ein_wert_code": "src/modules/smart/speicher.js:59 (k[cle] === \"ein\") · serveur supabase/migrations/20261112431320_josan_gedaechtnis.sql:39",
+   "migration": [
+    "supabase/migrations/20261112431320_josan_gedaechtnis.sql"
+   ],
+   "abhaengig": [
+    "migration 431320 posée"
+   ],
+   "bancs": [
+    "src/__tests__/smart-srv/josan-gedaechtnis-pglite.test.js",
+    "src/modules/smart/__tests__/gedaechtnis-konto.test.js"
+   ],
+   "interdit": false,
+   "notiz": "Historique, favoris, veilles de l'assistant par compte. Indépendant de smart.auftragsbuch_server.",
+   "konten_betroffen": null
+  },
+  {
+   "nr": 312,
+   "schluessel": "unterkunft:meldung_status",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('unterkunft:meldung_status','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'unterkunft:meldung_status' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'unterkunft:meldung_status' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "A",
+   "fiche": "docs/schalter/unterkunft-meldung-status.md",
+   "ein_wert_code": "src/modules/unterkunft/problemFall.js:10 · src/data/backendFlag.js:171 (schalterAn : konfig[cle] === \"an\")",
+   "migration": [
+    "supabase/migrations/20261113432200_m1_unterkunft_probleme_fall.sql"
+   ],
+   "abhaengig": [
+    "migration 432200 posée"
+   ],
+   "bancs": [
+    "src/__tests__/m1-ba01-unterkunft-probleme/uk-probleme-pglite.test.js",
+    "src/modules/unterkunft/__tests__/ba01-uk-problem-fall.test.js",
+    "src/modules/unterkunft/__tests__/ba01-uk-probleme-schirm.test.jsx"
+   ],
+   "interdit": false,
+   "notiz": "Suivi des problèmes d'Unterkunft. Aucun droit retiré ; ajoute une écriture MA bornée à ses entrées.",
+   "konten_betroffen": null
+  },
+  {
+   "nr": 313,
+   "schluessel": "ma:arbeitsunfall",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('ma:arbeitsunfall','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'ma:arbeitsunfall' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'ma:arbeitsunfall' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "A",
+   "fiche": "docs/schalter/ma-arbeitsunfall.md",
+   "ein_wert_code": "src/modules/lohn/components/LohnBereich.jsx:2793 (schalterAn) · const src/modules/arbeitsunfall/logic.js:19 · serveur supabase/migrations/20261113432240_t01_arbeitsunfall_verbandbuch.sql:106",
+   "migration": [
+    "supabase/migrations/20261113432240_t01_arbeitsunfall_verbandbuch.sql"
+   ],
+   "abhaengig": [
+    "migration 432240 posée (sinon les RPC manquent et l'écran montre l'erreur)"
+   ],
+   "bancs": [
+    "src/modules/arbeitsunfall/__tests__/t01-arbeitsunfall-client.test.jsx",
+    "src/modules/arbeitsunfall/__tests__/t01-arbeitsunfall-pglite.test.js"
+   ],
+   "interdit": false,
+   "notiz": "Déclaration d'accident du travail + Verbandbuch (lesen.verbandbuch).",
+   "konten_betroffen": null
+  },
+  {
+   "nr": 314,
+   "schluessel": "kraftstoff:ma_nachtraeglich",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('kraftstoff:ma_nachtraeglich','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'kraftstoff:ma_nachtraeglich' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'kraftstoff:ma_nachtraeglich' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "A",
+   "fiche": "docs/schalter/kraftstoff-ma-nachtraeglich.md",
+   "ein_wert_code": "src/modules/kraftstoff/maNachtraeglich.js:44 (karte[cle] === \"ein\") · serveur : règle MA state:fuelreq forme « schalter » supabase/migrations/20261113432230_t04_ma_nachtraeglich.sql:64",
+   "migration": [
+    "supabase/migrations/20261113432230_t04_ma_nachtraeglich.sql"
+   ],
+   "abhaengig": [
+    "migration 432230 posée"
+   ],
+   "bancs": [
+    "src/__tests__/t04-1112/t04-ma-nachtraeglich-pglite.test.js",
+    "src/modules/kraftstoff/__tests__/t04-ma-nachtraeglich.test.js",
+    "src/modules/maB3/__tests__/t04-tank-nachtraeglich.test.jsx"
+   ],
+   "interdit": false,
+   "notiz": "Le MA corrige, retire, déclare un Beleg perdu. Gain seul.",
+   "konten_betroffen": null
+  }
+ ],
+ "L04-B-serveur": [
+  {
+   "nr": 315,
+   "schluessel": "dokumente:ma_beteiligt_schluessel",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('dokumente:ma_beteiligt_schluessel','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'dokumente:ma_beteiligt_schluessel' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'dokumente:ma_beteiligt_schluessel' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "B",
+   "fiche": "docs/schalter/dokumente-ma-beteiligt-schluessel.md",
+   "ein_wert_code": "supabase/migrations/20261113432400_m3_koepfe_p1_schluessel_lesen_v2.sql:37 (= 'ein')",
+   "migration": [
+    "supabase/migrations/20261113432390_m2_dokumente_kopf_beteiligt_spalte.sql",
+    "supabase/migrations/20261113432400_m3_koepfe_p1_schluessel_lesen_v2.sql"
+   ],
+   "abhaengig": [
+    "migrations 432390 puis 432400 posées"
+   ],
+   "bancs": [
+    "src/__tests__/m2-koepfe-mesure-1112/ma-beteiligt-schluessel-pglite.test.js"
+   ],
+   "interdit": false,
+   "notiz": "Recherche par clés. Réponse octet pour octet égale à AUS (banc ③).",
+   "konten_betroffen": null
+  },
+  {
+   "nr": 316,
+   "schluessel": "notify:id_stabil",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('notify:id_stabil','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'notify:id_stabil' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'notify:id_stabil' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "B",
+   "fiche": "docs/schalter/notify-id-stabil.md",
+   "ein_wert_code": "supabase/functions/notify/index.ts:532 (=== \"ein\")",
+   "migration": [
+    "supabase/migrations/20261113432310_t24_notification_upsert_gruppe.sql (la fiche cite l'ancien numéro 402170)"
+   ],
+   "abhaengig": [
+    "migration 432310 posée",
+    "Edge notify v13 déployée (bloc t24:rejeu)"
+   ],
+   "bancs": [
+    "src/__tests__/t24/t24-notify-gruppe-rejeu-pglite.test.js",
+    "src/__tests__/t24/t24-notify-rejeu-gruppe.test.js"
+   ],
+   "interdit": false,
+   "notiz": "Clé stable pour un avis sans id : pas de doublon au rejeu.",
+   "konten_betroffen": null
+  },
+  {
+   "nr": 317,
+   "schluessel": "nk:zweite_meldung",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('nk:zweite_meldung','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'nk:zweite_meldung' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'nk:zweite_meldung' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "B",
+   "fiche": "docs/schalter/nk-zweite-meldung.md",
+   "ein_wert_code": "supabase/migrations/20261113432270_g20_nk_zweite_meldung_ergaenzt.sql:80 (= 'an')",
+   "migration": [
+    "supabase/migrations/20261113432270_g20_nk_zweite_meldung_ergaenzt.sql"
+   ],
+   "abhaengig": [
+    "migration 432270 posée"
+   ],
+   "bancs": [
+    "src/__tests__/g20-1112/g20-zweite-meldung-server-pglite.test.js"
+   ],
+   "interdit": false,
+   "notiz": "Une 2e Meldung du MA sur un dossier ouvert devient un complément. Le MA ne lit rien de plus.",
+   "konten_betroffen": null
+  },
+  {
+   "nr": 318,
+   "schluessel": "material:stueck_familien",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('material:stueck_familien','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'material:stueck_familien' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'material:stueck_familien' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "B",
+   "fiche": "docs/schalter/material-stueck-familien.md",
+   "ein_wert_code": "src/modules/material/stueckJuge.js:25 · src/data/backendFlag.js:171 (schalterAn : konfig[cle] === \"an\")",
+   "migration": null,
+   "abhaengig": [],
+   "bancs": [
+    "src/modules/material/__tests__/ba21-stueck-juge-un-seul.test.js"
+   ],
+   "interdit": false,
+   "notiz": "Un seul juge des pièces entières (Stck, pcs…). Refus d'une donnée impossible (1,5 pièce) à la Bestandskorrektur.",
+   "konten_betroffen": null
+  },
+  {
+   "nr": 319,
+   "schluessel": "funktion.code_normalisieren",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('funktion.code_normalisieren','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'funktion.code_normalisieren' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'funktion.code_normalisieren' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "B",
+   "fiche": "docs/schalter/funktion-code-normalisieren.md",
+   "ein_wert_code": "supabase/migrations/20261111429860_m2_n473_funktions_code_alte_schreibweisen.sql:62-63 (= 'ein')",
+   "migration": [
+    "supabase/migrations/20261111429860_m2_n473_funktions_code_alte_schreibweisen.sql"
+   ],
+   "abhaengig": [
+    "migration 429860 posée",
+    "à allumer AVANT plan.sperre_serveur (C1)"
+   ],
+   "bancs": [
+    "src/__tests__/zero-n473-1111/funktions-code-alte-schreibweisen-pglite.test.js"
+   ],
+   "interdit": false,
+   "notiz": "Change un verdict : un MA à ancienne graphie et pièce périmée devient non planbar (comme le client le dit déjà). Aucun droit.",
+   "konten_betroffen": null
+  }
+ ],
+ "C1-plan-paie": [
+  {
+   "nr": 320,
+   "schluessel": "plan.sperre_serveur",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('plan.sperre_serveur','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'plan.sperre_serveur' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'plan.sperre_serveur' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "C",
+   "fiche": "docs/schalter/plan-sperre-serveur.md",
+   "ein_wert_code": "supabase/migrations/20261111429900_m2_plansperre_serveur.sql:70-71 (= 'ein')",
+   "migration": [
+    "supabase/migrations/20261111429900_m2_plansperre_serveur.sql",
+    "supabase/migrations/20261111429950_m2_plansperre_reste.sql"
+   ],
+   "abhaengig": [
+    "migrations 429900 et 429950 posées",
+    "funktion.code_normalisieren ein (L04)"
+   ],
+   "bancs": [
+    "src/__tests__/zero-plansperre-1111/plansperre-reste-pglite.test.js",
+    "src/__tests__/zero-plansperre-1111/plansperre-serveur-pglite.test.js"
+   ],
+   "interdit": false,
+   "notiz": "plan.write perd l'ajout par RPC/REST d'une personne gesperrt.",
+   "konten_betroffen": null
+  },
+  {
+   "nr": 321,
+   "schluessel": "plansperre.je_funktion",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('plansperre.je_funktion','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'plansperre.je_funktion' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'plansperre.je_funktion' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "C",
+   "fiche": "docs/schalter/plansperre-je-funktion.md",
+   "ein_wert_code": "src/modules/verwaltung/plansperreFunktion.js:56 (readFromKarte()[cle] === \"ein\") · serveur supabase/migrations/20261111429900_m2_plansperre_serveur.sql:100-101",
+   "migration": [
+    "supabase/migrations/20261111429900_m2_plansperre_serveur.sql"
+   ],
+   "abhaengig": [
+    "plan.sperre_serveur ein"
+   ],
+   "bancs": [
+    "src/modules/verwaltung/__tests__/hotfix-plansperre-1111-je-funktion.test.js"
+   ],
+   "interdit": false,
+   "notiz": "« sperrt auch wenn fehlt » : des hommes deviennent non planbar.",
+   "konten_betroffen": null
+  },
+  {
+   "nr": 322,
+   "schluessel": "lohn:abrechnung_nur_lohn",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('lohn:abrechnung_nur_lohn','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'lohn:abrechnung_nur_lohn' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'lohn:abrechnung_nur_lohn' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "C",
+   "fiche": "docs/schalter/lohn-abrechnung-nur-lohn.md",
+   "ein_wert_code": "supabase/migrations/20261112431400_m2_lohn_abrechnung_nur_lohn_schalter.sql:60 (= 'an')",
+   "migration": [
+    "supabase/migrations/20261112431400_m2_lohn_abrechnung_nur_lohn_schalter.sql"
+   ],
+   "abhaengig": [
+    "migration 431400 posée"
+   ],
+   "bancs": [
+    "src/__tests__/audit-ba17-1112/lohn-05-zeitbefund-abrechnung-ohne-lohnrecht-pglite.test.js",
+    "src/__tests__/m2-s-paie/lohn-05-abrechnung-nur-lohn-pglite.test.js"
+   ],
+   "interdit": false,
+   "notiz": "einsatzleiter et lnb perdent l'écriture d'un décompte par REST.",
+   "konten_betroffen": null
+  },
+  {
+   "nr": 323,
+   "schluessel": "buero:alter_monat_sperre",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('buero:alter_monat_sperre','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'buero:alter_monat_sperre' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'buero:alter_monat_sperre' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "C",
+   "fiche": "docs/schalter/buero-alter-monat.md",
+   "ein_wert_code": "supabase/migrations/20261113432280_a2_buero_alter_monat_sperre.sql:32 (= 'an')",
+   "migration": [
+    "supabase/migrations/20261113432280_a2_buero_alter_monat_sperre.sql"
+   ],
+   "abhaengig": [
+    "migration 432280 posée"
+   ],
+   "bancs": [
+    "src/__tests__/a2-sql-fix-1113/buero-alter-monat-pglite.test.js"
+   ],
+   "interdit": false,
+   "notiz": "lohn.write par REST ne sort plus une ligne d'un mois clos.",
+   "konten_betroffen": null
+  }
+ ],
+ "C2-vues-gestes": [
+  {
+   "nr": 324,
+   "schluessel": "arbeitsunfall:foto_nur_verbandbuch",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('arbeitsunfall:foto_nur_verbandbuch','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'arbeitsunfall:foto_nur_verbandbuch' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'arbeitsunfall:foto_nur_verbandbuch' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "C",
+   "fiche": "docs/schalter/arbeitsunfall-foto-nur-verbandbuch.md",
+   "ein_wert_code": "supabase/migrations/20261113432250_fix_arbeitsunfall_01_foto_nur_verbandbuch.sql:43 (= 'an')",
+   "migration": [
+    "supabase/migrations/20261113432250_fix_arbeitsunfall_01_foto_nur_verbandbuch.sql"
+   ],
+   "abhaengig": [
+    "migration 432250 posée",
+    "ma:arbeitsunfall an (L03)"
+   ],
+   "bancs": [
+    "src/modules/arbeitsunfall/__tests__/fix-au01-foto-nur-verbandbuch-pglite.test.js"
+   ],
+   "interdit": false,
+   "notiz": "11 profils Dispo perdent la vue de la photo d'accident.",
+   "konten_betroffen": null
+  },
+  {
+   "nr": 325,
+   "schluessel": "arbeitsunfall:unfall_ohne_fileindex",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('arbeitsunfall:unfall_ohne_fileindex','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'arbeitsunfall:unfall_ohne_fileindex' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'arbeitsunfall:unfall_ohne_fileindex' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "C",
+   "fiche": "docs/schalter/arbeitsunfall-unfall-ohne-fileindex.md",
+   "ein_wert_code": "src/lib/files.js:112 (unfallOhneIndex → schalterAn) · src/data/backendFlag.js:171 (schalterAn : konfig[cle] === \"an\")",
+   "migration": null,
+   "abhaengig": [
+    "ma:arbeitsunfall an (L03)"
+   ],
+   "bancs": [
+    "src/lib/__tests__/fix-au01c-fileindex-aus.test.js",
+    "src/lib/__tests__/fix-au01c-fileindex.test.js"
+   ],
+   "interdit": false,
+   "notiz": "La photo d'accident n'entre plus dans state:fileindex (15 profils Dispo).",
+   "konten_betroffen": null
+  },
+  {
+   "nr": 326,
+   "schluessel": "komm:anfragen_nur_mit_recht",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('komm:anfragen_nur_mit_recht','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'komm:anfragen_nur_mit_recht' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'komm:anfragen_nur_mit_recht' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "C",
+   "fiche": "docs/schalter/komm-anfragen-nur-mit-recht.md",
+   "ein_wert_code": "src/modules/mitteilungen/schalter.js:8 · src/data/backendFlag.js:171 (schalterAn : konfig[cle] === \"an\")",
+   "migration": null,
+   "abhaengig": [],
+   "bancs": [
+    "src/__tests__/audit-a2-partiels-1113/mitteilungen.test.js"
+   ],
+   "interdit": false,
+   "notiz": "Teamleiter et QM perdent « LN prüfen » et « Bewerten » dans les Anfragen.",
+   "konten_betroffen": null
+  },
+  {
+   "nr": 327,
+   "schluessel": "notation:bewertet_schliesst",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('notation:bewertet_schliesst','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'notation:bewertet_schliesst' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'notation:bewertet_schliesst' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "C",
+   "fiche": "docs/schalter/notation-bewertet-schliesst.md",
+   "ein_wert_code": "src/modules/notation/repository.js:1226 · src/data/backendFlag.js:171 (schalterAn : konfig[cle] === \"an\")",
+   "migration": null,
+   "abhaengig": [],
+   "bancs": [
+    "src/__tests__/audit2-1113/a2-gestes/a2-gestes-13-bewertet-schliesst.test.jsx"
+   ],
+   "interdit": false,
+   "notiz": "Le MA perd le champ de réponse d'une affaire déjà jugée. Décision 05:00Z.",
+   "konten_betroffen": null
+  },
+  {
+   "nr": 328,
+   "schluessel": "todo:team_person_allein",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('todo:team_person_allein','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'todo:team_person_allein' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'todo:team_person_allein' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "C",
+   "fiche": "docs/schalter/todo-team-person-allein.md",
+   "ein_wert_code": "src/modules/todo/logic.js:615 · src/data/backendFlag.js:171 (schalterAn : konfig[cle] === \"an\")",
+   "migration": null,
+   "abhaengig": [],
+   "bancs": [
+    "src/__tests__/audit2-1113/a2-gestes/a2-gestes-14-team-person-allein.test.js"
+   ],
+   "interdit": false,
+   "notiz": "Collègues du même rôle perdent la tâche nommée dans « Meine » et son « Erledigt ». Décision 05:00Z.",
+   "konten_betroffen": null
+  },
+  {
+   "nr": 329,
+   "schluessel": "todo:fremde_abteilung_sperre",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('todo:fremde_abteilung_sperre','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'todo:fremde_abteilung_sperre' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'todo:fremde_abteilung_sperre' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "C",
+   "fiche": "docs/schalter/todo-fremde-abteilung-sperre.md",
+   "ein_wert_code": "src/modules/todo/aufgabe.js:622 · src/data/backendFlag.js:171 (schalterAn : konfig[cle] === \"an\")",
+   "migration": null,
+   "abhaengig": [],
+   "bancs": [
+    "src/__tests__/audit2-1113/a2-gestes/a2-gestes-04-fremde-abteilung-oeffnet-aufgabe.test.js",
+    "src/__tests__/audit2-1113/a2-gestes/a2-gestes-04b-fremde-abteilung-schalter.test.js"
+   ],
+   "interdit": false,
+   "notiz": "Profil Dispo étranger à la tâche perd Starten, Blockieren, retour à Offen.",
+   "konten_betroffen": null
+  }
+ ],
+ "L01-A-ecrans_notiz": "Écrans et gains sans migration, code client seul (cache read_from 5 min).",
+ "L02-A-notation-verlauf_notiz": "Deux décisions du propriétaire (notation) et le Verlauf archive (peut-être déjà ein : Q2).",
+ "L03-A-avec-migration_notiz": "Gains qui exigent leur migration du 37 : schema_migrations à lire AVANT (Q3), staging et prod.",
+ "L04-B-serveur_notiz": "Protections serveur et formes : personne ne perd un geste d'écran. funktion.code_normalisieren EN DERNIER du lot, avant C1.",
+ "C1-plan-paie_notiz": "STAGING SEUL d'abord. Retraits Plan (Sperre) et paie (REST). Ordre : plan.sperre_serveur puis plansperre.je_funktion.",
+ "C2-vues-gestes_notiz": "STAGING SEUL d'abord. Retraits de vue et de geste. Les deux arbeitsunfall:* après ma:arbeitsunfall (L03).",
+ "D_attente": [
+  {
+   "nr": 330,
+   "schluessel": "db:pflichten",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('db:pflichten','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'db:pflichten' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'db:pflichten' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "D",
+   "fiche": "docs/schalter/db-pflichten.md",
+   "ein_wert_code": "src/modules/ln/rechnungLnPflicht.js:22 (k[cle] === \"ein\") · serveur supabase/migrations/20261112431100_m2_t38_r9_re_nur_mit_ln.sql:44",
+   "migration": [
+    "supabase/migrations/20261112431100_m2_t38_r9_re_nur_mit_ln.sql",
+    "supabase/migrations/20261112431110_m2_t38_r10_audit_kette.sql",
+    "supabase/migrations/20261112431120_m2_t38_r16_pruefer_zugang.sql",
+    "supabase/migrations/20261113432340_t38r16_klassen_system_und_reprise.sql"
+   ],
+   "abhaengig": [
+    "4 migrations T38 posées",
+    "comptage « Vor EIN zählen » de la fiche (Q4)",
+    "une seule clé pour R9, R10 et R16 : retire un geste (RE sans LN) → aussi C"
+   ],
+   "bancs": [
+    "src/__tests__/m2-t38/t38-r9-rechnung-ohne-ln.test.js",
+    "src/__tests__/t38-1112/ein-wert-beide-teile-pglite.test.js",
+    "src/__tests__/t38-1112/r10-journal-kette-pglite.test.js"
+   ],
+   "interdit": false,
+   "notiz": "D : une clé, trois paquets. Ne pas allumer avant le comptage R16 et la décision d'A.",
+   "konten_betroffen": null
+  },
+  {
+   "nr": 331,
+   "schluessel": "verlauf:antraege_wie_bildschirm",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('verlauf:antraege_wie_bildschirm','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'verlauf:antraege_wie_bildschirm' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'verlauf:antraege_wie_bildschirm' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "D",
+   "fiche": "docs/schalter/verlauf-antraege-wie-bildschirm.md",
+   "ein_wert_code": "supabase/migrations/20261112418650_m2_verlauf_antraege_wie_bildschirm.sql:68 (= 'an')",
+   "migration": [
+    "supabase/migrations/20261112418650_m2_verlauf_antraege_wie_bildschirm.sql"
+   ],
+   "abhaengig": [
+    "migration 418650 posée",
+    "PORTE e21_02 scharf D'ABORD (hors read_from)",
+    "puis appeler anwenden()"
+   ],
+   "bancs": [
+    "src/__tests__/m2-sicht02-1112/verlauf-antraege-wie-bildschirm-pglite.test.js"
+   ],
+   "interdit": false,
+   "notiz": "Déjà en D dans LOTS-1113 (migration absente). Au 37 la migration arrive. Retire une vue (masque des Anträge au Verlauf) → nature C.",
+   "konten_betroffen": null
+  },
+  {
+   "nr": 332,
+   "schluessel": "anschlaege:nur_besetzte_rollen",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('anschlaege:nur_besetzte_rollen','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'anschlaege:nur_besetzte_rollen' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'anschlaege:nur_besetzte_rollen' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "D",
+   "fiche": "docs/schalter/anschlaege-nur-besetzte-rollen.md",
+   "ein_wert_code": "src/modules/anschlaege/components/SchwarzesBrett.jsx:32 · src/data/backendFlag.js:171 (schalterAn : konfig[cle] === \"an\")",
+   "migration": null,
+   "abhaengig": [
+    "vérifier l'annuaire (rôles Dispo sans titulaire) staging puis prod (Q5)"
+   ],
+   "bancs": [
+    "src/__tests__/audit2-1113/a2-gestes/a2-gestes-10-brett-besetzte-rollen.test.js"
+   ],
+   "interdit": false,
+   "notiz": "Personne ne perd une cloche lue ; la fiche exige la vérification avant.",
+   "konten_betroffen": null
+  },
+  {
+   "nr": 333,
+   "schluessel": "audit:mappe_pdf",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('audit:mappe_pdf','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'audit:mappe_pdf' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'audit:mappe_pdf' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "D",
+   "fiche": null,
+   "ein_wert_code": "src/modules/audit/components/AuditMappe.jsx:520 · src/data/backendFlag.js:171 (schalterAn : konfig[cle] === \"an\")",
+   "migration": null,
+   "abhaengig": [
+    "fiche docs/schalter manquante : à écrire avant (règle : fiche + preuve)"
+   ],
+   "bancs": [],
+   "interdit": false,
+   "notiz": "Bouton PDF de la Mappe (T35). Nature A.",
+   "konten_betroffen": null
+  },
+  {
+   "nr": 334,
+   "schluessel": "postfach:domaenen",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('postfach:domaenen','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'postfach:domaenen' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'postfach:domaenen' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "D",
+   "fiche": null,
+   "ein_wert_code": "src/modules/datencenter/components/DatencenterView.jsx:478 · src/data/backendFlag.js:171 (schalterAn : konfig[cle] === \"an\")",
+   "migration": null,
+   "abhaengig": [
+    "fiche docs/schalter manquante : à écrire avant"
+   ],
+   "bancs": [],
+   "interdit": false,
+   "notiz": "Postfach par domaine au Datencenter. Nature A.",
+   "konten_betroffen": null
+  }
+ ],
+ "D_attente_notiz": "Pas de lot à jouer : chaque clé attend ce que dit abhaengig.",
+ "hors_read_from": [
+  {
+   "schluessel": "c15 porte e21_02",
+   "ein_sql": "update public.app_state_c15_schalter set scharf = true where tuer = 'e21_02';",
+   "zurueck_sql": "update public.app_state_c15_schalter set scharf = false where tuer = 'e21_02';",
+   "beweis_sql": "select coalesce((select scharf::text from public.app_state_c15_schalter where tuer = 'e21_02'), '∅') as wert",
+   "beweis_nachher_erwartet": "true",
+   "klasse": "D",
+   "fiche": "docs/schalter/verlauf-antraege-wie-bildschirm.md",
+   "notiz": "Prérequis de verlauf:antraege_wie_bildschirm (ligne ETAT-CIBLE neuve au 37). Pas dans read_from."
+  },
+  {
+   "schluessel": "c15 porte e21",
+   "ein_sql": "update public.app_state_c15_schalter set scharf = true where tuer = 'e21';",
+   "zurueck_sql": "update public.app_state_c15_schalter set scharf = false where tuer = 'e21';",
+   "beweis_sql": "select coalesce((select scharf::text from public.app_state_c15_schalter where tuer = 'e21'), '∅') as wert",
+   "beweis_nachher_erwartet": "true",
+   "klasse": "B",
+   "fiche": "docs/schalter/c15-e21-entscheiden.md",
+   "notiz": "Fiche neuve au 37, code en prod depuis le 31.10. Refuse par REST la décision d'un Antrag sans le droit spécial (l'écran cache déjà le bouton). Pas dans read_from."
+  },
+  {
+   "schluessel": "rechte_rt_sitzung",
+   "klasse": "—",
+   "fiche": "docs/schalter/rechte-rt-sitzung.md",
+   "notiz": "PAS une clé read_from : variable de build VITE_RECHTE_RT_SITZUNG=an (src/lib/rechte.js:214). Hors app_config : relève du build, pas de M1."
+  }
+ ],
+ "hors_perimetre": {
+  "planung:arbzg_streng": "Déjà dans LOTS-1113 (C5, nr 203). Au 37 la migration 20261113432220 ajoute pause/Teildienst sous la même clé : à poser AVANT de l'allumer.",
+  "verlauf:antraege_wie_bildschirm": "Était en D_nicht_schaltbar dans LOTS-1113 ; repris ici en D_attente (sa migration 418650 arrive au 37).",
+  "smart.staffelstab_lage": "Déjà dans LOTS-1113 (nr 108). La migration 20261113432290 (relais des profils secondaires) reste derrière elle : à poser avant ou avec.",
+  "ui:toast_rueckgaengig": "Lue par le code mais déjà présente en prod 5899d6dff3, pas de fiche neuve : hors périmètre 37."
+ },
+ "INTERDITS_registre": [
+  "smart.auftragsbuch_server (avant PT409) — reprise de LOTS-1113",
+  "kraftstoff:wochen_archiv (avant correctif idempotence) — reprise de LOTS-1113",
+  "smart.kein_modell (M1 05:22Z) — reprise de LOTS-1113",
+  "Aucune clé neuve du 37 n'est interdite au registre du bus (recherche 13.11 08:40Z)."
+ ],
+ "en_attente": [
+  "db:pflichten : 4 migrations T38 posées ; comptage « Vor EIN zählen » de la fiche (Q4) ; une seule clé pour R9, R10 et R16 : retire un geste (RE sans LN) → aussi C",
+  "verlauf:antraege_wie_bildschirm : migration 418650 posée ; PORTE e21_02 scharf D'ABORD (hors read_from) ; puis appeler anwenden()",
+  "anschlaege:nur_besetzte_rollen : vérifier l'annuaire (rôles Dispo sans titulaire) staging puis prod (Q5)",
+  "audit:mappe_pdf : fiche docs/schalter manquante : à écrire avant (règle : fiche + preuve)",
+  "postfach:domaenen : fiche docs/schalter manquante : à écrire avant"
+ ],
+ "SELECT_fuer_M1": {
+  "Q1_werte_live": "select k as schluessel, coalesce(c.value ->> k, '∅') as wert from unnest(array['audit:kennzahlen_schirm', 'cockpit:metier', 'verwaltung:kosten_archiviert', 'lesen:fehler_gnade', 'josan.dimensionen', 'projekte:nachtrag_tracker', 'ma:plan_nur_echter_storno', 'notation:bitte_zur_karte', 'notation:objektiv_mit_punkten', 'verlauf:archiv_tabelle', 'josan.gedaechtnis', 'unterkunft:meldung_status', 'ma:arbeitsunfall', 'kraftstoff:ma_nachtraeglich', 'dokumente:ma_beteiligt_schluessel', 'notify:id_stabil', 'nk:zweite_meldung', 'material:stueck_familien', 'funktion.code_normalisieren', 'plan.sperre_serveur', 'plansperre.je_funktion', 'lohn:abrechnung_nur_lohn', 'buero:alter_monat_sperre', 'arbeitsunfall:foto_nur_verbandbuch', 'arbeitsunfall:unfall_ohne_fileindex', 'komm:anfragen_nur_mit_recht', 'notation:bewertet_schliesst', 'todo:team_person_allein', 'todo:fremde_abteilung_sperre', 'db:pflichten', 'verlauf:antraege_wie_bildschirm', 'anschlaege:nur_besetzte_rollen', 'audit:mappe_pdf', 'postfach:domaenen']) k left join public.app_config c on c.key = 'read_from' order by 1;",
+  "Q2_archiv_tabelle": "select coalesce((select value ->> 'verlauf:archiv_tabelle' from public.app_config where key = 'read_from'), '∅') as wert;",
+  "Q3_migrationen": "select v.n, exists(select 1 from supabase_migrations.schema_migrations m where m.version = v.n) as posee from unnest(array['20261111429860','20261111429900','20261111429950','20261112418650','20261112431100','20261112431110','20261112431120','20261112431320','20261112431400','20261113432200','20261113432220','20261113432230','20261113432240','20261113432250','20261113432270','20261113432280','20261113432290','20261113432310','20261113432340','20261113432390','20261113432400']) v(n) order by 1;",
+  "Q4_db_pflichten": "le bloc SQL « Vor EIN zählen — NUR LESEN » de docs/schalter/db-pflichten.md (begin transaction read only).",
+  "Q5_annuaire": "le contrôle d'annuaire de docs/schalter/anschlaege-nur-besetzte-rollen.md (rôles dispo:<rôle> sans titulaire), en lecture seule.",
+  "Q6_c15": "select tuer, scharf from public.app_state_c15_schalter where tuer in ('e21','e21_02') order by 1;",
+  "regel": "Toutes en lecture seule, staging puis prod. Rien n'est écrit."
+ },
+ "zaehlung": {
+  "A": 14,
+  "B": 5,
+  "C": 10,
+  "D": 5,
+  "total": 34,
+  "lots": 6
+ }
+}
