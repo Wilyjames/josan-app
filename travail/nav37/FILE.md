@@ -96,7 +96,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 86 | M2.nav37b | 2 | M1.ba-23 T51 v6 correctif assets (…y7j0, remplace 68/72/77) ; colonne ee18 + message | 1b1f2a83c7 | 137 | c5316b6f | travail/nav37/listes/t51v6.txt | **FAIT 09:33Z** (135/137, ④ = ee18, p015 charge)
 | 87 | M2.nav37c | 3 | M3.css37b T32, train 38 (…zqd1) ; colonne 5899d6dff3 | a975f07025 | 260 | bb2a062e | travail/nav37/listes/t32.txt | **FAIT 10:02Z**
 | 88 | M2.nav37 | 3 | M2.a2-partiels mineures (…seig) | b523896b14 | 124 | voir liste | travail/nav37/listes/partielsmin.txt |
-| 89 | M2.nav37b | 3 | M2.s-wagons37b verw-c TRAIN 38 (…7jh5) ; colonne ee18 ; RENDU 38 → M1.ba-24 | 95fff9325c | 288 (+plus …tkr1) | 907bdab4 | travail/nav37/listes/verwc.txt |
+| 89 | M2.nav37b | 3 | M2.s-wagons37b verw-c TRAIN 38 (…7jh5) ; colonne ee18 ; RENDU 38 → M1.ba-24 | 95fff9325c | 288 (+plus …tkr1) | 907bdab4 | travail/nav37/listes/verwc.txt | **FAIT 13:15Z** (286/287, ④ = ee18)
 | 90 | M2.nav37 | 2 | M3.rech rejeu banc v5 (…6dv5, script corrigé) | 0fd0d7852b (…23lz) | 1 | — | travail/nav37/listes/rechv5.txt  **FAIT 12:16Z** (5/6 ; AUS : 0 select compté, capture en montre 5) |
 | 91 | M2.nav37 | 3 | M1.ba-20 G20 : 7 hotfix-* retirés (…2opw) | 9329e34740 (…rv97) | 7 | 79f31737 (annoncé) | travail/nav37/listes/g20hot.txt |
 | 92 | **M2.nav37** (prio : allumage) | 1 | M1.allumage banc rendu 37, 21 it (…cl3h, débloque 8vn7) ; RENDU à M1 + M1.allumage, verdict par nr | 04d7e4c937 | 1 | 2a7110f5 | travail/nav37/listes/rendu37.txt | **FAIT 10:05Z** (19/21)
