@@ -163,21 +163,4 @@ export function kettenLage(profil, ketten, opt = {}) {
 }
 
 // SMART CH8 · 12.11.2026 — import en fin de fichier (hissé).
-import { ERNEUERUNG_KETTEN } from "./erneuerung.js";
-
-// ============================================================
-//  13.11.2026 · FAUTE-A2-partiels-14 (OUI M1 …4q8n) — un dossier ouvert sans
-//  aucun oui ni étape partie n'offre pas « Kette abbrechen » (épinglé :
-//  fn-kette-abbrechen-wiederholen:120, GARDÉ) ; il restait « vorbereitet » et
-//  comptait pour toujours dans « läuft ». Interrupteur
-//  read_from["ketten.vorbereitet_nicht_laeuft"] = "an"
-//  (docs/schalter/ketten-vorbereitet-nicht-laeuft.md) : il compte à part
-//  (`vorbereitet`). Absent = AUS : la Lage d'avant, mot pour mot.
-// ============================================================
-import { schalterAn } from "../../data/backendFlag.js";
-export const VORBEREITET_NICHT_LAEUFT_SCHALTER = "ketten.vorbereitet_nicht_laeuft";
-function vorbereitetNichtLaeuftAn() { try { return schalterAn(VORBEREITET_NICHT_LAEUFT_SCHALTER); } catch { return false; } }
-function ohneJaUndOhneStart(k) {
-  const ss = Array.isArray(k && k.schritte) ? k.schritte : [];
-  return ss.every((s) => s && !s.freigabe && !s.ergebnis && (s.stand === "offen" || s.stand === "zu_genehmigen" || !s.stand));
-}
+import { ERNEUERUNG_KETTEN } from "./erneuerung.js"; import { schalterAn } from "../../data/backendFlag.js"; export const VORBEREITET_NICHT_LAEUFT_SCHALTER = "ketten.vorbereitet_nicht_laeuft"; function vorbereitetNichtLaeuftAn() { try { return schalterAn(VORBEREITET_NICHT_LAEUFT_SCHALTER); } catch { return false; } } function ohneJaUndOhneStart(k) { const ss = Array.isArray(k && k.schritte) ? k.schritte : []; return ss.every((s) => s && !s.freigabe && !s.ergebnis && (s.stand === "offen" || s.stand === "zu_genehmigen" || !s.stand)); }   // FAUTE-A2-partiels-14 : interrupteur (fiche docs/schalter/) — ajouté sur la dernière ligne, les numéros de ce fichier sont cités

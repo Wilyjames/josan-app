@@ -725,8 +725,7 @@ const _kettenRoh = {
         rolle: DROLE_LABEL[rolle] || rolle, ref: zielId,
         vorher: txt(da.kontext && da.kontext.ersatz) || null,
         nachher: txt(neuKtx && neuKtx.ersatz) || null,
-        details: { kette: def.code, angefangen, ...(zielId !== da.id ? { vorherId: da.id } : null), ...(jaZurueck.length ? { jaZurueckgesetzt: jaZurueck } : null) } });   // FAUTE-A2-partiels-13 : les oui retombés sont NOMMÉS au Verlauf
-      if (jaZurueck.length) { try { await glockeFuerFehlendeFreigabe({ ...da, id: zielId, kontext: neuKtx }, jaZurueck.map((code) => { const d = schrittVon(def, code); return { code, grund: "falsche_rolle", bereich: d ? d.bereich : "" }; })); } catch (e) { console.warn("[kette] ja-zurück Glocke", e); } }   // FAUTE-A2-partiels-13 : qui peut redonner le oui est prévenu
+        details: { kette: def.code, angefangen, ...(zielId !== da.id ? { vorherId: da.id } : null), ...(jaZurueck.length ? { jaZurueckgesetzt: jaZurueck } : null) } });   // FAUTE-A2-partiels-13 : les oui retombés sont NOMMÉS au Verlauf   if (jaZurueck.length) { try { await glockeFuerFehlendeFreigabe({ ...da, id: zielId, kontext: neuKtx }, jaZurueck.map((code) => { const d = schrittVon(def, code); return { code, grund: "falsche_rolle", bereich: d ? d.bereich : "" }; })); } catch (e) { console.warn("[kette] ja-zurück Glocke", e); } }   // FAUTE-A2-partiels-13 : qui peut redonner le oui est prévenu
       const frisch = findeK(nurListe(await sGet(KETTEN_KEY, null)), zielId);
       return { neu: false, geaendert: true, unveraendert: false,
         kette: { ...frisch, stand: ketteStand(frisch), zaehler: ketteZaehler(frisch) } };
@@ -1246,19 +1245,4 @@ function lektionTitel(kette, code) {
 function lektionAusfuehrer() {
   return Object.fromEntries(["ln", "unterkunft", "material"].map((b) => ["lektion_beachten_" + b, (kette, opt) =>
     aufgabeFuer(kette, "lektion_beachten_" + b, { ...opt, besitzerRolle: lektionTraeger(b), titel: lektionTitel(kette, "lektion_beachten_" + b) })]));
-}
-
-// ============================================================
-//  13.11.2026 · FAUTE-A2-partiels-13 (OUI M1 …zgkh) — UN OUI POUR A NE VAUT
-//  PAS POUR B. Le remplaçant n'est pas dans la signature du oui (kette.js:341,
-//  choix écrit, gardé). Tant qu'aucune étape n'est partie, changer de
-//  remplaçant gardait les oui donnés : la personne qui avait dit oui pour A
-//  avait dit oui pour B sans le savoir. Interrupteur
-//  read_from["ketten.ja_an_ersatz"] = "an"
-//  (docs/schalter/ketten-ja-an-ersatz.md) : les oui retombent (étape
-//  « offen »), c'est tracé (`jaZurueckgesetzt`) et la cloche « Freigabe
-//  nötig » part. Absent = AUS : le dossier d'avant, mot pour mot.
-// ============================================================
-export const JA_AN_ERSATZ_SCHALTER = "ketten.ja_an_ersatz";
-function jaAnErsatzAn() { try { return schalterAn(JA_AN_ERSATZ_SCHALTER); } catch { return false; } }
-
+} export const JA_AN_ERSATZ_SCHALTER = "ketten.ja_an_ersatz"; function jaAnErsatzAn() { try { return schalterAn(JA_AN_ERSATZ_SCHALTER); } catch { return false; } }   // FAUTE-A2-partiels-13 (OUI M1 …zgkh) : interrupteur read_from["ketten.ja_an_ersatz"], fiche docs/schalter/ketten-ja-an-ersatz.md

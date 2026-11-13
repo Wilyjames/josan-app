@@ -372,18 +372,4 @@ export const fahrgemeinschaftAblehnen = befehlDefinieren("fahrgemeinschaftAblehn
   verlauf: OHNE("écrit par le repository, avec le motif"),
   meldungen: OHNE("aucune : personne n'attendait ce covoiturage"),
   invalidieren: () => [["fahrgemeinschaft"]],
-});
-
-// ============================================================
-//  13.11.2026 · FAUTE-A2-partiels-26 — LA COMMANDE JUGE COMME L'ÉCRAN.
-//  DurchfuehrungBoard lit `darf("durchfuehrung", drole, schreibRechte)`,
-//  surcharges comprises ; la commande `durchfuehrungAbschliessen` jugeait
-//  sans elles. Une surcharge peut AJOUTER un droit (le bouton s'affiche, la
-//  commande refusait) ou en RETIRER un (le bouton est caché, la commande
-//  laissait passer un autre appelant). Retirer = interrupteur AUS :
-//  read_from["durchfuehrung.befehl_ueberschreibungen"] = "an"
-//  (docs/schalter/durchfuehrung-befehl-ueberschreibungen.md). Absent = AUS :
-//  le jugement d'avant, mot pour mot (overrides ignorées).
-// ============================================================
-export const BEFEHL_UEBERSCHREIBUNGEN_SCHALTER = "durchfuehrung.befehl_ueberschreibungen";
-export function durchfuehrungUeberschreibungAn() { try { return schalterAn(BEFEHL_UEBERSCHREIBUNGEN_SCHALTER); } catch { return false; } }
+}); export const BEFEHL_UEBERSCHREIBUNGEN_SCHALTER = "durchfuehrung.befehl_ueberschreibungen"; export function durchfuehrungUeberschreibungAn() { try { return schalterAn(BEFEHL_UEBERSCHREIBUNGEN_SCHALTER); } catch { return false; } }   // FAUTE-A2-partiels-26 : interrupteur (fiche docs/schalter/) — ajouté sur la dernière ligne, les numéros de ce fichier sont cités
