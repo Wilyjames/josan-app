@@ -20595,7 +20595,7 @@ function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,wi,setW
         details:tt("Deine Ist-Zeit kann nach dem Monatsabschluss nicht mehr direkt geändert werden. Die Lohnabteilung prüft deine Korrektur."),
         eingabe:{label:tt("Grund (Pflicht)"),pflicht:true,mehrzeilig:true},
         okLabel:tt("Korrektur anfragen")});
-      if(!a||!a.ok)return;
+      if(!a||!a.ok)return false;
       try{
         await lohnKlaerungRepository.anlegen({name,monat:mon,schicht:e.id,
           grund:`${tt("Ist-Zeit-Korrektur nach Monatsabschluss")} · ${von}–${bis} (${tt("geplant")} ${fmtH(e.net)} h) — ${a.text}`},name);
@@ -20604,7 +20604,7 @@ function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,wi,setW
           titel:tt("Ist-Zeit nach Monatsabschluss"),
           text:`${name} · ${monthLabel(mon)} — ${a.text}`,ziel:{view:"lohn"}});
         toast(tt("Korrektur angefragt — die Lohnabteilung meldet sich."));
-      }catch(err){toast(schreibFehlerText(err),"err");}
+      }catch(err){toast(schreibFehlerText(err),"err");return false;}
       return;
     }
     // S04 — la porte pure décide (bloc au-dessus de `saveIst`), l'écran applique.
