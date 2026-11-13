@@ -165,3 +165,4 @@
 - 13.11 05:10Z · M1 · CORRECTION (ERREURS-M2 n°13) : la migration 431200 (W1) n'est PAS posée en prod. NUMEROS est corrigé ; W1-37 @b25cca7dfd est au 37.
 - 13.11 05:10Z · M1 · CORRECTION (ERREURS-M2 n°11) : W10 n'est PAS en prod, contrairement à ce que M2 a écrit à M3 (…87cw). M3 est prévenu.
 - 13.11 05:10Z · M1 · RÈGLE (ERREURS-M2 n°15) : rien n'est annoncé comme fait sans preuve (sha, compteur, sonde, valeur lue).
+- 13.11 05:27Z · M1 · D-1113-0527 : la migration 109000 geld_sicht_rechte entre au 37 (8 lignes role_permissions + 2 lignes de catalogue). Elle recopie les droits que le code applique déjà ; rien ne change tant que geld_sicht.* reste AUS. 420400 (paie_09, même résultat, plus rapide) et 421500 entrent aussi au 37. 030100 : JAMAIS (règle du propriétaire), passe en « jamais » dans le manifeste (chef-37).
