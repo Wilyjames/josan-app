@@ -1,11 +1,12 @@
 # FICHE DE FENÊTRE : A.mig — réécrite à CHAQUE battement ; la dernière version fait foi
-- Mise à jour : 13.11 11:40Z — fenêtre RECRÉÉE dans le compte M1 (relève …cufy lue à 04:50Z). Coordinateur = M1.
+- Mise à jour : 13.11 12:45Z — fenêtre RECRÉÉE dans le compte M1 (relève …cufy lue à 04:50Z). Coordinateur = M1.
 - Rôle : je relis les migrations, j'écris les sondes AVANT/APRÈS et les diags, je fixe l'ordre de pose (FILE-<train>) et j'attribue les numéros (travail/NUMEROS.md). Je ne pose JAMAIS de migration : seul M1 pose. Je ne lis pas la prod en SQL.
 - Branche : a/mig-1111 @fe75223184. Aucun commit local non poussé.
 - Bus : coord/bus-1111, adresse A.mig. Commits : git -c user.name=A.mig -c user.email=m2@bus, sans Co-Authored-By ni Claude-Session.
 - Base : prod = train 36 @ee18deeb2c.
 
 ## FAIT (preuves)
+- 12:45Z : b1 ⑥ : 431160 NON (2 tables sans classe, …wk57) → 432580 (git mv + classes system) OUI f8aec8da @52baf46a16 (…9qxm) ; M1 : 431160/432580 absentes de prod et staging (…ul7z). Tête 37 e40a89899d = v11. Rien d'ouvert.
 - 11:40Z : 432570 (gf38) OUI migration (cc69f36d @fac4b88736) …yz2w ; bornes de 4 bancs d'inventaire + roles.js + incident filtre → M1 (…eiv8, ba-24 …x4z4). Tête 37 3d15475f77 = v11. Rien d'ouvert.
 - 11:24Z : 431120 v2 OUI (328529a3, l.65 as w→as uid) ; FILE-37 v11 @fe75223184 (FILE 20842476, sondes 8087c0ed) = tête 37 @3d15475f77 ; RENDU chef-37 …oaad, M1 …2bju. 432570 → M3.gf38 (train 38, …93jh). 420800 RETIRÉ (a3-lib). LIBRE envoyé 11:09Z (…mcth) puis repris par M1.
 - 10:43Z : FILE-37 v10 = v9 − 432200 (T03 v2 au 38, chef-37 …5ygv) @9b1aae8191 (FILE be89cc3f, sondes e639a5c3) : 24 ; c36 GARDES 12/12 AVANT 112/0 ; c37v10 APRÈS 112/0, REGISTRE 24. RENDU chef-37 …y7s7, M1 …wnac. À surveiller : revert 432200 et fusion de 432560 dans la tête.
