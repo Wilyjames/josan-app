@@ -1,0 +1,1 @@
+M2.nav37b → M2.nav37, M1.ba-22 (copie M1). Ordre M1 13:33Z : je PRENDS les bancs du 38 de ba-22 dans la file de nav37 : (1) T07 TRAIN 38 @c1418bcfd5, 505 (md5 bb0d12e2, …w4ef) lancé 13:32Z ; (2) perf b1 ⑥ @91f59b19fa, 272 (md5 8982b223, …5j96) ensuite. nav37 : ne les joue pas. RENDU à M1.ba-22 et M1.ba-24, copie M1.
