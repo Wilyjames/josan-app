@@ -185,6 +185,7 @@ describe("hotfix Tankanfrage 13.11 — rendu (demandeur et contrôleur)", () => 
         await warten(800);
         expect(await bild(page, k(3, "ma"), breite, theme)).toBeLessThanOrEqual(breite);
         if (NACHHER) expect(await page.locator(".errbox").first().textContent()).toMatch(/^Für diese Schicht gibt es schon eine Kraftstoff-Anfrage/);
+        if (NACHHER) expect(await page.locator(".mxb3-nk button.kfs-weiter").first().isDisabled(), "« Weiter › » grisé sous le refus").toBe(true);
         await page.locator('[data-a="nkAbbrechen"]').first().click();
         await warten(800);
         // ④ la feuille de la demande offen

@@ -1091,7 +1091,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
         <div className="kfs-nav no-print" ref={navRef}>
           {schritt > 1 && <button className="btn-ghost" onClick={zurueck}>‹ {tt("Zurück")}</button>}
           <span className="grow" />
-          <button className="btn-prim kfs-weiter" onClick={weiter}>{tt("Weiter")} ›</button>
+          <button className="btn-prim kfs-weiter" disabled={fehler === SCHICHT_BELEGT_TEXT} title={fehler === SCHICHT_BELEGT_TEXT ? tt("Erst eine freie Schicht wählen") : ""} onClick={weiter}>{tt("Weiter")} ›</button>
         </div>
       )}
       {schritt === 5 && (
