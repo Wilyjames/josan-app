@@ -82,3 +82,13 @@ M3 est sur son propre compte et reste à M3 : au signal, M1 devient le coordinat
 2. M2 met à jour ce fichier (STATUT : ACTIVE, avec l'heure), éteint ses tâches planifiées et écrit sa dernière photo dans passation/A/ETAT.md.
 3. M1 acquitte, recrée les tâches planifiées de §5 dans sa session et envoie une SYNC à chaque fenêtre. Le GO du 37 vient de chef-37 et la mise en prod est faite par M1.
 4. Dès qu'une fenêtre M2 ne répond plus, M1 la recrée dans son compte depuis sa fiche (`prompt de relance`), avec le modèle claude-opus-5-5.
+
+## 9. Ce que M2 attend en ce moment (mis à jour à chaque battement)
+- 04:01Z : relevé err24 de 15 min après le 36 (send_later). Puis ligne au registre et compte rendu au propriétaire.
+- chef-37 : bancs du wagon 1 (s-methode, @e62d14ff0b), puis les RENDU des wagons, puis le GO du 37.
+- nav37 : les 35 bancs navigateur (…t14o, md5 9729d6b5), puis ba-13 (27) et ba-12 (25).
+- s-rouges37 : la section NAVIGATEUR de TRAIN37-COMMUN (méthode headless-shell).
+- A.mig : numéros pour 431500 v4 (s-wagons37a), a2-plan (ArbZG) et a2-sql. 420700 a reçu son OUI. t03 = 20261113431450.
+- chef-serveur-2 : relectures de t03 (b), A2' (s-lib37, PLAN-A2prime.md md5 9169c570) et 431500 v4 ; lectures 431220/431420 à 07:13Z.
+- M1 : « UEBERGABE LUE » et le test des accès ; ses 3 audits du 2e tour (ma hors modules ma/ma-suche, gestes, outils).
+- Les 22 fenêtres : « FICHE OK ».
