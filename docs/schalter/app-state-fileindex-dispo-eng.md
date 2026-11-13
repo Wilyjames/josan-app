@@ -2,7 +2,7 @@
 
 13.11.2026 · M1.ba-24. Ordre M1 05:22Z (ERREURS-M2 n°10, « file:* ouverts aux 15 Dispo », lot limité à l'INDEX).
 Numéro A.mig 20261113432350 (…4y2h), **APRÈS 20261113431440** (A2', orphelins). Serveur seul :
-`supabase/migrations/20261113432350_app_state_fileindex_dispo_eng.sql`. Aucun fichier client touché.
+`supabase/migrations/20261113432770_app_state_fileindex_dispo_eng.sql`. Aucun fichier client touché.
 
 **Position par défaut : AUS.** La correction retire une vue (des ids de fichiers dans l'index).
 

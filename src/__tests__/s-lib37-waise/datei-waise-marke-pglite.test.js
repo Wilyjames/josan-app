@@ -19,7 +19,7 @@ import path from "node:path";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { basisAufbauen, als, code, DROLES, KONTEN } from "../droits-fuites/_basis.js";
 
-export const MIG = "20261113431440_app_state_datei_waise_marke.sql";
+export const MIG = "20261113432750_app_state_datei_waise_marke.sql";
 const MIG_SQL = fs.readFileSync(path.join(process.cwd(), "supabase/migrations", MIG), "utf8");
 const ALLE = [...DROLES, "ma"];
 const id = (n, p) => `${p}-11111111-aaaa-4bbb-8ccc-${String(n).padStart(12, "0")}`;

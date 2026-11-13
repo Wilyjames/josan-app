@@ -23,8 +23,8 @@ import process from "node:process";
 import { describe, it, expect, beforeAll } from "vitest";
 import { basisAufbauen, als, code, DROLES, KONTEN } from "../droits-fuites/_basis.js";
 
-export const MIG = "20261113432350_app_state_fileindex_dispo_eng.sql";
-const WAISE = "20261113431440_app_state_datei_waise_marke.sql";
+export const MIG = "20261113432770_app_state_fileindex_dispo_eng.sql";
+const WAISE = "20261113432750_app_state_datei_waise_marke.sql";
 const MIG_SQL = fs.readFileSync(path.join(process.cwd(), "supabase/migrations", MIG), "utf8");
 const ROT = process.env.FDI_ROT === "1";
 const ALLE = [...DROLES, "ma"];
