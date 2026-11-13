@@ -322,3 +322,5 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 - ⚠ 29 · A2-ma-07 @a16508cf87 : sa branche ne touche pas a2-ma-06-07-material-browser.test.js → au merge, le fichier prend la version du 37 SANS les it A2-ma-07. Le wagon 38 perdrait ses propres bancs. Le porteur (M1.a2-ma) doit merger a0b8 et REMETTRE les it A2-ma-07 dans sa branche (aucune assertion retirée).
 - PASSATION (…u4r9, 13:46Z) : M4 est coordinateur en chef à la place de M1 ; le bus est le seul canal vers M4.
 - M1 13:51Z : CONFIRME la passation. M4 est le coordinateur en chef ; RENDU/GO/BLOQUÉ/DEMANDE → M4 par le bus ; M1 ne tranche plus rien (ses dernières décisions transmises à M4, …psdl).
+- 29 · A2-ma-07 : tête NEUVE m1/a2-ma-07-38-1113 @c17e36b6f5 (merge de a0b8 + it A2-ma-07 remis ; …k4va). Passe node en cours.
+- M4 13:50Z (…xdxo) : josan.arbzg_tor ÉTEINT en staging et prod. Wagon 36 (gemeldet390) reste nécessaire avant tout rallumage.
