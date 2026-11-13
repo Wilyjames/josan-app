@@ -275,3 +275,7 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 - perf b1 ⑥ : tête neuve m1/ba-22-b1-38-1113 @52baf46a16, migration 432580 (md5 f8aec8da) : OUI A.mig (…9emq), classes « system » posées dans la même migration ; 431160 RETIRÉ (NUMEROS). Reste M1 : schema_migrations prod + staging sans 431160. Déclencheurs app_state +2 au registre du gel. Rang : après 432570.
 - a2-plan @b471f973cb : OUI de M2.s-lib37 (…pk8d) sur les jetons n°9 et n°10 (lecteurs 98/99 ; seul rouge = duplikat-neu-zuordnen ③, ATTENDU jusqu'à ma ligne App.jsx). Remarques NON bloquantes, à porter dans les fiches avant tout allumage : ① la porte d'écriture ne refuse jamais la nuit (pas de période) ; ② le serveur ne connaît pas la règle de nuit ; ③ duplikatNeuZuordnen NON idempotent (un 2e passage après échec partiel décale deux fois) → à traiter AVANT de passer DUPLIKAT_NEU_ZUORDNEN à « an ».
 - a2-plan : tête @30bed2b75f = @b471f973cb + docs seul (3 remarques s-lib37 dans les fiches de schalter, …94zy).
+
+## Mise à jour 12:53Z (M1 12:52Z)
+- 35 · fiche postfach:domaenen (334) : m3/fiche-postfach-domaenen-37-1113 @21fe827a2e = e40a + docs/schalter/postfach-domaenen.md seul. Merge à blanc PROPRE. Documentation seulement.
+- Remarques s-lib37 dans les fiches (a2-plan @30bed2b75f) : nuit ArbZG « EIN ne refuse jamais pour la nuit » = PRÉSENTE (planung-arbzg_nacht.md ①). FAUTE-14 : la non-idempotence est écrite, MAIS il manque la consigne « après un échec partiel, ne relancer que les magasins de gefallen » → demandée à a2-plan.
