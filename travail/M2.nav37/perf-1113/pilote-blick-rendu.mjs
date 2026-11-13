@@ -270,6 +270,7 @@ async function sitzung(drole) {
   await page.fill("input[type=email]", konto.email);
   await page.fill("input[type=password]", PASSWORT);
   globalThis.__T.submit = Date.now();
+  globalThis.__T.submitPerf = await page.evaluate(() => performance.now());
   await page.evaluate(() => document.querySelector("form button[type=submit]").click());
   const fertig = drole === "mitarbeiter" ? '[data-anker="ma-tabbar"]' : "[data-view]";
   await page.waitForFunction((f) => !document.querySelector("input[type=email]") && !document.querySelector(".boot") && !!document.querySelector(f), fertig, { timeout: 120000 });
@@ -313,11 +314,11 @@ try {
     for (const [rolle, b, views] of ziele) for (let i = 0; i < N; i++) {
       BB = b; BS = "light"; BT = `${b}-light`;
       const z = await sitzung(rolle); const T = { ...globalThis.__T }; const R0 = globalThis.__R.slice();
-      const m0 = await mess(z.page);
+      const m0 = await mess(z.page); const jsNach = await z.page.evaluate((sp) => performance.getEntriesByType("resource").filter((x) => /\.js(\?|$)/.test(x.name) && x.startTime >= sp).map((x) => ({ n: x.name.split("/").pop(), kb: Math.round((x.decodedBodySize || 0) / 1024), s: Math.round(x.startTime - sp), e: Math.round(x.responseEnd - sp) })), T.submitPerf || 0);
       const imFenster = R0.filter((x) => x.t <= T.fertig + 5000);
       const e = { rolle, breite: b, lauf: i, loginBisFertig: T.fertig - T.submit, gotoBisDom: T.dom - T.t0, gotoBisForm: T.form - T.t0,
         loginBisRuhe: imFenster.length ? Math.max(...imFenster.map((x) => x.t)) - T.submit : null,
-        restBisFertig: R0.filter((x) => x.t <= T.fertig).length, restBisRuhe: imFenster.length,
+        restBisFertig: R0.filter((x) => x.t <= T.fertig).length, jsNachLogin: jsNach, jsNachLoginKB: jsNach.reduce((s, x) => s + x.kb, 0), restBisRuhe: imFenster.length,
         restTabellen: Object.entries(imFenster.reduce((o, x) => { const k = x.m + " " + x.u; o[k] = (o[k] || 0) + 1; return o; }, {})).sort((a, c) => c[1] - a[1]),
         start: { jsAnzahl: m0.jsAnzahl, jsKB: m0.jsKB, cssKB: m0.cssKB, heapMB: m0.heapMB, jsNamen: m0.jsNamen, ...ltStat(m0.lt), lt: m0.lt.filter((x) => x.d > 100) }, views: [] };
       for (const v of views) {
