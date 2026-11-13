@@ -1022,3 +1022,55 @@ le banc ne bloque pas le correctif quand il viendra.
 
 **POINT D'ARRÊT lot 19** : banc posé et vert ; aucun fichier d'app touché ; les
 deux FAUTES attendent leur routage. Rien d'écrit et non posé.
+
+---
+
+## LOT 20 — `passwortFehlerText` : la copie est retirée
+
+**Demandé** (A.chef-lib, même DEMANDE, point 3) : « la part App.jsx est posée
+par A.chef-uniques sur `a/u-app1-e-1111 @266ea098ea`. Retire ta copie
+(`kontenFehler.js`) sur ta branche et dis à A.chef-train que les DEUX wagons
+partent dans le MÊME train. »
+
+**Vérifié chez eux avant de retirer quoi que ce soit** : `266ea098ea` change
+`src/legacy/App.jsx:3606` en `setErr(tt(fehlerKlartext(error)))` et pose son
+propre banc (`passwort-429-sagt-warten.test.js`). `passwortFehlerText` n'y est
+plus importé — et il ne l'était nulle part sur MA branche non plus (App.jsx
+n'est pas à moi : ma ligne 3606 dit encore `setErr(error.message)`). Ma règle
+était donc une copie **orpheline**.
+
+**Retiré** : `passwortFehlerText` et ses deux tables de `src/lib/kontenFehler.js`
+(une note dit à sa place pourquoi), et mon banc
+`src/__tests__/l-revue-b-1111/p100-11-passwort-fehler-auf-deutsch.test.js`.
+Aucune entrée de dictionnaire n'avait été posée par ce lot (commit d'origine
+`54889b45aa` : seulement `kontenFehler.js` et le banc), donc rien à nettoyer
+ailleurs. Plus aucune occurrence de `passwortFehlerText` dans `src/`.
+`eslint src/lib/kontenFehler.js` → exit 0 ; les trois bancs qui lisent
+`kontenFehler` (`p070-04`, `n463`, `agenten-szenario-s32`) → **32 verts, exit 0**.
+
+### Ce qui se perd en retirant la copie — mesuré, et routé
+
+Les cinq refus d'Auth passés aux DEUX tables :
+
+| cas | `fehlerKlartext` (table unique) |
+|---|---|
+| `same_password` | ✔ « Das neue Passwort muss sich vom alten unterscheiden. » |
+| `session_not_found` | ✔ « Die Sitzung ist abgelaufen — bitte neu anmelden. » |
+| `AuthRetryableFetchError` (réseau) | ✔ « Keine Verbindung zum Server … » |
+| `over_email_send_rate_limit` (429) | ✔ « Zu viele Versuche … » |
+| **`weak_password`** | ✘ **« Password should contain at least one character of each: abcdefghijklmnopqrstuvwxyz »** — l'anglais d'Auth, mot pour mot, à l'écran |
+
+Cause lue au code : `fehlerKlartext.js` juge sur le **texte**, pas sur
+`error.code`. Sa ligne 141 attend `Password should be at least (\d+)` et sa
+ligne 142 `weak[_ ]password|password is known to be weak|pwned` ; le mot que le
+serveur Auth envoie réellement pour une règle de composition — « Password should
+contain at least one character of each: … » — ne rencontre ni l'une ni l'autre,
+et `code: "weak_password"` n'est pas regardé.
+
+**Je n'ai pas posé de banc là-dessus** : `fehlerKlartext.js` n'est pas à moi, et
+un banc rouge sur ma branche rendrait le train rouge. C'est une **FAUTE**, avec
+sa reproduction, pour A.chef-uniques.
+
+**POINT D'ARRÊT lot 20** : copie retirée, bancs verts, FAUTE routée. Les deux
+wagons (le mien, qui retire, et `a/u-app1-e-1111 @266ea098ea`, qui pose) doivent
+partir dans le MÊME train — dit à A.chef-train.
