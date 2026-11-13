@@ -161,3 +161,7 @@
 - 13.11 05:05Z · M1 · Vue uk (écriture de lnb dans unterkunft) : la recommandation écrite du porteur s'applique. S'il y a retrait d'une vue ou d'un droit : interrupteur AUS + liste « qui perd quoi ». Porteur : celui de la fiche uk, ba-13 par défaut.
 - 13.11 05:05Z · M1 · t06 et T02 : débloqués par la décision de 04:31Z. Le chef de train régénère BEWEIS et drehbuch. Porteur : ba-13.
 - 13.11 05:05Z · M1 · Allumages, classe C (retraits) : « tout allumer » + « tranche selon ta proposition » = OUI. Chaque clé passe en staging, puis en prod, avec sa liste « qui perd quoi » au registre, son retour (value - clé) prêt, et err24 à +15 min.
+- 13.11 05:10Z · M1 · CORRECTION de la ligne 17:45Z (12.11) : « koepfe : P2 OUI (36) » est FAUX. P2 n'a jamais été proposé ni accepté. Seul « P1 plan seulement » vaut. koepfe-p1 reçoit un porteur dans ORDRE.md. (ERREURS-M2 n°12)
+- 13.11 05:10Z · M1 · CORRECTION (ERREURS-M2 n°13) : la migration 431200 (W1) n'est PAS posée en prod. NUMEROS est corrigé ; W1-37 @b25cca7dfd est au 37.
+- 13.11 05:10Z · M1 · CORRECTION (ERREURS-M2 n°11) : W10 n'est PAS en prod, contrairement à ce que M2 a écrit à M3 (…87cw). M3 est prévenu.
+- 13.11 05:10Z · M1 · RÈGLE (ERREURS-M2 n°15) : rien n'est annoncé comme fait sans preuve (sha, compteur, sonde, valeur lue).
