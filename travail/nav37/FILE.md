@@ -56,7 +56,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 46 | M2.nav37 | 3 | M3.josan37 L07 G3 (…6cze), couvre L06 (…3tpm, …hu2d) | d631e38201 (…rvwr) | 304 | 1412a127 | travail/nav37/listes/g3.txt |
 | 47 | **M2.nav37** (règle 07:53Z) | 3 | M2.s-droits37 rechte-rt (…9mrh) | ef3eca30b4 | 103 | f3475fb9 | travail/nav37/listes/rechtert.txt | **FAIT 08:59Z**
 | 48 | M2.nav37c | 3 | M1.ba-24 fileindex Dispo (…f0hk) | 032f92d0c0 (…4csr) | 73 | f391116d | travail/nav37/listes/fileindex.txt | **FAIT 07:10Z**
-| 49 | M2.nav37 | 3 | M3.team37 W3 (…t7i2) | 70f74bacff | 255 (142 + 113 de …nlk4) | 86820f6a | travail/nav37/listes/w3.txt |
+| 49 | M2.nav37 | 3 | M3.team37 W3 (…t7i2) | 70f74bacff | 255 (142 + 113 de …nlk4) | 86820f6a | travail/nav37/listes/w3.txt | **FAIT 15:30Z**
 | 50 | M2.nav37b | 3 | M3.team37 koepfe-p1 (…t7i2) | fd013a7799 (…d3v7) | 481 (330 + 151 de …nlk4) | 4653d65e | travail/nav37/listes/koepfe.txt |
 | 51 | **M2.nav37** (EXPRESS prio 1) | 1 | M2.chef-37 (…rvwt, remplace nd93) | 5899d6dff3 | 249 (246 + 3 v10) | voir liste | travail/nav37/listes/ln5899.txt | **FAIT 07:18Z**
 | 52 | M2.nav37 | 3 | M1.allumage sans-npx (…40c2) : APRÈS cbbd44f3b8 ET AVANT ee18deeb2c, même verdict attendu | cbbd44f3b8 + ee18deeb2c | 8 | a9589c3d | travail/nav37/listes/sansnpx1.txt (RENDU à chef-37, copie M1 et M1.allumage) |
