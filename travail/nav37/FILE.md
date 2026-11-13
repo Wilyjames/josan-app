@@ -105,7 +105,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 95 | M2.nav37 | 1 | M1.allumage banc rendu 37 v2 (…6oyr : 307 et 326 corrigés) | 5f7e280bc9 | 1 | — | travail/nav37/listes/rendu37.txt  **FAIT 11:36Z** (20/21 ; 307 vert ; 326 rouge AUS+EIN, ancre team.rail.anfr absente) |
 | 96 | M2.nav37c | 3 | M3.app37 correctifs paie, TRAIN 38 (…yncj, …ztcd) ; après la prod du 37 | 9a72ad28b3 | 219 | a7f643bc | travail/nav37/listes/paie38.txt |
 | 97 | — ANNULÉE | — | M3.app37 W1-38 (…so6j annulée par …s5z2) | b02f01967f | — | — | — |
-| 98 | M2.nav37 | 1 | M1.allumage banc rendu vorwarnen (…bgec, …waj1 ; 25 it, 4 passes) ; capture ein-390-heute-zuerst.png pour le propriétaire | 37304999b1 | 1 | — | travail/nav37/listes/vorw.txt |
+| 98 | M2.nav37 | 1 | M1.allumage banc rendu vorwarnen (…bgec, …waj1 ; 25 it, 4 passes) ; capture ein-390-heute-zuerst.png pour le propriétaire | 37304999b1 | 1 | — | travail/nav37/listes/vorw.txt  **FAIT 11:49Z** (14/25 ; monde non posé : plan_woche_schreiben → erst_lesen ; capture heute-zuerst non produite) |
 | 99 | **M2.nav37** FAIT 11:14Z | 1 | M2.chef-37 GO 37 umzug-u4-material + k436 (…9g49) | ee03cd97cb | 2 | — | 2/2 verts |
 
 En attente : W9-37 @67a8f1ccff et W11-37 @af5d7aff74 (listes demandées à M3.css-finir, …0tjc) → passes 33 (W9, nav37) et 34 (W11, nav37b) quand elles arrivent. Toute demande neuve : ajoutée en bas, numéro suivant.

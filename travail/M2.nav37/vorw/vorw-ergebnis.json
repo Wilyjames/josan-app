@@ -1,0 +1,3484 @@
+{
+ "aus": {
+  "ein": false,
+  "ohneLernen": false,
+  "tag": "09.11-15.11.26",
+  "tabelle": {
+   "ok": false,
+   "code": "erst_lesen",
+   "woche": {
+    "tag": "09.11-15.11.26",
+    "blocks": [
+     {
+      "a": "Güterbahnhof Karlsruhe",
+      "d": [
+       [
+        "07:00-15:00",
+        "InfraGo",
+        "A-2270",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewnoo2-35-nobi4v"
+       ],
+       [
+        "20:00-04:30",
+        "InfraGo",
+        "A-2270",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewnoo2-36-ryihaz"
+       ],
+       [
+        "08:00-16:00",
+        "InfraGo",
+        "A-2270",
+        "",
+        "",
+        "",
+        "Storniert",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewnoo2-37-xg64f9"
+       ],
+       [
+        "08:00-16:00",
+        "InfraGo",
+        "A-2270",
+        "",
+        "",
+        "",
+        "Ausfallschicht",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewnoo2-38-46tkox"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewnoo2-39-rc0v0j"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewnoo2-3a-qtel8i"
+       ],
+       [
+        "06:00-14:00",
+        "InfraGo",
+        "A-2270",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewnoo2-3b-l11r6j"
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "100 SI",
+         "Dorian Hellmann",
+         "Dorian Hellmann",
+         "X"
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "150 SA",
+         "Fabian Nack",
+         "Fabian Nack",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Dorian Hellmann",
+         "Dorian Hellmann",
+         "X"
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Dorian Hellmann",
+         "Dorian Hellmann",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "150 SA",
+         "Fabian Nack",
+         "Fabian Nack",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Milan Alder",
+         "Milan Alder",
+         "X"
+        ]
+       ]
+      ],
+      "t": [
+       "Karlsruhe Gbf",
+       "Karlsruhe Gbf",
+       "Karlsruhe Gbf",
+       "Karlsruhe Gbf",
+       "",
+       "",
+       "Karlsruhe Gbf"
+      ],
+      "rn": "26001"
+     },
+     {
+      "a": "Bahnübergang Wiesloch",
+      "d": [
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewnoo2-3c-ih5nt6"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewnoo2-3d-wwq1xw"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewnoo2-3e-9q70xa"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewnoo2-3f-78e0c9"
+       ],
+       [
+        "22:00-06:00",
+        "Fwd",
+        "A-2280",
+        "",
+        "",
+        "",
+        "Ausfallschicht bezahlt",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewnoo2-3g-32tggp"
+       ],
+       [
+        "14:00-22:00",
+        "Fwd",
+        "A-2280",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "JA",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewnoo2-3h-mm92iq"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewnoo2-3i-kv9xzk"
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "325 BÜP",
+         "Bertil Bornemann",
+         "Bertil Bornemann",
+         "X"
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "300 SAS",
+         "Timon Neuber",
+         "Timon Neuber",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Timon Neuber",
+         "Timon Neuber",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      ],
+      "t": [
+       "",
+       "",
+       "",
+       "",
+       "BÜ Wiesloch",
+       "BÜ Wiesloch",
+       ""
+      ],
+      "rn": ""
+     }
+    ],
+    "monday": "2026-11-08T23:00:00.000Z"
+   },
+   "gelesen": {
+    "bloecke": [
+     "73029825cf597799cc9fc151302d860e",
+     "9875085158f31493b75f30ebe8dcd5dc"
+    ],
+    "struktur": "3fddb742298ded7bf50f8279e947e2e9"
+   },
+   "kaesten": []
+  },
+  "readFrom": null,
+  "lernenFunktionen": null,
+  "lauf": "aus",
+  "morgenAbend": null,
+  "schluessel": 0,
+  "karten": {
+   "heute-zuerst": {
+    "da": false,
+    "fokus": []
+   },
+   "ketten": {
+    "da": false,
+    "fokus": []
+   },
+   "fristketten": {
+    "da": false,
+    "fokus": []
+   },
+   "relais": {
+    "da": false,
+    "fokus": []
+   },
+   "radar": {
+    "da": false,
+    "fokus": []
+   },
+   "assistent": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 14,
+    "polsterR": -32,
+    "nah": [
+     "Verlauf (352/-32 px)",
+     "War das hilfreich? (14/243 px)",
+     "Noch nichts beurteilt. (14/221 px)",
+     "Diese Zahl zählt dieses Gerät. (14/169 px)",
+     "Erkennung in der App; unversta (14/21 px)"
+    ],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 21,
+    "wiederholt": [],
+    "klassen": "card ja ja-gross",
+    "breite": 370,
+    "fokus": [
+     {
+      "text": "Heute",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Unterhaltung",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Aufträge",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Favoriten",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Verlauf",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "🔊",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "rgba(176, 137, 60, 0.22) 0px 0px 0px 3px"
+     },
+     {
+      "text": "Gemeint: wer",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Zeit: 13.11.2026",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     }
+    ]
+   },
+   "dauer-server": {
+    "da": false,
+    "fokus": []
+   },
+   "zwilling": {
+    "da": false,
+    "fokus": []
+   },
+   "ma-heute": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 30,
+    "polsterR": 32,
+    "nah": [],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 15,
+    "wiederholt": [
+     "2× Nur zur Information: keine Unterschrift von dir au"
+    ],
+    "klassen": "macontent",
+    "breite": 390,
+    "fokus": [
+     {
+      "text": "Nächste Schicht: Mo., 07:00 · ",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "color(srgb 1 1 1 / 0.14) 0px 0px 0px 1px inset"
+     },
+     {
+      "text": "Zum Plan",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Mo09Karlsruhe Gbf",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Di10Karlsruhe Gbf",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Mi11frei",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Do12frei",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Fr13frei",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Sa14frei",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     }
+    ]
+   }
+  },
+  "navigiert": true,
+  "lage": true,
+  "warnung": {
+   "zeilen": 0,
+   "arbzg": 0,
+   "imHeuteZuerst": 0,
+   "altKarte": 0,
+   "heuteZuerst": 0,
+   "warn": null,
+   "ref": {
+    "hoehe": 107,
+    "pl": "20px",
+    "pr": "20px",
+    "pt": "14px",
+    "pb": "14px",
+    "links": 11,
+    "breite": 368,
+    "text": "Pflicht nicht gedeckt vor dem Einsatz BÜ Wiesloch · 13.11.2026 · Bertil Bornemann · +20 21",
+    "art": "pflicht"
+   },
+   "abgeschnitten": []
+  },
+  "fokus": null,
+  "ziele44Stil": false,
+  "menueAuditmappe": true,
+  "assistentNavigiert": true,
+  "assistent": true,
+  "beispiele": [
+   "Wer kann am 2. Oktober von 22 bis 6 Uhr in Musterstadt die SA machen?",
+   "Bereite den LN der KW 40 für Musterbahn vor",
+   "Was fehlt für meine Schicht?",
+   "Welche Abweichungen sind offen?",
+   "Wer arbeitet am 2. Oktober?",
+   "Vergleiche Oktober mit September",
+   "Was wäre wenn Adel Muster ausfällt?",
+   "Gibt es Auffälligkeiten?"
+  ],
+  "woherDa": 0,
+  "quelleFehlt": false,
+  "lernenWeniger": 0,
+  "ziele44StilAssistent": false,
+  "heuteReiter": true,
+  "dauerServer": false,
+  "befehlGetippt": true,
+  "befehlEntwurf": 0,
+  "woherNachFrage": 0,
+  "zustaendig": 0,
+  "planNavigiert": true,
+  "zwillingDa": false,
+  "zwillingGeklickt": false,
+  "zwillingErgebnis": false,
+  "maHeute": true,
+  "josanKnopf": {
+   "da": true,
+   "stumm": true,
+   "zahl": false
+  },
+  "maVers": 0,
+  "fremd": [],
+  "konsole": [],
+  "lernenRufe": []
+ },
+ "ein": {
+  "ein": true,
+  "ohneLernen": false,
+  "tag": "09.11-15.11.26",
+  "tabelle": {
+   "ok": false,
+   "code": "erst_lesen",
+   "woche": {
+    "tag": "09.11-15.11.26",
+    "blocks": [
+     {
+      "a": "Güterbahnhof Karlsruhe",
+      "d": [
+       [
+        "07:00-15:00",
+        "InfraGo",
+        "A-2270",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewqkma-35-v0y3ax"
+       ],
+       [
+        "20:00-04:30",
+        "InfraGo",
+        "A-2270",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewqkma-36-1dndv7"
+       ],
+       [
+        "08:00-16:00",
+        "InfraGo",
+        "A-2270",
+        "",
+        "",
+        "",
+        "Storniert",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewqkma-37-io6m4q"
+       ],
+       [
+        "08:00-16:00",
+        "InfraGo",
+        "A-2270",
+        "",
+        "",
+        "",
+        "Ausfallschicht",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewqkma-38-tuc3pl"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewqkma-39-xk821k"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewqkma-3a-13mfd6"
+       ],
+       [
+        "06:00-14:00",
+        "InfraGo",
+        "A-2270",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewqkma-3b-abngs1"
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "100 SI",
+         "Dorian Hellmann",
+         "Dorian Hellmann",
+         "X"
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "150 SA",
+         "Fabian Nack",
+         "Fabian Nack",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Dorian Hellmann",
+         "Dorian Hellmann",
+         "X"
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Dorian Hellmann",
+         "Dorian Hellmann",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "150 SA",
+         "Fabian Nack",
+         "Fabian Nack",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Milan Alder",
+         "Milan Alder",
+         "X"
+        ]
+       ]
+      ],
+      "t": [
+       "Karlsruhe Gbf",
+       "Karlsruhe Gbf",
+       "Karlsruhe Gbf",
+       "Karlsruhe Gbf",
+       "",
+       "",
+       "Karlsruhe Gbf"
+      ],
+      "rn": "26001"
+     },
+     {
+      "a": "Bahnübergang Wiesloch",
+      "d": [
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewqkma-3c-ei3d6w"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewqkma-3d-941nst"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewqkma-3e-b46dty"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewqkma-3f-p5q19o"
+       ],
+       [
+        "22:00-06:00",
+        "Fwd",
+        "A-2280",
+        "",
+        "",
+        "",
+        "Ausfallschicht bezahlt",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewqkma-3g-5en4vw"
+       ],
+       [
+        "14:00-22:00",
+        "Fwd",
+        "A-2280",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "JA",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewqkma-3h-g61udp"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewqkma-3i-eunhd3"
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "325 BÜP",
+         "Bertil Bornemann",
+         "Bertil Bornemann",
+         "X"
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "300 SAS",
+         "Timon Neuber",
+         "Timon Neuber",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Timon Neuber",
+         "Timon Neuber",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      ],
+      "t": [
+       "",
+       "",
+       "",
+       "",
+       "BÜ Wiesloch",
+       "BÜ Wiesloch",
+       ""
+      ],
+      "rn": ""
+     }
+    ],
+    "monday": "2026-11-08T23:00:00.000Z"
+   },
+   "gelesen": {
+    "bloecke": [
+     "4cb4e9ef62080a1df7bd2368ec8ed29b",
+     "b8db5492312dda2e6155cf24bb89d345"
+    ],
+    "struktur": "3fddb742298ded7bf50f8279e947e2e9"
+   },
+   "kaesten": []
+  },
+  "readFrom": "ein",
+  "lernenFunktionen": null,
+  "lauf": "ein",
+  "morgenAbend": "ein",
+  "schluessel": 17,
+  "karten": {
+   "heute-zuerst": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 66,
+    "polsterR": 52,
+    "nah": [],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 1,
+    "wiederholt": [],
+    "klassen": "sx-karte sx-zuerst",
+    "breite": 370,
+    "fokus": [
+     {
+      "text": "LN abgelehnt — Eskalation (Sak",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "rgba(176, 137, 60, 0.22) 0px 0px 0px 3px"
+     }
+    ]
+   },
+   "ketten": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 16,
+    "polsterR": 26,
+    "nah": [],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 1,
+    "wiederholt": [],
+    "klassen": "lage-ketten sx-karte",
+    "breite": 370,
+    "fokus": [
+     {
+      "text": "Ketten öffnen",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     }
+    ]
+   },
+   "fristketten": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 16,
+    "polsterR": 26,
+    "nah": [],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 0,
+    "wiederholt": [],
+    "klassen": "lage-fristketten sx-karte",
+    "breite": 370,
+    "fokus": []
+   },
+   "relais": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 16,
+    "polsterR": 168,
+    "nah": [],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 0,
+    "wiederholt": [],
+    "klassen": "lage-relais sx-karte",
+    "breite": 370,
+    "fokus": []
+   },
+   "radar": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 16,
+    "polsterR": 150,
+    "nah": [],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 0,
+    "wiederholt": [],
+    "klassen": "lage-radar sx-karte",
+    "breite": 370,
+    "fokus": []
+   },
+   "assistent": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 14,
+    "polsterR": -32,
+    "nah": [
+     "Verlauf (352/-32 px)",
+     "War das hilfreich? (14/243 px)",
+     "Noch nichts beurteilt. (14/221 px)",
+     "Diese Zahl zählt dieses Gerät. (14/169 px)",
+     "Erkennung in der App; unversta (14/21 px)"
+    ],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 23,
+    "wiederholt": [],
+    "klassen": "card ja ja-gross",
+    "breite": 370,
+    "fokus": [
+     {
+      "text": "Heute",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Unterhaltung",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Aufträge",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Favoriten",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Verlauf",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "🔊",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "rgba(176, 137, 60, 0.22) 0px 0px 0px 3px"
+     },
+     {
+      "text": "Gemeint: wer",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Zeit: 13.11.2026",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     }
+    ]
+   },
+   "dauer-server": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 0,
+    "polsterR": 152,
+    "nah": [
+     "Vom Server vorbereitet (0/152 px)"
+    ],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 0,
+    "wiederholt": [],
+    "klassen": "",
+    "breite": 340,
+    "fokus": []
+   },
+   "befehl-entwurf": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 0,
+    "polsterR": 34,
+    "nah": [
+     "Entwurf — so nicht möglich (0/143 px)",
+     "Betreff (0/264 px)"
+    ],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 0,
+    "wiederholt": [],
+    "klassen": "",
+    "breite": 314,
+    "fokus": []
+   },
+   "zwilling": {
+    "da": false,
+    "fokus": []
+   },
+   "ma-heute": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 30,
+    "polsterR": 32,
+    "nah": [],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 15,
+    "wiederholt": [
+     "2× Nur zur Information: keine Unterschrift von dir au"
+    ],
+    "klassen": "macontent",
+    "breite": 390,
+    "fokus": [
+     {
+      "text": "Nächste Schicht: Mo., 07:00 · ",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "color(srgb 1 1 1 / 0.14) 0px 0px 0px 1px inset"
+     },
+     {
+      "text": "Zum Plan",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Mo09Karlsruhe Gbf",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Di10Karlsruhe Gbf",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Mi11frei",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Do12frei",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Fr13frei",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Sa14frei",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     }
+    ]
+   }
+  },
+  "navigiert": true,
+  "lage": true,
+  "warnung": {
+   "zeilen": 0,
+   "arbzg": 0,
+   "imHeuteZuerst": 0,
+   "altKarte": 0,
+   "heuteZuerst": 1,
+   "warn": null,
+   "ref": {
+    "hoehe": 110,
+    "pl": "20px",
+    "pr": "20px",
+    "pt": "14px",
+    "pb": "14px",
+    "links": 11,
+    "breite": 368,
+    "text": "LN abgelehnt — Eskalation (Sakra nachfassen) Was zu entscheiden ist 1",
+    "art": "zuerst"
+   },
+   "abgeschnitten": []
+  },
+  "fokus": null,
+  "ziele44Stil": true,
+  "menueAuditmappe": true,
+  "assistentNavigiert": true,
+  "assistent": true,
+  "beispiele": [
+   "Wer kann am 2. Oktober von 22 bis 6 Uhr in Musterstadt die SA machen?",
+   "Bereite den LN der KW 40 für Musterbahn vor",
+   "Was fehlt für meine Schicht?",
+   "Welche Abweichungen sind offen?",
+   "Wer arbeitet am 2. Oktober?",
+   "Vergleiche Oktober mit September",
+   "Was wäre wenn Adel Muster ausfällt?",
+   "Gibt es Auffälligkeiten?"
+  ],
+  "woherDa": 1,
+  "quelleFehlt": false,
+  "lernenWeniger": 0,
+  "ziele44StilAssistent": true,
+  "heuteReiter": true,
+  "dauerServer": true,
+  "befehlGetippt": true,
+  "befehlEntwurf": 1,
+  "woherNachFrage": 1,
+  "zustaendig": 0,
+  "planNavigiert": true,
+  "zwillingDa": false,
+  "zwillingGeklickt": false,
+  "zwillingErgebnis": false,
+  "maHeute": true,
+  "josanKnopf": {
+   "da": true,
+   "stumm": false,
+   "zahl": false
+  },
+  "maVers": 1,
+  "fremd": [],
+  "konsole": [],
+  "lernenRufe": [
+   {
+    "rpc": "josan_rueckmeldung_lesen",
+    "status": 200
+   },
+   {
+    "rpc": "josan_rueckmeldung_lesen",
+    "status": 200
+   }
+  ]
+ },
+ "ohneMorgen": {
+  "ein": true,
+  "ohneLernen": false,
+  "tag": "09.11-15.11.26",
+  "tabelle": {
+   "ok": false,
+   "code": "erst_lesen",
+   "woche": {
+    "tag": "09.11-15.11.26",
+    "blocks": [
+     {
+      "a": "Güterbahnhof Karlsruhe",
+      "d": [
+       [
+        "07:00-15:00",
+        "InfraGo",
+        "A-2270",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewtbca-35-iarz6g"
+       ],
+       [
+        "20:00-04:30",
+        "InfraGo",
+        "A-2270",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewtbca-36-a5thsl"
+       ],
+       [
+        "08:00-16:00",
+        "InfraGo",
+        "A-2270",
+        "",
+        "",
+        "",
+        "Storniert",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewtbca-37-69s7t8"
+       ],
+       [
+        "08:00-16:00",
+        "InfraGo",
+        "A-2270",
+        "",
+        "",
+        "",
+        "Ausfallschicht",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewtbca-38-q626o3"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewtbca-39-jnyuvo"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewtbca-3a-jll4x7"
+       ],
+       [
+        "06:00-14:00",
+        "InfraGo",
+        "A-2270",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewtbca-3b-rgyicb"
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "100 SI",
+         "Dorian Hellmann",
+         "Dorian Hellmann",
+         "X"
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "150 SA",
+         "Fabian Nack",
+         "Fabian Nack",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Dorian Hellmann",
+         "Dorian Hellmann",
+         "X"
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Dorian Hellmann",
+         "Dorian Hellmann",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "150 SA",
+         "Fabian Nack",
+         "Fabian Nack",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Milan Alder",
+         "Milan Alder",
+         "X"
+        ]
+       ]
+      ],
+      "t": [
+       "Karlsruhe Gbf",
+       "Karlsruhe Gbf",
+       "Karlsruhe Gbf",
+       "Karlsruhe Gbf",
+       "",
+       "",
+       "Karlsruhe Gbf"
+      ],
+      "rn": "26001"
+     },
+     {
+      "a": "Bahnübergang Wiesloch",
+      "d": [
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewtbca-3c-qfghrh"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewtbca-3d-6yglyp"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewtbca-3e-63e00h"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewtbca-3f-qpvvjk"
+       ],
+       [
+        "22:00-06:00",
+        "Fwd",
+        "A-2280",
+        "",
+        "",
+        "",
+        "Ausfallschicht bezahlt",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewtbca-3g-8ba4ej"
+       ],
+       [
+        "14:00-22:00",
+        "Fwd",
+        "A-2280",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "JA",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewtbca-3h-3xxis8"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewtbca-3i-8bojvi"
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "325 BÜP",
+         "Bertil Bornemann",
+         "Bertil Bornemann",
+         "X"
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "300 SAS",
+         "Timon Neuber",
+         "Timon Neuber",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Timon Neuber",
+         "Timon Neuber",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      ],
+      "t": [
+       "",
+       "",
+       "",
+       "",
+       "BÜ Wiesloch",
+       "BÜ Wiesloch",
+       ""
+      ],
+      "rn": ""
+     }
+    ],
+    "monday": "2026-11-08T23:00:00.000Z"
+   },
+   "gelesen": {
+    "bloecke": [
+     "91cef5ae37c63afca8c1605af08c02a1",
+     "9c2af7c8c2e983a46f667fb7277155e0"
+    ],
+    "struktur": "3fddb742298ded7bf50f8279e947e2e9"
+   },
+   "kaesten": []
+  },
+  "readFrom": "ein",
+  "lernenFunktionen": null,
+  "lauf": "ohne-morgen",
+  "morgenAbend": null,
+  "schluessel": 16,
+  "karten": {
+   "heute-zuerst": {
+    "da": false,
+    "fokus": []
+   },
+   "ketten": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 16,
+    "polsterR": 26,
+    "nah": [],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 1,
+    "wiederholt": [],
+    "klassen": "lage-ketten sx-karte",
+    "breite": 370,
+    "fokus": [
+     {
+      "text": "Ketten öffnen",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     }
+    ]
+   },
+   "fristketten": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 16,
+    "polsterR": 26,
+    "nah": [],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 0,
+    "wiederholt": [],
+    "klassen": "lage-fristketten sx-karte",
+    "breite": 370,
+    "fokus": []
+   },
+   "relais": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 16,
+    "polsterR": 168,
+    "nah": [],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 0,
+    "wiederholt": [],
+    "klassen": "lage-relais sx-karte",
+    "breite": 370,
+    "fokus": []
+   },
+   "radar": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 16,
+    "polsterR": 150,
+    "nah": [],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 0,
+    "wiederholt": [],
+    "klassen": "lage-radar sx-karte",
+    "breite": 370,
+    "fokus": []
+   }
+  },
+  "navigiert": true,
+  "lage": true,
+  "warnung": {
+   "zeilen": 0,
+   "arbzg": 0,
+   "imHeuteZuerst": 0,
+   "altKarte": 0,
+   "heuteZuerst": 0,
+   "warn": null,
+   "ref": {
+    "hoehe": 107,
+    "pl": "20px",
+    "pr": "20px",
+    "pt": "14px",
+    "pb": "14px",
+    "links": 11,
+    "breite": 368,
+    "text": "Pflicht nicht gedeckt vor dem Einsatz BÜ Wiesloch · 13.11.2026 · Bertil Bornemann · +20 21",
+    "art": "pflicht"
+   },
+   "abgeschnitten": []
+  },
+  "fokus": null,
+  "ziele44Stil": true,
+  "menueAuditmappe": true,
+  "fremd": [],
+  "konsole": [],
+  "lernenRufe": []
+ },
+ "ohne": {
+  "ein": true,
+  "ohneLernen": true,
+  "tag": "09.11-15.11.26",
+  "tabelle": {
+   "ok": false,
+   "code": "erst_lesen",
+   "woche": {
+    "tag": "09.11-15.11.26",
+    "blocks": [
+     {
+      "a": "Güterbahnhof Karlsruhe",
+      "d": [
+       [
+        "07:00-15:00",
+        "InfraGo",
+        "A-2270",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewud4b-35-lpj3u8"
+       ],
+       [
+        "20:00-04:30",
+        "InfraGo",
+        "A-2270",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewud4b-36-rp050z"
+       ],
+       [
+        "08:00-16:00",
+        "InfraGo",
+        "A-2270",
+        "",
+        "",
+        "",
+        "Storniert",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewud4b-37-myfbx8"
+       ],
+       [
+        "08:00-16:00",
+        "InfraGo",
+        "A-2270",
+        "",
+        "",
+        "",
+        "Ausfallschicht",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewud4c-38-fmguv1"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewud4c-39-fgnply"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewud4c-3a-tc8hak"
+       ],
+       [
+        "06:00-14:00",
+        "InfraGo",
+        "A-2270",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewud4c-3b-n7uu7p"
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "100 SI",
+         "Dorian Hellmann",
+         "Dorian Hellmann",
+         "X"
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "150 SA",
+         "Fabian Nack",
+         "Fabian Nack",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Dorian Hellmann",
+         "Dorian Hellmann",
+         "X"
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Dorian Hellmann",
+         "Dorian Hellmann",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "150 SA",
+         "Fabian Nack",
+         "Fabian Nack",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Milan Alder",
+         "Milan Alder",
+         "X"
+        ]
+       ]
+      ],
+      "t": [
+       "Karlsruhe Gbf",
+       "Karlsruhe Gbf",
+       "Karlsruhe Gbf",
+       "Karlsruhe Gbf",
+       "",
+       "",
+       "Karlsruhe Gbf"
+      ],
+      "rn": "26001"
+     },
+     {
+      "a": "Bahnübergang Wiesloch",
+      "d": [
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewud4c-3c-504b5i"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewud4c-3d-qeemvt"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewud4c-3e-90f6zh"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewud4c-3f-6fnxsr"
+       ],
+       [
+        "22:00-06:00",
+        "Fwd",
+        "A-2280",
+        "",
+        "",
+        "",
+        "Ausfallschicht bezahlt",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewud4c-3g-39fu5t"
+       ],
+       [
+        "14:00-22:00",
+        "Fwd",
+        "A-2280",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "JA",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewud4c-3h-fhd06d"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwewud4c-3i-ezkgim"
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "325 BÜP",
+         "Bertil Bornemann",
+         "Bertil Bornemann",
+         "X"
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "300 SAS",
+         "Timon Neuber",
+         "Timon Neuber",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Timon Neuber",
+         "Timon Neuber",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      ],
+      "t": [
+       "",
+       "",
+       "",
+       "",
+       "BÜ Wiesloch",
+       "BÜ Wiesloch",
+       ""
+      ],
+      "rn": ""
+     }
+    ],
+    "monday": "2026-11-08T23:00:00.000Z"
+   },
+   "gelesen": {
+    "bloecke": [
+     "072a114b3658f304b030fed398a750d1",
+     "5695f819a0bb483aced34e0a520b8279"
+    ],
+    "struktur": "3fddb742298ded7bf50f8279e947e2e9"
+   },
+   "kaesten": []
+  },
+  "readFrom": "ein",
+  "lernenFunktionen": 0,
+  "lauf": "ohne-lernen",
+  "morgenAbend": "ein",
+  "schluessel": 17,
+  "karten": {
+   "assistent": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 14,
+    "polsterR": -32,
+    "nah": [
+     "Verlauf (352/-32 px)",
+     "War das hilfreich? (14/243 px)",
+     "Noch nichts beurteilt. (14/221 px)",
+     "Diese Zahl zählt dieses Gerät. (14/169 px)",
+     "Erkennung in der App; unversta (14/21 px)"
+    ],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 23,
+    "wiederholt": [],
+    "klassen": "card ja ja-gross",
+    "breite": 370,
+    "fokus": [
+     {
+      "text": "Heute",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Unterhaltung",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Aufträge",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Favoriten",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Verlauf",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "🔊",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "rgba(176, 137, 60, 0.22) 0px 0px 0px 3px"
+     },
+     {
+      "text": "Gemeint: wer",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     },
+     {
+      "text": "Zeit: 13.11.2026",
+      "sichtbar": true,
+      "outline": "solid 2px",
+      "schatten": "none"
+     }
+    ]
+   }
+  },
+  "assistentNavigiert": true,
+  "assistent": true,
+  "beispiele": [
+   "Wer kann am 2. Oktober von 22 bis 6 Uhr in Musterstadt die SA machen?",
+   "Bereite den LN der KW 40 für Musterbahn vor",
+   "Was fehlt für meine Schicht?",
+   "Welche Abweichungen sind offen?",
+   "Wer arbeitet am 2. Oktober?",
+   "Vergleiche Oktober mit September",
+   "Was wäre wenn Adel Muster ausfällt?",
+   "Gibt es Auffälligkeiten?"
+  ],
+  "woherDa": 1,
+  "quelleFehlt": false,
+  "lernenWeniger": 0,
+  "ziele44StilAssistent": true,
+  "fremd": [],
+  "konsole": [
+   "chefin: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "lernenRufe": [
+   {
+    "rpc": "josan_rueckmeldung_lesen",
+    "status": 404
+   }
+  ]
+ }
+}
