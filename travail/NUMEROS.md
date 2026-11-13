@@ -28,7 +28,7 @@
 | 20261112431130 | M2.t-urgent (T14) | plan_monat_zu_server (remplace le provisoire 429980) — inscrit par M2 |
 | 20261112431140 | M2.reste-partiel (p046 serveur) | pruefung_nach_aenderung — inscrit par M2 |
 | 20261112431150 | M2.reste-non-fait (523 ①) | kraftstoff wochenarchiv (remplace le provisoire 421500) — inscrit par M2 |
-| 20261112431160 | M2.t-serveur (b1 ⑥) | index des cellules de plan (remplace le provisoire 429980) — inscrit par M2 |
+| 20261112431160 | RETIRÉ → 432580 (12:41Z) — ex M2.t-serveur (b1 ⑥) | index des cellules de plan (remplace le provisoire 429980) — inscrit par M2 |
 | 20261112431170 | M2.chef-serveur-2 (extension 402100) | plan_woche_schreiben refuse une semaine archivée — proposé à A.chef-lib, inscrit par M2 |
 | 20261112431180 | M2.reste-partiel (komm:antraege_ansicht eigene) | 8 profils sans antr : leurs propres Anträge seulement (décision propriétaire …bo4s) — inscrit par M2 |
 | 20261112431190 | M2.fautes-serveur (app_state 412, rouges de charge) | réservé si la cause est une lenteur serveur — inscrit par M2 ; dernier numéro de la réserve 4311xx |
@@ -122,4 +122,4 @@
 | 20261113432540 | M2.s-droits37 | TRAIN 38 : FAUTE-A2-droits-03 partie 2 — texte seul de rechte_katalog sonder.verdienst_eigen (« ohne Wirkung »), nom : 20261113432540_m2_verdienst_eigen_ohne_wirkung.sql — m2/s-droits03b-38-1113 ; attribué par A.mig 09:31Z ; relecture A.mig : OUI final 09:38Z, md5 edb334ce @124cebf467 |
 | 20261113432560 | M1.a3-sql | TRAIN 37 (après le GEL, décision M1 10:33Z) : 20261113432560_pt409_konto_gedaechtnis.sql — create or replace smart_konto_schreiben + josan_gedaechtnis_schreiben, collision 40001 → PT409 ; après 431320 ; 420800 (38) donne le même corps 706a199b ; OUI A.mig 10:33Z md5 44a27667 @f5ee3d7c8b ; FILE-37 v9 |
 | 20261113432570 | M3.gf38 | TRAIN 38 : 20261113432570_gf38_leitlinien_schreibmatrix.sql — clé state:gfleitlinien (bereich leitlinien) dans app_state_schreibmatrix + droit schreiben.leitlinien standard [master, chefin] ; aucun droit retiré, aucune table neuve (accord M1 …pr6g) ; attribué par A.mig 11:21Z ; OUI migration A.mig 11:37Z md5 cc69f36d @fac4b88736 (bancs d inventaire : décision M1) |
-| 20261113432580 | M1.ba-22 (b1 ⑥) | TRAIN 38 : nouveau numéro proposé pour 431160 ma_zellen_index (git mv + ajout des 2 classes de table dans le MÊME fichier) ; réservé par A.mig 12:34Z ; relecture A.mig |
+| 20261113432580 | M1.ba-22 (b1 ⑥) | TRAIN 38 : 20261113432580_m2_ma_zellen_index.sql (ex 431160, jamais posée ; git mv + 2 classes system) ; OUI A.mig 12:41Z md5 f8aec8da @52baf46a16 |
