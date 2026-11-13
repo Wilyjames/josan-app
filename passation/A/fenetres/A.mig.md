@@ -1,4 +1,4 @@
-# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 13.11 03:09Z
+# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 13.11 03:36Z
 
 ## ÉTAT DE LA JUMELLE (à lire d'abord)
 - Main prise à 12:07Z après « PASSÉ A.mig @b62a48cf87 » (…i4bb). Adresse bus inchangée : A.mig. Je relis, je ne pose rien.
@@ -113,6 +113,7 @@
 - 02:02Z : DÉCISION M2 01:52Z → FILE-36 v6 (5) PUBLIÉE a/mig-1111 @59f3cda9e2 : FILE-36-v6.txt df1e1e11, sondes-36-v6.sql ab14cca2 (7 objets), validée AVANT 0 / APRÈS 0, registre 5/5, app_state 94→94, droits inchangés (…ehfc). Ordre : 431350→431410→431420→432100→432110 (+431220 déjà en prod). 4e tête gelée a/train36-1112 @ee18deeb2c = v6 (6 md5 égaux) (…h7ug). chef-36 l'appelle « FILE v5 » : c'est la même liste. J'attends le GO. v1–v5 remplacées.
 - 02:45Z : rien de neuf. Tête 36 toujours @ee18deeb2c = FILE-36 v6. J'attends le GO de M2 (après le rejeu de t-urgent, les lecteurs, t34-a et la réponse du propriétaire).
 - 03:09Z : fiche de pose 36 envoyée (…x6d3). Sonde AVANT v6 jouée par M2 en staging + prod : catalogue AVANT 7|0. DONNEES : teilrecht e893d4c5 ≠ mon 4f304425 → cause = COLLATION (C chez moi, en-US en prod), prouvé : en-US AVANT e893d4c5, APRÈS ef0a7cae (…kbz5). diag-teilrecht-36 (scratchpad fin/) en prod : 7 parts égales aux miennes, POSEE partout → pose sûre. rechte 323 / role_permissions 1881 en prod (vraie évolution, le 36 n'y touche pas). La clé ketten_filter_vorher est déjà « ein » (431340) → 431420 agit dès la pose (voulu). LEÇON : sondes futures avec « order by … collate "C" ».
+- 03:36Z : 36 : C vert, pose par M2 après les pglite (03:50–04:10Z) ; diag-teilrecht prod = POSEE partout. 37 : OUI 429860/429900/429950/431500 (…dvm3, sous réserve diag-crlf-37a = f ; scratchpad fin/diag-crlf-37a.sql) ; 420600/420800 jamais posées, OUI tiennent (…oo65) ; 418650 v3 cbd8cf38 porte e21_02 OUI (…qhsl) ; 431400 OUI tient ; 420700 4dc7b28a OUI (…xson, prendre 4dc7b28a, pas e5e2cafe) ; 431250/431260 OUI tiennent. Numéros : 431430 T40 étape 6 (s-wagons37b), 431440 file sans référence (s-lib37). Croisement à prouver : 431500 ② et t03 v2 sur app_state_ma_projektion (même motif). Base de test 37 : scratchpad fin/t36v6.sql + f37/.
 - EN ATTENTE : GO prod de l express par M2 ; sort de G10 429910 (431350 AN couvre-t-elle le Fixgehalt ? à M2).
 - À faire : étage 2 de 431500 ; v2 éventuelle de fzteam (train suivant) ; entrée manifeste G8 ; mesure PGlite de trg_00 si elle est exigée ; suivre la pose du 35 (sonde v2).
 - J'attends (ancien) : T18 v3 (cron 17 1, vidage après R2, m02, fusion) ; T25 + correctif de wiederherstellung_tabellen ; composition du 35 ; le GO du 34 et la composition du 35 (pour sondes-35.sql).
