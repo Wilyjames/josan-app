@@ -1192,23 +1192,6 @@
  "L11-B-divers_notiz": "Numéros serveur, file hors ligne, écriture sans lecture, LN décidé entre-temps, homonymes Anträge, chat.",
  "C1-LN-droits": [
   {
-   "nr": 176,
-   "schluessel": "ln:ordre_entscheid_ln",
-   "ein_sql": "update public.app_config set value = value || jsonb_build_object('ln:ordre_entscheid_ln','ein') where key = 'read_from';",
-   "zurueck_sql": "update public.app_config set value = value - 'ln:ordre_entscheid_ln' where key = 'read_from';",
-   "beweis_sql": "select coalesce((select value ->> 'ln:ordre_entscheid_ln' from public.app_config where key = 'read_from'), '∅') as wert",
-   "beweis_vorher_erwartet": "∅",
-   "beweis_nachher_erwartet": "ein",
-   "klasse": "C",
-   "fiche": "docs/schalter/ln-ordre-entscheid-ln.md",
-   "sonde_fiche": false,
-   "migration": "20261112432110_ln_ordre_w6_porte_ln.sql",
-   "bancs": [
-    "src/__tests__/ln-ordre-1112/w6-entscheid-ln.test.js"
-   ],
-   "konten_betroffen": "les profils hors LN perdent la décision sur un LN (fiche ln-ordre-entscheid-ln.md)"
-  },
-  {
    "nr": 177,
    "schluessel": "dokumente:umlauf_natur",
    "ein_sql": "update public.app_config set value = value || jsonb_build_object('dokumente:umlauf_natur','ein') where key = 'read_from';",
