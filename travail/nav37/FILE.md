@@ -14,7 +14,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 6 | M2.nav37c | 2 | M1.ba-22 (…4irw) | 1966b4d1b7 | 26 | 7fbf73a4 | travail/nav37/listes/t10.txt |
 | 7 | M2.nav37 | 2 | M1.ba-22 (…4irw) | 89a299742a | 28 | 9a161b76 | travail/nav37/listes/t42.txt |
 | 8 | M2.nav37b | 3 | M3.vitesse (…8lho) | f9f8e386e4 | 1 | d751f3aa | travail/nav37/listes/w1.txt |
-| 9 | **M2.nav37** (déjà lancée 05:17Z, nav37c la saute) | 3 | M1.ba-18 (…pv23) | aadb682635 | 134 | 7f59e493 | travail/nav37/listes/ba18.txt |
+| 9 | **M2.nav37** (déjà lancée 05:17Z, nav37c la saute) | 3 | M1.ba-18 (…pv23) | aadb682635 | 134 | 7f59e493 | travail/nav37/listes/ba18.txt | **FAIT 05:30Z**
 | 10 | M2.nav37 | 3 | M2.s-wagons37b (…ovzi) | c73b739f6a | 96 | f83fc2e4 | travail/nav37/listes/w37b.txt |
 | 11 | M2.nav37b | 3 | M2.s-rouges37 (…zi5e) | 9c6995d749 | 181 | 24baa46c | travail/nav37/listes/rouges.txt |
 | 12 | M2.nav37c | 3 | M2.s-secu37 (…860a) | 1d48235f70 | 76 | 12aa278f | travail/nav37/listes/secu.txt |
@@ -31,12 +31,12 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 23 | M2.nav37b | 3 | M2.a2-plan (…u7bx) | 6e7638722d | 370 | b74a6bdf | travail/nav37/listes/a2plan.txt |
 | 24 | M2.nav37c | 3 | M2.a2-sql (…wqyx) | c8fb207d7a | 63 | 58570c02 | travail/nav37/listes/a2sql.txt |
 | 25 | M2.nav37 | 3 | M3.qmpost37 (…0lad) | 241264e936 | 65 | f4ce75fb | travail/nav37/listes/t35.txt |
-| 26 | M2.nav37b | 3 | M3.css37 (…chsd) | 72aa9b7d48 | 30 | e07b6dab | travail/nav37/listes/t28.txt |
+| 26 | M2.nav37b | 3 | M3.css37 (…chsd → …tfpo) | 89f3207a25 | 48 | f77e4738 | travail/nav37/listes/t28.txt |
 | 27 | M2.nav37c | 3 | M3.metier37 (…jhvk) | fd3b97127f | 41 | 6faadcf1 | travail/nav37/listes/t34.txt |
 | 28 | M2.nav37 | 3 | M3.qmpost37 (…v3rh) | 3e07094f56 | 64 | 825a4404 | travail/nav37/listes/t39.txt |
 | 29 | M2.nav37b | 3 | M2.a2-durch (…k4gy) | d82e2d16c8 | 492 | 20cd5e8f | travail/nav37/listes/a2durch.txt |
 | 30 | M2.nav37c | 3 | M2.s-noms37 (…o1ex) | aaba581c00 | 246 | ea1a0159 | travail/nav37/listes/noms.txt |
-| 31 | M2.nav37 | 3 | M3.css37 (…uxcq) | 6853ede4cd | 48 | 3bc78278 | travail/nav37/listes/t31.txt |
+| 31 | M2.nav37 | 3 | M3.css37 (…uxcq + …bwqh) | 6853ede4cd | 66 | 5c22040a | travail/nav37/listes/t31.txt |
 | 32 | **M2.nav37** (FAIT 05:17Z, nav37b la saute) | 3 | M1.allumage (…s16j) | ee18deeb2c | 1 | 77dabd57 | travail/nav37/listes/stamm.txt |
 | 35 | M2.nav37b | 3 | M2.a2-partiels (…9jcu) | 0aba61dbcb | 118 | 754155a3 | travail/nav37/listes/partiels.txt |
 | 36 | M2.nav37c | 3 | M2.a2-modules (…shfu) | 6b6e9aab87 | 51 | 8d1f2770 | travail/nav37/listes/a2modmin.txt |
