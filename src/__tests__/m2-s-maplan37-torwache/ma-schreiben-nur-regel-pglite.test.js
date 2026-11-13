@@ -1,6 +1,6 @@
 // ============================================================
 //  M2.s-maplan37 (13.11.2026) — TRAIN 38, audit « ba-16 (b) » : défense en profondeur.
-//  Migration 20261113439999_m2_app_state_ma_schreiben_nur_regel.sql (numéro A.mig à venir).
+//  Migration 20261113432530_m2_app_state_ma_schreiben_nur_regel.sql (numéro A.mig …o2u7 ; GREFFE sur app_state_schreibbar).
 //  Interrupteur : app_config.read_from["app_state.ma_schreiben_nur_regel"] = "ein" (AUS par défaut).
 //
 //  Avec l'interrupteur : pour une session MA, app_state_schreibbar(k) n'est vrai que si la clé a une
@@ -109,4 +109,24 @@ describe("③ la Dispo : aucun verdict ne change avec l'interrupteur", () => {
       expect(ein).toEqual(aus);
     });
   }
+});
+
+describe("④ la greffe (consigne A.mig …o2u7) : une ligne, rejouable, le reste du corps intact", () => {
+  const GREFFE = "  v_u := public.app_state_ma_schreib_urteil(p_key); /* 20261113432530 */ if v_u is not null then return v_u and public.app_state_lesbar(p_key); end if;\n";
+  const prosrc = async () => (await q("select prosrc from pg_proc where oid = 'public.app_state_schreibbar(text)'::regprocedure"))[0].prosrc;
+  it("la marque est posée UNE fois, juste avant le repli final lesbar", async () => {
+    const p = await prosrc();
+    expect(p.split("/* 20261113432530 */").length - 1).toBe(1);
+    expect(p).toContain(GREFFE + "  return public.app_state_lesbar(p_key);\nend;");
+  });
+  it("sans la greffe, le corps est un des deux corps connus d'A.mig (…fg05) : prod après le 36 (3bd9779b…) ou après FILE-37 v7 (ced15f33…, greffe 432350 en tête)", async () => {
+    const md5 = (await q("select md5(replace($1, $2, '')) m", [await prosrc(), GREFFE]))[0].m;
+    expect(["3bd9779b3e974f9655ffb16e113e8f09", "ced15f3384097690c10b5940d080a5f6"]).toContain(md5);
+  });
+  it("rejouer la migration ne change rien (marque déjà là)", async () => {
+    const fs = await import("node:fs");
+    const avant = await prosrc();
+    await db.exec(fs.readFileSync("supabase/migrations/20261113432530_m2_app_state_ma_schreiben_nur_regel.sql", "utf8"));
+    expect(await prosrc()).toBe(avant);
+  });
 });
