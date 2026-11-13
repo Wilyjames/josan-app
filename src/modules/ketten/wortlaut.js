@@ -110,6 +110,14 @@ export const STAND_WORT = Object.freeze({
   offen: "offen",
 });
 
+/** FAUTE-A2-partiels-18 (audit 13.11) : les mots de l'état d'une CHAÎNE (kette.js ketteStand), que la
+ *  pastille de l'en-tête montrait en code brut. */
+export const KETTE_STAND_WORT = Object.freeze({
+  vorbereitet: "vorbereitet, noch nichts ausgeführt",
+  teilweise: "teilweise ausgeführt",
+  abgebrochen: "abgebrochen",
+});
+
 /** La pastille d'un état. `blockiert` et `zu_genehmigen` sont BLEUS : ni verts
  *  (ce serait un faux vert), ni rouges (ce serait un reproche à quelqu'un). */
 export const STAND_FARBE = Object.freeze({

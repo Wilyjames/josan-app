@@ -49,7 +49,7 @@ import { KETTEN_KANDIDAT_ANKER } from "../anker.js";
 import {
   SCHRITT_WORT, WIRKUNG_WORT, UNUMKEHRBAR_WORT, STAND_WORT, STAND_FARBE,
   SICHTBAR_WORT, SICHTBAR_FARBE, VERFUEGBAR_WORT, VERFUEGBAR_FARBE,
-  QUELLE_WORT, QUELLE_UNGELESEN, SCHIRM_WORT, fehlerText, TUER_WORT, BEREICH_WORT, GESPERRT_WORT, VORBEDINGUNG_WORT,
+  QUELLE_WORT, QUELLE_UNGELESEN, SCHIRM_WORT, fehlerText, TUER_WORT, BEREICH_WORT, GESPERRT_WORT, VORBEDINGUNG_WORT, KETTE_STAND_WORT,
 } from "../wortlaut.js";
 
 /** Le mot d'un code, ou le code lui-même quand la table ne le connaît pas. Un
@@ -102,8 +102,8 @@ export default function ErsatzVorbereiten({
           {!!zaehler && (
             <span className={"kf-chip " + (zaehler.fehlgeschlagen.anzahl ? "rot"
               : zaehler.blockiert.anzahl ? "blau"
-                : zaehler.stand === "erledigt" ? "gruen" : "orange")}>
-              {tt(STAND_WORT[zaehler.stand] || zaehler.stand)}
+                : zaehler.stand === "erledigt" ? "gruen" : zaehler.stand === "abgebrochen" ? "rot" : "orange")}>{/* A2-partiels-18 : interrompue = rouge */}
+              {tt(KETTE_STAND_WORT[zaehler.stand] || STAND_WORT[zaehler.stand] || zaehler.stand)}
             </span>)}
         </div>
         {!!ktx && (
