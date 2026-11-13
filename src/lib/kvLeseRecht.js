@@ -54,15 +54,15 @@ import { verlaufAkteur, aufAkteur } from "./verlauf.js";
 const grund = (key) => String(key || "").replace(/^demo:/, "");
 
 /** SPIEGEL der Lesezeilen von public.app_state_lesematrix für die Schlüssel
- *  mit einer Dispo-Projektion (20261029180500 ; die Bank
- *  quelle-fehlt-lesematrix vergleicht Zeile für Zeile mit der Migration).
+ *  mit einer Dispo-Projektion (letzte Zeile der Kette ; die Bank quelle-fehlt-
+ *  lesematrix vergleicht mit ALLEN Migrationen ; A2-droits-02 : verwaltung = B2 20261106120500).
  *  Je Schlüssel ALLE Rechte seiner Lesezeile « a|b|c » : das Menü-Recht und
  *  die benannten Ausnahmen. Kommt ein Schlüssel oder ein Recht hinzu, gehört
  *  es hierher — der Code leitet nichts aus einem Namen ab. */
 export const STATE_GANZ_RECHTE = Object.freeze({
   "state:notation": Object.freeze(["notation.daten_lesen", "schreiben.durchfuehrung", "schreiben.abschluss"]),
   "state:fuhrpark": Object.freeze(["fuhrpark.daten_lesen", "schreiben.abschluss"]),
-  "state:verwaltung": Object.freeze(["verwaltung.daten_lesen", "schreiben.abschluss"]),
+  "state:verwaltung": Object.freeze(["dokumente.medizinisch.select"]),   // A2-droits-02 (13.11.2026) : depuis B2 (20261106120500 l.177-180) la ligne ENTIÈRE est au médical ; les autres lisent la part « dispo »
 });
 
 /** Die Rechte, von denen das GANZE Lesen eines Schlüssels abhängt — oder null

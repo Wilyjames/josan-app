@@ -60,7 +60,7 @@ export function setRechteKatalog(rechte) {
 /** Pose la table lue au serveur (lignes { rolle, permission }). Une liste vide
  *  ou illisible n'est PAS une table : on garde le standard du code. */
 export function setRechteZeilen(zeilen) {
-  if (!Array.isArray(zeilen) || !zeilen.length) { TABELLE = null; ROH = { ...ROH, zeilen: null }; melden(); return false; }
+  if (!Array.isArray(zeilen) || !zeilen.length) { TABELLE = null; ROH = { ...ROH, zeilen: null }; LESUNG_FEHLT = true; melden(); return false; }   // A2-droits-04 : pas de table = le standard d'aujourd'hui, jamais un menu vide
   const m = new Map();
   for (const z of zeilen) {
     const d = z && ROLLE_ZU_DROLE[z.rolle];
@@ -68,7 +68,7 @@ export function setRechteZeilen(zeilen) {
     if (!m.has(z.permission)) m.set(z.permission, new Set());
     m.get(z.permission).add(d);
   }
-  TABELLE = m.size ? m : null;
+  TABELLE = m.size ? m : null; LESUNG_FEHLT = !TABELLE;
   ROH = { ...ROH, zeilen: TABELLE ? zeilen : null };
   melden();
   return !!TABELLE;
@@ -121,7 +121,30 @@ export const rechteTabelle = () => TABELLE;
  *  ne dit rien (pas lue, ou droit pas encore semé) : l'appelant garde sa règle. */
 export function ansichtOffen(ansicht, drole) {
   const menue = liveRollen("ansicht." + ansicht);
-  if (!menue) return null;
+  if (!menue) return !TABELLE && !LESUNG_FEHLT && drole !== "master" && menueErstNachTabelle() ? false : null;   // A2-droits-04 (AUS rechte:menue_erst_nach_tabelle) : EIN = fermé tant que la table n'est pas lue ; lecture en échec → le standard
   if (!menue.includes(drole)) return false;
   return (ANSICHT_BRAUCHT[ansicht] || []).every((p) => { const l = liveRollen(p); return !l || l.includes(drole); });
 }
+
+// ============================================================
+//  FAUTE-A2-droits-04 (13.11.2026, OUI M1 …6sm4) — LE MENU AVANT LA TABLE.
+//  Tant que role_permissions n'est pas lue (premier login sur l'appareil, réseau lent), chaque
+//  vue prenait le standard du CODE (celui des migrations, pas celui de la prod) : un QM voyait
+//  Lohn, Diagnose … jusqu'à la lecture. C'est un RETRAIT de vue → interrupteur AUS :
+//    app_config.read_from["rechte:menue_erst_nach_tabelle"] = "an" → EIN : tant que la table
+//    n'est pas lue, `ansichtOffen` dit NON (sauf master ; « Mein Konto » reste, roles.js) ;
+//    la lecture ÉCHOUE (sans table gardée) ou rend une table vide → le standard d'aujourd'hui,
+//    jamais un menu vide (condition de M1).
+//    absent / autre valeur / carte pas encore lue → AUS : comme avant, mot pour mot.
+//  Le lecteur de la carte est posé par data/backendFlag.js (ce module n'importe rien d'autre).
+//  Fiche : docs/schalter/rechte-menue-erst-nach-tabelle.md. Banc : src/__tests__/m2-a2-droits/a2-droits-04-menue-erst-nach-tabelle.test.js.
+// ============================================================
+export const MENUE_SCHALTER = "rechte:menue_erst_nach_tabelle";
+let MENUE_LESER = null;
+let LESUNG_FEHLT = false;
+/** Le lecteur de l'interrupteur (nom → vrai si « an »), posé par backendFlag.js ; sans lecteur : AUS. */
+export function setMenueSchalterLeser(fn) { MENUE_LESER = typeof fn === "function" ? fn : null; }
+export function menueErstNachTabelle() { try { return !!MENUE_LESER && MENUE_LESER(MENUE_SCHALTER) === true; } catch { return false; } }
+/** La lecture de la table a échoué (rechte.js) : si aucune table n'est posée, le standard reprend. */
+export function rechteLesungFehlt() { if (TABELLE) return false; LESUNG_FEHLT = true; melden(); return true; }
+export const rechteLesungGescheitert = () => LESUNG_FEHLT;
