@@ -16,9 +16,12 @@ Branche : m1/ba-19-arbeitsunfall-v2-1113, depuis origin/a/train36-1112 @ee18deeb
 
 Rien écrit dans App.jsx, styles.js, roles.js, src/lib, ni dans une migration posée. FAUTE-ARBEITSUNFALL-01c reste chez M2.s-lib37 (src/lib/files.js) ; je ne la touche pas.
 
-## Migrations (non réécrites)
-- 20261112418460 md5 04b5b8b668639cbf7496e189a0ad436b
-- 20261112418640 md5 1062f70422ed784069c1d77b5d79124c
+## Migrations (corps jamais réécrit)
+Renumérotées par A.mig (…p1rb, 04:10Z), git mv, md5 avant = md5 après (60430e8abd) :
+- 20261112418460 → **20261113432240** md5 04b5b8b668639cbf7496e189a0ad436b
+- 20261112418640 → **20261113432250** md5 1062f70422ed784069c1d77b5d79124c (après 432240)
+Manifeste : commande d'A.mig, absentes : [] ; `db-manifest.mjs vergleich` sous le piège : 0 écart, rc 0, 0 sortante.
+Références suivies : ETAT-CIBLE.json, fiches schalter, bancs t01/fix-au01/w4/l9-l15, commentaires du module. Les commentaires DANS les deux migrations gardent l'ancien numéro (corps intact).
 
 ## Bancs (lanceur-sur.sh @fe84f2af50, env -u VITE_SUPABASE_URL -u VITE_SUPABASE_ANON_KEY, node node_modules/vitest/vitest.mjs run)
 Ensemble : 750 du balayage (interaktion.*, wortlaut-*, sim5-*, k1676-*, lohn, ma-einreichen, verwaltung, arbeitsunfall, t01, fix-au01) + les 62 (balayage-62.txt ac11a7ec) + x31b + v10.loi* + src/lib/__tests__ + src/modules/diagnose + rechte* + 285 lecteurs (grep) des fichiers touchés, SANS les bancs navigateur.
@@ -90,5 +93,9 @@ src/__tests__/parcours-076-1111/qm-lage-und-vorschau-browser.test.js
 ## Commits à l'auteur m1@bus (avant la règle m2@bus, non réécrits)
 94b4747be5, 3dab6ced13, f5cfa9b786, a685c08791. Suivants : m2@bus. Aucune ligne Co-Authored-By ni Claude-Session.
 
+## Rejeu après renumérotation (60430e8abd)
+Même ensemble sans navigateur : 1385 fichiers, 14714/14716 verts, tentatives sortantes : 0. Mêmes 2 rouges hérités (audit-knopf 4, 532 ⑪), déclarés sur ee18deeb2c et rouges sur a5949920d9.
+Navigateur, joué par M2.nav37 (…ej5r) sur @e7e28274da : 72 fichiers, 71 verts, 1 rouge hérité (build-ohne-variablen ④, rouge sur ee18 et a5949920d9), 0 sortie.
+
 ## POINT D'ARRÊT
-Livré, en attente du VERDICT. Prochain pas : quand le 36 est annoncé EN PROD, merge simple de la tête de prod, puis rejouer l'ensemble ci-dessus.
+Livré (RENDU 4 bis à M2.chef-37). Le 36 est en prod @ee18deeb2c = ma base : rien à fusionner. En attente du VERDICT.
