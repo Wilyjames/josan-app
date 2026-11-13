@@ -2,6 +2,7 @@
 //  Lot M1 05:22Z (M2.a2-droits) — le taux horaire d'un Mitarbeiter RETIRÉ dans le Verlauf.
 //  `mitarbeiter_entfernt` (StammdatenSchirm.jsx) recopie `details.stundenlohn`. Le client le tait
 //  sous verlauf:lohnsatz_maske (FAUTE-lohn-03) ; le SERVEUR le rendait en clair à TL et QM, par
+//  verlauf_seite et par la lecture directe. Interrupteur À LUI (M1 …2x7a) : verlauf:austritt_satz_maske. Avant :
 //  verlauf_seite et par la lecture directe d'event_log.
 //  ① AUS (interrupteur absent ou ≠ « an ») : octet pour octet comme avant, pour tous les profils ;
 //  ② EIN : TL et QM lisent la ligne sans le taux (« — ») ; elle sort de la lecture directe ;
@@ -36,8 +37,8 @@ async function als(rolle, fn) {
 const schalter = async (wert) => {
   await q(`insert into public.app_config (key, value) values ('read_from', '{}'::jsonb) on conflict (key) do nothing`);
   await q(wert == null
-    ? `update public.app_config set value = value - 'verlauf:lohnsatz_maske' where key = 'read_from'`
-    : `update public.app_config set value = value || jsonb_build_object('verlauf:lohnsatz_maske', $1::text) where key = 'read_from'`,
+    ? `update public.app_config set value = value - 'verlauf:austritt_satz_maske' where key = 'read_from'`
+    : `update public.app_config set value = value || jsonb_build_object('verlauf:austritt_satz_maske', $1::text) where key = 'read_from'`,
   wert == null ? [] : [wert]);
 };
 const DETAILS = { id: "ma-a2", name: "Test Austritt", austritt: "2026-11-13", unbestaetigt: 2, stundenlohn: 17.5 };
@@ -53,7 +54,7 @@ const lies = (r) => als(r, async () => ({
 const nachRef = (z) => Object.fromEntries(z.map((x) => [x.ref, x]));
 
 let VOR, TEMOIN, rpVor, FORM_VOR;
-const FUNKS = ["public.verlauf_details_maske(text, jsonb, boolean)", "public.verlauf_direkt_verdeckt(text, jsonb)"];
+const FUNKS = ["public.verlauf_details_maske(text, jsonb, boolean)", "public.verlauf_direkt_verdeckt(text, jsonb)"];   // 432360 : l'interrupteur verlauf:austritt_satz_maske (M1 …2x7a)
 const form = () => q(`select p.oid::regprocedure::text f, p.prosecdef, p.provolatile, p.proconfig::text c, pg_get_function_result(p.oid) r,
                               coalesce(p.proacl::text, '') acl from pg_proc p where p.oid = any($1::regprocedure[]) order by 1`, [FUNKS]);
 beforeAll(async () => {
@@ -119,6 +120,22 @@ describe("② EIN", () => {
   }, 120000);
 });
 
+describe("②bis l'autre interrupteur n'y touche pas", () => {
+  const lohnsatz = (an) => q(an ? `update public.app_config set value = value || '{"verlauf:lohnsatz_maske":"an"}'::jsonb where key = 'read_from'`
+    : `update public.app_config set value = value - 'verlauf:lohnsatz_maske' where key = 'read_from'`);
+  it("verlauf:lohnsatz_maske « an » (allumé en prod) et la clé neuve absente : ces lignes comme avant", async () => {
+    await schalter(null); await lohnsatz(true);
+    for (const r of ROLLEN) expect(await lies(r), r).toEqual(VOR[r]);
+    await lohnsatz(false);
+  }, 120000);
+  it("les deux « an » : le taux est tu, le reste du n° 26 reste celui de lohnsatz", async () => {
+    await schalter("an"); await lohnsatz(true);
+    const z = nachRef((await lies("teamleiter")).seite);
+    expect(z["a2e-satz"].details.stundenlohn).toBe("—");
+    await lohnsatz(false); await schalter(null);
+  }, 120000);
+});
+
 describe("③ forme", () => {
   it("rejouable, même résultat", async () => {
     await schalter("an");
@@ -131,6 +148,9 @@ describe("③ forme", () => {
     await db.exec("set role anon");
     let code = null;
     try { await db.query("select public.verlauf_austritt_satz_zeile('mitarbeiter_entfernt', '{}'::jsonb)"); } catch (e) { code = e.code; }
+    let code2 = null;
+    try { await db.query("select public.verlauf_austritt_satz_maske_an()"); } catch (e) { code2 = e.code; }
+    expect(code2).toBe("42501");
     await db.exec("reset role");
     expect(code).toBe("42501");
     expect((await q(`select has_function_privilege('authenticated', 'public.verlauf_details_maske(text, jsonb, boolean)', 'execute') x`))[0].x).toBe(false);
