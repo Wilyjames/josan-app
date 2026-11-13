@@ -148,3 +148,5 @@ File du jeton App.jsx du 39 (mise à jour) : lot j → A2-ma-19 → css m2 → T
 - a3-lib (…5ewq) : épingle audit1011 ③ (l.30) à réécrire déclarée (data.weeks) → jeton src/lib/__tests__ demandé à M4.
 - E7 c15-e21 voie (a) FAITE (…ai9q) @0e126a56fb : T12 en tête seulement, 2 mutants, 18 sous AUS, 16/16 ; reste delta + nav37b (~03:00Z). D3 ne touche pas ce banc (…kjti) ; après montage D3 + E7, jouer c15-e21 ①b (e18_01 = exactement 2 droits). Conflits E7 = ceux du 38 + ausstehend du manifeste (union).
 - lot H reste (css37b …gyvi) : m3/lot-h-reste-39-1113 @05f0bcf73b, 1 banc + rapport, 0 signature, 0 rouge neuf ; nav 182 non joués (optionnels) → à monter.
+- T31 (css37b …f6p8) : les 2 rouges nav = vieille base (verts depuis le 37). Branche m3/t31-39-1113 depuis a/train39b-1113, 3 conflits hors App.jsx réglés, App.jsx CÔTÉ 39 ; puis la part a11y d'App.jsx (4 dialogues) au jeton RANG 13.
+- l-revue-b (s-maplan37 …bypd) @9a17bb3528 repliée, jeton n°47 ; relecture s-lib37 + suite node (~02:00Z) + nav 522 (rang nav : après les passes du 39 déjà en file) ; RENDU complet ensuite.
