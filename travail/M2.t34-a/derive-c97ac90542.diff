@@ -1,0 +1,35 @@
+diff --git a/docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md b/docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md
+index 73100e6703..c97eab77d5 100644
+--- a/docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md
++++ b/docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md
+@@ -2,7 +2,7 @@
+ 
+ Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
+ main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
+-Compile le 2026-11-13 02:55.
++Compile le 2026-11-13 06:18.
+ 
+ ## Le compte
+ 
+@@ -189,7 +189,7 @@ aller lire, et le compte ne doit pas monter en silence.
+ | 20 | Le DATENCENTER doit être DYNAMIQUE et SYNCHRONE avec toute l'app : | code | R22 | 1 | — |
+ | 21 | IMPORT DEPUIS LE DATENCENTER : pour remplir un BAUSTELLEN-BOX | Revier seul | R22 | 0 | — |
+ | 22 | Dans le DATENCENTER, chaque document doit être VISIONNABLE (aperçu à | code | R22 | 3 | — |
+-| 23 | Le KRAFTSTOFF-MANAGER a accès COMPLET au FUHRPARK, mais en LECTURE | code | R12 | 22 | — |
++| 23 | Le KRAFTSTOFF-MANAGER a accès COMPLET au FUHRPARK, mais en LECTURE | code | R12 | 23 | — |
+ | 24 | LA DIFFÉRENCE DU TANKBELEG SE SOLDE, ET LA DETTE SE REMET À ZÉRO. | code | R3 | 58 | — |
+ | 25 | LA CONVERSATION AUTOUR DU TANKBELEG DOIT ÊTRE VISIBLE ET RÉPONDABLE | code | R3 | 43 | — |
+ | 26 | LA RÉPARTITION DES COÛTS EST FAUSSE — IL FAUT UN PANNEAU QUI LA RÈGLE. | code | R19 | 1 | — |
+diff --git a/src/lib/echtzeitKarte.js b/src/lib/echtzeitKarte.js
+index 45dcbcd307..fc8163f909 100644
+--- a/src/lib/echtzeitKarte.js
++++ b/src/lib/echtzeitKarte.js
+@@ -11,6 +11,8 @@ export const ECHTZEIT_KARTE = {
+   "app:berichtleser": [["koordination"],["nichtkonformitaeten"]],
+   "app:stammdaten": [["abschluss"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["durchfuehrung"],["erloeszuordnung"],["fahrgemeinschaft"],["fuhrpark"],["ketten"],["lohn"],["statistik"],["verwaltung"]],
+   "chat:bilanz": [["akten"],["antraege"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dokumente"],["erloeszuordnung"],["eventlog"],["fuhrpark"],["koordination"],["kraftstoff"],["ln"],["lohn"],["material"],["nachweis"],["nichtkonformitaeten"],["notation"],["notifications"],["postfach"],["smart"],["unbestaetigt"],["verwaltung"],["zeitbefund"]],
++  "chat:nach_abschluss": [["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"]],
++  "chat:nach_abschluss_tage": [["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"]],
+   "chat:schreiben": [["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["team-alle"],["team-gruppen-meine"]],
+   "demo:alleprofil": [["alle-profil"],["team-alle"],["team-gruppen-meine"]],
+   "file:demo-mat-rueckgabe-foto": [["erloeszuordnung"],["material"],["verwaltung"]],
