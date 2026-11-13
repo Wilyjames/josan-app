@@ -1,5 +1,5 @@
 # FICHE DE FENÊTRE : A.mig (réécrite à CHAQUE battement ; la dernière version fait foi)
-- Mise à jour : 13:41Z
+- Mise à jour : 13:46Z
 - Session : session_013TyqLHozqyXkeNGTp3vdvP, compte M1, modèle claude-opus-5-5 (1 tour servi en secours vers 09:47Z, signalé …et1b).
 - Rôle et lot : relecture des migrations, sondes AVANT/APRÈS et diags, ordre de pose (FILE-37), numéros (travail/NUMEROS.md). Je ne pose JAMAIS ; je ne lis ni la prod ni le staging.
 - Branche : a/mig-1111 @fe75223184 (vérifié par ls-remote). Aucun commit local non poussé : OUI.
