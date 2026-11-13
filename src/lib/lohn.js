@@ -666,24 +666,6 @@ export const geldLinie=(eur)=>rund2(eur);
 export const einsatzAnzeigeTotal=(L)=>{
   const liste=((L&&L.zu&&L.zu.list)||(L&&L.zuschlaege&&L.zuschlaege.list)||[]);
   return geldLinie(geldLinie((L&&L.grund)||0)+liste.reduce((s,z)=>s+geldLinie(z.eur),0));};
-// ============================================================
-//  07.11.2026 · MINEURS PAIE m6 (AUDIT-lohn C7) — L'ÜZ SE JUGE PAR JOUR.
-//  KONFORMITAET.md (04.11) : « ÜZ 25 % über 8 h netto je Tag » ; le type s'appelle « nach X h/Tag ». Le moteur jugeait
-//  chaque Einsatz seul : 06–12 + 13–19 le même jour = 12 h nettes, 0 h d'ÜZ. `mitUezTagesVorlauf` rend des COPIES
-//  portant `uezVorlaufMin` : les minutes nettes de la même personne, le même jour civil, dans les Einsätze qui
-//  commencent avant (ordre : jour, début, id). L'ÜZ du jour tombe ainsi sur ses dernières heures, une seule fois.
-//  Sans ce champ (appelant pas encore branché), le calcul reste celui d'un Einsatz seul.
-// ============================================================
-const _uezTag=(e)=>{const d=e&&e.date;if(d instanceof Date&&!isNaN(d))return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;const s=String(d||"").slice(0,10);return/^\d{4}-\d{2}-\d{2}$/.test(s)?s:"";};
-export function mitUezTagesVorlauf(einsaetze,netVon=null){   // `netVon(e)` : le net PAYÉ (Ist, abrechnung) quand l'appelant le connaît
-  const liste=(einsaetze||[]).map((e,i)=>({e,i,tag:_uezTag(e),wer:String((e&&(e.maId||e.name))||"").trim().toLowerCase(),ab:parseHM(e&&e.von)}));
-  const ord=[...liste].sort((x,y)=>x.wer<y.wer?-1:x.wer>y.wer?1:x.tag<y.tag?-1:x.tag>y.tag?1:((x.ab??0)-(y.ab??0))||String((x.e&&x.e.id)||"").localeCompare(String((y.e&&y.e.id)||""))||x.i-y.i);
-  const out=new Array(liste.length);let key="",sum=0;
-  for(const x of ord){if(!x.e||typeof x.e!=="object"){out[x.i]=x.e;continue;}const k=x.wer+"|"+x.tag;if(k!==key){key=k;sum=0;}
-    const nv=netVon?netVon(x.e):null;const net=(Number.isFinite(+nv)&&nv!=null?+nv:0)||+x.e.net||((x.e.von&&x.e.bis)?netMinutes(x.e.von,x.e.bis,x.e.date||null):0)||0;
-    out[x.i]=x.tag&&x.wer?{...x.e,uezVorlaufMin:sum}:x.e;sum+=Math.max(0,net);}
-  return out;
-}
 export function zuschlaegeFuer(sd,e,date,rate){
   const Z=(sd&&sd.zuschlaege)||ZUSCHLAG_DEF;
   if(!e.von||!e.bis||!rate||!e.net)return{list:[],sum:0};
@@ -1499,3 +1481,21 @@ function pauseFuerSchicht(von,bis,brutto,datum,quelle){
   if(PAUSE_AUS_SCHICHTMODELL&&datum!=null&&datum!==""){const t=lnTag(datum);
     if(t&&t>=pauseSchichtmodellAb()){const p=schichtmodellPauseMin(von,bis,{quelle,tafel:SCHICHT_PAUSEN_SD||null});if(p!=null&&p>=0&&p<brutto)return p;}}
   return pauseMinFor(brutto,datum);}
+// ============================================================
+//  07.11.2026 · MINEURS PAIE m6 (AUDIT-lohn C7) — L'ÜZ SE JUGE PAR JOUR.
+//  KONFORMITAET.md (04.11) : « ÜZ 25 % über 8 h netto je Tag » ; le type s'appelle « nach X h/Tag ». Le moteur jugeait
+//  chaque Einsatz seul : 06–12 + 13–19 le même jour = 12 h nettes, 0 h d'ÜZ. `mitUezTagesVorlauf` rend des COPIES
+//  portant `uezVorlaufMin` : les minutes nettes de la même personne, le même jour civil, dans les Einsätze qui
+//  commencent avant (ordre : jour, début, id). L'ÜZ du jour tombe ainsi sur ses dernières heures, une seule fois.
+//  Sans ce champ (appelant pas encore branché), le calcul reste celui d'un Einsatz seul.
+// ============================================================
+const _uezTag=(e)=>{const d=e&&e.date;if(d instanceof Date&&!isNaN(d))return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;const s=String(d||"").slice(0,10);return/^\d{4}-\d{2}-\d{2}$/.test(s)?s:"";};
+export function mitUezTagesVorlauf(einsaetze,netVon=null){   // `netVon(e)` : le net PAYÉ (Ist, abrechnung) quand l'appelant le connaît
+  const liste=(einsaetze||[]).map((e,i)=>({e,i,tag:_uezTag(e),wer:String((e&&(e.maId||e.name))||"").trim().toLowerCase(),ab:parseHM(e&&e.von)}));
+  const ord=[...liste].sort((x,y)=>x.wer<y.wer?-1:x.wer>y.wer?1:x.tag<y.tag?-1:x.tag>y.tag?1:((x.ab??0)-(y.ab??0))||String((x.e&&x.e.id)||"").localeCompare(String((y.e&&y.e.id)||""))||x.i-y.i);
+  const out=new Array(liste.length);let key="",sum=0;
+  for(const x of ord){if(!x.e||typeof x.e!=="object"){out[x.i]=x.e;continue;}const k=x.wer+"|"+x.tag;if(k!==key){key=k;sum=0;}
+    const nv=netVon?netVon(x.e):null;const net=(Number.isFinite(+nv)&&nv!=null?+nv:0)||+x.e.net||((x.e.von&&x.e.bis)?netMinutes(x.e.von,x.e.bis,x.e.date||null):0)||0;
+    out[x.i]=x.tag&&x.wer?{...x.e,uezVorlaufMin:sum}:x.e;sum+=Math.max(0,net);}
+  return out;
+}
