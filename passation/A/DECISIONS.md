@@ -189,3 +189,8 @@ Remèdes, appliqués à CHAQUE battement :
 - Rouge neuf pendant la suite entière : le wagon fautif sort par un revert déclaré, sauf si sa correction tient en une ligne et qu elle est prête.
 - GO visé vers 10:00Z ; M1 déploie dans les 10 min (staging, err24 15 min, prod).
 - Prévenus : chef-37, nav37, 20 fenêtres M1/M2 par send_message, et M3 sur le bus.
+
+## 07:48Z — Propriétaire : synchronisation de toutes les fenêtres et rapport toutes les 5 min
+- M1.liaison-fenetres (Sonnet) : synchronise les 39 fenêtres M1/M2 et A.mig (demande d état toutes les 15 min par fenêtre), tient passation/A/SUIVI-PROD.md et envoie un rapport à M1 toutes les 5 min.
+- M1.liaison-m3 (Sonnet) : exige de M3 la synchronisation de toutes ses fenêtres et un rapport toutes les 5 min (M3-VERS-M1.md), puis tient passation/M1-M3/SUIVI-PROD-M3.md.
+- Un lot n est fermé qu EN PROD et ALLUMÉ.
