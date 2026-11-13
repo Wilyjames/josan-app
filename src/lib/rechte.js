@@ -202,6 +202,32 @@ export function schreibListeSetzen(supabase, bereich, alt, neu) {
 }
 
 // ============================================================
+//  12.11.2026 · M2 (RAPPORT-m2-realtime-anon-1112) — LE CANAL « rechte_rt »
+//  SEULEMENT AVEC UNE SESSION. Interrupteur `rechte_rt_sitzung`
+//  (VITE_RECHTE_RT_SITZUNG=an, AUS par défaut ; banc : rechteRtSitzungSetzen).
+//  AUS : « rechte_rt » s'ouvre au chargement, sans session (aujourd'hui : chaque
+//  page anonyme garde un websocket). AN : le canal s'ouvre à la connexion et se
+//  retire à la déconnexion ; connecté, c'est le même canal qu'avant.
+//  Fiche : docs/schalter/rechte-rt-sitzung.md. Mise en forme A.chef-lib : lignes
+//  de starteRechte changées sur place, le code neuf ici (src/lib, LIENS ⑦).
+// ============================================================
+let RT_SITZUNG = String(import.meta.env?.VITE_RECHTE_RT_SITZUNG || "").toLowerCase() === "an";
+export const rechteRtSitzungSetzen = (an) => { RT_SITZUNG = !!an; };
+let RT_GESTARTET = false;
+function rtKanalAuf(supabase, geaendert) {
+  if (KANAL) return;
+  try {
+    KANAL = supabase.channel("rechte_rt")
+      .on("postgres_changes", { event: "*", schema: "public", table: "role_permissions" }, geaendert)
+      .subscribe();
+  } catch (e) { console.warn("[rechte] temps réel", e); }
+}
+function rtKanalZu(supabase) {   // AN seulement : à la déconnexion, plus de socket pour une page sans session
+  const k = KANAL; if (!k) return; KANAL = null;
+  try { Promise.resolve(supabase.removeChannel(k)).catch(() => {}); } catch { /* déjà retiré */ }
+}
+
+// ============================================================
 //  Q6 · M2 12.11.2026 — UN DROIT POUR UN COMPTE (migration 20261113432720).
 //  Interrupteur read_from["rechte.je_konto"] : seule la valeur « ein » allume.
 //  AUS (absent, autre valeur, carte illisible) : hatRecht rend mot pour mot ce
@@ -292,21 +318,4 @@ export async function jeKontoBeenden(supabase, { konto, recht }) {
   const { data, error } = await supabase.rpc("rechte_je_konto_beenden", { p_konto: konto, p_recht: recht });
   if (error) throw Object.assign(new Error(error.message || "Recht nicht beendet"), { code: error.code });
   return data;
-}
-//  de starteRechte changées sur place, le code neuf ici (src/lib, LIENS ⑦).
-// ============================================================
-let RT_SITZUNG = String(import.meta.env?.VITE_RECHTE_RT_SITZUNG || "").toLowerCase() === "an";
-export const rechteRtSitzungSetzen = (an) => { RT_SITZUNG = !!an; };
-let RT_GESTARTET = false;
-function rtKanalAuf(supabase, geaendert) {
-  if (KANAL) return;
-  try {
-    KANAL = supabase.channel("rechte_rt")
-      .on("postgres_changes", { event: "*", schema: "public", table: "role_permissions" }, geaendert)
-      .subscribe();
-  } catch (e) { console.warn("[rechte] temps réel", e); }
-}
-function rtKanalZu(supabase) {   // AN seulement : à la déconnexion, plus de socket pour une page sans session
-  const k = KANAL; if (!k) return; KANAL = null;
-  try { Promise.resolve(supabase.removeChannel(k)).catch(() => {}); } catch { /* déjà retiré */ }
 }
