@@ -252,3 +252,9 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 ## Mise à jour 12:17Z — tête candidate du 37 @e40a89899d (registre problemMelden d'avant T03 v2 + Gate Sweep + kette)
 - 35 têtes en merge à blanc : 34 inchangées. a2-plan @b471f973cb : 2 conflits NEUFS, WORTLAUT-ABDECKUNG.md et LIENS-LAUF-4.json (fichiers générés : régénérés au gel par les outils officiels, ou merge de e40a par le porteur).
 - 11c · torWache/MA @c35045cfbb (432530) : RENDU …ejb1 : node 1551, 0 rouge neuf ; nav 265 en file. Merge à blanc sur e40a : conflits mécaniques (ETAT-CIBLE, w4-reihenfolge, manifest).
+
+## Mise à jour 12:30Z
+- 27 · verw-c @95fff9325c : RENDU …l6sb : 4121/4121 node (filtre officiel), 1 rouge NEUF ATTENDU lauf4/liens ⑧ (lien LAUF 4 neuf) → Gate Sweep / liens régénérés AU GEL par le chef. 3 constats renommés .rouge.test → .rouge.constat (15 noms AVANT = 15 APRÈS). Porteur jusqu'à la prod : M2.s-wagons37b.
+- 10 · T07 Bußgeld @c1418bcfd5 (432370) : RENDU …d492, 0 sortie. Restes au GEL par le chef : drehbuch (kontrollen ① ⑦ : ligne « Grund ist Pflicht » décalée dans fuhrpark/repository.js), gate-sweep (liens ④ ⑩ : 4 portes neuves fuhrparkAbzug*), générés (WORTLAUT, ANKER, LIENS, LIENS-PLAN).
+- src/lib/echtzeitKarte.js est touché par T02, paie et T07 (régénéré par scripts/echtzeit-karte.mjs) → le RÉGÉNÉRER UNE FOIS au gel sur l'union, et comparer.
+- ANKER-APP-A-POSER.md : une seule régénération au gel, sur l'union (T07, T10, T42, a2-partiels, paie, smart-ki…).
