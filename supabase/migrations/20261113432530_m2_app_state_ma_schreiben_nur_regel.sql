@@ -21,7 +21,8 @@
 --     du 37 greffe déjà une ligne en tête, consigne A.mig …o2u7). Le repli final
 --     « return public.app_state_lesbar(p_key); » est remplacé par le verdict ①
 --     (et lesbar) s'il n'est pas NULL, puis ce même repli. Motif trouvé
---     exactement 1 fois, sinon EXCEPTION ; corps avec \r → EXCEPTION ;
+--     plus d'1 fois → EXCEPTION ; 0 fois ou sans v_u → NOTICE, rien greffé
+--     (monde de banc sans S1, comme 432350) ; corps avec \r → EXCEPTION ;
 --     rejouable (marque /* 20261113432530 */).
 --     md5(prosrc) de app_state_schreibbar AVANT (A.mig …fg05, sans CR) :
 --     3bd9779b3e974f9655ffb16e113e8f09 (prod après le 36),
@@ -78,10 +79,12 @@ begin
   if position(chr(13) in v_def) > 0 then
     raise exception 'MA-NUR-REGEL : app_state_schreibbar porte des \r, greffe refusée';
   end if;
-  if position('v_u  boolean;' in v_def) = 0 then
-    raise exception 'MA-NUR-REGEL : app_state_schreibbar sans variable v_u (corps inattendu), greffe refusée';
-  end if;
   v_n := (length(v_def) - length(replace(v_def, v_alt, ''))) / length(v_alt);
+  if v_n = 0 or position('v_u  boolean;' in v_def) = 0 then
+    -- comme 432350 : un monde de banc bâti sans S1 (20261103180000) porte un corps plus ancien
+    raise notice 'MA-NUR-REGEL : repli final ou variable v_u absents de app_state_schreibbar dans ce monde, rien greffé';
+    return;
+  end if;
   if v_n <> 1 then
     raise exception 'MA-NUR-REGEL : repli final de app_state_schreibbar trouvé % fois (attendu 1)', v_n;
   end if;
