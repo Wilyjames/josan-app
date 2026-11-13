@@ -13,7 +13,8 @@ import { DROLE_LABEL, DROLE_ORDER } from "../../lib/roles.js";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de liste native
 import { rechteTabelle, rechteAbonnieren } from "../../lib/rechteSpeicher.js";
 import { rechteSetzen } from "../../lib/rechte.js";
-import { modulListe, modusVon, modiFuer, MODUS_LABEL, rechteVonRolle, vorschauBerechnen, unentziehbarVomServer } from "../../lib/rechteModule.js";
+import { modulListe, modusVon, modiFuer, MODUS_LABEL, rechteVonRolle, vorschauBerechnen, unentziehbarVomServer, MODUL_KEIN_GEMEINSAM_SCHALTER } from "../../lib/rechteModule.js";
+import { schalterAn } from "../../data/backendFlag.js";   // A2-droits-06 : interrupteur rechte:modul_kein_gemeinsam (AUS par défaut)
 
 // Les 16 rôles du serveur : master = Administrator (tout, verrouillé), + mitarbeiter.
 // eslint-disable-next-line react-refresh/only-export-components -- la liste des 16 rôles, lue par le banc w4-rechte-matrix-16-rollen
@@ -50,7 +51,7 @@ export default function ModuleJeProfil({ supabase, toast = () => {}, tt = (s) =>
     return [...g.entries()];
   }, [module]);
   let vorschau = { aenderungen: [], hinweise: [] }, fehler = "";
-  try { if (!admin) vorschau = vorschauBerechnen(rolle, wahl, hat); } catch (e) { fehler = e.message; }
+  try { if (!admin) vorschau = vorschauBerechnen(rolle, wahl, hat, { keinGemeinsam: (() => { try { return schalterAn(MODUL_KEIN_GEMEINSAM_SCHALTER) === true; } catch { return false; } })() }); } catch (e) { fehler = e.message; }
 
   const speichern = async () => {
     if (!live || !supabase || !vorschau.aenderungen.length) return;
