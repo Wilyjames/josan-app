@@ -10,6 +10,7 @@
 # ÉTAT — 13.11 13:51Z (M4, coordinateur en chef à la place de M1 depuis 13:46Z)
 
 ## NOUVEAU (M4)
+- 17:01Z M4 : TRAIN 37 EN PROD 16:35Z @3bba51ba4b (FILE-37 v11 24/24 ; sondes OK, 3 écarts ACL = attendu faux, confirmé A.mig). 432610 (GF) posée staging+prod. HOTFIX « Heute zuerst » (bilan du soir) EN PROD 16:56Z @ac4659d5b8 = coord/train-ecrans-5. RÈGLE propriétaire : contrôle visuel CSS (captures 390/1440, clair/sombre) AVANT tout allumage. Clés storno/komm/postfach EIN au staging seulement ; vorwarnen, 312 en attente. RÈGLE propriétaire : exception ArbZG ≤ 4 jours de suite (hotfix GF). En cours : hotfix GF (s-wagons37b), lohn ohne Pause (89ea3c3950, BON attendu), ln-css (fenêtre neuve), 38 (ba-24, a/train38 sur 3bba).
 - 15:55Z : OK propriétaire pour l'allumage après prod 37 (12 clés, postfach:domaenen, 315) ET josan.vorwarnen. M4 exécute staging puis prod après err24 propre. Ordres « tout maintenant » envoyés (a3-lib, smart-ki→a2-durch, s-droits37, a2-droits, s-noms37 C6, allumage PROGRAMME, ba-24 ORDRE-38 complet + files de jetons, M3).
 - 15:42Z : HOTFIX KW47 écrit staging puis prod (7 Kasten / 15 Schichten / 47 affectations ; 2 Main KORIDOR 12 h à saisir après exception GF ; Plan senden au planificateur).
 - 15:43Z : chef-37 jumelle a repris à 15:25Z (ancienne archivée). Tête 43b68e8528. Verdict (C) : A2-gestes-03 sort du 37, part au 38. GO estimé 16:30–16:45Z.
