@@ -41,6 +41,20 @@ describe("tutorial-13 · aucune étape ne vise un élément conditionnel", () =>
   }
 });
 
+describe("tutorial-13 · fp-protokolle : la signature sur le bouton de la carte", () => {
+  it("l'ancre neuve existe dans la source (bouton « Protokoll unterschreiben »)", () => {
+    expect(schritt("fp-protokolle", "unterschrift").anker).toBe("fuhrpark-protokoll-unterschreiben");
+    expect(quelle("modules/fuhrpark/components/FuhrparkBereich.jsx")).toMatch(/data-anker="fuhrpark-protokoll-unterschreiben"/);
+  });
+  it("une étape anker null est acceptée par le moteur (texte seul, sans halo)", () => {
+    for (const kid of ["fp-protokolle", "vw-nachweis-pruefen", "tl-lnw-vorbereiten"]) {
+      expect(K.get(kid).schritte.some((x) => x.anker === null && x.geste === "lesen"), kid).toBe(true);
+      expect(kapitelPruefen(K.get(kid)), kid).toBe(null);
+    }
+    expect(quelle("modules/tutorial/TutorialSpieler.jsx")).toContain("if (!rahmen || !schritt.anker) return null;");
+  });
+});
+
 describe("tutorial-13 · le toucher préalable est là", () => {
   it("vw-nachweis-erfassen / -pruefen : la personne d'abord", () => {
     for (const kid of ["vw-nachweis-erfassen", "vw-nachweis-pruefen"]) {
