@@ -1,0 +1,4 @@
+src/modules/lohn/__tests__/lohn2-nachweis-schirm.test.jsx
+src/modules/ma-profil/__tests__/profil-maquette.test.jsx
+src/modules/maDesign2/__tests__/mq2-unterkunft-semis.test.js
+src/modules/material/__tests__/r35-m1-artikel-code-eindeutig.test.js

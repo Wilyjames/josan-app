@@ -1,0 +1,4 @@
+src/__tests__/lot-h/pglite-modell.test.js
+src/__tests__/m2-reste-1112/k436-gemeldet-nur-doppelschicht.test.js
+src/__tests__/n298-registre-ausloeser.test.js
+src/__tests__/n340-zwei-fragen-eine-nummer.test.js

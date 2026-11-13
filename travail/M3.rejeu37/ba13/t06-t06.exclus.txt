@@ -1,0 +1,3 @@
+src/modules/dispoteam/__tests__/komm-vertrag.test.js
+src/modules/einsatzsteuerung/__tests__/q310-die-personalakte-hat-wieder-etwas-zu-trennen.test.js
+src/modules/lohn/__tests__/agenten-konf2-S07-die-glocke-lag-hinter-den-initialen.test.js

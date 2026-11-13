@@ -1,0 +1,3 @@
+src/lib/__tests__/r35-offline-teil-nachsenden.test.js
+src/lib/__tests__/r3637a-sentinelle-ma-schreibt-nicht.test.js
+src/modules/demo/__tests__/agenten-axe-r25-a8-a9-a15-sprachen-schirm-und-wortlaut.test.js

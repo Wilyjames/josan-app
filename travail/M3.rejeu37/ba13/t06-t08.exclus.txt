@@ -1,0 +1,2 @@
+src/modules/verwaltung/__tests__/agenten-axe-r07-a15-a14-die-klauseln-und-das-gewicht.test.js
+src/modules/zeitbefund/__tests__/z5-le-jour-vient-de-l-hote.test.js
