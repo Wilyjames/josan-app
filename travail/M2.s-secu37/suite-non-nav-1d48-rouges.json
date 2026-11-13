@@ -1,0 +1,43 @@
+{
+ "fichiers": 6381,
+ "tests": 18555,
+ "rouges": 6,
+ "fichiers_rouges": [
+  {
+   "f": "src/__tests__/audit-gesten-und-gardes.test.js",
+   "tests": [
+    "AUDIT · aucun garde-fou ne cache un manque ③ tout champ replié sur {} ou [] est écrit quelque part"
+   ]
+  },
+  {
+   "f": "src/__tests__/audit-knopf-ohne-grund.test.js",
+   "tests": [
+    "Audit — un bouton qui refuse doit dire pourquoi (S38) aucun bouton ne refuse pour une règle ou un état sans le dire"
+   ]
+  },
+  {
+   "f": "src/__tests__/wortlaut-532-stammdaten-fiche-pglite.test.js",
+   "tests": [
+    "CPU 21.10 · une collision ne lève plus 40001 ⑪ plus une seule fonction de la maison ne lève 40001, et les deux écrivains portent PT409"
+   ]
+  },
+  {
+   "f": "src/__tests__/banc-ohne-prod/build-ohne-variablen.test.js",
+   "tests": [
+    "④ le client de l'app sans adresse de production refuse de démarrer monde produktion, VITE_SUPABASE_URL_PRODUKTION et VITE_SUPABASE_URL vides : erreur qui les nomme"
+   ]
+  },
+  {
+   "f": "src/__tests__/lauf4/banc-vergleich.test.js",
+   "tests": [
+    "LAUF 4 · comparateur · la ligne de commande ② code 0 quand tout est PASS : VERGLEICH-<jour>.json est écrit dans --aus, avec `summe`"
+   ]
+  },
+  {
+   "f": "src/__tests__/lauf4/sceaux-morts-aucun-de-plus.test.js",
+   "tests": [
+    "LAUF 4 · les sceaux dont le geste est mort ② AUCUN SCEAU MORT DE PLUS que les vingt-et-un connus"
+   ]
+  }
+ ]
+}
