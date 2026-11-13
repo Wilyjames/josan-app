@@ -61,6 +61,7 @@ src/__tests__/h-mat-verlust/a7-und-verlust-browser.test.js
 src/__tests__/h-mat-verlust/verlust-ma-pglite.test.js
 src/__tests__/h2bis/h2bis-tour7.test.js
 src/__tests__/h2bis/h2bis-tour8-sw.test.js
+src/__tests__/hotfix-1311-quelle-dokumente/quelle-dokumente-browser.test.js
 src/__tests__/hotfix-arbzg-gf-1113/ausnahme-ref-und-tage-pglite.test.js
 src/__tests__/hotfix-arbzg-gf-1113/porte-liest-erfasste-ausnahme.test.js
 src/__tests__/hotfix-credit-1113/anmeldung-credit-browser.test.js
@@ -72,6 +73,7 @@ src/__tests__/hotfix-ln-css-1113/ln-kopf-browser.test.js
 src/__tests__/hotfix-nav-1111/seitenleiste-verteilt.test.js
 src/__tests__/hotfix-plan-update-1113/plan-saisie-browser.test.js
 src/__tests__/hotfix-sakra-team-1113/sakra-team-browser.test.js
+src/__tests__/hotfix-tank-1113/tank-rendu-browser.test.js
 src/__tests__/hotfix-team-css-1111/h1-aufgaben-uebernehmen.test.js
 src/__tests__/hotfix-team-css-1111/h2-kopfleiste-ohne-bande.test.js
 src/__tests__/hotfix-team-css-1111/h3-rahmenhoehe-vollbild.test.js
