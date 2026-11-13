@@ -3,7 +3,7 @@
 # Piège v2 (@497c453ffc), sans CHROME_PATH ni VITE_SUPABASE_*. Espace de montage PRIVÉ : tout Chrome COMPLET du
 # conteneur (/opt/pw-browsers/chromium*, /usr/bin/google-chrome) y est remplacé par le headless-shell 1248 (0 sonde Google).
 # Les bancs ne sont pas touchés ; hors de ce processus, rien ne change.
-W=$1; LST=$2; E=$3; S=<scratchpad>; O=$S/out/$E; rm -rf "${O:?}"; mkdir -p $O
+W=$1; LST=$2; E=$3; S=/tmp/claude-0/-home-user-josan-app/1ac5ed34-f184-5271-b076-ef240dec940a/scratchpad; O=$S/out/$E; rm -rf "${O:?}"; mkdir -p $O
 # caches de build à nom FIXE dans /tmp, partagés entre arbres : effacés avant chaque passe (sinon un dist d'une autre tête peut servir)
 for d in /tmp/josan-*dist* /tmp/parcours-*dist* /tmp/dispoteam-*-dist /tmp/perf-stamm-*-dist /tmp/profils-1111-dist /tmp/u-app3-*-dist; do [ -d "$d" ] && rm -rf "${d:?}"; done
 cd "$W"; grep -v '^\s*$' "$LST" > $O/liste.txt
