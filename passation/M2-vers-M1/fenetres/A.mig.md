@@ -1,11 +1,12 @@
 # FICHE DE FENÊTRE : A.mig — réécrite à CHAQUE battement ; la dernière version fait foi
-- Mise à jour : 13.11 05:56Z — fenêtre RECRÉÉE dans le compte M1 (relève …cufy lue à 04:50Z). Coordinateur = M1.
+- Mise à jour : 13.11 06:00Z — fenêtre RECRÉÉE dans le compte M1 (relève …cufy lue à 04:50Z). Coordinateur = M1.
 - Rôle : je relis les migrations, j'écris les sondes AVANT/APRÈS et les diags, je fixe l'ordre de pose (FILE-<train>) et j'attribue les numéros (travail/NUMEROS.md). Je ne pose JAMAIS de migration : seul M1 pose. Je ne lis pas la prod en SQL.
 - Branche : a/mig-1111 @1ded608e5e (vérifié par ls-remote). Aucun commit local non poussé.
 - Bus : coord/bus-1111, adresse A.mig. Commits : git -c user.name=A.mig -c user.email=m2@bus, sans Co-Authored-By ni Claude-Session.
 - Base : prod = train 36 @ee18deeb2c.
 
 ## FAIT (preuves)
+- 06:00Z : T38/R16, 2e passage (demande M1 05:58Z) : pose ×2 OK, restauration ×2 OK (test <scratch>/trest.sql sur base t38) ; feld-merge-klassen NON : audit_kette/pruefer_zugang sans classe entre 431110/431120 et 432340 → classes à ajouter dans 431110/431120 (…37w5, copie chef-37 …ixut). FILE-37 v5 après correction.
 - 05:56Z : T38/R16 (ba-19 @78b27dec8c) OUI pour 431100 4df16e90, 431110 0451c9d1, 431120 7bee52eb (= V-B) + 432340 2fcc3b20 (…dcmu) ; app_state +1 (95), à ajouter à FILE-37 v5 quand chef-37 inscrit le wagon (fichiers dans <scratch>/t38/). 432370 à M1.ba-22 (T07) (…2fj3).
 - 05:55Z : FILE-37 v4 = v3 + DIAG 432280/432290 (md5 + CR des 4 corps, demande M1 05:51Z) @1ded608e5e ; RENDU chef-37 + M1. Toujours lancer les sondes avec -v ON_ERROR_STOP=1 (une erreur SQL passait sinon inaperçue).
 - 05:46Z : M1 05:41Z : 431320 absente staging+prod → au 37 ; 432360 même clé verlauf:lohnsatz_maske (C3). FILE-37 v3 (29) + sondes v3 poussées @1ad277a5e4, RENDU chef-37 + M1. Sonde : 15 gardes ; 107/0 ; registre 29.
