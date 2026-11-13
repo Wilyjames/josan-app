@@ -11,6 +11,25 @@ Branche `a/lot-h-banc-rapide-1111`. Pas de PR. Rien de posé, rien de déployé.
 - Autres pistes mesurées, à NE PAS toucher : les fichiers les plus longs sont des mesures de coût ou des tueurs de mutants (ext03/dokumente-wache-kosten 271 s, lauf4/m4-rejeu-des-presumes 270 s, srv-app-state-declencheurs/ausloeser ④ 129 s) ; la file des bancs de coût (un fichier à la fois) pèse 191 / 19 / 122 / 34 / 0 / 274 s par tranche. Piste neutre restante : faire partir les fichiers longs EN PREMIER (ausloeser part à 250 s et finit à 384 s en tranche 3 ; schreibmatrix-dispomsgs 351 → 464 s en tranche 4).
 - Reste aussi : rejouer `ma-offline.mjs` après P063-H2 ; numéroter le commit du script.
 
+## REPRISE 13.11 (M3.css37b, ordre M3 19:49Z, poste n° 19) — branche `m3/lot-h-reste-39-1113`
+
+- Base : `a/train38-1113` @e3803489d3 ; reprise de f10b8ce5cf (F-S5) et 56260f1a24 (point d'arrêt), sans signature.
+- **F-S5 JOUÉE** (`src/__tests__/sante-prod/s1-waechter-uhr-ticken-t23-pglite.test.js`, piège v2, 0 sortie) :
+  - jour réel : 11/11 verts ;
+  - horloge déplacée `BANC_HORLOGE=2027-10-20T12:00:00Z TZ=Europe/Berlin` (config `src/__tests__/sante-prod/horloge/vitest.horloge.config.mjs`) : 11/11 verts ;
+  - preuve que l'horloge porte : l'ANCIENNE version du fichier, même horloge : 7 rouges / 4 verts. F-S5 close.
+- **Piste fsModuleCache, tranche 5/6** (liste reconstituée comme vitest la tranche — sha1 du chemin, même découpe — puis filtrée : 0 navigateur, liste blanche ; 1293 → 1199 fichiers ; `--maxWorkers=4`, 4 cœurs, rien d'autre ne tournait ; cache isolé dans un dossier vidé avant « froid ») :
+
+  | course | mur | Duration vitest | transform | setup | import |
+  |---|---|---|---|---|---|
+  | sans drapeau | 963 s | 925,9 s | 85,6 s | 867,4 s | 520,2 s |
+  | fsModuleCache, froid | 972 s | 929,5 s | 73,1 s | 864,2 s | 505,7 s |
+  | fsModuleCache, chaud | 910 s | 873,9 s | 18,0 s | 840,4 s | 452,6 s |
+
+  **Gain : −5,6 % à chaud, 0 à froid. Loin des −50 %.** Le drapeau n'est PAS branché dans `scripts/banc-tranches.mjs` (gain trop faible pour le risque d'un cache partagé). Le temps est dans **setup** (≈ 840 s cumulées sur 1199 fichiers, ~0,7 s par fichier : les setupFiles de la config, rejoués par fichier) et **import**, pas dans transform. Piste suivante, à mesurer et NON faite : alléger ou partager les setupFiles (`isolate:false` sur les seuls bancs purs, ou setup paresseux) — décision du chef, elle touche la config commune. Aucune borne de banc montée.
+- Le même rouge dans les 3 courses : `hygiene-base/c-eventlog-stand-ohne-transition-pglite` ⑤ (« 101 déclencheurs au lieu de 99 ») — ROUGE AUSSI sur la base `a/train38-1113` @e3803489d3 (rejoué seul) : préexistant, hors lot H.
+- F-H1 : hors périmètre (ordre M3).
+
 ## CHIFFRES AVANT / APRÈS (course complète du 11.11, 03:50Z–04:44Z, 4 cœurs / 15 Go, `node scripts/banc-tranches.mjs`)
 
 | tranche | avant (s) | après (s) | écart | code | fichiers | tests avant → après |
