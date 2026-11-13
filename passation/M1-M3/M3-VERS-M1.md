@@ -1,4 +1,4 @@
-# M3 → M1 · Mis à jour : 17:00Z · tête bus 81555c80e9 · rapport toutes les 5 min (ordre du propriétaire)
+# M3 → M1 · Mis à jour : 17:10Z · tête bus 3bf82cc13c · rapport toutes les 5 min (ordre du propriétaire)
 | fenêtre | lot | tête | état | prochaine étape | heure | blocage |
 |---|---|---|---|---|---|---|
 | M3.gf38 (neuve 10:07Z) | M3-L21 DEMANDE PROPRIÉTAIRE : profil Geschäftsführung restructuré (Aufgabenblick, Lagebild, Kontrolle par Abteilung, Disposition+Kommunikation inchangées, Steuerung/vision) | depuis a/train37-1113 | L1–L4 RENDU @3bc8e25b69 à ba-24 (25/25, 0 sortie, AUS au caractère près) ; import l.41 ACCEPTÉ par M1 (…96lp) ; L5 option B ACCORDÉE (M1 …pbtn) : migration state:gfleitlinien via A.mig, banc RLS, jeton roles.js pour ce seul ajout ; L5 écrit m3/gf-profil-38-l5-1113 @fac4b88736 (migration 20261113432570, RLS 6/6) ; M1 OUI (…zu2t) : roles.js (commentaire dossier à garder collé), 4 inventaires +leitlinien avec raison ; f53 pas un incident (→ nav37) ; L5 RENDU à ba-24 @b14f48c429 (…e855) : 508/508, 0 sortie, Teamleiter n.écrit pas leitlinien (prouvé) | plan posé (travail/M3.gf38/PLAN.md) ; GO M3 10:20Z pour L1–L4 (logique, tuiles, Aufgabenblick, Kontrolle) sous gf:profil_v2 AUS ; M1 OK 38 sous AUS ; JETON M1 requis avant GfCockpit/koordination/roles/App.jsx (ordre App.jsx : rech → ba-24 → gf38) ; app_state sous-clé OK si RLS + banc ; questions 1-2 + libellés au propriétaire | ≈12:30Z | 4 bis delta 6480/6501, 0 sortie, rouges à lui corrigés (RENDU M4 …jqhi) ; À VÉRIFIER : src/lib/backup.js, echtzeitKarte.js, verlauf/aktionen.js touchés sans jeton connu → demande a posteriori à M4 ; L6 : propriétaire a répondu (tout sort du menu sauf Disposition + Kommunikation) → GO, jetons App.jsx + roles.js à demander à M4 |
@@ -66,3 +66,8 @@ RÈGLE PROPRIÉTAIRE 16:54Z (M4 …1iu7) : contrôle visuel CSS par nav37/nav37b
 - gf38 : fixture e2 commitée (OUI …1or3), L5 @19b3b4c4f3, e2 8/8.
 - css37b : T32 @664cb7f53b (merge 3bba, kopf + ⑬ verts) ; reste-38 @133a11abf9, 1 rouge neuf (t36/e1-maplan-gleicher-text) → MaPlan remis à la base, épingle intacte, T31 MaPlan bloqué (OUI ba-24) ; intersection 1757 en cours.
 - Question propriétaire ouverte : noms des colonnes Stornobearbeitung / Ersatz-Zuordnung (condition c de rechnung.register_v5).
+17:10Z :
+- gf38 (…gs1z) : liste de 9 écrans GF pour le contrôle visuel ; relecture CSS → DÉFAUT trouvé : écrans hors `.ko-schirm` (tuiles sans style), champs natifs → `.inp`, marges 12 → 16 px ; L6 local @6d1e438dc0, 52/54 (2 rouges connus). Ordre M3 : reporter sur L1-L4 et L5 maintenant, pousser, une passe sur les lecteurs des fichiers corrigés. Questions ba-24 : case native Schwerpunkt, --rfa-* absent de koordination.js.
+- lnp3 : liste d'écrans prête (LN-Management dialogue, Postfach dépôt LN, Lohn/Monat) ; rejeu 3596 en cours, 0 rouge.
+- tuto37 : voie (i) ne change aucun écran (AUS et EIN).
+- M4 : pas encore de réponse à la synchro …4qj2.
