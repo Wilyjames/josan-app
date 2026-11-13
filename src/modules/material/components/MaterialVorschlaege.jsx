@@ -29,7 +29,7 @@ import ErfahrungAbschnitt from "../../erfahrung/components/ErfahrungAbschnitt.js
 import { kundeFuerBaustelle, kastenFuerBaustelle } from "../../../lib/erfahrung/lesen.js";
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 // r3638 · K1-BAU-MATUX — die Plan-Liste der Baustelle in jeder Karte (radarPlan.js).
-import { planListeJeBaustelle, planListeFuer, REGEL_WORT } from "../radarPlan.js";
+import { planListeJeBaustelle, planListeFuer, REGEL_WORT } from "../radarPlan.js"; import { einheitZusatz } from "../materialName.js";   // §17.25 : le mot d'unité, une seule autorité
 
 /** Une date ISO du radar se lit JJ.MM.AAAA ; tout le reste passe tel quel. */
 const datumLesbar = (w) => (typeof w === "string" && /^\d{4}-\d{2}-\d{2}$/.test(w)) ? `${w.slice(8, 10)}.${w.slice(5, 7)}.${w.slice(0, 4)}` : w;
@@ -92,7 +92,7 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
         if (!abweichungGrund) return;
       }
     }
-    // 04.09.2026, DÉCISION DE LA SESSION (sur la règle 1 de Wilfrid) : une
+    // 04.09.2026, DÉCISION DE LA SESSION (sur la règle 1 de Proprietaire) : une
     // décision non destructrice mais IMPORTANTE, prise d'un seul clic avec son
     // motif, reçoit aussi la question « es-tu sûr ? ». Sans le mot
     // « irréversible » : le radar reproposera. L'objet et le motif tapé sont
@@ -142,7 +142,7 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
                   <span className="grow" />
                   <span className={"kf-chip " + (v.prioritaet === "hoch" ? "rot" : "grau")}>{tt(meta.label)}</span>
                 </div>
-                {/* 06.09.2026 (03 h 05) · WILFRID — « il faut retravailler les textes ».
+                {/* 06.09.2026 (03 h 05) · PROPRIETAIRE — « il faut retravailler les textes ».
                     La carte disait tout dans UNE phrase grise en italique. Les FAITS
                     (Baustelle, Menge, depuis quand, chez qui) se lisent maintenant en
                     grille — étiquette petite, valeur forte — et la phrase du radar
@@ -160,7 +160,7 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
                       `positionsTraeger` rend) ; le rang suit, et il est unique
                       par construction. */}
                   {(v.traeger || []).map((t, i) => (
-                    <div key={`t-${t.empfaengerId ?? t.name}|${i}`} className="mv-fakt"><dt>👤 {tt("Noch bei")}</dt><dd><b>{t.name}</b> · {t.menge}</dd></div>))}
+                    <div key={`t-${t.empfaengerId ?? t.name}|${i}`} className="mv-fakt"><dt>👤 {tt("Noch bei")}</dt><dd><b>{t.name}</b> · {t.menge}{einheitZusatz((mat.inventar || []).find((x) => x.id === v.artikelId))}</dd></div>))}
                 </dl>
                 {v.detail && <div className="mv-detail">{v.detail}</div>}
                 {/* r3638 · K1-BAU-MATUX (Inhaber 01.11.) — was der Plan für DIESE

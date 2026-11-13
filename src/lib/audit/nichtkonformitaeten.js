@@ -48,9 +48,9 @@
 //  un Qualitätsmanager : ce profil n'existe pas encore dans la matrice, et
 //  une cloche adressée à un profil que `DISPO_ALLOW` ne connaît pas
 //  n'atterrit chez personne, sans un mot d'erreur (mesuré par la fenêtre 5 le
-//  01.10). Le jour où Wilfrid crée le profil, il entre dans cette liste.
+//  01.10). Le jour où Proprietaire crée le profil, il entre dans cette liste.
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../storage.js";
+import { sGet, sSet, seriellesRepository } from "../storage.js"; import { neueElementSid, gleichesElement } from "../elementSid.js";   // LOT C (11.11.2026)
 import { torWache } from "../torwache.js";
 import { logEreignis, ohneWarten, akteurPerson, verlaufAkteur } from "../verlauf.js";
 import { clean, gleicherName } from "../format.js";
@@ -227,11 +227,11 @@ const jaNein = (v) => (v === true ? true : v === false ? false : null);
 export function nkWirksamkeitVeraltet(n) {
   if (!n || typeof n !== "object") return false;
   const w = n.wirksamkeit;
-  if (!w || w.wirksam === true) return false;
+  if (!w) return false; const lebend = liste(n.massnahmen).filter((m) => m && !m.zurueckgezogenAm);   // AUDIT2-1113 A2-outils-01 (R3.3, jeton M1 13.11 04:58Z)
+  if (w.wirksam === true && lebend.some((m) => !m.gemeldetAm)) return true;   // un contrôle POSITIF ne décrit plus l'état présent tant qu'une mesure vivante est ouverte (lignes gardées : fichier cité par numéro)
   const am = txt(w.am);
   if (!am) return false;
-  return liste(n.massnahmen).some((m) => m && m.gemeldetAm && !m.zurueckgezogenAm
-    && txt(m.gemeldetAm) > am);
+  return lebend.some((m) => m.gemeldetAm && txt(m.gemeldetAm) > am);
 }
 
 /** 27.10.2026 R3.3 — INHABER-ENTSCHEID (Etappe 2, point 3) : LA VERIFICATION
@@ -486,7 +486,7 @@ async function spure(e) {
  *  déterministe et porte le destinataire (`<id>:<profil>`), et celui qui AGIT
  *  ne se prévient pas lui-même. Personne ne sonne deux fois.
  *
- *  07.10.2026 · Q4 — L'EINSATZLEITUNG ENTRE, ET C'EST L'ORDRE MÊME DE WILFRID :
+ *  07.10.2026 · Q4 — L'EINSATZLEITUNG ENTRE, ET C'EST L'ORDRE MÊME DE PROPRIETAIRE :
  *  « Les abweichungen doivent etre egalement envoyer au Einsatzlleiter ». Elle
  *  est désormais celle qui TRAITE (`nichtkonformitaet_massnahme`) : une cloche
  *  qui ne l'atteindrait pas lui demanderait de deviner qu'un écart l'attend.
@@ -568,9 +568,9 @@ const _nkRoh = {
       const schon = (txt(zwilling.erfasstVon) === txt(person) && (txt(zwilling.beschreibung) || null) === text)
         || ergaenzungen.some((e) => e && txt(e.von) === txt(person) && (txt(e.beschreibung) || null) === text);
       if (schon) return { art: "ergaenzt", unveraendert: true, nichtkonformitaet: { ...zwilling, status: nkStatus(zwilling) } };
-      const e = { von: person, rolle, am, beschreibung: text, ref: txt(herkunftRef) || null };
+      const e = { sid: neueElementSid(), von: person, rolle, am, beschreibung: text, ref: txt(herkunftRef) || null };
       const neu = { ...zwilling, ergaenzungen: [...ergaenzungen, e] };
-      await sSet(NK_KEY, alt.map((x) => (x.id === zwilling.id ? neu : x)));
+      await sSet(NK_KEY, alt.map((x) => (gleichesElement(x, zwilling) ? neu : x)));
       await spure({
         aktion: "nichtkonformitaet_ergaenzt", akteur: person, rolle: DROLE_LABEL[rolle] || rolle,
         ref: zwilling.id, vorher: null, nachher: text, details: { herkunft: h },
@@ -587,7 +587,7 @@ const _nkRoh = {
     // même milliseconde se confondraient (défaut mesuré par L3 le 01.10 sur
     // les décisions du Postfach). Le rang dans le registre tranche.
     const n = {
-      id: `NK-${am.slice(0, 10).replace(/-/g, "")}-${String(alt.length + 1).padStart(4, "0")}`,
+      id: `NK-${am.slice(0, 10).replace(/-/g, "")}-${String(alt.length + 1).padStart(4, "0")}`, sid: neueElementSid(),   // LOT C : le rang se calcule pareil sur deux appareils, la sid non
       erfasstAm: am, erfasstVon: person, erfasstRolle: rolle,
       herkunft: { art: h, ref: txt(herkunftRef) || null },
       ziel: { art: zArt, id: zId, bezeichnung: txt(ziel.bezeichnung) || null },
@@ -703,7 +703,7 @@ const _nkRoh = {
       const schon = ruf && liste(n.massnahmen).find((x) => x && x.clientRequestId === ruf);
       if (schon) return { unveraendert: true, art: "massnahme" };
       const m = {
-        id: `${n.id}-M${String(liste(n.massnahmen).length + 1).padStart(2, "0")}`,
+        id: `${n.id}-M${String(liste(n.massnahmen).length + 1).padStart(2, "0")}`, sid: neueElementSid(),
         art: a, text: txt(text), verantwortlich: txt(verantwortlich), frist: txt(frist),
         aufgabeId: txt(aufgabeId) || null, erfasstAm: am, erfasstVon: person,
         clientRequestId: ruf,
@@ -921,7 +921,7 @@ const _nkRoh = {
         return { unveraendert: true, art: "erklaerung_angefordert", zusatz: { erklaerung: deja } };
       }
       const e = {
-        id: `${n.id}-E${String(liste(n.erklaerungen).length + 1).padStart(2, "0")}`,
+        id: `${n.id}-E${String(liste(n.erklaerungen).length + 1).padStart(2, "0")}`, sid: neueElementSid(),
         maId: txt(maId) || null, name: txt(name) || null, frage: txt(frage),
         clientRequestId: ruf,
         angefordertAm: am, angefordertVon: person, antwort: null, antwortAm: null,
@@ -1076,7 +1076,7 @@ async function aendern(id, von, drole, jetzt, machen) {
   const am = jetzt || new Date().toISOString();
   const r = machen(n, person, rolle, am);
   if (!r || r.refus) return { refus: (r && r.refus) || NK_REFUS.unbekannt };
-  // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — LE MEME
+  // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — LE MEME
   // ENVOI, LIVRE DEUX FOIS, EST UN SEUL ACTE. Quand le geste porte la clef de
   // son envoi (`clientRequestId`) et que cette clef est DEJA au dossier, le
   // `machen` le dit par `unveraendert: true` : on ne reecrit pas le dossier,
@@ -1091,7 +1091,7 @@ async function aendern(id, von, drole, jetzt, machen) {
       ...(r.zusatz || null),
     };
   }
-  await sSet(NK_KEY, alt.map((x) => (x.id === ref ? r.neu : x)));
+  await sSet(NK_KEY, alt.map((x) => (gleichesElement(x, n) ? r.neu : x)));   // LOT C : par sid, repli sur id (ancien dossier sans sid)
   await spure({ akteur: person, rolle: DROLE_LABEL[rolle] || rolle, ref, ...r.spur });
   if (r.meldung) await melde(r.meldung, r.rolleDesAktes);
   return {

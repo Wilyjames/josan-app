@@ -207,7 +207,7 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       annehmen: entscheidung((a) => kraftstoffRepository.annehmen({ ...a, geschrieben: mitRelesen(a, refresh).geschrieben })),   // R3.4 : `geschrieben` voyage dans les arguments ; la relecture part à l'écriture
       ablehnen: entscheidung((a) => kraftstoffRepository.ablehnen({ ...a, geschrieben: mitRelesen(a, refresh).geschrieben })),
       schreibRechte,
-      // « Wieder öffnen » et « Korrigieren » sur la carte TRANCHÉE (Wilfrid,
+      // « Wieder öffnen » et « Korrigieren » sur la carte TRANCHÉE (Proprietaire,
       // 04.09) — la porte de retour que le module n'avait pas.
       rolle,
       anfrageWiederOeffnen: revision((a) => kraftstoffRepository.anfrageWiederOeffnen(a)),
@@ -303,7 +303,7 @@ export function zielAdresseVon(week, e, sd) {
 /** Schichten à venir du MA (J-1 inclus), chargées via le repository planung —
  *  le Stepper ① ne dépend pas de l'état legacy. `sd` sert au repli d'adresse. */
 // ============================================================
-//  n°345 (Wortlaut 169, décision de Wilfrid du 26.08) — LE GEL Q15 EST
+//  n°345 (Wortlaut 169, décision de Proprietaire du 26.08) — LE GEL Q15 EST
 //  LEVÉ : « Hans Müller » et « hans müller » sont le MÊME homme, PARTOUT.
 //  La définition locale qui anticipait la bonne réponse disparaît ; ce
 //  module lit l'autorité unique `lib/format.js#gleicherName`, désormais
@@ -348,7 +348,7 @@ export function useMeineSchichten(name, sd) {
           // vrai pour une Schicht normale/Erfolgreich (contrairement à .zaehlt qui
           // reste vrai pour « Ausfall bezahlt »).
           // Comparaison INSENSIBLE à la casse et aux espaces : « Fabian Nack »
-          // et « fabian  nami » sont la même personne. Une différence de frappe
+          // et « fabian  nack » sont la même personne. Une différence de frappe
           // dans le plan ne doit pas priver le MA de sa demande.
           //
           // n°243 — `wirk.fuel` répond à DEUX questions à la fois, et le Bloc 17
@@ -375,7 +375,7 @@ export function useMeineSchichten(name, sd) {
             // l'étape — la semaine et le bloc du plan, pas seulement un id.
             weekTag: week.tag, block: e.block,
             zielAdresse: zielAdresseVon(week, e, sd),
-            // Ordre de Wilfrid, 23.10 (A3) : le Treffpunkt de la cellule de
+            // Ordre de Proprietaire, 23.10 (A3) : le Treffpunkt de la cellule de
             // plan, lu ici (deja porte par weekEinsaetze), pour que
             // KraftstoffAnfrage.jsx puisse le PROPOSER (treffpunktVorschlag).
             tp: e.tp || "",

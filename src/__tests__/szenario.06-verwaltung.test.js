@@ -199,7 +199,7 @@ describe("Szenario 6A — Verwaltung : le dossier du personnel, seule", () => {
     expect(vw.schulungen.map((s) => s.id), "⑮ la formation annulée est partie").not.toContain(schulung.id);
     expect(vw.maDokumente.filter((d) => d.id === annaSeh.id && !d.deletedAt),
       "⑮ le document retiré ne compte plus").toHaveLength(0);
-    // RÈGLE ACTUELLE, à confirmer par Wilfrid : seul un document PRÉSENT et
+    // RÈGLE ACTUELLE, à confirmer par Proprietaire : seul un document PRÉSENT et
     // EXPIRÉ bloque la planification. Un document JAMAIS déposé ne bloque pas.
     // Le Wortlaut ne parle que du cas « ablaufdatum ». Durcir cette règle
     // bloquerait d'un coup tous les MA au dossier incomplet — c'est une
@@ -290,7 +290,7 @@ describe("Szenario 6B — Verwaltung × Mitarbeiter : le congé et l'arrêt", ()
       grund: "Urlaub KW33 (1 Woche)",
       zielMitarbeiterId: BERND.id, schichtRef: { weekTag: WOCHE, block: 0, tag: 3 },
     });
-    // 11.08 (Wilfrid : « il doit accepter d'abord ») — un accord sans la
+    // 11.08 (Proprietaire : « il doit accepter d'abord ») — un accord sans la
     // Zusage du collègue est refusé PAR LE MAGASIN, pas seulement par l'écran.
     await expect(sonstigeAntraegeRepository.antragBearbeiten({
       id: klein.id, status: "genehmigt", notiz: "genehmigt", bearbeitetVon: VW,

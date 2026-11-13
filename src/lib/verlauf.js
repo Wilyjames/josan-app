@@ -27,7 +27,7 @@ import { sGet, sSet, sSeriell, frischGelesen, sGetPraefix, sGetBereich, aufSchre
 import { queryClient } from "../data/queryClient.js";
 import { DISPO_ALLOW, DROLE_LABEL } from "./roles.js"; import { autorAnzeige } from "../modules/anschlaege/autorAnzeige.js";   // AUD-E1 (05.11.2026) : l'auteur du journal n'est jamais une adresse
 import { verlaufModus, tabelleAnhaengen, tabelleLesen, tabelleGezielt, liveGrenze, tabelleFehlt, zugriffId, verlaufNurEinfuegen, vereinigen, verlaufZeileSchreiben, kvJournalOffen } from "./verlaufTabelle.js";
-import { netzFehler } from "./schreibZeile.js"; import { verlaufKvAus, konfigAusstehend, konfigZuletzt } from "../data/backendFlag.js";   // r363.8 ARCHIV-LAZY : le KV figé ne se relit pas en entier (fin de fichier)
+import { archivTabelleAn, archivTageLesen, archivGezieltLesen } from "./verlaufArchivTabelle.js"; /* T20 : read_from["verlauf:archiv_tabelle"], AUS = app_state par préfixe */ import { netzFehler } from "./schreibZeile.js"; import { verlaufKvAus, konfigAusstehend, konfigZuletzt } from "../data/backendFlag.js";   // r363.8 ARCHIV-LAZY : le KV figé ne se relit pas en entier (fin de fichier)
 
 export const EVENTLOG_KEY = "state:eventlog";
 export const EVENTLOG_ARCHIV_KEY = "state:eventlog_archiv";
@@ -177,7 +177,7 @@ const EVENTLOG_MAX = 500;   // fenêtre vive (lectures rapides, temps réel)
 // exactement le défaut qu'on corrige. Elle reste donc toujours sous les cinq
 // cents, et descend à quatre cent cinquante après chaque paquet.
 const EVENTLOG_RAND = 50;
-// 02.09.2026 — décision de Wilfrid, les 245 : SEUIL D'ALERTE, plus une
+// 02.09.2026 — décision de Proprietaire, les 245 : SEUIL D'ALERTE, plus une
 // guillotine. Au-delà, les archives continuent de tout garder et le journal
 // s'écrit à lui-même une entrée « verlauf_archiv_grenze_ueberschritten ».
 const ARCHIV_MAX = 4000;    // ce qui sort de la fenêtre part aux archives — rien n'est jeté en douce
@@ -281,7 +281,7 @@ export function akteurPerson(a) {
   // textuel, mesuré deux fois en production et cité dans l'en-tête du n°159.
   // Il n'est pas quelqu'un : il s'efface au profit de l'acteur de session.
   if (/^\[object [A-Za-z]+\]$/.test(s)) return null;
-  // Q10 (02.09.2026, agents ; tranché par Wilfrid : « bug franc ») — un
+  // Q10 (02.09.2026, agents ; tranché par Proprietaire : « bug franc ») — un
   // IDENTIFIANT BRUT (0c5fz6o, p99mdwp) est nommé au n°159 parmi ce qui n'est
   // PAS une personne. Sa forme est celle de `rid()` / `uid()` : minuscules et
   // chiffres mêlés, sans espace ni ponctuation. Aucun nom ne s'écrit ainsi.
@@ -716,7 +716,7 @@ function logEreignisKv({ id, ts, aktion, akteur, rolle, domaene = "app", ref = n
       // archive quand même (conserver passe avant alerter) et on se taira.
       const standVorher = await archivStandLesen();
       const standNachher = standVorher == null ? null : standVorher + ueberlauf.length;
-      // 02.09.2026 — décision de Wilfrid, les 245 : RIEN N'EST JETÉ EN DOUCE,
+      // 02.09.2026 — décision de Proprietaire, les 245 : RIEN N'EST JETÉ EN DOUCE,
       // au second seuil comme au premier. Ce qui est remplacé :
       // `[...archiv, ...ueberlauf].slice(-ARCHIV_MAX)` — la borne coupait par
       // la TÊTE, donc à 4000 archives la doyenne quittait la maison sans
@@ -1285,11 +1285,11 @@ function verlaufGemerkt(e, lauf) {
   // L'id est frappé HORS du try : le registre suit l'écriture même quand le
   // disque refuse la ligne — sans lui, un rejet que personne n'attend
   // remonterait en « unhandled rejection ».
-  if (verlaufRejeu) return lauf();   // revue 11.11 (l-revue-d V3) : un REJEU n'est pas redéposé — sa ligne est déjà sur le disque sous son id, et son vrai résultat revient à `verlaufNachholen`
+  if (verlaufRejeu) return verlaufOffline() ? Promise.reject(verlaufOfflineFehler()) : lauf();   // revue 11.11 (l-revue-d V3) : un REJEU n'est pas redéposé — sa ligne est déjà sur le disque sous son id, et son vrai résultat revient à `verlaufNachholen`
   const id = verlaufSpurId();
   let gemerkt = false; try { gemerkt = verlaufVormerken({ id, e }) !== false; }
   catch (err) { console.warn("[verlauf] ligne non déposée sur le disque", err); }
-  const p = lauf();
+  const p = gemerkt && verlaufOffline() ? Promise.reject(verlaufOfflineFehler()) : lauf();   // L-REFUS-7 · BA01-LIB-1 : hors ligne, la ligne attend dans la file DU JOURNAL (verlaufNachholen), jamais dans la file KV de storage (rejouée en écriture directe de state:eventlog → 403 → « abgelehnt … Papierkorb »)
   verlaufBeobachten(id, p).then((ok) => { if (ok) verlaufNachholenBald(); });   // la file suit l'écriture RÉELLE : la ligne reste sur le disque jusqu'au vrai envoi · revue 11.11 (l-revue-d V1) : une écriture qui aboutit prouve réseau ET session — c'est le moment d'emmener ce qui attend
   return p.catch((err) => { if (gemerkt && netzFehler((err && err.cause) || err)) return eintragBauen({ ...e, id: e.id || id, ts: e.ts || new Date().toISOString() }); throw err; });   // revue 11.11 (P084-05) : hors ligne, le geste ne tombe pas pour une trace déjà gardée
 }
@@ -1358,7 +1358,7 @@ export function verlaufOffen() {
 //  SIM5 · OPT-01 (23.10.2026, O4) — LE JOURNAL NE RELIT PLUS TOUTES SES
 //  TRANCHES POUR MONTRER UN MOIS.
 //
-//  Ordre de Wilfrid du 23.10, 04 h 43 (CONSIGNES §0 bis, 38267cb2f) : « toute
+//  Ordre de Proprietaire du 23.10, 04 h 43 (CONSIGNES §0 bis, 38267cb2f) : « toute
 //  requête > 100 ms vue dans pg_stat_statements du staging se nomme et se
 //  corrige ». La seule de l'app qui dépasse est
 //  `select key, value from app_state where key like $1` — 213 appels, 274 ms
@@ -1429,7 +1429,7 @@ export function spanneWeit(spanne) {
  *  lire comme avant, parce qu'amputer en silence serait pire que payer. */
 async function scheibenLesen(praefix, spanne) {
   const weit = spanneWeit(spanne);
-  return weit ? sGetBereich(praefix, weit.von, weit.bis) : sGetPraefix(praefix);
+  if (praefix === EVENTLOG_ARCHIV_TAG_PRAEFIX && archivTabelleAn()) return archivTageLesen(weit || {});   /* T20 */ return weit ? sGetBereich(praefix, weit.von, weit.bis) : sGetPraefix(praefix);
 }
 
 // ============================================================
@@ -1567,7 +1567,7 @@ export async function verlaufArchivGezielt({ aktionen = [], ids = [] } = {}) {
   let arr, luecke = false;
   try {
     if (verlaufModus() === "tables") throw TABELLE_ALLEIN; torPause();   // r35 (Entscheid a) : en 'tables' l'archive est la table — pas de lecture du KV · r363.8 ARCHIV-LAZY : porte tombée sous verlauf:kv=aus → 60 s sans la redemander (fin de fichier)
-    const { zeilen, abgeschnitten } = await sGetPraefixMit(EVENTLOG_ARCHIV_KEY, [...akt, ...idSet]);
+    const { zeilen, abgeschnitten } = await (archivTabelleAn() ? archivGezieltLesen : sGetPraefixMit)(EVENTLOG_ARCHIV_KEY, [...akt, ...idSet]);   // T20
     if (abgeschnitten) {
       luecke = true;
       console.warn("[verlauf] archive ciblée tronquée par le plafond du serveur : " + zeilen.length + " tranches lues");
@@ -1761,3 +1761,22 @@ async function mitTabelleLesen() {
   if (DEMO || !istTeamModus()) return false;
   return !(await kvJournalOffenSicher());
 }
+
+// ============================================================
+//  L-REFUS-7 · BA01-LIB-1 (11.11.2026, TERRAIN) — HORS LIGNE, LE VERLAUF ATTEND DANS SA PROPRE FILE.
+//  Un Mitarbeiter dépose une Krankmeldung hors ligne. Le verdict « journal KV fermé à ce compte » (S1,
+//  kvJournalOffen) ne se demande pas sans réseau : il valait « ouvert », l'écriture de state:eventlog
+//  partait dans la file KV de storage, et à la reconnexion elle était rejouée en écriture DIRECTE → 403 →
+//  verweigertBeiseitelegen → « 1 Eingabe vom Server abgelehnt … Papierkorb » — alors que sa demande était
+//  enregistrée. Désormais, hors ligne (navigator.onLine === false, mode équipe), une ligne DÉJÀ déposée
+//  sur le disque (verlaufVormerken) n'est pas tentée : elle attend, le geste ne tombe pas (P084-05), et
+//  `verlaufNachholen` la rejoue au retour du réseau (événement `online`), en ligne — là où le verdict se
+//  demande et où la table (verlauf_anhaengen, idempotente par l'id) la reçoit si le KV est fermé.
+//  Une ligne que le disque n'a pas prise suit le chemin d'avant (rien ne se perd).
+//  Ajouté en fin de module : les lignes du haut sont citées par numéro.
+// ============================================================
+function verlaufOffline() {
+  try { return !DEMO && istTeamModus() && typeof navigator !== "undefined" && navigator && navigator.onLine === false; }
+  catch { return false; }
+}
+function verlaufOfflineFehler() { return new Error("network offline — die Verlauf-Zeile wartet auf dem Gerät (verlaufNachholen)"); }

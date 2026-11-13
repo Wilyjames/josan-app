@@ -1,6 +1,6 @@
 // ============================================================
 //  11.11.2026 · RÉCAPITULATIF DE LA SEMAINE — MATERIAL (HOTFIX-FLOTTE,
-//  complément 2 de Wilfrid, point 4). Lecture et analyse seulement.
+//  complément 2 de Proprietaire, point 4). Lecture et analyse seulement.
 //  TOUTES LES DONNÉES SONT FICTIVES : « Muster-* », « Bahnhof Nord »,
 //  aucun nom de personne réel, aucune donnée de paie.
 // ============================================================
@@ -200,7 +200,7 @@ describe("la semaine SUIVANTE : le besoin anticipé, si le plan le dit", () => {
   //  11.11.2026 · REVUE DE MON PROPRE WAGON 5 — L'UNITÉ VOYAGE AVEC LA
   //  QUANTITÉ. Audit JOSAN-P1-027 · n°109(b) (`logic.js:340`) : « chaque
   //  ligne de matériel porte son UNITÉ à côté de la Menge et s'affiche
-  //  PARTOUT où la Menge se montre » ; et l'ordre de Wilfrid du 16.10 :
+  //  PARTOUT où la Menge se montre » ; et l'ordre de Proprietaire du 16.10 :
   //  « 60 Meter ATWS au plan s'abgleicht avec 60 + Meter », le désaccord SE
   //  DIT au lieu de comparer deux nombres qui ne parlent pas de la même
   //  chose. `planBedarfJeArtikelBaustelle` porte le nécessaire
@@ -365,14 +365,15 @@ describe("le CSV de la semaine", () => {
     expect(t).toContain("315");            // 7 × 45 €, heute = dimanche
   });
 
-  it("le CSV porte la valeur du Verlust, et elle est VIDE sans la vue des montants", () => {
+  it("le CSV porte la valeur du Verlust, et elle NE dépend PAS de la vue des montants", () => {
     const b = [bew("2026-11-09", "07:00", { artikelId: "a1", typ: "ausgabe", menge: 20, baustelle: "Bahnhof Nord" }),
       bew("2026-11-10", "09:00", { artikelId: "a1", typ: "verlust", menge: 2, baustelle: "Bahnhof Nord" })];
     const r = materialWocheRecap({ inventar, bewegungen: b, montag: MONTAG, heute: HEUTE });
     const mit = materialWocheCsv(r, { geld: true });
     expect(mit.split("\r\n")[0]).toContain("Wert des Verlusts");
     expect(mit).toContain("28");
-    expect(materialWocheCsv(r, { geld: false })).not.toContain("28");
+    // le prix du catalogue n'est pas le prix du loueur : la colonne reste.
+    expect(materialWocheCsv(r, { geld: false })).toContain("28");
   });
 
   it("sans vue des montants, les colonnes d'euros sont VIDES — pas à zéro", () => {

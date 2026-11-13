@@ -1,6 +1,6 @@
 // ============================================================
 //  03.11.2026 · DIE MITTEILUNGEN-ZENTRALE (modules/mitteilungen).
-//  09.11.2026 · ANFR-1 — Wilfrid : « au niveau des Anträge le css et texte
+//  09.11.2026 · ANFR-1 — Proprietaire : « au niveau des Anträge le css et texte
 //  doit être plus premium.. ça doit être mieux sortiert et mieux
 //  dargestellt. » Daher : die Schlange in BÄNDERN (Dringend · Diese Woche ·
 //  Neu, warteschlange.js#gruppiereWarteschlange), eine EINZIGE Reihe Filter

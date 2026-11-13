@@ -22,7 +22,7 @@
 //  banc avait bâti un argument complet et correct, l'instrument est hors de
 //  cause (`M4-IDEMPOTENCE.md` ④, 15 cas).
 //
-//  CE BANC ÉTAIT ROUGE ; LA CORRECTION EST POSÉE. Wilfrid a tranché la FORME
+//  CE BANC ÉTAIT ROUGE ; LA CORRECTION EST POSÉE. Proprietaire a tranché la FORME
 //  (a) le 14.10.2026 : « un `clientRequestId` par envoi, le second ignoré ».
 //  **SA SIGNATURE PREND DÉSORMAIS LA CLEF** (`src/modules/lohn/buero.js:208`)
 //  et la relit avant d'écrire (`:249`) : c'était la seule des treize à n'avoir

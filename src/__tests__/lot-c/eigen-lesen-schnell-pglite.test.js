@@ -14,9 +14,20 @@
 //     Kollegen (GEHEIM_M2), auch nicht nach einem Wechsel des Kontos ;
 //   ③ Wechsel der Claims in DERSELBEN Transaktion (MA → MA2 → EL → MA) :
 //     jede Antwort = die Antwort des Kontos allein ;
-//   ④ Zeit je Part vorher/nachher (Serverzeit, EXPLAIN ANALYZE, Median) ;
-//     PERF_BERICHT=<datei.json> schreibt die Zahlen.
+//   ④ Arbeit je Part vorher/nachher : GEZÄHLTE Aufrufe (pg_stat_xact_user_functions) —
+//     RÉÉCRIT le 12.11.2026 (L-REFUS-8 · 4, verdict de A cv9s), voir avant le ④ ;
+//     PERF_BERICHT=<datei.json> schreibt die Zahlen, PERF_ZEIT=1 dazu die ms (nur Bericht).
+//     RÉÉCRITURE DÉCLARÉE (12.11.2026, décision A.chef-lib, option a) : vorher = avant le lot C ET avant
+//     S-PAIE-09 (20261111420400), qui traite le même coût ; sans cela, la base n'était plus « avant ».
 //  Ohne die Migrationen : ① bis ③ grün (beide Basen gleich), ④ rot.
+//
+//  ENTSCHEIDUNG ZÉRO ROUGE (11.11.2026, M2.fix-s13-14) : « vorher » = die Welt, an der
+//  der Lot C gemessen wurde — auch OHNE S-PAIE-09 (20261111420400, app_state_pfad_ohne
+//  linear). Diese Greffe macht den alten Weg selbst schnell (EL : Summe 236 → 79 ms) ;
+//  mit ihr in « vorher » maß ④ nicht mehr den Lot C, sondern S-PAIE-09 gegen den Lot C
+//  (rot seit 420400, die Prod nicht langsamer : nachher ≈ 90 ms vorher wie nachher).
+//  Alle Schranken bleiben. Dazu eine dritte Basis « linear » (ohne Lot C, MIT S-PAIE-09) :
+//  « keine Part wird langsamer » gilt auch gegen sie, mit derselben Schranke.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -28,6 +39,7 @@ import { ROLLEN } from "../../../scripts/domaenen/retest-e.mjs";
 import { welt, MA_ID, MA_NAME, MA2_ID, MA2_NAME, GEHEIM_M2 } from "./_lotc-welt.js";
 
 const LOT_C = (f) => /^20261103172\d{3}_/.test(f);
+const S_PAIE_09 = (f) => /^20261111420400_/.test(f);
 const BERICHT = process.env.PERF_BERICHT || "";
 const uid = (i) => `00000000-0000-4000-8000-00000c${String(i).padStart(6, "0")}`;
 const KONTEN = Object.fromEntries(ROLLEN.map((r, i) => [r, { sub: uid(i + 1), rolle: r }]));
@@ -81,11 +93,11 @@ async function als(k, fn) {
   }
 }
 
-async function basis(mitLotC) {
+async function basis(mitLotC, mitPaie09 = mitLotC) {
   const d = new PGlite({ extensions: { pgcrypto } });
   await d.exec(DECOR);
   const liste = migrationsListe();
-  for (const f of liste) if (mitLotC || !LOT_C(f)) await spielen(d, f);
+  for (const f of liste) if ((mitLotC || !LOT_C(f)) && (mitPaie09 || !S_PAIE_09(f))) await spielen(d, f);
   if (mitLotC) for (const f of liste.filter(LOT_C)) await spielen(d, f);   // rejouable
   await d.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(d);
@@ -110,6 +122,7 @@ async function basis(mitLotC) {
 let SCHLUESSEL = [];
 beforeAll(async () => {
   DBS.vorher = await basis(false);
+  DBS.linear = await basis(false, true);
   DBS.nachher = await basis(true);
   db = DBS.nachher;
   const specs = (await q("select grundschluessel g from public.app_state_eigen_spec order by 1")).map((x) => x.g);
@@ -210,45 +223,94 @@ describe("LOT C · ② ③ keine fremde Part, auch nicht beim Wechsel in derselb
   }, 240000);
 });
 
+// ------------------------------------------------------------
+//  ④ RÉÉCRIT (L-REFUS-8 · 4, 12.11.2026 ; verdict de A, cv9s ; relu par A.chef-train).
+//  AVANT : des millisecondes (EXPLAIN ANALYZE, médiane) — rouge depuis le 11.11 sans
+//  que le code du lot C ait bougé. Cause mesurée : S-PAIE-09 (20261111420400) a
+//  rendu app_state_pfad_ohne linéaire dans les DEUX bases ; la base « vorher » n'est
+//  plus lente au chronomètre, et un chronomètre dépend aussi de la machine.
+//  MAINTENANT : on COMPTE. Pour chaque lecture (mêmes lectures, mêmes comptes qu'avant),
+//  le nombre d'appels de fonctions plpgsql du schéma public (track_functions = 'pl', lus
+//  dans pg_stat_xact_user_functions DANS la transaction de la lecture, puis rollback). Même base, même
+//  valeur → même nombre : le banc ne dépend plus ni de l'heure ni de la machine.
+//  Le chemin quadratique d'avant le lot C, c'est un appel par entrée et par chemin ;
+//  le lot C le remplace par une requête : le compte le voit, S-PAIE-09 ou non.
+//  MÊMES FACTEURS qu'avant, aucune borne montée : « pas plus lent » (× 2 + 15 ms) devient
+//  « au plus × 2 les appels » (plus strict : la marge de machine + 15 ms tombe) ;
+//  sommes par compte < vorher × 0,7 (master × 1,2) ; les quatre lectures lourdes × 2,5.
+//  Le TEMPS reste au rapport : PERF_ZEIT=1 mesure aussi les ms (EXPLAIN ANALYZE,
+//  médiane), écrites dans PERF_BERICHT, sans rien juger.
+// ------------------------------------------------------------
+const ZEIT = !!process.env.PERF_ZEIT;
 const median = (l) => { const t = [...l].sort((a, b) => a - b); return t[Math.floor(t.length / 2)]; };
 async function serverzeit(sql, p) {
   const plan = (await q(`explain (analyze, costs off) ${sql}`, p)).map((x) => x["QUERY PLAN"]);
   return +plan.find((l) => /Execution Time/.test(l)).match(/([\d.]+) ms/)[1];
 }
+/** Appels de fonctions plpgsql de public pendant UNE lecture, sous le compte `k` : lus dans
+ *  pg_stat_xact_user_functions DANS la transaction de la lecture — différence avant / après,
+ *  aucun versement différé des statistiques à attendre — puis rollback. */
+async function aufrufe(k, sql, p) {
+  await db.exec("set track_functions = 'pl'");
+  await db.exec("begin");
+  try {
+    const stand = async () => Number((await q("select coalesce(sum(calls), 0)::bigint n from pg_stat_xact_user_functions where schemaname = 'public'"))[0].n);
+    const n0 = await stand();   //  la vue garde aussi ce qui attend d'être versé : on prend la DIFFÉRENCE, dans la même transaction
+    await db.query("select set_config('request.jwt.claims', $1, true)", [claimsVon(k)]);
+    await db.exec("set local role authenticated");
+    await q(sql, p);
+    await db.exec("reset role");
+    return (await stand()) - n0;
+  } finally { await db.exec("rollback"); }
+}
 const MESS_KONTEN = ["mitarbeiter", "einsatzleiter", "lohn", "master"];
 const ZIEL_MA = ["state:msgs", "state:anwesen", "state:antraege", "app:stammdaten", "state:material", "state:psaq", "state:ln", "state:fuhrpark", "state:verwaltung", "state:zeitbefunde"];
-async function messDurchgang(seite) {
+function lesungen() {
+  const out = [];
+  for (const k of SCHLUESSEL.filter((x) => !x.startsWith("demo:") && !x.startsWith("plan:week:")))
+    out.push([`eigen_lesen ${k}`, "select public.app_state_eigen_lesen($1)", [k]]);
+  out.push(["eigen_viele_lesen (10 Schlüssel MA-Start)", "select public.app_state_eigen_viele_lesen($1)", [ZIEL_MA]]);
+  out.push(["kv_tabellen_lesen (10 Schlüssel)", "select * from public.kv_tabellen_lesen($1::text[])", [ZIEL_MA]]);
+  return out;
+}
+async function zaehlen(seite) {
   db = DBS[seite];
   const m = {};
-  for (const konto of MESS_KONTEN) {
-    await als(KONTEN[konto], async () => {
-      for (const k of SCHLUESSEL.filter((x) => !x.startsWith("demo:") && !x.startsWith("plan:week:")))
-        m[`eigen_lesen ${k} / ${konto}`] = await serverzeit("select public.app_state_eigen_lesen($1)", [k]);
-      m[`eigen_viele_lesen (10 Schlüssel MA-Start) / ${konto}`] = await serverzeit("select public.app_state_eigen_viele_lesen($1)", [ZIEL_MA]);
-      m[`kv_tabellen_lesen (10 Schlüssel) / ${konto}`] = await serverzeit("select * from public.kv_tabellen_lesen($1::text[])", [ZIEL_MA]);
-    });
-  }
+  for (const konto of MESS_KONTEN)
+    for (const [name, sql, p] of lesungen()) m[`${name} / ${konto}`] = await aufrufe(KONTEN[konto], sql, p);
   return m;
 }
-/** Abwechselnd vorher / nachher (nach einem nicht gezählten Durchgang) : Mediane. */
-async function messen(runden = 5) {
-  const roh = { vorher: [], nachher: [] };
+/** PERF_ZEIT=1 seulement : les ms, au rapport (abwechselnd vorher / nachher, Mediane). */
+async function zeitMessen(runden = 5) {
+  const roh = { vorher: [], nachher: [], linear: [] };   // union train 33 : la base « linear » (M2.fix-s13-14) aussi
   for (let i = 0; i <= runden; i++)
-    for (const seite of ["vorher", "nachher"]) { const d = await messDurchgang(seite); if (i) roh[seite].push(d); }
+    for (const seite of ["vorher", "nachher", "linear"]) {
+      db = DBS[seite]; const d = {};
+      for (const konto of MESS_KONTEN) await als(KONTEN[konto], async () => { for (const [name, sql, p] of lesungen()) d[`${name} / ${konto}`] = await serverzeit(sql, p); });
+      if (i) roh[seite].push(d);
+    }
   const out = {};
-  for (const seite of ["vorher", "nachher"])
+  for (const seite of ["vorher", "nachher", "linear"])
     out[seite] = Object.fromEntries(Object.keys(roh[seite][0]).map((k) => [k, +median(roh[seite].map((x) => x[k])).toFixed(2)]));
   return out;
 }
 
-describe("LOT C · ④ Zeit je Part, vorher / nachher (PGlite, Serverzeit)", () => {
-  it("die schweren Parts werden mehrfach schneller, keine wird langsamer", async () => {
-    const { vorher, nachher } = await messen();
-    const zeilen = Object.keys(vorher).map((k) => ({ messung: k, vorher: vorher[k], nachher: nachher[k], faktor: +(vorher[k] / Math.max(nachher[k], 0.01)).toFixed(1) }));
+describe("LOT C · ④ Arbeit je Part, vorher / nachher (PGlite, gezählte Aufrufe)", () => {
+  it("die schweren Parts brauchen mehrfach weniger Aufrufe, keine braucht mehr", async () => {
+    //  Un passage complet NON compté sur chaque base d'abord (comme le tour non compté d'avant) :
+    //  des caches de session du serveur se remplissent aux premiers appels d'une base neuve.
+    await zaehlen("vorher"); await zaehlen("nachher"); await zaehlen("linear");
+    const vorher = await zaehlen("vorher");
+    const nachher = await zaehlen("nachher");
+    const linear = await zaehlen("linear");   // union train 33 (ZÉRO ROUGE M2.fix-s13-14) : la base sans lot C, AVEC S-PAIE-09
+    expect(await zaehlen("nachher"), "gezählt, nicht gemessen : derselbe Lauf, dieselbe Zahl").toEqual(nachher);
+    const zeit = ZEIT ? await zeitMessen() : null;
+    const zeilen = Object.keys(vorher).map((k) => ({ messung: k, vorher: vorher[k], nachher: nachher[k], linear: linear[k], faktor: +(vorher[k] / Math.max(nachher[k], 1)).toFixed(1),
+      ...(zeit ? { ms_vorher: zeit.vorher[k], ms_nachher: zeit.nachher[k], ms_linear: zeit.linear[k] } : {}) }));
     if (BERICHT) fs.writeFileSync(BERICHT, JSON.stringify(zeilen, null, 1));
-    console.table(zeilen.filter((z) => z.vorher > 3));
-    // die Maschine ist geteilt : grob je Messung (doppelt + 15 ms), streng in der Summe
-    for (const z of zeilen) expect(z.nachher, `${z.messung} nicht langsamer`).toBeLessThanOrEqual(z.vorher * 2 + 15);
+    console.table(zeilen.filter((z) => z.vorher > 20));
+    for (const z of zeilen) expect(z.nachher, `${z.messung} nicht mehr Aufrufe`).toBeLessThanOrEqual(z.vorher * 2);   //  la borne d'avant (× 2), sans sa marge de machine (+ 15 ms) : plus stricte
+    for (const z of zeilen) expect(z.nachher, `${z.messung} nicht mehr Aufrufe als linear`).toBeLessThanOrEqual(z.linear * 2);   // union train 33 : « keine Part wird langsamer » vaut aussi contre « linear », même borne (× 2, comptée)
     const summe = (m, f) => Object.entries(m).filter(([k]) => f(k)).reduce((a, [, x]) => a + x, 0);
     for (const konto of MESS_KONTEN) {
       const f = (k) => k.startsWith("eigen_lesen ") && k.endsWith(`/ ${konto}`);
@@ -259,6 +321,7 @@ describe("LOT C · ④ Zeit je Part, vorher / nachher (PGlite, Serverzeit)", () 
     // seulement par le projecteur sans pièce médicale (le même des deux côtés) ; « pas plus lente » vaut toujours.
     for (const k of ["eigen_lesen state:zeitbefunde / einsatzleiter", "eigen_lesen app:stammdaten / einsatzleiter",
       "eigen_lesen state:zeitbefunde / mitarbeiter", "eigen_viele_lesen (10 Schlüssel MA-Start) / einsatzleiter"])
-      expect(nachher[k] * 2.5, `${k} : ${vorher[k]} → ${nachher[k]} ms`).toBeLessThan(vorher[k]);
+      expect(nachher[k] * 2.5, `${k} : ${vorher[k]} → ${nachher[k]} Aufrufe`).toBeLessThan(vorher[k]);
   }, 900000);
 });
+

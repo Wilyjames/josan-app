@@ -10,7 +10,7 @@ import { kartenPuces } from "../maKartenPuces.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
-import { clean } from "../../../lib/format.js"; import { zustandWort } from "../baustelleArtikelweise.js"; import { materialPlanMonatStopp } from "../logic.js"; import { abschlussRepository } from "../../abschluss/repository.js";   // SIM5 ABW-X04 : la cloture du mois avant la Planmenge
+import { clean } from "../../../lib/format.js"; import { zustandWort } from "../baustelleArtikelweise.js"; import { materialPlanMonatStopp } from "../logic.js"; import { abschlussRepository } from "../../abschluss/repository.js"; import { einheitZusatz } from "../materialName.js";   // SIM5 ABW-X04 : la cloture du mois avant la Planmenge ; §17.23 : le mot d'unité, une seule autorité
 import { effektiveZelle } from "../../../lib/woche.js";
 import { berlinZeit } from "../../../lib/dates.js"; import { useBaustellenQrDeep } from "../baustellenQr.js"; import { BaustellenAusgabeSheet } from "./BaustellenQr.jsx";   // Meldung 11 : Ausgabe-QR je Baustelle
 import { getFile, prepFile, saveFile } from "../../../lib/files.js";
@@ -23,9 +23,9 @@ import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D09-301 (04.11.2
 // il était exporté, traduit, et ce fichier ne le lisait pas.
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { useMaterial } from "../hooks.js";
-import { meinMaterial, meinMaterialOhneUnterwegs, istAblehnungsGegenbuchung, maVerlaufWort, meinVerlauf, artikelStand, normEinheit, matArtikelCode, matEinheitCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle, matQrKennung, matDeepZiel, MAT_QR_ERSETZT } from "../logic.js"; import { nichtGesendetIds, nichtGesendetHinweisIds, NICHT_GESENDET_WORT, maRueckgabeAnzeige, ohneUngesendete, mitGeparkten, ausstehendeRueckgaben } from "../rueckgabeTuer.js"; import { ausstandEintrag } from "../../../lib/storage.js";   // K1-MATERIAL-FIX 31.10 : une Rückgabe seulement garée sur l'appareil le DIT
+import { meinMaterial, meinMaterialOhneUnterwegs, istAblehnungsGegenbuchung, maVerlaufWort, meinVerlauf, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle, matQrKennung, matDeepZiel, MAT_QR_ERSETZT, mengenJeEinheit, stueckGanzFehler } from "../logic.js"; import { nichtGesendetIds, nichtGesendetHinweisIds, NICHT_GESENDET_WORT, maRueckgabeAnzeige, ohneUngesendete, mitGeparkten, ausstehendeRueckgaben } from "../rueckgabeTuer.js"; import { ausstandEintrag } from "../../../lib/storage.js";   // K1-MATERIAL-FIX 31.10 : une Rückgabe seulement garée sur l'appareil le DIT
 import MaterialScan from "./MaterialScan.jsx";
-import MaterialFotoAnhang from "./MaterialFotoAnhang.jsx";
+import MaterialFotoAnhang from "./MaterialFotoAnhang.jsx"; import VerlustMaMelden from "./VerlustMaMelden.jsx";   // H-MAT volet MA : rien sans les deux clés
 
 // Bloc 2 (mission 48) : dans le scan du matériel, JAMAIS un nom de Baustelle
 // sans horodatage complet — date (avec année) + heure, fuseau Europe/Berlin.
@@ -204,10 +204,10 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
           title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
           onClick={() => { if (nurLesen) return; setScan(true); }}>
           <span>{secIkone("📷")}</span><b>{tt("QR-Code scannen")}</b><small>{nurLesen ? tt(MA_ANSICHT_SPERRWORT) : tt("Mitnehmen oder zurückbringen")}</small>
-        </button>
+        </button>{/* H-MAT volet MA (12.11) : le MA déclare une perte — rendu nul si une clé est éteinte */}<VerlustMaMelden maName={maName} weeks={weeks} toast={toast} nurLesen={nurLesen} />
         <div className="ma-mat-stats">
           <div><strong>{mein.length}</strong><span>{tt("offene Positionen")}</span></div>
-          <div><strong>{gesamt}</strong><span>{tt("Teile bei dir")}</span></div>
+          {beiDirKacheln(mein, inventar, gesamt).map((t) => <div key={t.familie || t.einheit} data-anker={"ma-material-bei-dir-" + (t.familie || "teile")}><strong>{t.menge}</strong><span>{t.einheit} {tt("bei dir")}</span></div>)}
           <div><strong>{baustellenAnzahl}</strong><span>{tt("Baustellen")}</span></div>
           <div><strong>{pruefung.length}</strong><span>{tt("in Prüfung")}</span></div>
         </div>
@@ -222,7 +222,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
               nombre que la porte plafonne : rien à plafonner en silence. */}
           <div className="ma-mat-grid">{uebergaben.map((b)=>{const a=inventar.find((x)=>x.id===b.artikelId);
             const draussen=uebergabeUnterwegsMenge(b, bewegungen);return <article className="ma-mat-card" key={b.id}>
-            <div className="ma-mat-card-top"><span className="ma-mat-card-icon">{secIkone("📦")}</span><div><b>{a?.name||b.artikelId}</b><small>{b.baustelle}</small></div><strong className="ma-mat-qty">{draussen}</strong></div>
+            <div className="ma-mat-card-top"><span className="ma-mat-card-icon">{secIkone("📦")}</span><div><b>{a?.name||b.artikelId}</b><small>{b.baustelle}</small></div><strong className="ma-mat-qty">{draussen}{einheitWortAuf(a)}</strong></div>
             <div className="ma-mat-handover-info">
               <b>{tt("Vom Lager übermittelt")}</b>
               <span>{tt("Zustand bei Ausgabe")}: <strong>{tt(zustandWort(b.zustand || "einsatzbereit"))}</strong></span>
@@ -422,7 +422,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                     <article key={m.artikelId + "|" + m.baustelle} className="ma-mat-card">
                       <div className="ma-mat-card-top"><span className="ma-mat-card-icon">{matKategorieIcon(m.kategorie)}</span>
                         <div><b>{m.name}</b><small>{matKategorieLabel(m.kategorie)}</small></div>
-                        <strong className="ma-mat-qty">{m.menge}</strong></div>
+                        <strong className="ma-mat-qty">{m.menge}{einheitWortAuf(a)}</strong></div>
                       <div className="ma-mat-meta"><span>🚧 {m.baustelle}</span><span>🕒 {tt("seit")} {zeit(m.seit)}</span>
                         {kartenPuces(m).map((c) => <span key={c.art} className={"ma-mat-puce " + c.art} data-anker={"material-ma-puce-" + c.art}>{c.art === "frist" ? "🔔" : "🚗"} {tt(c.text)}</span>)}</div>
                       {anz.ungesendet > 0 && <div className="ma-mat-ungesendet" role="status"><span className="ma-mat-ungesendet-ico" aria-hidden="true">⚠</span><span><b>{anz.ungesendet} · {tt(NICHT_GESENDET_WORT)}</b><small>{tt("Bitte erneut zurückgeben — der Server hat diese Rückgabe nie erhalten.")}</small></span></div>}
@@ -467,7 +467,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                 {(b.zustand || b.notiz) && <small className="ma-mat-history-doc">
                   {b.zustand ? `${tt("Zustand")}: ${tt(zustandWort(b.zustand))}` : ""}{b.zustand && b.notiz ? " · " : ""}{b.notiz || ""}
                 </small>}
-                <div className="ma-mat-history-value"><strong>{b.menge}</strong><small>{zeit(b.ts)}</small></div>
+                <div className="ma-mat-history-value"><strong>{b.menge}{einheitZusatz(inventar.find((x) => x.id === b.artikelId))}</strong><small>{zeit(b.ts)}</small></div>
               </div>))}
           </div></div>
         </section>}
@@ -475,7 +475,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
       {aktiv && (
         <MaMaterialSheet artikel={aktiv} bewegungen={bewegungen} rueckgaben={ohneUngesendete(rueckgaben, ungesendet)} maName={maName} maId={maId} baustellen={baustellen}
           mein={meinRoh} mat={mat} toast={toast} einheitNr={aktivEinheit} vorgabe={geplanteAusgabe(aktiv,weeks,bewegungen)} nurLesen={nurLesen}
-          onPlanMengeAendern={async(v,menge)=>{if(!updateWeek||v?.wi==null)return;const motiv=await materialPlanMonatStopp(weeks,v,(k)=>abschlussRepository.istGeschlossen(k));if(motiv){toast&&toast(motiv,"err");return;}updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;});}}
+          onPlanMengeAendern={async(v,menge)=>{if(!updateWeek||v?.wi==null)return;const motiv=await materialPlanMonatStopp(weeks,v,(k)=>abschlussRepository.istGeschlossen(k));if(motiv){toast&&toast(motiv,"err");return;}updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=planMengeNachEntnahme(m.menge,v.menge,menge);});}}
           onClose={() => {setAktiv(null);setAktivEinheit(null);}} />
       )}
       {scan && (
@@ -534,7 +534,7 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
   const schonPruefung = offeneRueckgabeMenge(rueckgaben, { artikelId: artikel.id, baustelle, maId, maName });
   const rueckMax = Math.max(0, rueckOffen - schonPruefung);
   const nehmenUngueltig = !(mengeNum > 0) || mengeNum > stand.imLager;
-  const halbesStueck = normEinheit((artikel && artikel.einheit) || "Stück") === "stück" && mengeNum > 0 && !Number.isInteger(mengeNum); const rueckUngueltig = !(mengeNum > 0) || mengeNum > rueckMax || halbesStueck;   // P004-01 : une pièce se rend entière
+  const halbesStueck = !!stueckGanzFehler(artikel, mengeNum) && Math.abs(mengeNum - rueckMax) > 1e-9;   /* verdict A …2zfy : le reste exact d'une ancienne demi-pièce rentre */ const rueckUngueltig = !(mengeNum > 0) || mengeNum > rueckMax || halbesStueck;   // P004-01 : une pièce se rend entière — §17.22 : le juge de la porte, pas une copie étroite
 
   const buchen = async (typ) => {
     if (nurLesen) return toast && toast(tt(MA_ANSICHT_SPERRWORT), "warn");
@@ -573,11 +573,11 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
             <QrCode value={matDeepLink(artikel.id,undefined,einheitNr,matQrKennung(artikel))} size={110} label={matEinheitCode(artikel,einheitNr)} badge={matKategorieIcon(artikel.kategorie)} />
             <div>
               <div className="fns">{matKategorieLabel(artikel.kategorie)}</div>
-              <div className="fns" style={{ marginTop: 4 }}>{tt("Im Lager")}: <b>{stand.imLager}</b></div>
-              {meineDavon.length > 0 && <div className="fns">{tt("Du hast draußen")}: <b>{meineDavon.reduce((s, m) => s + m.menge, 0)}</b></div>}
+              <div className="fns" style={{ marginTop: 4 }}>{tt("Im Lager")}: <b>{stand.imLager}</b>{einheitZusatz(artikel)}</div>
+              {meineDavon.length > 0 && <div className="fns">{tt("Du hast draußen")}: <b>{meineDavon.reduce((s, m) => s + m.menge, 0)}</b>{einheitZusatz(artikel)}</div>}
             </div>
           </div>
-          <div className="fns mat-sheet-kompakt">{matKategorieLabel(artikel.kategorie)} · {tt("Im Lager")}: <b>{stand.imLager}</b>{meineDavon.length>0&&<> · {tt("Du hast draußen")}: <b>{meineDavon.reduce((s,m)=>s+m.menge,0)}</b></>}</div>
+          <div className="fns mat-sheet-kompakt">{matKategorieLabel(artikel.kategorie)} · {tt("Im Lager")}: <b>{stand.imLager}</b>{einheitZusatz(artikel)}{meineDavon.length>0&&<> · {tt("Du hast draußen")}: <b>{meineDavon.reduce((s,m)=>s+m.menge,0)}</b>{einheitZusatz(artikel)}</>}</div>
 
           {!modus && (einheitNehmenFehler || einheitZurueckFehler) && (
             <div className="fns" style={{ marginTop: 10 }}>
@@ -620,7 +620,7 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
 
           {modus === "nehmen" && (
             <div className="fp-form" style={{ marginTop: 10 }}>
-              {vorgabe&&<div className="okrow" style={{gridColumn:"1/-1"}}>📅 <span>{tt("Aus Einsatzplan übernommen")}: <b>{vorgabe.baustelle}</b> · {vorgabe.menge}</span></div>}
+              {vorgabe&&<div className="okrow" style={{gridColumn:"1/-1"}}>📅 <span>{tt("Aus Einsatzplan übernommen")}: <b>{vorgabe.baustelle}</b> · {vorgabe.menge}{einheitZusatz(artikel)}</span></div>}
               <label className="lbl">{tt("Für welche Baustelle?")} *
                 <input className="inp" list="ma-mat-baustellen" value={baustelle} onChange={(e) => setBaustelle(e.target.value)} />
                 <datalist id="ma-mat-baustellen">{baustellen.map((b) => <option key={b} value={b} />)}</datalist></label>
@@ -647,7 +647,7 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
             <div className="fp-form" style={{ marginTop: 10 }}>
               <label className="lbl">{tt("Von welcher Baustelle?")} *
                 <JosanWahl className="inp" value={baustelle} onChange={(e) => setBaustelle(e.target.value)}>
-                  {meineDavon.map((m) => <option key={m.baustelle} value={m.baustelle}>{m.baustelle} ({m.menge})</option>)}
+                  {meineDavon.map((m) => <option key={m.baustelle} value={m.baustelle}>{m.baustelle} ({m.menge}{einheitZusatz(artikel)})</option>)}
                 </JosanWahl></label>
               <label className="lbl">{tt("Menge")} *
                 <ZahlFeld className="inp" min="0" value={menge} onChange={(e) => setMenge(e.target.value)} /></label>
@@ -687,4 +687,52 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
       </div>
     </div>
   );
+}
+
+// ============================================================
+//  11.11.2026 · BUGS-947 · S169-4/6 (fenêtre c-material), EN FIN DE FICHIER
+//  POUR NE DÉPLACER AUCUNE LIGNE CITÉE (les ancres de ce fichier sont relevées
+//  avec leur numéro de ligne par la table FAKTEN du Gate Sweep).
+//
+//  « Teile bei dir » additionnait les quantités de TOUS ses articles : 20 Stück
+//  + 50 m + 7 Rollen s'affichaient « 77 Teile ». L'homme qui rapporte compte ce
+//  qu'il porte ; une pièce et un mètre ne font pas deux pièces. Chaque unité a
+//  donc sa tuile (`mengenJeEinheit`, la même autorité que le module) ; une seule
+//  unité ⇒ une seule tuile, la mise en page d'aujourd'hui. Rien d'écrit nulle
+//  part ⇒ la somme brute et le mot « Teile » d'hier, tels quels.
+// ============================================================
+function beiDirKacheln(mein, inventar, gesamt) {
+  const teile = mengenJeEinheit(mein, inventar);
+  return teile.length ? teile : [{ familie: "", einheit: tt("Teile"), menge: gesamt }];
+}
+
+/** L'unité de l'article sur une carte du Mitarbeiter, quand elle n'est pas
+ *  « Stück » (11.11.2026 · revue c-material). « 50 » d'un câble ne dit pas s'il
+ *  s'agit de 50 mètres ou de 50 rouleaux, et c'est LUI qui doit rapporter
+ *  exactement ce qu'il a pris. « Stück » reste muet : la carte en est déjà une.
+ *  En fin de fichier, comme le reste : aucune ancre de ce fichier ne bouge. */
+function einheitWortAuf(artikel) {
+  // §17.23 : la RÈGLE (« le mot de l'unité, sauf pour la pièce ») vit dans
+  // materialName.js, à côté de la table des familles — trois écrans l'écrivaient
+  // à la main, donc trois règles. Ici il ne reste que la FORME, qui est du JSX
+  // et n'appartient qu'à cet écran.
+  const e = einheitZusatz(artikel).trim();
+  if (!e) return null;
+  // §17.11 corrigé le 11.11 (banc design.klassen-existieren) : la classe
+  // `ma-mat-qty-einheit` que j'avais écrite N'EXISTE PAS dans la feuille de
+  // style — le mot se serait affiché sans mise en forme, sans erreur, et
+  // `src/styles.js` n'est pas à moi (jeton A.hotfix-bureau). Un `<small>` nu
+  // suffit : il hérite du blanc de la pastille `.ma-mat-qty` (donc aucun
+  // risque de contraste) et il est plus petit que le nombre, ce qui était
+  // toute l'intention.
+  return <small> {e}</small>;
+}
+
+/** E1 (…8jjz), 3e site — audit ba-16 (12.11.2026). La vorgabe du MA porte le RESTE du plan
+ *  (geplanteAusgabe : plan − ce qui est déjà dehors). Quand le MA prend une autre quantité, la
+ *  ligne du plan reçoit l'ancien TOTAL corrigé de l'écart (pris − reste), jamais la quantité
+ *  sortie seule. Plan 10, 6 dehors (reste 4), il en prend 3 → 9 ; il en prend 6 → 12. */
+export function planMengeNachEntnahme(planAlt, rest, genommen) {
+  const n = (x) => { const z = Number(String(x ?? "").replace(",", ".")); return Number.isFinite(z) ? z : 0; };
+  return Math.max(0, Math.round((n(planAlt) + n(genommen) - n(rest)) * 100) / 100);
 }

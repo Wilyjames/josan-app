@@ -103,13 +103,13 @@ export const SONDERRECHTE = Object.freeze([
   { recht: "sonder.fuehrerschein_pflegen", gruppe: "Fuhrpark", label: "Führerscheine pflegen",
     erklaerung: "Trägt Führerscheine ein, ändert Klassen und Ablaufdaten.",
     standard: ["master", "fuhrpark"] },   // 27.10.2026 : = porteurs de fuhrpark.write (20261028010000), GF ajoutée à tort
-  // 07.11.2026 · Wilfrid (8ost, 2) : « Aufgabe geben » devient un VRAI droit serveur, réglable.
+  // 07.11.2026 · Proprietaire (8ost, 2) : « Aufgabe geben » devient un VRAI droit serveur, réglable.
   // Standard = la liste du code d'aujourd'hui, mot pour mot (dispoteam/logic.js AUFGABE_GEBER) ;
   // le serveur le juge dans dispo_nachricht_senden (20261108210000). Le client de la Dispo garde
   // sa liste fixe tant que la Dispo est en pause (décision de B, 07.11).
   { recht: "sonder.aufgabe_geben", gruppe: "Kommunikation", label: "Aufgaben geben (Team-Chat der Disposition)",
     erklaerung: "Darf im Team-Chat der Disposition eine Nachricht der Art „Aufgabe“ senden. Ohne dieses Recht: Nachricht, Frage, Empfehlung — keine Aufgabe.",
-    standard: ["chefin", "teamleiter", "master"] },
+    standard: ["chefin", "teamleiter", "master"] }, { recht: "sonder.smart_radar", gruppe: "Smart", label: "Compliance-Radar in der Lage", erklaerung: "Sieht in der Lage den Radar (Ergebnis der letzten Audit-Probe je Baustelle) und legt das Ergebnis einer Audit-Probe ab.", standard: ["master", "chefin", "teamleiter", "qm", "lnb", "projektmanager"] },   // SMART CH6 (12.11.2026, M2.smart-f2, remarque A.mig) : le Radar de la Lage juge sur ce droit réglable (audit_probe_ablegen / audit_probe_lage, 20261112420200, derrière read_from["smart.radar_lage"])
   // 27.10.2026 · W4, 2e vague : les listes écrites dans les modules et l'écran,
   // reprises 1:1 (le standard = la liste du code, le banc les compare).
   ...[
@@ -119,7 +119,7 @@ export const SONDERRECHTE = Object.freeze([
     ["sonder.note_korrigieren", "Planung", "Notenpunkt korrigieren", "Nimmt einen Punkt der Notation (Bewertung) zurück oder korrigiert ihn.", ["master", "chefin", "teamleiter", "einsatzleiter"]],
     ["sonder.verwaltung_rueckweg", "Personal & Kosten", "Verwaltung: Rückweg in die Akte", "Holt ein entferntes Stück in die Personalakte zurück.", ["master", "chefin", "verwaltung"]],
     ["sonder.zeit_abrechnen", "Lohn", "Zeiten abrechnen", "Rechnet erfasste Zeiten für den Lohn ab.", ["lohn", "chefin", "master"]],
-    ["sonder.zeit_nachtrag", "Lohn", "Zeit-Nachtrag setzen", "Setzt einen Nachtrag auf eine bereits abgerechnete Zeit.", ["chefin"]],
+    ["sonder.zeit_nachtrag", "Lohn", "Zeit-Nachtrag setzen", "Setzt einen Nachtrag auf eine bereits abgerechnete Zeit.", ["chefin"]], ["sonder.arbzg_ausnahme", "Planung", "ArbZG-Ausnahme setzen", "Setzt für eine Person und einen Tag eine Ausnahme von der ArbZG-Sperre (über 10 Stunden oder unter 11 Stunden Ruhe), mit schriftlicher Begründung und Rechtsgrundlage; sieht die gesetzten Ausnahmen. Prüft der Server.", ["chefin"]],
     ["sonder.ist_freigabe", "Lohn", "Ist-Zeiten freigeben (Zeiterfassung)", "Gibt Ist-Zeiten in der Zeiterfassung für die Abrechnung frei.", ["lohn", "chefin", "master", "lnb"]],
     ["sonder.korrektur_gesehen", "Lohn", "Zeitkorrektur als gesehen markieren", "Markiert eine Zeitkorrektur als gesehen.", ["chefin", "teamleiter", "master"]],
     ["sonder.chat_alle_abteilungen", "Kommunikation", "Post aller Abteilungen lesen", "Liest die Abteilungs-Postfächer aller Abteilungen.", ["master", "chefin"]],
@@ -139,8 +139,8 @@ export const SONDERRECHTE = Object.freeze([
     ["sonder.woche_abrechnen", "Planung", "Woche als abgerechnet markieren", "Markiert eine Woche als abgerechnet oder setzt sie zurück.", ["master", "chefin"]],
     ["sonder.ist_bestaetigen", "Planung", "Ist-Zeiten bestätigen (Monat)", "Bestätigt offene Ist-Zeiten im Monatsblock.", ["master", "chefin", "einsatzleiter"]],
     ["sonder.gewinn_sehen", "Steuerung", "Gewinn je Woche sehen", "Sieht den Trend „Gewinn / Woche“ (Rechnungen − Lohn − Kraftstoff).", ["master", "chefin"]],
-    ["sonder.plan_mit_auto", "Planung", "Plan: Spalte „mit Auto“ bearbeiten", "Bearbeitet im Wochenplan die Spalte „mit Auto“.", ["kraftstoff", "master", "chefin", "einsatzleiter"]],   // HOTFIX-FLOTTE 11.11 (Wilfrid : « quand le PLANIFICATEUR coche Auto ») : + les rôles qui écrivent le plan (schreiben.plan)
-    ["sonder.plan_lohnschaetzung", "Planung", "Plan: Stunden und Lohnschätzung sehen", "Sieht im Plan das Band „Stunden geplant / Lohn geschätzt“.", ["master", "chefin"]],   // G40 (Wilfrid 09.11) : l EL ne voit en aucun cas les salaires
+    ["sonder.plan_mit_auto", "Planung", "Plan: Spalte „mit Auto“ bearbeiten", "Bearbeitet im Wochenplan die Spalte „mit Auto“.", ["kraftstoff", "master", "chefin", "einsatzleiter"]],   // HOTFIX-FLOTTE 11.11 (Proprietaire : « quand le PLANIFICATEUR coche Auto ») : + les rôles qui écrivent le plan (schreiben.plan)
+    ["sonder.plan_lohnschaetzung", "Planung", "Plan: Stunden und Lohnschätzung sehen", "Sieht im Plan das Band „Stunden geplant / Lohn geschätzt“.", ["master", "chefin"]],   // G40 (Proprietaire 09.11) : l EL ne voit en aucun cas les salaires
     ["sonder.wa_bestaetigen", "Kommunikation", "WhatsApp-Rückmeldungen als Bestätigung setzen", "Übernimmt WhatsApp-Rückmeldungen als Bestätigung.", ["master", "chefin", "einsatzleiter"]],
     ["sonder.fehlendes_geld_buchen", "Kraftstoff", "Fehlendes Geld / Belegverlust buchen", "Bucht fehlendes Geld oder einen verlorenen Tankbeleg.", ["kraftstoff", "master"]],
     ["sonder.alle_postfaecher", "Kommunikation", "Alle Benachrichtigungs-Postfächer sehen", "Sieht die Benachrichtigungen aller Profile.", ["master"]],
@@ -168,11 +168,11 @@ export const SONDERRECHTE = Object.freeze([
 // rötet, wenn die Liste nicht mehr stimmt. Alle anderen Sonderrechte wirken
 // nur im Bildschirm: ein Entzug blendet aus, der Server lehnt nicht ab.
 export const SERVER_GEPRUEFT = Object.freeze([
-  "rechte.write", "sonder.vollzugriff", "mitarbeiter.write", "sonder.mitarbeiter_einladen",
+  "rechte.write", "sonder.vollzugriff", "mitarbeiter.write", "sonder.mitarbeiter_einladen", "sonder.arbzg_ausnahme",
   "sonder.fuehrerschein_pflegen", "sonder.zeit_abrechnen", "lohn.zuschlaege_bearbeiten", "sonder.papierkorb_lesen", "sonder.lohnsperren_baustelle",   // DROITS-FUITES B2 : planbar_medizinisch_berechtigt
   "baustellen.adresse_bearbeiten", "sonder.baustelle_ueberall_loeschen", "sonder.werksreset",   // S1 (20261103180000 ③ + 180290 EIN) : app_state_schreibmatrix_ergaenzung (kaskade_journal, admin_reset_audit, backup:*)
-  "sonder.doku_schwellen", "sonder.josan_bilanz",   // KV-DROITS A10/A11 (20261108100200) : app_state_teilrecht (dokumentation_regeln, smart-bilanz)
-  "sonder.aufgabe_geben",   // 07.11.2026 (Wilfrid 8ost, 2) : dispo_nachricht_senden refuse une « aufgabe » sans le droit (20261108210000)
+  "sonder.smart_radar", "sonder.doku_schwellen", "sonder.josan_bilanz",   // KV-DROITS A10/A11 (20261108100200) : app_state_teilrecht (dokumentation_regeln, smart-bilanz) ; SMART CH6 (20261112420200) : audit_probe_ablegen/lage refusent sans le droit
+  "sonder.aufgabe_geben",   // 07.11.2026 (Proprietaire 8ost, 2) : dispo_nachricht_senden refuse une « aufgabe » sans le droit (20261108210000)
   "sonder.betriebsregeln",   // 09.11.2026 (KOMM-12, 20261109100000) : dispo_gruppe_profil_setzen refuse sans le droit (nom/photo du groupe Dispo)
 ]);
 
@@ -184,12 +184,15 @@ export const SERVER_GEPRUEFT = Object.freeze([
 // rechte/c15/c15-e21-kennzeichnung-ohne-serverpruefung (Messung „scharf").
 //   e19 (20261031160500) : c15_e19_urteil → authorize('sonder.chat_alle_abteilungen')
 //   e21 (20261031160600) : c15_e21_garde → c15_e21_typ_recht (Antrag) und sonder.woche_abrechnen
+//   e21_02 (train 37, 20261112418650 SICHT-02, eigene Tür — nicht e21) : verlauf_antraege_sicht →
+//       sonder.antraege_alle_sehen und die Entscheidungsrechte der Anträge (UND verlauf:antraege_wie_bildschirm = an)
 export const SERVER_GEPRUEFT_WENN_SCHARF = Object.freeze({
   e19: Object.freeze(["sonder.chat_alle_abteilungen"]),
   // sonder.antrag_tausch : vérifié SANS porte depuis 20261108200000 (team_tausch_dispo_konto) — e21 ne l'ajoute plus ;
   // hors du catalogue client (20261031097000), il n'entre pas non plus dans SERVER_GEPRUEFT.
   e21: Object.freeze(["sonder.antrag_krank", "sonder.antrag_sonstige", "sonder.antrag_urlaub",
     "sonder.woche_abrechnen"]),
+  e21_02: Object.freeze(["sonder.antraege_alle_sehen", "sonder.antrag_krank", "sonder.antrag_sonstige", "sonder.antrag_urlaub"]),
 });
 
 /** C15 · die Sonderrechte, die der Server bei diesen scharfen Türen prüft (ohne Tür: SERVER_GEPRUEFT). */

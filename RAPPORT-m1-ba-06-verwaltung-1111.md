@@ -67,7 +67,7 @@ Personal, Schulungen, Urlaub, Bestätigungen, Medizin. Unterlagen, Verwaltung & 
 
 Écrans manquants construits : aucun — chaque exigence de mon domaine a son écran.
 
-## 4bis. RECENTRAGE TERRAIN (ordre de Wilfrid, 21:40Z) — gestes joués de bout en bout, en local
+## 4bis. RECENTRAGE TERRAIN (ordre de Proprietaire, 21:40Z) — gestes joués de bout en bout, en local
 Banc PGlite (scripts/r33/boot-bank), app construite, vrais profils, 390 px d'abord.
 | Geste | Profil(s) | Verdict | Étapes / preuve |
 |---|---|---|---|

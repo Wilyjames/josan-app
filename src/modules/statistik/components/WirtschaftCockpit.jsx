@@ -7,6 +7,7 @@
 //  cloches à id déterministe (elles se remplacent). Les seuils §H et la
 //  Verwaltungsregel §B.9 se règlent ici, jamais dans le code.
 // ============================================================
+import { useWurzelMarke, unterSecKind } from "../../gemeinsam/wurzelMarke.js";
 import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
@@ -27,7 +28,7 @@ import { pilotUebersicht, wirtschaftsAlarme, ursachenAusVergleich, simulation,
   erloesStufenJeBaustelle,
   // R3.3 : heures et Schichten non confirmées, lues sur la période affichée.
   einsatzKennzahlenJeBaustelle,
-} from "../wirtschaft.js";
+} from "../wirtschaft.js"; import { lohnPforteMarkiert } from "../firmenkosten.js";   // P038-1 : la porte de la paie marque ses Schichten
 // 03.09.2026 · K-1677 — le mot du régime vient du DOMICILE UNIQUE (logic.js),
 // pas d'une troisième copie recopiée d'un écran voisin.
 import { defizitAnalyse, kraftstoffModusInfo, KRAFTSTOFF_MODUS_WORT } from "../logic.js";
@@ -66,7 +67,7 @@ export function kraftstoffModusWort(info) {
   return tt(KRAFTSTOFF_MODUS_WORT[info.modus]);
 }
 
-export default function WirtschaftCockpit({ ctx }) {
+export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurzelMarke("data-rf-pilotage", unterSecKind); /* M3 11.11 PR-verw-l-06 : remplace :has(> .sec tr[data-baustelle]) */
   // 23.09.2026 : la surcharge des Stammdaten descend aussi, sinon l ecran juge
   // sur le standard pendant que la porte (torWache) juge sur la surcharge.
   const { rentab, toast, drole, schreibRechte = null } = ctx;   // drole : le profil, pour les droits (§14.2)
@@ -146,8 +147,8 @@ export default function WirtschaftCockpit({ ctx }) {
   // des indicateurs « pro Mitarbeiterstunde ».
   // R3.3 : les deux se comptent sur la PÉRIODE affichée — avant, `geld.all`
   // entier (1.000 € d'octobre / 100 h de toujours = 10 €/h au lieu de 100 €/h).
-  const kennzahlen = useMemo(() => einsatzKennzahlenJeBaustelle({ einsaetze: geld.all, periode: ctx.periode, anker: ctx.anker }),
-    [geld.all, ctx.periode, ctx.anker]);
+  const kennzahlen = useMemo(() => einsatzKennzahlenJeBaustelle({ einsaetze: lohnPforteMarkiert(geld.all, geld), periode: ctx.periode, anker: ctx.anker, lohnZaehlt: geld.lohnNicht instanceof Set ? (e) => !geld.lohnNicht.has(e.id) : null }),   // P038-1 : la liste MARQUÉE par la porte de la paie · ba-07 F7 : + le juge de la paie, celui du Lohn affiché (union, train 33)
+    [geld, ctx.periode, ctx.anker]);
   const unbestBy = kennzahlen.unbestaetigt;
   const stundenBy = kennzahlen.stunden;
 
@@ -169,7 +170,7 @@ export default function WirtschaftCockpit({ ctx }) {
       // §B.1 : des heures pas encore bestätigt = un Lohn encore PROVISOIRE.
       if (unbestBy[k] > 0)
         f.push({ text: `${unbestBy[k]} ${tt("Schichten nicht bestätigt — Lohn vorläufig")}`,
-          gewicht: Math.min(6, unbestBy[k]) });
+          gewicht: Math.min(6, unbestBy[k]), lohnVorlaeufig: true, anzahl: unbestBy[k] });   // ba-07 F7 : jamais Grün sur un Lohn vorläufig
       // §B.2 : le carburant estimé n'est pas un coût prouvé.
       //
       // 03.09.2026 · K-1677 (vague de rejeu, R19) — CE COCKPIT ÉTAIT LE
@@ -312,7 +313,7 @@ export default function WirtschaftCockpit({ ctx }) {
     } catch (e) { toast && toast(e.message, "err"); }
   };
 
-  /* 04.09.2026, règle 2 de Wilfrid (13 h 30) · audit C-19 — UNE ALERTE QUI
+  /* 04.09.2026, règle 2 de Proprietaire (13 h 30) · audit C-19 — UNE ALERTE QUI
      NOMME UNE BAUSTELLE S'OUVRE SUR ELLE. Les lignes de WIRTSCHAFTS-ALARME
      désignaient un chantier en rouge et laissaient le lecteur le chercher à
      la main dans le tableau juste en dessous ; le geste d'ouverture existait
@@ -326,7 +327,7 @@ export default function WirtschaftCockpit({ ctx }) {
     const r = pilot.rows.find((x) => schluessel(x.baustelle) === n);
     return r ? r.baustelle : null;
   };
-  /* 04.09.2026 (16 h 45), Wilfrid : « ▸ Öffnen ne marche pas ». Il MARCHAIT — il ouvrait la ligne du Pilotage
+  /* 04.09.2026 (16 h 45), Proprietaire : « ▸ Öffnen ne marche pas ». Il MARCHAIT — il ouvrait la ligne du Pilotage
      deux blocs plus bas, hors de l'écran, sans un mot : pour l'œil, rien. Une ouverture qui n'est pas vue n'est
      pas une ouverture. La ligne visée défile au centre, prend le focus et un halo d'une seconde (.tr-fokus). */
   const [springe, setSpringe] = useState(null);
@@ -406,8 +407,8 @@ export default function WirtschaftCockpit({ ctx }) {
               <th className="r">{tt("Marge")}</th><th className="r">{tt("Prognose")}</th>
               <th>{tt("Status")}</th><th className="r">{tt("Potenzial")}</th><th>{tt("Entscheidung")}</th>
             </tr></thead><tbody>
-              {pilot.rows.map((r) => (
-                <tr data-anker="statistiker-pilotage" key={r.baustelle} style={{ cursor: "pointer" }} data-baustelle={r.baustelle} tabIndex={-1}
+              {pilot.rows.map((r, i) => (
+                <tr data-anker="statistiker-pilotage" key={r.baustelle} style={{ cursor: "pointer" }} data-baustelle={r.baustelle} tabIndex={-1} ref={i === 0 ? pilotMarke : undefined}
                   className="klickbar"
                   onClick={() => setOffenRow(offenRow === r.baustelle ? null : r.baustelle)}>
                   <td className="b" data-lbl={tt("Baustelle")}>{offenRow === r.baustelle ? "▾ " : "▸ "}{r.baustelle}</td>

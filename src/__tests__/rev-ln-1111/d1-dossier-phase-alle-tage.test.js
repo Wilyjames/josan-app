@@ -1,4 +1,4 @@
-// REV-LN 1111 · D1 — TRANCHÉ (délégation de Wilfrid du 10.11) : archiver un
+// REV-LN 1111 · D1 — TRANCHÉ (délégation de Proprietaire du 10.11) : archiver un
 // dossier de plusieurs jours écrit la phase sur TOUS ses jours dus. Avant :
 // seul le premier jour, toast « Phase gesetzt », dossier toujours « akzeptiert ».
 // Données inventées.

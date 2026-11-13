@@ -8,7 +8,7 @@
 //  par token.
 //
 //  CE FICHIER NE LANCE RIEN. Il classe. La maniere dont le moteur
-//  d'execution le consommera appartient au concept commun que Wilfrid
+//  d'execution le consommera appartient au concept commun que Proprietaire
 //  et le systeme elaboreront ensemble (ordre du 27.08, verbatim au
 //  BAUJOURNAL). D'ici la, la bibliotheque sert aux bancs et au
 //  Greffier pour etiqueter les files.

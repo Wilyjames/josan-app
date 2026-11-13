@@ -42,7 +42,7 @@ export const MONATE=["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt
 //  Une date illisible rend toujours `NaN`, comme avant.
 // ============================================================
 export function isoWeek(d){
-  const tag=berlinTag(d instanceof Date?d:new Date(d));
+  const tag=berlinTag(d instanceof Date?d:DATUM_STRENG&&typeof d==="string"?(revDate(d)||new Date(NaN)):new Date(d));   // D1 (datum_streng, bas du fichier)
   if(!tag)return NaN;
   const[j,mo,t]=tag.split("-").map(Number);
   const x=new Date(Date.UTC(j,mo-1,t));
@@ -74,7 +74,7 @@ export function isoWeek(d){
 /** L'annee ISO (annee de numerotation des semaines) d'un instant : celle du
  *  JEUDI de sa semaine, lue sur le calendrier de Berlin. `NaN` si illisible. */
 export function isoJahr(d){
-  const tag=berlinTag(d instanceof Date?d:new Date(d));
+  const tag=berlinTag(d instanceof Date?d:DATUM_STRENG&&typeof d==="string"?(revDate(d)||new Date(NaN)):new Date(d));   // D1 (datum_streng, bas du fichier)
   if(!tag)return NaN;
   const[j,mo,t]=tag.split("-").map(Number);
   const x=new Date(Date.UTC(j,mo-1,t));
@@ -221,7 +221,7 @@ export function dayDate(mon,tag){const m=revDate(mon);if(!m)return null;const t=
 //  ECRIT a l'INSTANT PRESENT se fait par `berlinTag` / `berlinTageDiff`, et
 //  `isoDay` juste au-dessus le nomme desormais aussi (defaut route par L06).
 // ============================================================
-export function revDate(x){if(x instanceof Date)return isNaN(x)?null:x;if(typeof x==="string"){let ms=REV_PUFFER.get(x);if(ms===undefined){ms=new Date(x).getTime();if(REV_PUFFER.size>=20000)REV_PUFFER.clear();REV_PUFFER.set(x,ms);}return Number.isNaN(ms)?null:new Date(ms);}return null;}   // R3.3 P5b : la chaîne déjà lue n'est plus re-analysée (profil Staging : dates.js:222 0,4–0,7 s au boot) ; une Date NEUVE à chaque appel, comme avant (l'appelant peut la modifier)
+export function revDate(x){if(x instanceof Date)return isNaN(x)?null:x;if(DATUM_STRENG&&typeof x==="string"){const de=deDatumInstant(x,false);if(de!==undefined)return de;}if(typeof x==="string"){let ms=REV_PUFFER.get(x);if(ms===undefined){ms=new Date(x).getTime();if(REV_PUFFER.size>=20000)REV_PUFFER.clear();REV_PUFFER.set(x,ms);}return Number.isNaN(ms)?null:new Date(ms);}return null;}   // R3.3 P5b : la chaîne déjà lue n'est plus re-analysée (profil Staging : dates.js:222 0,4–0,7 s au boot) ; une Date NEUVE à chaque appel, comme avant (l'appelant peut la modifier)
 export const today0=()=>{const t=new Date();t.setHours(0,0,0,0);return t;};
 
 // ------------------------------------------------------------
@@ -289,8 +289,8 @@ const zuDatum=(x)=>{
   const s=String(x==null?"":x).trim();
   if(!s)return null;
   const iso=s.match(/^(\d{4})-(\d{2})-(\d{2})/);
-  if(iso)return new Date(+iso[1],+iso[2]-1,+iso[3]);   // jour LOCAL, pas UTC
-  const d=new Date(s);return isNaN(d)?null:d;};
+  if(iso){const d=new Date(+iso[1],+iso[2]-1,+iso[3]);return DATUM_STRENG&&(d.getMonth()!==+iso[2]-1||d.getDate()!==+iso[3])?null:d;}   // jour LOCAL, pas UTC · D2 (interrupteur datum_streng, bas du fichier) : le 30.02 n'est pas le 02.03
+  if(DATUM_STRENG){const de=deDatumInstant(s,true);if(de!==undefined)return de;}const d=new Date(s);return isNaN(d)?null:d;};   // D1 (datum_streng) : « JJ.MM.AAAA » se lit jour.mois
 
 // ------------------------------------------------------------
 //  05.09.2026 · S23 (confirmation KONF2) — UN JOUR DE LA MAISON A DIX
@@ -612,7 +612,7 @@ export function zukunftsWochen({ vorhandeneTags = [], ab = new Date(), anker = n
 // ============================================================
 //  S49 (05.09.2026) — LE MOIS OÙ L'ON VIT DOIT S'OUVRIR, AU LOHN AUSSI.
 //
-//  Décision de Wilfrid du 02.09 (K-1417), déjà tenue par « Monat & Statistik »
+//  Décision de Proprietaire du 02.09 (K-1417), déjà tenue par « Monat & Statistik »
 //  (App.jsx, MonatView) : le mois courant entre TOUJOURS dans la barre, même
 //  vide — sinon on ne peut pas ouvrir le mois où l'on est, ni y lire le zéro
 //  qui est la réponse juste. Le Lohn-Monat, lui, ne l'avait jamais reçue :
@@ -632,7 +632,7 @@ export function monatsLeiste(monateMitDaten = [], heute = new Date()) {
 }
 
 // ============================================================
-//  21.10.2026 · DÉCISION DE WILFRID — UNE NUIT DE CHANGEMENT D'HEURE SE
+//  21.10.2026 · DÉCISION DE PROPRIETAIRE — UNE NUIT DE CHANGEMENT D'HEURE SE
 //  COMPTE EN TEMPS RÉELLEMENT ÉCOULÉ, POUR LE REPOS ET POUR LA PAIE.
 //
 //  « la nuit du 25.10 compte le temps réellement écoulé (la nuit fait 9 h de
@@ -680,7 +680,7 @@ function minutenSeitBasisRoh(basis, tage, minuten) {
   const b = revDate(basis);
   const t = Number(tage), m = Number(minuten);
   if (!b || !Number.isFinite(t) || !Number.isFinite(m)) return null;
-  const nullpunkt = new Date(b); nullpunkt.setHours(0, 0, 0, 0);
+  if (DATUM_STRENG) return minutenSeitBasisBerlin(b, t, m); const nullpunkt = new Date(b); nullpunkt.setHours(0, 0, 0, 0);   // D3 (datum_streng) : minuit de BERLIN, pas celui de l'appareil
   const ziel = new Date(nullpunkt); ziel.setDate(ziel.getDate() + t); ziel.setMinutes(m);
   return Math.round((ziel.getTime() - nullpunkt.getTime()) / 60000);
 }
@@ -699,3 +699,41 @@ export function anzeigeTag(x){if(x instanceof Date)return isNaN(x)?"":berlinDatu
   if(ISO_ZEIT_RE.test(s)){const d=revDate(s);return d?berlinDatum(d):s;}
   return s;}
 export function isoTageLesbar(text){return String(text==null?"":text).replace(/\b(\d{4})-(\d{2})-(\d{2})(T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?)?\b/g,(m,j,mo,t,zeit)=>zeit?anzeigeTag(m):`${t}.${mo}.${j}`);}
+
+// ============================================================
+//  revue 11.11 (l-f19, D1–D3) — INTERRUPTEUR `datum_streng`, AUS par défaut
+//  (notice : RAPPORT-a-l-f19-1111.md § datum_streng). Tranché selon le Wortlaut (PROTOCOLE §5) :
+//  une date écrite à l'allemande se lit jour.mois, une date impossible n'est pas
+//  une date, et le jour de l'Einsatz est celui de BERLIN (n°252). Mais chacune
+//  des trois range des heures et des euros (monthKey, isoWeek, minutes d'une
+//  Schicht) : règle de PAIE, donc AUS tant que A n'a pas basculé.
+//  AUS = la lecture d'hier, au caractère près.
+//  D1 `revDate`/`zuDatum` : « 05.10.2026 » = le 5 octobre (avant : le 10 mai ;
+//     jour > 12 → null) ; jour seul = minuit UTC (comme l'ISO) dans `revDate`,
+//     minuit local dans `zuDatum` (comme l'ISO) ; avec heure = heure de Berlin.
+//  D2 `zuDatum` (monthKey, tagStart, tagEnde) : « 2026-02-30 », « 2026-13-01 » → null.
+//  D3 `minutenSeitBasis` : minuit de Berlin, plus celui de l'appareil (hors de
+//     Berlin la nuit de bascule comptait 60 min de trop ou de moins).
+//  Banc : src/__tests__/l-f19-1111/d1-d3-datum-streng.test.js (AUS et AN)
+// ============================================================
+var DATUM_STRENG = String((import.meta.env && import.meta.env.VITE_DATUM_STRENG) || "").toLowerCase() === "an";   // var : lu avant cette ligne pendant le chargement → undefined = AUS
+export function datumStrengSetzen(an) { DATUM_STRENG = !!an; REV_PUFFER.clear(); MINUTEN_MERK.clear(); }
+export const datumStreng = () => !!DATUM_STRENG;
+/** Date allemande → Date ; `null` si elle en a la forme mais n'existe pas ;
+ *  `undefined` si ce n'est pas une date allemande. `lokal` : minuit de l'appareil
+ *  (comme l'ISO dans `zuDatum`) au lieu de minuit UTC (comme l'ISO dans `revDate`). */
+function deDatumInstant(x, lokal) {
+  const de = DE_DATUM_RE.exec(String(x).trim()); if (!de) return undefined;
+  const t = +de[1], m = +de[2], j = de[3].length === 2 ? 2000 + (+de[3]) : +de[3];
+  const pruef = new Date(Date.UTC(j, m - 1, t));
+  if (pruef.getUTCFullYear() !== j || pruef.getUTCMonth() !== m - 1 || pruef.getUTCDate() !== t) return null;
+  if (de[4] === undefined) return lokal ? new Date(j, m - 1, t) : pruef;
+  const h = +de[4], mi = +de[5]; if (h > 23 || mi > 59) return null;
+  return berlinInstant(j, m, t, h, mi);
+}
+function minutenSeitBasisBerlin(b, t, m) {
+  const tl = berlinTeile(b); if (!tl) return null;
+  const null0 = berlinInstant(tl.jahr, tl.monat, tl.tag, 0, 0), ziel = berlinInstant(tl.jahr, tl.monat, tl.tag + t, 0, m);
+  if (!null0 || !ziel) return null;
+  return Math.round((ziel.getTime() - null0.getTime()) / 60000);
+}

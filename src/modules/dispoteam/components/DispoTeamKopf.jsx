@@ -11,7 +11,7 @@ import { createPortal } from "react-dom";
 import { tt } from "../../../i18n.js";
 import { dispoIch } from "../../chat/logic.js";
 import { useDispoPraesenz, useDispoPraesenzKanal } from "../hooks.js";
-import { anzeigeName, teamListe, ungelesenJeAbsender, OEFFNEN_EREIGNIS, em } from "../logic.js"; import { TEAM_KOPF } from "../../gemeinsam/zentralen.js";
+import { anzeigeName, teamListe, ungelesenJeAbsender, OEFFNEN_EREIGNIS, em } from "../logic.js"; import { TEAM_KOPF } from "../../gemeinsam/zentralen.js"; import { ansichtenVon } from "../../../lib/roles.js";
 import DtIcon from "./DtIcon.jsx";
 import { dispoNachrichtenRepository } from "../repository.js";
 import { zuzustellen, zustellerBauen } from "../modern.js";
@@ -29,7 +29,7 @@ export default function DispoTeamKopf({ account, drole, dispoProfiles, dispoMsgs
   useDispoPraesenzKanal(email ? ich : null, { ansicht: view || "", dispoProfiles });
   const praesenz = useDispoPraesenz();
   const [offen, setOffen] = useState(null);   // null = zu ; "" = Team ; "<email>" = Gespräch
-  // HOTFIX 11.11 (Wilfrid) : le bouton de la barre du haut ouvre Team EN VOLLBILD. Depuis 14:55Z toute ouverture de Team part en
+  // HOTFIX 11.11 (Proprietaire) : le bouton de la barre du haut ouvre Team EN VOLLBILD. Depuis 14:55Z toute ouverture de Team part en
   // Vollbild (KommVollbild.jsx) ; ici reste le cas « Team déjà ouvert, menus visibles » au bureau : le clic rend le Vollbild.
   const kopfKlick = () => {
     if (typeof go !== "function") { setOffen(""); return; }
@@ -37,7 +37,7 @@ export default function DispoTeamKopf({ account, drole, dispoProfiles, dispoMsgs
     go(TEAM_KOPF);
   };
   useEffect(() => {
-    const f = (e) => { if (typeof go === "function") { go(TEAM_KOPF); return; } setOffen(em(e && e.detail && e.detail.email)); };   // 09.11 Wilfrid : « c'est l'écran Team qu'on doit avoir », plus la fenêtre
+    const f = (e) => { if (typeof go === "function") { go(TEAM_KOPF); return; } setOffen(em(e && e.detail && e.detail.email)); };   // 09.11 Proprietaire : « c'est l'écran Team qu'on doit avoir », plus la fenêtre
     window.addEventListener(OEFFNEN_EREIGNIS, f);
     return () => window.removeEventListener(OEFFNEN_EREIGNIS, f);
   }, [go]);
@@ -77,7 +77,7 @@ export default function DispoTeamKopf({ account, drole, dispoProfiles, dispoMsgs
   }, [email, ich.kontoId]);   // eslint-disable-line react-hooks/exhaustive-deps
   const gruppeNeu = gruppe.bereit ? gruppeUngelesen(gruppe.nachrichten, { email, id: ich.kontoId }) : 0;
   const summe = [...team.online, ...team.offline].reduce((a, k) => a + (k.ungelesen || 0), 0) + gruppeNeu;   // die Gruppe zählt mit, auch stumm
-  if (!email) return null;
+  if (!email || !ansichtenVon(drole).includes(TEAM_KOPF)) return null;   // P037-F3 (11.11.2026) : sans la vue Team au menu (compte sans profil, Statistiker…), pas de bouton qui ne mène qu'à un refus « kein_profil »
   // 03.11 : la pastille verte dit COMBIEN sont là (Inhaber : « je ne vois pas les personnes en ligne »).
   const titel = team.online.length
     ? tt("Dispo-Team") + " · " + team.online.length + " " + tt("online") + (summe ? " · " + summe + " " + tt("ungelesen") : "")

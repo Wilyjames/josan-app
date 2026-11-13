@@ -19,7 +19,7 @@ import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.j
 // n°71 : les jours Büro VALIDÉS remontent dans le Nachweis.
 import { nachweisQuellenLesen } from "../nachweisQuellen.js"; import { monatsendeSchichten, NACHTSCHICHT_MONATSENDE_TEXT } from "../monatsgrenze.js";   // 15-K4
 import { nachweisMonat, kategorienAusDaten, azkVormonatAuto, azkJournalFuer, azkMerkKey, azkMerkSchreiben, ohneEigenenSollFuer, istBueroKategorie, nachweisAufteilung, zuschlagSatzLabel } from "../nachweis.js"; import IstzeitFehltHinweis from "./IstzeitFehltHinweis.jsx"; // ABW-NULL-OHNE-IST-01 — pose EN FIN DE LIGNE : ce fichier est cite par numero de ligne dans docs/AUTOPILOT/VT2609 (159 citations sur la seule l.309), rien ne doit se decaler
-// 22.10, ordre de Wilfrid (23 h) : la porte du réglage manuel de l'AZK.
+// 22.10, ordre de Proprietaire (23 h) : la porte du réglage manuel de l'AZK.
 import { azkKorrekturRepository, azkKorrekturenFuer } from "../azk.js"; import { azkEinstellungenFuer } from "../azkEinstellungenRegel.js"; import { azkGuthabenBezahlbarSchirm, azkKetteSchirm } from "../azkAuszahlungMonat.js"; import { azkVormonatGrundFragen, azkVormonatVerlaufGrund, AZK_VORMONAT_GRUND_FEHLT } from "../azkVormonatGrund.js";   // 30.10.2026 · K1-AZK : les réglages de l'AZK (Soll, Startsaldo, Grenzen)
 // BEFUND LNS-005 : l'étiquette de la ligne VMA vit à UN endroit — le PDF et cet
 // écran la demandent, ils ne la recopient pas (gabarit pur, pas nachweisPdf.js).
@@ -420,7 +420,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                   {FUNKTIONS_KATALOG.filter((f) => n.lohnkosten.funktionen[f.code]).map((f) => {
                     const x = n.lohnkosten.funktionen[f.code];
                     return (<tr key={f.code}><td data-lbl={tt("Funktion")}>{f.code} – {f.kuerzel}</td>
-                      <td className="r tnum" data-lbl={tt("Total (h)")}>{fh(x.stunden)}</td><td className="r tnum" data-lbl={tt("Menge (€)")}>{x.zusatz ? euro(x.zusatz) : "—"}</td>
+                      <td className="r tnum" data-lbl={tt("Total (h)")}>{fh(x.stunden)}</td><td className="r tnum" data-lbl={tt("Menge (€)")}>{x.fest ? euro(x.fest.satz) : x.zusatz ? euro(x.zusatz) : "—"}</td>
                       <td className="r tnum" data-lbl={tt("Summe")}>{x.summe ? euro(x.summe) : "—"}</td></tr>);
                   })}
                   {ZEIT_KATEGORIEN.filter((z) => n.lohnkosten.kategorien[z.id]).map((z) => {
@@ -536,7 +536,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                   </tbody></table></div>}
             </div>
 
-            {/* ---------- 22.10.2026, ordre de Wilfrid (23 h, ses mots) : « le
+            {/* ---------- 22.10.2026, ordre de Proprietaire (23 h, ses mots) : « le
                  lohnmanager peut pouvoir einstellen le Azk manuellement ».
                  Une LIGNE DE CORRECTION motivée, visible, au Verlauf — jamais
                  d'effacement : la reprise MARQUE la ligne, le solde cesse de

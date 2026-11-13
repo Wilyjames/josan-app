@@ -44,7 +44,7 @@
 //  laissant croire que la saisie a été comprise.
 //
 //  RÈGLE MÉTIER : non. Ce que la matrice réglable doit contenir appartient
-//  à Wilfrid ; qu'une clause du Wortlaut ait un MÉCANISME est la rubrique
+//  à Proprietaire ; qu'une clause du Wortlaut ait un MÉCANISME est la rubrique
 //  A4, et c'est ce que ce banc mesure.
 //
 //  ———————————————————————————————————————————————————————————
@@ -71,7 +71,7 @@
 //     juste, c'est le validateur qui mentait.
 //
 //  CE QUI RESTE HORS DE CE BANC : le CONTENU de la matrice (qui doit écrire
-//  où) reste la décision de Wilfrid ; ce banc ne mesure que l'existence du
+//  où) reste la décision de Proprietaire ; ce banc ne mesure que l'existence du
 //  mécanisme et l'accord entre le validateur et l'appliqueur.
 // ============================================================
 import { describe, it, expect } from "vitest";
@@ -129,7 +129,7 @@ describe("ROLLEN · A4 — la clause du Wortlaut a son mécanisme", () => {
   it("① RÉPARÉ — le validateur de la saisie est appelé par l'écran", () => {
     const rufer = benutztVon("schreibRechteFehler");
     expect(rufer).not.toEqual([]);
-    expect(rufer.some((p) => p.endsWith(path.join("legacy", "App.jsx"))),
+    expect(rufer.some((p) => p.endsWith(path.join("modules", "stammdaten", "StammdatenSchirm.jsx"))),   // T36 : l'écran a quitté App.jsx
       "l'écran des Stammdaten doit valider AVANT d'enregistrer").toBe(true);
   });
 
@@ -146,7 +146,7 @@ describe("ROLLEN · A4 — la clause du Wortlaut a son mécanisme", () => {
       return /schreibrechte\s*[:=]/.test(t) || /schreibrechte["']?\s*\]?\s*=/.test(t);
     });
     expect(schreibt).not.toEqual([]);
-    expect(schreibt.some((p) => p.endsWith(path.join("legacy", "App.jsx"))),
+    expect(schreibt.some((p) => p.endsWith(path.join("modules", "stammdaten", "StammdatenSchirm.jsx"))),   // T36 : l'écran a quitté App.jsx
       "le chemin du geste humain vers stammdaten.schreibrechte") .toBe(true);
   });
 });

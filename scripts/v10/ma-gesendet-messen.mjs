@@ -2,7 +2,7 @@
 // Le segment lit « state:antraege » ; ici le banc ajoute 3 cartes de démonstration (Eingereicht /
 // In Bearbeitung / Abgelehnt, texte long) APRÈS le rendu, en clonant la carte du composant — rien n'est écrit.
 // Contrôles : pas de défilement horizontal, bloc dans la fenêtre, texte non coupé. Exit 1 au moindre défaut.
-import { chromium } from "playwright";
+import { chromium } from "../lib/playwright-garde.mjs";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 

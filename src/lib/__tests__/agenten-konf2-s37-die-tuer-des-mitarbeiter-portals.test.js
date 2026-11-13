@@ -42,7 +42,7 @@
 //      depot ne peut s'authentifier sous `p-rolle-mitarbeiter`. Ce n'est
 //      pas « temps insuffisant », c'est un mecanisme ABSENT, nomme ici.
 //
-//  13.10.2026 — LA GÉOGRAPHIE A UNE TROISIÈME PORTE. Wilfrid rapporte la
+//  13.10.2026 — LA GÉOGRAPHIE A UNE TROISIÈME PORTE. Proprietaire rapporte la
 //  double casquette (Dimitri, Nya, Arthur : Disposition UND Mitarbeiter, un
 //  seul compte parce qu'Auth refuse deux comptes sur un e-mail). Ce que ⑥
 //  nommait « mécanisme ABSENT » existe désormais, et SEULEMENT sous cette
@@ -285,7 +285,7 @@ describe("KONF2 · S37 ⑦ — les cinq lignes du fix, relues dans le source ser
   it("[0] le TYPE existe : ANTRAG_META, le mot, la cible, et rien dans les absences", () => {
     expect(APP).toMatch(/sonstige:\{label:"Sonstiger Antrag",ic:"📝"/);
     expect(APP).toMatch(/sonstige:\["dispo:teamleiter"\]\};/);
-    expect(APP).toMatch(/sonstige:"Sonstiger Antrag"\};/);
+    expect(APP).toMatch(/sonstige:"Sonstiger Antrag",gespraech:"Mitarbeitergespräch"\};/);   // 11.11.2026 (lot C, P005-02) : le Gespräch a son mot aussi
     expect(ABWESENHEIT_TYPEN).not.toContain("sonstige");
   });
 
@@ -378,6 +378,6 @@ describe("KONF2 · S37 ⑧ — la porte des six langues", () => {
     expect(APP).toMatch(/export const toastText=\(msg\)=>typeof msg==="string"\?tt\(fehlerKlartext\(msg\)\):msg;/);
     expect(APP).toMatch(/setToasts\(t=>\[\.\.\.t,\{id,msg:toastText\(msg\),type\}\]\);/);
     // Le toast du depot d'Antrag passe deux chaines NUES a cette porte.
-    expect(APP).toMatch(/toast\(typ==="krank"\?"Krankmeldung gesendet — gute Besserung!":"Antrag gesendet"\);/);
+    expect(APP).toMatch(/toast\(wartetInSchlange\("state:antraege"\)\?WARTET_TEXT:\(typ==="krank"\?"Krankmeldung gesendet — gute Besserung!":"Antrag gesendet"\)\);/);   // hotfix 33a BA01-APP-3 : transposé (WARTET_TEXT hors ligne) ; les chaînes restent NUES
   });
 });

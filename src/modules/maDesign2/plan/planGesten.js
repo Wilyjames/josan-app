@@ -6,7 +6,7 @@
 //  Alles, was MaPlan als benannte Funktion hat (antworte, wocheOk, saveIst,
 //  upLn, sendProblem, askNotif), kommt über `k` und wird NICHT nachgebaut.
 //
-//  Entscheidungen (cmp/INTERACTIONS.md, Wilfrid 08.11) :
+//  Entscheidungen (cmp/INTERACTIONS.md, Proprietaire 08.11) :
 //   · D1 A : Kann nicht / Problem / Notfall bleiben msgs + Glocke maMeldung.
 //   · D2 A : der Präsenz-Status schreibt state:anwesen (Durchführung) UND
 //     ma_checkin_status (statusMelden) — eine Geste, zwei Magasins.
@@ -20,7 +20,7 @@ import { notificationsRepository } from "../../notifications/repository.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { durchfuehrungRepository } from "../../durchfuehrung/repository.js";
 import { statusMelden as statusMeldenEcht } from "../../antraege/checkinStatus.js";
-import { checkinRef, schichtStartIso } from "../../antraege/logic.js";
+import { checkinRef, schichtStartIso } from "../../antraege/logic.js"; import { abZeit } from "../../maHeute/logic.js";
 import { lnLohnWirkungText, lnNachAbschlussText } from "../../ln/lnMonatSperre.js";
 import { dateiEntfernen } from "../../../lib/files.js";
 import { entfernenAnkuendigen } from "../../../lib/schrumpfRefus.js";
@@ -40,7 +40,10 @@ export async function kannNicht({ e, dd, name, me, setMsgs, toast }) {
   const m = { id: uid(), maId: me && me.id, name, from: "ma", topic: "allgemein",
     text: `✋ ABSAGE · ${e.baustelle} · ${tt(DAYS[e.tag])}${dd ? " " + dateLabel(dd) : ""}: ${a.text}`,
     ts: jetzt(), rd: false, rm: true };
-  setMsgs((p) => [...(p || []), m]);
+  // PR-ma-c-04 : le verdict de l'écriture (App.jsx setMsgs : false = refusé, « NICHT gespeichert » déjà dit) décide de la cloche —
+  // pas d'alerte vers un message qui n'est pas en base (règle de W1-f / dispoSenden).
+  let urteil; try { urteil = await setMsgs((p) => [...(p || []), m]); } catch { urteil = false; }
+  if (urteil === false) return;
   const ok = await maMeldungSenden(notificationsRepository, "absage", { msgId: m.id, text: m.text });
   ok ? toast(tt("Absage gemeldet — die Einsatzleitung plant um"))
     : toast(tt("Absage im Chat gespeichert — Benachrichtigung nicht gesendet"), "warn");
@@ -49,16 +52,27 @@ export async function kannNicht({ e, dd, name, me, setMsgs, toast }) {
 /** « 📍 Meinen Standort senden » (QM-04). */
 export function standortSenden({ name, me, setMsgs, toast }) {
   if (typeof navigator === "undefined" || !navigator.geolocation) return toast(tt("Kein GPS verfügbar"), "warn");
+  // PR-ma-c-03 : un geste = un Notfall-Standort. Verrou pendant la localisation et l'écriture (3 taps → 1 message, 3 cloches) ;
+  // il lâche à la fin, sur erreur, et au plus tard après STANDORT_SPERRE_MS (localisation qui ne répond jamais).
+  if (standortLaeuft && Date.now() - standortLaeuft < STANDORT_SPERRE_MS) return;
+  standortLaeuft = Date.now();
+  const frei = () => { standortLaeuft = 0; };
   navigator.geolocation.getCurrentPosition(async (pos) => {
-    const url = `https://maps.google.com/?q=${pos.coords.latitude},${pos.coords.longitude}`;
-    const m = { id: uid(), maId: me && me.id, name, from: "ma", topic: "problem",
-      text: `🚨 NOTFALL-STANDORT von ${name}: ${url}`, ts: jetzt(), rd: false, rm: true };
-    setMsgs((p) => [...(p || []), m]);
-    const ok = await maMeldungSenden(notificationsRepository, "notfall", { msgId: m.id, text: m.text });
-    ok ? toast(tt("Standort an die Einsatzleitung gesendet"))
-      : toast(tt("Standort im Chat gespeichert — Benachrichtigung nicht gesendet"), "warn");
-  }, () => toast(tt("Standort nicht verfügbar"), "warn"));
+    try {
+      const url = `https://maps.google.com/?q=${pos.coords.latitude},${pos.coords.longitude}`;
+      const m = { id: uid(), maId: me && me.id, name, from: "ma", topic: "problem",
+        text: `🚨 NOTFALL-STANDORT von ${name}: ${url}`, ts: jetzt(), rd: false, rm: true };
+      // PR-ma-c-04 : pas de cloche pour un message refusé (verdict de setMsgs : false = « NICHT gespeichert »).
+      let urteil; try { urteil = await setMsgs((p) => [...(p || []), m]); } catch { urteil = false; }
+      if (urteil === false) return;
+      const ok = await maMeldungSenden(notificationsRepository, "notfall", { msgId: m.id, text: m.text });
+      ok ? toast(tt("Standort an die Einsatzleitung gesendet"))
+        : toast(tt("Standort im Chat gespeichert — Benachrichtigung nicht gesendet"), "warn");
+    } finally { frei(); }
+  }, () => { frei(); toast(tt("Standort nicht verfügbar"), "warn"); });
 }
+const STANDORT_SPERRE_MS = 60000;
+let standortLaeuft = 0;   // PR-ma-c-03 : horodatage du geste en cours (0 = libre)
 
 /** Ablehnen : der Grund ist Pflicht (wie SchichtBestaetigung). */
 export async function ablehnen({ e, antworte }) {
@@ -76,13 +90,13 @@ export async function praesenz({ e, s, week, me, name, mutiereAnwesen, toast, st
   let r;
   try {
     r = await statusMelden({ ref: checkinRef(week, e, me && me.id), status: s,
-      startIso: dd ? schichtStartIso(dd, e.von) : null, baustelle: e.baustelle || null });
+      startIso: dd && (e.von || abZeit(e.uhrzeit)) ? schichtStartIso(dd, e.von || abZeit(e.uhrzeit)) : null, baustelle: e.baustelle || null });   // AUDIT2-1113 A2-ma-04 : « ab 09:00 » → 09:00 ; sans heure, rien n'est mesuré
   } catch (err) { r = { ok: false, fehler: err && err.message }; }
   if (r && !r.ok && r.fehler !== "Demo") toast(tt(r.fehler || "Status nicht gespeichert"), "warn");
 }
 
 /** Sakra meldet sein Team (PR-04) — gleiche Schlüssel wie die Präsenz-Kontrolle. */
-export function sakraMelden({ e, k2, s, d, dd, week, name, anwesen, mutiereAnwesen }) {
+export function sakraMelden({ e, k2, s, d, dd, week, name, anwesen, mutiereAnwesen, toast = null }) { /* AUDIT2-1113 A2-ma-10 : le refus de la Sakra-Meldung (Durchführung) se dit — state:anwesen le disait déjà (App) */ const nichtGespeichert = (err) => { if (err && err.message !== "Demo" && toast) toast(tt("Status nicht gespeichert"), "warn"); };
   const a2 = anwesen && anwesen[k2.id];
   const vorher2 = (a2 && typeof a2 === "object") ? a2 : null;
   mutiereAnwesen(k2.id, { st: s, ts: jetzt(), name, von: "sakra",
@@ -91,7 +105,7 @@ export function sakraMelden({ e, k2, s, d, dd, week, name, anwesen, mutiereAnwes
   durchfuehrungRepository.sakraMeldung({ weekTag: week.tag, bi: e.block, d, pi: k2.pi,
     schichtDatum: dd ? isoDay(dd) : null, baustelle: e.baustelle,
     name: k2.name, melder: name, status: s, vorher: a2 })
-    .catch((err) => console.warn("[ma] Sakra-Meldung", err));
+    .catch((err) => { console.warn("[ma] Sakra-Meldung", err); nichtGespeichert(err); });
 }
 
 /** LN « digital erfasst ✓ ». */

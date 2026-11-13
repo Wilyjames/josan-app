@@ -1,5 +1,5 @@
 // ============================================================
-//  HOTFIX 10.11.2026 (Wilfrid, Prod a75f260c66, Telefon, ~13:12) — auf
+//  HOTFIX 10.11.2026 (Proprietaire, Prod a75f260c66, Telefon, ~13:12) — auf
 //  « Profil wählen » stand das Band « Quelle fehlt — Anträge, Baustellen-
 //  Hinweise, WhatsApp-Versand, Nachrichten, Wochen-Bestätigung, Bestätigungen,
 //  Lohn, Finanzen, Kraftstoff-Woche, Lohn-Freigabe, Monatsabschluss, Nachweise
@@ -81,7 +81,7 @@ describe("② vor dem Profil : kein Band ; mit dem Profil neu gelesen", () => {
     netz.vieleFaellt = false;
     const relesen = vi.fn(async () => {});
     leseFehlerRelesenSetzen(relesen);
-    setVerlaufAkteur({ name: "Wilfrid", rolle: "master", drole: "master", droles: ["master", "chefin"] });
+    setVerlaufAkteur({ name: "Proprietaire", rolle: "master", drole: "master", droles: ["master", "chefin"] });
     await leise();
     expect(relesen).toHaveBeenCalledTimes(1);
     expect(sortiert(relesen.mock.calls[0][0])).toEqual(sortiert(gefallen));   // die App-Daten werden mit nachgeladen
@@ -101,7 +101,7 @@ describe("③ die Panne dauert : mit dem Profil sagt das Band sie", () => {
     expect(gefallen.length).toBe(12);
     expect(quelleFehltListe()).toEqual([]);
     netz.getFaellt = 1000;                        // die Neulesung fällt auch
-    setVerlaufAkteur({ name: "Wilfrid", rolle: "master", drole: "master" });
+    setVerlaufAkteur({ name: "Proprietaire", rolle: "master", drole: "master" });
     await leise();
     expect(sortiert(quelleFehltListe())).toEqual(sortiert(gefallen));
     expect(await band()).toContain("Quelle fehlt");
@@ -112,7 +112,7 @@ describe("④ mit Profil : ein Ausfall geht sofort ans Band", () => {
   it("Netzpanne nach der Profilwahl", async () => {
     await verdrahten();
     akteurErwarten(true);
-    setVerlaufAkteur({ name: "Wilfrid", rolle: "master", drole: "master" });
+    setVerlaufAkteur({ name: "Proprietaire", rolle: "master", drole: "master" });
     netz.getFaellt = 1;
     await storage.sGet("state:lohn", []);
     expect(quelleFehltListe()).toContain("state:lohn");

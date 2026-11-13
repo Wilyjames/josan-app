@@ -2367,14 +2367,47 @@
    "proposition": "resolu",
    "vocabulaire": "ancre-construite",
    "preuveGebaut": {
-    "ort": "src/legacy/App.jsx:19210",
+    "ort": "src/modules/stammdaten/StammdatenSchirm.jsx:1017",
     "praefix": "verwaltung.dokumentregel."
    },
-   "motif": "LA PREUVE EST LA VARIABLE, LUE : `r` parcourt DOKUMENT_REGELN, une LISTE LITTÉRALE à deux valeurs (src/modules/verwaltung/logic.js:260 : [\"nur_abgelaufen\", \"auch_fehlend\"]) ; src/legacy/App.jsx:19210 rend data-anker={\"verwaltung.dokumentregel.\"+r} sur chaque radio de la Sperrregel (onChange dokRegelWechseln(r) → dokumentRegelSetzen). L'eingabe des gestes porte regel « auch_fehlend », d'où la forme complète. Remap relu le 05.11.2026 de master-sperrregel."
+   "motif": "LA PREUVE EST LA VARIABLE, LUE : `r` parcourt DOKUMENT_REGELN, une LISTE LITTÉRALE à deux valeurs (src/modules/verwaltung/logic.js:260 : [\"nur_abgelaufen\", \"auch_fehlend\"]) ; src/modules/stammdaten/StammdatenSchirm.jsx:1017 rend data-anker={\"verwaltung.dokumentregel.\"+r} sur chaque radio de la Sperrregel (onChange dokRegelWechseln(r) → dokumentRegelSetzen). L'eingabe des gestes porte regel « auch_fehlend », d'où la forme complète. Remap relu le 05.11.2026 de master-sperrregel."
   },
   "entscheidungen": {
    "proposition": "resolu",
    "motif": "05.11.2026 (gate-sweep) : ce nom n'est pas une ancre à poser, c'est l'ID DE LA VUE « Entscheidungen » de la Leitung (src/legacy/App.jsx:3440, menu SMART ; rendue par GfCockpit, App.jsx:6101). Les fiches koordinationRepository.entscheidung* la nomment en `ansicht` : le geste se lit sur cette vue, que l'app pose déjà."
+  },
+  "mitarbeiter-kraftstoff-korrigieren": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Korrigieren » d'une Anfrage encore ouverte du Mitarbeiter — src/modules/maB3/TankNachtraeglich.jsx:123 (composant TankMaAktionen, rendu par l'ecran « Tanken » du Mitarbeiter, maB3/TankMa.jsx, derriere l'interrupteur AUS kraftstoff:ma_nachtraeglich), sans aucun attribut d'ancre : il ne porte que `data-a=\"tkKorrigieren\"`. Geste T04 v2 (M1.ba-12, train 37), ne apres le Drehbuch ; le nom vient des ancres proposees dans le bloc FAKTEN « maNachtraeglichRepository.anfrageKorrigieren » de scripts/v10/lauf4/kontrollen.mjs. Pose a faire : `data-anker=\"mitarbeiter-kraftstoff-korrigieren\"` sur ce bouton.",
+   "poser": {
+    "datei": "src/modules/maB3/TankNachtraeglich.jsx",
+    "komponente": "TankMaAktionen",
+    "von": 123,
+    "quoi": "le bouton « Korrigieren » d'une Anfrage encore ouverte du Mitarbeiter"
+   },
+   "vocabulaire": "fiche"
+  },
+  "mitarbeiter-kraftstoff-zurueckziehen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Zurückziehen » d'une Anfrage encore ouverte du Mitarbeiter (le motif est demandé par frage()) — src/modules/maB3/TankNachtraeglich.jsx:124 (composant TankMaAktionen, rendu par l'ecran « Tanken » du Mitarbeiter, maB3/TankMa.jsx, derriere l'interrupteur AUS kraftstoff:ma_nachtraeglich), sans aucun attribut d'ancre : il ne porte que `data-a=\"tkZurueckziehen\"`. Geste T04 v2 (M1.ba-12, train 37), ne apres le Drehbuch ; le nom vient des ancres proposees dans le bloc FAKTEN « maNachtraeglichRepository.anfrageZurueckziehen » de scripts/v10/lauf4/kontrollen.mjs. Pose a faire : `data-anker=\"mitarbeiter-kraftstoff-zurueckziehen\"` sur ce bouton.",
+   "poser": {
+    "datei": "src/modules/maB3/TankNachtraeglich.jsx",
+    "komponente": "TankMaAktionen",
+    "von": 124,
+    "quoi": "le bouton « Zurückziehen » d'une Anfrage encore ouverte du Mitarbeiter (le motif est demandé par frage())"
+   },
+   "vocabulaire": "fiche"
+  },
+  "mitarbeiter-kraftstoff-beleg-verloren": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Beleg verloren » d'une Anfrage payée dont le Tankbeleg manque (le motif est demandé par frage()) — src/modules/maB3/TankNachtraeglich.jsx:125 (composant TankMaAktionen, rendu par l'ecran « Tanken » du Mitarbeiter, maB3/TankMa.jsx, derriere l'interrupteur AUS kraftstoff:ma_nachtraeglich), sans aucun attribut d'ancre : il ne porte que `data-a=\"tkBelegVerloren\"`. Geste T04 v2 (M1.ba-12, train 37), ne apres le Drehbuch ; le nom vient des ancres proposees dans le bloc FAKTEN « maNachtraeglichRepository.belegVerlustMelden » de scripts/v10/lauf4/kontrollen.mjs. Pose a faire : `data-anker=\"mitarbeiter-kraftstoff-beleg-verloren\"` sur ce bouton.",
+   "poser": {
+    "datei": "src/modules/maB3/TankNachtraeglich.jsx",
+    "komponente": "TankMaAktionen",
+    "von": 125,
+    "quoi": "le bouton « Beleg verloren » d'une Anfrage payée dont le Tankbeleg manque (le motif est demandé par frage())"
+   },
+   "vocabulaire": "fiche"
   }
  },
  "ce_qui_reste": {

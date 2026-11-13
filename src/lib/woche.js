@@ -108,7 +108,7 @@ export function normFeld(feld,wert){
 export function gleicherFingerprint(a,b){
   const A=String(a??"").split("|"),B=String(b??"").split("|");
   const gleich=(i,feld)=>normFeld(feld,A[i])===normFeld(feld,B[i]);
-  if(!(gleich(0,"d")&&gleich(2,"b")&&gleich(3,"t")))return false; // 22.10.2026, ordre de Wilfrid (15 h 12, famille clause 553) : l'Uhrzeit (champ u, index 1) ne périme plus une confirmation — l'empreinte stockée la garde, la comparaison l'ignore.
+  if(!(gleich(0,"d")&&gleich(2,"b")&&gleich(3,"t")))return false; // 22.10.2026, ordre de Proprietaire (15 h 12, famille clause 553) : l'Uhrzeit (champ u, index 1) ne périme plus une confirmation — l'empreinte stockée la garde, la comparaison l'ignore.
   if(A.length<5||B.length<5)return true; // fonction inconnue d'un côté
   return gleich(4,"f");}
 const NICHT_BESTAETIGT={zaehlt:false,lohn:false,zuschl:false,fuel:false,pending:false,label:"Nicht bestätigt"};
@@ -211,7 +211,7 @@ export const STATUS=["","Erfolgreich","Ausfallschicht bezahlt","Ausfallschicht u
 //  s'affichait « Offen », impossible à distinguer d'un chantier sans statut.
 //  Constaté sur Homburg (Saar), annulé dans les données de démo depuis
 //  toujours. C'est le trou exact du n°116 (« storniert = storniert partout »),
-//  et la question de Wilfrid : « je ne sais pas d'où sort le statut geplant ? ».
+//  et la question de Proprietaire : « je ne sais pas d'où sort le statut geplant ? ».
 //
 //  La table vit désormais À CÔTÉ du catalogue : les deux ne peuvent plus
 //  diverger. Un statut vide n'a PAS de libellé — on n'affiche alors aucune
@@ -501,7 +501,7 @@ export function packWeek(w){return {tag:w&&w.tag,monday:revDate(w&&w.monday)?.to
       const bx=istAtws(m)?boxenZahl(m.boxen):null;
       // n°109 : l'UNITÉ (index 8) — les index 5-7 sont posés dès qu'un
       // champ au-delà existe, pour que la position reste stable.
-      //  16.10.2026, ordre de Wilfrid : index 10 = `regel` — « le einsatzleiter
+      //  16.10.2026, ordre de Proprietaire : index 10 = `regel` — « le einsatzleiter
       //  doit pouvoir dire que c'est le meme materiel qui laufen sur le reste
       //  du chantier ou pas ». SEUL « taeglich » s'ecrit : l'absence EST la
       //  regle du concept (Vorhaltung, le sejour), et une semaine ancienne
@@ -1132,7 +1132,7 @@ export function ruheVerstoesse(data,fromD,toD){
   allEinsaetze(data).forEach(e=>{if(!geplanteSchicht(e)||!e.monday)return;
     const d=dayDate(e.monday,e.tag);if(!d)return;
     const a=parseHM(e.von||""),b=parseHM(e.bis||"");if(a==null||b==null)return;
-    // 02.09.2026 — décision de Wilfrid, les 245 : LE JOUR SUIVANT SE CALCULE
+    // 02.09.2026 — décision de Proprietaire, les 245 : LE JOUR SUIVANT SE CALCULE
     // AVEC L'AUTORITÉ DES DATES (dayDate), JAMAIS 86 400 000 ms FIXES. Ce qui
     // est remplacé : le passage au lendemain écrit en millisecondes, l.595.
     // Une nuit de changement d'heure dure 23 ou 25 heures : l'ajout fixe
@@ -1248,7 +1248,7 @@ export const isAbsent=(abs,name,date)=>date?(abs.get(absKey(name,date))||absNorm
 /** L'équipe d'un jour a-t-elle un Sakra RÉELLEMENT présent ?
  *  `abs` : la map des absences ; `datum` : le jour concerné (Date|null).
  *
- *  DÉCISION 12.08 (Wilfrid) : « **un BÜP ne peut pas remplacer un Sakra** ».
+ *  DÉCISION 12.08 (Proprietaire) : « **un BÜP ne peut pas remplacer un Sakra** ».
  *  On lit donc `isSakraFn` — codes 150 / 175 — et surtout PAS `traegtLn`, qui
  *  englobe les BÜP 325/350. Les deux notions se ressemblent et ne sont pas la
  *  même : le n°94 a établi que le BÜP PORTE le Leistungsnachweis comme le
@@ -1309,7 +1309,7 @@ export function teamHatSakra(team,d,{abs=null,datum=null}={}){
 //  `clean` des deux côtés — donc SENSIBLE À LA CASSE. Une majuscule
 //  différente tapée au plan continue d'effacer l'homme ici. Élargir à la
 //  casse inventerait une règle métier — c'est la question `Q15` ouverte à
-//  Wilfrid (`modules/kraftstoff/hooks.js` l. 167 y répond déjà autrement),
+//  Proprietaire (`modules/kraftstoff/hooks.js` l. 167 y répond déjà autrement),
 //  et elle ne se tranche pas ici.
 // ============================================================
 export function nextShifts(data,name,now=new Date(),mitAbgesagten=false){
@@ -1341,7 +1341,7 @@ export function buildICS(name,data,hinweise){
   items.forEach((e)=>{const[von,bis]=splitUhrzeit(e.uhrzeit);const s=new Date(e.start);
     const en=new Date(s);const ab=von?null:abZeit(e.uhrzeit),tb=parseHM(bis||"16:00"),tv=parseHM(von||"07:00");
     if(ab)en.setMinutes(en.getMinutes()+540);else{en.setHours(Math.floor(tb/60),tb%60,0,0);if(tb<=tv%1440)en.setDate(en.getDate()+1);}   // audit 11.11 (mod-lib M1/M2) : « ab HH:MM » garde les 9 h du défaut depuis SON heure ; « 24:00-06:00 » ne finit plus un jour trop tard
-    const hw=(hinweise||{})[`${e.wi}_${e.block}`]||"";
+    const hw=hinweisFuer(hinweise,{tag:((data&&data.weeks&&data.weeks[e.wi])||{}).tag,wi:e.wi,bi:e.block});   // L-REFUS-7 · A#5/X5 : clé stable `tag|bi`, repli `wi_bi`
     // n°270 · 2e occurrence de la meme famille que planNachricht : le fichier
     // calendrier est l autre document qui dit au salarie « sois la ». Il naissait
     // de `nextShifts` -> `geplanteSchicht` -> `wirk.zaehlt`, donc VRAI pour un
@@ -1374,3 +1374,28 @@ export function buildICSAltBereinigung(name,data){
   const items=nextShifts(data,name,new Date(0),true);let ics="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Josan-Bahnbetrieb//Einsatzplanung//DE\r\n";
   items.forEach((e,i)=>{ics+=`BEGIN:VEVENT\r\nUID:josan-${slug(name)}-${i}@josan\r\nDTSTAMP:${icsStamp(new Date())}\r\nDTSTART:${icsStamp(new Date(e.start))}\r\nSTATUS:CANCELLED\r\nSUMMARY:Alter Eintrag (ersetzt)\r\nEND:VEVENT\r\n`;});
   return ics+"END:VCALENDAR\r\n";}
+
+// ------------------------------------------------------------
+//  L-REFUS-7 · A#5/X5 (12.11.2026) — LA NOTE DE KASTEN GLISSAIT DE SEMAINE.
+//  Les Hinweise étaient rangés sous `${wi}_${bi}` : `wi` est le RANG de la
+//  semaine dans la liste. Ajouter, copier ou supprimer une semaine décale les
+//  rangs, et la note passait sur la semaine voisine (WhatsApp, ICS, Kaskade).
+//  Clé stable : `${week.tag}|${bi}` (même forme que les clés de Kasten).
+//  Lecture : la clé stable d'abord ; si elle n'existe pas, l'ancienne `wi_bi`
+//  (données déjà stockées). Rien n'est effacé.
+// ------------------------------------------------------------
+const hinweisTag=(tag)=>String(tag==null?"":tag).trim();
+export function hinweisSchluessel(tag,bi){const t=hinweisTag(tag);return t?`${t}|${bi}`:null;}
+export function hinweisFuer(hinweise,{tag,wi,bi}={}){
+  const h=hinweise&&typeof hinweise==="object"?hinweise:{};const s=hinweisSchluessel(tag,bi);
+  if(s&&Object.prototype.hasOwnProperty.call(h,s))return h[s]==null?"":h[s];
+  if(wi!=null&&wi>=0){const a=h[`${wi}_${bi}`];if(a!=null)return a;}
+  return "";}
+/** Ajoute la clé stable de chaque ancienne clé `wi_bi`, lue dans l'ordre ACTUEL
+ *  des semaines. À passer avant tout geste qui décale les rangs. Les anciennes
+ *  clés restent (rien n'est effacé) ; une clé stable déjà posée n'est pas écrasée. */
+export function hinweiseStabilisieren(hinweise,weeks){
+  const h=hinweise&&typeof hinweise==="object"?hinweise:{};const out={...h};const w=Array.isArray(weeks)?weeks:[];
+  for(const [k,v] of Object.entries(h)){const m=/^(\d+)_(\d+)$/.exec(k);if(!m)continue;
+    const s=hinweisSchluessel((w[+m[1]]||{}).tag,+m[2]);if(s&&!Object.prototype.hasOwnProperty.call(out,s))out[s]=v;}
+  return out;}

@@ -4,6 +4,7 @@
 // cohérent avec les Anfragen Kraftstoff, et intégration : le Stepper ④ /
 // Leitstand lisent la MÊME liste via kraftstoffRepository.fahrzeuge().
 import { describe, it, expect, beforeEach } from "vitest";
+import { berlinTag } from "../../../lib/dates.js";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { fuhrparkRepository, fuhrparkBackend, seedeDemoFuhrpark, FUHRPARK_KEY } from "../repository.js";
 import { kraftstoffRepository } from "../../kraftstoff/repository.js";
@@ -35,7 +36,7 @@ describe("speichern — ajout & édition", () => {
     await expect(fuhrparkRepository.speichern({ kennzeichen: "gg-js  42", typ: "bus" }))
       .rejects.toThrow(/bereits vergeben/);
     // édition de soi-même : ok, et la Zuordnung existante est conservée
-    // P1-033 (décision Wilfrid 07.08) : la Zuordnung exige un permis
+    // P1-033 (décision Proprietaire 07.08) : la Zuordnung exige un permis
     // valable — les fixtures le posent, comme la vraie Verwaltung le ferait.
     await fuhrparkRepository.fuehrerscheinSetzen("m1", { nummer: "B-" + String("m1"), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnen({ fahrzeugId: f.id, mitarbeiterId: "m1", mitarbeiterName: "M1" });
@@ -110,7 +111,7 @@ describe("zuordnungPeriode — Zuordnung par période précise (Wortlaut §126)"
     await fuhrparkRepository.fuehrerscheinSetzen("m1", { nummer: "B-" + String("m1"), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnen({ fahrzeugId: f.id, mitarbeiterId: "m1", mitarbeiterName: "M1" });
     await fuhrparkRepository.fuehrerscheinSetzen("m2", { nummer: "B-" + String("m2"), klassen: "B", gueltigBis: "2030-12-31" });
-    await fuhrparkRepository.zuordnungPeriodeSpeichern({ fahrzeugId: f.id, mitarbeiterId: "m2", mitarbeiterName: "M2", von: new Date().toISOString().slice(0, 10), bis: null });
+    await fuhrparkRepository.zuordnungPeriodeSpeichern({ fahrzeugId: f.id, mitarbeiterId: "m2", mitarbeiterName: "M2", von: berlinTag(new Date()), bis: null });  // jour de Berlin, comme `zuordnen` (bancs datés, A.q-waechter)
     const u = await fuhrparkRepository.uebersicht();
     expect(u.fahrzeuge[0].mitarbeiterId).toBe("m2");        // nouveau courant
     expect(u.zuordnungen.filter((z) => !z.bis)).toHaveLength(1);

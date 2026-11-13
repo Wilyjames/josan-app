@@ -39,6 +39,7 @@ export function gehaltMaskieren(e, drole, lohnsatz = lohnsatzMaskeAn()) {   // n
   if (lohnsatz) {   // n° 26 (11.11.2026) : les taux horaires PAR PERSONNE — derrière l'interrupteur, AUS par défaut
     if (STUNDENSATZ_AKTIONEN.includes(e.aktion)) return { ...satzOhneBetrag(e), ...(Array.isArray(e.korrigiertDurch) ? { korrigiertDurch: e.korrigiertDurch.map((k) => (k && typeof k === "object" ? satzOhneBetrag(k) : k)) } : {}) };
     if (korrigiertStundensatz(e)) return satzOhneBetrag(e);
+    if (e.aktion === "mitarbeiter_entfernt" && istObjekt(e.details) && e.details.stundenlohn != null) return { ...e, details: { ...e.details, stundenlohn: "—" } };   // audit 12.11 FAUTE-lohn-03 : le retrait d'un MA (StammdatenSchirm.jsx) recopie son Stundenlohn — le reste de l'entrée reste lisible
   }
   return e;
 }
@@ -77,7 +78,7 @@ function korrekturOhneBetrag(e) {
 }
 
 // ============================================================
-//  11.11.2026 · n° 26 (décision du coordinateur sur ordre de Wilfrid) — LES
+//  11.11.2026 · n° 26 (décision du coordinateur sur ordre de Proprietaire) — LES
 //  TAUX HORAIRES PAR PERSONNE SE TAISENT AUSSI, DERRIÈRE UN INTERRUPTEUR.
 //
 //  Le journal global (Teamleiter, QM…) montrait le Grundlohn, le fester

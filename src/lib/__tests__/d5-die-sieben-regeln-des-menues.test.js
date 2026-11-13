@@ -71,7 +71,7 @@ describe("D5 ① — le compteur vient de la file, et il dit ce qu'il n'a pas me
     expect(z.vollstaendig).toBe(true);
   });
 
-  // 01.10.2026 · Wilfrid, en production : le « — » restait allumé en permanence
+  // 01.10.2026 · Proprietaire, en production : le « — » restait allumé en permanence
   // sur huit menus que la barre ne mesure pas, et noyait les vrais chiffres.
   // L'inconnu n'a plus de pastille ; il n'écrit JAMAIS « 0 » pour autant, et
   // son infobulle (`zaehlerWort`, App.jsx) garde « Nicht gemessen ».

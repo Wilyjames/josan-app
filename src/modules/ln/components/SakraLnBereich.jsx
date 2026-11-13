@@ -9,13 +9,13 @@
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { dateLabel, DAYS_S } from "../../../lib/dates.js";
-// 23.10.2026 · Wortlaut de Wilfrid — « tout ce qui est upload dans l app doit
+// 23.10.2026 · Wortlaut de Proprietaire — « tout ce qui est upload dans l app doit
 // pouvoir etre visible etreouvrable..lorsquon clik dessus ». Le clic sur un
 // Nachweis deja depose TELECHARGEAIT en silence : le Sakra ne revoyait jamais
 // la piece qu il avait envoyee. Le geste est celui de la maison, une fois.
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
-// 23.10.2026 · Wortlaut de Wilfrid — « uniquement et exclusivement en pdf ».
+// 23.10.2026 · Wortlaut de Proprietaire — « uniquement et exclusivement en pdf ».
 // L'autorite du format est unique ; cet ecran ne recopie pas la regle.
 import { PDF_ACCEPT, nurPdfPruefen } from "../../../lib/dokument/nurPdf.js";
 // n°310 (famille (ii), Wortlaut 162) : le mot du verrou vient de son
@@ -28,7 +28,7 @@ import { eingabeBeginnt } from "../../pwa/neue-version.js";
 import { LN_STATUS_META, sakraZeitraum, LN_EINHEIT_REGEL } from "../logic.js";
 import { useSakraLn } from "../hooks.js"; import { lnLohnWirkungText } from "../lnMonatSperre.js";
 import SakraKanal from "./SakraKanal.jsx"; import { sakraLnGruppen, sakraLnGruppenTitel } from "../sakraLnGruppen.js";   // AUD-D08-418 (05.11.2026) : les cartes se rangent par période
-import DatumFeld from "../../../components/DatumFeld.jsx";
+import DatumFeld from "../../../components/DatumFeld.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { LN_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 //  `nurLesen` (n°303 · Wortlaut 162) — le bilan, les réclamations et les
 //  Nachweise déjà déposés restent LUS et ouvrables ; déposer, remplacer ou
@@ -170,7 +170,7 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
       <div className="kf-liste">
         {laedt && <div className="hint">{tt("Wird geladen …")}</div>}
         {!laedt && !eintraege.length &&
-          <div className="empty">{tt("Für dich als Sakra sind aktuell keine Schichten mit Leistungsnachweis geplant.")}</div>}
+          <LeerOderFehlerSchalter quelle={LN_KEY}><div className="empty">{tt("Für dich als Sakra sind aktuell keine Schichten mit Leistungsnachweis geplant.")}</div></LeerOderFehlerSchalter>}
 
         {sakraLnGruppen(eintraege).map((g) => <section key={g.key} className="kf-gruppe" data-anker="ln-sakra.periode"><div className="kf-gruppe-h fns"><b>🛠 {g.baustelle || tt("Schicht")}</b> · {sakraLnGruppenTitel(g)} · {g.eintraege.length} {tt(g.eintraege.length === 1 ? "Schicht" : "Schichten")}{g.offen ? ` · ${g.offen} ${tt("offen")}` : ""}</div>{g.eintraege.map((e) => {   // AUD-D08-418 (05.11.2026) : un Nachweis je Baustelle und Zeitraum — le groupe dit la période, chaque carte garde son geste
           const meta = LN_STATUS_META[e.status] || LN_STATUS_META.angefordert;
@@ -246,7 +246,7 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
         })}</section>)}
       </div>
 
-      {/* 07.11 « ln-nur-bestaetigt » (Wilfrid, Team v27 / MA-App v9) : un LN seulement pour une Schicht gearbeitet
+      {/* 07.11 « ln-nur-bestaetigt » (Proprietaire, Team v27 / MA-App v9) : un LN seulement pour une Schicht gearbeitet
           ET bestätigt. Les autres se DISENT, avec leur raison — jamais un bouton qui échoue. */}
       {!laedt && nichtMoeglich.length > 0 &&
         <section className="kf-gruppe" data-anker="ln-sakra.nicht-moeglich">

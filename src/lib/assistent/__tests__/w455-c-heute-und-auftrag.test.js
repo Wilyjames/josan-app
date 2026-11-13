@@ -9,7 +9,7 @@
 //     un ordre préparé, ou nomme ce qui lui manque ;
 //   ③ BOUT À BOUT : « Plane … » écrit la cellule par la porte, puis « Mach das
 //     rückgängig » la remet telle qu'elle était, laisse sa trace et envoie le
-//     second message (réponse 10 de Wilfrid) ;
+//     second message (réponse 10 de Proprietaire) ;
 //   ④ un plan qui a bougé depuis n'est pas défait à l'aveugle.
 // ============================================================
 import { describe, it, expect } from "vitest";
@@ -91,7 +91,7 @@ function hoste({ bestaetigt = true } = {}) {
   const tueren = { planSchreiben: planSchreibenTuer(h), planZuruecknehmen: planZuruecknehmenTuer(h), logEreignis: h.logEreignis };
   return { w, z, tueren };
 }
-const AKTEUR = { name: "Wilfrid Nya", rolle: "master" };
+const AKTEUR = { name: "Proprietaire", rolle: "master" };
 
 describe("③ bout à bout : l'ordre, puis son retour en arrière", () => {
   it("écrit, puis remet la cellule, trace le retour et prévient la personne", async () => {
@@ -108,7 +108,7 @@ describe("③ bout à bout : l'ordre, puis son retour en arrière", () => {
     expect(w.blocks[0].pers[0].perDay[1].gemeldet).toBe("");
     expect(w.blocks[0].pers[0].perDay[1].maId).toBe("");
     const spur = z.log.find((e) => e.aktion === "schicht_entfernt");
-    expect(spur.details).toMatchObject({ rueckgaengig: true, freigegebenVon: "Wilfrid Nya", ueber: "assistent" });
+    expect(spur.details).toMatchObject({ rueckgaengig: true, freigegebenVon: "Proprietaire", ueber: "assistent" });
     //  AUDIT-2 S1 : l'aller se tait (planification silencieuse) ; S4 : le retour
     //  ne parle qu'à qui avait confirmé, avec un id stable.
     expect(z.sende.map((n) => n.typ)).toEqual(["schicht_entfernt"]);

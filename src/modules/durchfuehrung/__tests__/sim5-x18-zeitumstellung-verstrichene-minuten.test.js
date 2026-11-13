@@ -2,7 +2,7 @@
 //  SIM5 · SOLL-X18-DST — LA NUIT DU CHANGEMENT D'HEURE SE COMPTE EN HEURES
 //  ÉCOULÉES, ET LE PLANNING COMPTAIT ENCORE À L'HORLOGE.
 //
-//  Décision de Wilfrid, 21.10.2026 au soir (CONSIGNES-SIM5.md §0 bis) :
+//  Décision de Proprietaire, 21.10.2026 au soir (CONSIGNES-SIM5.md §0 bis) :
 //  « Tranche en heures écoulées : la nuit du 25.10 compte le temps réellement
 //  écoulé (la nuit fait 9 h de présence réelle), pour le repos et la paie. »
 //

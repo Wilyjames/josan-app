@@ -1,6 +1,6 @@
 // ============================================================
 //  11.11.2026 · RÉCAPITULATIF DE LA SEMAINE — MATERIAL (HOTFIX-FLOTTE,
-//  complément 2 de Wilfrid 12:15Z, point 4 ; bus …M2-A-o6ki).
+//  complément 2 de Proprietaire 12:15Z, point 4 ; bus …M2-A-o6ki).
 //  « Par semaine : matériel sorti, rendu, manquant, loué (Mietmaterial) et
 //  coût, par Baustelle. Pour la semaine suivante : le besoin anticipé si le
 //  plan le dit. »
@@ -37,6 +37,7 @@ import { clean } from "../../lib/format.js";
 import { csvFeld } from "../../lib/export/datev.js";
 import { materialWochenBericht, planBedarfJeArtikelBaustelle, mengeZahl } from "./logic.js";
 import { artikelFuerName, einheitFamilie, einheitWort } from "./materialName.js";
+import { einheitenWort } from "./verfolgungKpis.js";   // §17.18 : le MOT des écrans, une seule autorité
 import { mieteTag, mietTage, mieteMengeFaktor, nebenKosten, kaution, istArchiviert, mieteHeute, csvText, tageZwischen } from "./miete.js";
 import { mieteEndeLeser, mieteHinweiseVoll } from "./mieteEnde.js";
 
@@ -94,7 +95,7 @@ export function mieteKostenInTagen(m, tage, heute = mieteHeute()) {
  *  L'UNITÉ VOYAGE AVEC LA QUANTITÉ — audit JOSAN-P1-027 · n°109(b)
  *  (`logic.js:340`) : « chaque ligne de matériel porte son UNITÉ à côté de
  *  la Menge et s'affiche PARTOUT où la Menge se montre ». Et l'ordre de
- *  Wilfrid du 16.10 : « 60 Meter ATWS au plan s'abgleicht avec 60 + Meter » —
+ *  Proprietaire du 16.10 : « 60 Meter ATWS au plan s'abgleicht avec 60 + Meter » —
  *  un désaccord SE DIT, on ne choisit pas pour le lecteur.
  *
  *  MÊME RÈGLE QUE `radarPlan.planListeJeBaustelle`, le second lecteur du même
@@ -200,7 +201,7 @@ function verlustWert(posten, inventar) {
 export function materialWocheRecap({ inventar = [], bewegungen = [], miete = [], weeks = [],
   montag, heute = mieteHeute() } = {}) {
   const tage = wochenTage(montag);
-  const leer = { montag: "", bis: "", zeilen: [], summe: { ausgegeben: 0, zurueck: 0, verloren: 0, nochDraussen: 0, mieten: 0, mietKosten: 0, kaution: 0, transferEin: 0, transferAus: 0, verlustWertCt: 0 },
+  const leer = { montag: "", bis: "", zeilen: [], summe: { ausgegeben: 0, zurueck: 0, verloren: 0, nochDraussen: 0, mieten: 0, mietKosten: 0, kaution: 0, transferEin: 0, transferAus: 0, verlustWertCt: 0, einheiten: EINHEITEN_LEER() },
     naechste: { montag: "", zeilen: [] }, mieteOhneBaustelle: 0 };
   if (!tage.length) return leer;
   const satz = new Set(tage);
@@ -213,10 +214,16 @@ export function materialWocheRecap({ inventar = [], bewegungen = [], miete = [],
   const bisEnde = (bewegungen || []).filter((b) => { const t = tagVon(b); return t && t <= bis; });
   const je = {};
   const hole = (bs) => je[bs] || (je[bs] = { baustelle: bs, ausgegeben: 0, zurueck: 0, verloren: 0, offen: 0, nochDraussen: 0,
-    transferEin: 0, transferAus: 0, mieten: 0, mietKosten: 0, kaution: 0, verlustWertCt: 0, posten: [], planNaechste: null });
+    transferEin: 0, transferAus: 0, mieten: 0, mietKosten: 0, kaution: 0, verlustWertCt: 0, posten: [], planNaechste: null,
+    einheiten: EINHEITEN_LEER() });   // §17.18 : ce que chaque unité vaut pour elle
   for (const z of materialWochenBericht(inventar, derWoche)) Object.assign(hole(bsName(z.baustelle)), z,
     { baustelle: bsName(z.baustelle), verlustWertCt: verlustWert(z.posten, inventar) });
-  for (const z of materialWochenBericht(inventar, bisEnde)) hole(bsName(z.baustelle)).nochDraussen = z.offen;
+  for (const z of materialWochenBericht(inventar, bisEnde)) {
+    const g = hole(bsName(z.baustelle));
+    g.nochDraussen = z.offen;
+    // §17.18 : « encore dehors » se dit par unité, comme la colonne du Bericht.
+    g.einheiten = { ...EINHEITEN_LEER(), ...(g.einheiten || {}), nochDraussen: (z.einheiten && z.einheiten.offen) || [] };
+  }
   for (const b of derWoche) {
     if (b.quelle !== "transfer") continue;
     const g = hole(bsName(b.baustelle));
@@ -246,6 +253,9 @@ export function materialWocheRecap({ inventar = [], bewegungen = [], miete = [],
     transferEin: rund(s.transferEin + z.transferEin), transferAus: rund(s.transferAus + z.transferAus),
     mieten: s.mieten + z.mieten, mietKosten: rund(s.mietKosten + z.mietKosten), kaution: rund(s.kaution + z.kaution),
     verlustWertCt: (s.verlustWertCt || 0) + (z.verlustWertCt || 0),
+    // §17.18 : la somme des unités se fait PAR FAMILLE — jamais un nombre de plus.
+    einheiten: Object.fromEntries(["ausgegeben", "zurueck", "verloren", "offen", "nochDraussen"]
+      .map((f) => [f, einheitenSumme([(s.einheiten || {})[f] || [], (z.einheiten || {})[f] || []])])),
   }), leer.summe);
   return { montag: tage[0], bis, zeilen, summe, naechste: { montag: naechsteMontag, zeilen: plan }, mieteOhneBaustelle };
 }
@@ -292,7 +302,11 @@ export function materialWocheTrend({ inventar = [], bewegungen = [], miete = [],
   return montage.map((mo) => {
     const r = materialWocheRecap({ inventar, bewegungen, miete, weeks, montag: mo, heute });
     const zeile = { montag: mo, bis: r.bis, summe: r.summe, baustellen: r.zeilen.filter((z) => !zeileLeer(z)).length,
-      ecart: vorher ? Object.fromEntries(felder.map((f) => [f, rund(r.summe[f] - vorher[f])])) : null };
+      ecart: vorher ? Object.fromEntries(felder.map((f) => [f, rund(r.summe[f] - vorher[f])])) : null,
+      // §17.18 : l'écart d'une somme mélangée ne veut rien dire — celui-ci se
+      // fait famille par famille, et l'écran ne montre que celui-là.
+      einheitenEcart: vorher ? Object.fromEntries(["ausgegeben", "zurueck", "verloren", "nochDraussen"]
+        .map((f) => [f, einheitenEcart((r.summe.einheiten || {})[f] || [], (vorher.einheiten || {})[f] || [])])) : null };
     vorher = r.summe;
     return zeile;
   });
@@ -330,13 +344,23 @@ export function materialWocheAnomalien({ inventar = [], bewegungen = [], miete =
   const out = [];
   for (const z of r.zeilen) {
     const alt = vorJe.get(z.baustelle);
-    if (z.nochDraussen >= grenzeDraussen && alt && z.nochDraussen > alt.nochDraussen) {
+    // §17.18 — LA COMPARAISON SE FAIT PAR FAMILLE D'UNITÉ. Sur des sommes
+    // mélangées elle est fausse dans les deux sens : 50 Meter la semaine
+    // dernière, cette semaine 20 Stück + 20 Meter → 40 < 50, aucune alerte,
+    // alors que les pièces sont passées de 0 à 20. On compare donc ce qui se
+    // compare, et l'anomalie PORTE les familles qui ont grandi.
+    const ecartJe = alt ? einheitenEcart((z.einheiten || {}).nochDraussen || [], (alt.einheiten || {}).nochDraussen || []) : [];
+    const gewachsen = ecartJe.filter((e) => e.zuwachs > 0 && e.menge >= grenzeDraussen);
+    if (alt && gewachsen.length) {
       out.push({ art: WOCHE_ANOMALIE.DRAUSSEN_WAECHST, baustelle: z.baustelle,
-        nochDraussen: z.nochDraussen, vorher: alt.nochDraussen, zuwachs: rund(z.nochDraussen - alt.nochDraussen) });
+        nochDraussen: z.nochDraussen, vorher: alt.nochDraussen, zuwachs: rund(z.nochDraussen - alt.nochDraussen),
+        gewachsen, nochDraussenJeEinheit: (z.einheiten || {}).nochDraussen || [] });
     }
-    if (z.verloren >= grenzeVerlust) out.push({ art: WOCHE_ANOMALIE.VERLUST_HAEUFT, baustelle: z.baustelle, verloren: z.verloren });
+    if (z.verloren >= grenzeVerlust) out.push({ art: WOCHE_ANOMALIE.VERLUST_HAEUFT, baustelle: z.baustelle,
+      verloren: z.verloren, verlorenJeEinheit: (z.einheiten || {}).verloren || [] });
     if (z.ausgegeben > 0 && z.planNaechste === null && !z.zurueck) {
-      out.push({ art: WOCHE_ANOMALIE.AUSGANG_OHNE_PLAN, baustelle: z.baustelle, ausgegeben: z.ausgegeben });
+      out.push({ art: WOCHE_ANOMALIE.AUSGANG_OHNE_PLAN, baustelle: z.baustelle,
+        ausgegeben: z.ausgegeben, ausgegebenJeEinheit: (z.einheiten || {}).ausgegeben || [] });
     }
   }
   // Une sortie VIEILLE que rien n'a rendue : on regarde les mouvements eux-mêmes,
@@ -381,19 +405,95 @@ export function materialWocheCsv(recap, { geld = true } = {}) {
   const r = recap || { zeilen: [], summe: {}, montag: "", bis: "" };
   const deZahl = (n) => String(Number(n) || 0).replace(".", ",");
   const geldFeld = (n) => (geld ? deZahl(n) : "");
+  // §17.18 : les colonnes de nombres restent OÙ ELLES SONT (un lecteur de CSV
+  // compte les colonnes) ; quatre colonnes de TEXTE arrivent à la fin et disent
+  // ce que chaque unité vaut pour elle. `einheitenWort` est le mot des écrans :
+  // une seule autorité pour la forme, ici comme là-bas.
   const kopf = ["Woche ab", "Woche bis", "Baustelle", "ausgegeben", "zurückgegeben", "Verlust", "Wert des Verlusts", "noch draußen",
     "davon Transfer an", "davon Transfer ab", "gemietete Positionen", "Mietkosten der Woche", "Kaution",
-    "Plan nächste Woche: Positionen", "Plan nächste Woche: Menge"];
+    "Plan nächste Woche: Positionen", "Plan nächste Woche: Menge",
+    "ausgegeben je Einheit", "zurückgegeben je Einheit", "Verlust je Einheit", "noch draußen je Einheit"];
+  const jeEinheit = (x) => ["ausgegeben", "zurueck", "verloren", "nochDraussen"]
+    .map((f) => csvFeld(einheitenWort(((x && x.einheiten) || {})[f] || [])));
   const zeilen = [kopf.map((f) => csvFeld(f)).join(";")];
   for (const z of r.zeilen || []) {
     zeilen.push([csvFeld(r.montag), csvFeld(r.bis), csvFeld(csvText(z.baustelle)),
-      deZahl(z.ausgegeben), deZahl(z.zurueck), deZahl(z.verloren), geldFeld(rund((z.verlustWertCt || 0) / 100)), deZahl(z.nochDraussen),
+      deZahl(z.ausgegeben), deZahl(z.zurueck), deZahl(z.verloren), deZahl(rund((z.verlustWertCt || 0) / 100)), deZahl(z.nochDraussen),
       deZahl(z.transferEin), deZahl(z.transferAus), String(z.mieten || 0), geldFeld(z.mietKosten), geldFeld(z.kaution),
-      String((z.planNaechste && z.planNaechste.positionen) || 0), deZahl(z.planNaechste ? z.planNaechste.menge : 0)].join(";"));
+      String((z.planNaechste && z.planNaechste.positionen) || 0), deZahl(z.planNaechste ? z.planNaechste.menge : 0),
+      ...jeEinheit(z)].join(";"));
   }
   const s = r.summe || {};
   zeilen.push([csvFeld(r.montag), csvFeld(r.bis), csvFeld("SUMME"),
-    deZahl(s.ausgegeben), deZahl(s.zurueck), deZahl(s.verloren), geldFeld(rund((s.verlustWertCt || 0) / 100)), deZahl(s.nochDraussen),
-    deZahl(s.transferEin), deZahl(s.transferAus), String(s.mieten || 0), geldFeld(s.mietKosten), geldFeld(s.kaution), "", ""].join(";"));
+    deZahl(s.ausgegeben), deZahl(s.zurueck), deZahl(s.verloren), deZahl(rund((s.verlustWertCt || 0) / 100)), deZahl(s.nochDraussen),
+    deZahl(s.transferEin), deZahl(s.transferAus), String(s.mieten || 0), geldFeld(s.mietKosten), geldFeld(s.kaution), "", "",
+    ...jeEinheit(s)].join(";"));
   return zeilen.join("\r\n");
 }
+
+// ============================================================
+//  11.11.2026 · REVUE c-material §17.18 — CE RÉCAPITULATIF EST LE MIEN
+//  (§15), ET IL PORTAIT LA MÊME FAUTE QUE LES ÉCRANS QUE JE VENAIS DE
+//  CORRIGER : BUGS-947 · S169-4/6, « des unités mélangées ne font pas un
+//  nombre ».
+//
+//  `materialWochenBericht` additionne les quantités de TOUS les articles
+//  d'un chantier ; ce rapport-ci les additionne ENCORE, sur tous les
+//  chantiers. « 70 ausgegeben » pouvait être 20 Kegel et 50 Meter de câble.
+//  Trois tuiles de tête, un tableau par chantier, un tableau de tendance et
+//  un CSV le présentaient comme un fait.
+//
+//  PIRE QU'UNE PRÉSENTATION : UNE COMPARAISON. L'anomalie « draussen_waechst »
+//  demandait `nochDraussen > celui de la semaine d'avant`. Sur des sommes
+//  mélangées, c'est faux dans les DEUX sens : 50 Meter la semaine dernière,
+//  cette semaine 20 Stück + 20 Meter → 40 < 50, aucune alerte, alors que les
+//  pièces sont passées de 0 à 20 ; et une baisse des mètres peut masquer une
+//  hausse des pièces. L'écart de la tendance avait le même défaut.
+//
+//  LA RÈGLE QUE JE TIENS : les sommes brutes RESTENT (le tri, les seuils, le
+//  CSV machine et les bancs les lisent) ; ce qui est PRÉSENTÉ et ce qui est
+//  COMPARÉ se fait par famille d'unité. Le juge est celui du module
+//  (`mengenJeEinheit`, logic.js) et le mot est celui des écrans
+//  (`einheitenWort`, verfolgungKpis.js) : une seule autorité pour chacun.
+// ============================================================
+
+/** Les parts d'unité de plusieurs lignes, fondues par FAMILLE d'unité.
+ *  Même forme et même ordre que `mengenJeEinheit` : [{ familie, einheit, menge }]. */
+export function einheitenSumme(listen = []) {
+  const je = new Map();
+  for (const l of listen || []) {
+    for (const x of l || []) {
+      if (!x || !x.einheit) continue;
+      const f = x.familie || x.einheit;
+      const v = je.get(f) || { familie: f, einheit: x.einheit, menge: 0 };
+      v.menge = rund(v.menge + (Number(x.menge) || 0));
+      je.set(f, v);
+    }
+  }
+  return [...je.values()].filter((v) => v.menge !== 0)
+    .sort((a, b) => b.menge - a.menge || String(a.einheit).localeCompare(String(b.einheit), "de"));
+}
+
+/** Ce qui a changé, FAMILLE PAR FAMILLE — la seule soustraction qui ait un sens.
+ *  Rend [{ familie, einheit, menge, vorher, zuwachs }] pour toute famille qui
+ *  apparaît dans l'une des deux semaines ; `zuwachs` peut être négatif. */
+export function einheitenEcart(jetzt = [], vorher = []) {
+  const v = new Map((vorher || []).filter((x) => x && x.einheit).map((x) => [x.familie || x.einheit, x]));
+  const out = [];
+  for (const x of (jetzt || []).filter((y) => y && y.einheit)) {
+    const f = x.familie || x.einheit;
+    const alt = v.get(f);
+    out.push({ familie: f, einheit: x.einheit, menge: Number(x.menge) || 0,
+      vorher: (alt && Number(alt.menge)) || 0, zuwachs: rund((Number(x.menge) || 0) - ((alt && Number(alt.menge)) || 0)) });
+    v.delete(f);
+  }
+  // ce qui a DISPARU : une famille qui était là et n'y est plus a baissé
+  for (const alt of v.values())
+    out.push({ familie: alt.familie || alt.einheit, einheit: alt.einheit, menge: 0,
+      vorher: Number(alt.menge) || 0, zuwachs: rund(-(Number(alt.menge) || 0)) });
+  return out.sort((a, b) => b.menge - a.menge || String(a.einheit).localeCompare(String(b.einheit), "de"));
+}
+
+/** Les quatre listes d'unités d'une ligne, vides par défaut : un appelant qui
+ *  lit `z.einheiten.nochDraussen` ne tombe jamais sur `undefined`. */
+export const EINHEITEN_LEER = () => ({ ausgegeben: [], zurueck: [], verloren: [], offen: [], nochDraussen: [] });

@@ -32,7 +32,7 @@ import { darfSchreiben } from "../../../lib/roles.js"; import { FG_NUR_LESEN, FG
 // graphies du même nombre dans un seul jeton). L'autorité du module vit dans
 // `FgStatistik.jsx` — une seule, jamais une copie par écran (format.js, n°286).
 import { zahl } from "./FgStatistik.jsx";
-import FgSzenarien from "./FgSzenarien.jsx";
+import FgSzenarien from "./FgSzenarien.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { FAHRG_VORSCHLAG_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 const STATUS_FARBE = { Vorschlag: "blue", "Bestätigt": "green", Abgelehnt: "red",
   "Änderung erforderlich": "amber", Problem: "red", Beendet: "slate" };
@@ -183,7 +183,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
     } catch (e) { toast && toast(e.message, "err"); }
   };
   const ablehnen = async (v) => {
-    const a = await frage({ titel: tt("Grund der Ablehnung? (Pflicht — bleibt dokumentiert)"),
+    const a = await frage({ gefahr: false, titel: tt("Grund der Ablehnung? (Pflicht — bleibt dokumentiert)"),
       eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Ablehnen") });
     if (!a || !a.ok) return;
     const grund = a.text;
@@ -303,7 +303,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                     {m.startQuelle === "unterkunft" ? " 🏠" : ""}</span>))}
               </div>
               {/* ============================================================
-                  05.09.2026 — DÉCISION n°12 DE WILFRID (S47) : « Depuis le
+                  05.09.2026 — DÉCISION n°12 DE PROPRIETAIRE (S47) : « Depuis le
                   départ réel du conducteur (95,6 km), détour compté ET
                   AFFICHÉ. »
 
@@ -349,7 +349,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
               <div className="uk-akt kf-lt-akt no-print">
                 {!darfIchSchreiben ? <span className="hint" data-testid="fg.nur-lesen">{tt(FG_NUR_LESEN)}</span> : bestForm && bestForm.vorschlagId === v.id
                   ? <>
-                    {/* 04.09.2026, règle (3) de Wilfrid · audit des champs,
+                    {/* 04.09.2026, règle (3) de Proprietaire · audit des champs,
                         territoire 3 : deux largeurs en px réinventées et un
                         placeholder qui servait d'étiquette — il disparaît dès
                         qu'on tape, et le champ ne dit plus ce qu'il est. Les
@@ -376,9 +376,9 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
             </div>))}
           {/* 05.09.2026, langue de design §7 : l'etat vide a une forme. */}
           {!tagesVorschlaege.length &&
-            <div className="empty fg-empty">
+            <LeerOderFehlerSchalter quelle={FAHRG_VORSCHLAG_KEY}><div className="empty fg-empty">
               <span className="empty-ic" aria-hidden="true">🎯</span>
-              {tt("Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden.")}</div>}
+              {tt("Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden.")}</div></LeerOderFehlerSchalter>}
 
           {/* §5 : personne n'est escamoté — la dernière analyse dit pourquoi. */}
           {analyseGiltFuer(letzteAnalyse, datum, gewaehlt) && (letzteAnalyse.adressePruefen.length > 0 || letzteAnalyse.alleine.length > 0
@@ -516,7 +516,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                     <button className="btn-ghost sm" data-geste="fahrer-wechseln"
                       title={tt("Fahrer wechseln — der Führerschein wird geprüft, alle werden informiert")}
                       onClick={async () => {
-                        const n = await frage({ titel: tt("Neuer Fahrer? (Name aus der Stammliste)"),
+                        const n = await frage({ gefahr: false, titel: tt("Neuer Fahrer? (Name aus der Stammliste)"),
                           eingabe: { label: tt("Fahrer"), vorgabe: (f.fahrer && f.fahrer.name) || "", pflicht: true },
                           okLabel: tt("Weiter") });
                         if (!n || !n.ok || !String(n.text).trim()) return;
@@ -578,12 +578,12 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                   {darfIchSchreiben && f.status === "Bestätigt" &&
                     <button className="btn-ghost sm" data-geste="treffpunkt-aendern" data-anker="fg.treffpunkt-aendern" title={tt("Treffpunkt / Abfahrt ändern — Beteiligte werden informiert")}
                       onClick={async () => {
-                        const t1 = await frage({ titel: tt("Neuer Treffpunkt?"),
+                        const t1 = await frage({ gefahr: false, titel: tt("Neuer Treffpunkt?"),
                           eingabe: { label: tt("Treffpunkt"), vorgabe: f.treffpunkt || "" },
                           okLabel: tt("Weiter") });
                         if (!t1 || !t1.ok) return;
                         const treff = t1.text;
-                        const t2 = await frage({ titel: tt("Neue Abfahrtszeit?"),
+                        const t2 = await frage({ gefahr: false, titel: tt("Neue Abfahrtszeit?"),
                           eingabe: { label: tt("Abfahrtszeit"), vorgabe: f.abfahrtZeit || f.uhrzeit || "" },
                           okLabel: tt("Ändern") });
                         if (!t2 || !t2.ok) return;
@@ -594,7 +594,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                       }}>✏ {tt("ändern")}</button>}
                   {darfIchSchreiben && f.status === "Bestätigt" &&
                     <button className="btn-ghost sm" data-geste="problem-melden" onClick={async () => {
-                      const a = await frage({ titel: tt("Was ist das Problem? (Pflicht)"),
+                      const a = await frage({ gefahr: false, titel: tt("Was ist das Problem? (Pflicht)"),
                         eingabe: { label: tt("Problem"), pflicht: true }, okLabel: tt("Melden") });
                       if (!a || !a.ok || !String(a.text).trim()) return;
                       const text = a.text;
@@ -613,7 +613,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                       } catch (e) { toast && toast(e.message, "err"); }
                     }}>⚠ {tt("Problem melden")}</button>}
                   {/* ============================================================
-                      04.09.2026, règle (1) de Wilfrid · audit A1-36 — LE SEUL
+                      04.09.2026, règle (1) de Proprietaire · audit A1-36 — LE SEUL
                       BOUTON MUET D'UNE RANGÉE OÙ TOUS LES AUTRES DEMANDENT.
 
                       Ses quatre voisins de ce même fichier (l.170, `mitGrund`)

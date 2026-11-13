@@ -15,8 +15,8 @@ import { useEffect, useRef, useState } from "react";
 import { tt } from "../i18n.js";
 import { rejeuRecul } from "../lib/rejeuRecul.js";   // LENTEUR 06.11 : le rejeu automatique recule quand le serveur ne répond plus
 import { C } from "../styles.js";
-import { ausstehendeSchreibungen, ausstandSenden, ausstandBeimStart, ausstandBestaetigen, ausstandVerwerfen, ausstehendeFremdeKonten, aufSchreiben, modus, teilAbgelehnteSchreibungen, teilErneutSenden, beiseiteGelegteSchreibungen, beiseiteGesehen } from "../lib/storage.js";
-import { MA_ANSICHT_SPERRWORT } from "../lib/roles.js"; import { dateiSichernUndBehalten, kollegenVersionBehalten, gestenMeldung, DATEI_FEHLER } from "../lib/ausstandDatei.js"; import { haltGrundSatz, haltZeile, haltGesten, schluesselText, kopierText } from "../lib/kollisionsText.js"; // 14.10.2026 : le bandeau dit POURQUOI une saisie attend (collision, refus) ; la session morte ne retient plus   // H2-bis tour 8 · MA-1 : ausstandDatei statique (un seul mode) — hors ligne, le module doit être là
+import { ausstehendeSchreibungen, ausstandSenden, ausstandBeimStart, ausstandBestaetigen, ausstandVerwerfen, ausstehendeFremdeKonten, aufSchreiben, modus, teilAbgelehnteSchreibungen, teilErneutSenden, beiseiteGelegteSchreibungen, beiseiteGesehen, ausstandServerBehalten } from "../lib/storage.js";
+import { MA_ANSICHT_SPERRWORT } from "../lib/roles.js"; import { OfflineSensibel } from "./OfflineSensibel.jsx"; import { istSensibelGeparkt } from "../lib/offlineSensibel.js"; import { dateiSichernUndBehalten, kollegenVersionBehalten, gestenMeldung, DATEI_FEHLER } from "../lib/ausstandDatei.js"; import { haltGrundSatz, haltZeile, haltGesten, schluesselText, kopierText } from "../lib/kollisionsText.js"; // 14.10.2026 : le bandeau dit POURQUOI une saisie attend (collision, refus) ; la session morte ne retient plus   // H2-bis tour 8 · MA-1 : ausstandDatei statique (un seul mode) — hors ligne, le module doit être là
 // 05.09.2026 · S33 bord (2) — la MÊME leçon que le n°166, un cran plus haut :
 // ce que la session précédente a laissé à moitié ne se rattrape que si
 // quelqu'un le rouvre. La file d'écritures a ce bandeau depuis le n°166 ; la
@@ -26,7 +26,7 @@ import { offeneKaskadenHinweise, kaskadeWiederaufnahmeVorschau, baustelleKaskade
 // les mêmes que le pied du tiroir (App.jsx, `WarteschlangeFuss`, S97).
 import { frage } from "../lib/frage.js"; import { schalterAn } from "../data/backendFlag.js";
 import { verlaufAkteur, aufAkteur } from "../lib/verlauf.js";
-import { quelleFehltListe, aufQuelleFehlt } from "../lib/kvEigen.js"; import { ohneProfil } from "../lib/leseFehlerProfil.js"; import { quelleFehltGeteilt, useRechteStand, akteurRollen } from "../lib/kvLeseRecht.js"; import { planAusGeraet, aufPlanAusGeraet, planRejeuOffen, aufPlanRejeuOffen, planRejeuErneut, planRejeuVerstanden } from "../data/repositories/planung.js";   // K4-NOTATION-BAU (ROT 6531963988)  +  K1-OFFLINE G35/G36 : la semaine montrée depuis l'appareil, la semaine rejouée que les tables n'ont pas prise
+import { quelleFehltListe, aufQuelleFehlt } from "../lib/kvEigen.js"; import { ohneProfil } from "../lib/leseFehlerProfil.js"; import "../lib/leseFehlerGnade.js"; import { quelleFehltGeteilt, useRechteStand, akteurRollen } from "../lib/kvLeseRecht.js"; import { planAusGeraet, aufPlanAusGeraet, planRejeuOffen, aufPlanRejeuOffen, planRejeuErneut, planRejeuVerstanden } from "../data/repositories/planung.js";   // K4-NOTATION-BAU (ROT 6531963988)  +  K1-OFFLINE G35/G36 : la semaine montrée depuis l'appareil, la semaine rejouée que les tables n'ont pas prise
 
 // 05.09 (a9-r06, ma-ansicht-serrure) : en VUE EMPRUNTÉE (la Disposition regarde
 // l'écran d'un Mitarbeiter, `viewAsMa`), aucune commande d'écriture n'est armée —
@@ -232,7 +232,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
       <span className="off-punkt" />
       <b>{tt("Quelle fehlt")}</b>
       <span>{quellenText(fehltGeteilt.lesefehler)} — {tt("die Daten konnten nicht gelesen werden. Angezeigtes kann unvollständig sein.")}</span>
-    </div>) : null; const sichtHinweis = fehltGeteilt.eingeschraenkt.length > 0 ? (<div className="off-leiste no-print" role="status" data-testid="sicht-hinweis" style={{ background: C.lineSoft }}><span className="off-punkt" /><b>{tt("Eingeschränkte Sicht")}</b><span>{quellenText(fehltGeteilt.eingeschraenkt)} — {tt("ohne Leserecht wird nur die Dispo-Sicht dieses Schlüssels gezeigt. Das ist kein Lesefehler.")}</span></div>) : null;   // K4-NOTATION-BAU (ROT 6531963988 B2) : die Projektion IST das Recht
+    </div>) : null; const sichtHinweis = fehltGeteilt.eingeschraenkt.length > 0 ? (<div className="off-leiste no-print" role="status" data-testid="sicht-hinweis" style={{ background: "var(--flaeche-tief)" }}><span className="off-punkt" /><b>{tt("Eingeschränkte Sicht")}</b><span>{quellenText(fehltGeteilt.eingeschraenkt)} — {tt("ohne Leserecht wird nur die Dispo-Sicht dieses Schlüssels gezeigt. Das ist kein Lesefehler.")}</span></div>) : null;   // K4-NOTATION-BAU (ROT 6531963988 B2) : die Projektion IST das Recht
   // S86 : « rien à dire » inclut désormais la file d'un AUTRE compte — sinon
   // le bandeau se taisait précisément dans le cas qu'il vient d'apprendre.
   const teilHinweis = teilAb.length > 0 ? (
@@ -285,7 +285,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   if (r35Hinweis && online && !offen && !fremd.length) return r35Hinweis;   // r35 : « Quelle fehlt » et la saisie refusée passent avant le silence
   if (online && !offen && !fremd.length) return null;
   // ============================================================
-  //  16.10 puis 22.10.2026 · ORDRE DE WILFRID — « je ne veux plus voir ces
+  //  16.10 puis 22.10.2026 · ORDRE DE PROPRIETAIRE — « je ne veux plus voir ces
   //  bandes jaunes. tout doit se faire automatiquement, sans qu'on ne clique
   //  sur ok ». EN LIGNE, le bandeau ne se lève PLUS JAMAIS : plus rien n'y
   //  attend un geste. La collision se fusionne et repart seule, le refus de
@@ -439,12 +439,12 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
         </span>))}
       {halt.map((x) => { const z = haltZeile(x); const g = haltGesten(x); return (
         <span key={x.key} className="off-halt">
-          <span title={z.roh}>{z.was}</span>{" "}
+          <span title={z.roh}>{z.was}</span>{" "}{istSensibelGeparkt(x) && <OfflineSensibel eintrag={x} />}
           {g.zuGross && <span>{tt("zu groß, um die Kollegen-Version zu sichern")}</span>}{" "}
           {online && wartend > 0 && g.senden &&
             <button className="off-btn" disabled={busy || nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
               onClick={() => { einzeln.current = x.key; bestaetigen().finally(() => { einzeln.current = null; }); }}>
-              {busy ? tt("Wird gesendet …") : tt("Prüfen & senden")}</button>}
+              {busy ? tt("Wird gesendet …") : istSensibelGeparkt(x) ? tt("Meine Eingabe senden") : tt("Prüfen & senden")}</button>}{online && wartend > 0 && istSensibelGeparkt(x) && <button className="off-btn" disabled={busy || nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => { if (ausstandServerBehalten(x.key)) bestaetigen(); }}>{tt("Gespeicherten Wert behalten")}</button>}   {/* LOT G 1 (11.11.2026) : champ sensible changé des deux côtés — la personne choisit, rien ne part seul */}
           {g.datei &&
             <button className="off-btn" disabled={busy || nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
               onClick={() => { setMeldung(""); zuGrossGeste(x.key, "datei").catch(() => setMeldung(tt(DATEI_FEHLER))); }}>

@@ -22,23 +22,23 @@
 //  Journal Material) — utile au module, invisible à l'écran Verlauf dont le
 //  titre annonce « Jede Entscheidung der App steht hier ». Les deux
 //  coexistent : `audit` sert le module, `logEreignis` sert la maison.
-//  03.09.2026 — WILFRID TRANCHE (« toutes les corrections », banc SPUR A13) :
+//  03.09.2026 — PROPRIETAIRE TRANCHE (« toutes les corrections », banc SPUR A13) :
 //  les TROIS décisions muettes du module rejoignent le journal universel —
 //  `vorschlagEntscheiden` (ce que le radar propose et qui l'a tranché),
 //  `qrEinzelKategorieSetzen` (une catégorie suivie pièce par pièce ou en
 //  vrac) et `rueckgabeEntscheiden` (la seule porte qui décharge un homme du
 //  matériel qu'il porte).
 // ============================================================
-import { sGet, sSet as sSetRoh, DEMO, seriellesRepository, istTeamModus, ausstandEintrag } from "../../lib/storage.js"; import { rueckgabeTuerSenden, mitGesendeten, gesendetAufraeumen, nichtGesendetIds, ohneUngesendete, ausstehendMerken, ausstehendMeldungSetzen, rueckgabeNachSendenSetzen } from "./rueckgabeTuer.js"; rueckgabeNachSendenSetzen(async (m) => { if (m && m.verlauf) await logEreignis(m.verlauf); if (m && m.notiz) materialMelden(materialRueckgabePruefungNotif(m.notiz)); });   // K1-MATERIAL-FIX 31.10 (Teil A) : la Rückgabe du MA par sa porte étroite ; Deploy L4 : une Rückgabe en attente de réseau ne s'annonce qu'une fois envoyée
-import { torWache } from "../../lib/torwache.js"; import "./schreibZeile.js";   // K1-UMZUG-U4 : state:material meldet sich beim KERN an (Schalter schreib_zeile.material, Standard AUS)
+import { sGet, sSet as sSetRoh, DEMO, seriellesRepository, istTeamModus, ausstandEintrag } from "../../lib/storage.js"; import { uebergabeTuerAn, uebergabeTuerSenden } from "./uebergabeTuer.js"; import { rueckgabeTuerSenden, mitGesendeten, gesendetAufraeumen, nichtGesendetIds, ohneUngesendete, ausstehendMerken, ausstehendMeldungSetzen, rueckgabeNachSendenSetzen } from "./rueckgabeTuer.js"; rueckgabeNachSendenSetzen(async (m) => { if (m && m.verlauf) await logEreignis(m.verlauf); if (m && m.notiz) materialMelden(materialRueckgabePruefungNotif(m.notiz)); });   // K1-MATERIAL-FIX 31.10 (Teil A) : la Rückgabe du MA par sa porte étroite ; Deploy L4 : une Rückgabe en attente de réseau ne s'annonce qu'une fois envoyée
+import { bestandStrengFehler } from "./bestandStreng.js"; import { torWache } from "../../lib/torwache.js"; import "./schreibZeile.js"; import "./stueckJuge.js";   // K1-UMZUG-U4 : state:material meldet sich beim KERN an (Schalter schreib_zeile.material, Standard AUS)
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis, verlaufAkteur, akteurPerson } from "../../lib/verlauf.js";
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { schalterAn } from "../../data/backendFlag.js";   // audit ba-16 MA-02 : material:uebergabe_nur_empfaenger
 // BUGS-947 · R1-12 — LE MOIS D'UNE ECRITURE EST UN MOIS DE BERLIN.
 // `berlinTag` est l'autorite du depot pour « quel jour calendaire de Berlin
 // porte cet instant » (etalon n°252). Le verrou de mois la lit desormais au
 // lieu de couper une chaine ISO UTC.
-import { berlinTag } from "../../lib/dates.js";
+import { berlinTag } from "../../lib/dates.js"; import { verlustLage, verlustMaFehler, verlustMaStand, verlustNachtraeglichFehler, verlustTuerSenden, verlustText, VERLUST_TEXTE, VERLUST_NACHTRAEGLICH_WORT } from "./verlustNachtraeglich.js";   // H-MAT-VERLUST (12.11)
 // 04.09.2026, constructeur B (material) — LES TROIS RÈGLES DU 04.09 sur toute
 // porte NEUVE de ce module : le DROIT (darfSchreiben du domaine `material`,
 // surcharge de la direction comprise), le MOIS CLOS (abschlussRepository), le
@@ -46,7 +46,7 @@ import { berlinTag } from "../../lib/dates.js";
 // chose : une pièce qui porte de l'argent ne se corrige pas en silence.
 import { darfSchreiben } from "../../lib/roles.js";
 import { abschlussRepository } from "../abschluss/repository.js";
-import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, normEinheit, mengeGanzFehler, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile, transferQuelle, einheitSaldo, stornoStand, entlasteteTraeger, matCodeVergebenFehler } from "./logic.js"; import { matQrKennung, matQrNeu, matArtikelCode, MAT_QR_KEIN_FREIER, matQrWunschFehler } from "./logic.js";   // K4-QR-NEU ; K1-MATERIAL-FIX-2 : code choisi
+import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile, transferQuelle, einheitSaldo, stornoStand, entlasteteTraeger, matCodeVergebenFehler } from "./logic.js"; import { matQrKennung, matQrNeu, matArtikelCode, MAT_QR_KEIN_FREIER, matQrWunschFehler, stueckGanzFehler, stueckRestFehler } from "./logic.js";   // K4-QR-NEU ; K1-MATERIAL-FIX-2 : code choisi
 // 30.09.2026 · F1 (update 12) — LE JUGE DE LA CONSOMMATION EST PUR, ET IL
 // EST LE MÊME POUR L'ÉCRAN ET POUR LA PORTE. Deux juges divergent au premier
 // correctif : c'est la loi de la maison (`einheitFehler`, `rueckgabeFehler`,
@@ -409,7 +409,7 @@ const kv = {
       ? (artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch }).jeBaustelle[clean(schicht && schicht.baustelle)] ?? null)
       : null;
     const fehler = verbrauchFehler(
-      { artikelId, name: clean(name) || (artikel ? artikel.name : ""), menge, schicht, akteur },
+      { artikelId, name: clean(name) || (artikel ? artikel.name : ""), menge, schicht, akteur, einheit: kandidat.einheit },   // §17.28 : l'unité de LA LIGNE (celle de l'appel, sinon celle de la fiche) — sans elle le juge lisait « Stück » partout et refusait 12,5 Meter
       { ausgegeben });
     if (fehler) throw new Error(fehler);
     const tag = String((schicht && schicht.tag) || "").slice(0, 10);
@@ -775,6 +775,7 @@ const kv = {
     const S = norm(await sGet(MATERIAL_KEY, null));
     const fehler = inventarArtikelFehler(artikel);
     if (fehler) throw new Error(fehler);
+    const bestandFehler = bestandStrengFehler(artikel.bestand, { einheit: artikel.einheit, alt: (artikel.id && S.inventar.find((a) => a.id === artikel.id)) || null, S }); if (bestandFehler) throw new Error(bestandFehler);   // P064-07/08 (interrupteur material:bestand_streng, AUS) : bestandStreng.js
     const felder = {
       name: clean(artikel.name),
       kategorie: artikel.kategorie || "sonstiges",
@@ -789,8 +790,8 @@ const kv = {
       lager: artikel.lager === "buero" ? "buero" : (artikel.lager === "baustelle" ? "baustelle" : null),
       qrAnzahl: zahl(artikel.qrAnzahl),
     };
-    const alt = artikel.id && S.inventar.find((a) => a.id === artikel.id);
-    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE
+    const alt = artikel.id && S.inventar.find((a) => a.id === artikel.id); if (artikel.id && !alt && artikel.createdAt) throw new Error("Artikel wurde inzwischen gelöscht — bitte neu laden");   // P094-04 : une fiche LUE au magasin (createdAt) dont l'article a été supprimé entre-temps ne le recrée pas en silence
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — UN DOUBLE
     // ENVOI N'EST PAS DEUX ARTICLES. La garde du dessus est armee par l'id : elle
     // tient sur une MODIFICATION rejouee et reste inerte sur une CREATION, le
     // seul chemin qu'un double clic emprunte. Mesure du banc rouge : deux envois du meme article posaient 2 articles et un Bestand de 20 pour 10 pieces reelles — et c'est sur l'inventaire qu'on decide d'acheter.
@@ -837,7 +838,7 @@ const kv = {
     // passait toujours. C'est la leçon du n°158 sur CETTE porte, appliquée cette
     // fois au contenu : le juge du formulaire (`inventarZahlFehler`) tranche ici
     // aussi, et il nomme le champ — plus de « Wert » anonyme.
-    const fehler = inventarZahlFehler(feld, wert);
+    const fehler = inventarZahlFehler(feld, wert) || (feld === "bestand" ? bestandStrengFehler(wert, { alt, S }) : null);   // P064-07/08 : la porte discrète juge comme le formulaire (interrupteur AUS)
     if (fehler) throw new Error(fehler);
     const wertNum = feld === "mindest" ? zahl(wert) : (zahl(wert) ?? 0);
     const neu = { ...alt, [feld]: wertNum };
@@ -927,7 +928,7 @@ const kv = {
     if (typ !== "ausgabe" && typ !== "rueckgabe") throw new Error("Unbekannte Bewegung");
     const unit = einheitZahl(einheitNr);
     const m = unit ? 1 : zahl(menge);
-    if (!(m > 0)) throw new Error("Menge muss größer 0 sein"); if (typ === "ausgabe") { const ganz = mengeGanzFehler(artikel.einheit, m); if (ganz) throw new Error(ganz); }   // P034-02 : une pièce sort entière (la Rückgabe est jugée plus bas par rueckgabeFehler, le juge de l'écran)
+    if (!(m > 0)) throw new Error("Menge muss größer 0 sein"); if (typ === "ausgabe") { const f = stueckGanzFehler(artikel, m); if (f) throw new Error(f); }   // §17.22 + P034-02 : une pièce sort entière ; la Rückgabe est jugée plus bas par rueckgabeFehler (le juge de l'écran, qui laisse rentrer le reste d'une ancienne demi-pièce — verdict A …2zfy)
     if (typ === "ausgabe" && !clean(baustelle)) throw new Error("Baustelle für die Ausgabe wählen");
     if (typ === "ausgabe" && Array.isArray(gueltigeBaustellen)
       && !gueltigeBaustellen.some((b)=>normName(b)===normName(baustelle)))
@@ -1142,7 +1143,7 @@ const kv = {
           notiz: clean(notiz) || null, ts: new Date().toISOString() },
       },
     });
-    // 03.09.2026 — WILFRID TRANCHE (« toutes les corrections », A13) :
+    // 03.09.2026 — PROPRIETAIRE TRANCHE (« toutes les corrections », A13) :
     // DÉCISION MUETTE réparée. Le radar propose, quelqu'un tranche — et rien
     // n'en restait au journal universel : ni QUI a accepté une sortie de
     // matériel, ni POURQUOI une proposition a été refusée. Le module ne
@@ -1230,14 +1231,14 @@ const kv = {
     const S = norm(await sGet(MATERIAL_KEY, null));
     const alt = S.bewegungen.find((b) => b.id === id);
     if (!alt || alt.typ !== "ausgabe" || alt.uebergabeArt !== "depot") throw new Error("Übergabe nicht gefunden");
-    if (alt.empfangBestaetigt || alt.annahme) return alt;
+    if (alt.empfangBestaetigt || alt.annahme) { if ((alt.annahme || "voll") === annahme) return alt; throw new Error("Diese Übergabe wurde bereits beantwortet"); }   // audit ba-16 MA-01 : la même réponse rejouée rend l'écriture ; une réponse CONTRAIRE est refusée, nommée (plus de « alles angenommen ✓ » sur une remise refusée)
     // n°312 : LA CEINTURE, et c'est la MÊME règle que l'écran. Depuis le
     // n°311 la carte du salarié ne montre plus une remise dont la
     // marchandise est rentrée ; la porte le dit aussi, avec son motif —
     // sinon un client resté ouvert (ou un service worker périmé) rembourse
     // encore. `draussen` sert deux fois : ici pour ouvrir, plus bas pour
     // PLAFONNER. Une seule lecture, une seule autorité.
-    const draussen = uebergabeUnterwegsMenge(alt, S.bewegungen);
+    const draussen = uebergabeUnterwegsMenge(alt, S.bewegungen);   if (schalterAn(UEBERGABE_NUR_EMPFAENGER) && clean(alt.empfaenger) && normName(maName) !== normName(alt.empfaenger)) throw new Error("Diese Übergabe ist nicht für dich");   // audit ba-16 MA-02 : seul le DESTINATAIRE répond (AUS par défaut, docs/schalter/material-uebergabe-nur-empfaenger.md)
     if (!(draussen > 0))
       throw new Error("Das Material dieser Übergabe ist bereits zurück im Lager — nichts mehr zu bestätigen");
     const ts = new Date().toISOString();
@@ -1349,7 +1350,11 @@ const kv = {
         strittigBei: zurueckAufQuelle ? zurueckAufQuelle.empfaenger : null },
       daten: { ...neu, rueck: rueck ? { ...rueck } : null,
         strittig: zurueckAufQuelle ? { ...zurueckAufQuelle } : null } }];
-    await sSet(MATERIAL_KEY, { ...S,
+    // P004-02 : interrupteur material:uebergabe_tuer (standard AUS → chemin d'aujourd'hui, byte-gleich). EIN : la porte
+    // juge « encore ouverte » sous le verrou du serveur ; une remise déjà répondue JETTE, rien n'est dit « dokumentiert ».
+    const tuer = !DEMO && istTeamModus() && await uebergabeTuerAn()
+      ? await uebergabeTuerSenden({ id, neu, dazu: [rueck, zurueckAufQuelle].filter(Boolean), audit: audit[audit.length - 1] }) : null;
+    if (!(tuer && tuer.gesendet)) await sSet(MATERIAL_KEY, { ...S,
       bewegungen: [...S.bewegungen.map((b) => (b.id === id ? neu : b)),
         ...(rueck ? [rueck] : []), ...(zurueckAufQuelle ? [zurueckAufQuelle] : [])], audit });
     const artikel = S.inventar.find((a)=>a.id===alt.artikelId);
@@ -1469,7 +1474,7 @@ const kv = {
         // « ins Lager » et « strittig auf A » ne sont pas la même histoire.
         strittigAuf: vonBs || null,
         strittigBei: zurueckAufQuelle ? zurueckAufQuelle.empfaenger : null } });
-    // Q30 (Wilfrid, 02.09) : l'equipe qui tient le Lager l'apprend. Best-effort
+    // Q30 (Proprietaire, 02.09) : l'equipe qui tient le Lager l'apprend. Best-effort
     // — une cloche muette ne fait jamais echouer le geste comptable.
     materialMelden(materialUebergabeFehlgeschlagenNotif({ bewegungId: id,
       artikel: artikel && artikel.name, menge: draussen, baustelle: alt.baustelle, grund: clean(grund) }));
@@ -1589,7 +1594,7 @@ const kv = {
   //  14.08 · DÉFAUT n°142 — LE TRANSFERT SE FAISAIT SANS QUE PERSONNE
   //  NE CONFIRME.
   //
-  //  Relevé par Wilfrid après le TEST 42 : « comment est-ce que l'Umbuchung se
+  //  Relevé par Proprietaire après le TEST 42 : « comment est-ce que l'Umbuchung se
   //  fait sans faire intervenir les Mitarbeiter — personne n'a rien confirmé,
   //  ce n'est pas normal. »
   //
@@ -1635,7 +1640,7 @@ const kv = {
     const stand = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch });
     const key = Object.keys(stand.jeBaustelle).find((k) => normName(k) === normName(vonBaustelle));
     const draussen = key ? stand.jeBaustelle[key] : 0;
-    if (m > draussen) throw new Error("Auf der Quell-Baustelle liegt nicht so viel"); { const ganz = mengeGanzFehler(artikel.einheit, m); if (ganz && Math.abs(m - draussen) > 1e-9) throw new Error(ganz); }   // P034-02 : une pièce se transfère entière ; seul le reste d'une ancienne demi-pièce part tel quel
+    if (m > draussen) throw new Error("Auf der Quell-Baustelle liegt nicht so viel"); { const ganz = stueckRestFehler(artikel, m, draussen); if (ganz) throw new Error(ganz); }   // P034-02 + §17.22 : une pièce se transfère entière ; seul le reste d'une ancienne demi-pièce part tel quel
     const ts = new Date().toISOString();
     const transferId = uid();
     const zs = clean(zustand) || "einsatzbereit";
@@ -1798,7 +1803,7 @@ const kv = {
     const audit = [...S.audit, { id: uid(), aktion: "qr_einzel_kategorie", kategorie, aktiv: !!aktiv,
       wer: clean(wer) || null, clientRequestId: ruf, ts: new Date().toISOString() }];
     await sSet(MATERIAL_KEY, { ...S, qrEinzelKategorien, audit });
-    // 03.09.2026 — WILFRID TRANCHE (« toutes les corrections », A13) :
+    // 03.09.2026 — PROPRIETAIRE TRANCHE (« toutes les corrections », A13) :
     // DÉCISION MUETTE réparée. Ce réglage décide si une catégorie entière
     // est suivie PIÈCE PAR PIÈCE (QR par unité) ou en vrac : l'éteindre
     // change la façon dont tout un pan du Lager est compté, et le module ne
@@ -1819,13 +1824,14 @@ const kv = {
     if (!artikel) throw new Error("Artikel nicht gefunden");
     const unit = einheitZahl(einheitNr);
     const m = unit ? 1 : zahl(menge);
-    if (!(m > 0)) throw new Error("Menge muss größer 0 sein"); if (normEinheit(artikel.einheit || "Stück") === "stück" && !Number.isInteger(m)) throw new Error("Stückzahl muss eine ganze Zahl sein");   // P004-01 : une pièce se rend entière (une longueur garde ses décimales)
-    if (!clean(baustelle)) throw new Error("Baustelle wählen");
-    if (!clean(maName)) throw new Error("Mitarbeiter fehlt");
-    if (!fotoId) throw new Error("Foto der Rückgabe ist Pflicht");
+    if (!(m > 0)) throw new Error("Menge muss größer 0 sein");
     const offen = meinMaterial(S.inventar, S.bewegungen, maName)
       .find((x) => x.artikelId === artikelId && normName(x.baustelle) === normName(baustelle));
     const pending = offeneRueckgabeMenge(ohneUngesendete(mitGesendeten(S.rueckgaben), nichtGesendetIds(ausstandEintrag(MATERIAL_KEY))), { artikelId, baustelle, maId, maName });   // K1-MATERIAL-FIX : + ce que CE poste a déjà remis par la porte étroite ; -2 : moins ce qui n'est que garé (le MA la redonne)
+    { const f = stueckRestFehler(artikel, m, offen ? Math.max(0, offen.menge - pending) : 0); if (f) throw new Error(f); }   // P004-01 : une pièce se rend entière (une longueur garde ses décimales) — §17.22 : juge de FAMILLE ; verdict A …2zfy : le reste exact d'une ancienne demi-pièce rentre
+    if (!clean(baustelle)) throw new Error("Baustelle wählen");
+    if (!clean(maName)) throw new Error("Mitarbeiter fehlt");
+    if (!fotoId) throw new Error("Foto der Rückgabe ist Pflicht");
     if (!offen || m > Math.max(0, offen.menge - pending))
       throw new Error("Rückgabemenge ist höher als die noch zugeordnete Menge"); const einheitProblem = einheitFehler({ artikel, artikelId, einheitNr: unit, typ: "rueckgabe", baustelle }, S.bewegungen); if (einheitProblem) throw new Error(einheitProblem); // 27.10.2026 · audit n°8 ① — le registre de l'unité est lu DÈS le dépôt
     const neu = {
@@ -1943,7 +1949,7 @@ const kv = {
     }];
     await sSet(MATERIAL_KEY, { ...S, bewegungen,
       rueckgaben: S.rueckgaben.map((r) => r.id === id ? entschieden : r), audit });
-    // 03.09.2026 — WILFRID TRANCHE (« toutes les corrections », A13) :
+    // 03.09.2026 — PROPRIETAIRE TRANCHE (« toutes les corrections », A13) :
     // DÉCISION MUETTE réparée. C'est la seule porte qui DÉCHARGE un homme du
     // matériel qu'il porte encore (acceptée) ou le lui LAISSE au dos
     // (refusée) : la trace la plus relue du module, et elle n'existait que
@@ -2133,41 +2139,41 @@ const kv = {
     if (alt.storniert || alt.fehlgeschlagen)
       throw new Error("Diese Buchung ist storniert oder fehlgeschlagen — erst aufheben, dann korrigieren");
     // ============================================================
-    //  DETTE NOMMÉE — 17.09.2026. UN TRANSFERT EST UNE OPÉRATION ÉCRITE EN
-    //  DEUX LIGNES, ET CETTE PORTE N'EN VOIT QU'UNE.
+    //  DETTE DU 17.09.2026 — FERMÉE LE 11.11.2026 (revue c-material).
+    //  UN TRANSFERT EST UNE OPÉRATION ÉCRITE EN DEUX LIGNES, ET CETTE
+    //  PORTE N'EN VOYAIT QU'UNE.
     //
-    //  LE CONSTAT EST JUSTE, ET IL RESTE OUVERT. `transferBuchen` (l. ~890)
-    //  pose une Rückgabe sur la Baustelle source et une Ausgabe sur la cible,
-    //  liées par `transferId` et portant la MÊME Menge. Corriger ici une seule
-    //  des deux laisse l'autre à l'ancien chiffre : le stock gagne (ou perd) la
-    //  différence d'une marchandise qui n'est jamais passée par le Lager, et
-    //  aucun écran ne le dit. Les plafonds du dessous ne peuvent pas le voir —
-    //  ils comptent la ligne jumelle comme du stock ordinaire.
+    //  LE CONSTAT, TEL QU'IL ÉTAIT ÉCRIT ICI. `transferBuchen` (l. ~1640)
+    //  pose une Rückgabe sur la Baustelle source et une Ausgabe sur la
+    //  cible, liées par `transferId` et portant la MÊME Menge. Corriger
+    //  ici une seule des deux laissait l'autre à l'ancien chiffre : le
+    //  stock gagnait (ou perdait) la différence d'une marchandise qui
+    //  n'est jamais passée par le Lager, et aucun écran ne le disait.
+    //  Les plafonds du dessous ne peuvent pas le voir — ils comptent la
+    //  ligne jumelle comme du stock ordinaire.
     //
-    //  POURQUOI LE CORRECTIF DU 17.09 A ÉTÉ RETIRÉ. Il fermait la porte par un
-    //  refus, et un refus de cette maison NOMME sa raison : cela faisait entrer
-    //  une phrase allemande visible neuve, que le banc des six langues
-    //  (`agenten-axe-r11-a8-die-sechs-sprachen-des-lagers`) rougit tant qu'elle
-    //  n'a pas ses cinq traductions. Aucune phrase déjà traduite ne dit ceci, et
-    //  `src/i18n.auto.js` n'appartenait pas à la session. Un correctif déguisé
-    //  (refus muet, ou message assemblé que le banc ne sait pas lire) aurait été
-    //  pire que le trou : le garde a raison contre nous.
+    //  POURQUOI C'EST POSSIBLE AUJOURD'HUI. Le correctif du 17.09 avait
+    //  été retiré pour UNE raison, écrite ici : un refus NOMME sa raison,
+    //  il faisait donc entrer une phrase allemande visible neuve, que le
+    //  banc des six langues rougissait tant qu'elle n'avait pas ses cinq
+    //  traductions. Cet obstacle N'EXISTE PLUS : depuis le 26.10 la maison
+    //  ne parle QU'ALLEMAND (décision du propriétaire — `src/i18n.js` :
+    //  « le texte allemand EST la clé », `tt` est l'identité, les cinq
+    //  dictionnaires sont supprimés). La phrase ci-dessous ne doit plus
+    //  ses traductions à personne.
     //
-    //  CE QU'IL FAUT POUR LE FAIRE PROPREMENT, ET DANS CET ORDRE :
-    //   ① le pupitre tranche la règle — soit la paire se refuse ici, soit le
-    //      delta s'applique AUX DEUX lignes du même `transferId` en une seule
-    //      écriture, plafonds pesés des deux côtés (Lager pour l'Ausgabe,
-    //      Baustelle source pour la Rückgabe), et la chaîne d'acceptation
-    //      (`uebergabeBestaetigen` / `annahmeKorrigieren`) recalculée derrière ;
-    //   ② si c'est le refus : sa phrase allemande part en `i18n_manquant` avec
-    //      ses cinq langues, et le banc exige alors qu'elle sorte de la dette ;
-    //   ③ si c'est la correction jumelée : aucune phrase neuve n'est nécessaire,
-    //      les plafonds parlent déjà les six langues.
-    //
-    //  EN ATTENDANT, LE TROU EST OUVERT ET IL EST ÉCRIT ICI. `alt.transferId`
-    //  est le champ qui le détecte.
+    //  CE QUE JE TRANCHE, ET POURQUOI (Proprietaire absent, 11.11). Des deux
+    //  voies que cette dette nomme, je prends ① « la paire se refuse ».
+    //  La correction jumelée (②) demande de peser les plafonds des DEUX
+    //  côtés et de recalculer derrière la chaîne d'acceptation
+    //  (`uebergabeBestaetigen` / `annahmeKorrigieren`) : c'est une règle
+    //  neuve, pas une réparation, et une erreur y ÉCRIT du stock. Le refus,
+    //  lui, ne peut rien casser et il DIT le fait. Le jour où le pupitre
+    //  veut la correction jumelée, elle remplace cette ligne — rien d'autre
+    //  à défaire. SIGNALÉ AVEC : il n'existe pas non plus de storno au
+    //  niveau du TRANSFERT (`ausgabeStornieren` ne tient qu'une jambe).
     // ============================================================
-    const neuM = zahl(menge);
+    if (alt.transferId) throw new Error("Ein Transfer besteht aus zwei Buchungen (Rückgabe auf der Quelle, Ausgabe auf dem Ziel) — eine davon allein lässt sich nicht korrigieren"); const neuM = zahl(menge);
     if (!(neuM > 0)) throw new Error("Menge muss größer 0 sein");
     const altM = zahl(alt.menge) || 0;
     if (neuM === altM) return alt; // idempotent — pas de trace pour un non-geste
@@ -2468,7 +2474,7 @@ const kv = {
    *  l'autorité que `bewegungBuchen` interroge, l'exclut.
    *  ============================================================ */
   async verlustBuchen({ artikelId, art, baustelle, menge, grund, wer, fotoId, fotoName,
-    empfaenger, empfaengerId, rolle, schreibRechte, einheitNr = null }) {
+    empfaenger, empfaengerId, rolle, schreibRechte, einheitNr = null, meldungId = null }) {
     const rechtFehler = materialRechtFehler(rolle, schreibRechte);
     if (rechtFehler) throw new Error(rechtFehler);
     if (art !== "verlust" && art !== "schaden") throw new Error("Unbekannte Bewegung");
@@ -2479,14 +2485,14 @@ const kv = {
     if (!clean(grund)) throw new Error(art === "verlust"
       ? "Der Grund des Verlusts ist Pflicht" : "Die Beschreibung des Schadens ist Pflicht");
     const unit = einheitZahl(einheitNr); const m = unit ? 1 : zahl(menge); // 27.10.2026 · audit n°8 ③ — une unité perdue est UNE pièce, et nommée
-    if (!(m > 0)) throw new Error("Menge muss größer 0 sein");
+    if (!(m > 0)) throw new Error("Menge muss größer 0 sein"); { const f = stueckGanzFehler(artikel, m); if (f) throw new Error(f); }   // §17.22 : une demi-pièce ne se perd pas non plus
     const stand = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch });
     const key = Object.keys(stand.jeBaustelle).find((k) => normName(k) === normName(baustelle));
     const draussen = key ? stand.jeBaustelle[key] : 0;
     if (m > draussen)
       throw new Error("Auf dieser Baustelle liegt nicht so viel"); const einheitProblem = einheitFehler({ artikel, artikelId, einheitNr: unit, typ: "rueckgabe", baustelle }, S.bewegungen); if (einheitProblem) throw new Error(einheitProblem); // audit n°8 ③ — l'unité doit être dehors, sur CE chantier
     // ============================================================
-    //  05.09.2026, S43 — LE PORTEUR QUE LA PERTE DÉCHARGE (ordre de Wilfrid).
+    //  05.09.2026, S43 — LE PORTEUR QUE LA PERTE DÉCHARGE (ordre de Proprietaire).
     //
     //  La porte ne nommait PERSONNE : `empfaenger: null`, `wer` = le
     //  gestionnaire qui saisit. Le stock était soldé, la répartition des
@@ -2530,7 +2536,7 @@ const kv = {
       ? Math.round(Math.max(0, bestandVorher - m) * 100) / 100 : bestandVorher;
     const defektNachher = Math.round((art === "schaden" ? stand.defekt + m : stand.defekt) * 100) / 100;
     const artikelNeu = { ...artikel, bestand: bestandNachher };
-    const audit = [...S.audit, { id: uid(), aktion: "material_" + art, zielId: neu.id,
+    const audit = [...S.audit, { id: uid(), aktion: "material_" + art, zielId: neu.id, ...(meldungId ? { meldungId } : {}),
       artikelId, artikel: artikel.name, baustelle: neu.baustelle, menge: m,
       wer: neu.wer, empfaenger: neu.empfaenger, grund: clean(grund), ts,
       vorher: { bestand: bestandVorher, draussen, defekt: stand.defekt },
@@ -2561,6 +2567,92 @@ const kv = {
     const imLagerNachher = Math.round(Math.max(0,
       bestandNachher - Math.max(0, stand.draussen - m) - defektNachher) * 100) / 100;
     meldeNiedrigenBestand({ ...artikelNeu, bestand: imLagerNachher });
+    return neu;
+  },
+
+  // ============================================================
+  //  H-MAT-VERLUST (12.11.2026, hotfix du propriétaire) — LA PERTE MÊME SUR
+  //  UNE BAUSTELLE PASSÉE. Voir verlustNachtraeglich.js pour la règle.
+  //  a) sortie ouverte sur (Baustelle, Artikel) → verlustBuchen, inchangé ;
+  //  b) sinon → `verlusteNachtraeglich` (son tiroir), datée du jour de la
+  //     déclaration ; la porte serveur rejuge (droit, motif, quantité).
+  // ============================================================
+  async verlustFeststellen(a) {
+    const rechtFehler = materialRechtFehler(a && a.rolle, a && a.schreibRechte);
+    if (rechtFehler) throw new Error(rechtFehler);
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    const artikel = S.inventar.find((x) => x.id === a.artikelId);
+    const lage = verlustLage(artikel, S.bewegungen, a.baustelle, { verbrauch: S.verbrauch });   const schon = verlustMitMeldung(S, a && a.meldungId); if (schon) return schon;   // audit ba-16 MA-04 : une déclaration MA reprise UNE fois (clef = meldungId, portée par la ligne d'audit, que la porte serveur garde telle quelle)
+    if (artikel && clean(a.baustelle) && lage.draussen > 0) {
+      const r = await kv.verlustBuchen({ ...a, art: "verlust" });
+      return { weg: "ausgabe", eintrag: r };
+    }
+    return { weg: "nachtraeglich", eintrag: await kv.verlustNachtraeglichBuchen(a) };
+  },
+
+  async verlustNachtraeglichBuchen({ artikelId, baustelle, menge, grund, wer, feststellungsDatum = null, vermutetesDatum = null,
+    empfaenger = null, empfaengerId = null, fotoId = null, fotoName = null, rolle, schreibRechte, meldungId = null }) {
+    const rechtFehler = materialRechtFehler(rolle, schreibRechte);
+    if (rechtFehler) throw new Error(rechtFehler);
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    const artikel = S.inventar.find((x) => x.id === artikelId);
+    const heute = berlinTag(new Date());
+    const lage = verlustLage(artikel, S.bewegungen, baustelle, { verbrauch: S.verbrauch });
+    const fehler = verlustNachtraeglichFehler({ artikel, baustelle, menge, grund, imLager: lage.imLager,
+      feststellung: feststellungsDatum, vermutet: vermutetesDatum, heute });
+    if (fehler) throw new Error(fehler);
+    const m = zahl(menge); { const f = stueckGanzFehler(artikel, m); if (f) throw new Error(f); }
+    if (lage.draussen > 0) throw new Error(verlustText("offen", { menge: lage.draussen }));
+    await monatSperrePruefen(heute, "Verlust");   // datée du jour : seul le mois courant compte, aucun mois passé n'est touché
+    const ts = new Date().toISOString();
+    const bestandVorher = zahl(artikel.bestand) || 0;
+    const bestandNachher = Math.round(Math.max(0, bestandVorher - m) * 100) / 100;
+    const eintrag = { id: uid(), artikelId, artikel: artikel.name, typ: "verlust_nachtraeglich", menge: m,
+      baustelle: clean(baustelle), grund: clean(grund), notiz: VERLUST_NACHTRAEGLICH_WORT + " — " + clean(grund),
+      feststellungsDatum: clean(feststellungsDatum) || heute, vermutetesDatum: clean(vermutetesDatum) || null,
+      empfaenger: clean(empfaenger) || null, empfaengerId: clean(empfaengerId) || null,
+      fotoId: fotoId || null, fotoName: clean(fotoName) || null, wer: clean(wer) || null,
+      bestandVorher, bestandNachher, ts };
+    const auditZeile = { id: uid(), aktion: "material_verlust_nachtraeglich", zielId: eintrag.id, ...(meldungId ? { meldungId } : {}), artikelId,
+      artikel: artikel.name, baustelle: eintrag.baustelle, menge: m, wer: eintrag.wer, grund: eintrag.grund, ts,
+      vorher: { bestand: bestandVorher }, nachher: { bestand: bestandNachher }, daten: { ...eintrag } };
+    const tuer = !DEMO && istTeamModus() ? await verlustTuerSenden({ eintrag, audit: auditZeile }) : null;
+    if (!(tuer && tuer.gesendet)) await sSet(MATERIAL_KEY, { ...S,
+      inventar: S.inventar.map((x) => (x.id === artikelId ? { ...x, bestand: bestandNachher } : x)),
+      verlusteNachtraeglich: [...(S.verlusteNachtraeglich || []), eintrag], audit: [...S.audit, auditZeile] });
+    await logEreignis({ domaene: "material", aktion: "material_verlust_nachtraeglich", akteur: clean(wer) || "Material",
+      grund: eintrag.grund, vorher: String(bestandVorher), nachher: String(bestandNachher), ref: eintrag.id,
+      dateien: fotoId ? [fotoId] : null,
+      details: { artikelId, artikel: artikel.name, menge: m, baustelle: eintrag.baustelle, empfaenger: eintrag.empfaenger,
+        feststellungsDatum: eintrag.feststellungsDatum, vermutetesDatum: eintrag.vermutetesDatum,
+        einheit: artikel.einheit || "Stück", wert: Math.round((zahl(artikel.preis) || 0) * m * 100) / 100 } });
+    return eintrag;
+  },
+
+  /** @rueckweg verlustNachtraeglichBuchen — le Storno : l'écriture RESTE, marquée storniert ; le Bestand remonte. */
+  async verlustNachtraeglichStornieren(id, wer, grund, { rolle, schreibRechte } = {}) {
+    const rechtFehler = materialRechtFehler(rolle, schreibRechte);
+    if (rechtFehler) throw new Error(rechtFehler);
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    const alt = (S.verlusteNachtraeglich || []).find((v) => v.id === id);
+    if (!alt) throw new Error("Verlust nicht gefunden");
+    if (alt.storniert) return alt;   // idempotent
+    if (!clean(grund)) throw new Error(VERLUST_TEXTE.stornoGrund);
+    await monatSperrePruefen(alt.ts, "Storno");
+    const artikel = S.inventar.find((x) => x.id === alt.artikelId);
+    const ts = new Date().toISOString();
+    const bestandVorher = zahl(artikel && artikel.bestand) || 0;
+    const bestandNachher = Math.round((bestandVorher + (zahl(alt.menge) || 0)) * 100) / 100;
+    const neu = { ...alt, storniert: true, storniertGrund: clean(grund), storniertVon: clean(wer) || null, storniertTs: ts };
+    await sSet(MATERIAL_KEY, { ...S,
+      inventar: S.inventar.map((x) => (x.id === alt.artikelId ? { ...x, bestand: bestandNachher } : x)),
+      verlusteNachtraeglich: S.verlusteNachtraeglich.map((v) => (v.id === id ? neu : v)),
+      audit: [...S.audit, { id: uid(), aktion: "material_verlust_storniert", zielId: id, artikelId: alt.artikelId,
+        artikel: alt.artikel, baustelle: alt.baustelle, menge: alt.menge, wer: clean(wer) || null, grund: clean(grund), ts,
+        vorher: { bestand: bestandVorher, status: "verloren" }, nachher: { bestand: bestandNachher, status: "storniert" } }] });
+    await logEreignis({ domaene: "material", aktion: "material_verlust_storniert", akteur: clean(wer) || "Material",
+      grund: clean(grund), vorher: "verloren · " + bestandVorher, nachher: "storniert · " + bestandNachher, ref: id,
+      details: { artikel: alt.artikel, menge: alt.menge, baustelle: alt.baustelle } });
     return neu;
   },
 
@@ -2793,7 +2885,10 @@ const _materialRepositoryRoh = {
   async annahmeKorrigieren(bewegungId, daten, wer, opt) { return kv.annahmeKorrigieren(bewegungId, daten, wer, opt); },
   async stornoAufheben(id, grund, wer, opt) { return kv.stornoAufheben(id, grund, wer, opt); },
   /** @rueckweg bewegungLoeschen — une perte écrite se retire si elle était fausse. */
-  async verlustBuchen(a) { return kv.verlustBuchen(a); },
+  async verlustBuchen(a) { return kv.verlustBuchen(a); }, async verlustMaMelden(a) { return verlustMaKv.verlustMaMelden(a); }, async verlustMaEntscheiden(id, opt) { return verlustMaKv.verlustMaEntscheiden(id, opt); },   // H-MAT volet MA (verlustMaKv en fin de fichier)
+  // H-MAT-VERLUST (12.11.2026) : la perte même sur une Baustelle passée (verlustNachtraeglich.js).
+  async verlustFeststellen(a) { return kv.verlustFeststellen(a); },
+  async verlustNachtraeglichStornieren(id, wer, grund, opt) { return kv.verlustNachtraeglichStornieren(id, wer, grund, opt); },
   // S33 (05.09.2026) : la branche Material de la cascade de l'Austritt. Elle
   // MARQUE, elle ne rembourse pas — voir le bloc en tête de `kv`.
   async mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName = null) { return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName); },
@@ -3046,14 +3141,14 @@ async function defektErledigenRoh({ artikelId, menge, art, grund, wer = null, no
 //  mitschreiben. Ein abgeleiteter Artikel wird nur persistiert, wenn die Geste
 //  ihn VERÄNDERT hat (neues Objekt — die Türen kopieren, was sie ändern) oder
 //  ein Datensatz der Geste auf ihn zeigt (Bewegung, Rückgabe, Verbrauch,
-//  Nicht-erhalten). Am Dateiende : die Datei wird nach Zeilen zitiert.
+//  nicht Nicht-erhalten — A7 : die Meldung berührt ihn nicht). Am Dateiende : die Datei wird nach Zeilen zitiert.
 // ============================================================
 const ABGELEITET = new WeakSet();
 function abgeleitet(a) { ABGELEITET.add(a); return a; }
 function ohneUnberuehrtenKatalog(v) {
   if (!v || !Array.isArray(v.inventar) || !v.inventar.some((a) => ABGELEITET.has(a))) return v;
   const benutzt = new Set();
-  for (const feld of ["bewegungen", "rueckgaben", "verbrauch", "nichtErhalten"])
+  for (const feld of ["bewegungen", "rueckgaben", "verbrauch"])
     for (const x of (Array.isArray(v[feld]) ? v[feld] : [])) if (x && x.artikelId) benutzt.add(x.artikelId);
   return { ...v, inventar: v.inventar.filter((a) => !ABGELEITET.has(a) || benutzt.has(a.id)) };
 }
@@ -3134,7 +3229,7 @@ function preisEinfrieren(S, alt, neuPreis) {
 
 // ============================================================
 //  10.11.2026 · MIETMATERIAL — LES PORTES DE LA LOCATION.
-//  Wilfrid : « le suivi du matériel loué […] le prix, les costings, le temps
+//  Proprietaire : « le suivi du matériel loué […] le prix, les costings, le temps
 //  d'utilisation […] la Buchhaltung du matériel et le suivi du retour ».
 //
 //  AJOUTÉES EN FIN DE FICHIER, comme `defektErledigen` : ce fichier est cité
@@ -3451,3 +3546,85 @@ function ohneLeseStand(v) {
   if (!v || !Array.isArray(v.inventar) || !v.inventar.some((a) => a && a._fp !== undefined)) return v;
   return { ...v, inventar: v.inventar.map((a) => { if (!a || a._fp === undefined) return a; const { _fp, ...rest } = a; void _fp; return rest; }) };
 }
+
+// ------------------------------------------------------------
+// H-MAT-VERLUST · VOLET MA (12.11.2026, M1.ba-16) — posé EN FIN DE FICHIER : le drehbuch du
+// Gate Sweep cite ce fichier par numéro de ligne ; rien n'est inséré au-dessus d'une ligne citée.
+const verlustMaKv = {
+  // ============================================================
+  //  H-MAT-VERLUST · VOLET MA — le MA DÉCLARE une perte (verlustNachtraeglich.js).
+  //  Aucun droit Material exigé (c'est l'app du MA) ; la règle serveur de
+  //  state:material (20261112418530) n'accepte qu'une entrée NEUVE à son nom.
+  //  Le Bestand ne bouge pas. Idempotent par clientRequestId.
+  // ============================================================
+  async verlustMaMelden({ artikelId, baustelle, menge, grund, feststellungsDatum = null, fotoId = null, fotoName = null,
+    wer = null, clientRequestId = null } = {}) {
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    const liste = Array.isArray(S.verlustMeldungenMa) ? S.verlustMeldungenMa : [];
+    const ruf = clean(clientRequestId) || null;
+    const schon = ruf && liste.find((x) => x && x.clientRequestId === ruf);
+    if (schon) return { ...schon, wiederholt: true };
+    const artikel = S.inventar.find((x) => x.id === artikelId);
+    const heute = berlinTag(new Date());
+    const f = verlustMaFehler({ artikel, baustelle, menge, grund, feststellung: feststellungsDatum, heute });
+    if (f) throw new Error(f);
+    const gemeldetVon = clean(wer) || (verlaufAkteur() && verlaufAkteur().name) || null;
+    if (!gemeldetVon) throw new Error("Name fehlt");
+    const ts = new Date().toISOString();
+    const neu = { id: uid(), artikelId, artikel: artikel.name, menge: zahl(menge), baustelle: clean(baustelle), grund: clean(grund),
+      feststellungsDatum: clean(feststellungsDatum) || heute, fotoId: fotoId || null, fotoName: clean(fotoName) || null,
+      gemeldetVon, gemeldetAm: ts, clientRequestId: ruf };
+    const audit = [...S.audit, { id: uid(), aktion: "material_verlust_ma_gemeldet", zielId: neu.id, artikelId, artikel: neu.artikel,
+      baustelle: neu.baustelle, menge: neu.menge, wer: gemeldetVon, grund: neu.grund, ts, vorher: null,
+      nachher: { verlustMeldung: neu.artikel }, daten: { ...neu } }];
+    await sSet(MATERIAL_KEY, { ...S, verlustMeldungenMa: [...liste, neu], audit });
+    await logEreignis({ domaene: "material", aktion: "material_verlust_ma_gemeldet", akteur: gemeldetVon, grund: neu.grund,
+      vorher: null, nachher: neu.artikel, ref: neu.id, dateien: fotoId ? [fotoId] : null,
+      details: { artikelId, artikel: neu.artikel, menge: neu.menge, baustelle: neu.baustelle, feststellungsDatum: neu.feststellungsDatum } });
+    materialMelden({ id: `mat-verlust-ma:${neu.id}`, an: "dispo:material", typ: "material_verlust_ma", prioritaet: "hoch",
+      titel: "Verlust gemeldet (MA)", text: `${neu.artikel} · ${neu.baustelle} · ${neu.menge} · ${gemeldetVon}`, ziel: { view: "material" } });
+    try { queryClient.invalidateQueries({ queryKey: ["material"] }); } catch { /* hors React */ }
+    return neu;
+  },
+
+  /** @rueckweg verlustMaMelden — le bureau tranche : « uebernommen » (après la feuille H-MAT, avec `verlustId`)
+   *  ou « abgelehnt » (motif obligatoire). Sous le droit Material ; l'entrée du MA reste telle quelle. */
+  async verlustMaEntscheiden(meldungId, { entscheid, grund = null, verlustId = null, wer = null, rolle, schreibRechte } = {}) {
+    const rechtFehler = materialRechtFehler(rolle, schreibRechte);
+    if (rechtFehler) throw new Error(rechtFehler);
+    if (entscheid !== "uebernommen" && entscheid !== "abgelehnt") throw new Error("Unbekannte Entscheidung");
+    if (entscheid === "abgelehnt" && !clean(grund)) throw new Error(VERLUST_TEXTE.grundPflicht);
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    const m = (S.verlustMeldungenMa || []).find((x) => x && x.id === meldungId);
+    if (!m) throw new Error("Meldung nicht gefunden");
+    const alle = Array.isArray(S.verlustMeldungenMaEntscheid) ? S.verlustMeldungenMaEntscheid : [];
+    const schon = verlustMaStand(m, alle);
+    if (schon) return { ...schon, wiederholt: true };
+    const ts = new Date().toISOString();
+    const e = { id: uid(), meldungId, entscheid, grund: clean(grund) || null, verlustId: clean(verlustId) || null, wer: clean(wer) || null, ts };
+    await sSet(MATERIAL_KEY, { ...S, verlustMeldungenMaEntscheid: [...alle, e],
+      audit: [...S.audit, { id: uid(), aktion: "material_verlust_ma_" + entscheid, zielId: meldungId, artikelId: m.artikelId,
+        artikel: m.artikel, baustelle: m.baustelle, menge: m.menge, wer: e.wer, grund: e.grund, ts,
+        vorher: { status: "offen" }, nachher: { status: entscheid, verlustId: e.verlustId } }] });
+    await logEreignis({ domaene: "material", aktion: "material_verlust_ma_" + entscheid, akteur: e.wer || "Material", grund: e.grund,
+      vorher: "offen", nachher: entscheid, ref: meldungId, details: { artikel: m.artikel, menge: m.menge, baustelle: m.baustelle,
+        gemeldetVon: m.gemeldetVon, verlustId: e.verlustId } });
+    return e;
+  },
+};
+
+// audit ba-16 MA-04 (12.11.2026) — la reprise d'une déclaration de perte du MA est IDEMPOTENTE :
+// si une perte porte déjà ce meldungId (ligne d'audit material_verlust* ; la porte H-MAT garde
+// p_audit tel quel, alors qu'elle filtre les champs de l'entrée), on la rend sans rebaisser le Bestand.
+function verlustMitMeldung(S, meldungId) {
+  if (!meldungId) return null;
+  const z = [...(S.audit || [])].reverse().find((x) => x && x.meldungId === meldungId && /^material_verlust/.test(String(x.aktion || "")));
+  if (!z) return null;
+  const nachtraeglich = z.aktion === "material_verlust_nachtraeglich";
+  const e = nachtraeglich ? (S.verlusteNachtraeglich || []).find((v) => v.id === z.zielId) : (S.bewegungen || []).find((b) => b.id === z.zielId);
+  if (!e || e.storniert) return null;
+  return { weg: nachtraeglich ? "nachtraeglich" : "ausgabe", eintrag: e, wiederholt: true };
+}
+
+// audit ba-16 MA-02 (12.11.2026) : seul le DESTINATAIRE répond à sa remise. Interrupteur client read_from, AUS par défaut.
+export const UEBERGABE_NUR_EMPFAENGER = "material:uebergabe_nur_empfaenger";

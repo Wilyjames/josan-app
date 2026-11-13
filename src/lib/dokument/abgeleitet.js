@@ -2,7 +2,7 @@
 //  08.10.2026 · WORTLAUT 516 — LE LEISTUNGSNACHWEIS DÉRIVÉ DU PLAN COMPTE.
 //
 //  « ouvre le server...tume montre comment unterschreiben..il ya pasl
-//  ecran....ce que u vois n est que pour la demo.. » (Wilfrid, CEO, 17 h 25).
+//  ecran....ce que u vois n est que pour la demo.. » (Proprietaire, CEO, 17 h 25).
 //  Mesuré sur la production : huit Leistungsnachweise dérivés (507) étaient
 //  rangés dans la Dokumentenablage, et l'écran Leistungsnachweise comptait
 //  « 35 OHNE LN », parce qu'il ne lisait que state:ln, le magasin des

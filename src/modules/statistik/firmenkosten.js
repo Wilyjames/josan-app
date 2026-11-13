@@ -1,5 +1,5 @@
 // ============================================================
-//  26.10.2026 · ORDRE DE WILFRID — « corrige tout le module Statistik …
+//  26.10.2026 · ORDRE DE PROPRIETAIRE — « corrige tout le module Statistik …
 //  surtout si tous les Kosten remontent ».
 //
 //  LE FAIT MESURÉ (démo, inventaire du jour) : quatre sommes que la maison
@@ -158,7 +158,7 @@ export function mitFirmenKosten(res, seaue = {}) {
 }
 
 // ============================================================
-//  26.10.2026 · DÉCISION DE WILFRID — « le GF-Cockpit lit l'année en cours,
+//  26.10.2026 · DÉCISION DE PROPRIETAIRE — « le GF-Cockpit lit l'année en cours,
 //  par la même fonction que la Statistik "Jahr" ». Avant : le Cockpit
 //  additionnait SES propres sources, sans période (`lohnBy + fuelBy + Kfz +
 //  Verwaltung`, depuis toujours) — ni Unterkunft, ni Material, ni carburant
@@ -277,7 +277,7 @@ export function mitLohnAgregat(roh, agregate) {
 }
 
 // ============================================================
-//  27.10.2026 — LISTE DES MODULES DE WILFRID, n°6 : « la rentabilité vit
+//  27.10.2026 — LISTE DES MODULES DE PROPRIETAIRE, n°6 : « la rentabilité vit
 //  seulement dans la Statistik ». Kosten & Erlöse (Finanzen) et le Cockpit
 //  calculaient chacun LEUR Gewinn (Einnahmen − Lohn − Kraftstoff [− Ausgaben]),
 //  sans Material, Unterkunft, Kfz, Pauschal-Umlage ni seaux « ohne Baustelle »
@@ -303,8 +303,8 @@ export function ohneLohnKeinGewinn(ergebnisse) {
 }
 
 /** Plusieurs périodes (`[{ periode, anker }]`), un seul `buildGeld`. */
-export function firmenErgebnisse({ data, fin, fuelwk, rechnreg, ist, st, quellen, lohnAgregate = null, perioden = [], sortBy = "gewinn", schichtRechnung = null, befund = null, lohnZaehlt = null }) {
-  const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist, befund, lohnZaehlt, schichtRechnung });   // LAUF 4 · R2   // QCM A1 (K1-ERLOES)
+export function firmenErgebnisse({ data, fin, fuelwk, rechnreg, ist, st, quellen, lohnAgregate = null, perioden = [], sortBy = "gewinn", schichtRechnung = null, befund = null, lohnZaehlt = null, geld: geldVorab = null }) {
+  const geld = geldVorab || buildGeld(data, fin, { fuelwk, rechnreg, ist, befund, lohnZaehlt, schichtRechnung });   // LAUF 4 · R2   // QCM A1 (K1-ERLOES) · c-stat 01 (11.11.2026) : `geld` déjà construit par l'appelant (useFirmenErgebnisse le garde d'un rendu au suivant) → pas de second buildGeld
   return (perioden || []).map((p) => ergebnisAusGeld({ geld, data, st, quellen, lohnAgregate, periode: p.periode, anker: p.anker, sortBy, ist, befund }));
 }
 

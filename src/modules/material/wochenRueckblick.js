@@ -1,6 +1,6 @@
 // ============================================================
 //  MATERIAL · RÉCAPITULATIF DE LA SEMAINE (HOTFIX-FLOTTE, complément 2 de
-//  Wilfrid, 11.11.2026 ~12:15Z, point 4) :
+//  Proprietaire, 11.11.2026 ~12:15Z, point 4) :
 //  « Par semaine : matériel sorti, rendu, manquant, loué (Mietmaterial) et
 //    coût, par Baustelle. Pour la semaine suivante : besoin anticipé si le
 //    plan le dit. »

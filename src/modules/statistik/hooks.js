@@ -248,7 +248,7 @@ export function useStatistik() { const q = useQuery({ queryKey: ["statistik", "u
       papierkorb: daten.papierkorb || [],
       verwaltungKosten: daten.verwaltungKosten,
       fuhrparkKosten: daten.fuhrparkKosten,
-      alleKosten: daten.alleKosten,
+      alleKosten: daten.alleKosten, fahrzeugPlan: daten.fahrzeugPlan || null,   // c-stat 02 (11.11.2026) : le plan des véhicules (EXT-01, 28.10) n'était jamais rendu par ce hook — la règle « coûts du véhicule sur les chantiers de ses jours planifiés » n'agissait qu'au Wirtschaftsbuch, pas à l'écran
       abgeleiteteKosten: daten.abgeleiteteKosten || [],
       echterKraftstoff: daten.echterKraftstoff || new Set(),
       lagerwert: daten.lagerwert || 0,

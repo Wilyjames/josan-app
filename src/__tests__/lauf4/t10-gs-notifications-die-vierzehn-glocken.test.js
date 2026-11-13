@@ -30,6 +30,12 @@
 //  boîte porte vraiment, pas ce que la source promet.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
+import { vi as viHorloge, afterAll as apresTout } from "vitest";
+//  HORLOGE TENUE (bancs datés, A.q-waechter, 11.11.2026) : les données de ce banc sont datées de novembre 2026 ;
+//  sans horloge tenue il rougit dès le 25.11 / 01.12.2026 / 01.01.2027 (rejeu daté). Tenue dès le chargement
+//  (le monde du banc peut se calculer à la collecte), rendue à la fin. Mêmes assertions, à date fixe.
+viHorloge.useFakeTimers({ now: new Date("2026-11-11T11:00:00.000Z"), toFake: ["Date"] });
+apresTout(() => { viHorloge.useRealTimers(); });
 
 const S = await import("../../lib/storage.js");
 S.setDemo(true);
@@ -119,13 +125,13 @@ describe("② dokumentregisterZeigerRepository.zeigerWiederOeffnen — la questi
     versionen: [], zustand: { bearbeitung: "neu" } };
 
   beforeEach(async () => {
-    await dokumentregisterRepository.ablegen(FICHE, { von: "Wilfrid Nya" });
+    await dokumentregisterRepository.ablegen(FICHE, { von: "Proprietaire" });
   });
 
   async function proposerPuisClore() {
-    const g = await dokumentregisterZeigerRepository.zeigerSetzen(EIN, { von: "Wilfrid Nya", grund: "" });
+    const g = await dokumentregisterZeigerRepository.zeigerSetzen(EIN, { von: "Proprietaire", grund: "" });
     const id = g.id || (g.zeiger && g.zeiger.id);
-    await dokumentregisterZeigerRepository.zeigerSchliessen(id, { von: "Wilfrid Nya", grund: "clôture par erreur" });
+    await dokumentregisterZeigerRepository.zeigerSchliessen(id, { von: "Proprietaire", grund: "clôture par erreur" });
     return id;
   }
 
@@ -136,7 +142,7 @@ describe("② dokumentregisterZeigerRepository.zeigerWiederOeffnen — la questi
 
   it("la réouverture repose la question à ceux qui rangent les pièces", async () => {
     const id = await proposerPuisClore();
-    await dokumentregisterZeigerRepository.zeigerWiederOeffnen(id, { von: "Wilfrid Nya", grund: "clôture par erreur" });
+    await dokumentregisterZeigerRepository.zeigerWiederOeffnen(id, { von: "Proprietaire", grund: "clôture par erreur" });
     const q = (await avis()).filter((x) => x.typ === "dokumentregister_vorschlag");
     expect(q.map((x) => x.an)).toEqual(["dispo:verwaltung"]);
     expect(q[0].id).toBe("dokumentregister_vorschlag:" + id);
@@ -144,10 +150,10 @@ describe("② dokumentregisterZeigerRepository.zeigerWiederOeffnen — la questi
 
   it("un Zeiger CONFIRMÉ ne reçoit pas de question : il n'en attend aucune", async () => {
     const g = await dokumentregisterZeigerRepository.zeigerSetzen(
-      { ...EIN, herkunft: "manuell" }, { von: "Wilfrid Nya", grund: "" });
+      { ...EIN, herkunft: "manuell" }, { von: "Proprietaire", grund: "" });
     const id = g.id || (g.zeiger && g.zeiger.id);
-    await dokumentregisterZeigerRepository.zeigerSchliessen(id, { von: "Wilfrid Nya", grund: "clôture par erreur" });
-    await dokumentregisterZeigerRepository.zeigerWiederOeffnen(id, { von: "Wilfrid Nya", grund: "clôture par erreur" });
+    await dokumentregisterZeigerRepository.zeigerSchliessen(id, { von: "Proprietaire", grund: "clôture par erreur" });
+    await dokumentregisterZeigerRepository.zeigerWiederOeffnen(id, { von: "Proprietaire", grund: "clôture par erreur" });
     const l = await avis();
     expect(l.filter((x) => x.typ === "dokumentregister_vorschlag")).toEqual([]);
     // Ses PROPRES cloches partent, chacune sous son id — mais depuis le

@@ -23,11 +23,12 @@ import { clean } from "../../lib/format.js";
 import { herkunftText } from "../../lib/herkunft.js";
 import { abgeleiteteLnIndex, abgeleiteterLn } from "../../lib/dokument/abgeleitet.js";
 import { sidFuer } from "../../lib/schichtId.js";
+import { schreibWacheFehler } from "../verwaltung/components/schreibWache.js";
 import { dayDate } from "../../lib/dates.js";
 import { sichtBeobachten } from "../../lib/sichtBeobachten.js";   // REV 14
 import { lnRecMitInhalt, lnRecAkzeptiert } from "../ln/logic.js";
 import { kraftstoffProBaustelle } from "../kraftstoff/logic.js";
-import { materialPlanStatus, keinMaterialAusgang } from "../material/logic.js"; import { nkSichtbarFuer, nkFuerBaustellen } from "../../lib/audit/nichtkonformitaeten.js"; import { schreibWacheFehler } from "../verwaltung/components/schreibWache.js";   // EXT-04 · PF2 · P016-F5
+import { materialPlanStatus, keinMaterialAusgang } from "../material/logic.js"; import { nkSichtbarFuer, nkFuerBaustellen } from "../../lib/audit/nichtkonformitaeten.js";   // EXT-04 · PF2 · P016-F5
 
 const normTitle = (s) => clean(s).toLowerCase().replace(/\s+/g, " ");
 
@@ -372,7 +373,7 @@ export function postfachMaterial(week, bi, { inventar = [], bewegungen = [], rue
         // fourni par une autre société et Sh2 fourni par JOSAN »). Sans lui,
         // le rangement retombait sur le nom, donc sur une graphie.
         artikelId: clean(m.artikelId) || "",
-        //  16.10.2026 (ordre de Wilfrid) : la regle de la ligne voyage avec la
+        //  16.10.2026 (ordre de Proprietaire) : la regle de la ligne voyage avec la
         //  position — planBedarf ne doit pas deviner ce que l'Einsatzleiter a dit.
         regel: m.regel === "taeglich" ? "taeglich" : "",
         dayStatus, ohneAusgang,
@@ -509,7 +510,6 @@ export async function dateiLaden(laden, fileId, online = true) {
   if (datei) return { datei, fehler: "" };
   return { datei: null, fehler: online === false ? DATEI_OFFLINE : geworfen ? DATEI_NICHT_LADBAR : DATEI_FEHLT };
 }
-
 // ------------------------------------------------------------
 //  11.11.2026 · P016-F5 — UN DÉPÔT RÉUSSI NE CRIE PAS « KEINE BERECHTIGUNG ».
 //  Le dépôt d'un LN au Postfach pose aussi la marque `ln = "X"` sur les jours

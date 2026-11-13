@@ -1,4 +1,3 @@
-/* global process */
 // ============================================================
 //  REVUE dispoteam (11.11.2026) — P077-2 repris du parcours 077 (a/parcours-077-1111 @f93fc6c509), part P077-2 seule.
 //  Team, téléphone 390×844, compte QM du monde de banc : ouvrir un fil puis Retour (geste Android / bouton du

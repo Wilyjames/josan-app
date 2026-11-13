@@ -16,7 +16,7 @@ import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { uid } from "../../../lib/format.js";
 import { useAnschlaege } from "../hooks.js";
-import { ZIELGRUPPEN, anschlagEmpfaenger, leserTokens, sichtbarFuer, istGueltig, gueltigBisVorbei, gueltigBisTag, tagLokal } from "../logic.js";
+import { ZIELGRUPPEN, anschlagEmpfaenger, leserTokens, sichtbarFuer, istGueltig, gueltigBisVorbei, gueltigBisTag, tagLokal } from "../logic.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { ANSCHLAEGE_KEY } from "../repository.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { NUR_BESETZTE_ROLLEN_SCHALTER } from "../logic.js";   // AUDIT2-1113 A2-gestes-10 ; T28 (12.11) : la panne n'est pas « rien »
 
 function zielgruppeLabel(z) {
   if (!z || z === "alle") return tt("Alle");
@@ -29,7 +29,7 @@ function revDatum(iso) {
 }
 
 export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesamtMitarbeiter = 0, toast,
-  empfaengerQuellen = null }) {
+  empfaengerQuellen: empfaengerQuellenRoh = null }) { const empfaengerQuellen = empfaengerQuellenRoh && (() => { try { return schalterAn(NUR_BESETZTE_ROLLEN_SCHALTER); } catch { return false; } })() ? { ...empfaengerQuellenRoh, nurBesetzteRollen: true } : empfaengerQuellenRoh;   // AUDIT2-1113 A2-gestes-10 (AUS = l'objet reçu, tel quel)
   // n°52 : l'écran qui publie fournit QUI existe (Mitarbeiter, profils de
   // bureau) — la règle du « qui est visé » reste, elle, dans la logique pure.
   const an = useAnschlaege(leser, { verwalten: darfVerwalten, empfaengerQuellen });
@@ -174,13 +174,13 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
   };
 
   // ============================================================
-  //  04.09.2026 — RÈGLE (1) DE WILFRID · EFFACER UN AUSHANG.
+  //  04.09.2026 — RÈGLE (1) DE PROPRIETAIRE · EFFACER UN AUSHANG.
   //  (audit A2-35 : « ni phrase, ni motif ».) La question existait mais
   //  réduite au titre : elle ne disait pas que l'annonce ne revient pas.
   //
   //  UN POINT DE L'AUDIT EST REFUSÉ ICI, PIÈCE EN MAIN. Il écrit « l'annonce
   //  et ses Lesebestätigungen partent ». Le dépôt dit l'inverse depuis la
-  //  décision de Wilfrid du 02.09 (les 245), et le code l'applique :
+  //  décision de Proprietaire du 02.09 (les 245), et le code l'applique :
   //  `anschlaegeRepository.loeschen` GARDE `state:anschlag_lesungen` et
   //  compte les signatures laissées debout dans son entrée de Verlauf
   //  (`signaturenBehalten: true`). Écrire dans la boîte que les signatures
@@ -332,7 +332,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
 
         <div className="an-liste">
           {an.liste.length === 0
-            ? <div className="empty">{tt("Noch keine Anschläge.")}</div>
+            ? <LeerOderFehlerSchalter quelle={ANSCHLAEGE_KEY}><div className="empty">{tt("Noch keine Anschläge.")}</div></LeerOderFehlerSchalter>
             : an.liste.map((a) => {
                 const gelesen = an.hatGelesen(a.id);
                 //  S62 — cet avis me vise-t-il, MOI, aujourd'hui ? (même règle
@@ -341,7 +341,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                 // Test final 11.08 · DÉFAUT n°61 — L'ACCUSÉ DE LECTURE NE
                 // POUVAIT PAS DIRE « SUR COMBIEN ».
                 //
-                // Wilfrid : « le Lesebestätigung est obsolète ». Il l'était.
+                // Proprietaire : « le Lesebestätigung est obsolète ». Il l'était.
                 // L'ancien calcul lisait `zielgruppe.includes("mitarbeiter")`
                 // — un test de TABLEAU — alors que le sélecteur produit une
                 // CHAÎNE. « Alle Mitarbeiter », le cas le plus courant,

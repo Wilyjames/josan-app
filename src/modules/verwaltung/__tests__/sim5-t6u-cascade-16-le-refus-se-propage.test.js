@@ -18,7 +18,7 @@
 //      Fahrgemeinschaft — tous écrits avant elle. Refuser là, c'était laisser
 //      tout cela à moitié fait.
 //
-//  DÉCISION DE WILFRID, 23.10.2026 (« décide selon ton vorschlag », tranchée
+//  DÉCISION DE PROPRIETAIRE, 23.10.2026 (« décide selon ton vorschlag », tranchée
 //  par la coordination, campagne SIM5 lot T6-U, volet B) : le retrait d'un
 //  Mitarbeiter dont un séjour touche un mois clos est REFUSÉ avec son motif
 //  (le mois nommé), comme les portes ⑬⑭⑮ — « tout ou rien », « un refus
@@ -77,6 +77,7 @@ import { unterkunftRepository as U } from "../../unterkunft/repository.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { _resetDemo } from "../../notifications/repository.js";
 import { heuteIso } from "../../../lib/dates.js";
+import { quelle } from "../../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const AKTEUR = "SIM5-T6U-Kaskade-16";
 const monatPlus = (m, n) => {
@@ -209,7 +210,7 @@ describe("SIM5 T6-U — cascade ⑯ : le refus du mois clos se propage", () => {
   });
 
   it("⑧ L'ÉCRAN : `del` demande la cascade dans le try du retrait, avant mitarbeiterSchreiben", () => {
-    const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+    const APP = quelle();
     const a = APP.indexOf("const del=async(i)=>{const m=sd.mitarbeiter[i];");
     expect(a, "la porte de l'écran existe").toBeGreaterThan(0);
     const del = APP.slice(a, APP.indexOf("// ---- Gestion des comptes", a));
@@ -253,6 +254,7 @@ describe("SIM5 T6-U — cascade ⑯ : le refus du mois clos se propage", () => {
     // 12.11.2026 (M1.ba-06, AUDIT 1111 Unterkunft) : +9 lignes — aup-uk-04 et aup-uk-07 (Grund Pflicht + terme
     // d'un bail/Zuordnung expiré gardé, 2 × 2 lignes dans les deux `beenden`) et aup-uk-05 (garde zuordnungDoppel dans
     // `_zuordnungen.aendern`, +5). Ancres de ce banc non touchées. Mesure 2532.
+    // 13.11.2026 (R1, merge au train 38) : le 38 portait 2507 (mêmes trois commits fondus) ; les +25 de ba-06 s'y ajoutent, ligne du verrou monateSperrePruefenMit du 38 gardée. Mesure 2532.
     expect(lignes("../../unterkunft/repository.js").length).toBe(2532);
     expect(V[1097].startsWith('    if (!clean(grund)) throw new Error("Grund ist Pflicht");'), "l.1098 garde son motif en tête")
       .toBe(true);

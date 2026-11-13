@@ -102,7 +102,7 @@ describe("03-K2 · „Noch unsicher“ steht in der Zeile", () => {
 describe("03-K3 · die Tageszeile führt in den Plan", () => {
   it("MaStunden bekommt die Tür und jede Tageszeile trägt ihr Ziel", () => {
     expect(APP).toContain("<MaStunden data={data} name={name} befund={befund} onZuSchicht={zuSchichtImPlan}/>");
-    expect(APP).toContain('const zuSchichtImPlan=(z)=>{if(!z)return;setTab("plan");if(data.weeks[z.wi])setWi(z.wi);setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});};');
+    expect(APP).toContain('const zuSchichtImPlan=(z)=>{if(!z)return;setTab("plan");if(data.weeks[z.wi])setWi(z.wi);setSchichtZiel({block:z.block,tag:z.tag,abschnitt:z.abschnitt||null,t:Date.now()});};');   // LOT C 11.11 (P002-9) : la section visée voyage avec la cible
     expect(APP).toContain("ziel:{wi:e.wi,block:e.block,tag:e.tag}");
     expect(APP).toContain('data-testid="ma-stunden-tag-zeile"');
     expect(APP).toContain("onClick={onZuSchicht?()=>onZuSchicht(r.ziel):undefined}");

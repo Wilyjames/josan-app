@@ -1,6 +1,6 @@
 // ============================================================
 //  10.11.2026 · MIETMATERIAL — le Bereich « Mietmaterial » du module Material.
-//  Wilfrid : « un matériel qu'on a loué […] doit être remis là où on a loué
+//  Proprietaire : « un matériel qu'on a loué […] doit être remis là où on a loué
 //  […] le prix, les costings, le temps d'utilisation […] la Buchhaltung du
 //  matériel et le suivi du retour ».
 //
@@ -33,7 +33,7 @@ import {
 } from "../miete.js";
 import { mieteEndeLeser, mieteHinweiseVoll, mieteKennzahlenVoll } from "../mieteEnde.js";   // 11.11 · décision Mietmaterial (ii)/(iii)
 import { kautionStand, kautionFehler, kautionOffenListe, KAUTION_STATUS_WORT } from "../mieteKaution.js";   // 11.11 · décision Mietmaterial (i)
-import MaterialWochenRueckblick from "./MaterialWochenRueckblick.jsx";   // HOTFIX-FLOTTE 11.11 : récapitulatif de la semaine (complément 2, point 4)
+import { mieteMengeSpalteAn, mieteMengeText } from "../mieteMengeSpalte.js"; import { mieteFormularZeigen } from "../mieteFormularZeigen.js"; import MaterialWochenRueckblick from "./MaterialWochenRueckblick.jsx";   // HOTFIX-FLOTTE 11.11 : récapitulatif de la semaine (complément 2, point 4)
 
 const OHNE_RECHT = "Nur die Materialverwaltung (Materialwirtschaft, Einsatzleitung, Geschäftsführung, Administrator) erfasst Mietmaterial";
 const GELD_HINWEIS = "Beträge nur für Materialwirtschaft, Einsatzleitung, Lohnbuchhaltung, Geschäftsführung und Administrator";
@@ -48,7 +48,7 @@ export default function MaterialMiete({ mat = {}, weeks = [], stammdaten = null,
   useEffect(() => heuteWaechter(() => setHeuteLive(mieteHeute())), []);
   const heute = jetzt ? mieteHeute(jetzt) : heuteLive;
   const liste = useMemo(() => (Array.isArray(mat.miete) ? mat.miete : []), [mat.miete]);
-  const geld = mieteGeldSicht(drole);
+  const geld = mieteGeldSicht(drole); const mengeSpalte = mieteMengeSpalteAn();   // P064-03 : la colonne « Menge » de la Buchhaltung (AUS par défaut)
   // 11.11 · décision (ii) : le plan l'emporte tant qu'il porte un jour ≥ aujourd'hui ; l'archive de la Baustelle ne vaut fin que sans jour à venir.
   const leser = useMemo(() => mieteEndeLeser(weeks, stammdaten, heute), [weeks, stammdaten, heute]);
   const endeVon = leser.ende;
@@ -62,6 +62,7 @@ export default function MaterialMiete({ mat = {}, weeks = [], stammdaten = null,
   const [vorschau, setVorschau] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
   const ruf = useRef(null);
+  const formularRef = useRef(null); const formularSchluessel = entwurf ? (entwurf.id || "neu") : null; useEffect(() => { if (formularSchluessel) mieteFormularZeigen(formularRef.current); }, [formularSchluessel]);   // P064-01 (interrupteur material:miete_formular_zeigen, AUS) : le formulaire ouvert se montre à l'écran
   const sperre = useRef(false);   // relecture C10 : la garde du double clic est synchrone (une ref), l'état `laeuft` ne fait que griser
 
   const aktive = useMemo(() => liste.filter((m) => m && !istArchiviert(m)), [liste]);
@@ -201,7 +202,10 @@ export default function MaterialMiete({ mat = {}, weeks = [], stammdaten = null,
               <DatumFeld value={kautionForm.datum} max={heute} onChange={(e) => setKautionForm((f) => ({ ...f, datum: e.target.value }))} /></label>
             {kautionFormFehler && <div className="hint">{tt(kautionFormFehler)}</div>}
             <div className="mat-miete-knoepfe">
+              {/* S38 (FAUTE audit-knopf-ohne-grund, A.u-app1 le 11.11) : le bouton refuse ET DIT POURQUOI.
+                  Le motif est celui que le formulaire affiche déjà au-dessus — une seule autorité, `kautionFormFehler`. */}
               <button type="button" className="btn-dark" disabled={!!kautionFormFehler || laeuft} data-anker="material-miete-kaution-bestaetigen"
+                title={kautionFormFehler ? tt(kautionFormFehler) : ""}
                 onClick={() => kautionErstatten(m)}>✓ {tt("Kaution erstattet")}</button>
               <button type="button" className="btn-ghost" onClick={() => setKautionForm(null)}>{tt("Abbrechen")}</button>
             </div>
@@ -228,7 +232,7 @@ export default function MaterialMiete({ mat = {}, weeks = [], stammdaten = null,
   };
 
   const formular = entwurf && (
-    <section className="sec mat-miete-form" data-anker="material-miete-formular">
+    <section ref={formularRef} className="sec mat-miete-form" data-anker="material-miete-formular">
       <div className="sec-h"><span className="sec-n">{secIkone("✍")}</span>
         <span className="sec-t">{tt(entwurf.id ? "MIETVORGANG BEARBEITEN" : "MIETMATERIAL ERFASSEN")}</span></div>
       <div className="sec-b">
@@ -418,7 +422,7 @@ export default function MaterialMiete({ mat = {}, weeks = [], stammdaten = null,
               <div className="tbl-wrap">
                 <table className="tbl tbl-karten mat-miete-tabelle">
                   <thead><tr>
-                    <th>{tt("Bezeichnung")}</th><th>{tt("Vermieter")}</th><th>{tt("Baustelle")}</th><th>{tt("Zeitraum")}</th>
+                    <th>{tt("Bezeichnung")}</th>{mengeSpalte && <th className="num">{tt("Menge")}</th>}<th>{tt("Vermieter")}</th><th>{tt("Baustelle")}</th><th>{tt("Zeitraum")}</th>
                     <th className="num">{tt("Tage")}</th><th>{tt("Status")}</th>
                     {geld && <th className="num">{tt("Preis")}</th>}{geld && <th className="num">{tt("Nebenkosten")}</th>}
                     {geld && <th className="num">{tt(filter.monat ? "Kosten im Monat" : "Kosten")}</th>}
@@ -427,7 +431,7 @@ export default function MaterialMiete({ mat = {}, weeks = [], stammdaten = null,
                     const kk = mietKosten(m, heute);
                     const st = mieteStatus(m, heute, endeVon(m.baustelle));
                     return (<tr key={m.id} data-status={st}>
-                      <td data-label={tt("Bezeichnung")}><b>{m.bezeichnung}</b>{m.vertragNr ? <small> · {m.vertragNr}</small> : null}</td>
+                      <td data-label={tt("Bezeichnung")}><b>{m.bezeichnung}</b>{m.vertragNr ? <small> · {m.vertragNr}</small> : null}</td>{mengeSpalte && <td className="num tnum" data-label={tt("Menge")}>{mieteMengeText(m.menge)}</td>}
                       <td data-label={tt("Vermieter")}>{(m.vermieter && m.vermieter.name) || "—"}</td>
                       <td data-label={tt("Baustelle")}>{m.baustelle || "—"}</td>
                       <td data-label={tt("Zeitraum")}>{deTag(m.beginn)} → {mieteTag(m.rueckgabeIst) ? deTag(m.rueckgabeIst) : `${deTag(m.rueckgabeGeplant)} (${tt("geplant")})`}</td>

@@ -21,7 +21,7 @@ import { logEreignis } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js"; import { zeitAnders } from "./differenz.js";   // MOD-DF-1111 ① : « 7:00 » et « 07:00 » sont la même heure
 import { statusWirkung } from "../../lib/lohn.js";
 import { korrekturKontext } from "./repository.js";
-import { autorAnzeige } from "../anschlaege/autorAnzeige.js";
+import { autorAnzeige } from "../anschlaege/autorAnzeige.js"; import { schalterAn } from "../../data/backendFlag.js";   // FAUTE-A2-partiels-27 (13.11) : interrupteur en fin de fichier (les numéros de ce fichier sont cités)
 
 export const KONTROLLE_KEY = "state:elkontrolle";
 export const KONTROLLE_QK = ["elkontrolle"];
@@ -190,7 +190,7 @@ const _roh = {
     if (korrektur && !korrektur.erlaubt) throw new Error(korrektur.fehler.join(" · "));
     const S = await sGet(KONTROLLE_KEY, {});
     const k = kontrollKey(tag, bi, d);
-    const alt = (S || {})[k] || null; if (status === "offen" && !alt) return null; if (alt && alt.status === status && (alt.bemerkung || null) === (clean(bemerkung) || null)) return alt;   // REV-DF-1111 R1 : reconfirmer la MÊME décision n'écrase pas l'attestation d'origine (qui, quand) et n'écrit pas « bestaetigt → bestaetigt » · MOD-DF-1111 ⑦ : rouvrir ce qui n'est pas décidé n'est pas un acte (second tap sur « ↩ wieder öffnen ») — ni écriture, ni ligne « offen → offen » au Verlauf (Q20)
+    const alt = (S || {})[k] || null; if (status === "offen" && !alt) return null; if (alt && alt.status === status && (alt.bemerkung || null) === (clean(bemerkung) || null)) return alt; if (status === "offen" && alt && !korrektur && wiederoeffnenMitGrundAn() && !clean(bemerkung)) throw new Error("Wieder öffnen braucht einen Grund");   /* FAUTE-A2-partiels-27 (13.11) : sous EIN, la porte exige le motif (A1-8) */   // REV-DF-1111 R1 : reconfirmer la MÊME décision n'écrase pas l'attestation d'origine (qui, quand) et n'écrit pas « bestaetigt → bestaetigt » · MOD-DF-1111 ⑦ : rouvrir ce qui n'est pas décidé n'est pas un acte (second tap sur « ↩ wieder öffnen ») — ni écriture, ni ligne « offen → offen » au Verlauf (Q20)
     const neu = { ...(S || {}) };
     const ts = new Date().toISOString();
     const werName = autorAnzeige(clean(wer), rolle) || null;   // AUD-D07-G2-008 (04.11.2026) : le nom ou le profil, jamais l'adresse de connexion
@@ -217,7 +217,7 @@ const _roh = {
           art: korrektur.art, wort: korrektur.wort,
           wirktAuf: korrektur.wirktAuf, hinweis: korrektur.hinweis,
           ersetzt: alt ? { status: alt.status, wer: alt.wer || null, ts: alt.ts || null } : null } }
-          : {}),
+          : (status === "offen" && alt && wiederoeffnenMitGrundAn() ? { details: { was: "kontrolle", status, ersetzt: { status: alt.status, wer: alt.wer || null, ts: alt.ts || null } } } : {})),   // FAUTE-A2-partiels-27 : sous EIN, la réouverture en mois ouvert trace aussi l'attestation qu'elle défait
       });
     } catch (e) { console.warn("[kontrolle] Verlauf", e); }
     try { queryClient.invalidateQueries({ queryKey: KONTROLLE_QK }); } catch { /* hors React */ }
@@ -229,3 +229,15 @@ export const kontrolleRepository = seriellesRepository(KONTROLLE_KEY, _roh, { nu
   // 17.09.2026 — domaine `durchfuehrung` : le constat d'apres la Schicht.
   wache: torWache("durchfuehrung"),
 });
+
+// ============================================================
+//  13.11.2026 · FAUTE-A2-partiels-27 — « ↩ WIEDER ÖFFNEN » EST UN RETOUR.
+//  En mois ouvert, un clic supprimait l'attestation (qui, quand) du magasin,
+//  sans boîte ni motif ; `ersetzt` n'était tracé qu'en mois clos. A1-8 :
+//  défaire un constat tranché demande un motif. Interrupteur
+//  read_from["durchfuehrung.wiederoeffnen_mit_grund"] = "an"
+//  (docs/schalter/durchfuehrung-wiederoeffnen-mit-grund.md). Absent = AUS :
+//  le geste d'avant, mot pour mot.
+// ============================================================
+export const WIEDEROEFFNEN_SCHALTER = "durchfuehrung.wiederoeffnen_mit_grund";
+export function wiederoeffnenMitGrundAn() { try { return schalterAn(WIEDEROEFFNEN_SCHALTER); } catch { return false; } }

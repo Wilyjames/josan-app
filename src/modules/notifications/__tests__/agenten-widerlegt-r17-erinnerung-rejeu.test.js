@@ -1,5 +1,5 @@
 // ============================================================
-//  03.09.2026 — REJEU DES REFUTES (ordre de Wilfrid).
+//  03.09.2026 — REJEU DES REFUTES (ordre de Proprietaire).
 //
 //  CAS REJOUE — R17 : « "Erinnerung" ne reveille pas : le journal de statut
 //  sait POSER un lu, pas le RETIRER » (logic.js `wendeStatusAn`,

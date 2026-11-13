@@ -23,7 +23,7 @@
 import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import ModulNavigation from "../../gemeinsam/ModulNavigation.jsx";
-import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js";
+import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js"; import { useBerlinJetzt } from "../hooks.js";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { berlinDatum } from "../../../lib/dates.js";
@@ -36,16 +36,30 @@ import {
 import { planListeJeBaustelle, planListeFuer } from "../radarPlan.js";
 import { ausgabeListe, ausgabeStand, baustellenMitPlan, scanZiel, baustelleBilanz } from "../baustelleArtikelweise.js";
 import { offeneMeldungen } from "../nichterhalten.js";
-import MaterialScan from "./MaterialScan.jsx";
+import MaterialScan from "./MaterialScan.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // 11.11 · revue c-material : « 5,5 » d'un article au mètre devenait 55 dans un champ numérique natif (AUD-D09-301, M1C-03)
 
 const zahlDe = (x) => (Math.round((Number(x) || 0) * 100) / 100).toLocaleString("de-DE");
 const tageText = (t) => (t == null ? "—" : t === 0 ? tt("heute") : t === 1 ? "1 " + tt("Tag") : `${t} ${tt("Tage")}`);
+// 11.11.2026 · BUGS-947 · S169-4/6 (fenêtre c-material) — « 4 Position(en) offen · 77 »
+// additionnait les quantités d'une Baustelle À TRAVERS LES UNITÉS : 20 Stück,
+// 50 Meter et 7 Rollen devenaient « 77 », un nombre que personne n'a mesuré et
+// qui se lisait comme des pièces. Chaque unité se dit pour elle-même
+// (`mengenJeEinheit`, baustellenSicht.js) ; un groupe construit à la main sans
+// ce champ garde la somme brute d'aujourd'hui, telle quelle.
+const mengenWort = (g) => {
+  const t = (g && g.mengenJeEinheit) || null;
+  if (t && t.length) return t.map((x) => `${zahlDe(x.menge)} ${x.einheit}`).join(" · ");
+  return g && g.mengeOffen != null ? zahlDe(g.mengeOffen) : "";
+};
 
 export default function MaterialBaustellen({ mat, inventar = [], bewegungen = [], rueckgaben = [], verbrauch = null, weeks = [],
   mitarbeiter = [], wer = null, toast = null, darfSchreiben = false, baustellen = [], geplanteAuf = () => [],
   filter = null, sprung = null }) {
-  const gruppenAlle = useMemo(() => baustellenGruppen({ inventar, bewegungen, rueckgaben, weeks, now: new Date() }),
-    [inventar, bewegungen, rueckgaben, weeks]);
+  // 11.11 · revue : l'heure est une dépendance (useBerlinJetzt, hooks.js, S174-7) —
+  // sans elle « überfällig » et « seit X Tage » gèlent dans une session ouverte toute la journée.
+  const jetzt = useBerlinJetzt();
+  const gruppenAlle = useMemo(() => baustellenGruppen({ inventar, bewegungen, rueckgaben, weeks, now: jetzt }),
+    [inventar, bewegungen, rueckgaben, weeks, jetzt]);
   const nav = useModulNavigation("material", { standard: { gruppe: "baustelle", filter: { baustelle: [], status: "", kategorie: "", zeitraum: "" } } });
   const wirkFilter = useMemo(() => filter || navFilter(nav), [filter, nav]);
   // r3638 · K1-BAU-MATUX — eine KPI-Kachel der QR-Verfolgung springt hierher :
@@ -214,7 +228,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
                 <td className="r tnum" data-l={tt("noch")}>{z.noch > 0 ? <b>{zahlDe(z.noch)}</b> : (z.geplantJa ? "✓" : "—")}</td>
                 <td className="r tnum" data-l={tt("im Lager")}>{zahlDe(z.imLager)}</td>
                 <td className="r" data-l={tt("Menge")}>
-                  {z.imBestand && <input className="inp sm w-menge" type="number" min="0" max={z.imLager} value={aw[z.artikelId] ?? (z.vorschlag || "")}
+                  {z.imBestand && <ZahlFeld className="inp sm w-menge" min="0" max={z.imLager} value={aw[z.artikelId] ?? (z.vorschlag || "")}
                     aria-label={tt("Menge") + " " + z.name}
                     onChange={(e) => setAw((x) => ({ ...x, [z.artikelId]: e.target.value }))} />}</td>
                 <td data-l="">{z.imBestand && (
@@ -277,7 +291,9 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
                       {istAuf ? "▾" : "▸"} <b className="kf-item-t">🏗 {g.baustelle}</b></button>
                     {g.nurPlan
                       ? <span className="kf-chip grau" data-anker="material-baustelle-nur-plan">{planListeFuer(planListe, g.baustelle).length} {tt("Artikel geplant · noch nichts draußen")}</span>
-                      : <span className={"kf-chip " + (g.positionenOffen ? "orange" : "gruen")}>{g.positionenOffen} {tt("Position(en) offen")} · {zahlDe(g.mengeOffen)}</span>}
+                      : <span className={"kf-chip " + (g.positionenOffen ? "orange" : "gruen")} data-anker="material-baustelle-offen-mengen"
+                        title={((g.mengenJeEinheit || []).length > 1) ? tt("Mehrere Einheiten — jede für sich; eine Summe wäre erfunden") : undefined}>
+                        {g.positionenOffen} {tt("Position(en) offen")}{mengenWort(g) ? ` · ${mengenWort(g)}` : ""}</span>}
                     {g.ueberfaellig > 0 && <span className="kf-chip rot">⚠ {g.ueberfaellig} {tt("überfällig")}</span>}
                     <span data-anker="material-baustelle-bilanz-chips" style={{ display: "contents" }}>
                       {bil.zaehler.zuGeben > 0 && <span className="kf-chip blau">↗ {bil.zaehler.zuGeben} {tt("zu geben")}</span>}
@@ -324,14 +340,14 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
                               <td data-l={tt("seit")}><span className={"kf-chip " + (p.ueberfaellig ? "rot" : "grau")}>{tageText(p.alterTage)}</span>
                                 {p.seit ? <div className="fns">{berlinDatum(p.seit)}</div> : null}</td>
                               {rueck && <>
-                                <td className="r" data-l={tt("ok")}><input className="inp sm w-menge" type="number" min="0" max={p.frei}
+                                <td className="r" data-l={tt("ok")}><ZahlFeld className="inp sm w-menge" min="0" max={p.frei}
                                   aria-label={tt("ok") + " " + p.name} value={w.ok ?? p.frei} onChange={(e) => setzeRw(p.artikelId, "ok", e.target.value)} /></td>
-                                <td className="r" data-l={tt("defekt")}><input className="inp sm w-menge" type="number" min="0" max={p.frei}
+                                <td className="r" data-l={tt("defekt")}><ZahlFeld className="inp sm w-menge" min="0" max={p.frei}
                                   aria-label={tt("defekt") + " " + p.name} value={w.defekt ?? ""} onChange={(e) => setzeRw(p.artikelId, "defekt", e.target.value)} />
                                   {p.einheiten.length > 0 && Number(w.defekt) > 0 && (
                                     <input className="inp sm w-kurz" placeholder={tt("Nr. defekt")} aria-label={tt("Nr. defekt") + " " + p.name}
                                       value={w.defektNr || ""} onChange={(e) => setzeRw(p.artikelId, "defektNr", e.target.value)} />)}</td>
-                                <td className="r" data-l={tt("fehlt")}><input className="inp sm w-menge" type="number" min="0" max={p.frei}
+                                <td className="r" data-l={tt("fehlt")}><ZahlFeld className="inp sm w-menge" min="0" max={p.frei}
                                   aria-label={tt("fehlt") + " " + p.name} value={w.fehlt ?? ""} onChange={(e) => setzeRw(p.artikelId, "fehlt", e.target.value)} /></td>
                                 <td data-l=""><button className="btn-prim sm" data-anker="material-artikel-zurueck" disabled={busy}
                                   onClick={() => rueckgabeArtikel(g, p)}>↩ {tt("Zurück")}</button></td>

@@ -747,9 +747,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.deletePushSubscription (src/modules/notifications/repository.js:2071)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.deletePushSubscription (src/modules/notifications/repository.js:2073)",
    "tor": "notificationsRepository.deletePushSubscription",
-   "torOrt": "src/modules/notifications/repository.js:2071",
+   "torOrt": "src/modules/notifications/repository.js:2073",
    "eingabe": {
     "endpoint": "https://push.lauf4.invalid/m03"
    },
@@ -784,7 +784,7 @@
      "porte": "notificationsRepository.deletePushSubscription",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2175",
+     "zeile": "src/modules/notifications/repository.js:2177",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -855,7 +855,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.deletePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › deaktivieren (src/modules/notifications/push.js:275) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:602 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.deletePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › deaktivieren (src/modules/notifications/push.js:275) »"
    }
   },
   {
@@ -867,9 +867,9 @@
     "konto": "p-vt2609-m02"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.deletePushSubscription (src/modules/notifications/repository.js:2071)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.deletePushSubscription (src/modules/notifications/repository.js:2073)",
    "tor": "notificationsRepository.deletePushSubscription",
-   "torOrt": "src/modules/notifications/repository.js:2071",
+   "torOrt": "src/modules/notifications/repository.js:2073",
    "eingabe": {
     "endpoint": "https://push.lauf4.invalid/m03"
    },
@@ -894,7 +894,7 @@
      "porte": "notificationsRepository.deletePushSubscription",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2175",
+     "zeile": "src/modules/notifications/repository.js:2177",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -920,7 +920,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.deletePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › deaktivieren (src/modules/notifications/push.js:275) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:602 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.deletePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › deaktivieren (src/modules/notifications/push.js:275) »"
    },
    "nach": [
     "2026-12-09|mitarbeiter|passage|notificationsRepository.deletePushSubscription#kontrolle"
@@ -943,9 +943,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.deletePushSubscription (src/modules/notifications/repository.js:2071)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.deletePushSubscription (src/modules/notifications/repository.js:2073)",
    "tor": "notificationsRepository.deletePushSubscription",
-   "torOrt": "src/modules/notifications/repository.js:2071",
+   "torOrt": "src/modules/notifications/repository.js:2073",
    "eingabe": {
     "endpoint": "https://push.lauf4.invalid/m03"
    },
@@ -990,7 +990,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.deletePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › deaktivieren (src/modules/notifications/push.js:275) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:602 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.deletePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › deaktivieren (src/modules/notifications/push.js:275) »"
    },
    "nach": [
     "2026-12-09|mitarbeiter|passage|notificationsRepository.deletePushSubscription#kontrolle"
@@ -1005,9 +1005,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushGeraetAbgleichen (src/modules/notifications/repository.js:2073)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushGeraetAbgleichen (src/modules/notifications/repository.js:2075)",
    "tor": "notificationsRepository.pushGeraetAbgleichen",
-   "torOrt": "src/modules/notifications/repository.js:2073",
+   "torOrt": "src/modules/notifications/repository.js:2075",
    "eingabe": {
     "sub": {
      "endpoint": "https://push.lauf4.invalid/m03",
@@ -1050,7 +1050,7 @@
      "porte": "notificationsRepository.pushGeraetAbgleichen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2175",
+     "zeile": "src/modules/notifications/repository.js:2177",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1121,7 +1121,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushGeraetAbgleichen : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:198) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:602 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushGeraetAbgleichen : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:198) »"
    }
   },
   {
@@ -1133,9 +1133,9 @@
     "konto": "p-vt2609-m02"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushGeraetAbgleichen (src/modules/notifications/repository.js:2073)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushGeraetAbgleichen (src/modules/notifications/repository.js:2075)",
    "tor": "notificationsRepository.pushGeraetAbgleichen",
-   "torOrt": "src/modules/notifications/repository.js:2073",
+   "torOrt": "src/modules/notifications/repository.js:2075",
    "eingabe": {
     "sub": {
      "endpoint": "https://push.lauf4.invalid/m03",
@@ -1168,7 +1168,7 @@
      "porte": "notificationsRepository.pushGeraetAbgleichen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2175",
+     "zeile": "src/modules/notifications/repository.js:2177",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -1194,7 +1194,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushGeraetAbgleichen : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:198) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:602 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushGeraetAbgleichen : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:198) »"
    },
    "nach": [
     "2026-12-09|mitarbeiter|passage|notificationsRepository.pushGeraetAbgleichen#kontrolle"
@@ -1217,9 +1217,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushGeraetAbgleichen (src/modules/notifications/repository.js:2073)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushGeraetAbgleichen (src/modules/notifications/repository.js:2075)",
    "tor": "notificationsRepository.pushGeraetAbgleichen",
-   "torOrt": "src/modules/notifications/repository.js:2073",
+   "torOrt": "src/modules/notifications/repository.js:2075",
    "eingabe": {
     "sub": {
      "endpoint": "https://push.lauf4.invalid/m03",
@@ -1272,7 +1272,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushGeraetAbgleichen : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:198) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:602 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushGeraetAbgleichen : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:198) »"
    },
    "nach": [
     "2026-12-09|mitarbeiter|passage|notificationsRepository.pushGeraetAbgleichen#kontrolle"
@@ -1287,9 +1287,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushProbeAnfordern (src/modules/notifications/repository.js:2075)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushProbeAnfordern (src/modules/notifications/repository.js:2077)",
    "tor": "notificationsRepository.pushProbeAnfordern",
-   "torOrt": "src/modules/notifications/repository.js:2075",
+   "torOrt": "src/modules/notifications/repository.js:2077",
    "eingabe": {
     "endpoint": "https://push.lauf4.invalid/m03",
     "titel": "LAUF 4",
@@ -1319,7 +1319,7 @@
      "porte": "notificationsRepository.pushProbeAnfordern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2175",
+     "zeile": "src/modules/notifications/repository.js:2177",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1390,7 +1390,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushProbeAnfordern : ansicht « ma », chemin « Profil › Benachrichtigungen › Test senden (src/modules/notifications/push.js:290) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:602 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushProbeAnfordern : ansicht « ma », chemin « Profil › Benachrichtigungen › Test senden (src/modules/notifications/push.js:290) »"
    }
   },
   {
@@ -1402,9 +1402,9 @@
     "konto": "p-vt2609-m02"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushProbeAnfordern (src/modules/notifications/repository.js:2075)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushProbeAnfordern (src/modules/notifications/repository.js:2077)",
    "tor": "notificationsRepository.pushProbeAnfordern",
-   "torOrt": "src/modules/notifications/repository.js:2075",
+   "torOrt": "src/modules/notifications/repository.js:2077",
    "eingabe": {
     "endpoint": "https://push.lauf4.invalid/m03",
     "titel": "LAUF 4",
@@ -1431,7 +1431,7 @@
      "porte": "notificationsRepository.pushProbeAnfordern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2175",
+     "zeile": "src/modules/notifications/repository.js:2177",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -1457,7 +1457,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushProbeAnfordern : ansicht « ma », chemin « Profil › Benachrichtigungen › Test senden (src/modules/notifications/push.js:290) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:602 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushProbeAnfordern : ansicht « ma », chemin « Profil › Benachrichtigungen › Test senden (src/modules/notifications/push.js:290) »"
    },
    "nach": [
     "2026-12-09|mitarbeiter|passage|notificationsRepository.pushProbeAnfordern#kontrolle"
@@ -1480,9 +1480,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushProbeAnfordern (src/modules/notifications/repository.js:2075)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushProbeAnfordern (src/modules/notifications/repository.js:2077)",
    "tor": "notificationsRepository.pushProbeAnfordern",
-   "torOrt": "src/modules/notifications/repository.js:2075",
+   "torOrt": "src/modules/notifications/repository.js:2077",
    "eingabe": {
     "endpoint": "https://push.lauf4.invalid/m03",
     "titel": "LAUF 4",
@@ -1529,7 +1529,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushProbeAnfordern : ansicht « ma », chemin « Profil › Benachrichtigungen › Test senden (src/modules/notifications/push.js:290) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:602 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushProbeAnfordern : ansicht « ma », chemin « Profil › Benachrichtigungen › Test senden (src/modules/notifications/push.js:290) »"
    },
    "nach": [
     "2026-12-09|mitarbeiter|passage|notificationsRepository.pushProbeAnfordern#kontrolle"
@@ -1544,9 +1544,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.savePushSubscription (src/modules/notifications/repository.js:2070)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.savePushSubscription (src/modules/notifications/repository.js:2072)",
    "tor": "notificationsRepository.savePushSubscription",
-   "torOrt": "src/modules/notifications/repository.js:2070",
+   "torOrt": "src/modules/notifications/repository.js:2072",
    "eingabe": {
     "sub": {
      "endpoint": "https://push.lauf4.invalid/m03",
@@ -1588,7 +1588,7 @@
      "porte": "notificationsRepository.savePushSubscription",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2175",
+     "zeile": "src/modules/notifications/repository.js:2177",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1659,7 +1659,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.savePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:253) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:602 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.savePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:253) »"
    }
   },
   {
@@ -1671,9 +1671,9 @@
     "konto": "p-vt2609-m02"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.savePushSubscription (src/modules/notifications/repository.js:2070)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.savePushSubscription (src/modules/notifications/repository.js:2072)",
    "tor": "notificationsRepository.savePushSubscription",
-   "torOrt": "src/modules/notifications/repository.js:2070",
+   "torOrt": "src/modules/notifications/repository.js:2072",
    "eingabe": {
     "sub": {
      "endpoint": "https://push.lauf4.invalid/m03",
@@ -1705,7 +1705,7 @@
      "porte": "notificationsRepository.savePushSubscription",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2175",
+     "zeile": "src/modules/notifications/repository.js:2177",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -1731,7 +1731,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.savePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:253) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:602 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.savePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:253) »"
    },
    "nach": [
     "2026-12-09|mitarbeiter|passage|notificationsRepository.savePushSubscription#kontrolle"
@@ -1754,9 +1754,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.savePushSubscription (src/modules/notifications/repository.js:2070)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.savePushSubscription (src/modules/notifications/repository.js:2072)",
    "tor": "notificationsRepository.savePushSubscription",
-   "torOrt": "src/modules/notifications/repository.js:2070",
+   "torOrt": "src/modules/notifications/repository.js:2072",
    "eingabe": {
     "sub": {
      "endpoint": "https://push.lauf4.invalid/m03",
@@ -1808,7 +1808,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.savePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:253) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:602 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.savePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:253) »"
    },
    "nach": [
     "2026-12-09|mitarbeiter|passage|notificationsRepository.savePushSubscription#kontrolle"
@@ -3219,9 +3219,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnen (src/modules/notifications/repository.js:1939)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnen (src/modules/notifications/repository.js:1941)",
    "tor": "notificationsRepository.ablehnen",
-   "torOrt": "src/modules/notifications/repository.js:1939",
+   "torOrt": "src/modules/notifications/repository.js:1941",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -3259,7 +3259,7 @@
      "porte": "notificationsRepository.ablehnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2175",
+     "zeile": "src/modules/notifications/repository.js:2177",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -3284,7 +3284,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnen : ansicht « ma », chemin « Glocke › ✕ Ablehnen (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnen : ansicht « ma », chemin « Glocke › ✕ Ablehnen (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -3307,9 +3307,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnungGrundKorrigieren (src/modules/notifications/repository.js:1972)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnungGrundKorrigieren (src/modules/notifications/repository.js:1974)",
    "tor": "notificationsRepository.ablehnungGrundKorrigieren",
-   "torOrt": "src/modules/notifications/repository.js:1972",
+   "torOrt": "src/modules/notifications/repository.js:1974",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -3340,7 +3340,7 @@
      "porte": "notificationsRepository.ablehnungGrundKorrigieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2175",
+     "zeile": "src/modules/notifications/repository.js:2177",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -3365,7 +3365,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnungGrundKorrigieren : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnungGrundKorrigieren : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren »"
    },
    "nach": [
     "2026-12-09|master|rechte-entzug|meldungen|einsatzleiter#kontrolle"
@@ -3385,9 +3385,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.bestaetigen (src/modules/notifications/repository.js:1938)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.bestaetigen (src/modules/notifications/repository.js:1940)",
    "tor": "notificationsRepository.bestaetigen",
-   "torOrt": "src/modules/notifications/repository.js:1938",
+   "torOrt": "src/modules/notifications/repository.js:1940",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -3424,7 +3424,7 @@
      "porte": "notificationsRepository.bestaetigen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2175",
+     "zeile": "src/modules/notifications/repository.js:2177",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -3449,7 +3449,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.bestaetigen : ansicht « ma », chemin « Glocke › ✓ Bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.bestaetigen : ansicht « ma », chemin « Glocke › ✓ Bestätigen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -3472,9 +3472,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.deletePushSubscription (src/modules/notifications/repository.js:2071)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.deletePushSubscription (src/modules/notifications/repository.js:2073)",
    "tor": "notificationsRepository.deletePushSubscription",
-   "torOrt": "src/modules/notifications/repository.js:2071",
+   "torOrt": "src/modules/notifications/repository.js:2073",
    "eingabe": {
     "endpoint": "https://push.lauf4.invalid/m03"
    },
@@ -3499,7 +3499,7 @@
      "porte": "notificationsRepository.deletePushSubscription",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2175",
+     "zeile": "src/modules/notifications/repository.js:2177",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -3524,7 +3524,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.deletePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › deaktivieren (src/modules/notifications/push.js:275) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:602 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.deletePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › deaktivieren (src/modules/notifications/push.js:275) »"
    },
    "nach": [
     "2026-12-09|master|rechte-entzug|meldungen|einsatzleiter#kontrolle"
@@ -3544,9 +3544,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.erinnern (src/modules/notifications/repository.js:1940)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.erinnern (src/modules/notifications/repository.js:1942)",
    "tor": "notificationsRepository.erinnern",
-   "torOrt": "src/modules/notifications/repository.js:1940",
+   "torOrt": "src/modules/notifications/repository.js:1942",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -3584,7 +3584,7 @@
      "porte": "notificationsRepository.erinnern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2175",
+     "zeile": "src/modules/notifications/repository.js:2177",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -3609,7 +3609,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.erinnern : ansicht « aucune », chemin « Glocke (en-tête) › ⏰ Erinnerung »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.erinnern : ansicht « aucune », chemin « Glocke (en-tête) › ⏰ Erinnerung »"
    },
    "nach": [
     "2026-12-09|master|rechte-entzug|meldungen|einsatzleiter#kontrolle"
@@ -3629,9 +3629,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.letzteLesemarkierungZuruecknehmen (src/modules/notifications/repository.js:1966)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.letzteLesemarkierungZuruecknehmen (src/modules/notifications/repository.js:1968)",
    "tor": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
-   "torOrt": "src/modules/notifications/repository.js:1966",
+   "torOrt": "src/modules/notifications/repository.js:1968",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -3668,7 +3668,7 @@
      "porte": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2175",
+     "zeile": "src/modules/notifications/repository.js:2177",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -3693,7 +3693,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.letzteLesemarkierungZuruecknehmen : ansicht « aucune », chemin « Glocke (en-tête) › Alle-gelesen zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.letzteLesemarkierungZuruecknehmen : ansicht « aucune », chemin « Glocke (en-tête) › Alle-gelesen zurücknehmen »"
    },
    "nach": [
     "2026-12-09|master|rechte-entzug|meldungen|einsatzleiter#kontrolle"
@@ -3713,9 +3713,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markAlleGelesen (src/modules/notifications/repository.js:1937)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markAlleGelesen (src/modules/notifications/repository.js:1939)",
    "tor": "notificationsRepository.markAlleGelesen",
-   "torOrt": "src/modules/notifications/repository.js:1937",
+   "torOrt": "src/modules/notifications/repository.js:1939",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -3751,7 +3751,7 @@
      "porte": "notificationsRepository.markAlleGelesen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2175",
+     "zeile": "src/modules/notifications/repository.js:2177",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -3776,7 +3776,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markAlleGelesen : ansicht « aucune », chemin « Glocke (en-tête) › Alle als gelesen markieren »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markAlleGelesen : ansicht « aucune », chemin « Glocke (en-tête) › Alle als gelesen markieren »"
    },
    "nach": [
     "2026-12-09|master|rechte-entzug|meldungen|einsatzleiter#kontrolle"
@@ -3796,9 +3796,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markGelesen (src/modules/notifications/repository.js:1924)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markGelesen (src/modules/notifications/repository.js:1926)",
    "tor": "notificationsRepository.markGelesen",
-   "torOrt": "src/modules/notifications/repository.js:1924",
+   "torOrt": "src/modules/notifications/repository.js:1926",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -3835,7 +3835,7 @@
      "porte": "notificationsRepository.markGelesen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2175",
+     "zeile": "src/modules/notifications/repository.js:2177",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -3860,7 +3860,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markGelesen : ansicht « ma », chemin « Glocke › une cloche ouverte (la lecture se pose seule) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markGelesen : ansicht « ma », chemin « Glocke › une cloche ouverte (la lecture se pose seule) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -3883,9 +3883,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markUngelesen (src/modules/notifications/repository.js:1962)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markUngelesen (src/modules/notifications/repository.js:1964)",
    "tor": "notificationsRepository.markUngelesen",
-   "torOrt": "src/modules/notifications/repository.js:1962",
+   "torOrt": "src/modules/notifications/repository.js:1964",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -3923,7 +3923,7 @@
      "porte": "notificationsRepository.markUngelesen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2175",
+     "zeile": "src/modules/notifications/repository.js:2177",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -3948,7 +3948,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markUngelesen : ansicht « ma », chemin « Glocke › ↩ Als ungelesen markieren (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markUngelesen : ansicht « ma », chemin « Glocke › ↩ Als ungelesen markieren (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -3971,9 +3971,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.mitarbeiterEntfernt (src/modules/notifications/repository.js:2057)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.mitarbeiterEntfernt (src/modules/notifications/repository.js:2059)",
    "tor": "notificationsRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/notifications/repository.js:2057",
+   "torOrt": "src/modules/notifications/repository.js:2059",
    "eingabe": {
     "maId": "m15",
     "akteur": "Marek Wolf",
@@ -4000,7 +4000,7 @@
      "porte": "notificationsRepository.mitarbeiterEntfernt",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2175",
+     "zeile": "src/modules/notifications/repository.js:2177",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -4039,9 +4039,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushGeraetAbgleichen (src/modules/notifications/repository.js:2073)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushGeraetAbgleichen (src/modules/notifications/repository.js:2075)",
    "tor": "notificationsRepository.pushGeraetAbgleichen",
-   "torOrt": "src/modules/notifications/repository.js:2073",
+   "torOrt": "src/modules/notifications/repository.js:2075",
    "eingabe": {
     "sub": {
      "endpoint": "https://push.lauf4.invalid/m03",
@@ -4074,7 +4074,7 @@
      "porte": "notificationsRepository.pushGeraetAbgleichen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2175",
+     "zeile": "src/modules/notifications/repository.js:2177",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -4099,7 +4099,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushGeraetAbgleichen : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:198) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:602 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushGeraetAbgleichen : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:198) »"
    },
    "nach": [
     "2026-12-09|master|rechte-entzug|meldungen|einsatzleiter#kontrolle"
@@ -4119,9 +4119,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushProbeAnfordern (src/modules/notifications/repository.js:2075)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushProbeAnfordern (src/modules/notifications/repository.js:2077)",
    "tor": "notificationsRepository.pushProbeAnfordern",
-   "torOrt": "src/modules/notifications/repository.js:2075",
+   "torOrt": "src/modules/notifications/repository.js:2077",
    "eingabe": {
     "endpoint": "https://push.lauf4.invalid/m03",
     "titel": "LAUF 4",
@@ -4148,7 +4148,7 @@
      "porte": "notificationsRepository.pushProbeAnfordern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2175",
+     "zeile": "src/modules/notifications/repository.js:2177",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -4173,7 +4173,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushProbeAnfordern : ansicht « ma », chemin « Profil › Benachrichtigungen › Test senden (src/modules/notifications/push.js:290) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:602 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushProbeAnfordern : ansicht « ma », chemin « Profil › Benachrichtigungen › Test senden (src/modules/notifications/push.js:290) »"
    },
    "nach": [
     "2026-12-09|master|rechte-entzug|meldungen|einsatzleiter#kontrolle"
@@ -4193,9 +4193,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.quittungZuruecknehmen (src/modules/notifications/repository.js:1963)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.quittungZuruecknehmen (src/modules/notifications/repository.js:1965)",
    "tor": "notificationsRepository.quittungZuruecknehmen",
-   "torOrt": "src/modules/notifications/repository.js:1963",
+   "torOrt": "src/modules/notifications/repository.js:1965",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -4233,7 +4233,7 @@
      "porte": "notificationsRepository.quittungZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2175",
+     "zeile": "src/modules/notifications/repository.js:2177",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -4258,7 +4258,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.quittungZuruecknehmen : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.quittungZuruecknehmen : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -4281,9 +4281,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.raeumeAuf (src/modules/notifications/repository.js:2028)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.raeumeAuf (src/modules/notifications/repository.js:2030)",
    "tor": "notificationsRepository.raeumeAuf",
-   "torOrt": "src/modules/notifications/repository.js:2028",
+   "torOrt": "src/modules/notifications/repository.js:2030",
    "eingabe": {
     "praefix": "fz-tuev:",
     "typen": [
@@ -4315,7 +4315,7 @@
      "porte": "notificationsRepository.raeumeAuf",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2175",
+     "zeile": "src/modules/notifications/repository.js:2177",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -4357,9 +4357,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.savePushSubscription (src/modules/notifications/repository.js:2070)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.savePushSubscription (src/modules/notifications/repository.js:2072)",
    "tor": "notificationsRepository.savePushSubscription",
-   "torOrt": "src/modules/notifications/repository.js:2070",
+   "torOrt": "src/modules/notifications/repository.js:2072",
    "eingabe": {
     "sub": {
      "endpoint": "https://push.lauf4.invalid/m03",
@@ -4391,7 +4391,7 @@
      "porte": "notificationsRepository.savePushSubscription",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2175",
+     "zeile": "src/modules/notifications/repository.js:2177",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -4416,7 +4416,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.savePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:253) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:602 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.savePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:253) »"
    },
    "nach": [
     "2026-12-09|master|rechte-entzug|meldungen|einsatzleiter#kontrolle"
@@ -4436,9 +4436,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sende (src/modules/notifications/repository.js:2078)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sende (src/modules/notifications/repository.js:2080)",
    "tor": "notificationsRepository.sende",
-   "torOrt": "src/modules/notifications/repository.js:2078",
+   "torOrt": "src/modules/notifications/repository.js:2080",
    "eingabe": {
     "n": {
      "id": "schicht-zuweisung:m03:23.11-29.11.26:2:3",
@@ -4461,7 +4461,7 @@
      "filter": {
       "key": "eq.state:notifv2"
      },
-     "quelle": "src/modules/notifications/repository.js:998"
+     "quelle": "src/modules/notifications/repository.js:1000"
     }
    },
    "erwartet": {
@@ -4478,7 +4478,7 @@
      "porte": "notificationsRepository.sende",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2175",
+     "zeile": "src/modules/notifications/repository.js:2177",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -4517,9 +4517,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sendeAlle (src/modules/notifications/repository.js:2126)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sendeAlle (src/modules/notifications/repository.js:2128)",
    "tor": "notificationsRepository.sendeAlle",
-   "torOrt": "src/modules/notifications/repository.js:2126",
+   "torOrt": "src/modules/notifications/repository.js:2128",
    "eingabe": {
     "liste": [
      {
@@ -4572,7 +4572,7 @@
      "filter": {
       "key": "eq.state:notifv2"
      },
-     "quelle": "src/modules/notifications/repository.js:998"
+     "quelle": "src/modules/notifications/repository.js:1000"
     }
    },
    "erwartet": {
@@ -4589,7 +4589,7 @@
      "porte": "notificationsRepository.sendeAlle",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2175",
+     "zeile": "src/modules/notifications/repository.js:2177",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -4628,9 +4628,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehen (src/modules/notifications/repository.js:1985)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehen (src/modules/notifications/repository.js:1987)",
    "tor": "notificationsRepository.zurueckziehen",
-   "torOrt": "src/modules/notifications/repository.js:1985",
+   "torOrt": "src/modules/notifications/repository.js:1987",
    "eingabe": {
     "id": "schicht-zuweisung:m03:23.11-29.11.26:2:3",
     "basis": {
@@ -4640,7 +4640,7 @@
      "filter": {
       "key": "eq.state:notifv2"
      },
-     "quelle": "src/modules/notifications/repository.js:856"
+     "quelle": "src/modules/notifications/repository.js:858"
     }
    },
    "erwartet": {
@@ -4657,7 +4657,7 @@
      "porte": "notificationsRepository.zurueckziehen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2175",
+     "zeile": "src/modules/notifications/repository.js:2177",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -4696,9 +4696,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehenAlle (src/modules/notifications/repository.js:2007)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehenAlle (src/modules/notifications/repository.js:2009)",
    "tor": "notificationsRepository.zurueckziehenAlle",
-   "torOrt": "src/modules/notifications/repository.js:2007",
+   "torOrt": "src/modules/notifications/repository.js:2009",
    "eingabe": {
     "ids": [
      "schicht-zuweisung:m03:23.11-29.11.26:2:3",
@@ -4712,7 +4712,7 @@
      "filter": {
       "key": "eq.state:notifv2"
      },
-     "quelle": "src/modules/notifications/repository.js:1041"
+     "quelle": "src/modules/notifications/repository.js:1043"
     }
    },
    "erwartet": {
@@ -4729,7 +4729,7 @@
      "porte": "notificationsRepository.zurueckziehenAlle",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2175",
+     "zeile": "src/modules/notifications/repository.js:2177",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -5078,9 +5078,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.deletePushSubscription (src/modules/notifications/repository.js:2071)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.deletePushSubscription (src/modules/notifications/repository.js:2073)",
    "tor": "notificationsRepository.deletePushSubscription",
-   "torOrt": "src/modules/notifications/repository.js:2071",
+   "torOrt": "src/modules/notifications/repository.js:2073",
    "eingabe": {
     "endpoint": "https://push.lauf4.invalid/m03"
    },
@@ -5125,7 +5125,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.deletePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › deaktivieren (src/modules/notifications/push.js:275) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:602 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.deletePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › deaktivieren (src/modules/notifications/push.js:275) »"
    },
    "nach": [
     "2026-12-09|mitarbeiter|passage|notificationsRepository.deletePushSubscription#kontrolle"
@@ -5140,9 +5140,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushGeraetAbgleichen (src/modules/notifications/repository.js:2073)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushGeraetAbgleichen (src/modules/notifications/repository.js:2075)",
    "tor": "notificationsRepository.pushGeraetAbgleichen",
-   "torOrt": "src/modules/notifications/repository.js:2073",
+   "torOrt": "src/modules/notifications/repository.js:2075",
    "eingabe": {
     "sub": {
      "endpoint": "https://push.lauf4.invalid/m03",
@@ -5195,7 +5195,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushGeraetAbgleichen : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:198) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:602 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushGeraetAbgleichen : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:198) »"
    },
    "nach": [
     "2026-12-09|mitarbeiter|passage|notificationsRepository.pushGeraetAbgleichen#kontrolle"
@@ -5210,9 +5210,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushProbeAnfordern (src/modules/notifications/repository.js:2075)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushProbeAnfordern (src/modules/notifications/repository.js:2077)",
    "tor": "notificationsRepository.pushProbeAnfordern",
-   "torOrt": "src/modules/notifications/repository.js:2075",
+   "torOrt": "src/modules/notifications/repository.js:2077",
    "eingabe": {
     "endpoint": "https://push.lauf4.invalid/m03",
     "titel": "LAUF 4",
@@ -5259,7 +5259,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushProbeAnfordern : ansicht « ma », chemin « Profil › Benachrichtigungen › Test senden (src/modules/notifications/push.js:290) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:602 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushProbeAnfordern : ansicht « ma », chemin « Profil › Benachrichtigungen › Test senden (src/modules/notifications/push.js:290) »"
    },
    "nach": [
     "2026-12-09|mitarbeiter|passage|notificationsRepository.pushProbeAnfordern#kontrolle"
@@ -5274,9 +5274,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.savePushSubscription (src/modules/notifications/repository.js:2070)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.savePushSubscription (src/modules/notifications/repository.js:2072)",
    "tor": "notificationsRepository.savePushSubscription",
-   "torOrt": "src/modules/notifications/repository.js:2070",
+   "torOrt": "src/modules/notifications/repository.js:2072",
    "eingabe": {
     "sub": {
      "endpoint": "https://push.lauf4.invalid/m03",
@@ -5328,7 +5328,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.savePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:253) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:602 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.savePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:253) »"
    },
    "nach": [
     "2026-12-09|mitarbeiter|passage|notificationsRepository.savePushSubscription#kontrolle"
@@ -6472,9 +6472,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.deletePushSubscription (src/modules/notifications/repository.js:2071)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.deletePushSubscription (src/modules/notifications/repository.js:2073)",
    "tor": "notificationsRepository.deletePushSubscription",
-   "torOrt": "src/modules/notifications/repository.js:2071",
+   "torOrt": "src/modules/notifications/repository.js:2073",
    "eingabe": {
     "endpoint": "https://push.lauf4.invalid/m03"
    },
@@ -6519,7 +6519,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.deletePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › deaktivieren (src/modules/notifications/push.js:275) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:602 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.deletePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › deaktivieren (src/modules/notifications/push.js:275) »"
    },
    "nach": [
     "2026-12-09|mitarbeiter|passage|notificationsRepository.deletePushSubscription#kontrolle"
@@ -6539,9 +6539,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushGeraetAbgleichen (src/modules/notifications/repository.js:2073)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushGeraetAbgleichen (src/modules/notifications/repository.js:2075)",
    "tor": "notificationsRepository.pushGeraetAbgleichen",
-   "torOrt": "src/modules/notifications/repository.js:2073",
+   "torOrt": "src/modules/notifications/repository.js:2075",
    "eingabe": {
     "sub": {
      "endpoint": "https://push.lauf4.invalid/m03",
@@ -6594,7 +6594,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushGeraetAbgleichen : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:198) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:602 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushGeraetAbgleichen : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:198) »"
    },
    "nach": [
     "2026-12-09|mitarbeiter|passage|notificationsRepository.pushGeraetAbgleichen#kontrolle"
@@ -6614,9 +6614,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushProbeAnfordern (src/modules/notifications/repository.js:2075)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.pushProbeAnfordern (src/modules/notifications/repository.js:2077)",
    "tor": "notificationsRepository.pushProbeAnfordern",
-   "torOrt": "src/modules/notifications/repository.js:2075",
+   "torOrt": "src/modules/notifications/repository.js:2077",
    "eingabe": {
     "endpoint": "https://push.lauf4.invalid/m03",
     "titel": "LAUF 4",
@@ -6663,7 +6663,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushProbeAnfordern : ansicht « ma », chemin « Profil › Benachrichtigungen › Test senden (src/modules/notifications/push.js:290) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:602 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushProbeAnfordern : ansicht « ma », chemin « Profil › Benachrichtigungen › Test senden (src/modules/notifications/push.js:290) »"
    },
    "nach": [
     "2026-12-09|mitarbeiter|passage|notificationsRepository.pushProbeAnfordern#kontrolle"
@@ -6678,9 +6678,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.savePushSubscription (src/modules/notifications/repository.js:2070)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.savePushSubscription (src/modules/notifications/repository.js:2072)",
    "tor": "notificationsRepository.savePushSubscription",
-   "torOrt": "src/modules/notifications/repository.js:2070",
+   "torOrt": "src/modules/notifications/repository.js:2072",
    "eingabe": {
     "sub": {
      "endpoint": "https://push.lauf4.invalid/m03",
@@ -6732,7 +6732,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.savePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:253) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:602 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.savePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:253) »"
    },
    "nach": [
     "2026-12-09|mitarbeiter|passage|notificationsRepository.savePushSubscription#kontrolle"

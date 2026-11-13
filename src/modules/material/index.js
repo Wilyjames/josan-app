@@ -40,7 +40,7 @@ export {
 export {
   NICHT_ERHALTEN_FEHLER, NICHT_ERHALTEN_STAND, STAND_JE_EIGENTUM,
   eigentumWertVon, materialEigentum, nichtErhaltenSchluessel, nichtErhaltenFehler,
-  meldungLesen, uebergabeFuer, meldungStand, offeneMeldungen,
+  meldungLesen, uebergabeFuer, uebergabenFuer, erhalteneMenge, meldungStand, offeneMeldungen,
   materialNichtErhaltenQuelle,
 } from "./nichterhalten.js";
 // 01.10.2026 · DÉCISION 38 — un Verbrauch solde-t-il le matériel dehors ? Par

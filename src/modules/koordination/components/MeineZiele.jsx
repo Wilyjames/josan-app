@@ -2,7 +2,7 @@
 // ============================================================
 //  MeineZiele — L'ÉCRAN OÙ UNE ABTEILUNG LIT LES ZIELE QU'ON LUI A FIXÉS.
 //
-//  04.09.2026, 16 h 35 · WILFRID : « les Ziele fixés doivent être REÇUS par
+//  04.09.2026, 16 h 35 · PROPRIETAIRE : « les Ziele fixés doivent être REÇUS par
 //  les différentes Abteilungen ».
 //
 //  CE QUI MANQUAIT, ET IL MANQUAIT ENTIÈREMENT. Le Teamleiter pose un Ziel
@@ -25,7 +25,7 @@
 //  pointe sur cette même vue (`ZIEL_VIEW`, notifications/ereignisse.js).
 //
 //  UN SEUL GESTE D'ÉCRITURE, ET C'EST UNE DÉCISION — 04.09.2026, 19 h 55 ·
-//  WILFRID : « quand le Tagesziel est fixé, celui chez qui c'est fixé doit
+//  PROPRIETAIRE : « quand le Tagesziel est fixé, celui chez qui c'est fixé doit
 //  pouvoir faire une Rückmeldung comme quoi le Ziel est erledigt ; ensuite
 //  celui qui a fixé le Ziel doit pouvoir prüfen et complètement abschließen,
 //  ou dire que c'est insuffisant, avec les choses à compléter ».
@@ -55,7 +55,7 @@
 import { tt } from "../../../i18n.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { frage } from "../../../lib/frage.js";
 import { dateLabel } from "../../../lib/dates.js"; import { DROLE_LABEL } from "../../../lib/roles.js";
-import { useKoordination } from "../hooks.js";
+import { useKoordination } from "../hooks.js"; import { KOORD_KEY } from "../repository.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx";   // T28 (12.11) : la panne n'est pas « rien »
 import {
   zieleDerPeriode, zielFortschritt, zielStatusInfo, klickbar, zieleAusserhalbDerPeriode,
   // 04.09.2026 (19 h 55) — la règle PURE du droit de melden : l'écran refuse
@@ -158,11 +158,11 @@ function ZielBlock({ titel, ziele, drole, melden }) {
         {/* 05.09.2026 — L'ÉTAT VIDE A UNE FORME (langue de design premium,
             §7) : bord tireté, icône estompée, texte centré. Le mot ne change
             pas d'une lettre — c'est la surface qui dit « rien ici ». */}
-        {!ziele.length &&
+        {!ziele.length && <LeerOderFehlerSchalter quelle={KOORD_KEY}>
           <div className="empty">
             <span className="empty-ic" aria-hidden="true">🎯</span>
             {tt("Keine Ziele für deine Abteilung in diesem Zeitraum.")}
-          </div>}
+          </div></LeerOderFehlerSchalter>}
         <div className="kf-liste">
           {ziele.map((z) => {
             const si = zielStatusInfo(z.status);

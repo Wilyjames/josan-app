@@ -11,7 +11,7 @@ import { tt } from "../../../i18n.js";
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { anforderungenRepository } from "../index.js";
 import { fuerDichAnsicht } from "../fuerDichAnsicht.js";
-import { tauschRepository, tauschFuerDich } from "../tauschRepository.js";
+import { tauschFuerDich } from "../tauschRepository.js"; import { tauschAntragRepository } from "../tauschAntragRoute.js"; import { frage } from "../../../lib/frage.js"; import { wartetInSchlange, WARTET_TEXT } from "../../../lib/ehrlicheRueckmeldung.js"; import { SONSTIGE_KEY } from "../../antraege/repository.js";   // BA-04 (12.11) : « Tausch an mich » sur la route des Anträge qui marche (tauschAntragRoute.js) ; la voie team_tausch_* reste, non appelée
 import { tauschKarten } from "../tauschAnsicht.js";
 
 const STIL_ID = "ma-fuer-dich-stil";
@@ -48,7 +48,7 @@ function stilEinsetzen() {
   document.head.appendChild(st);
 }
 
-export default function MaFuerDich({ onZiel, toast, nurLesen = false, repo = anforderungenRepository, tauschRepo = tauschRepository }) {
+export default function MaFuerDich({ onZiel, toast, nurLesen = false, repo = anforderungenRepository, tauschRepo = tauschAntragRepository }) {
   const [tausch, setTausch] = useState([]);
   const laufend = useRef(new Set());              // ids im Versand : ein zweiter Tipp wird ignoriert (synchron, vor dem Rendern)
   const [sendet, setSendet] = useState({});       // dieselben ids für die Anzeige : Annehmen UND Ablehnen sind gesperrt
@@ -77,11 +77,11 @@ export default function MaFuerDich({ onZiel, toast, nurLesen = false, repo = anf
   if (nurLesen || (offenAnf === 0 && tausch.length === 0)) return null;
 
   const antwort = async (t, ja) => {
-    if (laufend.current.has(t.id)) return;
+    if (laufend.current.has(t.id)) return; let grund = null; if (!ja) { const r = await frage({ titel: tt("Warum geht es nicht?"), text: tt("Dein Kollege muss wissen, was er suchen soll."), eingabe: { label: "Grund", pflicht: true, platzhalter: tt("z. B. Ich bin an dem Tag selbst eingeplant") }, gefahr: false, okLabel: tt("Absage senden") }); if (!r || !r.ok || !String(r.text || "").trim()) return; grund = String(r.text).trim(); if (laufend.current.has(t.id)) return; }   // BA-04 : une absage exige son motif (le magasin la refuse sans) — même boîte que MaSonstigeAntraege
     laufend.current.add(t.id); setSendet((x) => ({ ...x, [t.id]: true }));
     try {
-      await tauschRepo.antworten(t.id, ja);
-      toast && toast(ja ? tt("Tausch angenommen · wartet auf die Disposition") : tt("Tausch abgelehnt"));
+      await (grund ? tauschRepo.antworten(t.id, ja, grund) : tauschRepo.antworten(t.id, ja));
+      toast && toast(wartetInSchlange(SONSTIGE_KEY) ? tt(WARTET_TEXT) : ja ? tt("Tausch angenommen · wartet auf die Disposition") : tt("Tausch abgelehnt"), wartetInSchlange(SONSTIGE_KEY) ? "warn" : undefined);   // BA-04 : hors ligne, la réponse attend dans la file — l'écran le dit
       setNachlauf((n) => n + 1);
     } catch (e) { toast && toast(tt((e && e.message) || "Speichern fehlgeschlagen"), "err"); }
     finally { laufend.current.delete(t.id); setSendet((x) => { const n = { ...x }; delete n[t.id]; return n; }); }   // auch nach einem Fehler : erneut tippen geht
@@ -99,7 +99,7 @@ export default function MaFuerDich({ onZiel, toast, nurLesen = false, repo = anf
       setOffen(null);
       setNachlauf((n) => n + 1);
     } catch (e) { toast && toast(tt((e && e.message) || "Speichern fehlgeschlagen"), "err"); } finally { laufend.current.delete(k.id); setSendet((x) => { const n = { ...x }; delete n[k.id]; return n; }); }
-  }; const gesehen = async (k) => { if (laufend.current.has(k.id)) return; laufend.current.add(k.id); setSendet((x) => ({ ...x, [k.id]: true })); try { await repo.antworten(k.id, {}); toast && toast(tt("Gesehen gemeldet")); setNachlauf((n) => n + 1); } catch (e) { toast && toast(tt((e && e.message) || "Speichern fehlgeschlagen"), "err"); } finally { laufend.current.delete(k.id); setSendet((x) => { const n = { ...x }; delete n[k.id]; return n; }); } };   // TRANCHÉ D1
+  }; const gesehen = async (k, antwort = {}, wort = "Gesehen gemeldet") => { if (laufend.current.has(k.id)) return; laufend.current.add(k.id); setSendet((x) => ({ ...x, [k.id]: true })); try { await repo.antworten(k.id, antwort); toast && toast(tt(wort)); setNachlauf((n) => n + 1); } catch (e) { toast && toast(tt((e && e.message) || "Speichern fehlgeschlagen"), "err"); } finally { laufend.current.delete(k.id); setSendet((x) => { const n = { ...x }; delete n[k.id]; return n; }); } };   // TRANCHÉ D1
   const umschalten = (id, i) => setHaken((h) => { const n = new Set(h[id] || []); n.has(i) ? n.delete(i) : n.add(i); return { ...h, [id]: n }; });
 
   return (
@@ -123,7 +123,7 @@ export default function MaFuerDich({ onZiel, toast, nurLesen = false, repo = anf
                 aria-expanded={k.punkte.length ? offen === k.id : undefined} onClick={() => tippen(k)}>
                 <span className="fd-text"><b>{tt(k.titel)}</b><small>{tt(k.von)}{k.text ? " · " + k.text : ""}</small></span>
                 {k.etikett && <span className={"fd-frist" + (k.ueberfaellig || k.dringend ? " u" : "")}>{tt(k.etikett)}</span>}
-              </button>{k.gesehen && <div className="fd-liste"><button type="button" className="btn fd-senden" data-anker="fuer-dich-gesehen" disabled={nurLesen || !!sendet[k.id]} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : sendet[k.id] ? tt("Wird gesendet …") : ""} aria-busy={!!sendet[k.id]} onClick={() => gesehen(k)}>{tt("Gesehen")}</button></div>}
+              </button>{k.gesehen && <div className="fd-liste"><button type="button" className="btn fd-senden" data-anker="fuer-dich-gesehen" disabled={nurLesen || !!sendet[k.id]} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : sendet[k.id] ? tt("Wird gesendet …") : ""} aria-busy={!!sendet[k.id]} onClick={() => gesehen(k)}>{tt("Gesehen")}</button></div>}{k.jaNein && <div className="fd-liste fd-tausch-a" data-anker="fuer-dich-ja-nein">{[[true, "Bestätigen"], [false, "Ablehnen"]].map(([ja, w]) => <button key={w} type="button" className={"btn" + (ja ? " fd-senden" : " line")} disabled={nurLesen || !!sendet[k.id]} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} aria-busy={!!sendet[k.id]} onClick={() => gesehen(k, { ja }, "Antwort gesendet")}>{tt(w)}</button>)}</div>}{k.vorOrt && <div className="fd-liste"><button type="button" className="btn fd-senden" data-anker="fuer-dich-vor-ort" disabled={nurLesen || !!sendet[k.id]} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : sendet[k.id] ? tt("Wird gesendet …") : ""} aria-busy={!!sendet[k.id]} onClick={() => gesehen(k, k.vorOrt.antwort, "Bestätigt")}>{tt(k.vorOrt.label)}</button></div>}{/* FAUTE-A2-partiels-09 : sous EIN, l'Aushang se confirme sur place */}
               {k.punkte.length > 0 && offen === k.id && (
                 <ul className="fd-liste">
                   {k.punkte.map((p, i) => (

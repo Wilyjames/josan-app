@@ -114,7 +114,7 @@ import VorlageUnterschrift from "../../../components/VorlageUnterschrift.jsx";
 import DokumentLeser from "../../../components/DokumentLeser.jsx";
 import { unterschriftFeld, feldSeitenIndex } from "../../../lib/dokument/original/unterschriftFelder.js";
 // L5 · 01.10.2026 — le libellé du geste du mode client, écrit une fois.
-import { KUNDENMODUS_GESTE } from "../../../lib/dokument/kundenmodus.js"; import { useEinDokument, vomServer } from "../../../lib/dokument/useEinDokument.js"; import { useVolleVersionsKette } from "../../../lib/dokument/useVersionenArchiv.js";   // K3-DOK-KETTE (R3, #36) : « Versionen » montre la chaîne ENTIÈRE, archive comprise, dans les trois modes
+import { KUNDENMODUS_GESTE } from "../../../lib/dokument/kundenmodus.js"; import { lnOrdreUnterschriftAn, ZUR_UNTERSCHRIFT_SENDEN } from "../../ln/lnOrdre.js";   /* LN-ORDRE W5 (12.11) */ import { useEinDokument, vomServer } from "../../../lib/dokument/useEinDokument.js"; import { useVolleVersionsKette } from "../../../lib/dokument/useVersionenArchiv.js";   // K3-DOK-KETTE (R3, #36) : « Versionen » montre la chaîne ENTIÈRE, archive comprise, dans les trois modes
 // L6 · 01.10.2026 — la phrase du geste pris sans réseau (concept LN digital §8).
 import { gesteMeldung } from "../../../lib/unterwegs-mappe.js"; import { unterschriftSpeichernAusfuehren } from "../../../lib/dokument/unterschriftSpeichern.js"; import { werWort } from "../../datencenter/hausWorte.js"; import { usePadEscape } from "../../../components/padEscape.js";
 
@@ -304,7 +304,7 @@ export default function DokumentAnsicht({
   // ============================================================
   //  08.10.2026 · WORTLAUT 513 — LE GESTE DIRECT DU BAUÜBERWACHER.
   //  « la signature du bauüberwacher doit etre le plus simple possible »
-  //  (Wilfrid, 16 h 40). Mesuré avant : huit taps, six écrans, 4 728 px à
+  //  (Proprietaire, 16 h 40). Mesuré avant : huit taps, six écrans, 4 728 px à
   //  dérouler, deux saisies au clavier (le nom, le mot de passe de la
   //  Sakra). Attendu : un bouton en haut, le trait, « Fertig ».
   //  Quand l'hôte câble `kundenDirekt`, le bouton « Bauüberwacher
@@ -445,7 +445,7 @@ export default function DokumentAnsicht({
   // ============================================================
   //  02.10.2026 · Wortlaut 339 ④ — L'APERÇU MONTRE LE FORMULAIRE ORIGINAL.
   //  « Aperçu à l'écran. Voulez-vous qu'il montre aussi le formulaire
-  //  original ? -formulaire original » (Wilfrid).
+  //  original ? -formulaire original » (Proprietaire).
   //
   //  Un document qui sort sur un original (Checkliste, Kontrolle, les trois
   //  Leistungsnachweise) OUVRE de lui-même la vue de sa pièce : les pages du
@@ -590,7 +590,7 @@ export default function DokumentAnsicht({
   //  Wortlaut 263 ⑥ — LE LN SIGNÉ REVIENT AU LEISTUNGSNACHWEIS-MANAGER.
   //
   //  « Ensuite le ln signer doit pouvoir etre tellecharger en pdf, et
-  //  egalement renvoyer par pdf au leistungsnachweis manager » (Wilfrid,
+  //  egalement renvoyer par pdf au leistungsnachweis manager » (Proprietaire,
   //  30.09). Le retour part DÉJÀ tout seul quand la dernière zone signable
   //  est signée (`ablage.js#unterschreiben`). Ce bouton-ci est l'autre
   //  chemin, celui de la clause : le geste EXPLICITE de celui qui a reçu le
@@ -958,7 +958,7 @@ export default function DokumentAnsicht({
   // menaient, et AUCUN écran ne le posait. Le motif est obligatoire des deux
   // côtés : ici pour que la personne sache qu on le lui demandera, et dans la
   // porte parce qu une garde d écran seule se contourne.
-  const archivieren = () => mitLauf(async () => {   // G17 (Wilfrid 09.11 : « nur die Fassung, mit Nachführen ») : le texte dit que la version précédente revient et que le planFolger poursuit
+  const archivieren = () => mitLauf(async () => {   // G17 (Proprietaire 09.11 : « nur die Fassung, mit Nachführen ») : le texte dit que la version précédente revient et que le planFolger poursuit
     const a = await frage({
       gefahr: true,
       titel: tt("Leistungsnachweis archivieren?"),
@@ -1036,7 +1036,7 @@ export default function DokumentAnsicht({
       {/* 08.10.2026 · Wortlaut 451 : la pièce déjà rangée de cette version a
           été tirée par l'app sur autre chose que l'original seul. Elle reste
           au magasin, hors de sa catégorie ; l'écran le dit, et ce qui sort
-          désormais est l'original de Wilfrid rempli. */}
+          désormais est l'original de Proprietaire rempli. */}
       {vomSystemErzeugt(d) &&
         <p className="dka-hinweis" role="note" data-testid="dka-system-erzeugt" data-anker="dokument.system-erzeugt">
           ⚙️ {tt(SYSTEM_ERZEUGT_LABEL)}: {tt("Die abgelegte Ausgabe dieser Version wurde vom System erzeugt und zählt nicht zu den Dokumenten dieser Kategorie. Maßgeblich ist allein das Original, ausgefüllt.")}
@@ -1101,7 +1101,7 @@ export default function DokumentAnsicht({
                 formulaire, et cet écran « ne coche aucune case ». Un cadenas
                 qui s'ouvre dit ce que le geste fait — il libère —, sans rien
                 attester. */}
-            🔓 {tt("Zur Unterschrift freigeben")}</button>}
+            {lnOrdreUnterschriftAn() ? `✉ ${tt(ZUR_UNTERSCHRIFT_SENDEN)}` : <>🔓 {tt("Zur Unterschrift freigeben")}</>}</button>}   {/* LN-ORDRE W5 : sous AN, le verbe du LN-Postfach et d'ici est le même */}
         {/* §3.2 — le terrain signale un écart. Le geste n'existe que si l'hôte
             câble la porte, et sur un Leistungsnachweis seulement. */}
         {onKorrekturAnfordern && istLnw &&
@@ -1646,7 +1646,7 @@ export default function DokumentAnsicht({
                             {tt("Bitte in Blockschrift schreiben, so verlangt es der Vordruck des Auftraggebers. Die App prüft die Schreibweise nicht.")}
                           </span>
                         </label>}
-                      {/* 06.10.2026 — Wilfrid : « un pad de signature aux endroits
+                      {/* 06.10.2026 — Proprietaire : « un pad de signature aux endroits
                           indiqués, comme pour le Übergabeprotokoll ». La feuille de
                           l'original, déjà chargée par cet écran (`ansicht`), porte la
                           case de CETTE zone mise en évidence, et le trait s'y pose.

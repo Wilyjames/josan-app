@@ -13,6 +13,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { KAT_LABEL } from "../kostenKategorien.js";
 import { statistikRepository } from "../repository.js";
 import { DATEV_KATEGORIEN, datevKopfFehlt, skrVorschlag } from "../../../lib/export/datevBuchungsstapel.js";
+import "./statistikZieleStil.js";   // M3.css-cibles (12.11.2026, wagon W5b-cibles-modules) ; feuille posée dans <head> (MAX_ASSETS, train 37)
 
 const LEER = { berater: "", mandant: "", wjBeginn: "01-01", sachkontenlaenge: 4, skr: "SKR03", konten: {} };
 const label = (k) => (k === "erloes" ? tt("Erlöse (Rechnungen)") : tt(KAT_LABEL[k] || k));

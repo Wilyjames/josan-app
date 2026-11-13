@@ -1,7 +1,7 @@
 // ============================================================
 //  08.10.2026 · CLAUSE 396 — LE MAGASIN DE L'AUDIT-MAPPE.
 //
-//  ORDRE DE WILFRID (Q6, 07.10) : « il doi avoir tout les outils necessaires
+//  ORDRE DE PROPRIETAIRE (Q6, 07.10) : « il doi avoir tout les outils necessaires
 //  pour preparer un audit de la DB. ( et ence moment cette preparation est
 //  tres mediocre et pas conforfortable) ». Puis, clause 396 : « non inclues
 //  les lots Les lots Q5, Q6 et Q7 dans ce deploiement ci ».
@@ -46,7 +46,7 @@
 //  partout. Le refus se REND, dans la forme des autres refus du module audit,
 //  au lieu de lever : un seul chemin dans l'écran.
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js"; import { neueElementSid, istElementSid } from "../../lib/elementSid.js";   // LOT C (11.11.2026)
 import { torWache } from "../../lib/torwache.js";
 import { logEreignis, ohneWarten, akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
@@ -102,7 +102,7 @@ async function spure(e) {
 export function mappeNormalisieren(m) {
   const x = m || {};
   return {
-    id: txt(x.id),
+    id: txt(x.id), ...(istElementSid(x.sid) ? { sid: x.sid } : {}),   // LOT C : la sid de naissance survit à chaque version ; une ancienne Mappe n'en a pas
     titel: txt(x.titel),
     angelegtAm: txt(x.angelegtAm) || null,
     angelegtVon: txt(x.angelegtVon) || null,
@@ -186,7 +186,7 @@ const _roh = {
     const { person, rolle } = handelnde(von);
     const am = jetzt || new Date().toISOString();
     const m = mappeNormalisieren({
-      id: `AM-${am.slice(0, 10).replace(/-/g, "")}-${String(alle.length + 1).padStart(4, "0")}`,
+      id: `AM-${am.slice(0, 10).replace(/-/g, "")}-${String(await mappeLaufVergeben(alle, t)).padStart(4, "0")}`, sid: neueElementSid(),   // LOT G 3 (11.11.2026) : le serveur donne le numéro quand l'interrupteur est EIN (fin du fichier)
       titel: t, angelegtAm: am, angelegtVon: person, version: 1,
       versionen: [{ version: 1, am, von: person, geste: "angelegt" }],
     });
@@ -400,3 +400,20 @@ export const auditMappeRepository = seriellesRepository(AUDIT_MAPPE_KEY, _roh, {
   wache: torWache("audit_mappe"),
   verweigert: (grund) => amRefus("keine_berechtigung", { grund }),
 });
+
+// ============================================================
+//  11.11.2026 · LOT G 3 — LE NUMÉRO D'UNE MAPPE NEUVE EST DEMANDÉ AU SERVEUR.
+//  Avant : `alle.length + 1` — deux appareils ouvrent la Mappe n° 7, et une
+//  Mappe retirée de la liste rendait son numéro à la suivante. Le calcul local
+//  reste le REPLI (interrupteur AUS, fonction absente, hors ligne), à l'octet ;
+//  le plancher envoyé est le plus haut numéro VU (compte ou suffixe), donc le
+//  serveur ne rend jamais un numéro déjà porté (lib/serverNummer.js).
+// ============================================================
+import { nummerZiehen, anfrageFuer } from "../../lib/serverNummer.js";
+export const mappeLaufBoden = (alle) => Math.max((alle || []).length,
+  ...(alle || []).map((m) => { const x = /^AM-\d{8}-(\d{1,7})$/.exec(String((m && m.id) || "")); return x ? Number(x[1]) : 0; }));
+export async function mappeLaufVergeben(alle, titel) {
+  const lokal = (alle || []).length + 1;
+  const n = await nummerZiehen({ domaene: "auditmappe", bereich: "", boden: mappeLaufBoden(alle), anfrage: anfrageFuer("auditmappe|" + String(titel || "")) });
+  return n || lokal;
+}

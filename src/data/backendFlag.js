@@ -15,7 +15,7 @@
 //  Cache mémoire best-effort, rafraîchi toutes les 5 minutes —
 //  un rollback d'équipe se propage donc sans action utilisateur.
 // ============================================================
-import { DEMO, schreibQuittungTeamSetzen } from "../lib/storage.js"; import { kollisionSpurSetzen } from "../lib/kollisionSpur.js";   // 29.10 Kollisions-Spur (ligne neutre : fichier cité par numéro de ligne)
+import { DEMO, schreibQuittungTeamSetzen, offlineSensibelSetzen } from "../lib/storage.js"; import { kollisionSpurSetzen } from "../lib/kollisionSpur.js";   // 29.10 Kollisions-Spur (ligne neutre : fichier cité par numéro de ligne)
 import { istSitzungTot, sitzungTotMelden } from "../lib/sitzung-tot.js"; import { sitzungsPoll, sitzungDa } from "./sitzungsPoll.js";   // 30.10 K1-ABGEMELDET-POLL (ligne neutre)
 import { spiegelStandSetzen } from "./quellenRegister.js"; import { cacheQuelle } from "./queryClient.js"; import { setRollenSchalter } from "../lib/roles.js"; setRollenSchalter(readFromKarte);   // 28.10 EXT-33 A04 : le cache suit la source ; 11.11 U-ROLES-D1 : roles.js reçoit le lecteur de la carte (stammdaten.schreiben_ohne_plan, AUS par défaut)
 
@@ -66,9 +66,9 @@ function ladeKonfig() {
       // elle échouait en silence et l'app se rabattait sur 'kv' — la bonne
       // valeur aujourd'hui, mais pour la mauvaise raison, et sans témoin.
       const tot = istSitzungTot(error, status); if (tot) sitzungTotMelden();
-      if (error || !Array.isArray(data)) { konfigSetzen(null); return tot; }   // 30.10 K1-ABGEMELDET-POLL : `true` (401) arrête la relecture, cf. ./sitzungsPoll.js
+      if (error || !Array.isArray(data)) { if (!konfig) konfigSetzen(null); return tot; }   // L-REFUS-6 · T-03 (11.11) : une relecture TOMBÉE (réseau, 5xx) garde la carte déjà lue — sinon 5 min en « kv » en pleine session (lecture ET écriture changent de chemin)   // 30.10 K1-ABGEMELDET-POLL : `true` (401) arrête la relecture, cf. ./sitzungsPoll.js
       const zeile = (k) => data.find((z) => z && z.key === k);
-      konfigSetzen((zeile("read_from") && zeile("read_from").value) || null);
+      konfigSetzen((zeile("read_from") && zeile("read_from").value) || null);   schalterMerken((zeile("read_from") && zeile("read_from").value) || null);   // off-l-03 ③ : la dernière valeur LUE des interrupteurs « hors ligne » reste sur l'appareil
       spiegelStandSetzen(zeile("kv_spiegel") ? zeile("kv_spiegel").value : null); kollisionSpurSetzen(zeile("kollision_spur") ? zeile("kollision_spur").value : null); schreibQuittungTeamSetzen(zeile("schreib_quittung") ? zeile("schreib_quittung").value : null); return data;   // Vereinigung (K3-QCM-2, Nachzug auf r363.3m) : der Schalter der Schreibquittung vom Train UND das `return data` der Welle — die Boot-Lesung gibt ihre Zeilen weiter (appConfigZeilen, R5)
     } catch { /* app_config indisponible : on reste sur 'kv' */ }
   };
@@ -259,7 +259,7 @@ export function dateienModus(key) {
   return w === "dual" || w === "storage" ? w : "kv";
 }
 // 28.10.2026 · EXT-33 A04 — toute nouvelle carte `read_from` passe ici : si elle diffère de la précédente, le cache TanStack est vidé (data/queryClient.js cacheQuelle).
-function konfigSetzen(neu) { konfig = neu; if (neu) letzteKarte = neu; cacheQuelle(neu); }   // perf-0311 : la dernière carte LUE reste connue (konfigZuletzt)
+function konfigSetzen(neu) { konfig = neu; if (neu) letzteKarte = neu; cacheQuelle(neu); offlineSensibelSetzen(neu ? neu.offline_sensibel : null); }   // perf-0311 : la dernière carte LUE reste connue (konfigZuletzt)
 
 /** EXT-32 (28.10.2026, audit P10/P11) — le bilan des fils de chat (boîte des
  *  Abteilungen, badge de non-lus) calculé au SERVEUR (rpc chat_faden_bilanz,
@@ -372,3 +372,32 @@ let lesungGestartet = false; let letzteKarte = null;
 function lesungMerken() { lesungGestartet = true; }
 export function konfigAusstehend() { return !konfig && lesungGestartet; }
 export function konfigZuletzt() { return letzteKarte; }
+
+// ============================================================
+//  off-l-03 ③ (M2.fautes-app, 12.11.2026) — UN INTERRUPTEUR QUI SERT HORS LIGNE DOIT SE LIRE HORS LIGNE.
+//  La carte ci-dessus ne vit qu'en mémoire : une page rouverte SANS réseau ne la relit pas (`ladeKonfig`,
+//  lecture tombée → `konfigSetzen(null)`), et tout interrupteur y vaut AUS. Mesuré par M2.chef-preuves
+//  (12.11 08:44Z, sonde off-l-03 sous piège) : le patch StartWache allumé par `start_wache_netz_tot`
+//  restait sans effet, réseau mort. Pour les SEULS interrupteurs de `GEMERKTE_SCHALTER`, la dernière
+//  valeur LUE au serveur est gardée sur l'appareil (localStorage `v2:schalter_gemerkt`) et
+//  `schalterAnGemerkt` la rend quand la carte n'a pas pu être lue. Le serveur reste la source : chaque
+//  lecture réussie réécrit (ou efface) la mémoire. Aucun autre interrupteur ne change de lecture.
+// ============================================================
+export const GEMERKTE_SCHALTER = Object.freeze(["start_wache_netz_tot"]);
+const GEMERKT_KEY = "v2:schalter_gemerkt";
+export function schalterMerken(karte) {
+  try {
+    if (typeof localStorage === "undefined") return;
+    const o = {};
+    for (const k of GEMERKTE_SCHALTER) if (karte && karte[k] === "an") o[k] = "an";
+    if (Object.keys(o).length) localStorage.setItem(GEMERKT_KEY, JSON.stringify(o)); else localStorage.removeItem(GEMERKT_KEY);
+  } catch { /* stockage indisponible : on reste sur la carte en mémoire */ }
+}
+/** Comme `schalterAn`, mais pour un interrupteur de `GEMERKTE_SCHALTER`, sans carte lue (hors ligne) : la
+ *  dernière valeur lue au serveur sur cet appareil. Tout autre interrupteur : la carte seule (AUS sans elle). */
+export function schalterAnGemerkt(domain) {
+  ladeKonfig();
+  if (konfig) return konfig[domain] === "an";
+  if (!GEMERKTE_SCHALTER.includes(domain)) return false;
+  try { return typeof localStorage !== "undefined" && JSON.parse(localStorage.getItem(GEMERKT_KEY) || "{}")[domain] === "an"; } catch { return false; }
+}

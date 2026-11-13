@@ -14,6 +14,7 @@
 //  die Entscheidung GENAU EINMAL, mit ihrem Grund, und nichts anderes geht
 //  dabei verloren.
 // ============================================================
+import { berlinDatum } from "../../../lib/dates.js";
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { abwesenheitWirkung, nachrichtEinfuegen } from "../../abwesenheit/wirkung.js";   // u-app1-d : setStatus pose le refus par nachrichtEinfuegen (P095-F2)
@@ -57,6 +58,8 @@ async function ablehnen({ dazwischen = null } = {}) {
       setMsgs: (f) => setMsgs((alt) => f(alt === undefined ? msgsRender : alt)) }),
     ANTRAG_META: { urlaub: { label: "Urlaub / Abwesenheit" } },
     logEreignis: async () => {},
+    berlinDatum,   // LOT C 11.11 (P095-F4) : le message de refus dit la date à l'allemande
+    nachrichtEinfuegen,   // LOT C 11.11 (P095-F2) : le refus se pose par sa clef dérivée (la vraie fonction du module)
     maByName: (sd, n) => (sd.mitarbeiter || []).find((m) => m.name === n) || null,
   };
   const namen = Object.keys(stubs);

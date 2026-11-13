@@ -31,12 +31,13 @@ import { fileURLToPath } from "node:url";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import * as R from "../../lib/roles.js";
 import * as L from "../../modules/notifications/logic.js";
+import { quelle } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 vi.mock("../../supabase.js", () => ({
   supabase: null, IST_STAGING: false, UMGEBUNG: "test", sitzungOertlichSchliessen: () => {},
 }));
 
-const APP = readFileSync(fileURLToPath(new URL("../../legacy/App.jsx", import.meta.url)), "utf8");
+const APP = quelle();
 const STAMM = APP.slice(APP.indexOf("function Stammdaten({"), APP.indexOf("function Stammdaten({") + 120000);
 
 //  Server (r32-feldprojektion-stammdaten-pglite, HALTEN) : wer die Gruppe hält.
@@ -76,10 +77,11 @@ describe("① app:stammdaten — das Écran bietet je Feldgruppe genau, was der 
     expect((STAMM.match(/<fieldset disabled=\{!stammDarf\} className="nur-lesen param-grid">/g) || []).length).toBe(2);
   });
   it("die Mitarbeiter-Tabelle : Felder, × und + nur mit « mitarbeiter », die E-Mail nur mit « email »", () => {
-    for (const f of ["name", "start", "tel", "urlaubTage"]) expect(STAMM, f).toMatch(new RegExp(`disabled=\\{!maDarf\\}[^\\n]*(?:\\n[^\\n]*)?upd\\(m\\.id,"${f}"`));
+    expect(STAMM).toMatch(/disabled=\{!maDarf\|\|!personalaktenDarf\} onSpeichern=\{v=>upd\(m\.id,"name"/);   // LOT C 11.11 (P019) : le nom demande EN PLUS la Personalakte (le serveur le refusait) — plus strict
+    for (const f of ["start", "tel", "urlaubTage"]) expect(STAMM, f).toMatch(new RegExp(`disabled=\\{!maDarf\\}[^\\n]*(?:\\n[^\\n]*)?upd\\(m\\.id,"${f}"`));
     expect(STAMM).toContain('<DatumFeld className="inp cell" disabled={!maDarf} value={m.geburtstag||""}');
     expect(STAMM).toMatch(/type="email" disabled=\{!emailDarf\}[^\n]*upd\(m\.id,"email"/);
-    expect(STAMM).toContain('<button className="edp-del" onClick={()=>del(i)} disabled={!maDarf} title={!maDarf?tt(');   // + Grund im title (audit-knopf-ohne-grund, Koordinator 6494868053)
+    expect(STAMM).toContain('<button className="edp-del" onClick={()=>del(i)} disabled={!maDarf||!personalaktenDarf} title={!maDarf||!personalaktenDarf?tt(');   // LOT C 11.11 (P019) : retirer demande EN PLUS la Personalakte — plus strict ;   // + Grund im title (audit-knopf-ohne-grund, Koordinator 6494868053)
     expect(STAMM).toContain('{maDarf?<button className="btn-addp" style={{marginTop:10}} onClick={add}>{tt("+ Mitarbeiter")}</button>:null}');
   });
   it("die Tür hinter dem Feld : `upd` schreibt nichts, was die Gruppe nicht hält", () => {

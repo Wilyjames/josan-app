@@ -157,7 +157,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
           <div className="kf-zahl"><b className={"tnum " + (blocker.ohneSatz > 0 ? "red" : "")}>
             {blocker.ohneSatz}</b>
             <span>{tt("Null-Euro-Schicht")}</span></div>
-          {/* n°72 — Wilfrid : « on doit voir le montant général ET le montant
+          {/* n°72 — Proprietaire : « on doit voir le montant général ET le montant
               avec les Abzüge ». Les deux retenues se coupent au même endroit
               (onglet Abzüge) : elles se montrent donc ensemble, chacune
               nommée, et le total après retenues paraît dès qu'il en existe
@@ -181,7 +181,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
           {sim.ausfallStunden > 0 &&
             <div className="kf-zahl"><b className="tnum amber">{zahlDe(sim.ausfallStunden)} h</b>
               <span>{tt("Ausfallschichten")}</span></div>}
-        </div>{(konstatOffen > 0 || (bstStand && bstStand.unbestaetigt > 0)) && <div className="hint orange" style={{ marginTop: 8 }}>{/* Foto 3 : les deux sous-avis de la Kachel « Stunden » la faisaient éclater (et, flex oblige, toute la rangée avec elle). Ils se lisent maintenant SOUS la rangée, une ligne chacun, dans l'avis orange existant. */}{konstatOffen > 0 && <div data-anker="lohn-pa-konstat-offen">⏳ {konstatOffen} {tt("Schichten ohne Durchführungs-Konstat — nicht bezahlt bis geklärt")}</div>}{bstStand && bstStand.unbestaetigt > 0 && <div data-anker="lohn-pa-unbestaetigt">✋ {bstStand.unbestaetigt} {tt("Schichten nicht bestätigt — nicht bezahlt")}{bstStand.fremd > 0 ? ` · ${bstStand.fremd} ${tt("Bestätigungen unter Namen, die im Plan fehlen")}` : ""}</div>}</div>}
+        </div>{(konstatOffen > 0 || (bstStand && (bstStand.unbestaetigt > 0 || bstStand.abweichung > 0))) && <div className="hint orange" style={{ marginTop: 8 }}>{/* Foto 3 : les deux sous-avis de la Kachel « Stunden » la faisaient éclater (et, flex oblige, toute la rangée avec elle). Ils se lisent maintenant SOUS la rangée, une ligne chacun, dans l'avis orange existant. */}{konstatOffen > 0 && <div data-anker="lohn-pa-konstat-offen">⏳ {konstatOffen} {tt("Schichten ohne Durchführungs-Konstat — nicht bezahlt bis geklärt")}</div>}{bstStand && bstStand.unbestaetigt > 0 && <div data-anker="lohn-pa-unbestaetigt">✋ {bstStand.unbestaetigt} {tt("Schichten nicht bestätigt — nicht bezahlt")}{bstStand.fremd > 0 ? ` · ${bstStand.fremd} ${tt("Bestätigungen unter Namen, die im Plan fehlen")}` : ""}</div>}{bstStand && bstStand.abweichung > 0 && <div data-anker="lohn-pa-zwei-richter">⚖ {bstStand.abweichung} {tt("Schichten im Plan bestätigt, im Lohn nicht gezählt — zwei Prüfungen urteilen verschieden")}</div>}</div>}
 
         {(anomalien.length > 0 || nullEuro.length > 0) &&
           <div className="pa-tabs no-print" role="tablist" data-anker="lohn-pruef-gruppierung">

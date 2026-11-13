@@ -16,7 +16,7 @@ import { kommServer } from "../kommServer.js";
 import { Ic, Av, AbtAv, PersonAv } from "./kommTeile.jsx";
 import { funktionAnzeige } from "../../../lib/funktionen.js";
 import "./kommRubriken.css"; import "./kommZiele.css";
-import { AVC, avatarFarbe, WALLS, zeileZeit } from "./kommAnsicht.js";
+import { AVC, avatarFarbe, WALLS, zeileZeit, initialen } from "./kommAnsicht.js";
 import { markiertServer, markiertZeile, markiertEntfernen } from "./markiert.js";
 import PostfachAktionen from "./PostfachAktionen.jsx"; import { anrufHref } from "../../../lib/kontakt.js";
 import { chatAbteilungenFuer, posteingangNachMitarbeiter } from "../../chat/logic.js";
@@ -85,11 +85,11 @@ export function PostfachPanel({ faeden, drole, jetzt, onOeffnen, mitarbeiter = [
   return <>
     <div className="lh"><h1>{tt("Postfach")}</h1></div>
     <div className="pf-role"><span className="sel rolesel"><Ic n="person" /><span>{tt(rolle)}</span></span><small>{tt("Angemeldet als")}</small></div>
-    {/* 09.11 KOMM-12 (Wilfrid : « le Postfach doit être mieux intégré ») : le pavé d'explication se replie, comme « Wer entscheidet was? » des Anträge */}
+    {/* 09.11 KOMM-12 (Proprietaire : « le Postfach doit être mieux intégré ») : le pavé d'explication se replie, comme « Wer entscheidet was? » des Anträge */}
     <p className="rq-lead">{tt("Post der Mitarbeiter an die Abteilungen.")} <button type="button" className="km-post-erkl" aria-expanded={erklAuf} onClick={() => setErklAuf((x) => !x)} data-anker="team.post.erklaerung">{tt(erklAuf ? "Weniger" : "Wer liest mit?")}</button>
       {erklAuf && <span className="rq-hint km-block">{tt(lead)} {tt("Den Posteingang der Mitarbeiter lesen alle Büro-Profile, jede Nachricht mit Thema.")}</span>}</p>
     <div className="list km-rubrik">{gruppen.map((g) => <div key={g.id}>
-      <div className="pf-h"><span className="av sm" style={{ "--ab": avatarFarbe(g.wer || g.id) }}>{g.wer ? g.wer.replace(/^MA-(\d)$/, "M$1").replace(/^MA-/, "").slice(0, 2).toUpperCase() : "?"}</span>
+      <div className="pf-h"><span className="av sm" style={{ "--ab": avatarFarbe(g.wer || g.id) }}>{g.wer ? (/^MA-/.test(g.wer) ? g.wer.replace(/^MA-(\d)$/, "M$1").replace(/^MA-/, "").slice(0, 2).toUpperCase() : initialen(g.wer)) : "?"}{/* rev P057-5 : Vor- und Nachname (DH), wie Anträge und Anfragen */}</span>
         <span className="grow"><b>{g.wer}</b><small>{[funktionVon(g), g.ungelesen ? g.ungelesen + " " + tt("ungelesen") : ""].filter(Boolean).join(" · ")}</small></span>
         {!nurLesen && g.id && <button type="button" className="pf-akte" onClick={() => setAkte(g)} data-anker={"team.post.aktionen." + g.id}><Ic n="dots" />{tt("Aktionen")}</button>}</div>
       {g.faeden.map((f) => { const z = postZeile(f, jetzt); return (
@@ -191,7 +191,7 @@ function MarkiertListe({ nurLesen = true, onZurueck, toast = null }) {
 
 export function EinstellungenPanel({ foto = null, name, pushStatus, onPush, onPushAus = null, onArchiv, onProfil, wand, setWand, fadenWand = {}, setFadenWand = null, chats = [], nurLesen = true, toast = null }) {
   const [markiert, setMarkiert] = useState(false);
-  const [fadenId, setFadenId] = useState("");   // 09.11 · KOMM-12 (Wilfrid) : le fond d'UNE conversation se choisit ICI, pas dans le fil
+  const [fadenId, setFadenId] = useState("");   // 09.11 · KOMM-12 (Proprietaire) : le fond d'UNE conversation se choisit ICI, pas dans le fil
   if (markiert) return <MarkiertListe nurLesen={nurLesen} onZurueck={() => setMarkiert(false)} toast={toast} />;
   return <>
     <div className="lh"><h1>{tt("Einstellungen")}</h1></div>

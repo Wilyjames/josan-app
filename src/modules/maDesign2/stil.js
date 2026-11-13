@@ -119,7 +119,7 @@ html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGol
 .maapp:has(.mx-side) .mx-q-plan .mx-sd-links.mx-q-links button svg{width:calc(var(--sp-3) + var(--sp-1) / 2);height:calc(var(--sp-3) + var(--sp-1) / 2)}
 /* « Route » est un lien (a.mx-mini) : l'encre du bouton, jamais le bleu du navigateur (dk-plan.png). */
 .maapp a.mx-mini{color:var(--tinte);text-decoration:none}
-/* 2c (Wilfrid en prod 09.11) : la semaine vide reste une semaine — résumé court en tête, puis les 7 jours « frei ». */
+/* 2c (Proprietaire en prod 09.11) : la semaine vide reste une semaine — résumé court en tête, puis les 7 jours « frei ». */
 .maapp .mx-q-leerwoche .mx-pl-days{margin-top:var(--sp-1)}
 .maapp .mx-q-leer{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;padding:var(--sp-3) var(--sp-4)}
 .maapp .mx-q-leer .mx-tic{flex:none}
@@ -195,7 +195,7 @@ html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGol
 .maapp .mx-q-ws-s header span,.maapp .mx-q-ws-k,.maapp .mx-q-ws-leer{font-size:var(--mx-fs-sm);color:var(--tx-muted)}
 .maapp .mx-q-ws-leer{margin:0}
 .maapp .mx-q-ws-p{list-style:none;margin:var(--sp-1) 0 0;padding:0;display:flex;flex-direction:column;gap:var(--sp-1);font-size:var(--mx-fs-sm);color:var(--tinte)}
-.maapp .mx-q-ws-p li.rot{color:var(--mx-rot)}
+.maapp .mx-q-ws-p li.rot{color:var(--st-gefahr)}
 .maapp .mx-q-ws-p span{color:var(--tx-muted)}
 .maapp .mx-q-ws-f{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--sp-1) var(--sp-3);margin:0;font-size:var(--mx-fs-sm)}
 .maapp .mx-q-ws-f dt{color:var(--tx-muted)}
@@ -212,11 +212,16 @@ html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGol
 /* 09.11 MA-DESIGN-2c (finitions, clair) — Tank « Meine Woche », tuile « Rest » de nuit : un montant négatif (b.neg)
    restait en rouge de jour (rouge de jour sur nachtblau, contraste 2,6). Il prend le rouge de nuit, comme button.neg b. */
 .maapp .mx-tkwk button.mx-on b.neg{color:var(--mx-rot-nacht)}
+/* 11.11 M3.css-ma (balayage CSS, W3-ma ①) — Plan › « Meine Verfügbarkeit » (.mx-q-plan .mx-q-verf, ma-app.js) :
+   de nuit, l'or de la coque s'éclaircit (--mx-gold-tief = clair) et le libellé restait BLANC (--mx-auf-nacht) :
+   1,85:1, mesuré dans l'app. Le texte prend l'encre des fonds d'or (--auf-akzent), comme .mx-btn.gold : 9,3:1.
+   Seule la nuit change ; de jour l'or est sombre et le blanc reste (4,77:1). */
+html[data-theme="dark"] .maapp .mx-q-plan .mx-q-verf{color:var(--auf-akzent)}
 /* 09.11 MA-DESIGN-2c (finitions, monde réel) — Heute « Alles zur Schicht » › Kontakte : des initiales en LETTRES
    (« FM », « FN ») se chevauchaient, la 2e lettre cachée sous l'avatar suivant. Elles s'alignent sans se recouvrir ;
    les numéros de la palette (2, 14, 17) gardent le chevauchement de l'image. */
 .maapp .mx-avs:has(.mx-av[data-buchst]) .mx-av:not(:first-child){margin-left:calc(var(--sp-1) / 2)}
-/* 10.11 HOTFIX (capture de Wilfrid, téléphone, panneau d'une Schicht passée) :
+/* 10.11 HOTFIX (capture de Proprietaire, téléphone, panneau d'une Schicht passée) :
    ① « Nach der Schicht › Zeiten erfassen » : von / bis tombaient à la largeur de leur icône (deux pilules vides) à côté de
       « speichern ». Deux colonnes égales pour von et bis, « speichern » en dessous sur toute la largeur ;
    ② la rangée « Problem … melden / Kann nicht — Einsatzleitung informieren / Notfall » : au téléphone, trois boutons côte à
@@ -226,7 +231,7 @@ html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGol
 .maapp .mx-sd-r[data-anker="mitarbeiter-ist-zeit"]>button{grid-column:1 / -1;width:100%;justify-content:center;min-height:var(--mx-ziel)}
 .maapp:not(:has(.mx-side)) .mx-sd-links.mx-q-links{flex-direction:column}
 .maapp:not(:has(.mx-side)) .mx-sd-links.mx-q-links button{flex:none;width:100%;justify-content:flex-start;gap:var(--sp-2);padding:var(--sp-2) var(--sp-3)}
-/* 10.11 (capture de Wilfrid, téléphone, « Nach der Schicht ») : « hochladen » et « digital erfasst ✓ » écrasaient le mot
+/* 10.11 (capture de Proprietaire, téléphone, « Nach der Schicht ») : « hochladen » et « digital erfasst ✓ » écrasaient le mot
    « Leistungsnachweis » (coupé en « Leistungsnachw »). Au téléphone le libellé prend sa ligne entière, les boutons passent
    dessous, à parts égales et à la hauteur d'un doigt. La rangée Ist-Zeit peut aussi passer à la ligne (pastille + bouton). */
 .maapp [data-testid="mc-ln-ist"]>.mx-sd-r{flex-wrap:wrap}

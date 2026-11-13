@@ -35,6 +35,7 @@ import {
   maAnsichtSchreibrecht, maAnsichtLesequittung,
 } from "../roles.js";
 import { abschlussRepository } from "../../modules/abschluss/repository.js";
+import { quelle } from "../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const PROFILE = Object.keys(DISPO_ALLOW);           // les 14 profils reels
 const STAMM_KEY = "app:stammdaten";
@@ -92,11 +93,11 @@ describe("A2 · un droit suivi de bout en bout : fermer le mois de paie", () => 
     await panneauSpeichern("abschluss", ["master", "chefin"]);
     const ov = await schreibRechteLesen();
     await expect(abschlussRepository.schliessen({
-      monat: MONAT, akteur: "Wilfrid Nya", rolle: "lohn", schreibRechte: ov,
+      monat: MONAT, akteur: "Proprietaire", rolle: "lohn", schreibRechte: ov,
     })).rejects.toThrow(/Geschäftsführung/);
     // le refus ne recite pas trois profils fixes : il ne nomme plus la Lohnbuchhaltung
     await expect(abschlussRepository.schliessen({
-      monat: MONAT, akteur: "Wilfrid Nya", rolle: "lohn", schreibRechte: ov,
+      monat: MONAT, akteur: "Proprietaire", rolle: "lohn", schreibRechte: ov,
     })).rejects.toThrow(/^(?!.*Lohnbuchhaltung)/s);
     expect(await abschlussRepository.fuerMonat(MONAT)).toBeNull();
   });
@@ -105,14 +106,14 @@ describe("A2 · un droit suivi de bout en bout : fermer le mois de paie", () => 
     await panneauSpeichern("abschluss", ["master", "chefin"]);
     const ov = await schreibRechteLesen();
     const neu = await abschlussRepository.schliessen({
-      monat: MONAT, akteur: "Wilfrid Nya", rolle: "chefin", schreibRechte: ov,
+      monat: MONAT, akteur: "Proprietaire", rolle: "chefin", schreibRechte: ov,
       schnappschuss: { summe: 709.29 },
     });
     expect(neu.status).toBe("geschlossen");
     const log = await sGet(EVENTLOG_KEY, []);
     const eintrag = log.find((e) => e.aktion === "lohn_monat_geschlossen" && e.ref === MONAT);
     expect(eintrag, "n158 : l acte qui fige la paie laisse sa ligne").toBeTruthy();
-    expect(eintrag.akteur).toBe("Wilfrid Nya");       // A13 : la personne d abord
+    expect(eintrag.akteur).toBe("Proprietaire");       // A13 : la personne d abord
     expect(eintrag.vorher).toBe("offen");
     expect(eintrag.nachher).toBe("geschlossen");
   });
@@ -159,12 +160,12 @@ describe("A11 · l argent : la matrice prouve que les portes d argent n obeissen
   });
 
   it("rouvrir un mois fige est le geste JUMEAU : meme matrice, meme refus", async () => {
-    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Wilfrid Nya", rolle: "chefin" });
+    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Proprietaire", rolle: "chefin" });
     await expect(abschlussRepository.oeffnen({
       monat: MONAT, grund: "Abzug korrigieren", akteur: "X", rolle: "einsatzleiter",
     })).rejects.toThrow();
     const wieder = await abschlussRepository.oeffnen({
-      monat: MONAT, grund: "Abzug korrigieren", akteur: "Wilfrid Nya", rolle: "chefin",
+      monat: MONAT, grund: "Abzug korrigieren", akteur: "Proprietaire", rolle: "chefin",
     });
     expect(wieder.status).toBe("offen");
   });
@@ -183,7 +184,7 @@ describe("A11 · l argent : la matrice prouve que les portes d argent n obeissen
 
   it("l ecran des euros (loehne) et le bloc 04 de la Bilanz restent aux profils nommes", () => {
     const sehenLoehne = PROFILE.filter((p) => ansichtenVon(p).includes("loehne"));
-    // 01.10.2026, ORDRE DE WILFRID : le Qualitaetsmanagement LIT la paie
+    // 01.10.2026, ORDRE DE PROPRIETAIRE : le Qualitaetsmanagement LIT la paie
     // pour pouvoir signaler ce qui manque (exemple 9 du concept : relever
     // 144 € calcules au lieu de 152 € quand un taux a change de date d effet).
     // Il LIT : aucun domaine d ecriture de la paie ne le nomme, et le bloc 04
@@ -216,13 +217,13 @@ describe("A13 · la trace des roles", () => {
 
   it("la personne ET son role tiennent dans la meme ligne, chacun a sa place", async () => {
     await logEreignis({
-      domaene: "stammdaten", aktion: "schreibrechte_geaendert", akteur: "Wilfrid Nya",
+      domaene: "stammdaten", aktion: "schreibrechte_geaendert", akteur: "Proprietaire",
       rolle: "chefin", ref: "abschluss",
       vorher: "master, chefin, lohn", nachher: "master, chefin",
     });
     const log = await sGet(EVENTLOG_KEY, []);
     const e = log[log.length - 1];
-    expect(e.akteur).toBe("Wilfrid Nya");
+    expect(e.akteur).toBe("Proprietaire");
     expect(e.rolle).toBe("chefin");
     expect(e.vorher).toBe("master, chefin, lohn");
     expect(e.nachher).toBe("master, chefin");
@@ -239,7 +240,7 @@ describe("A13 · la trace des roles", () => {
 
   it("la porte d ECRITURE des droits trace (n158) — la ligne existe au seul endroit qui ecrit la surcharge", async () => {
     const { readFileSync } = await import("node:fs");
-    const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+    const APP = quelle();
     expect(APP).toContain('aktion:"schreibrechte_geaendert"');
     expect(APP).toContain("schreibRechteFehler(bereich,liste)");
   });

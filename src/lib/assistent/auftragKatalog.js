@@ -215,6 +215,12 @@ function zielVon(l) {
     ln: "ln", dokument: "datencenter", fahrzeug: "fzliste", unterkunft: "unterkunft",
     monat: "lohnmonat", auftrag: "projekte", abweichung: "abweichungen", material: "material",
     posten: "plan", schicht: "plan", baustelle: "plan", person: "stamm", kette: "abwesenheiten",
+    //  11.11.2026 (revue P083, wagon 2) — « Zeig mir die Tankbelege » et « Zeig
+    //  mir den Urlaub » ouvraient le PLAN sous l'étape « Den Schirm öffnen, der
+    //  das zeigt » : le plan ne montre ni l'un ni l'autre. La grammaire lit ces
+    //  deux objets ; ils ont leur écran (le profil sans la vue reçoit le refus
+    //  de `go`, pas le plan à la place).
+    tankbeleg: "fuel", urlaub: "abwesenheiten",
   };
   return nach[l.objekt] || "plan";
 }

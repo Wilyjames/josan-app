@@ -16,6 +16,7 @@ import { useState } from "react"; import { heuteIso } from "../../lib/dates.js";
 import { tt } from "../../i18n.js";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de <select> natif
 import { txt, umhaengZiele, zielLabel, kontoUmhaengenAusfuehren } from "./kontoUmhaengen.js";
+import "./stammFelderZiele.css";   // M3.css-cibles-app (12.11.2026, wagon W7) : champs et boutons des Stammdaten ≥ 44 px en tactile
 
 export default function KontoUmhaengen({ konto, von, mitarbeiter, konten, callAdmin, frage, toast, nachher, gesperrt = false }) {
   const [offen, setOffen] = useState(false);

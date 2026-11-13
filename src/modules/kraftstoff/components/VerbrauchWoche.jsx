@@ -3,7 +3,7 @@
 //
 //  « le repere general c est l estimation de la consommation pour le woche
 //  qui s update en temps reels..et chaque montant envoyé se defalque sur
-//  l estimation du woche pour avoir un suivie reel » (Wilfrid, CEO).
+//  l estimation du woche pour avoir un suivie reel » (Proprietaire, CEO).
 //
 //  Trois pieces, une seule lecture (`useVerbrauchsWochen`) :
 //   . `VerbrauchWoche`       : le volet du Leitstand, une table par semaine,
@@ -23,12 +23,15 @@ import { DAYS_S, dateLabel, revDate, heuteIso } from "../../../lib/dates.js";
 // (KraftstoffEinstellungen.jsx) -- ce fichier ne les importe plus.
 import { notificationsRepository } from "../../notifications/repository.js";
 import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js";
+import { schalterAn } from "../../../data/backendFlag.js";
 import { useVerbrauchsWochen } from "../hooks.js";
 import {
   FAHRT_MOTIVE, SCHAETZ_WORT, VERBRAUCH_QUELLE, wochenTage, aktuelleWoche,
   verbrauchAlarme, verbrauchAlarmGlocken, VERBRAUCH_PRUEF_TYP,
 } from "../verbrauchSchaetzung.js";
 
+/** r7xm : l'interrupteur T40 sous lequel le serveur pose la cloche de dépassement. */
+export const KS_ALARM_SERVER_SCHALTER = "kraftstoff:alarm_server";
 const zahl = (x, n = 1) => (x == null ? "" : String(Math.round(x * 10 ** n) / 10 ** n).replace(".", ","));
 const wocheVon = (w) => {
   const t = wochenTage(w);
@@ -81,7 +84,7 @@ export function Rest({ z }) {
 }
 
 /** Lecture seule : le reglage vit desormais dans Einstellungen (NOUVEL
- *  ORDRE DE WILFRID 23.10, §0 bis -- « un endroit ou on met einstellen
+ *  ORDRE DE PROPRIETAIRE 23.10, §0 bis -- « un endroit ou on met einstellen
  *  la tolerance »). Meme regle, meme cle de cache (VERBRAUCH_REGELN_QK) ;
  *  ce bloc ne fait que LIRE et proposer le lien, jamais une seconde
  *  ecriture sur la meme valeur.
@@ -242,6 +245,11 @@ export function VerbrauchAlarm({ lt, weeks = [], mitarbeiter = [], preisEurL = n
   const [tor] = useState(() => waechterTor());
   useEffect(() => {
     if (!wochen) return;
+    // r7xm (12.11.2026, M2) : quand le SERVEUR mène cette famille (T40, 20261112402140,
+    // read_from["kraftstoff:alarm_server"] = "an", la même valeur que lit la RPC), le navigateur
+    // se tait : sinon chaque montant changé renvoyait la cloche (glocke_senden réécrit un texte
+    // changé) et deux porteurs balayaient le même préfixe. Absent ou autre valeur : comme avant.
+    if (schalterAn(KS_ALARM_SERVER_SCHALTER)) return;
     const g = verbrauchAlarmGlocken(wochen, { tt });
     tor.lauf(sollSignatur(g.lot, g.jeWoche), async () => {
       if (g.lot.length) await notificationsRepository.sendeAlle(g.lot);

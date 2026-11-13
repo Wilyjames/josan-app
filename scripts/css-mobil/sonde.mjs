@@ -1,7 +1,7 @@
 // ============================================================
 //  06.11.2026 · LOT css-mobile — LA SONDE DU TÉLÉPHONE.
 //
-//  Ordre de Wilfrid (21:14Z, message A 20261106T211436Z-A-B-3hr1) : l'écran
+//  Ordre de Proprietaire (21:14Z, message A 20261106T211436Z-A-B-3hr1) : l'écran
 //  Mitteilungen de la Dispo à 412 px montre six défauts (titre coupé, barre
 //  KW qui recouvre, double défilement, badges irréguliers, bas sous la barre
 //  de navigation, « 99+ » qui déborde), puis tour de tous les écrans
@@ -31,10 +31,11 @@
 //          [--titel]  (titres de toutes les vues du menu, 360 à 620 px, clair)
 //  Code de sortie : 0 = vert, 1 = au moins un rouge, 2 = sonde cassée.
 // ============================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module";
 import { writeFileSync, mkdirSync } from "node:fs";
 const require = createRequire(import.meta.url);
-const { chromium } = require("playwright");
+const { chromium } = (await import("../lib/playwright-garde.mjs"));
 
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : (process.argv[i + 1] && !process.argv[i + 1].startsWith("--") ? process.argv[i + 1] : true); };
 const BASIS = arg("url", "http://localhost:5199");

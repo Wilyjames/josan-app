@@ -7,7 +7,6 @@
 import { useMemo, useState, useEffect, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../i18n.js";
-import { C } from "../styles.js";
 import { useMaterial } from "../modules/material/hooks.js";
 import { sucheAlles, MIN_ZEICHEN } from "../lib/globalSuche.js";
 import { JosanMarke } from "../modules/smart/components/JosanBand.jsx";
@@ -27,7 +26,7 @@ const norm = (s) => String(s || "").toLowerCase();
 // `entscheidungen` (la file du profil) entrent dans la loupe ; `onFragen`
 // passe la phrase à Josan quand rien ne répond.
 export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin = null, allow = [], onNavigate, onClose,
-  schirme = null, entscheidungen = null, onFragen = null, papierkorbLesbar = true,   // 050-F8 × P100-10 : sans droit de lire le Papierkorb, « Papierkorb » ne mène pas à Personal
+  schirme = null, entscheidungen = null, onFragen = null, papierkorbLesbar = true, drole = null, mitarbeiterId = null,   /* T43 12.11 : profil actif et fiche du compte, pour filtrer les Anträge comme l'écran (AUS suche:antraege_recht = rien ne change) */   // 050-F8 × P100-10 : sans droit de lire le Papierkorb, « Papierkorb » ne mène pas à Personal
   // Lot N4 : les favoris et les récents de l'appareil, montrés avant la
   // première lettre ; `onOrt(pfad)` relit l'adresse dans la coque.
   favoriten = null, zuletzt = null, onOrt = null }) {
@@ -62,8 +61,8 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin
   const akten = aktenQ.data === undefined ? null : aktenQ.data;
   const dokumente = dokQ.data === undefined ? null : dokQ.data;
   const results = useMemo(
-    () => sucheAlles(q, { sd, weeks, material, antraege, rechnreg, fin, allow, akten, dokumente, schirme, entscheidungen, papierkorbLesbar, uebersetze: tt }),
-    [q, sd, weeks, antraege, rechnreg, fin, allow, material, akten, dokumente, schirme, entscheidungen, papierkorbLesbar],
+    () => sucheAlles(q, { sd, weeks, material, antraege, rechnreg, fin, allow, akten, dokumente, schirme, entscheidungen, papierkorbLesbar, drole, mitarbeiterId, uebersetze: tt }),
+    [q, sd, weeks, antraege, rechnreg, fin, allow, material, akten, dokumente, schirme, entscheidungen, papierkorbLesbar, drole, mitarbeiterId],
   );
 
   // Sélection clavier DÉRIVÉE : nouvelle requête → index 0 (aucun effet).
@@ -94,7 +93,7 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin
           laisse lire. */}
       <div className="modal suche-modal" data-anker="schale-suche"
         style={{ maxWidth: 640, width: "94vw", maxHeight: "82vh", overflow: "auto" }}>
-        <div className="modal-h"><span className="antrag-ic" style={{ background: C.prim }}>🔎</span>
+        <div className="modal-h"><span className="antrag-ic" style={{ background: "var(--akzent)", color: "var(--akzent-tinte)" }}>🔎</span>
           <b>{tt("Suche in der ganzen App")}</b>
           <button className="m-x" data-anker="schale-suche-schliessen" onClick={onClose}>{tt("×")}</button></div>
         {/* 04.09.2026, règle (3) : le placeholder disparaît à la frappe — il ne peut pas être la seule étiquette. */}

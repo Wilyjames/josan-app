@@ -5,7 +5,7 @@
 //  vivante » v1 §12 ; concept DB R13 et R16, déclaration due le 13.10.2026.
 //  Versions 1 seules, Wortlaut 274.)
 //
-//  CE QUE WILFRID A DEMANDÉ. Le Teamleiter lance « Audit-Probe — A-9001 —
+//  CE QUE PROPRIETAIRE A DEMANDÉ. Le Teamleiter lance « Audit-Probe — A-9001 —
 //  période choisie », et l'app construit un examen documentaire en six
 //  lignes : prestations réalisées, couverture LN, qualifications à la date
 //  des prestations, Einweisung, Baustellenkontrolle, historique. Chaque

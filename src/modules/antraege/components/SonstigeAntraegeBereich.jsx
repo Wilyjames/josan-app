@@ -13,7 +13,7 @@ import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { DROLE_LABEL, darfSchreiben } from "../../../lib/roles.js";
 // 04.09.2026 — décision de la session (audit § F) : Genehmigen / Ablehnen d'un
 // Antrag est une décision prise pour quelqu'un d'autre. Elle se demande.
-import { frage } from "../../../lib/frage.js";
+import { frage } from "../../../lib/frage.js"; import { vorschussSelbstGesperrt } from "../vorschussNichtSelbst.js";   // zéro S2 client (audit komm 1111) : sous EIN, pas de geste de décision sur son propre Vorschuss
 import { useSonstigeAntraege } from "../hooks.js"; import { altTauschVorschussLesen } from "../repository.js";   // P095-Q1
 import { statusLesenFuer, aktuellerStatus, checkinStatusStufe, CHECKIN_STATUS } from "../checkinStatus.js";   // 07.11. ma-checkin-ns (c)
 import {
@@ -111,7 +111,7 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
   //  est vide, et il dit pourquoi.
   // ============================================================
   const zurueckziehbar = (a.status === "abgelehnt" || a.status === "genehmigt")
-    && kannBearbeiten(drole, a.typ)
+    && (kannBearbeiten(drole, a.typ) && !vorschussSelbstGesperrt(a))
     && !(Array.isArray(a.abzuege) && a.abzuege.length)  // l'argent est parti : autre porte
     && !(a.typ === "tausch" && a.status === "genehmigt" && a.umgesetztVon);
   const zuruecknehmen = async () => {
@@ -126,7 +126,7 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
   };
 
   // ============================================================
-  //  24.09.2026 — ORDRE DE WILFRID (100 % Seitenabdeckung) : LA DISPOSITION
+  //  24.09.2026 — ORDRE DE PROPRIETAIRE (100 % Seitenabdeckung) : LA DISPOSITION
   //  N'AVAIT AUCUN BOUTON SUR UN TAUSCH « KOLLEGE ».
   //
   //  Mesuré à l'écran : ["beantragt","pruefung","rueckfrage"] (plus bas)
@@ -196,7 +196,7 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
           <span key={s.schritt} className={"antrag-tl-schritt tl-" + s.zustand}>{tt(s.wort)}</span>
         ))}
       </div>
-      {["beantragt", "pruefung", "rueckfrage"].includes(a.status) && (kannBearbeiten(drole, a.typ)
+      {["beantragt", "pruefung", "rueckfrage"].includes(a.status) && ((kannBearbeiten(drole, a.typ) && !vorschussSelbstGesperrt(a))
         ? <div data-anker="chefin-vorschuss" className="kf-lt-akt no-print" style={{ flexWrap: "wrap" }}>
             {/* 04.09 — RÈGLE (3), audit-felder B (l.216) : étiquette VISIBLE
                 (un placeholder disparaît à la frappe et n'est plus une
@@ -259,7 +259,7 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
           {/* 24.09.2026 — le seul geste qui manquait à cette carte : la
               Disposition retire un Tausch qui attend encore le collègue, au
               lieu de le laisser dormir sur sa case. */}
-          {kannBearbeiten(drole, a.typ) &&
+          {(kannBearbeiten(drole, a.typ) && !vorschussSelbstGesperrt(a)) &&
             <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap" }}>
               <label className="lbl grow" style={{ minWidth: 0 }}>{tt("Grund (Pflicht)")}
                 <textarea className="inp ta" rows={3}
@@ -281,7 +281,7 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
             {a.kollegeAntwort === "ja" ? "✓ " + tt("Dein Kollege sagt zu") : "✕ " + tt("Dein Kollege sagt ab")}
             {a.kollegeGrund ? " — " + a.kollegeGrund : ""}
           </div>
-          {kannBearbeiten(drole, a.typ) &&
+          {(kannBearbeiten(drole, a.typ) && !vorschussSelbstGesperrt(a)) &&
             <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap" }}>
               {/* 04.09 — RÈGLE (3) : label + trois lignes. */}
               <label className="lbl grow" style={{ minWidth: 0 }}>{tt("Grund (Pflicht)")}
@@ -341,7 +341,7 @@ export function PapierkorbKarte({ a, sa, drole, toast, mitarbeiter = [] }) {
         <span className="kf-chip grau">📅 {tagLbl(a.deletedAt)}</span>
       </div>
       {a.grund && <div className="kf-item-g">{a.grund}</div>}
-      {kannBearbeiten(drole, a.typ) &&
+      {(kannBearbeiten(drole, a.typ) && !vorschussSelbstGesperrt(a)) &&
         <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap" }}>
           {/* 04.09 — RÈGLE (3) : label + trois lignes. */}
           <label className="lbl grow" style={{ minWidth: 0 }}>{tt("Grund (Pflicht)")}

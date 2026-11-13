@@ -40,7 +40,10 @@ const GEB_CSS = fs.readFileSync(path.resolve(process.cwd(), "src/modules/chat/co
 // comme ma-b3.css et les feuilles Team — Vite la pose au chargement du module, donc absente de `css`. Lue ici, pas d'assertion
 // assouplie. Témoin plus bas : sans elle, .kme-ordnung est signalée.
 const KME_CSS = fs.readFileSync(path.resolve(process.cwd(), "src/modules/kraftstoff/ma-eingang.css"), "utf8");
-const STYLE = css + PW_STIL + MA_CABLAGE_CSS + AUDIO_CSS + MQ2_CSS + MODUL_SUCHE_CSS + TEAM_CSS + KOMM_RAHMEN_CSS + KOMM_RUBRIKEN_CSS + B3_CSS + GEB_CSS + KME_CSS + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
+// H-CSS-POSTFACH (12.11) : la densité téléphone du Baustellen-Postfach, posée en <style> par
+// stilEinsetzen() (modules/dateien/postfachTelefon.js ; BaustellenPostfach.jsx l'appelle au montage).
+import { POSTFACH_TELEFON_CSS } from "../modules/dateien/postfachTelefon.js";
+const STYLE = css + PW_STIL + MA_CABLAGE_CSS + AUDIO_CSS + MQ2_CSS + MODUL_SUCHE_CSS + TEAM_CSS + KOMM_RAHMEN_CSS + KOMM_RUBRIKEN_CSS + B3_CSS + GEB_CSS + KME_CSS + POSTFACH_TELEFON_CSS + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
 
 // UNION des feuilles MA-C1/MA-C2 (C.rel-cets, 08.11) : le Profil (ma-profil/profilStil.js) et l'hôte Einreichen (ma-einreichen/ma-c2-host.css)
 // sont lus en texte ; un fichier absent de la branche compte pour vide. Posé APRÈS la ligne STYLE (qu'on ne touche pas : B1/B2/B3 la changent aussi).
@@ -49,7 +52,10 @@ const lesen = (rel) => { const f = path.resolve(process.cwd(), rel); return fs.e
 // Vite la pose au chargement du module, donc absente de `css`. Une classe qu elle ne définit pas reste rouge.
 const STYLE_MA = lesen("src/modules/ma-profil/profilStil.js") + lesen("src/modules/ma-einreichen/ma-c2-host.css") + lesen("src/modules/maB3/ma-b3.css")
   // KOMM-12 (09.11) : la feuille premium Team MA (src/lib/komm12-ma-premium.css), posée en <style> par komm12MaPremium.js (main.jsx:59) — absente de `css`
-  + lesen("src/lib/komm12-ma-premium.css");
+  + lesen("src/lib/komm12-ma-premium.css")
+  // T51 (12.11, M1.ba-14) : les feuilles du Nachtrag-Tracker, importées par leurs composants (TrackerCockpit.jsx & co. `import "./tracker.css"`,
+  // TrackerLoseVergleich.jsx `import "./trackerLoseVergleich.css"`) — Vite les pose au chargement du module, donc absentes de `css`.
+  + lesen("src/modules/projekte/components/tracker.css") + lesen("src/modules/projekte/components/trackerLoseVergleich.css");
 
 
 function jsx(dir) {

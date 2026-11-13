@@ -133,14 +133,14 @@ export function statusWirkung(st){const k=statusSchluessel(st);
 //  comme toute absence payée : « Bezahlte Abwesenheiten … nackter Grundlohn,
 //  ohne Zuschläge »). C'est la case qui ouvre, jamais le code qui suppose.
 // ============================================================
-export let AUSFALL_BEZAHLT_ZUSCHLAEGE=false; export const AUSFALL_OHNE_ZUSCHLAEGE_AB="2026-10-01";   // D1, 26.10.2026 — décision de Wilfrid : « jamais de Zuschläge » sur un Ausfall bezahlt. Dernier mois payé : septembre 2026 ; la case ne vaut plus que pour les Schichten AVANT ce jour.
+export let AUSFALL_BEZAHLT_ZUSCHLAEGE=false; export const AUSFALL_OHNE_ZUSCHLAEGE_AB="2026-10-01";   // D1, 26.10.2026 — décision de Proprietaire : « jamais de Zuschläge » sur un Ausfall bezahlt. Dernier mois payé : septembre 2026 ; la case ne vaut plus que pour les Schichten AVANT ce jour.
 export function setAusfallBezahltZuschlaege(on){AUSFALL_BEZAHLT_ZUSCHLAEGE=!!on;einsatzWeltGeaendert("ausfallZuschlaege",AUSFALL_BEZAHLT_ZUSCHLAEGE);} export function ausfallZuschlagAltRecht(date){const d=regelStichtag(date);const t=d?isoDay(d):"";return !!t&&t<AUSFALL_OHNE_ZUSCHLAEGE_AB;}
 /** LA question, posée une seule fois : cette Wirkung donne-t-elle droit aux
  *  majorations À CE JOUR-LÀ ? `zuschl` vrai = Schicht normale. `lohn` vrai sans
  *  `zuschl` = Ausfall bezahlt — la case ne tranche que AVANT le Stichtag D1 ; un jour absent
  *  ou illisible = nouveau régime (pas d'argent deviné). `lohn` faux = jamais. */
 export const zuschlagPflicht=(w,date)=>!!(w&&(w.zuschl||(w.lohn&&AUSFALL_BEZAHLT_ZUSCHLAEGE&&ausfallZuschlagAltRecht(date))));
-export const prozentSatz=(x)=>{const n=Number(x);if(!Number.isFinite(n))return 0;return Math.trunc(Number((n*10).toPrecision(12)))/10;};   // ORDRE DE WILFRID, 22.10 (§0 bis 23 h 20) : « le calcul des prozent doit etre a 1 chiffre apres la virgule — 6,59 = 6,5 ». TRONQUE, jamais arrondi. `toPrecision(12)` D ABORD : sans lui 29/100*100 vaut 28.999999999999996 et la troncature naive rendrait 28,9 % (mesure : 65 cas sur ~80 000). Vers ZERO. Lecteurs et preuves : fix/ORDRE-PAIE-3-PROZENT-EINE-STELLE.md
+export const prozentSatz=(x)=>{const n=Number(x);if(!Number.isFinite(n))return 0;return Math.trunc(Number((n*10).toPrecision(12)))/10;};   // ORDRE DE PROPRIETAIRE, 22.10 (§0 bis 23 h 20) : « le calcul des prozent doit etre a 1 chiffre apres la virgule — 6,59 = 6,5 ». TRONQUE, jamais arrondi. `toPrecision(12)` D ABORD : sans lui 29/100*100 vaut 28.999999999999996 et la troncature naive rendrait 28,9 % (mesure : 65 cas sur ~80 000). Vers ZERO. Lecteurs et preuves : fix/ORDRE-PAIE-3-PROZENT-EINE-STELLE.md
 // ---------- Zuschläge (V11): frei programmierbare Regeln — Beginn/Ende/Prozent/Tage in den Einstellungen ----------
 export const ZUSCHLAG_DEF={regeln:[
  {id:"z-nacht",name:"Nachtzuschlag",proz:25,typ:"nacht",von:"22:00",bis:"06:00",tage:[],aktiv:true,lohnart:8100},
@@ -359,7 +359,7 @@ export function zuschlagRegelnAm(sd,date){
   return alle.filter((r,i)=>r&&r.aktiv&&!raus.has(i));}
 // ============================================================
 //  05.09.2026 · BEFUND LNS-005 — LE VMA A DEUX LECTURES LÉGITIMES, ET
-//  WILFRID VEUT LE CHOIX (ordre du 05.09, 23 h 15).
+//  PROPRIETAIRE VEUT LE CHOIX (ordre du 05.09, 23 h 15).
 //
 //  LE FAIT MESURÉ (VT-LNS, BEFUNDE.jsonl n°4). `nachweisMonat` calcule le
 //  Verpflegungsmehraufwand — 14,00 € par jour dès 8 h NETTES en déplacement,
@@ -480,7 +480,7 @@ export function vmaMonatLinie(tage,regel){
 // ============================================================
 //  n°292 · WORTLAUT 159 — LE NUMÉRO DE LOHNART VIT DANS LA RÈGLE.
 //
-//  Wilfrid, 20.08 : « il faut des numero fixe et saisissable » · « le numero
+//  Proprietaire, 20.08 : « il faut des numero fixe et saisissable » · « le numero
 //  suit le rang de regle » · « pour l instant mais le steueruberater doit
 //  avoir la possiblite de mettre ses numero lui meme apres ».
 //
@@ -709,7 +709,7 @@ export function zuschlaegeFuer(sd,e,date,rate){
   // Décision 3 (05.09) : la règle est jugée à la DATE DE LA SCHICHT, jamais à
   // celle du jour où quelqu'un ouvre l'écran — et deux versions d'un même nom
   // ne se cumulent pas. C'est ce qui laisse un mois clos à ses valeurs.
-  const ausserKraft=zuschlagAusserKraftAm(REGELN,base);
+  const ausserKraft=zuschlagAusserKraftAm(REGELN,base);let feyD=null,feyJa=false;const feyAm=(d)=>{if(d!==feyD){feyD=d;feyJa=fey.has(isoDay(d));}return feyJa;};   // W2 (M3.vitesse, 12.11) : `d` est UN objet Date par jour (gelebteMinuten, jamais modifié) — l'isoDay du jour se calcule une fois par jour, plus une fois par minute et par règle
   // n°292 : le rang sert au DÉFAUT du numéro, jamais à le recalculer — on
   // parcourt donc la liste avec sa position, et `lohnartFuerRegel` tranche.
   for(let ri=0;ri<REGELN.length;ri++){
@@ -717,7 +717,7 @@ export function zuschlaegeFuer(sd,e,date,rate){
     // DEFAUT S073-8 — une entree `null` dans `regeln` (config abimee, import
     // ancien) faisait lever un TypeError en pleine paie. Une regle illisible
     // ne se calcule pas, et elle n emporte pas les autres avec elle.
-    if(!r||!r.aktiv||!zuschlagZahlt(r))continue;   // ORDRE PAIE n°3 : la garde juge le taux TRONQUE — tout taux sous 0,1 % tronque a 0, donc ne verse plus rien et ne fait plus de ligne (mesure : 0,09 % versait 9 centimes sur 101,25 €). Dit a Wilfrid dans fix/ORDRE-PAIE-3-PROZENT-EINE-STELLE.md §4a
+    if(!r||!r.aktiv||!zuschlagZahlt(r))continue;   // ORDRE PAIE n°3 : la garde juge le taux TRONQUE — tout taux sous 0,1 % tronque a 0, donc ne verse plus rien et ne fait plus de ligne (mesure : 0,09 % versait 9 centimes sur 101,25 €). Dit a Proprietaire dans fix/ORDRE-PAIE-3-PROZENT-EINE-STELLE.md §4a
     if(ausserKraft.has(ri))continue;
     if(r.typ===UEZ_TYP){const ueber=Math.max(0,(+e.net||0)-referenzStundenVon(r)*60);   // K3-ZUSCHLAG-SAETZE : les minutes NETTES au-delà de la Tagesreferenz, sans fenêtre horaire
       if(ueber>0)res.push(zuschlagPosten(r,ri,ueber/60,rate,{typ:UEZ_TYP}));   // K1-LOHN-ZUSCHLAG : € pro Stunde oder %
@@ -735,7 +735,7 @@ export function zuschlaegeFuer(sd,e,date,rate){
       // l'heure sautée du 29.03 rien — `gelebteMinuten` rend ce couple.
       else{const wd=d?(d.getDay()+6)%7:0;
         if(r.typ==="tag")hit=!!d&&(r.tage||[]).includes(wd)&&inWin(t);
-        else if(r.typ==="feiertag")hit=!!d&&fey.has(isoDay(d))&&inWin(t);
+        else if(r.typ==="feiertag")hit=!!d&&feyAm(d)&&inWin(t);
         else if(r.typ==="immer")hit=inWin(t);}
       if(hit){m++;if(iMitternacht>0&&i>=iMitternacht)mNach++;}}
     const h=zuschlagStundenOpt(sd,r,base,{m,mNach,mitternacht:iMitternacht>0,pauseMin,net:+e.net||0,fey,startTag:gel.length&&gel[0].d?isoDay(gel[0].d):(base?isoDay(base):""),fensterLos:v==null||b==null},m>0?stundenAusTeil(m,mNach):0);if(h>0)res.push(zuschlagPosten(r,ri,h,rate));}   /* LN-OPTIMIERUNG ④ NZ ≤ 6 h · ⑤ FZ ganze Schicht am Beginntag (ab 01.12.2026, lib/lnOptimierung.js) */   // ORDRE PAIE n°3 : le taux est tronque AVANT l euro ; l euro lui-meme reste la matiere exacte (n°65)
@@ -848,7 +848,7 @@ export function istEinsatz(e,istRec,datum){
     const n=netMinutes(istRec.von,istRec.bis,tagPlus(datum||(e&&(e.date||e.datum))||null,v));   // R3.3 : la nuit du changement d heure se compte en minutes VECUES, comme le plan (woche.js) et le Vorschlag · ZF-01 : au jour VÉCU de l Ist
     if(n>0)return{e:mitVersatz({...e,von:istRec.von,bis:istRec.bis,net:n},v),ist:true};}
   return{e,ist:false};}
-export const KONSTAT_PFLICHT_AB="2026-10-01"; export const KONSTAT_OFFEN={zaehlt:false,lohn:false,zuschl:false,fuel:false,pending:true,label:"Durchführung nicht konstatiert · Entscheidung offen"}; export function konstatOffen(e,istRec,date){const w=e&&(e.wirk||statusWirkung(e.status));if(!e||e.konstatOffen!==true||!w||!w.zuschl)return false;const d=regelStichtag(date);const t=d?isoDay(d):"";if(!t||t<KONSTAT_PFLICHT_AB||t>=berlinTag(new Date()))return false;return !istEinsatz(e,istRec).ist;}   // D2, 26.10.2026 — décision de Wilfrid : une Schicht PASSÉE (à partir du 01.10, dernier mois payé septembre), confirmée, sans constat de Durchführung NI pointage, n'est pas payée tant que ce n'est pas tranché ; un pointage suffit. Seules les Schichten marquées `konstatOffen` par `weekEinsaetze` (état de Durchführung chargé) sont jugées.
+export const KONSTAT_PFLICHT_AB="2026-10-01"; export const KONSTAT_OFFEN={zaehlt:false,lohn:false,zuschl:false,fuel:false,pending:true,label:"Durchführung nicht konstatiert · Entscheidung offen"}; export function konstatOffen(e,istRec,date){const w=e&&(e.wirk||statusWirkung(e.status));if(!e||e.konstatOffen!==true||!w||!w.zuschl)return false;const d=regelStichtag(date);const t=d?isoDay(d):"";if(!t||t<KONSTAT_PFLICHT_AB||t>=berlinTag(new Date()))return false;return !istEinsatz(e,istRec).ist;}   // D2, 26.10.2026 — décision de Proprietaire : une Schicht PASSÉE (à partir du 01.10, dernier mois payé septembre), confirmée, sans constat de Durchführung NI pointage, n'est pas payée tant que ce n'est pas tranché ; un pointage suffit. Seules les Schichten marquées `konstatOffen` par `weekEinsaetze` (état de Durchführung chargé) sont jugées.
 export function lohnVoll(sd,e,date,istRec,opts=null){ const w=(!(opts&&opts.schaetzung)&&konstatOffen(e,istRec,date))?KONSTAT_OFFEN:(e.wirk||statusWirkung(e.status));   // 04.11.2026 · AUD-D04-G2-006 : `opts.schaetzung` — une ESTIMATION (bandeau « Lohn ≈ » du Wochenplan) dit ce que la semaine va coûter : la porte D2 (constat de Durchführung en attente) retient la PAIE, pas le devis — mesuré « 118:30 h geplant · Lohn ≈ 0,00 € »
   // S15 : la paie regarde EN ARRIÈRE — elle lit `lohnStamm`, qui connaît
   // aussi celui qui vient de partir. Un mois travaillé se paie même quand
@@ -1065,7 +1065,7 @@ export const isSakraEinsatz=(e)=>!!e&&(isSakraFn(e.funktion)||isSakraFn(e.zweitf
 // vieil import) devenait 4 380 minutes nettes — 73 heures, 1 588,24 € pour UNE Schicht au taux de
 // base. Même raisonnement : une saisie impossible ne se paie pas, elle vaut zéro — et zéro se
 // voit. 24:00 reste valable : c'est minuit écrit à la fin d'un poste (22:00-24:00 = 120 min).
-// 21.10.2026 · DÉCISION DE WILFRID — LA NUIT DU CHANGEMENT D'HEURE SE PAIE EN TEMPS ÉCOULÉ.
+// 21.10.2026 · DÉCISION DE PROPRIETAIRE — LA NUIT DU CHANGEMENT D'HEURE SE PAIE EN TEMPS ÉCOULÉ.
 // `b-a` soustrait des heures d'HORLOGE : le changement d'heure ne pouvait pas y entrer, et la
 // nuit de 25 h du 24 au 25.10.2026 se payait 450 min nettes au lieu de 495 (fin mars, 23 h,
 // l'inverse). `datum` est FACULTATIF — le jour du DÉBUT du poste : avec lui les bornes sont de
@@ -1343,7 +1343,7 @@ export function zuschlagBasisAm(sd,maId,datum,satz){
 //  DÉFAUT n°282 — LE n°229 EST RÉTRACTÉ : `ueberzeitZuschlagFuer` A ÉTÉ
 //  RETIRÉE, PAS CORRIGÉE.
 //
-//  DÉCISION DE WILFRID, 19.08.2026 (Wortlaut 154), verbatim :
+//  DÉCISION DE PROPRIETAIRE, 19.08.2026 (Wortlaut 154), verbatim :
 //  « les heures supplementaire vont au compteur » · « et sont considerer le
 //  moi d apres ». Il n'y a plus qu'UN régime, l'AZK. Une heure au-delà du
 //  contrat part TOUJOURS au compte, ne se paie JAMAIS en plus le mois où
@@ -1368,7 +1368,7 @@ export function zuschlagBasisAm(sd,maId,datum,satz){
 //  21.10.2026 · WORTLAUT 455 bis — LES MINUTES RÉELLEMENT VÉCUES D'UNE
 //  VACATION, CHACUNE LUE À SON INSTANT.
 //
-//  DÉCISION DE WILFRID, 21.10 à 22 h 20 (CONSIGNES-SIM5 § 0 bis) : les
+//  DÉCISION DE PROPRIETAIRE, 21.10 à 22 h 20 (CONSIGNES-SIM5 § 0 bis) : les
 //  majorations de la nuit du changement d'heure se comptent sur le temps
 //  VÉCU, et l'attribution du JOUR (Wortlaut 455) ne change pas.
 //
@@ -1414,7 +1414,7 @@ export function gelebteMinuten(base,a,b0,brut,versatz){   // ZF-01 (06.11.2026) 
     out.push({t:q.getHours()*60+q.getMinutes(),d:dd});}
   return merk();}const GELEBT_MERK=new Map();
 // ============================================================
-//  22.10.2026 · ORDRE DE WILFRID (15 h 05, chantier Istzeiten) — LE PLANCHER
+//  22.10.2026 · ORDRE DE PROPRIETAIRE (15 h 05, chantier Istzeiten) — LE PLANCHER
 //  DE PAIE DE 8 HEURES. Ses mots : « on bezahlt tjr 8 stunden (pour toutes
 //  les stunden inferieur ou egale a 8 stunden).. donc pour le payement les
 //  stunden qui sont inferieur a 8 doivent etre majorer automatiquement a
@@ -1459,7 +1459,7 @@ export function mindestAufstockung(tagZeilen, { sonderfall = false, mindestMin =
 //  LE PLANCHER EST DATÉ, comme toute règle d'argent de cette maison (E2b :
 //  « le barème du JOUR DE LA SCHICHT, jamais celui du jour du calcul » ;
 //  même motif que BESTAETIGUNG_PFLICHT_AB et ISTZEIT_PFLICHT_AB) : il vaut
-//  pour les journées À PARTIR du jour de l'ordre de Wilfrid, le 22.10.2026.
+//  pour les journées À PARTIR du jour de l'ordre de Proprietaire, le 22.10.2026.
 //  Une journée d'avant garde la paie d'avant — un mois déjà payé ne se
 //  réécrit pas parce qu'une règle est née après lui.
 export const MINDEST_PFLICHT_AB = "2026-10-22";

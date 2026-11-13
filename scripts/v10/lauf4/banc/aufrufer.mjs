@@ -2696,7 +2696,7 @@ export const AUFRUFER = {
   //  `keinRecht` — un refus qui ne parlait ni de la Lohn ni de l'Abteilung. La
   //  porte est saine aux deux étages : `darfAbteilungChat("lohn","lohn")` rend
   //  vrai, et appelée avec ses trois arguments elle ne rend pas `keinRecht`.
-  //  La règle écrite sous l'ordre de Wilfrid du 12.09.2026 tient.
+  //  La règle écrite sous l'ordre de Proprietaire du 12.09.2026 tient.
   //
   //  MA PREUVE LE DISAIT DÉJÀ, sans qu'on ait à deviner : `aufruf.modus:
   //  "objet"` est la signature de ce repli. Sur le seul 26.11 mes preuves

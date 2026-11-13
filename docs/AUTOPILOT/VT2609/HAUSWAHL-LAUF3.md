@@ -1,6 +1,6 @@
 # LAUF 3 — LES SONDES ET LA LISTE DE CHOIX DE LA MAISON (clause 459)
 
-08.10.2026, branche `l3-hauswahl`. Wilfrid, le 08.10 : « corriger tout ce qui n'est pas ok », « à fond ».
+08.10.2026, branche `l3-hauswahl`. Proprietaire, le 08.10 : « corriger tout ce qui n'est pas ok », « à fond ».
 
 ## LE CONSTAT
 
@@ -206,4 +206,4 @@ Ce libellé n'est pas un mot traduit à la main : il est **calculé**, et la for
 
 Un geste qui doit désigner une option **par sa clé** ne peut plus le faire : `JosanWahl` garde la valeur dans son état React et n'en met rien dans le DOM. Trois gestes du LAUF 3 en dépendent encore, et ils sortent BLOCKED en le disant : deux Baustellenkästen de `be/lnb-3` et un appel de `selectSetzen` dans `be/verwaltung-4`. Partout ailleurs, la clef a pu être remplacée sans rien perdre — par le **rang** quand l'ordre du JSX le fixe, par le **nom** quand la valeur EST le nom, par le **libellé recalculé** quand une formule le produit.
 
-Le remède est dans l'app, pas dans les sondes : que l'option de `JosanWahl` porte sa valeur dans le DOM de la feuille (un `data-wert` sur le `[role="option"]`). Une ligne dans le composant rouvrirait les trois gestes, et rendrait au passage le rang inutile partout où la valeur est la vraie clef. **Ce lot ne touche aucun fichier de l'app** : la décision revient à Wilfrid.
+Le remède est dans l'app, pas dans les sondes : que l'option de `JosanWahl` porte sa valeur dans le DOM de la feuille (un `data-wert` sur le `[role="option"]`). Une ligne dans le composant rouvrirait les trois gestes, et rendrait au passage le rang inutile partout où la valeur est la vraie clef. **Ce lot ne touche aucun fichier de l'app** : la décision revient à Proprietaire.

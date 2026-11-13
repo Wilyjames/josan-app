@@ -164,7 +164,7 @@ describe("R16 A10 · la retention evince une annonce et abandonne ses quittances
 // ------------------------------------------------------------
 //  A10 (2) · CE QUE LA SUPPRESSION EMPORTE — REGLE TRANCHEE
 //
-//  02.09.2026 — decision de Wilfrid, les 245 : retirer un Aushang GARDE ses
+//  02.09.2026 — decision de Proprietaire, les 245 : retirer un Aushang GARDE ses
 //  signatures (elles datent un fait) et ecrit au Verlauf.
 //
 //  ANCIENNE REGLE REMPLACEE : `loeschen` effacait aussi `lesungen[id]`

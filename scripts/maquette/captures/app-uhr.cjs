@@ -5,7 +5,8 @@
 //   [uhr=2026-11-09T09:00:00Z] [hauteur=900] — FIX-TEAM : l'horloge de l'image (scripts/maquette/portes-geometrie.mjs, UHR) et la
 //   hauteur de fenêtre du protocole bureau (hauteur du PNG / DPR) ; par défaut, l'heure et la fenêtre d'avant.
 // La démo ouvre la 2e semaine du monde (App.jsx) : `woche` avance par « Nächste Woche » jusqu'au texte voulu.
-const { chromium } = require("playwright");
+require("../../sondes-garde/nur-vitest.cjs");   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
+const { chromium } = require("../../lib/playwright-garde.mjs");
 const [, , reiter, png, port = "5179", w = "390", dpr = "1", thema = "hell", woche = "", uhr = "2026-11-09T09:00:00Z", hauteur = "900"] = process.argv;
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: +w, height: +hauteur }, deviceScaleFactor: +dpr, timezoneId: "Europe/Berlin", colorScheme: thema === "dunkel" ? "dark" : "light" });

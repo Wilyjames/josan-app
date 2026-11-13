@@ -1580,7 +1580,7 @@
   "anmeldung_im_fenster": {
     "ja": true,
     "code": "ja",
-    "grund": "couloir « SCHIRMA » sans session copiee, formulaire de connexion tenu, coffre pose : la session naitra DANS cette fenetre, avec sa propre famille de refresh token — le maitre de Wilfrid n'est pas touche (K-1715 §2)",
+    "grund": "couloir « SCHIRMA » sans session copiee, formulaire de connexion tenu, coffre pose : la session naitra DANS cette fenetre, avec sa propre famille de refresh token — le maitre de Proprietaire n'est pas touche (K-1715 §2)",
     "karte": "carte de couloir « SCHIRMA » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-03T16:23:12.683Z (session copiee : non)",
     "versucht": true,
     "geste": "nichts",

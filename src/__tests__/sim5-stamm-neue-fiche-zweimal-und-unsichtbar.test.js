@@ -1,5 +1,5 @@
 // ============================================================
-//  STAMM-NEUE-FICHE-ZWEIMAL — 25.10.2026, hotfix de production (Wilfrid) :
+//  STAMM-NEUE-FICHE-ZWEIMAL — 25.10.2026, hotfix de production (Proprietaire) :
 //  « on ne peut pas ajouter de nouveaux Mitarbeiter … et quand on ajoute et
 //  on recharge, ça donne le mauvais ».
 //
@@ -31,8 +31,9 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { mitarbeiterAlphabetisch, NEUER_MITARBEITER_NAME } from "../lib/stammdaten.js";
+import { quelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 const PORTEE = APP.slice(APP.indexOf("function Stammdaten({data,setStammdaten,"));
 const korps = (nom, bis) => {
   const i = PORTEE.search(new RegExp("const " + nom + "\\s*=\\s*(?:async\\s*)?\\("));

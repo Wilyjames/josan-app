@@ -2,7 +2,7 @@
 //  05.09.2026 (KONF2, voie1) — CONFIRMATION A L'ECRAN des correctifs S32,
 //  S33, S34 (docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/{32,33,34}.fix.json).
 //
-//  Ordre de Wilfrid (19 h 50) : NE PAS rejouer les scenarios, NE PAS lire
+//  Ordre de Proprietaire (19 h 50) : NE PAS rejouer les scenarios, NE PAS lire
 //  leur tableau d'impact entier — seulement construire, pour CHAQUE ligne
 //  repariert[], la situation MINIMALE qui la declenche, et lire la surface
 //  qu'elle promet.
@@ -685,7 +685,7 @@ async function liesGlochenDomaines(page, o) {
 export const probe = {
   nom: "s32-s33-s34-konf2-voie1",
   braucht: "sitzung",
-  origine: "S32.fix.json + S33.fix.json + S34.fix.json (2026-09-04/05) — CONFIRMATION A L'ECRAN, ordre de Wilfrid 19h50 (lignes repariert[] uniquement, lot voie1)",
+  origine: "S32.fix.json + S33.fix.json + S34.fix.json (2026-09-04/05) — CONFIRMATION A L'ECRAN, ordre de Proprietaire 19h50 (lignes repariert[] uniquement, lot voie1)",
   joue: async (page, o) => {
     const bilan = { s32: {}, s33: {}, s34: {} };
 
