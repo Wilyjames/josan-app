@@ -155,3 +155,4 @@ REGISTRE (au gel, OUI M1 demandé) : c-eventlog ⑤ compte des déclencheurs 94 
 | T18 sauvegardes (401800, 401810, 401820) | M1 07:33Z : → 38, porteur M1.a2-gestes (m1/t18-sicherung-1113, heure de Berlin à corriger) |
 
 ## 07:40Z — a/train37-1113 @075fdac7a4 : + W10-glocke M3-L10 @7f9a9c3ca1 · A2-partiels @983d589c16 (01 02 03 04 07 09 ; 06 → 38) · T09 ba-21 @7b5ec4de38. TOTAL MONTÉS : 40.
+| fiche lohn:bestaetigt_ein_richter (ba-01 vs prod) | M1 07:36Z : fiche de la prod gardée ; s-lohn04 écrit LA fiche du code du 37 (statusMapAlle + woche.js), wagon fiche à part avec la preuve C6 ; clé éteinte jusque-là |
