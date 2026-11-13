@@ -190,7 +190,17 @@ export function ausserSicht(r, b, h) {
 export function tippZiel(el) {
   if (!el) return el;
   try {
-    if (String(el.tagName || "").toUpperCase() !== "DETAILS") return el;
+    if (String(el.tagName || "").toUpperCase() !== "DETAILS") {
+      // 13.11 (M3, poste 23) : un conteneur peut DÉSIGNER son geste par
+      // `data-tut-tipp` (la ligne du Planungsassistent au téléphone, qui ouvre
+      // le tiroir). Seulement s'il se voit ; sinon on touche l'élément lui-même.
+      const k = typeof el.querySelectorAll === "function" ? el.querySelectorAll("[data-tut-tipp]") : [];
+      for (const z of k) {
+        const r = typeof z.getBoundingClientRect === "function" ? z.getBoundingClientRect() : null;
+        if (r && r.width > 0 && r.height > 0 && !verborgen(z)) return z;
+      }
+      return el;
+    }
     for (const k of el.children || []) if (String(k.tagName || "").toUpperCase() === "SUMMARY") return k;
   } catch { /* on touche l'élément lui-même */ }
   return el;
