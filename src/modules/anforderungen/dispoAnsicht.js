@@ -127,3 +127,17 @@ export function fristStandardZeit(datum, jetzt = new Date()) {
   if ("12:00" > nun) return "12:00";
   return FRIST_ZEITEN.find((z) => z > nun) || FRIST_ZEITEN[FRIST_ZEITEN.length - 1];
 }
+
+/** FAUTE-A2-partiels-29 (audit 13.11) : une Frist d'AUJOURD'HUI dont l'heure est déjà passée (demain 12:00,
+ *  puis le jour changé pour aujourd'hui à 15:10) prend l'heure proposée de D4 (`fristStandardZeit`). Avant :
+ *  l'ancienne heure restait, et le serveur refusait « in der Vergangenheit ». Tout autre cas : inchangé. */
+export function fristKorrigiert(frist, jetzt = new Date()) {
+  const f = String(frist || "");
+  const m = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/.exec(f);
+  if (!m) return frist;
+  const p = (n) => String(n).padStart(2, "0");
+  const heute = `${jetzt.getFullYear()}-${p(jetzt.getMonth() + 1)}-${p(jetzt.getDate())}`;
+  const nun = p(jetzt.getHours()) + ":" + p(jetzt.getMinutes());
+  if (m[1] !== heute || m[2] > nun) return frist;
+  return m[1] + "T" + fristStandardZeit(m[1], jetzt);
+}
