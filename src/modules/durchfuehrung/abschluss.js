@@ -271,7 +271,7 @@ export function abschlussDatenJeSchicht(liste, statusVon = () => "", istZeiten =
     const g = je.get(k);
     g.personen += 1;
     const rec = karte.istFuer(z);
-    if (rec && String(rec.von || "").trim() && String(rec.bis || "").trim()) { g.mitZeit += 1; if (z.status !== "nicht_durchgefuehrt") g.dehorsMitZeit = (g.dehorsMitZeit || 0) + 1; } if (z.status !== "nicht_durchgefuehrt") g.dehors = (g.dehors || 0) + 1;   // FAUTE-A2-partiels-05 (13.11) : Q27 réclame le réel de « la personne qui était dehors » — un « nicht durchgeführt » n'y était pas ; exiger son Ist-Zeit gardait l'Ampel rouge pour toujours, ou forçait des heures fausses (abwesend_mit_zeit)
+    if (rec && String(rec.von || "").trim() && String(rec.bis || "").trim()) g.mitZeit += 1; if (z.status !== "nicht_durchgefuehrt") { g.dehors = (g.dehors || 0) + 1; if (rec && String(rec.von || "").trim() && String(rec.bis || "").trim()) g.dehorsMitZeit = (g.dehorsMitZeit || 0) + 1; }   // FAUTE-A2-partiels-05 (13.11) : Q27 réclame le réel de « la personne qui était dehors » — un « nicht durchgeführt » n'y était pas ; exiger son Ist-Zeit gardait l'Ampel rouge pour toujours, ou forçait des heures fausses (abwesend_mit_zeit)
   }
   return [...je.entries()].map(([k, { z0, personen, mitZeit, dehors = 0, dehorsMitZeit = 0 }]) => {
     const st = String(statusVon(z0.block, z0.tag) || "").trim();
