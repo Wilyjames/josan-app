@@ -720,12 +720,12 @@ const _kettenRoh = {
     if (da) {
       await sSet(KETTEN_KEY, alt.map((k) => (k.id === da.id
         ? { ...k, id: zielId, ...(zielId !== da.id ? { vorherId: da.id } : null),
-          kontext: neuKtx, basis, geaendertAm: am } : k)));
+          kontext: neuKtx, basis, geaendertAm: am, ...(ersatzGewechselt(da, neuKtx) ? { schritte: ohneJa(da.schritte) } : null) } : k)));   // FAUTE-A2-partiels-13 (décision M1 13.11) : un oui se donne pour UNE personne — changer de remplaçant efface les oui
       await spure({ aktion: "kette_kontext_geaendert", akteur: person,
         rolle: DROLE_LABEL[rolle] || rolle, ref: zielId,
         vorher: txt(da.kontext && da.kontext.ersatz) || null,
         nachher: txt(neuKtx && neuKtx.ersatz) || null,
-        details: { kette: def.code, angefangen, ...(zielId !== da.id ? { vorherId: da.id } : null) } });
+        details: { kette: def.code, angefangen, ...(zielId !== da.id ? { vorherId: da.id } : null), ...(ersatzGewechselt(da, neuKtx) ? { jaGeloescht: nurListe(da.schritte).filter((s) => s.freigabe).map((s) => s.code) } : null) } });
       const frisch = findeK(nurListe(await sGet(KETTEN_KEY, null)), zielId);
       return { neu: false, geaendert: true, unveraendert: false,
         kette: { ...frisch, stand: ketteStand(frisch), zaehler: ketteZaehler(frisch) } };
@@ -1245,4 +1245,16 @@ function lektionTitel(kette, code) {
 function lektionAusfuehrer() {
   return Object.fromEntries(["ln", "unterkunft", "material"].map((b) => ["lektion_beachten_" + b, (kette, opt) =>
     aufgabeFuer(kette, "lektion_beachten_" + b, { ...opt, besitzerRolle: lektionTraeger(b), titel: lektionTitel(kette, "lektion_beachten_" + b) })]));
+}
+
+// FAUTE-A2-partiels-13 (audit 13.11 ; décision de M1, déléguée par le propriétaire, 07:48Z) — UN OUI SE DONNE POUR
+// UNE PERSONNE. Un oui posé pour le remplaçant A valait encore pour B choisi ensuite, tant que l'étape 1 n'était pas
+// partie (kette.js:341 : le remplaçant est hors de la base). Changer de remplaçant efface donc les oui (l'étape revient
+// « offen ») ; le Verlauf nomme les oui effacés (`jaGeloescht`). Un dossier commencé refuse déjà le changement (01).
+function ersatzGewechselt(da, neuKtx) {
+  const vorher = txt(da && da.kontext && da.kontext.ersatz).toLowerCase(), nachher = txt(neuKtx && neuKtx.ersatz).toLowerCase();
+  return !!vorher && !!nachher && vorher !== nachher;
+}
+function ohneJa(schritte) {
+  return nurListe(schritte).map((s) => (s && s.freigabe ? { ...s, freigabe: null, stand: s.stand === "zu_genehmigen" ? "offen" : s.stand } : s));
 }
