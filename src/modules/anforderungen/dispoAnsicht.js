@@ -7,7 +7,7 @@
 //  filtrer, nommer et bâtir la demande de « stellen » ; le serveur juge tout
 //  (droit Dispo, type, Frist obligatoire, destinataires avec compte).
 // ============================================================
-import { ANFORDERUNG_TYP, neueAnforderungId } from "./anforderungen.js";
+import { ANFORDERUNG_TYP, neueAnforderungId } from "./anforderungen.js"; import { ficheAktiv } from "../stammdaten/ficheLuecken.js";   // FAUTE-A2-partiels-30 (13.11)
 
 /** Les filtres du panneau (maquette : Alle · Überfällig · Heute & morgen). */
 export const ANFORDERUNG_FILTER = Object.freeze([
@@ -72,10 +72,10 @@ export function anforderungenPastille(lesung) {
 }
 
 /** Les Mitarbeiter proposés comme destinataires (Stammdaten), actifs, triés, filtrés par la recherche. */
-export function empfaengerWahl(mitarbeiter, suche = "") {
+export function empfaengerWahl(mitarbeiter, suche = "", { austrittPruefen = false, heute = "" } = {}) {   // FAUTE-A2-partiels-30 : sous EIN (l'appelant lit l'interrupteur), une fiche sortie (`austritt` passé, ficheAktiv) n'est plus proposée
   const q = String(suche || "").trim().toLowerCase();
   return (Array.isArray(mitarbeiter) ? mitarbeiter : [])
-    .filter((m) => m && m.id && m.name && m.aktiv !== false && !m.ausgetreten)
+    .filter((m) => m && m.id && m.name && m.aktiv !== false && !m.ausgetreten && !(austrittPruefen && !ficheAktiv(m, heute)))
     .filter((m) => !q || String(m.name).toLowerCase().includes(q))
     .map((m) => ({ id: String(m.id), name: String(m.name) }))
     .sort((x, y) => x.name.localeCompare(y.name, "de"));
@@ -136,4 +136,11 @@ export function fristBeiDatumWechsel(datum, zeit, jetzt = new Date()) {
   const nun = p(jetzt.getHours()) + ":" + p(jetzt.getMinutes());
   return datum === heute && zeit <= nun ? fristStandardZeit(datum, jetzt) : zeit;
 }
+
+// 13.11.2026 · FAUTE-A2-partiels-30 — le filtre `!m.ausgetreten` lisait un
+// champ qu'aucune fiche ne porte : une sortie s'écrit `austritt: "AAAA-MM-JJ"`
+// (ficheLuecken.js `ficheAktiv`, décision n°25). Interrupteur
+// read_from["anforderungen.austritt_filter"] = "an"
+// (docs/schalter/anforderungen-austritt-filter.md), lu par l'appelant.
+export const AUSTRITT_FILTER_SCHALTER = "anforderungen.austritt_filter";
 
