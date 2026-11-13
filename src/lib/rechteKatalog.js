@@ -88,9 +88,9 @@ export const SONDERRECHTE = Object.freeze([
   { recht: "sonder.verdienst_je_person", gruppe: "Lohn", label: "Verdienst € je Person sehen",
     erklaerung: "Sieht Lohn- und Verdienstbeträge in Euro für einzelne Personen. Stunden je Person und Kosten je Baustelle bleiben für die anderen sichtbar.",
     standard: LOHN_JE_PERSON },
-  { recht: "sonder.verdienst_eigen", gruppe: "Lohn", label: "Eigenen Verdienst in € sehen (Mitarbeiter-App)",
-    erklaerung: "Der Mitarbeiter sieht in seiner App die Euro-Beträge seines eigenen Verdienstes.",
-    standard: ["mitarbeiter"] },   // FAUTE-A2-droits-03 (13.11.2026) : Haken mort (aucun lecteur) ; standard [] SEULEMENT sous l'interrupteur rechte:verdienst_eigen_leer (fin de fichier) ; label/erklaerung = saat W4 030000 byte-égale + table rechte_katalog → migration à part
+  { recht: "sonder.verdienst_eigen", gruppe: "Lohn", label: "Eigenen Verdienst in € sehen (Mitarbeiter-App) — ohne Wirkung",
+    erklaerung: "Ohne Wirkung : kein Bildschirm liest dieses Recht. Der Mitarbeiter sieht keine eigenen €-Beträge.",
+    standard: ["mitarbeiter"] },   // FAUTE-A2-droits-03 (13.11.2026) : Haken mort (aucun lecteur) ; standard [] SEULEMENT sous l'interrupteur rechte:verdienst_eigen_leer (fin de fichier) ; label/erklaerung : texte neuf porté par la migration nommée dans TEXT_NACH_W4 (scripts/w4/rechte-saat.mjs), bloc W4 byte-égal
   { recht: "mitarbeiter.write", gruppe: "Personal & Kosten", label: "Mitarbeiter-Stammdaten pflegen",
     erklaerung: "Legt Mitarbeiter-Fichen an und ändert sie (Name, Telefon, Adresse, Funktionen). Prüft der Server.",
     standard: MITARBEITER_WRITE_SERVER },
@@ -268,8 +268,8 @@ export function standardMatrix() {
 // ============================================================
 //  FAUTE-A2-droits-03 · 13.11.2026 (M2.a2-droits, porté par M2.s-droits37, ordre M1)
 //  `sonder.verdienst_eigen` n'a AUCUN lecteur (aucun écran, aucune garde serveur) :
-//  son Haken ne fait rien. Le label et l'erklaerung restent ceux de la saat W4 (030000, byte-égale ;
-//  l'écran lit le label de la table rechte_katalog) : leur correction demande une migration (à part).
+//  son Haken ne fait rien. Le label et l'erklaerung le disent (partie 2, train 38) : texte neuf dans la table
+//  rechte_katalog par la migration de TEXT_NACH_W4 (scripts/w4/rechte-saat.mjs) ; bloc W4 de 030000 byte-égal.
 //  Son STANDARD reste ["mitarbeiter"] (= la saat 20261028030000, parité Alt = Neu
 //  des bancs w4) tant que l'interrupteur est AUS. AN (read_from
 //  ["rechte:verdienst_eigen_leer"] = "an") : standard [] (= la décision ② de

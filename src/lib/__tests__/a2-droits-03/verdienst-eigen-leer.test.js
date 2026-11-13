@@ -1,7 +1,7 @@
 // ============================================================
 //  FAUTE-A2-droits-03 (13.11.2026, M2.a2-droits ; porté par M2.s-droits37, ordre M1)
 //  `sonder.verdienst_eigen` (rechteKatalog.js) : un Haken sans lecteur.
-//  ① le label et l'erklaerung ne bougent pas ici (saat W4 byte-égale ; migration à part) ;
+//  ① le label et l'erklaerung disent « ohne Wirkung » ; ⑥ ce texte est porté par SA migration (TEXT_NACH_W4) ;
 //  ② AUS (défaut, aujourd'hui) : standard ["mitarbeiter"] — la saat 20261028030000,
 //     parité Alt = Neu des bancs w4 inchangée ;
 //  ③ AN (read_from["rechte:verdienst_eigen_leer"] = "an") : standard [] — la décision ②
@@ -21,11 +21,18 @@ afterEach(() => _readFromFuerBank({}));
 const ohne = (k) => k.filter((e) => e.recht !== R).map((e) => [e.recht, [...e.standard].sort().join(",")]);
 
 describe("FAUTE-A2-droits-03 · sonder.verdienst_eigen", () => {
-  it("① label et erklaerung inchangés (= saat W4 030000 byte-égale ; leur correction passe par une migration à part)", () => {
+  it("① label et erklaerung disent « ohne Wirkung » (sans interrupteur : texte seul, aucun droit)", () => {
     const e = SONDERRECHTE.find((x) => x.recht === R);
-    expect(e.label).toBe("Eigenen Verdienst in € sehen (Mitarbeiter-App)");
+    expect(e.label).toBe("Eigenen Verdienst in € sehen (Mitarbeiter-App) — ohne Wirkung");
+    expect(e.erklaerung).toMatch(/^Ohne Wirkung : kein Bildschirm liest dieses Recht\./);
     _readFromFuerBank({ [VERDIENST_EIGEN_LEER_SCHALTER]: "an" });
     expect(rechteKatalog().find((x) => x.recht === R).label).toBe(e.label);
+  });
+  it("⑥ le texte neuf est porté par SA migration (TEXT_NACH_W4) ; le bloc W4 garde le texte de 030000", async () => {
+    const { textNachW4Fehlt, TEXT_NACH_W4 } = await import("../../../../scripts/w4/rechte-saat.mjs");
+    expect(Object.keys(TEXT_NACH_W4)).toEqual([R]);
+    expect(TEXT_NACH_W4[R].label).toBe("Eigenen Verdienst in € sehen (Mitarbeiter-App)");
+    expect(textNachW4Fehlt()).toEqual([]);
   });
   it("② AUS (défaut) : standard [\"mitarbeiter\"], comme la saat 030000", () => {
     _readFromFuerBank({});
