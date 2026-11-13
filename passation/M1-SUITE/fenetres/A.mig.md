@@ -46,6 +46,7 @@
 - 21:50Z : A5/g24 ABANDON confirmé (banc corbeille). meine_dokumente : 433050 réservé sous condition OUI M4 (question AUS posée).
 - 22:26Z : 432670 : garde de MES sondes fausse (pas la migration). Emboîtement OK (matrice locale). Sondes v2 @32961e2964. OUI tient, staging bon, prod possible.
 - 22:28Z : 433050 meine_dokumente @0037156bbe OUI, sondes @9dab81db26.
+- 22:32Z : 433060 attribué à M3.paiea39 (B5 décision Lohnmanager), relecture avant pose.
 - 20:41Z : OUI 432930 complément (926f4842) ; OUI 432990 v2 (170c3b58), sondes @2b279ebf8e ; NON 432970 (classe + banc KERN).
 - 20:49Z : D3 432920 : option A possible (porte e18_t1) → re-relecture si réécrite.
 - 21:05Z : prod coord/train-ecrans-5 @46b5f01613 ; vs 1e9ec7af02 : +432650 +432660 seulement (cohérent avec les poses). 432680 pas encore dans l'arbre de prod.
