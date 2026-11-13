@@ -249,6 +249,19 @@ ${alle(".kf-item", "padding:12px 14px")}
 .dispo-plan .k2-team .k2-in-uk{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .dispo-plan .k2-team .uk-chip{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 }
+/* ⑥ 13.11 (train 38, wagon 36, ba-24) — téléphone ≤ 420 px : l'équipe du Kasten ne déborde plus de côté.
+   Sous 820 px la table prend min-width:max-content (styles.js) : à 390 px le select « Funktion » sortait à
+   gauche, les « Name … » de « Gemeldet als » à droite (104→416 px). Ici chaque ligne se replie en grille de
+   deux colonnes ; l'en-tête suit la MÊME grille, chaque titre reste au-dessus de sa cellule. Rien n'est retiré. */
+@media screen and (max-width:420px){
+.dispo-plan .k2-teamwrap table.k2-team{display:block;width:100%;min-width:0}
+.dispo-plan .k2-team>thead,.dispo-plan .k2-team>tbody{display:block}
+.dispo-plan .k2-team tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--sp-2)}
+.dispo-plan .k2-team th,.dispo-plan .k2-team td,.dispo-plan .k2-team th.c,.dispo-plan .k2-team td.c{min-width:0;padding-left:4px;padding-right:4px}
+.dispo-plan .k2-team td>*,.dispo-plan .k2-team .nwahl,.dispo-plan .k2-team .nwahl-feld{max-width:100%;min-width:0}
+.dispo-plan .k2-team select,.dispo-plan .k2-team .k2-in{min-width:0;max-width:100%}
+.dispo-plan .k2-team .nwahl-refus{white-space:normal;overflow-wrap:anywhere}
+}
 /* ---- fin ANKER-css-seite-wochenplan ---- */
 /* == ANKER-css-seite-postfach-datencenter == ① Postfach : la phrase d aide des filtres (« Erst „Von
    Mitarbeitern eingegangen“ … ») occupait une seule case de la grille des champs, 188 px, en serpent de
