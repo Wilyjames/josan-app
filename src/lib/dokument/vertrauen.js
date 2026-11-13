@@ -1181,41 +1181,10 @@ export function dokumentDimensionen(dok, gabarit, einsaetze = [], { kette = null
   //  ouvertes etaient lues AVANT l'acceptation, donc une demande du matin
   //  bloquait pour toujours l'acceptation du soir. Ne restent ouvertes que les
   //  demandes posterieures a la derniere acceptation.
-  //  l-revue-b (11.11.2026) · n°59 — DEUX INSTANTS NE SE COMPARENT PAS COMME
-  //  DU TEXTE, et c'est une ACCEPTATION qu'ils gardent.
-  //
-  //  Le filtre comparait `txt(a.am) > angenommenAm`, soit deux CHAÎNES. Deux
-  //  horodatages ISO du même instant peuvent s'écrire de deux façons (`Z` ou
-  //  un décalage `+01:00`), et le classement texte se trompe alors : une
-  //  acceptation notée `2026-11-11T18:00:00+01:00` (= 17:00 Z) passait pour
-  //  POSTÉRIEURE à une correction demandée à `2026-11-11T17:30:00.000Z`. La
-  //  demande était jetée, et le dossier disait « Vom Manager angenommen »
-  //  alors qu'une correction avait été demandée depuis — le faux vert que le
-  //  §3.6 interdit en toutes lettres, et celui qui mène à la suite du
-  //  traitement. En miroir, une demande ANTÉRIEURE écrite avec un décalage
-  //  rouvrait un contrôle que personne n'avait rouvert.
-  //
-  //  La bonne manière était déjà dans ce fichier, 200 lignes plus haut :
-  //  `umlaufHinzufuegen` compare ses instants par `Date.parse` avec
-  //  `Number.isFinite` des deux côtés. Deux façons de comparer deux instants
-  //  dans un même fichier, et c'était la faible qui gardait l'acceptation.
-  //
-  //  UN INSTANT ILLISIBLE LAISSE LA DEMANDE OUVERTE. `entscheidungEintrag`
-  //  exige une heure, pas une heure LISIBLE : une demande dont l'heure ne se
-  //  lit pas ne peut pas être déclarée antérieure à l'acceptation, et un
-  //  inconnu ne devient jamais « accepté » (n°449/n°450). Même règle pour
-  //  l'acceptation elle-même : son heure illisible laisse tout ouvert.
-  //  (L'ORDRE des décisions, lui, reste celui du registre — il est append-only
-  //  et c'est lui qui dit laquelle est la dernière.)
   const letzteAnnahme = kontrollEntscheidungen.filter((e) => e.art === D_ANGENOMMEN).pop() || null;
-  const angenommenAm = letzteAnnahme ? Date.parse(txt(letzteAnnahme.am)) : NaN;
+  const angenommenAm = letzteAnnahme ? Date.parse(txt(letzteAnnahme.am)) : NaN; // n°59 : des instants, pas du texte (fin de fichier)
   const offeneAnfragen = anfragen === null ? null
-    : (Number.isFinite(angenommenAm)
-      ? anfragen.filter((a) => {
-        const t = Date.parse(txt(a.am));
-        return !Number.isFinite(t) || t > angenommenAm;
-      })
-      : anfragen);
+    : (Number.isFinite(angenommenAm) ? anfragen.filter((a) => anfrageNachAnnahme(a, angenommenAm)) : anfragen);
   const kontrolle = d.zustand === Z_ABGELEHNT
     ? dim("kontrolle", "abgelehnt", { zustand: d.zustand })
     : offeneAnfragen !== null && offeneAnfragen.length
@@ -1335,3 +1304,35 @@ export const VERTRAUEN_ZUSTAENDE_GUELTIG = [
 
 /** Témoin : les trois arts du bloc des signatures sont ceux du contrat. */
 export const VERTRAUEN_ARTEN_GUELTIG = Object.values(UNTERSCHRIFT_ART).length === 3;
+
+// dokumentDimensionen — note du n°59 (l-revue-b, repliée en fin de fichier, règle de forme s-lib37) :
+//  l-revue-b (11.11.2026) · n°59 — DEUX INSTANTS NE SE COMPARENT PAS COMME
+//  DU TEXTE, et c'est une ACCEPTATION qu'ils gardent.
+//
+//  Le filtre comparait `txt(a.am) > angenommenAm`, soit deux CHAÎNES. Deux
+//  horodatages ISO du même instant peuvent s'écrire de deux façons (`Z` ou
+//  un décalage `+01:00`), et le classement texte se trompe alors : une
+//  acceptation notée `2026-11-11T18:00:00+01:00` (= 17:00 Z) passait pour
+//  POSTÉRIEURE à une correction demandée à `2026-11-11T17:30:00.000Z`. La
+//  demande était jetée, et le dossier disait « Vom Manager angenommen »
+//  alors qu'une correction avait été demandée depuis — le faux vert que le
+//  §3.6 interdit en toutes lettres, et celui qui mène à la suite du
+//  traitement. En miroir, une demande ANTÉRIEURE écrite avec un décalage
+//  rouvrait un contrôle que personne n'avait rouvert.
+//
+//  La bonne manière était déjà dans ce fichier, 200 lignes plus haut :
+//  `umlaufHinzufuegen` compare ses instants par `Date.parse` avec
+//  `Number.isFinite` des deux côtés. Deux façons de comparer deux instants
+//  dans un même fichier, et c'était la faible qui gardait l'acceptation.
+//
+//  UN INSTANT ILLISIBLE LAISSE LA DEMANDE OUVERTE. `entscheidungEintrag`
+//  exige une heure, pas une heure LISIBLE : une demande dont l'heure ne se
+//  lit pas ne peut pas être déclarée antérieure à l'acceptation, et un
+//  inconnu ne devient jamais « accepté » (n°449/n°450). Même règle pour
+//  l'acceptation elle-même : son heure illisible laisse tout ouvert.
+//  (L'ORDRE des décisions, lui, reste celui du registre — il est append-only
+//  et c'est lui qui dit laquelle est la dernière.)
+function anfrageNachAnnahme(a, angenommenAm) {
+  const t = Date.parse(txt(a.am));
+  return !Number.isFinite(t) || t > angenommenAm;
+}

@@ -32,9 +32,16 @@ export function vorschlaegeFiltern(alle, text, grenze = 50) {
   return [...beginnt, ...enthaelt].slice(0, grenze);
 }
 
-/** Le texte tapé EST-il l'une des propositions, mot pour mot, ET AUCUNE AUTRE
- *  NE LE CONTINUE ? Alors la frappe est finie : c'est le choix dans la liste,
- *  et la porte peut juger.
+/** Le texte tapé EST-il l'une des propositions, mot pour mot, ET AUCUNE AUTRE NE LE CONTINUE ?
+ *  Alors la frappe est finie : c'est le choix dans la liste, et la porte peut juger (n°53, fin de fichier). */
+export function istVollstaendigeWahl(alle, text) {
+  const t = txt(text);
+  if (!t) return false;
+  return wahlOhneFortsetzung(alle, t);
+}
+
+/** n°53 (l-revue-b, repliée en fin de fichier, règle de forme s-lib37) — note sur `istVollstaendigeWahl` :
+ *
  *
  *  ------------------------------------------------------------
  *  l-revue-b (11.11.2026) · n°53 — « MOT POUR MOT » NE VOULAIT PAS DIRE
@@ -60,11 +67,8 @@ export function vorschlaegeFiltern(alle, text, grenze = 50) {
  *  n'est perdu, la valeur s'écrit là, et le vrai choix dans la liste
  *  (`<datalist>`) n'est pas concerné : il arrive par `inputType`
  *  (`insertReplacementText`), donc en « einsetzen », qui juge tout de suite.
- *  ------------------------------------------------------------
  */
-export function istVollstaendigeWahl(alle, text) {
-  const t = txt(text);
-  if (!t) return false;
+function wahlOhneFortsetzung(alle, t) {
   const k = t.toLowerCase();
   const liste = (alle || []).map((v) => txt(v).toLowerCase());
   if (!liste.includes(k)) return false;

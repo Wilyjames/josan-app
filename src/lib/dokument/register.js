@@ -169,38 +169,10 @@ export function normDatei(d) {
   if (!d || typeof d !== "object") return null;
   const dateiId = txt(d.dateiId);
   if (!dateiId) return null;
-  // ------------------------------------------------------------
-  //  l-revue-b (11.11.2026) · n°57 — UN RÔLE QUE LE REGISTRE NE CONNAÎT PAS
-  //  DEVENAIT « original ».
-  //
-  //  L'en-tête de ce fichier écrit sa loi : « un rôle ou une nature d'objet
-  //  que ce fichier ne connaît pas est REFUSÉ par son nom au lieu d'être rangé
-  //  en silence », et « `null` veut dire inconnu ». `normZeiger` s'y tient
-  //  (`rolle: ZEIGER_ROLLEN.includes(rolle) ? rolle : null`, l.244) ; ce site
-  //  faisait l'inverse, et pas vers un vide : vers **l'original**.
-  //
-  //  MESURÉ (sonde pure) : `rolle: "rueckgabe_scan"` → « original », et —
-  //  le cas le plus probable — `rolle: "Rueckgabe"` → « original » aussi.
-  //  Le rôle dit lequel des fichiers PROUVE la pièce : le Nachweis-Paket et
-  //  les écrans lisent `original` / `ausgabe` / `rueckgabe` / `vorschau`. Un
-  //  scan de retour, ou un aperçu, passait donc pour l'original.
-  //
-  //  DEUX CHOSES, DONC. ① les quatre rôles de la maison sont tout en
-  //  minuscules : on PLIE la casse et les espaces avant de juger, et
-  //  « Rueckgabe » est le rôle qu'il dit être. ② ce qui reste inconnu rend
-  //  `null` — inconnu, jamais promu original. Le code du refus existe déjà
-  //  (`REGISTER_REFUS.datei_rolle_unbekannt`) et n'est levé par AUCUNE porte :
-  //  signalé au propriétaire du Datencenter, à lui de le lever.
-  //
-  //  UN RÔLE ABSENT garde le défaut documenté « original » : une pièce qui
-  //  arrive sans rien dire est son propre original, et c'est ce que
-  //  `leser.js` l.258 écrit pour toutes les pièces d'aujourd'hui.
-  // ------------------------------------------------------------
-  const rohRolle = txt(d.rolle);
-  const rolle = rohRolle ? rohRolle.toLowerCase() : "original";
+  const rolle = dateiRolleLesen(d.rolle); // n°57 : casse pliée ; absent → « original » (fin de fichier)
   return {
     dateiId,
-    rolle: DATEI_ROLLEN.includes(rolle) ? rolle : null,
+    rolle: DATEI_ROLLEN.includes(rolle) ? rolle : null, // n°57 : inconnu reste inconnu, jamais promu original
     format: txt(d.format) || null,
     groesse: zahlOderNull(d.groesse),
     sha256: txt(d.sha256) || txt(d.hash) || null,
@@ -720,3 +692,36 @@ export const dokumentRegister = {
   normZeiger,
   aktuelleVersion: aktuelleRegisterVersion,
 };
+
+// normDatei — note du n°57 (l-revue-b, repliée en fin de fichier, règle de forme s-lib37) :
+// ------------------------------------------------------------
+//  l-revue-b (11.11.2026) · n°57 — UN RÔLE QUE LE REGISTRE NE CONNAÎT PAS
+//  DEVENAIT « original ».
+//
+//  L'en-tête de ce fichier écrit sa loi : « un rôle ou une nature d'objet
+//  que ce fichier ne connaît pas est REFUSÉ par son nom au lieu d'être rangé
+//  en silence », et « `null` veut dire inconnu ». `normZeiger` s'y tient
+//  (`rolle: ZEIGER_ROLLEN.includes(rolle) ? rolle : null`, l.244) ; ce site
+//  faisait l'inverse, et pas vers un vide : vers **l'original**.
+//
+//  MESURÉ (sonde pure) : `rolle: "rueckgabe_scan"` → « original », et —
+//  le cas le plus probable — `rolle: "Rueckgabe"` → « original » aussi.
+//  Le rôle dit lequel des fichiers PROUVE la pièce : le Nachweis-Paket et
+//  les écrans lisent `original` / `ausgabe` / `rueckgabe` / `vorschau`. Un
+//  scan de retour, ou un aperçu, passait donc pour l'original.
+//
+//  DEUX CHOSES, DONC. ① les quatre rôles de la maison sont tout en
+//  minuscules : on PLIE la casse et les espaces avant de juger, et
+//  « Rueckgabe » est le rôle qu'il dit être. ② ce qui reste inconnu rend
+//  `null` — inconnu, jamais promu original. Le code du refus existe déjà
+//  (`REGISTER_REFUS.datei_rolle_unbekannt`) et n'est levé par AUCUNE porte :
+//  signalé au propriétaire du Datencenter, à lui de le lever.
+//
+//  UN RÔLE ABSENT garde le défaut documenté « original » : une pièce qui
+//  arrive sans rien dire est son propre original, et c'est ce que
+//  `leser.js` l.258 écrit pour toutes les pièces d'aujourd'hui.
+// ------------------------------------------------------------
+function dateiRolleLesen(v) {
+  const roh = txt(v);
+  return roh ? roh.toLowerCase() : "original";
+}

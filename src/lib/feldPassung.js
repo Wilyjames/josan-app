@@ -141,17 +141,10 @@ let SCHRIFTEN_WACHE = false;
 function schriftGeneration() {
   try {
     const w = typeof document !== "undefined" && document ? document.documentElement : null;
-    // (UNION avec le 32b fa32f1b221 : même intention — pas de repli `|| {}` — le n°54 la couvre en entier.)
-    // n°54 (11.11.2026) — PAS DE REPLI SUR `{}` POUR `dataset`. Personne n'écrit
-    // jamais `dataset` (on écrit `dataset.schrift`), donc `w.dataset || {}` était
-    // une garde sur un manque qui ne peut pas arriver : elle ne protégeait rien
-    // et cachait le seul vrai cas, un <html> sans `getAttribute` (environnement
-    // node). Les trois réglages se lisent maintenant par la MÊME porte, en
-    // attributs — `dataset.fsProzent` EST l'attribut `data-fs-prozent`
-    // (ui-schrift.js l.143-144), la clé rendue ne change donc pas d'un caractère.
-    if (!w || typeof w.getAttribute !== "function") return "";
+    if (!w || typeof w.getAttribute !== "function") return ""; // n°54 (note en fin de fichier) — UNION avec le 32b fa32f1b221 : pas de repli `|| {}`
     return [w.getAttribute("data-fs-prozent"), w.getAttribute("data-schrift"), w.getAttribute("data-fs")]
       .map((v) => v || "").join("/");
+    // n°54 : les trois réglages par la MÊME porte, en attributs ; la clé rendue ne change pas d'un caractère.
   } catch { return ""; }
 }
 function schriftVon(feld) {
@@ -199,6 +192,38 @@ export function platzhalterPasst(feld, text, innenBreite) {
   return !breite || breite <= innen + 1;
 }
 
+/** [ref, placeholder, title] : der lange Platzhalter, oder die Kurzform, wo er nicht passt.
+ *  PERF 03.11 : gemessen wird NUR im Rückruf des ResizeObserver (er meldet
+ *  sich beim Beobachten ohnehin einmal) — vorher zusätzlich direkt, also
+ *  zweimal je Öffnung, mit erzwungenem Layout. Ohne ResizeObserver : einmal. */
+export function usePasstPlatzhalter(lang, kurz) {
+  const [feld, setFeld] = useState(null);
+  const [passt, setPasst] = useState(true);
+  useEffect(() => {
+    if (!feld || !kurz) return undefined;
+    const messen = (b) => setPasst(platzhalterPasst(feld, lang, b));
+    const abSchriften = schriftenAbwarten(() => messen()); if (typeof ResizeObserver !== "function") { messen(); return () => { if (abSchriften) abSchriften(); }; } // n°51 : remesure aux polices posées (fin de fichier)
+    const ro = new ResizeObserver((eintraege) => {
+      const e = eintraege && eintraege[eintraege.length - 1];
+      messen(e && e.contentRect ? e.contentRect.width : undefined);
+    });
+    ro.observe(feld);
+    return () => { ro.disconnect(); if (abSchriften) abSchriften(); };
+  }, [feld, lang, kurz]);
+  const kuerzen = !passt && !!kurz;
+  return [setFeld, kuerzen ? kurz : lang, kuerzen ? lang : undefined];
+}
+
+// schriftGeneration — note du n°54 (l-revue-b, repliée en fin de fichier, règle de forme s-lib37) :
+// n°54 (11.11.2026) — PAS DE REPLI SUR `{}` POUR `dataset`. Personne n'écrit
+// jamais `dataset` (on écrit `dataset.schrift`), donc `w.dataset || {}` était
+// une garde sur un manque qui ne peut pas arriver : elle ne protégeait rien
+// et cachait le seul vrai cas, un <html> sans `getAttribute` (environnement
+// node). Les trois réglages se lisent maintenant par la MÊME porte, en
+// attributs — `dataset.fsProzent` EST l'attribut `data-fs-prozent`
+// (ui-schrift.js l.143-144), la clé rendue ne change donc pas d'un caractère.
+
+// l-revue-b · n°51 — repliée en fin de fichier (règle de forme s-lib37) ; déclaration de fonction : remontée.
 // ------------------------------------------------------------
 //  l-revue-b (11.11.2026) · n°51 — LA DÉCISION PRISE AVEC LA POLICE DE
 //  REMPLACEMENT NE SE REPRENAIT JAMAIS.
@@ -244,32 +269,4 @@ export function schriftenAbwarten(neuMessen) {
   try { if (typeof f.addEventListener === "function") f.addEventListener("loadingdone", einmal); } catch { /* sans écouteur, `ready` suffit */ }
   try { if (f.ready && typeof f.ready.then === "function") f.ready.then(einmal, einmal); } catch { /* une promesse absente n'est pas une panne */ }
   return () => { fertig = true; ab(); };
-}
-
-/** [ref, placeholder, title] : der lange Platzhalter, oder die Kurzform, wo er nicht passt.
- *  PERF 03.11 : gemessen wird NUR im Rückruf des ResizeObserver (er meldet
- *  sich beim Beobachten ohnehin einmal) — vorher zusätzlich direkt, also
- *  zweimal je Öffnung, mit erzwungenem Layout. Ohne ResizeObserver : einmal. */
-export function usePasstPlatzhalter(lang, kurz) {
-  const [feld, setFeld] = useState(null);
-  const [passt, setPasst] = useState(true);
-  useEffect(() => {
-    if (!feld || !kurz) return undefined;
-    const messen = (b) => setPasst(platzhalterPasst(feld, lang, b));
-    //  n°51 — et une fois de plus quand les polices du poste sont posées : la
-    //  première mesure s'est faite avec la police de remplacement.
-    const abSchriften = schriftenAbwarten(() => messen());
-    if (typeof ResizeObserver !== "function") {
-      messen();
-      return () => { if (abSchriften) abSchriften(); };
-    }
-    const ro = new ResizeObserver((eintraege) => {
-      const e = eintraege && eintraege[eintraege.length - 1];
-      messen(e && e.contentRect ? e.contentRect.width : undefined);
-    });
-    ro.observe(feld);
-    return () => { ro.disconnect(); if (abSchriften) abSchriften(); };
-  }, [feld, lang, kurz]);
-  const kuerzen = !passt && !!kurz;
-  return [setFeld, kuerzen ? kurz : lang, kuerzen ? lang : undefined];
 }

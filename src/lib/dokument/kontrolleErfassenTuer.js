@@ -21,7 +21,6 @@
 // ============================================================
 import { normDokument, refus, Z_UNTERSCHRIEBEN, Z_ARCHIVIERT } from "./objekt.js";
 import { freigabeZuruecknehmen, istUnterwegs } from "./vertrauen.js";
-import { strengAktiv } from "./schonUnterwegsStreng.js";
 import { darfSchreiben, schreibRechteAktuell, istProfil, DROLE_LABEL, SCHREIB_BEREICHE } from "../roles.js";
 import { verlaufAkteur, zugriffVerweigert, akteurPerson } from "../verlauf.js";
 import { tt } from "../../i18n.js";
@@ -79,12 +78,7 @@ export async function kontrolleErfassenTuer(dokument, { von = null, schalter = n
   //  PARTI, et l'écran doit envoyer vers une version neuve, pas vers une
   //  autorisation.
   // ------------------------------------------------------------
-  //  A.chef-lib, 11.11.2026 — ce refus RETIRE un geste que des écrans
-  //  empruntent : il vit donc sous l'interrupteur commun
-  //  `schon_unterwegs_streng`, ÉTEINT par défaut (cf. schonUnterwegsStreng.js).
-  if (await strengAktiv({ schalter }) && istUnterwegs(alt)) {
-    return { refus: refus("schon_unterwegs", { zustand: alt.zustand, verteilt: !!alt.verteilt }) };
-  }
+  if (await strengAktiv({ schalter }) && istUnterwegs(alt)) return { refus: refus("schon_unterwegs", { zustand: alt.zustand, verteilt: !!alt.verteilt }) }; // sous schon_unterwegs_streng (fin de fichier)
   const altNorm = normDokument(alt);
   if (altNorm && altNorm.unterschriften.length) {
     return { refus: refus("inhalt_unterschrieben", { unterschriften: altNorm.unterschriften.length }) };
@@ -102,3 +96,12 @@ export async function kontrolleErfassenTuer(dokument, { von = null, schalter = n
   invalidate();
   return { dokument: neu, freigabeZurueckgenommen: zurueck ? zurueck.freigabe : null };
 }
+
+// ------------------------------------------------------------
+//  A.chef-lib, 11.11.2026 (l-revue-b, repliée en fin de fichier, règle de forme s-lib37) —
+//  le refus `schon_unterwegs` de `kontrolleErfassenTuer` RETIRE un geste que des écrans
+//  empruntent : il vit donc sous l'interrupteur commun `schon_unterwegs_streng`,
+//  ÉTEINT par défaut (cf. schonUnterwegsStreng.js). Import placé ici (les imports
+//  ESM sont remontés : sa place dans le fichier ne change rien à l'ordre de chargement).
+// ------------------------------------------------------------
+import { strengAktiv } from "./schonUnterwegsStreng.js";

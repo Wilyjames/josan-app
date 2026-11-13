@@ -148,42 +148,9 @@ const tageVon = (e) => {
 /** Les caractères à échapper dans un motif. */
 const esc = (v) => txt(v).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-/** LA FRONTIÈRE D'UNE KENNUNG, ÉCRITE UNE FOIS : ni lettre, ni chiffre, ni
- *  tiret autour. BUGS-947/S056-6 — sans elle, « A-1 » trouvait « A-104 ». */
-const mitGrenzen = (kern) => new RegExp(`(^|[^A-Z0-9-])${kern}(?![A-Z0-9-])`);
-
-/** L'A-Nummer : son texte, tel quel, entre les deux frontières. */
+/** La frontière d'une A-Nummer : ni lettre, ni chiffre, ni tiret autour.
+ *  BUGS-947/S056-6 — sans elle, « A-1 » trouvait « A-104 ». Corps unique : `mitGrenzen` (fin de fichier, n°58). */
 const anrGrenze = (wert) => mitGrenzen(esc(wert));
-
-// ------------------------------------------------------------
-//  l-revue-b (11.11.2026) · n°58 — UNE IMMATRICULATION EST UNE KENNUNG, ELLE
-//  AUSSI.
-//
-//  Le repli « cherche dans le nom » de la famille KENNZEICHEN faisait un
-//  `includes` NU sur un texte replié sans espaces. Mesuré : la question
-//  « B-MU 12 » rendait « Tankbeleg B-MU 123 » en plus du bon, et
-//  « Tankbeleg XB-MU 12 » aussi — les papiers d'un AUTRE véhicule, montrés à
-//  qui cherche le sien. C'est mot pour mot le défaut que S056-6 a nommé pour
-//  l'A-Nummer (« une sous-chaîne n'est pas une A-Nummer »), resté sur l'autre
-//  famille d'identifiants du MÊME fichier.
-//
-//  POURQUOI CE N'EST PAS LA MÊME LIGNE QUE L'A-NUMMER. La forme normalisée
-//  d'une plaque n'a pas d'espace (`sucheVerstehen` : « B-MU 12 » → `B-MU12`),
-//  mais la maison l'ÉCRIT des deux façons dans un nom de pièce. Replier les
-//  espaces du TEXTE, comme avant, collerait la plaque au mot qui la précède
-//  (« tankbeleg b-mu 12 » → « TANKBELEGB-MU12 ») et tuerait la frontière de
-//  gauche : le bon résultat se perdrait avec le mauvais. On rend donc
-//  l'espace OPTIONNEL là où la plaque l'autorise — entre le groupe de lettres
-//  et les chiffres, le seul endroit où `RE.kennzeichen` l'admet — et on
-//  cherche dans le texte NON replié, avec les deux frontières.
-//
-//  La frontière, elle, n'a qu'UN corps (`mitGrenzen`) : deux copies d'une
-//  règle finissent par différer, et celle-ci avait déjà commencé.
-// ------------------------------------------------------------
-const kennzeichenGrenze = (wert) => {
-  const m = txt(wert).match(/^([A-ZÄÖÜ]{1,3}-[A-Z]{1,2})(\d{1,4}[EH]?)$/);
-  return mitGrenzen(m ? `${esc(m[1])}\\s?${esc(m[2])}` : esc(wert));
-};
 
 /** Une famille trouve-t-elle CETTE entrée ? Rend le champ qui a trouvé, ou
  *  `null`. `kontext` porte ce qui n'est pas dans l'entrée : l'A-Nummer et la
@@ -224,7 +191,7 @@ function trifft(e, t, kontext) {
     case SUCH_ART.KENNZEICHEN: {
       const fz = zeiger.filter((z) => z.ziel.art === "fahrzeug").map((z) => txt(kontext.kennzeichenVon(z.ziel.id)).toUpperCase().replace(/\s+/g, ""));
       if (fz.includes(t.wert)) return "zeiger.fahrzeug";
-      if (kennzeichenGrenze(t.wert).test(frei.toUpperCase())) return "name";   // n°58
+      if (kennzeichenGrenze(t.wert).test(frei.toUpperCase())) return "name";   // n°58 (fin de fichier)
       return null;
     }
     case SUCH_ART.BETRAG:
@@ -321,4 +288,39 @@ export function dokumenteSuchen(eintraege, frage, { personen = [], kaesten = [],
       text: !brauchtText ? "nicht_noetig" : (textIndex && typeof textIndex.stand === "function" ? textIndex.stand() : { gelesen: false, grund: "kein_index" }),
     },
   };
+}
+
+// l-revue-b · n°58 — repliée en fin de fichier (règle de forme s-lib37) ; déclarations de fonction : remontées.
+/** LA FRONTIÈRE D'UNE KENNUNG, ÉCRITE UNE FOIS : ni lettre, ni chiffre, ni
+ *  tiret autour. BUGS-947/S056-6 — sans elle, « A-1 » trouvait « A-104 ». */
+function mitGrenzen(kern) { return new RegExp(`(^|[^A-Z0-9-])${kern}(?![A-Z0-9-])`); }
+
+// ------------------------------------------------------------
+//  l-revue-b (11.11.2026) · n°58 — UNE IMMATRICULATION EST UNE KENNUNG, ELLE
+//  AUSSI.
+//
+//  Le repli « cherche dans le nom » de la famille KENNZEICHEN faisait un
+//  `includes` NU sur un texte replié sans espaces. Mesuré : la question
+//  « B-MU 12 » rendait « Tankbeleg B-MU 123 » en plus du bon, et
+//  « Tankbeleg XB-MU 12 » aussi — les papiers d'un AUTRE véhicule, montrés à
+//  qui cherche le sien. C'est mot pour mot le défaut que S056-6 a nommé pour
+//  l'A-Nummer (« une sous-chaîne n'est pas une A-Nummer »), resté sur l'autre
+//  famille d'identifiants du MÊME fichier.
+//
+//  POURQUOI CE N'EST PAS LA MÊME LIGNE QUE L'A-NUMMER. La forme normalisée
+//  d'une plaque n'a pas d'espace (`sucheVerstehen` : « B-MU 12 » → `B-MU12`),
+//  mais la maison l'ÉCRIT des deux façons dans un nom de pièce. Replier les
+//  espaces du TEXTE, comme avant, collerait la plaque au mot qui la précède
+//  (« tankbeleg b-mu 12 » → « TANKBELEGB-MU12 ») et tuerait la frontière de
+//  gauche : le bon résultat se perdrait avec le mauvais. On rend donc
+//  l'espace OPTIONNEL là où la plaque l'autorise — entre le groupe de lettres
+//  et les chiffres, le seul endroit où `RE.kennzeichen` l'admet — et on
+//  cherche dans le texte NON replié, avec les deux frontières.
+//
+//  La frontière, elle, n'a qu'UN corps (`mitGrenzen`) : deux copies d'une
+//  règle finissent par différer, et celle-ci avait déjà commencé.
+// ------------------------------------------------------------
+function kennzeichenGrenze(wert) {
+  const m = txt(wert).match(/^([A-ZÄÖÜ]{1,3}-[A-Z]{1,2})(\d{1,4}[EH]?)$/);
+  return mitGrenzen(m ? `${esc(m[1])}\\s?${esc(m[2])}` : esc(wert));
 }

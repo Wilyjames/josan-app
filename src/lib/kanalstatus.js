@@ -106,36 +106,8 @@ export function kanalZustand(name) {
  *  alerte, et la console deviendrait le bruit qui cache le vrai défaut. */
 export function kanalAbsichtlichSchliessen(name) {
   const v = zustand.get(name);
-  if (v) v.absichtlich = true;
-  else zustand.set(name, { status: null, seit: null, wiederholungen: 0, grund: null, jemalsVerbunden: false, absichtlich: true });
-  // ----------------------------------------------------------
-  //  l-revue-b (11.11.2026) · n°52 — LE CARNET RESTAIT FERMÉ POUR LE CANAL
-  //  D'APRÈS, ET C'ÉTAIT LE DÉFAUT n°342 QUI REVENAIT PAR LA PORTE DE CÔTÉ.
-  //
-  //  `gesagt` ne se rouvrait qu'au RETOUR (`SUBSCRIBED`). Or les trois
-  //  chemins temps réel de la maison ferment eux-mêmes leur canal et se
-  //  rabonnent SOUS LE MÊME NOM — `app_state_rt` (supabase.js l.531/538), le
-  //  topic d'une table (broadcast.js l.50/74), `PRAESENZ_KANAL`
-  //  (dispoteam/hooks.js l.102/121) : un démontage React, un changement de
-  //  topic, et c'est le même nom qui revient. Un canal refusé AVANT la
-  //  fermeture laissait donc « abgewiesen » au carnet, et le refus du canal
-  //  SUIVANT — un autre canal, un autre abonnement, un autre trou — ne
-  //  disait plus rien. La console, qui est le seul endroit où un canal refusé
-  //  se voit (`browser_console_messages`, niveau error, et l'en-tête de ce
-  //  fichier : « un canal refusé qui n'y apparaît pas est un canal que
-  //  personne ne verra jamais »), restait muette.
-  //
-  //  Fermer, c'est finir l'épisode : le carnet rouvre. Ça ne rend PAS la
-  //  boucle bavarde — rien n'appelle cette fonction pendant qu'un canal
-  //  refusé se relance (Phoenix rejoue toutes les 10 à 20 s, sans nous). Ce
-  //  qui parlerait à chaque tour, ce serait une boucle montage/démontage —
-  //  et celle-là, une ligne par montage, on veut la voir.
-  //
-  //  Le REGISTRE n'est pas touché : il continue de tout compter, et
-  //  `jemalsVerbunden` garde sa mémoire. Seul le carnet des faits DITS
-  //  rouvre.
-  // ----------------------------------------------------------
-  gesagt.delete(name);
+  if (v) v.absichtlich = true; else zustand.set(name, { status: null, seit: null, wiederholungen: 0, grund: null, jemalsVerbunden: false, absichtlich: true });
+  gesagt.delete(name); // n°52 (l-revue-b) : fermer finit l'épisode, le carnet rouvre — note en fin de fichier
 }
 
 /** Remise à zéro — pour les bancs et la sortie d'usine, jamais pour l'app. */
@@ -231,3 +203,32 @@ export function kanalStatusLeser(name, melder) {
     return neu;
   };
 }
+
+// kanalAbsichtlichSchliessen — note du n°52 (l-revue-b, repliée en fin de fichier, règle de forme s-lib37) :
+// ----------------------------------------------------------
+//  l-revue-b (11.11.2026) · n°52 — LE CARNET RESTAIT FERMÉ POUR LE CANAL
+//  D'APRÈS, ET C'ÉTAIT LE DÉFAUT n°342 QUI REVENAIT PAR LA PORTE DE CÔTÉ.
+//
+//  `gesagt` ne se rouvrait qu'au RETOUR (`SUBSCRIBED`). Or les trois
+//  chemins temps réel de la maison ferment eux-mêmes leur canal et se
+//  rabonnent SOUS LE MÊME NOM — `app_state_rt` (supabase.js l.531/538), le
+//  topic d'une table (broadcast.js l.50/74), `PRAESENZ_KANAL`
+//  (dispoteam/hooks.js l.102/121) : un démontage React, un changement de
+//  topic, et c'est le même nom qui revient. Un canal refusé AVANT la
+//  fermeture laissait donc « abgewiesen » au carnet, et le refus du canal
+//  SUIVANT — un autre canal, un autre abonnement, un autre trou — ne
+//  disait plus rien. La console, qui est le seul endroit où un canal refusé
+//  se voit (`browser_console_messages`, niveau error, et l'en-tête de ce
+//  fichier : « un canal refusé qui n'y apparaît pas est un canal que
+//  personne ne verra jamais »), restait muette.
+//
+//  Fermer, c'est finir l'épisode : le carnet rouvre. Ça ne rend PAS la
+//  boucle bavarde — rien n'appelle cette fonction pendant qu'un canal
+//  refusé se relance (Phoenix rejoue toutes les 10 à 20 s, sans nous). Ce
+//  qui parlerait à chaque tour, ce serait une boucle montage/démontage —
+//  et celle-là, une ligne par montage, on veut la voir.
+//
+//  Le REGISTRE n'est pas touché : il continue de tout compter, et
+//  `jemalsVerbunden` garde sa mémoire. Seul le carnet des faits DITS
+//  rouvre.
+// ----------------------------------------------------------
