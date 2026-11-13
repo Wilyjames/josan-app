@@ -692,6 +692,15 @@
   },
   {
    "quelle": "read_from",
+   "cle": "notation:dispo_zusammenfassung",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/notation-dispo-zusammenfassung.md",
+   "migration": "20261113432970_e7_k26_notation_dispo_zusammenfassung.sql"
+  },
+  {
+   "quelle": "read_from",
    "cle": "notation:note_korrigieren_server",
    "prod": null,
    "staging": null,
