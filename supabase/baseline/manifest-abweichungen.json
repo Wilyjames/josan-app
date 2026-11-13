@@ -1283,6 +1283,11 @@
       "tabelle:app_state_ma_zellen_stand",
       "trigger:app_state.trg_98_ma_zellen",
       "trigger:app_state.trg_98_ma_zellen_weg"
+    ],
+    "20261113432930": [
+      "funktion:kraftstoff_rueckzahlung_genehmigt_pruefen()",
+      "koerper:kraftstoff_rueckzahlung_genehmigt_pruefen()",
+      "trigger:app_state.trg_12_fuelreq_rueckzahlung_genehmigt"
     ]
   },
   "jamais": {
