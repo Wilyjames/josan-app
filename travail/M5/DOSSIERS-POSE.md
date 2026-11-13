@@ -7,20 +7,19 @@ Prod : coord/train-ecrans-5 @4c2d28014c. Ton ordre …46t5 (20:10Z) : tout hotfi
 ## POSÉ À 21:03Z (registre M4) : prod = coord/train-ecrans-5 @46b5f01613
 perf index @af47370afa, plan-update @05751add35, crédit de connexion @f8f6b08232 (sans le commit des filtres Datencenter, qui attend sa nav). M4 a assemblé la branche de pose lui-même. Tout hotfix en cours merge 46b5f01613 avant son BON.
 
-## DÉPLOIEMENT n°3, ~22:15Z — contrôle de 21:32Z (ls-remote + merge-base dans le dépôt de l'app)
-Règle M4 (21:22Z) : BON sur 46b5f01613 + nav « défauts vus : 0 » avant 22:05Z ; sinon déploiement suivant.
-| hotfix | tête 21:32Z | contient 46b5 ? | manque à 21:32Z |
-|---|---|---|---|
-| tank + 432670 | @f47ca6b794 | oui | BON final ; nav37b (1er de sa file) ; 432670 : OUI FINAL A.mig acquis (md5 à revérifier sur f47c) |
-| lohn-pause | @e66860e308 | oui | lecteurs CROISÉS du merge verts à 22:00Z (condition M4) ; verdict visuel |
-| arbzg-schalter + 432680 | @39de7211fe (M4 cite 999400572e : a bougé) | oui | BON ; nav37b (2e) sur la tête actuelle ; 432680 OUI FINAL acquis (md5 à revérifier) |
-| rech v5 | @3a77d3a84e | oui | banc de rendu + banc nav par nav37b (~21:50Z) ; BON complété sur 3a77 |
-| filtres Datencenter (suite crédit) | @22c846b7ca (M4 cite 9a60907080 : a bougé) | oui | verdict nav sur la tête actuelle ; BON |
-| lnp3 | @d3ca880d6b (d'après M4) | à vérifier (branche pas trouvée sous ce nom par M5) | nav37b après rech ; BON |
-| ausgabe-art | @de34455bc7 | oui | BON ; verdict nav |
-| quelle-dokumente strict | @aad5897f33 | oui | verdict nav (BON et OUI s-lib37 acquis sur le code, inchangé) |
-| Planungsassistent | @d728266d11 | oui | banc de rendu cassé (import welt.mjs) à réparer par M3.css37b ; nav ; captures |
-| affichage B5 (prorata) | prêt chez M3.paiea39 | — | réponse du propriétaire (question posée 20:49Z) |
+## DÉPLOIEMENT n°3, ~22:15Z — contrôle de 21:47Z (têtes : ls-remote + merge-base ; 0 signature sur 46b5..tête pour les 8)
+| hotfix | TÊTE EXACTE 21:47Z | 46b5 | pièces vues sur le bus | verdict M5 |
+|---|---|---|---|---|
+| quelle-dokumente strict | m4/hotfix-quelle-dokumente-1113 @aad5897f33 | oui | BON final 21:35Z ; nav AVANT rouge / APRÈS 3/3, « défauts 0 » ; OUI s-lib37 sur le code (inchangé) ; réserve du porteur : PNG manquants | COMPLET, avec la réserve des captures (à toi de l'accepter) |
+| tank + 432670 | m4/hotfix-tank-1113 @f47ca6b794 | oui | nav 286/286 ; rendu 9/9 « défauts vus : 0 » (nav37b 21:36Z, annoncé sur @4ce8) ; 432670 : OUI FINAL A.mig, md5 3c7adfea IDENTIQUE sur f47c (vérifié par M5) | MANQUE : le BON du porteur sur f47c ; dire si le rendu @4ce8 vaut pour f47c (4ce8 = f47c sans le merge ?) |
+| lohn-pause | m4/hotfix-lohn-pause-1113 @e66860e308 | oui | BON v2 21:33Z : lecteurs croisés 1955 (md5 2d95bb5e), 0 rouge neuf, 0 sortante, build 140 ; OUI s-lib37 (fb5a, src/lib inchangé) ; clé lohn:ohne_pause_schicht | MANQUE : nav 288 pas jouée ; verdict visuel |
+| rech v5 | m3/rechnung-register-v5-1113 @3a77d3a84e | oui | BON 21:04Z (sur 0963) ; nav 6/6 vert sur 3a77 (21:30Z) ; clé rechnung.register_v5 | MANQUE : verdict visuel « défauts vus » du banc de rendu (13 écrans) |
+| crédit suite + filtres Datencenter | m4/hotfix-credit-1113 @22c846b7ca | oui | nav Datencenter annoncée ~22:05Z | MANQUE : BON ; verdict nav |
+| lnp3 | tête annoncée @d3ca880d6b par M4, @b2d1… par nav37b : DEUX SHA, branche non trouvée par M5 | ? | rendu ~21:50Z, nav ~22:00Z (nav37b) | MANQUE : tête exacte ; BON ; nav |
+| Planungsassistent | m3/hotfix-planungsassistent-css-1113 @d728266d11 ; le BON de M3.css37b cite @a07355c909 ; hotfix 2 à part @fd0bbe73bb | oui | BON bancs 21:34Z, 0 rouge neuf ; nav : 2 défauts vus (peut-être déjà en prod) | MANQUE : ton choix (a)/(b) dit à M3 ; « défauts vus : 0 » pas atteint ; tête à fixer |
+| arbzg-schalter + 432680 | @b0f8a962ce | oui | SORTI par M4 (Stammdaten plante, défaut majeur) | déploiement suivant |
+| ausgabe-art | @7556cb1caf | oui | SORTI par M4 ; nav ~22:20Z | déploiement suivant |
+| affichage B5 (prorata) | prêt chez M3.paiea39 | — | question au propriétaire sans réponse depuis 20:49Z | attend |
 
 ## CONTRÔLE DE 21:00Z pour le déploiement de 21:15Z (ls-remote + merge-base, dépôt de l'app)
 | hotfix | tête 21:00Z | contient la prod 4c2d ? | pièces | verdict M5 |
