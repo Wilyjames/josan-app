@@ -82,7 +82,7 @@ describe("② le trait remplace la pastille et le PNG doré", () => {
 
 describe("③ rien n'est enlevé autour", () => {
   it("porte : crédit, trois liens, NetzBand, hinweis, œil, vergessen, vidéo", () => {
-    for (const s of ['className="jg-desktop-credit"', "Entwickelt von", "Romuald Proprietaire",
+    for (const s of ['className="jg-desktop-credit"', "Entwickelt von", "Romuald Wilfrid Nya",
       'href="/impressum"', 'href="/datenschutz"', 'href="/download/"', 'tt("App installieren")',
       "<NetzBand />", 'className="jg-hinweis"', 'tt("Anmeldung mit E-Mail und Passwort.")',
       'className="jg-eye"', 'tt("Passwort vergessen?")', '<ZugVideo aus={busy} className="jg-video" />',
