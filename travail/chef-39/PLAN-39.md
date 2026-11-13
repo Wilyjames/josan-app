@@ -58,3 +58,9 @@ Légende du « manque » : rep = reprise sur la tête du 38/39 ; mig = OUI/numé
 Au gel du 39 : s-lib37, a2-droits, s-maplan37, a3-lib pour la suite entière en parts (comme pour le 37) ; nav37 et nav37b pour la nav.
 
 ## Allumage (hors train) : travail/M1.allumage/PROGRAMME-COMPLET.md (v1, 49 lignes, lots L1–L5). Alerte de M1.allumage : porte c15 e42_40 AUS (une session de compte désactivé lit encore 39 clés et 29 RPC). Décision M4.
+
+## Décisions M4 …yoda (19:47Z) — PLAN-39 v1 accepté
+- File du JETON App.jsx du 39 (tenue par chef-39) : 1. lot j (s-noms37, DONNÉ) → 2. A2-ma-19 (a2-ma) → 3. css m2 (chef-39) → 4. T05 (ba-21) → 5. D5 (ba-22). Un jeton à la fois ; remplacer, jamais insérer (22520 lignes).
+- T01 : PRIS sans la photo (FAUTE-ARBEITSUNFALL-01 gagne). A2-ma-19 : sous AUS zeiten:ist_offen_bis_antwort + 2 épingles (OUI 19:14Z). D8 : hors train (plan A.mig + M4, staging d'abord). E6 : acté par le propriétaire via M4 ; D2 attend. ZF-m4 : LAISSÉ si A.mig confirme la couverture. D26 : verdicts OUI ; mod-tutorial LAISSÉ (M3 reprend le tutoriel) ; fix-verw-2 à rapprocher du wagon 16 avec lnp3. D7 : lecture prod par M4.
+- Base : le 38 a fusionné la prod 51b7 (tête @e3803489d3).
+- Renforts : R-client = M1.ba-18 (aide D5) ; R-sql-anciens = M1.a3-sql (E1/E7 + D26 SQL, avec A.mig) ; R-G = M2.s-noms37 après le lot j ; R-paie = fenêtre neuve de M4, avec app37.
