@@ -1,0 +1,41 @@
+# ENTRÉE 38 — lots qui partent au train 38 (M1.synchro, 13.11 09:10Z, corrigé selon M1 09:06Z)
+Règle : rien n'est oublié au 38. Une ligne par lot : porteur | tête | état | raison / note. « ? » = tête non vue sur le bus.
+
+| lot | porteur | tête | état | note |
+|---|---|---|---|---|
+| t06 | M1.ba-13 | m1/ba-02-train37-1113 @7f38fdf8fc / @26d9e14cb8 | → 38 | Gate Sweep |
+| T02 | M1.ba-13 | m1/t02-1112 @03f8b15442 | → 38 | Gate Sweep |
+| ba-03 + É1 + lot 1 | M2.s-lohn04 (archivée) | lot 1 @73b8e70f30 ; paie @60fd119355 ; C6 @a5c64b3738 | → 38 | passation : travail/M2.s-lohn04/PASSATION.md |
+| C6 + preuve paie | M2.s-noms37 | @a5c64b3738 | → 38 | porteur depuis M1 09:06Z |
+| a2-droits mineures 02/04/05/06 | M2.a2-droits | ? | → 38 | |
+| A2-droits-03 | M2.s-droits37 / a2-droits | m2/s-droits03-37-1113 @18fa264373 | → 38 | partie 2 label par migration : OUI M1, numéro A.mig, sous AUS |
+| 432360 | M2.a2-droits | ? | → 38 | retirée de FILE-37 |
+| A3-lib-07/09 | M1.a3-lib | ? | → 38 | |
+| A3-lib-13 machbarkeit | M1.a3-lib | @3165a92432 | → 38 | |
+| A3-01 | M1.a3-sql | @8884569c49 | → 38 | |
+| A2' (s-lib37) | M2.s-lib37 | @a83815d7d6 | → 38 | arrivé après le gel ; RENDU 4636/4636, 0 rouge neuf |
+| perf b1 ⑥ (431160) | M1.ba-22 | ? | → 38 | |
+| T07 Bußgeld | M1.ba-22 | @c1418bcfd5 | → 38 | migration 432370 |
+| a2-plan 09 | M2.a2-plan | ? | → 38 | décision propriétaire attendue |
+| a2-plan 14 | M2.a2-plan | ? | → 38 | décision a2-plan |
+| a2-partiels 06 | M2.a2-partiels | ? | → 38 | casse liens ⑧ ; règle PR-ma-f-06 n°116 |
+| a2-durch (13, w65b Gesehen, 14, 20, 35) | M2.a2-durch | min3 @6a976de877 | → 38 | OUI M1 08:21Z au 38 ; AUS ketten.ja_an_ersatz, anforderungen.antwort_vor_ort, ketten.vorbereitet_nicht_laeuft, abschluss.laufender_monat_zu ; 35 : texte + OUI d'épingle anfragen-premium.test.jsx:83 |
+| a2-modules mineures | M2.a2-modules | @ebd47be25b | → 38 | RENDU 4 bis 2421, 0 rouge neuf |
+| a2-ma ajout | M1.a2-ma | @11ea25aa2a | → 38 | |
+| A2-ma-19 + 3 fautes | M1.a2-ma | @084692c291 | → 38 | interrupteur zeiten:ist_offen_bis_antwort |
+| T18 sauvegardes (401800/401810/401820) | M1.a2-gestes | m1/t18-sicherung-1113 @cb8000f4a5 | → 38 | heure de Berlin à corriger ; 4 bis 1923 |
+| T36 W1 + T6-03 | M3.app37 | @0f3af77350 | → 38 | 6 rouges neufs sur l'union |
+| T36 W2 MonatView et suivants | M3.app37 | ? | → 38 | un écran par wagon |
+| T28 / T31 / T32 | M3.css37b | T28 @c8d52e866e ; T31 @6853ede4cd ; T32 @a975f07025 | → 38 | T28 2 rouges neufs ; T31 jeton App.jsx |
+| T45 e7ad8b75dc | M3.metier37 | e7ad8b75dc (le wagon reste @c87c1ca2e8) | → 38 | NE PAS LIVRER dans le 37 |
+| T50 regex IDIOM.anhaengen | M2.chef-37 | RENDU L5 @ff5ea54c81 | → 38 | 18 portes RÜCKWEG reclassées ; première tâche après le GO du 37 |
+| L07 Josan G3 | M3 | @b64c525deb | → 38 | fin de passe 09:40Z |
+| verw-c | s-wagons37b / M3 | ? | → 38 | date à fixer |
+| koepfe P2 | — | — | → 38 | jamais accepté (DECISIONS 05:10Z) |
+| smart-ki (s-ki37) | M1.a3-lib (porteur depuis M1 09:06Z) | m2/s-ki37 @3af1091e43 | → 38 | passation s-ki37 ; RENDU 2 ≈ 10:30Z non tenu |
+| s-wagons37b : decor-colonnes, T40 ét.1-2, km-kopfzahl v2 | M2.s-wagons37b | @ca94bc5303 | → 38 | RENDU ≈ 09:40Z |
+| fileindex Dispo 432350 | M1.ba-24 | @032f92d0c0 | → 38 | RENDU vu 08:46Z |
+| piste ma-l-04 −2 (KraftstoffEinstieg → geteilt-ma) | M1.ba-24 / s-secu37 | ? | → 38 | pour tenir 140 assets si besoin |
+
+## PAS au 38
+- lnp3 (M3-L13 LN papier phase 3) = EXPRESS n° 2 (RENDU visé 09:30Z, par-dessus 5899d6dff3) ; Rechnungsausgang v5 (M3) = EXPRESS n° 3. OUI M1.
