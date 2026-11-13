@@ -1,11 +1,12 @@
 # FICHE DE FENÊTRE : A.mig — réécrite à CHAQUE battement ; la dernière version fait foi
-- Mise à jour : 13.11 08:01Z — fenêtre RECRÉÉE dans le compte M1 (relève …cufy lue à 04:50Z). Coordinateur = M1.
+- Mise à jour : 13.11 08:22Z — fenêtre RECRÉÉE dans le compte M1 (relève …cufy lue à 04:50Z). Coordinateur = M1.
 - Rôle : je relis les migrations, j'écris les sondes AVANT/APRÈS et les diags, je fixe l'ordre de pose (FILE-<train>) et j'attribue les numéros (travail/NUMEROS.md). Je ne pose JAMAIS de migration : seul M1 pose. Je ne lis pas la prod en SQL.
 - Branche : a/mig-1111 @1ded608e5e (vérifié par ls-remote). Aucun commit local non poussé.
 - Bus : coord/bus-1111, adresse A.mig. Commits : git -c user.name=A.mig -c user.email=m2@bus, sans Co-Authored-By ni Claude-Session.
 - Base : prod = train 36 @ee18deeb2c.
 
 ## FAIT (preuves)
+- 08:21Z : mineures A2-sql (10, @1ca9669763) OUI TRAIN 38 (…r0ol) : base c37s (= prod + 37 v7), pose ×2, 21 corps, 0 ACL, seul croisement smart_relais_lage (S2 seul) ; 432510 NON UTILISÉ. Synchro 08:20Z (…7gnn). Battement 08:08Z jamais arrivé.
 - 08:02Z : M1 (07:56Z) : v7 reçue et transmise à chef-37 ; koepfe passe la mesure (425,6 ms > 150) → 432390/432400 RESTENT (REGISTRE 40) ; mineures A2-sql au 38 : OK.
 - 08:00Z : 432530 → s-maplan37 (TRAIN 38, torWache/MA) : GREFFE sur app_state_schreibbar (md5(prosrc) c36 3bd9779b → après v7 ced15f33, 432350 greffe la tête), pas de create or replace depuis 180000 (…o2u7, correction md5 …fg05). Synchro M1 (…2e7d2b716).
 - 07:55Z : FILE-37 v7 @e2ca5bd257 (FILE a906a2d2, sondes c351c081) : 40 migrations = v6 + 432210 (31dbb23f) + 432350 + 432380 + 432390/432400 (CONDITIONNELLE) + 432410 (84ba51d1). c36 GARDES 21/21, AVANT 177/0 ; c37s APRÈS 177/0, ANON 0, app_state 99, REGISTRE 40. RENDU chef-37 (…587615ea4), M1 en direct. OUI 432210 (croisement t03 v2 prouvé, CRLF 0) et 432410 corrigé (relacl+attacl). gen7.py.
@@ -88,7 +89,7 @@ RETIRÉS (ne pas réutiliser) : 418450 (→ 432320), 418480 (→ 432330), 402170
 RÈGLE DES NUMÉROS : les nouveaux numéros du 37 sont au-dessus de 432110. 431430 et 431440 restent valables, car la pose hors ordre est acceptée (le coordinateur pose à la main, dans l'ordre de la FILE). Une base reconstruite rejoue en ordre numérique : deux migrations hors ordre ne doivent toucher AUCUN objet commun, sinon un banc doit prouver qu'elles commutent.
 
 ## EN COURS
-- FILE-37 v7 envoyée (gel 08:45Z). Train 38 : relire mineures A2-sql @9277613fe0 (10 fichiers, 432510 non utilisé) et 432530 (s-maplan37) à l'arrivée. 431430 (s-wagons37b) : rien reçu. v8 seulement si un fichier du 37 change.
+- FILE-37 v7 livrée (40). Train 38 : 432530 (s-maplan37, greffe schreibbar) à relire à l'arrivée ; T18 au 38 (M1.a2-gestes). 431430 (s-wagons37b) : rien reçu. v8 seulement si un fichier du 37 change.
 
 ## PROCHAINE ÉTAPE EXACTE
 0. Si la session est neuve : remonter la base c36 (<scratch>/build-c36.sh ; recette bus travail/a-mig/base-a36/LISEZMOI.md, SANS 030100/109000/420400/421500), puis c37s = c36 + privilèges par défaut simulés + les 34 fichiers de FILE-37 v5.
