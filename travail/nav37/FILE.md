@@ -30,7 +30,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 20 | M2.nav37b (GEL 08:45Z) | 3 | M2.s-droits37 (…kdr5 + …0sua + …fhg4) | 6a9f4dd36f | 246 | 52c8cda3 | travail/nav37/listes/droits.txt |
 | 21 | M2.nav37c | 3 | M2.a2-droits (…qacn) | 9995e282a6 | 21 | e3840871 | travail/nav37/listes/a2droits.txt | **FAIT 05:49Z**
 | 22 | M2.nav37 | 3 | M2.s-ki37 (…q8rw) | 3af1091e43 | 181 | 24baa46c | travail/nav37/listes/ki.txt | **FAIT 07:57Z**
-| 23 | **M2.nav37** (GEL 08:45Z) | 3 | M2.a2-plan (…u7bx → …16ba) | f9e7818484 | 370 (contient le delta 217) | b74a6bdf | travail/nav37/listes/a2plan.txt |
+| 23 | **M2.nav37** (GEL 08:45Z) | 3 | M2.a2-plan (…u7bx → …16ba) | f9e7818484 | 370 (contient le delta 217) | b74a6bdf | travail/nav37/listes/a2plan.txt | **FAIT 08:28Z**
 | 24 | M2.nav37c | 3 | M2.a2-sql (…wqyx) | 9277613fe0 (…y522, contient 0bba6453ff) | 63 | 58570c02 | travail/nav37/listes/a2sql.txt | **FAIT 06:02Z**
 | 25 | M2.nav37 | 3 | M3.qmpost37 (…0lad) | 3767d5a0e4 (…igtp) | 65 | f4ce75fb | travail/nav37/listes/t35.txt |
 | 26 | M2.nav37b | 3 | M3.css37b T28 (…koto, remplace chsd/tfpo/k1qv) | c8d52e866e (…rfed) | 315 | 52cbff9c | travail/nav37/listes/t28.txt |
