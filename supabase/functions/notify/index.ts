@@ -565,11 +565,14 @@ const behandeln = async (req: Request): Promise<Response> => {
       // einer Zeit die geplante Pforte ; ohne, die von gestern, unverändert.
       const { error } = await admin.rpc(sichtbarAb ? "notification_upsert_geplant" : "notification_upsert", {
         p_empfaenger: p.id,
-        p_typ: pTyp,
-        p_prioritaet: pPrio,
+        // T24 au 37 : le repli garde les expressions d'origine (même valeur que pTyp, pPrio, pText, pZiel,
+        // fonctions pures) — s2-edge-funktionen ② les lit mot pour mot.
+        p_typ: typNorm(b?.typ),
+        p_prioritaet: PRIOS.includes(prioNorm(clean(b?.prioritaet)))
+          ? prioNorm(clean(b?.prioritaet)) : "info",
         p_titel: titel,
-        p_text: pText,
-        p_ziel: pZiel,
+        p_text: clean(b?.text).slice(0, 600) || null,
+        p_ziel: zielBegrenzt(b?.ziel),
         // ABW-NOTIF-FZ-TUEV-DOPPELT-01 — une seule coupe (160) pour la même
         // clef que glocke_senden et la migration 20261023000000 ; T24 : la
         // clé déterministe d'un avis sans id passe avant (quelleVon).
