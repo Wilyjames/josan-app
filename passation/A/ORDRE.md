@@ -34,7 +34,7 @@ Chaque ligne a un porteur. M1 relit cette liste à chaque battement. Prod = 36 @
 | T10 Kaution, clés @9f2c7fae89 | M1.ba-22 |
 | T42 Anreise am Vorabend @edc16dc1b3 | M1.ba-22 |
 | T51 Projekte & Nachtrag @b65b8cf3cb | M1.ba-23 |
-| T24 notifications groupées (revert du revert) | M1.ba-24 |
+| T24 notifications groupées | M2.s-secu37 (432310) |
 | T15 Anträge vérifiés serveur @490d171f08 | M1.ba-24 |
 | T22 fin des doubles écritures @4a64486034 | M1.ba-24 |
 | T28 (le reste), T33, T34, T35, T39, T45, T46 | M3 (SYNC M3) |
@@ -53,8 +53,17 @@ Ordre : SMART, notify, LN, Planung, Josan, puis les gardes serveur, puis les ret
 | vue uk (lnb écrit dans unterkunft) | propriétaire |
 | FAUTE-A2-partiels-04 (plan MA) | propriétaire |
 
-## 6. Plus tard (après le 37), porteur nommé
-| T19 RGPD (document) | M1.ba-13, après son LIBRE |
-| T36 sortir les gros écrans d'App.jsx | M1.ba-25, à lancer après le 37 (jetons App.jsx) |
-| T50 regex gate-sweep | M2.chef-37, après le 37 |
-| ~70 fautes mineures de l'audit 2 + 3 audits M1 (a2-ma, a2-gestes, a2-outils) | M1, après le 37 : porteurs par domaine |
+## 6. Ce qui avait été remis à plus tard → commencé MAINTENANT (04:47Z)
+| T19 RGPD (document) | M3 (lot 2) |
+| T36 sortir les gros écrans d'App.jsx | M3 (lot 2) : plan d'abord, puis un écran par wagon, jeton App.jsx donné par M1 |
+| T50 regex gate-sweep | M2.chef-37, en parallèle |
+| mineures de l'audit 2 M2 (~70) | les a2-* M2, chacun ses mineures |
+| fautes des 3 audits M1 (12 MAJEUR, 22 moyennes, 18 mineures) | M1.a2-ma, a2-gestes, a2-outils |
+| 1er tour ba-07 (GF) et ba-08 (admin), absents de ee18 | M1.a2-outils |
+| t06 et T02 (Gate Sweep débloqué par le propriétaire à 04:31Z) | M1.ba-13 |
+| les 7 rouges préexistants : à CORRIGER | M2.s-rouges37 |
+| porteur src/lib pour M1 (T51) | M2.s-lib37 |
+
+## 7. Allumé en prod
+| ln:ordre_reiter, kopf, zutun, profil, unterschrift, css | M1, 04:33Z (err24 avant : 0) |
+| ln:ordre_entscheid_ln, dokumente:umlauf_natur | M1, après err24 de 04:49Z |
