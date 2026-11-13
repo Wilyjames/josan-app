@@ -35,6 +35,7 @@
 // ============================================================
 import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js"; import PushEinladung from "../../notifications/components/PushEinladung.jsx";   // 03.11. : die Einladung zu den Benachrichtigungen
 import { LAGE_STAND, OHNE_QUELLE } from "../../../lib/smart/lageMitarbeiter.js";
+import { isoDay, dayDate } from "../../../lib/dates.js";   // AUDIT2-1113 A2-outils-11 : le jour de la prochaine Schicht, comme le compte de la semaine
 import { vorname, grussFuer } from "../../../lib/assistent/lesart.js";
 import { startDatum, startNaechste, startStand, startKw } from "../../../lib/smart/startseite.js";
 import { maCountdown, maWoche } from "../../../lib/smart/startTag.js";
@@ -129,7 +130,11 @@ function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift =
   const tun = [];
   if (roh && roh.unbestaetigt) tun.push({ id: "bestaetigen", ic: "haken", ton: "gelb", verb: "Schicht bestätigen",
     sub: [roh.baustelle, n ? n.wochentag : null].filter(Boolean).join(" · "), tuer: onPlan });
-  const weitere = hWoche && hWoche.stand !== LAGE_STAND.NICHT_GELESEN ? (hWoche.unbestaetigt || 0) - (roh && roh.unbestaetigt ? 1 : 0) : 0;
+  // AUDIT2-1113 A2-outils-11 : on ne retire la prochaine Schicht que si la semaine la COMPTE —
+  //  la Nachtschicht d'hier encore en cours n'y est pas (t >= heute), et en retirer une autre
+  //  faisait taire « Weitere Schicht bestätigen ».
+  const rohInWoche = !!(roh && hWoche && (!roh.monday || roh.tag == null || !hWoche.von || isoDay(dayDate(roh.monday, roh.tag)) >= hWoche.von));
+  const weitere = hWoche && hWoche.stand !== LAGE_STAND.NICHT_GELESEN ? (hWoche.unbestaetigt || 0) - (roh && roh.unbestaetigt && rohInWoche ? 1 : 0) : 0;
   if (weitere > 0) tun.push({ id: "weitere", ic: "kalender", ton: "gelb", verb: weitere === 1 ? "Weitere Schicht bestätigen" : "Weitere Schichten bestätigen",
     zahl: weitere, sub: tt("Nächste 7 Tage"), tuer: onPlan });
   // Was die Mappe schon gelesen hat : Dokumente, die ER jetzt unterschreiben
@@ -163,7 +168,9 @@ function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift =
     jetzt: zeit, onTab: q.onTab, onSchicht: q.onSchicht, onProfil: q.onProfil, onAushaenge: q.onAushaenge,
     nurLesen: !!q.nurLesen, basisGelesen: !!(zurUnterschrift && zurUnterschrift.gemessen && Array.isArray(lnFehlt)) } : null;
   const tunTitel = q ? (s0 ? (vor ? "Vor deiner Schicht" : "Noch offen") : "Für dich") : "Jetzt zu tun";
-  const tunLeer = zurUnterschrift && zurUnterschrift.gemessen && Array.isArray(lnFehlt)
+  // AUDIT2-1113 A2-outils-07 : « alle Nachweise da » seulement si les pièces sont LUES —
+  //  la ligne « Nachweise erneuern » n'existe que sous `hMonat.nachweise.gelesen`.
+  const tunLeer = zurUnterschrift && zurUnterschrift.gemessen && Array.isArray(lnFehlt) && hMonat && hMonat.nachweise && hMonat.nachweise.gelesen
     ? "Nichts offen : Schichten bestätigt, nichts zu unterschreiben, alle Nachweise da." : "Deine Schichten sind bestätigt.";
   const naechsteInhalt = n ? (<>
     <span className="sx-eyebrow">

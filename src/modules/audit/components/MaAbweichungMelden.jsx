@@ -159,7 +159,7 @@ export default function MaAbweichungMelden({
     <div className="mam" data-anker="ma.abweichung">
       <div className="mam-kopf">
         <b className="mam-t">{palette ? tt("Gemeldet") : tt("Abweichung melden")}</b>
-        <span className="mam-z" data-anker="ma.abweichung.zahl">{meine.length}</span>
+        <span className="mam-z" data-anker="ma.abweichung.zahl">{gelesen ? meine.length : "–"}</span>{/* AUDIT2-1113 A2-outils-10 : pas lu = pas de zéro inventé */}
       </div>
       <p className="mam-s">
         {tt("Etwas stimmt auf der Baustelle nicht? Melde es hier. Die Qualitätsstelle (QM) bewertet, du musst nichts entscheiden.")}

@@ -47,7 +47,18 @@ import { DOSSIER_STAND, DOSSIER_STAND_WORT, dossierGesten,
   dossierAufschubBis, dossierMorgen } from "../../../lib/smart/dossierBestand.js";
 import { berlinZeit, berlinDatum } from "../../../lib/dates.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import VerbundenKnopf from "./VerbundenKnopf.jsx";   // PLAN SMART 12.11 · CH5
+import VerbundenKnopf from "./VerbundenKnopf.jsx";
+import { dossierSichtbar } from "../../../lib/smart/dossierBestand.js"; import { readFromKarte } from "../../../data/backendFlag.js";   // AUDIT2-1113 A2-outils-08
+/** AUDIT2-1113 A2-outils-08 — interrupteur `read_from["smart:dossier_link_sicht"]` (AUS par défaut,
+ *  docs/schalter/smart-dossier-link-sicht.md). EIN : un dossier GARDÉ ouvert par lien ne se montre
+ *  qu'au profil que `dossierSichtbar` admet — la liste le filtrait déjà, le lien non. */
+export const DOSSIER_LINK_SCHALTER = "smart:dossier_link_sicht";
+export function dossierLinkGesperrt(akte, profil, karte = null) {
+  let an = false;
+  try { const k = karte || readFromKarte(); an = !!k && k[DOSSIER_LINK_SCHALTER] === "ein"; } catch { an = false; }
+  if (!an || !akte) return false;
+  return !dossierSichtbar(akte, profil);
+}   // PLAN SMART 12.11 · CH5
 
 /** Une section repliable. Fermée d'office quand elle n'a rien à montrer : on
  *  ne fait pas déplier une liste vide à quelqu'un qui cherche un fait.
@@ -315,6 +326,21 @@ export default function DossierSchirm({
               ? tt("Der Fakt steht nicht mehr in der Liste: das Dossier hat sich auf einem Fakt geschlossen.")
               : tt(DOSSIER_GRUND[grund] || "Unbekannter Grund.")}
           </span>
+        </div>
+        {typeof onListe === "function" && (
+          <button type="button" className="ds-geh ds-zur-liste" data-anker="dossier.zur-liste"
+            onClick={() => onListe()}>{tt("Alle Dossiers")}</button>
+        )}
+      </div>
+    );
+  }
+
+  if (dossierLinkGesperrt(akte, profil)) {
+    return (
+      <div className="ds" data-anker="dossier.schirm">
+        <div className="ds-ungelesen" data-anker="dossier.nicht-freigegeben">
+          <span className="ds-ungelesen-wort">{tt("nicht freigegeben")}</span>
+          <span className="ds-grund">{tt("Dieses Dossier ist für dein Profil nicht freigegeben.")}</span>
         </div>
         {typeof onListe === "function" && (
           <button type="button" className="ds-geh ds-zur-liste" data-anker="dossier.zur-liste"

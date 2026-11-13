@@ -132,3 +132,14 @@ export function entwurfSchliessen(speicher, id, ja, jetzt = null) {
   if (!id) return null;
   return auftragSetzen(speicher, id, ja ? STAND.ERLEDIGT : STAND.VERWORFEN, ja ? null : "Nein gesagt.", jetzt);
 }
+
+/** AUDIT2-1113 A2-outils-04 : après le « Ja », la ligne du brouillon prend l'état RÉEL du
+ *  lauf — ERLEDIGT s'il a abouti, GESCHEITERT (avec son motif) sinon. Elle disait toujours
+ *  « Erledigt », même quand la porte, l'ArbZG ou le destinataire avaient refusé. */
+export function entwurfNachLauf(speicher, id, lauf, jetzt = null) {
+  if (!id) return null;
+  if (lauf && lauf.ok) return entwurfSchliessen(speicher, id, true, jetzt);
+  const r = lauf && lauf.refus;
+  const grund = (r && typeof r === "object" ? (r.text || r.grund) : r) || "Nicht ausgeführt.";
+  return auftragSetzen(speicher, id, STAND.GESCHEITERT, String(grund), jetzt);
+}
