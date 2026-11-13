@@ -29,10 +29,11 @@ import { FRAGEN } from "../../lib/assistent/faktenraum.js";
 
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
 const OHNE_LERNEN = process.argv.includes("--ohne-lernen-rpc");
-const LERNEN = process.argv.includes("--lernen");   // M1 12:24Z : 3× « Nein » → « Weniger davon » → Rückgängig
+const LERNEN = process.argv.includes("--lernen");
+const LOT2 = process.argv.includes("--lot2");   // M1 12:39Z : woher, handeln, zustaendig, deutsch_zuerst (EIN avec --ein, sinon AUS)   // M1 12:24Z : 3× « Nein » → « Weniger davon » → Rückgängig
 const OHNE_MORGEN = process.argv.includes("--ein-ohne-morgen");   // 10:36Z : vorwarnen EIN, smart.morgen_abend AUS
 const EIN = process.argv.includes("--ein") || OHNE_LERNEN || OHNE_MORGEN || LERNEN;
-const LAUF = LERNEN ? "lernen" : OHNE_LERNEN ? "ohne-lernen" : OHNE_MORGEN ? "ohne-morgen" : EIN ? "ein" : "aus";
+const LAUF = LOT2 ? (EIN ? "lot2-ein" : "lot2-aus") : LERNEN ? "lernen" : OHNE_LERNEN ? "ohne-lernen" : OHNE_MORGEN ? "ohne-morgen" : EIN ? "ein" : "aus";
 const FAKE = "https://bank.supabase.co";
 const HOST = "bank.staging.localhost";
 const DIST = path.resolve(arg("dist", path.join(process.env.BANK_TMP || "/tmp", "vorwarnung-dist")));
@@ -283,6 +284,48 @@ const out = { ein: EIN, ohneLernen: OHNE_LERNEN, tag: TAG, tabelle, gelesenAus, 
 try {
   // ---------- chefin : Lage ----------
   const { ctx, page } = await sitzung("chefin");
+  if (LOT2) {
+    const frage = async (pg, text) => { await klick(pg, '[data-anker="assistent.reiter-gespraech"]'); await warten(300);
+      const ok = await pg.fill('[data-anker="assistent.eingabe"]', text).then(() => true).catch(() => false);
+      if (ok) { await klick(pg, '[data-anker="assistent.fragen"]'); await warten(3500); } return ok; };
+    const zahl = (pg, sel) => pg.evaluate((x) => document.querySelectorAll(x).length, sel);
+    out.assistentNavigiert = await gehZu(page, "assistent");
+    out.assistent = await da(page, '[data-anker="assistent.feld"]', 30000);
+    await warten(3000);
+    // josan.woher : on pose les exemples de l'écran un à un, jusqu'à une réponse chiffrée qui porte [assistent.woher].
+    const chips = await page.evaluate(() => [...document.querySelectorAll('[data-anker="assistent.beispiel"]')].map((b) => (b.textContent || "").trim()));
+    out.woherVersuche = [];
+    for (const t of chips.slice(0, 9)) {
+      await frage(page, t);
+      const n = await zahl(page, '[data-anker="assistent.woher"]');
+      out.woherVersuche.push({ frage: t.slice(0, 60), woher: n });
+      if (n) { out.woherFrage = t; break; }
+    }
+    out.woher = await zahl(page, '[data-anker="assistent.woher"]');
+    if (out.woher) out.karten.woher = await karte(page, "woher", '[data-anker="assistent.woher"]');
+    // josan.handeln : un ordre tapé → brouillon + contrôles AVANT le oui. On ne clique JAMAIS « Ja ».
+    out.handelnGetippt = await frage(page, "Erinnere Anna Muster an den Leistungsnachweis");
+    out.befehlEntwurf = await zahl(page, '[data-anker="assistent.befehl.entwurf"]');
+    out.befehlPruefungen = await zahl(page, '[data-anker="assistent.befehl.pruefungen"]');
+    if (out.befehlEntwurf) out.karten["befehl-entwurf"] = await karte(page, "befehl-entwurf", '[data-anker="assistent.befehl.entwurf"]');
+    // josan.deutsch_zuerst : une question du manuel que le Faktenraum ne reconnaît pas ; la réponse et sa source sont relevées.
+    out.handbuchGetippt = await frage(page, "Wie weise ich ein Fahrzeug zu?");
+    out.handbuch = await page.evaluate(() => { const q = [...document.querySelectorAll('[data-anker="assistent.quelle"]')].map((x) => (x.textContent || "").trim().slice(0, 160));
+      return { quellen: q.slice(-3), saetze: [...document.querySelectorAll('[data-anker="assistent.satz"]')].slice(-3).map((x) => (x.textContent || "").trim().slice(0, 160)) }; });
+    out.karten["assistent-nach"] = await karte(page, "assistent-nach", '[data-anker="assistent.feld"]');
+    await ctx.close();
+    // josan.zustaendig : un profil SANS le droit du plan pose la question « Wer kann … » → relais + « zuständig ».
+    const uk = await sitzung("unterkunft");
+    out.ukAssistent = (await gehZu(uk.page, "assistent")) && (await da(uk.page, '[data-anker="assistent.feld"]', 30000));
+    await warten(2500);
+    const wk = Object.values(FRAGEN).find((q) => q.id === "wer_kann");
+    out.zustaendigGetippt = await frage(uk.page, wk ? wk.beispiel : "Wer kann am 2. Oktober von 22 bis 6 Uhr in Musterstadt die SA machen?");
+    out.relais = await zahl(uk.page, '[data-anker="assistent.relais"]');
+    out.zustaendig = await zahl(uk.page, '[data-anker="assistent.niemand-zustaendig"], [data-anker="assistent.zustaendig-person"]');
+    if (out.relais) out.karten.relais = await karte(uk.page, "relais", '[data-anker="assistent.relais"]');
+    await uk.ctx.close();
+    throw "fertig";
+  }
   if (LERNEN) {
     // ① l'Assistent de chefin, ses exemples (chaque puce = la phrase-exemple d'une famille de FRAGEN)
     out.assistentNavigiert = await gehZu(page, "assistent");
