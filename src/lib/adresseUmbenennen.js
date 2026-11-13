@@ -26,12 +26,25 @@ export function nameNochInGebrauch(weeks, name, { wocheTag, bi } = {}) {
     !(w.tag === wocheTag && i === bi) && traegt(b, name)));
 }
 
+/** VT2609 · app-befunde[15] — L'ADRESSE DU KASTEN COMPTE AUTANT QUE CELLE DU
+ *  CARNET. `setAddr` (Wochenplan) pose l'adresse sur le BLOC (`block.addr`) ;
+ *  le carnet `stammdaten.baustellenAdr` n'en sait rien. Une Baustelle dont
+ *  l'adresse n'avait été saisie que dans son Kasten perdait donc tout lien au
+ *  renommage : rien à déplacer, rien à copier, et le nouveau nom repartait sans
+ *  adresse. Le Kasten renommé est désigné par (wocheTag, bi) — c'est SON
+ *  adresse, qu'il porte encore l'ancien titre ou déjà le nouveau. */
+const kastenAdresse = (weeks, wocheTag, bi) => {
+  const w = (weeks || []).find((x) => x && x.tag === wocheTag);
+  const b = w && ((w.blocks || [])[bi]);
+  return clean(b && b.addr);
+};
+
 /** @returns {null | {adrBuch: object, kopiert: boolean, alt: string, neu: string, adresse: string}} */
 export function adresseNachUmbenennen({ adrBuch, alt, neu, weeks, wocheTag, bi } = {}) {
   const a = clean(alt), n = clean(neu);
   if (!a || !n || a === n) return null;
   const buch = { ...(adrBuch || {}) };
-  const adresse = clean(buch[a]);
+  const adresse = clean(buch[a]) || kastenAdresse(weeks, wocheTag, bi);
   if (!adresse || clean(buch[n])) return null;
   const kopieren = nameNochInGebrauch(weeks, a, { wocheTag, bi });
   if (!kopieren) delete buch[a];
