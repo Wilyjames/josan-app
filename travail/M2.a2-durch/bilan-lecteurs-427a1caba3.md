@@ -13,3 +13,7 @@ Liste : filtre-transitif.mjs --propres = 5103 bancs ; p033-f1-doppeltipp-frage a
 | 03 | 7605 | 0 | — | | | |
 | 04 | 5101 | 0 | — | | | |
 | 05 | 5812 | 0 | — | | | |
+| 06 | 5078 | 0 | — | | | |
+| 07 | 5319 | 0 | — | | | |
+
+Total : 5103 fichiers, 46848 tests, 6 rouges ; journaux du piège vides (0 tentative). Rouges à moi : liens ⑧ et w2-datenschicht (fichiers de la chaîne, régénérés au gel). leser-anker ⑬ : rouge aussi sur la prod (même message). Apportés par le 37 lui-même (rouges sur e40a89899d, verts ou différents sur la prod) : kontrollen ② bis, sceaux-morts ② (+2). Préexistant : design.klassen-existieren.
