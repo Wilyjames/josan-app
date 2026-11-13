@@ -17,7 +17,7 @@ const KEYS = ["state:unterkunft", "state:unterkunft:elmarke", "state:unterkunft_
   "state:unterkunft_regeln", "state:unterkunft_vertraege", "state:unterkunft_zahlungen", "state:unterkunft_zuordnungen"];
 // 13.11.2026 · M1.ba-18 (t03 v2) — ÉPINGLE 8 → 9 CLÉS SUR ORDRE ÉCRIT DE M2 (décision 00:48Z option (b), t03 au train 37 ;
 // SYNC M2 02:55Z …pvbw). La 9e clé est NOMMÉE : state:unterkunft_probleme (migration 20261112418420, M1.ba-01).
-// Table des droits rôle par rôle : docs/fiches/t03-v2-uk-probleme-droits.md (relue par M2.chef-serveur-2).
+// Table des droits rôle par rôle : docs/BA18-T03-V2-1113/DROITS-UK-PROBLEME.md (relue par M2.chef-serveur-2).
 // Les 8 clés d'avant (KEYS) restent l'objet des tests de la part MA ; la part MA de la 9e a son propre test (①bis).
 const KEY_NEU = "state:unterkunft_probleme";
 const KEYS9 = [...KEYS, KEY_NEU];
@@ -133,9 +133,11 @@ describe("uk · écriture des clés state:unterkunft* × 16 rôles (constat : ju
       await setzen(KEY_NEU, WERTE[KEY_NEU], 1);
       await db.exec("begin");
       try {
-        await db.exec("savepoint s");
-        try { await als(db, "ma", () => q("select public.app_state_eigen_schreiben($1, $2, 1) r", [KEY_NEU, JSON.stringify(wert)])); return "ok"; }
-        catch (e) { return e.code || "err"; } finally { await db.exec("rollback to savepoint s"); }
+        return await als(db, "ma", async () => {
+          await db.exec("savepoint s");
+          try { await q("select public.app_state_eigen_schreiben($1, $2, 1) r", [KEY_NEU, JSON.stringify(wert)]); return "ok"; }
+          catch (e) { return e.code || "err"; } finally { await db.exec("rollback to savepoint s"); }
+        });
       } finally { await db.exec("rollback"); await setzen(KEY_NEU, WERTE[KEY_NEU], 1); }
     };
     const alt = WERTE[KEY_NEU].probleme;
