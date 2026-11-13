@@ -48,21 +48,29 @@ update public.app_config set value = value - 'kraftstoff:alarm_server' where key
 
 | Fichier | Rôle |
 |---|---|
-| `supabase/functions/ks-schaetz-waechter/kern.js` | Noyau JS pur, sans import, partagé par l'edge et le banc. Lit `read_from` d'abord. Sous AN : sources → `schaetzLauf.js` → rpc `ks_schaetz_glocken_fuehren`. |
-| `supabase/functions/ks-schaetz-waechter/kvQuelle.js` | Lit une clé KV comme l'app : porte `kv_tabellen_lesen` si `read_from["kvs:<d>"]` vaut dual/tables (même `leseModusFuer`), sinon app_state. Sources prêtes : unterkunft, distanz/matrix. |
+| `supabase/functions/ks-schaetz-waechter/kern.js` | La porte. Lit `read_from` d'abord. Sous AN : les sources, puis `schaetzLauf.js`, puis la rpc `ks_schaetz_glocken_fuehren`. Une source manque → rien d'écrit. |
+| `supabase/functions/ks-schaetz-waechter/serverQuellen.js` | Les 8 sources, relues selon le MÊME interrupteur que l'app, avec les normaliseurs de l'app importés tels quels. |
+| `supabase/functions/ks-schaetz-waechter/kvQuelle.js` | Lit une clé KV comme l'app : la porte `kv_tabellen_lesen` si `read_from["kvs:<d>"]` vaut dual/tables (même `leseModusFuer`), sinon app_state. |
 | `supabase/functions/ks-schaetz-waechter/index.ts` | Deno. POST seulement, clé service seulement (sinon 401). Pas d'horloge ni de HMAC : c'est l'étape 6. |
 
-**État au 13.11** : seule la porte est écrite. Les **sources ne sont pas branchées** (BLOQUÉ, bus …b1pw), car 5 normaliseurs sur 8 sont enfermés dans des fichiers qui tirent le navigateur. Sous AN, l'edge rend `{"aus":false,"bereit":false}` et **n'écrit rien**.
+**Normaliseurs extraits en modules purs** (OUI M4 …zv0x ; lignes remplacées chez le porteur, nombre de lignes inchangé) :
+- `src/modules/kraftstoff/fuelreqRein.js` : norm, leitstand, verbrauchRegeln, rueckzahlung*, et la projection fahrzeuges de `kraftstoff/repository.js` ;
+- `src/modules/fuhrpark/fuhrparkRein.js` : norm de `fuhrpark/repository.js` ;
+- `src/modules/kraftstoff/schaetzNahe.js` : `nahe` de `schaetzQuellen.js`.
 
-**Ordre pour allumer (inchangé, complété)** : migration 402140 posée → sources branchées + banc d'égalité vert → étape 6 (pg_cron + HMAC, migration réservée 20261113431430, OUI M4) → déploiement par M4 (staging, puis prod) → FAUTE VerbrauchWoche.jsx:236 → AN au staging, puis en prod.
+**Différences DÉCLARÉES avec l'écran** :
+1. `read_from.planung = tables` (et planung absente, qui vaut « tables » par TEAM_STANDARD) **n'est pas branché**. Il faudrait la porte `plan_wochen_lesen` et `tabellenAbgleichen`, qui écrit. La source « weeks » lève, donc **rien n'est écrit**. kv et dual sont branchés (le KV reste la vérité).
+2. Sans compte (clé service), la porte `kv_tabellen_lesen` refuse la clé (`verweigert`, mesuré sur PGlite). L'edge lit alors app_state, qui reste l'écrivain.
+3. Aucune écriture de rapprochement côté serveur (`fichenAbgleichen`, `tabellenAbgleichen`). Le serveur ne lit pas `state:lohnsaetze` : les taux ne touchent ni mitarbeiter ni preis, et le banc le prouve.
+4. Une lecture tombée lève (pas de miroir local) : la source manque, donc rien n'est écrit.
+5. **À vérifier par M4 avant le déploiement** : quatre modules du graphe lisent des drapeaux de build (`import.meta.env.VITE_LOHN_REVUE_LIB`, `VITE_DATUM_STRENG`, `VITE_VERTRAG_KOMMA`, `VITE_RECHTE_*`). Dans Deno, ils valent AUS. Aucun n'est posé dans le dépôt. Si le build de prod en pose un à « an », l'edge et l'écran diffèrent sur ce point.
 
-**Différence déclarée** : sans compte (clé service), la porte `kv_tabellen_lesen` refuse la clé (`verweigert`, mesuré sur PGlite). L'edge relit alors app_state, qui reste l'écrivain.
+**Ordre pour allumer** : migration 402140 posée → étape 6 (pg_cron + HMAC, migration réservée 20261113431430, OUI M4) → déploiement par M4 (staging, puis prod) → FAUTE VerbrauchWoche.jsx:236 → AN au staging, puis en prod.
 
-**Bancs** : `ks-schaetz-waechter-kv-gleich-pglite.test.js` 9/9 (l'edge et les vrais repositories, même monde, 5 mondes × 5 cartes). Et `src/__tests__/t40/ks-schaetz-waechter-tor-pglite.test.js`, 6/6 sous le piège, 0 sortie.
-- ① même interrupteur que l'app (12 cartes, illisible compris) ;
-- ② AUS = une seule lecture ;
-- ③ AN sans sources = rien d'écrit ;
-- ④ source manquante = rien d'écrit ;
-- ⑤ lot remis = lot de l'écran, 1 cloche, deux passages = 1.
+**Bancs** (sous le piège, 0 sortie) :
+- `ks-schaetz-waechter-gleich-pglite` 7/7 : les 8 sources de l'edge = schaetzQuellen (portes de l'écran) sur le même monde PGlite, sous 4 cartes. Même lot de bout en bout. 1 cloche, puis 1 après deux passages. AUS = la carte seule. La paie n'entre pas. planung=tables lève.
+- `ks-schaetz-waechter-kv-gleich-pglite` 9/9 et `ks-schaetz-waechter-tor-pglite` 6/6.
+- `ks-normaliseurs-gleich` 15/15 : avant et après le remplacement des lignes chez les porteurs.
+- `t40-regel-graph-rein` : le graphe de l'edge est pur.
 
-Mutants : AN « ≠ aus » → ① et ② rouges ; « bereit » ignoré → ④ rouge.
+Mutants tués : 5 sur 5 (porte AN « ≠ aus », bereit ignoré, listeFuerAnfrage retirée, leitstandAus retiré, garde planung=tables retirée).

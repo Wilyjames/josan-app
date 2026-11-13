@@ -100,8 +100,8 @@ const erstStation = (tickets) => {
   return "";
 };
 
-const LEER = { anfragen: [], transaktionen: [], belege: [], bewegungen: [], konten: {}, chats: [],
-  rueckzahlungen: [], lohnabzuege: [], belegverluste: [] };
+import { LEER, ALS_LISTE, LISTEN, norm, rueckzahlungAmVon, rueckzahlungStatusVon, leitstandAus, verbrauchRegelnAus } from "./fuelreqRein.js";   // T40 e5 (M3.t40e5, OUI M4 …zv0x) : les normaliseurs purs de state:fuelreq, partagés avec l'edge ks-schaetz-waechter
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
 // 03.09.2026 · R15/A7 — UN MAGASIN ABÎMÉ FAISAIT EXPLOSER TOUTES LES PORTES.
 // L'étalement `{...LEER, ...(s||{})}` ne remplaçait une collection que si elle
 // était ABSENTE : un `state:fuelreq` dont `transaktionen` n'est pas un tableau
@@ -109,15 +109,15 @@ const LEER = { anfragen: [], transaktionen: [], belege: [], bewegungen: [], kont
 // normalisation et faisait lever `.map is not a function` à `uebersicht`,
 // `leitstand`, `einreichen` — l'écran du Mitarbeiter tombait en blanc au lieu
 // de montrer une liste vide. La panne doit se LIRE, pas exploser.
-const ALS_LISTE = (x) => (Array.isArray(x) ? x : []);
-const LISTEN = ["anfragen", "transaktionen", "belege", "bewegungen", "chats",
-  "rueckzahlungen", "lohnabzuege", "belegverluste"];
-const norm = (s) => {
-  const o = { ...LEER, ...(s && typeof s === "object" && !Array.isArray(s) ? s : {}) };
-  for (const k of LISTEN) o[k] = ALS_LISTE(o[k]);
-  o.konten = (o.konten && typeof o.konten === "object" && !Array.isArray(o.konten)) ? o.konten : {};
-  return o;
-};   let fuelreqLesung = null; try { aufSchreiben(() => { fuelreqLesung = null; }); } catch { /* doublure de banc sans bus d'écritures */ } const seitherGeschrieben = (ab) => { try { return kuerzlichGeschrieben(FUELREQ_KEY, Date.now() - ab + 1); } catch { return true; } }; const fuelreqGeteilt = (lesen) => { const l = fuelreqLesung; if (l && !seitherGeschrieben(l.ab)) return l.p; const e = fuelreqLesung = { ab: Date.now(), p: null }; e.p = lesen(); const fertig = () => { if (fuelreqLesung === e) fuelreqLesung = null; }; Promise.resolve(e.p).then(fertig, fertig); return e.p; };   // K4-PERF-KRAFTSTOFF (30.10.2026) : les LECTURES PURES lancées dans le même tour (le Leitstand ouvre leitstand + verbrauchRegeln + doppelVersuche ensemble) partagent UNE lecture de state:fuelreq au lieu de trois — seulement TANT QU'ELLE EST EN VOL : rendue, elle est oubliée, et toute écriture de CE poste l'oublie aussi : achevée (`aufSchreiben`) ou seulement COMMENCÉE depuis son départ (`kuerzlichGeschrieben`) — la réponse d'une lecture partie avant l'écriture porte l'état d'avant (30.10, K4-ROT : une lecture gardée jusqu'au tour suivant rendait l'état d'AVANT l'écriture) ; les écritures lisent toujours par `sGet`
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+     let fuelreqLesung = null; try { aufSchreiben(() => { fuelreqLesung = null; }); } catch { /* doublure de banc sans bus d'écritures */ } const seitherGeschrieben = (ab) => { try { return kuerzlichGeschrieben(FUELREQ_KEY, Date.now() - ab + 1); } catch { return true; } }; const fuelreqGeteilt = (lesen) => { const l = fuelreqLesung; if (l && !seitherGeschrieben(l.ab)) return l.p; const e = fuelreqLesung = { ab: Date.now(), p: null }; e.p = lesen(); const fertig = () => { if (fuelreqLesung === e) fuelreqLesung = null; }; Promise.resolve(e.p).then(fertig, fertig); return e.p; };   // K4-PERF-KRAFTSTOFF (30.10.2026) : les LECTURES PURES lancées dans le même tour (le Leitstand ouvre leitstand + verbrauchRegeln + doppelVersuche ensemble) partagent UNE lecture de state:fuelreq au lieu de trois — seulement TANT QU'ELLE EST EN VOL : rendue, elle est oubliée, et toute écriture de CE poste l'oublie aussi : achevée (`aufSchreiben`) ou seulement COMMENCÉE depuis son départ (`kuerzlichGeschrieben`) — la réponse d'une lecture partie avant l'écriture porte l'état d'avant (30.10, K4-ROT : une lecture gardée jusqu'au tour suivant rendait l'état d'AVANT l'écriture) ; les écritures lisent toujours par `sGet`
 
 // ------------------------------------------------------------
 //  COUPURE SUR SALAIRE (Wortlaut 25.07, point 24)
@@ -1090,20 +1090,20 @@ const kv = {
    *  l estimation de la semaine. Absent = le defaut de la maison (20 %). */
   async verbrauchRegeln() {
     const S = norm(await fuelreqGeteilt(() => sGet(FUELREQ_KEY, null)));
-    const r = S.verbrauchRegeln || {};
-    return { schwelleProzent: +r.schwelleProzent > 0 ? +r.schwelleProzent : VERBRAUCH_SCHWELLE_STANDARD,
-      // Weg-Toleranz (ordre du 24.10) : % ajouté au TRAJET dans le Vorschlag
-      // (logic.js#betragVorschlag). `== null`, jamais `> 0` : un 0 réglé est
-      // un 0 voulu (la formule d'hier), pas un retour au défaut (S151-7).
-      // REVUE DU 24.10 (relève KW44) : UNE SEULE autorité pour ce défaut.
-      // Ce lecteur jugeait `== null` seul : une valeur illisible dans le
-      // magasin sortait en 0 (`+""`) ou en NaN (`+"zehn"`), et l'écran des
-      // réglages, qui lit le champ NU pour son placeholder, montrait ce NaN
-      // au Kraftstoff-Manager. `wegToleranzWert` est la règle — absente,
-      // illisible ou négative → le défaut ; 0 réglé = 0 voulu (S151-7).
-      wegToleranzProzent: wegToleranzWert(r),
-      wegToleranzVon: r.wegToleranzVon || null, wegToleranzAm: r.wegToleranzAm || null,
-      gesetztVon: r.gesetztVon || null, gesetztAm: r.gesetztAm || null };
+    return verbrauchRegelnAus(S);   // T40 e5 : corps déplacé vers fuelreqRein.js (Weg-Toleranz : wegToleranzWert, seule autorité)
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
   },
 
   /** Le Kraftstoff-Manager regle le seuil : rien n est bloque pour l alarme
@@ -1227,28 +1227,28 @@ const kv = {
 
   async leitstand() {
     const S = norm(await fuelreqGeteilt(() => sGet(FUELREQ_KEY, null)));
-    const txVon = new Map(S.transaktionen.map((t) => [t.anfrageId, t]));
-    // 04.09.2026 — la corbeille du Tankbeleg (voir `uebersicht`) : le Leitstand
-    // ne montre pas ce qui a été retiré. Le Papierkorb a sa propre porte.
-    const belegVon = new Map(S.belege.filter((b) => !b.geloescht).map((b) => [b.transaktionId, b]));
-    const anfragen = S.anfragen.map((a) => {
-      const transaktion = txVon.get(a.id) || null;
-      return { ...a, transaktion, beleg: transaktion ? belegVon.get(transaktion.id) || null : null, rueckzahlungStatus: rueckzahlungStatusVon(S, a.id), rueckzahlungAm: rueckzahlungAmVon(S, a.id) }; // HOTFIX bureau ③ : le jour du remboursement range la Rückgabe · 27.10.2026 (défaut 4) : la réclamation voyage avec la carte — `belegFehlt` la lit
-    });
-    // DEFAUT n248 — §4.3 exige un VERLAUF de la perte (« qui, quand, pourquoi »).
-    // Le Belegverlust s'ecrivait dans `belegverluste`, mais le modele de lecture
-    // du Leitstand ne le rapportait pas : l'ecran n'avait aucun moyen de dire
-    // autre chose que le drapeau booleen pose sur l'Anfrage.
-    return { anfragen, bewegungen: S.bewegungen, konten: S.konten || {}, chats: S.chats || [],
-      rueckzahlungen: S.rueckzahlungen || [], lohnabzuege: S.lohnabzuege || [],
-      belegverluste: S.belegverluste || [],
-      // 04.09.2026 — le Papierkorb voyage AVEC le modèle de lecture du
-      // gestionnaire : une corbeille qu'il faut aller chercher ailleurs n'est
-      // pas une corbeille, c'est un tiroir fermé (leçon de la ronde 7 sur les
-      // portes sans écran).
-      tankbelegPapierkorb: (S.belege || [])
-        .filter((b) => b.geloescht)
-        .sort((a, b) => String(b.deletedAt || "").localeCompare(String(a.deletedAt || ""))) };
+    return leitstandAus(S);   // T40 e5 : corps déplacé vers fuelreqRein.js
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
   },
 
   /** Miroir de la RPC anfrage_annehmen : notiz OBLIGATOIRE, betrag fixé par
@@ -2562,7 +2562,7 @@ async function rpcLeitstand(name, params, uuidNoetig) {
   return data;
 }
 
-export const FAHRZEUG_AUSSER_DIENST = "stillgelegt"; export async function tablesFahrzeuge() {   // 03.11.2026 (audit serveur) : l'enum fahrzeug_status (20260717200000) = verfuegbar, unterwegs, werkstatt, stillgelegt ; « ausgemustert » n'existe pas (22P02 dès read_from.kraftstoff = tables) ; le chemin KV exclut « stillgelegt » — même règle ici (ligne neutre : registres LAUF 4)
+import { FAHRZEUG_AUSSER_DIENST, FAHRZEUG_SPALTEN, fahrzeugZeileAus } from "./fuelreqRein.js"; export { FAHRZEUG_AUSSER_DIENST }; export async function tablesFahrzeuge() {   // T40 e5 : constante, projection et forme des lignes dans fuelreqRein.js (partagées avec l'edge) ;   // 03.11.2026 (audit serveur) : l'enum fahrzeug_status (20260717200000) = verfuegbar, unterwegs, werkstatt, stillgelegt ; « ausgemustert » n'existe pas (22P02 dès read_from.kraftstoff = tables) ; le chemin KV exclut « stillgelegt » — même règle ici (ligne neutre : registres LAUF 4)
   const supabase = await sb();
   // Test final 09.08 — `tuev_bis` MANQUAIT à cette projection.
   //
@@ -2578,15 +2578,15 @@ export const FAHRZEUG_AUSSER_DIENST = "stillgelegt"; export async function table
   // darf nicht genutzt/zugeordnet werden ». Le Fuhrpark savait ; le
   // Kraftstoff, lui, ne recevait pas de quoi le dire.
   const { data, error } = await supabase.from("fahrzeuge")
-    .select("id,kennzeichen,typ,verbrauch_l_100km,status,aktueller_mitarbeiter_id,tuev_bis")
+    .select(FAHRZEUG_SPALTEN)
     .neq("status", FAHRZEUG_AUSSER_DIENST).order("kennzeichen");
   if (error) throw new Error("fahrzeuge: " + error.message);
-  return (data || []).map((f) => ({
-    id: f.id, kennzeichen: f.kennzeichen, typ: f.typ,
-    verbrauch: f.verbrauch_l_100km, status: f.status,
-    mitarbeiterUuid: f.aktueller_mitarbeiter_id,
-    tuevBis: f.tuev_bis || null,
-  }));
+  return (data || []).map(fahrzeugZeileAus);
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
 }
 
 // ============================================================
@@ -3254,18 +3254,18 @@ function freigabeKorrekturBewegung(S, tx, auszahlungNeu, maId, notiz, jetzt) {
 // ------------------------------------------------------------
 /** HOTFIX bureau ③ (11.11) — le jour où l'argent est REVENU (la réclamation
  *  « erledigt » la plus récente), pour ranger la Rückgabe ; `null` sinon. */
-function rueckzahlungAmVon(S, anfrageId) {
-  const am = ((S && S.rueckzahlungen) || []).filter((r) => r && r.anfrageId === anfrageId && r.status === "erledigt" && r.erledigtAm)
-    .map((r) => String(r.erledigtAm)).sort();
-  return am.length ? am[am.length - 1] : null;
-}
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
 
-function rueckzahlungStatusVon(S, anfrageId) {
-  const rz = ((S && S.rueckzahlungen) || []).filter((r) => r && r.anfrageId === anfrageId);
-  if (rz.some((r) => r.status === "offen")) return "offen";
-  if (rz.some((r) => r.status === "erledigt")) return "erledigt";
-  return null;
-}
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
 
 async function belegGlockenZurueckziehen(S, anfrageId) {
   try {

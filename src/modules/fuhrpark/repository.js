@@ -200,10 +200,10 @@ const uid = () =>
     ? crypto.randomUUID()
     : "fp-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
 
-const LEER = { fahrzeuge: [], zuordnungen: [], einstellungen: {}, ereignisse: [], kfzKosten: [], versicherungen: [],
-  fuehrerscheine: {}, protokolle: [], dokumente: [], fahrzeugAnfragen: [] }; // Wortlaut 23.07
-/** Compat : les seeds P3 antérieurs stockaient un tableau nu de véhicules. */
-const norm = (s) => Array.isArray(s) ? { ...LEER, fahrzeuge: s } : { ...LEER, ...(s || {}) };
+import { LEER, norm } from "./fuhrparkRein.js";   // T40 e5 (M3.t40e5, OUI M4 …zv0x) : le normaliseur pur de state:fuhrpark, partagé avec l'edge ks-schaetz-waechter
+//   ↳ déplacé vers ./fuhrparkRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuhrparkRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuhrparkRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
 
 // ============================================================
 //  Backend KV — sidecar state:fuhrpark (source de lecture partout)
