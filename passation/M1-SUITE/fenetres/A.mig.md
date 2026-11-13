@@ -49,6 +49,7 @@
 - 22:32Z : 433060 attribué à M3.paiea39 (B5 décision Lohnmanager), relecture avant pose.
 - 22:35Z : coord/train-ecrans-5 @dcbc08928a « pose n°3 : hotfix tank » : 432670 md5 3c7adfea identique à mon OUI ; sondes v2 @32961e2964.
 - 22:43Z : 433060 prérelecture @fbbcb2d95d : NON (upsert + sonde probe). v2 demandée.
+- 22:54Z : 433060 v2 @8ed5d81af9 OUI, sondes @24a97274ea.
 - 20:41Z : OUI 432930 complément (926f4842) ; OUI 432990 v2 (170c3b58), sondes @2b279ebf8e ; NON 432970 (classe + banc KERN).
 - 20:49Z : D3 432920 : option A possible (porte e18_t1) → re-relecture si réécrite.
 - 21:05Z : prod coord/train-ecrans-5 @46b5f01613 ; vs 1e9ec7af02 : +432650 +432660 seulement (cohérent avec les poses). 432680 pas encore dans l'arbre de prod.
