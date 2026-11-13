@@ -69,7 +69,8 @@ describe("R35 G1 — invariant : Σ lignes = Gesamt = Brutto du Lohn-Monat (chaq
         expect(R2(n.lohnkosten.gesamt), "Gesamt = Brutto du Lohn-Monat").toBe(R2(row ? row.brutto : 0));
         // 28.10.2026 · train-r35 (Komposition G1) : la ligne Grundlohn imprimée porte toutes les
         // heures payées ; chaque catégorie payée y renvoie (« im Grundlohn », sans euro) — une fois.
-        const gz = d.lohnkosten.zeilen.find((z) => z.label === "Grundlohn");
+        // 07.11.2026 · lohn-mineurs m11/m11b : un mois à deux taux imprime une ligne Grundlohn PAR taux — leur somme est la ligne.
+        const gzs = d.lohnkosten.zeilen.filter((z) => z.label === "Grundlohn"), gz = { total: R2(gzs.reduce((t, z) => t + z.total, 0)), summe: R2(gzs.reduce((t, z) => t + z.summe, 0)) };
         expect([gz.total, gz.summe]).toEqual([n.lohnkosten.grundlohn.stunden, n.lohnkosten.grundlohn.summe]);
         const bezahlt = ["up", "krank", "urlaub", "feiertag", "buero"].filter((id) => { const x = n.lohnkosten.kategorien[id]; return x && x.bezahlt && x.summe; });
         const imGrundlohn = d.lohnkosten.zeilen.filter((z) => z.imGrundlohn);

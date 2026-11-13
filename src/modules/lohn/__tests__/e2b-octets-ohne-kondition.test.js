@@ -69,6 +69,21 @@ const nachInhaberAzkGrundlohn = (s) => {
   return JSON.stringify(o);
 };
 const nachRegeln = (roh) => nachInhaberAzkGrundlohn(nachInhaberGesLohn(nachSigleRegel(roh)));
+// 07.11.2026 — LA QUATRIÈME RÉÉCRITURE ADMISE (lohn-mineurs, C.aud-lohn DEMANDE 07:24 n°1, esprit de la
+// décision 39 « le papier dit ce que la paie a fait », comme m11) : un mois payé à DEUX taux de Grundlohn
+// — ici Q-E2B-Beispiel, octobre, 8 h « 150 SA » au taux explicite 20 € + 8 h « 100 SI » à 14 € — imprimait
+// « 16 h · 14 € · 272 € » (16 × 14 = 224). `lohnkosten.grundlohn` reçoit désormais `versionen`, une ligne par
+// taux. La règle ne touche QUE ce champ, et seulement côté AUJOURD'HUI : elle l'ôte si, et seulement si, ses
+// heures et ses euros refont EXACTEMENT la ligne d'hier (stunden, summe). Pas une heure, pas un euro, pas un
+// autre champ ne bouge ; toute autre différence rougit. La référence d'hier reste intacte.
+const M11_FELD = (o) => o && o.lohnkosten && o.lohnkosten.grundlohn;
+const ohneM11Versionen = (s) => {
+  let o; try { o = JSON.parse(s); } catch { return s; }
+  const g = M11_FELD(o); if (!g || !Array.isArray(g.versionen)) return s;
+  const R = (x) => Math.round(x * 100) / 100;
+  if (R(g.versionen.reduce((t, v) => t + v.stunden, 0)) !== g.stunden || R(g.versionen.reduce((t, v) => t + v.summe, 0)) !== g.summe) return s;
+  delete g.versionen; return JSON.stringify(o);
+};
 // ============================================================
 //  16.10.2026 · BUGS-947 / L12 — CE BANC ÉTAIT ROUGE SUR LA BASE INTACTE
 //  SOUS TZ=UTC, ET VERT SOUS TZ=EUROPE/BERLIN.
@@ -138,6 +153,7 @@ const vergleichen = () => {
       if (o[k] == null) { abweichend.push(`${monat} ${k} fehlt`); continue; }
       if (sha(o[k]) === ref.sha256 && o[k].length === ref.laenge) continue;
       const roh = ROH[monat] && ROH[monat][k];
+      if (roh != null && nachRegeln(roh) === ohneM11Versionen(o[k])) continue;   // 07.11.2026 : la quatrième réécriture admise (m11, versionen)
       if (roh != null && nachRegeln(roh) === o[k]) continue;
       if (roh != null && nachE064Regel(k, nachRegeln(roh)) === o[k]) continue;   // train-r35 28.10.2026 : les deux réécritures admises (Inhaber Ges. Lohn, E06-4), chacune nommée
       // En dernier : le marqueur de jour, ramene a son jour de Berlin des deux
@@ -186,6 +202,13 @@ describe("E2b OCTETS : sans Kondition datée, pas un octet ne bouge", () => {
 });
 
 describe("E2b OCTETS : le témoin positif", () => {
+  it("m11 (07.11) : octobre de Q-E2B-Beispiel porte bien deux versions, et la règle n'efface rien d'autre", () => {
+    konditionenAnwenden(null);
+    const o = JSON.parse(oktette("2026-10").nachweisB);
+    expect(o.lohnkosten.grundlohn.versionen.map((v) => [v.satz, v.stunden, v.summe])).toEqual([[20, 8, 160], [14, 8, 112]]);
+    const faux = JSON.parse(oktette("2026-10").nachweisB); faux.lohnkosten.grundlohn.versionen[0].summe += 1;
+    expect(ohneM11Versionen(JSON.stringify(faux)), "des versions qui ne refont pas la ligne restent").toContain("versionen");
+  });
   it("une version au 1er octobre change les octets d'octobre, et le banc le voit", () => {
     konditionenAnwenden([{ id: "w1", mitarbeiterId: MA_A.id, art: "grundlohn", wert: 16.5, gueltigAb: "2026-10-01" }]);
     const ab = vergleichen();
