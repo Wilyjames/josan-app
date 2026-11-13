@@ -1,5 +1,5 @@
 # FICHE DE FENÊTRE : A.mig (jumelle M2.mig-a) — réécrite à CHAQUE battement ; la dernière version fait foi
-- Mise à jour : 13.11 04:03Z
+- Mise à jour : 13.11 04:12Z
 - Session : session_01CJuqpnR9bZaRQxEphSxbwS, compte M2, modèle claude-opus-5-5
 - Rôle : je relis les migrations, j'écris les sondes AVANT/APRÈS et les diags, je fixe l'ordre de pose (FILE-<train>) et j'attribue les numéros (travail/NUMEROS.md). Je ne pose JAMAIS de migration : seul le coordinateur en chef pose. Je ne lis pas la prod en SQL (c'est refusé ; c'est le coordinateur qui joue mes sondes).
 - Branche : a/mig-1111 @59f3cda9e263f5d3af815b3b42d55b0aec77c838 (vérifié par ls-remote). Aucun commit local non poussé : OUI.
@@ -9,6 +9,13 @@
 ## FAIT (preuves)
 - Train 36 : FILE-36 v6 df1e1e11, sondes-36-v6 ab14cca2, banc-sondes-36-v6.sql, sur a/mig-1111 @59f3cda9e2 (docs/a-mig-34/). Posé 03:41–03:46Z, et M2 a joué les sondes APRÈS (registre/jetons.md l.274) : 7|0, registre 5|5, app_state 94|94, teilrecht ef0a7cae, parts 8/8, diag « deja » 7/7. Conforme à l'attendu.
 - 03:37–03:50Z, numéros du 37 : 432200 (t03 v2, ba-18, …tgec), 432210 (431500 v4, s-wagons37a, …amfv), 432220 (arbzg_tag_befund, a2-plan, …ad39). Retirés : 431450 et 431500.
+
+- 04:07–04:10Z :
+  - numéros 432230–432270 (M1 : T04, arbeitsunfall ×2, T48, G20 ; les anciens 418410/418460/418640/418470/418630 RETIRÉS), 432280 + 432290 (a2-sql), 432300 (a2-partiels) ;
+  - VERDICT 432200 OUI (7834f9f3, …vfcz) ;
+  - VERDICT 432220 NON (48974fc4, …rabj) : le bloc DO perd le WHEN (arbzg_tor_faellig()) de 402180.
+  - (Les heures écrites dans les messages …p1rb, …rabj et …vfcz sont en avance de 10 min.)
+- Base locale « prod après le 36 » : la base a36 sur /tmp/pgm2:54425, construite par scratchpad/fin/build-a36.sql (p34d + VC39 + 431340 + CRLF + 36, commit).
 
 ## REGISTRE DES NUMÉROS (la table détaillée est dans travail/NUMEROS.md ; ici, l'état)
 POSÉS EN PROD (ne jamais réécrire, ne jamais rejouer) :
@@ -23,17 +30,19 @@ DONNÉS POUR LE 37, AVEC OUI (fichier lu, md5) :
 - 418650 v3 cbd8cf38 (s-droits37, SICHT-02) : OUI ; porte e21_02 : scharf d'abord, read_from ensuite.
 - 431400 (s-lohn04, lohn-05) : OUI.
 - 418450 (T06) : OUI ; garde AVANT 9a35e59a, APRÈS 4d87fd43.
-- 418460 / 418640 (arbeitsunfall) : OUI pour la v1 ; v2 à relire (M1).
-- 418470 (T48) : OUI pour la v1 ; v2 à relire (M1.ba-20).
+- arbeitsunfall (ex 418460/418640) et T48 (ex 418470) : OUI pour la v1 ; v2 à relire, sous les numéros neufs 432240/432250/432260.
 - 431250 / 431260 (fzteam) : OUI.
-DONNÉS POUR LE 37, OUI EN ATTENTE (fichier et md5 pas encore reçus) :
-- 20261113432200 t03 v2 (M1.ba-18, m1/ba-18-t03-v2-1113 @10f33aef16) : corps de 418420 + un bloc lesematrix ; manifeste = renommer la clé ausstehend 418420 → 432200 ; preuve demandée que la greffe silencieuse a pris.
+- 20261113432200 t03 v2 (M1.ba-18, @aadb682635, md5 7834f9f3) : OUI 04:10Z.
+DONNÉS POUR LE 37, OUI EN ATTENTE :
+- 20261113432220 arbzg (a2-plan, @3869c98670, 48974fc4) : NON ; attendre la v2 avec le WHEN de 402180.
+- 20261113432230 (T04), 432240 + 432250 (arbeitsunfall, dans cet ordre), 432260 (T48), 432270 (G20) : git mv, md5 avant = après ; manifeste renommé par chaque porteur.
+- 20261113432280 (Büro), 432290 (smart_relais) (a2-sql) : OUI de principe ; preuves acl, corps de départ et CRLF demandées.
+- 20261113432300 kontrolle_vorbereiten (a2-partiels) : OUI de principe ; empreinte teilrecht AVANT ef0a7cae, seule la part neuve doit changer.
 - 20261113432210 431500 v4 (s-wagons37a) : banc anon 42501, rollen-inventar-wache vert, fuhrpark_fs_anwenden() sans role_permissions.
-- 20261113432220 arbzg_tag_befund (a2-plan, m2/a2-plan-fix-1113) : OUI de principe.
 - 20261113431430 T40 étape 6 (s-wagons37b) : pg_cron + pg_net, secret en vault, AUS.
 - 20261113431440 file:* sans référence (s-lib37) : AUS read_from app_state.datei_waise_eng.
 RÉSERVÉS, SANS FICHIER : 418480 (T02), 418490 (T47), 431190, 431380/431390 (koepfe, après 431420 : ils doivent repartir du corps de 431420), 431360 (T38, suspendu avec T38), 401800/401810/401820 (T18, hors trains), 429910 (G10, archivée si 431350 AN couvre le Fixgehalt).
-RETIRÉS (ne pas réutiliser) : 418420 (→ 432200), 431450, 431500 (v3 abandonnée), 431370 (pas de migration), la 2e 431340 (ketten-einmal, md5 3c1d8c4a, mise de côté).
+RETIRÉS (ne pas réutiliser) : 418420 (→ 432200), 418410 (→ 432230), 418460 (→ 432240), 418640 (→ 432250), 418470 (→ 432260), 418630 (→ 432270), 431450, 431500 (v3 abandonnée), 431370 (pas de migration), la 2e 431340 (ketten-einmal, md5 3c1d8c4a, mise de côté).
 RÈGLE DES NUMÉROS : les nouveaux numéros du 37 sont au-dessus de 432110. 431430 et 431440 restent valables, car la pose hors ordre est acceptée (le coordinateur pose à la main, dans l'ordre de la FILE). Une base reconstruite rejoue en ordre numérique : deux migrations hors ordre ne doivent toucher AUCUN objet commun, sinon un banc doit prouver qu'elles commutent.
 
 ## EN COURS
