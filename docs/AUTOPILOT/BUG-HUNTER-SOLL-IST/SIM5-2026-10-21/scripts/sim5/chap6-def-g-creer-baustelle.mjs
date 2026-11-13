@@ -1,5 +1,5 @@
 // ============================================================
-//  SIM5-2026-10-21 · 22.10 14h20 (ordre relaye de Wilfrid) — QUATRE
+//  SIM5-2026-10-21 · 22.10 14h20 (ordre relaye de Proprietaire) — QUATRE
 //  NOUVELLES BAUSTELLEN D/E/F/G, meme gabarit que A/B/C, sur KW45, SOUS
 //  p-rolle-master, pour elargir la surface de test.
 //

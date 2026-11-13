@@ -1,6 +1,6 @@
 // ============================================================
 //  09.11.2026 · KOMM-12 — « Ganzes Team » (le groupe Dispo) : son NOM, sa DESCRIPTION
-//  et sa PHOTO DE PROFIL, depuis Team. Ordre de Wilfrid, relayé par A : « on doit pouvoir
+//  et sa PHOTO DE PROFIL, depuis Team. Ordre de Proprietaire, relayé par A : « on doit pouvoir
 //  mettre les photos de profil de groupe … changer le nom des groupes ».
 //
 //  Les groupes de Team ont déjà leur fenêtre (TeamGruppen.jsx · GruppeBearbeiten) : elle

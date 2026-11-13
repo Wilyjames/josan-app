@@ -1,0 +1,117 @@
+// ============================================================
+//  T07 (12.11.2026) — les deux morceaux d'écran du Bußgeld dans les
+//  Ereignisse du Fuhrpark. Rendus SEULEMENT quand
+//  read_from["fuhrpark:bussgeld_abzug"] = "an" (FuhrparkBereich les monte
+//  derrière `bussgeldAbzugAn()`) ; AUS, l'écran est celui d'aujourd'hui.
+//
+//  ① BussgeldFormTeil — dans le formulaire : l'heure de l'infraction (un
+//     véhicule change de main dans la journée), et le conducteur que l'app
+//     PROPOSE (protocole signé, Zuordnung, plan). Le bureau CONFIRME : rien
+//     n'est attribué sans son clic, et il peut choisir un autre nom.
+//  ② BussgeldZeileTeil — dans la ligne : le conducteur confirmé, l'état de
+//     la retenue, et « Lohnabzug vorschlagen » — une PROPOSITION au
+//     Lohnmanager, qui décide (lohn/fuhrparkAbzug.js). Même chemin pour la
+//     Selbstbeteiligung d'un Unfall.
+// ============================================================
+import { useMemo, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { frage } from "../../../lib/frage.js";
+import { clean, euro } from "../../../lib/format.js";
+import { heuteIso } from "../../../lib/dates.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import ZahlFeld from "../../../components/ZahlFeld.jsx";
+import { fahrerZurTatzeit, abzugArtFuerEreignis, abzugVorschlagFehler, FAHRER_QUELLE_TEXT, ABZUG_ARTEN } from "../bussgeld.js";
+
+const zahl = (v) => { const n = Number(String(v == null ? "" : v).replace(",", ".")); return Number.isFinite(n) ? n : NaN; };
+
+export function BussgeldFormTeil({ form = {}, setForm, fp = {}, mitarbeiter = [], akteur = "" }) {   // T07 (13.11) : défauts {} — peinte sans props par audit-schirm-rendu (« ohne-default »), elle tombait sur fp.zuordnungen
+  const art = abzugArtFuerEreignis(form);
+  const vorschlag = useMemo(() => (art
+    ? fahrerZurTatzeit({ zuordnungen: fp.zuordnungen || [], protokolle: fp.protokolle || [] }, form.fahrzeugId, form.datum, form.uhrzeit)
+    : null), [art, fp.zuordnungen, fp.protokolle, form.fahrzeugId, form.datum, form.uhrzeit]);
+  if (!art) return null;
+  const gesperrt = !!(form.abzug && form.abzug.status === "vorgeschlagen");
+  const setzen = (maId, name, quelle) => setForm({ ...form, fahrerMaId: maId || null, fahrerName: name || null, fahrerQuelle: quelle || null, wer: akteur || null });
+  return (
+    <div className="fp-form" data-anker="fuhrpark-bussgeld-form" style={{ gridColumn: "1 / -1" }}>
+      {form.typ === "bussgeld" &&
+        <label className="lbl">{tt("Uhrzeit der Tat")} *
+          <input type="time" className="inp" value={form.uhrzeit || ""} onChange={(e) => setForm({ ...form, uhrzeit: e.target.value })} /></label>}{/* pas ZeitFeld : il importe zeitFeld.css, que le paquet du Fuhrpark (bancs p099, rolldown) refuse */}
+      <div className="lbl" style={{ gridColumn: "1 / -1" }} data-testid="bussgeld-fahrer-vorschlag">
+        {tt("Fahrer zu dieser Zeit")}:{" "}
+        {vorschlag && vorschlag.maId
+          ? <><b>{vorschlag.name}</b> <span className="fns">({tt(FAHRER_QUELLE_TEXT[vorschlag.quelle] || vorschlag.quelle)})</span>
+            {form.fahrerMaId !== vorschlag.maId && !gesperrt &&
+              <button type="button" className="btn-ghost sm" style={{ marginLeft: 8 }} data-anker="fuhrpark-bussgeld-fahrer-bestaetigen"
+                onClick={() => setzen(vorschlag.maId, vorschlag.name, vorschlag.quelle)}>✓ {tt("Fahrer bestätigen")}</button>}</>
+          : <span className="fns">{tt((vorschlag && vorschlag.hinweis) || "Kein Fahrer zu dieser Zeit gefunden")}</span>}
+        {vorschlag && vorschlag.maId && vorschlag.hinweis && <div className="hint">{tt(vorschlag.hinweis)}</div>}
+      </div>
+      <label className="lbl">{tt("Bestätigter Fahrer")}
+        <JosanWahl className="inp" value={form.fahrerMaId || ""} disabled={gesperrt}
+          onChange={(e) => { const m = mitarbeiter.find((x) => x.id === e.target.value); setzen(e.target.value, m ? m.name : null, e.target.value ? (vorschlag && vorschlag.maId === e.target.value ? vorschlag.quelle : "manuell") : null); }}>
+          <option value="">{tt("— noch nicht bestätigt —")}</option>
+          {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+        </JosanWahl></label>
+    </div>
+  );
+}
+
+export function BussgeldZeileTeil({ e, fp, toast, akteur = "" }) {
+  const art = abzugArtFuerEreignis(e);
+  const [betrag, setBetrag] = useState("");
+  const [grund, setGrund] = useState("");
+  const [busy, setBusy] = useState(false);
+  if (!art) return null;
+  const a = e.abzug || null;
+  const offen = a && a.status === "vorgeschlagen";
+  const vorgabe = art === "bussgeld" ? (+e.kosten || 0) : null;
+  const vorschlagen = async () => {
+    const b = betrag === "" && vorgabe != null ? vorgabe : zahl(betrag);
+    const f = abzugVorschlagFehler(e, { betrag: b, grund });
+    if (f) { toast && toast(tt(f), "err"); return; }
+    const ja = await frage({ titel: tt("Lohnabzug vorschlagen?"),
+      text: `${e.fahrerName || e.fahrerMaId} · ${euro(b)} · ${tt(ABZUG_ARTEN[art])}`,
+      details: tt("Nur ein Vorschlag: die Lohnbuchhaltung entscheidet. Der Mitarbeiter wird sofort informiert und erhält den Beleg."),
+      okLabel: tt("Vorschlagen") });
+    if (!ja) return;
+    setBusy(true);
+    try {
+      await fp.abzugVorschlagen({ ereignisId: e.id, betrag: b, grund: clean(grund) || undefined, monat: String(heuteIso()).slice(0, 7), bearbeiter: akteur || null });
+      toast && toast("✓ " + tt("Lohnabzug vorgeschlagen — die Lohnbuchhaltung entscheidet"));
+      setBetrag(""); setGrund("");
+    } catch (err) { toast && toast(tt(err && err.message ? err.message : "Nicht gespeichert"), "err"); }
+    setBusy(false);
+  };
+  const zurueck = async () => {
+    const r = await frage({ titel: tt("Vorschlag zurückziehen?"), text: `${a.maName || a.maId} · ${euro(a.betrag)}`,
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true }, okLabel: tt("Zurückziehen") });
+    if (!r || !r.ok) return;
+    setBusy(true);
+    try { await fp.abzugZurueckziehen({ ereignisId: e.id, grund: String(r.text || "").trim(), bearbeiter: akteur || null });
+      toast && toast(tt("Vorschlag zurückgezogen"));
+    } catch (err) { toast && toast(tt(err && err.message ? err.message : "Nicht gespeichert"), "err"); }
+    setBusy(false);
+  };
+  return (
+    <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6, marginTop: 6 }} data-anker="fuhrpark-bussgeld-zeile" data-id={e.id}>
+      {e.uhrzeit && <span className="kf-chip grau">🕑 {e.uhrzeit}</span>}
+      {e.fahrerMaId
+        ? <span className="kf-chip blau" data-testid="bussgeld-fahrer">👤 {e.fahrerName || e.fahrerMaId}</span>
+        : <span className="kf-chip orange">👤 {tt("Fahrer noch nicht bestätigt")}</span>}
+      {offen && <>
+        <span className="kf-chip orange" data-testid="bussgeld-abzug-status">⏳ {tt("Lohnabzug vorgeschlagen")} · {euro(a.betrag)} · {tt("Lohnbuchhaltung entscheidet")}</span>
+        <button className="linkbtn" disabled={busy} onClick={zurueck}>↩ {tt("Zurückziehen")}</button></>}
+      {!offen && e.fahrerMaId && <>
+        <label className="lbl">{tt("Betrag €")}
+          <ZahlFeld className="inp w-betrag" min="0" geld placeholder={vorgabe != null ? String(vorgabe) : tt("Betrag €")}
+            value={betrag} onChange={(ev) => setBetrag(ev.target.value)} /></label>
+        {art === "unfall_selbstbeteiligung" &&
+          <label className="lbl">{tt("Grund")}
+            <input className="inp" value={grund} placeholder={tt("Selbstbeteiligung laut Police")} onChange={(ev) => setGrund(ev.target.value)} /></label>}
+        <button className="btn-ghost sm" disabled={busy} data-anker="fuhrpark-bussgeld-abzug-vorschlagen" onClick={vorschlagen}>
+          💶 {tt("Lohnabzug vorschlagen")}</button></>}
+      {a && a.status === "zurueckgezogen" && <span className="fns">↩ {tt("Vorschlag zurückgezogen")}: {a.zurueckGrund}</span>}
+    </div>
+  );
+}

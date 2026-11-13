@@ -8,7 +8,7 @@ metadata:
   modified: 2026-09-30T22:06:36.183Z
 ---
 
-Le 30.09.2026 au soir, Wilfrid a ordonné « adapte et optimise le concept »,
+Le 30.09.2026 au soir, Proprietaire a ordonné « adapte et optimise le concept »,
 puis « le concept doit etre verbessern et adapter par rapport a l app » sur
 docs/KONZEPT-DATENCENTER-2026-09-30.md. La v2 (auteur inconnu) est conservée
 en 5847c049, la v3 en 6900ba72, fusionnée par la voisine en db03613a. Le

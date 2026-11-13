@@ -1,5 +1,5 @@
 // ============================================================
-//  M4 · LE REJEU DES VERDICTS PRÉSUMÉS (15.10.2026, ordre de Wilfrid).
+//  M4 · LE REJEU DES VERDICTS PRÉSUMÉS (15.10.2026, ordre de Proprietaire).
 //
 //  POURQUOI CE BANC EXISTE. `FILE-DES-DEFAUTS.md` marque 55 causes PRÉSUMÉES :
 //  49 sous `D-IDEM-CREATION` (la queue des portes de création sans clef) et 6

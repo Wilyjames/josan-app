@@ -8,13 +8,13 @@ import { useMemo, useState } from "react"; import { secIkone } from "../../gemei
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { dateLabel } from "../../../lib/dates.js";
-// 05.09.2026 — DÉCISION n°7 DE WILFRID : l'écart d'un Beleg reste au
+// 05.09.2026 — DÉCISION n°7 DE PROPRIETAIRE : l'écart d'un Beleg reste au
 // Kraftstoff-Konto ET se lit ici. Cas DÉRIVÉS, jamais écrits (voir l'en-tête
 // de `belegdifferenzFaelle` : une seconde ligne de dette retiendrait deux
 // fois le même argent sur le salaire).
 import { rueckzahlungsFaelle, belegdifferenzFaelle, darfFehlendesGeldBuchen, anfrageZeitpunkt } from "../logic.js";
 import { darfSchreiben } from "../../../lib/roles.js";
-// 04.09.2026 — RÈGLE (1) DE WILFRID : la dette qui part en « fehlendes Geld »
+// 04.09.2026 — RÈGLE (1) DE PROPRIETAIRE : la dette qui part en « fehlendes Geld »
 // finit en coupure de salaire, et partait au premier clic (audit A1-6).
 import { frage } from "../../../lib/frage.js";
 // 04.09.2026 (ronde 7) — la forme commune des portes de retour du module.
@@ -171,7 +171,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
       </section>
 
       {/* ============================================================
-          DÉCISION n°7 DE WILFRID (05.09.2026) — L'ÉCART DU BELEG SE LIT ICI
+          DÉCISION n°7 DE PROPRIETAIRE (05.09.2026) — L'ÉCART DU BELEG SE LIT ICI
           AUSSI. Il reste porté au Kraftstoff-Konto (c'est là que l'argent
           vit, et la retenue de salaire s'y sert) ; cette section le MONTRE,
           elle ne le réclame pas une seconde fois. D'où l'absence volontaire

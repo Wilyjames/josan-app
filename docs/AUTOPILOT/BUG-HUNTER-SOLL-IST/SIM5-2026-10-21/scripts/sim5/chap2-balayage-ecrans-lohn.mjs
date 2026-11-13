@@ -1,6 +1,6 @@
 // ============================================================
 //  SIM5-2026-10-21 · TRAIN LOHN, mission 4 (22.10 apres-midi) — BALAYAGE.
-//  Ordre de Wilfrid : « chaque ecran, chaque profil est touche ». Ce script
+//  Ordre de Proprietaire : « chaque ecran, chaque profil est touche ». Ce script
 //  ouvre, DANS LE MEME CONTEXTE (une seule connexion), chaque ecran accessible
 //  au profil lohn (roles.js:354, STATS_BASE compris) qui n'a pas deja ete
 //  mesure par les missions 1-3 de cette passe (lohnauto, loehne, antr,

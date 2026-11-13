@@ -1,4 +1,4 @@
-// KOMM-DESIGN 08.11.2026 — la feuille de la maquette Team de Wilfrid (coord/uebergabe,
+// KOMM-DESIGN 08.11.2026 — la feuille de la maquette Team de Proprietaire (coord/uebergabe,
 // maquettes/kommunikation/p/team-app.html), recopiée TELLE QUELLE et limitée à `.komm-maquette`.
 // Rien n'est redessiné : chaque règle garde ses valeurs ; seuls changent
 //   · la portée (`:root`, `html`, `body` → `.komm-maquette`, tout autre sélecteur préfixé) ;

@@ -15,7 +15,7 @@ import { tt } from "../../i18n.js";
 import { uid } from "../../lib/format.js";
 import { prepFile, saveFile } from "../../lib/files.js";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";
-import { UEB_ARTEN, ZUSTAENDE, mitMaengeln, teilMax, teilMenge, teilRest, uebGrund } from "./materialUebergabe.js";
+import { UEB_ARTEN, ZUSTAENDE, mitMaengeln, teilMax, teilMenge, teilRest, uebGrund, stueckEinheit } from "./materialUebergabe.js";
 
 const Ic = ({ d }) => <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
 const KISTE = "M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8";
@@ -39,9 +39,9 @@ export default function MaterialBlattUebergabe({ art, b, artikel, draussen, stri
   const fotoRef = useRef(null); const fotoIdRef = useRef(null);   // rev-mab3 : même fichier → même id d'un essai à l'autre (pas d'orphelin au nouvel essai)
   const t = TEXT[art] || TEXT.voll;
   const menge = Number(b && b.menge) || 0;
-  const max = teilMax(menge, draussen);
+  const einheit = (artikel && artikel.einheit) || null; const stk = stueckEinheit(einheit);   /* AUDIT2-1113 A2-ma-21 */ const max = teilMax(menge, draussen, einheit);
   const n = teilMenge(erhalten);
-  const fehlt = uebGrund({ art, menge, draussen, erhalten, grund, zustand, maengel });
+  const fehlt = uebGrund({ art, menge, draussen, erhalten, grund, zustand, maengel, einheit });
   const name = (artikel && artikel.name) || (b && b.artikelId) || "";
 
   const fotoWaehlen = async (e) => {
@@ -71,7 +71,7 @@ export default function MaterialBlattUebergabe({ art, b, artikel, draussen, stri
         <span className="mx-tic" style={{ "--c": t.farbe[0], "--c-s": t.farbe[1] }}><Ic d={KISTE} /></span>
         <span>
           <b>{tt(t.titel)}</b>
-          <small>{name + " · " + draussen + " " + tt("Stück hingelegt")}</small>
+          <small>{name + " · " + draussen + " " + (stk ? tt("Stück hingelegt") : String(einheit).trim() + " " + tt("hingelegt"))}</small>
         </span>
         <button className="mx-x mxb3-x" data-a="close" aria-label="Schließen" onClick={onClose}>
           <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
@@ -79,10 +79,10 @@ export default function MaterialBlattUebergabe({ art, b, artikel, draussen, stri
       </div>
       <div className="mx-sh-b" data-ueb-art={art}>
         {art === "teil" && <>
-          <label className="mx-fld">{tt("Angenommen (Stück)")}
-            <input type="number" inputMode="numeric" min="1" max={max} value={erhalten} data-a="teilMenge" autoFocus
-              onChange={(e) => setErhalten(e.target.value)} placeholder={"1 – " + max} /></label>
-          <div className="hint" data-a="teilRest">{tt("Abgelehnt (geht zurück)")}: <b>{teilRest(erhalten, menge, draussen)}</b></div>
+          <label className="mx-fld">{stk ? tt("Angenommen (Stück)") : `${tt("Angenommen")} (${String(einheit).trim()})`}
+            <input type="number" inputMode={stk ? "numeric" : "decimal"} min={stk ? "1" : "0"} step={stk ? undefined : "any"} max={max} value={erhalten} data-a="teilMenge" autoFocus
+              onChange={(e) => setErhalten(e.target.value)} placeholder={stk ? "1 – " + max : "< " + max} /></label>
+          <div className="hint" data-a="teilRest">{tt("Abgelehnt (geht zurück)")}: <b>{teilRest(erhalten, menge, draussen, einheit)}</b></div>
         </>}
         {art === "ab" && <div className="hint" data-a="abZiel">
           {strittigAuf ? <><Ic d={WARN} /> {`${tt("Transfer")}: ${strittigAuf} → ${(b && b.baustelle) || "—"} · ${tt("Ausgabe in Prüfung")}`}</> : tt("Es geht zurück ins Lager.")}

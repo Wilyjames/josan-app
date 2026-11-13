@@ -1,7 +1,7 @@
 // ============================================================
 //  04.09.2026 · RONDE DES AUDITS — BANC DE CONSTRUCTION · UNTERKUNFT
 //
-//  LES QUATRE RÈGLES DE WILFRID (04.09.2026, 13 h 30 – 14 h 15), du côté du
+//  LES QUATRE RÈGLES DE PROPRIETAIRE (04.09.2026, 13 h 30 – 14 h 15), du côté du
 //  module qui loge les gens et paie les loyers :
 //
 //  ① AVANT UN ACTE IRRÉVERSIBLE, LA BOÎTE LE DIT (audit A2-18, A2-19).

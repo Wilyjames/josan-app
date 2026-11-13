@@ -1,7 +1,7 @@
 # Annexe A au concept « La documentation de la vie de l'app » (12.09.2026) : ce que l'app sait déjà, Abteilung par Abteilung
 
 > **Statut.** Annexe technique au concept `docs/KONZEPT-DOKUMENTATION-2026-09-12.md`,
-> qui reste seul juge du fond et porte les quinze décisions attendues de Wilfrid.
+> qui reste seul juge du fond et porte les quinze décisions attendues de Proprietaire.
 > Écrite en parallèle, dans la fenêtre de la campagne, sur l'ordre « occupe-toi
 > de tout ce qui se passe en Hintergrund ». Elle sert la phase de réalisation :
 > le concept exige que « rien ne se calcule deux fois » (§3) et qu'un

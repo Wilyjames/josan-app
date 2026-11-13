@@ -23,7 +23,7 @@ describe("S025-7 · le Soll du Stundenkonto comptait les semaines ou la personne
   });
 
   it("il compte la MEME source que qNet", () => {
-    // 22.10.2026 (Istzeiten, ordre de Wilfrid 15 h 05) : qNet compte les
+    // 22.10.2026 (Istzeiten, ordre de Proprietaire 15 h 05) : qNet compte les
     // minutes CONSTATEES (`e.sp.echt`, la carte des Zeitbefunde — n°275),
     // plus le plan nu (`e.net`). Le FAIT mesure ici reste le meme : le
     // compteur du Soll lit la MEME source que qNet.

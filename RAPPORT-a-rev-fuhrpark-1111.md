@@ -23,7 +23,7 @@
 | P099-05 | logic.js:315 | « gg-js123 » après « GG-JS 123 » → refusé ; plaque ancienne inchangée reste éditable | b7a165134c |
 | P029-4 | FuhrparkBereich.jsx:214/1426/1440/1445 | ADAC expiré : puce rouge « abgelaufen », non compté | 4944c9e010 |
 
-## Décisions tranchées (délégation de Wilfrid du 10.11)
+## Décisions tranchées (délégation de Proprietaire du 10.11)
 - n°10 + P099-03 : sans aucun numéro (ni avant ni maintenant) → refus ; numéro EXISTANT effacé exprès → enregistré avec l'avertissement « gilt als „fehlt“ » (le seul geste écran qui retire un permis reste).
 - Point 2 de l'audit : rouvrir une période reste refusé sous TÜV dépassé (TÜV d'abord, puis rouvrir) — 2d95e41ec9.
 - Point 7 de l'audit : « läuft heute/morgen ab » gardé ; la clé `status` ne change pas — 2d95e41ec9.
@@ -65,7 +65,7 @@
 - Piège du revert : option (b). Train @e7cd763130 fusionné (9402ca5bda), revert de ee95dc3f40 (77561617f5) : le travail rev-fuhrpark revient (diff train..HEAD -- src/modules/fuhrpark = notre travail).
 - MIG 20261111308000 : ⑥ de w2/fuehrerschein-setzen suit la décision n° 30 ; scripts/rechte/zurueck-auf-27-10.mjs entrée N30 (comme G1). RENDU à A : bus …it7w.
 - Corrections : P023-D1 / S-FLOTTE-03c (rev-fuhrpark 24, kfGeld.js, AUS kraftstoff:geld_einsatzleitung_maske) ; P039-1 part fuhrpark + P039-2 (rev-fuhrpark 25).
-- HOTFIX-FLOTTE F-BEDARF (ordre de Wilfrid 12:05Z) : planBedarf.js, bedarfGlocke.js (AUS fuhrpark:bedarf_glocke), FahrzeugBedarf.jsx (en tête de fzzuord + vue fzbedarf). RENDU à A.chef-train : bus …ozhg (demande D1 App.jsx:5557 `<FuhrparkWaechter data={data}/>`).
+- HOTFIX-FLOTTE F-BEDARF (ordre de Proprietaire 12:05Z) : planBedarf.js, bedarfGlocke.js (AUS fuhrpark:bedarf_glocke), FahrzeugBedarf.jsx (en tête de fzzuord + vue fzbedarf). RENDU à A.chef-train : bus …ozhg (demande D1 App.jsx:5557 `<FuhrparkWaechter data={data}/>`).
 - Bancs : hotfix-flotte-1111 14/14 ; module + voisins 109 fichiers verts après la correction 107 lignes ; build 0.
 - **POINT D'ARRÊT** : deux RENDU faits (MIG, F-BEDARF). Reste dans la boîte (non acquitté) : P039-6 (hors ligne), P039-1/7 part fahrgemeinschaft, PR-verw-c-09/10, PR-dispo-c-01…04, P099-01/07, P069-05, audit-knopf-ohne-grund, PR-lohn-f-02 — tous sur a/rev-fahrgemeinschaft-1111 (non fondue au train : merge normal) sauf P039-6. Suite F-BEDARF 13:30Z : outils selon retour d'A/M2.
 - 12:27Z : F-BEDARF n°2 (outils) RENDU à A.chef-train (bus …vrlu) @d822cd1037 : Treffpunkt = adresse du chantier avec sa source, onglet Wochenrückblick (semaine + Vorschau). Demande App.jsx:5557 `<FuhrparkWaechter/>` → `<FuhrparkWaechter data={data}/>` (remplacement, 22520 lignes). **POINT D'ARRÊT** : hotfix livré ; suite = fautes Fahrgemeinschaft sur a/rev-fahrgemeinschaft-1111.

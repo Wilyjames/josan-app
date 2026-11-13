@@ -238,7 +238,7 @@ describe("le pont de données — d'où viennent UP, Krank, Urlaub", () => {
 });
 
 // n°282 — BANC RETOURNÉ. Il encodait les DEUX régimes du Wortlaut 46 ;
-// Wilfrid les a ramenés à UN le 19.08 (Wortlaut 154) : « les heures
+// Proprietaire les a ramenés à UN le 19.08 (Wortlaut 154) : « les heures
 // supplementaire vont au compteur » · « et sont considerer le moi d apres ».
 // Le régime « zuschlag » n'existe plus, et un vieux `ueberzeit: "zuschlag"`
 // resté dans une fiche ne doit plus rien pouvoir déclencher.
@@ -443,7 +443,7 @@ describe("Bloc 14 — le Nachweis contient chacun des contenus exigés", () => {
     expect(n.kontrollen.keinZusatzAufKategorien).toBe(true);
   });
 
-  it("④ les taux suivent LES RÈGLES DE LA PAIE — décision Wilfrid 07.08", () => {
+  it("④ les taux suivent LES RÈGLES DE LA PAIE — décision Proprietaire 07.08", () => {
     // « je dois pouvoir einstellen cela dans l'app » : une seule source.
     // NZ/SZ/FZ dérivent des règles de Zuschlag actives (z-nacht 25, z-so 50,
     // z-fei 125) — celles que la paie applique et que le panneau édite.
@@ -552,12 +552,12 @@ describe("Bloc 12 — le journal AZK et le volume réglable", () => {
   it("la correction MANUELLE s'intercale comme mouvement — auteur, date, motif, delta", () => {
     const j = azkJournalFuer({ name: "Lili Muster", sd: sd12,
       einsaetze: [juli, august], maId: "m1", bisMonat: "2026-08",
-      merk: { "m1|2026-08": { azkVormonat: 10, autor: "Wilfrid",
+      merk: { "m1|2026-08": { azkVormonat: 10, autor: "Proprietaire",
         datum: "2026-08-04", grund: "Übertrag Altsystem" } } });
     expect(j).toHaveLength(3);
     const k = j[1];
     expect(k.art).toBe("korrektur");
-    expect(k.autor, "① l'auteur de la main").toBe("Wilfrid");
+    expect(k.autor, "① l'auteur de la main").toBe("Proprietaire");
     expect(k.datum).toBe("2026-08-04");
     expect(k.grund).toBe("Übertrag Altsystem");
     expect([k.davor, k.danach], "② 0,5 → 10 : la main a priorité").toEqual([0.5, 10]);

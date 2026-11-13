@@ -1,7 +1,7 @@
 // ============================================================
 //  06.11.2026 · Fenêtre DESIGN — « PROFIL WÄHLEN » (tracés et feuille ;
 //  les composants vivent dans ProfilWahlZier.jsx), concept validé par
-//  Wilfrid (docs/DESIGN/logo-accueil/, maquettes 4).
+//  Proprietaire (docs/DESIGN/logo-accueil/, maquettes 4).
 //   · des icônes AU TRAIT dorées à la place des émojis (DROLE_IC reste le
 //     repli d'un rôle sans tracé, rien ne disparaît) ;
 //   · le DERNIER mot du titre en or (« Profil » blanc, « wählen » or), quelle

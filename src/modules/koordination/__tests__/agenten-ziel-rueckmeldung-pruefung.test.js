@@ -1,5 +1,5 @@
 // ============================================================
-//  04.09.2026 (19 h 55), ordre de WILFRID : « Quand le Tagesziel est fixé,
+//  04.09.2026 (19 h 55), ordre de PROPRIETAIRE : « Quand le Tagesziel est fixé,
 //  celui chez qui c'est fixé doit pouvoir faire une Rückmeldung comme quoi le
 //  Ziel est erledigt. Ensuite celui qui a fixé le Ziel doit pouvoir prüfen et
 //  complètement abschließen, ou dire que c'est insuffisant, avec les choses à
@@ -68,7 +68,7 @@ beforeEach(() => {
   setDemo(true);
   _resetDemo();
   _frageZuruecksetzen();
-  setVerlaufAkteur({ name: "Wilfrid Nya", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 afterEach(() => { _frageZuruecksetzen(); });
 
@@ -172,11 +172,11 @@ describe("② Le cycle complet, Abteilung par Abteilung", () => {
 
       // — ④ LA PRÜFUNG « UNZUREICHEND » ——————————————————————
       await expect(koordinationRepository.zielStatus({ id: z.id, status: "unzureichend",
-        wer: "Wilfrid Nya", rolle: POSEUR }),
+        wer: "Proprietaire", rolle: POSEUR }),
         "rendre un objectif sans dire quoi compléter")
         .rejects.toThrow(/nachzubessern/);
       const zurueck = await koordinationRepository.zielStatus({ id: z.id,
-        status: "unzureichend", wer: "Wilfrid Nya", rolle: POSEUR,
+        status: "unzureichend", wer: "Proprietaire", rolle: POSEUR,
         nachbesserung: "Zahlen der zweiten Woche fehlen." });
       expect(zurueck.status).toBe("unzureichend");
       expect(zurueck.nachbesserung).toBe("Zahlen der zweiten Woche fehlen.");
@@ -208,7 +208,7 @@ describe("② Le cycle complet, Abteilung par Abteilung", () => {
       expect(wieder[0].text).toContain("Zahlen nachgetragen.");
 
       const fertig = await koordinationRepository.zielStatus({ id: z.id, status: "erreicht",
-        wer: "Wilfrid Nya", rolle: POSEUR });
+        wer: "Proprietaire", rolle: POSEUR });
       expect(fertig.status).toBe("erreicht");
       const bewertet = (await glockeDispo(rolle)).find((n) => n.id === `ziel:${z.id}:${rolle}:status`);
       expect(bewertet.typ, "le verdict remplace le renvoi, il ne s'empile pas").toBe("ziel_bewertet");

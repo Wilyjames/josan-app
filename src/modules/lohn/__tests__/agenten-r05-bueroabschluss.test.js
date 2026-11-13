@@ -85,7 +85,7 @@ describe("R05 A3 — le verrou du Buero se pose et ne se leve JAMAIS", () => {
 
   // 03.09.2026, reparation : le CONSTAT du 02.09 disait « aucune fonction du
   // PRODUIT ne peut defaire la pose ». Le depot avait recu son `monatOeffnen`,
-  // mais aucun ecran ne l'appelait : du fauteuil de Wilfrid le defaut tenait
+  // mais aucun ecran ne l'appelait : du fauteuil de Proprietaire le defaut tenait
   // entier — la chip verte « Monat geschlossen », et rien d'autre. La porte du
   // retour existe maintenant la ou le verrou se pose, avec les mots du
   // Monatsabschluss (motif exige, Verlauf montre).
@@ -107,7 +107,7 @@ describe("R05 A3 — le verrou du Buero se pose et ne se leve JAMAIS", () => {
 describe("R05 A1 — qui ferme la paie du Buero, et qui se voit refuser", () => {
   // Le verrou du mois (abschluss/repository.js:38) juge l'appelant :
   // `darfSchreiben("abschluss", rolle, schreibRechte)`. Le verrou du Buero fige
-  // la MEME matiere — la paie d'un mois. Question de REGLE tranchee par Wilfrid
+  // la MEME matiere — la paie d'un mois. Question de REGLE tranchee par Proprietaire
   // le 02.09 (Q14) : memes droits que la cloture du mois de paie.
   //
   // 03.09.2026 : le CONSTAT ne lisait que le TEXTE de la source (`toMatch(

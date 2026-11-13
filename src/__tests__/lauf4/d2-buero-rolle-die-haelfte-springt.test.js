@@ -25,7 +25,7 @@
 //  « l'appel HISTORIQUE — sans rôle — continue de passer : aucun écran n'est
 //  cassé ». Resserrer `loeschen` le rendrait rouge. C'est pourquoi je ne
 //  resserre pas : je ne contourne aucune garde, et je n'en pose aucune que
-//  Wilfrid n'a pas voulue.
+//  Proprietaire n'a pas voulue.
 // ============================================================
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { readFileSync } from "node:fs";

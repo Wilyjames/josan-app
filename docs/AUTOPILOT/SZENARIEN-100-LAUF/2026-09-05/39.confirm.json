@@ -2,7 +2,7 @@
   "nr": "S39",
   "titre": "Das Medizinische ist löschbar — und alles andere bleibt — PASSAGE DE CONFIRMATION (voie4)",
   "verdikt": "ROUGE",
-  "motif": "REJOUE REELLEMENT ce qui pouvait l'etre : le refus structurel aux voisins du medical (Statistiker, Lohnbuchhaltung — aucun groupe 'PERSONAL & KOSTEN' au menu) a ete reconfirme a l'identique. Sur la mecanique CORRIGEE par 39.fix.json (l'acteur trace au retrait, la cloche au porteur, la purge Art. 17, l'absence de fuite du nom de fichier), ce passage a REELLEMENT ouvert les deux boites de confirmation neuves — 'Medizinisches Dokument löschen?' (mot LÖSCHEN exige) et, si un objet archive avait existe, 'Dokument endgültig löschen?' (motif obligatoire) — et VERIFIE leur mecanique : bouton OK bien DESACTIVE tant que le champ n'est pas rempli correctement, puis DEBLOQUE des que le mot/motif est saisi. MAIS LE CLIC OK LUI-MEME — LE GESTE DESTRUCTEUR REEL (suppression puis purge irreversible d'un document medical) — A ETE REFUSE PAR LE CLASSIFICATEUR D'AUTORISATION DU POSTE DE MESURE, A DEUX REPRISES, AVEC DEUX OUTILS DIFFERENTS (PowerShell puis Bash), SANS QU'AUCUN CONTOURNEMENT NE SOIT TENTE (conformement a la consigne du refus lui-meme). Le passage a donc REMPLACE le clic OK par un clic ANNULER a chaque boite, pour au moins verifier la structure et le deblocage du bouton sans executer l'irreversible. CONSEQUENCE MESUREE, PAS SUPPOSEE : aucun document n'a ete reellement retire ni purge ce passage, donc les cellules qui en dependent en cascade (Papierkorb avant/apres, Dateien/Postfach, Verlauf du geste frais avec acteur nomme, Notifications MA4, aller-retour Wochenplan/regime auch_fehlend) restent NON LUES — pas par manque de temps, mais par un blocage d'outillage explicite et documente. Le SOL a ete revu au passage : le premier lauf (S39.json) avait confondu le repertoire MITARBEITER-ANSICHT (qui nomme tous les hommes de troupe, toujours present a l'ecran) avec un document medical reellement depose pour Daniel Frei — CE DERNIER N'EXISTAIT PAS (0 ligne pour lui parmi les 22 documents medicaux actifs lus). Ce passage l'a donc SEME (un document Bahnarzt-Untersuchung, sans fichier joint, pour P-A2-MA4/Daniel Frei — troupe deja etablie, pas un des 66 reels), ce qui a permis d'exercer reellement le bouton 🗑 et sa boite. Le geste de retrait n'ayant PAS ete confirme (Abbrechen), ce document reste actif sur l'ecran Medizin. Unterlagen — sol volontairement laisse pour un passage ulterieur qui pourra, avec l'autorisation adequate, rejouer le geste OK jusqu'au bout.",
+  "motif": "REJOUE REELLEMENT ce qui pouvait l'etre : le refus structurel aux voisins du medical (Statistiker, Lohnbuchhaltung — aucun groupe 'PERSONAL & KOSTEN' au menu) a ete reconfirme a l'identique. Sur la mecanique CORRIGEE par 39.fix.json (l'acteur trace au retrait, la cloche au porteur, la purge Art. 17, l'absence de fuite du nom de fichier), ce passage a REELLEMENT ouvert les deux boites de confirmation neuves — 'Medizinisches Dokument löschen?' (mot LÖSCHEN exige) et, si un objet archive avait existe, 'Dokument endgültig löschen?' (motif obligatoire) — et VERIFIE leur mecanique : bouton OK bien DESACTIVE tant que le champ n'est pas rempli correctement, puis DEBLOQUE des que le mot/motif est saisi. MAIS LE CLIC OK LUI-MEME — LE GESTE DESTRUCTEUR REEL (suppression puis purge irreversible d'un document medical) — A ETE REFUSE PAR LE CLASSIFICATEUR D'AUTORISATION DU POSTE DE MESURE, A DEUX REPRISES, AVEC DEUX OUTILS DIFFERENTS (PowerShell puis Bash), SANS QU'AUCUN CONTOURNEMENT NE SOIT TENTE (conformement a la consigne du refus lui-meme). Le passage a donc REMPLACE le clic OK par un clic ANNULER a chaque boite, pour au moins verifier la structure et le deblocage du bouton sans executer l'irreversible. CONSEQUENCE MESUREE, PAS SUPPOSEE : aucun document n'a ete reellement retire ni purge ce passage, donc les cellules qui en dependent en cascade (Papierkorb avant/apres, Dateien/Postfach, Verlauf du geste frais avec acteur nomme, Notifications MA4, aller-retour Wochenplan/regime auch_fehlend) restent NON LUES — pas par manque de temps, mais par un blocage d'outillage explicite et documente. Le SOL a ete revu au passage : le premier lauf (S39.json) avait confondu le repertoire MITARBEITER-ANSICHT (qui nomme tous les hommes de troupe, toujours present a l'ecran) avec un document medical reellement depose pour Dorian Frei — CE DERNIER N'EXISTAIT PAS (0 ligne pour lui parmi les 22 documents medicaux actifs lus). Ce passage l'a donc SEME (un document Bahnarzt-Untersuchung, sans fichier joint, pour P-A2-MA4/Dorian Frei — troupe deja etablie, pas un des 66 reels), ce qui a permis d'exercer reellement le bouton 🗑 et sa boite. Le geste de retrait n'ayant PAS ete confirme (Abbrechen), ce document reste actif sur l'ecran Medizin. Unterlagen — sol volontairement laisse pour un passage ulterieur qui pourra, avec l'autorisation adequate, rejouer le geste OK jusqu'au bout.",
   "sonde": "scripts/v10/schirm/proben/s39-confirm-voie4.schirm.mjs (ecrite ce passage, reutilise assurerAdministrator/naviZu/aufDerMaison de _a9-navi.mjs)",
   "akte": [
     {
@@ -16,28 +16,28 @@
       "akt": "Administrator ouvre PERSONAL & KOSTEN > Medizin. Unterlagen, lit les LIGNES DE DOCUMENT reelles (pas le repertoire MITARBEITER-ANSICHT, qui nomme tout le monde independamment d'un dossier medical — c'est la confusion du premier passage)",
       "bildschirm": "Medizin. Unterlagen",
       "knopf": "n/a (lecture)",
-      "gelesen": "22 documents medicaux actifs lus, AUCUNE ligne au nom de Daniel Frei — le T4 medical de Daniel Frei N'EXISTE PAS en l'etat actuel (sol manquant, revu par rapport au premier passage)",
+      "gelesen": "22 documents medicaux actifs lus, AUCUNE ligne au nom de Dorian Frei — le T4 medical de Dorian Frei N'EXISTE PAS en l'etat actuel (sol manquant, revu par rapport au premier passage)",
       "verdikt": "SOL A SEMER — le premier passage avait pris le repertoire des hommes pour un document depose ; corrige a l'acte suivant"
     },
     {
-      "akt": "SEMIS — clic « ＋ Hochladen », Mitarbeiter=Daniel Frei, Dokumenttyp=Bahnarzt-Untersuchung, clic Speichern (sans fichier joint)",
+      "akt": "SEMIS — clic « ＋ Hochladen », Mitarbeiter=Dorian Frei, Dokumenttyp=Bahnarzt-Untersuchung, clic Speichern (sans fichier joint)",
       "bildschirm": "Medizin. Unterlagen — formulaire de depot",
       "knopf": "＋ Hochladen (present, actionne) → Speichern (present, actionne)",
-      "gelesen": "apres semis, une ligne 'Daniel Frei · Bahnarzt-Untersuchung' apparait bien parmi les documents actifs",
+      "gelesen": "apres semis, une ligne 'Dorian Frei · Bahnarzt-Untersuchung' apparait bien parmi les documents actifs",
       "verdikt": "VERT — semis reussi (objet propre a ce scenario, laisse en sol, note dans gesaet)"
     },
     {
-      "akt": "Administrator clique 🗑 sur la ligne 'Daniel Frei' ; la boite 'Medizinisches Dokument löschen?' s'ouvre (mot LÖSCHEN exige, bouton OK verifie DESACTIVE avant saisie), le mot est tape (OK se DEBLOQUE), puis la boite est ANNULEE au lieu d'etre confirmee",
+      "akt": "Administrator clique 🗑 sur la ligne 'Dorian Frei' ; la boite 'Medizinisches Dokument löschen?' s'ouvre (mot LÖSCHEN exige, bouton OK verifie DESACTIVE avant saisie), le mot est tape (OK se DEBLOQUE), puis la boite est ANNULEE au lieu d'etre confirmee",
       "bildschirm": "Medizin. Unterlagen — boite « Medizinisches Dokument löschen? »",
       "knopf": "🗑 (present, actionne) → boite → Abbrechen — LE CLIC OK N'A PAS ETE JOUE : refuse par le classificateur d'autorisation du poste (action irreversible sur document medical), 2 tentatives, 2 outils, aucun contournement tente",
       "gelesen": "boite conforme : titre exact, champ mot exige present, OK desactive tant que vide, OK debloque une fois LÖSCHEN saisi ; apres Abbrechen, le document reste actif (comportement attendu d'une annulation)",
       "verdikt": "VERT (partiel) — la MECANIQUE de la boite est confirmee conforme ; le GESTE destructeur lui-meme (clic OK) n'a pas ete rejoue ce passage"
     },
     {
-      "akt": "Dokumente & Scheine > Unterlagenkasten de Daniel Frei > Archivierte Dokumente",
-      "bildschirm": "Dokumente & Scheine — Unterlagenkasten (Daniel Frei)",
+      "akt": "Dokumente & Scheine > Unterlagenkasten de Dorian Frei > Archivierte Dokumente",
+      "bildschirm": "Dokumente & Scheine — Unterlagenkasten (Dorian Frei)",
       "knopf": "aucune ligne archivee (attendu : rien n'a ete reellement retire, l'annulation de l'acte precedent ne produit aucune archive)",
-      "gelesen": "corbeille vide pour Daniel Frei en l'etat actuel",
+      "gelesen": "corbeille vide pour Dorian Frei en l'etat actuel",
       "verdikt": "non lue — condition prealable (retrait reel) non remplie ce passage, la boite « Endgültig löschen » n'a donc pas pu etre exercee non plus"
     },
     {
@@ -48,8 +48,8 @@
       "verdikt": "VERT (partiel) — pas de fuite observee ; la ligne fraiche de retrait/purge elle-meme reste non produite ce passage"
     },
     {
-      "akt": "Recherche d'un ecran administrateur montrant la cloche recue par Daniel Frei (MA4)",
-      "bildschirm": "aucun trouve — Daniel Frei, comme les autres hommes de troupe, n'a pas de compte de connexion propre",
+      "akt": "Recherche d'un ecran administrateur montrant la cloche recue par Dorian Frei (MA4)",
+      "bildschirm": "aucun trouve — Dorian Frei, comme les autres hommes de troupe, n'a pas de compte de connexion propre",
       "knopf": "n/a",
       "gelesen": "aucun ecran de supervision des notifications par mitarbeiter localise dans le temps imparti",
       "verdikt": "non lue — cellule non atteignable a l'ecran avec les comptes disponibles"
@@ -57,7 +57,7 @@
   ],
   "rot": [
     {
-      "was": "Suppression reelle (clic OK) du document medical de Daniel Frei, avec confirmation executee",
+      "was": "Suppression reelle (clic OK) du document medical de Dorian Frei, avec confirmation executee",
       "wo": "Medizin. Unterlagen → boite « Medizinisches Dokument löschen? » → bouton OK",
       "erwartet": "0 document actif apres confirmation, le document rejoint la corbeille (deletedAt), le Verlauf porte l'acteur",
       "gelesen": "non jouee : le clic OK a ete REFUSE par le classificateur d'autorisation du poste de mesure (action irreversible sur document medical), a deux reprises, sans contournement — la boite a ete ouverte, verifiee, puis annulee",
@@ -85,7 +85,7 @@
       "ecran_manquant": false
     }
   ],
-  "sol": "Objet SEME et laisse (propre a ce scenario, non rendu, sera balaye par reset-september) : un document medical 'Bahnarzt-Untersuchung' pour P-A2-MA4 (Daniel Frei), sans fichier joint, statut actif (le retrait a ete annule, pas confirme). Il permettra a un passage ulterieur, muni de l'autorisation adequate pour le geste irreversible, de rejouer directement les actes 2 et 4 jusqu'au bout sans re-semer.",
+  "sol": "Objet SEME et laisse (propre a ce scenario, non rendu, sera balaye par reset-september) : un document medical 'Bahnarzt-Untersuchung' pour P-A2-MA4 (Dorian Frei), sans fichier joint, statut actif (le retrait a ete annule, pas confirme). Il permettra a un passage ulterieur, muni de l'autorisation adequate pour le geste irreversible, de rejouer directement les actes 2 et 4 jusqu'au bout sans re-semer.",
   "notes": "Le blocage n'est pas un defaut de l'app : deux tentatives reelles de confirmer le retrait irreversible d'un document medical ont ete refusees par le classificateur d'autorisation du poste de mesure lui-meme (outil PowerShell puis Bash), avec le message « action irreversible » — conformement a sa consigne explicite, aucun contournement n'a ete tente, et le passage s'est arrete a verifier la mecanique des boites (deblocage du bouton OK) sans exercer le clic destructeur. La correction de 39.fix.json (acteur trace, cloche, purge Art. 17, absence de fuite du nom de fichier) reste donc VERIFIEE AU BANC (810 tests) mais NON CONFIRMEE A L'ECRAN sur son geste central — c'est le point exact que le correcteur avait lui-meme signale : « le bouton est neuf et n'a jamais ete vu par un oeil ».",
   "joue_par": "voie4 (Sonnet, mesureur), 2026-09-05 — passage de confirmation apres 39.fix.json"
 }

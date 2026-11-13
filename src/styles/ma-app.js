@@ -1277,7 +1277,7 @@ export const MA_APP_CSS = `
 /* Texte de ligne : paliers FS_SKALA les plus proches de 17 / 15 px de l'image. */
 .maapp .mx-trow .mx-l1 b{font-size:var(--mx-fs-xl);font-weight:var(--mx-fw-stark)}
 .maapp .mx-trow .mx-l2 span{font-size:var(--mx-fs-lg)}
-/* FIX-TEAM 09.11 · ORDRE DE WILFRID (A 00:31Z, point 7) : la densité de team-app.html#ma, mesurée à 412 — avatar 44,
+/* FIX-TEAM 09.11 · ORDRE DE PROPRIETAIRE (A 00:31Z, point 7) : la densité de team-app.html#ma, mesurée à 412 — avatar 44,
    titre 15 encre 600, heure 11,5 / 500, aperçu 13 plus clair ; filet aligné sur le texte (16 + 44 + 12). Lignes de Team seulement. */
 .maapp .mx-team .mx-trow>.mx-cav{width:var(--mx-ziel);height:var(--mx-ziel)}
 .maapp .mx-team .mx-trow>.mx-cav svg{width:21px;height:21px}
@@ -1365,13 +1365,13 @@ export const MA_APP_CSS = `
   .maapp .mx-tdk{grid-template-columns:var(--mx-team-liste-b) minmax(0,1fr)}
   .maapp .mx-top[data-tab="chat"]{max-width:var(--mx-team-liste-b);box-sizing:border-box;border-right:1px solid var(--linie)}
 }
-/* FIX-TEAM 09.11 · ORDRE DE WILFRID (A 00:31Z, point 6) : au bureau le volet droit monte jusqu'en haut, à côté de l'en-tête
+/* FIX-TEAM 09.11 · ORDRE DE PROPRIETAIRE (A 00:31Z, point 6) : au bureau le volet droit monte jusqu'en haut, à côté de l'en-tête
    (avant : une bande vide au-dessus du fil, l'en-tête ne couvrant que la liste). La coque devient une grille liste | volet ;
    contenu et .mx-team-dk la reprennent en sous-grille : la liste sous l'en-tête, le volet sur les deux rangées.
    contain:layout empêcherait la sous-grille : le bouton flottant (position fixe) garde son bloc conteneur par transform. */
 @media (min-width:1024px){
   .maapp:has(.mx-team-dk){display:grid;grid-template-columns:var(--mx-team-liste-b) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
-  .maapp:has(.mx-team-dk)>:not(.mx-top,.mx-side,.macontent){grid-column:1/-1}
+  .maapp[data-mx-team-dk]>:not(.mx-top,.mx-side,.macontent){grid-column:1/-1}
   .maapp:has(.mx-team-dk)>.mx-top{grid-column:1;grid-row:2;position:relative;z-index:6}
   .maapp:has(.mx-team-dk)>.macontent{grid-column:1/-1;grid-row:2/4;height:auto;min-height:0;display:grid;grid-template-columns:subgrid;grid-template-rows:subgrid}
   .maapp .macontent>.mx-team-dk{grid-column:1/-1;grid-row:1/3;height:auto;min-height:0;contain:none;transform:translateZ(0);grid-template-columns:subgrid;grid-template-rows:subgrid}
@@ -1391,7 +1391,7 @@ export const MA_APP_CSS = `
 .maapp .mx-sheet{z-index:46}
 /* Le bouton rond Josan : la palette n'en a sur AUCUN onglet ; caché dès que l'en-tête palette est là (repli ma.kopf=alt :
    il revient). « Frag Josan » vit dans le menu avatar (A 05:02Z). */
-.maapp:has([data-anker="ma-kopf"]) [data-anker="josan-knopf"]{display:none}
+.maapp:has([data-anker="ma-kopf"]) .jd-knopf{display:none}
 /* Heute palette : « Josan denkt mit » est la carte de la page (heute-*.png) ; le bandeau Josan de la maison, quand il ne
    dit QUE ce même signal (une seule phrase, pas de « +N »), ne se répète pas en bas de page. Avec d'autres phrases, il reste. */
 .maapp .macontent:has([data-anker="heute.josan-denkt-mit"]) .jd-band-ende:not(:has([data-anker="josan-band-weitere"])){display:none}
@@ -1419,7 +1419,7 @@ html[data-welt="palette"] .maapp .jd-band-ende{display:none}
    le pas tombe de 46 à 44 (maquette ≈ 42 ; la cible --mx-ziel reste le plancher). Sonde ma-seitenleiste. */
 .maapp .mx-side nav{gap:0}
 .maapp .mx-side nav button{font-size:var(--mx-fs-14)}
-/* 2c (Wilfrid 08.11, « je garde josan cockpit » 18:07Z) : en haut de la barre, le logo au trait blanc et or (LinienLogo
+/* 2c (Proprietaire 08.11, « je garde josan cockpit » 18:07Z) : en haut de la barre, le logo au trait blanc et or (LinienLogo
    weissgold) et « JOSAN COCKPIT » — COMPACT : il tient dans l'en-tête de l'image (zone T-LOGO, écart décidé), la liste
    commence où dk-*.png la met (Heute au centre ≈ 101 px image = 94,5 CSS ; sonde ma-seitenleiste-logo). */
 .maapp .mx-side{padding-top:calc(var(--sp-3) - var(--sp-1) / 4)}
@@ -1450,10 +1450,10 @@ html[data-welt="palette"] .maapp .jd-band-ende{display:none}
    ne s'efface pas avec lui (k4 ki34, Team 390 5,23 → 6,50 %). */
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-hero::before,.maapp .mx-team .mx-hero::before{content:none}
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-einr,.maapp .mx-team .mx-einr{background:var(--mx-grad-team-aktion);color:var(--mx-auf-nacht);border-radius:var(--sp-7);box-shadow:0 6px 14px -6px color-mix(in srgb,var(--mx-team-aktion-b) 70%,transparent)}
-/* FIX-TEAM 09.11 (ordre de Wilfrid, point 5) : Team porte date, cloche ET avatar comme Plan ; au téléphone le geste
+/* FIX-TEAM 09.11 (ordre de Proprietaire, point 5) : Team porte date, cloche ET avatar comme Plan ; au téléphone le geste
    « Anträge & Belege » de l'en-tête devient un rond ＋ de 44 (le mot reste son nom accessible) pour que la date tienne sur une ligne. */
 .maapp .mx-einr .mx-einr-kurz{display:none}
-@media (max-width:599px){.maapp .mx-top .mx-einr{min-width:var(--mx-ziel);height:var(--mx-ziel);padding:0 16px 0 12px;gap:5px;justify-content:center}.maapp .mx-top .mx-einr .mx-einr-wort{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.maapp .mx-top .mx-einr .mx-einr-kurz{display:inline;white-space:nowrap}}@media (max-width:359px){.maapp .mx-top .mx-einr .mx-einr-zus{display:none}}   /* 09.11 Wilfrid : « on ne voit plus qu'on peut faire les entrées » — le mot court reste ÉCRIT au téléphone */
+@media (max-width:599px){.maapp .mx-top .mx-einr{min-width:var(--mx-ziel);height:var(--mx-ziel);padding:0 16px 0 12px;gap:5px;justify-content:center}.maapp .mx-top .mx-einr .mx-einr-wort{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.maapp .mx-top .mx-einr .mx-einr-kurz{display:inline;white-space:nowrap}}@media (max-width:359px){.maapp .mx-top .mx-einr .mx-einr-zus{display:none}}   /* 09.11 Proprietaire : « on ne voit plus qu'on peut faire les entrées » — le mot court reste ÉCRIT au téléphone */
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-ub,.maapp .mx-team .mx-ub,.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-tseg i,.maapp .mx-team .mx-tseg i{background:var(--mx-team-zahl);color:var(--mx-auf-nacht)}
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-ub.mx-neu,.maapp .mx-team .mx-ub.mx-neu{background:var(--mx-team-neu)}
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-tseg button[aria-pressed="true"],.maapp .mx-team .mx-tseg button[aria-pressed="true"]{background:var(--mx-team-pille-aktiv);color:var(--mx-team-held-a)}
@@ -1466,11 +1466,11 @@ html:not([data-theme="dark"]) .maapp .mx-team{--st-info:var(--mx-team-push);--st
 html:not([data-theme="dark"]) .maapp .mx-team .mx-tseg button:not([aria-pressed="true"]){background:var(--mx-team-pille)}
 html:not([data-theme="dark"]) .maapp .mx-team .mx-trow .mx-l1 small.mx-team-neu{color:var(--mx-team-zeit)}
 .maapp .mx-team .mx-cav svg{fill:currentColor;stroke:none}
-.maapp:has([data-anker="ma-heute"]) :is([data-anker="ma-anschlaege"],.warn-gross,[data-anker="heute.abweichung.tor"],.ma-anschlaege,[data-anker="assistent.feld"]:not([data-mx-offen])){display:none}
+.maapp:has([data-anker="ma-heute"]) :is(.warn-gross,.ma-abw-tor:where([data-anker="heute.abweichung.tor"]),.ma-anschlaege,.ja:where([data-anker="assistent.feld"]):not([data-mx-offen])){display:none}
 /* ---------- Le voile « écran incurvé » neutralisé sous la coque MA (la palette n'en a pas) ---------- */
 @media screen and (min-width:1021px){.app-bg:has(.maapp)::after{content:none}}
 /* 09.11.2026 · L'INTÉRIEUR DES MESSAGES DE TEAM MA — le dessin du Team Dispo (KOMM-12), repris côté
-   Mitarbeiter sur ordre de Wilfrid (relayé par A) : « waouhhh c'est trop beau… c'est exactement ce design
+   Mitarbeiter sur ordre de Proprietaire (relayé par A) : « waouhhh c'est trop beau… c'est exactement ce design
    que je veux également pour Team côté Mitarbeiter », précision « je parle de l'intérieur des messages et
    couleur ». Remplace le bloc « PREMIUM DES FILS DE TEAM » du matin (A l'a autorisé).
    MA bulle : nuit profonde (jeton --mx-grad-team-bulle, 158°), encre auf-nacht, liseré d'or, coin de queue
@@ -1508,7 +1508,7 @@ html:not([data-theme="dark"]) .maapp .mx-team .mx-trow .mx-l1 small.mx-team-neu{
 .maapp .mx-team-dispo>.mx-comp .mx-team-thema{flex:none;max-width:42%}
 [data-theme="dark"] .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm:not(.me) .mx-bb{background-color:var(--flaeche);color:var(--tinte)}
 [data-theme="dark"] .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me :is(.mx-txt,.mx-fatt,.mx-mini){color:var(--mx-auf-nacht)}
-/* 09.11.2026 · PLAN PREMIUM (Wilfrid : « ça doit être bien plus premium, avec les couleurs »). La semaine en carte nuit
+/* 09.11.2026 · PLAN PREMIUM (Proprietaire : « ça doit être bien plus premium, avec les couleurs »). La semaine en carte nuit
    dégradée (KW, « diese Woche » en or, flèches en verre), la semaine vide en carte chaude et bouton or, les jours libres en
    pastilles (point vert, week-end doré, aujourd'hui cerclé de nuit), les Einsätze relevés et teintés par leur état. */
 .maapp .mx-q-plan .mx-wk{position:relative;overflow:hidden;padding:14px 12px;border-radius:22px;background:color-mix(in srgb,var(--mx-nacht) 84%,var(--mx-team-alle));color:var(--mx-auf-nacht);box-shadow:0 18px 36px -22px var(--mx-nacht)}
@@ -1542,7 +1542,7 @@ html:not([data-theme="dark"]) .maapp .mx-team .mx-trow .mx-l1 small.mx-team-neu{
 .maapp .mx-q-plan .mx-pl-foot button[aria-pressed="true"]>.mx-emo{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--st-ok) 55%,transparent);filter:none}
 /* ============================================================================
    MA-13 · 09.11.2026 · TEAM MA AU BUREAU : PLEIN ÉCRAN, AIR ET LARGEUR DE LECTURE
-   Wilfrid, capture du fil « Disposition · Allgemein » à ~1630 px : « ici c'est à rendre également
+   Proprietaire, capture du fil « Disposition · Allgemein » à ~1630 px : « ici c'est à rendre également
    premium.. il faut également le vollbild modus... ça a l'air vraiment très très touffu ».
    Trois chantiers, bureau d'abord, le téléphone inchangé (tout est sous min-width:1024px sauf le
    rendu des messages, qui sert partout) :
@@ -1569,7 +1569,7 @@ html[data-ma-team-voll] .maapp:has(> .mx-side){padding-left:0}
   html[data-ma-team-voll] .maapp:has(.mx-team-dk)>.macontent{grid-row:1/2}
   html[data-ma-team-voll] .maapp .macontent>.mx-team-dk{grid-row:1/2}
   html[data-ma-team-voll] .maapp .mx-team-dk>:is(.mx-tl,.mx-tc){grid-row:1/2}
-  /* DEUX PANNEAUX POSÉS SUR LA PAGE (Wilfrid, 09.11 : la première version, colonnes à nu et collées aux
+  /* DEUX PANNEAUX POSÉS SUR LA PAGE (Proprietaire, 09.11 : la première version, colonnes à nu et collées aux
      bords, était « trop trop moche ») : le plein écran n'est pas « la même chose sans le menu ». La page
      garde son fond chaud, la liste et le fil deviennent deux cartes arrondies, séparées par une gouttière
      qui respire avec la fenêtre, chacune avec son ombre portée. Le fil se referme sur son en-tête nuit :
@@ -1617,7 +1617,7 @@ html[data-ma-team-voll] .maapp:has(> .mx-side){padding-left:0}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-txt code{font-family:var(--jf-mono);font-size:.92em;padding:0 .3em;border-radius:5px;background:color-mix(in srgb,var(--tinte) 7%,transparent)}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-tm2{font-variant-numeric:tabular-nums;letter-spacing:.01em}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-who{font-size:var(--mx-fs-xs);letter-spacing:.05em;text-transform:uppercase;opacity:.9}
-/* LA LARGEUR DE LECTURE, SANS BORNE DE LARGEUR (Wilfrid, 09.11 : « l'app Mitarbeiter doit être
+/* LA LARGEUR DE LECTURE, SANS BORNE DE LARGEUR (Proprietaire, 09.11 : « l'app Mitarbeiter doit être
    responsive et s'adapter à toute taille d'écran ») : max() et min() se replient d'eux-mêmes. Sur un
    téléphone de 360 px, 92ch est plus large que l'écran — la marge retombe sur --sp-3, le dessin ne
    bouge pas. À 1920 ou 2560, la colonne se centre et la ligne reste lisible. Aucun palier, aucun saut. */
@@ -1650,7 +1650,7 @@ html[data-ma-team-voll] .maapp:has(> .mx-side){padding-left:0}
   .maapp .mx-team-dk .mx-sec-h h3{font-size:var(--mx-fs-xs);font-weight:var(--mx-fw-stark);letter-spacing:.1em;text-transform:uppercase;color:var(--tx-muted)}
   .maapp .mx-team-dk .mx-team-suche{margin-top:var(--sp-1)}
 }
-/* ---------- ④ « ON DOIT ÊTRE INONDÉ DE COULEUR » (Wilfrid, 09.11, avec sa capture du Team Dispo :
+/* ---------- ④ « ON DOIT ÊTRE INONDÉ DE COULEUR » (Proprietaire, 09.11, avec sa capture du Team Dispo :
    « quand on ouvre la messagerie ça doit être multicolore… mets bcp de dégradé ») ----------
    Chaque fil A DÉJÀ sa teinte — la table partagée des Abteilungen (src/lib/abteilungIkonen.js) et les
    jetons --mx-team-* : Disposition vert, LN-Management bleu, Kraftstoff rouge, Lohnbuchhaltung violet,
@@ -1675,15 +1675,15 @@ html[data-ma-team-voll] .maapp:has(> .mx-side){padding-left:0}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-who{color:color-mix(in srgb,var(--c,var(--mx-gold)) 70%,var(--tinte))}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-comp:focus-within{box-shadow:0 14px 30px -18px color-mix(in srgb,var(--c,var(--mx-gold)) 70%,transparent),0 0 0 2px var(--c,var(--mx-gold))}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-sendb{background:var(--c,var(--mx-team-aktion-a));box-shadow:0 10px 20px -10px var(--c,var(--mx-team-aktion-b))}
-/* le séparateur de jour : une pastille dorée en dégradé, comme la capture de Wilfrid */
+/* le séparateur de jour : une pastille dorée en dégradé, comme la capture de Proprietaire */
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-tag-trenner{background:color-mix(in srgb,var(--mx-gold) 16%,var(--flaeche));box-shadow:0 6px 16px -10px var(--mx-gold-tief)}
 /* le fond du fil : un lavis de la teinte du fil, pas un blanc nu */
-/* ---------- ⑦ LE DÉGRADÉ ULTRA PREMIUM, TRANSLUCIDE ET FROID (Wilfrid, 09.11 : « utilise le gradient
+/* ---------- ⑦ LE DÉGRADÉ ULTRA PREMIUM, TRANSLUCIDE ET FROID (Proprietaire, 09.11 : « utilise le gradient
    dégradé… bien translucide… pas de couleur rouge, c'est à côté du vert c'est très brutal… il doit y
    avoir du bleu turquoise, vert usw… crée un dégradé ultra premium et translucide »).
    Un dégradé d'UNE teinte vers le transparent reste plat. Ici chaque fil porte DEUX teintes voisines de
    la roue froide (fadenFarbe.js : --c et --c2) et le voile VOYAGE de l'une à l'autre avant de s'éteindre
-   — du verre teinté, pas un aplat. Et il est PRESQUE TRANSPARENT (Wilfrid, 09.11, quatre fois de suite,
+   — du verre teinté, pas un aplat. Et il est PRESQUE TRANSPARENT (Proprietaire, 09.11, quatre fois de suite,
    le dernier mot chiffré : « ici le dégradé doit être à 95% transparent ») : 5 % de teinte au repos, 7 % sous
    le pointeur, pas plus ; on doit sentir la couleur sans jamais la voir peser. --c2 a une valeur de repli calculée ici, de sorte qu'un fil qui n'en
    pose qu'une (un fil ouvert : --c seul) a quand même son voyage, vers le turquoise de la maison. */
@@ -1701,7 +1701,7 @@ html[data-ma-team-voll] .maapp:has(> .mx-side){padding-left:0}
   }
 /* le lavis de la page en plein écran : la même famille froide, encore plus voilée */
 html[data-ma-team-voll] .maapp:has(.mx-team-dk){background:var(--mx-mix-team-voll)}
-/* ---------- ⑥ LE TÉLÉPHONE AUSSI (Wilfrid, 09.11 : « fais de même pour le Team MA mobile », puis
+/* ---------- ⑥ LE TÉLÉPHONE AUSSI (Proprietaire, 09.11 : « fais de même pour le Team MA mobile », puis
    « multicolore j'ai dit »). Au bureau la liste montrait les Abteilungen, donc ses couleurs ; au
    téléphone le haut de la liste n'est que des Baustellen, et elles partageaient un seul or : une bande
    monochrome. fadenFarbe.js donne maintenant à chaque fil sa teinte stable — ici on la rend VISIBLE à la
@@ -1717,7 +1717,7 @@ html[data-ma-team-voll] .maapp:has(.mx-team-dk){background:var(--mx-mix-team-vol
   .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-msgs .mx-bm{max-width:min(68ch,94%)}
   .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-ch-h{padding-block:var(--sp-2)}
 }
-/* ---------- ⑤ L'EN-TÊTE DU FIL, ET DES DÉGRADÉS TRANSPARENTS (Wilfrid, 09.11, deux mots de suite :
+/* ---------- ⑤ L'EN-TÊTE DU FIL, ET DES DÉGRADÉS TRANSPARENTS (Proprietaire, 09.11, deux mots de suite :
    « l'entête de Disposition ne me plaît pas », puis « le dégradé doit être plus ou moins transparent »).
    L'en-tête était une dalle presque noire barrant tout le volet : lourde, et la sortie « Zurück » y
    disparaissait, sombre sur sombre. Sa propre capture montre l'inverse — un en-tête CLAIR, un disque de

@@ -62,7 +62,7 @@ on conflict (tabelle) do update set klasse = excluded.klasse, begruendung = excl
 alter table public.pruefer_zugang enable row level security;
 drop policy if exists pruefer_zugang_lesen on public.pruefer_zugang;
 create policy pruefer_zugang_lesen on public.pruefer_zugang
-  for select to authenticated using (profil_id = (select auth.uid() as w) or (select public.authorize('config.write')));   -- forme initplan (comme la passe perf)
+  for select to authenticated using (profil_id = (select auth.uid() as uid) or (select public.authorize('config.write')));   -- forme initplan (comme la passe perf)
 revoke all on table public.pruefer_zugang from public, anon, authenticated, service_role;
 grant select on table public.pruefer_zugang to authenticated, service_role;
 

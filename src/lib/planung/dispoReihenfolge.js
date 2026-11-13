@@ -2,7 +2,7 @@
 //  08.10.2026 · WORTLAUT 474 — L'ORDRE DE LA PAGE DU WOCHENPLAN.
 //
 //  « C est quoi ca? L application n est pas responsive lorsque le  telephone
-//  est en mode vertical.. » (Wilfrid, 4 h 12, capture du téléphone : les
+//  est en mode vertical.. » (Proprietaire, 4 h 12, capture du téléphone : les
 //  panneaux de la Dispo empilés en pleine hauteur, la grille plusieurs écrans
 //  plus bas).
 //
@@ -18,7 +18,7 @@
 //  EN HAUT, AU-DESSUS DU PLAN.
 //
 //  « Qui t a demander de mettre ceci en bas du plannung  dans la version
-//  mobile? Ca doit etre en haut du tel » (Wilfrid, devant deux captures de
+//  mobile? Ca doit etre en haut du tel » (Proprietaire, devant deux captures de
 //  son téléphone : les dépliants Josan denkt mit, Planungsqualität,
 //  Entfernungs-Matrix, Planungsassistent, Reihenfolge, Optimierbar,
 //  Unterkunft-Fälle, Plan / Ist, Zwilling, Kosten, Frage an Josan rendus
@@ -42,7 +42,7 @@
 //  en démo, aucune ouverte. Décision (456) : c'est dans la borne, la ligne
 //  reste à 48 px (la cible du pouce de la maison, 443, 444) et il n'y a pas
 //  de geste « Zum Plan » ; une rangée de 40 px gagnerait 88 px en rognant
-//  la cible, et un raccourci vers la grille ferait sauter ce que Wilfrid
+//  la cible, et un raccourci vers la grille ferait sauter ce que Proprietaire
 //  veut voir en premier.
 // ============================================================
 

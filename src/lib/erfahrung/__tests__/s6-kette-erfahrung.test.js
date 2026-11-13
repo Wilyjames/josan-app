@@ -242,7 +242,7 @@ describe("S6-K ③ close, elle disparaît ; rouverte avec motif, elle revient", 
 
 // ============================================================
 describe("S6-K ④ la matrice des droits juge à la porte", () => {
-  it("le LN-Manager (profil `lnb`) n'écrit pas de leçon tant que Wilfrid n'en a pas décidé — et le refus le dit", async () => {
+  it("le LN-Manager (profil `lnb`) n'écrit pas de leçon tant que Proprietaire n'en a pas décidé — et le refus le dit", async () => {
     sitzung("Nora Beispiel", "lnb");
     await expect(lehreSignatur()).rejects.toThrow(/Keine Berechtigung/);
     expect(await sGet(LEHREN_KEY, null)).toBeNull();

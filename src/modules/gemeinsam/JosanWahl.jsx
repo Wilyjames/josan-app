@@ -1,11 +1,11 @@
 // Wortlaut 459 : « Partt dans l app ou c est comme ca doit etre rapidement
-// corriger » (Wilfrid, CEO). Les listes de choix natives ne paraissent plus
+// corriger » (Proprietaire, CEO). Les listes de choix natives ne paraissent plus
 // dans l'app ; ce module en est la loi écrite.
 // ============================================================
 //  CLAUSE 459 — UNE LISTE DE CHOIX DE LA MAISON, À LA PLACE DE CELLE DU
 //  SYSTÈME.
 //
-//  CE QUE WILFRID A VU, deux fois, en photo : « C trop moche ca », puis
+//  CE QUE PROPRIETAIRE A VU, deux fois, en photo : « C trop moche ca », puis
 //  « Partt dans l app ou c est comme ca doit etre rapidement corriger ». Un
 //  `<select>` natif sur Android ouvre la liste du SYSTÈME : grand panneau
 //  gris, boutons radio d'Android, par-dessus l'écran, sans un seul trait de
@@ -38,7 +38,7 @@ import { optionenVon, blattLage, zeileZeigen } from "./josanWahlOptionen.js";
 
 // ============================================================
 //  WORTLAUT 511 (08.10.2026, 15 h 12) : « ici beuague je ne peux pas
-//  selectionner le chantier pour le LN-vorbereitung » (Wilfrid, CEO).
+//  selectionner le chantier pour le LN-vorbereitung » (Proprietaire, CEO).
 //
 //  CE QUE LA MESURE A DIT (bureau, 1280 x 900, souris, les deux semaines de
 //  production de la clause 377 injectees dans le harnais) : le cablage, la
