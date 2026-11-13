@@ -40,10 +40,7 @@ export const KAPITEL_TEAMLEITER = Object.freeze([
         satz: "„Nicht durchgeführt“ verlangt einen Grund. Diese Schicht wird nicht vergütet und zählt nicht in der Statistik." },
       { id: "alle", anker: "df.alle-bestaetigen", geste: "lesen",
         satz: "War alles wie geplant, bestätigst du die offenen Zeilen in einem Zug. Die Zahl sagt vorher, wie viele es sind." },
-      // 11.11.2026 (audit, mesuré à l'écran) : « Feststellung zurücknehmen » n'est rendu que dans une
-      // ligne déjà constatée ; l'étape le DIT.
-      { id: "zurueck", anker: null, geste: "lesen",
-        satz: "In einer festgestellten Zeile steht „Feststellung zurücknehmen“. In einem abgeschlossenen Monat geht das nur mit Grund." },
+      { id: "zurueck", anker: null, geste: "lesen", satz: "In einer festgestellten Zeile steht „Feststellung zurücknehmen“. In einem abgeschlossenen Monat geht das nur mit Grund." },   // 11.11.2026 (audit, mesuré à l'écran) : « Feststellung zurücknehmen » n'est rendu que dans une ligne déjà constatée ; l'étape le DIT.
     ],
     merke: [
       "Eine offene Zeile ist keine durchgeführte. Ohne Feststellung geht nichts in den Lohn.",
@@ -61,12 +58,8 @@ export const KAPITEL_TEAMLEITER = Object.freeze([
       { id: "volet", anker: "df-volet-board", geste: "tippen",
         satz: "Du bleibst auf der Tafel der Durchführung.",
         beweis: { art: "anker_da", anker: "df.schichten" } },
-      // 11.11.2026 (audit, mesuré à l'écran) : les trois blocs ne sont rendus que s'ils ont quelque
-      // chose à dire (une semaine avec ampels, une différence, une contradiction) ; ils se DISENT.
-      { id: "abschluss", anker: null, geste: "lesen",
-        satz: "Über den Schichten steht der Abschluss: er sagt in Prozent, wie vollständig die Woche festgestellt ist." },
-      { id: "anders", anker: null, geste: "lesen",
-        satz: "„Was anders war“ erscheint, sobald etwas vom Plan abweicht: eine andere Person, eine andere Zeit, ein Ausfall." },
+      { id: "abschluss", anker: null, geste: "lesen", satz: "Über den Schichten steht der Abschluss: er sagt in Prozent, wie vollständig die Woche festgestellt ist." },   // 11.11.2026 (audit, mesuré à l'écran) : les trois blocs ne sont rendus que s'ils ont quelque chose à dire (une semaine avec ampels, une différence, une contradiction) ; ils se DISENT.
+      { id: "anders", anker: null, geste: "lesen", satz: "„Was anders war“ erscheint, sobald etwas vom Plan abweicht: eine andere Person, eine andere Zeit, ein Ausfall." },
       { id: "widersprueche", anker: null, geste: "lesen",
         satz: "Die Widersprüche erscheinen, wenn etwas nicht zusammenpasst. Sie blockieren nicht: sie zeigen sich, und du entscheidest." },
     ],
@@ -82,8 +75,7 @@ export const KAPITEL_TEAMLEITER = Object.freeze([
     titel: "Den Leistungsnachweis vorbereiten",
     wozu: "Du bereitest den Nachweis aus dem Muster des Kunden vor. Danach geht er zur Unterschrift.",
     schritte: [
-      // 11.11.2026 (audit, mesuré à l'écran) : la préparation vit dans le Bereich « Vorbereitung ».
-      { id: "bereich", anker: "ln.bereich-vorbereitung", geste: "tippen",
+      { id: "bereich", anker: "ln.bereich-vorbereitung", geste: "tippen",   // 11.11.2026 (audit, mesuré à l'écran) : la préparation vit dans le Bereich « Vorbereitung ».
         satz: "Die Vorbereitung liegt in ihrem eigenen Bereich. Ein Tipp öffnet ihn.",
         beweis: { art: "anker_da", anker: "ln.lnw-vorbereitung" } },
       { id: "vorbereitung", anker: "ln.lnw-vorbereitung", geste: "lesen",
@@ -92,8 +84,7 @@ export const KAPITEL_TEAMLEITER = Object.freeze([
         satz: "Wähle zuerst Kunde und Periode." },
       { id: "baustelle", anker: "lnw.baustelle-waehlen", geste: "lesen",
         satz: "Dann die Baustelle. Die Stunden kommen aus den bestätigten Ist-Zeiten, nicht aus dem Plan." },
-      // 13.11.2026 (M3, poste 23) : la Vorlage et la ligne d'Unterschreitung n'existent qu'une fois la Baustelle choisie.
-      { id: "vorlage", anker: null, geste: "lesen",
+      { id: "vorlage", anker: null, geste: "lesen",   // 13.11.2026 (M3, poste 23) : la Vorlage et la ligne d'Unterschreitung n'existent qu'une fois la Baustelle choisie.
         satz: "Sobald die Baustelle gewählt ist, erscheint die Vorlage: das Muster dieses Kunden. Sie bestimmt die Spalten und die Unterschriftsfelder." },
       { id: "unterschreitung", anker: null, geste: "lesen",
         satz: "Bleibt die Leistung unter dem Bestellten, sagt es dort eine eigene Zeile, bevor der Kunde es sieht." },

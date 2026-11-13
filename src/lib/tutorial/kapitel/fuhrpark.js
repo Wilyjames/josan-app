@@ -27,9 +27,7 @@ export const KAPITEL_FUHRPARK = Object.freeze([
         satz: "Eine Karte ist ein Fahrzeug. Ihre Farbe folgt seinem Stand: frei, unterwegs, gesperrt." },
       { id: "bearbeiten", anker: "fp.fahrzeug-bearbeiten", geste: "lesen",
         satz: "„Bearbeiten“ ändert Kennzeichen, Typ, Sitze und Fristen. Jede Änderung steht im Verlauf." },
-      // 11.11.2026 (audit, mesuré à l'écran) : le bloc n'est rendu que s'il y a quelque chose à dire
-      // (`unnoetig.length > 0`) ; l'étape le DIT, sans halo sur du vide.
-      { id: "unnoetig", anker: null, geste: "lesen",
+      { id: "unnoetig", anker: null, geste: "lesen",   // 11.11.2026 (audit, mesuré à l'écran) : le bloc n'est rendu que s'il y a quelque chose à dire (`unnoetig.length > 0`) ; l'étape le DIT, sans halo sur du vide.
         satz: "Kostet der Fuhrpark unnötig Geld, steht es über der Liste: Fahrzeuge, die stehen, und Fahrten, die doppelt laufen." },
     ],
     merke: [
@@ -44,10 +42,7 @@ export const KAPITEL_FUHRPARK = Object.freeze([
     titel: "Übergabe und Rückgabe protokollieren",
     wozu: "Wer ein Fahrzeug übernimmt, und wer es zurückgibt, unterschreibt ein Protokoll: Kilometer, Tank, Schäden.",
     schritte: [
-      // 11.11.2026 (audit, mesuré à l'écran) : les Anfragen et la liste des protocoles ne sont rendues
-      // que s'il y en a ; elles se DISENT. Le chapitre commence par ce qui est toujours là, et la
-      // signature se montre sur le bouton de la carte du véhicule.
-      { id: "uebergabe", anker: "fp.uebergabe", geste: "lesen",
+      { id: "uebergabe", anker: "fp.uebergabe", geste: "lesen",   // 11.11.2026 (audit, mesuré à l'écran) : les Anfragen et la liste des protocoles ne sont rendues que s'il y en a ; elles se DISENT. Le chapitre commence par ce qui est toujours là, et la signature se montre sur le bouton de la carte du véhicule.
         satz: "Je Fahrzeug siehst du, bei wem es ist und welches Protokoll offen ist." },
       { id: "anfragen", anker: null, geste: "lesen",
         satz: "Braucht ein Mitarbeiter ein Fahrzeug, steht seine Anfrage darüber. Jede wartet auf deine Antwort." },

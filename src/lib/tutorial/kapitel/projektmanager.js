@@ -54,10 +54,7 @@ export const KAPITEL_PROJEKTMANAGER = Object.freeze([
       { id: "pruefen", anker: "machbarkeit.pruefen", geste: "tippen",
         satz: "„Machbarkeit prüfen“ rechnet mit Wochenplan, Nachweisen, Abwesenheiten, Material und Unterkünften.",
         beweis: { art: "anker_da", anker: "machbarkeit.stand" } },
-      // 11.11.2026 (audit, mesuré à l'écran) : le résultat s'ouvre toujours sur son Stand ; le tableau,
-      // les options, la Wirtschaft et « Variante speichern » n'existent que si la demande a un Zeitraum
-      // et des fonctions. Le Stand se montre ; la suite se DIT.
-      { id: "tabelle", anker: "machbarkeit.stand", geste: "lesen",
+      { id: "tabelle", anker: "machbarkeit.stand", geste: "lesen",   // 11.11.2026 (audit, mesuré à l'écran) : le résultat s'ouvre toujours sur son Stand ; le tableau, les options, la Wirtschaft et « Variante speichern » n'existent que si la demande a un Zeitraum et des fonctions. Le Stand se montre ; la suite se DIT.
         satz: "Das Ergebnis beginnt mit seinem Stand. Darunter sagt die Tabelle für jeden Punkt, was der Plan hergibt: gedeckt, offen oder zu bestätigen." },
       { id: "optionen", anker: null, geste: "lesen",
         satz: "Unter einer offenen Nacht stehen Optionen. Wer jemanden versetzt, sieht, was er am anderen Ort aufreißt." },
