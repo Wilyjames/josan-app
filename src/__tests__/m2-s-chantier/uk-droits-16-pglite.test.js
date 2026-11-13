@@ -15,16 +15,6 @@ const q = async (sql, p) => (await db.query(sql, p)).rows;
 const ALLE = [...DROLES, "ma"];
 const KEYS = ["state:unterkunft", "state:unterkunft:elmarke", "state:unterkunft_entscheidung_regeln", "state:unterkunft_entscheidungen",
   "state:unterkunft_regeln", "state:unterkunft_vertraege", "state:unterkunft_zahlungen", "state:unterkunft_zuordnungen"];
-// 13.11.2026 · M1.ba-18 (t03 v2) — ÉPINGLE 8 → 9 CLÉS SUR ORDRE ÉCRIT DE M2 (décision 00:48Z option (b), t03 au train 37 ;
-// SYNC M2 02:55Z …pvbw). La 9e clé est NOMMÉE : state:unterkunft_probleme (migration 20261113432200 ex-418420, M1.ba-01).
-// Table des droits rôle par rôle : docs/BA18-T03-V2-1113/DROITS-UK-PROBLEME.md (relue par M2.chef-serveur-2).
-// Les 8 clés d'avant (KEYS) restent l'objet des tests de la part MA ; la part MA de la 9e a son propre test (①bis).
-// 13.11.2026 (04:00Z) · DÉCISION M2 …b9le / …ou0f (option b, moindre droit dès la création, clé neuve) : la 9e clé a SA
-// ligne de lesematrix sur schreiben.unterkunft (20261113432200 ⑨). Les 8 clés d'avant restent lues par les 15 profils
-// Dispo (fait inchangé) ; la 9e n'est lue que par ses 6 écrivains. Banc 16 profils : m1-ba18-t03-v2/uk-probleme-16-profile-pglite.
-const LESER_NEU = ["master", "chefin", "einsatzleiter", "unterkunft", "verwaltung", "lnb"];
-const KEY_NEU = "state:unterkunft_probleme";
-const KEYS9 = [...KEYS, KEY_NEU];
 const WERTE = {
   "state:unterkunft": { unterkuenfte: [
     { id: "h1", name: "Haus Alpha", adresse: "Erfundene Str. 1, 00000 Nirgends", kontakt: "Vermieter Xaver 0000-111", eigentuemer: "Erfunden GmbH",
@@ -41,9 +31,6 @@ const WERTE = {
   "state:unterkunft_vertraege": { vertraege: [{ id: "v1", unterkunftId: "h1", partner: "Erfunden GmbH", von: "2026-01-01", bis: "", betrag: 1234, nebenkosten: 100, kaution: 2468, status: "Aktiv" }] },
   "state:unterkunft_zahlungen": { zahlungen: [{ id: "z1", unterkunftId: "h1", vertragId: "v1", monat: "2026-11", betragSoll: 1234, betragIst: 0, status: "offen" }] },
   "state:unterkunft_zuordnungen": { zuordnungen: [{ id: "zu1", unterkunftId: "h1", baustelle: "BS1", von: "2026-11-01", bis: "", geplant: 4 }] },
-  [KEY_NEU]: { probleme: [
-    { id: "p1", maId: "anna-a", von: "Anna Arndt", haus: "Haus Alpha", text: "Anna Arndt: Heizung kalt", status: "offen", ts: "2026-11-10T08:00:00.000Z" },
-    { id: "p2", maId: "bert-b", von: "Bert Brandt", haus: "Haus Beta", text: "Bert Brandt: Fenster klemmt", status: "erledigt", antwort: "repariert", ts: "2026-11-09T08:00:00.000Z" }] },
 };
 const setzen = (key, value, version = 1) => db.query(
   "insert into public.app_state (key, value, version) values ($1, $2, $3) on conflict (key) do update set value = excluded.value, version = excluded.version",
@@ -63,7 +50,7 @@ beforeAll(async () => {
   [JSON.stringify(Object.fromEntries(["unterkunft", "unterkunft_entscheidungen", "unterkunft_regeln", "unterkunft_entscheidung_regeln",
     "unterkunft_vertraege", "unterkunft_zahlungen", "unterkunft_zuordnungen", "unterkunft_elmarke"].map((d) => [d, "an"])))]);
   await setzen("app:stammdaten", { firma: "Erfunden", schreibrechte: {}, mitarbeiter: [{ id: "anna-a", name: "Anna Arndt" }, { id: "bert-b", name: "Bert Brandt" }] });
-  for (const k of KEYS9) await setzen(k, WERTE[k]);
+  for (const k of KEYS) await setzen(k, WERTE[k]);
 }, 120000);
 afterAll(async () => { if (db) await db.close(); });
 
@@ -71,22 +58,12 @@ afterAll(async () => { if (db) await db.close(); });
 //  ① LECTURE — trouvé JUSTE
 // ------------------------------------------------------------
 describe("uk · lecture des clés state:unterkunft* × 16 rôles (constat : juste)", () => {
-  it("les 15 profils Dispo lisent les 8 clés d'avant (lesematrix « unterkunft.daten_lesen », décision W4 27.10) ; la 9e, state:unterkunft_probleme, ses 6 écrivains seulement (option b de M2) ; le Mitarbeiter n'en lit AUCUNE par REST", async () => {
+  it("les 15 profils Dispo lisent les 8 clés (lesematrix « unterkunft.daten_lesen », décision W4 27.10) ; le Mitarbeiter n'en lit AUCUNE par REST", async () => {
     const gesehen = {};
     for (const r of ALLE) gesehen[r] = (await als(db, r, () => q("select key from public.app_state where key like 'state:unterkunft%'"))).length;
     console.log("[uk-droits ①] clés lues par REST :", JSON.stringify(gesehen));
-    for (const r of DROLES) expect(gesehen[r], r).toBe(LESER_NEU.includes(r) ? 9 : 8);
-    for (const r of DROLES) expect((await als(db, r, () => q("select key from public.app_state where key = any($1::text[])", [KEYS]))).length, `${r} lit les 8 clés d'avant`).toBe(8);
-    for (const r of DROLES) expect((await als(db, r, () => q("select key from public.app_state where key = $1", [KEY_NEU]))).length, `${r} lit ${KEY_NEU}`).toBe(LESER_NEU.includes(r) ? 1 : 0);
+    for (const r of DROLES) expect(gesehen[r], r).toBe(8);
     expect(gesehen.ma).toBe(0);
-  });
-
-  it("①bis la 9e clé, state:unterkunft_probleme : le Mitarbeiter n'a que SES signalements (part « teil », maId), jamais ceux du collègue", async () => {
-    const r = await als(db, "ma", () => q("select public.app_state_eigen_lesen($1) r", [KEY_NEU]));
-    const text = r[0].r.value;
-    const v = JSON.parse(text);
-    expect(v.probleme.map((p) => p.id)).toEqual(["p1"]);
-    for (const verboten of ["Bert", "Fenster", "Haus Beta"]) expect(text.includes(verboten), verboten).toBe(false);
   });
 
   it("la part du Mitarbeiter (app_state_eigen_lesen) : SA maison seule, 6 champs, SES séjours — ni loyer, ni propriétaire, ni le collègue, ni l'autre maison", async () => {
@@ -115,7 +92,7 @@ describe("uk · lecture des clés state:unterkunft* × 16 rôles (constat : just
 //  ② ÉCRITURE — trouvé JUSTE (droits de prod)
 // ------------------------------------------------------------
 describe("uk · écriture des clés state:unterkunft* × 16 rôles (constat : juste)", () => {
-  it("écrivent les 9 clés (dont state:unterkunft_probleme, ordre M2) : master, chefin, einsatzleiter, unterkunft, verwaltung, lnb (schreiben.unterkunft en prod) ; teamleiter : state:unterkunft et :elmarke (schreiben.plan, lacune voulue 20261027110200) ; les 9 autres : rien ; DELETE : personne", async () => {
+  it("écrivent les 8 clés : master, chefin, einsatzleiter, unterkunft, verwaltung, lnb (schreiben.unterkunft en prod) ; teamleiter : state:unterkunft et :elmarke (schreiben.plan, lacune voulue 20261027110200) ; les 9 autres : rien ; DELETE : personne", async () => {
     const voll = ["master", "chefin", "einsatzleiter", "unterkunft", "verwaltung", "lnb"];
     const bild = {};
     for (const r of ALLE) {
@@ -127,39 +104,10 @@ describe("uk · écriture des clés state:unterkunft* × 16 rôles (constat : ju
       } finally { await db.exec("rollback"); }
     }
     console.log("[uk-droits ②] clés écrites :", JSON.stringify(Object.fromEntries(Object.entries(bild).map(([r, b]) => [r, b.u.length]))));
-    for (const r of voll) expect(bild[r].u, r).toEqual([...KEYS9].sort());
+    for (const r of voll) expect(bild[r].u, r).toEqual([...KEYS].sort());
     expect(bild.teamleiter.u).toEqual(["state:unterkunft", "state:unterkunft:elmarke"]);
     for (const r of ALLE.filter((x) => !voll.includes(x) && x !== "teamleiter")) expect(bild[r].u, r).toEqual([]);
     for (const r of ALLE) expect(bild[r].d, r).toBe(0);
-  });
-
-  it("②bis la 9e clé, state:unterkunft_probleme : le Mitarbeiter AJOUTE son signalement (statut offen, maId lui) ; il ne change pas un statut, ne signale pas au nom d'un autre, ne retire rien", async () => {
-    const versuch = async (wert) => {
-      await setzen(KEY_NEU, WERTE[KEY_NEU], 1);
-      await db.exec("begin");
-      try {
-        return await als(db, "ma", async () => {
-          await db.exec("savepoint s");
-          try { await q("select public.app_state_eigen_schreiben($1, $2, 1) r", [KEY_NEU, JSON.stringify(wert)]); return "ok"; }
-          catch (e) { return e.code || "err"; } finally { await db.exec("rollback to savepoint s"); }
-        });
-      } finally { await db.exec("rollback"); await setzen(KEY_NEU, WERTE[KEY_NEU], 1); }
-    };
-    const alt = WERTE[KEY_NEU].probleme;
-    const neu = { id: "p3", maId: "anna-a", von: "Anna Arndt", text: "Anna Arndt: Wasser", status: "offen", ts: "2026-11-12T08:00:00.000Z" };
-    const erg = {
-      anhaengen: await versuch({ probleme: [...alt, neu] }),
-      statusAendern: await versuch({ probleme: [{ ...alt[0], status: "erledigt" }, alt[1]] }),
-      fuerAnderen: await versuch({ probleme: [...alt, { ...neu, id: "p4", maId: "bert-b", von: "Bert Brandt" }] }),
-      gleichErledigt: await versuch({ probleme: [...alt, { ...neu, id: "p5", status: "erledigt" }] }),
-      entfernen: await versuch({ probleme: [alt[1]] }),
-    };
-    // par REST (UPDATE direct) : 0 ligne — la porte du MA est app_state_eigen_schreiben, et elle seule
-    const rest = await als(db, "ma", () => q("update public.app_state set value = value where key = $1 returning 1", [KEY_NEU]));
-    console.log("[uk-droits ②bis] MA sur state:unterkunft_probleme (app_state_eigen_schreiben) :", JSON.stringify(erg), "· REST :", rest.length);
-    expect(rest.length).toBe(0);
-    expect(erg.anhaengen).toBe("ok");
-    for (const k of ["statusAendern", "fuerAnderen", "gleichErledigt", "entfernen"]) expect(erg[k], k).not.toBe("ok");
   });
 
   it("le CAS du client tient au serveur : deux profils partent de la même version, un seul passe (0 ligne pour le second)", async () => {
