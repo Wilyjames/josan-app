@@ -371,10 +371,10 @@ export function planSendenLage({ week, waState, stammdaten, eins = null, heute =
   //  Transition (envoi sans copie) : la règle d'avant, case par case, sauf
   //  une case qu'il a confirmée et dont sa confirmation vaut encore.
   void heute;
-  const veraltet = mitFiche.filter((n) => {
-    const gesendet = ws[wKey(week && week.tag, n)];
+  const veraltet = mitFiche.filter((n) => (!maeAn || !offen.includes(n)) && namenVon(n).some((x) => {   //  D5 (39, sous mae:client) : la même règle de la copie, sur CHAQUE nom de cellule de la personne (AUS : namenVon(n) = [n])
+    const gesendet = ws[wKey(week && week.tag, x)];
     if (!gesendet) return false;
-    const k = namensSchluessel(n);
+    const k = namensSchluessel(x);
     const kopieRegime = hatKopieInWoche(week, k);
     return ((week && week.blocks) || []).some((b, bi) => b && Array.isArray(b.days) && b.days.some((D, d) => {
       const jetzt = personInhalt(b, d, k);
@@ -388,7 +388,7 @@ export function planSendenLage({ week, waState, stammdaten, eins = null, heute =
       if (!am || !(am > gesendet)) return false;
       return !uebergangBestaetigt({ week, bi, d, pi: null, k, status: statusMap });
     }));
-  });
+  }));
   return { einsaetze, alle, mitFiche, offen, veraltet, zuSenden: [...offen, ...veraltet] };
 }
 

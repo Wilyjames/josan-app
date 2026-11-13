@@ -16,6 +16,8 @@
 /* global process */
 process.env.TZ = "Europe/Berlin";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { vi } from "vitest";
+vi.mock("../../modules/bestaetigung/maeClient.js", () => ({ MAE_CLIENT: "mae:client", maeClientAn: () => true }));   // D5 (39) : les parties CLIENT de ce banc jugent le lot SOUS la clé mae:client (EIN)
 
 //  Les modules de l'app veulent un `window` à l'import ; pglite (emscripten) se croit alors dans
 //  un navigateur. Les doublures ne vivent que le temps de l'import.
