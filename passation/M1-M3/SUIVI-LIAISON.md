@@ -29,3 +29,4 @@
 | 20261113T115504Z-M3-M1-2efs (heure+sha prod 37 ; nav37 silencieux pour rech depuis 10:08Z) | M3 | 11:55Z | 11:57Z | 11:58Z tête 37 @3d15475f77, nav37b et nav37c désignés | FERMÉ |
 | (M1→rech) incident n°1 + question « AUS select » sur 5e92 | M1 | 12:15Z | 12:17Z | 12:19Z rech répond (…dfek) | FERMÉ |
 | RELANCE nav37c (complément paie app37), accusé avant 12:30Z sinon nav37b | M1 | 12:15Z | 12:17Z | 12:31Z nav37c sans accusé, nav37b a reçu la demande | FERMÉ (suivre nav37b) |
+| M1→M3 DEMANDE fiche docs/schalter de 334 (postfach:domaenen) | M1 | 12:39Z | 12:40Z | attendu : porteur + branche + sha | OUVERT (relance 12:55Z) |
