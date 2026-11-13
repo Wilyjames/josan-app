@@ -33,7 +33,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 25 | M2.nav37 | 3 | M3.qmpost37 (…0lad) | 3767d5a0e4 (…igtp) | 65 | f4ce75fb | travail/nav37/listes/t35.txt |
 | 26 | M2.nav37b | 3 | M3.css37 (…chsd → …tfpo) | 89f3207a25 | 231 (…k1qv, liste blanche) | fcfaf819 | travail/nav37/listes/t28.txt |
 | 27 | M2.nav37c | 3 | M3.metier37 (…jhvk) | 3ea5badb9f (…m4iw) | 41 | 6faadcf1 | travail/nav37/listes/t34.txt | **FAIT 06:28Z**
-| 28 | M2.nav37 | 3 | M3.qmpost37 (…v3rh) | 1dade023c2 (…za4r) | 64 | 825a4404 | travail/nav37/listes/t39.txt |
+| 28 | M2.nav37 | 3 | M3.qmpost37 (…v3rh) | 1dade023c2 (…za4r) | 64 | 825a4404 | travail/nav37/listes/t39.txt | + GRIS : travail/nav37/listes/t39gris.txt (784, md5 1d539e05, …83zx) joué en passe 61
 | 29 | M2.nav37b | 3 | M2.a2-durch (…k4gy) | d82e2d16c8 | 492 | 20cd5e8f | travail/nav37/listes/a2durch.txt |
 | 30 | M2.nav37c | 3 | M2.s-noms37 (…o1ex) | aaba581c00 | 246 | ea1a0159 | travail/nav37/listes/noms.txt |
 | 31 | M2.nav37 | 3 | M3.css37 (…uxcq + …bwqh) | 6853ede4cd | 266 (…51ma, liste blanche) | fc202514 | travail/nav37/listes/t31.txt |
@@ -63,6 +63,8 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 57 | M2.nav37c | 3 | M1.allumage sans-npx 2 (…q5ae) : APRÈS e61b0dae91 ET AVANT ee18deeb2c | e61b0dae91 + ee18deeb2c | 21 | voir liste | travail/nav37/listes/sansnpx2.txt (bancs cités + importeurs des harnais changés ; RENDU à chef-37, copie M1, M1.allumage) |
 | 58 | M2.nav37 | 3 | M2.s-maplan37 torWache (…4aic) | e1d777cdde | 43 | 71731df3 | travail/nav37/listes/torwache.txt |
 | 59 | M2.nav37b | 3 | M3.metier37 T45 (…lvi8) | c87c1ca2e8 | 54 (A 49 ∪ B 54) | e5a5f285 | travail/nav37/listes/t45.txt |
+| 60 | M2.nav37c | 3 | M3.tuto37 T46 (…gtno) | c936d7721f | 83 | voir liste | travail/nav37/listes/t46.txt |
+| 61 | M2.nav37 | 3 | M3.qmpost37 T39 gris (…83zx) | 1dade023c2 | 784 | 1d539e05 | travail/nav37/listes/t39gris.txt |
 
 En attente : W9-37 @67a8f1ccff et W11-37 @af5d7aff74 (listes demandées à M3.css-finir, …0tjc) → passes 33 (W9, nav37) et 34 (W11, nav37b) quand elles arrivent. Toute demande neuve : ajoutée en bas, numéro suivant.
 État : passes 1 et 32 FAITES par M2.nav37 ; passe 9 (ba-18) EN COURS chez M2.nav37. Exceptions au partage : 9 et 32 sont à M2.nav37 (elles étaient déjà lancées). Chaque porteur écrit « FAIT hh:mmZ » dans sa ligne quand le RENDU est parti.
