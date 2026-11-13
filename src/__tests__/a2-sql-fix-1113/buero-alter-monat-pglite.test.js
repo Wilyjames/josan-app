@@ -1,6 +1,6 @@
 // ============================================================
 //  M2.a2-sql (porteur, 13.11.2026) — FAUTE-A2-sql-03 et -04 : le verrou Büro
-//  juge aussi l'ANCIEN mois. Migration 20261113433100_a2_buero_alter_monat_sperre.sql.
+//  juge aussi l'ANCIEN mois. Migration 20261113432280_a2_buero_alter_monat_sperre.sql.
 //  Interrupteur read_from["buero:alter_monat_sperre"] = "an" (AUS par défaut).
 //  ① AUS = aujourd'hui (le rouge de l'audit : la ligne sort du mois clos) ;
 //  ② AN : sortir d'un mois clos, déplacer une ligne d'un salaire libéré
@@ -12,7 +12,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { basisAufbauen, als, code } from "../droits-fuites/_basis.js";
 import { spielen } from "../bugs947/l15/_pglite-dekor.js";
 
-const MIG = "20261113433100_a2_buero_alter_monat_sperre.sql";
+const MIG = "20261113432280_a2_buero_alter_monat_sperre.sql";
 let db;
 const schalter = (an) => db.query(an
   ? `update public.app_config set value = value || '{"buero:alter_monat_sperre":"an"}'::jsonb where key = 'read_from'`

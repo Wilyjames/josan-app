@@ -1,7 +1,7 @@
 // ============================================================
 //  M2.a2-sql (porteur, 13.11.2026) — FAUTE-A2-sql-05 : le Relais Smart connaît
 //  les profils secondaires (profiles.droles).
-//  Migration 20261113433110_a2_smart_relais_zweitprofile.sql.
+//  Migration 20261113432290_a2_smart_relais_zweitprofile.sql.
 //  ① le profil secondaire répond, et sa Lage montre la question (le rouge de
 //    l'audit) ; ② le principal comme avant ; un compte sans le profil → 42501 ;
 //  ③ interrupteur AUS → 42501 comme avant ; ④ anon → 42501, aide fermée ;
@@ -11,7 +11,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { basisAufbauen, als, code, KONTEN } from "../droits-fuites/_basis.js";
 import { spielen } from "../bugs947/l15/_pglite-dekor.js";
 
-const MIG = "20261113433110_a2_smart_relais_zweitprofile.sql";
+const MIG = "20261113432290_a2_smart_relais_zweitprofile.sql";
 let db;
 const schalter = (an) => db.query(an
   ? `update public.app_config set value = value || '{"smart.staffelstab_lage":"ein"}'::jsonb where key = 'read_from'`

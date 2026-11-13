@@ -1120,7 +1120,7 @@
    "staging": null,
    "valeur_ein": "an",
    "fiche": "docs/schalter/buero-alter-monat.md",
-   "migration": "20261113433100_a2_buero_alter_monat_sperre.sql"
+   "migration": "20261113432280_a2_buero_alter_monat_sperre.sql"
   }
  ]
 }

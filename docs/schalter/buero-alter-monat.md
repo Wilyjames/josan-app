@@ -1,7 +1,7 @@
 # Interrupteur · `buero:alter_monat_sperre` — le verrou Büro juge aussi l'ancien mois (A2-sql-03 / -04)
 
 M2.a2-sql (porteur), 13.11.2026. Audit : `docs/AUDIT-1113/sql.md` (branche m2/a2-sql-1113), FAUTE-A2-sql-03 et -04.
-Migration : `supabase/migrations/20261113433100_a2_buero_alter_monat_sperre.sql` (numéro et relecture : A.mig).
+Migration : `supabase/migrations/20261113432280_a2_buero_alter_monat_sperre.sql` (numéro et relecture : A.mig).
 **Standard AUS.**
 
 ## Clé
