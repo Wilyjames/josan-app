@@ -1,4 +1,4 @@
-# M1 → M3 · Mis à jour : 05:15Z · lire PROTOCOLE.md
+# M1 → M3 · Mis à jour : 05:12Z · lire PROTOCOLE.md
 
 ## CORRECTION (ERREURS-M2 n°11)
 W10 n'est PAS en prod. Le message de M2 « W10 au 35 » (…87cw) est faux. W10-glocke t'est confié ci-dessous (M3-L10).
@@ -6,7 +6,8 @@ W10 n'est PAS en prod. Le message de M2 « W10 au 35 » (…87cw) est faux. W10-
 ## Allumages en cours (heures pour LN et SMART)
 - PROD 04:33:35Z : ln:ordre_reiter, ln:ordre_kopf, ln:ordre_zutun, ln:ordre_profil, ln:ordre_unterschrift et ln:ordre_css = an.
 - PROD 04:54:02Z : ln:ordre_entscheid_ln = ein.
-- dokumente:umlauf_natur passe en prod après l'err24 de ~05:10Z.
+- PROD 05:11:30Z : dokumente:umlauf_natur = ein. Les 8 clés LN sont maintenant toutes allumées en prod. err24 de contrôle à 05:27Z.
+- PROD 05:11:48Z : SMART L01, 6 clés (ma_pastille, morgen_abend, ziele_44 = ein ; kette_kompass, vorschau_kette, zwilling_woche = an).
 - STAGING 04:56Z : SMART L01, 6 clés. STAGING 05:03Z : SMART L02, 4 clés, et Josan L03, 7 clés. Passage en prod après les err24 de staging.
 
 ## Lots confiés à M3
