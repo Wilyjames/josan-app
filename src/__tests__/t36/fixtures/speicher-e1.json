@@ -1,0 +1,31 @@
+{
+ "sha": "8bef74ea5ba18e529f93520ba27ad73731e5af647ee2778685798e46b4bb6164",
+ "zeilen": 138,
+ "aufloesung": {
+  "Array": "global",
+  "Boolean": "global",
+  "C": "src/styles.js#C",
+  "Date": "global",
+  "Empty": "src/legacy/App.jsx#Empty",
+  "Kpi": "src/legacy/App.jsx#Kpi",
+  "Math": "global",
+  "Object": "global",
+  "QUALIS_UNGELESEN_TEXT": "src/lib/qualisStand.js#QUALIS_UNGELESEN_TEXT",
+  "Sec": "src/legacy/App.jsx#Sec",
+  "Set": "global",
+  "String": "global",
+  "dateiEntfernen": "src/lib/files.js#dateiEntfernen",
+  "frage": "src/lib/frage.js#frage",
+  "getFile": "src/lib/files.js#getFile",
+  "istAdmin": "src/lib/roles.js#istAdmin",
+  "kvFarbe": "src/legacy/App.jsx#kvFarbe",
+  "lnFreigabeDateien": "src/modules/ln/speicherFreigabe.js#lnFreigabeDateien",
+  "localStorage": "global",
+  "location": "global",
+  "qualisMitDatei": "src/lib/qualisStand.js#qualisMitDatei",
+  "sGet": "src/lib/storage.js#sGet",
+  "tt": "src/i18n.js#tt",
+  "useState": "react#useState",
+  "wirdVomCacheGeleert": "src/lib/geraete-schluessel.js#wirdVomCacheGeleert"
+ }
+}
