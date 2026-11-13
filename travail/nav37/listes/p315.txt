@@ -1,0 +1,1 @@
+src/__tests__/allumage-37-rendu/dokumente-315-rendu-browser.test.js
