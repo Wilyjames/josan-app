@@ -48,7 +48,7 @@ async function saeen(db) {
   await db.exec("set session_replication_role = replica");   // FK et gardes des tables sautées : seule la colonne compte ici
   await q("create table if not exists public.arbeitsunfaelle (id uuid primary key default gen_random_uuid(), foto_datei text)");
   await q("alter table public.arbeitsunfaelle add column if not exists foto_datei text");
-  await q("insert into public.arbeitsunfaelle (foto_datei) values ($1)", [F.spalte]);
+  await q("insert into public.arbeitsunfaelle (id, profil, ma_id, unfall_am, baustelle, hergang, koerperteil, erste_hilfe, arbeitsunfaehig, foto_datei) values (gen_random_uuid(), gen_random_uuid(), 'm-banc', now(), 'B', 'H', 'K', false, false, $1)", [F.spalte]);   // train 38 : la vraie table T01 (432240) est dans le monde ; ligne complète, même fait vérifié (foto_datei référencée)
   await q("insert into public.dateien_kv_eintraege (quelle, teil, eintrag_id, daten) values ('state:dateien_status', '', 'e-1', $1)", [JSON.stringify({ id: "e-1", fileId: F.kv4 })]);
   await q("insert into public.kv_zeilen (schluessel, teil, eintrag_id, domaene, daten) values ('state:kosten-x', '', 'z-1', 'rest', $1)", [JSON.stringify({ fileId: F.kvzeile })]);
   await q("insert into public.dispo_profile (email, daten) values ('eigen@df.test', $1)", [JSON.stringify({ bild: F.eigen })]);
