@@ -81,7 +81,7 @@ describe("② le choix en deux options", () => {
     expect(ok).toContain("a.jpg");
     expect(ok.split("a.jpg").length - 1).toBe(1);
     expect(ok).toMatch(/<label class="btn-ghost"[^>]*>📷/);
-    expect(ok).toMatch(/type="file"[^>]*style="position:absolute;width:1px;height:1px;opacity:0/);
+    expect(ok).toMatch(/type="file"[^>]*style="position:absolute;inset:0;opacity:0/);
     expect(ok).not.toMatch(/placeholder="z\. B\. Container, Baustelle, Fahrzeug"/);
   });
 });

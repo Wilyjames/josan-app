@@ -30,16 +30,16 @@ export default function AusgabeArtWahl({ artikelName = "", menge = 0, einheit = 
       </>) : (<>
         <div className="kf-lt-akt" style={{ flexWrap: "wrap", gap: 8, marginTop: 6 }}>
           {/* nav37 13.11 : champ pleine largeur (le texte d'aide ne se coupe plus à 390) ; l'exemple complet est dit dessous. */}
-          <label className="lbl" style={{ flex: "1 1 240px", minWidth: 0 }}>{tt("Ablageort")} *
+          <label className="lbl" style={{ flex: "1 1 240px" }}>{tt("Ablageort")} *
             <input className="inp" style={{ width: "100%", boxSizing: "border-box" }} data-anker="material-ausgabe-ablageort" value={ort} maxLength={ORT_MAX}
               placeholder={tt("z. B. Container")} onChange={(e) => onOrt && onOrt(e.target.value)} />
             <span className="fns">{tt("z. B. Container, Baustelle, Fahrzeug")}</span></label>
           {/* nav37 13.11 : plus de contrôle natif gris (« Choose File ») — un bouton de l'app ; le nom du fichier n'est dit qu'une fois. */}
-          <div className="lbl" style={{ flex: "1 1 240px", minWidth: 0 }}>{tt("Foto des Ablageorts")} *
+          <div className="lbl" style={{ flex: "1 1 240px" }}>{tt("Foto des Ablageorts")} *
             <label className="btn-ghost" style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: 6, cursor: "pointer", alignSelf: "flex-start" }}>
               📷 {tt(fotoName ? "Anderes Foto wählen" : "Foto aufnehmen oder wählen")}
               <input data-anker="material-ausgabe-ablagefoto" type="file" accept="image/*" capture="environment"
-                style={{ position: "absolute", width: 1, height: 1, opacity: 0, overflow: "hidden", pointerEvents: "none" }}
+                style={{ position: "absolute", inset: 0, opacity: 0, overflow: "hidden", pointerEvents: "none" }}
                 onChange={(e) => onFoto && onFoto((e.target.files && e.target.files[0]) || null)} /></label>
             <span className="fns" data-anker="material-ausgabe-ablagefoto-name">{fotoName ? "📎 " + fotoName : tt("Noch kein Foto")}</span></div>
         </div>
