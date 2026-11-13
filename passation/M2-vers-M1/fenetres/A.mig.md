@@ -1,11 +1,13 @@
 # FICHE DE FENÊTRE : A.mig — réécrite à CHAQUE battement ; la dernière version fait foi
-- Mise à jour : 13.11 07:26Z — fenêtre RECRÉÉE dans le compte M1 (relève …cufy lue à 04:50Z). Coordinateur = M1.
+- Mise à jour : 13.11 07:38Z — fenêtre RECRÉÉE dans le compte M1 (relève …cufy lue à 04:50Z). Coordinateur = M1.
 - Rôle : je relis les migrations, j'écris les sondes AVANT/APRÈS et les diags, je fixe l'ordre de pose (FILE-<train>) et j'attribue les numéros (travail/NUMEROS.md). Je ne pose JAMAIS de migration : seul M1 pose. Je ne lis pas la prod en SQL.
 - Branche : a/mig-1111 @1ded608e5e (vérifié par ls-remote). Aucun commit local non poussé.
 - Bus : coord/bus-1111, adresse A.mig. Commits : git -c user.name=A.mig -c user.email=m2@bus, sans Co-Authored-By ni Claude-Session.
 - Base : prod = train 36 @ee18deeb2c.
 
 ## FAIT (preuves)
+- 07:37Z : FILE-37 v6 @905187c51c (FILE a85c84af, sondes 4b5a24aa) : 432360 v2 cf3f9976 remplace v1 ; 149/0 avant et après, GARDES 18/18, rejeu ×2 0 (6536 lignes) ; RENDU chef-37 (…frsq). gen6.py.
+- 07:36Z : 432360 v2 OUI (…g80y) : lohnsatz an seul = comportement c36 (v1 cachait l'Austritt dès la pose). 432410 NON (…r0up) : attacl de fahrzeuge garde 16 droits de colonne après AN→retour ; correctif = revoke select table avant grant au retour.
 - 07:25Z : 432350 (ba-24 @6458671bc8, d9b96aa4) OUI technique (pré-relecture, pas encore demandée) : pose ×2, greffes ×1, ACL inchangées ; dispo.projektor en AUS sans effet (kv_zeilen_setzen exige not lesbar).
 - 07:20Z : koepfe P1 @fd013a7799 OUI (432390 af6f5f93, 432400 a95b8a60) (…cszw) : pose ×2, ①②③ = 431390, ④ = 431420 + branche EIN. Battement 06:53Z parti à 07:17Z : 2 acks en retard.
 - a2-sql : base = 432280/432290 seulement ; 9/11 fichiers déjà sur m2/a2-sql-mineurs-1113, demande de relecture quand le lot sera complet. 432210 : absent de s-wagons37a @588f00b69f (seuls 429860/429900/429950).
@@ -82,12 +84,12 @@ RETIRÉS (ne pas réutiliser) : 418450 (→ 432320), 418480 (→ 432330), 402170
 RÈGLE DES NUMÉROS : les nouveaux numéros du 37 sont au-dessus de 432110. 431430 et 431440 restent valables, car la pose hors ordre est acceptée (le coordinateur pose à la main, dans l'ordre de la FILE). Une base reconstruite rejoue en ordre numérique : deux migrations hors ordre ne doivent toucher AUCUN objet commun, sinon un banc doit prouver qu'elles commutent.
 
 ## EN COURS
-- FILE-37 v5 envoyée. Prêts pour v6 (à inscrire par chef-37) : R2 432380, koepfe 432390/432400, 432350. J'attends : WAGONS.md, 432210, 431430, a3-sql 432410 (branche vide), a2-sql 11 fichiers, T18, banc s-paie-09.
+- FILE-37 v6 envoyée. Prêts pour v7 (à inscrire) : R2 432380, koepfe 432390/432400, 432350. J'attends : 432410 corrigé, WAGONS.md fixé, 432210, 431430, a2-sql 11 fichiers, T18, banc s-paie-09.
 
 ## PROCHAINE ÉTAPE EXACTE
 0. Si la session est neuve : remonter la base c36 (<scratch>/build-c36.sh ; recette bus travail/a-mig/base-a36/LISEZMOI.md, SANS 030100/109000/420400/421500), puis c37s = c36 + privilèges par défaut simulés + les 34 fichiers de FILE-37 v5.
 1. Relire dès l'arrivée : 432210 (s-wagons37a) ; 431430 (s-wagons37b) ; 432350 (ba-24) ; koepfe 432390/432400 (M3.team37, 432400 doit partir du corps 431420) ; a3-sql 432410 (ACL fahrzeuge AUS = inchangée, AN→retour = identique) ; a2-sql 432420–432520.
-2. Quand la liste est fixée ou qu'un fichier change : régénérer FILE-37 v6 + sondes-37 v6 (outils/gen-sondes-37.py ; fichiers dans <scratch>/f37 ; vérifier sonde sur a36 = GARDES vraies + AVANT 0 écart, et sur t37s = APRÈS 0 écart). Pousser sur a/mig-1111, RENDU à M2.chef-37 et M1.
+2. Quand la liste est fixée ou qu'un fichier change : régénérer FILE-37 v7 + sondes-37 v7 (gen6.py → v7) (outils/gen-sondes-37.py ; fichiers dans <scratch>/f37 ; vérifier sonde sur a36 = GARDES vraies + AVANT 0 écart, et sur t37s = APRÈS 0 écart). Pousser sur a/mig-1111, RENDU à M2.chef-37 et M1.
 3. Suivre les réponses : M1 sur T18 ; s-lib37 condition ③.
 
 ## ATTENTES
