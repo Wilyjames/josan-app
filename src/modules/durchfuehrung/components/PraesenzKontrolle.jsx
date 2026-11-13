@@ -316,7 +316,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
     // parce que ces deux faits n'ont pas de repository — la trace non plus
     // n'existait pas.
     const k = await korrekturKontext({ schichtDatum: gruppenDatum(g), rolle: drole, notiz: grund });
-    if (k && !k.erlaubt) { toast && toast(k.fehler.join(" · "), "err"); return false; }
+    if (k && !k.erlaubt) { toast && toast(k.fehler.join(" · "), "err"); return false; } { const f = typeof was.pruefen === "function" ? was.pruefen(grund) : null; if (f) { toast && toast(tt(f), "warn"); return false; } }   // FAUTE-A2-partiels-23 (13.11) : un refus après la phrase ne laisse pas de trace
     // ============================================================
     //  05.09.2026 · KONF2, 2ᵉ passe · S05 — LE JOURNAL DISAIT « abwesend »
     //  TOUT NU, À LA MINUTE OÙ L'ÉCRAN DISAIT « abwesend · Krank (AU) ».
@@ -489,6 +489,9 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
             }
             // Une case videe ne se confirme pas : elle rend la valeur d'avant.
             if (roh === "") { if (el) el.value = alt; return; } if (wert === normierteIstZeit(alt)) { if (el) el.value = wert; return; } /* REV-DF-1111 F04 ② : « 7:00 » sur « 07:00 » se réaffiche normalisé · MOD-DF-1111 ⑤ : sortir du champ SANS changer l'heure n'est pas une saisie — rien ne s'écrit, et une Ist-Zeit « offen » n'est pas libérée pour la paie par un simple passage du curseur */ let frei = true;
+            // La carte relue, et non la capture du rendu (S119-4) ; REV-DF-1111 P012-2 / P092-2 : Beginn = Ende refusé, > 14 h demandé (mêmes gardes que la Zeiterfassung, `istDauerPruefung`). · FAUTE-A2-partiels-23 (13.11) : AVANT la porte du mois clos — une durée refusée ne laisse plus de « korrektur_* » fantôme au Verlauf
+            { const b0 = istRef.current || ist || {}; const pr = istDauerPruefung(feld === "von" ? wert : (b0[pk] && b0[pk].von) || (p.real && p.real.von) || "", feld === "bis" ? wert : (b0[pk] && b0[pk].bis) || (p.real && p.real.bis) || "");
+              if (pr.fehler) { if (el) el.value = alt; toast && toast(tt(pr.fehler), "warn"); return; } if (pr.rueckfrage && !await frage({ titel: tt("Ist-Zeit prüfen"), text: tt(pr.rueckfrage), okLabel: tt("So speichern"), gefahr: false })) { if (el) el.value = alt; return; } }
             if (wert !== String(alt || "")
               && !(frei = await korrekturFreigabe(g, { feld: "ist_" + feld, person: p.name,
                 text: tt(feld === "von" ? "Ist von" : "Ist bis"),
@@ -496,9 +499,6 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
               if (el) el.value = alt;
               return;
             }
-            // La carte relue, et non la capture du rendu (S119-4) ; REV-DF-1111 P012-2 / P092-2 : Beginn = Ende refusé, > 14 h demandé (mêmes gardes que la Zeiterfassung, `istDauerPruefung`).
-            { const b0 = istRef.current || ist || {}; const pr = istDauerPruefung(feld === "von" ? wert : (b0[pk] && b0[pk].von) || (p.real && p.real.von) || "", feld === "bis" ? wert : (b0[pk] && b0[pk].bis) || (p.real && p.real.bis) || "");
-              if (pr.fehler) { if (el) el.value = alt; toast && toast(tt(pr.fehler), "warn"); return; } if (pr.rueckfrage && !await frage({ titel: tt("Ist-Zeit prüfen"), text: tt(pr.rueckfrage), okLabel: tt("So speichern"), gefahr: false })) { if (el) el.value = alt; return; } }
             const jetzt = istRef.current || ist || {};
             const nv = feld === "von" ? wert : (jetzt[pk] && jetzt[pk].von) || (p.real && p.real.von) || "";
             const nb = feld === "bis" ? wert : (jetzt[pk] && jetzt[pk].bis) || (p.real && p.real.bis) || "";
@@ -583,7 +583,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
               // Mois CLOS : `grund` est encore vide à cette ligne, et la seule
               // phrase qui existe est celle que la porte est en train de
               // demander. L'APRÈS du journal se compose donc AVEC elle.
-              nachher: (phrase) => praesenzWortlaut(s, grund || phrase) });
+              nachher: (phrase) => praesenzWortlaut(s, grund || phrase), pruefen: (phrase) => praesenzGrundFehler(s, grund || phrase) });   // FAUTE-A2-partiels-23 : la règle juge le motif AVANT la trace
             if (!frei) return;
             // Le mois clos exige SA phrase : elle devient le motif du dossier.
             if (zuMon && typeof frei === "string") grund = frei;
