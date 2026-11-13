@@ -16,7 +16,7 @@ Légende du « manque » : rep = reprise sur la tête du 38/39 ; mig = OUI/numé
 ## Une ligne par item
 | # | item | tête (fetch 19:33Z) | porteur | manque | vague |
 |---|---|---|---|---|---|
-| D1 | lohn-mineurs | origin/coord/lohn-mineurs (15 commits absents du 38) | M3.paieA39 (mesure de M4.r-paie-39 …5k0l transmise) | clé AUS lohn:mineurs_0711 ; jetons App.jsx (5 lignes remplacées) + src/lib (vertrag/lohn/geld/kvEigen, insertions → M4 + s-lib37) ; mig L-D7 (ex-155100) sous AUS, G40 ne couvre qu'en partie ; « ex-190100 » introuvable ; 4b, nav | V2 |
+| D1 | lohn-mineurs | origin/coord/lohn-mineurs (15 commits absents du 38) | M3.paieA39 ; sous-lot L-D7 v2 (433000) → M4.r-paie-39 (…iq22) | clé AUS lohn:mineurs_0711 ; jetons App.jsx (5 lignes remplacées) + src/lib (vertrag/lohn/geld/kvEigen, insertions → M4 + s-lib37) ; mig L-D7 (ex-155100) sous AUS, G40 ne couvre qu'en partie ; « ex-190100 » introuvable ; 4b, nav | V2 |
 | D2 | restes paie L-M17, L-M7/L-M12, L-B2 | DÉJÀ EN PROD (trains 24/25) ; banc témoin m3/d2-temoin-39-1113 @f9f40c20b9 (7/7, mutant L-B2 rouge) | M3.paieB39 (…dkvm) | monte le banc seul ; E6 (L-M5) reste ouvert chez M4 | V1 |
 | D3 | R3 koord / T1 (droit MAJEUR) | m2/s-koord-d3-39-1113 @5b5c6d0fff (base 38) | M2.s-droits37 (…3n1t) | 1 migration 20261113432920 (A.mig vyqf) sous AUS koordination:aufgaben_garde, fiche + qui perd quoi ; 22/22 ciblés ; 4 bis 1885 en cours (271 nav chez nav37b) ; relecture SQL A.mig | V3 |
 | D4 | rueckzahlung-garde | origin/coord/rueckzahlung-garde (54d382bcd) | M2.a2-droits | client kraftstoff/repository.js:~2760 + mig neuve (ex-201000), 4b | V3 |
@@ -28,10 +28,10 @@ Légende du « manque » : rep = reprise sur la tête du 38/39 ; mig = OUI/numé
 | D10 | MaStundenV5 + MJ-D1/D3 | COUVERT par MA-DESIGN-2 (8606ce0923, en prod) ; banc de couverture m1/d10-stunden-v5-1113 @0a613eb054 (MJ-D3 min 6,26:1) | M1.a3-sql (…wy2j) | 4 bis 1085 en cours (906 + 179 nav chez nav37b) ; monte le banc seul | V1 |
 | D11 | mineurs acceptés | m2/d11-39-1113 @17bd42136e (base 38 @08b744651f) | M2.chef-37 | 7 reprises montées (m-l, faul n-2, K2 ⑥, ANC1 m-4, m-k, ln-ml1 anonymisé, ANC1 delta 3) ; bancs touchés 223/223, 0 sortante ; 4 bis à la tête du 39 ; css m2 au jeton App.jsx ; ZF-m1/2/3/5 en V2 | V1 (ZF : V2) |
 | D12 | rouges-charge 3/4 | m2/charge-rouges-1112 (train 35) | ba-24 au gel du 38 | vérification seulement | — |
-| D13 | décisions Lohn A–G | origin/m2/lohn-entscheide-1111 @f430fb0cae | M4.r-paie-39 (repris à app37, …m8bx) | rep, 4b, nav, 7 clés lohn:entscheide_1111_* ÉTEINTES | V2 |
-| D14 | l-audit-lohn 1/2/3 | origin/a/l-audit-lohn-1111 @bdba06a317, -2-1111 @22c04da55e, -3-1111 @1128782475 | M4.r-paie-39 (repris à app37) | rep, 4b, nav | V2 |
+| D13 | décisions Lohn A–G | origin/m2/lohn-entscheide-1111 @f430fb0cae | M3.app37 (ordre M4 20:05Z) | rep, 4b, nav, 7 clés lohn:entscheide_1111_* ÉTEINTES | V2 |
+| D14 | l-audit-lohn 1/2/3 | origin/a/l-audit-lohn-1111 @bdba06a317, -2-1111 @22c04da55e, -3-1111 @1128782475 | M4.r-paie-39 | rep, 4b, nav | V2 |
 | D15 | reste s-lohn04 / ba-03 (lot 1 420700/431250/431260, paie, É1, fzteam2, lohn-04, Q6, ba-03/03b ; paie 3 si absente du 38) | m2/s-lohn04-1113 @73b8e70f30, m2/s-lohn04-paie-1113 @60fd119355, m3/paie-rouges-38-1113 @9a72ad28b3, a/ba11-e1-1111 @f64f2b9738, a/u-app3-fzteam2-1112 @e88cab1776, a/chef-uniques-q6-app-1112 @b75dc72b6c, m1/ba-03-paie-1111 @b1283eea7a | M3.app37 | mig neuves (lot 1), jetons src/lib (echtzeitKarte.js, woche.js si pas au 38), 4b, nav | V2 |
-| D21 | a2-partiels-mineures ; A2-ma-19 | a2-partiels @12a982274a = DOUBLON (fautes 12–36 déjà au 38 par a2-durch, s-noms37 …pmhk) ; A2-ma-19 : m1/a2-ma-fix-1113 @249807b4bc | M1.a2-ma (+ aide s-noms37 pour le 4 bis) | A2-ma-19 : clé zeiten:ist_offen_bis_antwort, épingles OUI M4 19:14Z, jeton App.jsx (602abfe0b0, 18ae677274), 4b | V1 |
+| D21 | a2-partiels-mineures ; A2-ma-19 | a2-partiels @12a982274a = DOUBLON (fautes 12–36 déjà au 38 par a2-durch, s-noms37 …pmhk) ; A2-ma-19 : m1/a2-ma-fix-1113 @249807b4bc | M1.a2-ma (+ aide s-noms37 pour le 4 bis) 
 | D22 | T05 | m1/ba-21-T05-37-1113 @2fc7d0d5d7 | M1.ba-21 | jeton App.jsx, 4b, nav ; T10 (@15b3c7ea53) seulement s'il n'est pas au 38 | V1 |
 | D23 | ba-05 w2 (K-01, R-02) | m3/ba05-w2-38-1113 @691d7122d9 (0 migration) | M3.rech | 4b + nav au 39 ; ba-05-material (418400/410/420, @371e5ebe) À PART → M2.a2-droits (…dbgf), numéros neufs A.mig | V1 (w2) / V3 (material) |
 | D24 | lot j ; T01 hors ligne | lot j : m2/lot-j-39-1113 (s-noms37, JETON App.jsx) ; T01 : m3/t01-warteschlange-38-1113 @3023b2b2ae (FAUTE-ARBEITSUNFALL-01 GARDÉE : pas de photo ; seule la file hors ligne ajoutée) | s-noms37 ; M3.rech | lot j : jeton, 4b, nav ; T01 : 4b, nav | V1 |
@@ -82,3 +82,4 @@ Autres rattrapages M3 (…b4he) : T40 étape 5 (M3.t40e5, m3/t40-e5-39-1113, jet
 File du jeton App.jsx du 39 (mise à jour) : lot j → A2-ma-19 → css m2 → T05 → D5 → design-stamm5-refus → T36 W3.
 
 - 19:58Z : M5 (autre compte) arrive comme adjoint de M4 pour le suivi du 39 (adresse bus M5).
+- A2-ma-19 + FG du jour + brouillon Team : m1/a2-ma-fix-1113 @83b62c0d26 (tous AUS) → 39 sans rien refaire (M4 …9gs3, a2-ma …7vdf) ; 4 bis par s-noms37, nav par nav37 (~21:45Z) ; App.jsx rang 2.
