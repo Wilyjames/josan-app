@@ -1,11 +1,12 @@
 # FICHE DE FENÊTRE : A.mig — réécrite à CHAQUE battement ; la dernière version fait foi
-- Mise à jour : 13.11 10:17Z — fenêtre RECRÉÉE dans le compte M1 (relève …cufy lue à 04:50Z). Coordinateur = M1.
+- Mise à jour : 13.11 10:33Z — fenêtre RECRÉÉE dans le compte M1 (relève …cufy lue à 04:50Z). Coordinateur = M1.
 - Rôle : je relis les migrations, j'écris les sondes AVANT/APRÈS et les diags, je fixe l'ordre de pose (FILE-<train>) et j'attribue les numéros (travail/NUMEROS.md). Je ne pose JAMAIS de migration : seul M1 pose. Je ne lis pas la prod en SQL.
-- Branche : a/mig-1111 @4d681cebed. Aucun commit local non poussé.
+- Branche : a/mig-1111 @b74876f441. Aucun commit local non poussé.
 - Bus : coord/bus-1111, adresse A.mig. Commits : git -c user.name=A.mig -c user.email=m2@bus, sans Co-Authored-By ni Claude-Session.
 - Base : prod = train 36 @ee18deeb2c.
 
 ## FAIT (preuves)
+- 10:33Z : M1 10:26Z : reste ouverte. 432560 (a3-sql, PT409) OUI (44a27667 @f5ee3d7c8b) : corps = ancien sauf 40001→PT409, ACL idem ; 420800 (38) même corps 706a199b. FILE-37 v9 (25) @b74876f441 (FILE 7058f422, sondes 656100f1) : c36 GARDES 15/15 AVANT 115/0 ; c37v9 APRÈS 115/0, REGISTRE 25. RENDU a3-sql …48r9, chef-37 …j2p2, M1 …2k3c.
 - 10:17Z : LIBRE écrit à M1 (session_013TyqLHozqyXkeNGTp3vdvP). RENDU v8 acké par M1 (…9w5v) ; chef-37 silencieux depuis ~08:55Z. Tête 37 46d2722ffe = v8. Plus rien d'ouvert.
 - 09:56Z : RÈGLES M1 09:50Z/09:51Z : alerte compte (rapports 3 lignes, pas de rejeu de confort, LIBRE + ID de session sans tâche, pas de suite entière avant la prod du 37) ; E8 : `date -u` avant toute heure. Repli modèle 1 tour (Opus 4.8 ~09:47Z) signalé à M1 (…et1b).
 - 09:49Z : 432530 OUI CONFIRMÉ sur md5 592c14a6 @c35045cfbb (bkvs acké). 4 bis = NOTICE au lieu d'EXCEPTION quand repli/v_u absents (monde de banc sans S1), seul changement vs 62f4cbe8 ; vérifié sur c37v8 (0 CR, rejouable, greffe 1×, NOTICE sans erreur, anon 0). → s-maplan37 …vu9l, ba-24 …1wds, M1 …52jo. 432540 : ba-24 a confirmé la réception (…q9kl acké).
