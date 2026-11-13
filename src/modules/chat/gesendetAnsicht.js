@@ -33,6 +33,14 @@ export function urlaubArbeitstage(von, bis, sd = null) {
   return n;
 }
 const datum = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? `${m[3]}.${m[2]}.` : ""; };
+// AUDIT2-1113 A2-ma-13 : « gesendet am » = le jour de BERLIN de l'instant d'envoi (erstellt est un ISO UTC : 00:40 Berlin le 13.11
+// = 23:40Z le 12.11). Une date seule (« 2026-11-13 ») reste telle quelle.
+const sendeTag = (iso) => {
+  const t = String(iso || "");
+  if (!/T\d{2}:\d{2}/.test(t)) return datum(t);
+  const d = new Date(t); if (isNaN(d.getTime())) return datum(t);
+  return datum(d.toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" }));
+};
 
 export function gesendetKarte(a, sd = null) {
   const { st, res, mitte } = schritt(a.status);
@@ -52,7 +60,7 @@ export function gesendetKarte(a, sd = null) {
     // Urlaub/Krank/Sonstige/Gespräch : entscheidGrund, posé par abwesenheitTor.entscheiden — FIX-TEAM 09.11, défaut APRÈS-A).
     // Jamais `grund` : pour Sonstige il porte au dépôt le texte du MA, qui se lirait comme un motif.
     grund: res === statusWort("abgelehnt") || norm(a.status) === "rueckfrage" ? (String(a.bearbeitungNotiz || a.kollegeGrund || a.entscheidGrund || "").trim() || null) : null,
-    am: datum(a.erstellt || a.ts),
+    am: sendeTag(a.erstellt || a.ts),
   };
 }
 

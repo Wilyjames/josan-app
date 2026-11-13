@@ -192,7 +192,7 @@ export function mitteilungsZeilen(list = [], jetzt = new Date()) {
   return (list || []).filter(Boolean).map((n, i) => {
     const stelle = hinweisStelle(n);
     return { id: "mi-" + (n.id != null ? n.id : i), nid: n.id != null ? n.id : null, titel: String(n.titel || "Mitteilung"), vorschau: String(n.text || ""),
-      zeit: zeitWort(n.erstellt_am || n.ts || null, jetzt), ungelesen: !n.gelesen_am, ziel: hinweisZiel(n), ...(stelle ? { stelle, ...ikonFelder(stelle, "") } : {}) };
+      zeit: zeitWort(n.erstellt_am || n.created_at || n.ts || null, jetzt), /* AUDIT2-1113 A2-ma-14 : les cloches de prod portent created_at */ ungelesen: !n.gelesen_am, ziel: hinweisZiel(n), ...(stelle ? { stelle, ...ikonFelder(stelle, "") } : {}) };
   });
 }
 
