@@ -51,7 +51,7 @@
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js"; import { offenerVorschussGleicherTag } from "./vorschussTag.js";   // AUDIT2-1113 A2-ma-03 (ligne 51 : la l.54 est prêtée au T06 du 37)
 import { torWache } from "../../lib/torwache.js"; import { logEreignis } from "../../lib/verlauf.js"; import { namensSchluessel } from "../../lib/format.js";   // audit ba-16 MA-05
 import { abwesenheitUeberschneidung, abwesenheitDatumFehler, abwesenheitUnentschieden } from "./logic.js";
-import { ueberschneidungVerdikt } from "../antraege/logic.js";
+import { ueberschneidungVerdikt } from "../antraege/logic.js"; import { aenderungAn, aenderungFehler, entscheidFehler } from "./aenderung.js"; import { aenderungSpur } from "./aenderungSpur.js";   // T06 (12.11) : imports sur cette ligne, la porte et ses numéros de ligne ne bougent pas
 /** AUDIT FONCTIONS 09.11 ② : la demande n'existe plus sur l'état frais — le geste ne passe pas, et il le DIT. */
 export const ANTRAG_FEHLT_MELDUNG = "Antrag nicht mehr vorhanden — er wurde inzwischen geändert oder entfernt. Nichts wurde entschieden ; bitte die Liste neu laden."; export const ANTRAG_UEBERHOLT_MELDUNG = "Dieser Antrag wurde inzwischen auf einem anderen Gerät entschieden — nichts wurde geändert ; bitte die Liste neu laden.";   // P025-F7
 
@@ -315,3 +315,121 @@ export const abwesenheitTor = seriellesRepository(ABWESENHEIT_KEY, kv,
   // de profil Dispo : la garde se tait pour lui (il depose un Antrag).
   wache: torWache("abwesenheit"),
 });
+
+// ============================================================
+//  12.11.2026 · T06 (M1.ba-02) — URLAUB ACCORDÉ : RACCOURCIR OU ANNULER.
+//  Deux portes de plus sur la MÊME clé et la MÊME file d'écriture
+//  (`sSeriell(ABWESENHEIT_KEY)`, comme `abwesenheitTor`), posées ICI, en fin
+//  de fichier : les portes d'avant, leurs lignes et leurs traces ne bougent pas.
+//  Derrière read_from["abwesenheit:aenderung_nach_genehmigung"] (STANDARD AUS).
+//  @rueckweg aenderungEntscheiden — une demande d'Änderung se clôt par la
+//  décision du bureau (angenommen / abgelehnt avec motif), sur la même ligne ;
+//  rien ne s'efface.
+// ============================================================
+// T06 (12.11, train 36) : les deux aides ci-dessous sont posées AVANT la façade, pas après :
+// le balayage n158 ⑦ coupe le corps de la DERNIÈRE méthode à la fin du fichier, et y
+// voyait le sSet( de aenderungSchreiben (« écriture muette aenderungEntscheiden ») alors
+// que la porte trace (aenderungSpur → logEreignis). Fonctions hissées : rien ne change à l'exécution.
+/** T06 — le jour de Berlin (AAAA-MM-JJ), celui que juge aussi le serveur. */
+function berlinHeute() {
+  return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date());
+}
+
+/** T06 — L'ÉCRIVAIN DE L'ÄNDERUNG, UNE LIGNE À LA FOIS (modèle `zeilenSchreiber`) :
+ *  relit l'état frais et ne remplace QUE cette ligne, et seulement si elle est
+ *  encore celle que la porte a lue (statut, dates, demande) — une décision
+ *  posée entre-temps n'est jamais écrasée. Il vit ICI, dans le fichier de la porte. */
+async function aenderungSchreiben(zeile, gelesen) {
+  const l = await frischeListe();
+  const frisch = l.find((x) => x && x.id === zeile.id);
+  if (!frisch) return false;
+  const gleich = (x, y) => String(x.status || "") === String(y.status || "") && String(x.von || "") === String(y.von || "")
+    && String(x.bis || "") === String(y.bis || "") && JSON.stringify(x.aenderung || null) === JSON.stringify(y.aenderung || null);
+  if (!gleich(frisch, gelesen)) return false;
+  await sSet(ABWESENHEIT_KEY, l.map((x) => (x && x.id === zeile.id ? zeile : x)));
+  return true;
+}
+
+const aenderungKv = {
+  /**
+   * 12.11.2026 · T06 (M1.ba-02) — « ÄNDERUNG BEANTRAGEN » SUR UN URLAUB ACCORDÉ.
+   * Derrière `read_from["abwesenheit:aenderung_nach_genehmigung"] = "an"`
+   * (STANDARD AUS : la porte refuse et n'écrit rien). Le Mitarbeiter, sur SA
+   * ligne GENEHMIGT, pose seulement `aenderung` = { art: storno|kuerzen,
+   * von?, bis?, grund, am, status: "offen" } (le serveur l'admet par le geste
+   * (d) de la garde trg_15v, même interrupteur). Rien d'autre ne change : le
+   * congé reste accordé tant que le bureau n'a pas tranché.
+   * → { ok, aus, fehlt, fremd, fehler?, antrag, antraege }
+   */
+  async aenderungBeantragen({ id, wer, art, von = null, bis = null, grund, heute = null, jetzt = null, schalter = null } = {}) {
+    const frisch = await frischeListe();
+    const nein = (was) => ({ ok: false, aus: false, fehlt: false, fremd: false, ...was, antrag: null, antraege: frisch });
+    if (!aenderungAn(schalter)) return nein({ aus: true });
+    const a = frisch.find((x) => x && x.id === id) || null;
+    if (!a || a.deletedAt) return nein({ fehlt: true });
+    const ich = String(wer || "").trim().toLowerCase();
+    if (!ich || String(a.name || "").trim().toLowerCase() !== ich) return nein({ fremd: true });
+    const tag = heute || berlinHeute();
+    const fehler = aenderungFehler(a, { art, von, bis, grund }, tag);
+    if (fehler) return nein({ fehler });
+    const ae = { art, ...(art === "kuerzen" ? { von: String(von).slice(0, 10), bis: String(bis).slice(0, 10) } : {}),
+      grund: String(grund).trim(), am: jetzt || new Date().toISOString(), status: "offen" };
+    const zeile = { ...a, aenderung: ae };
+    const ok = await aenderungSchreiben(zeile, a);
+    if (ok) await aenderungSpur.beantragt({ akteur: String(wer).trim(),
+      vorher: a.status, nachher: a.status, grund: ae.grund,
+      ref: { antragId: a.id, typ: "Abwesenheit", name: a.name, von: a.von || null, bis: a.bis || null, art, neuVon: ae.von || null, neuBis: ae.bis || null } })
+      .catch((e) => console.warn("[abwesenheit] Verlauf", e));
+    return { ok, aus: false, fehlt: false, fremd: false, antrag: ok ? zeile : a, antraege: frisch.map((x) => (ok && x && x.id === id ? zeile : x)) };
+  },
+
+  /**
+   * T06 — LE BUREAU TRANCHE L'ÄNDERUNG. Même interrupteur.
+   *   `annehmen` faux : `grund` obligatoire ; la demande passe « abgelehnt »,
+   *     le congé reste tel quel.
+   *   `annehmen` vrai : les jours passés sont REJUGÉS au jour de la décision ;
+   *     storno → status « storniert » ; kuerzen → von/bis neufs (l'ancienne
+   *     période reste dans `aenderung.alt`). Le SOLDE suit par `wirkung`
+   *     (urlaubAenderungWirkung : urlaubStornieren puis urlaubVerbuchen),
+   *     que l'appelant passe — la porte n'écrit pas le compte elle-même.
+   * → { ok, aus, fehlt, keine, fehler?, antrag, antraege, wirkung? }
+   */
+  async aenderungEntscheiden({ id, annehmen, grund = "", akteur = null, heute = null, jetzt = null, schalter = null, wirkung = null } = {}) {
+    const frisch = await frischeListe();
+    const nein = (was) => ({ ok: false, aus: false, fehlt: false, keine: false, ...was, antrag: null, antraege: frisch });
+    if (!aenderungAn(schalter)) return nein({ aus: true });
+    const a = frisch.find((x) => x && x.id === id) || null;
+    if (!a || a.deletedAt) return nein({ fehlt: true });
+    const ae = a.aenderung;
+    if (!ae || ae.status !== "offen" || a.status !== "genehmigt") return nein({ keine: true });
+    const f0 = entscheidFehler({ annehmen, grund });
+    if (f0) return nein({ fehler: f0 });
+    const stempel = jetzt || new Date().toISOString();
+    const wer = String(akteur || "").trim() || null;
+    let zeile;
+    if (!annehmen) {
+      zeile = { ...a, aenderung: { ...ae, status: "abgelehnt", entscheidGrund: String(grund).trim(), entschiedenVon: wer, entschiedenAm: stempel } };
+    } else {
+      const f1 = aenderungFehler(a, ae, heute || berlinHeute());
+      if (f1) return nein({ fehler: f1 });
+      const fertig = { ...ae, status: "angenommen", alt: { von: a.von, bis: a.bis || a.von }, entschiedenVon: wer, entschiedenAm: stempel,
+        ...(String(grund || "").trim() ? { entscheidGrund: String(grund).trim() } : {}) };
+      zeile = ae.art === "storno"
+        ? { ...a, status: "storniert", grund: ae.grund, entschieden: stempel, aenderung: fertig }
+        : { ...a, von: ae.von, bis: ae.bis, aenderung: fertig };
+    }
+    const ok = await aenderungSchreiben(zeile, a);
+    let w = null;
+    if (ok && annehmen && typeof wirkung === "function") {
+      try { w = await wirkung(a, zeile); } catch (e) { console.warn("[abwesenheit] Änderung · Konto", e); w = { ok: false, fehler: e }; }
+    }
+    if (ok) await (annehmen ? aenderungSpur.angenommen : aenderungSpur.abgelehnt)({ akteur: wer,
+      vorher: a.status, nachher: zeile.status, grund: annehmen ? ae.grund : String(grund).trim(),
+      ref: { antragId: a.id, typ: "Abwesenheit", name: a.name, von: a.von || null, bis: a.bis || null, art: ae.art, neuVon: zeile.von || null, neuBis: zeile.bis || null } })
+      .catch((e) => console.warn("[abwesenheit] Verlauf", e));
+    return { ok, aus: false, fehlt: false, keine: false, antrag: ok ? zeile : a, antraege: frisch.map((x) => (ok && x && x.id === id ? zeile : x)), wirkung: w };
+  },
+
+};
+
+export const abwesenheitAenderungTor = seriellesRepository(ABWESENHEIT_KEY, aenderungKv, { wache: torWache("abwesenheit") });

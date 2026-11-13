@@ -212,9 +212,10 @@ ${unter(LAGE, ".lage-fristketten .sx-tun-li,.lage-radar>.lage-h,.lage-relais>.la
 .shell .josan-vorwarnung .jv-gruppe-kopf{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .shell .josan-vorwarnung .jv-text{font-size:15px;font-weight:650;line-height:1.35;color:var(--rfa-tinte)}
 .shell .josan-vorwarnung .jv-liste{list-style:none;margin:8px 0 0;padding:0}
-.shell .josan-vorwarnung .jv-zeile{display:flex;justify-content:space-between;gap:8px;padding:6px 0;font-size:13.5px;line-height:1.4;color:var(--rfa-leise);overflow-wrap:anywhere}
+.shell .josan-vorwarnung .jv-zeile{display:flex;justify-content:space-between;gap:8px;padding:6px 0;font-size:13.5px;line-height:1.4;color:var(--rfa-leise);overflow-wrap:break-word}
 .shell .josan-vorwarnung .jv-zeile+.jv-zeile{border-top:1px solid var(--rfa-weich)}
 .shell .josan-vorwarnung .jv-n{color:var(--rfa-tinte)}
+.shell .josan-vorwarnung .jv-namen{min-width:0;overflow-wrap:break-word}
 .shell .josan-vorwarnung .jv-mehr>summary{min-height:44px;display:flex;align-items:center;font-size:13.5px;font-weight:600;color:var(--rfa-tinte);cursor:pointer}
 .shell .josan-vorwarnung .jv-mehr>summary:focus-visible{outline:2px solid var(--rfa-gold);outline-offset:2px}
 .shell .josan-vorwarnung .jv-aktionen{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-top:10px}

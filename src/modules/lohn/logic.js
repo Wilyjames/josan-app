@@ -740,7 +740,7 @@ export function zuschlagNamen(sd, monat = null) {
  *
  *  @returns {Map<string, number>} nom → total retenu, en euros.
  */
-export function abzuegeJeMitarbeiter({ antraege = [], kraftstoff = [], monat } = {}) {
+export function abzuegeJeMitarbeiter({ antraege = [], kraftstoff = [], monat, fuhrpark = [] } = {}) {   // T07 : `fuhrpark` = décisions CONFIRMÉES par le Lohn (lohn/fuhrparkAbzug.js) ; vide par défaut et tant que fuhrpark:bussgeld_abzug est AUS
   const m = String(monat || "").slice(0, 7);
   const out = new Map();
   // 03.09.2026, rejeu des cas ecartes sans avoir ete joues (banc
@@ -862,6 +862,14 @@ export function abzuegeJeMitarbeiter({ antraege = [], kraftstoff = [], monat } =
     // « Tankbeleg-Differenz »… c'est le motif que la Kraftstoff a signé.
     const kgrund = String((l && l.grund) || "").trim();
     zu(l.maName, l.betrag, l.maId, kgrund ? `Kraftstoff · ${kgrund}` : "Kraftstoff");
+  }
+  // T07 — la même règle que le carburant : seule une décision « bestaetigt »
+  // du Lohn retient, dans le mois qu'elle nomme, avec le motif signé.
+  for (const l of fuhrpark || []) {
+    if (!l || l.status !== "bestaetigt") continue;
+    if (String(l.monat || "").slice(0, 7) !== m) continue;
+    const fgrund = String((l && l.grund) || "").trim();
+    zu(l.maName, l.betrag, l.maId, fgrund ? `Fuhrpark · ${fgrund}` : "Fuhrpark");
   }
   return out;
 }

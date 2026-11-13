@@ -41,7 +41,7 @@ import { korrekturPruefen } from "./abschluss.js";
 // la Baustelle et le motif restent des DONNEES entre elles. La cloche est
 // ECRITE une fois et relue longtemps : on traduit A L ECRITURE, comme
 // `verwaltung/repository.js` le fait pour ses cloches de documents.
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import { schalterAn } from "../../data/backendFlag.js";   // FAUTE-A2-partiels-08 (13.11) : interrupteur du cadenas (fin de fichier)
 import { DURCH_KEY, DURCH_QK, dwKey, DURCH_STATUS, grundLabel, ausfallGrundFehler,
   // 06.09.2026 · décision 38 — la règle de la Meldung du Sakra vit en logique
   // pure (motif reconduit, clic sans effet, état d'avant sous ses deux formes) :
@@ -293,7 +293,7 @@ const _durchfuehrungRepositoryRoh = {
     const unveraendert = vorherSt === status && (status === "offen"
       || ((vorherEintrag.grundId || "") === (status === "nicht_durchgefuehrt" ? grund : "")
         && (vorherEintrag.notiz || "") === (clean(notiz) || "")));
-    if (unveraendert) return vorherEintrag ? { ...vorherEintrag, unveraendert: true } : null;
+    if (unveraendert) return vorherEintrag ? { ...vorherEintrag, unveraendert: true } : null; if (cadenasAn() && await cadenasZu(tag, schichtKey)) throw new Error(CADENAS_FEHLER);   // FAUTE-A2-partiels-08 (13.11) : sous EIN, rien ne change sous une Kontrolle close (fin de fichier)
 
     if (status === "offen") {
       delete schichten[schichtKey]; // retour à « rien constaté »
@@ -570,13 +570,13 @@ const _durchfuehrungRepositoryRoh = {
     // ce que fait le SCÉNARIO 1B de `setzen`. Le repository est le point de
     // passage unique (S-072) : la règle ne peut pas dépendre du filtre de
     // l'écran (`machbareOffene`), qui n'est qu'un appelant parmi d'autres.
-    const gebucht = [];      // ce qui CHANGE — une décision, donc une trace
+    const gebucht = []; const geaendert = []; const gesehenGilt = masseGesehenAn();      /* FAUTE-A2-partiels-22 (13.11) */ // ce qui CHANGE — une décision, donc une trace
     const rueckgaengig = []; // les constats négatifs que ce geste dément
     for (const e of zuSetzen) {
       const k = dwKey(tag, e.name);
       const alt = neu[k] || { schichten: {} };
       const vorherEintrag = (alt.schichten || {})[e.schichtKey] || null;
-      const vorherSt = (vorherEintrag && vorherEintrag.st) || "offen"; if (vorherSt === "durchgefuehrt") continue;   // MOD-DF-1111 ⑥ : déjà « durchgeführt » — le geste de masse ne réécrit ni son auteur, ni son heure, ni son motif (famille n°465 : le rejeu ne réécrit pas le magasin)
+      const vorherSt = (vorherEintrag && vorherEintrag.st) || "offen"; if (vorherSt === "durchgefuehrt") continue; if (gesehenGilt && e.gesehen && vorherSt !== e.gesehen) { geaendert.push(e); continue; }   /* FAUTE-A2-partiels-22 : sous EIN, une ligne changée ailleurs depuis l'ouverture de la boîte ne s'écrase pas */   // MOD-DF-1111 ⑥ : déjà « durchgeführt » — le geste de masse ne réécrit ni son auteur, ni son heure, ni son motif (famille n°465 : le rejeu ne réécrit pas le magasin)
       const maIdEintrag = e.maId || (vorherEintrag && vorherEintrag.maId) || null;
       neu[k] = { ...alt, ts, schichten: { ...(alt.schichten || {}),
         [e.schichtKey]: { st: "durchgefuehrt", ts, akteur: akteur || "Einsatzplanung",
@@ -617,7 +617,7 @@ const _durchfuehrungRepositoryRoh = {
       await fahrerWiederDa(maId, tagIso(e.datum), { akteur });
     }
     invalidate();
-    return { anzahl: gebucht.length, uebersprungen };   // REV-DF-1111 R3 : depuis MOD-DF-1111 ⑥, un « durchgeführt » déjà posé n'est plus réécrit — il ne se compte plus
+    return { anzahl: gebucht.length, uebersprungen, ...(gesehenGilt ? { geaendert } : {}) };   /* FAUTE-A2-partiels-22 : `geaendert` sous EIN seulement */   // REV-DF-1111 R3 : depuis MOD-DF-1111 ⑥, un « durchgeführt » déjà posé n'est plus réécrit — il ne se compte plus
   },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
@@ -628,3 +628,39 @@ export const durchfuehrungRepository = seriellesRepository(DURCH_KEY, _durchfueh
   // 17.09.2026 — domaine `durchfuehrung`, celui que l'ecran demande deja.
   wache: torWache("durchfuehrung"),
 });
+
+// 13.11.2026 · FAUTE-A2-partiels-08 — LE CADENAS « Kontrolle abgeschlossen »
+// TIENT AUSSI À LA PORTE `setzen`. n°95 (PraesenzKontrolle.jsx) : « ce qui
+// disparaît, c'est la modification SILENCIEUSE sous un cadenas » ; la boîte de
+// clôture : « gesperrt … Ohne ausdrückliches Wiederöffnen ist dieser Schritt
+// endgültig ». Seul l'écran le tenait : ✓→✗ (la paie) se réécrivait dessous.
+// Interrupteur read_from["durchfuehrung.kontrolle_cadenas"] = "an"
+// (docs/schalter/durchfuehrung-kontrolle-cadenas.md). Absent = AUS : la porte
+// d'avant, mot pour mot. Le rejeu (no-op) reste permis. La clé se lit ici sans
+// importer kontrolle.js (qui importe ce fichier) : KONTROLLE_KEY, `${tag}|${bi}|${d}`.
+// Hors de ce correctif : le geste de masse `alleDurchgefuehrt` (dit au RENDU).
+// Écrit en fin de fichier : ses numéros de ligne sont cités ailleurs.
+export const KONTROLLE_CADENAS_SCHALTER = "durchfuehrung.kontrolle_cadenas";
+function cadenasAn() { try { return schalterAn(KONTROLLE_CADENAS_SCHALTER); } catch { return false; } }
+const CADENAS_FEHLER = "Kontrolle abgeschlossen — die Schicht ist gesperrt. Erst die Kontrolle ausdrücklich wieder öffnen, dann ändern.";
+async function cadenasZu(tag, schichtKey) {
+  const m = /^b(\d+):t(\d+):p\d+$/.exec(String(schichtKey || ""));
+  if (!m) return false;
+  const K = await sGet("state:elkontrolle", {});
+  const e = K && K[`${tag}|${m[1]}|${m[2]}`];
+  return !!(e && e.status === "abgeschlossen");
+}
+
+// ============================================================
+//  13.11.2026 · FAUTE-A2-partiels-22 — « ALLE OFFENEN BESTÄTIGEN » NE
+//  RÉÉCRIT PLUS CE QU'UN AUTRE ONGLET VIENT DE TRANCHER. La boîte dit
+//  « noch offen » ; entre son ouverture et le clic, un « nicht durchgeführt »
+//  posé ailleurs était écrasé. Interrupteur
+//  read_from["durchfuehrung.masse_gesehen"] = "an"
+//  (docs/schalter/durchfuehrung-masse-gesehen.md). Sous EIN, chaque entrée
+//  porte `gesehen` (le statut que l'écran montrait) : une ligne qui a changé
+//  depuis est laissée telle quelle et rendue dans `geaendert`. Absent = AUS :
+//  le geste d'avant (l'écrasement voulu que fige r10-massenkonstat:126).
+// ============================================================
+export const MASSE_GESEHEN_SCHALTER = "durchfuehrung.masse_gesehen";
+function masseGesehenAn() { try { return schalterAn(MASSE_GESEHEN_SCHALTER); } catch { return false; } }

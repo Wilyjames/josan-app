@@ -279,7 +279,7 @@ function Festhalten({ erfahrung, onSchreiben, eingebettet = false }) {
         : <p className="sm-leer">{tt("Keine Erfahrung aus dem Verlauf zu dieser Situation — ohne Quelle wird keine Lehre festgehalten.")}{archivNichtGeladen(erfahrung) ? ` (${tt("nur die letzten Wochen — Archiv nicht geladen")})` : ""}</p>}
       {refus ? <p className="sm-warn" role="alert" data-anker="erfahrung.refus">{tt(refus)}</p> : null}
       <div className="aktionen-unten kp-akt">
-        <button type="button" className="btn-prim" disabled={laeuft} data-anker="erfahrung.festhalten-speichern"
+        <button type="button" className="btn-prim" disabled={laeuft || !dims.length || !kandidaten.length /* FAUTE-A2-partiels-31 (13.11) : le formulaire dit lui-même qu'il manque le Geltungsbereich ou la Quelle — le bouton ne promet plus ce que la porte refuse (S38) */} title={!dims.length ? tt("Eine Lehre braucht einen Geltungsbereich.") : !kandidaten.length ? tt("Ohne Quelle wird keine Lehre festgehalten.") : undefined} data-anker="erfahrung.festhalten-speichern"
           onClick={speichern}>{tt("Lehre festhalten")}</button>
       </div>
     </Huelle>

@@ -100,7 +100,7 @@ export function abschlussPruefung({
   // pas se déclarer prêt pendant qu'un euro est encore en discussion entre le
   // Lohnbüro et l'Einsatzleitung. Le compte vient de `offeneFaelleImMonat`
   // (modules/lohn/klaerung.js), seule autorité de ce fait.
-  offeneKlaerungen = 0,
+  offeneKlaerungen = 0, offeneKonstate = 0, konstatPflicht = false,   // FAUTE-A2-partiels-21 (13.11) : les constats de Durchführung ouverts du mois ; `konstatPflicht` = interrupteur (lu par l'appelant, la fonction reste pure)
   // 12.11.2026 · abschluss-ln-box : les semaines du plan, passées par l'hôte SOUS ln:vorbereitet_nur_auf_wunsch
   // seulement. Absent ou null : la clôture de c502, mot pour mot. Présent : le point LN AJOUTE ce que l'écran 07
   // tient pour présent (lnVorhandenLautBox) — il n'enlève jamais une couverture d'hier.
@@ -216,7 +216,7 @@ export function abschlussPruefung({
     // onglet. Le circuit du Bloc 13 se termine sur « für Lohn freigegeben » :
     // tant que ce mot n'est pas prononcé, la paie du point contesté attend.
     { id: "klaerung", label: "Lohn-Klärungen erledigt", offen: anzahl(offeneKlaerungen),
-      hinweis: "Ein Fall, der noch geklärt wird, ist noch nicht für Lohn freigegeben." },
+      hinweis: "Ein Fall, der noch geklärt wird, ist noch nicht für Lohn freigegeben." }, ...(konstatPflicht ? [{ id: "konstat", label: "Durchführung festgestellt", offen: anzahl(offeneKonstate), hinweis: "Eine Schicht ohne Feststellung der Durchführung ist für den Lohn noch nicht entschieden." }] : []),   // FAUTE-A2-partiels-21 : sous EIN, un point ROUGE (durchfuehrung/abschluss.js l.8) ; sous AUS, la liste d'avant
   ];
   // « Un compte négatif efface les points ouverts et déclare le mois bereit »
   // (02.09.2026, agents). `offenGesamt` était une SOMME, et `bereit` la
@@ -592,3 +592,16 @@ export function abschliessbarAb(monat) {
   const j = +m[1] + (+m[2] === 12 ? 1 : 0); const mo = +m[2] === 12 ? 1 : +m[2] + 1;
   return `${j}-${String(mo).padStart(2, "0")}-01`;
 }
+
+// ============================================================
+//  13.11.2026 · FAUTE-A2-partiels-21 — LE MOIS SE FERMAIT SUR DES
+//  CONSTATS OUVERTS. L'en-tête de l'Ampel (durchfuehrung/abschluss.js l.8)
+//  promet « un point ROUGE empêche la clôture » ; la clôture ne lisait pas
+//  les constats de Durchführung. Interrupteur
+//  read_from["abschluss.durchfuehrung_pflicht"] = "an"
+//  (docs/schalter/abschluss-durchfuehrung-pflicht.md), lu par l'appelant
+//  (LohnBereich) et passé en `konstatPflicht`. Absent = AUS : les points
+//  d'avant, mot pour mot. Le compte vient de `konstatOffenImMonat`, la même
+//  porte que le Prüfassistent.
+// ============================================================
+export const KONSTAT_PFLICHT_SCHALTER = "abschluss.durchfuehrung_pflicht";
