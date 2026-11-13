@@ -288,6 +288,7 @@ async function karte(page, name, sel, { bild = true } = {}) {
   const loc = page.locator(sel).first();
   if (await loc.count()) await loc.scrollIntoViewIfNeeded().catch(() => {});
   await warten(300);
+  if (DUNKEL) { await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark")); await warten(400); }   // nav37b …q1eo
   const m = await page.evaluate(allgemeinMessen, sel);
   await page.keyboard.press("Tab");
   m.fokus = m.da ? await page.evaluate(fokusMessen, sel) : [];
@@ -414,6 +415,7 @@ try {
     await warten(2000);
     const hz = page.locator('[data-anker="lage.heute-zuerst"]');
     if (await hz.count()) await hz.first().scrollIntoViewIfNeeded().catch(() => {});
+    if (DUNKEL) { await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark")); await warten(600); }
     out.warnung = await page.evaluate(warnMessen);
     await page.keyboard.press("Tab");   // passe 99 : :focus-visible suit une interaction CLAVIER (sans Tab, Chromium ne le montre pas)
     out.fokus = await page.evaluate(() => { const b = document.querySelector('[data-anker="lage.heute-zuerst.warnung"][data-art="arbzg"] [data-anker="lage.josan-vorwarnung.oeffnen"]');
