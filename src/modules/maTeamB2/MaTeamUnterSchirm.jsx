@@ -5,7 +5,7 @@
 //  viewAs (`nurLesen`) : ni confirmation, ni envoi, ni « lu » ; le geste dit pourquoi.
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
-import "./team-b2.css"; // palette MA (ma-app.js, déjà dans la feuille de la maison) + ce qu'elle ne dit pas
+// HOTFIX 13.11 : team-b2.css (palette MA + ce qu'elle ne dit pas) est importée par les CONTENEURS (TeamMaB1, harnais __vorschau__) — le Team bureau (KommTeam) monte ce sous-écran sans créer de feuille partagée de plus (MAX_ASSETS 140)
 import TeamGruppe from "./TeamGruppe.jsx";
 import { TeamB2Icon } from "./teamB2Icons.jsx";
 import { useMaGruppe, NICHT_IN_ANSICHT } from "./useMaGruppe.js";
@@ -96,10 +96,10 @@ function GruppeSchirm({ id, nurLesen, server, jetzt, onZurueck }) {
   );
 }
 
-function SakraSchirm({ me, nurLesen, baustelle, jetzt, onZurueck }) {
+function SakraSchirm({ me, buero = null, nurLesen, baustelle, jetzt, onZurueck }) {
   const [uhr] = useState(() => jetzt || new Date().toISOString());
-  const name = (me && me.name) || ""; const meId = (me && me.id) || null;
-  const mich = useMemo(() => ({ name, id: meId, istSakra: true }), [name, meId]);
+  const drole = (buero && buero.drole) || ""; const name = (drole ? buero.name : me && me.name) || ""; const meId = drole ? "drole:" + drole : (me && me.id) || null;
+  const mich = useMemo(() => (drole ? { name, drole } : { name, id: meId, istSakra: true }), [name, meId, drole]);   // HOTFIX 13.11 : `buero` = { name, drole } — le Team du bureau (KommTeam) lit et écrit le canal comme LN-Management ; sans lui, le MA Sakra comme avant
   const k = useSakraKanal(null, mich);
   const ansicht = useMemo(() => maSakraAnsicht({ messages: k.nachrichten }, { michId: k.michId, michName: name, baustelle, jetzt: uhr }),
     [k.nachrichten, k.michId, name, baustelle, uhr]);
@@ -152,13 +152,13 @@ function BrettSchirm({ me, istSakra, nurLesen, jetzt, onZurueck }) {
     onBestaetigen={onBestaetigen} onZuruecknehmen={onZuruecknehmen} onZurueck={onZurueck} />;
 }
 
-export default function MaTeamUnterSchirm({ art, id, me = null, istSakra = false, baustelle = null, nurLesen = false, onZurueck, server = undefined, jetzt = null }) {
+export default function MaTeamUnterSchirm({ art, id, me = null, buero = null, istSakra = false, baustelle = null, nurLesen = false, onZurueck, server = undefined, jetzt = null }) {
   // viewAs : le groupe ne s'ouvre pas (lecture sur auth.uid = le compte réel) ; le motif à la place.
   if (art === "gruppe" && nurLesen) return <NichtInAnsicht onZurueck={onZurueck} />;
   if (art === "gruppe") return <GruppeSchirm id={id} nurLesen={nurLesen} server={server} jetzt={jetzt} onZurueck={onZurueck} />;
   if (art === "brett") return <BrettSchirm me={me} istSakra={istSakra} nurLesen={nurLesen} jetzt={jetzt} onZurueck={onZurueck} />;
   // viewAs : le canal Sakra ne se lit pas non plus (le hook ne monte jamais) ; le motif à la place.
   if (art === "sakra" && nurLesen) return <NichtInAnsicht onZurueck={onZurueck} titel="Sakra-Kanal" />;
-  if (art === "sakra") return <SakraSchirm me={me} nurLesen={nurLesen} baustelle={baustelle} jetzt={jetzt} onZurueck={onZurueck} />;
+  if (art === "sakra") return <SakraSchirm me={me} buero={buero} nurLesen={nurLesen} baustelle={baustelle} jetzt={jetzt} onZurueck={onZurueck} />;
   return null;
 }
