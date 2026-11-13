@@ -66,6 +66,11 @@ Aucun BLOQUANT.
 - L'état réel des interrupteurs (arbzg_streng, staffelstab_lage, miroirs kv_spiegel) en staging et en prod : non lu (pas indispensable ; règle : pas de prod sans nécessité). La gravité des fautes 01, 02, 05 suppose la bascule à venir.
 - Les mineurs 06 à 28 n'ont pas de banc (raisonnés sur le code). Les mineurs 11-28 viennent de la lecture parallèle et n'ont pas été rejoués un par un.
 
+## 5. Piste reçue de M2.a2-plan (hors des 17 préfixes, demandée par M2) : plan_woche_schreiben et les semaines archivées (T21)
+
+- `plan_woche_schreiben` (dernière définition : garde « 20261112431170 T21 : une semaine archivée ne s'écrit plus ») refuse l'écriture (`ok:false, code:'woche_archiviert'`) quand `read_from["planung:woche_archivieren"] = "an"`, que la semaine n'a qu'une ligne archivée et que l'appelant a plan.write ; `plan_woche_schreiben_zeile` passe par elle (refus → aucune copie KV). `plan_woche_archivieren` refuse lui-même quand l'interrupteur n'est pas « an ». **Vu, juste** pour le cas de la piste (onglet resté ouvert après archivage, interrupteur AN).
+- FAUTE-A2-sql-29 (mineur) : si des semaines ont été archivées puis l'interrupteur remis AUS (retour arrière documenté de T21), la garde tombe et l'écriture repart dans la semaine archivée (`perform … for update` et `v_monday` lisent la ligne « archivée comprise »), alors que `plan_woche_lesen` (`deleted_at is null`) ne la montre plus : écriture invisible. Proposer : garde indépendante de l'interrupteur pour les lignes déjà archivées, ou désarchiver au retour AUS. Non prouvé par banc (lecture).
+
 ---
 
 ## Annexe A — échantillon kvs_ (lecture parallèle, texte d'origine)
