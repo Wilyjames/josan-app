@@ -83,7 +83,7 @@ describe("hotfix ArbZG GF — l'exception de l'écran est aussi enregistrée", (
   it("⑥ GF EIN : la GF pose à l'écran → enregistrée par ref + jour, tracée « gespeichert »", async () => {
     const spur = [], appels = [];
     expect(await gfTor({ spur, schreiben: async (x) => { appels.push(x); } })).toBe(null);
-    expect(appels).toEqual([{ ref: REF, datum: "2026-11-16", grund: "KW47 Main, Anordnung GF", rechtsgrundlage: "§ 14 ArbZG" }]);
+    expect(appels).toEqual([{ ref: REF, datum: "2026-11-16", grund: "KW47 Main, Anordnung GF", rechtsgrundlage: "§ 14 ArbZG", baustelle: "P-HFGF-KORRIDOR" }]);
     expect(spur).toHaveLength(1);
     expect(spur[0].details).toMatchObject({ rechtsgrundlage: "§ 14 ArbZG", gespeichert: true });
     expect(T.arbzgAusnahmeErfasst({ name: NAME, tag: MO }, woche("06:00-18:00"))).toBe(true);
@@ -107,7 +107,8 @@ describe("hotfix ArbZG GF — l'outil ausnahmen-erfassen (sans réseau)", () => 
     expect(() => O.argumente(["production", "--woche", "x"])).toThrow(/manquant/);
     expect(() => O.argumente(["prod", "--woche", "w", "--liste", "l", "--gf", "pas-uuid", "--grund", "g", "--rechtsgrundlage", "r"])).toThrow(/monde.*gf \(uuid\)/);
     expect(O.argumente(["staging", "--woche", "w", "--liste", "l", "--gf", "00000000-0000-4000-8000-000000000001", "--grund", "g", "--rechtsgrundlage", "r"]).anwenden).toBe(false);
-    expect(O.listeLesen(`# KW47\n${REF}\t2026-11-16\n${REF};2026-11-17\n`)).toEqual([{ ref: REF, datum: "2026-11-16" }, { ref: REF, datum: "2026-11-17" }]);
+    expect(O.listeLesen(`# KW47\n${REF}\t2026-11-16\tMain KORIDOR\n${REF};2026-11-17;Main KORIDOR\n`)).toEqual([{ ref: REF, datum: "2026-11-16", baustelle: "Main KORIDOR" }, { ref: REF, datum: "2026-11-17", baustelle: "Main KORIDOR" }]);
+    expect(() => O.listeLesen(`${REF}\t2026-11-16\n`)).toThrow(/Baustelle/);
     expect(() => O.listeLesen("Muster 16.11")).toThrow(/ligne 1/);
     const neu = woche("06:00-18:00");
     expect(await O.urteil(neu, [])).toMatchObject({ konstate: 1, gedeckt: 0 });
@@ -149,16 +150,23 @@ describe("hotfix ArbZG GF — au plus 4 jours de suite (client, outil)", () => {
     expect(appels).toEqual([]); expect(spur).toEqual([]);
   });
   it("porte : 3 enregistrés + 2 nouveaux voisins = refus ; même jour deux fois = pas un jour de plus", async () => {
-    const reg = ["2026-11-14", "2026-11-15"].map((datum) => ({ ma_ref: REF, datum }));   // sa. + di. de la semaine d'avant
+    const reg = ["2026-11-14", "2026-11-15"].map((datum) => ({ ma_ref: REF, datum, baustelle: "p-hfgf-korridor " }));   // sa. + di. de la semaine d'avant
     expect(await gfWoche({ tage: [0, 1, 2], erfasst: reg })).toMatch(/höchstens 4 Tage am Stück/);
     _arbzgAusnahmenLeeren();
-    const vier = ["2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19"].map((datum) => ({ ma_ref: REF, datum }));
+    const vier = ["2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19"].map((datum) => ({ ma_ref: REF, datum, baustelle: "P-HFGF-KORRIDOR" }));
     expect(await arbzgSchreibTor({ tag: "16.11-22.11.26", alt: woche5([0], "07:00-15:00"), neu: woche5([0]), akteur: { name: "P-HFGF-GF", drole: "chefin" },
       schalter: schalter(true), protokoll: () => {}, recht: () => true, ausnahmenLesen: async () => vier })).toBe(null);
   });
   it("porte : trou d'un jour puis 4 = OK", async () => {
-    const reg = [{ ma_ref: REF, datum: "2026-11-14" }];   // samedi d'avant ; dimanche libre
+    const reg = [{ ma_ref: REF, datum: "2026-11-14", baustelle: "P-HFGF-KORRIDOR" }];   // samedi d'avant ; dimanche libre
     expect(await gfWoche({ tage: [0, 1, 2, 3], erfasst: reg })).toBe(null);
+  });
+  it("porte (règle 17:11Z) : 4 jours sur une AUTRE Baustelle juste avant ne comptent pas", async () => {
+    const reg = ["2026-11-12", "2026-11-13", "2026-11-14", "2026-11-15"].map((datum) => ({ ma_ref: REF, datum, baustelle: "Baustelle B" }));
+    expect(await gfWoche({ tage: [0, 1, 2, 3], erfasst: reg })).toBe(null);
+    _arbzgAusnahmenLeeren();
+    const regA = ["2026-11-14", "2026-11-15"].map((datum) => ({ ma_ref: REF, datum, baustelle: "P-HFGF-KORRIDOR" }));
+    expect(await gfWoche({ tage: [0, 1, 2], erfasst: [...reg, ...regA] })).toMatch(/höchstens 4 Tage am Stück auf derselben Baustelle/);
   });
   it("écran (arbzgZelle) : la GF est refusée AVANT la boîte au 5e jour", async () => {
     const { setJosanSchalterLeser, JOSAN_SCHALTER } = await import("../../modules/assistent/josanSchalter.js");
@@ -169,16 +177,18 @@ describe("hotfix ArbZG GF — au plus 4 jours de suite (client, outil)", () => {
       const ohneFr = () => { const x = woche5([0, 1, 2, 3, 4]); x.blocks[0].pers[0].perDay[4] = { funktion: "100 SI", gemeldet: "", abgerechnet: "", auto: "" }; return x; };   // vendredi 12 h, personne pas encore posée
       const az = (d, gf = true) => arbzgZelle({ week: ohneFr(), bi: 0, pi: 0, d, feld: "gemeldet", wert: NAME,
         drole: "chefin", schalter: schalter(gf), recht: () => true });
-      await T.arbzgAusnahmenLaden(w, { lesen: async () => ["2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19"].map((datum) => ({ ma_ref: REF, datum })) });
+      await T.arbzgAusnahmenLaden(w, { lesen: async () => ["2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19"].map((datum) => ({ ma_ref: REF, datum, baustelle: "P-HFGF-KORRIDOR" })) });
       expect(az(4)).toMatchObject({ erlaubt: false, grund: `${ARBZG_SCHREIB_TEXT.verweigert} — ${ARBZG_SCHREIB_TEXT.vier_tage}` });
       expect(az(4, false)).toMatchObject({ erlaubt: true });
     } finally { setJosanSchalterLeser(null); }
   });
   it("outil : refuse avant tout envoi la personne qui dépasserait 4 jours", async () => {
     const O = await import("../../../scripts/hotfix-arbzg-gf/ausnahmen-erfassen.mjs");
-    const l = (r, ...t) => t.map((datum) => ({ ref: r, datum }));
-    expect(await O.folgenPruefen(l("a", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19"), new Set())).toEqual([]);
-    expect(await O.folgenPruefen(l("a", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20"), new Set(["a|2026-11-16"]))).toEqual(["a"]);
-    expect(await O.folgenPruefen(l("b", "2026-11-16"), new Set(["a|2026-11-12", "a|2026-11-13", "a|2026-11-14", "a|2026-11-15", "a|2026-11-16"]))).toEqual([]);
+    const l = (r, bs, ...t) => t.map((datum) => ({ ref: r, datum, baustelle: bs }));
+    const da = (r, bs, ...t) => t.map((datum) => ({ ma_ref: r, datum, baustelle: bs }));
+    expect(await O.folgenPruefen(l("a", "Main", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19"), [])).toEqual([]);
+    expect(await O.folgenPruefen(l("a", "Main", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20"), da("a", "main ", "2026-11-16"))).toEqual(["a @ main"]);
+    expect(await O.folgenPruefen(l("a", "Main", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20"), da("a", "Baustelle B", "2026-11-16"))).toEqual([]);
+    expect(await O.folgenPruefen(l("b", "Main", "2026-11-16"), da("a", "Main", "2026-11-12", "2026-11-13", "2026-11-14", "2026-11-15", "2026-11-16"))).toEqual([]);
   });
 });
