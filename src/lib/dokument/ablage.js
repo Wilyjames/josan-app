@@ -2367,7 +2367,7 @@ const _ablageRoh = {
 // 01.10.2026 · clause 301 — LA GARDE DÉCLARÉE LÀ OÙ LE BALAYAGE LA LIT. La même
 // garde que `const wache` plus haut, recopiée À LA LETTRE (domaine et domaines
 // particuliers en littéraux, les cinq portes sans domaine nommées) : le
-// balayage ne lit que l'appel littéral du code ; le citer ici le leurre. Les quinze
+// balayage ne lit qu'un `torWache("…")` littéral posé dans l'appel. Les quinze
 // gardes internes RESTENT, en doublon assumé ; le banc
 // `dokument.ablage-wache-doublon` compare les deux, porte par porte et profil
 // par profil, et rougit dès qu'elles divergent. `verweigert` garde la FORME du
