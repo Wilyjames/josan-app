@@ -13,9 +13,8 @@ import { describe, it, expect, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { netMinutes } from "../../lib/lohn.js";
 import { dayDate } from "../../lib/dates.js";
-import { quelle } from "../_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
-const APP = quelle();
+const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
 const Z = APP.split("\n");
 const zeileMit = (s) => Z.findIndex((l) => l.includes(s));
 

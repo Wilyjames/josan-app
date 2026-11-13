@@ -12,9 +12,8 @@ import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MQ2_CSS } from "../stil.js";
 import { SchichtUnterkunftAnzeige } from "../../unterkunft/components/MaUnterkunftKommend.jsx";
-import { quelle } from "../../../__tests__/_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
-const APP = quelle();
+const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
 const SLOT = 'unterkunft:(e,iso)=><SchichtUnterkunft maId={me?.id||""} name={name} datum={iso} palette/>';
 const LIEN = ".maapp .mx-q-uk .mx-kv2 a{color:inherit;";
 const HAUS = { id: "u1", name: "Pension Musterstadt (Test)", adresse: "Musterweg 5, 00000 Musterstadt", kontakt: "+490000000099",

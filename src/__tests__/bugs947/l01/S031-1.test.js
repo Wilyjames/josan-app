@@ -15,9 +15,8 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { parseHM } from "../../../lib/format.js";
 import { istHM, hmMinuten } from "../../../lib/bugs947/zeit.js";
-import { quelle } from "../../_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
-const APP = quelle();
+const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
 
 describe("S031-1 · 25:99 etait une heure valide", () => {
   it("LE DEFAUT est reel : parseHM accepte les deux", () => {

@@ -107,7 +107,7 @@ export const REFONTE_KOORDINATION_CSS = `
 /* Berichte : Status, Abteilung, Sortierung, Suche sur une rangée de filtre (comme Alle Aufgaben) */
 .ko-berichte .koo-wrap:has(>label.lbl){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));
  gap:12px 14px;align-items:end;padding:12px 14px;margin-bottom:14px;border:1px solid var(--linie-weich);border-radius:14px;background:var(--flaeche-tief)}
-.ko-berichte .koo-wrap>:not(label):is(label.lbl~*,:has(~label.lbl)){grid-column:1/-1;justify-self:start}
+.ko-berichte .koo-wrap:has(>label.lbl)>:not(label){grid-column:1/-1;justify-self:start}
 
 /* le mois du calendrier (Meine/Alle Aufgaben) : 45505F sur le bleu nuit, contraste 2:1 — l'ivoire de la nuit (jeton de la maison, même dans les deux thèmes) */
 :is(.ko-schirm,.aufg ~ .kf-lt) .td-cal-h b{color:var(--nacht-elfenbein)}

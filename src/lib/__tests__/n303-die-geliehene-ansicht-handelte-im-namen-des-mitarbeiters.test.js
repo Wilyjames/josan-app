@@ -55,9 +55,8 @@ import { meinMaterial } from "../../modules/material/logic.js";
 import {
   MA_ANSICHT_SPERRWORT, maAnsichtLesequittung, maAnsichtSchreibrecht,
 } from "../roles.js";
-import { quelle } from "../../__tests__/_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
-const APP = quelle();
+const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
 const CHATS = readFileSync(
   new URL("../../modules/chat/components/MaChatSchichten.jsx", import.meta.url), "utf8");
 const MATERIAL = readFileSync(

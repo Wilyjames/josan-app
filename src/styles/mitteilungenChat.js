@@ -69,7 +69,7 @@ export const MITTEILUNGEN_CHAT_CSS = `
    Feld rollt beim Fokus über das J hinaus (scroll-margin-bottom). */
 .msgs-layout:has(>.mc-liste) .msg-thread .chat-input.big{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:var(--sp-2) var(--sp-3)}
 .msgs-layout:has(>.mc-liste) .msg-thread .chat-input.big .chat-send-row{flex-direction:column-reverse;align-items:stretch;gap:var(--sp-2)}
-.msgs-layout>.mc-liste~.msg-thread .chat-input.big .chat-send-row .grow,.msgs-layout>.mc-liste~* .msg-thread .chat-input.big .chat-send-row .grow{display:none}
+.msgs-layout:has(>.mc-liste) .msg-thread .chat-input.big .chat-send-row .grow{display:none}
 .msgs-layout:has(>.mc-liste) .msg-thread .chat-input.big .chat-send-row .sendbtn{margin-left:0;min-height:var(--tap)}
 .msgs-layout:has(>.mc-liste) .msg-thread .chat-ta{scroll-margin-bottom:calc(var(--sp-5) + 72px)}
 /* — Faden ohne gewählte Person — */

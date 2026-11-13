@@ -168,7 +168,7 @@ export function C2Menu({ onAktion, nurLesen = false }) { useC2Escape(onAktion);
   );
 }
 
-export function C2Krank({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFeld, busy = false, dateiAnfang = "", zusatz = null }) { useC2Escape(onAktion); const [datei, setDatei] = useState(dateiAnfang);
+export function C2Krank({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFeld, busy = false, dateiAnfang = "" }) { useC2Escape(onAktion); const [datei, setDatei] = useState(dateiAnfang);
   return (
     <div>
       <div id="wsheet" className="mx-scrim on" onClick={(e) => { if (e.target === e.currentTarget && onAktion) onAktion({ a: "hintergrund", v: null }); }}>
@@ -241,7 +241,6 @@ export function C2Krank({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFe
               <span>Anmerkung (optional)</span>
               <textarea id="wf-bem" rows="2" placeholder="Optional" aria-label="Anmerkung (optional)" />
             </div>
-            {zusatz /* T01 : la case « Arbeitsunfall » (MaC2Antrag, schalter ma:arbeitsunfall) ; AUS : rien */}
             <p className="mx-info" id="wf-tip">
               <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M11 7h2v2h-2V7Zm0 4h2v6h-2v-6Zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" />

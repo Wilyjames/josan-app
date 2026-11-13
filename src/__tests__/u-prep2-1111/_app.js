@@ -3,10 +3,9 @@
 // UPREP2_APP=<fichier> : jouer le même banc contre une autre version (copie corrigée hors dépôt = preuve « vert après »).
 import { readFileSync } from "node:fs";
 import process from "node:process";
-import { quelle } from "../_quelle.js";
 
 const pfad = process.env.UPREP2_APP || new URL("../../legacy/App.jsx", import.meta.url);
-export const APP = (process.env.UPREP2_APP ? readFileSync(pfad, "utf8") : quelle()).split("\n");   // T36 : App.jsx + écrans sortis (src/__tests__/_quelle.js)
+export const APP = readFileSync(pfad, "utf8").split("\n");
 
 /** L'index (0-basé) de l'UNIQUE ligne qui contient `stueck`. */
 export function zeileNr(stueck, ab = 0) {

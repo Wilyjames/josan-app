@@ -32,9 +32,9 @@ import { bisMarke } from "../_fenster.js"; // TRAIN 3 : la borne d une fenetre s
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { quelle } from "../_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
-const APP = quelle();
+const APP = fs.readFileSync(
+  path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8");
 const STYLES = fs.readFileSync(
   path.resolve(process.cwd(), "src/styles.js"), "utf8");
 // 26.10.2026 · P18 : la palette C vit dans src/styles/tokens.js (styles.js la ré-exporte).

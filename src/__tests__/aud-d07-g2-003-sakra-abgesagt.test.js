@@ -10,9 +10,8 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { quelle } from "./_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
-const APP = quelle();
+const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
 
 describe("AUD-D07-G2-003 — Sakra hat abgesagt", () => {
   it("① la ligne refusée d'un Sakra porte l'alerte au plan", () => {

@@ -44,7 +44,7 @@ const HIER = dirname(fileURLToPath(import.meta.url));
 const SAKRA = readFileSync(join(HIER, "..", "components", "SakraLnBereich.jsx"), "utf8");
 const HOOKS = readFileSync(join(HIER, "..", "hooks.js"), "utf8");
 const REPO = readFileSync(join(HIER, "..", "repository.js"), "utf8");
-const APP = readFileSync(join(HIER, "..", "..", "ma", "MaPlan.jsx"), "utf8");   // T36 (12.11, M2.u-app1-a) : MaPlan est sorti d'App.jsx vers src/modules/ma/MaPlan.jsx — même texte, lu là où il vit
+const APP = readFileSync(join(HIER, "..", "..", "..", "legacy", "App.jsx"), "utf8");
 
 // ------------------------------------------------------------
 //  LES PIÈCES DU BANC. De VRAIS octets : une signature inventée ne
@@ -264,7 +264,7 @@ describe("⑤ `MaPlan.upLn` (legacy) — le second chemin du Sakra est fermé au
   };
 
   it("l'autorité y est importée", () => {
-    expect(APP).toMatch(/import \{[^}]*nurPdfPruefen[^}]*\} from "\.\.\/\.\.\/lib\/dokument\/nurPdf\.js";/);   // T36 : depuis src/modules/ma, la même autorité est à ../../lib
+    expect(APP).toMatch(/import \{[^}]*nurPdfPruefen[^}]*\} from "\.\.\/lib\/dokument\/nurPdf\.js";/);
   });
 
   it("le format est jugé AVANT `prepFile`/`saveFile`", () => {
