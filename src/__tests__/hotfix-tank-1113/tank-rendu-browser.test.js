@@ -180,8 +180,8 @@ describe("hotfix Tankanfrage 13.11 — rendu (demandeur et contrôleur)", () => 
         const karten = await page.$$eval('[data-anker="kraftstoff.schicht"]', (bs) => bs.map((x) => [x.getAttribute("data-datum"), x.getAttribute("data-baustelle"), !!x.querySelector('[data-anker="kraftstoff.schicht-gesperrt"]'), !!x.querySelector('[data-anker="kraftstoff.schicht-schon-angefragt"]')]));
         befund.push({ name: k(2, "ma") + "-karten", heute, schicht: SCHICHT, karten });
         if (NACHHER) expect(await karte.first().locator('[data-anker="kraftstoff.schicht-gesperrt"]').count(), JSON.stringify({ heute, karten })).toBe(1);
-        // ③ clic sur la Schicht déjà demandée
-        await karte.first().click();
+        // ③ clic sur la Schicht déjà demandée : la carte est désactivée (aria-disabled) APRÈS ; le clic est forcé pour montrer le refus
+        await karte.first().click({ force: true });
         await warten(800);
         expect(await bild(page, k(3, "ma"), breite, theme)).toBeLessThanOrEqual(breite);
         if (NACHHER) expect(await page.locator(".errbox").first().textContent()).toMatch(/^Für diese Schicht gibt es schon eine Kraftstoff-Anfrage/);

@@ -728,7 +728,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
               <div className="kfs-heute" data-anker="kraftstoff.schicht-heute">
                 <span className="kfs-heute-t">{tt("Heute geplant")}</span>
                 <span className="kfs-heute-s"><b>{heuteSchicht.baustelle}</b> · {heuteSchicht.uhrzeit}</span>
-                <button type="button" className="btn-ghost sm" data-anker="kraftstoff.schicht-heute-uebernehmen"
+                <button type="button" className="btn-ghost sm" data-anker="kraftstoff.schicht-heute-uebernehmen" aria-disabled={sperrtSchicht(heuteSchicht.schichtId) ? "true" : undefined} style={sperrtSchicht(heuteSchicht.schichtId) ? { opacity: 0.6 } : undefined} title={sperrtSchicht(heuteSchicht.schichtId) ? tt(SCHICHT_BELEGT_TEXT) : ""}
                   onClick={() => waehleSchicht(heuteSchicht)}>{tt("Diese Schicht wählen")}</button>{sperrtSchicht(heuteSchicht.schichtId) && <span className="kf-chip rot" data-anker="kraftstoff.schicht-heute-gesperrt" title={tt(SCHICHT_BELEGT_TEXT)}><KfIc n="warn" />{tt("schon angefragt")}</span>}
               </div>
             )}
