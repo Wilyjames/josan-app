@@ -14,8 +14,9 @@ Un changement posé AVANT un changement déjà enregistré (Werkstudent → Voll
 Un changement non rétroactif (le cas de l'écran) écrit la même chose dans les deux positions. Aucun Verlauf déjà écrit ne
 bouge : seules les écritures faites après la bascule suivent la règle.
 
-Lecture : `schalterAn("lohn:vertragwechsel_rueckwirkend")` (src/data/backendFlag.js) posé dans vertrag.js par
-`vertragSchalterLeserSetzen`. Seul `"an"` allume ; absent ou autre = AUS. Relu toutes les 5 min.
+Lecture : `schalterAn("lohn:vertragwechsel_rueckwirkend")` (src/data/backendFlag.js), lu dans vertrag.js par l'import
+`uovSchalterAn` déjà présent (13.11 : plus d'import backendFlag → vertrag.js, il créait un cycle qui ajoutait une
+Vertragsart vide `{}` : szenario200.05 « 167 » rouge). `vertragSchalterLeserSetzen` ne sert qu'aux bancs. Seul `"an"` allume ; absent ou autre = AUS. Relu toutes les 5 min.
 
 ## Avant (lecture seule)
 ```sql

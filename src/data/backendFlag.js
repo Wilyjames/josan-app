@@ -403,7 +403,5 @@ export function schalterAnGemerkt(domain) {
 }
 // audit-1111 L02 : lohn.js reçoit le lecteur des interrupteurs de paie (`lohn:netminutes_24h_null`, AUS par défaut).
 import { lohnSchalterLeserSetzen } from "../lib/lohn.js"; lohnSchalterLeserSetzen(schalterAn);
-// audit-1111 L20 : vertrag.js reçoit le même lecteur (`lohn:vertragwechsel_rueckwirkend`, AUS par défaut).
-import { vertragSchalterLeserSetzen } from "../lib/vertrag.js"; vertragSchalterLeserSetzen(schalterAn);
 // audit-1111 lot 2 ⑦ : dates.js reçoit le même lecteur (`lohn:minuten_seit_basis_berlin`, AUS par défaut).
 import { datesSchalterLeserSetzen } from "../lib/dates.js"; datesSchalterLeserSetzen(schalterAn);

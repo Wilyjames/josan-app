@@ -315,12 +315,4 @@ export function urlaubOhneVertragUnbezahlt() {
   if (URLAUB_OHNE_VERTRAG_UNBEZAHLT !== undefined) return URLAUB_OHNE_VERTRAG_UNBEZAHLT;
   try { return uovSchalterAn(URLAUB_OHNE_VERTRAG_SCHALTER) === true; } catch { return false; }
 }
-export function urlaubOhneVertragUnbezahltSetzen(an) { URLAUB_OHNE_VERTRAG_UNBEZAHLT = an == null ? undefined : !!an; }
-// audit-1111 L20 (MINEURE) — un vertragWechsel RÉTROACTIF (posé avant un changement existant) écrivait dans le Verlauf
-// le contrat d'AUJOURD'HUI. Interrupteur `lohn:vertragwechsel_rueckwirkend` (read_from d'app_config), AUS par défaut =
-// écriture d'avant ; EIN = vertragAm(ma, bis). Fiche : docs/schalter/lohn-vertragwechsel-rueckwirkend.md.
-// Le lecteur est posé par src/data/backendFlag.js ; sans lecteur : AUS.
-export const VERTRAGWECHSEL_RUECKWIRKEND = "lohn:vertragwechsel_rueckwirkend";
-var VERTRAG_SCHALTER = null;
-export function vertragSchalterLeserSetzen(fn) { VERTRAG_SCHALTER = typeof fn === "function" ? fn : null; }
-export function vertragSchalterAn(name) { try { return !!VERTRAG_SCHALTER && VERTRAG_SCHALTER(name) === true; } catch { return false; } }
+export function urlaubOhneVertragUnbezahltSetzen(an) { URLAUB_OHNE_VERTRAG_UNBEZAHLT = an == null ? undefined : !!an; } export const VERTRAGWECHSEL_RUECKWIRKEND = "lohn:vertragwechsel_rueckwirkend"; let VERTRAG_SCHALTER = null; export function vertragSchalterLeserSetzen(fn) { VERTRAG_SCHALTER = typeof fn === "function" ? fn : null; } export function vertragSchalterAn(name) { try { return (VERTRAG_SCHALTER || uovSchalterAn)(name) === true; } catch { return false; } }   // audit-1111 L20 (interrupteur AUS, fiche docs/schalter/lohn-vertragwechsel-rueckwirkend.md) : lu par uovSchalterAn (déjà importé : aucun cycle backendFlag ↔ vertrag) ; le setter ne sert qu aux bancs
