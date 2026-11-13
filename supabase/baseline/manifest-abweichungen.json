@@ -884,6 +884,11 @@
     "20261113432490": [
       "koerper:uebernahme_ln_und_rechnungen_zuruecknehmen()",
       "koerper:uebernahme_zuruecknehmen()"
+    ],
+    "20261113432500": [
+      "koerper:kvs_kaskaden(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_notifstatus_eintraege(p_text text)",
+      "koerper:kvs_verwaltung(p_alt text, p_neu text, p_version bigint, p_key text)"
     ]
   },
   "jamais": {
