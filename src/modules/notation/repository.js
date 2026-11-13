@@ -131,7 +131,7 @@ async function bitteUmStellungnahme(st, maId) {
       // des notations — que le Wortlaut n°32 lui interdit de voir.
       text: `${st.betreff}${st.baustelle ? " · " + st.baustelle : ""}`
         + " — " + "bitte schildere kurz, was passiert ist — dein Text geht direkt an die Disposition.",
-      ziel: { tab: "antr", modal: "gespraech" },
+      ziel: { tab: "antr", modal: "gespraech" }, ...(bitteZurKarte() ? { ziel: { tab: "antr" } } : {}),   // AUDIT2-1113 A2-gestes-07 (décision du propriétaire 04:40Z, choix a) : sous l'interrupteur AUS notation:bitte_zur_karte, la cloche mène à la CARTE du dossier (même onglet, sans le modal)
     });
   } catch (e) { console.warn("[notation] notification", e); }
 }
@@ -1205,4 +1205,14 @@ export function seedeDemoNotation(mitarbeiter = []) {
 
   sSet(NOTATION_KEY, { bewertungEreignisse, stellungnahmen });
   try { queryClient.invalidateQueries({ queryKey: ["notation"] }); } catch { /* hors React */ }
+}
+
+// AUDIT2-1113 · A2-gestes-07 — LA DEMANDE MÈNE AU DOSSIER (décision du propriétaire, 13.11 04:40Z, choix a).
+// AUS (aujourd'hui, n°205) : `{tab:"antr", modal:"gespraech"}` ouvre le formulaire « Gespräch » PAR-DESSUS la carte
+// MaStellungnahme ; ce qu'il y écrit part en demande d'entretien, détachée de l'affaire.
+// EIN : `{tab:"antr"}` seul — l'onglet où vit la carte de réponse (`MaStellungnahme`, App.jsx tab antr), dont la
+// réponse va dans `stellungnahme.antworten`. Le formulaire Gespräch reste ouvert par son bouton. Fiche : docs/schalter/notation-bitte-zur-karte.md.
+export const BITTE_ZUR_KARTE_SCHALTER = "notation:bitte_zur_karte";
+function bitteZurKarte() {
+  try { return schalterAn(BITTE_ZUR_KARTE_SCHALTER); } catch { return false; }
 }

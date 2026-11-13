@@ -17,7 +17,7 @@
 //      qu'une note trop douce.
 // ============================================================
 import { clean } from "../../lib/format.js"; import { berlinTag } from "../../lib/dates.js";   // mod-notation 1111 ① : le mois d'un point est celui de Berlin
-import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; import { schalterAn } from "../../data/backendFlag.js";   // W4 · 27.10.2026 : droits nommés (role_permissions) ; AUDIT2-1113 A2-gestes-08 : schalterAn
 
 export const NOTE_START = 100;
 
@@ -581,4 +581,22 @@ export function regelZahl(v) {
   if (v === "" || v == null) return "";
   const n = +v;
   return Number.isFinite(n) ? n : "";
+}
+
+// AUDIT2-1113 · A2-gestes-08 — LA PASTILLE « OBJEKTIV » COMPTE LES POINTS OBJECTIFS (décision du propriétaire, 13.11
+// 04:40Z, choix a). L'aide de l'écran dit « Objektive Note = Bestätigungs-Quote + LN-Termintreue + Tankbelege + Dokumente » ;
+// la pastille montrait le taux de réponse SEUL dès qu'il existait (n°201) : « Tankbeleg fehlt −2 » paraissait sans effet.
+// Sous l'interrupteur `notation:objektiv_mit_punkten` (AUS = aujourd'hui) : taux de la semaine + les points des sources
+// objectives posés à la main (LN, Tankbeleg, Dokument), borné 0–100. Le taux remplace la composante « bestaetigungs_quote ».
+// Fiche : docs/schalter/notation-objektiv-mit-punkten.md.
+export const OBJEKTIV_MIT_PUNKTEN_SCHALTER = "notation:objektiv_mit_punkten";
+const OBJEKTIV_PUNKTE_QUELLEN = AUTO_QUELLEN.filter((q) => q !== "bestaetigungs_quote");
+export function objektivAnzeige(objektivLive, n, { an = null } = {}) {
+  const fallback = n ? n.objektiv : null;
+  if (objektivLive == null) return fallback;
+  let ein = an; if (ein == null) { try { ein = schalterAn(OBJEKTIV_MIT_PUNKTEN_SCHALTER); } catch { ein = false; } }
+  if (!ein) return objektivLive;
+  const punkte = ((n && n.ereignisse) || []).filter((e) => e && OBJEKTIV_PUNKTE_QUELLEN.includes(e.quelle))
+    .reduce((x, e) => x + (+e.delta || 0), 0);
+  return clamp(objektivLive + punkte);
 }
