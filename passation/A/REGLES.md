@@ -31,3 +31,5 @@
 - 12.11 18:17Z (PROPRIÉTAIRE) : M2 coordonne M3 ; synchro M2↔M3 toutes les 10 min (tâche planifiée de M2). Toute fenêtre (M2, jumelle -a ou M3) sans travail, avec ses têtes poussées, est ARCHIVÉE.
 - 13.11 03:12Z RÈGLE du propriétaire : toute fenêtre se lance avec le modèle Opus 5.5, en le nommant EXPLICITEMENT à la création (paramètre model), jamais par défaut. Vérification à 03:12Z : les 11 fenêtres du 37 tournent sur Opus 5.5, d'après le serveur (modèle de la session et dernier modèle servi).
 - 13.11 03:20Z RÈGLE : accusé de toute DEMANDE/URGENT sous 15 min ; une fenêtre ne s'arrête jamais en silence (LIBRE ou battement send_later qui relit le bus). Cause : t-urgent n'a pas lu les demandes du 36 de 01:56Z à 03:15Z.
+
+- (13.11 16:54Z, propriétaire) AVANT TOUT ALLUMAGE en prod et tout hotfix d'écran : contrôle visuel par nav37/nav37b (captures 390 et 1440, clair et sombre, chaque rôle), CSS corrigé AVANT ; verdict = liste des captures + « défauts vus : 0 ».
