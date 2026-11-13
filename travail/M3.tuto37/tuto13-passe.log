@@ -1,0 +1,35 @@
+dist fuites: 0
+=== tranche 1/3 21:14
+ ❯ |baenke| src/__tests__/lauf4/sceaux-morts-aucun-de-plus.test.js (5 tests | 1 failed) 38ms
+     × ② AUCUN SCEAU MORT DE PLUS que les vingt-et-un connus 21ms
+ ❯ |baenke| src/__tests__/lauf4/leser-anker-poser.test.js (21 tests | 1 failed) 2852ms
+     × ⑬ l'artefact sur disque est au niveau de son générateur 610ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  2 failed | 956 passed | 2 skipped (960)
+      Tests  2 failed | 10875 passed | 1 expected fail | 3 skipped (10881)
+tentatives sortantes : 0
+code 1
+=== tranche 2/3 21:40
+ ❯ |baenke| src/__tests__/lauf4/liens.test.js (11 tests | 5 failed) 193302ms
+     × ④ aucune porte d'écriture du Gate Sweep n'est oubliée 50ms
+     × ⑧ la table de jeu ne nomme que des liens du registre et des gestes qui existent 235ms
+     × ⑨ la table écrite est celle du registre, et celle du Drehbuch quand c'est le même Drehbuch 86ms
+     × ⑦ le registre écrit est complet, et ses lignes valent encore dans le code d'aujourd'hui 415ms
+     × ⑩ la sentinelle du relevé ne tient qu'à ses sources, et ne porte aucun compte en dur 74ms
+ ❯ |baenke| src/__tests__/w2-datenschicht.test.js (21 tests | 1 failed) 2792ms
+     × la carte générée est identique au relevé du code d'aujourd'hui 1456ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  2 failed | 956 passed | 2 skipped (960)
+      Tests  6 failed | 10050 passed | 1 expected fail | 11 skipped (10068)
+tentatives sortantes : 0
+code 1
+=== tranche 3/3 22:04
+ ❯ |baenke| src/__tests__/lauf4/kontrollen.test.js (10 tests | 2 failed) 4690ms
+     × ① les fichiers de jour sont exactement ce que le générateur rend 156ms
+     × ⑦ chaque motif cité se lit à sa ligne de source 82ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed | 957 passed | 1 skipped (959)
+      Tests  2 failed | 11349 passed | 3 expected fail | 3 skipped (11357)
+tentatives sortantes : 0
+code 1
+=== fin 22:26
