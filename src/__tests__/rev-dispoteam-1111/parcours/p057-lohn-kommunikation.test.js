@@ -43,7 +43,7 @@ async function teamOeffnen() {
 }
 
 /* RÉÉCRITURE DÉCLARÉE (zéro rouge, train 34 ; A.u-app1, ordre de A 06:21Z) : depuis le hotfix Team 88504a86bd (ordre de
-   Wilfrid), le bloc du haut de Team (rubriques, bandeau Push, recherche, puces) s'ouvre REPLIÉ au bureau (kommAnsicht.js kopfZuStart).
+   Proprietaire), le bloc du haut de Team (rubriques, bandeau Push, recherche, puces) s'ouvre REPLIÉ au bureau (kommAnsicht.js kopfZuStart).
    On le déplie d'abord par son chevron, et on attend l'ÉTAT data-kopf="auf", pas un délai. Étape ajoutée ; aucune assertion touchée. */
 async function kopfAuf(page) {
   await page.waitForSelector("#komm-maquette #app[data-kopf]", { state: "attached", timeout: 30000 });

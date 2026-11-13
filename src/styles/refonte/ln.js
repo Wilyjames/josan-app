@@ -275,7 +275,7 @@ ${V} .lnwv-akt{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 }
 /* ---- fin ANKER-css-seite-ln-ordnung ---- */
 
-/* 09.11.2026, Wilfrid (captures téléphone) : « en bas des entêtes il ne doit y avoir AUCUN dashboard », « les entêtes sous
+/* 09.11.2026, Proprietaire (captures téléphone) : « en bas des entêtes il ne doit y avoir AUCUN dashboard », « les entêtes sous
    forme de lignes ». Au téléphone : ni la tête (.ln-kopf) ni les tuiles de chiffres (.kpis) ; les cinq Bereiche deviennent
    UNE ligne de pilules qui défile (titre et compteur ; la phrase reste pour le lecteur d'écran). « Fehlende anmahnen »
    reste dans la liste (seg offen/zeitraum) : aucun geste perdu. */

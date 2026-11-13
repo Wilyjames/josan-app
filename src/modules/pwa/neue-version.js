@@ -63,7 +63,7 @@ export function eingabeImDom(dokument) {
 }
 
 // ============================================================
-//  16.10.2026 · ORDRE DE WILFRID — « l'application se déconnecte trop vite…
+//  16.10.2026 · ORDRE DE PROPRIETAIRE — « l'application se déconnecte trop vite…
 //  ça se déconnecte brutalement à cause d'un update ou de je ne sais quoi ».
 //  La garde ne voyait que la SAISIE : un formulaire inscrit, ou un champ
 //  texte en focus avec une valeur. Qui travaillait SANS taper — lire le

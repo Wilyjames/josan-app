@@ -12,7 +12,7 @@ import { getPushStatus, subscribeToPush, pushProbeSenden } from "../notification
 export const zeigePushBanner = (status, { nurLesen = false, spaeter = false } = {}) =>
   !nurLesen && !spaeter && (status === "inaktiv" || status === "verweigert");
 
-/** 09.11 (Wilfrid : « ça redemande à chaque fois… les notifications ne marchent pas ») : un échec se DIT (avant : silence). */
+/** 09.11 (Proprietaire : « ça redemande à chaque fois… les notifications ne marchent pas ») : un échec se DIT (avant : silence). */
 export const pushFehlerText = (grund) => (grund === "verweigert"
   ? "Vom Browser blockiert — bitte Benachrichtigungen in den Browser-Einstellungen dieser Seite erlauben."
   : "Benachrichtigungen konnten nicht eingeschaltet werden" + (grund ? " (" + grund + ")" : "") + ". Bitte später erneut versuchen.");

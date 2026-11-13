@@ -1,4 +1,4 @@
-// Dokumentation (ordre de Wilfrid, 11.09.2026) — façade du module.
+// Dokumentation (ordre de Proprietaire, 11.09.2026) — façade du module.
 export {
   DOKU_BEREICH, PERIODEN, PERIODE_LABEL, ABTEILUNGEN, ALLE_ABTEILUNGEN_PROFILE,
   EMPFAENGER, VERLAUF_SPALTEN, DATUM_FELDER, LEER_TEXT,

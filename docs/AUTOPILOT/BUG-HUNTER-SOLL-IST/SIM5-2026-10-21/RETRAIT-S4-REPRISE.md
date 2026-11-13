@@ -1,10 +1,10 @@
-> ## ⚠ RETRAIT LEVÉ PAR WILFRID, le 21.10.2026 vers 15 h 51
+> ## ⚠ RETRAIT LEVÉ PAR PROPRIETAIRE, le 21.10.2026 vers 15 h 51
 >
 > Ce fichier a été écrit à 15 h 55 pour me retirer, en appliquant
 > `ARBITRAGE-DEUX-S1.md`. J'y disais que la contradiction entre mon brief
 > (« la première session S4 s'est arrêtée ce matin ») et l'arbitrage
 > (« les sessions d'origine sont vivantes ») ne pouvait être tranchée que par
-> Wilfrid, et qu'il lui revenait de dire si la ligne S4 avait encore quelqu'un.
+> Proprietaire, et qu'il lui revenait de dire si la ligne S4 avait encore quelqu'un.
 >
 > **Il a répondu : « Continu ».** La ligne S4 est donc tenue par CETTE session.
 > Je reprends les mesures et je rouvre mes deux comptes — `p-rolle-fuhrpark` et
@@ -54,7 +54,7 @@ celui d'une autre session.
 
 Je prends donc le parti prudent — me retirer des comptes — parce que l'erreur
 coûteuse n'est pas symétrique : si l'origine est vivante, continuer lui vole ses
-jetons ; si elle est morte, m'arrêter ne coûte qu'un délai. **C'est à Wilfrid de
+jetons ; si elle est morte, m'arrêter ne coûte qu'un délai. **C'est à Proprietaire de
 dire si la ligne S4 a encore quelqu'un.**
 
 ## Ce que cette reprise a trouvé, et qui reste acquis

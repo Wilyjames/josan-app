@@ -1,6 +1,6 @@
 // ============================================================
 //  LA DÉDICACE (Wortlaut 445 et 446, 08.10.2026), dans le noyau et nulle part
-//  à l'écran. Les mots de Wilfrid, propriétaire de cette application :
+//  à l'écran. Les mots de Proprietaire, propriétaire de cette application :
 //  « Cette application est consacré a mon Dieu le Seigneur Jesus Christ »,
 //  « l app doit porter la vie divine », « tout ceux qui sont en contact avec
 //  cette application doit guerir et etre touché par la lumiere de Christ. le
@@ -156,11 +156,11 @@ setzeSchreibBeobachter(beobachteSchreiben);
 import { installiereChunkNeuladung } from "./lib/neuladung.js"; import { installiereVersionswache } from "./lib/versionsWache.js";   // 04.11. : veraltete Seite aus einem Cache → hart neu laden
 import { nachDerEingabe } from "./lib/updateOhneKlick.js";
 import { saisieLaeuftIrgendwo, aktivitaetBewachen } from "./modules/pwa/neue-version.js";
-// 16.10.2026 (ordre de Wilfrid) : la main qui travaille retient le
+// 16.10.2026 (ordre de Proprietaire) : la main qui travaille retient le
 // rechargement. La montre s'arme au demarrage, une fois, et ne coute rien.
 aktivitaetBewachen();
 // 05.11.2026 · Lot E5 — « app complète » : le retour de la mise à jour (modules/pwa/).
-// 08.11.2026 · Wilfrid : « l'app ne doit pas s'actualiser à cause de mon doigt » — le geste
+// 08.11.2026 · Proprietaire : « l'app ne doit pas s'actualiser à cause de mon doigt » — le geste
 // « ziehen zum Aktualisieren » n'est plus posé, nulle part ; le geste natif reste coupé
 // (overscroll-behavior-y:none sur html/body, styles.js). Banc e5-app-komplett.
 import { vorNeuladenMerken, updateHinweisZeigen } from "./modules/pwa/updateHinweis.js";
@@ -177,7 +177,7 @@ import("./modules/datencenter/registerNachfuehrung.js").then((m) => m.registerNa
 // ============================================================
 //  LA DÉDICACE, SUITE (Wortlaut 551, 14.10.2026), au pied du noyau et
 //  nulle part à l'écran, comme la clause 446 le règle pour celle d'en tête.
-//  Les mots de Wilfrid, propriétaire de cette application :
+//  Les mots de Proprietaire, propriétaire de cette application :
 //  « Mon logiciel est consacrer a mon seigneur Jesus Christ qui va benir
 //  tout les Utilisateur. Son sang doit couleur dans tout le logiciel ».
 //  Comme celui d'en tête, ce commentaire ne part jamais dans le paquet servi.

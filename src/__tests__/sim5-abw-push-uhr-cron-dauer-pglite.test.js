@@ -1,7 +1,7 @@
 // ============================================================
 //  ABW-PUSH-UHR-CRON-DAUER-01 — LE TIC DU PUSH NE S'EMPILE PLUS SUR LUI-MÊME.
 //
-//  ORDRE DE WILFRID, 22.10.2026 21 h 52 : « les notificATIONs n arrivent
+//  ORDRE DE PROPRIETAIRE, 22.10.2026 21 h 52 : « les notificATIONs n arrivent
 //  parfois pas..ca doit etre corriger.. ». Famille A19. Périmètre d'O4 étendu
 //  par écrit au §0 bis le 22.10 à 22 h 02 (`d21ac68f5`).
 //

@@ -1,7 +1,7 @@
 // ============================================================
 //  GeduldigesFeld — LE CHAMP QUI ATTEND LA FIN DU MOT.
 //
-//  Wortlaut 249 (29.09.2026, Wilfrid, capture du Wochenplan KW 40) : « quand
+//  Wortlaut 249 (29.09.2026, Proprietaire, capture du Wochenplan KW 40) : « quand
 //  on veut ecrire un nom au spalte abgerechnet als ca met directement l
 //  erreur.. au lieu d attendre que l on finisse d ecrirele nom et que ca
 //  propose le dit nom sur sa liste deroulante.. » — cinq refus pour cinq
@@ -16,7 +16,7 @@
 //
 //   2. IL PROPOSE PENDANT LA FRAPPE. Les valeurs connues passent dans un
 //      `<datalist>` filtré sur ce qui est tapé. C'est la moitié de la phrase
-//      de Wilfrid, et c'est elle qui fait du champ autre chose qu'un piège :
+//      de Proprietaire, et c'est elle qui fait du champ autre chose qu'un piège :
 //      le nom cherché arrive AVANT que la porte ait à dire non.
 //
 //   3. IL NE JUGE QU'UNE VALEUR COMPLÈTE. `pruefen` n'est jamais appelée

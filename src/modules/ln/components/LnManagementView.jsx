@@ -25,7 +25,7 @@ import { C } from "../../../styles.js";
 // `isoDay` (BUGS-947 S154-5) : retrouver l'index du jour d'une période stockée.
 import { DAYS_S, dateLabel, isoDay, monthKey } from "../../../lib/dates.js";
 import { lnLohnWirkungText, ersterZuMonat, useGeschlosseneMonate } from "../lnMonatSperre.js";   // R3.5.1 L-B1
-// 23.10.2026 · Wortlaut de Wilfrid — le bouton disait `öffnen` et TELECHARGEAIT.
+// 23.10.2026 · Wortlaut de Proprietaire — le bouton disait `öffnen` et TELECHARGEAIT.
 // Or ce clic-la GARDE la decision qui met une journee de travail en paiement :
 // « le juger sur la premiere page n est pas le juger » (commentaire de `oeffnen`
 // ci-dessous). Il ouvre desormais une vue.
@@ -1804,7 +1804,7 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
                   <span className="b w150">⛽ {b.maName}</span>
                   <span>{eur(b.belegBetrag)}</span>
                   <span className="grow fns">{b.note ? "📝 „" + b.note + "“" : b.fahrt || ""}</span>
-                  {/* 24.09.2026 — ORDRE DE WILFRID (100 % Seitenabdeckung),
+                  {/* 24.09.2026 — ORDRE DE PROPRIETAIRE (100 % Seitenabdeckung),
                       fiche d'Abbildung `lnb-tankbeleg` : une proposition
                       MACHINE (b.vorschlagOffen, management.js) se lisait
                       comme une attribution déjà actée — même chip vert, même

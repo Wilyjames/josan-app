@@ -175,7 +175,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const mkNow = monthKey(new Date(jetztMin * 60000));
   const rows = useMemo(() => [...teil.geleistet.map((e) => zeile(e, heute)), ...teil.geplant.map((e) => zeile({ ...e, geplant: true }, heute))]
     .sort((a, b) => a.e.date - b.e.date), [teil, heute]);
-  const monate = useMemo(() => monatsBereich(mkNow, [...teil.geleistet, ...teil.geplant].map((e) => monthKey(e.date))), [teil, mkNow]);   // 2c (Wilfrid 09.11) : précédent ET suivant, toujours (stunden/monate.js)
+  const monate = useMemo(() => monatsBereich(mkNow, [...teil.geleistet, ...teil.geplant].map((e) => monthKey(e.date))), [teil, mkNow]);   // 2c (Proprietaire 09.11) : précédent ET suivant, toujours (stunden/monate.js)
   const [mon, setMon] = useState(mkNow);
   const datenMonate = useMemo(() => [...new Set([mkNow, ...teil.imZeitraum.map((e) => monthKey(e.date))])], [teil, mkNow]);
   const zu = useGeschlosseneMonate(datenMonate);   // une requête par mois : seulement ceux qui ont des heures (comme avant), pas toute la suite

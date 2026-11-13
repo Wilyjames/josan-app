@@ -2,7 +2,7 @@
 //  SIM5 · ABW-PLAN-CHAMPS-PERDUS-01, VOLET App.jsx — LE DEMI-
 //  ENREGISTREMENT QUI NE SE DIT PAS. (Campagne SIM5, ligne O1, la coque.)
 //
-//  CE QUE WILFRID A VU : une semaine « confirmée sans erreur », vide après
+//  CE QUE PROPRIETAIRE A VU : une semaine « confirmée sans erreur », vide après
 //  rechargement. Pas une erreur, pas un conflit : un SILENCE. Six cycles
 //  sur sept n'avaient même pas envoyé leur `plan_woche_schreiben`
 //  (evidence/S027-six-fix-final).

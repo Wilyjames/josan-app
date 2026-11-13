@@ -1,7 +1,7 @@
 // ============================================================
 //  04.09.2026, ronde 7 — LE BOUTON DE RETOUR DE LA VERWALTUNG.
 //
-//  RÈGLE POSÉE PAR WILFRID LE 04.09 : « toute décision tranchée reste
+//  RÈGLE POSÉE PAR PROPRIETAIRE LE 04.09 : « toute décision tranchée reste
 //  RÉVISABLE par un rôle habilité, avec un MOTIF obligatoire, une ligne de
 //  Verlauf avant/après, la cloche au demandeur, et le verrou du mois clos qui
 //  refuse. » Quatre portes de retour naissent le même jour dans ce module

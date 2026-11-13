@@ -1,5 +1,5 @@
 // ============================================================
-//  24.09.2026 — ORDRE DE WILFRID (« fais tout pour avoir 100 % de
+//  24.09.2026 — ORDRE DE PROPRIETAIRE (« fais tout pour avoir 100 % de
 //  Seitenabdeckung ») : MÊME DÉFAUT QUE ANTRAEGE, MÊME JOUR, CÔTÉ
 //  KRAFTSTOFF.
 //

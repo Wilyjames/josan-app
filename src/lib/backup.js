@@ -1,6 +1,6 @@
 // ============================================================
 //  DOCTRINE — UNE RESTAURATION EST UN RETOUR DANS LE TEMPS, UNE PURGE SE
-//  REJOUE APRÈS (Wilfrid, décision n°24 du 05.09.2026, S39 « Backup et droit
+//  REJOUE APRÈS (Proprietaire, décision n°24 du 05.09.2026, S39 « Backup et droit
 //  à l'effacement »).
 //
 //  LA QUESTION POSÉE. Un homme demande l'effacement de ses données ; la
@@ -35,7 +35,7 @@
 //  fichier reste chez l'utilisateur (téléchargement local du navigateur).
 //
 //  02.09.2026 — LES 32 AGENTS ONT MESURÉ DIX DÉFAUTS DANS CE FICHIER, et
-//  Wilfrid a tranché les règles le même soir. Ce qui change, en une ligne
+//  Proprietaire a tranché les règles le même soir. Ce qui change, en une ligne
 //  chacun, avec la clef du registre :
 //   · la photo dit de quel MONDE elle vient, et une photo de la démo ne rentre
 //     jamais dans le réel (Q43, K-1525) ;
@@ -61,7 +61,7 @@
 //   · l'effacement des protocoles laissait sa trace sur l'écran d'AUDIT et
 //     rien sur l'écran du JOURNAL qu'il venait de vider (R26 ⒬).
 //
-//  03.09.2026 — WILFRID TRANCHE (Q3) : LES DEUX BOUTONS DE LA CARTE
+//  03.09.2026 — PROPRIETAIRE TRANCHE (Q3) : LES DEUX BOUTONS DE LA CARTE
 //  « Zurücksetzen » EXIGENT LA MÊME CHOSE. « Alle System- und
 //  Materialprotokolle endgültig leeren » demande désormais un MOTIF
 //  obligatoire (blancs compris refusés, comme la remise à zéro globale) et
@@ -69,7 +69,7 @@
 //  qui est un rôle et non quelqu'un (n°159). Voir `adminProtokolleLoeschen`.
 // ============================================================
 import { sGet, sSet, sSeriell, DEMO, istGlobalDemo, istKollision } from "./storage.js"; import { neueElementSid, neueTechnischeId } from "./elementSid.js"; import { ersetzenMitLoeschGeste } from "./dokument/loeschGeste.js"; import { frischGelesen, sGetPraefix } from "./storage.js"; import { leseFehlerFuer } from "./leseFehler.js";   // H3 · tours 3-5 : le filet creux (fin du fichier)
-// 03.09.2026 — WILFRID TRANCHE (Q3) : le « qui » de l'audit se mesure avec la
+// 03.09.2026 — PROPRIETAIRE TRANCHE (Q3) : le « qui » de l'audit se mesure avec la
 // règle de la maison (n°159, verlauf.js l.91) — un RÔLE n'est jamais un auteur.
 // 05.09.2026, S100 : `verlaufListe` — la trace du geste EXISTE depuis la ronde
 // ABC ; ce qui manquait était son LECTEUR (`letzteBackupSpur`, plus bas).
@@ -168,7 +168,7 @@ export const STATE_KEYS = [
   // (`lib/kaskade-journal.js`). Il est ici, dans la portée du RESET, et non
   // dans la seule portée de sauvegarde, pour deux raisons opposées et
   // également vraies :
-  //  · une sauvegarde doit l'emporter — décision 24 de Wilfrid, « une
+  //  · une sauvegarde doit l'emporter — décision 24 de Proprietaire, « une
   //    restauration est un retour dans le temps, la purge se rejoue après » :
   //    une suppression coupée au milieu doit pouvoir se finir après coup ;
   //  · un Werksreset doit le vider — sinon la première ouverture qui suit
@@ -720,7 +720,7 @@ export async function letzteBackupSpur() {
 //  restauration chez master et chefin, motif Wiederherstellung ».
 //
 //  UNE SEULE ADRESSE, ET C'EST LA DOCTRINE. `dispo:master` n'existe pas et ne
-//  doit pas naître : Wilfrid a tranché le 11.08 (n°59, notifications/logic.js
+//  doit pas naître : Proprietaire a tranché le 11.08 (n°59, notifications/logic.js
 //  `SIEHT_ALLE_DISPO`) — « l'Administrator VOIT TOUT ; on ne l'adresse pas
 //  pour autant, c'est une règle de LECTURE, pas d'émission ». La cloche part
 //  donc à `dispo:chefin`, la seule qui répond de la donnée, et l'Administrator
@@ -1086,7 +1086,7 @@ export async function dashboardsZuruecksetzen({ wer, grund, rolle = null, client
   const auditVorher = await dashboardResetAudit();
   // Q47 (02.09) : la Personalakte porte les FICHIERS des papiers et le journal
   // des accès médicaux — les papiers survivent, elle survit avec eux.
-  // Q45 · 02.09.2026 — décision de Wilfrid, les 245 : `state:qualis` (le
+  // Q45 · 02.09.2026 — décision de Proprietaire, les 245 : `state:qualis` (le
   // CATALOGUE des qualifications) rejoint les clés gardées. Ce qui est
   // remplacé : la portée « décidée et écrite » de l'AUDIT 06.08
   // (JOSAN-P1-009), « ce qu'un reset détruit reste décidé par STATE_KEYS » —
@@ -1327,7 +1327,7 @@ export async function adminProtokolleLoeschen({ wer, grund, rolle = null, client
   // 17.10.2026 (train 4, W1) — le droit AVANT le motif : un appelant sans
   // droit n'apprend pas ce que la porte exige (meme garde que ses voisines).
   nurMaster(rolle);
-  // 03.09.2026 — WILFRID TRANCHE (Q3) : LE MOTIF EST OBLIGATOIRE, BLANCS
+  // 03.09.2026 — PROPRIETAIRE TRANCHE (Q3) : LE MOTIF EST OBLIGATOIRE, BLANCS
   // COMPRIS, comme chez le voisin `dashboardsZuruecksetzen` (l.288-289).
   // Ce qui est remplacé : `grund: String(grund || "").trim() || null` — le
   // motif était FACULTATIF et l'écran ne le demandait même pas. Mesuré sur le
@@ -1351,7 +1351,7 @@ export async function adminProtokolleLoeschen({ wer, grund, rolle = null, client
     if (letzte && letzte.ruf === ruf && letzte.aktion === "protokolle_geloescht")
       return { geloescht: true, eintrag: letzte, unveraendert: true };
   }
-  // 03.09.2026 — WILFRID TRANCHE (Q3) : L'AUDIT NOMME LA PERSONNE, JAMAIS
+  // 03.09.2026 — PROPRIETAIRE TRANCHE (Q3) : L'AUDIT NOMME LA PERSONNE, JAMAIS
   // « Administrator » PAR DÉFAUT. Ce qui est remplacé : `String(wer ||
   // "Administrator")`. « Administrator » est un RÔLE — le n°159 l'a compté
   // 100 fois dans la case « qui » d'un journal de 310 entrées où 64 seulement
@@ -1366,7 +1366,7 @@ export async function adminProtokolleLoeschen({ wer, grund, rolle = null, client
   // n'invente aucun être humain : la case dit franchement qu'elle est vide.
   const person = akteurPerson(wer) || akteurPerson(verlaufAkteur()) || null;
   const { backup, behalten } = await sicherungAblegen(AUTO_RESET_BACKUP_KEY, await h3FotoSicher((h3Notiz) => sammleBackup({ h3Notiz }), "Löschen abgebrochen: Stand"));   // R24-01 (M1.r24, 11.11) : une lecture tombée pendant la photo ARRÊTE le geste — une photo creuse, restaurée, viderait le magasin non lu
-  // Q48 · 02.09.2026 — décision de Wilfrid, les 245 : l'AUDIT DES REMISES À
+  // Q48 · 02.09.2026 — décision de Proprietaire, les 245 : l'AUDIT DES REMISES À
   // ZÉRO survit à l'effacement des protocoles. Ce qui est remplacé : le
   // `await sSet(ADMIN_RESET_AUDIT_KEY, [])` de cette fonction, justifié
   // jusqu'ici par le Wortlaut n°41 (« même les Protokolle » du jeu de test).
@@ -1576,7 +1576,7 @@ export function backupPruefen(obj, { leerVerbieten = false } = {}) {
 //  s'éteignait. Or c'est précisément le refus qui doit se relire après coup —
 //  quelqu'un a présenté à la porte d'entrée de la maison un fichier venu de la
 //  DÉMO, d'un autre format, ou vide, et plus rien nulle part ne disait qu'il
-//  l'avait tenté, ni qui, ni combien de fois. Le bord du scénario (« Wilfrid
+//  l'avait tenté, ni qui, ni combien de fois. Le bord du scénario (« Proprietaire
 //  retente le même refus deux fois ») ne se voyait pas davantage.
 //
 //  CE QUE ÇA FAIT, ET CE QUE ÇA NE FAIT PAS. La trace ne REFUSE rien et ne

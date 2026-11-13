@@ -24,7 +24,7 @@
 //
 //  PREVENIR N'EST PAS DECIDER : le Vigile ne replanifie rien, ne
 //  debloque rien, ne regle rien. L'horizon et les destinataires de la
-//  Morgenlage appartiennent a Wilfrid (concept 15) — 90 jours est une
+//  Morgenlage appartiennent a Proprietaire (concept 15) — 90 jours est une
 //  proposition datee du 27.08.
 // ============================================================
 
@@ -148,7 +148,7 @@ if (istEinstieg(import.meta.url, process.argv[1])) {
   const doc = [
     `# MORGENLAGE — ${jetzt.toISOString().slice(0, 10)}`,
     "",
-    `Horizont : ${HORIZONT_VORSCHLAG} jours (proposition — la decision appartient a Wilfrid).`,
+    `Horizont : ${HORIZONT_VORSCHLAG} jours (proposition — la decision appartient a Proprietaire).`,
     "",
     "## Ce qui casse sous SEPT jours",
     "",

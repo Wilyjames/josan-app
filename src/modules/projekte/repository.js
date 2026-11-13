@@ -166,7 +166,7 @@ export const aktenRepository = {
   },
   /** A14 · 22.10.2026 — UN PUNKT DE LA BAUSTELLEN-CHECKLISTE, ABGEZEICHNET
    *  PAR LA PERSONNE QUI A CONTRÔLÉ. Note 29 du Wortlaut, amendée sur la
-   *  parole de Wilfrid : « oui, la personne qui a contrôlé peut cocher
+   *  parole de Proprietaire : « oui, la personne qui a contrôlé peut cocher
    *  elle-même dans l'app avec son nom et l'heure ».
    *
    *  L'HEURE EST PRISE ICI, ET NULLE PART AILLEURS. L'écran s'interdit
@@ -249,7 +249,7 @@ export const aktenRepository = {
    *  partir d'elle, et sur deux lignes il ne lisait que la première (il
    *  classait alors la porte « nur Lesen », sans un contrôle).
    *  Le droit est le domaine `akte`, ouvert aux quatorze profils sur décision
-   *  de Wilfrid du 29.09 (roles.js) ; `setzen`, plus haut, reste `projekte`. */
+   *  de Proprietaire du 29.09 (roles.js) ; `setzen`, plus haut, reste `projekte`. */
   async konsolidieren({ gruppe, kunde = "", jahr = null, jetzt = new Date() } = {}, { drole = null, schreibRechte = undefined, akteur = null, grund = "" } = {}) {
     const wer = aktenRolle(drole);
     if (!darfSchreiben("akte", wer, schreibRechte === undefined ? schreibRechteAktuell() : schreibRechte)) throw akteAnlegenRechtFehlt(wer);
@@ -448,7 +448,7 @@ const _projekteRepositoryRoh = {
     if (schonWeg) return;
     let weg = 0;
     const entschieden = [];
-    //  G25 (Wilfrid 09.11.2026) : « genehmigt/abgerechnet ARCHIVÉS, jamais supprimés ».
+    //  G25 (Proprietaire 09.11.2026) : « genehmigt/abgerechnet ARCHIVÉS, jamais supprimés ».
     //  Un avenant DÉCIDÉ reste dans state:nachtraege, marqué `archiviert` (avec quand
     //  et pourquoi) ; seuls les avenants non décidés partent (au Papierkorb, trg_93).
     //  Le serveur le tient aussi : trg_18b (20261109110200) refuse qu'un décidé parte.
@@ -527,7 +527,7 @@ const _projekteRepositoryRoh = {
   /** L'acceptation de l'Auftrag sous conditions EXPLICITES. Le droit se juge
    *  ICI : celui de trancher une décision d'argent sur l'Auftrag, emprunté à
    *  la matrice (`nachtrag_entscheiden`, Geschäftsführung et Administrator)
-   *  tant que Wilfrid n'a pas nommé le sien (offen du rapport S7). Sans
+   *  tant que Proprietaire n'a pas nommé le sien (offen du rapport S7). Sans
    *  profil, la porte refuse : un garde-fou qui s'ouvre quand l'appelant
    *  oublie de se nommer ne garde rien. */
   async varianteAnnehmen(projektId, varianteId, { bedingungen, grund } = {}, akteur, { drole = null, schreibRechte = undefined } = {}) {

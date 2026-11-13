@@ -16,9 +16,9 @@
 //
 //  CE QUE LA RELECTURE DES PORTES A TROUVE, ET QUE CE BANC EPINGLE :
 //
-//  ① LE FICHIER DATEV CONTREDISAIT UNE DECISION DE WILFRID. La passe du
+//  ① LE FICHIER DATEV CONTREDISAIT UNE DECISION DE PROPRIETAIRE. La passe du
 //    05.09 avait lu l'exigence de S52 (« 2 postes 2000 ») comme une exigence
-//    du fichier comptable et ouvert une ligne 2000 par retenue. Wilfrid avait
+//    du fichier comptable et ouvert une ligne 2000 par retenue. Proprietaire avait
 //    tranche la meme question le matin meme, sur S30 : « 2 · Lohnart 2000
 //    unique au DATEV — UNE LIGNE, doctrine n°113 tient ; le cahier se
 //    corrige » (ENTSCHEIDUNGEN-26-2026-09-05.md). Le correcteur de S30 l'avait

@@ -1,8 +1,8 @@
 // ============================================================
-//  LE MOIS DANS LEQUEL ON VIT S'OUVRE — K-1417, décision de Wilfrid du
+//  LE MOIS DANS LEQUEL ON VIT S'OUVRE — K-1417, décision de Proprietaire du
 //  02.09.2026.
 //
-//  CE QUI L'A FAIT NAÎTRE : Wilfrid, à l'écran, en production : « dans
+//  CE QUI L'A FAIT NAÎTRE : Proprietaire, à l'écran, en production : « dans
 //  monat&statistique ca spingen d aout a decembre ce n est pas normal », puis,
 //  de lui-même : « je ne sais pas si c est parcequ il ya que des datens pour
 //  ces mois la..si c est le cas c est que c est normal ». Reproduit dans son

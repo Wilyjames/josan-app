@@ -8,7 +8,7 @@ La tâche cron `push-uhr` (planification `* * * * *`) appelait `public.push_uhr_
 
 À 10:27:42 UTC, lecture directe du catalogue : zéro fonction `push_*` dans `public`, pas de table `push_uhr`. Une fenêtre PowerShell avait pourtant affiché « appliqué » pour la chaîne quelques minutes avant, avec une relecture listant douze fonctions : ce qu'elle a touché n'est pas ce staging, ou l'application a échoué derrière un retour qui disait oui (la première tentative avait cassé sur un délai réseau vers l'API). Le schéma a fait foi.
 
-## Ce qui l'a fermé, par la main de Wilfrid
+## Ce qui l'a fermé, par la main de Proprietaire
 
 Vers 10:30 UTC : repose de `20260925090000` sur le staging par `migration-anwenden.mjs`, qui porte depuis la fusion de l'agent B2 l'inscription au registre APRÈS application réussie et relue (« Registre : 20260925090000 inscrit dans supabase_migrations.schema_migrations, et relu »). Lecture : `count(*) where proname like 'push_%'` rend 10, soit les douze fonctions du fichier moins les deux `notification_*` sans le préfixe. Puis `cron.unschedule('push-uhr')` rend `true`.
 
@@ -16,7 +16,7 @@ Vers 10:30 UTC : repose de `20260925090000` sur le staging par `migration-anwend
 
 ## État des deux mondes à 10:34 UTC
 
-Staging : chaîne posée, horloge désactivée, cohérent et inerte. Production : rien de posé, rien qui tourne, cohérent et inerte. Le push ne vit nulle part, et c'est un état sûr, pas une panne. Le rendre vivant demande de reposer l'horloge ou de replanifier la tâche sur le staging, puis la chaîne et l'horloge en production ; l'horloge installe `pg_cron` et `pg_net` et ouvre les requêtes HTTP sortantes à la base, ce qui est une décision de droit de Wilfrid.
+Staging : chaîne posée, horloge désactivée, cohérent et inerte. Production : rien de posé, rien qui tourne, cohérent et inerte. Le push ne vit nulle part, et c'est un état sûr, pas une panne. Le rendre vivant demande de reposer l'horloge ou de replanifier la tâche sur le staging, puis la chaîne et l'horloge en production ; l'horloge installe `pg_cron` et `pg_net` et ouvre les requêtes HTTP sortantes à la base, ce qui est une décision de droit de Proprietaire.
 
 ## Ce que l'épisode apprend
 

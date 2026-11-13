@@ -25,7 +25,7 @@
 //  LE REMÈDE EST CELUI DE npm, PAS UN NOUVEAU RITE. `prepare` tourne à chaque
 //  `npm install` et à chaque `npm ci` : quiconque prépare ce dépôt pour y
 //  travailler arme le garde sans le savoir, sur les trois systèmes. Node
-//  plutôt qu'une ligne de shell parce que le poste de Wilfrid est sous
+//  plutôt qu'une ligne de shell parce que le poste de Proprietaire est sous
 //  Windows : `>/dev/null` n'y veut rien dire, et un `prepare` qui casse
 //  l'installation serait pire que le défaut.
 //

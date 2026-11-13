@@ -9,7 +9,7 @@
 //  écrivain de l'app ne pose un lundi en date seule aujourd'hui. « Pas encore »
 //  n'est pas « jamais » — un outil, un import à la main ou un magasin écrit
 //  hors chemin pose un jour sans heure, et c'est déjà arrivé aux instruments.
-//  Wilfrid, 13.10.2026 : « corrige aussi les restes latents ».
+//  Proprietaire, 13.10.2026 : « corrige aussi les restes latents ».
 //
 //  LA FAUTE, UNE SEULE, SOUS QUATRE VISAGES. Une chaîne « AAAA-MM-JJ » donnée
 //  à `new Date()` se lit MINUIT UTC, soit 01:00 ou 02:00 à Berlin. Soustraire

@@ -1,5 +1,5 @@
 // ============================================================
-//  09.11.2026 · HOTFIX (Wilfrid, via A) — la liste des chats de Team Dispo :
+//  09.11.2026 · HOTFIX (Proprietaire, via A) — la liste des chats de Team Dispo :
 //   ① DEUX CÔTÉS, jamais mélangés : « Disposition » (Ganzes Team, collègues, groupes Dispo, Archiv) puis « Mitarbeiter »
 //      (Alle, Brett, chantiers, fils des Mitarbeiter, Unterweisungen) ; tri par dernier message DANS chaque côté ; titres à l'écran ;
 //   ② les messages AUTOMATIQUES du système (sans auteur humain) n'apparaissent ni comme ligne, ni comme aperçu, ni au compteur ;
@@ -53,10 +53,10 @@ describe("HOTFIX 09.11 · liste des chats Team Dispo", () => {
   it("② fil d'un Mitarbeiter : un message système n'est ni la ligne, ni l'aperçu, ni compté", () => {
     const mas = [{ id: "m1", name: "Behzad Khairi" }, { id: "m2", name: "Timon Neuber" }];
     const msgs = [
-      { id: "h1", maId: "m1", from: "dispo", von: "Wilfrid", topic: "allgemein", text: "Kommst du morgen?", ts: T(8) },
+      { id: "h1", maId: "m1", from: "dispo", von: "Proprietaire", topic: "allgemein", text: "Kommst du morgen?", ts: T(8) },
       { id: "p1", maId: "m1", from: "dispo", topic: "allgemein", text: "📅 Dein Plan KW 46 …", ts: T(12), rd: true },              // plan : sans auteur
       { id: "abw:a1:genehmigt", maId: "m1", from: "dispo", von: "Disposition", topic: "allgemein", text: "✅ Urlaub — genehmigt", ts: T(13) },
-      { id: "l1", maId: "m1", from: "dispo", von: "Wilfrid", topic: "ln", text: "📄 LN fehlt: Lohr am Main · 28.09.26", ts: T(14) },
+      { id: "l1", maId: "m1", from: "dispo", von: "Proprietaire", topic: "ln", text: "📄 LN fehlt: Lohr am Main · 28.09.26", ts: T(14) },
       { id: "a1", maId: "m1", from: "dispo", topic: "antrag", text: "❌ Dein Antrag wurde abgelehnt", ts: T(15) },
       { id: "s1", maId: "m2", from: "dispo", topic: "allgemein", text: "⏰ Wochenplan bestätigen", ts: T(9) },                       // m2 : que du système
     ];
@@ -73,19 +73,19 @@ describe("HOTFIX 09.11 · liste des chats Team Dispo", () => {
     expect([...ohneFilter.keys()]).toEqual(["m1", "m2"]);
     expect(ohneFilter.get("m1").id).toBe("a1");
   });
-  it("② les deux formes de la capture de Wilfrid (21:53) ne sont plus l'aperçu : ✋ ABSAGE (Kamal S.) et ✅ … — genehmigt (Rodrigue W. N.)", () => {
+  it("② les deux formes de la capture de Proprietaire (21:53) ne sont plus l'aperçu : ✋ ABSAGE (Kamal S.) et ✅ … — genehmigt (Rodrigue W. N.)", () => {
     const mas = [{ id: "k", name: "Kamal S." }, { id: "r", name: "Rodrigue W. N." }];
     const msgs = [
       { id: "k0", maId: "k", from: "ma", topic: "allgemein", text: "Ich komme morgen später", ts: T(8), rd: true },
       { id: "k1", maId: "k", from: "ma", topic: "allgemein", text: "✋ ABSAGE · Lohr Am Main · Freitag 16.10.26: krank", ts: T(12), rd: false },
-      { id: "r0", maId: "r", from: "dispo", von: "Wilfrid", topic: "allgemein", text: "Termin passt?", ts: T(9) },
+      { id: "r0", maId: "r", from: "dispo", von: "Proprietaire", topic: "allgemein", text: "Termin passt?", ts: T(9) },
       { id: "u-alt-1", maId: "r", from: "dispo", von: "Verwaltung", topic: "allgemein", text: "✅ Mitarbeitergespräch — genehmigt · 12.11.2026", ts: T(13) },
       { id: "n1", maId: "k", from: "ma", topic: "problem", text: "🚨 NOTFALL-STANDORT von Kamal: https://maps.google.com/?q=1,2", ts: T(7), rd: true },
     ];
     expect(istAutomatisch(msgs[1])).toBe(true);
     expect(istAutomatisch(msgs[3])).toBe(true);
     expect(istAutomatisch(msgs[4])).toBe(false);                       // l'urgence reste visible
-    expect(istAutomatisch({ from: "dispo", von: "Wilfrid", text: "✅ erledigt, danke" })).toBe(false);   // un ✅ écrit à la main, sans « — »
+    expect(istAutomatisch({ from: "dispo", von: "Proprietaire", text: "✅ erledigt, danke" })).toBe(false);   // un ✅ écrit à la main, sans « — »
     const l = maFaedenListe(mas, msgs, null);
     expect(l.find((x) => x.ma.id === "k")).toMatchObject({ letzte: { id: "k0" }, u: 0 });
     expect(l.find((x) => x.ma.id === "r").letzte.id).toBe("r0");

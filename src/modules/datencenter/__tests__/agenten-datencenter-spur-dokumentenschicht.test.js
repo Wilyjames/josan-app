@@ -1,7 +1,7 @@
 // ============================================================
 //  AGENT DATENCENTER · 03.09.2026 — LA COUCHE DOCUMENT DÉCIDAIT SANS TÉMOIN.
 //
-//  DÉCISION DE WILFRID (« corrige tout », 03.09.2026). La garde n°158 nommait
+//  DÉCISION DE PROPRIETAIRE (« corrige tout », 03.09.2026). La garde n°158 nommait
 //  `datencenter.einstellungenSpeichern` dans sa liste BEKANNT : le centre
 //  n'appelait pas le journal universel, ET son module écrit par cette porte
 //  unique deux choses de nature très différente —

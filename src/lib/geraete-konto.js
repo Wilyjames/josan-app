@@ -1,7 +1,7 @@
 // ============================================================
 //  LES RÉGLAGES DE CE POSTE, CLOISONNÉS PAR COMPTE.
 //
-//  DÉCISION DE WILFRID, 21.10.2026 au soir, lecture (c) : « `josan:anzeige`
+//  DÉCISION DE PROPRIETAIRE, 21.10.2026 au soir, lecture (c) : « `josan:anzeige`
 //  se cloisonne PAR COMPTE, SUR L'APPAREIL. Chacun retrouve SON choix sur CE
 //  poste ; le compte suivant n'hérite plus de rien. » `josan:navigation`
 //  (les récents et les favoris) suit la même règle : elle ne porte aucun

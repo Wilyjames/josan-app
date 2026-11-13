@@ -44,7 +44,7 @@
 //  laissant croire que la saisie a été comprise.
 //
 //  RÈGLE MÉTIER : non. Ce que la matrice réglable doit contenir appartient
-//  à Wilfrid ; qu'une clause du Wortlaut ait un MÉCANISME est la rubrique
+//  à Proprietaire ; qu'une clause du Wortlaut ait un MÉCANISME est la rubrique
 //  A4, et c'est ce que ce banc mesure.
 //
 //  ———————————————————————————————————————————————————————————
@@ -71,7 +71,7 @@
 //     juste, c'est le validateur qui mentait.
 //
 //  CE QUI RESTE HORS DE CE BANC : le CONTENU de la matrice (qui doit écrire
-//  où) reste la décision de Wilfrid ; ce banc ne mesure que l'existence du
+//  où) reste la décision de Proprietaire ; ce banc ne mesure que l'existence du
 //  mécanisme et l'accord entre le validateur et l'appliqueur.
 // ============================================================
 import { describe, it, expect } from "vitest";

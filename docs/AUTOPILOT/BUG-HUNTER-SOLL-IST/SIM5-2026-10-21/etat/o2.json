@@ -39,7 +39,7 @@
   "ce_que_j_ai_change": "je passe du REBASE au MERGE pour suivre sim5/kampagne. Le rebase réécrivait mes commits et imposait un push forcé à chaque avancée ; le merge garde les pushs en fast-forward.",
   "verification_du_passe": "avant que cette règle n'existe, j'ai poussé trois fois en --force-with-lease (89a3d6177→d1ad2d558→78bb6ac90→7d6b2719a). Contrôlé après coup : origin/sim5/korrektur ne portait QUE mes propres commits (les quatre « SIM5 O2 », auteur Claude de cette session) au-dessus de kampagne ; le lease a refusé toute surprise et AUCUN travail de jumelle n'a été écrasé. Plus aucun push forcé désormais."
  },
- "decisions_de_wilfrid_lues": {
+ "decisions_de_proprietaire_lues": {
   "modele_LNW": "tranché 21.10 ~12 h 40, lecture (b) : un seul client KUNDE-MUSTER, un seul lnwTyp, le scan papier de B comme refus MANUEL du gabarit à l'envoi. Ne pas compter comme écart que le type ne diverge pas par chantier ; en revanche l'absence de tout moyen de refuser le gabarit et déposer un scan EST un écart. Noté : si un tel écart arrive et que sa cause tombe dans src/lib/lnw.js, il est pour moi."
  },
  "a_surveiller_pas_encore_a_moi": [
@@ -89,7 +89,7 @@
    "ferme": "SOLL-TO-DECIDE-X18-DST-01, pour la part qui tombe dans src/lib",
    "verdict": "VERT",
    "commit": "6887a2fdc",
-   "decision": "Wilfrid, 21.10.2026 au soir : « la nuit du 25.10 compte le temps reellement ecoule (la nuit fait 9 h de presence reelle), pour le repos et la paie »",
+   "decision": "Proprietaire, 21.10.2026 au soir : « la nuit du 25.10 compte le temps reellement ecoule (la nuit fait 9 h de presence reelle), pour le repos et la paie »",
    "fichiers": [
     "src/lib/dates.js — AJOUT de minutenSeitBasis(), en FIN de fichier (derniere citation LAUF 4 : 222-223)",
     "src/lib/lohn.js:926-929 — netMinutes(von, bis, datum), datum FACULTATIF (1183 lignes, inchange)",
@@ -124,7 +124,7 @@
    "ferme": "BLANC-O2-X18-ZUSCHLAG-01 (ouvert par moi-meme a 21 h 15, ferme a 23 h 00)",
    "verdict": "VERT",
    "commit": "4b8399086",
-   "decision": "Wilfrid, 21.10.2026 ~22h20, delegue (« decide tt selon tn vorschlag ») ; tranchee selon la recommandation posee : la boucle du Wortlaut 455 se reecrit pour des majorations EXACTES, et l attribution du JOUR ne change pas. Les DEUX moities sont tenues : la regle du 455 est intacte, mot pour mot, a sa place.",
+   "decision": "Proprietaire, 21.10.2026 ~22h20, delegue (« decide tt selon tn vorschlag ») ; tranchee selon la recommandation posee : la boucle du Wortlaut 455 se reecrit pour des majorations EXACTES, et l attribution du JOUR ne change pas. Les DEUX moities sont tenues : la regle du 455 est intacte, mot pour mot, a sa place.",
    "cause": "zuschlaegeFuer posait ses majorations sur des creneaux d HORLOGE (brut = b0 - a = 480 min) avec ratio = min(1, net/brut) PLAFONNE a 1. Les 495 min payees de la nuit du 24 au 25.10.2026 ne rentraient pas dans 480. Agrandir brut n aurait pas suffi : les 540 min ecoulees ne se projettent pas sur 22:00->07:00 par une somme, puisque l heure vecue DEUX FOIS est 02:00-03:00.",
    "fichiers": [
     "src/lib/lohn.js:633, 638, 656-657, 661-664 — quatre remplacements 1:1 dans le corps de zuschlaegeFuer, la boucle parcourt gel[] au lieu de brut",
@@ -173,7 +173,7 @@
  },
  "fait_de_machine_21_10_nuit": "RAM mesuree avant chaque lot lourd (Get-CimInstance Win32_OperatingSystem). Machine a 7,4 Go au total. Depart 585 Mo libres, puis 553 Mo avant le lot des voisins : sous le seuil de 600 Mo, attente de 90 s, remontee a 2 270 Mo (une autre fenetre a rendu la main). LE MEME BANC, LE MEME ARBRE, A QUATRE MINUTES D ECART : 10,73 s a 553 Mo libres, 3,97 s a 2 270 Mo. La lenteur des mesures de ce soir est une contention memoire de la machine, PAS un cout du code ni un defaut Josan.",
  "lot_22_10_cloisonnement_par_compte": {
-  "decision": "Wilfrid, 21.10.2026 au soir, lecture (c) : josan:anzeige ET josan:navigation se cloisonnent PAR COMPTE, SUR L'APPAREIL. Chacun retrouve SON choix sur CE poste ; le compte suivant n'herite plus de rien. Confirmee et attribuee a O2 par la decision de coordination du 22.10 au matin n'7 (CONSIGNES §0 bis).",
+  "decision": "Proprietaire, 21.10.2026 au soir, lecture (c) : josan:anzeige ET josan:navigation se cloisonnent PAR COMPTE, SUR L'APPAREIL. Chacun retrouve SON choix sur CE poste ; le compte suivant n'herite plus de rien. Confirmee et attribuee a O2 par la decision de coordination du 22.10 au matin n'7 (CONSIGNES §0 bis).",
   "wortlaut_208_tient": "OUI, entier. Rien ne monte au serveur : la langue reste une decision de CE poste, ohneAnzeige la retire toujours de ce qui part au magasin partage. On a seulement arrete qu'elle traverse les PERSONNES. La langue d'un salarie reste celle de son dossier (stammdaten.sprache) ; App.jsx:3089 n'a pas eu a bouger.",
   "rouge_d_abord": "evidence/ABW-X14-ACCOUNT-02/fix/rouge.txt — banc d'O1 copie et etendu de 8 clauses, joue sur src/lib/ui-schrift.js REMIS A HEAD (copie de fichier, l'index git partage n'est pas touche) : 5 rouges, 9 verts. Rouge central : « B n'a rien choisi ici : il ne recupere ni la langue ni le theme de A : expected { theme: 'dark', lang: 'ro' } to deeply equal {} ». La clause ⑨ (josan:navigation) est deja verte la : merkSpeicher() vit entier dans le module neuf et ne depend pas de ui-schrift.js — le rouge mesure exactement ce que le cablage repare. Le tout premier rouge, module pose mais INERTE, rendait 6 rouges sur 14, ⑨ comprise.",
   "cause": "Une seule case par clef de l'appareil, SANS NOM DE PROPRIETAIRE. src/lib/ui-schrift.js (cinq acces directs a josan:anzeige) et src/lib/navigation/merkliste.js:82,88 (deux acces a josan:navigation). Ce n'est PAS un oubli d'effacement a la deconnexion : geraete-schluessel.js:8-13 dit pourquoi on n'efface pas. Une case qui ne dit pas a qui elle est se donne au premier venu.",

@@ -236,7 +236,7 @@ export const KRAFTSTOFF_STATUS = [
 
 /** Chip de statut côté MA : couleur (classes .kf-chip.*) + libellé DE (clé tt).
  *
- *  24.09.2026 — ORDRE DE WILFRID (100 % Seitenabdeckung) : `key` s'ajoute au
+ *  24.09.2026 — ORDRE DE PROPRIETAIRE (100 % Seitenabdeckung) : `key` s'ajoute au
  *  même titre que `antraege/logic.js#statusInfo` (même défaut, même jour) —
  *  une recette qui ne lit que `farbe` ne peut pas distinguer deux statuts
  *  qui partagent une couleur. `key` porte le CODE du statut, jamais le mot
@@ -275,7 +275,7 @@ export function belegNochNichtFaellig(anfrage, now = new Date()) {
   const heute = berlinTag(now);
   return !!t && !!heute && t > heute;
 }
-/** HOTFIX 11.11 (Wilfrid, capture 14:42) : « joindre le Tankbeleg n est plus accessible ». Une Anfrage angenommen et payée pour
+/** HOTFIX 11.11 (Proprietaire, capture 14:42) : « joindre le Tankbeleg n est plus accessible ». Une Anfrage angenommen et payée pour
  *  une Schicht À VENIR (on fait le plein la veille) : belegNochNichtFaellig rend belegFehlt faux — juste pour les relances et le badge
  *  (le Beleg n est pas encore EN RETARD), mais l envoi disparaissait avec. Ici : le Beleg peut être ENVOYÉ dès que l argent est parti,
  *  avant la Schicht, avec exactement les autres règles de belegFehlt (montant 0, Belegverlust, Rückzahlung, Beleg déjà là). */
@@ -352,7 +352,7 @@ export function auszahlungenOhneBeleg(anfragen, now = new Date()) {
 //  CLAUSE 305 — LES DEUX SOURCES QUE LE MENU LISAIT ET QUE PERSONNE NE
 //  PRODUISAIT.
 //
-//  Wilfrid, clause 305 : « les menus n'ont pas de notification ». Les règles
+//  Proprietaire, clause 305 : « les menus n'ont pas de notification ». Les règles
 //  `kraftstoff_offen` et `beleg_fehlt` de la file des décisions lisent
 //  `kraftstoffOffen` et `belegeFehlen` ; `menueWelt` (App.jsx) ne les écrivait
 //  pas. Une source absente n'est pas zéro pour cette file : elle rend UNE
@@ -440,7 +440,7 @@ export function schichtWaehlbar(e) {
 }
 
 // ============================================================
-//  14.10.2026 · URGENCE (Wilfrid) — « pour la demande du carburant les
+//  14.10.2026 · URGENCE (Proprietaire) — « pour la demande du carburant les
 //  Schichten planifiées ne sont pas reconnues automatiquement ; le
 //  chargement des Schichten planifiées est un problème dans le compte des
 //  Mitarbeiter ».
@@ -558,7 +558,7 @@ export const umwegGueltig = (u) => !!(u && clean(u.adresse) && clean(u.grund));
 // Q28 — « GENAU laissait passer une adresse sans rue » (02.09.2026, agents).
 // La branche « avec virgule » ne demandait qu'UNE LETTRE de chaque côté :
 // « Mannheim, Deutschland », « Hallo, Welt », « a, b » traversaient l'étape
-// ② du Stepper et la route partait du centre d'une ville entière. Wilfrid a
+// ② du Stepper et la route partait du centre d'une ville entière. Proprietaire a
 // tranché : bug franc — on tient l'entrée 76 (« STRASSE + ORT OBLIGATOIRES,
 // DÉPART ET ARRIVÉE »). Une rue se reconnaît à son NUMÉRO : les deux
 // branches exigent maintenant la même chose, un chiffre du côté de la rue
@@ -686,7 +686,7 @@ function betraegeAus(zeile) {
 // l'heuristique repartait sur ce qui restait des lignes à mot-clé — la TVA,
 // qui porte le même mot « EUR ». Le montant rendu n'était ni bon ni `null` :
 // il était FAUX et se présentait comme lu (n°242 : l'incertitude n'atteignait
-// pas celui qui décide). Wilfrid a tranché : au-delà de la borne, champ VIDE
+// pas celui qui décide). Proprietaire a tranché : au-delà de la borne, champ VIDE
 // et « à vérifier » — JAMAIS de substitution par un autre montant du ticket.
 const ausserhalbGrenze = (liste) => liste.some((x) => x > 500);
 
@@ -1847,7 +1847,7 @@ export function rueckzahlungsFaelle({ anfragen = [], weeks = [], rueckzahlungen 
 }
 
 // ============================================================
-//  DÉCISION n°7 DE WILFRID (05.09.2026, ENTSCHEIDUNGEN-26, A) — « Écart de
+//  DÉCISION n°7 DE PROPRIETAIRE (05.09.2026, ENTSCHEIDUNGEN-26, A) — « Écart de
 //  12,57 € sur un Beleg (S51) : GARDER LE KRAFTSTOFF-KONTO, L'AFFICHER AUSSI
 //  DANS RÜCKZAHLUNGEN. »
 //
@@ -1869,7 +1869,7 @@ export function rueckzahlungsFaelle({ anfragen = [], weeks = [], rueckzahlungen 
 //  fois : `lohnabzugVorschlagen` lit déjà `schuldVon(bewegungen)`
 //  (repository.js) et `rueckzahlungErledigen({ art: "mit Lohn aufgerechnet" })`
 //  est un SECOND chemin vers la paie — l'homme serait retenu deux fois sur son
-//  salaire pour un seul écart. Wilfrid a tranché « garder le Konto ET
+//  salaire pour un seul écart. Proprietaire a tranché « garder le Konto ET
 //  l'afficher » : ces cas sont donc DÉRIVÉS, jamais écrits. Rien n'entre dans
 //  `state:fuelreq.rueckzahlungen`, aucune porte neuve ne s'ouvre vers la paie,
 //  et l'écran n'a pas de bouton qui réclamerait une seconde fois. Ce qui
@@ -1931,7 +1931,7 @@ export function belegdifferenzFaelle({ anfragen = [], bewegungen = [], lohnabzue
 // RELECTURE LOT C (23.10) : une fonction neuve se pose APRES la derniere
 // ligne — rien, avant cette ligne, ne change de numero.
 
-/** Ordre de Wilfrid, 23.10 (§0 bis point 7, A2) : « si un tankbeleg est
+/** Ordre de Proprietaire, 23.10 (§0 bis point 7, A2) : « si un tankbeleg est
  *  doppel ca doit signaler ». `doppelBelege` (doppelbeleg.js) juge déjà DEUX
  *  Belege donnés — AUCUNE autorité neuve ici, cette fonction rassemble
  *  seulement les AUTRES Belege RÉELS à lui présenter : toute Anfrage de
@@ -1947,7 +1947,7 @@ export function doppelbelegSignale(beleg, anfragen) {
   return doppelBelege(beleg, andere);
 }
 
-/** ORDRE DE WILFRID (23.10 05h05, §0 bis — CONSIGNES-SIM5.md, commit
+/** ORDRE DE PROPRIETAIRE (23.10 05h05, §0 bis — CONSIGNES-SIM5.md, commit
  *  6acf3aacf) : « un montant DANS LA TOLERANCE se libère SEUL, HORS
  *  TOLERANCE il attend une main. » Base de comparaison (ses mots) :
  *  l'estimation (= `betragVorschlag`, déjà le km×verbrauch/100×prix
@@ -2126,7 +2126,7 @@ export function freigabeStand(a) {
 }
 
 // ============================================================
-//  cs4n (09.11.2026, Wilfrid) — UNE ANFRAGE, PLUSIEURS JOURS.
+//  cs4n (09.11.2026, Proprietaire) — UNE ANFRAGE, PLUSIEURS JOURS.
 //  Le MA choisit, parmi SES jours planifiés de la même Schicht, jusqu'à quel
 //  jour la demande vaut ; une seule Anfrage couvre N trajets. Le Manager peut
 //  n'en accorder qu'une partie (jours ou trajets) ; le montant suit.

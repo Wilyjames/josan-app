@@ -1,6 +1,6 @@
 // ============================================================
 //  11.11.2026 · RÉCAPITULATIF DE LA SEMAINE — MATERIAL, l'écran.
-//  HOTFIX-FLOTTE, complément 2 de Wilfrid (12:15Z), point 4 : « par semaine,
+//  HOTFIX-FLOTTE, complément 2 de Proprietaire (12:15Z), point 4 : « par semaine,
 //  par Baustelle : matériel sorti, rendu, manquant, loué (Mietmaterial) et
 //  coût ; pour la semaine suivante, le besoin anticipé si le plan le dit ».
 //

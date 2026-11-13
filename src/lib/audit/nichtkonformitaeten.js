@@ -48,7 +48,7 @@
 //  un Qualitätsmanager : ce profil n'existe pas encore dans la matrice, et
 //  une cloche adressée à un profil que `DISPO_ALLOW` ne connaît pas
 //  n'atterrit chez personne, sans un mot d'erreur (mesuré par la fenêtre 5 le
-//  01.10). Le jour où Wilfrid crée le profil, il entre dans cette liste.
+//  01.10). Le jour où Proprietaire crée le profil, il entre dans cette liste.
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../storage.js"; import { neueElementSid, gleichesElement } from "../elementSid.js";   // LOT C (11.11.2026)
 import { torWache } from "../torwache.js";
@@ -486,7 +486,7 @@ async function spure(e) {
  *  déterministe et porte le destinataire (`<id>:<profil>`), et celui qui AGIT
  *  ne se prévient pas lui-même. Personne ne sonne deux fois.
  *
- *  07.10.2026 · Q4 — L'EINSATZLEITUNG ENTRE, ET C'EST L'ORDRE MÊME DE WILFRID :
+ *  07.10.2026 · Q4 — L'EINSATZLEITUNG ENTRE, ET C'EST L'ORDRE MÊME DE PROPRIETAIRE :
  *  « Les abweichungen doivent etre egalement envoyer au Einsatzlleiter ». Elle
  *  est désormais celle qui TRAITE (`nichtkonformitaet_massnahme`) : une cloche
  *  qui ne l'atteindrait pas lui demanderait de deviner qu'un écart l'attend.
@@ -1076,7 +1076,7 @@ async function aendern(id, von, drole, jetzt, machen) {
   const am = jetzt || new Date().toISOString();
   const r = machen(n, person, rolle, am);
   if (!r || r.refus) return { refus: (r && r.refus) || NK_REFUS.unbekannt };
-  // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — LE MEME
+  // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — LE MEME
   // ENVOI, LIVRE DEUX FOIS, EST UN SEUL ACTE. Quand le geste porte la clef de
   // son envoi (`clientRequestId`) et que cette clef est DEJA au dossier, le
   // `machen` le dit par `unveraendert: true` : on ne reecrit pas le dossier,

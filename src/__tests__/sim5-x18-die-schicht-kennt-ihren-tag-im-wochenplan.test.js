@@ -2,7 +2,7 @@
 //  SIM5 · SOLL-X18-DST (volet App.jsx) — LA DIFFÉRENCE AFFICHÉE SUR
 //  /plan CONNAÎT LE JOUR DE SA SCHICHT.
 //
-//  LA DÉCISION, ET ELLE EST DE WILFRID (21.10.2026 au soir, reprise dans
+//  LA DÉCISION, ET ELLE EST DE PROPRIETAIRE (21.10.2026 au soir, reprise dans
 //  `CONSIGNES-SIM5.md` §0 bis) : « Tranche en heures écoulées : la nuit
 //  du 25.10 compte le temps réellement écoulé (la nuit fait 9 h de
 //  présence réelle), pour le repos et la paie. » Le Soll est donc : une
@@ -63,7 +63,7 @@ describe("X18 · les deux appels d'App.jsx passent le jour de la Schicht", () =>
   it("② `istAbweichung` — celui qui MONTRE la différence sur la cellule du plan", () => {
     const appel = APP.slice(APP.indexOf("istAbweichung({"), APP.indexOf("istAbweichung({") + 160);
     expect(APP.indexOf("istAbweichung({"), "l'appel a disparu d'App.jsx").toBeGreaterThan(-1);
-    expect(appel, "sans `datum`, la cellule affiche un chiffre que la décision de Wilfrid écarte")
+    expect(appel, "sans `datum`, la cellule affiche un chiffre que la décision de Proprietaire écarte")
       .toMatch(/datum:/);
   });
 
@@ -89,7 +89,7 @@ describe("X18 · le jour change le chiffre, et on sait exactement quand", () => 
     const ist = { von: "22:00", bis: "23:30" };
     expect(istAbweichung({ plan: PLAN, ist }).text, "la lecture au tour d'horloge, celle d'avant").toBe("-6:30");
     expect(istAbweichung({ plan: PLAN, ist, datum: NACHT_LANG }).text,
-      "la nuit du 24 au 25.10.2026 dure 9 heures : c'est la décision de Wilfrid").toBe("-7:30");
+      "la nuit du 24 au 25.10.2026 dure 9 heures : c'est la décision de Proprietaire").toBe("-7:30");
   });
 
   it("⑤ la nuit de 23 heures, en sens inverse — la règle vaut les deux saisons", () => {

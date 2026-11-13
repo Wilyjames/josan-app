@@ -158,7 +158,7 @@ const _lnAnfrageRepositoryRoh = {
 export const lnAnfrageRepository = seriellesRepository(LNANFRAGE_KEY, _lnAnfrageRepositoryRoh, { nurLesen: ["list", "fuerMitarbeiter"],
   // 17.09.2026 — domaine `ln`. Le Mitarbeiter qui reclame son Nachweis n'a
   // pas de profil Dispo : la garde se tait pour lui.
-  // 24.09.2026 (bloc BE, decision de Wilfrid : « droit etroit ») — LES DEUX
+  // 24.09.2026 (bloc BE, decision de Proprietaire : « droit etroit ») — LES DEUX
   // PORTES DE LA RECLAMATION prennent `ln_anforderung` (roles.js) : `ln` plus
   // le Teamleiter. `anfordern` est celle des boutons « LN anfordern » /
   // « Erneut erinnern » ; `erledigen` est SON RETOUR (`@rueckweg`, l.56) — la

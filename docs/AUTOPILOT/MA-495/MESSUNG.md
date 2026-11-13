@@ -2,7 +2,7 @@
 
 Relevé du 08.10.2026, app locale (Vite, arbre w495-ma-telefon, tête 3c0dfa9bb, la même feuille que l'app en ligne index-Ciki54au.js pour le compte Mitarbeiter), harnais `?dev=ma&mid=<premier Mitarbeiter de la démo>`, Chrome headless, 375 x 812, facteur 3, clair et sombre, sept onglets. Outil : `scripts/handbuch/ma-495-messen.mjs vorher`. Chiffres : `vorher/messung.json`. Captures : `vorher/<onglet>-<thème>.png`.
 
-Les mots de Wilfrid : « non le menu en bas du tel n es pas ok » (494) ; « sur ton tel l app a l air trop serrer et touffu » ; « sur ton tel tt doit etre moderne et beau » (495).
+Les mots de Proprietaire : « non le menu en bas du tel n es pas ok » (494) ; « sur ton tel l app a l air trop serrer et touffu » ; « sur ton tel tt doit etre moderne et beau » (495).
 
 ## 1. Ce que les chiffres disent
 

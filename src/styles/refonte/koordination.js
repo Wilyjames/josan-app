@@ -17,7 +17,7 @@
 // fort), pastilles rondes sans capitales, notes en pointillés, tables à
 // en-tête pâle. Couleurs : UNIQUEMENT les jetons sémantiques de la maison
 // (--flaeche, --linie, --st-*, --akzent*, --tx-*), qui suivent le thème sombre.
-// Tailles de texte : les px EXACTS des planches 05-11 (Wilfrid, 05.11, « px exacts partout »). Au téléphone,
+// Tailles de texte : les px EXACTS des planches 05-11 (Proprietaire, 05.11, « px exacts partout »). Au téléphone,
 // le chiffre des tuiles prend la taille des planches 75-83 (.m-kpi b, 22 px) ; le titre de page garde celle du bureau.
 export const REFONTE_KOORDINATION_CSS = `
 /* ---- 1 · LE CADRE : les sections empilées, sans double marge ---- */

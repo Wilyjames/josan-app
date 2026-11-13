@@ -48,12 +48,12 @@ Voir [[test-final-chaines]] et [[verification-navigateur-piege]].
 ## Quatrième forme (29.08.2026) : la règle vit dans un texte, pas dans du code
 
 Le contrat des workers du moteur V10 (`docs/AUTOPILOT/V10/PROMPT-MOTEUR.md`)
-interdit depuis le premier jour de commiter les cinq fichiers de Wilfrid
+interdit depuis le premier jour de commiter les cinq fichiers de Proprietaire
 (`.claude/launch.json`, `package.json`, `package-lock.json`,
 `capacitor.config.json`, `Stellungnahme*`). Mesure du 29.08 : **c'était sa seule
 existence**. Une phrase dans un texte lu par un modèle n'est pas un garde, c'est
-un souhait — et le risque était réel, puisque Wilfrid travaille dans le même
-arbre que le moteur (cf. [[arbre-partage-avec-wilfrid]]) et que ses fichiers y
+un souhait — et le risque était réel, puisque Proprietaire travaille dans le même
+arbre que le moteur (cf. [[arbre-partage-avec-proprietaire]]) et que ses fichiers y
 sont modifiés en permanence : un commit de worker aurait envoyé son travail en
 cours vers la production par la porte de déploiement.
 
@@ -61,7 +61,7 @@ cours vers la production par la porte de déploiement.
 demander où elle est *exécutée*, pas où elle est *écrite*. Le bon endroit ici
 était `scripts/githooks/pre-commit` (versionné, armé par `core.hooksPath`, et il
 voit tous les auteurs y compris un éditeur de texte). Et distinguer qui doit être
-bloqué : la série marque ses workers d'un `JOSAN_V10_TICK` que Wilfrid n'a pas —
+bloqué : la série marque ses workers d'un `JOSAN_V10_TICK` que Proprietaire n'a pas —
 le worker est arrêté net, l'humain seulement averti. Un garde qui bloque celui
 qui a le droit d'agir apprend à se faire contourner.
 

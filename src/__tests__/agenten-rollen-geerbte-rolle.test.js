@@ -48,7 +48,7 @@
 //  elle le remplace.
 //
 //  RÈGLE MÉTIER : non. Qui a le droit d'écrire dans quel domaine appartient
-//  à Wilfrid ; que la garde sache distinguer un profil d'un héritage est de
+//  à Proprietaire ; que la garde sache distinguer un profil d'un héritage est de
 //  la mécanique.
 // ============================================================
 import { describe, it, expect } from "vitest";
@@ -95,7 +95,7 @@ describe("ROLLEN · A5 — le bord : ce n'est pas un profil, et la garde dit oui
   //  ----------------------------------------------------------------
   //  RE-VISÉE DU 24.10.2026 — LE TEAMLEITER A PERDU CE DROIT, PAR ORDRE.
   //  Cette clause exigeait `darfSchreiben("plan", "teamleiter", …) === true`.
-  //  Le hotfix du 24.10 le lui retire, sur l'ordre de Wilfrid qui nomme ce
+  //  Le hotfix du 24.10 le lui retire, sur l'ordre de Proprietaire qui nomme ce
   //  domaine EN PROPRE : « tout ce qui n'est pas de son travail il doit lire
   //  uniquement... par exemple le Einsatztabelle il peut voir sans écrire ».
   //  `DISPO_PLAN_SCHREIBT` (roles.js:922) ne porte plus que master, chefin et
@@ -104,7 +104,7 @@ describe("ROLLEN · A5 — le bord : ce n'est pas un profil, et la garde dit oui
   //  CE QUE LA CLAUSE MESURE N'A PAS CHANGÉ et sort même RENFORCÉ : une
   //  surcharge illisible (« toString », qui n'est pas un rôle) retombe sur le
   //  STANDARD et ne redistribue rien. Elle le prouve maintenant dans les deux
-  //  sens — ceux qui ont le droit le gardent, ET celui à qui Wilfrid l'a
+  //  sens — ceux qui ont le droit le gardent, ET celui à qui Proprietaire l'a
   //  retiré ne le récupère pas par la bande d'une surcharge invalide.
   //  ----------------------------------------------------------------
   it("③ l'Einsatzleitung ne perd pas l'Einsatztabelle sur un mot qui n'est pas un rôle", () => {

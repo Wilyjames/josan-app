@@ -80,7 +80,7 @@ describe("R11 · le nombre que le tableau du Lager annonce", () => {
   //  verfügbar ») répond 0. Le tableau « INVENTAR – LAGERBESTAND »
   //  (`lagerInventar.verfuegbar`) répondait −6. Un stock négatif n'existe pas
   //  dans un dépôt : c'est un nombre que personne ne peut lire.
-  //  RÉPARÉ le 02.09.2026 — décision de Wilfrid, les 245. La réfutation
+  //  RÉPARÉ le 02.09.2026 — décision de Proprietaire, les 245. La réfutation
   //  invoquait un CHOIX documenté : `src/legacy/App.jsx`, colonne
   //  « Verfügbar » du tableau, peignait `a.verfuegbar<0` en ambre — le
   //  négatif était donc VOULU à l'écran. Ce choix est renversé : la table

@@ -141,7 +141,7 @@ function standVon(k, kontrolle) {
 }
 
 // 05.11.2026 — UN SECOND CLIC DÉCIDÉ SE COMPTE, IL NE SE ROUGIT PAS (GO
-//  coordinateur 05.11.2026 15:10, délégation Wilfrid). Même règle que
+//  coordinateur 05.11.2026 15:10, délégation Proprietaire). Même règle que
 //  `monat` (CLOSED MONTH, Inhaber-Entscheid du 28.10) : le Gate Sweep lit
 //  « gruen » sur un refus du corps (medizinischOeffnen : « Dokument nicht
 //  gefunden »), mais la maison a DÉCIDÉ qu'une ouverture tracée est un fait
@@ -1146,7 +1146,7 @@ export const PRUEFER = {
     const p = k.param("RÜCKWEG");
     // 05.11.2026 — une fiche qui DÉCLARE qu'aucun inverse n'existe
     //  (`ohne.RÜCKWEG.keinInverse`, p. ex. les purges : GO coordinateur
-    //  05.11.2026 15:10, délégation Wilfrid) le dit à la place d'une consigne.
+    //  05.11.2026 15:10, délégation Proprietaire) le dit à la place d'une consigne.
     const kein = ((((FAKTEN[k.torName] || {}).ohne || {})["RÜCKWEG"]) || {}).keinInverse === true;
     if (!p.tor && s.code && kein) return r("RÜCKWEG", NS, s.text, `code ${s.code} : aucun inverse, déclaré par la fiche (ohne.RÜCKWEG.keinInverse) — irréversible par dessein`);
     if (!p.tor && s.code) return r("RÜCKWEG", NS, s.text, `code ${s.code} : le geste inverse se nomme dans kontrollParameter`);

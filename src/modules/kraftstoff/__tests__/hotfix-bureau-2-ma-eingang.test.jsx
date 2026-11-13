@@ -1,5 +1,5 @@
 // ============================================================
-//  HOTFIX BUREAU ② (Wilfrid 11.11 13:45Z) — « Neu von Mitarbeitern » :
+//  HOTFIX BUREAU ② (Proprietaire 11.11 13:45Z) — « Neu von Mitarbeitern » :
 //  « ici on doit pouvoir scrollen » ; Tag / KW / Monat au lieu de groupes par
 //  Baustelle avec la KW répétée. Données fictives.
 // ============================================================

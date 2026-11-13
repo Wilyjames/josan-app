@@ -1,6 +1,6 @@
 // ============================================================
 //  TUTORIAL INTÉGRÉ · LA VISITE D'UN ÉCRAN. (05.11.2026, phase 2 ; ordre de
-//  Wilfrid : « le système de tutorium doit être actualisé... ça ne doit pas
+//  Proprietaire : « le système de tutorium doit être actualisé... ça ne doit pas
 //  être un module séparé mais un tutoriel qui vit sur chaque écran et qui
 //  peut être activable sur chaque écran ».)
 //

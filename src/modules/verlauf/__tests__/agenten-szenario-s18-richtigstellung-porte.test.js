@@ -30,7 +30,7 @@ import { verlaufRepository, darfRichtigstellen, glockenZiele, korrigierterWert,
   RICHTIGSTELLUNG_PRAEFIX } from "../repository.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 
-const MASTER = { name: "Wilfrid", rolle: "master" };
+const MASTER = { name: "Proprietaire", rolle: "master" };
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
@@ -81,7 +81,7 @@ describe("S18 ① la correction ajoute une ligne et n'en efface aucune", () => {
     expect(korr[0].vorher).toBe("akzeptiert");
     expect(korr[0].nachher).toBe("akteur=Nadine Roth");
     expect(korr[0].grund).toBe("Akteur falsch — nicht Kevin Braun");
-    expect(korr[0].akteur).toBe("Wilfrid");
+    expect(korr[0].akteur).toBe("Proprietaire");
 
     // l'écran lit la marque sur l'ancienne ligne (mitKorrekturen)
     const marque = mitKorrekturen(log).find((e) => e.id === orig.id);
@@ -203,7 +203,7 @@ describe("S18 ④ notifications", () => {
 
   it("une ligne écrite par le master ne sonne qu'une fois — jamais deux fois la même boîte", async () => {
     const orig = await logEreignis({ domaene: "app", aktion: "einstellung_geaendert",
-      akteur: "Wilfrid", rolle: "master", nachher: "an" });
+      akteur: "Proprietaire", rolle: "master", nachher: "an" });
     expect(glockenZiele(orig)).toEqual(["master"]);
     const r = await verlaufRepository.richtigstellen({ original: orig, grund: "falsch", richtig: "aus" });
     expect(r.glocken).toBe(1);

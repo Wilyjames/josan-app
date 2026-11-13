@@ -1,6 +1,6 @@
 // ============================================================
 //  AUDIT · LES GESTES QUI NE FONT RIEN, ET LES GARDES QUI CACHENT UN MANQUE
-//  (ordre de Wilfrid du 11.09.2026 : « examiner toute l'app pour voir des
+//  (ordre de Proprietaire du 11.09.2026 : « examiner toute l'app pour voir des
 //   erreurs et les corriger ».)
 //
 //  TROIS MESURES, sur la SOURCE, sans rien deviner.

@@ -86,7 +86,7 @@ async function schreibRechteLesen() {
 /** ①bis 05.09.2026, scénario terrain S59 — LA PORTE NE LISAIT QUE LA LISTE
  *  GRAVÉE, JAMAIS LA MATRICE RÉGLÉE.
  *
- *  MESURÉ À L'ÉCRAN (S59, rendu du mesureur du 05.09) : Wilfrid décoche
+ *  MESURÉ À L'ÉCRAN (S59, rendu du mesureur du 05.09) : Proprietaire décoche
  *  `statistiker` sur la ligne « Kosten-Zuordnung » du tableau des
  *  Schreibrechte, en pleine session de Winter.
  *  `SCHREIB_BEREICHE.kosten.standard` porte toujours `statistiker` — la
@@ -623,7 +623,7 @@ const kv = {
     // propre porte, et son montant tombait dans le pool des Einsatztage
     // pendant que la ligne de trace annoncait « aufteilen » (logic.js l.613).
     // On NE TOUCHE PAS a la porte du moteur (logic.js l.537, champ BRUT,
-    // decision de Wilfrid du 02.09) : on tient l'invariant sur lequel elle
+    // decision de Proprietaire du 02.09) : on tient l'invariant sur lequel elle
     // repose — « les pourcentages n'existent JAMAIS sans lui » — en NOMMANT la
     // regle que l'humain a reglee au lieu de la contredire en silence.
     const regelEffektiv = wirkungFuer(k, modell) === "aufteilen"
@@ -655,7 +655,7 @@ const kv = {
       eigen: true,
     };
     const alt = k.id && S.eigeneKosten.find((x) => x.id === k.id);
-    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — UN DOUBLE
     // ENVOI N'EST PAS DEUX COUTS PROPRES. La garde du dessus est armee par l'id : elle
     // tient sur une MODIFICATION rejouee et reste inerte sur une CREATION, le
     // seul chemin qu'un double clic emprunte. Mesure du banc rouge : deux envois d'une depense de 250 EUR posaient 2 lignes, 500 EUR.
@@ -797,7 +797,7 @@ async function rpc(fn, args) {
  *  miroir best-effort, ce ne l'est plus quand l'écran doit DIRE à l'homme que
  *  le serveur n'a pas suivi. `kosten_zuordnung_zuruecksetzen` est écrite
  *  (supabase/migrations/20260904120000_r7_…sql) mais son APPLICATION appartient
- *  à Wilfrid : tant qu'elle n'est pas passée, Postgres répond « function does
+ *  à Proprietaire : tant qu'elle n'est pas passée, Postgres répond « function does
  *  not exist » — et c'est exactement ce repli-là qu'il faut montrer, pas
  *  taire. Retour : `true` si le serveur a suivi, `false` sinon. */
 async function rpcVersuch(fn, args) {
@@ -874,7 +874,7 @@ const _statistikRepositoryRoh = {
       // La vraie Zuordnung passe par les RPC serveur (kosten_zuordnung_*).
       if (args.status === "bestaetigt")
         await rpc("kosten_zuordnung_bestaetigen", { p_zuordnung: args.kostenId, p_client_request_id: uid() });
-      // 02.09.2026 — décision de Wilfrid, les 245 : la Baustelle choisie par
+      // 02.09.2026 — décision de Proprietaire, les 245 : la Baustelle choisie par
       // l'homme part AVEC la RPC. Cela remplace la lecture qui laissait le nul
       // en place (« le serveur le refuse déjà, donc rien de faux n'est écrit » —
       // supabase/migrations/20260718700000_p7_statistik_rentabilitaet.sql:228).
@@ -905,7 +905,7 @@ const _statistikRepositoryRoh = {
         // (supabase/migrations/20260904120000_r7_kosten_zuordnung_zuruecksetzen.sql).
         //
         // REPLI EXPLICITE : appliquer une migration n'est pas de cette main —
-        // c'est Wilfrid qui l'applique. Tant qu'elle n'est pas passée, l'appel
+        // c'est Proprietaire qui l'applique. Tant qu'elle n'est pas passée, l'appel
         // échoue (« function does not exist ») et la porte RETOMBE sur ce
         // qu'elle disait avant : `serverOffen: true`, et l'écran l'annonce.
         // Le jour où la migration est appliquée, la même ligne de code cesse

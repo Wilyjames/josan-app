@@ -3,7 +3,7 @@
 // HOTFIX-TEAM-CSS/RAPPORT.md (branche de travail m2/hotfix-team-css-1111).
 // ROUGE VOULU : au bureau, quitter le Vollbild de Team (« Zurück ») laisse au cadre la hauteur du plein écran (100 % de la fenêtre) alors qu'il commence 57 px plus bas : la page défile de 57 px, la saisie sort de l'écran, et la marge de 36 px du contenu revient de chaque côté — à verdir par HOTFIX-TEAM-CSS/3-dispoteam-rahmenhoehe-vollbild.patch (src/modules/dispoteam/komm/KommTeam.jsx, useResthoehe l. 411–412 : remesurer quand <html data-komm-voll> change)
 // ============================================================
-//  HOTFIX-TEAM-CSS-3 (Wilfrid, 11.11.2026 : « hotfix css Team dispo (computer et tel) c'est une catastrophe ») —
+//  HOTFIX-TEAM-CSS-3 (Proprietaire, 11.11.2026 : « hotfix css Team dispo (computer et tel) c'est une catastrophe ») —
 //  banc NAVIGATEUR (Chromium, Vite), scène browser/team.jsx (écran Team réel dans la coque, mode démo, aucun réseau).
 //  Vu dans l'app (build de prod local, monde de banc, 1900×980, 9 profils sur 15) : après « Zurück », cadre = 316,57,1548×980,
 //  hauteur du document 1037 pour une fenêtre de 980, zone de saisie à y = 978. Cause : useResthoehe (KommTeam.jsx) pose

@@ -84,7 +84,7 @@
 | 85 | 05.08 | TESTER AUSSI : NOTIFICATIONS, SYNCHRONISATION, CHATS, ETC. | prouvée (code, bancs ou dossier) |
 | 86 | 05.08 | LA CAMPAGNE 27b S'ENCHAÎNE SANS S'ARRÊTER, JUSQU'À LA FIN. | prouvée (code, bancs ou dossier) |
 | 87 | 24.07 | BUDGET TOKENS SERRÉ — L'AUDIT CONTINUE EN MODE ÉCONOME. | prouvée (code, bancs ou dossier) |
-| 88 | 24.07 | LA NUIT DE L'AUDIT : TOUT FINIR PENDANT QUE WILFRID DORT. | prouvée (code, bancs ou dossier) |
+| 88 | 24.07 | LA NUIT DE L'AUDIT : TOUT FINIR PENDANT QUE PROPRIETAIRE DORT. | prouvée (code, bancs ou dossier) |
 | 89 | 05.08 | 100 % DES ANFORDERUNGEN, AUCUNE FONCTION INVISIBLE. | prouvée (code, bancs ou dossier) |
 | 90 | 05.08 | L'APP ENTRE EN UTILISATION DEMAIN — TOUT DOIT ÊTRE PRÊT AU RÉVEIL. | prouvée (code, bancs ou dossier) |
 | 91 | 05.08 | APRÈS TOUT LE RESTE : 100 SCÉNARIOS « RETRANCHEMENTS » DE PLUS. | prouvée (code, bancs ou dossier) |
@@ -140,7 +140,7 @@
 | 141 | 05.08 | BLANC SUR BLANC : LE TEXTE EST LÀ, IL NE SE VOIT PLUS. | prouvée (code, bancs ou dossier) |
 | 142 | 05.08 | UNE SECTION SANS CORPS COLLE SON CONTENU AU BORD. | prouvée (code, bancs ou dossier) |
 | 143 | 09.08 | LE BÜRO EST UNE PAIE COMPLÈTE, ET ELLE NE SE MÉLANGE PAS À CELLE DU CHANTIER. | prouvée (code, bancs ou dossier) |
-| 144 | 17.08 | LE REPORT (UEBERTRAG) VERFAELLT AM 30.03 — TRANCHE PAR WILFRID. | prouvée (code, bancs ou dossier) |
+| 144 | 17.08 | LE REPORT (UEBERTRAG) VERFAELLT AM 30.03 — TRANCHE PAR PROPRIETAIRE. | prouvée (code, bancs ou dossier) |
 | 152 | 19.08 | FEIERTAG — TROIS CAS, ET LE BÜRO FAIT EXCEPTION. | prouvée (code, bancs ou dossier) |
 | 153 | 19.08 | URLAUB ET KRANKSCHREIBUNG — LE SEUL CONTRAT VOLLZEIT Y A DROIT. | prouvée (code, bancs ou dossier) |
 | 154 | 19.08 | ÜBERZEIT — TOUJOURS AU COMPTEUR, ET REPORTÉES AU MOIS SUIVANT. | prouvée (code, bancs ou dossier) |
@@ -189,7 +189,7 @@
 | 197 | 12.09 | LES QUINZE DÉCISIONS DU CONCEPT DE DOCUMENTATION SONT PRISES, DANS LE SENS DES RECOMMANDATIONS. | prouvée (code, bancs ou dossier) |
 | 198 | 12.09 | TROIS CHROME À LA FOIS. | prouvée (code, bancs ou dossier) |
 | 199 | 12.09 | LA DÉMO DOCUMENTE TOUTES LES ABTEILUNGEN. | prouvée (code, bancs ou dossier) |
-| 200 | 12.09 | LE n°189 EST RELU, SUR DÉCISION DE WILFRID, ET LE LIVRE PORTE TOUTE LA PÉRIODE. | prouvée (code, bancs ou dossier) |
+| 200 | 12.09 | LE n°189 EST RELU, SUR DÉCISION DE PROPRIETAIRE, ET LE LIVRE PORTE TOUTE LA PÉRIODE. | prouvée (code, bancs ou dossier) |
 | 201 | 12.09 | LA PIÈCE NE DIT PLUS D'OÙ VIENT LE NOM. | prouvée (code, bancs ou dossier) |
 | 202 | 12.09 | LA TAILLE ET LA POLICE D'ÉCRITURE SE RÈGLENT À VOLONTÉ. | prouvée (code, bancs ou dossier) |
 | 203 | 12.09 | LE SALARIÉ ÉCRIT À UN SERVICE, LE SERVICE LUI RÉPOND, ET LES ANCIENNES CONVERSATIONS S'ARCHIVENT. | prouvée (code, bancs ou dossier) |
@@ -199,14 +199,14 @@
 | 207 | 12.09 | LE RÉGLAGE D'AFFICHAGE NE DESCEND PLUS CHEZ TOUT LE MONDE. | prouvée (code, bancs ou dossier) |
 | 208 | 12.09 | LA LANGUE SUIT LA MÊME RÈGLE QUE LA TAILLE ET LA POLICE. | prouvée (code, bancs ou dossier) |
 | 209 | 12.09 | LA CAMPAGNE SE TERMINE : CE QUI N'A PAS ÉTÉ JOUÉ SE JOUE, CE QUI A ÉCHOUÉ SE CORRIGE. | prouvée (code, bancs ou dossier) |
-| 210 | 12.09 | LE SOL DU STAGING EST REMIS À ZÉRO, SUR ORDRE DE WILFRID. | prouvée (code, bancs ou dossier) |
+| 210 | 12.09 | LE SOL DU STAGING EST REMIS À ZÉRO, SUR ORDRE DE PROPRIETAIRE. | prouvée (code, bancs ou dossier) |
 | 211 | 12.09 | CHAQUE PROCESSUS SA TABLE, ET PLUS AUCUNE COLLISION. | prouvée (code, bancs ou dossier) |
 | 212 | 12.09 | LE CHEMIN : SEMER, MIGRER LE STAGING, ÉPROUVER DES DEUX CÔTÉS, PUIS PORTER EN PRODUCTION. | prouvée (code, bancs ou dossier) |
 | 213 | 12.09 | SEMER TOUT CE QUI EST VIDE, PUIS TOUT RENDRE. | prouvée (code, bancs ou dossier) |
 | 214 | 12.09 | LE SEMIS COUVRE TOUS LES ASPECTS, PAS SEULEMENT CE QU'ON A SOUS LA MAIN. | prouvée (code, bancs ou dossier) |
 | 215 | 12.09 | CHAQUE PROCESSUS A SA MIGRATION, ET AUCUN COULOIR N'EST OUBLIÉ. | prouvée (code, bancs ou dossier) |
 | 216 | 12.09 | UNE ATTRIBUTION SE PROUVE PAR UNE SOURCE INDÉPENDANTE, PAS PAR SA PROPRE RELECTURE. | prouvée (code, bancs ou dossier) |
-| 217 | 09.08 | LA SORTIE D'USINE, CE QU'ELLE EMPORTE ET CE QU'ELLE LAISSE : DEUX DÉCISIONS DE WILFRID DU 12.09.2026. | prouvée (code, bancs ou dossier) |
+| 217 | 09.08 | LA SORTIE D'USINE, CE QU'ELLE EMPORTE ET CE QU'ELLE LAISSE : DEUX DÉCISIONS DE PROPRIETAIRE DU 12.09.2026. | prouvée (code, bancs ou dossier) |
 | 218 | 28.09 | LES PDF SONT DE NOUVEAU PERMIS. | prouvée (code, bancs ou dossier) |
 | 219 | 28.09 | LE CONCEPT DE PROFESSIONNALISATION COMPLÈTE EST ACCEPTÉ, ET CHAQUE RECOMMANDATION DEVIENT UNE DÉCISION. | prouvée (code, bancs ou dossier) |
 | 220 | 28.09 | ATWS : LE NOMBRE DE BOX À CÔTÉ DE LA QUANTITÉ, ET POUR LES ATWS SEULEMENT. | prouvée (code, bancs ou dossier) |
@@ -227,7 +227,7 @@
 | 235 | 29.09 | UNE BAUSTELLE ENGENDRE AUTOMATIQUEMENT SA BAUSTELLEN-CHECKLISTE, UNE SEULE, POUR TOUS SES JOURS. | prouvée (code, bancs ou dossier) |
 | 236 | 29.09 | LA BAUSTELLENKONTROLLE SE PRÉPARE SUR PRESSION D'UN BOUTON, UNE PAR CHANTIER, DATÉE DE SON EINSATZZEITRAUM. | prouvée (code, bancs ou dossier) |
 | 237 | 29.09 | UN LEISTUNGSNACHWEIS PAR BAUSTELLE, POUR SON LEISTUNGSZEITRAUM. | prouvée (code, bancs ou dossier) |
-| 238 | 29.09 | LE LEISTUNGSNACHWEIS INFRAGO, CORRIGÉ PAR WILFRID. | prouvée (code, bancs ou dossier) |
+| 238 | 29.09 | LE LEISTUNGSNACHWEIS INFRAGO, CORRIGÉ PAR PROPRIETAIRE. | prouvée (code, bancs ou dossier) |
 | 239 | 29.09 | FWD ET FSG : LA REMARQUE PREND LE DÉBORDEMENT DU MATÉRIEL, ET « BÜNDELMASSNAHME ZU » N'EST PAS RENSEIGNÉ. | prouvée (code, bancs ou dossier) |
 | 240 | 29.09 | LE POINT 12 DES MANUELS FWD ET FSG EST RETIRÉ ; TOUS LES DOCUMENTS SONT CORRIGÉS ET LE SYSTÈME PROGRAMMÉ EN CONSÉQUENCE. | prouvée (code, bancs ou dossier) |
 | 241 | 29.09 | LA PLANIFICATION DES SCHICHTEN : LA CLOCHE VA AUX « ABGERECHNET ALS », PLUSIEURS PLANIFICATEURS SANS COLLISION, LE CONFORT ET | prouvée (code, bancs ou dossier) |

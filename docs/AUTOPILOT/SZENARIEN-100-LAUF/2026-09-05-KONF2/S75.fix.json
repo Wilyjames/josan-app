@@ -52,12 +52,12 @@
       "le_scenario": "S75, ligne « Notifications » : « 1 cloche `info` aux notes dont la Stufe a change, pas a tous ».",
       "la_doctrine_contraire": "logic.js l.6-9 (« jamais visible du Mitarbeiter, §3.4, gate serveur »), le hint de StellungnahmeBereich (« Nur für Disposition & Leitung sichtbar »), et l'en-tete de `agenten-bau-notenpunkt-zurueckgenommen` (« PAS DE CLOCHE ICI, ET C'EST VOULU … prevenir l'homme du retrait d'un malus lui apprendrait qu'il en portait un »).",
       "les_chiffres_de_ce_lauf": "Avec le seuil trouve a 98 au lieu de 80, la bande qui bascule `gut → mittel` en LECTURE est [80, 97] — soit, sur une base de 66 hommes, presque toute la population notee. La cloche promise aurait donc annonce une degradation de note a presque tout le monde, sans qu'aucun fait nouveau ne soit survenu. Le lauf du 06.09 rend l'argument de la doctrine plus fort qu'hier, pas plus faible.",
-      "la_question_a_wilfrid": "Inchangee : la cloche part-elle (a) au Mitarbeiter — et §3.4 / Wortlaut 32 tombent pour ce cas, a ecrire noir sur blanc ; (b) a la Disposition seulement (« la liste de ceux dont la Stufe a change, portee au dispatcher ») ; (c) nulle part, et la ligne du scenario est corrigee ? Aucune ligne posee tant que ce n'est pas tranche."
+      "la_question_a_proprietaire": "Inchangee : la cloche part-elle (a) au Mitarbeiter — et §3.4 / Wortlaut 32 tombent pour ce cas, a ecrire noir sur blanc ; (b) a la Disposition seulement (« la liste de ceux dont la Stufe a change, portee au dispatcher ») ; (c) nulle part, et la ligne du scenario est corrigee ? Aucune ligne posee tant que ce n'est pas tranche."
     },
     {
       "quoi": "REPRIS DU .fix.json du 05.09, NON TRANCHE : le recit S75 nomme des chiffres et une source de notation qui n'existent pas.",
       "les_chiffres": "Le recit : « il durcit l'absence non annoncee −15 → −25 et abaisse le seuil `gut` de 90 a 93 ». Le code : `stufen = { gut: 80, mittel: 60 }` — le depart vaut 80, pas 90, et le porter a 93 est un DURCISSEMENT, pas un abaissement. Et il n'existe aucune source `absenz` : les sources reglables sont stellungnahme (−5), ln_ablehnung (−3), ln_verspaetung (−3), tankbeleg_fehlt (−2), dokument_verspaetung (−2), plus bestaetigungs_quote, puenktlichkeit, manuell.",
-      "la_question_a_wilfrid": "(a) ajouter une source `absenz_unangekuendigt` reglable au barème, ou (b) corriger le recit pour qu'il parle des sources qui existent ? Le mecanisme central — « le passe garde son delta, le seuil est une lecture » — est mesure VERT dans les deux cas."
+      "la_question_a_proprietaire": "(a) ajouter une source `absenz_unangekuendigt` reglable au barème, ou (b) corriger le recit pour qu'il parle des sources qui existent ? Le mecanisme central — « le passe garde son delta, le seuil est une lecture » — est mesure VERT dans les deux cas."
     }
   ],
   "fichiers": [

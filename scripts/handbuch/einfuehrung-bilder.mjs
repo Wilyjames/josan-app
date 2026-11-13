@@ -6,7 +6,7 @@
 //    node scripts/handbuch/einfuehrung-bilder.mjs de plan,antr     reprise
 //    JOSAN_GERAETE=pc node scripts/handbuch/einfuehrung-bilder.mjs  un appareil
 //
-//  Demandes de Wilfrid (24.09.2026) : une Einleitung du profil Mitarbeiter
+//  Demandes de Proprietaire (24.09.2026) : une Einleitung du profil Mitarbeiter
 //  avec le maximum de photos, cinq rappels pour la semaine avant le
 //  lancement du 05.10 ; en allemand, turc et anglais, en insistant sur le
 //  CHOIX DE LA LANGUE. Puis, le soir : « les captures c'est à la fois sur

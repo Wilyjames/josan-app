@@ -17,7 +17,7 @@ Répartition : MONDE 74, SONDE 12, APP (décision) 1, MONDE (autre agent) 9, APP
 | mitarbeiter-push | mitarbeiter | MONDE | FAIL | Le build du staging n embarque pas VITE_VAPID_PUBLIC_KEY ; l app est prête. | chaîne push (clé à poser) |
 | mitarbeiter-erstlogin | mitarbeiter | SONDE | FAIL | Sonde refaite le 01.10 à 17 h 25 (d66756593, mode démo local) après le verdict de 15 h 41. | rejeu au pupitre |
 | mitarbeiter-sans-fiche | mitarbeiter | MONDE | FAIL | Il faut un compte sans fiche Stammdaten ; le compte du joueur est relié à une fiche. | H2 |
-| einsatzleiter-cockpit-ist-zeiten | einsatzleiter | APP (décision) | FAIL | Décision du pupitre n°1 : la porte de retour d une Ist-Zeit confirmée n existe pas pour l Einsatzleitung. | H3 : décision de Wilfrid sur la porte de retour |
+| einsatzleiter-cockpit-ist-zeiten | einsatzleiter | APP (décision) | FAIL | Décision du pupitre n°1 : la porte de retour d une Ist-Zeit confirmée n existe pas pour l Einsatzleitung. | H3 : décision de Proprietaire sur la porte de retour |
 | chefin-kosten-zuordnung | gf | SONDE | FAIL | Sonde gf-4 corrigée à 17 h 08 (64486f723), après le verdict de 15 h 50. | rejeu au pupitre |
 | teamleiter-praesenz-kontrolle | teamleiter | MONDE | FAIL | Précondition absente du monde (carte, mois, retenue ou Kasten semé) ou geste détruisant le monde partagé ; la sonde le dit dans son motif. | H2 |
 | lohn-abzuege-kraftstoff-decide | lohn | MONDE | FAIL | Précondition absente du monde (carte, mois, retenue ou Kasten semé) ou geste détruisant le monde partagé ; la sonde le dit dans son motif. | H2 |
@@ -146,4 +146,4 @@ Répartition : MONDE 74, SONDE 12, APP (décision) 1, MONDE (autre agent) 9, APP
 
 ## Lots nommés
 
-H2 rejeu des sondes U sur un monde semé (staging, variable JOSAN_U310_BAUSTELLE). H3 porte de retour de l Ist-Zeit confirmée pour l Einsatzleitung (décision de Wilfrid). H4 lnb-tankbeleg : relecture après Zuordnen par Leistungszeitraum. H5 les gestes master et l adresse de test des invitations. Sondes réparées : u-dokument-ansicht, u-lnw-bearbeiten, u-lnw-vorbereitung (Baustelle réglable) ; lot-h-schutz.mjs empêche qu un rejeu local ne remplace un PASS du staging.
+H2 rejeu des sondes U sur un monde semé (staging, variable JOSAN_U310_BAUSTELLE). H3 porte de retour de l Ist-Zeit confirmée pour l Einsatzleitung (décision de Proprietaire). H4 lnb-tankbeleg : relecture après Zuordnen par Leistungszeitraum. H5 les gestes master et l adresse de test des invitations. Sondes réparées : u-dokument-ansicht, u-lnw-bearbeiten, u-lnw-vorbereitung (Baustelle réglable) ; lot-h-schutz.mjs empêche qu un rejeu local ne remplace un PASS du staging.

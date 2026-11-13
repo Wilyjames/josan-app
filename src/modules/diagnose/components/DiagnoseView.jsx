@@ -9,7 +9,7 @@
 //  Réutilise les compteurs d'anomalies DÉJÀ calculés ailleurs (mêmes
 //  sources que le coin todo / cockpit Teamleiter) — on n'en recalcule aucun.
 //
-//  03.09.2026 — WILFRID TRANCHE (Q3) : les DEUX boutons rouges de la carte
+//  03.09.2026 — PROPRIETAIRE TRANCHE (Q3) : les DEUX boutons rouges de la carte
 //  « Zurücksetzen » demandent la même chose. « Nur Protokolle leeren »
 //  n'ouvrait qu'une boîte à un mot et appelait `adminProtokolleLoeschen()`
 //  sans un seul argument ; il exige désormais un MOTIF (le champ du voisin,
@@ -87,7 +87,7 @@ import { useFuhrpark } from "../../fuhrpark/hooks.js";
 // Sentinelle (les constats, dont le centime de la paie), Datei-Integrität
 // (l'invariant du R21) et la Warteschlange (ce qui n'est pas parti).
 import SystemLupe from "./SystemLupe.jsx";
-// 11.09.2026 — ORDRE DE WILFRID : les deux registres du cahier V10 (§16,
+// 11.09.2026 — ORDRE DE PROPRIETAIRE : les deux registres du cahier V10 (§16,
 // blocs BF et BE) doivent EXISTER et se LIRE À L'ÉCRAN, par le Master. Ils
 // sont produits au banc et déposés dans src/diagnose/*.json ; ces deux
 // sections les affichent, sans rien recalculer.
@@ -254,7 +254,7 @@ function AutoPruefung({ befunde, toast, kontenGrund = null }) {
                 )}
               </div>
               {/* 08.10.2026 · WORTLAUT 519 — UN ÉCRAN QUI NOMME UNE RÉPARATION
-                  DOIT POUVOIR LA FAIRE. Wilfrid, capture à l'appui : « 2
+                  DOIT POUVOIR LA FAIRE. Proprietaire, capture à l'appui : « 2
                   Benachrichtigung(en) erreichen niemanden — TECHNISCH
                   REPARIERBAR — → entfernen ». Le mot « entfernen » était un
                   simple `span` : l'écran classait le constat comme réparable,
@@ -412,7 +412,7 @@ export default function DiagnoseView(props) {
   //  L'import est DYNAMIQUE et c'est voulu : `notifications/repository.js` est
   //  déjà chargé par presque tous les autres modules, on ne lui ajoute pas une
   //  arête statique depuis un écran réservé au seul Administrator.
-  // 24.09.2026 — ⑫ LA MARQUE DE DIVERGENCE, décidée par Wilfrid.
+  // 24.09.2026 — ⑫ LA MARQUE DE DIVERGENCE, décidée par Proprietaire.
   //  On lit la TABLE et non `divergenz_offen()`, qui ne rend qu'un booléen :
   //  un écran qui dirait « divergence ouverte » sans le motif ni la date
   //  n'aiderait personne à décider, et inviterait même à lever la marque sans
@@ -697,7 +697,7 @@ export default function DiagnoseView(props) {
   };
 
   // ---- Datensicherung (Backup / Wiederherstellung) — Wortlaut « restauration » ----
-  // 03.09.2026 — WILFRID TRANCHE (Q3) : LE NOM RÉEL, EN UN SEUL ENDROIT.
+  // 03.09.2026 — PROPRIETAIRE TRANCHE (Q3) : LE NOM RÉEL, EN UN SEUL ENDROIT.
   // La même chaîne `meta.full_name || meta.name || email` était recopiée à
   // chaque bouton d'administration ; le troisième bouton, lui, ne la copiait
   // pas du tout et n'envoyait RIEN. Elle vit maintenant ici. Elle rend "" —
@@ -896,7 +896,7 @@ export default function DiagnoseView(props) {
   };
 
   const protokolleLeeren = async () => {
-    // 03.09.2026 — WILFRID TRANCHE (Q3) : CE BOUTON DEMANDE CE QUE SON VOISIN
+    // 03.09.2026 — PROPRIETAIRE TRANCHE (Q3) : CE BOUTON DEMANDE CE QUE SON VOISIN
     // DEMANDE. Ce qui est remplacé : une boîte à un seul mot (« LÖSCHEN »),
     // sans champ motif, suivie de `adminProtokolleLoeschen()` — appelée SANS
     // aucun argument. Mesuré : l'audit portait alors `grund: null` et
@@ -949,7 +949,7 @@ export default function DiagnoseView(props) {
     if (!namen.length) { toast && toast(tt("Keine verwaisten Baustellendaten gefunden")); return; }
     const liste = namen.slice(0, 12).join(" · ")
       + (namen.length > 12 ? ` … (+${namen.length - 12})` : "");
-    // 04.09.2026, audit A2-26 (règle 1 de Wilfrid) — LE NETTOYAGE DE MASSE NE
+    // 04.09.2026, audit A2-26 (règle 1 de Proprietaire) — LE NETTOYAGE DE MASSE NE
     // DISAIT PAS QU'IL EST SANS RETOUR. Il nomme déjà les chantiers (n°122) et
     // annonce le backup ; il manquait la phrase — le backup est un filet, pas
     // une annulation : hors de lui, rien ne revient. Et le bouton nomme son
@@ -1033,7 +1033,7 @@ export default function DiagnoseView(props) {
       // 04.09.2026, audit A2-25 — LE TEXTE DISAIT L'INVERSE DE LA RÈGLE.
       // « umkehrbar » est vrai, mais SEULEMENT par le backup : si la photo
       // manque, échoue ou est écrasée, plus rien ne revient. La phrase que
-      // Wilfrid exige (13 h 30) se pose donc là où elle est exacte, juste
+      // Proprietaire exige (13 h 30) se pose donc là où elle est exacte, juste
       // après celle qui promet le filet.
       gefahr: true,
       details: tt("Stammdaten, Fuhrpark, Lager, Unterkünfte und Konten BLEIBEN.")
@@ -1358,7 +1358,7 @@ export default function DiagnoseView(props) {
       <Sec n="💾" t="DATENSICHERUNG & WIEDERHERSTELLUNG"
         sub="Vollständige Momentaufnahme des gesamten Anwendungsstands (Planung, Stammdaten, alle Bereiche) als JSON-Datei — lokal gespeichert, wird nirgendwohin gesendet. Zum Wiederherstellen die Datei einlesen.">
         {/* ============================================================
-            05.09.2026 — DÉCISION n°24 DE WILFRID (S39, « Backup et droit à
+            05.09.2026 — DÉCISION n°24 DE PROPRIETAIRE (S39, « Backup et droit à
             l'effacement »). La doctrine est écrite en tête de `lib/backup.js` :
             une restauration est un RETOUR DANS LE TEMPS, entier et sans
             filtre ; une purge n'est donc pas annulée, elle SE REJOUE APRÈS.
@@ -1481,7 +1481,7 @@ export default function DiagnoseView(props) {
         <div className="hint dg-teil">
           ⚠ {tt("Die Wiederherstellung überschreibt den aktuellen Stand. Vorher am besten ein frisches Backup herunterladen.")}
         </div>
-        {/* 05.09.2026 · décision n°24 de Wilfrid (S39, « Backup et droit à
+        {/* 05.09.2026 · décision n°24 de Proprietaire (S39, « Backup et droit à
             l'effacement ») : la doctrine est écrite en tête de `lib/backup.js`
             — une restauration est un retour dans le temps, une purge se rejoue
             après. Celui qui appuie ici doit le LIRE, sinon la doctrine ne vit

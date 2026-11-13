@@ -17,7 +17,7 @@ import { kraftstoffRepository } from "../repository.js";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 afterEach(() => { setVerlaufAkteur(null); setDemo(false); });
 
@@ -41,13 +41,13 @@ describe("REJEU n°158 · kraftstoff", () => {
     const a = await kraftstoffRepository.einreichen(
       { maId: "ma-1", maName: "Anna", betrag: 50, grund: "Tanken" });
     const { neu } = await gespielt(() => kraftstoffRepository.annehmen(
-      { anfrageId: a.id, betragFreigegeben: 40, notiz: "gekürzt", bearbeiter: "Wilfrid" }));
+      { anfrageId: a.id, betragFreigegeben: 40, notiz: "gekürzt", bearbeiter: "Proprietaire" }));
     expect(neu.length, "une décision d'argent est passée en silence").toBeGreaterThan(0);
   });
 
   it("tankbelegDirektAnlegen : le Tankbeleg autonome du Postfach s'inscrit", async () => {
     const { neu } = await gespielt(() => kraftstoffRepository.tankbelegDirektAnlegen(
-      { dateiId: "d-1", belegBetrag: 42.5, note: "Aral A2", akteur: "Wilfrid" }));
+      { dateiId: "d-1", belegBetrag: 42.5, note: "Aral A2", akteur: "Proprietaire" }));
     expect(neu.length, "un Beleg posé à la main est passé en silence").toBeGreaterThan(0);
   });
 
@@ -62,7 +62,7 @@ describe("REJEU n°158 · kraftstoff", () => {
   it("une retenue PROPOSÉE sans différence ouverte est refusée — rien au journal", async () => {
     const vor = (await verlaufListe()).length;
     await expect(kraftstoffRepository.lohnabzugVorschlagen(
-      { maId: "ma-1", maName: "Anna", monat: "2026-09", bearbeiter: "Wilfrid", grund: "kein Beleg" }))
+      { maId: "ma-1", maName: "Anna", monat: "2026-09", bearbeiter: "Proprietaire", grund: "kein Beleg" }))
       .rejects.toThrow();
     expect((await verlaufListe()).length, "un refus a laissé une ligne").toBe(vor);
   });

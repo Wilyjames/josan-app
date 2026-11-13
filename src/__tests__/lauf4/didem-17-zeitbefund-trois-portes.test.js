@@ -23,7 +23,7 @@
 //  pendant l'envoi, rejeu de la file hors-ligne. Du point de vue de la porte,
 //  ces trois gestes sont le MÊME.
 //
-//  LA CORRECTION, forme (a) tranchée par Wilfrid le 14.10.2026. Et un détail
+//  LA CORRECTION, forme (a) tranchée par Proprietaire le 14.10.2026. Et un détail
 //  qui compte sur `abwesenheitEintragen` : la clef s'y relit DANS LA MÊME FILE
 //  que l'écriture (`sSeriell("state:antraege")`), donc deux appels simultanés
 //  ne peuvent pas lire tous les deux avant qu'aucun n'écrive.
@@ -49,7 +49,7 @@ const antraege = async () => (await sGet("state:antraege", [])) || [];
  *  `abschlussRepository.istGeschlossen` le lit. */
 const semerMoisClos = async () => {
   await sSet("state:monatsabschluss", { "2026-09": { monat: "2026-09", status: "geschlossen",
-    geschlossenVon: "Wilfrid", geschlossenAm: "2026-10-01T08:00:00.000Z", verlauf: [] } });
+    geschlossenVon: "Proprietaire", geschlossenAm: "2026-10-01T08:00:00.000Z", verlauf: [] } });
 };
 
 describe("LAUF 4 · D-IDEM ⑰ · zeitbefund — correction, absence, Nachtrag", () => {

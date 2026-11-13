@@ -42,7 +42,7 @@ import { notificationsRepository } from "../notifications/repository.js";
 import { darfSchreiben } from "../../lib/roles.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark/repository.js";
-// DÉCISION n°11 DE WILFRID (05.09.2026, ENTSCHEIDUNGEN-26) — la porte refuse
+// DÉCISION n°11 DE PROPRIETAIRE (05.09.2026, ENTSCHEIDUNGEN-26) — la porte refuse
 // une demande de carburant qui cite un véhicule sans TÜV valable. La règle vit
 // dans le Fuhrpark (c'est le droit de rouler du VÉHICULE, et l'homme doit lire
 // le même mot aux trois portes) ; ici on la POSE sur la porte. Aucun cycle
@@ -432,7 +432,7 @@ async function torPruefen(anfrage) {
 }
 
 // ============================================================
-//  DÉCISION n°11 DE WILFRID (05.09.2026) — LA TROISIÈME PORTE DU DÉPÔT :
+//  DÉCISION n°11 DE PROPRIETAIRE (05.09.2026) — LA TROISIÈME PORTE DU DÉPÔT :
 //  PAS DE CARBURANT POUR UNE VOITURE QUI N'A PAS LE DROIT DE ROULER.
 //
 //  Le récit (S44, lun. 07.09, 08:02) : « Kowalski dépose une KraftstoffAnfrage
@@ -443,7 +443,7 @@ async function torPruefen(anfrage) {
 //
 //  ÉTAT MESURÉ LE 05.09 (44.fix.json) : `einreichen` n'avait AUCUNE garde TÜV
 //  — l'écran avertissait deux fois sur la même ligne, le véhicule restait
-//  choisissable et la demande partait. La question a été posée à Wilfrid avec
+//  choisissable et la demande partait. La question a été posée à Proprietaire avec
 //  la doctrine contraire en regard (Q27 : « signaler sans refuser ») ; il a
 //  tranché POUR le refus, en gardant Q27 pour les surfaces comptables.
 //
@@ -843,7 +843,7 @@ const kv = {
   async tankbelegDirektAnlegen({ dateiId, belegBetrag = null, note = "", akteur = "", von = null, bis = null, tankstelle = "",
     clientRequestId = null, doppelFreigabe = null, rolle = null, schreibRechte = null }) {
     const S = norm(await sGet(FUELREQ_KEY, null));
-    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — LA GARDE
+    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — LA GARDE
     // DU 17.09 CI-DESSOUS EST BONNE, ET ELLE NE POUVAIT PAS SE DECLENCHER.
     //  Elle compare le `dateiId`, et l'ecran qui l'appelle frappe le sien a
     // CHAQUE essai (`BaustellenPostfach.jsx:357`, `const fileId = uid()`) :
@@ -907,7 +907,7 @@ const kv = {
   // ==========================================================
   //  04.09.2026 — LA CORBEILLE DU TANKBELEG, À LA PLACE DU `filter` SEC.
   //
-  //  Règle de la maison (Wilfrid, 04.09) : « une suppression = corbeille
+  //  Règle de la maison (Proprietaire, 04.09) : « une suppression = corbeille
   //  (geloescht:true / deletedAt) + Papierkorb + wiederherstellen, jamais un
   //  filter sec sur une pièce qui porte de l'argent ou une preuve ».
   //
@@ -1143,7 +1143,7 @@ const kv = {
     return neu;
   },
 
-  /** ORDRE DE WILFRID (24.10) — la Weg-Toleranz du Vorschlag : % ajouté au
+  /** ORDRE DE PROPRIETAIRE (24.10) — la Weg-Toleranz du Vorschlag : % ajouté au
    *  TRAJET (km) dans km × Verbrauch/100 × Preis (logic.js#betragVorschlag).
    *  Même porte de droit que le seuil ; 0 est PERMIS (la formule d'hier) ;
    *  bornes 0–100 % sur la valeur ÉCRITE (leçon S151-7). */
@@ -1620,7 +1620,7 @@ const kv = {
   },
 
   // ============================================================
-  //  04.09.2026 — WILFRID, 02 h 40 : « ce n'est pas possible de WIEDER
+  //  04.09.2026 — PROPRIETAIRE, 02 h 40 : « ce n'est pas possible de WIEDER
   //  BEARBEITEN quelque chose de déjà tranché ».
   //
   //  La carte mesurée est une Kraftstoff-Anfrage refusée (T4-MA-STORNO,
@@ -1633,7 +1633,7 @@ const kv = {
   //  La maison écrit pourtant la doctrine inverse depuis longtemps, deux fois :
   //    · `projekte/nachtrag.js` — « un refus se retravaille, il ne s'efface pas » ;
   //    · `antraege/timeline.js` — `abgelehnt: ["pruefung"]`, même phrase.
-  //  Elle vaut désormais ici. RÈGLE POSÉE (Wilfrid, 04.09) : toute décision
+  //  Elle vaut désormais ici. RÈGLE POSÉE (Proprietaire, 04.09) : toute décision
   //  tranchée reste RÉVISABLE par un rôle habilité, avec un MOTIF obligatoire,
   //  une ligne de Verlauf avant/après, la cloche au demandeur, et le refus si
   //  le mois de paie est clos.
@@ -1929,7 +1929,7 @@ const kv = {
     // sans cette ligne, une retenue pouvait tomber dans un mois qu'on ne pouvait
     // plus défaire. Le mois visé prime sur celui de la proposition.
     // ------------------------------------------------------------
-    //  Décision de Wilfrid du 10.11.2026 (audit tank-fuhrpark M4) : UNE PAIE « FREIGEGEBEN » NE CHANGE JAMAIS.
+    //  Décision de Proprietaire du 10.11.2026 (audit tank-fuhrpark M4) : UNE PAIE « FREIGEGEBEN » NE CHANGE JAMAIS.
     //  La retenue tombait dans le mois visé même quand la ligne de paie de cet homme y était déjà libérée : le
     //  montant envoyé à la Lohnbuchhaltung changeait sous le cadenas, sans un mot. Elle est désormais REPORTÉE au
     //  premier mois suivant qui n'est pas libéré pour lui, et le Lohn reçoit une alerte. Aucun chiffre stocké
@@ -1965,7 +1965,7 @@ const kv = {
       titel: "Vom Lohn abgezogen",
       text: `${euro(betrag)} — ${alt.grund}, Lohn ${neu.monat}. Dein Kraftstoff-Konto ist wieder ausgeglichen.`,
       ziel: { tab: "antr", bereich: "kraftstoff" } });
-    if (verschobenVon)   // décision Wilfrid 10.11 : le Lohn apprend le report
+    if (verschobenVon)   // décision Proprietaire 10.11 : le Lohn apprend le report
       await melde({ an: "dispo:lohn", typ: "kraftstoff_lohnabzug_verschoben", prioritaet: "wichtig",
         id: "ks-lohnabzug-verschoben:" + id,
         titel: "Lohnabzug verschoben — Lohn schon freigegeben",
@@ -1976,7 +1976,7 @@ const kv = {
       titel: "Lohnabzug bestätigt",
       text: `${alt.maName || alt.maId}: ${euro(betrag)} abgezogen — Konto auf 0.`,
       ziel: { view: "fuel" } });
-    // 03.09.2026 — WILFRID TRANCHE (Q7). Les quatre décisions d'argent de ce
+    // 03.09.2026 — PROPRIETAIRE TRANCHE (Q7). Les quatre décisions d'argent de ce
     // module étaient MUETTES : la retenue sur salaire se décidait, s'appliquait,
     // et le Verlauf de la maison n'en savait rien. Le cahier §1 n'exige que
     // « ancien et nouveau statut, motif » ; la décision ajoute LE MONTANT, parce
@@ -2109,7 +2109,7 @@ const kv = {
   // ============================================================
   //  04.09.2026 (ronde 7) — LES QUATRE PORTES DE RETOUR QUI MANQUAIENT.
   //
-  //  Même règle posée par Wilfrid le 04.09 : une décision tranchée reste
+  //  Même règle posée par Proprietaire le 04.09 : une décision tranchée reste
   //  RÉVISABLE par un rôle habilité, avec MOTIF obligatoire, ligne de Verlauf
   //  avant/après (n°158), cloche au demandeur et refus si le mois est clos.
   //  Rien n'est effacé : chaque reprise s'écrit SOUS la décision d'origine.
@@ -3390,7 +3390,7 @@ function zuordnungAendern(belegId, fn) {
 async function rueckzahlungsLohnzeile(rz, bearbeiter) {
   if (!rz.maId) throw new Error("Mitarbeiter fehlt — ohne ihn gibt es keine Lohnzeile");
   const jetzt = new Date().toISOString();
-  // 11.11.2026 (M1.c-kraft, M2) : décision de Wilfrid du 10.11 (« une paie freigegeben ne change jamais »), câblée pour
+  // 11.11.2026 (M1.c-kraft, M2) : décision de Proprietaire du 10.11 (« une paie freigegeben ne change jamais »), câblée pour
   // `lohnabzugBestaetigen`, pas pour cette sœur : la ligne tombait dans le mois courant même libéré pour cet homme.
   // Même report (`lohnabzugZielMonat`), même alerte au Lohn. Et le mois est celui de BERLIN, plus le mois UTC.
   const gewuenscht = String(berlinTag(jetzt) || jetzt).slice(0, 7);
@@ -3422,7 +3422,7 @@ const DOPPEL_RECHT_TEXT = "Einen zweiten Tankbeleg gibt nur der Kraftstoff-Manag
 /** Audit 10.11.2026 (tank-fuhrpark M1) : le refus de la porte quand aucun fichier n'accompagne le Tankbeleg. */
 export const BELEG_OHNE_DATEI_TEXT = "Tankbeleg fehlt — bitte Foto oder PDF des Belegs anhängen (kein Ticket mehr: « Beleg verloren » melden)";
 
-// Décision de Wilfrid du 10.11.2026 (audit tank-fuhrpark M4) — le mois d'une retenue sur salaire : le mois demandé,
+// Décision de Proprietaire du 10.11.2026 (audit tank-fuhrpark M4) — le mois d'une retenue sur salaire : le mois demandé,
 // sauf si la paie de cet homme y est déjà « freigegeben » ; alors le premier mois suivant qui ne l'est pas (au plus
 // douze pas). Lecture du magasin des Freigaben (state:lohnfreigabe, lohn/repository.js — même clé, même statut que
 // `istFreigegeben`) ; magasin illisible : le mois demandé (le doute ne fabrique pas de report).

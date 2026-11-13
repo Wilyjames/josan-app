@@ -26,7 +26,7 @@
   },
   "eingabe": {
    "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
-   "wer": "Wilfrid Nya",
+   "wer": "Proprietaire",
    "rolle": "master",
    "jetzt": "2026-11-28T10:00:00.000Z",
    "text": "LAUF 4, essai : Tankbeleg von B04 liegt vor, Fall geschlossen",
@@ -46,7 +46,7 @@
     }
    ]
   },
-  "text": "Wilfrid Nya : une décision nommée sur le dossier (son Wortlaut) ; avec erledigen le dossier se ferme et la Koordination ferme le fait (entscheidungSchliessen) (dossierRepository.entscheiden), passage du geste"
+  "text": "Proprietaire : une décision nommée sur le dossier (son Wortlaut) ; avec erledigen le dossier se ferme et la Koordination ferme le fait (entscheidungSchliessen) (dossierRepository.entscheiden), passage du geste"
  },
  "varianten": [
   {

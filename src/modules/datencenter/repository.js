@@ -193,7 +193,7 @@ const _datencenterRepositoryRoh = {
         //  `anschlaege/repository.js` importe `dateien/repository.js` — un
         //  import croisé ferait un cycle pour une seule lecture de blob.
         nimm("state:anschlaege", { items: [] }, () => sGet("state:anschlaege", { items: [] })),
-        //  05.09.2026 (09 h 05), ordre de Wilfrid — « tout Bericht porte une
+        //  05.09.2026 (09 h 05), ordre de Proprietaire — « tout Bericht porte une
         //  pièce jointe … archivée, jamais détruite ». Elle entre au centre par
         //  sa source, comme l'Aushang juste au-dessus, et pour la même raison
         //  de clé littérale : `koordination/repository.js` importe déjà

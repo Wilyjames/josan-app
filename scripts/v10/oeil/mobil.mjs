@@ -123,7 +123,7 @@ async function jouer() {
   // le sol demenage, un rapport muet sur son sol ne dit plus ou il a
   // mesure. L'Œil le fait depuis toujours (champ `base`).
   const rapport = { joue_le: new Date().toISOString(), base: BASE, lois: {}, verdict: "VERT" };
-  // L'ECLUSE DU NAVIGATEUR (29.08, decision de Wilfrid) : un seul Chrome vit
+  // L'ECLUSE DU NAVIGATEUR (29.08, decision de Proprietaire) : un seul Chrome vit
   // a la fois. La machine a 7,2 Go et six mesureurs n'y tiennent pas ; le
   // worker qui manque de memoire renonce a l'ecran et lit du code a la place.
   {

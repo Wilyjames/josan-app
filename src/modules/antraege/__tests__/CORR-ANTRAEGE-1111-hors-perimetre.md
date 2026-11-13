@@ -37,7 +37,7 @@ décision du propriétaire (écartée ici : texte seul).
   `((t!=="krank"&&t!=="urlaub")||darfSchreiben(...))` par `((t==="tausch"||t==="vorschuss")||darfSchreiben(...))`.
 - `src/legacy/App.jsx:13409` — l'appel `abwesenheitTor.entscheiden` n'est pas protégé : un refus doit se DIRE
   (`try{…}catch(e){toast(tt(e.message),"err");return;}` sur la même ligne).
-- Pour Wilfrid : le Teamleiter doit-il décider les Gespräche/Sonstiges (S30 contre l'ordre du 24.10) ? Aucun droit
+- Pour Proprietaire : le Teamleiter doit-il décider les Gespräche/Sonstiges (S30 contre l'ordre du 24.10) ? Aucun droit
   n'a été changé ici.
 
 ## H1 — pointage sans heure de début (serveur)

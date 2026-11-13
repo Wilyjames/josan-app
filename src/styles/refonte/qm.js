@@ -20,7 +20,7 @@
 // la planche (--flaeche #FFF, --linie #E6E1D6, --linie-weich #EEEAE1, --tinte, --tx-muted,
 // --akzent #C9A44C, --st-* et --st-*-fl), sinon des jetons LOCAUX --rf-qm-* posés sur les
 // racines ci-dessus, chacun repris sous [data-theme=dark].
-// Tailles : les px EXACTS des planches (décision de Wilfrid, « px exacts partout ») ; restent sur
+// Tailles : les px EXACTS des planches (décision de Proprietaire, « px exacts partout ») ; restent sur
 // l échelle --fs-* les éléments propres à l app (pastilles numérotées, étapes, champ, sommaires)
 // et le territoire .vlf- que le banc agenten-form-verlauf-schrift veut en paliers.
 // Verlauf : la graisse, l interlettrage et les tailles de la ligne restent ceux de la maison

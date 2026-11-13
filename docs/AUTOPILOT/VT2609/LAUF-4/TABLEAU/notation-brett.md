@@ -9,7 +9,7 @@ Lot B.notation (compte B, coordinateur B), relecteur C.aud-doku. Branche `coord/
 | 07.11.2026 | RENDU (complément) | Ajout de B (balayage KV C.aud-droits 29baf9425, point « offen » brett/anschlaege/brettack/anschlag_lesungen) : même correctif, plus state:brett / state:brettack fermés au MA (« zu »). Banc P7 (rouge sans la ligne, mutant tué). notation-brett 28/28, bancs legacy brett 15 fichiers / 139 verts, s1 + realtime verts. |
 | 07.11.2026 | RENDU (t24 rechte/zurueck) | Branche `coord/notation-brett-t24r` sur `caa4fb306` (k3/deploy-t24d) : patch LOT de A.rel-droits (c8cf1dda0) appliqué — NOTATION_BRETT dans scripts/rechte/zurueck-auf-27-10.mjs, NACH_STICHTAG_ENGER state:notation dans le banc entscheide ; commentaire doublé remis en ordre, code inchangé. rechte/ 22 fichiers / 196 verts (8 rouges sur la base) ; merge-tree 0 ; bancs-gardes + voisins + harnais t24d : 54 / 566 EXIT 0. |
 
-## Décisions prises (règle Wilfrid 06.11 : trancher, noter, continuer)
+## Décisions prises (règle Proprietaire 06.11 : trancher, noter, continuer)
 
 1. **N-2, créer ou borner ?** Le MA DOIT créer : son check-in dépose la proposition (antraege#checkinBuchen →
    notation#puenktlichkeitBuchen). Donc on borne : un déclencheur serveur (trg_14n, avant trg_15) exige un

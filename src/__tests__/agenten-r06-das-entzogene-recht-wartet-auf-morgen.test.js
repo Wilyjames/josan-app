@@ -39,7 +39,7 @@
 //  RÈGLE MÉTIER — oui. « Immédiat » suppose de couper la session vivante
 //  de quelqu'un, ou de faire relire ses droits à chaque acte : c'est une
 //  décision de maison (frontière R23, la session), pas un correctif de
-//  banc. Wilfrid tranche ; ce banc mesure seulement que l'app promet
+//  banc. Proprietaire tranche ; ce banc mesure seulement que l'app promet
 //  aujourd'hui le contraire de ce que le dossier demande.
 //
 //  ------------------------------------------------------------
@@ -72,7 +72,7 @@
 //      Autrement dit : le retrait n'attend PAS « la prochaine ouverture »
 //      faute d'information — l'information est là toutes les heures. Elle
 //      est écartée par une garde de trois mots. C'est ce chiffre-là qui
-//      rend la décision de Wilfrid bon marché.
+//      rend la décision de Proprietaire bon marché.
 //
 //  (c) AUCUN CANAL NE PEUT POUSSER LE RETRAIT. `src/data/realtimeTabellen.js`
 //      abonne 11 tables (notifications, konversationen,
@@ -95,14 +95,14 @@
 //      frontière R23 · la session), et le dossier R06 l'écrit noir sur
 //      blanc — « ne pas les retourner en it() sans rouvrir la
 //      réfutation ». Les trois `it.fails` restent DEBOUT et partent à
-//      Wilfrid avec leurs chiffres. Deux faits SAINS neufs sont épinglés
+//      Proprietaire avec leurs chiffres. Deux faits SAINS neufs sont épinglés
 //      ci-dessous (la relecture horaire ; le choix de profil qui ne
 //      ressuscite pas un droit retiré) : ils sont le PLANCHER sur lequel
 //      la réparation de demain s'appuiera, et ils rougiront le jour où
 //      quelqu'un les défera par mégarde.
 //
 //  ------------------------------------------------------------
-//  03.09.2026, MATIN — WILFRID A TRANCHE (Q20), ET LE BANC CHANGE DE ROLE.
+//  03.09.2026, MATIN — PROPRIETAIRE A TRANCHE (Q20), ET LE BANC CHANGE DE ROLE.
 //  Rien de ce qui precede n'est efface : c'est ce recit-la qui a porte la
 //  question jusqu'a la decision. Voici la decision, et ce qu'elle a coute.
 //
@@ -133,7 +133,7 @@
 //  dans offen ». C'etait fait ; le it.fails restait.
 //
 //  ------------------------------------------------------------
-//  03.09.2026, MATIN (suite) — ③ TOMBE A SON TOUR : WILFRID A TRANCHE Q21.
+//  03.09.2026, MATIN (suite) — ③ TOMBE A SON TOUR : PROPRIETAIRE A TRANCHE Q21.
 //  La cinquieme forme d'adresse `konto:<id>` est posee (notifications/logic.js,
 //  `istKontoZiel` / `kontoAdresse` / `passtZuWho`) et le payload
 //  `rechtEntzogenNotif` existe (notifications/ereignisse.js). Il ne manquait
@@ -226,7 +226,7 @@ describe("R06 · A12 — ce qui est DÉJÀ acquis, et qu'il ne faut pas défaire
     // promet, et qu'elle tient.
     expect(LIB).toContain('if (gemerkt && liste.includes(gemerkt)) return { ziel: "dispo", drole: gemerkt };');
     expect(APP).toContain("gemerkt:rem,kontoDrole:account.drole,keinProfil:KEIN_PROFIL});");
-    // 03.09.2026 — WILFRID TRANCHE (renvoi (a)) : le repli n'est plus
+    // 03.09.2026 — PROPRIETAIRE TRANCHE (renvoi (a)) : le repli n'est plus
     // `"master"` mais KEIN_PROFIL. Le banc epinglait l'ETAT D'AVANT ; il
     // epingle desormais la decision. La regle qu'il protege est INCHANGEE —
     // le repli reste borne a la liste du compte, donc un droit retire ne
@@ -244,11 +244,11 @@ describe("R06 · A12 — ce qui est DÉJÀ acquis, et qu'il ne faut pas défaire
 
   it("le coût de la question garde sa forme — tout le socle commun et 4 domaines d'écriture restent ouverts", () => {
     // Ce que garde, jusqu'à la fermeture de l'onglet, quelqu'un dont on
-    // vient de retirer `lohn`. Ces nombres sont ceux portés à Wilfrid.
-    // 11.09.2026 (ordre de Wilfrid) : DE 19 A 20. L ecran `dokumentation`
+    // vient de retirer `lohn`. Ces nombres sont ceux portés à Proprietaire.
+    // 11.09.2026 (ordre de Proprietaire) : DE 19 A 20. L ecran `dokumentation`
     // rejoint STATS_BASE — « chaque Abteilung doit pouvoir telecharger une
     // documentation de tout ce qui se fait dans son Abteilung ». Le chiffre
-    // porte a Wilfrid monte d une vue, et c est bien une vue de plus qui reste
+    // porte a Proprietaire monte d une vue, et c est bien une vue de plus qui reste
     // ouverte jusqu a la fermeture de l onglet : ce que cette vue MONTRE, en
     // revanche, depend de `schreibRechte` relu a chaque geste, pas du menu.
     //
@@ -272,10 +272,10 @@ describe("R06 · A12 — ce qui est DÉJÀ acquis, et qu'il ne faut pas défaire
     expect(DISPO_ALLOW.lohn).toContain("loehne");
     expect(DISPO_ALLOW.lohn).toContain("lohnmonat");
     expect(DISPO_ALLOW.lohn).toContain("lohnauto");
-    // 03.09.2026 — WILFRID TRANCHE (Q25). Le compte passe de DEUX à TROIS :
+    // 03.09.2026 — PROPRIETAIRE TRANCHE (Q25). Le compte passe de DEUX à TROIS :
     // `buero` (la saisie des heures de bureau) était jusqu'ici une liste
     // recopiée dans BueroTab.jsx — invisible de cette mesure alors qu'elle
-    // valait exactement le même droit. Le chiffre porté à Wilfrid ne monte
+    // valait exactement le même droit. Le chiffre porté à Proprietaire ne monte
     // pas parce qu'un droit a été donné : il monte parce qu'un droit qui
     // existait déjà entre enfin dans le tableau où on le compte.
     // 03.09.2026, R21 (defaut ④) — DE TROIS A QUATRE, meme raison exactement.
@@ -283,19 +283,19 @@ describe("R06 · A12 — ce qui est DÉJÀ acquis, et qu'il ne faut pas défaire
     // la Lohnbuchhaltung posait DEJA des statuts sur les Lohnabrechnungen du
     // Datencenter (`datencenter/logic.js`, categorie `lohn`), par une liste
     // recopiee au milieu de l'ecran — invisible de cette mesure alors qu'elle
-    // valait le meme droit. Le chiffre porte a Wilfrid monte parce qu'un
+    // valait le meme droit. Le chiffre porte a Proprietaire monte parce qu'un
     // droit deja exerce entre dans le tableau, pas parce qu'on l'a donne.
     const schreibt = Object.keys(SCHREIB_BEREICHE).filter((b) => darfSchreiben(b, "lohn"));
     // 04.09 (ronde ABC, decision C5 sur recommandation) : lohn_abzuege et lohn_export — des droits que la
     // Lohnbuchhaltung exercait DEJA a l ecran (LohnabzuegeTab, les quatre exports) entrent dans la matrice.
     // + « lohn » (13 h) : la Freigabe du salaire entre dans la matrice (superviseur ABC).
-    // 11.09.2026 (ordre de Wilfrid) : + « dokumentation ». Produire la
+    // 11.09.2026 (ordre de Proprietaire) : + « dokumentation ». Produire la
     // documentation de SON Abteilung et la faire sortir de la maison est un
     // acte : il entre dans la matrice, réglable, pour les quatorze profils —
     // « CHAQUE Abteilung doit pouvoir télécharger une documentation ». Le
-    // chiffre porté à Wilfrid monte donc d'un domaine ici aussi ; ce que la
+    // chiffre porté à Proprietaire monte donc d'un domaine ici aussi ; ce que la
     // Lohnbuchhaltung peut documenter, en revanche, reste SA seule Abteilung.
-    // 17.09.2026 (ordre de Wilfrid, Gate Sweep) : + SIX. La Lohnbuchhaltung
+    // 17.09.2026 (ordre de Proprietaire, Gate Sweep) : + SIX. La Lohnbuchhaltung
     // traitait deja les Antraege (LohnabzuegeTab joue `abzugStornieren` et
     // `vorschussAbziehen`), inscrivait deja une Abwesenheit, ecrivait deja ses
     // messages, ses taches, ses cloches et ses quittances de lecture — six
@@ -304,10 +304,10 @@ describe("R06 · A12 — ce qui est DÉJÀ acquis, et qu'il ne faut pas défaire
     // le tableau, pas parce qu on les a donnes.
     // 29.09 (Z1, clause 226) : « zeitbefund », l'entrée UNIQUE de la saisie
     // des heures de chantier, entre dans la matrice — juste après durchfuehrung.
-    // 29.09 (Wortlaut 243, décision de Wilfrid) : + « akte ». Ouvrir le
+    // 29.09 (Wortlaut 243, décision de Proprietaire) : + « akte ». Ouvrir le
     // dossier d'un chantier est un geste des quatorze profils (« le bouton
-    // doit s'afficher pour tout le monde »). Ici, le chiffre porté à Wilfrid
-    // monte d'un domaine parce que Wilfrid l'a DONNÉ, et c'est écrit.
+    // doit s'afficher pour tout le monde »). Ici, le chiffre porté à Proprietaire
+    // monte d'un domaine parce que Proprietaire l'a DONNÉ, et c'est écrit.
     // 30.09 (Wortlaut 251, « oui pour tous les profils, continue ») : +
     // « dokument-senden ». Envoyer un document dans l'app, PDF joint, aux
     // concernés : un droit DONNÉ aux quatorze, retirable par la GF.
@@ -316,7 +316,7 @@ describe("R06 · A12 — ce qui est DÉJÀ acquis, et qu'il ne faut pas défaire
     // domaines du registre qui le soit : l'ÉVALUER et le FERMER restent à la
     // Geschäftsführung, au Teamleiter et au Qualitätsmanagement, et la
     // fermeture au seul couple Geschäftsführung-Administrator. Le chiffre
-    // porté à Wilfrid monte donc d'un domaine pour la Lohnbuchhaltung, et il
+    // porté à Proprietaire monte donc d'un domaine pour la Lohnbuchhaltung, et il
     // monte parce qu'un droit lui a été DONNÉ — celui de dire qu'elle a vu
     // quelque chose qui ne va pas. Les deux autres sont absents de cette liste,
     // et leur absence est la preuve que le cloisonnement tient.
@@ -380,7 +380,7 @@ describe("R06 · A12 — l'effet d'un retrait de droit", () => {
   // L'effacer sans changer le comportement transformerait une phrase
   // gênante mais exacte en silence trompeur — la personne qui règle ne
   // saurait plus que le retrait attend. Elle ne peut donc partir qu'AVEC
-  // la décision de Wilfrid (question A du rapport de ce tick).
+  // la décision de Proprietaire (question A du rapport de ce tick).
   // 03.09.2026 — RETOURNEE EN it(). La phrase disait la verite tant que
   // `routedRef` figeait `session.drole` pour la vie de l'onglet ; Q20 a defait
   // ce monopole, donc la phrase est devenue FAUSSE et devait partir avec lui.
@@ -392,11 +392,11 @@ describe("R06 · A12 — l'effet d'un retrait de droit", () => {
   });
 
   // ------------------------------------------------------------
-  //  03.09.2026 — ② A CHANGE DE QUESTION, PARCE QUE WILFRID A TRANCHE.
+  //  03.09.2026 — ② A CHANGE DE QUESTION, PARCE QUE PROPRIETAIRE A TRANCHE.
   //
   //  L'ancienne redaction exigeait un mot de COUPURE dans `saveRollen`
   //  (`signOut|abmelden|revoke|sitzung|invalidate`) : c'etait UNE des trois
-  //  lectures possibles portees a Wilfrid, pas la regle. La regle rendue est
+  //  lectures possibles portees a Proprietaire, pas la regle. La regle rendue est
   //  la deuxieme : on ne coupe pas la session — on RELIT les droits. Un banc
   //  n'a pas le droit d'interdire ce qui a ete tranche : il mesure desormais
   //  la relecture, et il rougira si elle disparait.
@@ -505,7 +505,7 @@ describe("R06 · A12 — l'effet d'un retrait de droit", () => {
 
   it("③ — l'avis va au COMPTE, pas aux 1..n porteurs du profil", () => {
     const n = rechtEntzogenNotif({ kontoId: "KTO-7", name: "Anna Weber",
-      drole: "Lohnbuchhaltung", bereich: "Monatsabschluss", wer: "Wilfrid" });
+      drole: "Lohnbuchhaltung", bereich: "Monatsabschluss", wer: "Proprietaire" });
     expect(istKontoZiel(n.an), "la cinquième forme d'adresse").toBe(true);
     expect(n.an).toBe("konto:KTO-7");
     // L'intéressée le reçoit…

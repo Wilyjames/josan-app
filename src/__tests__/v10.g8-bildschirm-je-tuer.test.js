@@ -324,7 +324,7 @@ describe("V10 · G8 ④ le dépôt RÉEL — la garde soutient ce qu'elle dit", 
   it("la liste rouge du jour RECOUPE l'audit des 100 scénarios", () => {
     // L'audit nomme quatorze portes sans écran. G8 doit en retrouver
     // au moins celles qui n'ont pas encore été réparées — sinon elle
-    // mesure autre chose que ce que Wilfrid a fait mesurer.
+    // mesure autre chose que ce que Proprietaire a fait mesurer.
     const audit = join(RACINE, "docs", "AUTOPILOT", "SZENARIEN-100-BILDSCHIRME.md");
     const texte = readFileSync(audit, "utf8");
     const rot = echt.rot.map((r) => r.name);

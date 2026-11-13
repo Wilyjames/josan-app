@@ -23,7 +23,7 @@
     }
   ],
   "gesaet": [
-    "FUHRPARK > Fahrzeugliste : P-FZ-HAN-JS-207 (Ford Transit, TÜV 31.08.2026), P-FZ-HAN-JS-412 (VW Crafter, TÜV 30.09.2026), P-FZ-HAN-JS-88 (VW Caddy, TÜV non saisi) — sol propre a ce scenario (partage possible avec S45, meme troupe AUTEUR 3), LAISSE — Wilfrid/reset-september balaiera"
+    "FUHRPARK > Fahrzeugliste : P-FZ-HAN-JS-207 (Ford Transit, TÜV 31.08.2026), P-FZ-HAN-JS-412 (VW Crafter, TÜV 30.09.2026), P-FZ-HAN-JS-88 (VW Caddy, TÜV non saisi) — sol propre a ce scenario (partage possible avec S45, meme troupe AUTEUR 3), LAISSE — Proprietaire/reset-september balaiera"
   ],
   "notes": "A completer en priorite au prochain passage, le sol etant maintenant pose : (1) saisir le TÜV de P-FZ-HAN-JS-88 (14.02.2027, non pose faute de temps) ; (2) trouver l'ecran de scan QR self-service cote Mitarbeiter (aucune mention trouvee dans le menu explore — a verifier si ce module existe reellement pour ce role, comme Material-QR l'etait deja pour S41) ; (3) creer une KraftstoffAnfrage cote Mitarbeiter citant P-207 puis P-412 ; (4) ouvrir les formulaires '+' de Kfz-Kosten/Versicherung pour verifier le marquage TÜV qui n'apparait pas au premier ecran. Decouverte utile transverse : PLANUNG > Kraftstoff porte un onglet '↩ Rückzahlungen' distinct — pertinent aussi pour le volet Lohn non joue de S43 (meme session), a explorer en priorite la prochaine fois."
 }

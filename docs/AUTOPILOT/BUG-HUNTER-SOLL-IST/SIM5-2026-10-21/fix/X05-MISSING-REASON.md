@@ -104,7 +104,7 @@ Chaque section interroge maintenant **la même garde que sa porte pousse** —
 Vérifié et assumé : `SCHREIB_BEREICHE`, `DISPO_ALLOW` et **toutes les portes**
 sont intacts. Les cinq gestes restent à master, chefin et verwaltung, exactement
 comme hier. La décision ne retire ni n'accorde rien à personne — c'est ce qui la
-garde hors de la réserve « droit » de Wilfrid. **La surcharge des droits du
+garde hors de la réserve « droit » de Proprietaire. **La surcharge des droits du
 staging n'a pas été touchée** : c'est une donnée que S1-bureau réaligne à
 l'écran, ce n'est pas mon lot.
 
@@ -255,7 +255,7 @@ n'est jamais désactivé sur un champ.
   sections OFFRENT et ce que les cinq portes ACCEPTENT sont désormais la même
   chose, lue au même endroit.
 * ~~**Trois sections sœurs du même domaine ne portent pas encore la règle.**~~
-  **TRANCHÉ ET FERMÉ** le 22.10 après-midi par Wilfrid — « étends la règle aux
+  **TRANCHÉ ET FERMÉ** le 22.10 après-midi par Proprietaire — « étends la règle aux
   trois sections sœurs » : la règle vaut pour **tout le domaine `verwaltung`**,
   pas seulement pour les gestes mesurés. Voir §9. `BLANC-O4-X05-01` est clos.
 
@@ -284,7 +284,7 @@ n'est jamais désactivé sur un champ.
 
 ---
 
-# 9. La règle étendue aux TROIS SECTIONS SŒURS — décision de Wilfrid, 22.10 après-midi
+# 9. La règle étendue aux TROIS SECTIONS SŒURS — décision de Proprietaire, 22.10 après-midi
 
 **Son mot : « étends la règle aux trois sections sœurs (UrlaubTab, KostenTab,
 Bestellungen) ».** Cela tranche `BLANC-O4-X05-01`, que j'avais laissé ouvert

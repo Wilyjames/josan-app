@@ -1,6 +1,6 @@
 // BA09-F2 (Wortlaut 203, tranché par M1 le 11.11 : « le Teamleiter ne doit pas voir le fil Disposition du Mitarbeiter »)
 // — derrière l'interrupteur AUS `komm:tl_ohne_dispo_faden` (docs/schalter/komm-tl-ohne-dispo-faden.md).
-// AN : le Teamleiter (et les deux autres profils que Wilfrid nomme sans lien direct) ne lit plus les messages des
+// AN : le Teamleiter (et les deux autres profils que Proprietaire nomme sans lien direct) ne lit plus les messages des
 // Mitarbeiter dans la file des Anfragen ; AUS (Standard) : comme aujourd'hui. Les autres profils : inchangés.
 import { describe, it, expect } from "vitest";
 import { maFadenSichtbar, OHNE_MA_DIREKT } from "../../chat/logic.js";

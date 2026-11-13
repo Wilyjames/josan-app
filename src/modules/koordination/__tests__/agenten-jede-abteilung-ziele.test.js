@@ -1,5 +1,5 @@
 // ============================================================
-//  04.09.2026 (16 h 35), ordre de WILFRID : « les Ziele fixés doivent être
+//  04.09.2026 (16 h 35), ordre de PROPRIETAIRE : « les Ziele fixés doivent être
 //  REÇUS par les différentes Abteilungen ».
 //
 //  LE TORT MESURÉ AVANT CONSTRUCTION. `zielSpeichern` écrivait le Ziel dans
@@ -71,7 +71,7 @@ beforeEach(() => {
   setDemo(true);
   _resetDemo();
   _frageZuruecksetzen();
-  setVerlaufAkteur({ name: "Wilfrid Nya", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 afterEach(() => { _frageZuruecksetzen(); });
 
@@ -203,7 +203,7 @@ describe("③ Un Ziel qui change d'Abteilung sonne chez la NOUVELLE", () => {
 describe("④ erreicht / verfehlt — l'Abteilung apprend ce qu'on a jugé sur elle", () => {
   it.each(KOORD_ROLLEN)("« %s » reçoit le verdict, sous son PROPRE id", async (rolle) => {
     const z = await setzen(rolle);
-    await koordinationRepository.zielStatus({ id: z.id, status: "erreicht", wer: "Wilfrid Nya" });
+    await koordinationRepository.zielStatus({ id: z.id, status: "erreicht", wer: "Proprietaire" });
     const liste = await glockeDispo(rolle);
     const u = liste.find((x) => x.id === `ziel:${z.id}:${rolle}:status`);
     expect(u, `« ${rolle} » ne sait pas que son Ziel a été jugé`).toBeTruthy();
@@ -294,7 +294,7 @@ describe("⑤ MeineZiele — le profil lit SES objectifs", () => {
 
   it("AUCUNE porte de VERDICT : juger reste à celui qui a posé le Ziel", () => {
     const html = rendere("verwaltung");
-    // 04.09.2026 (19 h 55), Wilfrid — l'Abteilung peut désormais faire sa
+    // 04.09.2026 (19 h 55), Proprietaire — l'Abteilung peut désormais faire sa
     // RÜCKMELDUNG (« le Ziel est erledigt »), et c'est le seul geste qu'elle
     // porte : `zielRueckmelden`, une porte qui ne sait poser qu'un état et le
     // refuse à un service tiers. Les TROIS portes du verdict et de la vie du
@@ -377,7 +377,7 @@ describe("⑥ Le bloc est MONTÉ dans le cockpit de chaque Abteilung", () => {
 
   it("`MeineZiele` est monté dans TodoEcke SANS condition de rôle", () => {
     expect(TODOECKE).toMatch(/import MeineZiele from "\.\.\/\.\.\/koordination\/components\/MeineZiele\.jsx";/);
-    // 04.09.2026 (19 h 55), Wilfrid — « celui chez qui c'est fixé doit pouvoir
+    // 04.09.2026 (19 h 55), Proprietaire — « celui chez qui c'est fixé doit pouvoir
     // faire une Rückmeldung comme quoi le Ziel est erledigt » : le bloc porte
     // désormais un geste d'écriture, donc il reçoit le `toast` du coin todo —
     // sans lui, une Rückmeldung refusée par la porte échouerait en silence.

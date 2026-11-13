@@ -1,7 +1,7 @@
 // ============================================================
 //  CLAUSE 345 · LE SEMIS DE DÉMONSTRATION DU SCHICHT-DETAIL.
 //
-//  Ordre de Wilfrid : « Il faut egalement update les données demo que ca soit
+//  Ordre de Proprietaire : « Il faut egalement update les données demo que ca soit
 //  adaptée a tt les nouveaux updates du systeme.. » (345) et « Tout les ecrans
 //  doivent etre bien expliquées par les données demo » (346).
 //
@@ -75,7 +75,7 @@ describe("Clause 345 · ① la démonstration porte les douze points", () => {
     expect(materialStatusAmTag(parArtikel.atws, jour(0))).toBe("Aufbau");
     expect(materialStatusAmTag(parArtikel.atws, jour(1))).toBe("Vorhaltung");
     expect(materialStatusAmTag(parArtikel.atws, jour(2))).toBe("Abbau");
-    // le statut libre : Wilfrid, 01.10 — « nous devons pouvoir ajouter nous
+    // le statut libre : Proprietaire, 01.10 — « nous devons pouvoir ajouter nous
     // meme les statuts que nous voulons..pas seulement choisir parmis une
     // liste predefinie ».
     expect(materialStatusAmTag(parArtikel.handlampe, jour(1))).toBe("Ersatzgerät aus dem Lager");

@@ -1,5 +1,5 @@
 // ============================================================
-//  REVUE bestaetigung · 11.11.2026 · D2 — POUR WILFRID (interrupteur AUS).
+//  REVUE bestaetigung · 11.11.2026 · D2 — POUR PROPRIETAIRE (interrupteur AUS).
 //
 //  « Ganze Woche abgelehnt », dit mercredi par WhatsApp et validé par la
 //  Dispo, écrivait « abgelehnt » aussi sur lundi et mardi DÉJÀ TRAVAILLÉS :

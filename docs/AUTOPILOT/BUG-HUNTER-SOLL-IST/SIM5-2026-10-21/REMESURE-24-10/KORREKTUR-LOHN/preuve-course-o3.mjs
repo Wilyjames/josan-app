@@ -2,7 +2,7 @@
 //  SIM5 · KORREKTUR-LOHN · ④ LA PREUVE DE LA PISTE O3 (24.10.2026)
 //  « DEUX SAISIES RAPPROCHÉES, ET LA SECONDE EFFACE LA PREMIÈRE EN SILENCE »
 //
-//  Ordre de Wilfrid, 24.10 : « prouve la piste O3, les deux saisies
+//  Ordre de Proprietaire, 24.10 : « prouve la piste O3, les deux saisies
 //  rapprochées ». À l'écran, sur LE CHAMP MÊME où S2 a vu le demi-correctif
 //  (catalogue FUNKTIONSZUSATZ, colonnes « 100 SI » et « 150 SA »), sous
 //  `p-rolle-lohn`, sans SQL et sans toucher au code.
@@ -280,7 +280,7 @@ try {
   const resultat = {
     schema: "sim5-korrektur-lohn-preuve-course-o3-v2", ligne: "KORREKTUR-LOHN", konto: "p-rolle-lohn",
     niveau_preuve: "BROWSER_STAGING", staging: STAGING, t0: new Date().toISOString(),
-    ordre: "Wilfrid, 24.10 : « prouve la piste O3, les deux saisies rapprochées »",
+    ordre: "Proprietaire, 24.10 : « prouve la piste O3, les deux saisies rapprochées »",
     build_servi_pendant_cette_preuve: buildPendant,
     avertissement_bascule: `le staging a basculé pendant ma passe : contre-épreuve / geste / re-mesure du matin sur « index-Cj1OXjO1.js », cette preuve sur « ${buildPendant} ». Le verdict ci-dessous ne vaut que pour ce dernier code.`,
     etat_de_la_donnee_a_la_fin: remiseOk && tousPass

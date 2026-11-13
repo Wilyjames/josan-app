@@ -22,7 +22,7 @@ export const REFONTE_SIDE_CSS = `
 .side.no-print{--rf-nacht:#1B2537;--rf-nacht-hoch:#243049;--rf-nacht-linie:#2F3C57;--rf-nacht-tief:#15202F;--rf-nacht-text:#C9D1DC;--rf-nacht-leise:#8A97AB;--rf-nacht-etikett:color-mix(in srgb,var(--rf-nacht-text) 35%,var(--rf-nacht-leise));--rf-nacht-zahl:#DCE3EC;
  color:var(--rf-nacht-text);padding:18px 16px 16px;gap:18px}
 [data-theme=dark] .side.no-print{background:var(--navy)}
-.side.no-print,.side.no-print.open{border-radius:0}.side.no-print .side-brand{border-radius:0}   /* 06.11.2026, Wilfrid : la nav sans courbure en haut */
+.side.no-print,.side.no-print.open{border-radius:0}.side.no-print .side-brand{border-radius:0}   /* 06.11.2026, Proprietaire : la nav sans courbure en haut */
 .side.no-print::after{content:"";position:absolute;inset:auto 0 0 0;height:320px;z-index:-1;pointer-events:none;border-radius:0;background:transparent;box-shadow:inset 0 -150px 120px -110px color-mix(in srgb,var(--nacht-gold) 30%,transparent)}
 
 /* -- le logo : une tuile blanche, rayon 12, sans liseré d'or -- */
@@ -30,7 +30,7 @@ export const REFONTE_SIDE_CSS = `
 .side .side-brand.side-brand::after{display:none}
 .side .side-brand .logo-chip{display:flex;align-items:center;justify-content:center;min-width:44px;height:44px;box-sizing:border-box;padding:0 6px;border-radius:12px;background:#fff;box-shadow:none}
 .side .side-brand .logo-chip img{display:block;max-height:44px;width:auto}
-/* 06.11.2026 · design (maquettes validées par Wilfrid) : le logo au trait blanc-or + JOSAN COCKPIT, sans tuile blanche */
+/* 06.11.2026 · design (maquettes validées par Proprietaire) : le logo au trait blanc-or + JOSAN COCKPIT, sans tuile blanche */
 .side .side-brand .linien-logo{padding:6px 0 4px;gap:9px}
 .side .side-brand .linien-schrift b{color:#fff;font-weight:800;font-size:17px;letter-spacing:4px}
 .side .side-brand .linien-schrift i{color:#D9B36A;font-style:normal;font-weight:800;font-size:11px;letter-spacing:5px}
@@ -138,7 +138,7 @@ export const REFONTE_SIDE_CSS = `
  .side .side-nav>.side-ordnung .side-ordnung-b{font-size:min(var(--fs-sm),calc((86vw - 72px) / 11.8))}
 }
 
-/* -- 11.11.2026 · HOTFIX-NAV (ordre de Wilfrid) : la barre des profils SANS « Mitarbeiter-Ansicht » (tous sauf
+/* -- 11.11.2026 · HOTFIX-NAV (ordre de Proprietaire) : la barre des profils SANS « Mitarbeiter-Ansicht » (tous sauf
    Administrator et Geschäftsführung) occupe sa hauteur. Admin / GF (.mvs-grp présent) : AUCUNE règle ici ne les touche.
    Au bureau (≥ 1021 px) seulement ; le tiroir ☰ (≤ 1020 px) ne change pas.
    ① HOTFIX-NAV-2 (« trop espacé », juste milieu premium) : liste GROUPÉE en haut (flex-start, plus de space-between),

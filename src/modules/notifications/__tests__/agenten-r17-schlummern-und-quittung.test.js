@@ -20,7 +20,7 @@
 //     Le backend démo, lui, écrit `gelesen_am: null` directement sur la
 //     notification (l.169) : les deux mondes ne se comportent pas pareil.
 //
-//     02.09.2026 — décision de Wilfrid, les 245 : ① N'EST PAS RÉPARÉ, et ce
+//     02.09.2026 — décision de Proprietaire, les 245 : ① N'EST PAS RÉPARÉ, et ce
 //     n'est pas un oubli. L'avalement est réel, mais AUCUN geste ne peut
 //     l'atteindre : `aktionenFuer` (logic.js l.293) ne propose « Erinnerung »
 //     qu'à une notification `istOffen(n)` ou NON LUE. Celle qui porte déjà son
@@ -92,7 +92,7 @@ describe("R17 · A3 — « Erinnerung » : repousser, c'est faire réémerger", 
     expect(istOffen(n), "lue, elle quitte « Zu erledigen »").toBe(false);
   });
 
-  // 02.09.2026 — décision de Wilfrid, les 245 : les deux témoins qui suivent
+  // 02.09.2026 — décision de Proprietaire, les 245 : les deux témoins qui suivent
   // étaient des `it.fails` accusant `wendeStatusAn` d'avaler le `g: null` du
   // snooze. Le fait mesuré est exact, le scénario ne l'est pas : la garde de
   // `aktionenFuer` (logic.js l.293) retire le bouton « Erinnerung » à toute

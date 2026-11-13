@@ -1,7 +1,7 @@
 // ============================================================
 //  Wortlaut 456 ④ (08.10.2026) — UN ORDRE DANS LE FIL DE L'ASSISTANT.
 //  (Concept V5 SMART V2 §7.2 : l'aperçu avant le oui, le compte rendu exact,
-//   réversible là où la porte le permet ; réponse 10 de Wilfrid : défaire le
+//   réversible là où la porte le permet ; réponse 10 de Proprietaire : défaire le
 //   plan et envoyer un second message.)
 //
 //  CE COMPOSANT N'OUVRE AUCUNE PORTE. Il montre l'aperçu (`vorschau`) ou ce

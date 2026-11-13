@@ -8,7 +8,7 @@
 //     belastet ». L'avance était perdue. Même prédicat que `vorschussAlsSchuld`.
 //  M2 (MAJEUR) « mit Lohn aufgerechnet » posait sa Lohnzeile dans le mois
 //     courant même quand la paie de cet homme y était déjà FREIGEGEBEN —
-//     décision de Wilfrid du 10.11 (« une paie freigegeben ne change jamais »),
+//     décision de Proprietaire du 10.11 (« une paie freigegeben ne change jamais »),
 //     câblée pour `lohnabzugBestaetigen` (lohnabzugZielMonat), pas pour cette
 //     sœur. Et le mois était le mois UTC (00:30 le 1er = mois précédent).
 //  M3 la même avance réclamée deux fois : après « fehlendes Geld » (dette au

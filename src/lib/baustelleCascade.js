@@ -91,7 +91,7 @@ export const KASKADE_ZWEIGE = ["chat", "dateien", "dateiindex", "speicher", "glo
 //  `offen` — dont la seule qui change un droit reel : l'Einsatzleitung
 //  supprime aujourd'hui un chantier depuis l'Einsatzplanung, et lui passer
 //  son `drole` le lui retirerait. Ce fichier ne tranche pas cela dans le dos
-//  de Wilfrid : il pose la porte, l'ecran declare quand la decision est prise.
+//  de Proprietaire : il pose la porte, l'ecran declare quand la decision est prise.
 // ============================================================
 /** Ce role a-t-il le droit de declencher une cascade ? Rendu :
  *  `{ok, geprueft, grund}` — `geprueft:false` quand l'appelant n'a rien
@@ -118,7 +118,7 @@ export const KASKADE_SPERRWORT = "Zum vollständigen Löschen einer Baustelle fe
 //  DEMANDÉ. Conséquence dite, pas tue : l'Einsatzleitung, qui supprimait de
 //  fait une Baustelle entière parce que personne ne déclarait son rôle, reçoit
 //  `KASKADE_SPERRWORT` ; lui rendre ce geste est un Haken de l'écran des
-//  droits (décision de Wilfrid, l.88-94), pas une ligne de code.
+//  droits (décision de Proprietaire, l.88-94), pas une ligne de code.
 //  Une LIGNE de la semaine (`bis`, sans nom — Wortlaut 435) ne supprime pas
 //  « überall » : elle se juge au droit d'écrire la planification, celui-là
 //  même qui arme le bouton (`DISPO_PLAN_SCHREIBT`) — rien n'est retiré.
@@ -1561,7 +1561,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
   // cela : c'est une remise a zero de l'import, sa boite promet en toutes
   // lettres que les Dateien partent, et elle exige le mot ecrit. On ne
   // retourne pas cette promesse-la dans le dos de celui qui l'a lue ; la
-  // question part a Wilfrid, elle ne se tranche pas ici.
+  // question part a Proprietaire, elle ne se tranche pas ici.
   const archiviertHier = !plan.alles;
   const entfaellt = (k, v) => archiviertHier
     && (remapPipeKey(k, plan) == null || hatBaustellenFeld(v, plan));
@@ -1836,7 +1836,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
   // Klärungen LN⇄Einsatzleitung vivent sur {weekTag, bi, tag} — même
   // réindexation que conf2/Durchführung, sinon une Klärung GLISSERAIT sur le
   // chantier qui hérite de l'index libéré (Wortlaut 40 : « tout doit se
-  // löschen automatiquement », vérifié le 04.08 sur question de Wilfrid).
+  // löschen automatiquement », vérifié le 04.08 sur question de Proprietaire).
   const klaerungen = lese("state:lnklaerung", []);
   await schreibe("state:lnklaerung", (Array.isArray(klaerungen) ? klaerungen : []).filter((k) => {
     const r = (k && k.ref) || {};
@@ -1856,7 +1856,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
 
   // Un plan modifie doit etre renvoye/reconfirme. Les anciens retours WhatsApp
   // de la semaine ne doivent pas reappliquer une affectation supprimee.
-  //  07.11.2026, ordre de Wilfrid : une modification sans « Plan senden » ne
+  //  07.11.2026, ordre de Proprietaire : une modification sans « Plan senden » ne
   //  retire plus l'envoi (state:wa) — sinon toute la semaine disparaissait du
   //  portail des Mitarbeiter. Le changement reste « veraltet » (date du
   //  planificateur > envoi) et se renvoie par la ligne Plan senden.

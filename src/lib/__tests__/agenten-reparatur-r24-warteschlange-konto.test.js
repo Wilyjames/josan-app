@@ -22,7 +22,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 
 const TUNNEL = () => new TypeError("Failed to fetch");
-const A = "u-aaaa-1111";   // Wilfrid
+const A = "u-aaaa-1111";   // Proprietaire
 const B = "u-bbbb-2222";   // l'homme d'APRÈS
 
 /** Un magasin d'équipe qu'on pilote, AVEC son identité de session. */

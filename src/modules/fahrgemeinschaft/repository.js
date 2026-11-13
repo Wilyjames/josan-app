@@ -244,7 +244,7 @@ const _roh = {
     // ============================================================
     //  04.09.2026, constructeur B — LA CORBEILLE DE LA FAHRT (liste B).
     //
-    //  RÈGLE DU 04.09 (Wilfrid) : « une suppression = corbeille
+    //  RÈGLE DU 04.09 (Proprietaire) : « une suppression = corbeille
     //  (geloescht:true / deletedAt) + Papierkorb + wiederherstellen, jamais
     //  un filter sec sur une pièce qui porte de l'argent ou une preuve ».
     //  Une Fahrt EST une preuve : elle nomme un conducteur, des passagers,

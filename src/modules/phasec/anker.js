@@ -6,7 +6,7 @@
 //  des pages (src/diagnose/schirme-nach-abbildung.json) les LIT ici plutôt
 //  que d'en garder une seconde copie qui divergerait au premier renommage.
 //
-//  CE QUE WILFRID ORDONNE (29.09.2026) : « tout doit etre programmer de
+//  CE QUE PROPRIETAIRE ORDONNE (29.09.2026) : « tout doit etre programmer de
 //  telle en sorte qu on est le gate sweep et le seitenabdeckung a 100% ».
 //  Le registre (F7) ne prend un écran que s'il porte des ANCRES STABLES et
 //  une RECETTE. Jusqu'ici, les sept écrans de la phase C n'en portaient
@@ -227,8 +227,8 @@ export const PHASEC_SCHIRME_ANKER = [
       "Lire dokument.empfaenger : les personnes des Schichten du document, sous leur nom « abgerechnet als » ; une personne sans fiche porte « ohne Zugang zur App » et n'a pas de case.",
       "Lire dokument.synthese : quatre lignes AVANT l'aperçu — Pflichtangaben manquantes, lignes sans fonction du vordruck, écarts signalés par le terrain, signatures exigées par la vorlage ; une ligne non mesurée porte « nicht gemessen », jamais zéro.",
       "Lire dokument.dimensionen : les cinq dimensions avec leur situation et leur phrase, la synthèse en une ligne (« Kunde unterschrieben — interne Kontrolle fehlt »), et la prochaine action utile ; une situation non mesurée porte la pastille neutre, jamais la verte.",
-      // Wortlaut 473, lot H2 : premisse corrigee. Decision de Wilfrid du 02.10.2026 (« des que le LN-Manager freigeben, ca doit etre considere comme complet », vertrauen.js freigabePflichtPruefen) : une Pflichtangabe ouverte ne refuse plus la liberation.
-      "Avec une Pflichtangabe ouverte : dokument.freigeben reste actif (décision de Wilfrid du 02.10 : la libération du LN-Manager vaut complétude) ; le cliquer pose « Bereit zur Unterschrift » dans la pastille de dokument.kopf, avec le nom de qui a libéré et l'heure, et la Pflichtangabe reste nommée « Noch zu ergänzen ».",
+      // Wortlaut 473, lot H2 : premisse corrigee. Decision de Proprietaire du 02.10.2026 (« des que le LN-Manager freigeben, ca doit etre considere comme complet », vertrauen.js freigabePflichtPruefen) : une Pflichtangabe ouverte ne refuse plus la liberation.
+      "Avec une Pflichtangabe ouverte : dokument.freigeben reste actif (décision de Proprietaire du 02.10 : la libération du LN-Manager vaut complétude) ; le cliquer pose « Bereit zur Unterschrift » dans la pastille de dokument.kopf, avec le nom de qui a libéré et l'heure, et la Pflichtangabe reste nommée « Noch zu ergänzen ».",
       // 01.10.2026 — CETTE RECETTE NE VISAIT AUCUNE ANCRE D'ÉCRAN. Elle ne
       // nommait que `dokument.bearbeiten`, qui est une ancre de PORTE et non
       // de cet écran : le registre la déclarait sans cible, et la déclarer

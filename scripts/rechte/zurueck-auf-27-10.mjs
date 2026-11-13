@@ -152,7 +152,7 @@ const K05_4B_EINSATZPLANER = Object.freeze(["abschluss.summen_lesen", "anschlaeg
 //  zurück, was 20261029180500 genommen hatte, Ziel und HEUTE sind gleich.)
 const QCM_R1_ZEILEN = Object.freeze([["einsatzleiter", "ansicht.todosall"], ["einsatzleiter", "todos.alle_lesen"], ["einsatzleiter", "todos.zuweisen"], ["lohn", "ansicht.urlaubverw"], ["verwaltung", "sonder.antrag_urlaub"]]);
 
-// G40 (Wilfrid 09.11.2026, 20261109110000_g40_einsatzleitung_ohne_lohn) : « l'Einsatzleitung
+// G40 (Proprietaire 09.11.2026, 20261109110000_g40_einsatzleitung_ohne_lohn) : « l'Einsatzleitung
 // ne voit en aucun cas les salaires » — remplace Q23 du 02.09. Décision du propriétaire APRÈS le
 // Stichtag, comme K05.4b : le Rückweg ne rend pas ces quatre droits à l'EL. Je Zeile ein Retrait.
 export const G40_EL_OHNE_LOHN = Object.freeze(["lohn.select", "lohn.saetze_lesen", "sonder.plan_lohnschaetzung", "ansicht.lohnauto"]);
@@ -169,10 +169,10 @@ export const ENTSCHEIDE = Object.freeze([
   ...QCM_R1_ZEILEN.map(([rolle, permission]) => ({ id: "QCM.R1", rolle, permission, soll: true, schonSo: true,
     grund: "R1 geht vor (FEHLER 69, #43 6538582210) : 20261031150000 hat diese Zeile nach dem Stichtag gesetzt — sie bleibt" })),
   ...G40_EL_OHNE_LOHN.map((permission) => ({ id: "G40", rolle: "einsatzleiter", permission, soll: false, schonSo: true,
-    grund: "Retrait : G40 (Wilfrid 09.11.2026, 20261109110000) — die Einsatzleitung sieht keine Löhne ; der Rückweg vergibt sie nicht wieder" })),
-  // G1 (Wilfrid 09.11.2026, 20261109110500) : « Lohn/Büro importe le Rechnungsausgang chaque mois » — après le Stichtag ; elle reste.
+    grund: "Retrait : G40 (Proprietaire 09.11.2026, 20261109110000) — die Einsatzleitung sieht keine Löhne ; der Rückweg vergibt sie nicht wieder" })),
+  // G1 (Proprietaire 09.11.2026, 20261109110500) : « Lohn/Büro importe le Rechnungsausgang chaque mois » — après le Stichtag ; elle reste.
   { id: "G1", rolle: "lohn", permission: "rechnung.register.import", soll: true, schonSo: true,
-    grund: "G1 (Wilfrid 09.11.2026, 20261109110500) : Lohn importiert den Rechnungsausgang jeden Monat — die Zeile bleibt" },
+    grund: "G1 (Proprietaire 09.11.2026, 20261109110500) : Lohn importiert den Rechnungsausgang jeden Monat — die Zeile bleibt" },
   // N30 (DECISIONS-1111 n° 30, 11.11.2026, 20261111308000) : la Geschäftsführung pflegt les Führerscheine — après le Stichtag ; elle reste.
   { id: "N30", rolle: "geschaeftsfuehrung", permission: "sonder.fuehrerschein_pflegen", soll: true, schonSo: true,
     grund: "N30 (DECISIONS-1111 n° 30, 11.11.2026, 20261111308000) : die Geschäftsführung pflegt Führerscheine — die Zeile bleibt" },

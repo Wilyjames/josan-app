@@ -4,7 +4,7 @@
 //  QUOI FAIRE.
 //
 //  « tjrs presque la meme notification a chaque fois... je ne comprend pas ce
-//  qe ca veut dire » puis « corrige ca blok bcp » (Wilfrid, CEO, 08.10.2026).
+//  qe ca veut dire » puis « corrige ca blok bcp » (Proprietaire, CEO, 08.10.2026).
 //
 //  Trois choses se mesurent, la porte pure ET l'écran rendu :
 //   ① la porte `lnwDarfZumKunden` rend « warnen » avec le compte pour un

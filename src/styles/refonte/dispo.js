@@ -12,7 +12,7 @@
 //
 // Jetons seuls (aucune couleur en dur, aucun rgba, aucun !important, aucune graisse 900) : le clair
 // et le sombre suivent les variables de la maison. Tailles de texte : les px EXACTS des planches
-// (décision de Wilfrid, « px exacts partout ») ; un jeton --fs-* ne reste que sur un élément propre
+// (décision de Proprietaire, « px exacts partout ») ; un jeton --fs-* ne reste que sur un élément propre
 // à l'app, sans pendant dans la planche.
 // Le canvas v32 : carte 20 px, tuile 16 px, ombre douce, étiquette en petites capitales
 // au-dessus du chiffre, en-tête de carte 40 px d'or pâle, tableau à en-tête ivoire.

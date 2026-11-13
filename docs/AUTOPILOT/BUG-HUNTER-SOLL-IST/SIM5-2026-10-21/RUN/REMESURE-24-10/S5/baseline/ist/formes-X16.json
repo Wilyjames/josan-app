@@ -3589,7 +3589,7 @@
    "instance": "X16-LANG/anglais-du-bureau",
    "quoi": "« l'anglais du bureau S'IL EST CONFIGURE » — savoir s'il l'est",
    "cause": "decision non prise : le contrat conditionne ce point a une configuration, et aucun ecran de bureau atteint par S5 ne dit si l'anglais du bureau est configure pour cette maison. Mesure faite quand meme : le selecteur offre « en » et l'ecran le rend.",
-   "ferme_quand": "la configuration est nommee (PARAMETRES-GELES.json) ou Wilfrid tranche"
+   "ferme_quand": "la configuration est nommee (PARAMETRES-GELES.json) ou Proprietaire tranche"
   },
   {
    "id": "BL-X16-04",

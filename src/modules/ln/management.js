@@ -30,7 +30,7 @@ import { dayDate, isoDay } from "../../lib/dates.js";
 import { lnKey, mapStatus, traegtLn, deckenderLn, lnVorhanden, LN_AKZEPTIERT_ST, lnRecMitInhalt } from "./logic.js";
 import { abgeleiteteLnIndex, abgeleiteterLn } from "../../lib/dokument/abgeleitet.js";
 import { sidFuer } from "../../lib/schichtId.js";
-// 24.09.2026 — ORDRE DE WILFRID (100 % Seitenabdeckung) : la MÊME autorité
+// 24.09.2026 — ORDRE DE PROPRIETAIRE (100 % Seitenabdeckung) : la MÊME autorité
 // que le Statistik-Modul (statistik/sammler.js) pour « cette Zuordnung
 // compte-t-elle déjà, ou attend-elle encore une libération humaine ? »
 // (Wortlaut 25.07, §34). Une seconde lecture recopiée ici aurait fini par
@@ -390,7 +390,7 @@ export const boxKey = (tag, bi) => `${tag}|${bi}|box`;
 //  08.10.2026 · WORTLAUT 516 — LE LEISTUNGSNACHWEIS DÉRIVÉ DU PLAN COMPTE.
 //
 //  « ouvre le server...tume montre comment unterschreiben..il ya pasl
-//  ecran....ce que u vois n est que pour la demo.. » (Wilfrid, CEO, 17 h 25).
+//  ecran....ce que u vois n est que pour la demo.. » (Proprietaire, CEO, 17 h 25).
 //  Mesuré sur la production : huit Leistungsnachweise dérivés (507) étaient
 //  rangés dans la Dokumentenablage, et l'écran comptait « 35 OHNE LN »,
 //  parce qu'il ne lisait que state:ln, le magasin des FICHIERS déposés.
@@ -934,7 +934,7 @@ export function tankbelegDateien(fuelreq, sd = null, zuordnung = {}) {
         zrVon: z ? z.zr_von || null : null, zrBis: z ? z.zr_bis || null : null,
         anr: z ? z.anr || null : null,
         zugeordnet: ziele.length > 0,
-        // 24.09.2026 — ORDRE DE WILFRID (100 % Seitenabdeckung) : LA PORTE
+        // 24.09.2026 — ORDRE DE PROPRIETAIRE (100 % Seitenabdeckung) : LA PORTE
         // MORTE. `tankbelegZuordnungFreigeben`/`tankbelegZuordnungVerwerfen`
         // existent (managementRepository.js), mais AUCUN écran ne les
         // appelait — ce mapping-ci ne rendait même pas `z.automatisch`/
@@ -1021,7 +1021,7 @@ export const verlaufMeta = (aktion) =>
 //  MÊME A-NUMMER sur le Einsatzzeitraum programmé, lors de l'upload du
 //  Rechnung ou du LN, reçoivent le même LN ou le RE upload. »
 //
-//  Décisions actées avec Wilfrid : regroupement = NOM **ET** A-Nummer (les
+//  Décisions actées avec Proprietaire : regroupement = NOM **ET** A-Nummer (les
 //  deux) ; Einsatzzeitraum = DATES LIBRES von→bis.
 //
 //  Pourquoi une fonction à part : les attributions groupées existantes

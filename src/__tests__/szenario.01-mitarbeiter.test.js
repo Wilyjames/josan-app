@@ -246,7 +246,7 @@ describe("Szenario 1A — Mitarbeiter : sa semaine entière, seule", () => {
 
     // ㉑㉒ panne signalée · véhicule demandé
     const fz = await fuhrparkRepository.speichern({ kennzeichen: "GG-JS 42", typ: "auto", verbrauch: "7.5" });
-    // P1-033 (décision Wilfrid 07.08) : la Zuordnung exige un permis
+    // P1-033 (décision Proprietaire 07.08) : la Zuordnung exige un permis
     // valable — les fixtures le posent, comme la vraie Verwaltung le ferait.
     await fuhrparkRepository.fuehrerscheinSetzen(ANNA.id, { nummer: "B-" + String(ANNA.id), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnen({
@@ -283,7 +283,7 @@ describe("Szenario 1A — Mitarbeiter : sa semaine entière, seule", () => {
     expect(zaehlt(0) && zaehlt(1) && zaehlt(3), "lundi, mardi, jeudi comptent").toBe(true);
     expect(zaehlt(2), "mercredi ne compte JAMAIS").toBe(false);
 
-    // 05.09.2026 — décision n°20 de Wilfrid (S65) : le retard mesuré au
+    // 05.09.2026 — décision n°20 de Proprietaire (S65) : le retard mesuré au
     // check-in est PROPOSÉ, pas posé ; la note ne bouge qu'après un OK humain.
     // La clause de ce scénario — une seule fois — se mesure là où l'écriture
     // a lieu, et rien n'entre dans la note sans décision.
@@ -362,7 +362,7 @@ describe("Szenario 1B — Mitarbeiter × Einsatzleitung, WhatsApp compris", () =
     expect(st.get(mo.id).st, "④ après validation, le tableau suit").toBe("bestaetigt");
     expect(st.get(di.id).st, "…et le refus aussi").toBe("abgelehnt");
 
-    // ⑥⑦ l'heure change → la coche TIENT (ordre de Wilfrid du 22.10, 15 h 12,
+    // ⑥⑦ l'heure change → la coche TIENT (ordre de Proprietaire du 22.10, 15 h 12,
     // famille clause 553 : l'Uhrzeit ne périme plus une Bestätigung — avant
     // cet ordre, elle sautait ici), et le message régénéré porte l'heure neuve
     const altFingerprint = fingerprint(snapVon(week, mo));

@@ -1,13 +1,13 @@
 # OPT-01 — le journal relisait toutes ses tranches pour montrer un mois
 
 **O4 — paie et administration (Opus 5, cloud)** · branche `sim5/korrektur-o4` · 23.10.2026
-Point **(15)** de la liste de Wilfrid du 23.10 à 04 h 43 (`38267cb2f`) ;
+Point **(15)** de la liste de Proprietaire du 23.10 à 04 h 43 (`38267cb2f`) ;
 périmètre étendu par écrit à `src/lib/verlauf.js` et `src/supabase.js`
 (`b2e69a5d7`, 04 h 52). Les deux commits sont vérifiés à la source.
 
 ## 0. Le point de départ, et ce que je peux ou non relire
 
-Ordre de Wilfrid, ses mots : « construit stp c est urgent et corrige
+Ordre de Proprietaire, ses mots : « construit stp c est urgent et corrige
 tout..optimise », et le §0 bis en tire « toute requête > 100 ms vue dans
 `pg_stat_statements` du staging se nomme et se corrige ».
 

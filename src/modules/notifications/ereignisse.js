@@ -11,7 +11,7 @@
 //
 //  03.09.2026 — deux familles s'ajoutent en bas de fichier, l'en-tête ne
 //  s'efface pas :
-//    Q21 (Wilfrid tranche) — `rechtEntzogenNotif` : « Recht geändert » à
+//    Q21 (Proprietaire tranche) — `rechtEntzogenNotif` : « Recht geändert » à
 //         l'adresse d'un COMPTE (an:'konto:<id>', la cinquième forme posée
 //         dans logic.js). Appelée par saveRollen (agent app-jsx).
 //    Renvoi #13 — `aufgabeGeloeschtNotif` : la suppression d'une Aufgabe
@@ -708,7 +708,7 @@ export function materialGeplantId(baustelle) {
 
 // ============================================================
 //  Q30 — UNE REMISE QUI ÉCHOUE PRÉVIENT L'ÉQUIPE, JAMAIS UN HOMME.
-//  Décision de Wilfrid, 02.09.2026.
+//  Décision de Proprietaire, 02.09.2026.
 //
 //  Mesuré le 22.08 (RETEST-QUEUE.md l.220) : un Fehlschlag ne prévenait
 //  personne et la cloche du profil ne bougeait pas. Le geste, lui, faisait son
@@ -974,14 +974,14 @@ export function rueckgabeFaelligNotifikationen(offen = [], traegerVon = () => []
   for (const o of offen) {
     // ------------------------------------------------------------
     //  n°357 — LA CLOCHE DE LA DISPOSITION SUIT L'UNION ET NOMME SON
-    //  MOTIF (Wortlaut 172, décision de Wilfrid du 27.08 : « q10a »).
+    //  MOTIF (Wortlaut 172, décision de Proprietaire du 27.08 : « q10a »).
     //
     //  L'HISTOIRE DE CETTE PORTE, EN TROIS TEMPS. ① Wortlaut 160 (21.08) :
     //  le RADAR montre l'union (Einsatz fini OU > 7 jours dehors), mais la
     //  relance restait sur `einsatzVorbei` seul — étendre était une règle
-    //  de métier, gardée pour Wilfrid (Q8 puis Q10). ② Conséquence
+    //  de métier, gardée pour Proprietaire (Q8 puis Q10). ② Conséquence
     //  mesurée : un cône oublié trente jours sur un chantier qui tourne
-    //  était ÜBERFÄLLIG à l'écran et la Dispo n'entendait RIEN. ③ Wilfrid
+    //  était ÜBERFÄLLIG à l'écran et la Dispo n'entendait RIEN. ③ Proprietaire
     //  a tranché (« q10a », Wortlaut 172) : la cloche de la DISPOSITION
     //  lit la même population que le Vorschlag — l'union — et son texte
     //  nomme le motif EXACT du cas ; l'ancien texte unique aurait menti
@@ -1159,7 +1159,7 @@ export function aufgabeZugewiesenNotif(besitzerRolle, { titel, deadline = null, 
 }
 
 // ============================================================
-//  04.09.2026 (16 h 35) · WILFRID — « LES ZIELE FIXÉS DOIVENT ÊTRE REÇUS
+//  04.09.2026 (16 h 35) · PROPRIETAIRE — « LES ZIELE FIXÉS DOIVENT ÊTRE REÇUS
 //  PAR LES DIFFÉRENTES ABTEILUNGEN ».
 //
 //  LE FAIT MESURÉ. `koordination/repository.js#zielSpeichern` écrivait le
@@ -1278,7 +1278,7 @@ export function zielZugewiesenNotif(rolle, { zielId, titel, periode = null,
 }
 
 // ============================================================
-//  04.09.2026 (19 h 55 / 20 h 00) · WILFRID — LA CLOCHE DU RETOUR.
+//  04.09.2026 (19 h 55 / 20 h 00) · PROPRIETAIRE — LA CLOCHE DU RETOUR.
 //
 //  « Celui chez qui c'est fixé doit pouvoir faire une Rückmeldung comme quoi
 //  le Ziel est erledigt. Ensuite celui qui a fixé le Ziel doit pouvoir
@@ -1612,7 +1612,7 @@ export function aufgabeEskalationNotifikationen(faellige = [],
 }
 
 // ============================================================
-//  03.09.2026 — WILFRID TRANCHE (Q21) : LE RETRAIT D'UN DROIT SE DIT À
+//  03.09.2026 — PROPRIETAIRE TRANCHE (Q21) : LE RETRAIT D'UN DROIT SE DIT À
 //  L'INTÉRESSÉ, ET À LUI SEUL.
 //
 //  LE FAIT MESURÉ (banc R06/A12, preuve ③, 03.09) : `saveRollen` écrit la
@@ -1672,7 +1672,7 @@ export function rechtEntzogenNotif({ kontoId, name, drole, bereich, wer } = {}) 
 }
 
 // ============================================================
-//  04.09.2026 (20 h 05) — WILFRID : « LES PROFILS NE REÇOIVENT PAS DE
+//  04.09.2026 (20 h 05) — PROPRIETAIRE : « LES PROFILS NE REÇOIVENT PAS DE
 //  NOTIFICATIONS CENTRALES QUAND ILS REÇOIVENT LES MESSAGES. »
 //
 //  LE FAIT MESURÉ, LES DEUX SENS DU MÊME FIL.
@@ -1683,7 +1683,7 @@ export function rechtEntzogenNotif({ kontoId, name, drole, bereich, wer } = {}) 
 //     même chantier ne savaient pas ce que l'autre avait promis.
 //   · `chatRepository.senden` (chantier → bureau) ne prévenait PERSONNE. La
 //     question posée depuis le chantier attendait que quelqu'un rouvre
-//     l'écran par hasard. C'est LE tort que Wilfrid nomme.
+//     l'écran par hasard. C'est LE tort que Proprietaire nomme.
 //
 //  UNE SEULE FABRIQUE POUR LES DEUX SENS. Deux fabriques de cloches sur le
 //  même fait finissent par diverger (leçon des n°268/269 : c'est alors l'avis
@@ -1708,7 +1708,7 @@ export function rechtEntzogenNotif({ kontoId, name, drole, bereich, wer } = {}) 
 //  `chat_dispo` partait en `prioritaet:'normal'`, qui n'est PAS un des trois
 //  niveaux de la maison (kritisch / wichtig / info) : `istOffen` le lisait
 //  donc comme « ne bloque jamais », et la cloche ne comptait dans aucun
-//  badge. C'est très exactement ce que Wilfrid a vu — un message reçu, aucun
+//  badge. C'est très exactement ce que Proprietaire a vu — un message reçu, aucun
 //  signe. `wichtig` reste ouvert TANT QU'IL N'EST PAS LU, puis sort tout
 //  seul ; il ne réclame aucun accusé explicite, contrairement à `kritisch`.
 //
@@ -1872,7 +1872,7 @@ export function chatNotifIdsFuerKanal(liste = [], konvId, kanal) {
 //  il n'est plus posé. C'est exactement le tort du n°33 : la maison décide
 //  pour quelqu'un sans le lui dire.
 //
-//  DEUX ADRESSES, UNE RÈGLE — celle du n°425 (Wilfrid, 02.09) : « alle » veut
+//  DEUX ADRESSES, UNE RÈGLE — celle du n°425 (Proprietaire, 02.09) : « alle » veut
 //  dire tout le monde. Une Schulung NOMMÉE va à son homme (`ma:<id>`) ; une
 //  Gruppenschulung (`mitarbeiterId` vide, le formulaire dit « leer = alle »)
 //  part à `ma:*`, l'adresse de diffusion que `pruefeEmpfaenger` reconnaît

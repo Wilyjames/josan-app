@@ -23,7 +23,7 @@ import { aufraeumenAusfuehren, PRUEFBARE } from "../aufraeumen.js";
 // morceau, chez le lecteur (n°163 ②). Les anciens, plats, passent par `tt`
 // comme avant : la cloche ne perd rien de ce qu'elle affichait déjà.
 import { textAusTeilen } from "../ereignisse.js";
-// 11.09.2026 · ORDRE DE WILFRID — l'aperçu de la maison, le même que le
+// 11.09.2026 · ORDRE DE PROPRIETAIRE — l'aperçu de la maison, le même que le
 // Postfach et le Datencenter : une pièce ne s'ouvre pas dans un onglet vide.
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 
@@ -95,7 +95,7 @@ function Ruecknahme({ n, onKorrigieren }) {
           onClick={async (e) => { stop(e); if (await onKorrigieren(n, "ungelesen", grund) === false) return; /* audit 11.11 : échec → le motif saisi reste */ setOffen(false); setGrund(""); }}>
           ↩ {tt("Als ungelesen markieren")}</button>
       )}
-      {/* 04.09.2026 — RÈGLE (1) DE WILFRID (audit A1-19). Ce bouton DÉFAIT une
+      {/* 04.09.2026 — RÈGLE (1) DE PROPRIETAIRE (audit A1-19). Ce bouton DÉFAIT une
           Bestätigung ou une Ablehnung DÉJÀ TRANCHÉE — l'accusé de réception
           d'un kritisch, par exemple — et un simple champ de motif en ligne
           suffisait à l'emporter. Le motif reste là où il était (le bouton est
@@ -134,7 +134,7 @@ function Ruecknahme({ n, onKorrigieren }) {
 }
 
 // ============================================================
-//  11.09.2026 · ORDRE DE WILFRID — « la documentation doit pouvoir être
+//  11.09.2026 · ORDRE DE PROPRIETAIRE — « la documentation doit pouvoir être
 //  ENVOYÉE … » : donc REÇUE, donc ouverte.
 //
 //  Une cloche porte `dateien: ["<id>", …]` (et parfois le nom sous
@@ -263,7 +263,7 @@ function Eintrag({ n, now, onOeffnen, onAktion, onKorrigieren }) {
           {frist && <span className={"nc-frist" + (frist.ueber ? " ueber" : "")}>⏱ {frist.text}</span>}
         </div>
         {/* ============================================================
-            11.09.2026 · ORDRE DE WILFRID — LA PIÈCE QUI VOYAGE AVEC LA CLOCHE.
+            11.09.2026 · ORDRE DE PROPRIETAIRE — LA PIÈCE QUI VOYAGE AVEC LA CLOCHE.
 
             La documentation d'une Abteilung « doit pouvoir être envoyée à la
             Chefin, au Teamleiter ou au Master ». La porte déposait bien le PDF
@@ -367,7 +367,7 @@ export default function NotificationCenter({ list, laedt, onOeffnen, onAktion, o
   const [infosZahl, setInfosZahl] = useState(INFOS_SEITE); const [archivOffen, setArchivOffen] = useState(false);   /* E3 ① : das Archiv ist zugeklappt, bis es jemand aufmacht */
   const now = new Date();
   // Q32 — « le badge compte ce que son propre panneau cache » (02.09.2026,
-  // agents ; Wilfrid tranche : bug franc, on répare). La fenêtre de période
+  // agents ; Proprietaire tranche : bug franc, on répare). La fenêtre de période
   // reste celle qu'on a choisie, mais elle ne masque plus ce que la cloche
   // promet : `ergaenzeOffene` remet les non-lues (et les kritisch sans
   // accusé) que les sept jours glissants avaient laissées dehors. Le badge
@@ -435,7 +435,7 @@ export default function NotificationCenter({ list, laedt, onOeffnen, onAktion, o
           <button className="nc-alle" disabled={raeumt} title={tt("Geprüft werden") + ": "
             + PRUEFBARE.map((p) => tt(p.wort)).join(" · ")}
             onClick={async () => {
-              // 04.09.2026 — RÈGLE (1) DE WILFRID (audit A1-18). Le commentaire
+              // 04.09.2026 — RÈGLE (1) DE PROPRIETAIRE (audit A1-18). Le commentaire
               // ci-dessus qualifie lui-même ce 🧹 de « geste le plus destructeur
               // du panneau » — et il partait SANS UNE QUESTION : `frage` n'était
               // même pas importé dans ce fichier. Le compte annoncé est celui

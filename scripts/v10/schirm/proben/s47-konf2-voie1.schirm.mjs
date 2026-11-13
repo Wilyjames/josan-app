@@ -1,7 +1,7 @@
 // ============================================================
 //  05.09.2026 (KONF2, voie1) — CONFIRMATION A L'ECRAN de S47.fix.json
 //  repariert[0..2] (docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/47.fix.json).
-//  Ordre de Wilfrid (19h30/19h50) : on NE rejoue PAS le scenario, on
+//  Ordre de Proprietaire (19h30/19h50) : on NE rejoue PAS le scenario, on
 //  confirme UNIQUEMENT les lignes repariert[].
 //
 //  Deux instruments DEJA AU DEPOT sont rejoues tels quels (aucune ligne
@@ -11,7 +11,7 @@
 //       P-FZ-HAN-JS-412 et rejoue le geste central (Analyse aktualisieren) :
 //       c'est la SEULE facon de lire un vrai chiffre de km sur l'ecran
 //       Vorschlaege, donc de confirmer repariert[0] (le detour ne se paie
-//       plus qu'une fois par PORTE, decision de Wilfrid #12 : 95,6 km
+//       plus qu'une fois par PORTE, decision de Proprietaire #12 : 95,6 km
 //       depuis le depart reel du conducteur, PAS 83,6).
 //   (2) s47-vorschlag-plan-voie3.schirm.mjs — l'instrument CORRIGE lui-meme
 //       (repariert[1] : le chantier du scenario est CHOISI dans le select
@@ -30,7 +30,7 @@ import { probe as s47Instrument } from "./s47-vorschlag-plan-voie3.schirm.mjs";
 export const probe = {
   nom: "s47-konf2-voie1",
   braucht: "sitzung",
-  origine: "KONF2 voie1 — SZENARIEN-100-LAUF/2026-09-05/47.fix.json repariert[0..2] (ordre de Wilfrid, 05.09 19h30/19h50)",
+  origine: "KONF2 voie1 — SZENARIEN-100-LAUF/2026-09-05/47.fix.json repariert[0..2] (ordre de Proprietaire, 05.09 19h30/19h50)",
   joue: async (page, o) => {
     // ------------------------------------------------------------
     //  05.09.2026 (KONF2, voie1, complement d'instrument) — LANGUE BLOQUEE

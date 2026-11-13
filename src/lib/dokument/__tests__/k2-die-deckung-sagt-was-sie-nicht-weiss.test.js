@@ -265,7 +265,7 @@ describe("K2 · le pont vers les vraies données de la maison", () => {
 
   it("LE RÉGIME EST CELUI DE LA MAISON, pas un second défaut écrit ici", () => {
     // Si ce fichier réinventait le défaut, les deux divergeraient le jour où
-    // Wilfrid change le sien. On mesure donc qu'ils sont le même.
+    // Proprietaire change le sien. On mesure donc qu'ils sont le même.
     expect(DOKUMENT_REGEL_STANDARD).toBe(REGIME.NUR_ABGELAUFEN);
     expect(dokumentRegel(null)).toBe(REGIME.NUR_ABGELAUFEN);
     expect(dokumentRegel({ dokumentRegel: "auch_fehlend" })).toBe(REGIME.AUCH_FEHLEND);

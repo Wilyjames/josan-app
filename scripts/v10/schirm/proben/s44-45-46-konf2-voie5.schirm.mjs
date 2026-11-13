@@ -1,6 +1,6 @@
 // ============================================================
 //  05.09.2026 (soir) — voie5, PASSAGE DE CONFIRMATION KONF2, lot S44/S45/S46.
-//  ORDRE DE WILFRID (19h30/19h50) : retester A L'ECRAN les correctifs du jour,
+//  ORDRE DE PROPRIETAIRE (19h30/19h50) : retester A L'ECRAN les correctifs du jour,
 //  SANS rejouer les scenarios ni leur tableau d'impact entier — SEULES les
 //  lignes repariert[] de 44.fix.json / 45.fix.json / 46.fix.json comptent.
 //
@@ -383,7 +383,7 @@ export const probe = {
               o.ok(/F.hrerschein abgelaufen/i.test(refus2Txt), `S45 ② : refus DIFFERENT de ① — « Führerschein abgelaufen » (toasts : ${JSON.stringify(t2)})`);
               o.ok(refus2Txt.includes("30.06.2026"), `S45 ② : la date du permis perime (30.06.2026) est visible (toasts : ${JSON.stringify(t2)})`);
               o.ok(!/Kein F.hrerschein erfasst/i.test(refus2Txt), `S45 ② : le refus perime ne se dit PAS comme l'absent (toasts : ${JSON.stringify(t2)})`);
-              // ---- KONF2 (correcteur, 21h42, repariert ⑭) : la decision 26c de Wilfrid
+              // ---- KONF2 (correcteur, 21h42, repariert ⑭) : la decision 26c de Proprietaire
               // (« abgelaufen seit 30.06.2026 ») doit venir de fuehrerscheinSperrTeile a
               // l'ECRAN, pas seulement au depot — l'ancienne forme a parentheses ISO
               // devait disparaitre de fsMelden (FuhrparkBereich.jsx).
@@ -690,7 +690,7 @@ export const probe = {
       + "refuse / passager accepte) : NON rejouees ce passage — aucun code n'a change sur ces clauses (fix.json "
       + "les dit VERROUILLEES, deja vertes au banc cite), et ⑦ exigerait une seconde session pour lire LA cloche "
       + "du destinataire, ⑩⑪ un equipage Fahrgemeinschaft complet a semer : cout de sol disproportionne pour une "
-      + "regression-check budgetee (ordre de Wilfrid 19h50 : confirmer, pas rejouer). Les quatre autres "
+      + "regression-check budgetee (ordre de Proprietaire 19h50 : confirmer, pas rejouer). Les quatre autres "
       + "sous-clauses du meme bloc (①②③⑨) SONT rejouees ci-dessus, sans aucune contradiction.");
 
     // ============================================================

@@ -1,7 +1,7 @@
 // ============================================================
 //  R23 · LES DEUX « RÉFUTÉS » DU 02.09 REJOUÉS PAR LA PORTE, PAS PAR LA LECTURE.
 //
-//  POURQUOI CE BANC EXISTE (03.09.2026, ordre de Wilfrid). La campagne du
+//  POURQUOI CE BANC EXISTE (03.09.2026, ordre de Proprietaire). La campagne du
 //  02-03.09 a écarté deux graves de R23 en LISANT le code :
 //   · « Un "Abmelden" qui échoue désarme le n°338 pour le reste de la
 //     journée » — réfuté au motif que la bibliothèque installée

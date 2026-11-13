@@ -1,6 +1,6 @@
 // ============================================================
 //  11.11.2026 · REVUE PROJEKTE — P-17 (décision de l'audit, TRANCHÉE selon la
-//  recommandation la plus prudente, délégation de Wilfrid du 10.11).
+//  recommandation la plus prudente, délégation de Proprietaire du 10.11).
 //  Une cellule TEXTE d'une Mengenermittlung « 1.150 » se lisait 1,15 (la
 //  maison lit 1150 partout ailleurs : zahlAusDe), et « 1.234.567 » se lisait
 //  0 — une quantité effacée sans un mot. Les nombres Excel, « 1,5 » et

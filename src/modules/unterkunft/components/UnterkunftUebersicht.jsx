@@ -72,7 +72,7 @@ const UK_KAP_TYPEN = ["unterkunft_kapazitaet_unzureichend"];
 const UK_NACHFASS_TYPEN = [UK_NACHFASS_TYP];
 
 // ============================================================
-//  04.09.2026 · RÈGLE (2) DE WILFRID — « toute tuile qui résume un objet
+//  04.09.2026 · RÈGLE (2) DE PROPRIETAIRE — « toute tuile qui résume un objet
 //  s'ouvre ». Audit C-10 : « Cinq alertes financières, zéro clic. »
 //
 //  Chaque `.drow` de cet écran NOMME une Unterkunft précise et un montant
@@ -89,7 +89,7 @@ const UK_NACHFASS_TYPEN = [UK_NACHFASS_TYP];
 // ============================================================
 //  04.09.2026 · FORMATAGE — LA LIGNE D'ALERTE EN TROIS COLONNES.
 //
-//  Wilfrid, 17 h 20 : « les dashboards doivent être mieux formatés, ainsi que
+//  Proprietaire, 17 h 20 : « les dashboards doivent être mieux formatés, ainsi que
 //  les textes ». Mesuré à l'écran : chaque proposition tenait sur UNE phrase
 //  de 150 à 200 caractères — « P-TEST51-TEILBELEGT: 1/4 · P-TEST49-Unterkunft:
 //  0/4 — 1 Mitarbeiter passen in P-TEST49-Unterkunft (spart 1000,00 €/Monat) »

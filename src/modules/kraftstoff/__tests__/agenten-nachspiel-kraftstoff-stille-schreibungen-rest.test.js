@@ -27,7 +27,7 @@ const ANNA = { id: "ma-anna", name: "Anna Muster" };
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 afterEach(() => { setVerlaufAkteur(null); setDemo(false); });
 
@@ -69,7 +69,7 @@ describe("REJEU n°158 · kraftstoff — le justificatif et son contrôle", () =
       { maId: ANNA.id, transaktionId: tx.id, dateiId: "f-beleg", belegBetrag: 40 });
     const belegId = b && (b.id || (b.beleg || {}).id);
     ligneGeprueft((await gespielt(() => kraftstoffRepository.belegPruefen(
-      { belegId, betragFinal: 45, bearbeiter: "Wilfrid" }))).neu, "belegPruefen");
+      { belegId, betragFinal: 45, bearbeiter: "Proprietaire" }))).neu, "belegPruefen");
   });
 
   it("erinnern : la relance du Tankbeleg MANQUANT monte d'un cran, et l'écrit", async () => {
@@ -95,7 +95,7 @@ describe("REJEU n°158 · kraftstoff — le justificatif et son contrôle", () =
 
   it("tankbelegDirektLoeschen : retirer un Beleg posé à la main s'écrit", async () => {
     const d = await kraftstoffRepository.tankbelegDirektAnlegen(
-      { dateiId: "d-1", belegBetrag: 42.5, note: "Aral A2", akteur: "Wilfrid" });
+      { dateiId: "d-1", belegBetrag: 42.5, note: "Aral A2", akteur: "Proprietaire" });
     const belegId = d && (d.id || (d.beleg || {}).id);
     ligneGeprueft((await gespielt(() => kraftstoffRepository.tankbelegDirektLoeschen(
       { belegId, grund: "Doppelt eingereicht" }))).neu, "tankbelegDirektLoeschen");
@@ -142,7 +142,7 @@ describe("REJEU n°158 · kraftstoff — LES DEUX DÉCISIONS D'ARGENT du cas", (
     const { anfrage } = await bisZurSchuld();
     const r = await gespielt(() => kraftstoffRepository.rueckzahlungAnfordern(
       { anfrageId: anfrage.id, maId: ANNA.id, maName: ANNA.name, betrag: 10,
-        grund: "Restbetrag", bearbeiter: "Wilfrid" }));
+        grund: "Restbetrag", bearbeiter: "Proprietaire" }));
     ligneGeprueft(r.neu, "rueckzahlungAnfordern");
     const id = r.res && (r.res.id || (r.res.rueckzahlung || {}).id);
     expect(id, "aucune demande de remboursement posée").toBeTruthy();

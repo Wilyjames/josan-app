@@ -121,7 +121,7 @@ commentaire écrit la règle voulue (« la même ligne de coût, reposée telle
 quelle, n'est pas un second coût », l.687-689). **Mesuré** : deux appels sans
 `id` → **2 lignes, 600 €** ; avec l'`id` du premier → 1 ligne, 300 €.
 
-La question exacte posée à Wilfrid — clef d'appelant (`clientRequestId`),
+La question exacte posée à Proprietaire — clef d'appelant (`clientRequestId`),
 fenêtre de dédoublonnage, ou règle métier par porte — est dans
 `M4-DOUBLE-CLICK.md` ②. **Je ne pose rien avant sa réponse** : le correctif
 touche douze portes, dont quatre portent de l'argent.
@@ -179,4 +179,4 @@ remonte à la coordination comme une question de forme, pas comme un verdict.
 L'écran (aucune valeur relue par geste dans la colonne écran du rejeu), le
 chemin des tables (le banc tourne en MEM), et la production (rien n'y est posé ;
 la correction de ① est une SOURCE sur `lauf4-m4-reprise` et passe au guichet,
-sur l'ordre de Wilfrid seul).
+sur l'ordre de Proprietaire seul).

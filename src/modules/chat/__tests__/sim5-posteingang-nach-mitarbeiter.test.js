@@ -1,7 +1,7 @@
 // ============================================================
 //  SIM5 lot postfach-profile — LE SECOND AXE DE LA BOÎTE : PAR MITARBEITER.
 //
-//  ORDRE DE WILFRID (24.10.2026) : « le Postfach général doit devenir des
+//  ORDRE DE PROPRIETAIRE (24.10.2026) : « le Postfach général doit devenir des
 //  sous-Postfächer PAR PROFIL et PAR MITARBEITER ».
 //
 //  CE QUI EXISTE DÉJÀ, et que ce banc ne refait pas : l'axe PAR PROFIL. La

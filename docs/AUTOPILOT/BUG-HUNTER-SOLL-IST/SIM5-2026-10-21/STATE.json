@@ -2,7 +2,7 @@
   "schema": "sim5-state-v1",
   "run_id": "SIM5-2026-10-21",
   "cible": { "branche": "sim5/kampagne", "base": "origin/bugs947/integration", "sha_depart": "185da26c5", "build_servi_depart": "index-BvEHn-A8.js" },
-  "arbre": "session cloud (ce depot), jonction avec l'arbre Windows de Wilfrid non applicable ici",
+  "arbre": "session cloud (ce depot), jonction avec l'arbre Windows de Proprietaire non applicable ici",
   "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
   "modeles": { "mesure": "claude-sonnet-5", "correction": "claude-opus-5" },
   "soll_recalcul": { "oracles": 56, "concordants": 56, "fautes_fixture": 0 },
@@ -15,7 +15,7 @@
     "npm_ci": "FAIT — reussi integralement, xlsx inclus (le blocage cdn.sheetjs.com annonce ne s'est pas produit dans cet environnement)",
     "garde_reseau": "FAIT ET PROUVEE — evidence/lot0-garde-reseau/preuve-sans-navigateur.json : 163 passees, 46 bloquees sur 209, requete volontaire vers la production BLOQUEE",
     "harnais_corrige": "FAIT, DEUX CORRECTIFS REELS — (1) chromium.launch bascule sur executablePath (resoudreCheminChromium) au lieu de channel:'chrome', piege K9 cloud ; (2) SIM5_STATE_DIR bascule sur homedir()/JosanV10/sim5-state hors win32 (le chemin Windows litteral atterrissait DANS le depot sur un POSIX) ; (3) ouvrirCompte navigue desormais la page gardee vers le staging (page.goto) avant de chercher la maison — SANS cela, CHAQUE compte echouait avec « la maison ne s'est pas posee », meme un compte deja connecte (preuve nette : p-rolle-lohn, deja connecte, echouait pareil). Les trois corrections sont verifiees par un essai reel : p-rolle-master, chefin, teamleiter, verwaltung confirmes « maison posee » avec capture d'ecran et requetes 200. Detail complet : HARNAIS-NOTES.md",
-    "gel_parametres": "FAIT — PARAMETRES-GELES.json (8 rubriques) et SOLL-ABGLEICH.md : 6 CONCORDE, 2 SOLL_TO_DECIDE (Rentabilitaet/LNW lies, et le modele LNW par chantier vs par client — contradiction structurelle nommee, a trancher par Wilfrid avant le chapitre 17)",
+    "gel_parametres": "FAIT — PARAMETRES-GELES.json (8 rubriques) et SOLL-ABGLEICH.md : 6 CONCORDE, 2 SOLL_TO_DECIDE (Rentabilitaet/LNW lies, et le modele LNW par chantier vs par client — contradiction structurelle nommee, a trancher par Proprietaire avant le chapitre 17)",
     "essai_fumee": "PARTIEL, SUR MES SEULS COMPTES (S1) — 4/5 reussis (master, chefin, teamleiter, verwaltung : maison posee, preuve BROWSER_STAGING). 1/5 echoue de facon reproductible (einsatzleiter, voir ecarts). Les 10 autres p-rolle-* (hors de mon perimetre S1 par PERIMETRES-SIM5.md) n'ont PAS ete retestes apres le correctif : voir le blocage ci-dessous sur la contradiction de consigne."
   },
   "ecarts_lot0": [

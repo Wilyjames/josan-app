@@ -1,7 +1,7 @@
 // ============================================================
 //  BAU-D · 04.09.2026 — LA DETTE QUI PART AU SALAIRE SE DEMANDE.
 //
-//  RÈGLE (1) DE WILFRID, et audit-bestaetigung-kacheln A1-6 :
+//  RÈGLE (1) DE PROPRIETAIRE, et audit-bestaetigung-kacheln A1-6 :
 //  « Nicht zurückgezahlt → fehlendes Geld » transformait une créance en DETTE
 //  au compte du Mitarbeiter — celle que le Lohn coupe ensuite au salaire —
 //  sans un mot, sans un motif : le motif partait EN DUR (« Rückzahlung nicht

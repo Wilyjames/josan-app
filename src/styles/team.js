@@ -1,4 +1,4 @@
-// 08.11.2026 · KOMM-DESIGN-2/3 — la feuille Team de Wilfrid (coord/uebergabe, maquettes/palette-team/files/team-komponenten.css,
+// 08.11.2026 · KOMM-DESIGN-2/3 — la feuille Team de Proprietaire (coord/uebergabe, maquettes/palette-team/files/team-komponenten.css,
 // fichier principal, sans dégradés). Tout sous .teamapp. FABRIQUÉ par scripts/maquette/team-sans-important.mjs (voie 1b de A) :
 // 401 déclarations à priorité forcée réémises en règles jumelles renforcées (.teamapp ×11). Ne pas éditer à la main.
 export const TEAM_CSS = `/* ============================================================

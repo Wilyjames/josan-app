@@ -50,7 +50,7 @@ describe("⑧ l'explication de chaque champ : « Wozu » et « Landet auf »", (
     }
   });
   it("Wortlaut 250 (3) — l'interne Nr. est un texte libre, saisi au Schicht-Detail", () => {
-    expect(h).not.toContain("Wilfrid");
+    expect(h).not.toContain("Proprietaire");
     const e = /data-anker="kasten-auftrag\.erkl\.interneNr"[\s\S]*?<\/span><\/span>/.exec(h);
     expect(e).not.toBeNull();
     expect(e[0]).toContain("freier Text");

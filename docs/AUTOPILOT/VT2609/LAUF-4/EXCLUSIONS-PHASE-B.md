@@ -1,4 +1,4 @@
-# LAUF 4 · PHASE B · LES EXCLUSIONS, À SIGNER PAR WILFRID
+# LAUF 4 · PHASE B · LES EXCLUSIONS, À SIGNER PAR PROPRIETAIRE
 
 > **Ce document est écrit par la mesure, jamais à la main.**  
 > `node scripts/v10/lauf4/liens.mjs --porte-b --exclusions` le refait à l'identique.  
@@ -653,9 +653,9 @@ Ses unités lisent des faits, mais tous écrits dans son module, ou par aucune p
 
 ## La signature
 
-> **SIGNÉE.** Je, Wilfrid, ai lu les 591 lignes ci-dessus et je les accepte comme exclusions de la phase B du LAUF 4.
+> **SIGNÉE.** Je, Proprietaire, ai lu les 591 lignes ci-dessus et je les accepte comme exclusions de la phase B du LAUF 4.
 >
-> Date : 2026-10-15 · Signature : **Wilfrid**, mot pour mot : « je resigne  pour la phase B » (à la fenêtre de coordination du LAUF 4 (Claude Code), sur la liste remesurée le 15.10.2026 : 591 lignes, porte B OUVERT 0).
+> Date : 2026-10-15 · Signature : **Proprietaire**, mot pour mot : « je resigne  pour la phase B » (à la fenêtre de coordination du LAUF 4 (Claude Code), sur la liste remesurée le 15.10.2026 : 591 lignes, porte B OUVERT 0).
 >
 > La signature vit dans `SIGNATURE_PHASE_B` (`scripts/v10/lauf4/liens.mjs`) et non
 > dans ce fichier, qui se régénère : écrite ici, elle serait effacée à la première

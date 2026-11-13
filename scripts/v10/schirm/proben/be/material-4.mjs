@@ -1762,7 +1762,7 @@ export const GESTE = {
     // un pan du Lager de la campagne est compte. Et c est un reglage de la
     // MAISON — `qrEinzelKategorien` est classe HAUS (reset-september.mjs l.711),
     // il survit a une sortie d usine, et le panneau est ouvert au pupitre : un
-    // ON peut venir de Wilfrid aussi bien que d un tour interrompu, et rien
+    // ON peut venir de Proprietaire aussi bien que d un tour interrompu, et rien
     // d ici ne permet de trancher. On n en allume donc qu un qui etait ETEINT ;
     // si tous sont deja allumes, il n y a rien a jouer sans toucher au monde —
     // BLOCKED, en le disant.

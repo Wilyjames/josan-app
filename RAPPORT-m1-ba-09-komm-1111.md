@@ -51,7 +51,7 @@ chaque entrée de menu Kommunikation/Notation/Team, leurs sous-onglets, et la cl
 - Banc F1 seul sans patch → 1 failed, code 1.
 - `docs/BA09-KOMM-1111/komm-rundgang.mjs` (24 combinaisons) et `szenario.mjs` → code 0.
 
-## 6. RECENTRAGE TERRAIN (ordre de Wilfrid, 21:40Z) — gestes de communication joués de bout en bout
+## 6. RECENTRAGE TERRAIN (ordre de Proprietaire, 21:40Z) — gestes de communication joués de bout en bout
 Banc PGlite local (`docs/BA09-KOMM-1111/gesten.mjs`, `g10.mjs`), vrais profils (Mitarbeiter Dorian, Geschäftsführung), 390 px d'abord.
 Base : prod ba579f7185 (express 32j) fusionnée.
 
@@ -88,7 +88,7 @@ Tous identiques à 390 : G1–G7c, G9, G10a/b MARCHE (G7c « 1/5 gelesen » avec
 | 1 | A4 `antraege/logic.js` checkinWort : « pünktlich » pour un check-in « zu früh » (et « +600′ » pour un autre jour) | CORRIGÉE | « 75′ zu früh », « anderer Tag » | `antraege/__tests__/ba09-a4-a5.test.js` |
 | 1 | A5 `antraege/timeline.js` : Antrag « entfallen » montré en attente | CORRIGÉE | étape « Entfallen » aktuell, la suite entfällt | idem |
 | 2 | E1 Vorschuss : après reprise d'une coupe, la coupe corrigée refusée dans le même mois (« fällig erst im Lohn M+1 ») | CORRIGÉE derrière AUS | `abzugStornieren` : échéance = mois de la coupe reprise si `antraege:vorschuss_storno_gleicher_monat` = an (`antraege/schalter.js`, fiche `docs/schalter/antraege-vorschuss-storno-gleicher-monat.md`) | `antraege/__tests__/ba09-e1-storno-gleicher-monat.test.js` (AN et AUS) |
-| 3 | bestaetigung : retour WhatsApp d'un MA renommé → 0 Schicht | DÉJÀ CORRIGÉE (F30, migration 20261111310000 posée au train 31 ; bancs rev-bestaetigung-1111 9/9 verts) | rien refait. Reste ouvert, par décision : renommé PAR LA VERWALTUNG, `state:warueck` est refusé (`verweigert`) faute de part « bestaetigung » → question de droit (élargir), à M1/Wilfrid | — |
+| 3 | bestaetigung : retour WhatsApp d'un MA renommé → 0 Schicht | DÉJÀ CORRIGÉE (F30, migration 20261111310000 posée au train 31 ; bancs rev-bestaetigung-1111 9/9 verts) | rien refait. Reste ouvert, par décision : renommé PAR LA VERWALTUNG, `state:warueck` est refusé (`verweigert`) faute de part « bestaetigung » → question de droit (élargir), à M1/Proprietaire | — |
 | 4 | TRAIN-3 §5 `chat/repository.js:1308` abteilungPosteingang « sans droit » | PROUVÉ pour l'écriture (n442 ②bis) ; lecture par `abteilungIds` : aucun appel de production ; serveur : porte C15 E19 (20261031160500) livrée AUS, banc c15-e19 vert | banc garde « aucun écran ne passe abteilungIds » ; allumer e19 = décision A | `chat/__tests__/ba09-abteilung-posteingang-ohne-fremde-ids.test.js` (+ témoin) |
 | 5 | 477-7.2 `ln/hooks.js:261` branche morte de notifySakra | CORRIGÉE (ln sans branche vivante de ba-03) | branche de refus retirée ; le refus ne sonne que par managementRepository (`ln-abgelehnt:<key>`) | `ln/__tests__/ba09-477-7-2-notify-sakra-ohne-tote-zweig.test.js` |
 | 6 | F2 | livré AUS, renommé `komm:tl_ohne_dispo_faden` (un nom « chat: » se lisait comme une clé et déplaçait src/lib/echtzeitKarte.js) | rectificatif envoyé aux détenteurs | — |

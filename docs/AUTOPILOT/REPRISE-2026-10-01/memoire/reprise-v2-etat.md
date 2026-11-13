@@ -1,6 +1,6 @@
 ---
 name: reprise-v2-etat
-description: "⭐ POINT DE REPRISE 07.08 : audit CLOS et les 3 décisions de Wilfrid EXÉCUTÉES — FZ à source unique réglable, permis obligatoire à la Zuordnung, migration RLS app_state écrite (à appliquer par LUI dans son dashboard) ; 3038 tests, déployé"
+description: "⭐ POINT DE REPRISE 07.08 : audit CLOS et les 3 décisions de Proprietaire EXÉCUTÉES — FZ à source unique réglable, permis obligatoire à la Zuordnung, migration RLS app_state écrite (à appliquer par LUI dans son dashboard) ; 3038 tests, déployé"
 metadata:
   node_type: memory
   type: project
@@ -15,7 +15,7 @@ metadata:
 (172 fichiers), lint 0, build 0.** App en utilisation réelle. Les blocs 1-29
 étaient déjà clos avant cette phase (2799 tests à l'époque).
 
-## L'audit demandé par Wilfrid est CLOS (06-07.08)
+## L'audit demandé par Proprietaire est CLOS (06-07.08)
 Deux workflows multi-agents (~20 M tokens de sous-agents, autorisés
 EXPLICITEMENT par lui — voir [[pas-d-agents]] : le défaut reste « pas
 d'agents ») ont produit 41 constats confirmés par vérification adverse. Tous
@@ -28,7 +28,7 @@ globale, §10 verrou Lohn…) ; le reste écarté avec preuve (faux constats
 d'agents) ou porté à décision. **`docs/AUDIT-FINDINGS.md` fait foi**,
 `docs/AUDIT-STATE.md` = état de reprise.
 
-## Les 3 décisions de Wilfrid (07.08) — EXÉCUTÉES
+## Les 3 décisions de Proprietaire (07.08) — EXÉCUTÉES
 1. **« je dois pouvoir einstellen cela dans l'app »** → source unique : les
    champs NZ/SZ/FZ du panneau Konditionen écrivent DIRECTEMENT les règles de
    Zuschlag (paie), le Nachweis en dérive ses taux (P0-005). Défaut effectif
@@ -42,7 +42,7 @@ d'agents) ou porté à décision. **`docs/AUDIT-FINDINGS.md` fait foi**,
    `Content-Range: */0`. JOSAN-P0-001 n'était pas un trou, c'était une
    inconnue. Reste mineur : `anon_darf_lesen/schreiben = true` (droits de
    table neutralisés par la RLS ; dangereux seulement si la RLS était coupée)
-   → c'est la ligne `revoke` de la migration. **Wilfrid a choisi d'appliquer
+   → c'est la ligne `revoke` de la migration. **Proprietaire a choisi d'appliquer
    PLUS TARD**, avec la migration CAS `version` — le code vit sans les deux
    (`supabase.js:54` : « base pas encore migrée : on continue sans »).
 

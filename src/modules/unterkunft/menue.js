@@ -1,7 +1,7 @@
 // ============================================================
 //  CLAUSE 305 — LA SOURCE `unterkunftFehlt`, QUE PERSONNE NE PRODUISAIT.
 //
-//  Wilfrid, clause 305 : « les menus n'ont pas de notification ».
+//  Proprietaire, clause 305 : « les menus n'ont pas de notification ».
 //
 //  LE CONSTAT, ET IL EST NET. La règle `unterkunft_fehlt` de la file des
 //  décisions (`entscheidungen.js`, « Für die geplante Schicht ist keine

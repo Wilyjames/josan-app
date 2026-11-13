@@ -32,7 +32,7 @@
     "effet": "les cinq se sont ouverts sans refus (donc aucune session concurrente ne les tenait a cet instant), mais leur jeton a tourne : une deconnexion de S2, S4 ou S5 dans cette fenetre vient de moi, pas de Josan.",
     "a_ne_pas_lire_comme_une_mesure": "Dans evidence/fumee/RESULTATS-2026-10-21T10-19-44-992Z.json, les six lignes « ÉCHEC ... browser has been closed » (projektmanager, teamleiter, material, statistiker, lnb, qm) sont l'effet de mon arret, PAS un constat : ces comptes n'ont jamais ete atteints."
   },
-  "prochaine_action_exacte": "AUCUNE. ARBITRAGE-DEUX-S1.md demande a une reprise de fermer tout navigateur, de n'ouvrir aucun compte, de ne jouer aucun chapitre, d'ecrire ce qu'elle a appris et de s'arreter. C'est fait : navigateur ferme, zero compte ouvert, chapitre 1 non joue, tout pousse sur sim5/kampagne. Reste a la main de Wilfrid : fermer cette session dans l'application — aucun outil de la coordination ne l'atteint.",
+  "prochaine_action_exacte": "AUCUNE. ARBITRAGE-DEUX-S1.md demande a une reprise de fermer tout navigateur, de n'ouvrir aucun compte, de ne jouer aucun chapitre, d'ecrire ce qu'elle a appris et de s'arreter. C'est fait : navigateur ferme, zero compte ouvert, chapitre 1 non joue, tout pousse sur sim5/kampagne. Reste a la main de Proprietaire : fermer cette session dans l'application — aucun outil de la coordination ne l'atteint.",
   "transversaux_a_moi_si_je_reprends": [
     "X05 MISSING REASON",
     "X06 CAS",
@@ -46,7 +46,7 @@
   ],
   "arbitrage": {
     "fichier_qui_fait_autorite": "ARBITRAGE-DEUX-S1.md (coordination, 21.10.2026 vers 13 h 10) — il fait autorite sur tout brief de depart.",
-    "confirme_par": "Wilfrid, directement dans cette session vers 12 h 50.",
+    "confirme_par": "Proprietaire, directement dans cette session vers 12 h 50.",
     "decision": "La session d'origine garde la ligne ; la reprise se retire definitivement. Cette session-ci EST une reprise : elle se retire.",
     "cause_du_doublon": "La coordination a relance les cinq lignes en sessions neuves en croyant qu'une variable d'environnement n'atteint pas une session deja demarree. Cette croyance est fausse : le mot de passe est devenu lisible en cours de route dans les sessions deja ouvertes (constate par S1 et par S2). Les relancer etait inutile et a cree cinq doublons sur des comptes partages.",
     "consequence": "BLANC-S1bis-001 FERME. BLANC-S1bis-002 (p-rolle-einsatzleiter) reste ouvert et passe a la session qui tient la ligne."

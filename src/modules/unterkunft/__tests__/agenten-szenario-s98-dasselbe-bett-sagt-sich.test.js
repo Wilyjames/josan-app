@@ -10,9 +10,9 @@
 //
 //  CE QUI N'EST *PAS* LE DEFAUT — la doctrine, citee, tient. Le scenario
 //  attend « le second geste doit etre REFUSE ». Il ne le sera pas :
-//  DECISION C1 DE WILFRID DU 04.09, gravee en tete de logic.js l.31-49 et
+//  DECISION C1 DE PROPRIETAIRE DU 04.09, gravee en tete de logic.js l.31-49 et
 //  de repository.js §belegen — « LA REGLE 15 TIENT (alerte, jamais
-//  blocage), et Wilfrid l'a confirmee : un lit deja pris n'est PAS un
+//  blocage), et Proprietaire l'a confirmee : un lit deja pris n'est PAS un
 //  refus. Le chantier tourne la nuit, un homme arrive a 23 h, et une porte
 //  qui dit non a 23 h n'aide personne. Ce qui manquait n'etait pas un
 //  verrou : c'etait la PHRASE. » Le banc grave la doctrine (① et ⑤) et

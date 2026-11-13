@@ -177,7 +177,7 @@ const EVENTLOG_MAX = 500;   // fenêtre vive (lectures rapides, temps réel)
 // exactement le défaut qu'on corrige. Elle reste donc toujours sous les cinq
 // cents, et descend à quatre cent cinquante après chaque paquet.
 const EVENTLOG_RAND = 50;
-// 02.09.2026 — décision de Wilfrid, les 245 : SEUIL D'ALERTE, plus une
+// 02.09.2026 — décision de Proprietaire, les 245 : SEUIL D'ALERTE, plus une
 // guillotine. Au-delà, les archives continuent de tout garder et le journal
 // s'écrit à lui-même une entrée « verlauf_archiv_grenze_ueberschritten ».
 const ARCHIV_MAX = 4000;    // ce qui sort de la fenêtre part aux archives — rien n'est jeté en douce
@@ -281,7 +281,7 @@ export function akteurPerson(a) {
   // textuel, mesuré deux fois en production et cité dans l'en-tête du n°159.
   // Il n'est pas quelqu'un : il s'efface au profit de l'acteur de session.
   if (/^\[object [A-Za-z]+\]$/.test(s)) return null;
-  // Q10 (02.09.2026, agents ; tranché par Wilfrid : « bug franc ») — un
+  // Q10 (02.09.2026, agents ; tranché par Proprietaire : « bug franc ») — un
   // IDENTIFIANT BRUT (0c5fz6o, p99mdwp) est nommé au n°159 parmi ce qui n'est
   // PAS une personne. Sa forme est celle de `rid()` / `uid()` : minuscules et
   // chiffres mêlés, sans espace ni ponctuation. Aucun nom ne s'écrit ainsi.
@@ -716,7 +716,7 @@ function logEreignisKv({ id, ts, aktion, akteur, rolle, domaene = "app", ref = n
       // archive quand même (conserver passe avant alerter) et on se taira.
       const standVorher = await archivStandLesen();
       const standNachher = standVorher == null ? null : standVorher + ueberlauf.length;
-      // 02.09.2026 — décision de Wilfrid, les 245 : RIEN N'EST JETÉ EN DOUCE,
+      // 02.09.2026 — décision de Proprietaire, les 245 : RIEN N'EST JETÉ EN DOUCE,
       // au second seuil comme au premier. Ce qui est remplacé :
       // `[...archiv, ...ueberlauf].slice(-ARCHIV_MAX)` — la borne coupait par
       // la TÊTE, donc à 4000 archives la doyenne quittait la maison sans
@@ -1358,7 +1358,7 @@ export function verlaufOffen() {
 //  SIM5 · OPT-01 (23.10.2026, O4) — LE JOURNAL NE RELIT PLUS TOUTES SES
 //  TRANCHES POUR MONTRER UN MOIS.
 //
-//  Ordre de Wilfrid du 23.10, 04 h 43 (CONSIGNES §0 bis, 38267cb2f) : « toute
+//  Ordre de Proprietaire du 23.10, 04 h 43 (CONSIGNES §0 bis, 38267cb2f) : « toute
 //  requête > 100 ms vue dans pg_stat_statements du staging se nomme et se
 //  corrige ». La seule de l'app qui dépasse est
 //  `select key, value from app_state where key like $1` — 213 appels, 274 ms

@@ -13,7 +13,7 @@
 ## B. Fonctionnel mais vide en démo (à seeder — priorité 2)
 
 - **B1. Ansprechpartner** (nom+tel+mail) — en cours (workflow P4-Korrektur).
-- **B2. LN côté Sakra invisible** sur Daniel/Teddy (aucun n'est Sakra en démo). Donner une Schicht « 150 SA » à Daniel, ou indicateur clair.
+- **B2. LN côté Sakra invisible** sur Dorian/Timon (aucun n'est Sakra en démo). Donner une Schicht « 150 SA » à Dorian, ou indicateur clair.
 - **B3. Onglet « Dateien » LN-Management vide** — aucun fileId seedé. Seeder au moins un LN avec fichier.
 - **B4. Escalade 2 rejets** — aucun LN démo à anzahl_ablehnungen>=2. Seeder un cas.
 - **B5. Aperçus Tag/Woche/Monat/Jahr** — pas de composant PeriodSwitch partagé ; « par an » quasi absent. Créer un composant unique et le généraliser (au moins Tag/Woche/Monat partout où promis, + Jahr).

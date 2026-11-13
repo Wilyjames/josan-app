@@ -3,7 +3,7 @@
 //
 //  Ce que les tickets précédents ont déjà prouvé à l'écran (BAUJOURNAL,
 //  28.08) : les TROIS portes du Wortlaut 170 refusent un permis ABSENT
-//  (Daniel Hebinger sur la porte SOFORT et la porte "Neue Periode",
+//  (Dorian Hellmann sur la porte SOFORT et la porte "Neue Periode",
 //  P-R01-TEILZEIT80 sur la porte "protokollAnlegen"/uebernahme, K-0096).
 //  AUCUNE des trois n'a encore été mesurée avec un permis ABGELAUFEN
 //  (expiré) — l'autre moitié du Wortlaut 170 ("l'absent refuse comme

@@ -1,7 +1,7 @@
 // ============================================================
 //  01.10.2026 — CLAUSE 305 : LES SOURCES DU MENU QUE PERSONNE NE PRODUISAIT.
 //
-//  WILFRID, mot pour mot : « les menus n'ont pas de notification ».
+//  PROPRIETAIRE, mot pour mot : « les menus n'ont pas de notification ».
 //
 //  LA MÉCANIQUE, parce que tout le reste en découle. La file des décisions lit
 //  ses sources dans le monde que la coque lui donne. Pour une source ABSENTE,

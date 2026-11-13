@@ -1,5 +1,5 @@
 // ============================================================
-//  09.11.2026 · MA-DESIGN-2c (Wilfrid en prod, via A 23:58Z) — feuille Tank « Neue Kraftstoff-Anfrage », étape ① :
+//  09.11.2026 · MA-DESIGN-2c (Proprietaire en prod, via A 23:58Z) — feuille Tank « Neue Kraftstoff-Anfrage », étape ① :
 //   · le cadre d'aide « Keine anstehende Schicht gefunden … » a sa marge intérieure (≥ 12) et rien n'y est coupé ;
 //   · la carte « Schicht » : icône à gauche du titre, centrée sur le bloc titre + ligne ;
 //   · les quatre motifs hors plan : deux par rangée, largeurs égales.

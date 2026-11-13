@@ -1,5 +1,5 @@
 // ============================================================
-//  REV-LN 1111 · D1 — TRANCHÉ selon la recommandation (délégation de Wilfrid
+//  REV-LN 1111 · D1 — TRANCHÉ selon la recommandation (délégation de Proprietaire
 //  du 10.11) : une phase posée sur un DOSSIER vaut pour TOUS ses jours dus.
 //
 //  Mesuré : « Archivieren » sur un dossier de cinq jours n'écrivait que le

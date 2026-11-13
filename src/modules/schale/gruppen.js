@@ -75,7 +75,7 @@ export function gruppenLesen() {
 export function gruppenSchreiben(karte) {
   try {
     const propre = {};
-    // 22.10.2026 · DÉCISION DE WILFRID, lecture (c) — PAR COMPTE, SUR
+    // 22.10.2026 · DÉCISION DE PROPRIETAIRE, lecture (c) — PAR COMPTE, SUR
     // L'APPAREIL. Ces deux accès lisaient et écrivaient `josan:anzeige` EN
     // DIRECT, sans le compte : au premier rendu qui suit une connexion, le
     // repli du compte PRÉCÉDENT pouvait être lu, et une écriture atterrir

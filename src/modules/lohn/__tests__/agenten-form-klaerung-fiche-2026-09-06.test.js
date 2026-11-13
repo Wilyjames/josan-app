@@ -1,6 +1,6 @@
 // ============================================================
 //  06.09.2026 (03 h 20) · BANC DE FORME — « L'ONGLET KLÄRUNG DANS LOHN DOIT
-//  ÊTRE MIEUX DESIGNÉ — LES TEXTES, ETC. » (Wilfrid).
+//  ÊTRE MIEUX DESIGNÉ — LES TEXTES, ETC. » (Proprietaire).
 //
 //  CE QUI ÉTAIT MESURÉ SUR L'ÉCRAN, AVANT :
 //   ① le numéro du cas (décision 26b, « K-2026-09-014 ») portait un `.wchip` —
@@ -146,7 +146,7 @@ describe("(b) le CSS — une classe inventée ne casse rien, elle ne fait rien",
     expect(css).toMatch(/\[data-theme=dark\] \.lohn-klr \.mv-fakt dd\{/);
   });
 
-  it("aucun letter-spacing dans le bloc de la Klärung (Wilfrid, 05.09 : « les textes sont moches »)", () => {
+  it("aucun letter-spacing dans le bloc de la Klärung (Proprietaire, 05.09 : « les textes sont moches »)", () => {
     const debut = css.indexOf(".lohn-klr .klr-leiste");
     const fin = css.indexOf("fin Klaerung");
     expect(debut, "le bloc de forme de la Klärung a disparu de la feuille").toBeGreaterThan(0);

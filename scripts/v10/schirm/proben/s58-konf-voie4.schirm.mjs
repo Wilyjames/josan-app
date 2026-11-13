@@ -8,7 +8,7 @@
 //
 //  Sol : reutilise SANS RESEMIS les deux Kasten P-KETTE-S58-BAHNHOF et
 //  P-KETTE-S58-BRUECKE (regle du lot : les semis P-KETTE des vagues
-//  precedentes RESTENT jusqu'au balayage final de Wilfrid). S'ils ont
+//  precedentes RESTENT jusqu'au balayage final de Proprietaire). S'ils ont
 //  disparu (balayage anticipe), cette sonde les recree elle-meme.
 //
 //  Bord central rejoue : la MEME Rechnungs-Nr. posee sur les deux

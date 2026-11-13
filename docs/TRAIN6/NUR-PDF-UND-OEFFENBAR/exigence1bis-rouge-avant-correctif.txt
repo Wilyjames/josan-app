@@ -110,7 +110,7 @@ AssertionError: « gescannten » seul laissait croire qu une image passe: expect
 + // ============================================================
 + //  LnPostfach — 30.09.2026 · Wortlaut 266 : LE LEISTUNGSNACHWEIS-POSTFACH.
 + //
-+ //  CE QUE WILFRID A DIT : « les lnachweissignerdigitalement ou sur papier
++ //  CE QUE PROPRIETAIRE A DIT : « les lnachweissignerdigitalement ou sur papier
 + //  form et upload et envoyer au ln manAGERdoivent pouvoir etre ranger ds l app
 + //  par kalenderwoche...donc il faut creer une sorte de leistungsnachweis
 + //  postfach » ; « qui sera naturellement lier au baustelle postfach » ; « non
@@ -211,7 +211,7 @@ AssertionError: « gescannten » seul laissait croire qu une image passe: expect
 +  *  GARDE à la lecture d'entrée : ce qui n'y est pas n'ouvre rien. */
 + const SICHTEN = Object.freeze([SICHT_ZUTUN, SICHT_ZEITRAUM, SICHT_DECKUNG]);
 +
-+ /** Le libellé d'une axe de tri. Les quatre mots de Wilfrid, dans son ordre. */
++ /** Le libellé d'une axe de tri. Les quatre mots de Proprietaire, dans son ordre. */
 + const ACHSE_LABEL = { tag: "Pro Tag", woche: "Pro Woche", monat: "Pro Monat", jahr: "Pro Jahr" };
 +
 + /** Le libellé d'un groupe, tel qu'il se lit. La clé reste la clé (elle trie) ;
@@ -822,7 +822,7 @@ AssertionError: « gescannten » seul laissait croire qu une image passe: expect
 +               <label className="lnp-feld">
 +                 <span className="lnp-label">{tt("Baustelle")}</span>
 +                 {/* Clause 459 : plus de liste NATIVE. Sur le telephone de
-+                     Wilfrid, ce <select> ouvrait le panneau gris d Android
++                     Proprietaire, ce <select> ouvrait le panneau gris d Android
 +                     par-dessus l ecran. JosanWahl prend exactement les memes
 +                     accessoires et rend le meme evenement : seule la balise
 +                     change. */}

@@ -2,7 +2,7 @@
 //  RONDE DES AUDITS · 04.09.2026 — CONSTRUCTION D.
 //  « AVANT UN ACTE TRÈS IMPORTANT, ON DEMANDE SI LA PERSONNE EST SÛRE. »
 //
-//  Règle de Wilfrid du 04.09.2026 (13 h 30), audit
+//  Règle de Proprietaire du 04.09.2026 (13 h 30), audit
 //  `docs/AUTOPILOT/V10/RUNDEN/audit-bestaetigung-kacheln-2026-09-04.md` :
 //
 //    A1-7  `DurchfuehrungBoard.jsx` — « ✓ Speichern & Mitarbeiter

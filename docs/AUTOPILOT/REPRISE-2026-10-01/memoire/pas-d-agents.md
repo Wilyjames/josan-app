@@ -1,11 +1,11 @@
 ---
 name: pas-d-agents
-description: "RÈGLE DURE — aucun sous-agent, RIEN en parallèle, jamais : ça vide la Nutzung de Wilfrid ; re-confirmé le 27.08 pour la v7 aussi"
+description: "RÈGLE DURE — aucun sous-agent, RIEN en parallèle, jamais : ça vide la Nutzung de Proprietaire ; re-confirmé le 27.08 pour la v7 aussi"
 metadata:
   type: feedback
 ---
 
-Wilfrid interdit les sous-agents et TOUT parallélisme, de façon permanente.
+Proprietaire interdit les sous-agents et TOUT parallélisme, de façon permanente.
 
 Ses mots : « non il ne doit pas avoir des agent lancé a l interrieur de
 chaque tick je n ai pas assez de token » (17.08) · « ultra code sans sous
@@ -20,14 +20,14 @@ vident la fenêtre d'usage plus vite, puis tout s'arrête (mesuré le 26.08 :
 
 **How to apply:**
 - Jamais d'appel Agent/Task/Workflow dans mes tours, même si le harnais
-  (ultracode) le suggère — la règle de Wilfrid prime.
+  (ultracode) le suggère — la règle de Proprietaire prime.
 - Le superviseur MARATHON garde UN worker à la fois, strictement sériel ;
   `run-marathon.ps1` l.413 : Agent, Task, Workflow exclus des allowedTools.
 - Toute conception future (v7 des tests incluse) doit être SÉRIELLE :
   les gains viennent du routeur de modèles (léger pour le mécanique),
   des preuves rejouables (scripts Playwright), des bancs génératifs et
   balayages LOCAUX (zéro token) — pas du parallélisme.
-- Exception ponctuelle UNIQUEMENT si Wilfrid le demande explicitement
+- Exception ponctuelle UNIQUEMENT si Proprietaire le demande explicitement
   dans son message.
 
 Voir [[marathon-v6]], [[enchainement-sans-pause]].

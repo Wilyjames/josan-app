@@ -1,6 +1,6 @@
 // ============================================================
 //  REV-DATENCENTER 1111 · R1 — TRANCHÉ selon la recommandation (délégation
-//  de Wilfrid du 10.11) : la cloche « Vorgeschlagener Zeiger wartet auf
+//  de Proprietaire du 10.11) : la cloche « Vorgeschlagener Zeiger wartet auf
 //  Bestätigung » dit « Person ma-7 · weist nach » au lieu de la clé du
 //  magasin « person ma-7 · weistNach ». L'identifiant reste (aucun nom de
 //  plus dans une cloche, aucune lecture de plus). Mêmes mots que l'écran

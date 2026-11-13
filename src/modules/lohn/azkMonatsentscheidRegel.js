@@ -1,7 +1,7 @@
 // ============================================================
 //  05.11.2026 · AZK — DER MONATSENTSCHEID DES LOHNMANAGERS (REGEL, rein).
 //
-//  Inhaber (Wilfrid, 05.11.2026, wörtlich) : « B : on garde ta règle, les heures AZK sont payées le mois
+//  Inhaber (Proprietaire, 05.11.2026, wörtlich) : « B : on garde ta règle, les heures AZK sont payées le mois
 //  suivant. mais il y a des exceptions.. les AZK n'entrent en jeu que si le mitarbeiter a moins travaillé le
 //  mois correspondant.. sinon il continue d'être reporté... tu dois créer une fonctionnalité où le
 //  lohnmanager décide mois après mois » · « prend également en compte le azk abbau et aufbau, ils doivent
@@ -43,7 +43,7 @@ export const ENTSCHEID_TEXT = Object.freeze({
 });
 // AUDIT 10.11.2026 · LOHN M3 — le texte de l'AZK-Entscheid annonçait l'ancienne règle
 // (« Aufbau wird im Folgemonat ausgezahlt ») pour tous les mois, Décembre et après
-// compris. La règle réelle (Wilfrid 09.11, ①) : à partir du 12.2026 le Aufbau reste au
+// compris. La règle réelle (Proprietaire 09.11, ①) : à partir du 12.2026 le Aufbau reste au
 // compte (vortragen) par défaut ; il n'est payé (1008) que pour le Mitarbeiter réglé sur
 // « Auszahlen » (Lohn › AZK-Einstellungen). Le texte se lit dans la MÊME règle que le
 // Vorschlag de chaque ligne (`azkImKontoGilt`, lib/lnOptimierung.js), pour le Folgemonat.

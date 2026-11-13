@@ -40,7 +40,7 @@ import { clean } from "../../../lib/format.js";
 import { baustellenLoeschplan, baustelleSidecarsLoeschen } from "../../../lib/baustelleCascade.js";
 
 import { tt } from "../../../i18n.js";
-// Règle de Wilfrid du 04.09.2026 : avant un acte irréversible, la boîte de la
+// Règle de Proprietaire du 04.09.2026 : avant un acte irréversible, la boîte de la
 // maison — jamais une fenêtre système, qui disparaît en WebView.
 import { frage } from "../../../lib/frage.js";
 export default function SaatPanel({ data, setStammdaten, week, wi, updateWeek,
@@ -207,7 +207,7 @@ export default function SaatPanel({ data, setStammdaten, week, wi, updateWeek,
   }
 
   // ============================================================
-  //  RÈGLE DE WILFRID, 04.09.2026 · audit A1-30.
+  //  RÈGLE DE PROPRIETAIRE, 04.09.2026 · audit A1-30.
   //  « Purgieren » détruit en cascade : Unterkunft, Kästen (avec photos, LN,
   //  factures, statuts, Bestätigungen, Durchführung via
   //  `baustelleSidecarsLoeschen`), Fahrzeuge, Führerscheine, fils de Fälle,
