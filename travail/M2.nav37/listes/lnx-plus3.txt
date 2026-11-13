@@ -1,0 +1,3 @@
+src/__tests__/v10.be-semoire.test.js
+src/__tests__/v10.ein-bericht-von-gestern-ist-kein-bericht.test.js
+src/__tests__/v10.porte-baum-bewegt-kollision.test.js
