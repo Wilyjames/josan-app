@@ -75,8 +75,8 @@ export default function FuhrparkAbzuegeTeil({ monat = null, bearbeiter, toast, d
             </div>
             <div className="kf-item-g">{v.grund}{v.vorgeschlagenVon ? ` · ${tt("vorgeschlagen von")} ${v.vorgeschlagenVon}` : ""}</div>
             <div className="kf-lt-akt no-print" style={{ marginTop: 6 }}>
-              <button className="btn-prim fp-einst-btn" disabled={busy || !darfAbzug} data-anker="lohn-fuhrpark-abzug-bestaetigen" onClick={() => bestaetigen(v)}>✓ {tt("Bestätigen")}</button>
-              <button className="btn-ghost sm" disabled={busy || !darfAbzug} data-anker="lohn-fuhrpark-abzug-ablehnen" onClick={() => ablehnen(v)}>✕ {tt("Ablehnen")}</button>
+              <button className="btn-prim fp-einst-btn" disabled={busy || !darfAbzug} title={busy ? tt("Wird gespeichert …") : !darfAbzug ? (rechtText || tt("Keine Berechtigung")) : ""} data-anker="lohn-fuhrpark-abzug-bestaetigen" onClick={() => bestaetigen(v)}>✓ {tt("Bestätigen")}</button>
+              <button className="btn-ghost sm" disabled={busy || !darfAbzug} title={busy ? tt("Wird gespeichert …") : !darfAbzug ? (rechtText || tt("Keine Berechtigung")) : ""} data-anker="lohn-fuhrpark-abzug-ablehnen" onClick={() => ablehnen(v)}>✕ {tt("Ablehnen")}</button>
             </div>
           </div>
         ))}
