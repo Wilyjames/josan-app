@@ -1,5 +1,5 @@
 # ENTRÉE 38 — lots qui partent au train 38 (M1.synchro, 13.11 09:20Z)
-CHEF DU TRAIN 38 = M1.ba-24 (M1 09:26Z). Tous les RENDU du 38 vont à M1.ba-24, copie M1 ; M2.chef-38 n'existe pas.
+CHEF DU TRAIN 38 = M1.ba-24 (M1 09:26Z). Orphelins donnés à ba-24 (M1 10:40Z) : t06, T02, a2-partiels 06, a2-modules, ba-03 + lot 1, T18, T4-02. Tous les RENDU du 38 vont à M1.ba-24, copie M1 ; M2.chef-38 n'existe pas.
 Règle : rien n'est oublié au 38. Une ligne par lot : porteur | tête | état | raison / note. « ? » = tête non vue sur le bus.
 
 | lot | porteur | tête | état | note |
@@ -8,14 +8,14 @@ Règle : rien n'est oublié au 38. Une ligne par lot : porteur | tête | état |
 | T02 | M1.ba-13 | m1/t02-1112 @03f8b15442 | → 38 | Gate Sweep |
 | ba-03 + É1 + lot 1 | M2.s-lohn04 (archivée) | lot 1 @73b8e70f30 ; paie @60fd119355 ; C6 @a5c64b3738 | → 38 | passation : travail/M2.s-lohn04/PASSATION.md |
 | C6 + preuve paie | M2.s-noms37 | @a5c64b3738 | → 38 | SELECT joués par M1 (c6/requetes.sql), sorties c6/c6-sorties.txt ; lauf4/liens paie = vrai rouge (2 portes d'écriture hors registre Gate Sweep), au 38 |
-| a2-droits mineures 02/04/05/06 | M2.a2-droits | ? | → 38 | |
+| a2-droits mineures 02/04/05/06 | M2.a2-droits | m2/a2-droits-1113 @fca815c8fa | → 38 | RENDU après la prod du 37 (4 bis 6221 bancs md5 518589d9, ≈2 h) ; bancs propres verts, rouges sur ee18 |
 | A2-droits-03 | M2.s-droits37 / a2-droits | m2/s-droits03-37-1113 @18fa264373 | → 38 | partie 2 label par migration : OUI M1, numéro A.mig, sous AUS |
 | 432360 | M2.a2-droits | m2/a2-droits-verlauf-1113 @7c8cb15515 | → 38, RENDU vert (…x9sr, 09:11Z) | retirée de FILE-37 ; 4 bis 1815 md5 7e3e428a ; 0 rouge neuf ; nav 36/37 (p086 = ee18) ; reçu par chef-38 / ba-24 |
-| A3-lib-07/09 | M1.a3-lib | ? | → 38 | |
+| A3-lib-07/09 | M1.a3-lib | 09 ca0e6ef270 ; 07 c5c51f2af6 + 7ac132f568 ; tête m1/a3-lib-fix-1113 @d20c94e593 (propres sur ee18 : m1/a3-lib-wagon37-1113 713c2c236c et ec6b5d8eca) | → 38 | RENDU après la prod du 37 (lecteurs ~5420 non finis), à M1.ba-24 |
 | A3-lib-13 machbarkeit | M1.a3-lib | @3165a92432 | → 38 | |
 | A3-01 | M1.a3-sql (veille, NON archivée) | @8884569c49 | → 38 | attend ses 69 bancs nav |
 | A2' (s-lib37) | M2.s-lib37 | @a83815d7d6 | → 38, RENDU …alhb reçu | 4636/4636 md5 eb0501a4, 0 rouge neuf |
-| perf b1 ⑥ (431160) | M1.ba-22 | ? | → 38 | |
+| perf b1 ⑥ (431160) | M1.ba-22 | origine m2/b1-eigen-viele-1112 @3200589e9e (M2.t-serveur) | → 38, PAS COMMENCÉ | après RENDU T07 (~12:30Z), non daté ; ba-22 demande si M1 veut l'avancer |
 | T07 Bußgeld | M1.ba-22 | @c1418bcfd5 | → 38 | migration 432370 |
 | a2-plan 09 | M2.a2-plan | ? | → 38 | décision propriétaire attendue |
 | a2-plan 14 | M2.a2-plan (non archivée, code la faute 14) | ? | → 38 | décision a2-plan ; FAUTE 09 : question au propriétaire |
@@ -41,7 +41,7 @@ Règle : rien n'est oublié au 38. Une ligne par lot : porteur | tête | état |
 | smart-ki (s-ki37) | M1.a3-lib (porteur depuis M1 09:06Z) | m2/s-ki37 @3af1091e43 | → 38 | passation s-ki37 ; RENDU 2 ≈ 10:30Z non tenu |
 | s-wagons37b : decor-colonnes, T40 ét.1-2, km-kopfzahl v2 | M2.s-wagons37b | @ca94bc5303 | → 38, RENDU …l934 reçu | node 0 rouge neuf ; 182 transitifs à nav37 |
 | fileindex Dispo 432350 | M1.ba-24 | m1/ba-24-fileindex-dispo-37-1113 @032f92d0c0 (contient A2' @a83815d7d6) | → 38, RENDU vert (…hu9l, 08:46Z) | 4 bis 4638 md5 73093d81 ; 0 rouge neuf ; nav 71/73 = ee18 sur @016fb38407, repasse demandée (…4csr) ; OUI technique A.mig ; reçu par chef-38 / ba-24 |
-| piste ma-l-04 −2 (KraftstoffEinstieg → geteilt-ma) | — | AUCUNE (idée mesurée 08:36Z, rien poussé) | RETIRÉE | le 37 tient 140 par t34-a 469779fc57 (réponse synchro 10:38Z) |
+| piste ma-l-04 −2 | — | — | RETIRÉE | n'existait qu'en idée (ba-24 10:38Z) ; le 37 tient 140 assets grâce à t34-a 469779fc57 |
 
 ## PAS au 38
 - lnp3 (M3-L13 LN papier phase 3) = EXPRESS n° 2 (RENDU visé 09:30Z, par-dessus 5899d6dff3) ; Rechnungsausgang v5 (M3) = EXPRESS n° 3. OUI M1.
