@@ -45,3 +45,27 @@ returning value->>'josan.woher' as woher, value->>'josan.zustaendig' as zustaend
 update public.app_config set value = value - array['josan.woher','josan.zustaendig','josan.handeln','josan.deutsch_zuerst']::text[] where key='read_from'
 returning coalesce(value->>'josan.woher','∅') as woher, coalesce(value->>'josan.zustaendig','∅') as zustaendig,
           coalesce(value->>'josan.handeln','∅') as handeln, coalesce(value->>'josan.deutsch_zuerst','∅') as deutsch_zuerst;
+
+-- ============================================================
+--  ⑤ 315 dokumente:ma_beteiligt_schluessel = ein — LIGNE CONDITIONNELLE, HORS ② (signalée à M1 : condition de pose de M2).
+--  (a) Écran : rien. Serveur seul : dokumente_ma_koepfe_lesen juge les têtes par la colonne beteiligt (précalculée) ;
+--      réponse « octet pour octet égale à AUS » (fiche docs/schalter/dokumente-ma-beteiligt-schluessel.md). Profil : MA
+--      (Heute, Profil > Mes signatures). Aucun droit neuf, aucun retiré : classe B.
+--  (b) Banc : dokumente-315-rendu-browser (m1/rendu-37-1113 @a1cea7c478), MA 390 px Heute + Profil, texte EIN = AUS.
+--  Conditions, TOUTES avant ⑤b : migrations 432390 (verrou ACCESS EXCLUSIVE : heures creuses) et 432400 posées ;
+--  ⑤a = 0 ; et (M2) 30 min après la bascule du filtre 431340, dokumente_ma_koepfe_lesen encore > 150 ms (pg_stat_statements).
+-- ============================================================
+
+-- ⑤a SONDES (lecture seule) : clé (attendu ∅), cohérence (attendu 0), mesure
+select coalesce((select value ->> 'dokumente:ma_beteiligt_schluessel' from public.app_config where key='read_from'),'∅') as wert;
+select count(*) as abweichend from public.dokumente_kopf_zeile
+ where beteiligt is distinct from public.dokumente_kopf_beteiligt_schluessel(kopf);
+select calls, round(mean_exec_time::numeric,1) as ms from pg_stat_statements where query ilike '%dokumente_ma_koepfe_lesen%' order by calls desc limit 3;
+
+-- ⑤b ALLUMER (une écriture)
+update public.app_config set value = value || jsonb_build_object('dokumente:ma_beteiligt_schluessel','ein') where key='read_from'
+returning value->>'dokumente:ma_beteiligt_schluessel' as k315;
+
+-- ⑤c RETOUR
+update public.app_config set value = value - 'dokumente:ma_beteiligt_schluessel' where key='read_from'
+returning coalesce(value->>'dokumente:ma_beteiligt_schluessel','∅') as k315;
