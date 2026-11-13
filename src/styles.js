@@ -11631,7 +11631,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
         n est pas un champ grise : elle porte son motif a la place (S38).
         Aucune couleur en dur : tout vient des jetons du theme. ---- */
 .lnwb{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3);
- border:1px solid ${C.line};border-radius:12px;background:${C.paper};min-width:0}
+ border:1px solid var(--linie);border-radius:12px;background:var(--grund);min-width:0}
 .lnwb-kopf{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 .lnwb-kopf h4{margin:0;font-size:var(--fs-md);color:${C.ink}}
 .lnwb-hinweis{margin:0;color:${C.slate};font-size:var(--fs-xs);overflow-wrap:break-word}
