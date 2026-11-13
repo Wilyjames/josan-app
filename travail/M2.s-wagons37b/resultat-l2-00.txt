@@ -1,0 +1,6 @@
+tentatives sortantes : 0
+fichiers 1373 tests ok 4510 ko 4 fichiers rouges 4
+ROUGE src/__tests__/audit-gesten-und-gardes.test.js :: AUDIT · aucun garde-fou ne cache un manque ③ tout champ replié sur {} ou [] est écrit quelque part
+ROUGE src/__tests__/audit-knopf-ohne-grund.test.js :: Audit — un bouton qui refuse doit dire pourquoi (S38) aucun bouton ne refuse pour une règle ou un état sans le dire
+ROUGE src/__tests__/ext19/listen-wache-pglite.test.js :: state:akten ④ coût : écriture entière (une entrée changée), garde allumée − éteinte, 2 000 entrées ≈ 1 ko
+ROUGE src/__tests__/ext21/papierkorb-stufe2-pglite.test.js :: ⑧ coût (trg_93 Stufe 2 allumé − éteint, médiane de 5 paires) écriture client sans perte ≤ +5 ms ; la geste ≤ +60 ms (500 entrées)
