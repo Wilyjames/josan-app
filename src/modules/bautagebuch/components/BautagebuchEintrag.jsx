@@ -10,7 +10,7 @@ import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { prepFile, anhangOderOhneNetz } from "../../../lib/files.js";
 import { isoDay } from "../../../lib/dates.js";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de <select> natif
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // pas de <select> natif : la liste maison
 import { bautagebuchRepository, wacheStarten, ausstehend, abgelehnt, abgelehntVerstanden, aufAenderung, ortSchluessel } from "../repository.js";
 import {
   WETTER, BEHINDERUNG_ARTEN, FOTOS_JE_EINTRAG_SAKRA, OHNE_NETZ_TEXT, FOTOS_NACHREICHEN_TEXT,
