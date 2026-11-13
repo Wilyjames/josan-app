@@ -929,3 +929,5 @@ justes.
 
 **Il ne reste donc PLUS RIEN d'écrit et non posé.** Le POINT D'ARRÊT du lot 18
 tient pour tout le reste.
+
+**RENDU 18 ter envoyé** : bus `20261111T183306Z-A_l-revue-b-A_chef-lib-zja7`. Retour en PAUSE.
