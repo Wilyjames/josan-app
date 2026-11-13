@@ -558,7 +558,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // `DokumentPruefDialog` juste en dessous. Cet écran PEINT dès qu'on lui
       // passe les deux ; ses bancs de livraison le mesurent autrement
       // (modules/dateien/__tests__/f4-dokument-ansicht-charte-und-sprachen).
-      "dateien/DokumentAnsicht",
+      "dateien/DokumentAnsicht", "diagnose/DivergenzAufheben",   // DivergenzAufheben : aucune marque ouverte, rien à lever (M1 13.11 06:20Z, AUDIT2-1113 reprise ba-08 ; posé sur une ligne existante : ce fichier est cité par numéro)
       "datencenter/DokumentPruefDialog",   // `if (!dok) return null` — boîte fermée
       "datencenter/DokumentPruefung",      // aucun document à contrôler
       // 29.09.2026 · W2 — « wer plant gerade ». Sans liste MESURÉE, le
