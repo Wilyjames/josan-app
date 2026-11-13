@@ -19,7 +19,24 @@
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { tt } from "../../i18n.js";
-import { lnKey, lnRecMitInhalt } from "../ln/logic.js";
+import { lnKey, lnRecMitInhalt, lnVorhanden } from "../ln/logic.js";
+import { lnBaustellenboxen } from "../ln/management.js";   // 12.11 abschluss-ln-box : la règle de l'écran 07, pas une copie
+
+/** 12.11.2026 · abschluss-ln-box (M2, écart chef-lib-a) — les clés de Schicht que l'ÉCRAN 07 tient pour
+ *  « LN liegt vor » : la box entière quand SA ligne l'est (Zeitraum bestätigt, haken sur tous les jours,
+ *  pièce dérivée), sinon chaque jour dont la ligne l'est (rec propre, rec couvrant par sa période, haken).
+ *  Lu par la clôture SEULEMENT quand l'hôte passe `wochen` (interrupteur ln:vorbereitet_nur_auf_wunsch). */
+export function lnVorhandenLautBox(wochen, lnState = {}, nurTags = null) {
+  const da = new Set();
+  for (const week of wochen || []) {
+    if (!week || (nurTags && !nurTags.has(week.tag))) continue;
+    for (const box of lnBaustellenboxen(week, lnState || {})) {
+      const ganz = lnVorhanden(box.lnStatus);
+      for (const t of box.tage || []) if (ganz || lnVorhanden(t.lnStatus)) da.add(t.key);
+    }
+  }
+  return da;
+}
 
 export const ABSCHLUSS_STATUS = ["offen", "geprueft", "geschlossen"];
 
@@ -84,6 +101,10 @@ export function abschlussPruefung({
   // Lohnbüro et l'Einsatzleitung. Le compte vient de `offeneFaelleImMonat`
   // (modules/lohn/klaerung.js), seule autorité de ce fait.
   offeneKlaerungen = 0,
+  // 12.11.2026 · abschluss-ln-box : les semaines du plan, passées par l'hôte SOUS ln:vorbereitet_nur_auf_wunsch
+  // seulement. Absent ou null : la clôture de c502, mot pour mot. Présent : le point LN AJOUTE ce que l'écran 07
+  // tient pour présent (lnVorhandenLautBox) — il n'enlève jamais une couverture d'hier.
+  wochen = null,
   // ============================================================
   //  05.09.2026 · KONF2 · S06 — LE NACHWEIS QUE LA CLÔTURE NE VOYAIT PAS.
   //
@@ -156,7 +177,8 @@ export function abschlussPruefung({
   // avait fait le n°262.
   const lnOffen = (rec) => !rec
     || (rec.st !== "geprueft" && rec.st !== "excel" && rec.st !== "whatsapp");
-  const ohneLn = [...schichtSchluessel].filter((k) => lnOffen(lnState[k])).length;
+  const laut07 = Array.isArray(wochen) ? lnVorhandenLautBox(wochen, lnState, new Set(zaehlende.map((e) => e.weekTag).concat((nachweisTage || []).map((t) => t && String(t.key || "").split("|")[0])))) : null;   // 12.11 abschluss-ln-box
+  const ohneLn = [...schichtSchluessel].filter((k) => lnOffen(lnState[k]) && !(laut07 && laut07.has(k))).length;
   // S06 (KONF2) — LES NACHWEISE SANS SCHICHT. Le mois ne se déclare pas prêt
   // pendant qu'un Leistungsnachweis qu'il TIENT n'est pas accepté, même si
   // plus aucun nom ne porte sa journée. L'exclusion se fait sur TOUS les
@@ -172,7 +194,7 @@ export function abschlussPruefung({
     const rec = lnRecMitInhalt(lnState[t.key]);   // la coquille vide = pas de rec
     // Pas de rec = personne n'a rien déposé et personne n'a rien promis : on
     // ne fabrique pas un manque là où la maison ne tient rien.
-    if (rec && lnOffen(rec)) ohneSchicht.add(t.key);
+    if (rec && lnOffen(rec) && !(laut07 && laut07.has(t.key))) ohneSchicht.add(t.key);   // 12.11 abschluss-ln-box
   });
   const ohneLnGesamt = ohneLn + ohneSchicht.size;
 
