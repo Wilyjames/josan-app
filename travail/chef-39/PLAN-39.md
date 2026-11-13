@@ -87,3 +87,6 @@ File du jeton App.jsx du 39 (mise à jour) : lot j → A2-ma-19 → css m2 → T
 - D5 : conditions …auih remplies @0c92882c7c (d5-wer-unter-aus 4/4, d5-veraltet-kopie-unter-ein 15/15).
 - D10 RENDU node (a3-sql …java) : 906/906, 0 rouge de sa faute ; nav 179 chez nav37b. À SURVEILLER au gel : lauf4/leser-anker-poser ⑬ rouge AUSSI sur la prod 51b741141d (pas dans les rouges acceptés du 37 : vient des hotfix d'après le 37 ?) → à vérifier sur 4c2d au gel du 39.
 - ba-05-material : déjà remplacé (429310/429410/429420, AUS) ; reste l'allumage de 3 clés (M4).
+- a3-lib (m1/a3-lib-38-1113 @f28aa348b9) : au 39 (ba-24 …e65s) ; M1.a3-lib arrêtée (incident nav n°2) → reprise par M1.a3-sql ; relectures s-lib37 (akte.js, baustellenArchiv.js) ; App.jsx rang 8. V4.
+- File du jeton App.jsx du 39 : lot j → A2-ma-19 → css m2 → T05 → D5 → design-stamm5-refus → T36 W3 → a3-lib.
+- D5 : épingle d4 6→8 OUI (banc neuf du lot ; 8 vérifiées par nom et ordre).
