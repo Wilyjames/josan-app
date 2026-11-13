@@ -37,7 +37,7 @@ Légende du « manque » : rep = reprise sur la tête du 38/39 ; mig = OUI/numé
 | D24 | lot j ; T01 hors ligne | lot j : m2/lot-j-39-1113 (s-noms37, JETON App.jsx) ; T01 : m3/t01-warteschlange-38-1113 @3023b2b2ae (FAUTE-ARBEITSUNFALL-01 GARDÉE : pas de photo ; seule la file hors ligne ajoutée) | s-noms37 ; M3.rech | lot j : jeton, 4b, nav ; T01 : 4b, nav | V1 |
 | D25 | ba-06 aup-uk/dt-01 + B3 | m3/ba06-b3-38-1113 @59dc6c7b3d | M3.rech (…oft5) | conflits réglés (unterkunft repository, BaustellenPostfach) ; 4 bis ET nav à faire | V1 |
 | D26 | anciens : s-flotte 422000/422200 = DÉJÀ REMPLACÉ (lot J 109000/109100 + 422400, en prod ; 58/58 ; reste l'ALLUMAGE geld_sicht.material par M4, a2-droits …icar) ; 429920, 429943, 428600, 404700, 421910–421960, 303000, 426100, 431200 W1 | (par item, A.mig) | renfort SQL anciens + A.mig ; W1 : M3.app37 | numéros neufs > 432910, 4b, nav ; ABANDON déclaré : 429910, 429880, 431370 | V3 |
-| D26b | branches de code | travail/chef-39/D26-TRI.md | fix-verw-2 RESTE (AV-08/16/19/20/22/23 ; le reste est au wagon 16 du 38) + banc AD-4 : M3.lnp3 (m3/fix-verw-2-reste-39-1113) ; l-audit-mix, l-revue-b, ba-01-ma-propre : porteurs à nommer | src/lib (jetons) pour l-audit-mix et l-revue-b | V4 |
+| D26b | branches de code | travail/chef-39/D26-TRI.md | fix-verw-2 RESTE (AV-08/16/19/20/22/23 ; le reste est au wagon 16 du 38) + banc AD-4 : M3.lnp3 (m3/fix-verw-2-reste-39-1113) ; l-audit-mix → s-wagons37b ; l-revue-b → s-maplan37 (après torWache) ; ba-01-ma-propre → a2-ma (après a2-ma-fix) [OUI M4 …l2e9] | src/lib (jetons) pour l-audit-mix et l-revue-b | V4 |
 | E1 | idle_in_transaction_session_timeout 60 s | 20261103180395 (VORSCHLAG S2) | M4 + chef-serveur-2 | observation staging d'abord ; hors train | V5 |
 | E2 | admin-accounts avec vérification du jeton | — | M4 | redéploiement staging puis prod ; hors train | V5 |
 | E3 | staging : août 2026 geschlossen hors KV, miroir Stammdaten | — | M4 | staging seulement | V5 |
@@ -95,3 +95,4 @@ File du jeton App.jsx du 39 (mise à jour) : lot j → A2-ma-19 → css m2 → T
 - JETON App.jsx : n°2 (A2-ma-19) rendu SANS usage (MaPlan.jsx) ; n°3 css m2 FAIT m2/d11-39-1113 @95dd62a6b1 (lot j fusionné ; 1 ligne remplacée ; 22520 ; bancs 26/26) ; n°4 → T05 ba-21 (…ve8d) à 20:23Z.
 - D9 RENDU node (ba-18 …g9kh) : 3637/3637, 0 rouge neuf (5 = base 38).
 - T10 Kaution RENDU (ba-22 …89mk) : m1/ba-22-T10-37-1113 @6d79a7e2e7, 4 bis 3857 (md5 7f5e9894), 0 rouge neuf, nav 202/202. Prêt V1.
+- M4 …l2e9 : lohn:urlaub_anteilig LAISSÉ ; AV-02 : la prod (p046) gagne, lnp3 retire AV-02 du wagon 16, ba-24 vérifie ; porteurs D26 OUI. File App.jsx : rang 9 = ba-01-ma V-18/19.
