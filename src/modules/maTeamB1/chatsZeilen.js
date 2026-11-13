@@ -178,6 +178,9 @@ export function hinweisStelle(n) {
 const STELLE_ZIEL = Object.freeze({ disposition: { tab: "plan" }, kraftstoff: { tab: "tank" }, material: { tab: "material" },
   ln: { bereich: "ln" }, verwaltung: { ansicht: "sent" }, lohn: { tab: "profil" }, brett: { team: { art: "brett" } } });
 export function hinweisZiel(n) {
+  // AUDIT2-1113 A2-ma-12 : un avis de MESSAGE (« Neue Nachricht: <Stelle> », ziel.tab « chat », notifications/ereignisse.js
+  // chatNachrichtNotifs) mène aux Chats de Team — jamais à l'écran que le NOM de la Stelle évoque (Lohn → Profil, Einsatz → Plan…).
+  if (n && n.ziel && n.ziel.tab === "chat") return { ansicht: "list" };
   const st = hinweisStelle(n);
   if (st && STELLE_ZIEL[st]) return STELLE_ZIEL[st];
   const tab = n && n.ziel && typeof n.ziel.tab === "string" ? n.ziel.tab : "";
