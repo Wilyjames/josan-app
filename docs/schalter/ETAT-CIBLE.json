@@ -642,6 +642,15 @@
   },
   {
    "quelle": "read_from",
+   "cle": "ma:meine_dokumente",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/ma-meine-dokumente.md",
+   "migration": "20261113433050_e7_k3_meine_dokumente.sql"
+  },
+  {
+   "quelle": "read_from",
    "cle": "ma:schutz_kontoart",
    "prod": null,
    "staging": null,

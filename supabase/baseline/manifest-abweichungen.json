@@ -1316,6 +1316,10 @@
     "20261113433010": [
       "koerper:app_state_ma_sitzung()",
       "koerper:rechte_setzen(p_aenderungen jsonb)"
+    ],
+    "20261113433050": [
+      "funktion:meine_dokumente()",
+      "koerper:meine_dokumente()"
     ]
   },
   "jamais": {
