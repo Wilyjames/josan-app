@@ -127,7 +127,7 @@ export function kontoSpeicher({ lokal, rpc, konto, melden = () => {} } = {}) {
           const r = await rpc("smart_konto_schreiben", { p_art: art, p_wert: neu, p_stand: stand[art] });
           stand[art] = Number(r && r.stand) || 0;
         } catch (e) {
-          if (e && e.code === "40001") continue;         // un autre appareil a écrit : relire, fusionner
+          if (e && (e.code === "PT409" || e.code === "40001")) continue;   // un autre appareil a écrit : relire, fusionner (PT409 depuis 432560, 40001 avant)
           throw e;
         }
       }
