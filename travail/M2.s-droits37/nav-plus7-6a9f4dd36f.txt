@@ -1,0 +1,7 @@
+src/__tests__/audit2-restes-r7-demodata-ohne-vite.test.js
+src/__tests__/banc-ohne-prod/build-ohne-variablen.test.js
+src/__tests__/banc-ohne-prod/hook-dist-factice.test.js
+src/__tests__/k4/duplikat-staging-skript.test.js
+src/modules/antraege/__tests__/t2a-v31-responsive-css.test.js
+src/modules/maDesign2/__tests__/mq2-gold-kontrast.test.js
+src/modules/maDesign2/__tests__/mq2-ziel-44.test.js
