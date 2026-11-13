@@ -115,7 +115,7 @@ export async function leseFehlerProfilDa() {
 export const GNADE_SCHALTER = "lesen:fehler_gnade";
 export const GNADE_MS = 3000;
 const GNADE = new Map();           // key → Uhr (oder null : wartet auf sichtbar / online)
-const NACHLESEN = new Set();       // Schlüssel, deren Gnaden-Neulesung gerade läuft
+const GNADE_NACHLESEN = new Set();       // Schlüssel, deren Gnaden-Neulesung gerade läuft
 let gnadeAn = () => false;
 const gnadeGilt = () => { try { return !!gnadeAn(); } catch { return false; } };
 /** lib/leseFehlerGnade.js setzt hier den Schalter ein (kein Importkreis über backendFlag.js → storage.js). */
@@ -139,10 +139,10 @@ function inGnade(k) {
 export async function leseFehlerGnadeWecken() {
   if (!GNADE.size || !sichtbar() || !online()) return;
   const ziel = [...GNADE.keys()];
-  for (const k of ziel) { gnadeAus(k); NACHLESEN.add(k); }
+  for (const k of ziel) { gnadeAus(k); GNADE_NACHLESEN.add(k); }
   try { await leseFehlerErneut(ziel); } catch { /* der Stand unten entscheidet */ }
   for (const k of ziel) {
-    NACHLESEN.delete(k);
+    GNADE_NACHLESEN.delete(k);
     if (!FEHLER.has(k)) continue;              // neu gelesen : vorbei, kein Band
     if (profilFehlt()) VOR_PROFIL.add(k); else insBand(k);
   }
@@ -161,7 +161,7 @@ export function leseFehlerMelden(key, e) {
   lesungGefallenMerken();
   const neu = !FEHLER.has(k);
   FEHLER.set(k, { key: k, am: Date.now(), status: Number(e && e.status) || 0, roh: String((e && e.message) || e || "") });
-  if (online() && !VON_UNS_IM_BAND.has(k)) { if (profilFehlt()) VOR_PROFIL.add(k); else if (gnadeGilt() && !NACHLESEN.has(k) && leseFehlerVoruebergehend(e)) inGnade(k); else insBand(k); }   // HOTFIX 10.11 : vor dem Profil gemerkt, nicht gemeldet · TRAIN 37 (lesen:fehler_gnade) : vorübergehend → einmal neu lesen, erst dann das Band
+  if (online() && !VON_UNS_IM_BAND.has(k)) { if (profilFehlt()) VOR_PROFIL.add(k); else if (gnadeGilt() && !GNADE_NACHLESEN.has(k) && leseFehlerVoruebergehend(e)) inGnade(k); else insBand(k); }   // HOTFIX 10.11 : vor dem Profil gemerkt, nicht gemeldet · TRAIN 37 (lesen:fehler_gnade) : vorübergehend → einmal neu lesen, erst dann das Band
   if (neu) melden();
 }
 
@@ -213,6 +213,6 @@ export async function leseFehlerErneut(keys, danach) {
 export function _leseFehlerVergessen() {
   for (const k of [...NACHLESEN.keys()]) nachlesenVergessen(k);   // HOTFIX 13.11
   for (const k of VON_UNS_IM_BAND) { try { quelleWiederDa(k); } catch { /* */ } }
-  for (const k of [...GNADE.keys()]) gnadeAus(k); NACHLESEN.clear();
+  for (const k of [...GNADE.keys()]) gnadeAus(k); GNADE_NACHLESEN.clear();
   VON_UNS_IM_BAND.clear(); VOR_PROFIL.clear(); FEHLER.clear(); melden();
 }
