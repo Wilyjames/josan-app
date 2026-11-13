@@ -27,10 +27,19 @@ audit_kette (431110) et pruefer_zugang (431120) refusent DELETE pour tout rôle.
   ③ chaîne cohérente après la reprise, la reprise nomme la sauvegarde, les événements suivants s'enchaînent ; ④ retouche d'un événement remis (reprise) et d'un événement d'après (inhalt) trouvées ;
   ⑤ deuxième restauration : chaîne cohérente ; ⑥ audit_kette_reprise_inhalt : anon et authenticated → 42501 (appel réel) ; ⑦ AUS et chaîne vide : aucune reprise.
 - Voisins (64 lecteurs grep de audit_kette, pruefer_zugang, wiederherstellung_*, tabellen_klassen, sicherung_tabellen, manifeste + t25-1112 + t38-1112 + feld-merge-klassen-104000) : 67 fichiers, 883/883, tentatives sortantes : 0. **feld-merge-klassen vert.**
-- 4 bis sous le piège v2 (@497c453ffc) : voir le RENDU.
+- **Merge simple de la prod 36** (ee18deeb2c) : 74e4937d46. Manifeste = côté ee18 + blocs T38 (431100/431110/431120) + 432340, rien d'autre ; vergleich 0 écart.
+- **4 bis sous le piège v2** (@497c453ffc), sur la tête fusionnée, sans navigateur : 647 fichiers, 7473/7477 verts, tentatives sortantes : 0. 4 rouges :
+
+| banc | rouge sans mes commits ? (ee18 + base T38) | ee18deeb2c (prod 36) | a5949920d9 (prod 35) |
+|---|---|---|---|
+| audit-knopf-ohne-grund (4 boutons) | oui | rouge (déclaré) | rouge |
+| wortlaut-532 ⑪ smart_konto_schreiben | oui | rouge (déclaré) | rouge |
+| lauf4/liens ⑦ (13) et ⑧ (2) | **oui, mêmes nombres** | vert | vert |
+
+  liens ⑦ ⑧ viennent de la base T38 (a/chef-uniques-t38r16-36-1112 : R9 dans rechnungRepository.js, rechnungLnPflicht.js, App.jsx) : le registre LIENS et le Drehbuch sont en retard sur ce code. Ils se refont par la chaîne du train (kette.sh / gate-sweep), que je ne lance pas (fichiers drehbuch interdits). Sur la base seule @1f509ab365 : rouges aussi (10 et 1).
 
 ## Essai PG16 (16.15, local, socket Unix seul, aucune écoute réseau)
-Base : décor officiel (scripts/lib/migrations-bootstrap.mjs) + 924 migrations de la branche sauf 432340 + seed. UNE adaptation, dans l'essai seulement :
+Base : décor officiel (scripts/lib/migrations-bootstrap.mjs) + 930 migrations de la tête fusionnée sauf 432340 (dernière : 20261112432110) + seed. (Premier essai, avant merge : 924 migrations, mêmes résultats.) UNE adaptation, dans l'essai seulement :
 20261105090100 utilise `alter column … set expression` (PG17) → remplacé dans la copie locale par drop + add de la colonne générée. Rien dans le dépôt.
 Dans `begin … rollback` : 432340 posée ×2 (rejouable) ; monde inventé (db:pflichten EIN, 2 événements, 1 accès, photo, puis 1 événement + 1 accès) ; restauration ×2 :
 - restauration 1 et 2 : passent (reprise_seq 5 puis 6) ; event_log revenu à la photo ; pruefer_zugang : 2 (l'accès d'après survit) ;
@@ -41,4 +50,4 @@ md5(prosrc) AVANT (corps 431310) : wiederherstellung_tabellen(uuid,boolean) 9a52
 md5(prosrc) APRÈS 432340 : wiederherstellung_tabellen(uuid,boolean) 280afad8dab8d176e6715b388cfbd98c.
 
 ## POINT D'ARRÊT
-Livré pour relecture (M2.chef-serveur-2) et VERDICT. Prochain pas : merger la tête de prod (ee18deeb2c, 36) quand chef-37 le demande, puis rejouer.
+Livré pour relecture (M2.chef-serveur-2), relecture A.mig et VERDICT. Prod 36 déjà fusionnée. Reste ouvert hors de moi : liens ⑦ ⑧ (chaîne du train).
