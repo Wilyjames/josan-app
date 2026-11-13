@@ -8163,9 +8163,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lnDossierRepository.list, src/modules/ln/dossierRepository.js:120)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lnDossierRepository.list, src/modules/ln/dossierRepository.js:136)",
    "tor": "lnDossierRepository.list",
-   "torOrt": "src/modules/ln/dossierRepository.js:120",
+   "torOrt": "src/modules/ln/dossierRepository.js:136",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -8187,6 +8187,40 @@
     "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
    },
    "text": "Le Master appelle la porte de lecture « lnDossierRepository.list » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
+  },
+  {
+   "id": "2026-12-02|master|lesung|lnDossierRepository.monatSperre#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T23:50",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lnDossierRepository.monatSperre, src/modules/ln/dossierRepository.js:138)",
+   "tor": "lnDossierRepository.monatSperre",
+   "torOrt": "src/modules/ln/dossierRepository.js:138",
+   "lesung": true,
+   "eingabe": {
+    "lesung": []
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:lnDossierRepository.monatSperre"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
+   },
+   "text": "Le Master appelle la porte de lecture « lnDossierRepository.monatSperre » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
   },
   {
    "id": "2026-12-02|master|lesung|lnManagementRepository.list#kontrolle",
@@ -9544,9 +9578,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#rechnungRepository.list, src/modules/ln/rechnungRepository.js:174)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#rechnungRepository.list, src/modules/ln/rechnungRepository.js:175)",
    "tor": "rechnungRepository.list",
-   "torOrt": "src/modules/ln/rechnungRepository.js:174",
+   "torOrt": "src/modules/ln/rechnungRepository.js:175",
    "lesung": true,
    "eingabe": {
     "lesung": []

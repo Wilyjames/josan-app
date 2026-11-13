@@ -1,7 +1,7 @@
 // ============================================================
 //  n°439 — LA TAILLE ET LA POLICE OBÉISSENT À CELUI QUI LIT.
 //
-//  ORDRE DE WILFRID (12.09.2026) : « on doit pouvoir agrandir et baisser la
+//  ORDRE DE PROPRIETAIRE (12.09.2026) : « on doit pouvoir agrandir et baisser la
 //  taille à volonté de la police, et changer également la police d'écriture,
 //  à volonté. »
 //
@@ -178,7 +178,7 @@ describe("n°439 — ce qui est posé sur le document, et ce qui est gardé", ()
     //
     //  ① « où est la pastille qui permet la bascule vers un autre profil ? »
     //  Elle était là, à côté d'Abmelden. Je l'ai redessinée en carte dorée
-    //  pleine largeur ; Wilfrid a tranché : « remets comme c'était, c'était
+    //  pleine largeur ; Proprietaire a tranché : « remets comme c'était, c'était
     //  beau ; ça doit être juste 3 lignes, pas 4 ». Ce qui la rendait
     //  introuvable n'était pas sa forme, c'était la QUATRIÈME rangée.
     //
@@ -218,7 +218,7 @@ describe("n°439 — ce qui est posé sur le document, et ce qui est gardé", ()
 
   it("⑪ le réglage d'affichage reste sur l'appareil, il ne descend chez personne", () => {
     // ============================================================
-    //  12.09.2026, ordre de Wilfrid : « la sélection de la taille ou de la
+    //  12.09.2026, ordre de Proprietaire : « la sélection de la taille ou de la
     //  fonte ne doit agir que sur la session locale et pas influencer tout le
     //  monde qui se connecte… chacun doit être libre de sélectionner la fonte
     //  ou la taille pour sa propre session ».
@@ -237,7 +237,7 @@ describe("n°439 — ce qui est posé sur le document, et ce qui est gardé", ()
     };
     try {
       // ① Rien de l'affichage ne part dans le partage. 12.09.2026, second
-      //   ordre de Wilfrid : « la langue se change aussi localement » — elle a
+      //   ordre de Proprietaire : « la langue se change aussi localement » — elle a
       //   rejoint l'appareil, et le partage ne garde plus que le standard.
       const geteilt = ohneAnzeige({ lang: "fr", theme: "dunkel", fsProzent: 160, schrift: "elegant", fs: "gross",
         standard: { schrift: "zeitung" } });
@@ -317,7 +317,7 @@ describe("n°439 — ce qui est posé sur le document, et ce qui est gardé", ()
 
   it("⑭ le standard de l'administrateur s'impose à qui n'a rien choisi", () => {
     // ============================================================
-    //  12.09.2026, ordre de Wilfrid : « mais l'admin, de son profil, peut
+    //  12.09.2026, ordre de Proprietaire : « mais l'admin, de son profil, peut
     //  setzen la fonte standard qui s'impose à tout le monde, ainsi que la
     //  taille standard qui s'impose à tout le monde, dans ses réglages. »
     //

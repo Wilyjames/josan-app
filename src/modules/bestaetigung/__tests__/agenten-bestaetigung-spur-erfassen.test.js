@@ -33,7 +33,7 @@ const TAG = "13.07-19.07.26";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);                    // backend kv sur MEM — le chemin de la recette
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Einsatzleitung" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Einsatzleitung" });
 });
 
 describe("SPUR · bestaetigung.erfassen — la saisie d'un retour laisse sa ligne", () => {

@@ -1,7 +1,7 @@
 // ============================================================
 //  n°440 — LE MITARBEITER ÉCRIT À UNE ABTEILUNG, ET ELLE LUI RÉPOND.
 //
-//  ORDRES DE WILFRID (12.09.2026), dans l'ordre où ils sont tombés :
+//  ORDRES DE PROPRIETAIRE (12.09.2026), dans l'ordre où ils sont tombés :
 //   ① « le chat des Mitarbeiter doit pouvoir être modernisé et écrire à toutes
 //     les Abteilungen, et il doit avoir un écran de réception au niveau de la
 //     Disposition » ;
@@ -168,7 +168,7 @@ describe("n°440 ④ — l'archive : classer sans perdre", () => {
   //
   //  Wortlaut n°203 : « une conversation ancienne s'archive et se retrouve ;
   //  elle se rouvre d'elle-même quand QUELQU'UN y réécrit ». Le mot de
-  //  Wilfrid ne distingue pas les deux bouts, et l'ordre ③ du même jour les
+  //  Proprietaire ne distingue pas les deux bouts, et l'ordre ③ du même jour les
   //  met expressément sur le même pied (« et vice versa »).
   //
   //  Le test d'au-dessus garde l'homme. Celui-ci garde LE BUREAU : la

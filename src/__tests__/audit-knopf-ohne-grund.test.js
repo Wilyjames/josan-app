@@ -1,7 +1,7 @@
 // ============================================================
 //  AUDIT · UN BOUTON QUI REFUSE DOIT DIRE POURQUOI
 //
-//  ORDRE DE WILFRID, 11.09.2026, 18 h : « tu dois ajouter les motifs ».
+//  ORDRE DE PROPRIETAIRE, 11.09.2026, 18 h : « tu dois ajouter les motifs ».
 //  Aucun bouton ne s'enlève. C'est la doctrine de la maison, déjà écrite
 //  dans son propre code (UnbestaetigtBoard.jsx, l.377) :
 //

@@ -1,5 +1,5 @@
 // RESPONSIVE de l'app MA RÉELLE — condition d'acceptation de tout lot design
-// (ordre de Wilfrid, relayé par A). Lance `vite` en développement (le compte de
+// (ordre de Proprietaire, relayé par A). Lance `vite` en développement (le compte de
 // recette `?dev=ma` et les données démo locales n'existent qu'ici : aucune base,
 // aucun réseau), ouvre chacun des 7 onglets du Mitarbeiter à 15 tailles et mesure :
 //   1. aucun défilement horizontal de la page ;

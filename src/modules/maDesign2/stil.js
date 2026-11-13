@@ -119,7 +119,7 @@ html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGol
 .maapp:has(.mx-side) .mx-q-plan .mx-sd-links.mx-q-links button svg{width:calc(var(--sp-3) + var(--sp-1) / 2);height:calc(var(--sp-3) + var(--sp-1) / 2)}
 /* « Route » est un lien (a.mx-mini) : l'encre du bouton, jamais le bleu du navigateur (dk-plan.png). */
 .maapp a.mx-mini{color:var(--tinte);text-decoration:none}
-/* 2c (Wilfrid en prod 09.11) : la semaine vide reste une semaine — résumé court en tête, puis les 7 jours « frei ». */
+/* 2c (Proprietaire en prod 09.11) : la semaine vide reste une semaine — résumé court en tête, puis les 7 jours « frei ». */
 .maapp .mx-q-leerwoche .mx-pl-days{margin-top:var(--sp-1)}
 .maapp .mx-q-leer{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;padding:var(--sp-3) var(--sp-4)}
 .maapp .mx-q-leer .mx-tic{flex:none}
@@ -221,7 +221,7 @@ html[data-theme="dark"] .maapp .mx-q-plan .mx-q-verf{color:var(--auf-akzent)}
    (« FM », « FN ») se chevauchaient, la 2e lettre cachée sous l'avatar suivant. Elles s'alignent sans se recouvrir ;
    les numéros de la palette (2, 14, 17) gardent le chevauchement de l'image. */
 .maapp .mx-avs:has(.mx-av[data-buchst]) .mx-av:not(:first-child){margin-left:calc(var(--sp-1) / 2)}
-/* 10.11 HOTFIX (capture de Wilfrid, téléphone, panneau d'une Schicht passée) :
+/* 10.11 HOTFIX (capture de Proprietaire, téléphone, panneau d'une Schicht passée) :
    ① « Nach der Schicht › Zeiten erfassen » : von / bis tombaient à la largeur de leur icône (deux pilules vides) à côté de
       « speichern ». Deux colonnes égales pour von et bis, « speichern » en dessous sur toute la largeur ;
    ② la rangée « Problem … melden / Kann nicht — Einsatzleitung informieren / Notfall » : au téléphone, trois boutons côte à
@@ -231,7 +231,7 @@ html[data-theme="dark"] .maapp .mx-q-plan .mx-q-verf{color:var(--auf-akzent)}
 .maapp .mx-sd-r[data-anker="mitarbeiter-ist-zeit"]>button{grid-column:1 / -1;width:100%;justify-content:center;min-height:var(--mx-ziel)}
 .maapp:not(:has(.mx-side)) .mx-sd-links.mx-q-links{flex-direction:column}
 .maapp:not(:has(.mx-side)) .mx-sd-links.mx-q-links button{flex:none;width:100%;justify-content:flex-start;gap:var(--sp-2);padding:var(--sp-2) var(--sp-3)}
-/* 10.11 (capture de Wilfrid, téléphone, « Nach der Schicht ») : « hochladen » et « digital erfasst ✓ » écrasaient le mot
+/* 10.11 (capture de Proprietaire, téléphone, « Nach der Schicht ») : « hochladen » et « digital erfasst ✓ » écrasaient le mot
    « Leistungsnachweis » (coupé en « Leistungsnachw »). Au téléphone le libellé prend sa ligne entière, les boutons passent
    dessous, à parts égales et à la hauteur d'un doigt. La rangée Ist-Zeit peut aussi passer à la ligne (pastille + bouton). */
 .maapp [data-testid="mc-ln-ist"]>.mx-sd-r{flex-wrap:wrap}

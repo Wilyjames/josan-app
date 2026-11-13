@@ -31,7 +31,7 @@ import { packWeek, emptyBlock, weekEinsaetze } from "../../lib/woche.js";
 const { planungRepository, wochenLesen, FLAG_KEY } = P;
 const TAG = "26.10-01.11.26";
 const KEIN_NETZ = { message: "TypeError: Failed to fetch", details: "", hint: "", code: "" };
-function woche(name = "Daniel Hebinger") {
+function woche(name = "Dorian Hellmann") {
   const b = emptyBlock();
   b.titles[0] = "Musterstrecke";
   b.days[0] = { ...b.days[0], uhrzeit: "07:00 - 15:00", kunde: "DB Netz" };
@@ -59,7 +59,7 @@ describe("K1-OFFLINE G35 · Kaltstart ohne Netz: der Plan kommt vom Gerät", () 
     faux.antworten.plan_woche_lesen = { __error: KEIN_NETZ };
     const w = await planungRepository.readWeek(TAG, { basis: false });
     expect(w, "die Woche des Geräts").toBeTruthy();
-    expect(weekEinsaetze(w).map((e) => e.name)).toContain("Daniel Hebinger");
+    expect(weekEinsaetze(w).map((e) => e.name)).toContain("Dorian Hellmann");
     expect(faux.aufrufe.filter((x) => x.nom === "plan_woche_schreiben"), "Lesen schreibt nie").toHaveLength(0);
   });
 

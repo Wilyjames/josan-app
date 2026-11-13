@@ -43,9 +43,9 @@ import { ABSCHLUSS_KEY } from "../../abschluss/repository.js";
 const BUERO_ABSCHLUSS_KEY = "state:bueroabschluss";
 const GLOBAL_QUELLE = readFileSync(new URL("../global.js", import.meta.url), "utf8");
 
-const VERROU = { "2026-07": { gesperrt: true, wer: "Wilfrid", grund: null,
+const VERROU = { "2026-07": { gesperrt: true, wer: "Proprietaire", grund: null,
   ts: "2026-08-01T08:00:00.000Z" } };
-const VERROU_BUERO = { "2026-07": { status: "geschlossen", wer: "Wilfrid" } };
+const VERROU_BUERO = { "2026-07": { status: "geschlossen", wer: "Proprietaire" } };
 
 /** L'entreprise la veille du geste : un mois clos, et la MATIÈRE de ce mois. */
 async function remplir() {
@@ -69,14 +69,14 @@ afterEach(() => { setGlobalDemo(false); });
 describe("⒜ DOCTRINE DE LA SORTIE D'USINE — une clôture est une SAISIE, elle part", () => {
   it("le Werksreset emporte le mois clôturé, du chantier ET du bureau", async () => {
     expect(await sGet(ABSCHLUSS_KEY, null), "le verrou est là la veille").toEqual(VERROU);
-    await werksReset("Wilfrid", "master");
+    await werksReset("Proprietaire", "master");
     expect(await sGet(ABSCHLUSS_KEY, null), "plus aucun mois clos").toEqual({});
     expect(await sGet(BUERO_ABSCHLUSS_KEY, null),
       "entrée 143 : le Nachweis du bureau suit la même loi, séparément").toEqual({});
   });
 
   it("…parce que la MATIÈRE du mois part avec : un verrou survivant fermerait un mois vide", async () => {
-    await werksReset("Wilfrid", "master");
+    await werksReset("Proprietaire", "master");
     expect(await sGet("state:wa", null), "les semaines saisies partent").toEqual({});
     expect(await sGet("state:buero", null), "les heures de bureau saisies partent").toEqual([]);
     // Et la règle de partage tient son autre moitié : le RÉGLAGE reste.
@@ -88,7 +88,7 @@ describe("⒜ DOCTRINE DE LA SORTIE D'USINE — une clôture est une SAISIE, ell
     expect(ZUSATZ_BACKUP_KEYS, "la sauvegarde l'emporte…").toContain(ABSCHLUSS_KEY);
     expect(ZUSATZ_BACKUP_KEYS).toContain(BUERO_ABSCHLUSS_KEY);
     const photo = await sammleBackup();
-    await werksReset("Wilfrid", "master");
+    await werksReset("Proprietaire", "master");
     expect(await sGet(ABSCHLUSS_KEY, null)).toEqual({});
     await backupWiederherstellen(photo, { rolle: "master" });
     expect(await sGet(ABSCHLUSS_KEY, null), "…et la rend au mois près").toEqual(VERROU);
@@ -98,7 +98,7 @@ describe("⒜ DOCTRINE DE LA SORTIE D'USINE — une clôture est une SAISIE, ell
 
 describe("⒝ DOCTRINE DU BOUTON « TABLEAUX » — il ne touche à aucun mois, il le garde", () => {
   it("un mois clos survit au vidage des tableaux, intact, octet pour octet", async () => {
-    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Wilfrid", grund: "recette du 03.09" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Proprietaire", grund: "recette du 03.09" });
     expect(await sGet(ABSCHLUSS_KEY, null), "le verrou du chantier survit").toEqual(VERROU);
     expect(await sGet(BUERO_ABSCHLUSS_KEY, null), "celui du bureau aussi").toEqual(VERROU_BUERO);
   });
@@ -109,10 +109,10 @@ describe("⒝ DOCTRINE DU BOUTON « TABLEAUX » — il ne touche à aucun mois, 
   });
 
   it("la RAISON, mesurée : le vidage des tableaux ne rouvre jamais un mois clos en douce", async () => {
-    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Wilfrid", grund: "recette du 03.09" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Proprietaire", grund: "recette du 03.09" });
     const v = await sGet(ABSCHLUSS_KEY, null);
     expect(v["2026-07"].gesperrt, "le mois est encore fermé après le geste").toBe(true);
-    expect(v["2026-07"].wer, "et il porte toujours le nom de qui l'a fermé").toBe("Wilfrid");
+    expect(v["2026-07"].wer, "et il porte toujours le nom de qui l'a fermé").toBe("Proprietaire");
   });
 });
 

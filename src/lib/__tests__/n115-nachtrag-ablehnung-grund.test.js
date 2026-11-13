@@ -18,7 +18,7 @@
 //  Une valeur sans PRODUCTEUR : le pendant exact des « valeurs sans
 //  consommateur » que ce test final trouve partout ailleurs.
 //
-//  Décision du 09.08 (Wilfrid) : « un refus exige son motif ».
+//  Décision du 09.08 (Proprietaire) : « un refus exige son motif ».
 //
 //  Et la leçon du S-098, jouée deux heures plus tôt : la règle vit dans la
 //  COMMANDE, pas dans le formulaire. Un garde-fou que l'écran est seul à

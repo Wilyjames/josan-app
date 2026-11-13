@@ -92,7 +92,7 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
         if (!abweichungGrund) return;
       }
     }
-    // 04.09.2026, DÉCISION DE LA SESSION (sur la règle 1 de Wilfrid) : une
+    // 04.09.2026, DÉCISION DE LA SESSION (sur la règle 1 de Proprietaire) : une
     // décision non destructrice mais IMPORTANTE, prise d'un seul clic avec son
     // motif, reçoit aussi la question « es-tu sûr ? ». Sans le mot
     // « irréversible » : le radar reproposera. L'objet et le motif tapé sont
@@ -142,7 +142,7 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
                   <span className="grow" />
                   <span className={"kf-chip " + (v.prioritaet === "hoch" ? "rot" : "grau")}>{tt(meta.label)}</span>
                 </div>
-                {/* 06.09.2026 (03 h 05) · WILFRID — « il faut retravailler les textes ».
+                {/* 06.09.2026 (03 h 05) · PROPRIETAIRE — « il faut retravailler les textes ».
                     La carte disait tout dans UNE phrase grise en italique. Les FAITS
                     (Baustelle, Menge, depuis quand, chez qui) se lisent maintenant en
                     grille — étiquette petite, valeur forte — et la phrase du radar

@@ -17,7 +17,7 @@ const NOW = new Date("2026-07-18T10:00:00");
 const inTagen = (t) => new Date(NOW.getTime() + t * 86400000).toISOString();
 
 describe("statuts / sources / priorité", () => {
-  // 04.09.2026 (20 h 00), WILFRID : « ça doit être pareil quand une Aufgabe est
+  // 04.09.2026 (20 h 00), PROPRIETAIRE : « ça doit être pareil quand une Aufgabe est
   // donnée : le même cycle de suivi » — `unzureichend` rejoint le catalogue,
   // entre « erledigt » (la Rückmeldung du porteur) et « geprueft » (la clôture
   // par celui qui a donné la tâche). C'est le seul état neuf, et il se place
@@ -161,7 +161,7 @@ describe("ueberwachung — tâches assignées", () => {
 });
 
 describe("ziele", () => {
-  // 04.09.2026 (19 h 55), WILFRID : « celui chez qui c'est fixé doit pouvoir
+  // 04.09.2026 (19 h 55), PROPRIETAIRE : « celui chez qui c'est fixé doit pouvoir
   // faire une Rückmeldung … ensuite celui qui a fixé le Ziel doit pouvoir
   // prüfen et complètement abschließen, ou dire que c'est insuffisant ». Deux
   // états neufs entre l'ouverture et le verdict, dans l'ordre où ils se vivent.

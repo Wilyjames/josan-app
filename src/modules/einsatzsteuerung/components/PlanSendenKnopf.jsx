@@ -1,5 +1,5 @@
 // ============================================================
-//  24.10.2026 · ORDRE DE WILFRID, deuxième forme (capture à l'appui) —
+//  24.10.2026 · ORDRE DE PROPRIETAIRE, deuxième forme (capture à l'appui) —
 //  LA LIGNE « PLAN SENDEN » DU PLANUNGSASSISTENT, APRÈS ZWILLING.
 //
 //  « Ce n'est pas là-bas que tu dois mettre ce bouton... ça surcharge et
@@ -38,7 +38,7 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
   const darf = !!drole && darfSchreiben("plan", drole, (data && data.stammdaten && data.stammdaten.schreibrechte) || null);
   const lage = useMemo(() => planSendenLage({ week, waState, stammdaten: data && data.stammdaten }),
     [week, waState, data]);
-  //  URGENCE KW44, second temps (ordre de Wilfrid, 24.10 au soir) : la garde
+  //  URGENCE KW44, second temps (ordre de Proprietaire, 24.10 au soir) : la garde
   //  lisait `mitFiche`. Si AUCUN eingeplanter n'avait de fiche, la ligne
   //  entière disparaissait — et avec elle la seule phrase qui dit que ces
   //  hommes ne recevront rien. Elle lit donc `alle` : il y a des eingeplante,

@@ -152,7 +152,7 @@ describe("② l'index ILLISIBLE se dit — un depot ne s'annonce reussi que si s
 //  05.09.2026 · S77 — CE DESCRIBE SE RESSERRE, IL NE SE DESARME PAS.
 //
 //  Il mesurait sa loi (« l'index perd sa ligne quand le binaire part ») sur
-//  une PHOTO DE CHANTIER. Or la decision de Wilfrid du 05.09 (16 h) sur S77
+//  une PHOTO DE CHANTIER. Or la decision de Proprietaire du 05.09 (16 h) sur S77
 //  — « les pieces d'un chantier supprime passent `archiviert` au
 //  Datencenter » — retire justement la photo de la liste des choses qu'une
 //  cascade detruit : le tableau d'impact du scenario ecrit « 8 pieces

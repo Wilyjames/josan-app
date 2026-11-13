@@ -2,7 +2,7 @@
 // ============================================================
 //  MeineZiele — L'ÉCRAN OÙ UNE ABTEILUNG LIT LES ZIELE QU'ON LUI A FIXÉS.
 //
-//  04.09.2026, 16 h 35 · WILFRID : « les Ziele fixés doivent être REÇUS par
+//  04.09.2026, 16 h 35 · PROPRIETAIRE : « les Ziele fixés doivent être REÇUS par
 //  les différentes Abteilungen ».
 //
 //  CE QUI MANQUAIT, ET IL MANQUAIT ENTIÈREMENT. Le Teamleiter pose un Ziel
@@ -25,7 +25,7 @@
 //  pointe sur cette même vue (`ZIEL_VIEW`, notifications/ereignisse.js).
 //
 //  UN SEUL GESTE D'ÉCRITURE, ET C'EST UNE DÉCISION — 04.09.2026, 19 h 55 ·
-//  WILFRID : « quand le Tagesziel est fixé, celui chez qui c'est fixé doit
+//  PROPRIETAIRE : « quand le Tagesziel est fixé, celui chez qui c'est fixé doit
 //  pouvoir faire une Rückmeldung comme quoi le Ziel est erledigt ; ensuite
 //  celui qui a fixé le Ziel doit pouvoir prüfen et complètement abschließen,
 //  ou dire que c'est insuffisant, avec les choses à compléter ».

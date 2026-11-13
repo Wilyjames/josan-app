@@ -1,7 +1,7 @@
 // ============================================================
 //  09.11.2026 · LN-OPTIMIERUNG — DIE SIEBEN VORSCHLÄGE AUS DEM REJEU DER 117 NACHWEISE 2026.
 //
-//  Coordinateur A (Branche a/lohn-optimierung-0911). Wilfrid hat am 09.11.2026 abends entschieden (« Die Schalter ») ;
+//  Coordinateur A (Branche a/lohn-optimierung-0911). Proprietaire hat am 09.11.2026 abends entschieden (« Die Schalter ») ;
 //  jede Regel steht hier hinter EINER benannten Konstante (der Vorschlag von A als Standard) — eine Konstante
 //  auf `false` (bzw. 0) = die heutige Rechnung, sonst nichts umzuschreiben.
 //
@@ -28,7 +28,7 @@
 //                                Schicht vom Vorabend nicht. (SZ bleibt anteilig am Sonntag.)
 //   ⑥ WERKSTUDENT_OHNE_ZULAGEN — Q6 : Werkstudent ohne Zuschläge und ohne VMA ; die Vertragsart
 //                                « werkstudent_80_mz » (Feld `mitZulagen`) schaltet sie wieder ein.
-//   ⑦ VMA_AUSSENDIENST_EUR     — Q7 : 8 € (Wilfrid ; `sd.vmaAussendienstEur`) je Tag mit Code 999, als Außendienst markiert
+//   ⑦ VMA_AUSSENDIENST_EUR     — Q7 : 8 € (Proprietaire ; `sd.vmaAussendienstEur`) je Tag mit Code 999, als Außendienst markiert
 //                                (`e.aussendienst === true` oder `sd.aussendienst[maId]` = Liste « YYYY-MM-DD »
 //                                bzw. « immer ») ; statt des Baustellen-VMA — nie doppelt, auch unter 8 h. 0 = aus.
 //
@@ -40,7 +40,7 @@ import { lnTag, lnAbgleichGilt, lnOptAb, LN_OPT_AB } from "./lnAbgleich.js"; imp
 export const LN_OPTIMIERUNG_AB = LN_OPT_AB;
 
 // ---------- Die Schalter ----------
-//  09.11.2026 (abends) · ANTWORTEN WILFRIDS AUF DAS QCM : ① A + je Mitarbeiter einstellbar ; ② A ; ③ B (die Pause der
+//  09.11.2026 (abends) · ANTWORTEN PROPRIETAIRES AUF DAS QCM : ① A + je Mitarbeiter einstellbar ; ② A ; ③ B (die Pause der
 //  App bleibt — PAUSE_AUS_SCHICHTMODELL aus, der Code bleibt) ; ④ B (NZ 23–06 ohne Deckel — NZ_MAX_6H aus) ; ⑤ A ;
 //  ⑥ Werkstudent A ; ⑦ VMA Außendienst 8 € (nicht 25), global einstellbar (`sd.vmaAussendienstEur`).
 export const AZK_STANDARD_VORTRAGEN = true;
@@ -70,7 +70,7 @@ export function lnOptGilt(sd, feld, datum) {
 
 // ---------- ① AZK ----------
 export const AZK_MODI = Object.freeze(["vortragen", "auszahlen"]);
-/** Der AZK-Modus EINES Mitarbeiters (Wilfrid, 09.11.2026 : « réglable par Mitarbeiter, défaut vortragen ») :
+/** Der AZK-Modus EINES Mitarbeiters (Proprietaire, 09.11.2026 : « réglable par Mitarbeiter, défaut vortragen ») :
  *  `sd.azkModus[maId]` (der Schirm Lohn › AZK schreibt dort), sonst `ma.azkModus` ; "" = Standard. */
 export function azkModusVon(sd, ma) {
   const karte = sd && sd.azkModus && typeof sd.azkModus === "object" ? sd.azkModus : null;
@@ -260,7 +260,7 @@ export function vmaAussendienstSumme(zeilen, nurGezahlt = false) {
   return rund2(zeilen.reduce((s, z) => s + (z && z.vma && (!nurGezahlt || z.vmaZahlt) ? +z.vma : 0), 0));
 }
 
-// ---------- ⑦b Der Außendienst-Knopf (Wilfrid, Korrektur 09.11.2026) ----------
+// ---------- ⑦b Der Außendienst-Knopf (Proprietaire, Korrektur 09.11.2026) ----------
 //  « un BOUTON pour marquer un jour Außendienst » : der Knopf in der Tageszeile des Nachweises (Baustelle UND Büro)
 //  schreibt `sd.aussendienst[maId]` (Liste « YYYY-MM-DD »). AUSSENDIENST_MARKIERUNG = false : keine Markierung zählt
 //  mehr (der VMA Außendienst fällt weg, die Tage rechnen wie bisher).

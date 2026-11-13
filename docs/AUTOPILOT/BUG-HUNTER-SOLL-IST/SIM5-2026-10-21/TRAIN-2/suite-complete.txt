@@ -19,7 +19,7 @@ Conteneur : cloud, proxy non sélectif — d'où la serrure (règle 9015f749d).
      « I2 · W7 — la liste des fonctions est atteignable, sans un droit de plus >
        elle est montée DANS les Stammdaten — donc vue par les profils qui ont déjà la vue `stamm` »
      Cause : la clause figeait les porteurs de `stamm` à [chefin, master, teamleiter, verwaltung],
-     avant le droit DONNÉ par Wilfrid (22.10 23 h 25, « le einsatzleiter doit pouvoir voir les
+     avant le droit DONNÉ par Proprietaire (22.10 23 h 25, « le einsatzleiter doit pouvoir voir les
      stammdaten », roles.js e225035cc, porté par ce train). Prémisse périmée, pas un défaut.
      Correctif cc61e6dc6 : deux lignes remplacées 1:1 (fichier à 332 lignes), liste attendue
      = [chefin, einsatzleiter, master, teamleiter, verwaltung], source citée sur la ligne ;
@@ -47,7 +47,7 @@ Conteneur : cloud, proxy non sélectif — d'où la serrure (règle 9015f749d).
 5. BANC LAUF 4 : compris dans la suite (src/__tests__/lauf4/), 0 rouge.
 
 6. MANIFESTE DES MIGRATIONS (depuis la pose 9fc703d83)
-   staging    : rien (20261022130000 déjà jouée par le terminal de Wilfrid, journal « STAGING PRÊT »)
+   staging    : rien (20261022130000 déjà jouée par le terminal de Proprietaire, journal « STAGING PRÊT »)
    production : supabase/migrations/20261022130000_cpu_2210_plan_woche_schreiben_schneller.sql, seule.
    Aucune function.
 

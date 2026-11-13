@@ -108,7 +108,9 @@ describe("Parcours 086 · Materialwirtschaft : la Lage ne dit pas « nicht gemes
   it("F1 · la Lage, après le passage au Datencenter, ne dit plus « nicht gemessen »", async () => {
     await geh("/lage", 5000);
     const t = await text();
-    expect(t).toContain("Hier siehst du, was heute ist");
+    // 13.11.2026 (OUI M1, …ykwm) : TÉMOIN que la Lage est montée — sa phrase de tête, l'une OU l'autre branche de Lage.jsx (l.358-364) : le banc lit
+    // l'HORLOGE RÉELLE et le monde de banc a des Schichten certains jours. Le fait F1 reste prouvé par la ligne suivante, inchangée.
+    expect(t, "la Lage s'affiche avec sa phrase du jour").toMatch(/Hier siehst du, was heute ist|Heute arbeite[tn] \d+ (Person|Leute) auf \d+ Baustellen?\./);
     expect(t, "Lage : dokument_auffaelligkeit reste « nicht gemessen »").not.toContain(UNGEMESSEN);
   }, 60000);
 

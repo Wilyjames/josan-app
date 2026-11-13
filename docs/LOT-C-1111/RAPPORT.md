@@ -118,7 +118,7 @@ Livrée (tête d'alors 379f768585) : `src/lib/elementSid.js`, fusion par `sid` d
 | P067-3 / H10 | REFUSÉE alors (`postfachUngelesen` non exporté) — reprise : `usePostfachUngelesen` |
 | P087-F6 | REFUSÉE — NotificationBell n'a pas de prop `wochen`, `hinweisMitBaustelle` n'existe pas |
 | Verfügbarkeit par id | REFUSÉE — `setVerf` écrit la carte entière ; un nouveau chemin d'écriture est une décision |
-| F25 | POUR WILFRID — unifier le compteur du menu sur « décidable » cacherait un chiffre à un profil lecteur |
+| F25 | POUR PROPRIETAIRE — unifier le compteur du menu sur « décidable » cacherait un chiffre à un profil lecteur |
 | F16 | REFUSÉE — sélecteurs d'écran non précisés ; `.edp-del` a déjà 44 px sous 820 px ; la maison borne par contexte |
 | P002-2 | hors périmètre (maDesign2) |
 
@@ -129,7 +129,7 @@ Livrée (tête d'alors 379f768585) : `src/lib/elementSid.js`, fusion par `sid` d
 - `src/modules/smart/startTag.js:110-133` (`dispoErledigen`) : lire le paramètre `handeln` que l'App passe (P071-3).
 - `src/modules/ma-design/Plan.jsx:159` : même règle de compte que l'App (P008-1).
 
-## 4. Décisions pour Wilfrid
+## 4. Décisions pour Proprietaire
 - F1 (paie) : App.jsx:16438 devrait passer `ausgleichFuer` — change un montant affiché ; non fait.
 - P011-3 : libellé « Leute bestätigt ».
 - P005-02 : la cloche Krank sonne maintenant chez tous ceux que la règle nomme ; l'Einsatzleiter reçoit la cloche « sonstige / Gespräch » mais `siehtAltAntrag` ne lui montre pas ces demandes.

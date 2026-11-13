@@ -1,7 +1,7 @@
 // ============================================================
 //  LE GARDE DE LA SESSION — il compte, il avertit, il déconnecte.
 //
-//  07.10.2026, Wilfrid : « il faut aussi que lorsque quelqu'un ouvre une
+//  07.10.2026, Proprietaire : « il faut aussi que lorsque quelqu'un ouvre une
 //  session et est inactif pendant 25 min, la session se déconnecte
 //  automatiquement ».
 //
@@ -32,7 +32,7 @@ import {
 } from "../lib/sitzungsablauf.js";
 import { praesenzGeste } from "./sitzungsPraesenz.js";
 import { abmeldeGrundSetzen } from "../lib/abmeldeGrund.js";   // E5 · G30 : le push reste au téléphone après une fermeture pour inactivité
-import { STEMPEL_TAKT_MS, startNachStempel, stempelLesen, stempelLoeschen, stempelSchreiben } from "../lib/sitzungsStempel.js";   // G31 Wilfrid 09.11
+import { STEMPEL_TAKT_MS, startNachStempel, stempelLesen, stempelLoeschen, stempelSchreiben } from "../lib/sitzungsStempel.js";   // G31 Proprietaire 09.11
 
 //  G31 : le magasin et le compte, lus sans importer `storage.js` (le banc monte ce
 //  composant sans DOM). `window.storage.kontoId()` est la source unique de l'identité.

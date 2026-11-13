@@ -22,7 +22,7 @@
   ],
   "offen": [
     {
-      "quoi": "PRIORITE DE LA MELDUNG TUV A 2 MOIS — le scenario et un banc voisin ne disent pas la meme chose. NE PAS TRANCHER SANS WILFRID.",
+      "quoi": "PRIORITE DE LA MELDUNG TUV A 2 MOIS — le scenario et un banc voisin ne disent pas la meme chose. NE PAS TRANCHER SANS PROPRIETAIRE.",
       "chiffres": "FuhrparkWaechter.jsx l.48 emet prioritaet = abgelaufen||stufe<=7 ? 'kritisch' : stufe<=30 ? 'hoch' : 'normal' — donc 'normal' a l'etage 60 jours (la 1ere Meldung, 2 mois avant). PRIO_RANG = {kritisch:0, wichtig:1, info:2} ; prioNorm ne traduit que 'hoch' -> 'wichtig' (n°344) ; 'normal' tombe donc au rang 9, DERRIERE 'info', et istOffen('normal') = false : la cloche vit en Infos, jamais en « Zu erledigen », et ne bouge pas le badge. S73 exige l'inverse, deux fois : terrain « cloche wichtig vers dispo:fuhrpark », tableau d'impact « TUV wichtig au-dessus d'equipage info », signature d'echec « l'info de l'equipage passe devant le wichtig du TUV ». MAIS le banc voisin src/modules/notifications/__tests__/n344-das-wort-hoch-trug-keine-pflicht.test.js cas ④ prend pour exemple canonique du mot 'normal' une cloche intitulee EXACTEMENT « TUV-Termin planen » et exige qu'elle RESTE en Infos. Les deux ne peuvent pas etre vrais. Question a trancher : la 1ere relance TUV (J-60) est-elle un DEVOIR (wichtig, entre en « Zu erledigen », badge) ou une INFO (normal, dort en Infos) ? Un mot a changer dans FuhrparkWaechter.jsx l.48 suffit dans un sens ; dans l'autre, c'est le tableau de S73 qui se corrige. Non touche : je ne desarme pas un banc voisin et je ne tranche pas une regle de fond.",
       "wo": "src/modules/fuhrpark/components/FuhrparkWaechter.jsx l.48 · src/modules/notifications/logic.js l.18/40 · src/modules/notifications/__tests__/n344-... ④ · SZENARIEN-100-TERRAIN.md S73 (ligne « Notifications (prioritees) »)"
     },
@@ -33,7 +33,7 @@
     },
     {
       "quoi": "LE COMPTE MITARBEITER TEMOIN EST ORPHELIN depuis le reset du 04.09 — constat de la 1ere vague, non reparable par du code.",
-      "chiffres": "p-rolle-mitarbeiter@josan-test.invalid ouvre l'app sur « Kein Mitarbeiter-Datensatz — Dieses Konto ist mit keinem Mitarbeiter verknupft. » L'ecran EXISTE et dit vrai (ce n'est pas un ecran manquant) ; c'est le lien compte->fiche qui manque. Tant qu'il manque, tout le cote Daniel de S73 (PushOptIn, snooze vu par le porteur, miroir 2 appareils) reste hors de portee. A semer : une fiche P-KETTE-* liee a ce compte.",
+      "chiffres": "p-rolle-mitarbeiter@josan-test.invalid ouvre l'app sur « Kein Mitarbeiter-Datensatz — Dieses Konto ist mit keinem Mitarbeiter verknupft. » L'ecran EXISTE et dit vrai (ce n'est pas un ecran manquant) ; c'est le lien compte->fiche qui manque. Tant qu'il manque, tout le cote Dorian de S73 (PushOptIn, snooze vu par le porteur, miroir 2 appareils) reste hors de portee. A semer : une fiche P-KETTE-* liee a ce compte.",
       "wo": "environnement (Stammdaten / acces), pas src/"
     }
   ],

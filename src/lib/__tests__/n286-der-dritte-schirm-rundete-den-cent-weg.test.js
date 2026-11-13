@@ -10,9 +10,9 @@
 //    ① Kosten & Erlöse ▸ carte : ⬇ 250,49 € · ⬆ 88,00 € · GEWINN 162,49 €
 //       (1 MIT ERLÖS · 250,49 € ERLÖS DER PERIODE) ;
 //    ② Baustellen-Postfach ▸ RECHNUNG : « 🧾 P-N286-C · MANUELL ERFASST ·
-//       2026-08-20 · 250,49 € · BEZAHLT · wilfried_r@yahoo.fr » ;
+//       2026-08-20 · 250,49 € · BEZAHLT · ma-4@example.invalid » ;
 //    ③ LN ▸ Rechnungen ▸ ZUGEORDNET (1) : « P-TEST17-STORNO · NR. P-N286-C ·
-//       250 € · manuell erfasst · nicht im Register · wilfried_r@yahoo.fr ».
+//       250 € · manuell erfasst · nicht im Register · ma-4@example.invalid ».
 //
 //  Sur cet écran-là, la chaîne « 250,49 » n'existait NULLE PART : 0 occurrence.
 //  Deux fenêtres montraient 250,49 €, la troisième 250 €.
@@ -79,7 +79,7 @@ import { rechnungAbgleich, zugeordnetListe } from "../../modules/ln/rechnung.js"
 const TAG = "17.08-23.08.26";
 const BAUSTELLE = "P-TEST17-STORNO";
 const NR = "P-N286-C";
-const AKTEUR = "wilfried_r@yahoo.fr";
+const AKTEUR = "ma-4@example.invalid";
 const TAG_ISO = "2026-08-20";
 /** Le montant SAISI en production, celui dont l'écran a mangé les centimes. */
 const BETRAG = 250.49;

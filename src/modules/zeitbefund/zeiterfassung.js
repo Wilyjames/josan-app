@@ -737,8 +737,8 @@ export async function imLauf(fn, { setLaeuft = () => {}, sage = () => {} } = {})
  *  ou "" quand il n'y en a pas. Rien n'est refusé ici : l'écran demande, la
  *  personne confirme ou corrige (la saisie reste dans la ligne).
  *   · P092-2 : plus de IST_PLAUSIBEL_MAX_MINUTEN (seuil provisoire, décision
- *     de Wilfrid) — la porte exige alors `langBestaetigt` ;
- *   · TRANCHÉ (P062, délégation de Wilfrid du 10.11) : une Ist qui passe
+ *     de Proprietaire) — la porte exige alors `langBestaetigt` ;
+ *   · TRANCHÉ (P062, délégation de Proprietaire du 10.11) : une Ist qui passe
  *     minuit alors que la Schicht du plan ne le fait pas (15:00 → 07:00 pour
  *     07:00–15:00) se fait confirmer — Beginn et Ende sont souvent inversés. */
 export function istRueckfrage(plan, von, bis) {

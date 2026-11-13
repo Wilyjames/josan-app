@@ -1,6 +1,6 @@
 // ============================================================
 //  10.11.2026 · MIETMATERIAL — le Bereich « Mietmaterial » du module Material.
-//  Wilfrid : « un matériel qu'on a loué […] doit être remis là où on a loué
+//  Proprietaire : « un matériel qu'on a loué […] doit être remis là où on a loué
 //  […] le prix, les costings, le temps d'utilisation […] la Buchhaltung du
 //  matériel et le suivi du retour ».
 //

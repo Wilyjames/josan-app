@@ -189,7 +189,7 @@ describe("Bloc 2 — la Bestätigung écrit le Verlauf central", () => {
   });
 
   it("zurücknehmen (Dispo) : l'annulation est tracée avec le rôle Dispo", async () => {
-    setVerlaufAkteur({ name: "Wilfrid", rolle: "einsatzleiter" });
+    setVerlaufAkteur({ name: "Proprietaire", rolle: "einsatzleiter" });
     const w = mkDemoWeek();
     const e = weekEinsaetze(w).find((x) => x.name === "Dorian Hellmann");
     await bestaetigungRepository.antwort({ tag: w.tag, name: e.name, schichtKey: sKey(e),

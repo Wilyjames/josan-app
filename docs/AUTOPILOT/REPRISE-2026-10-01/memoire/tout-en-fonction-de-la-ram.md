@@ -1,18 +1,18 @@
 ---
 name: tout-en-fonction-de-la-ram
-description: "ORDRE de Wilfrid du 24.09 (15 h) : « communique aux autres fenêtres que tout doit se faire en fonction de la RAM » — la mémoire commande le rythme ; créneaux entre deux tours pour suites et bascules, un seul porteur (Gate Sweep) jusqu'aux 469"
+description: "ORDRE de Proprietaire du 24.09 (15 h) : « communique aux autres fenêtres que tout doit se faire en fonction de la RAM » — la mémoire commande le rythme ; créneaux entre deux tours pour suites et bascules, un seul porteur (Gate Sweep) jusqu'aux 469"
 metadata:
   type: feedback
 ---
 
-**Ordre de Wilfrid, 24.09.2026 vers 15 h, transmis mot pour mot par la fenêtre
+**Ordre de Proprietaire, 24.09.2026 vers 15 h, transmis mot pour mot par la fenêtre
 Dokumentation : « communique aux autres fenêtres que tout doit se faire en
 fonction de la RAM ».** Machine : 7 384 Mo au total ; ce jour-là 856 Mo libres
 avec 7 Chrome (135 Mo) et 9 node (587 Mo). Une suite de 21 000 tests en
 parallèle d'un tour de navigateur a fait sauter 22 ancres master sur « écran
 INDÉCIS après 313 s » (tour 10 de la Seitenabdeckung).
 
-**La règle jusqu'aux 469 PASS (accord de Wilfrid « ok »), posée par la
+**La règle jusqu'aux 469 PASS (accord de Proprietaire « ok »), posée par la
 Seitenabdeckung et acceptée par Gate Sweep et moi :**
 1. UN SEUL porteur des bascules deux mondes : la fenêtre Gate Sweep ; les
    autres lui donnent leurs commits.
@@ -28,7 +28,7 @@ Seitenabdeckung et acceptée par Gate Sweep et moi :**
    pas l'app : un rouge obtenu ainsi ne vaut rien tant qu'il n'est pas rejoué
    au calme.
 
-**Why :** le 23.09 au soir la porte mémoire avait été LEVÉE par Wilfrid
+**Why :** le 23.09 au soir la porte mémoire avait été LEVÉE par Proprietaire
 (« laisse la mémoire, lance comme ça ») ; le 24.09 à 15 h il la REPOSE, plus
 stricte, parce que la campagne 469 en souffrait. La consigne la plus récente
 prime : celle-ci.

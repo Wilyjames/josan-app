@@ -31,7 +31,7 @@ import {
 import { zuzustellen, zugestelltSetzen, reaktionUmschalten, reaktionGlocke, reaktionGlockeId, meineReaktionen, meinSchluessel } from "./modern.js";
 
 /** 06.11 · Teil 4.4 — die Glocke einer Reaktion (« Reaktion von <Name>: 👍 »).
- *  Entscheidung Wilfrid (06.11) : AN, und sie geht wie jede Glocke auch als Push
+ *  Entscheidung Proprietaire (06.11) : AN, und sie geht wie jede Glocke auch als Push
  *  (die bestehende Kette ; ohne Push ginge es nur mit einer Änderung am Server).
  *  EINE Zeile je (Nachricht, Reagierender) ; nur an den Autor ; nie an mich selbst ;
  *  zurückgenommen, wenn ich keine Reaktion mehr auf der Nachricht habe. */
@@ -205,7 +205,7 @@ const _nachrichtenRoh = {
     const alt = await lies();
     // 06.11 (relecture P2C, mn10) : nur der Empfänger oder der Geber hakt ab.
     const m = alt.find((x) => x && x.id === id);
-    if (!m || !wer || !(istVon(m, wer) || [...(m.toIds || []), ...(m.to || [])].map((x) => String(x).toLowerCase()).some((x) => kennungen(wer).includes(x)))) {
+    if (!m || !wer || !(istVon(m, wer) || [m.toIds || [], m.to || []].flat().map((x) => String(x).toLowerCase()).some((x) => kennungen(wer).includes(x)))) {
       return { gesetzt: false, liste: alt };
     }
     const zus = await schreiben(alt, aufgabeErledigtSetzen(alt, id), wer);
@@ -245,7 +245,7 @@ const _nachrichtenRoh = {
 // dispo_nachricht_* (Absender = auth.uid(), Vermerke nur für sich) schreiben. Kein
 // neues Recht : lesen und schreiben bleiben bei schreiben.nachrichten (die Disposition).
 // Die frühere Regel « ne change aucun droit d'accès » ist hier aufgehoben — Entscheid der
-// Koordination (06.11, von Wilfrid übertragen) : das direkte Schreiben zurückzunehmen ist
+// Koordination (06.11, von Proprietaire übertragen) : das direkte Schreiben zurückzunehmen ist
 // eine Sicherheitskorrektur ; das MA-Lesen war in der Prod (S1 EIN) schon zu, 150400 macht
 // es nur strukturell.
 // Die File (sSeriell) bleibt : eine Geste nach der anderen.

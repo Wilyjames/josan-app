@@ -474,7 +474,7 @@ AssertionError: le bulletin se VOIT: expected 'function LohnView({data,lohn,setL
 +     <div className="plan-toolbar no-print"><input className="inp search" value={q}
 +       placeholder={tt("Mitarbeiter suchen …")} onChange={e=>{setQ(e.target.value);setSel(s=>sichtbareWahl(mas,e.target.value,s));}}/></div>
 +     <Sec n="⇧" t="LOHNABRECHNUNG HOCHLADEN" sub="PDF oder Foto (max. ~2,5 MB). Der Mitarbeiter sieht sie sofort in seinem Profil.">
-+       {/* 04.09.2026 (17 h 20), Wilfrid : « LOHNABRECHNUNG HOCHLADEN : la date
++       {/* 04.09.2026 (17 h 20), Proprietaire : « LOHNABRECHNUNG HOCHLADEN : la date
 +           n'entre pas dans le cadre. » Le champ Monat vivait dans une colonne de
 +           grille de 150 px, SANS étiquette : « MM.JJJJ » plus l'icône native du
 +           calendrier n'y tenaient pas, et le cinquième enfant (le ✕ qui apparaît
@@ -535,7 +535,7 @@ AssertionError: le bulletin se VOIT: expected 'function LohnView({data,lohn,setL
 +   useEffect(()=>{if(satzZiel&&satzZiel.name)setQ(satzZiel.name);
 +   },[satzZiel&&satzZiel.t]);
 +   const[zOffen,setZOffen]=useState(null); // maId de l'éditeur ouvert
-+   // DÉCISION 08.08.2026 (Wilfrid) : « ceci est dependant du mitarbeiter..il
++   // DÉCISION 08.08.2026 (Proprietaire) : « ceci est dependant du mitarbeiter..il
 +   // ya pas de cas general ». Le Zusatz par Mitarbeiter existait, mais il
 +   // vivait derrière un « ± » que personne ne trouvait, sous un tableau
 +   // global présenté comme LA règle. Il s'ouvre désormais pour tout le monde
@@ -1045,7 +1045,7 @@ AssertionError: le bulletin se VOIT aussi chez l'homme: expected 'const down=asy
 +           </div>))}
 +     </Sec>
 +     {/* ============================================================
-+         24.09.2026, ordre de Wilfrid : « la barre d en haut doit etre enlevee,
++         24.09.2026, ordre de Proprietaire : « la barre d en haut doit etre enlevee,
 +         ou on einstellen la police etc., et tous ces Einstellungen doivent
 +         aller dans le profil ».
 +
@@ -1191,7 +1191,7 @@ AssertionError: LohnView monte DateiVorschau: expected 'function LohnView({data,
 +     <div className="plan-toolbar no-print"><input className="inp search" value={q}
 +       placeholder={tt("Mitarbeiter suchen …")} onChange={e=>{setQ(e.target.value);setSel(s=>sichtbareWahl(mas,e.target.value,s));}}/></div>
 +     <Sec n="⇧" t="LOHNABRECHNUNG HOCHLADEN" sub="PDF oder Foto (max. ~2,5 MB). Der Mitarbeiter sieht sie sofort in seinem Profil.">
-+       {/* 04.09.2026 (17 h 20), Wilfrid : « LOHNABRECHNUNG HOCHLADEN : la date
++       {/* 04.09.2026 (17 h 20), Proprietaire : « LOHNABRECHNUNG HOCHLADEN : la date
 +           n'entre pas dans le cadre. » Le champ Monat vivait dans une colonne de
 +           grille de 150 px, SANS étiquette : « MM.JJJJ » plus l'icône native du
 +           calendrier n'y tenaient pas, et le cinquième enfant (le ✕ qui apparaît
@@ -1252,7 +1252,7 @@ AssertionError: LohnView monte DateiVorschau: expected 'function LohnView({data,
 +   useEffect(()=>{if(satzZiel&&satzZiel.name)setQ(satzZiel.name);
 +   },[satzZiel&&satzZiel.t]);
 +   const[zOffen,setZOffen]=useState(null); // maId de l'éditeur ouvert
-+   // DÉCISION 08.08.2026 (Wilfrid) : « ceci est dependant du mitarbeiter..il
++   // DÉCISION 08.08.2026 (Proprietaire) : « ceci est dependant du mitarbeiter..il
 +   // ya pas de cas general ». Le Zusatz par Mitarbeiter existait, mais il
 +   // vivait derrière un « ± » que personne ne trouvait, sous un tableau
 +   // global présenté comme LA règle. Il s'ouvre désormais pour tout le monde

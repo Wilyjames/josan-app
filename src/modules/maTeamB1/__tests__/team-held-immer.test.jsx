@@ -1,4 +1,4 @@
-// 09.11.2026 · FIX-TEAM · ORDRE DE WILFRID (A 00:17Z / 00:31Z) — la carte verte du haut de Team, TOUJOURS :
+// 09.11.2026 · FIX-TEAM · ORDRE DE PROPRIETAIRE (A 00:17Z / 00:31Z) — la carte verte du haut de Team, TOUJOURS :
 //  ① sans Einsatz aujourd'hui : « Heute kein Einsatz », le prochain Einsatz (« Nächster Einsatz: Mi., 11.11. · 07:00 · BS-014 ») ou « Kein Einsatz geplant »,
 //     le bouton « Chat Disposition », pas de « Ich bin da » ; ② le pied toujours là : offene Punkte, sinon Anträge en attente, sinon « Keine offenen Punkte » ;
 //  ③ le bandeau Benachrichtigungen vient SOUS la carte ; ④ useTeamMaHeld ne rend plus jamais null.

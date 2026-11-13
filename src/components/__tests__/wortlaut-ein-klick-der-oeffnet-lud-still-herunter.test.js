@@ -1,10 +1,10 @@
 // ============================================================
-//  23.10.2026 · Wortlaut de Wilfrid — UN CLIC QUI DIT « OUVRIR » TÉLÉCHARGEAIT
+//  23.10.2026 · Wortlaut de Proprietaire — UN CLIC QUI DIT « OUVRIR » TÉLÉCHARGEAIT
 //  EN SILENCE.
 //
 //  « tout ce qui est upload dans l app doit pouvoir etre visible
 //  etreouvrable..lorsquon clik dessus..par la dispo ou par le mitarbeiter »
-//  (Wilfrid, 23.10.2026).
+//  (Proprietaire, 23.10.2026).
 //
 //  ------------------------------------------------------------
 //  CE QUI ÉTAIT MESURÉ. `DateiVorschau` existe depuis longtemps et onze
@@ -30,7 +30,7 @@
 //  `downloadDataUrl` de CE geste-là a disparu. Et le geste lui-même est JOUÉ,
 //  avec un vrai magasin — pas lu.
 //
-//  LES DEUX CÔTÉS, PARCE QUE WILFRID LES NOMME. Les quatorze premiers se
+//  LES DEUX CÔTÉS, PARCE QUE PROPRIETAIRE LES NOMME. Les quatorze premiers se
 //  répartissent en onze clics de la Dispo et trois de l'homme ; les deux
 //  derniers (le bulletin de paie) sont un de chaque côté. Un fichier ouvrable
 //  pour la Dispo et pas pour le Mitarbeiter ne satisfait pas la demande.

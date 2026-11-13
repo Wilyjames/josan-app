@@ -37,7 +37,7 @@
 //  Sémantique STRICTEMENT celle que le module s'était déjà donnée : `clean`
 //  des deux côtés, rien de plus. Ni casse, ni accents, ni surnom — élargir la
 //  reconnaissance au-delà de la convention existante inventerait une règle
-//  métier, et le métier appartient à Wilfrid.
+//  métier, et le métier appartient à Proprietaire.
 //
 //  CE QUE CE BANC PROUVE, ET COMMENT :
 //   · ÉTAGE UNIT   — la règle par sa surface exportée, et le ROUGE-AVANT
@@ -132,7 +132,7 @@ describe("n°319 · UNIT — une seule réponse à « est-ce le même homme ? »
     // Ce que la convention du module dit déjà : les espaces ne comptent pas.
     expect(gleicherName("Dorian  Hellmann", "Dorian Hellmann")).toBe(true);
     expect(gleicherName("\tDorian Hellmann\n", "Dorian Hellmann")).toBe(true);
-    // n°345 (Wortlaut 169, décision de Wilfrid du 26.08, Q15 branche a) :
+    // n°345 (Wortlaut 169, décision de Proprietaire du 26.08, Q15 branche a) :
     // le métier A tranché — la casse ne sépare plus. Ni surnom ni autre
     // homme, toujours pas.
     expect(gleicherName("dorian hellmann", "Dorian Hellmann"), "169 : même homme").toBe(true);

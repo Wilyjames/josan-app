@@ -1,5 +1,5 @@
 // ============================================================
-//  R34 · W2 — ordre de Wilfrid 28.10 : le Wochenplan n'est verrouillé QUE par
+//  R34 · W2 — ordre de Proprietaire 28.10 : le Wochenplan n'est verrouillé QUE par
 //  la clôture du Lohnmonat BAUSTELLE. Un mois BÜRO clos ne ferme que la paie
 //  du bureau. Constat Staging : seul BÜRO Oktober clos, et tout octobre
 //  verrouillé au plan.

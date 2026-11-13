@@ -74,8 +74,8 @@ describe("⑤ der Leitstand : neuer Reiter, nichts entfernt", () => {
   const q = fs.readFileSync(path.resolve(process.cwd(), "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx"), "utf8");
   it("Reiter « Ausgabe · Rückgabe » und Block der Mitarbeiter", () => {
     expect(q).toContain('data-anker="kraftstoff.reiter-ausgabe-rueckgabe"');
-    expect(q).toContain("<KraftstoffAusgabeRueckgabe");   // HOTFIX bureau ③ (Wilfrid 11.11) : Tag / Woche / Monat, vue du module
-    expect(q).toContain("<KraftstoffMaEingang");   // HOTFIX bureau ② (Wilfrid 11.11) : le bloc des Mitarbeiter est le panneau défilant Tag / KW / Monat du module
+    expect(q).toContain("<KraftstoffAusgabeRueckgabe");   // HOTFIX bureau ③ (Proprietaire 11.11) : Tag / Woche / Monat, vue du module
+    expect(q).toContain("<KraftstoffMaEingang");   // HOTFIX bureau ② (Proprietaire 11.11) : le bloc des Mitarbeiter est le panneau défilant Tag / KW / Monat du module
   });
   it("die alten Reiter bleiben, Standard « anfragen »", () => {
     for (const r of ["Anfragen", "Belege & Konten", "Zuordnung", "Rückzahlungen", "Verbrauch", "Navigation", "Bericht"]) expect(q, r).toContain(`tt("${r}")`);

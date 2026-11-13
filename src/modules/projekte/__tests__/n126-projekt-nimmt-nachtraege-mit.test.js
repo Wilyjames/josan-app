@@ -44,7 +44,7 @@ beforeEach(() => {
 });
 
 describe("n°126 · un projet emporte ses avenants", () => {
-  //  G25 (Wilfrid 09.11.2026) REMPLACE ② : « Nachträge genehmigt/abgerechnet ARCHIVÉS,
+  //  G25 (Proprietaire 09.11.2026) REMPLACE ② : « Nachträge genehmigt/abgerechnet ARCHIVÉS,
   //  jamais supprimés ». Les non décidés partent toujours avec leur projet ; les
   //  décidés restent, marqués `archiviert`, et aucun écran ne les montre plus
   //  (les listes filtrent par projektId : le n°126, l'orphelin VISIBLE, reste fermé).
