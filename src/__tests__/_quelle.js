@@ -8,7 +8,7 @@ import { readFileSync, existsSync } from "node:fs";
 
 const WURZEL = new URL("../../", import.meta.url);
 /** Les écrans sortis d'App.jsx, dans l'ordre de leur sortie. */
-export const AUSGELAGERT = ["src/modules/stammdaten/StammdatenSchirm.jsx", "src/modules/dateien/SpeicherView.jsx"];
+export const AUSGELAGERT = ["src/modules/stammdaten/StammdatenSchirm.jsx", "src/modules/dateien/SpeicherView.jsx", "src/modules/statistik/MonatView.jsx"];
 
 export function quelle() {
   const teile = [readFileSync(new URL("src/legacy/App.jsx", WURZEL), "utf8")];
