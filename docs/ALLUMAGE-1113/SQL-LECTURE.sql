@@ -32,3 +32,18 @@ select count(*) as posee_429310 from supabase_migrations.schema_migrations where
 -- Q9 · garde de la fiche antraege_eigen_strikt (doit rendre true AVANT EIN)
 select position('LOT L F-L2-2' in prosrc) > 0 as garde_f_l2_2 from pg_proc
  where oid = to_regprocedure('public.app_state_ma_antraege_sicht(text, jsonb, text, text)');
+
+-- Q10 (v4) · stunden_ohne_plan_write : ce que les 4 rôles concernés écrivent au journal sur 60 jours.
+-- LIMITE : une écriture REST directe d'app_state ne passe pas forcément par event_log. Un 0 ici ne prouve donc pas l'absence d'usage.
+select rolle, domaene, aktion, count(*) as n from public.event_log
+ where am > now() - interval '60 days'
+   and rolle in ('materialwirtschaft','kraftstoff','fuhrpark','ln_manager')
+   and (domaene in ('plan','stunden','zeit','zeiterfassung','bestaetigung','durchfuehrung','anwesenheit') or aktion ilike any (array['%stunde%','%ist%','%anwes%','%bestaet%','%durchf%']))
+ group by 1,2,3 order by 4 desc limit 50;
+
+-- Q11 (v4) · plan:treffpunkt_nur_uk_kraft : qui touche le Treffpunkt, sur 60 jours (texte du journal).
+-- LIMITE : l'app ne journalise pas un geste « treffpunkt » à part ; on cherche le mot dans le payload, vorher et nachher.
+select rolle, count(*) as n from public.event_log
+ where am > now() - interval '60 days'
+   and (payload::text ilike '%treffpunkt%' or coalesce(vorher::text,'') ilike '%treffpunkt%' or coalesce(nachher::text,'') ilike '%treffpunkt%')
+ group by 1 order by 2 desc;

@@ -1,5 +1,5 @@
 {
- "stand": "M1.allumage, 13.11 — base ee18deeb2c (prod 36). Format de passation/A/outils/LOTS.json (schalter-lot.cjs) + champs klasse, fiche, migration, bancs. Valeurs live NON LUES (sql-mondes refusé à cette session). · 13.11 05:10Z : mis à jour avec RESULTATS-LECTURE-1113 (bus @532bc90bba). · v3 05:30Z : auftragsbuch_server et kein_modell en D, 6 clés ajoutées (M1 05:22Z), commandes --nur. · v3.1 05:27Z : 216 et 219 DÉJÀ (Q7).",
+ "stand": "M1.allumage, 13.11 — base ee18deeb2c (prod 36). Format de passation/A/outils/LOTS.json (schalter-lot.cjs) + champs klasse, fiche, migration, bancs. Valeurs live NON LUES (sql-mondes refusé à cette session). · 13.11 05:10Z : mis à jour avec RESULTATS-LECTURE-1113 (bus @532bc90bba). · v3 05:30Z : auftragsbuch_server et kein_modell en D, 6 clés ajoutées (M1 05:22Z), commandes --nur. · v3.1 05:27Z : 216 et 219 DÉJÀ (Q7). · v4 05:40Z : 197 et 198 en D (M1 05:31Z).",
  "regel_beweis": "beweis_sql rend 1 ligne, 1 colonne « wert » (texte) ; ∅ = clé absente. OK si wert = *_erwartet, sinon STOP.",
  "bancs_lancement": "env -u CHROME_PATH -u VITE_SUPABASE_URL -u VITE_SUPABASE_ANON_KEY -u VITE_SUPABASE_KEY -u VITE_SUPABASE_URL_STAGING -u VITE_SUPABASE_KEY_STAGING -u VITE_SUPABASE_URL_PRODUKTION -u VITE_SUPABASE_KEY_PRODUKTION <lanceur-piège v2 @497c453ffc> node node_modules/vitest/vitest.mjs run <bancs>",
  "apres": "err24.mjs staging 0.3 après 15 min ; retour : zurueck_sql de chaque clé, dans l ordre inverse",
@@ -1559,43 +1559,6 @@
    "konten_betroffen": "qm, teamleiter, statistiker : « übernehmen » ; lohn : « LO setzen » (le serveur refusait déjà l écriture)"
   },
   {
-   "nr": 197,
-   "schluessel": "plan:treffpunkt_nur_uk_kraft",
-   "ein_sql": "update public.app_config set value = value || jsonb_build_object('plan:treffpunkt_nur_uk_kraft','an') where key = 'read_from';",
-   "zurueck_sql": "update public.app_config set value = value - 'plan:treffpunkt_nur_uk_kraft' where key = 'read_from';",
-   "beweis_sql": "select coalesce((select value ->> 'plan:treffpunkt_nur_uk_kraft' from public.app_config where key = 'read_from'), '∅') as wert",
-   "beweis_vorher_erwartet": "∅",
-   "beweis_nachher_erwartet": "an",
-   "klasse": "C",
-   "fiche": "docs/schalter/plan-treffpunkt-nur-uk-kraft.md",
-   "sonde_fiche": false,
-   "migration": null,
-   "bancs": [
-    "src/__tests__/hotfix-flotte-1111/treffpunkt-schalter.test.js"
-   ],
-   "konten_betroffen": "Einsatzleitung, Teamleiter, autres planificateurs : modifier le Treffpunkt (reste master, chefin, unterkunft, kraftstoff)"
-  },
-  {
-   "nr": 198,
-   "schluessel": "stunden_ohne_plan_write",
-   "ein_sql": "update public.app_config set value = value || jsonb_build_object('stunden_ohne_plan_write','ein') where key = 'read_from';",
-   "zurueck_sql": "update public.app_config set value = value - 'stunden_ohne_plan_write' where key = 'read_from';",
-   "beweis_sql": "select coalesce((select value ->> 'stunden_ohne_plan_write' from public.app_config where key = 'read_from'), '∅') as wert",
-   "beweis_vorher_erwartet": "∅",
-   "beweis_nachher_erwartet": "ein",
-   "klasse": "C",
-   "fiche": "docs/schalter/lot-l-sicherheit.md",
-   "sonde_fiche": true,
-   "migration": "20261111111950_lot_l_stunden_schreiben_nicht_mit_plan_write_allein.sql",
-   "bancs": [
-    "src/__tests__/fautes-serveur-1112/comptage-lecture-seule-pglite.test.js",
-    "src/__tests__/fautes-serveur-1112/p082-material-schreibt-keine-stunden-ein-pglite.test.js",
-    "src/__tests__/lot-l-sicherheit/l14-stunden-nicht-mit-plan-write-pglite.test.js",
-    "src/__tests__/lot-l-sicherheit/l14b-stunden-1950-ohne-1960-pglite.test.js"
-   ],
-   "konten_betroffen": "porteurs de plan.write sans plan.anlegen : écrire les heures (ist, wa, conf, conf2, durchfuehrung, anwesen)"
-  },
-  {
    "nr": 199,
    "schluessel": "dispoprofile_fremd_fest",
    "ein_sql": "update public.app_config set value = value || jsonb_build_object('dispoprofile_fremd_fest','ein') where key = 'read_from';",
@@ -1880,6 +1843,14 @@
   {
    "schluessel": "verlauf:antraege_wie_bildschirm",
    "grund": "aucun code lecteur dans ee18 : la clé n existe que dans la fixture du banc 431410 (fixture-20261112418650.sql), c est-à-dire SICHT-02 (418650), revert du 36, au 37 chez M2.s-droits37."
+  },
+  {
+   "schluessel": "plan:treffpunkt_nur_uk_kraft",
+   "grund": "geste quotidien sans autre chemin (Einsatzleitung, Teamleiter : Treffpunkt du plan) — sorti par M1 05:31Z, revu au 38"
+  },
+  {
+   "schluessel": "stunden_ohne_plan_write",
+   "grund": "4 rôles (materialwirtschaft, kraftstoff, fuhrpark, ln_manager) ont plan.write sans plan.anlegen, usage réel à mesurer (Q10) — sorti par M1 05:31Z, revu au 38"
   }
  ],
  "E_bremse_schon_aktiv": [
@@ -2087,7 +2058,7 @@
   "C1": "node schalter-lot.cjs staging C1-LN-droits",
   "C2": "node schalter-lot.cjs staging C2-antraege (182 à 187 ; 219 DÉJÀ ein)",
   "C3": "node schalter-lot.cjs staging C3-vues",
-  "C4": "node schalter-lot.cjs staging C4-gestes",
+  "C4": "node schalter-lot.cjs <staging|production> C4-gestes  (= --nur 195,196,199,200,201,202 ; 197 et 198 en D)",
   "C5": "node schalter-lot.cjs staging C5-plan-ki",
   "C6": "PAS DE COMMANDE : preuve AVANT/APRÈS par mois et par employé (pseudonymisée) de M2.s-lohn04 d abord ; lohn:bestaetigt_ein_richter attend aussi le wagon É1. Ensuite : --nur 210,211,212,213, puis 209.",
   "L06": "stamm:faul (nr 137) attend la preuve de M2.nav37"
