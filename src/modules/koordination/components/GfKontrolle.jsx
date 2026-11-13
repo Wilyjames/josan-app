@@ -11,13 +11,21 @@
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { gfAbteilungsKontrolle, NICHT_GEMESSEN } from "../gfKontrolle.js";
+import { gfLeitlinienRepository, GF_LEITLINIEN_KEY } from "../gfLeitlinien.js";
+import GfLeitlinien from "./GfLeitlinien.jsx";
 
 const AMPEL_IC = { rot: "🔴", gelb: "🟡", gruen: "🟢", "": "⚪" };
 const AMPEL_KLASSE = { rot: "rot", gelb: "orange", gruen: "gruen", "": "" };
 
-export default function GfKontrolle({ zahlen, file, zusatz = {}, oeffne = () => {}, istErreichbar = () => true }) {
-  const { kacheln, gesamt, gesamtText } = gfAbteilungsKontrolle({ ...((zahlen && zahlen.kachelDaten) || {}), ...zusatz }, file);
+export default function GfKontrolle({ zahlen, file, zusatz = {}, oeffne = () => {}, istErreichbar = () => true, toast = () => {} }) {
+  // gf38 L5 : la Steuerung de la GF (Leitlinien, Schwerpunkte, Schwellen) — lue ici seulement (écran sous interrupteur).
+  const qc = useQueryClient();
+  const llQ = useQuery({ queryKey: [GF_LEITLINIEN_KEY], queryFn: () => gfLeitlinienRepository.lesen() });
+  const steuerung = llQ.data || null;
+  const speichern = async (eingabe, opt) => { const r = await gfLeitlinienRepository.speichern(eingabe, opt); qc.invalidateQueries({ queryKey: [GF_LEITLINIEN_KEY] }); return r; };
+  const { kacheln, gesamt, gesamtText } = gfAbteilungsKontrolle({ ...((zahlen && zahlen.kachelDaten) || {}), ...zusatz }, file, steuerung);
   const k = (zahlen && zahlen.kennzahlen) || {};
   const geld = (w) => (zahlen && (zahlen.geldFehler || zahlen.lohnFehlt)) || w == null ? tt(NICHT_GEMESSEN) : euro(w);
   return (
@@ -46,12 +54,14 @@ export default function GfKontrolle({ zahlen, file, zusatz = {}, oeffne = () => 
                     <span key={i} className={"gf-metrik" + (m.alarm ? " alarm" : "")}>{m.alarm ? "⚠ " : "• "}{tt(m.label)}: <b>{m.wert}</b></span>))}
                   <span className="gf-metrik">• {tt("Offene Entscheidungen")}: <b>{c.entscheidungenGelesen ? c.entscheidungenOffen : tt(NICHT_GEMESSEN)}</b></span>
                 </div>
+                {c.schwerpunkt && <span className="kf-chip">{tt("Schwerpunkt")}</span>}
                 {offen && <button type="button" className="btn ghost" onClick={() => oeffne(c.view)}>{tt("Details ansehen")}</button>}
               </div>
             );
           })}
         </div></div>
       </section>
+      <GfLeitlinien stand={steuerung} abteilungen={kacheln} speichern={speichern} toast={toast} />
     </div>
   );
 }

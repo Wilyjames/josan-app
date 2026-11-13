@@ -106,22 +106,34 @@ export const AMPEL_TEXT = Object.freeze({ rot: "handeln", gelb: "beobachten", gr
  *  unterkunft, koordination) ; `file` = la file des décisions.
  *  Rend { kacheln, gesamt } : les tuiles triées (rot d'abord) et l'Ampel
  *  globale (la pire mesurée). */
-export function gfAbteilungsKontrolle(daten = {}, file = null) {
+/** Somme des alarmes chiffrées d'une tuile (les métriques marquées ⚠). */
+export function kachelAlarme(k) {
+  return (k && Array.isArray(k.metriken) ? k.metriken : [])
+    .reduce((s, m) => s + (m && m.alarm && Number.isFinite(+m.wert) ? +m.wert : 0), 0);
+}
+
+/** `steuerung` (gf38 L5, gfLeitlinien.js) : { schwellen: {rolle: n}, schwerpunkte: [rolle] }.
+ *  Une Schwelle posée par la GF met l'Abteilung au rouge dès n alarmes ;
+ *  un Schwerpunkt passe devant à Ampel égale. Absent : la règle de L1, telle quelle. */
+export function gfAbteilungsKontrolle(daten = {}, file = null, steuerung = null) {
+  const schwellen = (steuerung && steuerung.schwellen) || {};
+  const schwerpunkte = new Set((steuerung && steuerung.schwerpunkte) || []);
   const basis = abteilungsKacheln(daten || {});
   const alle = [...basis, ...zusatzKacheln(daten || {})];
   const je = entscheidungenJeAbteilung(file);
   const kacheln = alle.map((k, i) => {
     const ent = je.get(k.rolle) || { offen: 0, rot: 0, orange: 0 };
-    const ampel = abteilungsAmpel(k, ent);
+    const grenze = schwellen[k.rolle];
+    const ampel = grenze && kachelAlarme(k) >= grenze ? "rot" : abteilungsAmpel(k, ent);
     return {
       ...k,
       ampel, ampelText: AMPEL_TEXT[ampel],
       entscheidungenOffen: ent.offen,
       entscheidungenGelesen: Array.isArray(file),
       view: GF_KONTROLLE_VIEW[k.rolle] || k.view || null,
-      reihe: i,
+      reihe: i, schwerpunkt: schwerpunkte.has(k.rolle),
     };
-  }).sort((a, b) => (AMPEL_RANG[b.ampel] - AMPEL_RANG[a.ampel]) || (a.reihe - b.reihe));
+  }).sort((a, b) => (AMPEL_RANG[b.ampel] - AMPEL_RANG[a.ampel]) || (Number(b.schwerpunkt) - Number(a.schwerpunkt)) || (a.reihe - b.reihe));
   const gesamt = kacheln.reduce((g, k) => (AMPEL_RANG[k.ampel] > AMPEL_RANG[g] ? k.ampel : g), "");
   return { kacheln, gesamt, gesamtText: AMPEL_TEXT[gesamt] };
 }
