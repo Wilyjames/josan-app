@@ -20,6 +20,6 @@ Rouge DÉCLARÉ au gel : lauf4/sceaux-morts ② (12 = 10 de la prod + 2 rueck co
 | gp-004 | d05fb50d | M2.s-lib37 |
 | gp-005 | 5e90c425 | M2.s-lib37 |
 | gp-006 | c4a1ab8c | M2.a2-droits |
-| gp-007 | 6175fae6 | M2.s-droits37 |
+| gp-007 | 6175fae6 | M2.s-droits37 — FAIT 802/802, 0 rouge (…4bac) |
 | nav-gel | cd3e277a | M2.nav37 (la première moitié) + M2.nav37b (la seconde), APRÈS le contrôle visuel |
 Rendu à M1.ba-24 : RESULTAT-gp-00X.md dans ce dossier, ou un RENDU sur le bus.
