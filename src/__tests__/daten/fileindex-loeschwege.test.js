@@ -19,6 +19,7 @@
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync, readdirSync, statSync } from "node:fs";
+import { quelle } from "../_quelle.js";
 import { join, relative } from "node:path";
 import { MEM, setDemo, sGet } from "../../lib/storage.js";
 import { saveFile, dateiEntfernen } from "../../lib/files.js";
@@ -66,7 +67,9 @@ describe("Teil 2 · kein Löschweg ohne seine Index-Zeile", () => {
   it("App.jsx : die acht Löschwege gehen durch `dateiEntfernen` (importiert aus lib/files.js)", () => {
     const app = readFileSync(join(SRC, "legacy/App.jsx"), "utf8");
     expect(app).toMatch(/import \{[^}]*\bdateiEntfernen\b[^}]*\} from "\.\.\/lib\/files\.js";/);
-    expect((app.match(/await dateiEntfernen\(/g) || []).length).toBe(8);
+    // T36 W1 (train 37) : six des huit Löschwege sont partis avec SpeicherView (modules/dateien/SpeicherView.jsx, même import
+    //  de ../../lib/files.js) ; le compte se fait sur quelle() = App.jsx PUIS les écrans sortis. Même nombre : 8.
+    expect((quelle().match(/await dateiEntfernen\(/g) || []).length).toBe(8);
   });
 
   it("Datei löschen → Binär null UND Zeile weg ; das Index stimmt", async () => {

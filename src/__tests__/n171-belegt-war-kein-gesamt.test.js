@@ -26,6 +26,7 @@
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
+import { quelle } from "./_quelle.js";
 import { MEM, setDemo } from "../lib/storage.js";
 import { saveFile, getFile } from "../lib/files.js";
 import { sGet } from "../lib/storage.js";
@@ -108,7 +109,9 @@ describe("n°171 · UNIT — l'index de la porte dit la vérité", () => {
 //  ⚠ OUTIL (n°168) : sur App.jsx, retirer les commentaires de BLOC avale du
 //  code — on ne retire donc que les commentaires de LIGNE.
 // ------------------------------------------------------------
-const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8")
+// T36 W1 (train 37) : SpeicherView (l'inventaire) est sorti d'App.jsx vers modules/dateien/SpeicherView.jsx ; APP = quelle()
+//  (App.jsx PUIS les écrans sortis). Mêmes expects.
+const APP = quelle()
   .replace(/^\s*\/\/.*$/gm, "");
 const FILES = readFileSync(new URL("../lib/files.js", import.meta.url), "utf8")
   .replace(/^\s*\/\/.*$/gm, "");

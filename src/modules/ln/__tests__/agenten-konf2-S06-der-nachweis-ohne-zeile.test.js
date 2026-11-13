@@ -162,7 +162,8 @@ describe("KONF2 · S06 ① la cause mesurée : le jour existe, l'équipe non", (
 describe("KONF2 · S06 ② l'écran qui rendait 0 ligne", () => {
   const APP = sansCommentaires(join("legacy", "App.jsx"));
   const debut = APP.indexOf("function LNView(");
-  const LNVIEW = APP.slice(debut, APP.indexOf("function SpeicherView(", debut));
+  // T36 W1 (train 37) : SpeicherView est sorti d'App.jsx ; sa 1re ligne y est devenue « import { SpeicherView } ». Même borne, même morceau.
+  const LNVIEW = APP.slice(debut, APP.indexOf("import { SpeicherView }", debut));
 
   it("le morceau lu est bien celui que le mesureur a lu (select.ln-st, table.tbl)", () => {
     expect(debut, "LNView a disparu — l'ancrage de ce banc est faux").toBeGreaterThan(0);

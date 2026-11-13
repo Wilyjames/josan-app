@@ -6,6 +6,7 @@
 // bouton « entfernen » du MA, App.jsx:21078, qui teste `bleibt`).
 // Ici : le geste de freigebenWoche CORRIGÉ (garde src/modules/ln/speicherFreigabe.js), tel que le JETON App.jsx le pose.
 import { describe, it, expect, beforeEach, vi } from "vitest";
+import { quelle } from "../_quelle.js";
 
 vi.mock("../../lib/storage.js", async (orig) => {
   const echt = await orig();
@@ -70,7 +71,7 @@ describe("A2 · Speicher freigeben (Woche) efface la pièce d'un LN d'une autre 
   });
   // JETON App.jsx : freigebenWoche et freigebenAlle passent par la garde (rouge tant que le jeton n'est pas posé).
   it("App.jsx : freigebenWoche et freigebenAlle n'effacent que lnFreigabeDateien(…).entfernen", () => {
-    const src = fs.readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+    const src = quelle();   // T36 W1 (train 37) : freigebenWoche/freigebenAlle vivent dans modules/dateien/SpeicherView.jsx ; quelle() = App.jsx PUIS les écrans sortis
     const corps = (nom) => { const i = src.indexOf(`const ${nom}=async`); return i < 0 ? "" : src.slice(i, src.indexOf("\n  const ", i + 10)); };
     for (const nom of ["freigebenWoche", "freigebenAlle"]) {
       const c = corps(nom);
