@@ -21,3 +21,8 @@ Piège v2 @497c453ffc ; « tentatives sortantes : 0 » exigé.
 | gn-02 | nav37c | 169 | 1ea67b29 |
 
 RENDU à M2.chef-37 copie M1 : nombre vert/rouge, chaque rouge rejoué seul, colonne « rouge aussi sur 89ccf69722 (prod) ? ».
+
+## 09:02Z — nouvelle tête b003a4f8818ca945cb8cf4be92757e3410f596f7
+Fusion de la prod da87c48200 (3 hotfix : leseFehler, versionsWache/neue-version, styles/refonte/assistenz.js). Build 140, rc 0.
+Les parts ne changent pas. Lancez sur b003a4f881. Si votre part tourne déjà sur 5d19e0c919, finissez-la : le chef rejoue lui-même les lecteurs des 3 fichiers du hotfix.
+gp-08-hotfix (3 bancs neufs) : chef, déjà vert sous le piège (10/10, 0 sortante).

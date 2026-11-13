@@ -1,0 +1,3 @@
+src/__tests__/hotfix-1311-maj-ouverture-hand.test.js
+src/__tests__/hotfix-1311-maj-ouverture.test.js
+src/styles/refonte/__tests__/hotfix-1311-lage-smart-karten.test.js
