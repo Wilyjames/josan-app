@@ -328,3 +328,4 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 ## Mise à jour 14:03Z — tête candidate du 37 @656f5a40ce (kette sur a0b8)
 - 39 merges à blanc refaits : AUCUN changement. A2-ma-07 @c17e36b6f5 inclus.
 - PASSATION : M1.ba-24 PASSE au compte M4 (JUMELLES-M4, ordre du propriétaire). La jumelle reprend à la fiche passation/M1-SUITE/fenetres/M1.ba-24.md.
+- 15:38Z (jumelle ba-24, compte M4) : a/train37-1113 → @43b68e8528 (revert partiel d'a2-gestes-fix, drehbuch 12-03 ; kette). 51 têtes refaites à blanc contre 43b6 : seuls t03 v2 @71c384c88f et b1 @e41b712a2a gagnent un conflit, WORTLAUT-ABDECKUNG.md (chaîne, réglé au montage par kette). Décisions 15:11Z-15:33Z : t03 banc-spielen 30→29 (a) au gel ; 432210 → 432600 après 432590 ; echtzeitKarte.js retiré de t03 (carte au gel) ; a2-gestes drehbuch (2 gestes 12-03 à id réels) DEMANDÉ à M1.a2-gestes.
