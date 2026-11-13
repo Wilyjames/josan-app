@@ -8,7 +8,7 @@ import { useMemo } from "react";
 import { tt } from "../../../i18n.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { urlaubsAnspruchStandard } from "../../../lib/vertrag.js"; import { urlaubSaisieFestAn, urlaubAnspruchStandardFest, URLAUB_NICHT_ERFASST } from "../../verwaltung/urlaubSaisieFest.js";   // « nicht erfasst » (12.11)
-import { krankAbSiebterWoche, urlaubKuerzungUnbezahlt } from "../abwesenheitHinweise.js";
+import { krankAbSiebterWoche, urlaubKuerzungUnbezahlt, urlaubKuerzungAusgeblendet } from "../abwesenheitHinweise.js";   // hotfix B5 (13.11) : lohn:urlaub_kuerzung_ausblenden
 import { urlaubUnbezahlt } from "../../abwesenheit/regeln.js";
 import { gleicherName } from "../../../lib/format.js"; import { urlaubAnspruchAnzeige } from "../../verwaltung/logic.js";   // 12.11 · B5 lit le droit comme la Verwaltung (compte, puis fiche)
 
@@ -22,6 +22,7 @@ export default function AbwesenheitHinweise({ antraege = null, sd = null, monat,
   const h = heute || heuteIso();
   const krank = useMemo(() => krankAbSiebterWoche({ antraege: antraege || [], monat, heute: h }), [antraege, monat, h]);
   const kuerzung = useMemo(() => {
+    if (urlaubKuerzungAusgeblendet()) return [];   // hotfix B5 (13.11) : AN = aucune réduction affichée (« l'app ne réduit rien ») ; AUS = comme avant
     const jahr = Number(String(monat || "").slice(0, 4));
     const out = [];
     for (const ma of (sd && sd.mitarbeiter) || []) {

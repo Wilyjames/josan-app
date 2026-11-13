@@ -22,7 +22,11 @@
 //     au compte suit après leur fusion (voir le RENDU LOS-B1).
 // ============================================================
 import { abwesenheitInKraft, urlaubUnbezahlt } from "../abwesenheit/regeln.js";
-import { gleicherName, namensSchluessel } from "../../lib/format.js";
+import { gleicherName, namensSchluessel } from "../../lib/format.js"; import { schalterAn } from "../../data/backendFlag.js";
+// 13.11.2026 · HOTFIX B5 — règle du propriétaire (11.11) : « l'app ne réduit rien ». Clé `lohn:urlaub_kuerzung_ausblenden` :
+// AUS (défaut) = la réduction au prorata ② s'affiche comme avant ; AN = le Lohn-Monat ne la montre plus. Rien n'est écrit.
+export const URLAUB_KUERZUNG_AUSBLENDEN_SCHALTER = "lohn:urlaub_kuerzung_ausblenden";
+export function urlaubKuerzungAusgeblendet() { try { return schalterAn(URLAUB_KUERZUNG_AUSBLENDEN_SCHALTER) === true; } catch { return false; } }
 
 const TAG_MS = 86400000;
 const tagMs = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || "").slice(0, 10)); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : NaN; };
