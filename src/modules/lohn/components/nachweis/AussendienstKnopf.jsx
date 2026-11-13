@@ -21,9 +21,9 @@ import { monatSperrSatz } from "../../../ln/dossierRepository.js";
 // 13.11.2026 · A3-app-T10-01 (audit métier, 3e tour) — LE MOIS CLOS. Le bouton basculait sd.aussendienst sur un
 // jour d'un mois déjà clos : le VMA du jour changeait dans le Nachweis, le Lohn-Monat, le Büro et DATEV d'un mois
 // payé. À EIN, le clic lit le Monatsabschluss du mois du JOUR ; clos — ou illisible (H3, décision b) — : refus
-// nommé, rien n'est écrit. INTERRUPTEUR AUS par défaut : read_from["lohn:aussendienst_monatssperre"] = "ein".
+// nommé, rien n'est écrit. INTERRUPTEUR AUS par défaut : read_from["lohn.aussendienst_monatssperre"] = "ein".
 // À AUS, rien n'est lu et le geste est celui d'ee18. Fiche : docs/schalter/lohn-aussendienst-monatssperre.md.
-export const AUSSENDIENST_MONATSSPERRE_SCHALTER = "lohn:aussendienst_monatssperre";
+export const AUSSENDIENST_MONATSSPERRE_SCHALTER = "lohn.aussendienst_monatssperre";
 export function aussendienstMonatssperreAn(karte = readFromKarte()) {
   return !!karte && karte[AUSSENDIENST_MONATSSPERRE_SCHALTER] === "ein";
 }
