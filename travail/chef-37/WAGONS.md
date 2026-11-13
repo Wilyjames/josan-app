@@ -27,7 +27,12 @@ Aide : t34-a (pré-vol et pglite). Migrations : FILE-37 à demander à A.mig qua
 | M1 ba-19 arbeitsunfall v2 | m1/ba-19-arbeitsunfall-v2-1113 @e7e28274da | …l8vg, vérif M1 …9228 | — | 418460, 418640 → numéros neufs A.mig (…ahq3) | reçu ; OUI M1 après numéros + nav37 (48) |
 | M1 ba-20 T48 v2 | m1/ba-20-t48-v2-1113 @4231a7dce1 | — | — | 418470 → numéro neuf (…ahq3) | attendu |
 | M1 ba-20 G20 | m1/ba-15-g20-1112 @1c22425b7f | — | — | 418630 → numéro neuf (…ahq3) | attendu |
-| M1 ba-12 T04 | m1/ba-12-t04-t37-1112 @fd11a8f7d1 | — | — | 418410 → numéro neuf (…ahq3) | attendu |
+| M1 ba-12 T04 v2 | m1/ba-12-t04-t37-1112 @fd11a8f7d1 | — | — | 418410 → numéro neuf (…ahq3) | EN ATTENTE : 3 gestes neufs = chaîne Gate Sweep, point du propriétaire (comme T02, t06) |
+| M1 T05 | @bed76aabdd (ba-21) | — | — | — | attendu |
+| M1 T09 | @30ffa7dd36 (ba-21) | — | — | — | attendu |
+| M1 T07 Bußgeld | @9e3b839ff1 (ba-22) | — | — | — | attendu |
+| M1 T10 Kaution | @9f2c7fae89 (ba-22) | — | — | — | attendu |
+| M1 T42 Anreise | @edc16dc1b3 (ba-22) | — | — | — | attendu |
 | M1 T51 Nachtrag-Tracker | m1/t51-w2-1112 @b65b8cf3cb (oublié 35/36, …dwt3) ; ba-21 doit merger ee18 | — | — | aucune (AUS projekte:nachtrag_tracker) | inscrit ; attend RENDU ba-21 |
 | T24 (oublié depuis le 35) | a/t24-1112 @c7645b0644 → m2/t24-37-1113 (porteur s-secu37) | — | — | 402170 → numéro neuf A.mig | attendu |
 | a2-modules | m2/a2-modules-1113 (pas de -fix) | — | — | — | attendu (après) |
