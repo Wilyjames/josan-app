@@ -72,3 +72,10 @@ returning value->>'dokumente:ma_beteiligt_schluessel' as k315;
 -- ⑤c RETOUR
 update public.app_config set value = value - 'dokumente:ma_beteiligt_schluessel' where key='read_from'
 returning coalesce(value->>'dokumente:ma_beteiligt_schluessel','∅') as k315;
+
+-- ⑥ ÉTEINDRE UNE SEULE CLÉ (rouge d'affichage au banc, M1 12:41Z) — une ligne par clé, retour = remettre 'ein'
+-- update public.app_config set value = value - 'josan.woher'          where key='read_from' returning coalesce(value->>'josan.woher','∅');
+-- update public.app_config set value = value - 'josan.zustaendig'     where key='read_from' returning coalesce(value->>'josan.zustaendig','∅');
+-- update public.app_config set value = value - 'josan.handeln'        where key='read_from' returning coalesce(value->>'josan.handeln','∅');
+-- update public.app_config set value = value - 'josan.deutsch_zuerst' where key='read_from' returning coalesce(value->>'josan.deutsch_zuerst','∅');
+-- update public.app_config set value = value - 'josan.arbzg_tor'      where key='read_from' returning coalesce(value->>'josan.arbzg_tor','∅');
