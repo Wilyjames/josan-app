@@ -7,6 +7,16 @@ Prod : coord/train-ecrans-5 @4c2d28014c. Ton ordre …46t5 (20:10Z) : tout hotfi
 ## POSÉ À 21:03Z (registre M4) : prod = coord/train-ecrans-5 @46b5f01613
 perf index @af47370afa, plan-update @05751add35, crédit de connexion @f8f6b08232 (sans le commit des filtres Datencenter, qui attend sa nav). M4 a assemblé la branche de pose lui-même. Tout hotfix en cours merge 46b5f01613 avant son BON.
 
+## CONTRÔLE de 22:27Z pour le déploiement n°3 de 22:40Z (têtes : fetch + merge-base ; signatures et auteur « Claude » sur 46b5..tête)
+| hotfix | TÊTE EXACTE | 46b5 | signatures | auteur « Claude » | pièces | verdict M5 |
+|---|---|---|---|---|---|---|
+| quelle-dokumente | m4/hotfix-quelle-dokumente-1113 @aad5897f33 | oui | 0 | 0 | BON final, nav 3/3 défauts 0, OUI s-lib37 ; réserve PNG acceptée par M4 | COMPLET |
+| Planungsassistent 1+2 | m3/hotfix-planungsassistent-css-1113 @fd0bbe73bb | oui | 0 | 0 | BON bancs 22:14Z (0 rouge neuf) ; rendu nav37b annoncé ~22:20Z : PAS VU sur le bus à 22:26Z | MANQUE : rendu « défauts vus : 0 » sur fd0b avant 22:32Z |
+| ausgabe-art | m4/hotfix-ausgabe-art-1113 @7556cb1caf | oui | 0 | 0 | lecteurs finis, 0 rouge neuf ; pas de BON écrit ; nav ④ ~22:20Z pas vue | MANQUE : BON + nav défauts 0 |
+| tank + 432670 | @f47ca6b794 | oui | — | — | RETIRÉ par M4 à 22:24Z : garde fausse de 432670 ; staging posé par erreur, prod intacte ; question à A.mig | SORTI |
+| rech v5 @7027829e53, crédit + Datencenter @22c846b7ca, lohn-pause @e66860e308, arbzg-schalter (bloc Stammdaten), lnp3 @b2d14eeb75 (8 rouges nav) | | | | | HORS n°3 (M4 22:20Z) | n°4 vers 23:20Z |
+**Résumé 22:27Z : 1 complet (quelle-dokumente). Planungsassistent et ausgabe-art : il manque leur verdict nav (et le BON d'ausgabe-art).**
+
 ## DÉPLOIEMENT n°3 DÉCALÉ À 22:40Z (M4 22:01Z) : y entre ce qui est COMPLET à 22:30Z
 | hotfix | tête | état à 22:12Z |
 |---|---|---|
