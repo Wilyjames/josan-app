@@ -8,7 +8,8 @@
 //  Une lecture tombée de cette ligne (réseau, frist, abandon) partait en
 //  « lesefehler » : kvLeseRecht ne connaissait pas la clé. Ce n'est pas une
 //  source perdue pour lui : c'est son droit.
-//  LA RÈGLE : session Mitarbeiter + state:dokumente → jamais « Quelle fehlt ».
+//  LA RÈGLE (choix B de M4, 13.11 18:25Z) : session Mitarbeiter + state:dokumente →
+//  aucune bande (ni « Quelle fehlt » ni « Eingeschränkte Sicht »).
 //  Une vraie panne reste dite : tout autre profil, toute autre clé du MA.
 //  Banc client (supabase.js + storage.js réels sur PGlite) qui montre la chute :
 //  chaine-client-pglite.test.js (même dossier).
@@ -37,12 +38,14 @@ beforeEach(() => {
 afterAll(() => { _leseFehlerVergessen(); setVerlaufAkteur(null); });
 
 describe("hotfix 13.11 · Quelle fehlt — Dokumente sur l'app MA", () => {
-  it("① MA : une lecture tombée de state:dokumente ne dit PAS « Quelle fehlt »", () => {
+  it("① MA : une lecture tombée de state:dokumente n'affiche AUCUNE bande", () => {
     setVerlaufAkteur(MA);
     leseFehlerMelden("state:dokumente", fall());
     const b = band();
     expect(b).not.toMatch(/Quelle fehlt/);
-    expect(quelleFehltGeteilt(["state:dokumente"], akteurRollen(MA)).lesefehler).toEqual([]);
+    expect(b).not.toMatch(/Eingeschränkte Sicht/);
+    expect(b).not.toMatch(/Dokumente/);
+    expect(quelleFehltGeteilt(["state:dokumente"], akteurRollen(MA))).toEqual({ lesefehler: [], eingeschraenkt: [] });
   });
   it("② MA : une AUTRE clé tombée reste un Lesefehler (rien n'est caché)", () => {
     setVerlaufAkteur(MA);
