@@ -17,10 +17,11 @@ Ordre : M4 …knqu (transfert, vague 1) ; règle …j60a : le clone attend le PA
 | 10 | M1.ba-18 | session_013TyqLGVRcZ44mDvNfGnED1 | m1/ba-18-d7-d9-1113 | 20:24Z | | | lancé |
 | 11 | M1.ba-22 | session_013TyqLHmwKFfEv4C7mxPm9X | m1/ba-22-d5-39-1113 | 20:26Z | | | lancé |
 | 12 | M2.s-wagons37b | session_013TyqLHNYPeJmvVaoCKXwyM | m2/verw-c-38-1113 | 20:26Z | | | lancé (ordre M4 …yfex) |
+| 13 | M1.allumage | session_013TyqLHe6Y6MbP5PhmAvAT5 | m1/rendu-37-1113 | 20:27Z | | | lancé |
 
 ## En attente de FICHE PRÊTE (vague 1)
-M1.allumage, M2.a2-droits, M4.r-paie-39 : 3 adresses pour 2 places (12 clones lancés, plafond 14). M1.a3-lib : LIBRE, pas clonée.
+M2.a2-droits, M4.r-paie-39 : 2 adresses pour 1 place (13 clones lancés, plafond 14). M1.a3-lib : LIBRE, pas clonée.
 ## Compte des places
-12 clones + M5 = 13 sessions. Il reste 2 places pour 3 adresses (allumage, a2-droits, r-paie-39). La 3e entre dès qu'un clone a fini (s-maplan37 après torWache, ou s-wagons37b après le 4 bis verw-c) et que M5 l'a archivé.
+13 clones + M5 = 14 sessions. Il reste 1 place pour 2 adresses (a2-droits, r-paie-39). La 2e entre dès qu'un clone a fini (s-maplan37 après torWache, ou s-wagons37b après le 4 bis verw-c) et que M5 l'a archivé.
 ## À ARCHIVER (origine, compte M4) : seulement après CLONE PRÊT + PASSÉ
 (aucune pour l'instant)
