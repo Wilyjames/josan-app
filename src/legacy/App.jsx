@@ -19723,8 +19723,8 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
       if(tor.datumFehler)return toast(datumFehlerWort(tor.datumFehler),"err");
       // n°124 : le refus se lit là où le geste a eu lieu — le modal reste OUVERT.
       if(tor.konflikt)
-        return toast(ueberschneidungZeitraum(tor.konflikt)+" — "+tt(ueberschneidungWort(tor.konflikt)),"err");
-      if(tor.vorschussHeute)return toast(tt(vorschussHeuteSchonText({...tor.vorschussHeute,createdAt:tor.vorschussHeute.createdAt||tor.vorschussHeute.erstellt})),"err");if(!tor.ok){toast(tt("Nicht gespeichert"),"err");setModal(null);return;}if(tor.doppelt){setModal(null);return;}
+        return toast(ueberschneidungZeitraum(tor.konflikt)+" — "+tt(ueberschneidungWort(tor.konflikt)),"err"); if(tor.vorschussHeute)return toast(tt(vorschussHeuteSchonText({...tor.vorschussHeute,createdAt:tor.vorschussHeute.createdAt||tor.vorschussHeute.erstellt})),"err");   /* AUDIT2-1113 A2-ma-03 : 2e Vorschuss du jour, la feuille reste ouverte */
+      if(!tor.ok){toast(tt("Nicht gespeichert"),"err");setModal(null);return;}if(tor.doppelt){setModal(null);return;}
       setModal(null);if(!viewAs)teamServer.eingangMelden(antragId,EINGANG_ART[typ]||typ,antragId).catch(e=>console.warn("[eingang]",e));
       // Bloc 2 (mission 48) : la CRÉATION est tracée aussi (date+heure complètes,
       // utilisateur, rôle, entité, documents joints).
