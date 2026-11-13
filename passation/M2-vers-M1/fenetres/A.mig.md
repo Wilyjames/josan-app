@@ -80,14 +80,14 @@ RÈGLE DES NUMÉROS : les nouveaux numéros du 37 sont au-dessus de 432110. 4314
 - FILE-37 v5 envoyée (provisoire). J'attends : WAGONS.md fixé, 432210, 431430, 432350, R2 432380 (ba-19), décision T18 (M1), banc s-paie-09 vert.
 
 ## PROCHAINE ÉTAPE EXACTE
-0. Si la session est neuve : remonter la base a36 (bus travail/a-mig/base-a36/LISEZMOI.md), puis la copie t37s (privilèges par défaut simulés) avec les fichiers du 37.
-1. Relire dès l'arrivée : G20 432270 corrigé (diff + REVOKE + banc anon) ; git mv de ba-13 (432320/432330, md5 8c131fc3 / 86c67376) ; 432210 (s-wagons37a) ; 431430 (s-wagons37b).
-2. Quand la liste est fixée ou qu'un fichier change : régénérer FILE-37 v2 + sondes-37 v2 (outils/gen-sondes-37.py ; fichiers dans <scratch>/f37 ; vérifier sonde sur a36 = GARDES vraies + AVANT 0 écart, et sur t37s = APRÈS 0 écart). Pousser sur a/mig-1111, RENDU à M2.chef-37 et M1.
+0. Si la session est neuve : remonter la base c36 (<scratch>/build-c36.sh ; recette bus travail/a-mig/base-a36/LISEZMOI.md, SANS 030100/109000/420400/421500), puis c37s = c36 + privilèges par défaut simulés + les 34 fichiers de FILE-37 v5.
+1. Relire dès l'arrivée : R2 432380 (ba-19 ; fonction neuve → REVOKE + banc anon) ; 432210 (s-wagons37a) ; 431430 (s-wagons37b) ; 432350 (ba-24).
+2. Quand la liste est fixée ou qu'un fichier change : régénérer FILE-37 v6 + sondes-37 v6 (outils/gen-sondes-37.py ; fichiers dans <scratch>/f37 ; vérifier sonde sur a36 = GARDES vraies + AVANT 0 écart, et sur t37s = APRÈS 0 écart). Pousser sur a/mig-1111, RENDU à M2.chef-37 et M1.
 3. Suivre les réponses : M1 sur T18 ; s-lib37 condition ③.
 
 ## ATTENTES
 - M1 : décision T18 (s-wagons37b). chef-37 : 030100 en « jamais » au manifeste ; banc s-paie-09 sur la tête du 37.
-- s-wagons37a : 432210. s-wagons37b : 431430. s-lib37 : lecteurs-complets 431440. M1.ba-24 : 432350. chef-37 : inscrire wagons M3 josan + a2-droits-verlauf. chef-37 : liste des wagons.
+- M1.ba-19 : R2 432380. s-wagons37a : 432210. s-wagons37b : 431430. s-lib37 : lecteurs-complets 431440. M1.ba-24 : 432350. chef-37 : inscrire wagons M3 josan + a2-droits-verlauf. chef-37 : liste des wagons.
 
 ## PIÈGES CONNUS
 - Plusieurs corps sont en CRLF en prod (voir la liste plus haut). Une greffe dont le motif tient sur plusieurs lignes LÈVE sur ces corps. Règle : motif d'une seule ligne, ou retirer les \r d'abord.
