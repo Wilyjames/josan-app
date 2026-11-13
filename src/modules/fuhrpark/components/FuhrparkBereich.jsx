@@ -11,7 +11,7 @@
 //    · fzfahrten  — Fahrten je Fahrzeug (aus Einsatzplan + Anfragen)
 //    · fzkosten   — Kfz-Kosten (Steuer/Versicherung/Leasing/Reparatur)
 // ============================================================
-import { createContext, createElement, useContext, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { bezug } from "../../gemeinsam/barrierefrei.js"; import { createContext, createElement, useContext, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 
 /** Wortlaut 24.07 : « on clique sur bearbeiten en bas de liste, il faut
@@ -883,8 +883,8 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
       {sperre && <div className="kf-abl">⛔ {tt(sperre)}</div>}
       {!sperre && warnung && <div className="kf-abl kf-hinweis">⚠ {tt(warnung)}</div>}
       <div className="kf-lt-form no-print" data-anker="fuhrpark-zuordnen-sofort" data-id={f.id}>
-        <label className="lbl">{tt("Aktueller Fahrer (sofort)")}</label>
-        <JosanWahl className="inp" disabled={busy} value={f.mitarbeiterId || ""}
+        <label className="lbl" {...bezug("fp-1").lbl}>{tt("Aktueller Fahrer (sofort)")}</label>
+        <JosanWahl {...bezug("fp-1").feld} className="inp" disabled={busy} value={f.mitarbeiterId || ""}
           onChange={(e) => tuZuordnen(e.target.value)}>
           <option value="">{tt("— niemand (Fahrzeug freigeben) —")}</option>
           {fahrerOptionen}
@@ -895,8 +895,8 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
         {!periodeOffen
           ? <button className="linkbtn" onClick={() => { setPeriodeOffen(true); setPMa(f.mitarbeiterId || ""); }}>➕ {tt("Neue Periode (von–bis)")}</button>
           : <div className="fp-periode-form">
-              <label className="lbl">{tt("Fahrer für Periode")}</label>
-              <JosanWahl className="inp" disabled={busy} value={pMa} onChange={(e) => setPMa(e.target.value)}>
+              <label className="lbl" {...bezug("fp-2").lbl}>{tt("Fahrer für Periode")}</label>
+              <JosanWahl {...bezug("fp-2").feld} className="inp" disabled={busy} value={pMa} onChange={(e) => setPMa(e.target.value)}>
                 <option value="">{tt("— Mitarbeiter wählen —")}</option>
                 {fahrerOptionen}
               </JosanWahl>

@@ -4,7 +4,7 @@
 // src/__tests__/t36/e1-maplan-gleicher-text.test.js (texte, sources) et e2-maplan-gleiches-dom.test.jsx (rendu).
 // Ce qui reste dans App.jsx (Empty, WeekPicker, kvFarbe, Zeiterfassung, MaBestZaehler, maSichtbareKarten), déclarations
 // intactes, est importé d’App.jsx : cycle ESM sain, rien n’est lu à l’évaluation du module. App.jsx les exporte par la l.6933.
-import React from "react";
+import { bezug } from "../gemeinsam/barrierefrei.js"; import React from "react";
 import { useQuery } from "@tanstack/react-query";
 import DatumFeld from "../../components/DatumFeld.jsx";
 import MaSchichtInfo from "../../components/MaSchichtInfo.jsx";
@@ -761,14 +761,14 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
     {lnForm&&<div className="modal-bg" onClick={ev=>ev.target===ev.currentTarget&&setLnForm(null)}>
       <div className="modal"><div className="modal-h"><span className="antrag-ic" style={{background:C.green}}>📄</span>
         <b>{tt("Leistungsnachweis hochladen")}</b><button className="m-x" onClick={()=>setLnForm(null)}>{tt("×")}</button></div>
-        <label className="lbl">{tt("Baustelle")}</label>
-        <input className="inp" value={lnForm.baustelle||""} readOnly/>
-        <label className="lbl">{tt("A-Nummer")}</label>
-        <input className="inp" value={lnForm.anr||""} onChange={ev=>setLnForm({...lnForm,anr:ev.target.value})} placeholder={tt("A-Nr.")}/>
-        <div className="row2"><div><label className="lbl">{tt("Leistungszeitraum von")}</label>
-          <DatumFeld className="inp" value={lnForm.von} onChange={ev=>setLnForm({...lnForm,von:ev.target.value})}/></div>
-          <div><label className="lbl">{tt("bis")}</label>
-          <DatumFeld className="inp" value={lnForm.bis} onChange={ev=>setLnForm({...lnForm,bis:ev.target.value})}/></div></div>
+        <label className="lbl" {...bezug("map-1").lbl}>{tt("Baustelle")}</label>
+        <input {...bezug("map-1").feld} className="inp" value={lnForm.baustelle||""} readOnly/>
+        <label className="lbl" {...bezug("map-2").lbl}>{tt("A-Nummer")}</label>
+        <input {...bezug("map-2").feld} className="inp" value={lnForm.anr||""} onChange={ev=>setLnForm({...lnForm,anr:ev.target.value})} placeholder={tt("A-Nr.")}/>
+        <div className="row2"><div><label className="lbl" {...bezug("map-3").lbl}>{tt("Leistungszeitraum von")}</label>
+          <DatumFeld {...bezug("map-3").feld} className="inp" value={lnForm.von} onChange={ev=>setLnForm({...lnForm,von:ev.target.value})}/></div>
+          <div><label className="lbl" {...bezug("map-4").lbl}>{tt("bis")}</label>
+          <DatumFeld {...bezug("map-4").feld} className="inp" value={lnForm.bis} onChange={ev=>setLnForm({...lnForm,bis:ev.target.value})}/></div></div>
         <div className="hint" style={{marginTop:8}}>{tt("Der LN gilt für alle deine Einsatztage auf dieser Baustelle im Zeitraum. Nach Prüfung durch das LN-Management wird er automatisch an der Baustelle und im Baustellen-Postfach eingetragen.")}</div>
         <div className="m-actions">
           <button className="btn-ghost" onClick={()=>setLnForm(null)}>{tt("Abbrechen")}</button>
@@ -779,8 +779,8 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
         <b>{tt("Problem melden —")} {prob.baustelle} · {tt(DAYS[prob.tag])}{prob.date?" "+dateLabel(prob.date):""}</b>
         <button className="m-x" onClick={()=>setProb(null)}>{tt("×")}</button></div>
         <div style={{padding:"14px 18px 22px"}}>
-          <label className="lbl">{tt("Was ist los? (geht sofort an die Einsatzleitung)")}</label>
-          <textarea className="inp ta" rows={4} value={ptxt} onChange={e=>setPtxt(e.target.value)}
+          <label className="lbl" {...bezug("map-5").lbl}>{tt("Was ist los? (geht sofort an die Einsatzleitung)")}</label>
+          <textarea {...bezug("map-5").feld} className="inp ta" rows={4} value={ptxt} onChange={e=>setPtxt(e.target.value)}
             placeholder={tt("z. B. Sicherungsmaterial defekt · Zufahrt blockiert · Kollege nicht erschienen …")}/>
           <div className="m-actions"><button className="btn-ghost" onClick={()=>setProb(null)}>{tt("Abbrechen")}</button>
             <button className="btn-prim" style={{width:"auto"}} onClick={sendProblem}>{tt("Jetzt melden")}</button></div>

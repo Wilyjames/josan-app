@@ -16,7 +16,7 @@
 //  et que buildGeld) ; les conditions vivent dans stammdaten (édition via
 //  setStammdaten) — app = source unique. N'altère pas le Lohn v1.
 // ============================================================
-import { meldeLohnDivergenz } from "../../../lib/sentinelle.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { useWurzelMarke, stFormKette } from "../../gemeinsam/wurzelMarke.js"; import Verbandbuch from "../../arbeitsunfall/components/Verbandbuch.jsx"; import { ARBEITSUNFALL_SCHALTER } from "../../arbeitsunfall/logic.js"; import { schalterAn as t01SchalterAn } from "../../../data/backendFlag.js";   /* T01 (12.11) : Verbandbuch */
+import { klickZeile } from "../../gemeinsam/barrierefrei.js"; import { meldeLohnDivergenz } from "../../../lib/sentinelle.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { useWurzelMarke, stFormKette } from "../../gemeinsam/wurzelMarke.js"; import Verbandbuch from "../../arbeitsunfall/components/Verbandbuch.jsx"; import { ARBEITSUNFALL_SCHALTER } from "../../arbeitsunfall/logic.js"; import { schalterAn as t01SchalterAn } from "../../../data/backendFlag.js";   /* T01 (12.11) : Verbandbuch */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { NUR_SUIVI_ROLLEN } from "../rechte.js";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -1315,7 +1315,7 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
   dokSperre = null, onFreigeben = null, onFreigabeZurueck = null, konstatOffen = 0, onKonstat = null, wartet = false }) {
   return (
     <>
-      <tr className="lm-row" data-anker="lohn.monat-zeile" data-id={lohnMaId(sd, A.name)} style={{ cursor: "pointer" }} onClick={onToggle}>
+      <tr className="lm-row" data-anker="lohn.monat-zeile" data-id={lohnMaId(sd, A.name)} style={{ cursor: "pointer" }} onClick={onToggle} {...klickZeile(onToggle)}>
         <td className="b">{A.name}{konstatZaehlerText(konstatOffen) && <button type="button" className="wchip amber linkbtn" data-testid="lohn-monat-konstat-offen" style={{ marginLeft: 6 }} title={tt("Zur Durchführung")} onClick={(e) => { e.stopPropagation(); if (onKonstat) onKonstat(); }}>{konstatZaehlerText(konstatOffen)}</button>}
           {/* 04.09.2026, S34 — le marqueur est DISCRET, pas une alarme : la
               ligne se lit, s'exporte et se paie une dernière fois. Ce qu'il

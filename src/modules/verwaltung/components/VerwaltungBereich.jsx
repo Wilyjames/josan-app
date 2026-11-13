@@ -10,7 +10,7 @@
 //    · kosten       — Kfz-/PSA-/Verpflegungs-/Ausbildungs-/Leasing-Kosten
 //    · medizinisch  — medizinische Unterlagen (Art. 9 DSGVO, accès loggé)
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import Verbandbuch from "../../arbeitsunfall/components/Verbandbuch.jsx"; import { ARBEITSUNFALL_SCHALTER } from "../../arbeitsunfall/logic.js"; import { schalterAn as t01SchalterAn } from "../../../data/backendFlag.js";   /* T01 (12.11) : le Verbandbuch, derrière read_from["ma:arbeitsunfall"] */
+import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import Verbandbuch from "../../arbeitsunfall/components/Verbandbuch.jsx"; import { ARBEITSUNFALL_SCHALTER } from "../../arbeitsunfall/logic.js"; import { schalterAn as t01SchalterAn } from "../../../data/backendFlag.js";   /* T01 (12.11) : le Verbandbuch, derrière read_from["ma:arbeitsunfall"] */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { allEinsaetze } from "../../../lib/woche.js"; import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 import { tt } from "../../../i18n.js"; import { montageMelden } from "../montageMeldung.js"; import { sipoAutomatisch, SIPO_AUTO_TEXT } from "../sipo425.js";   // H3 : un abandon du montage se dit
 import { frage } from "../../../lib/frage.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx";   // 11.11 · Lot E
@@ -1231,8 +1231,8 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
       </div>
       {fnEdit && (
         <div className="kf-lt-form no-print" style={{ marginBottom: 10 }}>
-          <label className="lbl">{tt("Funktionen (Komma-getrennt, z. B. 100 SI, 325 BÜP)")}</label>
-          <input className="inp" value={fnText} onChange={(e) => setFnText(e.target.value)} />
+          <label className="lbl" {...bezug("vw-1").lbl}>{tt("Funktionen (Komma-getrennt, z. B. 100 SI, 325 BÜP)")}</label>
+          <input {...bezug("vw-1").feld} className="inp" value={fnText} onChange={(e) => setFnText(e.target.value)} />
           <div className="kf-lt-akt">
             <button className="btn-prim fp-einst-btn" onClick={speichernFn}>{tt("Speichern")}</button>
             <button className="btn-ghost sm" onClick={() => setFnEdit(false)}>{tt("Abbrechen")}</button>

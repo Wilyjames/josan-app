@@ -6,7 +6,7 @@
 //  « Vorschlag — wird von der Disposition geprüft » ; hors-ligne
 //  l'Anfrage part sans km (« Berechnung folgt »).
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react"; import FahrtenWahl from "./FahrtenWahl.jsx"; // cs4n
+import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useRef, useState } from "react"; import FahrtenWahl from "./FahrtenWahl.jsx"; // cs4n
 import { tt } from "../../../i18n.js";
 import { euro, clean, uid } from "../../../lib/format.js";
 import { DAYS, dateLabel, isoDay } from "../../../lib/dates.js";
@@ -800,13 +800,13 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
             </>
           ) : (
             <>
-              <label className="lbl">{(motivInfo(motivDerAnfrage(entwurf)) || {}).textPflicht !== false
+              <label className="lbl" {...bezug("kfa-1").lbl}>{(motivInfo(motivDerAnfrage(entwurf)) || {}).textPflicht !== false
                 ? tt("Grund der Besonderheit (Pflicht)") : tt("Bemerkung zum Grund (optional)")}</label>
-              <textarea className="inp ta" rows={3} value={entwurf.besonderheitGrund}
+              <textarea {...bezug("kfa-1").feld} className="inp ta" rows={3} value={entwurf.besonderheitGrund}
                 placeholder={tt("z. B. Material vom Lager zur Baustelle bringen …")}
                 onChange={(e) => patch({ besonderheitGrund: e.target.value })} />
-              <label className="lbl">{tt("Ziel-Adresse")}{adrChip("ziel")}</label>
-              <input data-anker="kraftstoff.besonderheit-ziel" className="inp" value={entwurf.zielAdresse} list="kf-adr-liste"
+              <label className="lbl" {...bezug("kfa-2").lbl}>{tt("Ziel-Adresse")}{adrChip("ziel")}</label>
+              <input {...bezug("kfa-2").feld} data-anker="kraftstoff.besonderheit-ziel" className="inp" value={entwurf.zielAdresse} list="kf-adr-liste"
                 placeholder={tt("Wohin ging die Fahrt?")}
                 onChange={(e) => { patch({ zielAdresse: e.target.value, zielQuelle: ZIEL_QUELLE.manuell }); adresseTippen(e.target.value);
                   setAdressStatus((s) => ({ ...s, ziel: null })); }}
@@ -826,8 +826,8 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
       {schritt === 2 && (
         <div className="kfs-body">
           <div className="kfs-t">{tt("Von wo startest du?")}</div>
-          <label className="lbl">{tt("Startadresse")}{adrChip("start")}</label>
-          <input data-anker="kraftstoff.start-adresse" className="inp" value={entwurf.startAdresse} list="kf-adr-liste"
+          <label className="lbl" {...bezug("kfa-3").lbl}>{tt("Startadresse")}{adrChip("start")}</label>
+          <input {...bezug("kfa-3").feld} data-anker="kraftstoff.start-adresse" className="inp" value={entwurf.startAdresse} list="kf-adr-liste"
             placeholder={tt("Straße Nr., PLZ Ort")}
             onChange={(e) => { patch({ startAdresse: e.target.value }); adresseTippen(e.target.value);
               setAdressStatus((s) => ({ ...s, start: null })); }}
@@ -841,8 +841,8 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
             </button>}
           {/* n°76 : « au départ comme à l'arrivée » — le Ziel se saisit/
                complète ICI (prérempli depuis la Schicht), Straße + Ort Pflicht. */}
-          <label className="lbl" style={{ marginTop: 8 }}>{tt("Ziel-Adresse (Straße + Ort)")}{adrChip("ziel")}</label>
-          <input data-anker="kraftstoff.ziel-adresse" className="inp" value={entwurf.zielAdresse} list="kf-adr-liste"
+          <label className="lbl" {...bezug("kfa-4").lbl} style={{ marginTop: 8 }}>{tt("Ziel-Adresse (Straße + Ort)")}{adrChip("ziel")}</label>
+          <input {...bezug("kfa-4").feld} data-anker="kraftstoff.ziel-adresse" className="inp" value={entwurf.zielAdresse} list="kf-adr-liste"
             placeholder={tt("z. B. Bahnhofstr. 5, 67346 Speyer")}
             onChange={(e) => { patch({ zielAdresse: e.target.value, zielQuelle: ZIEL_QUELLE.manuell }); adresseTippen(e.target.value);
               setAdressStatus((s) => ({ ...s, ziel: null })); }}
@@ -976,8 +976,8 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
               </div>
             );
           })()}
-          <label className="lbl" style={{ marginTop: 6 }}>{tt("Oder privates Fahrzeug (nicht im Fuhrpark)")}</label>
-          <input className="inp" value={entwurf.privatFahrzeug}
+          <label className="lbl" {...bezug("kfa-5").lbl} style={{ marginTop: 6 }}>{tt("Oder privates Fahrzeug (nicht im Fuhrpark)")}</label>
+          <input {...bezug("kfa-5").feld} className="inp" value={entwurf.privatFahrzeug}
             placeholder={tt("Kennzeichen / Bezeichnung")}
             onChange={(e) => patch({ privatFahrzeug: e.target.value, fahrzeugId: e.target.value ? null : entwurf.fahrzeugId })} />
           <div className="kfs-hr">
