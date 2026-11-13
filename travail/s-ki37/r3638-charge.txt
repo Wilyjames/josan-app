@@ -1,0 +1,10 @@
+1 prod : Tests  3 passed  |  | tentatives sortantes : 0
+1 tete : Tests  3 passed  |  | tentatives sortantes : 0
+2 prod : Tests  3 passed  |  | tentatives sortantes : 0
+2 tete : Tests  3 passed  |  | tentatives sortantes : 0
+3 prod : Tests  3 passed  |  | tentatives sortantes : 0
+3 tete : Tests  3 passed  |  | tentatives sortantes : 0
+4 prod : Tests  3 passed  |  | tentatives sortantes : 0
+4 tete : Tests  3 passed  |  | tentatives sortantes : 0
+5 prod : Tests  3 passed  |  | tentatives sortantes : 0
+5 tete : Tests  3 passed  |  | tentatives sortantes : 0
