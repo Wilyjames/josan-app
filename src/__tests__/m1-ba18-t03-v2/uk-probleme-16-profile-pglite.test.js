@@ -81,7 +81,7 @@ describe("t03 v2 · state:unterkunft_probleme × 16 profils, lecture ET écritur
     }
   });
 
-  it("les greffes ② et ③ de 20261113432200 ONT PRIS sur la base « prod après le 36 » (toutes les migrations du dépôt, ee18deeb2c + t03) : elles ne lèvent pas si le motif manque, elles font une NOTICE — on lit donc le corps", async () => {
+  it("les greffes ② et ③ de 20261113432590 ONT PRIS sur la base « prod après le 36 » (toutes les migrations du dépôt, ee18deeb2c + t03) : elles ne lèvent pas si le motif manque, elles font une NOTICE — on lit donc le corps", async () => {
     const proj = (await q("select pg_get_functiondef('public.app_state_ma_projektion(text,text,jsonb)'::regprocedure) d"))[0].d;
     expect(proj).toContain("'uk_probleme'");
     expect(proj).toContain("app_state_ma_uk_probleme_sicht");

@@ -3,7 +3,7 @@
 M1.ba-18, 13.11.2026. Branche `m1/ba-18-t03-v2-1113`. À relire par M2.chef-serveur-2.
 
 **Clé neuve, droits nés avec elle.** `state:unterkunft_probleme` n'existe pas en prod : c'est la migration de t03
-(20261113432200, ex-20261112418420 jamais posé, numéro A.mig …tgec) qui la crée. Les droits de la section « avant (b) » ne viennent d'aucune ligne
+(20261113432590, ex-20261112418420 jamais posé, numéro A.mig …tgec) qui la crée. Les droits de la section « avant (b) » ne viennent d'aucune ligne
 écrite pour elle : ils sont hérités du joker de lesematrix `state:unterkunft*` et de la schreibmatrix « unterkunft ».
 Décision M2 (…b9le, …ou0f, relecture M2.chef-serveur-2 …ode4) : option (b), moindre droit DÈS la création.
 Ce n'est pas un retrait de droit : ni AUS ni train à part.

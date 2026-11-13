@@ -16,11 +16,11 @@ const ALLE = [...DROLES, "ma"];
 const KEYS = ["state:unterkunft", "state:unterkunft:elmarke", "state:unterkunft_entscheidung_regeln", "state:unterkunft_entscheidungen",
   "state:unterkunft_regeln", "state:unterkunft_vertraege", "state:unterkunft_zahlungen", "state:unterkunft_zuordnungen"];
 // 13.11.2026 · M1.ba-18 (t03 v2) — ÉPINGLE 8 → 9 CLÉS SUR ORDRE ÉCRIT DE M2 (décision 00:48Z option (b), t03 au train 37 ;
-// SYNC M2 02:55Z …pvbw). La 9e clé est NOMMÉE : state:unterkunft_probleme (migration 20261113432200 ex-418420, M1.ba-01).
+// SYNC M2 02:55Z …pvbw). La 9e clé est NOMMÉE : state:unterkunft_probleme (migration 20261113432590 ex-418420, M1.ba-01).
 // Table des droits rôle par rôle : docs/BA18-T03-V2-1113/DROITS-UK-PROBLEME.md (relue par M2.chef-serveur-2).
 // Les 8 clés d'avant (KEYS) restent l'objet des tests de la part MA ; la part MA de la 9e a son propre test (①bis).
 // 13.11.2026 (04:00Z) · DÉCISION M2 …b9le / …ou0f (option b, moindre droit dès la création, clé neuve) : la 9e clé a SA
-// ligne de lesematrix sur schreiben.unterkunft (20261113432200 ⑨). Les 8 clés d'avant restent lues par les 15 profils
+// ligne de lesematrix sur schreiben.unterkunft (20261113432590 ⑨). Les 8 clés d'avant restent lues par les 15 profils
 // Dispo (fait inchangé) ; la 9e n'est lue que par ses 6 écrivains. Banc 16 profils : m1-ba18-t03-v2/uk-probleme-16-profile-pglite.
 const LESER_NEU = ["master", "chefin", "einsatzleiter", "unterkunft", "verwaltung", "lnb"];
 const KEY_NEU = "state:unterkunft_probleme";

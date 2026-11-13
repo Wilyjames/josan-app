@@ -1,6 +1,6 @@
 // ============================================================
 //  M1.ba-01 · 12.11.2026 — UNTERKUNFT « Problem melden » DEVIENT UN CAS : les droits du magasin
-//  state:unterkunft_probleme (migration 20261113432200, ex-418420), au banc PGlite, sur le modèle de r35 (Fahrgemeinschaft).
+//  state:unterkunft_probleme (migration 20261113432590, ex-418420), au banc PGlite, sur le modèle de r35 (Fahrgemeinschaft).
 //   ① le MA lit SES signalements seulement, par les deux chemins (ligne cachée → part) ;
 //   ② il AJOUTE le sien (« hängt an ») ; ceux des autres restent ;
 //   ③ il ne peut ni signaler au nom d'un autre, ni clore, ni changer, ni retirer ;
@@ -15,7 +15,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
 
-const MIGRATION = "20261113432200_m1_unterkunft_probleme_fall.sql";
+const MIGRATION = "20261113432590_m1_unterkunft_probleme_fall.sql";
 const KEY = "state:unterkunft_probleme";
 const MA1 = "00000000-0000-4000-8000-00000ba01001";
 const UK = "00000000-0000-4000-8000-00000ba01002";

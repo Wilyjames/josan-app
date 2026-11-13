@@ -6,7 +6,7 @@ Base : `a/train36-1112` @ee18deeb2c (= prod 36). 0 derrière, 7 devant. `git mer
 1. `git revert b399182781` : c'est le revert du revert déclaré de t03 (origine m1/ba-01-36-1112 @84e8dc63d0, t03 @3c6100c241). Commit 041e43a42c.
 2. k1676 ② : 2 libellés AKTION_LABEL, `problem_in_bearbeitung` « Problem in Bearbeitung » et `problem_erledigt` « Problem erledigt ». Les autres langues passent par tt().
 3. Clé neuve `state:unterkunft_probleme`, droits nés avec elle. C'est l'option (b) de M2 (…b9le, …ou0f ; relecture chef-serveur-2 …ode4).
-   - Migration renumérotée **20261113432200** (numéro A.mig …tgec ; l'ancien 20261112418420 n'a jamais été posé). Les 127 lignes de 418420 sont identiques (cmp). Seul ajout : le bloc ⑨, une ligne lesematrix `schreiben.unterkunft` armée. md5 7834f9f36873d44a752d0f02b59442c6.
+   - Migration renumérotée **20261113432590** (numéro A.mig …tgec ; l'ancien 20261112418420 n'a jamais été posé). Les 127 lignes de 418420 sont identiques (cmp). Seul ajout : le bloc ⑨, une ligne lesematrix `schreiben.unterkunft` armée. md5 7834f9f36873d44a752d0f02b59442c6.
    - Manifeste : seule la clé est renommée (commande d'A.mig, diff d'1 ligne). `db-manifest vergleich` donne 0 écart.
    - Table des droits : `docs/BA18-T03-V2-1113/DROITS-UK-PROBLEME.md`.
 4. uk-droits-16 : la 9e clé est NOMMÉE. Sur ordre écrit de M2, elle est lue par ses 6 écrivains ; les 8 clés d'avant restent lues par les 15 profils Dispo. Constats ①bis (part MA) et ②bis (écriture MA : 1 ok, 4 refus 42501).
