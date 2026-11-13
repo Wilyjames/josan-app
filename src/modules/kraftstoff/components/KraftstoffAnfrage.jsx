@@ -16,7 +16,7 @@ import { treffpunktVorschlag, zielBeiSchichtwahl, treffpunktAdresse, treffpunktZ
   treffpunktOrt, treffpunktZielAufloesen, zielNachAufloesung, zielBehaltenVorschlag } from "../treffpunkt.js";
 import { treffpunktRoute } from "../../../lib/treffpunkt.js";
 import { kurzLinkPunkt } from "../../../lib/kartenlink.js";
-import { ersteOffeneStufe, verbrauchFuer, routenPunkte, umwegGueltig, fahrtenBis, tageDerSchicht, wegeSumme, betragFuerFahrten, anfrageFuerSchicht } from "../logic.js";
+import { ersteOffeneStufe, verbrauchFuer, routenPunkte, umwegGueltig, fahrtenBis, tageDerSchicht, wegeSumme, betragFuerFahrten, anfrageFuerSchicht } from "../logic.js"; import { korrekturAn, schichtNeuFehler, schichtBelegtDurch, entwurfAusAnfrage, SCHICHT_BELEGT_TEXT } from "../anfrageKorrektur.js"; // HOTFIX TANK 13.11 : (B) une Schicht offen/genehmigt ne se redemande pas, (C) corriger sa demande offen — derrière kraftstoff:anfrage_korrektur, AUS = aujourd'hui
 // Bloc 17 : validation d'adresse réelle (Nominatim/OSM, Allemagne).
 import { adressePruefen, adresseBlockiert, adresseAusText, adresseAusPunkt } from "../../../lib/geo.js";
 // ORDRE DE PROPRIETAIRE (23.10, §0 bis) : « le systeme doit etre capable de tirer
@@ -175,12 +175,12 @@ export function ZielBehaltenHinweis({ entwurf, schicht, onUebernehmen }) {
     </div>);
 }
 
-export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZurBestaetigung,
+export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZurBestaetigung, korrektur = null,
   adresseSuchen = adresseAusText,
   treffpunktAufloesen = (tp) => treffpunktZielAufloesen(tp, { adresseAusPunkt, kurzLinkPunkt }) }) {
   const maId = me && me.id;
-  const [entwurf, setEntwurf] = useState(() => ladeEntwurf(maId));
-  const [schritt, setSchritt] = useState(() => Math.min(4, ersteOffeneStufe(ladeEntwurf(maId))));
+  const [entwurf, setEntwurf] = useState(() => (korrektur ? mitClientRequestId({ ...LEERER_ENTWURF, ...entwurfAusAnfrage(korrektur) }) : ladeEntwurf(maId)));   // HOTFIX TANK (C) : la demande à corriger remplit l'assistant, sans toucher au brouillon
+  const [schritt, setSchritt] = useState(() => (korrektur ? 2 : Math.min(4, ersteOffeneStufe(ladeEntwurf(maId)))));
   // ============================================================
   //  BUGS-947 S146-2 — LE BROUILLON ECRIT SOUS LA CLEF « ? ».
   //
@@ -197,7 +197,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
   //  `react-hooks/set-state-in-effect`.
   // ============================================================
   const [fuerMaId, setFuerMaId] = useState(maId || "");
-  if ((maId || "") !== fuerMaId) {
+  if (!korrektur && (maId || "") !== fuerMaId) {
     const frisch = ladeEntwurf(maId);
     setFuerMaId(maId || "");
     setEntwurf(frisch);
@@ -298,12 +298,14 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
   const heuteSchicht = schichtDesTages(schichten, heuteIso());
   const { fahrzeuge } = useFahrzeuge();
   const kraftstoff = useKraftstoff(me); const schonAngefragt = (schichtId) => anfrageFuerSchicht(kraftstoff.anfragen, schichtId); // audit 10.11 tank m1
+  const sperrtSchicht = (schichtId) => !korrektur && korrekturAn() && !!schichtBelegtDurch(kraftstoff.anfragen, { maId, name, schichtId });   // HOTFIX TANK (B) : sous EIN, une Schicht offen/genehmigt ne se choisit plus
 
   // Brouillon persistant : chaque changement est sauvegardé.
   useEffect(() => {
+    if (korrektur) return;   // HOTFIX TANK (C) : une correction n'écrase jamais le brouillon d'une demande neuve
     try { localStorage.setItem(entwurfKey(maId), JSON.stringify(entwurf)); }
     catch { /* localStorage indisponible */ }
-  }, [entwurf, maId]);
+  }, [entwurf, maId, korrektur]);
 
   const patch = (p) => { setFehler(""); setEntwurf((e) => ({ ...e, ...p })); };
 
@@ -483,6 +485,8 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
     // confirmée » — bloqué ICI, avec notification et chemin vers la
     // confirmation (bouton « Zur Bestätigung » sous la liste).
     if (bestaetigungFehlt(s)) return;
+    if (korrektur && s.schichtId !== entwurf.schichtId) { setFehler(tt("Die Schicht bleibt — für eine andere Schicht eine neue Anfrage stellen.")); return; }   // HOTFIX TANK (C)
+    if (sperrtSchicht(s.schichtId)) { setFehler(SCHICHT_BELEGT_TEXT); return; }   // HOTFIX TANK (B)
     const ziel = zielBeiSchichtwahl({ schicht: s, entwurf });
     // Zusatz 01.11. : Karten-Link/Koordinate → Adresse suchen (nebenher ; das
     // Feld bleibt frei, eine Eingabe des MA gewinnt immer).
@@ -613,11 +617,11 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
       // brouillon — qui, elle, vit dans localStorage et ne change qu une fois
       // la demande vraiment partie : le second essai reecrit les MEMES octets
       // au MEME endroit, y compris apres un F5.
-      const ruf = entwurf.clientRequestId || uid();
+      const ruf = korrektur ? `${korrektur.id}-k${((korrektur.korrektur && +korrektur.korrektur.anzahl) || 0) + 1}` : (entwurf.clientRequestId || uid());   // HOTFIX TANK (C) : une correction n'écrase jamais les pièces de la demande
       const dateiIds = dateien.map((_, i) => `file-${ruf}-${i}`);
       for (let i = 0; i < dateien.length; i++) await saveFile(dateiIds[i], dateien[i]);
       const dateiId = dateiIds[0] || null;
-      await kraftstoff.einreichen({
+      const nutzlast = {
         name,
         // S50 bord ① : la clef du brouillon — deux envois du MÊME brouillon
         // rendent la MÊME demande (repository.js l.359-362), jamais deux.
@@ -650,7 +654,24 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
         dateiId, dateiIds,
         dateiName: (dateien[0] && dateien[0].name) || null,
         dateiNamen: dateien.map((d) => d.name),
-      }, { geschrieben: fertig });
+      };
+      if (korrektur) {   // HOTFIX TANK (C) : la Schicht et l'identité ne bougent pas ; les pièces neuves s'ajoutent aux anciennes
+        const altIds = (korrektur.dateiIds || (korrektur.dateiId ? [korrektur.dateiId] : [])).filter(Boolean);
+        const altNamen = korrektur.dateiNamen || (korrektur.dateiName ? [korrektur.dateiName] : []);
+        const ohne = (o, ks) => Object.fromEntries(Object.entries(o).filter(([k]) => !ks.includes(k)));
+        const felder = ohne(nutzlast, ["name", "clientRequestId", "schichtId", "schichtInfo", "besonderheit"]);
+        const korr = dateien.length
+          ? { ...felder, dateiId: altIds[0] || dateiIds[0] || null, dateiIds: [...altIds, ...dateiIds], dateiName: altNamen[0] || nutzlast.dateiName, dateiNamen: [...altNamen, ...nutzlast.dateiNamen] }
+          : ohne(felder, ["dateiId", "dateiIds", "dateiName", "dateiNamen"]);
+        await kraftstoff.korrigieren({ anfrageId: korrektur.id, eingabe: korr, akteur: name });
+        quittiert = true;
+        toast && toast(tt("Anfrage korrigiert — die Disposition sieht die neue Fassung"));
+        setBusy(false);
+        onFertig && onFertig();
+        return;
+      }
+      { const bF = schichtNeuFehler(kraftstoff.anfragen, { ...nutzlast, maId }); if (bF) throw new Error(bF); }   // HOTFIX TANK (B) : avant toute écriture
+      await kraftstoff.einreichen(nutzlast, { geschrieben: fertig });
       fertig();
     // n°245 : le magasin refuse désormais lui aussi (Schicht annulée / non
     // confirmée) et il refuse EN ALLEMAND. Ce toast était le seul de l'écran
@@ -703,6 +724,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
           <div className="kfs-t">{tt("Wofür brauchst du Kraftstoff?")}</div>
           <div className="kfs-opts">
             <button className={"kfs-opt" + (!entwurf.besonderheit ? " on" : "")} data-anker="kraftstoff.motiv-schicht"
+              disabled={!!korrektur && !!korrektur.besonderheit}
               onClick={() => patch({ besonderheit: false, motiv: null })}>
               <KfIc n="tool" /><b>{tt("Schicht")}</b><span>{tt("Fahrt zu einem geplanten Einsatz")}</span>
             </button>
@@ -716,6 +738,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
               return (
                 <button key={m.id} type="button" className={"kfs-motiv" + (on ? " on" : "")}
                   data-anker={"kraftstoff.motiv-" + m.id} aria-pressed={on ? "true" : "false"}
+                  disabled={!!korrektur && !korrektur.besonderheit}
                   onClick={() => patch({ besonderheit: true, motiv: m.id, schichtId: null, schichtInfo: null,
                     besonderheitGrund: m.textPflicht ? "" : m.wort })}>
                   {tt(m.wort)}
@@ -746,13 +769,14 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
               {schichten.map((s) => (
                 <button key={s.schichtId} data-anker="kraftstoff.schicht" data-baustelle={s.baustelle || ""} data-datum={s.datum instanceof Date ? isoDay(s.datum) : ""}
                   className={"kfs-schicht" + (entwurf.schichtId === s.schichtId ? " on" : "")}
-                  style={!s.bestaetigt ? { opacity: 0.6 } : undefined}
-                  title={!s.bestaetigt ? tt("Erst bestätigen, dann Kraftstoff anfragen") : undefined}
+                  style={!s.bestaetigt || sperrtSchicht(s.schichtId) || (korrektur && entwurf.schichtId !== s.schichtId) ? { opacity: 0.6 } : undefined}
+                  aria-disabled={sperrtSchicht(s.schichtId) || (korrektur && entwurf.schichtId !== s.schichtId) ? "true" : undefined}
+                  title={!s.bestaetigt ? tt("Erst bestätigen, dann Kraftstoff anfragen") : sperrtSchicht(s.schichtId) ? tt(SCHICHT_BELEGT_TEXT) : undefined}
                   onClick={() => waehleSchicht(s)}>
                   <span className="kfs-sd"><b>{dateLabel(s.datum)}</b><em>{tt(DAYS[s.tag])}</em></span>
                   <span className="kfs-sm"><b>{s.baustelle}</b><span>{s.uhrzeit} · {s.funktion}</span></span>
                   {/* Bloc 17 : l'état de la porte se VOIT sur la carte. */}
-                  {!s.bestaetigt && <span className="kf-chip rot"><KfIc n="warn" />{tt("nicht bestätigt")}</span>}{schonAngefragt(s.schichtId) && <span className="kf-chip orange" data-anker="kraftstoff.schicht-schon-angefragt" title={tt("Für diese Schicht läuft schon eine Kraftstoff-Anfrage — eine zweite wird vom Manager als « Schicht schon bezahlt » geprüft")}><KfIc n="warn" />{tt("schon angefragt")}</span>}
+                  {!s.bestaetigt && <span className="kf-chip rot"><KfIc n="warn" />{tt("nicht bestätigt")}</span>}{schonAngefragt(s.schichtId) && sperrtSchicht(s.schichtId) && <span className="kf-chip rot" data-anker="kraftstoff.schicht-gesperrt" title={tt(SCHICHT_BELEGT_TEXT)}><KfIc n="warn" />{tt("schon angefragt")}</span>}{schonAngefragt(s.schichtId) && !sperrtSchicht(s.schichtId) && <span className="kf-chip orange" data-anker="kraftstoff.schicht-schon-angefragt" title={tt("Für diese Schicht läuft schon eine Kraftstoff-Anfrage — eine zweite wird vom Manager als « Schicht schon bezahlt » geprüft")}><KfIc n="warn" />{tt("schon angefragt")}</span>}
                   {entwurf.schichtId === s.schichtId && <span className="kfs-check">✓</span>}
                 </button>
               ))}
@@ -1079,7 +1103,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
           {/* S38 (11.09.2026) — SOURCE UNIQUE : la même `tuevSperrZeile` que la
               ligne ⛔ au-dessus et que le message d'erreur du clic (l.262). */}
           <button data-anker="mitarbeiter-kraftstoff-anfrage" className="btn-prim" disabled={busy || !!tuevSperre} title={tuevSperre ? tuevSperrZeile : ""} onClick={senden}>
-            {busy ? tt("Wird gesendet …") : <><KfIc n="tank" />{tt("Anfrage senden")}</>}
+            {busy ? tt("Wird gesendet …") : <><KfIc n="tank" />{tt(korrektur ? "Korrektur senden" : "Anfrage senden")}</>}
           </button>
         </div>
       )}
