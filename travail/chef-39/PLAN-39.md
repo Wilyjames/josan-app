@@ -70,7 +70,7 @@ Au gel du 39 : s-lib37, a2-droits, s-maplan37, a3-lib pour la suite entière en 
 | item | verdict M4 | porteur | manque | vague |
 |---|---|---|---|---|
 | koepfe P2 + koepfe-direkt (431370) | PRIS, réécrits sur 432400, numéro neuf | M2.s-noms37 (R-G, après le lot j) | numéro A.mig, 4b, nav | V4 |
-| AD-4 prorata (m2/verwaltung-ad4-prorata-1111 @825dde3edb) | PRIS avec le wagon Verwaltung, ÉTEINT | M3.lnp3 | ⚠ REFUSÉ par le propriétaire le 11.11 23:20Z (« l'app ne réduit rien d'elle-même », M3 …b4he) → question renvoyée à M4 avant tout montage | bloqué |
+| AD-4 prorata (m2/verwaltung-ad4-prorata-1111 @825dde3edb) | LAISSÉ (M4 …qwim, refus écrit du propriétaire 11.11) | M3.lnp3 : SEUL contrôle « rien en prod ne proratise » | preuve | — |
 | l-perf (a/l-perf-1111 @3fadf21efd) | PRIS après le hotfix perf index, mesuré par nav37 | M2.chef-serveur-2 | mesure avant/après, on ne garde que ce qui gagne | V4 |
 | smart-ki-36 (420600 ; 420800 → 432560) | PRIS ; smart.kein_modell : code oui, clé éteinte | M2.a2-durch (m2/a2-durch-ki-1113 @e677769900) | jeton src/lib rechteKatalog.js, numéro 420600, suite, 517 nav | V4 |
 | design-stamm5-refus | PRIS, jeton App.jsx + contrôle visuel | M3.css37b | file du jeton App.jsx du 39 : rang 6 (après D5) | V4 |
