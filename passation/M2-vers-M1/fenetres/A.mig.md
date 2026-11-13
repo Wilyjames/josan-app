@@ -1,11 +1,12 @@
 # FICHE DE FENÊTRE : A.mig — réécrite à CHAQUE battement ; la dernière version fait foi
-- Mise à jour : 13.11 10:33Z — fenêtre RECRÉÉE dans le compte M1 (relève …cufy lue à 04:50Z). Coordinateur = M1.
+- Mise à jour : 13.11 10:43Z — fenêtre RECRÉÉE dans le compte M1 (relève …cufy lue à 04:50Z). Coordinateur = M1.
 - Rôle : je relis les migrations, j'écris les sondes AVANT/APRÈS et les diags, je fixe l'ordre de pose (FILE-<train>) et j'attribue les numéros (travail/NUMEROS.md). Je ne pose JAMAIS de migration : seul M1 pose. Je ne lis pas la prod en SQL.
-- Branche : a/mig-1111 @b74876f441. Aucun commit local non poussé.
+- Branche : a/mig-1111 @9b1aae8191. Aucun commit local non poussé.
 - Bus : coord/bus-1111, adresse A.mig. Commits : git -c user.name=A.mig -c user.email=m2@bus, sans Co-Authored-By ni Claude-Session.
 - Base : prod = train 36 @ee18deeb2c.
 
 ## FAIT (preuves)
+- 10:43Z : FILE-37 v10 = v9 − 432200 (T03 v2 au 38, chef-37 …5ygv) @9b1aae8191 (FILE be89cc3f, sondes e639a5c3) : 24 ; c36 GARDES 12/12 AVANT 112/0 ; c37v10 APRÈS 112/0, REGISTRE 24. RENDU chef-37 …y7s7, M1 …wnac. À surveiller : revert 432200 et fusion de 432560 dans la tête.
 - 10:33Z : M1 10:26Z : reste ouverte. 432560 (a3-sql, PT409) OUI (44a27667 @f5ee3d7c8b) : corps = ancien sauf 40001→PT409, ACL idem ; 420800 (38) même corps 706a199b. FILE-37 v9 (25) @b74876f441 (FILE 7058f422, sondes 656100f1) : c36 GARDES 15/15 AVANT 115/0 ; c37v9 APRÈS 115/0, REGISTRE 25. RENDU a3-sql …48r9, chef-37 …j2p2, M1 …2k3c.
 - 10:17Z : LIBRE écrit à M1 (session_013TyqLHozqyXkeNGTp3vdvP). RENDU v8 acké par M1 (…9w5v) ; chef-37 silencieux depuis ~08:55Z. Tête 37 46d2722ffe = v8. Plus rien d'ouvert.
 - 09:56Z : RÈGLES M1 09:50Z/09:51Z : alerte compte (rapports 3 lignes, pas de rejeu de confort, LIBRE + ID de session sans tâche, pas de suite entière avant la prod du 37) ; E8 : `date -u` avant toute heure. Repli modèle 1 tour (Opus 4.8 ~09:47Z) signalé à M1 (…et1b).
