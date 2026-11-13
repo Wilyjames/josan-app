@@ -115,7 +115,7 @@ describe("④ am Rechner : zwei Spalten, Zahl im Titel, KW-Schalter, Baustellen-
     expect(html).toContain('data-ordnung="baustelle"');
     expect(html).toContain("Alle Baustellen");
     expect(html.match(/data-ordnung="baustelle-gruppe"/g).length).toBe(4);   // Ausgabe : Mannheim + Ohne ; Rückgabe : Bf Landau + Mannheim
-    expect(html).toContain("1 noch nicht zurück");
+    expect(html).toContain("2 noch nicht zurück · davon 1 aus früheren KW");   // A2-partiels-17 : épingle suivie (OUI M1 08:02Z) — la fixture compte 2 non-rendus, dont a4 en KW 43
   });
   it("kein Reiter am Rechner", () => {
     expect(html).not.toContain('role="tab"');
