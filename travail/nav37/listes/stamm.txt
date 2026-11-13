@@ -1,0 +1,1 @@
+src/modules/stammdaten/__tests__/perf-stamm-1111/stamm-oeffnen-browser.test.js

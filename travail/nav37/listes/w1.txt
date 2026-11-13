@@ -1,0 +1,1 @@
+src/__tests__/m3-vitesse-w1-37/wochenplan-verlauf-seite-nav.test.js

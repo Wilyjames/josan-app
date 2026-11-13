@@ -1,0 +1,43 @@
+# FILE NAVIGATEUR DU 37 (M2.nav37, 05:20Z, ordre M1 05:22Z)
+Partage : passes 1,4,7,… = M2.nav37 ; 2,5,8,… = M2.nav37b ; 3,6,9,… = M2.nav37c. RENDU au demandeur, copie M1.
+Méthode : travail/M2.nav37/{wt.sh,jouer.sh,chrome-hs,bilan.cjs} (piège v2 @497c453ffc, headless-shell, --maxWorkers=3) ; « tentatives sortantes : 0 » ; rouge → rejoué seul sur la tête puis sur ee18deeb2c.
+Rouges préexistants connus (rouges aussi sur ee18deeb2c) : banc-ohne-prod/build-ohne-variablen ④ ; parcours-086-1111/lage-dokument-auffaelligkeit-browser F1. Charge seule : preuves-1111/p057, parcours-084 p084-01.
+Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 @fd11a8f7d1, T48 @4231a7dce1, G20 @1c22425b7f.
+
+| passe | porteur | prio | demandeur (id) | tête | bancs | md5 | liste |
+|---|---|---|---|---|---|---|---|
+| 1 | M2.nav37 | 1 | M2.chef-37 (…kw9d) | c97ac90542 | 3 | 8e686562 | travail/nav37/listes/lnv10.txt | **FAIT 05:17Z** (3/3 verts)
+| 2 | M2.nav37b | 2 | M1.ba-12 (…k0ot) | 1c7c0eeb18 | 91 | a55bc0c6 | travail/nav37/listes/ba12b.txt |
+| 3 | M2.nav37c | 2 | M1.ba-24 (…2tae) | 089c43b328 | 46 | 0037189a | travail/nav37/listes/t15.txt |
+| 4 | M2.nav37 | 2 | M1.ba-24 (…2tae) | d733536472 | 46 | 0037189a | travail/nav37/listes/t22.txt |
+| 5 | M2.nav37b | 2 | M1.ba-22 (…4irw) | 7d72690acd | 56 | 3026f39b | travail/nav37/listes/t07.txt |
+| 6 | M2.nav37c | 2 | M1.ba-22 (…4irw) | 1966b4d1b7 | 26 | 7fbf73a4 | travail/nav37/listes/t10.txt |
+| 7 | M2.nav37 | 2 | M1.ba-22 (…4irw) | 89a299742a | 28 | 9a161b76 | travail/nav37/listes/t42.txt |
+| 8 | M2.nav37b | 3 | M3.vitesse (…8lho) | f9f8e386e4 | 1 | d751f3aa | travail/nav37/listes/w1.txt |
+| 9 | **M2.nav37** (déjà lancée 05:17Z, nav37c la saute) | 3 | M1.ba-18 (…pv23) | aadb682635 | 134 | 7f59e493 | travail/nav37/listes/ba18.txt |
+| 10 | M2.nav37 | 3 | M2.s-wagons37b (…ovzi) | c73b739f6a | 96 | f83fc2e4 | travail/nav37/listes/w37b.txt |
+| 11 | M2.nav37b | 3 | M2.s-rouges37 (…zi5e) | 9c6995d749 | 181 | 24baa46c | travail/nav37/listes/rouges.txt |
+| 12 | M2.nav37c | 3 | M2.s-secu37 (…860a) | 1d48235f70 | 76 | 12aa278f | travail/nav37/listes/secu.txt |
+| 13 | M2.nav37 | 3 | M2.s-lib37 (…ckby) | 30551c3e8f | 63 | 39887dbc | travail/nav37/listes/lib.txt |
+| 14 | M2.nav37b | 3 | M2.s-wagons37a (…jfzu) | 7083743689 | 237 | 628decf6 | travail/nav37/listes/w37a.txt |
+| 15 | M2.nav37c | 3 | M1.ba-21 (…ugto) | 52c16914e4 | 65 | 71f44ff2 | travail/nav37/listes/t05.txt |
+| 16 | M2.nav37 | 3 | M1.ba-21 (…ugto) | f787364775 | 67 | e91a8d9e | travail/nav37/listes/t09.txt |
+| 17 | M2.nav37b | 3 | M2.a2-modules (…aexq) | a84ff0137c | 48 | 30518ba7 | travail/nav37/listes/a2mod.txt |
+| 18 | M2.nav37c | 3 | M1.ba-23 (…yayx) | dc0bb515cc | 120 | c3e853bc | travail/nav37/listes/t51.txt |
+| 19 | M2.nav37 | 3 | M2.s-secu37 (…ufyd) | 28120c988c | 49 | ee977f56 | travail/nav37/listes/t24.txt |
+| 20 | M2.nav37b | 3 | M2.s-droits37 (…kdr5) | 5138c37d5a | 238 | 39fd528e | travail/nav37/listes/droits.txt |
+| 21 | M2.nav37c | 3 | M2.a2-droits (…qacn) | 9995e282a6 | 21 | e3840871 | travail/nav37/listes/a2droits.txt |
+| 22 | M2.nav37 | 3 | M2.s-ki37 (…q8rw) | 3af1091e43 | 181 | 24baa46c | travail/nav37/listes/ki.txt |
+| 23 | M2.nav37b | 3 | M2.a2-plan (…u7bx) | 6e7638722d | 370 | b74a6bdf | travail/nav37/listes/a2plan.txt |
+| 24 | M2.nav37c | 3 | M2.a2-sql (…wqyx) | c8fb207d7a | 63 | 58570c02 | travail/nav37/listes/a2sql.txt |
+| 25 | M2.nav37 | 3 | M3.qmpost37 (…0lad) | 241264e936 | 65 | f4ce75fb | travail/nav37/listes/t35.txt |
+| 26 | M2.nav37b | 3 | M3.css37 (…chsd) | 72aa9b7d48 | 30 | e07b6dab | travail/nav37/listes/t28.txt |
+| 27 | M2.nav37c | 3 | M3.metier37 (…jhvk) | fd3b97127f | 41 | 6faadcf1 | travail/nav37/listes/t34.txt |
+| 28 | M2.nav37 | 3 | M3.qmpost37 (…v3rh) | 3e07094f56 | 64 | 825a4404 | travail/nav37/listes/t39.txt |
+| 29 | M2.nav37b | 3 | M2.a2-durch (…k4gy) | d82e2d16c8 | 492 | 20cd5e8f | travail/nav37/listes/a2durch.txt |
+| 30 | M2.nav37c | 3 | M2.s-noms37 (…o1ex) | aaba581c00 | 246 | ea1a0159 | travail/nav37/listes/noms.txt |
+| 31 | M2.nav37 | 3 | M3.css37 (…uxcq) | 6853ede4cd | 48 | 3bc78278 | travail/nav37/listes/t31.txt |
+| 32 | **M2.nav37** (FAIT 05:17Z, nav37b la saute) | 3 | M1.allumage (…s16j) | ee18deeb2c | 1 | 77dabd57 | travail/nav37/listes/stamm.txt |
+
+En attente : W9-37 @67a8f1ccff et W11-37 @af5d7aff74 (listes demandées à M3.css-finir, …0tjc) → passes 33 et 34 quand elles arrivent. Toute demande neuve : ajoutée en bas, numéro suivant.
+État : passes 1 et 32 FAITES par M2.nav37 ; passe 9 (ba-18) EN COURS chez M2.nav37. Exceptions au partage : 9 et 32 sont à M2.nav37 (elles étaient déjà lancées). Chaque porteur écrit « FAIT hh:mmZ » dans sa ligne quand le RENDU est parti.
