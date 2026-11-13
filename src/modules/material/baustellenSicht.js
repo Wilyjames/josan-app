@@ -273,7 +273,7 @@ export function sammelRueckgabePlan(gruppe, auswahl = {}, { wer = null, alle = f
  *  positionen : [{ artikelId, menge }]
  */
 export function sammelAusgabePlan(baustelle, positionen = [], { wer = null, empfaenger = "", empfaengerId = null,
-  empfaengerGeplant = null, abweichungGrund = "", gueltigeBaustellen = null, inventar = [] } = {}) {
+  empfaengerGeplant = null, abweichungGrund = "", gueltigeBaustellen = null, inventar = [], uebergabe = null } = {}) {
   const fehler = [], buchungen = [];
   if (!clean(baustelle)) fehler.push("Baustelle für die Ausgabe wählen");
   if (!clean(empfaenger)) fehler.push("Empfänger ist Pflicht — wer nimmt das Material entgegen?");
@@ -287,7 +287,7 @@ export function sammelAusgabePlan(baustelle, positionen = [], { wer = null, empf
     buchungen.push({ tor: "bewegungBuchen", daten: { artikelId: p.artikelId, typ: "ausgabe", baustelle: clean(baustelle),
       menge: m, wer, empfaenger: clean(empfaenger), empfaengerId: empfaengerId || null,
       empfaengerGeplant, abweichungGrund: clean(abweichungGrund) || undefined,
-      gueltigeBaustellen: gueltigeBaustellen || undefined, notiz: "Sammel-Ausgabe" } });
+      gueltigeBaustellen: gueltigeBaustellen || undefined, notiz: "Sammel-Ausgabe", ...(uebergabe || {}) } });   // HOTFIX ausgabe-art : die Felder der Übergabeart (ausgabeArt.js), nur wenn gewählt
   }
   if (!buchungen.length && !fehler.length) fehler.push("Keine Position mit Menge gewählt");
   return { buchungen, fehler };
