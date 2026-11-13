@@ -1291,15 +1291,6 @@
    "valeur_ein": "an",
    "fiche": "docs/schalter/ma_wochen_index.md",
    "migration": "20261113432580_m2_ma_zellen_index.sql"
-  },
-  {
-   "quelle": "read_from",
-   "cle": "kraftstoff:rueckzahlung_nur_genehmigt",
-   "prod": null,
-   "staging": null,
-   "valeur_ein": "an",
-   "fiche": "docs/schalter/kraftstoff-rueckzahlung-nur-genehmigt.md",
-   "migration": "20261113432930_kraftstoff_rueckzahlung_nur_genehmigt.sql"
   }
  ]
 }
