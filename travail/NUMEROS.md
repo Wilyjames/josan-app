@@ -35,12 +35,12 @@
 | 20261112431200 → 431290 | M2 | NOUVELLE réserve M2 hors SMART (posée par le coordinateur en chef, 12.11 10:30Z) |
 | 20261112431200 | M2.t-serveur (W1 vitesse, reprise M3) | verlauf_seite rend aussi le domaine brut — inscrit par M2 |
 | 20261112418440 | M1.ba-12 | T11 garde chat après la fin |
-| 20261112418450 | M1.ba-02 | T06 Urlaub accordé : raccourcir/annuler (garde trg_15v, AUS abwesenheit:aenderung_nach_genehmigung) |
+| 20261112418450 | M1.ba-02 | T06 Urlaub accordé : raccourcir/annuler (garde trg_15v, AUS abwesenheit:aenderung_nach_genehmigung) | — RETIRÉ 04:43Z (jamais posé) → 20261113432320
 | 20261112418460 | M1.ba-04 | T01 Arbeitsunfall (remplace 20261111418300, jamais attribué) | — RETIRÉ 04:10Z (jamais posé) → 20261113432240
 | 20261112418500 | M1.ba-14 | T49 retirer un message envoyé (AUS komm:zuruecknehmen) | (renuméroté par A 09:07Z : 418470 = T48)
-| 20261112418480 | M1.ba-05 | T02 dégâts : écriture directe fermée (AUS fuhrpark:schaden_nur_eigenes_fahrzeug) — réservé |
+| 20261112418480 | M1.ba-05 | T02 dégâts : écriture directe fermée (AUS fuhrpark:schaden_nur_eigenes_fahrzeug) — réservé | — RETIRÉ 04:43Z (jamais posé) → 20261113432330
 | 20261112418490 | M1.ba-11 | T47 FZ coupure de minuit — réservé |
-| 20261112418450 | M1.ba-02 | T06 Urlaub accordé : raccourcir/annuler |
+| 20261112418450 | M1.ba-02 | T06 Urlaub accordé : raccourcir/annuler | — RETIRÉ 04:43Z (jamais posé) → 20261113432320
 | 20261112418460 | M1 | T01 Arbeitsunfall (renuméroté depuis 418300, qui n'était pas dans la réserve) | — RETIRÉ 04:10Z (jamais posé) → 20261113432240
 | 20261112418470 | M1.ba-15 | T48 Bautagebuch (418440 était déjà à T11 : collision évitée) | — RETIRÉ 04:10Z (jamais posé) → 20261113432260
 
@@ -97,3 +97,5 @@
 | 20261113432290 | M2.a2-sql | M-2 FAUTE-A2-sql-05 smart_relais profils secondaires : smart_relais_beantworten/lage + aide smart_relais_meine_profile (AUS smart.staffelstab_lage) — train 37 (433110 proposé, non retenu) ; attribué par A.mig 04:10Z ; relecture A.mig |
 | 20261113432300 | M2.a2-partiels | FAUTE-A2-partiels-06 : part state:dokumente kontrolle_vorbereiten (recht sonder.kontrolle_vorbereiten), sous l interrupteur de règle comme 432110 — APRÈS 432110 — train 37 ; attribué par A.mig 04:10Z ; relecture A.mig |
 | 20261113432310 | M2.s-secu37 | T24 notification_upsert_gruppe (ex 20261112402170, jamais posée, sortie du 35 par ec0f28b05c ; corps inchangé md5 2f45ca63, git mv) — m2/t24-37-1113 — train 37 ; attribué par A.mig 04:25Z ; relecture A.mig |
+| 20261113432320 | M1.ba-13 (reprise ba-02) | t06 Urlaub accordé raccourcir/annuler (ex 20261112418450, OUI A.mig garde AVANT 9a35e59a / APRÈS 4d87fd43 ; corps md5 8c131fc3 inchangé, git mv) — m1/ba-02-train37-1113 @7f38fdf8fc — train 37 ; attribué par A.mig 04:43Z ; relecture A.mig |
+| 20261113432330 | M1.ba-13 (reprise ba-16) | T02 Schaden sur tout véhicule (ex 20261112418480, corps md5 86c67376 inchangé, git mv) — m1/t02-1112 @03f8b15442 — train 37 ; attribué par A.mig 04:43Z ; relecture A.mig (T02 = porte neuve sans chaîne Gate Sweep : point du propriétaire, ne pas trancher) |
