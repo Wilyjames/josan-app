@@ -1,5 +1,5 @@
 # FICHE DE FENÊTRE : A.mig (réécrite à CHAQUE battement ; la dernière version fait foi)
-- Mise à jour : 19:19Z (jumelle compte M4)
+- Mise à jour : 19:36Z (jumelle compte M4)
 - Session : jumelle sur le compte M4 (ancienne session du compte M1 arrêtée après PASSÉ 14:06Z), modèle claude-opus-5-5.
 - Coordinateur : M4 depuis 13:46Z (passation M1, confirmée par M1 13:51Z) ; RENDU, DEMANDE, BLOQUÉ → M4 par le bus.
 - Rôle et lot : relecture des migrations, sondes AVANT/APRÈS et diags, ordre de pose (FILE-37), numéros (travail/NUMEROS.md). Je ne pose JAMAIS ; je ne lis ni la prod ni le staging.
@@ -27,3 +27,4 @@
 - 18:55Z : 432630 v3 (8d4d999f) @6d1bf2ee6f pour wache1 ① (…h6x8, option a). Testée PG16 : monde neuf = forme prod ; monde « prod » = rien touché (xmin et ligne gardés) ; 2 passes. À vérifier quand ba-24 la monte : md5 8d4d999f, db-manifest vergleich 0.
 - 19:02Z : 38 @08b744651f : 432630 v3 montée (8d4d999f) ; 432540 montée (edb334ce = OUI 09:38Z), hors ordre OK.
 - 19:19Z : 432660 pause OUI (dcf01a52 @e4e41f4698), sondes @850a59c6a4. Reste : 432780, 420700, a2-partiels.
+- 19:36Z : numéros 39 : 432920 (D3 koord, M2.s-droits37, une seule migration), 432930 (D4 rueckzahlung, M2.a2-droits). Relecture à faire quand les fichiers arrivent.
