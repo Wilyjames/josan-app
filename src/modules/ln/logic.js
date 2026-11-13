@@ -24,6 +24,7 @@ import { weekEinsaetze, buildAbsences, isAbsent } from "../../lib/woche.js";
 import { isSakraFn } from "../../lib/lohn.js";
 import { dayDate, isoDay, montagVonWeekTag } from "../../lib/dates.js";
 import { isX, clean, gleicherName, splitUhrzeit } from "../../lib/format.js";
+import { istStorniert } from "../../lib/istStorniert.js";   // 13.11 · A3-lib-09 : « storniert » se lit plié, comme la paie
 
 /** Clé stable d'un LN dans state:ln (identique au legacy lnKey). */
 export const lnKey = (tag, bi, d) => `${tag}|${bi}|${d}`;
@@ -106,7 +107,7 @@ export function lnFehltFuerMa({ weeks = [], name, heute = new Date(), antraege =
   for (const w of weeks || []) for (const e of weekEinsaetze(w)) {
     if (!gleicherName(e.name, name) || !traegtLn(e.funktion)) continue;   // n°320
     if (abs && isAbsent(abs, e.name, dayDate(w.monday, e.tag))) continue;
-    if (clean(e.status) === "Storniert") continue;   // n°55
+    if (istStorniert(e.status)) continue;   // n°55
     if (e.ln) continue;                              // haken = bearbeitet
     const d = dayDate(w.monday, e.tag); const iso = d ? isoDay(d) : null;
     if (!iso || iso >= heuteIso) continue;           // seul le passé warnt
@@ -120,7 +121,7 @@ export function lnFehltGesamt({ weeks = [], heute = new Date() } = {}) {
   const heuteIso = isoDay(heute);
   const je = new Map(); // weekTag|bi|d -> {baustelle, datum, sakras[]}
   for (const w of weeks || []) for (const e of weekEinsaetze(w)) {
-    if (clean(e.status) === "Storniert" || e.ln) continue;
+    if (istStorniert(e.status) || e.ln) continue;
     const d = dayDate(w.monday, e.tag); const iso = d ? isoDay(d) : null;
     if (!iso || iso >= heuteIso) continue;
     const k = `${w.tag}|${e.block}|${e.tag}`;

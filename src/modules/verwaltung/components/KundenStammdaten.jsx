@@ -53,7 +53,7 @@ import {
   AUSFALL_REGELN, AUSFALL_REGEL_LABEL,
   kundenStammVon, normKunde, kundeSetzen, kundeAnlegenPruefen,
   rollenTabelle, rollenCodeSetzen, offeneRollenCodes, periodizitaetFuer,
-  istMusterTyp,
+  istMusterTyp, kundeEntscheidung,
 } from "../../../lib/kunden.js";
 
 /** Une pastille par degré de sûreté. UN STATUT SE LIT DANS SA PASTILLE, jamais
@@ -95,12 +95,12 @@ export default function KundenStammdaten({
     },
     [liste, offenerName, namen],
   );
+  // 13.11.2026 · A3-lib-07 : « réglé » se juge par la porte que le LN franchit
+  // (`kundeEntscheidung`), pas par un lnwTyp non vide : une fiche « manuell »
+  // reste bloquée au LN, un client réglé par son nom (kunden.js, kundeEntscheidung) ne l'est pas.
   const ungeregelt = useMemo(
-    () => namen.filter((n) => {
-      const f = liste.find((k) => clean(k.name).toLowerCase() === n.toLowerCase());
-      return !f || !normKunde(f) || !normKunde(f).lnwTyp;
-    }),
-    [namen, liste],
+    () => namen.filter((n) => !kundeEntscheidung(stammdaten, n).geregelt),
+    [namen, stammdaten],
   );
 
   const melde = (r) => {
@@ -205,7 +205,7 @@ export default function KundenStammdaten({
       {ungeregelt.length > 0 &&
         <div className="kst-warn" data-testid="kst-ungeregelt" data-anker="kunden.ungeregelt">
           <b>{tt("Ohne LNW-Typ")}: {ungeregelt.length}</b>
-          <span>{tt("Für diese Kunden entsteht kein Leistungsnachweis, solange niemand den Typ wählt. Der Name allein entscheidet nichts.")}</span>
+          <span>{tt("Für diese Kunden entsteht kein Leistungsnachweis, solange niemand einen Typ mit Vorlage wählt.")}</span>
           <div className="kst-tags">
             {ungeregelt.map((n) =>
               <button key={n} type="button" className="kst-tag" data-anker="kunden.ungeregelt-oeffnen"

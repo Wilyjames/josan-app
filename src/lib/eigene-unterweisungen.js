@@ -53,13 +53,13 @@ export async function eigeneUnterweisungen(maId) {
   // Complement : les lignes que la politique schulungen_eigene_select rend a
   // l'appelant. Un refus ici ne fait pas mentir le magasin, deja lu.
   try {
-    const { data, error } = await supabase
+    const nurEigene = nurEigeneAn(), q = supabase   // A3-lib-03 : interrupteur `unterweisung:nur_eigene` (docs/schalter/unterweisung-nur-eigene.md) — AUS = la requête d'avant, au bit près
       .from("schulungen")
-      .select("id,source_key,thema,datum,ablauf_am,notiz")
+      .select("id,source_key,thema,datum,ablauf_am,notiz" + (nurEigene ? ",mitarbeiter_id,deleted_at" : ""))
       .order("datum", { ascending: false })
       .limit(100);
-    if (error) return r;
-    return tabellenZeilenErgaenzen(r, data || []);
+    const { data, error } = await (nurEigene ? q.eq("mitarbeiter_id", maId).is("deleted_at", null) : q); if (error) return r;
+    return tabellenZeilenErgaenzen(r, data || [], new Date(), { maId, nurEigene });
   } catch { return r; }
 }
-import { leseFehlerFuer } from "./leseFehler.js"; import { DEMO } from "./storage.js"; import { demoOhneNetz } from "./demoWeltNetz.js";   // 09.11 APRÈS-A : DEMO / harnais muets aussi (table schulungen) — import en bas, hissé
+import { leseFehlerFuer } from "./leseFehler.js"; import { DEMO } from "./storage.js"; import { demoOhneNetz } from "./demoWeltNetz.js"; import { nurEigeneAn } from "./unterweisungSchalter.js"; export { UW_NUR_EIGENE_SCHALTER } from "./unterweisungSchalter.js";   // A3-lib-03 (13.11) : l interrupteur AUS de la table ; 09.11 APRÈS-A : DEMO / harnais muets aussi (table schulungen) — import en bas, hissé

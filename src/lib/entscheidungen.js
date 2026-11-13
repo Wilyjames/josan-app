@@ -86,7 +86,7 @@ import { ansichtenVon, istProfil } from "./roles.js"; import { vorStichtag } fro
 import { HERKUNFT_SCHICHTEN } from "./herkunft.js";
 // Les sept jours ne se réécrivent pas ici : `DAYS` est leur seule table, et
 // les sept mots sont au dictionnaire dans les cinq langues.
-import { DAYS } from "./dates.js";
+import { DAYS, berlinTag } from "./dates.js";
 // P030-3 · 11.11.2026 : une règle `nurRecht` ne va qu'aux profils qui portent
 // ce droit (la matrice existante, LUE seulement) — derrière le Schalter
 // read_from["entscheidungen:nur_recht"] = "an" (app_config) ; absent = AUS,
@@ -1306,7 +1306,7 @@ export function entscheidungen(welt) {
   const akten = aktenIndex(w.akten);
 
   return roheFile(w)
-    .filter((e) => !akten.has(e.id))
+    .filter((e) => !akteSchliesst(akten, e, jetzt))
     .map((e) => ({ ...e, rang: entscheidungRang(e, jetzt) }))
     .sort((a, b) => (b.rang - a.rang)
       || (ENTSCHEIDUNG_SCHWERE.indexOf(a.schwere) - ENTSCHEIDUNG_SCHWERE.indexOf(b.schwere))
@@ -1328,7 +1328,7 @@ function aktenIndex(akten) {
   }
   return m;
 }
-export { aktenIndex as entscheidungsAktenIndex };
+export { aktenIndex as entscheidungsAktenIndex }; const wocheVon = (x) => { const t = berlinTag(x); return t ? Math.floor((Date.parse(`${t}T00:00:00Z`) / 864e5 + 3) / 7) : null; }; function akteSchliesst(akten, e, jetzt) { const a = akten.get(e.id); if (!a) return false; const k = e.id.slice(e.id.indexOf(":") + 1); if (e.sid || (k !== SCHLUESSEL_GESAMT && k !== norm(e.baustelle))) return true; const wa = wocheVon(a.zeit), wj = jetzt == null ? null : wocheVon(jetzt); return wa == null || wj == null || wa === wj; }   // A3-lib-06 (13.11) — UNE DÉCISION FERME LE FAIT TEL QU'IL ÉTAIT. Un fait qui a son identité (sid, identifiant propre) reste fermé par son akte. Un fait D'ENSEMBLE (`gesamt`) ou nommé par son chantier (`ln_fehlt:<chantier>`, sans sid) revient chaque semaine : son akte ne le ferme que la semaine (lundi, jour de Berlin) de la décision. Heure inconnue (akte ou monde) = comme avant, l'akte ferme.
 
 // ------------------------------------------------------------
 //  LA FILE D'UN PROFIL.
@@ -1493,7 +1493,7 @@ export function entscheidungAbgleich(vorherIds, welt) {
   const ids = Array.isArray(vorherIds) ? vorherIds.map(text).filter(Boolean) : [];
   const roh = roheFile(welt);
   const akten = aktenIndex(welt && welt.akten);
-  const offen = new Set(roh.filter((e) => !akten.has(e.id)).map((e) => e.id));
+  const offen = new Set(roh.filter((e) => !akteSchliesst(akten, e, welt && welt.jetzt != null ? welt.jetzt : null)).map((e) => e.id));   // A3-lib-06 : la même règle que la file
   // Quelles règles ont répondu ce tour-ci ? Une règle est « muette » quand sa
   // seule entrée est un « nicht gemessen ». On lit la file BRUTE : une
   // décision nommée sur l'entrée « nicht gemessen » ne rend pas la source
@@ -1502,7 +1502,7 @@ export function entscheidungAbgleich(vorherIds, welt) {
 
   const out = {};
   for (const id of ids) {
-    if (akten.has(id)) { out[id] = ABSCHLUSS.ENTSCHIEDEN; continue; }
+    if (akten.has(id) && !offen.has(id)) { out[id] = ABSCHLUSS.ENTSCHIEDEN; continue; }
     if (offen.has(id)) { out[id] = ABSCHLUSS.OFFEN; continue; }
     const regel = id.split(":")[0];
     out[id] = stumm.has(regel) || !regelVon(regel) ? ABSCHLUSS.UNKLAR : ABSCHLUSS.ERLEDIGT;
