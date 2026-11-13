@@ -9,9 +9,12 @@
 // =============================================================================
 import postgres from "postgres";
 import { nachtTabellen } from "./tabellen.js";
+import { nachtLaeuft } from "./uhr.js";
 
 export default {
   async scheduled(event, env, ctx) {
+    // deux réveils par nuit (00:17 et 01:17 UTC) : un seul travaille, à 02:17 Berlin été comme hiver (uhr.js)
+    if (!nachtLaeuft(new Date(event.scheduledTime))) { console.log(JSON.stringify({ T18_UHR: "nicht 02:17 Berlin — nichts zu tun", geplant: new Date(event.scheduledTime).toISOString() })); return; }
     const sql = postgres(env.DB.connectionString, { max: 1, prepare: false, fetch_types: false });
     try {
       const abfrage = (text, params = []) => sql.unsafe(text, params);

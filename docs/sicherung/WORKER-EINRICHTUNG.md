@@ -59,8 +59,11 @@ commit ou un message. **Rien n'est déployé** tant que le propriétaire n'a pas
 - Le Worker **refuse** une clé privée à cet endroit (il ne fait alors rien).
 
 ## 6. L'heure (cron)
-- Déjà réglée dans `wrangler.toml` : `17 1 * * *`. Cloudflare compte en UTC : 02:17 à Berlin l'hiver, 03:17 l'été.
-  C'est la même heure que le pg_cron de 401800. Rien à faire, sauf pour la changer.
+- Déjà réglée dans `wrangler.toml` : deux réveils, `17 0 * * *` et `17 1 * * *` (Cloudflare compte en UTC).
+  `src/uhr.js` n'en laisse travailler qu'UN : **02:17 à Berlin, été comme hiver** (le dernier dimanche de mars,
+  où 02:17 n'existe pas : 03:17). L'autre réveil écrit une ligne `T18_UHR` au journal et s'arrête. Rien à faire.
+- Le pg_cron de 401800 reste à 01:17 UTC (03:17 l'été) : il ne fait que la photo du jour, idempotente, que le
+  Worker demande aussi lui-même avant d'exporter.
 
 ## 7. Le déploiement — geste À PART, avec sa question au propriétaire
 - Dans `workers/sicherung/` : `npm install`, puis `npx wrangler deploy`. L'app (`wrangler.jsonc` à la racine) n'est pas touchée.
