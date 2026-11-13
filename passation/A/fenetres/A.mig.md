@@ -1,4 +1,4 @@
-# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 13.11 02:02Z
+# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 13.11 02:45Z
 
 ## ÉTAT DE LA JUMELLE (à lire d'abord)
 - Main prise à 12:07Z après « PASSÉ A.mig @b62a48cf87 » (…i4bb). Adresse bus inchangée : A.mig. Je relis, je ne pose rien.
@@ -111,6 +111,7 @@
 - 00:59Z : 418460 + 418640 SORTIES aussi (revert arbeitsunfall). FILE-36 v3 (10) : a/mig-1111 @3a18419f2b docs/a-mig-34/FILE-36-v3.txt 70da34a4 + sondes-36-v3.sql 9d29549b (29 objets), validée AVANT 0 / APRÈS 0, registre 10/10, app_state 94→95, rechte +1, role_permissions +2 (…3v8a). v1/v2 REMPLACÉES. Ordre : 418470→431350→431410→418650→420600→420800→431400→431420→432100→432110. Tête @d0569a5b4e a encore 418460/418640 → recomparer (scratchpad file36v3.txt). Scripts : fin/t36v3.sql, val-36-v3.sql.
 - 01:30Z : tête gelée @2dc8575eb8 = FILE-36 v3 (…ky00). M2 envisage d'autres retraits (pas décidés) : v4 sans 418650/431400 (8, app_state 94→94, FILE e4ddc3b1, sonde 32904892) et v5 sans 418470 en plus (7, FILE 91f1a02a, sonde a5ad282c) : PROJETS validés AVANT 0 / APRÈS 0, dans scratchpad fin/ (FILE-36-v4/v5.txt, sondes-36-v4/v5.sql, val-36-v4/v5.sql) ; à pousser sur a/mig-1111 seulement sur décision de M2. Dépendances : aucune.
 - 02:02Z : DÉCISION M2 01:52Z → FILE-36 v6 (5) PUBLIÉE a/mig-1111 @59f3cda9e2 : FILE-36-v6.txt df1e1e11, sondes-36-v6.sql ab14cca2 (7 objets), validée AVANT 0 / APRÈS 0, registre 5/5, app_state 94→94, droits inchangés (…ehfc). Ordre : 431350→431410→431420→432100→432110 (+431220 déjà en prod). 4e tête gelée a/train36-1112 @ee18deeb2c = v6 (6 md5 égaux) (…h7ug). chef-36 l'appelle « FILE v5 » : c'est la même liste. J'attends le GO. v1–v5 remplacées.
+- 02:45Z : rien de neuf. Tête 36 toujours @ee18deeb2c = FILE-36 v6. J'attends le GO de M2 (après le rejeu de t-urgent, les lecteurs, t34-a et la réponse du propriétaire).
 - EN ATTENTE : GO prod de l express par M2 ; sort de G10 429910 (431350 AN couvre-t-elle le Fixgehalt ? à M2).
 - À faire : étage 2 de 431500 ; v2 éventuelle de fzteam (train suivant) ; entrée manifeste G8 ; mesure PGlite de trg_00 si elle est exigée ; suivre la pose du 35 (sonde v2).
 - J'attends (ancien) : T18 v3 (cron 17 1, vidage après R2, m02, fusion) ; T25 + correctif de wiederherstellung_tabellen ; composition du 35 ; le GO du 34 et la composition du 35 (pour sondes-35.sql).
