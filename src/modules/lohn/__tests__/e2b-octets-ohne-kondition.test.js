@@ -207,7 +207,8 @@ describe("E2b OCTETS : le témoin positif", () => {
     const o = JSON.parse(oktette("2026-10").nachweisB);
     expect(o.lohnkosten.grundlohn.versionen.map((v) => [v.satz, v.stunden, v.summe])).toEqual([[20, 8, 160], [14, 8, 112]]);
     const faux = JSON.parse(oktette("2026-10").nachweisB); faux.lohnkosten.grundlohn.versionen[0].summe += 1;
-    expect(ohneM11Versionen(JSON.stringify(faux)), "des versions qui ne refont pas la ligne restent").toContain("versionen");
+    expect(JSON.parse(ohneM11Versionen(JSON.stringify(faux))).lohnkosten.grundlohn.versionen, "des versions qui ne refont pas la ligne restent").toHaveLength(2);
+    expect(JSON.parse(ohneM11Versionen(JSON.stringify(o))).lohnkosten.grundlohn.versionen, "des versions qui refont la ligne s'ôtent").toBeUndefined();
   });
   it("une version au 1er octobre change les octets d'octobre, et le banc le voit", () => {
     konditionenAnwenden([{ id: "w1", mitarbeiterId: MA_A.id, art: "grundlohn", wert: 16.5, gueltigAb: "2026-10-01" }]);
