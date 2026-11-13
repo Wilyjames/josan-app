@@ -10,7 +10,7 @@ import { prepFile } from "../../lib/files.js";
 import { fehlerInSicht } from "../../lib/fehlerInSicht.js";
 import { abwesenheitDatumFehler, DATUM_UNGUELTIG_TEXT } from "../abwesenheit/logic.js";
 import { C2Krank, C2Gespraech, C2Sonst, C2Vorschuss } from "./MaC2Einreichen.jsx";
-import { ANTRAG_LABEL, antragWerte, antragMitDatei } from "./ma-c2-verdrahtung.js";
+import { ANTRAG_LABEL, antragWerte, antragMitDatei, zurueckMelden } from "./ma-c2-verdrahtung.js";
 import "./ma-c2-host.css";
 import { schalterAn } from "../../data/backendFlag.js";
 import { ARBEITSUNFALL_SCHALTER } from "../arbeitsunfall/logic.js";
@@ -45,7 +45,7 @@ export default function MaC2Antrag({ typ, onClose, onSubmit }) {
   }, [onClose]);
   if (!Sicht) return null;
 
-  const onAktion = ({ a }) => { if (a === "w-sheetx" || a === "w-sheet" || a === "hintergrund") onClose && onClose(); };
+  const onAktion = ({ a }) => { if (a === "w-sheetx" || a === "w-sheet" || a === "hintergrund") onClose && onClose(); if (a === "w-sheet") zurueckMelden(); };   // A2-ma-20
   const onSenden = async (form) => {
     setFehler(""); setFeld([]);
     const { von, bis, detail, betrag, datei } = antragWerte(typ, form);

@@ -44,7 +44,7 @@ import { useTeamPush } from "./teamPush.js";
 import { usePaletteTeam } from "./paletteLaden.js";
 import { useTeamMaGesendet } from "./useTeamMaGesendet.js";
 // FIX-TEAM · inventaire n°5 : « Anträge & Belege » ouvre la FEUILLE palette (C2Menu), plus la grille emoji legacy de l'onglet antr
-import MaC2EinreichenBlatt from "../ma-einreichen/MaC2EinreichenBlatt.jsx";
+import MaC2EinreichenBlatt from "../ma-einreichen/MaC2EinreichenBlatt.jsx"; import { EINREICHEN_ZURUECK_EVENT } from "../ma-einreichen/ma-c2-verdrahtung.js";
 import GesendetBlatt from "./GesendetBlatt.jsx"; import { fuerDichPastille } from "./fuerDichPalette.js";   // t-mateam V-08, V-07
 import { blattZiel } from "./antraegeBlatt.js";
 import { schichtZumOeffnen, bauAktiv } from "./schichtOeffnen.js";
@@ -82,7 +82,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   const [marke, setMarke] = useState(0);
   const [fehler, setFehler] = useState("");
   const [blatt, setBlatt] = useState(false);   // FIX-TEAM n°5 : la feuille « Anträge & Belege »
-  const michId = (me && me.id) || null;
+/* AUDIT2-1113 A2-ma-20 : un formulaire ouvert DEPUIS cette feuille y revient par « Zurück » (EINREICHEN_ZURUECK_EVENT). */ const ausBlatt = useRef(false); useEffect(() => { if (typeof window === "undefined") return undefined; const h = () => { if (ausBlatt.current && !nurLesen) { ausBlatt.current = false; setBlatt(true); } }; window.addEventListener(EINREICHEN_ZURUECK_EVENT, h); return () => window.removeEventListener(EINREICHEN_ZURUECK_EVENT, h); }, [nurLesen]);   const michId = (me && me.id) || null;
   const { zeilen, zahlen } = useTeamMaChats({ data, name, me, msgs, marke, nurLesen, glocke: glocke.list || [] });
 
   const { held, checkin, offen } = useTeamMaHeld({ data, name, me, nurLesen, toast, eigeneLesung: false });   // rev-mateam : le chiffre vient de Für dich (fd), une lecture
@@ -95,7 +95,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   const vb = useTeamVollbild();
   const qc = useQueryClient();
   // B1-r8 : le retour à la liste invalide CIBLÉ les deux lectures de l'écran (Alle Mitarbeiter, groupes) — la clé change aussi (marke), mais Heute lit « team-gruppen-meine » sous une autre clé
-  const zurueck = useCallback(() => { setAktiv(null); setVoll(false); setAnsicht("list"); setMarke((m) => m + 1); qc.invalidateQueries({ queryKey: ["team-alle"] }); qc.invalidateQueries({ queryKey: ["team-gruppen-meine"] }); }, [qc]); useTeamZurueckGeste(ansicht !== "list" && !breit && !nurLesen, zurueck);   // rev-mateam P007-1 : Retour ferme le sous-écran
+  /* AUDIT2-1113 (Team) : au téléphone le fil cache la liste où vit l'alerte — l'échec de « Privat schreiben » se dit aussi par toast, */ /* et le retour à la liste efface l'alerte périmée. */ const sagFehler = useCallback((m) => { setFehler(m); if (typeof toast === "function") toast(m, "err"); }, [toast]); const zurueck = useCallback(() => { setFehler(""); setAktiv(null); setVoll(false); setAnsicht("list"); setMarke((m) => m + 1); qc.invalidateQueries({ queryKey: ["team-alle"] }); qc.invalidateQueries({ queryKey: ["team-gruppen-meine"] }); }, [qc]); useTeamZurueckGeste(ansicht !== "list" && !breit && !nurLesen, zurueck);   // rev-mateam P007-1 : Retour ferme le sous-écran
 
   const oeffne = useCallback(async (z) => {
     setFehler("");
@@ -105,7 +105,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
     if (u && u.unter) { setUnter(u.unter); return setAnsicht("unter"); }
     if (u) return setAnsicht(u.ansicht);
     if (z.art === "dispo") return setAnsicht("dispo");   // M4 : le fil MA ↔ Dispo (sendDispo de prod)
-    if (z.art === "abt") { setAktiv({ art: "abteilung", konvId: z.konvId, abteilung: { id: z.schluessel, label: z.titel }, archiviert: !!z.archiviert }); return setAnsicht("fil"); }
+    if (z.art === "abt") { setAktiv({ art: "abteilung", konvId: z.konvId, abteilung: { id: z.schluessel, label: z.titel }, archiviert: false }); return setAnsicht("fil"); }   // AUDIT2-1113 A2-ma-11 : un fil d'Abteilung classé par le bureau s'écrit encore (chat/logic.js konvArchiviert : null pour une Abteilung ; senden le rouvre)
     if (z.art === "bau") {
       // R7 : le fil d'une Baustelle s'ouvre par schichtKonvId (en mode tables, l'id logique ne désigne aucune conversation)
       // FIX-TEAM 09.11 : l'id du fil vient de z.konvId (la ligne porte id « bau:… ») ; le titre de la ligne pour le héros
@@ -127,10 +127,10 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
     let konvId;
     try {
       konvId = await chatRepository.direktOeffnen({ schichtId: schicht.id, michName: name, partnerName, partnerProfilId: partner.id });
-    } catch (e) { console.warn("[team] direktOeffnen", e); setFehler((e && e.message) || "direktOeffnen"); return; }
-    if (!konvId) { setFehler(tt("Dieser Faden ist noch nicht angelegt")); return; }
+    } catch (e) { console.warn("[team] direktOeffnen", e); sagFehler((e && e.message) || "direktOeffnen"); return; }
+    if (!konvId) { sagFehler(tt("Dieser Faden ist noch nicht angelegt")); return; }
     setVoll(false); setAktiv({ art: "direkt", konvId, schicht, partner, archiviert: !!(aktiv && aktiv.archiviert) }); setAnsicht("fil");
-  }, [data, name, nurLesen, tt, aktiv]);
+  }, [data, name, nurLesen, tt, aktiv, sagFehler]);
 
   // FIX-TEAM 09.11 (point 6) : au bureau, le fil du chantier du jour s'ouvre d'office, une seule fois (retour = l'accueil)
   const standardOffen = useRef(!!(startAbteilung && startAbteilung.direkt));   // KOMM-12 : venu du Plan pour un chat privé, pas le chantier d'office
@@ -185,7 +185,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
     const z = blattZiel(e, { nurLesen });
     if (!z) return;
     if (z.art === "dispo") { setDispoThema(z.topic); setAktiv(null); setAnsicht("dispo"); return; }
-    if (z.art === "formular") { if (einreichen) einreichen(z.formular); return; }
+ausBlatt.current = z.art === "formular" && !!einreichen;   /* A2-ma-20 */     if (z.art === "formular") { if (einreichen) einreichen(z.formular); return; }
     zurAbteilung(z);
   }, [nurLesen, einreichen, zurAbteilung]);
   const blattEl = blatt && !nurLesen ? <MaC2EinreichenBlatt nurLesen={nurLesen} onClose={() => setBlatt(false)} onWahl={wahl} /> : null;
