@@ -265,14 +265,20 @@ describe("hotfix Ausgabe-Art 13.11 — rendu (Admin et Material-Manager)", () =>
         expect(String(nach[nach.length - 1].fotoId || "")).not.toBe("");
         // ④ le MATERIAL-VERLAUF (Material › QR-Verfolgung & Verlauf › « Verlauf », App.jsx seg « verlauf ») :
         //    colonne « Aktion » = « Ausgabe · 📍 Abgelegt: Container 3 » (visible à 390 ; nav37 …v76m 1, …eqa0 1).
-        const verlaufKnopf = page.locator('button[data-gruppe="verfolgung"]', { hasText: /^\s*Verlauf\s*$/ }).locator("visible=true");
-        if (!(await verlaufKnopf.count())) {
-          // après une 1re Ausgabe, Material-QR montre « Überblick · Prüfen & Entscheiden · Journal & Verlauf » (nav37 …eqa0, NB pilote)
-          const bereich = page.locator("button, a", { hasText: /QR-Verfolgung & Verlauf|Journal & Verlauf/ }).locator("visible=true");
-          if (await bereich.count()) { await bereich.first().click(); await warten(1500); }
-        }
-        await verlaufKnopf.first().click();
+        // Le bouton « Verlauf » du groupe verfolgung peut être masqué par la barre « Überblick · Prüfen & Entscheiden ·
+        // Journal & Artikel » (RENDU nav37b …x09k) : clic par le DOM ; sinon « Journal & Artikel » (le Journal porte la puce).
+        const geklickt = await page.evaluate(() => {
+          const b = [...document.querySelectorAll('button[data-gruppe="verfolgung"]')].find((x) => /^\s*Verlauf\s*$/.test(x.textContent || ""));
+          if (b) { b.click(); return true; } return false;
+        });
         await warten(2000);
+        befund.push({ name: k(4) + "-weg", verlaufKnopf: geklickt });
+        if (!(await page.getByText("📍 Abgelegt: Container 3").locator("visible=true").count())) {
+          const tab = page.locator("button, a, [role=tab]", { hasText: /Journal & (Artikel|Verlauf)/ }).locator("visible=true");
+          if (await tab.count()) { await tab.first().click(); await warten(2000); }
+          const j = page.locator('[data-anker="material.verfolgung-tab-journal"]').locator("visible=true");
+          if (await j.count()) { await j.first().click(); await warten(2000); }
+        }
         const doku = page.getByText("📍 Abgelegt: Container 3").locator("visible=true");
         await doku.first().waitFor({ timeout: 30000 });
         await doku.first().scrollIntoViewIfNeeded().catch(() => {});
