@@ -39,12 +39,12 @@ const git = (cwd, args) => spawnSync("git", args, { cwd, encoding: "utf8" });
 // Fixtures — jamais le vrai Wortlaut : il est en LECTURE SEULE, et un banc
 // qui écrirait dedans serait exactement la faute que ce garde surveille.
 const SAUBER = [
-  "« ceci est un texte de Wilfrid »   [→ (140)",
+  "« ceci est un texte de Proprietaire »   [→ (140)",
   "« et celui-la aussi »              [→ (141)",
 ].join("\n");
 
 const DOUBLON = [
-  "« ceci est un texte de Wilfrid »   [→ (155)",
+  "« ceci est un texte de Proprietaire »   [→ (155)",
   "« et celui-la aussi »              [→ (156)",
   "« et voici le troisieme »          [→ (155)",
 ].join("\n");
@@ -112,13 +112,13 @@ describe("n°298 · UNIT — le registre se lit, et le doublon se nomme", () => 
     expect(b.gesamt).toBe(5); // les quatre sous-points sont VUS, pas jugés
   });
 
-  it("④ le message mesure et ne prescrit rien — le Wortlaut est le document de Wilfrid", () => {
+  it("④ le message mesure et ne prescrit rien — le Wortlaut est le document de Proprietaire", () => {
     const msg = formatiereBefund(pruefeRegister(DOUBLON));
     expect(msg).toContain("(155)");
     expect(msg).toContain("lignes 1, 3");
     expect(msg).toContain("le plus haut numero du registre est 156");
     // Le garde ne propose JAMAIS le numéro suivant : numéroter est un acte
-    // de Wilfrid, et le registre porte des trous voulus (13, 15, 145-151).
+    // de Proprietaire, et le registre porte des trous voulus (13, 15, 145-151).
     expect(msg).not.toContain("157");
   });
 
@@ -181,7 +181,7 @@ describe("n°298 · KETTE — la porte du commit appelle la règle, et son verdi
     const dir = baueDepot(DOUBLON);
     try {
       // Le doublon entre par la porte de secours de git (--no-verify) :
-      // le garde est un garde, pas une serrure — Wilfrid reste maître de
+      // le garde est un garde, pas une serrure — Proprietaire reste maître de
       // son propre document.
       expect(commit(dir, "doublon force", ["--no-verify"]).status).toBe(0);
       writeFileSync(join(dir, "autre.txt"), "un fichier de campagne\n", "utf8");
@@ -219,7 +219,7 @@ describe("n°298 · KETTE — armé ici, et une seule implémentation pour deux 
   // n'est caché pour autant : ⑫ juste en dessous mesure, dans ses propres
   // dépôts temporaires, le prix exact de cette absence (le garde est inerte,
   // le doublon entre). L'exigence reste entière là où le dépôt est armé — sur
-  // le PC de Wilfrid, où les crochets travaillent.
+  // le PC de Proprietaire, où les crochets travaillent.
   it("⑪ ce dépôt-ci pointe sur le dossier de crochets VERSIONNÉ", (ctx) => {
     const pfad = git(RACINE, ["config", "--get", "core.hooksPath"]).stdout.trim();
 

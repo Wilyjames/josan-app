@@ -2,7 +2,7 @@
 //  QM3 · 01.10.2026 — LA LAGE DU QUALITÄTSMANAGEMENT : CE QU'IL A À FAIRE,
 //  RANGÉ DANS LES SIX ESPACES DE SON CONCEPT.
 //
-//  POURQUOI CE FICHIER EXISTE. Wilfrid, le 01.10 : « Il manque un module dans
+//  POURQUOI CE FICHIER EXISTE. Proprietaire, le 01.10 : « Il manque un module dans
 //  ce profil qui guide le Qualitätsmanager à avoir un Übersicht general de tt
 //  ce qu il a a faire… il doit avoir en quelque sorte un QM assistant qui le
 //  guide dans son analyse. » Mesuré le même jour : le profil ouvrait l'app sur
@@ -122,7 +122,7 @@ export function qmUngeordneteRegeln() {
 // ============================================================
 //  07.10.2026 · Q2 — LES TROIS PHASES DU CHANTIER.
 //
-//  ORDRE DE WILFRID : « Pour le controle qualité son profil devrait etre
+//  ORDRE DE PROPRIETAIRE : « Pour le controle qualité son profil devrait etre
 //  orienté en trois phase...preparation avant le baustelle ..le travail fait
 //  pendant le baustelle et ce qui vient apres le baustelle. »
 //
@@ -222,7 +222,7 @@ export function qmLage(welt, { profil = "qm" } = {}) {
     //  dans sa liste ; la file les lui retire donc TOUTES, et ces deux espaces
     //  du §8 du concept restaient vides quoi qu'il arrive. Un écran qui
     //  afficherait là « rien n'est ouvert » dirait du droit qu'il est du
-    //  calme. L'écran le nomme ; QUI A LE DROIT RESTE À WILFRID.
+    //  calme. L'écran le nomme ; QUI A LE DROIT RESTE À PROPRIETAIRE.
     const quellen = r.regeln.filter((regel) => erreichbar.has(zielFuer(regel, prof)));
     return {
       code: r.code, wort: r.wort, satz: r.satz, aufgaben: r.aufgaben,

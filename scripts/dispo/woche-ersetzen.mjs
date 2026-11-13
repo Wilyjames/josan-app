@@ -2,7 +2,7 @@
 //  WORTLAUT 527 : UNE SEMAINE DU PLAN REMPLACÉE PAR SON ONGLET DU CLASSEUR,
 //  SELON LES EXIGENCES DE L'APPLICATION.
 //
-//  Wilfrid, CEO, 09.10.2026 : « dsponieren ce plan dans le KW 42. adapte et
+//  Proprietaire, CEO, 09.10.2026 : « dsponieren ce plan dans le KW 42. adapte et
 //  n oublie aucune info..,,le kw42 doit a 100% entprechen ce plan », puis
 //  « corrige », puis « u dois le faire selon les aufforderung de l app ».
 //
@@ -17,7 +17,7 @@
 //  clause 433 l'a fait le 07.10 pour les KW 41 et 42.
 //
 //  CE QUE L'APPLICATION EXIGE EN PLUS, et qui fait « adapter » :
-//    ① les noms déjà tranchés par Wilfrid (clause 432) ;
+//    ① les noms déjà tranchés par Proprietaire (clause 432) ;
 //    ② chaque nom rattaché à sa fiche par la règle de la maison (n°321, n°343,
 //       n°345), parce que la porte du planning refuse un nom sans fiche et
 //       que la paie retrouve l'homme par son nom ;
@@ -32,7 +32,7 @@
 //    · PHOTO `backup:woche-ersetzen:<ts>` dans la base, insérée puis relue ;
 //    · COMPARE-AND-SWAP sur la version lue ; TRACE au Verlauf ;
 //    · RETOUR : `--wiederherstellen=<ts> --anwenden`.
-//  L'écriture en production est jouée par Wilfrid lui-même, comme pour 377
+//  L'écriture en production est jouée par Proprietaire lui-même, comme pour 377
 //  et 515.
 //
 //  USAGE
@@ -368,7 +368,7 @@ export async function main(argv = process.argv.slice(2), { sqlTuer = null, freig
   if (!klassor) { console.error("REFUS : --klassor=<chemin du classeur> est obligatoire."); process.exit(2); }
 
   //  ① LE CLASSEUR, lu avant de toucher au monde. Son heure s'imprime : le
-  //     07.10, un classeur lu pendant que Wilfrid l'enregistrait a donné un
+  //     07.10, un classeur lu pendant que Proprietaire l'enregistrait a donné un
   //     plan de 7 Kästen et une écriture de 11.
   let wb, mtime;
   let klassorSha256;
@@ -456,14 +456,14 @@ export async function main(argv = process.argv.slice(2), { sqlTuer = null, freig
   console.log(`  avant    : ${vorher.kaesten} Kästen, ${vorher.schichten} Schichten, ${vorher.personen} affectations, ${vorher.material} matériels, ${vorher.zellenMitId} cases avec identifiant`);
   console.log(`  après    : ${nachher.kaesten} Kästen, ${nachher.schichten} Schichten, ${nachher.personen} affectations, ${nachher.material} matériels, ${nachher.zellenMitId} cases avec identifiant`);
   console.log(`  Baustellen après : ${nachher.baustellen.join(" · ")}`);
-  console.log(`\n  NOMS TRANCHÉS par Wilfrid (${entschieden.length} cases) :`);
+  console.log(`\n  NOMS TRANCHÉS par Proprietaire (${entschieden.length} cases) :`);
   for (const n of entschieden) console.log(`    · Kasten ${n.bi}, jour ${n.d}, ${n.feld} : « ${n.von} » → « ${n.nach} »`);
   const nachArt = (a) => namen.filter((n) => n.art === a);
   console.log(`\n  NOMS RATTACHÉS À LEUR FICHE (${fiches(namen, "gleich")} égaux, ${fiches(namen, "umgestellt")} réordonnés, ${fiches(namen, "schon-entschieden")} déjà tranchés) :`);
   for (const n of [...nachArt("gleich"), ...nachArt("umgestellt"), ...nachArt("schon-entschieden")])
     console.log(`    · ${n.art.padEnd(17)} « ${n.roh} » → « ${n.nach} » (${n.maId}) × ${n.zellen}`);
   const offen = [...nachArt("unbekannt"), ...nachArt("mehrdeutig")];
-  console.log(`\n  NOMS SANS FICHE, écrits tels que le classeur les porte, à trancher par Wilfrid (${offen.length}) :`);
+  console.log(`\n  NOMS SANS FICHE, écrits tels que le classeur les porte, à trancher par Proprietaire (${offen.length}) :`);
   for (const n of offen) console.log(`    ! ${n.art.padEnd(10)} « ${n.roh} » × ${n.zellen}${n.kandidaten.length ? `   fiches proches : ${n.kandidaten.join(" ; ")}` : "   aucune fiche proche"}`);
   console.log(`\n  NOMS INCOMPLETS RELIÉS À LEUR SEULE FICHE PROCHE (${aufgeloest.verknuepft.length}) :`);
   for (const v of aufgeloest.verknuepft) console.log(`    · « ${v.roh} » → « ${v.nach} » (${v.maId}) × ${v.zellen}`);
@@ -668,10 +668,10 @@ export function verlaufSpuren({ neueFiches, tag, klassor, ausKlassor, vorher, na
   const spuren = [];
   //  La forme de l'écran pour une fiche créée (`neuerMitarbeiterMitSpur`).
   for (const f of neueFiches) spuren.push({ ...verlaufEintrag({ aktion: "mitarbeiter_angelegt", ref: f.id,
-    vorher: null, nachher: f.name, details: { id: f.id }, grund: "Wortlaut 528, ordre de Wilfrid du 09.10.2026" }), domaene: "stammdaten" });
+    vorher: null, nachher: f.name, details: { id: f.id }, grund: "Wortlaut 528, ordre de Proprietaire du 09.10.2026" }), domaene: "stammdaten" });
   if (woche) spuren.push(verlaufEintrag({ aktion: "plan_woche_ersetzt", ref: { tags: [tag], datei: String(klassor).split(/[\\/]/).pop().slice(0, 200) },
     details: `${tag} remplacée par l'onglet ${ausKlassor.blatt} : ${vorher.kaesten} → ${nachher.kaesten} Kästen, ${vorher.schichten} → ${nachher.schichten} Schichten ; photo ${photoKey}`,
-    grund: "Wortlaut 527, ordre de Wilfrid du 09.10.2026", vorher: `${tag}:${vorher.kaesten}`, nachher: `${tag}:${nachher.kaesten}` }));
+    grund: "Wortlaut 527, ordre de Proprietaire du 09.10.2026", vorher: `${tag}:${vorher.kaesten}`, nachher: `${tag}:${nachher.kaesten}` }));
   if (geplant.length) {
     const sorted = [...geplant].sort();
     const ref = { tags: [tag], familien: sorted.length, hash: createHash("sha256").update(sorted.join("\n")).digest("hex").slice(0, 12) };

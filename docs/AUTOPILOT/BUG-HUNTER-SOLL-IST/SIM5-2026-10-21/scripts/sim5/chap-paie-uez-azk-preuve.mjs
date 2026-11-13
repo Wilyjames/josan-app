@@ -1,5 +1,5 @@
 // ============================================================
-//  SIM5-2026-10-21 · TRAIN LOHN — ORDRE PAIE n°2 de Wilfrid (23h20, via le
+//  SIM5-2026-10-21 · TRAIN LOHN — ORDRE PAIE n°2 de Proprietaire (23h20, via le
 //  coordinateur cloud) : « le ÜZ ne marche pas et n'est pas reconnu ».
 //  PROUVER A L'ECRAN avant toute correction (ne rien corriger ici).
 //
@@ -18,7 +18,7 @@
 //
 //  Preparation faite par LECTURE DE CODE (src/modules/lohn/nachweis.js,
 //  commentaire n°282) : le champ uez est VOLONTAIREMENT fige a 0 depuis la
-//  retractation du regime Zuschlag (Wortlaut 154, decision de Wilfrid du
+//  retractation du regime Zuschlag (Wortlaut 154, decision de Proprietaire du
 //  19.08) -- les heures au-dela du contrat partent en AZK Aufbau, jamais
 //  payees en plus. C'est un CANDIDAT de lecture de code, PAS une preuve :
 //  le verdict final vient de l'ecran, pas de cette note.
@@ -39,7 +39,7 @@ const BUILD_ATTENDU = "index-6_SYAMZ3.js";
 const NOMS_JEU = ["Alice Muster", "Benoit Muster", "Cem Muster", "Daria Muster", "Elena Beispiel"];
 const M_ID = { "Alice Muster": "M01", "Benoit Muster": "M02", "Cem Muster": "M03", "Daria Muster": "M04", "Elena Beispiel": "M05" };
 
-// ---- Règle A17 de Wilfrid (22h15 réel, relayée par le coordinateur) : la
+// ---- Règle A17 de Proprietaire (22h15 réel, relayée par le coordinateur) : la
 // paie est exacte au centime. Les montants attendus pour AUJOURD'HUI (22.10,
 // avant que UP-M03/05.11 et BUERO-M05/06.11 n'entrent en vigueur) sont les
 // SHIFT-GROSS-M0X du recalcul manuel indépendant (checkpoint BASE), déjà
@@ -184,7 +184,7 @@ async function main() {
     r.sujets_scannes = [];
     r.jour_plus_de_8h_trouve = null;
 
-    // ---- A17 (Wilfrid, 22h15 reel) : paie exacte au centime pour M01-M05 ----
+    // ---- A17 (Proprietaire, 22h15 reel) : paie exacte au centime pour M01-M05 ----
     const oracleParM = oracleShiftGrossCents();
     r.a17_paie_centime = {};
 
@@ -427,14 +427,14 @@ async function main() {
       r.verdict_detail = `0/${(r.sujets_scannes || []).length} sujet(s) atteint(s) ce tour -- aucune donnee lue, voir sujets_scannes pour la cause (ex. selecteur Mitarbeiter non resolu). Ne pas lire ceci comme "aucune instance" : le balayage n'a pas eu lieu.`;
     } else if (!r.jour_plus_de_8h_trouve) {
       r.verdict = "AUCUNE_INSTANCE_TROUVEE";
-      r.verdict_detail = `Aucun des ${sujetsLusAvecSucces.length}/5 sujets lus avec succes ne porte de journee avec Std > 8h dans les donnees actuellement visibles sur le Nachweis (sujets non lus cette passe : ${(r.sujets_scannes || []).length - sujetsLusAvecSucces.length}). Impossible de prouver ou de refuter la clause ÜZ sans une telle journee -- ne PAS en fabriquer (le role lohn ne saisit pas les Istzeiten, et aucune horloge n'est truquee). A signaler : une ligne Durchfuehrung/bureau doit semer un jour reel >8h si Wilfrid veut cette preuve.`;
+      r.verdict_detail = `Aucun des ${sujetsLusAvecSucces.length}/5 sujets lus avec succes ne porte de journee avec Std > 8h dans les donnees actuellement visibles sur le Nachweis (sujets non lus cette passe : ${(r.sujets_scannes || []).length - sujetsLusAvecSucces.length}). Impossible de prouver ou de refuter la clause ÜZ sans une telle journee -- ne PAS en fabriquer (le role lohn ne saisit pas les Istzeiten, et aucune horloge n'est truquee). A signaler : une ligne Durchfuehrung/bureau doit semer un jour reel >8h si Proprietaire veut cette preuve.`;
     } else {
       const j = r.jour_plus_de_8h_trouve;
       const uezNonNul = parseHeures(j.jour.uez) > 0;
       r.verdict = uezNonNul ? "PASS" : "FAILED";
       r.verdict_detail = uezNonNul
         ? `La colonne ÜZ affiche ${j.jour.uez} pour le ${j.jour.datum} (${j.sujet}, Std.=${j.jour.std}) -- le regime semble actif contrairement a ce que le code laissait attendre.`
-        : `La colonne ÜZ affiche "${j.jour.uez}" (lu comme 0 ou vide) pour le ${j.jour.datum} (${j.sujet}, Std.=${j.jour.std} > 8h). Aucun champ de saisie ÜZ trouve (champ_uez_saisissable=${j.champ_uez_saisissable}). AZK Aufbau pour ce mois : ${j.azk && j.azk.trouve ? j.azk.aufbau : "panneau AZK introuvable"}. CONCORDANT avec le code (nachweis.js, n°282 : uez fige a 0, regime retracte au profit de l'AZK depuis la decision de Wilfrid du 19.08, Wortlaut 154) -- mais la DEMANDE DE WILFRID (23h20) dit explicitement que le ÜZ 'ne marche pas et n'est pas reconnu', ce qui suggere qu'il n'a PAS ete informe de sa propre decision du 19.08, OU qu'il attend desormais un affichage differe (voir l'AZK Aufbau comme preuve visible que les heures SONT reconnues, juste pas payees en Zuschlag). ECART POSE (ABW-LOHN-UEZ-01) : le champ ÜZ affiche 0/vide sans aucune mention visible renvoyant a l'AZK a cet endroit precis du tableau journalier -- un Lohn-Manager qui regarde cette seule colonne croit a tort que les heures sont perdues, alors qu'elles sont (normalement) dans l'AZK Aufbau. Le defaut n'est donc PAS le calcul (qui suit la decision du 19.08) mais la LISIBILITE : rien, sur la ligne du jour elle-meme, ne dit 'ÜZ=0 car reporte en AZK' -- il faut lire un panneau separe pour le comprendre.`;
+        : `La colonne ÜZ affiche "${j.jour.uez}" (lu comme 0 ou vide) pour le ${j.jour.datum} (${j.sujet}, Std.=${j.jour.std} > 8h). Aucun champ de saisie ÜZ trouve (champ_uez_saisissable=${j.champ_uez_saisissable}). AZK Aufbau pour ce mois : ${j.azk && j.azk.trouve ? j.azk.aufbau : "panneau AZK introuvable"}. CONCORDANT avec le code (nachweis.js, n°282 : uez fige a 0, regime retracte au profit de l'AZK depuis la decision de Proprietaire du 19.08, Wortlaut 154) -- mais la DEMANDE DE PROPRIETAIRE (23h20) dit explicitement que le ÜZ 'ne marche pas et n'est pas reconnu', ce qui suggere qu'il n'a PAS ete informe de sa propre decision du 19.08, OU qu'il attend desormais un affichage differe (voir l'AZK Aufbau comme preuve visible que les heures SONT reconnues, juste pas payees en Zuschlag). ECART POSE (ABW-LOHN-UEZ-01) : le champ ÜZ affiche 0/vide sans aucune mention visible renvoyant a l'AZK a cet endroit precis du tableau journalier -- un Lohn-Manager qui regarde cette seule colonne croit a tort que les heures sont perdues, alors qu'elles sont (normalement) dans l'AZK Aufbau. Le defaut n'est donc PAS le calcul (qui suit la decision du 19.08) mais la LISIBILITE : rien, sur la ligne du jour elle-meme, ne dit 'ÜZ=0 car reporte en AZK' -- il faut lire un panneau separe pour le comprendre.`;
     }
 
     // ---- Note separee (coordinateur, 20h39 reel) : jours payes sans

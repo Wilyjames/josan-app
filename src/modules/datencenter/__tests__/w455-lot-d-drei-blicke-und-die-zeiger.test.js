@@ -235,8 +235,8 @@ describe("CHAÎNE · confirmer et écarter passent par les portes, avec droit, m
   it("confirmer : le Zeiger devient preuve, la trace suit, la question quitte la file", async () => {
     const z = await vorschlagPosten();
     expect(situationenAus({ zeiger: await registerRepository.zeiger(), eintraege: [] }).vorschlaege.length).toBe(1);
-    setVerlaufAkteur({ name: "Wilfrid", drole: "master" });
-    const r = await registerRepository.vorschlagBestaetigen(z.id, { von: "Wilfrid" });
+    setVerlaufAkteur({ name: "Proprietaire", drole: "master" });
+    const r = await registerRepository.vorschlagBestaetigen(z.id, { von: "Proprietaire" });
     expect(r.refus).toBeUndefined();
     const nachher = await registerRepository.zeiger();
     expect(nachher.find((x) => x.id === z.id).bestaetigt).toBe(true);
@@ -247,11 +247,11 @@ describe("CHAÎNE · confirmer et écarter passent par les portes, avec droit, m
 
   it("écarter sans motif est refusé par son nom ; avec motif, le lien se clôt et ne s'efface pas", async () => {
     const z = await vorschlagPosten();
-    setVerlaufAkteur({ name: "Wilfrid", drole: "master" });
-    const ohne = await registerRepository.vorschlagVerwerfen(z.id, { von: "Wilfrid", grund: "  " });
+    setVerlaufAkteur({ name: "Proprietaire", drole: "master" });
+    const ohne = await registerRepository.vorschlagVerwerfen(z.id, { von: "Proprietaire", grund: "  " });
     expect(ohne.refus.code).toBe("ohne_grund");
     expect(ohne.refus.text).toBeTruthy();
-    const mit = await registerRepository.vorschlagVerwerfen(z.id, { von: "Wilfrid", grund: "Gehört zu einer anderen Akte" });
+    const mit = await registerRepository.vorschlagVerwerfen(z.id, { von: "Proprietaire", grund: "Gehört zu einer anderen Akte" });
     expect(mit.zeiger.geschlossenAm).toBeTruthy();
     const alle = await registerRepository.zeiger();
     expect(alle.find((x) => x.id === z.id).grund).toBe("Gehört zu einer anderen Akte");

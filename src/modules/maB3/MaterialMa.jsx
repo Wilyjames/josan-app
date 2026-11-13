@@ -9,7 +9,7 @@ import { useBuero } from "./useBuero.js"; import { kopfDatum, kopfKuerzel, kopfG
 import { useMaterial } from "../material/hooks.js";
 import { kartenPuces } from "../material/maKartenPuces.js";
 import { meinMaterialOhneUnterwegs, meinVerlauf, matArtikelCode, matEinheitCode, matKategorieLabel, matQrKennung, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle } from "../material/logic.js";
-import { nichtGesendetIds, ohneUngesendete, mitGeparkten, ausstehendeRueckgaben } from "../material/rueckgabeTuer.js";
+import { nichtGesendetIds, ohneUngesendete, mitGeparkten, ausstehendeRueckgaben, NICHT_GESENDET_WORT } from "../material/rueckgabeTuer.js";
 import { ausstandEintrag } from "../../lib/storage.js";
 import { clean } from "../../lib/format.js";
 import { berlinZeit } from "../../lib/dates.js";
@@ -18,7 +18,7 @@ import { verlaufImFenster, rueckgabeDoppelt, verlaufEtikett, gegenbuchungAblehnu
 import Blatt from "./Blatt.jsx";
 import MaterialBlattBs from "./MaterialBlattBs.jsx";
 import MaterialBlattPr from "./MaterialBlattPr.jsx";
-import MaterialBlattUebergabe from "./MaterialBlattUebergabe.jsx"; import { teilMax } from "./materialUebergabe.js"; import { useRueckTaste } from "./rueckTaste.js";
+import MaterialBlattUebergabe from "./MaterialBlattUebergabe.jsx"; import { teilMax, stueckEinheit } from "./materialUebergabe.js"; import { useRueckTaste } from "./rueckTaste.js";
 import MaterialMaBereich from "../material/components/MaterialMaBereich.jsx"; import MaterialScan from "../material/components/MaterialScan.jsx";
 import "./ma-b3.css";
 
@@ -43,7 +43,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
   const wartend = () => { try { return ausstehendeRueckgaben().map((r) => r.id); } catch { return []; } };
   const rueckgaben = useMemo(() => mitGeparkten(mat.rueckgaben || [], geparkt), [mat.rueckgaben, geparkt]);
   const ungesendet = useMemo(() => new Set([...nichtGesendetIds(geparkt), ...wartend()]), [geparkt, mat.rueckgaben]); // eslint-disable-line react-hooks/exhaustive-deps
-  const mirZugeordnet = useMemo(() => {
+/* AUDIT2-1113 A2-ma-02 : une Rückgabe qui n'est que sur ce téléphone (garée ou en file) ne se dit jamais « Rückgabe in Prüfung » dans */ /* « Mein Verlauf » — elle porte le mot de la porte (NICHT_GESENDET_WORT), comme le compteur « in Prüfung » qui l'exclut déjà. */ const nieGesendet = (x) => !!x && x.typ === "pruefung" && ungesendet.has(String(x.id || "").replace(/^pruefung:/, ""));   const mirZugeordnet = useMemo(() => {
     const id = clean(maId); const name = clean(maName).toLowerCase();
     return (zeileId, zeileName) => (!!id && clean(zeileId) === id) || (!!name && clean(zeileName).toLowerCase() === name);
   }, [maId, maName]);
@@ -60,7 +60,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
   }).filter((m) => m.menge > 0).map((m) => ({ ...m, _ord: bewegungen.findIndex((b) => b.typ === "ausgabe" && b.artikelId === m.artikelId && (clean(b.baustelle) || "—") === m.baustelle) }))
     // Reihenfolge der Zuordnung (material.png : Handlampe, Signalhorn, Funkgerät, Absperrgitter), nicht nach dem Artikelcode
     .sort((x, y) => x._ord - y._ord), [meinRoh, bewegungen, maName]);
-  const gesamt = useMemo(() => mein.reduce((sum, m) => sum + m.menge, 0), [mein]);
+  /* AUDIT2-1113 A2-ma-08 : « Teile bei dir » compte des PIÈCES — une position en Stück compte ses pièces (arrondies), */ /* une position en m / kg / l… compte pour UNE (25 m de câble = 1 Teil) ; jamais « 2.3000000000000003 ». */ const gesamt = useMemo(() => mein.reduce((sum, m) => { const e = String(((inventar.find((x) => x.id === m.artikelId) || {}).einheit) || "Stück").trim(); return sum + (/^(st(ü|ue)ck|stk\.?)$/i.test(e) ? Math.round(Number(m.menge) || 0) : 1); }, 0), [mein, inventar]);
   const baustellenAnzahl = useMemo(() => new Set(mein.map((m) => m.baustelle)).size, [mein]);
   const pruefung = useMemo(() => ohneUngesendete(rueckgaben, ungesendet).filter((r) => r.status === "pruefung" && mirZugeordnet(r.maId, r.maName)), [rueckgaben, ungesendet, mirZugeordnet]);
   const uebergaben = useMemo(() => bewegungen.filter((b) => uebergabeNochUnterwegs(b, bewegungen) && mirZugeordnet(b.empfaengerId, b.empfaenger)), [bewegungen, mirZugeordnet]);
@@ -236,7 +236,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                   {!nurLesen && <button className="mx-btn gold" data-a="mtUeb" data-v={b.id + "|all"} disabled={!!b.fotoId && !fotoGesehen[b.id]} title={(!!b.fotoId && !fotoGesehen[b.id]) ? tt("Öffne zuerst das Foto des Ablageorts.") : ""} onClick={() => setBlatt({ art: "voll", id: b.id })}>
                     {"✓ Alles annehmen"}
                   </button>}
-                  {!nurLesen && teilMax(Number(b.menge) || 0, draussen) >= 1 && <button className="mx-btn line" data-a="mtUeb" data-v={b.id + "|teil"} disabled={!!b.fotoId && !fotoGesehen[b.id]} title={(!!b.fotoId && !fotoGesehen[b.id]) ? tt("Öffne zuerst das Foto des Ablageorts.") : ""} onClick={() => setBlatt({ art: "teil", id: b.id })}>
+                  {!nurLesen && (stueckEinheit((artikelVon(b.artikelId) || {}).einheit) ? teilMax(Number(b.menge) || 0, draussen) >= 1 : teilMax(Number(b.menge) || 0, draussen, (artikelVon(b.artikelId) || {}).einheit) > 0) && <button className="mx-btn line" data-a="mtUeb" data-v={b.id + "|teil"} disabled={!!b.fotoId && !fotoGesehen[b.id]} title={(!!b.fotoId && !fotoGesehen[b.id]) ? tt("Öffne zuerst das Foto des Ablageorts.") : ""} onClick={() => setBlatt({ art: "teil", id: b.id })}>
                     {"◐ Nur teilweise …"}
                   </button>}
                   {!nurLesen && <button className="mx-btn line mx-no" data-a="mtUeb" data-v={b.id + "|ab"} disabled={!!b.fotoId && !fotoGesehen[b.id]} title={(!!b.fotoId && !fotoGesehen[b.id]) ? tt("Öffne zuerst das Foto des Ablageorts.") : ""} onClick={() => setBlatt({ art: "ab", id: b.id })}>
@@ -254,7 +254,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
               {"Noch bei mir (" + mein.length + ")"}
             </h3>
           </div>
-          {/* 09.11 MA-DESIGN-2c (Wilfrid en prod : « carte creuse ») : rien chez le MA → un état vide soigné, pas une carte creuse. */}
+          {/* 09.11 MA-DESIGN-2c (Proprietaire en prod : « carte creuse ») : rien chez le MA → un état vide soigné, pas une carte creuse. */}
           {!mein.length ? (
             <div className="mxb3-leer" data-anker="ma-material-leer">
               <span className="mx-tic" aria-hidden="true">
@@ -345,8 +345,8 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                       {wochenZeit(x.ts) + " · " + (x.baustelle || "—") + (x.pruefer ? " · Prüfer: " + x.pruefer : "") + (x.pruefNotiz ? " · " + x.pruefNotiz : "")}
                     </small>
                   </span>
-                  <span className={"mx-mst " + (x.typ === "pruefung" ? (x.status === "akzeptiert" ? "g" : x.status === "abgelehnt" ? "r" : "o") : x.typ === "rueckgabe" ? (x.quelle === "teilannahme" ? "o" : "g") : x.annahme === "abgelehnt" ? "r" : "")}>
-                    {verlaufEtikett(x)}
+                  <span className={"mx-mst " + (nieGesendet(x) ? "r" : x.typ === "pruefung" ? (x.status === "akzeptiert" ? "g" : x.status === "abgelehnt" ? "r" : "o") : x.typ === "rueckgabe" ? (x.quelle === "teilannahme" ? "o" : "g") : x.annahme === "abgelehnt" ? "r" : "")}>
+                    {nieGesendet(x) ? NICHT_GESENDET_WORT : verlaufEtikett(x)}
                   </span>
                 </button>
             ); })}
@@ -405,11 +405,11 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
       {blatt && (
         <Blatt onClose={() => setBlatt(null)}>
           {blatt === "bs" && <MaterialBlattBs mein={mein} artikelVon={artikelVon} onClose={() => setBlatt(null)}
-            onArt={(id) => { setBlatt(null); setAlt({ id }); }} onScan={() => { setBlatt(null); setScan(true); }} />}
+            onArt={(id) => { setBlatt(null); setAlt({ id }); }} onScan={nurLesen ? null : () => { setBlatt(null); setScan(true); }} />}
           {blatt === "pr" && <MaterialBlattPr offen={pruefung.map((r) => ({ id: r.id, artikelId: r.artikelId, menge: r.menge, baustelle: r.baustelle, ts: r.ts || r.createdAt }))}
             entschieden={verlauf.filter((x) => x.typ === "pruefung" && x.status !== "pruefung").slice(0, 5)} artikelVon={artikelVon} berlinZeit={berlinZeit}
             onClose={() => setBlatt(null)} onArt={(id) => { setBlatt(null); setAlt({ id }); }} onJump={() => { setBlatt(null); springe("mt-bei"); }} />}
-          {blatt && ["voll", "teil", "ab"].includes(blatt.art) && (() => { const b = bewegungen.find((x) => x.id === blatt.id); return b ? (
+{blatt && ["voll", "teil", "ab"].includes(blatt.art) && (() => { const b = bewegungen.find((x) => x.id === blatt.id); return b ? (
             <MaterialBlattUebergabe key={blatt.art + "|" + b.id} art={blatt.art} b={b} artikel={artikelVon(b.artikelId)} draussen={uebergabeUnterwegsMenge(b, bewegungen)} strittigAuf={transferQuelle(b, bewegungen)}
               maName={maName} onBestaetigen={mat.uebergabeBestaetigen} toast={toast} onClose={() => setBlatt(null)} />) : null; })()}
         </Blatt>

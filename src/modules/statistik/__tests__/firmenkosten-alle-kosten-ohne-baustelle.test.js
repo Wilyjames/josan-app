@@ -1,5 +1,5 @@
 // ============================================================
-//  26.10.2026 · ORDRE DE WILFRID — « corrige tout le module Statistik …
+//  26.10.2026 · ORDRE DE PROPRIETAIRE — « corrige tout le module Statistik …
 //  surtout si tous les Kosten remontent ». DÉCISIONS DU JOUR :
 //    · le plancher 8 h (Mindestlohn-Aufstockung), les absences payées
 //      (Urlaub / Krank / UP) et le Büro-Lohn entrent au TOTAL DE

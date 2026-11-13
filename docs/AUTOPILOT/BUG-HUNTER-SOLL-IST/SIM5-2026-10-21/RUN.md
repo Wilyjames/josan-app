@@ -1,6 +1,6 @@
 # SIM5-2026-10-21 · Simulation de l'entreprise, 5 MA, 144 étapes, à l'écran
 
-Ordre de Wilfrid, 21.10.2026 vers 08 h : « fait cela sur le staging ensuite la production ... fait juste ce test a l ecran directement ... recalcul le soll ... s il y a une erreur corrige directe jusqu a avoir le soll ... tu vas lancer des agents sonnet 5 pour la mesure et opus 5 pour corriger les erreurs ... jamais 5.5 ».
+Ordre de Proprietaire, 21.10.2026 vers 08 h : « fait cela sur le staging ensuite la production ... fait juste ce test a l ecran directement ... recalcul le soll ... s il y a une erreur corrige directe jusqu a avoir le soll ... tu vas lancer des agents sonnet 5 pour la mesure et opus 5 pour corriger les erreurs ... jamais 5.5 ».
 
 ## Cible
 
@@ -19,7 +19,7 @@ Ordre de Wilfrid, 21.10.2026 vers 08 h : « fait cela sur le staging ensuite la 
 
 ## Modèles
 
-Mesure : `claude-sonnet-5`. Correction : `claude-opus-5`. Jamais 5.5 (clause 548). La fenêtre de coordination elle-même tourne sur le modèle choisi par Wilfrid et ne peut pas en changer ; elle ne mesure ni ne corrige l'app, elle intègre et déploie. Le modèle réel de chaque agent est relu dans son transcript après lancement.
+Mesure : `claude-sonnet-5`. Correction : `claude-opus-5`. Jamais 5.5 (clause 548). La fenêtre de coordination elle-même tourne sur le modèle choisi par Proprietaire et ne peut pas en changer ; elle ne mesure ni ne corrige l'app, elle intègre et déploie. Le modèle réel de chaque agent est relu dans son transcript après lancement.
 
 ## Plan
 

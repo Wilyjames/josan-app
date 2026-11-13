@@ -82,10 +82,10 @@ export const REFONTE_KOPF_CSS = `
    débordait (105 px à 1440). */
 @media screen and (min-width:1300px){
  .shell .main:has(>.mainbar+.nav-faden){display:grid;grid-template-columns:max-content minmax(0,1fr) max-content max-content;align-content:start}
- .shell .main:has(>.mainbar+.nav-faden)>*{grid-column:1/-1;min-width:0}
+ .shell .main>:is(.mainbar:has(+.nav-faden),:has(~.mainbar+.nav-faden),.mainbar+.nav-faden,.mainbar+.nav-faden~*){grid-column:1/-1;min-width:0}
  /* .content est centré par margin:auto : en grille, des marges auto la rétrécissent à son contenu
     (870 px au lieu de 1270 à 1550). width:100% rend la largeur du bloc d'origine, plafonnée par max-width. */
- .shell .main:has(>.mainbar+.nav-faden)>.content{width:100%}
+ .shell .main>.content:is(.mainbar:has(+.nav-faden),:has(~.mainbar+.nav-faden),.mainbar+.nav-faden,.mainbar+.nav-faden~*){width:100%}
  .shell .main>.mainbar+.nav-faden{display:contents}
  .shell .main>.mainbar:has(+.nav-faden){grid-column:2;grid-row:1;padding-left:10px;padding-right:8px;border-bottom:1px solid var(--linie)}
  .shell .main>.mainbar+.nav-faden>:is(.nav-faden-liste,.nav-faden-stern,.nav-faden-link){grid-row:1;position:sticky;top:0;z-index:20;align-self:stretch;box-sizing:border-box;min-height:56px;margin:0;background:var(--flaeche);border-bottom:1px solid var(--linie)}
@@ -137,7 +137,7 @@ export const REFONTE_KOPF_CSS = `
 /* 06.11 (inventaire coque B5) : au téléphone, le titre ne se coupe plus au milieu d'un mot (« Abweich|ungen ») ; césure allemande (html lang=de) */
 /* TÉLÉPHONE : le fil passe à la ligne plutôt que de pousser l'étoile et le lien hors de l'écran. */
 @media (max-width:620px){.shell .main>.mainbar+.nav-faden{flex-wrap:wrap;row-gap:2px;max-width:100%}.shell .main>.mainbar+.nav-faden .nav-faden-liste{flex:1 1 auto;min-width:0;flex-wrap:wrap}}
-/* 09.11.2026, Wilfrid (capture LN téléphone) : le fil tient sur UNE ligne — le lien ne descend plus seul à la ligne ; les étapes se raccourcissent (…), étoile et lien restent à droite. */
+/* 09.11.2026, Proprietaire (capture LN téléphone) : le fil tient sur UNE ligne — le lien ne descend plus seul à la ligne ; les étapes se raccourcissent (…), étoile et lien restent à droite. */
 /* 09.11.2026 — TABLETTE en portrait (621–1020, menu replié) : la barre du haut tient sur UNE ligne. Ce qui est déjà dans le menu
    (Tutorial, Hell/Dunkel, Passwort, Abmelden) quitte la barre, comme au téléphone. */
 @media (min-width:621px) and (max-width:1020px){.shell .main>.mainbar{flex-wrap:nowrap}.shell .main>.mainbar .mainbar-tools>:is(.tut-anstoss,.m-dup,.mbt:last-child){display:none}.shell .main>.mainbar>.mainbar-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}

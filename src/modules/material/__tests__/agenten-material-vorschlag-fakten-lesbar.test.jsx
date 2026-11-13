@@ -1,5 +1,5 @@
 // ============================================================
-//  06.09.2026 (03 h 05) · WILFRID — « même à Vorschlag, il faut retravailler
+//  06.09.2026 (03 h 05) · PROPRIETAIRE — « même à Vorschlag, il faut retravailler
 //  les textes, dans l'onglet Material › QR — très urgent ».
 //
 //  CE QUE LA CARTE FAISAIT : une phrase grise en italique (`.kf-item-g`) qui
@@ -36,7 +36,7 @@ describe("① le radar rend des faits, pas seulement une phrase", () => {
   it("les trois radars portent chacun leurs fakten à côté de titel/detail", () => {
     expect(LOGIC).toContain('fakten: [["Baustelle", o.baustelle || "—"], ["Menge", faellig], ["Draußen seit"');
     expect(LOGIC).toContain('fakten: [["Im Lager", st.imLager], ["Mindestbestand", mindest], ["Fehlmenge"');
-    //  16.10.2026 (ordre de Wilfrid, les Einheiten) — RETOURNÉ : les fakten du
+    //  16.10.2026 (ordre de Proprietaire, les Einheiten) — RETOURNÉ : les fakten du
     //  radar planifié portent désormais L'UNITÉ à côté de chaque nombre, et la
     //  ligne « Artikel-Einheit » dit celle du Lager. Ce témoin exigeait la
     //  forme nue ; la forme neuve dit PLUS, il garde donc ses trois ancres.
@@ -73,7 +73,7 @@ describe("② la carte range les faits en grille", () => {
     const dd = ligne(".mat-vorschlag-card .mv-fakt dd");
     expect(dd).toContain("font-weight:700");
     expect(dd).toContain("font-variant-numeric:tabular-nums");
-    // pas de letter-spacing : Wilfrid les a fait retirer le 05.09
+    // pas de letter-spacing : Proprietaire les a fait retirer le 05.09
     expect(ligne(".mat-vorschlag-card .mv-fakt dt")).not.toContain("letter-spacing");
   });
   it("une date ISO du radar se lit JJ.MM.AAAA", () => {

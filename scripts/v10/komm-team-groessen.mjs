@@ -1,5 +1,5 @@
 // KOMM 08.11.2026 — RESPONSIVE de « Team » (Kommunikation, côté Dispo), sur le modèle de
-// ma-groessen.mjs. Wilfrid : « Team remplace Showroom et Mitteilungen » (Anträge
+// ma-groessen.mjs. Proprietaire : « Team remplace Showroom et Mitteilungen » (Anträge
 // garde sa carte, 00:42Z) ; tout doit
 // être responsive, quelle que soit la taille de l'écran.
 // Lance `vite` en développement (harnais `?dev=dispo` : compte Disposition/master et données

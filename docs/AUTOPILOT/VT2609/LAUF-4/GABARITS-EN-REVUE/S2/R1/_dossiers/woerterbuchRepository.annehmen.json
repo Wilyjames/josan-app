@@ -32,7 +32,7 @@
   },
   "eingabe": {
    "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
-   "wer": "Wilfrid Nya",
+   "wer": "Proprietaire",
    "rolle": "master",
    "zeit": "2026-11-27T10:15:00.000Z",
    "basis": {
@@ -57,7 +57,7 @@
     }
    ]
   },
-  "text": "Wilfrid Nya : accepte une proposition de mot : l'entrée passe « angenommen » avec la main et la date ; seul un mot accepté est résolu par Josan ; la Disposition est avertie (woerterbuchRepository.annehmen), passage du geste"
+  "text": "Proprietaire : accepte une proposition de mot : l'entrée passe « angenommen » avec la main et la date ; seul un mot accepté est résolu par Josan ; la Disposition est avertie (woerterbuchRepository.annehmen), passage du geste"
  },
  "varianten": [
   {

@@ -38,7 +38,7 @@
 //     banc l'epingle a l'identique dans `src/modules/kraftstoff/__tests__/
 //     logic.test.js`, qui calcule ses attentes AVEC `rund2` lui-meme.
 //
-//     ⚠ CE REFUS EST LEVE — 22.10.2026 a 21 h 57, par decision de Wilfrid
+//     ⚠ CE REFUS EST LEVE — 22.10.2026 a 21 h 57, par decision de Proprietaire
 //     (sa regle du 21 h 12 : « la paie est exacte au centime ; toute
 //     difference, meme d'un centime, est un ECART, jamais arrondie dans
 //     l'autre sens »), portee au §0 bis de CONSIGNES-SIM5.md. Preneur O4,
@@ -100,7 +100,7 @@ describe("BUGS-947 L04 · S065-2 · REFUS — `rund2` est l arrondi de tout l ar
     expect(1.005 * 100, "la machine ne porte pas 1,005").toBeLessThan(100.5);
     // CE QUI CHANGE : l arrondi ne suit plus le bruit de la machine, il suit
     // la regle ECRITE au-dessus de `rund2` (« le demi vers le haut »).
-    // AVANT : 1. APRES : 1,01. Decision de Wilfrid du 22.10 21 h 57 (en-tete).
+    // AVANT : 1. APRES : 1,01. Decision de Proprietaire du 22.10 21 h 57 (en-tete).
     expect(rund2(1.005), "l arrondi suit desormais la regle ecrite").toBe(1.01);
   });
 

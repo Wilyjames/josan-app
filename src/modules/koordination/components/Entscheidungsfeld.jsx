@@ -410,7 +410,7 @@ function Zeile({
             l'endroit où les faits se lisent un par un, n'y donnait pas accès.
 
             RIEN D'INVENTÉ ICI, ET C'EST VOULU : la clause 444 interdit de
-            poser un texte visible neuf sans le mot de Wilfrid sur sa forme.
+            poser un texte visible neuf sans le mot de Proprietaire sur sa forme.
             Le libellé, la clé de traduction et le geste sont ceux que
             `JosanBand` emploie déjà — on déplace une porte existante, on n'en
             dessine pas une nouvelle.
@@ -488,7 +488,7 @@ export default function Entscheidungsfeld({
   onGoto = () => {},
   onAufgabe = null,
   onEntscheidungSchliessen = null,
-  // 07.10.2026 · Q5 — LA PORTE DU FIL. Ordre de Wilfrid : « quand il delegue
+  // 07.10.2026 · Q5 — LA PORTE DU FIL. Ordre de Proprietaire : « quand il delegue
   // une tache par rapport a ce quil voit au niveau de entscheidungen il doit
   // pouvoir avoir un chat avec le gerant du profil concerné ». Comme les
   // trois autres, elle vit chez l intégrateur : cet écran ne connaît aucun

@@ -15,9 +15,9 @@
 //   · Wortlaut 385 : le concept s'exécute en entier, sans s'arrêter ;
 //   · Wortlaut 386 : à la fin, commit et déploiement sur les deux mondes ;
 //   · Wortlaut 387 : cette fenêtre coordonne toutes les autres ;
-//   · Wortlaut 388 : Wilfrid dort, le travail continue jusqu'à la fin.
+//   · Wortlaut 388 : Proprietaire dort, le travail continue jusqu'à la fin.
 //
-//  Wilfrid, clause 381 : « on ne ressent pas le smart dans l app..il est
+//  Proprietaire, clause 381 : « on ne ressent pas le smart dans l app..il est
 //  tres tres cacher … meme les 7 dimensions je ne les vois pas dans l app
 //  actuelle ». Les sept dimensions existaient dans `src/lib` sans qu'aucun
 //  écran ne les NOMME. Ce fichier est la table des sept mots : chaque phrase

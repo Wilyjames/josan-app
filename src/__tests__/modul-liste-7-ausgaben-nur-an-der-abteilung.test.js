@@ -1,12 +1,12 @@
 // ============================================================
-//  27.10.2026 — LISTE DES MODULES DE WILFRID, n°7 : la même dépense avait
+//  27.10.2026 — LISTE DES MODULES DE PROPRIETAIRE, n°7 : la même dépense avait
 //  deux portes d'entrée. « Kosten & Erlöse › Stammdaten › AUSGABEN (real) »
 //  prenait PSA, Kfz, Personal… à la main, pendant que les Abteilungen
 //  (Personal › Kosten, PSA & Kleidung, Fuhrpark › Kosten) et « Eigene
 //  Kosten » de la Statistik les prenaient déjà : une facture saisie aux deux
 //  endroits comptait deux fois.
 //
-//  Choix de Wilfrid : « Saisie aux Abteilungen ». Le bloc devient une
+//  Choix de Proprietaire : « Saisie aux Abteilungen ». Le bloc devient une
 //  lecture : les lignes déjà saisies restent visibles et comptent toujours
 //  (aucune n'est effacée, plus de ×), et il mène aux quatre écrans de saisie.
 // ============================================================

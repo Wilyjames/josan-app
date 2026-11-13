@@ -1,7 +1,7 @@
 # lot-postfach-profile — RENDU
 
 Tête de départ : `fonte-train13` (9092c96f). Branche : `lot-postfach-profile`.
-Ordre (Wilfrid, 24.10) : « le Postfach général doit devenir des sous-Postfächer
+Ordre (Proprietaire, 24.10) : « le Postfach général doit devenir des sous-Postfächer
 PAR PROFIL et PAR MITARBEITER ».
 
 ## ① Ce que l'état des lieux a trouvé (détail : `01-ETAT-DES-LIEUX.md`)

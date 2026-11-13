@@ -1,6 +1,6 @@
 # Unterschrift auf dem Leistungsnachweis, Wortlaut 448 bis 452
 
-Ordre de Wilfrid (08.10.2026, 0 h 22) : « peut on deja unterschreiben de l app directement sur les eistungsnachweis? » puis « ca doit etre fait... ».
+Ordre de Proprietaire (08.10.2026, 0 h 22) : « peut on deja unterschreiben de l app directement sur les eistungsnachweis? » puis « ca doit etre fait... ».
 Précisions du même soir : 449 « la version  du leistungsnachweis est uniquement celui du template que j ai donné...les template du leistungnacweis fait par le systeme lui meme dit etre ignorer. » ; 450 « Ceci n a pas sa place » (sur la feuille « Beiblatt zur Vorbereitung ») ; 451 « Ca ne doit pas etre parmis les document des leistungsnachweis » ; 452 « c est le dernier etat de modification qui est reel ».
 
 Branche w448-unterschrift. Chaque ligne dit existe, manque ou cassé, avant et après ce lot, avec sa preuve.
@@ -37,7 +37,7 @@ Avant : existe. Après : existe, refusée sur une version dépassée (452).
 ### FWD et FSG, colonne « Unterschrift Mitarbeiter » (chaque salarié sa ligne)
 
 Obligation papier déclarée (`papierpflicht` sur la colonne), comptée dans « dossier vollständig », jamais signable dans l'app : aucune case n'est relevée par ligne dans `unterschriftFelder.js`, et ce lot n'en invente pas.
-Avant : papier seulement. Après : papier seulement. À Wilfrid de dire s'il la veut signable dans l'app (il faudra alors relever les cases ligne par ligne sur le vierge FB B1-02-01).
+Avant : papier seulement. Après : papier seulement. À Proprietaire de dire s'il la veut signable dans l'app (il faudra alors relever les cases ligne par ligne sur le vierge FB B1-02-01).
 
 ### Zones « Blockschrift » et « OE, Datum »
 
@@ -54,7 +54,7 @@ Elle n'est pas sur le Leistungsnachweis : elle appartient à la Baustellenkontro
 
 ## La chaîne autour de la signature
 
-Libération avant signature : une obligation ouverte bloque la signature tant que le LN-Manager n'a pas libéré la version (`pflicht_vor_unterschrift`, unterschrift.js l. 260 ; décision de Wilfrid du 02.10). Mesuré : avant « Zur Unterschrift freigeben », chaque zone dit « Solange Pflichtangaben fehlen, wird nicht unterschrieben. » ; après, la zone dit qui la signe. Existe.
+Libération avant signature : une obligation ouverte bloque la signature tant que le LN-Manager n'a pas libéré la version (`pflicht_vor_unterschrift`, unterschrift.js l. 260 ; décision de Proprietaire du 02.10). Mesuré : avant « Zur Unterschrift freigeben », chaque zone dit « Solange Pflichtangaben fehlen, wird nicht unterschrieben. » ; après, la zone dit qui la signe. Existe.
 
 Stockage : `dokument.unterschriften[]`, une entrée par zone (zone, nom, maId, heure du geste, heure de réception, trait PNG, appareil, empreinte du contenu présenté, identifiant d'événement), une seule signature par zone, la version de la fiche ne se réécrit plus dès la première (`inhaltGesperrt`). Existe.
 
@@ -66,7 +66,7 @@ Postfach : avant, il disait seulement « Es fehlt die Unterschrift » ; il ne mo
 
 Dernier état (452) : avant, une version signable restait signable même quand le Wochenplan avait changé après elle. Manque. Après : `src/lib/dokument/fassungStand.js` lit la fonction commune du lot 410 (`lnwStand.js#dokumentLetzterStand`) sur les Kästen du document ; un plan daté après la version refuse la signature (`fassung_vom_plan_ueberholt`, avec l'heure et l'auteur du changement) côté Sakra, mode client et Dispo. Un plan sans date ne bloque rien. La version signée reste telle quelle ; la suivante naît non signée (`neueVersion`, banc).
 
-## 449, 450, 451 : l'original de Wilfrid seul
+## 449, 450, 451 : l'original de Proprietaire seul
 
 Beiblatt (450) : avant, chaque Leistungsnachweis sortait sur l'original suivi d'une feuille « Beiblatt zur Vorbereitung · nicht Teil der Vorlage » (« Noch zu ergänzen », avertissements de la maison, matériel, pied « automatisch erzeugt aus dem Josan-Cockpit »), dans le PDF vu, téléchargé, envoyé et archivé. Cassé au regard de 450. Après : le Leistungsnachweis entre dans la règle commune `src/lib/dokument/nurOriginal.js` (posée par le lot Checkliste et Kontrolle) ; `dokumentPdfAusgabe` ne joint plus de feuille (pdf.js l. 783). Mesuré : 1 page, `beiblattSeiten` 0, aucun des trois textes. Le manque reste dit à l'écran (Vorbereitung, DokumentAnsicht « Noch zu ergänzen », Postfach).
 
@@ -86,7 +86,7 @@ Sakra, 375 x 812 et 1280 x 900 : Mappe « Zur Unterschrift », « Öffnen und un
 
 Deux constats de la session, sans défaut de ce lot : l'accueil du premier lancement (langue, anniversaire) couvre l'app d'un Mitarbeiter qui ne l'a pas encore fait, la sonde le remet à plus tard comme la personne le ferait ; et le verrou du mode client survit au rechargement (« Kundenmodus GESPERRT » jusqu'au mot de passe du Sakra), ce qui est voulu.
 
-## Ce qui reste à Wilfrid
+## Ce qui reste à Proprietaire
 
 Quelles zones il veut signables dans l'app : aujourd'hui « sakra » (InfraGO), « auftraggeber » (les trois modèles) et « vorgesetzter » (FWD et FSG). La ligne « Unterschrift Mitarbeiter » de chaque salarié sur le FWD et le FSG reste au papier ; la rendre signable demande de relever une case par ligne sur le vierge.
 Qui signe « Firmenintern geprüft » : Einsatzleiter, Teamleiter, Chefin ; ni l'Administrator ni la Geschäftsführung ne sont dans la liste.

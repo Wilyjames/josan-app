@@ -28,7 +28,7 @@
 //  r12-test74-rejeu-lecture-probe.mjs. L'en-tête ne s'efface pas : il dit ce
 //  que le fichier a fait, et pourquoi il ne le refera plus de lui-même.
 //
-//  03.09 — L'ÉCLUSE DU NAVIGATEUR (décision de Wilfrid du 29.08). Ce lanceur
+//  03.09 — L'ÉCLUSE DU NAVIGATEUR (décision de Proprietaire du 29.08). Ce lanceur
 //  était inscrit à la liste gelée LANCEURS-SANS-ECLUSE.json parce qu'il est
 //  né avant la règle. Cette liste "ne doit que rétrécir" : il prend désormais
 //  l'écluse comme les lanceurs neufs (un seul Chrome à la fois sur les 7,2 Go

@@ -1,5 +1,5 @@
 // SIM5-2026-10-21 · TRAIN QM (reprise) · lecture de la Baustellen-Checkliste
-// (ajout de Wilfrid) sur une Baustelle KW45, sous p-rolle-qm. Lecture seule :
+// (ajout de Proprietaire) sur une Baustelle KW45, sous p-rolle-qm. Lecture seule :
 // aucun clic d ecriture. But : voir l etat reel (abgleich, auftrag, teil A/B,
 // personal, offen, versions, boutons presents) avant toute decision d ecrire.
 import { chromium } from "@playwright/test";

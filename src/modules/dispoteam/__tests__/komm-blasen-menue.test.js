@@ -35,7 +35,7 @@ describe("câblage (jetons A 12:28Z, KommTeam.jsx sur place)", () => {
     expect(src).not.toMatch(/<div className="menu km-menu" role="menu">/);
   });
   it("Postfach reçoit nurLesen / toast (B4 : ⋮ Aktionen hors Nur-Ansicht seulement)", () => {
-    // KOMM-12 (09.11, Wilfrid « bien plus que Schulung ») : + écrire (fil MA dans Team), écrans de prod permis (allow)
+    // KOMM-12 (09.11, Proprietaire « bien plus que Schulung ») : + écrire (fil MA dans Team), écrans de prod permis (allow)
     expect(src).toMatch(/<PostfachPanel .*nurLesen=\{!!nurLesen\} toast=\{toast\} onSchreiben=\{Array\.isArray\(msgs\) \? \(id\) => oeffnen\(maZeilenId\(id\)\) : null\} go=\{go\} ansichten=\{ansichten\} \/>/);
   });
   it("BlasenMenue : Échap ferme, le fil borne", () => {

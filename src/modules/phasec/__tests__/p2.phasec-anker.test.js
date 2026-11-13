@@ -1,7 +1,7 @@
 // ============================================================
 //  BANC P2 · LES ANCRES DES SEPT ÉCRANS DE LA PHASE C — clause 232.
 //
-//  CE QUE WILFRID ORDONNE (29.09.2026) : « tout doit etre programmer de
+//  CE QUE PROPRIETAIRE ORDONNE (29.09.2026) : « tout doit etre programmer de
 //  telle en sorte qu on est le gate sweep et le seitenabdeckung a 100% ».
 //  Le registre des 191 pages (F7) ne prend un écran que s'il porte des
 //  ANCRES STABLES et une RECETTE.

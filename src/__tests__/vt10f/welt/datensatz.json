@@ -1,5 +1,5 @@
 {
-  "_": "VT10F · le SOL du monde (CONTRAT.md §2, refondu sur QUATORZE jours le 10.09.2026 au soir, ordre de Wilfrid : « transforme le test de 21 jours en un test de 14 jours sans rien perdre en information, garde la même vision »). Écrit À BLANC : aucune sonde, aucun navigateur, aucune base. Le monde se bâtit dans MEM par les PORTES (welt.js) et le calendrier se rejoue par les PORTES (kalender.js). Rien ici n'est un RÉSULTAT : les résultats sont dans orakel.json, DÉRIVÉS des moteurs. La correspondance fait par fait entre les 21 jours et les 14 est écrite dans docs/AUTOPILOT/VT10F/14-TAGE.md.",
+  "_": "VT10F · le SOL du monde (CONTRAT.md §2, refondu sur QUATORZE jours le 10.09.2026 au soir, ordre de Proprietaire : « transforme le test de 21 jours en un test de 14 jours sans rien perdre en information, garde la même vision »). Écrit À BLANC : aucune sonde, aucun navigateur, aucune base. Le monde se bâtit dans MEM par les PORTES (welt.js) et le calendrier se rejoue par les PORTES (kalender.js). Rien ici n'est un RÉSULTAT : les résultats sont dans orakel.json, DÉRIVÉS des moteurs. La correspondance fait par fait entre les 21 jours et les 14 est écrite dans docs/AUTOPILOT/VT10F/14-TAGE.md.",
   "lauf": "VT10F",
   "erzeugt": "2026-09-10",
   "periode": { "von": "2026-09-24", "bis": "2026-10-07", "monate": ["2026-09", "2026-10"], "tage": 14 },
@@ -24,7 +24,7 @@
   },
 
   "profile": [
-    { "id": "master", "drole": "master", "name": "VT10F Master · Wilfrid Nya", "email": "vt10f.master@josan.de" },
+    { "id": "master", "drole": "master", "name": "VT10F Master · Proprietaire", "email": "vt10f.master@josan.de" },
     { "id": "gf", "drole": "chefin", "name": "VT10F GF · Bettina Rau", "email": "vt10f.gf@josan.de" },
     { "id": "teamleiter", "drole": "teamleiter", "name": "VT10F Teamleiter · Marco Lenz", "email": "vt10f.teamleiter@josan.de" },
     { "id": "einsatzleiter", "drole": "einsatzleiter", "name": "VT10F Einsatzleitung · Marek Wolf", "email": "vt10f.einsatzleitung@josan.de" },

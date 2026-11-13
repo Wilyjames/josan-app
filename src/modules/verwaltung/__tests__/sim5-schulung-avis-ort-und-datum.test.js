@@ -1,7 +1,7 @@
 // ============================================================
 //  23.10.2026 · SIM5 lot A — LES CINQ TROUS DE LA SCHULUNG, BOUCHÉS.
 //
-//  Ordre de Wilfrid §0 bis (780b40e76) : « quand un schulung est pris pour un
+//  Ordre de Proprietaire §0 bis (780b40e76) : « quand un schulung est pris pour un
 //  mitarbeiter il doit etre benacherichtigt.. et le jour du schulung il ne doit
 //  paspouvoir etre planifier ». Décision déléguée après ma mesure en lecture
 //  seule (e8e323d2d), qui avait trouvé cinq trous :

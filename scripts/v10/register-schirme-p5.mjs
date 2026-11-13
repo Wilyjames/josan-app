@@ -149,8 +149,8 @@ const ZUSATZ_REZEPT = {
     "Cliquer dokument.pdf-ansehen : dokument.pdf-ansicht paraît avec les pages peintes du VRAI PDF, et dokument.pdf-ansicht.herunterladen descend CETTE pièce-là, pas une seconde fabriquée après coup (Wortlaut 258).",
     "Sur un Leistungsnachweis InfraGO reçu, ouvrir dokument.unterschrift-oeffnen de la zone SAKRA, tracer dans dokument.unterschrift-pad, puis dokument.unterschrift-speichern : la zone porte le nom et l'heure ; une zone qui n'est pas la sienne reste fermée AVEC son motif (Wortlaut 260).",
     "Sur ce même document, avant toute signature, dokument.zurueck-an-manager est grisé ET son title dit « Ohne Unterschrift geht nichts an den Leistungsnachweis-Manager zurück. » ; après la signature, le cliquer renvoie le PDF signé et la cloche part chez chaque profil qui tient la vue « ln » (Wortlaut 263 ⑥).",
-    // Wortlaut 473, lot H2 : premisse corrigee. Decision de Wilfrid du 02.10.2026 (« des que le LN-Manager freigeben, ca doit etre considere comme complet », vertrauen.js freigabePflichtPruefen) : une Pflichtangabe ouverte ne refuse plus la liberation.
-    "Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben reste actif (décision de Wilfrid du 02.10 : la libération du LN-Manager vaut complétude) ; le cliquer pose « Bereit zur Unterschrift » dans sa pastille, avec le nom de qui a libéré et l'heure, et la Pflichtangabe reste nommée « Noch zu ergänzen » (concept LN digital §3.3).",
+    // Wortlaut 473, lot H2 : premisse corrigee. Decision de Proprietaire du 02.10.2026 (« des que le LN-Manager freigeben, ca doit etre considere comme complet », vertrauen.js freigabePflichtPruefen) : une Pflichtangabe ouverte ne refuse plus la liberation.
+    "Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben reste actif (décision de Proprietaire du 02.10 : la libération du LN-Manager vaut complétude) ; le cliquer pose « Bereit zur Unterschrift » dans sa pastille, avec le nom de qui a libéré et l'heure, et la Pflichtangabe reste nommée « Noch zu ergänzen » (concept LN digital §3.3).",
     // 01.10.2026 — même correction que la recette r9 : on nomme l'ancre
     // d'ÉCRAN qu'on observe, pas l'ancre de porte du bouton.
     "Puis changer une cellule par le bouton de correction : dans dokument.kopf la pastille « Bereit zur Unterschrift » DISPARAÎT, et le Verlauf porte « Freigabe zur Unterschrift zurückgenommen » (§3.3).",
@@ -1017,7 +1017,7 @@ schirme.push({
   datei: "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
   profile: ["unterkunft", "einsatzleiter", "teamleiter", "fahrgemeinschaft", "verwaltung", "chefin", "master"],
   tueren: [{
-    weg: "UNTERKUNFT > premier onglet « Entscheidung » (l'écran d'arrivée reste l'Übersicht tant que Wilfrid n'a pas tranché)",
+    weg: "UNTERKUNFT > premier onglet « Entscheidung » (l'écran d'arrivée reste l'Übersicht tant que Proprietaire n'a pas tranché)",
     sicht: "unterkunft", wirt: "src/modules/unterkunft/components/UnterkunftBereich.jsx",
     anker: ["unterkunft.seg-entscheidung"],
   }],
@@ -1459,7 +1459,7 @@ const nkRegisterGemountet = appQuelle.includes("<NkRegister")
 const maAbweichungGemountet = appQuelle.includes("<MaAbweichungMelden")
   && appQuelle.includes('data-anker="heute.abweichung.tor"');
 
-// QM3 (01.10.2026) — L UBERSICHT DU QUALITAETSMANAGEMENT, l ecran que Wilfrid
+// QM3 (01.10.2026) — L UBERSICHT DU QUALITAETSMANAGEMENT, l ecran que Proprietaire
 // a demande le meme jour : « un module qui guide le Qualitatsmanager a avoir
 // un Ubersicht general de tt ce qu il a a faire ». Meme regle que les deux
 // autres : il n entre que si la coque le monte.

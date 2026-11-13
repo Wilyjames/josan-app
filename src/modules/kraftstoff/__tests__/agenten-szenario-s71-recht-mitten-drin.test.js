@@ -5,7 +5,7 @@
 //  LE RÉCIT (docs/AUTOPILOT/SZENARIEN-100-TERRAIN.md, S71) :
 //    06 h 02 — Ercan fixe 30,00 € sur un Vorschlag de 34,80 €.
 //    06 h 12 — il cède et porte à 33,50 €.
-//    06 h 20 — Wilfrid, en master, lui RETIRE le droit d'écriture
+//    06 h 20 — Proprietaire, en master, lui RETIRE le droit d'écriture
 //              `kraftstoff` (audit en cours). Ercan a sa session OUVERTE.
 //    06 h 21 — Ercan tente 36,00 € : « refus sur la session vivante, pas au
 //              prochain rechargement ».

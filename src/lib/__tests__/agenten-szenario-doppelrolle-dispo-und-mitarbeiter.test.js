@@ -2,7 +2,7 @@
 //  13.10.2026 · LA DOUBLE CASQUETTE — « Dimitri, Nya, Arthur : Disposition
 //  UND Mitarbeiter, un seul compte, un seul monde ».
 //
-//  CE QUE WILFRID A RAPPORTÉ. Une personne qui travaille à la Disposition et
+//  CE QUE PROPRIETAIRE A RAPPORTÉ. Une personne qui travaille à la Disposition et
 //  sur les chantiers n'a qu'un compte (Auth refuse deux comptes sur un même
 //  e-mail, admin-accounts l.287). Ce compte n'avait qu'un monde :
 //    · `role=disposition` → la coquille dispo, où sa propre fiche ne se regarde
@@ -20,7 +20,7 @@
 //  LA LIGNE ROUGE : pour un compte SANS fiche, `profilEinstieg` rend mot pour
 //  mot l'ancienne règle du 03.09 (« les deux replis master s'en vont »).
 //
-//  14.10.2026 · URGENCE (Wilfrid) — DEUX PORTES, DEUX MONDES. La fiche ne se
+//  14.10.2026 · URGENCE (Proprietaire) — DEUX PORTES, DEUX MONDES. La fiche ne se
 //  choisit plus sur « Profil wählen » ni par « Profil wechseln » : elle
 //  s'ouvre par l'onglet « Mitarbeiter » de la porte, et seulement par lui.
 //  `profilEinstieg` garde sa règle (ci-dessous, inchangée) ; App.jsx ne lui

@@ -20,8 +20,8 @@ import { DISPO_CHAT_BEREICHE, darfDispoChatSchreiben } from "../modules/chat/log
 //  ① Q1 — LE TEAMLEITER N'ÉCRIT NI AU MATERIAL NI AU PLAN : L'ORDRE DU
 //     24.10 COUVRE LES DEUX.
 //
-//  ┌─ RE-VISÉE DU 24.10.2026, APRÈS LE MOT DE WILFRID ─────────────────┐
-//  │ CE BANC DISAIT L'INVERSE, et c'est la décision de Wilfrid qui l'a  │
+//  ┌─ RE-VISÉE DU 24.10.2026, APRÈS LE MOT DE PROPRIETAIRE ─────────────────┐
+//  │ CE BANC DISAIT L'INVERSE, et c'est la décision de Proprietaire qui l'a  │
 //  │ renversé, pas une mesure. La version précédente (commit 12b30f83e) │
 //  │ rendait `material` au Teamleiter, au motif que l'ordre du 24.10 ne  │
 //  │ nommait QUE l'Einsatztabelle et que le Wortlaut du 19.07 nommait le │
@@ -32,7 +32,7 @@ import { DISPO_CHAT_BEREICHE, darfDispoChatSchreiben } from "../modules/chat/log
 //  │ HOTFIX, ET IL A SUPPRIMÉ L'AUTRE EN PASSANT. roles.js l.922 dit     │
 //  │ « L'EINSATZTABELLE EST LE SEUL BEREICH QUE L'ORDRE NOMME EN PROPRE » │
 //  │ — c'est la phrase citée. l.930 disait « le Material … c'est le      │
-//  │ SECOND EXEMPLE que Wilfrid lit à l'écran, grisé à côté de           │
+//  │ SECOND EXEMPLE que Proprietaire lit à l'écran, grisé à côté de           │
 //  │ l'Einsatztabelle » — c'est la phrase que 12b30f83e a écrasée en     │
 //  │ posant la sienne. Deux témoins du même ordre, à huit lignes, qui ne │
 //  │ disaient pas la même chose ; et AUCUNE trace écrite de l'ordre du   │
@@ -40,7 +40,7 @@ import { DISPO_CHAT_BEREICHE, darfDispoChatSchreiben } from "../modules/chat/log
 //  │ uniquement », dans *.md, *.json, *.txt — zéro). Aucune mesure ne    │
 //  │ pouvait trancher : la question était factuelle, pas doctrinale.     │
 //  │                                                                     │
-//  │ WILFRID A TRANCHÉ, EN UNE LIGNE : « LE MATERIAL AUSSI : LECTURE     │
+//  │ PROPRIETAIRE A TRANCHÉ, EN UNE LIGNE : « LE MATERIAL AUSSI : LECTURE     │
 //  │ SEULE. » Son ordre du 24.10 couvrait bien les deux Bereiche ; il a  │
 //  │ lu le Material grisé à côté de l'Einsatztabelle, comme le disait la │
 //  │ ligne 930 du hotfix. Le Wortlaut du 19.07 est donc un ordre         │
@@ -116,7 +116,7 @@ describe("① T11/Q1 — le Teamleiter n'écrit ni au Material ni au Plan", () =
   it("la case reste PARAMÉTRABLE — le retrait n'est pas un verrou (③ du lot T10)", () => {
     //  RE-VISÉE DANS L'AUTRE SENS, et la clause y gagne : avant, elle prouvait
     //  qu'un défaut OUVERT pouvait être décoché ; maintenant, qu'un défaut
-    //  FERMÉ peut être recoché. L'ordre de Wilfrid pose un défaut, pas un
+    //  FERMÉ peut être recoché. L'ordre de Proprietaire pose un défaut, pas un
     //  plafond, et c'est la même mécanique qui le dit.
     expect(unentziehbar("material")).not.toContain("teamleiter");
     const avec = [...schreibRollen("material"), "teamleiter"];
@@ -134,7 +134,7 @@ describe("① T11/Q1 — le Teamleiter n'écrit ni au Material ni au Plan", () =
 //  CONSÉQUENCES RAPPORTÉES » ①) : le fil de chantier de la Disposition se
 //  ferme pour le Teamleiter parce que le hotfix lui retire LES DEUX Bereiche
 //  dont ce droit se déduit. `12b30f83e` avait rouvert le fil en lui rendant
-//  `material` ; la décision de Wilfrid le referme, et le rapport du lot T10
+//  `material` ; la décision de Proprietaire le referme, et le rapport du lot T10
 //  redevient exact mot pour mot.
 //
 //  LA MÉCANIQUE N'A PAS CHANGÉ ET RESTE MESURÉE ICI : `darfDispoChatSchreiben`
@@ -150,7 +150,7 @@ describe("① T11/Q1 — le Teamleiter n'écrit ni au Material ni au Plan", () =
 //  retirerait son propre fil au profil `material` (qui n'a pas `plan`), et
 //  nommer le Teamleiter en exception dans ce fichier serait la seconde
 //  autorité que logic.js l.401-407 s'interdit depuis le n°319. Les deux
-//  mesures sont ci-dessous ; le choix appartient à Wilfrid.
+//  mesures sont ci-dessous ; le choix appartient à Proprietaire.
 // ============================================================
 describe("② T11 — le fil de chantier de la Disposition, droit DÉRIVÉ et mesuré", () => {
   it("le droit se déduit de l'UNION des deux Bereiche, et le Teamleiter n'en a aucun", () => {
@@ -202,7 +202,7 @@ describe("② T11 — le fil de chantier de la Disposition, droit DÉRIVÉ et me
     //  RE-VISÉE DANS L'AUTRE SENS : la clause prouvait qu'on referme le fil en
     //  décochant les deux ; elle prouve maintenant qu'on le rouvre en recochant
     //  UN seul — la même propriété de l'union, lue du côté où elle sert.
-    //  C'est la réponse ouverte à la conséquence dérivée : si Wilfrid veut le
+    //  C'est la réponse ouverte à la conséquence dérivée : si Proprietaire veut le
     //  Teamleiter au fil, l'Administrator le rend par la matrice, SANS seconde
     //  autorité dans chat/logic.js.
     expect(darfDispoChatSchreiben("teamleiter",
@@ -219,7 +219,7 @@ describe("② T11 — le fil de chantier de la Disposition, droit DÉRIVÉ et me
 //
 //  LA DÉCISION (coordination sous mandat, Q3 du RENDU du lot T10) : le
 //  barrage Lohn GÉNÉRALISTE du Teamleiter TIENT — ni écrit ni lu. L'exception
-//  est ÉTROITE et fondée sur le Wortlaut 222 de Wilfrid :
+//  est ÉTROITE et fondée sur le Wortlaut 222 de Proprietaire :
 //
 //    « quand il s'eloigne de ce que le systeme propose.. il doit pouvoir
 //      s'expliquer sous l'oeil attentif du geschaftfuhrer , TEAMLEITER et
@@ -318,7 +318,7 @@ describe("③ T11/Q3 — l'écart de paie : le barrage généraliste tient, l'ex
 //   · QUI PEUT POUSSER LA PORTE : `torWache("zeitbefund")`
 //     (zeitbefund/repository.js l.1341), donc la MATRICE et sa surcharge.
 //  Or le lot T10 (③) a rendu la case du Teamleiter DÉCOCHABLE, par ordre de
-//  Wilfrid (« rends ce tableau parametrable pour le teamleiter »). Si
+//  Proprietaire (« rends ce tableau parametrable pour le teamleiter »). Si
 //  l'Administrator décoche `zeitbefund`, la porte refuse son « gesehen »
 //  AVEC LE MOTIF GÉNÉRALISTE, tandis que `blickStand` continue d'exiger son
 //  regard : l'entrée orange `lohn_abrechnung_ungesehen` ne peut PLUS JAMAIS

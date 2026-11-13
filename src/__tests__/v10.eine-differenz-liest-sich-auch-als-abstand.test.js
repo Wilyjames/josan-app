@@ -1,7 +1,7 @@
 // ============================================================
 //  V10 · UNE DIFFÉRENCE SE LIT AUSSI COMME UN ÉCART.
 //
-//  12.09.2026, ordre de Wilfrid : « repare deja toi meme ces erreur..rend les
+//  12.09.2026, ordre de Proprietaire : « repare deja toi meme ces erreur..rend les
 //  vert ».
 //
 //  CE QUE LA MESURE A TROUVÉ. Au rejeu du 28.09, le Beleg nr 10 de M11 rendait

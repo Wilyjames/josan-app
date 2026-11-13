@@ -95,7 +95,7 @@ describe("C6 · le matériel d'un mois clos", () => {
       .toMatch(/if\(tagWert!==undefined&&matSperrt\(tagWert\)\)return;/);
     // addMat connaît le jour qu'il pose ; setMat et delMat lisent celui de la ligne.
     expect(APP).toMatch(/const addMat=\(bi,d\)=>mutMat\([\s\S]{0,160}\},d\);/);
-    // 04.09.2026 — RÈGLE (1) DE WILFRID : « avant un acte irréversible ou très
+    // 04.09.2026 — RÈGLE (1) DE PROPRIETAIRE : « avant un acte irréversible ou très
     // important, la boîte demande "Bist du sicher ?" ». `delMat` efface une
     // ligne de matériel planifié sur un « × » de 18 px : il passe désormais par
     // `frage()` et devient donc `async`, avec la question AVANT `mutMat`.
@@ -210,7 +210,7 @@ describe("B · l'effacement de toute la planification", () => {
   });
 
   it("la matrice REFUSE la Verwaltung et accepte l'Einsatzleitung", () => {
-    // 24.10.2026, ORDRE DE WILFRID (hotfix) : « par exemple le Einsatztabelle il peut voir sans ecrire ». Le Teamleiter quitte DISPO_PLAN_SCHREIBT (roles.js l.922) et MATERIAL_SCHREIBT (l.930) ; il garde les DEUX VUES. Clause remplacee 1:1.
+    // 24.10.2026, ORDRE DE PROPRIETAIRE (hotfix) : « par exemple le Einsatztabelle il peut voir sans ecrire ». Le Teamleiter quitte DISPO_PLAN_SCHREIBT (roles.js l.922) et MATERIAL_SCHREIBT (l.930) ; il garde les DEUX VUES. Clause remplacee 1:1.
     for (const r of ["verwaltung", "lohn", "statistiker", "kraftstoff", "material", "fuhrpark", "teamleiter", ""])
       expect(darfSchreiben("plan", r, null), `${r} ne vide pas la planification`).toBe(false);
     for (const r of ["master", "chefin", "einsatzleiter"])

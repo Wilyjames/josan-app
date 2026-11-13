@@ -8,7 +8,7 @@ metadata:
   modified: 2026-09-28T20:26:54.235Z
 ---
 
-Wilfrid, 28.09.2026 : « a peine on change quelque choses dans l app il ya ce genre d erreur ». Le compare-and-swap refusait des écritures qu'aucun autre appareil n'avait provoquées. Trois causes, toutes dans le même navigateur, prouvées au banc `src/lib/__tests__/n460-die-kollision-die-niemand-verursacht-hat.test.js` avant correction.
+Proprietaire, 28.09.2026 : « a peine on change quelque choses dans l app il ya ce genre d erreur ». Le compare-and-swap refusait des écritures qu'aucun autre appareil n'avait provoquées. Trois causes, toutes dans le même navigateur, prouvées au banc `src/lib/__tests__/n460-die-kollision-die-niemand-verursacht-hat.test.js` avant correction.
 
 ① Deux `sSet` de la MÊME clé se chevauchaient : `spiegelSchreiben` écrit hors de `sSeriell` (et c'est juste, n°119), donc les deux lisaient la même entrée de `versionen`. Remède : une file par clé DANS `sSet` (`seriellSchreiben`), distincte de `sSeriell` pour éviter de s'attendre soi-même.
 

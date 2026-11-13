@@ -26,6 +26,18 @@
 //  (`auftragAusfuehren`, `rueckgaengigAusfuehren`) : 0 écriture sans oui.
 //
 //  AUS (défaut) : `handelnBefehl` rend le befehl LUI-MÊME, au bit près.
+//
+//  SUITE (12.11.2026, RAPPORT m2-josan-suite G1, G2, G4), toujours derrière
+//  `josan.handeln` :
+//   · G1 — la Schicht préparée est SIMULÉE sur le Zwilling quand l'hôte offre
+//     `zwillingVorschau` (handelnTueren.js, avec `smart.zwilling_woche`) :
+//     « Simuliert auf dem Zwilling : n Konflikte », motifs nommés. Montré, pas
+//     bloquant : seul l'ArbZG bloque. Sans la porte : la phrase d'avant.
+//   · G2 — `wartendeEntwuerfe(liste)` lit les brouillons « wartet auf Ja » du
+//     livre des ordres pour la carte des tâches de la Lage (le Kompass).
+//   · G4 — une relance qui parle d'une ABSENCE (krank, fällt aus…) propose,
+//     dans le même brouillon, d'ouvrir la Ersatz-Kette (`ketteStarten`),
+//     quand l'hôte offre cette porte. Rien ne part sans le oui.
 // ============================================================
 import { readFromKarte } from "../../data/backendFlag.js";
 import { STUFE, auftragNeu, auftragMerken, auftragSetzen, STAND } from "../../lib/assistent/auftraege.js";
@@ -33,6 +45,19 @@ import { STUFE, auftragNeu, auftragMerken, auftragSetzen, STAND } from "../../li
 export const HANDELN_SCHALTER = "josan.handeln";
 export const HANDELN_ART = Object.freeze({ SCHICHT: "schicht", ANTRAG: "antrag", NACHFASSEN: "nachfassen" });
 export const ANTRAG_TUER = "antragVorbereiten";
+/** La porte du Zwilling (G1) et celle de la Kette (G4), offertes par l'hôte. */
+export const ZWILLING_TUER = "zwillingVorschau";
+export const KETTE_TUER = "ketteStarten";
+/** Le préfixe des brouillons au livre des ordres (`entwurfMerken`). */
+export const ENTWURF_PRAEFIX = "Entwurf: ";
+/** Les phrases du Zwilling dans le brouillon (règle S74 : le nombre voyage à côté). */
+export const ZWILLING_TEXT = Object.freeze({
+  ALT: "Zwilling: nicht simuliert (die Simulation gibt es noch nicht).",
+  SIMULIERT: "Simuliert auf dem Zwilling",
+  NICHT_GELESEN: "Zwilling: nicht beurteilbar — der Wochenplan oder die Stammdaten wurden nicht gelesen.",
+});
+/** G4 : les mots d'une absence dans la phrase. */
+const ABWESEND = /\b(krank|krankgemeldet|krankmeldung|f(ä|ae)llt\s+aus|ausgefallen|abwesend|nicht\s+da)\b/i;
 
 export function handelnAn(karte = null) {
   try { const k = karte || readFromKarte(); return !!k && k[HANDELN_SCHALTER] === "ein"; } catch { return false; }
@@ -88,7 +113,12 @@ export async function handelnBefehl(befehl, { tueren = null, karte = null } = {}
     } else {
       pruefungen.push({ art: "arbzg", stand: PRUEFUNG.OFFEN, text: "Arbeitszeitgesetz: hier nicht geprüft (die ArbZG-Tür ist aus)." });
     }
-    pruefungen.push({ art: "zwilling", stand: PRUEFUNG.OFFEN, text: "Zwilling: nicht simuliert (die Simulation gibt es noch nicht)." });
+    if (typeof t[ZWILLING_TUER] === "function") {
+      const z = await Promise.resolve().then(() => t[ZWILLING_TUER](a)).catch(() => null);
+      pruefungen.push(zwillingPruefung(z));
+    } else {
+      pruefungen.push({ art: "zwilling", stand: PRUEFUNG.OFFEN, text: ZWILLING_TEXT.ALT });
+    }
   }
 
   if (art === HANDELN_ART.NACHFASSEN) {
@@ -100,13 +130,19 @@ export async function handelnBefehl(befehl, { tueren = null, karte = null } = {}
     pruefungen.push(adresse
       ? { art: "empfaenger", stand: PRUEFUNG.OK, text: "Empfänger gefunden." }
       : { art: "empfaenger", stand: PRUEFUNG.VERWEIGERT, text: "Empfänger unbekannt: niemand bekäme die Nachricht." });
+    const k = ketteVorschlag(befehl, l, t, txt(a.an) || txt(l.person));
+    if (k) {
+      auftrag = { ...auftrag, schritte: [...auftrag.schritte, k.schritt],
+        ...(Array.isArray(auftrag.vorschau) ? { vorschau: [...auftrag.vorschau, k.schritt.text] } : null) };
+      zeilen = [...zeilen, ["Danach", k.zeile]];
+    }
   }
 
   if (art === HANDELN_ART.ANTRAG) {
     if (typeof t[ANTRAG_TUER] !== "function") return befehl;   // sans la porte de l'hôte : le formulaire, comme avant
     const von = zeitWort(l.zeit);
     zeilen = [["Antrag", "Urlaub"], ["Wann", von]].filter(([, w]) => w);
-    if (!von) pruefungen.push({ art: "zeit", stand: PRUEFUNG.VERWEIGERT, text: "Ohne Datum: welcher Tag ist gemeint?" });
+    if (!von) pruefungen.push({ art: "zeit", stand: PRUEFUNG.OFFEN, text: "Ohne Datum: du wählst die Tage im Formular." });   // AUDIT2-1113 A2-outils-05 — décision du propriétaire 13.11 05:00Z : sans date, le formulaire Urlaub s'ouvre et le MA y choisit ses dates
     auftrag = {
       id: "antrag-vorbereiten", titel: "Urlaubsformular öffnen", stufe: STUFE.AUSFUEHREN,
       schritte: [{ porte: ANTRAG_TUER, args: { art: "urlaub", zeit: l.zeit || null }, text: "Das Urlaubsformular öffnen" }],
@@ -118,11 +154,48 @@ export async function handelnBefehl(befehl, { tueren = null, karte = null } = {}
   return { ...befehl, titel: befehl.titel || (auftrag && auftrag.titel), auftrag, entwurf: { art, zeilen }, pruefungen, blockiert, wartetAufJa: true };
 }
 
+/** G1 — le contrôle « zwilling » tiré de ce que la porte a rendu.
+ *  `null` / non lu : « nicht beurteilbar », jamais « 0 Konflikte ». */
+export function zwillingPruefung(z) {
+  if (!z || !z.gelesen || typeof z.anzahl !== "number") {
+    return { art: "zwilling", stand: PRUEFUNG.OFFEN, text: ZWILLING_TEXT.NICHT_GELESEN };
+  }
+  const liste = (x) => (Array.isArray(x) ? x.map(txt).filter(Boolean) : []);
+  return {
+    art: "zwilling", stand: z.anzahl ? PRUEFUNG.OFFEN : PRUEFUNG.OK, text: ZWILLING_TEXT.SIMULIERT,
+    zahl: z.anzahl, gruende: liste(z.gruende), unsicher: liste(z.unsicher), vorbehalt: liste(z.vorbehalt),
+  };
+}
+
+/** G4 — l'étape Kette proposée avec une relance qui parle d'une absence.
+ *  `null` sans la porte, sans personne, ou sans mot d'absence dans la phrase. */
+export function ketteVorschlag(befehl, l, t, person) {
+  if (!t || typeof t[KETTE_TUER] !== "function" || !person) return null;
+  const satz = [l && l.roh, befehl && befehl.satz, befehl && befehl.frage].map(txt).join(" ");
+  if (!ABWESEND.test(satz)) return null;
+  return {
+    schritt: { porte: KETTE_TUER, args: { kette: "abwesenheit", person, zeit: (l && l.zeit) || null },
+      text: "Die Ersatz-Kette für die ausgefallene Person öffnen" },
+    zeile: "Ersatz-Kette öffnen",
+  };
+}
+
+/** G2 — les brouillons qui attendent un oui, pour la carte des tâches.
+ *  `liste` : le livre des ordres lu (`l.auftraege.liste`). Rend `[]` si rien,
+ *  `null` si la liste n'est pas lue. Le plus ancien d'abord. */
+export function wartendeEntwuerfe(liste) {
+  if (!Array.isArray(liste)) return null;
+  return liste
+    .filter((e) => e && txt(e.stufe) === STUFE.VORBEREITEN && txt(e.stand) === STAND.OFFEN && txt(e.titel).startsWith(ENTWURF_PRAEFIX.trim()))
+    .map((e) => ({ id: e.id, titel: txt(e.titel).slice(ENTWURF_PRAEFIX.trim().length).trim(), seit: e.zeit || null }))
+    .sort((x, y) => txt(x.seit).localeCompare(txt(y.seit)));
+}
+
 /** Le brouillon entre au livre des ordres : « wartet auf Ja » (Lage, Kompass).
  *  Rend l'id de la ligne, ou `null`. Rien de la maison n'est écrit. */
 export function entwurfMerken(speicher, befehl, { akteur = null, frage = null, jetzt = null } = {}) {
   if (!befehl || !befehl.wartetAufJa || !befehl.auftrag) return null;
-  const e = auftragNeu({ titel: "Entwurf: " + txt(befehl.auftrag.titel), stufe: STUFE.VORBEREITEN, person: akteur, frage, zeit: jetzt });
+  const e = auftragNeu({ titel: ENTWURF_PRAEFIX + txt(befehl.auftrag.titel), stufe: STUFE.VORBEREITEN, person: akteur, frage, zeit: jetzt });
   if (e.refus) return null;
   return auftragMerken(speicher, e) ? e.id : null;
 }
@@ -131,4 +204,14 @@ export function entwurfMerken(speicher, befehl, { akteur = null, frage = null, j
 export function entwurfSchliessen(speicher, id, ja, jetzt = null) {
   if (!id) return null;
   return auftragSetzen(speicher, id, ja ? STAND.ERLEDIGT : STAND.VERWORFEN, ja ? null : "Nein gesagt.", jetzt);
+}
+/** AUDIT2-1113 A2-outils-04 : après le « Ja », la ligne du brouillon prend l'état RÉEL du
+ *  lauf — ERLEDIGT s'il a abouti, GESCHEITERT (avec son motif) sinon. Elle disait toujours
+ *  « Erledigt », même quand la porte, l'ArbZG ou le destinataire avaient refusé. */
+export function entwurfNachLauf(speicher, id, lauf, jetzt = null) {
+  if (!id) return null;
+  if (lauf && lauf.ok) return entwurfSchliessen(speicher, id, true, jetzt);
+  const r = lauf && lauf.refus;
+  const grund = (r && typeof r === "object" ? (r.text || r.grund) : r) || "Nicht ausgeführt.";
+  return auftragSetzen(speicher, id, STAND.GESCHEITERT, String(grund), jetzt);
 }

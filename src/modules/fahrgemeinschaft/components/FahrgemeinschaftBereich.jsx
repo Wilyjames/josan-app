@@ -262,7 +262,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
       // A15/clause 170). Ce commentaire disait : « un permis ABSENT du dossier
       // ne peut pas l'être [refusé] — on ne sait rien, et bloquer sur une
       // lacune de saisie fermerait la fonction entière. » Le Wortlaut 170
-      // (réponse de Wilfrid à Q16 du 26.08, appliquée par le n°347) a tranché
+      // (réponse de Proprietaire à Q16 du 26.08, appliquée par le n°347) a tranché
       // l'inverse : « personne ne conduit pour l'entreprise sans permis au
       // dossier », et « La Fahrgemeinschaft, seule exception mesurée,
       // s'ALIGNE ». `fuehrerscheinPruefen` REFUSE donc l'absent comme le
@@ -448,7 +448,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                     titel: tt("Fahrt wirklich löschen?"),
                     text: `${f.datum || ""} · ${f.baustelle || "—"} · ${f.fahrerName || "—"}`, gefahr: true,
                     // ============================================================
-                    //  04.09.2026, règle (1) de Wilfrid · audit §B — LA
+                    //  04.09.2026, règle (1) de Proprietaire · audit §B — LA
                     //  CORBEILLE ÉTAIT GARDÉE PLUS SÉVÈREMENT QUE LE DÉFINITIF.
                     //
                     //  « Le vrai déséquilibre est l'inverse de la règle » :
@@ -534,7 +534,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
           {/* ============================================================
               04.09.2026, constructeur B — LE PAPIERKORB DE LA FAHRT.
 
-              Règle du 04.09 (Wilfrid) : « une suppression = corbeille +
+              Règle du 04.09 (Proprietaire) : « une suppression = corbeille +
               Papierkorb + wiederherstellen, jamais un filter sec sur une
               pièce qui porte de l'argent ou une preuve ». Une Fahrt EST une
               preuve : elle dit qui était dans quelle voiture, quel jour, avec
