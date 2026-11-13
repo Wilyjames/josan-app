@@ -94,3 +94,4 @@ File du jeton App.jsx du 39 (mise à jour) : lot j → A2-ma-19 → css m2 → T
 - D1 : 8 clés lohn:* AUS OUI (une par règle) SAUF lohn:urlaub_anteilig, sortie du 39 (contredit le refus du propriétaire du 11.11, AD-4) ; question à M4 (…yhaj).
 - JETON App.jsx : n°2 (A2-ma-19) rendu SANS usage (MaPlan.jsx) ; n°3 css m2 FAIT m2/d11-39-1113 @95dd62a6b1 (lot j fusionné ; 1 ligne remplacée ; 22520 ; bancs 26/26) ; n°4 → T05 ba-21 (…ve8d) à 20:23Z.
 - D9 RENDU node (ba-18 …g9kh) : 3637/3637, 0 rouge neuf (5 = base 38).
+- T10 Kaution RENDU (ba-22 …89mk) : m1/ba-22-T10-37-1113 @6d79a7e2e7, 4 bis 3857 (md5 7f5e9894), 0 rouge neuf, nav 202/202. Prêt V1.
