@@ -49,8 +49,8 @@ def block(name, src, aclnew):
 vers=[f[:14] for f in files]
 out=[]
 out.append("""-- =============================================================================
--- sondes-37-v2.sql — A.mig, 13.11.2026. LECTURE SEULE (aucune écriture). Générée : ne pas l'éditer à la main.
--- FILE-37 v2 : %d migrations (docs/a-mig-34/FILE-37-v2.txt), ordre = ordre des numéros.
+-- sondes-37-v3.sql — A.mig, 13.11.2026. LECTURE SEULE (aucune écriture). Générée : ne pas l'éditer à la main.
+-- FILE-37 v3 : %d migrations (docs/a-mig-34/FILE-37-v3.txt), ordre = ordre des numéros.
 -- Base = prod après le 36 (@ee18deeb2c), corps CRLF de la prod (5 ln_* + event_log_partition_anlegen),
 --  app_state 94 déclencheurs. Attendus calculés sur PG16 local (transaction annulée, 0 erreur), avec les
 --  privilèges par défaut de Supabase simulés (anon, authenticated, service_role sur tout objet neuf).
@@ -73,6 +73,9 @@ select 'GARDES' as sonde,
   (select md5(prosrc) = '234ebc4ef1fb2564e4edf79bbb0a1c1b' and strpos(prosrc, chr(13)) = 0 from pg_proc where oid = 'public.app_state_pfad_ohne(jsonb,jsonb,text[],text[],jsonb)'::regprocedure) as pfad_ohne_420400,
   (select count(*) = 2 from pg_policies where schemaname = 'public' and tablename = 'dokumentationen') and to_regprocedure('public.chantier_spiegel_lesen_wie_kv_an()') is null as dokumentationen_421500,
   (select count(*) from public.role_permissions where permission in ('material.miete_geld', 'antraege.vorschuss_betrag_sehen')) = 0 as droits_109000_absents,
+  (select md5(prosrc) from pg_proc where oid = 'public.verlauf_details_maske(text,jsonb,boolean)'::regprocedure) = 'a32cabf11aebdd68d4b96e1b486c3a17' as details_maske_432360,
+  (select md5(prosrc) from pg_proc where oid = 'public.verlauf_direkt_verdeckt(text,jsonb)'::regprocedure) = '6629e5510c558cb515c75a0ee24fbd0a' as direkt_verdeckt_432360,
+  to_regclass('public.josan_gedaechtnis') is null as josan_431320_absente,
   (select count(*) from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal) = 94 as app_state_94,
   (select count(*) from supabase_migrations.schema_migrations where version in (%s)) = 0 as aucune_deja_posee;
 
@@ -110,10 +113,10 @@ select 'DROITS_109000' as sonde,
 select 'REGISTRE' as sonde, count(*) as inscrites, %d as attendues
   from supabase_migrations.schema_migrations where version in (%s);
 """%(", ".join(q(x) for x in newF), len(files), len(files), ", ".join(q(v) for v in vers)))
-open(S+'/out/sondes-37-v2.sql','w').write("".join(out))
-fl=["FILE-37 v2 — ordre de pose (A.mig, 13.11.2026). PROVISOIRE : la liste des wagons n'est pas encore fixée par M2.chef-37 (travail/chef-37/WAGONS.md).",
+open(S+'/out/sondes-37-v3.sql','w').write("".join(out))
+fl=["FILE-37 v3 — ordre de pose (A.mig, 13.11.2026). PROVISOIRE : la liste des wagons n'est pas encore fixée par M2.chef-37 (travail/chef-37/WAGONS.md).",
     "Base = prod après le 36 @ee18deeb2c. Ordre = ordre des numéros (432240 avant 432250 : tenu). Pose et rejeu en ordre numérique : 0 écart d'objets (commutation prouvée).",
     "Essai : %d/%d posées sans erreur, aucune greffe sautée, rejeu ×2 = 0 écart (5619 lignes d'empreinte)."%(len(files),len(files))]
 for i,f in enumerate(files,1): fl.append("%d. %s %s"%(i,f,md5[f]))
-open(S+'/out/FILE-37-v2.txt','w').write("\n".join(fl)+"\n")
+open(S+'/out/FILE-37-v3.txt','w').write("\n".join(fl)+"\n")
 print(len(files),len(delta),len(newF))
