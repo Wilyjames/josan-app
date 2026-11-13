@@ -67,6 +67,12 @@ l'index des 15 : ils restent ouverts aux 15 (voir « Train 38 »).
 - 431440 posée. Sinon la migration lève une EXCEPTION et rien n'est posé.
 - Prod, lecture seule : `select md5(prosrc), prosrc like E'%\r%' from pg_proc where oid = 'public.app_state_lesbar(text)'::regprocedure;`
   → attendu `4da4a53efbac1b38b5efa89357b648a8 | f` (corps après 431440). Sinon : NE PAS POSER, prévenir A.mig.
+- Les deux autres corps greffés, lecture seule, même requête : `app_state_schreibbar(text)` attendu `3bd9779b3e974f9655ffb16e113e8f09 | f`,
+  `app_state_ma_projektion(text,text,jsonb)` attendu `d504d020b93e6c1c0ab477b207641469 | f` (mesurés sur PG16, chaîne complète).
+- Après la pose (sonde) : `app_state_lesbar` 3c5580b7a97cf68c1b8897ee60657436, `app_state_schreibbar` ced15f3384097690c10b5940d080a5f6,
+  `app_state_ma_projektion` 4b91b47ac2c2c1fb2c60cde59ad9bf19 ; déclencheurs d'app_state : inchangés (95 après 431440).
+- Essai PG16 16.15 (chaîne complète ee18 + 431440, emit-pg16 d'A.mig) : posée DEUX fois, mêmes corps ; anon → 42501 sur les
+  4 fonctions (appel réel). Script d'essai au format A.mig : bus travail/M1.ba-24/t432350.sql.
 - Trois greffes à motif unique (`app_state_lesbar`, `app_state_ma_projektion`, `app_state_schreibbar`) : motif absent ou en
   double, ou corps en CRLF → EXCEPTION, rien de posé. Rejouable (marque `/* 20261113432350 */`).
 - Aucune table, aucun déclencheur (les déclencheurs d'app_state ne changent pas), aucune donnée touchée, aucun DELETE.
