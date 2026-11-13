@@ -8,11 +8,11 @@ RENDU à M1.ba-18 : prévus/joués par nom, chaque rouge rejoué seul, colonne �
 
 | part | qui | n | md5 |
 |---|---|---|---|
-| gp-00 | M1.ba-18 | 1049 | 8bcd62ea |
-| gp-01 | à attribuer (ba-24 / M4) | 971 | 3a8ff9ac |
-| gp-02 | à attribuer (ba-24 / M4) | 923 | d2af86fa |
-| gp-03 | à attribuer (ba-24 / M4) | 992 | 55428b7c |
-| gp-04 | à attribuer (ba-24 / M4) | 882 | 31dfefce |
-| gp-05 | à attribuer (ba-24 / M4) | 785 | f13b5819 |
-| gp-06 | à attribuer (ba-24 / M4) | 873 | 15e31452 |
-| gp-07 | à attribuer (ba-24 / M4) | 795 | 2179ee65 |
+| gp-00 | M1.ba-18 (en cours) | 1049 | 8bcd62ea |
+| gp-01 | M1.ba-18 | 971 | 3a8ff9ac |
+| gp-02 | M1.ba-18 | 923 | d2af86fa |
+| gp-03 | M1.ba-18 | 992 | 55428b7c |
+| gp-04 | M2.chef-serveur-2 | 882 | 31dfefce |
+| gp-05 | M2.chef-serveur-2 | 785 | f13b5819 |
+| gp-06 | M1.a3-sql | 873 | 15e31452 |
+| gp-07 | M1.a3-sql | 795 | 2179ee65 |
