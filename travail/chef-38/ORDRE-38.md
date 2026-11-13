@@ -282,3 +282,8 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 - 16 · a2-durch @9df936022b : NON de s-lib37 au jeton n°11 (M1 12:53Z). Une ligne INSÉRÉE dans src/lib/ketten/repository.js (~l.729) décale les suivantes → 2 rouges NEUFS : kontrollen ① (clefQuelle repository.js:745) et liens ⑦. Ce ne sont PAS des rouges de chaîne. Correctif du porteur : 0 ligne insérée (l'instruction au bout de la ligne remplacée), nouvelle tête à s-lib37 qui rejoue. Sans OUI s-lib37 : a2-durch HORS du 38.
 - 16 · a2-durch, merge du 37 (…lskr) : OUI chef-38 (…verdict) à « A = version du 37 pour 02/03/04/09 (clé 03 du 37 gardée, rein.rouge supprimé comme au 37) ; B = les deux intentions (21 + ln-box, blocs 08/22) », conditions : bancs 02/03/04/09 gardés et adaptés (aucune assertion retirée), 0 ligne décalée dans les fichiers du drehbuch, correctif 0-insertion de s-lib37, lecteurs-complets puis OUI s-lib37.
 - 24 · s-wagons37b @ca94bc5303 : nav37b (…v31q) 189/189 verts, 0 tentative → VERT COMPLET.
+
+## Mise à jour 13:00Z
+- 24 · s-wagons37b @ca94bc5303 : RENDU COMPLET (…85if), node + nav verts, 0 rouge neuf.
+- T33 au 38 : m3/t33-38-1113 @3b47743b84 (sur e40a ; revert du revert f76f1b17ca + correctif SANS barrel : kapitel/index.js → register.js). RENDU …sng0 : ma-weg-direkt ① vert, 0 rouge neuf, 0 sortie. Merge à blanc PROPRE. Ni App.jsx, ni src/lib.
+- a2-plan : tête @a51c55cd1f = @30bed2b75f + docs seul (consigne « ne relancer que les magasins de gefallen » dans planung-duplikat_neu_zuordnen.md).
