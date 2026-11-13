@@ -312,3 +312,10 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
   - werksreset.nur_sonderrecht : la remise à zéro est réservée au droit spécial ;
   - projekte:loeschen-nur-mit-nachtrag : la suppression de projet n'est possible qu'avec Nachtrag (décision du propriétaire du 12.11 13:48Z).
   Retour : zurueck_sql. err24 à 06:25Z, puis C5.
+- 06:24:40Z M1 : PROD lot C5-plan-ki (RETRAITS), 5 clés ; smart.kein_modell EXCLU (en D, NE PAS ALLUMER). err24 avant (0,15 h) : 0. Qui perd quoi :
+  - `planung:arbzg_streng` : planificateurs : poser une Schicht qui viole l ArbZG (refusée au serveur) 
+  - `josan.arbzg_tor` : planificateurs : poser un nom qui viole l ArbZG (refusé avant écriture ; retirer reste permis) 
+  - `kraftstoff:motiv_pflicht` : MA et bureau : demande Kraftstoff hors plan SANS motif 
+  - `lohn.ma_uuid_eindeutig` : deux actifs homonymes : perdent le lien automatique par NOM de la ligne de paie 
+  - `chat:tabellen_schutz` : appel direct : modifier/retirer le message d un autre (fiche : demander d abord si une modération bureau est voulue) 
+  Retour : zurueck_sql. err24 à 06:31Z, puis C2 --nur 182-187.
