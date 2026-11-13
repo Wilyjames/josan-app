@@ -1,0 +1,22 @@
+@@ -6102 +6102 @@
+-<div class="muted" data-anker="rechte.vorschau">Teamleiter: 99 / 194 Rechte
++<div class="muted" data-anker="rechte.vorschau">Teamleiter: 99 / 195 Rechte
+@@ -6633 +6633 @@
+-<!-- -->2
++<!-- -->3
+@@ -6649,0 +6650,15 @@
++</div>
++</div>
++</li>
++<li style="display:flex;gap:8px;align-items:flex-start">
++<input type="checkbox" data-anker="recht.sonder.josan_ki.teamleiter" style="margin-top:3px"/>
++<div style="min-width:0">
++<div>
++<b>Assistent KI ein-/ausschalten
++</b> 
++<code class="muted" style="font-size:0.8em">sonder.josan_ki
++</code>
++</div>
++<div class="muted" style="font-size:0.9em">Schaltet im Josan-Assistenten die KI (Umformulierung durch das Sprachmodell) für alle ein oder aus. Wirkt nur, wenn der Schalter „smart.ki_knopf“ an ist.
++</div>
++<div class="muted" style="font-size:0.8em;overflow-wrap:anywhere">Auch: Administrator, Geschäftsführung
