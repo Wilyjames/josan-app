@@ -91,3 +91,13 @@ select coalesce((select value ->> 'postfach:domaenen' from public.app_config whe
 update public.app_config set value = value || jsonb_build_object('postfach:domaenen','an') where key='read_from'
 returning value->>'postfach:domaenen' as k334;
 -- retour : update public.app_config set value = value - 'postfach:domaenen' where key='read_from' returning coalesce(value->>'postfach:domaenen','∅') as k334;
+
+-- ============================================================
+--  ⑧ josan.arbzg_tor — ÉTEINT par M4 à 13:50Z (staging + prod, value = "aus", OK du propriétaire ; arbzg_streng reste "an").
+--  Cause : banc arbzg-rendu (m1/rendu-vorwarnung-1113 @888cd4e434, nav37 ozo8) : sous EIN, .nwahl-refus (max-width 312 px,
+--  posé à 104 px) pousse la ligne « Gemeldet als » à 416 px pour 390 ; sous AUS, 104..369.
+--  RALLUMAGE seulement APRÈS la prod du wagon 36 (« Gemeldet als » 390 px, train 38), et quand arbzg-rendu-browser est
+--  VERT sur cette tête (AUS et EIN dans 390 px). Sonde avant : attendu 'aus'.
+-- select coalesce((select value ->> 'josan.arbzg_tor' from public.app_config where key='read_from'),'∅');
+-- update public.app_config set value = value || jsonb_build_object('josan.arbzg_tor','ein') where key='read_from' returning value->>'josan.arbzg_tor';
+-- retour : update public.app_config set value = value || jsonb_build_object('josan.arbzg_tor','aus') where key='read_from' returning value->>'josan.arbzg_tor';
