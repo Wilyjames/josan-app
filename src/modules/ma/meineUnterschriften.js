@@ -44,7 +44,7 @@ const zeitraumText = (z) => {
  *  signature sur cette version — et une ligne par confirmation PSA. Triée du
  *  plus récent au plus ancien.
  */
-export function meineUnterschriften({ dokumente, person = {}, psaq = null, weeks = null } = {}) {
+export function meineUnterschriften({ dokumente, person = {}, psaq = null, weeks = null, psaStreng = false } = {}) {   // FAUTE-A2-partiels-34 (13.11) : `psaStreng` = interrupteur (lu par l'écran)
   if (!Array.isArray(dokumente)) return { gemessen: false };
   const norm = dokumente.map(normDokument).filter((d) => d && d.id);
   const ketten = new Map();
@@ -73,7 +73,7 @@ export function meineUnterschriften({ dokumente, person = {}, psaq = null, weeks
     for (const w of Array.isArray(weeks) ? weeks : []) for (const e of (w ? weekEinsaetze(w) : [])) einsaetze.set(e.id, { e, w });
     for (const [eid, q] of Object.entries(psaq)) {
       if (!q || !clean(q.ts)) continue;
-      if (clean(q.name) && person && clean(person.name) && !gleicherName(q.name, person.name)) continue;
+      if (clean(q.name) && person && clean(person.name) && !gleicherName(q.name, person.name)) continue; if (psaStreng && !istMeineUnterschrift(q, person)) continue;   // FAUTE-A2-partiels-34 : sous EIN, la PSA suit la même règle que les signatures (maId d'abord, en-tête l.13-15) — une entrée sans nom ni maId ne passe plus chez tout le monde
       const f = einsaetze.get(eid);
       liste.push({
         id: "psa:" + eid, art: "psa",
@@ -87,3 +87,9 @@ export function meineUnterschriften({ dokumente, person = {}, psaq = null, weeks
   liste.sort((a, b) => String(b.datum).localeCompare(String(a.datum)) || String(a.id).localeCompare(String(b.id)));
   return { gemessen: true, liste };
 }
+
+// 13.11.2026 · FAUTE-A2-partiels-34 — interrupteur
+// read_from["ma.psa_unterschrift_streng"] = "an"
+// (docs/schalter/ma-psa-unterschrift-streng.md), lu par MeineUnterschriften.jsx.
+export const PSA_STRENG_SCHALTER = "ma.psa_unterschrift_streng";
+
