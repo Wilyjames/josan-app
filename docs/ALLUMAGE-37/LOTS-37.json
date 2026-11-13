@@ -1,5 +1,5 @@
 {
- "stand": "M3.allumage37, 13.11 — base a/train37-1113 @09ec1b0b4c (train 37) ; prod actuelle 5899d6dff3. Format de docs/ALLUMAGE-1113/LOTS.json (m1/allumage-1113) + champs ein_wert_code, abhaengig, interdit, notiz. Valeurs live NON LUES (lecture seule, aucune base ouverte) : voir SELECT_fuer_M1. Périmètre : clés read_from NEUVES au 37 (code ou migration absents de 5899d6dff3), plus les clés à fiche ou ligne ETAT-CIBLE neuve au 37. Les clés de LOTS-1113 restent dans LOTS-1113.",
+ "stand": "M3.allumage37, 13.11 — base a/train37-1113 @09ec1b0b4c (train 37) ; prod actuelle 5899d6dff3. Format de docs/ALLUMAGE-1113/LOTS.json (m1/allumage-1113) + champs ein_wert_code, abhaengig, interdit, notiz. Valeurs live NON LUES (lecture seule, aucune base ouverte) : voir SELECT_fuer_M1. Périmètre : clés read_from NEUVES au 37 (code ou migration absents de 5899d6dff3), plus les clés à fiche ou ligne ETAT-CIBLE neuve au 37. Les clés de LOTS-1113 restent dans LOTS-1113. · v2 (complément M3) : postfach:domaenen D → A (fiche docs/schalter/postfach-domaenen.md écrite), dans L01 (8 clés), nr 334 gardé.",
  "regel_beweis": "beweis_sql rend 1 ligne, 1 colonne « wert » (texte) ; ∅ = clé absente. OK si wert = *_erwartet, sinon STOP. beweis_vorher_erwartet = ∅ SUPPOSÉ : à confirmer par Q1 avant chaque lot.",
  "regel_wert": "Valeur EIN = la chaîne exacte comparée par le code (ein_wert_code). schalterAn (src/data/backendFlag.js:169-172) n'accepte que \"an\" ; josanSchalterAn, les lectures directes et les fonctions SQL citées n'acceptent que \"ein\" quand c'est écrit. Toute autre valeur = AUS.",
  "bancs_lancement": "env -u CHROME_PATH -u CHROME_BIN -u PUPPETEER_EXECUTABLE_PATH -u VITE_SUPABASE_URL -u VITE_SUPABASE_ANON_KEY -u VITE_SUPABASE_KEY -u VITE_SUPABASE_URL_STAGING -u VITE_SUPABASE_KEY_STAGING -u VITE_SUPABASE_URL_PRODUKTION -u VITE_SUPABASE_KEY_PRODUKTION <lanceur-piège v2> ./node_modules/.bin/vitest run <bancs> (liste explicite vérifiée par vitest list)",
@@ -146,6 +146,26 @@
    ],
    "interdit": false,
    "notiz": "« Deine Woche » du MA montre le vrai statut (Ausfall…) au lieu de « frei ». Décision du propriétaire 13.11 05:06Z.",
+   "konten_betroffen": null
+  },
+  {
+   "nr": 334,
+   "schluessel": "postfach:domaenen",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('postfach:domaenen','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'postfach:domaenen' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'postfach:domaenen' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "A",
+   "fiche": "docs/schalter/postfach-domaenen.md",
+   "ein_wert_code": "src/modules/datencenter/components/DatencenterView.jsx:478 · src/data/backendFlag.js:171 (schalterAn : konfig[cle] === \"an\")",
+   "migration": null,
+   "abhaengig": [],
+   "bancs": [
+    "src/modules/postfachDomaenen/__tests__/t39-domaenen-postfach.test.jsx"
+   ],
+   "interdit": false,
+   "notiz": "T39 : boîte commune par domaine au Datencenter (Kraftstoff, Material, Lohn), lecture seule, seulement les domaines dont le profil ouvre déjà l écran. Aucun droit retiré. Fiche écrite le 13.11 (complément).",
    "konten_betroffen": null
   }
  ],
@@ -777,26 +797,6 @@
    "interdit": false,
    "notiz": "Bouton PDF de la Mappe (T35). Nature A.",
    "konten_betroffen": null
-  },
-  {
-   "nr": 334,
-   "schluessel": "postfach:domaenen",
-   "ein_sql": "update public.app_config set value = value || jsonb_build_object('postfach:domaenen','an') where key = 'read_from';",
-   "zurueck_sql": "update public.app_config set value = value - 'postfach:domaenen' where key = 'read_from';",
-   "beweis_sql": "select coalesce((select value ->> 'postfach:domaenen' from public.app_config where key = 'read_from'), '∅') as wert",
-   "beweis_vorher_erwartet": "∅",
-   "beweis_nachher_erwartet": "an",
-   "klasse": "D",
-   "fiche": null,
-   "ein_wert_code": "src/modules/datencenter/components/DatencenterView.jsx:478 · src/data/backendFlag.js:171 (schalterAn : konfig[cle] === \"an\")",
-   "migration": null,
-   "abhaengig": [
-    "fiche docs/schalter manquante : à écrire avant"
-   ],
-   "bancs": [],
-   "interdit": false,
-   "notiz": "Postfach par domaine au Datencenter. Nature A.",
-   "konten_betroffen": null
   }
  ],
  "D_attente_notiz": "Pas de lot à jouer : chaque clé attend ce que dit abhaengig.",
@@ -844,8 +844,7 @@
   "db:pflichten : 4 migrations T38 posées ; comptage « Vor EIN zählen » de la fiche (Q4) ; une seule clé pour R9, R10 et R16 : retire un geste (RE sans LN) → aussi C",
   "verlauf:antraege_wie_bildschirm : migration 418650 posée ; PORTE e21_02 scharf D'ABORD (hors read_from) ; puis appeler anwenden()",
   "anschlaege:nur_besetzte_rollen : vérifier l'annuaire (rôles Dispo sans titulaire) staging puis prod (Q5)",
-  "audit:mappe_pdf : fiche docs/schalter manquante : à écrire avant (règle : fiche + preuve)",
-  "postfach:domaenen : fiche docs/schalter manquante : à écrire avant"
+  "audit:mappe_pdf : fiche docs/schalter manquante : à écrire avant (règle : fiche + preuve)"
  ],
  "SELECT_fuer_M1": {
   "Q1_werte_live": "select k as schluessel, coalesce(c.value ->> k, '∅') as wert from unnest(array['audit:kennzahlen_schirm', 'cockpit:metier', 'verwaltung:kosten_archiviert', 'lesen:fehler_gnade', 'josan.dimensionen', 'projekte:nachtrag_tracker', 'ma:plan_nur_echter_storno', 'notation:bitte_zur_karte', 'notation:objektiv_mit_punkten', 'verlauf:archiv_tabelle', 'josan.gedaechtnis', 'unterkunft:meldung_status', 'ma:arbeitsunfall', 'kraftstoff:ma_nachtraeglich', 'dokumente:ma_beteiligt_schluessel', 'notify:id_stabil', 'nk:zweite_meldung', 'material:stueck_familien', 'funktion.code_normalisieren', 'plan.sperre_serveur', 'plansperre.je_funktion', 'lohn:abrechnung_nur_lohn', 'buero:alter_monat_sperre', 'arbeitsunfall:foto_nur_verbandbuch', 'arbeitsunfall:unfall_ohne_fileindex', 'komm:anfragen_nur_mit_recht', 'notation:bewertet_schliesst', 'todo:team_person_allein', 'todo:fremde_abteilung_sperre', 'db:pflichten', 'verlauf:antraege_wie_bildschirm', 'anschlaege:nur_besetzte_rollen', 'audit:mappe_pdf', 'postfach:domaenen']) k left join public.app_config c on c.key = 'read_from' order by 1;",
@@ -857,10 +856,10 @@
   "regel": "Toutes en lecture seule, staging puis prod. Rien n'est écrit."
  },
  "zaehlung": {
-  "A": 14,
+  "A": 15,
   "B": 5,
   "C": 10,
-  "D": 5,
+  "D": 4,
   "total": 34,
   "lots": 6
  }
