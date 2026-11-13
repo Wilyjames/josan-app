@@ -1,5 +1,5 @@
 # FILE NAVIGATEUR DU 37
-**GEL DU TRAIN 37 À 08:45Z (M1 07:45Z)** : passes prioritaires 67, 23 (nav37) ; 20, 2, 65 (nav37b) ; 63, 53, 17 (nav37c).
+**RÈGLE M1 07:53Z** : la nav de la SUITE ENTIÈRE du 37 (à partir de 09:05Z) fait foi. D'ici là seulement : 23, 40, 47 (nav37) ; 20, 41 (nav37b) ; 42 (nav37c). Le reste après le 37.
  (M2.nav37, 05:20Z, ordre M1 05:22Z)
 Partage : passes 1,4,7,… = M2.nav37 ; 2,5,8,… = M2.nav37b ; 3,6,9,… = M2.nav37c. RENDU au demandeur, copie M1.
 Méthode : travail/M2.nav37/{wt.sh,jouer.sh,chrome-hs,bilan.cjs} (piège v2 @497c453ffc, headless-shell, --maxWorkers=3) ; « tentatives sortantes : 0 » ; rouge → rejoué seul sur la tête puis sur ee18deeb2c.
@@ -52,7 +52,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 44 | M2.nav37b | 3 | M2.a2-droits mineures v2 (…a0xd, remplace 4ry4) | fca815c8fa | 43 | a672f338 | travail/nav37/listes/a2droitsmin.txt |
 | 45 | **M2.nav37** (EXPRESS, prio 1 ; nav37c la saute) | 1 | M2.chef-37 (…nd93, remplace kw9d) | 6f5be38c3b | 47 | 4b178ce6 | travail/nav37/listes/ln6f5.txt | **FAIT 06:22Z**
 | 46 | M2.nav37 | 3 | M3.josan37 L07 G3 (…6cze), couvre L06 (…3tpm, …hu2d) | b64c525deb | 304 | 1412a127 | travail/nav37/listes/g3.txt |
-| 47 | M2.nav37b | 3 | M2.s-droits37 rechte-rt (…9mrh) | ef3eca30b4 | 103 | f3475fb9 | travail/nav37/listes/rechtert.txt |
+| 47 | **M2.nav37** (règle 07:53Z) | 3 | M2.s-droits37 rechte-rt (…9mrh) | ef3eca30b4 | 103 | f3475fb9 | travail/nav37/listes/rechtert.txt |
 | 48 | M2.nav37c | 3 | M1.ba-24 fileindex Dispo (…f0hk) | 016fb38407 | 73 | f391116d | travail/nav37/listes/fileindex.txt | **FAIT 07:10Z**
 | 49 | M2.nav37 | 3 | M3.team37 W3 (…t7i2) | 70f74bacff | 255 (142 + 113 de …nlk4) | 86820f6a | travail/nav37/listes/w3.txt |
 | 50 | M2.nav37b | 3 | M3.team37 koepfe-p1 (…t7i2) | fd013a7799 (…d3v7) | 481 (330 + 151 de …nlk4) | 4653d65e | travail/nav37/listes/koepfe.txt |
