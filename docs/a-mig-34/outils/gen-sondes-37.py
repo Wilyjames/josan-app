@@ -49,8 +49,8 @@ def block(name, src, aclnew):
 vers=[f[:14] for f in files]
 out=[]
 out.append("""-- =============================================================================
--- sondes-37-v4.sql — A.mig, 13.11.2026. LECTURE SEULE (aucune écriture). Générée : ne pas l'éditer à la main.
--- FILE-37 v4 : %d migrations (docs/a-mig-34/FILE-37-v4.txt), ordre = ordre des numéros.
+-- sondes-37-v5.sql — A.mig, 13.11.2026. LECTURE SEULE (aucune écriture). Générée : ne pas l'éditer à la main.
+-- FILE-37 v5 : %d migrations (docs/a-mig-34/FILE-37-v5.txt), ordre = ordre des numéros.
 -- Base = prod après le 36 (@ee18deeb2c), corps CRLF de la prod (5 ln_* + event_log_partition_anlegen),
 --  app_state 94 déclencheurs. Attendus calculés sur PG16 local (transaction annulée, 0 erreur), avec les
 --  privilèges par défaut de Supabase simulés (anon, authenticated, service_role sur tout objet neuf).
@@ -58,7 +58,7 @@ out.append("""-- ===============================================================
 --  m = null : l'objet n'existe pas (AVANT) / n'existe plus (APRÈS). acl vérifiée seulement pour les objets NEUFS
 --  (triée, « m » MAINTAIN de PG17 retiré). Pour un objet déjà là, seul le corps est comparé.
 -- ATTENDU : GARDES = toutes vraies (sinon ON NE POSE PAS). AVANT : ecarts = 0. APRÈS : ecarts = 0, registre %d/%d,
---  app_state 94 → 98, 109000 : 0 → 8 droits + 2 catalogue, teilrecht : 47 parts, seule kontrolle_vorbereiten neuve (69968f80), anon_neuves = 0.
+--  app_state 94 → 99, 109000 : 0 → 8 droits + 2 catalogue, teilrecht : 47 parts, seule kontrolle_vorbereiten neuve (69968f80), anon_neuves = 0.
 -- =============================================================================
 """%(len(files),len(delta),len(files),len(files)))
 out.append("""-- GARDES (à lire AVANT la pose ; une seule fausse = on ne pose pas, prévenir A.mig)
@@ -76,6 +76,9 @@ select 'GARDES' as sonde,
   (select md5(prosrc) from pg_proc where oid = 'public.verlauf_details_maske(text,jsonb,boolean)'::regprocedure) = 'a32cabf11aebdd68d4b96e1b486c3a17' as details_maske_432360,
   (select md5(prosrc) from pg_proc where oid = 'public.verlauf_direkt_verdeckt(text,jsonb)'::regprocedure) = '6629e5510c558cb515c75a0ee24fbd0a' as direkt_verdeckt_432360,
   to_regclass('public.josan_gedaechtnis') is null as josan_431320_absente,
+  to_regclass('public.audit_kette') is null and to_regclass('public.pruefer_zugang') is null as t38_tables_absentes,
+  (select md5(prosrc) = '9a52db591c514506758f7bd5206b7254' from pg_proc where oid = 'public.wiederherstellung_tabellen(uuid,boolean)'::regprocedure) as wiederherstellung_432340,
+  not exists (select 1 from public.app_state_schreibmatrix where grundschluessel = 'state:lohnabzug_fuhrpark') as lohnabzug_432370_absent,
   (select count(*) from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal) = 94 as app_state_94,
   (select count(*) from supabase_migrations.schema_migrations where version in (%s)) = 0 as aucune_deja_posee;
 
@@ -104,8 +107,8 @@ select 'ANON' as sonde, count(*) filter (where has_function_privilege('anon', p.
        string_agg(p.oid::regprocedure::text, ' ; ') filter (where has_function_privilege('anon', p.oid, 'execute')) as liste
   from pg_proc p where p.pronamespace = 'public'::regnamespace and p.oid::regprocedure::text in (%s);
 
--- app_state : 94 avant, 98 après (431400 trg_19z, 431440 trg_97, 432270 trg_14, 432330 trg_15f)
-select 'APP_STATE' as sonde, count(*) as declencheurs, 98 as attendu_apres from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal;
+-- app_state : 94 avant, 98 après (431120 trg_00_pruefer_schreibsperre, 431400 trg_19z, 431440 trg_97, 432270 trg_14, 432330 trg_15f)
+select 'APP_STATE' as sonde, count(*) as declencheurs, 99 as attendu_apres from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal;
 
 -- teilrecht state:dokumente (432300) : avant 8 parts, après 9 ; seule kontrolle_vorbereiten est neuve
 select 'TEILRECHT' as sonde, count(*) as parts,
@@ -121,14 +124,19 @@ select 'DROITS_109000' as sonde,
        (select string_agg(rolle::text, ',' order by rolle::text collate "C") from public.role_permissions where permission = 'antraege.vorschuss_betrag_sehen') as vorschuss,
        (select string_agg(rolle::text, ',' order by rolle::text collate "C") from public.role_permissions where permission = 'lohn.betraege_lesen') as doit_egaler_lohn_betraege_lesen;
 
+-- tables sans classe (règle du propriétaire : classe dans la MÊME migration que la table) : attendu 0 avant ET après
+select 'SANS_CLASSE' as sonde, count(*) as tables, 0 as attendu, string_agg(c.relname, ' ; ') as liste
+  from pg_class c where c.relnamespace = 'public'::regnamespace and c.relkind in ('r', 'p') and not c.relispartition
+   and c.relname not in (select tabelle from public.tabellen_klassen);
+
 -- registre : les versions du 37 (0 avant ; %d après)
 select 'REGISTRE' as sonde, count(*) as inscrites, %d as attendues
   from supabase_migrations.schema_migrations where version in (%s);
 """%(", ".join(q(x) for x in newF), len(files), len(files), ", ".join(q(v) for v in vers)))
-open(S+'/out/sondes-37-v4.sql','w').write("".join(out))
-fl=["FILE-37 v4 — ordre de pose (A.mig, 13.11.2026). PROVISOIRE : la liste des wagons n'est pas encore fixée par M2.chef-37 (travail/chef-37/WAGONS.md).",
+open(S+'/out/sondes-37-v5.sql','w').write("".join(out))
+fl=["FILE-37 v5 — ordre de pose (A.mig, 13.11.2026). PROVISOIRE : la liste des wagons n'est pas encore fixée par M2.chef-37 (travail/chef-37/WAGONS.md).",
     "Base = prod après le 36 @ee18deeb2c. Ordre = ordre des numéros (432240 avant 432250 : tenu). Pose et rejeu en ordre numérique : 0 écart d'objets (commutation prouvée).",
-    "Essai : %d/%d posées sans erreur, aucune greffe sautée, rejeu ×2 = 0 écart (5619 lignes d'empreinte)."%(len(files),len(files))]
+    "Essai : %d/%d posées sans erreur, aucune greffe sautée, rejeu ×2 = 0 écart (6535 lignes d'empreinte). v5 = v4 + T38 (431100, 431110, 431120, 432340) + T07 432370 ; G20 432270 corrigé (revoke nk_titel_norm)."%(len(files),len(files))]
 for i,f in enumerate(files,1): fl.append("%d. %s %s"%(i,f,md5[f]))
-open(S+'/out/FILE-37-v4.txt','w').write("\n".join(fl)+"\n")
+open(S+'/out/FILE-37-v5.txt','w').write("\n".join(fl)+"\n")
 print(len(files),len(delta),len(newF))

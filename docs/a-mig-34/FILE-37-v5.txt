@@ -1,0 +1,37 @@
+FILE-37 v5 — ordre de pose (A.mig, 13.11.2026). PROVISOIRE : la liste des wagons n'est pas encore fixée par M2.chef-37 (travail/chef-37/WAGONS.md).
+Base = prod après le 36 @ee18deeb2c. Ordre = ordre des numéros (432240 avant 432250 : tenu). Pose et rejeu en ordre numérique : 0 écart d'objets (commutation prouvée).
+Essai : 34/34 posées sans erreur, aucune greffe sautée, rejeu ×2 = 0 écart (6535 lignes d'empreinte). v5 = v4 + T38 (431100, 431110, 431120, 432340) + T07 432370 ; G20 432270 corrigé (revoke nk_titel_norm).
+1. 20261111109000_geld_sicht_rechte.sql c655824ed23e95643900cc5801e0d3f0
+2. 20261111420400_s_paie_09_pfad_ohne_linear.sql e700a0acc563d80c2880192b27bd5d10
+3. 20261111421500_s_chantier_spiegel_lesen_wie_kv_schalter.sql f5a08d4afd132d79c08282ba32c08421
+4. 20261111429860_m2_n473_funktions_code_alte_schreibweisen.sql 2aa740bbfb7a520d1404b9cb6497d769
+5. 20261111429900_m2_plansperre_serveur.sql 4c3f45757beb8ad8ed5296b314e314d6
+6. 20261111429950_m2_plansperre_reste.sql a71f0977512e37508b08b18664705b85
+7. 20261112418650_m2_verlauf_antraege_wie_bildschirm.sql cbd8cf38012cc19a1f309cbe52562bc6
+8. 20261112420600_smart_ki_schalter.sql 32b14b6ed5a1ddfc7c8a2bd070308453
+9. 20261112420700_m2_rechte_je_konto.sql 4dc7b28ab6a3822bb473b1312d9bfb9e
+10. 20261112420800_smart_konto_pt409.sql 82793f5a919803c09ed49455084a2499
+11. 20261112431100_m2_t38_r9_re_nur_mit_ln.sql 4df16e907d79910c5a1cc863a7bb9090
+12. 20261112431110_m2_t38_r10_audit_kette.sql 91b5720b03f00e476d6664c1e40391f8
+13. 20261112431120_m2_t38_r16_pruefer_zugang.sql cd813bb010519f8a3f6737e25268e03f
+14. 20261112431250_m2_fzteam_ansicht.sql 84de14f3a41a1ea88b85aa5b97a7819a
+15. 20261112431260_m2_fzteam_team_fahrzeuge_lesen.sql 156f018e8a33099d625e4c52ef2a8042
+16. 20261112431320_josan_gedaechtnis.sql c1cc5905fc066bd2eed68bfdcbf66dc2
+17. 20261112431400_m2_lohn_abrechnung_nur_lohn_schalter.sql 3def8246dc7e5d17160db9b84d0da3b5
+18. 20261113431440_app_state_datei_waise_marke.sql 9b609f13af937a264dfe799add60c1aa
+19. 20261113432200_m1_unterkunft_probleme_fall.sql 7834f9f36873d44a752d0f02b59442c6
+20. 20261113432220_a2_arbzg_tag_befund_pause_teildienst.sql 788f28e2fa194b7685e5e4718bc0dab9
+21. 20261113432230_t04_ma_nachtraeglich.sql 744424ce3135b7bac3419e036b99af7c
+22. 20261113432240_t01_arbeitsunfall_verbandbuch.sql 04b5b8b668639cbf7496e189a0ad436b
+23. 20261113432250_fix_arbeitsunfall_01_foto_nur_verbandbuch.sql 1062f70422ed784069c1d77b5d79124c
+24. 20261113432260_t48_bautagebuch_eintrag.sql a19f5aa5f6e5620b8c69292803aaf741
+25. 20261113432270_g20_nk_zweite_meldung_ergaenzt.sql f09a017cd1f0b09374412f4468481d86
+26. 20261113432280_a2_buero_alter_monat_sperre.sql 6ed4540fec7ec72b7f92c73977804131
+27. 20261113432290_a2_smart_relais_zweitprofile.sql 3af3481304ec91be38249644fee79c59
+28. 20261113432300_a2_dokumente_kontrolle_vorbereiten.sql 47eb06e1b3d4754922d07b22c90d1a9e
+29. 20261113432310_t24_notification_upsert_gruppe.sql 2f45ca6314e766d975bb05c807071021
+30. 20261113432320_t06_urlaub_aenderung_garde.sql 8c131fc375d900a9f2f857d7579bd6cf
+31. 20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql 86c67376cc657b0b627adb484b87e020
+32. 20261113432340_t38r16_klassen_system_und_reprise.sql 2fcc3b207f6bf4f6d6ac657a76e4b439
+33. 20261113432360_a2_verlauf_austritt_stundenlohn.sql a239b9dc5b3c56d20a1107ea47949866
+34. 20261113432370_t07_lohnabzug_fuhrpark_schreibmatrix.sql ab39105b18696d01f4729ecd298e356b
