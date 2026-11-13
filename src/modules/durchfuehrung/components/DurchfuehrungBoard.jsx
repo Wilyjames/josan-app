@@ -15,7 +15,7 @@ import { useRef, useState } from "react"; import { secIkone } from "../../gemein
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import { frage } from "../../../lib/frage.js"; import { schalterAn } from "../../../data/backendFlag.js";   // FAUTE-A2-partiels-10 (13.11) : interrupteur du motif ✗→✓ (fin de fichier ; les numéros de ce fichier sont cités)
+import { frage } from "../../../lib/frage.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { C } from "../../../styles.js";
 import { DAYS_S, dateLabel, isoDay, monthLabel } from "../../../lib/dates.js";
@@ -553,7 +553,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
                         title={imAbschluss(z) ? tt("Abgeschlossener Monat — Grund angeben") : ""}
                         onClick={() => (imAbschluss(z)
                           ? (setKorrFuer(korrFuer === zeilenId(z) ? null : zeilenId(z)), setKorrGrund(""))
-                          : hakenSetzen(z, { setze, zeileText }))}>
+                          : setze(z, "durchgefuehrt"))}>
                         ✓ {tt("Durchgeführt")}{imAbschluss(z) ? " 🔒" : ""}
                       </button>}
                     {z.status !== "nicht_durchgefuehrt" &&
@@ -653,31 +653,4 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
       </section>
     </div>
   );
-}
-
-// ============================================================
-//  13.11.2026 · FAUTE-A2-partiels-10 — ✗ → ✓ EST AUSSI UN RETOUR SUR UN
-//  CONSTAT DE PAIE. A1-8 (feststellungZuruecknehmen) : défaire un constat
-//  tranché, « dans les deux sens », demande un motif. ✗→offen le demandait ;
-//  ✗→✓ (qui repaie la Schicht et retire la note et la cloche) partait sur un
-//  clic, Verlauf `grund: null`. Interrupteur
-//  read_from["durchfuehrung.haken_mit_grund"] = "an"
-//  (docs/schalter/durchfuehrung-haken-mit-grund.md). Absent = AUS : le même
-//  appel qu'avant, mot pour mot. Une ligne « offen » ne change jamais.
-//  Écrit en fin de fichier : ses numéros de ligne sont cités ailleurs.
-// ============================================================
-export const HAKEN_MIT_GRUND_SCHALTER = "durchfuehrung.haken_mit_grund";
-export const hakenMitGrundAn = () => { try { return schalterAn(HAKEN_MIT_GRUND_SCHALTER); } catch { return false; } };
-export async function hakenSetzen(z, { setze, zeileText, frageFn = frage }) {
-  if (!z || z.status !== "nicht_durchgefuehrt" || !hakenMitGrundAn()) return setze(z, "durchgefuehrt");
-  const a = await frageFn({
-    titel: tt("Schicht doch als durchgeführt festhalten?"),
-    text: zeileText(z),
-    details: tt("Die Schicht wird wieder vergütet. Die Feststellung „nicht durchgeführt“ und ihr Grund fallen weg."),
-    gefahr: true,
-    eingabe: { label: "Grund (Pflicht)", pflicht: true, mehrzeilig: true },
-    okLabel: tt("Durchgeführt festhalten"),
-  });
-  if (!a || !a.ok || !String(a.text || "").trim()) return false;
-  return setze(z, "durchgefuehrt", { notiz: String(a.text).trim() });
 }
