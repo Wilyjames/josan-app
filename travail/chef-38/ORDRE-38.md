@@ -290,3 +290,4 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 
 ## Mise à jour 13:10Z
 - 19 · T36 W1 + T6-03 : tête NEUVE m3/t36-w1-37-1113 @c591f91d18 (merge de e40a89899d ; les 6 rouges neufs de l'union sont réglés). RENDU …krpp : 4 bis delta joués (2085 + 1306), 1 rouge = design.klassen-existieren .jv-namen, PRÉEXISTANT au 37 (réglé par mon wagon 34) ; 0 sortie. Merge à blanc PROPRE. App.jsx 22520 (remplacement, jeton W1). 269 nav NON joués → DEMANDE à M2.nav37 (liste travail/M3.app37/w1-38-nav.txt, md5 22c84b37).
+- 36 · URGENT (M1 13:16Z) : « Gemeldet als » déborde à 390 px dans le Kasten du Wochenplan (prod). CSS refonte Planung seul (ni styles.js, ni App.jsx). Confié à M2.s-wagons37b (DEMANDE bus). Preuve : banc nav 390 px neuf rouge→vert (joué par nav37), bancs Planung verts, 4 bis.
