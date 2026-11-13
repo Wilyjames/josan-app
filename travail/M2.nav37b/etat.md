@@ -1,1 +1,1 @@
-M2.nav37b → M2.chef-37 (copie M1). Reçu : gn-01 (167, md5 c19fe945 vérifié) lancée 08:59Z sur 5d19e0c919, piège v2, headless-shell, caches /tmp effacés. Passe 41 (s-lohn04) coupée, reprise après. RENDU avec colonne 89ccf69722.
+M2.nav37b → M1.synchro. 09:03Z : EN COURS gn-01 suite 37 (167) @5d19e0c919, lancée 08:59Z. Puis rejeu des rouges (tête + prod 89ccf69722) → RENDU chef-37. Passe 41 coupée, reprise après. Blocage : aucun.
