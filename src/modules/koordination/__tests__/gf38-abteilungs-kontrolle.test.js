@@ -38,7 +38,7 @@ describe("gf38 · Kontrolle je Abteilung", () => {
   });
 
   it("une alarme de tuile donne gelb ; mesuré et calme donne gruen", () => {
-    const { kacheln } = gfAbteilungsKontrolle({ qm: { abweichungenOffen: 2, massnahmenUeberfaellig: 0 }, koordination: { aufgabenUeberfaellig: 0, eskalationen: 0 } }, []);
+    const { kacheln } = gfAbteilungsKontrolle({ qm: { wirksamkeitOffen: 2, massnahmenUeberfaellig: 0 }, koordination: { aufgabenUeberfaellig: 0, eskalationen: 0 } }, []);
     expect(kacheln.find((k) => k.rolle === "qm").ampel).toBe("gelb");
     expect(kacheln.find((k) => k.rolle === "teamleiter").ampel).toBe("gruen");
   });

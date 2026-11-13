@@ -38,6 +38,7 @@ import { kompassFuerProfil } from "../../../lib/kompass.js";
 import EntscheidungsSicht from "./EntscheidungsSicht.jsx";
 // 30.09.2026 · D5 — la file unique sous son propre nom (vue « entscheidungen »).
 import Entscheidungsfeld from "./Entscheidungsfeld.jsx";
+import GfAufgabenblick from "./GfAufgabenblick.jsx"; import GfKontrolle from "./GfKontrolle.jsx"; import { gfProfilV2An } from "../gfKontrolle.js"; import { entscheidungenFuer } from "../../../lib/entscheidungen.js";   // gf38 L3-L4 (13.11) : vues gfaufgaben/gfkontrolle, montées seulement si read_from["gf:profil_v2"]="an"
 import {
   weltFuerKoordination, digestSicht, ankerFuerRegel, kachelRegel, D4_ANKER,
 } from "../sichten.js";
@@ -291,7 +292,7 @@ export function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbe
       .filter((o) => o.ueberfaellig).length;
     const tuevFaellig = wartungFaellig(fp.fahrzeuge).length;
 
-    const kacheln = abteilungsKacheln({ lvLose: lvCockpitStand(lvQ.data),
+    const kachelDaten = ({ lvLose: lvCockpitStand(lvQ.data),
       einsatz: { schichten: week ? computeWeek(week).schichten : 0, unbestaetigt: ub.badge || 0 },
       kraftstoff: { betrag: kraftstoff, offen: kraftstoffOffen, belegeFehlen },
       fuhrpark: { kfzKosten: kfz, fahrzeuge: (fp.fahrzeuge || []).length, tuevFaellig },
@@ -308,6 +309,7 @@ export function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbe
       material: { positionen: matK.positionen, radar: matK.radar, nachbestellen: matK.nachbestellen },
       statistiker: { gewinn: jahr && jahr.lohnFehlt ? null : kennzahlen.gewinn, plus, minus, ohneErloes },   // GF-02 : sans Lohn, pas de Gewinn
     });
+    const kacheln = abteilungsKacheln(kachelDaten);   // gf38 L2 (13.11) : les mêmes données, nommées, pour la Kontrolle je Abteilung (gfKontrolle.js) ; aucune lecture de plus
 
     // ============================================================
     //  29.09.2026 · D4 — LE MONDE QUE CE COCKPIT A MESURÉ.
@@ -348,7 +350,7 @@ export function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbe
     });
 
     return {
-      kennzahlen, kacheln, stundenJeName, fuelModus, welt, geldFehler, lohnFehlt: !!(jahr && jahr.lohnFehlt),
+      kennzahlen, kacheln, kachelDaten, stundenJeName, fuelModus, welt, geldFehler, lohnFehlt: !!(jahr && jahr.lohnFehlt),
       digest: {
         unbestaetigt: ub.badge || 0, belegeFehlen, dokAb: dokAb.length,
         // n°334 : un seul nom pour ce fait, dans les DEUX cockpits — c'est
@@ -1240,6 +1242,19 @@ export default function GfCockpit({ view, toast, akteur = "chefin", benutzerVorn
       onAufgabe={ko.todoSpeichern} onEntscheidungSchliessen={ko.entscheidungSchliessen}
       onFadenEroeffnen={ko.fadenEroeffnen} onDossier={onDossier}
       toast={toast} />;
+    // gf38 L3-L4 (13.11.2026, jeton M1 …e98w) — Aufgabenblick et Kontrolle je Abteilung.
+    // AUS (défaut) : la garde tombe dans `default`, l'écran d'aujourd'hui, au bit près.
+    case "gfaufgaben": if (gfProfilV2An()) return <GfAufgabenblick ko={ko} akteur={akteur}
+      file={entscheidungenFuer(akteur, welt)} oeffne={goto} />;
+    // falls through
+    case "gfkontrolle": if (view === "gfkontrolle" && gfProfilV2An()) return <GfKontrolle zahlen={zahlen}
+      file={entscheidungenFuer(akteur, welt)} oeffne={goto} istErreichbar={istErreichbar}
+      zusatz={{
+        qm: nkOffen ? { wirksamkeitOffen: nkOffen.wirksamkeitOffen.length, massnahmenUeberfaellig: nkOffen.fristUeberschritten.length } : undefined,
+        koordination: ko.gelesen ? { aufgabenUeberfaellig: (ko.todos || []).filter((t) => istUeberfaellig(t)).length,
+          aufgabenBlockiert: (ko.todos || []).filter((t) => t && t.status === "blockiert").length } : undefined,
+      }} />;
+    // falls through
     case "gfcockpit":
     default:         return <ZahlenCockpit zahlen={zahlen} mitarbeiter={mitarbeiter || []} noten={(data && data.stammdaten && data.stammdaten.noten) || {}} ko={ko} akteur={akteur} benutzerVorname={benutzerVorname} toast={toast} oeffne={goto} welt={welt} istErreichbar={istErreichbar} />;
   }

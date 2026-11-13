@@ -19,10 +19,13 @@
 //  Écran derrière read_from["gf:profil_v2"] (AUS par défaut) : sans
 //  l'interrupteur, rien de ce fichier n'est rendu.
 // ============================================================
-import { abteilungsKacheln, abteilungIc, ABTEILUNG_VIEW } from "./logic.js";
+import { schalterAn } from "../../data/backendFlag.js";
+import { abteilungsKacheln, abteilungIc, ABTEILUNG_VIEW, istUeberfaellig, berichtStatus } from "./logic.js";
 
 export const GF_PROFIL_SCHALTER = "gf:profil_v2";
 export const NICHT_GEMESSEN = "nicht gemessen";
+/** "an" seul allume ; absent ou autre valeur : AUS (écran actuel). */
+export const gfProfilV2An = () => { try { return schalterAn(GF_PROFIL_SCHALTER); } catch { return false; } };
 
 /** Vues de détail des tuiles neuves (lecture ; toutes déjà dans l'allow GF). */
 export const GF_KONTROLLE_VIEW = Object.freeze({
@@ -56,11 +59,11 @@ function neueKachel(rolle, titel, werte, felder) {
 export function zusatzKacheln(d = {}) {
   return [
     neueKachel("qm", "Qualitätsmanagement", d.qm,
-      [["abweichungenOffen", "Abweichungen offen"], ["massnahmenUeberfaellig", "Maßnahmen überfällig"]]),
+      [["wirksamkeitOffen", "Wirksamkeit zu prüfen"], ["massnahmenUeberfaellig", "Maßnahmen überfällig"]]),
     neueKachel("unterkunft", "Unterkunft & Fahrten", d.unterkunft,
       [["ohneUnterkunft", "ohne Unterkunft"], ["ohneFahrt", "ohne Fahrgemeinschaft"]]),
     neueKachel("teamleiter", "Koordination", d.koordination,
-      [["aufgabenUeberfaellig", "Aufgaben überfällig"], ["eskalationen", "Eskalationen"]]),
+      [["aufgabenUeberfaellig", "Aufgaben überfällig"], ["aufgabenBlockiert", "Aufgaben blockiert"]]),
   ];
 }
 
@@ -121,4 +124,34 @@ export function gfAbteilungsKontrolle(daten = {}, file = null) {
   }).sort((a, b) => (AMPEL_RANG[b.ampel] - AMPEL_RANG[a.ampel]) || (a.reihe - b.reihe));
   const gesamt = kacheln.reduce((g, k) => (AMPEL_RANG[k.ampel] > AMPEL_RANG[g] ? k.ampel : g), "");
   return { kacheln, gesamt, gesamtText: AMPEL_TEXT[gesamt] };
+}
+
+// ------------------------------------------------------------
+//  L3 · AUFGABENBLICK — ce qui attend la Geschäftsführung, en un écran :
+//  ses tâches, les décisions de la file, les Berichte neufs, les Ziele
+//  gemeldet (à prüfen). Rien n'est recalculé : les listes viennent de
+//  `useKoordination` et de la file, telles que les autres écrans les lisent.
+//  `null` = non lu (on ne dit pas « 0 » pour ce qui n'a pas été lu).
+// ------------------------------------------------------------
+
+const TODO_FERTIG = new Set(["erledigt", "geprueft", "storniert", "verworfen"]);
+
+export function gfAufgabenblick({ todos = null, ziele = null, berichte = null, file = null, akteur = "chefin", jetzt = new Date() } = {}) {
+  const meine = Array.isArray(todos)
+    ? todos.filter((t) => t && t.besitzerRolle === akteur && !TODO_FERTIG.has(t.status))
+      .map((t) => ({ ...t, ueberfaellig: istUeberfaellig(t, jetzt) }))
+      .sort((a, b) => (Number(b.ueberfaellig) - Number(a.ueberfaellig)) || String(a.frist || "~").localeCompare(String(b.frist || "~")))
+    : null;
+  const entscheidungen = Array.isArray(file) ? file : null;
+  const berichteNeu = Array.isArray(berichte) ? berichte.filter((b) => berichtStatus(b) === "neu") : null;
+  const zieleZuPruefen = Array.isArray(ziele) ? ziele.filter((z) => z && z.status === "gemeldet") : null;
+  const n = (l) => (l ? l.length : null);
+  return {
+    meine, entscheidungen, berichteNeu, zieleZuPruefen,
+    zaehler: {
+      aufgaben: n(meine), ueberfaellig: meine ? meine.filter((t) => t.ueberfaellig).length : null,
+      entscheidungen: n(entscheidungen), rot: entscheidungen ? entscheidungen.filter((e) => e.schwere === "rot").length : null,
+      berichte: n(berichteNeu), ziele: n(zieleZuPruefen),
+    },
+  };
 }
