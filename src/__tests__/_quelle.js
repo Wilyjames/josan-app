@@ -8,7 +8,7 @@ import { readFileSync, existsSync } from "node:fs";
 
 const WURZEL = new URL("../../", import.meta.url);
 /** Les écrans sortis d'App.jsx, dans l'ordre de leur sortie. */
-export const AUSGELAGERT = ["src/modules/stammdaten/StammdatenSchirm.jsx", "src/modules/ma/MaPlan.jsx", "src/modules/dateien/SpeicherView.jsx"];   // T36 : Stammdaten, puis MaPlan (train 36), puis SpeicherView (W1, train 38)
+export const AUSGELAGERT = ["src/modules/stammdaten/StammdatenSchirm.jsx", "src/modules/ma/MaPlan.jsx", "src/modules/dateien/SpeicherView.jsx", "src/modules/statistik/MonatView.jsx"];   // T36 : Stammdaten, puis MaPlan (train 36), puis SpeicherView (W1, train 38), puis MonatView (W2, train 38)
 
 export function quelle() {
   const teile = [readFileSync(new URL("src/legacy/App.jsx", WURZEL), "utf8")];
