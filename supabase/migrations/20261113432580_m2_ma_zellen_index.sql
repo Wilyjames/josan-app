@@ -29,6 +29,14 @@ create index if not exists app_state_ma_zellen_key_idx on public.app_state_ma_ze
 create index if not exists app_state_ma_zellen_maid_idx on public.app_state_ma_zellen (maid, key) where maid is not null;
 create index if not exists app_state_ma_zellen_nk_idx on public.app_state_ma_zellen (nk, key) where nk is not null;
 create table if not exists public.app_state_ma_zellen_stand (key text primary key, version bigint not null);
+-- 13.11.2026 (train 38, M1.ba-22 ; NON d'A.mig …wk57 sur 431160 : les classes vont dans la MÊME migration que les tables).
+-- Ex 20261112431160, jamais posée (A.mig) : git mv + ces lignes seules.
+insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key) values
+  ('app_state_ma_zellen', 'system',
+   'b1 6 : les cellules de plan d''app_state, decoupees par le declencheur trg_98_ma_zellen. Pur derive du magasin de clefs, recharge par app_state_ma_zellen_nachfuellen() ; meme classe que son parent app_state.', null),
+  ('app_state_ma_zellen_stand', 'system',
+   'b1 6 : la version d''app_state deja decoupee, par cle. Pur derive, recharge avec app_state_ma_zellen ; meme classe que son parent app_state.', null)
+on conflict (tabelle) do nothing;
 alter table public.app_state_ma_zellen enable row level security;
 alter table public.app_state_ma_zellen_stand enable row level security;
 revoke all on public.app_state_ma_zellen, public.app_state_ma_zellen_stand from public, anon, authenticated;

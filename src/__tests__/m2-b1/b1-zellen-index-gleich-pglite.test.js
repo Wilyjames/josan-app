@@ -1,6 +1,6 @@
 // ============================================================
 //  M2.t-serveur · b1-kosten-perf ⑥ (12.11.2026) — L'INDEX DES CELLULES DE PLAN NE CHANGE AUCUN OCTET.
-//  Migration 20261112431160, interrupteur read_from["ma_wochen_index"]="an" (AUS par défaut) : app_state_ma_wochen_kurz lit les cellules d'une semaine
+//  Migration 20261113432580 (ex 20261112431160), interrupteur read_from["ma_wochen_index"]="an" (AUS par défaut) : app_state_ma_wochen_kurz lit les cellules d'une semaine
 //  dans app_state_ma_zellen quand sa version = celle de la ligne ; sinon le chemin du 08.11 (20261108251000).
 //  Ce banc compare, sur un monde varié (dans / hors de la fenêtre, maId absente, maId avec espaces, nom en
 //  2e colonne, nom avec double espace ou tabulation, Blocks sans tableau, semaine illisible, Sakra) :
