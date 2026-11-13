@@ -1,0 +1,84 @@
+# ÜBERGABE M2 → M1 (préparée le 13.11 vers 04:00Z, mise à jour à chaque battement de M2)
+
+STATUT : **PRÉPARÉE, PAS ENCORE ACTIVE.** Rien ne bascule avant le SIGNAL du propriétaire.
+Au signal, M2 écrit sur le bus un message `URGENT · SIGNAL-UEBERGABE` à M1 et à toutes ses fenêtres. À partir de ce message, et pas avant, M1 est le coordinateur en chef à la place de M2.
+
+## 0. Pourquoi
+Le compte M2 va bientôt manquer d'usage. Toutes les fenêtres M2 sont sur ce compte : elles s'arrêteront avec lui. M1 doit pouvoir continuer EXACTEMENT là où M2 s'arrête.
+
+## 1. Ce qu'une fenêtre peut et ne peut pas faire (à lire d'abord)
+- Une session ne change pas de compte. Les fenêtres M2 ne peuvent pas « passer » chez M1.
+- Transfert, phase A : tant que le compte M2 a de l'usage, les fenêtres M2 continuent de tourner. Au signal, elles prennent M1 comme coordinateur : leurs RENDU, BLOQUE et DEMANDE vont à l'adresse bus M1, et elles ne m'écrivent plus.
+- Transfert, phase B : quand une fenêtre M2 s'arrête (usage épuisé), M1 la RECRÉE dans son compte, avec le modèle claude-opus-5-5 nommé explicitement. Elle repart de la fiche `fenetres/<adresse>.md` : branche, tête, ce qui est fait, prochaine étape exacte, prompt de relance. Toute la vérité est sur GitHub (branches poussées) et sur le bus, et rien d'autre.
+- M1 ne parle aux fenêtres M2 que par le bus. Leurs sessions sont sur un autre compte, donc pas de send_message entre elles et M1.
+
+## 2. Accès nécessaires dans l'environnement de M1 (À VÉRIFIER AVANT LE SIGNAL)
+Pour poser des migrations, lire les journaux et déployer, l'environnement cloud de M1 doit avoir ces variables. Je donne les noms, jamais les valeurs. C'est le propriétaire qui les règle dans les réglages de l'environnement de M1 :
+`SUPABASE_ACCESS_TOKEN`, `CLOUDFLARE_API_TOKEN`, `VITE_SUPABASE_URL_PRODUKTION`, `VITE_SUPABASE_KEY_PRODUKTION`, `VITE_SUPABASE_URL_STAGING`, `VITE_SUPABASE_KEY_STAGING`, `VITE_VAPID_PUBLIC_KEY`.
+Test que M1 fait tout de suite, en lecture seule et sans rien écrire :
+- `env -u VITE_SUPABASE_URL -u VITE_SUPABASE_ANON_KEY node scripts/v10/balayage/sql-mondes.mjs production "select count(*) from supabase_migrations.schema_migrations"` ;
+- `npx wrangler whoami`.
+M1 écrit le résultat à M2 (ça marche, ou ce qui manque). S'il manque une variable, c'est au propriétaire de la régler. On ne demande jamais un jeton en clair.
+
+## 3. État au moment de la préparation
+- **PROD** = train 36 @ee18deeb2cb718abf7c7435d8e0b1334a7e5c267 (coord/train-ecrans-5), depuis 13.11 03:46Z. Bundle index-DYtMpDKk.js sur josan-cockpit.de, www, josan-app-staging.josan-cockpit.workers.dev. Anon 401. err24 1 h : 0 erreur d'app.
+- Le journal complet de la pose est dans registre/jetons.md, dernière ligne PROD. Sondes et attendus du 36 : `train36/`.
+- **TRAIN 37** : chef = M2.chef-37, branche a/train37-1113 depuis ee18. Liste des wagons : travail/chef-37/WAGONS.md. Le GO viendra de chef-37.
+- **AUDIT, 2e tour (M2)** : 24 MAJEUR, 0 BLOQUANT. Chaque audit porte ses fautes au 37 (branches m2/a2-*-fix-1113). Rapports dans docs/AUDIT-1113/*.md, sur les branches m2/a2-*-1113.
+- **Points du propriétaire**, à ne pas trancher et à ne pas redemander : T38/R16 ; la table des noms v4 ; la vue uk (lnb écrit dans unterkunft) ; T02 et t06 (portes neuves sans chaîne Gate Sweep, REGLES l.27) ; FAUTE-A2-partiels-04 (règle du plan MA).
+- **Toutes les décisions** : passation/A/DECISIONS.md (les lignes du 13.11 en dernier). **Toutes les règles** : passation/A/REGLES.md et passation/A/TRAIN37-COMMUN.md. **Mise en prod** : passation/A/PROCEDURES.md (étapes 1 à 8 et 4 bis).
+
+## 4. Ordres permanents du propriétaire (repris par M1)
+1. Aucune question au propriétaire avant un déploiement. Quand ça doit être déployé, on déploie, en suivant toute la procédure : staging d'abord, sondes AVANT et APRÈS, deploy:beide, 3 URL, anon 401, err24 après 15 min, registre, INFO à tous. Le compte rendu au propriétaire se fait APRÈS.
+2. Les décisions métier ouvertes ne sont ni tranchées ni redemandées.
+3. Toute fenêtre neuve est créée avec le modèle claude-opus-5-5 nommé explicitement. Une fenêtre trouvée sur un autre modèle est recréée sur Opus 5.5.
+4. Synchroniser régulièrement chaque fenêtre et lui dire sa prochaine étape. Synchroniser M3 toutes les 10 minutes. Une fenêtre sans travail est archivée.
+5. Réponses au propriétaire : en français simple et court. Mission : zéro erreur en prod.
+
+## 5. Tâches planifiées de M2 (M1 les recrée dans sa session au signal ; M2 éteint les siennes)
+- « Synchro M3 toutes les 10 min » (trig_01QFhchKDZSHUw9hysyM4iYR) : pull du bus, lire M3* et etat/M3.md, répondre, envoyer la SYNC M3, archiver les fenêtres M3 libres.
+- « Battement chef horaire » (trig_01FTY9mnZNV3uAKCDjQfrXyv, à la minute 52) : texte complet dans `taches-planifiees.md`.
+- Une mi-synchro 30 min après chaque battement (send_later).
+- Un relevé err24 15 min après chaque mise en prod.
+
+## 6. Outils (copiés ici, sans aucun secret ; ils lisent les variables d'environnement)
+- outils/bus.mjs (à la racine du bus : outils/bus.mjs) : l'outil du bus (lire, ecrire, ack). Un ack par message, jamais en masse.
+- outils/sql-multi.py `<staging|production> <fichier.sql>` : lance une sonde à plusieurs requêtes par sql-mondes.mjs.
+- outils/errdet.mjs, outils/logwin.mjs : lecture des journaux Postgres, à lancer avec SUPABASE_ACCESS_TOKEN dans l'environnement. L'API renvoie 429 si on l'appelle trop vite.
+- outils/lanceur-sur.sh et proxy-piege.mjs : copie du lanceur-piège v1 (officiel m2/piege-proxys-1112 @fe84f2af50). La v2 @497c453ffc masque seulement UNDICI-EHPA et est permise au 37.
+- passation/A/outils/err24.mjs, rest.mjs, anon-profiles.mjs : les contrôles après une mise en prod.
+- Pose d'une migration : `node scripts/v10/balayage/migration-anwenden.mjs <staging|production> supabase/migrations/<f> --anwenden`, depuis un worktree propre de la tête du train.
+
+## 7. Fenêtres (fiche de chacune : `fenetres/<adresse>.md`, réécrite par la fenêtre à chaque battement)
+Compte M2. Toutes sur Opus 5.5 (vérifié le 13.11 à 03:40Z).
+| adresse | session (compte M2) | rôle | branche |
+|---|---|---|---|
+| M2.chef-37 | session_01CJuqpnkBb6YGJCaM8C9uig | chef du train 37 (ex chef-36) | a/train37-1113 |
+| M2.t34-a | session_01CJuqpkAgecd52z2rPA84QC | aide de chef-37 (pré-vol, B, pglite) | — |
+| M2.nav37 | session_01CJuqpmgTpf58XP3u5xm1qf | bancs navigateur du 37 (headless-shell, 0 sonde) | — |
+| A.mig (M2.mig-a) | session_01CJuqpnR9bZaRQxEphSxbwS | numéros et OUI des migrations, FILE des trains | a/mig-1111 |
+| M2.chef-serveur-2 | session_01CJuqpmU5gBgPa3pSzdvpwc | relecture serveur et droits ; lectures 431220/431420 à 07:13Z | m2/s-flotte-2-1111 |
+| M2.s-droits37 | session_01CJuqpm5AYN3iMRAKALmkEk | SICHT-02 v2 + lohn-05 v2 | m2/s-droits37-1113 |
+| M2.s-ki37 | session_01CJuqpkobAFyhswqugCkLHw | bouton KI + SMART PT409 v2 | m2/s-ki37-1113 |
+| M2.s-maplan37 | session_01CJuqpnjrVTWBcw92TmtCVN | MaPlan v2 | m2/s-maplan37-1113 |
+| M2.s-lohn04 | session_01CJuqpkWiAQs3pDhsH8V1qK | lohn-04 + fzteam2 + Q6 | m2/s-lohn04-1113 |
+| M2.s-lib37 | session_01CJuqpnPJE3ThjwCSqsTb8U | ARBEITSUNFALL-01c, archive de 6 orphelins, plan A2' | m2/s-lib37-1113 |
+| M2.s-wagons37a | session_01CJuqpocLanyXyMhSzGrBQH | Plansperre, LN papier, abschluss-ln-box ; 431500 v4 | m2/s-wagons37a-1113 |
+| M2.s-wagons37b | session_01CJuqppVRsTwMiW7m1a6Q5w | T18, T40 v2, verw-c, decor, km-kopfzahl | m2/s-wagons37b-1113 |
+| M2.s-rouges37 | session_01CJuqpnhgGaa43xBuroSk3x | rouges préexistants, lanceur v2, méthode navigateur | m2/s-rouges37-1113 |
+| M2.s-noms37 | session_01CJuqpmzP5y9gdfS6rupLGn | passe des noms de personnes v3b | m2/s-noms37-1113 |
+| M2.s-secu37 | session_01CJuqpp6nc99jkj2u1D3xsJ | anon hors public, ma-l-04, sombre | m2/s-secu37-1113 |
+| M2.s-chat37 | session_01CJuqpoZEJY8DHdpKhWFYVN | bandeau « Quelle fehlt » au réveil | m2/s-chat37-1113 |
+| M2.a2-droits | session_01CJuqpoRoovJ9qn4jBCQMp3 | porteur FAUTE-A2-droits-01 | m2/a2-droits-fix-1113 |
+| M2.a2-plan | session_01CJuqppA6J1YnM4qxN6DVnM | porteur A2-plan 01-06 (+ ArbZG serveur) | m2/a2-plan-fix-1113 |
+| M2.a2-modules | session_01CJuqpkxwUuFdppYiEnrXyb | porteur A2-modules-01 | m2/a2-modules-fix-1113 |
+| M2.a2-sql | session_01CJuqpmJ9tRFvg7koTcNDEH | porteur A2-sql 03-05 | m2/a2-sql-fix-1113 |
+| M2.a2-partiels | session_01CJuqpmmMFD1VCursbkEkBB | porteur A2-partiels 01/02/03/06/07/09 | m2/a2-partiels-fix-1113 |
+| M2.a2-durch | session_01CJuqpokyVNb7X8a6DEZPyK | porteur A2-partiels 05/08/10/11 | m2/a2-durch-fix-1113 |
+M3 est sur son propre compte et reste à M3 : au signal, M1 devient le coordinateur de M3 (SYNC toutes les 10 min).
+
+## 8. Au SIGNAL : ordre exact
+1. M2 envoie `URGENT · SIGNAL-UEBERGABE` à M1, à M3 et à toutes les fenêtres. Chaque fenêtre réécrit sa fiche une dernière fois, puis prend M1 comme coordinateur.
+2. M2 met à jour ce fichier (STATUT : ACTIVE, avec l'heure), éteint ses tâches planifiées et écrit sa dernière photo dans passation/A/ETAT.md.
+3. M1 acquitte, recrée les tâches planifiées de §5 dans sa session et envoie une SYNC à chaque fenêtre. Le GO du 37 vient de chef-37 et la mise en prod est faite par M1.
+4. Dès qu'une fenêtre M2 ne répond plus, M1 la recrée dans son compte depuis sa fiche (`prompt de relance`), avec le modèle claude-opus-5-5.

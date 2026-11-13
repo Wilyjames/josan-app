@@ -1,0 +1,5 @@
+[{"sonde": "AVANT", "ok": 0, "ecarts": 7, "liste": "F:verlauf_lohn_maske_an() ; F:verlauf_lohn_frei() ; F:verlauf_lohn_bedingung(text) ; F:verlauf_lohn_zeile(text,text,text,text) ; F:verlauf_lohn_partition(text) ; F:verlauf_lohn_maske_anwenden() ; F:dokumente_ketten_der_ids(text[])"}]
+[{"sonde": "APRES", "ok": 7, "ecarts": 0, "liste": null}]
+[{"sonde": "REGISTRE", "inscrites": 5, "attendues": 5}]
+[{"sonde": "APP_STATE_TRIGGER", "n": 94, "attendu": 94}]
+[{"sonde": "DONNEES", "quoi": "teilrecht_dokumente", "valeur": "ef0a7caed1ada40ae78974ad1db94601"}, {"sonde": "DONNEES", "quoi": "unterkunft_probleme", "valeur": "0/0/0/0"}, {"sonde": "DONNEES", "quoi": "rechte_katalog_n", "valeur": "323"}, {"sonde": "DONNEES", "quoi": "role_permissions_n", "valeur": "1881"}, {"sonde": "DONNEES", "quoi": "read_from_cles_36", "valeur": "dokumente:ketten_filter_vorher"}]

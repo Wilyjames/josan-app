@@ -1,0 +1,14 @@
+# FICHE DE FENÊTRE : <adresse> (réécrite à CHAQUE battement ; la dernière version fait foi)
+- Mise à jour : <heure Z>
+- Session : <id>, compte M2, modèle claude-opus-5-5
+- Rôle et lot : <une ligne>
+- Branche : <nom> @<sha poussé> (vérifié par ls-remote). Aucun commit local non poussé : OUI / NON (si NON, pourquoi)
+- Base : ee18deeb2c (prod 36) ; merge de la prod fait : OUI / NON
+- FAIT (avec preuves : sha, md5 des listes, résultats des bancs) :
+- EN COURS (exactement : commande, liste, où on en est) :
+- PROCHAINE ÉTAPE EXACTE :
+- ATTENTES (de qui, id du message de bus) :
+- OUI déjà reçus (id) / numéros A.mig :
+- Rouges connus, avec la colonne « rouge aussi sur ee18deeb2c ? » :
+- Fichiers de travail hors git, et où ils sont (bus travail/<adresse>/…) :
+- PROMPT DE RELANCE (pour recréer cette fenêtre dans le compte M1, si elle s'arrête) : le texte complet qu'il faut donner à une fenêtre neuve pour qu'elle reprenne exactement ici. Il contient : adresse, coordinateur M1, ce qu'il faut lire, branche et tête, prochaine étape, règles.
