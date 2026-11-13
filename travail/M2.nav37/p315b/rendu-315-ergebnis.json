@@ -1,0 +1,136 @@
+{
+ "aus": {
+  "ein": false,
+  "nur315": true,
+  "nur334": false,
+  "schluessel334": null,
+  "schluessel315": null,
+  "read_from_schluessel": 0,
+  "schirme": [
+   {
+    "nr": "315-ma-heute",
+    "drole": "mitarbeiter",
+    "wo": "ma-tab-heute",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     ""
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 13,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 390
+    },
+    "fokus": [],
+    "zeichen": null,
+    "text": "HEUTE · FR., 13.11. Heute frei Erhol dich gut. Nächste Schicht: Mo., 07:00 · Karlsruhe Gbf Ab morgen KW 46 · 2 Schichten Zum Plan Mo 09 Karlsruhe Gbf Di 10 Karlsruhe Gbf Mi 11 frei Do 12 frei Fr 13 frei Sa 14 frei So 15 frei Für dich 2 offen 0/2 HEUTE & MORGEN Schichten bestätigen 2 offen ab heute Verfügbarkeit pflegen Nächste 3 Wochen · im Profil kein Termin Abweichung melden Frag Josan",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "315-ma-profil",
+    "drole": "mitarbeiter",
+    "wo": "ma-tab-heute",
+    "schritte": [
+     "[data-anker=\"ma-kopf-menu\"] ✓",
+     "[data-anker=\"ma-kopf-gesten\"] [data-anker=\"ma-avatar\"] ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     ""
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 45,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 390
+    },
+    "fokus": [],
+    "zeichen": null,
+    "text": "PROFILFOTO DH Foto ändern Dein Foto sehen deine Kolleginnen und Kollegen im Team-Chat sowie die Disposition. JOSAN FOLGEN Bleib mit Josan-Bahnbetrieb in Verbindung — Neuigkeiten, Einblicke und mehr. Facebook Instagram TikTok MEINE LOHNABRECHNUNGEN Noch keine Lohnabrechnungen abgelegt — die Disposition stellt sie hier bereit. MEINE DATEN Startpunkt/Adresse und Telefon kannst du selbst pflegen — die Änderung landet sofort in den Stammdaten der Disposition (auch Basis der Kraftstoff-Berechnung). Startpunkt / Adresse Speichern Telefon Speichern MEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …) Mit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt. Sehtest G25 gültig bis 09.09.2027 gültig × Bezeichnung (z. B. Sehtest G25) Ablaufdatum Datum wählen Datei (optional) Foto oder PDF Speichern MEINE UNTERWEISUNGEN & SCHULUNGEN Was die Verwaltung für dich eingetragen hat — nur zum Lesen (ArbSchG §12). Noch keine Unterweisung eingetragen. Im Team-Chat bestätigt Lesebestätigung Noch keine Lesebestätigung im Team-Chat. ANZEIGE Nur auf DIESEM Gerät — dein Thema, deine Schriftgröße und deine Schriftart. Niemand sonst sieht davon etwas. Hell oder dunkel Hell Dunkel Schriftgröße A− 100 % A+ Schriftart Standard ▾ Diese drei Einstellungen bleiben auf diesem Gerät. Wie im Haus GEBURTSTAG & NOTFALLKONTAKT Geburtstag Mi., 13.11.1996 Speichern Notfallkontakt — Name Notfallkontakt — Telefon Speichern Den Notfallkontakt sehen nur Geschäftsführung, Einsatzleitung und Administrator — für den Ernstfall. MEINE VERFÜGBARKEIT — NÄCHSTE 3 WOCHEN Antippen zum Wechseln: frei → ✚ möchte gern arbeiten → ✕ nicht verfügbar. Die Disposition sieht das live bei der Planung. Fr 13.11. ✓ Sa 14.11. ✓ So 15.11. ✓ Mo 16.11. ✓ Di 17.11. ✓ Mi 18.11. ✓ Do 19.11. ✓ Fr 20.11. ✓ Sa 21.11. ✓ So 22.11. ✓ Mo 23.11. ✓ Di 24.11. ✓ Mi 25.11. ✓ Do 26.11. ✓ Fr 27.11. ✓ Sa 28.11. ✓ So 29.11. ✓ Mo 30.11. ✓ Di 1.12. ✓ Mi 2.12. ✓ Do 3.12. ✓ ✚0 Tage möchte arbeiten ✕0 Tage nicht verfügbar ✓ frei · ✚ möchte gern zusätzlich arbeiten · ✕ nicht verfügbar. Kein Ersatz für einen Urlaubsantrag! BENACHRICHTIGUNGEN Push aufs Handy — Schicht-Zuweisungen, Änderungen und Erinnerungen, auch bei geschlossener App. Push aufs Handy PASSWORT ÄNDERN Neues Passwort Wiederholen Passwort anzeigen Mindestens 6 Zeichen. Ändert dein Login-Passwort. Passwort speichern MEIN FAHRZEUG — kein Fahrzeug — Fahrzeug anfragen Übernahme und Rückgabe finden im Betrieb statt — Protokoll in der App, Unterschrift auf dem Telefon. Ist der Fuhrpark-Manager nicht da: QR-Code am Fahrzeug scannen. MEINE UNTERKUNFT Aktuell ist dir keine Unterkunft zugeordnet. Problem in der Unterkunft melden Melden MEINE FAHRGEMEINSCHAFT Mit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt. Aktuell bist du in keiner bestätigten Fahrgemeinschaft. ✍ MEINE UNTERSCHRIFTEN Was du in der App unterschrieben oder bestätigt hast — nur zum Lesen. PSA-Bestätigung 13.11.2026 bestätigt Karlsruhe Gbf · 09.11-15.11.26 Ersteinrichtung ansehen (erste Anmeldung) Abmelden",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   }
+  ],
+  "anmeldung": {
+   "mitarbeiter": {
+    "konsole": [],
+    "fremd": []
+   }
+  }
+ },
+ "ein": {
+  "ein": true,
+  "nur315": true,
+  "nur334": false,
+  "schluessel334": null,
+  "schluessel315": "ein",
+  "read_from_schluessel": 0,
+  "schirme": [
+   {
+    "nr": "315-ma-heute",
+    "drole": "mitarbeiter",
+    "wo": "ma-tab-heute",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     ""
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 13,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 390
+    },
+    "fokus": [],
+    "zeichen": null,
+    "text": "HEUTE · FR., 13.11. Heute frei Erhol dich gut. Nächste Schicht: Mo., 07:00 · Karlsruhe Gbf Ab morgen KW 46 · 2 Schichten Zum Plan Mo 09 Karlsruhe Gbf Di 10 Karlsruhe Gbf Mi 11 frei Do 12 frei Fr 13 frei Sa 14 frei So 15 frei Für dich 2 offen 0/2 HEUTE & MORGEN Schichten bestätigen 2 offen ab heute Verfügbarkeit pflegen Nächste 3 Wochen · im Profil kein Termin Abweichung melden Frag Josan",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "315-ma-profil",
+    "drole": "mitarbeiter",
+    "wo": "ma-tab-heute",
+    "schritte": [
+     "[data-anker=\"ma-kopf-menu\"] ✓",
+     "[data-anker=\"ma-kopf-gesten\"] [data-anker=\"ma-avatar\"] ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     ""
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 45,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 390
+    },
+    "fokus": [],
+    "zeichen": null,
+    "text": "PROFILFOTO DH Foto ändern Dein Foto sehen deine Kolleginnen und Kollegen im Team-Chat sowie die Disposition. JOSAN FOLGEN Bleib mit Josan-Bahnbetrieb in Verbindung — Neuigkeiten, Einblicke und mehr. Facebook Instagram TikTok MEINE LOHNABRECHNUNGEN Noch keine Lohnabrechnungen abgelegt — die Disposition stellt sie hier bereit. MEINE DATEN Startpunkt/Adresse und Telefon kannst du selbst pflegen — die Änderung landet sofort in den Stammdaten der Disposition (auch Basis der Kraftstoff-Berechnung). Startpunkt / Adresse Speichern Telefon Speichern MEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …) Mit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt. Sehtest G25 gültig bis 09.09.2027 gültig × Bezeichnung (z. B. Sehtest G25) Ablaufdatum Datum wählen Datei (optional) Foto oder PDF Speichern MEINE UNTERWEISUNGEN & SCHULUNGEN Was die Verwaltung für dich eingetragen hat — nur zum Lesen (ArbSchG §12). Noch keine Unterweisung eingetragen. Im Team-Chat bestätigt Lesebestätigung Noch keine Lesebestätigung im Team-Chat. ANZEIGE Nur auf DIESEM Gerät — dein Thema, deine Schriftgröße und deine Schriftart. Niemand sonst sieht davon etwas. Hell oder dunkel Hell Dunkel Schriftgröße A− 100 % A+ Schriftart Standard ▾ Diese drei Einstellungen bleiben auf diesem Gerät. Wie im Haus GEBURTSTAG & NOTFALLKONTAKT Geburtstag Mi., 13.11.1996 Speichern Notfallkontakt — Name Notfallkontakt — Telefon Speichern Den Notfallkontakt sehen nur Geschäftsführung, Einsatzleitung und Administrator — für den Ernstfall. MEINE VERFÜGBARKEIT — NÄCHSTE 3 WOCHEN Antippen zum Wechseln: frei → ✚ möchte gern arbeiten → ✕ nicht verfügbar. Die Disposition sieht das live bei der Planung. Fr 13.11. ✓ Sa 14.11. ✓ So 15.11. ✓ Mo 16.11. ✓ Di 17.11. ✓ Mi 18.11. ✓ Do 19.11. ✓ Fr 20.11. ✓ Sa 21.11. ✓ So 22.11. ✓ Mo 23.11. ✓ Di 24.11. ✓ Mi 25.11. ✓ Do 26.11. ✓ Fr 27.11. ✓ Sa 28.11. ✓ So 29.11. ✓ Mo 30.11. ✓ Di 1.12. ✓ Mi 2.12. ✓ Do 3.12. ✓ ✚0 Tage möchte arbeiten ✕0 Tage nicht verfügbar ✓ frei · ✚ möchte gern zusätzlich arbeiten · ✕ nicht verfügbar. Kein Ersatz für einen Urlaubsantrag! BENACHRICHTIGUNGEN Push aufs Handy — Schicht-Zuweisungen, Änderungen und Erinnerungen, auch bei geschlossener App. Push aufs Handy PASSWORT ÄNDERN Neues Passwort Wiederholen Passwort anzeigen Mindestens 6 Zeichen. Ändert dein Login-Passwort. Passwort speichern MEIN FAHRZEUG — kein Fahrzeug — Fahrzeug anfragen Übernahme und Rückgabe finden im Betrieb statt — Protokoll in der App, Unterschrift auf dem Telefon. Ist der Fuhrpark-Manager nicht da: QR-Code am Fahrzeug scannen. MEINE UNTERKUNFT Aktuell ist dir keine Unterkunft zugeordnet. Problem in der Unterkunft melden Melden MEINE FAHRGEMEINSCHAFT Mit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt. Aktuell bist du in keiner bestätigten Fahrgemeinschaft. ✍ MEINE UNTERSCHRIFTEN Was du in der App unterschrieben oder bestätigt hast — nur zum Lesen. PSA-Bestätigung 13.11.2026 bestätigt Karlsruhe Gbf · 09.11-15.11.26 Ersteinrichtung ansehen (erste Anmeldung) Abmelden",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   }
+  ],
+  "anmeldung": {
+   "mitarbeiter": {
+    "konsole": [],
+    "fremd": []
+   }
+  }
+ }
+}
