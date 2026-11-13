@@ -1,0 +1,4 @@
+src/__tests__/ext11.ma-mobil-390.test.js
+src/__tests__/u-app1-g-1111/p031-f2-uhrzeit-warnt.test.js
+src/modules/lohn/__tests__/agenten-konf2-S07-die-glocke-lag-hinter-den-initialen.test.js
+src/modules/ma-profil/__tests__/profil-maquette.test.jsx
