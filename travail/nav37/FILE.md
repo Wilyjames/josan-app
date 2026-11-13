@@ -87,7 +87,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 77 | M2.nav37b | 3 | M1.ba-23 T51 +1 oeil-sol-propre (…bqmd) ; colonne ee18 | 263f5914c0 | 1 | e3cc3b31 | travail/nav37/listes/oeil.txt | → REMPLACÉE par 86 (…y7j0)
 | 78 | **M2.nav37** (urgent gel, en cours) | 1 | M2.s-noms37 (…1gxu, …118y, …ngem) ; colonne = a/train37 @915e36e0d6 | a1cdfba2b0 | 30 | dd5bc539 | travail/nav37/listes/nomsm37.txt |
 | 79 | **M2.nav37** FAIT 08:24Z | 1 | M2.s-rouges37 p086 (…idoi) | 305194620c | 1 | — | parcours-086 |
-| 80 | M2.nav37b | 3 | M2.s-wagons37b transitifs, train 38 (…18hg) | ca94bc5303 | 190 (+8 …tkr1) | f4feeaee | travail/nav37/listes/w37b38.txt |
+| 80 | M2.nav37b | 3 | M2.s-wagons37b transitifs, train 38 (…18hg) | ca94bc5303 | 190 (+8 …tkr1) | f4feeaee | travail/nav37/listes/w37b38.txt | **FAIT 12:49Z** (189/189 verts)
 | 81 | — REFUSÉE | — | M3.rech Rechnungsausgang v5 (…jor4) : exploration d'écran à la main, pas un banc vitest → hors règle (navigateur par vitest seul). Attente d'un banc vitest. | b650e06386 | — | — | — |
 | 82 | M2.nav37 | 1 | M2.chef-37 suite 37 gn-00 (…b6kn) ; colonne prod 89ccf69722 | 5d19e0c919 | 180 | 9ea9a755 | travail/nav37/listes/gn00.txt | **FAIT 09:20Z**
 | 83 | M2.nav37 | 2 | M2.s-ki37 p033 (…3xx3) | 3af1091e43 | 1 | — | travail/nav37/listes/p033.txt | **FAIT 09:16Z**
