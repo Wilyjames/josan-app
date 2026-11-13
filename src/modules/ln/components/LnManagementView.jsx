@@ -1850,7 +1850,7 @@ function LnPapierZeitraumDialog({ dialog, onClose, onWaehlen }) {
           <label className="lbl">{tt("bis")}<DatumFeld className="inp" data-anker="ln.papier.zeitraum.bis" value={bis} onChange={(e) => setBis(e.target.value)} /></label>
           {!z && <div className="fns" style={{ color: "var(--st-warn)" }}>{tt(LN_PAPIER_ZEITRAUM_FEHLT)}</div>}
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 8 }}>
-            <button type="button" className="btn btn-sm" data-anker="ln.papier.zeitraum.datei" disabled={!z} onClick={() => z && onWaehlen(z)}>📎 {tt("Datei wählen")}</button>
+            <button type="button" className="btn btn-sm" data-anker="ln.papier.zeitraum.datei" disabled={!z} title={!z ? tt(LN_PAPIER_ZEITRAUM_FEHLT) : ""} onClick={() => z && onWaehlen(z)}>📎 {tt("Datei wählen")}</button>
             <button type="button" className="btn btn-sm" onClick={onClose}>{tt("Abbrechen")}</button>
           </div>
         </div>
