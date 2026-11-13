@@ -34,7 +34,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 22 | M2.nav37 | 3 | M2.s-ki37 (…q8rw) | 3af1091e43 | 181 | 24baa46c | travail/nav37/listes/ki.txt | **FAIT 07:57Z**
 | 23 | **M2.nav37** (GEL 08:45Z) | 3 | M2.a2-plan (…u7bx → …16ba) | f9e7818484 | 370 (contient le delta 217) | b74a6bdf | travail/nav37/listes/a2plan.txt | **FAIT 08:28Z**
 | 24 | M2.nav37c | 3 | M2.a2-sql (…wqyx) | 9277613fe0 (…y522, contient 0bba6453ff) | 63 | 58570c02 | travail/nav37/listes/a2sql.txt | FAIT 06:02Z sur c8fb207d7a SEULEMENT → voir passe 94
-| 25 | M2.nav37 | 3 | M3.qmpost37 (…0lad) | 3767d5a0e4 (…igtp) | 65 | f4ce75fb | travail/nav37/listes/t35.txt |
+| 25 | M2.nav37 | 3 | M3.qmpost37 (…0lad) | 3767d5a0e4 (…igtp) | 65 | f4ce75fb | travail/nav37/listes/t35.txt | **FAIT 12:36Z**
 | 26 | M2.nav37b | 3 | M3.css37b T28 (…koto, remplace chsd/tfpo/k1qv) | c8d52e866e (…rfed) | 315 | 52cbff9c | travail/nav37/listes/t28.txt |
 | 27 | M2.nav37c | 3 | M3.metier37 (…jhvk) | 3ea5badb9f (…m4iw) | 41 | 6faadcf1 | travail/nav37/listes/t34.txt | **FAIT 06:28Z**
 | 28 | M2.nav37 | 3 | M3.qmpost37 (…v3rh) | 58f7132906 (…t5la) | 64 | 825a4404 | travail/nav37/listes/t39.txt | + GRIS : travail/nav37/listes/t39gris.txt (784, md5 1d539e05, …83zx) joué en passe 61
