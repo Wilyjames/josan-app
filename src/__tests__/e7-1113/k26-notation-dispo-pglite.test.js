@@ -50,6 +50,8 @@ const PFAD = ["bewertungEreignisse", "*", "quelle"];
 const pfadSetzen = () => db.query(`update public.app_state_eigen_spec set spec = jsonb_set(spec, '{dispo,ohne,0,pfade}', (spec #> '{dispo,ohne,0,pfade}') || jsonb_build_array($1::jsonb))
   where grundschluessel = 'state:notation'`, [JSON.stringify(PFAD)]);
 const hatPfad = async () => (await db.query("select exists (select 1 from jsonb_array_elements((select spec #> '{dispo,ohne,0,pfade}' from public.app_state_eigen_spec where grundschluessel = 'state:notation')) y where y = $1::jsonb) b", [JSON.stringify(PFAD)])).rows[0].b;
+const kern = async (wer) => { const r = await essai(wer, "select value, da, quelle, grund from public.kv_zeilen_lesen(array['state:notation'])"); return r.ok ? r.rows[0] : r.code; };
+async function kernAlle() { const o = {}; for (const w of [...OHNE_MENU, ...GANZ]) o[w] = await kern(w); return o; }
 
 beforeAll(async () => {
   db = await weltAufbauen();
@@ -67,6 +69,15 @@ beforeAll(async () => {
   await pfadSetzen(); M.specMitPfad = await spec();
   await schalter(true); await schalter(false);
   M.pfadBleibt = await hatPfad(); M.specMitPfadZurueck = await spec();
+  // ── CHEMIN KERN (réserve A.mig …0km4 b) : state:notation est inscrite en kv_zeilen (U8 20261031530000).
+  //    Lignes allumées (schreib_zeile + lies_zeile.notation = ein) et remplies depuis le KV (kv_zeilen_rueckfuellen + kv_zeilen_form_rueckfuellen),
+  //    comme une prod qui aurait basculé. Un profil sans menu qui lit par kv_zeilen_lesen ne voit pas le détail,
+  //    ni sous AUS ni sous AN : la porte de kv_zeilen_lesen est app_state_lesbar (= la RLS directe, « 0rows »).
+  await db.query(`insert into public.app_config (key, value) values ('read_from', '{"schreib_zeile.notation":"ein","lies_zeile.notation":"ein"}')
+    on conflict (key) do update set value = public.app_config.value || excluded.value`);
+  await db.query("select public.kv_zeilen_rueckfuellen('notation', true)");
+  await db.query("select public.kv_zeilen_form_rueckfuellen('notation')");   // la forme, comme le runbook (sinon grund « form » → blob)
+  M.kernAus = await kernAlle(); await schalter(true); M.kernAn = await kernAlle(); await schalter(false);
 }, 600000);
 
 describe("E7 432970 · K26.7d + K26.7c : projection Dispo de state:notation, sous AUS", () => {
@@ -101,7 +112,17 @@ describe("E7 432970 · K26.7d + K26.7c : projection Dispo de state:notation, sou
     expect(M.pfadBleibt).toBe(true);
     expect(M.specMitPfadZurueck).toBe(M.specMitPfad);
   });
-  it("fonctions et table fermées : ni anon ni authenticated ; anon → 42501", async () => {
+  it("CHEMIN KERN (kv_zeilen_lesen, lies_zeile.notation = ein) : sans menu → « verweigert », aucune valeur, sous AUS comme sous AN ; les lecteurs entiers lisent les lignes (témoin)", () => {
+    for (const M_ of [M.kernAus, M.kernAn]) {
+      for (const w of OHNE_MENU) expect(M_[w], w).toMatchObject({ value: null, da: false, grund: "verweigert" });
+      for (const w of GANZ) {
+        expect(M_[w], w).toMatchObject({ da: true, quelle: "zeilen", grund: null });
+        expect(JSON.parse(M_[w].value).bewertungEreignisse[0], w).toMatchObject({ maName: "Anna Arndt", delta: -5 });
+      }
+    }
+    expect(M.kernAn).toEqual(M.kernAus);
+  });
+  it("fonctions et table fermées (classe system) : ni anon ni authenticated ; anon → 42501", async () => {
     const r = (await db.query(`select has_function_privilege('anon', 'public.e7_notation_dispo_schalten(boolean)', 'execute') a,
       has_function_privilege('authenticated', 'public.e7_notation_dispo_schalten(boolean)', 'execute') b,
       has_function_privilege('authenticated', 'public.e7_notation_dispo_schalter_folgen()', 'execute') c,
@@ -109,5 +130,6 @@ describe("E7 432970 · K26.7d + K26.7c : projection Dispo de state:notation, sou
     expect(r).toEqual({ a: false, b: false, c: false, d: false });
     expect((await essai("anon", "select public.e7_notation_dispo_schalten(true)")).code).toBe("42501");
     expect((await essai("material", "select * from public.e7_432970_zusatz")).code).toBe("42501");
+    expect((await db.query("select klasse from public.tabellen_klassen where tabelle = 'e7_432970_zusatz'")).rows).toEqual([{ klasse: "system" }]);   // v2 (…0km4 a)
   });
 });

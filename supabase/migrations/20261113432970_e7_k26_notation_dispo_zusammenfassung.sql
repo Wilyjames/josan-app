@@ -47,6 +47,12 @@ alter table public.e7_432970_zusatz enable row level security;
 revoke all on table public.e7_432970_zusatz from public, anon, authenticated;
 comment on table public.e7_432970_zusatz is
   'E7 432970 : les chemins que la porte AN de notation:dispo_zusammenfassung a AJOUTÉS à app_state_eigen_spec(state:notation).dispo.ohne ; AUS retire exactement ceux-là.';
+-- v2 (A.mig …0km4 a) : la table neuve a sa classe (wache1 ① : aucune table créée après la photographie sans classe).
+insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key)
+values ('e7_432970_zusatz', 'system',
+        'E7 432970 (13.11.2026) : chemins ajoutés par la porte AN de notation:dispo_zusammenfassung, pour que AUS retire exactement ceux-là ; fermée (RLS, REVOKE), lue et écrite seulement par e7_notation_dispo_schalten.',
+        null)
+on conflict (tabelle) do nothing;
 
 create or replace function public.e7_notation_dispo_schalten(p_an boolean)
 returns void
