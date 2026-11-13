@@ -104,6 +104,16 @@ describe("HOTFIX TANK · (C) corriger sa demande offen", () => {
     expect((await anfragen())[0].korrektur.anzahl).toBe(1);
   });
 
+  it("EIN : une période ramenée à un seul jour efface ses Fahrten", async () => {
+    schalter("ein");
+    await motif(demande({ fahrten: [{ schichtId: "w46-mo-1", wege: 2 }], betragJeFahrt: 10, kmJeFahrt: 40 }));
+    const [a] = await anfragen();
+    expect(await korr({ anfrageId: a.id, maId: "m-1", eingabe: { fahrten: null, kmJeFahrt: null, betragJeFahrt: null } })).toBeNull();
+    const [b] = await anfragen();
+    expect([b.fahrten, b.kmJeFahrt, b.betragJeFahrt]).toEqual([null, null, null]);
+    expect(b.korrektur.felder).toEqual(["fahrten", "kmJeFahrt", "betragJeFahrt"]);
+  });
+
   it("EIN : acceptée, refusée, retirée, rouverte (bearbeiter) ou d'un autre → refus", async () => {
     schalter("ein");
     await motif(demande());

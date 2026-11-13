@@ -659,7 +659,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
         const altIds = (korrektur.dateiIds || (korrektur.dateiId ? [korrektur.dateiId] : [])).filter(Boolean);
         const altNamen = korrektur.dateiNamen || (korrektur.dateiName ? [korrektur.dateiName] : []);
         const ohne = (o, ks) => Object.fromEntries(Object.entries(o).filter(([k]) => !ks.includes(k)));
-        const felder = ohne(nutzlast, ["name", "clientRequestId", "schichtId", "schichtInfo", "besonderheit"]);
+        const felder = { fahrten: null, kmJeFahrt: null, betragJeFahrt: null, ...ohne(nutzlast, ["name", "clientRequestId", "schichtId", "schichtInfo", "besonderheit"]) };   // une période ramenée à un jour efface ses Fahrten
         const korr = dateien.length
           ? { ...felder, dateiId: altIds[0] || dateiIds[0] || null, dateiIds: [...altIds, ...dateiIds], dateiName: altNamen[0] || nutzlast.dateiName, dateiNamen: [...altNamen, ...nutzlast.dateiNamen] }
           : ohne(felder, ["dateiId", "dateiIds", "dateiName", "dateiNamen"]);
