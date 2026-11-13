@@ -849,6 +849,16 @@
     ],
     "20261112431410": [
       "koerper:verlauf_lohn_maske_anwenden()"
+    ],
+    "20261113432280": [
+      "funktion:buero_alter_monat_sperre_an()",
+      "koerper:buero_alter_monat_sperre_an()",
+      "koerper:buero_freigabe_frei()",
+      "koerper:buero_monat_offen()"
+    ],
+    "20261113432290": [
+      "funktion:smart_relais_meine_profile()",
+      "koerper:smart_relais_meine_profile()"
     ]
   },
   "jamais": {
