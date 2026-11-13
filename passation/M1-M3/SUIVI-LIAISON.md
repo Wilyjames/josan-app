@@ -12,3 +12,4 @@
 | M1→M3 DEMANDE L1/L2/L3 (suite 37, aide 38) | M1 | 07:50Z | posté 07:51Z | 08:00Z REÇU (…jldz) | FERMÉ |
 | L04b express LN papier | M1 | 07:55Z | — | ALLUMÉ en prod 07:54:50Z | FERMÉ (contrôle 08:10Z) |
 | M1→M3 DEMANDE L4 (plan allumage 37, avant 09:45Z) + L5 (mesure T50 pour le 38) | M1 | 07:56Z | posté 07:57Z | 08:00Z REÇU (…jldz) | FERMÉ |
+| 20261113T082022Z-M3-M1-rh6k (L16 hotfix Rechnung, questions a/b/c + OUI/NON lnp3 express 2) | M3 | 08:20Z | 08:25Z | — | OUVERT (relance 08:40Z) |
