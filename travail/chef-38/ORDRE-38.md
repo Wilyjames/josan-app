@@ -355,8 +355,8 @@ Légende : [x] = prêt à monter (node + nav rendus, 0 rouge neuf) · [~] = en c
 | 17 | A2-droits mineures 02/04/05/06 | M2.a2-droits | m2/a2-droits-1113 @fca815c8fa | propre | [~] | 4 bis 6221 (≈2 h) |
 | 18 | A3-01 + PT409 | M1.a3-sql | m1/a3-sql-fix-1113 @ce4a8bd17b | CONFLIT manifest | [~] | 2 bancs nav (umzug-u4-material, k436) + 69 nav ; merge 3bba (UNION manifest) |
 | 19 | fiche 334 (postfach:domaenen) | M3 | m3/fiche-postfach-domaenen-37-1113 @21fe827a2e | propre | [x] | doc seulement ; LOT-2 ⑦ après la prod |
-| 20 | t06 (FAKTEN au gel) | M1.ba-24 (orphelin) | m1/ba-02-train37-1113 @7f38fdf8fc | CONFLIT audit-schirm-rendu.test.js | [~] | merge 3bba par moi ; FAKTEN + BEWEIS au gel |
-| 21 | T02 (432330 ; echtzeitKarte) | M1.ba-24 (orphelin) | m1/ba-13-t02-37-1113 @8b809a976d | CONFLIT manifest | [~] | merge 3bba par moi ; liens ⑧ et carte au gel ; nav T02 |
+| 20 | t06 (FAKTEN au gel) | M1.ba-24 (orphelin) | m1/ba-24-t06-38-1113 @4d015a515a (= 7f38 + merge 3bba, UNION audit-schirm-rendu sur la même ligne, 885 lignes) | réglé | [~] | 6 fichiers wagon + audit 389/389, 0 sortie ; 4 bis complet au montage ; FAKTEN + BEWEIS au gel |
+| 21 | T02 (432330 ; echtzeitKarte) | M1.ba-24 (orphelin) | m1/ba-24-t02-38-1113 @71fdc42308 (= 8b80 + merge 3bba, UNION manifest additive) | réglé | [~] | t02 + ba05 + audit 378/378, 0 sortie ; echtzeitKarte 208 = 37 ; 4 bis complet au montage ; liens ⑧ et carte au gel ; nav T02 |
 | 22 | a3-lib (07/09/13) | M1.a3-lib | m1/a3-lib-fix-1113 @d20c94e593 | chaîne | [~] | RENDU lecteurs ~5420 |
 | 23 | smart-ki | M1.a3-lib | m2/s-ki37-1113 @3af1091e43 | CONFLIT ANKER, rechte-saat.mjs, auftragsbuch-pglite, rechteKatalog.js (src/lib), auftragRepository.js | [~] | merge 3bba par le porteur + JETON src/lib rechteKatalog.js (s-lib37) ; 420800 retirée (M1 10:55Z) |
 | — | 030100 | — | — | — | DEHORS | décision (jamais en prod) |
