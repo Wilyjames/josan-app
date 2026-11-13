@@ -1,0 +1,9 @@
+src/__tests__/audit-gesten-und-gardes.test.js
+src/__tests__/audit-knopf-ohne-grund.test.js
+src/__tests__/banc-ohne-prod/build-ohne-variablen.test.js
+src/__tests__/lauf4/banc-vergleich.test.js
+src/__tests__/lauf4/sceaux-morts-aucun-de-plus.test.js
+src/__tests__/m2-431410-1112/verlauf-lohn-crlf-pglite.test.js
+src/__tests__/n486-der-waechter-der-nur-beim-deployen-scharf-war.test.js
+src/__tests__/parcours-086-1111/lage-dokument-auffaelligkeit-browser.test.js
+src/__tests__/wortlaut-532-stammdaten-fiche-pglite.test.js

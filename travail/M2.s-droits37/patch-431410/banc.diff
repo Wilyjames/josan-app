@@ -1,0 +1,34 @@
+diff --git a/src/__tests__/m2-431410-1112/verlauf-lohn-crlf-pglite.test.js b/src/__tests__/m2-431410-1112/verlauf-lohn-crlf-pglite.test.js
+index 8dabb811e4..a196de2f56 100644
+--- a/src/__tests__/m2-431410-1112/verlauf-lohn-crlf-pglite.test.js
++++ b/src/__tests__/m2-431410-1112/verlauf-lohn-crlf-pglite.test.js
+@@ -9,7 +9,9 @@
+ //  ③ retrait de l'un = état « l'autre seul », exact ; retour des deux = empreinte de départ, exacte ;
+ //  ④ la fin de ligne du corps en place est gardée (aucun \n isolé ajouté sous CRLF).
+ // 418650 n'est pas dans cette branche (express) : elle est jouée depuis sa copie figée
+-// fixture-20261112418650.sql (md5 vérifié = ef8ff1e6) ; si l'arbre la porte déjà, c'est la même (md5 vérifié).
++// fixture-20261112418650.sql (md5 vérifié = cbd8cf38, la v3 du train 37 relue par A.mig ; v1 = ef8ff1e6) ; si l'arbre
++// la porte déjà, c'est la même (md5 vérifié). Train 37 : le masque SICHT-02 agit derrière SA porte C15 e21_02 ; ce banc
++// prouve les DEUX masques actifs, il ouvre donc la porte e21_02 dans sa mise en place (comme le banc SICHT-02).
+ // DONNÉES : aucune. Aucun réseau.
+ // =============================================================================
+ import { describe, it, expect, beforeAll, afterAll } from "vitest";
+@@ -32,6 +34,7 @@ async function welt(crlf) {
+   const q = async (s, p) => (await db.query(s, p)).rows;
+   await q(`insert into public.app_config (key, value) values ('read_from', '{}'::jsonb) on conflict (key) do nothing`);
+   if (!IM_BAUM) await db.exec(F418650);
++  await q(`update public.app_state_c15_schalter set scharf = true where tuer = 'e21_02'`);   // train 37 : porte de SICHT-02
+   if (crlf) {
+     const def = (await q("select pg_get_functiondef('public.event_log_partition_anlegen(date)'::regprocedure) d"))[0].d;
+     await db.exec(def.replace(/\r?\n/g, "\r\n"));
+@@ -52,8 +55,8 @@ async function welt(crlf) {
+ }
+ 
+ describe("431410 · la fixture 418650 est celle du train", () => {
+-  it("md5 ef8ff1e6 (et identique au fichier de l'arbre s'il y est)", () => {
+-    expect(md5(F418650).slice(0, 8)).toBe("ef8ff1e6");
++  it("md5 cbd8cf38 (et identique au fichier de l'arbre s'il y est)", () => {
++    expect(md5(F418650).slice(0, 8)).toBe("cbd8cf38");
+     if (IM_BAUM) expect(md5(fs.readFileSync(path.join(MIG, IM_BAUM), "utf8"))).toBe(md5(F418650));
+   });
+   it("le fichier 431410 est la proposition d'A.mig (md5 dde45bb1)", () => {
