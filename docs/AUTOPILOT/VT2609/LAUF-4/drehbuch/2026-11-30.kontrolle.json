@@ -5470,7 +5470,8 @@
      "zeile": "src/modules/kraftstoff/repository.js:3648",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
-     "attenduFehlt": "idempotenz"
+     "gelesen": "sous AN, la semaine déjà archivée est rendue telle quelle (relue au magasin frais, sGet) : aucun second ajout à wochenArchiv, aucune seconde ligne woche_archiviert au Verlauf ; AUS, archivierenFehler refuse d'abord et rien n'est écrit",
+     "quelle": "src/modules/kraftstoff/repository.js:3648"
     },
     {
      "porte": "kraftstoffRepository.wocheArchivieren",
