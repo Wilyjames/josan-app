@@ -1,5 +1,5 @@
 // ============================================================
-//  HOTFIX 13.11 — LA MIGRATION 20261113432620 (interrupteur « Arbeitszeitregelung »).
+//  HOTFIX 13.11 — LA MIGRATION 20261113432680 (interrupteur « Arbeitszeitregelung »).
 //
 //  ① la GF (chefin) et le master posent an / aus : SEULE la clé
 //    planung:arbzg_streng de read_from change, les autres clés restent ;
@@ -18,7 +18,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, MIG, migrationsListe, spielen, supabaseTischrechte } from "./bugs947/l15/_pglite-dekor.js";
 
-const DATEI = "20261113432620_hotfix_arbzg_regelung_schalter.sql";
+const DATEI = "20261113432680_hotfix_arbzg_regelung_schalter.sql";
 const GF = "00000000-0000-4000-8000-00000000f4a1";
 const MASTER = "00000000-0000-4000-8000-00000000f4a4";
 const EL = "00000000-0000-4000-8000-00000000f4a2";

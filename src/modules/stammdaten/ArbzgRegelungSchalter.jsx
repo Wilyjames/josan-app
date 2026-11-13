@@ -7,7 +7,7 @@
 //  rien ne bloque — src/modules/assistent/arbzgRegelung.js).
 //
 //  L'état affiché est celui LU (app_config, lecture fraîche) ; l'écriture passe
-//  par la RPC `arbzg_regelung_setzen` (migration 20261113432620), qui juge le
+//  par la RPC `arbzg_regelung_setzen` (migration 20261113432680), qui juge le
 //  droit `sonder.arbzg_regelung`, n'écrit QUE cette clé et laisse une ligne au
 //  Verlauf. Le bouton n'est montré qu'à qui porte le droit (Geschäftsführung,
 //  Master) ; le serveur refuse les autres de toute façon.
