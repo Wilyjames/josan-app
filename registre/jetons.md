@@ -271,3 +271,9 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 13.11 02:55Z M2 : jeton src/lib/verlaufTabelle.js (l.215 seule) → M3.vitesse, pour la branche du 37 m3/vitesse-w1-37-1112, jusqu'au gel du 37. Vérifié : aucun lot connu du 37 ne touche ce fichier (ba-02, T04, SICHT-02, lohn-05, MaPlan, smart-ki, lohn-04, fzteam2, Q6).
 - 13.11 02:55Z M2 : jeton src/lib/rechteKatalog.js → M2.s-droits37 (37). M2.s-ki37 le lit seulement et se coordonne avec elle. App.jsx l.289 → M2.s-lohn04 (union lohn-04 et Q6).
 - 13.11 03:03Z M2 : jeton src/lib/verlaufTabelle.js ÉTENDU à M3.vitesse : l.162-166 (tabelleLesen) + l.215, même branche, jusqu'au gel du 37.
+- 03:41–03:46Z (13.11) M2 : TRAIN 36 EN PROD. Autorisation permanente du propriétaire (≈03:00Z : « Quand ça doit être déployé, tu déploies »), GO de chef-36 à 03:41Z. Tête a/train36-1112 @ee18deeb2c. coord/train-ecrans-5 passe de a5949920d9 à ee18deeb2c (avance rapide).
+  - Migrations : FILE v6 df1e1e11, posées dans l'ordre 431350, 431410, 431420, 432100, 432110 (md5 = FILE). Staging d'abord, puis prod. 431220 n'a pas été rejouée.
+  - Sondes ab14cca2 : AVANT 7|0, registre 0|5, app_state 94. APRÈS 7|0, registre 5|5, app_state 94|94, teilrecht ef0a7cae, parts 8/8 identiques à l'attendu (ln f61be88c, neuve), diag « deja » 7/7, moteur C432110 ok. Mêmes valeurs en staging et en prod. role_permissions : prod 1881, staging 1899 (inchangés).
+  - Déploiement : deploy:beide rc=0 ; 139 assets ; les 3 URL servent index-DYtMpDKk.js. Le build de contrôle de chef-36 (index-BwBXCaT-.js) a été fait sous le piège, avec d'autres variables : c'est pourquoi le hash diffère, avec le même nombre d'assets.
+  - Anon : 401 (app_config, profiles). err24 avant : 0 erreur d'app.
+  - Le relevé err24 de 15 min reste à faire, vers 04:01Z.
