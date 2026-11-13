@@ -120,3 +120,4 @@ File du jeton App.jsx du 39 (mise à jour) : lot j → A2-ma-19 → css m2 → T
 - 21:48Z M5 …d0bt : branche propre vérifiée par M5 (0 signature) ; nom du 39 = DECISIONS n°34 chez M4 ; 19 commits d'auteur git « Claude » restent dans l'histoire (merge simple) → règle M4 attendue. D15 : s-lib37 NON de forme sur rechte.js ; D1 : insertions au milieu de src/lib à replier — pas de montage avant leur OUI. a3-lib : M1.a3-sql après E7 (…n29m).
 - T40 e5 (…9inn) @b7b9c5ef02 : rechteKatalog.js remis (jeton passé par s-droits37, OUI s-lib37) ; reste vertrag.js (jeton après paiea39 → r-paie-39) ; 1 rouge déclaré seulement.
 - D3 v2 @333749d670 : nav 317 en file chez nav37b (…1v9g), départ tard.
+- 22:20Z : décision M4 n°34 → TRAIN 39 = a/train39b-1113 @c7399935ec (auteurs neutres ; T10, verw-c, D23, D25, T01, T48 en squash ; arbre = V1 propre). a/train39-1113 abandonnée. Signalé à M4 et ba-24 : 31 commits d'auteur Claude sur 46b5..4d2b (38).
