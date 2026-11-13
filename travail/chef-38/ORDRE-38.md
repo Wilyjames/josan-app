@@ -287,3 +287,6 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 - 24 · s-wagons37b @ca94bc5303 : RENDU COMPLET (…85if), node + nav verts, 0 rouge neuf.
 - T33 au 38 : m3/t33-38-1113 @3b47743b84 (sur e40a ; revert du revert f76f1b17ca + correctif SANS barrel : kapitel/index.js → register.js). RENDU …sng0 : ma-weg-direkt ① vert, 0 rouge neuf, 0 sortie. Merge à blanc PROPRE. Ni App.jsx, ni src/lib.
 - a2-plan : tête @a51c55cd1f = @30bed2b75f + docs seul (consigne « ne relancer que les magasins de gefallen » dans planung-duplikat_neu_zuordnen.md).
+
+## Mise à jour 13:10Z
+- 19 · T36 W1 + T6-03 : tête NEUVE m3/t36-w1-37-1113 @c591f91d18 (merge de e40a89899d ; les 6 rouges neufs de l'union sont réglés). RENDU …krpp : 4 bis delta joués (2085 + 1306), 1 rouge = design.klassen-existieren .jv-namen, PRÉEXISTANT au 37 (réglé par mon wagon 34) ; 0 sortie. Merge à blanc PROPRE. App.jsx 22520 (remplacement, jeton W1). 269 nav NON joués → DEMANDE à M2.nav37 (liste travail/M3.app37/w1-38-nav.txt, md5 22c84b37).
