@@ -43,4 +43,9 @@ describe("g4 · sakra-mappe — le numéro d'un contact du Zusatz arrive à l'é
     const k = kontakteDerSchicht(e, zusatzDerSchicht(data, e));
     expect(k.liste[0].telefon).toBe("0000 1111111");
   });
+  it("(relecture s-lib37) un contact d'ancienne forme, numéro sous `telefon` seul, garde aussi son numéro", () => {
+    const k = kontakteDerSchicht({ weekTag: "x", block: 0, tag: 0 },
+      { kontakte: [{ art: "einweisung_flapo", name: "Kontakt Alt", telefon: "0000 2222222" }] });
+    expect(k.liste.find((x) => x.name === "Kontakt Alt").telefon).toBe("0000 2222222");
+  });
 });
