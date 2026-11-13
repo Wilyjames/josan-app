@@ -15,10 +15,12 @@ Ordre : M4 …knqu (transfert, vague 1) ; règle …j60a : le clone attend le PA
 | 8 | M1.a3-sql | session_013TyqLJqiJsFRgsnjRogfHF | m1/e7-qcm-1113 | 20:23Z | | | lancé |
 | 9 | M2.s-maplan37 | session_013TyqLJdEiYUGUnTcVft7wf | m2/s-maplan37-torwache-1113 | 20:23Z | | | lancé |
 | 10 | M1.ba-18 | session_013TyqLGVRcZ44mDvNfGnED1 | m1/ba-18-d7-d9-1113 | 20:24Z | | | lancé |
+| 11 | M1.ba-22 | session_013TyqLHmwKFfEv4C7mxPm9X | m1/ba-22-d5-39-1113 | 20:26Z | | | lancé |
+| 12 | M2.s-wagons37b | session_013TyqLHNYPeJmvVaoCKXwyM | m2/verw-c-38-1113 | 20:26Z | | | lancé (ordre M4 …yfex) |
 
 ## En attente de FICHE PRÊTE (vague 1)
-M1.allumage, M2.a2-droits, M1.ba-22, M4.r-paie-39 (4 places gardées pour elles : total 14 clones).
-## Fiche prête, pas encore cloné
-M2.s-wagons37b @5963b21cbd (m2/verw-c-38-1113) : question posée à M4 (…eqk9).
+M1.allumage, M2.a2-droits, M4.r-paie-39 : 3 adresses pour 2 places (12 clones lancés, plafond 14). M1.a3-lib : LIBRE, pas clonée.
 ## Compte des places
-Vague 1 = 16 adresses, 14 places : il en manque 2. Proposition à M4 : a3-lib (arrêtée, reprise par a3-sql) n'est pas clonée ; s-wagons37b seulement si M4 le veut.
+12 clones + M5 = 13 sessions. Il reste 2 places pour 3 adresses (allumage, a2-droits, r-paie-39). La 3e entre dès qu'un clone a fini (s-maplan37 après torWache, ou s-wagons37b après le 4 bis verw-c) et que M5 l'a archivé.
+## À ARCHIVER (origine, compte M4) : seulement après CLONE PRÊT + PASSÉ
+(aucune pour l'instant)
