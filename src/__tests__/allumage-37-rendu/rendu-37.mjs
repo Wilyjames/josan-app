@@ -26,6 +26,9 @@ import { PgRest } from "../../../scripts/r33/boot-bank/pgrest.mjs";
 
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
 const EIN = process.argv.includes("--ein");
+// LOT 2 (M1 12:39Z) : --nur315 = seule la clé 315 (dokumente:ma_beteiligt_schluessel = "ein") sous EIN, et seulement les écrans
+// des documents (MA et Verwaltung) : la fiche dit « octet pour octet égale à AUS » ; le banc compare le texte rendu.
+const NUR315 = process.argv.includes("--nur315");
 const FAKE = "https://bank.supabase.co";
 const HOST = "bank.staging.localhost";
 const DIST = path.resolve(arg("dist", path.join(process.env.BANK_TMP || "/tmp", "rendu-37-dist")));
@@ -138,7 +141,7 @@ const server = http.createServer((req, res) => {
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const APP = `http://${HOST}:${server.address().port}/`;
 const { db } = await weltBauen({ log: (s) => console.error("[welt] " + s) });
-if (EIN) await db.query(`update public.app_config set value = value || $1::jsonb where key = 'read_from'`, [JSON.stringify(SCHLUESSEL)]);
+if (EIN) await db.query(`update public.app_config set value = value || $1::jsonb where key = 'read_from'`, [JSON.stringify(NUR315 ? { "dokumente:ma_beteiligt_schluessel": "ein" } : SCHLUESSEL)]);
 const readFrom = (await db.query("select value from public.app_config where key = 'read_from'")).rows[0];
 
 const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
@@ -215,6 +218,7 @@ async function schirm(sitz, s) {
   await page.keyboard.press("Tab");
   r.fokus = r.wurzel ? await page.evaluate(fokusMessen, s.wurzel) : null;
   r.zeichen = s.zeichen ? (await page.locator(s.zeichen).count()) : null;
+  r.text = r.wurzel ? await page.evaluate((w) => ((document.querySelector(w) || {}).innerText || "").replace(/\s+/g, " ").trim(), s.wurzel) : null;
   r.zeichenMass = s.zeichen && r.zeichen ? await page.evaluate(messen, s.zeichen) : null;
   if (BILDER) { fs.mkdirSync(BILDER, { recursive: true }); await page.screenshot({ path: path.join(BILDER, `${EIN ? "ein" : "aus"}-${s.nr}.png`), fullPage: false }).catch(() => {}); }
   if (s.danach && r.zeichen) {
@@ -228,9 +232,13 @@ async function schirm(sitz, s) {
   return r;
 }
 
-const out = { ein: EIN, read_from_schluessel: Object.keys(SCHLUESSEL).filter((k) => readFrom && readFrom.value && JSON.parse(typeof readFrom.value === "string" ? readFrom.value : JSON.stringify(readFrom.value))[k] === SCHLUESSEL[k]).length, schirme: [], anmeldung: {} };
+const out = { ein: EIN, nur315: NUR315, schluessel315: readFrom ? (typeof readFrom.value === "string" ? JSON.parse(readFrom.value) : readFrom.value)["dokumente:ma_beteiligt_schluessel"] || null : null, read_from_schluessel: Object.keys(SCHLUESSEL).filter((k) => readFrom && readFrom.value && JSON.parse(typeof readFrom.value === "string" ? readFrom.value : JSON.stringify(readFrom.value))[k] === SCHLUESSEL[k]).length, schirme: [], anmeldung: {} };
 const sitze = new Map();
-for (const s of SCHIRME) {
+const SCHIRME_315 = [
+  { nr: "315-ma-heute", drole: "mitarbeiter", tab: "heute", wurzel: '.macontent[data-ma-tab="heute"]', zeichen: null },
+  { nr: "315-ma-profil", drole: "mitarbeiter", tab: "heute", schritte: ['[data-anker="ma-avatar"]'], wurzel: '.macontent[data-ma-tab="profil"]', zeichen: null },   // MeineUnterschriften (maKatalog → dokumente_ma_koepfe_lesen)
+];
+for (const s of (NUR315 ? SCHIRME_315 : SCHIRME)) {
   try {
     // un contexte neuf par écran : aucun état d'un écran ne fuit dans le suivant.
     const sitz = await anmelden(s.drole);
