@@ -212,7 +212,7 @@ export function vereinigen(ausKv, ausTabelle) {
 
 /** La borne entre fenêtre vive et archive, côté table (ISO). */
 export function liveGrenze(jetzt = Date.now()) {
-  return new Date(jetzt - LIVE_TAGE * 86400000).toISOString();
+  return new Date(Math.floor(jetzt / 60000) * 60000 - LIVE_TAGE * 86400000).toISOString();   // W1 (M3.vitesse, 12.11) : arrondie à la minute. Deux lecteurs montés à quelques ms d'écart ont la MÊME clé de partage en vol (tabelleLesen) : un seul verlauf_seite
 }
 
 /** r35 : la porte du journal MANQUE (client plus neuf que la base) — le seul
