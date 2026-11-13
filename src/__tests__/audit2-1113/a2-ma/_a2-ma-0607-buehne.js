@@ -25,11 +25,11 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import MaterialMaEinstieg from "src/modules/maB3/MaterialMaEinstieg.jsx";
 import MaterialMaBereich from "src/modules/material/components/MaterialMaBereich.jsx";
 import { matQrKennung } from "src/modules/material/logic.js";
-const qc = new QueryClient();
+const qc = new QueryClient();   // lien comme matDeepLink : « id~kennung », ou l'id seul quand l'article n'a pas de kennung (matDeepZiel)
 window.__toasts = [];
 function Szene() {
   const a = (window.__MAT.inventar || [])[0];
-  const [openId, setOpenId] = useState(window.__SZENE === "06" && a ? a.id + "~" + matQrKennung(a) : null);
+  const [openId, setOpenId] = useState(window.__SZENE === "06" && a ? (matQrKennung(a) ? a.id + "~" + matQrKennung(a) : a.id) : null);
   const toast = useCallback((t) => { window.__toasts.push(String(t)); }, []);
   const zu = useCallback(() => setOpenId(null), []);
   return <MaterialMaEinstieg Alt={MaterialMaBereich} onTeam={() => {}} maName="MA Banc" maId="ma-banc" weeks={[]} toast={toast}
