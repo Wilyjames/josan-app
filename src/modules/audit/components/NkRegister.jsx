@@ -382,6 +382,25 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
         </div>
       </dl>
 
+      {/* AUDIT2-1113 A2-outils-02 : les causes écrites se LISENT au dossier — on ne
+          complète pas à l'aveugle une analyse qu'on ne voit pas. */}
+      {n.ursache && Array.isArray(n.ursache.warum) && n.ursache.warum.length
+        ? <ol className="nk-m-liste" data-anker="nk.ursache">
+          {n.ursache.warum.map((w, i) => (
+            <li key={i} className="nk-m" data-anker="nk.ursache.warum">
+              <span className="nk-m-art">{tt("Warum?")}</span>
+              <span className="nk-m-t">{w}</span>
+            </li>
+          ))}
+          {n.ursache.ergebnis
+            ? <li className="nk-m" data-anker="nk.ursache.ergebnis">
+              <span className="nk-m-art">{tt("Ergebnis")}</span>
+              <span className="nk-m-t">{n.ursache.ergebnis}</span>
+            </li>
+            : null}
+        </ol>
+        : null}
+
       {/* CE QUI MANQUE SE NOMME. Le bordereau du Nachweis-Paket lit la même
           liste : un dossier à moitié rempli ne se lit pas comme un dossier
           traité. */}
@@ -582,8 +601,13 @@ function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, on
   const [wesentlich, setWesentlich] = useState("");
   const [begruendung, setBegruendung] = useState("");
   const [eins, setEins] = useState("");
-  const [warum, setWarum] = useState(["", "", "", "", ""]);
-  const [ergebnis, setErgebnis] = useState("");
+  // AUDIT2-1113 A2-outils-02 : le panneau repart des « Warum » DÉJÀ écrits — la porte
+  //  `ursacheFesthalten` remplace l'analyse ; un panneau vide les effaçait sans le dire.
+  const [warum, setWarum] = useState(() => {
+    const alt = (n && n.ursache && Array.isArray(n.ursache.warum) ? n.ursache.warum : []).map((w) => String(w || ""));
+    return alt.length >= 5 ? alt : [...alt, ...Array(5 - alt.length).fill("")];
+  });
+  const [ergebnis, setErgebnis] = useState(() => String((n && n.ursache && n.ursache.ergebnis) || ""));
   const [art, setArt] = useState("korrektur");
   const [verantwortlich, setVerantwortlich] = useState("");
   const [frist, setFrist] = useState("");
