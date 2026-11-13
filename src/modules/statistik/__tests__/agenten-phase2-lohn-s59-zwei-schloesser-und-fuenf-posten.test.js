@@ -1,4 +1,10 @@
 // ============================================================
+//  RÉÉCRITURE DÉCLARÉE · audit-1111 ⑩ (12.11.2026, décision A.chef-lib, terrain ba-07 F8 : GF 234,80 / paie 234,81).
+//  Le cas ⑩ figeait l'arrondi BINAIRE de `ct` (37,605 € → 37,60, Math.round sur 3760,4999…) alors que la PAIE arrondit
+//  par `geldLinie` (lib/lohn.js) → 37,61. La paie fait foi : `baustellenBasis` arrondit désormais chaque ligne
+//  (mois, Lohnart) par `geldLinie`. L'assertion est GARDÉE et porte la valeur de la paie : 269,52 € (= 2 × 134,76)
+//  au lieu de 269,50 €. Aucune autre assertion ne bouge.
+// ============================================================
 //  05.09.2026 · S59 « Das Defizit und das entzogene Recht » + DÉCISION 4 —
 //  DEUX SERRURES QUI NE SE CONFONDENT PAS, CINQ POSTES QUI PORTENT LES NOMS
 //  DU CAHIER, ET UN CHANTIER QUI ARRONDIT COMME LA PAIE.
@@ -215,10 +221,10 @@ describe("Décision 4 · la Statistik agrège comme la paie", () => {
     ];
     const bs = baustellenBasis({ einsaetze: zweiMonate, lohnBy: { a: EXAKT, b: EXAKT },
       lohnTeile: { a: TEILE.n1, b: TEILE.n2 }, periode: "jahr", ankerIso: ANKER });
-    // Chaque mois arrondit SES trois lignes : 87,75 + 9,40 + 37,60 = 134,75 €
-    // (le Sonntagszuschlag de 37,605 € tombe du côté bas — `ct` arrondit la
-    // valeur binaire réelle, 3760,4999…). Deux mois : 269,50 €.
-    expect(eur2(bs.get(BAU).lohnCt)).toBe(269.5);
+    // Chaque mois arrondit SES trois lignes : 87,75 + 9,40 + 37,61 = 134,76 €
+    // (le Sonntagszuschlag de 37,605 € s'arrondit COMME LA PAIE, `geldLinie` : 37,61 — audit-1111 ⑩, voir l'en-tête).
+    // Deux mois : 269,52 €.
+    expect(eur2(bs.get(BAU).lohnCt)).toBe(269.52);
     // ET C'EST LE POINT : fondre les deux mois en une seule ligne rendrait
     // 269,51 € — le cent d'un mois déjà payé se déplacerait avec l'arrivée du
     // suivant. Une ligne d'argent est (un mois, une Lohnart), jamais l'année.
