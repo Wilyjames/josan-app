@@ -16,7 +16,7 @@
 //  et que buildGeld) ; les conditions vivent dans stammdaten (édition via
 //  setStammdaten) — app = source unique. N'altère pas le Lohn v1.
 // ============================================================
-import { meldeLohnDivergenz } from "../../../lib/sentinelle.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { useWurzelMarke, stFormKette } from "../../gemeinsam/wurzelMarke.js"; import Verbandbuch from "../../arbeitsunfall/components/Verbandbuch.jsx"; import { ARBEITSUNFALL_SCHALTER } from "../../arbeitsunfall/logic.js"; import { schalterAn as t01SchalterAn } from "../../../data/backendFlag.js";   /* T01 (12.11) : Verbandbuch */
+import { meldeLohnDivergenz } from "../../../lib/sentinelle.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { useWurzelMarke, stFormKette } from "../../gemeinsam/wurzelMarke.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { NUR_SUIVI_ROLLEN } from "../rechte.js";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -2790,7 +2790,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
           porte de paie. Sans lui il imprimait le PLAN à côté d'un euro calculé
           sur le RÉEL — 7,5 h · 165,00 € contre 4 h · 88,00 € le 19.08. */}
       {seg === "nachweis" && <StammdatenSchreiben.Provider value={setStammdaten}><NachweisTab einsaetze={einsaetze} sd={sd} ist={ist} toast={toast} suche={suche} befund={befund} sonderfaelle={sonderfaelle} /></StammdatenSchreiben.Provider>}
-      {seg === "buero" && t01SchalterAn(ARBEITSUNFALL_SCHALTER) && <Verbandbuch toast={toast} />}{seg === "buero" && <RechnungsausgangImport drole={drole} rechnreg={rechnreg} setRechnreg={setRechnreg} data={data} toast={toast} />}{seg === "buero" && <BueroTab {...gemein} mutiereStammdaten={mutiereStammdaten} />}
+      {seg === "buero" && <RechnungsausgangImport drole={drole} rechnreg={rechnreg} setRechnreg={setRechnreg} data={data} toast={toast} />}{seg === "buero" && <BueroTab {...gemein} mutiereStammdaten={mutiereStammdaten} />}
       {/* 11.08 — « refuse la coupe qui dépasse, reporte le reste au mois
           suivant ». Pour connaître le plafond, celui qui coupe doit connaître
           la paie du mois : il reçoit les mêmes entrées que Lohn-Monat et
