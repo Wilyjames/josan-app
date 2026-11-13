@@ -1228,6 +1228,15 @@
    "valeur_ein": "an",
    "fiche": "docs/schalter/nk-zweite-meldung.md",
    "migration": "20261113432270_g20_nk_zweite_meldung_ergaenzt.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "ma_wochen_index",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/ma_wochen_index.md",
+   "migration": "20261113432580_m2_ma_zellen_index.sql"
   }
  ]
 }
