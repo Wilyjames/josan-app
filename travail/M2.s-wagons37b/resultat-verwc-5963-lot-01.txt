@@ -1,0 +1,4 @@
+fichiers 421 tests 5076 échecs 3
+ROUGE src/__tests__/design.klassen-existieren.test.js :: aucun écran n'utilise une classe qui n'a jamais été définie
+ROUGE src/__tests__/lauf4/liens.test.js :: ⑧ la table de jeu ne nomme que des liens du registre et des gestes qui existent
+ROUGE src/__tests__/lauf4/sceaux-morts-aucun-de-plus.test.js :: ② AUCUN SCEAU MORT DE PLUS que les vingt-et-un connus
