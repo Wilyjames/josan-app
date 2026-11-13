@@ -33,3 +33,11 @@ RENFORTS demandés (fenêtres neuves, Opus 5.5 nommé) :
 - R4 + R5 : paie (13-15) et l-audit-mix (src/lib, jetons).
 - R6 : bancs — parts gp-04..07 de la suite @9075 et, au gel, la suite entière de la tête finale.
 Moi : T18, fileindex+A2', a2-modules, uk-06/07, groupe 10, et le montage de tout.
+
+## COMPLÉMENT …m94z (réponse M1.ba-24, 18:3xZ, avis A.mig …7kon)
+- A 432650 : FAIT @0e3606b312.
+- B : austritt → 38, 432780, M2.a2-droits ; notiz → 38, 432910, M1.ba-24 ; maregel → 38, garde 432530, = torWache s-maplan37 ; a2-plan-14 : non montée (432200 = ancien nom t03) ; FAUTE-14 par le jeton App.jsx ; T45 e7ad8b75dc : ABANDON (NE PAS LIVRER, c87c1ca2e8 déjà en prod) ; T05 → 39 (App.jsx), M1.ba-21 ; T50 (i) → 39.
+- C abandon déclaré : 429910, 429880, 431500 v3, 431370.
+- C → 39 avec numéro neuf > 432910 : 431200 W1 (M3.app37), 422000/422200, 429920, 429943, 428600, 404700 (porteur M4).
+- C code → 39, en tri : diff contre la prod d'abord.
+- D : absents à la tête @0e3606b312 (431340 et 270900 = fichiers de la prod).
