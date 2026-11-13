@@ -837,8 +837,7 @@ const kv = {
           // l'état du dossier : a-t-on encore quelque chose à attendre de lui ?
           beantwortet: !!(a && clean(a.text)),
           antwort: a ? { text: a.text, sprache: a.sprache || null,
-            beantwortetAm: a.beantwortetAm || null } : null,
-          ...(bewertetSchliesst() ? { bewertet: schuldStand(s, maId, S.bewertungEreignisse).status !== "offen" } : {}),   // AUDIT2-1113 A2-gestes-13 (AUS) : jugé = le champ se ferme ; un booléen, jamais le chiffre (n°32)
+            beantwortetAm: a.beantwortetAm || null } : null, ...(bewertetSchliesst() ? { bewertet: schuldStand(s, maId, S.bewertungEreignisse).status !== "offen" } : {}),   // AUDIT2-1113 A2-gestes-13 (AUS) : jugé = le champ se ferme ; un booléen, jamais le chiffre (n°32)
         };
       })
       // La plus récente d'abord : c'est celle qu'on lui réclame.

@@ -278,9 +278,7 @@ export function aufgabeStatusFehler(t, {
     if (status === "erledigt" && !darfAufgabeMelden(t, r))
       return "Nur die zuständige Abteilung kann diese Aufgabe melden";
     if ((status === "geprueft" || status === "unzureichend") && !darfAufgabePruefen(t, r))
-      return "Nur wer die Aufgabe gegeben hat, kann sie prüfen";
-    if (status === "erledigt" && text(konto) && nurDiePerson(t) && text(konto) !== text(t.besitzerId) && !darfAufgabePruefen(t, r)) return "Nur die genannte Person meldet diese Aufgabe";   // AUDIT2-1113 A2-gestes-14 (AUS)
-    if (FREMDE_ABTEILUNG_STATUS.includes(status) && fremdeAbteilungGesperrt(t, r)) return "Nur die zuständige Abteilung (oder wer die Aufgabe gegeben hat) ändert ihren Stand";   // AUDIT2-1113 A2-gestes-04, interrupteur AUS : docs/schalter/todo-fremde-abteilung-sperre.md
+      return "Nur wer die Aufgabe gegeben hat, kann sie prüfen"; if (status === "erledigt" && text(konto) && nurDiePerson(t) && text(konto) !== text(t.besitzerId) && !darfAufgabePruefen(t, r)) return "Nur die genannte Person meldet diese Aufgabe"; if (FREMDE_ABTEILUNG_STATUS.includes(status) && fremdeAbteilungGesperrt(t, r)) return "Nur die zuständige Abteilung (oder wer die Aufgabe gegeben hat) ändert ihren Stand";   // AUDIT2-1113 A2-gestes-14 et -04 (interrupteurs AUS) : docs/schalter/todo-team-person-allein.md, todo-fremde-abteilung-sperre.md
   }
 
   // — L'EXÉCUTANT NE SIGNE PAS SA PROPRE ENDABNAHME. Sans argument : la
@@ -492,8 +490,7 @@ export const WIEDEROEFFNEN_BEFEHL = Object.freeze({ id: "wiederoeffnen",
  *  pour qui en a le droit. */
 export function befehleFuer(t, rolle) {
   if (t && AUFGABE_ENDZUSTAENDE.includes(t.status))
-    return darfAufgabeWiederoeffnen(text(rolle)) ? [WIEDEROEFFNEN_BEFEHL] : [];
-  if (fremdeAbteilungGesperrt(t, text(rolle))) return BEFEHLE.filter((b) => b.id === "zuweisen");   // AUDIT2-1113 A2-gestes-04 (interrupteur AUS) : une autre Abteilung ne voit que « Zuweisen » (D1 du 11.11)
+    return darfAufgabeWiederoeffnen(text(rolle)) ? [WIEDEROEFFNEN_BEFEHL] : []; if (fremdeAbteilungGesperrt(t, text(rolle))) return BEFEHLE.filter((b) => b.id === "zuweisen");   // AUDIT2-1113 A2-gestes-04 (interrupteur AUS) : une autre Abteilung ne voit que « Zuweisen » (D1 du 11.11)
   return BEFEHLE;
 }
 
