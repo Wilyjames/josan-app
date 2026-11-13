@@ -326,6 +326,9 @@ const SCHIRME_CLES = [
   // chemin du parcours P067-1a. L'élément est là sous AUS ET sous EIN (dans le monde de banc tous les rôles sont portés) : on juge l'écran.
   { nr: "B9-brett", drole: "chefin", view: "showroom", vorher: [{ wenn: ["#komm-maquette #app", "data-kopf", "zu", '[data-anker="team.kopf.umschalten.liste"]'] }, { text: "Schwarzes Brett" }],
     wurzel: '[data-anker="teamleiter-schwarzes-brett"]', zeichen: '[data-anker="teamleiter-schwarzes-brett"]', zeichenEin: null },
+  // Programme complet l.15 (kraftstoff:wochen_archiv=an) : Leitstand › Verbrauch (KraftstoffFuelView, App.jsx view "fuel") et Tank du MA (TankMa).
+  { nr: "K15-leitstand", drole: "kraftstoff", view: "fuel", vorher: [{ sel: '[data-anker="kraftstoff.reiter-verbrauch"]' }], wurzel: '[data-anker="kraftstoff.leitstand"]', zeichen: '[data-anker="kraftstoff.dossier"]', zeichenEin: true },
+  { nr: "K15-ma", drole: "mitarbeiter", tab: "tank", wurzel: '.macontent[data-ma-tab="tank"]', zeichen: '[data-anker="kraftstoff.meine-wochen"]', zeichenEin: true },
   { nr: "D5-dokument", drole: "verwaltung", view: "dokumente", vorher: [{ text: "Fabian Nack" }], wurzel: "body", zeichen: '[data-anker="verbunden"][data-objekt="dokument"]', zeichenEin: true },
 ];
 const ALLE = [...SCHIRME_CLES, ...SCHIRME, ...SCHIRME_334, ...SCHIRME_315, { ...SCHIRME.find((x) => x.nr === "326"), nr: "326-qm", drole: "qm" }];   // contrôle visuel : 326 vu aussi par QM
