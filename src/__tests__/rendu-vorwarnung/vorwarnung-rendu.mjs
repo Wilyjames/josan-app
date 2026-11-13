@@ -31,7 +31,13 @@ const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ?
 const OHNE_LERNEN = process.argv.includes("--ohne-lernen-rpc");
 const LERNEN = process.argv.includes("--lernen");
 const LOT2 = process.argv.includes("--lot2");   // M1 12:39Z : woher, handeln, zustaendig, deutsch_zuerst (EIN avec --ein, sinon AUS)   // M1 12:24Z : 3× « Nein » → « Weniger davon » → Rückgängig
-const OHNE_MORGEN = process.argv.includes("--ein-ohne-morgen");   // 10:36Z : vorwarnen EIN, smart.morgen_abend AUS
+const OHNE_MORGEN = process.argv.includes("--ein-ohne-morgen");
+// CONTRÔLE VISUEL (règle du propriétaire 16:54Z ; demande nav37b …apy1) : --breite <px>, --dunkel (html[data-theme=dark]
+// maintenu par un script d'init), --nur-lage (s'arrête après la Lage chefin). Captures : <LAUF>-<B>-<hell|dunkel>-<carte>.png.
+const BREITE = arg("breite", "") ? Number(arg("breite", "")) : null;
+const DUNKEL = process.argv.includes("--dunkel");
+const NUR_LAGE = process.argv.includes("--nur-lage");
+const BT = (BREITE || DUNKEL) ? `${BREITE || 390}-${DUNKEL ? "dunkel" : "hell"}` : "390";   // 10:36Z : vorwarnen EIN, smart.morgen_abend AUS
 const EIN = process.argv.includes("--ein") || OHNE_LERNEN || OHNE_MORGEN || LERNEN;
 const LAUF = LOT2 ? (EIN ? "lot2-ein" : "lot2-aus") : LERNEN ? "lernen" : OHNE_LERNEN ? "ohne-lernen" : OHNE_MORGEN ? "ohne-morgen" : EIN ? "ein" : "aus";
 const FAKE = "https://bank.supabase.co";
@@ -231,7 +237,12 @@ const fremd = []; const konsole = []; const lernenRufe = [];
 async function sitzung(drole) {
   const konto = KONTEN.find((k) => k.drole === drole);
   const rest = new PgRest(db, nutzer);
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, serviceWorkers: "block" });
+  const MOBIL = !BREITE || BREITE < 800;
+  const ctx = await browser.newContext({ viewport: { width: BREITE || 390, height: MOBIL ? 844 : 900 }, deviceScaleFactor: MOBIL ? 2 : 1, isMobile: MOBIL, hasTouch: MOBIL, serviceWorkers: "block", colorScheme: DUNKEL ? "dark" : "light" });
+  if (DUNKEL) await ctx.addInitScript(() => {
+    const setz = () => { if (document.documentElement.getAttribute("data-theme") !== "dark") document.documentElement.setAttribute("data-theme", "dark"); };
+    setz(); new MutationObserver(setz).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  });
   const page = await ctx.newPage();
   page.on("console", (m) => { if (m.type() === "error") konsole.push(drole + ": " + m.text().slice(0, 200)); });
   page.on("pageerror", (e) => konsole.push(drole + ": pageerror: " + String(e).slice(0, 200)));
@@ -276,13 +287,13 @@ async function karte(page, name, sel, { bild = true } = {}) {
   const m = await page.evaluate(allgemeinMessen, sel);
   await page.keyboard.press("Tab");
   m.fokus = m.da ? await page.evaluate(fokusMessen, sel) : [];
-  if (BILDER && bild && m.da && EIN) { fs.mkdirSync(BILDER, { recursive: true }); await loc.screenshot({ path: path.join(BILDER, `${LAUF}-390-${name}.png`) }).catch(() => {}); }
+  if (BILDER && bild && m.da && EIN) { fs.mkdirSync(BILDER, { recursive: true }); await loc.screenshot({ path: path.join(BILDER, `${LAUF}-${BT}-${name}.png`) }).catch(() => {}); }
   return m;
 }
 
 const out = { ein: EIN, ohneLernen: OHNE_LERNEN, tag: TAG, tabelle, gelesenAus, readFrom: rf ? rf.v : null, lernenFunktionen,
   lauf: LAUF, morgenAbend: (typeof rfAlle.value === "string" ? JSON.parse(rfAlle.value) : rfAlle.value)["smart.morgen_abend"] || null,
-  schluessel: rfAlle ? Object.keys(SCHLUESSEL).filter((k) => (typeof rfAlle.value === "string" ? JSON.parse(rfAlle.value) : rfAlle.value)[k] === SCHLUESSEL[k]).length : 0, karten: {} };
+  schluessel: rfAlle ? Object.keys(SCHLUESSEL).filter((k) => (typeof rfAlle.value === "string" ? JSON.parse(rfAlle.value) : rfAlle.value)[k] === SCHLUESSEL[k]).length : 0, karten: {} }; out.breiteArg = BREITE; out.dunkel = DUNKEL; out.nurLage = NUR_LAGE;
 try {
   // ---------- chefin : Lage ----------
   const { ctx, page } = await sitzung("chefin");
@@ -407,8 +418,8 @@ try {
     await page.evaluate(() => document.activeElement && document.activeElement.blur && document.activeElement.blur());
     if (BILDER) {
       fs.mkdirSync(BILDER, { recursive: true });
-      await page.screenshot({ path: path.join(BILDER, `${LAUF}-390-seite.png`) }).catch(() => {});
-      if (await hz.count()) await hz.first().screenshot({ path: path.join(BILDER, `${LAUF}-390-heute-zuerst.png`) }).catch(() => {});
+      await page.screenshot({ path: path.join(BILDER, `${LAUF}-${BT}-seite.png`), fullPage: BT !== "390" }).catch(() => {});
+      if (await hz.count()) await hz.first().screenshot({ path: path.join(BILDER, `${LAUF}-${BT}-heute-zuerst.png`) }).catch(() => {});
     }
     out.ziele44Stil = await page.evaluate(() => !!document.querySelector("style#smart-ziele-44"));
     await da(page, '[data-anker="lage.relais"]:not(.stumm), [data-anker="lage.radar"]:not(.stumm)', 10000);
@@ -417,7 +428,11 @@ try {
       ["relais", '[data-anker="lage.relais"]'], ["radar", '[data-anker="lage.radar"]']]) out.karten[name] = await karte(page, name, sel);
     out.menueAuditmappe = await page.evaluate(() => !!document.querySelector('[data-anker="menue-eintrag-auditmappe"]'));
   }
-  if (OHNE_MORGEN) { await ctx.close(); throw "fertig"; }
+  if (NUR_LAGE) {
+    out.thema = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
+    out.breite = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, sicht: window.innerWidth }));
+  }
+  if (OHNE_MORGEN || NUR_LAGE) { await ctx.close(); throw "fertig"; }
   // ---------- chefin : Assistent ----------
   out.assistentNavigiert = await gehZu(page, "assistent");
   out.assistent = await da(page, '[data-anker="assistent.feld"]', 30000);
