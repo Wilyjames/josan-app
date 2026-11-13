@@ -190,6 +190,30 @@ describe("HOTFIX TANK · serveur : une Schicht = une demande vivante ; corriger 
     }, 120000);
   });
 
+  it("⑤ interrupteurs emboîtés : AVANT, anfragen est DÉJÀ le schalter kraftstoff:ma_nachtraeglich (T04) ; les 4 combinaisons", async () => {
+    const T04 = "kraftstoff:ma_nachtraeglich";
+    const lire = async (db) => (await db.query("select regel from public.app_state_ma_schreibregel where muster = 'state:fuelreq'")).rows[0].regel;
+    expect((await lire(ohne)).teile.anfragen, "état d'AVANT (staging, prod)").toMatchObject({ form: "schalter", schalter: T04 });
+    const r = await lire(mit);
+    expect(r.teile.anfragen).toMatchObject({ form: "schalter", schalter: SCHALTER, aus: { form: "schalter", schalter: T04 } });
+    expect(r.teile.anfragen.ein.regeln[0]).toMatchObject({ form: "schalter", schalter: T04 });
+    const montant = an("k-offen", (a) => { a.betragVorschlag = 11; });
+    //  [korrektur, T04, montant seul, correction élargie, 2e demande même Schicht]
+    for (const [k, t, mOk, kOk, nOk] of [
+      [null, null, "42501", "42501", "ok"],
+      [null, "ein", "ok", "42501", "ok"],
+      ["ein", null, "ok", "ok", "22023"],
+      ["ein", "ein", "ok", "ok", "22023"],
+    ]) {
+      await schalter(mit, k); await schalter(mit, t, T04);
+      const nom = `korrektur=${k} T04=${t}`;
+      await setzen(mit); expect(await ma(mit, montant), nom + " montant").toBe(mOk);
+      await setzen(mit); expect(await ma(mit, korrigieren("k-offen")), nom + " correction").toBe(kOk);
+      await setzen(mit); expect(await ma(mit, neu("k-neu", "s1")), nom + " 2e demande").toBe(nOk);
+    }
+    await schalter(mit, "ein"); await schalter(mit, null, T04); await setzen(mit);
+  }, 180000);
+
   it("④ demo:state:fuelreq : même garde (EIN : 2e demande même Schicht → 22023 ; AUS : passe)", async () => {
     const DEMO = "demo:state:fuelreq";
     await mit.query("insert into public.app_state (key, value, version, updated_at) values ($1, $2, 1, now()) on conflict (key) do update set value = excluded.value, version = public.app_state.version + 1", [DEMO, JSON.stringify(START())]);
