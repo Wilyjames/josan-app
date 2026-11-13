@@ -336,7 +336,7 @@ Légende : [x] = prêt à monter (node + nav rendus, 0 rouge neuf) · [~] = en c
 
 | # | lot | porteur | tête (ls-remote 15:55Z) | à blanc sur 3bba | état | manque |
 |---|---|---|---|---|---|---|
-| 1 | T03 v2 (432590) | M1.ba-18 | m1/ba-18-t03-v2-1113 @71c384c88f | chaîne | [~] | suite entière 7270 (8 parts, renfort a3-sql + chef-serveur-2) ; nav 515 (nav37) ; jetons kvEigen.js ACCORDÉ (M4 …mw44), backup.js APRÈS gf38 ; OUI s-lib37 final (…xn5w) ; banc-spielen 30→29 au gel (décision 15:22Z) |
+| 1 | T03 v2 (432590) | M1.ba-18 | m1/ba-18-t03-v2-1113 @71c384c88f | chaîne | [~] | suite entière 7270 (8 parts, renfort a3-sql + chef-serveur-2) — gp-07 795/795 (a3-sql), gp-04+05 1667/1667 (chef-serveur-2), 0 rouge, 0 sortie à 16:08Z ; nav 515 (nav37) ; jetons kvEigen.js ACCORDÉ (M4 …mw44), backup.js APRÈS gf38 ; OUI s-lib37 final (…xn5w) ; banc-spielen 30→29 au gel (décision 15:22Z) |
 | 2 | A2-ma-07 (mtFoto) | M1.a2-ma | m1/a2-ma-07-38-1113 @c17e36b6f5 | propre | [x] | — (node 1319, 2 rouges = 5e92 ; nav 3/3 …miav) |
 | 3 | a2-gestes : A2-gestes-03 (code + bancs unitaires + banc de mesure) | M2.s-noms37 | m2/a2-gestes-38-1113 @b13ac643dd (base 3bba) | — | [~] | DÉCISION (b) 16:05Z : pas de gestes monat-zu, pas de CONNUS, registre rueck comme au 37 (rejeu à id réels mesuré impossible …zhjf) ; 4 bis à rendre ; (a) instrument au 39 |
 | 4 | verw-c | M2.s-wagons37b | m2/verw-c-38-1113 @95fff9325c | CONFLIT repository.js | [~] | merge 3bba par le porteur + 4 bis + colonne 5e92 |
