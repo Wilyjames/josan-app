@@ -10,7 +10,7 @@
 //  Le lecteur est injectable (`setJosanSchalterLeser`) pour les bancs : un banc
 //  n'écrit jamais dans app_config, il pose un lecteur, mesure, et le rend.
 // ============================================================
-import { readFromKarte } from "../../data/backendFlag.js";
+import { readFromKarte } from "../../lib/schalterKarte.js";   // T40 B : lecteur pur, posé par backendFlag
 
 /** Les interrupteurs de la fenêtre F5 (une clé par étape JA). */
 export const JOSAN_SCHALTER = Object.freeze({
