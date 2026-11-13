@@ -1,0 +1,95 @@
+diff --git a/scripts/w4/rechte-saat.mjs b/scripts/w4/rechte-saat.mjs
+index a3255323a1..ac573ac806 100644
+--- a/scripts/w4/rechte-saat.mjs
++++ b/scripts/w4/rechte-saat.mjs
+@@ -40,7 +40,26 @@ export const w4StandardVon = (recht, standard) => {
+   if (!(n.weg || []).length) return ohne;
+   return [...ohne, ...n.weg.filter((d) => !ohne.includes(d))].sort((x, y) => W4_ORDNUNG.indexOf(x) - W4_ORDNUNG.indexOf(y));
+ };
+-const w4Stand = (e) => (STANDARD_NACH_W4[e.recht] ? { ...e, standard: w4StandardVon(e.recht, e.standard) } : e);
++/** 13.11.2026 · FAUTE-A2-droits-03 partie 2 (OUI M1 h9oz) : un droit de la W4 change de TEXTE (label, erklaerung) APRÈS elle.
++ *  Le bloc W4 reste byte-égal (il est rejoué avec le texte de la W4, ci-dessous) ; le texte neuf est porté par la migration
++ *  nommée, et `textNachW4Fehlt` reste rouge si elle ne nomme pas le droit. Même voie que STANDARD_NACH_W4. */
++export const TEXT_NACH_W4 = Object.freeze({
++  "sonder.verdienst_eigen": { label: "Eigenen Verdienst in € sehen (Mitarbeiter-App)",
++    erklaerung: "Der Mitarbeiter sieht in seiner App die Euro-Beträge seines eigenen Verdienstes.",
++    migration: "MIGRATION_A_NUMEROTER_m2_verdienst_eigen_ohne_wirkung.sql" },
++});
++const w4Text = (e) => (TEXT_NACH_W4[e.recht] ? { ...e, label: TEXT_NACH_W4[e.recht].label, erklaerung: TEXT_NACH_W4[e.recht].erklaerung } : e);
++const w4Stand = (e) => w4Text(STANDARD_NACH_W4[e.recht] ? { ...e, standard: w4StandardVon(e.recht, e.standard) } : e);
++/** Les textes d'après la W4 dont la migration manque, ne nomme pas le droit ou ne porte pas le texte du code. */
++export function textNachW4Fehlt(katalog = rechteKatalog()) {
++  return Object.entries(TEXT_NACH_W4).filter(([r, { migration }]) => {
++    const f = path.join(process.cwd(), "supabase", "migrations", migration);
++    const e = katalog.find((x) => x.recht === r);
++    if (!e || !fs.existsSync(f)) return true;
++    const sql = fs.readFileSync(f, "utf8");
++    return !sql.includes("'" + r + "'") || !sql.includes("'" + e.label.replace(/'/g, "''") + "'") || !sql.includes("'" + e.erklaerung.replace(/'/g, "''") + "'");
++  }).map(([r]) => r);
++}
+ /** Die Nachträge, deren Migration fehlt oder das Recht nicht nennt. */
+ export function standardNachW4Fehlt() {
+   return Object.entries(STANDARD_NACH_W4).filter(([r, { migration }]) => {
+diff --git a/src/lib/__tests__/a2-droits-03/verdienst-eigen-leer.test.js b/src/lib/__tests__/a2-droits-03/verdienst-eigen-leer.test.js
+index fa1939c0a9..830a15ab8f 100644
+--- a/src/lib/__tests__/a2-droits-03/verdienst-eigen-leer.test.js
++++ b/src/lib/__tests__/a2-droits-03/verdienst-eigen-leer.test.js
+@@ -1,7 +1,7 @@
+ // ============================================================
+ //  FAUTE-A2-droits-03 (13.11.2026, M2.a2-droits ; porté par M2.s-droits37, ordre M1)
+ //  `sonder.verdienst_eigen` (rechteKatalog.js) : un Haken sans lecteur.
+-//  ① le label et l'erklaerung ne bougent pas ici (saat W4 byte-égale ; migration à part) ;
++//  ① le label et l'erklaerung disent « ohne Wirkung » ; ⑥ ce texte est porté par SA migration (TEXT_NACH_W4) ;
+ //  ② AUS (défaut, aujourd'hui) : standard ["mitarbeiter"] — la saat 20261028030000,
+ //     parité Alt = Neu des bancs w4 inchangée ;
+ //  ③ AN (read_from["rechte:verdienst_eigen_leer"] = "an") : standard [] — la décision ②
+@@ -21,12 +21,19 @@ afterEach(() => _readFromFuerBank({}));
+ const ohne = (k) => k.filter((e) => e.recht !== R).map((e) => [e.recht, [...e.standard].sort().join(",")]);
+ 
+ describe("FAUTE-A2-droits-03 · sonder.verdienst_eigen", () => {
+-  it("① label et erklaerung inchangés (= saat W4 030000 byte-égale ; leur correction passe par une migration à part)", () => {
++  it("① label et erklaerung disent « ohne Wirkung » (sans interrupteur : texte seul, aucun droit)", () => {
+     const e = SONDERRECHTE.find((x) => x.recht === R);
+-    expect(e.label).toBe("Eigenen Verdienst in € sehen (Mitarbeiter-App)");
++    expect(e.label).toBe("Eigenen Verdienst in € sehen (Mitarbeiter-App) — ohne Wirkung");
++    expect(e.erklaerung).toMatch(/^Ohne Wirkung : kein Bildschirm liest dieses Recht\./);
+     _readFromFuerBank({ [VERDIENST_EIGEN_LEER_SCHALTER]: "an" });
+     expect(rechteKatalog().find((x) => x.recht === R).label).toBe(e.label);
+   });
++  it("⑥ le texte neuf est porté par SA migration (TEXT_NACH_W4) ; le bloc W4 garde le texte de 030000", async () => {
++    const { textNachW4Fehlt, TEXT_NACH_W4 } = await import("../../../../scripts/w4/rechte-saat.mjs");
++    expect(Object.keys(TEXT_NACH_W4)).toEqual([R]);
++    expect(TEXT_NACH_W4[R].label).toBe("Eigenen Verdienst in € sehen (Mitarbeiter-App)");
++    expect(textNachW4Fehlt()).toEqual([]);
++  });
+   it("② AUS (défaut) : standard [\"mitarbeiter\"], comme la saat 030000", () => {
+     _readFromFuerBank({});
+     expect(VERDIENST_EIGEN_LEER_SCHALTER).toBe("rechte:verdienst_eigen_leer");
+diff --git a/src/lib/rechteKatalog.js b/src/lib/rechteKatalog.js
+index 754e6fb81c..c9f18f1654 100644
+--- a/src/lib/rechteKatalog.js
++++ b/src/lib/rechteKatalog.js
+@@ -88,9 +88,9 @@ export const SONDERRECHTE = Object.freeze([
+   { recht: "sonder.verdienst_je_person", gruppe: "Lohn", label: "Verdienst € je Person sehen",
+     erklaerung: "Sieht Lohn- und Verdienstbeträge in Euro für einzelne Personen. Stunden je Person und Kosten je Baustelle bleiben für die anderen sichtbar.",
+     standard: LOHN_JE_PERSON },
+-  { recht: "sonder.verdienst_eigen", gruppe: "Lohn", label: "Eigenen Verdienst in € sehen (Mitarbeiter-App)",
+-    erklaerung: "Der Mitarbeiter sieht in seiner App die Euro-Beträge seines eigenen Verdienstes.",
+-    standard: ["mitarbeiter"] },   // FAUTE-A2-droits-03 (13.11.2026) : Haken mort (aucun lecteur) ; standard [] SEULEMENT sous l'interrupteur rechte:verdienst_eigen_leer (fin de fichier) ; label/erklaerung = saat W4 030000 byte-égale + table rechte_katalog → migration à part
++  { recht: "sonder.verdienst_eigen", gruppe: "Lohn", label: "Eigenen Verdienst in € sehen (Mitarbeiter-App) — ohne Wirkung",
++    erklaerung: "Ohne Wirkung : kein Bildschirm liest dieses Recht. Entscheidung des Inhabers (20261028030100 ②) : der Mitarbeiter sieht keine eigenen €-Beträge.",
++    standard: ["mitarbeiter"] },   // FAUTE-A2-droits-03 (13.11.2026) : Haken mort (aucun lecteur) ; standard [] SEULEMENT sous l'interrupteur rechte:verdienst_eigen_leer (fin de fichier) ; label/erklaerung : texte neuf porté par la migration nommée dans TEXT_NACH_W4 (scripts/w4/rechte-saat.mjs), bloc W4 byte-égal
+   { recht: "mitarbeiter.write", gruppe: "Personal & Kosten", label: "Mitarbeiter-Stammdaten pflegen",
+     erklaerung: "Legt Mitarbeiter-Fichen an und ändert sie (Name, Telefon, Adresse, Funktionen). Prüft der Server.",
+     standard: MITARBEITER_WRITE_SERVER },
+@@ -268,8 +268,8 @@ export function standardMatrix() {
+ // ============================================================
+ //  FAUTE-A2-droits-03 · 13.11.2026 (M2.a2-droits, porté par M2.s-droits37, ordre M1)
+ //  `sonder.verdienst_eigen` n'a AUCUN lecteur (aucun écran, aucune garde serveur) :
+-//  son Haken ne fait rien. Le label et l'erklaerung restent ceux de la saat W4 (030000, byte-égale ;
+-//  l'écran lit le label de la table rechte_katalog) : leur correction demande une migration (à part).
++//  son Haken ne fait rien. Le label et l'erklaerung le disent (partie 2, train 38) : texte neuf dans la table
++//  rechte_katalog par la migration de TEXT_NACH_W4 (scripts/w4/rechte-saat.mjs) ; bloc W4 de 030000 byte-égal.
+ //  Son STANDARD reste ["mitarbeiter"] (= la saat 20261028030000, parité Alt = Neu
+ //  des bancs w4) tant que l'interrupteur est AUS. AN (read_from
+ //  ["rechte:verdienst_eigen_leer"] = "an") : standard [] (= la décision ② de
