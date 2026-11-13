@@ -1,5 +1,5 @@
 # FICHE DE FENÊTRE : A.mig (jumelle M2.mig-a) — réécrite à CHAQUE battement ; la dernière version fait foi
-- Mise à jour : 13.11 04:08Z
+- Mise à jour : 13.11 04:03Z
 - Session : session_01CJuqpnR9bZaRQxEphSxbwS, compte M2, modèle claude-opus-5-5
 - Rôle : je relis les migrations, j'écris les sondes AVANT/APRÈS et les diags, je fixe l'ordre de pose (FILE-<train>) et j'attribue les numéros (travail/NUMEROS.md). Je ne pose JAMAIS de migration : seul le coordinateur en chef pose. Je ne lis pas la prod en SQL (c'est refusé ; c'est le coordinateur qui joue mes sondes).
 - Branche : a/mig-1111 @59f3cda9e263f5d3af815b3b42d55b0aec77c838 (vérifié par ls-remote). Aucun commit local non poussé : OUI.
