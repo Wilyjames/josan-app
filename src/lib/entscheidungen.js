@@ -92,7 +92,7 @@ import { DAYS } from "./dates.js";
 // read_from["entscheidungen:nur_recht"] = "an" (app_config) ; absent = AUS,
 // la file reste celle d'avant.
 import { rechtOderStandard } from "./rechteSpeicher.js";
-import { schalterAn } from "../data/backendFlag.js";
+import { schalterAn, readFromKarte } from "../data/backendFlag.js";   // SMART CH7 (12.11.) : readFromKarte pour les règles à interrupteur (fin de fichier)
 export const NUR_RECHT_SCHALTER = "entscheidungen:nur_recht";
 const nurRechtAn = () => { try { return schalterAn(NUR_RECHT_SCHALTER); } catch { return false; } };
 
@@ -192,7 +192,7 @@ export const BERICHT_ZIEL_JE_PROFIL = Object.freeze({
   // donner une vue de repli reviendrait à fabriquer une ancre, et un geste
   // qui ne mène nulle part est pire qu un geste absent. Le fait reste donc
   // hors de sa portée, nommé comme tel par le banc de son Écran, et l ouverture
-  // d un écran de lecture pour lui est une décision de Wilfrid.
+  // d un écran de lecture pour lui est une décision de Proprietaire.
 });
 
 /** 01.10.2026 · S2 — LA VORSCHAU D'UNE ÉCHÉANCE SE LIT À DEUX ENDROITS.
@@ -213,7 +213,7 @@ export const VORSCHAU_ZIEL_JE_PROFIL = Object.freeze({
   qm: "plan",
 });
 
-/** 01.10.2026 · QM3 (fenêtre 5, ordre de Wilfrid « corrige tt ») — LES SIX
+/** 01.10.2026 · QM3 (fenêtre 5, ordre de Proprietaire « corrige tt ») — LES SIX
  *  FAITS DU QUALITÄTSMANAGER QUI N ARRIVAIENT NULLE PART.
  *
  *  MESURE. Le §8 du concept donne au Qualitätsmanager six espaces. Deux
@@ -792,7 +792,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
   //  déjà l'absurdité à éviter — « le profil le plus chargé de faits serait le
   //  seul sans un seul fait à lui, son filtre Meine rendant zéro pour
   //  toujours » — et c'est exactement ce que la mesure a trouvé le jour où
-  //  Wilfrid a demandé si tout avait été appliqué : zéro règle portait son nom.
+  //  Proprietaire a demandé si tout avait été appliqué : zéro règle portait son nom.
   //  CES DEUX FAITS SONT SA MATIÈRE, mot pour mot : l'Aufgabe 5 du concept est
   //  « Maßnahmenverfolgung und Wirksamkeitsprüfung ». Vérifier qu'une
   //  correction a AGI est son travail, pas celui de qui l'a déclarée.
@@ -871,7 +871,7 @@ const impaktVon = (r) => (IMPAKT.includes(r.impakt) ? r.impakt : "termin");
 
 /** La règle par son code — index construit une fois. */
 const REGEL_INDEX = new Map(ENTSCHEIDUNG_REGELN.map((r) => [r.regel, r]));
-export const regelVon = (code) => REGEL_INDEX.get(String(code || "")) || null;
+export const regelVon = (code) => REGEL_INDEX.get(String(code || "")) || schalterRegelVon(code) || null;   // SMART CH7 : + les règles à interrupteur (fin de fichier)
 
 // ------------------------------------------------------------
 //  LES ANCRES DU REGISTRE (section 4A, règle 4 : « la file, les cloches et la
@@ -989,7 +989,7 @@ function objektLesen(x) {
     //  qui ne les écrit pas produit exactement l'entrée d'hier.
     // ------------------------------------------------------------
     stand: text(x.stand),
-    betroffen: Array.isArray(x.betroffen) ? x.betroffen.filter((b) => b != null) : null,
+    betroffen: Array.isArray(x.betroffen) ? x.betroffen.filter((b) => b != null) : null, ...(Array.isArray(x.fuer) ? { fuer: x.fuer.map(text).filter(Boolean) } : null),   // SMART CH7 : `fuer` seulement si la source le nomme
   };
 }
 
@@ -1227,7 +1227,7 @@ function eintrag(regel, { schluessel, o, n, nichtGemessen }) {
     // liste vide dirait « rien n'est touché ».
     stand: (objekt && objekt.stand) || null,
     betroffen: (objekt && objekt.betroffen) || null,
-    nichtGemessen: !!nichtGemessen,
+    nichtGemessen: !!nichtGemessen, ...(objekt && Array.isArray(objekt.fuer) ? { fuer: objekt.fuer } : null),   // SMART CH7
   };
 }
 
@@ -1244,7 +1244,7 @@ function roheFile(welt) {
   const w = welt && typeof welt === "object" ? welt : {};
   const out = [];
 
-  for (const r of ENTSCHEIDUNG_REGELN) {
+  for (const r of regelnMitSchalter()) {   // SMART CH7 : la table d'avant, + les règles dont l'interrupteur est « an »
     // La première source qui a répondu gagne : la forme NOMMÉE passe devant
     // le simple compte, parce qu'elle sait dire de quelle Schicht il s'agit.
     let gelesen = { art: "stumm" };
@@ -1255,7 +1255,7 @@ function roheFile(welt) {
     }
     const regelMitQuelle = { ...r, quellenGelesen: quelleName || r.quellen[0] };
 
-    if (gelesen.art === "stumm") {
+    if (gelesen.art === "stumm") { if (r.nurWennGefragt && r.quellen.every((q) => w[q] === undefined)) continue;   // SMART CH7 : source pas demandée ici → la règle se tait ; `null` → « nicht gemessen »
       out.push(eintrag(regelMitQuelle, {
         schluessel: SCHLUESSEL_GESAMT, o: null, n: null, nichtGemessen: true,
       }));
@@ -1366,7 +1366,7 @@ export function entscheidungenFuer(profil, welt, nurRechtEin = nurRechtAn()) {
       const ziel = zielFuer(e.regel, p);
       return ziel === e.ziel ? e : { ...e, ziel };
     })
-    .filter((e) => erreichbar.has(e.ziel) && regelDarf(regelVon(e.regel), p, nurRechtEin));
+    .filter((e) => erreichbar.has(e.ziel) && regelDarf(regelVon(e.regel), p, nurRechtEin) && (!Array.isArray(e.fuer) || e.fuer.includes(p)));   // SMART CH7 : un fait nommé `fuer` ne va qu'à ces profils
 }
 
 /** R3.4 · 28.10.2026 (perf boot) — ce profil lit-il au moins UNE de ces
@@ -1398,7 +1398,7 @@ export function zaehlerFuerMenue(profil, welt, { abStichtag = false } = {}) {
   const stumm = new Map();
   for (const e of liste) {
     if (e.nichtGemessen) { stumm.set(e.ziel, (stumm.get(e.ziel) || 0) + 1); continue; } if (abStichtag && vorStichtag(e.tag || e.frist)) continue;   // 04.11. (Inhaber, « commencer à zéro ») : ein Fall von vor dem 01.11. zählt in der Pastille nicht mehr — er bleibt im Modul sichtbar
-    // 01.10.2026 · Wortlaut 294 · Wilfrid : « les notifications sur les menus ne fonctionnent
+    // 01.10.2026 · Wortlaut 294 · Proprietaire : « les notifications sur les menus ne fonctionnent
     // plus ». LA PASTILLE COMPTE DES CAS, PAS DES LIGNES. Une source qui ne
     // rend qu'un compte (`bestaetigungOffen: 7`) fait UNE entrée qui porte
     // `anzahl: 7` ; compter les entrées écrivait « 1 » sur un menu qui avait
@@ -1524,3 +1524,63 @@ export const ENTSCHEIDUNG_AKTIONEN = Object.freeze({
   DELEGIERT: "entscheidung_delegiert",
   GESCHLOSSEN: "entscheidung_geschlossen",
 });
+
+// ------------------------------------------------------------
+//  SMART CH7 · 12.11.2026 — LES RÈGLES PORTÉES PAR UN INTERRUPTEUR.
+//  (docs/PLAN-SMART-1112.md CH7 ; code neuf EN FIN de fichier : les lignes
+//  au-dessus sont citées par numéro.)
+//  Hors de `ENTSCHEIDUNG_REGELN` : interrupteur AUS (aucune entrée), la file
+//  est celle d'avant, au bit près. `nurWennGefragt` : la source n'est livrée
+//  que par l'écran qui la lit (la Lage) ; ailleurs elle est `undefined` et la
+//  règle se tait au lieu d'écrire « nicht gemessen » partout.
+//  Interrupteur : read_from["smart.kette_kompass"] = "an" (docs/schalter/smart-kette-kompass.md).
+// ------------------------------------------------------------
+export const KETTE_KOMPASS_SCHALTER = "smart.kette_kompass";
+export const SCHALTER_REGELN = Object.freeze([
+  {
+    // « Chaque étape d'une Kette nourrit le Kompass de son responsable »
+    // (concept V5 §3 ligne 6). Producteur : `kettenSchritteWartend`
+    // (lib/ketten/ketteKompass.js) ; un fait par chaîne, au seul profil qui
+    // doit agir (`fuer`), fermé quand l'étape est faite.
+    regel: "kette_schritt_wartet", herkunft: "smart-ch7",
+    schalter: KETTE_KOMPASS_SCHALTER, nurWennGefragt: true,
+    quellen: ["ketteSchritteWartend"],
+    schwere: "orange", ic: "🔗", impakt: "termin", schicht: "plan",
+    ziel: "lage", besitzer: "einsatzleiter",
+    text: "Kette wartet auf dich",
+    abschluss: "Der Schritt ist erledigt und seine angekündigte Bedingung ist erfüllt: die Kette geht zum nächsten Schritt.",
+    ursache: "Ein Schritt dieser Kette ist an der Reihe und wartet auf dich.",
+    textJeStand: {
+      freigabe: {
+        text: "Kette wartet auf dein Ja",
+        ursache: "Der nächste Schritt dieser Kette wartet auf deine Zustimmung. Ohne Ja geht die Kette nicht weiter.",
+      },
+      antwort: {
+        text: "Kette wartet auf deine Antwort",
+        ursache: "Die Kette hat dir eine Aufgabe gestellt. Sie geht weiter, sobald deine Aufgabe erledigt ist.",
+      },
+    },
+  },
+]);
+
+/** Les règles actives : la table d'avant, plus celles dont l'interrupteur est
+ *  « an ». Interrupteur illisible = AUS. */
+function regelnMitSchalter() {
+  let karte = {};
+  try { karte = readFromKarte() || {}; } catch { karte = {}; }
+  const an = SCHALTER_REGELN.filter((r) => karte[r.schalter] === "an");
+  return an.length ? [...ENTSCHEIDUNG_REGELN, ...an] : ENTSCHEIDUNG_REGELN;
+}
+
+/** Une règle à interrupteur par son code (connue même AUS : rien ne la produit alors). */
+function schalterRegelVon(code) {
+  const c = String(code || "");
+  return SCHALTER_REGELN.find((r) => r.regel === c) || null;
+}
+
+/** Un interrupteur SMART lu sur la carte read_from : « an » seulement ; carte
+ *  illisible = AUS. Exporté pour lage.js (qui n'importe pas backendFlag.js
+ *  lui-même : la carte temps réel statique reste celle d'avant). */
+export function smartSchalterAn(name) {
+  try { return (readFromKarte() || {})[name] === "an"; } catch { return false; }
+}

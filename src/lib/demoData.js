@@ -39,7 +39,7 @@ import { planStatusSetzen } from "./nachweis.js";
 import { demoSchichtenDev } from "./demoSchichtenDev.js";
 import { wKey } from "../modules/bestaetigung/logic.js";
 
-import { seedPalette } from "../modules/ma-design/seedPalette.js";export function demoData(){return seedPalette(demoDataBasis());}function demoDataBasis(){   // 08.11 MA-DESIGN (A) : le monde « palette », DEV + ?dev=ma&welt=palette seulement
+import { seedPalette } from "../modules/ma-design/seedPalette.js"; import { demoSonstigeAntraege } from "../modules/antraege/demoSonstige.js";export function demoData(){const d=seedPalette(demoDataBasis());/* P067-6 (11.11.2026) : Tausch et Vorschuss vivent dans state:sonstige_antraege — la MÊME saat que seedeDemoSonstigeAntraege (navigateur), versée par le monde de banc (boot-bank/welt.mjs, une clé par demoStates) */if(d&&d.demoStates&&d.stammdaten)d.demoStates.sonstige_antraege=demoSonstigeAntraege(d.stammdaten.mitarbeiter||[],d.weeks[d.weeks.length>1?1:0]);return d;}function demoDataBasis(){   // 08.11 MA-DESIGN (A) : le monde « palette », DEV + ?dev=ma&welt=palette seulement
   const monday=(()=>{const t=today0();t.setDate(t.getDate()-((t.getDay()+6)%7));return t;})();
   const nm=new Date(monday);nm.setDate(monday.getDate()+7);
   // 02.10.2026 · clause 345 — LE JOUR DE LA SEMAINE PAR SON INDEX. Les statuts
@@ -237,8 +237,8 @@ import { seedPalette } from "../modules/ma-design/seedPalette.js";export functio
    antraege:[
     {id:"demo1",typ:"urlaub",art:"Urlaub",name:"Timon Neuber",status:"genehmigt",erstellt:iso2(heute),von:isoDay(doNext),bis:isoDay(doNext),detail:"Urlaub – Demo"},
     {id:"demo2",typ:"krank",name:"Milan Alder",status:"eingereicht",erstellt:iso2(heute),von:isoDay(heute),bis:isoDay(heute),detail:"Krank "+isoDay(heute),fileId:"au-demo-milan",fname:"AU_Milan_Alder.pdf"},
-    {id:"demo3",typ:"tausch",name:"Fabian Nack",status:"eingereicht",erstellt:iso2(heute),detail:"Tausch: Familientermin"},
-    {id:"demo4",typ:"vorschuss",name:"Bertil Bornemann",status:"genehmigt",erstellt:iso2(heute),betrag:300,detail:"Vorschuss"},
+    // P067-6 (11.11.2026) : demo3 (Tausch) et demo4 (Vorschuss) vivaient ICI, dans l'ancien magasin, en double du semis
+    // de state:sonstige_antraege (demoSonstige.js) — retirés : une seule file, un seul chiffre (Anträge, rail Team, écran).
     // 08.10.2026 · Wortlaut 484 : le Mitarbeiter de la démo (le premier compte) ouvrait son onglet
     // « Anträge » sur « Noch keine Anträge ». Il demande un jour de congé le vendredi de la semaine
     // prochaine, un jour sans Schicht : la demande attend la Disposition, sans conflit avec le plan.
@@ -273,7 +273,7 @@ import { seedPalette } from "../modules/ma-design/seedPalette.js";export functio
    hinweise:{"0_0":"Zufahrt über Tor 3 — Schlüssel beim Fahrdienstleiter."},
    conf:{[wKey(w1.tag,"Dorian Hellmann")]:iso2(heute)},   // P008-3 (A.l-zero, 11.11) : la clé que la porte lit (wKey = namensSchluessel, minuscules) — avant, la semaine confirmée de la démo comptait « Nicht bestätigt »
    dispoprofiles:{
-    "master@josan.local":{email:"master@josan.local",drole:"master",name:"Wilfrid"},
+    "master@josan.local":{email:"master@josan.local",drole:"master",name:"Proprietaire"},
     "annie@josan.app":{email:"annie@josan.app",drole:"chefin",name:"Annie",tel:"+49 151 2345678"},
     "thierry@josan.app":{email:"thierry@josan.app",drole:"einsatzleiter",name:"Thierry",tel:"+49 160 1122334"},
     "medard@josan.app":{email:"medard@josan.app",drole:"lohn",name:"Medard",tel:"+49 160 9988776"},
@@ -283,7 +283,7 @@ import { seedPalette } from "../modules/ma-design/seedPalette.js";export functio
     {id:"dm-demo1",from:"thierry@josan.app",fromName:"Thierry",to:["master@josan.local"],cc:["annie@josan.app"],text:"Kannst du den Wochenplan für KW28 gegenprüfen? Danke!",ts:iso2(heute),readBy:["thierry@josan.app"]},
     // 03.11.2026 · Dispo-Team : ein Gespräch zu zweit und eine Empfehlung (Demo).
     {id:"dm-demo2",from:"annie@josan.app",fromName:"Annie",to:["master@josan.local"],cc:[],text:"Guten Morgen! Die Abrechnung für Oktober ist durch — schaust du bitte noch auf die offenen Stunden?",ts:iso2(new Date(heute.getTime()-2700000)),readBy:["annie@josan.app","master@josan.local"]},
-    {id:"dm-demo3",from:"master@josan.local",fromName:"Wilfrid",to:["annie@josan.app"],cc:[],text:"Mache ich bis Mittag. Danke dir!",ts:iso2(new Date(heute.getTime()-2400000)),readBy:["master@josan.local","annie@josan.app"]},
+    {id:"dm-demo3",from:"master@josan.local",fromName:"Proprietaire",to:["annie@josan.app"],cc:[],text:"Mache ich bis Mittag. Danke dir!",ts:iso2(new Date(heute.getTime()-2400000)),readBy:["master@josan.local","annie@josan.app"]},
     {id:"dm-demo4",from:"annie@josan.app",fromName:"Annie",to:["master@josan.local"],cc:[],art:"empfehlung",titel:"Freitag doppelt besetzen",text:"Am Freitag fehlen zwei Fahrer für Kaiserslautern. Ich empfehle, Timon und Dorian dort einzuplanen.",bezug:{view:"plan",titel:"Einsatzplanung"},ts:iso2(new Date(heute.getTime()-600000)),readBy:["annie@josan.app"]}],
    // 03.11.2026 · Dispo-Team : drei Kolleginnen « verbunden » — NUR die Demo. Die
    // Präsenz hat keinen Schlüssel (Realtime-Kanal) : die Demo sät sie in den
@@ -298,7 +298,7 @@ import { seedPalette } from "../modules/ma-design/seedPalette.js";export functio
   };
   // ------------------------------------------------------------
   //  12.09.2026 — « LA DÉMO DOIT SIMULER UNE DOCUMENTATION COMPLÈTE DE CHAQUE
-  //  ABTEILUNG » (Wilfrid). Recensé ce jour-là : quinze livres sur seize se
+  //  ABTEILUNG » (Proprietaire). Recensé ce jour-là : quinze livres sur seize se
   //  remplissaient sur la démo ; le Bautagebuch de l'Einsatzleitung rendait
   //  ZÉRO chantier, quand les vues Bestätigungen et Durchführung en montraient
   //  treize sur les MÊMES données.

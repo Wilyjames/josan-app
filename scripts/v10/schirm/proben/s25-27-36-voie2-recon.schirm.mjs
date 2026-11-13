@@ -39,7 +39,7 @@ export const probe = {
     if (navStamm.ok) {
       await o.attendre(1500);
       const corps = await corpsLire(page);
-      const noms = ["Adem Kılıç", "Grzegorz Wójcik", "Ionuț Barbu", "Daniel Frei", "Yusuf Demir", "Elena Popa"];
+      const noms = ["Adem Kılıç", "Grzegorz Wójcik", "Ionuț Barbu", "Dorian Frei", "Yusuf Demir", "Elena Popa"];
       const presents = noms.filter((n) => corps.includes(n));
       o.mesure("recon_troupe_a2_presente", presents);
       o.mesure("recon_stammdaten_corps", corps.slice(0, 600));

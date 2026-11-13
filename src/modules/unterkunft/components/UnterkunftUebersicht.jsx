@@ -18,7 +18,7 @@ import { euro, prozent } from "../../../lib/format.js";
 import { C } from "../../../styles.js";
 // 05.09.2026 · S53 — `isoDay` borne la fenêtre du doublon à la fin du mois
 // affiché : la bannière voit ce qui est ÉCRIT, pas seulement ce qui est ce soir.
-import { monthKey, heuteIso as heute, isoDay } from "../../../lib/dates.js";
+import { monthKey, heuteIso as heute, isoDay } from "../../../lib/dates.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { UNTERKUNFT_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 import { notificationsRepository } from "../../notifications/repository.js"; import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js"; const UEBERSICHT_TOR = waechterTor();   // AUD-D12-006 (04.11.2026)
 import { unterkunftRepository,
   UNTERKUNFT_ZAHLUNG_EMPFAENGER, UNTERKUNFT_VERTRAG_EMPFAENGER,
@@ -72,7 +72,7 @@ const UK_KAP_TYPEN = ["unterkunft_kapazitaet_unzureichend"];
 const UK_NACHFASS_TYPEN = [UK_NACHFASS_TYP];
 
 // ============================================================
-//  04.09.2026 · RÈGLE (2) DE WILFRID — « toute tuile qui résume un objet
+//  04.09.2026 · RÈGLE (2) DE PROPRIETAIRE — « toute tuile qui résume un objet
 //  s'ouvre ». Audit C-10 : « Cinq alertes financières, zéro clic. »
 //
 //  Chaque `.drow` de cet écran NOMME une Unterkunft précise et un montant
@@ -89,7 +89,7 @@ const UK_NACHFASS_TYPEN = [UK_NACHFASS_TYP];
 // ============================================================
 //  04.09.2026 · FORMATAGE — LA LIGNE D'ALERTE EN TROIS COLONNES.
 //
-//  Wilfrid, 17 h 20 : « les dashboards doivent être mieux formatés, ainsi que
+//  Proprietaire, 17 h 20 : « les dashboards doivent être mieux formatés, ainsi que
 //  les textes ». Mesuré à l'écran : chaque proposition tenait sur UNE phrase
 //  de 150 à 200 caractères — « P-TEST51-TEILBELEGT: 1/4 · P-TEST49-Unterkunft:
 //  0/4 — 1 Mitarbeiter passen in P-TEST49-Unterkunft (spart 1000,00 €/Monat) »
@@ -823,9 +823,9 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
           `.empty` (bord tirete, icone, texte centre) dit « il n'y a rien
           ici » ; les mots ne changent pas. */}
       {!unterkuenfte.length &&
-        <div className="empty uk-empty" data-anker="unterkunft.uebersicht.leer">
+        <LeerOderFehlerSchalter quelle={UNTERKUNFT_KEY}><div className="empty uk-empty" data-anker="unterkunft.uebersicht.leer">
           <span className="empty-ic" aria-hidden="true">🏠</span>
-          {tt("Noch keine Unterkunft angelegt — im Reiter Unterkünfte beginnen.")}</div>}
+          {tt("Noch keine Unterkunft angelegt — im Reiter Unterkünfte beginnen.")}</div></LeerOderFehlerSchalter>}
     </>
   );
 }

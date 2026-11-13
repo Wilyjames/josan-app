@@ -1,7 +1,7 @@
 // ============================================================
 //  09.11.2026 · LN-OPTIMIERUNG — DIE SIEBEN VORSCHLÄGE AUS DEM REJEU DER 117 NACHWEISE 2026.
 //
-//  Coordinateur A (Branche a/lohn-optimierung-0911). Wilfrid hat am 09.11.2026 abends entschieden (« Die Schalter ») ;
+//  Coordinateur A (Branche a/lohn-optimierung-0911). Proprietaire hat am 09.11.2026 abends entschieden (« Die Schalter ») ;
 //  jede Regel steht hier hinter EINER benannten Konstante (der Vorschlag von A als Standard) — eine Konstante
 //  auf `false` (bzw. 0) = die heutige Rechnung, sonst nichts umzuschreiben.
 //
@@ -28,19 +28,19 @@
 //                                Schicht vom Vorabend nicht. (SZ bleibt anteilig am Sonntag.)
 //   ⑥ WERKSTUDENT_OHNE_ZULAGEN — Q6 : Werkstudent ohne Zuschläge und ohne VMA ; die Vertragsart
 //                                « werkstudent_80_mz » (Feld `mitZulagen`) schaltet sie wieder ein.
-//   ⑦ VMA_AUSSENDIENST_EUR     — Q7 : 8 € (Wilfrid ; `sd.vmaAussendienstEur`) je Tag mit Code 999, als Außendienst markiert
+//   ⑦ VMA_AUSSENDIENST_EUR     — Q7 : 8 € (Proprietaire ; `sd.vmaAussendienstEur`) je Tag mit Code 999, als Außendienst markiert
 //                                (`e.aussendienst === true` oder `sd.aussendienst[maId]` = Liste « YYYY-MM-DD »
 //                                bzw. « immer ») ; statt des Baustellen-VMA — nie doppelt, auch unter 8 h. 0 = aus.
 //
 //  Rein : weder Magazin noch Netz. Kein Import aus lib/lohn.js (lohn.js und vertrag.js lesen diese Datei).
 // ============================================================
 import { clean, parseHM, rund2 } from "./format.js";
-import { lnTag, lnAbgleichGilt, lnOptAb, LN_OPT_AB } from "./lnAbgleich.js";
+import { lnTag, lnAbgleichGilt, lnOptAb, LN_OPT_AB } from "./lnAbgleich.js"; import { schalterAn as fzSchalterAn } from "../data/backendFlag.js";   // T47 : lohn:feiertag_stundengenau, lu dans app_config au moment du calcul
 
 export const LN_OPTIMIERUNG_AB = LN_OPT_AB;
 
 // ---------- Die Schalter ----------
-//  09.11.2026 (abends) · ANTWORTEN WILFRIDS AUF DAS QCM : ① A + je Mitarbeiter einstellbar ; ② A ; ③ B (die Pause der
+//  09.11.2026 (abends) · ANTWORTEN PROPRIETAIRES AUF DAS QCM : ① A + je Mitarbeiter einstellbar ; ② A ; ③ B (die Pause der
 //  App bleibt — PAUSE_AUS_SCHICHTMODELL aus, der Code bleibt) ; ④ B (NZ 23–06 ohne Deckel — NZ_MAX_6H aus) ; ⑤ A ;
 //  ⑥ Werkstudent A ; ⑦ VMA Außendienst 8 € (nicht 25), global einstellbar (`sd.vmaAussendienstEur`).
 export const AZK_STANDARD_VORTRAGEN = true;
@@ -70,7 +70,7 @@ export function lnOptGilt(sd, feld, datum) {
 
 // ---------- ① AZK ----------
 export const AZK_MODI = Object.freeze(["vortragen", "auszahlen"]);
-/** Der AZK-Modus EINES Mitarbeiters (Wilfrid, 09.11.2026 : « réglable par Mitarbeiter, défaut vortragen ») :
+/** Der AZK-Modus EINES Mitarbeiters (Proprietaire, 09.11.2026 : « réglable par Mitarbeiter, défaut vortragen ») :
  *  `sd.azkModus[maId]` (der Schirm Lohn › AZK schreibt dort), sonst `ma.azkModus` ; "" = Standard. */
 export function azkModusVon(sd, ma) {
   const karte = sd && sd.azkModus && typeof sd.azkModus === "object" ? sd.azkModus : null;
@@ -184,7 +184,7 @@ export function zuschlagStundenOpt(sd, r, base, ctx, alt) {
     const roh = ctx.mitternacht ? (ctx.m - ctx.mNach) + Math.max(0, ctx.mNach - (+ctx.pauseMin || 0)) : ctx.m;
     return Math.max(0, Math.min(+ctx.net || 0, NZ_MAX_STUNDEN * 60, roh)) / 60;
   }
-  if (r.typ === "feiertag" && FZ_GANZE_SCHICHT && ctx.fensterLos && lnOptGilt(sd, "feiertagGanzeSchichtAb", base)) {
+  if (r.typ === "feiertag" && FZ_GANZE_SCHICHT && ctx.fensterLos && lnOptGilt(sd, "feiertagGanzeSchichtAb", base)) { if (feiertagStundengenau()) return alt;   // T47 (propriétaire, correction 12.11 12:21Z) : AN, le FZ = les heures faites pendant un jour réglé férié, coupées à minuit, la pause retirée SELON LES RÉGLAGES de l'app (`alt` de zuschlaegeFuer) ; AUS, ⑤ à l'identique
     return ctx.fey && ctx.startTag && ctx.fey.has(ctx.startTag) ? Math.max(0, +ctx.net || 0) / 60 : 0;
   }
   return alt;
@@ -260,7 +260,7 @@ export function vmaAussendienstSumme(zeilen, nurGezahlt = false) {
   return rund2(zeilen.reduce((s, z) => s + (z && z.vma && (!nurGezahlt || z.vmaZahlt) ? +z.vma : 0), 0));
 }
 
-// ---------- ⑦b Der Außendienst-Knopf (Wilfrid, Korrektur 09.11.2026) ----------
+// ---------- ⑦b Der Außendienst-Knopf (Proprietaire, Korrektur 09.11.2026) ----------
 //  « un BOUTON pour marquer un jour Außendienst » : der Knopf in der Tageszeile des Nachweises (Baustelle UND Büro)
 //  schreibt `sd.aussendienst[maId]` (Liste « YYYY-MM-DD »). AUSSENDIENST_MARKIERUNG = false : keine Markierung zählt
 //  mehr (der VMA Außendienst fällt weg, die Tage rechnen wie bisher).
@@ -305,3 +305,21 @@ export function vmaAussendienstBueroZeilen(zeilen, { sd, ma, erlaubt = () => tru
   }
   return n;
 }
+
+// ---------- T47 (12.11.2026, décision du propriétaire ; M1.ba-11) ----------
+//  « Une heure faite pendant un jour réglé férié est une heure FZ ; la Schicht est coupée à minuit. »
+//  AN : à la place de ⑤, le FZ = les heures faites pendant un jour de la liste réglée, coupées à minuit, la
+//  pause retirée comme l'app le prévoit (`alt` = le calcul de `zuschlaegeFuer`, lohn.js:697-704, 738) — correction
+//  du propriétaire du 12.11 12:21Z (elle remplace la ligne « pause non retirée » de 10:44Z). Le plancher de 8 h
+//  (chantier) et les exceptions du Lohnmanager existent déjà dans lohn/logic.js (`mindestJeTag`, `lohnSonderfall`,
+//  `LOHN_MANAGER_IST_VOR_BODEN`) : réutilisés, pas doublés. Même Stichtag que ⑤ (01.12.2026) : avant, rien ne change.
+//  AUS (défaut) : ⑤ d'aujourd'hui, à l'identique. Taux inchangés.
+//  Interrupteur : app_config read_from["lohn:feiertag_stundengenau"] === "an", lu À CHAQUE CALCUL ; absent,
+//  autre valeur, carte illisible : AUS. Fiche : docs/schalter/lohn-feiertag-stundengenau.md.
+export const FEIERTAG_STUNDENGENAU_SCHALTER = "lohn:feiertag_stundengenau";
+var FEIERTAG_STUNDENGENAU;   // undefined = la carte app_config ; true/false = forcé par un banc
+export function feiertagStundengenau() {
+  if (FEIERTAG_STUNDENGENAU !== undefined) return FEIERTAG_STUNDENGENAU;
+  try { return fzSchalterAn(FEIERTAG_STUNDENGENAU_SCHALTER) === true; } catch { return false; }
+}
+export function feiertagStundengenauSetzen(an) { FEIERTAG_STUNDENGENAU = an == null ? undefined : !!an; }

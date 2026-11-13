@@ -37,7 +37,7 @@
 //  dire « pas lu », jamais « vide », et aucun `x || {}` ne couvre un manque.
 // ============================================================
 import { entscheidungen } from "../../lib/entscheidungen.js";
-import { ansichtenVon, darfSchreiben } from "../../lib/roles.js";
+import { ansichtenVon, darfSchreiben } from "../../lib/roles.js"; import { lnOrdreEntscheidAn, LN_ENTSCHEID_GESTEN } from "./lnOrdre.js";   /* LN-ORDRE W6 (12.11, D1) */
 import {
   postfachQuellen, AKTION, AKTION_TABELLE, ERWARTUNG_STAND, NICHT_GEMESSEN,
   KONTROLLE_ANGENOMMEN, KONTROLLE_OFFEN, HERKUNFT_DOKUMENT, HERKUNFT_KLASSISCH,
@@ -365,12 +365,13 @@ export const GESTEN = Object.freeze([
  *  encore sous le même domaine que le dépôt (§11 : « Le droit générique de
  *  déposer un fichier n'accorde pas automatiquement le droit d'accepter un
  *  LN »). L'écran ne simule pas un contrôle que la porte ne fait pas : il le
- *  dit, et la séparation est un arbitrage de Wilfrid (§15, délégations). */
+ *  dit, et la séparation est un arbitrage de Proprietaire (§15, délégations). */
 const NICHT_GETRENNT = new Set(["annehmen", "archivieren"]);
 
 export const RECHT_TEXT = Object.freeze({
   sehen: "Dieses Profil sieht weder die Leistungsnachweise noch das Baustellen-Postfach.",
   schreiben: "Ordnen darf nur, wer die Dokumente dieses Postfachs schreiben darf.",
+  entscheiden: "Annehmen, Korrektur und Archiv entscheidet nur, wer die Leistungsnachweise schreiben darf (LN-Management).",   // LN-ORDRE W6 (AN)
 });
 
 /**
@@ -384,18 +385,20 @@ export function postfachRechte(drole, schreibRechte = null) {
   const ansichten = ansichtenVon(p);
   const sieht = ansichten.includes("ln") || ansichten.includes("postfach");
   const schreibt = darfSchreiben(POSTFACH_BEREICH, p, schreibRechte);
+  const nurLn = lnOrdreEntscheidAn(); const lnDarf = nurLn ? darfSchreiben("ln", p, schreibRechte) : true;   // LN-ORDRE W6 : sous AN, la décision demande AUSSI le droit `ln`
   const out = {};
   for (const g of GESTEN) {
     if (g === "sehen") {
       out[g] = { darf: sieht, bereich: null, grund: sieht ? null : RECHT_TEXT.sehen, getrennt: true };
       continue;
     }
-    const darf = sieht && schreibt;
+    const entscheid = nurLn && LN_ENTSCHEID_GESTEN.includes(g);
+    const darf = sieht && schreibt && (!entscheid || lnDarf);
     out[g] = {
       darf, bereich: POSTFACH_BEREICH,
       // Le motif le plus PRÉCIS pour un geste d'écriture : le droit d'écrire
       // d'abord (c'est lui que la porte jugera), la vue ensuite.
-      grund: darf ? null : (!schreibt ? RECHT_TEXT.schreiben : RECHT_TEXT.sehen),
+      grund: darf ? null : (!schreibt ? RECHT_TEXT.schreiben : (entscheid && !lnDarf && sieht ? RECHT_TEXT.entscheiden : RECHT_TEXT.sehen)),
       getrennt: !NICHT_GETRENNT.has(g),
     };
   }

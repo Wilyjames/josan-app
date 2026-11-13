@@ -20,11 +20,12 @@ export const KONTEN = Object.fromEntries([
 ]);
 export const DF_DIR = process.env.AUDIT_DF_DIR || "";
 
-export async function weltAufbauen() {
+// ohne : noms de migrations du tree à NE PAS jouer (banc « rouge sans le correctif » ; vide = toutes).
+export async function weltAufbauen({ ohne = [] } = {}) {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
   const extra = DF_DIR ? fs.readdirSync(DF_DIR).filter((f) => f.endsWith(".sql")) : [];
-  const alle = migrationsListe().map((f) => [f, path.join(MIG, f)]);
+  const alle = migrationsListe().filter((f) => !ohne.includes(f)).map((f) => [f, path.join(MIG, f)]);
   for (const f of extra.sort()) {
     const i = alle.findIndex(([g]) => g > f);
     alle.splice(i < 0 ? alle.length : i, 0, [f, path.join(DF_DIR, f)]);

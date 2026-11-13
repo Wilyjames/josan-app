@@ -1,4 +1,4 @@
-// KOMM-DESIGN 08.11.2026 — PORTE de l'écran Team (exigée par A / Wilfrid) : l'app, nourrie en dev avec
+// KOMM-DESIGN 08.11.2026 — PORTE de l'écran Team (exigée par A / Proprietaire) : l'app, nourrie en dev avec
 // EXACTEMENT les données de démo de team-app.html (?dev=dispo&welt=komm), doit rendre la maquette à
 // moins de 1 % de pixels différents, à 1440×900 et à 390×844.
 //
@@ -9,7 +9,8 @@
 // Sorties : <sortie>/porte-<w>.png (maquette | app | différences en rouge), et le pourcentage.
 // Usage : node scripts/maquette/team-porte.mjs <maquettes/kommunikation> <sortie> [--seuil 32]
 // Code 0 = les deux tailles sous 1 %.
-import { chromium } from "playwright";
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
+import { chromium } from "../lib/playwright-garde.mjs";
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -21,8 +22,8 @@ const [dossier, sortie] = process.argv.slice(2);
 const SEUIL = Number((process.argv.find((a, i, l) => l[i - 1] === "--seuil")) || 32);
 if (!dossier || !sortie) { console.error("usage : team-porte.mjs <maquettes/kommunikation> <sortie>"); process.exit(2); }
 fs.mkdirSync(sortie, { recursive: true });
-const PORT = 5198, BASE = `http://127.0.0.1:${PORT}`;
-const vite = spawn("npx", ["vite", "--port", String(PORT), "--host", "127.0.0.1", "--strictPort"], { cwd: ROOT, stdio: "ignore" });
+const PORT = 5198, BASE = process.env.SONDE_BASIS || `http://127.0.0.1:${PORT}`;   // sondes-garde : le serveur vient du lanceur
+const vite = process.env.SONDE_BASIS ? { kill() {} } : spawn("npx", ["vite", "--port", String(PORT), "--host", "127.0.0.1", "--strictPort"], { cwd: ROOT, stdio: "ignore" });   // sondes-garde : pas de vite enfant sous le lanceur
 for (let i = 0; i < 120; i++) { try { if ((await fetch(BASE + "/")).ok) break; } catch { /* pas encore */ } await new Promise((r) => setTimeout(r, 500)); }
 
 const lire = (buf) => PNG.sync.read(buf);

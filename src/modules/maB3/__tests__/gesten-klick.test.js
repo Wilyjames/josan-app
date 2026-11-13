@@ -17,7 +17,7 @@ const GESTEN = {
   // FIX-TANK 08.11 : les trois issues d'une Übergabe (data-v …|all, …|teil, …|ab) ouvrent chacune SA feuille palette en un clic.
   mtUeb: [MAT, (z) => { const v = (/data-v=\{b\.id \+ "\|(all|teil|ab)"\}/.exec(z) || [])[1]; const art = { all: "voll", teil: "teil", ab: "ab" }[v] || "∅";
     return new RegExp('onClick=\\{\\(\\) => setBlatt\\(\\{ art: "' + art + '", id: b\\.id \\}\\)\\}'); }],
-  mtFoto: [MAT, /onClick=\{\(\) => \{.*setFotoGesehen.*setAlt\(\{ id: null \}\); \}\}>/],
+  mtFoto: [MAT, /onClick=\{\(\) => (\{ if \(b\.fotoId\) )?setBlatt\(\{ art: "foto", id: b\.id \}\)/],   // AUDIT2-1113 A2-ma-07 (OUI M1 08:09Z) : la feuille photo (MaterialBlattFoto) ; avant : setFotoGesehen + setAlt({ id: null }), l'ancien écran sans photo, qui débloquait quand même
   tkNew: [TANK, /onClick=\{\(\) => setAnsicht\("neu"\)\}/],
   tkKonto: [TANK, /onClick=\{\(\) => setBlatt\(\{ art: "konto" \}\)\}/],
   tkBeleg: [TANK, /onClick=\{\(e\) => \{ e\.stopPropagation\(\); beleg\(a\.id\); \}\}/],

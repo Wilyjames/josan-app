@@ -20,7 +20,7 @@ import { maByName, rateFor } from "./lohn.js";
 import { weekEinsaetze, geplanteSchicht } from "./woche.js";
 import { istAbgeleiteteSid } from "./schichtId.js";
 import { naehe, NAEHE_BONUS } from "./geo.js";
-import { funktionsCode } from "./funktionen.js"; import { scheinTitelPasst } from "./pflichten/scheinTitel.js"; import { voraussetzungsFunktionen, dokumentPruefung } from "../modules/verwaltung/logic.js";
+import { funktionsCode } from "./funktionen.js"; import { voraussetzungAuchVon } from "../modules/verwaltung/sipo425.js"; import { scheinTitelPasst } from "./pflichten/scheinTitel.js"; import { voraussetzungsFunktionen, dokumentPruefung } from "../modules/verwaltung/logic.js";
 // U0.2 : LA porte de la couche A. L'assistant ne rejuge rien — il demande.
 import { darfEingeplantWerden, expiredCerts, notenBeitrag, planungsDistanz, MATRIX_ART } from "../modules/einsatzsteuerung/logic.js"; import { baustellenPersonal } from "./einsatzbereich.js";   // EXT-15
 
@@ -273,7 +273,7 @@ export const FUNKTION_SCHEIN = {
  *  `qualifikationFuer`, dit par la forme et non par un mot.
  *  @returns {{noetig:string[], meine:object[], passt:object[]}|null} */
 export function scheineFuer(qualis, name, funktion, maId = "") {
-  const noetig = FUNKTION_SCHEIN[funktionsCode(funktion)];
+  const auch = voraussetzungAuchVon(funktion); const noetig = auch ? [...(FUNKTION_SCHEIN[funktionsCode(funktion)] || []), ...FUNKTION_SCHEIN[auch]] : FUNKTION_SCHEIN[funktionsCode(funktion)];   // Sipo⇒425 (12.11, interrupteur funktion.sipo_425) : les Scheine du Sipo valent pour le 425, jamais l'inverse
   if (!noetig || !noetig.length) return null;
   const id = slug(name), mid = String(maId || "");
   // `mid` VIDE ne matche rien : sinon un certificat sans identifiant serait
@@ -284,7 +284,7 @@ export function scheineFuer(qualis, name, funktion, maId = "") {
   // `passt` ne veulent rien dire tant que `gelesen` est faux.
   if (!Array.isArray(qualis)) return { noetig, meine: [], passt: [], gelesen: false };
   const meine = qualis.filter((q) => q && ((mid && q.maId === mid) || q.maId === id));
-  const passt = meine.filter((q) => noetig.some((n) => scheinTitelPasst(q.name, n))   /* 11.11.2026 (candidate 1) : par MOT, plus par sous-chaîne (« LF » dans « HELFER ») */ || (Array.isArray(q.fuerFunktionen) && q.fuerFunktionen.includes(funktionsCode(funktion))));   // 27.10.2026 : un document de « Dokumente & Scheine » (qualisMitDokumenten) dit lui-même ses fonctions
+  const passt = meine.filter((q) => noetig.some((n) => scheinTitelPasst(q.name, n))   /* 11.11.2026 (candidate 1) : par MOT, plus par sous-chaîne (« LF » dans « HELFER ») */ || (Array.isArray(q.fuerFunktionen) && (q.fuerFunktionen.includes(funktionsCode(funktion)) || (auch && q.fuerFunktionen.includes(auch)))));   // 27.10.2026 : un document de « Dokumente & Scheine » (qualisMitDokumenten) dit lui-même ses fonctions
   return { noetig, meine, passt, gelesen: true };
 }
 
@@ -578,9 +578,36 @@ function rangliste(frei, ctx, { datum, tag, funktion, adresse, alleZeigen, gewic
   return mit.concat(ohne);
 }
 
-export function freieKandidaten(week, tag, ctx = {}, { funktion = null, adresse = null, alleZeigen = false, gewichte = null } = {}) {
+export function freieKandidaten(week, tag, ctx = {}, { funktion = null, adresse = null, alleZeigen = false, gewichte = null, ziel = null } = {}) {
   const lage = tuerLage(week, tag, ctx, { funktion });
-  return rangliste(lage.frei, ctx, { datum: lage.datum, tag, funktion, adresse, alleZeigen, gewichte });
+  return arbzgHintanstellen(rangliste(lage.frei, ctx, { datum: lage.datum, tag, funktion, adresse, alleZeigen, gewichte }), week, tag, ctx, ziel).liste;
+}
+
+// ------------------------------------------------------------
+//  FAUTE-A2-plan-05 (audit 13.11) — CE QUE LA PORTE ArbZG REFUSERAIT NE PASSE PLUS
+//  EN TÊTE. Le score ne lit que les avertissements DÉJÀ posés (`az`) : le repos que
+//  la Schicht proposée créerait n'existe pas encore, et l'assistant classait n° 1
+//  quelqu'un que la porte de T37 refuse (la faute JOSAN-P1-022, pour l'ArbZG).
+//  Avec `ziel: { bi }` (le Kasten visé), chaque candidat est posé à l'essai sur une
+//  ligne neuve de ce Kasten et jugé par `arbzgZelle` — le MÊME juge que l'écran et
+//  la porte. Refusé → il passe derrière les autres (personne ne disparaît, n°409),
+//  et `arbzgNachgereiht` le nomme. Clés AUS (`josan.arbzg_tor`, `planung:arbzg_streng`)
+//  ou sans `ziel` : la liste d'aujourd'hui, au rang près.
+// ------------------------------------------------------------
+function arbzgHintanstellen(liste, week, tag, ctx, ziel) {
+  const bi = ziel && Number.isInteger(ziel.bi) ? ziel.bi : null;
+  const block = bi != null && week && week.blocks ? week.blocks[bi] : null;
+  if (!block || !Array.isArray(liste) || !liste.length) return { liste, nach: [] };
+  const zeile = { perDay: Array.from({ length: 7 }, () => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) };
+  const pers = [...(block.pers || []), zeile];
+  const probe = { ...week, blocks: week.blocks.map((b, i) => (i === bi ? { ...b, pers } : b)) };
+  const vorne = [], nach = [];
+  for (const n of liste) {
+    const z = arbzgZelle({ week: probe, bi, pi: pers.length - 1, d: tag, feld: "gemeldet", wert: n,
+      drole: null, recht: () => false, schalter: (ctx && ctx.arbzgSchalter) || null, wochen: (ctx && ctx.weeks) || null });
+    (z && z.erlaubt === false ? nach : vorne).push(n);
+  }
+  return { liste: nach.length ? vorne.concat(nach) : liste, nach };
 }
 
 /** Ce que l'assistant doit DIRE au planificateur, en plus de la liste : combien
@@ -588,7 +615,7 @@ export function freieKandidaten(week, tag, ctx = {}, { funktion = null, adresse 
  *  est un filtre dangereux — et depuis le n°409, un RECUL silencieux l'est
  *  tout autant : personne ne sort de la liste, donc l'écran doit dire pourquoi
  *  un nom se trouve derrière les autres. */
-export function kandidatenBefund(week, tag, ctx = {}, { funktion = null, adresse = null, gewichte = null } = {}) {
+export function kandidatenBefund(week, tag, ctx = {}, { funktion = null, adresse = null, gewichte = null, ziel = null } = {}) {
   // UNE seule interrogation de la porte pour les deux classements. Avant, les
   // deux appels à `freieKandidaten` la refaisaient chacun pour les mêmes 69
   // personnes — et surtout, aucun des deux ne rapportait ce qu'elle avait dit.
@@ -599,7 +626,8 @@ export function kandidatenBefund(week, tag, ctx = {}, { funktion = null, adresse
   // uniquement pour mesurer ce que le filtre avait retiré ; il ne retire plus
   // rien, il reclasse. Le second appel était donc devenu un calcul complet
   // pour une différence toujours nulle.
-  const kandidaten = rangliste(lage.frei, ctx, { datum, tag, funktion, adresse, alleZeigen: false, gewichte });
+  const arbzgR = arbzgHintanstellen(rangliste(lage.frei, ctx, { datum, tag, funktion, adresse, alleZeigen: false, gewichte }), week, tag, ctx, ziel);   // FAUTE-A2-plan-05
+  const kandidaten = arbzgR.liste;
   const { qualis = null, sd = {} } = ctx;
   const stand = (n) => qualifikationFuer(qualis, n, funktion, datum,
     (maByName(sd, n) || {}).id);
@@ -740,3 +768,4 @@ export function naeheStufe(ctx, start, adresse) {
   }
   return naehe(start, adresse).stufe;
 }
+import { arbzgZelle } from "../modules/assistent/arbzgZelle.js";   // FAUTE-A2-plan-05 : le même juge que l'écran et la porte (import en bas : les lignes du haut ne bougent pas)

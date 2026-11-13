@@ -3,11 +3,11 @@
  "basis": "de20c45fb",
  "auftrag": "#36 6494173344",
  "zaehler": {
-  "tor": 55,
+  "tor": 57,
   "admin_fest": 16,
   "empfaenger": 64,
   "kein_recht": 25,
-  "standardliste": 31,
+  "standardliste": 32,
   "zuordnung": 22
  },
  "stellen": [
@@ -133,9 +133,9 @@
    "notiz": "dito (Auswahlliste der Rollen)"
   },
   {
-   "sig": "src/legacy/App.jsx#vergleich#b.rolle!==\"master\"#1",
+   "sig": "src/modules/stammdaten/StammdatenSchirm.jsx#vergleich#b.rolle!==\"master\"#1",
    "art": "vergleich",
-   "ort": "src/legacy/App.jsx:18470",
+   "ort": "src/modules/stammdaten/StammdatenSchirm.jsx:277",
    "rollen": [
     "master"
    ],
@@ -144,9 +144,9 @@
    "notiz": "Glocke « Recht geändert » nicht an master/chefin"
   },
   {
-   "sig": "src/legacy/App.jsx#vergleich#b.rolle!==\"chefin\"#1",
+   "sig": "src/modules/stammdaten/StammdatenSchirm.jsx#vergleich#b.rolle!==\"chefin\"#1",
    "art": "vergleich",
-   "ort": "src/legacy/App.jsx:18470",
+   "ort": "src/modules/stammdaten/StammdatenSchirm.jsx:277",
    "rollen": [
     "chefin"
    ],
@@ -1464,9 +1464,9 @@
    "notiz": "Rückfall an rechtOderStandard/hatRecht/standard:"
   },
   {
-   "sig": "src/legacy/App.jsx#verwendung#NUR_SUIVI_ROLLEN.includes(drole)#1",
+   "sig": "src/modules/stammdaten/StammdatenSchirm.jsx#verwendung#NUR_SUIVI_ROLLEN.includes(drole)#1",
    "art": "verwendung",
-   "ort": "src/legacy/App.jsx:18983",
+   "ort": "src/modules/stammdaten/StammdatenSchirm.jsx:790",
    "rollen": [],
    "einordnung": "tor",
    "recht": "bestehend: lohn.select ∧ ¬bestehend: lohn.write",
@@ -2214,7 +2214,7 @@
    ],
    "einordnung": "kein_recht",
    "recht": "—",
-   "notiz": "R8 (06.11.2026) : liste des comptes COMMUNS master/chefin que l’outil d’archivage des comptes test n’archive jamais (geste de Wilfrid) — un filtre de données, pas une Berechtigung"
+   "notiz": "R8 (06.11.2026) : liste des comptes COMMUNS master/chefin que l’outil d’archivage des comptes test n’archive jamais (geste de Proprietaire) — un filtre de données, pas une Berechtigung"
   },
   {
    "sig": "src/lib/reparatur/r8Testkonten.js#verwendung#GEMEINSAME_ROLLEN.includes(p.drole)#1",
@@ -2223,7 +2223,7 @@
    "rollen": [],
    "einordnung": "kein_recht",
    "recht": "—",
-   "notiz": "R8 (06.11.2026) : liste des comptes COMMUNS master/chefin que l’outil d’archivage des comptes test n’archive jamais (geste de Wilfrid) — un filtre de données, pas une Berechtigung"
+   "notiz": "R8 (06.11.2026) : liste des comptes COMMUNS master/chefin que l’outil d’archivage des comptes test n’archive jamais (geste de Proprietaire) — un filtre de données, pas une Berechtigung"
   },
   {
    "sig": "src/lib/reparatur/r8Testkonten.js#verwendung#GEMEINSAME_ROLLEN.includes(r)#1",
@@ -2232,7 +2232,7 @@
    "rollen": [],
    "einordnung": "kein_recht",
    "recht": "—",
-   "notiz": "R8 (06.11.2026) : liste des comptes COMMUNS master/chefin que l’outil d’archivage des comptes test n’archive jamais (geste de Wilfrid) — un filtre de données, pas une Berechtigung"
+   "notiz": "R8 (06.11.2026) : liste des comptes COMMUNS master/chefin que l’outil d’archivage des comptes test n’archive jamais (geste de Proprietaire) — un filtre de données, pas une Berechtigung"
   },
   {
    "sig": "src/modules/koordination/logic.js#konstante#NUR_VORSCHLAG_ROLLEN = [\"qm\"]#1",
@@ -2288,7 +2288,7 @@
    ],
    "einordnung": "tor",
    "recht": "bestehend: Wortlaut 82/149 (GF und Teamleiter weisen zu) + 135 (der Administrator hat Zugang zu allem)",
-   "notiz": "Wortlaut 82/149 : « le chef (Geschäftsführer) ou Teamleiter peuvent donner … ou assigner des tâches à tous les profils » ; Wortlaut 135 : « le profil administrateur a accès à tout » (d où master). La précision de l Inhaber du 06.11.2026 (GF, Teamleiter, Admin seulement) n est encore qu un commentaire (logic.js:51) : à inscrire au registre du Wortlaut (réserve r1, C.aud-gf l78s). Rollengrenze aus dem Wortlaut, bewusst nicht über role_permissions umschaltbar (même règle que NUR_VORSCHLAG_ROLLEN, Wortlaut 287). « Empfehlung → als Aufgabe übernehmen » reste ouvert à tous (le destinataire la prend pour lui). Remarque : jugé dans l'écran et le dépôt ; aucune garde serveur dédiée au type « aufgabe » dans state:dispomsgs (à décider si Wilfrid veut la rendre réglable : alors (a) un droit sonder.aufgabe_geben, numéro de migration à demander)."
+   "notiz": "Wortlaut 82/149 : « le chef (Geschäftsführer) ou Teamleiter peuvent donner … ou assigner des tâches à tous les profils » ; Wortlaut 135 : « le profil administrateur a accès à tout » (d où master). La précision de l Inhaber du 06.11.2026 (GF, Teamleiter, Admin seulement) n est encore qu un commentaire (logic.js:51) : à inscrire au registre du Wortlaut (réserve r1, C.aud-gf l78s). Rollengrenze aus dem Wortlaut, bewusst nicht über role_permissions umschaltbar (même règle que NUR_VORSCHLAG_ROLLEN, Wortlaut 287). « Empfehlung → als Aufgabe übernehmen » reste ouvert à tous (le destinataire la prend pour lui). Remarque : jugé dans l'écran et le dépôt ; aucune garde serveur dédiée au type « aufgabe » dans state:dispomsgs (à décider si Proprietaire veut la rendre réglable : alors (a) un droit sonder.aufgabe_geben, numéro de migration à demander)."
   },
   {
    "sig": "src/modules/todo/teamAufgabe.js#konstante#TEAM_ABTEILUNGEN = [\"einsatzleiter\", \"lohn\", \"kraftstoff\", \"material\", \"fuhrpark\", \"verwaltung\", \"lnb\", \"unterkunft\"]#1",
@@ -2331,7 +2331,7 @@
    "rollen": [],
    "einordnung": "tor",
    "recht": "bestehend: Wortlaut 82/149 (GF und Teamleiter weisen zu) + 135 (der Administrator hat Zugang zu allem)",
-   "notiz": "Wortlaut 82/149 : « le chef (Geschäftsführer) ou Teamleiter peuvent donner … ou assigner des tâches à tous les profils » ; Wortlaut 135 : « le profil administrateur a accès à tout » (d où master). La précision de l Inhaber du 06.11.2026 (GF, Teamleiter, Admin seulement) n est encore qu un commentaire (logic.js:51) : à inscrire au registre du Wortlaut (réserve r1, C.aud-gf l78s). Rollengrenze aus dem Wortlaut, bewusst nicht über role_permissions umschaltbar (même règle que NUR_VORSCHLAG_ROLLEN, Wortlaut 287). « Empfehlung → als Aufgabe übernehmen » reste ouvert à tous (le destinataire la prend pour lui). Remarque : jugé dans l'écran et le dépôt ; aucune garde serveur dédiée au type « aufgabe » dans state:dispomsgs (à décider si Wilfrid veut la rendre réglable : alors (a) un droit sonder.aufgabe_geben, numéro de migration à demander)."
+   "notiz": "Wortlaut 82/149 : « le chef (Geschäftsführer) ou Teamleiter peuvent donner … ou assigner des tâches à tous les profils » ; Wortlaut 135 : « le profil administrateur a accès à tout » (d où master). La précision de l Inhaber du 06.11.2026 (GF, Teamleiter, Admin seulement) n est encore qu un commentaire (logic.js:51) : à inscrire au registre du Wortlaut (réserve r1, C.aud-gf l78s). Rollengrenze aus dem Wortlaut, bewusst nicht über role_permissions umschaltbar (même règle que NUR_VORSCHLAG_ROLLEN, Wortlaut 287). « Empfehlung → als Aufgabe übernehmen » reste ouvert à tous (le destinataire la prend pour lui). Remarque : jugé dans l'écran et le dépôt ; aucune garde serveur dédiée au type « aufgabe » dans state:dispomsgs (à décider si Proprietaire veut la rendre réglable : alors (a) un droit sonder.aufgabe_geben, numéro de migration à demander)."
   },
   {
    "sig": "sql:funktion:_dispo_dispomsgs_master_weg#and (p.drole = 'master' or 'master' = any (coalesce(p.droles, '{}')))#1",
@@ -2352,7 +2352,7 @@
    ],
    "einordnung": "tor",
    "recht": "neu: antraege.vorschuss_betrag_sehen",
-   "notiz": "audit 10.11 Écrans M2 — G40 (Wilfrid 09.11) : l'Einsatzleitung voit qu'un Vorschuss existe (n°96), jamais son montant (carte, cloche, recherche). Sperre d'AFFICHAGE : aucun droit retiré, aucune migration ; le jour où un droit « vorschuss_betrag_sehen » existe dans role_permissions, il remplace cette liste."
+   "notiz": "audit 10.11 Écrans M2 — G40 (Proprietaire 09.11) : l'Einsatzleitung voit qu'un Vorschuss existe (n°96), jamais son montant (carte, cloche, recherche). Sperre d'AFFICHAGE : aucun droit retiré, aucune migration ; le jour où un droit « vorschuss_betrag_sehen » existe dans role_permissions, il remplace cette liste."
   },
   {
    "sig": "src/modules/antraege/logic.js#verwendung#VORSCHUSS_BETRAG_NIE.includes(String(drole || \"\")#1",
@@ -2392,7 +2392,7 @@
    ],
    "einordnung": "tor",
    "recht": "bestehend: lesen.bilanz.04 ∨ Profil lohn",
-   "notiz": "Beträge im Baustellen-Postfach : Regel der Wochenbilanz (Block 04) plus Lohn — Entscheid Wilfrid 10.11.2026 (Audit, Schirme M6) ; nur Sicht, kein Schreibrecht"
+   "notiz": "Beträge im Baustellen-Postfach : Regel der Wochenbilanz (Block 04) plus Lohn — Entscheid Proprietaire 10.11.2026 (Audit, Schirme M6) ; nur Sicht, kein Schreibrecht"
   },
   {
    "sig": "src/modules/dateien/postfachGeld.js#verwendung#POSTFACH_GELD_ZUSATZ.includes(d)#1",
@@ -2443,7 +2443,7 @@
    ],
    "einordnung": "tor",
    "recht": "neu: plan.treffpunkt_schreiben (noch nicht in role_permissions ; Tor hinter Schalter AUS plan:treffpunkt_nur_uk_kraft)",
-   "notiz": "HOTFIX-FLOTTE 11.11 (Wilfrid : nur Unterkunft- und Tank-Manager ändern den Treffpunkt). AUS = heutiges Verhalten. Schuld : in ein Recht plan.treffpunkt_schreiben (role_permissions) überführen, bevor der Schalter EIN geht"
+   "notiz": "HOTFIX-FLOTTE 11.11 (Proprietaire : nur Unterkunft- und Tank-Manager ändern den Treffpunkt). AUS = heutiges Verhalten. Schuld : in ein Recht plan.treffpunkt_schreiben (role_permissions) überführen, bevor der Schalter EIN geht"
   },
   {
    "sig": "src/lib/treffpunktRecht.js#verwendung#TREFFPUNKT_SCHREIBER.includes(String(drole || \"\")#1",
@@ -2452,7 +2452,7 @@
    "rollen": [],
    "einordnung": "tor",
    "recht": "neu: plan.treffpunkt_schreiben (noch nicht in role_permissions ; Tor hinter Schalter AUS plan:treffpunkt_nur_uk_kraft)",
-   "notiz": "HOTFIX-FLOTTE 11.11 (Wilfrid : nur Unterkunft- und Tank-Manager ändern den Treffpunkt). AUS = heutiges Verhalten. Schuld : in ein Recht plan.treffpunkt_schreiben (role_permissions) überführen, bevor der Schalter EIN geht"
+   "notiz": "HOTFIX-FLOTTE 11.11 (Proprietaire : nur Unterkunft- und Tank-Manager ändern den Treffpunkt). AUS = heutiges Verhalten. Schuld : in ein Recht plan.treffpunkt_schreiben (role_permissions) überführen, bevor der Schalter EIN geht"
   },
   {
    "sig": "src/modules/durchfuehrung/kontrolle.js#vergleich#elk.rolle !== \"einsatzleiter\"#1",
@@ -2464,6 +2464,39 @@
    "einordnung": "kein_recht",
    "recht": "—",
    "notiz": "Statut-Libellé : nennt den Einsatzleiter nur, wenn er bestätigt hat (P051-F2) ; kein Zugang"
+  },
+  {
+   "sig": "src/lib/arbzgSchreiben.js#konstante#ARBZG_AUSNAHME_ROLLEN = [\"chefin\"]#1",
+   "art": "konstante",
+   "ort": "src/lib/arbzgSchreiben.js:30",
+   "rollen": [
+    "chefin"
+   ],
+   "einordnung": "standardliste",
+   "recht": "bestehend: sonder.arbzg_ausnahme",
+   "notiz": "Standard des Rechts sonder.arbzg_ausnahme (rechteKatalog.js, Server 20261112402180) ; das Tor fragt das Recht (arbzgSchreiben.js, ARBZG_AUSNAHME_RECHT), nicht die Liste"
+  },
+  {
+   "sig": "src/modules/chat/logic.js#konstante#OHNE_MA_DIREKT = [\"teamleiter\", \"statistiker\", \"projektmanager\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/chat/logic.js:1019",
+   "rollen": [
+    "teamleiter",
+    "statistiker",
+    "projektmanager"
+   ],
+   "einordnung": "tor",
+   "recht": "neu: komm.ma_dispo_faden_lesen (noch nicht in role_permissions ; Tor hinter Schalter AUS komm:tl_ohne_dispo_faden, das Sichtbarkeit nur VERRINGERT)",
+   "notiz": "BA09-F2 (Wortlaut 203, entschieden durch M1 am 11.11.2026) : teamleiter, statistiker, projektmanager lesen den Dispo-Faden eines Mitarbeiters (state:msgs) nicht, nur wenn read_from[\"komm:tl_ohne_dispo_faden\"] EIN ist ; AUS = heutiges Verhalten, kein Recht entzogen. Fiche docs/schalter/komm-tl-ohne-dispo-faden.md. Schuld : vor EIN in ein Recht aus role_permissions überführen"
+  },
+  {
+   "sig": "src/modules/chat/logic.js#verwendung#OHNE_MA_DIREKT.includes(clean(drole)#1",
+   "art": "verwendung",
+   "ort": "src/modules/chat/logic.js:1021",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "neu: komm.ma_dispo_faden_lesen (noch nicht in role_permissions ; Tor hinter Schalter AUS komm:tl_ohne_dispo_faden, das Sichtbarkeit nur VERRINGERT)",
+   "notiz": "BA09-F2 (Wortlaut 203, entschieden durch M1 am 11.11.2026) : teamleiter, statistiker, projektmanager lesen den Dispo-Faden eines Mitarbeiters (state:msgs) nicht, nur wenn read_from[\"komm:tl_ohne_dispo_faden\"] EIN ist ; AUS = heutiges Verhalten, kein Recht entzogen. Fiche docs/schalter/komm-tl-ohne-dispo-faden.md. Schuld : vor EIN in ein Recht aus role_permissions überführen"
   }
  ],
  "nachtraege": [
@@ -2507,7 +2540,7 @@
    "am": "2026-11-10",
    "basis": "coord/train-ecrans-5 @ 14aa1c8eeb (prod, train 26b) — train 27",
    "stellen": 2,
-   "grund": "Audit 10.11 Schirme M6 (0b01f5de58, in Produktion seit Train 24) : POSTFACH_GELD_ZUSATZ = [lohn] — Entscheid Wilfrid, die Beträge des Baustellen-Postfachs gehen an die Geld-Profile der Wochenbilanz plus Lohn ; nur Sicht, nichts gelockert, kein Recht entzogen — tor"
+   "grund": "Audit 10.11 Schirme M6 (0b01f5de58, in Produktion seit Train 24) : POSTFACH_GELD_ZUSATZ = [lohn] — Entscheid Proprietaire, die Beträge des Baustellen-Postfachs gehen an die Geld-Profile der Wochenbilanz plus Lohn ; nur Sicht, nichts gelockert, kein Recht entzogen — tor"
   },
   {
    "am": "2026-11-10",
@@ -2525,7 +2558,19 @@
    "am": "2026-11-11",
    "basis": "express 31g — m2/express-flotte-1111 @8c96cb0d3a",
    "stellen": 2,
-   "grund": "Treffpunkt : TREFFPUNKT_SCHREIBER — neue Liste eines neuen Tors hinter Schalter AUS (Wilfrid 11.11) ; kein bestehendes Recht entzogen solange AUS ; Schuld notiert : Recht plan.treffpunkt_schreiben vor EIN — tor"
+   "grund": "Treffpunkt : TREFFPUNKT_SCHREIBER — neue Liste eines neuen Tors hinter Schalter AUS (Proprietaire 11.11) ; kein bestehendes Recht entzogen solange AUS ; Schuld notiert : Recht plan.treffpunkt_schreiben vor EIN — tor"
+  },
+  {
+   "am": "2026-11-12",
+   "basis": "a/t37b-1112 @ e330f3aa45",
+   "stellen": 1,
+   "grund": "T37/T37b : ARBZG_AUSNAHME_ROLLEN wird Standardliste des Rechts sonder.arbzg_ausnahme ; die direkte Verwendung .includes(rolle) (T37, arbzgSchreiben.js:107) entfällt mit T37b (standardliste 31 → 32)"
+  },
+  {
+   "am": "2026-11-12",
+   "basis": "a/train35-1112 @ b5e88274d0",
+   "stellen": 2,
+   "grund": "komm-propre (ba-09, 7f479eb0ec) : OHNE_MA_DIREKT — neue Liste eines Tors, das Sichtbarkeit nur VERRINGERT, hinter Schalter AUS komm:tl_ohne_dispo_faden ; kein bestehendes Recht entzogen solange AUS ; gleiche Einordnung wie TREFFPUNKT_SCHREIBER (tor 55 → 57)"
   }
  ]
 }

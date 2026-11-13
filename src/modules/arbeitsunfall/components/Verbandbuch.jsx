@@ -28,7 +28,7 @@ export default function Verbandbuch({ toast = null }) {
       <div className="sec-h"><span className="sec-n">🩹</span>
         <span className="sec-t">{tt("VERBANDBUCH — ARBEITSUNFÄLLE")} ({liste ? zeilen.length : "…"})</span>
         <span className="sec-act no-print">
-          <button className="btn-ghost sm" disabled={!liste} data-anker="verbandbuch.pdf"
+          <button className="btn-ghost sm" disabled={!liste} title={!liste ? tt("Das Verbandbuch wird noch geladen …") : ""} data-anker="verbandbuch.pdf"
             onClick={async () => { try { await verbandbuchPdf(liste); toast && toast(tt("PDF exportiert")); } catch { toast && toast(tt("Export fehlgeschlagen"), "err"); } }}>
             {tt("Als PDF exportieren")}</button>
         </span>

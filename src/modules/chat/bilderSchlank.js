@@ -1,6 +1,6 @@
 // ============================================================
 //  10.11.2026 · TEAM CONFORT 1 — LES LISTES NE TRANSPORTENT PLUS LES PHOTOS DE GROUPE.
-//  Wilfrid : « Photos de groupe : elles sont stockées entières dans la base, et la liste les
+//  Proprietaire : « Photos de groupe : elles sont stockées entières dans la base, et la liste les
 //  renvoie toutes à chaque rafraîchissement. Avec beaucoup de groupes, la liste peut devenir
 //  lente, surtout sur un réseau mobile faible. »
 //

@@ -8,7 +8,7 @@
 //    · Artikel     — grille QR, Ausgeben / Zurücknehmen, étiquettes.
 //  Accès : Admin, Teamleiter, Chef, Einsatzplaner, Material-Manager.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { MATQR_BEREICHE, MATQR_REITER_LABEL } from "../matBereiche.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useEffect, useMemo, useRef, useState } from "react"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import VerlustMelden from "./VerlustMelden.jsx";   /* H-MAT-VERLUST (12.11) */ import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { MATQR_BEREICHE, MATQR_REITER_LABEL } from "../matBereiche.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";   // §17.20 : la barre de recherche de la maison (décision « a » de A, 09.11)
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -52,7 +52,7 @@ import MaterialBaustellen from "./MaterialBaustellen.jsx";
 import { zustandWort } from "../baustelleArtikelweise.js"; import { einheitenAufBaustelle } from "../baustellenSicht.js";
 import KpiKachel from "../../../components/KpiKachel.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // 11.11 · revue c-material : « 5,5 » d'un article au mètre devenait 55 dans un champ numérique natif (AUD-D09-301)
 import { verfolgungKpiKacheln, mengeKachel, einheitenWort } from "../verfolgungKpis.js"; import { useBerlinJetzt } from "../hooks.js";
-import { lesbar } from "../../../lib/farbeLesbar.js";
+import { lesbar } from "../../../lib/farbeLesbar.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { MATERIAL_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 // Bloc 2 (mission 48) : « Dans le scan du matériel, le Verlauf ne doit jamais
 // afficher uniquement le nom de la Baustelle. Chaque entrée doit avoir une
@@ -198,13 +198,13 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   // ============================================================
   //  14.08 · DÉFAUT n°143 — LE TRANSFERT ÉTAIT ENFERMÉ DANS UN RAPPORT.
   //
-  //  Relevé par Wilfrid : « c'est une faute, pourquoi c'est à Bericht ? »
+  //  Relevé par Proprietaire : « c'est une faute, pourquoi c'est à Bericht ? »
   //  Le seul geste qui déplace physiquement du matériel d'un chantier à
   //  l'autre vivait sous « BERICHT JE BAUSTELLE (für Teamleitung &
   //  Geschäftsführung) » — un écran de LECTURE pour la direction — sous un
   //  « ⇄ » de deux pixels, sans libellé, collé à une puce de comptage.
   //
-  //  La preuve que c'était une faute : Wilfrid lui-même, qui a conçu l'app,
+  //  La preuve que c'était une faute : Proprietaire lui-même, qui a conçu l'app,
   //  cherchait l'Umbuchung dans « Bedarf aus der Historie ». Quand le
   //  propriétaire ne trouve pas sa propre fonction, elle est au mauvais endroit.
   //
@@ -779,7 +779,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
       okLabel: tt("Weiter") });
     if (!a) return;
     // ============================================================
-    //  05.09.2026, S43 — L'ÉCRAN PROPOSE LE PORTEUR (ordre de Wilfrid).
+    //  05.09.2026, S43 — L'ÉCRAN PROPOSE LE PORTEUR (ordre de Proprietaire).
     //
     //  La perte ne nommait personne : le stock était soldé, l'homme restait
     //  comptable — ou, pire, c'est un AUTRE porteur de la même position que la
@@ -827,7 +827,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   ];
 
   return (
-    <div data-anker="matverfolgung" className="ln-mgmt mat-verf" data-qr-zentrale={eingebettet ? undefined : "ja"} data-qr-gruppe={bereichVonSeg(MATQR_BEREICHE, tab, "ueberblick")}> {!eingebettet && <><ModulKopf anker="material-qr" ueber={tt("Material-QR")} titel="QR-Zentrale" satz={`${kz.artikelDraussen || 0} ${tt("Artikelarten draußen")} · ${mengeWortVon(kz)} · ${kz.baustellenMitMaterial || 0} ${tt("Baustellen")}${kz.ueberfaellig ? ` · ${kz.ueberfaellig} ${tt("überfällig")}` : ""}`} kennzahl={mengeRingVon(kz)} aktionen={[offenePruefungen.length > 0 && { text: `${offenePruefungen.length} ${tt(offenePruefungen.length === 1 ? "Rückgabe prüfen" : "Rückgaben prüfen")} →`, onClick: () => setTab("pruefung"), anker: "material-qr.kopf-pruefung" }, vorschlaege.length > 0 && { text: `🤖 ${vorschlaege.length} ${tt("Vorschläge")}`, onClick: () => setTab("vorschlaege"), art: "ghost", anker: "material-qr.kopf-vorschlaege" }]} /><ModulBereiche anker="material-qr" bereiche={MATQR_BEREICHE} aktiv={bereichVonSeg(MATQR_BEREICHE, tab, "ueberblick")} onWahl={setTab} reiterLabel={MATQR_REITER_LABEL} zahlen={{ pruefen: offenePruefungen.length + vorschlaege.length, ueberblick: kz.ueberfaellig || 0 }} /></>}
+    <div data-anker="matverfolgung" className="ln-mgmt mat-verf" data-qr-zentrale={eingebettet ? undefined : "ja"} data-qr-gruppe={bereichVonSeg(MATQR_BEREICHE, tab, "ueberblick")}><VerlustMelden weeks={weeks} toast={toast} /> {!eingebettet && <><ModulKopf anker="material-qr" ueber={tt("Material-QR")} titel="QR-Zentrale" satz={`${kz.artikelDraussen || 0} ${tt("Artikelarten draußen")} · ${mengeWortVon(kz)} · ${kz.baustellenMitMaterial || 0} ${tt("Baustellen")}${kz.ueberfaellig ? ` · ${kz.ueberfaellig} ${tt("überfällig")}` : ""}`} kennzahl={mengeRingVon(kz)} aktionen={[offenePruefungen.length > 0 && { text: `${offenePruefungen.length} ${tt(offenePruefungen.length === 1 ? "Rückgabe prüfen" : "Rückgaben prüfen")} →`, onClick: () => setTab("pruefung"), anker: "material-qr.kopf-pruefung" }, vorschlaege.length > 0 && { text: `🤖 ${vorschlaege.length} ${tt("Vorschläge")}`, onClick: () => setTab("vorschlaege"), art: "ghost", anker: "material-qr.kopf-vorschlaege" }]} /><ModulBereiche anker="material-qr" bereiche={MATQR_BEREICHE} aktiv={bereichVonSeg(MATQR_BEREICHE, tab, "ueberblick")} onWahl={setTab} reiterLabel={MATQR_REITER_LABEL} zahlen={{ pruefen: offenePruefungen.length + vorschlaege.length, ueberblick: kz.ueberfaellig || 0 }} /></>}
       {/* AUD-D09-302 (04.11.2026) : plus de retours que de sorties sur un couple article/Baustelle — une anomalie à corriger, jamais un zéro silencieux (même ligne : le fichier est cité par numéro) */}{(kz.ohneAusgabe || []).length > 0 && <div className="hint rot" role="alert" data-anker="material-rueckgabe-ohne-ausgabe">⚠ <b>{tt("Rückgabe ohne Ausgabe")}</b>: {kz.ohneAusgabe.map((x) => `${x.name} · ${x.baustelle}: ${String(x.menge).replace(".", ",")} ${tt("Stück")}`).join(" · ")} — {tt("mehr zurückgebucht als ausgegeben; bitte die Buchungen prüfen.")}</div>}<div className="plan-toolbar no-print" style={{ flexWrap: "wrap", gap: 8 }}>
         <button className="btn-prim" data-anker="material-qr-scannen" onClick={() => setScan(true)}>📷 {tt("Scannen")}</button>
         <div className="seg2 wrap">{TABS.map(([k, l]) => (
@@ -1231,7 +1231,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
           <div className="sec-b">
             <div className="hint">{tt("Material je Baustelle: ausgegeben, zurückgegeben und noch offen. So ist klar, was wo ist und was ins Lager zurück muss.")}</div>
             {!bericht.length
-              ? <div className="empty"><span className="empty-ic">📋</span>{tt("Noch keine Materialbewegungen erfasst.")}</div>
+              ? <LeerOderFehlerSchalter quelle={MATERIAL_KEY}><div className="empty"><span className="empty-ic">📋</span>{tt("Noch keine Materialbewegungen erfasst.")}</div></LeerOderFehlerSchalter>
               : <div className="kf-liste" style={{ marginTop: 10 }}>
                   {bericht.map((g) => (
                     <div key={g.baustelle} className={"kf-item " + (g.offen > 0 ? "orange" : "gruen")}>
@@ -1278,7 +1278,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
               <button className="btn-mini red" data-anker="chefin-material-admin" onClick={journalLeeren}>{tt("Material-Dashboard zurücksetzen")}</button></div>
               <div className="fns">{tt("Jede Löschung wird mit Name, Zeitpunkt, Grund und den gelöschten Daten im Audit dokumentiert.")}</div></div>}
             {!journal.length
-              ? <div className="empty"><span className="empty-ic">🕓</span>{tt("Noch keine Bewegungen erfasst.")}</div>
+              ? <LeerOderFehlerSchalter quelle={MATERIAL_KEY}><div className="empty"><span className="empty-ic">🕓</span>{tt("Noch keine Bewegungen erfasst.")}</div></LeerOderFehlerSchalter>
               : <div className="table-scroll tbl-karten mv-journal-wrap" data-anker="material.journal.liste"><table className="tbl mv-journal">
                   <thead><tr><th>{tt("Wann")}</th><th>{tt("Aktion")}</th><th>{tt("Material")}</th>
                     <th className="r">{tt("Menge")}</th><th>{tt("Baustelle")}</th><th>{tt("Empfänger")}</th><th>{tt("Zustand / Dokumentation")}</th><th/></tr></thead>
@@ -1520,7 +1520,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                               // Le site de POSITION (l. ~305, n°261) tranche déjà
                               // ainsi, mot pour mot.
                               if(!(rueck>0))return toast&&toast(tt("Nichts mehr draußen — bereits zurückgebucht"),"warn");
-                              // 04.09.2026 (règle 1 de Wilfrid) — audit A2-34 :
+                              // 04.09.2026 (règle 1 de Proprietaire) — audit A2-34 :
                               // « Grund des Stornos? » ne POSAIT PAS de
                               // question de confirmation ; on demandait un
                               // motif pour un geste jamais annoncé. Le titre
@@ -1633,7 +1633,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                 (bord tireté, icône, respiration), pas une phrase perdue au
                 milieu du blanc. Le mot est celui d'avant, à la lettre. */}
             {!liste.length
-              ? <div className="empty"><span className="empty-ic">📦</span>{tt("Noch keine Artikel im Bestand — im Tab „Bestand & Radar“ anlegen.")}</div>
+              ? <LeerOderFehlerSchalter quelle={MATERIAL_KEY}><div className="empty"><span className="empty-ic">📦</span>{tt("Noch keine Artikel im Bestand — im Tab „Bestand & Radar“ anlegen.")}</div></LeerOderFehlerSchalter>
               : <div className="mat-qr-grid">
                   {liste.map(({ a, st, code }) => (
                     <div key={a.id} className="kf-item mat-qr-karte">

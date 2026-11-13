@@ -33,11 +33,11 @@ import { execSync } from "node:child_process";
 const ROOT = process.cwd();
 export const FAKE = "https://bank.supabase.co";
 export const DIST = process.env.DIST || path.join(os.tmpdir(), "profils-1111-dist");
-const CHROME = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && fs.existsSync(p));
+const CHROME = ["/opt/pw-browsers/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell", process.env.CHROME_PATH].find((p) => p && fs.existsSync(p));   // M2 12.11 : plus jamais le chrome complet (qui appelle Google) · 13.11 (s-rouges37) : le headless-shell D'ABORD — le conteneur pose CHROME_PATH=google-chrome (complet : 35 sondes Google sous le piège)
 
 export function bauen() {
   if (fs.existsSync(path.join(DIST, "index.html"))) return;
-  execSync(`npx vite build --outDir ${JSON.stringify(DIST)} --emptyOutDir`, { cwd: ROOT, stdio: ["ignore", "ignore", "inherit"],
+  execSync(`${JSON.stringify(process.execPath)} node_modules/vite/bin/vite.js build --outDir ${JSON.stringify(DIST)} --emptyOutDir`, { cwd: ROOT, stdio: ["ignore", "ignore", "inherit"],
     env: { ...process.env, NODE_ENV: "production", VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" } });
 }
 

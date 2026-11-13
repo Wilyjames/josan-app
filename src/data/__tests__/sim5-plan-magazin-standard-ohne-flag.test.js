@@ -73,7 +73,7 @@ afterEach(() => { delete globalThis.localStorage; delete globalThis.window; vi.r
 const schreibungen = () => faux.aufrufe.filter((x) => x.nom === "plan_woche_schreiben");
 const nameGeschrieben = (s) => unpackWeek(s.args.p_woche).blocks[0].pers[0].perDay[0].gemeldet;
 
-describe("Wilfrid 23.10 · ABW-PLAN-MAGAZIN-STANDARD-01 · la saisie d un navigateur neuf va aux tables", () => {
+describe("Proprietaire 23.10 · ABW-PLAN-MAGAZIN-STANDARD-01 · la saisie d un navigateur neuf va aux tables", () => {
   it("① la lecture de la décision TOMBE (session pas ouverte, réseau) : le fait des deux mondes vaut, l écriture part aux tables, le motif se dit, et la question se REPOSE au geste suivant", async () => {
     faux.konfig = () => { throw new Error("FetchError: Failed to fetch"); };
     await planungRepository.writeWeek(TAG, woche("Bert Ohneauto"));

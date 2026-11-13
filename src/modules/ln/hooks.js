@@ -8,9 +8,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js"; import { lnAusgabeRueckgabe } from "./ausgabeRueckgabe.js";
-import { prepFile, saveFile } from "../../lib/files.js"; /* 23.10.2026 · Wortlaut « uniquement et exclusivement en pdf » : un ecran n'est pas une garde, et ce hook est l'etage que TOUT appelant du module traverse avant le magasin */ import { nurPdfPruefen } from "../../lib/dokument/nurPdf.js";
+import { prepFile, saveFile } from "../../lib/files.js"; import { lnPapierDatei, lnPapierErhaltenDarf } from "../../lib/lnPapier.js"; /* 23.10.2026 · Wortlaut « uniquement et exclusivement en pdf » : un ecran n'est pas une garde, et ce hook est l'etage que TOUT appelant du module traverse avant le magasin */ import { nurPdfPruefen } from "../../lib/dokument/nurPdf.js";
 import { uid, clean, euro } from "../../lib/format.js";
-// 04.09.2026 — RÈGLE (1) DE WILFRID : les deux portes partagées de ce fichier
+// 04.09.2026 — RÈGLE (1) DE PROPRIETAIRE : les deux portes partagées de ce fichier
 // (`tankbelegAufheben`, `rechnungAufheben`) sont exposées par cinq écrans sans
 // une seule question. La garde vit ici : § E point 1 de l'audit du 04.09.
 import { frage } from "../../lib/frage.js";
@@ -39,7 +39,7 @@ import { sakraKanalMitglieder, istKanalRolle,
   // Inventaire 08.08 : `nachrichtenFuerLeser` existait, testee, jamais appelee.
   // R3.3 : elle porte maintenant aussi les epingles et le badge.
   kanalSichtFuerLeser } from "./kanal.js";
-import { kanalRepository, KANAL_QK, KANAL_TOPIC } from "./kanalRepository.js";
+import { kanalRepository, KANAL_QK, KANAL_TOPIC } from "./kanalRepository.js"; import { zuruecknehmenAn, darfZuruecknehmen } from "./kanalRepository.js";   // T49
 import { subscribeBroadcast } from "../../data/broadcast.js";
 import { DROLE_LABEL, darfSchreiben } from "../../lib/roles.js"; import { rechnungZuordnenMitPlan, tagDerBox, schonZugeordnetAuf } from "./rechnungInsPlan.js";
 
@@ -258,21 +258,16 @@ export function useLnManagement(data, week, wi, opts = {}) {
     const wo = (e, L) => `${e.title} · ${ttFor(L, DAYS[e.d])}${e.dd ? " " + dateLabel(e.dd) : ""}`; const ohneLohn = (r) => (r && r.lohnMonatZu ? ` · ${tt((r.nachAbschluss ? lnNachAbschlussText : lnLohnWirkungText)(r.lohnMonatZu))}` : ""); // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 11:40Z) : un LN jugé dans un Lohnmonat clos passe — et le dit
 
     // --- Notifications Sakra (cloche v2, routage strict ma:<id>) ---
-    const notifySakra = async (e, ok, motiv, note) => {
+    // 477-7.2 (M1.ba-09, 11.11) : l'avis d'ACCEPTATION seulement. Le refus sonne par managementRepository.js
+    // (clé stable `ln-abgelehnt:<key>`) ; la branche de refus d'ici n'était jamais appelée — retirée.
+    const notifySakra = async (e) => {
       const id = sakraId(e.sakra || e.rec?.wer || e.team[0]);
       if (!id) return;
       const L = sakraSprache(e.sakra || e.rec?.wer || e.team[0]);
-      if (ok) {
-        await melde({ an: "ma:" + id, typ: "ln_akzeptiert", prioritaet: "info",
-          titel: ttFor(L, "Leistungsnachweis akzeptiert"),
-          text: `${ttFor(L, "Dein Leistungsnachweis wurde akzeptiert")} · ${wo(e, L)}`,
-          ziel: { tab: "antr", bereich: "ln" } });
-      } else {
-        await melde({ an: "ma:" + id, typ: "ln_abgelehnt", prioritaet: "wichtig",
-          titel: ttFor(L, "Leistungsnachweis abgelehnt"),
-          text: `${ttFor(L, "Dein Leistungsnachweis wurde abgelehnt")} · ${wo(e, L)}${motiv ? ": " + motiv : ""}${note ? " — „" + note + "“" : ""}`,
-          ziel: { tab: "antr", bereich: "ln" } });
-      }
+      await melde({ an: "ma:" + id, typ: "ln_akzeptiert", prioritaet: "info",
+        titel: ttFor(L, "Leistungsnachweis akzeptiert"),
+        text: `${ttFor(L, "Dein Leistungsnachweis wurde akzeptiert")} · ${wo(e, L)}`,
+        ziel: { tab: "antr", bereich: "ln" } });
     };
 
     // --- Message ciblé aux SAKRA de la team du chantier ohne LN (Mitteilungen) ---
@@ -352,7 +347,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       if (tage.length) setHakenTage(bi, tage, []);
       else setHaken(e, "ln", true);
       sync(r.ln);
-      await notifySakra(e, true);
+      await notifySakra(e);
       verlaufQ.refetch();
       toast && toast(tt("LN akzeptiert — Haken auf der Baustelle gesetzt ✓") + ohneLohn(r));
     };
@@ -702,19 +697,19 @@ export function useLnManagement(data, week, wi, opts = {}) {
       const treffer = boxenGleicherBaustelle(weeks, ls, stamm, { titel, anr, von, bis });
       if (!treffer.length) return { boxen: treffer, wochen: 0 };
       const iso = (dd) => (dd instanceof Date ? isoDay(dd) : dd || null);
-      let letzte = null;
+      const liste = [];   // S-CHANTIER ln-11 (12.11, M1.ba-13) : les boxes sœurs partent en UN dépôt groupé — 1 lecture et 1 écriture de state:ln, plus 2 et 1 PAR box
       for (const b of treffer) {
         if (b.key === quelleBoxKey) continue;          // la box source est déjà écrite
         const d0 = (b.gedeckteTage || [])[0];
         if (d0 == null) continue;
         const k = lnKey(b.tag, b.bi, d0);
-        let r; try { r = await lnManagementRepository.lnHochladen({   // REV-LN 1111 · P092-3 : une box sœur au LN déjà geprüft n'est pas écrasée par la propagation (la porte refuse) — on passe à la suivante
+        liste.push({   // REV-LN 1111 · P092-3 tient : une box sœur au LN déjà geprüft n'est pas écrasée (la porte refuse cette clé, la saute, les autres passent)
           key: k, fileId, fname, akteur: wer, baustelle: b.title,
           von: iso(b.von), bis: iso(b.bis), tage: b.gedeckteTage,
-        }); } catch (err) { console.warn("[ln] propagation", err); continue; }
-        letzte = r.ln;
-      }
-      if (letzte) sync(letzte);
+        });
+      }   // la règle de chaque dépôt reste celle de lnHochladen (managementRepository.js, fin : lnHochladenMehrere)
+      let r = null; if (liste.length) try { r = await lnManagementRepository.lnHochladenMehrere(liste); } catch (err) { console.warn("[ln] propagation", err); }
+      if (r && r.ln) sync(r.ln);
       return { boxen: treffer, wochen: boxenNachWoche(treffer).size };
     };
 
@@ -741,7 +736,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       // cliquait donc « 📨 LN anfordern » et rien ne se passait, sans un mot :
       // trois tours de suite, ni toast, ni libelle change, ni trace. Le refus
       // reste le MEME ; il est dit, avec le texte de la porte.
-      // Le meme jour, decision de Wilfrid (« droit etroit ») : la porte juge
+      // Le meme jour, decision de Proprietaire (« droit etroit ») : la porte juge
       // desormais `ln_anforderung` (`ln` plus le Teamleiter, carte `je` de
       // anfrageRepository.js). Le `catch` reste : un profil hors du domaine,
       // ou retire au tableau des Schreibrechte, lit toujours le motif.
@@ -800,8 +795,8 @@ export function useLnManagement(data, week, wi, opts = {}) {
       const tage = box.zaehlendTage && box.zaehlendTage.length ? box.zaehlendTage : box.aktiveTage || [];
       const d0 = tage[0];
       if (d0 == null) { toast && toast(tt("Keine Schicht zum Zuordnen"), "warn"); return; }
-      const key = `${week.tag}|${box.bi}|${d0}`; const vorab = vorabUrteil("dateien", "lnHochladen"); if (vorab) { toast && toast(vorab, "err"); return null; }   /* REV-LN 1111 · P072-1 : le refus AVANT tout binaire écrit (plus de fichier orphelin) */ const altRec = ((await sGet("state:ln", {})) || {})[key] || null, ersetzt = !!altRec && LN_AKZEPTIERT_ST.includes(altRec.st); if (ersetzt && !await frage({ titel: tt("Geprüften Leistungsnachweis ersetzen?"), text: box.title, details: tt("Der bisherige Nachweis kommt in den Papierkorb, seine Prüfung bleibt im Verlauf. Der neue muss wieder geprüft werden."), gefahr: true, okLabel: tt("Ja, ersetzen") })) return null;   /* REV-LN 1111 · P092-3 */ await nurPdfPruefen(file); /* 23.10.2026 · Wortlaut « oui tout ce qui est LN uniquement en pdf » : le depot du LN-Manager lui-meme (source c, §92) passe par la MEME autorite que celui du Sakra, et le verdict se prend sur les octets */
-      const pf = await prepFile(file, 1600);
+      const key = `${week.tag}|${box.bi}|${d0}`; const vorab = vorabUrteil("dateien", "lnHochladen"); if (vorab) { toast && toast(vorab, "err"); return null; }   /* REV-LN 1111 · P072-1 : le refus AVANT tout binaire écrit (plus de fichier orphelin) */ const altRec = ((await sGet("state:ln", {})) || {})[key] || null, ersetzt = !!altRec && LN_AKZEPTIERT_ST.includes(altRec.st); if (ersetzt && !await frage({ titel: tt("Geprüften Leistungsnachweis ersetzen?"), text: box.title, details: tt("Der bisherige Nachweis kommt in den Papierkorb, seine Prüfung bleibt im Verlauf. Der neue muss wieder geprüft werden."), gefahr: true, okLabel: tt("Ja, ersetzen") })) return null;   /* REV-LN 1111 · P092-3 */ const lnPf = await lnPapierDatei(file); if (!lnPf) await nurPdfPruefen(file); /* 23.10.2026 · Wortlaut « oui tout ce qui est LN uniquement en pdf » : le depot du LN-Manager lui-meme (source c, §92) passe par la MEME autorite que celui du Sakra, et le verdict se prend sur les octets */
+      const pf = lnPf || await prepFile(file, 1600);   // HOTFIX LN-PAPIER 12.11 (AN) : la photo WhatsApp arrive ici déjà en PDF (lib/lnPapier.js)
       const fileId = await saveFile(uid(), pf, { einmal: true, nurIn: "state:ln" });   // perf-0311 : même contenu, même clé
       // n°251 — même règle qu'à la l. 283, restée inappliquée ici : LOCAL.
       const iso = (dd) => (dd instanceof Date ? isoDay(dd) : dd || null);
@@ -817,7 +812,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
         toast && toast(String((err && err.message) || err), "err");
         return null;
       }
-      sync(r.ln);
+      sync(r.ln); if (lnPapierErhaltenDarf()) { try { const rE = await lnManagementRepository.alsErhalten({ key, rec: r.rec, akteur: ref.current.akteur, baustelle: box.title, wer: ref.current.akteur }); setHakenTage(box.bi, tage, []); sync(rE.ln); } catch (err) { toast && toast(String((err && err.message) || err), "err"); } }   // HOTFIX LN-PAPIER 12.11 (AN) : le papier reçu est « erhalten » (haken LN liegt vor) ; la Prüfung reste à part (S67)
       verlaufQ.refetch();
       // Wortlaut 24.07 : à l'UPLOAD, tous les chantiers de MÊME NOM et MÊME
       // A-NUMMER sur le Einsatzzeitraum reçoivent CE MÊME LN — toutes semaines
@@ -846,7 +841,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     const alsErhalten = async (e) => {
       let r;
       try {
-        r = await lnManagementRepository.alsErhalten({ key: e.key, rec: e.rec, akteur: ref.current.akteur, baustelle: e.title, wer: e.sakra,
+        r = await lnManagementRepository.alsErhalten({ key: e.gedecktVon || e.key, rec: e.rec, akteur: ref.current.akteur, baustelle: e.title, wer: e.sakra,
           monat: e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : null });
       } catch (err) {
         toast && toast(String((err && err.message) || err), "err");
@@ -854,7 +849,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       }
       setHaken(e, "ln", true);
       sync(r.ln);
-      await notifySakra(e, true);
+      await notifySakra(e);
       verlaufQ.refetch();
       toast && toast(tt("LN als erhalten markiert — Haken gesetzt ✓") + ohneLohn(r));
     };
@@ -1002,7 +997,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       toast && toast(tt("Tankbeleg-Zuordnung aufgehoben"));
     };
     // ============================================================
-    //  24.09.2026 — ORDRE DE WILFRID (100 % Seitenabdeckung) : LA PORTE
+    //  24.09.2026 — ORDRE DE PROPRIETAIRE (100 % Seitenabdeckung) : LA PORTE
     //  MORTE DU VORSCHLAG AUTOMATIQUE.
     //
     //  `tankbelegZuordnungFreigeben`/`tankbelegZuordnungVerwerfen` existent
@@ -1411,7 +1406,7 @@ export function useSakraKanal(data, mich = {}) {
     const pinnen = async (id, on = true) => {
       await kanalRepository.pinnen({ id, on });
       storeQ.refetch();
-    };
+    }; const zuruecknehmen = async (id, grund) => { const { mich: m, michId: mid } = ref.current; const r = await kanalRepository.zuruecknehmen({ id, vonId: mid, vonName: (m && m.name) || null, grund }); storeQ.refetch(); return r; };   // T49 (interrupteur komm:zuruecknehmen)
     const alsGelesen = async () => {
       const { michId: id } = ref.current;
       if (!id) return;
@@ -1426,7 +1421,7 @@ export function useSakraKanal(data, mich = {}) {
       bilanz,
       michId,
       darfPinnen,
-      senden, pinnen, alsGelesen,
+      senden, pinnen, alsGelesen, zuruecknehmen, darfZurueck: (m) => zuruecknehmenAn() && darfZuruecknehmen(m, michId),   // T49
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mitglieder, nachrichten, gepinnt, bilanz, michId, darfPinnen, storeQ.isLoading]);

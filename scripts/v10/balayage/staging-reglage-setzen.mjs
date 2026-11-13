@@ -9,7 +9,7 @@
 //
 //  LA SERRURE : la référence du projet de production est lue dans `.env` et
 //  REFUSÉE. Il n'existe aucun drapeau pour la viser : la production reste la
-//  main de Wilfrid, et un réglage « staging seul » posé en production
+//  main de Proprietaire, et un réglage « staging seul » posé en production
 //  détruirait exactement la garde qu'il sert.
 //
 //  LISTE FERMÉE : seuls les noms ci-dessous se posent. Un outil qui écrirait

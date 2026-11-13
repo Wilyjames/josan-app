@@ -1,5 +1,5 @@
 // ============================================================
-//  05.09.2026 · DÉCISION 15 DE WILFRID — LA MOITIÉ QUI MANQUAIT.
+//  05.09.2026 · DÉCISION 15 DE PROPRIETAIRE — LA MOITIÉ QUI MANQUAIT.
 //
 //  docs/AUTOPILOT/V10/ENTSCHEIDUNGEN-26-2026-09-05.md, ligne 15 :
 //      « Antrag qui chevauche un congé approuvé (S36) : RÜCKFRAGE — décision
@@ -34,6 +34,7 @@ import { readFileSync } from "node:fs";
 import { antragStatusMeldung, abwesenheitUeberschneidung,
   ueberschneidungZeitraum, ueberschneidungWort } from "../../abwesenheit/logic.js";
 import { ueberschneidungVerdikt, RUECKFRAGE_UEBERSCHNEIDUNG } from "../logic.js";
+import { statusWort } from "../../gemeinsam/statusWort.js";
 
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
 const ENTSCHEIDUNGEN = readFileSync(
@@ -109,8 +110,11 @@ describe("DÉCISION 15 ② la demande suspendue reste VISIBLE et REPRENABLE", ()
   });
 
   it("le Mitarbeiter, chez lui, lit « Rückfrage » et non le mot-machine", () => {
+    // RÉÉCRIT ET DÉCLARÉ (FAUTE T27-1, 12.11, M2.chef-uniques-a) : la pastille passe par LA table statusWort ;
+    // l'intention est gardée et renforcée — « Rückfrage » ET les cinq autres états se lisent en clair.
     expect(APP, "la seule pastille d'état qui affichait un mot-machine")
-      .toContain('tt(a.status==="rueckfrage"?"Rückfrage":a.status)');
+      .toContain('data-anker="ma-antrag-status">{statusWort(a.status)}');
+    expect(statusWort("rueckfrage")).toBe("Rückfrage");
   });
 });
 

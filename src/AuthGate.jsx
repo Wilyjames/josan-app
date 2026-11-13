@@ -4,13 +4,13 @@ import ZugVideo from "./components/ZugVideo.jsx";
 import { useState, useEffect, useRef } from "react";
 import { supabase, sitzungOertlichSchliessen } from "./supabase.js";
 import { faul } from "./components/FaulerBildschirm.jsx";
-import LinienLogo from "./components/LinienLogo.jsx";   // 06.11 design (maquettes validées par Wilfrid) : le logo au trait or, SVG en ligne — plus le PNG doré haché, aucune requête
+import LinienLogo from "./components/LinienLogo.jsx";   // 06.11 design (maquettes validées par Proprietaire) : le logo au trait or, SVG en ligne — plus le PNG doré haché, aucune requête
 // S85 — le bandeau « Kein Netz » de la COQUILLE (avant que `App` existe).
 import NetzBand from "./components/NetzBand.jsx";
 import { tt } from "./i18n.js"; import { cacheIdentitaet } from "./data/queryClient.js"; import { sitzungsLeser, sitzungWartefrist } from "./lib/sitzung-erstlesung.js";   // 26.10.2026 W2 A04 — le cache suit l'identité
 
 // ============================================================
-//  16.10.2026 · URGENCE (Wilfrid) — LE LIEN D'INVITATION CONNECTE, ET L'ECRAN
+//  16.10.2026 · URGENCE (Proprietaire) — LE LIEN D'INVITATION CONNECTE, ET L'ECRAN
 //  DU MOT DE PASSE NE VENAIT QUE PARFOIS. Le hash « type=invite » etait lu au
 //  MONTAGE de React, pendant que la librairie d'auth le consomme et l'efface :
 //  selon qui gagnait la course, la personne entrait dans l'app SANS poser de
@@ -40,7 +40,7 @@ import { ankunftGemerkt, ankunftVergessen } from "./lib/ankunft.js"; import { st
 import { DEMO_KEY, AUFTRAG_KEY } from "./lib/tutorial/welt.js";
 // 03.09.2026, R23 — la regle des motifs de refus a quitte ce composant pour
 // `lib/sessionMeldungen.js` : elle etait injouable ici (aucun DOM montable).
-import { anmeldeFehlerText } from "./lib/sessionMeldungen.js";
+import { anmeldeFehlerText } from "./lib/sessionMeldungen.js"; import { neuesPasswortFehlerText, neuesPasswortPruefen } from "./modules/rechte/neuesPasswort.js";   // M1.ba-08 11.11 : Audit K4 31 #6/#14
 import { zuruecksetzenFehlerText } from "./modules/rechte/zuruecksetzen.js";   // M1.ba-08 11.11 : « Passwort vergessen? »
 // 14.10.2026 — LA MÉMOIRE DES REFUS DE DROIT SUIT LE COMPTE (voir plus bas,
 // « L'APPAREIL PARTAGÉ »). Module sans aucun import, comme ses sœurs : cet
@@ -226,7 +226,7 @@ const CSS = `
 .jg-recht:hover{color:#fff}
 /* 24.09.2026 — la page d installation (public/download/index.html) : un lien de
    plus au pied, comme les deux pages legales. Il reste visible AUSSI dans l app
-   deja installee (Wilfrid, 24.09 : « sur la version mobile je ne vois pas App
+   deja installee (Proprietaire, 24.09 : « sur la version mobile je ne vois pas App
    installieren ») : on y partage le lien et le QR code, on y prend le programme
    pour le PC. La page reconnait l app installee et le dit. Sur un telephone,
    la mention et les liens vivent SOUS la carte comme sur un ecran d ordinateur
@@ -247,7 +247,7 @@ const CSS = `
 .jg-eye:hover{opacity:1}
 @media(max-width:560px){
   .jg-root{overflow-x:hidden!important;overflow-y:auto!important}
-  /* 24.09.2026 — Wilfrid : « le cadre du panel login est surdimensionne en
+  /* 24.09.2026 — Proprietaire : « le cadre du panel login est surdimensionne en
      version mobile ». Une seule echelle sur un telephone : marges de 20 px,
      carte de 340 px au plus et 16 px de rembourrage, logo et titre mesures,
      et la mention avec ses trois liens SOUS la carte, petits, comme sur un
@@ -296,13 +296,13 @@ export default function AuthGate() {
   // ============================================================
   const [zustand, setZustand] = useState("laedt"); const [ladeGrundS, setLadeGrundS] = useState(null);   // K4-MA-SPINNER : der GRUND eines Lade-/Anmeldefehlers (lib/ladeWache.js#ladeGrund), sichtbar im Fehlerschirm
   const [versuch, setVersuch] = useState(0);           // « Erneut versuchen » relance l'effet
-  // 14.10.2026 · URGENCE (Wilfrid, Wortlaut 550) — l'onglet n'est plus cosmétique :
+  // 14.10.2026 · URGENCE (Proprietaire, Wortlaut 550) — l'onglet n'est plus cosmétique :
   // celui qui est allumé, laissé ou choisi, LIE la session à son monde
   // (lib/profil-laden.js, « DEUX PORTES, DEUX MONDES »). La bannière jaune
   // (l'onglet en or) SUIT le choix : « Mitarbeiter » allumé d'avance — « n'enlève
   // pas ma bannière jaune » —, « Disposition » allumé dès qu'on le choisit
   // (« quand on choisit Dispo on doit aussi voir que le choix est sur
-  // Disposition », Wilfrid, le même jour).
+  // Disposition », Proprietaire, le même jour).
   const [mode, setMode] = useState("mitarbeiter");       // "mitarbeiter" | "disposition"
   const weltRef = useRef(null);                          // le choix de CETTE page, si le stockage le refuse
   const [welt, setWelt] = useState(null);                // le monde de la session en cours, posé AVEC le profil
@@ -313,7 +313,7 @@ export default function AuthGate() {
   });                                                     // arrivé via un lien « mot de passe oublié »
   const [email, setEmail] = useState("");
   const [pw, setPw] = useState("");
-  const [np, setNp] = useState("");                      // nouveau mot de passe (mode recovery)
+  const [np, setNp] = useState(""); const [np2, setNp2] = useState("");   // nouveau mot de passe (mode recovery) ; M1.ba-08 (31 #14) : la répétition (ligne neutre : fichier compté par lignes)
   const [showPw, setShowPw] = useState(false);           // afficher / masquer le mot de passe
   const [err, setErr] = useState("");
   // 04.11.2026 : un lien d'e-mail déjà consommé (scanner de messagerie, second clic) arrive
@@ -459,7 +459,7 @@ export default function AuthGate() {
   }, []);
 
   // ============================================================
-  //  14.10.2026 · URGENCE (Wilfrid) — ② LA PORTE TIENT SON ONGLET.
+  //  14.10.2026 · URGENCE (Proprietaire) — ② LA PORTE TIENT SON ONGLET.
   //
   //  Le rôle du compte ne se lit qu'APRÈS l'Anmeldung : on ne peut pas
   //  refuser avant. On refuse donc au premier instant où l'on sait — le
@@ -629,7 +629,7 @@ export default function AuthGate() {
           // PR-off-l-03 : réseau mort mais `navigator.onLine` vrai (Wi-Fi sans Internet) — la lecture tombe SANS
           // statut HTTP (postgrest : status 0) avant l'échéance du veilleur : la mémoire de l'appareil est essayée
           // ici, comme en mode avion. Une RÉPONSE du serveur (statut ≥ 1, « kein_profil ») passe telle quelle.
-          if (erg.zustand === "fehler" && !(Number(status) > 0) && ausDemGedaechtnis() === "offline_weiter") return;
+          if (erg.zustand === "fehler" && !(Number(status) > 0) && ausDemGedaechtnis() === "offline_weiter") { notausgangRef.netzTot = true; return; }
           setLadeGrundS(erg.zustand === "fehler" ? ladeGrund(error, status) : null);
           // n°165 : le fait établi est REPORTÉ tel quel — jamais réduit à un
           // profil nul, dont l'écran ne peut plus dire s'il vient d'un refus
@@ -666,7 +666,7 @@ export default function AuthGate() {
       .catch(() => {
         fertig();
         if (cancel || durchDenNotausgang) return;
-        if (ausDemGedaechtnis() === "offline_weiter") return;   // PR-off-l-03 : un rejet (fetch coupé) est un échec de réseau
+        if (ausDemGedaechtnis() === "offline_weiter") { notausgangRef.netzTot = true; return; }   // PR-off-l-03 : un rejet (fetch coupé) est un échec de réseau
         setLadeGrundS("server"); setZustand("fehler");
         setProfile(null);
       });
@@ -675,7 +675,7 @@ export default function AuthGate() {
 
   // ============================================================
   //  24.09.2026 — L APPAREIL DEJA ABONNE SE FAIT RECONNAITRE (chaine push,
-  //  decision de Wilfrid). Un appareil abonne pendant la periode « kv »
+  //  decision de Proprietaire). Un appareil abonne pendant la periode « kv »
   //  n etait inscrit nulle part, et rien ne le rappelait : seul un clic sur
   //  la carte du profil l aurait fait, et la carte, disant deja « aktiv »,
   //  n offrait plus ce clic. Trois secondes apres l entree (pour ne rien
@@ -790,7 +790,7 @@ export default function AuthGate() {
   //  Même règle donc, pour le même fait dit d'une autre manière : une
   //  intention que la porte n'a pas honorée ne survit pas au geste.
   // ============================================================
-  //  24.09.2026, DÉCISION DE WILFRID : « Abmelden » FERME L'APPAREIL
+  //  24.09.2026, DÉCISION DE PROPRIETAIRE : « Abmelden » FERME L'APPAREIL
   //  COURANT, PAS LE COMPTE.
   //
   //  L'appel partait sans argument. `@supabase/auth-js` 2.110.2 prend alors
@@ -837,7 +837,7 @@ export default function AuthGate() {
     if (weltGrund) { setInfo(""); setErr(weltVerweigertText(weltGrund)); }   // l'onglet refusé reste allumé : on passe à l'autre de la main
     // ----------------------------------------------------------
     //  24.09.2026 — LE PUSH PART AVEC LA PERSONNE (chaine push, decision
-    //  de Wilfrid). Rien ne liberait l appareil au depart : les avis du
+    //  de Proprietaire). Rien ne liberait l appareil au depart : les avis du
     //  compte d avant, sa paie comprise, continuaient d arriver sur le
     //  telephone que le suivant tenait en main. La ligne serveur part PENDANT
     //  que la session vit encore (donc AVANT tout le reste), puis
@@ -972,15 +972,15 @@ export default function AuthGate() {
     // ATTENTION : ce controle est celui de l ECRAN. Le vrai plancher est celui
     // du serveur (Supabase, Auth > Password minimum length). Tant qu il reste a
     // 6, un client forge contourne cette ligne. Les deux doivent bouger.
-    if (np.length < 10) { setErr(tt("Passwort: mindestens 10 Zeichen.")); return; }
+    if (np.length < 10) { setErr(tt("Passwort: mindestens 10 Zeichen.")); return; } const pruef = neuesPasswortPruefen(np, np2); if (pruef) { setErr(pruef); return; }   // M1.ba-08 (31 #14) : puis deux saisies identiques
     setErr(""); setBusy(true);
     const { error } = await supabase.auth.updateUser({ password: np });
-    if (error) { setBusy(false); setErr(anmeldeFehlerText(error)); return; }
+    if (error) { setBusy(false); setErr(neuesPasswortFehlerText(error)); return; }   // M1.ba-08 (31 #6) : jamais « E-Mail oder Passwort falsch » sur un écran sans E-Mail
     // Sortie propre de la session "recovery" : on nettoie l'URL, on déconnecte,
     // puis l'utilisateur se reconnecte normalement avec son nouveau mot de passe.
-    setRecovery(false); setNp(""); ankunftVergessen();   // 04.11 : l'onglet oublie l'arrivée
+    setRecovery(false); setNp(""); setNp2(""); ankunftVergessen();   // 04.11 : l'onglet oublie l'arrivée
     try { window.history.replaceState(null, "", "/");   /* 05.11 : nach dem neuen Passwort die Startseite */ } catch {}
-    // 24.09.2026, DÉCISION DE WILFRID (« Abmelden » : appareil courant) : CETTE
+    // 24.09.2026, DÉCISION DE PROPRIETAIRE (« Abmelden » : appareil courant) : CETTE
     // SORTIE-CI RESTE GLOBALE, ET LE DIT. Ce n'est pas le bouton « Abmelden »,
     // c'est la fin d'un changement de mot de passe (lien d'invitation ou de
     // réinitialisation). Qui réinitialise son mot de passe l'a perdu, ou craint
@@ -988,7 +988,7 @@ export default function AuthGate() {
     // passe, sur n'importe quel appareil, doit tomber avec lui. La portée était
     // déjà `global` (défaut de la bibliothèque) : rien ne change à l'effet, le
     // choix est seulement écrit ici au lieu d'être hérité d'un défaut. Le
-    // rendre local serait une décision de droit, donc celle de Wilfrid.
+    // rendre local serait une décision de droit, donc celle de Proprietaire.
     // n°338 — BALAYAGE DE FAMILLE : ce second départ est voulu lui aussi.
     // Sans ce drapeau, la personne qui vient de choisir son mot de passe
     // s'entendrait dire que sa session a expiré — alors qu'elle vient de
@@ -1011,7 +1011,7 @@ export default function AuthGate() {
     if (sortFehler) { sitzungOertlichSchliessen(); setSession(null); }
     setBusy(false);
     // BUGS-947 · S007-2 — LA PHRASE DE SUCCES MENTAIT QUAND LA PORTE GLOBALE
-    // AVAIT ECHOUE. La sortie est GLOBALE a dessein (decision de Wilfrid du
+    // AVAIT ECHOUE. La sortie est GLOBALE a dessein (decision de Proprietaire du
     // 24.09, ecrite plus haut) : qui reinitialise son mot de passe l a perdu,
     // ou craint qu un autre le connaisse, donc TOUTE session ouverte avec
     // l ancien mot de passe doit tomber avec lui. Quand `signOut({ scope:
@@ -1069,10 +1069,10 @@ export default function AuthGate() {
                 bonne mesure, mais son placeholder disparaît dès la première touche. */}
             <input className="jg-inp" aria-label={tt("Neues Passwort")} type={showPw ? "text" : "password"} placeholder={tt("Neues Passwort")} value={np} onChange={(e) => setNp(e.target.value)} required autoComplete="new-password" style={{ ...inp, paddingRight: 46 }} />
             <button type="button" className="jg-eye" onClick={() => setShowPw((s) => !s)} title={showPw ? tt("Passwort verbergen") : tt("Passwort anzeigen")} style={eyeBtn}>{showPw ? "🙈" : "👁"}</button>
-          </div>
+          </div><input className="jg-inp" aria-label={tt("Passwort wiederholen")} type={showPw ? "text" : "password"} placeholder={tt("Passwort wiederholen")} value={np2} onChange={(e) => setNp2(e.target.value)} required autoComplete="new-password" style={inp} />{/* M1.ba-08 (31 #14) */}
           {err && <div style={errStyle}>{err}</div>}
           <button className="jg-btn" type="submit" disabled={busy} style={btnStyle(busy)}>{busy ? "…" : tt("Speichern")}</button>
-          <button type="button" className="jg-link" onClick={signOut}>{tt("Abbrechen")}</button>
+          <button type="button" className="jg-link" onClick={signOut} title={tt("Ohne neues Passwort abmelden — einen neuen Link gibt es über „Passwort vergessen?“.")}>{tt("Abbrechen")}</button>
         </form>
       </div>
     </div>
@@ -1185,7 +1185,7 @@ export default function AuthGate() {
           </div>
         </form>
         <div className="jg-desktop-credit" style={{ color: "rgba(255,255,255,.82)", fontSize: "var(--fs-sm)", marginTop: 6, textAlign: "center", letterSpacing: ".02em", textShadow: "0 1px 8px rgba(0,0,0,.6)" }}>
-          © {new Date().getFullYear()} · Entwickelt von <span style={{ color: "#E8BE5C", fontWeight: 800, fontSize: "var(--fs-md)" }}>Romuald Wilfrid Nya</span>
+          © {new Date().getFullYear()} · Entwickelt von <span style={{ color: "#E8BE5C", fontWeight: 800, fontSize: "var(--fs-md)" }}>Romuald Proprietaire</span>
           <div><a className="jg-recht" href="/impressum">{tt("Impressum")}</a><a className="jg-recht" href="/datenschutz">{tt("Datenschutz")}</a><a className="jg-recht jg-app" href="/download/">{tt("App installieren")}</a></div>
         </div>
       </div>
@@ -1218,7 +1218,7 @@ const btnStyle = (busy) => ({ width: "100%", padding: 14, marginTop: 8, border: 
 
 // 06.11.2026 · design : en fin de fichier pour ne décaler aucune ligne des registres (liens.mjs)
 const CSS_DESIGN = `
-/* 06.11.2026 · design (maquettes validées par Wilfrid, docs/DESIGN/logo-accueil/) —
+/* 06.11.2026 · design (maquettes validées par Proprietaire, docs/DESIGN/logo-accueil/) —
    le trait or, « Josan » qui luit, le liseré or ; à partir de 1024 px, deux colonnes
    (marque à gauche, carte + crédit + liens juste dessous à droite). En dessous :
    une colonne centrée, comme avant. Rien n'est retiré, rien n'est éclairci. */

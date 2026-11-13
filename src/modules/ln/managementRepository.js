@@ -16,7 +16,7 @@
 // ============================================================
 import { tagNachweisbar } from "../../lib/tagMarken.js";
 import { sGet, sSet, sSeriell, seriellesRepository, dualSchreiben } from "../../lib/storage.js"; import { monatSicherGelesen, MONAT_UNLESBAR } from "../abschluss/monatUnlesbar.js";   // H3 · tour 3 : le verrou de la case RE
-import { torWache } from "../../lib/torwache.js";
+import { torWache } from "../../lib/torwache.js"; import { schalterAn } from "../../data/backendFlag.js";   // AUDIT ba-13 : interrupteurs ln.als_erhalten_p062, ln.box_manuell_nur_ln
 import { logEreignis as logEreignisLib, verlaufListe, verlaufListeGezielt, EVENTLOG_KEY } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
 // 16.10.2026 · BUGS-947 R1-8 / R1-9 — les deux portes du monde « tables »
@@ -346,7 +346,7 @@ const _lnManagementRepositoryRoh = {
   },
 
   // ============================================================
-  //  04.09.2026 — WILFRID TRANCHE : UN LN ACCEPTÉ S'INVALIDE.
+  //  04.09.2026 — PROPRIETAIRE TRANCHE : UN LN ACCEPTÉ S'INVALIDE.
   //
   //  CE QUI ÉTAIT MESURÉ (audit ENTSCHEIDUNGEN-OHNE-RUECKWEG, ligne 92) :
   //  `akzeptieren` (juste au-dessus) écrit `st:"geprueft"` — le document est
@@ -376,7 +376,7 @@ const _lnManagementRepositoryRoh = {
     if (!grund || !String(grund).trim()) throw new Error(ttFor("de", "Grund ist Pflicht"));
     if (!key) throw new Error("LN nicht gefunden");
     const ln = await sGet(LN_KEY, {});
-    const alt = rec || ln[key] || null;
+    await inzwischenEntschieden(key, rec); const alt = ln[key] || rec || null;   // AUDIT ba-13 ln-04 : P062-1, et le stock passe avant l'écran
     // 11.09.2026 (agent des gestes libres F3, mesuré deux fois sur le staging) : la carte disait
     // « ✓ AKZEPTIERT » et le bouton « ↩ Entscheidung zurücknehmen » était offert, mais cette porte
     // n'acceptait que `geprueft` ; or « per WhatsApp erhalten » (alsErhalten) écrit `whatsapp` et
@@ -449,7 +449,7 @@ const _lnManagementRepositoryRoh = {
     if (!grund || !String(grund).trim()) throw new Error(ttFor("de", "Grund ist Pflicht"));
     if (!key) throw new Error("LN nicht gefunden");
     const ln0 = await sGet(LN_KEY, {});
-    const alt = rec || ln0[key] || null;
+    await inzwischenEntschieden(key, rec); const alt = ln0[key] || rec || null;   // AUDIT ba-13 ln-05 : P062-1, et le stock passe avant l'écran
     if (!alt || alt.st !== "geprueft") throw new Error(ttFor("de", "Dieser LN ist nicht akzeptiert"));
     // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 14:5xZ : Rücknahmen erlaubt, ohne Lohnwirkung)
     const lz = await lnLohnMonatFuer(monat, key); // le mois clos se NOTE (« nach Abschluss »)
@@ -644,7 +644,7 @@ const _lnManagementRepositoryRoh = {
     const neu = { ...ln }; if (ln[zielKey] && ["hochgeladen", "digital", "geprueft", "whatsapp", "excel"].includes(ln[zielKey].st)) throw new Error(ttFor("de", "Am Ziel liegt bereits ein Leistungsnachweis — zuerst dort entfernen oder die Entscheidung zurücknehmen"));   // MOD-LN 1111 · 4 : le Nachweis du jour cible (déposé ou accepté) disparaissait sans corbeille ni trace
     const moved = {
       ...(rec || {}),
-      st: rec && ["digital", "whatsapp"].includes(rec.st) ? rec.st : "hochgeladen",
+      st: rec && rec.st === "digital" ? "digital" : "hochgeladen",   // AUDIT ba-13 ln-06 : « whatsapp » est une décision, elle ne suit pas le LN sur un autre chantier
       pruefer: undefined, pruefTs: undefined,
       umgehaengtVon: vonKey, umgehaengtVonBaustelle: vonBaustelle || "",
       umgehaengtAm: new Date().toISOString(),
@@ -696,7 +696,7 @@ const _lnManagementRepositoryRoh = {
    *  Les jours retenus sont cochés, les autres décochés (par le hook). */
   /** @rueckweg boxZuordnungAufheben — une affectation manuelle se défait. */
   async boxManuellZuordnen({ tag, bi, von, bis, vonD, bisD, tage, baustelle, baustelleId, akteur, lnId, monat = null }) {
-    const schonManuell = await schonSo(boxKey(tag, bi),
+    if (schalterAn("ln.box_manuell_nur_ln")) { const nein = torWache("ln")("boxManuellZuordnen"); if (nein) throw new Error(nein); }   /* AUDIT ba-13 ln-08 : confirmer la période vaut acceptation — sous AN, seul un profil « ln » */ const schonManuell = await schonSo(boxKey(tag, bi),
       { typ: "manuell", bestaetigt: true, von: von || null, bis: bis || null });
     if (schonManuell) return { ln: schonManuell.ln, rec: schonManuell.rec };
     // BUGS-947 S159-1 / R3.5.1 L-B1 : même règle que `boxAkzeptieren`, même geste
@@ -750,7 +750,7 @@ const _lnManagementRepositoryRoh = {
   },
 
   // ============================================================
-  //  04.09.2026 — WILFRID TRANCHE : UN LEISTUNGSZEITRAUM CONFIRMÉ SE RETIRE
+  //  04.09.2026 — PROPRIETAIRE TRANCHE : UN LEISTUNGSZEITRAUM CONFIRMÉ SE RETIRE
   //  (audit SZENARIEN-100, ligne 95).
   //
   //  CE QUI ÉTAIT MESURÉ : `boxAkzeptieren` / `boxManuellZuordnen` posent le
@@ -875,7 +875,7 @@ const _lnManagementRepositoryRoh = {
     // déjà posée à la corbeille et écrivait une ligne de plus.
     if (alt && alt.fileId && alt.fileId === fileId && alt.st === "hochgeladen")
       return { ln: ln0, rec: alt };
-    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — ET QUAND
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — ET QUAND
     // LE DEPOT NE NOMME PAS SON FICHIER. La garde du dessus est armee par le
     // `fileId` : un depot SANS fileId — le chemin du Drehbuch, que la mesure de
     // K2 nomme `state:ln.undefined` — la laissait inerte. Mesure du banc rouge :
@@ -922,7 +922,7 @@ const _lnManagementRepositoryRoh = {
   /** @rueckweg akzeptanzZuruecknehmen — la réception se défait avec l'acceptation qu'elle prépare. */
   async alsErhalten({ key, rec, akteur, baustelle, wer, monat = null }) {
     const schonErhalten = await schonSo(key, { st: "whatsapp" });
-    if (schonErhalten) return { ln: schonErhalten.ln, rec: schonErhalten.rec };
+    if (schonErhalten) return { ln: schonErhalten.ln, rec: schonErhalten.rec }; if (schalterAn("ln.als_erhalten_p062")) await inzwischenEntschieden(key, rec);   /* AUDIT ba-13 ln-01 : P062-1 sous interrupteur */ const jetztDa = (await sGet(LN_KEY, {}))[key]; if (jetztDa && rec && jetztDa.fileId && rec.fileId && jetztDa.fileId !== rec.fileId) throw new Error(ttFor("de", "Der Nachweis wurde inzwischen ersetzt — bitte die Ansicht neu laden"));   // AUDIT ba-13 ln-03 : comme akzeptieren (MOD-LN 1111 · 6)
     // BUGS-947 S159-1 : « erhalten » pose le haken, comme l'acceptation —
     // et suit donc sa règle R3.5.1 L-B1 : le Lohnmonat clos se note.
     const lz = await lnLohnMonatFuer(monat, key);
@@ -939,7 +939,7 @@ const _lnManagementRepositoryRoh = {
   /** Gestion des fichiers reçus (Wortlaut) : bearbeiten & löschen. Supprime le
    *  fichier, garde les métadonnées (statut/nom/Nachweis) — miroir SpeicherView. */
   // ============================================================
-  //  04.09.2026 — WILFRID TRANCHE : UN NACHWEIS NE S'ÉVAPORE PAS
+  //  04.09.2026 — PROPRIETAIRE TRANCHE : UN NACHWEIS NE S'ÉVAPORE PAS
   //  (audit SZENARIEN-100, ligne 97).
   //
   //  CE QUI ÉTAIT MESURÉ : `sSet("file:" + fileId, null)` DÉTRUISAIT le
@@ -1009,7 +1009,7 @@ const _lnManagementRepositoryRoh = {
     // au lieu de lâcher, sinon le retour de l'ancienne rendrait la nouvelle
     // introuvable — le mal auquel la corbeille répond.
     const abgeloest = alt.fileId && alt.fileId !== korb.fileId ? alt.fileId : null;
-    const neuRec = { ...alt, fileId: korb.fileId, fname: korb.fname || alt.fname || "", ...(Array.isArray(korb.dateien) && !abgeloest ? { dateien: korb.dateien } : {}),   // MOD-LN 1111 · 7 : le retour de corbeille rend TOUS les PDF
+    const neuRec = { ...alt, ...(abgeloest && lnRecAkzeptiert(alt) ? { st: "hochgeladen", pruefer: undefined, pruefTs: undefined } : {}), fileId: korb.fileId, fname: korb.fname || alt.fname || "", ...(Array.isArray(korb.dateien) && !abgeloest ? { dateien: korb.dateien } : {}),   // MOD-LN 1111 · 7 : le retour de corbeille rend TOUS les PDF
       dateiPapierkorb: abgeloest
         ? { fileId: abgeloest, fname: alt.fname || "", von: akteur || "LN-Management",
             ts: new Date().toISOString(), grund: null }
@@ -1198,7 +1198,7 @@ const _lnManagementRepositoryRoh = {
     // (`vorher`), ou il va (`nachher`) et ce qui a ete remplace
     // (`details.ersetzt` : auteur, note, proposition ou non, multiple ou non).
     // La premiere pose ne change pas de forme. Refuser le remplacement a un
-    // profil hors `ln` serait une regle de droit : elle est posee a Wilfrid,
+    // profil hors `ln` serait une regle de droit : elle est posee a Proprietaire,
     // la porte ne la tranche pas.
     const ersetzt = altZu ? {
       von: altZu.von || null, note: altZu.note || null,
@@ -1283,14 +1283,14 @@ export const lnManagementRepository = seriellesRepository(LN_KEY, _lnManagementR
   // 17.09.2026 — domaine `ln`. LES SIX PORTES DU POSTFACH prennent `dateien` :
   // le Baustellen-Postfach y admet deja le Teamleiter et le Kraftstoff
   // (BaustellenPostfach.jsx : DARF_LN, DARF_TANK), que `ln` ne nomme pas.
-  // 24.09.2026 (bloc BE, tour 6c, decision de Wilfrid) — `tankbelegZuordnen`
+  // 24.09.2026 (bloc BE, tour 6c, decision de Proprietaire) — `tankbelegZuordnen`
   // prend `tankbeleg_zuordnung` (roles.js) : `ln` + le Kraftstoff, qui pose
   // depuis son Leitstand la Zuordnung qu il pouvait deja defaire. Les portes
   // Freigeben/Verwerfen restent sous `ln`. MAIS POSER, C EST AUSSI REMPLACER
   // (voir `tankbelegZuordnen`) : le Kraftstoff peut, sans Grund, rendre
   // comptable une proposition de la machine, deplacer une Zuordnung du
   // LN-Management, aplatir un rattachement multiple. Le journal le dit
-  // (`vorher`, `details.ersetzt`) ; le refuser est une question posee a Wilfrid.
+  // (`vorher`, `details.ersetzt`) ; le refuser est une question posee a Proprietaire.
   wache: torWache("ln", {
     je: { lnHochladen: "dateien", boxManuellZuordnen: "dateien", dateiLoeschen: "dateien", tankbelegAufheben: "dateien", tankbelegDateiLoeschen: "dateien", tankbelegMehrfachZuordnen: "dateien", tankbelegZuordnen: "tankbeleg_zuordnung" },
     ohneWache: ["list", "tankbelegZuordnungList", "verlaufListe"],   // W4 · 27.10.2026 : verlaufListe est une LECTURE (le Verlauf LN, smoke Staging tl/qm)
@@ -1571,3 +1571,119 @@ async function zuordnungAendern(belegId, fn) {
 // (seedVerlaufEinmal) : la garde « déjà semé » ne relit qu'elles. En fin de
 // fichier : managementRepository.js est cité par numéro de ligne.
 const DEMO_LN_AKTIONEN = ["ln_akzeptiert", "ln_abgelehnt", "ln_neu_zugeordnet", "rechnung_zugeordnet", "rechnung_manuell_zugeordnet"];
+
+// ============================================================
+//  S-CHANTIER ln-11 (12.11.2026, M1.ba-13) — LA PROPAGATION D'UN LN AUX BOXES SŒURS, EN UNE ÉCRITURE.
+//  `gleicheBaustellenLnRec` (hooks.js) appelait `lnHochladen` box par box : 25 boxes sœurs = 50 lectures
+//  et 25 écritures de state:ln EN ENTIER, plus 25 traces. La porte groupée `lnHochladenMehrere` lit
+//  state:ln UNE fois, juge chaque clé par la règle de `lnHochladen`, écrit UNE fois, puis fait le miroir
+//  et la trace `ln_hochgeladen` de CHAQUE box, comme avant. Une box refusée (LN geprüft, REV-LN 1111 ·
+//  P092-3) est sautée et nommée dans `uebersprungen` : avant, le `catch` du hook la sautait en silence.
+//  EN FIN DE FICHIER, et `lnHochladen` N'EST PAS TOUCHÉE : ce fichier est cité par numéro de ligne
+//  (fichiers de jour du Gate Sweep, lauf4/kontrollen ① et ⑦). La règle du rec est donc RECOPIÉE de
+//  `lnHochladen` (ci-dessous, mot pour mot) ; le banc m2-s-chantier/ln-11-propagation-une-ecriture
+//  compare, cas par cas, le rec des deux portes : une dérive de l'une sans l'autre le rend rouge.
+// ============================================================
+/** La règle du rec d'un dépôt du LN-Management (copie de `lnHochladen`), sans magasin.
+ *  Rend `{ gleich: true }` (rien à écrire) ou `{ rec }` ; lève le refus. */
+function lnHochladenRecBauen(alt, { fileId, fname, akteur, von, bis, tage, clientRequestId = null, ersetzenBestaetigt = false }, jetzt) {
+  const altFile = alt && alt.fileId && alt.fileId !== fileId ? alt.fileId : null;
+  // 17.09.2026 (Gate Sweep ⑦) — DÉPOSER DEUX FOIS LE MÊME FICHIER n'est pas
+  // deux dépôts : sans cette relecture, le second clic remettait la pièce
+  // déjà posée à la corbeille et écrivait une ligne de plus.
+  if (alt && alt.fileId && alt.fileId === fileId && alt.st === "hochgeladen")
+    return { gleich: true };
+  // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — ET QUAND
+  // LE DEPOT NE NOMME PAS SON FICHIER. La garde du dessus est armee par le
+  // `fileId` : un depot SANS fileId — le chemin du Drehbuch, que la mesure de
+  // K2 nomme `state:ln.undefined` — la laissait inerte. Mesure du banc rouge :
+  // 2 lignes `ln_hochgeladen` pour un seul Nachweis, et un bloc `ersetzt` qui
+  // declarait la piece remplacante d'elle-meme. L'envoi porte donc sa propre
+  // clef, frappee par l'EMETTEUR a chaque envoi.
+  const ruf = String(clientRequestId || "").trim() || null;
+  if (ruf && alt && alt.clientRequestId === ruf) return { gleich: true }; if (alt && lnRecAkzeptiert(alt) && !ersetzenBestaetigt) throw new Error(ttFor("de", "Für diesen Tag liegt bereits ein geprüfter Leistungsnachweis vor — ersetzen nur nach Bestätigung"));   // REV-LN 1111 · P092-3 : un LN accepté ne se remplace pas en silence
+  const korb = alt && alt.dateiPapierkorb && alt.dateiPapierkorb.fileId
+    // Le billet déjà posé ne se réécrit pas : deux dépôts successifs ne font
+    // pas disparaître la première pièce retirée.
+    ? alt.dateiPapierkorb
+    : altFile
+      ? { fileId: altFile, fname: (alt && alt.fname) || "",
+          von: akteur || "LN-Management", ts: jetzt, grund: null }
+      : null;
+  const rec = {
+    st: "hochgeladen",
+    quelle: "ln_manager",
+    fileId: fileId || null,
+    fname: fname || "",
+    wer: akteur || "LN-Management", ...(alt && +alt.anzahlAblehnungen > 0 ? { anzahlAblehnungen: +alt.anzahlAblehnungen } : {}),   // MOD-LN 1111 · 5 (S-085) : le compte des refus est de l'histoire, il survit au dépôt de remplacement
+    ...(von ? { von } : {}),
+    ...(bis ? { bis } : {}), ...(/^\d{4}-\d{2}-\d{2}$/.test(String(von || "")) && /^\d{4}-\d{2}-\d{2}$/.test(String(bis || "")) ? { zeitraum: { von: String(von) <= String(bis) ? von : bis, bis: String(von) <= String(bis) ? bis : von } } : {}),   // REV-LN 1111 · P062 (TRANCHÉ) : le dépôt du LN-Management porte sa période comme celui du Sakra — les autres jours de la box sont COUVERTS (plus « Ohne LN »)
+    ...(Array.isArray(tage) && tage.length ? { tage } : {}),
+    ...(korb ? { dateiPapierkorb: korb } : {}),
+    ...(ruf ? { clientRequestId: ruf } : {}),
+    ...(alt ? { ersetzt: { st: alt.st || null, quelle: alt.quelle || null,
+      wer: alt.wer || null, pruefer: alt.pruefer || null,
+      fileId: alt.fileId || null, fname: alt.fname || "",
+      von: akteur || "LN-Management", ts: jetzt } } : {}),
+    ts: jetzt,
+  };
+  return { rec };
+}
+const _lnPropagationRoh = {
+  /** @rueckweg dateiLoeschen — chaque dépôt propagé se retire comme un dépôt seul (corbeille, puis dateiWiederherstellen). */
+  async lnHochladenMehrere(liste) {
+    const eintraege = (Array.isArray(liste) ? liste : []).filter((e) => e && e.key);
+    if (!eintraege.length) return { ln: null, geschrieben: [], uebersprungen: [] };
+    const jetzt = new Date().toISOString();
+    const ln0 = await sGet(LN_KEY, {});
+    const neu = { ...(ln0 || {}) };
+    const geschrieben = []; const uebersprungen = [];
+    for (const e of eintraege) {
+      const alt = neu[e.key] || null;
+      let bau;
+      try { bau = lnHochladenRecBauen(alt, e, jetzt); }
+      catch (err) { uebersprungen.push({ key: e.key, grund: String((err && err.message) || err) }); continue; }
+      if (bau.gleich) continue;
+      neu[e.key] = bau.rec;
+      geschrieben.push({ e, alt, rec: bau.rec, lz: await lnLohnMonatFuer(e.monat == null ? null : e.monat, e.key) });
+    }
+    if (!geschrieben.length) return { ln: ln0, geschrieben: [], uebersprungen };
+    await sSet(LN_KEY, neu);
+    if (dualSchreiben()) for (const g of geschrieben) await spiegleLnRec(g.e.key, g.rec);   // comme setRec, rec par rec
+    for (const { e, alt, lz } of geschrieben)
+      await logEreignis({ aktion: "ln_hochgeladen", akteur: e.akteur, ref: e.key,
+        vorher: (alt && alt.st) || null, nachher: "hochgeladen",
+        details: { baustelle: e.baustelle, quelle: "ln_manager", von: e.von, bis: e.bis,
+          ...(alt ? { ersetzt: alt.st || "vorhanden" } : {}), ...lohnVermerk(lz) } });
+    return { ln: neu, geschrieben: geschrieben.map((g) => ({ key: g.e.key, rec: g.rec, lohnMonatZu: g.lz || null })), uebersprungen };
+  },
+};
+// Même file que les autres portes de state:ln (sSeriell sur LN_KEY), même domaine que `lnHochladen` (« dateien »).
+lnManagementRepository.lnHochladenMehrere = seriellesRepository(LN_KEY, _lnPropagationRoh, {
+  wache: torWache("ln", { je: { lnHochladenMehrere: "dateien" } }),
+}).lnHochladenMehrere;
+//  HOTFIX LN-PAPIER (12.11.2026, propriétaire via M2) — LE CHOIX DU LN PAR
+//  SCHICHT, FAIT PAR LE LN-MANAGER (écran 07, « BAUSTELLEN OHNE LN/RE »).
+//  Sous AN de `ln:vorbereitet_nur_auf_wunsch` seulement ; qui écrit le LN
+//  (lnb, master, chefin) ; rangé dans state:ln sous `<tag>|<bi>|lnart`
+//  (lib/lnPapier.js). Passer à « papier » arrête la préparation de ce Schicht
+//  (dokument/planFolger.js) et N'EFFACE RIEN de ce qui existe. En fin de
+//  fichier : ce fichier est cité par numéro de ligne.
+// ============================================================
+import { lnPapierDarf, lnVorbereitetNurAufWunsch, lnArtKey, LN_ART } from "../../lib/lnPapier.js";
+export const LN_ART_AUS = "Die Wahl zwischen vorbereitetem und Papier-LN ist nicht eingeschaltet.";
+export const LN_ART_KEIN_RECHT = "Keine Berechtigung: nur LN-Management, Geschäftsführung und Master wählen den LN.";
+export async function lnArtSetzen({ tag, bi, art, akteur = "", rolle = null }) {
+  if (!lnVorbereitetNurAufWunsch()) throw new Error(LN_ART_AUS);
+  if (!lnPapierDarf(rolle)) throw new Error(LN_ART_KEIN_RECHT);
+  if (art !== LN_ART.VORBEREITET && art !== LN_ART.PAPIER) throw new Error("LN: vorbereitet oder Papier");
+  if (!tag || bi == null || bi === "") throw new Error("Schicht fehlt");
+  const key = lnArtKey(tag, bi);
+  const ln0 = (await sGet(LN_KEY, {})) || {};
+  const alt = ln0[key] || null;
+  if (alt && alt.art === art) return { ln: ln0, rec: alt, unveraendert: true };
+  const rec = { art, wer: akteur || "LN-Management", ts: new Date().toISOString() };
+  await sSet(LN_KEY, { ...ln0, [key]: rec });
+  await logEreignis({ aktion: "ln_art_gewaehlt", akteur, ref: key, details: { art, vorher: (alt && alt.art) || null } });
+  return { ln: { ...ln0, [key]: rec }, rec };
+}

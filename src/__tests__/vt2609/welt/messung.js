@@ -481,7 +481,7 @@ export function k7KonfliktLesen() {
       // jour où il est joué. La première règle comptait le jour : elle accusait le plan définitif
       // de B08 du 14.12 de faire travailler le nouvel Auftrag dans la fenêtre, alors que ses vingt
       // Schichten sont datées du 04 au 08.01.2027 et que le Drehbuch le dit lui-même (« Kosten
-      // 2026 : 0,00 € »). Wilfrid a confirmé ce geste (ENTSCHEIDUNGEN-PORTE-5 §1) : il reste CONNU
+      // 2026 : 0,00 € »). Proprietaire a confirmé ce geste (ENTSCHEIDUNGEN-PORTE-5 §1) : il reste CONNU
       // de l'oracle, et il est rangé pour ce qu'il est, un geste qui JOUE le sol (WOCHE3 auftrag
       // planung : 14.12, B08 travaillé en 2027). L'accuser serait porter un motif faux.
       const geplant = planPforten.has(g.tor) ? wochenBeginn(eing.woche) : null;
@@ -522,7 +522,7 @@ function wochenBeginn(woche) {
  *
  *  La méthode est la même pour toutes, et c'est ce qui rend le tableau lisible : un monde jetable
  *  où novembre est clos depuis le 03.12, et le MÊME geste, daté dans novembre, à chaque porte. Ce
- *  qui est accepté est un constat, pas une faute de la porte : Wilfrid décidera sur la liste
+ *  qui est accepté est un constat, pas une faute de la porte : Proprietaire décidera sur la liste
  *  complète, pas porte par porte (il a déjà choisi de ne rien resserrer avant le test).
  *
  *  Le monde ÉCRIT : l'appelant lui donne un monde jetable et le rebâtit après. */
@@ -672,9 +672,9 @@ export async function beschriebeneGestenMessen(W) {
   const exporte = wortZaehlen(["src"], /export[^\n]*neuerMitarbeiterMitSpur/);
   out.pforten.einstellung = { porte: w3.einstellung.porte, tuer: w3.einstellung.tuer || null, spielbarAmBanc: exporte > 0,
     exporte,
-    vorkommen: wortZaehlen(["src/legacy/App.jsx"], /neuerMitarbeiterMitSpur/),
+    vorkommen: wortZaehlen(["src/modules/stammdaten/StammdatenSchirm.jsx"], /neuerMitarbeiterMitSpur/),
     grund: exporte > 0 ? "la fermeture d'App.jsx délègue à src/modules/verwaltung/mitarbeiterAnlegen.js, qui l'exporte : le banc la joue par une porte"
-      : "la fonction est une fermeture locale de src/legacy/App.jsx (déclarée à la ligne 18254) ; aucun module ne l'exporte, donc aucune porte ne l'atteint" };
+      : "la fonction est une fermeture locale de src/modules/stammdaten/StammdatenSchirm.jsx (déclarée à la ligne 376 ; T36 : sortie d'App.jsx) ; aucun module ne l'exporte, donc aucune porte ne l'atteint" };
 
   // L'ARGENT APRÈS : c'est ici que « aucun euro » se prouve ou tombe.
   out.nachher = await geld();
@@ -797,7 +797,7 @@ export function tagesZaehlerMessen(W) {
 }
 
 /** 13.10.2026 · LAUF 4 — LA SEMAINE DE 2027, CE QU'ELLE CONTIENT ET LA PREUVE DE SON ZÉRO EURO
- *  (étage 2 de l'ordre du 13.10). C'est la garde de la décision que Wilfrid a confirmée : le
+ *  (étage 2 de l'ordre du 13.10). C'est la garde de la décision que Proprietaire a confirmée : le
  *  nouvel Auftrag se PLANIFIE dans la fenêtre et se TRAVAILLE en 2027. L'oracle disait que le plan
  *  existe ; il ne disait pas ce qu'il contient, ni pourquoi pas un euro de 2026 ne bouge.
  *
@@ -1011,7 +1011,7 @@ export async function verriegelungFamilieMessen(W) {
     verriegelt: { was: "refusent dans le mois clos ET laissent passer dans le mois ouvert, écriture prouvée des deux côtés", pforten: par("verriegelt") },
     dienstTuer: { was: "passent dans le mois clos PARCE QUE l'app le prévoit : rôle permis et motif écrit, la correction entrant comme Nachtrag (durchfuehrung/abschluss.js:132-137). Règle lue, pas déduite.",
       pforten: DIENST_TUER.filter((k) => par("ohne Verriegelung").includes(k)) },
-    ohneVerriegelung: { was: "le geste passe POUR DE BON dans le mois clos, écriture prouvée, et aucune règle ne le prévoit : constat pour la liste de Wilfrid",
+    ohneVerriegelung: { was: "le geste passe POUR DE BON dans le mois clos, écriture prouvée, et aucune règle ne le prévoit : constat pour la liste de Proprietaire",
       pforten: par("ohne Verriegelung").filter((k) => !DIENST_TUER.includes(k)) },
     nichtBeweisbar: { was: "acceptent sans rien écrire : la porte n'est pas prouvée vue, et cela ne compte pas pour un trou", pforten: par("nicht beweisbar") },
     beidseitigAbgelehnt: { was: "refusent AUSSI dans le mois ouvert : leur refus ne prouve rien du verrou du mois", pforten: par("beidseitig abgelehnt") },
@@ -1030,7 +1030,7 @@ export async function verriegelungMessen() {
   const [g1, g2, g3, g4, g5, g6] = v.schritte;
   const essai = async (fn) => { try { await fn(); return { ergebnis: "accepté", motif: null }; }
     catch (e) { return { ergebnis: "refusé", motif: String((e && e.message) || e) }; } };
-  const out = { _: "Ce que l'app FAIT aujourd'hui du verrou du mois (BEFUNDE du 12.10, classes A et C ; décision de Wilfrid : rien n'est resserré avant le test). Les six gestes du Drehbuch du 16.12, par leurs portes, sur un monde jetable, plus le témoin contraire. Depuis le 28.10.2026 (Inhaber-Entscheid, EXT-05b) : une facture se rattache, se détache et se refuse AUSSI dans un mois de paie clos — la facture ne change aucun salaire — et la Zuordnung le note (`nach_abschluss`, Verlauf « nach Abschluss zugeordnet »).", datum: v.datum, quelle: v.quelle };
+  const out = { _: "Ce que l'app FAIT aujourd'hui du verrou du mois (BEFUNDE du 12.10, classes A et C ; décision de Proprietaire : rien n'est resserré avant le test). Les six gestes du Drehbuch du 16.12, par leurs portes, sur un monde jetable, plus le témoin contraire. Depuis le 28.10.2026 (Inhaber-Entscheid, EXT-05b) : une facture se rattache, se détache et se refuse AUSSI dans un mois de paie clos — la facture ne change aucun salaire — et la Zuordnung le note (`nach_abschluss`, Verlauf « nach Abschluss zugeordnet »).", datum: v.datum, quelle: v.quelle };
 
   // L'état des verrous AVANT : lu, jamais supposé. Novembre est clos depuis le 03.12.
   out.vorher = {};

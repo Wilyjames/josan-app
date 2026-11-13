@@ -11,7 +11,7 @@
 //   ④ Projektion, kein Entzug : keine Zeile von role_permissions ändert sich,
 //     die EL behält verlauf.alle_lesen und bekommt kein lohn.betraege_lesen ;
 //     die Server-Maske hat die Form der Bildschirm-Maske (gehaltMaskieren).
-//  G40 (Wilfrid 09.11.2026, 20261109110000) REMPLACE ① et ③ : « l'Einsatzleitung
+//  G40 (Proprietaire 09.11.2026, 20261109110000) REMPLACE ① et ③ : « l'Einsatzleitung
 //  ne voit en aucun cas les salaires ». L'EL perd lohn.select : la page du Verlauf
 //  de la paie ne lui montre plus RIEN (ni l'événement buero_kondition masqué, ni
 //  lohn_freigabe, qui portait encore un fixgehalt 1111 en clair). ① l'exige ;

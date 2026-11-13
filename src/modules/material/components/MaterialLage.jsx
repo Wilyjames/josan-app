@@ -8,7 +8,7 @@
 //  prévision (6.1), le retour par exception (6.4) et la cascade Storniert
 //  (6.5) se jouent dans les écrans où le geste a lieu — pas ici.
 // ============================================================
-import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useMemo, useState } from "react"; import VerlustMelden from "./VerlustMelden.jsx"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { clean, euro } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
@@ -55,7 +55,7 @@ export default function MaterialLage({ positionen = [], bestand = [] }) {
     ? einheitenWort(lage.einheiten[feld]) : lage[feld]);
 
   // ------------------------------------------------------------
-  //  04.09.2026 (règle 2 de Wilfrid) — audit C-6 / C-7 : les tuiles de « CE QUE
+  //  04.09.2026 (règle 2 de Proprietaire) — audit C-6 / C-7 : les tuiles de « CE QUE
   //  LE MATÉRIEL COÛTE POUR RIEN » nommaient une perte en euros et ne
   //  s'ouvraient sur rien. Cet écran est monté par le legacy avec DEUX props
   //  seulement (`positionen`, `bestand`) : aucun `goto` n'arrive ici, et le
@@ -102,7 +102,7 @@ export default function MaterialLage({ positionen = [], bestand = [] }) {
     // écran la matière du territoire (cartes, chiffres tabulaires, anneau
     // de focus sur les tuiles cliquables) sans toucher au `.kf-lt` que onze
     // autres écrans partagent.
-    <div className="kf-lt mat-lage">
+    <div className="kf-lt mat-lage">{/* H-MAT-VERLUST (12.11) : la perte en tête de Lage — rien sans l'interrupteur */}<VerlustMelden />
       {/* ---------- 6.3 ---------- */}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("📦")}</span>

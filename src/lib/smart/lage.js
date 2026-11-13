@@ -143,7 +143,7 @@ export function lageFuer(profil, welt, opt = {}) {
   const jetzt = txt(o.jetzt) || new Date().toISOString();
   const q = o.quellen && typeof o.quellen === "object" ? o.quellen : {};
   const erlaubt = Array.isArray(o.erlaubt) ? o.erlaubt : [];
-  const k = kompassFuerProfil(txt(profil), welt, { jetzt, aufschuebe: o.aufschuebe });
+  const k = kompassFuerProfil(txt(profil), weltMitKetten(welt, q), { jetzt, aufschuebe: o.aufschuebe });   // SMART CH7 : AUS = `welt` lui-même
 
   //  S084-1 : les seaux viennent de la LISTE des horizons, pour qu'un horizon
   //  ajouté ne laisse pas `horizonte[...]` à `undefined` et ne fasse pas
@@ -185,7 +185,7 @@ export function lageFuer(profil, welt, opt = {}) {
     ziel: d.id === DIMENSION.KOMPASS ? null : dimensionZiel(d.id, erlaubt),
   }));
 
-  return {
+  return lageMitSmart(txt(profil), welt, q, jetzt, {   // SMART CH7/CH8 (12.11.) : les vues à interrupteur, en fin de fichier
     gelesen: !!k.gelesen,
     kompass: k,
     horizonte,
@@ -196,7 +196,7 @@ export function lageFuer(profil, welt, opt = {}) {
       liste: Array.isArray(auftraegeListe) ? auftraegeListe : [],
       offen: auftraegeOffen ? auftraegeOffen.length : null,
     },
-  };
+  });
 }
 
 // ============================================================
@@ -228,3 +228,43 @@ export function lageQuellenAus({ ketten = undefined, projekte = undefined } = {}
     : projekte;
   return { ketten: offeneKetten, varianten: offeneVarianten };
 }
+
+// ============================================================
+//  SMART CH7 · 12.11.2026 — LES ÉTAPES DES KETTEN DANS LE KOMPASS ET LA VUE
+//  « KETTEN » DE LA LAGE (docs/PLAN-SMART-1112.md CH7), derrière
+//  read_from["smart.kette_kompass"] = "an". Code neuf EN FIN de fichier (les
+//  lignes au-dessus sont citées par numéro) ; les imports sont hissés.
+// ============================================================
+import { kettenSchritteWartend, kettenLage } from "../ketten/ketteKompass.js";
+import { KETTE_KOMPASS_SCHALTER, smartSchalterAn } from "../entscheidungen.js";
+
+function schalterAnLage(name) {
+  return smartSchalterAn(name);
+}
+
+/** EIN et chaînes lues (ou muettes) : la source des étapes en attente entre
+ *  dans le monde du Kompass. Sinon : `welt` lui-même, au bit près. */
+function ketteKompassAktiv(welt, q) {
+  return schalterAnLage(KETTE_KOMPASS_SCHALTER) && q && q.ketten !== undefined
+    && welt != null && typeof welt === "object";
+}
+function weltMitKetten(welt, q) {
+  return ketteKompassAktiv(welt, q) ? { ...welt, ketteSchritteWartend: kettenSchritteWartend(q.ketten) } : welt;
+}
+
+/** La Lage, plus les vues à interrupteur — rien de plus quand tout est AUS. */
+function lageMitSmart(profil, welt, q, jetzt, basis) {
+  return {
+    ...basis,
+    ...(ketteKompassAktiv(welt, q) ? { ketten: kettenLage(profil, q.ketten) } : null),
+    // SMART CH8 : les propositions de chaîne des échéances, pour CE profil —
+    // absentes quand l'interrupteur est AUS ; `null` = aucune source lue.
+    ...(schalterAnLage(VORSCHAU_KETTE_SCHALTER) && welt != null && typeof welt === "object"
+      ? { fristKetten: erneuerungVorschlaegeFuer(profil, erneuerungVorschlaege(welt, { jetzt }),
+        { darfOeffnen: darfSchreiben("kette", profil, schreibRechteAktuell()) }) } : null),
+  };
+}
+
+// SMART CH8 · 12.11.2026 — une échéance propose sa chaîne (read_from["smart.vorschau_kette"]).
+import { erneuerungVorschlaege, erneuerungVorschlaegeFuer, VORSCHAU_KETTE_SCHALTER } from "../ketten/erneuerung.js";
+import { darfSchreiben, schreibRechteAktuell } from "../roles.js";

@@ -208,9 +208,9 @@ describe("ANSCHLÄGE · R7 ③ — offeneLeser nomme, le ratio comptait", () => 
       .toEqual(["dispo:master"]);
     // Sa signature se range sous `d:<prénom>` (App.jsx) : l'annuaire dit à quel
     // rôle cette clé appartient, et la liste se vide enfin — vraiment.
-    await anschlaegeRepository.alsGelesen({ id, leserId: "d:wilfrid" });
+    await anschlaegeRepository.alsGelesen({ id, leserId: "d:proprietaire" });
     const mitAnnuaire = { ...quellen,
-      dispoProfile: { "w@josan.de": { email: "w@josan.de", drole: "master", name: "Wilfrid Nya" } } };
+      dispoProfile: { "w@josan.de": { email: "w@josan.de", drole: "master", name: "Proprietaire" } } };
     expect(offeneLeser(a, await sGet(LESUNGEN_KEY, {}), mitAnnuaire)).toEqual([]);
   });
 

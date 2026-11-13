@@ -1,5 +1,5 @@
 // RESPONSIVE de l'app MA RÉELLE — condition d'acceptation de tout lot design
-// (ordre de Wilfrid, relayé par A). Lance `vite` en développement (le compte de
+// (ordre de Proprietaire, relayé par A). Lance `vite` en développement (le compte de
 // recette `?dev=ma` et les données démo locales n'existent qu'ici : aucune base,
 // aucun réseau), ouvre chacun des 7 onglets du Mitarbeiter à 15 tailles et mesure :
 //   1. aucun défilement horizontal de la page ;
@@ -14,7 +14,7 @@
 // 844×390 (couché), 600×960, 768×1024, 1024×768, 1180×820, 1280×800, 1440×900, 1920×1080.
 // Limite : ce sont les écrans de la démo locale ; un écran avec des données plus
 // longues reste à mesurer. Usage : node scripts/v10/ma-groessen.mjs (code 0 = 0 défaut)
-import { chromium } from "playwright";
+import { chromium } from "../lib/playwright-garde.mjs";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 

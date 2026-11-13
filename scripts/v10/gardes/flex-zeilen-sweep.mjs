@@ -1,7 +1,7 @@
 // ============================================================
 //  LE BALAYAGE DES RANGÉES FLEX — 01.10.2026 (Wortlaut 308).
 //
-//  POURQUOI CET INSTRUMENT EXISTE. Wilfrid, capture de son téléphone à
+//  POURQUOI CET INSTRUMENT EXISTE. Proprietaire, capture de son téléphone à
 //  l'appui : « Ca par exemple c est une honte », puis « il y a tellement d
 //  endroit dans l app avec le meme defaut... c est deprimant ». Le défaut de
 //  la capture était UNE ligne de la feuille de style, corrigée le même jour.

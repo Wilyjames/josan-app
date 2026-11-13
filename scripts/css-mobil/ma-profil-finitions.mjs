@@ -1,5 +1,5 @@
 // ============================================================
-//  09.11.2026 · B.finitions-ma (ordre de Wilfrid via A, q95c ; ajout de A 2bnq/6i9o) — Profil MA :
+//  09.11.2026 · B.finitions-ma (ordre de Proprietaire via A, q95c ; ajout de A 2bnq/6i9o) — Profil MA :
 //   ① au téléphone (412), la page se resserre : monde vide < 4450 px de document (avant : 4618), monde réel < 4850 (avant : 4991),
 //      sans débordement horizontal à 360 et 412 ;
 //   ② « Schriftart » est une pilule de la palette (coin ≥ moitié de la hauteur, ▾ texte effacé, ≥ 44 px, contraste ≥ 4,5:1), à 412 ET 1440 ;
@@ -11,8 +11,9 @@
 //   --mutant : les règles « B.finitions-ma » de profilStil.js retirées de la feuille posée, et le bloc ③ retiré → ROUGE attendu.
 //  Code de sortie : 0 = vert, 1 = rouge.
 // ============================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module"; import { writeFileSync } from "node:fs";
-const require = createRequire(import.meta.url); const { chromium } = require("playwright");
+const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const pos = process.argv.slice(2).filter((a) => !a.startsWith("--")); const MUTANT = process.argv.includes("--mutant");
 const BASIS = pos[0] || "http://localhost:5173"; const AUS = pos[1] || "ma-profil-finitions.json";
 const BORNE = { vide: 4450, reel: 4850 };

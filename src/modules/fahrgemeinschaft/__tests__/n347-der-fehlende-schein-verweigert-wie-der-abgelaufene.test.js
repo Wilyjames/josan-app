@@ -1,7 +1,7 @@
 // ============================================================
 //  DÉFAUT n°347 — L'ABSENT REFUSE COMME LE PÉRIMÉ, À LA CRÉATION AUSSI.
 //
-//  Wortlaut 170 (décision de Wilfrid, 26.08, verbatim « Q16)a ») : « un
+//  Wortlaut 170 (décision de Proprietaire, 26.08, verbatim « Q16)a ») : « un
 //  salarié dont le permis n'est PAS au dossier ne reçoit pas de
 //  véhicule […] La Fahrgemeinschaft, seule exception mesurée,
 //  s'ALIGNE : personne ne conduit pour l'entreprise sans permis au

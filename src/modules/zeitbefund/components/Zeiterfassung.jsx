@@ -99,7 +99,7 @@ const feldWort = (f) => FELD_WORT[f] || String(f || "");
 const plage = (o) => (o && clean(o.von) && clean(o.bis))
   ? `${clean(o.von)}–${clean(o.bis)}` : null;
 
-// 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — LA CLEF DE
+// 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — LA CLEF DE
 // L'ENVOI. Elle est frappee UNE FOIS PAR GESTE, et elle VOYAGE DANS LA
 // CHARGE : c'est ce qui la rend utile. Les trois gestes de cet ecran partent
 // derriere une boite (`frage`), donc un double clic n'arrive pas a la porte ;
@@ -158,7 +158,7 @@ export default function Zeiterfassung({
   data = null, setMsgs = null,
 }) {
   const regel = sichtRegel(sicht); const klaerungErreichbar = ansichtenVon(drole).includes("ln");   // P022-2 : « Klärung » saute vers le LN-Management — fermé, avec son motif, pour un profil qui n'a pas cette vue (matrice vivante)
-  const maSitzung = istMaRolle(drole); const darf = !maSitzung && rechteDienst.darf("zeitbefund", drole, schreibRechte);   // EXT-20 (ordre de Wilfrid, 28.10.2026) : le Mitarbeiter n'est pas dans la matrice — la lui demander à chaque rendu écrivait un « Zugriff verweigert » par rendu (l'Ereignis du Screenshot) ; sa règle est celle de la case (maRecht.js, `istSperreVon`), la même que la porte
+  const maSitzung = istMaRolle(drole); const darf = !maSitzung && rechteDienst.darf("zeitbefund", drole, schreibRechte);   // EXT-20 (ordre de Proprietaire, 28.10.2026) : le Mitarbeiter n'est pas dans la matrice — la lui demander à chaque rendu écrivait un « Zugriff verweigert » par rendu (l'Ereignis du Screenshot) ; sa règle est celle de la case (maRecht.js, `istSperreVon`), la même que la porte
   const refus = darf ? "" : maSitzung ? tt(ZEIT_MA_NUR_IST) : (rechteDienst.fehler("zeitbefund", drole, schreibRechte,
     "Zeiterfassung") || tt("Dieses Profil darf hier nicht schreiben"));
   // LE DÉCOMPTE RESSERRE LA GARDE, IL NE L'ÉLARGIT PAS (clause 223). Six
@@ -319,7 +319,7 @@ export default function Zeiterfassung({
 
   const sage = (text, art) => { setMeldung(text); if (toast) toast(text, art); }; const spaeterGrund = (z) => grundNachAbschluss({ monatZu: monatZuIn(abschlussQ.data, z && z.tag), rolle: drole, frage, tt, text: [z && z.person && z.person.name, z && z.baustelle, z && z.tag ? berlinDatum(z.tag) : ""].filter(Boolean).join(" · ") });   // audit 11.11 : sur un mois CLOS, le motif que la porte exige se demande ici (spaeteKorrektur.js)
 
-  // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — LA CLEF DE
+  // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — LA CLEF DE
   // L'ENVOI. Elle est frappee UNE FOIS PAR GESTE, et elle VOYAGE DANS LA
   // CHARGE : c'est ce qui la rend utile ici. Les trois gestes de cet ecran
   // partent derriere une boite (`frage`), donc un double clic n'arrive pas a
@@ -500,7 +500,7 @@ export default function Zeiterfassung({
   });
 
   // ------------------------------------------------------------
-  //  27.10.2026 · R3.4 LOHN-PERF (Wilfrid : « surtout ici … c'est très lent »,
+  //  27.10.2026 · R3.4 LOHN-PERF (Proprietaire : « surtout ici … c'est très lent »,
   //  Lohn-Monat › Zeiterfassung, 413 lignes sur Staging). Chaque focus d'une
   //  case (`zelle`) et chaque saisie re-rendaient TOUTES les lignes : les
   //  gestes ci-dessus sont des fonctions neuves à chaque rendu, la ligne n'était
@@ -997,7 +997,7 @@ export default function Zeiterfassung({
                         <tr>
                           <th>{tt("Person")}</th>
                           <th>{tt("Plan")}</th>
-                          {sicht !== "sakra" ? <th>{tt("Ist (Sakra/Team)")}</th> : null}<th>{sicht === "lohn" ? tt("Ist (Lohn-Manager)") : tt("Ist")}</th>{/* Wilfrid, 28.10.2026 : Soll (Plan), Ist du Sakra et de son équipe, Ist du Lohn-Manager — côte à côte */}
+                          {sicht !== "sakra" ? <th>{tt("Ist (Sakra/Team)")}</th> : null}<th>{sicht === "lohn" ? tt("Ist (Lohn-Manager)") : tt("Ist")}</th>{/* Proprietaire, 28.10.2026 : Soll (Plan), Ist du Sakra et de son équipe, Ist du Lohn-Manager — côte à côte */}
                           <th className="num">{tt("Abweichung")}</th>
                           {/* UPDATE 16 : la double valeur. L'en-tête nomme
                               QUI décompte — « Abrechnung » seul laisserait
@@ -1336,7 +1336,7 @@ export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, re
 //
 //  CE QUE CETTE CASE MONTRE, DANS CET ORDRE, ET POURQUOI C'EST CET ORDRE :
 //   ① LA PROPOSITION, toujours en premier et toujours visible, même après un
-//     décompte. C'est la moitié de la phrase de Wilfrid : « avoir ce que le
+//     décompte. C'est la moitié de la phrase de Proprietaire : « avoir ce que le
 //     système propose ET ce que lui il abrechnen ». Une case qui ne montre
 //     que le résultat ne permet plus de voir qu'on s'en est éloigné.
 //   ② LE DÉCOMPTE, s'il existe. Sinon le bouton qui l'ouvre.
@@ -1614,7 +1614,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
                 onCommit={setNachtragGrund} />
             </label>
           ) : null}
-          {mindestGrundPflicht({ tag: z.tag, minuten, funktion: z.plan && z.plan.funktion, sd: sdQ.data || null, name: z.person && z.person.name }) ? <MindestGrundFeld value={mindestGrund} onCommit={setMindestGrund} /> : null}{/* Décision 41 : la pièce, CHOISIE dans le dépôt existant — aucun
+          {mindestGrundPflicht({ tag: z.tag, minuten, funktion: z.plan && z.plan.funktion, sd: sdQ.data || null, name: z.person && z.person.name, andereMinuten: z.andereMinutenTag || 0 }) ? <MindestGrundFeld value={mindestGrund} onCommit={setMindestGrund} /> : null}{/* Décision 41 : la pièce, CHOISIE dans le dépôt existant — aucun
               champ de fichier ici, donc aucun second magasin. Facultative. */}
           <label className="ze-abr-feld ze-abr-feld-breit">
           <span className="ze-abr-l">{tt("Beleg")}</span>

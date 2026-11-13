@@ -1,4 +1,4 @@
-import { lnAbgleichGilt } from "./lnAbgleich.js"; import { werkstudentOhneZulagen, VERTRAG_WERKSTUDENT_MIT_ZULAGEN } from "./lnOptimierung.js";   // 05.11.2026 · LN-KONFORMITÄT (Zuschläge / VMA je Vertrag) · 09.11.2026 · LN-OPTIMIERUNG ⑥
+import { schalterAn as uovSchalterAn } from "../data/backendFlag.js"; import { lnAbgleichGilt } from "./lnAbgleich.js"; import { werkstudentOhneZulagen, VERTRAG_WERKSTUDENT_MIT_ZULAGEN } from "./lnOptimierung.js";   // 05.11.2026 · LN-KONFORMITÄT (Zuschläge / VMA je Vertrag) · 09.11.2026 · LN-OPTIMIERUNG ⑥   · Q4 (A 06:41Z) : uovSchalterAn = lohn:urlaub_ohne_vertrag_unbezahlt, lu dans app_config au moment du calcul
 // ============================================================
 //  VERTRAGSARTEN & AZK — cahier §6 (Bloc 2.2) + Lohnsteuerklasse (Bloc 2.5)
 //
@@ -155,7 +155,7 @@ export function vmaVertragErlaubt(ma, sd, datum) {
 }
 
 // ---------- Überzeit — UNE seule règle, plus aucun réglage ----------
-//  DÉCISION DE WILFRID, 19.08.2026 (Wortlaut 154), verbatim :
+//  DÉCISION DE PROPRIETAIRE, 19.08.2026 (Wortlaut 154), verbatim :
 //      « les heures supplementaire vont au compteur »
 //      « et sont considerer le moi d apres »
 //
@@ -223,7 +223,7 @@ export function absenzBezahlt(sd, ma, kategorieId, datum) {
   const regel = sd && sd.absenzRegeln && sd.absenzRegeln[vertrag];
   if (regel && regel[kategorieId] != null) return !!regel[kategorieId];
   if (kategorieId === "krank") return krankBezahlt(ma); if (kategorieId === "up") return upRegelNeu(sd, datum) ? istVollzeit(ma) : true;   // QCM B3 (Inhaber, 30.10.2026) : « un mitarbeiter qui va au schulung est payer que s il est vollzeit » — Standard, la grille reste réglable
-  return true;
+  if (kategorieId === "urlaub" && !vertrag.trim() && urlaubOhneVertragUnbezahlt()) return false; return true;   // L-REFUS-9b · BA06-B2 : sans Vertragsart, pas d'Urlaub payé (Wortlaut 153) — interrupteur lohn:urlaub_ohne_vertrag_unbezahlt, AUS
 }
 
 // ---------- Lohnsteuerklasse 1–6 (Bloc 2.5 + n°102) ----------
@@ -297,3 +297,22 @@ export function azkKette(monate = [], startSaldo = 0) {
 // 09.11.2026 · LN-OPTIMIERUNG ⑥ — ab 01.12.2026 rechnet ein Werkstudent ohne Zuschläge und ohne VMA (Nachweise : 11 von 15) ;
 // diese Vertragsart gibt sie ihm zurück (Feld `mitZulagen`). Am Ende angehängt : die Zeilen oben werden mit Nummer zitiert.
 VERTRAGSARTEN.push({ ...VERTRAG_WERKSTUDENT_MIT_ZULAGEN });
+
+// ---------- L-REFUS-9b · BA06-B2 (12.11.2026 ; M1.ba-03b, 64ai) ----------
+//  Un Urlaub était payé à un Mitarbeiter SANS Vertragsart, alors que son Krank ne l'est
+//  pas (Wortlaut 153 : seul le Vollzeit y a droit ; un contrat inconnu n'est pas un
+//  Vollzeit). RÈGLE DE PAIE → derrière l'interrupteur `lohn:urlaub_ohne_vertrag_unbezahlt`,
+//  AUS par défaut (docs/schalter/lohn-urlaub-ohne-vertrag-unbezahlt.md) : AUS, la paie
+//  d'aujourd'hui, mot pour mot ; AN, l'Urlaub d'un MA sans Vertragsart n'est pas payé.
+//  Une case réglée dans `sd.absenzRegeln` garde le dernier mot (lue avant). Lecture
+//  paresseuse (`var` + fonction) : sûre même pendant un import circulaire.
+//  Bascule (Q4, A 06:41Z) : app_config read_from["lohn:urlaub_ohne_vertrag_unbezahlt"] = "an",
+//  lu À CHAQUE CALCUL (carte relue toutes les 5 min) ; PAS de variable de build. Absent,
+//  autre valeur, carte illisible : AUS. Bancs : …Setzen(true|false) force, …Setzen(null) rend la carte.
+export const URLAUB_OHNE_VERTRAG_SCHALTER = "lohn:urlaub_ohne_vertrag_unbezahlt";
+var URLAUB_OHNE_VERTRAG_UNBEZAHLT;   // undefined = la carte app_config ; true/false = forcé par un banc
+export function urlaubOhneVertragUnbezahlt() {
+  if (URLAUB_OHNE_VERTRAG_UNBEZAHLT !== undefined) return URLAUB_OHNE_VERTRAG_UNBEZAHLT;
+  try { return uovSchalterAn(URLAUB_OHNE_VERTRAG_SCHALTER) === true; } catch { return false; }
+}
+export function urlaubOhneVertragUnbezahltSetzen(an) { URLAUB_OHNE_VERTRAG_UNBEZAHLT = an == null ? undefined : !!an; }

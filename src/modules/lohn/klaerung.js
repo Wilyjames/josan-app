@@ -92,7 +92,7 @@ export const offeneFaelleImMonat = (liste, monat) =>
   offeneFaelle(liste).filter((f) => !monat || f.monat === monat);
 
 // ============================================================
-//  05.09.2026 — DÉCISION 26b DE WILFRID : UN CAS A UN NUMÉRO LISIBLE.
+//  05.09.2026 — DÉCISION 26b DE PROPRIETAIRE : UN CAS A UN NUMÉRO LISIBLE.
 //
 //  MESURÉ (12.fix.json, question 2) : « L'app ne porte AUCUN numéro lisible :
 //  l'id d'un cas est un crypto.randomUUID (rid()), et il n'apparaît nulle part
@@ -211,7 +211,7 @@ export const naechsteNummer = (liste, monat) => {
 //  horloge, NI tâche de fond, NI cloche de relance : le cahier demande qu'un
 //  cas en retard SE VOIE, pas qu'il agisse. Écrire une relance automatique
 //  serait trancher une règle de conduite (« au bout de combien de temps
-//  relance-t-on l'Einsatzleitung ? ») que Wilfrid n'a pas tranchée — et un
+//  relance-t-on l'Einsatzleitung ? ») que Proprietaire n'a pas tranchée — et un
 //  statut qui bougerait tout seul est exactement la signature d'échec nommée
 //  par le cahier (« le cas se ferme seul à l'échéance »).
 //
@@ -238,7 +238,7 @@ export const ueberfaelligeFaelle = (liste, heute = null) =>
   offeneFaelle(liste).filter((f) => istUeberfaellig(f, heute));
 
 // ============================================================
-//  03.09.2026 — WILFRID TRANCHE (Q1) : UN EINSATZ DONT LA DATE EST
+//  03.09.2026 — PROPRIETAIRE TRANCHE (Q1) : UN EINSATZ DONT LA DATE EST
 //  ILLISIBLE N'EST PLUS INVISIBLE.
 //
 //  LA GARDE DES DATES NE BOUGE PAS. `lib/dates.js#dayDate` rend `null`
@@ -412,7 +412,7 @@ const monatFreigeraeumt = async (liste, f, akteur) => {
 };
 
 // ============================================================
-//  04.09.2026 — WILFRID TRANCHE : TOUTE DÉCISION TRANCHÉE RESTE RÉVISABLE.
+//  04.09.2026 — PROPRIETAIRE TRANCHE : TOUTE DÉCISION TRANCHÉE RESTE RÉVISABLE.
 //
 //  « für Lohn freigegeben » est le dernier mot du circuit — et il ne parle pas
 //  que du cas : `offeneFaelleImMonat` (plus haut) le lit, et la clôture du mois
@@ -674,7 +674,7 @@ const _roh = {
   },
 
   // ============================================================
-  //  04.09.2026 — WILFRID TRANCHE : UN CAS OUVERT PAR ERREUR S'ÉCARTE
+  //  04.09.2026 — PROPRIETAIRE TRANCHE : UN CAS OUVERT PAR ERREUR S'ÉCARTE
   //  (audit ENTSCHEIDUNGEN-OHNE-RUECKWEG, ligne 91).
   //
   //  CE QUI ÉTAIT MESURÉ : `anlegen` (plus haut) ouvre un cas d'un clic —

@@ -16,12 +16,12 @@
 //  et que buildGeld) ; les conditions vivent dans stammdaten (édition via
 //  setStammdaten) — app = source unique. N'altère pas le Lohn v1.
 // ============================================================
-import { meldeLohnDivergenz } from "../../../lib/sentinelle.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import Verbandbuch from "../../arbeitsunfall/components/Verbandbuch.jsx"; import { ARBEITSUNFALL_SCHALTER } from "../../arbeitsunfall/logic.js"; import { schalterAn as t01SchalterAn } from "../../../data/backendFlag.js";   /* T01 (12.11) : Verbandbuch */
+import { meldeLohnDivergenz } from "../../../lib/sentinelle.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { useWurzelMarke, stFormKette } from "../../gemeinsam/wurzelMarke.js"; import Verbandbuch from "../../arbeitsunfall/components/Verbandbuch.jsx"; import { ARBEITSUNFALL_SCHALTER } from "../../arbeitsunfall/logic.js"; import { schalterAn as t01SchalterAn } from "../../../data/backendFlag.js";   /* T01 (12.11) : Verbandbuch */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { NUR_SUIVI_ROLLEN } from "../rechte.js";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js"; import RechnungsausgangImport from "./RechnungsausgangImport.jsx";   // G1 (Wilfrid 09.11.2026)
+import { useQuery, useQueryClient } from "@tanstack/react-query"; import LohnPostfach from "./LohnPostfach.jsx"; import { lohnPostfachAn } from "../lohnPostfach.js"; import { readFromKarte, schalterAn } from "../../../data/backendFlag.js"; // M2.reste-non-fait 12.11 : Wortlaut 525 Lohn-Postfach, AUS postfach:lohn (collé)
+import { tt } from "../../../i18n.js"; import RechnungsausgangImport from "./RechnungsausgangImport.jsx";   // G1 (Proprietaire 09.11.2026)
 import { clean, euroTausend as euro, fmtH, gleicherName, namensSchluessel, rund2 } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
 import { dateLabel, monthKey, monthLabel, dayDate, DAYS_S, heuteIso, berlinDatum } from "../../../lib/dates.js";
 // 04.09.2026, scénario S34 — « die Waisenzeile, die ihren Namen behält ». La
@@ -93,14 +93,14 @@ import { lohnRepository, LOHN_FREIGABE_QK, istFreigegeben, lohnDokumentSperrText
 import { darfLohn } from "../rechte.js"; import AbwesenheitHinweise from "./AbwesenheitHinweise.jsx";   // QCM B5
 import { frage } from "../../../lib/frage.js"; import { datevPnrPruefliste, datevPnrVerweigern } from "../../../lib/datevPersonalnr.js"; import SammelFreigabeKnopf from "./SammelFreigabeKnopf.jsx"; import SammelRuecknahmeKnopf from "./SammelRuecknahmeKnopf.jsx"; import { freigabeFehler } from "../sammelfreigabe.js";   // 15-H1 (W2-e) : Sammel-Freigabe
 // §8.2 — le Prüfassistent : les dix anomalies, la simulation avant clôture.
-import PruefassistentPanel from "./PruefassistentPanel.jsx";
+import PruefassistentPanel from "./PruefassistentPanel.jsx"; import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx";   // PLAN SMART 12.11 · CH5 : « Verbunden » sur le mois (AUS smart.verbunden_alle)
 import { sonstigeAntraegeRepository } from "../../antraege/repository.js";
 import { useLohnabzuege, useVerbrauchsWochen } from "../../kraftstoff/hooks.js";
 // Clause 419 ④ : la semaine payee au-dela du seuil sur son estimation entre au
 // Pruefassistent, lue par la meme porte que le Leitstand du Kraftstoff.
 import { verbrauchPruefPunkte, wochenTage } from "../../kraftstoff/verbrauchSchaetzung.js";
 // P8 : la clôture vit là où les chiffres du mois se forment.
-import MonatsAbschluss from "../../abschluss/components/MonatsAbschluss.jsx"; import { abschlussPruefung, abweichungZumSchnappschuss } from "../../abschluss/logic.js"; import { abschlussRepository } from "../../abschluss/repository.js";
+import MonatsAbschluss from "../../abschluss/components/MonatsAbschluss.jsx"; import { abschlussPruefung, abweichungZumSchnappschuss, KONSTAT_PFLICHT_SCHALTER } from "../../abschluss/logic.js"; import { abschlussRepository } from "../../abschluss/repository.js";
 import {
   PERIODEN, periodeLabel, periodenKey, periodenTitel,
   berechneLohnMonat, maVerlauf, maMonatDetail, monateVerfuegbar,
@@ -129,9 +129,9 @@ import { lohnZeilenAus, lohnAnomalien, lohnBlocker as lohnBlockerVon } from "../
 // Export premium (gabarit unique navy/or — PLAN-V2 §11)
 import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/export/dokument.js";
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
-import { erzeugePremiumExcel } from "../../../lib/export/excel.js";
+import { erzeugePremiumExcel } from "../../../lib/export/excel.js"; import { bussgeldAbzugAn } from "../../fuhrpark/bussgeld.js"; import { fuhrparkAbzugRepository } from "../fuhrparkAbzug.js";   // T07
 import { exEuro, exStundenDez, dateiName, lohnDateiname, csvMitBom } from "../../../lib/export/brand.js";
-import { mitarbeiterVerlaufDokument } from "../export.js"; import AzkAuszahlungFelder from "./AzkAuszahlungFelder.jsx"; import VmaAussendienstFeld from "./VmaAussendienstFeld.jsx"; import AzkModusJeMa from "./AzkModusJeMa.jsx"; import FeiertageListe from "./FeiertageListe.jsx"; import { StammdatenSchreiben } from "./nachweis/stammdatenSchreiben.js"; import AzkMonatsentscheid from "./AzkMonatsentscheid.jsx"; import { useAzkAuszahlung, AZK_EINSTELLUNGEN_QK, AZK_AUSZAHLUNG_KETTE_QK, azkAuszahlungKetteLesen } from "../useAzkAuszahlung.js"; import { lohnMonatZeileRechner, geldMonateVon } from "../lohnMonatRezept.js"; import { lohnAusgleichBauer } from "../lohnMonatQuelle.js"; import { kategorienJeMaBauer, lohnEinsaetzeAus, lohnMonatKonfig, lohnMonatArgumente, ausgleichArgument, useLohnStatusMap, lohnZaehltMarkiert } from "../lohnMonatQuelle.js"; import { istUnentschieden } from "../../zeitbefund/logic.js";   // EXT-15 · B-13 (K1E-17) · ZF-04 : istUnentschieden (l'import AVANT le commentaire, train 24)
+import { mitarbeiterVerlaufDokument } from "../export.js"; import AzkAuszahlungFelder from "./AzkAuszahlungFelder.jsx"; import VmaAussendienstFeld from "./VmaAussendienstFeld.jsx"; import AzkModusJeMa from "./AzkModusJeMa.jsx"; import FeiertageListe from "./FeiertageListe.jsx"; import { StammdatenSchreiben } from "./nachweis/stammdatenSchreiben.js"; import AzkMonatsentscheid from "./AzkMonatsentscheid.jsx"; import { useAzkAuszahlung, AZK_EINSTELLUNGEN_QK, AZK_AUSZAHLUNG_KETTE_QK, azkAuszahlungKetteLesen } from "../useAzkAuszahlung.js"; import { lohnMonatZeileRechner, geldMonateVon } from "../lohnMonatRezept.js"; import { lohnAusgleichBauer } from "../lohnMonatQuelle.js"; import { kategorienJeMaBauer, lohnEinsaetzeAus, lohnMonatKonfig, lohnMonatArgumente, ausgleichArgument, useLohnStatusMap, lohnZaehltMarkiert } from "../lohnMonatQuelle.js"; import { istUnentschieden } from "../../zeitbefund/logic.js"; import { lnVorbereitetNurAufWunsch } from "../../../lib/lnPapier.js";   // EXT-15 · B-13 (K1E-17) · ZF-04 : istUnentschieden (l'import AVANT le commentaire, train 24) ; 12.11 abschluss-ln-box : lnVorbereitetNurAufWunsch (ligne neutre)
 
 // Bloc 11 (mission 48) : le filtre de la recherche globale par Mitarbeiter.
 const sucheTrifft = (suche, name) =>
@@ -343,7 +343,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   onVorschau = null,
   // Clause 419 ④ : les semaines estimees du Kraftstoff (`null` tant que non lues).
   alleWochen = null }) {
-  // 02.09.2026 (décision de Wilfrid, K-1417) — LE MOIS OÙ L'ON VIT S'OUVRE
+  // 02.09.2026 (décision de Proprietaire, K-1417) — LE MOIS OÙ L'ON VIT S'OUVRE
   // TOUJOURS, même vide : on doit pouvoir y lire le zéro, qui est la réponse
   // juste. `monateVerfuegbar` reste PURE (ses bancs ne dépendent d'aucune
   // horloge) ; c'est ici que l'horloge entre, à un seul endroit.
@@ -453,7 +453,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   const res = useMemo(
     () => berechneLohnMonat(lohnMonatArgumente({ einsaetze, sd, konfig, ist, monat: mk, statusMap, kategorienJeMaFuer, befund, sonderfaelle, azkAuszahlungFuer, ausgleichFuer })),   // AUD-D16-G5-012 : les arguments de la sous-vue de l'App, mot pour mot · LN-ABGLEICH : + der Ausgleich des wieder geöffneten Vormonats
     [einsaetze, sd, konfig, ist, mk, statusMap, kategorienJeMaFuer, befund, sonderfaelle, azkAuszahlungFuer, ausgleichFuer]
-  ); const konstatOffenAnzahl = useMemo(() => konstatOffenImMonat({ einsaetze, konfig, ist, befund, monat: mk, statusMap }), [einsaetze, konfig, ist, befund, mk, statusMap]); const konstatJeName = useMemo(() => konstatOffenJeName({ einsaetze, konfig, ist, befund, monat: mk, statusMap }), [einsaetze, konfig, ist, befund, mk, statusMap]); /* 15-M6 : la même porte, par homme */ const bstStand = useMemo(() => bestaetigungsStandImMonat({ einsaetze, monat: mk, fremdJeWoche }), [einsaetze, mk, fremdJeWoche]);   // 27.10.2026 : D2, ce que la paie retient, dit au Prüfassistent ; Smoke R3 : et pourquoi 0 Einsätze
+  ); const konstatOffenAnzahl = useMemo(() => konstatOffenImMonat({ einsaetze, konfig, ist, befund, monat: mk, statusMap }), [einsaetze, konfig, ist, befund, mk, statusMap]); const konstatJeName = useMemo(() => konstatOffenJeName({ einsaetze, konfig, ist, befund, monat: mk, statusMap }), [einsaetze, konfig, ist, befund, mk, statusMap]); /* 15-M6 : la même porte, par homme */ const bstStand = useMemo(() => bestaetigungsStandImMonat({ einsaetze, monat: mk, fremdJeWoche, konfig, statusMap }), [einsaetze, mk, fremdJeWoche, konfig, statusMap]);   // 27.10.2026 : D2, ce que la paie retient, dit au Prüfassistent ; Smoke R3 : et pourquoi 0 Einsätze
 
   // P8 : l'état du mois — ce qui reste ouvert avant de pouvoir le fermer.
   // CORRECTION 08.08 : `offeneIstZeiten` n'était alimenté PAR PERSONNE. Le
@@ -487,7 +487,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // Les retenues carburant passent par leur propre hook — même source que
   // l'onglet Abzüge, jamais un second calcul.
   const az = useLohnabzuege({ monat: mk, bearbeiter: abzugBearbeiter(wer) });   // P053-5 : le nom du compte, le mot en repli seulement
-  const kraftstoffOffen = useMemo(() => (az.offen || []), [az.offen]);
+  const kraftstoffOffen = useMemo(() => (az.offen || []), [az.offen]); const verbundenWelt = useMemo(() => { const w = { jetzt: new Date().toISOString(), lohnRes: res || null, stammdaten: sd || null, vorschuesse: vorschuesseOffen, statusMap: statusMap || null }; if (!az.laedt) w.lohnabzuege = az.offen || []; return w; }, [res, sd, vorschuesseOffen, statusMap, az.laedt, az.offen]);   // PLAN SMART 12.11 · CH5 : le monde du mois tel que l'onglet l'a lu ; les retenues restent ABSENTES tant qu'elles se lisent (« nicht gelesen », jamais 0)
   // Clause 419 ④ : les semaines estimees, lues seulement sur l onglet du mois.
   // R3.4 Lohn-Perf : et seulement CELLES DU MOIS — `verbrauchPruefPunkte` ne
   // garde que les semaines dont le lundi (wochenTage[0]) tombe dans `mk`, et
@@ -505,10 +505,10 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // tableau, le PDF, l'Excel, le CSV et le DATEV lisent tous celui-là. Le
   // Prüfassistent, lui, garde `res` brut — il simule ce qui reste OUVERT
   // avant clôture, ce qui n'est pas la même question.
-  const resA = useMemo(
+  const fpAbzugAn = bussgeldAbzugAn(); const fpAbzQ = useQuery({ queryKey: ["lohn", "fuhrpark_abzug", "bestaetigt"], queryFn: () => fuhrparkAbzugRepository.bestaetigte(), enabled: fpAbzugAn }); const fpAbzListe = fpAbzugAn ? fpAbzQ.data : undefined; const resA = useMemo(   // T07 : les retenues Fuhrpark CONFIRMÉES par le Lohn — interrupteur fuhrpark:bussgeld_abzug ; AUS : pas de requête, liste vide, calcul inchangé
     () => mitAbzuegen(res, abzuegeJeMitarbeiter({
-      antraege: ((vorQ.data || {}).antraege) || [], kraftstoff: az.liste || [], monat: mk })),
-    [res, vorQ.data, az.liste, mk]
+      antraege: ((vorQ.data || {}).antraege) || [], kraftstoff: az.liste || [], monat: mk, fuhrpark: fpAbzListe || [] })),
+    [res, vorQ.data, az.liste, mk, fpAbzListe]
   );
   // Les anomalies GRAVES + les vacations payées zéro euro : c'est cela qui
   // doit empêcher de fermer un mois. Mêmes lignes que le panneau §8.2.
@@ -550,8 +550,8 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
 
   const pruefung = useMemo(() => abschlussPruefung({ einsaetze, statusMap, monat: mk,
     offeneIstZeiten, lnState, lohnBlocker: lohnBlocker.gesamt,
-    offeneKlaerungen: offeneKlaerungen.length, nachweisTage, nurBestaetigt: !!(konfig && konfig.nurBestaetigt) }),
-  [einsaetze, statusMap, mk, offeneIstZeiten, lnState, lohnBlocker, offeneKlaerungen, nachweisTage, konfig]);
+    offeneKlaerungen: offeneKlaerungen.length, nachweisTage, nurBestaetigt: !!(konfig && konfig.nurBestaetigt), wochen: lnVorbereitetNurAufWunsch() ? alleWochen : null, offeneKonstate: konstatOffenAnzahl, konstatPflicht: (() => { try { return schalterAn(KONSTAT_PFLICHT_SCHALTER); } catch { return false; } })() }),   // 12.11 abschluss-ln-box : la box entière, comme l'écran 07 (AUS : c502)   // + FAUTE-A2-partiels-21 : constats ouverts (AUS abschluss.durchfuehrung_pflicht)
+  [einsaetze, statusMap, mk, offeneIstZeiten, lnState, lohnBlocker, offeneKlaerungen, nachweisTage, konfig, alleWochen, konstatOffenAnzahl]);
 
   // BUGS-947 · S165-2 / S165-5 — LE MOIS D'AVANT EST CELUI DU CALENDRIER,
   // pas « la case précédente de la barre ». `monate` ne liste que les mois
@@ -762,7 +762,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     return s && s.gruende && s.gruende.length ? s.gruende : null;
   };
   // ============================================================
-  //  04.09.2026 — RÈGLE (1) DE WILFRID : LA FREIGABE SE DEMANDE (audit A1-1).
+  //  04.09.2026 — RÈGLE (1) DE PROPRIETAIRE : LA FREIGABE SE DEMANDE (audit A1-1).
   //
   //  « Lohn freigeben » partait au premier clic : c'est le geste par lequel
   //  l'argent d'un homme s'arrête et part en Lohnbuchhaltung. On nomme donc
@@ -1044,7 +1044,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       <PruefassistentPanel res={res} monat={mk} sd={sd} statusMap={statusMap}
         vorschuesse={vorschuesseOffen} kraftstoff={kraftstoffOffen}
         vormonatBrutto={vormonatBrutto} onZiel={onZiel} vormonate={vormonate}
-        kraftstoffVerbrauch={kraftstoffVerbrauch} konstatOffen={konstatOffenAnzahl} bstStand={bstStand} abschluss={abschlussSatz} />
+        kraftstoffVerbrauch={kraftstoffVerbrauch} konstatOffen={konstatOffenAnzahl} bstStand={bstStand} abschluss={abschlussSatz} /><VerbundenKnopf objekt={{ art: "monat", monat: mk }} welt={verbundenWelt} profil={drole} onGehZu={onZiel || null} />
       <section className="sec">
         <div className="sec-h"><span className="sec-n">€</span>
           <span className="sec-t" data-anker="lohn-monat-ouvrir">{tt("LOHN-MONAT — AUTOMATISCH")}</span><span className="wchip" data-testid="abrechnung-baustelle-chip" style={{ marginLeft: 8 }} title={tt("Abrechnung Baustelle: Grundlohn + Funktionszusatz je Code, Zuschläge ÜZ/NZ/SZ/FZ auf den Grundlohn, VMA, AZK (Aufbau einbehalten, im Folgemonat ausgezahlt). Das Büro rechnet getrennt unter Lohn › Büro.")}>🛠 {tt("Abrechnung Baustelle")}</span>
@@ -1135,7 +1135,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
             {" "}{tt("Bezahlte Abwesenheiten (Urlaub, Krank, UP, Feiertag) zählen im Brutto — nackter Grundlohn, ohne Zuschläge.")}
           </div>
           {/* ============================================================
-              03.09.2026 — WILFRID TRANCHE (Q4). LE CHIFFRE NE SE VÉRIFIE PAS
+              03.09.2026 — PROPRIETAIRE TRANCHE (Q4). LE CHIFFRE NE SE VÉRIFIE PAS
               À LA CALCULETTE, ET IL DOIT LE DIRE.
 
               MESURE (R02, ce matin, modules/lohn/nachweis.js l.313) :
@@ -1215,7 +1215,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
                   <th>{tt("Mitarbeiter")}</th><th className="r">{tt("Einsätze")}</th>
                   <th className="r">{tt("Netto h")}</th><th className="r">{tt("Grundlohn")}</th>
                   <th className="r">{tt("Zuschläge")}</th><th className="r">{tt("Brutto €")}</th>
-                  {/* n°113 — Wilfrid, 11.08 : « le montant SANS Abzüge, après
+                  {/* n°113 — Proprietaire, 11.08 : « le montant SANS Abzüge, après
                       le montant AVEC Abzüge », et « ça doit être dans Lohn ».
                       Le Verlauf l'avait ; ce tableau-ci, celui de tout le
                       mois, s'arrêtait au Brutto. */}
@@ -1302,7 +1302,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
           n'y a rien à figer, et une clôture posée d'avance rendrait ensuite
           chaque Einsatz de ce mois-là refusé par `monatsWache`. La phrase
           remplace le bloc : le refus se LIT, il ne se devine pas. */}
-      <AbwesenheitHinweise antraege={antraegeQ.data} sd={sd} monat={mk} />{/* QCM B5 */}<AzkMonatsentscheid monat={mk} sd={sd} einsaetze={einsaetze} kategorienJeMaFuer={kategorienJeMaFuer} ist={ist} befund={befund} darf={darfFreigeben} monatZu={!!(abschlussSatz && abschlussSatz.status === "geschlossen")} toast={toast} />{/* 05.11.2026 · AZK-Monatsentscheid des Lohnmanagers (Recht « lohn ») */}{nurLesen
+      <AbwesenheitHinweise antraege={antraegeQ.data} sd={sd} monat={mk} urlaubKonto={(vwQ.data && vwQ.data.urlaubKonto) || null} />{/* QCM B5 · 12.11 : le compte Urlaub de la Verwaltung (vwQ, l.439, même clé que useVerwaltung — aucune requête de plus) */}<AzkMonatsentscheid monat={mk} sd={sd} einsaetze={einsaetze} kategorienJeMaFuer={kategorienJeMaFuer} ist={ist} befund={befund} darf={darfFreigeben} monatZu={!!(abschlussSatz && abschlussSatz.status === "geschlossen")} toast={toast} />{/* 05.11.2026 · AZK-Monatsentscheid des Lohnmanagers (Recht « lohn ») */}{nurLesen
         ? <div className="hint">🔒 {tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.")}</div>
         : <MonatsAbschluss monat={mk} monatLabel={monthLabel(mk)} pruefung={pruefung}
           lohnRes={resA} drole={drole} toast={toast} goto={goto} ausgleichEigen={ausgleichEigen} bezahltAlt={ausgleichFuer.bezahltAlt}
@@ -1477,7 +1477,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
 
   // 11.08 — LES ABZÜGE DE CETTE PERSONNE, PÉRIODE PAR PÉRIODE.
   //
-  // Wilfrid : « ça doit être dans Lohn », et « qu'on voie le montant SANS
+  // Proprietaire : « ça doit être dans Lohn », et « qu'on voie le montant SANS
   // Abzüge, après le montant AVEC Abzüge ». Les deux sources sont celles qui
   // les DÉTIENNENT — les Vorschüsse coupés (module Anträge) et les coupures
   // carburant confirmées (module Kraftstoff) — et non un compteur recopié
@@ -1522,7 +1522,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
       // l'autorité » (02.09.2026, agents). Quinze lignes plus haut, la porte
       // du Vorschuss applique déjà la loi du n°321/n°345 — `gleicherName` —
       // pendant que celle-ci comparait deux chaînes brutes. Décision de
-      // Wilfrid du 26.08 (Wortlaut 169) : « Hans Müller » et « hans müller »
+      // Proprietaire du 26.08 (Wortlaut 169) : « Hans Müller » et « hans müller »
       // sont le MÊME homme, PARTOUT. Les deux moitiés d'un seul montant
       // posaient deux questions différentes : la coupe n'entrait jamais dans
       // le Verlauf, et l'écran affichait une Auszahlung trop haute.
@@ -1808,7 +1808,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
                   <th className="r">{tt("Zuschläge")}</th><th className="r">{tt("Abw. bez.")}</th>
                   {miVerlauf && <th className="r">{tt("Aufstockung 8 h")}</th>}{/* AUD-D16-G5-003 (04.11.2026) : la colonne n'existe que si le plancher paie quelque chose, comme aux exports */}
                   {azkVerlauf && <th className="r">{tt("AZK-Geld")}</th>}{agVerlauf && <th className="r">{tt("Ausgleich Vormonat")}</th>}<th className="r">{tt("Brutto €")}</th>{vmaVerlauf && <th className="r">{tt("VMA")}</th>}
-                  {/* 11.08 (Wilfrid) : « on doit voir le montant SANS Abzüge,
+                  {/* 11.08 (Proprietaire) : « on doit voir le montant SANS Abzüge,
                       après le montant AVEC Abzüge » — et « ça doit être dans
                       Lohn », pas au Protokoll global. Ici, à côté des heures
                       qui produisent le Brutto. */}
@@ -1915,7 +1915,7 @@ const spurVorher = {};
 // Un taux en lecture : « 16,50 » (virgule allemande), ou le signe du vide.
 // Inhaber 30.10.2026 : dit désormais `matrixZelle` (stundensatz.js) — le taux DU JOUR, « 15 (Std.) » hérité, « 0 € » marqué.
 
-function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = null }) { const darfZ = darfZuschlaegeBearbeiten(drole);   // K3-ZUSCHLAG-SAETZE : lohn.zuschlaege_bearbeiten — ohne Recht LESEND (Rechte-Regel 6491613069 ②, K3-PRÜFER-G 6522716428)
+function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = null }) { const formMarke = useWurzelMarke("data-rf-form", stFormKette); /* M3 11.11 PR-verw-l-06 */ const darfZ = darfZuschlaegeBearbeiten(drole);   // K3-ZUSCHLAG-SAETZE : lohn.zuschlaege_bearbeiten — ohne Recht LESEND (Rechte-Regel 6491613069 ②, K3-PRÜFER-G 6522716428)
   const konfig = kf.konfig;
   // 24.09.2026 (VT2609, BE|lohn|lohn-stundenloehne) — les fonctions que
   // chaque homme exerce, pour les nommer sous son nom au tableau des
@@ -2064,7 +2064,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
     setStammdaten({ ...sd, absenzRegeln: A });
   };
 
-  // DÉCISION WILFRID 07.08 (JOSAN-P0-005) : « je dois pouvoir einstellen cela
+  // DÉCISION PROPRIETAIRE 07.08 (JOSAN-P0-005) : « je dois pouvoir einstellen cela
   // dans l'app » — UNE source. NZ/SZ/FZ écrivent directement la RÈGLE de
   // Zuschlag correspondante (celle que la paie applique) ; le Nachweis en
   // dérive ses taux. ÜZ n'est pas une règle horaire : il reste à part.
@@ -2121,7 +2121,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
   // ============================================================
   //  05.09.2026 · BEFUND LNS-005 — LE CHOIX A OU B, ICI, EN DEUX OPTIONS.
   //
-  //  ORDRE DE WILFRID (05.09, 23 h 15) : « programme de telle sorte qu'on
+  //  ORDRE DE PROPRIETAIRE (05.09, 23 h 15) : « programme de telle sorte qu'on
   //  puisse choisir soit A soit B ». Le VMA — 14,00 € par jour dès 8 h nettes
   //  en déplacement, exonéré d'impôt et de charges — était CALCULÉ et IMPRIMÉ
   //  dans « Lohnkosten-Gesamt » du Stundenzettel, et ne sortait par AUCUNE
@@ -2337,8 +2337,8 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
         <div className="sec-h"><span className="sec-n">{secIkone("⚙")}</span>
           <span className="sec-t">{tt("AUTOMATISCHER LOHN — REGELN")}</span></div>
         <div className="sec-b">
-          <div className="st-form">
-            {/* D1, 26.10.2026 — décision de Wilfrid : « jamais de Zuschläge » sur un Ausfall bezahlt. La case
+          <div className="st-form" ref={formMarke}>
+            {/* D1, 26.10.2026 — décision de Proprietaire : « jamais de Zuschläge » sur un Ausfall bezahlt. La case
                 « Ausfall (bezahlt): Zuschläge einrechnen » est RETIRÉE : à partir du 01.10.2026 le moteur ne l'écoute
                 plus (lib/lohn.js#ausfallZuschlagAltRecht) ; la valeur rangée ne vaut que pour les mois déjà payés. */}
             <label className="chk"><input type="checkbox" data-anker="lohn.konfig.nurBestaetigt" checked={!!konfig.nurBestaetigt}
@@ -2607,7 +2607,7 @@ function upRegelAbSetzen(sd, setStammdaten, journal, wert) {
 // ============================================================
 //  Écran — onglets internes
 // ============================================================
-export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStammdaten = null, toast, drole, goto, onZiel, lnState = {}, rechnreg = null, setRechnreg = null,   // G1 (Wilfrid 09.11.2026) : le Rechnungsausgang, importé par Lohn chaque mois (onglet Büro)
+export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStammdaten = null, toast, drole, goto, onZiel, lnState = {}, rechnreg = null, setRechnreg = null,   // G1 (Proprietaire 09.11.2026) : le Rechnungsausgang, importé par Lohn chaque mois (onglet Büro)
   // 07.10.2026 · SMART v2, lot J : `onVorschau(quellen)` — voir MonatTab.
   onVorschau = null,
   // I1 · update 16 : la carte des Befunds descend de App.jsx avec le sidecar
@@ -2629,7 +2629,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
   // d'autre du module Lohn (pas de Nachweis, Abzüge, Klärung, Konditionen).
   //
   // 01.10.2026 · LE QUALITÄTSMANAGEMENT Y ENTRE, et la raison est mesurée.
-  // Wilfrid lui a ouvert la paie en LECTURE (clause 309 : « nn il doit lire
+  // Proprietaire lui a ouvert la paie en LECTURE (clause 309 : « nn il doit lire
   // ca..pour pouvoir signaler quand linfo est manquante »), donc il voit cet
   // écran. Mais le Prüfassistent complet envoie vers la Durchführung, les
   // Bestätigungen et le carburant, trois écrans que des cloisonnements décidés
@@ -2775,7 +2775,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
           </>}
           <button className={seg === "buero" ? "on" : ""} onClick={() => setSeg("buero")}>{tt("Büro")}</button>
           {!nurSuivi && <>
-            <button className={seg === "abzuege" ? "on" : ""} onClick={() => setSeg("abzuege")}>{tt("Abzüge")}</button>
+            {lohnPostfachAn(readFromKarte()) && <button className={seg === "postfach" ? "on" : ""} data-anker="lohn.reiter-postfach" onClick={() => setSeg("postfach")}>📥 {tt("Postfach")}</button>}<button className={seg === "abzuege" ? "on" : ""} onClick={() => setSeg("abzuege")}>{tt("Abzüge")}</button>
             <button className={seg === "klaerung" ? "on" : ""} onClick={() => setSeg("klaerung")}>{tt("Klärung")}</button>
             <button className={seg === "konditionen" ? "on" : ""} onClick={() => setSeg("konditionen")}>{tt("Konditionen")}</button> <button className={seg === "azk" ? "on" : ""} onClick={() => setSeg("azk")} data-testid="lohn-azk-einstellungen-tab">{tt("AZK-Einstellungen")}</button>
           </>}
@@ -2798,7 +2798,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
           finissent toujours par ne plus dire pareil. */}
       {seg === "abzuege" && <LohnabzuegeTab bearbeiter={abzugBearbeiter(wer)} toast={toast} suche={suche}
         einsaetze={einsaetze} sd={sd} konfig={kfg} ist={ist} statusMap={statusMap} drole={drole} befund={befund} kategorienJeMaFuer={kategorienJeMaFuer} sonderfaelle={sonderfaelle} />}
-      {seg === "klaerung" && <KlaerungTab einsaetze={einsaetze} sd={sd} toast={toast} suche={suche} drole={drole} />}
+      {seg === "postfach" && !nurSuivi && lohnPostfachAn(readFromKarte()) && <LohnPostfach onSeg={setSeg} />}{seg === "klaerung" && <KlaerungTab einsaetze={einsaetze} sd={sd} toast={toast} suche={suche} drole={drole} />}
       {/* BEFUND LNS-005 : le régime VMA passe par une PORTE gardée — l'onglet
           lui donne donc le profil de la session, comme les boutons d'export. */}
       {seg === "konditionen" && <KonditionenTab sd={sd} setStammdaten={setStammdaten} kf={kf} toast={toast} drole={drole} goto={goto} />}{seg === "azk" && <AzkEinstellungen sd={sd} toast={toast} drole={drole} />}{seg === "azk" && <AzkModusJeMa sd={sd} setStammdaten={setStammdaten} toast={toast} drole={drole} />}{/* 30.10.2026 · K1-AZK : les réglages de l'AZK, « gültig ab », par le Lohnmanager (porte : lohn/azkEinstellungen.js). */}

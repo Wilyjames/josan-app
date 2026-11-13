@@ -26,7 +26,7 @@ import { offeneKaskadenHinweise, kaskadeWiederaufnahmeVorschau, baustelleKaskade
 // les mêmes que le pied du tiroir (App.jsx, `WarteschlangeFuss`, S97).
 import { frage } from "../lib/frage.js"; import { schalterAn } from "../data/backendFlag.js";
 import { verlaufAkteur, aufAkteur } from "../lib/verlauf.js";
-import { quelleFehltListe, aufQuelleFehlt } from "../lib/kvEigen.js"; import { ohneProfil } from "../lib/leseFehlerProfil.js"; import { quelleFehltGeteilt, useRechteStand, akteurRollen } from "../lib/kvLeseRecht.js"; import { planAusGeraet, aufPlanAusGeraet, planRejeuOffen, aufPlanRejeuOffen, planRejeuErneut, planRejeuVerstanden } from "../data/repositories/planung.js";   // K4-NOTATION-BAU (ROT 6531963988)  +  K1-OFFLINE G35/G36 : la semaine montrée depuis l'appareil, la semaine rejouée que les tables n'ont pas prise
+import { quelleFehltListe, aufQuelleFehlt } from "../lib/kvEigen.js"; import { ohneProfil } from "../lib/leseFehlerProfil.js"; import "../lib/leseFehlerGnade.js"; import { quelleFehltGeteilt, useRechteStand, akteurRollen } from "../lib/kvLeseRecht.js"; import { planAusGeraet, aufPlanAusGeraet, planRejeuOffen, aufPlanRejeuOffen, planRejeuErneut, planRejeuVerstanden } from "../data/repositories/planung.js";   // K4-NOTATION-BAU (ROT 6531963988)  +  K1-OFFLINE G35/G36 : la semaine montrée depuis l'appareil, la semaine rejouée que les tables n'ont pas prise
 
 // 05.09 (a9-r06, ma-ansicht-serrure) : en VUE EMPRUNTÉE (la Disposition regarde
 // l'écran d'un Mitarbeiter, `viewAsMa`), aucune commande d'écriture n'est armée —
@@ -232,7 +232,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
       <span className="off-punkt" />
       <b>{tt("Quelle fehlt")}</b>
       <span>{quellenText(fehltGeteilt.lesefehler)} — {tt("die Daten konnten nicht gelesen werden. Angezeigtes kann unvollständig sein.")}</span>
-    </div>) : null; const sichtHinweis = fehltGeteilt.eingeschraenkt.length > 0 ? (<div className="off-leiste no-print" role="status" data-testid="sicht-hinweis" style={{ background: C.lineSoft }}><span className="off-punkt" /><b>{tt("Eingeschränkte Sicht")}</b><span>{quellenText(fehltGeteilt.eingeschraenkt)} — {tt("ohne Leserecht wird nur die Dispo-Sicht dieses Schlüssels gezeigt. Das ist kein Lesefehler.")}</span></div>) : null;   // K4-NOTATION-BAU (ROT 6531963988 B2) : die Projektion IST das Recht
+    </div>) : null; const sichtHinweis = fehltGeteilt.eingeschraenkt.length > 0 ? (<div className="off-leiste no-print" role="status" data-testid="sicht-hinweis" style={{ background: "var(--flaeche-tief)" }}><span className="off-punkt" /><b>{tt("Eingeschränkte Sicht")}</b><span>{quellenText(fehltGeteilt.eingeschraenkt)} — {tt("ohne Leserecht wird nur die Dispo-Sicht dieses Schlüssels gezeigt. Das ist kein Lesefehler.")}</span></div>) : null;   // K4-NOTATION-BAU (ROT 6531963988 B2) : die Projektion IST das Recht
   // S86 : « rien à dire » inclut désormais la file d'un AUTRE compte — sinon
   // le bandeau se taisait précisément dans le cas qu'il vient d'apprendre.
   const teilHinweis = teilAb.length > 0 ? (
@@ -285,7 +285,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   if (r35Hinweis && online && !offen && !fremd.length) return r35Hinweis;   // r35 : « Quelle fehlt » et la saisie refusée passent avant le silence
   if (online && !offen && !fremd.length) return null;
   // ============================================================
-  //  16.10 puis 22.10.2026 · ORDRE DE WILFRID — « je ne veux plus voir ces
+  //  16.10 puis 22.10.2026 · ORDRE DE PROPRIETAIRE — « je ne veux plus voir ces
   //  bandes jaunes. tout doit se faire automatiquement, sans qu'on ne clique
   //  sur ok ». EN LIGNE, le bandeau ne se lève PLUS JAMAIS : plus rien n'y
   //  attend un geste. La collision se fusionne et repart seule, le refus de

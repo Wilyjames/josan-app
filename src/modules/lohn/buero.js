@@ -42,7 +42,7 @@ import { lohnExportRepository, glockenDateien } from "../dateien/lohnexport.js";
 import { lohnRepository, FREIGEGEBEN, freigabeSchluessel } from "./repository.js";
 // Q14 — « Le verrou du Büro se pose sans aucun contrôle de droit »
 // (02.09.2026, agents). Le verrou du Büro fige la MÊME matière que le verrou
-// du mois : la paie d'un mois. Wilfrid a tranché — mêmes droits que la
+// du mois : la paie d'un mois. Proprietaire a tranché — mêmes droits que la
 // fermeture du mois de paie : Geschäftsführung, Lohnbuchhaltung, Administrator.
 // C'est exactement le domaine « abschluss » de lib/roles.js.
 import { darfSchreiben, schreibRollen, DROLE_LABEL } from "../../lib/roles.js";
@@ -116,7 +116,7 @@ const monatFehler = (monat) => {
   return null;
 };
 
-// Q14 (02.09.2026, agents) : règle retenue par Wilfrid — mêmes droits que la
+// Q14 (02.09.2026, agents) : règle retenue par Proprietaire — mêmes droits que la
 // clôture du mois de paie. La rolle reste FACULTATIVE (comme au verrou du
 // mois, audit G17) : seul un appelant qui la fournit se fait juger.
 //
@@ -128,7 +128,7 @@ const monatFehler = (monat) => {
 // figeait la paie du bureau de l'autre. Il lit désormais la même surcharge, et
 // son refus NOMME la liste effective au lieu de réciter trois noms en dur —
 // un refus qui ment sur les profils autorisés envoie chercher le mauvais.
-// 03.09.2026 — WILFRID TRANCHE (Q26) : la garde ferme aux DEUX verrous d un
+// 03.09.2026 — PROPRIETAIRE TRANCHE (Q26) : la garde ferme aux DEUX verrous d un
 // coup. Le mois du bureau fige la meme matiere que celui du chantier ; un
 // appelant sans profil ne le fige plus.
 const rolleFehler = (rolle, schreibRechte) => (!rolle
@@ -178,7 +178,7 @@ const wennOffen = async (monat) => {
 
 const _roh = {
   // ============================================================
-  //  04.09.2026 — WILFRID TRANCHE : UNE PIÈCE QUI PORTE DE L'ARGENT VA À LA
+  //  04.09.2026 — PROPRIETAIRE TRANCHE : UNE PIÈCE QUI PORTE DE L'ARGENT VA À LA
   //  CORBEILLE, JAMAIS AU NÉANT (audit ENTSCHEIDUNGEN, ligne 88).
   //
   //  `loeschen` faisait `alt.filter((x) => x.id !== id)` : la ligne — sa date,
@@ -247,7 +247,7 @@ const _roh = {
     // POUR DE BON à la première saisie suivante — sans toast, sans ligne de
     // Verlauf. `alle()` porte la corbeille, `eintragen` n'a qu'à AJOUTER.
     const alt = await _roh.alle();
-    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UNE
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — UNE
     // MATINEE SAISIE DEUX FOIS N'EST PAS DEUX JOURNEES PAYABLES. Cette porte
     // etait la seule des treize SANS AUCUNE GARDE : elle frappait `id: rid()` a
     // chaque appel et ne relisait rien — ni clef d'appelant (sa signature n'en
@@ -339,7 +339,7 @@ const _roh = {
     const jetzt = new Date().toISOString();
     const neu = { ...weg, geloescht: true, deletedAt: jetzt,
       geloeschtVon: akteur || "Lohnbüro", loeschGrund: String(grund || "").trim() || null };
-    await sSet(BUERO_KEY, alt.map((x) => (x.id === id ? neu : x)));
+    await sSet(BUERO_KEY, alt.map((x) => (x.id === id ? neu : x))); if (weg.quelle === "ausnahme") await import("./bueroUrlaubHalbtag.js").then((m) => m.halbtagZurueck({ maId: weg.maId, datum: weg.datum, akteur: neu.geloeschtVon, grund: neu.loeschGrund }));   // fix congés ② (verwaltung:urlaub_saisie_fest, EIN) : la demi-journée d'Urlaub de ce jour revient au compte (0,5) ; AUS = rien
     await logEreignis({ domaene: "lohn", aktion: "buero_geloescht", akteur: neu.geloeschtVon,
       ref: `${weg.maId}|${weg.datum}`, vorher: weg.geprueft ? "geprueft" : "offen",
       nachher: "geloescht", grund: neu.loeschGrund || undefined,
@@ -370,7 +370,7 @@ const _roh = {
   },
 
   // ============================================================
-  //  04.09.2026 — WILFRID TRANCHE : UNE HEURE DE BUREAU SE CORRIGE
+  //  04.09.2026 — PROPRIETAIRE TRANCHE : UNE HEURE DE BUREAU SE CORRIGE
   //  (audit ENTSCHEIDUNGEN, ligne 87 : « champ non corrigeable »).
   //
   //  Le Bloc 15 promet au Lohn-Manager de « SAISIR, CORRIGER et VALIDER »
@@ -563,7 +563,7 @@ const _roh = {
   },
 
   // ============================================================
-  //  04.09.2026 — WILFRID TRANCHE : « LES HEURES QUI FONT FOI » SE REPRENNENT.
+  //  04.09.2026 — PROPRIETAIRE TRANCHE : « LES HEURES QUI FONT FOI » SE REPRENNENT.
   //
   //  CE QUI ÉTAIT MESURÉ (audit ENTSCHEIDUNGEN-OHNE-RUECKWEG, ligne 86) :
   //  `pruefen` (plus haut) pose le haken vert, et l'en-tête de ce fichier le
@@ -788,7 +788,7 @@ const _roh = {
     //  Büro, chacune avec son compte. Aucune fusion, aucun geste lié. »
     //
     //  MÊME FORME que la cloche du chantier (abschluss/repository.js, décision
-    //  10) — mêmes destinataires nommés par Wilfrid, même texte
+    //  10) — mêmes destinataires nommés par Proprietaire, même texte
     //  (`abschlussMeldungText`), même règle : le compte non lu se TAIT, il ne
     //  dit pas zéro. Et MÊME COMPTEUR, à un canal près : ici les fichiers du
     //  BUREAU, là ceux du chantier.
@@ -1077,7 +1077,7 @@ export function ventilation(baustelle, buero) {
 //  VIDE pour quelqu'un qui n'a que des heures de bureau. Il était payé par cet
 //  écran, mais il ne sortait JAMAIS par la porte qui va au Steuerberater.
 //
-//  Décision de Wilfrid : **deux exports séparés**, pas un fichier commun —
+//  Décision de Proprietaire : **deux exports séparés**, pas un fichier commun —
 //  cohérent avec les deux Nachweise indépendants. Le format de colonnes reste
 //  celui du DATEV chantier, pour que le comptable lise les deux pareil.
 // ============================================================

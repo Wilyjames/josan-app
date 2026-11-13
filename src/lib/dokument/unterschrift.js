@@ -38,7 +38,7 @@
 //    Le papier reste un chemin entier : la feuille, vierge ou à moitié
 //    signée, s'imprime, se signe à la main, et la pièce de retour se dépose.
 // ============================================================
-import { gleicherName } from "../format.js";
+import { gleicherName } from "../format.js"; import { gastgeberGleich, kontoStempel } from "./signaturKonto.js";   // T41 (12.11) : le signataire par son compte, read_from["ln:signatur_konto"], STANDARD AUS
 import { kombiAusText } from "../funktionen.js";
 import {
   normDokument, offenePflicht, refus, letzteFreigabe,
@@ -55,7 +55,7 @@ export const RECHT_ART = Object.freeze({ FUNKTION: "funktion", PROFIL: "profil",
 //  08.10.2026 · Wortlaut 510 — LA LIGNE DU MITARBEITER EST UNE ZONE.
 //
 //  « On ne peut tjts pas unterschreiben...regarde a l ecran..ce n est pas
-//  possible. Il ya pas d ecran » (Wilfrid, CEO, 14 h 56, capture d'un vrai
+//  possible. Il ya pas d ecran » (Proprietaire, CEO, 14 h 56, capture d'un vrai
 //  compte Mitarbeiter en production, sur un Tagesnachweis FSG).
 //
 //  LA CAUSE MESURÉE (banc wortlaut-510, l'état de la capture reproduit sur le
@@ -302,7 +302,7 @@ export function kundenModusGesteFehler(sitzung, { dokumentId = "", zone = null, 
   if (!istKunde || zid !== txt(sitzung.zone)) {
     return refus("kundenmodus_nur_kundenzone", { zone: zid || null, kundenzone: txt(sitzung.zone) || null });
   }
-  if (!gleicherName(txt(person && person.name), txt(sitzung.gastgeber))) {
+  if (!gastgeberGleich(person, sitzung)) {   // T41 : AUS = gleicherName du nom, comme hier ; AN = l'id du compte (signaturKonto.js)
     return refus("kundenmodus_anderer_gastgeber", { gastgeber: txt(sitzung.gastgeber) || null });
   }
   return null;
@@ -349,7 +349,7 @@ export function darfZoneUnterschreiben(zone, person, dokument, einsaetze = [], {
       empfangAm: schon.empfangAm || null, name: schon.name || null,
     });
   }
-  // 02.10.2026 — DÉCISION DE WILFRID : « tout ne doit pas être complet pour
+  // 02.10.2026 — DÉCISION DE PROPRIETAIRE : « tout ne doit pas être complet pour
   // aller faire signer… dès que le LN-Manager freigeben, ça doit être
   // considéré comme complet ». Une obligation encore ouverte bloque donc la
   // signature TANT QUE la version n'est pas libérée ; libérée, c'est le
@@ -602,7 +602,7 @@ export function unterschreiben(dokument, zonen, {
   const eintrag = {
     zone: z.id,
     name: kunde ? txt(kundenName) : txt(person.name),
-    maId: kunde ? null : (txt(person.maId) || null),
+    maId: kunde ? null : (txt(person.maId) || null), ...kontoStempel(person),   // T41 : AN = `konto` (auth.uid), contrôlé par le serveur (20261112402150) ; AUS = aucune clé de plus
     zeit: txt(zeit), bild: txt(bild),
     geraet: kunde ? `${GERAET_DES_SAKRA} ${txt(person.name)}` : null,
     von: kunde ? txt(person.name) : null,

@@ -25,7 +25,7 @@ import { torWache } from "../../lib/torwache.js"; import { ablaufBestandLesen, a
 import { queryClient } from "../../data/queryClient.js";
 // 28.09.2026 (F3) : le levier de lecture d'équipe, celui que System-Health pose.
 import { backendFuer } from "../../data/backendFlag.js";   import { d5EinSchreiber, d5SchreibZeile } from "../../lib/umzug/d5Zeilen.js";   // K1-UMZUG-D5 : dokument_typen hat EINE Hand (Spiegel/Tür), sobald schreib_zeile.verwaltung an ist — même ligne (fichier cité par numéro)
-import { herkunftFelder } from "../../lib/herkunft.js"; import { medizinVerdeckt } from "./medizinUrteil.js";   // DROITS-FUITES B2 tour 2
+import { herkunftFelder } from "../../lib/herkunft.js"; import { pruefungNachAenderungAn } from "./pruefungNachAenderung.js"; import { medizinVerdeckt } from "./medizinUrteil.js"; import { urlaubSaisieFestAn, anspruchStempel } from "./urlaubSaisieFest.js";   // DROITS-FUITES B2 tour 2
 import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js"; import { befaehigungsFelder } from "../../lib/befaehigungen.js";
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js";
@@ -319,7 +319,7 @@ const kategorieOderSonstiges = (k) =>
   (DOKUMENT_KATEGORIEN.includes(k) ? k : "sonstiges");
 
 export const VERWALTUNG_KEY = "state:verwaltung"; const zeitraumDe = (von, bis) => { const a = von ? berlinDatum(String(von).slice(0, 10)) : "?"; const b = bis ? berlinDatum(String(bis).slice(0, 10)) : a; return a === b ? a : `${a} – ${b}`; };   // 04.11.2026 · AUD-D05-G2-001 — un texte de cloche dit la date comme l'écran (TT.MM.JJJJ, Berlin), jamais l'ISO du magasin ; un seul jour se dit une fois. (Une seule ligne : ce fichier est cité par numéro de ligne.)
-// n°403 (K-0166, 29.08 ; décision de Wilfrid du 02.09) — LA PORTE ÉCRAN N'EST
+// n°403 (K-0166, 29.08 ; décision de Proprietaire du 02.09) — LA PORTE ÉCRAN N'EST
 // PAS LA PORTE RÉSEAU. Un rôle kraftstoff lisait et écrivait state:verwaltung
 // par REST alors que le menu lui cache « Dokumente & Scheine » et « Medizin.
 // Unterlagen ». Fermer state:verwaltung casserait le Einsatzplan, la Paie, la
@@ -402,7 +402,7 @@ export const pruefungsscheinNameVon = (code) => {
 // ============================================================
 //  07.10.2026 — LE NOM DU PRÜFUNGSSCHEIN SUIT LE SIGLE DE SA FONCTION.
 //
-//  Wilfrid, mot pour mot : « BE ( Bahnerder ) doit etre BAE et ATWS -B doit
+//  Proprietaire, mot pour mot : « BE ( Bahnerder ) doit etre BAE et ATWS -B doit
 //  etre ATWS -BED ». Le nom d'un Prüfungsschein standard porte le sigle
 //  (« Prüfungsschein 250 BE Bahnerder ») ; un registre déjà semé le garderait
 //  pour toujours, puisque le semis ne se rejoue pas (version). Ce passage
@@ -440,7 +440,7 @@ export function scheinSiglenNachziehen(dokumentTypen) {
 }
 
 // ============================================================
-//  ORDRE DE WILFRID, 11.09.2026 (17 h 50), mot pour mot (Wortlaut n° 190 bis) :
+//  ORDRE DE PROPRIETAIRE, 11.09.2026 (17 h 50), mot pour mot (Wortlaut n° 190 bis) :
 //    « fusionne SA / SA W également ARB et ARB W dans les Prüfungsscheine ».
 //
 //  CE QUI FUSIONNE, ET CE QUI NE FUSIONNE PAS. Le catalogue des FONCTIONS ne
@@ -664,7 +664,7 @@ const kv = {
     const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();   // H3 · tour 4 : sinon l'écran disait « nicht gefunden » d'une lecture tombée
     const typ = S.dokumentTypen.find((t) => t.id === id);
     if (!typ) throw new Error("Dokumenttyp nicht gefunden");
-    // 05.11.2026 (GO coordinateur 15:10, délégation Wilfrid) : l'écran passe sa CIBLE ; le clic rejoué la trouve posée et n'écrit rien.
+    // 05.11.2026 (GO coordinateur 15:10, délégation Proprietaire) : l'écran passe sa CIBLE ; le clic rejoué la trouve posée et n'écrit rien.
     const ziel = typeof pflicht === "boolean" ? pflicht : !typ.pflicht, schon = !!typ.pflicht === ziel;
     if (schon) return typ; // la liste de fonctions vit à côté (11.09.2026) : seul le drapeau change
     return kv.dokumentTypSpeichern({ ...typ, pflicht: ziel, akteur });
@@ -811,7 +811,7 @@ const kv = {
       : undefined;
     // n°403 : la note de contrôle est sensible — elle suit le fichier.
     const pruefungOeffentlich = pruefung ? { status: pruefung.status, wer: pruefung.wer, am: pruefung.am } : undefined;
-    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — UN DOUBLE
     // ENVOI N'EST PAS DEUX PIECES AU DOSSIER. La garde du dessus est armee par l'id : elle
     // tient sur une MODIFICATION rejouee et reste inerte sur une CREATION, le
     // seul chemin qu'un double clic emprunte. Mesure du banc rouge : deux versements de la meme piece posaient 2 pieces au dossier de m01, dont l'echeance se rappelait ensuite deux fois.
@@ -844,7 +844,7 @@ const kv = {
       ? { ...ohneSensibles(alt), ...felder, ...(pruefungOeffentlich ? { pruefung: pruefungOeffentlich } : {}) }
       : { id: dok.id || (clientRequestId ? `dok-${clientRequestId}` : uid()), ...felder,   /* PR-verw-c-07 : un rejeu après collision réécrit la MÊME entrée d'Akte */ ...(pruefungOeffentlich ? { pruefung: pruefungOeffentlich } : {}),
           clientRequestId, deletedAt: null, createdAt: new Date().toISOString() };
-    if (pruefungVerfaellt) delete neu.pruefung;
+    if (pruefungVerfaellt) delete neu.pruefung;   if (pruefungNachAenderungAn()) { if (pruefungVerfaellt) neu.pruefungOffenSeit = new Date().toISOString(); else if (neu.pruefung) delete neu.pruefungOffenSeit; }   // p046 ① (12.11.2026, interrupteur AUS) : la pièce changée ne retombe pas dans le Bestandsschutz (logic.js dokumentPruefung)
     await sSet(PERSONALAKTE_KEY, { ...A, dokumente: { ...A.dokumente,
       [neu.id]: { ...(A.dokumente[neu.id] || {}), ...sensibel,
         ...(pruefung ? { pruefungNotiz: pruefung.notiz } : {}),
@@ -1077,7 +1077,7 @@ const kv = {
   /** n°430 (K-0427, mesuré en production le 29.08) — UN MITARBEITER SUPPRIMÉ
    *  LAISSAIT SES DOCUMENTS ORPHELINS : l'alarme « läuft ab » ne redescendait
    *  jamais, aucun écran n'y menait plus, et leur Dokumenttyp ne pouvait plus
-   *  être supprimé (n°70 compte les documents vivants). Décision de Wilfrid
+   *  être supprimé (n°70 compte les documents vivants). Décision de Proprietaire
    *  (02.09) : ARCHIVER — deletedAt, comme dokumentLoeschen, et une ligne au
    *  Verlauf par document ; rien n'est détruit, tout se relit. Même famille
    *  que n°168 (le taux horaire part avec lui), sur l'autre magasin. */
@@ -1095,7 +1095,7 @@ const kv = {
     // documents archivés, Nachweise, véhicules rendus, lits libérés. Sa cause
     // est un fait de la maison (un départ) et elle s'écrit : l'appelant la
     // nomme, la porte l'exige, et chaque ligne de Verlauf la porte.
-    if (!clean(grund)) throw new Error("Grund ist Pflicht"); try { const { unterkunftRepository: uk } = await import("../unterkunft/repository.js"); if (uk && uk.mitarbeiterEntfernt) await uk.mitarbeiterEntfernt(mitarbeiterId, akteur, null, { nurPruefen: true }); } catch (err) { if (err && err.monatGeschlossen) throw err; } if (arguments[4] && arguments[4].nurPruefen) return { geprueft: true }; // T6-U · cascade ⑯ (décision de Wilfrid, 23.10) : un séjour qui touche un mois clos REFUSE le retrait avec son motif, AVANT toute écriture — tout ou rien ; seul le refus du verrou remonte, une panne reste best-effort (l.1216-1223) ; `{ nurPruefen }` (5e argument) : la question de l'écran, rien n'est écrit
+    if (!clean(grund)) throw new Error("Grund ist Pflicht"); try { const { unterkunftRepository: uk } = await import("../unterkunft/repository.js"); if (uk && uk.mitarbeiterEntfernt) await uk.mitarbeiterEntfernt(mitarbeiterId, akteur, null, { nurPruefen: true }); } catch (err) { if (err && err.monatGeschlossen) throw err; } if (arguments[4] && arguments[4].nurPruefen) return { geprueft: true }; // T6-U · cascade ⑯ (décision de Proprietaire, 23.10) : un séjour qui touche un mois clos REFUSE le retrait avec son motif, AVANT toute écriture — tout ou rien ; seul le refus du verrou remonte, une panne reste best-effort (l.1216-1223) ; `{ nurPruefen }` (5e argument) : la question de l'écran, rien n'est écrit
     const S = norm(await sGet(VERWALTUNG_KEY, null)); const h3DokumenteAus = !h3SicherGelesen(VERWALTUNG_KEY); if (h3DokumenteAus) austrittDokumenteMelden(mitarbeiterId, akteur, clean(mitarbeiterName) || null);   // H3 · tour 5 (austrittDokumente.js) : registre pas sûr → SEULE la branche des Dokumente passe son tour, annoncée ; la cascade se fait
     const jetzt = new Date().toISOString();
     const betroffen = h3DokumenteAus ? [] : (S.maDokumente || []).filter((d) => d.mitarbeiterId === mitarbeiterId && !d.deletedAt);
@@ -1111,7 +1111,7 @@ const kv = {
           details: { mitarbeiterId, typId: d.typId } });
       }
     }
-    // 02.09.2026 — décision de Wilfrid, les 245 : LA CASCADE DU RETRAIT VA
+    // 02.09.2026 — décision de Proprietaire, les 245 : LA CASCADE DU RETRAIT VA
     // AUSSI JUSQU'AUX NACHWEISE (`state:qualis`), archivés comme les
     // Dokumente et tracés de la même façon.
     // CE QUE CELA REMPLACE : la doctrine du n°168 telle qu'elle est écrite au
@@ -1394,7 +1394,7 @@ const kv = {
    *  fonction entrent au catalogue, et le Prüfungsschein générique rend son
    *  Pflicht. Rien n'est renommé, rien de supprimé ne revient.
    *
-   *  Passage v3 -> v4 (11.09.2026, 17 h 50, ordre de Wilfrid) : le Schein de
+   *  Passage v3 -> v4 (11.09.2026, 17 h 50, ordre de Proprietaire) : le Schein de
    *  SA W rejoint celui de SA, celui d'ARB W celui d'ARB — onze types au lieu
    *  de treize, deux fonctions sur chacun des deux survivants. Les pièces
    *  suivent leur type ou vont à la corbeille des documents, jamais au néant. */
@@ -1536,7 +1536,7 @@ const kv = {
     //  v3 -> v4, 11.09.2026 (17 h 50) — DEUX PAPIERS EN MOINS, AUCUNE
     //  FONCTION EN MOINS.
     //
-    //  Ordre de Wilfrid, mot pour mot : « fusionne SA / SA W également ARB et
+    //  Ordre de Proprietaire, mot pour mot : « fusionne SA / SA W également ARB et
     //  ARB W dans les Prüfungsscheine ». Un registre NEUF reçoit les onze tout
     //  de suite (PRUEFUNGSSCHEIN_TYPEN_STANDARD) ; un registre déjà semé en v3
     //  porte les treize, et c'est ce passage-ci qui les ramène à onze.
@@ -1694,7 +1694,7 @@ const kv = {
   //  huit cartes « 📄 » par Mitarbeiter au lieu de quatre, un document saisi
   //  sur l'une des deux cartes invisible depuis l'autre, un verrou de Freigabe
   //  et un « Wer ist nicht planbar » qui regardaient chaque exemplaire
-  //  séparément. Décision de Wilfrid (10.09.2026) : fusionner, et
+  //  séparément. Décision de Proprietaire (10.09.2026) : fusionner, et
   //  « Aufenthaltstitel und Arbeitserlaubnis » reste NON Pflicht. La règle
   //  générale qui la porte : un type fusionné n'est Pflicht que si TOUS ses
   //  exemplaires l'étaient.
@@ -1768,7 +1768,7 @@ const kv = {
     const A = await h3AkteFuerGeste();   // H3 · tour 2 (relecture) : une Personalakte lue en ÉCHEC n'est pas une Akte vide — le geste est refusé, rien n'est écrit (verwaltung/sichereLesung.js)
     const s = A.dokumente[dokumentId] || {};
     await sSet(PERSONALAKTE_KEY, { ...A, medizinischZugriffe: [zugriff, ...A.medizinischZugriffe] });
-    // 03.09.2026 — WILFRID TRANCHE : LA TRACE MUETTE SE POSE. Ce chemin
+    // 03.09.2026 — PROPRIETAIRE TRANCHE : LA TRACE MUETTE SE POSE. Ce chemin
     // écrivait durablement (le journal DSGVO des accès) sans une ligne au
     // Verlauf : le module tenait un historique PRIVÉ et l'écran « Jede
     // Entscheidung der App steht hier » n'en savait rien — exactement le tort
@@ -1829,7 +1829,7 @@ const kv = {
       bezahlt: s.bezahlt === "bezahlt" || s.bezahlt === true ? "bezahlt" : "offen",
       notiz: clean(s.notiz) || null, ort: clean(s.ort) || null, // 23.10, ordre §0 bis : l avis doit porter « la date, LE LIEU et l intitule ». Facultatif, et des blancs valent une absence — comme `notiz` juste a cote.
     };
-    // 15.10.2026 · D-IDEM, forme (a) tranchée par Wilfrid le 14.10.2026 — UNE
+    // 15.10.2026 · D-IDEM, forme (a) tranchée par Proprietaire le 14.10.2026 — UNE
     //  FORMATION ENVOYÉE DEUX FOIS EST UNE SEULE FORMATION.
     //
     //  CE QUE ÇA COÛTAIT, ET C'EST DE L'ARGENT : `kosten` est ce que la
@@ -2021,7 +2021,7 @@ const kv = {
     // congé rendus à la main sont de l'argent, et le Verlauf n'en savait rien
     // alors que le téléversement d'un modèle, six lignes plus bas, s'y écrit.
     const wer = clean(akteur) || (verlaufAkteur() && verlaufAkteur().name) || "Verwaltung";
-    // 03.09.2026 — WILFRID TRANCHE (Q22) : LA POCHE `genommenJahre` EST ENFIN
+    // 03.09.2026 — PROPRIETAIRE TRANCHE (Q22) : LA POCHE `genommenJahre` EST ENFIN
     // LUE. La coupe au 31.12 (Q13) mettait de côté les jours de l'AUTRE année
     // « prêts à être repris quand le compte passera à cette année-là » — et
     // rien ne les reprenait : six jours pris restaient invisibles au solde.
@@ -2114,7 +2114,7 @@ const kv = {
         : feld("genommen", bisher.genommen),
       uebertrag: feld("uebertrag", bisher.uebertrag),
       jahr: zielJahr,
-      ...herkunftFelder(wer),
+      ...herkunftFelder(wer), ...(urlaubSaisieFestAn() ? anspruchStempel(bisher.anspruch, anspruchStandard ? "" : feld("anspruch", bisher.anspruch)) : {}),   // fix congés ③ (EIN) : la date de la saisie du droit
     };
     await sSet(VERWALTUNG_KEY, { ...S, urlaubKonto: { ...S.urlaubKonto, [maId]: k } });
     await spure({ aktion: "urlaubkonto_korrigiert", akteur: wer,
@@ -2187,7 +2187,7 @@ const kv = {
   // VIDE : ce registre est celui des jours PAYÉS, et une Fortbildung n'en
   // consomme aucun — un vrai congé posé sur les mêmes jours doit donc encore
   // pouvoir les compter.
-  async urlaubVerbuchen({ maId, antragId, von, bis, akteur, art = null, feiertage = [] }) {   // 27.10.2026 (R3.2) : `feiertage` — un férié n'est pas un jour de congé
+  async urlaubVerbuchen({ maId, antragId, von, bis, akteur, art = null, feiertage = [], halb = false }) {   // 27.10.2026 (R3.2) : `feiertage` — un férié n'est pas un jour de congé
     if (!maId) throw new Error("Mitarbeiter fehlt");
     if (!(urlaubstage(von, bis) > 0)) return { tage: 0, konto: null };
     const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
@@ -2211,23 +2211,23 @@ const kv = {
       return { tage: 0, konto: antragId ? ohne : konto, nichtAngerechnet: true,
         art: clean(String(art)) };
     }
-    const ferien = new Set((feiertage || []).map((f) => String(f || "").slice(0, 10))); const tageListe = neueUrlaubstage(gebucht, von, bis).filter((t) => !ferien.has(t));
-    const tage = tageListe.length;
-    if (antragId) gebucht[antragId] = { tage, tageListe, am: new Date().toISOString(), von, bis,
+    const ferien = new Set((feiertage || []).map((f) => String(f || "").slice(0, 10))); const tageListe = neueUrlaubstage(gebucht, von, bis).filter((t) => !ferien.has(t)); const halbW = halb && urlaubSaisieFestAn() ? 0.5 : 1;   // fix congés ② (EIN) : une demi-journée du Büro-Kalender compte 0,5
+    const tage = tageListe.length * halbW;
+    if (antragId) gebucht[antragId] = { tage, tageListe, am: new Date().toISOString(), von, bis, ...(halbW < 1 ? { halb: true } : {}),
       ...(clean(String(art == null ? "" : art)) ? { art: clean(String(art)) } : {}) };
     // Q13, 02.09.2026, agents (R04) — « un congé à cheval sur le 31.12 se
     // décompte entièrement sur l'année en cours ». RÈGLE TRANCHÉE PAR
-    // WILFRID : on COUPE AU 31.12 — les jours de janvier vont sur le droit de
+    // PROPRIETAIRE : on COUPE AU 31.12 — les jours de janvier vont sur le droit de
     // l'année suivante. Le droit de l'année du compte ne porte donc plus que
     // SES jours ; les autres attendent dans `genommenJahre`, prêts à être
     // repris quand le compte passera à cette année-là (le report du 30.03 part
     // sinon d'un solde faux).
     const jahrKonto = +konto.jahr || new Date().getFullYear();   // r33 (V2) : sans année posée, le compte est celui de l année EN COURS — plus l année du premier congé, qui faisait disparaître les jours de l année courante
     const jeJahr = jahreVonTagen(tageListe);
-    const eigene = jeJahr[String(jahrKonto)] || 0;
+    const eigene = (jeJahr[String(jahrKonto)] || 0) * halbW;
     const fremdeJahre = { ...(konto.genommenJahre || {}) };
     for (const [j, n] of Object.entries(jeJahr))
-      if (+j !== jahrKonto) fremdeJahre[j] = (+fremdeJahre[j] || 0) + n;
+      if (+j !== jahrKonto) fremdeJahre[j] = (+fremdeJahre[j] || 0) + n * halbW;
     const neu = {
       ...konto,
       jahr: jahrKonto,
@@ -2364,7 +2364,7 @@ const kv = {
   },
 
   // ------------------------------------------------------------
-  //  04.09.2026 — WILFRID TRANCHE : « une décision tranchée reste RÉVISABLE ».
+  //  04.09.2026 — PROPRIETAIRE TRANCHE : « une décision tranchée reste RÉVISABLE ».
   //  ENTSCHEIDUNGEN-OHNE-RUECKWEG §4, ligne « Einsatz-Freigabe entschieden » :
   //  verdict IRRÉVERSIBLE. `einsatzFreigabeEntscheiden` (juste au-dessus) pose
   //  `if (alt.status !== "offen") throw "Bereits entschieden"` — et l'écran
@@ -2801,20 +2801,20 @@ const kv = {
       gebucht[zuId] = { ...e, tage: liste.length, tageListe: liste };
     }
     // Q13, 02.09.2026, agents (R04) — le compte coupe au 31.12 (règle de
-    // Wilfrid) : ce qui revient revient à l'ANNÉE d'où c'était parti. Les
+    // Proprietaire) : ce qui revient revient à l'ANNÉE d'où c'était parti. Les
     // jours d'une autre année rentrent dans leur propre poche, pas dans le
     // droit du compte.
     const jahrKonto = +konto.jahr || new Date().getFullYear();   // r33 (V2) : la même année que la réservation
     // les jours qui reviennent VRAIMENT au compte : ceux de l'entrée annulée
     // qu'aucun Antrag restant n'a hérités (`plan.umbuchung`).
     const umgebucht = new Set(Object.values(plan.umbuchung).flat());
-    const jeJahrZurueck = jahreVonTagen(wirksameUrlaubstage(eintrag).filter((t) => !umgebucht.has(t)));
+    const jeJahrZurueck = jahreVonTagen(wirksameUrlaubstage(eintrag).filter((t) => !umgebucht.has(t))); const halbZ = eintrag && eintrag.halb ? 0.5 : 1;   // fix congés ② : une demi-journée rend 0,5
     const fremdeJahre = { ...(konto.genommenJahre || {}) };
     let fremdZurueck = 0;
     for (const [j, n] of Object.entries(jeJahrZurueck)) {
       if (+j === jahrKonto) continue;
-      fremdZurueck += n;
-      fremdeJahre[j] = Math.max(0, (+fremdeJahre[j] || 0) - n);
+      fremdZurueck += n * halbZ;
+      fremdeJahre[j] = Math.max(0, (+fremdeJahre[j] || 0) - n * halbZ);
     }
     const neu = {
       ...konto,
@@ -2896,7 +2896,7 @@ const kv = {
     // changer avec lui : la rentabilité d'un mois arrêté bougeait après coup.
     // C'est l'autre moitié de la même porte.
     if (alt) await monatsWache(alt.datum);
-    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — UN DOUBLE
     // ENVOI N'EST PAS DEUX POSITIONS DE COUT. La garde du dessus est armee par l'id : elle
     // tient sur une MODIFICATION rejouee et reste inerte sur une CREATION, le
     // seul chemin qu'un double clic emprunte. Mesure du banc rouge : deux envois d'une position de 120 EUR posaient 2 lignes, 240 EUR, que la regle de ventilation repartissait ensuite sur toutes les tetes qu'elle touche.
@@ -3048,7 +3048,7 @@ const kv = {
       ...S,
       maFunktionen: { ...S.maFunktionen, [maId]: neu },
     });
-    // 03.09.2026 — WILFRID TRANCHE : LA TRACE MUETTE SE POSE. Les Funktionen
+    // 03.09.2026 — PROPRIETAIRE TRANCHE : LA TRACE MUETTE SE POSE. Les Funktionen
     // PILOTENT le blocage `planbar` : retirer « 150 SA » à un homme le sort de
     // ses Schichten et de la vue de l'Einsatzleitung. C'est une décision, elle
     // se faisait sans témoin. `akteur` est un 3ᵉ argument FACULTATIF — les
@@ -3077,7 +3077,7 @@ const kv = {
       bestand: zahl(a.bestand) ?? 0,
       mindest: zahl(a.mindest),
     };
-    // 15.10.2026 · D-IDEM, forme (a) tranchée par Wilfrid le 14.10.2026 — UNE
+    // 15.10.2026 · D-IDEM, forme (a) tranchée par Proprietaire le 14.10.2026 — UNE
     //  FICHE ENVOYÉE DEUX FOIS EST UNE SEULE FICHE.
     //
     //  ET CE N'EST PAS « JUSTE UNE LIGNE EN TROP » : le `bestand` de cet
@@ -3313,7 +3313,7 @@ const kv = {
     // DEUX gestes (stock + Kostenposition) ; la suppression n'en défaisait
     // qu'un : dix paires restaient au Bestand sans plus aucune ligne pour les
     // payer, et `psaUnterMindest` croyait le minimum couvert par une
-    // marchandise fantôme. Décision de Wilfrid : bug franc — la suppression
+    // marchandise fantôme. Décision de Proprietaire : bug franc — la suppression
     // défait AUSSI le stock, exactement les deux gestes de la livraison.
     const geliefert = b && b.status === "geliefert" && b.artikelId;
     const psaArtikel = geliefert
@@ -3445,7 +3445,7 @@ const _verwaltungRepositoryRoh = {
         // 11.09.2026 — LE DRAPEAU QUI NE TRAVERSAIT PAS. `pflicht` existe dans
         // l'app depuis le n°75 et n'a JAMAIS été écrit au miroir : la colonne
         // n'existait pas. La migration du 11.09 l'ajoute (elle n'est PAS
-        // appliquée — geste de Wilfrid) ; jusque-là le miroir est coupé, et
+        // appliquée — geste de Proprietaire) ; jusque-là le miroir est coupé, et
         // `tUpsert` journalise sans jamais jeter.
         pflicht: !!neu.pflicht,
       });
@@ -3477,7 +3477,7 @@ const _verwaltungRepositoryRoh = {
         // 11.09.2026 — LE DRAPEAU QUI NE TRAVERSAIT PAS. `pflicht` existe dans
         // l'app depuis le n°75 et n'a JAMAIS été écrit au miroir : la colonne
         // n'existait pas. La migration du 11.09 l'ajoute (elle n'est PAS
-        // appliquée — geste de Wilfrid) ; jusque-là le miroir est coupé, et
+        // appliquée — geste de Proprietaire) ; jusque-là le miroir est coupé, et
         // `tUpsert` journalise sans jamais jeter.
         pflicht: !!neu.pflicht,
       });

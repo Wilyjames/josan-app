@@ -1,7 +1,7 @@
 // ============================================================
 //  08.10.2026 · CLAUSE 396 — LE MAGASIN DE L'AUDIT-MAPPE.
 //
-//  ORDRE DE WILFRID (Q6, 07.10) : « il doi avoir tout les outils necessaires
+//  ORDRE DE PROPRIETAIRE (Q6, 07.10) : « il doi avoir tout les outils necessaires
 //  pour preparer un audit de la DB. ( et ence moment cette preparation est
 //  tres mediocre et pas conforfortable) ». Puis, clause 396 : « non inclues
 //  les lots Les lots Q5, Q6 et Q7 dans ce deploiement ci ».

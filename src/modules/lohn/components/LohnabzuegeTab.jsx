@@ -33,10 +33,10 @@ import { rechteDienst } from "../../../lib/dienste.js";
 // 04.09.2026 (décision C5) — le domaine « lohn_abzuege » : qui tranche une coupe.
 // 05.09.2026 (S19) — et le refus qui NOMME ce domaine, ici comme à la porte.
 import { darfLohn, rechtEntzogenText } from "../rechte.js";
-// 04.09.2026 — RÈGLE (1) DE WILFRID : couper un salaire est l'acte le plus
+// 04.09.2026 — RÈGLE (1) DE PROPRIETAIRE : couper un salaire est l'acte le plus
 // direct de tout l'écran, et il partait au premier clic — `frage` n'était même
 // pas importé dans ce fichier (audit A1-4 et A1-5).
-import { frage } from "../../../lib/frage.js"; import { abzugBestaetigenMitAusweg } from "../abzugFolgeMonat.js";
+import { frage } from "../../../lib/frage.js"; import { abzugBestaetigenMitAusweg } from "../abzugFolgeMonat.js"; import FuhrparkAbzuegeTeil from "./FuhrparkAbzuegeTeil.jsx";   // T07
 
 const STATUS_CHIP = {
   vorgeschlagen: { klasse: "amber", ic: "⏳", label: "Wartet auf Entscheidung" },
@@ -90,7 +90,7 @@ function AbzugZeile({ l, bestaetigen, ablehnen, stornieren, darfZurueck, darfAbz
     setBusy(true);
     try {
       const r = await abzugBestaetigenMitAusweg({ l, bestaetigen, fragen: ({ zu, folge }) => frage({ titel: `${tt("Abzug auf")} ${anzeigeDatum(folge)} ${tt("buchen?")}`, text: `${l.maName || l.maId} · ${euro(l.betrag)} · ${l.grund || "—"}`, details: `${anzeigeDatum(zu)} ${tt("ist abgeschlossen und bleibt unverändert. Der Betrag wird mit dem Lohn")} ${anzeigeDatum(folge)} ${tt("abgezogen; das Kraftstoff-Konto des Mitarbeiters steht danach auf null.")}`, gefahr: true, okLabel: `${tt("Auf")} ${anzeigeDatum(folge)} ${tt("buchen")}` }) }); if (!r) { setBusy(false); return; }   // P053-1 : un mois clos n'oblige plus à rouvrir une clôture
-      toast && toast((r.geschlossenVon ? `${anzeigeDatum(r.geschlossenVon)} ${tt("ist abgeschlossen — Abzug mit Lohn")} ${anzeigeDatum(r.lohnabzug.monat)} · ` : "") + `✓ ${tt("Abgezogen")} ${euro(r.lohnabzug.betrag)} — ${tt("Kraftstoff-Konto steht wieder auf")} ${euro(r.saldo)}` + (r.verschobenVon ? ` · ${tt("Lohn")} ${r.verschobenVon} ${tt("ist schon freigegeben — Abzug mit Lohn")} ${r.lohnabzug.monat}` : ""), (r.verschobenVon || r.geschlossenVon) ? "warn" : undefined);   // décision Wilfrid 10.11 (tank M4) : le report se dit
+      toast && toast((r.geschlossenVon ? `${anzeigeDatum(r.geschlossenVon)} ${tt("ist abgeschlossen — Abzug mit Lohn")} ${anzeigeDatum(r.lohnabzug.monat)} · ` : "") + `✓ ${tt("Abgezogen")} ${euro(r.lohnabzug.betrag)} — ${tt("Kraftstoff-Konto steht wieder auf")} ${euro(r.saldo)}` + (r.verschobenVon ? ` · ${tt("Lohn")} ${r.verschobenVon} ${tt("ist schon freigegeben — Abzug mit Lohn")} ${r.lohnabzug.monat}` : ""), (r.verschobenVon || r.geschlossenVon) ? "warn" : undefined);   // décision Proprietaire 10.11 (tank M4) : le report se dit
     } catch (e) { toast && toast(e.message, "err"); }
     setBusy(false);
   };
@@ -289,7 +289,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
   // 11.08 — CE QUE LE MOIS PEUT ENCORE PORTER.
   //
   // Mesuré à l'écran : 450,12 € retenus sur un mois qui produit 333,28 €, et
-  // un versement de −116,84 €. Décision de Wilfrid : « refuse la coupe qui
+  // un versement de −116,84 €. Décision de Proprietaire : « refuse la coupe qui
   // dépasse, reporte le reste au mois suivant ».
   //
   // Le plafond = le Brutto du mois de paie visé, MOINS ce qui y est déjà
@@ -647,7 +647,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
             darfZurueck={darfZurueck} darfAbzug={darfAbzug} rechtText={rechtText} toast={toast} />
         ))}
       </div>
-    </section>
+    </section><FuhrparkAbzuegeTeil monat={monat} bearbeiter={bearbeiter} toast={toast} drole={drole} schreibRechte={schreibRechte} darfAbzug={darfAbzug} rechtText={rechtText} />{/* T07 : rien tant que fuhrpark:bussgeld_abzug est AUS */}
     </>
   );
 }

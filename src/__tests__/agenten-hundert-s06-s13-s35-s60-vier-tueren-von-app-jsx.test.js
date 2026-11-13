@@ -35,8 +35,9 @@ import { koerperAb } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre s
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
+import { quelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = fs.readFileSync(path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8");
+const APP = quelle();
 
 describe("S06 — le dialogue de refus NOMME le Nachweis qu'il va refuser", () => {
   const ABLEHNEN = (() => {
@@ -109,7 +110,7 @@ describe("S35 — changer le régime documentaire est une DÉCISION, pas un clic
 
   it("elle porte le DANGER quand elle va vers le régime strict — et lui seul", () => {
     // `auch_fehlend` bloque immédiatement tous les hommes à dossier incomplet.
-    // C'est ce que Wilfrid a maintenu le 05.09 (décision 13) : le régime reste,
+    // C'est ce que Proprietaire a maintenu le 05.09 (décision 13) : le régime reste,
     // donc l'écran doit dire ce qu'il coûte.
     expect(bloc()).toContain('gefahr:r==="auch_fehlend"');
   });

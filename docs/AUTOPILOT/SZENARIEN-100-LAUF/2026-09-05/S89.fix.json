@@ -23,7 +23,7 @@
       "was": "LA CHAINE D'ARGENT DE S89 N'A JAMAIS ETE MESUREE — elle reste entiere et non tranchee. Le mesureur a substitue honnetement le mecanisme generique de la file ; les huit chiffres du recit n'ont ete lus nulle part.",
       "chiffres": "Vorschlag 71,20 € — Freigabe 74,00 € — Tankbeleg 68,43 € — Ruckforderung 74,00 − 68,43 = 5,57 € en Lohnart 2000 sur le Lohn-Monat 09/2026 — cout carburant 74,00 € propose (pas encore zugeordnet) au chantier P-BST-HANAU-NORD — Fuhrpark P-KFZ-MKK-JS-411 INCHANGE a 148.428 km — 2 cloches, une chacune — 5 lignes de Verlauf le 10.09.",
       "ce_qui_manque_pour_la_jouer": "un compte Mitarbeiter P-KETTE lie a un vehicule « mit Auto » sur une Schicht CONFIRMEE — la meme chaine qui a fait tomber les voies 1 et 3 la nuit precedente. C'est un SOL a semer une fois pour toutes (P-MA-KETTE + P-KFZ-KETTE + Schicht confirmee), pas un defaut de code. Tant qu'il n'existe pas, aucune voie ne pourra mesurer une KraftstoffAnfrage de bout en bout.",
-      "pour_wilfrid": "je ne tranche pas une regle d'argent que personne n'a lue a l'ecran : la Ruckforderung de 5,57 € (74,00 freigegeben − 68,43 beleg) est portee au compte du Mitarbeiter et reclamee. Si ce sens est le bon, il faudra un scenario qui le LIT dans LohnabzuegeTab avant qu'on ecrive un banc dessus."
+      "pour_proprietaire": "je ne tranche pas une regle d'argent que personne n'a lue a l'ecran : la Ruckforderung de 5,57 € (74,00 freigegeben − 68,43 beleg) est portee au compte du Mitarbeiter et reclamee. Si ce sens est le bon, il faudra un scenario qui le LIT dans LohnabzuegeTab avant qu'on ecrive un banc dessus."
     }
   ],
   "fichiers": [

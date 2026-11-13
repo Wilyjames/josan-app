@@ -1,7 +1,7 @@
 // ============================================================
 //  POSTFACH DES PROFILS — les sous-boîtes de la boîte générale de l'app.
 //
-//  L'ORDRE DE WILFRID (24.10.2026, Wortlaut) :
+//  L'ORDRE DE PROPRIETAIRE (24.10.2026, Wortlaut) :
 //    « chaque profil doit avoir son Postfach.. mais qui sont des
 //      sous-Postfach du Postfach général de l'app » ;
 //    « même les Mitarbeiter doivent avoir leur Postfach » ;

@@ -29,7 +29,7 @@ export const SCHRITT_WORT = Object.freeze({
   "kette.schritt.material_zuruecknehmen": "Material zurücknehmen",
   "kette.schritt.unterkunft_beenden": "Unterkunft beenden",
   "kette.schritt.unterlagen_nachfordern": "Fehlende Unterlagen nachfordern",
-  "kette.schritt.abschluss_vorbereiten": "Abschluss vorbereiten",
+  "kette.schritt.abschluss_vorbereiten": "Abschluss vorbereiten", "kette.schritt.lektion_beachten": "Lektion der Baustelle beachten",   // PLAN SMART 12.11 · CH10 : l'étape qu'une leçon exige
   // 07.10.2026 · clause 385 (SMART v2, lot J partie 2) — le nouveau chantier.
   "kette.schritt.baustelle_anlegen": "Baustelle im Wochenplan anlegen",
   "kette.schritt.machbarkeit_entscheiden": "Machbarkeit prüfen und entscheiden",
@@ -43,6 +43,17 @@ export const SCHRITT_WORT = Object.freeze({
   "kette.schritt.unterweisungen_zuweisen": "Unterweisungen zuweisen",
   "kette.schritt.konto_einladen": "App-Zugang einladen",
   "kette.schritt.planbar_pruefen": "Planbarkeit prüfen",
+  // SMART CH8 (12.11.2026) — les chaînes qu'une échéance propose.
+  "kette.schritt.nachweis_erneuern": "Erneuerung des Nachweises anstoßen",
+  "kette.schritt.nachweis_einsaetze_sichern": "Betroffene Schichten absichern",
+  "kette.schritt.tuev_erneuern": "TÜV-Termin vereinbaren",
+  "kette.schritt.tuev_einsaetze_sichern": "Fahrten bis zum TÜV absichern",
+  "kette.schritt.fuehrerschein_erneuern": "Erneuerung des Führerscheins anstoßen",
+  "kette.schritt.fuehrerschein_einsaetze_sichern": "Fahrer für die Schichten absichern",
+  "kette.schritt.materialrueckgabe_erneuern": "Rückgabe anfordern oder Ersatz beschaffen",
+  "kette.schritt.materialrueckgabe_einsaetze_sichern": "Material für die Schichten absichern",
+  "kette.schritt.ersatz_schichten_suchen": "Ersatz für die Schichten suchen",
+  "kette.schritt.ersatz_nachweis_pruefen": "Nachweise des Ersatzes prüfen",
   // — l'Audit-Probe.
   "kette.schritt.probe_ziehen": "Audit-Probe ziehen",
   "kette.schritt.luecken_schliessen": "Lücken schließen",
@@ -62,14 +73,18 @@ export const WIRKUNG_WORT = Object.freeze({
   "kette.wirkung.material_zuruecknehmen": "Eine Aufgabe geht an die zuständige Stelle. Sie entscheidet selbst.",
   "kette.wirkung.unterkunft_beenden": "Eine Aufgabe geht an die zuständige Stelle. Sie entscheidet selbst.",
   "kette.wirkung.unterlagen_nachfordern": "Eine Aufgabe geht an die zuständige Stelle. Sie entscheidet selbst.",
-  "kette.wirkung.abschluss_vorbereiten": "Eine Aufgabe geht an die zuständige Stelle. Sie entscheidet selbst.",
+  "kette.wirkung.abschluss_vorbereiten": "Eine Aufgabe geht an die zuständige Stelle. Sie entscheidet selbst.", "kette.wirkung.lektion_beachten": "Eine Aufgabe geht an die zuständige Stelle: die Lektion dieses Kunden beachten. Sie entscheidet selbst.",   // CH10
   "kette.wirkung.kundeninformation": "Eine Aufgabe geht an das berechtigte Profil. Es sendet selbst, mit seinem Recht.",
   // 07.10.2026 · clause 385 — les trois chaînes du lot J partie 2 : la phrase
   // de la maison, sauf deux étapes qui ont quelque chose de plus à dire.
   ...Object.fromEntries(["baustelle_anlegen", "machbarkeit_entscheiden", "posten_eroeffnen",
     "material_planen", "unterkunft_pruefen", "einweisung_vorbereiten", "stammdaten_anlegen",
     "pflichtdokumente_einholen", "unterweisungen_zuweisen", "planbar_pruefen", "probe_ziehen",
-    "luecken_schliessen", "nachweis_paket_erstellen"].map((c) =>
+    "luecken_schliessen", "nachweis_paket_erstellen",
+    // SMART CH8 (12.11.2026) — les chaînes qu'une échéance propose.
+    "nachweis_erneuern", "nachweis_einsaetze_sichern", "tuev_erneuern", "tuev_einsaetze_sichern",
+    "fuehrerschein_erneuern", "fuehrerschein_einsaetze_sichern", "materialrueckgabe_erneuern",
+    "materialrueckgabe_einsaetze_sichern", "ersatz_schichten_suchen", "ersatz_nachweis_pruefen"].map((c) =>
     ["kette.wirkung." + c, "Eine Aufgabe geht an die zuständige Stelle. Sie entscheidet selbst."])),
   "kette.wirkung.konto_einladen": "Eine Aufgabe geht an das berechtigte Profil. Es lädt selbst ein, mit seinem Recht; eine verschickte Einladung lässt sich nicht zurückholen.",
   "kette.wirkung.meldung_vorbereiten": "Eine Aufgabe geht an die zuständige Stelle. Für diesen Schritt gibt es in der App keine Tür: er geschieht außerhalb.",
@@ -287,3 +302,15 @@ export const ZURUECK_WORT = Object.freeze({
 // identifiant est celui de sa Schicht ou de son Akte) ; l'écran le DIT, et
 // dit où finir le travail, au lieu de laisser croire à un oubli de bouton.
 export const ABGEBROCHEN_WEITER = "Eine abgebrochene Kette wird nicht wieder geöffnet. Was noch fehlt, bitte direkt im zuständigen Bereich erledigen, zum Beispiel im Wochenplan.";
+
+// 13.11.2026 · FAUTE-A2-partiels-18 — les états de la CHAÎNE (kette.js:87,
+// `ketteStand`) n'avaient pas de mot : la pastille de l'en-tête montrait
+// « vorbereitet », « teilweise » ou « abgebrochen » en code brut. Ce sont
+// d'autres états que ceux d'une étape (STAND_WORT) : un dictionnaire à part.
+export const KETTE_STAND_WORT = Object.freeze({
+  vorbereitet: "vorbereitet, noch nicht gestartet",
+  teilweise: "teilweise ausgeführt",
+  erledigt: "erledigt",
+  abgebrochen: "abgebrochen",
+});
+

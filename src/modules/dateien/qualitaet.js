@@ -69,7 +69,7 @@ export function dubletten(dateien = []) {
     gruppen.get(k).dateien.push(d);
   };
 
-  // 03.09.2026 — REJEU DES RÉFUTÉS (R21, ordre de Wilfrid : « tout ce qui a
+  // 03.09.2026 — REJEU DES RÉFUTÉS (R21, ordre de Proprietaire : « tout ce qui a
   // été mis en faux positif doit être REJOUÉ et RE-ÉVALUÉ »). Le verdict du
   // 02.09 (« le hash n'empêche rien, le niveau ② n'est pas alimenté ») était
   // rendu à la LECTURE. Rejoué par la porte réelle — le `map` de

@@ -20,7 +20,7 @@ select count(*) filter (where p.aktiv is false) as desactives,
        (select count(*) from auth.users u where not exists (select 1 from public.profiles p2 where p2.id = u.id)) as sans_profil
   from public.profiles p;
 ```
-Les deux nombres vont dans le message à Wilfrid : ce sont les comptes qui perdent l'accès au serveur. Un compte sans profil peut être un compte technique ; à vérifier avant EIN.
+Les deux nombres vont dans le message à Proprietaire : ce sont les comptes qui perdent l'accès au serveur. Un compte sans profil peut être un compte technique ; à vérifier avant EIN.
 
 ## Basculer
 Depuis `20261111424010` (train 32), la policy restrictive n'existe pas tant que la porte est AUS : on la pose d'abord, puis on ouvre la porte.

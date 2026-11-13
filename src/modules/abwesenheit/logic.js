@@ -15,7 +15,7 @@
 // 05.09.2026 · S23 (confirmation KONF2) — `istTagesDatum` est LE juge de forme
 // des jours de la maison ; la porte des absences ne s'en écrit pas un second,
 // elle l'appelle.
-import { isoDay, dateLabel, istTagesDatum, berlinDatum, berlinTag, berlinTageDiff } from "../../lib/dates.js";
+import { isoDay, dateLabel, istTagesDatum, berlinDatum, berlinTag, berlinTageDiff } from "../../lib/dates.js"; import { namensSchluessel } from "../../lib/format.js";   // audit ba-16 MA-05 : UNE règle de nom (celle de la liste du MA)
 // 02.09.2026, agents — « Le bandeau des absences dit “Urlaub” là où la paie dit
 // “Krank” » : le barème « un jour porte UNE catégorie » existe déjà, et il ne
 // doit en exister QU'UN — celui du Nachweis (n°111, n°235, « Krank statt
@@ -351,7 +351,7 @@ export const AU_ESKALATION_EMPFAENGER = ["verwaltung", "lohn"];
 //  bouclé. Le n°213 avait donné la PORTE pour vider la liste ; il manquait la
 //  FIN : rien ne disait qu'un dossier-ci n'est plus rattrapable.
 //
-//  RÈGLE TRANCHÉE PAR WILFRID : clore la relance après la fin de l'arrêt
+//  RÈGLE TRANCHÉE PAR PROPRIETAIRE : clore la relance après la fin de l'arrêt
 //  (N jours), et marquer le dossier « AU jamais reçu ». N = 30 : un mois après
 //  la fin de l'arrêt, le mois de paie qui portait ce Krank est bouclé — la
 //  pièce ne changerait plus rien au décompte, on cesse de réclamer.
@@ -462,7 +462,7 @@ export function auMahnungen(antraege = [], mitarbeiter = [], jetzt = new Date())
   for (const f of krankOhneAU(antraege, jetzt)) {
     if (!f.stufe) continue;                      // trop tôt : la liste suffit
     // Q12 (02.09.2026, agents) — « la relance ne clôt jamais un dossier :
-    // sept mois après, même étage kritisch ». RÈGLE DE WILFRID : passé
+    // sept mois après, même étage kritisch ». RÈGLE DE PROPRIETAIRE : passé
     // AU_ABSCHLUSS_TAGE jours après la FIN de l'arrêt, on clôt la relance et
     // le dossier porte « AU nie erhalten ». Il reste VISIBLE à l'écran
     // (n°112) — mais il sort du `soll`, donc `raeumeAuf` (n°266) retire
@@ -560,7 +560,7 @@ export function mitAuNachgereicht(antraege, id, { fileId, fname, akteur, jetzt }
 }
 
 // ============================================================
-//  03.09.2026 — WILFRID TRANCHE (renvoi n°14) : LE VOCABULAIRE DE LA FILE
+//  03.09.2026 — PROPRIETAIRE TRANCHE (renvoi n°14) : LE VOCABULAIRE DE LA FILE
 //  DES LIBÉRATIONS. « hinfällig » n'est pas « abgelehnt ».
 //
 //  CE QUI ÉTAIT MESURÉ. `urlaubFreigaben` porte TROIS issues depuis le 02.09 :
@@ -672,7 +672,7 @@ export const abwesenheitUnentschieden = (status) => ABW_OFFEN.includes(String(st
  */
 export function abwesenheitUeberschneidung(antraege, neu, { ignoriereId = null } = {}) {
   const typ = String((neu && neu.typ) || "").trim();
-  const wer = String((neu && neu.name) || "").trim().toLowerCase();
+  const wer = namensSchluessel((neu && neu.name) || "");   // MA-05 : espaces intérieurs réduits, comme gleicherName
   const von = tag(neu && neu.von);
   const bis = tag((neu && neu.bis) || (neu && neu.von));
   if (!ABWESENHEIT_TYPEN.includes(typ) || !wer || !von) return null;
@@ -680,7 +680,7 @@ export function abwesenheitUeberschneidung(antraege, neu, { ignoriereId = null }
   for (const a of antraege || []) {
     if (!a || (ignoriereId != null && a.id === ignoriereId)) continue;
     if (String(a.typ || "").trim() !== typ) continue;
-    if (String(a.name || "").trim().toLowerCase() !== wer) continue;
+    if (namensSchluessel(a.name || "") !== wer) continue;
     const aVon = tag(a.von);
     if (!aVon) continue;
     const aBis = tag(a.bis || a.von);
@@ -743,7 +743,7 @@ export function ueberschneidungZeitraum(k) {
 //  CE QUE CETTE REGLE FAIT, ET CE QU'ELLE NE FAIT PAS.
 //   · Elle juge la FORME du jour, rien d'autre : `istTagesDatum` (lib/dates.js),
 //     le meme juge pour toute la maison. Aucune borne d'annee, aucun « pas dans
-//     le passe » — ce sont des regles de metier, elles appartiennent a Wilfrid.
+//     le passe » — ce sont des regles de metier, elles appartiennent a Proprietaire.
 //   · Elle ne juge QUE les deux types qui occupent des jours (`ABWESENHEIT_TYPEN`) :
 //     un Vorschuss ou un « sonstiger Antrag » ne porte pas de periode.
 //   · Un champ VIDE n'est pas une faute ici : `bis` absent vaut `von`, et

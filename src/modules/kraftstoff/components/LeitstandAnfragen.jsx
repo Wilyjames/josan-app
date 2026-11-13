@@ -33,13 +33,13 @@ import { tankUnterkunftPruefung, tankTagIso, tankBaustelle, PRUEFUNG_ERGEBNISSE,
   pruefungNotiz, pruefungFehlt, pruefungLabel } from "../../unterkunft/tankgeld.js";
 import { bettFuerBaustelle } from "../../unterkunft/logic.js";
 import { gleicherName } from "../../../lib/format.js";
-// TRAIN 5 (23.10.2026) — ordre de Wilfrid : le QM « lit les Tankanfragen et
+// TRAIN 5 (23.10.2026) — ordre de Proprietaire : le QM « lit les Tankanfragen et
 // ne decide RIEN, il POINTE ce qui traine ». Le pointage est un fait A LUI
 // (`state:nachfassen`, domaine `nachfassen`) : ce fichier ne l ecrit jamais
 // dans la demande, il le LIT pour le decideur et l OFFRE a qui pointe.
 import { nachfassenRepository, nachfassGlockeLaeuten } from "../../audit/nachfassenRepository.js";
 import NachfassMarke from "../../audit/components/NachfassMarke.jsx"; import { useNachfassRegarde } from "../../audit/nachfassRegarde.js";
-import { antwortLage } from "../../../lib/antwortzeit.js";
+import { antwortLage } from "../../../lib/antwortzeit.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { FUELREQ_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; // AUD-D10-301 (04.11.2026)
 
 function fahrzeugLabel(a, fahrzeuge) {
@@ -88,7 +88,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
   // on le DIT à la carte et dans le formulaire d'Annahme ; rien n'est bloqué (le plan peut être en retard sur la route).
   const ohneFahrzeug = offen && fahrzeugPlan && fahrzeugPlan.geplant === false ? fahrzeugPlan : null;
   const ohneFahrzeugText = ohneFahrzeug ? `${tt("Für diesen Tag ist im Wochenplan kein Fahrzeug eingeplant")} (${datumDeKurz(ohneFahrzeug.datumIso)}) — ${tt("Freigabe trotzdem möglich.")}` : "";
-  // 04.09.2026 — LA CARTE TRANCHÉE N'AVAIT PLUS UN SEUL BOUTON (Wilfrid,
+  // 04.09.2026 — LA CARTE TRANCHÉE N'AVAIT PLUS UN SEUL BOUTON (Proprietaire,
   // 02 h 40). `offen` commandait TOUT le bloc d'actions : un refus, une fois
   // posé, ne pouvait plus être ni relu ni repris, et le champ « Freigegeben »
   // redevenait un <b> figé. La révision est offerte ici, à côté du motif du
@@ -317,6 +317,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
               {tt(p.grund)}</span>))}
         </div>}
       <div className="kf-item-g">
+        {a.nachtraeglich && <span className="kf-chip orange" data-anker="kraftstoff.anfrage-nachtraeglich">⚠ {tt("Nachträglich, zu prüfen")}: {euro(a.nachtraeglich.betrag)} · {String(a.nachtraeglich.liter).replace(".", ",")} l{a.nachtraeglich.getanktAm ? " · " + a.nachtraeglich.getanktAm : ""} </span>}{a.belegVerlustGemeldet && !a.belegVerlust && <span className="kf-chip orange" data-anker="kraftstoff.anfrage-verlust-gemeldet">⚠ {tt("Beleg verloren gemeldet")}: „{a.belegVerlustGemeldet.grund}“ </span>}{a.zurueckgezogen && <span className="kf-chip grau" data-anker="kraftstoff.anfrage-zurueckgezogen">{tt("Vom Mitarbeiter zurückgezogen")} </span>}
         {a.besonderheit
           ? <>⭐ {tt("Besonderheit")}: „{a.besonderheitGrund}“</>
           : <>🛠 {tt("Schicht")}: {(a.schichtInfo && `${a.schichtInfo.baustelle} · ${tt(a.schichtInfo.tagLabel || "")} ${a.schichtInfo.datum || ""} · ${a.schichtInfo.uhrzeit || ""}`) || "—"}</>}
@@ -517,7 +518,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
       )}
       {offen && darfEntscheiden && hinweise.length > 0 && (
         <div className="kf-abl" role="alert" data-anker="kraftstoff.anfrage.fahrer-hinweis"
-          style={{ background: "#FFF6E9", color: "#8A4B00" }}>
+          style={{ background: "var(--kf-hinweis-fl, #FFF6E9)", color: "var(--kf-hinweis-tx, #8A4B00)" }}>
           {hinweise.map((h) => <div key={h.code}>⚠ {tt(h.text)}</div>)}
         </div>
       )}
@@ -536,7 +537,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
               data-anker="kraftstoff.anfrage.ablehnen" onClick={() => setModus("ablehnen")}>✕ {tt("Ablehnen")}</button>
           </>}
           {modus === "annehmen" && <div className="kf-lt-form">
-            {ohneFahrzeug && <div className="kf-abl" role="note" data-anker="kraftstoff.anfrage.kein-fahrzeug.hinweis" style={{ background: "#FFF6E9", color: "#8A4B00" }}>⚠ {ohneFahrzeugText}</div>}
+            {ohneFahrzeug && <div className="kf-abl" role="note" data-anker="kraftstoff.anfrage.kein-fahrzeug.hinweis" style={{ background: "var(--kf-hinweis-fl, #FFF6E9)", color: "var(--kf-hinweis-tx, #8A4B00)" }}>⚠ {ohneFahrzeugText}</div>}
             <FreigabeFahrten anfrage={a} wahl={fahrtWahl} onChange={(w, nb) => { setFahrtWahl(w); if (nb != null) setBetrag(String(nb)); }} />{(a.baustellen && a.baustellen.length > 1) && <>
               <label className="lbl">{tt("Kraftstoff freigeben für (Baustellen einschränken):")}</label>
               {a.baustellen.map((bb) => (
@@ -552,7 +553,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
               const vs = a.betragVorschlag;
               const diff = (b >= 0 && vs != null) ? Math.round((b - vs) * 100) / 100 : null;
               if (diff == null || Math.abs(diff) < 0.005) return null;
-              return <div className="kf-abl" style={{ background: "#FFF6E9", color: "#8A4B00" }}>
+              return <div className="kf-abl" style={{ background: "var(--kf-hinweis-fl, #FFF6E9)", color: "var(--kf-hinweis-tx, #8A4B00)" }}>
                 ⚠ {tt("Abweichung zum Vorschlag")}: {diff > 0 ? "+" : ""}{euro(diff)} — {tt("bitte unten begründen (für Teamleitung/GF/Administrator sichtbar).")}
               </div>;
             })()}
@@ -651,7 +652,7 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
     setNachfassStand((n) => n + 1);
     return { ...r, gelaeutet };
   };
-  const sortiert = leitstandSortiert(lt.anfragen); const [ordnung, setOrdnung] = useZeitOrdnung("anfragen", "tag");   // HOTFIX bureau (Wilfrid 11.11) : Tag / KW / Monat, le jour de la Schicht
+  const sortiert = leitstandSortiert(lt.anfragen); const [ordnung, setOrdnung] = useZeitOrdnung("anfragen", "tag");   // HOTFIX bureau (Proprietaire 11.11) : Tag / KW / Monat, le jour de la Schicht
   const offen = sortiert.filter((a) => a.status === "eingereicht").length;
   const offeneListe = sortiert.filter((a) => a.status === "eingereicht");
   // S-078 : le plan d'AUJOURD'HUI, contre l'instantané figé au dépôt.
@@ -819,8 +820,8 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
           <span className="kf-laden-t">{tt("Wird geladen …")}</span>
           <div className="skel skel-z lang" /><div className="skel skel-z mittel" /><div className="skel skel-z kurz" />
         </div>}
-        {!lt.laedt && !sortiert.length && <div className="empty">
-          <span className="empty-ic">⛽</span>{tt("Keine Kraftstoff-Anfragen.")}</div>}
+        {!lt.laedt && !sortiert.length && <LeerOderFehlerSchalter quelle={FUELREQ_KEY}><div className="empty">
+          <span className="empty-ic">⛽</span>{tt("Keine Kraftstoff-Anfragen.")}</div></LeerOderFehlerSchalter>}
         {!lt.laedt && sortiert.length > 0 && <ZeitOrdnungWahl wert={ordnung} onWahl={setOrdnung} anker="kraftstoff.anfragen-ordnung" />}
         {anfragenNachZeit(sortiert, ordnung, anfrageZeitpunkt).map((ab) => ab.gruppen.map((g) => (
         <div key={ab.abschnitt + ":" + g.schluessel} data-anker="kraftstoff.anfragen-gruppe" data-abschnitt={ab.abschnitt} data-gruppe={g.schluessel}>
@@ -859,7 +860,7 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
 // RELECTURE LOT C (23.10) : une fonction neuve se pose APRES la derniere
 // ligne — rien, avant cette ligne, ne change de numero.
 
-/** ORDRE DE WILFRID (23.10 05h05, §0 bis) : « dans la tolerance, liberee
+/** ORDRE DE PROPRIETAIRE (23.10 05h05, §0 bis) : « dans la tolerance, liberee
  *  SEULE ; hors tolerance, elle attend une main. » Dans la tolerance :
  *  AUCUN geste de plus (comme avant ce correctif). Hors tolerance : la
  *  MEME question que tuAnnehmen/tuAblehnen demandent deja (frage()).

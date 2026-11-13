@@ -1,4 +1,4 @@
-// KOMM-DESIGN 08.11.2026 — CONVERSION AUTOMATIQUE de la maquette Team (ordre de Wilfrid, relayé par A) :
+// KOMM-DESIGN 08.11.2026 — CONVERSION AUTOMATIQUE de la maquette Team (ordre de Proprietaire, relayé par A) :
 // personne ne réécrit l'écran à la main. Ce script :
 //   1. ouvre p/team-app.html dans Chromium (la maquette se construit en JS : son HTML statique est vide,
 //      le DOM rendu EST l'écran) à la taille de l'iframe de 10-Team en 1440×900 (1130×830, vue « Ganzes Team ») ;
@@ -9,7 +9,8 @@
 // Le JS de démo de team-app (simulation) n'est PAS repris. Remplacer les exemples par les données réelles
 // se fait ensuite à la main, dans des commits séparés, d'après la carte des interactions de A.
 // Usage : node scripts/maquette/team-app-jsx.mjs <dossier maquettes/kommunikation> > src/modules/dispoteam/komm/roh/TeamAppRoh.jsx
-import { chromium } from "playwright";
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
+import { chromium } from "../lib/playwright-garde.mjs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -83,7 +84,7 @@ try {
 } finally { await browser.close(); }
 
 process.stdout.write(`// ============================================================
-//  GÉNÉRÉ par scripts/maquette/team-app-jsx.mjs depuis la maquette de Wilfrid
+//  GÉNÉRÉ par scripts/maquette/team-app-jsx.mjs depuis la maquette de Proprietaire
 //  (coord/uebergabe, maquettes/kommunikation/p/team-app.html, DOM rendu à 1130×830).
 //  CONVERSION BRUTE : ne pas éditer à la main — relancer le script. Les données de démo
 //  de la maquette (MA-1 …) sont celles de la maquette ; elles seront remplacées par les

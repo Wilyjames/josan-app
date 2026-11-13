@@ -25,6 +25,7 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
+import { quelle } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const WURZEL = path.resolve(new URL("../..", import.meta.url).pathname);
 const MUSTER = [/tt\("\+ ([^"]+)"\)/g, /＋ ?\{tt\("([^"]+)"\)\}/g, /"＋ " \+ tt\("([^"]+)"\)/g, /\{I\.plus\}<span>\{tt\("([^"]+)"\)\}/g,
@@ -59,16 +60,16 @@ const INVENTAR = {
   "legacy/App.jsx | Neue Baustelle": "ZUSTAND — Kopfzeile der Wochenmatrix (kein Knopf) ; die Zellen darunter sind addForDay (SPERRE)",
   "legacy/App.jsx | Material": "SPERRE — « + Material » : doppelklick (K4-PLUS, k4-plus-doppelklick ③)",
   "legacy/App.jsx | Zuschlag-Regel": "SPERRE — ZuschlagConfig.add : doppelklick (K4-PLUS, k4-plus-doppelklick ④)",
-  "legacy/App.jsx | Mitarbeiter": "SPERRE — add/neuerMitarbeiterMitSpur : neueFiche.js (K4-BUERO-NAME, Zweig fix/k4-einladung-doppelname ; auf DIESEM Zweig erst nach dem Train)",
+  "modules/stammdaten/StammdatenSchirm.jsx | Mitarbeiter": "SPERRE — add/neuerMitarbeiterMitSpur : neueFiche.js (K4-BUERO-NAME, Zweig fix/k4-einladung-doppelname ; auf DIESEM Zweig erst nach dem Train)",
   "legacy/App.jsx | Feiertag": "SCHLUESSEL — addF : ein Datum steht nur einmal in feiertage (includes) ; das Feld wird geleert",
   "legacy/App.jsx | Pauschale": "ZUSTAND — addK : « Betrag angeben » ; der Betrag wird nach dem ersten Klick geleert",
   "legacy/App.jsx | Woche": "SCHLUESSEL — addWeek : eine Woche je Tag (some(x.tag===w.tag)) ; zwei Geräte : sichtbare Absage (k4-plus-zwei-geraete ③)",
   "legacy/App.jsx | Schicht": "ZUSTAND — öffnet das Spuren-Blatt ; « Schichten anlegen » schließt es sofort (setSpurBogen(null)) und legt nur fehlende Spuren an",
   "legacy/App.jsx | SPUREN[code].kurz": "ZUSTAND — wie « ＋ Schicht » (Spuren-Blatt)",
-  "legacy/App.jsx | Stufe hinzufügen": "KOSMETISCH — leere Pausenstufe 0 h → 0 min (k4-plus-doppelklick ⑤)",
-  "legacy/App.jsx | Funktion hinzufügen": "KOSMETISCH — leere Funktion, wirkt erst mit Code und Kürzel (k4-plus-doppelklick ⑤)",
-  "legacy/App.jsx | Paar hinzufügen": "KOSMETISCH — leeres Doppelfunktions-Paar ohne Codes passt auf keine Schicht",
-  "legacy/App.jsx | Kombination hinzufügen": "KOSMETISCH — leere Kombination ohne Codes passt auf keine Schicht",
+  "modules/stammdaten/StammdatenSchirm.jsx | Stufe hinzufügen": "KOSMETISCH — leere Pausenstufe 0 h → 0 min (k4-plus-doppelklick ⑤)",
+  "modules/stammdaten/StammdatenSchirm.jsx | Funktion hinzufügen": "KOSMETISCH — leere Funktion, wirkt erst mit Code und Kürzel (k4-plus-doppelklick ⑤)",
+  "modules/stammdaten/StammdatenSchirm.jsx | Paar hinzufügen": "KOSMETISCH — leeres Doppelfunktions-Paar ohne Codes passt auf keine Schicht",
+  "modules/stammdaten/StammdatenSchirm.jsx | Kombination hinzufügen": "KOSMETISCH — leere Kombination ohne Codes passt auf keine Schicht",
   "modules/dateien/components/DokumentAnsicht.jsx | Neue Version anlegen": "ZUSTAND — neueVersion läuft in mitLauf und fragt erst (Modal), DokumentAnsicht.jsx:975",
   "modules/einsatzsteuerung/components/AssistentPanel.jsx | einplanen": "ZUSTAND — disabled={!kann} ; nach dem ersten Klick ist der Kandidat eingeplant (einplanen/setP, App.jsx)",
   "modules/fuhrpark/components/FuhrparkBereich.jsx | Ereignis": "FORMULAR — speichern : RUF + BUSY (FuhrparkBereich.jsx:1690/1833)",
@@ -109,7 +110,7 @@ const INVENTAR = {
   // il n'écrit pas : il ouvre un panneau. (Le geste Tank « Neue Anfrage » est déjà inscrit plus haut.)
   "modules/chat/components/ChatUmfrage.jsx | Antwort hinzufügen": "KOSMETISCH — ajoute une ligne de réponse VIDE dans le formulaire local (setOptionen), n'écrit rien ; le formulaire ne s'ouvre que depuis le menu 📎 de la saisie, absente en lecture seule (nurLesen). L'envoi est « Umfrage senden » : BUSY (disabled={busy}) + même id pour la même rédaction (umfrageIdRef, MaChatSchichten.jsx), ma_chat_umfrage_anlegen intercepte avant la clé : même id, même auteur, même fil → rejeu idempotent (la même Umfrage est rendue) ; même id ailleurs → 22023 « vergeben » ; donc une seule Umfrage (motif corrigé, C.aud-droits vxtm)",
   "modules/chat/components/MaEinreichen.jsx | Einreichen": "ZUSTAND — ouvre seulement le Blatt (setOffen, bascule, désarmé en lecture seule) ; la Wahl le referme aussitôt (setOffen(false)) et n'écrit rien : le fil d'Abteilung s'ouvre, l'envoi est celui du fil (MaEinreichen.jsx:37-50, banc team-ma-t2a)",
-  // 08.11.2026 · KOMM-10 (A 15:00Z, ordre de Wilfrid : tous les rouges) : le « + Option hinzufügen » du formulaire Umfrage de Team
+  // 08.11.2026 · KOMM-10 (A 15:00Z, ordre de Proprietaire : tous les rouges) : le « + Option hinzufügen » du formulaire Umfrage de Team
   // (komm-design-8) n'est pas un bouton : c'est le texte d'attente d'un champ d'option. L'écriture est « Senden » du formulaire.
   "modules/dispoteam/komm/KommMenue.jsx | Option hinzufügen": "FORMULAR — placeholder d'un champ d'option (KommMenue.jsx:53), n'écrit rien ; l'envoi est « Senden » : BUSY (disabled={busy || !gueltig}, KommMenue.jsx:55) + ZUSTAND (onUmfrageNeu referme le panneau, setRechts(\"\"), KommTeam.jsx) ; garde mesurée par komm-design-10 (Umfrage · Senden)",
 };
@@ -125,7 +126,7 @@ describe("K4-PLUS · Inventar der « + … »-Gesten", () => {
     expect(weg).toEqual([]);
   });
   it("die Schutzklassen SPERRE stehen im Code", () => {
-    const app = fs.readFileSync(path.join(WURZEL, "legacy/App.jsx"), "utf8");
+    const app = quelle();
     for (const s of ['doppelklick.frei("addB:"', 'const dk="addForDay:"', 'const dk="mat:"', 'doppelklick.frei("zuschlag-regel")'])
       expect(app, s).toContain(s);
   });

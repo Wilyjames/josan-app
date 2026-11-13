@@ -1,6 +1,6 @@
 // ============================================================
 //  08.11.2026 · B.ma2 — BANC : la Sprachnachricht échue après 90 jours
-//  (migration 20261108220400, décision de Wilfrid option (a) ; ARCHIVAGE seulement).
+//  (migration 20261108220400, décision de Proprietaire option (a) ; ARCHIVAGE seulement).
 //  Monde team-t2k, tout INVENTÉ (octets d'en-tête, pas de vrai son).
 //  ① une Sprachnachricht de 89 jours s'écoute encore ; de 91 jours, plus — même 42501
 //     qu'une absente (aucun oracle)        (MUTANT SPRACHE_ABLAUF_MUTANT=lesen : ① tombe)

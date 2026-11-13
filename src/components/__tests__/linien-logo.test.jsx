@@ -1,12 +1,12 @@
 // ============================================================
-//  06.11.2026 · Fenêtre DESIGN (maquettes validées par Wilfrid,
+//  06.11.2026 · Fenêtre DESIGN (maquettes validées par Proprietaire,
 //  docs/DESIGN/logo-accueil/) — LE LOGO AU TRAIT, ET RIEN D'ENLEVÉ.
 //   ① LinienLogo rend un SVG en ligne : aucune <img>, aucune URL, donc
 //     aucune requête de plus au démarrage ; blanc, blanc-or et or ;
 //   ② la barre verticale, le portail Mitarbeiter, l'écran de chargement
 //     (React et #boot0) et la porte d'accueil portent le trait, plus la
 //     pastille blanche ni le PNG doré ;
-//   ③ RIEN N'EST ENLEVÉ (consigne de Wilfrid) : crédit « Entwickelt von »,
+//   ③ RIEN N'EST ENLEVÉ (consigne de Proprietaire) : crédit « Entwickelt von »,
 //     Impressum, Datenschutz, App installieren, NetzBand, hinweis, œil,
 //     « Passwort vergessen? », vidéo, LogoChip, JOSAN/COCKPIT du voile.
 // ============================================================
@@ -39,7 +39,7 @@ describe("① LinienLogo : un trait en ligne, sans requête", () => {
   it("or : dégradé doré ; blanc-or : trois traits dorés sur le blanc", () => {
     expect(renderToStaticMarkup(h(LinienLogo, { farbe: "gold" }))).toContain("#D9B36A");
     const wg = renderToStaticMarkup(h(LinienLogo, { farbe: "weissgold" }));
-    expect(wg, "06.11.2026, Wilfrid : la barre, moins éclatante, plus dorée").toContain("#CDB585");
+    expect(wg, "06.11.2026, Proprietaire : la barre, moins éclatante, plus dorée").toContain("#CDB585");
     expect(wg).not.toContain('stop-color="#fff"');
     expect((wg.match(/stroke="url\(#[^)]*-g\)"/g) || []).length).toBe(3);
     // le dégradé or référencé existe vraiment (mutant M2 : la définition retirée)
@@ -82,7 +82,7 @@ describe("② le trait remplace la pastille et le PNG doré", () => {
 
 describe("③ rien n'est enlevé autour", () => {
   it("porte : crédit, trois liens, NetzBand, hinweis, œil, vergessen, vidéo", () => {
-    for (const s of ['className="jg-desktop-credit"', "Entwickelt von", "Romuald Wilfrid Nya",
+    for (const s of ['className="jg-desktop-credit"', "Entwickelt von", "Romuald Proprietaire",
       'href="/impressum"', 'href="/datenschutz"', 'href="/download/"', 'tt("App installieren")',
       "<NetzBand />", 'className="jg-hinweis"', 'tt("Anmeldung mit E-Mail und Passwort.")',
       'className="jg-eye"', 'tt("Passwort vergessen?")', '<ZugVideo aus={busy} className="jg-video" />',

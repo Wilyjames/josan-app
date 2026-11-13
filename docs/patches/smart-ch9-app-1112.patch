@@ -1,0 +1,29 @@
+--- a/src/legacy/App.jsx
++++ b/src/legacy/App.jsx
+@@ -222,7 +222,7 @@
+ // 07.10.2026 · SMART v2, lot A (clauses 380 a 388) — la couche visible : la bande
+ // « Josan denkt mit » en tête de chaque écran, le bouton Josan fixe, et les
+ // reports du Kompass gardés sur l'appareil.
+-import { JosanMarke } from "../modules/smart/components/JosanBand.jsx"; import { JosanBandImTakt as JosanBand, MinutenTakt } from "../hooks/MinutenTakt.js";   /* PERF 03.11 : le tic de la minute vit dans la bande, la Lage et le bouton Josan */ import JosanKnopf from "../modules/smart/components/JosanKnopf.jsx"; import LageSchirm from "../modules/smart/components/Lage.jsx"; import { dispoHeute, dispoBestaetigung, dispoErledigen } from "../lib/smart/startTag.js"; const LageMitarbeiter=faul(()=>import("../modules/smart/components/LageMitarbeiter.jsx")); const KatalogSchirm=faul(()=>import("../modules/smart/components/KatalogSchirm.jsx")); import WoerterbuchSchirm from "../modules/smart/components/WoerterbuchSchirm.jsx"; import { geraeteSpeicher as smartSpeicher } from "../modules/smart/speicher.js";
++import { JosanMarke } from "../modules/smart/components/JosanBand.jsx"; import { JosanBandImTakt as JosanBand, MinutenTakt } from "../hooks/MinutenTakt.js";   /* PERF 03.11 : le tic de la minute vit dans la bande, la Lage et le bouton Josan */ import JosanKnopf from "../modules/smart/components/JosanKnopf.jsx"; import LageSchirm from "../modules/smart/components/Lage.jsx"; import { dispoHeute, dispoBestaetigung, dispoErledigen } from "../lib/smart/startTag.js"; const LageMitarbeiter=faul(()=>import("../modules/smart/components/LageMitarbeiter.jsx")); const KatalogSchirm=faul(()=>import("../modules/smart/components/KatalogSchirm.jsx")); import WoerterbuchSchirm from "../modules/smart/components/WoerterbuchSchirm.jsx"; import { geraeteSpeicher as smartSpeicher } from "../modules/smart/speicher.js"; const WochePruefen=faul(()=>import("../modules/einsatzsteuerung/components/WochePruefen.jsx"),{still:true}); import { zwillingWocheAn } from "../modules/einsatzsteuerung/zwillingWocheSchalter.js";   /* SMART CH9 (12.11.) : « Diese Woche prüfen » au Wochenplan, AUS smart.zwilling_woche */
+ import { beifahrerFuer } from "../lib/smart/beifahrer.js";
+ import { kastenAnker, beifahrerPlanQuelle } from "../lib/smart/beifahrerPlan.js";
+ // 07.10.2026 · SMART v2, lot J partie 2 — les leçons de la semaine (Erfahrung)
+@@ -11167,7 +11167,7 @@
+     dispo:(<DispoFalten telefon={telefon}>
+     {/* Wortlaut 474 : au telephone, la bande « Josan denkt mit » descend de la
+         coque dans la rangee ; au bureau la coque la garde en tete d ecran. */}
+-    {telefon&&josanBand?<DispoFalte k="josan" telefon titel={tt("Josan denkt mit")} zahl={josanBandZahl}>{josanBand}</DispoFalte>:null}
++    {telefon&&josanBand?<DispoFalte k="josan" telefon titel={tt("Josan denkt mit")} zahl={josanBandZahl}>{josanBand}</DispoFalte>:null}{zwillingWocheAn()?<DispoFalte k="zwilling" telefon={telefon} titel={tt("Diese Woche prüfen")}><WochePruefen week={week} weeks={data&&data.weeks} sd={data&&data.stammdaten} verf={verf} antraege={antraege} qualis={qualis}/></DispoFalte>:null/* SMART CH9 (12.11.) : AUS = rien */}
+     {rechtOderStandard("sonder.plan_lohnschaetzung",drole||"",["master","chefin"]/* G40 Proprietaire 09.11 : EL sans salaires */)&&(()=>{
+       // CORRECTION 08.08 (S001, navigateur) : ce bandeau annonce des heures
+       // « GEPLANT » et un Lohn ESTIME — deux chiffres de PLANIFICATION. Le
+@@ -12227,7 +12227,7 @@
+         return ma?tuer(ma,dd,clean(funktion)).erlaubt:null;};
+       return(<div className="modal-bg no-print" data-anker="kette.fenster" onClick={e=>e.target===e.currentTarget&&setErsatzKette(null)}>
+         <div className="modal modal-weit"><div className="modal-b">
+-          <ErsatzKetteHost kontext={kontext} woche={week} maIdVon={(n)=>maByName(data.stammdaten,n)?.id||null} befund={befundFor(ersatzKette.bi,ersatzKette.d,b.addr,pd.funktion)} verfuegbarGelesen={verf!=null} meldung={(n)=>{const id=maByName(data.stammdaten,n)?.id;return (id&&verf&&verf[id]&&verf[id][isoDay(dd)])||null;}}/* AUD-D06-G2-006 : la Machbarkeit du Planungsassistent (déclarations state:verf), plus « nicht bewertet » par défaut */
++          <ErsatzKetteHost kontext={kontext} woche={week} maIdVon={(n)=>maByName(data.stammdaten,n)?.id||null} befund={befundFor(ersatzKette.bi,ersatzKette.d,b.addr,pd.funktion)} zwilling={{weeks:data&&data.weeks,sd:data&&data.stammdaten,verf,antraege,qualis}/* SMART CH9 (12.11.) : le remplaçant simulé avant le oui, AUS smart.zwilling_woche */} verfuegbarGelesen={verf!=null} meldung={(n)=>{const id=maByName(data.stammdaten,n)?.id;return (id&&verf&&verf[id]&&verf[id][isoDay(dd)])||null;}}/* AUD-D06-G2-006 : la Machbarkeit du Planungsassistent (déclarations state:verf), plus « nicht bewertet » par défaut */
+             drole={drole} darfEingeplant={darfEingeplant} toast={toast}
+             onWoche={(wo)=>updateWeek(weekTag,(w)=>{w.blocks=JSON.parse(JSON.stringify(wo.blocks));})}
+             onSchliessen={()=>setErsatzKette(null)}/>

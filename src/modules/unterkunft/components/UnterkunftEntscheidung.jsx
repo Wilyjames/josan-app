@@ -61,7 +61,7 @@
 //    .fall.neubewertung, .fall.neubewertung.historie, .fall.neubewertung.ungeprueft
 // ============================================================
 import { memo, useLayoutEffect, useMemo, useRef, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { anreiseAbreise, dossierMitVorabend, angebotAnlegbar, unterkunftAusAngebot } from "../angebotZurUnterkunft.js"; import { unterkunftRepository } from "../repository.js"; import { frage } from "../../../lib/frage.js";   // M1.ba-01 12.11 · T42
 import { FALL_SEITE, FALL_GESTEN, fallGleich } from "../fallListe.js";   // perf 03.11 : la liste des cas
 import { useQuery } from "@tanstack/react-query";
 import { darfSchreiben } from "../../../lib/roles.js";
@@ -112,7 +112,7 @@ import { heuteIso, berlinDatum, berlinZeit } from "../../../lib/dates.js";
 // SMART lot I (07.10.2026) — « chaque chiffre a une histoire ». La provenance
 // ne recalcule rien : elle lit le compte rendu du tour que cet écran affiche.
 import Herkunft from "../../smart/components/Herkunft.jsx";
-import { herkunftVon, HERKUNFT_ART } from "../../../lib/smart/herkunft.js";
+import { herkunftVon, HERKUNFT_ART } from "../../../lib/smart/herkunft.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { UNTERKUNFT_ENTSCHEIDUNG_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 // ------------------------------------------------------------
 //  01.10.2026 · CLAUSE 307 — UN JOUR SE MONTRE AU FORMAT DE LA MAISON.
@@ -267,7 +267,7 @@ const UkeFall = memo(function UkeFall({ d, eintrag: eintragP, api, regeln, darfI
                       : "")))));
           // perf 03.11 : séjour, liens, fiche et charge — une fois par dossier et par besoins cochés.
           const { links, bed, fiche, last } = useMemo(() => {
-          const aufenthalt = aufenthaltDaten({ von: d.tageInFolge.von, naechte: d.naechte.naechte });
+          const aufenthalt = aufenthaltDaten({ von: d.tageInFolge.von, naechte: d.naechte.naechte, anreiseVorabend: dossierMitVorabend(d) });   // T42 : la veille compte
           const links = suchLinks({ ort: d.ziel, anreise: aufenthalt.anreise, abreise: aufenthalt.abreise });
           const bed = beduerfnisse[k] || {};
           const fiche = suchFiche({ ort: d.ziel, anreise: aufenthalt.anreise, abreise: aufenthalt.abreise,
@@ -294,7 +294,7 @@ const UkeFall = memo(function UkeFall({ d, eintrag: eintragP, api, regeln, darfI
                 {/* QUI A POSÉ CETTE FICHE — corrigé le 02.10, mesuré à l'écran.
                     Cette pastille disait « von Hand » pour TOUTE fiche, y compris
                     celle que la Prüfung automatique venait d'écrire. C'est le
-                    contraire de la clause 322 : Wilfrid veut que la machine
+                    contraire de la clause 322 : Proprietaire veut que la machine
                     sélectionne et qu'un homme examine ENSUITE, et l'examen
                     commence par savoir qui propose. Pire, le travail de la
                     machine était attribué à un collègue. La source est portée
@@ -319,7 +319,7 @@ const UkeFall = memo(function UkeFall({ d, eintrag: eintragP, api, regeln, darfI
 
               {/* ============================================================
                   25.10.2026, D2 — « LA TAILLE DES INFO DOIT AVOIR UN TAILLE
-                  STANDART » (Wilfrid, le même ordre que celui du défilement).
+                  STANDART » (Proprietaire, le même ordre que celui du défilement).
 
                   MESURE AU NAVIGATEUR (staging train 12, compte master,
                   1440 x 900) : la liste des cas rendait 91 033 px pour 90
@@ -750,7 +750,7 @@ const UkeFall = memo(function UkeFall({ d, eintrag: eintragP, api, regeln, darfI
                     <span>{tt("Geprüft am")}</span>
                     <DatumFeld className="inp" value={ang.geprueftAm || ""}
                       onChange={(ev) => setzeAngebot(k, "geprueftAm", ev.target.value)} />
-                  </label>
+                  </label><label className="uke-feld" data-anker="unterkunft-entscheidung.fall.anreise-vorabend"><span>{tt("Anreise am Vorabend")}</span><input type="checkbox" className="uke-chk" checked={!!ang.anreiseVorabend} disabled={!darfIchSchreiben} onChange={(ev) => setzeAngebot(k, "anreiseVorabend", ev.target.checked)} /></label><label className="uke-feld" data-anker="unterkunft-entscheidung.fall.abreise-folgetag"><span>{tt("Abreise am Folgetag")}</span><input type="checkbox" className="uke-chk" checked={!!ang.abreiseFolgetag} disabled={!darfIchSchreiben} onChange={(ev) => setzeAngebot(k, "abreiseFolgetag", ev.target.checked)} /></label>{darfIchSchreiben && angebotAnlegbar(ang) && <button type="button" className="linkbtn" data-anker="unterkunft-entscheidung.fall.als-unterkunft" onClick={() => api.current.alsUnterkunftAnlegen(k, d, ang)}>🏠 {tt("Als Unterkunft anlegen")}</button>}
                   {/* Le motif du choix (concept §3 et §5) : obligatoire si
                       la route est gardée malgré un signal fort ; utile aussi
                       pour une Unterkunft retenue pour le repos. */}
@@ -1074,7 +1074,7 @@ export default function UnterkunftEntscheidung({
     const gerechnet = (faelle || []).map((f) => {
       const alt = f && typeof f === "object" ? DOSSIER_CACHE.get(f) : null;
       if (alt && alt.ang === angebote[schluessel(f)] && alt.regeln === regeln) return alt.d;
-      const ang = angebote[schluessel(f)] || {};
+      const ang = angebote[schluessel(f)] || {}; const { anreiseVorabend: vorabend, abreiseFolgetag: folgetag } = anreiseAbreise(f, ang);   // T42 : le cas, sinon les cases de l'offre
       // Concept §2 : « Un signal important dans l'une des deux familles peut
       // suffire. » Coût (le Tank d'un jour appris du passé × les jours
       // planifiés) et Repos (les jours d'affilée), avec les seuils marqués.
@@ -1101,7 +1101,7 @@ export default function UnterkunftEntscheidung({
       const dossier = entscheidungFuerMitarbeiter({
         signal: signalMitVerbund, elBerechtigt: f.elBerechtigt === true,   // R34 · U1
         mitarbeiterId: f.mitarbeiterId, mitarbeiterName: f.mitarbeiterName,
-        baustelle: f.baustelle, tage: f.tage, nachtSchicht: f.nachtSchicht === true,
+        baustelle: f.baustelle, tage: f.tage, nachtSchicht: f.nachtSchicht === true, anreiseVorabend: vorabend, abreiseFolgetag: folgetag,
         routeKm: f.routeKm, routeMinuten: f.routeMinuten, plzStufe: f.plzStufe,
         fahrtenProWoche: f.fahrtenProWoche,
         angebot: {
@@ -1124,8 +1124,8 @@ export default function UnterkunftEntscheidung({
           preisProNachtEuro: preisJeNacht(ang, (f.tage || []).length, f.nachtSchicht === true,
             naechteRechnen({ tage: tageInFolge(f.tage).laenge,
               nachtSchicht: f.nachtSchicht === true,
-              anreiseVorabend: !!f.anreiseVorabend,
-              abreiseFolgetag: !!f.abreiseFolgetag }).naechte),
+              anreiseVorabend: vorabend,
+              abreiseFolgetag: folgetag }).naechte),
           fixkostenEuro: zahlOderNull(ang.fix) || 0,
           lokaleFahrtenEuro: zahlOderNull(ang.lokal) || 0,
           stornoEuro: zahlOderNull(ang.storno) || 0,
@@ -1153,7 +1153,7 @@ export default function UnterkunftEntscheidung({
   }, [faelle, angebote, regeln]);
 
   const setzeAngebot = (k, feld, wert) =>
-    setAngebote((a) => ({ ...a, [k]: { ...(a[k] || {}), [feld]: wert } }));
+    setAngebote((a) => ({ ...a, [k]: { ...(a[k] || {}), [feld]: wert } }));  /* T42 : « Als Unterkunft anlegen » — la fiche préremplie depuis l'offre ; on corrige le nom, puis la maison devient l'offre retenue */ const alsUnterkunftAnlegen = async (k, d, ang) => { const vor = unterkunftAusAngebot({ ang, d, aufenthalt: aufenthaltDaten({ von: d.tageInFolge.von, naechte: d.naechte.naechte, anreiseVorabend: dossierMitVorabend(d) }) }); const a = await frage({ gefahr: false, titel: tt("Als Unterkunft anlegen"), text: vor.notiz, eingabe: { label: tt("Name"), vorgabe: vor.name, pflicht: true }, okLabel: tt("Anlegen") }); if (!a || !a.ok) return; try { const u = await unterkunftRepository.anlegen({ ...vor, name: clean(a.text) || vor.name }, akteur); setAngebote((x) => ({ ...x, [k]: { ...(x[k] || {}), unterkunftId: u.id, name: u.name, quelle: tt("Eigene Unterkunft") } })); toast && toast(tt("Unterkunft angelegt ✓")); } catch (e) { toast && toast(tt(e.message), "err"); } };
 
   // 11.11.2026 · MOD-1111 — la règle vit dans schirmRegeln.js#festgehaltenFuer, où elle se
   // mesure : la décision posée depuis le Kasten d'une AUTRE semaine du même dossier (son
@@ -1294,7 +1294,7 @@ export default function UnterkunftEntscheidung({
   useLayoutEffect(() => {
     fallApi.current = { festhalten, zuordnungAnlegen, kandidatEntfernen, schritt, rueckblickSpeichern,
       zuruecknehmen, setzeAngebot, setAngebote, setWahlen, setGruende, setBeduerfnisse, setSchrittGruende,
-      setRueckblicke, messen, toast };
+      setRueckblicke, messen, toast, alsUnterkunftAnlegen };
   });
 
   if (!geladen || !regeln || dossiers == null)
@@ -1377,7 +1377,7 @@ export default function UnterkunftEntscheidung({
             ))}
           </ul>
         )}
-        {/* 07.10.2026 — LES VALEURS SE CHANGENT ICI (Wilfrid : « paramétrer en
+        {/* 07.10.2026 — LES VALEURS SE CHANGENT ICI (Proprietaire : « paramétrer en
             profondeur les paramètres qui sélectionnent les candidats »). Le
             formulaire part des règles ENREGISTRÉES (`qP.data`), jamais de
             celles que Kraftstoff complète : sinon le premier enregistrement
@@ -1517,9 +1517,9 @@ export default function UnterkunftEntscheidung({
       </details>}
 
       {!dossiers.length && (
-        <div className="empty" data-anker="unterkunft-entscheidung.leer">
+        <LeerOderFehlerSchalter quelle={UNTERKUNFT_ENTSCHEIDUNG_KEY}><div className="empty" data-anker="unterkunft-entscheidung.leer">
           {tt("Kein geplanter Einsatz, für den eine Unterkunft zu prüfen wäre.")}
-        </div>
+        </div></LeerOderFehlerSchalter>
       )}
 
       <div className="uke-liste" data-anker="unterkunft-entscheidung.liste">

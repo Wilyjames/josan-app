@@ -6,7 +6,13 @@
 import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
-import { prepFile, saveFile } from "../../../lib/files.js";
+import { prepFile, anhangOderOhneNetz } from "../../../lib/files.js";
+import { wartetInSchlange, WARTET_TEXT } from "../../../lib/ehrlicheRueckmeldung.js"; import { SONSTIGE_KEY } from "../repository.js";
+// TERRAIN Tausch (M1.ba-04, 12.11.2026) — SANS RÉSEAU, L'ÉCRAN DIT CE QUI S'EST PASSÉ. Le dépôt et le « ja » du collègue partent en
+// file (storage n°404) : l'écran disait « gesendet ». Et un document joint sans réseau faisait jeter `saveFile` (n°416) : message
+// brut, demande NON déposée. Règle K1-OFFLINE : la demande part sans le document, et l'écran le dit.
+// Banc : src/modules/antraege/__tests__/ba04-tausch-ohne-netz-ehrlich.test.js
+const ANTRAG_DOKUMENT_OHNE_NETZ_TEXT = "Das Dokument konnte ohne Netz nicht hochgeladen werden — der Antrag geht ohne Dokument. Bitte das Dokument mit Netz nachreichen.";
 import { uid, gleicherName, euro } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
 import { DAYS, dayDate, dateLabel, isoDay } from "../../../lib/dates.js";
@@ -158,7 +164,7 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = fals
   //  MESURÉ (S10.confirm.json, repariert[0]) : un Vorschuss déposé depuis cet
   //  écran, le verrou d'envoi confirmé actif — et ZÉRO ligne des deux côtés,
   //  ni chez l'homme ni chez la gestion. La porte avait raison : la décision 9
-  //  de Wilfrid (« un Vorschuss par homme et par jour ») refusait le dépôt,
+  //  de Proprietaire (« un Vorschuss par homme et par jour ») refusait le dépôt,
   //  parce qu'un premier Vorschuss du même homme, du même jour, attendait
   //  encore une décision. Le refus est NOMMÉ (montant, heure de Berlin) — mais
   //  il ne vivait que dans un toast qui s'efface tout seul.
@@ -215,8 +221,8 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = fals
     // Le refus d'AVANT ne commente pas l'envoi d'APRÈS.
     setAbsage("");
     try {
-      let dateiId = null, fname = null;
-      if (datei) { dateiId = uid(); await saveFile(dateiId, datei); fname = datei.name; }
+      let dateiId = null, fname = null, ohneDokument = false;
+      if (datei) { const id = uid(); const an = await anhangOderOhneNetz(id, datei); if (an.gespeichert) { dateiId = id; fname = datei.name; } else ohneDokument = true; }
       // `schichtKey` ne sert qu'au <select> ; ce qui part au magasin est la
       // référence complète — c'est elle qui permettra d'écrire le plan.
       const rest = { ...f };
@@ -227,7 +233,9 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = fals
       await sa.antragStellen({ ...rest, id: entwurfRef.current, dateiId, fname,
         mitarbeiterId: me.id, name: me.name,
         schichtRef: gewaehlt ? { ...gewaehlt } : null });
-      toast && toast("✓ " + tt("Antrag gesendet"));
+      if (ohneDokument) toast && toast(tt(ANTRAG_DOKUMENT_OHNE_NETZ_TEXT), "warn");
+      if (wartetInSchlange(SONSTIGE_KEY)) toast && toast(tt(WARTET_TEXT), "warn");
+      else toast && toast("✓ " + tt("Antrag gesendet"));
       // Le brouillon est parti : le suivant est quelqu'un d'autre.
       entwurfRef.current = uid();
       setF({ ...LEER, typ: fixTyp || "tausch" }); setDatei(null);
@@ -391,6 +399,7 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
     setAntwortet(a.id);
     try {
       await sa.tauschKollegeAntwort({ id: a.id, mitarbeiterId: me.id, antwort, grund });
+      if (wartetInSchlange(SONSTIGE_KEY)) { toast && toast(tt(WARTET_TEXT), "warn"); return; }
       toast && toast(antwort === "ja"
         ? "✓ " + tt("Zusage gesendet — die Einsatzleitung entscheidet jetzt")
         : tt("Absage gesendet"));
@@ -398,7 +407,7 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
     finally { setAntwortet(null); }
   };
   // ============================================================
-  //  24.09.2026 — ORDRE DE WILFRID (100 % Seitenabdeckung) : LE DEMANDEUR
+  //  24.09.2026 — ORDRE DE PROPRIETAIRE (100 % Seitenabdeckung) : LE DEMANDEUR
   //  RETIRE SA PROPRE DEMANDE, AVANT TOUTE DÉCISION.
   //
   //  « MEINE TAUSCHANTRÄGE » (plus bas) n'affichait la carte que pour la
@@ -446,7 +455,7 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
       {/* 11.08 — CE QU'ON DEMANDE À *MOI*. `antraegeVon` ne liste que mes
           PROPRES demandes : celui qu'on voulait faire travailler à la place
           d'un autre ne voyait donc rien, et son nom servait seulement à
-          décorer l'écran de la Disposition. Wilfrid : « il doit accepter
+          décorer l'écran de la Disposition. Proprietaire : « il doit accepter
           d'abord ». Sans cette section, il n'a nulle part où le faire. */}
       {ansicht === "tausch" && anMich.length > 0 &&
         <section className="sec">

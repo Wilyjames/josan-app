@@ -1,6 +1,6 @@
 // ============================================================
 //  DOCTRINE — UNE RESTAURATION EST UN RETOUR DANS LE TEMPS, UNE PURGE SE
-//  REJOUE APRÈS (Wilfrid, décision n°24 du 05.09.2026, S39 « Backup et droit
+//  REJOUE APRÈS (Proprietaire, décision n°24 du 05.09.2026, S39 « Backup et droit
 //  à l'effacement »).
 //
 //  LA QUESTION POSÉE. Un homme demande l'effacement de ses données ; la
@@ -35,7 +35,7 @@
 //  fichier reste chez l'utilisateur (téléchargement local du navigateur).
 //
 //  02.09.2026 — LES 32 AGENTS ONT MESURÉ DIX DÉFAUTS DANS CE FICHIER, et
-//  Wilfrid a tranché les règles le même soir. Ce qui change, en une ligne
+//  Proprietaire a tranché les règles le même soir. Ce qui change, en une ligne
 //  chacun, avec la clef du registre :
 //   · la photo dit de quel MONDE elle vient, et une photo de la démo ne rentre
 //     jamais dans le réel (Q43, K-1525) ;
@@ -61,7 +61,7 @@
 //   · l'effacement des protocoles laissait sa trace sur l'écran d'AUDIT et
 //     rien sur l'écran du JOURNAL qu'il venait de vider (R26 ⒬).
 //
-//  03.09.2026 — WILFRID TRANCHE (Q3) : LES DEUX BOUTONS DE LA CARTE
+//  03.09.2026 — PROPRIETAIRE TRANCHE (Q3) : LES DEUX BOUTONS DE LA CARTE
 //  « Zurücksetzen » EXIGENT LA MÊME CHOSE. « Alle System- und
 //  Materialprotokolle endgültig leeren » demande désormais un MOTIF
 //  obligatoire (blancs compris refusés, comme la remise à zéro globale) et
@@ -69,7 +69,7 @@
 //  qui est un rôle et non quelqu'un (n°159). Voir `adminProtokolleLoeschen`.
 // ============================================================
 import { sGet, sSet, sSeriell, DEMO, istGlobalDemo, istKollision } from "./storage.js"; import { neueElementSid, neueTechnischeId } from "./elementSid.js"; import { ersetzenMitLoeschGeste } from "./dokument/loeschGeste.js"; import { frischGelesen, sGetPraefix } from "./storage.js"; import { leseFehlerFuer } from "./leseFehler.js";   // H3 · tours 3-5 : le filet creux (fin du fichier)
-// 03.09.2026 — WILFRID TRANCHE (Q3) : le « qui » de l'audit se mesure avec la
+// 03.09.2026 — PROPRIETAIRE TRANCHE (Q3) : le « qui » de l'audit se mesure avec la
 // règle de la maison (n°159, verlauf.js l.91) — un RÔLE n'est jamais un auteur.
 // 05.09.2026, S100 : `verlaufListe` — la trace du geste EXISTE depuis la ronde
 // ABC ; ce qui manquait était son LECTEUR (`letzteBackupSpur`, plus bas).
@@ -168,7 +168,7 @@ export const STATE_KEYS = [
   // (`lib/kaskade-journal.js`). Il est ici, dans la portée du RESET, et non
   // dans la seule portée de sauvegarde, pour deux raisons opposées et
   // également vraies :
-  //  · une sauvegarde doit l'emporter — décision 24 de Wilfrid, « une
+  //  · une sauvegarde doit l'emporter — décision 24 de Proprietaire, « une
   //    restauration est un retour dans le temps, la purge se rejoue après » :
   //    une suppression coupée au milieu doit pouvoir se finir après coup ;
   //  · un Werksreset doit le vider — sinon la première ouverture qui suit
@@ -336,6 +336,7 @@ export const ZUSATZ_BACKUP_KEYS = [
   //  et du même service : dans la SAUVEGARDE, et PAS dans `STATE_KEYS` — ce
   //  qu'un reset des tableaux détruit ne change pas ici.
   "state:lohnexporte",
+  "state:lohnabzug_fuhrpark",   // T07 (13.11.2026) : les retenues Fuhrpark décidées par le Lohn (lohn/fuhrparkAbzug.js) — même place que `state:lohnfreigabe` : dans la SAUVEGARDE, pas dans `STATE_KEYS`
   // 08.10.2026 · chaîne 14, clause 480 : LE COMPTEUR DE L'ARCHIVE PAR
   //  TRANCHES (`lib/verlauf.js`, EVENTLOG_ARCHIV_STAND_KEY). Les tranches de
   //  jour entrent dans la photo par `archivScheiben` (sammleBackup) ; leur
@@ -720,7 +721,7 @@ export async function letzteBackupSpur() {
 //  restauration chez master et chefin, motif Wiederherstellung ».
 //
 //  UNE SEULE ADRESSE, ET C'EST LA DOCTRINE. `dispo:master` n'existe pas et ne
-//  doit pas naître : Wilfrid a tranché le 11.08 (n°59, notifications/logic.js
+//  doit pas naître : Proprietaire a tranché le 11.08 (n°59, notifications/logic.js
 //  `SIEHT_ALLE_DISPO`) — « l'Administrator VOIT TOUT ; on ne l'adresse pas
 //  pour autant, c'est une règle de LECTURE, pas d'émission ». La cloche part
 //  donc à `dispo:chefin`, la seule qui répond de la donnée, et l'Administrator
@@ -986,13 +987,13 @@ export async function tabellenFotografieren({ art = "manuell", wer = null, grund
 /** Rendre les tables telles que la photo les portait. REMPLACE, n ajoute pas :
  *  une restauration est un retour dans le temps, pas une fusion. Meme contrat
  *  que ci-dessus, l echec se REND au lieu de lever. */
-export async function tabellenWiederherstellen(sicherungId) {
+export async function tabellenWiederherstellen(sicherungId, { bestaetigt = false } = {}) {   // T25 v3 (12.11) : `bestaetigt` = le OUI de la personne (mois rouverts / Freigaben retirées), envoyé au serveur SEULEMENT s'il est donné
   if (!sicherungId) return { fehler: "keine Sicherungs-Id", tabellen: 0, zeilen: 0 };
   if (DEMO || istGlobalDemo()) return { uebersprungen: "demo", tabellen: 0, zeilen: 0 };
   try {
     const { supabase } = await import("../supabase.js");
     if (!supabase) return { fehler: "kein Server", tabellen: 0, zeilen: 0 };
-    const { data, error } = await supabase.rpc("wiederherstellung_tabellen", { p_sicherung_id: sicherungId });
+    const { data, error } = await supabase.rpc("wiederherstellung_tabellen", bestaetigt ? { p_sicherung_id: sicherungId, p_bestaetigt: true } : { p_sicherung_id: sicherungId });
     if (error) return { fehler: error.message, tabellen: 0, zeilen: 0 };
     return { tabellen: (data && data.tabellen) || 0, zeilen: (data && data.zeilen) || 0 };
   } catch (e) {
@@ -1086,7 +1087,7 @@ export async function dashboardsZuruecksetzen({ wer, grund, rolle = null, client
   const auditVorher = await dashboardResetAudit();
   // Q47 (02.09) : la Personalakte porte les FICHIERS des papiers et le journal
   // des accès médicaux — les papiers survivent, elle survit avec eux.
-  // Q45 · 02.09.2026 — décision de Wilfrid, les 245 : `state:qualis` (le
+  // Q45 · 02.09.2026 — décision de Proprietaire, les 245 : `state:qualis` (le
   // CATALOGUE des qualifications) rejoint les clés gardées. Ce qui est
   // remplacé : la portée « décidée et écrite » de l'AUDIT 06.08
   // (JOSAN-P1-009), « ce qu'un reset détruit reste décidé par STATE_KEYS » —
@@ -1327,7 +1328,7 @@ export async function adminProtokolleLoeschen({ wer, grund, rolle = null, client
   // 17.10.2026 (train 4, W1) — le droit AVANT le motif : un appelant sans
   // droit n'apprend pas ce que la porte exige (meme garde que ses voisines).
   nurMaster(rolle);
-  // 03.09.2026 — WILFRID TRANCHE (Q3) : LE MOTIF EST OBLIGATOIRE, BLANCS
+  // 03.09.2026 — PROPRIETAIRE TRANCHE (Q3) : LE MOTIF EST OBLIGATOIRE, BLANCS
   // COMPRIS, comme chez le voisin `dashboardsZuruecksetzen` (l.288-289).
   // Ce qui est remplacé : `grund: String(grund || "").trim() || null` — le
   // motif était FACULTATIF et l'écran ne le demandait même pas. Mesuré sur le
@@ -1351,7 +1352,7 @@ export async function adminProtokolleLoeschen({ wer, grund, rolle = null, client
     if (letzte && letzte.ruf === ruf && letzte.aktion === "protokolle_geloescht")
       return { geloescht: true, eintrag: letzte, unveraendert: true };
   }
-  // 03.09.2026 — WILFRID TRANCHE (Q3) : L'AUDIT NOMME LA PERSONNE, JAMAIS
+  // 03.09.2026 — PROPRIETAIRE TRANCHE (Q3) : L'AUDIT NOMME LA PERSONNE, JAMAIS
   // « Administrator » PAR DÉFAUT. Ce qui est remplacé : `String(wer ||
   // "Administrator")`. « Administrator » est un RÔLE — le n°159 l'a compté
   // 100 fois dans la case « qui » d'un journal de 310 entrées où 64 seulement
@@ -1366,7 +1367,7 @@ export async function adminProtokolleLoeschen({ wer, grund, rolle = null, client
   // n'invente aucun être humain : la case dit franchement qu'elle est vide.
   const person = akteurPerson(wer) || akteurPerson(verlaufAkteur()) || null;
   const { backup, behalten } = await sicherungAblegen(AUTO_RESET_BACKUP_KEY, await h3FotoSicher((h3Notiz) => sammleBackup({ h3Notiz }), "Löschen abgebrochen: Stand"));   // R24-01 (M1.r24, 11.11) : une lecture tombée pendant la photo ARRÊTE le geste — une photo creuse, restaurée, viderait le magasin non lu
-  // Q48 · 02.09.2026 — décision de Wilfrid, les 245 : l'AUDIT DES REMISES À
+  // Q48 · 02.09.2026 — décision de Proprietaire, les 245 : l'AUDIT DES REMISES À
   // ZÉRO survit à l'effacement des protocoles. Ce qui est remplacé : le
   // `await sSet(ADMIN_RESET_AUDIT_KEY, [])` de cette fonction, justifié
   // jusqu'ici par le Wortlaut n°41 (« même les Protokolle » du jeu de test).
@@ -1576,7 +1577,7 @@ export function backupPruefen(obj, { leerVerbieten = false } = {}) {
 //  s'éteignait. Or c'est précisément le refus qui doit se relire après coup —
 //  quelqu'un a présenté à la porte d'entrée de la maison un fichier venu de la
 //  DÉMO, d'un autre format, ou vide, et plus rien nulle part ne disait qu'il
-//  l'avait tenté, ni qui, ni combien de fois. Le bord du scénario (« Wilfrid
+//  l'avait tenté, ni qui, ni combien de fois. Le bord du scénario (« Proprietaire
 //  retente le même refus deux fois ») ne se voyait pas davantage.
 //
 //  CE QUE ÇA FAIT, ET CE QUE ÇA NE FAIT PAS. La trace ne REFUSE rien et ne
@@ -1651,12 +1652,12 @@ const schreibOrdnung = (k) => {
 const MOTIF_PHOTO_SANS_TABLES = "Die Sicherung enthielt keine Tabellen: Der Speicher steht wieder auf dem Stand der Sicherung, die Tabellen sind auf dem späteren Stand geblieben.";   // F12c : lu à l'écran de la Diagnose — allemand, comme le motif de la cascade (04.11)
 const MOTIF_TABLES_REFUSEES = "Die Wiederherstellung hat die Tabellen nicht erreicht: ";
 
-export async function backupWiederherstellen(obj, { schnappschuss = true, wer = null, rolle = null, ohneRueckweg = false } = {}) {   // H3 (06.11.2026) : `ohneRueckweg`, fin du fichier
+export async function backupWiederherstellen(obj, { schnappschuss = true, wer = null, rolle = null, ohneRueckweg = false, monateBestaetigt = false } = {}) {   // H3 (06.11.2026) : `ohneRueckweg`, fin du fichier
   // 17.10.2026 (train 4, W1) — le geste le plus lourd du fichier demande le
   // droit a chaque appel, avant meme de juger la photo.
   nurMaster(rolle);
   const fehler = backupPruefen(obj);
-  if (fehler) throw new Error(fehler);
+  if (fehler) throw new Error(fehler); const t25Bestaetigt = await t25Tor.monateVorher(obj, monateBestaetigt);   // T25 v3 (12.11, propriétaire 13:55Z) : AVANT toute écriture, la liste des mois rouverts et des Freigaben retirées ; sans OUI, on s'arrête (fin du fichier)
   // 04.09.2026, agents (audit ENTSCHEIDUNGEN — « seul recours = backup global,
   // DiagnoseView.jsx:769 » ; SZENARIEN S39) — UNE RESTAURATION S'ANNULE.
   // Elle écrasait TOUTE l'application et rechargeait la page : si la photo
@@ -1985,7 +1986,7 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
   let tabellen = { uebersprungen: "keine Tabellen in der Momentaufnahme" };
   const sicherungId = obj && obj.tabellenSicherungId;
   if (sicherungId) {
-    tabellen = await tabellenWiederherstellen(sicherungId);
+    tabellen = await tabellenWiederherstellen(sicherungId, { bestaetigt: t25Bestaetigt });
   } else if (!DEMO && !istGlobalDemo()) {
     try {
       const { supabase } = await import("../supabase.js");
@@ -2269,3 +2270,38 @@ async function h3FotoSicher(lesen, was = "Stand vor der Wiederherstellung") {   
 // lecture a été servie par le serveur (présente ou absente) ; le 401 et toute
 // lecture tombée effacent la version (storage.js:492). Sans notes, rien.
 function h3L(notiz, k, v) { if (notiz) { notiz.versucht.add(k); if (!frischGelesen(k)) notiz.unsicher.add(k); } return v; }   /* l-f12 (11.11.2026) — LIRE PAR VAGUES : `breite` lectures partent ensemble, la vague suivante attend la fin de celle-ci ; le résultat garde l'ordre de `liste`. Borné exprès : des blobs en rafale feraient tomber la borne de lecture. VAGUE JUGÉE (`notiz`) : le juge h3L regarde l'état de la clé à la FIN de sa lecture ; en vague, une relecture réussie par un autre écran peut passer entre la chute et ce regard. Dès qu'une lecture est tombée pendant la vague (compteur collant de lib/lesungGefallen.js : 401 comme 503), toute la vague est RELUE une clé après l'autre — le jugement d'avant, mot pour mot — et une clé dont la valeur relue diffère de celle de la vague est notée non sûre : la photo ne porte jamais une valeur de repli prise pour une lecture. */ async function inWellen(liste, breite, lesen, notiz = null) { const aus = []; for (let i = 0; i < liste.length; i += breite) { const teil = liste.slice(i, i + breite), vor = lesungenGefallenSeitLaden(), werte = await Promise.all(teil.map((x) => lesen(x))); if (lesungenGefallenSeitLaden() !== vor) for (let n = 0; n < teil.length; n++) { const v = await lesen(teil[n]); if (notiz && JSON.stringify(v) !== JSON.stringify(werte[n])) notiz.unsicher.add(teil[n]); werte[n] = v; } aus.push(...werte); } return aus; }   /* l-f12 : CE QU'UNE PHOTO NE RÉÉCRIT JAMAIS — l'audit des remises à zéro (« il survit », Q48 / r363.7) et les filets `backup:*` de la maison (le filet de CE geste, la coupure, les sauvegardes automatiques). `sammleBackup` ne les emporte pas ; un fichier d'un ancien état, ou retouché, qui les porte vidait le journal et remplaçait le chemin de retour qu'on venait de poser. Rien n'est effacé : la clé est sautée, et le retour la nomme (`geschuetzt`). */ function nieAusDerPhoto(k) { return k === ADMIN_RESET_AUDIT_KEY || String(k).startsWith("backup:"); }   /** R24-01 : LA PHOTO JUGÉE, pour les appelants d'ailleurs (photo d'avant une suppression) — refuse si une lecture est tombée pendant la photo. */ export function sammleBackupSicher(opt = {}, was = "Sicherung abgebrochen: Stand") { return h3FotoSicher((h3Notiz) => sammleBackup({ ...opt, h3Notiz }), was); }
+
+// ============================================================
+//  T25 v3 (12.11.2026, M2.chef-lib-a ; décision du propriétaire 13:55Z) — UNE RESTAURATION NE ROUVRE
+//  RIEN SANS LE DIRE. Une photo d'avant une clôture rouvre des mois de bureau et retire des Freigaben de
+//  paie. Le serveur (20261112431310) le mesure SANS RIEN ÉCRIRE (`wiederherstellung_pruefen`) et refuse la
+//  restauration sans confirmation. Ici, AVANT la première écriture de `backupWiederherstellen` :
+//    · rien à confirmer, ou pas de tables dans la photo, ou monde démo : on continue, comme avant ;
+//    · une liste : on s'arrête par une erreur qui la porte (`monateWiederOffen`) ; l'écran la montre
+//      (modules/diagnose/wiederherstellungRueckfrage.js) et ne relance qu'après un OUI explicite, par
+//      `monateBestaetigt: true` ou par `monateWiederOeffnenBestaetigen(id)` (OUI pour CETTE photo seulement) ;
+//    · serveur sans la porte (431310 pas encore posée) : on continue, comme avant ;
+//    · toute autre erreur de la vérification : on s'arrête, rien n'est écrit.
+// ============================================================
+export const WIEDERHERSTELLUNG_MONATE_FRAGE = "Wiederherstellung angehalten: Diese Sicherung öffnet geschlossene Monate wieder oder nimmt Lohnfreigaben zurück";
+let t25BestaetigtFuer = null;   // l'id de la photo pour laquelle la personne a dit OUI (une seule à la fois)
+export function monateWiederOeffnenBestaetigen(sicherungId) { t25BestaetigtFuer = sicherungId || null; }
+const t25Tor = {   // train 35 (gate-sweep GARDE) : la vérification T25 est une MÉTHODE d'objet local — korpusVon la lit en entier dans le corps de backupWiederherstellen, hors de la borne des fonctions d'appui (16), qu'on ne monte pas
+  async monateVorher(obj, monateBestaetigt) { const id = obj && obj.tabellenSicherungId;
+  if (!id || DEMO || istGlobalDemo()) return false;
+  if (monateBestaetigt || (t25BestaetigtFuer && t25BestaetigtFuer === id)) return true;
+  const { supabase } = await import("../supabase.js");
+  if (!supabase) return false;
+  const { data, error } = await supabase.rpc("wiederherstellung_pruefen", { p_sicherung_id: id });
+  if (error) {
+    const c = String(error.code || "");
+    if (c === "PGRST202" || c === "42883") return false;   // porte absente : base d'avant 431310
+    throw Object.assign(new Error("Wiederherstellung angehalten: Prüfung nicht möglich (" + (error.message || c) + ")"), { cause: error });
+  }
+  if (!data || !data.bestaetigung_noetig) return false;
+  const m = (data.monate_geoeffnet || []).map((x) => x.monat);
+  const f = (data.freigaben_entfernt || []).map((x) => x.monat + " · " + (x.name || x.mitarbeiter_ref));
+  throw Object.assign(new Error(WIEDERHERSTELLUNG_MONATE_FRAGE + (m.length ? " — Monate: " + m.join(", ") : "") + (f.length ? " — Lohnfreigaben: " + f.join(", ") : "")),
+    { monateWiederOffen: data, sicherungId: id });
+  },
+};

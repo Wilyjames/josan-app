@@ -21,7 +21,7 @@
 //  il est REELEMENT JOUE et RENDU dans la meme sonde. LA OU IL EXIGE UNE
 //  CHAINE LOURDE (Baustelle complete avec photos/LN/Rechnung/Material,
 //  Monat cloture puis reouvert sur les VRAIS 66 Mitarbeiter, Demo-Modus)
-//  OU UNE ACTION EXPLICITEMENT INTERDITE (la Globale Demo — Wilfrid,
+//  OU UNE ACTION EXPLICITEMENT INTERDITE (la Globale Demo — Proprietaire,
 //  04.09 16h10), la sonde le CONSTATE (ecran atteint, structure lue,
 //  bouton nomme) et le DIT plutot que de fabriquer un vert ou de forcer
 //  un geste refuse par une consigne superieure.
@@ -442,7 +442,7 @@ const s77 = {
 // verwaltung/fuhrpark/master — les trois comptes existent parmi les
 // onze. Le tri persiste cote SERVEUR (datencenterRepository.
 // einstellungenSpeichern), teste par F5. La Globale Demo est INTERDITE
-// — Wilfrid, 04.09 16h10 : « la demo n'est pas toujours identique a
+// — Proprietaire, 04.09 16h10 : « la demo n'est pas toujours identique a
 // l'app » — la sonde ATTEINT l'ecran Demo-Modus, LIT ses boutons, ne
 // clique PAS « Demo-Modus starten »).
 // ============================================================
@@ -556,7 +556,7 @@ const s78 = {
     await atteindre(page, o, "s78_fuhrpark", "FUHRPARK", "Fahrzeugliste", rFp.role);
 
     // (6) Demo-Modus — ATTEINT et LU, jamais CLIQUE (interdiction
-    // explicite de Wilfrid, 04.09 16h10, distincte de toute mesure). La
+    // explicite de Proprietaire, 04.09 16h10, distincte de toute mesure). La
     // section "DEMO-MODUS" (App.jsx ~l.10866) vit dans l'ecran
     // "VERWALTUNG > Stammdaten" (bloc Zugänge/comptes, isAdmin), pas sous
     // SYSTEM.
@@ -570,7 +570,7 @@ const s78 = {
       });
     }
     o.mesure("s78_demo_modus_ecran_lu_sans_clic", demoTexte);
-    o.ok(demoTexte != null, `s78 : l'ecran Demo-Modus est lu (bouton « Demo-Modus starten » NOMME, jamais clique — interdiction de Wilfrid 04.09 16h10)${demoTexte ? "" : " — section DEMO-MODUS introuvable sous ce chemin, non cherchee plus loin (regle : jamais le geste interdit, meme pour la trouver)"}`);
+    o.ok(demoTexte != null, `s78 : l'ecran Demo-Modus est lu (bouton « Demo-Modus starten » NOMME, jamais clique — interdiction de Proprietaire 04.09 16h10)${demoTexte ? "" : " — section DEMO-MODUS introuvable sous ce chemin, non cherchee plus loin (regle : jamais le geste interdit, meme pour la trouver)"}`);
 
     // (7) PROTOKOLL > Verlauf.
     await profilWechseln(page, o, "Administrator");
@@ -580,7 +580,7 @@ const s78 = {
     o.mesure("s78_bilan", { motif: "geste REEL joue et rendu : comparaison de visibilite des categories du "
       + "Datencenter entre Verwaltung/Fuhrpark/master (3 comptes reels des onze), et persistance du tri "
       + "(aufsteigend/absteigend) a travers un F5 — reglage restaure a l'etat de depart. Demo-Modus ATTEINT et "
-      + "LU, jamais actionne (interdiction explicite et distincte de Wilfrid, 04.09 16h10 : « la demo n'est pas "
+      + "LU, jamais actionne (interdiction explicite et distincte de Proprietaire, 04.09 16h10 : « la demo n'est pas "
       + "toujours identique a l'app »). NON MESURABLE : les 5 pieces reelles du recit (AU, facture atelier, "
       + "photo, Tankbeleg, LN — aucune deposee a ce passage, la base est videe de documents depuis le reset), "
       + "donc la mise en corbeille puis restauration REELLE (aucune piece a y mettre sans fabriquer un document "

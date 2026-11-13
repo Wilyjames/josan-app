@@ -7,7 +7,7 @@
 //  existant, ZieleTab.save() part toujours de LEER_ZIEL, qui n'a pas d'id ».
 //  Le banc frere (agenten-nachspiel-ziel-bleibt-erreicht.test.js) a rejoue les
 //  chemins de L'ECRAN et les a trouves sains. Celui-ci joue l'AUTRE porte que
-//  la consigne de Wilfrid nomme au meme rang que les composants : le
+//  la consigne de Proprietaire nomme au meme rang que les composants : le
 //  REPOSITORY. On ne demande donc plus « un ecran le fait-il ? » mais « la
 //  porte le permet-elle ? », et on le TENTE, sur le magasin en memoire.
 //
