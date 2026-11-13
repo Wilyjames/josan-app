@@ -15,9 +15,9 @@ Ordre : M4 …knqu (transfert, vague 1) ; règle …j60a : le clone attend le PA
 | 8 | M1.a3-sql | session_013TyqLJqiJsFRgsnjRogfHF | m1/e7-qcm-1113 | 20:23Z | 20:33Z @8178a1e9c5 | | attend le PASSÉ |
 | 9 | M2.s-maplan37 | session_013TyqLJdEiYUGUnTcVft7wf | m2/s-maplan37-torwache-1113 | 20:23Z | 20:32Z @c2d87c0e97 | 20:33Z @c2d87c0e97 | ACTIF (a repris) ; origine À ARCHIVER (dit à M4 20:36Z) |
 | 10 | M1.ba-18 | session_013TyqLGVRcZ44mDvNfGnED1 | m1/ba-18-d7-d9-1113 | 20:24Z | 20:34Z @fce614a889 | | attend le PASSÉ |
-| 11 | M1.ba-22 | session_013TyqLHmwKFfEv4C7mxPm9X | m1/ba-22-d5-39-1113 | 20:26Z | | | lancé |
+| 11 | M1.ba-22 | session_013TyqLHmwKFfEv4C7mxPm9X | m1/ba-22-d5-39-1113 | 20:26Z | 20:34Z @8298fc304c | | attend le PASSÉ |
 | 12 | M2.s-wagons37b | session_013TyqLHNYPeJmvVaoCKXwyM | m2/verw-c-38-1113 | 20:26Z | | | lancé (ordre M4 …yfex) |
-| 13 | M1.allumage | session_013TyqLHe6Y6MbP5PhmAvAT5 | m1/rendu-37-1113 | 20:27Z | | | lancé |
+| 13 | M1.allumage | session_013TyqLHe6Y6MbP5PhmAvAT5 | m1/rendu-37-1113 | 20:27Z | 20:35Z @d8077b4cb9 | | attend le PASSÉ |
 | 14 | M4.r-paie-39 | session_013TyqLJJ34PgSj7yA1x7kWQ | m4/r-paie-d14-39-1113 | 20:31Z | | | lancé (décision M4 n°6 : avant a2-droits) |
 | — | M2.a2-droits | session_013TyqLHg7a8xudNk7wN5zZw (ARCHIVÉE 20:31Z, n'a rien fait) | m2/a2-droits-d4-39-1113 | 20:29Z | — | — | clone ANNULÉ : l'origine (compte M4) reste la fenêtre active ; reclonée à la prochaine place |
 
@@ -28,4 +28,4 @@ Ordre : M4 …knqu (transfert, vague 1) ; règle …j60a : le clone attend le PA
 ## À ARCHIVER (origine, compte M4) : seulement après CLONE PRÊT + PASSÉ
 - M1.liaison-m3 : CLONE PRÊT 20:22Z + PASSÉ 20:29Z → « À ARCHIVER » écrit à M4 à 20:33Z.
 - M2.s-maplan37 : CLONE PRÊT 20:32Z + PASSÉ 20:33Z → « À ARCHIVER » écrit à M4 à 20:36Z.
-(10 CLONE PRÊT reçus, 2 PASSÉ)
+(12 CLONE PRÊT reçus, 2 PASSÉ ; pas encore prêts : s-wagons37b, r-paie-39)
