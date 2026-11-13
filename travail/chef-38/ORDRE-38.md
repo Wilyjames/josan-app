@@ -207,3 +207,5 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 ## Mise à jour 10:59Z
 - 32 · gf38 L1-L4 (profil GF restructuré) : m3/gf-profil-38-1113 @3bc8e25b69 (base a/train37). Merge à blanc PROPRE sur @ee03cd97cb ; ni migration, ni App.jsx/styles/roles/src/lib. AUS gf:profil_v2. RENDU …fd0p : 7 bancs ciblés 25/25, 0 sortie ; ⚠ PAS de 4 bis (lecteurs-complets) → à faire avant montage (après la prod du 37, régime économe). L5/L6 hors wagon (L6 = jeton App.jsx + roles.js).
 - 4 · smart-ki : tête neuve m1/a3-lib-ki-1113 @e7a04744df (420800 retirée par git rm ; reste 420600, < 432400 → FILE-38). 5 conflits à blanc sur @ee03cd97cb : ANKER-APP-A-POSER.md (régénéré), rechte-saat.mjs, rechteKatalog.js (src/lib, porteur a3-lib), auftragsbuch-pglite.test.js, auftragRepository.js. Le porteur refait son merge sur la tête du 38 quand je la donne, puis RENDU.
+
+## Mise à jour 11:26Z — a/train37-1113 @3d15475f77 (431120 alias initplan) : 33 merges à blanc refaits, AUCUN changement.
