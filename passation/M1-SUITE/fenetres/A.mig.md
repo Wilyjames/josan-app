@@ -1,5 +1,5 @@
 # FICHE DE FENÊTRE : A.mig (réécrite à CHAQUE battement ; la dernière version fait foi)
-- Mise à jour : 16:25Z (jumelle compte M4)
+- Mise à jour : 16:30Z (jumelle compte M4)
 - Session : jumelle sur le compte M4 (ancienne session du compte M1 arrêtée après PASSÉ 14:06Z), modèle claude-opus-5-5.
 - Coordinateur : M4 depuis 13:46Z (passation M1, confirmée par M1 13:51Z) ; RENDU, DEMANDE, BLOQUÉ → M4 par le bus.
 - Rôle et lot : relecture des migrations, sondes AVANT/APRÈS et diags, ordre de pose (FILE-37), numéros (travail/NUMEROS.md). Je ne pose JAMAIS ; je ne lis ni la prod ni le staging.
@@ -14,7 +14,7 @@
   - Numéros RETIRÉS : 420800 (→ 432560), 431160 (→ 432580), 431380/431390 ; 432510 inutilisé.
 - EN COURS : 432590 (t03 v2) OUI @71c384c88f ; 432600 (permis v4) OUI 15:59Z @8e52233705 md5 31dbb23f. FILE-38 provisoire : 432530, 432540, 432570, 432580, 432590, 432600 (432590 AVANT 432600). Liste complète du 38 demandée au chef du 38 pour écrire la FILE-38 et ses sondes.
 - PROCHAINE ÉTAPE EXACTE : battement (sleep 300 en arrière-plan) : bus pull + lire --moi A.mig + ack < 15 min ; git fetch origin a/train37-1113 et comparer les md5 de supabase/migrations (diff 89ccf69722..tête) à FILE-37 v11 ; si écart → FILE-37 v12 (gen-sondes) et RENDU chef-37 + M1 ; relire toute migration qui arrive (pose ×2 sur c37v11, ACL, anon, classes de table, CR).
-- ATTENTES : liste complète des migrations du 38 (chef-38) ; hotfix ArbZG GF : numéro 20261113432610 donné 16:25Z à s-wagons37b (…jc26), fichier attendu pour relecture PRIORITAIRE (appelle arbzg_ausnahme_setzen(uuid,date,text,text), dernière définition 402180, grant authenticated).
+- ATTENTES : liste complète des migrations du 38 (chef-38) ; hotfix ArbZG GF 432610 : OUI SOUS CONDITION 16:30Z (…ld2n, preuve …) : contrôle sonder.arbzg_ausnahme en tête de _ref ; nouvelle tête attendue → recontrôle, sondes (scratchpad s610/gen.py), OUI final, push des sondes sur a/mig-1111.
 - OUI reçus : M1 a acké les RENDU v8 à v11.
 - Rouges connus : aucun banc de mon fait (je ne lance pas de bancs vitest). Sondes v11 : 0 écart.
 - Fichiers hors git : scratchpad (copie prod c36 sur PG16 local, port 54426 ; fichiers f37v11/, out/). Outils recopiés sur le bus : travail/A.mig/outils/ (LISEZ-MOI.md : comment remonter c36 puis poser une FILE et lancer ses sondes ; emit.mjs, build-c36.sh, crlf.sql, empreinte-obj.sql). FILE et sondes : branche a/mig-1111.
