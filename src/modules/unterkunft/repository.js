@@ -2510,7 +2510,7 @@ export async function unterkunftProblemMelden({ unterkunftId, text, viewAs = fal
 //  M1.ba-01 · 12.11.2026 — LE CAS « Unterkunft-Problem » (FAUTE ba-05 …062958Z-3ahu), sur le modèle
 //  de la Fahrgemeinschaft (fahrgemeinschaft/repository.js _probleme). Interrupteur :
 //  read_from["unterkunft:meldung_status"] = "an" ; absent = ÉTEINT, l'écran et la porte d'aujourd'hui.
-//  Serveur : migration 20261112418420 (le MA ajoute SES signalements, ne lit que les siens ;
+//  Serveur : migration 20261113432200 (ex-418420) (le MA ajoute SES signalements, ne lit que les siens ;
 //  les profils du domaine Unterkunft lisent et ferment tout).
 // ------------------------------------------------------------
 export { UK_PROBLEM_KEY, UK_PROBLEM_SCHALTER, UK_PROBLEM_QK, ukProblemFallAn, ukProblemGlockenId, ukProblemeListe, ukMeineMeldungen } from "./problemFall.js";

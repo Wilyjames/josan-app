@@ -125,3 +125,24 @@ begin
   on conflict (key) do nothing;
 end
 $do$;
+
+-- ⑨ ---------------------------------------------------------------------------
+-- M1.ba-18 · 13.11.2026 (t03 v2, train 37) — CLÉ NEUVE, DROITS NÉS AVEC ELLE (décision M2 …b9le / …ou0f,
+-- relecture M2.chef-serveur-2 …ode4 ; numéro A.mig …tgec : 20261113432200, ex-20261112418420 jamais posé).
+-- Option (b), moindre droit dès la création : la clé a SA ligne de lesematrix, armée, et ne prend pas
+-- le joker « state:unterkunft* » (15 profils). Droit retenu : schreiben.unterkunft (master, chefin,
+-- einsatzleiter, unterkunft, verwaltung, lnb) = exactement les écrivains de la schreibmatrix « unterkunft ».
+-- Mesuré : unterkunft.daten_lesen = 15 profils (ne restreint rien) ; unterkunft.write = 5 (lnb aveugle,
+-- son écriture tomberait à 0 ligne). La part MA (⑤) reste. Pas de projection Dispo.
+-- Banc : src/__tests__/m1-ba18-t03-v2/uk-probleme-16-profile-pglite.test.js (rouge sans ce bloc).
+do $do$
+begin
+  if to_regclass('public.app_state_lesematrix') is not null then
+    insert into public.app_state_lesematrix (grundschluessel, permission, scharf, notiz) values
+      ('state:unterkunft_probleme', 'schreiben.unterkunft', true,
+       'M1.ba-18 13.11.2026 : signalements Unterkunft — lecture = schreiben.unterkunft (option b de M2, dès la création) ; MA : sa part.')
+    on conflict (grundschluessel) do update
+      set permission = excluded.permission, scharf = true, notiz = excluded.notiz;
+  end if;
+end
+$do$;

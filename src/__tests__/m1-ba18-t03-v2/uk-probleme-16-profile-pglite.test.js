@@ -81,6 +81,19 @@ describe("t03 v2 · state:unterkunft_probleme × 16 profils, lecture ET écritur
     }
   });
 
+  it("les greffes ② et ③ de 20261113432200 ONT PRIS sur la base « prod après le 36 » (toutes les migrations du dépôt, ee18deeb2c + t03) : elles ne lèvent pas si le motif manque, elles font une NOTICE — on lit donc le corps", async () => {
+    const proj = (await q("select pg_get_functiondef('public.app_state_ma_projektion(text,text,jsonb)'::regprocedure) d"))[0].d;
+    expect(proj).toContain("'uk_probleme'");
+    expect(proj).toContain("app_state_ma_uk_probleme_sicht");
+    const verb = (await q("select pg_get_functiondef('public.app_state_ma_verborgen(text)'::regprocedure) d"))[0].d;
+    expect(verb).toContain("'state:unterkunft_probleme'");
+    // et elles AGISSENT, au nom du MA : la ligne lui est cachée (verborgen), sa part passe par la projection
+    const ma = await als(db, "ma", async () => ({
+      rest: (await q("select key from public.app_state where key = $1", [K])).length,
+      teil: JSON.parse((await q("select public.app_state_eigen_lesen($1) r", [K]))[0].r.value).probleme.map((p) => p.id) }));
+    expect(ma).toEqual({ rest: 0, teil: ["p1"] });
+  });
+
   it("anon : 42501 en lecture et en écriture", async () => {
     const code = async (sql) => { await db.exec("begin"); try { await db.exec("set local role anon"); await q(sql, [K]); return "ok"; } catch (e) { return e.code; } finally { await db.exec("rollback"); } };
     expect(await code("select key from public.app_state where key = $1")).toBe("42501");

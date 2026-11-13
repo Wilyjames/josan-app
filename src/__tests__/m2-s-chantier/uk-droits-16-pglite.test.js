@@ -16,9 +16,13 @@ const ALLE = [...DROLES, "ma"];
 const KEYS = ["state:unterkunft", "state:unterkunft:elmarke", "state:unterkunft_entscheidung_regeln", "state:unterkunft_entscheidungen",
   "state:unterkunft_regeln", "state:unterkunft_vertraege", "state:unterkunft_zahlungen", "state:unterkunft_zuordnungen"];
 // 13.11.2026 · M1.ba-18 (t03 v2) — ÉPINGLE 8 → 9 CLÉS SUR ORDRE ÉCRIT DE M2 (décision 00:48Z option (b), t03 au train 37 ;
-// SYNC M2 02:55Z …pvbw). La 9e clé est NOMMÉE : state:unterkunft_probleme (migration 20261112418420, M1.ba-01).
+// SYNC M2 02:55Z …pvbw). La 9e clé est NOMMÉE : state:unterkunft_probleme (migration 20261113432200 ex-418420, M1.ba-01).
 // Table des droits rôle par rôle : docs/BA18-T03-V2-1113/DROITS-UK-PROBLEME.md (relue par M2.chef-serveur-2).
 // Les 8 clés d'avant (KEYS) restent l'objet des tests de la part MA ; la part MA de la 9e a son propre test (①bis).
+// 13.11.2026 (04:00Z) · DÉCISION M2 …b9le / …ou0f (option b, moindre droit dès la création, clé neuve) : la 9e clé a SA
+// ligne de lesematrix sur schreiben.unterkunft (20261113432200 ⑨). Les 8 clés d'avant restent lues par les 15 profils
+// Dispo (fait inchangé) ; la 9e n'est lue que par ses 6 écrivains. Banc 16 profils : m1-ba18-t03-v2/uk-probleme-16-profile-pglite.
+const LESER_NEU = ["master", "chefin", "einsatzleiter", "unterkunft", "verwaltung", "lnb"];
 const KEY_NEU = "state:unterkunft_probleme";
 const KEYS9 = [...KEYS, KEY_NEU];
 const WERTE = {
@@ -67,12 +71,13 @@ afterAll(async () => { if (db) await db.close(); });
 //  ① LECTURE — trouvé JUSTE
 // ------------------------------------------------------------
 describe("uk · lecture des clés state:unterkunft* × 16 rôles (constat : juste)", () => {
-  it("les 15 profils Dispo lisent les 9 clés — dont state:unterkunft_probleme (lesematrix « unterkunft.daten_lesen », décision W4 27.10 ; 9e clé : ordre M2, t03 v2) ; le Mitarbeiter n'en lit AUCUNE par REST", async () => {
+  it("les 15 profils Dispo lisent les 8 clés d'avant (lesematrix « unterkunft.daten_lesen », décision W4 27.10) ; la 9e, state:unterkunft_probleme, ses 6 écrivains seulement (option b de M2) ; le Mitarbeiter n'en lit AUCUNE par REST", async () => {
     const gesehen = {};
     for (const r of ALLE) gesehen[r] = (await als(db, r, () => q("select key from public.app_state where key like 'state:unterkunft%'"))).length;
     console.log("[uk-droits ①] clés lues par REST :", JSON.stringify(gesehen));
-    for (const r of DROLES) expect(gesehen[r], r).toBe(9);
-    for (const r of DROLES) expect((await als(db, r, () => q("select key from public.app_state where key = $1", [KEY_NEU]))).length, `${r} lit ${KEY_NEU}`).toBe(1);
+    for (const r of DROLES) expect(gesehen[r], r).toBe(LESER_NEU.includes(r) ? 9 : 8);
+    for (const r of DROLES) expect((await als(db, r, () => q("select key from public.app_state where key = any($1::text[])", [KEYS]))).length, `${r} lit les 8 clés d'avant`).toBe(8);
+    for (const r of DROLES) expect((await als(db, r, () => q("select key from public.app_state where key = $1", [KEY_NEU]))).length, `${r} lit ${KEY_NEU}`).toBe(LESER_NEU.includes(r) ? 1 : 0);
     expect(gesehen.ma).toBe(0);
   });
 

@@ -18,7 +18,7 @@ M1.ba-01, 12.11.2026, sur la FAUTE de M1.ba-05 (…062958Z-3ahu) et l'ordre de M
   - Les cas clos, avec leur réponse, et « alle erledigten Fälle zeigen ».
   - Le geste « Erledigt » écrit le Verlauf `problem_erledigt`, envoie une cloche au MA (`ma:<maId>`) et retire les trois cloches du signalement.
 
-## Serveur (migration `20261112418420_m1_unterkunft_probleme_fall.sql`, numéro attribué par A, travail/NUMEROS.md)
+## Serveur (migration `20261113432200_m1_unterkunft_probleme_fall.sql`, ex-418420 jamais posé, renuméroté par A.mig …tgec)
 - Le MA **ajoute** SES signalements : `nur_neu`, `kein_weg`, `eigen id:maId`, statut `offen` à la naissance.
   - Il ne change, ne clôt ni ne retire rien. Il ne lit que les siens (projecteur `uk_probleme`).
 - Les profils du domaine Unterkunft (master, chefin, einsatzleiter, verwaltung, unterkunft) lisent et écrivent tout. Les autres profils Dispo n'écrivent pas.
