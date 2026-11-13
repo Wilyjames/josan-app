@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-13T01:54:45.340Z",
+ "erzeugtAm": "2026-11-13T05:44:33.009Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3876,
+  "ancresDansLeCode": 3881,
   "vues": 77,
   "ancresIntrouvables": 215,
   "avecCandidate": 48,
@@ -25048,6 +25048,21 @@
     "zeile": 1296
    },
    {
+    "anker": "ln.schicht.ln-art",
+    "datei": "src/modules/ln/components/LnManagementView.jsx",
+    "zeile": 695
+   },
+   {
+    "anker": "ln.schicht.ln-art.wahl",
+    "datei": "src/modules/ln/components/LnManagementView.jsx",
+    "zeile": 695
+   },
+   {
+    "anker": "ln.schicht.ln-hochladen",
+    "datei": "src/modules/ln/components/LnManagementView.jsx",
+    "zeile": 695
+   },
+   {
     "anker": "ln.womit-anfangen",
     "datei": "src/modules/ln/components/LnPruefPanel.jsx",
     "zeile": 116
@@ -35277,6 +35292,16 @@
     "anker": "kasten-auftrag.kunde.sonstiges",
     "datei": "src/modules/einsatzsteuerung/components/KastenAuftrag.jsx",
     "zeile": 142
+   },
+   {
+    "anker": "kasten-auftrag.ln-vorbereitet",
+    "datei": "src/modules/einsatzsteuerung/components/KastenAuftrag.jsx",
+    "zeile": 217
+   },
+   {
+    "anker": "kasten-auftrag.ln-vorbereitet.wahl",
+    "datei": "src/modules/einsatzsteuerung/components/KastenAuftrag.jsx",
+    "zeile": 217
    },
    {
     "anker": "kasten-auftrag.nummern-stand",
@@ -46770,7 +46795,7 @@
      "2026-11-28|gf|veraltet|chatRepository.bloeckeVerschieben#kontrolle",
      "2026-11-28|gf|veraltet|chatRepository.bloeckeVerschieben#kontrolle"
     ],
-    "ancresDeLaVue": 527,
+    "ancresDeLaVue": 529,
     "candidates": [
      {
       "anker": "einsatzleiter-plan-kasten-poser",
@@ -47872,7 +47897,7 @@
      "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle",
      "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle"
     ],
-    "ancresDeLaVue": 527,
+    "ancresDeLaVue": 529,
     "candidates": [
      {
       "anker": "kette.kandidaten",
@@ -48809,7 +48834,7 @@
      "2026-11-26|gf|veraltet|kanalRepository.alsGelesen#kontrolle",
      "2026-11-26|gf|veraltet|kanalRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 387,
+    "ancresDeLaVue": 390,
     "candidates": [
      {
       "anker": "ln.kanal.zuruecknehmen",
