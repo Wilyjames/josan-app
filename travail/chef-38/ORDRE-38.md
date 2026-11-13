@@ -198,3 +198,7 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 ## T18 — tête neuve (porteur M1.ba-24) 10:55Z
 - m1/ba-24-t18-38-1113 @cfe7a65093 = @cb8000f4a5 + 1 commit docs seul : docs/sicherung/INSTALLATION-SIMPLE.md (fiche FR du propriétaire, ≈15 min + test final le lendemain : objets R2 du jour, r2_geprueft_am rempli, relecture --pruefen). Sans captures (pas de navigateur).
 - lecteurs-complets cb8000f4a5..cfe7a65093 : 824 (md5 c3a2042f, travail/M1.ba-24/lecteurs-t18-fiche-cfe7a65093.txt), balayeurs de docs. NON joués (régime économe : pas de suite avant la prod du 37) → joués au montage du 38 sur la tête du train.
+
+## Mise à jour 10:55Z — a/train37-1113 @ee03cd97cb (revert T03 v2 vu : 7d49d3b0ba ; PT409 432560 ; t04-fix)
+- 32 merges à blanc refaits : un seul change. 4 · smart-ki (s-ki37) @3af1091e43 : + conflits src/__tests__/smart-srv/auftragsbuch-pglite.test.js et src/modules/smart/auftragRepository.js.
+- ⚠ DOUBLON : la migration 420800 de smart-ki (smart_konto_schreiben → PT409) est REMPLACÉE au 37 par 432560 (a3-sql, plus large : + josan_gedaechtnis_schreiben). 420800 n'est pas posée → le porteur (M1.a3-lib) la retire de sa branche (avec le code client et l'épingle déjà au 37), sur la tête du 38. Question posée à M1.
