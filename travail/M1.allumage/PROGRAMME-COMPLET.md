@@ -1,4 +1,4 @@
-# PROGRAMME D'ALLUMAGE COMPLET — M1.allumage, v1 13.11 ~19:5xZ (DEMANDE M4 …eq1n)
+# PROGRAMME D'ALLUMAGE COMPLET — M1.allumage, v2 13.11 ~20:00Z (DEMANDE M4 …eq1n ; VERDICT 6szn « accepté » ; sonde prod M4 69s9 19:50Z)
 
 - **Sources**
   - travail/M4/AUDIT-TRAIN1-37.md §F ;
@@ -33,10 +33,10 @@ Elles sont donc ALLUMABLES (avec contrôle visuel, et preuve de paie pour les 4 
 ## LOTS PROPOSÉS (ordre d'allumage)
 | Lot | Contenu | Condition de départ |
 |---|---|---|
-| **L1 PRÊT** | ma:plan_nur_echter_storno=an (307), komm:anfragen_nur_mit_recht=an (326), postfach:domaenen=an (334) | contrôle visuel fait, défauts 0 (nav37b 1w7h) ; 334 après la pose en prod de m4/hotfix-ln-css-1113 @1b3d9262c6 |
-| **L2 affichage** | smart.band_sieben, smart.verbunden_alle, smart.erfahrung_verbunden, smart.morgen_abend, anschlaege:nur_besetzte_rollen, material:stueck_familien, verwaltung:kosten_archiviert, projekte:nachtrag_tracker | contrôle visuel par clé (banc rendu-37 --schluessel, déjà prêt pour band_sieben, verbunden, erfahrung, nachtrag) ; voir les réserves ligne par ligne |
+| **L1 PRÊT** (sonde 19:50Z : les 3 ABSENTES) | ma:plan_nur_echter_storno=an (307), komm:anfragen_nur_mit_recht=an (326), postfach:domaenen=an (334) | contrôle visuel fait, défauts 0 (nav37b 1w7h) ; 334 après la pose en prod de m4/hotfix-ln-css-1113 @1b3d9262c6 |
+| **L2 affichage** | smart.band_sieben, smart.verbunden_alle, smart.erfahrung_verbunden, anschlaege:nur_besetzte_rollen, material:stueck_familien, verwaltung:kosten_archiviert, projekte:nachtrag_tracker | contrôle visuel par clé (banc rendu-37 --schluessel, déjà prêt pour band_sieben, verbunden, erfahrung, nachtrag) ; voir les réserves ligne par ligne |
 | **L3 serveur sans droit retiré** | verlauf:archiv_tabelle, kraftstoff:wochen_archiv, josan.gedaechtnis, chat:nach_abschluss (+_tage), eigen_zeile, eigen_eintrag, nk:zweite_meldung, kraftstoff:ma_nachtraeglich, ma:arbeitsunfall, funktion.code_normalisieren, kvs:dokumente, dokumente:ma_beteiligt_schluessel | une clé à la fois, staging d'abord, err24 ; 4 bis du banc pglite de la fiche sur la tête de prod |
-| **L4 droits (ÉTEINT)** | chantier:spiegel_lesen_wie_kv, verlauf:antraege_wie_bildschirm, arbeitsunfall:foto_nur_verbandbuch, stunden_ohne_plan_write, plan.sperre_serveur + plansperre.je_funktion, c15 e21_02, e23, e42_40, db:pflichten, smart.auftragsbuch_server ; puis au 38 : app_state.ma_schreiben_nur_regel, verlauf:austritt_satz_maske, fuhrpark:fahrzeug_notiz_eng | phrase du propriétaire + comptage des comptes qui perdent (classe D) + banc pglite AUS/EIN 4 bis |
+| **L4 droits (ÉTEINT)** | EN TÊTE : c15 e42_40 (M4 6szn) ; puis chantier:spiegel_lesen_wie_kv, verlauf:antraege_wie_bildschirm, arbeitsunfall:foto_nur_verbandbuch, stunden_ohne_plan_write, plan.sperre_serveur + plansperre.je_funktion, c15 e21_02, e23, e42_40, db:pflichten, smart.auftragsbuch_server ; puis au 38 : app_state.ma_schreiben_nur_regel, verlauf:austritt_satz_maske, fuhrpark:fahrzeug_notiz_eng | phrase du propriétaire + comptage des comptes qui perdent (classe D) + banc pglite AUS/EIN 4 bis |
 | **L5 paie (ÉTEINT)** | lohn:abrechnung_nur_lohn, buero:alter_monat_sperre, lohn:bestaetigt_ein_richter, lohn:feiertag_stundengenau, lohn:minijob_baustelle_mindest, lohn:urlaub_ohne_vertrag_unbezahlt | preuve de paie par personne (montant AUS vs EIN sur le mois en cours, liste des personnes qui changent) + phrase du propriétaire, une clé à la fois |
 | **HORS** | planung:arbzg_streng, josan.arbzg_tor, josan.vorwarnen (aus exprès, propriétaire 17:23Z) ; smart.kein_modell (décision nominative) ; rechnung.register_v5, planung:arbzg_nacht, unterkunft:meldung_status (code pas en prod) | voir ligne |
 
@@ -50,8 +50,8 @@ Code : P = en prod (git grep src+migrations sur @51b741141d) ; 38 = au 38 seulem
 | 4 | smart.band_sieben = ein | La bande « Josan denkt mit » ajoute au plus une phrase par dimension sur chaque écran. | P (App.jsx monté) | smart-band-sieben.md | band-sieben.test (15 profils × 10 écrans) | D2 : contrôle visuel nav37 nf28 FAIT, défauts 0 | A | L2 | prête |
 | 5 | smart.verbunden_alle = ein | Bouton « 🔗 Verbunden » sur LN, Fahrzeug, Monat, Dossier et Dokument. | P | smart-verbunden-alle.md | verbunden-acht.test ; sicht-cles D5 | D5-ln, D5-fahrzeug, D5-monat, D5-dossier, D5-dokument | A | L2 | contrôle visuel EN ATTENTE (nav37 : le monde de démo n'avait ni véhicule ni dossier ; monde --welt-cles livré @3a1e9e9dde) |
 | 6 | smart.erfahrung_verbunden = ein | Le volet Verbunden d'une Baustelle ou d'un LN montre les leçons du bon client. | P (partiel) | smart-erfahrung-verbunden.md | erfahrung-verbunden.test ; sicht-cles D3 | D3-akte | A | L2 | les patchs Akte CH10 ne sont PAS appliqués (sdk3) : EIN ne touche que le volet Verbunden ; contrôle visuel en attente |
-| 7 | smart.morgen_abend = ein | « Heute zuerst » sous la salutation de la Lage, et à partir de 16 h ce qui est fait / ouvert. | P | smart-morgen-abend.md | lage-morgen-15 (63) ; vorwarnung-rendu heute-zuerst 390/1440 | Lage de chaque profil de bureau | A | L2 | suspendue (rpmb), puis carte corrigée en prod ac4659d5b8 ; rendu 28/28 → À REDONNER par M4 |
-| 8 | projekte:nachtrag_tracker = an | Pastille « 📁 Projekt · Los » dans le Kasten du Wochenplan. | P (logique) | projekte-nachtrag-tracker.md | sicht-cles C (--welt-cles P-T51) | Wochenplan Kasten, Projekte › Nachträge | A | L2 | W1 (EinsatzProjektChip) N'EST PAS monté dans App.jsx (sdk3) : EIN ne montre rien de neuf au plan → il faut un jeton App.jsx (train 39) |
+| 7 | smart.morgen_abend = ein | « Heute zuerst » sous la salutation de la Lage, et à partir de 16 h ce qui est fait / ouvert. | P | smart-morgen-abend.md | lage-morgen-15 (63) ; vorwarnung-rendu heute-zuerst 390/1440 | Lage de chaque profil de bureau | A | — | DÉJÀ ein en prod (sonde M4 19:50Z) : règle DÉJÀ, rien à faire |
+| 8 | projekte:nachtrag_tracker = an | Pastille « 📁 Projekt · Los » dans le Kasten du Wochenplan. | P (logique) | projekte-nachtrag-tracker.md | sicht-cles C (--welt-cles P-T51) | Wochenplan Kasten, Projekte › Nachträge | A | L2 | W1 (EinsatzProjektChip) N'EST PAS monté dans App.jsx (sdk3) : porteur M3.app37 (M4 6szn), au 38 si avant 21:00Z, sinon 39 ; sonde 19:50Z : absente |
 | 9 | anschlaege:nur_besetzte_rollen = an | Le compteur « x/y Disposition » et les rappels du Schwarzes Brett ne visent plus un rôle que personne ne porte. | P | anschlaege-nur-besetzte-rollen.md | a2-gestes-10 (AUS/EIN/sans annuaire) | Schwarzes Brett (chefin, dispo) | A | L2 | rendu nav À ÉCRIRE (moi) |
 | 10 | material:stueck_familien = an | Un seul juge des quantités entières (Stück) : la Bestandskorrektur refuse 1,5 Stk comme les 5 autres portes. | P | material-stueck-familien.md | ba21-stueck-juge-un-seul | Material › Bestand / Korrektur | A | L2 | contrôle visuel : sicht-l2 écran 318 (nav37b wusq) |
 | 11 | verwaltung:kosten_archiviert = an | La Verwaltung peut saisir des coûts sur une Baustelle archivée (case à cocher). | P | verwaltung-kosten-archiviert.md | ba02-t09 | Verwaltung › Kosten | A | L2 | contrôle visuel : sicht-l2 écran 303 (nav37b wusq) |
@@ -94,6 +94,35 @@ Code : P = en prod (git grep src+migrations sur @51b741141d) ; 38 = au 38 seulem
 | 48 | planung:arbzg_nacht = an | Juge le travail de nuit (ArbZG). | — (38/39) | — | arbzg-nacht.rouge | Wochenplan | D | HORS | choix 4_wochen/kalendermonat + jeton App.jsx |
 | 49 | unterkunft:meldung_status | Statut des signalements d'Unterkunft (T03 v2). | 38 (432590) | — | node 7270 | Unterkunft | A | HORS | jeton backup.js + 515 nav (répartition) |
 
+## CLÉS DE FICHE SANS CODE EN PROD — reconstruit (M4 6szn : la liste brute est perdue)
+Méthode : toutes les clés citées dans le titre des 258 fiches docs/schalter de a/train38-1113 @08b744651f (215 clés) ; une clé est « sans code en prod » si elle n'apparaît ni comme chaîne dans src (hors __tests__), ni dans supabase/migrations de la prod @51b741141d. Résultat : **23**. Les 7 de l'audit qui ont leur code client en prod (4 lohn:*, anschlaege, material, verwaltung) sont DÉJÀ aux lignes 9–11 et 41–44.
+| Clé | Code au 38 (fichiers src+mig) | Migration de la fiche | Suite |
+|---|---|---|---|
+| abschluss.durchfuehrung_pflicht | 2 | aucune (client seul) | au 38 : allumable APRÈS P38, une ligne au programme du 38 (fiche + 4 bis + contrôle visuel si écran) |
+| abschluss.erzwungen_mit_notiz | 1 | aucune (client seul) | au 38 : allumable APRÈS P38, une ligne au programme du 38 (fiche + 4 bis + contrôle visuel si écran) |
+| abschluss.laufender_monat_zu | 1 | aucune (client seul) | au 38 : allumable APRÈS P38, une ligne au programme du 38 (fiche + 4 bis + contrôle visuel si écran) |
+| abwesenheit:aenderung_nach_genehmigung | 5 | 20261113432320 | au 38 : allumable APRÈS P38, une ligne au programme du 38 (fiche + 4 bis + contrôle visuel si écran) |
+| anforderungen.antwort_vor_ort | 1 | aucune (client seul) | au 38 : allumable APRÈS P38, une ligne au programme du 38 (fiche + 4 bis + contrôle visuel si écran) |
+| anforderungen.austritt_filter | 1 | aucune (client seul) | au 38 : allumable APRÈS P38, une ligne au programme du 38 (fiche + 4 bis + contrôle visuel si écran) |
+| app_state.datei_waise_eng | 1 | 20261113431440 | au 38 : allumable APRÈS P38, une ligne au programme du 38 (fiche + 4 bis + contrôle visuel si écran) |
+| app_state.fileindex_dispo_eng | 1 | 20261113432350 | au 38 : allumable APRÈS P38, une ligne au programme du 38 (fiche + 4 bis + contrôle visuel si écran) |
+| bestaetigung.homonyme_getrennt | 0 | 20261111429510 | **NI PROD NI 38 → OUBLIÉ, au 39** (renuméroter par A.mig) |
+| durchfuehrung.abschluss_pruefung | 1 | aucune (client seul) | au 38 : allumable APRÈS P38, une ligne au programme du 38 (fiche + 4 bis + contrôle visuel si écran) |
+| durchfuehrung.befehl_ueberschreibungen | 1 | aucune (client seul) | au 38 : allumable APRÈS P38, une ligne au programme du 38 (fiche + 4 bis + contrôle visuel si écran) |
+| durchfuehrung.haken_mit_grund | 1 | aucune (client seul) | au 38 : allumable APRÈS P38, une ligne au programme du 38 (fiche + 4 bis + contrôle visuel si écran) |
+| durchfuehrung.kontrolle_cadenas | 1 | aucune (client seul) | au 38 : allumable APRÈS P38, une ligne au programme du 38 (fiche + 4 bis + contrôle visuel si écran) |
+| durchfuehrung.masse_gesehen | 1 | aucune (client seul) | au 38 : allumable APRÈS P38, une ligne au programme du 38 (fiche + 4 bis + contrôle visuel si écran) |
+| durchfuehrung.wiederoeffnen_mit_grund | 1 | aucune (client seul) | au 38 : allumable APRÈS P38, une ligne au programme du 38 (fiche + 4 bis + contrôle visuel si écran) |
+| fuhrpark:bussgeld_abzug | 12 | aucune (client seul) | au 38 : allumable APRÈS P38, une ligne au programme du 38 (fiche + 4 bis + contrôle visuel si écran) |
+| fuhrpark:fuehrerschein_tl_el | 1 | 20261113432600 | au 38 : allumable APRÈS P38, une ligne au programme du 38 (fiche + 4 bis + contrôle visuel si écran) |
+| fuhrpark:schaden_jedes_fahrzeug | 3 | 20261113432330 | au 38 : allumable APRÈS P38, une ligne au programme du 38 (fiche + 4 bis + contrôle visuel si écran) |
+| fuhrpark:schaden_nur_eigenes_fahrzeug | 1 | 20261027035900 | au 38 : allumable APRÈS P38, une ligne au programme du 38 (fiche + 4 bis + contrôle visuel si écran) |
+| ketten.ja_an_ersatz | 1 | aucune (client seul) | au 38 : allumable APRÈS P38, une ligne au programme du 38 (fiche + 4 bis + contrôle visuel si écran) |
+| ketten.vorbereitet_nicht_laeuft | 1 | aucune (client seul) | au 38 : allumable APRÈS P38, une ligne au programme du 38 (fiche + 4 bis + contrôle visuel si écran) |
+| ma.psa_unterschrift_streng | 1 | aucune (client seul) | au 38 : allumable APRÈS P38, une ligne au programme du 38 (fiche + 4 bis + contrôle visuel si écran) |
+| rechte:verdienst_eigen_leer | 1 | 20261113432540 | au 38 : allumable APRÈS P38, une ligne au programme du 38 (fiche + 4 bis + contrôle visuel si écran) |
+Bilan : 22 entrent avec la prod du 38 (je les classerai en lots quand le 38 sera gelé) ; 1 oubliée, bestaetigung.homonyme_getrennt (429510), à reprendre au 39.
+
 ## BANCS DE RENDU QUI MANQUENT → demandes
 - **FAIT 19:44Z** : banc visuel `sicht-l2-browser.test.js` sur m1/rendu-37-1113 @da143c372a (prod 51b741141d + bancs) ; il réutilise les écrans de rendu-37 : 303 (l.11), 318 (l.10), 314 (l.21), 313/313-verbandbuch/324 (l.22, 27), 310 (l.14), 321 (l.30). Joué par nav37b (DEMANDE wusq). Un autre lot se passe par SICHT_NR / SICHT_SCHL.
 - **Moi, ensuite** : écran pour la ligne 9 (Schwarzes Brett, vue msgs, teamleiter) et pour la ligne 15 (Kraftstoff-Dossier) ; puis 17 (chat) et 20 (NK).
@@ -101,6 +130,6 @@ Code : P = en prod (git grep src+migrations sur @51b741141d) ; 38 = au 38 seulem
 - **nav37** : lignes 5, 6, 8 sur le monde --welt-cles @3a1e9e9dde (DEMANDE o50l en cours).
 
 ## CE QU'IL ME FAUT DE M4
-1. La liste exacte des 26 « clés sans code » (je n'en ai que 7 nommées : les 7 ont leur code en prod).
+1. ~~Liste des 26~~ : reconstruite ci-dessus (23 + les 7 de l'audit).
 2. L'état actuel en prod des 9 clés de la ligne 12 et des 3 de L1 (allumées ou pas) : une seule sonde, par toi.
-3. Le porteur du jeton App.jsx pour W1 (ligne 8), sinon nachtrag_tracker reste sans effet visible.
+3. ~~Porteur W1~~ : M3.app37 (6szn).
