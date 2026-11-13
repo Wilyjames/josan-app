@@ -57,7 +57,7 @@ export function vorschauZeile(v) {
   if (!v) return "";
   if (v.art === "unbezahlt") return "Unbezahlt frei · nicht vom Urlaubskonto";
   if (v.art === "bezahltNichtVomKonto") return "⚠ Sonstiges/Fortbildung = bezahlt, nicht vom Urlaubskonto";
-  if (v.art === "ohneKonto") return "Kein Urlaubskonto gefunden — Rest nicht prüfbar";
+  if (v.art === "ohneKonto") return "Kein Urlaubskonto — die Tage werden gezählt, ein Konto ohne Anspruch wird angelegt";   // BA06-B5 : ce que urlaubVerbuchen fait vraiment
   if (v.art === "schonGebucht") return "Bereits vom Konto abgezogen";
   const folge = v.folgejahr > 0 ? ` (+${v.folgejahr} außerhalb ${v.jahr || "des Kontojahres"})` : "";
   if (v.vorher == null) return `${v.tage} Urlaubstag(e)${folge} · Rest unbekannt (kein Anspruch hinterlegt)`;
@@ -72,6 +72,7 @@ export function genehmigungDetails(a, v) {
       ? "Diese Tage werden bezahlt, aber NICHT vom Urlaubskonto abgezogen."
       : "Unbezahlte Freistellung — nichts wird vom Urlaubskonto abgezogen.") + " Der Mitarbeiter wird benachrichtigt.";
   const zeile = vorschauZeile(v);
+  if (v && v.art === "ohneKonto") return zeile + ". Der Mitarbeiter wird benachrichtigt.";   // BA06-B5 : pas « vom Urlaubskonto abgezogen » sans compte
   return "Die beantragten Tage werden vom Urlaubskonto abgezogen." + (zeile ? " " + zeile + "." : "") + " Der Mitarbeiter wird benachrichtigt.";
 }
 

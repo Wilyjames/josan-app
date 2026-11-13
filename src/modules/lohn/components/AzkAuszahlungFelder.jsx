@@ -57,7 +57,7 @@ function OhneGrundAusKette({ sd }) {
   return <OhneGrundHinweis sd={sd} merk={q.data ? q.data.merk : null} />;
 }
 
-export default function AzkAuszahlungFelder({ sd, setStammdaten, journal = null, merk = undefined }) {
+export default function AzkAuszahlungFelder({ sd, setStammdaten, journal = null, merk = undefined, toast = null }) {
   const e = azkAuszahlungEinstellungen(sd);
   return (
     <div data-testid="lohn-azk-auszahlung-block" style={{ marginTop: 12 }}>
@@ -68,7 +68,7 @@ export default function AzkAuszahlungFelder({ sd, setStammdaten, journal = null,
           return (
             <label key={x.feld} className={"kf-item" + (an ? " blau" : "")} style={{ flexDirection: "row", alignItems: "flex-start", gap: 10, cursor: aus ? "default" : "pointer", opacity: aus ? 0.6 : 1 }}>
               <input type="checkbox" data-testid={x.testid} checked={an} disabled={aus} style={KASTEN}
-                onChange={(ev) => azkAuszahlungSetzen(sd, setStammdaten, journal, x.feld, ev.target.checked)} />
+                onChange={(ev) => azkAuszahlungSetzen(sd, setStammdaten, journal, x.feld, ev.target.checked, toast)} />
               <span className="kf-item-t"><b>{tt(x.titel)}</b><br /><span className="fns">{tt(x.text)}</span></span>
             </label>);
         })}
@@ -79,7 +79,7 @@ export default function AzkAuszahlungFelder({ sd, setStammdaten, journal = null,
           <GeduldigesFeld className="inp" type="date" data-testid="lohn-azk-auszahlung-ab"
             value={e.ab}
             pruefen={(v) => (ISO.test(String(v || "").trim()) ? "" : "Bitte ein Datum eingeben")}
-            onCommit={(v) => azkAuszahlungSetzen(sd, setStammdaten, journal, "ab", String(v || "").trim())} />
+            onCommit={(v) => azkAuszahlungSetzen(sd, setStammdaten, journal, "ab", String(v || "").trim(), toast)} />
         </label>
       </div>
       <div className="hint" style={{ marginTop: 4 }}>{tt("Bewertet wird mit dem Grundlohn des Mitarbeiters (ohne Funktionszusatz, ohne Zuschläge). Die Schalter gelten für Monate, die am oder nach diesem Tag beginnen; frühere Monate rechnen unverändert. Nur für das Baustellen-Personal: Büro-Personal und der Büro-Teil haben keine AZK-Bewertung und kein AZK-Geld. Standard: Abbau bezahlt und Aufbau ausgezahlt ein, „ohne Guthaben“ aus — bezahlt wird nur aus dem bezahlbaren Guthaben.")}</div>

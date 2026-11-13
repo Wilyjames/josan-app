@@ -11,7 +11,7 @@
 import { useContext } from "react";
 import { StammdatenSchreiben } from "./stammdatenSchreiben.js";
 import { tt } from "../../../../i18n.js";
-import { logEreignis } from "../../../../lib/verlauf.js";
+import { logEreignis } from "../../../../lib/verlauf.js"; import { geprueftSchreiben } from "../../stammdatenRueckleser.js";
 import { aussendienstKnopfZeile, aussendienstMarkiert, aussendienstUmschalten } from "../../../../lib/lnOptimierung.js";
 import { readFromKarte } from "../../../../data/backendFlag.js";
 import { abschlussRepository } from "../../../abschluss/repository.js";
@@ -48,9 +48,9 @@ export default function AussendienstKnopf({ sd, ma, z, setStammdaten: direkt = n
     const sperre = await aussendienstMonatSperre(z.datum);
     if (sperre) { if (toast) toast(tt(sperre), "warn"); return; }
     const neu = aussendienstUmschalten(sd, ma.id, z.datum); if (!neu) return;
-    setStammdaten(neu);
+    const schreiben = setStammdaten(neu); return geprueftSchreiben(schreiben, (f) => aussendienstMarkiert(f, ma, null, z.datum) === !an, { toast, was: `${ma.name} · ${tag}`, ok: () => {   // L21 (M1.ba-03b) : journal et toast après relecture
     try { logEreignis({ domaene: "lohn", aktion: "aussendienst_markiert", ref: { id: ma.id, name: ma.name }, vorher: an ? "Außendienst" : "—", nachher: an ? "—" : "Außendienst", details: { datum: z.datum } }); } catch { /* le journal ne bloque jamais une saisie */ }
-    if (toast) toast(`${ma.name} · ${tag} · ${tt(an ? "Außendienst entfernt" : "als Außendienst markiert")}`);
+    if (toast) toast(`${ma.name} · ${tag} · ${tt(an ? "Außendienst entfernt" : "als Außendienst markiert")}`); } });
   };
   return (
     <button type="button" className={"anw no-print" + (an ? " on" : "")} aria-pressed={an} disabled={amEinsatz}

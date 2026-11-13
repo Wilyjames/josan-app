@@ -87,7 +87,7 @@ import KlaerungTab from "./KlaerungTab.jsx";
 // n°236 : le mot « für Lohn freigegeben » doit se lire du côté de la paie.
 import { lohnKlaerungRepository, LOHN_KLAERUNG_QK, offeneFaelleImMonat } from "../klaerung.js";
 // 04.09.2026 — LA FREIGABE PAR SALARIÉ (S24/S40) : la porte et sa lecture pure.
-import { lohnRepository, LOHN_FREIGABE_QK, istFreigegeben, lohnDokumentSperrText, lohnSperrGrundText, gearbeiteteFunktionen } from "../repository.js";
+import { lohnRepository, LOHN_FREIGABE_QK, istFreigegeben, lohnDokumentSperrText, lohnSperrGrundText, gearbeiteteFunktionen } from "../repository.js"; import { freigabeVorabSperre, ruecknahmeVorabSperre } from "../freigabeVorab.js"; import { vmaRechtText } from "../repository.js"; import { darfLohnsaetzePflegen } from "../../../lib/lohnsaetze.js";   // M1.ba-03b : le refus de la porte dit AVANT le clic
 // 04.09.2026 (décision C5) — les domaines de droit de la paie : `lohn` pour la
 // Freigabe, `lohn_export` pour les quatre fichiers qui sortent d'ici.
 import { darfLohn } from "../rechte.js"; import AbwesenheitHinweise from "./AbwesenheitHinweise.jsx";   // QCM B5
@@ -131,7 +131,7 @@ import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/e
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
 import { erzeugePremiumExcel } from "../../../lib/export/excel.js"; import { bussgeldAbzugAn } from "../../fuhrpark/bussgeld.js"; import { fuhrparkAbzugRepository } from "../fuhrparkAbzug.js";   // T07
 import { exEuro, exStundenDez, dateiName, lohnDateiname, csvMitBom } from "../../../lib/export/brand.js";
-import { mitarbeiterVerlaufDokument } from "../export.js"; import AzkAuszahlungFelder from "./AzkAuszahlungFelder.jsx"; import VmaAussendienstFeld from "./VmaAussendienstFeld.jsx"; import AzkModusJeMa from "./AzkModusJeMa.jsx"; import FeiertageListe from "./FeiertageListe.jsx"; import { StammdatenSchreiben } from "./nachweis/stammdatenSchreiben.js"; import AzkMonatsentscheid from "./AzkMonatsentscheid.jsx"; import { useAzkAuszahlung, AZK_EINSTELLUNGEN_QK, AZK_AUSZAHLUNG_KETTE_QK, azkAuszahlungKetteLesen } from "../useAzkAuszahlung.js"; import { lohnMonatZeileRechner, geldMonateVon } from "../lohnMonatRezept.js"; import { lohnAusgleichBauer } from "../lohnMonatQuelle.js"; import { kategorienJeMaBauer, lohnEinsaetzeAus, lohnMonatKonfig, lohnMonatArgumente, ausgleichArgument, useLohnStatusMap, lohnZaehltMarkiert } from "../lohnMonatQuelle.js"; import { istUnentschieden } from "../../zeitbefund/logic.js"; import { lnVorbereitetNurAufWunsch } from "../../../lib/lnPapier.js";   // EXT-15 · B-13 (K1E-17) · ZF-04 : istUnentschieden (l'import AVANT le commentaire, train 24) ; 12.11 abschluss-ln-box : lnVorbereitetNurAufWunsch (ligne neutre)
+import { mitarbeiterVerlaufDokument } from "../export.js"; import { geprueftSchreiben } from "../stammdatenRueckleser.js"; import AzkAuszahlungFelder from "./AzkAuszahlungFelder.jsx"; import VmaAussendienstFeld from "./VmaAussendienstFeld.jsx"; import AzkModusJeMa from "./AzkModusJeMa.jsx"; import FeiertageListe from "./FeiertageListe.jsx"; import { StammdatenSchreiben } from "./nachweis/stammdatenSchreiben.js"; import AzkMonatsentscheid from "./AzkMonatsentscheid.jsx"; import { useAzkAuszahlung, AZK_EINSTELLUNGEN_QK, AZK_AUSZAHLUNG_KETTE_QK, azkAuszahlungKetteLesen } from "../useAzkAuszahlung.js"; import { lohnMonatZeileRechner, geldMonateVon } from "../lohnMonatRezept.js"; import { lohnAusgleichBauer } from "../lohnMonatQuelle.js"; import { kategorienJeMaBauer, lohnEinsaetzeAus, lohnMonatKonfig, lohnMonatArgumente, ausgleichArgument, useLohnStatusMap, lohnZaehltMarkiert } from "../lohnMonatQuelle.js"; import { istUnentschieden } from "../../zeitbefund/logic.js"; import { lnVorbereitetNurAufWunsch } from "../../../lib/lnPapier.js";   // EXT-15 · B-13 (K1E-17) · ZF-04 : istUnentschieden (l'import AVANT le commentaire, train 24) ; 12.11 abschluss-ln-box : lnVorbereitetNurAufWunsch (ligne neutre)
 
 // Bloc 11 (mission 48) : le filtre de la recherche globale par Mitarbeiter.
 const sucheTrifft = (suche, name) =>
@@ -1230,7 +1230,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
                       dokSperre={sperrGruende(A.name)}
                       darfFreigeben={darfFreigeben}
                       onFreigeben={() => freigeben(A.name, A.auszahlung)} wartet={!!freigabeWartet[A.name]}
-                      onFreigabeZurueck={() => freigabeZurueck(A.name)}
+                      onFreigabeZurueck={() => freigabeZurueck(A.name)} vorab={freigabeVorabSperre({ monat: mk, monatZu: !!(abschlussSatz && abschlussSatz.status === "geschlossen"), faelle: klaerQ.data || [], name: A.name, ohneSatz: A.ohneSatz })} vorabZurueck={ruecknahmeVorabSperre({ monat: mk, monatZu: !!(abschlussSatz && abschlussSatz.status === "geschlossen") })}
                       onToggle={() => setOpen({ ...open, [A.name]: !open[A.name] })} />
                   ))}
                   {/* ============================================================
@@ -1312,7 +1312,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
 }
 
 function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, frei = false, darfFreigeben = false,
-  dokSperre = null, onFreigeben = null, onFreigabeZurueck = null, konstatOffen = 0, onKonstat = null, wartet = false }) {
+  dokSperre = null, onFreigeben = null, onFreigabeZurueck = null, konstatOffen = 0, onKonstat = null, wartet = false, vorab = "", vorabZurueck = "" }) {
   return (
     <>
       <tr className="lm-row" data-anker="lohn.monat-zeile" data-id={lohnMaId(sd, A.name)} style={{ cursor: "pointer" }} onClick={onToggle}>
@@ -1384,16 +1384,16 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
               elle est aussi celle du pré-contrôle du clic : un bouton rendu
               actif à côté du cadenas ne pouvait donc que se cogner au refus.
               Il reste visible, et il dit pourquoi il ne part pas, avec la
-              phrase de la porte, mot pour mot (n°54). Les autres verrous de la
-              porte (ohneSatz, mois clos) ne se lisent pas ici : eux gardent
-              leur chemin, la question puis le refus de la porte. */}
+              phrase de la porte, mot pour mot (n°54). 12.11 (M1.ba-03b) : les
+              autres verrous de la porte (mois clos, Klärung, ohneSatz) se lisent
+              aussi ici, avant le clic (freigabeVorab.js). */}
           {darfFreigeben && !frei && (() => {
-            const gesperrt = !!(dokSperre && dokSperre.length > 0);
+            const gesperrt = !!(dokSperre && dokSperre.length > 0) || !!vorab;   // M1.ba-03b : mois clos, Klärung, ohne Satz — la phrase de la porte, avant le clic
             return (
               <button className="btn-prim sm no-print lohn-zeile-freigeben" data-anker="lohn-freigeben"
                 onClick={onFreigeben} data-id={lohnMaId(sd, A.name)}
                 disabled={gesperrt || wartet} aria-disabled={gesperrt || wartet || undefined}
-                title={gesperrt ? lohnDokumentSperrText(A.name, dokSperre) : ""}>
+                title={dokSperre && dokSperre.length > 0 ? lohnDokumentSperrText(A.name, dokSperre) : (vorab || "")}>
                 {freigabeKnopfText(wartet, tt)}</button>);
           })()}
           {/* 14.10.2026, ANC3 — `chefin-lohn-freigabe-zurueck` (1 cit., V3) nomme
@@ -1402,7 +1402,7 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
               pas. Le second nom va en `data-testid`, que `code-anker.mjs` relève
               aussi comme ancre du code. */}
           {darfFreigeben && frei &&
-            <button className="btn-ghost sm no-print" data-anker="lohn-freigabe-zurueck" data-testid="chefin-lohn-freigabe-zurueck" data-id={lohnMaId(sd, A.name)} onClick={onFreigabeZurueck}>
+            <button className="btn-ghost sm no-print" data-anker="lohn-freigabe-zurueck" data-testid="chefin-lohn-freigabe-zurueck" data-id={lohnMaId(sd, A.name)} onClick={onFreigabeZurueck} disabled={!!vorabZurueck} title={vorabZurueck || undefined}>
               ↩ {tt("Freigabe zurücknehmen")}</button>}
           {" "}{offen ? "▴" : "▾"}
         </td>
@@ -2054,9 +2054,9 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
   const urlaubsentgeltSetzen = (an) => {
     if (an === urlaubsentgelt13Wochen(sd)) return;
     const neu = { ...sd }; if (an) neu.urlaubsentgelt = "13wochen"; else delete neu.urlaubsentgelt;
-    setStammdaten(neu);
-    journal("urlaubsentgelt_geaendert", { regel: "Urlaubsentgelt" },
-      an ? "8 Std. × Grundlohn" : "13-Wochen-Durchschnitt", an ? "13-Wochen-Durchschnitt" : "8 Std. × Grundlohn");
+    geprueftSchreiben(setStammdaten(neu), (f) => urlaubsentgelt13Wochen(f) === !!an, { toast, was: tt("Urlaubsentgelt"), ok: () => journal("urlaubsentgelt_geaendert", { regel: "Urlaubsentgelt" },   // L21 (M1.ba-03b) : le journal après relecture
+      an ? "8 Std. × Grundlohn" : "13-Wochen-Durchschnitt", an ? "13-Wochen-Durchschnitt" : "8 Std. × Grundlohn") });
+    // (L21 : `setStammdaten` ne rejette jamais — la relecture dit si le réglage est vraiment posé)
   };
   const absenzStandard = (vertragId) => {
     const A = { ...(sd.absenzRegeln || {}) };
@@ -2307,7 +2307,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
               <GeduldigesFeld className="inp" type="date" data-testid="lohn-up-regel-ab"
                 value={upRegelAb(sd)}
                 pruefen={(v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || "").trim()) ? "" : "Bitte ein Datum eingeben")}
-                onCommit={(v) => upRegelAbSetzen(sd, setStammdaten, journal, v)} />
+                onCommit={(v) => upRegelAbSetzen(sd, setStammdaten, journal, v, toast)} />
             </label>
           </div>
           <div className="hint" style={{ marginTop: 4 }}>{tt("Die Regel „UP nur bei Vollzeit bezahlt, unbezahlte UP nicht im AZK-Ist“ gilt für Monate, die am oder nach diesem Tag beginnen. Frühere Monate rechnen weiter mit der alten Regel (UP für alle bezahlt und im AZK-Ist), auch wenn sie neu gerechnet werden. Standard: 01.11.2026.")}</div>
@@ -2328,7 +2328,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
               </label>
             </div>
             <div className="hint" style={{ marginTop: 4 }}>{tt("Beispiel: Grundlohn 18 €/Std., in den 13 Wochen davor viele Nachtschichten — Durchschnitt 21 €/Std. Standard: 8 × 18 € = 144 € pro Urlaubstag. Durchschnitt: 8 × 21 € = 168 € pro Urlaubstag. Die Zahl der Urlaubstage auf dem Urlaubskonto ändert sich dadurch nicht.")}</div>
-          </div><AzkAuszahlungFelder sd={sd} setStammdaten={setStammdaten} journal={journal} /><VmaAussendienstFeld sd={sd} setStammdaten={setStammdaten} journal={journal} />{/* 31.10.2026 · B-13 (K1E-17) : AZK-Abbau bezahlt / auch ohne Guthaben / Aufbau ausgezahlt (alle Std AUS) / gilt ab (Std 01.11.2026) — der Lohn-Manager entscheidet */}
+          </div><AzkAuszahlungFelder sd={sd} setStammdaten={setStammdaten} journal={journal} /><VmaAussendienstFeld sd={sd} setStammdaten={setStammdaten} journal={journal} toast={toast} />{/* 31.10.2026 · B-13 (K1E-17) : AZK-Abbau bezahlt / auch ohne Guthaben / Aufbau ausgezahlt (alle Std AUS) / gilt ab (Std 01.11.2026) — der Lohn-Manager entscheidet */}
         </div>
       </section>
 
@@ -2553,8 +2553,8 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
           {/* S38 (11.09.2026) — le bouton gris ne disait pas s'il manquait un
               droit ou une modification. Il n'en manque aucun : il n'y a
               simplement rien de changé à enregistrer. */}
-          <button className="btn" data-anker="lohn.vma.speichern" style={{ marginTop: 8 }} disabled={!vmaEntwurf}
-            title={vmaEntwurf ? "" : tt("Keine Änderung zu speichern")}
+          <button className="btn" data-anker="lohn.vma.speichern" style={{ marginTop: 8 }} disabled={!vmaEntwurf || !darfLohnsaetzePflegen(drole)}
+            title={!darfLohnsaetzePflegen(drole) ? vmaRechtText() : vmaEntwurf ? "" : tt("Keine Änderung zu speichern")}
             onClick={vmaSpeichern}>{tt("VMA-Regel speichern")}</button>
         </div>
       </section></fieldset>
@@ -2596,12 +2596,12 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
 // B-05 (K1E-16, K1-Entscheide 31.10.2026) : le Stichtag de la règle UP
 // (QCM B3/W1I.5) — réglé dans Konditionen par le Lohn-Manager ; la règle
 // d'abord, le témoin ensuite (S164-5). Le standard (01.11.2026) n'est pas rangé.
-function upRegelAbSetzen(sd, setStammdaten, journal, wert) {
+function upRegelAbSetzen(sd, setStammdaten, journal, wert, toast = null) {
   const neuWert = String(wert || "").trim(); const vorher = upRegelAb(sd);
   if (!neuWert || neuWert === vorher) return;
   const neu = { ...sd }; if (neuWert === UP_REGEL_AB_STANDARD) delete neu.upRegelAb; else neu.upRegelAb = neuWert;
-  setStammdaten(neu);
-  journal("up_regel_ab_geaendert", { regel: "UP-Regel (Schulung) gilt ab" }, vorher, neuWert);
+  geprueftSchreiben(setStammdaten(neu), (f) => upRegelAb(f) === neuWert, { toast, was: tt("UP-Regel (Schulung) gilt ab"), ok: () => journal("up_regel_ab_geaendert", { regel: "UP-Regel (Schulung) gilt ab" }, vorher, neuWert) });   // L21 (M1.ba-03b)
+  // (L21 : sans relecture, le journal disait « geändert » même quand le serveur n'avait rien écrit)
 }
 
 // ============================================================

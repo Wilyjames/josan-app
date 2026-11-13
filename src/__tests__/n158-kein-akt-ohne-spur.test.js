@@ -246,6 +246,7 @@ const BEKANNT = {
   verwaltung: BEKANNT_VERWALTUNG,
   // 03.11.2026 · dispoteam : le pouls de présence (schlagen/verlassen) n'existe plus — la présence vit dans le canal Realtime, elle n'écrit rien (coordination).
   abschluss: [],
+  abwesenheit: ["ausDurchfuehrungErledigen"],   // 13.11.2026 · DETTE DÉCLARÉE (verdict M1 …6iby) : la porte ba04-8 écrit par zeilenSchreiber ; sa trace « antrag_zurueckgezogen » est posée par son SEUL appelant ausDurchfuehrung.js#krankAusDurchfuehrungZuruecknehmen (902e1ed477), pour que la porte garde ses deux traces (lauf4/gs0-abwesenheit-erfassen ⑦). Ticket au train 38 : déplacer la trace dans la porte.
   anschlaege: ["alsGelesen"],
   // 03.09 (14 h) : tauschUmsetzen — PROUVE PAR EXECUTION, pas par lecture. Le banc
   // agenten-n158-die-sechs-die-spure-tragen.test.js appelle la methode par la

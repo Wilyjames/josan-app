@@ -58,7 +58,7 @@ import {
   konditionOhneMitarbeiter, funktionsZusaetzeAm,
 } from "../konditionen.js";
 import { funktionsCode } from "../../../lib/funktionen.js";
-import { lohnRepository, LOHN_KONDITIONEN_QK, konditionRechtText } from "../repository.js"; import { istLohnKollision, lohnKollisionText } from "../kollisionText.js";
+import { lohnRepository, LOHN_KONDITIONEN_QK, konditionRechtText } from "../repository.js"; import { useGeschlosseneMonate } from "../../ln/lnMonatSperre.js"; import { lohnMonatZuText } from "../freigabeVorab.js"; import { konditionMonat } from "../konditionen.js"; import { istLohnKollision, lohnKollisionText } from "../kollisionText.js";
 
 /** Une pastille par état de version. UN STATUT SE LIT DANS SA PASTILLE,
  *  jamais dans la couleur d'un bouton (charte 4B point 6). */
@@ -118,7 +118,7 @@ export default function KonditionenGueltigAb({ sd, drole = null, toast = null, h
   const [offen, setOffen] = useState({});
 
   const serien = useMemo(() => konditionSerien(liste), [liste]);
-  const fehler = konditionFehler(entwurf);
+  const fehler = konditionFehler(entwurf); const zuStand = useGeschlosseneMonate([konditionMonat(entwurf && entwurf.gueltigAb), ...(liste || []).map((v) => konditionMonat(v && v.gueltigAb))]); const zuText = (g) => { const m = konditionMonat(g); return m && zuStand[m] ? lohnMonatZuText(m) : ""; };   // M1.ba-03b : ② de konditionenSetzen / konditionenZuruecknehmen (monatZu du gueltigAb), avant le clic
 
   const setzen = useMutation({
     mutationFn: (k) => lohnRepository.konditionenSetzen({ kondition: k, drole }),
@@ -141,7 +141,7 @@ export default function KonditionenGueltigAb({ sd, drole = null, toast = null, h
   });
 
   const laeuft = setzen.isPending || zurueck.isPending;
-  const knopfGrund = ohneRecht || (fehler ? tt(fehler) : (laeuft ? tt("Wird gespeichert …") : tt("Kondition mit Gültig-ab speichern")));
+  const knopfGrund = ohneRecht || zuText(entwurf && entwurf.gueltigAb) || (fehler ? tt(fehler) : (laeuft ? tt("Wird gespeichert …") : tt("Kondition mit Gültig-ab speichern")));
 
   // LE TAUX DU JOUR CHOISI, pour l'homme du brouillon : la preuve, à l'écran,
   // que la date change le nombre. `satz === null` veut dire « kein_satz » —
@@ -284,7 +284,7 @@ export default function KonditionenGueltigAb({ sd, drole = null, toast = null, h
 
         <div className="kge-aktionen" data-anker="kondition.aktionen">
           <button type="button" className="btn-prim" data-anker="kondition.speichern" data-testid="kge-speichern"
-            disabled={!darf || !!fehler || laeuft} title={knopfGrund}
+            disabled={!darf || !!fehler || laeuft || !!zuText(entwurf && entwurf.gueltigAb)} title={knopfGrund}
             onClick={() => setzen.mutate({ ...entwurf, wert: Number(String(entwurf.wert).replace(",", ".")) })}>
             {tt("Speichern")}
           </button>
@@ -321,8 +321,8 @@ export default function KonditionenGueltigAb({ sd, drole = null, toast = null, h
                           <span className="kge-notiz">{clean(v.notiz) || tt("ohne Notiz")}</span>
                           <button type="button" className="btn-ghost kge-zurueck"
                             data-anker="kondition.zuruecknehmen" data-testid={"kge-zurueck-" + v.id}
-                            disabled={!darf || laeuft}
-                            title={ohneRecht || tt("Diese Version zurücknehmen — mit Grund")}
+                            disabled={!darf || laeuft || !!zuText(v.gueltigAb)}
+                            title={ohneRecht || zuText(v.gueltigAb) || tt("Diese Version zurücknehmen — mit Grund")}
                             onClick={() => setRuecknahme({ id: v.id, grund: "" })}>
                             {tt("Zurücknehmen")}
                           </button>

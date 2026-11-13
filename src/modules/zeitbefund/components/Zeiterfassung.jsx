@@ -78,7 +78,7 @@ import { ABRECHNUNG_KATEGORIEN, BLICK_ROLLEN, abrechnungFehler,
 import { ABRECHNUNG_NACH_ABSCHLUSS, PRAESENZ_INZWISCHEN, DURCHFUEHRUNG_INZWISCHEN, KRANKMELDUNG_NICHT_ANGELEGT } from "../repository.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { akteurPerson } from "../../../lib/verlauf.js"; import { ZEIT_MA_NUR_IST, istGeprueft, istMaRolle, maZeitFehler } from "../maRecht.js";   // EXT-20
-import { abwesenheitWirkung } from "../../abwesenheit/wirkung.js"; import { grundNachAbschluss } from "../spaeteKorrektur.js";
+import { abwesenheitWirkung } from "../../abwesenheit/wirkung.js"; import { grundNachAbschluss, spaetGesperrt } from "../spaeteKorrektur.js";
 
 /** Le mot d'un canal, d'un champ, d'un statut — des LIBELLÉS, jamais l'
  *  identifiant nu. Un `tt("praesenz")` chercherait une clé qui n'existe pas et
@@ -317,7 +317,7 @@ export default function Zeiterfassung({
 
   const zeileVon = (id) => flach.find((z) => z.id === id) || null;
 
-  const sage = (text, art) => { setMeldung(text); if (toast) toast(text, art); }; const spaeterGrund = (z) => grundNachAbschluss({ monatZu: monatZuIn(abschlussQ.data, z && z.tag), rolle: drole, frage, tt, text: [z && z.person && z.person.name, z && z.baustelle, z && z.tag ? berlinDatum(z.tag) : ""].filter(Boolean).join(" · ") });   // audit 11.11 : sur un mois CLOS, le motif que la porte exige se demande ici (spaeteKorrektur.js)
+  const kastenZu = (k) => spaetGesperrt({ monatZu: monatZuIn(abschlussQ.data, k && k.tag), rolle: drole }); const sage = (text, art) => { setMeldung(text); if (toast) toast(text, art); }; const spaeterGrund = (z) => grundNachAbschluss({ monatZu: monatZuIn(abschlussQ.data, z && z.tag), rolle: drole, frage, tt, text: [z && z.person && z.person.name, z && z.baustelle, z && z.tag ? berlinDatum(z.tag) : ""].filter(Boolean).join(" · ") });   // audit 11.11 : sur un mois CLOS, le motif que la porte exige se demande ici (spaeteKorrektur.js)
 
   // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — LA CLEF DE
   // L'ENVOI. Elle est frappee UNE FOIS PAR GESTE, et elle VOYAGE DANS LA
@@ -975,18 +975,18 @@ export default function Zeiterfassung({
                     <span className="ze-kasten-tag">{k.tag ? berlinDatum(k.tag) : tt("ohne Datum")}</span>
                     <div className="ze-kasten-akt">
                       <button type="button" className="btn-ghost" data-anker="ze-alle-anwesend"
-                        disabled={!darf || !k.kasten || laeuft}
-                        title={!darf ? refus : !k.kasten
+                        disabled={!darf || !k.kasten || laeuft || !!kastenZu(k)}
+                        title={!darf ? refus : kastenZu(k) ? tt(kastenZu(k)) : !k.kasten
                           ? tt("Ohne Schicht gibt es keine Kastenzelle.") : ""}
                         onClick={() => kastenAnwesend(k)}>{tt("Alle anwesend")}</button>
                       <button type="button" className="btn-ghost" data-anker="ze-nach-plan"
-                        disabled={!darf || !k.kasten || laeuft}
-                        title={!darf ? refus : !k.kasten
+                        disabled={!darf || !k.kasten || laeuft || !!kastenZu(k)}
+                        title={!darf ? refus : kastenZu(k) ? tt(kastenZu(k)) : !k.kasten
                           ? tt("Ohne Schicht gibt es keine Kastenzelle.") : ""}
                         onClick={() => kastenNachPlan(k)}>{tt("Planzeiten übernehmen")}</button>
                       <button type="button" className="btn-ghost" data-anker="ze-kasten-durchgefuehrt"
-                        disabled={!darf || !k.kasten || laeuft}
-                        title={!darf ? refus : !k.kasten
+                        disabled={!darf || !k.kasten || laeuft || !!kastenZu(k)}
+                        title={!darf ? refus : kastenZu(k) ? tt(kastenZu(k)) : !k.kasten
                           ? tt("Ohne Schicht gibt es keine Kastenzelle.") : ""}
                         onClick={() => kastenDurchfuehrung(k)}>{tt("Kasten durchgeführt")}</button>
                     </div>
@@ -1011,7 +1011,7 @@ export default function Zeiterfassung({
                       </thead>
                       <tbody>
                         {k.zeilen.map((z) => (
-                          <ZeiterfassungZeile key={z.id} z={z} darf={darf} refus={refus} istSperre={istSperreVon(z)}
+                          <ZeiterfassungZeile key={z.id} z={z} darf={darf} refus={refus} istSperre={istSperreVon(z)} spaetSperre={kastenZu(z)}
                             laeuft={laeuft} sicht={sicht}
                             zelle={zelle.startsWith(`${z.id}::`) ? zelle : ""} setZelle={setZelle}
                             offen={String(offen || "").startsWith(`${z.id}::`) ? offen : ""} setOffen={setOffen}
@@ -1072,7 +1072,7 @@ export default function Zeiterfassung({
 //  bloc de styles qui la replie (`.ze-tbl` en `display:block` sous 430 px),
 //  pas un second composant — deux rendus pour une ligne divergeraient.
 // ============================================================
-export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, refus, istSperre = null, laeuft, sicht, zelle, setZelle,
+export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, refus, istSperre = null, spaetSperre = "", laeuft, sicht, zelle, setZelle,
   offen, setOffen, onPraesenz, onIst, onDurchfuehrung, onKorrektur, onHistorie, onKlaerung, klaerungGrund = "",
   onIstFreigeben = null, darfFreigeben = false, refusFreigeben = "",
   darfAbrechnen = false, refusAbrechnen = "", darfSehen = false, refusSehen = "",
@@ -1108,14 +1108,14 @@ export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, re
   const zPlan = plage(z.plan);
   const zIst = plage(z.ist); const zMeldung = plage(z.ist && z.ist.meldung);   // EXT-20 : l'Ist MELDÉ par le Sakra/l'équipe, à côté de l'Ist corrigé
   const sperrGrund = !darf ? refus
-    : ohneSchicht ? tt("Diese Zeile hat keine Schicht — hier gibt es keine Zelle zu füllen.") : "";
+    : ohneSchicht ? tt("Diese Zeile hat keine Schicht — hier gibt es keine Zelle zu füllen.") : (spaetSperre ? tt(spaetSperre) : "");   // M1.ba-03b : mois clos + profil que §5.2 écarte — le refus de la porte, avant le clic
   // R3.3 · F4 (Inhaber via Koordinator) : le Sakra MELDE la présence de son équipe
   // (clause 226, `melden` — la porte juge l'équipe et le jour, le serveur
   // `schicht_team`) sans le droit général d'écrire la Zeiterfassung. Ist,
   // Durchführung et les gestes de masse restent fermés pour lui.
   const sperrPraesenz = sicht === "sakra" && !darf
-    ? (ohneSchicht ? tt("Diese Zeile hat keine Schicht — hier gibt es keine Zelle zu füllen.") : "")
-    : sperrGrund; const sperrIst = istSperre == null ? sperrGrund : (ohneSchicht ? tt("Diese Zeile hat keine Schicht — hier gibt es keine Zelle zu füllen.") : istSperre);   // EXT-20 : la case Ist du Mitarbeiter suit SA règle (sa case, la Schicht du Sakra, jamais une case geprüft)
+    ? (ohneSchicht ? tt("Diese Zeile hat keine Schicht — hier gibt es keine Zelle zu füllen.") : (spaetSperre ? tt(spaetSperre) : ""))
+    : sperrGrund; const sperrIst = istSperre == null ? sperrGrund : (ohneSchicht ? tt("Diese Zeile hat keine Schicht — hier gibt es keine Zelle zu füllen.") : (istSperre || (spaetSperre ? tt(spaetSperre) : "")));   // EXT-20 : la case Ist du Mitarbeiter suit SA règle (sa case, la Schicht du Sakra, jamais une case geprüft)
 
   const IstFeld = sicht === "sakra" ? ZeitFeld : "input"; const istKlasse = sicht === "sakra" ? "inp ze-zf" : "inp ze-inp";   // 09.11 2c
   const zid = (sp) => zellId(z.id, sp);
@@ -1278,7 +1278,7 @@ export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, re
         <button type="button" className="btn-ghost ze-mini" data-anker="ze-historie"
           onClick={() => onHistorie(z.id)} title="">{tt("Verlauf")}</button>
         <button type="button" className="btn-ghost ze-mini" data-anker="ze-korrektur"
-          disabled={!darf || laeuft} title={!darf ? refus : ""}
+          disabled={!darf || laeuft || !!spaetSperre} title={!darf ? refus : spaetSperre ? tt(spaetSperre) : ""}
           onClick={() => onKorrektur(z)}>{tt("Korrektur")}</button>
         <button type="button" className="btn-ghost ze-mini" data-anker="ze-klaerung"
           disabled={!onKlaerung || !z.ort}
@@ -1447,8 +1447,8 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
   // clos, droit d'ecriture, reseau) laissait la personne devant un formulaire
   // vide, avec ses minutes, sa categorie, son texte et son motif a retaper.
   // Rien n'etait ecrit de faux — mais une saisie se perdait.
+  const imFlug = useRef(false); const speichernGesperrt = async () => { if (formFehler || imFlug.current) return; imFlug.current = true; try { await speichern(); } finally { imFlug.current = false; } };   // AB-ZB2 (M1.ba-03b) : un double tap = UNE écriture, sans faux « inzwischen anders abgerechnet »
   const speichern = async () => {
-    if (formFehler) return;
     // Décision 41 : la pièce est une RÉFÉRENCE au dépôt (id + nom), jamais un
     // fichier ; facultative — sans choix, `null`.
     const wahl = belegId && Array.isArray(belegListe)
@@ -1634,7 +1634,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
             <button type="button" className="btn-prim ze-mini" data-anker="ze-abr-speichern"
               disabled={!!formFehler || laeuft}
               title={formFehler ? minutenGrenzeText(tt(formFehler), z.tag) : ""}
-              onClick={speichern}>{offen === "nachtrag" ? tt("Nachtrag eintragen") : tt("Abrechnen")}</button>
+              onClick={speichernGesperrt}>{offen === "nachtrag" ? tt("Nachtrag eintragen") : tt("Abrechnen")}</button>
             <button type="button" className="btn-ghost ze-mini" data-anker="ze-abr-abbrechen"
               title="" onClick={() => setOffen("")}>{tt("Schließen")}</button>
           </div>

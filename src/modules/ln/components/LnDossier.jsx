@@ -51,7 +51,7 @@ import { tt } from "../../../i18n.js";
 import { clean, euroOderStrich } from "../../../lib/format.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import { pdfAnsehen } from "../../../lib/dokument/geraet.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { LN_DOSSIER_KEY } from "../dossierRepository.js";   // T28 (12.11) : la panne n'est pas « rien »
-import { datumDeutsch } from "../../../lib/lnw.js"; import { phaseAufAlleTage, monatSperreFuerDossier, entscheidungSperre } from "../dossierPhase.js";   // REV-LN 1111 · D1 ; 12.11 ln-dossier-props
+import { datumDeutsch } from "../../../lib/lnw.js"; import { phaseAufAlleTage, phaseZielTage, monatSperreFuerDossier, entscheidungSperre } from "../dossierPhase.js"; import { useGeschlosseneMonate } from "../lnMonatSperre.js"; import { lnMonatAusKey } from "../logic.js";   // REV-LN 1111 · D1 ; 12.11 ln-dossier-props ; M1.ba-03b (train 37 : union des deux)
 import {
   lnWarteschlange, warteschlangeBilanz, dossierMeta,
   SCHRITT_STATUS, schritteOhneTor, LN_DOSSIER_STATUS, statusBekannt,
@@ -146,8 +146,8 @@ export default function LnDossier({
     return () => { lebt = false; };
   }, [monatPruefen, dossier]);
 
-  const sperre = entscheidungSperre({ dossier, darfSchreiben, ungelesen,
-    monatZu: !!monatGeschlossen, monatSatz: monatSperre.dossier === dossier ? monatSperre.satz : "" });
+  const zielMonate = dossier && Array.isArray(dossier.tage) && dossier.tage.length ? phaseZielTage(dossier, dossier.tage.find((t) => t.pflichtig) || dossier.tage[0]).map((t) => lnMonatAusKey(t && t.key)).filter(Boolean) : []; const zuStand = useGeschlosseneMonate(zielMonate); const zuMonat = zielMonate.find((m) => zuStand[m]) || null; const sperre = entscheidungSperre({ dossier, darfSchreiben, ungelesen, monatSatz: monatSperre.dossier === dossier ? monatSperre.satz : "",   // M1.ba-03b : les mois des jours que la phase touchera (la porte, dossierRepository monatGeschlossen, les juge un par un)
+    monatZu: !!monatGeschlossen || !!zuMonat });
 
   const ohneTor = useMemo(() => schritteOhneTor(), []);
 
@@ -211,7 +211,7 @@ export default function LnDossier({
   }
 
   const ruecknahmeSperre = !darfSchreiben
-    ? "Für Leistungsnachweise besteht kein Schreibrecht in diesem Profil."
+    ? "Für Leistungsnachweise besteht kein Schreibrecht in diesem Profil." : (monatGeschlossen || zuMonat) ? "Dieser Monat ist geschlossen — an diesem Nachweis ändert sich nichts mehr."
     : !clean(grund) ? "Eine Rücknahme braucht einen Grund." : "";
 
   // ------------------------------------------------------------

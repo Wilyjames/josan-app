@@ -121,7 +121,7 @@ const NICHT_BESTAETIGT={zaehlt:false,lohn:false,zuschl:false,fuel:false,pending:
 // Schicht d'avant le Stichtag, jamais confirmée parce que la confirmation
 // n'existait pas encore, disparaissait de la paie automatique.
 // La protection se lit désormais SUR l'Einsatz ; personne ne la re-juge.
-export function istBestandGeschuetzt(monday,e){
+export const BESTAETIGT_EIN_RICHTER_SCHALTER="lohn:bestaetigt_ein_richter"; var BESTAETIGT_EIN_RICHTER, BESTAETIGT_EIN_RICHTER_QUELLE; export function bestaetigtEinRichter(){if(BESTAETIGT_EIN_RICHTER!==undefined)return BESTAETIGT_EIN_RICHTER;try{return typeof BESTAETIGT_EIN_RICHTER_QUELLE==="function"&&BESTAETIGT_EIN_RICHTER_QUELLE(BESTAETIGT_EIN_RICHTER_SCHALTER)===true;}catch{return false;}} export function bestaetigtEinRichterQuelleSetzen(f){BESTAETIGT_EIN_RICHTER_QUELLE=f;} export function bestaetigtEinRichterSetzen(an){BESTAETIGT_EIN_RICHTER=an==null?undefined:!!an;}   /* M1.ba-11 É1 (train 34) : interrupteur AUS lu À CHAQUE jugement par une SOURCE injectée (schalterAn de data/backendFlag.js, branchée par le module lohn) — woche.js n'importe pas backendFlag : son graphe, et donc la carte echtzeit, ne bougent pas ; sans source : AUS */ export function istBestandGeschuetzt(monday,e){
   if(!TOR)return false;
   const dd=monday?dayDate(monday,e.tag):null;
   return !!dd&&isoDay(dd)<(TOR.ab||BESTAETIGUNG_PFLICHT_AB);}
@@ -160,7 +160,7 @@ function torBestaetigt(weekTag,e,monday,tagPflichtig){   // l-woche 3 : `tagPfli
   // Règle verte : bestätigt ne vaut qu'à la VERSION confirmée du Schicht.
   // La comparaison passe par gleicherFingerprint : un espace en trop ne
   // coupe pas la paie d'un Mitarbeiter qui a bel et bien confirmé.
-  if(E.v!=null&&E.snap&&!gleicherFingerprint(fingerprint(schnappschuss(e,monday)),E.v))return false;
+  if(E.v!=null&&E.snap&&!gleicherFingerprint(fingerprint(schnappschuss(e,monday)),E.v))return false; if(E.aktuelleVersion!=null&&E.v!=null&&!gleicherFingerprint(E.v,E.aktuelleVersion)&&bestaetigtEinRichter())return false;   // M1.ba-11 DÉFAUT 1 · É1 (12.11, train 34) : même règle que bestaetigung/logic.js#statusFuer (l.214), derrière AUS lohn:bestaetigt_ein_richter ; aucun producteur d'aktuelleVersion aujourd'hui
   return true;
 }
 

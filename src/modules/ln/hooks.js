@@ -950,7 +950,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       fuelreqQ.refetch();
       verlaufQ.refetch();
       toast && toast(tt("Tankbeleg-Datei gelöscht"));
-    };
+    }; const tankbelegDateiWiederherstellen = async (b) => { try { await lnManagementRepository.tankbelegDateiWiederherstellen({ belegId: b.id || b.belegId, akteur: ref.current.akteur }); } catch (err) { toast && toast(String((err && err.message) || err), "err"); return null; } fuelreqQ.refetch(); verlaufQ.refetch(); toast && toast(tt("Tankbeleg-Datei wiederhergestellt")); return true; };   // AB-122 (M1.ba-03)
 
     // --- Tankbeleg → Baustellenkasten (+ note) : Wortlaut §94 ---
     const tankbelegZuordnen = async (b, baustelleKey, baustelle, note) => {
@@ -1336,7 +1336,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       verlauf: verlaufQ.data || [],
       laedt: verlaufQ.isLoading, zaehlerLaedt: !!dokQ.isLoading,   // AUD-D08-410 (05.11.2026) : les compteurs (bilanz, boxBilanz) attendent la Dokumentenablage — sans elle un LN dérivé du plan compte « ohne LN » (9 → 5 au premier rendu)
       akzeptieren, akzeptanzZurueck, entkoppeln, ablehnen, neuZuordnen, alsErhalten, reSetzen,
-      sakraAnschreiben, anmahnen, dateiLoeschen, dateiWiederherstellen, tankbelegDateiLoeschen,
+      sakraAnschreiben, anmahnen, dateiLoeschen, dateiWiederherstellen, tankbelegDateiLoeschen, tankbelegDateiWiederherstellen, tankbelegeImKorb: ((fuelreqQ.data && fuelreqQ.data.belege) || []).filter((b) => b && !b.dateiId && b.dateiPapierkorb && b.dateiPapierkorb.fileId && !b.deletedAt),   // AB-122
       // Rechnung
       rechnung: abgleich,
       // S66 : ce que la semaine affichée ne montre pas — les Vorschläge ailleurs.
