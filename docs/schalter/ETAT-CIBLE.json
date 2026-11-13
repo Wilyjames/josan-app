@@ -1042,6 +1042,15 @@
   },
   {
    "quelle": "read_from",
+   "cle": "abwesenheit:aenderung_nach_genehmigung",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/abwesenheit-aenderung-nach-genehmigung.md",
+   "migration": "20261112418450_t06_urlaub_aenderung_garde.sql"
+  },
+  {
+   "quelle": "read_from",
    "cle": "chantier:foto_eigen",
    "prod": null,
    "staging": null,

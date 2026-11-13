@@ -530,6 +530,11 @@
       "koerper:app_state_still_normwerte(p_gk text)",
       "koerper:app_state_still_zusaetze(p_alt jsonb, p_neu jsonb, p_pfad text, p_muster text)"
     ],
+    "20261112418450": [
+      "funktion:abwesenheit_aenderung_nach_genehmigung_an()",
+      "koerper:abwesenheit_aenderung_nach_genehmigung_an()",
+      "koerper:app_state_antraege_ma_garde()"
+    ],
     "20261112418540": [
       "funktion:app_state_foto_eigen_trg()",
       "funktion:chantier_foto_eigen_an()",
