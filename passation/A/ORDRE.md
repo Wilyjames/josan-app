@@ -67,3 +67,10 @@ Ordre : SMART, notify, LN, Planung, Josan, puis les gardes serveur, puis les ret
 ## 7. Allumé en prod
 | ln:ordre_reiter, kopf, zutun, profil, unterschrift, css | M1, 04:33Z (err24 avant : 0) |
 | ln:ordre_entscheid_ln, dokumente:umlauf_natur | M1, après err24 de 04:49Z |
+## 04:48Z RELÈVE 22/22 — fenêtres M2 recréées chez M1 (claude-opus-5-5, tags M1/releve-M2/train37)
+chef-37 …LFSr3s7x · t34-a …LJMhpHq2 · nav37 …LGPtEwAQ · A.mig …LHozqyXk · chef-serveur-2 …LEthHCCn
+s-droits37 …LGarJ6YM · s-ki37 …LEVLqVwA · s-maplan37 …LJXxiWwa · s-lohn04 …LJBpFjbw · s-lib37 …LEWfxS3p
+s-wagons37a …LE5tTTK9 · s-wagons37b …LHBqTvso · s-rouges37 …LFVRaf6E · s-noms37 …LGmFs15h · s-secu37 …LHe2ZHom
+s-chat37 …LFEf5oEh · a2-droits …LGwJrDCK · a2-plan …LJZaSgMA · a2-modules …LF9vKHXm · a2-sql …LFyAgmQt
+a2-partiels …LHQmr5bj · a2-durch …LH67gBfB  (préfixe session_013Tyq)
+Suivi : chacune attend « RELÈVE PRÊTE <adresse> » dans inbox/M1 (≤25 min), sinon « RELÈVE SANS SIGNAL ».
