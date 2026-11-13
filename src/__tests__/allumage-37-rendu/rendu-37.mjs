@@ -151,6 +151,31 @@ const server = http.createServer((req, res) => {
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const APP = `http://${HOST}:${server.address().port}/`;
 const { db } = await weltBauen({ log: (s) => console.error("[welt] " + s) });
+// --welt-cles (nav37 …nf28) : le monde de démo n'a ni projet, ni leçon, ni véhicule, ni dossier, ni document de Personal.
+// On en pose UN de chaque, INVENTÉ, dans AUS ET dans EIN (mêmes données), pour que les clés C, D3, D5 aient quelque chose à montrer.
+if (process.argv.includes("--welt-cles")) {
+  const kvSetz = (k, w) => db.query(`insert into public.app_state (key, value, version) values ($1, $2, 1000)
+    on conflict (key) do update set value = excluded.value, version = public.app_state.version + 1`, [k, JSON.stringify(w)]);
+  const LV_POS = { nr: "01.01.0010.", kurztext: "[h] Einsatz Sicherungsaufsicht", preis: 50, mengeLV: 1000, mengeNT: 0 };
+  await kvSetz("state:projekte", [{ id: "P-T51", titel: "Projekt T51 (fiktiv)", pnr: "T51-0001", kunde: "InfraGo", anrs: [],
+    zeitraum: { von: "2026-09-01", bis: "2026-12-31" }, budget: { gesamt: 50000 }, sollStunden: {}, archiviert: false,
+    lose: [{ id: "los_010", projektNr: "T51-LOS-010", titel: "Los 010", abrufe: [], rechnungsSchluessel: [], positionen: [LV_POS] }] }]);
+  await kvSetz("state:nachtraege", [{ id: "nt1", nr: "N-001", projektId: "P-T51", ref: "lv:los_010", typ: "budget", betreff: "NT N-001",
+    status: "eingereicht", betrag: 15000, eingereichtTs: "2026-11-02T08:00:00.000Z", verlauf: [],
+    positionen: [{ nr: "01.01.0010.", kurztext: LV_POS.kurztext, einheit: "h", preis: 50, menge: 300 }] }]);
+  await kvSetz("state:lehren", [
+    { id: "lehre:ln:bank1", text: "Unterschrift nur durch Bauüberwacher vor Ort (erfunden)", bereich: "ln", geltung: { kunde: "InfraGo" },
+      aktion: "kontakt_unterschrift", quelle: { verlaufIds: ["bank-v1"], dokumente: [] }, autor: "Bank", am: "2026-11-01T08:00:00Z", ereignisse: [] },
+    { id: "lehre:ln:bank2", text: "Anderer Kunde: Stundenzettel doppelt (erfunden)", bereich: "ln", geltung: { kunde: "Fwd" },
+      aktion: "kontakt_unterschrift", quelle: { verlaufIds: ["bank-v2"], dokumente: [] }, autor: "Bank", am: "2026-11-01T08:00:00Z", ereignisse: [] }]);
+  await kvSetz("state:fuhrpark", { fahrzeuge: [{ id: "fz-bank-1", kennzeichen: "KL-JS 101", name: "VW Caddy", typ: "auto", status: "verfuegbar", tuevBis: "2027-06-30" }],
+    zuordnungen: [], einstellungen: {}, ereignisse: [], kfzKosten: [], versicherungen: [] });
+  await kvSetz("state:dossiers", [{ id: "dos-bank1-1", faktId: "f-bank-1", nr: 1, stand: "offen", version: 1, profile: ["chefin"], woche: null,
+    angelegtAm: "2026-11-12T08:00:00Z", fakt: { id: "f-bank-1", regel: "R7", text: "Prüfung offen – Gerüst", baustelle: "Baustelle Süd", besitzer: "chefin", schwere: "orange" },
+    faktDa: true, fassungen: [], loesung: null, aufschub: null, entscheidungen: [], abschluss: null, weitergegebenAn: [], ketten: [], verlauf: [] }]);
+  await kvSetz("state:verwaltung", { dokumentTypen: [{ id: "dt-bank-1", name: "Führungszeugnis", kategorie: "allgemein", warnungTage: 30 }],
+    maDokumente: [{ id: "md-bank-1", mitarbeiterId: "fabian-nack", typId: "dt-bank-1", ausgestelltAm: "2026-01-10", ablaufAm: "2027-01-10" }], schulungen: [], kostenPositionen: [] });
+}
 if (EIN) await db.query(`update public.app_config set value = value || $1::jsonb where key = 'read_from'`, [JSON.stringify(SCHL_ARG ? SCHL_ARG : NUR315 ? { "dokumente:ma_beteiligt_schluessel": "ein" } : NUR334 ? { "postfach:domaenen": "an" } : SCHLUESSEL)]);
 const readFrom = (await db.query("select value from public.app_config where key = 'read_from'")).rows[0];
 
@@ -225,6 +250,17 @@ async function schirm(sitz, s) {
     r.menue = await page.evaluate((v) => [...document.querySelectorAll(`[data-anker="menue-eintrag-${v}"], [data-view="${v}"], [data-anker^="zentrale."][data-anker$=".${v}"]`)].map((e) => e.getAttribute("data-anker") || e.tagName), s.view);
   }
   if (s.tippen) { await page.fill(s.tippen[0], s.tippen[1]).catch(() => r.schritte.push("tippen: " + s.tippen[0] + " absent")); }
+  // nav37 …nf28 : étapes génériques. « wahl » : [déclencheur, début du texte de l'option] (JosanWahl) ; « klickText » : un bouton par son texte.
+  for (const st of s.vorher || []) {
+    if (st.wahl) {
+      const a = await klickWarten(page, st.wahl[0]); await warten(800);
+      const b = await page.evaluate((t) => { const o = [...document.querySelectorAll('[role=option]')].find((x) => (x.textContent || "").trim().startsWith(t)); if (o) o.click(); return !!o; }, st.wahl[1]);
+      r.schritte.push(`wahl ${st.wahl[0]} « ${st.wahl[1]} » ` + (a && b ? "✓" : "absent")); await warten(2000);
+    } else if (st.text) {
+      const ok = await page.evaluate((t) => { const b = [...document.querySelectorAll("button, [role=button], summary, a, tr, li")].find((x) => (x.textContent || "").includes(t) && x.getBoundingClientRect().width > 0); if (b) b.click(); return !!b; }, st.text);
+      r.schritte.push(`texte « ${st.text} » ` + (ok ? "✓" : "absent")); await warten(2000);
+    } else { const ok = await klickWarten(page, st.sel); r.schritte.push(st.sel + (ok ? " ✓" : " absent")); await warten(1800); }
+  }
   for (const sel of s.schritte || []) { const ok = await klickWarten(page, sel); r.schritte.push(sel + (ok ? " ✓" : " absent")); await warten(1500); }
   r.wurzel = await page.waitForSelector(s.wurzel, { timeout: 20000 }).then(() => true).catch(() => false);
   await warten(1500);
@@ -266,7 +302,23 @@ const SCHIRME_315 = [
   { nr: "315-ma-heute", drole: "mitarbeiter", tab: "heute", wurzel: '.macontent[data-ma-tab="heute"]', zeichen: null },
   { nr: "315-ma-profil", drole: "mitarbeiter", tab: "heute", schritte: ['[data-anker="ma-kopf-menu"]', '[data-anker="ma-kopf-gesten"] [data-anker="ma-avatar"]'], wurzel: '.macontent[data-ma-tab="profil"]', zeichen: null },   // MeineUnterschriften (maKatalog → dokumente_ma_koepfe_lesen) ; nav37 13:38Z : avatar = ma-kopf-menu → ligne Profil (MaKopfTor.jsx:60/137)
 ];
-const ALLE = [...SCHIRME, ...SCHIRME_334, ...SCHIRME_315, { ...SCHIRME.find((x) => x.nr === "326"), nr: "326-qm", drole: "qm" }];   // contrôle visuel : 326 vu aussi par QM
+// Clés C, D3, D5 (nav37 …nf28 ; chemins lus dans le code de la prod 1e9ec7af02) — à jouer avec --welt-cles.
+const PROJ = '[data-anker="projekte.projekt"][data-such-key="projekt:P-T51"]';
+const SCHIRME_CLES = [
+  { nr: "C-register", drole: "projektmanager", view: "projekte", vorher: [{ sel: PROJ }], wurzel: '[data-anker="projekte.nachtraege"]', zeichen: '[data-tracker="register"]', zeichenEin: true },
+  { nr: "C-alarm", drole: "projektmanager", view: "projekte", vorher: [{ sel: PROJ }, { sel: '[data-testid="trk-reiter-alarm"]' }], wurzel: '[data-testid="lv-lose"]', zeichen: '[data-anker="tracker-alarm-zentrale"]', zeichenEin: true },
+  { nr: "C-erfassen", drole: "projektmanager", view: "projekte", vorher: [{ sel: PROJ }, { text: "Nachtrag frei erfassen" }], wurzel: '[data-anker="projekte.nachtraege"]', zeichen: '[data-tracker="los-wahl"]', zeichenEin: true },
+  { nr: "D3-akte", drole: "chefin", view: "postfach", vorher: [{ wahl: ['[data-anker="postfach"] button', "Karlsruhe Gbf"] }, { sel: '[data-anker="bau-postfach.akte"]' }, { sel: '[data-anker="akte.verbunden-mehr"]' }, { text: "Lektion" }],
+    wurzel: '[data-anker="akte.verbunden-schirm"]', zeichen: '[data-anker="verbunden-zeile"]', zeichenEin: true },
+  { nr: "D5-ln", drole: "lnb", view: "ln", vorher: [{ sel: '.ln-reiter button[data-gruppe="vorbereitung"]' }, { sel: '[data-anker="lnw.baustelle-waehlen"]' }, { sel: '[data-anker="lnw.baustelle-waehlen.blatt"] [role=option]:not([data-wert=""])' }],
+    wurzel: "body", zeichen: '[data-anker="verbunden"][data-objekt="ln"]', zeichenEin: true },
+  { nr: "D5-fahrzeug", drole: "fuhrpark", view: "fzliste", wurzel: '[data-anker="fzliste"]', zeichen: '[data-anker="verbunden"][data-objekt="fahrzeug"]', zeichenEin: true },
+  { nr: "D5-monat", drole: "lohn", view: "lohnauto", wurzel: '[data-anker="lohnauto"]', zeichen: '[data-anker="verbunden"][data-objekt="monat"]', zeichenEin: true },
+  { nr: "D5-dossier", drole: "chefin", view: "lage", vorher: [{ sel: '[data-anker="lage.dossiers.oeffnen"][data-stapel="offen"]' }, { sel: '[data-anker="dossiers.zeile"][data-dossier="dos-bank1-1"]' }],
+    wurzel: '[data-anker="dossier.tor"]', zeichen: '[data-anker="verbunden"][data-objekt="dossier"]', zeichenEin: true },
+  { nr: "D5-dokument", drole: "verwaltung", view: "dokumente", vorher: [{ text: "Fabian Nack" }], wurzel: "body", zeichen: '[data-anker="verbunden"][data-objekt="dokument"]', zeichenEin: true },
+];
+const ALLE = [...SCHIRME_CLES, ...SCHIRME, ...SCHIRME_334, ...SCHIRME_315, { ...SCHIRME.find((x) => x.nr === "326"), nr: "326-qm", drole: "qm" }];   // contrôle visuel : 326 vu aussi par QM
 const WAHL = NUR ? NUR.map((nr) => ALLE.find((x) => x.nr === nr) || { nr, fehler: "nr inconnu" }) : (NUR315 ? SCHIRME_315 : NUR334 ? SCHIRME_334 : SCHIRME);
 for (const s of WAHL) {
   if (s.fehler) { out.schirme.push({ nr: s.nr, fehler: s.fehler }); continue; }
