@@ -61,7 +61,7 @@ export default function MaUrlaubAenderung({ antrag, name, toast = null, nurLesen
         </>}
         <label className="lbl">{tt("Grund")} *<textarea className="inp" rows={2} value={grund} onChange={(e) => setGrund(e.target.value)} /></label>
         {fehler && <span className="hint" data-anker="ma-urlaub-aenderung-fehler">{tt(fehler)}</span>}
-        <button type="button" className="btn sm" disabled={!!fehler || laeuft} data-anker="ma-urlaub-aenderung-senden" onClick={senden}>{tt("Senden")}</button>
+        <button type="button" className="btn sm" disabled={!!fehler || laeuft} title={fehler ? tt(fehler) : laeuft ? tt("Wird gesendet …") : ""} data-anker="ma-urlaub-aenderung-senden" onClick={senden}>{tt("Senden")}</button>
         <button type="button" className="btn-ghost sm" onClick={() => setOffen(false)}>{tt("Abbrechen")}</button>
       </span>}
     </span>
