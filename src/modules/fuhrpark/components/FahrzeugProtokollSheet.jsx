@@ -103,7 +103,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
       const vorher = (() => { try { return fuhrparkStempel(ausstehendeSchreibungen(), FUHRPARK_KEY); } catch { return null; } })();
       const r = await fp.protokollAnlegen({ ...(zeitIso ? { zeitpunkt: zeitIso, zeitpunktGrund: zeitGrund } : {}), fahrzeugId: fahrzeug.id, maId: ma?.id || null, maName: ma?.name || maName,
         art, km, tank, zustand, maengel, bedingungen, bedingungenOk, schaedenUebernahme: schaeden,
-        selbstAbholung: selbst, unterschriftId, wer, rolle, clientRequestId: geste.current, fotoIds: fzFotos.ids }); if (fzFotos.ohneNetz) toast && toast("⚠ " + tt(FZ_FOTO_OHNE_NETZ_TEXT), "warn");
+        selbstAbholung: selbst, unterschriftId, wer, rolle, fotoIds: fzFotos.ids, clientRequestId: geste.current }); if (fzFotos.ohneNetz) toast && toast("⚠ " + tt(FZ_FOTO_OHNE_NETZ_TEXT), "warn");
       // 03.11.2026 — la Zuordnung suit le PV par la porte `zuordnen` : le toast
       // dit de qui à qui, ou pourquoi elle n'a pas suivi (jamais en silence).
       const zm = protokollZuordnungMeldung(r && r.zuordnung);
