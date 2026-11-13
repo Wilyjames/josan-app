@@ -110,7 +110,7 @@ export function lnFehltFuerMa({ weeks = [], name, heute = new Date(), antraege =
     if (e.ln) continue;                              // haken = bearbeitet
     const d = dayDate(w.monday, e.tag); const iso = d ? isoDay(d) : null;
     if (!iso || iso >= heuteIso) continue;           // seul le passé warnt
-    out.push({ weekTag: w.tag, tag: e.tag, datum: iso, baustelle: e.baustelle, funktion: e.funktion });
+    out.push({ weekTag: w.tag, tag: e.tag, block: e.block, datum: iso, baustelle: e.baustelle, funktion: e.funktion });   // A2-partiels-33 : le bloc, pour viser LA carte
   }
   return out.sort((a, b) => a.datum.localeCompare(b.datum));
 }
