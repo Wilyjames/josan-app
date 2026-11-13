@@ -465,6 +465,14 @@
   },
   {
    "quelle": "read_from",
+   "cle": "fuhrpark:fahrzeug_notiz_eng",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/fahrzeug-notiz-eng.md",
+   "migration": "20261113432910_a3_fahrzeug_notiz_eng.sql"
+  },
+  {
+   "quelle": "read_from",
    "cle": "glocke:team_alle",
    "prod": null,
    "staging": null,
