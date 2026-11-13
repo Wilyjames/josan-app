@@ -8,3 +8,10 @@
 
 - 23:57Z A.mig : FILE-36 + sondes-36.sql (561a04db) sur a/mig-1111 @7e210af21e, docs/a-mig-34/. Ordre : 418420 → 418460 → 418470 → 418640 → 431350 → 431410 → 418650 → 420600 → 420800 → 431400 → 431420 → 432100 → 432110. Résultats : AVANT 0 écart (CRLF compris) ; APRÈS 0 écart ; registre 13/13 ; app_state 94 → 95. Si 418450 ou 418410 entrent → nouvelle FILE.
 - 00:28Z Tête finale du 36 : a/train36-1112 @b508122827. Revert W11 (10 fichiers, 0 app, bundle identique index-Ckoga-_B.js, 139 assets). Vérifié par M2 : 22520/21440/1901, 0 signature. Correctif CSS de la barre du chat : AUCUN dans le 36 (CLS non reproduit). Restent : gel-02, pré-vol t34-a, pglite t-urgent, comparaison A.mig.
+
+## Photo 00:57Z (13.11)
+- PROD : train 35 @a5949920d9 ; err24 1 h : 0 erreur de l'app.
+- 36 : SUSPENDU à 00:46Z, à cause de la régression t03 (uk-droits-16 ×2, k1676 ②). Revert de t03 décidé ; 418420 sort. FILE-36 v2 d'A.mig : 12 migrations, d9d7d617, sondes ab8554ff, 0 écart, app_state 94→95. chef-36 : revert, nouvelle tête gelée, 62 bancs de balayage ajoutés (trou de méthode). Ensuite : pré-vol t34-a (avec uk-droits et k1676), pglite t-urgent, comparaison A.mig, question au propriétaire.
+- Fenêtres M2 actives : chef-36, t34-a, mig-a, t-urgent, chef-serveur-2 (lectures à 07:13Z). Archivées cette nuit : chef-uniques-a, audit-lib, s-sicht02, s-paie, preuves-36, smart-ki.
+- M3 : principale seule (veille). M1 : ba-04 et ba-16 archivées ; ba-02 a rendu le 37 @1cc97f8287.
+- Pour le propriétaire (après le 36) : droit TL, T38/R16, table des noms v4, allumages un par un, vue des signalements uk (37).
