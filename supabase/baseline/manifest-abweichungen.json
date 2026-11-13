@@ -1203,6 +1203,36 @@
       "tabelle:app_state_ma_zellen_stand",
       "trigger:app_state.trg_98_ma_zellen",
       "trigger:app_state.trg_98_ma_zellen_weg"
+    ],
+    "20261113432800": [
+      "koerper:buero_tag_nicht_doppelt()"
+    ],
+    "20261113432830": [
+      "koerper:notification_upsert(p_empfaenger uuid, p_typ text, p_prioritaet notification_prioritaet, p_titel text, p_text text, p_ziel jsonb, p_quelle_id text, p_absender uuid, p_vor_start boolean)"
+    ],
+    "20261113432840": [
+      "koerper:uk_fristen_glocken(p_heute date)"
+    ],
+    "20261113432850": [
+      "koerper:reprise_durchfuehrung_aus_kv()",
+      "koerper:reprise_lohn_buero_aus_kv(p_prefix text)",
+      "koerper:reprise_material_aus_kv()",
+      "koerper:uebernahme_antraege()",
+      "koerper:uebernahme_plan_woche(p_tag text)",
+      "koerper:uebernahme_verwaltung()"
+    ],
+    "20261113432860": [
+      "koerper:rechnung_zeitraum_zuordnen(p_rechnung_id uuid, p_von date, p_bis date, p_request_id text)",
+      "koerper:rechnung_zuordnen(p_rechnung_id uuid, p_baustelle_id uuid, p_betrag_anteil numeric, p_request_id text)"
+    ],
+    "20261113432870": [
+      "koerper:uebernahme_ln_und_rechnungen_zuruecknehmen()",
+      "koerper:uebernahme_zuruecknehmen()"
+    ],
+    "20261113432880": [
+      "koerper:kvs_kaskaden(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_notifstatus_eintraege(p_text text)",
+      "koerper:kvs_verwaltung(p_alt text, p_neu text, p_version bigint, p_key text)"
     ]
   },
   "jamais": {
