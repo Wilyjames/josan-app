@@ -1,7 +1,7 @@
 // ============================================================
 //  12.08 · DÉFAUT n°76 — UNE CATÉGORIE S'AFFICHAIT PAR SA CLÉ.
 //
-//  Trouvé en simulant, à la demande de Wilfrid, un coût de CHAQUE sorte
+//  Trouvé en simulant, à la demande de Proprietaire, un coût de CHAQUE sorte
 //  pour vérifier que tous remontent. Ils remontaient — l'inventaire du
 //  Statistiker est passé de 15 570,46 € à 18 678,46 €, soit +3 108,00 €,
 //  exactement les sept positions créées. Mais l'une d'elles s'affichait

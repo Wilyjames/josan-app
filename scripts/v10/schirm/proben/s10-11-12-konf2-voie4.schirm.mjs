@@ -1,6 +1,6 @@
 // ============================================================
 //  05.09.2026 (soir) — VOIE 4/5 · KONF2 — CONFIRMATION A L'ECRAN DE CE QUI A
-//  ETE CORRIGE AUJOURD'HUI POUR S10, S11, S12 (ordre de Wilfrid, 19h30/19h50).
+//  ETE CORRIGE AUJOURD'HUI POUR S10, S11, S12 (ordre de Proprietaire, 19h30/19h50).
 //
 //  CE FICHIER NE REJOUE PAS LES SCENARIOS S10/S11/S12 : il prend UNIQUEMENT
 //  les lignes `repariert[]` des .fix.json du 05.09.2026 et construit, pour
@@ -135,7 +135,7 @@ const MARQUEUR_PROTOKOLL = `P-KETTE-S11-V4-${TS}`;
 export const probe = {
   nom: "s10-11-12-konf2-voie4",
   braucht: "sitzung",
-  origine: "MESUREUR KONF2 voie4 (lot S10/S11/S12) — confirmation ecran des repariert[] du 05.09.2026, ordre de Wilfrid 19h50",
+  origine: "MESUREUR KONF2 voie4 (lot S10/S11/S12) — confirmation ecran des repariert[] du 05.09.2026, ordre de Proprietaire 19h50",
   joue: async (page, o) => {
     await page.goto(o.base, { waitUntil: "networkidle2" });
     const maison = await aufDerMaison(page, o);

@@ -12,7 +12,7 @@ const ZURUECK = "M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6 4.6-4.6Z";
 export default function TeamKopf({ titel = "Für dich", zahlen = {}, seg2 = "open", offen = null, gesendet = null, nurLesen = false,
   onZurueck = () => {}, onTab = () => {}, onSeg = () => {}, onAntraege = () => {}, vb = null }) {
   const z = { chats: 0, fuerDich: 0, mitteilungen: 0, ...zahlen };
-  const seg = [["list", "Chats", z.chats], ["todo", "Für dich", z.fuerDich]];   // FIX-TEAM 09.11 (Wilfrid : « Mitteilungen löschen partout, Team le remplace ») : plus de pilule Mitteilungen ; ses lignes sont dans Für dich (Hinweise)
+  const seg = [["list", "Chats", z.chats], ["todo", "Für dich", z.fuerDich]];   // FIX-TEAM 09.11 (Proprietaire : « Mitteilungen löschen partout, Team le remplace ») : plus de pilule Mitteilungen ; ses lignes sont dans Für dich (Hinweise)
   return (<>
     <div className="mx-team-kopfblock">
     <div className="mx-tl-head mx-team-kopf">

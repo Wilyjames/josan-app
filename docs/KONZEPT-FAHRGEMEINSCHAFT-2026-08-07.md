@@ -1,6 +1,6 @@
-# CONCEPT — FAHRGEMEINSCHAFT (Wilfrid, 07.08.2026)
+# CONCEPT — FAHRGEMEINSCHAFT (Proprietaire, 07.08.2026)
 
-> **Statut : EN ATTENTE.** Wilfrid, mot pour mot : « quand tu auras tout fini
+> **Statut : EN ATTENTE.** Proprietaire, mot pour mot : « quand tu auras tout fini
 > et testé [la refonte Unterkunft] on attaquera ceci — speichern juste ».
 > Ce document est l'autorité pour la future refonte du module
 > Fahrgemeinschaft. Ne pas implémenter avant que la refonte Unterkunft du

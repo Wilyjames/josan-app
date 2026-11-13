@@ -2,7 +2,7 @@
 //  n°308 — LA RELANCE DE LA DISPOSITION SUIT LE RADAR ; CELLE DE
 //  L'HOMME NE BOUGE PAS.
 //
-//  LA RÈGLE VIENT DE WILFRID, PAS DE MOI. Il a DÉLÉGUÉ le choix de Q8
+//  LA RÈGLE VIENT DE PROPRIETAIRE, PAS DE MOI. Il a DÉLÉGUÉ le choix de Q8
 //  le 21.08.2026, verbatim : « q9 et q8 choisi ce qui est optimal ».
 //  La réponse est transcrite au Wortlaut 163 :
 //   « ① la notification au Mitarbeiter “bitte zurückbringen” reste
@@ -162,7 +162,7 @@ describe("n308 UNIT · le motif exact, jamais une phrase fausse", () => {
   });
 
   it("⑨ la CLÉ porte le FAIT (n°346, Wortlaut 166) — un refus couvre SON occurrence, jamais l'avenir", () => {
-    // Ce cas gelait la clé « en attendant Q11 ». Wilfrid a tranché le 26.08
+    // Ce cas gelait la clé « en attendant Q11 ». Proprietaire a tranché le 26.08
     // (« Q11) b ») : la clé gagne le jour de `seit`, et une décision d'avant
     // (clé sans fait) ne couvre l'occurrence courante que si son `ts` tombe
     // PENDANT elle.
@@ -228,7 +228,7 @@ describe("n308 KETTE · du plan et du magasin jusqu'à la Disposition, et le sil
   it("⑬ AVAL · AUTRE MODULE : sur l'ancienneté seule, l'homme n'est PAS sommé — mais la Dispo ENTEND (n°357)", () => {
     // L'HISTOIRE EN DEUX TEMPS. ① Wortlaut 163 ① (21.08) : la Disposition
     // voit au radar, PERSONNE ne reçoit de cloche — étendre était une règle
-    // de métier gardée pour Wilfrid. ② Wilfrid a tranché le 27.08
+    // de métier gardée pour Proprietaire. ② Proprietaire a tranché le 27.08
     // (« q10a », Wortlaut 172) : la CLOCHE DE LA DISPO suit l'union et
     // nomme son motif exact ; le canal HOMME, lui, ne bouge toujours pas.
     const offen = offeneRueckgaben([artikel], vieux, OFFEN, NOW);

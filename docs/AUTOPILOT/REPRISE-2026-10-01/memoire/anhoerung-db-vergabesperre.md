@@ -17,7 +17,7 @@ Fehlauswertung du Zugnachweis (Insheim 12.07), pas de GSM-R (Strecke 4000 09.07)
 retards à une Einweisung, Schichten 12 h (RE2634/RE2647/RE2449, ArbZG).
 **Stellungnahme attendue le 28.08.2026** (7 questions + Selbstreinigung § 125).
 
-⚠ CADRAGE VOULU PAR WILFRID (21.08) : le Cockpit n'est PAS en service ni validé —
+⚠ CADRAGE VOULU PAR PROPRIETAIRE (21.08) : le Cockpit n'est PAS en service ni validé —
 tout se présente comme PROJET/Konzept d'ingénieurs (« wir revolutionieren die Branche,
 wir sind nicht temporär »), captures = Entwicklungssystem + Demodaten, de la
 Einsatzplanung au Rechnungsschreiben (Cockpit + [[finanzportal-app]], 4 captures démo).
@@ -26,7 +26,7 @@ Ne jamais écrire « produktiv/im Einsatz » dans les documents DB.
 Livré le 21.08 (session Anhörung), v2 « Konzept » :
 - `scratchpad …/3ff2e582-…/scratchpad/anhoerung/JOSAN-Digitalisierung-Anlage-Stellungnahme-DB.docx`
   (22 pages, allemand, 23 captures dont 4 Finanzportal ; §8 Einführungsplan avec
-  Produktivstart 01.10.2026 à confirmer) + PDF + ZIP. Envoyés à Wilfrid.
+  Produktivstart 01.10.2026 à confirmer) + PDF + ZIP. Envoyés à Proprietaire.
 - Démos jouées EN PROD sur objets de test puis effacées (règle [[semis-p-etoile]]) :
   refus de planification motivé (toast Krank + BÜP abgelaufen), radar « nicht planbar »,
   Vier-Augen « GEPRÜFT · wilfried_r@… · horodaté », Schicht 12 h → chip « >10H » +
@@ -41,11 +41,11 @@ Livré le 21.08 (session Finanzportal) — 2e annexe :
 - ⭐ VERSION VALIDE = `JOSAN-Finanzportal-Anlage-Stellungnahme-DB-v2.docx` (16 pages, allemand,
   19 captures À ZÉRO) + PDF + ZIP `-v2`, scratchpad `…/4729c755-…/scratchpad/fp/`.
   Banc cap-fp.mjs (copie du banc Cockpit, localhost:5178).
-- ⚠️ RÈGLE de Wilfrid (21.08) : JAMAIS de chiffres qui ressemblent aux chiffres réels de
+- ⚠️ RÈGLE de Proprietaire (21.08) : JAMAIS de chiffres qui ressemblent aux chiffres réels de
   l'entreprise dans une capture pour la DB — même fictifs (überfällig, Lage, soldes). Tous les
   dashboards à zéro. Méthode : vider mock.ts (backup → zéro → capture → restore) ; v1 (chiffres
   démo) obsolète, ses PNG archivés dans `fp/shots-demo/`.
-- ⚠️ Cadrage exigé par Wilfrid : le Finanzportal est PRÉSENTÉ COMME PROJET (pas en service, pas
+- ⚠️ Cadrage exigé par Proprietaire : le Finanzportal est PRÉSENTÉ COMME PROJET (pas en service, pas
   validé) — mesure future au sens Frage 7/§125 ; captures = Demo (badge DEMO visible, données fictives).
   Récit : Josan = Ingenieurunternehmen, « nicht auf Zeit hier », chaîne Planung→Rechnungsschreiben.
 - Accroche clé : Sachverhalt 3 dit Wortlaut « aufgrund einer ausstehenden Zahlung » (VDEF) →
@@ -54,7 +54,7 @@ Livré le 21.08 (session Finanzportal) — 2e annexe :
   (pas montrer une société DB en « Zusage gebrochen » dans une annexe pour la DB). NON COMMITTÉ.
 
 Version FINALE v2 (21.08 ~03h) : 56 pages, 89 Abbildungen, logo en couverture, AUCUNE liste
-à puces (exigence Wilfrid : prose naturelle, pas de « - » qui trahit l'IA), galerie COMPLÈTE
+à puces (exigence Proprietaire : prose naturelle, pas de « - » qui trahit l'IA), galerie COMPLÈTE
 de tous les modules Cockpit (29 écrans capturés en plus, légendes vérifiées écran par écran),
 Finanzportal = les 19 pages de l'autre session reprises telles quelles (démo à zéro, légendes
 de son build-docx-fp.cjs), « très très sérieux » = exigence explicite.
@@ -74,7 +74,7 @@ plan : tout Josan fin août, **Produktivstart Cockpit 07.09.2026** ; Fazit 207/1
 « überwiegend » sans 60 %, sites www.josan-bahnbetrieb.de + josan-cockpit.de en couverture.
 Lettres extraites dans scratchpad anhoerung/briefe/*.txt. P5/P6/P7 introuvables en fichiers.
 
-✅ 21.08 soir : Wilfrid a collé LES 8 STELLUNGNAHMEN FINALES dans le chat (« tu as tout »).
+✅ 21.08 soir : Proprietaire a collé LES 8 STELLUNGNAHMEN FINALES dans le chat (« tu as tout »).
 Annexe realignée (v7, 64 pages) : Kandel/Alija = Freistellung 06.07 + BEENDIGUNG du
 contrat (plus d'Anti-Aggressions-Training !) ; Deumeni 22.07, Beendigung vorbereitet,
 Strafanzeige après Aufklärung avec Rechtsbeistand ; « Stammdatenblätter zurückgesandt »
@@ -90,7 +90,7 @@ la Qualifikationsdatenbank « derzeit » (P8, en cours, pas achevée). P2 finale
 SANS chiffres de vorfälle, « Probleme → nachgedacht → Lösungen », prière finale « neue
 Dimension / frischer Wind / nicht enttäuschen ». SUPPRIMÉS : 949/15 %, « Gesamtbild »,
 217/207/Regress, 274/302/94 %, ET le paragraphe équipe 80 % afrikanische Wurzeln.
-⚠️ signalé à Wilfrid : la Stellungnahme personnelle Deumeni contient encore des marqueurs
+⚠️ signalé à Proprietaire : la Stellungnahme personnelle Deumeni contient encore des marqueurs
 de brouillon « [bitte prüfen und ggf. anpassen] » et « am [Datum] » (cas Yaman) ; P1 signée
 « Anne Begue » (typo) et « Anlage 5: Vertrag von Wohnung » à reformuler.
 
@@ -113,7 +113,7 @@ Saarbrücken laissées aux 2 Testmitarbeiter. Noms réels pixelisés dans la cap
 « Maßnahmenprogramm und Selbstreinigung » (« Unternehmensdarstellung » banni partout).
 §9 renommé « Unsere Antworten auf die Anhörung » avec 9.1 à 9.6 THÉMATIQUES : plus aucun
 « Frage 1..7 » dans le document ; tableau à colonne « Themenfeld » au lieu de « Frage ».
-Fazit = texte dicté par Wilfrid (6.443 Schichten → aufbau → verdreifachung mai → aveu digne
+Fazit = texte dicté par Proprietaire (6.443 Schichten → aufbau → verdreifachung mai → aveu digne
 → solutions → nouvelle chance, « Wir werden sie nicht enttäuschen »).
 DOKUMENTTYPEN EN PROD : BÜP-Ausweis SUPPRIMÉ, Prüfungsschein laissé (recréé par le code,
 cf. defaut ci-dessous) mais cadré hors des captures ; 5 types en ⚠ Pflicht ; régime de
@@ -156,7 +156,7 @@ Abschnitt 12) » ; rédiger le Begleitschreiben (réf. Zeichen, liste des 8 lett
 complet avec Schadensausgleich, coopération Bundespolizei pour P2, Anlagenverzeichnis
 global, signature) ; 10) §7 : citer comme preuves d'intérim le Qualifikationsregister
 FIT/ELBA, JOS-CL-BAU-01, Gesprächsprotokolle ; 11) schéma d'Anlagen GLOBAL unique
-(p.ex. 1.1-8.x par Sachverhalt + M1-M4 Mantel) ; 12) captures avec wilfried_r@yahoo.fr
+(p.ex. 1.1-8.x par Sachverhalt + M1-M4 Mantel) ; 12) captures avec ma-4@example.invalid
 (Abb. 4/5/23) et domaine josan-bahnbetrieb.de vs josan-gmbh.de → refaire avec domaine
 société ; 13) numérotation des Abbildungen désordonnée (11,14,15,13,16,12,17… ; 88 avant
 79-87) → renuméroter séquentiellement + vérifier le compte ; 14) ECOTA : vérifier que
@@ -182,7 +182,7 @@ Bahnübergang (949 Schichten = ~15 %), croissance Mai–Juil (10,6k→13,7k→11
 → investissements BÜP-Schulungen + recrutement ; proportionnalité 6 incidents vs 6.443
 Schichten/63k h ; équipe ~80 % racines africaines, professionnalisme. ⚠ Jamais nommer
 **FSG** dans les chiffres (retirer toute ligne/illustration FSG ; l'Anlage Einsatzstatistik
-PDF de Wilfrid contient encore 3 lignes «(FSG GmbH)» p.8/10 — à régénérer par lui avant envoi).
+PDF de Proprietaire contient encore 3 lignes «(FSG GmbH)» p.8/10 — à régénérer par lui avant envoi).
 ⚠ Ne pas citer « Ø 10,3 Std./Schicht » (pièges ArbZG). + §13 Verzeichnis der Anlagen (1 Statistik,
 2 contrat ISO 01.07, 3 Beispiel-Tagesberichte, 4 captures).
 
@@ -199,7 +199,7 @@ Version précédente (21.08, session Anhörung) — LE document général :
   (Produktivstart 01.10.2026, à confirmer). Deckblatt + Inhaltsverzeichnis + pieds de page.
 - Cadrage constant : rien n'est « produktiv/im Einsatz » ; captures = Entwicklungssystem/Demo.
 
-**Why:** point de reprise si Wilfrid revient sur la Stellungnahme avant le 28.08.
+**Why:** point de reprise si Proprietaire revient sur la Stellungnahme avant le 28.08.
 **How to apply:** à lui : saisir les vrais BÜP/FIT de tous les Mitarbeiter (+ Prüfung),
 activer « Fehlende UND abgelaufene Nachweise sperren », confirmer les Fristen §7 du
 dossier avant envoi. Banc de capture réutilisable : `anhoerung/cap.mjs` (Chrome headless,

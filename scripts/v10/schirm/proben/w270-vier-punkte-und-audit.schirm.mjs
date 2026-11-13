@@ -2,7 +2,7 @@
 //  01.10.2026 — WORTLAUT 270 ①②③ ET LA SECTION AUDIT-PROBE, MESUREES SUR
 //  LE SOL DE STAGING.
 //
-//  POURQUOI CETTE SONDE EXISTE. Les quatre decisions que Wilfrid a prises le
+//  POURQUOI CETTE SONDE EXISTE. Les quatre decisions que Proprietaire a prises le
 //  30.09 au soir sur la revue premium, et la section « Audit-Probe » de la
 //  mission S5, ont ete mesurees en DEMO LOCALE (`?dev=dispo`) : rectangles,
 //  six langues, trois largeurs. Ce n est pas une preuve du sol. Le harnais de

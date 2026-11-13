@@ -1,5 +1,5 @@
 // ============================================================
-//  11.09.2026 — DEFAUT D'ECRAN RAPPORTE PAR WILFRID (capture a l'appui) :
+//  11.09.2026 — DEFAUT D'ECRAN RAPPORTE PAR PROPRIETAIRE (capture a l'appui) :
 //  dans le Wochenplan, la table MATERIAL d'un Kasten (colonnes MATERIAL,
 //  MENGE, EINHEIT, STATUS, STANDORT, puis une colonne d'action), le bouton
 //  rouge « ✕ NICHT IM BESTAND » s'affichait empile LETTRE PAR LETTRE
@@ -36,7 +36,7 @@
 //  CE QUE CE BANC NE PROUVE PAS : le rendu pixel dans un vrai navigateur —
 //  seule une sonde d'ecran (hors de portee ici, aucun navigateur ouvert)
 //  peut confirmer que le mot ne se replie plus DU TOUT sur l'ecran de
-//  Wilfrid. Le reste : couloir A / prochaine campagne.
+//  Proprietaire. Le reste : couloir A / prochaine campagne.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
@@ -73,7 +73,7 @@ describe("11.09 — la colonne d'action du Material grandit au lieu de replier u
   //  et la maison l'a repaye deux fois depuis.
   //
   //  Le 11.09 on a elargi la colonne du Material. Le meme jour on a force
-  //  white-space:nowrap sur la pastille de covoiturage. Le 13.09, Wilfrid
+  //  white-space:nowrap sur la pastille de covoiturage. Le 13.09, Proprietaire
   //  envoie une capture de la matrice des documents : « GESPERR / T FUR /
   //  BUP ». Trois colonnes etroites differentes, un seul coupable commun.
   //

@@ -3,7 +3,7 @@
 //
 //  « Au moment de la signature le sakra comme le bauüberwacher doivent
 //  pouvoir voir le leistungsnachweis dans toute sa taille ..il doit pouvoir
-//  bien lire le leistungsnachweis de facon vollständigt » (Wilfrid, CEO,
+//  bien lire le leistungsnachweis de facon vollständigt » (Proprietaire, CEO,
 //  08.10.2026 à 4 h 26, sur une capture du mode client en production :
 //  l'original rendu en vignette de la largeur du téléphone, illisible).
 //
@@ -39,7 +39,7 @@
 //  (clause 449 : la maison n'invente pas de feuille quand l'original manque).
 //
 //  08.10.2026 · WORTLAUT 507 — « surtout au niveau de unterschreiben le
-//  leistungsnachweis ca beugue..on arrive pas a scroller » (Wilfrid, CEO,
+//  leistungsnachweis ca beugue..on arrive pas a scroller » (Proprietaire, CEO,
 //  12 h 58, sur son téléphone). MESURÉ à 390 x 844 en émulation tactile : la
 //  feuille était posée en `position:absolute` et déplacée par `transform`
 //  depuis des pointer events, sous `touch-action:none` ; chaque mouvement du

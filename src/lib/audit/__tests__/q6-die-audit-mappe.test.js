@@ -1,7 +1,7 @@
 // ============================================================
 //  07.10.2026 · Q6 — L'AUDIT-MAPPE.
 //
-//  ORDRE DE WILFRID : « il doi avoir tout les outils necessaires pour
+//  ORDRE DE PROPRIETAIRE : « il doi avoir tout les outils necessaires pour
 //  preparer un audit de la DB. ( et ence moment cette preparation est tres
 //  mediocre et pas conforfortable) ».
 //

@@ -1,7 +1,7 @@
 // ============================================================
 //  LA SESSION QUI S'ÉTEINT TOUTE SEULE — vingt-cinq minutes sans un geste.
 //
-//  07.10.2026, Wilfrid : « il faut aussi que lorsque quelqu'un ouvre une
+//  07.10.2026, Proprietaire : « il faut aussi que lorsque quelqu'un ouvre une
 //  session et est inactif pendant 25 min, la session se déconnecte
 //  automatiquement ». Un téléphone posé sur un tableau de bord, un écran de
 //  bureau laissé ouvert pendant une réunion : la session reste ouverte, et
@@ -23,11 +23,11 @@
 //    qu'on était en train de taper.
 //
 //  ③ LE DÉLAI EST UNE DONNÉE, PAS UNE CONSTANTE CACHÉE. Vingt-cinq minutes est
-//    la valeur de Wilfrid ; elle est nommée ici, une fois, et l'appelant peut
+//    la valeur de Proprietaire ; elle est nommée ici, une fois, et l'appelant peut
 //    la changer sans toucher à la règle.
 // ============================================================
 
-/** Le délai de Wilfrid, en minutes. */
+/** Le délai de Proprietaire, en minutes. */
 export const SITZUNG_FRIST_MIN = 25;
 /** Le même, en millisecondes. */
 export const SITZUNG_FRIST_MS = SITZUNG_FRIST_MIN * 60 * 1000;
@@ -62,7 +62,7 @@ const zahl = (v) => {
  *
  *  @param letzteAktivitaet  le dernier geste (Date, nombre ou ISO)
  *  @param jetzt             l'instant, donné par l'appelant (jamais pris ici)
- *  @param opt.fristMs       le délai, par défaut celui de Wilfrid
+ *  @param opt.fristMs       le délai, par défaut celui de Proprietaire
  *  @param opt.warnungMs     la fenêtre d'avertissement
  *  @returns `{ lesbar, restMs, restSekunden, warnt, abgelaufen }`.
  *           `lesbar: false` veut dire « on ne sait pas » : l'appelant ne fait

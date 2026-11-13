@@ -175,7 +175,7 @@ describe("v10 · D4 — l'Executeur borne : le refus est sa preuve de vie", () =
     expect(amb.an_menschen).toBe(true);
   });
 
-  it("⑭ le chemin heureux existe pour le jour ou Wilfrid listera — regle et retour exiges", () => {
+  it("⑭ le chemin heureux existe pour le jour ou Proprietaire listera — regle et retour exiges", () => {
     const liste = [{ art: "dokument_mahnen", kategorie: "mahnung" }];
     const r = darfAusfuehren({ art: "dokument_mahnen", regel: "Wortlaut 33", umkehr: "notification retiree" }, liste);
     expect(r.erlaubt).toBe(true);

@@ -140,7 +140,7 @@ const anwenden = (k) => {
 //  portes de la paie la posent avant d'écrire. Le verrou se lève par une
 //  REPRISE MOTIVÉE — jamais en silence, jamais par effacement.
 //
-//  LA RÈGLE DE LA MAISON, mot pour mot (Wilfrid, 04.09) :
+//  LA RÈGLE DE LA MAISON, mot pour mot (Proprietaire, 04.09) :
 //   · un rôle habilité — domaine « lohn » (`rechte.js`, surcharge comprise) ;
 //   · un MOTIF obligatoire à la reprise ;
 //   · une ligne de Verlauf avant/après avec le motif (doctrine n°158) ;
@@ -692,7 +692,7 @@ const _lohnRepositoryRoh = {
         // remplace pas ») est déjà écrit dans `logEreignis` : ce repli-ci le
         // COURT-CIRCUITAIT, puisqu'un texte non vide gagne avant que le
         // journal n'ait pu regarder la session.
-        // RÉPARATION MINIMALE, qui ne tranche RIEN à la place de Wilfrid :
+        // RÉPARATION MINIMALE, qui ne tranche RIEN à la place de Proprietaire :
         // l'ordre seul change — la personne de la session passe devant le nom
         // de la porte, qui reste le dernier recours. Le banc voisin
         // `agenten-lohnkern-konfig-spur.test.js` (« sans acteur nommé, le
@@ -710,7 +710,7 @@ const _lohnRepositoryRoh = {
   // ============================================================
   //  05.09.2026 · BEFUND LNS-005 — LA PORTE DU RÉGIME VMA.
   //
-  //  ORDRE DE WILFRID (05.09, 23 h 15) : « programme de telle sorte qu'on
+  //  ORDRE DE PROPRIETAIRE (05.09, 23 h 15) : « programme de telle sorte qu'on
   //  puisse choisir soit A soit B ». Deux lectures légitimes du VMA — le
   //  verser comme Lohnart (cahier VT-LNS §8, gabarit « Lohnkosten-VMA »), ou
   //  l'imprimer sans le verser (cahier des 150, S039) — donc un RÉGLAGE, et

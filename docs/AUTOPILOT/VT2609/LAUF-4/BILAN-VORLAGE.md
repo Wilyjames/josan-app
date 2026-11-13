@@ -78,13 +78,13 @@ Une case de la matrice, un maillon de chaîne, une tâche de métier et un lien 
 | non joué | des gestes existent, aucune preuve verte |
 | ouvert | le relevé des profils attend la case, aucun geste ne la joue |
 | sans geste | un lien du registre ou une tâche du relevé qu'aucun geste ne porte |
-| exclu | par la liste signée de Wilfrid (§12, décision 4) |
+| exclu | par la liste signée de Proprietaire (§12, décision 4) |
 
 Une chaîne est verte quand chacun de ses maillons l'est ; un maillon sans geste est un trou. Sur le lauf entier, le nombre de maillons attendus vient du plan de couverture (`ketten[].maillons`) ; sans plan, il se dit inconnu, et seuls les trous entre deux maillons joués se voient. Une famille du plan dont la source manquait au plan (`fehlendeQuellen` : les liens pour la famille « lien », le relevé des profils pour « profil-modul », « aufgabe » et « profil-refus ») se dit inconnue, jamais zéro. Un geste entre dans une ligne de la matrice par l'entrée de menu qu'il couvre (`deckt` en « ansicht: » ou « ma-tab: », ou le renvoi `v3` ou `deckung` du relevé de K10) ; sinon par le module de sa porte, noté « (porte) », ou par l'écran qu'il lit. Une tâche de métier est jouée par un geste qui la nomme (`aufgabe`) ou qui vient de la phrase du Drehbuch v3 que le relevé lui donne (`herkunft` égal à un renvoi `v3`).
 
 ## 5. La forme du bilan d'un jour, `BILAN-<jour>.md`
 
-1. **Ce que Wilfrid doit savoir, en dix lignes numérotées** : combien joué ; le banc et ses contrôles du Gate Sweep ; l'écran et les siens ; combien juste ; le comparateur par classe ; les défauts de l'app trouvés (A, B, C) avec les deux premiers et leur cause ; les profils qui ont joué et ceux qui n'ont rien ; les chaînes et les liens ; l'oracle du soir et le volume écrit ; ce qui bloque.
+1. **Ce que Proprietaire doit savoir, en dix lignes numérotées** : combien joué ; le banc et ses contrôles du Gate Sweep ; l'écran et les siens ; combien juste ; le comparateur par classe ; les défauts de l'app trouvés (A, B, C) avec les deux premiers et leur cause ; les profils qui ont joué et ceux qui n'ont rien ; les chaînes et les liens ; l'oracle du soir et le volume écrit ; ce qui bloque.
 2. **La journée de chaque profil**, d'un bloc, dans l'ordre où le joueur joue le jour (l'heure, puis `nach`, puis le rang de la source, comme `ecran/tagesplan.mjs`) : l'heure, le geste, la porte, le verdict au banc, le verdict à l'écran, la classe du comparateur avec sa cause. Chaque Mitarbeiter a sa journée sous son compte (M01 à M15).
 3. **La matrice profil par module** du jour, avec ses seules cases jouées.
 4. **Les chaînes T1 à T17**, maillon par maillon.

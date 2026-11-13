@@ -35,7 +35,7 @@ describe("n°169 · UNIT — une trace d'accès nomme QUI, et dit l'avant/après
   it("① le journal accepte un acte d'accès complet et le rend relisible", async () => {
     const e = await logEreignis({
       domaene: "zugaenge", aktion: "rollen_geaendert",
-      akteur: "Wilfrid", rolle: "master",
+      akteur: "Proprietaire", rolle: "master",
       ref: { userId: "u-1" }, vorher: "verwaltung", nachher: "verwaltung, kraftstoff",
       details: { email: "jemand@example.org" },
     });
@@ -50,8 +50,8 @@ describe("n°169 · UNIT — une trace d'accès nomme QUI, et dit l'avant/après
     // héritage du n°159 : « master » n'est pas quelqu'un.
     expect(akteurPerson("master")).toBeNull();
     expect(akteurPerson("dispo")).toBeNull();
-    expect(akteurPerson("Wilfrid")).toBe("Wilfrid");
-    expect(akteurPerson({ name: "Wilfrid", rolle: "master" })).toBe("Wilfrid");
+    expect(akteurPerson("Proprietaire")).toBe("Proprietaire");
+    expect(akteurPerson({ name: "Proprietaire", rolle: "master" })).toBe("Proprietaire");
   });
 });
 

@@ -14,7 +14,7 @@ import { notationRepository } from "../repository.js";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 afterEach(() => { setVerlaufAkteur(null); setDemo(false); });
 
@@ -28,7 +28,7 @@ async function gespielt(fn) {
 describe("REJEU n°158 · notation — la note et la mise en cause se disent", () => {
   it("bewertungHinzufuegen / bewertungZuruecknehmen : poser un malus et le retirer s'écrivent", async () => {
     const a = await gespielt(() => notationRepository.bewertungHinzufuegen(
-      { mitarbeiterId: "ma-1", quelle: "manuell", delta: -5, notiz: "zu spät", erstelltVon: "Wilfrid" }));
+      { mitarbeiterId: "ma-1", quelle: "manuell", delta: -5, notiz: "zu spät", erstelltVon: "Proprietaire" }));
     expect(a.neu.length, "la pose d'un malus est passée en silence").toBeGreaterThan(0);
     expect(a.neu[0].domaene).toBe("notation");
 
@@ -45,11 +45,11 @@ describe("REJEU n°158 · notation — la note et la mise en cause se disent", (
 
   it("stellungnahme : ouverture, changement de statut et suppression laissent chacun leur ligne", async () => {
     const s = (await gespielt(() => notationRepository.stellungnahmeSpeichern(
-      { baustelle: "B1", betreff: "Vorfall Kran", text: "…", erstelltVon: "Wilfrid" }))).res;
+      { baustelle: "B1", betreff: "Vorfall Kran", text: "…", erstelltVon: "Proprietaire" }))).res;
     expect(s && s.id, "aucune Stellungnahme créée").toBeTruthy();
 
     const st = await gespielt(() => notationRepository.stellungnahmeStatus(
-      { id: s.id, status: "erledigt", wer: "Wilfrid" }));
+      { id: s.id, status: "erledigt", wer: "Proprietaire" }));
     expect(st.neu.length, "le changement de statut est passé en silence").toBeGreaterThan(0);
 
     const del = await gespielt(() => notationRepository.stellungnahmeLoeschen(s.id, "Vorfall ist geklaert"));

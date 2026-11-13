@@ -39,7 +39,7 @@ function woche(titel = "Musterstrecke") {
   const b = emptyBlock();
   b.titles[0] = titel;
   b.days[0] = { ...b.days[0], uhrzeit: "07:00 - 15:00", kunde: "DB Netz" };
-  b.pers = [{ perDay: Array(7).fill(null).map((_, d) => (d === 0 ? { gemeldet: "Daniel Hebinger", funktion: "SiPo" } : {})) }];
+  b.pers = [{ perDay: Array(7).fill(null).map((_, d) => (d === 0 ? { gemeldet: "Dorian Hellmann", funktion: "SiPo" } : {})) }];
   return { tag: TAG, monday: new Date(2026, 9, 26).toISOString(), blocks: [b] };
 }
 const ALT = packWeek(woche("Alt"));

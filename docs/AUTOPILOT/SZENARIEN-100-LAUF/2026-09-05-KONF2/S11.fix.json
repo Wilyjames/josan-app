@@ -79,22 +79,22 @@
     {
       "was": "LA SIGNATURE EST ECRITE AVANT QUE LA PORTE JUGE — chaque refus laisse un fichier PNG ORPHELIN dans le magasin de fichiers. NON REPARE : hors du perimetre de S11, et cela touche l'index des Dateien et le Datencenter.",
       "chiffres": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:70-72 — `saveFile(unterschriftId, …)` s'execute AVANT `fp.protokollAnlegen`, et le `catch` ne rend rien. Les TROIS tentatives refusees de la sonde KONF2 ont donc depose trois signatures que plus aucun protocole ne reference ; en production, chaque km mal tape en depose une. `dateiEntfernen(id)` existe deja (src/lib/files.js:100) : deux lignes dans le `catch` suffiraient, mais elles ecrivent dans l'index — a mesurer, pas a poser a l'aveugle.",
-      "fuer": "Wilfrid / prochaine vague Fuhrpark"
+      "fuer": "Proprietaire / prochaine vague Fuhrpark"
     },
     {
       "was": "LE BOUTON DE SIGNATURE EST ARME QUAND LE CHAMP « Mitarbeiter » EST VIDE, ET LA LIGNE DU PERMIS DISPARAIT AVEC LUI. NON REPARE : c'est un durcissement d'ecran, pas un defaut de porte, et le motif est desormais LU (passage 1).",
       "chiffres": "FahrzeugProtokollSheet.jsx:174 — `disabled={busy || !!(art===\"uebernahme\" && tuevSperre) || (art===\"uebernahme\" && (ma||maName) && !fs.fahrbereit)}` : sur `maName===\"\"` la chaine vide court-circuite le `&&`, la garde du permis ne s'evalue jamais, et la ligne « 🪪 Führerschein » (l.124, meme condition `(ma||maName)`) ne s'affiche pas non plus. L'homme voit un bouton actif, aucun avertissement, et recoit « Mitarbeiter ist Pflicht » APRES avoir signe au doigt. C'est le candidat le plus probable pour les trois lauf de la sonde.",
-      "fuer": "Wilfrid / prochaine vague Fuhrpark"
+      "fuer": "Proprietaire / prochaine vague Fuhrpark"
     },
     {
       "was": "LE TABLEAU DES PROTOCOLES ANNONCE UN NOMBRE QU'IL NE MONTRE PAS. NON REPARE : sans effet sur S11 (le PV frais est en tete du tri), mais c'est un chiffre qui ment a l'ecran.",
       "chiffres": "FuhrparkBereich.jsx#ProtokollListe — l'en-tete rend « ÜBERGABE / RÜCKGABE — PROTOKOLLE ({fp.protokolle.length}) » tandis que la liste est `.slice(0, 60)`. Au-dela de 60 protocoles, l'en-tete annonce N et la table en montre 60, sans un mot ni une pagination.",
-      "fuer": "Wilfrid / prochaine vague Fuhrpark"
+      "fuer": "Proprietaire / prochaine vague Fuhrpark"
     },
     {
       "was": "LES DEUX REGLES D'ARGENT DE S11 RESTENT ENTIERES — je ne les rouvre pas, et aucune des 30 decisions ne les tranche.",
       "chiffres": "(a) le PLAFOND DE SEMAINE qui fait naitre les 47,63 EUR n'existe nulle part dans la maison (fuelModus = repartition, « LE TOTAL NE BOUGE PAS D'UN CENTIME ») ; (b) le cout carburant du chantier n'est PAS net du remboursement — BS-KETTE-NORD porte 89,47 EUR quand l'homme en a rendu 47,63. Voir 2026-09-05/11.fix.json, section offen : rien n'a change depuis.",
-      "fuer": "Wilfrid"
+      "fuer": "Proprietaire"
     }
   ],
   "geschlossen": [

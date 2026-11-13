@@ -23,7 +23,7 @@ describe("S011-2 · l'Unterkunft suit la personne effective", () => {
   });
 
   //  25.10.2026 — CES DEUX CLAUSES EPINGLAIENT LE MENU MANUEL DE LOGEMENT, et
-  //  ce menu a ete RETIRE de l'Einsatztabelle le 24.10 sur l'ordre de Wilfrid
+  //  ce menu a ete RETIRE de l'Einsatztabelle le 24.10 sur l'ordre de Proprietaire
   //  (« Il doit etre enleve du Einsatztabelle, je ne sais pas a quoi il sert »,
   //  lot `dd1b366eb`). Elles cherchaient son `onChange` et son ecriture
   //  `unterkunftRepository.tagSetzen` : les deux ont disparu avec lui.

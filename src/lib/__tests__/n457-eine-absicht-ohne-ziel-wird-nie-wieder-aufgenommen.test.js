@@ -2,7 +2,7 @@
 //  n°457 — UNE INTENTION SANS CIBLE NE SE REPREND JAMAIS.
 //
 //  MESURÉ EN PRODUCTION le 24.09.2026 (lecture SQL de `state:kaskade_journal`
-//  par la fenêtre Gate Sweep, pendant que Wilfrid ouvrait avec le compte
+//  par la fenêtre Gate Sweep, pendant que Proprietaire ouvrait avec le compte
 //  administrateur). Trois suppressions de chantier restées en suspens se sont
 //  refermées, six branches sur six. Une QUATRIÈME est restée ouverte :
 //  `baustelle_geloescht:alles`, cibles vides, cinq branches sur six, la

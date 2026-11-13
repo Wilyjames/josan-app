@@ -399,7 +399,7 @@ export function schulungAm(quelle, ma, iso) {
   //  03.09.2026 — LA GRUPPENSCHULUNG VERROUILLAIT D'UN CÔTÉ ET LAISSAIT
   //  PASSER DE L'AUTRE (mesure R07, `agenten-axe-r07-t-quer-…`, dernier it()).
   //
-  //  Décision n°425 (Wilfrid, 02.09) : le formulaire offre « Mitarbeiter
+  //  Décision n°425 (Proprietaire, 02.09) : le formulaire offre « Mitarbeiter
   //  (leer = alle) / Gruppenschulung » — « alle » veut dire TOUT LE MONDE.
   //  La Verwaltung l'applique (`schulungsSperren` pose la clef `*|<jour>`,
   //  `inSchulung` la lit après la clef nominative). ICI, le filtre exigeait
@@ -457,7 +457,7 @@ export function darfEingeplantWerden(ma, schicht, kontext) {
   //  Ce qu'il y avait : `if (!ma) return {erlaubt:true, gruende:[],
   //  unbekannt:true}`. La porte SAVAIT, la porte le DISAIT — et aucun des six
   //  écrans qui écrivent une cellule ne lisait ce drapeau. Famille (ii), une
-  //  valeur que personne ne lit. Wilfrid, Q17 branche (c) : elle devient un
+  //  valeur que personne ne lit. Proprietaire, Q17 branche (c) : elle devient un
   //  REFUS.
   //
   //  LE NOM EST JUGÉ À CÔTÉ DE `ma`, PAS À SA PLACE. `personDerZelle` rend la
@@ -529,7 +529,7 @@ export function darfEingeplantWerden(ma, schicht, kontext) {
   // porte l'APPELLE — la dupliquer ici recréerait exactement le problème
   // qu'elle est censée fermer.
   const docs = (k.maDokumente || []).filter((x) => x && x.mitarbeiterId === ma.id);
-  // 17.09.2026 (Zweitfunktion, décision de Wilfrid) : une personne qui tient
+  // 17.09.2026 (Zweitfunktion, décision de Proprietaire) : une personne qui tient
   // deux fonctions le même jour doit avoir les papiers des DEUX — qui travaille
   // aussi comme Bahnerder a besoin des pièces du Bahnerder. La porte juge donc
   // la paire ; la paie, elle, ne compte que la première.
@@ -3345,7 +3345,7 @@ export function fahrtKostenTeilen(kostenPosten, insassen = null) {
   // serait « une imputation nominative déguisée en arrondi », ce que le garde
   // juste au-dessus refuse pour la division par 1. Qui porte le reste est une
   // décision de la maison, pas d'un algorithme ; elle est posée au compte
-  // rendu K8 (§9.8) et attend Wilfrid.
+  // rendu K8 (§9.8) et attend Proprietaire.
   const teil = rund2(p.betrag / liste.length);
   return {
     jeKopf: teil,
@@ -3875,7 +3875,7 @@ export function zellenEntscheidung({
 
   // ------------------------------------------------------------
   //  17.09.2026 — ZWEITFUNKTION : une personne, deux fonctions le même jour.
-  //  Décision de Wilfrid : « pour le Lohn, seule la première compte », et
+  //  Décision de Proprietaire : « pour le Lohn, seule la première compte », et
   //  l'écran montre les deux. Ce que la cellule garantit ici :
   //    · une seconde fonction sans première n'existe pas (vider la première
   //      vide la seconde) ;
@@ -3928,7 +3928,7 @@ export function zellenEntscheidung({
   // mais n est PAS un nom. Les verrous en aval travaillent sur le nom nu.
   const patch = ID_FELD[f] ? namensPatch(stammdaten, f, wert) : { [f]: wert };
   const nameNu = ID_FELD[f] ? patch[f] : wert;
-  // 09.10.2026 · Wilfrid : « c'est le nom abgerechnet als qui va tatsächlich au
+  // 09.10.2026 · Proprietaire : « c'est le nom abgerechnet als qui va tatsächlich au
   // chantier, c'est lui qui est payé… tout sauf la Doppelschicht se calcule avec
   // abgerechnet als, il n'y a pas d'alternative ». La colonne ne reste donc
   // jamais vide derrière un nom : écrire « Gemeldet als » y recopie le nom
@@ -3975,7 +3975,7 @@ export function zellenEntscheidung({
   // (A11 : la cellule posee est la MERE de la paie). Y taper un autre nom
   // changeait donc la main sans prevenir personne : l'appelant n'ecrit au
   // Verlauf et ne notifie QUE si `entfernt` ou `zugewiesen` est plein.
-  // REGLE RETENUE PAR WILFRID : « prevenir les deux (celui qui part, celui qui
+  // REGLE RETENUE PAR PROPRIETAIRE : « prevenir les deux (celui qui part, celui qui
   // arrive) et tracer au Verlauf, comme pour gemeldet ». Les DEUX champs de nom
   // passent donc ici.
   //
@@ -4081,7 +4081,7 @@ export const STRATEGIE = {
 // ------------------------------------------------------------
 //  01.10.2026 · clause 306 — CHAQUE CHOIX DIT CE QU'IL FAIT, EN MÉTIER.
 //
-//  Wilfrid, mot pour mot : « il faut juste simplifier les touches … que les
+//  Proprietaire, mot pour mot : « il faut juste simplifier les touches … que les
 //  commandes soient plus intuitives plus modernes et raffinées », et sur les
 //  anciens libellés : « Wenigste Änderungen ne se comprend pas »,
 //  « Benutzerdefiniert est trop compliqué ».

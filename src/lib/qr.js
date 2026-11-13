@@ -34,7 +34,7 @@ const LOGO_BREITE = 0.30;
 
 /** SVG (chaîne) d'un QR pour un texte donné — synchrone, sans réseau.
  *
- *  11.08 (Wilfrid) : « je veux qu'il y ait le logo de Josan en miniature sur
+ *  11.08 (Proprietaire) : « je veux qu'il y ait le logo de Josan en miniature sur
  *  tous les QR code produits par l'app ». Il est posé ICI, et non dans chaque
  *  écran : tous les QR de la maison — matériel, véhicules, étiquettes
  *  imprimées — descendent de cette fonction. Un logo ajouté écran par écran

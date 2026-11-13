@@ -181,7 +181,7 @@ export function Plan({ k }) {
 
   if (!week) return <div data-anker="ma-plan"><div className="mx-page"><Leer onProfil={k.nurLesen ? null : k.onProfil || null} /></div></div>;
   if (!eins.length && ![0, 1, 2, 3, 4, 5, 6].some((d) => isAbsent(abs, name, dayDate(week.monday, d)))) {
-    // 09.11 2c (Wilfrid en prod : « c'est trop moche » — une carte seule puis un grand vide) : la semaine reste une
+    // 09.11 2c (Proprietaire en prod : « c'est trop moche » — une carte seule puis un grand vide) : la semaine reste une
     // SEMAINE. En tête un résumé court (« KW 46 · keine Einsätze » + « Meine Verfügbarkeit »), puis les 7 jours au dessin
     // des jours libres du Plan (mx-pd free), aujourd'hui marqué, l'absence ou la Verfügbarkeit du Profil quand l'app la
     // connaît (k.verf, état « state:verf »). Au bureau, le résumé tient la colonne de droite. Rien d'inventé.
@@ -282,7 +282,7 @@ export function Plan({ k }) {
         </div>
         {" "}
         <div className="mx-pl-foot">
-          {/* 09.11 Wilfrid (« Wecker, Push usw. doit être corrigé ») : UNE image par tuile (l'émoticône de la maquette, plus l'icône en double), le mot entier dessous */}
+          {/* 09.11 Proprietaire (« Wecker, Push usw. doit être corrigé ») : UNE image par tuile (l'émoticône de la maquette, plus l'icône en double), le mot entier dessous */}
           <button onClick={ics} data-anker="ma-plan.wecker"><Emo z="⏰" /><span>{tt("Wecker laden (.ics)")}</span></button>
           <button aria-pressed={notif === "aktiv"} onClick={askNotif} disabled={nurLesen} title={notif === "aktiv" ? tt("Testnachricht senden") : lesenGrund(nurLesen)} data-anker="ma-plan.push"><Emo z={notif === "aktiv" ? "🔔" : "🔕"} /><span>{notif === "aktiv" ? tt("Push ist aktiv") : notif === "verweigert" ? tt("Push blockiert") : tt("Push aufs Handy")}</span></button>
           <button onClick={() => setNotfall(true)}>{TEL}{tt("Notfall")}</button>
@@ -610,7 +610,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
             <div className="mx-tm"><span className="mx-av sm mx-q-ich">{kuerzel(name)}</span>
               <span><b>{tt("Du")}</b><small>{funktionAnzeige(e.funktion, e.zweitfunktion)}{binSakra ? <>{" · Sakra "}<Emo z="⭐" /></> : ""}{fz.du ? <>{" · "}<Emo z="🚗" /></> : ""}</small></span></div>
             {m.team.map((p) => (
-              // KOMM-12 (Wilfrid) : un nom planifié ouvre le chat privé avec lui dans Team (planChatZiel) ; en Nur-Ansicht, la ligne reste muette
+              // KOMM-12 (Proprietaire) : un nom planifié ouvre le chat privé avec lui dans Team (planChatZiel) ; en Nur-Ansicht, la ligne reste muette
               <TeamPerson key={p.name} an={!!k.onChat && !nurLesen} onClick={() => k.onChat(e, planChatZiel(week, e, p.name))} name={p.name}>
                 <span className={"mx-av sm " + avKlasse(p.name)}>{kuerzel(p.name)}</span>
                 <span><b>{p.name}{p.sakra ? <>{" "}<Emo z="⭐" /></> : ""}{p.auto ? <>{" "}<Emo z="🚗" /></> : ""}</b><small>{p.sakra ? funktionAnzeige(p.funktion, p.zweitfunktion) + " · Sakra" : mitFunktionsName(p.funktion, p.zweitfunktion)}{p.tel ? ` · ${p.tel}` : ""}</small></span></TeamPerson>

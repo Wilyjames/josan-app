@@ -18,7 +18,7 @@ import { verlaufImFenster, rueckgabeDoppelt, verlaufEtikett, gegenbuchungAblehnu
 import Blatt from "./Blatt.jsx";
 import MaterialBlattBs from "./MaterialBlattBs.jsx";
 import MaterialBlattPr from "./MaterialBlattPr.jsx";
-import MaterialBlattFoto from "./MaterialBlattFoto.jsx"; import MaterialBlattUebergabe from "./MaterialBlattUebergabe.jsx"; import { teilMax, stueckEinheit } from "./materialUebergabe.js"; import { useRueckTaste } from "./rueckTaste.js";
+import MaterialBlattUebergabe from "./MaterialBlattUebergabe.jsx"; import { teilMax, stueckEinheit } from "./materialUebergabe.js"; import { useRueckTaste } from "./rueckTaste.js";
 import MaterialMaBereich from "../material/components/MaterialMaBereich.jsx"; import MaterialScan from "../material/components/MaterialScan.jsx";
 import "./ma-b3.css";
 
@@ -188,7 +188,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                   </span>
                 </div>
                 <div className="mx-mtu-g">
-                  <button data-a="mtFoto" data-v={b.id} onClick={() => { if (b.fotoId) setBlatt({ art: "foto", id: b.id }); else setAlt({ id: null }); }}>
+                  <button data-a="mtFoto" data-v={b.id} onClick={() => { if (b.fotoId) setFotoGesehen((x) => ({ ...x, [b.id]: true })); setAlt({ id: null }); }}>
                     <small>
                       {"Zustand bei Ausgabe"}
                     </small>
@@ -220,7 +220,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                     </span>
                   </button>
                 </div>
-                {b.fotoId ? <button className="mx-mtu-f" data-a="mtFoto" data-v={b.id} onClick={() => setBlatt({ art: "foto", id: b.id })}>
+                {b.fotoId ? <button className="mx-mtu-f" data-a="mtFoto" data-v={b.id} onClick={() => { setFotoGesehen((x) => ({ ...x, [b.id]: true })); setAlt({ id: null }); }}>
                   <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                     <rect x="3" y="3" width="18" height="18" rx="3" />
                     <circle cx="8.5" cy="8.5" r="1.8" />
@@ -254,7 +254,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
               {"Noch bei mir (" + mein.length + ")"}
             </h3>
           </div>
-          {/* 09.11 MA-DESIGN-2c (Wilfrid en prod : « carte creuse ») : rien chez le MA → un état vide soigné, pas une carte creuse. */}
+          {/* 09.11 MA-DESIGN-2c (Proprietaire en prod : « carte creuse ») : rien chez le MA → un état vide soigné, pas une carte creuse. */}
           {!mein.length ? (
             <div className="mxb3-leer" data-anker="ma-material-leer">
               <span className="mx-tic" aria-hidden="true">
@@ -409,7 +409,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
           {blatt === "pr" && <MaterialBlattPr offen={pruefung.map((r) => ({ id: r.id, artikelId: r.artikelId, menge: r.menge, baustelle: r.baustelle, ts: r.ts || r.createdAt }))}
             entschieden={verlauf.filter((x) => x.typ === "pruefung" && x.status !== "pruefung").slice(0, 5)} artikelVon={artikelVon} berlinZeit={berlinZeit}
             onClose={() => setBlatt(null)} onArt={(id) => { setBlatt(null); setAlt({ id }); }} onJump={() => { setBlatt(null); springe("mt-bei"); }} />}
-{blatt && blatt.art === "foto" && (() => { const b = bewegungen.find((x) => x.id === blatt.id); return b ? (   /* AUDIT2-1113 A2-ma-07 : la photo, vraiment */ <MaterialBlattFoto key={"foto|" + b.id} fotoId={b.fotoId} name={b.fotoName} onClose={() => setBlatt(null)} onGesehen={() => setFotoGesehen((x) => (x[b.id] ? x : { ...x, [b.id]: true }))} />) : null; })()}           {blatt && ["voll", "teil", "ab"].includes(blatt.art) && (() => { const b = bewegungen.find((x) => x.id === blatt.id); return b ? (
+{blatt && ["voll", "teil", "ab"].includes(blatt.art) && (() => { const b = bewegungen.find((x) => x.id === blatt.id); return b ? (
             <MaterialBlattUebergabe key={blatt.art + "|" + b.id} art={blatt.art} b={b} artikel={artikelVon(b.artikelId)} draussen={uebergabeUnterwegsMenge(b, bewegungen)} strittigAuf={transferQuelle(b, bewegungen)}
               maName={maName} onBestaetigen={mat.uebergabeBestaetigen} toast={toast} onClose={() => setBlatt(null)} />) : null; })()}
         </Blatt>

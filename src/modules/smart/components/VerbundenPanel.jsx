@@ -33,7 +33,7 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { VERBUNDEN_GRUND, verbundenStand } from "../../../lib/smart/verbunden.js";
 
-const schluessel = (g, i) => `${g.dimension}:${g.titel}:${i}`;
+const schluessel = (g, i) => `${g.dimension}:${g.titel}:${i}:${!g.gelesen || !(g.eintraege || []).length ? "leer" : "voll"}`;   // AUDIT2-1113 A2-outils-13 : vide/plein dans la clef — un groupe d abord non lu, puis rempli, se remonte et s ouvre
 
 /** Une entrée : la phrase, puis ses noms, puis son nombre — chacun à sa place. */
 function Zeile({ eintrag, onGehZu }) {

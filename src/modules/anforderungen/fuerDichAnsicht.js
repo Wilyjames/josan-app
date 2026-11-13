@@ -2,7 +2,7 @@
 //  ma-v22-k4 · k4-1 — « FÜR DICH » DANS HEUTE : le modèle d'affichage.
 //  Pur. Le SERVEUR porte tout (team_fuer_dich_lesen : groupe, étiquette,
 //  surdélai) ; ici on ne fait que mettre en cartes, dans l'ordre du serveur.
-//  Décision de Wilfrid : seules les Anforderungen AVEC Frist entrent (celles
+//  Décision de Proprietaire : seules les Anforderungen AVEC Frist entrent (celles
 //  dont `faelligkeit` est posée). Aucune règle d'échéance recopiée, aucun SQL.
 //  Le Mitarbeiter ne lit JAMAIS « Aufgabe » (v23) : le titre est `ma`.
 // ============================================================
@@ -40,7 +40,7 @@ export function fuerDichKarte(a) {
     ziel: a.typ === "dokument_anfordern" ? "profil" : Object.prototype.hasOwnProperty.call(FLUSS_ZIEL, fluss) ? FLUSS_ZIEL[fluss] : null,   // derselbe Fluss wie oben ; TRANCHÉ D1 : « Dokument senden » → Profil (Meine Nachweise), nichts wird ohne Dokument geschlossen
     punkte,
     erledigtePunkte,
-    erinnert: Number(a.erinnert_zahl) > 0, gesehen: a.typ === "erinnerung",   // TRANCHÉ D1 : eine Erinnerung (260100) beantwortet der MA mit « Gesehen » = team_anforderung_antworten(id, {})
+    erinnert: Number(a.erinnert_zahl) > 0, gesehen: a.typ === "erinnerung", jaNein: a.typ === "schicht_bestaetigen",   // FAUTE-A2-partiels-09 : répondre sur place, comme la carte du chat (todoKarten.js:66) — seule team_anforderung_antworten ferme l'Anforderung   // TRANCHÉ D1 : eine Erinnerung (260100) beantwortet der MA mit « Gesehen » = team_anforderung_antworten(id, {})
   };
 }
 

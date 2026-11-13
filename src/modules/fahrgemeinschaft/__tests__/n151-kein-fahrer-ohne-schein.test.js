@@ -89,7 +89,7 @@ describe("n°151 · « abgelaufen » et « fehlt » ne se valent pas", () => {
     // refusé — et la table mal indexée rendait le geste impossible pour
     // tous (une règle juste qui interdit tout est une panne). ② La
     // doctrine d'attente : « fehlt : on le dit, on ne condamne pas »,
-    // gardée ici jusqu'à la décision. ③ Wilfrid a tranché le 26.08
+    // gardée ici jusqu'à la décision. ③ Proprietaire a tranché le 26.08
     // (« Q16)a », Wortlaut 170) : l'absent refuse comme le périmé — et le
     // piège des identifiants est mort (le choix du Fahrer porte m.id, la
     // table est indexée par maId). Ce cas garde la LOI, et le motif

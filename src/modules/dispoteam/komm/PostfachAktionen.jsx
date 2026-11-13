@@ -10,7 +10,7 @@ import { SCHNELL, postfachAktionen, protokollZeile, neuAm, KORREKTUR_FELDER, kor
 
 const FELD_NAME = Object.fromEntries(KORREKTUR_FELDER);
 
-// 09.11 · KOMM-12 (Wilfrid : « les actions sur un Mitarbeiter sont très restreintes, ce n'est que Schulung ») : en tête, les gestes
+// 09.11 · KOMM-12 (Proprietaire : « les actions sur un Mitarbeiter sont très restreintes, ce n'est que Schulung ») : en tête, les gestes
 // rapides — écrire (son fil dans Team), appeler, et ses écrans de prod (Plan, Abwesenheiten, Stammdaten, LN, Dokumente, Schulungen).
 // Un écran n'est proposé que si le profil y a DÉJÀ accès (`ansichten` = allow de l'hôte) : aucun droit neuf, `go` garde sa porte.
 

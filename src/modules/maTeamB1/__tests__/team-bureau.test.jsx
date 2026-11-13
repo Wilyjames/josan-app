@@ -1,4 +1,4 @@
-// 09.11.2026 · FIX-TEAM — ORDRE DE WILFRID (A 00:31Z, point 6) : bureau.
+// 09.11.2026 · FIX-TEAM — ORDRE DE PROPRIETAIRE (A 00:31Z, point 6) : bureau.
 //  ① le fil du chantier du jour s'ouvre d'office dans le volet droit (une fois, seulement au bureau, ligne lue) ;
 //  ② sans chantier : le fil Disposition d'office (A 01:04Z) ; accueil qui reprend la carte seulement sans aucun fil ;
 //  ③ le volet droit monte à côté de l'en-tête (grille + sous-grilles ; pas de contain:layout qui tuerait la sous-grille) ;

@@ -10,6 +10,7 @@
 //    · statkosten  — Kostenmodell : Kosten propres (flexible) + remontées
 //    · defizit     — Defizit-Analyse : mesures + chiffres (Wortlaut §20)
 // ============================================================
+import { useWurzelMarke, stFormKette } from "../../gemeinsam/wurzelMarke.js";
 import { useMemo, useState, useEffect, useRef } from "react"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { controllingSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L4 */ import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { KAT_LABEL } from "../kostenKategorien.js"; import { fahrzeugHerkunftText } from "../../fuhrpark/kostenAnteil.js";   // R3.4 S4 : le nom de la catégorie dans la Herkunft ; EXT-01 : le véhicule et ses jours
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
@@ -966,7 +967,7 @@ function NachtragErloesStreifen() {
 // deux. Ce module n'a ni jsdom ni testing-library ; `react-dom/server` suffit,
 // à condition que l'onglet soit atteignable. Aucun appelant de production ne
 // change — `StatistikBereich` continue de le router par sa prop `view`.
-export function RentabilitaetTab({ ctx, goto }) {
+export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMarke("data-rf-sortl"); /* M3 11.11 PR-verw-l-06 : remplace .kf-lt.stk:has(.st-sortl) */
   const { res, geld, lohnDatenFehlen, ausAgregat, fehlend, agregatTs } = ctx.rentab;
   // Trois etats, pas deux : on calcule soi-meme (rien a dire) ; on lit un
   // agregat depose par qui a les taux (on le dit, avec sa date) ; on n'a ni
@@ -1248,7 +1249,7 @@ export function RentabilitaetTab({ ctx, goto }) {
               maison font le travail : `.sec-act` la range a droite, `.kf-lt-akt`
               la replie avec sa gouttiere et ses cibles de 44 px. */}
           <div data-anker="statistiker-rentab-export" className="sec-act kf-lt-akt">
-            <label className="st-sortl">{tt("Sortierung")}
+            <label className="st-sortl" ref={sortlMarke}>{tt("Sortierung")}
               <JosanWahl className="inp" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
                 {SORT_FELDER.map((f) => <option key={f} value={f}>{tt(sortLabel(f))}</option>)}
               </JosanWahl>
@@ -1336,7 +1337,7 @@ export function RentabilitaetTab({ ctx, goto }) {
                   date quand le depot est du jour meme, et un libelle qui promet
                   une date ne se formate jamais avec un formateur qui peut
                   l'omettre (defaut releve le matin meme sur « Erzeugt am 10:29 »,
-                  que Wilfrid a lu comme un 29 octobre).
+                  que Proprietaire a lu comme un 29 octobre).
                   12.10.2026 · n°474 — ce formateur etait RECOPIE ici a la main,
                   alors que la maison en a un : `berlinZeit` (lib/dates.js), le
                   meme qui signe le controle d'un document. Une forme de date
@@ -1491,7 +1492,7 @@ function sortLabel(f) {
 // ============================================================
 //  3) KOSTENMODELL — Kosten propres (flexible) + remontées (lecture)
 // ============================================================
-export function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = null }) {   // c-stat 05 : exporté pour son banc (double tap)
+export function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = null }) { const formMarke = useWurzelMarke("data-rf-form", stFormKette); /* M3 11.11 PR-verw-l-06 : remplace :has(> .sec > .sec-b > .st-form:not([style])) */   // c-stat 05 : exporté pour son banc (double tap)
   const leer = { id: null, kategorie: "frei", kategorieFrei: "", bezeichnung: "", betrag: "", datum: isoDay(new Date()), baustelle: "", verteilungsregel: "direkt", rhythmus: "einmalig", guelltigBis: "", satzModus: "betrag", satz: "", einheit: "einsatztag", aufteilung: [], von: "", bis: "" };
   const [form, setForm] = useState(leer);
   // 04.09.2026 — le droit d'écrire se DEMANDE (roles.js:755, domaine « kosten »).
@@ -1595,7 +1596,7 @@ export function KostenTab({ st, data, toast, drole = "statistiker", schreibRecht
           {/* 11.09.2026 (audit de l'app) — « Remontées » : même défaut que le
               titre de la section plus bas, et la même réparation. */}
           <div className="hint">{tt("Der Statistiker bleibt flexibel: eigene Kosten und freie Kategorien zusätzlich zu den Kosten aus den Abteilungen.")}</div>
-          <div className="st-form">
+          <div className="st-form" ref={formMarke}>
             <label>{tt("Kategorie")}
               <JosanWahl className="inp" value={form.kategorie} onChange={(e) => setForm({ ...form, kategorie: e.target.value })}>
                 {EIGEN_KATEGORIEN.map((k) => <option key={k} value={k}>{kostenKategorieLabel(k)}</option>)}
@@ -2139,13 +2140,13 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
   // fait disparaître le précédent oblige à rechercher ce qu'on lisait hier.
   if (view === "defizit")   return (<div data-anker="statistik.wirtschaft">{suchKopf}
     <Wirtschaft ctx={ctx} /><ErloesSchirm data={data} rechnreg={rechnreg} fin={fin} drole={drole} toast={toast} schreibRechte={schreibRechte} />
-    {/* 27.10.2026 · ORDRE DE WILFRID (« rien ne doit être redondant », choix « retirer l'ancien ») : `DefizitTab` n'est plus monté sous Wirtschaft — le détail par poste vit en ④, la liste des déficits au Wirtschafts-Cockpit, et la Baustelle de « Analysieren » est lue par Wirtschaft. */}
+    {/* 27.10.2026 · ORDRE DE PROPRIETAIRE (« rien ne doit être redondant », choix « retirer l'ancien ») : `DefizitTab` n'est plus monté sous Wirtschaft — le détail par poste vit en ④, la liste des déficits au Wirtschafts-Cockpit, et la Baustelle de « Analysieren » est lue par Wirtschaft. */}
   </div>);
   return <>{suchKopf}<RentabilitaetTab ctx={ctx} goto={goto} /></>;
 }
 
 // ============================================================
-//  26.10.2026 · ORDRE DE WILFRID — « surtout si tous les Kosten remontent ».
+//  26.10.2026 · ORDRE DE PROPRIETAIRE — « surtout si tous les Kosten remontent ».
 //  Le résultat de la période, complété des seaux de l'entreprise
 //  (firmenkosten.js#mitFirmenSeaue, la porte du GF-Cockpit aussi).
 //  `lohnSeaue` (null tant que les sources ne sont pas lues, ou sans les taux)
