@@ -338,3 +338,13 @@ la re-mesure exacte demande la sonde dans un navigateur, donc chef-preuves. `ma.
   et chat⧉antraege-belege, 2 thèmes ; la re-mesure de `ma.json` avec `messen.js` @307c3bc25b (attendu sticky-transparent 100 → 0).
 - **Non touché** : App.jsx, styles.js, roles.js, src/lib/**, zone LN, ma.json.
 - **Prochaine étape** : aucune côté wagon ; RENDU envoyé.
+
+## B.10 POINT D'ARRÊT — W11 POUR LE 37 (13.11, ~03:30Z) — branche m3/css-chat-cls-37-1112, depuis le 36 figé ee18deeb2c
+
+- W11 reverté du 36 (b508122827) : ses 2 bancs NAV rouges faute de M3_MID (maMid() lève, la page MA n'est jamais ouverte).
+- Branche : revert du revert b508122827, puis midSetzen() (scripts/m3-css/_garde-nav.mjs) : M3_MID de l'environnement s'il est
+  valide, sinon le MA de démo des bancs MA déjà verts (demoData().stammdaten.mitarbeiter[1].id), posé dans le processus, jamais
+  écrit ni affiché. Appelé par les 2 enveloppes avant l'instrument. Banc node m3-mid.test.js : ROUGE 5/5 → VERT 5/5.
+- Ensemble exigé par M2 (…9et8), lanceur-piège @fe84f2af50, N 0 : 642 fichiers, 7046/7048 ; les 2 rouges (audit-knopf-ohne-grund,
+  wortlaut-532 ⑪) sont ROUGES aussi sur ee18deeb2c et a5949920d9 (rejoués).
+- Bancs NAV à jouer (M2.preuves) : scripts/m3-css/sticky-peinture.test.js, scripts/m3-css/ma-remesure.test.js (voir RENDU).
