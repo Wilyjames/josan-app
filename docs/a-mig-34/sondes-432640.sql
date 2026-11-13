@@ -1,0 +1,25 @@
+-- =============================================================================
+-- sondes-432640.sql — A.mig, 13.11.2026. HOTFIX ArbZG GF, règle « au plus 4 jours de suite », 20261113432640
+-- (md5 fichier ef25457d, @b4ecf917db). LECTURE SEULE. APRÈS 432610. Staging puis prod. Générée par gen640.py.
+-- ATTENDU : GARDES toutes vraies (sinon ON NE POSE PAS). APRÈS : toutes vraies.
+-- DIAG (information, pas une garde) : plus longue suite de jours d'exception par personne AVANT la pose ;
+--  une suite > 4 déjà en base n'empêche pas la pose (la règle ne joue qu'à l'ajout) : la signaler à M4.
+-- =============================================================================
+select 'GARDES_432640' as sonde,
+  (select count(*) from supabase_migrations.schema_migrations where version = '20261113432610') = 1 as h432610_posee,
+  (select count(*) from supabase_migrations.schema_migrations where version = '20261113432640') = 0 as pas_encore_posee,
+  (select md5(prosrc) = 'b16dd61c6e7305b380ace2a69c5c81ca' and prosecdef from pg_proc where oid = 'public.arbzg_ausnahme_setzen(uuid,date,text,text)'::regprocedure) as setzen_est_402180,
+  (select md5(prosrc) = '6c74a8c328d2a0a8aba6bbe88683d456' from pg_proc where oid = 'public.arbzg_ausnahme_setzen_ref(text,date,text,text)'::regprocedure) as ref_est_432610,
+  not has_function_privilege('anon', 'public.arbzg_ausnahme_setzen(uuid,date,text,text)', 'execute') and has_function_privilege('authenticated', 'public.arbzg_ausnahme_setzen(uuid,date,text,text)', 'execute') as acl_setzen;
+
+select 'DIAG_432640' as sonde, coalesce(max(n), 0) as plus_longue_suite
+  from (select count(*) as n from (select mitarbeiter_id, datum, datum - (dense_rank() over (partition by mitarbeiter_id order by datum))::int as g
+          from (select distinct mitarbeiter_id, datum from public.arbzg_ausnahmen) x) y group by mitarbeiter_id, g) z;
+
+select 'APRES_432640' as sonde,
+  (select count(*) from supabase_migrations.schema_migrations where version = '20261113432640') = 1 as registre,
+  (select md5(prosrc) = '5d35a739c2b3bec9b0c6375e23fc3cef' and prosecdef and proconfig @> array['search_path=public, pg_temp'] from pg_proc where oid = 'public.arbzg_ausnahme_setzen(uuid,date,text,text)'::regprocedure) as setzen_corps_definer,
+  (select md5(prosrc) = '6c74a8c328d2a0a8aba6bbe88683d456' from pg_proc where oid = 'public.arbzg_ausnahme_setzen_ref(text,date,text,text)'::regprocedure) as ref_inchangee,
+  not has_function_privilege('anon', 'public.arbzg_ausnahme_setzen(uuid,date,text,text)', 'execute') and has_function_privilege('authenticated', 'public.arbzg_ausnahme_setzen(uuid,date,text,text)', 'execute') as acl_setzen,
+  (select bool_and(not coalesce(a.grantee = 0, false)) from pg_proc p cross join lateral aclexplode(p.proacl) a where p.oid = 'public.arbzg_ausnahme_setzen(uuid,date,text,text)'::regprocedure) as public_refuse;
+

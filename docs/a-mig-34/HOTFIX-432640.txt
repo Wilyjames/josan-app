@@ -1,0 +1,8 @@
+HOTFIX ArbZG GF, règle du propriétaire « au plus 4 jours de suite par personne » — 20261113432640 (A.mig, 13.11.2026).
+Porteur M2.s-wagons37b, m2/hotfix-arbzg-gf-1113 @b4ecf917db. Fichier supabase/migrations/20261113432640_hotfix_arbzg_ausnahme_hoechstens_4_tage.sql, md5 ef25457d7a5f24f0f01cbf468ac1dcd0.
+Objet : create or replace de arbzg_ausnahme_setzen(uuid,date,text,text). Corps de 402180 mot pour mot (diff : + 2 variables + le bloc neuf avant l'insert). _ref (432610) non touchée.
+Pose : M4 seul, APRÈS 432610, staging puis prod. GARDES_432640 avant (5 vraies, sinon on ne pose pas) ; DIAG_432640 (plus longue suite actuelle, information) ; APRES_432640 après (5 vraies).
+Essai A.mig (PG16 local, bouchons, 402180 + 432610 posées, défauts réels postgres et service_role) : pose ×2 OK ; GARDES 5/5, APRÈS 5/5.
+Cas : 4 de suite OK ; 5e refusé (direct ET _ref) ; jour juste avant une suite de 4 refusé ; même jour deux fois OK (pas un jour de plus) ; trou d'un jour puis 4 OK, 5e refusé ; pont 2+1+2 refusé ; autre personne libre ; anon refusé ; sans droit 42501.
+Verrou : deux transactions simultanées (12-04 et 12-05 sur une suite de 3) → la 2e attend, puis est refusée ; 4 jours en base.
+Retour : rejouer le bloc arbzg_ausnahme_setzen de 20261112402180 (corps md5 b16dd61c).
