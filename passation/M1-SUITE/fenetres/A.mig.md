@@ -1,9 +1,10 @@
 # FICHE DE FENÊTRE : A.mig (réécrite à CHAQUE battement ; la dernière version fait foi)
-- Mise à jour : 13:46Z
+- Mise à jour : 13:51Z
 - Session : session_013TyqLHozqyXkeNGTp3vdvP, compte M1, modèle claude-opus-5-5 (1 tour servi en secours vers 09:47Z, signalé …et1b).
+- Coordinateur : M4 depuis 13:46Z (passation M1, confirmée par M1 13:51Z) ; RENDU, DEMANDE, BLOQUÉ → M4 par le bus.
 - Rôle et lot : relecture des migrations, sondes AVANT/APRÈS et diags, ordre de pose (FILE-37), numéros (travail/NUMEROS.md). Je ne pose JAMAIS ; je ne lis ni la prod ni le staging.
 - Branche : a/mig-1111 @fe75223184 (vérifié par ls-remote). Aucun commit local non poussé : OUI.
-- Base : prod 5e92b454df ; tête 37 candidate e40a89899d ; merge de la prod : sans objet (branche de notes).
+- Base : prod 5e92b454df ; tête 37 a0b819812a (= v11, vérifié 13:51Z) ; merge de la prod : sans objet (branche de notes).
 - FAIT (preuves) :
   - FILE-37 v11 @fe75223184 : docs/a-mig-34/FILE-37-v11.txt (md5 20842476), sondes-37-v11.sql (8087c0ed), outils/gen-sondes-37-v11.py. 24 migrations = 21 neuves de la tête du GEL − 432200 + 109000/420400/421500 + 432560 ; 431120 v2 (328529a3).
     c36 (copie prod-après-36) : GARDES 12/12, DIAG 4/4, AVANT 112/0. Après : APRÈS 112/0, ANON 0, app_state 94→97, TEILRECHT 8, DROITS_109000 8+2, SANS_CLASSE 0, REGISTRE 24. Construction ×2 et re-pose = 0 écart.
