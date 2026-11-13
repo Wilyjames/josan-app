@@ -40,7 +40,7 @@ describe("17-M2 · der Öffnen-Dialog verspricht nur, was das Depot meldet", () 
   it("kein « der Mitarbeiter wird benachrichtigt » mehr ; genannt sind die beiden Empfänger des Depots", () => {
     expect(oeffnenKoerper).not.toMatch(/der Mitarbeiter wird benachrichtigt/);
     expect(oeffnenKoerper).toMatch(/Geschäftsführung und Lohnbuchhaltung werden benachrichtigt/);
-    expect(REPO).toMatch(/for \(const an of \["dispo:chefin", "dispo:lohn"\]\)/);
+    expect(REPO).toMatch(/LOHN_GLOCKE_AUS = Object\.freeze\(\["dispo:chefin", "dispo:lohn"\]\)/); expect(REPO).toMatch(/for \(const an of lohnGlocke\(\)\)/);   // D1 (13.11) : sous AUS de lohn:glocken_nur_lohn, toujours chefin + lohn (ligne remplacée)
   });
   it("der Anfang des Satzes bleibt (seiten-abdeckung zitiert ihn)", () => {
     expect(oeffnenKoerper).toContain("Die Stunden und Sätze dieses Monats werden wieder änderbar. Der Vorgang ste");
