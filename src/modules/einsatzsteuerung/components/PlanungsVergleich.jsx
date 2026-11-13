@@ -95,7 +95,7 @@ export default function PlanungsVergleich({ week = null, ctxFuer = null, gewicht
               <ul className="pa2-balken">
                 {f.personen.slice().sort((a, b) => b.nachher - a.nachher || a.name.localeCompare(b.name)).map((p) => (
                   <li key={p.name} data-anker="planung.fairness-zeile">
-                    <span className="pa2-balken-n">{p.name}</span>
+                    <span className="pa2-balken-n" title={p.name}>{p.name}</span>
                     <span className="pa2-balken-b" aria-hidden="true">
                       <span className="pa2-balken-v" style={{ width: `${(p.vorher / hoechst) * 100}%` }} />
                       {p.nachher > p.vorher
