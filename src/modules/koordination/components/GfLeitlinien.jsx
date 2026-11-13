@@ -8,6 +8,7 @@
 // ============================================================
 import { useState } from "react";
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { darfSchreiben, DROLE_LABEL } from "../../../lib/roles.js";
@@ -42,8 +43,8 @@ export default function GfLeitlinien({ stand, abteilungen = [], speichern, toast
             {darf ? <>
               <input aria-label={tt("Titel")} value={l.titel} onChange={(e) => setze({ leitlinien: s.leitlinien.map((x, j) => (j === i ? { ...x, titel: e.target.value } : x)) })} />
               <textarea aria-label={tt("Text")} value={l.text} onChange={(e) => setze({ leitlinien: s.leitlinien.map((x, j) => (j === i ? { ...x, text: e.target.value } : x)) })} />
-              <select aria-label={tt("Priorität")} value={l.prioritaet} onChange={(e) => setze({ leitlinien: s.leitlinien.map((x, j) => (j === i ? { ...x, prioritaet: +e.target.value } : x)) })}>
-                {[1, 2, 3].map((p) => <option key={p} value={p}>{tt(PRIO[p])}</option>)}</select>
+              <JosanWahl aria-label={tt("Priorität")} value={l.prioritaet} onChange={(e) => setze({ leitlinien: s.leitlinien.map((x, j) => (j === i ? { ...x, prioritaet: +e.target.value } : x)) })}>
+                {[1, 2, 3].map((p) => <option key={p} value={p}>{tt(PRIO[p])}</option>)}</JosanWahl>
               <button type="button" className="btn ghost" onClick={() => setze({ leitlinien: s.leitlinien.filter((_, j) => j !== i) })}>{tt("Entfernen")}</button>
             </> : <><b>{l.titel}</b> · {tt(PRIO[l.prioritaet])}<div>{l.text}</div></>}
           </div>))}
@@ -66,7 +67,7 @@ export default function GfLeitlinien({ stand, abteilungen = [], speichern, toast
               <span className="hint"> {tt("Alarmen")}</span>
             </label>))}
         </div>
-        {darf && <button type="button" className="btn" disabled={!entwurf} onClick={sichern}>{tt("Änderung speichern (wird im Verlauf protokolliert)")}</button>}
+        {darf && <button type="button" className="btn" disabled={!entwurf} title={!entwurf ? tt("Noch keine Änderung.") : ""} onClick={sichern}>{tt("Änderung speichern (wird im Verlauf protokolliert)")}</button>}
 
         <div style={{ marginTop: 12 }}><b>{tt("Verlauf")}</b></div>
         {(s.verlauf || []).length === 0 ? <div className="empty">{tt("Noch keine Änderung.")}</div>

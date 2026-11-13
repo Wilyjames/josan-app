@@ -13,7 +13,7 @@ import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { gfAbteilungsKontrolle, NICHT_GEMESSEN } from "../gfKontrolle.js";
-import { gfLeitlinienRepository, GF_LEITLINIEN_KEY } from "../gfLeitlinien.js";
+import { gfLeitlinienRepository } from "../gfLeitlinien.js";
 import GfLeitlinien from "./GfLeitlinien.jsx";
 
 const AMPEL_IC = { rot: "🔴", gelb: "🟡", gruen: "🟢", "": "⚪" };
@@ -22,14 +22,14 @@ const AMPEL_KLASSE = { rot: "rot", gelb: "orange", gruen: "gruen", "": "" };
 export default function GfKontrolle({ zahlen, file, zusatz = {}, oeffne = () => {}, istErreichbar = () => true, toast = () => {} }) {
   // gf38 L5 : la Steuerung de la GF (Leitlinien, Schwerpunkte, Schwellen) — lue ici seulement (écran sous interrupteur).
   const qc = useQueryClient();
-  const llQ = useQuery({ queryKey: [GF_LEITLINIEN_KEY], queryFn: () => gfLeitlinienRepository.lesen() });
+  const llQ = useQuery({ queryKey: ["gfleitlinien"], queryFn: () => gfLeitlinienRepository.lesen() });
   const steuerung = llQ.data || null;
-  const speichern = async (eingabe, opt) => { const r = await gfLeitlinienRepository.speichern(eingabe, opt); qc.invalidateQueries({ queryKey: [GF_LEITLINIEN_KEY] }); return r; };
+  const speichern = async (eingabe, opt) => { const r = await gfLeitlinienRepository.speichern(eingabe, opt); qc.invalidateQueries({ queryKey: ["gfleitlinien"] }); return r; };
   const { kacheln, gesamt, gesamtText } = gfAbteilungsKontrolle({ ...((zahlen && zahlen.kachelDaten) || {}), ...zusatz }, file, steuerung);
   const k = (zahlen && zahlen.kennzahlen) || {};
   const geld = (w) => (zahlen && (zahlen.geldFehler || zahlen.lohnFehlt)) || w == null ? tt(NICHT_GEMESSEN) : euro(w);
   return (
-    <div className="gf38-kontrolle" data-anker="gf38.kontrolle">
+    <div data-anker="gf38.kontrolle">
       <section className="sec" data-anker="gf38.lagebild">
         <div className="sec-h"><span className="sec-n">{secIkone("🧭")}</span>
           <span className="sec-t">{tt("LAGEBILD")} — {AMPEL_IC[gesamt]} {tt(gesamtText)}</span></div>

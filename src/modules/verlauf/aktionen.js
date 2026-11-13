@@ -601,6 +601,8 @@ export const AKTION_LABEL = {
   funktionen_zurueckgenommen: "Funktionen zurückgenommen",
   geaendert: "Geändert",
   geloescht: "Gelöscht",
+  // 13.11.2026 · gf38 L5 — la GF change ses Leitlinien, Schwerpunkte ou Ampel-Schwellen (koordination/gfLeitlinien.js).
+  gf_leitlinien_geaendert: "Unternehmensleitlinien geändert",
   // S04 (05.09.2026) — la SAISIE de l'Ist-Zeit par le salarié. Le cahier
   // attend DEUX lignes au Verlauf pour cette Schicht : la saisie (akteur
   // Marek) PUIS la décision (akteur Nadine, `kontrolle_bestaetigt`). La

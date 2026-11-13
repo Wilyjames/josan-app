@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-13T10:40:53.199Z",
+ "erzeugtAm": "2026-11-13T14:09:13.351Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -33,7 +33,7 @@
   "liensFermes": 944,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
-  "portesEcriture": 590,
+  "portesEcriture": 591,
   "chaines": 17,
   "portesCiteesInconnues": 53,
   "lectures": 13946,
@@ -122008,7 +122008,7 @@
    ],
    "gestesCompte": 2,
    "definiEn": [
-    "src/lib/backup.js:873"
+    "src/lib/backup.js:875"
    ],
    "appellePortes": [
     "notificationsRepository.sende"
