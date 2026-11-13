@@ -150,3 +150,29 @@ describe("FAUTE-A2-sql-02 (portée ici) — abgelehnt → offen est jugé", () =
     }
   });
 });
+
+describe("le déclencheur des Zuweisungen garde la forme de 20261112402180 (verdict A.mig 04:20Z)", () => {
+  it("pg_get_triggerdef : WHEN (arbzg_tor_faellig()) ET status", async () => {
+    const def = (await db.query(`select pg_get_triggerdef(t.oid) d from pg_trigger t
+      where t.tgname = 'arbzg_zuweisung_tor' and t.tgrelid = 'public.zuweisungen'::regclass`)).rows[0].d;
+    expect(def).toMatch(/WHEN \(arbzg_tor_faellig\(\)\)/);
+    expect(def).toMatch(/UPDATE OF schicht_id, mitarbeiter_id, status/);
+  });
+  it("arbzg_schicht_tor est inchangé (WHEN avec arbzg_tor_faellig)", async () => {
+    const def = (await db.query(`select pg_get_triggerdef(t.oid) d from pg_trigger t
+      where t.tgname = 'arbzg_schicht_tor' and t.tgrelid = 'public.schichten'::regclass`)).rows[0].d;
+    expect(def).toMatch(/arbzg_tor_faellig\(\)/);
+  });
+  it("interrupteur AN : une écriture service_role n'est pas jugée", async () => {
+    await db.query(`update public.app_config set value = value || '{"planung:arbzg_streng":"an"}' where key = 'read_from'`);
+    try {
+      await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ role: "service_role" })]);
+      let fehler = null;
+      try { await schicht("2026-12-20", "04:00", "18:00", "a2:service"); } catch (e) { fehler = String(e.message); }
+      expect(fehler).toBe(null);   // 14 h : refusées pour un utilisateur, pas pour service_role (402180)
+    } finally {
+      await db.query("select set_config('request.jwt.claims', '', false)");
+      await db.query(`update public.app_config set value = value - 'planung:arbzg_streng' where key = 'read_from'`);
+    }
+  });
+});
