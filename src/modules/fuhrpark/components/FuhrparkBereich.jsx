@@ -28,7 +28,7 @@ function useFormularSichtbar(offen) {
   }, [offen]);
   return ref;
 }
-import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt, ttSatz } from "../../../i18n.js";
+import { tt, ttSatz } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx";   // 11.11 · Lot E
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
@@ -2334,7 +2334,7 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole 
     }
   })();
 
-  const kopf = <><ZentraleKopf anker="fuhrpark-zentrale" titel="Fuhrpark" /><FuhrparkSuche fp={fp} mitarbeiter={ma} view={view} dokArtLabel={dokArtLabel} /></>; if (!nurLesen || view === "fzfahrten") return <>{kopf}{inhalt}</>;   // audit 10.11 (écrans M3) : « Fahrten je Fahrzeug » n'écrit rien — ses filtres (période, date, recherche) restent vivants
+  const kopf = <FuhrparkSuche fp={fp} mitarbeiter={ma} view={view} dokArtLabel={dokArtLabel} />; if (!nurLesen || view === "fzfahrten") return <>{kopf}{inhalt}</>;   // audit 10.11 (écrans M3) : « Fahrten je Fahrzeug » n'écrit rien — ses filtres (période, date, recherche) restent vivants
   return (
     <div>{kopf}
       <div className="hint" style={{ marginBottom: 8 }}>

@@ -51,9 +51,9 @@ describe("T32 · Zentrale-Kopf", () => {
     expect(html).not.toContain("mod-kopf-satz");
     expect(html).not.toContain("mod-kopf-ring");
   });
+  // Fuhrpark : hors lot (épingle lauf4-fuhrpark-suche ⑤ sur la ligne `const kopf = <FuhrparkSuche …`).
   it.each([
     ["../../statistik/components/StatistikBereich.jsx", '<ZentraleKopf anker="controlling-zentrale" titel="Controlling" />'],
-    ["../../fuhrpark/components/FuhrparkBereich.jsx", '<ZentraleKopf anker="fuhrpark-zentrale" titel="Fuhrpark" />'],
     ["../../verwaltung/components/VerwaltungBereich.jsx", '<ZentraleKopf anker="personal-zentrale" titel="Personal" />'],
     ["../../lohn/components/LohnBereich.jsx", '<ZentraleKopf anker="lohn-zentrale" titel="Lohn & Gehalt" />'],
     ["../../dokumentation/components/DokumentationBereich.jsx", '<ZentraleKopf anker="dokumentation-zentrale" titel="Dokumentation" />'],

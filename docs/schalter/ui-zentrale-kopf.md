@@ -14,10 +14,11 @@ Projekte, Kraftstoff, Fahrgemeinschaft, Mitteilungen.
 - LN-Zentrale (`src/modules/ln/components/LnZentrale.jsx`) : Kopf « Ressort · Leistungsnachweise »,
   Satz « {angenommen} von {alle ausgegeben} angenommen », Ring « {neu · zu prüfen} zu prüfen ».
   Die Zahlen sind dieselben wie die Kacheln darunter (`lnZentrale(...).zahlen`, ohne Teil-Filter).
-- Fuhrpark, Personal (VerwaltungBereich), Lohn & Gehalt, Controlling (Statistik), Dokumentation : Kopf mit
+- Personal (VerwaltungBereich), Lohn & Gehalt, Controlling (Statistik), Dokumentation : Kopf mit
   Ressort und Titel, OHNE Satz und OHNE Ring. Grund : keine dieser Zentralen zeigt heute schon die Zählung,
   die der Satz bräuchte ; eine neue Rechnung ist ausgeschlossen (Regel : nur Zahlen, die das Schirm schon zeigt).
 - Komponente : `src/modules/gemeinsam/ZentraleKopf.jsx` (AUS → `null`).
+- Fuhrpark : noch nicht — die Bank lauf4-fuhrpark-suche ⑤ pinnt die Zeile `const kopf = <FuhrparkSuche …` ; eine Änderung der Pinne braucht ein schriftliches OUI.
 
 ## Wortlaut — VORSCHLAG, vom Inhaber vor dem Einschalten zu bestätigen
 - LN : « X von Y angenommen » · Ring « zu prüfen » (gebaut).
