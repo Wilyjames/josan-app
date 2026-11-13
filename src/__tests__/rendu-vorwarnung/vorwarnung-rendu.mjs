@@ -335,7 +335,8 @@ try {
       if (p.assistent) {
         const wk2 = Object.values(FRAGEN).find((q) => q.id === "wer_kann");
         p.fragen = [];
-        for (const t of [out.woherFrage, "Erinnere Anna Muster an den Leistungsnachweis", "Wie weise ich ein Fahrzeug zu?", wk2 ? wk2.beispiel : null].filter(Boolean)) {
+        // nav37 12:59Z : woherFrage peut être la question wer_kann elle-même → chaque question une seule fois (sinon 3× = puce + 2 bulles).
+        for (const t of [...new Set([out.woherFrage, "Erinnere Anna Muster an den Leistungsnachweis", "Wie weise ich ein Fahrzeug zu?", wk2 ? wk2.beispiel : null].filter(Boolean))]) {
           p.fragen.push({ frage: t.slice(0, 60), ok: await frage(sz.page, t) });
         }
         p.woher = await zahl(sz.page, '[data-anker="assistent.woher"]');
