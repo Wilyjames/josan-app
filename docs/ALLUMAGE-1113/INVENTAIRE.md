@@ -156,3 +156,4 @@ Classes : A fonction visible · B garde sans perte de geste légitime · C retir
 13. `smart.kein_modell` → D, à ne PAS allumer : le propriétaire veut le KI allumé.
 14. 6 clés ajoutées : `wirtschaft:marge_rechnung` (A, L00 en tête, « ein »), `material.ma_nicht_erhalten` (A, L12, « ein », 429310 à lire), `kraftstoff:beleg_nur_eigene` (B, L12, « an »), `suche:ma_privat_nur_stamm` (C3, « an »), `antraege_eigen_strikt` (C2, « ein » ; c'est le vrai nom de la clé lue par le SQL), `verlauf:antraege_wie_bildschirm` (D : aucun lecteur dans ee18, SICHT-02 au 37).
 15. Compte v3 sur 131 clés : A 34, B 36, C 37, DÉJÀ 9, E 7, D 8.
+16. v3.1 (05:27Z) : `material.ma_nicht_erhalten` et `antraege_eigen_strikt` sont DÉJÀ « ein » en staging et en prod (Q7). Compte : A 33, B 36, C 36, DÉJÀ 11, E 7, D 8 = 131.

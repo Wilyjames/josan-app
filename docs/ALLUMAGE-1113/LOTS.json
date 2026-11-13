@@ -1,5 +1,5 @@
 {
- "stand": "M1.allumage, 13.11 — base ee18deeb2c (prod 36). Format de passation/A/outils/LOTS.json (schalter-lot.cjs) + champs klasse, fiche, migration, bancs. Valeurs live NON LUES (sql-mondes refusé à cette session). · 13.11 05:10Z : mis à jour avec RESULTATS-LECTURE-1113 (bus @532bc90bba). · v3 05:30Z : auftragsbuch_server et kein_modell en D, 6 clés ajoutées (M1 05:22Z), commandes --nur.",
+ "stand": "M1.allumage, 13.11 — base ee18deeb2c (prod 36). Format de passation/A/outils/LOTS.json (schalter-lot.cjs) + champs klasse, fiche, migration, bancs. Valeurs live NON LUES (sql-mondes refusé à cette session). · 13.11 05:10Z : mis à jour avec RESULTATS-LECTURE-1113 (bus @532bc90bba). · v3 05:30Z : auftragsbuch_server et kein_modell en D, 6 clés ajoutées (M1 05:22Z), commandes --nur. · v3.1 05:27Z : 216 et 219 DÉJÀ (Q7).",
  "regel_beweis": "beweis_sql rend 1 ligne, 1 colonne « wert » (texte) ; ∅ = clé absente. OK si wert = *_erwartet, sinon STOP.",
  "bancs_lancement": "env -u CHROME_PATH -u VITE_SUPABASE_URL -u VITE_SUPABASE_ANON_KEY -u VITE_SUPABASE_KEY -u VITE_SUPABASE_URL_STAGING -u VITE_SUPABASE_KEY_STAGING -u VITE_SUPABASE_URL_PRODUKTION -u VITE_SUPABASE_KEY_PRODUKTION <lanceur-piège v2 @497c453ffc> node node_modules/vitest/vitest.mjs run <bancs>",
  "apres": "err24.mjs staging 0.3 après 15 min ; retour : zurueck_sql de chaque clé, dans l ordre inverse",
@@ -1371,24 +1371,6 @@
     "src/__tests__/lot-l-f-l2-2/antraege-homonym-eigen-strikt-pglite.test.js"
    ],
    "konten_betroffen": "MA : son vieil Antrag sans maId n est plus lisible en entier (fichier) jusqu à la maId"
-  },
-  {
-   "nr": 219,
-   "schluessel": "antraege_eigen_strikt",
-   "ein_sql": "update public.app_config set value = value || jsonb_build_object('antraege_eigen_strikt','ein') where key = 'read_from';",
-   "zurueck_sql": "update public.app_config set value = value - 'antraege_eigen_strikt' where key = 'read_from';",
-   "beweis_sql": "select coalesce((select value ->> 'antraege_eigen_strikt' from public.app_config where key = 'read_from'), '∅') as wert",
-   "beweis_vorher_erwartet": "∅",
-   "beweis_nachher_erwartet": "ein",
-   "klasse": "C",
-   "fiche": "docs/schalter/lot-l-antraege-eigen-strikt.md",
-   "sonde_fiche": false,
-   "migration": "20261111419500_lot_l_antraege_eigen_nur_mit_id.sql (posée, Q3)",
-   "bancs": [
-    "src/__tests__/lot-l-f-l2-2/antraege-homonym-eigen-strikt-pglite.test.js"
-   ],
-   "konten_betroffen": "Mitarbeiter : son VIEIL Antrag sans maId n est plus lisible en entier (au plus l absence) tant que la maId manque ; l homonyme ne lit plus detail, grund, AU de l autre",
-   "notiz": "Nom de clé RÉEL lu par le SQL : « antraege_eigen_strikt » (« lot_l.antraege_eigen_strikt » est le nom du lot). AVANT EIN : la garde de la fiche (prosrc contient « LOT L F-L2-2ˮ) doit rendre true → Q7."
   }
  ],
  "C2-antraege_notiz": "STAGING SEUL. Retraits Anträge.",
@@ -1987,6 +1969,14 @@
   {
    "schluessel": "ln:ordre_entscheid_ln",
    "grund": "Q1 : déjà en prod (an/ein)"
+  },
+  {
+   "schluessel": "material.ma_nicht_erhalten",
+   "grund": "Q7 (bus @d14ae12c2c) : déjà « ein » en staging ET en prod"
+  },
+  {
+   "schluessel": "antraege_eigen_strikt",
+   "grund": "Q7 (bus @d14ae12c2c) : déjà « ein » en staging ET en prod"
   }
  ],
  "L04-LN-chantier": [
@@ -2066,26 +2056,6 @@
  "L00-marge_notiz": "EN TÊTE (demande du propriétaire). Une clé seule, exception voulue à la règle 3 à 8.",
  "L12-ajouts": [
   {
-   "nr": 216,
-   "schluessel": "material.ma_nicht_erhalten",
-   "ein_sql": "update public.app_config set value = value || jsonb_build_object('material.ma_nicht_erhalten','ein') where key = 'read_from';",
-   "zurueck_sql": "update public.app_config set value = value - 'material.ma_nicht_erhalten' where key = 'read_from';",
-   "beweis_sql": "select coalesce((select value ->> 'material.ma_nicht_erhalten' from public.app_config where key = 'read_from'), '∅') as wert",
-   "beweis_vorher_erwartet": "∅",
-   "beweis_nachher_erwartet": "ein",
-   "klasse": "A",
-   "fiche": "docs/schalter/material-ma-nicht-erhalten.md",
-   "sonde_fiche": false,
-   "migration": "20261111429310_m2_material_ma_nicht_erhalten.sql (POSÉE ? → Q7)",
-   "bancs": [
-    "src/__tests__/audit-1111/material-ma-nicht-erhalten-pglite.test.js",
-    "src/__tests__/audit-1111/material-ma-nicht-erhalten-leer-pglite.test.js",
-    "src/__tests__/audit-1111/material-429305-schalter-form-pglite.test.js"
-   ],
-   "konten_betroffen": null,
-   "notiz": "Droit AJOUTÉ : le MA signale « Material nicht erhalten » (bloquant terrain sous AUS). Personne ne perd. Banc navigateur a7-und-verlust-browser → nav37."
-  },
-  {
    "nr": 217,
    "schluessel": "kraftstoff:beleg_nur_eigene",
    "ein_sql": "update public.app_config set value = value || jsonb_build_object('kraftstoff:beleg_nur_eigene','an') where key = 'read_from';",
@@ -2113,9 +2083,9 @@
  ],
  "commandes": {
   "L00": "node schalter-lot.cjs staging L00-marge",
-  "L12": "node schalter-lot.cjs staging L12-ajouts --nur 217  (puis 216 après Q7 : 429310 posée)",
+  "L12": "node schalter-lot.cjs staging L12-ajouts (une clé : 217 kraftstoff:beleg_nur_eigene)",
   "C1": "node schalter-lot.cjs staging C1-LN-droits",
-  "C2": "node schalter-lot.cjs staging C2-antraege --nur 182,183,184,185,186,187  (puis 219 après Q7 : garde F-L2-2 vraie)",
+  "C2": "node schalter-lot.cjs staging C2-antraege (182 à 187 ; 219 DÉJÀ ein)",
   "C3": "node schalter-lot.cjs staging C3-vues",
   "C4": "node schalter-lot.cjs staging C4-gestes",
   "C5": "node schalter-lot.cjs staging C5-plan-ki",
