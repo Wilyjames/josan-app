@@ -38,6 +38,22 @@ Demande du propriétaire (via M2, 16:3xZ et 16:4xZ) : « Le LN vorbereitet par l
   · Code : `src/lib/lnPapier.js` (fin de fichier : `lnPapierOhnePlantagGilt`, `lnPapierOhnePlantagAblegen`) ; `BaustellenPostfach.jsx` (`addLn`, ligne du refus remplacée sur place ; `postfachLnOhnePlantag` en fin de fichier).
 - Point 1 de M3 (tranché par M2, 12.11 18:00Z) : au Baustellen-Postfach, le fichier passe par `lnPostfachDatei`. Sous AUS : MOT POUR MOT la prod (une photo passe comme aujourd'hui ; pas de blocage avant l'allumage). Sous AN : photo → PDF, jamais d'image rangée. Le sélecteur et la phrase « PDF oder Foto… » restent ceux d'aujourd'hui.
 
+## Phase 3 (13.11.2026, propriétaire, via M3) — plusieurs LN papier par Baustelle, chacun sa période
+Demande : « Le LN-Manager peut le faire PLUSIEURS FOIS sur la même Baustelle. Pour CHAQUE dépôt, il règle le Leistungszeitraum (von → bis). »
+Sous AN seulement, pour lnb, master et chefin (`lnPapierDarf`, garde `ln`). Sous AUS : la prod mot pour mot (aucun appel du code neuf ; la clôture reçoit `lnDeckung: false`).
+- (a) Un dépôt n'en remplace jamais un autre. La question « Geprüften Leistungsnachweis ersetzen? » ne se pose plus. Dans chaque Baustellenbox (`semaine|bloc`) que touche sa période, le dépôt se pose sur le PREMIER jour de la période sans Nachweis propre (`lnPapierMehrfachKey`). Si chaque jour de la période en porte déjà un, la box est sautée (dit à l'écran).
+- (b) Chaque dépôt porte son Leistungszeitraum `zeitraum: { von, bis }`, choisi par le LN-Manager. Défaut : les jours de la Baustelle, du 1er au dernier jour au plan, toutes semaines confondues (`lnPapierStandardZeitraum`).
+  · Baustellen-Postfach : le panneau « von / bis » d'aujourd'hui sert de dialogue ; sous AN, son défaut devient les jours de la Baustelle.
+  · Écran 07 du LN-Management (« 📎 LN hochladen », « LN selbst hochladen ») : un dialogue « Papier-LN hochladen — Leistungszeitraum » (von, bis), puis le choix du fichier.
+  · Les cibles : toutes les boxes de même nom dans la période (`ablageZiele`), comme au Postfach.
+- (c) Le rec devient « whatsapp » (décision (a) : acceptation). Il couvre les jours de SA période dans sa box (`deckenderLn`, n°207). Le haken du plan est posé sur ces jours si la porte du plan l'accepte (016-F5) ; les pastilles « Mo LN? » de l'écran 07 passent à « ✓ » pour tout jour dont le statut est accepté (rec propre ou période). La clôture du mois (abschluss/logic.js, `lnDeckung`) ne compte plus ces jours comme « LN fehlen » : seul un Nachweis ACCEPTÉ couvre (`lnTagAkzeptiertGedeckt`). Les jours hors des périodes déposées restent « LN fehlen ».
+  → L'ÉCART CONNU ci-dessus est levé sous AN (LohnBereich passe `lnDeckung: lnVorbereitetNurAufWunsch()`).
+- (d) Les périodes peuvent se suivre ou se chevaucher. Rien n'est effacé ; chaque fichier reste (PDF ; photo → PDF). Le même fichier deux fois : une seule fiche — le magasin range par contenu (`saveFile(…, { einmal: true })`, empreinte SHA-256), la box qui porte déjà ce contenu est sautée (« Dieser Papier-LN ist schon erfasst »).
+- (e) Droits : lnb, master, chefin. Les autres profils sont refusés (« Keine Berechtigung … »), rien n'est écrit. Sous AUS : personne.
+- (f) Pas de migration, pas de magasin neuf : state:ln (portes `lnHochladen` et `alsErhalten`, inchangées) et le magasin de fichiers.
+- Code : `src/lib/lnPapierMehrfach.js` (neuf) ; `src/modules/ln/logic.js` (fin : `lnTagAkzeptiertGedeckt`) ; `src/modules/abschluss/logic.js` (`lnDeckung`, même ligne) ; `src/modules/lohn/components/LohnBereich.jsx` (l'appel) ; `BaustellenPostfach.jsx` (`addLn`, même ligne ; `postfachLnMehrfach` en fin de fichier) ; `ln/hooks.js` (`lnPapierMehrfachHochladen`, fin de fichier) ; `LnManagementView.jsx` (`lnUploadStart`, `onFilePicked`, pastilles, `LnPapierZeitraumDialog` en fin de fichier). Aucune ligne insérée au milieu des fichiers cités par numéro.
+- Banc : `src/__tests__/hotfix-ln-papier-3-1113/ln-papier-mehrfach.test.js` (13). Rouge sans le patch (module absent) ; mutant « clôture et hook d'hier » : ② et ⑥ rouges.
+
 ## Banc
 `src/__tests__/hotfix-ln-papier-1112/ln-papier.test.js` : 16/16. ② et ④ rouges sans le patch.
 `src/__tests__/hotfix-ln-papier-beweis-1112/ln-liegt-vor.test.jsx` : AN → « liegt vor » (3 mutants rouges) ; le test (2) est réécrit (DÉCLARÉ) pour la phase 2.

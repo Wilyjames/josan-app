@@ -16,7 +16,7 @@
 //  et que buildGeld) ; les conditions vivent dans stammdaten (édition via
 //  setStammdaten) — app = source unique. N'altère pas le Lohn v1.
 // ============================================================
-import { meldeLohnDivergenz } from "../../../lib/sentinelle.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { meldeLohnDivergenz } from "../../../lib/sentinelle.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { lnVorbereitetNurAufWunsch } from "../../../lib/lnPapier.js";   // HOTFIX LN-PAPIER phase 3 (ligne neutre : fichier cité par numéro de ligne)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { NUR_SUIVI_ROLLEN } from "../rechte.js";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -550,7 +550,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
 
   const pruefung = useMemo(() => abschlussPruefung({ einsaetze, statusMap, monat: mk,
     offeneIstZeiten, lnState, lohnBlocker: lohnBlocker.gesamt,
-    offeneKlaerungen: offeneKlaerungen.length, nachweisTage, nurBestaetigt: !!(konfig && konfig.nurBestaetigt) }),
+    offeneKlaerungen: offeneKlaerungen.length, nachweisTage, nurBestaetigt: !!(konfig && konfig.nurBestaetigt), lnDeckung: lnVorbereitetNurAufWunsch() }),
   [einsaetze, statusMap, mk, offeneIstZeiten, lnState, lohnBlocker, offeneKlaerungen, nachweisTage, konfig]);
 
   // BUGS-947 · S165-2 / S165-5 — LE MOIS D'AVANT EST CELUI DU CALENDRIER,

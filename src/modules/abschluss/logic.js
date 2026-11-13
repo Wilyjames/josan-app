@@ -19,7 +19,7 @@
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { tt } from "../../i18n.js";
-import { lnKey, lnRecMitInhalt } from "../ln/logic.js";
+import { lnKey, lnRecMitInhalt, lnTagAkzeptiertGedeckt } from "../ln/logic.js";
 
 export const ABSCHLUSS_STATUS = ["offen", "geprueft", "geschlossen"];
 
@@ -114,7 +114,7 @@ export function abschlussPruefung({
   //  n'est pas accepté. Défaut `[]` — tout appelant qui l'ignore garde
   //  exactement le comportement d'avant.
   // ============================================================
-  nachweisTage = [], nurBestaetigt = undefined,   /* audit 10.11 Lohn m1 : la Konfig « nur bestätigt » — absente, elle se lit dans `statusMap` (posé seulement quand elle est active) */
+  nachweisTage = [], nurBestaetigt = undefined, lnDeckung = false,   /* HOTFIX LN-PAPIER phase 3 (13.11) : sous AN de ln:vorbereitet_nur_auf_wunsch, un jour couvert par la période d'un LN accepté n'est plus « LN fehlen » */   /* audit 10.11 Lohn m1 : la Konfig « nur bestätigt » — absente, elle se lit dans `statusMap` (posé seulement quand elle est active) */
 } = {}) { if (nurBestaetigt === undefined) nurBestaetigt = !!statusMap;
   // « Un contrôle sans mois nommé se déclare prêt » (02.09.2026, agents).
   // `monat = null` par défaut : `monatVon(date) === null` ne retenait que les
@@ -156,7 +156,7 @@ export function abschlussPruefung({
   // avait fait le n°262.
   const lnOffen = (rec) => !rec
     || (rec.st !== "geprueft" && rec.st !== "excel" && rec.st !== "whatsapp");
-  const ohneLn = [...schichtSchluessel].filter((k) => lnOffen(lnState[k])).length;
+  const schichtTag = new Map(lnDeckung ? zaehlende.map((e) => [lnKey(e.weekTag || "", e.block, e.tag), e]) : []); const ohneLn = [...schichtSchluessel].filter((k) => lnOffen(lnState[k]) && !(lnDeckung && schichtTag.has(k) && lnTagAkzeptiertGedeckt(lnState, { tag: schichtTag.get(k).weekTag, bi: schichtTag.get(k).block, iso: schichtTag.get(k).date, key: k }))).length;   // HOTFIX LN-PAPIER phase 3 : l'écart connu de la fiche est levé sous AN (la période déposée couvre ses jours) ; AUS : mot pour mot
   // S06 (KONF2) — LES NACHWEISE SANS SCHICHT. Le mois ne se déclare pas prêt
   // pendant qu'un Leistungsnachweis qu'il TIENT n'est pas accepté, même si
   // plus aucun nom ne porte sa journée. L'exclusion se fait sur TOUS les
