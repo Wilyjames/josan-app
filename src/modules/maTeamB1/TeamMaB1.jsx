@@ -44,7 +44,7 @@ import { useTeamPush } from "./teamPush.js";
 import { usePaletteTeam } from "./paletteLaden.js";
 import { useTeamMaGesendet } from "./useTeamMaGesendet.js";
 // FIX-TEAM · inventaire n°5 : « Anträge & Belege » ouvre la FEUILLE palette (C2Menu), plus la grille emoji legacy de l'onglet antr
-import MaC2EinreichenBlatt from "../ma-einreichen/MaC2EinreichenBlatt.jsx";
+import MaC2EinreichenBlatt from "../ma-einreichen/MaC2EinreichenBlatt.jsx"; import { EINREICHEN_ZURUECK_EVENT } from "../ma-einreichen/ma-c2-verdrahtung.js";
 import GesendetBlatt from "./GesendetBlatt.jsx"; import { fuerDichPastille } from "./fuerDichPalette.js";   // t-mateam V-08, V-07
 import { blattZiel } from "./antraegeBlatt.js";
 import { schichtZumOeffnen, bauAktiv } from "./schichtOeffnen.js";
@@ -82,6 +82,14 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   const [marke, setMarke] = useState(0);
   const [fehler, setFehler] = useState("");
   const [blatt, setBlatt] = useState(false);   // FIX-TEAM n°5 : la feuille « Anträge & Belege »
+  // AUDIT2-1113 A2-ma-20 : un formulaire ouvert DEPUIS cette feuille y revient par « Zurück » (EINREICHEN_ZURUECK_EVENT).
+  const ausBlatt = useRef(false);
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+    const h = () => { if (ausBlatt.current && !nurLesen) { ausBlatt.current = false; setBlatt(true); } };
+    window.addEventListener(EINREICHEN_ZURUECK_EVENT, h);
+    return () => window.removeEventListener(EINREICHEN_ZURUECK_EVENT, h);
+  }, [nurLesen]);
   const michId = (me && me.id) || null;
   const { zeilen, zahlen } = useTeamMaChats({ data, name, me, msgs, marke, nurLesen, glocke: glocke.list || [] });
 
@@ -188,6 +196,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
     const z = blattZiel(e, { nurLesen });
     if (!z) return;
     if (z.art === "dispo") { setDispoThema(z.topic); setAktiv(null); setAnsicht("dispo"); return; }
+    ausBlatt.current = z.art === "formular" && !!einreichen;   // A2-ma-20
     if (z.art === "formular") { if (einreichen) einreichen(z.formular); return; }
     zurAbteilung(z);
   }, [nurLesen, einreichen, zurAbteilung]);
