@@ -193,7 +193,7 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 - 31 · Règle de nuit ArbZG, option A sous AUS planung:arbzg_nacht : a2-plan rouverte, RENDU à chef-38 (attendu).
 - T18 : le Worker est installé PAR LE PROPRIÉTAIRE au bureau, APRÈS la prod du 38. Fiche FR simple (≈15 min, test final = sauvegarde arrivée) préparée par M1.ba-24 sur la branche du wagon T18.
 - koepfe P2 : ABANDONNÉ (ligne retirée d'ENTREE-38).
-- Logo APK/exe « JC » : maquette de M1 au propriétaire AVANT tout code ; aucun wagon tant que ce n'est pas validé.
+- Logo « JC · Aurore » : PAS de wagon (déjà en prod web depuis le 12.11, 5c0d490e0d) ; recompilation exe 1.0.1 / APK vc3 = geste du propriétaire au bureau (desktop/LOGO-1112-AUF-DEM-PC.md). M1 10:59Z.
 
 ## T18 — tête neuve (porteur M1.ba-24) 10:55Z
 - m1/ba-24-t18-38-1113 @cfe7a65093 = @cb8000f4a5 + 1 commit docs seul : docs/sicherung/INSTALLATION-SIMPLE.md (fiche FR du propriétaire, ≈15 min + test final le lendemain : objets R2 du jour, r2_geprueft_am rempli, relecture --pruefen). Sans captures (pas de navigateur).
