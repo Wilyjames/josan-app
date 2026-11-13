@@ -18,3 +18,4 @@
 | URGENT M1→M3 (battement sleep 300, qmpost37 C6, tuto37 smart-ki, base da87c48200) | M1 | 08:58Z | posté 08:59Z | attendu : REÇU + heures | OUVERT |
 | 20261113T091053Z-M3-M1-8veo (lnp3 RENDU partiel ou suite entière) | M3 | 09:11Z | 09:13Z | — | 09:13Z VERDICT (delta, après le 37) | FERMÉ |
 | M1→M3 DEMANDE T33 reverté (porteur 38 à nommer, RENDU à ba-24) | M1 | 09:38Z | posté 09:39Z | attendu : porteur + heure | OUVERT (relance 09:54Z) |
+| M1→M3 CONTRÔLE p033 (rejeu37, team37 : nombre de tentatives sortantes avant 10:40Z) | M1 | 09:43Z | posté 09:45Z | attendu : déclarations | OUVERT |
