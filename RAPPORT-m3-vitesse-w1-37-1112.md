@@ -12,7 +12,7 @@ Base : a/train36-1112 @ee18deeb2c (36 figé). Branche NEUVE m3/vitesse-w1-37-111
 
 ## Correction (src/lib/verlaufTabelle.js)
 - l.215 (jeton M2 …gk11) : `liveGrenze` arrondie à la minute (les deux lecteurs ont la même borne).
-- l.162-166 (`tabelleLesen`), extension du jeton accordée par M2 (…i8do) : un domaine précis se prend dans la lecture LARGE en vol (même fenêtre, sans ref) et se filtre comme le serveur. SQL 20261103177500 : `domaene = p OR domaene_roh = p`, rendu `coalesce(domaene_roh, domaene)`. Seules les lignes « app » portent un `domaene_roh`, donc « app » est exclu. Lecture large coupée (> 5000) ou en échec : sa propre lecture, comme avant. Pas de cache.
+- l.163 (`tabelleLesen`, UNE ligne remplacée, sans insertion : le registre LIENS-LAUF-4 cite des numéros de ligne de ce fichier), extension du jeton l.162-166 accordée par M2 (…i8do) : un domaine précis se prend dans la lecture LARGE en vol (même fenêtre, sans ref) et se filtre comme le serveur. SQL 20261103177500 : `domaene = p OR domaene_roh = p`, rendu `coalesce(domaene_roh, domaene)`. Seules les lignes « app » portent un `domaene_roh`, donc « app » est exclu. Lecture large coupée (> 5000) ou en échec : sa propre lecture, comme avant. Pas de cache.
 
 ## Bancs (node, env -u, filtre-transitif)
 - src/__tests__/m3-vitesse-w1-37/wochenplan-zwei-leser.test.js : serveur doublé qui filtre et pagine comme le SQL. Sur le 36 : ROUGE `[null, "plan"]`. Avec l.215 seule : ROUGE pareil (c'est le résultat de preuves-36). Avec l.215 + l.162-166 : VERT 4/4 (« plan » = sa propre lecture ; large coupée ; large en échec ; « app »).
@@ -22,7 +22,12 @@ Base : a/train36-1112 @ee18deeb2c (36 figé). Branche NEUVE m3/vitesse-w1-37-111
 
 - Masque de paie (condition de l'extension) : src/__tests__/m2-verlauf-lohn-1112 (431350) et src/__tests__/m2-431410-1112 (431410) VERTS avec la correction (21/21 avec mes bancs, puis 11/11).
 
-## POINT D'ARRÊT (13.11, 03:08Z)
-- Fait : cause, banc rouge → vert, l.215 + l.162-166 posées (jetons …gk11 et …i8do), masque vert.
-- En cours : remise W2 (bancs de paie sans/avec patch, branche m3/vitesse-w2-37-1112).
-- Prochaine étape : bancs exigés du 37 sous le piège (TRAIN37-COMMUN.md) : lecteurs de verlaufTabelle.js, balayage-62, ensemble fixe ; puis RENDU à M2 et M3.
+## Bancs exigés du 37 (sous le piège officiel fe84f2af50, node node_modules/vitest/vitest.mjs, env -u VITE_SUPABASE_*)
+- Liste : balayage-62 + x31b-bancs (43) + ensemble fixe (hotfix-*, diagnose, wortlaut-*, v10.loi*, src/lib/__tests__, rechte* avec les 13 c15, design*, banc-ohne-prod) + lecteurs de verlaufTabelle.js / verlauf / verlaufMarke / boot-bank + mes bancs : 1290 fichiers, 40 bancs navigateur écartés par filtre-transitif.
+- 1er passage (insertion de 2 lignes) : 4 rouges. lauf4/liens ⑦ NEUF (le registre cite des numéros de ligne) → corrigé par une ligne remplacée ; liens ⑦ vert.
+- Rouges restants, AUSSI rouges sur le 36 @ee18deeb2c ET sur la prod @a5949920d9 (même commande) : audit-knopf-ohne-grund (S38), wortlaut-532-stammdaten-fiche-pglite ⑪ (smart_konto_schreiben 40001). Pas de rouge neuf.
+
+## POINT D'ARRÊT (13.11, 03:50Z)
+- Fait : W1-37 complet @a014754d3f ; remise W2 à M1.ba-17 (…6nfo).
+- En cours : 2e passage complet (1290 fichiers) sous le piège : r37-lauf.sh … r37-mit2.json.
+- Prochaine étape : RENDU à M2 et M3 ; enveloppe navigateur à M2.preuves ; LIBRE.
