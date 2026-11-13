@@ -123,3 +123,6 @@ Un conflit sur abschluss/logic.js se résout DANS LA BRANCHE DU PORTEUR (A2-part
 ## Décisions M1 10:08Z
 - T33 et A2-ma-07 : ordre donné par M1 aux porteurs (M3, a2-ma) : branches neuves sur la tête du 38 (revert du revert + correctif).
 - A2-droits-03 partie 2 @124cebf467 : jeton src/lib donné après coup à s-droits37. NE PAS MONTER sans le OUI ÉCRIT de M2.s-lib37 (relecture de src/lib/rechteKatalog.js obligatoire).
+
+## Règle M1 10:10Z (bancs au montage du 38)
+Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN filtre maison (mon nav-split.mjs n'est plus utilisé). p033 doit être ABSENT au `vitest list` avant tout lancement. 2e incident = la fenêtre s'arrête.
