@@ -17,7 +17,7 @@ import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { DAYS_S, dayDate, dateLabel, berlinZeit, isoDay, monthLabel, heuteIso } from "../../../lib/dates.js";
 import { praesenzVergleich, klaerungRepository } from "../../ln/klaerung.js";
-import { kontrolleRepository, kontrollKey, kontrollStatus, unbesetzteSchichten } from "../kontrolle.js";
+import { kontrolleRepository, kontrollKey, kontrollStatus, unbesetzteSchichten, wiederoeffnenMitGrundAn } from "../kontrolle.js";
 // S05 (05.09.2026) — la règle du motif d'absence vit en logique pure : cet
 // écran n'est pas la seule porte de `state:anwesen` (le SAKRA écrit aussi).
 // S63 (06.09.2026) — et la règle du cadenas non plus : `offeneAbwesenheiten`
@@ -270,7 +270,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
         });
         if (!a.ok) return;
         bemerkung = a.text.trim() || null;
-      }
+      } else if (status === "offen" && wiederoeffnenMitGrundAn()) { const a = await frage({ titel: tt("Kontrolle wieder öffnen?"), gefahr: true, text: `${g.baustelle || "—"}${wann ? " · " + wann : ""}`, details: tt("Die Bestätigung bzw. der Abschluss dieser Schicht wird aufgehoben. Wer und wann bleiben im Verlauf."), eingabe: { label: "Grund (Pflicht)", pflicht: true, mehrzeilig: true }, okLabel: tt("Wieder öffnen") }); if (!a || !a.ok || !String(a.text || "").trim()) return; bemerkung = String(a.text).trim(); }   // FAUTE-A2-partiels-27 (13.11) : sous EIN, rouvrir demande un motif (A1-8)
       await kontrolleRepository.setzen({ tag: week.tag, bi: g.bi, d: g.tag, status,
         wer: akteurAnzeige || null, bemerkung, baustelle: g.baustelle,
         // §5.2 : sans la DATE la commande ne sait pas si le mois est clos,
