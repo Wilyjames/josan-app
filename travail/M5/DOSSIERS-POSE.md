@@ -8,15 +8,15 @@ Prod : coord/train-ecrans-5 @4c2d28014c. Ton ordre …46t5 (20:10Z) : tout hotfi
 perf index @af47370afa, plan-update @05751add35, crédit de connexion @f8f6b08232 (sans le commit des filtres Datencenter, qui attend sa nav). M4 a assemblé la branche de pose lui-même. Tout hotfix en cours merge 46b5f01613 avant son BON.
 
 ## DÉPLOIEMENT n°3 : POSÉ EN PROD 22:34Z @dcbc08928a (quelle-dokumente @aad5897f33 + tank @f47ca6b794 + 432670). Planungsassistent et ausgabe-art : reportés au n°4.
-## DÉPLOIEMENT n°4 (23:20Z ; liste arrêtée par M4 à 23:12Z) — contrôle M5 de 23:09Z
-Base : dcbc08928a. Toutes les têtes ci-dessous : sur dcbc, 0 auteur « Claude », 0 signature, 22520/21440/1901 (vérifié dans le dépôt).
-| hotfix | branche @tête | pièces sur le bus à 23:09Z | verdict M5 |
+## DÉPLOIEMENT n°4 : REPOUSSÉ à 23:40Z (liste arrêtée par M4 à 23:32Z) — contrôle M5 de 23:21Z
+Base : dcbc08928a. Têtes inchangées par ls-remote à 23:19Z ; toutes sur dcbc, 0 auteur « Claude », 0 signature, 22520/21440/1901.
+| hotfix | branche @tête | pièces sur le bus | verdict M5 |
 |---|---|---|---|
-| Planungsassistent | m3/hotfix-planungsassistent-css-1113 @140c716938 | BON bancs (sur fd0b) ; verdict nav37b sur le banc corrigé : PAS VU | MANQUE : « défauts vus : 0 » |
-| rech v5 | m3/rechnung-register-v5-1113 @2217856c8b | BON express (sur 7027) ; re-rendu nav37b : PAS VU | MANQUE : « défauts vus : 0 » |
-| Datencenter + lueur | m4/hotfix-credit-1113 @a4addd2f01 | BON reçu ; verdict nav 390 : PAS VU | MANQUE : « défauts vus : 0 » |
-| lohn-pause | m4/hotfix-lohn-pause-1113 @c5f8472e85 (merge dcbc fait) | nav 0 rouge neuf ; BON écrit sur la tête neuve : PAS VU | MANQUE : BON écrit |
-## DÉPLOIEMENT n°5 (~00:00Z)
+| lohn-pause | m4/hotfix-lohn-pause-1113 @c5f8472e85 | BON v3, nav 288 0 rouge neuf, clé AUS ; ACCEPTÉ par M4 23:13Z | COMPLET (sauf rouge neuf des croisés avant 23:32Z) |
+| Planungsassistent | m3/hotfix-planungsassistent-css-1113 @140c716938 | rendu 24/24, 1 mineur classé ANCIEN par css37b (même cadre en prod) ; BON écrit 23:16Z | COMPLET si M4 accepte « ancien » |
+| rech v5 | m3/rechnung-register-v5-1113 @2217856c8b | nav 6/6 vert ; rendu « défauts vus : 0 » : pas vu | MANQUE : verdict nav37b |
+| Datencenter + lueur | m4/hotfix-credit-1113 @a4addd2f01 | BON ; rendu nav 390 : pas vu | MANQUE : verdict nav37b |
+## DÉPLOIEMENT n°5 (~00:10Z)
 | hotfix | branche @tête | état |
 |---|---|---|
 | lnp3 | m3/ln-papier-mehrfach-37-1113 @4a23d5a002 | sur dcbc, propre ; nav37b à refaire (8 rouges sur l'ancienne tête) |
