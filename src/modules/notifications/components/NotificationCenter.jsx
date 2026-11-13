@@ -8,7 +8,7 @@
 //  pré-positionné (nav). L'accusé kritisch reste garanti (§5).
 // ============================================================
 import { useState, useContext } from "react";
-import { tt } from "../../../i18n.js";
+import "./glockeCibles.css"; import { tt } from "../../../i18n.js";   // W10-glocke (M3, 12.11) : la feuille des cibles s'importe SUR CETTE LIGNE — plusieurs bancs citent NotificationCenter.jsx par numero de ligne (254, 291, 384)
 import { istMaMeldung } from "../maMeldung.js";
 import { anrufZiel } from "../anrufMa.js"; import { AnrufStammdaten } from "../anrufKontext.js";   // 06.11.2026 · anrufen-glocke (B)
 import { frage } from "../../../lib/frage.js";
