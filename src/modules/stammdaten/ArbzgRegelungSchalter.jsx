@@ -65,12 +65,12 @@ export default function ArbzgRegelungSchalter({ lesen = standardLesen, setzen = 
   };
   const gelesen = an != null;
   return (
-    <div className="arbzg-regelung" data-anker="stammdaten.arbzg_regelung.schalter">
+    <div data-anker="stammdaten.arbzg_regelung.schalter">
       <div className="rowbtns" role="group" aria-label={tt(ARBZG_REGELUNG_TEXT.titel)}>
         <button type="button" className={an === true ? "btn-prim" : "btn-ghost"} aria-pressed={an === true}
-          disabled={!gelesen || busy} onClick={() => schalten(true)} data-testid="arbzg-regelung-an">{tt("An")}</button>
+          disabled={!gelesen || busy} title={!gelesen || busy ? tt(busy ? "Wird gespeichert …" : ARBZG_REGELUNG_TEXT.laedt) : ""} onClick={() => schalten(true)} data-testid="arbzg-regelung-an">{tt("An")}</button>
         <button type="button" className={an === false ? "btn-prim" : "btn-ghost"} aria-pressed={an === false}
-          disabled={!gelesen || busy} onClick={() => schalten(false)} data-testid="arbzg-regelung-aus">{tt("Aus")}</button>
+          disabled={!gelesen || busy} title={!gelesen || busy ? tt(busy ? "Wird gespeichert …" : ARBZG_REGELUNG_TEXT.laedt) : ""} onClick={() => schalten(false)} data-testid="arbzg-regelung-aus">{tt("Aus")}</button>
       </div>
       <p className="hint" data-testid="arbzg-regelung-stand">
         {gelesen
