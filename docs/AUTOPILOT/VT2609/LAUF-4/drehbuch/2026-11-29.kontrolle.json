@@ -18057,7 +18057,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnklaerung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/klaerung.js:509"
+      "clefQuelle": "src/modules/lohn/klaerung.js:510"
      },
      {
       "was": "état final",
@@ -18094,7 +18094,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnklaerung",
-      "clefQuelle": "src/modules/lohn/klaerung.js:509"
+      "clefQuelle": "src/modules/lohn/klaerung.js:510"
      },
      "endzustand": "les deux cas sont là, numérotés K-2026-11-001 et K-2026-11-002 : la porte relit la liste fraîche et calcule le numéro suivant sur elle, rien de perdu"
     }
@@ -18398,7 +18398,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnklaerung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/klaerung.js:581"
+      "clefQuelle": "src/modules/lohn/klaerung.js:583"
      },
      {
       "was": "état final",
@@ -18437,7 +18437,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnklaerung",
-      "clefQuelle": "src/modules/lohn/klaerung.js:581"
+      "clefQuelle": "src/modules/lohn/klaerung.js:583"
      },
      "endzustand": "le cas porte la réponse du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit le statut déjà « Antwort erhalten »"
     }
@@ -18738,7 +18738,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnklaerung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/klaerung.js:545"
+      "clefQuelle": "src/modules/lohn/klaerung.js:546"
      },
      {
       "was": "état final",
@@ -18775,7 +18775,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnklaerung",
-      "clefQuelle": "src/modules/lohn/klaerung.js:545"
+      "clefQuelle": "src/modules/lohn/klaerung.js:546"
      },
      "endzustand": "le cas porte la question du second onglet (frage et frageTs remplacés) au statut « Frage gesendet » ; deux lignes lohnklaerung_gefragt et deux cloches restent, rien de plus perdu que l'ancienne formulation"
     }
@@ -19078,7 +19078,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnklaerung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/klaerung.js:632"
+      "clefQuelle": "src/modules/lohn/klaerung.js:634"
      },
      {
       "was": "état final",
@@ -19117,7 +19117,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnklaerung",
-      "clefQuelle": "src/modules/lohn/klaerung.js:632"
+      "clefQuelle": "src/modules/lohn/klaerung.js:634"
      },
      "endzustand": "le cas est libéré une seule fois ; la seconde écriture, rejouée sur l'état frais après la collision, voit le statut déjà « für Lohn freigegeben »"
     }
@@ -19412,7 +19412,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnklaerung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/klaerung.js:616"
+      "clefQuelle": "src/modules/lohn/klaerung.js:618"
      },
      {
       "was": "état final",
@@ -19449,7 +19449,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnklaerung",
-      "clefQuelle": "src/modules/lohn/klaerung.js:616"
+      "clefQuelle": "src/modules/lohn/klaerung.js:618"
      },
      "endzustand": "le cas porte la décision du second onglet au statut « geklärt » ; deux lignes lohnklaerung_geklaert (la seconde de « geklärt » à « geklärt »)"
     }
@@ -35197,7 +35197,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnklaerung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/klaerung.js:717"
+      "clefQuelle": "src/modules/lohn/klaerung.js:719"
      },
      {
       "was": "état final",
@@ -35236,7 +35236,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnklaerung",
-      "clefQuelle": "src/modules/lohn/klaerung.js:717"
+      "clefQuelle": "src/modules/lohn/klaerung.js:719"
      },
      "endzustand": "le cas est écarté une seule fois, avec le motif du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit le cas déjà écarté"
     }
@@ -35628,7 +35628,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnklaerung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/klaerung.js:660"
+      "clefQuelle": "src/modules/lohn/klaerung.js:662"
      },
      {
       "was": "état final",
@@ -35667,7 +35667,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnklaerung",
-      "clefQuelle": "src/modules/lohn/klaerung.js:660"
+      "clefQuelle": "src/modules/lohn/klaerung.js:662"
      },
      "endzustand": "le cas est repris une seule fois, avec le motif du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit le cas déjà « geklärt »"
     }
@@ -39099,7 +39099,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnklaerung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/klaerung.js:755"
+      "clefQuelle": "src/modules/lohn/klaerung.js:757"
      },
      {
       "was": "état final",
@@ -39138,7 +39138,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnklaerung",
-      "clefQuelle": "src/modules/lohn/klaerung.js:755"
+      "clefQuelle": "src/modules/lohn/klaerung.js:757"
      },
      "endzustand": "le cas est repris une seule fois, avec le motif du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit le cas déjà ouvert"
     }
