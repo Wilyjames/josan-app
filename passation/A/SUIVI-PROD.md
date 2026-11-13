@@ -53,3 +53,4 @@ Base : a/train37-1113 (WAGONS.md 07:58Z : 40+ montés). GEL 08:45Z. Prod actuell
 - 13.11 16:35Z : TRAIN 37 EN PROD @3bba51ba4b — index-DlNG-Nnx.js — FILE-37 v11 24/24 — err24 propre. Prochain : allumage après err24 16:50Z.
 
 - 13.11 18:29Z : HOTFIX Quelle fehlt Dokumente EN PROD @51b741141d (index-yagW60C1.js).
+- 13.11 20:08Z M4 : DÉPLOIEMENT GROUPÉ EN PROD @4c2d28014c = coord/train-ecrans-5 (index-CT8M7O1T.js, 140 assets) : hotfix CSS Leistungsnachweise + Lage + onglets Postfach @46aa3b5aad, Sakra-Kanal dans le Team bureau @8fb128851d, ArbZG GF + PAUSE client @e4e41f4698 (432660 posée 20:06Z). Staging 20:07Z (err24 1 h : 0), prod 20:07Z, 3 URL sur le nouvel index, anon 401, 0 signature.
