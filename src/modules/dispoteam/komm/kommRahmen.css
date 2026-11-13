@@ -1916,3 +1916,23 @@ html:not([data-theme=dark]) #komm-maquette#komm-maquette#komm-maquette.teamapp #
 
 /* ⑧ · « Gerade niemand online » (l. 935) : 55 % de la nuit ne tenait que 3,59:1 sur le fond de la tête de liste. */
 html:not([data-theme=dark]) #komm-maquette#komm-maquette#komm-maquette.teamapp .km-online-t span{color:color-mix(in srgb,var(--tm-nacht) 65%,transparent)}
+/* HOTFIX 13.11 · Sakra-Kanal dans le Team bureau : le sous-écran du Team MA (classes mx-, portées par .maapp) monté dans le cadre km-.
+   Le conteneur .maapp donne au fil sa palette MA ; ici on lui retire ce qui sert à l'app MA entière (largeur 520, hauteur d'écran, fond). */
+#komm-maquette.teamapp .km-postfach-voll>.km-sakra-ma.maapp{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;height:auto;max-width:none;width:100%;margin:0;background:var(--grund)}
+#komm-maquette.teamapp .km-postfach-voll>.km-sakra-ma.maapp>.mx-chat{flex:1 1 auto;min-height:0;height:auto}
+#komm-maquette.teamapp .km-postfach-voll>.km-sakra-ma.maapp>.mx-team.mx-team-sakra{position:static;inset:auto;z-index:auto;padding-top:0;padding-bottom:0}
+/* … et ce que team-b2.css dit du fil Sakra (cette feuille-là vient avec l'écran MA, pas avec Team) : lieu, motif, teintes, bulles,
+   cibles 44, fond du fil, saisie, mots longs. Même jetons MA, portés par le conteneur .maapp. */
+#komm-maquette.teamapp .km-sakra-ma .mx-team .mx-b2-ort{display:flex;align-items:center;gap:var(--sp-1);color:var(--tx-muted);font-size:var(--fs-sm)}
+#komm-maquette.teamapp .km-sakra-ma .mx-team .mx-b2-ort svg{width:var(--sp-4);height:var(--sp-4)}
+#komm-maquette.teamapp .km-sakra-ma .mx-team .mx-b2-grund{font-size:var(--fs-sm);color:var(--tx-muted);text-align:center}
+#komm-maquette.teamapp .km-sakra-ma .mx-team .mx-b2-c-lila{--c:var(--lila)}
+#komm-maquette.teamapp .km-sakra-ma .mx-team-sakra .mx-bm{max-width:min(86%,var(--mx-team-liste-b,560px))}
+#komm-maquette.teamapp .km-sakra-ma .mx-team-sakra .mx-ib0{width:var(--tap);height:var(--tap)}
+#komm-maquette.teamapp .km-sakra-ma .mx-team-sakra .mx-msgs{flex:1 1 auto;min-height:0;overflow:auto;background:color-mix(in srgb,var(--tinte) 4%,var(--flaeche))}
+#komm-maquette.teamapp .km-sakra-ma .mx-team-sakra .mx-comp{flex:none}
+#komm-maquette.teamapp .km-sakra-ma .mx-team .mx-comp input{height:var(--mx-ziel)}
+#komm-maquette.teamapp .km-sakra-ma .mx-team-sakra .mx-txt{overflow-wrap:anywhere}
+@media (min-width:64em){#komm-maquette.teamapp .km-sakra-ma .mx-team-sakra .mx-msgs{padding-inline:max(var(--sp-3),calc((100% - var(--mx-team-liste-b,560px)*1.5)/2))}}
+/* nav37b (sombre 1440) : le texte du bandeau « Angeheftet » sur la nuit — l'encre « sur nuit » de la palette, comme la bulle « me ». */
+#komm-maquette.teamapp .km-sakra-ma .mx-team-sakra .mx-cbar{color:var(--mx-auf-nacht)}

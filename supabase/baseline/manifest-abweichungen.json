@@ -1129,6 +1129,9 @@
       "koerper:arbzg_ausnahmen_tage_bs(p_von date, p_bis date)",
       "spalte:arbzg_ausnahmen.baustelle"
     ],
+    "20261113432660": [
+      "koerper:arbzg_tag_befund(p_ma uuid, p_datum date)"
+    ],
     "20261113432750": [
       "constraint:app_state_datei_waise.app_state_datei_waise_autor_quelle_check",
       "constraint:app_state_datei_waise.app_state_datei_waise_pkey",
