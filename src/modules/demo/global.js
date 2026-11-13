@@ -462,7 +462,7 @@ export const KOMPLETT_LEEREN = [
   "state:unterkunft_zuordnungen", "state:unterkunft_vertraege",
   "state:unterkunft_zahlungen",                  // `unterkunft_regeln` RESTE
   "state:fahrgemeinschaft_vorschlaege", "state:fahrgemeinschaften",
-  "state:fahrgemeinschaft_probleme", "state:unterkunft_probleme",   // `fahrgemeinschaft_regeln` RESTE · r7xm 12.11.2026 : + les cas signalés des logements (T03), sur la ligne de leur sœur
+  "state:fahrgemeinschaft_probleme",             // `fahrgemeinschaft_regeln` RESTE
   "state:statistik_entscheidungen",              // `statistik_wirtschaftregeln` RESTE
   "state:fileindex",                             // les blobs file: partent avec (§2bis)
 ];
