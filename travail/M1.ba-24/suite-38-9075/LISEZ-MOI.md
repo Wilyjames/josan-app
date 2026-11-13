@@ -8,8 +8,8 @@ RENDU à M1.ba-24 : prévus/joués par nom, chaque rouge rejoué SEUL, colonne �
 
 | part | qui | n | md5 |
 |---|---|---|---|
-| gp-00 | M1.ba-24 (lancée) | 1052 | 0b9490d2 |
-| gp-01 | M1.ba-24 | 978 | 83e14965 |
+| gp-00 | M1.ba-24 FAIT (RESULTAT-gp00-gp01.md) | 1052 | 0b9490d2 |
+| gp-01 | M1.ba-24 FAIT | 978 | 83e14965 |
 | gp-02 | renfort (M4) | 923 | 288278e7 |
 | gp-03 | renfort (M4) | 995 | 19cde84f |
 | gp-04 | renfort (M4) | 888 | 1f2de65d |
