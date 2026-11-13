@@ -52,6 +52,13 @@ create index if not exists pruefer_zugang_bezug_idx on public.pruefer_zugang (be
 comment on table public.pruefer_zugang is
   'T38 R16 (12.11.2026) : Prüfer-Zugang, nur anhängen (erteilt / widerruf), höchstens 30 Tage ; Schreiben nur über pruefer_zugang_erteilen / _widerrufen.';
 
+-- Klasse in DERSELBEN Migration wie die Tabelle (Regel des Inhabers ; Wache feld-merge-klassen-104000 ; A.mig 13.11 …37w5) :
+-- system = weder gesichert noch wiederhergestellt (T38/R16 (a), Entscheid M1 13.11 05:05Z). 20261113432340 setzt dieselbe Zeile.
+insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung) values
+  ('pruefer_zugang', 'system', 'T38 R16 (12.11.2026) : Prüfer-Zugänge, nur anhängen. Klasse system (T38/R16 (a), 13.11.2026) : nicht gesichert, nicht wiederhergestellt — die Zugänge überleben eine Wiederherstellung.', null, 1)
+on conflict (tabelle) do update set klasse = excluded.klasse, begruendung = excluded.begruendung,
+  quelle_key = excluded.quelle_key, ordnung = excluded.ordnung, geaendert_am = now();
+
 alter table public.pruefer_zugang enable row level security;
 drop policy if exists pruefer_zugang_lesen on public.pruefer_zugang;
 create policy pruefer_zugang_lesen on public.pruefer_zugang

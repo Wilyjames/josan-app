@@ -49,6 +49,13 @@ create index if not exists audit_kette_event_idx on public.audit_kette (event_id
 comment on table public.audit_kette is
   'T38 R10 (12.11.2026) : Hash-Kette über public.event_log, nur anhängen (DB-Verpflichtungserklärung M3). Schreiben nur durch trg_98_audit_kette ; prüfen : audit_kette_pruefen().';
 
+-- Klasse in DERSELBEN Migration wie die Tabelle (Regel des Inhabers ; Wache feld-merge-klassen-104000 ; A.mig 13.11 …37w5) :
+-- system = weder gesichert noch wiederhergestellt (T38/R16 (a), Entscheid M1 13.11 05:05Z). 20261113432340 setzt dieselbe Zeile.
+insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung) values
+  ('audit_kette', 'system', 'T38 R10 (12.11.2026) : Hash-Kette über event_log, nur anhängen. Technisches Journal ; eine Wiederherstellung schreibt ein Glied « reprise » (T38/R16 (a), 13.11.2026).', null, 1)
+on conflict (tabelle) do update set klasse = excluded.klasse, begruendung = excluded.begruendung,
+  quelle_key = excluded.quelle_key, ordnung = excluded.ordnung, geaendert_am = now();
+
 alter table public.audit_kette enable row level security;
 drop policy if exists audit_kette_lesen on public.audit_kette;
 create policy audit_kette_lesen on public.audit_kette
