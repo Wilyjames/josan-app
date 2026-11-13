@@ -18,7 +18,7 @@
 // ============================================================
 import { useCallback, useEffect, useState } from "react";
 import { DROLE_LABEL } from "../../lib/roles.js";
-import JosanWahl from "../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../gemeinsam/JosanWahl.jsx"; import DatumFeld from "../../components/DatumFeld.jsx";   // agenten-datumfeld ③ : aucun input de date nu
 import { rollenMitRecht, JE_KONTO_GEBBAR, jeKontoGeben, jeKontoBeenden, jeKontoLesen } from "../../lib/rechte.js";
 import { rechteKatalog } from "../../lib/rechteKatalog.js";
 
@@ -109,7 +109,7 @@ export default function RechteJeKonto({ supabase, toast = () => {}, tt = (s) => 
                   <b>{tt(label(recht))}</b>{" — "}{vomProfil ? tt("vom Profil") : tt("nur für diese Person")}</span></label>
               {!vomProfil && !aktiv(z) && <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                 <label className="lbl" style={{ margin: 0 }}>{tt("Bis (freiwillig)")}{" "}
-                  <input className="inp" type="date" data-anker={"je-konto.bis." + recht} value={bis[recht] || ""}
+                  <DatumFeld className="inp" data-anker={"je-konto.bis." + recht} value={bis[recht] || ""}
                     onChange={(ev) => setBis((m) => ({ ...m, [recht]: ev.target.value }))} /></label>
                 <input className="inp" type="text" data-anker={"je-konto.grund." + recht} maxLength={GRUND_MAX} placeholder={tt("Grund (kurz)")}
                   value={grund[recht] || ""} onChange={(ev) => setGrund((m) => ({ ...m, [recht]: ev.target.value }))} style={{ flex: "1 1 160px", minWidth: 0 }} />
