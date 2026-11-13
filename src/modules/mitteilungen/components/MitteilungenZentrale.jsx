@@ -26,7 +26,7 @@ import { tt } from "../../../i18n.js";
 import { queryClient } from "../../../data/queryClient.js";
 import ModulKopf from "../../gemeinsam/ModulKopf.jsx";
 import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx";
-import { chatRepository } from "../../chat/repository.js";
+import { chatRepository } from "../../chat/repository.js"; import { archivToast } from "../archivWort.js";   // A2-partiels-36
 import { maFadenSichtbar } from "../../chat/logic.js"; import { tlOhneDispoFadenAn } from "../../chat/schalter.js";   // BA09-F2 (203)
 import { DispoFaden } from "../../chat/components/DispoChatFaeden.jsx";
 import {
@@ -159,9 +159,9 @@ export default function MitteilungenZentrale({ data = null, drole = null, ansich
       if (archiviert.current) return;
       archiviert.current = true; setBusy(true);
       try {
-        await chatRepository.archivieren(z.faden.konvId, { akteur: michName, drole });
+        const r = await chatRepository.archivieren(z.faden.konvId, { akteur: michName, drole });
         auffrischen();
-        if (toast) toast(tt("Unterhaltung archiviert"));
+        if (toast) { const w = archivToast(r); toast(tt(w.text), w.art); }   // A2-partiels-36 : le toast suit la réponse de la porte
       } catch (e) { console.warn("[mitteilungen] archivieren", e); if (toast) toast(tt("Archivieren fehlgeschlagen"), "err"); }
       finally { archiviert.current = false; setBusy(false); }
       return;
