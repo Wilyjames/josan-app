@@ -7,7 +7,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../i18n.js";
-import { fgOffen, verfuegbarkeitOffen } from "./logic.js";
+import { fgOffen, verfuegbarkeitOffen } from "./logic.js"; import { ohneAbgefahrene } from "./fgAbgefahren.js";   // AUDIT2-1113 FG du jour partie
 import { useKraftstoff } from "../kraftstoff/hooks.js";
 import { tankUebersicht, anfrageTitel } from "../kraftstoff/tankHeld.js";
 import { fahrgemeinschaftenRepository } from "../fahrgemeinschaft/repository.js";
@@ -143,7 +143,7 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen =
     if (tu) L.push({ ...tu, tuer: onTeamGruppe ? () => onTeamGruppe(tu.gruppeId) : (onTab ? () => onTab("chat") : null) });
     else if (aushaengeOffen > 0) L.push({ id: "unterweisung", g: 1, ic: "brett", ton: "info", verb: "Unterweisung lesen und bestätigen", zahl: aushaengeOffen > 1 ? aushaengeOffen : null,
       sub: tt("Schwarzes Brett"), due: "offen", tuer: zumBrett });
-    const fg = fgOffen(fgQ.data, { maId: (me && me.id) || "", name, heuteIso: isoDay(zeit) });
+    const fg = ohneAbgefahrene(fgOffen(fgQ.data, { maId: (me && me.id) || "", name, heuteIso: isoDay(zeit) }), zeit);   // AUDIT2-1113 : sous l'interrupteur heute:fg_abgefahren_weg, la voiture du jour partie n'est plus « Ich komme? »
     // « Di., 10.11. · MA-14 fährt · Abfahrt 06:15 » : le jour court, qui conduit, le départ (fixé, sinon recommandé —
     // comme FgVorschlaege qui préremplit abfahrtZeit par abfahrtEmpfohlen ; FIX-HEUTE A 18:02Z).
     if (fg.length) L.push({ id: "fg", g: 1, ic: "auto", ton: "gelb", verb: "Fahrgemeinschaft: Ich komme?", zahl: fg.length > 1 ? fg.length : null,
