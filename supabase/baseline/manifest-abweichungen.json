@@ -1283,6 +1283,10 @@
       "tabelle:app_state_ma_zellen_stand",
       "trigger:app_state.trg_98_ma_zellen",
       "trigger:app_state.trg_98_ma_zellen_weg"
+    ],
+    "20261113432950": [
+      "funktion:wa_ohne_umbenennen_karte(p_karte jsonb, p_a text, p_neu text, p_id text)",
+      "koerper:wa_ohne_umbenennen_karte(p_karte jsonb, p_a text, p_neu text, p_id text)"
     ]
   },
   "jamais": {
