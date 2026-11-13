@@ -7,6 +7,20 @@ Prod : coord/train-ecrans-5 @4c2d28014c. Ton ordre …46t5 (20:10Z) : tout hotfi
 ## POSÉ À 21:03Z (registre M4) : prod = coord/train-ecrans-5 @46b5f01613
 perf index @af47370afa, plan-update @05751add35, crédit de connexion @f8f6b08232 (sans le commit des filtres Datencenter, qui attend sa nav). M4 a assemblé la branche de pose lui-même. Tout hotfix en cours merge 46b5f01613 avant son BON.
 
+## DÉPLOIEMENT n°3 DÉCALÉ À 22:40Z (M4 22:01Z) : y entre ce qui est COMPLET à 22:30Z
+| hotfix | tête | état à 22:12Z |
+|---|---|---|
+| quelle-dokumente | @aad5897f33 | ACQUIS (réserve PNG acceptée par M4) |
+| tank + 432670 | @f47ca6b794 | ACQUIS (M4 : f47c = 4ce8 + merge de la prod ; rendu 9/9 et nav 286/286 valent) |
+| rech v5 | NOUVELLE TÊTE @7027829e53 (correctif 390 sous EIN) | manque : re-rendu nav37b sur 7027 + BON du porteur (~22:20Z) ; sur 3a77 : 2 défauts à 390 |
+| Planungsassistent | UNE tête @fd0bbe73bb (hotfix 1 + 2) | manque : un rendu « défauts vus » sur fd0b + BON |
+| crédit + filtres Datencenter | @22c846b7ca | manque : BON + nav Datencenter |
+| lohn-pause | @e66860e308 | manque : nav 288 |
+| lnp3 | UNE tête à fixer | manque : tête, BON, nav |
+| arbzg-schalter + 432680 | @b0f8a962ce | manque : re-rendu défauts 0 + BON |
+| ausgabe-art | candidat @7556cb1caf | manque : BON ; nav ~22:20Z |
+M5 refait le contrôle à 22:27Z (têtes par ls-remote, 46b5, signatures, AUTEUR « Claude » = 0 sur 46b5..tête).
+
 ## CONTRÔLE FINAL de 22:00Z pour le déploiement n°3 (têtes : ls-remote 21:59Z, inchangées depuis 21:47Z ; toutes sur 46b5, 0 signature)
 | hotfix | TÊTE EXACTE | verdict M5 à 22:00Z |
 |---|---|---|
