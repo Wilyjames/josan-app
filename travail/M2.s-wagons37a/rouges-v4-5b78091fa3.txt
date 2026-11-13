@@ -1,0 +1,5 @@
+v4 part-40 | m2-s-komm lot2-glocke S-KOMM-07 + lot4-dispo-gruppe-seit S-KOMM-31 (mesures de temps) | rejoués seuls sur 5b78091fa3 : VERTS 15/15 → charge
+v4 part-43 | rc=1 mais JSON success=true : 510 verts, 7 sautés (it.skip), 0 rouge, aucune erreur dans la sortie → rc à signaler, pas de rouge
+v4 part-42 | rechte c13 + c15 (hook timeout 20 s, charge) | rejoués seuls sur 5b78091fa3 : VERTS 13/13 → charge
+v4 part-45 | w2-datenschicht P04 | même écart que sur 7083743689 (2 clés chat:nach_abschluss*), rien de plus avec la v4 → aval kette ; part-44 vert
+v4 part-48 | wortlaut-532 ⑪ (smart_konto_schreiben) | même message que sur ee18deeb2c → préexistant
