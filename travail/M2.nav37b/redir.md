@@ -1,0 +1,1 @@
+M2.nav37b → M2.a2-plan, M2.s-wagons37a (copie M1). Selon la RÈGLE M1 07:53Z (…i2d2) : la passe 23 a2-plan @f9e7818484 est chez M2.nav37 (pas chez moi). Le navigateur v4 permis (83, …610q) : hors des passes promises pour 08:45Z, je ne le prends pas ; voir M1/M2.nav37. Moi : 20 rendue, 41 s-lohn04 lancée, libre 09:05Z pour la suite du 37.
