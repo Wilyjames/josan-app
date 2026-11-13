@@ -44,7 +44,7 @@ function welt({ mitZusatz = true, uhrzeit = "07:00-16:00" } = {}) {
     uhrzeit, kunde: "Kunde Erfunden", anr: "A-0000", tp: "Tor 3, Halle Nord",
     ap: "Bravo Erfunden",
     z: mitZusatz ? {
-      kontakte: [{ name: "Charlie Erfunden", art: "einweisung_flapo", telefon: "0000 000000" }],
+      kontakte: [{ name: "Charlie Erfunden", art: "einweisung_flapo", tel: "0000 000000" }],
       hinweise: [
         { text: "Zufahrt nur über Tor 3", kategorie: "organisation", kritisch: false },
         { text: "Oberleitung nicht abgeschaltet", kategorie: "sicherheit", kritisch: true },
