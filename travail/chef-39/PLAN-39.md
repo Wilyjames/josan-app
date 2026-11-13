@@ -100,3 +100,5 @@ File du jeton App.jsx du 39 (mise à jour) : lot j → A2-ma-19 → css m2 → T
 - A2-ma-19 4 bis (s-noms37 …qatl) : 1518/1518, 0 rouge neuf ; nav 190 en attente.
 - D4 point 2 @029217a44e (…2kz5) : sonde corrigée dans 432930 (relecture A.mig) ; c-eventlog ⑤ : acte de registre AU GEL DU 39 par le chef (101→102, trg_12_fuelreq_rueckzahlung_genehmigt) ; 99→101 = rouge du 38 (ba-24 au gel).
 - verw-c @5963b21cbd (s-wagons37b …gdys) : part au 39 ; node 4209/4209 accepté ; nav 294 chez nav37b (RENDU à chef-39).
+- Décisions M4 20:45Z (relais M5 …a1ss) : (1) sans-npx @cbbd44f3b8 (nav 8/8) → 39 V1, merge par le chef ; (2) gf38 L6 (roles.js l.223, GfCockpit) → 39 ; (3) smart.auftragsbuch_server reste INTERDIT, ses 3 gestes de levée au 39 (M1.allumage) ; (4) lohn-pause (b) : correction d'écran + 4 épingles → 39 ; (5) gel du 38 avec sceaux-morts ② déclaré (10 → 12), rejeu des 2 cellules du 04.12 au 39 ; (6) a3-lib : PASSÉ direct à a3-sql ; (7) D3 : porte c15 e18_t1 (DECISIONS n°23) demandée à M4 par s-droits37 ; (8) L-D7 v2 : personne ne perd le Brutto libéré, pose avec le 39.
+- 20:49Z : chef-39 = CLONE sur le compte M5 (PASSÉ origine @95dd62a6b1).
