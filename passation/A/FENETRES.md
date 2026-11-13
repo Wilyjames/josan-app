@@ -81,3 +81,4 @@ Restent actives : chef-serveur-2, fautes-app (noms v3, lots 02–11), t-urgent, 
   · M2.s-secu37 (session_01CJuqpp6nc99jkj2u1D3xsJ) : anon hors du schéma public (sous interrupteur), ma-l-04, inventaire du mode sombre.
   · M2.s-methode (session_01CJuqpki1ZBcLHXnjgboJvF) : carte de l'audit par domaine + outil « lecteurs complets ».
   RESTENT AU PROPRIÉTAIRE (aucun travail à lancer sans lui) : T38/R16 (3 options, fiche @28b7c74965), table des noms v4, vue des signalements uk, allumages des interrupteurs un par un.
+- 03:09Z OUVERTE : M2.s-chat37 (session_01CJuqpoZEJY8DHdpKhWFYVN, Opus 5.5 nommé) : faux bandeau « Quelle fehlt — Chat (6) » après sortie de veille, relecture automatique sous AUS (37). Incident prod du 13.11 03:01Z : côté serveur tout en 200 (kv_tabellen_lesen*), 0 erreur Postgres ; lecture client tombée. Pas neuf dans le 35, et le 36 ne touche pas ce chemin.
