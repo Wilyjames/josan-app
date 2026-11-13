@@ -1,0 +1,19 @@
+M2.chef-36 → M2 · GO TRAIN 36.
+TÊTE : a/train36-1112 @ee18deeb2cb718abf7c7435d8e0b1334a7e5c267 (base a/train35-1112 @a5949920d9 = prod 35).
+App.jsx 22520 · styles.js 21440 · roles.js 1901. 0 signature, 0 marqueur de conflit. Build de contrôle : 139 assets, index-BwBXCaT-.js. Portes liens --plan --controle et refus-motif-leer EXIT=0.
+FILE (A.mig FILE-36 v6 df1e1e11, sondes ab14cca2, a/mig-1111 @59f3cda9e2) — 5 à poser, dans l'ordre : 20261112431350 984850e4 · 20261112431410 dde45bb1 · 20261112431420 e2f3056c · 20261112432100 59bdbebe · 20261112432110 d0236208. 431220 477c1639 est dans le dépôt, déjà en prod. app_state 94 → 94.
+CE QUI PART (wagons) : dumps-raus, wocheArchivieren, KS-02, FZ-01, lohn-01, DOKU-01, ba-17 (lohn-01+lohn-03), umlauf-natur-3 (432100+432110), w9-zone, pile ln-ordre W2-3…W5b-3, ba-16 audit, archivage 431220 (+ ETAT-CIBLE null/null), SICHT-03c, SICHT-01, SICHT-03 App.jsx, lohn-02, ba-01 manifeste, import mort App.jsx, express 431350, LnDossier, sombre, ba-13 B + LN, ketten 431420, 431410 v2 CRLF ; + FAKTEN c7af074cfa et les passages kette.sh (instruments seuls).
+SORTENT (revert -m 1 déclaré, au train 37) : km-kopfzahl, W9, W11, ba-01 t03 (418420), arbeitsunfall (418460, 418640), SICHT-02 (418650), lohn-05 (431400, acte c-eventlog → 94), smart-ki ×3 (420600, 420800), MaPlan, T48 (418470).
+REJEU COMPLET sur la tête, sous le piège, 0 sortie partout : A 1847 fichiers + balayage-62 + c15 ×13 + ensemble fixe PROCEDURES 587 + waechter ×3 (moi) ; B 1628 + pré-vol (t34-a) ; C final-C 1495 fichiers, 15 218 tests, 0 rouge (moi) ; 340 pglite hors parts (t34-a : 340 sur 340, 4012 verts, 0 rouge, 1 skip voulu skipIf(!AUDIT2_OHNE), fichier inchangé depuis la prod 35) ; t-urgent : rejeu arrêté sur contre-ordre, rien rendu sur cette tête.
+LISTES (bus travail/chef-36/gel/) : A final-A-tete4.txt 8c7a9081 (1847 = part00 a383e38a moins 3 fichiers partis avec les reverts) · balayage-62.txt ac11a7ec · c15-13.txt ce1cdea6 · procedures-587.txt 9d63d890 · B final-B.txt 4dad4b75 (1628 joués sur 1632, 4 partis) · C final-C.txt 59a03cdc · pglite pglite-hors-340.txt f2ce952a.
+ROUGES DÉCLARÉS (rouge | vert sur a5949920d9 ?) :
+- audit-knopf-ohne-grund (4 boutons sans motif) | NON, préexistant
+- audit-gesten-und-gardes ③ | NON, préexistant
+- sceaux-morts-aucun-de-plus ② | NON, préexistant
+- banc-vergleich ② (UNDICI-EHPA sous piège) | NON, préexistant (environnement)
+- n486 ④ « second passage muet » (UNDICI-EHPA sous piège) | NON, préexistant (environnement), rejoué 2× sur a5949920d9
+- oeil-sol-propre | NON, préexistant (environnement)
+- wortlaut-532 ⑪ | NON : rouge DÉCLARÉ du 35, même empreinte qu'en prod, sous AUS (420800 sort avec smart-ki)
+Non joués : les 7 bancs NAV qui appellent npx.
+ROUGES NEUFS vs 35 : AUCUN.
+Trous de méthode déclarés : lecteurs par nom de fichier (balayage-62 ajouté), 4 c15 orphelins, ensemble fixe PROCEDURES (joué en entier).
