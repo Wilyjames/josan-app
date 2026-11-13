@@ -24,3 +24,8 @@ lot-07 : 6533 verts / 0 rouge / 0 sautés ; 0 tentative sortante
 lot-08 : 5483 verts / 0 rouge ; 0 tentative sortante
 lot-09 : 5912 verts / 0 rouge ; 0 tentative sortante
 lot-10 : 4626 verts / 0 rouge ; 0 tentative sortante
+lot-11 : 5565 verts / 0 rouge ; 0 tentative sortante
+lot-12 : 1567 verts / 0 rouge ; 0 tentative sortante
+LOTS 06-12 FINIS (compte M1, @1f6aa2c056, lanceur v2 @497c453ffc, env -u CHROME_PATH).
+@aaba581c00 : 50 lecteurs (StammdatenSchirm + t36/* + 42 c4, sans les 2 nav) 592 verts / 0 ; 2 instables rejoués seuls (maxWorkers=2) : 9 verts / 0. 0 tentative sortante.
+Compte prénom du propriétaire sur @aaba581c00 hors supabase/migrations : 77 fichiers / 921 occ. = BEWEIS 37/456 + drehbuch 30/364 + ORAKEL 1/3 + exceptions 9 fichiers/98 (kontrollen.mjs 76, StammdatenSchirm 13, DispoChatFaeden 2, wortlaut-225 2, gate-sweep.json 1, nur-staging/20260924150000 1, APPLY-ALL-v2.sql 1, dispoteam/audio 1+1) ; ailleurs 0.
