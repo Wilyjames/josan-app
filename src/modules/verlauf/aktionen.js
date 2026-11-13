@@ -779,6 +779,11 @@ export const AKTION_LABEL = {
   planungs_fall_entschieden: "Planungsfall entschieden",
   problem_geklaert: "Problem geklärt",
   problem_gemeldet: "Problem gemeldet",
+  // 13.11.2026 · t03 v2 (K-1676 ②) — les deux pas du signalement d'Unterkunft
+  // (unterkunft/repository.js : prise en main, puis réponse). Libellé allemand
+  // ici ; les autres langues passent par tt(), comme toute la table.
+  problem_in_bearbeitung: "Problem in Bearbeitung",
+  problem_erledigt: "Problem erledigt",
   // 24.09.2026 — chaine push : les deux gestes voulus sur la carte du profil.
   push_geraet_ausgetragen: "Push auf diesem Gerät ausgeschaltet",
   push_geraet_eingetragen: "Push auf diesem Gerät eingeschaltet",
