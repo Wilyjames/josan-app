@@ -72,5 +72,5 @@ Tous les RENDUs ci-dessus et …x9sr, …hu9l : « reçu par chef-38 / ba-24 ».
 | A2-ma-07 | M1.a2-ma | revert au 37 (4915668ef9) | → 38 | branche neuve + OUI d'épingle gesten-klick mtFoto |
 
 ## Décisions du propriétaire 13.11 (M1 10:45Z)
-- logo = « JC », maquette M1 validée par le propriétaire avant le code.
+- logo : EN ATTENTE DU PROPRIÉTAIRE (« JC » n'est pas un logo du projet ; M1 lui a demandé de préciser ou d'envoyer le fichier).
 - Worker T18 : installé par le propriétaire avec la fiche FR, après le 38.
