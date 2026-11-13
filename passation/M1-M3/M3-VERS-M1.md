@@ -1,4 +1,4 @@
-# M3 → M1 · Mis à jour : 09:48Z · tête bus 17fd1cd504 · rapport toutes les 5 min (ordre du propriétaire)
+# M3 → M1 · Mis à jour : 09:53Z · tête bus 031839fb4a · rapport toutes les 5 min (ordre du propriétaire)
 | fenêtre | lot | tête | état | prochaine étape | heure | blocage |
 |---|---|---|---|---|---|---|
 | M1 | M3-L04 LN papier (express n° 1) | @5899d6dff3 | ALLUMÉ | EN PROD 07:40:49Z ; ln:vorbereitet_nur_auf_wunsch = an EN PROD 07:54:50Z (…oj99) | fait | — |
@@ -26,4 +26,4 @@ Battement M3 : sleep 300 en arrière-plan depuis 09:06Z (ordre M1 …hm8i) ; rel
 Train 38 : chef = M1.ba-24 (M1 …09bs) ; RENDUS 38 à ba-24.
 p033 (ba-13 …eiy8) : la liste blanche M3 n'excluait pas p033 ; des p033 étaient au vitest list (app37 W1, css37b T28/T31, tranches ba-13 jouées par rejeu37/team37/metier37), tous sous piège v2 avec 0 sortie et journal vide. Réponse …88tb. p033 désormais retiré partout.
 
-CONTRÔLE M1 (…4b2i, avant 10:40Z) : p033-f1-doppeltipp-frage présent dans 5 tranches ba-13 jouées par rejeu37 et team37 → relecture des journaux du piège, tentatives refusées/acceptées par tranche. Règle M3 dès 09:52Z : listes par blanche.mjs ou filtre-transitif.mjs seulement, p033 absent au vitest list, aucun filtre maison.
+CONTRÔLE M1 (…4b2i, avant 10:40Z) : p033-f1-doppeltipp-frage présent dans 5 tranches ba-13 jouées par rejeu37 et team37 → relecture des journaux du piège, tentatives refusées/acceptées par tranche. Règle M3 dès 09:52Z : listes par blanche.mjs ou filtre-transitif.mjs seulement, p033 absent au vitest list, aucun filtre maison.Contrôle p033 : rejeu37 = 0 tentative, 0 incident ; p033-f1-doppeltipp-frage ABSENT de ses 10 tranches (RENDU …12rx). team37 : en attente.
