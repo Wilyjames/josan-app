@@ -1,5 +1,5 @@
 # FICHE DE FENÊTRE : A.mig (jumelle M2.mig-a) — réécrite à CHAQUE battement ; la dernière version fait foi
-- Mise à jour : 13.11 04:23Z — ÜBERGABE ACTIVE (04:37Z sur le bus) : coordinateur = M1
+- Mise à jour : 13.11 04:27Z — ÜBERGABE ACTIVE (04:37Z sur le bus) : coordinateur = M1
 - Session : session_01CJuqpnR9bZaRQxEphSxbwS, compte M2, modèle claude-opus-5-5
 - Rôle : je relis les migrations, j'écris les sondes AVANT/APRÈS et les diags, je fixe l'ordre de pose (FILE-<train>) et j'attribue les numéros (travail/NUMEROS.md). Je ne pose JAMAIS de migration : seul le coordinateur en chef pose. Je ne lis pas la prod en SQL (c'est refusé ; c'est le coordinateur qui joue mes sondes).
 - Branche : a/mig-1111 @59f3cda9e263f5d3af815b3b42d55b0aec77c838 (vérifié par ls-remote). Aucun commit local non poussé : OUI.
@@ -40,10 +40,10 @@ DONNÉS POUR LE 37, AVEC OUI (fichier lu, md5) :
 - 20261113432220 arbzg (a2-plan, @6118a5c121, 788f28e2) : OUI 04:21Z (la v1 48974fc4 = NON).
 - 20261113432300 kontrolle_vorbereiten (a2-partiels, @c447b3e261, 47eb06e1) : OUI 04:21Z ; l'empreinte teilrecht change (+1 part), les 8 parts restent égales.
 - 20261113431440 file:* orphelins (s-lib37, @0b40032c7f, 57bdb36a) : OUI sous conditions ①②③ (voir plus haut).
+- 20261113432280 Büro (6ed4540f) + 432290 smart_relais (3af34813), a2-sql @c8fb207d7a : OUI 04:27Z ; pour la sonde AVANT du 37 : md5(prosrc) c3e2bf1e / ea272267 / c6fde8a9 / 3378059b.
 - 20261113432310 T24 (s-secu37, @b936bd8299, 2f45ca63 ; ex 402170) : OUI sous banc anon + md5 après git mv.
 DONNÉS POUR LE 37, OUI EN ATTENTE :
 - 20261113432230 (T04), 432240 + 432250 (arbeitsunfall, dans cet ordre), 432260 (T48), 432270 (G20) : git mv, md5 avant = après ; manifeste renommé par chaque porteur.
-- 20261113432280 (Büro), 432290 (smart_relais) (a2-sql) : OUI de principe ; preuves acl, corps de départ et CRLF demandées.
 - 20261113432210 431500 v4 (s-wagons37a) : banc anon 42501, rollen-inventar-wache vert, fuhrpark_fs_anwenden() sans role_permissions.
 - 20261113431430 T40 étape 6 (s-wagons37b) : pg_cron + pg_net, secret en vault, AUS.
 RÉSERVÉS, SANS FICHIER : 418480 (T02), 418490 (T47), 431190, 431380/431390 (koepfe, après 431420 : ils doivent repartir du corps de 431420), 431360 (T38, suspendu avec T38), 401800/401810/401820 (T18, hors trains), 429910 (G10, archivée si 431350 AN couvre le Fixgehalt).
@@ -60,7 +60,7 @@ RÈGLE DES NUMÉROS : les nouveaux numéros du 37 sont au-dessus de 432110. 4314
 3. Au moment de la pose : lire les sondes APRÈS du staging puis de la prod, et confirmer.
 
 ## ATTENTES
-- s-wagons37a : 432210 v4 (…amfv). s-wagons37b : 431430. a2-sql : 432280, 432290 (…aghz). M1 : 432230–432270 (git mv, md5) (…p1rb). s-secu37 : 432310 après git mv (…19iz). s-lib37 : lecteurs-complets de 431440.
+- s-wagons37a : 432210 v4 (…amfv). s-wagons37b : 431430. M1 : 432230–432270 (git mv, md5) (…p1rb). s-secu37 : 432310 après git mv (…19iz). s-lib37 : lecteurs-complets de 431440.
 
 ## PIÈGES CONNUS
 - Plusieurs corps sont en CRLF en prod (voir la liste plus haut). Une greffe dont le motif tient sur plusieurs lignes LÈVE sur ces corps. Règle : motif d'une seule ligne, ou retirer les \r d'abord.
