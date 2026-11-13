@@ -31,7 +31,7 @@ import { lnLohnWirkungText, ersterZuMonat, useGeschlosseneMonate } from "../lnMo
 // ci-dessous). Il ouvre desormais une vue.
 // 23.10.2026 · Wortlaut « oui tout ce qui est LN uniquement en pdf » — le depot
 // direct du LN-Manager rejoint les deux chemins du Sakra.
-import { PDF_ACCEPT } from "../../../lib/dokument/nurPdf.js";
+import { PDF_ACCEPT } from "../../../lib/dokument/nurPdf.js"; import { lnVorbereitetNurAufWunsch, lnPapierDarf, lnArtKarteAus, lnArtWirksam, LN_ART } from "../../../lib/lnPapier.js";
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { euroOderStrich } from "../../../lib/format.js";
@@ -46,7 +46,7 @@ import {
 // Cahier §3/§4 (Bloc 4.3) : le fil de clarification rattaché à la Schicht.
 import { klaerungRepository, klaerungenFuer, offeneKlaerungen, KLAERUNG_QK, anhangAusDatencenter } from "../klaerung.js";
 // 04.09.2026 — qui reprend une décision LN : la MÊME liste que la porte.
-import { lnEntscheider } from "../managementRepository.js";
+import { lnEntscheider, lnArtSetzen } from "../managementRepository.js";
 import { useLnManagement } from "../hooks.js";
 import RechnungAbgleich from "./RechnungAbgleich.jsx"; import ErloesSchirm from "./ErloesSchirm.jsx"; import NachtraegeAbrechenbar from "./NachtraegeAbrechenbar.jsx";   // audit 10.11 (ln M4)   // G1 · QCM A1 (K1-ERLOES) : Rechnungsausgang-Nr. → Schicht, Geldeingang → Baustelle
 import { verlaufVermerk } from "../rechnung.js";
@@ -184,7 +184,7 @@ export default function LnManagementView(props) {
   const boxMonatZu = useGeschlosseneMonate(boxen.flatMap(boxMonate));
   const boxZuGrund = (b) => lnLohnWirkungText(ersterZuMonat(boxMonate(b), boxMonatZu));
   // Identité du membre courant pour le Sakra-Kanal (rôle Dispo → écrit comme rôle).
-  const mich = { name: akteur, drole: drole || "lnb" };
+  const mich = { name: akteur, drole: drole || "lnb" };   const lnPapierAn = lnPapierDarf(drole || null); const [lnArtKarte, setLnArtKarte] = useState(null); useEffect(() => { if (!lnPapierAn) return; let weg = false; sGet("state:ln", {}).then((s) => { if (!weg) setLnArtKarte(lnArtKarteAus(s)); }).catch(() => {}); return () => { weg = true; }; }, [lnPapierAn, week && week.tag]);   // HOTFIX LN-PAPIER 12.11 (AN) : le choix du LN par Schicht (écran 07)
 
   // États d'interaction (panneaux inline)
   const [ablehnZiel, setAblehnZiel] = useState(null);   // key ciblée
@@ -692,7 +692,7 @@ export default function LnManagementView(props) {
               // question de la Schicht B — la photo du MAUVAIS Nachweis
               // comme pièce d'un écart.
               setKlaerZiel(klaerZiel === e.key ? null : e.key); setKlaerTxt(""); setKlaerDateien([]);
-            }}>❓ {tt("Einsatzleitung fragen")}</button>
+            }}>❓ {tt("Einsatzleitung fragen")}</button>{lnPapierAn && (() => { const art = lnArtWirksam({ karte: lnArtKarte, tag: week.tag, bi: e.bi, nachweis: ((week.blocks || [])[e.bi] || {}).nachweis }); return <span style={{ display: "inline-flex", gap: 6, alignItems: "center", flexWrap: "wrap" }} data-anker="ln.schicht.ln-art"><JosanWahl className="inp" aria-label={tt("LN für diese Schicht")} data-anker="ln.schicht.ln-art.wahl" value={art} onChange={async (ev) => { try { const r = await lnArtSetzen({ tag: week.tag, bi: e.bi, art: ev.target.value, akteur, rolle: drole || null }); setLnArtKarte(lnArtKarteAus(r.ln)); toast && toast(ev.target.value === LN_ART.PAPIER ? tt("LN: Papier — die App bereitet für diese Schicht keinen LN mehr vor") : tt("LN: Vorbereitet — die App bereitet den LN vor")); } catch (err) { toast && toast(tt(err.message), "err"); } }}><option value={LN_ART.VORBEREITET}>{tt("LN: Vorbereitet")}</option><option value={LN_ART.PAPIER}>{tt("LN: Papier")}</option></JosanWahl><button type="button" className="btn btn-sm" data-anker="ln.schicht.ln-hochladen" onClick={() => lnUploadStart({ bi: e.bi, d: e.d, key: e.key, title: e.title, zaehlendTage: [e.d], aktiveTage: [e.d], von: e.dd, bis: e.dd, tage: [{ anr: e.anr || "" }] })}>📎 {tt("LN hochladen")}</button></span>; })()}{/* HOTFIX LN-PAPIER 12.11 (AN, lnb/master/chefin) : choisir le LN de CE Schicht ; déposer le papier reçu (photo ou PDF) sur CE Schicht → « liegt vor » */}
         </div>
 
         {/* Panneau : reprendre l'acceptation — motif obligatoire, comme partout */}
@@ -1156,7 +1156,7 @@ export default function LnManagementView(props) {
       {ansicht.datei &&
         <DateiVorschau file={ansicht.datei} name={ansicht.datei.name} onClose={ansicht.schliessen} />}
       {/* Input caché — upload direct d'un LN par le LN-Manager (source c, §92) */}
-      <input ref={fileInput} type="file" accept={PDF_ACCEPT} style={{ display: "none" }} onChange={onFilePicked} />
+      <input ref={fileInput} type="file" accept={lnVorbereitetNurAufWunsch() ? "image/*,.heic,.heif," + PDF_ACCEPT : PDF_ACCEPT} style={{ display: "none" }} onChange={onFilePicked} />{/* HOTFIX LN-PAPIER 12.11 (AN) : la photo reçue par WhatsApp (galerie ou fichiers du téléphone), convertie en PDF à la source */}
 
       {/* n°110 : LE GROS WARNUNG — tant que le LN n'est pas bearbeitet,
           il crie ici, chez le Mitarbeiter (Sakra/BÜP) et chez le
