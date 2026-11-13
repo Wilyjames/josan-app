@@ -315,9 +315,9 @@ export function einheitZusatz(artikel) {
 //  passe l'unité de la fiche. `bewegung.js` en est l'autre : il lui passe
 //  celle de la ligne. Une seule phrase, un seul juge, deux lectures.
 // ------------------------------------------------------------
-export const STUECK_NICHT_GANZ = "Stückzahl muss eine ganze Zahl sein";
+export const STUECK_NICHT_GANZ = "Stückzahl muss eine ganze Zahl sein"; /* 37 (ba-21, tid4) : UN SEUL JUGE. Sous read_from["material:stueck_familien"] (stueckJuge.js l'enregistre), Paar et Set/Satz (P034-02) se comptent aussi entiers ici, aux cinq portes ; AUS = la prod d'aujourd'hui (Stück seul). Pur : sans enregistrement, AUS. */ let stueckFamilienLesen = () => false; export const stueckFamilienSchalterSetzen = (fn) => { stueckFamilienLesen = typeof fn === "function" ? fn : () => false; }; export const stueckFamilienAn = () => { try { return stueckFamilienLesen() === true; } catch { return false; } };
 export function stueckGanzFehlerEinheit(einheit, menge) {
   const m = Number(menge);
   if (!Number.isFinite(m) || m <= 0) return "";
-  return einheitFamilie(clean(einheit) || "Stück") === "stück" && !Number.isInteger(m) ? STUECK_NICHT_GANZ : "";
+  const fam = einheitFamilie(clean(einheit) || "Stück"); return (fam === "stück" || (stueckFamilienAn() && (fam === "paar" || fam === "set"))) && !Number.isInteger(m) ? STUECK_NICHT_GANZ : "";
 }
