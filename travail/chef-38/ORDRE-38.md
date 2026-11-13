@@ -336,15 +336,15 @@ Légende : [x] = prêt à monter (node + nav rendus, 0 rouge neuf) · [~] = en c
 
 | # | lot | porteur | tête (ls-remote 15:55Z) | à blanc sur 3bba | état | manque |
 |---|---|---|---|---|---|---|
-| 1 | T03 v2 (432590) | M1.ba-18 | m1/ba-18-t03-v2-1113 @71c384c88f | chaîne | [~] | suite entière 7270 (8 parts, renfort a3-sql + chef-serveur-2) ; nav 515 (nav37) ; jetons kvEigen.js ACCORDÉ (M4 …mw44), backup.js APRÈS gf38 ; banc-spielen 30→29 au gel (décision 15:22Z) |
+| 1 | T03 v2 (432590) | M1.ba-18 | m1/ba-18-t03-v2-1113 @71c384c88f | chaîne | [~] | suite entière 7270 (8 parts, renfort a3-sql + chef-serveur-2) ; nav 515 (nav37) ; jetons kvEigen.js ACCORDÉ (M4 …mw44), backup.js APRÈS gf38 ; OUI s-lib37 final (…xn5w) ; banc-spielen 30→29 au gel (décision 15:22Z) |
 | 2 | A2-ma-07 (mtFoto) | M1.a2-ma | m1/a2-ma-07-38-1113 @c17e36b6f5 | propre | [x] | — (node 1319, 2 rouges = 5e92 ; nav 3/3 …miav) |
-| 3 | a2-gestes : A2-gestes-03 gardé + 2 gestes 12-03 à id réels + rejeu 2 cases rueck ohne-m2 du 04.12 | M2.s-noms37 | (branche neuve m2/a2-gestes-38-1113, à créer) | — | [ ] | tâche …jfrs 15:50Z ; drehbuch/BEWEIS posés par moi au gel ; PAS de CONNUS |
+| 3 | a2-gestes : A2-gestes-03 (code + bancs unitaires + banc de mesure) | M2.s-noms37 | m2/a2-gestes-38-1113 @b13ac643dd (base 3bba) | — | [~] | DÉCISION (b) 16:05Z : pas de gestes monat-zu, pas de CONNUS, registre rueck comme au 37 (rejeu à id réels mesuré impossible …zhjf) ; 4 bis à rendre ; (a) instrument au 39 |
 | 4 | verw-c | M2.s-wagons37b | m2/verw-c-38-1113 @95fff9325c | CONFLIT repository.js | [~] | merge 3bba par le porteur + 4 bis + colonne 5e92 |
 | 5 | T40 v2 ét. 1-2 (+ decor-colonnes, km-kopfzahl v2) | M2.s-wagons37b | m2/s-wagons37b-1113 @ca94bc5303 | propre | [~] | 182 transitifs nav (nav37) à rendre |
 | 6 | W1 app37 (T36) | M3.app37 | m3/t36-w1-37-1113 @c591f91d18 | chaîne | [~] | 3 rouges réglés dans a0b8 → rejouer sur la tête 37 ; nav 265/269 |
 | 7 | b1 ⑥ 432580 | M1.ba-22 | m1/ba-22-b1-38-1113 @e41b712a2a | chaîne | [~] | RENDU 4 bis node 1865 (md5 87b9feee) + colonne 5e92 ; nav 270 FAIT (…a9qx) |
 | 8 | 420800 → 432560 ; 431380/431390 retirés | A.mig | (FILE-38) | — | [~] | FILE-38 d'A.mig avec l'ordre complet |
-| 9 | permis TL/EL v4 (432210 → 432600, après 432590) | M2.s-droits37 | m2/fuehrerschein-v4-38-1113 @8e52233705 | propre | [~] | git mv + merge + 4 bis + 265 nav (…9ino, accusé …kyxw) |
+| 9 | permis TL/EL v4 (432210 → 432600, après 432590) | M2.s-droits37 | m2/fuehrerschein-v4-38-1113 @8e52233705 | propre | [~] | OUI A.mig 432600 md5 31dbb23f (…lx0j) ; git mv + merge + 4 bis + 265 nav (…9ino, accusé …kyxw) |
 | 10 | wagon 36 « Gemeldet als » 390 px | M2.s-wagons37b | m2/s-wagons37b-gemeldet390-38-1113 @faf9dfb1ab | propre | [~] | 240 lecteurs nav (nav37) ; après sa prod : rallumer josan.arbzg_tor (M4) |
 | 11 | .jv-namen (wagon 34) | M1.ba-24 | m1/ba-24-jvnamen-38-1113 @979084b845 | propre | [x] | lecteurs 1913 (md5 eeee320c) à jouer AU MONTAGE |
 | 12 | nuit ArbZG a2-plan 09+37+14 | M2.a2-plan (archivée) → moi | @b471f973cb (RENDU …vxwh) | chaîne | [~] | App.jsx l.607 + l.8538 au tour de ba-24 (file jeton) ; jetons src/lib n°9/10 OUI |
@@ -358,7 +358,7 @@ Légende : [x] = prêt à monter (node + nav rendus, 0 rouge neuf) · [~] = en c
 | 20 | t06 (FAKTEN au gel) | M1.ba-24 (orphelin) | m1/ba-24-t06-38-1113 @4d015a515a (= 7f38 + merge 3bba, UNION audit-schirm-rendu sur la même ligne, 885 lignes) | réglé | [~] | 6 fichiers wagon + audit 389/389, 0 sortie ; 4 bis complet au montage ; FAKTEN + BEWEIS au gel |
 | 21 | T02 (432330 ; echtzeitKarte) | M1.ba-24 (orphelin) | m1/ba-24-t02-38-1113 @71fdc42308 (= 8b80 + merge 3bba, UNION manifest additive) | réglé | [~] | t02 + ba05 + audit 378/378, 0 sortie ; echtzeitKarte 208 = 37 ; 4 bis complet au montage ; liens ⑧ et carte au gel ; nav T02 |
 | 22 | a3-lib (07/09/13) | M1.a3-lib | m1/a3-lib-fix-1113 @d20c94e593 | chaîne | [~] | RENDU lecteurs ~5420 |
-| 23 | smart-ki | M1.a3-lib | m2/s-ki37-1113 @3af1091e43 | CONFLIT ANKER, rechte-saat.mjs, auftragsbuch-pglite, rechteKatalog.js (src/lib), auftragRepository.js | [~] | merge 3bba par le porteur + JETON src/lib rechteKatalog.js (s-lib37) ; 420800 retirée (M1 10:55Z) |
+| 23 | smart-ki | M2.a2-durch (M4, …v8kw) | m2/s-ki37-1113 @3af1091e43 | CONFLIT ANKER, rechte-saat.mjs, auftragsbuch-pglite, rechteKatalog.js (src/lib), auftragRepository.js | [~] | merge 3bba par le porteur + JETON src/lib rechteKatalog.js (s-lib37) ; 420800 retirée (M1 10:55Z) |
 | — | 030100 | — | — | — | DEHORS | décision (jamais en prod) |
 | — | koepfe P2 | — | — | — | DEHORS | ABANDONNÉ (propriétaire 10:45Z) |
 | — | T18 Worker | propriétaire | fiche @cfe7a65093 | — | DEHORS | installé par le propriétaire APRÈS le 38 |
