@@ -9,7 +9,7 @@ import { useBuero } from "./useBuero.js"; import { kopfDatum, kopfKuerzel, kopfG
 import { useMaterial } from "../material/hooks.js";
 import { kartenPuces } from "../material/maKartenPuces.js";
 import { meinMaterialOhneUnterwegs, meinVerlauf, matArtikelCode, matEinheitCode, matKategorieLabel, matQrKennung, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle } from "../material/logic.js";
-import { nichtGesendetIds, ohneUngesendete, mitGeparkten, ausstehendeRueckgaben } from "../material/rueckgabeTuer.js";
+import { nichtGesendetIds, ohneUngesendete, mitGeparkten, ausstehendeRueckgaben, NICHT_GESENDET_WORT } from "../material/rueckgabeTuer.js";
 import { ausstandEintrag } from "../../lib/storage.js";
 import { clean } from "../../lib/format.js";
 import { berlinZeit } from "../../lib/dates.js";
@@ -43,6 +43,9 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
   const wartend = () => { try { return ausstehendeRueckgaben().map((r) => r.id); } catch { return []; } };
   const rueckgaben = useMemo(() => mitGeparkten(mat.rueckgaben || [], geparkt), [mat.rueckgaben, geparkt]);
   const ungesendet = useMemo(() => new Set([...nichtGesendetIds(geparkt), ...wartend()]), [geparkt, mat.rueckgaben]); // eslint-disable-line react-hooks/exhaustive-deps
+  // AUDIT2-1113 A2-ma-02 : une Rückgabe qui n'est que sur ce téléphone (garée ou en file) ne se dit jamais « Rückgabe in Prüfung » dans
+  // « Mein Verlauf » — elle porte le mot de la porte (NICHT_GESENDET_WORT), comme le compteur « in Prüfung » qui l'exclut déjà.
+  const nieGesendet = (x) => !!x && x.typ === "pruefung" && ungesendet.has(String(x.id || "").replace(/^pruefung:/, ""));
   const mirZugeordnet = useMemo(() => {
     const id = clean(maId); const name = clean(maName).toLowerCase();
     return (zeileId, zeileName) => (!!id && clean(zeileId) === id) || (!!name && clean(zeileName).toLowerCase() === name);
@@ -345,8 +348,8 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                       {wochenZeit(x.ts) + " · " + (x.baustelle || "—") + (x.pruefer ? " · Prüfer: " + x.pruefer : "") + (x.pruefNotiz ? " · " + x.pruefNotiz : "")}
                     </small>
                   </span>
-                  <span className={"mx-mst " + (x.typ === "pruefung" ? (x.status === "akzeptiert" ? "g" : x.status === "abgelehnt" ? "r" : "o") : x.typ === "rueckgabe" ? (x.quelle === "teilannahme" ? "o" : "g") : x.annahme === "abgelehnt" ? "r" : "")}>
-                    {verlaufEtikett(x)}
+                  <span className={"mx-mst " + (nieGesendet(x) ? "r" : x.typ === "pruefung" ? (x.status === "akzeptiert" ? "g" : x.status === "abgelehnt" ? "r" : "o") : x.typ === "rueckgabe" ? (x.quelle === "teilannahme" ? "o" : "g") : x.annahme === "abgelehnt" ? "r" : "")}>
+                    {nieGesendet(x) ? NICHT_GESENDET_WORT : verlaufEtikett(x)}
                   </span>
                 </button>
             ); })}
