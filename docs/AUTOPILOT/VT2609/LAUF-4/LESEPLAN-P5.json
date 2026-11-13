@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-11-13T15:28:18.316Z",
+  "erzeugt": "2026-11-13T15:48:44.536Z",
   "regle": "Un écran P5 n'a pas d'adresse : le joueur arrive par sa vue hôte et ouvre son volet par ses ancres. L'ordre est celui du Drehbuch (uhr, puis nach) ; un passage réunit les lectures d'un même compte sur un même écran, et un geste qui écrit ferme tous les passages ouverts : ce qui se lit après lui est une relecture.",
   "quelle": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/, lu par scripts/v10/lauf4/ecran/leseplan.mjs",
   "anzahl": {
@@ -32999,7 +32999,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|einsatzleiter|ohne-m2|dokumentAblage.exportieren#kontrolle",
-              "uhr": "2026-12-04T19:48",
+              "uhr": "2026-12-04T19:49",
               "p5": "dokument-ansicht",
               "anker": "dokument.pdf",
               "wert": null,
@@ -33027,7 +33027,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|einsatzleiter|ohne-m2|dokumentAblage.heruntergeladen#kontrolle",
-              "uhr": "2026-12-04T19:50",
+              "uhr": "2026-12-04T19:51",
               "p5": "dokument-ansicht",
               "anker": "dokument.pdf",
               "wert": null,
@@ -33054,7 +33054,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|einsatzleiter|ohne-m2|notificationsRepository.erinnern#kontrolle",
-              "uhr": "2026-12-04T20:19",
+              "uhr": "2026-12-04T20:20",
               "p5": "cloche",
               "anker": "schale-glocke-panel",
               "wert": null,
@@ -33108,7 +33108,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|mitarbeiter|ohne-m2|notificationsRepository.markGelesen#kontrolle",
-              "uhr": "2026-12-04T20:20",
+              "uhr": "2026-12-04T20:21",
               "p5": "cloche",
               "anker": "schale-glocke-panel",
               "wert": null,
@@ -33163,7 +33163,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|mitarbeiter|ohne-m2|notificationsRepository.ablehnen#kontrolle",
-              "uhr": "2026-12-04T21:20",
+              "uhr": "2026-12-04T21:21",
               "p5": "cloche",
               "anker": "schale-glocke-panel",
               "wert": null,
@@ -33190,7 +33190,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|mitarbeiter|ohne-m2|notificationsRepository.ablehnungGrundKorrigieren#kontrolle",
-              "uhr": "2026-12-04T21:20",
+              "uhr": "2026-12-04T21:21",
               "p5": "cloche",
               "anker": "schale-glocke-panel",
               "wert": null,
@@ -33217,7 +33217,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|mitarbeiter|ohne-m2|notificationsRepository.bestaetigen#kontrolle",
-              "uhr": "2026-12-04T21:21",
+              "uhr": "2026-12-04T21:22",
               "p5": "cloche",
               "anker": "schale-glocke-panel",
               "wert": null,
@@ -33244,7 +33244,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|einsatzleiter|ohne-m2|notificationsRepository.letzteLesemarkierungZuruecknehmen#kontrolle",
-              "uhr": "2026-12-04T21:21",
+              "uhr": "2026-12-04T21:22",
               "p5": "cloche",
               "anker": "schale-glocke-panel",
               "wert": null,
@@ -33271,7 +33271,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|mitarbeiter|ohne-m2|notificationsRepository.markUngelesen#kontrolle",
-              "uhr": "2026-12-04T21:34",
+              "uhr": "2026-12-04T21:35",
               "p5": "cloche",
               "anker": "schale-glocke-panel",
               "wert": null,
@@ -33298,7 +33298,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|mitarbeiter|ohne-m2|notificationsRepository.quittungZuruecknehmen#kontrolle",
-              "uhr": "2026-12-04T21:37",
+              "uhr": "2026-12-04T21:38",
               "p5": "cloche",
               "anker": "schale-glocke-panel",
               "wert": null,
@@ -33325,7 +33325,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|master|passage|dokumentregisterZeigerRepository.vorschlagVerwerfen#kontrolle",
-              "uhr": "2026-12-04T21:39",
+              "uhr": "2026-12-04T21:40",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
@@ -33352,7 +33352,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|master|passage|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle",
-              "uhr": "2026-12-04T21:41",
+              "uhr": "2026-12-04T21:42",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "dokumentregister_zeiger (« Zurückgenommene Zuordnung wurde wieder geöffnet », seulement pour un Zeiger confirmé)",
@@ -33379,7 +33379,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|master|passage|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle",
-              "uhr": "2026-12-04T21:41",
+              "uhr": "2026-12-04T21:42",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "dokumentregister_zeiger (« Zurückgenommene Zuordnung wurde wieder geöffnet », seulement pour un Zeiger confirmé) (l'Administrator lit toute adresse dispo)",
@@ -33406,7 +33406,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|mitarbeiter|passage|kraftstoffRepository.tuevAbweisen#kontrolle",
-              "uhr": "2026-12-04T21:42",
+              "uhr": "2026-12-04T21:43",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "fahrzeug_tuev",
@@ -33433,7 +33433,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|lohn|passage|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle",
-              "uhr": "2026-12-04T21:46",
+              "uhr": "2026-12-04T21:47",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
