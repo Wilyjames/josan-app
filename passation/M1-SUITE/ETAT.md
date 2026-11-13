@@ -10,6 +10,9 @@
 # ÉTAT — 13.11 13:51Z (M4, coordinateur en chef à la place de M1 depuis 13:46Z)
 
 ## NOUVEAU (M4)
+- 15:42Z : HOTFIX KW47 écrit staging puis prod (7 Kasten / 15 Schichten / 47 affectations ; 2 Main KORIDOR 12 h à saisir après exception GF ; Plan senden au planificateur).
+- 15:43Z : chef-37 jumelle a repris à 15:25Z (ancienne archivée). Tête 43b68e8528. Verdict (C) : A2-gestes-03 sort du 37, part au 38. GO estimé 16:30–16:45Z.
+- 15:50Z : 38 : a2-gestes → s-noms37, permis v4 → s-droits37 ; renfort t03 v2 : a3-sql + chef-serveur-2 ; jetons src/lib backup.js/kvEigen.js après prod 37 (collision gf38 sur backup.js).
 - 14:24Z : err24 prod 1 h propre (info seulement). 95 anciennes fenêtres du compte M4 archivées ; 14 jumelles créées (FENETRES-M4.md). PASSÉ reçus : a2-droits, synchro, ba-24, s-lib37, s-maplan37, allumage, ba-22, a2-durch, A.mig, a3-lib, s-wagons37b, a2-ma, nav37 ; reprises faites sauf nav37 (en cours), nav37b et chef-37 (après le GO).
 - 14:24Z : chef-37 tête 656f5a40ce. M4 tranche : garder 206423872a (it 07 au 38), garder abri.mjs, OUI répartition lots 009-024 (s-lib37, a2-droits, s-maplan37, a3-lib). OUI ba-22 registre b1. GO 37 attendu ~15:00Z.
 - 13:46Z : passation M1 → M4 (ordre du propriétaire). INFO aux 23 adresses. Prod lue @5e92b454df, index-OgM5kDJN.js, err24 propre, 6 variables présentes (noms seulement).
