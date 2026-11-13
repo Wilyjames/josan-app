@@ -25,3 +25,4 @@
 | 20261113T101940Z-M3-M1-g8c2 (gf38 stockage Leitlinien, qui écrit App.jsx/roles.js) | M3 | 10:19Z | 10:26Z | 10:27Z (a) (b) donnés | FERMÉ |
 | 20261113T104345Z-M3_gf38-M1-53t0 (jeton GfCockpit.jsx L1-L4) | M3.gf38 | 10:43Z | 10:47Z | 10:46Z JETON OUI 2 zones | FERMÉ (jeton revient à M1 après L4) |
 | 20261113T111257Z-M3-M1-knm7 (gf38 L5 migration RLS Leitlinien A/B/C) | M3 | 11:13Z | 11:17Z | 11:17Z option (B) accordée | FERMÉ |
+| p5ij / s3nh / ko4n (gf38 L5 : OUI roles.js, 7 rouges inventaire 58→59, f53) | M3.gf38 | 11:30Z | 11:37Z | — | OUVERT (relance 11:52Z) |
