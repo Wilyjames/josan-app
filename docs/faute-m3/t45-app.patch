@@ -1,5 +1,5 @@
 diff --git a/src/legacy/App.jsx b/src/legacy/App.jsx
-index 7ddb993e25..b523ac89ce 100644
+index 7ddb993e25..4ffa904ce7 100644
 --- a/src/legacy/App.jsx
 +++ b/src/legacy/App.jsx
 @@ -696,7 +696,7 @@ const MaAbweichungMelden=faul(()=>import("../modules/audit/components/MaAbweichu
@@ -7,7 +7,7 @@ index 7ddb993e25..b523ac89ce 100644
  const QmUebersicht=faul(()=>import("../modules/audit/components/QmUebersicht.jsx"));
  // 08.10.2026 · clause 396 (lot Q6) — l Audit-Mappe : preparer un audit de la DB.
 -const AuditMappe=faul(()=>import("../modules/audit/components/AuditMappe.jsx"));
-+const AuditMappe=faul(()=>import("../modules/audit/components/AuditMappe.jsx")); const KennzahlenSchirm=faul(()=>import("../modules/kennzahlenSchirm/KennzahlenSchirm.jsx"));   /* T45 (M3, 12.11) : Kennzahlen + Zuständigkeiten unter der Audit-Mappe, GF/Admin, derrière read_from["audit:kennzahlen_schirm"] AUS */
++const AuditMappe=faul(()=>import("../modules/audit/components/AuditMappe.jsx")); import KennzahlenSchirm from "../modules/kennzahlenSchirm/KennzahlenSchirm.jsx";   /* T45 (M3, 12.11 ; import statique 13.11 : aucun chunk de plus sous assets/, borne 140) : Kennzahlen + Zuständigkeiten unter der Audit-Mappe, GF/Admin, derrière read_from["audit:kennzahlen_schirm"] AUS */
  const AssistentFrage=faul(()=>import("../modules/assistent/components/AssistentFrage.jsx")); const AssistentFrageSpaet=faul(()=>import("../modules/assistent/components/AssistentFrageSpaet.jsx"));   /* M3.perf-plan 11.11 : Wochenplan — le vrai AssistentFrage (64 Ko gz) au premier geste */ const MeineUnterschriften=faul(()=>import("../modules/ma/MeineUnterschriften.jsx"));   /* Q6 (04.11.2026) : « Meine Unterschriften » im MA-Profil */
  const PlanungsPanel=faul(()=>import("../modules/einsatzsteuerung/components/PlanungsPanel.jsx"));
  const TodoEcke=faul(()=>import("../modules/todo/components/TodoEcke.jsx"));
