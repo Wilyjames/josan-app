@@ -169,6 +169,26 @@ describe("G20 · la seconde Meldung du Mitarbeiter (chemin réel : sa part, sa f
     expect(JSON.stringify(teil)).not.toMatch(/NK-1|Lili|Otto|einweisen|Bereich gesperrt|nur Büro|Kabel liegt|auch am Tor|wirksamkeit/);
     expect(teil[0].massnahmen, "les massnahmen ne sont JAMAIS montrées").toEqual([]);
   });
+  // ---- Train 37 (M1.ba-20, 13.11.2026) : L'ÉCART DÉCLARÉ — verdict de M2 (…kfv4 §3, option (i)) ---------------
+  // « Monde neuf, le MA auteur voit ses massnahmen ; monde complété, jamais. Aucun droit retiré. »
+  // ⑦/⑦bis tiennent « pas d'oracle » tant que le bureau n'écrit pas de massnahmen ; ce banc fige l'écart quand il en écrit.
+  it("⑯ ÉCART DÉCLARÉ : massnahmen écrites par le bureau — monde neuf, il voit celles de SON dossier ; monde complété, jamais", async () => {
+    await schalter(true);
+    const M = [{ id: "M01", text: "Absperrung stellen", verantwortlich: "Otto Ost", frist: "2026-11-05" }];
+    const mitMassnahmen = async (start) => {
+      await welt(start);
+      await setzen(db, K, (await stand()).map((d) => ({ ...d, massnahmen: M })));
+      return (await eigenLesen(db, "anna", K)).value;
+    };
+    const neu = await mitMassnahmen([ANDERS()]);
+    expect(neu.length).toBe(1);
+    expect(neu[0].massnahmen, "monde neuf : son propre dossier, massnahmen comprises (aucun droit retiré)").toEqual(M);
+    const erg = await mitMassnahmen([NK1()]);
+    expect(erg.length).toBe(1);
+    expect(erg[0].massnahmen, "monde complété : JAMAIS les massnahmen du dossier qui porte sa Meldung").toEqual([]);
+    expect(JSON.stringify(erg)).not.toMatch(/Absperrung stellen|M01/);
+    await schalter(false);
+  });
   it("⑧ titre normalisé (bords, casse, espaces multiples) : trois variantes complètent le même dossier", async () => {
     await schalter(true);
     for (const t of ["  kabel   OFFEN ", "Kabel\toffen", "KABEL OFFEN"]) {

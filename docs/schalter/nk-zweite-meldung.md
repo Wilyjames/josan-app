@@ -3,7 +3,7 @@
 Décision du propriétaire (12.11, 14:10Z, choix A) : l'Ergänzung du Mitarbeiter **s'ajoute** au dossier ouvert,
 en **ajout seulement**. Migration `supabase/migrations/20261112418630_g20_nk_zweite_meldung_ergaenzt.sql`
 (fonctions `nk_zweite_meldung_an`, `nk_titel_norm`, `app_state_nk_zweite_meldung`, `app_state_ma_kvd_nk_sicht` redéfinie — sous AUS mot pour mot —, déclencheur `trg_14_nk_zweite_meldung` et son jumeau `probe_trg_14_*`).
-Banc : `src/__tests__/g20-1112/g20-zweite-meldung-server-pglite.test.js` (17 tests ; 10 ROUGES sans le fichier :
+Banc : `src/__tests__/g20-1112/g20-zweite-meldung-server-pglite.test.js` (18 tests ; 11 ROUGES sans le fichier :
 `G20_OHNE_MIGRATION=1`). État : **AUS partout** (clé absente). Toute valeur autre que `"an"` = AUS.
 
 ## Le constat
@@ -21,7 +21,8 @@ deux dossiers pour un même fait. Seul le serveur voit les deux.
   écrite, avec ses propres Ergänzungen de cette Meldung (entrées marquées `zu`) et la SUITE donnée par le bureau
   au dossier qui la porte : `bewertung`, `ursache`, `abschluss` (décision du propriétaire 16:05Z, option (a)).
   Rien d'autre : JAMAIS les `massnahmen`, ni qu'il existe un autre dossier, ni son id, son titre exact ou son auteur. Sous AN, sa part est rangée
-  par `erfasstAm` : « neuf » et « complété » donnent la même part et la même réponse (pas d'oracle, bancs ⑦ et ⑦bis — après le traitement du bureau aussi).
+  par `erfasstAm` : « neuf » et « complété » donnent la même part et la même réponse (pas d'oracle, bancs ⑦ et ⑦bis — après le traitement du bureau aussi),
+  SAUF les `massnahmen` : voir l'écart déclaré plus bas (banc ⑯).
 - Une Meldung rangée du même nom avec le même texte : rien n'est ajouté (le double clic).
 - TOUJOURS (même AUS) : l'écho d'une Meldung rangée (même id ET même sid, renvoyée par la part du client)
   n'est jamais réécrit comme dossier ; ses Ergänzungen neuves vont au dossier, marquées `zu`. Sans Meldung
@@ -41,6 +42,19 @@ deux dossiers pour un même fait. Seul le serveur voit les deux.
 - Sa Meldung rangée est en LECTURE SEULE chez lui : un autre changement que l'ajout d'une Ergänzung est ignoré.
 - Il voit la suite (bewertung, ursache, abschluss, dont `abschluss.von` s'il est rempli), comme dans le monde « neuf » ;
   les `massnahmen` du dossier ne sont jamais montrées (elles peuvent viser une autre personne) : écart voulu avec le monde « neuf ».
+
+## Écart DÉCLARÉ : les massnahmen (verdict de M2, …kfv4 §3, option (i), train 37)
+« On accepte l'écart et on le DÉCLARE : monde neuf, le MA auteur voit ses massnahmen ; monde complété, jamais.
+Aucun droit retiré. »
+- **Monde neuf** (pas de jumeau ouvert, sa Meldung est un dossier à lui) : il voit SON dossier entier, comme
+  aujourd'hui, `massnahmen` comprises. Rien ne lui est retiré.
+- **Monde complété** (sa Meldung est rangée dans le dossier d'autrui) : la fiche synthétique sous AN montre sa
+  Meldung, plus `bewertung`/`ursache`/`abschluss` du dossier, JAMAIS les `massnahmen`.
+- Conséquence acceptée : dès que le bureau écrit des `massnahmen`, la part diffère entre les deux mondes (le
+  « pas d'oracle » de ⑦/⑦bis vaut tant qu'il n'y en a pas). Il apprend au plus que sa Meldung a rejoint un
+  dossier existant ; jamais lequel, ni son contenu, son auteur, son id ou ses massnahmen.
+- Banc qui fige l'écart : ⑯ de `src/__tests__/g20-1112/g20-zweite-meldung-server-pglite.test.js`
+  (vert avec la migration, rouge sans : `G20_OHNE_MIGRATION=1`).
 - Après retour AUS, sa part redevient celle d'aujourd'hui : il ne voit plus ses Meldungen rangées.
 - Les doublons déjà créés ne sont PAS repris (ce serait une reprise de données).
 
