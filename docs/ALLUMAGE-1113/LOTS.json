@@ -1,0 +1,2143 @@
+{
+ "stand": "M1.allumage, 13.11 — base ee18deeb2c (prod 36). Format de passation/A/outils/LOTS.json (schalter-lot.cjs) + champs klasse, fiche, migration, bancs. Valeurs live NON LUES (sql-mondes refusé à cette session).",
+ "regel_beweis": "beweis_sql rend 1 ligne, 1 colonne « wert » (texte) ; ∅ = clé absente. OK si wert = *_erwartet, sinon STOP.",
+ "bancs_lancement": "env -u CHROME_PATH -u VITE_SUPABASE_URL -u VITE_SUPABASE_ANON_KEY -u VITE_SUPABASE_KEY -u VITE_SUPABASE_URL_STAGING -u VITE_SUPABASE_KEY_STAGING -u VITE_SUPABASE_URL_PRODUKTION -u VITE_SUPABASE_KEY_PRODUKTION <lanceur-piège v2 @497c453ffc> node node_modules/vitest/vitest.mjs run <bancs>",
+ "apres": "err24.mjs staging 0.3 après 15 min ; retour : zurueck_sql de chaque clé, dans l ordre inverse",
+ "ordre": [
+  "L01-SMART-client",
+  "L02-SMART-serveur",
+  "L03-Josan",
+  "L04-LN-affichage",
+  "L05-notify-divers",
+  "L06-A-reste",
+  "L07-B-app_state",
+  "L08-B-eigen-lotL",
+  "L09-B-mois-clos",
+  "L10-B-formes",
+  "L11-B-divers",
+  "C1-LN-droits",
+  "C2-antraege",
+  "C3-vues",
+  "C4-gestes",
+  "C5-plan-ki",
+  "C6-montants-paie"
+ ],
+ "L01-SMART-client": [
+  {
+   "nr": 101,
+   "schluessel": "smart.ma_pastille",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('smart.ma_pastille','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'smart.ma_pastille' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'smart.ma_pastille' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "A",
+   "fiche": "docs/schalter/josan-ma_heute.md",
+   "sonde_fiche": false,
+   "migration": null,
+   "bancs": [
+    "src/__tests__/josan-mass/josan-16.test.js",
+    "src/modules/assistent/__tests__/ma-heute-josan-app-patch.test.js",
+    "src/modules/assistent/__tests__/ma-heute-josan.test.jsx"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 102,
+   "schluessel": "smart.morgen_abend",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('smart.morgen_abend','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'smart.morgen_abend' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'smart.morgen_abend' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "A",
+   "fiche": "docs/schalter/smart-morgen-abend.md",
+   "sonde_fiche": true,
+   "migration": null,
+   "bancs": [
+    "src/__tests__/smart-mass/abdeckung.test.js",
+    "src/modules/smart/__tests__/lage-morgen-15.test.jsx"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 103,
+   "schluessel": "smart.ziele_44",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('smart.ziele_44','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'smart.ziele_44' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'smart.ziele_44' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "A",
+   "fiche": "docs/schalter/smart-ziele-44.md",
+   "sonde_fiche": true,
+   "migration": null,
+   "bancs": [
+    "src/modules/smart/__tests__/ziele-44.test.jsx"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 104,
+   "schluessel": "smart.kette_kompass",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('smart.kette_kompass','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'smart.kette_kompass' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'smart.kette_kompass' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "A",
+   "fiche": "docs/schalter/smart-kette-kompass.md",
+   "sonde_fiche": true,
+   "migration": null,
+   "bancs": [
+    "src/lib/ketten/__tests__/kette-kompass.test.js",
+    "src/modules/smart/__tests__/lage-ketten-gerendert.test.jsx"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 105,
+   "schluessel": "smart.vorschau_kette",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('smart.vorschau_kette','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'smart.vorschau_kette' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'smart.vorschau_kette' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "A",
+   "fiche": "docs/schalter/smart-vorschau-kette.md",
+   "sonde_fiche": true,
+   "migration": null,
+   "bancs": [
+    "src/lib/ketten/__tests__/erneuerung.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 106,
+   "schluessel": "smart.zwilling_woche",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('smart.zwilling_woche','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'smart.zwilling_woche' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'smart.zwilling_woche' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "A",
+   "fiche": "docs/schalter/smart-zwilling-woche.md",
+   "sonde_fiche": true,
+   "migration": null,
+   "bancs": [
+    "src/modules/einsatzsteuerung/__tests__/woche-pruefen.test.js"
+   ],
+   "konten_betroffen": null
+  }
+ ],
+ "L01-SMART-client_notiz": "SMART CH2, CH11, ziele-44 (sans migration), puis CH7 et ses dépendants CH8 et CH9. Code client seul, cache read_from 5 min.",
+ "L02-SMART-serveur": [
+  {
+   "nr": 107,
+   "schluessel": "smart.auftragsbuch_server",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('smart.auftragsbuch_server','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'smart.auftragsbuch_server' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'smart.auftragsbuch_server' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "A",
+   "fiche": "docs/schalter/smart-auftragsbuch-server.md",
+   "sonde_fiche": true,
+   "migration": "20261112420100_smart_konto_ablage.sql",
+   "bancs": [
+    "src/__tests__/smart-srv/auftragsbuch-pglite.test.js",
+    "src/modules/smart/__tests__/ch3-speicher-schalter.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 108,
+   "schluessel": "smart.staffelstab_lage",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('smart.staffelstab_lage','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'smart.staffelstab_lage' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'smart.staffelstab_lage' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "A",
+   "fiche": "docs/schalter/smart-staffelstab-lage.md",
+   "sonde_fiche": true,
+   "migration": "20261112420300_smart_relais.sql",
+   "bancs": [
+    "src/__tests__/smart-srv/staffelstab-lage-pglite.test.js",
+    "src/modules/smart/__tests__/relais-lage.test.jsx"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 109,
+   "schluessel": "smart.dauerauftrag_server",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('smart.dauerauftrag_server','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'smart.dauerauftrag_server' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'smart.dauerauftrag_server' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "A",
+   "fiche": "docs/schalter/smart-dauerauftrag-server.md",
+   "sonde_fiche": true,
+   "migration": "20261112420400_smart_dauerauftrag_server.sql",
+   "bancs": [
+    "src/__tests__/smart-srv/dauerauftrag-pglite.test.js",
+    "src/modules/assistent/__tests__/vorbereitungen-server.test.jsx"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 110,
+   "schluessel": "smart.radar_lage",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('smart.radar_lage','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'smart.radar_lage' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'smart.radar_lage' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "A",
+   "fiche": "docs/schalter/smart-radar-lage.md",
+   "sonde_fiche": true,
+   "migration": "20261112420200_audit_probe_ablage.sql",
+   "bancs": [
+    "src/__tests__/smart-srv/audit-probe-ablage-pglite.test.js",
+    "src/modules/smart/__tests__/radar-lage.test.jsx"
+   ],
+   "konten_betroffen": null
+  }
+ ],
+ "L02-SMART-serveur_notiz": "SMART CH3, puis CH4 et CH12 (dépendent de CH3), et CH6. Migrations 4201xx : schema_migrations à lire AVANT (staging et prod).",
+ "L03-Josan": [
+  {
+   "nr": 111,
+   "schluessel": "josan.ma_heute",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('josan.ma_heute','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'josan.ma_heute' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'josan.ma_heute' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "A",
+   "fiche": "docs/schalter/josan-ma_heute.md",
+   "sonde_fiche": false,
+   "migration": null,
+   "bancs": [
+    "src/__tests__/josan-mass/josan-16.test.js",
+    "src/modules/assistent/__tests__/ma-heute-josan-app-patch.test.js",
+    "src/modules/assistent/__tests__/ma-heute-josan.test.jsx"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 112,
+   "schluessel": "josan.deutsch_zuerst",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('josan.deutsch_zuerst','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'josan.deutsch_zuerst' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'josan.deutsch_zuerst' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "A",
+   "fiche": "docs/schalter/josan-deutsch_zuerst.md",
+   "sonde_fiche": false,
+   "migration": null,
+   "bancs": [
+    "src/__tests__/josan-mass/josan-16.test.js",
+    "src/modules/assistent/__tests__/handbuch-deutsch-zuerst.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 113,
+   "schluessel": "josan.woher",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('josan.woher','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'josan.woher' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'josan.woher' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "A",
+   "fiche": "docs/schalter/josan-woher.md",
+   "sonde_fiche": true,
+   "migration": null,
+   "bancs": [
+    "src/modules/assistent/__tests__/woher-jede-zahl.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 114,
+   "schluessel": "josan.zustaendig",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('josan.zustaendig','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'josan.zustaendig' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'josan.zustaendig' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "A",
+   "fiche": "docs/schalter/josan-zustaendig.md",
+   "sonde_fiche": true,
+   "migration": null,
+   "bancs": [
+    "src/modules/assistent/__tests__/nachfassen-zustaendig.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 115,
+   "schluessel": "josan.vorwarnen",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('josan.vorwarnen','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'josan.vorwarnen' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'josan.vorwarnen' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "A",
+   "fiche": "docs/schalter/josan-vorwarnen.md",
+   "sonde_fiche": true,
+   "migration": null,
+   "bancs": [
+    "src/modules/smart/__tests__/josan-vorwarnen.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 116,
+   "schluessel": "josan.handeln",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('josan.handeln','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'josan.handeln' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'josan.handeln' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "A",
+   "fiche": "docs/schalter/josan-handeln.md",
+   "sonde_fiche": true,
+   "migration": null,
+   "bancs": [
+    "src/modules/assistent/__tests__/handeln-mit-ja.test.js",
+    "src/modules/assistent/__tests__/ja5-hoest-tueren.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 117,
+   "schluessel": "josan.lernen",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('josan.lernen','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'josan.lernen' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'josan.lernen' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "A",
+   "fiche": "docs/schalter/josan-lernen.md",
+   "sonde_fiche": true,
+   "migration": "20261112420500_josan_rueckmeldung.sql",
+   "bancs": [
+    "src/__tests__/smart-srv/josan-rueckmeldung-pglite.test.js",
+    "src/modules/assistent/__tests__/ja8-lernen.test.js"
+   ],
+   "konten_betroffen": null
+  }
+ ],
+ "L03-Josan_notiz": "Josan JA2, JA3, JA6, JA7, JA9 (client seul), JA8 handeln (0 écriture sans oui), lernen (migration 420500).",
+ "L04-LN-affichage": [
+  {
+   "nr": 118,
+   "schluessel": "ln:ordre_reiter",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('ln:ordre_reiter','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'ln:ordre_reiter' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'ln:ordre_reiter' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "A",
+   "fiche": "docs/schalter/ln-ordre-reiter.md",
+   "sonde_fiche": false,
+   "migration": null,
+   "bancs": [
+    "src/__tests__/ln-ordre-1112/w2-vier-gruppen.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 119,
+   "schluessel": "ln:ordre_kopf",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('ln:ordre_kopf','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'ln:ordre_kopf' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'ln:ordre_kopf' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "A",
+   "fiche": "docs/schalter/ln-ordre-kopf.md",
+   "sonde_fiche": false,
+   "migration": null,
+   "bancs": [
+    "src/__tests__/ln-ordre-1112/w1-ein-kopf.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 120,
+   "schluessel": "ln:ordre_zutun",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('ln:ordre_zutun','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'ln:ordre_zutun' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'ln:ordre_zutun' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "A",
+   "fiche": "docs/schalter/ln-ordre-zutun.md",
+   "sonde_fiche": false,
+   "migration": null,
+   "bancs": [
+    "src/__tests__/ln-ordre-1112/w3-eingang-pruefen.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 121,
+   "schluessel": "ln:ordre_profil",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('ln:ordre_profil','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'ln:ordre_profil' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'ln:ordre_profil' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "A",
+   "fiche": "docs/schalter/ln-ordre-profil.md",
+   "sonde_fiche": false,
+   "migration": null,
+   "bancs": [
+    "src/__tests__/ln-ordre-1112/w4-profil.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 122,
+   "schluessel": "ln:ordre_unterschrift",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('ln:ordre_unterschrift','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'ln:ordre_unterschrift' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'ln:ordre_unterschrift' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "A",
+   "fiche": "docs/schalter/ln-ordre-unterschrift.md",
+   "sonde_fiche": false,
+   "migration": null,
+   "bancs": [
+    "src/__tests__/ln-ordre-1112/w5-ein-wort.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 123,
+   "schluessel": "ln:ordre_css",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('ln:ordre_css','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'ln:ordre_css' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'ln:ordre_css' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "A",
+   "fiche": "docs/schalter/ln-ordre-css.md",
+   "sonde_fiche": false,
+   "migration": null,
+   "bancs": [
+    "src/__tests__/ln-ordre-1112/w7-feuille.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 124,
+   "schluessel": "chantier:ln_anfrage_empfaenger",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('chantier:ln_anfrage_empfaenger','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'chantier:ln_anfrage_empfaenger' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'chantier:ln_anfrage_empfaenger' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "A",
+   "fiche": "docs/schalter/chantier-ln-anfrage-empfaenger.md",
+   "sonde_fiche": true,
+   "migration": "20261112418560_s_chantier_ln_anfrage_empfaenger_schalter.sql",
+   "bancs": [
+    "src/__tests__/m2-s-chantier/ln-anfrage-empfaenger-pglite.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 125,
+   "schluessel": "chantier:ln_gf_pruefen",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('chantier:ln_gf_pruefen','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'chantier:ln_gf_pruefen' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'chantier:ln_gf_pruefen' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "A",
+   "fiche": "docs/schalter/chantier-ln-gf-pruefen.md",
+   "sonde_fiche": true,
+   "migration": "20261112418610_s_chantier_ln_gf_pruefen_schalter.sql",
+   "bancs": [
+    "src/__tests__/m2-s-chantier/ln-gf-pruefen-pglite.test.js"
+   ],
+   "konten_betroffen": null
+  }
+ ],
+ "L04-LN-affichage_notiz": "LN ordre (6 clés, déjà EIN en staging depuis 04:14Z selon M2) + 2 gains de vue chantier LN.",
+ "L05-notify-divers": [
+  {
+   "nr": 126,
+   "schluessel": "notify:auto_taeglich",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('notify:auto_taeglich','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'notify:auto_taeglich' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'notify:auto_taeglich' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "A",
+   "fiche": "docs/schalter/ETAT-CIBLE.json",
+   "sonde_fiche": false,
+   "migration": "20261112402130_t44_notify_auto_taeglich.sql",
+   "bancs": [
+    "src/__tests__/t44/t44-notify-auto-taeglich-pglite.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 127,
+   "schluessel": "ln:signatur_konto",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('ln:signatur_konto','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'ln:signatur_konto' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'ln:signatur_konto' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "A",
+   "fiche": "docs/schalter/ETAT-CIBLE.json",
+   "sonde_fiche": false,
+   "migration": "20261112402150_t41_ln_signatur_konto.sql",
+   "bancs": [
+    "src/__tests__/t41/ln-signatur-konto-pglite.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 128,
+   "schluessel": "kraftstoff:alarm_server",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('kraftstoff:alarm_server','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'kraftstoff:alarm_server' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'kraftstoff:alarm_server' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "A",
+   "fiche": "docs/schalter/ETAT-CIBLE.json",
+   "sonde_fiche": false,
+   "migration": "20261112402140_t40_ks_schaetzung_glocke_server.sql",
+   "bancs": [
+    "src/__tests__/r7xm-1112/verbrauch-alarm-server-fuehrt.test.js",
+    "src/__tests__/t40/ks-schaetz-glocke-server-pglite.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 129,
+   "schluessel": "kraftstoff:wochen_archiv",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('kraftstoff:wochen_archiv','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'kraftstoff:wochen_archiv' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'kraftstoff:wochen_archiv' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "A",
+   "fiche": "docs/schalter/kraftstoff-wochen-archiv.md",
+   "sonde_fiche": true,
+   "migration": "20261112431150_m2_kraftstoff_wochenarchiv.sql",
+   "bancs": [
+    "src/__tests__/m2-reste-1112/k523-1-kraftstoff-wochenarchiv.test.js",
+    "src/__tests__/m2-reste-1112/k523-1-wochenarchiv-server-pglite.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 130,
+   "schluessel": "komm:zuruecknehmen",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('komm:zuruecknehmen','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'komm:zuruecknehmen' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'komm:zuruecknehmen' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "A",
+   "fiche": "docs/schalter/komm-zuruecknehmen.md",
+   "sonde_fiche": false,
+   "migration": "20261112418500_komm_zuruecknehmen_nur_autor.sql",
+   "bancs": [
+    "src/__tests__/t49-1112/t49-zuruecknehmen-nur-autor-pglite.test.js",
+    "src/__tests__/t49-1112/t49-zuruecknehmen.test.jsx"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 131,
+   "schluessel": "material:verlust_nachtraeglich",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('material:verlust_nachtraeglich','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'material:verlust_nachtraeglich' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'material:verlust_nachtraeglich' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "A",
+   "fiche": "docs/schalter/material-verlust-nachtraeglich.md",
+   "sonde_fiche": false,
+   "migration": "20261112418401_material_verlust_nachtraeglich.sql",
+   "bancs": [
+    "src/__tests__/h-mat-verlust/verlust-nachtraeglich-pglite.test.js",
+    "src/__tests__/h-mat-verlust/verlust-nachtraeglich.test.jsx"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 132,
+   "schluessel": "verwaltung:pruefung_nach_aenderung",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('verwaltung:pruefung_nach_aenderung','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'verwaltung:pruefung_nach_aenderung' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'verwaltung:pruefung_nach_aenderung' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "A",
+   "fiche": "docs/schalter/verwaltung-pruefung-nach-aenderung.md",
+   "sonde_fiche": true,
+   "migration": "20261112431140_p046_pruefung_nach_aenderung_serveur.sql",
+   "bancs": [
+    "src/__tests__/zero-fautes-app-2/p046-serveur-pruefung-nach-aenderung-pglite.test.js",
+    "src/modules/verwaltung/__tests__/zero-p046-1-bestand-pruefung-nach-aenderung.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 133,
+   "schluessel": "notation:vorschlag_null_weglassen",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('notation:vorschlag_null_weglassen','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'notation:vorschlag_null_weglassen' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'notation:vorschlag_null_weglassen' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "A",
+   "fiche": "docs/schalter/ETAT-CIBLE.json",
+   "sonde_fiche": false,
+   "migration": "20261111309000_rev33_notation_ma_vorschlag_null_weglassen.sql",
+   "bancs": [
+    "src/__tests__/rev-notation-1111/rev-notation-1111-w1-pglite.test.js",
+    "src/__tests__/rev-notation-1111/rev-notation-1111-w1-telefon.test.js"
+   ],
+   "konten_betroffen": null
+  }
+ ],
+ "L05-notify-divers_notiz": "notify T44, signature LN T41, Kraftstoff T40 et dossier semaine, retrait d un message, perte matériel, Prüfung après modification, notation.",
+ "L06-A-reste": [
+  {
+   "nr": 134,
+   "schluessel": "fuhrpark:protokoll_datum",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('fuhrpark:protokoll_datum','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'fuhrpark:protokoll_datum' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'fuhrpark:protokoll_datum' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "A",
+   "fiche": "docs/schalter/fuhrpark-protokoll-datum.md",
+   "sonde_fiche": false,
+   "migration": "20261112418510_t08_fuhrpark_protokoll_datum.sql",
+   "bancs": [
+    "src/__tests__/t08/fuhrpark-protokoll-datum-pglite.test.js",
+    "src/modules/fuhrpark/__tests__/t08-protokoll-datum.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 135,
+   "schluessel": "dokumente:ma_direkt",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('dokumente:ma_direkt','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'dokumente:ma_direkt' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'dokumente:ma_direkt' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "A",
+   "fiche": "docs/schalter/ETAT-CIBLE.json",
+   "sonde_fiche": false,
+   "migration": "20261105060000_audit_e7_dokument_ma_direkt.sql",
+   "bancs": [
+    "src/__tests__/audit-e7/e7-dokument-ma-direkt-pglite.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 136,
+   "schluessel": "material:miete_zeilen",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('material:miete_zeilen','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'material:miete_zeilen' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'material:miete_zeilen' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "A",
+   "fiche": "docs/schalter/material-miete-zeilen.md",
+   "sonde_fiche": true,
+   "migration": "20261111101000_lot_a_miete_zeilen.sql",
+   "bancs": [
+    "src/__tests__/k1/r3637-u4-material-anmeldung-eng-pglite.test.js",
+    "src/__tests__/k1/umzug-u4-material-pglite.test.js",
+    "src/__tests__/lot-a/miete-zeilen-pglite.test.js",
+    "src/__tests__/miet-material/ma-sicht-ohne-miete-pglite.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 137,
+   "schluessel": "stamm:faul",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('stamm:faul','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'stamm:faul' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'stamm:faul' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "A",
+   "fiche": "docs/schalter/stamm-faul.md",
+   "sonde_fiche": false,
+   "migration": null,
+   "bancs": [
+    "src/modules/stammdaten/__tests__/perf-stamm-1111/module.test.js",
+    "src/modules/stammdaten/__tests__/perf-stamm-1111/stamm-oeffnen-browser.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 138,
+   "schluessel": "stamm:rechte_zu",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('stamm:rechte_zu','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'stamm:rechte_zu' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'stamm:rechte_zu' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "A",
+   "fiche": "docs/schalter/stamm-rechte-zu.md",
+   "sonde_fiche": false,
+   "migration": null,
+   "bancs": [
+    "src/__tests__/u-app3-1111/gf-l-04-schalter.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 139,
+   "schluessel": "chat:nach_abschluss",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('chat:nach_abschluss','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'chat:nach_abschluss' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'chat:nach_abschluss' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "A",
+   "fiche": "docs/schalter/chat-nach-abschluss.md",
+   "sonde_fiche": false,
+   "migration": "20261112418440_t11_chat_nach_abschluss.sql",
+   "bancs": [
+    "src/__tests__/hygiene-base/c-eventlog-stand-ohne-transition-pglite.test.js",
+    "src/__tests__/t11-1112/t11-chat-nach-abschluss-pglite.test.js",
+    "src/modules/chat/__tests__/t11-nach-abschluss.test.jsx"
+   ],
+   "konten_betroffen": null
+  }
+ ],
+ "L06-A-reste_notiz": "Fonctions visibles restantes (Fuhrpark date réelle, documents MA, location matériel, Stammdaten plus rapides, chat N jours).",
+ "L07-B-app_state": [
+  {
+   "nr": 140,
+   "schluessel": "app_state.key_unveraenderlich",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('app_state.key_unveraenderlich','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'app_state.key_unveraenderlich' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'app_state.key_unveraenderlich' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "B",
+   "fiche": "docs/schalter/app-state-key-unveraenderlich.md",
+   "sonde_fiche": true,
+   "migration": "20261111429000_m2_app_state_key_unveraenderlich.sql",
+   "bancs": [
+    "src/__tests__/m2-audit-serveur/aus-01-schluessel-umbenennen-pglite.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 141,
+   "schluessel": "app_state.lesbar_ohne_else",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('app_state.lesbar_ohne_else','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'app_state.lesbar_ohne_else' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'app_state.lesbar_ohne_else' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "B",
+   "fiche": "docs/schalter/app-state-lesbar-ohne-else.md",
+   "sonde_fiche": true,
+   "migration": "20261111429500_aus06_lesbar_ohne_else.sql",
+   "bancs": [
+    "src/__tests__/m2-audit-serveur/aus-06-08-anciens-constats.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 142,
+   "schluessel": "app_state:version_halten",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('app_state:version_halten','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'app_state:version_halten' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'app_state:version_halten' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "B",
+   "fiche": "docs/schalter/app-state-version-halten.md",
+   "sonde_fiche": false,
+   "migration": "20261112418580_itfails_c2_app_state_gardes_schalter.sql",
+   "bancs": [
+    "src/__tests__/m2-s-chantier/uk-droits-16-pglite.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 143,
+   "schluessel": "kv.still_ergaenzt_sagen",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('kv.still_ergaenzt_sagen','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'kv.still_ergaenzt_sagen' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'kv.still_ergaenzt_sagen' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "B",
+   "fiche": "docs/schalter/kv-still-ergaenzt-sagen.md",
+   "sonde_fiche": true,
+   "migration": "20261111429960_still_ergaenzt_sagen.sql",
+   "bancs": [
+    "src/__tests__/zero-still-ergaenzt-1111/still-ergaenzt-sagen-pglite.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 144,
+   "schluessel": "eigen_lesen_viele",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('eigen_lesen_viele','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'eigen_lesen_viele' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'eigen_lesen_viele' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "B",
+   "fiche": "docs/schalter/eigen-lesen-viele.md",
+   "sonde_fiche": true,
+   "migration": "20261111106300_lot_f_eigen_lesen_viele_eintraege.sql",
+   "bancs": [
+    "src/__tests__/lot-f-lesen-1111/eigen-viele-eintraege-pglite.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 145,
+   "schluessel": "chantier:doku_linie_einmal",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('chantier:doku_linie_einmal','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'chantier:doku_linie_einmal' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'chantier:doku_linie_einmal' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "B",
+   "fiche": "docs/schalter/chantier-doku-linie-einmal.md",
+   "sonde_fiche": true,
+   "migration": "20261112418580_itfails_c2_app_state_gardes_schalter.sql",
+   "bancs": [
+    "src/__tests__/m2-s-chantier/pd-dokumentation-archiv-pglite.test.js"
+   ],
+   "konten_betroffen": null
+  }
+ ],
+ "L07-B-app_state_notiz": "Gardes app_state et KV : personne ne perd un geste.",
+ "L08-B-eigen-lotL": [
+  {
+   "nr": 146,
+   "schluessel": "eigen_eintrag.state:fuelreq|eigen_eintrag.state:antraege|eigen_eintrag.state:sonstige_antraege",
+   "ein_sql": "update public.app_config set value = value || '{\"eigen_eintrag.state:fuelreq\":\"ein\",\"eigen_eintrag.state:antraege\":\"ein\",\"eigen_eintrag.state:sonstige_antraege\":\"ein\"}'::jsonb where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = (select coalesce(jsonb_object_agg(k, v), '{}'::jsonb) from jsonb_each(value) e(k, v) where k <> 'eigen_eintrag' and k not like 'eigen_eintrag.%') where key = 'read_from';",
+   "beweis_sql": "select (select count(*) from jsonb_each_text((select value from public.app_config where key = 'read_from')) e(k, v) where k like 'eigen_eintrag.state:%' and v = 'ein')::text as wert",
+   "beweis_vorher_erwartet": "0",
+   "beweis_nachher_erwartet": "3",
+   "konten_betroffen": null,
+   "notiz": "SQL de la fiche (les 3 clés ; la fiche recommande une clé après l'autre). Aucun droit. Observation 24 h : kv_lese_paritaet = 0. Pour state:antraege, l'effet complet suppose aussi schreib_zeile.antraege. Banc lot-b 75/75.",
+   "klasse": "B",
+   "fiche": "docs/schalter/eigen-eintrag.md",
+   "sonde_fiche": true,
+   "migration": "20261111102000_lot_b_ma_eigen_schreiben_je_eintrag.sql",
+   "bancs": [
+    "src/__tests__/lot-b-1111/lb-client-pglite.test.js",
+    "src/__tests__/lot-b-1111/lb-client.test.js",
+    "src/__tests__/lot-b-1111/lb-ma-je-eintrag-pglite.test.js",
+    "src/__tests__/lot-j-geld-sicht/geld-sicht-schreiben-aus-pglite.test.js"
+   ]
+  },
+  {
+   "nr": 147,
+   "schluessel": "eigen_zeile.state:{ist,conf2,conf,verf,anwesen,psaq,wa,durchfuehrung,msgs}",
+   "ein_sql": "update public.app_config set value = value || '{\"eigen_zeile.state:ist\":\"ein\",\"eigen_zeile.state:conf2\":\"ein\",\"eigen_zeile.state:conf\":\"ein\",\"eigen_zeile.state:verf\":\"ein\",\"eigen_zeile.state:anwesen\":\"ein\",\"eigen_zeile.state:psaq\":\"ein\",\"eigen_zeile.state:wa\":\"ein\",\"eigen_zeile.state:durchfuehrung\":\"ein\",\"eigen_zeile.state:msgs\":\"ein\"}'::jsonb where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = (select coalesce(jsonb_object_agg(k, v), '{}'::jsonb) from jsonb_each(value) e(k, v) where k <> 'eigen_zeile' and k not like 'eigen_zeile.%') where key = 'read_from';",
+   "beweis_sql": "select (select count(*) from jsonb_each_text((select value from public.app_config where key = 'read_from')) e(k, v) where k like 'eigen_zeile.state:%' and v = 'ein')::text as wert",
+   "beweis_vorher_erwartet": "0",
+   "beweis_nachher_erwartet": "9",
+   "konten_betroffen": null,
+   "notiz": "SQL de la fiche (les 9 clés couvertes par le banc ; ne pas utiliser la clé globale eigen_zeile). Aucun droit. Observation 24 h : kv_lese_paritaet = 0. Banc sans-collision 73/73.",
+   "klasse": "B",
+   "fiche": "docs/schalter/eigen-eintrag.md",
+   "sonde_fiche": true,
+   "migration": "20261110120000_ma_eigen_schreiben_nur_eigene_zeile.sql",
+   "bancs": [
+    "src/__tests__/lot-b-1111/lb-client-pglite.test.js",
+    "src/__tests__/lot-b-1111/lb-ma-je-eintrag-pglite.test.js",
+    "src/__tests__/lot-j-geld-sicht/geld-sicht-schreiben-aus-pglite.test.js",
+    "src/__tests__/sans-collision/sc1-client-pglite.test.js"
+   ]
+  },
+  {
+   "nr": 148,
+   "schluessel": "einreichen_garde_ohne_claim",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('einreichen_garde_ohne_claim','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'einreichen_garde_ohne_claim' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'einreichen_garde_ohne_claim' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "B",
+   "fiche": "docs/schalter/lot-l-sicherheit.md",
+   "sonde_fiche": true,
+   "migration": "20261111111200_lot_l_einreichen_garde_ohne_claim.sql",
+   "bancs": [
+    "src/__tests__/lot-l-sicherheit/l3-einreichen-garde-pglite.test.js",
+    "src/__tests__/m2-s-chantier/ln-rpc-garde-idempotenz-pglite.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 149,
+   "schluessel": "nachrichten_nur_eigene",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('nachrichten_nur_eigene','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'nachrichten_nur_eigene' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'nachrichten_nur_eigene' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "B",
+   "fiche": "docs/schalter/lot-l-sicherheit.md",
+   "sonde_fiche": true,
+   "migration": "20261111111100_lot_l_nachrichten_nur_eigene_aendern.sql",
+   "bancs": [
+    "src/__tests__/lot-l-sicherheit/l2-nachrichten-nur-eigene-pglite.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 150,
+   "schluessel": "rls_namensfang_fest",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('rls_namensfang_fest','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'rls_namensfang_fest' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'rls_namensfang_fest' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "B",
+   "fiche": "docs/schalter/lot-l-sicherheit.md",
+   "sonde_fiche": true,
+   "migration": "20261111111000_lot_l_rls_namensfang_sakra_kanal_ln_mahnungen.sql",
+   "bancs": [
+    "src/__tests__/lot-l-sicherheit/l1-rls-namensfang-pglite.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 151,
+   "schluessel": "med_maske_nicht_direkt",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('med_maske_nicht_direkt','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'med_maske_nicht_direkt' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'med_maske_nicht_direkt' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "B",
+   "fiche": "docs/schalter/lot-l-sicherheit.md",
+   "sonde_fiche": true,
+   "migration": "20261111111400_lot_l_med_maske_nicht_direkt.sql",
+   "bancs": [
+    "src/__tests__/lot-l-sicherheit/l5-med-maske-nicht-direkt-pglite.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 152,
+   "schluessel": "glocke_fremde_fest",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('glocke_fremde_fest','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'glocke_fremde_fest' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'glocke_fremde_fest' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "B",
+   "fiche": "docs/schalter/lot-l-sicherheit.md",
+   "sonde_fiche": true,
+   "migration": "20261111111800_lot_l_glocke_server_fest_notify_drossel.sql",
+   "bancs": [
+    "src/__tests__/lot-l-sicherheit/edge-notify-fremde-glocke-drossel.test.js",
+    "src/__tests__/lot-l-sicherheit/l9-glocke-server-fest-pglite.test.js",
+    "src/__tests__/lot-l-sicherheit/l9-l15-rejeu-ordre-pglite.test.js",
+    "src/__tests__/m2-s-edge/konfig-read-from-atomar-pglite.test.js"
+   ],
+   "konten_betroffen": null
+  }
+ ],
+ "L08-B-eigen-lotL_notiz": "eigen_eintrag (3 clés) et eigen_zeile (9 clés) dans la forme de LOTS.json nr 13/14 ; gardes lot L sans retrait.",
+ "L09-B-mois-clos": [
+  {
+   "nr": 153,
+   "schluessel": "lohn.monat_schluessel_zuerst",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('lohn.monat_schluessel_zuerst','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'lohn.monat_schluessel_zuerst' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'lohn.monat_schluessel_zuerst' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "B",
+   "fiche": "docs/schalter/lohn-monat-schluessel-zuerst.md",
+   "sonde_fiche": true,
+   "migration": "20261111429944_lohnmonat_geschlossen_schluessel_zuerst.sql",
+   "bancs": [
+    "src/__tests__/m2-zero-lohn-srv/b-abschluss-schliessen-oeffnen-pglite.test.js",
+    "src/__tests__/m2-zero-lohn-srv/b4-lohnmonat-schluessel-zuerst-pglite.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 154,
+   "schluessel": "lohn.monat_geschlossen_serveur",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('lohn.monat_geschlossen_serveur','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'lohn.monat_geschlossen_serveur' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'lohn.monat_geschlossen_serveur' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "B",
+   "fiche": "docs/schalter/lohn-monat-geschlossen-serveur.md",
+   "sonde_fiche": true,
+   "migration": "20261111429810_m2_lohn_monat_nachweis_garde_schalter.sql",
+   "bancs": [
+    "src/__tests__/zero-mois-clos-1111/mois-clos-serveur-pglite.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 155,
+   "schluessel": "lohn.monatsabschluss_garde",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('lohn.monatsabschluss_garde','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'lohn.monatsabschluss_garde' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'lohn.monatsabschluss_garde' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "B",
+   "fiche": "docs/schalter/lohn-monatsabschluss-garde.md",
+   "sonde_fiche": true,
+   "migration": "20261111429942_monatsabschluss_oeffnen_garde.sql",
+   "bancs": [
+    "src/__tests__/m2-zero-lohn-srv/b-abschluss-schliessen-oeffnen-pglite.test.js",
+    "src/__tests__/m2-zero-lohn-srv/b2-monatsabschluss-garde-ein-pglite.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 156,
+   "schluessel": "lohn.abzug_folgemonat",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('lohn.abzug_folgemonat','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'lohn.abzug_folgemonat' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'lohn.abzug_folgemonat' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "B",
+   "fiche": "docs/schalter/lohn-abzug-folgemonat.md",
+   "sonde_fiche": false,
+   "migration": "20261111429430_m2_lohnabzug_folgemonat_buchen.sql",
+   "bancs": [
+    "src/__tests__/audit-flotte-1111/kraftstoff-schreiben-server.test.js",
+    "src/__tests__/zero-flotte-1111/rejeu-pglite.test.js",
+    "src/__tests__/zero-flotte-1111/w01-folgemonat-pglite.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 157,
+   "schluessel": "lohn.abzug_vorschuss_monat",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('lohn.abzug_vorschuss_monat','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'lohn.abzug_vorschuss_monat' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'lohn.abzug_vorschuss_monat' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "B",
+   "fiche": "docs/schalter/lohn-abzug-vorschuss-monat.md",
+   "sonde_fiche": true,
+   "migration": "20261111429940_vorschuss_abzug_monat_garde.sql",
+   "bancs": [
+    "src/__tests__/m2-zero-lohn-srv/a-abzuege-und-rejeu-mois-clos-pglite.test.js",
+    "src/__tests__/m2-zero-lohn-srv/a2-vorschuss-monat-ein-pglite.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 158,
+   "schluessel": "lohn:freigabe_monat_garde",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('lohn:freigabe_monat_garde','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'lohn:freigabe_monat_garde' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'lohn:freigabe_monat_garde' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "B",
+   "fiche": "docs/schalter/lohn-freigabe-monat-garde.md",
+   "sonde_fiche": true,
+   "migration": "20261111420900_s_lohn_freigabe_monat_garde_schalter.sql",
+   "bancs": [
+    "src/__tests__/m2-s-chantier/lohn-freigabe-monat-garde-pglite.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 159,
+   "schluessel": "planung:monat_zu_server",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('planung:monat_zu_server','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'planung:monat_zu_server' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'planung:monat_zu_server' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "B",
+   "fiche": "docs/schalter/planung-monat-zu-server.md",
+   "sonde_fiche": true,
+   "migration": "20261112431130_m2_t14_plan_monat_zu_server.sql",
+   "bancs": [
+    "src/__tests__/t14-1112/plan-monat-zu-server-pglite.test.js",
+    "src/data/__tests__/t14-plan-monat-geschlossen-meldung.test.js"
+   ],
+   "konten_betroffen": null
+  }
+ ],
+ "L09-B-mois-clos_notiz": "Mois clos au serveur (paie et plan). monat_schluessel_zuerst EN PREMIER. Seuls les chemins hors app (REST, script, vieux client) sont refusés.",
+ "L10-B-formes": [
+  {
+   "nr": 160,
+   "schluessel": "antraege.form_check",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('antraege.form_check','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'antraege.form_check' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'antraege.form_check' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "B",
+   "fiche": "docs/schalter/antraege-form-check.md",
+   "sonde_fiche": true,
+   "migration": "20261111429850_e8_antraege_form_check.sql",
+   "bancs": [
+    "src/__tests__/zero-e8-1111/e8-antraege-form-pglite.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 161,
+   "schluessel": "material.rueckgabe_ganze_stueck",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('material.rueckgabe_ganze_stueck','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'material.rueckgabe_ganze_stueck' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'material.rueckgabe_ganze_stueck' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "B",
+   "fiche": "docs/schalter/material-rueckgabe-ganze-stueck.md",
+   "sonde_fiche": false,
+   "migration": "20261111429320_m2_material_rueckgabe_ganze_stueck.sql",
+   "bancs": [
+    "src/__tests__/audit-1111/material-rueckgabe-ganze-stueck-pglite.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 162,
+   "schluessel": "material_stueck_ganz",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('material_stueck_ganz','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'material_stueck_ganz' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'material_stueck_ganz' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "B",
+   "fiche": "docs/schalter/ETAT-CIBLE.json",
+   "sonde_fiche": false,
+   "migration": "20261111307000_material_rueckgabe_stueck_ganz.sql",
+   "bancs": [
+    "src/__tests__/corr-g3-divers-1111/p004-01-stueck-ganz-pglite.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 163,
+   "schluessel": "kraftstoff.beleg_geldfelder_fest",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('kraftstoff.beleg_geldfelder_fest','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'kraftstoff.beleg_geldfelder_fest' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'kraftstoff.beleg_geldfelder_fest' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "B",
+   "fiche": "docs/schalter/kraftstoff-beleg-geldfelder-fest.md",
+   "sonde_fiche": false,
+   "migration": "20261111429400_m2_kraftstoff_beleg_geldfelder_fest.sql",
+   "bancs": [
+    "src/__tests__/audit-flotte-1111/kraftstoff-schreiben-server.test.js",
+    "src/__tests__/zero-flotte-1111/rejeu-pglite.test.js",
+    "src/__tests__/zero-flotte-1111/w04-beleg-geldfelder-pglite.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 164,
+   "schluessel": "kraftstoff.ma_doppel_lesen",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('kraftstoff.ma_doppel_lesen','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'kraftstoff.ma_doppel_lesen' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'kraftstoff.ma_doppel_lesen' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "B",
+   "fiche": "docs/schalter/kraftstoff-ma-doppel-lesen.md",
+   "sonde_fiche": false,
+   "migration": "20261111429410_m2_kraftstoff_ma_doppel_lesen.sql",
+   "bancs": [
+    "src/__tests__/audit-flotte-1111/kraftstoff-schreiben-server.test.js",
+    "src/__tests__/zero-flotte-1111/w03-ma-doppel-lesen-pglite.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 165,
+   "schluessel": "mitarbeiter.delete_zu",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('mitarbeiter.delete_zu','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'mitarbeiter.delete_zu' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'mitarbeiter.delete_zu' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "B",
+   "fiche": "docs/schalter/mitarbeiter-delete-zu.md",
+   "sonde_fiche": false,
+   "migration": "20261111429200_m2_mitarbeiter_delete_zu_schalter.sql",
+   "bancs": [
+    "src/__tests__/m2-audit-verwaltung/av-01-mitarbeiter-delete-rest.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 166,
+   "schluessel": "fuhrpark.rf2_archiv",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('fuhrpark.rf2_archiv','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'fuhrpark.rf2_archiv' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'fuhrpark.rf2_archiv' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "B",
+   "fiche": "docs/schalter/fuhrpark-rf2-archiv.md",
+   "sonde_fiche": false,
+   "migration": "20261111429420_m2_fuhrpark_rf2_archiv.sql",
+   "bancs": [
+    "src/__tests__/audit-flotte-1111/fuhrpark-R-01-loeschen-server.test.js",
+    "src/__tests__/zero-flotte-1111/r01-rf2-archiv-pglite.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 167,
+   "schluessel": "stammdaten.loehne_entfernen_lohn",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('stammdaten.loehne_entfernen_lohn','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'stammdaten.loehne_entfernen_lohn' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'stammdaten.loehne_entfernen_lohn' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "B",
+   "fiche": "docs/schalter/stammdaten-loehne-entfernen-lohn.md",
+   "sonde_fiche": false,
+   "migration": "20261111428900_m2_loehne_entfernen_durch_lohn.sql",
+   "bancs": [
+    "src/__tests__/zero-p059-1-1111/faille-370-loehne-nur-entfernen-pglite.test.js",
+    "src/__tests__/zero-p059-1-1111/mit-428800-beide-reihenfolgen-pglite.test.js",
+    "src/__tests__/zero-p059-1-1111/p059-1-lohn-darf-blob-von-loehne-befreien-pglite.test.js"
+   ],
+   "konten_betroffen": null
+  }
+ ],
+ "L10-B-formes_notiz": "Formes et champs fixes : refus de données impossibles, aucun geste d écran perdu.",
+ "L11-B-divers": [
+  {
+   "nr": 168,
+   "schluessel": "nummern_server",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('nummern_server','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'nummern_server' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'nummern_server' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "B",
+   "fiche": "docs/schalter/nummern-server.md",
+   "sonde_fiche": true,
+   "migration": "20261111107000_lot_g_nummer_ziehen.sql",
+   "bancs": [
+    "src/__tests__/lot-g-1111/nummer-ziehen-pglite.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 169,
+   "schluessel": "offline_sensibel",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('offline_sensibel','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'offline_sensibel' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'offline_sensibel' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "B",
+   "fiche": "docs/schalter/offline-sensibel.md",
+   "sonde_fiche": false,
+   "migration": null,
+   "bancs": [
+    "src/__tests__/lot-g-1111/offline-sensibel-file.test.js",
+    "src/__tests__/urgence-2210-nichts-wartet-auf-ok.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 170,
+   "schluessel": "schreib_ohne_lesen",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('schreib_ohne_lesen','refus') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'schreib_ohne_lesen' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'schreib_ohne_lesen' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "refus",
+   "klasse": "B",
+   "fiche": "docs/schalter/schreib-ohne-lesen.md",
+   "sonde_fiche": false,
+   "migration": null,
+   "bancs": [
+    "src/__tests__/lot-g-1111/schreib-ohne-lesen.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 171,
+   "schluessel": "ln.als_erhalten_p062",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('ln.als_erhalten_p062','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'ln.als_erhalten_p062' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'ln.als_erhalten_p062' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "B",
+   "fiche": "docs/schalter/ln.als_erhalten_p062.md",
+   "sonde_fiche": false,
+   "migration": null,
+   "bancs": [
+    "src/__tests__/audit-ba13/ln-01-als-erhalten-ohne-p062.rouge.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 172,
+   "schluessel": "ma:antraege_per_id",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('ma:antraege_per_id','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'ma:antraege_per_id' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'ma:antraege_per_id' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "B",
+   "fiche": "docs/schalter/ma-antraege_per_id.md",
+   "sonde_fiche": false,
+   "migration": null,
+   "bancs": [
+    "src/__tests__/m1-fix-sicht03-1112/sicht03-homonymes.test.js",
+    "src/__tests__/m2-audit-lib-1112/sicht-03-ma-antraege-per-id.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 173,
+   "schluessel": "chat_nebendaten",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('chat_nebendaten','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'chat_nebendaten' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'chat_nebendaten' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "B",
+   "fiche": "docs/schalter/chat-nebendaten.md",
+   "sonde_fiche": false,
+   "migration": "20261111208000_chat_faeden_nebendaten_verschieben.sql",
+   "bancs": [
+    "src/__tests__/rev-chat-1111/d3-nebendaten-verschieben-pglite.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 174,
+   "schluessel": "bestaetigung.stellvertretend_nur_app",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('bestaetigung.stellvertretend_nur_app','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'bestaetigung.stellvertretend_nur_app' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'bestaetigung.stellvertretend_nur_app' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "B",
+   "fiche": "docs/schalter/bestaetigung-stellvertretend-nur-app.md",
+   "sonde_fiche": true,
+   "migration": "20261111429700_ad5_bestaetigung_stellvertretend.sql",
+   "bancs": [
+    "src/__tests__/conf2-1112/conf2-stellvertretend-ad5-pglite.test.js",
+    "src/__tests__/zero-ad5-1111/ad5-stellvertretend-pglite.test.js"
+   ],
+   "konten_betroffen": null
+  },
+  {
+   "nr": 175,
+   "schluessel": "schicht:nach_versand_streng",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('schicht:nach_versand_streng','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'schicht:nach_versand_streng' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'schicht:nach_versand_streng' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "B",
+   "fiche": "docs/schalter/ETAT-CIBLE.json",
+   "sonde_fiche": false,
+   "migration": "20261111430000_schicht_nach_versand_auch_vergangen.sql",
+   "bancs": [
+    "src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js",
+    "src/modules/einsatzsteuerung/__tests__/hotfix-0611-rpc-woche-pglite.test.js"
+   ],
+   "konten_betroffen": null
+  }
+ ],
+ "L11-B-divers_notiz": "Numéros serveur, file hors ligne, écriture sans lecture, LN décidé entre-temps, homonymes Anträge, chat.",
+ "C1-LN-droits": [
+  {
+   "nr": 176,
+   "schluessel": "ln:ordre_entscheid_ln",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('ln:ordre_entscheid_ln','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'ln:ordre_entscheid_ln' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'ln:ordre_entscheid_ln' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "C",
+   "fiche": "docs/schalter/ln-ordre-entscheid-ln.md",
+   "sonde_fiche": false,
+   "migration": "20261112432110_ln_ordre_w6_porte_ln.sql",
+   "bancs": [
+    "src/__tests__/ln-ordre-1112/w6-entscheid-ln.test.js"
+   ],
+   "konten_betroffen": "les profils hors LN perdent la décision sur un LN (fiche ln-ordre-entscheid-ln.md)"
+  },
+  {
+   "nr": 177,
+   "schluessel": "dokumente:umlauf_natur",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('dokumente:umlauf_natur','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'dokumente:umlauf_natur' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'dokumente:umlauf_natur' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "C",
+   "fiche": "docs/schalter/ln-ordre-umlauf-natur.md",
+   "sonde_fiche": true,
+   "migration": "20261112432100_ln_ordre_umlauf_natur.sql",
+   "bancs": [
+    "src/__tests__/ln-ordre-1112/umlauf-natur-pglite.test.js"
+   ],
+   "konten_betroffen": "les lecteurs v_umlauf ne voient plus que « korrektur_angefordert » (fuite fermée)"
+  },
+  {
+   "nr": 178,
+   "schluessel": "ln.box_manuell_nur_ln",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('ln.box_manuell_nur_ln','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'ln.box_manuell_nur_ln' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'ln.box_manuell_nur_ln' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "C",
+   "fiche": "docs/schalter/ln.box_manuell_nur_ln.md",
+   "sonde_fiche": false,
+   "migration": null,
+   "bancs": [
+    "src/__tests__/audit-ba13/ln-08-postfach-teamleiter-akzeptiert.rouge.test.js"
+   ],
+   "konten_betroffen": "profils hors domaine ln : plus de Box manuell (dépôt LN reste, sans confirmation de période)"
+  },
+  {
+   "nr": 179,
+   "schluessel": "ln_einreichen_streng",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('ln_einreichen_streng','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'ln_einreichen_streng' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'ln_einreichen_streng' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "C",
+   "fiche": "docs/schalter/lot-l-sicherheit.md",
+   "sonde_fiche": true,
+   "migration": "20261111111200_lot_l_einreichen_garde_ohne_claim.sql",
+   "bancs": [
+    "src/__tests__/lot-l-sicherheit/l3-einreichen-garde-pglite.test.js"
+   ],
+   "konten_betroffen": "compte bureau sans fiche MA et sans ln.bearbeiten : plus de dépôt LN hors Sakra"
+  },
+  {
+   "nr": 180,
+   "schluessel": "chantier:foto_eigen",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('chantier:foto_eigen','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'chantier:foto_eigen' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'chantier:foto_eigen' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "C",
+   "fiche": "docs/schalter/chantier-foto-eigen.md",
+   "sonde_fiche": true,
+   "migration": "20261112418540_s_chantier_foto_eigen_schalter.sql",
+   "bancs": [
+    "src/__tests__/m2-s-chantier/foto-eigen-pglite.test.js"
+   ],
+   "konten_betroffen": "foto:<maId> exige mitarbeiter.write ; foto:d:<email> au seul titulaire ou sonder.vollzugriff"
+  },
+  {
+   "nr": 181,
+   "schluessel": "chantier:spiegel_lesen_wie_kv",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('chantier:spiegel_lesen_wie_kv','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'chantier:spiegel_lesen_wie_kv' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'chantier:spiegel_lesen_wie_kv' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "C",
+   "fiche": "docs/schalter/chantier-spiegel-lesen-wie-kv.md",
+   "sonde_fiche": true,
+   "migration": "20261111421500_s_chantier_spiegel_lesen_wie_kv_schalter.sql",
+   "bancs": [
+    "src/__tests__/m2-s-chantier/spiegel-lesen-wie-kv-pglite.test.js"
+   ],
+   "konten_betroffen": "les miroirs ne montrent plus que la part KV (lecteurs qui voyaient plus que la KV)"
+  }
+ ],
+ "C1-LN-droits_notiz": "STAGING SEUL. Retraits LN et chantier.",
+ "C2-antraege": [
+  {
+   "nr": 182,
+   "schluessel": "antraege.sonstige_tabelle_garde",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('antraege.sonstige_tabelle_garde','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'antraege.sonstige_tabelle_garde' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'antraege.sonstige_tabelle_garde' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "C",
+   "fiche": "docs/schalter/antraege-sonstige-tabelle-garde.md",
+   "sonde_fiche": true,
+   "migration": "20261111429941_sonstige_antraege_tabelle_garde.sql",
+   "bancs": [
+    "src/__tests__/m2-zero-lohn-srv/a-abzuege-und-rejeu-mois-clos-pglite.test.js",
+    "src/__tests__/m2-zero-lohn-srv/a3-sonstige-antraege-tabelle-ein-pglite.test.js"
+   ],
+   "konten_betroffen": "Einsatzleiter, Verwaltung : décider/créer décidé un Vorschuss (table) ; Lohn, Admin : retenue sur mois clos"
+  },
+  {
+   "nr": 183,
+   "schluessel": "antraege.tausch_nur_entscheider",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('antraege.tausch_nur_entscheider','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'antraege.tausch_nur_entscheider' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'antraege.tausch_nur_entscheider' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "C",
+   "fiche": "docs/schalter/antraege-tausch-nur-entscheider.md",
+   "sonde_fiche": true,
+   "migration": "20261111429840_tausch_nur_entscheider.sql",
+   "bancs": [
+    "src/__tests__/audit-komm-1111/s2-tausch-genehmigt-ohne-recht-pglite.test.js",
+    "src/__tests__/zero-tausch-1111/tausch-nur-entscheider-pglite.test.js"
+   ],
+   "konten_betroffen": "tout profil sans sonder.antrag_tausch : décider un Tausch"
+  },
+  {
+   "nr": 184,
+   "schluessel": "antraege.vorschuss_nicht_selbst",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('antraege.vorschuss_nicht_selbst','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'antraege.vorschuss_nicht_selbst' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'antraege.vorschuss_nicht_selbst' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "C",
+   "fiche": "docs/schalter/antraege.vorschuss_nicht_selbst.md",
+   "sonde_fiche": true,
+   "migration": "20261111429100_s2_vorschuss_nicht_selbst.sql",
+   "bancs": [
+    "src/__tests__/audit-komm-1111/s2-vorschuss-selbst-genehmigen-pglite.test.js"
+   ],
+   "konten_betroffen": "Admin, GF, Lohn : décider SON PROPRE Vorschuss"
+  },
+  {
+   "nr": 185,
+   "schluessel": "antraege_daten_nur_ansicht",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('antraege_daten_nur_ansicht','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'antraege_daten_nur_ansicht' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'antraege_daten_nur_ansicht' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "C",
+   "fiche": "docs/schalter/lot-l-sicherheit.md",
+   "sonde_fiche": true,
+   "migration": "20261111111970_lot_l_antraege_daten_nur_mit_ansicht.sql",
+   "bancs": [
+    "src/__tests__/lot-l-sicherheit/l15-antraege-daten-nur-mit-ansicht-pglite.test.js",
+    "src/__tests__/lot-l-sicherheit/l9-l15-rejeu-ordre-pglite.test.js",
+    "src/__tests__/zero-preuve-ein-1111/antraege-liste-kurz-ein-pglite.test.js"
+   ],
+   "konten_betroffen": "porteurs de antraege.daten_lesen sans schreiben.antraege : lecture de state:antraege"
+  },
+  {
+   "nr": 186,
+   "schluessel": "komm:antraege_ansicht",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('komm:antraege_ansicht','eigene') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'komm:antraege_ansicht' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'komm:antraege_ansicht' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "eigene",
+   "klasse": "C",
+   "fiche": "docs/schalter/komm-antraege-ansicht.md",
+   "sonde_fiche": true,
+   "migration": "20261112431180_antraege_eigene_ohne_ansicht.sql",
+   "bancs": [
+    "src/__tests__/antraege-eigene-1112/antraege-eigene-pglite.test.js",
+    "src/__tests__/antraege-eigene-1112/antraege-eigene-team.test.jsx",
+    "src/__tests__/rev-dispoteam-1111/parcours/p085-komm-antraege-ohne-recht.test.jsx"
+   ],
+   "konten_betroffen": "8 profils sans vue antr (unterkunft, fahrgemeinschaft, statistiker, kraftstoff, fuhrpark, material, lnb, projektmanager) : ne voient plus que LEURS Anträge"
+  },
+  {
+   "nr": 187,
+   "schluessel": "datei_name_eindeutig",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('datei_name_eindeutig','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'datei_name_eindeutig' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'datei_name_eindeutig' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "C",
+   "fiche": "docs/schalter/lot-l-antraege-eigen-strikt.md",
+   "sonde_fiche": true,
+   "migration": "20261111111940_lot_l_datei_namensrueckfall_nur_eindeutig.sql",
+   "bancs": [
+    "src/__tests__/lot-l-f-l2-2/antraege-homonym-eigen-strikt-pglite.test.js"
+   ],
+   "konten_betroffen": "MA : son vieil Antrag sans maId n est plus lisible en entier (fichier) jusqu à la maId"
+  }
+ ],
+ "C2-antraege_notiz": "STAGING SEUL. Retraits Anträge.",
+ "C3-vues": [
+  {
+   "nr": 188,
+   "schluessel": "verlauf:lohn_verdeckt",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('verlauf:lohn_verdeckt','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'verlauf:lohn_verdeckt' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'verlauf:lohn_verdeckt' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "C",
+   "fiche": "docs/schalter/verlauf-lohn-verdeckt.md",
+   "sonde_fiche": true,
+   "migration": "20261112431350_m2_verlauf_lohn_verdeckt.sql",
+   "bancs": [
+    "src/__tests__/m2-431410-1112/fixture-20261112418650.sql",
+    "src/__tests__/m2-431410-1112/verlauf-lohn-crlf-pglite.test.js",
+    "src/__tests__/m2-verlauf-lohn-1112/verlauf-lohn-kosten-pglite.test.js",
+    "src/__tests__/m2-verlauf-lohn-1112/verlauf-lohn-verdeckt-pglite.test.js"
+   ],
+   "konten_betroffen": "tout rôle sans lohn.betraege_lesen : montants de paie masqués dans le Verlauf"
+  },
+  {
+   "nr": 189,
+   "schluessel": "verlauf:lohnsatz_maske",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('verlauf:lohnsatz_maske','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'verlauf:lohnsatz_maske' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'verlauf:lohnsatz_maske' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "C",
+   "fiche": "docs/schalter/verlauf-lohnsatz-maske.md",
+   "sonde_fiche": true,
+   "migration": "20261111304000_rev_verlauf_h1_lohnsatz_maske_helfer.sql",
+   "bancs": [
+    "src/modules/verlauf/__tests__/f080-schalter-aus-an.test.js",
+    "src/modules/verlauf/__tests__/n26-lohnsatz-maske-entwurf-pglite.test.js"
+   ],
+   "konten_betroffen": "tout profil sauf Admin, GF, Lohn : taux horaires masqués dans le Verlauf"
+  },
+  {
+   "nr": 190,
+   "schluessel": "verlauf_richtigstellung_recht",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('verlauf_richtigstellung_recht','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'verlauf_richtigstellung_recht' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'verlauf_richtigstellung_recht' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "C",
+   "fiche": "docs/schalter/lot-l-sicherheit.md",
+   "sonde_fiche": true,
+   "migration": "20261111111930_lot_l_verlauf_richtigstellung_nur_wer_alles_liest.sql",
+   "bancs": [
+    "src/__tests__/lot-l-sicherheit/l12-verlauf-richtigstellung-recht-pglite.test.js",
+    "src/__tests__/lot-l-sicherheit/l9-l15-rejeu-ordre-pglite.test.js"
+   ],
+   "konten_betroffen": "qui ne lit pas tout le journal : plus de Richtigstellung"
+  },
+  {
+   "nr": 191,
+   "schluessel": "personalakte_datei_folgt",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('personalakte_datei_folgt','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'personalakte_datei_folgt' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'personalakte_datei_folgt' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "C",
+   "fiche": "docs/schalter/lot-l-sicherheit.md",
+   "sonde_fiche": true,
+   "migration": "20261111111900_lot_l_personalakte_datei_folgt_der_zeile.sql",
+   "bancs": [
+    "src/__tests__/lot-l-sicherheit/l10-personalakte-datei-pglite.test.js",
+    "src/__tests__/lot-l-sicherheit/l9-l15-rejeu-ordre-pglite.test.js",
+    "src/__tests__/m2-s-chantier/datei-ma-vorkommen-pglite.test.js",
+    "src/__tests__/m2-s-chantier/datei-vorkommen-pglite.test.js"
+   ],
+   "konten_betroffen": "compte bureau qui connaît la clé sans lire la ligne state:personal… : plus de lecture du fichier"
+  },
+  {
+   "nr": 192,
+   "schluessel": "statistik:regeln_lesen",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('statistik:regeln_lesen','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'statistik:regeln_lesen' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'statistik:regeln_lesen' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "C",
+   "fiche": "docs/schalter/statistik-regeln-lesen.md",
+   "sonde_fiche": true,
+   "migration": "20261112402190_t26_wirtschaftsregeln_lesen_statistik.sql",
+   "bancs": [
+    "src/__tests__/t26-1112/wirtschaftsregeln-lesen-statistik-pglite.test.js"
+   ],
+   "konten_betroffen": "tout profil sans statistik.select / regeln.write : 0 ligne (aucun lecteur client)"
+  },
+  {
+   "nr": 193,
+   "schluessel": "glocke:kraftstoff_geld_buero",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('glocke:kraftstoff_geld_buero','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'glocke:kraftstoff_geld_buero' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'glocke:kraftstoff_geld_buero' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "C",
+   "fiche": "docs/schalter/glocke-kraftstoff-geld-buero.md",
+   "sonde_fiche": true,
+   "migration": "20261112431240_m2_glocke_kraftstoff_geld_buero.sql",
+   "bancs": [
+    "src/__tests__/m2-glocke-geld-1112/glocke-kraftstoff-geld-buero-pglite.test.js"
+   ],
+   "konten_betroffen": "session bureau sans kraftstoff.select ni profil master/chefin/statistiker/lohn/kraftstoff/fuhrpark : cloches Kraftstoff sans montants"
+  },
+  {
+   "nr": 194,
+   "schluessel": "smart.bilanz_lesen_recht",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('smart.bilanz_lesen_recht','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'smart.bilanz_lesen_recht' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'smart.bilanz_lesen_recht' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "C",
+   "fiche": "docs/schalter/smart-bilanz-lesen-recht.md",
+   "sonde_fiche": true,
+   "migration": "20261111429930_smart_bilanz_lesen_recht.sql",
+   "bancs": [
+    "src/__tests__/w2/m02-manifest-rekonstruktion-pglite.test.js",
+    "src/__tests__/zero-smart-bilanz-1111/smart-bilanz-lesen-recht-pglite.test.js"
+   ],
+   "konten_betroffen": "11 profils (einsatzleiter, unterkunft, fahrgemeinschaft, statistiker, projektmanager, lohn, kraftstoff, fuhrpark, verwaltung, materialwirtschaft, lnb) : lecture de l instantané Bilanz (aucun écran ne le montrait)"
+  }
+ ],
+ "C3-vues_notiz": "STAGING SEUL. Retraits de vue (Verlauf, Personalakte, Statistik, cloches, Bilanz).",
+ "C4-gestes": [
+  {
+   "nr": 195,
+   "schluessel": "admin.passwort_nur_rechte",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('admin.passwort_nur_rechte','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'admin.passwort_nur_rechte' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'admin.passwort_nur_rechte' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "C",
+   "fiche": "docs/schalter/admin-passwort-nur-rechte.md",
+   "sonde_fiche": false,
+   "migration": null,
+   "bancs": [
+    "src/__tests__/zero-aus-edge-1111/aus02-passwort-nur-rechte.test.js"
+   ],
+   "konten_betroffen": "GF : poser un mot de passe sur un compte GF ou Lohn (seul l Admin)"
+  },
+  {
+   "nr": 196,
+   "schluessel": "lo_setzen_nur_schreiber",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('lo_setzen_nur_schreiber','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'lo_setzen_nur_schreiber' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'lo_setzen_nur_schreiber' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "C",
+   "fiche": "docs/schalter/lo-setzen-nur-schreiber.md",
+   "sonde_fiche": true,
+   "migration": null,
+   "bancs": [
+    "src/__tests__/lot-c-app-1111/p078-f1-f2-lohn-und-erloes-nur-mit-recht.test.js"
+   ],
+   "konten_betroffen": "qm, teamleiter, statistiker : « übernehmen » ; lohn : « LO setzen » (le serveur refusait déjà l écriture)"
+  },
+  {
+   "nr": 197,
+   "schluessel": "plan:treffpunkt_nur_uk_kraft",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('plan:treffpunkt_nur_uk_kraft','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'plan:treffpunkt_nur_uk_kraft' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'plan:treffpunkt_nur_uk_kraft' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "C",
+   "fiche": "docs/schalter/plan-treffpunkt-nur-uk-kraft.md",
+   "sonde_fiche": false,
+   "migration": null,
+   "bancs": [
+    "src/__tests__/hotfix-flotte-1111/treffpunkt-schalter.test.js"
+   ],
+   "konten_betroffen": "Einsatzleitung, Teamleiter, autres planificateurs : modifier le Treffpunkt (reste master, chefin, unterkunft, kraftstoff)"
+  },
+  {
+   "nr": 198,
+   "schluessel": "stunden_ohne_plan_write",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('stunden_ohne_plan_write','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'stunden_ohne_plan_write' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'stunden_ohne_plan_write' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "C",
+   "fiche": "docs/schalter/lot-l-sicherheit.md",
+   "sonde_fiche": true,
+   "migration": "20261111111950_lot_l_stunden_schreiben_nicht_mit_plan_write_allein.sql",
+   "bancs": [
+    "src/__tests__/fautes-serveur-1112/comptage-lecture-seule-pglite.test.js",
+    "src/__tests__/fautes-serveur-1112/p082-material-schreibt-keine-stunden-ein-pglite.test.js",
+    "src/__tests__/lot-l-sicherheit/l14-stunden-nicht-mit-plan-write-pglite.test.js",
+    "src/__tests__/lot-l-sicherheit/l14b-stunden-1950-ohne-1960-pglite.test.js"
+   ],
+   "konten_betroffen": "porteurs de plan.write sans plan.anlegen : écrire les heures (ist, wa, conf, conf2, durchfuehrung, anwesen)"
+  },
+  {
+   "nr": 199,
+   "schluessel": "dispoprofile_fremd_fest",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('dispoprofile_fremd_fest','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'dispoprofile_fremd_fest' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'dispoprofile_fremd_fest' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "C",
+   "fiche": "docs/schalter/lot-l-sicherheit.md",
+   "sonde_fiche": true,
+   "migration": "20261111111500_lot_l_dispoprofile_fremde_eintraege_fest.sql",
+   "bancs": [
+    "src/__tests__/hygiene-base/c-eventlog-stand-ohne-transition-pglite.test.js",
+    "src/__tests__/lot-l-sicherheit/l6-dispoprofile-fremd-fest-pglite.test.js"
+   ],
+   "konten_betroffen": "plus d écriture des dispoprofiles d un autre ; EXECUTE retiré à authenticated"
+  },
+  {
+   "nr": 200,
+   "schluessel": "inaktiv_ohne_identitaet",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('inaktiv_ohne_identitaet','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'inaktiv_ohne_identitaet' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'inaktiv_ohne_identitaet' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "C",
+   "fiche": "docs/schalter/lot-l-sicherheit.md",
+   "sonde_fiche": true,
+   "migration": "20261111111600_lot_l_inaktives_konto_ohne_identitaet.sql",
+   "bancs": [
+    "src/__tests__/lot-l-sicherheit/l7-inaktives-konto-pglite.test.js"
+   ],
+   "konten_betroffen": "compte désactivé avec jeton valide : plus « lui-même » (fiches de paie, documents)"
+  },
+  {
+   "nr": 201,
+   "schluessel": "werksreset.nur_sonderrecht",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('werksreset.nur_sonderrecht','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'werksreset.nur_sonderrecht' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'werksreset.nur_sonderrecht' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "C",
+   "fiche": "docs/schalter/werksreset-nur-sonderrecht.md",
+   "sonde_fiche": false,
+   "migration": "20261111429520_aus08_werksreset_nur_sonderrecht.sql",
+   "bancs": [
+    "src/__tests__/m2-audit-serveur/aus-06-08-anciens-constats.test.js"
+   ],
+   "konten_betroffen": "werksreset réservé au droit spécial (fiche : « à trancher »)"
+  },
+  {
+   "nr": 202,
+   "schluessel": "projekte:loeschen-nur-mit-nachtrag",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('projekte:loeschen-nur-mit-nachtrag','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'projekte:loeschen-nur-mit-nachtrag' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'projekte:loeschen-nur-mit-nachtrag' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "C",
+   "fiche": "docs/schalter/projekte-loeschen-nur-mit-nachtrag.md",
+   "sonde_fiche": true,
+   "migration": "20261112418620_itfails_c2_projekt_loeschen_nur_mit_nachtrag.sql",
+   "bancs": [
+    "src/__tests__/m2-s-chantier/pd-projekte-rechte-pglite.test.js",
+    "src/modules/projekte/__tests__/itfails-c2-pd05-loeschen-nur-mit-nachtrag.test.jsx"
+   ],
+   "konten_betroffen": "suppression de projet retirée sauf avec Nachtrag (décision du propriétaire 12.11 13:48Z)"
+  }
+ ],
+ "C4-gestes_notiz": "STAGING SEUL. Retraits de gestes.",
+ "C5-plan-ki": [
+  {
+   "nr": 203,
+   "schluessel": "planung:arbzg_streng",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('planung:arbzg_streng','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'planung:arbzg_streng' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'planung:arbzg_streng' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "C",
+   "fiche": "docs/schalter/ETAT-CIBLE.json",
+   "sonde_fiche": false,
+   "migration": "20261112402110_t37_arbzg_streng.sql",
+   "bancs": [
+    "src/lib/__tests__/t37-arbzg-streng-server-pglite.test.js",
+    "src/lib/__tests__/t37b-arbzg-server-frei-pglite.test.js",
+    "src/modules/assistent/__tests__/arbzg-zelle.test.js",
+    "src/modules/assistent/__tests__/ja5-hoest-tueren.test.js"
+   ],
+   "konten_betroffen": "planificateurs : poser une Schicht qui viole l ArbZG (refusée au serveur)"
+  },
+  {
+   "nr": 204,
+   "schluessel": "josan.arbzg_tor",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('josan.arbzg_tor','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'josan.arbzg_tor' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'josan.arbzg_tor' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "C",
+   "fiche": "docs/schalter/josan-arbzg-tor.md",
+   "sonde_fiche": true,
+   "migration": null,
+   "bancs": [
+    "src/modules/assistent/__tests__/arbzg-zelle.test.js"
+   ],
+   "konten_betroffen": "planificateurs : poser un nom qui viole l ArbZG (refusé avant écriture ; retirer reste permis)"
+  },
+  {
+   "nr": 205,
+   "schluessel": "kraftstoff:motiv_pflicht",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('kraftstoff:motiv_pflicht','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'kraftstoff:motiv_pflicht' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'kraftstoff:motiv_pflicht' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "C",
+   "fiche": "docs/schalter/kraftstoff-motiv-pflicht.md",
+   "sonde_fiche": true,
+   "migration": "20261112431330_m2_kraftstoff_motiv_pflicht.sql",
+   "bancs": [
+    "src/__tests__/m2-motiv-pflicht-1112/motiv-pflicht-porte.test.js",
+    "src/__tests__/m2-motiv-pflicht-1112/motiv-pflicht-server-pglite.test.js"
+   ],
+   "konten_betroffen": "MA et bureau : demande Kraftstoff hors plan SANS motif"
+  },
+  {
+   "nr": 206,
+   "schluessel": "lohn.ma_uuid_eindeutig",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('lohn.ma_uuid_eindeutig','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'lohn.ma_uuid_eindeutig' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'lohn.ma_uuid_eindeutig' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "C",
+   "fiche": "docs/schalter/lohn-ma-uuid-eindeutig.md",
+   "sonde_fiche": true,
+   "migration": "20261111429530_l28_lohn_ma_uuid_eindeutig.sql",
+   "bancs": [
+    "src/__tests__/zero-l28-1111/l28-lohn-ma-uuid-pglite.test.js",
+    "src/modules/lohn/__tests__/audit-1111/l28-lohn-ma-uuid-aktiv.rouge.test.js"
+   ],
+   "konten_betroffen": "deux actifs homonymes : perdent le lien automatique par NOM de la ligne de paie"
+  },
+  {
+   "nr": 207,
+   "schluessel": "chat:tabellen_schutz",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('chat:tabellen_schutz','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'chat:tabellen_schutz' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'chat:tabellen_schutz' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "C",
+   "fiche": "docs/schalter/chat-tabellen-schutz.md",
+   "sonde_fiche": false,
+   "migration": "20261111111100_lot_l_nachrichten_nur_eigene_aendern.sql",
+   "bancs": [
+    "src/__tests__/m2-s-komm/lot3-chat-tabellen-pglite.test.js"
+   ],
+   "konten_betroffen": "appel direct : modifier/retirer le message d un autre (fiche : demander d abord si une modération bureau est voulue)"
+  },
+  {
+   "nr": 208,
+   "schluessel": "smart.kein_modell",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('smart.kein_modell','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'smart.kein_modell' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'smart.kein_modell' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "C",
+   "fiche": "docs/schalter/smart-kein-modell.md",
+   "sonde_fiche": true,
+   "migration": null,
+   "bancs": [
+    "src/modules/assistent/__tests__/kein-modell-netz-16.test.js",
+    "src/modules/assistent/__tests__/kein-modell.test.js"
+   ],
+   "konten_betroffen": "les 16 profils : plus aucun appel au modèle KI (bouton KI muet) — CH13, décision du propriétaire"
+  }
+ ],
+ "C5-plan-ki_notiz": "STAGING SEUL. ArbZG strict (T37 + JA4), motif Kraftstoff, homonymes paie, moderation chat, KI coupé.",
+ "C6-montants-paie": [
+  {
+   "nr": 209,
+   "schluessel": "lohn:bestaetigt_ein_richter",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('lohn:bestaetigt_ein_richter','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'lohn:bestaetigt_ein_richter' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'lohn:bestaetigt_ein_richter' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "C",
+   "fiche": "docs/schalter/lohn-bestaetigt-ein-richter.md",
+   "sonde_fiche": false,
+   "migration": null,
+   "bancs": [
+    "src/modules/lohn/__tests__/bestaetigt-zwei-richter-1112.test.js"
+   ],
+   "konten_betroffen": "MONTANT : Schichten confirmées sous une ancienne graphie de clé deviennent payées"
+  },
+  {
+   "nr": 210,
+   "schluessel": "lohn:feiertag_stundengenau",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('lohn:feiertag_stundengenau','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'lohn:feiertag_stundengenau' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'lohn:feiertag_stundengenau' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "C",
+   "fiche": "docs/schalter/lohn-feiertag-stundengenau.md",
+   "sonde_fiche": false,
+   "migration": null,
+   "bancs": [
+    "src/modules/lohn/__tests__/t47-feiertag-stundengenau-1112.test.js"
+   ],
+   "konten_betroffen": "MONTANT : heures de nuit sur jour férié comptées à l heure (dès 01.12.2026)"
+  },
+  {
+   "nr": 211,
+   "schluessel": "lohn:minijob_baustelle_mindest",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('lohn:minijob_baustelle_mindest','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'lohn:minijob_baustelle_mindest' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'lohn:minijob_baustelle_mindest' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "C",
+   "fiche": "docs/schalter/lohn-minijob-baustelle-mindest.md",
+   "sonde_fiche": false,
+   "migration": null,
+   "bancs": [
+    "src/modules/lohn/__tests__/t47d-minijob-baustelle-8h-1112.test.js"
+   ],
+   "konten_betroffen": "MONTANT : plancher journalier pour Minijob sur Baustelle"
+  },
+  {
+   "nr": 212,
+   "schluessel": "lohn:urlaub_ohne_vertrag_unbezahlt",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('lohn:urlaub_ohne_vertrag_unbezahlt','an') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'lohn:urlaub_ohne_vertrag_unbezahlt' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'lohn:urlaub_ohne_vertrag_unbezahlt' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "an",
+   "klasse": "C",
+   "fiche": "docs/schalter/lohn-urlaub-ohne-vertrag-unbezahlt.md",
+   "sonde_fiche": false,
+   "migration": null,
+   "bancs": [
+    "src/__tests__/l-refus-9b/ba06-b2-urlaub-ohne-vertrag.test.js"
+   ],
+   "konten_betroffen": "MONTANT : Urlaub d un MA sans Vertragsart n est plus payé"
+  },
+  {
+   "nr": 213,
+   "schluessel": "lohn_grundlage_ausgleich",
+   "ein_sql": "update public.app_config set value = value || jsonb_build_object('lohn_grundlage_ausgleich','ein') where key = 'read_from';",
+   "zurueck_sql": "update public.app_config set value = value - 'lohn_grundlage_ausgleich' where key = 'read_from';",
+   "beweis_sql": "select coalesce((select value ->> 'lohn_grundlage_ausgleich' from public.app_config where key = 'read_from'), '∅') as wert",
+   "beweis_vorher_erwartet": "∅",
+   "beweis_nachher_erwartet": "ein",
+   "klasse": "C",
+   "fiche": "docs/schalter/lohn-grundlage-ausgleich.md",
+   "sonde_fiche": false,
+   "migration": null,
+   "bancs": [
+    "src/__tests__/lot-c-app-1111/f1-grundlage-ausgleich-schalter.test.js"
+   ],
+   "konten_betroffen": "MONTANT affiché : la Lohn-Grundlage inclut le Ausgleich d un mois rouvert"
+  }
+ ],
+ "C6-montants-paie_notiz": "STAGING SEUL. Change un MONTANT de paie : décision du propriétaire.",
+ "D_nicht_schaltbar": [
+  {
+   "schluessel": "kvs:dokumente",
+   "grund": "mode de lecture (kv/dual/tables), pas un EIN ; la fiche d2-runbook exige l OK du propriétaire"
+  },
+  {
+   "schluessel": "kvs:lohnsaetze",
+   "grund": "mode de lecture (absent = kv), pas un EIN ; aucune fiche ni sonde"
+  },
+  {
+   "schluessel": "planung:woche_archivieren",
+   "grund": "DECISIONS 13.11 21:20Z (train 35) : interrupteur INTERDIT jusqu au correctif IDEMPOTENCE (chef-uniques) ; présence du correctif dans ee18 à prouver ; aucune fiche"
+  },
+  {
+   "schluessel": "material.ma_bewegungen_eng",
+   "grund": "prérequis de la fiche : 428700 greffée (pg_get_functiondef) + material:uebergabe_tuer = an ; non vérifiable sans lecture"
+  },
+  {
+   "schluessel": "bestaetigung.homonyme_getrennt",
+   "grund": "fiche = PROPOSITION NON POSÉE : ni migration ni code lecteur dans ee18 ; porteur : M2.chef-serveur-2 (AUS-07)"
+  }
+ ],
+ "E_bremse_schon_aktiv": [
+  {
+   "schluessel": "dokumente:fristen_server",
+   "grund": "frein « aus » : absent = déjà ACTIF (coalesce(…,'an') = 'aus'). Compté éteint à tort par RECAP §C, sauf si la prod porte « aus » explicitement (à lire).",
+   "beweis_sql": "select coalesce((select value ->> 'dokumente:fristen_server' from public.app_config where key = 'read_from'), '∅') as wert",
+   "erwartet": "∅ (= actif)"
+  },
+  {
+   "schluessel": "unterweisung:fristen_server",
+   "grund": "frein « aus » : absent = déjà ACTIF (coalesce(…,'an') = 'aus'). Compté éteint à tort par RECAP §C, sauf si la prod porte « aus » explicitement (à lire).",
+   "beweis_sql": "select coalesce((select value ->> 'unterweisung:fristen_server' from public.app_config where key = 'read_from'), '∅') as wert",
+   "erwartet": "∅ (= actif)"
+  },
+  {
+   "schluessel": "unterkunft:fristen_server",
+   "grund": "frein « aus » : absent = déjà ACTIF (coalesce(…,'an') = 'aus'). Compté éteint à tort par RECAP §C, sauf si la prod porte « aus » explicitement (à lire).",
+   "beweis_sql": "select coalesce((select value ->> 'unterkunft:fristen_server' from public.app_config where key = 'read_from'), '∅') as wert",
+   "erwartet": "∅ (= actif)"
+  },
+  {
+   "schluessel": "ln:unterschrift_server",
+   "grund": "frein « aus » : absent = déjà ACTIF (coalesce(…,'an') = 'aus'). Compté éteint à tort par RECAP §C, sauf si la prod porte « aus » explicitement (à lire).",
+   "beweis_sql": "select coalesce((select value ->> 'ln:unterschrift_server' from public.app_config where key = 'read_from'), '∅') as wert",
+   "erwartet": "∅ (= actif)"
+  },
+  {
+   "schluessel": "push:abo_erinnerung",
+   "grund": "frein « aus » : absent = déjà ACTIF (coalesce(…,'an') = 'aus'). Compté éteint à tort par RECAP §C, sauf si la prod porte « aus » explicitement (à lire).",
+   "beweis_sql": "select coalesce((select value ->> 'push:abo_erinnerung' from public.app_config where key = 'read_from'), '∅') as wert",
+   "erwartet": "∅ (= actif)"
+  },
+  {
+   "schluessel": "bestaetigung:erinnerung_ep_server",
+   "grund": "frein « aus » : absent = déjà ACTIF (coalesce(…,'an') = 'aus'). Compté éteint à tort par RECAP §C, sauf si la prod porte « aus » explicitement (à lire).",
+   "beweis_sql": "select coalesce((select value ->> 'bestaetigung:erinnerung_ep_server' from public.app_config where key = 'read_from'), '∅') as wert",
+   "erwartet": "∅ (= actif)"
+  },
+  {
+   "schluessel": "ln_ma_digital",
+   "grund": "frein « aus » (maDigital.js) : actif dès que 20261111306000 + 306100 sont posées ; à lire dans schema_migrations",
+   "beweis_sql": "select coalesce((select value ->> 'ln_ma_digital' from public.app_config where key = 'read_from'), '∅') as wert",
+   "erwartet": "∅ (= actif)"
+  }
+ ]
+}
