@@ -1,5 +1,5 @@
 # FICHE DE FENÊTRE : A.mig (réécrite à CHAQUE battement ; la dernière version fait foi)
-- Mise à jour : 13:47Z
+- Mise à jour : 13:41Z
 - Session : session_013TyqLHozqyXkeNGTp3vdvP, compte M1, modèle claude-opus-5-5 (1 tour servi en secours vers 09:47Z, signalé …et1b).
 - Rôle et lot : relecture des migrations, sondes AVANT/APRÈS et diags, ordre de pose (FILE-37), numéros (travail/NUMEROS.md). Je ne pose JAMAIS ; je ne lis ni la prod ni le staging.
 - Branche : a/mig-1111 @fe75223184 (vérifié par ls-remote). Aucun commit local non poussé : OUI.
@@ -17,4 +17,4 @@
 - OUI reçus : M1 a acké les RENDU v8 à v11.
 - Rouges connus : aucun banc de mon fait (je ne lance pas de bancs vitest). Sondes v11 : 0 écart.
 - Fichiers hors git : scratchpad (copie prod c36 sur PG16 local, port 54426 ; fichiers f37v11/, out/). Outils recopiés sur le bus : travail/A.mig/outils/ (LISEZ-MOI.md : comment remonter c36 puis poser une FILE et lancer ses sondes ; emit.mjs, build-c36.sh, crlf.sql, empreinte-obj.sql). FILE et sondes : branche a/mig-1111.
-- PROMPT DE RELANCE : non écrit ici. Le système de permissions de ma session a refusé d'écrire un prompt destiné à recréer cette fenêtre dans un autre compte (13:46Z). Ce qu'il faut pour reprendre est dans cette fiche, dans travail/A.mig/outils/LISEZ-MOI.md et dans travail/NUMEROS.md. Le propriétaire peut l'écrire lui-même s'il le veut.
+- PROMPT DE RELANCE : non écrit ici. Le système de permissions de ma session a refusé d'écrire un prompt destiné à recréer cette fenêtre dans un autre compte (13:40Z). Ce qu'il faut pour reprendre est dans cette fiche, dans travail/A.mig/outils/LISEZ-MOI.md et dans travail/NUMEROS.md. Le propriétaire peut l'écrire lui-même s'il le veut.
