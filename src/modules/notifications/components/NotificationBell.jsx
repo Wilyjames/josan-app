@@ -17,6 +17,7 @@ import { notificationsRepository, notifKey } from "../repository.js"; import { d
 import { relaisAntworten } from "../../../lib/assistent/staffelstab.js";
 import { gruppeEntscheiden } from "../schichtGruppe.js";   /* notif-bout-en-bout A12 */ import { telefonAufraeumen } from "../telefonAufraeumen.js";   /* A10 */
 import { neueAnkuenfte, titelMitZahl } from "../ankunft.js"; import { glockeVollFaellig } from "../glockeZeilen.js";   // W2 P14 — la cloche ouverte se relit en entier
+import { relaisBeantworten } from "../../smart/relaisRepository.js";   // SMART CH4 (12.11) : la réponse ferme aussi la ligne de la Lage (AUS : aucun appel)
 
 // Wortlaut 531 : combien de temps la carte d'arrivée reste sous la cloche.
 const RUF_MS = 9000; /* audit 11.11 : la marque « lu » d'un clic qui OUVRE échoue sans bruit (l'écran s'ouvre quand même), mais plus jamais en rejet non attrapé */ const leise = (p) => { Promise.resolve(p).catch((e) => console.warn("[glocke] Lesemarke", e)); };
@@ -222,6 +223,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
       try {
         await notificationsRepository.sende(antwort);
         await notificationsRepository.zurueckziehen(n.id);
+        relaisBeantworten(n, a.text);   // SMART CH4 (12.11) : la question se ferme aussi dans la Lage (smart.staffelstab_lage ; AUS : aucun appel)
         refresh();
         if (toast) toast(tt("Antwort gesendet ✓"));
       } catch (e) {

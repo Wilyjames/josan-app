@@ -59,12 +59,12 @@ const SONSTIGE_ERLEDIGT = new Set(["abgelehnt", "abgezogen", "umgesetzt", "entfa
  * Rechte : Ansicht im Menü (`ansichten`) und, wo die Domäne eines hat, das
  * Entscheidungsrecht. Nie weiter als der Schirm, auf den « Öffnen » führt.
  */
-export function sichtbareArten({ drole, ansichten = [], schreibRechte = null } = {}) {
+export function sichtbareArten({ drole, ansichten = [], schreibRechte = null, ohneMaFaden = false } = {}) {
   const d = clean(drole);
   if (!d) return [];
   const hat = (v) => Array.isArray(ansichten) && ansichten.includes(v);
   const darf = {
-    nachricht: hat("msgs"),
+    nachricht: hat("msgs") && !ohneMaFaden,   // BA09-F2 (203) : interrupteur komm:tl_ohne_dispo_faden, voir chat/logic.js maFadenSichtbar
     abwesenheit: hat("antr") && (kannBearbeiten(d, "urlaub") || kannBearbeiten(d, "krank")),
     antrag: hat("antr") && (kannBearbeiten(d, "sonstige") || kannBearbeiten(d, "tausch") || kannBearbeiten(d, "vorschuss")),
     kraftstoff: hat("fuel") && rechtOderStandard("kraftstoff.bearbeiten", d, ["master", "chefin", "kraftstoff"]),
@@ -323,8 +323,8 @@ export function gruppiereWarteschlange(zeilen) {
  * nie als « nichts offen » gezeigt (n°450).
  * @returns {{ zeilen, arten, ungelesen }}
  */
-export function anfragenWarteschlange({ drole, ansichten = [], schreibRechte = null, quellen = {}, mitarbeiter = [], topics = null, jetzt = new Date() } = {}) {
-  const arten = sichtbareArten({ drole, ansichten, schreibRechte });
+export function anfragenWarteschlange({ drole, ansichten = [], schreibRechte = null, quellen = {}, mitarbeiter = [], topics = null, jetzt = new Date(), ohneMaFaden = false } = {}) {
+  const arten = sichtbareArten({ drole, ansichten, schreibRechte, ohneMaFaden });
   const q = quellen || {};
   const zeilen = [];
   const ungelesen = [];

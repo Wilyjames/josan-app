@@ -26,7 +26,7 @@
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
-import { chromium } from "playwright";
+import { chromium } from "../../lib/playwright-garde.mjs";
 
 const args = process.argv.slice(2);
 const DIR = args.find((a) => !a.startsWith("--")) || "cockpit-heute";

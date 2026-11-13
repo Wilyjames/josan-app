@@ -35,7 +35,7 @@
 //  de 44 px, mode sombre complet. Chaque texte passe par `tt()`.
 // ============================================================
 import { useMemo, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { lnOrdreUnterschriftAn, ZUR_UNTERSCHRIFT_SENDEN } from "../lnOrdre.js";   // W5 (b) 12.11 : le verbe unique sous ln:ordre_unterschrift (même ligne : fichier zeilenneutral)
 import { clean } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
 import { kundeEntscheidung, LNW_TYP_LABEL, PERIODIZITAET_LABEL } from "../../../lib/kunden.js"; import { kundeFuerPlan } from "../../../lib/lnwPlanEingaben.js"; // AUDIT 12-1 : en fin de ligne, ce fichier ne bouge pas
@@ -510,7 +510,7 @@ export default function LnwVorbereitung({
                       <button className="btn-prim" disabled={laeuft} onClick={() => senden(schon, v)}
                         data-testid={"lnwv-senden-" + v.periode.von}
                         data-planzeiten={v.zumKunden.betroffen || 0}>
-                        {tt("An den Sakra senden")}
+                        {lnOrdreUnterschriftAn() ? `✉ ${tt(ZUR_UNTERSCHRIFT_SENDEN)}` : tt("An den Sakra senden")}
                         {/* 514 ① : le bouton reste actif et porte le compte. */}
                         {v.zumKunden.warnung && <> · {planzeitenHinweis(v.zumKunden.betroffen, tt).knopf}</>}
                       </button>}

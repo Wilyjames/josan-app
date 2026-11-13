@@ -35,6 +35,11 @@ const WERTE = {
 const setzen = (key, value, version = 1) => db.query(
   "insert into public.app_state (key, value, version) values ($1, $2, $3) on conflict (key) do update set value = excluded.value, version = excluded.version",
   [key, JSON.stringify(value), version]);
+/** Un interrupteur read_from, posé puis RETIRÉ (les autres tests du fichier gardent le monde AUS). */
+async function mitSchalter(name, fn) {
+  await db.query("insert into public.app_config (key, value) values ('read_from', jsonb_build_object($1::text, 'an')) on conflict (key) do update set value = public.app_config.value || excluded.value", [name]);
+  try { return await fn(); } finally { await db.query("update public.app_config set value = value - $1 where key = 'read_from'", [name]); }
+}
 const lies = async (key) => { const r = (await q("select value, version from public.app_state where key = $1", [key]))[0]; return r ? { value: JSON.parse(r.value), version: Number(r.version) } : null; };
 
 beforeAll(async () => {
@@ -174,6 +179,10 @@ describe("uk-01 · state:unterkunft_vertraege / _zahlungen / _entscheidungen / _
     expect(Object.values(erg)).toEqual(["ok", "ok", "ok", "ok", "ok"]);
   });
 
+  // uk-01 RESTE it.fails (décision M1 12.11, voie (ii)) : une ligne app_state_listen_wache en scharf = false n'est PAS un AUS,
+  // c'est l'étage Papierkorb (20261030300000) — il DÉPOSE les retraits non annoncés ; il faudrait aussi élargir
+  // papierkorb_domaene (unterkunft, unterkunft_*), sinon 23514 à chaque retrait. Tout vient en UNE migration à la bascule
+  // (lignes scharf = true + domaine), avec src/lib/schrumpfRefus.js LISTEN_FORMEN (A.chef-lib) et les gestes annoncés du repository.
   it.fails("S-CHANTIER uk-01 : retirer un Vertrag / une Zahlung / une Entscheidung sans geste nommé est refusé (P0001 schrumpfen_verboten), comme pour state:projekte", async () => {
     for (const k of ["state:unterkunft_vertraege", "state:unterkunft_zahlungen", "state:unterkunft_entscheidungen"]) expect(await leeren("verwaltung", k), k).toBe("P0001");
   });
@@ -211,15 +220,15 @@ describe("uk-02 · version non montée / reculée : écrasement silencieux, miro
     expect((await q("select count(*)::int n from public.kv_spiegel_fehler"))[0].n).toBe(vorFehler);
   });
 
-  it.fails("S-CHANTIER uk-02 (a) : une valeur changée monte TOUJOURS la version côté serveur (le CAS d'un autre poste la voit)", async () => {
+  it("S-CHANTIER uk-02 (a) (corrigé : 20261112418580 ②, read_from[\"app_state:version_halten\"] = an) : une valeur changée monte TOUJOURS la version côté serveur (le CAS d'un autre poste la voit)", async () => {
     await setzen(K, WERTE[K], 1);
-    const a = await als(db, "unterkunft", () => q("update public.app_state set value = $1 where key = $2 returning version", [JSON.stringify(mit(500)), K]));
+    const a = await mitSchalter("app_state:version_halten", () => als(db, "unterkunft", () => q("update public.app_state set value = $1 where key = $2 returning version", [JSON.stringify(mit(500)), K])));
     expect(Number(a[0].version)).toBeGreaterThan(1);
   });
 
-  it.fails("S-CHANTIER uk-02 (b) : la version ne recule jamais ; après toute écriture le miroir dit la même chose que le KV", async () => {
+  it("S-CHANTIER uk-02 (b) (corrigé : 20261112418580 ②, read_from[\"app_state:version_halten\"] = an) : la version ne recule jamais ; après toute écriture le miroir dit la même chose que le KV", async () => {
     await setzen(K, mit(111), 5);
-    await als(db, "unterkunft", () => q("update public.app_state set value = $1, version = 2 where key = $2", [JSON.stringify(mit(777)), K])).catch(() => null);
+    await mitSchalter("app_state:version_halten", () => als(db, "unterkunft", () => q("update public.app_state set value = $1, version = 2 where key = $2", [JSON.stringify(mit(777)), K]))).catch(() => null);
     const kv = (await lies(K)).value.zahlungen[0].betragIst;
     const sp = (await q("select daten ->> 'betragIst' ist from public.unterkunft_kv_eintraege where quelle = $1 and eintrag_id = 'z1'", [K]))[0];
     expect(Number(sp.ist)).toBe(kv);
@@ -281,11 +290,21 @@ describe("uk · tables relationnelles du logement × 16 rôles (policies)", () =
     expect(z).toEqual([{ name: "Haus Alpha", k: 1234, eigentuemer: "Erfunden GmbH" }]);
   });
 
-  it.fails("S-CHANTIER uk-05 : la policy ne montre au Mitarbeiter ni le loyer ni le propriétaire (aujourd'hui seul le REVOKE Q7 de la table l'en protège)", async () => {
-    const z = await als(db, "ma", () => q("select kosten_monat, eigentuemer from public.unterkuenfte"));
-    expect(z.every((x) => x.kosten_monat == null && x.eigentuemer == null)).toBe(true);
-    expect(z.length).toBeGreaterThan(0);
+  // uk-05 · 12.11.2026 (décision M2 (a), relayée par M1) : une policy filtre des LIGNES, elle ne masque pas de colonnes.
+  // L'ancien it.fails (« le MA voit sa maison, loyer et propriétaire à null ») était impossible par RLS (sonde : 0 ligne).
+  // Réécrit sur ce que la RLS permet et que S-CHANTIER-04 (20261111421500, interrupteur AN) donne : 0 ligne au MA,
+  // donc 0 loyer et 0 propriétaire ; TÉMOIN de non-vacuité : les lignes existent, et un lecteur unterkunft.select les lit.
+  it("S-CHANTIER uk-05 (corrigé : S-CHANTIER-04, 20261111421500, sous read_from[\"chantier:spiegel_lesen_wie_kv\"] = an) : le Mitarbeiter ne lit par la table ni le loyer ni le propriétaire — et les lignes existent", async () => {
+    const temoin = (await q("select count(*)::int n from public.unterkuenfte where kosten_monat is not null and eigentuemer is not null"))[0].n;
+    expect(temoin).toBe(2);   // non-vacuité : 2 maisons, loyer ET propriétaire posés
+    const { ma, leser } = await mitSchalter("chantier:spiegel_lesen_wie_kv", async () => ({
+      ma: await als(db, "ma", () => q("select kosten_monat, eigentuemer from public.unterkuenfte")),
+      leser: await als(db, "unterkunft", () => q("select kosten_monat, eigentuemer from public.unterkuenfte where kosten_monat is not null and eigentuemer is not null")) }));
+    expect(ma.filter((x) => x.kosten_monat != null).length).toBe(0);
+    expect(ma.filter((x) => x.eigentuemer != null).length).toBe(0);
+    expect(leser.length).toBe(2);   // la table n'est pas fermée à tous : unterkunft.select la lit entière
   });
+
 });
 
 // ------------------------------------------------------------
@@ -311,8 +330,10 @@ describe("uk-08 · mois clos : aucune garde serveur sur state:unterkunft_entsche
     expect(garden).toEqual([]);
   });
 
-  it.fails("S-CHANTIER-08 (uk-08), monde SANS 421600 : le serveur refuserait de changer une Entscheidung dont le mois est clos", async () => {
-    expect(await umschreiben()).not.toBe("ok");
+  // zéro rouge ④ (12.11, M1.ba-13) : ex-`it.fails`, retourné. Ce banc monte le monde SANS 20261111421600 (beforeAll,
+  // `ohne`) : il y CONTRÔLE le défaut d'avant. Le vert d'après (AVEC la migration) : unterkunft-monat-garde-pglite.
+  it("S-CHANTIER-08 (uk-08), contrôle du monde SANS 421600 : le serveur n'y refuse PAS de changer une Entscheidung dont le mois est clos", async () => {
+    expect(await umschreiben()).toBe("ok");
   });
 });
 

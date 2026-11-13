@@ -57,6 +57,12 @@ const objDel = (name) => async () => (await db.query("delete from storage.object
 const objIns = (name, bucket = "kv-dateien") => async () =>
   (await db.query("insert into storage.objects (bucket_id, name, owner) values ($1, $2, auth.uid())", [bucket, name])).affectedRows;
 const kvUpd = (key, wert) => async () => (await db.query("update public.app_state set value = $2 where key = $1", [key, wert])).affectedRows;
+/** dat-04 : fn sous read_from["chantier:foto_eigen"] = "an" (418540), puis la clé retirée. */
+async function fotoEigen(fn) {
+  await q(`insert into public.app_config (key, value) values ('read_from', '{"chantier:foto_eigen":"an"}')
+           on conflict (key) do update set value = public.app_config.value || excluded.value`);
+  try { return await fn(); } finally { await q("update public.app_config set value = value - 'chantier:foto_eigen' where key = 'read_from'"); }
+}
 
 beforeAll(async () => {
   db = await basisAufbauen();
@@ -191,14 +197,14 @@ describe("dat-04 · foto:* : tout profil Dispo écrase ou vide le portrait d'aut
     }
   });
 
-  it.fails("S-CHANTIER dat-04 : un profil Dispo sans sonder.vollzugriff ne change pas le portrait d'un AUTRE compte Dispo", async () => {
+  it("S-CHANTIER dat-04 (418540, chantier:foto_eigen EIN) : un profil Dispo sans sonder.vollzugriff ne change pas le portrait d'un AUTRE compte Dispo", async () => {
     const andere = DISPO.filter((r) => r !== "master" && r !== "chefin");
-    expect(mit(await jeKonto(kvUpd("foto:d:master@df.test", '"data:image/png;base64,XXX"'), andere), 1)).toEqual([]);
+    await fotoEigen(async () => expect(mit(await jeKonto(kvUpd("foto:d:master@df.test", '"data:image/png;base64,XXX"'), andere), 1)).toEqual([]));
   });
 
-  it.fails("S-CHANTIER dat-04 : … ni au bucket", async () => {
+  it("S-CHANTIER dat-04 (418540, chantier:foto_eigen EIN) : … ni au bucket", async () => {
     const andere = DISPO.filter((r) => r !== "master" && r !== "chefin");
-    expect(mit(await jeKonto(objUpd("foto:d:master@df.test"), andere), 1)).toEqual([]);
+    await fotoEigen(async () => expect(mit(await jeKonto(objUpd("foto:d:master@df.test"), andere), 1)).toEqual([]));
   });
 });
 

@@ -29,6 +29,7 @@ import {
   KEIN_PROFIL, KEIN_PROFIL_TEXT,
   istProfil, ansichtenVon, startAnsicht, metierAnsicht, droleListe, bilanzAbschnitte,
   schreibRollen, darfSchreiben, schreibRechteFehler, unentziehbar, istAdmin, themenVon } from "../roles.js";
+import { quelle } from "../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const PROFILE = Object.keys(DISPO_ALLOW);
 const BEREICHE = Object.keys(SCHREIB_BEREICHE);
@@ -45,7 +46,7 @@ const KEINE_PROFILE = [KEIN_PROFIL, "controlling", " unterkunft", "toString", "c
 // 08.11.2026 B.r33 (A 3pms, option a) : « lohnkosten_ablage|lohn » FERMÉ — le Lohn-Monat monte le dépôt
 // (LohnkostenAblage.jsx). La liste reste, vide : un prochain écart s y nomme au lieu de se taire.
 const OFFEN_TUER = new Set([]);
-const R33_APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+const R33_APP = quelle();
 const R33_KOMP = readFileSync(new URL("../../modules/statistik/components/LohnkostenAblage.jsx", import.meta.url), "utf8");
 /** La ligne de la vue lohnmonat monte-t-elle le dépôt ? */
 const R33_MONTIERT = (app) => app.split("\n").some((l) => l.includes('view==="lohnmonat"') && /<LohnkostenAblage\b[^>]*\/>/.test(l))
@@ -422,7 +423,7 @@ describe("A4 · les declencheurs de l ecran des roles", () => {
   });
 
   it("l ecran des roles APPELLE bien le validateur et la liste effective (le mecanisme n est pas orphelin)", () => {
-    const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+    const APP = quelle();
     for (const nom of ["schreibRechteFehler", "schreibRollen", "SCHREIB_BEREICHE", "DARF_RECHTE_AENDERN", "unentziehbar", "KEIN_PROFIL_TEXT"]) {
       expect(APP, `${nom} n est appele nulle part`).toContain(nom);
     }

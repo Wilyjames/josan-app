@@ -16,7 +16,7 @@ import { clean } from "../../lib/format.js";
 import { sGet } from "../../lib/storage.js";
 import { MINDEST_TAG_MINUTEN } from "../../lib/lohn.js";
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
-import { MINDEST_V2_AB, MINDEST_NUR_BAUSTELLE, MINDEST_OHNE_MINIJOB, mindestZeileIstBuero, mindestIstMinijob } from "./logic.js";
+import { MINDEST_V2_AB, MINDEST_NUR_BAUSTELLE, mindestOhneMinijob, mindestZeileIstBuero, mindestIstMinijob } from "./logic.js";   // T47 d) : mindestOhneMinijob() = MINDEST_OHNE_MINIJOB sous AUS
 
 export const MINDEST_GRUND_PFLICHT = true;
 export const MINDEST_GRUND_AB = MINDEST_V2_AB;   // "2026-11-09"
@@ -39,7 +39,7 @@ export function mindestGrundPflicht({ tag, minuten, funktion = "", sd = null, na
   const t = tagIso(tag); if (!t || t < MINDEST_V2_AB) return false;
   const m = minutenVon(minuten); if (m == null || m <= 0 || m >= MINDEST_TAG_MINUTEN || m + Math.max(0, +andereMinuten || 0) >= MINDEST_TAG_MINUTEN) return false;
   if (MINDEST_NUR_BAUSTELLE && mindestZeileIstBuero({ funktion: clean(funktion || "") })) return false;
-  if (MINDEST_OHNE_MINIJOB && sd && name && mindestIstMinijob(sd, name)) return false;
+  if (mindestOhneMinijob() && sd && name && mindestIstMinijob(sd, name)) return false;
   return t >= mindestGrundAb(sd);
 }
 /** Der Refus (Text) oder "". */

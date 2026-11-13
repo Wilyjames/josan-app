@@ -14,7 +14,7 @@
 //  molette ni le doigt ne l atteignent. Les chiffres sortent sur la sortie
 //  standard ; rien de fabriqué n entre au dépôt.
 // ============================================================
-import { chromium } from "playwright";
+import { chromium } from "../lib/playwright-garde.mjs";
 import process from "node:process";
 
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };

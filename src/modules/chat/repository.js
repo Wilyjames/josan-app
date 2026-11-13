@@ -16,7 +16,7 @@
 import { sGet, sGetViele, sSet, DEMO, seriellesRepository, sChatBilanz, aufSchreiben, frischGelesen } from "../../lib/storage.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js"; import { verschiebenAnkuendigen } from "./verschiebenAnkuendigen.js";   // H3 (06.11.2026) : fin du fichier
 import { torWache } from "../../lib/torwache.js"; import { imFlugLesen } from "../../lib/imFlug.js";
 import { queryClient } from "../../data/queryClient.js";
-import { backendFuer, chatBilanzServer } from "../../data/backendFlag.js";
+import { backendFuer, chatBilanzServer } from "../../data/backendFlag.js"; import { nachAbschlussOffen } from "./nachAbschluss.js";   // T11
 import { baueChatNachricht, sortNachrichten, chatBilanz, maBaustellen, direktKonvId,
   darfSenden, konvArchiviert, nachrichtLeer,
   // 04.09.2026 — ronde ABC : l'écran Dispo du fil de Schicht (S61).
@@ -918,7 +918,7 @@ const backends = { kv, tables };
  *  sérialisées, qui l'attendrait lui-même. */
 async function fassadeSenden(konvId, msg, optionen) {
   const verdikt = darfSenden(
-    { archiviert: konvArchiviert(konvId, undefined, { nachtGnade: true }) === true },
+    { archiviert: konvArchiviert(konvId, undefined, { nachtGnade: true }) === true && !nachAbschlussOffen(konvId) },   // T11 (12.11) : EIN, le fil terminé s'écrit encore N jours ; AUS : nachAbschlussOffen est faux, mot pour mot comme avant
     { nurLesen: !!(optionen && optionen.nurLesen) });
   if (!verdikt.ok) return { verboten: verdikt.grund };
   return backends[chatBackend()].senden(konvId, msg);
@@ -1319,13 +1319,12 @@ const _chatRepositoryRoh = {
     // l'index avait manqué se retrouve donc ici, et se répare plus bas.
     // Le coût est borné : mes Abteilungen (une seule pour un profil de métier,
     // dix pour la direction) fois les hommes au registre.
-    let index = [];
-    try { const i = await sGet("state:chatindex", []); if (Array.isArray(i)) index = i; } catch { index = []; }
-    let mitarbeiter;
-    try {
-      const sd = await sGet(STAMMDATEN_KEY, null);
-      mitarbeiter = (sd && Array.isArray(sd.mitarbeiter)) ? sd.mitarbeiter : [];
-    } catch { mitarbeiter = []; }
+    // 11.11 · M3.perf-team : l'index et le registre partent ENSEMBLE (ils ne dépendent pas l'un de l'autre) — un aller-retour
+    // de moins à l'ouverture de Team ; mêmes lectures, mêmes replis.
+    const [index, mitarbeiter] = await Promise.all([
+      Promise.resolve().then(() => sGet("state:chatindex", [])).then((i) => (Array.isArray(i) ? i : []), () => []),
+      Promise.resolve().then(() => sGet(STAMMDATEN_KEY, null)).then((sd) => ((sd && Array.isArray(sd.mitarbeiter)) ? sd.mitarbeiter : []), () => []),
+    ]);
     // BUGS-947 S099-5 — LA COLLISION DE NOMS, DITE AU LIEU D'ETRE SUBIE. Deux
     // entrees du registre dont le nom rend le meme slug partagent une boite ;
     // le dedoublonnage `gesehen` ci-dessous faisait simplement DISPARAITRE le

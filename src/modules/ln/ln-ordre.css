@@ -1,0 +1,76 @@
+/* ============================================================
+   LN-ORDRE · WAGON W7 (12.11.2026) — LA FEUILLE DU MODULE LEISTUNGSNACHWEISE.
+   Décision D4 du propriétaire : « à la fin de la construction des écrans, un
+   CSS pour tout corriger le module ». Concept : docs/ln-ordre/KONZEPT.md §8 W7.
+
+   INTERRUPTEUR AUS par défaut : `read_from["ln:ordre_css"] = "an"`. La feuille
+   est chargée avec l'écran (import de LnManagementView.jsx, comme
+   kraftstoff/ma-eingang.css) mais CHAQUE règle est bornée à
+   `.ln-mgmt[data-ln-css="an"]` — l'attribut n'est posé que sous AN. À AUS,
+   aucune règle ne s'applique : l'écran d'hier, au pixel près.
+
+   PORTÉE : l'écran Leistungsnachweise seulement (et le LN-Postfach quand il y
+   est ouvert). Les classes de la maison (.btn-mini, .linkbtn, .lnp-*, .ln-card…)
+   sont portées aussi par Dateien, Projekte, Kraftstoff et le Baustellen-
+   Postfach : aucune règle ne sort de l'attribut. Aucune classe nouvelle,
+   aucune couleur en dur (jetons de la maison seulement).
+
+   CE QUE FAIT LA VERSION 1 (concept §7, téléphone 390 px / bureau 1280 px) :
+   ① les boutons des cartes passent à la ligne au lieu de déborder ;
+   ② au doigt (≤ 640 px) : cible ≥ 44 px, saisies ≥ 16 px (pas de zoom iOS) ;
+   ③ aucun défilement horizontal de la page (les cartes et lignes rétrécissent) ;
+   ④ la rangée d'onglets défile seule, sur une ligne.
+   Les 83 style={{…}} en ligne des composants LN : W7b, avec les captures
+   navigateur de M2.chef-preuves (on ne corrige pas un écran sans le voir).
+   ============================================================ */
+
+/* ① les actions d'une carte passent à la ligne */
+.ln-mgmt[data-ln-css="an"] .ln-card-actions,
+.ln-mgmt[data-ln-css="an"] .rowbtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* ③ rien ne pousse la page plus large que l'écran */
+.ln-mgmt[data-ln-css="an"] {
+  max-width: 100%;
+  min-width: 0;
+}
+.ln-mgmt[data-ln-css="an"] .ln-card,
+.ln-mgmt[data-ln-css="an"] .lnp-zeile,
+.ln-mgmt[data-ln-css="an"] .sec {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  /* ② au doigt */
+  .ln-mgmt[data-ln-css="an"] .btn-mini,
+  .ln-mgmt[data-ln-css="an"] .btn-ghost,
+  .ln-mgmt[data-ln-css="an"] .btn-dark,
+  .ln-mgmt[data-ln-css="an"] .ln-card-actions .linkbtn,
+  .ln-mgmt[data-ln-css="an"] .rowbtns .linkbtn {
+    min-height: 44px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .ln-mgmt[data-ln-css="an"] input,
+  .ln-mgmt[data-ln-css="an"] select,
+  .ln-mgmt[data-ln-css="an"] textarea {
+    font-size: max(16px, 1em);
+  }
+  /* ④ une rangée d'onglets qui défile seule */
+  .ln-mgmt[data-ln-css="an"] .seg2.ln-reiter {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    max-width: 100%;
+  }
+  .ln-mgmt[data-ln-css="an"] .seg2.ln-reiter > button {
+    flex: none;
+    min-height: 44px;
+  }
+}

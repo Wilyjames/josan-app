@@ -15,7 +15,7 @@
 // 05.09.2026 · S23 (confirmation KONF2) — `istTagesDatum` est LE juge de forme
 // des jours de la maison ; la porte des absences ne s'en écrit pas un second,
 // elle l'appelle.
-import { isoDay, dateLabel, istTagesDatum, berlinDatum, berlinTag, berlinTageDiff } from "../../lib/dates.js";
+import { isoDay, dateLabel, istTagesDatum, berlinDatum, berlinTag, berlinTageDiff } from "../../lib/dates.js"; import { namensSchluessel } from "../../lib/format.js";   // audit ba-16 MA-05 : UNE règle de nom (celle de la liste du MA)
 // 02.09.2026, agents — « Le bandeau des absences dit “Urlaub” là où la paie dit
 // “Krank” » : le barème « un jour porte UNE catégorie » existe déjà, et il ne
 // doit en exister QU'UN — celui du Nachweis (n°111, n°235, « Krank statt
@@ -672,7 +672,7 @@ export const abwesenheitUnentschieden = (status) => ABW_OFFEN.includes(String(st
  */
 export function abwesenheitUeberschneidung(antraege, neu, { ignoriereId = null } = {}) {
   const typ = String((neu && neu.typ) || "").trim();
-  const wer = String((neu && neu.name) || "").trim().toLowerCase();
+  const wer = namensSchluessel((neu && neu.name) || "");   // MA-05 : espaces intérieurs réduits, comme gleicherName
   const von = tag(neu && neu.von);
   const bis = tag((neu && neu.bis) || (neu && neu.von));
   if (!ABWESENHEIT_TYPEN.includes(typ) || !wer || !von) return null;
@@ -680,7 +680,7 @@ export function abwesenheitUeberschneidung(antraege, neu, { ignoriereId = null }
   for (const a of antraege || []) {
     if (!a || (ignoriereId != null && a.id === ignoriereId)) continue;
     if (String(a.typ || "").trim() !== typ) continue;
-    if (String(a.name || "").trim().toLowerCase() !== wer) continue;
+    if (namensSchluessel(a.name || "") !== wer) continue;
     const aVon = tag(a.von);
     if (!aVon) continue;
     const aBis = tag(a.bis || a.von);

@@ -93,7 +93,7 @@ describe("B · Ausgabe & Annahme (Bloc 21 : Mengen, Grund, Mängel, Foto)", () =
     const a = await artikelNeu();
     const bew = await ausgabeNeu(a.id);
     await repo.uebergabeBestaetigen(bew.id, ANNA.name, { zustand: "einsatzbereit" });
-    await repo.uebergabeBestaetigen(bew.id, ANNA.name, { annahme: "abgelehnt", notiz: "zu spät" });
+    await expect(repo.uebergabeBestaetigen(bew.id, ANNA.name, { annahme: "abgelehnt", notiz: "zu spät" })).rejects.toThrow(/bereits beantwortet/);   // audit ba-16 MA-01 : la réponse contraire est refusée, NOMMÉE (plus de succès muet)
     const u = await repo.uebersicht();
     expect(u.bewegungen.find((b) => b.id === bew.id).annahme).toBe("voll");
   });

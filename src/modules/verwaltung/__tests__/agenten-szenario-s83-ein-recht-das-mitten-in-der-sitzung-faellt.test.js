@@ -56,8 +56,9 @@ import {
   SCHREIB_BEREICHE, MATERIAL_SCHREIBT, DISPO_PLAN_SCHREIBT, FUHRPARK_SCHREIBT,
   schreibRollen, darfSchreiben, schreibRechteFehler,
   unentziehbar, darfFuhrparkSchreiben, BETRIEBSREGELN_ROLLEN } from "../../../lib/roles.js";
+import { quelle } from "../../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 const MAT_TUER = readFileSync(new URL("../../material/repository.js", import.meta.url), "utf8");
 
 const STAMM_KEY = "app:stammdaten";

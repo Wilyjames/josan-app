@@ -106,10 +106,18 @@ describe("pd-05 · supprimer un projet sans schreiben.nachtrag (statistiker) : l
     const r = await probe(() => kode("statistiker", mitEntfernen("state:nachtraege", NACHTRAEGE.slice(3), ["nt-1", "nt-2", "nt-3"])));
     expect(r).toBe(true);
   });
-  it.fails("S-CHANTIER pd-05 : qui peut supprimer le projet (schreiben.projekte) peut en archiver les avenants décidés — pas de demi-suppression", async () => {
-    const r = await probe(() => etappen("statistiker"));
-    expect({ nachtraege: r.nachtraege, vif: r.vif, archiviert: r.archiviert }).toEqual({ nachtraege: true, vif: 0, archiviert: 1 });
+  // pd-05 · 12.11.2026 — DÉCISION DU PROPRIÉTAIRE (M2 13:48Z, relayée par M1) : pj02 n'est PAS élargie ; on RETIRE la
+  // suppression à qui n'a pas schreiben.nachtrag (bouton de l'app + garde serveur 20261112418620, MÊME interrupteur
+  // read_from["projekte:loeschen-nur-mit-nachtrag"], AUS par défaut). L'ancien it.fails affirmait le chemin refusé
+  // (« qui supprime archive les avenants ») : réécrit sur la décision (OUI de M1). Témoin AUS : le constat ci-dessus.
+  it("S-CHANTIER pd-05 (corrigé : 20261112418620, sous read_from[\"projekte:loeschen-nur-mit-nachtrag\"] = an) : sans schreiben.nachtrag, on ne retire pas un projet qui porte des avenants — pas de demi-suppression", async () => {
+    const an = () => q("insert into public.app_config (key, value) values ('read_from', '{\"projekte:loeschen-nur-mit-nachtrag\":\"an\"}'::jsonb) on conflict (key) do update set value = public.app_config.value || excluded.value");
+    const stat = await probe(async () => { await an(); return etappen("statistiker"); });
+    expect(stat).toEqual({ projekt: "42501", nachtraege: "42501", projekte: ["p1", "p2"], vif: 4, archiviert: 0 });   // rien n'est parti : ni projet, ni avenant
+    const pm = await probe(async () => { await an(); return etappen("projektmanager"); });
+    expect(pm).toEqual({ projekt: true, nachtraege: true, projekte: ["p2"], vif: 0, archiviert: 1 });   // qui a les deux droits supprime comme avant
   });
+
 });
 
 describe("akten_zeilen_setzen (SECURITY INVOKER, interrupteur schreib_zeile.akten)", () => {
@@ -150,13 +158,15 @@ describe("akten_zeilen_setzen (SECURITY INVOKER, interrupteur schreib_zeile.akte
     console.log("[pd-04] 1er, rejeu, création, rejeu, version finale :", JSON.stringify(r));
     expect(r).toEqual(["ok v2", "konflikt", "ok v3", "konflikt", 3]);
   });
-  it.fails("S-CHANTIER-09 (pd-04), monde SANS 421700 : rejouer la même écriture (l'entrée EST déjà `neu`) est un succès sans écriture (« schon »), comme kv_zeilen_setzen", async () => {
+  // zéro rouge ④ (12.11, M1.ba-13) : ex-`it.fails`, retourné. Ce banc monte le monde SANS 20261111421700 (beforeAll,
+  // `ohne`) : il y CONTRÔLE le défaut d'avant. Le vert d'après (AVEC la migration) : zeilen-setzen-schon-pglite.
+  it("S-CHANTIER-09 (pd-04), contrôle du monde SANS 421700 : rejouer la même écriture (l'entrée EST déjà `neu`) n'y est PAS un succès « schon »", async () => {
     const r = await probe(async () => {
       await ein();
       const a = [{ teil: "", id: alt.nummer, alt, neu: JSON.stringify({ ...alt, baustelle: "UMBENANNT" }) }];
       await kode("master", setzen(a));
       return (await kode("master", setzen(a))).ok;
     });
-    expect(r).toBe(true);
+    expect(r).not.toBe(true);
   });
 });

@@ -2,10 +2,11 @@
 // lignes de src/legacy/App.jsx (trouvées par leur contenu, jamais par leur numéro). Même méthode que le
 // Lot C (src/__tests__/lot-c-app-1111/_app.js). UPREP1_APP=<fichier> : juger une autre App.jsx (copie corrigée hors dépôt).
 import { readFileSync } from "node:fs";
+import { quelle } from "../_quelle.js";
 import process from "node:process";
 
 const pfad = process.env.UPREP1_APP || new URL("../../legacy/App.jsx", import.meta.url);
-export const APP = readFileSync(pfad, "utf8").split("\n");
+export const APP = (process.env.UPREP1_APP ? readFileSync(pfad, "utf8") : quelle()).split("\n");   // T36 : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 /** L'index (0-basé) de l'UNIQUE ligne qui contient `stueck`. */
 export function zeileNr(stueck, ab = 0) {

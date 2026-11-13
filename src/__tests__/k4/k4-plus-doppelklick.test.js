@@ -34,8 +34,9 @@ import { readFileSync } from "node:fs";
 import { emptyBlock } from "../../lib/woche.js";
 import { markeSetzen } from "../../lib/tagMarken.js";
 import { naechsteFreieLohnart, mitFestenLohnarten } from "../../lib/lohn.js";
+import { quelle } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 const schnitt = (von, bis, ab = 0) => {
   const i = APP.indexOf(von, ab);
   const j = APP.indexOf(bis, i + von.length);

@@ -215,14 +215,14 @@ export const TEAM_CSS = `/* ====================================================
 .teamapp .host a{color:var(--tx-muted);text-decoration:none;font-size:var(--fs-md);padding:6px var(--sp-3);border-radius:999px;white-space:nowrap;display:flex;gap:6px;align-items:center}
 .teamapp .host a:hover{background:var(--hover);color:var(--ink)}
 .teamapp .host a.on{background:var(--green-tint);color:var(--green-d);font-weight:var(--fw-text)}
-.teamapp .host .n{min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--badge);color:var(--tm-auf-nacht);font-size:var(--fs-xs);font-weight:var(--fw-stark);display:inline-grid;place-items:center}
+.teamapp .host .n{min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--badge);color:var(--akzent-tinte);font-size:var(--fs-xs);font-weight:var(--fw-stark);display:inline-grid;place-items:center}
 .teamapp .app{flex:1;min-height:0;display:flex;background:var(--panel)}
 .teamapp .rail{width:64px;flex:none;background:var(--rail);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:10px 0;gap:6px}
 .teamapp .rail .sp{flex:1}
 .teamapp .rb{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--icon);position:relative}
 .teamapp .rb:hover{background:color-mix(in srgb,var(--tm-nacht) 6%,transparent)}
 .teamapp .rb[aria-current="true"]{background:color-mix(in srgb,var(--tm-nacht) 10%,transparent);color:var(--ink)}
-.teamapp .rb .c{position:absolute;top:0;right:-2px;min-width:18px;height:18px;padding:0 var(--sp-1);border-radius:999px;background:var(--badge);color:var(--tm-auf-nacht);font-size:var(--fs-xs);font-weight:var(--fw-stark);display:grid;place-items:center;border:2px solid var(--rail)}
+.teamapp .rb .c{position:absolute;top:0;right:-2px;min-width:18px;height:18px;padding:0 var(--sp-1);border-radius:999px;background:var(--badge);color:var(--akzent-tinte);font-size:var(--fs-xs);font-weight:var(--fw-stark);display:grid;place-items:center;border:2px solid var(--rail)}
 .teamapp .rb .d{position:absolute;top:var(--sp-1);right:var(--sp-1);width:10px;height:10px;border-radius:50%;background:var(--badge);border:2px solid var(--rail)}
 .teamapp .shake{animation:shake .6s}
 @keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(11deg)}60%{transform:rotate(-7deg)}80%{transform:rotate(4deg)}}
@@ -267,7 +267,7 @@ export const TEAM_CSS = `/* ====================================================
 .teamapp .row .pv .typ{color:var(--green)}
 .teamapp .row .ics{display:flex;gap:var(--sp-1);align-items:center;color:var(--faint);flex:none}
 .teamapp .row .ics svg{width:19px;height:19px}
-.teamapp .badge{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--badge);color:var(--tm-auf-nacht);font-size:var(--fs-sm);font-weight:var(--fw-text);display:grid;place-items:center}
+.teamapp .badge{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--badge);color:var(--akzent-tinte);font-size:var(--fs-sm);font-weight:var(--fw-text);display:grid;place-items:center}
 .teamapp .badge.dot{min-width:var(--sp-3);width:var(--sp-3);height:var(--sp-3);padding:0}
 .teamapp .badge.mut{background:var(--faint)}
 .teamapp .rowmenu{width:var(--sp-5);height:var(--sp-5);display:none;place-items:center;color:var(--faint);margin-right:-4px}
@@ -591,7 +591,7 @@ export const TEAM_CSS = `/* ====================================================
 .teamapp .phcap{margin:0;font-size:var(--fs-md);color:var(--icon);max-width:390px;text-align:center}
 .teamapp .ph-h{height:58px;flex:none;display:flex;align-items:center;padding:0 var(--sp-2) 0 18px;border-bottom:1px solid var(--line)}
 .teamapp .ph-h b{flex:1;font-size:var(--fs-3xl);color:var(--green-d);font-weight:var(--fw-stark)}
-.teamapp .ph-h .c{position:absolute;top:2px;right:0;min-width:18px;height:18px;padding:0 var(--sp-1);border-radius:999px;background:var(--badge);color:var(--tm-auf-nacht);font-size:var(--fs-xs);font-weight:var(--fw-stark);display:grid;place-items:center}
+.teamapp .ph-h .c{position:absolute;top:2px;right:0;min-width:18px;height:18px;padding:0 var(--sp-1);border-radius:999px;background:var(--badge);color:var(--akzent-tinte);font-size:var(--fs-xs);font-weight:var(--fw-stark);display:grid;place-items:center}
 .teamapp .ph-urg{display:flex;gap:var(--sp-3);align-items:flex-start;margin:10px var(--sp-3) var(--sp-1);padding:var(--sp-3) 14px;border-radius:var(--sp-3);background:var(--st-gefahr-fl);color:var(--crit);text-align:left;width:calc(100% - var(--sp-5))}
 .teamapp .ph-urg span{color:var(--ink);font-size:var(--fs-lg);min-width:0}
 .teamapp .ph-urg b{display:block;color:var(--crit);font-size:var(--fs-md)}
@@ -600,7 +600,7 @@ export const TEAM_CSS = `/* ====================================================
 .teamapp .ph-nav button[aria-current="true"]{color:var(--ink);font-weight:var(--fw-text)}
 .teamapp .ph-nav button[aria-current="true"] svg{background:var(--green-tint);color:var(--green-d);border-radius:999px}
 .teamapp .ph-nav svg{padding:3px var(--sp-4);width:58px;height:30px}
-.teamapp .ph-nav .c{position:absolute;top:var(--sp-1);left:calc(50% + var(--sp-2));min-width:18px;height:18px;padding:0 var(--sp-1);border-radius:999px;background:var(--badge);color:var(--tm-auf-nacht);font-size:var(--fs-xs);font-weight:var(--fw-stark);display:grid;place-items:center}
+.teamapp .ph-nav .c{position:absolute;top:var(--sp-1);left:calc(50% + var(--sp-2));min-width:18px;height:18px;padding:0 var(--sp-1);border-radius:999px;background:var(--badge);color:var(--akzent-tinte);font-size:var(--fs-xs);font-weight:var(--fw-stark);display:grid;place-items:center}
 .teamapp .ph-ch{height:60px;flex:none;display:flex;align-items:center;gap:var(--sp-2);padding:0 10px 0 var(--sp-1);background:var(--head)}
 .teamapp .ph-ch b{display:block;font-size:var(--fs-lg);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:clip}
 .teamapp .ph-ch small{display:block;font-size:var(--fs-sm);color:var(--tx-muted);white-space:nowrap;overflow:hidden;text-overflow:clip}
@@ -738,7 +738,7 @@ export const TEAM_CSS = `/* ====================================================
  .teamapp .mobnav button[aria-current="true"]{color:var(--ink);font-weight:var(--fw-text)}
  .teamapp .mobnav button[aria-current="true"] svg{background:var(--green-tint);border-radius:999px;color:var(--green-d)}
  .teamapp .mobnav svg{padding:3px var(--sp-4);width:58px;height:30px}
- .teamapp .mobnav .c{position:absolute;top:var(--sp-1);left:calc(50% + 6px);min-width:18px;height:18px;padding:0 var(--sp-1);border-radius:999px;background:var(--badge);color:var(--tm-auf-nacht);font-size:var(--fs-xs);font-weight:var(--fw-stark);display:grid;place-items:center}
+ .teamapp .mobnav .c{position:absolute;top:var(--sp-1);left:calc(50% + 6px);min-width:18px;height:18px;padding:0 var(--sp-1);border-radius:999px;background:var(--badge);color:var(--akzent-tinte);font-size:var(--fs-xs);font-weight:var(--fw-stark);display:grid;place-items:center}
  .teamapp .right{width:100%}
  .teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp .chev, .teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp.teamapp .react-btn{display:none}
  .teamapp .pushes{top:10px}

@@ -9,7 +9,8 @@
 // Le JS de démo de team-app (simulation) n'est PAS repris. Remplacer les exemples par les données réelles
 // se fait ensuite à la main, dans des commits séparés, d'après la carte des interactions de A.
 // Usage : node scripts/maquette/team-app-jsx.mjs <dossier maquettes/kommunikation> > src/modules/dispoteam/komm/roh/TeamAppRoh.jsx
-import { chromium } from "playwright";
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
+import { chromium } from "../lib/playwright-garde.mjs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 

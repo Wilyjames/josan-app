@@ -16,7 +16,7 @@ describe("Lohn m2 · le motif sous 8 h se juge sur la journée", () => {
   });
   it("③ l'écran et la porte reçoivent les minutes des autres lignes du jour", () => {
     const Z = readFileSync(new URL("../../zeitbefund/components/Zeiterfassung.jsx", import.meta.url), "utf8");
-    expect(Z.match(/andereMinuten: z\.andereMinutenTag \|\| 0/g).length).toBe(3);
+    expect(Z.match(/andereMinuten: z\.andereMinutenTag \|\| 0/g).length).toBe(4);   // audit 12.11 FAUTE-lohn-01 : + le champ « Grund unter 8 h » (l.1617), oublié par Lohn m2 — les 3 d avant + celui-ci
     const R = readFileSync(new URL("../../zeitbefund/repository.js", import.meta.url), "utf8");
     expect(R.match(/mindestGrund, andereMinuten \}\)/g).length).toBe(2);
     const E = readFileSync(new URL("../../zeitbefund/zeiterfassung.js", import.meta.url), "utf8");

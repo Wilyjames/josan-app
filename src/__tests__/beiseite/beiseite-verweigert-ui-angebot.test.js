@@ -31,12 +31,13 @@ import { fileURLToPath } from "node:url";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import * as R from "../../lib/roles.js";
 import * as L from "../../modules/notifications/logic.js";
+import { quelle } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 vi.mock("../../supabase.js", () => ({
   supabase: null, IST_STAGING: false, UMGEBUNG: "test", sitzungOertlichSchliessen: () => {},
 }));
 
-const APP = readFileSync(fileURLToPath(new URL("../../legacy/App.jsx", import.meta.url)), "utf8");
+const APP = quelle();
 const STAMM = APP.slice(APP.indexOf("function Stammdaten({"), APP.indexOf("function Stammdaten({") + 120000);
 
 //  Server (r32-feldprojektion-stammdaten-pglite, HALTEN) : wer die Gruppe hält.

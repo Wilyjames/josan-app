@@ -10,6 +10,7 @@ import { torWache } from "../../lib/torwache.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean, euro } from "../../lib/format.js";
+import { demoSonstigeAntraege } from "./demoSonstige.js";   // P067-6 : une seule source pour la démo
 // S092-1 : le verrou du mois de paie doit lire le mois BERLINOIS d'un
 // horodatage UTC. `berlinTag` est l'autorite de la maison sur cette lecture.
 import { berlinTag, berlinDatum } from "../../lib/dates.js";
@@ -32,6 +33,7 @@ import { darfSchreiben, DROLE_LABEL, istProfil } from "../../lib/roles.js";
 // il se lit AVEC la surcharge de la maison (voir `vorschussAbziehen`).
 import { darfLohn, lohnSchreibRollen, rechtEntzogenText } from "../lohn/rechte.js";
 import { abschlussRepository } from "../abschluss/repository.js";
+import { stornoGleicherMonat } from "./schalter.js";   // E1 (M1.ba-09)
 // §7 — les quatre interdits du Vorschuss, et le chemin autorisé des statuts.
 import { vorschussAbzugFehler, antragUebergangFehler, vorschussRest,
   tauschKollegeFehler, tauschUmsetzbarFehler, abzugKappung,
@@ -40,7 +42,7 @@ import { vorschussAbzugFehler, antragUebergangFehler, vorschussRest,
   // 05.09.2026 · décision 9 — « un Vorschuss par jour », jugé à CETTE porte
   // et non plus au brouillon (voir le bloc de timeline.js qui la porte).
   offenerVorschussAmTag, vorschussHeuteSchonText } from "./timeline.js";
-import { notationRepository } from "../notation/repository.js";
+import { notationRepository } from "../notation/repository.js"; import { eigenerVorschussFehler } from "./vorschussNichtSelbst.js";   // zéro S2 client (audit komm 1111) : son propre Vorschuss se décide par une autre personne
 import { logEreignis, ohneWarten } from "../../lib/verlauf.js";
 // DÉCISION n°245 : une règle qui filtre une Schicht vit AU MAGASIN — l'écran
 // garde le refus motivé, il n'est plus la seule serrure. Voir schichtTor.js
@@ -553,7 +555,7 @@ const kv = {
     const rolleGenannt = genannteRolle(bearbeitetVon);
     if ((status === "genehmigt" || status === "abgelehnt")
       && rolleGenannt && !kannBearbeiten(rolleGenannt, a.typ))
-      throw new Error(nichtZustaendigText(a.typ));
+      throw new Error(nichtZustaendigText(a.typ)); const selbstFehler = eigenerVorschussFehler(a, status); if (selbstFehler) throw new Error(selbstFehler);   // zéro S2 client : sous read_from["antraege.vorschuss_nicht_selbst"] = "ein", pas de décision sur son propre Vorschuss (même refus que le serveur, 20261111429100) ; AUS : rien
     // §7 — le chemin autorisé est tenu ICI aussi : l'écran peut se tromper
     // de bouton, le magasin ne doit pas suivre. « Rückfrage » exige une
     // question écrite — sinon le demandeur reçoit une attente sans objet.
@@ -1197,7 +1199,10 @@ const kv = {
       status: a.status === "abgezogen" ? "genehmigt" : a.status,
       abzugBetrag: rest.length ? rest[rest.length - 1].betrag : null,
       abzugMonat: rest.length ? rest[rest.length - 1].monat : null,
-      abzugFaellig: naechsteFaelligkeit(monat) || a.abzugFaellig,
+      // E1 (MAJEURE, M2.audit-lohn ; repris par M1.ba-09 11.11) : la reprise repoussait l'échéance au mois SUIVANT —
+      // la coupe corrigée du même mois était refusée (« fällig erst im Lohn … »). Règle de paie : derrière l'interrupteur
+      // AUS `antraege:vorschuss_storno_gleicher_monat` ; AN, l'échéance redevient le mois de la coupe reprise.
+      abzugFaellig: (stornoGleicherMonat() && /^\d{4}-\d{2}$/.test(monat) ? `${monat}-15` : naechsteFaelligkeit(monat)) || a.abzugFaellig,
       updatedAt: jetztIso };
     await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.map((x) => (x.id === id ? neu : x)) });
     await spure({ aktion: "vorschuss_abzug_storniert", akteur: akteur || null,
@@ -1824,40 +1829,8 @@ export const sonstigeAntraegeRepository = seriellesRepository(SONSTIGE_KEY, _son
 //  ont déjà alimenté la note (voir seedeDemoNotation pour la Pünktlichkeit).
 // ============================================================
 export function seedeDemoSonstigeAntraege(mitarbeiter = [], week = null) {
-  const j = jetzt();
-  const vor = (t) => new Date(Date.now() - t * 86400000).toISOString();
-  const id = (n) => (mitarbeiter[n] && mitarbeiter[n].id) || null;
-  const nm = (n) => (mitarbeiter[n] && mitarbeiter[n].name) || null;
-  const fabian = id(2) || "fabian-nack";
-  const bertil = id(4) || "bertil-bornemann";
-  const timon = id(1) || "timon-neuber";
-
-  const antraege = [
-    { id: "sa-tausch-demo", mitarbeiterId: fabian, name: nm(2) || "Fabian Nack",
-      typ: "tausch", betrag: null, schichtRef: null, zielMitarbeiterId: bertil,
-      grund: "Familientermin — Tausch mit Bertil gewünscht", status: "beantragt",
-      bearbeitetVon: null, bearbeitungNotiz: null, createdAt: vor(1), updatedAt: vor(1) },
-    { id: "sa-vorschuss-demo", mitarbeiterId: bertil, name: nm(4) || "Bertil Bornemann",
-      typ: "vorschuss", betrag: 300, schichtRef: null, zielMitarbeiterId: null,
-      grund: "Vorschuss auf den nächsten Lohn", status: "beantragt",
-      bearbeitetVon: null, bearbeitungNotiz: null, createdAt: vor(2), updatedAt: vor(2) },
-  ];
-
-  // Check-ins de démo (documentation) — la Pünktlichkeit est déjà reflétée
-  // dans les événements de note seedés par seedeDemoNotation.
-  // 08.10.2026 · Lot H4 (473, 517) : le champ `baustelle` d'un check-in porte un NOM de chantier
-  // (checkinBuchen). Le semis y écrivait le code de fonction (« 100 SI », « 300 SAS ») ; le
-  // ramassage des chantiers orphelins les lisait comme deux chantiers sans plan, et le nettoyage
-  // ne pouvait jamais les faire taire. Les noms viennent maintenant du plan de la semaine.
-  const titel = (week && Array.isArray(week.blocks) ? week.blocks : [])
-    .map((b) => clean((b && b.titles && b.titles.find((t) => clean(t))) || "")).filter(Boolean);
-  const checkins = [
-    { id: "ci-1", zuweisungRef: "demo-z1", mitarbeiterId: id(0) || "dorian-hellmann",
-      am: j, startIso: j, baustelle: titel[0] || null, minuten: -4, stufe: "puenktlich" },
-    { id: "ci-2", zuweisungRef: "demo-z2", mitarbeiterId: timon,
-      am: j, startIso: j, baustelle: titel[1] || titel[0] || null, minuten: 18, stufe: "spaet" },
-  ];
-
+  // P067-6 (11.11.2026) : le contenu vit dans demoSonstige.js, que demoData lit aussi (monde de banc).
+  const { antraege, checkins } = demoSonstigeAntraege(mitarbeiter, week, jetzt());
   sSet(SONSTIGE_KEY, { antraege, checkins });
   try { queryClient.invalidateQueries({ queryKey: ["sonstige_antraege"] }); } catch { /* hors React */ }
 }

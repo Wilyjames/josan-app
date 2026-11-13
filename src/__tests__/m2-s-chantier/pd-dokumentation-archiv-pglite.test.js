@@ -8,6 +8,8 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { basisAufbauen, als, code, DROLES, KONTEN } from "../droits-fuites/_basis.js";
 import { archivEintragBauen, normArchiv } from "../../modules/dokumentation/archiv.js";
+import { BUECHER } from "../../modules/dokumentation/repository.js";
+import { siehtLohnJePerson } from "../../lib/roles.js";
 
 let db;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
@@ -35,6 +37,10 @@ async function kode(wer, fn) {
 }
 const still = (p) => p.then(() => undefined);
 const spiegelAn = () => q("insert into public.app_config (key, value) values ('kv_spiegel', '{\"dokumentationen\":\"an\"}') on conflict (key) do update set value = public.app_config.value || excluded.value");
+/** Un interrupteur read_from à « an », dans la transaction de `probe` (donc annulé avec elle). */
+const schalterAn = (k) => q("insert into public.app_config (key, value) values ('read_from', jsonb_build_object($1::text, 'an')) on conflict (key) do update set value = public.app_config.value || excluded.value", [k]);
+/** La variante que l'app donne à la pièce, règle de repository.js#erstellen (S-CHANTIER-11, l.1295) : la Fassung sans montants a sa lignée. */
+const appVariante = (drole, abteilungId) => (drole && !siehtLohnJePerson(drole) && BUECHER[abteilungId] && BUECHER[abteilungId].zusammengesetzt) ? "ohneBetraege" : "";
 const kvSetzen = (wert) => als(db, "chefin", () => q("insert into public.app_state (key, value, version) values ($1, $2, 1) on conflict (key) do update set value = excluded.value, version = public.app_state.version + 1", [KEY, JSON.stringify(wert)]));
 const teilLesen = async (wer) => { const v = await als(db, wer, async () => (await q("select public.app_state_eigen_lesen($1) v", [KEY]))[0].v); return v ? { wert: JSON.parse(v.value), version: v.version } : null; };
 const kvVoll = async () => JSON.parse((await q("select value from public.app_state where key = $1", [KEY]))[0].value);
@@ -65,9 +71,9 @@ describe("pd-01 · public.dokumentationen (miroir) rend les entrées « avec mon
     for (const d of OHNE_BETRAEGE) expect(r[d]).toEqual({ kv: 0, geheim: 1 });   // LA FUITE : KV fermé, miroir ouvert
     expect(r.ma).toEqual({ kv: 0, geheim: 0 });
   });
-  it.fails("S-CHANTIER pd-01 : miroir allumé, aucun profil sans lohn.betraege_lesen ne lit une ligne « avec montants » de public.dokumentationen", async () => {
+  it("S-CHANTIER pd-01 (corrigé : S-CHANTIER-04, 20261111421500, sous read_from[\"chantier:spiegel_lesen_wie_kv\"] = an) : miroir allumé, aucun profil sans lohn.betraege_lesen ne lit une ligne « avec montants » de public.dokumentationen", async () => {
     const r = await probe(async () => {
-      await spiegelAn(); await kvSetzen(ARCHIV);
+      await schalterAn("chantier:spiegel_lesen_wie_kv"); await spiegelAn(); await kvSetzen(ARCHIV);
       const out = {};
       for (const d of OHNE_BETRAEGE) out[d] = await als(db, d, async () => (await q("select 1 from public.dokumentationen where (daten ->> 'betraege') = 'true'")).length);
       return out;
@@ -92,9 +98,9 @@ describe("pd-02 · le miroir public.dokumentationen s'écrit en direct (REST), h
     expect(r.kv).toBe(0);            // la ligne KV ne lui est pas visible : 0 ligne touchée
     expect(r.teil).toBe("42501");    // par sa part : « fremder Eintrag wird nicht entfernt »
   });
-  it.fails("S-CHANTIER pd-02 : une session authenticated n'écrit pas public.dokumentationen en direct (seul le miroir du KV l'écrit)", async () => {
+  it("S-CHANTIER pd-02 (corrigé : S-CHANTIER-03, 20261111421300, sous read_from[\"chantier:spiegel_fest\"] = an) : une session authenticated n'écrit pas public.dokumentationen en direct (seul le miroir du KV l'écrit)", async () => {
     const r = await probe(async () => {
-      await spiegelAn(); await kvSetzen(ARCHIV);
+      await schalterAn("chantier:spiegel_fest"); await spiegelAn(); await kvSetzen(ARCHIV);
       return await als(db, "unterkunft", async () => (await q("delete from public.dokumentationen returning kv_id")).length);
     });
     expect(r).toBe(0);
@@ -106,9 +112,9 @@ describe("pd-03 · la lignée d'une pièce cachée : deux « Version 1 », deux 
   // « mitarbeiter ») archive la sienne : même lignée (variante "", repository.js#erstellen), mais sa part ne
   // montre pas l'entrée cachée → archivEintragBauen ouvre un numéro NEUF en Version 1.
   const nurGeheim = { zaehler: { "2026|MI": 1 }, eintraege: [ARCHIV.eintraege[0]] };
-  const tlArchiviert = async () => {
+  const tlArchiviert = async (variante = "") => {   // variante "" = l'appel d'AVANT S-CHANTIER-11 (les constats)
     const t = await teilLesen("teamleiter");
-    const bau = archivEintragBauen(normArchiv(t.wert), { abteilungId: "mitarbeiter", art: "monat", schluessel: "2026-10", fokus: "Bert Probe", variante: "",
+    const bau = archivEintragBauen(normArchiv(t.wert), { abteilungId: "mitarbeiter", art: "monat", schluessel: "2026-10", fokus: "Bert Probe", variante,
       dok: { titel: "Mitarbeiter-Chronik Bert Probe (ohne Beträge)", bloecke: [], meta: [] }, erstelltVon: { name: "Erfundener TL", rolle: "Teamleiter" }, jetzt: new Date("2026-11-11T08:00:00Z"), betraege: false });
     const c = await kode("teamleiter", () => still(q("select public.app_state_eigen_schreiben($1, $2, $3)", [KEY, JSON.stringify(bau.archiv), t.version])));
     return { sichtbar: t.wert.eintraege.length, eintrag: bau.eintrag, c };
@@ -130,9 +136,11 @@ describe("pd-03 · la lignée d'une pièce cachée : deux « Version 1 », deux 
     expect(r.spiegel).toBe(1);
     expect(r.fehler).toEqual(["23505 dokumentation_version_je_linie"]);
   });
-  it.fails("S-CHANTIER pd-03 A : une lignée ne porte jamais deux fois la même version (KV), quel que soit le profil qui archive", async () => {
+  it("S-CHANTIER pd-03 A (corrigé : 20261112418580 ③, read_from[\"chantier:doku_linie_einmal\"] = an) : une lignée ne porte jamais deux fois la même version (KV), quel que soit le profil qui archive", async () => {
     const r = await probe(async () => {
-      await kvSetzen(nurGeheim); await tlArchiviert();
+      await schalterAn("chantier:doku_linie_einmal");
+      await kvSetzen(nurGeheim); const a = await tlArchiviert();   // même appel qu'au constat A : la variante "" d'avant S-CHANTIER-11
+      expect(a.c).toBe("PT409");   // le filet serveur refuse la 2ᵉ « Version 1 » de la lignée
       return (await kvVoll()).eintraege.filter((e) => e.schluesselLinie === LINIE && e.version === 1).length;
     });
     expect(r).toBe(1);
@@ -148,12 +156,12 @@ describe("pd-03 · la lignée d'une pièce cachée : deux « Version 1 », deux 
     console.log("[pd-03 B]", JSON.stringify(r));
     expect(r).toEqual({ sichtbar: 1, neu: "DOK-2026-MI-0001-v2", c: "42501" });
   });
-  it.fails("S-CHANTIER pd-03 B : le Teamleiter archive sa Chronik même quand la lignée porte une version cachée (pas de 42501)", async () => {
+  it("S-CHANTIER pd-03 B (corrigé côté app : S-CHANTIER-11, repository.js#erstellen l.1295, la lignée « ohneBetraege ») : le Teamleiter archive sa Chronik même quand la lignée porte une version cachée (pas de 42501)", async () => {
     const r = await probe(async () => {
       await kvSetzen({ zaehler: { "2026|MI": 1 }, eintraege: [
         E({ id: "DOK-2026-MI-0001-v1", nummer: "DOK-2026-MI-0001", version: 1, fingerprint: "cccccccc", betraege: false, dateiId: "doku-pd-v1" }),
         E({ id: "DOK-2026-MI-0001-v2", nummer: "DOK-2026-MI-0001", version: 2, fingerprint: "aaaaaaaa", betraege: true, dateiId: "doku-pd-geheim" })] });
-      return (await tlArchiviert()).c;
+      return (await tlArchiviert(appVariante("teamleiter", "mitarbeiter"))).c;
     });
     expect(r).toBe("ok");
   });

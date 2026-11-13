@@ -55,8 +55,9 @@ import {
 } from "../lib/roles.js";
 import { torWache } from "../lib/torwache.js";
 import { setVerlaufAkteur } from "../lib/verlauf.js";
+import { quelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 
 // ------------------------------------------------------------
 //  LES DEUX LISTES DE L'ORDRE — le tableau complet du RENDU, en code.

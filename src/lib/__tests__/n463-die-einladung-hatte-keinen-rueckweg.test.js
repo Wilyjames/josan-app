@@ -37,8 +37,9 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { istAdmin, darfMitarbeiterEinladen, einladeRollen, DROLE_ORDER } from "../roles.js";
 import { kontenFehlerText } from "../kontenFehler.js";
+import { quelle } from "../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 const TUER = readFileSync(
   new URL("../../../supabase/functions/admin-accounts/index.ts", import.meta.url), "utf8");
 
@@ -112,8 +113,15 @@ describe("n°463 · la limite d'envoi est un fait, pas une panne", () => {
   it("⑦  la porte sépare les trois causes au lieu de rendre 400 pour tout", () => {
     expect(TUER).toMatch(/grund: "versand_limit".*?\}, 429\)/s);
     expect(TUER).toMatch(/grund: "konto_besteht".*?\}, 409\)/s);
-    expect(TUER, "et le reste garde son 400, avec son mot brut")
-      .toMatch(/grund: "unbekannt", roh \}, 400\)/);
+    // RÉÉCRITURE DÉCLARÉE (M2, 12.11, wagon zero-aus-02-edge / AUS-03) : le reste
+    // garde son 400 et son grund « unbekannt », mais le mot brut du service
+    // d'authentification ne sort PLUS vers le client (il va au journal serveur).
+    expect(TUER, "et le reste garde son 400, sans le mot brut")
+      .toMatch(/grund: "unbekannt" \}, 400\)/);
+    expect(TUER, "l'ancien renvoi du mot brut est interdit")
+      .not.toMatch(/grund: "unbekannt", roh \}/);
+    expect(TUER, "et le reste garde son 400 ; le mot brut va au journal du serveur, pas au client (T23 12.11)")
+      .toMatch(/grund: "unbekannt" \}, 400\)/); expect(TUER).toMatch(/console\.error\("admin-accounts: invite abgelehnt", status, roh\)/);
   });
 
   it("⑧  quand la porte a rédigé sa phrase, l'écran la garde", () => {

@@ -2129,7 +2129,7 @@
     {
      "weg": "VERWALTUNG > Stammdaten > section « KUNDEN — LNW-TYP, ROLLENCODES, PERIODIZITÄT »",
      "sicht": "stamm",
-     "wirt": "src/legacy/App.jsx",
+     "wirt": "src/modules/stammdaten/StammdatenSchirm.jsx",
      "anker": [
       "stammdaten.kunden"
      ]
@@ -4176,7 +4176,7 @@
    "geboren": "2026-09-30",
    "klausel": "219 (update 1), 223, 228 (le rendu), 232",
    "phase": "P · P1 (la mesure), P5 (la colonne num et les ancres)",
-   "datei": "src/legacy/App.jsx",
+   "datei": "src/modules/stammdaten/StammdatenSchirm.jsx",
    "profile": [
     "verwaltung",
     "chefin",
@@ -4186,7 +4186,7 @@
     {
      "weg": "VERWALTUNG > Stammdaten > section « KOMBINATIONEN — EIGENER CODE FÜR EIN PAAR »",
      "sicht": "stamm",
-     "wirt": "src/legacy/App.jsx",
+     "wirt": "src/modules/stammdaten/StammdatenSchirm.jsx",
      "anker": [
       "stammdaten.kombinationen"
      ]

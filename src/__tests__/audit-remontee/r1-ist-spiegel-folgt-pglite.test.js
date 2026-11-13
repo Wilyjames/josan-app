@@ -50,13 +50,13 @@ describe("R1 · serveur : ist_zeiten suit la réindexation", () => {
       { pos_idx: 1, von: "07:00", bis: "11:00", ma_name: "Testc Gamma" },
     ]);
   });
-  // CONSTAT (06.11.2026, B.r1) — RESTE OUVERT, hors de ce lot (migration) :
+  // CONSTAT (06.11.2026, B.r1) — CORRIGÉ le 12.11.2026 par 20261112418590 (it.fails C, M1.ba-04) :
   // une entrée SANS maId/name, dont la semaine n'est pas lisible au serveur,
   // garde dans ist_zeiten le ma_name (et le mitarbeiter_id) de l'ANCIEN occupant
   // de la rangée : `kvs_ist` fait `coalesce(excluded.ma_name, t.ma_name)` sur la
   // clé naturelle. La paie lit le KV (pas cette table) : pas d'effet paie mesuré.
-  // `it.fails` : le jour où le miroir est corrigé, ce banc passe au rouge et se retourne.
-  it.fails("CONSTAT · sans maId/name : la ligne ne doit pas garder le nom de l'ancien occupant", async () => {
+  // Retourné en `it` : rouge sans 20261112418590 (coalesce sur l'ancien occupant), vert avec.
+  it("CONSTAT · sans maId/name : la ligne ne doit pas garder le nom de l'ancien occupant (corrigé : 20261112418590)", async () => {
     const U = "AUD-R1-27";
     const IST = { [`${U}_0_0_0`]: { von: "06:00", bis: "16:00", st: "ok", name: "Testa Alpha" },
       [`${U}_0_0_1`]: { von: "07:00", bis: "13:00", st: "ok" } };

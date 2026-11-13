@@ -10,6 +10,9 @@
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, alsJwt, code, KONTEN as K, meine, schalter, fiche } from "./_welt.js";
+import fs from "node:fs";
+import path from "node:path";
+import { migrationsListe } from "../bugs947/l15/_pglite-dekor.js";
 
 const M = ["20261111423100_s_komm_glocke_meldungen_adressen_index.sql", "20261111423110_s_komm_glocke_mitteilung_schutz.sql", "20261111423120_s_komm_konto_inaktiv_und_dm_glocke.sql"];
 const W = {};
@@ -41,7 +44,11 @@ const messen = async (fn) => { let b = Infinity; for (let i = 0; i < 4; i++) { c
 
 beforeAll(async () => {
   expect(meine()).toEqual(expect.arrayContaining(M));
-  W.vor = await weltAufbauen({ ohne: meine() });
+  // 12.11.2026 (M2 lot cloche) : VOR reste « avant 423100 » — une migration plus récente qui redéfinit
+  // glocke_meldungen (et en reprend le corps 423100) est retirée de VOR avec la plage, sinon VOR la porte déjà.
+  const spaeter = migrationsListe().filter((f) => f > M[0] && !meine().includes(f)
+    && /function\s+public\.glocke_meldungen\b/i.test(fs.readFileSync(path.join(process.cwd(), "supabase/migrations", f), "utf8")));
+  W.vor = await weltAufbauen({ ohne: [...meine(), ...spaeter] });
   W.nach = await weltAufbauen();
   W.ov = await decor(W.vor);
   W.on = await decor(W.nach);

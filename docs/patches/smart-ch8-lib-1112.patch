@@ -1,0 +1,427 @@
+diff --git a/src/lib/ketten/__tests__/erneuerung.test.js b/src/lib/ketten/__tests__/erneuerung.test.js
+new file mode 100644
+index 0000000000..1f58d0cef5
+--- /dev/null
++++ b/src/lib/ketten/__tests__/erneuerung.test.js
+@@ -0,0 +1,139 @@
++// ============================================================
++//  SMART CH8 · 12.11.2026 — banc « une échéance propose sa chaîne »
++//  (docs/PLAN-SMART-1112.md, CH8).
++//
++//  FIN (plan) : sur le banc, chaque échéance à J-30 avec Schicht touchée rend
++//  une proposition de chaîne ; rien ne démarre sans oui.
++//  AUS : read_from["smart.vorschau_kette"] absent = la Lage d'avant.
++//  Le module neuf est importé à la demande : avant le chantier, chaque
++//  assertion EIN rougit pour elle-même ; les gardes AUS restent vertes.
++// ============================================================
++import { describe, it, expect, beforeEach, afterEach } from "vitest";
++import { createElement } from "react";
++import { renderToStaticMarkup } from "react-dom/server";
++import { MEM, setDemo } from "../../storage.js";
++import { setVerlaufAkteur } from "../../verlauf.js";
++import { _resetDemo } from "../../../modules/notifications/repository.js";
++import { kettenRepository as K } from "../repository.js";
++import { lageFuer } from "../../smart/lage.js";
++import { _readFromFuerBank } from "../../../data/backendFlag.js";
++import Lage from "../../../modules/smart/components/Lage.jsx";
++
++const SCHALTER = "smart.vorschau_kette";
++const JETZT = "2026-11-12T08:00:00.000Z";
++const modul = async () => { try { return await import("../erneuerung.js"); } catch { return null; } };
++const schicht = (tag) => ({ sid: `s-${tag}`, tag, baustelle: "Bank-Baustelle", name: "Bank Person" });
++
++// Le monde de banc : une échéance par source à J+20 avec une Schicht touchée,
++// et une échéance hors horizon (J+60) qui ne doit RIEN proposer.
++const WELT = {
++  jetzt: JETZT,
++  nachweisLaeuftAb: [
++    { id: "d1", title: "G25", person: "Bank Person", frist: "2026-12-02", betroffen: [schicht("2026-11-20")] },
++    { id: "d2", title: "Erste Hilfe", person: "Bank Person", frist: "2027-01-11", betroffen: [schicht("2026-11-21")] },
++  ],
++  fahrzeugTuevLaeuftAb: [{ id: "f1", name: "B-AA 1", stand: "dringend", frist: "2026-12-02" }],
++  fuehrerscheinLaeuftAb: [{ id: "fs|m1", name: "Bank Person", person: "Bank Person", frist: "2026-12-02", betroffen: [schicht("2026-11-25")] }],
++  materialRueckgabeUeberfaellig: [{ id: "a1|bank", name: "Rüttelplatte", baustelle: "Bank-Baustelle", frist: "2026-11-10" }],
++};
++const lage = (profil, welt = WELT) => lageFuer(profil, welt, { jetzt: JETZT, aufschuebe: [], erlaubt: ["lage"], quellen: {} });
++
++beforeEach(() => {
++  setDemo(true);
++  for (const k of Object.keys(MEM)) delete MEM[k];
++  _resetDemo();
++  setVerlaufAkteur({ name: "Bank Verwaltung", drole: "verwaltung" });
++});
++afterEach(() => { _readFromFuerBank({}); setVerlaufAkteur(null); setDemo(false); });
++
++describe("CH8 · AUS : rien ne change", () => {
++  it("sans interrupteur, la Lage ne porte aucune proposition", () => {
++    _readFromFuerBank({});
++    expect("fristKetten" in lage("verwaltung")).toBe(false);
++  });
++  it("sans interrupteur, l'écran Lage ne montre pas le bloc", () => {
++    _readFromFuerBank({});
++    const h = renderToStaticMarkup(createElement(Lage, { lage: lage("verwaltung"), drole: "verwaltung", jetzt: JETZT }));
++    expect(h).not.toContain('data-anker="lage.fristketten"');
++  });
++});
++
++describe("CH8 · EIN : chaque échéance à J-30 avec Schicht touchée propose sa chaîne", () => {
++  it("le module des chaînes d'échéance existe", async () => {
++    expect(await modul()).not.toBeNull();
++  });
++
++  it("une proposition par échéance dans l'horizon, aucune au-delà", async () => {
++    const m = await modul();
++    const v = m ? m.erneuerungVorschlaege(WELT, { jetzt: JETZT }) : null;
++    expect(Array.isArray(v) ? v.map((x) => x.id).sort() : v).toEqual([
++      "fahrzeugTuevLaeuftAb:f1", "fuehrerscheinLaeuftAb:fs|m1",
++      "materialRueckgabeUeberfaellig:a1|bank", "nachweisLaeuftAb:d1"]);
++  });
++
++  it("une échéance avec Schicht touchée propose aussi le remplacement", async () => {
++    const m = await modul();
++    const v = m ? m.erneuerungVorschlaege(WELT, { jetzt: JETZT }) : [];
++    const ketten = (id) => ((v || []).find((x) => x.id === id) || { vorschlaege: [] }).vorschlaege.map((k) => k.kette);
++    expect(ketten("nachweisLaeuftAb:d1")).toEqual(["erneuerung_nachweis", "ersatz_schichten"]);
++    expect(ketten("fuehrerscheinLaeuftAb:fs|m1")).toEqual(["erneuerung_fuehrerschein", "ersatz_schichten"]);
++    expect(ketten("fahrzeugTuevLaeuftAb:f1")).toEqual(["erneuerung_tuev"]);
++  });
++
++  it("aucune source lue : « nicht gemessen » (null), jamais une liste vide", async () => {
++    const m = await modul();
++    expect(m ? m.erneuerungVorschlaege({ jetzt: JETZT }, { jetzt: JETZT }) : "absent").toBe(null);
++  });
++
++  it("chaque profil prévu reçoit ce dont il répond ; qui a le droit des Ketten voit tout et peut ouvrir", () => {
++    _readFromFuerBank({ [SCHALTER]: "an" });
++    const ketten = (p) => (lage(p).fristKetten || []).flatMap((v) => v.vorschlaege.map((k) => `${k.kette}${k.oeffnen ? "+" : ""}`)).sort();
++    expect(ketten("verwaltung")).toEqual(["erneuerung_nachweis"]);
++    expect(ketten("fuhrpark")).toEqual(["erneuerung_fuehrerschein", "erneuerung_tuev"]);
++    expect(ketten("material")).toEqual(["erneuerung_material"]);
++    expect(ketten("einsatzleiter")).toEqual(["erneuerung_fuehrerschein+", "erneuerung_material+", "erneuerung_nachweis+",
++      "erneuerung_tuev+", "ersatz_schichten+", "ersatz_schichten+"]);
++    expect(ketten("statistiker")).toEqual([]);
++  });
++
++  it("la Lage montre les propositions avec leurs étapes, et n'ouvre aucun dossier", async () => {
++    _readFromFuerBank({ [SCHALTER]: "an" });
++    const v = renderToStaticMarkup(createElement(Lage, { lage: lage("verwaltung"), drole: "verwaltung", jetzt: JETZT }));
++    expect(v).toContain('data-anker="lage.fristketten"');
++    expect(v).toContain('data-kette="erneuerung_nachweis"');
++    expect(v).toContain("Erneuerung des Nachweises anstoßen → Betroffene Schichten absichern");
++    // La Verwaltung n'a pas le droit des Ketten : elle lit, elle n'ouvre pas.
++    expect(v).toContain('data-anker="lage.fristkette.nur-lesen"');
++    expect(v).not.toContain('data-anker="kette.erneuerung_nachweis.oeffnen"');
++    const e = renderToStaticMarkup(createElement(Lage, { lage: lage("einsatzleiter"), drole: "einsatzleiter", jetzt: JETZT }));
++    expect(e).toContain('data-anker="kette.erneuerung_nachweis.oeffnen"');
++    expect(e).toContain('data-anker="kette.ersatz_schichten.oeffnen"');
++    expect(await K.liste()).toEqual([]);
++  });
++
++  it("rien ne démarre sans oui : le dossier ouvert n'exécute aucune étape sans son Ja", async () => {
++    const m = await modul();
++    const v = m ? m.erneuerungVorschlaege(WELT, { jetzt: JETZT }) : [];
++    const p = (v || []).find((x) => x.id === "nachweisLaeuftAb:d1");
++    const k = p && p.vorschlaege[0];
++    expect(!!k).toBe(true);
++    setVerlaufAkteur({ name: "Bank Einsatz", drole: "einsatzleiter" });
++    const r = k ? await K.vorbereiten({ kette: k.kette, kontext: k.kontext, drole: "einsatzleiter" }) : null;
++    expect(r && r.neu).toBe(true);
++    expect(r && r.kette.schritte.map((s) => s.stand)).toEqual(["offen", "offen"]);
++    const x = r ? await K.schrittAusfuehren({ ketteId: r.kette.id, schritt: "nachweis_erneuern", drole: "einsatzleiter" }) : null;
++    expect(x && x.refus && x.refus.code).toBe("ohne_freigabe");
++    // Le même geste rejoué ne fait pas un second dossier.
++    const r2 = k ? await K.vorbereiten({ kette: k.kette, kontext: k.kontext, drole: "einsatzleiter" }) : null;
++    expect(r2 && r2.neu).toBe(false);
++    expect((await K.liste()).length).toBe(1);
++  });
++
++  it("magasin des échéances muet : la Lage dit « nicht gemessen »", () => {
++    _readFromFuerBank({ [SCHALTER]: "an" });
++    const l = lage("verwaltung", { jetzt: JETZT });
++    expect("fristKetten" in l && l.fristKetten === null).toBe(true);
++    const h = renderToStaticMarkup(createElement(Lage, { lage: l, drole: "verwaltung", jetzt: JETZT }));
++    expect(h).toContain('data-anker="lage.fristketten.nicht-gemessen"');
++  });
++});
+diff --git a/src/lib/ketten/erneuerung.js b/src/lib/ketten/erneuerung.js
+new file mode 100644
+index 0000000000..0244b2c28f
+--- /dev/null
++++ b/src/lib/ketten/erneuerung.js
+@@ -0,0 +1,197 @@
++// ============================================================
++//  SMART CH8 · 12.11.2026 — UNE ÉCHÉANCE PROPOSE SA CHAÎNE.
++//  (docs/PLAN-SMART-1112.md, CH8 ; concept V5 §3 ligne 2 : « une échéance
++//  ouvre une Kette — renouvellement ou remplacement ».)
++//
++//  CE FICHIER EST PUR. Il déclare cinq chaînes à tâches et calcule, pour
++//  chaque échéance que la Vorschau connaît déjà (pièce du personnel, TÜV,
++//  permis, matériel en retard), la PROPOSITION d'une chaîne. Une proposition
++//  n'ouvre rien : elle nomme la chaîne, son contexte, son responsable et ses
++//  étapes (la prévisualisation du §10). L'ouverture passe par la porte
++//  existante (`kettenRepository.vorbereiten`, un geste), puis chaque étape
++//  attend son oui (`freigeben`). Rien ne démarre sans oui.
++//
++//  LES RESPONSABLES SONT CEUX DES RÈGLES DE LA FILE : Verwaltung pour les
++//  pièces (`nachweis_laeuft_ab`), Fuhrpark pour le TÜV et le permis, Material
++//  pour le matériel ; l'Einsatzleitung pour les Schichten touchées.
++// ============================================================
++import { ketteDefinition, kettenVorschau } from "./kette.js";
++
++/** L'interrupteur : read_from["smart.vorschau_kette"] = "an" (docs/schalter/smart-vorschau-kette.md). */
++export const VORSCHAU_KETTE_SCHALTER = "smart.vorschau_kette";
++
++export const KETTE_ERNEUERUNG_NACHWEIS = "erneuerung_nachweis";
++export const KETTE_ERNEUERUNG_TUEV = "erneuerung_tuev";
++export const KETTE_ERNEUERUNG_FUEHRERSCHEIN = "erneuerung_fuehrerschein";
++export const KETTE_ERNEUERUNG_MATERIAL = "erneuerung_material";
++export const KETTE_ERSATZ_SCHICHTEN = "ersatz_schichten";
++
++/** La condition annoncée de chaque étape : la réponse de son responsable à SA tâche. */
++export const BEDINGUNG_ERNEUERUNG = Object.freeze({
++  erneuert: "erneuert",
++  einsaetze_gesichert: "einsaetze_gesichert",
++  ersatz_gefunden: "ersatz_gefunden",
++  nachweis_geprueft: "nachweis_geprueft",
++});
++
++const aufgabe = (nr, code, traeger, zielTor, bedingung, extra = {}) => ({
++  nr, code,
++  label: "kette.schritt." + code,
++  wirkung: "kette.wirkung." + code,
++  tor: "todoRepository.todoSpeichern",
++  zielTor,
++  bereich: "koordination",
++  // Une tâche posée se retire (`todoLoeschen` avec son motif).
++  umkehrbar: true,
++  zugewiesen: true,
++  traeger,
++  vorbedingungen: [],
++  bedingungCode: bedingung,
++  ...extra,
++});
++
++const zweiSchritte = (code, label, erst, traeger, zielTor) => ketteDefinition({
++  code, label,
++  schritte: [
++    aufgabe(1, erst, traeger, zielTor, BEDINGUNG_ERNEUERUNG.erneuert, { kern: true }),
++    aufgabe(2, erst.replace(/_[a-z]+$/, "") + "_einsaetze_sichern", "einsatzleiter", "Wochenplan · Schicht",
++      BEDINGUNG_ERNEUERUNG.einsaetze_gesichert),
++  ],
++});
++
++export const ERNEUERUNG_NACHWEIS_KETTE = zweiSchritte(KETTE_ERNEUERUNG_NACHWEIS, "kette.erneuerung_nachweis.titel",
++  "nachweis_erneuern", "verwaltung", "verwaltungRepository · Dokumente & Scheine");
++export const ERNEUERUNG_TUEV_KETTE = zweiSchritte(KETTE_ERNEUERUNG_TUEV, "kette.erneuerung_tuev.titel",
++  "tuev_erneuern", "fuhrpark", "Fuhrpark · TÜV & Wartung");
++export const ERNEUERUNG_FUEHRERSCHEIN_KETTE = zweiSchritte(KETTE_ERNEUERUNG_FUEHRERSCHEIN, "kette.erneuerung_fuehrerschein.titel",
++  "fuehrerschein_erneuern", "fuhrpark", "Fuhrpark · Führerscheine");
++export const ERNEUERUNG_MATERIAL_KETTE = zweiSchritte(KETTE_ERNEUERUNG_MATERIAL, "kette.erneuerung_material.titel",
++  "materialrueckgabe_erneuern", "material", "materialRepository.rueckgabe");
++export const ERSATZ_SCHICHTEN_KETTE = ketteDefinition({
++  code: KETTE_ERSATZ_SCHICHTEN, label: "kette.ersatz_schichten.titel",
++  schritte: [
++    aufgabe(1, "ersatz_schichten_suchen", "einsatzleiter", "Wochenplan · Planungsassistent",
++      BEDINGUNG_ERNEUERUNG.ersatz_gefunden, { kern: true }),
++    aufgabe(2, "ersatz_nachweis_pruefen", "verwaltung", "verwaltungRepository · Dokumente & Scheine",
++      BEDINGUNG_ERNEUERUNG.nachweis_geprueft),
++  ],
++});
++
++export const ERNEUERUNG_KETTEN = Object.freeze({
++  [KETTE_ERNEUERUNG_NACHWEIS]: ERNEUERUNG_NACHWEIS_KETTE,
++  [KETTE_ERNEUERUNG_TUEV]: ERNEUERUNG_TUEV_KETTE,
++  [KETTE_ERNEUERUNG_FUEHRERSCHEIN]: ERNEUERUNG_FUEHRERSCHEIN_KETTE,
++  [KETTE_ERNEUERUNG_MATERIAL]: ERNEUERUNG_MATERIAL_KETTE,
++  [KETTE_ERSATZ_SCHICHTEN]: ERSATZ_SCHICHTEN_KETTE,
++});
++
++/** Le titre de chaque tâche, tel que son responsable le lira. */
++export const ERNEUERUNG_AUFGABE = Object.freeze({
++  nachweis_erneuern: "Erneuerung des Nachweises anstoßen",
++  nachweis_einsaetze_sichern: "Betroffene Schichten bis zur Erneuerung absichern",
++  tuev_erneuern: "TÜV-Termin für das Fahrzeug vereinbaren",
++  tuev_einsaetze_sichern: "Fahrten des Fahrzeugs bis zum TÜV absichern",
++  fuehrerschein_erneuern: "Erneuerung des Führerscheins anstoßen",
++  fuehrerschein_einsaetze_sichern: "Fahrer für die betroffenen Schichten absichern",
++  materialrueckgabe_erneuern: "Rückgabe des Materials anfordern oder Ersatz beschaffen",
++  materialrueckgabe_einsaetze_sichern: "Material für die betroffenen Schichten absichern",
++  ersatz_schichten_suchen: "Ersatz für die betroffenen Schichten suchen",
++  ersatz_nachweis_pruefen: "Nachweise des Ersatzes prüfen",
++});
++
++/** L'identifiant du dossier : la chaîne et l'objet de l'échéance (idempotent). */
++export const erneuerungKetteId = (k) => String((k && k.objektId) || "").trim().toLowerCase();
++export const erneuerungPflicht = (k) => (erneuerungKetteId(k) ? null : "ohne_objekt");
++
++/** Les lignes de `AUFGABEN_KETTEN` (repository.js) pour ces cinq chaînes. */
++export const ERNEUERUNG_AUFGABEN_KETTEN = Object.freeze(Object.fromEntries(Object.keys(ERNEUERUNG_KETTEN)
++  .map((code) => [code, Object.freeze({ id: erneuerungKetteId, pflicht: erneuerungPflicht, titel: ERNEUERUNG_AUFGABE })])));
++
++// ------------------------------------------------------------
++//  LES PROPOSITIONS.
++// ------------------------------------------------------------
++/** Les sources de la file que la proposition lit, et la chaîne de chacune. */
++export const ERNEUERUNG_QUELLEN = Object.freeze([
++  { quelle: "nachweisLaeuftAb", kette: KETTE_ERNEUERUNG_NACHWEIS, verantwortlich: "verwaltung" },
++  { quelle: "fahrzeugTuevLaeuftAb", kette: KETTE_ERNEUERUNG_TUEV, verantwortlich: "fuhrpark" },
++  { quelle: "fuehrerscheinLaeuftAb", kette: KETTE_ERNEUERUNG_FUEHRERSCHEIN, verantwortlich: "fuhrpark" },
++  { quelle: "materialRueckgabeUeberfaellig", kette: KETTE_ERNEUERUNG_MATERIAL, verantwortlich: "material" },
++]);
++
++export const ERNEUERUNG_HORIZONT_TAGE = 30;
++
++const txt = (v) => String(v == null ? "" : v).trim();
++const tagIso = (v) => { const s = txt(v); return /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(0, 10) : ""; };
++function plusTage(iso, n) {
++  const d = new Date(`${iso}T12:00:00Z`);
++  if (isNaN(d)) return "";
++  d.setUTCDate(d.getUTCDate() + n);
++  return d.toISOString().slice(0, 10);
++}
++
++/**
++ *  @param welt  le monde de la file (les quatre sources ci-dessus)
++ *  @param opt   { jetzt, horizontTage }
++ *  @returns `null` quand AUCUNE des quatre sources n'a été lue (on ne sait
++ *           rien) ; sinon la liste des propositions, chacune
++ *           `{ id, quelle, name, frist, betroffen, vorschlaege:[{kette, kontext,
++ *              verantwortlich, vorschau}], gestartet:false }`.
++ *  Une échéance est retenue quand sa date tombe dans l'horizon (dépassée
++ *  comprise), ou quand elle n'a pas de date lisible mais touche une Schicht
++ *  (on ne sait pas si la pièce tient : on propose, l'humain décide).
++ */
++export function erneuerungVorschlaege(welt, opt = {}) {
++  const w = welt && typeof welt === "object" ? welt : {};
++  const o = opt && typeof opt === "object" ? opt : {};
++  const heute = tagIso(o.jetzt) || tagIso(w.jetzt);
++  const tage = Number.isFinite(Number(o.horizontTage)) ? Math.trunc(Number(o.horizontTage)) : ERNEUERUNG_HORIZONT_TAGE;
++  const bis = heute ? plusTage(heute, tage) : "";
++  const gelesen = ERNEUERUNG_QUELLEN.filter((q) => Array.isArray(w[q.quelle]));
++  if (!gelesen.length) return null;
++  const out = [];
++  for (const q of gelesen) {
++    for (const x of w[q.quelle]) {
++      if (!x || typeof x !== "object") continue;
++      const objektId = txt(x.id) || txt(x.sid);
++      if (!objektId) continue;
++      const frist = tagIso(x.frist);
++      const betroffen = Array.isArray(x.betroffen) ? x.betroffen.filter(Boolean) : [];
++      const imHorizont = frist ? (!bis || frist <= bis) : betroffen.length > 0;
++      if (!imHorizont) continue;
++      const name = txt(x.title) || txt(x.name) || txt(x.titel) || objektId;
++      const kontextBasis = { objektId: `${q.quelle}:${objektId}`, quelle: q.quelle, name,
++        person: txt(x.person), baustelle: txt(x.baustelle), frist: frist || null };
++      const vorschlaege = [{ kette: q.kette, verantwortlich: q.verantwortlich,
++        kontext: kontextBasis, vorschau: kettenVorschau(ERNEUERUNG_KETTEN[q.kette]) }];
++      // Le remplacement n'a de sens que si des Schichten sont touchées.
++      if (betroffen.length) {
++        vorschlaege.push({ kette: KETTE_ERSATZ_SCHICHTEN, verantwortlich: "einsatzleiter",
++          kontext: { ...kontextBasis, schichten: betroffen.length },
++          vorschau: kettenVorschau(ERSATZ_SCHICHTEN_KETTE) });
++      }
++      out.push({ id: `${q.quelle}:${objektId}`, quelle: q.quelle, name, frist: frist || null,
++        betroffen, vorschlaege, gestartet: false });
++    }
++  }
++  out.sort((a, b) => (a.frist || "9999") < (b.frist || "9999") ? -1 : (a.frist || "9999") > (b.frist || "9999") ? 1 : a.id.localeCompare(b.id));
++  return out;
++}
++
++/** Les propositions qu'UN profil lit.
++ *  · un profil qui a le droit d'écrire les Handlungsketten (`darfOeffnen`,
++ *    la matrice `kette` de roles.js — LUE, jamais réécrite ici) voit toutes
++ *    les propositions, et peut les ouvrir (`oeffnen: true`) ;
++ *  · un responsable sans ce droit (Verwaltung, Fuhrpark, Material) voit les
++ *    siennes en lecture (`oeffnen: false`) : il sait qu'une chaîne est
++ *    proposée, et qui peut l'ouvrir. Aucun droit n'est ajouté par ce chantier.
++ *  @param opt { darfOeffnen: boolean } */
++export function erneuerungVorschlaegeFuer(profil, vorschlaege, opt = {}) {
++  if (!Array.isArray(vorschlaege)) return vorschlaege;
++  const p = txt(profil);
++  const darf = !!(opt && opt.darfOeffnen);
++  return vorschlaege
++    .map((v) => ({ ...v, vorschlaege: v.vorschlaege
++      .filter((k) => darf || k.verantwortlich === p)
++      .map((k) => ({ ...k, oeffnen: darf })) }))
++    .filter((v) => v.vorschlaege.length);
++}
+diff --git a/src/lib/ketten/ketteKompass.js b/src/lib/ketten/ketteKompass.js
+index 195988a489..db01636940 100644
+--- a/src/lib/ketten/ketteKompass.js
++++ b/src/lib/ketten/ketteKompass.js
+@@ -38,7 +38,7 @@ const liste = (v) => (Array.isArray(v) ? v : []);
+  *  `KETTEN_DEFINITIONEN` (repository.js), importés sans la couche I/O. */
+ export const KETTE_KOMPASS_DEFINITIONEN = Object.freeze(Object.fromEntries([
+   ...[ABWESENHEIT_KETTE, BAUSTELLENENDE_KETTE, NEUER_AUFTRAG_KETTE, AUFNAHME_KETTE, AUDIT_PROBE_KETTE]
+-    .map((d) => [d.code, d]),
++    .map((d) => [d.code, d]), ...Object.entries(ERNEUERUNG_KETTEN),   // SMART CH8 : les chaînes d'échéance aussi
+ ]));
+ 
+ /** Les deux sortes d'attente. */
+@@ -161,3 +161,6 @@ export function kettenLage(profil, ketten, opt = {}) {
+     wartetAufAndere: w.length - mir.length,
+   };
+ }
++
++// SMART CH8 · 12.11.2026 — import en fin de fichier (hissé).
++import { ERNEUERUNG_KETTEN } from "./erneuerung.js";
+diff --git a/src/lib/ketten/repository.js b/src/lib/ketten/repository.js
+index 7b45369b12..181ceea102 100644
+--- a/src/lib/ketten/repository.js
++++ b/src/lib/ketten/repository.js
+@@ -108,7 +108,7 @@ export const KETTEN_DEFINITIONEN = Object.freeze({
+   [KETTE_BAUSTELLENENDE]: BAUSTELLENENDE_KETTE,
+   [KETTE_NEUER_AUFTRAG]: NEUER_AUFTRAG_KETTE,
+   [KETTE_AUFNAHME]: AUFNAHME_KETTE,
+-  [KETTE_AUDIT_PROBE]: AUDIT_PROBE_KETTE,
++  [KETTE_AUDIT_PROBE]: AUDIT_PROBE_KETTE, ...ERNEUERUNG_KETTEN,   // SMART CH8 (12.11.) : les cinq chaînes qu'une échéance propose (erneuerung.js), inertes tant que personne ne les ouvre
+ });
+ 
+ /**
+@@ -138,7 +138,7 @@ export const AUFGABEN_KETTEN = Object.freeze({
+     pflicht: (k) => (txt(k.maId) || txt(k.name) ? null : "ohne_person"),
+     titel: AUFNAHME_AUFGABE,
+   }),
+-  [KETTE_AUDIT_PROBE]: Object.freeze({
++  ...ERNEUERUNG_AUFGABEN_KETTEN, [KETTE_AUDIT_PROBE]: Object.freeze({   // SMART CH8 : un dossier par (chaîne × objet de l'échéance)
+     id: (k) => txt(k.akte) || txt(k.baustelleKey) || txt(k.baustelle).toLowerCase(),
+     pflicht: (k) => (txt(k.akte) || txt(k.baustelleKey) || txt(k.baustelle) ? null : "ohne_ziel"),
+     titel: AUDIT_PROBE_AUFGABE,
+@@ -207,7 +207,7 @@ export const KETTEN_REFUS = Object.freeze({
+   ohne_auftrag: "Ohne Auftrag wird keine neue Baustelle vorbereitet.",
+   ohne_person: "Ohne benannte Person wird keine Aufnahme vorbereitet.",
+   ohne_ziel: "Ohne Akte oder Baustelle wird keine Audit-Probe vorbereitet.",
+-  ohne_ersatz: "Ohne benannten Ersatz wird keine Kette geöffnet.",
++  ohne_ersatz: "Ohne benannten Ersatz wird keine Kette geöffnet.", ohne_objekt: "Ohne die Frist, um die es geht, wird keine Kette geöffnet.",   // SMART CH8
+   ohne_grund: "Ohne Grund wird nichts zurückgenommen.",
+   schon_abgebrochen: "Diese Kette ist schon abgebrochen.",
+ });
+@@ -1199,3 +1199,8 @@ export const kettenRepository = seriellesRepository(KETTEN_KEY, _kettenRoh, {
+   nurLesen: ["liste", "holen", "vorschau", "dossierStand"],
+   wache: torWache("kette"),
+ });
++
++// SMART CH8 · 12.11.2026 — les chaînes qu'une échéance propose
++// (docs/PLAN-SMART-1112.md CH8). Import EN FIN de fichier (hissé) : les lignes
++// au-dessus ne bougent pas.
++import { ERNEUERUNG_KETTEN, ERNEUERUNG_AUFGABEN_KETTEN } from "./erneuerung.js";
+diff --git a/src/lib/smart/lage.js b/src/lib/smart/lage.js
+index 210e898656..c82bbf621e 100644
+--- a/src/lib/smart/lage.js
++++ b/src/lib/smart/lage.js
+@@ -257,5 +257,14 @@ function lageMitSmart(profil, welt, q, jetzt, basis) {
+   return {
+     ...basis,
+     ...(ketteKompassAktiv(welt, q) ? { ketten: kettenLage(profil, q.ketten) } : null),
++    // SMART CH8 : les propositions de chaîne des échéances, pour CE profil —
++    // absentes quand l'interrupteur est AUS ; `null` = aucune source lue.
++    ...(schalterAnLage(VORSCHAU_KETTE_SCHALTER) && welt != null && typeof welt === "object"
++      ? { fristKetten: erneuerungVorschlaegeFuer(profil, erneuerungVorschlaege(welt, { jetzt }),
++        { darfOeffnen: darfSchreiben("kette", profil, schreibRechteAktuell()) }) } : null),
+   };
+ }
++
++// SMART CH8 · 12.11.2026 — une échéance propose sa chaîne (read_from["smart.vorschau_kette"]).
++import { erneuerungVorschlaege, erneuerungVorschlaegeFuer, VORSCHAU_KETTE_SCHALTER } from "../ketten/erneuerung.js";
++import { darfSchreiben, schreibRechteAktuell } from "../roles.js";

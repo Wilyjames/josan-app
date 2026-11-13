@@ -73,6 +73,19 @@ const parts = (d, konto) => als(d, KONTEN[konto], async () => {
   for (const k of SCHLUESSEL) einzeln[k] = (await q(d, "select public.app_state_eigen_lesen($1)::text r", [k]))[0].r;
   return { einzeln, viele: (await q(d, "select public.app_state_eigen_viele_lesen($1)::text r", [SCHLUESSEL.slice(0, 64)]))[0].r };
 });
+/** Le TRAVAIL d'une lecture, compté (verdict d'A …qqvr, 11.11.2026 : un nombre, plus des ms) : la somme des appels
+ *  de toutes les fonctions de public (track_functions = all) pendant UNE lecture de la part, sous le compte. */
+const arbeit = async (d, konto, key) => {
+  await d.exec("set track_functions = 'all'");
+  const stand = async () => {
+    for (let i = 0; i < 2; i++) { await d.query("select pg_stat_force_next_flush()"); await d.query("select 1"); }
+    await d.query("select pg_stat_clear_snapshot()");
+    return Number((await q(d, "select coalesce(sum(calls), 0) n from pg_stat_user_functions where schemaname = 'public'"))[0].n);
+  };
+  const a = await stand();
+  await als(d, KONTEN[konto], () => q(d, "select public.app_state_eigen_lesen($1)", [key]));
+  return (await stand()) - a;
+};
 const pfadOhne = async (d, konto, key) => {
   await d.exec("set track_functions = 'all'");
   const stand = async () => {
@@ -129,16 +142,21 @@ describe("lot-f ③ die Part eines Wertes mit vielen Einträgen", () => {
     const vor = await pfadOhne(VOR, "mitarbeiter", "app:stammdaten");
     await schalter(NACH, false);
     const aus = await pfadOhne(NACH, "mitarbeiter", "app:stammdaten");
+    const wAus = await arbeit(NACH, "mitarbeiter", "app:stammdaten");
     const tAus = await median(() => als(NACH, KONTEN.mitarbeiter, () => q(NACH, "select public.app_state_eigen_lesen('app:stammdaten')")), 7);
     await schalter(NACH, true);
     const ein = await pfadOhne(NACH, "mitarbeiter", "app:stammdaten");
+    const wEin = await arbeit(NACH, "mitarbeiter", "app:stammdaten");
     const tEin = await median(() => als(NACH, KONTEN.mitarbeiter, () => q(NACH, "select public.app_state_eigen_lesen('app:stammdaten')")), 7);
     await schalter(NACH, false);
-    process.stdout.write(`[lot-f ③] MA liest app:stammdaten (${WERTE["app:stammdaten"].mitarbeiter.length} Fiches) : app_state_pfad_ohne vorher ${vor}, AUS ${aus}, EIN ${ein} Aufrufe ; ${tAus.toFixed(1)} ms → ${tEin.toFixed(1)} ms\n`);
+    process.stdout.write(`[lot-f ③] MA liest app:stammdaten (${WERTE["app:stammdaten"].mitarbeiter.length} Fiches) : app_state_pfad_ohne vorher ${vor}, AUS ${aus}, EIN ${ein} Aufrufe ; Arbeit (Funktionsaufrufe public) AUS ${wAus} → EIN ${wEin} ; Bericht ${tAus.toFixed(1)} ms → ${tEin.toFixed(1)} ms\n`);
     expect(vor).toBeGreaterThan(500);
     expect(aus).toBe(vor);
     expect(ein * 10).toBeLessThan(vor);
-    expect(tEin).toBeLessThan(tAus);
+    // VERDICT A …qqvr (11.11.2026), réécriture déclarée : « und schneller » se juge au TRAVAIL compté (appels de
+    // fonctions), plus à la médiane en ms (rouge de charge : 79,9 → 81,7 ms sous 410 bancs, 12.11). Le temps reste au rapport.
+    // « ein Bruchteil » (en-tête) : au plus la moitié — sans la migration, 4172 contre 4184 (rouge) ; avec, 879 contre 4176.
+    expect(wEin * 2).toBeLessThan(wAus);
   }, 300_000);
 
   it("③ die Grenze : mehr als 64 Einträge (Wert oder Glied der ersten Ebene), nur bei EIN ; kein Recht für Clients", async () => {

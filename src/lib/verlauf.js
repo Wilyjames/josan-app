@@ -27,7 +27,7 @@ import { sGet, sSet, sSeriell, frischGelesen, sGetPraefix, sGetBereich, aufSchre
 import { queryClient } from "../data/queryClient.js";
 import { DISPO_ALLOW, DROLE_LABEL } from "./roles.js"; import { autorAnzeige } from "../modules/anschlaege/autorAnzeige.js";   // AUD-E1 (05.11.2026) : l'auteur du journal n'est jamais une adresse
 import { verlaufModus, tabelleAnhaengen, tabelleLesen, tabelleGezielt, liveGrenze, tabelleFehlt, zugriffId, verlaufNurEinfuegen, vereinigen, verlaufZeileSchreiben, kvJournalOffen } from "./verlaufTabelle.js";
-import { netzFehler } from "./schreibZeile.js"; import { verlaufKvAus, konfigAusstehend, konfigZuletzt } from "../data/backendFlag.js";   // r363.8 ARCHIV-LAZY : le KV figé ne se relit pas en entier (fin de fichier)
+import { archivTabelleAn, archivTageLesen, archivGezieltLesen } from "./verlaufArchivTabelle.js"; /* T20 : read_from["verlauf:archiv_tabelle"], AUS = app_state par préfixe */ import { netzFehler } from "./schreibZeile.js"; import { verlaufKvAus, konfigAusstehend, konfigZuletzt } from "../data/backendFlag.js";   // r363.8 ARCHIV-LAZY : le KV figé ne se relit pas en entier (fin de fichier)
 
 export const EVENTLOG_KEY = "state:eventlog";
 export const EVENTLOG_ARCHIV_KEY = "state:eventlog_archiv";
@@ -1429,7 +1429,7 @@ export function spanneWeit(spanne) {
  *  lire comme avant, parce qu'amputer en silence serait pire que payer. */
 async function scheibenLesen(praefix, spanne) {
   const weit = spanneWeit(spanne);
-  return weit ? sGetBereich(praefix, weit.von, weit.bis) : sGetPraefix(praefix);
+  if (praefix === EVENTLOG_ARCHIV_TAG_PRAEFIX && archivTabelleAn()) return archivTageLesen(weit || {});   /* T20 */ return weit ? sGetBereich(praefix, weit.von, weit.bis) : sGetPraefix(praefix);
 }
 
 // ============================================================
@@ -1567,7 +1567,7 @@ export async function verlaufArchivGezielt({ aktionen = [], ids = [] } = {}) {
   let arr, luecke = false;
   try {
     if (verlaufModus() === "tables") throw TABELLE_ALLEIN; torPause();   // r35 (Entscheid a) : en 'tables' l'archive est la table — pas de lecture du KV · r363.8 ARCHIV-LAZY : porte tombée sous verlauf:kv=aus → 60 s sans la redemander (fin de fichier)
-    const { zeilen, abgeschnitten } = await sGetPraefixMit(EVENTLOG_ARCHIV_KEY, [...akt, ...idSet]);
+    const { zeilen, abgeschnitten } = await (archivTabelleAn() ? archivGezieltLesen : sGetPraefixMit)(EVENTLOG_ARCHIV_KEY, [...akt, ...idSet]);   // T20
     if (abgeschnitten) {
       luecke = true;
       console.warn("[verlauf] archive ciblée tronquée par le plafond du serveur : " + zeilen.length + " tranches lues");

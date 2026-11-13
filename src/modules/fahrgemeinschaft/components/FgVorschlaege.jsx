@@ -32,7 +32,7 @@ import { darfSchreiben } from "../../../lib/roles.js"; import { FG_NUR_LESEN, FG
 // graphies du même nombre dans un seul jeton). L'autorité du module vit dans
 // `FgStatistik.jsx` — une seule, jamais une copie par écran (format.js, n°286).
 import { zahl } from "./FgStatistik.jsx";
-import FgSzenarien from "./FgSzenarien.jsx";
+import FgSzenarien from "./FgSzenarien.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { FAHRG_VORSCHLAG_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 const STATUS_FARBE = { Vorschlag: "blue", "Bestätigt": "green", Abgelehnt: "red",
   "Änderung erforderlich": "amber", Problem: "red", Beendet: "slate" };
@@ -376,9 +376,9 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
             </div>))}
           {/* 05.09.2026, langue de design §7 : l'etat vide a une forme. */}
           {!tagesVorschlaege.length &&
-            <div className="empty fg-empty">
+            <LeerOderFehlerSchalter quelle={FAHRG_VORSCHLAG_KEY}><div className="empty fg-empty">
               <span className="empty-ic" aria-hidden="true">🎯</span>
-              {tt("Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden.")}</div>}
+              {tt("Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden.")}</div></LeerOderFehlerSchalter>}
 
           {/* §5 : personne n'est escamoté — la dernière analyse dit pourquoi. */}
           {analyseGiltFuer(letzteAnalyse, datum, gewaehlt) && (letzteAnalyse.adressePruefen.length > 0 || letzteAnalyse.alleine.length > 0

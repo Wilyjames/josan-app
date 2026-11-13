@@ -37,7 +37,7 @@ import { darfSchreiben } from "../../../lib/roles.js";
 // ============================================================
 import { frage } from "../../../lib/frage.js";
 import { baustellenAdresse } from "../../../lib/baustellen-adresse.js";
-import DatumFeld from "../../../components/DatumFeld.jsx";
+import DatumFeld from "../../../components/DatumFeld.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { UNTERKUNFT_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 // ============================================================
 //  BUGS-947 · LA MOITIE ECRAN DE L'IDIOME D'IDEMPOTENCE, POUR LE LOYER.
@@ -840,9 +840,9 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
             FORME. Une phrase grise perdue au milieu du blanc ne dit pas « il
             n'y a rien ici » : `.empty` (bord tirete, icone, texte centre) le
             dit. Les mots ne changent pas. */}
-        {!unterkuenfte.length && <div className="empty uk-empty" data-anker="unterkunft.haeuser.leer">
+        {!unterkuenfte.length && <LeerOderFehlerSchalter quelle={UNTERKUNFT_KEY}><div className="empty uk-empty" data-anker="unterkunft.haeuser.leer">
           <span className="empty-ic" aria-hidden="true">🏠</span>
-          {tt("Noch keine Unterkunft angelegt.")}</div>}
+          {tt("Noch keine Unterkunft angelegt.")}</div></LeerOderFehlerSchalter>}
 
         {/* ---------- Neue Unterkunft : la grille étiquetée ----------
              A1 (03.09.2026) : creer une maison est une ECRITURE. */}

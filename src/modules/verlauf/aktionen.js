@@ -662,6 +662,7 @@ export const AKTION_LABEL = {
   // sortirait de tt() et resterait allemand pour cinq langues sur six.
   ln_phase_gesetzt: "Phase des Leistungsnachweises gesetzt",
   ln_phase_zurueck: "Phase des Leistungsnachweises zurückgenommen",
+  material_verlust_ma_gemeldet: "Materialverlust vom Mitarbeiter gemeldet",   // material/repository.js
   ln_zeitraum_akzeptiert: "Leistungsnachweis für den Zeitraum akzeptiert",
   ln_zeitraum_alle: "Leistungsnachweis dem ganzen Zeitraum zugeordnet",
   ln_zeitraum_manuell: "Zeitraum des Leistungsnachweises von Hand gesetzt",
@@ -812,6 +813,7 @@ export const AKTION_LABEL = {
   sakra_angeschrieben: "SAKRA angeschrieben",
   sakra_bericht: "Bericht vom SAKRA",
   sakra_nachricht: "Nachricht vom SAKRA",
+  sakra_nachricht_zurueckgenommen: "Nachricht vom SAKRA zurückgenommen",   // ln/kanalRepository.js
   // W1 · 29.09.2026 (clause 241) — le destinataire de la Schicht a changé de
   // main : quelqu'un est porté en « abgerechnet als » à la place de celui qui
   // était prévenu. Deux cloches partent (l'arrivant, le partant) ; cette
@@ -820,6 +822,7 @@ export const AKTION_LABEL = {
   schicht_entfernt: "Schicht entfernt",
   schicht_geaendert: "Schicht geändert",
   schicht_geloescht: "Schicht gelöscht",
+  schicht_geloescht_zurueck: "Löschen der Schicht rückgängig gemacht",   // T29 (12.11) : « Rückgängig » d'une Schicht supprimée
   schicht_status_geaendert: "Status der Schicht geändert",
   schicht_zugewiesen: "Schicht zugewiesen",
   // Update 2 · 29.09.2026 (clause 219) — les Zusatz-Angaben d'une cellule de
@@ -1270,7 +1273,7 @@ export const AKTION_LABEL = {
   // chantiers réels : le Verlauf doit dire QUOI en clair (K-1676).
   material_verbrauchsart_gesetzt: "Verbrauchsart eines Artikels festgelegt",
   material_miete_angelegt: "Mietmaterial erfasst", material_miete_geaendert: "Mietvorgang geändert", material_miete_rueckgabe_bestaetigt: "Rückgabe des Mietmaterials bestätigt", material_miete_rueckgabe_zurueckgenommen: "Rückgabe des Mietmaterials zurückgenommen", material_miete_storniert: "Mietvorgang storniert", material_miete_archiviert: "Mietvorgang archiviert", material_miete_wiederhergestellt: "Mietvorgang wiederhergestellt", wochen_begruendung_gespeichert: "Wochenbegründung gespeichert", ausgabe_klassiert: "Ausgabe eingeordnet",   // 10.11.2026 · Mietmaterial ; 32b : kraftstoff (HOTFIX-FLOTTE K-PROGNOSE)
-  material_verlust: "Material als verloren gemeldet", material_defekt_erledigt: "Defektes Material erledigt (repariert oder verschrottet)", doppelbeleg_abgelehnt: "Doppelter Tankbeleg abgewiesen", doppelbeleg_freigegeben: "Zweiten Tankbeleg freigegeben", doppelbeleg_verworfen: "Doppelten Tankbeleg bestätigt abgewiesen",   // 27.10.2026 : audit Material n°12
+  material_verlust: "Material als verloren gemeldet", material_verlust_nachtraeglich: "Material nachträglich als verloren gemeldet", material_verlust_storniert: "Nachträglichen Materialverlust storniert", material_defekt_erledigt: "Defektes Material erledigt (repariert oder verschrottet)", doppelbeleg_abgelehnt: "Doppelter Tankbeleg abgewiesen", doppelbeleg_freigegeben: "Zweiten Tankbeleg freigegeben", doppelbeleg_verworfen: "Doppelten Tankbeleg bestätigt abgewiesen",   // 27.10.2026 : audit Material n°12
   // 01.10.2026 · S7 — « Machbarkeit prüfen » : la variante tracée au projet.
   machbarkeit_variante_gespeichert: "Machbarkeit: Variante gespeichert",
   machbarkeit_variante_angenommen: "Machbarkeit: Auftrag unter Bedingungen angenommen",
@@ -1352,6 +1355,8 @@ export const AKTION_LABEL = {
   aenderung_uebertragen_zurueck: "Übertragung zurückgenommen",
   schichten_angelegt: "Schichten der Baustelle angelegt",
   sollbesetzung_gesetzt: "Sollbesetzung festgelegt",
+  sollbesetzung_entfernt_zurueck: "Entfernen der Sollbesetzung rückgängig gemacht",   // T29 (12.11)
+  woche_archiviert: "Woche archiviert",   // kraftstoff/repository.js
   // 23.10.2026 · O1 — DEUX CODES QUE LE DEPOT EMETTAIT SANS LIBELLE, et le
   // journal les montrait donc en code nu (banc k1676 clause ②, rouge du
   // train 3). Ils ne sont PAS a leur place alphabetique : `aus_schicht_behalten`
@@ -1428,6 +1433,7 @@ export const AKTION_HISTORISCH = [
  *  `dokument_` — ici sans objet, mais la règle vaut pour la suite). */
 export const AKTION_PRAEFIX = {
   antrag_: "Antrag", material_miete_: "Mietmaterial",   // 32b : famille dynamique de material/repository.js (ternaires)
+  material_verlust_ma_: "Materialverlust (Mitarbeiter)",   // material/repository.js
   datei_status_: "Dateistatus",
   dokument_: "Dokument",
   durchfuehrung_: "Durchführung",

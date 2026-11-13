@@ -29,11 +29,12 @@ import process from "node:process";
 import { describe, it, expect } from "vitest";
 import { css } from "../../../styles.js";
 import { PHASEC_SCHIRME } from "../../../lib/phasec.js";
+import { quelle } from "../../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const SRC = path.resolve(process.cwd(), "src");
 const lire = (rel) => fs.readFileSync(path.join(SRC, rel), "utf8");
 
-const APP = lire("legacy/App.jsx");
+const APP = quelle();
 const TOR = lire("modules/phasec/PhaseCTor.jsx");
 const HOTE = lire("modules/phasec/PhaseCSchirme.jsx");
 const AKTE = lire("modules/projekte/components/AkteAnsicht.jsx");

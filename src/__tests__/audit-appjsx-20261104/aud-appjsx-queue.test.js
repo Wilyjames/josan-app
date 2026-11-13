@@ -15,8 +15,9 @@ import { anzeigeTag } from "../../lib/dates.js";
 import { zahlEingabeLesen, zahlAnzeige } from "../../lib/zahlEingabe.js";
 import { kontenAusCache, kontenMerken, kontenVergessen, kontenCacheBinden, KONTEN_CACHE_MS } from "../../lib/kontenCache.js";
 import { brauchtQuelle } from "../../lib/entscheidungen.js";
+import { quelle, appAllein } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = readFileSync(globalThis.process.env.AUD_APPJSX || new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 const zeilen = APP.split("\n");
 
 describe("AUD-D20-G5-006 · Meine Angaben parle en TT.MM.JJJJ", () => {
@@ -110,6 +111,6 @@ describe("AUD-D01-G1-012 · la liste des comptes gardée 60 s", () => {
 
 describe("invariants de lignes", () => {
   it("App.jsx garde 22520 lignes", () => {
-    expect(zeilen.length - (APP.endsWith("\n") ? 1 : 0)).toBe(22520);
+    expect(appAllein().split("\n").length - (appAllein().endsWith("\n") ? 1 : 0)).toBe(22520);   // T36 : le wc mesure App.jsx seul
   });
 });

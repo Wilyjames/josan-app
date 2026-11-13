@@ -8,6 +8,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { lohnAusgleichSaetze } from "../../components/lohnAusgleichSaetze.js";
+import { quelle } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 describe("Lohn-Monat — Ausgleich sichtbar", () => {
   it("① Ausgleich aus dem Vormonat : bereits ausgezahlt, neu, Ausgleich, et où il est verrechnet", () => {
@@ -29,7 +30,7 @@ describe("Lohn-Monat — Ausgleich sichtbar", () => {
     expect(lohnAusgleichSaetze({ mk: "2026-11" })).toEqual([]);
   });
   it("④ LohnMonatView porte le bandeau (même calcul que LohnBereich)", () => {
-    const app = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+    const app = quelle();
     expect(app).toContain("<LohnAusgleichHinweis lmq={lmq} sd={sd} ist={ist} befund={befund} mk={mk}/>");
     // l'import est du CODE, pas la fin d'un commentaire `//` de la même ligne (vu au lint : no-undef)
     const zeile = app.split("\n").find((l) => l.includes('import LohnAusgleichHinweis from "../components/LohnAusgleichHinweis.jsx"')) || "";

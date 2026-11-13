@@ -1,7 +1,8 @@
 // MA-DESIGN-2b · comme scripts/maquette/vorschau.cjs (vraie feuille, Inter), plus l'horloge
 // figée au jour des images (Mo., 09.11.2026 10:00 Berlin) et la page entière.
 // node vorschau-uhr.cjs <chemin /scripts|/src ...jsx> <sortie.png> [port=5179] [largeur=390]
-const { chromium } = require("playwright");
+require("../../sondes-garde/nur-vitest.cjs");   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
+const { chromium } = require("../../lib/playwright-garde.mjs");
 const [, , comp, png, port = "5179", w = "390", dpr = "1", thema = "hell"] = process.argv;   // thema : hell | dunkel ([data-theme=dark], wie die App)   // dpr : 530/390 = 1.359 pour comparer aux ecrans/*.png sans rééchantillonner
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: +w, height: 900 }, deviceScaleFactor: +dpr, timezoneId: "Europe/Berlin", colorScheme: thema === "dunkel" ? "dark" : "light" });

@@ -26,7 +26,7 @@ import { artikelStand, matArtikelCode, matEinheitCode, scanTreffer } from "../mo
 import { normAktenRegister, akteSchluessel } from "./akte.js";
 import { ohneKlammer } from "./menue.js"; import { zentraleVon } from "../modules/gemeinsam/zentralen.js";   // 020-F3 (A.l-zero) : le Ressort de la barre latérale — même ligne pour ne décaler aucune ligne citée (lauf4/liens)
 import { ANTRAG_TYP } from "../modules/dispoteam/komm/kommRubriken.js";
-import { detailZumZeigen } from "../modules/antraege/logic.js";
+import { detailZumZeigen, sichtbarTyp } from "../modules/antraege/logic.js";   // T43 (12.11) : sichtbarTyp = la règle de lecture de l'écran des Anträge
 // F95 = P082-3 · 11.11.2026 (décision n° 20) : les Anträge ne se lisent que pour un profil qui porte la vue
 // « antr » — derrière le Schalter read_from["suche:antraege_nur_antr"] = "an" (app_config) ; absent = AUS,
 // la loupe reste celle d'avant (entrée grisée). Fiche : docs/schalter/suche-antraege_nur_antr.md.
@@ -34,8 +34,8 @@ import { schalterAn } from "../data/backendFlag.js";
 import { zusatzNormalisieren, EIGENTUM_WERT, EIGENTUM_FELDER,
   EIGENTUM_FELD_LABEL, EINWEISUNG_LABEL } from "../modules/einsatzsteuerung/zusatz.js";
 
-export const ANTRAEGE_NUR_ANTR_SCHALTER = "suche:antraege_nur_antr";
-const antraegeNurAntrAn = () => { try { return schalterAn(ANTRAEGE_NUR_ANTR_SCHALTER); } catch { return false; } };
+export const ANTRAEGE_NUR_ANTR_SCHALTER = "suche:antraege_nur_antr"; export const ANTRAEGE_RECHT_SCHALTER = "suche:antraege_recht"; const antraegeRechtAn = () => { try { return schalterAn(ANTRAEGE_RECHT_SCHALTER); } catch { return false; } }; const antraegeRechtFilter = (q0) => { const an = typeof q0.antraegeRecht === "boolean" ? q0.antraegeRecht : antraegeRechtAn(); if (!an) return () => true; const d = String(q0.drole || ""); const ich = q0.mitarbeiterId == null || q0.mitarbeiterId === "" ? null : q0.mitarbeiterId; return (a) => !!a && ((d !== "" && sichtbarTyp(d, a.typ)) || (ich !== null && a.mitarbeiterId === ich)); };   // T43 (file commune, 12.11) : AN = un profil ne trouve que les Anträge que l'écran lui montre (tout le type si sichtbarTyp, sinon les siens) ; sans drole ni mitarbeiterId : aucun ; AUS = la loupe d'aujourd'hui. Fiche docs/schalter/suche-antraege-recht.md
+const antraegeNurAntrAn = () => { try { return schalterAn(ANTRAEGE_NUR_ANTR_SCHALTER); } catch { return false; } }; export const MA_PRIVAT_NUR_STAMM_SCHALTER = "suche:ma_privat_nur_stamm"; const maPrivatNurStammAn = () => { try { return schalterAn(MA_PRIVAT_NUR_STAMM_SCHALTER); } catch { return false; } };   // SICHT-01 (audit ba-14, 12.11) : AN = adresse de départ et e-mail d'un Mitarbeiter ne sont cherchables que pour un profil qui porte « stamm » ou « bestaetigungen » ; AUS = la loupe d'aujourd'hui. Fiche docs/schalter/suche-ma_privat_nur_stamm.md
 export const MIN_ZEICHEN = 2;
 export const MAX_TREFFER = 50;
 
@@ -151,7 +151,7 @@ export function sucheAlles(q, quellen = {}) {
   const rechnreg = q0.rechnreg || null;
   // F95 : `antraegeNurAntr` (booléen) passe devant l'interrupteur — pour le banc et pour un appelant qui sait.
   const nurAntr = typeof q0.antraegeNurAntr === "boolean" ? q0.antraegeNurAntr : antraegeNurAntrAn();
-  const antraege = (nurAntr && !(q0.allow || []).includes("antr")) ? [] : (q0.antraege || []);
+  const antraege = ((nurAntr && !(q0.allow || []).includes("antr")) ? [] : (q0.antraege || [])).filter(antraegeRechtFilter(q0));
   // P040-02 : `rechnungenNurRecht` (booléen) passe devant l'interrupteur — pour le banc et pour un appelant qui sait.
   const nurRecht = typeof q0.rechnungenNurRecht === "boolean" ? q0.rechnungenNurRecht : rechnungenNurRechtAn();
   const rechnungenLesbar = !nurRecht || (q0.allow || []).includes("finanzen") || (q0.allow || []).includes("ln");
@@ -183,9 +183,9 @@ export function sucheAlles(q, quellen = {}) {
     if (hay.includes(query)) (norm([name, tt(name)].join(" ")).includes(query) ? add : (...a) => spaeter.push(a))(tt("Bildschirm"), "🧭", tt(name), tt(bereich), s.view, null);
   } for (const a of spaeter) add(...a);
 
-  // Mitarbeiter — nom, téléphone, e-mail, fonction, adresse de départ
+  const maPrivat = !(typeof q0.maPrivatNurStamm === "boolean" ? q0.maPrivatNurStamm : maPrivatNurStammAn()) || allow.includes("stamm") || allow.includes("bestaetigungen");   // Mitarbeiter — nom, téléphone, e-mail, fonction, adresse de départ · SICHT-01 : `maPrivatNurStamm` (booléen) passe devant l'interrupteur
   for (const m of (sd.mitarbeiter || []).filter(Boolean)) {   // T12 (mod-lib, 11.11) : un trou dans l'état ne blanchit pas la recherche
-    const hay = norm([m.name, m.tel, m.email, m.funktion, m.start].filter(Boolean).join(" "));
+    const hay = norm((maPrivat ? [m.name, m.tel, m.email, m.funktion, m.start] : [m.name, m.tel, m.funktion]).filter(Boolean).join(" "));   // SICHT-01 : sans droit Stammdaten (sous AN), ni l'adresse privée ni l'e-mail
     if (hay.includes(query))
       // N3 : la personne s'ouvre sur sa Personalakte quand le profil l'a ;
       // sinon, comme avant, sur les Stammdaten ou le plan.

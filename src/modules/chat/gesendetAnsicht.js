@@ -2,17 +2,17 @@
 // (Gesendet → In Bearbeitung → Ergebnis ; 1re étape « Gesendet », décision de Wilfrid 08.11). Modèle pur : aucune horloge, aucune écriture.
 // « In Bearbeitung » n'existe QUE si le serveur a déjà un statut intermédiaire
 // (in_pruefung, pruefung, rueckfrage, kollege) — rien n'est inventé côté client.
-import { ANTRAG_TIMELINE_WORT } from "../antraege/timeline.js";
+import { statusWort } from "../gemeinsam/statusWort.js";   // T27 : LA table ; « In Bearbeitung » reste le mot de l'étape 1 (décision du 08.11)
 import { feiertageFuerJahr } from "../../lib/lohn.js";   // P005-01 (11.11) : jours ouvrés MOINS les fériés, comme le compte (urlaubVerbuchen)
 
 // Les 9 statuts canoniques (ANTRAG_TIMELINE_WORT) + les deux mots hérités (eingereicht, in_pruefung).
 // Étape 0 = Gesendet ; étape 1 = encore entre des mains (le mot du serveur, ou « In Bearbeitung »
 // pour pruefung) ; étape 2 = le résultat, avec le mot du serveur — rien n'est inventé côté client.
-const ZWISCHEN = { pruefung: "In Bearbeitung", in_pruefung: "In Bearbeitung", kollege: ANTRAG_TIMELINE_WORT.kollege, rueckfrage: ANTRAG_TIMELINE_WORT.rueckfrage };
+const ZWISCHEN = { pruefung: "In Bearbeitung", in_pruefung: "In Bearbeitung", kollege: statusWort("kollege"), rueckfrage: statusWort("rueckfrage") };
 const ERGEBNIS = {
-  genehmigt: ANTRAG_TIMELINE_WORT.genehmigt, abgelehnt: ANTRAG_TIMELINE_WORT.abgelehnt,
-  abgezogen: ANTRAG_TIMELINE_WORT.abgezogen, umgesetzt: ANTRAG_TIMELINE_WORT.umgesetzt, entfallen: ANTRAG_TIMELINE_WORT.entfallen,
-  erledigt: "Erledigt", storniert: "Storniert", uebernommen: "Übernommen",
+  genehmigt: statusWort("genehmigt"), abgelehnt: statusWort("abgelehnt"),
+  abgezogen: statusWort("abgezogen"), umgesetzt: statusWort("umgesetzt"), entfallen: statusWort("entfallen"),
+  erledigt: "Erledigt", storniert: statusWort("storniert"), uebernommen: "Übernommen",
 };
 const TITEL = { urlaub: "Urlaubsantrag", krank: "Krankmeldung", vorschuss: "Vorschuss", korr: "Korrektur", korrektur: "Korrektur", tausch: "Tauschanfrage", gespraech: "Mitarbeitergespräch", sonstige: "Sonstiger Antrag" };   // audit 10.11 Urlaub M5 : « gespraech » s'affichait en mot brut
 
@@ -47,11 +47,11 @@ export function gesendetKarte(a, sd = null) {
     tage: norm(a.typ) === "urlaub" && a.von ? urlaubArbeitstage(a.von, a.bis, sd) : null,   // P005-01 : 21.12.–04.01. = 9, pas 11 (25.12, 01.01)
     schritte: ["Gesendet", mitte || "In Bearbeitung", res || "Erledigt"],
     st,
-    abgelehnt: res === ANTRAG_TIMELINE_WORT.abgelehnt,
+    abgelehnt: res === statusWort("abgelehnt"),
     // le motif d'un refus, tel que le serveur l'a gardé (Dispo : bearbeitungNotiz ; collègue d'un tausch : kollegeGrund ;
     // Urlaub/Krank/Sonstige/Gespräch : entscheidGrund, posé par abwesenheitTor.entscheiden — FIX-TEAM 09.11, défaut APRÈS-A).
     // Jamais `grund` : pour Sonstige il porte au dépôt le texte du MA, qui se lirait comme un motif.
-    grund: res === ANTRAG_TIMELINE_WORT.abgelehnt || norm(a.status) === "rueckfrage" ? (String(a.bearbeitungNotiz || a.kollegeGrund || a.entscheidGrund || "").trim() || null) : null,
+    grund: res === statusWort("abgelehnt") || norm(a.status) === "rueckfrage" ? (String(a.bearbeitungNotiz || a.kollegeGrund || a.entscheidGrund || "").trim() || null) : null,
     am: datum(a.erstellt || a.ts),
   };
 }

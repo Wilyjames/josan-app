@@ -61,6 +61,8 @@ async function mitCors(req: Request, behandeln: (req: Request) => Promise<Respon
   return new Response(antwort.body, { status: antwort.status, statusText: antwort.statusText, headers: h });
 }
 // ---- /s2:cors
+// T23 (12.11.2026) : chaque fonction porte sa version, comme les autres (admin-accounts, konfig, notify…).
+const FUNKTION_VERSION = "backfill 2026-11-12.1";
 const json = (obj: unknown, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json" } });
 
@@ -278,7 +280,12 @@ const behandeln = async (req: Request): Promise<Response> => {
     };
     const phaseLauf = async (name: string, fn: () => Promise<void>) => {
       try { await fn(); }
-      catch (e) { fehler[name] = String((e as Error)?.message || e).slice(0, 300); }
+      catch (e) {
+        // AUS-03 (audit serveur 11.11.2026) : le texte brut (Postgres) reste au
+        // journal du serveur ; stats.fehler nomme la phase, pas la table.
+        console.error("backfill Phase", name, String((e as Error)?.message || e).slice(0, 300));
+        fehler[name] = "Phase fehlgeschlagen — Details im Server-Protokoll.";
+      }
     };
 
     // ---- 1) mitarbeiter (source_key = id KV) — toujours exécuté : les deux
@@ -889,8 +896,8 @@ const behandeln = async (req: Request): Promise<Response> => {
             // p_vor_start. Une base restee a l ancienne version rend « la
             // fonction est introuvable » — le remede est le meme, appliquer
             // les migrations D ABORD (P9a, puis 20260925090000).
-            stats.nfHinweis = "notification_upsert fehlt oder ist zu alt — zuerst die Migrationen anwenden (P9a, dann 20260925090000_push_kette_zustellung): "
-              + String(error.message).slice(0, 100);
+            console.error("backfill notification_upsert:", String(error.message).slice(0, 300));   // AUS-03
+            stats.nfHinweis = "notification_upsert fehlt oder ist zu alt — zuerst die Migrationen anwenden (P9a, dann 20260925090000_push_kette_zustellung). Details im Server-Protokoll.";
             return; // phase 3 interrompue : la migration P9a manque
           }
           stats.nfEmpfaenger = (stats.nfEmpfaenger as number) + 1;

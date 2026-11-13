@@ -89,7 +89,7 @@ import BerichtLeser from "./BerichtLeser.jsx";
 // LA FILE. Deux règles de `lib/entscheidungen.js` lisent ces deux sources ; une
 // règle que personne n'alimente dirait « nicht gemessen » pour toujours, et ce
 // serait le défaut qu'elle vient de fermer, une marche plus haut.
-import { nichtkonformitaetenRepository, NK_QK, nkOffeneSchritte } from "../../../lib/audit/nichtkonformitaeten.js";
+import { nichtkonformitaetenRepository, NK_QK, nkOffeneSchritte } from "../../../lib/audit/nichtkonformitaeten.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { KOORD_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
@@ -308,10 +308,10 @@ export function BerichteBlock({ ko, toast, akteur, drole = akteur, person = "" }
         {/* 05.09.2026 — l'état vide a une FORME (langue de design, §7). Le
             mot ne bouge pas : la surface, elle, dit « il n'y a rien ici ». */}
         {!zeigen.length &&
-          <div className="empty">
+          <LeerOderFehlerSchalter quelle={KOORD_KEY}><div className="empty">
             <span className="empty-ic" aria-hidden="true">📥</span>
             {tt("Keine Berichte.")}
-          </div>}
+          </div></LeerOderFehlerSchalter>}
         <div className="kf-liste koo-liste">
           {/* Wilfrid, 14 h 30 : « le Bericht doit être ouvrable et cliquable » —
               la LIGNE ENTIÈRE ouvre la lecture, souris et clavier. Chaque bouton
@@ -349,10 +349,10 @@ export function BerichteBlock({ ko, toast, akteur, drole = akteur, person = "" }
       </div>
       {archivOffen && <div className="sec-b">
         {!archiv.length &&
-          <div className="empty">
+          <LeerOderFehlerSchalter quelle={KOORD_KEY}><div className="empty">
             <span className="empty-ic" aria-hidden="true">🗂</span>
             {tt("Kein archivierter Bericht.")}
-          </div>}
+          </div></LeerOderFehlerSchalter>}
         <div className="kf-liste">
           {archiv.map((b) => (
             <div key={b.id} className="kf-item klickbar" {...klickbar(() => lesen(b))} data-koordination-key={b.id}>
@@ -1088,12 +1088,12 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
             <Kalender kal={kal} selIso={selIso} onPick={setSelIso}
               onNav={(delta) => { setMonat((m) => monatVerschieben(m.jahr, m.monat, delta)); setSelIso(null); }} />}
           {ansicht === "liste" && !gruppen.length &&
-            <div className="empty">
+            <LeerOderFehlerSchalter quelle={KOORD_KEY}><div className="empty">
               <span className="empty-ic" aria-hidden="true">📋</span>
               {filterAktiv
                 ? tt("Keine Aufgabe passt zu diesen Filtern — Filter zurücksetzen, um alles zu sehen.")
                 : tt("Keine Aufgaben.")}
-            </div>}
+            </div></LeerOderFehlerSchalter>}
         </div>
       </section>
 
@@ -1106,10 +1106,10 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
           </div>
           <div className="sec-b">
             {!tagListe.length &&
-              <div className="empty">
+              <LeerOderFehlerSchalter quelle={KOORD_KEY}><div className="empty">
                 <span className="empty-ic" aria-hidden="true">📅</span>
                 {tt("Keine Aufgabe an diesem Tag.")}
-              </div>}
+              </div></LeerOderFehlerSchalter>}
             <div className="kf-liste">
               {tagListe.map((t) => (
                 <div key={t.id} className="taa-tagzeile">
@@ -1230,10 +1230,10 @@ export function ZielBlock({ titel, ziele, p, setStatus, loeschen, abschliessen, 
       </div>
       <div className="sec-b">
         {!ziele.length &&
-          <div className="empty">
+          <LeerOderFehlerSchalter quelle={KOORD_KEY}><div className="empty">
             <span className="empty-ic" aria-hidden="true">🎯</span>
             {tt("Noch keine Ziele in diesem Zeitraum.")}
-          </div>}
+          </div></LeerOderFehlerSchalter>}
         <div className="kf-liste">
           {ziele.map((z) => {
             const si = zielStatusInfo(z.status);
@@ -1597,10 +1597,10 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
             <span className="sec-t">{tt("ÜBERWACHUNG — ALLE ABTEILUNGEN")} ({zeilen.length})</span></div>
           <div className="sec-b">
             {!zeilen.length &&
-              <div className="empty">
+              <LeerOderFehlerSchalter quelle={KOORD_KEY}><div className="empty">
                 <span className="empty-ic" aria-hidden="true">🏢</span>
                 {tt("Noch keine Aufgaben in den Abteilungen.")}
-              </div>}
+              </div></LeerOderFehlerSchalter>}
             {/* 05.09.2026 — SOUS 620 px, LE TABLEAU DEVIENT DES CARTES NOMMÉES
                 (langue de design premium, §9.2). Cinq colonnes sur 360 px de
                 large ne se lisent pas : elles poussaient la page hors de
@@ -1696,10 +1696,10 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
       <div className="sec-b">
         <div className="hint">{tt("Fortschritt der Aufgaben, die zugewiesen wurden: die Abteilung schlägt eine Organisation (Deadline) vor, du akzeptierst — und überwachst bis alles erledigt ist.")}</div>
         {!liste.length &&
-          <div className="empty">
+          <LeerOderFehlerSchalter quelle={KOORD_KEY}><div className="empty">
             <span className="empty-ic" aria-hidden="true">👁️</span>
             {tt("Keine zugewiesenen Aufgaben.")}
-          </div>}
+          </div></LeerOderFehlerSchalter>}
         <div className="kf-liste koo-liste-w">
           {liste.map((t) => {
             const st = statusInfo(t.status);

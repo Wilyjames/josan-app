@@ -11,8 +11,9 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { urlaubsAnspruchStandard, vertragsAnspruch } from "../../../lib/vertrag.js";
 import { urlaubAnspruchAnzeige } from "../logic.js";
+import { quelle } from "../../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 
 describe("der in Stammdaten eingetragene Jahresanspruch wirkt", () => {
   it("ein eingetragener Wert geht dem Vertrags-Standard vor", () => {
@@ -38,6 +39,7 @@ describe("der in Stammdaten eingetragene Jahresanspruch wirkt", () => {
   it("der Platzhalter der Spalte ist der Vertrags-Standard, nicht eine erfundene 25", () => {
     expect(vertragsAnspruch({ vertrag: "vollzeit_168", urlaubTage: 30 })).toBe(24);
     expect(APP).not.toContain("placeholder={String(sd.urlaubTage||25)}");
-    expect(APP).toContain('placeholder={vertragsAnspruch(m)==null?"—":String(vertragsAnspruch(m))}');
+    // transposé (A.u-app1, congés « nicht erfasst », décision du propriétaire) : sous AUS verwaltung:urlaub_saisie_fest, le placeholder reste le standard du contrat ; sous EIN, « nicht erfasst »
+    expect(APP).toContain('placeholder={urlaubSaisieFestAn()?tt(URLAUB_NICHT_ERFASST):(vertragsAnspruch(m)==null?"—":String(vertragsAnspruch(m)))}');
   });
 });

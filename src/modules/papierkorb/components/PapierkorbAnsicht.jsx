@@ -13,7 +13,7 @@ import { tt } from "../../../i18n.js"; import LinienIcon from "../../gemeinsam/L
 import { berlinZeit } from "../../../lib/dates.js"; import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";
 import { darfPapierkorbLesen, darfPapierkorbWiederherstellen, darfPapierkorbEndgueltigLoeschen, papierkorbZeile, papierkorbZielQk, PAPIERKORB_GRUND as GRUND } from "../logic.js"; import { frage } from "../../../lib/frage.js";   // QCM K12.8b : das Wort LÖSCHEN vor der endgültigen Löschung (Imports auf bestehenden Zeilen — die Signatur unten behält ihre Zeile, der Registre LAUF 4 ankert die Lesung dort)
 import { DOKUMENTE_QK } from "../../../lib/dokument/ablage.js"; import { papierkorbGanzZurueck } from "../ganz.js";
-import { papierkorbLesen, papierkorbWiederherstellen, papierkorbVerlaufNachziehen, papierkorbEndgueltigLoeschen, papierkorbEndgueltigVerlaufNachziehen, PAPIERKORB_QK, PAPIERKORB_LIMIT } from "../repository.js";
+import { papierkorbLesen, papierkorbWiederherstellen, papierkorbVerlaufNachziehen, papierkorbEndgueltigLoeschen, papierkorbEndgueltigNachziehenWennNoetig, PAPIERKORB_QK, PAPIERKORB_LIMIT } from "../repository.js";
 
 // 3.5.5 (EXT-21) : les phrases des refus du serveur (GRUND) vivent dans
 // logic.js (PAPIERKORB_GRUND) — un composant n'exporte que des composants
@@ -83,7 +83,7 @@ export default function PapierkorbAnsicht({ drole = "", toast = () => {}, lesen 
       const r = await endgueltig(z.id);
       if (r && r.ok) {
         toast(tt("Endgültig gelöscht") + `: ${z.was}`);
-        try { await papierkorbEndgueltigVerlaufNachziehen(roh, z.was); } catch { /* journal */ }
+        try { await papierkorbEndgueltigNachziehenWennNoetig(r, roh, z.was); } catch { /* journal */ }   // audit ba-16 MA-06 : la garde PK-12 — pas de 2e ligne si la porte neuve l'a écrite là où le poste lit
       } else {
         // `papierkorb_leeren` gibt `found` zurück: false heißt, die Zeile war
         // schon fort (ein zweiter Klick, ein anderer Posten, die Purge).

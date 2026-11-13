@@ -26,7 +26,8 @@
 //  Nachweis, der in der falschen Woche verschwindet, ist ein verlorener
 //  Nachweis.
 // ============================================================
-import { useMemo } from "react";
+import { createContext, useContext, useMemo } from "react";   // LN-ORDRE W3 (12.11) : le contexte « Prüfen » (AN de ln:ordre_zutun)
+const OeffnenKtx = createContext(null);
 import { tt } from "../../../i18n.js";
 import { dateLabel, revDate } from "../../../lib/dates.js";
 import { NICHT_GEMESSEN, ACHSE_WOCHE } from "../postfach.js";
@@ -67,6 +68,7 @@ function QuelleMarke({ dossier }) {
 /** Eine Zeile der Eingangstafel : was es ist, woher es kommt, für wen und
  *  für wann. Die Entscheidungen bleiben im Postfach — diese Tafel ordnet ein. */
 function Zeile({ dossier: d, mitZustand = false }) {
+  const oeffnen = useContext(OeffnenKtx);   // LN-ORDRE W3 : sous AN, le Postfach passe `onOeffnen` — la ligne mène au dossier, la décision reste au Postfach
   const kw = kwVonDossier(d);
   const zm = mitZustand ? zustandMetaVon(eingangsZustand(d)) : null;
   const datei = (Array.isArray(d.dateien) ? d.dateien : []).map((x) => x && x.fname).filter(Boolean)[0] || null;
@@ -87,6 +89,7 @@ function Zeile({ dossier: d, mitZustand = false }) {
         {person ? ` · ${person}` : ""}
         {datei ? ` · ${datei}` : ""}
       </span>
+      {typeof oeffnen === "function" ? <button type="button" className="btn-mini" data-testid="ln-eingang-pruefen" onClick={() => oeffnen(d.id)}>{tt("Prüfen")}</button> : null}
     </li>);
 }
 
@@ -308,7 +311,7 @@ function baustellenOptionen(dossiers) {
  */
 export default function LnEingangTafel({
   lesung = null, deckungsStand = null, kaesten = null, vorFilter = null,
-  achse = ACHSE_WOCHE, schmal,
+  achse = ACHSE_WOCHE, schmal, onOeffnen = null,
 }) {
   // ENTSCHIEDEN: die KW steht beim Öffnen auf „alle Wochen“, nicht auf
   // „heute“. Ein ungeprüfter Nachweis aus KW 40 darf nicht verschwinden,
@@ -380,7 +383,7 @@ export default function LnEingangTafel({
     filter.push({ id: "baustelle", label: tt("Baustelle"), mehrfach: true, optionen: baustellenOptionen(basis) });
   }
 
-  return (
+  return (<OeffnenKtx.Provider value={onOeffnen}>
     <div className="lnp-liste" data-testid="ln-eingang">
 
       <ModulNavigation nav={n}
@@ -440,5 +443,6 @@ export default function LnEingangTafel({
               </ul>)}
 
       <LueckenBlock luecken={lueck} />
-    </div>);
+    </div>
+  </OeffnenKtx.Provider>);
 }

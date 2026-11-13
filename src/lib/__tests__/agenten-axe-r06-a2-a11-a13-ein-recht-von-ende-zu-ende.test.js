@@ -35,6 +35,7 @@ import {
   maAnsichtSchreibrecht, maAnsichtLesequittung,
 } from "../roles.js";
 import { abschlussRepository } from "../../modules/abschluss/repository.js";
+import { quelle } from "../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const PROFILE = Object.keys(DISPO_ALLOW);           // les 14 profils reels
 const STAMM_KEY = "app:stammdaten";
@@ -239,7 +240,7 @@ describe("A13 · la trace des roles", () => {
 
   it("la porte d ECRITURE des droits trace (n158) — la ligne existe au seul endroit qui ecrit la surcharge", async () => {
     const { readFileSync } = await import("node:fs");
-    const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+    const APP = quelle();
     expect(APP).toContain('aktion:"schreibrechte_geaendert"');
     expect(APP).toContain("schreibRechteFehler(bereich,liste)");
   });

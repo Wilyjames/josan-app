@@ -131,6 +131,12 @@ export const REFONTE_SIDE_CSS = `
  .side .side-nav .nav-fav-zeile>.nav-fav-hoch{min-width:44px;min-height:44px}
  .side .side-foot.side-foot{padding:10px 0 calc(12px + env(safe-area-inset-bottom,0px))}
 }
+/* 12.11.2026 · clause 441 : dans le tiroir du téléphone en PORTRAIT (≤ 820 px), « Nach Nutzung ordnen » suit le cran
+   (--fs-sm) mais s’arrête à ce que le tiroir contient (86vw) : aux crans 125–200 il s’ellipsait (280–430 px). Une ligne,
+   pas d’Umbruch (18.07). Au-dessus de 820 px (couché, tablette, bureau) le texte tenait déjà : rien n’y change. */
+@media (max-width:820px){
+ .side .side-nav>.side-ordnung .side-ordnung-b{font-size:min(var(--fs-sm),calc((86vw - 72px) / 11.8))}
+}
 
 /* -- 11.11.2026 · HOTFIX-NAV (ordre de Wilfrid) : la barre des profils SANS « Mitarbeiter-Ansicht » (tous sauf
    Administrator et Geschäftsführung) occupe sa hauteur. Admin / GF (.mvs-grp présent) : AUCUNE règle ici ne les touche.

@@ -18,6 +18,9 @@ const F305 = "20261111429305_m2_material_schalter_form.sql";
 const F310 = "20261111429310_m2_material_ma_nicht_erhalten.sql";
 const PRUEF = "public.app_state_ma_pruefen(jsonb, jsonb, jsonb, text, text, jsonb)";
 // Sur la branche du train 34, 429300 (dont ① porte la même greffe) est aussi dans le dossier : ①② la retirent du monde.
+// 12.11 (M3.ln-ordre) : les fichiers postérieurs qui POSENT la forme « schalter » sortent aussi du
+// constat « 429305 est inerte » (sans 429305 ils se taisent, avec elle ils posent leurs règles).
+const SCHALTER_NUTZER = ["20261112432100_ln_ordre_umlauf_natur.sql", "20261112432110_ln_ordre_w6_porte_ln.sql"].filter((f) => fs.existsSync(path.join(MIG, f)));
 const OHNE_C1 = fs.existsSync(path.join(MIG, "20261111429300_m2_material_ma_bewegungen_eng.sql")) ? ["20261111429300_m2_material_ma_bewegungen_eng.sql"] : [];
 
 async function welt(ohne) {
@@ -45,8 +48,8 @@ describe("429305 · forme « schalter » seule (express 33a)", () => {
   }, 600000);
 
   it("② 429305 est inerte : règles, triggers, policies, fonctions et config identiques ; seule ma_pruefen gagne le bloc marqué", async () => {
-    const ohne = await welt([F305, F310, ...OHNE_C1]);
-    const mit = await welt([F310, ...OHNE_C1]);
+    const ohne = await welt([F305, F310, ...OHNE_C1, ...SCHALTER_NUTZER]);
+    const mit = await welt([F310, ...OHNE_C1, ...SCHALTER_NUTZER]);
     expect(await abdruck(mit)).toEqual(await abdruck(ohne));
     const [a, b] = [await def(ohne), await def(mit)];
     expect(a.includes("20261111429300 C1")).toBe(false);
@@ -76,4 +79,22 @@ describe("429305 · forme « schalter » seule (express 33a)", () => {
     expect(sql).toContain("if position('20261111429300 C1' in v_def) > 0 then return; end if;");
     expect(sql).not.toMatch(/update public\.|insert into|delete from|create trigger|grant |revoke /i);
   });
+});
+
+// ⑤ train 34 : 429300 complète passe PAR-DESSUS 429305 déjà posée (branche m2/zero-material-ma-1111 seulement).
+const F300 = "20261111429300_m2_material_ma_bewegungen_eng.sql";
+describe.runIf(fs.existsSync(path.join(MIG, F300)))("429305 → 429300 → 429310, rejoués deux fois (train 34)", () => {
+  it("⑤ aucune erreur, ① de 429300 sautée (un seul bloc marqué), aucun double effet au second tour", async () => {
+    const db = await welt([F300, F305, F310]);
+    await spielen(db, F305); await spielen(db, F300); await spielen(db, F310);
+    const [d1, r1] = [await def(db), await regeln(db)];
+    expect(d1.split("elsif v_form = 'schalter' then").length - 1).toBe(1);
+    await spielen(db, F305); await spielen(db, F300); await spielen(db, F310);
+    expect(await def(db)).toBe(d1);
+    expect(await regeln(db)).toEqual(r1);
+    const mat = r1.find((r) => r.muster === "state:material").r;
+    expect(mat).toContain('"material.ma_bewegungen_eng"');
+    expect(mat).toContain('"material.ma_nicht_erhalten"');
+    await db.close();
+  }, 900000);
 });

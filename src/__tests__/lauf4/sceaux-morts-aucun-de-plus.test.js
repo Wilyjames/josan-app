@@ -236,6 +236,15 @@ const CONNUS = new Map(Object.entries({
   "2026-11-30|gf|veraltet|unterkunftZahlungRepository.klaerung#kontrolle": "unterkunft (écran ; 3f9a15f81 : klaerung se joue le 01.12, remplaçant au banc 2026-12-01 même suffixe)",
   "2026-11-30|unterkunft|rueckweg|unterkunftZahlungRepository.klaerung#kontrolle": "unterkunft (écran ; 3f9a15f81 : klaerung se joue le 01.12, remplaçant au banc 2026-12-01 même suffixe)",
   "2026-11-30|material|rueckweg|materialRepository.rueckgabeEntscheiden#kontrolle": "material (écran ; 0bf5b32bb : le Rückweg se joue dans le passage, vert au code par rueckgabeNeuEntscheiden, sans remplaçant)",
+  // 12.11.2026, poste ln (M1.ba-01) — MORT À DESSEIN, pas réparé. MOD-LN 1111 · 26 (92de469daa, train 32
+  // 787099f90e) : la borne KANAL_MAX ne jette plus une annonce épinglée (kanalRepository.js:97). Le
+  // « ohne-r2 » n'était qu'une LECTURE DE FORME : `[...((store && store.messages) || []), msg].slice(…)`
+  // cachait l'empilement à ⑪ (`anhaengen` ne lit pas `[...(` ; `anhaengenGeklammert` est réservé à ⑧).
+  // Le sceau lui-même le disait (« R2 selon le code, mais le fil est append-only »). Le code épinglé écrit
+  // `[...alle.filter(…)]` : ⑪ voit l'empilement, la cellule passe à rot/R1 (senden empile, aucune porte
+  // sœur ne retire un message) — lecture HONNÊTE ; la rétablir en R2 demanderait de recacher la pile.
+  // Sans remplaçant. Le rot/R1 reste ouvert au domaine ln. Banc et écran : une seule clef.
+  "2026-11-26|teamleiter|ohne-r2|kanalRepository.senden#kontrolle": "ln (MOD-LN 26, 92de469daa/787099f90e : épinglés gardés, ⑪ voit l'empilement → rot/R1 honnête ; ohne-r2 était une lecture de forme, sans remplaçant)",
 }));
 
 //  LA SOURCE EST LE GÉNÉRATEUR, PAS UN BALAYAGE À MOI. `beweiseLaden()` lit

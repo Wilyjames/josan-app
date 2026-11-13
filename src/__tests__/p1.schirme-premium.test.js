@@ -45,6 +45,7 @@ import { bisElementende } from "./_fenster.js"; // TRAIN 3 : la borne d une fene
 // que la feuille elle-meme emploie, pas une copie ecrite dans le banc.
 import { css, FS_SKALA } from "../styles.js";
 import { resolveur, kontrast, ohneKommentare, HEX_SEUL } from "./_kaskade.js";
+import { quelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const SRC = path.resolve(process.cwd(), "src");
 const lire = (rel) => fs.readFileSync(path.join(SRC, rel), "utf8");
@@ -628,7 +629,7 @@ describe("UNIT · ecrans 4 et 5 — Material, ses Box, et la table des Kombinati
       const tel = messen(t, 375, el("div", ["k2-strip", "k2-zusatz"]), el("button", ["linkbtn"]));
       expect(R.px(tel, "margin-left", t)).toBe(0);
     }
-    const app = lire("legacy/App.jsx");
+    const app = quelle();
     const i = app.indexOf('className="k2-strip k2-zusatz"');
     const bande = app.slice(i, app.indexOf('className="k2-team k2-mat"', i));
     // LE STYLE EN LIGNE EST PARTI. Tant qu il etait la, la regle de telephone
@@ -754,7 +755,7 @@ describe("UNIT · temoins positifs — chaque garde sait encore dire non", () =>
 //  Une regle juste sur un selecteur que personne n ecrit ne dessine rien.
 // ------------------------------------------------------------------
 describe("KETTE · les ecrans de ce lot portent vraiment les classes raffinees", () => {
-  const APP = lire("legacy/App.jsx");
+  const APP = quelle();
   const SD = lire("modules/einsatzsteuerung/components/SchichtDetail.jsx");
   const IV = lire("modules/einsatzsteuerung/components/ImportVorschau.jsx");
 

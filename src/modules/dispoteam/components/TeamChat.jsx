@@ -21,7 +21,7 @@ import { useDispoPraesenz } from "../hooks.js";
 import { anzeigeName, em } from "../logic.js";
 import { DISPO_ALLOW } from "../../../lib/roles.js";
 import KommTeam from "../komm/KommTeam.jsx";
-import { kommWelt } from "../../../lib/demo/kommWelt.js";
+import { kommWelt } from "../../../lib/demo/kommWelt.js"; import { eigeneAkte } from "../../../lib/profil-laden.js";
 //  08.11.2026 · KOMM-10 D7 (MJ2, A 13:12Z) : la conversion brute de la maquette (dossier komm/roh, `?komm=roh`) est retirée —
 //  l'écran Team est KommTeam ; plus aucun fichier roh/ sous src/.
 //  (Lignes gardées en nombre : les registres LAUF 4 citent ce fichier à la ligne.)
@@ -43,9 +43,9 @@ export default function TeamChat({ nurLesen = false, account, drole: droleKonto,
   // Le module Aufgaben nomme le porteur par l'adresse en minuscules (App.jsx, vue `todos` : kontoId = emLow(email)).
   const aufgabenIch = useMemo(() => ({ kontoId: email, drole: drole || "", name: ichName }), [email, drole, ichName]);
   const darfTodos = ((DISPO_ALLOW[drole] || [])).includes("todos");
-  const mitarbeiter = (data && data.stammdaten && Array.isArray(data.stammdaten.mitarbeiter)) ? data.stammdaten.mitarbeiter : [];
+  const mitarbeiter = (data && data.stammdaten && Array.isArray(data.stammdaten.mitarbeiter)) ? data.stammdaten.mitarbeiter : []; const ichAkte = useMemo(() => eigeneAkte({ mitarbeiterId: account && account.mitarbeiter_id, email, mitarbeiter: data && data.stammdaten ? data.stammdaten.mitarbeiter : null }), [account, email, data]);   // 12.11 Anträge « eigene » : ma fiche
   return (
     <KommTeam ich={ich} nurLesen={!!nurLesen} dispoProfiles={dispoProfiles} setDispoProfiles={setDispoProfiles} dispoMsgs={dispoMsgs} praesenz={praesenz} onListe={onListe}
-      toast={toast} go={go} data={data} showroom={showroom} darfTodos={darfTodos} aufgabenIch={aufgabenIch} mitarbeiter={mitarbeiter} glockeWer={glockeWer} antraege={antraege} week={week} ziel={ziel} postIch={postIch} anfr={anfr} anfrAuf={anfrAuf} msgs={msgs} setMsgs={setMsgs} themen={themen} ansichten={ansichten} lnState={lnState} brettProps={brettProps} fokusKonvId={fokusKonvId} onFokusVerbraucht={onFokusVerbraucht} />
+      toast={toast} go={go} data={data} showroom={showroom} darfTodos={darfTodos} aufgabenIch={aufgabenIch} mitarbeiter={mitarbeiter} glockeWer={glockeWer} antraege={antraege} ichAkte={ichAkte} week={week} ziel={ziel} postIch={postIch} anfr={anfr} anfrAuf={anfrAuf} msgs={msgs} setMsgs={setMsgs} themen={themen} ansichten={ansichten} lnState={lnState} brettProps={brettProps} fokusKonvId={fokusKonvId} onFokusVerbraucht={onFokusVerbraucht} />
   );
 }

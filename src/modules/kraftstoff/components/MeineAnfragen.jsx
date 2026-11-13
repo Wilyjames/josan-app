@@ -21,7 +21,7 @@ import { belegTuerOffen, sendeKnopfGesperrt } from "../belegTuer.js";
 // Bloc 16 : l'analyse complète — plusieurs PDF, plusieurs pages, Multitank.
 import { erkenneDateien } from "../ocr.js";
 import { useKraftstoff } from "../hooks.js";
-import TransaktionsChat from "./TransaktionsChat.jsx";
+import TransaktionsChat from "./TransaktionsChat.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { FUELREQ_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 import AnfrageFrise from "./AnfrageFrise.jsx";   // 07.11 LAUF 4 MA : la frise de la maquette v22
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : « 23,05 » restait 2305 dans un champ numérique */ 
 const BEWEGUNG_LABEL = {
@@ -472,9 +472,9 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
         <div className="skel skel-z lang" /><div className="skel skel-z mittel" /><div className="skel skel-z kurz" />
       </div>}
       {!laedt && !anfragen.length &&
-        <div className="empty">
+        <LeerOderFehlerSchalter quelle={FUELREQ_KEY}><div className="empty">
           <span className="empty-ic">⛽</span>
-          {tt("Noch keine Kraftstoff-Anfrage — starte oben deine erste.")}</div>}
+          {tt("Noch keine Kraftstoff-Anfrage — starte oben deine erste.")}</div></LeerOderFehlerSchalter>}
       {anfragen.map((a) => {
         const st = statusInfo(a.status);
         const fehlt = belegFehlt(a);

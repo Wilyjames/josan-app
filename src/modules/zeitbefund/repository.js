@@ -53,7 +53,7 @@ import { korrekturPruefen } from "../durchfuehrung/abschluss.js"; import { normi
 import { durchfuehrungRepository } from "../durchfuehrung/repository.js";
 // 29.09 (Gate Sweep) : une Meldung d'absence est une décision qui attend sa
 // qualification — la cloche part vers l'Einsatzleitung, best-effort.
-import { notificationsRepository } from "../notifications/repository.js";
+import { notificationsRepository } from "../notifications/repository.js"; import { schalterAn } from "../../data/backendFlag.js"; import { montagVonWeekTag } from "../../lib/dates.js";   // M2 12.11
 import { tt } from "../../i18n.js";
 import { zurueckInAlteSchluessel, eKey } from "./adapter.js"; import { tagIsoAus, tagDeutsch } from "./zeitTag.js";   // audit 11.11
 import { ZEITBEFUND_KEY, ZEITBEFUND_QK, zeitbefundId,
@@ -509,9 +509,9 @@ const _roh = {
       try {
         await notificationsRepository.sende({
           an: "dispo:einsatzleiter", typ: "ist_abweichung", prioritaet: "wichtig",
-          id: "ist-abweichung:" + k,
-          titel: `${tt("Abweichung")} ${tt("Ist")}/${tt("Soll")}`,
-          text: `${clean(person && person.name)} · ${tagDeutsch(tag)} · ${v || "—"}–${b || "—"}`,
+          ...istGlockeKopf({ k, tag, name: clean(person && person.name), akteur, I, wert, v, b }),   // M2 12.11 : id/titel/text — rétroactif regroupé derrière ISTGLOCKE_RUECKWIRKEND_SCHALTER (fin du fichier)
+          // (deux lignes gardées pour la numérotation citée)
+          //
           ziel: { view: "durchfuehrung" },
         });
       } catch (e) { console.warn("[zeitbefund] notification", e); }
@@ -1464,4 +1464,44 @@ async function vonLeitungQualifiziert(id, vorher) {
   const q = Z[id] && Z[id].quellen && Z[id].quellen.praesenz;
   const k = q && clean(q.kanal);
   return !!k && k !== "sakra";
+}
+
+// ============================================================
+//  12.11.2026 · M2 — FAUTE PROD 10:06Z : huit Ist « offen » rétroactives pour UN salarié = huit
+//  cloches « Abweichung Ist/Soll » (ZF-04, une par case) et huit push. Schalter ON
+//  (read_from["zeitbefund:ist_glocke_rueckwirkend_sammeln"] = "an") : une Schicht de plus de
+//  ISTGLOCKE_RUECKWIRKEND_TAGE jours (jour de Berlin) sonne sous UN id par AUTEUR de la saisie
+//  et par jour de saisie (décision M2 11:00Z) — glocke_senden met la ligne à jour, le push
+//  (tag "josan-"+id) remplace l'affichage. Le texte compte les cases ENCORE « offen » à plus de
+//  N jours dans state:ist après l'écriture ; chacune reste à trancher une par une dans
+//  Durchführung. Le jour d'une case se lit à sa clé (eKey : weekTag_bi_d_pi → lundi + d) ; une
+//  clé illisible n'est pas comptée (compte minimal sûr). OFF : exactement ZF-04.
+// ============================================================
+export const ISTGLOCKE_RUECKWIRKEND_SCHALTER = "zeitbefund:ist_glocke_rueckwirkend_sammeln";
+export const ISTGLOCKE_RUECKWIRKEND_TAGE = 7;
+/** La clé de regroupement : l'auteur de la saisie (clean(akteur)), puis le jour de saisie ISO. */
+export const ISTGLOCKE_RUECKWIRKEND_ID = "ist-abweichung-rueckwirkend";
+export const istGlockeRueckwirkendId = (akteur, heute) => `${ISTGLOCKE_RUECKWIRKEND_ID}:${clean(akteur) || "unbekannt"}:${heute}`;
+function istGlockeSammeln() { try { return schalterAn(ISTGLOCKE_RUECKWIRKEND_SCHALTER); } catch { return false; } }
+/** Le jour ISO d'une case de state:ist, lu à sa clé — "" si illisible. */
+function istCaseTag(key) {
+  const [wt, , d] = String(key || "").split("_");
+  const mo = montagVonWeekTag(wt), n = Number(d);
+  if (!mo || !Number.isInteger(n) || n < 0 || n > 6) return "";
+  const z = (x) => String(x).padStart(2, "0");
+  return berlinTagPlus(`${mo.getFullYear()}-${z(mo.getMonth() + 1)}-${z(mo.getDate())}`, n);
+}
+function istGlockeKopf({ k, tag, name, akteur, I, wert, v, b }) {
+  const titel = `${tt("Abweichung")} ${tt("Ist")}/${tt("Soll")}`;
+  if (istGlockeSammeln()) {
+    const t = String(tag || "").slice(0, 10), heute = heuteIso(), grenze = berlinTagPlus(heute, -ISTGLOCKE_RUECKWIRKEND_TAGE);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(t) && t < grenze) {
+      const nach = { ...(I || {}), [k]: wert };
+      const n = Object.entries(nach).filter(([key, e]) => e && e.st === "offen"
+        && (key === k || ((x) => x && x < grenze)(istCaseTag(key)))).length;
+      return { id: istGlockeRueckwirkendId(akteur, heute), titel: `${titel} (${tt("rückwirkend")})`,
+        text: `${n} ${tt("rückwirkende Ist-Zeiten zu prüfen")} · ${tt("zuletzt")} ${name} ${tagDeutsch(tag)} ${v || "—"}–${b || "—"}` };
+    }
+  }
+  return { id: "ist-abweichung:" + k, titel, text: `${name} · ${tagDeutsch(tag)} · ${v || "—"}–${b || "—"}` };
 }
