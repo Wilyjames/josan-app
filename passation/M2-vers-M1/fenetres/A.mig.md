@@ -1,11 +1,12 @@
 # FICHE DE FENÊTRE : A.mig — réécrite à CHAQUE battement ; la dernière version fait foi
-- Mise à jour : 13.11 05:41Z — fenêtre RECRÉÉE dans le compte M1 (relève …cufy lue à 04:50Z). Coordinateur = M1.
+- Mise à jour : 13.11 05:46Z — fenêtre RECRÉÉE dans le compte M1 (relève …cufy lue à 04:50Z). Coordinateur = M1.
 - Rôle : je relis les migrations, j'écris les sondes AVANT/APRÈS et les diags, je fixe l'ordre de pose (FILE-<train>) et j'attribue les numéros (travail/NUMEROS.md). Je ne pose JAMAIS de migration : seul M1 pose. Je ne lis pas la prod en SQL.
-- Branche : a/mig-1111 @54f3560ca40b9a6821661bd0ffb23dba29627c7b (vérifié par ls-remote). Aucun commit local non poussé.
+- Branche : a/mig-1111 @1ad277a5e4 (vérifié par ls-remote). Aucun commit local non poussé.
 - Bus : coord/bus-1111, adresse A.mig. Commits : git -c user.name=A.mig -c user.email=m2@bus, sans Co-Authored-By ni Claude-Session.
 - Base : prod = train 36 @ee18deeb2c.
 
 ## FAIT (preuves)
+- 05:46Z : M1 05:41Z : 431320 absente staging+prod → au 37 ; 432360 même clé verlauf:lohnsatz_maske (C3). FILE-37 v3 (29) + sondes v3 poussées @1ad277a5e4, RENDU chef-37 + M1. Sonde : 15 gardes ; 107/0 ; registre 29.
 - 05:41Z : 432360 (a2-droits @a6d57c459e, a239b9dc) OUI (…930k) ; gardes AVANT a32cabf1/6629e551, APRÈS 9e5bd823/a45f9876/565fc6f5. 431320 (Josan G8, c1cc5905, m3/josan-g18-37-1113 @794f8a36e6) : pas en prod d'après M1, OUI pour le 37 (…7i08) ; confirmation staging demandée à M1. Serveur PG local : tombe aux redémarrages, à relancer (pg_ctl).
 - 05:30Z : décisions M1 05:27Z (D-1113-0527) : 109000, 420400, 421500 OUI au 37 ; 030100 JAMAIS. FILE-37 v2 (27) + sondes v2 poussées @54f3560ca4 ; RENDU chef-37 (…0h3f), M1 (…p94v). Base c36 = ee18 moins les 4 ; sonde : c36 GARDES 12 vraies, AVANT 98/0 ; c37s APRÈS 98/0, DROITS 8/2.
 - 05:10–05:25Z :
@@ -81,7 +82,7 @@ RÈGLE DES NUMÉROS : les nouveaux numéros du 37 sont au-dessus de 432110. 4314
 
 ## ATTENTES
 - M1 : décision T18 (s-wagons37b). chef-37 : 030100 en « jamais » au manifeste ; banc s-paie-09 sur la tête du 37.
-- M1.ba-20 : G20 corrigé (…ehk9). s-wagons37a : 432210. s-wagons37b : 431430. s-lib37 : lecteurs-complets 431440. M1.ba-19 : 432340. M1.ba-24 : 432350. M1 : confirmation 431320 (staging/prod). FILE-37 v3 à faire : + 432360, + 431320 si inscrit, G20 corrigé. chef-37 : liste des wagons.
+- M1.ba-20 : G20 corrigé (…ehk9). s-wagons37a : 432210. s-wagons37b : 431430. s-lib37 : lecteurs-complets 431440. M1.ba-19 : 432340. M1.ba-24 : 432350. chef-37 : inscrire wagons M3 josan + a2-droits-verlauf. G20 corrigé → FILE-37 v4. chef-37 : liste des wagons.
 
 ## PIÈGES CONNUS
 - Plusieurs corps sont en CRLF en prod (voir la liste plus haut). Une greffe dont le motif tient sur plusieurs lignes LÈVE sur ces corps. Règle : motif d'une seule ligne, ou retirer les \r d'abord.
