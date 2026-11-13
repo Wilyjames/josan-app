@@ -65,7 +65,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 55 | M2.nav37 | 3 | M3.rejeu37 L08 ma-l-03 (…kh9j, …1e1v) | 459b486029 | 41 | e1f34277 | travail/nav37/listes/l08.txt |
 | 56 | M2.nav37b | 3 | M3.rejeu37 L09 aup-uk-03 (…1e1v) | f263457763 | 209 | 27e38ae0 | travail/nav37/listes/l09.txt |
 | 57 | M2.nav37c | 3 | M1.allumage sans-npx 2 (…q5ae) : APRÈS e61b0dae91 ET AVANT ee18deeb2c | e61b0dae91 + ee18deeb2c | 21 | voir liste | travail/nav37/listes/sansnpx2.txt (bancs cités + importeurs des harnais changés ; RENDU à chef-37, copie M1, M1.allumage) | **FAIT 07:25Z**
-| 58 | M2.nav37 | 3 | M2.s-maplan37 torWache (…leul, remplace 4aic) | 4d01eae04d | 65 | 72ed910c | travail/nav37/listes/torwache.txt |
+| 58 | M2.nav37 | 3 | M2.s-maplan37 torWache (…jn4k, remplace leul/fs7q) | c35045cfbb | 265 | 2eee1fbb | travail/nav37/listes/torwache.txt |
 | 59 | M2.nav37b | 3 | M3.metier37 T45 (…lvi8) | c87c1ca2e8 | 54 (A 49 ∪ B 54) | e5a5f285 | travail/nav37/listes/t45.txt |
 | 60 | M2.nav37c | 3 | M3.tuto37 T46 (…gtno) | c936d7721f | 83 | voir liste | travail/nav37/listes/t46.txt | **FAIT 07:33Z**
 | 61 | M2.nav37 | 3 | M3.qmpost37 T39 gris (…83zx) | 58f7132906 (…t5la) | 784 | 1d539e05 | travail/nav37/listes/t39gris.txt |
@@ -83,11 +83,11 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 73 | M2.nav37 | 3 | M1.a3-sql (…hxbz) | 2400a5b4df | 69 | voir liste | travail/nav37/listes/a3sql.txt |
 | 74 | M2.nav37b | 3 | M1.a3-app (…lg31) | 2a96c66f8b | 93 | 288132e4 | travail/nav37/listes/a3app.txt |
 | 75 | M2.nav37c | 3 | M3.app37 paie part2+3 (…qhgn) ; colonne de comparaison = 5899d6dff3 | 60fd119355 | 94 | 0bd45b61 | travail/nav37/listes/paie23.txt | **FAIT 09:18Z**
-| 76 | M2.nav37 | 3 | M2.s-droits37 A2-droits-03 p2, TRAIN 38 (…f3f8, remplace 857v) ; RENDU → s-droits37, M1, M1.ba-24 | 124cebf467 | 246 | 52c8cda3 | travail/nav37/listes/d03b.txt |
+| 76 | M2.nav37 | 3 | M2.s-droits37 A2-droits-03 p2, TRAIN 38 (…f3f8, remplace 857v) ; RENDU → s-droits37, M1, M1.ba-24 | 65cbbb9188 (…lcy8, docs seul) | 246 | 52c8cda3 | travail/nav37/listes/d03b.txt |
 | 77 | M2.nav37b | 3 | M1.ba-23 T51 +1 oeil-sol-propre (…bqmd) ; colonne ee18 | 263f5914c0 | 1 | e3cc3b31 | travail/nav37/listes/oeil.txt | → REMPLACÉE par 86 (…y7j0)
 | 78 | **M2.nav37** (urgent gel, en cours) | 1 | M2.s-noms37 (…1gxu, …118y, …ngem) ; colonne = a/train37 @915e36e0d6 | a1cdfba2b0 | 30 | dd5bc539 | travail/nav37/listes/nomsm37.txt |
 | 79 | **M2.nav37** FAIT 08:24Z | 1 | M2.s-rouges37 p086 (…idoi) | 305194620c | 1 | — | parcours-086 |
-| 80 | M2.nav37b | 3 | M2.s-wagons37b transitifs, train 38 (…18hg) | ca94bc5303 | 182 | fd5636a1 | travail/nav37/listes/w37b38.txt |
+| 80 | M2.nav37b | 3 | M2.s-wagons37b transitifs, train 38 (…18hg) | ca94bc5303 | 190 (+8 …tkr1) | f4feeaee | travail/nav37/listes/w37b38.txt |
 | 81 | — REFUSÉE | — | M3.rech Rechnungsausgang v5 (…jor4) : exploration d'écran à la main, pas un banc vitest → hors règle (navigateur par vitest seul). Attente d'un banc vitest. | b650e06386 | — | — | — |
 | 82 | M2.nav37 | 1 | M2.chef-37 suite 37 gn-00 (…b6kn) ; colonne prod 89ccf69722 | 5d19e0c919 | 180 | 9ea9a755 | travail/nav37/listes/gn00.txt | **FAIT 09:20Z**
 | 83 | M2.nav37 | 2 | M2.s-ki37 p033 (…3xx3) | 3af1091e43 | 1 | — | travail/nav37/listes/p033.txt | **FAIT 09:16Z**
@@ -96,7 +96,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 86 | M2.nav37b | 2 | M1.ba-23 T51 v6 correctif assets (…y7j0, remplace 68/72/77) ; colonne ee18 + message | 1b1f2a83c7 | 137 | c5316b6f | travail/nav37/listes/t51v6.txt | **FAIT 09:33Z** (135/137, ④ = ee18, p015 charge)
 | 87 | M2.nav37c | 3 | M3.css37b T32, train 38 (…zqd1) ; colonne 5899d6dff3 | a975f07025 | 260 | bb2a062e | travail/nav37/listes/t32.txt |
 | 88 | M2.nav37 | 3 | M2.a2-partiels mineures (…seig) | b523896b14 | 124 | voir liste | travail/nav37/listes/partielsmin.txt |
-| 89 | M2.nav37b | 3 | M2.s-wagons37b verw-c TRAIN 38 (…7jh5) ; colonne ee18 ; RENDU 38 → M1.ba-24 | 95fff9325c | 275 | bbafd341 (confirmé …dpn6) | travail/nav37/listes/verwc.txt |
+| 89 | M2.nav37b | 3 | M2.s-wagons37b verw-c TRAIN 38 (…7jh5) ; colonne ee18 ; RENDU 38 → M1.ba-24 | 95fff9325c | 288 (+plus …tkr1) | 907bdab4 | travail/nav37/listes/verwc.txt |
 | 90 | M2.nav37 | 2 | M3.rech rejeu banc v5 (…6dv5, script corrigé) | 03eaf03d1b | 1 | — | travail/nav37/listes/rechv5.txt |
 | 91 | M2.nav37 | 3 | M1.ba-20 G20 : 7 hotfix-* retirés (…2opw) | 9329e34740 (…rv97) | 7 | 79f31737 (annoncé) | travail/nav37/listes/g20hot.txt |
 | 92 | **M2.nav37** (prio : allumage) | 1 | M1.allumage banc rendu 37, 21 it (…cl3h, débloque 8vn7) ; RENDU à M1 + M1.allumage, verdict par nr | 04d7e4c937 | 1 | 2a7110f5 | travail/nav37/listes/rendu37.txt |

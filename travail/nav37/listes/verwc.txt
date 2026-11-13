@@ -1,3 +1,4 @@
+exclus 202 / 4325
 scripts/ln-dokumente/__tests__/ln-dokumente-abgleich.test.mjs
 scripts/v10/kampagne/__tests__/j0-lauf3.test.mjs
 scripts/v10/kampagne/__tests__/konstat-nach-soir-lauf3.test.mjs
@@ -6,6 +7,8 @@ scripts/v10/kampagne/__tests__/orchestre-lauf3.test.mjs
 scripts/v10/kampagne/__tests__/verdrahtung-lauf3.test.mjs
 scripts/v10/schirm/proben/__tests__/l3-recours-datiert.test.mjs
 src/__tests__/agenten-11-09-rezepte-dokumentation.test.js
+src/__tests__/agenten-fix-a9-ronde9-l2-arbeitsplatz-ohne-ziel-2026-09-04.test.js
+src/__tests__/agenten-fix-instrument-k1928-daumen-ohne-ziel.test.js
 src/__tests__/agenten-reset-september-werkzeug.test.js
 src/__tests__/agenten-zeugen-wiederherstellen.test.js
 src/__tests__/audit-1111/material-ma-entlastet-sich-selbst-pglite.test.js
@@ -140,6 +143,7 @@ src/__tests__/lauf4/m4-rejeu-des-presumes.test.js
 src/__tests__/lauf4/portes-menage.test.js
 src/__tests__/lauf4/q1-kraftstoff-erinnern-la-carte-nommee.test.js
 src/__tests__/lauf4/rueckweg-im-passage.test.js
+src/__tests__/lauf4/schnappschuss.test.js
 src/__tests__/lauf4/train4-idempotence-rejoue-le-meme-appel.test.js
 src/__tests__/lauf4/urlaubverw-tage-aufrufer-urlaubjahr-trois-positions.test.js
 src/__tests__/lot-h/pglite-modell.test.js
@@ -213,6 +217,7 @@ src/__tests__/umzug-u8/u8-write-skew-pglite.test.js
 src/__tests__/umzug-u8/u8-zeilen-pglite.test.js
 src/__tests__/umzug/d9-pglite.test.js
 src/__tests__/umzug/kern-eigen-wache-pglite.test.js
+src/__tests__/v10.be-gf-note-korrektur.test.jsx
 src/__tests__/v10.be-km-plancher-in-kapitaelchen.test.js
 src/__tests__/v10.be-passwort-ausnahme.test.js
 src/__tests__/v10.be-recettes-310.test.js
@@ -222,6 +227,7 @@ src/__tests__/v10.be-sitzung-mitten-im-los.test.js
 src/__tests__/v10.couloir-dreht-das-token.test.js
 src/__tests__/v10.das-datum-stand-auf-der-karte.test.js
 src/__tests__/v10.das-register-ist-kein-beweis.test.js
+src/__tests__/v10.der-tisch-der-nur-im-schema-lebt.test.js
 src/__tests__/v10.die-schuld-ist-kein-mangel.test.js
 src/__tests__/v10.die-wache-liest-auch-die-stummen-wirkungen.test.js
 src/__tests__/v10.die-wache-rief-den-wolf.test.js
@@ -234,6 +240,7 @@ src/__tests__/v10.loi.test.js
 src/__tests__/v10.moteur.test.js
 src/__tests__/v10.porte-phantome-rejeu-n436-n437.test.js
 src/__tests__/v10.schirm-ohne-messung.test.js
+src/__tests__/v10.schirm-plafond.test.js
 src/__tests__/verrous-im-depot.test.js
 src/__tests__/vt10f/g4/vt10f-g4-c1-krank-fahrer.test.js
 src/__tests__/vt10f/g4/vt10f-g4-c3-panne.test.js
@@ -258,6 +265,8 @@ src/__tests__/wortlaut-532-planung-lesequelle-werkzeug.test.js
 src/__tests__/wortlaut-532-stammdaten-lesequelle-werkzeug.test.js
 src/__tests__/zeile-b/lies-zeile-pglite.test.js
 src/__tests__/zero-flotte-1111/r01-rf2-archiv-pglite.test.js
+src/__tests__/zero-ouv-1111/p033-abweichungen-satz.test.js
+src/lib/__tests__/admin-accounts-rollen-liste.test.js
 src/lib/__tests__/agenten-konf2-S100-die-karte-ohne-namen.test.js
 src/lib/__tests__/hotfix-kaskade-tour6-la-marque-de-chat-survit.test.js
 src/lib/__tests__/k4-teil-abgelehnt-grund.test.js
@@ -266,8 +275,12 @@ src/lib/__tests__/r3637a-sentinelle-ma-schreibt-nicht.test.js
 src/modules/dispoteam/__tests__/css-team-1111-browser.test.js
 src/modules/dispoteam/__tests__/komm-vertrag.test.js
 src/modules/dispoteam/__tests__/p047-team-schirm-browser.test.js
+src/modules/einsatzsteuerung/__tests__/q310-die-personalakte-hat-wieder-etwas-zu-trennen.test.js
+src/modules/kraftstoff/__tests__/m1-c-kraft-p033-f5-abweichungen-satz.test.js
+src/modules/lohn/__tests__/agenten-konf2-S07-die-glocke-lag-hinter-den-initialen.test.js
 src/modules/lohn/__tests__/lohn2-nachweis-schirm.test.jsx
 src/modules/ma-profil/__tests__/profil-maquette.test.jsx
+src/modules/maDesign2/__tests__/mq2-unterkunft-semis.test.js
 src/modules/material/__tests__/r35-m1-artikel-code-eindeutig.test.js
 src/modules/notation/__tests__/agenten-konf2-S75-das-barem-kam-nicht-zurueck.test.js
 src/modules/statistik/__tests__/c-stat-04-lohnkosten-periode-knoepfe.test.jsx
