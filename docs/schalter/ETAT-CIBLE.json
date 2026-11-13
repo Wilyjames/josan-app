@@ -1112,6 +1112,33 @@
    "valeur_ein": "an",
    "fiche": "docs/schalter/verlauf-lohn-verdeckt.md",
    "migration": "20261112431350_m2_verlauf_lohn_verdeckt.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "funktion.code_normalisieren",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/funktion-code-normalisieren.md",
+   "migration": "20261111429860_m2_n473_funktions_code_alte_schreibweisen.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "plan.sperre_serveur",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/plan-sperre-serveur.md",
+   "migration": "20261111429900_m2_plansperre_serveur.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "plansperre.je_funktion",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/plansperre-je-funktion.md",
+   "migration": "20261111429900_m2_plansperre_serveur.sql"
   }
  ]
 }
