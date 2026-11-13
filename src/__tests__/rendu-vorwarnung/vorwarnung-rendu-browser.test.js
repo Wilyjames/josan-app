@@ -81,7 +81,9 @@ for (const [titel, lauf] of [["EIN, smart.morgen_abend EIN", () => ein], ["EIN, 
       const r = lauf(); const ref = r.warnung.ref || ein.warnung.ref || ohneMorgen.warnung.ref;
       expect(ref, "ni ligne « zuerst » ni ligne « Pflicht nicht gedeckt » dans la Lage du monde : comparaison impossible").not.toBeNull();
       const w = r.warnung.warn;
-      expect(Math.abs(w.hoehe - ref.hoehe), `hauteur ${w.hoehe} vs ${ref.hoehe}`).toBeLessThanOrEqual(1);
+      // passe 99 : la HAUTEUR TOTALE suit le nombre de lignes de texte (référence sur 3 lignes à 390 px, ArbZG sur 2) ;
+      // le dessin commun se juge à l'interligne, à la taille du texte, à la hauteur minimale et au polster.
+      expect([w.zeilenhoehe, w.schrift, w.minHoehe], "interligne, taille, hauteur min.").toEqual([ref.zeilenhoehe, ref.schrift, ref.minHoehe]);
       expect([w.pl, w.pr, w.pt, w.pb]).toEqual([ref.pl, ref.pr, ref.pt, ref.pb]);
     });
     it("texte non coupé, focus visible sur « Öffnen », carte « Heute zuerst » avec polster ≥ 16 px, 0 sortie", () => {

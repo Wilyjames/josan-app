@@ -150,7 +150,8 @@ function warnMessen() {
   const zeilen = [...document.querySelectorAll('[data-anker="lage.heute-zuerst.warnung"]')];
   const arbzg = zeilen.filter((z) => z.getAttribute("data-art") === "arbzg");
   const box = (li) => { const z = li.querySelector(".sx-tun-zeile") || li; const s = getComputedStyle(z); const r = z.getBoundingClientRect();
-    return { hoehe: Math.round(r.height), pl: s.paddingLeft, pr: s.paddingRight, pt: s.paddingTop, pb: s.paddingBottom, links: Math.round(r.left), breite: Math.round(r.width), text: (li.innerText || "").replace(/\s+/g, " ").trim().slice(0, 120) }; };
+    const v = li.querySelector(".sx-tun-verb"); const vs = v ? getComputedStyle(v) : null;
+    return { zeilenhoehe: vs ? vs.lineHeight : null, schrift: vs ? vs.fontSize : null, minHoehe: s.minHeight, hoehe: Math.round(r.height), pl: s.paddingLeft, pr: s.paddingRight, pt: s.paddingTop, pb: s.paddingBottom, links: Math.round(r.left), breite: Math.round(r.width), text: (li.innerText || "").replace(/\s+/g, " ").trim().slice(0, 120) }; };
   // Référence (M1 10:38Z) : la ligne « zuerst » de la même carte ; à défaut, une ligne « Pflicht nicht gedeckt » de la Lage (M1 10:36Z).
   const zuerst = document.querySelector('[data-anker="lage.heute-zuerst"] [data-anker="lage.heute-zuerst.zeile"]');
   const ref = zuerst || [...document.querySelectorAll('[data-anker="lage.tor"] li.sx-tun-li')].find((li) => /Pflicht nicht gedeckt/.test(li.textContent || "") && !li.matches('[data-anker="lage.heute-zuerst.warnung"]'));
@@ -280,6 +281,7 @@ try {
     const hz = page.locator('[data-anker="lage.heute-zuerst"]');
     if (await hz.count()) await hz.first().scrollIntoViewIfNeeded().catch(() => {});
     out.warnung = await page.evaluate(warnMessen);
+    await page.keyboard.press("Tab");   // passe 99 : :focus-visible suit une interaction CLAVIER (sans Tab, Chromium ne le montre pas)
     out.fokus = await page.evaluate(() => { const b = document.querySelector('[data-anker="lage.heute-zuerst.warnung"][data-art="arbzg"] [data-anker="lage.josan-vorwarnung.oeffnen"]');
       if (!b) return null; b.focus(); const s = getComputedStyle(b);
       return { aktiv: document.activeElement === b, sichtbar: document.activeElement === b && ((s.outlineStyle !== "none" && parseFloat(s.outlineWidth) > 0) || (s.boxShadow && s.boxShadow !== "none")), outline: s.outlineStyle + " " + s.outlineWidth, schatten: s.boxShadow }; });
@@ -323,6 +325,12 @@ try {
     out.zustaendig = await page.evaluate(() => document.querySelectorAll('[data-anker="assistent.niemand-zustaendig"], [data-anker="assistent.zustaendig-person"]').length);
     // ---------- chefin : Plan (zwilling.woche) ----------
     out.planNavigiert = await gehZu(page, "plan");
+    // passe 99 : l'entrée « plan » est la TÊTE de la Zentrale Disposition (compteur) : son clic ouvre le 1er écran qui compte
+    // (zentralen.js:294, règle AUDIT-2 G1). Comme pour 326, on note le menu tel quel, puis on passe par l'onglet de la bande.
+    out.planTitel = [await page.evaluate(() => ((document.querySelector('[data-anker="schale-schirm-titel"]') || {}).textContent || "").trim())];
+    out.planMenueOk = await da(page, '[data-anker="zwilling.woche"]', 15000);
+    if (!out.planMenueOk) { out.planZentrale = await klick(page, '[data-anker^="zentrale."][data-anker$=".plan"]'); await warten(3000);
+      out.planTitel.push(await page.evaluate(() => ((document.querySelector('[data-anker="schale-schirm-titel"]') || {}).textContent || "").trim())); }
     out.zwillingDa = await da(page, '[data-anker="zwilling.woche"]', 30000);
     await page.evaluate(() => { const d = document.querySelector('details[data-falte="zwilling"]'); if (d) d.open = true; });
     await warten(600);
