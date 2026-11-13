@@ -7914,7 +7914,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   // jour actif AVANT d, sans écraser l'existant ; notifs dédupliquées.
   // Bloc 6 (mission 48) : la règle de fusion vit dans lib/vortag.js (testée) —
   // un VORSCHLAG pur : seules les cellules vides sont remplies.
-  const teamVomVortag=(bi,d)=>{if(nurLesen)return;
+  const teamVomVortag=(bi,d)=>{if(nurLesen)return;if(sim&&!simAus.current){toast(tt("Im Zwilling nicht möglich — erst übernehmen oder verwerfen."),"warn");return;}   /* AUDIT3 A3-app-T3-04/T4-03 (13.11) : pendant la simulation, ce geste écrivait le VRAI plan et prévenait ; il est fermé jusqu'à « übernehmen » ou « Verwerfen » */
     const b=week.blocks[bi];if(!b)return;
     const p=letzterTagMitTeam(b,d);
     if(p<0){toast(tt("Kein vorheriger Tag mit Team in dieser Baustelle."),"warn");return;}
@@ -8187,7 +8187,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     const zuletzt=uebZuletzt(b,bi,von).filter(p=>kannMaterial||!p.startsWith("material:"));
     const ziele=uebZielTage(b,von,"alle").filter(d=>!monatUrteil(d));
     setUebBogen({bi,von,posten:zuletzt,zuletzt,ziele,modus:UEB_MODUS.UEBERSCHREIBEN});};
-  const uebAusfuehren=(bogen)=>{if(nurLesen||!bogen)return;
+  const uebAusfuehren=(bogen)=>{if(nurLesen||!bogen)return;if(sim&&!simAus.current){toast(tt("Im Zwilling nicht möglich — erst übernehmen oder verwerfen."),"warn");return;}   /* AUDIT3 A3-app-T3-04/T4-03 (13.11) : pendant la simulation, ce geste écrivait le VRAI plan et prévenait ; il est fermé jusqu'à « übernehmen » ou « Verwerfen » */
     const {bi,von,modus}=bogen;if(!week.blocks[bi])return;
     const posten=bogen.posten.filter(p=>kannMaterial||!p.startsWith("material"));
     const ziele=bogen.ziele.filter(d=>d!==von&&!monatUrteil(d));
@@ -8233,7 +8233,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     const ziele=von===6?[]:zielTage(von,"folgetag");
     setDupBogen({bi,von,ziele,teile:{infos:true,team:true,material:true},
       modi:Object.fromEntries(ziele.map(d=>[d,zielBelegt(b,d)?"":DUP_MODUS.UEBERSCHREIBEN]))});};
-  const dupAusfuehren=(bogen)=>{if(nurLesen||!bogen)return;
+  const dupAusfuehren=(bogen)=>{if(nurLesen||!bogen)return;if(sim&&!simAus.current){toast(tt("Im Zwilling nicht möglich — erst übernehmen oder verwerfen."),"warn");return;}   /* AUDIT3 A3-app-T3-04/T4-03 (13.11) : pendant la simulation, ce geste écrivait le VRAI plan et prévenait ; il est fermé jusqu'à « übernehmen » ou « Verwerfen » */
     const {bi,von,teile}=bogen;
     const alleZiele=bogen.ziele.filter(d=>bogen.modi[d]&&bogen.modi[d]!=="ueberspringen");
     const ziele=alleZiele.filter(d=>d<7&&!monatSperrt(d));
@@ -9445,7 +9445,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     logEreignis({domaene:"plan",aktion:"zeile_verschoben",ref:week.tag,vorher:String(r.von+1),nachher:String(r.nach+1),
       details:{woche:week.tag,block:bi,von:r.von,nach:r.nach}}).catch(()=>{});
   };
-  const delPersonenZeile=async(bi,pi)=>{
+  const delPersonenZeile=async(bi,pi)=>{if(sim&&!simAus.current){toast(tt("Im Zwilling nicht möglich — erst übernehmen oder verwerfen."),"warn");return;}   /* AUDIT3 A3-app-T3-04/T4-03 (13.11) : pendant la simulation, ce geste écrivait le VRAI plan et prévenait ; il est fermé jusqu'à « übernehmen » ou « Verwerfen » */
     if(nurLesen)return;
     const row=week&&week.blocks[bi]&&week.blocks[bi].pers[pi];
     if(!row)return;
