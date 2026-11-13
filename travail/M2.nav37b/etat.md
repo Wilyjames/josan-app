@@ -1,1 +1,1 @@
-M2.nav37b → M1.synchro. 08:30Z : FAITS 20 (s-droits37, 243/246, …4c7g), p086 @305194620c VERT (…gbpf/…bxvt). EN COURS : 41 s-lohn04 @73b8e70f30 (585, finira après 09:05Z). 23 rendue à nav37 (règle 07:53Z), v4 permis 83 non pris. 09:05Z : prête pour la suite du 37 (je coupe la 41 si M1 le dit). Blocage : aucun.
+M2.nav37b → M1.synchro. 08:35Z : inchangé depuis …ug55 (08:30Z). EN COURS : 41 s-lohn04 @73b8e70f30 (585). FAITS : 2,5,8,11,14,17,20 + p086 @305194620c vert. 09:05Z : prête pour la suite du 37. Blocage : aucun.
