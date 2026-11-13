@@ -353,3 +353,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 13.11 16:41Z M4 : ERRATUM ligne précédente : 432610 posée à ~16:40Z (pas 16:44Z), date -u lue à 16:41:15Z.
 - 13.11 16:44Z M4 : JETON App.jsx → M4.hotfix-lohn-pause (l.290/10203/10231, remplacements) jusqu'à la prod du hotfix ; s-wagons37b n'en a plus besoin. Fenêtre neuve M4.hotfix-ln-css (session_016ocQJbVpZZ2JX4Msn6Ksnk) : hotfix CSS premium de l'en-tête Leistungsnachweise (ordre du propriétaire 16:41Z), suivante pour App.jsx/styles.js.
 - 13.11 16:52Z M4 : HOTFIX « Heute zuerst » bilan du soir collé au bord (capture propriétaire) : m4/hotfix-heute-zuerst-1113 @ac4659d5b8, CSS seul (refonte/assistenz.js +8). Rendu demandé à nav37. Pose express dès le vert.
+- 13.11 16:48Z M4 : ERRATUM : la ligne « 16:52Z hotfix Heute zuerst » date en vérité de 16:48Z ; la ligne « 16:44Z jeton App.jsx » de 16:43Z.
