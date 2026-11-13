@@ -28,3 +28,4 @@ Jumelles créées 14:01Z (claude-opus-5-5). Elles attendent le PASSÉ de l'ancie
 
 Lot 2 (14:52Z, ordre du propriétaire) : les 6 dernières aussi. Toutes les fenêtres de M1 ont leur jumelle ici (20 + M4). M1.synchro : arrêtée, pas de jumelle (M4 lit le bus). M1.synchro : arrêt demandé.
 Anciennes fenêtres du compte M4 : 95 archivées à 13:55Z (A.*, M1.r*, chefs du 11.11).
+| M4.hotfix-ln-css | session_016ocQJbVpZZ2JX4Msn6Ksnk |
