@@ -135,4 +135,11 @@ export const REFONTE_BASIS_CSS = `
  .shell .content .kp .kp-a>.kp-akt{grid-column:1;grid-row:auto;justify-content:flex-start}
 }
 /* ---- fin ANKER-css-seite-kp-karten ---- */
+/* 12.11.2026 · RESTES SOURIS AU CRAN 160 (chef-preuves @13edeb23c7). Au cran 160 la colonne du menu suit la police
+   (448 px) : à 1024 px d'écran .content n'a que 576 px, mais les @media lisent l'écran et ne replient rien. Les
+   onglets segmentés d'une barre (.plan-toolbar>.seg2) coupaient la page : /finanzen +188, /lohnauto +412 (+156 à
+   1280), /lohnmonat +36. Le rang se replie maintenant selon la PLACE : entre deux boutons, jamais dans un mot ;
+   quand il tient, rien ne bouge. Les onglets à défilement (ln-reiter, mat-reiter) gardent leur règle. */
+.plan-toolbar>.seg2:not(.ln-reiter):not(.mat-reiter){flex-wrap:wrap;max-width:100%;min-width:0;row-gap:4px}
+.plan-toolbar>.seg2:not(.ln-reiter):not(.mat-reiter)>button{white-space:nowrap}
 `;

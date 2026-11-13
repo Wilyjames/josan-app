@@ -49,7 +49,7 @@
 //  qu'elle perd, c'est le dernier mot.
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
-import { torWache } from "../../lib/torwache.js"; import { logEreignis } from "../../lib/verlauf.js";
+import { torWache } from "../../lib/torwache.js"; import { logEreignis } from "../../lib/verlauf.js"; import { namensSchluessel } from "../../lib/format.js";   // audit ba-16 MA-05
 import { abwesenheitUeberschneidung, abwesenheitDatumFehler, abwesenheitUnentschieden } from "./logic.js";
 import { ueberschneidungVerdikt } from "../antraege/logic.js";
 /** AUDIT FONCTIONS 09.11 ② : la demande n'existe plus sur l'état frais — le geste ne passe pas, et il le DIT. */
@@ -214,11 +214,11 @@ const kv = {
     if (!String(grund || "").trim()) throw new Error("Grund ist Pflicht");
     const a = frisch.find((x) => x && x.id === id) || null;
     if (!a || a.deletedAt) return nein({ fehlt: true });
-    const ich = String(wer || "").trim().toLowerCase();
-    if (!ich || String(a.name || "").trim().toLowerCase() !== ich) return nein({ fremd: true });
+    const ich = namensSchluessel(wer || "");   // MA-05 : la règle de la liste du MA (gleicherName)
+    if (!ich || namensSchluessel(a.name || "") !== ich) return nein({ fremd: true });
     // Un second clic n'est pas une seconde reprise : SA reprise est deja posee
     // sur l'etat frais, rien a ecrire (meme regle que `entscheiden`, l.174).
-    if (a.status === "storniert" && String(a.zurueckgezogenVon || "").trim().toLowerCase() === ich)
+    if (a.status === "storniert" && namensSchluessel(a.zurueckgezogenVon || "") === ich)
       return { ok: true, unveraendert: true, aus: false, fehlt: false, fremd: false, entschieden: false, antrag: a, antraege: frisch };
     if (!abwesenheitUnentschieden(a.status)) return nein({ entschieden: true });
     // 06.11.2026 · K3/fn-retours — « UN MOIS CLOS NE BOUGE PLUS ». Ce n'est pas un

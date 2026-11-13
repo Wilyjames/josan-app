@@ -114,7 +114,7 @@ import VorlageUnterschrift from "../../../components/VorlageUnterschrift.jsx";
 import DokumentLeser from "../../../components/DokumentLeser.jsx";
 import { unterschriftFeld, feldSeitenIndex } from "../../../lib/dokument/original/unterschriftFelder.js";
 // L5 · 01.10.2026 — le libellé du geste du mode client, écrit une fois.
-import { KUNDENMODUS_GESTE } from "../../../lib/dokument/kundenmodus.js"; import { useEinDokument, vomServer } from "../../../lib/dokument/useEinDokument.js"; import { useVolleVersionsKette } from "../../../lib/dokument/useVersionenArchiv.js";   // K3-DOK-KETTE (R3, #36) : « Versionen » montre la chaîne ENTIÈRE, archive comprise, dans les trois modes
+import { KUNDENMODUS_GESTE } from "../../../lib/dokument/kundenmodus.js"; import { lnOrdreUnterschriftAn, ZUR_UNTERSCHRIFT_SENDEN } from "../../ln/lnOrdre.js";   /* LN-ORDRE W5 (12.11) */ import { useEinDokument, vomServer } from "../../../lib/dokument/useEinDokument.js"; import { useVolleVersionsKette } from "../../../lib/dokument/useVersionenArchiv.js";   // K3-DOK-KETTE (R3, #36) : « Versionen » montre la chaîne ENTIÈRE, archive comprise, dans les trois modes
 // L6 · 01.10.2026 — la phrase du geste pris sans réseau (concept LN digital §8).
 import { gesteMeldung } from "../../../lib/unterwegs-mappe.js"; import { unterschriftSpeichernAusfuehren } from "../../../lib/dokument/unterschriftSpeichern.js"; import { werWort } from "../../datencenter/hausWorte.js"; import { usePadEscape } from "../../../components/padEscape.js";
 
@@ -1101,7 +1101,7 @@ export default function DokumentAnsicht({
                 formulaire, et cet écran « ne coche aucune case ». Un cadenas
                 qui s'ouvre dit ce que le geste fait — il libère —, sans rien
                 attester. */}
-            🔓 {tt("Zur Unterschrift freigeben")}</button>}
+            {lnOrdreUnterschriftAn() ? `✉ ${tt(ZUR_UNTERSCHRIFT_SENDEN)}` : <>🔓 {tt("Zur Unterschrift freigeben")}</>}</button>}   {/* LN-ORDRE W5 : sous AN, le verbe du LN-Postfach et d'ici est le même */}
         {/* §3.2 — le terrain signale un écart. Le geste n'existe que si l'hôte
             câble la porte, et sur un Leistungsnachweis seulement. */}
         {onKorrekturAnfordern && istLnw &&

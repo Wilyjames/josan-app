@@ -46,8 +46,9 @@ import { koerperAb, bisMarke } from "./_fenster.js"; // TRAIN 3 : la borne d une
 import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { quelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 const LEISTE = readFileSync(new URL("../components/OfflineLeiste.jsx", import.meta.url), "utf8");
 
 // Les cloches sont interceptées : on veut les LIRE, pas les livrer.

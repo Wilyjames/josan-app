@@ -15,6 +15,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import KontoUmhaengen from "../../modules/stammdaten/KontoUmhaengen.jsx";
 import { umhaengZiele, umhaengFrage, kontoUmhaengenAusfuehren } from "../../modules/stammdaten/kontoUmhaengen.js";
+import { quelle, appAllein } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const MA = [
   { id: "m01", name: "Alt Akte", email: "m01@x.invalid" },
@@ -90,9 +91,9 @@ describe("D9 · ⑤ wo der Knopf steht", () => {
     expect(renderToStaticMarkup(createElement(KontoUmhaengen, { konto: KONTEN[3], von: null, mitarbeiter: MA, konten: KONTEN }))).toBe("");
   });
   it("App.jsx : unter isAdmin neben Löschen, Zeilenzahl unverändert", () => {
-    const app = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+    const app = quelle();
     expect(app).toContain('{isAdmin&&a&&<KontoUmhaengen konto={a} von={m} mitarbeiter={sd.mitarbeiter} konten={konten} callAdmin={callAdmin} frage={frage}');
     expect(app).toContain('import KontoUmhaengen from "../modules/stammdaten/KontoUmhaengen.jsx";');
-    expect(app.split("\n").length - 1, "wc -l").toBe(22520);
+    expect(appAllein().split("\n").length - 1, "wc -l").toBe(22520);   // T36 : le wc mesure App.jsx seul
   });
 });

@@ -22,16 +22,16 @@ import { clean, euro } from "../../lib/format.js";
 // 05.09.2026 — et l'autorité du TEMPS DE LA MAISON pour ce module : le jour
 // et l'heure de Berlin se lisent là où `abzugFaelligkeit` les lit déjà
 // (logic.js), jamais dans une seconde lecture recopiée ici.
-import { antragOffen, berlinTag, berlinUhr, schichtBenannt } from "./logic.js";
+import { antragOffen, berlinTag, berlinUhr, schichtBenannt } from "./logic.js"; import { STATUS_WORT_ANTRAG } from "../gemeinsam/statusWort.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
-export const ANTRAG_TIMELINE_WORT = {
-  beantragt: "Eingereicht", kollege: "Wartet auf Kollegen", pruefung: "In Prüfung",
-  rueckfrage: "Rückfrage", genehmigt: "Genehmigt", abgelehnt: "Abgelehnt",
-  abgezogen: "Umgesetzt", umgesetzt: "Im Plan getauscht",
+export const ANTRAG_TIMELINE_WORT = {   // T27 (M2 13:00Z) : les mots viennent de LA table statusWort ; ni clé ni mot ne change
+  beantragt: STATUS_WORT_ANTRAG.beantragt, kollege: STATUS_WORT_ANTRAG.kollege, pruefung: STATUS_WORT_ANTRAG.pruefung,
+  rueckfrage: STATUS_WORT_ANTRAG.rueckfrage, genehmigt: STATUS_WORT_ANTRAG.genehmigt, abgelehnt: STATUS_WORT_ANTRAG.abgelehnt,
+  abgezogen: STATUS_WORT_ANTRAG.abgezogen, umgesetzt: STATUS_WORT_ANTRAG.umgesetzt,
   // 03.09.2026 — le mot de la fin non décidée (voir ANTRAG_STATUS, logic.js).
-  entfallen: "Entfallen",
+  entfallen: STATUS_WORT_ANTRAG.entfallen,
 };
 
 /** Le chemin autorisé. « Rückfrage » revient toujours au demandeur, et
@@ -153,6 +153,9 @@ export function tauschUmsetzbarFehler(antrag) {
 export function antragTimeline(antrag = {}) {
   const status = clean(antrag.status) || "beantragt";
   const abgelehnt = status === "abgelehnt";
+  // A5 (audit komm, repris par M1.ba-09 11.11) : « entfallen » finit la demande comme un refus — sans lui, toutes les
+  // étapes sortaient « offen » et la carte montrait une demande en attente.
+  const entfallen = status === "entfallen", beendet = abgelehnt || entfallen;
   // 11.08 : le Tausch et le Vorschuss ne finissent pas au même endroit —
   // l'un est écrit dans le PLAN, l'autre coupé du SALAIRE. Chaque timeline
   // ne montre que les étapes qui la concernent, sinon le demandeur attend
@@ -162,7 +165,7 @@ export function antragTimeline(antrag = {}) {
     ? ["beantragt", "kollege", "pruefung", "rueckfrage", "genehmigt", "umgesetzt"]
     : ["beantragt", "pruefung", "rueckfrage", "genehmigt", "abgezogen"];
   const rang = { beantragt: 0, kollege: 1, pruefung: 1, rueckfrage: 1,
-    genehmigt: 2, abgezogen: 3, umgesetzt: 3, abgelehnt: 2 };
+    genehmigt: 2, abgezogen: 3, umgesetzt: 3, abgelehnt: 2, entfallen: 2 };
   const jetzt = rang[status] ?? 0;
   const out = schritte
     // la Rückfrage ne s'affiche que si elle a réellement eu lieu
@@ -173,10 +176,10 @@ export function antragTimeline(antrag = {}) {
     .map((s) => ({ schritt: s, wort: ANTRAG_TIMELINE_WORT[s],
       zustand: s === status ? "aktuell"
         : (rang[s] ?? 9) < jetzt ? "erledigt"
-          : abgelehnt ? "entfaellt" : "offen" }));
-  if (abgelehnt)
+          : beendet ? "entfaellt" : "offen" }));
+  if (beendet)
     out.splice(out.findIndex((x) => x.schritt === "genehmigt"), 0,
-      { schritt: "abgelehnt", wort: ANTRAG_TIMELINE_WORT.abgelehnt, zustand: "aktuell" });
+      { schritt: status, wort: ANTRAG_TIMELINE_WORT[status], zustand: "aktuell" });
   return out;
 }
 
