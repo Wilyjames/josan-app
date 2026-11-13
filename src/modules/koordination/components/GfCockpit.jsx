@@ -37,8 +37,7 @@ import { kompassFuerProfil } from "../../../lib/kompass.js";
 // 29.09.2026 · D4 — LE MORGEN-DIGEST DEVIENT UNE VUE DE LA FILE UNIQUE.
 import EntscheidungsSicht from "./EntscheidungsSicht.jsx";
 // 30.09.2026 · D5 — la file unique sous son propre nom (vue « entscheidungen »).
-import Entscheidungsfeld from "./Entscheidungsfeld.jsx";
-import GfAufgabenblick from "./GfAufgabenblick.jsx"; import GfKontrolle from "./GfKontrolle.jsx"; import { gfProfilV2An } from "../gfKontrolle.js"; import { entscheidungenFuer } from "../../../lib/entscheidungen.js";   // gf38 L3-L4 (13.11) : vues gfaufgaben/gfkontrolle, montées seulement si read_from["gf:profil_v2"]="an"
+import Entscheidungsfeld from "./Entscheidungsfeld.jsx"; import GfAufgabenblick from "./GfAufgabenblick.jsx"; import GfKontrolle from "./GfKontrolle.jsx"; import { gfProfilV2An } from "../gfKontrolle.js"; import { entscheidungenFuer } from "../../../lib/entscheidungen.js";   // gf38 L3-L4 (13.11) : vues gfaufgaben/gfkontrolle, montées seulement si read_from["gf:profil_v2"]="an"
 import {
   weltFuerKoordination, digestSicht, ankerFuerRegel, kachelRegel, D4_ANKER,
 } from "../sichten.js";
@@ -69,7 +68,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 import {
   darfAufgabeZuweisen,   // GF-03 (07.11.2026)
   KOORD_ROLLEN, TODO_PRIO,
-  gfKennzahlen, abteilungsKacheln, mitarbeiterDashboard,
+  gfKennzahlen, abteilungsKacheln as abteilungsKachelnAlle, mitarbeiterDashboard,
   letzteBerichte, prioInfo,
   // 29.09.2026 · D4 — la Frist OPPOSABLE (décision 22) et le retard qu'elle
   // définit : la file, le calendrier et le radar ne portent qu'une date.
@@ -291,8 +290,8 @@ export function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbe
     const matUeberfaellig = offeneRueckgaben(mat.inventar, mat.bewegungen, (data && data.weeks) || [], new Date(), mat.rueckgaben)
       .filter((o) => o.ueberfaellig).length;
     const tuevFaellig = wartungFaellig(fp.fahrzeuge).length;
-
-    const kachelDaten = ({ lvLose: lvCockpitStand(lvQ.data),
+    let kachelDaten = null; const abteilungsKacheln = (d) => abteilungsKachelnAlle((kachelDaten = d));   // gf38 L2 (13.11) : les mêmes données, retenues pour la Kontrolle je Abteilung (gfKontrolle.js) ; aucune lecture de plus
+    const kacheln = abteilungsKacheln({ lvLose: lvCockpitStand(lvQ.data),
       einsatz: { schichten: week ? computeWeek(week).schichten : 0, unbestaetigt: ub.badge || 0 },
       kraftstoff: { betrag: kraftstoff, offen: kraftstoffOffen, belegeFehlen },
       fuhrpark: { kfzKosten: kfz, fahrzeuge: (fp.fahrzeuge || []).length, tuevFaellig },
@@ -309,7 +308,6 @@ export function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbe
       material: { positionen: matK.positionen, radar: matK.radar, nachbestellen: matK.nachbestellen },
       statistiker: { gewinn: jahr && jahr.lohnFehlt ? null : kennzahlen.gewinn, plus, minus, ohneErloes },   // GF-02 : sans Lohn, pas de Gewinn
     });
-    const kacheln = abteilungsKacheln(kachelDaten);   // gf38 L2 (13.11) : les mêmes données, nommées, pour la Kontrolle je Abteilung (gfKontrolle.js) ; aucune lecture de plus
 
     // ============================================================
     //  29.09.2026 · D4 — LE MONDE QUE CE COCKPIT A MESURÉ.

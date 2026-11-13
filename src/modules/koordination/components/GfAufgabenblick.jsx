@@ -32,7 +32,7 @@ export default function GfAufgabenblick({ ko, file, akteur = "chefin", oeffne = 
   });
   const z = b.zaehler;
   return (
-    <div className="gf38-aufgabenblick" data-anker="gf38.aufgabenblick">
+    <div data-anker="gf38.aufgabenblick">
       <div className="hint">
         {tt("Aufgaben")}: <b>{zahl(z.aufgaben)}</b>{z.ueberfaellig ? <> (⚠ {z.ueberfaellig} {tt("überfällig")})</> : null}
         {" · "}{tt("Offene Entscheidungen")}: <b>{zahl(z.entscheidungen)}</b>{z.rot ? <> (🔴 {z.rot})</> : null}

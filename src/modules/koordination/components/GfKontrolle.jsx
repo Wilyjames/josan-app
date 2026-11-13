@@ -21,7 +21,7 @@ export default function GfKontrolle({ zahlen, file, zusatz = {}, oeffne = () => 
   const k = (zahlen && zahlen.kennzahlen) || {};
   const geld = (w) => (zahlen && (zahlen.geldFehler || zahlen.lohnFehlt)) || w == null ? tt(NICHT_GEMESSEN) : euro(w);
   return (
-    <div className="gf38-kontrolle" data-anker="gf38.kontrolle">
+    <div data-anker="gf38.kontrolle">
       <section className="sec" data-anker="gf38.lagebild">
         <div className="sec-h"><span className="sec-n">{secIkone("🧭")}</span>
           <span className="sec-t">{tt("LAGEBILD")} — {AMPEL_IC[gesamt]} {tt(gesamtText)}</span></div>
