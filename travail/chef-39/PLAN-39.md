@@ -128,3 +128,6 @@ File du jeton App.jsx du 39 (mise à jour) : lot j → A2-ma-19 → css m2 → T
 - L07 : josan37 ARCHIVÉE ; M3 la désarchive quand chef-39 lui donne le jeton rang 11 → écrire à M3 (pas à josan37) au moment du jeton.
 - 22:30Z : TUTORIEL 13 chapitres (M3.tuto37 …s3x3) MONTÉ en squash → a/train39b-1113 @9e0d3a17ff ; bancs tutoriel 18/18 ; nav-tuto13 demandée à nav37. Restes hors périmètre : src/lib/tutorial/seiten.js non revu, HORS-PERIMETRE-1111.md, scripts/tutorial/texte.mjs cassé (src/i18n.auto.js absent).
 - D5 @3cb64f9f12 : nav 334 en file 39 chez nav37b (…3yui).
+- 22:36Z : SMART-KI (a2-durch …iv62) MONTÉ → a/train39b-1113 @dbdebc79b4 (merge propre, 0 auteur tiers, migration 432960, clés éteintes) ; 28 lecteurs de rechteKatalog : 264/264 ; nav 517 chez nav37 en attente. a2-durch LIBRE.
+- A2-ma-19 nav (nav37 …j80s, s-noms37 …gzbd) : 2568/2571, 1 rouge v10.loi ③c = WORTLAUT-ABDECKUNG dérivé (du 38) → régénéré au gel du 39 (kette). A2-ma-19 PROPRE.
+- nav37 (…34m6) : L07 et tutoriel inscrits après la passe 102.
