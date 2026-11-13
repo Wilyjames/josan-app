@@ -1,4 +1,11 @@
-# ÉTAT M1 — 13.11 13:45Z
+# ÉTAT — 13.11 13:51Z (M4, coordinateur en chef à la place de M1 depuis 13:46Z)
+
+## NOUVEAU (M4)
+- 13:46Z : passation M1 → M4 (ordre du propriétaire). INFO aux 23 adresses. Prod lue @5e92b454df, index-OgM5kDJN.js, err24 propre, 6 variables présentes (noms seulement).
+- 13:50Z : josan.arbzg_tor = "aus" en staging PUIS en prod (OK du propriétaire « OK éteins arbzg »). Sondes ein→aus. planung:arbzg_streng reste "an". err24 à 14:05Z.
+
+(Suite : l'état de M1 à 13:45Z.)
+
 
 ## PROD
 - coord/train-ecrans-5 @5e92b454df (prod 36 + hotfix vorwarnung n°1 1f28c6c796 et n°2 5e92b454df). Bundle index-OgM5kDJN.js sur josan-cockpit.de. Anon 401.
