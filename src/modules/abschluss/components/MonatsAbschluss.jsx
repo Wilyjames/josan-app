@@ -257,15 +257,15 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
         <span className="sec-t">{tt("MONATSABSCHLUSS")} — {monatLabel}</span>
         <span className="grow" />
         {geschlossen
-          ? <span className="wchip" style={{ background: C.lineSoft, color: C.green }} data-anker="lohn-abschluss-zustand-geschlossen" data-id={monat}>
+          ? <span className="wchip" style={{ background: "var(--flaeche-tief)", color: "var(--st-ok)" }} data-anker="lohn-abschluss-zustand-geschlossen" data-id={monat}>
             ✓ {tt("geschlossen")}{ab.geschlossenVon ? " · " + ab.geschlossenVon : ""}</span>
           : pruefung && pruefung.bereit
-            ? <span className="wchip" style={{ background: C.lineSoft, color: C.green }} data-anker="lohn-abschluss-zustand-bereit" data-id={monat}>{tt("bereit")}</span>
+            ? <span className="wchip" style={{ background: "var(--flaeche-tief)", color: "var(--st-ok)" }} data-anker="lohn-abschluss-zustand-bereit" data-id={monat}>{tt("bereit")}</span>
             // 05.09.2026, S79 : sans `pruefung` (mode `nurZustand`) le panneau
             // ne SAIT pas combien de points restent ouverts. Il disait
             // « — offen », un tiret qui se lit comme un chiffre manquant ; il
             // dit maintenant l'état qu'il connaît vraiment : le mois est ouvert.
-            : <span className="wchip" style={{ background: C.lineSoft, color: C.amber }} data-anker="lohn-abschluss-zustand-offen" data-id={monat}>
+            : <span className="wchip" style={{ background: "var(--flaeche-tief)", color: "var(--st-warn)" }} data-anker="lohn-abschluss-zustand-offen" data-id={monat}>
               {pruefung ? `${pruefung.offenGesamt} ${tt("offen")}` : tt("offen")}</span>}
       </div>
       <div className="sec-b">

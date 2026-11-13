@@ -37,7 +37,7 @@ import {
 import { useBestaetigung, alleSchichtenVon, offeneVon } from "../../bestaetigung/index.js";
 // R33 : l'écriture de la vue suit la matrice (`schreiben.notation`) — le
 // Teamleiter garde la VUE, il a perdu l'écriture le 24.10 (roles.js).
-import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js";
+import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { NOTATION_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 /** La clef d'idempotence d'un envoi de point objectif — une par (homme,
  *  motif), frappee au premier clic. Au MODULE : le corps d'un composant ne
@@ -798,10 +798,10 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
           {/* 05.09.2026 — l'état vide a une FORME (langue de design premium,
               §7). Le mot ne bouge pas : la surface, elle, dit « rien ici ». */}
           {!offen.length && !form &&
-            <div className="empty">
+            <LeerOderFehlerSchalter quelle={NOTATION_KEY}><div className="empty">
               <span className="empty-ic" aria-hidden="true">📝</span>
               {tt("Keine offenen Stellungnahmen.")}
-            </div>}
+            </div></LeerOderFehlerSchalter>}
           <div className="kf-liste ganz st-liste">
             {offen.map((s) => (
               <div key={s.id} className="kf-item rot" data-notation-key={s.id}>
@@ -900,10 +900,10 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
         <div className="sec-b">
           <div className="hint">{tt("Nur für Disposition & Leitung sichtbar — nie für den Mitarbeiter (§3.4 DSGVO). Objektive Note = Bestätigungs-Quote + LN-Termintreue + Tankbelege + Dokumente.")}</div>
           {!noten.length &&
-            <div className="empty">
+            <LeerOderFehlerSchalter quelle={NOTATION_KEY}><div className="empty">
               <span className="empty-ic" aria-hidden="true">★</span>
               {tt("Noch keine Bewertungen.")}
-            </div>}
+            </div></LeerOderFehlerSchalter>}
           <div className="kf-liste ganz st-liste">
             {noten.map(({ m, n, quote, gesamt, beantwortet, objektivLive }) => {
               // n°200 : la vue posait un SECOND filtre `d < 0` par-dessus celui

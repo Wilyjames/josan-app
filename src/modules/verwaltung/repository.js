@@ -25,7 +25,7 @@ import { torWache } from "../../lib/torwache.js"; import { ablaufBestandLesen, a
 import { queryClient } from "../../data/queryClient.js";
 // 28.09.2026 (F3) : le levier de lecture d'équipe, celui que System-Health pose.
 import { backendFuer } from "../../data/backendFlag.js";   import { d5EinSchreiber, d5SchreibZeile } from "../../lib/umzug/d5Zeilen.js";   // K1-UMZUG-D5 : dokument_typen hat EINE Hand (Spiegel/Tür), sobald schreib_zeile.verwaltung an ist — même ligne (fichier cité par numéro)
-import { herkunftFelder } from "../../lib/herkunft.js"; import { medizinVerdeckt } from "./medizinUrteil.js"; import { urlaubSaisieFestAn, anspruchStempel } from "./urlaubSaisieFest.js";   // DROITS-FUITES B2 tour 2
+import { herkunftFelder } from "../../lib/herkunft.js"; import { pruefungNachAenderungAn } from "./pruefungNachAenderung.js"; import { medizinVerdeckt } from "./medizinUrteil.js"; import { urlaubSaisieFestAn, anspruchStempel } from "./urlaubSaisieFest.js";   // DROITS-FUITES B2 tour 2
 import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js"; import { befaehigungsFelder } from "../../lib/befaehigungen.js";
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js";
@@ -844,7 +844,7 @@ const kv = {
       ? { ...ohneSensibles(alt), ...felder, ...(pruefungOeffentlich ? { pruefung: pruefungOeffentlich } : {}) }
       : { id: dok.id || (clientRequestId ? `dok-${clientRequestId}` : uid()), ...felder,   /* PR-verw-c-07 : un rejeu après collision réécrit la MÊME entrée d'Akte */ ...(pruefungOeffentlich ? { pruefung: pruefungOeffentlich } : {}),
           clientRequestId, deletedAt: null, createdAt: new Date().toISOString() };
-    if (pruefungVerfaellt) delete neu.pruefung;
+    if (pruefungVerfaellt) delete neu.pruefung;   if (pruefungNachAenderungAn()) { if (pruefungVerfaellt) neu.pruefungOffenSeit = new Date().toISOString(); else if (neu.pruefung) delete neu.pruefungOffenSeit; }   // p046 ① (12.11.2026, interrupteur AUS) : la pièce changée ne retombe pas dans le Bestandsschutz (logic.js dokumentPruefung)
     await sSet(PERSONALAKTE_KEY, { ...A, dokumente: { ...A.dokumente,
       [neu.id]: { ...(A.dokumente[neu.id] || {}), ...sensibel,
         ...(pruefung ? { pruefungNotiz: pruefung.notiz } : {}),

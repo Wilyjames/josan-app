@@ -22,30 +22,30 @@ import { normName } from "../logic.js";
 import MaterialFotoAnhang from "./MaterialFotoAnhang.jsx"; import DatumFeld from "../../../components/DatumFeld.jsx";   // Paquet GO 34 ③ : plus d'input de date nu (agenten-datumfeld ③)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { verlustNachtraeglichAn, verlustBaustellen, verlustLage, verlustEmpfaengerVorschlag, verlustNachtraeglichFehler,
-  verlustText, VERLUST_TEXTE } from "../verlustNachtraeglich.js";
+  verlustText, VERLUST_TEXTE, verlustMaAn, offeneVerlustMaMeldungen, VERLUST_MA_TEXTE } from "../verlustNachtraeglich.js";
 
 const neueId = () => (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : "vl-" + Date.now().toString(36);
 
 /** Le bouton seul : rend null si l'interrupteur est éteint ou si le profil n'écrit pas le matériel. */
-export default function VerlustMelden({ weeks = [], toast, an, akteur, schreibRechte }) {
+export default function VerlustMelden({ weeks = [], toast, an, maAn, akteur, schreibRechte }) {
   const ak = akteur || verlaufAkteur() || {};
   const darf = darfSchreiben("material", clean(ak.drole), schreibRechte || schreibRechteAktuell());
   const [offen, setOffen] = useState(false);
   if (!verlustNachtraeglichAn({ an }) || !darf) return null;
   return (<>
     <button type="button" className="btn-ghost sm" data-anker="material-verlust-melden" onClick={() => setOffen(true)}>⚠ {tt(VERLUST_TEXTE.knopf)}</button>
-    {offen && <VerlustBlatt weeks={weeks} toast={toast} akteur={ak} onClose={() => setOffen(false)} />}
+    {offen && <VerlustBlatt weeks={weeks} toast={toast} akteur={ak} onClose={() => setOffen(false)} />}{verlustMaAn({ an: maAn }) && <VerlustMaBuero weeks={weeks} toast={toast} akteur={ak} />}
   </>);
 }
 
-export function VerlustBlatt({ weeks = [], toast, akteur, onClose, daten: datenVorgabe = null }) {
+export function VerlustBlatt({ weeks = [], toast, akteur, onClose, daten: datenVorgabe = null, vorgabe = null, onGebucht = null }) {
   const q = useQuery({ queryKey: ["material", "inventar"], queryFn: () => materialRepository.uebersicht(), enabled: !datenVorgabe });
   const d = datenVorgabe || q.data || {};
   const inventar = d.inventar || [], bewegungen = d.bewegungen || [], verluste = d.verlusteNachtraeglich || [];
   const heute = berlinTag(new Date());
-  const [bs, setBs] = useState(""), [artikelId, setArtikelId] = useState(""), [menge, setMenge] = useState("1");
-  const [feststellung, setFeststellung] = useState(heute), [vermutet, setVermutet] = useState("");
-  const [grund, setGrund] = useState(""), [empf, setEmpf] = useState(null), [foto, setFoto] = useState(null);
+  const vg = vorgabe || {}; const [bs, setBs] = useState(clean(vg.baustelle)), [artikelId, setArtikelId] = useState(clean(vg.artikelId)), [menge, setMenge] = useState(vg.menge != null ? String(vg.menge) : "1");   /* volet MA : la déclaration du MA pré-remplit la feuille, le bureau la relit */
+  const [feststellung, setFeststellung] = useState(clean(vg.feststellungsDatum) || heute), [vermutet, setVermutet] = useState("");
+  const [grund, setGrund] = useState(clean(vg.grund)), [empf, setEmpf] = useState(null), [foto, setFoto] = useState(null);
   const [fehler, setFehler] = useState(""), [busy, setBusy] = useState(false), [erfolg, setErfolg] = useState("");
   const baustellen = useMemo(() => verlustBaustellen({ bewegungen, weeks, verluste }), [bewegungen, weeks, verluste]);
   const artikel = inventar.find((a) => a.id === artikelId) || null;
@@ -68,7 +68,7 @@ export function VerlustBlatt({ weeks = [], toast, akteur, onClose, daten: datenV
         rolle: akteur.drole, feststellungsDatum: feststellung || heute, vermutetesDatum: vermutet || null,
         empfaenger: clean(empfName) || null,
         empfaengerId: vorschlag && normName(empfName) === normName(vorschlag.name) ? vorschlag.id : null,
-        fotoId, fotoName: foto ? foto.name : null });
+        fotoId, fotoName: foto ? foto.name : null, meldungId: vg.id || null }); if (onGebucht) await onGebucht(r);   // MA-04 : la clef de la reprise
       queryClient.invalidateQueries({ queryKey: ["material"] });
       const wort = (r.weg === "ausgabe" ? "✓ " + tt("Verlust gebucht — Bestand abgeschrieben") : "✓ " + tt("Verlust nachträglich gebucht — Bestand abgeschrieben"))
         + (ohneNetz ? " · " + tt("Foto ohne Netz nicht hochgeladen") : "");
@@ -116,4 +116,42 @@ export function VerlustBlatt({ weeks = [], toast, akteur, onClose, daten: datenV
         </div>
       </div>
     </div>);
+}
+
+/** VOLET MA — la liste du bureau : les déclarations des MA encore ouvertes. « Übernehmen » ouvre la feuille
+ *  H-MAT pré-remplie (le Bestand ne baisse qu'à ce moment) ; « Ablehnen » exige un motif. */
+export function VerlustMaBuero({ weeks = [], toast, akteur, daten: datenVorgabe = null }) {
+  const q = useQuery({ queryKey: ["material", "inventar"], queryFn: () => materialRepository.uebersicht(), enabled: !datenVorgabe });
+  const d = datenVorgabe || q.data || {};
+  const offene = offeneVerlustMaMeldungen(d.verlustMeldungenMa || [], d.verlustMeldungenMaEntscheid || []);
+  const [liste, setListe] = useState(false), [blatt, setBlatt] = useState(null);
+  if (!offene.length && !blatt) return null;
+  const opt = { wer: akteur.name || "", rolle: akteur.drole };
+  const ablehnen = async (m) => {
+    const a = await frage({ titel: tt("Verlustmeldung ablehnen"), text: `${m.artikel} · ${m.baustelle} · ${m.menge} · ${m.gemeldetVon}`, gefahr: false,
+      eingabe: { label: tt(VERLUST_MA_TEXTE.ablehnGrund), pflicht: true }, okLabel: tt("Ablehnen") });
+    if (!a || !a.ok || !clean(a.text)) return;
+    try { await materialRepository.verlustMaEntscheiden(m.id, { ...opt, entscheid: "abgelehnt", grund: a.text });
+      queryClient.invalidateQueries({ queryKey: ["material"] }); toast && toast("✓ " + tt("Verlustmeldung abgelehnt")); }
+    catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+  const uebernommen = async (m, r) => {
+    await materialRepository.verlustMaEntscheiden(m.id, { ...opt, entscheid: "uebernommen", verlustId: r && r.eintrag && r.eintrag.id });
+  };
+  return (<>
+    <button type="button" className="btn-ghost sm" data-anker="material-verlust-ma-liste-knopf" onClick={() => setListe(true)}>⚠ {tt(VERLUST_MA_TEXTE.buero)} ({offene.length})</button>
+    {liste && !blatt && <div className="modal-bg" role="dialog" aria-modal="true" onClick={() => setListe(false)}>
+      <div className="modal mat-aktion-sheet" data-anker="material-verlust-ma-liste" onClick={(e) => e.stopPropagation()}>
+        <div className="modal-h"><b>⚠ {tt(VERLUST_MA_TEXTE.buero)}</b><button className="m-x" aria-label="Schließen" onClick={() => setListe(false)}>{tt("×")}</button></div>
+        <div className="modal-b">
+          {offene.map((m) => <div key={m.id} className="drow" data-anker="material-verlust-ma-meldung">
+            <div><b>{m.artikel}</b> · {m.baustelle} · {m.menge} — {m.gemeldetVon} · {berlinTag(new Date(m.gemeldetAm || Date.now()))}<div className="hint">{m.grund}</div></div>
+            <button type="button" className="btn-prim sm" data-anker="material-verlust-ma-uebernehmen" onClick={() => setBlatt(m)}>{tt("Übernehmen")}</button>
+            <button type="button" className="btn-ghost sm" data-anker="material-verlust-ma-ablehnen" onClick={() => ablehnen(m)}>{tt("Ablehnen")}</button></div>)}
+        </div>
+      </div>
+    </div>}
+    {blatt && <VerlustBlatt weeks={weeks} toast={toast} akteur={akteur} daten={datenVorgabe} vorgabe={blatt}
+      onGebucht={(r) => uebernommen(blatt, r)} onClose={() => { setBlatt(null); setListe(false); }} />}
+  </>);
 }

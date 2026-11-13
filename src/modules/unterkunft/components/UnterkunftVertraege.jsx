@@ -25,7 +25,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 // gestes NEUFS de cet écran touchent des euros : ils s'effacent quand
 // `SCHREIB_BEREICHE.unterkunft` dit non. La lecture, elle, ne change pas.
 import { darfSchreiben } from "../../../lib/roles.js";
-import { vertraegeAusHausdaten, vertragZurFiche } from "../anlegenMitVertrag.js";
+import { vertraegeAusHausdaten, vertragZurFiche } from "../anlegenMitVertrag.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { UNTERKUNFT_VERTRAG_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
 const FORM_LEER = { unterkunftId: "", partner: "", von: "", bis: "", betrag: "",
   nebenkosten: "", kaution: "", zyklus: "monatlich", kuendigungsfristTage: "" };
@@ -388,9 +388,9 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
               </div>);
           })}
           {/* 05.09.2026, langue de design §7 : l'etat vide a une forme. */}
-          {!vertraege.length && <div className="empty uk-empty">
+          {!vertraege.length && <LeerOderFehlerSchalter quelle={UNTERKUNFT_VERTRAG_KEY}><div className="empty uk-empty">
             <span className="empty-ic" aria-hidden="true">📄</span>
-            {tt("Noch kein Vertrag hinterlegt.")}</div>}
+            {tt("Noch kein Vertrag hinterlegt.")}</div></LeerOderFehlerSchalter>}
 
           {/* ---- Neuer Vertrag ---- */}
           {darfIchSchreiben && <div className="uk-karte no-print" style={{ marginTop: 14 }}>

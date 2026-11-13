@@ -59,3 +59,18 @@ update public.app_config set value = value - 'bestaetigung.stellvertretend_nur_a
 select public.bestaetigung_stellvertretend_nur_app_an();   -- attendu : false
 ```
 Immédiat, sans deploy. ROLLBACK complet : voir l'en-tête de la migration.
+
+## Ergänzung 12.11.2026 — derselbe Schalter schließt auch `state:conf2` (M1.ba-02, Migration `20261112418430`)
+
+AD-5 nannte den offenen Weg selbst: In `app_state` `state:conf2` (offen für `plan.write`) konnte ein Konto ohne `schreiben.bestaetigung` weiter „stellvertretend“ eintragen; der Spiegel (SECURITY DEFINER) schrieb es in die Tabellen.
+Mit `"ein"` prüft die neue Wache `conf2_stellvertretend_ad5_garde()` (`trg_15z_conf2_ad5_stellvertretend`) für ein Client-Konto ohne `schreiben.bestaetigung`:
+
+| Geste in `state:conf2` | EIN |
+|---|---|
+| neue stellvertretende Bestätigung (`stellvertretend` wahr oder `erfasst_von` gesetzt) | abgelehnt (42501) |
+| bestehende stellvertretende Bestätigung, gleicher Inhalt, `ts` geht zurück | abgelehnt |
+| bestehende stellvertretende Bestätigung, Inhalt geändert (st, erfasst_von, stellvertretend entfernt) | abgelehnt |
+| Kopie einer bestehenden stellvertretenden Bestätigung auf eine weitere Schicht (die Quelle behält sie) — R2 | abgelehnt |
+| Umnummerierung (gleicher Inhalt VERSCHOBEN unter eine andere Schicht, die Quelle verliert ihn), Zeile gelöscht, `ts` vor, normale Einträge | erlaubt |
+
+Mit `schreiben.bestaetigung` ist alles erlaubt. AUS: Die Wache liest nichts, alles wie heute. Bank: `src/__tests__/conf2-1112/conf2-stellvertretend-ad5-pglite.test.js` (ohne Migration rot, mit grün). Rückweg: `drop trigger if exists trg_15z_conf2_ad5_stellvertretend on public.app_state; drop function if exists public.conf2_stellvertretend_ad5_garde(); select public.dokumente_probe_wachen_angleichen();`

@@ -93,6 +93,15 @@
    "migration": "20261111424300_m2_droits_einfuegen_nur_lesbar.sql"
   },
   {
+   "quelle": "c15",
+   "cle": "e23",
+   "prod": false,
+   "staging": false,
+   "valeur_ein": true,
+   "fiche": "docs/schalter/bestaetigung-umbenennen-warueck-verwaltung.md",
+   "migration": "20261112418520_ba09_umbenennen_warueck_verwaltung.sql"
+  },
+  {
    "quelle": "schreib_zeile",
    "cle": "akten",
    "prod": null,
@@ -450,6 +459,15 @@
    "staging": null,
    "fiche": "docs/schalter/lot-l-sicherheit.md",
    "migration": "20261111111600_lot_l_inaktives_konto_ohne_identitaet.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "komm:antraege_ansicht",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "eigene",
+   "fiche": "docs/schalter/komm-antraege-ansicht.md",
+   "migration": "20261112431180_antraege_eigene_ohne_ansicht.sql"
   },
   {
    "quelle": "read_from",
@@ -815,6 +833,15 @@
    "migration": "20261111111930_lot_l_verlauf_richtigstellung_nur_wer_alles_liest.sql"
   },
   {
+   "quelle": "read_from",
+   "cle": "verwaltung:pruefung_nach_aenderung",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/verwaltung-pruefung-nach-aenderung.md",
+   "migration": "20261112431140_p046_pruefung_nach_aenderung_serveur.sql"
+  },
+  {
    "quelle": "ma_schalter",
    "cle": "feld_scharf",
    "prod": true,
@@ -869,6 +896,222 @@
    "staging": true,
    "fiche": null,
    "migration": null
+  },
+  {
+   "quelle": "read_from",
+   "cle": "smart.bilanz_lesen_recht",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/smart-bilanz-lesen-recht.md",
+   "migration": "20261111429930_smart_bilanz_lesen_recht.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "smart.auftragsbuch_server",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/smart-auftragsbuch-server.md",
+   "migration": "20261112420100_smart_konto_ablage.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "smart.radar_lage",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/smart-radar-lage.md",
+   "migration": "20261112420200_audit_probe_ablage.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "smart.staffelstab_lage",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/smart-staffelstab-lage.md",
+   "migration": "20261112420300_smart_relais.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "smart.dauerauftrag_server",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/smart-dauerauftrag-server.md",
+   "migration": "20261112420400_smart_dauerauftrag_server.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "josan.lernen",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/josan-lernen.md",
+   "migration": "20261112420500_josan_rueckmeldung.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "kraftstoff:wochen_archiv",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/kraftstoff-wochen-archiv.md",
+   "migration": "20261112431150_m2_kraftstoff_wochenarchiv.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "lohn.abzug_vorschuss_monat",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/lohn-abzug-vorschuss-monat.md",
+   "migration": "20261111429940_vorschuss_abzug_monat_garde.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "antraege.sonstige_tabelle_garde",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/antraege-sonstige-tabelle-garde.md",
+   "migration": "20261111429941_sonstige_antraege_tabelle_garde.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "kv.still_ergaenzt_sagen",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/kv-still-ergaenzt-sagen.md",
+   "migration": "20261111429960_still_ergaenzt_sagen.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "kraftstoff:alarm_server",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": null,
+   "migration": "20261112402140_t40_ks_schaetzung_glocke_server.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "ln:signatur_konto",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": null,
+   "migration": "20261112402150_t41_ln_signatur_konto.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "statistik:regeln_lesen",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/statistik-regeln-lesen.md",
+   "migration": "20261112402190_t26_wirtschaftsregeln_lesen_statistik.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "chantier:foto_eigen",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/chantier-foto-eigen.md",
+   "migration": "20261112418540_s_chantier_foto_eigen_schalter.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "chantier:ln_anfrage_empfaenger",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/chantier-ln-anfrage-empfaenger.md",
+   "migration": "20261112418560_s_chantier_ln_anfrage_empfaenger_schalter.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "chantier:ln_gf_pruefen",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/chantier-ln-gf-pruefen.md",
+   "migration": "20261112418610_s_chantier_ln_gf_pruefen_schalter.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "planung:monat_zu_server",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/planung-monat-zu-server.md",
+   "migration": "20261112431130_m2_t14_plan_monat_zu_server.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "glocke:kraftstoff_geld_buero",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/glocke-kraftstoff-geld-buero.md",
+   "migration": "20261112431240_m2_glocke_kraftstoff_geld_buero.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "kraftstoff:motiv_pflicht",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/kraftstoff-motiv-pflicht.md",
+   "migration": "20261112431330_m2_kraftstoff_motiv_pflicht.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "komm:zuruecknehmen",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/komm-zuruecknehmen.md",
+   "migration": "20261112418500_komm_zuruecknehmen_nur_autor.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fuhrpark:protokoll_datum",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fuhrpark-protokoll-datum.md",
+   "migration": "20261112418510_t08_fuhrpark_protokoll_datum.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "dokumente:ketten_filter_vorher",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/dokumente-ketten-filter-vorher.md",
+   "migration": "20261112431340_m2_dokumente_ketten_filter_vorher.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "dokumente:archiv_ohne_warten",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/dokumente-archiv-ohne-warten.md",
+   "migration": "20261112431220_m2_dokument_version_archivieren_ohne_warten.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "verlauf:lohn_verdeckt",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/verlauf-lohn-verdeckt.md",
+   "migration": "20261112431350_m2_verlauf_lohn_verdeckt.sql"
   }
  ]
 }

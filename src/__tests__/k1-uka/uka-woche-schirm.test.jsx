@@ -11,6 +11,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import UnterkunftWoche from "../../modules/unterkunft/components/UnterkunftWoche.jsx";
 import { kwVon, kwVerschieben, kwSchluessel } from "../../modules/gemeinsam/modulNavigation.js";
+import { quelle } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const HEUTE = kwVon(new Date());
 const tag = (k, plus) => { const d = new Date(Date.UTC(k.jahr, 0, 4)); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7) + (k.kw - 1) * 7 + plus); return d.toISOString().slice(0, 10); };
@@ -55,7 +56,7 @@ describe("K1 · Unterkunft › Woche (Schirm)", () => {
     expect(src).toMatch(/data-anker="unterkunft\.seg-woche"/);
     expect(src).toMatch(/data-anker="unterkunft\.seg-adressen"/);
     expect(src).toMatch(/<BaustellenAdressenPanel[^>]*mutiereStammdaten=\{mutiereStammdaten\}/);
-    const app = fs.readFileSync(path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8");
+    const app = quelle();
     expect(app).toMatch(/<UnterkunftBereich[^]*?stammdaten=\{data\.stammdaten\} mutiereStammdaten=\{props\.mutiereStammdaten\}/);
     expect(app).toMatch(/<Sec n="📍" t="BAUSTELLEN-ADRESSEN" sprung="adressen"[^>]*><BaustellenAdressenPanel /);
   });
