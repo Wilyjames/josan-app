@@ -261,7 +261,7 @@ function notifyOhneRechtBetroffen(an: string, ichId: string, prio: string): bool
 //     Préfixe propre : il ne recoupe ni `auto-taeglich:` (T44), ni `kv:`, ni
 //     aucune clé posée par l'app ; un avis qui porte un `id` n'est pas touché.
 //  ② UN ENVOI À N DESTINATAIRES FAISAIT N APPELS. Un seul appel désormais :
-//     notification_upsert_gruppe (20261112402170), qui joue
+//     notification_upsert_gruppe (20261113432310, ex-402170), qui joue
 //     notification_upsert(_geplant) ligne à ligne, chaque ligne dans son
 //     propre sous-bloc (un refus ne fait pas tomber les autres, il est
 //     compté). Migration absente ou refus global : les vagues d'avant.

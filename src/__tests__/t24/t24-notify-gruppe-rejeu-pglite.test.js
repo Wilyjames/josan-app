@@ -1,11 +1,13 @@
 // ============================================================
-//  T24 · 12.11.2026 — notification_upsert_gruppe (migration 20261112402170).
+//  T24 · 12.11.2026 — notification_upsert_gruppe (migration 20261113432310, ex-20261112402170 jamais posée).
 //  ① un appel, N destinataires, N lignes ;
 //  ② rejeu avec la clé déterministe, APRÈS lecture : 0 doublon, l'avis reste lu ;
 //     sans clé (comportement d'avant) : le même rejeu double la ligne ;
 //  ③ un destinataire refusé est COMPTÉ, les autres sont écrits ;
 //  ④ sichtbar_ab passe par notification_upsert_geplant ;
-//  ⑤ service_role seul.
+//  ⑤ service_role seul ;
+//  ⑥ (37, condition d'A.mig …19iz) APPEL RÉEL : anon et authenticated → 42501 ; service_role écrit
+//     (search_path vide : le corps n'appelle que des noms qualifiés, sinon l'appel échouerait ici).
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -81,5 +83,21 @@ describe("T24 · notification_upsert_gruppe", () => {
       has_function_privilege('anon',
       'public.notification_upsert_gruppe(uuid[], text[], text, public.notification_prioritaet, text, text, jsonb, uuid, timestamptz)', 'execute') b`);
     expect(r).toEqual({ a: false, b: false });
+  });
+
+  it("⑥ appel réel : anon et authenticated → 42501 ; service_role écrit (search_path vide tenu)", async () => {
+    const unter = async (rolle, schluessel) => {
+      await db.exec("begin");
+      try {
+        await db.exec(`set local role ${rolle}`);
+        await db.query(`select public.notification_upsert_gruppe($1::uuid[], $2::text[], 'nachricht', 'info', 'Rolle', 'x', null, null, null) r`, [[U[0]], [schluessel]]);
+        const n = Number((await db.query(`select count(*) c from public.notifications where quelle_id = $1`, [schluessel])).rows[0].c);
+        return "ok:" + n;
+      } catch (e) { return e.code || String(e.message || e); }
+      finally { await db.exec("rollback"); await db.exec("reset role"); }
+    };
+    expect(await unter("anon", "t24:anon")).toBe("42501");
+    expect(await unter("authenticated", "t24:auth")).toBe("42501");
+    expect(await unter("service_role", "t24:dienst")).toBe("ok:1");
   });
 });
