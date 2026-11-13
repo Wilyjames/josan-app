@@ -48,9 +48,9 @@
 //  le journal, avant la cloche : c'est ce que S25 et S36 exigent d'elle. Ce
 //  qu'elle perd, c'est le dernier mot.
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js"; import { offenerVorschussGleicherTag } from "./vorschussTag.js";   // AUDIT2-1113 A2-ma-03 (ligne 51 : la l.54 est prêtée au T06 du 37)
 import { torWache } from "../../lib/torwache.js"; import { logEreignis } from "../../lib/verlauf.js"; import { namensSchluessel } from "../../lib/format.js";   // audit ba-16 MA-05
-import { abwesenheitUeberschneidung, abwesenheitDatumFehler, abwesenheitUnentschieden } from "./logic.js"; import { offenerVorschussGleicherTag } from "./vorschussTag.js";   // AUDIT2-1113 A2-ma-03
+import { abwesenheitUeberschneidung, abwesenheitDatumFehler, abwesenheitUnentschieden } from "./logic.js";
 import { ueberschneidungVerdikt } from "../antraege/logic.js";
 /** AUDIT FONCTIONS 09.11 ② : la demande n'existe plus sur l'état frais — le geste ne passe pas, et il le DIT. */
 export const ANTRAG_FEHLT_MELDUNG = "Antrag nicht mehr vorhanden — er wurde inzwischen geändert oder entfernt. Nichts wurde entschieden ; bitte die Liste neu laden."; export const ANTRAG_UEBERHOLT_MELDUNG = "Dieser Antrag wurde inzwischen auf einem anderen Gerät entschieden — nichts wurde geändert ; bitte die Liste neu laden.";   // P025-F7
