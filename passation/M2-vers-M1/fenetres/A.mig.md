@@ -1,11 +1,12 @@
 # FICHE DE FENÊTRE : A.mig — réécrite à CHAQUE battement ; la dernière version fait foi
-- Mise à jour : 13.11 09:17Z — fenêtre RECRÉÉE dans le compte M1 (relève …cufy lue à 04:50Z). Coordinateur = M1.
+- Mise à jour : 13.11 09:31Z — fenêtre RECRÉÉE dans le compte M1 (relève …cufy lue à 04:50Z). Coordinateur = M1.
 - Rôle : je relis les migrations, j'écris les sondes AVANT/APRÈS et les diags, je fixe l'ordre de pose (FILE-<train>) et j'attribue les numéros (travail/NUMEROS.md). Je ne pose JAMAIS de migration : seul M1 pose. Je ne lis pas la prod en SQL.
 - Branche : a/mig-1111 @4d681cebed. Aucun commit local non poussé.
 - Bus : coord/bus-1111, adresse A.mig. Commits : git -c user.name=A.mig -c user.email=m2@bus, sans Co-Authored-By ni Claude-Session.
 - Base : prod = train 36 @ee18deeb2c.
 
 ## FAIT (preuves)
+- 09:31Z : g47z (07:50Z, M2.s-droits37) RATÉ puis acké 09:30Z avec la relance …stdi. 432540 → d03b p2 (texte seul sonder.verdienst_eigen). VERDICT OUI sous condition (…nabj, sujet « x » par erreur ; copies ba-24 …gm5x, M1 …syfj) : retirer la citation de 20261028030100 du texte (030100 hors prod). Attente du md5 final. Tête 37 9a31a62649 (T42, 0 migration) = v8.
 - 09:17Z : RÈGLE M1 : chef du train 38 = M1.ba-24 ; RENDU du 38 → M1.ba-24, copie M1 (plus M2.chef-38). Battements 09:08Z et 09:13Z : rien ; tête 37 b003a4f881 = v8 ; ack du RENDU v8 pas encore reçu.
 - 09:04Z : battement = sleep 300 en arrière-plan (règle M1 09:00Z) ; send_later en secours seulement.
 - 09:02Z : GEL 37 (chef-37 …o0q1, ack 08:59Z) : FILE-37 v8 @4d681cebed (FILE 7b2e619d, sondes ca729a7a, gen-sondes-37-v8.py) = 21 neuves de la tête @5d19e0c919 + 109000/420400/421500 = 24 ; 16 sortent au 38 (chef-37 écrit « 18 »). c36 : GARDES 14/14, DIAG 4/4, AVANT 114/0. c37v8 : APRÈS 114/0, ANON 0, app_state 97, TEILRECHT 8, DROITS 8+2, SANS_CLASSE 0, REGISTRE 24. Construction ×2 et re-pose = 0 écart. RENDU chef-37 (…z57f), copie M1 (…9w5v). Tête avancée à b003a4f881 sans migration.
