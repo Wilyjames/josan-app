@@ -39,7 +39,7 @@ const DUNKEL = process.argv.includes("--dunkel");
 const NUR_LAGE = process.argv.includes("--nur-lage");
 const BT = (BREITE || DUNKEL) ? `${BREITE || 390}-${DUNKEL ? "dunkel" : "hell"}` : "390";   // 10:36Z : vorwarnen EIN, smart.morgen_abend AUS
 const EIN = process.argv.includes("--ein") || OHNE_LERNEN || OHNE_MORGEN || LERNEN;
-const LAUF = LOT2 ? (EIN ? "lot2-ein" : "lot2-aus") : LERNEN ? "lernen" : OHNE_LERNEN ? "ohne-lernen" : OHNE_MORGEN ? "ohne-morgen" : EIN ? "ein" : "aus";
+const LAUF = LOT2 ? (EIN ? "lot2-ein" : "lot2-aus") : LERNEN ? "lernen" : OHNE_LERNEN ? "ohne-lernen" : OHNE_MORGEN ? "ohne-morgen" : process.argv.includes("--prod-stand") ? "prod" : EIN ? "ein" : "aus";
 const FAKE = "https://bank.supabase.co";
 const HOST = "bank.staging.localhost";
 const DIST = path.resolve(arg("dist", path.join(process.env.BANK_TMP || "/tmp", "vorwarnung-dist")));
@@ -102,7 +102,11 @@ export const SCHLUESSEL = { "josan.vorwarnen": "ein",
   "smart.zwilling_woche": "an", "smart.staffelstab_lage": "ein", "smart.dauerauftrag_server": "ein", "smart.radar_lage": "ein",
   "josan.ma_heute": "ein", "josan.deutsch_zuerst": "ein", "josan.woher": "ein", "josan.zustaendig": "ein", "josan.handeln": "ein",
   "josan.lernen": "ein", "josan.arbzg_tor": "ein" };
-const GESETZT = OHNE_MORGEN ? Object.fromEntries(Object.entries(SCHLUESSEL).filter(([k]) => k !== "smart.morgen_abend")) : SCHLUESSEL;
+// --prod-stand (nav37 …8pr0) : l'état EXACT de la prod au 13.11 17:10Z — les 17 clés, mais josan.vorwarnen et josan.arbzg_tor = "aus"
+// (vorwarnen jamais rallumée depuis le matin ; arbzg_tor éteinte par M4 à 13:50Z).
+const PROD_STAND = process.argv.includes("--prod-stand");
+const GESETZT = OHNE_MORGEN ? Object.fromEntries(Object.entries(SCHLUESSEL).filter(([k]) => k !== "smart.morgen_abend"))
+  : PROD_STAND ? { ...SCHLUESSEL, "josan.vorwarnen": "aus", "josan.arbzg_tor": "aus" } : SCHLUESSEL;
 if (EIN) await db.query(`update public.app_config set value = value || $1::jsonb where key = 'read_from'`, [JSON.stringify(GESETZT)]);
 let lernenFunktionen = null;
 if (OHNE_LERNEN) {
