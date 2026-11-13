@@ -1075,7 +1075,7 @@ const minOk=(s)=>!REVUE_LIB||+((/^\d{1,2}[:.](\d{2})/.exec(clean(s))||[])[1]||0)
 
 export function netMinutes(von,bis,datum,pauseQuelle){const a=parseHM(von),b=parseHM(bis);   // LN-OPTIMIERUNG ③ : `pauseQuelle` — die Pause des Plans (Minuten oder Uhrzeit-Zelle « … P45 »)
   if(!echteUhrzeit(a)||!echteUhrzeit(b)||!minOk(von)||!minOk(bis))return 0;
-  let d=b-a;if(d===0)return 0;if(d<0)d+=1440;const s=datum?minutenSeitBasis(datum,0,a):null,e=datum?minutenSeitBasis(datum,b<=a?1:0,b):null;if(s!=null&&e!=null&&e>s)d=e-s;
+  let d=b-a;if(d===0||(d===1440&&lohnSchalterAn(NETMIN_24H_NULL)))return 0;if(d<0)d+=1440;const s=datum?minutenSeitBasis(datum,0,a):null,e=datum?minutenSeitBasis(datum,b<=a?1:0,b):null;if(s!=null&&e!=null&&e>s)d=e-s;
   return Math.max(0,d-pauseFuerSchicht(von,bis,d,datum,pauseQuelle));}
 // AUDIT G10 — `maByName(sd || {}, …)` est écrit à DEUX endroits (l'export
 // DATEV et le calcul du mois) : les auteurs attendaient de cette fonction
@@ -1481,3 +1481,12 @@ function pauseFuerSchicht(von,bis,brutto,datum,quelle){
   if(PAUSE_AUS_SCHICHTMODELL&&datum!=null&&datum!==""){const t=lnTag(datum);
     if(t&&t>=pauseSchichtmodellAb()){const p=schichtmodellPauseMin(von,bis,{quelle,tafel:SCHICHT_PAUSEN_SD||null});if(p!=null&&p>=0&&p<brutto)return p;}}
   return pauseMinFor(brutto,datum);}
+
+// audit-1111 L02 (MAJEURE, montant) — « 00:00–24:00 » se payait 1380 min : la règle « aucune Schicht de 24 h n'est
+// légale, une telle saisie vaut zéro » (07:00–07:00 = 0) ne voyait pas 24:00. RÈGLE DE PAIE → interrupteur
+// `lohn:netminutes_24h_null` (read_from d'app_config), AUS par défaut = paie d'avant (docs/schalter/lohn-netminutes-24h-null.md).
+// Le lecteur est posé par src/data/backendFlag.js (lohn.js ne charge pas la carte lui-même) ; sans lecteur : AUS.
+export const NETMIN_24H_NULL="lohn:netminutes_24h_null";
+var LOHN_SCHALTER=null;
+export function lohnSchalterLeserSetzen(fn){LOHN_SCHALTER=typeof fn==="function"?fn:null;}
+export function lohnSchalterAn(name){try{return !!LOHN_SCHALTER&&LOHN_SCHALTER(name)===true;}catch{return false;}}
