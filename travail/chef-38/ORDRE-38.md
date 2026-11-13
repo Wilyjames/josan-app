@@ -240,3 +240,4 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 - m1/ba-24-jvnamen-38-1113 @979084b845 (base a/train37 @3d15475f77) : 1 ligne CSS dans src/styles/refonte/assistenz.js, bloc josan-vorwarnung. Ni styles.js ni App.jsx.
 - Preuve sous piège v2 : base → design.klassen-existieren ROUGE (seule entrée « JosanVorwarnung.jsx: .jv-namen »), hotfix-1311-vorwarnung-gruppe vert ; tête → 2/2 fichiers, 13/13, tentatives 0.
 - lecteurs-complets 3d15475f77..979084b845 : 1913 (md5 eeee320c, travail/M1.ba-24/lecteurs-jvnamen-979084b845.txt) — NON joués (régime économe) → au montage.
+- 34 · OUI M1 12:08Z pour @979084b845 ; les 1913 lecteurs se jouent AU MONTAGE du 38.
