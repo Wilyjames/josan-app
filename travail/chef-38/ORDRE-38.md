@@ -330,11 +330,11 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 - PASSATION : M1.ba-24 PASSE au compte M4 (JUMELLES-M4, ordre du propriétaire). La jumelle reprend à la fiche passation/M1-SUITE/fenetres/M1.ba-24.md.
 - 15:38Z (jumelle ba-24, compte M4) : a/train37-1113 → @43b68e8528 (revert partiel d'a2-gestes-fix, drehbuch 12-03 ; kette). 51 têtes refaites à blanc contre 43b6 : seuls t03 v2 @71c384c88f et b1 @e41b712a2a gagnent un conflit, WORTLAUT-ABDECKUNG.md (chaîne, réglé au montage par kette). Décisions 15:11Z-15:33Z : t03 banc-spielen 30→29 (a) au gel ; 432210 → 432600 après 432590 ; echtzeitKarte.js retiré de t03 (carte au gel) ; a2-gestes drehbuch (2 gestes 12-03 à id réels) DEMANDÉ à M1.a2-gestes.
 
-## LISTE DE CONTRÔLE DU 38 — ordre M4 « tout maintenant » (…mw44, 15:54Z) — tenue par M1.ba-24 (jumelle, compte M4), 16:05Z
+## LISTE DE CONTRÔLE DU 38 — ordre M4 « tout maintenant » (…mw44, 15:54Z) — tenue par M1.ba-24 (jumelle, compte M4), 15:57Z
 Base des merges à blanc : a/train37-1113 @3bba51ba4b (revert A2-gestes-03 + Gate Sweep 40/40 + kette). a/train38-1113 se crée sur le SHA DE PROD du 37 (pas avant).
 Légende : [x] = prêt à monter (node + nav rendus, 0 rouge neuf) · [~] = en cours / il manque une pièce · [ ] = pas commencé. « chaîne » = conflit sur un fichier régénéré par kette (WORTLAUT, ANKER, LIENS, LIENS-PLAN) → réglé au montage par MA régénération.
 
-| # | lot | porteur | tête (ls-remote 16:00Z) | à blanc sur 3bba | état | manque |
+| # | lot | porteur | tête (ls-remote 15:55Z) | à blanc sur 3bba | état | manque |
 |---|---|---|---|---|---|---|
 | 1 | T03 v2 (432590) | M1.ba-18 | m1/ba-18-t03-v2-1113 @71c384c88f | chaîne | [~] | suite entière 7270 (8 parts, renfort a3-sql + chef-serveur-2) ; nav 515 (nav37) ; jetons kvEigen.js ACCORDÉ (M4 …mw44), backup.js APRÈS gf38 ; banc-spielen 30→29 au gel (décision 15:22Z) |
 | 2 | A2-ma-07 (mtFoto) | M1.a2-ma | m1/a2-ma-07-38-1113 @c17e36b6f5 | propre | [x] | — (node 1319, 2 rouges = 5e92 ; nav 3/3 …miav) |
