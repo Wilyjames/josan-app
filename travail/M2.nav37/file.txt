@@ -50,6 +50,7 @@ g390cavant g390cavant e40a89899d /root/bus/travail/nav37/listes/g390.txt
 g390capres g390capres faf9dfb1ab /root/bus/travail/nav37/listes/g390.txt
 arbzgfaf arbzgfaf faf9dfb1ab /root/bus/travail/nav37/listes/arbzg.txt
 p5e92 p5e92 5e92b454df /root/bus/travail/nav37/listes/rouges-5e92.txt
+a2ma07 a2ma07 c17e36b6f5 /root/bus/travail/nav37/listes/a2ma06.txt
 t06 t06 94e6a0b13a /root/bus/travail/nav37/listes/t06.txt
 t33 t33 e8248a5b8e /root/bus/travail/nav37/listes/t33.txt
 g3 g3 d631e38201 /root/bus/travail/nav37/listes/g3.txt
