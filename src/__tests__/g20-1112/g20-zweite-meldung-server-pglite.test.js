@@ -1,6 +1,6 @@
 // ============================================================
 //  G20 · 12.11.2026 (M1.ba-15) — LA SECONDE MELDUNG DU MITARBEITER COMPLÈTE LE DOSSIER OUVERT, AU SERVEUR
-//  (migration 20261112418630, trg_14_nk_zweite_meldung ; décision du propriétaire, choix A).
+//  (migration 20261113432270, trg_14_nk_zweite_meldung ; décision du propriétaire, choix A).
 //  Le chemin RÉEL du MA : il lit SA part (vide, le dossier d'autrui y est caché) et écrit par
 //  app_state_eigen_schreiben une fiche NEUVE (le client ne voit pas le jumeau : nichtkonformitaeten.js:555).
 //   ① AUS (aucun read_from) : deux dossiers, comme aujourd'hui — banc TÉMOIN ;
@@ -16,7 +16,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { baseAufbauen, setzen, lesen, eigenLesen, U } from "../w4/_ma-schreiben.js";
 
 const K = "state:nichtkonformitaeten";
-const MIG = "20261112418630_g20_nk_zweite_meldung_ergaenzt.sql";
+const MIG = "20261113432270_g20_nk_zweite_meldung_ergaenzt.sql";
 const OHNE = process.env.G20_OHNE_MIGRATION === "1";   // contre-épreuve : la base jouée SANS ce fichier
 let db;
 

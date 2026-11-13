@@ -116,7 +116,7 @@ describe("C · même compteur, sans table de transition", () => {
     // trg_16_d4_datei_fremd (doku-d123 20261107115100), trg_14n_notation_ma_vorschlag (notation-brett
     // 20261107132500), trg_15y_conf_v1 (ps01 20261107180000), trg_15w_app_state_ln_ma_inhalt (ln-l123 20261107192500).
     // Train 37 · G20 · 418630 (13.11.2026, M1.ba-20, merge de a/train36-1112 dans m1/ba-15-g20-1112 ; ACTE DE REGISTRE À VALIDER par A.chef-train) : 94 → 95 = UNION,
-    // aucun côté pris — trg_14_nk_zweite_meldung (20261112418630, BEFORE UPDATE ligne, WHEN claims non vides et rôle ≠ service_role, sans table de transition ;
+    // aucun côté pris — trg_14_nk_zweite_meldung (20261113432270, BEFORE UPDATE ligne, WHEN claims non vides et rôle ≠ service_role, sans table de transition ;
     // n'agit que sur state:nichtkonformitaeten ; interrupteur nk:zweite_meldung AUS ; jumeau probe_* réaligné par dokumente_probe_wachen_angleichen() en fin de migration).
     expect((await neu.query(`select count(*)::int n from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal and tgname = 'trg_14_nk_zweite_meldung'`)).rows[0].n).toBe(1);
     // Train 35 · 12.11.2026 (acte de registre UNIQUE, A.chef-train, après kette.sh) : 85 → 94. Les 85 comptaient déjà, depuis itfails-c2 (82 → 85),
