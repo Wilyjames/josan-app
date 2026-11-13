@@ -368,3 +368,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 13.11 17:30Z M4 : DÉCISION PROPRIÉTAIRE (QCM) : smart.kein_modell RESTE ÉTEINT (l'IA reste appelée).
 - 13.11 17:39Z M4 : HOTFIX P1 propriétaire : bandeau « Quelle fehlt — Dokumente » sur l'app MA (Plan) après le train 37. Mesures M4 en lecture seule : dokumente_ma_koepfe_lesen OK pour un MA, err24 propre. Fenêtre M4.hotfix-quelle-dokumente (session_016ocQJcVS1abfx3fZLXPbip), base 1e9ec7af02.
 - 13.11 17:56Z M4 : INVENTAIRE DE CAMPAGNE (08→13.11) fait : 32 oubliés, 5 faits sans train, 17 lots du 38 encore à monter, ≈40 clés à allumer. ORDRE à ba-24 : réintégrer les oubliés (16 groupes) au 38, ou au 39 avec motif. Erreur M4 corrigée : T18 WAGON va au 38 (seul le Worker est après).
+- 13.11 18:02Z M4 : balayage git : 156 branches orphelines ; 432650 posée en prod mais absente du git prod/38 → OBLIGATOIRE au 38 ; liste à trancher envoyée à ba-24 + A.mig.
