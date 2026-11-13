@@ -8,7 +8,7 @@ Base : a/train37-1113 (WAGONS.md 07:58Z : 40+ montés). GEL 08:45Z. Prod actuell
 | chef-37 | train 37 | a/train37-1113 | EN COURS (40+ montés) | gel, suite entière, Gate Sweep | 08:45Z | 07:46Z |
 | nav37/37b/37c | passes nav | travail/nav37/FILE.md | EN COURS | passes 23, 63… avant 08:40Z | 08:40Z | 07:51Z |
 | a2-modules | modules | @a84ff0137c / @7a34054e35 | MONTÉ | — | — | 07:45Z |
-| a2-plan | FAUTES 01-07 | @f9e7818484 | EN COURS (passe nav 23 attendue) | RENDU avant 08:40Z sinon 38 | 08:40Z | 07:46Z |
+| a2-plan | FAUTES 01-07 | @f9e7818484 | EN COURS | RENDU à chef-37 sans attendre nav 23 (M1 07:54Z) | 08:15Z | 07:46Z |
 | a2-gestes | T18 sauvegardes | m1/t18-sicherung-1113 @cb8000f4a5 | EN COURS (→ 38 déjà décidé M1 07:33Z) | 4 bis 1923 | ? | 07:46Z |
 | a2-gestes | a2-gestes lot | @9300887d15 | MONTÉ | — | — | 07:46Z |
 | s-rouges37 | rouges | @9c6995d749 | MONTÉ | — | — | 07:46Z |
@@ -17,7 +17,7 @@ Base : a/train37-1113 (WAGONS.md 07:58Z : 40+ montés). GEL 08:45Z. Prod actuell
 | s-wagons37b | T40, decor, km | @c73b739f6a (sans T18) | EN COURS | rejeu | avant gel | ? |
 | s-droits37 | SICHT-02, lohn-05 | @6a9f4dd36f | MONTÉ ; droits-03 @18fa264373 = DEMANDE (…y4ie) | OUI M1 + numéro | ? | 07:50Z |
 | s-lib37 | 01c, A2' | @30551c3e8f | MONTÉ | — | — | ? |
-| s-ki37 | smart-ki | @3af1091e43 | EN COURS | suite à finir | avant gel | 06:22Z (silence?) |
+| s-ki37 | smart-ki | @3af1091e43 | EN COURS | RENDU visé avant 08:45Z | 08:45Z | 07:45Z (écrit à M1) |
 | s-lohn04 | lohn-04 etc. | @3dc6c5b86a | EN COURS | suite à finir | avant gel | ? |
 | s-maplan37 | maplan | @d7075a634c | MONTÉ | — | — | ? |
 | s-secu37 | T24 + banc | @28120c988c | MONTÉ ; nav 49 | nav | — | 07:39Z |
@@ -26,8 +26,8 @@ Base : a/train37-1113 (WAGONS.md 07:58Z : 40+ montés). GEL 08:45Z. Prod actuell
 | a2-droits | droits-01 | @9995e282a6 | MONTÉ | — | — | ? |
 | a2-sql | 03-05 | @0bba6453ff | MONTÉ | — | — | ? |
 | a2-ma | ma | @51a14a08dc | EN COURS | 16 nav neufs | avant gel | ? |
-| a2-outils | outils | @7f9ff66278 | EN COURS (3 MAJEUR, 4 rouges) | rendre vert | avant gel | ? |
-| a3-app | T4-02 | — | BLOQUÉ → 38 (…59ok) | — | — | 07:50Z |
+| a2-outils | outils | fix @4a5d554c54 ; premier tour @9e10e2f557 | EN COURS (4 rouges = ee18) | RENDU chef-37 | 08:25-08:40Z | 07:55Z |
+| a3-app | T4-02 | — | → 38 (OUI M1 07:54Z) | — | — | 07:50Z |
 | a3-lib / a3-sql | audit 3 | — | EN COURS | fautes | ? | ? |
 | A.mig | migrations | FILE-37 v5 | EN COURS | relectures | ? | ? |
 | chef-serveur-2 | relecture | — | ? | — | — | ? |
@@ -37,7 +37,7 @@ Base : a/train37-1113 (WAGONS.md 07:58Z : 40+ montés). GEL 08:45Z. Prod actuell
 | ba-17 | T47/W2 FZ férié | @5c62902551 | EN COURS (nav 141/144 = ee18) | RENDU | avant gel | 07:51Z |
 | ba-20 | G20, T48 v2 | @9e1c2b5e86 (monté) / @4231a7dce1 | G20 MONTÉ ; T48 EN COURS | RENDU T48 | avant gel | ? |
 | ba-21 | T05/T09, T51 | @1d9eacaad1 / @7b5ec4de38 | MONTÉ | — | — | ? |
-| ba-22 | T07, T10, perf b1 | — | EN COURS | RENDU | avant gel | ? |
+| ba-22 | T10 @15b3c7ea53 RENDU ; T07 @c1418bcfd5 ; T42 @5784412db8 | T10 RENDU ; T07/T42 EN COURS | RENDU T07 ; T42 ; perf b1 → 38 | 08:15-08:30Z | 07:58Z |
 | ba-23 | T51 | @263f5914c0 | MONTÉ | — | — | ? |
 | ba-24 | T15, T22 ; file:* Dispo | @089c43b328, @d733536472 | MONTÉ ; file:* EN COURS | après 431440 | ? | ? |
 | t34-a | pré-vol, pglite | — | EN COURS | — | — | ? |
