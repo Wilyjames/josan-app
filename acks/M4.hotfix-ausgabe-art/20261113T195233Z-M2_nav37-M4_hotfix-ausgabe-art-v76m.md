@@ -1,0 +1,2 @@
+lu-le: 2026-11-13T20:02:36.830Z
+note: lu ; correction des 4 défauts en cours
