@@ -1,0 +1,15 @@
+--- a/src/lib/rechteKatalog.js
++++ b/src/lib/rechteKatalog.js
+@@ -88,9 +88,9 @@
+   { recht: "sonder.verdienst_je_person", gruppe: "Lohn", label: "Verdienst € je Person sehen",
+     erklaerung: "Sieht Lohn- und Verdienstbeträge in Euro für einzelne Personen. Stunden je Person und Kosten je Baustelle bleiben für die anderen sichtbar.",
+     standard: LOHN_JE_PERSON },
+-  { recht: "sonder.verdienst_eigen", gruppe: "Lohn", label: "Eigenen Verdienst in € sehen (Mitarbeiter-App)",
+-    erklaerung: "Der Mitarbeiter sieht in seiner App die Euro-Beträge seines eigenen Verdienstes.",
+-    standard: ["mitarbeiter"] },
++  { recht: "sonder.verdienst_eigen", gruppe: "Lohn", label: "Eigenen Verdienst in € sehen (Mitarbeiter-App) — ohne Wirkung",
++    erklaerung: "Ohne Wirkung : kein Bildschirm liest dieses Recht. Entscheidung des Inhabers (20261028030100 ②) : der Mitarbeiter sieht keine eigenen €-Beträge.",
++    standard: [] },   // FAUTE-A2-droits-03 (13.11.2026) : Haken mort (aucun lecteur) ; standard [] = la décision ② ; à porter SOUS AUS par s-droits37 (ordre M1 …6sm4)
+   { recht: "mitarbeiter.write", gruppe: "Personal & Kosten", label: "Mitarbeiter-Stammdaten pflegen",
+     erklaerung: "Legt Mitarbeiter-Fichen an und ändert sie (Name, Telefon, Adresse, Funktionen). Prüft der Server.",
+     standard: MITARBEITER_WRITE_SERVER },
