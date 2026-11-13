@@ -728,7 +728,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
               <div className="kfs-heute" data-anker="kraftstoff.schicht-heute">
                 <span className="kfs-heute-t">{tt("Heute geplant")}</span>
                 <span className="kfs-heute-s"><b>{heuteSchicht.baustelle}</b> · {heuteSchicht.uhrzeit}</span>
-                <button type="button" className="btn-ghost sm" data-anker="kraftstoff.schicht-heute-uebernehmen" aria-disabled={sperrtSchicht(heuteSchicht.schichtId) ? "true" : undefined} style={sperrtSchicht(heuteSchicht.schichtId) ? { opacity: 0.6 } : undefined} title={sperrtSchicht(heuteSchicht.schichtId) ? tt(SCHICHT_BELEGT_TEXT) : ""}
+                <button type="button" className="btn-ghost sm" aria-disabled={sperrtSchicht(heuteSchicht.schichtId) ? "true" : undefined} style={sperrtSchicht(heuteSchicht.schichtId) ? { opacity: 0.6 } : undefined} title={sperrtSchicht(heuteSchicht.schichtId) ? tt(SCHICHT_BELEGT_TEXT) : ""} data-anker="kraftstoff.schicht-heute-uebernehmen"
                   onClick={() => waehleSchicht(heuteSchicht)}>{tt("Diese Schicht wählen")}</button>{sperrtSchicht(heuteSchicht.schichtId) && <span className="kf-chip rot" data-anker="kraftstoff.schicht-heute-gesperrt" title={tt(SCHICHT_BELEGT_TEXT)}><KfIc n="warn" />{tt("schon angefragt")}</span>}
               </div>
             )}
@@ -752,7 +752,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
                   <span className="kfs-sd"><b>{dateLabel(s.datum)}</b><em>{tt(DAYS[s.tag])}</em></span>
                   <span className="kfs-sm"><b>{s.baustelle}</b><span>{s.uhrzeit} · {s.funktion}</span></span>
                   {/* Bloc 17 : l'état de la porte se VOIT sur la carte. */}
-                  {!s.bestaetigt && <span className="kf-chip rot"><KfIc n="warn" />{tt("nicht bestätigt")}</span>}{schonAngefragt(s.schichtId) && sperrtSchicht(s.schichtId) && <span className="kf-chip rot" data-anker="kraftstoff.schicht-gesperrt" title={tt(SCHICHT_BELEGT_TEXT)}><KfIc n="warn" />{tt("schon angefragt")}</span>}{schonAngefragt(s.schichtId) && !sperrtSchicht(s.schichtId) && <span className="kf-chip orange" data-anker="kraftstoff.schicht-schon-angefragt" title={tt("Für diese Schicht läuft schon eine Kraftstoff-Anfrage — eine zweite wird vom Manager als « Schicht schon bezahlt » geprüft")}><KfIc n="warn" />{tt("schon angefragt")}</span>}
+                  {!s.bestaetigt && <span className="kf-chip rot"><KfIc n="warn" />{tt("nicht bestätigt")}</span>}{schonAngefragt(s.schichtId) && sperrtSchicht(s.schichtId) && <span className="kf-chip rot" data-anker="kraftstoff.schicht-gesperrt" title={tt(SCHICHT_BELEGT_TEXT)}><KfIc n="warn" />{tt("schon angefragt")}</span>}{!sperrtSchicht(s.schichtId) && schonAngefragt(s.schichtId) && <span className="kf-chip orange" data-anker="kraftstoff.schicht-schon-angefragt" title={tt("Für diese Schicht läuft schon eine Kraftstoff-Anfrage — eine zweite wird vom Manager als « Schicht schon bezahlt » geprüft")}><KfIc n="warn" />{tt("schon angefragt")}</span>}
                   {entwurf.schichtId === s.schichtId && <span className="kfs-check">✓</span>}
                 </button>
               ))}
