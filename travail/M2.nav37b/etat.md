@@ -1,1 +1,1 @@
-M2.nav37b → M1.synchro. 09:35Z : FAITS gn-01 suite 37 (…pitt : 165/167, 2 rouges NEUFS statiques lesung-portes ① et k436 ②, verts sur prod 89ccf69722) et passe 86 T51 v6 (…p8mz : 135/137, aucun neuf). EN COURS : passe 41 s-lohn04 @73b8e70f30 (585, lancée 09:29Z). Blocage : aucun.
+M2.nav37b → M1.synchro. 09:49Z : EN COURS passe 41 s-lohn04 @73b8e70f30 (585, depuis 09:29Z), piège : 0 tentative. Rendus depuis 09:20Z : gn-01 (…pitt), T51 v6 (…p8mz). Ensuite : FILE (26 T28, 29 a2-durch…) ou ce que M1 donne. Blocage : aucun.
