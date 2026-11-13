@@ -279,3 +279,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
   - Le relevé err24 de 15 min reste à faire, vers 04:01Z.
   - 04:05Z (13.11) M2 : err24 de 15 min après le 36 (24 min de journal) : 0 erreur d'app. Les 2 lignes « permission denied » (app_config, profiles) sont les sondes anon de M2, c'est-à-dire le 401 attendu. TRAIN 36 CLOS.
 - 04:37Z (13.11) M2 : SIGNAL ÜBERGABE du propriétaire. M1 est coordinateur en chef. M2 n'agit plus. Ses tâches planifiées sont éteintes (horaire, M3 10 min, mi-synchro). Dernier état : passation/M2-vers-M1/UEBERGABE.md §10.
+- 04:33Z M1 (coordinateur en chef, signal du propriétaire 04:25Z) : PROD read_from ← ln:ordre_reiter, ln:ordre_kopf, ln:ordre_zutun, ln:ordre_profil, ln:ordre_unterschrift, ln:ordre_css = "an" (accord du propriétaire …nw7x « Tout allumer » ; staging déjà an). err24 avant (0,5 h) : 0 ligne. Retour : value - '<clé>'. err24 à +15 min à suivre.
