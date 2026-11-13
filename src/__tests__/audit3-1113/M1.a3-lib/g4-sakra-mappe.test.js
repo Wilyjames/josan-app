@@ -13,12 +13,12 @@ import { describe, it, expect } from "vitest";
 import { sakraMappe, kontakteDerSchicht, zusatzDerSchicht } from "../../../lib/sakra-mappe.js";
 import { kontaktNormalisieren } from "../../../modules/einsatzsteuerung/zusatz.js";
 
-const NAME = "Alpha Erfunden";
+const NAME = "Kontakt Zwei";
 const HEUTE = new Date("2026-09-30T05:00:00.000Z");
 function welt() {
   const tage = Array.from({ length: 7 }, () => ({}));
   tage[2] = { uhrzeit: "07:00-16:00", kunde: "Kunde Erfunden",
-    z: { kontakte: [{ art: "einweisung_sas", name: "Lima Erfunden", tel: "0000 1111111", geltung: "schicht" }] } };
+    z: { kontakte: [{ art: "einweisung_sas", name: "Kontakt Eins", tel: "0000 1111111", geltung: "schicht" }] } };
   const pers = [{ perDay: Array.from({ length: 7 }, (_, d) => (d === 2 ? { gemeldet: NAME, funktion: "150 SA" } : {})) }];
   return { weeks: [{ tag: "28.09-04.10.26", monday: new Date("2026-09-28T00:00:00.000Z").toISOString(),
     blocks: [{ titles: ["", "", "Baustelle Erfunden", "", "", "", ""], days: tage, pers }] }],
@@ -33,7 +33,7 @@ describe("g4 · sakra-mappe — le numéro d'un contact du Zusatz arrive à l'é
   it("la Mappe « Heute » rend le numéro du contact d'Einweisung", () => {
     const m = sakraMappe(welt(), NAME, { jetzt: HEUTE });
     expect(m.schichten).toHaveLength(1);
-    const k = m.schichten[0].kontakte.liste.find((x) => x.name === "Lima Erfunden");
+    const k = m.schichten[0].kontakte.liste.find((x) => x.name === "Kontakt Eins");
     expect(k).toBeTruthy();
     expect(k.telefon).toBe("0000 1111111");
   });

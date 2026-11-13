@@ -44,51 +44,51 @@ const wieOft = (week, name, d) => week.blocks[0].pers.filter((p) => {
 
 // Lundi (A..F) et mardi (G..L) : deux SA.
 const V1 = {
-  A4: "SA", E4: "Anton Alfa", F4: "Anton Alfa", A5: "SA", E5: "Berta Beta", F5: "Berta Beta",
-  G4: "SA", K4: "Anton Alfa", L4: "Anton Alfa", G5: "SA", K5: "Berta Beta", L5: "Berta Beta",
+  A4: "SA", E4: "Alfa Testkraft", F4: "Alfa Testkraft", A5: "SA", E5: "Beta Testkraft", F5: "Beta Testkraft",
+  G4: "SA", K4: "Alfa Testkraft", L4: "Alfa Testkraft", G5: "SA", K5: "Beta Testkraft", L5: "Beta Testkraft",
 };
 // La Dispo ajoute UN SIPO en tête du mardi, et ne change rien d'autre.
 const V2 = {
-  A4: "SA", E4: "Anton Alfa", F4: "Anton Alfa", A5: "SA", E5: "Berta Beta", F5: "Berta Beta",
-  G4: "SIPO", K4: "Carl Gamma", L4: "Carl Gamma",
-  G5: "SA", K5: "Anton Alfa", L5: "Anton Alfa", G6: "SA", K6: "Berta Beta", L6: "Berta Beta",
+  A4: "SA", E4: "Alfa Testkraft", F4: "Alfa Testkraft", A5: "SA", E5: "Beta Testkraft", F5: "Beta Testkraft",
+  G4: "SIPO", K4: "Gamma Testkraft", L4: "Gamma Testkraft",
+  G5: "SA", K5: "Alfa Testkraft", L5: "Alfa Testkraft", G6: "SA", K6: "Beta Testkraft", L6: "Beta Testkraft",
 };
 
 describe("g4 · dispoImport — un réimport ne double personne", () => {
-  it("① la Dispo ajoute une personne le mardi : lundi et mardi gardent chacun UNE fois Anton et Berta", () => {
+  it("① la Dispo ajoute une personne le mardi : lundi et mardi gardent chacun UNE fois Alfa et Beta", () => {
     const haus = schreiben(null, lesen(V1));
-    expect(wieOft(haus, "Anton Alfa", 0)).toBe(1);           // contrôle : premier import juste
+    expect(wieOft(haus, "Alfa Testkraft", 0)).toBe(1);           // contrôle : premier import juste
     const nach = schreiben(haus, lesen(V2));
-    expect(wieOft(nach, "Carl Gamma", 1)).toBe(1);            // la nouveauté entre
-    expect(wieOft(nach, "Anton Alfa", 0), "Anton lundi").toBe(1);
-    expect(wieOft(nach, "Berta Beta", 0), "Berta lundi").toBe(1);
-    expect(wieOft(nach, "Anton Alfa", 1), "Anton mardi").toBe(1);
-    expect(wieOft(nach, "Berta Beta", 1), "Berta mardi").toBe(1);
+    expect(wieOft(nach, "Gamma Testkraft", 1)).toBe(1);            // la nouveauté entre
+    expect(wieOft(nach, "Alfa Testkraft", 0), "Alfa lundi").toBe(1);
+    expect(wieOft(nach, "Beta Testkraft", 0), "Beta lundi").toBe(1);
+    expect(wieOft(nach, "Alfa Testkraft", 1), "Alfa mardi").toBe(1);
+    expect(wieOft(nach, "Beta Testkraft", 1), "Beta mardi").toBe(1);
   });
 
-  it("② la paie : les Einsätze d'Anton restent deux (lundi + mardi), pas quatre", () => {
+  it("② la paie : les Einsätze d'Alfa restent deux (lundi + mardi), pas quatre", () => {
     const haus = schreiben(null, lesen(V1));
     const nach = schreiben(haus, lesen(V2));
-    const anton = (w) => weekEinsaetze(w).filter((e) => e.name === "Anton Alfa").length;
+    const anton = (w) => weekEinsaetze(w).filter((e) => e.name === "Alfa Testkraft").length;
     expect(anton(haus)).toBe(2);
     expect(anton(nach)).toBe(2);
   });
 
-  it("③ une correction humaine (mardi : Anton → Dora) n'est pas défaite par le réimport du même classeur", () => {
-    const V = { A4: "SA", E4: "Anton Alfa", F4: "Anton Alfa", G4: "SA", K4: "Anton Alfa", L4: "Anton Alfa" };
+  it("③ une correction humaine (mardi : Alfa → Delta) n'est pas défaite par le réimport du même classeur", () => {
+    const V = { A4: "SA", E4: "Alfa Testkraft", F4: "Alfa Testkraft", G4: "SA", K4: "Alfa Testkraft", L4: "Alfa Testkraft" };
     const haus = schreiben(null, lesen(V));
-    Object.assign(haus.blocks[0].pers[0].perDay[1], { gemeldet: "Dora Delta", abgerechnet: "Dora Delta" });
+    Object.assign(haus.blocks[0].pers[0].perDay[1], { gemeldet: "Delta Testkraft", abgerechnet: "Delta Testkraft" });
     const nach = schreiben(haus, lesen(V));
-    expect(wieOft(nach, "Dora Delta", 1)).toBe(1);
-    expect(wieOft(nach, "Anton Alfa", 1), "Anton revient le mardi").toBe(0);
-    expect(wieOft(nach, "Anton Alfa", 0), "Anton lundi doublé").toBe(1);
+    expect(wieOft(nach, "Delta Testkraft", 1)).toBe(1);
+    expect(wieOft(nach, "Alfa Testkraft", 1), "Alfa revient le mardi").toBe(0);
+    expect(wieOft(nach, "Alfa Testkraft", 0), "Alfa lundi doublé").toBe(1);
   });
 
   it("④ un doublon que l'aperçu signale (« Doppelt ») n'est pas écrit deux fois", () => {
-    const V = { A4: "SA", E4: "Anton Alfa", F4: "Anton Alfa", A6: "SA", E6: "Anton Alfa", F6: "Anton Alfa" };
+    const V = { A4: "SA", E4: "Alfa Testkraft", F4: "Alfa Testkraft", A6: "SA", E6: "Alfa Testkraft", F6: "Alfa Testkraft" };
     const r = dispoLesen(klasseur(V), FENSTER);
     expect(r.statistik.duplikate).toBeGreaterThan(0);          // l'aperçu le dit
     const nach = schreiben(null, r.wochen[0].week);
-    expect(wieOft(nach, "Anton Alfa", 0)).toBe(1);
+    expect(wieOft(nach, "Alfa Testkraft", 0)).toBe(1);
   });
 });
