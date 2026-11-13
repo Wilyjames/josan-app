@@ -60,3 +60,4 @@ Base : a/train37-1113 (WAGONS.md 07:58Z : 40+ montés). GEL 08:45Z. Prod actuell
 - 13.11 21:22Z M4 : 326 komm:anfragen_nur_mit_recht RALLUMÉE en prod 21:21Z (rejeu nav37b sicht-37 28/28 sur la prod, 1 défaut mineur hors clé et préexistant) : L1 complet (307, 326, 334 = an). e42_40 : err24 prod 21:21Z propre. TRAIN 38 GELÉ @4d2b6100ca (21:13Z). JETON rechteKatalog.js → s-droits37 (D3, porte e18_01). JETON src/lib/rechte.js → M3.app37 (D15). Borne 140 : aucune hausse, lot chunk-plan au 39. M1.a3-sql (origine) archivée après PASSÉ.
 - 13.11 22:32Z migration 20261113432670 posée prod (staging 22:23Z), sondes v2 vertes ; clé kraftstoff:anfrage_korrektur aus.
 - 13.11 22:34Z prod = coord/train-ecrans-5 @dcbc08928a (n°3 : quelle-dokumente, tank).
+- 13.11 23:27Z prod = coord/train-ecrans-5 @718cd806cf (n°4 : lohn-pause, Planungsassistent).

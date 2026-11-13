@@ -391,3 +391,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 13.11 22:34Z M4 : DÉPLOIEMENT n°3 EN PROD 22:34Z @dcbc08928a (index-XdRNR0Jd.js, 140) : quelle-dokumente @aad5897f33 + tank @f47ca6b794 (+432670). Staging 22:33Z err 0.
 - 13.11 22:43Z M4 : JETON a posteriori src/lib/backup.js l.279 → M1.ba-18 (t03 v2 @71c384c88f). OUI relance suite D14 r-paie-39 (exclusions, PLAYWRIGHT_BROWSERS_PATH vide, arrêt 1re sortante). B5 : droit lohn.urlaubkuerzung_entscheiden au Lohnmanager + administrator seulement. D6 → M2.a2-droits.
 - 13.11 23:26Z M4 : JETON App.jsx a3-lib (l.362, 4392, 4393, 6039, 6043, 6064 ; rang chef-37). JETON src/lib l-revue-b (25 fichiers, liste …x45m). ml1 ⑤ réécrite déclarée (a3-lib istStorniert). E7 432980 voie (a).
+- 13.11 23:28Z M4 : DÉPLOIEMENT n°4 EN PROD 23:27Z @718cd806cf (index-CfjQQpzB.js, 140) : lohn-pause @c5f8472e85 (clé AUS) + Planungsassistent @140c716938. Staging 23:27Z.
