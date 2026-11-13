@@ -570,13 +570,13 @@ const _durchfuehrungRepositoryRoh = {
     // ce que fait le SCÉNARIO 1B de `setzen`. Le repository est le point de
     // passage unique (S-072) : la règle ne peut pas dépendre du filtre de
     // l'écran (`machbareOffene`), qui n'est qu'un appelant parmi d'autres.
-    const gebucht = [];      // ce qui CHANGE — une décision, donc une trace
+    const gebucht = []; const geaendert = []; const gesehenGilt = masseGesehenAn();      /* FAUTE-A2-partiels-22 (13.11) */ // ce qui CHANGE — une décision, donc une trace
     const rueckgaengig = []; // les constats négatifs que ce geste dément
     for (const e of zuSetzen) {
       const k = dwKey(tag, e.name);
       const alt = neu[k] || { schichten: {} };
       const vorherEintrag = (alt.schichten || {})[e.schichtKey] || null;
-      const vorherSt = (vorherEintrag && vorherEintrag.st) || "offen"; if (vorherSt === "durchgefuehrt") continue;   // MOD-DF-1111 ⑥ : déjà « durchgeführt » — le geste de masse ne réécrit ni son auteur, ni son heure, ni son motif (famille n°465 : le rejeu ne réécrit pas le magasin)
+      const vorherSt = (vorherEintrag && vorherEintrag.st) || "offen"; if (vorherSt === "durchgefuehrt") continue; if (gesehenGilt && e.gesehen && vorherSt !== e.gesehen) { geaendert.push(e); continue; }   /* FAUTE-A2-partiels-22 : sous EIN, une ligne changée ailleurs depuis l'ouverture de la boîte ne s'écrase pas */   // MOD-DF-1111 ⑥ : déjà « durchgeführt » — le geste de masse ne réécrit ni son auteur, ni son heure, ni son motif (famille n°465 : le rejeu ne réécrit pas le magasin)
       const maIdEintrag = e.maId || (vorherEintrag && vorherEintrag.maId) || null;
       neu[k] = { ...alt, ts, schichten: { ...(alt.schichten || {}),
         [e.schichtKey]: { st: "durchgefuehrt", ts, akteur: akteur || "Einsatzplanung",
@@ -617,7 +617,7 @@ const _durchfuehrungRepositoryRoh = {
       await fahrerWiederDa(maId, tagIso(e.datum), { akteur });
     }
     invalidate();
-    return { anzahl: gebucht.length, uebersprungen };   // REV-DF-1111 R3 : depuis MOD-DF-1111 ⑥, un « durchgeführt » déjà posé n'est plus réécrit — il ne se compte plus
+    return { anzahl: gebucht.length, uebersprungen, ...(gesehenGilt ? { geaendert } : {}) };   /* FAUTE-A2-partiels-22 : `geaendert` sous EIN seulement */   // REV-DF-1111 R3 : depuis MOD-DF-1111 ⑥, un « durchgeführt » déjà posé n'est plus réécrit — il ne se compte plus
   },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
@@ -650,3 +650,17 @@ async function cadenasZu(tag, schichtKey) {
   const e = K && K[`${tag}|${m[1]}|${m[2]}`];
   return !!(e && e.status === "abgeschlossen");
 }
+
+// ============================================================
+//  13.11.2026 · FAUTE-A2-partiels-22 — « ALLE OFFENEN BESTÄTIGEN » NE
+//  RÉÉCRIT PLUS CE QU'UN AUTRE ONGLET VIENT DE TRANCHER. La boîte dit
+//  « noch offen » ; entre son ouverture et le clic, un « nicht durchgeführt »
+//  posé ailleurs était écrasé. Interrupteur
+//  read_from["durchfuehrung.masse_gesehen"] = "an"
+//  (docs/schalter/durchfuehrung-masse-gesehen.md). Sous EIN, chaque entrée
+//  porte `gesehen` (le statut que l'écran montrait) : une ligne qui a changé
+//  depuis est laissée telle quelle et rendue dans `geaendert`. Absent = AUS :
+//  le geste d'avant (l'écrasement voulu que fige r10-massenkonstat:126).
+// ============================================================
+export const MASSE_GESEHEN_SCHALTER = "durchfuehrung.masse_gesehen";
+function masseGesehenAn() { try { return schalterAn(MASSE_GESEHEN_SCHALTER); } catch { return false; } }
