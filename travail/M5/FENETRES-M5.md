@@ -18,7 +18,7 @@ Ordre : M4 …knqu (transfert, vague 1) ; règle …j60a : le clone attend le PA
 | 11 | M1.ba-22 | session_013TyqLHmwKFfEv4C7mxPm9X | m1/ba-22-d5-39-1113 | 20:26Z | 20:34Z @8298fc304c | | attend le PASSÉ |
 | 12 | M2.s-wagons37b | session_013TyqLHNYPeJmvVaoCKXwyM | m2/verw-c-38-1113 | 20:26Z | 20:37Z @5963b21cbd | | attend le PASSÉ |
 | 13 | M1.allumage | session_013TyqLHe6Y6MbP5PhmAvAT5 | m1/rendu-37-1113 | 20:27Z | 20:35Z @d8077b4cb9 | | attend le PASSÉ |
-| 14 | M4.r-paie-39 | session_013TyqLJJ34PgSj7yA1x7kWQ | m4/r-paie-d14-39-1113 | 20:31Z | | | lancé (décision M4 n°6 : avant a2-droits) |
+| 14 | M4.r-paie-39 | session_013TyqLJJ34PgSj7yA1x7kWQ | m4/r-paie-d14-39-1113 | 20:31Z | 20:39Z @a80bd902ec | | attend le PASSÉ |
 | — | M2.a2-droits | session_013TyqLHg7a8xudNk7wN5zZw (ARCHIVÉE 20:31Z, n'a rien fait) | m2/a2-droits-d4-39-1113 | 20:29Z | — | — | clone ANNULÉ : l'origine (compte M4) reste la fenêtre active ; reclonée à la prochaine place |
 
 ## PLAFOND ATTEINT (20:31Z) : 14 clones + M5 = 15 sessions
@@ -28,4 +28,4 @@ Ordre : M4 …knqu (transfert, vague 1) ; règle …j60a : le clone attend le PA
 ## À ARCHIVER (origine, compte M4) : seulement après CLONE PRÊT + PASSÉ
 - M1.liaison-m3 : CLONE PRÊT 20:22Z + PASSÉ 20:29Z → « À ARCHIVER » écrit à M4 à 20:33Z.
 - M2.s-maplan37 : CLONE PRÊT 20:32Z + PASSÉ 20:33Z → « À ARCHIVER » écrit à M4 à 20:36Z.
-(13 CLONE PRÊT reçus, 2 PASSÉ ; pas encore prêt : r-paie-39)
+(14 CLONE PRÊT reçus sur 14, 2 PASSÉ)
