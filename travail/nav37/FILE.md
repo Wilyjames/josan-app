@@ -51,7 +51,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 41 | M2.nav37b | 3 | M2.s-lohn04 (…gi8g) | 73b8e70f30 (…cgih) | 585 | d03f1315 | travail/nav37/listes/lohn04.txt | **FAIT 11:13Z** (582/585, aucun neuf)
 | 42 | M2.nav37c | 3 | M2.s-lohn04 paie (…gi8g) | 927e0e0005 | 585 | d03f1315 | travail/nav37/listes/paie.txt | **FAIT 08:58Z**
 | 43 | M2.nav37 | 3 | M3.tuto37 T33 (…fper) | e8248a5b8e | 83 | 91d3a07c | travail/nav37/listes/t33.txt |
-| 44 | M2.nav37b | 3 | M2.a2-droits mineures v2 (…a0xd, remplace 4ry4) | fca815c8fa | 43 | a672f338 | travail/nav37/listes/a2droitsmin.txt |
+| 44 | M2.nav37b | 3 | M2.a2-droits mineures (…d15u, filtre officiel, remplace a0xd) | fca815c8fa | 296 | e6efa7b6 | travail/nav37/listes/a2droitsmin.txt |
 | 45 | **M2.nav37** (EXPRESS, prio 1 ; nav37c la saute) | 1 | M2.chef-37 (…nd93, remplace kw9d) | 6f5be38c3b | 47 | 4b178ce6 | travail/nav37/listes/ln6f5.txt | **FAIT 06:22Z**
 | 46 | M2.nav37 | 3 | M3.josan37 L07 G3 (…6cze), couvre L06 (…3tpm, …hu2d) | d631e38201 (…rvwr) | 304 | 1412a127 | travail/nav37/listes/g3.txt |
 | 47 | **M2.nav37** (règle 07:53Z) | 3 | M2.s-droits37 rechte-rt (…9mrh) | ef3eca30b4 | 103 | f3475fb9 | travail/nav37/listes/rechtert.txt | **FAIT 08:59Z**
@@ -105,6 +105,8 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 95 | M2.nav37 | 1 | M1.allumage banc rendu 37 v2 (…6oyr : 307 et 326 corrigés) | 5f7e280bc9 | 1 | — | travail/nav37/listes/rendu37.txt |
 | 96 | M2.nav37c | 3 | M3.app37 correctifs paie, TRAIN 38 (…yncj, …ztcd) ; après la prod du 37 | 9a72ad28b3 | 219 | a7f643bc | travail/nav37/listes/paie38.txt |
 | 97 | — ANNULÉE | — | M3.app37 W1-38 (…so6j annulée par …s5z2) | b02f01967f | — | — | — |
+| 98 | M2.nav37 | 1 | M1.allumage banc rendu vorwarnen (…bgec, …waj1 ; 25 it, 4 passes) ; capture ein-390-heute-zuerst.png pour le propriétaire | 37304999b1 | 1 | — | travail/nav37/listes/vorw.txt |
+| 99 | **M2.nav37** FAIT 11:14Z | 1 | M2.chef-37 GO 37 umzug-u4-material + k436 (…9g49) | ee03cd97cb | 2 | — | 2/2 verts |
 
 En attente : W9-37 @67a8f1ccff et W11-37 @af5d7aff74 (listes demandées à M3.css-finir, …0tjc) → passes 33 (W9, nav37) et 34 (W11, nav37b) quand elles arrivent. Toute demande neuve : ajoutée en bas, numéro suivant.
 État : passes 1 et 32 FAITES par M2.nav37 ; passe 9 (ba-18) EN COURS chez M2.nav37. Exceptions au partage : 9 et 32 sont à M2.nav37 (elles étaient déjà lancées). Chaque porteur écrit « FAIT hh:mmZ » dans sa ligne quand le RENDU est parti.
