@@ -73,7 +73,7 @@ describe("F3 ① le monde du bloc — le refus que ce câblage existe pour suppr
     try { welt.schreiben(b.wert, b.version); } catch (e) { refus = e; }
     expect(refus, "le bloc DOIT refuser — sinon le banc suivant ne prouve rien").not.toBeNull();
     expect(refus.kollision).toBe(true);
-    // Et la saisie du second est perdue : c'est le fait que Wilfrid voit.
+    // Et la saisie du second est perdue : c'est le fait que Proprietaire voit.
     expect(welt.lesen().wert.mitarbeiter[1].tel).toBe("+49 170 0000002");
   });
 });

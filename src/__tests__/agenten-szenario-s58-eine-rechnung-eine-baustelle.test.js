@@ -21,7 +21,7 @@
 //      tranché en silence », avec l'exception nommée de la
 //      Sammerechnung assumée qui « a le droit de couvrir plusieurs
 //      chantiers ». Ce banc NE TRANCHE PAS ce désaccord : il le garde en
-//      l'état et le laisse partir à Wilfrid. Ce qu'il interdit, c'est
+//      l'état et le laisse partir à Proprietaire. Ce qu'il interdit, c'est
 //      qu'un passage futur transforme la puce en refus sans décision.
 //
 //  (b) LE VRAI DÉFAUT, ET IL EST À NOUS. `doppelteZuordnung` nomme le cas
@@ -136,7 +136,7 @@ describe("S58 · une facture, deux chantiers — la maison le NOMME là où on l
 
   it("⑤ on NOMME, on ne refuse pas : la saisie reste libre (règle d'argent intacte)", () => {
     // Aucune décision, aucun refus, aucun toast d'erreur greffé sur le
-    // champ : la puce est un mot, pas une porte. Le jour où Wilfrid
+    // champ : la puce est un mot, pas une porte. Le jour où Proprietaire
     // tranchera pour le refus, ce banc devra être RÉÉCRIT — c'est
     // exactement son métier.
     expect(bandeQuelle, "pas de frage() sur la saisie du numéro").not.toContain("frage(");
@@ -153,7 +153,7 @@ describe("S58 · une facture, deux chantiers — la maison le NOMME là où on l
     //      jour planifie du Kasten tombe dans un mois CLOS, et il le refuse EN
     //      DISANT POURQUOI (`monatUrteil`). C'est la porte du mois clos, pas une
     //      porte sur le NUMERO. Elle appartient a BUGS-947 L01 et elle est
-    //      declaree dans RAPPORT-L01.md : si Wilfrid la refuse, c'est une ligne
+    //      declaree dans RAPPORT-L01.md : si Proprietaire la refuse, c'est une ligne
     //      ici et une ligne dans App.jsx.
     //
     // CE QUE LA NOUVELLE FORME GARDE, et c'est pourquoi ce cas vit encore :

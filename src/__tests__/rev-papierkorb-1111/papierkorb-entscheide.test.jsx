@@ -1,6 +1,6 @@
 // ============================================================
 //  11.11.2026 · REVUE papierkorb — TRANCHÉ selon la recommandation (délégation
-//  de Wilfrid du 10.11), la voie qui change le moins ce que voit et peut faire
+//  de Proprietaire du 10.11), la voie qui change le moins ce que voit et peut faire
 //  chaque profil :
 //   PK-9  le bouton « Wiederherstellen » reste lié à sonder.vollzugriff ET
 //         schreiben.dateien pour TOUTES les domaines (même si la porte serveur

@@ -1,11 +1,11 @@
-// Wortlaut n°200 : le n°189 est relu sur décision de Wilfrid, et le livre
+// Wortlaut n°200 : le n°189 est relu sur décision de Proprietaire, et le livre
 // porte TOUTE l'activité de la période, matériel compris — la personne
 // effective se lit sur « Abgerechnet als » avec repli sur « Gemeldet als »,
 // au lieu d'écarter en silence tout ce que la colonne ne nomme pas.
 // ============================================================
 //  DOKUMENTATION — l'assemblage, pur (aucune I/O, aucun React).
 //
-//  ORDRE DE WILFRID (11.09.2026) — Wortlaut n°189, mot pour mot :
+//  ORDRE DE PROPRIETAIRE (11.09.2026) — Wortlaut n°189, mot pour mot :
 //  « Chaque Abteilung doit pouvoir télécharger une documentation de tout ce
 //    qui se fait dans son Abteilung, télécharger la documentation par jour,
 //    par mois ou par an. La documentation de chaque Abteilung doit pouvoir
@@ -79,7 +79,7 @@ export const berlinTagVon = (wert) => berlinTag(wert) || "";
 //  LES PÉRIODES — « par jour, par mois ou par an ».
 // ------------------------------------------------------------
 // 12.09.2026 — DÉCISION 7 (concept KONZEPT-DOKUMENTATION-2026-09-12 §8, sur
-// recommandation suivie par Wilfrid) : la WOCHE entre le jour et le mois. Le
+// recommandation suivie par Proprietaire) : la WOCHE entre le jour et le mois. Le
 // Wochenplan est l'unité de l'Einsatzleitung et la Wochenbilanz existe déjà ;
 // un Einsatzleiter documente sa semaine.
 export const PERIODEN = ["tag", "woche", "monat", "jahr"];
@@ -396,7 +396,7 @@ export function feldWert(rec, pfad) {
  *  toute la liste. L'appelant en fait un `textBlock` d'avertissement ; le
  *  banc, lui, s'en sert pour refuser une spécification qui ment.
  */
-// 11.09.2026, 23 h 10 — WILFRID : « la documentation doit être le plus détaillée
+// 11.09.2026, 23 h 10 — PROPRIETAIRE : « la documentation doit être le plus détaillée
 // possible ». Une table ne montre que les colonnes qu'on lui a nommées ; tout
 // ce que l'enregistrement porte EN PLUS (le statut, les notes, les montants
 // secondaires, les identifiants de rattachement…) passait sous silence. Avec
@@ -461,7 +461,7 @@ export function tabelleAus({ titel = "", spalten = [], objekte = [], akzent = nu
 //  écrit dans l'ordre.
 //
 //  CE TABLEAU-CI EST CELUI DU TAG ET DU MONAT. L'année, elle, rend le journal
-//  en résumé (`verlaufZusammenfassung`, décision de Wilfrid du 11.09.2026,
+//  en résumé (`verlaufZusammenfassung`, décision de Proprietaire du 11.09.2026,
 //  16 h 35) et le DIT en tête de la pièce.
 // ------------------------------------------------------------
 export const VERLAUF_SPALTEN = [
@@ -510,7 +510,7 @@ export function verlaufZeile(e, { aktionName = (c) => c, dateiNamen = {}, maskie
 // ------------------------------------------------------------
 //  LE JOURNAL D'UNE ANNÉE — UN RÉSUMÉ, ET LA PIÈCE LE DIT.
 //
-//  DÉCISION DE WILFRID (11.09.2026, 16 h 35). Une documentation ANNUELLE rend
+//  DÉCISION DE PROPRIETAIRE (11.09.2026, 16 h 35). Une documentation ANNUELLE rend
 //  le journal en RÉSUMÉ par action et par personne, avec les comptes ; le
 //  détail complet — chaque acte avec sa personne, son heure, l'avant, l'après,
 //  le motif et les pièces — reste réservé au Tag et au Monat. Les tableaux des
@@ -599,12 +599,12 @@ export function verlaufZusammenfassung(eintraege = [], { aktionName = (c) => c }
 //  `weekEinsaetze` (lib/woche.js) rend pour chaque Schicht `gm` (gemeldet) et
 //  `ab` (abgerechnet), et son champ `name` vaut `ab || gm`.
 //
-//  L'ORDRE, MOT POUR MOT (11.09.2026, Wilfrid) : « La documentation dans
+//  L'ORDRE, MOT POUR MOT (11.09.2026, Proprietaire) : « La documentation dans
 //  l'Abteilung Einsatzleitung ne doit prendre en compte que le Mitarbeiter qui
 //  est sur "abgerechnet als". »
 //
 //  CE QU'IL VEUT DIRE, ET CE QU'IL NE VEUT PAS DIRE (corrigé le 12.09.2026
-//  sur reprise de Wilfrid). La première lecture était étroite : n'entraient
+//  sur reprise de Proprietaire). La première lecture était étroite : n'entraient
 //  que les Schichten dont la case portait un texte. Or l'écran écrit
 //  « wie gemeldet » DANS cette case quand elle est vide : une case vide ne dit
 //  pas « pas facturé », elle dit « facturé comme déclaré ». La lecture étroite
@@ -755,7 +755,7 @@ export function dokumentBauen({ abteilung, spanne, verlauf = [], abschnitte = []
 
   // Puis le journal — qui a fait quoi, quand, pourquoi, avec quelles pièces.
   //
-  // DÉCISION DE WILFRID (11.09.2026, 16 h 35) : l'ANNÉE le rend en RÉSUMÉ par
+  // DÉCISION DE PROPRIETAIRE (11.09.2026, 16 h 35) : l'ANNÉE le rend en RÉSUMÉ par
   // action et par personne ; le Tag et le Monat gardent le détail complet, mot
   // pour mot comme avant. Les deux tableaux sortent du même `tabelleAus` et
   // portent donc la même discipline de colonne vide.
@@ -812,7 +812,7 @@ export function dokumentBauen({ abteilung, spanne, verlauf = [], abschnitte = []
   // en silence est un mensonge. On dit la règle, on dit combien de noms elle
   // couvre — et on ne recopie surtout pas les noms qu'elle exclut.
   // ============================================================
-  //  12.09.2026, ORDRE DE WILFRID — LA RÈGLE NE SORT PAS DANS LA PIÈCE.
+  //  12.09.2026, ORDRE DE PROPRIETAIRE — LA RÈGLE NE SORT PAS DANS LA PIÈCE.
   //  « Sur la documentation de l'Einsatzleitung, ça ne doit pas sortir sur le
   //  document PDF ou sur un commentaire que tu as pris le nom dans la colonne
   //  "abgerechnet als". » Le document nomme les hommes, un point ; il
@@ -900,7 +900,7 @@ export function postfachVerzeichnis({ art, titel, stuecke = [], erstelltVon = nu
 
 // ============================================================
 //  11.09.2026, 22 h 45 — WORTLAUT 191 : LA DOCUMENTATION SE LIT À L'ÉCRAN
-//  AVANT DE PARTIR. Wilfrid : « on doit d'abord voir la documentation en
+//  AVANT DE PARTIR. Proprietaire : « on doit d'abord voir la documentation en
 //  amont, avant de pouvoir la télécharger ou l'envoyer à la Geschäftsführung ».
 //  L'écran ne montrait qu'un résumé (sections et comptes) ; le document lui
 //  même (le même objet que le PDF) est désormais rendu sur la page, et les

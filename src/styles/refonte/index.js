@@ -19,9 +19,9 @@ import { REFONTE_LOHN_CSS } from "./lohn.js";
 import { REFONTE_QM_CSS } from "./qm.js";
 import { REFONTE_VERWALTUNG_CSS } from "./verwaltung.js";
 import { REFONTE_MAAPP_CSS } from "./maapp.js";
-import { telefonZiel, TELEFON_QUER_CSS } from "./telefonZiel.js";
+import { telefonZiel, TELEFON_QUER_CSS, tabletZiel, TABLET_GESTE_CSS, TABLET_COQUE_CSS } from "./telefonZiel.js";
 import { REFONTE_TELEFON_KLEBEND_CSS } from "./telefonKlebend.js";
-// 05.11.2026 · « px exacts partout » (Wilfrid) SANS casser le réglage « Schriftgröße » de chaque
+// 05.11.2026 · « px exacts partout » (Proprietaire) SANS casser le réglage « Schriftgröße » de chaque
 // personne (lib/ui-schrift.js recalcule --fs-* selon son pourcentage) : chaque taille exacte d'une
 // planche devient « N px × le facteur de l'utilisateur », lu sur --fs-5xl (30 px à 100 %).
 // À 100 % au bureau le rendu est EXACTEMENT la planche ; à 120 % tout grandit comme avant.
@@ -53,5 +53,5 @@ const MIT_PALETTE_JETONS = (css) => {
 };
 // 08.11.2026 · B.css-mobile : la cible du pouce (44 px, var(--tap)) rendue sur téléphone aux gestes
 // que la refonte ramenait à 28–40 px, posée APRÈS tout le reste (telefonZiel.js). Messagerie et app MA hors champ.
-export const REFONTE_TELEFON_ZIEL_CSS = telefonZiel(REFONTE_SIDE_CSS + REFONTE_KOPF_CSS + REFONTE_SZENE_CSS + REFONTE_BASIS_CSS + REFONTE_ASSISTENZ_CSS + REFONTE_KOORDINATION_CSS + REFONTE_CONTROLLING_CSS + REFONTE_DISPO_CSS + REFONTE_LN_CSS + REFONTE_MATERIAL_CSS + REFONTE_LOGISTIK_CSS + REFONTE_FUHRPARK_CSS + REFONTE_PERSONAL_CSS + REFONTE_LOHN_CSS + REFONTE_QM_CSS + REFONTE_VERWALTUNG_CSS) + TELEFON_QUER_CSS;
+export const REFONTE_TELEFON_ZIEL_CSS = telefonZiel(REFONTE_SIDE_CSS + REFONTE_KOPF_CSS + REFONTE_SZENE_CSS + REFONTE_BASIS_CSS + REFONTE_ASSISTENZ_CSS + REFONTE_KOORDINATION_CSS + REFONTE_CONTROLLING_CSS + REFONTE_DISPO_CSS + REFONTE_LN_CSS + REFONTE_MATERIAL_CSS + REFONTE_LOGISTIK_CSS + REFONTE_FUHRPARK_CSS + REFONTE_PERSONAL_CSS + REFONTE_LOHN_CSS + REFONTE_QM_CSS + REFONTE_VERWALTUNG_CSS) + TELEFON_QUER_CSS + tabletZiel(REFONTE_SIDE_CSS + REFONTE_KOPF_CSS + REFONTE_LN_CSS + REFONTE_SZENE_CSS + REFONTE_BASIS_CSS + REFONTE_ASSISTENZ_CSS + REFONTE_KOORDINATION_CSS + REFONTE_CONTROLLING_CSS + REFONTE_DISPO_CSS + REFONTE_MATERIAL_CSS + REFONTE_LOGISTIK_CSS + REFONTE_FUHRPARK_CSS + REFONTE_PERSONAL_CSS + REFONTE_LOHN_CSS + REFONTE_QM_CSS + REFONTE_VERWALTUNG_CSS) + TABLET_GESTE_CSS + TABLET_COQUE_CSS;   // 12.11 M2.reste-non-fait (403 tactile ; famille 2 : TABLET_GESTE_CSS, gestes de .main ; coque : side/kopf/ln dans tabletZiel + TABLET_COQUE_CSS, gestes de .side ; tout sous coarse) : la cure aussi sur tablette (pointer:coarse) ; sans side/kopf (coque, plus tard), ln (smart-f3), kommunikation/maapp (hors champ)
 export const REFONTE_CSS = MIT_PALETTE_JETONS(MIT_SCHRIFTGROESSE(REFONTE_SIDE_CSS + REFONTE_KOPF_CSS + REFONTE_SZENE_CSS + REFONTE_BASIS_CSS + REFONTE_ASSISTENZ_CSS + REFONTE_KOORDINATION_CSS + REFONTE_CONTROLLING_CSS + REFONTE_DISPO_CSS + REFONTE_LN_CSS + REFONTE_MATERIAL_CSS + REFONTE_KOMMUNIKATION_CSS + REFONTE_LOGISTIK_CSS + REFONTE_FUHRPARK_CSS + REFONTE_PERSONAL_CSS + REFONTE_LOHN_CSS + REFONTE_QM_CSS + REFONTE_VERWALTUNG_CSS + REFONTE_MAAPP_CSS + REFONTE_TELEFON_KLEBEND_CSS + REFONTE_TELEFON_ZIEL_CSS));

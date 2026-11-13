@@ -1,4 +1,4 @@
-> ## ✅ DÉCISION DE WILFRID, 24.10.2026 — L'ORDRE EST FIXÉ
+> ## ✅ DÉCISION DE PROPRIETAIRE, 24.10.2026 — L'ORDRE EST FIXÉ
 >
 > « Non : laisse le correctif non commis. K2 rejoue ou retire les 21 lignes
 > d'abord, puis il se commettra sans aucun rouge. »
@@ -124,7 +124,7 @@ que c'est impossible sans toucher une garde :
 
 * `gate-sweep.test.js` ne lit qu'**une** liste signée,
   `TORE-AUSSER-REGISTER.json` (43 entrées, et elle porte
-  `unterschrift_wilfrid`).
+  `unterschrift_proprietaire`).
 * Elle est indexée par **nom de porte** (`t.tor`), et ne sert qu'à la famille
   « porte inconnue ». Un sceau mort n'est pas une porte inconnue : il
   s'identifie par geste + fichier + ligne, et ne rentre pas dans cette forme.

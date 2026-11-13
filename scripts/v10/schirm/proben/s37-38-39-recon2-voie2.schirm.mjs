@@ -1,6 +1,6 @@
 // voie2 — recon d'appoint : structure de Wochenplan (Kasten B-A2-*, ajout
 // d'un homme a une case), formulaire Anträge (types reels), et Personalakte
-// de Daniel Frei (documents T2/T3/T4 medizinisch).
+// de Dorian Frei (documents T2/T3/T4 medizinisch).
 import { assurerAdministrator, naviZu, aufDerMaison } from "./_a9-navi.mjs";
 import { klickText } from "../../gemeinsam.mjs";
 
@@ -45,12 +45,12 @@ export const probe = {
       o.mesure("recon2_antraege_boutons", boutons.slice(0, 60));
     }
 
-    // ---- Personalakte Daniel Frei : documents
+    // ---- Personalakte Dorian Frei : documents
     const navS = await naviZu(page, o, "VERWALTUNG", "Stammdaten");
     if (navS.ok) {
       await o.attendre(1500);
-      const clicFrei = await klickText(page, "Daniel Frei");
-      o.mesure("recon2_clic_daniel_frei", clicFrei);
+      const clicFrei = await klickText(page, "Dorian Frei");
+      o.mesure("recon2_clic_dorian_frei", clicFrei);
       await o.attendre(1200);
       const corps = await page.evaluate(() => (document.body.innerText || "").replace(/\s+/g, " "));
       o.mesure("recon2_frei_apres_clic_corps", corps.slice(0, 800));
@@ -65,7 +65,7 @@ export const probe = {
       o.mesure("recon2_dokumente_corps_debut", corps.slice(0, 600));
     }
 
-    // ---- Lohn-Monat : ligne Yusuf Demir / Daniel Frei visibles sous Lohnbuchhaltung ?
+    // ---- Lohn-Monat : ligne Yusuf Demir / Dorian Frei visibles sous Lohnbuchhaltung ?
     const navSt2 = await naviZu(page, o, "VERWALTUNG", "Stammdaten");
     const rL = await (async () => {
       const bascule = await klickText(page, "Profil wechseln");

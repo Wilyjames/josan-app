@@ -1,7 +1,7 @@
 // ============================================================
 //  Z5 · 02.10.2026 — LA IST-ZEIT SE LIBÈRE, ET « GEPLANT » TOMBE ENFIN.
 //
-//  LE FAIT, signalé par Wilfrid sur capture : « Quelque soit ce que je change
+//  LE FAIT, signalé par Proprietaire sur capture : « Quelque soit ce que je change
 //  il y a toujours la phrase … Zeiten mit der Marke „geplant" stammen aus dem
 //  Plan … Ein so markierter Entwurf geht nicht an den Auftraggeber. »
 //
@@ -17,7 +17,7 @@
 //   ① sans marque, la Ist-Zeit est saisie mais ne vaut pas : `ist: false` ;
 //   ② avec « ok », elle vaut : `ist: true`, et ce sont SES bornes qui portent ;
 //   ③ TÉMOIN POSITIF : la marque est la SEULE différence entre les deux ;
-//   ④ les rôles que Wilfrid a nommés libèrent, les autres sont refusés avec
+//   ④ les rôles que Proprietaire a nommés libèrent, les autres sont refusés avec
 //     un motif, jamais en silence ;
 //   ⑤ la liste DÉRIVE de celle du décompte : un nom retapé à la main ici
 //     s'écarterait le jour où l'autre liste bouge ;
@@ -54,7 +54,7 @@ describe("Z5 · la Ist-Zeit se libère, et « geplant » tombe", () => {
     expect(IST_MARKE_OK, "la valeur que `istEinsatz` relit").toBe("ok");
   });
 
-  it("④ les quatre rôles nommés par Wilfrid libèrent, les autres sont refusés avec un motif", () => {
+  it("④ les quatre rôles nommés par Proprietaire libèrent, les autres sont refusés avec un motif", () => {
     for (const r of ["lnb", "lohn", "chefin", "master"]) {
       expect(istFreigabeRolleFehler(r), r + " libère").toBe("");
     }

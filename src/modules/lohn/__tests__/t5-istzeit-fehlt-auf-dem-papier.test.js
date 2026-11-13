@@ -3,7 +3,7 @@ import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : O
 //  23.10.2026 · TRAIN 5 · #13 — « ISTZEIT MANQUANTE » SUR LE STUNDENZETTEL
 //  IMPRIMÉ, PAS SEULEMENT À L'ÉCRAN.
 //
-//  Doctrine (Wilfrid, 23.10, relayée par la principale) : « sans Istzeit, la
+//  Doctrine (Proprietaire, 23.10, relayée par la principale) : « sans Istzeit, la
 //  journée se paie sur le plan, avec l'avertissement "Istzeit manquante" sur
 //  le Stundenzettel ». Le calcul ne bouge pas.
 //

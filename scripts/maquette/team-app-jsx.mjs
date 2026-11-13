@@ -1,4 +1,4 @@
-// KOMM-DESIGN 08.11.2026 — CONVERSION AUTOMATIQUE de la maquette Team (ordre de Wilfrid, relayé par A) :
+// KOMM-DESIGN 08.11.2026 — CONVERSION AUTOMATIQUE de la maquette Team (ordre de Proprietaire, relayé par A) :
 // personne ne réécrit l'écran à la main. Ce script :
 //   1. ouvre p/team-app.html dans Chromium (la maquette se construit en JS : son HTML statique est vide,
 //      le DOM rendu EST l'écran) à la taille de l'iframe de 10-Team en 1440×900 (1130×830, vue « Ganzes Team ») ;
@@ -84,7 +84,7 @@ try {
 } finally { await browser.close(); }
 
 process.stdout.write(`// ============================================================
-//  GÉNÉRÉ par scripts/maquette/team-app-jsx.mjs depuis la maquette de Wilfrid
+//  GÉNÉRÉ par scripts/maquette/team-app-jsx.mjs depuis la maquette de Proprietaire
 //  (coord/uebergabe, maquettes/kommunikation/p/team-app.html, DOM rendu à 1130×830).
 //  CONVERSION BRUTE : ne pas éditer à la main — relancer le script. Les données de démo
 //  de la maquette (MA-1 …) sont celles de la maquette ; elles seront remplacées par les

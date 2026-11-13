@@ -1,5 +1,5 @@
 // ============================================================
-//  SIM5 — Kraftstoff, NOUVEL ORDRE DE WILFRID (23.10, relais) :
+//  SIM5 — Kraftstoff, NOUVEL ORDRE DE PROPRIETAIRE (23.10, relais) :
 //  « pour le carburant au nveau des parametres, il faut ajouter un endroit
 //    ou on met einstellen la tolerance.. »
 //  UNE seule valeur (schwelleProzent / verbrauchRegeln, deja construite et

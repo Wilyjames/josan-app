@@ -52,7 +52,7 @@ describe("n°140 · le repli de geocode ne franchit plus la frontière", () => {
     const n = (GEO.match(/nominatim\.openstreetmap\.org\/search\?format=json&limit=1&countrycodes=de/g) || []).length;
     expect(n, "Nominatim direct + Nominatim après simplifyAddr").toBe(2);
     // PRÉMISSE RÉÉCRITE AVEC SA SOURCE (train 4) : ced4a6a73 (ordre de
-    // Wilfrid du 23.10, `adresseAusText`) a fait naître une TROISIÈME porte
+    // Proprietaire du 23.10, `adresseAusText`) a fait naître une TROISIÈME porte
     // Nominatim, qui demande en plus le détail de l'adresse
     // (`addressdetails=1`). Elle porte la même frontière (`countrycodes=de`,
     // puis `adresseAusNominatim` refuse tout `country_code` autre que « de »).

@@ -1,5 +1,5 @@
 // ============================================================
-//  LES QUATRE DÉCISIONS DE WILFRID — 08.08.2026
+//  LES QUATRE DÉCISIONS DE PROPRIETAIRE — 08.08.2026
 //
 //  Elles closent les questions ouvertes de la campagne des 500 scénarios.
 //  Chacune est gravée ici pour qu'aucune relecture future ne la défasse

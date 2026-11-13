@@ -346,7 +346,7 @@ const _lnManagementRepositoryRoh = {
   },
 
   // ============================================================
-  //  04.09.2026 — WILFRID TRANCHE : UN LN ACCEPTÉ S'INVALIDE.
+  //  04.09.2026 — PROPRIETAIRE TRANCHE : UN LN ACCEPTÉ S'INVALIDE.
   //
   //  CE QUI ÉTAIT MESURÉ (audit ENTSCHEIDUNGEN-OHNE-RUECKWEG, ligne 92) :
   //  `akzeptieren` (juste au-dessus) écrit `st:"geprueft"` — le document est
@@ -750,7 +750,7 @@ const _lnManagementRepositoryRoh = {
   },
 
   // ============================================================
-  //  04.09.2026 — WILFRID TRANCHE : UN LEISTUNGSZEITRAUM CONFIRMÉ SE RETIRE
+  //  04.09.2026 — PROPRIETAIRE TRANCHE : UN LEISTUNGSZEITRAUM CONFIRMÉ SE RETIRE
   //  (audit SZENARIEN-100, ligne 95).
   //
   //  CE QUI ÉTAIT MESURÉ : `boxAkzeptieren` / `boxManuellZuordnen` posent le
@@ -875,7 +875,7 @@ const _lnManagementRepositoryRoh = {
     // déjà posée à la corbeille et écrivait une ligne de plus.
     if (alt && alt.fileId && alt.fileId === fileId && alt.st === "hochgeladen")
       return { ln: ln0, rec: alt };
-    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — ET QUAND
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — ET QUAND
     // LE DEPOT NE NOMME PAS SON FICHIER. La garde du dessus est armee par le
     // `fileId` : un depot SANS fileId — le chemin du Drehbuch, que la mesure de
     // K2 nomme `state:ln.undefined` — la laissait inerte. Mesure du banc rouge :
@@ -939,7 +939,7 @@ const _lnManagementRepositoryRoh = {
   /** Gestion des fichiers reçus (Wortlaut) : bearbeiten & löschen. Supprime le
    *  fichier, garde les métadonnées (statut/nom/Nachweis) — miroir SpeicherView. */
   // ============================================================
-  //  04.09.2026 — WILFRID TRANCHE : UN NACHWEIS NE S'ÉVAPORE PAS
+  //  04.09.2026 — PROPRIETAIRE TRANCHE : UN NACHWEIS NE S'ÉVAPORE PAS
   //  (audit SZENARIEN-100, ligne 97).
   //
   //  CE QUI ÉTAIT MESURÉ : `sSet("file:" + fileId, null)` DÉTRUISAIT le
@@ -1198,7 +1198,7 @@ const _lnManagementRepositoryRoh = {
     // (`vorher`), ou il va (`nachher`) et ce qui a ete remplace
     // (`details.ersetzt` : auteur, note, proposition ou non, multiple ou non).
     // La premiere pose ne change pas de forme. Refuser le remplacement a un
-    // profil hors `ln` serait une regle de droit : elle est posee a Wilfrid,
+    // profil hors `ln` serait une regle de droit : elle est posee a Proprietaire,
     // la porte ne la tranche pas.
     const ersetzt = altZu ? {
       von: altZu.von || null, note: altZu.note || null,
@@ -1283,14 +1283,14 @@ export const lnManagementRepository = seriellesRepository(LN_KEY, _lnManagementR
   // 17.09.2026 — domaine `ln`. LES SIX PORTES DU POSTFACH prennent `dateien` :
   // le Baustellen-Postfach y admet deja le Teamleiter et le Kraftstoff
   // (BaustellenPostfach.jsx : DARF_LN, DARF_TANK), que `ln` ne nomme pas.
-  // 24.09.2026 (bloc BE, tour 6c, decision de Wilfrid) — `tankbelegZuordnen`
+  // 24.09.2026 (bloc BE, tour 6c, decision de Proprietaire) — `tankbelegZuordnen`
   // prend `tankbeleg_zuordnung` (roles.js) : `ln` + le Kraftstoff, qui pose
   // depuis son Leitstand la Zuordnung qu il pouvait deja defaire. Les portes
   // Freigeben/Verwerfen restent sous `ln`. MAIS POSER, C EST AUSSI REMPLACER
   // (voir `tankbelegZuordnen`) : le Kraftstoff peut, sans Grund, rendre
   // comptable une proposition de la machine, deplacer une Zuordnung du
   // LN-Management, aplatir un rattachement multiple. Le journal le dit
-  // (`vorher`, `details.ersetzt`) ; le refuser est une question posee a Wilfrid.
+  // (`vorher`, `details.ersetzt`) ; le refuser est une question posee a Proprietaire.
   wache: torWache("ln", {
     je: { lnHochladen: "dateien", boxManuellZuordnen: "dateien", dateiLoeschen: "dateien", tankbelegAufheben: "dateien", tankbelegDateiLoeschen: "dateien", tankbelegMehrfachZuordnen: "dateien", tankbelegZuordnen: "tankbeleg_zuordnung" },
     ohneWache: ["list", "tankbelegZuordnungList", "verlaufListe"],   // W4 · 27.10.2026 : verlaufListe est une LECTURE (le Verlauf LN, smoke Staging tl/qm)
@@ -1593,7 +1593,7 @@ function lnHochladenRecBauen(alt, { fileId, fname, akteur, von, bis, tage, clien
   // déjà posée à la corbeille et écrivait une ligne de plus.
   if (alt && alt.fileId && alt.fileId === fileId && alt.st === "hochgeladen")
     return { gleich: true };
-  // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — ET QUAND
+  // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — ET QUAND
   // LE DEPOT NE NOMME PAS SON FICHIER. La garde du dessus est armee par le
   // `fileId` : un depot SANS fileId — le chemin du Drehbuch, que la mesure de
   // K2 nomme `state:ln.undefined` — la laissait inerte. Mesure du banc rouge :

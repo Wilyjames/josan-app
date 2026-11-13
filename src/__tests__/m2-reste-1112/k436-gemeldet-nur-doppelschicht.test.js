@@ -55,6 +55,7 @@ const ERLAUBT = {
   "src/modules/ln/components/LnwVorbereitung.jsx": [2, AUTRE_SENS],
   "src/modules/maDesign2/stunden/Stunden.jsx": [1, AUTRE_SENS],
   "src/modules/material/nichterhalten.js": [1, AUTRE_SENS],
+  "src/modules/smart/gedaechtnisRepository.js": [1, AUTRE_SENS + " (josan-g18 : la cloche de la veille ne sonne qu'une fois ; OUI M1 10:01Z)"],
 };
 
 describe("436 · « gemeldet » ne fonde aucune indication hors Doppelschicht", () => {

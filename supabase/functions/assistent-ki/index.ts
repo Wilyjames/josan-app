@@ -1,4 +1,4 @@
-// Edge Function "assistent-ki" — 27.10.2026, choix de Wilfrid : « Cloudflare
+// Edge Function "assistent-ki" — 27.10.2026, choix de Proprietaire : « Cloudflare
 // Workers AI » (gratuit, sur le compte Cloudflare déjà existant ; le premier
 // fournisseur choisi n'avait pas de plan gratuit pour lui), « Répondre + proposer ».
 //

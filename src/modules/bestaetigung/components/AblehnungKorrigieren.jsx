@@ -1,5 +1,5 @@
 // ============================================================
-//  AblehnungKorrigieren — HOTFIX 10.11.2026 (Wilfrid).
+//  AblehnungKorrigieren — HOTFIX 10.11.2026 (Proprietaire).
 //
 //  « qu'il soit possible de rattraper une Schicht qui a été abgelehnt, avec
 //  Grund, donc wieder la bestätigen, et ensuite les heures doivent être

@@ -159,7 +159,7 @@ export async function zipBauen(dateien, jetzt = new Date()) {
 // ------------------------------------------------------------
 //  SIM5 · X05 (22.10.2026) — LA NOTE QUI REMPLACE UN INVENTAIRE ABSENT.
 //  Décision CONSIGNES §0 bis « 22.10 — BLANC-O4-X05-04 » (coordinateur
-//  cloud, délégation de Wilfrid, hors des trois réserves).
+//  cloud, délégation de Proprietaire, hors des trois réserves).
 //
 //  Les deux portes d'archive fabriquent leur inventaire en PDF dans un
 //  `try` ; quand il échoue, le dossier partait SANS lui et personne ne

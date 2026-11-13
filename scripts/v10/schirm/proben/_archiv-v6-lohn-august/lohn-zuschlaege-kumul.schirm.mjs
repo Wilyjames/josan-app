@@ -48,7 +48,7 @@
 //  RÉVISION DE LA NUIT DU 02→03.09.2026 — CE QUI A CHANGÉ SOUS LA SONDE.
 //  Cette nuit, HORS du moteur, 32 agents de mesure ont déposé 245 constats
 //  (73 graves confirmés, registre K-1452..K-1524 ; le dossier des règles
-//  K-1525 est clos par K-1542, Wilfrid ayant retenu toutes les
+//  K-1525 est clos par K-1542, Proprietaire ayant retenu toutes les
 //  recommandations), puis 45 agents de réparation en ont refermé la
 //  quasi-totalité (docs/AUTOPILOT/V10/AGENTEN-BILAN-2026-09-02.md).
 //  Leurs bancs vivent sous src/**/__tests__/agenten-<territoire>-*.test.js

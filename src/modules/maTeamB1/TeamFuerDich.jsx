@@ -111,7 +111,7 @@ export default function TeamFuerDich({ daten = null, sendet = {}, zahlen = {}, g
             ))}
           </section>
         ))}
-        {/* FIX-TEAM 09.11 (Wilfrid : la pilule Mitteilungen disparaît, Team la remplace) : les avis du MA (cloche) vivent ici, rien de perdu */}
+        {/* FIX-TEAM 09.11 (Proprietaire : la pilule Mitteilungen disparaît, Team la remplace) : les avis du MA (cloche) vivent ici, rien de perdu */}
         {hinweise.length > 0 && (<section data-gruppe="hinweise" data-anker="ma-team-b1.hinweise">
           <div className="mx-sec-h"><h3>{"Hinweise"}</h3><small>{hinweise.length}</small></div>
           {hinweise.map((r) => (

@@ -140,7 +140,7 @@
   "anmeldung_im_fenster": {
     "ja": false,
     "code": "kein_couloir",
-    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Proprietaire (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
     "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-verwaltung\\JOSAN-COULOIR.json absent)"
   },
   "profilwahl": {

@@ -1,0 +1,46 @@
+{
+ "auteur": "M1.ba-14",
+ "pour": "A.chef-uniques",
+ "datei": "src/legacy/App.jsx",
+ "zeilen_vorher": 22520,
+ "regel": "remplacement de lignes, aucune insertion ; chaque ligne nouvelle commence par l ancienne, sauf F3 et F5 (ajout dans l expression)",
+ "basis": "41e9dfc9f7",
+ "faute": [
+  {
+   "id": "F1",
+   "zeile": 620,
+   "vorher": "import { globalDemoStatus } from \"../modules/demo/global.js\";",
+   "nachher": "import { globalDemoStatus } from \"../modules/demo/global.js\"; import EinsatzProjektChip from \"../modules/projekte/components/EinsatzProjektChip.jsx\"; import ProjektFacette from \"../modules/projekte/components/ProjektFacette.jsx\";   /* T51-W1 : ligne remplacée, App.jsx reste à 22520 */"
+  },
+  {
+   "id": "F3",
+   "zeile": 6525,
+   "vorher": "  const hasFilter=!!(query||F.status||F.kunde||F.ma||F.funktion||F.auto);",
+   "nachher": "  const hasFilter=!!(query||F.status||F.kunde||F.ma||F.funktion||F.auto||F.projekt);"
+  },
+  {
+   "id": "F4",
+   "zeile": 6531,
+   "vorher": "    if(F.kunde&&clean(D.kunde)!==F.kunde)return false;",
+   "nachher": "    if(F.kunde&&clean(D.kunde)!==F.kunde)return false;if(F.projekt&&!F.projekt.passt(b,d))return false;"
+  },
+  {
+   "id": "F2",
+   "zeile": 10284,
+   "vorher": "              pruefen={()=>monatUrteil(d)} onCommit={(v)=>setDay(bi,d,\"pnr\",v)}/></span>",
+   "nachher": "              pruefen={()=>monatUrteil(d)} onCommit={(v)=>setDay(bi,d,\"pnr\",v)}/></span><EinsatzProjektChip block={b} d={d} drole={drole} tt={tt}/>"
+  },
+  {
+   "id": "F5",
+   "zeile": 11933,
+   "vorher": "      const nf=[filters.status,filters.kunde,filters.ma,filters.funktion,filters.auto].filter(v=>v&&v!==false).length;",
+   "nachher": "      const nf=[filters.status,filters.kunde,filters.ma,filters.funktion,filters.auto,filters.projekt].filter(v=>v&&v!==false).length;"
+  },
+  {
+   "id": "F6",
+   "zeile": 11942,
+   "vorher": "          <JosanWahl value={filters.kunde} onChange={e=>setFilters({...filters,kunde:e.target.value})}><option value=\"\">{tt(\"Kunde: alle\")}</option>{kunden.map(k=><option key={k} value={k}>{k}</option>)}</JosanWahl>",
+   "nachher": "          <JosanWahl value={filters.kunde} onChange={e=>setFilters({...filters,kunde:e.target.value})}><option value=\"\">{tt(\"Kunde: alle\")}</option>{kunden.map(k=><option key={k} value={k}>{k}</option>)}</JosanWahl><ProjektFacette week={week} filters={filters} setFilters={setFilters} drole={drole} tt={tt}/>"
+  }
+ ]
+}

@@ -28,7 +28,7 @@
 //  Verlauf avant → après relue, et le bouton présent pour le rôle qui
 //  écrit, absent pour celui qui ne fait que lire.
 //
-//  RÈGLE APPLIQUÉE (Wilfrid, 04.09.2026) : « toute décision tranchée reste
+//  RÈGLE APPLIQUÉE (Proprietaire, 04.09.2026) : « toute décision tranchée reste
 //  RÉVISABLE par un rôle habilité, avec un MOTIF obligatoire, une ligne de
 //  Verlauf avant/après, la cloche au demandeur quand il y en a un, et le
 //  verrou du mois clos qui refuse. »

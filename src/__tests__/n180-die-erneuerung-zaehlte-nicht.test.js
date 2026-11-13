@@ -50,7 +50,7 @@ const ALT = { id: "d-alt", mitarbeiterId: "3r9br6e", typId: "typ-bahn",
   ausgestelltAm: "2024-01-15", ablaufAm: "2025-06-30", deletedAt: null };
 const NEU = { id: "d-neu", mitarbeiterId: "3r9br6e", typId: "typ-bahn",
   ausgestelltAm: "2026-08-01", ablaufAm: "2028-08-01", deletedAt: null,
-  pruefung: { status: "geprueft", am: "2026-08-14T00:48:45.409Z", wer: "wilfried_r@yahoo.fr" } };
+  pruefung: { status: "geprueft", am: "2026-08-14T00:48:45.409Z", wer: "ma-4@example.invalid" } };
 
 const liste = (docs) => laeuftAbListe(docs, TYPEN, MA, NOW);
 

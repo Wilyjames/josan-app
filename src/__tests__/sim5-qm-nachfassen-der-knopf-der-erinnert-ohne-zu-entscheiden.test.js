@@ -11,7 +11,7 @@
 //  la file existe. Les faire separement aurait voulu dire poser un bouton sur
 //  une demande absente : je les livre ensemble et je dis pourquoi.
 //
-//  CE QUE L ECRAN NE FAIT PAS, ET C EST L INTERDIT DE WILFRID DU 22.10 21h05 :
+//  CE QUE L ECRAN NE FAIT PAS, ET C EST L INTERDIT DE PROPRIETAIRE DU 22.10 21h05 :
 //  « le QM pointe, il ne decide rien ». Le seul geste offert est la RELANCE —
 //  le domaine lui-meme s appelle « Nachfassen (Erinnerung ohne Entscheidung) »
 //  dans `SCHREIB_BEREICHE`. Aucun annehmen, aucun ablehnen, aucun montant.

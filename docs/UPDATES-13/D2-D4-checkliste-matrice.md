@@ -295,7 +295,7 @@ Autrement dit, le contenu riche du Baustellen-Postfach est disponible à la sema
 
 Deux autres conséquences de la maille méritent d être notées. La ligne unique `SICHERUNGSAUFSICHT (SA)` de la section `C` suppose une seule Sakra, alors que six semaines en voient plusieurs se succéder. Et la période `__.__.____ - __.__.____` de l en-tête suppose une continuité, alors que l annexe Personal des exemples montre des intervalles discontinus, par exemple `13.08. - 30.08., 07.09. - 10.09.`, donc un chantier qui s interrompt puis reprend.
 
-## 6. Ce qui reste à trancher par Wilfrid
+## 6. Ce qui reste à trancher par Proprietaire
 
 1. **La propriété de la mesure.** Faut-il ajouter au modèle de Schicht un champ disant que la mesure n est pas de JOSAN, et si oui à quel niveau, le jour, le bloc ou le chantier ? Tant qu il n existe pas, 112 marques du classeur de Dispo restent hors de l application, et toute fiche générée les taira. Une décision de conception, donc pour vous.
 

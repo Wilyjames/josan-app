@@ -333,7 +333,7 @@ async function main() {
     const k = readFileSync(resolve(VERSAND, f)).length;
     console.log("  · versand/" + f.padEnd(34) + Math.round(k / 1024) + " ko");
   }
-  // ---- PDF, un par fichier autonome (demande de Wilfrid, 24.09 au soir)
+  // ---- PDF, un par fichier autonome (demande de Proprietaire, 24.09 au soir)
   const b = await puppeteer.launch({ executablePath: CHROME, headless: "new", args: ["--allow-file-access-from-files"] });
   const page = await b.newPage();
   const nurPdf = process.env.JOSAN_EINF_PDF; // ex. « de-03 » : un seul PDF, pour relire vite

@@ -1,7 +1,7 @@
 // ============================================================
 //  Wortlaut 456 ④ (08.10.2026) — UN ORDRE DANS LE FIL DE L'ASSISTANT.
 //  (Concept V5 SMART V2 §7.2 : l'aperçu avant le oui, le compte rendu exact,
-//   réversible là où la porte le permet ; réponse 10 de Wilfrid : défaire le
+//   réversible là où la porte le permet ; réponse 10 de Proprietaire : défaire le
 //   plan et envoyer un second message.)
 //
 //  CE COMPOSANT N'OUVRE AUCUNE PORTE. Il montre l'aperçu (`vorschau`) ou ce
@@ -42,6 +42,21 @@ function Bericht({ bericht, anker }) {
  * @param {boolean}  [p.busy]
  * @param {Function} [p.onJa] / [p.onNein] / [p.onZurueck]
  */
+/** G1 (12.11.2026) — le nombre et les motifs d'un contrôle qui en porte (le
+ *  Zwilling) ; rien pour les autres, donc rendu identique quand AUS. */
+function pruefungZahl(p) {
+  if (!p || typeof p.zahl !== "number") return null;
+  const g = Array.isArray(p.gruende) ? p.gruende : [];
+  const u = Array.isArray(p.unsicher) ? p.unsicher : [];
+  const v = Array.isArray(p.vorbehalt) ? p.vorbehalt : [];
+  return (<>
+    {": "}<b data-anker="assistent.befehl.zwilling.zahl">{p.zahl}</b> {tt("Konflikte")}
+    {g.length ? <> — <span data-anker="assistent.befehl.zwilling.gruende">{g.map((x) => tt(x)).join(" · ")}</span></> : null}
+    {u.length ? <> · {tt("zu bestätigen")}: {u.map((x) => tt(x)).join(" · ")}</> : null}
+    {v.length ? <> · {tt("nicht gelesen")}: {v.map((x) => tt(x)).join(", ")}</> : null}
+  </>);
+}
+
 export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stand = "offen", busy = false,
   onJa = null, onNein = null, onZurueck = null }) {
   if (!befehl) return null;
@@ -65,7 +80,7 @@ export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stan
                 <dl>{befehl.entwurf.zeilen.map(([k, w]) => <div key={k}><dt>{tt(k)}</dt><dd>{w}</dd></div>)}</dl>
               ) : null}
               <ul data-anker="assistent.befehl.pruefungen">
-                {(befehl.pruefungen || []).map((p) => <li key={p.art} data-pruefung={p.art} data-stand={p.stand}>{tt(p.text)}</li>)}
+                {(befehl.pruefungen || []).map((p) => <li key={p.art} data-pruefung={p.art} data-stand={p.stand}>{tt(p.text)}{pruefungZahl(p)}</li>)}
               </ul>
             </div>
           ) : null}
