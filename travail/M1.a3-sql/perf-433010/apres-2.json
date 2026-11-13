@@ -1,0 +1,73 @@
+{
+ "ms_median": {
+  "vorher": {
+   "schreibbar je Aufruf / master": 0.54,
+   "lesbar je Aufruf / master": 0.682,
+   "authorize je Aufruf / master": 0.139,
+   "PATCH-Policy USING+CHECK state:conf2 (Serverzeit) / master": 2.451,
+   "PATCH-Policy USING+CHECK app:stammdaten (Serverzeit) / master": 1.159,
+   "schreibbar je Aufruf / dispo_el": 0.674,
+   "lesbar je Aufruf / dispo_el": 0.764,
+   "authorize je Aufruf / dispo_el": 0.27,
+   "PATCH-Policy USING+CHECK state:conf2 (Serverzeit) / dispo_el": 2.148,
+   "PATCH-Policy USING+CHECK app:stammdaten (Serverzeit) / dispo_el": 1.596,
+   "schreibbar je Aufruf / qm": 1.317,
+   "lesbar je Aufruf / qm": 0.818,
+   "authorize je Aufruf / qm": 0.387,
+   "PATCH-Policy USING+CHECK state:conf2 (Serverzeit) / qm": 2.536,
+   "PATCH-Policy USING+CHECK app:stammdaten (Serverzeit) / qm": 3.103,
+   "schreibbar je Aufruf / ma": 0.761,
+   "lesbar je Aufruf / ma": 0.674,
+   "authorize je Aufruf / ma": 0.138,
+   "PATCH-Policy USING+CHECK state:conf2 (Serverzeit) / ma": 1.758,
+   "PATCH-Policy USING+CHECK app:stammdaten (Serverzeit) / ma": 1.542,
+   "Policy app_lesen (EXPLAIN ANALYZE, select key from app_state) / dispo_el": 7.573
+  },
+  "nachher": {
+   "schreibbar je Aufruf / master": 0.357,
+   "lesbar je Aufruf / master": 0.438,
+   "authorize je Aufruf / master": 0.081,
+   "PATCH-Policy USING+CHECK state:conf2 (Serverzeit) / master": 1.931,
+   "PATCH-Policy USING+CHECK app:stammdaten (Serverzeit) / master": 0.872,
+   "schreibbar je Aufruf / dispo_el": 0.356,
+   "lesbar je Aufruf / dispo_el": 0.416,
+   "authorize je Aufruf / dispo_el": 0.082,
+   "PATCH-Policy USING+CHECK state:conf2 (Serverzeit) / dispo_el": 2.063,
+   "PATCH-Policy USING+CHECK app:stammdaten (Serverzeit) / dispo_el": 0.794,
+   "schreibbar je Aufruf / qm": 0.485,
+   "lesbar je Aufruf / qm": 0.427,
+   "authorize je Aufruf / qm": 0.08,
+   "PATCH-Policy USING+CHECK state:conf2 (Serverzeit) / qm": 2.158,
+   "PATCH-Policy USING+CHECK app:stammdaten (Serverzeit) / qm": 1.206,
+   "schreibbar je Aufruf / ma": 0.521,
+   "lesbar je Aufruf / ma": 0.455,
+   "authorize je Aufruf / ma": 0.079,
+   "PATCH-Policy USING+CHECK state:conf2 (Serverzeit) / ma": 0.93,
+   "PATCH-Policy USING+CHECK app:stammdaten (Serverzeit) / ma": 1.129,
+   "Policy app_lesen (EXPLAIN ANALYZE, select key from app_state) / dispo_el": 4.399
+  }
+ },
+ "plaene": {
+  "vorher": [
+   "Seq Scan on app_state (actual time=3.635..7.624 rows=4.00 loops=1)",
+   "  Filter: app_state_lesbar(key)",
+   "  Rows Removed by Filter: 4",
+   "  Buffers: shared hit=296",
+   "Planning Time: 0.170 ms",
+   "Execution Time: 7.657 ms"
+  ],
+  "nachher": [
+   "Seq Scan on app_state (actual time=2.173..4.513 rows=4.00 loops=1)",
+   "  Filter: app_state_lesbar(key)",
+   "  Rows Removed by Filter: 4",
+   "  Buffers: shared hit=127",
+   "Planning Time: 0.100 ms",
+   "Execution Time: 4.542 ms"
+  ]
+ },
+ "rollen_von_je_10_schreibbar_in_einer_transaktion": {
+  "vorher": 26,
+  "nachher": 1
+ },
+ "role_permissions_plan": "Index Only Scan using role_permissions_permission_rolle_idx on role_permissions rp |   Index Cond: ((permission = 'x'::text) AND (rolle = ANY ('{lohn}'::rolle[])))"
+}
