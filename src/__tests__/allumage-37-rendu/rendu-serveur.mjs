@@ -31,7 +31,12 @@ const CLES = { notiz: ["fuhrpark:fahrzeug_notiz_eng", "an"], maregel: ["app_stat
 if (!CLES[SATZ]) { console.error("--satz notiz|maregel|austritt"); process.exit(2); }
 const [CLE, WERT] = CLES[SATZ];
 // état de prod commun aux deux mondes (AUS et EIN), pour austritt : le masque ÉCRAN est déjà allumé en prod.
-const BASIS = SATZ === "austritt" ? { "verlauf:lohnsatz_maske": "an" } : {};
+// v3 (nav37b …xxl3) : le monde porte les MODES de prod qui touchent la clé (instantané prod-read-from-1112.json, lu par A
+// le 12.11 08:49Z), dans AUS ET dans EIN. Sans eux, l'écran lit une autre source qu'en prod (verlauf=kv par défaut ici).
+const PROD = JSON.parse(fs.readFileSync(new URL("./prod-read-from-1112.json", import.meta.url), "utf8")).read_from;
+const MODE = { austritt: /^verlauf(:kv)?$/, notiz: /^(kraftstoff|kvs:fuhrpark(:seit)?)$/, maregel: /^(eigen_zeile\.|antraege|kvs:antraege|abwesenheit:)/ }[SATZ];
+const BASIS = { ...Object.fromEntries(Object.entries(PROD).filter(([k]) => MODE.test(k))),
+  ...(SATZ === "austritt" ? { "verlauf:lohnsatz_maske": "an" } : {}) };   // lohnsatz_maske : allumée en prod le 13.11 06:01Z
 const FAKE = "https://bank.supabase.co";
 const HOST = "bank.staging.localhost";
 const DIST = path.resolve(arg("dist", path.join(process.env.BANK_TMP || "/tmp", "rendu-37-dist")));
@@ -145,6 +150,13 @@ await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const APP = `http://${HOST}:${server.address().port}/`;
 const { db } = await weltBauen({ log: (s) => console.error("[welt] " + s) });
 await db.query(`update public.app_config set value = coalesce(value, '{}'::jsonb) || $1::jsonb where key = 'read_from'`, [JSON.stringify({ ...BASIS, ...(EIN ? { [CLE]: WERT } : {}) })]);
+// notiz : le monde n'a aucun véhicule ; 3 véhicules INVENTÉS (une note libre, un objet daten, un TÜV expiré), mêmes dans AUS et EIN.
+if (SATZ === "notiz") {
+  for (const [kz, typ, l100, tuev, notiz] of [["RB-RN 101", "auto", 6.5, "2027-06-30", "Rendu Notiz eins"], ["RB-RN 202", "bus", 9.8, "2026-02-01", "Rendu Notiz zwei"], ["RB-RN 303", "auto", null, "2027-12-31", null]]) {
+    await db.query(`insert into public.fahrzeuge (kennzeichen, typ, verbrauch_l_100km, tuev_bis, notiz, daten) values ($1, $2::public.fahrzeug_typ, $3, $4::date, $5, $6::jsonb)`,
+      [kz, typ, l100, tuev, notiz, JSON.stringify({ kennzeichen: kz, notiz })]);
+  }
+}
 // austritt : une sortie INVENTÉE avec Stundenlohn (même forme que la ligne a2e-satz du banc pglite de a2-droits).
 if (SATZ === "austritt") {
   const akteur = KONTEN.find((k) => k.drole === "master").id;
@@ -252,9 +264,39 @@ async function schirm(sitz, s) {
     if (BILDER) await page.screenshot({ path: path.join(BILDER, `${EIN ? "ein" : "aus"}-${s.nr}-danach.png`) }).catch(() => {});
     await page.keyboard.press("Escape").catch(() => {});
   }
+  const nVorSonde = sitz.rest_log.length;   // les appels de la sonde ne comptent pas dans le jugement « REST en erreur neuf »
+  if (s.sonde && SATZ === "notiz") {
+    // appel DIRECT au serveur (double), avec la session du profil : la liste (sans notiz) et la colonne notiz.
+    r.sonde = await page.evaluate(async (fake) => {
+      const k = Object.keys(localStorage).find((x) => /auth-token/.test(x));
+      const tok = k ? (JSON.parse(localStorage.getItem(k)) || {}).access_token : null;
+      if (!tok) return { fehler: "kein Token" };
+      const h = { apikey: "sb_publishable_bank", Authorization: "Bearer " + tok };
+      const liste = await fetch(fake + "/rest/v1/fahrzeuge?select=id,kennzeichen,tuev_bis&kennzeichen=like.RB-RN*", { headers: h });
+      const lt = await liste.text(); let ln = null; try { const b = JSON.parse(lt); ln = Array.isArray(b) ? b.length : null; } catch { /* rien */ }
+      const notiz = await fetch(fake + "/rest/v1/fahrzeuge?select=kennzeichen,notiz&kennzeichen=like.RB-RN*", { headers: h });
+      const nt = await notiz.text();
+      return { listeStatus: liste.status, listeN: ln, notizStatus: notiz.status, notizGesehen: /Rendu Notiz/.test(nt) };
+    }, FAKE).catch((e) => ({ fehler: String(e).slice(0, 200) }));
+  } else if (s.sonde) {
+    // appel DIRECT au serveur (double), avec la session du profil : RPC verlauf_seite et lecture d'event_log.
+    r.sonde = await page.evaluate(async (fake) => {
+      const k = Object.keys(localStorage).find((x) => /auth-token/.test(x));
+      const tok = k ? (JSON.parse(localStorage.getItem(k)) || {}).access_token : null;
+      if (!tok) return { fehler: "kein Token" };
+      const h = { apikey: "sb_publishable_bank", Authorization: "Bearer " + tok, "content-type": "application/json" };
+      const rpc = await fetch(fake + "/rest/v1/rpc/verlauf_seite", { method: "POST", headers: h, body: JSON.stringify({ p_domaene: "stammdaten", p_limit: 500 }) });
+      const rt = await rpc.text();
+      const dir = await fetch(fake + "/rest/v1/event_log?select=ref_text,payload&ref_text=eq.rendu-a2e-satz", { headers: h });
+      const dt = await dir.text();
+      const lohn = (t) => /"stundenlohn"\s*:\s*17\.5/.test(t);
+      let dn = null; try { const b = JSON.parse(dt); dn = Array.isArray(b) ? b.length : null; } catch { /* rien */ }
+      return { rpcStatus: rpc.status, rpcZeile: /rendu-a2e-satz/.test(rt), rpcLohn: lohn(rt), direktStatus: dir.status, direktN: dn, direktLohn: lohn(dt) };
+    }, FAKE).catch((e) => ({ fehler: String(e).slice(0, 200) }));
+  }
   r.konsole = sitz.konsole.slice(k0); r.fremd = sitz.fremd.slice(f0);
   // journal REST de l'écran, à partir de l'ouverture de la session (le chargement compte : l'app lit au démarrage).
-  r.rest = sitz.rest_log.slice(0);
+  r.rest = sitz.rest_log.slice(0, nVorSonde);
   r.restFehler = [...new Set(r.rest.filter((x) => x.status >= 400).map((x) => x.m + " " + x.pfad + " " + x.status))];
   r.lohnGesehen = r.rest.some((x) => x.lohn);
   r.fahrzeugeN = (r.rest.filter((x) => x.m === "GET" && /^fahrzeuge$/.test(x.pfad) && x.status < 400).map((x) => x.n).pop()) ?? null;
@@ -278,14 +320,19 @@ const SAETZE = {
   notiz: [
     MA("notiz-ma-tank", "tank"),
     // « Neue Anfrage » (TankMa.jsx:84) ouvre TankBlattNeu → KraftstoffAnfrage, qui lit la liste des véhicules (kraftstoff/repository.js:2580).
-    MA("notiz-ma-anfrage", "tank", { klickText: "Neue Anfrage", wurzel: "body", zeichen: ".kfs-list .kfs-schicht" }),
+    MA("notiz-ma-anfrage", "tank", { klickText: "Neue Anfrage", wurzel: "body", zeichen: ".kfs-list .kfs-schicht", sonde: true }),
     // Dispo : la Lage (écran de départ, prouvé au banc 302) ; le journal REST couvre les lectures du démarrage (fuhrpark/uebersicht, leitstand).
-    { nr: "notiz-fuhrpark", drole: "fuhrpark", view: "lage", wurzel: '[data-anker="lage.tor"]', zeichen: null },
+    { nr: "notiz-fuhrpark", drole: "fuhrpark", view: "lage", wurzel: '[data-anker="lage.tor"]', zeichen: null, sonde: true },
     { nr: "notiz-kraftstoff", drole: "kraftstoff", view: "lage", wurzel: '[data-anker="lage.tor"]', zeichen: null },
   ],
   maregel: ["heute", "plan", "antr", "tank", "profil", "chat"].map((t) => MA("maregel-" + t, t)),
-  austritt: ["teamleiter", "qm", "lohn", "master"].map((d) => ({ nr: "austritt-" + d, drole: d, view: "verlauf", wurzel: '[data-anker="verlauf"]', zeichen: null,
-    tippen: ['[data-anker="verlauf.suche"]', "Rendu Austritt"] })),
+  // nav37b …xxl3 : en prod read_from.verlauf = "kv" (ETAT-CIBLE) : l'écran Verlauf du TL lit le KV, pas verlauf_seite. La fuite
+  // que ferme la clé passe par le SERVEUR, appelé directement avec la session du profil : la sonde (sonde: true) le fait
+  // depuis la page, avec le jeton de la session, vers le double. lohn n'a pas le menu Verlauf : sa Lage (elle lit verlauf_seite).
+  austritt: [
+    ...["teamleiter", "qm", "master"].map((d) => ({ nr: "austritt-" + d, drole: d, view: "verlauf", wurzel: '[data-anker="verlauf"]', zeichen: null, sonde: true })),
+    { nr: "austritt-lohn", drole: "lohn", view: "lage", wurzel: '[data-anker="lage.tor"]', zeichen: null, sonde: true },
+  ],
 };
 for (const s of SAETZE[SATZ]) {
   try {
