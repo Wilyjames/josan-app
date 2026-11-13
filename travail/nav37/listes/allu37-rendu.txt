@@ -1,0 +1,3 @@
+src/__tests__/allumage-37-rendu/rendu-37-browser.test.js
+src/__tests__/allumage-37-rendu/postfach-334-rendu-browser.test.js
+src/__tests__/allumage-37-rendu/dokumente-315-rendu-browser.test.js

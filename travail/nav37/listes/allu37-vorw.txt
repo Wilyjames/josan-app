@@ -1,0 +1,3 @@
+src/__tests__/rendu-vorwarnung/vorwarnung-rendu-browser.test.js
+src/__tests__/rendu-vorwarnung/lernen-rendu-browser.test.js
+src/__tests__/rendu-vorwarnung/lot2-rendu-browser.test.js
