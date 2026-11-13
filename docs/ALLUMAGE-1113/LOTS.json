@@ -2061,6 +2061,6 @@
   "C4": "node schalter-lot.cjs <staging|production> C4-gestes  (= --nur 195,196,199,200,201,202 ; 197 et 198 en D)",
   "C5": "node schalter-lot.cjs staging C5-plan-ki",
   "C6": "PAS DE COMMANDE : preuve AVANT/APRÈS par mois et par employé (pseudonymisée) de M2.s-lohn04 d abord ; lohn:bestaetigt_ein_richter attend aussi le wagon É1. Ensuite : --nur 210,211,212,213, puis 209.",
-  "L06": "stamm:faul (nr 137) attend la preuve de M2.nav37"
+  "L06": "stamm:faul (nr 137) : preuve navigateur de nav37 VERTE (bus …njrr, 9/9, 0 sortie) → node schalter-lot.cjs <staging|production> L06-A-reste --nur 137"
  }
 }

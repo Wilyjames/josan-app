@@ -51,3 +51,4 @@ C5-plan-ki rc=0  Test Files 10 passed (10)  Tests 112 passed (112) tentatives so
 C6-montants-paie rc=0  Test Files 5 passed (5)  Tests 52 passed (52) tentatives sortantes : 0 
 ```
 Ajouts v3 (05:28Z) : marge, lupe, beleg_nur_eigene, ma_nicht_erhalten ×3, eigen_strikt : 7 fichiers, 64/64, tentatives sortantes : 0 (sans le banc navigateur a7-und-verlust-browser, qui revient à nav37)
+nav37 (bus …njrr, 05:22Z) : stamm-oeffnen-browser.test.js sur ee18, headless-shell + piège v2 : 9/9 verts, tentatives sortantes 0. Remplace la preuve L06 de M1.allumage (32 CONNECT refusés).
