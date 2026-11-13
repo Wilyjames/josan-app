@@ -9,8 +9,8 @@ RENDU à M1.ba-18 : prévus/joués par nom, chaque rouge rejoué seul, colonne �
 | part | qui | n | md5 |
 |---|---|---|---|
 | gp-00 | M1.ba-18 (FAIT : 1049/1049, 1 rouge préexistant design.klassen-existieren) | 1049 | 8bcd62ea |
-| gp-01 | M1.ba-18 | 971 | 3a8ff9ac |
-| gp-02 | M1.a3-sql | 923 | d2af86fa |
+| gp-01 | M1.ba-18 (FAIT 971/971, voir RENDU) | 971 | 3a8ff9ac |
+| gp-02 | M1.ba-18 en secours (FAIT 923/923, 0 rouge) | 923 | d2af86fa |
 | gp-03 | M2.chef-serveur-2 (FAIT 992/992 : v10.ein-wort préexistant ; w2-datenschicht P04 neuf = carte) | 992 | 55428b7c |
 | gp-04 | M2.chef-serveur-2 | 882 | 31dfefce |
 | gp-05 | M2.chef-serveur-2 | 785 | f13b5819 |
