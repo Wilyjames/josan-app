@@ -13,4 +13,4 @@
 | L04b express LN papier | M1 | 07:55Z | — | ALLUMÉ en prod 07:54:50Z | FERMÉ (contrôle 08:10Z) |
 | M1→M3 DEMANDE L4 (plan allumage 37, avant 09:45Z) + L5 (mesure T50 pour le 38) | M1 | 07:56Z | posté 07:57Z | 08:00Z REÇU (…jldz) | FERMÉ |
 | 20261113T082022Z-M3-M1-rh6k (L16 hotfix Rechnung, questions a/b/c + OUI/NON lnp3 express 2) | M3 | 08:20Z | 08:25Z | — | 08:28Z VERDICT (a)(b)(c) | FERMÉ |
-| 20261113T082817Z-M3_rech-M1-bbxb (jeton App.jsx upReg 4 l.) | M3.rech | 08:28Z | 08:33Z | — | OUVERT (relance 08:48Z) |
+| 20261113T082817Z-M3_rech-M1-bbxb (jeton App.jsx upReg 4 l.) | M3.rech | 08:28Z | 08:33Z | — | 08:33Z JETON OUI (…) | FERMÉ |
