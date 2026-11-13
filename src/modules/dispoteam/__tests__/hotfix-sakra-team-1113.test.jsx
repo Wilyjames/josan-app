@@ -40,7 +40,7 @@ describe("hotfix-sakra-team : le fil dans la liste du Team bureau", () => {
   });
   it("KommTeam monte la source de la ligne et ouvre le fil dans MaTeamUnterSchirm art=\"sakra\" avec l'identité bureau", () => {
     expect(QUELLE).toMatch(/sakraHier && <SakraZeilenQuelle ich=\{ich\} onStand=\{setSakraStand\} \/>/);
-    expect(QUELLE).toMatch(/cur === FIX\.sakra && sakraHier \? <section[^>]*data-anker="team\.sakra"><div className="maapp km-sakra-ma"><MaTeamUnterSchirm art="sakra" buero=\{sakraMichBuero\(ich\)\}/);
+    expect(QUELLE).toMatch(/cur === FIX\.sakra && sakraHier \? <section[^>]*data-anker="team\.sakra"><div className="maapp km-sakra-ma" ref=\{sakraRahmen\}><MaTeamUnterSchirm art="sakra" buero=\{sakraMichBuero\(ich\)\}/);
   });
   it("aucune feuille ni aucun morceau de plus (MAX_ASSETS 140) : import statique, team-b2.css chez les conteneurs, le cadre dans kommRahmen.css", () => {
     expect(QUELLE).toContain('import MaTeamUnterSchirm from "../../maTeamB2/MaTeamUnterSchirm.jsx";');
@@ -51,6 +51,8 @@ describe("hotfix-sakra-team : le fil dans la liste du Team bureau", () => {
     const rahmen = readFileSync(new URL("../komm/kommRahmen.css", import.meta.url), "utf8");
     expect(rahmen).toContain("#komm-maquette.teamapp .km-postfach-voll>.km-sakra-ma.maapp{");
     expect(rahmen).toContain("#komm-maquette.teamapp .km-postfach-voll>.km-sakra-ma.maapp>.mx-team.mx-team-sakra{position:static;");
+    expect(rahmen).toContain("#komm-maquette.teamapp .km-sakra-ma .mx-team-sakra .mx-cbar{color:var(--mx-auf-nacht)}");
+    expect(QUELLE).toMatch(/useEffect\(\(\) => \{ if \(cur !== FIX\.sakra\) return undefined;[^\n]*m\.scrollTop = m\.scrollHeight;[^\n]*\[cur, sakraZahl\]\)/);
     expect(QUELLE).toMatch(/if \(id === FIX\.sakra\) \{ if \(!sakraHier\) return;/);
   });
 });
