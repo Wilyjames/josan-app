@@ -13,3 +13,10 @@ Mesures : M1, en PROD, sur 60 jours (SQL-LECTURE Q10 et Q11), le 13.11 vers 05:3
 - Mesure Q11 : lignes du journal qui citent le Treffpunkt, par rôle : einsatzleiter 7776, administrator 2387, geschaeftsfuehrung 805, sans rôle 793, ln_manager 71, materialwirtschaft 12.
 - Limite : la recherche porte sur le texte du payload. Une écriture de plan qui TRANSPORTE le champ Treffpunkt compte aussi, même si elle ne le change pas. Le chiffre mesure donc les écritures de plan qui portent un Treffpunkt, pas les changements eux-mêmes. Cela suffit à montrer que l'Einsatzleitung est au cœur de ce chemin.
 - Décision M1 (05:35Z) : 197 reste en D. Pas de clé au 38 sans un nouveau périmètre. Il faudrait au minimum : garder l'Einsatzleitung parmi ceux qui écrivent, puis mesurer les vrais changements (comparer l'ancien et le nouveau `tp`) avant toute nouvelle fiche.
+
+## Sans-npx · ce qui reste pour le 38 (M1, 06:00Z)
+- **Garde `src/__tests__/sondes-garde/sonde-lauf.test.js`, test « aucun vite enfant sauf hors lanceur (SONDE_BASIS) » (l.124-127).** Aujourd'hui, elle ne reconnaît qu'un enfant de la forme `spawn("npx", ["vite"…`. Il faut l'étendre pour qu'elle reconnaisse aussi la forme locale, `spawn("node", ["node_modules/vite/bin/vite.js"…` (et `spawnSync`). On étend la règle, on ne retire rien : la forme npx reste reconnue.
+- **Ensuite, et seulement ensuite**, remplacer les 6 `scripts/maquette/team-{breiten,k9-ziele,palette-1920-sombre,palette-porte,porte,taps}.mjs` : `spawn("npx", ["vite", …` devient `spawn("node", ["node_modules/vite/bin/vite.js", …`. Ils gardent leur garde `SONDE_BASIS` sur la même ligne.
+- **Preuve :** sonde-lauf vert avant et après. Un témoin rouge prouve que la garde étendue attrape un vite local sans `SONDE_BASIS`. Le banc navigateur des 6 scripts va à nav37.
+- **Reste en npx, décision M1 :** wrangler (package.json deploy*, pose-cloud.sh, porte.mjs). Il ne sert qu'au déploiement, que fait M1 hors du piège, et ce n'est pas un banc. Aucune nouvelle dépendance.
+- **Encore ouverts :** esbuild (ext31-outbox-chromium.cjs, pas installé en local), portes.mjs (forme épinglée par portes-menage:50), course.mjs (Windows), les .ps1.
