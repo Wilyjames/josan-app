@@ -55,6 +55,7 @@ import { kaestenAusWochen } from "../../ln/postfachAdapter.js";
 import { ortMelden } from "../../../lib/navigation/ort.js";
 import { empreinte } from "../../../lib/navigation/adresse.js";
 import { isoDay } from "../../../lib/dates.js";
+import DomaenenPostfach from "../../postfachDomaenen/DomaenenPostfach.jsx"; import { schalterAn } from "../../../data/backendFlag.js"; import { POSTFACH_SCHALTER } from "../../postfachDomaenen/logik.js";   // T39 : la boîte par domaine, AUS par défaut
 
 /** Le texte se lit par paquets bornés : un clic ne lance jamais l'OCR de
  *  tout le centre (« le chargement se paie avant la montre »). */
@@ -475,6 +476,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
               trois écrans : la place et l'entrée de menu du centre ne bougent
               pas (« les menus existants ne bougent pas »). Le compte de
               « Zu klären » est celui des trois files qu'il porte. */}
+          <DomaenenPostfach drole={drole} an={schalterAn(POSTFACH_SCHALTER)} />
           <div className="dc-blicke no-print" role="tablist" data-anker="datencenter.blicke">
             {/* Une prise LITTÉRALE par onglet (`anker`) : chaque onglet est la
                 porte d'un regard au registre des écrans, et une porte se vise
