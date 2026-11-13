@@ -123,3 +123,17 @@ export function fristStandardZeit(datum, jetzt = new Date()) {
   if ("12:00" > nun) return "12:00";
   return FRIST_ZEITEN.find((z) => z > nun) || FRIST_ZEITEN[FRIST_ZEITEN.length - 1];
 }
+
+// 13.11.2026 · FAUTE-A2-partiels-29 — l'heure de la Frist n'était pas revue
+// quand la DATE changeait : demain 12:00, puis aujourd'hui à 15:10, il restait
+// 12:00 — une Frist déjà passée, que le serveur refusait ensuite. L'heure
+// choisie reste tant qu'elle est encore à venir ; sinon, la règle de
+// `fristStandardZeit` (la prochaine heure de la liste).
+export function fristBeiDatumWechsel(datum, zeit, jetzt = new Date()) {
+  if (!zeit) return fristStandardZeit(datum, jetzt);
+  const p = (n) => String(n).padStart(2, "0");
+  const heute = `${jetzt.getFullYear()}-${p(jetzt.getMonth() + 1)}-${p(jetzt.getDate())}`;
+  const nun = p(jetzt.getHours()) + ":" + p(jetzt.getMinutes());
+  return datum === heute && zeit <= nun ? fristStandardZeit(datum, jetzt) : zeit;
+}
+

@@ -12,7 +12,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"; import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";
 import { tt } from "../../../i18n.js"; import { frage } from "../../../lib/frage.js"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import DatumFeld from "../../../components/DatumFeld.jsx";   // n°124 · Wortlaut 459 · charte 15:05Z (Frist : champ de date de la maison + heure, plus de datetime-local natif)
 import { anforderungenRepository, ANFORDERUNG_TYPEN, neueAnforderungId } from "../index.js";
-import { ANFORDERUNG_FILTER, anforderungenAnsicht, anforderungEntwurf, empfaengerWahl, FRIST_ZEITEN, fristStandardZeit } from "../dispoAnsicht.js";
+import { ANFORDERUNG_FILTER, anforderungenAnsicht, anforderungEntwurf, empfaengerWahl, FRIST_ZEITEN, fristStandardZeit, fristBeiDatumWechsel } from "../dispoAnsicht.js";
 
 const STATUS_WORT = { offen: "offen", ueberfaellig: "überfällig", erledigt: "erledigt", abgelehnt: "abgelehnt" };
 
@@ -39,7 +39,7 @@ function Zeile({ z, offen, onAuf, onErinnern, onZurueck, nurLesen, laeuft }) {
 
 function Neu({ mitarbeiter, onFertig, onAbbruch, repo, toast, bezug = null }) {
   const [typ, setTyp] = useState(ANFORDERUNG_TYPEN[0].typ);
-  const [frist, setFrist] = useState("");
+  const [frist, setFristRoh] = useState(""); const setFrist = (v) => setFristRoh((alt) => { const neu = typeof v === "function" ? v(alt) : v; if (typeof neu !== "string" || neu.length < 16 || neu.slice(0, 10) === String(alt || "").slice(0, 10)) return neu; return neu.slice(0, 10) + "T" + fristBeiDatumWechsel(neu.slice(0, 10), neu.slice(11, 16)); });   // FAUTE-A2-partiels-29 (13.11) : la DATE change → l'heure gardée seulement si elle est encore à venir (sinon la prochaine heure de la liste)
   const [suche, setSuche] = useState("");
   const [wahl, setWahl] = useState([]);
   const [text, setText] = useState("");
