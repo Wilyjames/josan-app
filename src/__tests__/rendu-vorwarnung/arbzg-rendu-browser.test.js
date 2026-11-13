@@ -13,7 +13,7 @@ import path from "node:path";
 import os from "node:os";
 
 const TMP = process.env.BANK_TMP || os.tmpdir();
-const DIST = path.join(TMP, "vorwarnung-dist");
+const DIST = path.join(TMP, "arbzg-dist");   // nav37 vfqc : un dist PAR banc (4 bancs construisaient le même dossier en parallèle)
 const BILDER = path.join(TMP, "vorwarnung-bilder");
 const SKRIPT = path.join("src", "__tests__", "rendu-vorwarnung", "arbzg-rendu.mjs");
 const VERWEIGERT = "ArbZG: Speichern verweigert";
