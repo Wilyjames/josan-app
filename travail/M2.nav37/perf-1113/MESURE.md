@@ -137,3 +137,58 @@ Script : bis-index.sh (arbre jetable, borne MAX_ASSETS levée SEULEMENT pour bui
 | mitarbeiter somme tâches ms démarrage | 1225 | 1365 |
 Tours : 36 MA 697/615/606/703/619, Dispo 829/858/624/684/845 ; prod MA 810/821/841/883/775, Dispo 912/937/962/841/1009.
 Le téléchargement n'est pas freiné ici : sur réseau mobile, ajouter le temps de +288 Ko gzip dans le fichier d'entrée.
+
+## G. Hotfix perf index @af47370afa contre prod 51b741141d (CPU ×4, 100 ms par requête, 5 tours, 19:59Z)
+| mesure (médiane de 3) | G51b | Gaf47 |
+|---|---|---|
+| einsatzleiter login→prêt ms | 2629 | 2315 |
+| einsatzleiter ouverture→formulaire ms | 923 | 799 |
+| einsatzleiter login→réseau calme ms | 4813 | 4749 |
+| einsatzleiter REST jusqu'à prêt | 16 | 16 |
+| einsatzleiter REST jusqu'à calme (5 s) | 38 | 38 |
+| einsatzleiter tas JS Mo | 58 | 58 |
+| einsatzleiter JS fichiers démarrage | 14 | 14 |
+| einsatzleiter JS Ko démarrage | 8100 | 8094 |
+| einsatzleiter CSS Ko | 205 | 205 |
+| einsatzleiter tâches>200 démarrage | 5 | 5 |
+| einsatzleiter tâche max ms démarrage | 472 | 372 |
+| einsatzleiter somme tâches ms démarrage | 3098 | 3050 |
+| einsatzleiter → @Disposition:Wochenplan REST | 5 | 5 |
+| einsatzleiter → @Disposition:Wochenplan réseau calme ms | 989 | 1024 |
+| einsatzleiter → @Disposition:Wochenplan JS fichiers cumulés | 37 | 37 |
+| einsatzleiter → @Disposition:Wochenplan JS Ko cumulé | 17810 | 17711 |
+| einsatzleiter → @Disposition:Wochenplan tâches>200 | 0 | 1 |
+| einsatzleiter → @Disposition:Wochenplan tâche max ms | 173 | 225 |
+| einsatzleiter → @Disposition:Wochenplan somme tâches ms | 662 | 776 |
+| einsatzleiter → @Disposition:Wochenplan navigation | menue-eintrag-plan:ohne-tab | menue-eintrag-plan:ohne-tab |
+| mitarbeiter login→prêt ms | 1778 | 2095 |
+| mitarbeiter ouverture→formulaire ms | 827 | 731 |
+| mitarbeiter login→réseau calme ms | 2152 | 2600 |
+| mitarbeiter REST jusqu'à prêt | 16 | 16 |
+| mitarbeiter REST jusqu'à calme (5 s) | 26 | 26 |
+| mitarbeiter tas JS Mo | 28 | 28 |
+| mitarbeiter JS fichiers démarrage | 15 | 15 |
+| mitarbeiter JS Ko démarrage | 8416 | 8410 |
+| mitarbeiter CSS Ko | 205 | 205 |
+| mitarbeiter tâches>200 démarrage | 4 | 4 |
+| mitarbeiter tâche max ms démarrage | 423 | 328 |
+| mitarbeiter somme tâches ms démarrage | 1371 | 1441 |
+| mitarbeiter → heute REST | 5 | 5 |
+| mitarbeiter → heute réseau calme ms | 329 | 361 |
+| mitarbeiter → heute JS fichiers cumulés | 28 | 28 |
+| mitarbeiter → heute JS Ko cumulé | 18119 | 18020 |
+| mitarbeiter → heute tâches>200 | 0 | 0 |
+| mitarbeiter → heute tâche max ms | 129 | 142 |
+| mitarbeiter → heute somme tâches ms | 197 | 245 |
+| mitarbeiter → heute navigation | ma-tab-heute | ma-tab-heute |
+| mitarbeiter → plan REST | 2 | 2 |
+| mitarbeiter → plan réseau calme ms | 82 | 114 |
+| mitarbeiter → plan JS fichiers cumulés | 28 | 28 |
+| mitarbeiter → plan JS Ko cumulé | 18119 | 18020 |
+| mitarbeiter → plan tâches>200 | 0 | 0 |
+| mitarbeiter → plan tâche max ms | 0 | 61 |
+| mitarbeiter → plan somme tâches ms | 0 | 63 |
+| mitarbeiter → plan navigation | ma-tab-plan | ma-tab-plan |
+Tours (ouverture→formulaire / login→prêt) :
+- G51b : m 872/1657, m 809/1669, m 871/1844, m 773/1778, m 827/1847, e 811/2629, e 1006/2747, e 957/2740, e 923/2335, e 806/2217
+- Gaf47 : m 731/2283, m 732/2095, m 756/2212, m 661/1721, m 634/2076, e 801/2201, e 624/2854, e 688/2315, e 800/2114, e 799/2330
