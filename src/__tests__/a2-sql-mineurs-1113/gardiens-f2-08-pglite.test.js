@@ -30,6 +30,12 @@ describe("① F2 — la garde des > 20 retraits reste visible", () => {
     expect((await rows("select count(*)::int n from public.lohn_stundensaetze where source_key like 'state:lohnsaetze|loehne|ma-a2m-f2-%'"))[0].n).toBe(25);
     expect((await rows("select count(*)::int n from public.kv_spiegel_fehler where domaene = 'lohnsaetze' and sqlstate = 'PKV02' and kv_version = 2"))[0].n).toBe(1);
   });
+  it("la sonde docs/sonden/a2-sql-f2-08.sql (décision M1 « A ») le montre, en agrégats seulement", async () => {
+    const s = (await rows(fs.readFileSync("docs/sonden/a2-sql-f2-08.sql", "utf8")))[0];
+    expect(Object.keys(s).sort()).toEqual(["bestaetigungen_ueberzaehlig", "lohnsaetze_ueberzaehlig", "pkv02_lohnsaetze", "pkv02_verwaltung_dokumente"]);
+    expect(s.pkv02_lohnsaetze).toBeGreaterThanOrEqual(1);
+    expect(s.lohnsaetze_ueberzaehlig).toBeGreaterThanOrEqual(25);
+  });
 });
 
 describe("② 08 — personne ne lit wochen_/schicht_bestaetigungen hors du miroir et de sa parité", () => {
