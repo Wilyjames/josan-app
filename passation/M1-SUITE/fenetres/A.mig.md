@@ -52,6 +52,7 @@
 - 22:54Z : 433060 v2 @8ed5d81af9 OUI, sondes @24a97274ea.
 - 23:14Z : 432920 réserve rechteKatalog.js levée (@333749d670) ; md5 inchangé après merge train38.
 - 23:24Z : 432980 / c15-e21 : migration juste ; avis voie (a) banc reconnaît T12 + 2 mutants.
+- 23:39Z : c15-e21 voie (a) @0e126a56fb vérifiée (expect 30→43, 432980 md5 inchangé).
 - 20:41Z : OUI 432930 complément (926f4842) ; OUI 432990 v2 (170c3b58), sondes @2b279ebf8e ; NON 432970 (classe + banc KERN).
 - 20:49Z : D3 432920 : option A possible (porte e18_t1) → re-relecture si réécrite.
 - 21:05Z : prod coord/train-ecrans-5 @46b5f01613 ; vs 1e9ec7af02 : +432650 +432660 seulement (cohérent avec les poses). 432680 pas encore dans l'arbre de prod.
