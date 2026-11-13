@@ -69,10 +69,7 @@
  *        appelé par le minuteur ordinaire — seulement par `spuelen(k,{letzterAtem:true})`.
  */
 export function schreibFile({ schreiben, verzoegerung = 400, aufFehler = null, vormerken = null, belegen = null } = {}) {   // HOTFIX 13.11 plan : `belegen(k)` inscrit la clé au registre des saisies (modules/pwa/neue-version.js, eingabeBeginnt) tant qu'elle attend OU vole, et rend sa libération — le rechargement d'une mise à jour attend
-  const belegt = new Map();      // clé → libération rendue par `belegen`
-  const halten = (k) => { if (!belegen || belegt.has(k)) return; try { const frei = belegen(k); belegt.set(k, typeof frei === "function" ? frei : () => {}); } catch { /* le registre ne bloque jamais la saisie */ } };
-  const loslassen = (k) => { if (wartend.has(k) || laeuft.has(k)) return; const frei = belegt.get(k); if (!frei) return; belegt.delete(k); try { frei(); } catch { /* témoin */ } };
-  const minuteure = new Map();   // clé → id de setTimeout
+  const minuteure = new Map(); const belegt = new Map(); const halten = (k) => { if (!belegen || belegt.has(k)) return; try { const frei = belegen(k); belegt.set(k, typeof frei === "function" ? frei : () => {}); } catch { /* le registre ne bloque jamais la saisie */ } }; const loslassen = (k) => { if (wartend.has(k) || laeuft.has(k)) return; const frei = belegt.get(k); if (!frei) return; belegt.delete(k); try { frei(); } catch { /* témoin */ } };   // clé → id de setTimeout · HOTFIX 13.11 plan : belegt = clé → libération rendue par `belegen`
   const wartend = new Map();     // clé → valeur en attente d'écriture
   const imFlug = new Map();      // D-1 (11.11.2026) : clé → valeur EN VOL (retirée de `wartend`, réseau pendant)
 
@@ -184,11 +181,7 @@ export function schreibFile({ schreiben, verzoegerung = 400, aufFehler = null, v
       return false;
     },
     /** Cette clé est-elle en cours de frappe ? (garde anti-écho du 06.08) */
-    hatOffene(schluessel) { return wartend.has(String(schluessel)); },
-    /** HOTFIX 13.11 plan : cette clé a-t-elle une écriture EN VOL (partie, réponse pas encore là) ?
-     *  La garde anti-écho d'App.jsx la compte : une relecture pendant le vol remettait l'état d'AVANT
-     *  à l'écran, et la réponse du serveur, qui ne se pose que sur la semaine envoyée, était jetée. */
-    schreibtGerade(schluessel) { return laeuft.has(String(schluessel)); },
+    hatOffene(schluessel) { return wartend.has(String(schluessel)); }, schreibtGerade(schluessel) { return laeuft.has(String(schluessel)); },   // HOTFIX 13.11 plan : `schreibtGerade` = écriture EN VOL ; la garde anti-écho d'App.jsx la compte (une relecture pendant le vol effaçait la saisie)
     /** Ce qui attend encore — pour un écran qui veut le dire. */
     offeneSchluessel() { return [...wartend.keys()]; },
     /** La valeur encore en attente sous cette clé (ou `undefined`). */
