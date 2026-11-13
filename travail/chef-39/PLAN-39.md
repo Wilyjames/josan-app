@@ -134,3 +134,4 @@ File du jeton App.jsx du 39 (mise à jour) : lot j → A2-ma-19 → css m2 → T
 - 22:47Z : D4 rueckzahlung-garde (a2-droits …3uxl) MONTÉ → a/train39b-1113 @ec626b1503 ; conflit manifest-abweichungen.json = côté train + seule entrée D4 (ausstehend 432930) ; bancs D4 + lecteurs du manifeste 9/9, 113/113 ; nav 294 chez nav37 ; migration 432930 : pose M4. Acte c-eventlog ⑤ (101→102) au gel.
 - a2-ma-fix (…t98l) : merge du 38 gelé en cours chez a2-ma ; nouvelle tête à remonter quand rendue (delta = 38 seulement).
 - D1 (M3 …0e8e) : doublon du RENDU …b72x, déjà jugé (…pxdd).
+- 22:53Z : jeton App.jsx bien accusé par ba-22 à 22:14Z (relance de 22:49Z = erreur de chef-39, annulée). D5 : App.jsx 22 lignes remplacées @3cb64f9f12, 283/283 ; 4 bis ~23:40Z ; RENDU ~00:15Z.
