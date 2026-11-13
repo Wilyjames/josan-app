@@ -6,7 +6,7 @@ Aide : t34-a (pré-vol et pglite). Migrations : FILE-37 à demander à A.mig qua
 
 | wagon | branche @tête | RENDU (id bus) | 4 bis md5 | migrations | état |
 |---|---|---|---|---|---|
-| s-methode (outil) | m2/s-methode-1113 @1f154915b2 | …bprl / LIBRE …cq7x | — | — | reçu, à monter en premier |
+| s-methode (outil) | m2/s-methode-1113 @1f154915b2 | …bprl / LIBRE …cq7x | 06c21447 (779 ; 744 joués : 740 verts, 4 rouges préexistants ; 35 nav → nav37 …t14o) | — | MONTÉ @e62d14ff0b (poussé) ; attend RENDU nav37 |
 | s-droits37 | ? | — | — | 418650 (corrigée, OUI A.mig) ? | attendu |
 | s-ki37 | ? | — | — | 420600, 420800 (numéros gardés) | attendu |
 | s-maplan37 | ? | — | — | — | attendu |
