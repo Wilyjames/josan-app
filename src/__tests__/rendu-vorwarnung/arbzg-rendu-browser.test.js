@@ -121,3 +121,15 @@ describe("profil sans plan.write (unterkunft)", () => {
     expect(ein.uk.queren).toBeLessThanOrEqual(0);
   });
 });
+
+// M1 13:16Z : 4/5 jugé « rouge = Kasten préexistant, pas la clé ». Preuve : sous AUS, les champs Name de la ligne
+// « Gemeldet als » dépassent déjà 390 px, comme sous EIN. Cet it ne change AUCUNE attente des its ci-dessus.
+describe("preuve : le débordement est celui du Kasten (AUS comme EIN)", () => {
+  it("einsatzleiter : champs Name au-delà de 390 px sous AUS, au même bord que sous EIN", () => {
+    const a = (aus.el || {}).nameFelder; const e = (ein.el || {}).nameFelder;
+    console.log("KASTEN-BREITE", JSON.stringify({ aus: a && { max: a.maxRechts, n: a.anzahl, sel: a.minLinksSelect }, ein: e && { max: e.maxRechts, n: e.anzahl, sel: e.minLinksSelect } }));
+    expect(a && a.anzahl, "champs Name relevés sous AUS").toBeGreaterThan(0);
+    expect(a.maxRechts, "AUS : champ Name au-delà de 390 px").toBeGreaterThan(a.sicht);
+    expect(a.maxRechts, "même bord droit sous AUS et EIN").toBe(e.maxRechts);
+  });
+});

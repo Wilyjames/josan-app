@@ -335,6 +335,15 @@ async function schreibProfil(drole, titel) {
     if (!v.feld || v.disabled) break;
     if (v.art !== "anders-feld" && v.art !== "anders-toast") { o.ergebnis = v; break; }
   }
+  // M1 13:16Z : preuve « Kasten préexistant » — largeur de TOUS les champs Name (k2-gemeldet-feld) et des selects de la
+  // ligne « Gemeldet als », sous AUS comme sous EIN, après le geste, avec ou sans motif.
+  o.nameFelder = await page.evaluate(() => {
+    const r = (x) => { const b = x.getBoundingClientRect(); return [Math.round(b.left), Math.round(b.right)]; };
+    const f = [...document.querySelectorAll('#k2-detail [data-anker="k2-gemeldet-feld"]')].map(r);
+    const zeilen = [...document.querySelectorAll('#k2-detail [data-anker="k2-gemeldet"]')].map((z) => { const sl = z.parentElement ? [...z.parentElement.querySelectorAll("select")].map(r) : []; return { feld: r(z), selects: sl }; });
+    return { sicht: window.innerWidth, felder: f, maxRechts: f.length ? Math.max(...f.map((x) => x[1])) : null,
+      minLinksSelect: zeilen.flatMap((z) => z.selects).reduce((m, x) => Math.min(m, x[0]), Infinity), zeilen: zeilen.slice(0, 6), anzahl: f.length };
+  });
   const e = o.ergebnis;
   if (e) {
     // La Meldung visible : le motif sous le champ, et/ou le toast ArbZG s'il est encore là. Marqués puis mesurés.
