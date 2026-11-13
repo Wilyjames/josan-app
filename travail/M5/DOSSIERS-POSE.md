@@ -8,14 +8,18 @@ Prod : coord/train-ecrans-5 @4c2d28014c. Ton ordre …46t5 (20:10Z) : tout hotfi
 perf index @af47370afa, plan-update @05751add35, crédit de connexion @f8f6b08232 (sans le commit des filtres Datencenter, qui attend sa nav). M4 a assemblé la branche de pose lui-même. Tout hotfix en cours merge 46b5f01613 avant son BON.
 
 ## DÉPLOIEMENT n°3 : POSÉ EN PROD 22:34Z @dcbc08928a (quelle-dokumente @aad5897f33 + tank @f47ca6b794 + 432670). Planungsassistent et ausgabe-art : reportés au n°4.
-## DÉPLOIEMENT n°4 (visé 23:20Z ; dossier complet pour 23:10Z) — contrôle M5 de 22:42Z
-Nouvelle base : dcbc08928a. Chaque lot doit MERGER dcbc (pas de rebase) et dire sa tête neuve.
-| hotfix | tête vue 22:42Z | contient dcbc | manque |
-|---|---|---|---|
-| Planungsassistent 1+2 | @fd0bbe73bb | NON | merge dcbc ; verdict nav37b « défauts vus : 0 » |
-| ausgabe-art | @7556cb1caf | NON | merge dcbc ; BON écrit ; verdict nav |
-| lnp3 | @a622f8cb38 (annoncée) | à voir | merge dcbc ; nav37b |
-| rech v5 @7027829e53, Datencenter @22c846b7ca, lohn-pause @e66860e308, arbzg-schalter | | à voir | merge dcbc ; BON ; nav |
+## DÉPLOIEMENT n°4 (visé 23:20Z ; dossier complet pour 23:10Z) — contrôle M5 de 22:58Z
+Base : dcbc08928a. Vérifié dans le dépôt : ancêtre dcbc, auteurs, signatures, 22520/21440/1901 (tous bons sur les lignes).
+| hotfix | branche @tête (22:58Z) | contient dcbc | auteur « Claude » / signatures | manque |
+|---|---|---|---|---|
+| rech v5 | m3/rechnung-register-v5-1113 @2217856c8b | oui | 0 / 0 | BON + verdict nav « défauts vus : 0 » |
+| Planungsassistent | m3/hotfix-planungsassistent-css-1113 @140c716938 | oui | 0 / 0 | rendu nav37b sur le banc corrigé |
+| Datencenter + lueur connexion | m4/hotfix-credit-1113 @a4addd2f01 | oui | 0 / 0 | verdict nav37b 390 ; lecteurs verts |
+| ausgabe-art | m4/hotfix-ausgabe-art-1113 @7556cb1caf | NON | 0 / 0 | corriger 2 mineurs 390 ; merge dcbc ; re-rendu nav |
+| lohn-pause | m4/hotfix-lohn-pause-1113 @e66860e308 | NON | 0 / 0 | merge dcbc ; nav 288 |
+| arbzg-schalter | m4/hotfix-arbzg-schalter-1113 @dc868511ab | NON | 0 / 0 | merge dcbc ; AVANT/APRÈS du bloc Stammdaten ; 432680 |
+| lnp3 | tête annoncée @a622f8cb38 : aucune branche distante ne pointe dessus à 22:58Z | ? | ? | pousser ou dire le nom de la branche ; merge dcbc ; nav37b |
+**Résumé 22:58Z : 3 têtes sur dcbc (rech, Planungsassistent, Datencenter), aucune n'a encore son verdict nav. 3 sans merge de dcbc. lnp3 introuvable.**
 
 ## CONTRÔLE de 22:27Z pour le déploiement n°3 de 22:40Z (têtes : fetch + merge-base ; signatures et auteur « Claude » sur 46b5..tête)
 | hotfix | TÊTE EXACTE | 46b5 | signatures | auteur « Claude » | pièces | verdict M5 |
