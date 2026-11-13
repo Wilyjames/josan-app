@@ -57,7 +57,7 @@ export default function AntwortDimensionen({ eintrag, kontext = null, welt = nul
   const weeks = welt && welt.data && Array.isArray(welt.data.weeks) ? welt.data.weeks : null;
   const baustelle = objekt.art === "baustelle" ? { name: objekt.name, kunde: kundeDerBaustelle(weeks, objekt.name) || "" } : null;
   return (
-    <div className="ja-dimensionen" data-anker="assistent.dimensionen" data-objekt={objekt.art}>
+    <div className="ja-dimensionen" data-anker="assistent.dimensionen" data-objekt={objekt.art} style={{ display: "flex", flexDirection: "column", gap: "var(--sp-2)" }}>
       {baustelle ? (lehren !== undefined
         ? <LehreZitat lehren={lektionenFuerLage(lehren, { baustellen: [baustelle] })} onGehZu={onGehZu} />
         : <LehreAusSpeicher baustelle={baustelle} onGehZu={onGehZu} />) : null}
