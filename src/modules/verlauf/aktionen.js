@@ -610,6 +610,7 @@ export const AKTION_LABEL = {
   // et comme sa suppression. Sans ce libellé, le Verlauf rendrait la clef nue.
   kasten_angelegt: "Kasten angelegt",
   kasten_dupliziert: "Kasten dupliziert",
+  kasten_neu_zugeordnet: "Kästen nach Duplikat neu zugeordnet",   // FAUTE-A2-plan-14 (AUS plan:duplikat_neu_zuordnen)
   katalog_preis: "Katalogpreis geändert",
   // 01.10.2026 · S6 — LES TROIS GESTES DE L'ERFAHRUNGSGEDÄCHTNIS
   // (`lib/erfahrung/repository.js`). Une leçon ne se supprime pas : elle se
