@@ -359,7 +359,7 @@ import PhaseCTor from "../modules/phasec/PhaseCTor.jsx";
 // clients dont le LNW-Typ n'est pas réglé.
 import { dokumentAblage, DOKUMENTE_QK, DOKUMENTE_KEY, DOKUMENTE_ZAEHLEN } from "../lib/dokument/ablage.js"; import { dokumenteListeAbfrage } from "../lib/dokument/listenLeser.js"; import { sidFuer } from "../lib/schichtId.js";   /* P032-4 (11.11) : Bilanz 07 lit le LN dérivé */
 import { offenePflicht } from "../lib/dokument/objekt.js";
-import { kundenStammVon, normKunde } from "../lib/kunden.js";
+import { kundenStammVon, kundeEntscheidung } from "../lib/kunden.js";
 // PHASE S · 30.09.2026 (clause 231) — la MÊME règle que celle que `packWeek`
 // applique à la clé `n` du bloc compact : un Nachweis vidé s'efface, il ne
 // reste pas sur le Kasten comme un objet que personne n'a rempli.
@@ -4389,9 +4389,9 @@ function Dispo(props){
     const namen=[...new Set([...(sd.kunden||[]),...fichen.map(k=>k&&k.name)]
       .map(n=>String(n==null?"":n).trim()).filter(Boolean))];
     return namen.filter(n=>{
-      const f=fichen.find(k=>k&&String(k.name||"").trim().toLowerCase()===n.toLowerCase());
-      const norm=f?normKunde(f):null;
-      return !norm||!norm.lnwTyp;}).length;})();
+      // 13.11 · A3-lib-07 : réglé = la porte du LN (kundeEntscheidung), comme l'écran Kunden.
+      const e=kundeEntscheidung(sd,n);
+      return !e.geregelt;}).length;})();
   // 30.09.2026 · D5 — `badge(id)` A CESSÉ D'EXISTER SOUS CE NOM, et pas une
   // de ses sept sources n'est perdue : elles sont rangées telles quelles dans
   // `altZaehler`, quelques lignes plus bas, et `menueZaehler` les rend
