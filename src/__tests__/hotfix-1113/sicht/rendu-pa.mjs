@@ -27,8 +27,8 @@ import http from "node:http";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { chromium } from "playwright";
-import { weltBauen, KONTEN, PASSWORT } from "../../../scripts/r33/boot-bank/welt.mjs";
-import { PgRest } from "../../../scripts/r33/boot-bank/pgrest.mjs";
+import { weltBauen, KONTEN, PASSWORT } from "../../../../scripts/r33/boot-bank/welt.mjs";
+import { PgRest } from "../../../../scripts/r33/boot-bank/pgrest.mjs";
 
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
 const EIN = process.argv.includes("--ein");
