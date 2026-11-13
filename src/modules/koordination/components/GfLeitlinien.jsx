@@ -41,16 +41,16 @@ export default function GfLeitlinien({ stand, abteilungen = [], speichern, toast
         {s.leitlinien.map((l, i) => (
           <div key={l.id} className="kf-item" data-leitlinie={l.id}>
             {darf ? <>
-              <input aria-label={tt("Titel")} value={l.titel} onChange={(e) => setze({ leitlinien: s.leitlinien.map((x, j) => (j === i ? { ...x, titel: e.target.value } : x)) })} />
-              <textarea aria-label={tt("Text")} value={l.text} onChange={(e) => setze({ leitlinien: s.leitlinien.map((x, j) => (j === i ? { ...x, text: e.target.value } : x)) })} />
-              <JosanWahl aria-label={tt("Priorität")} value={l.prioritaet} onChange={(e) => setze({ leitlinien: s.leitlinien.map((x, j) => (j === i ? { ...x, prioritaet: +e.target.value } : x)) })}>
+              <input className="inp" aria-label={tt("Titel")} value={l.titel} onChange={(e) => setze({ leitlinien: s.leitlinien.map((x, j) => (j === i ? { ...x, titel: e.target.value } : x)) })} />
+              <textarea className="inp" aria-label={tt("Text")} value={l.text} onChange={(e) => setze({ leitlinien: s.leitlinien.map((x, j) => (j === i ? { ...x, text: e.target.value } : x)) })} />
+              <JosanWahl className="inp" aria-label={tt("Priorität")} value={l.prioritaet} onChange={(e) => setze({ leitlinien: s.leitlinien.map((x, j) => (j === i ? { ...x, prioritaet: +e.target.value } : x)) })}>
                 {[1, 2, 3].map((p) => <option key={p} value={p}>{tt(PRIO[p])}</option>)}</JosanWahl>
               <button type="button" className="btn ghost" onClick={() => setze({ leitlinien: s.leitlinien.filter((_, j) => j !== i) })}>{tt("Entfernen")}</button>
-            </> : <><b>{l.titel}</b> · {tt(PRIO[l.prioritaet])}<div>{l.text}</div></>}
+            </> : <><b>{l.titel}</b><span className="hint"> · {tt(PRIO[l.prioritaet])}</span><div>{l.text}</div></>}
           </div>))}
         {darf && <button type="button" className="btn ghost" onClick={() => setze({ leitlinien: [...s.leitlinien, { id: neueId(), titel: tt("Neue Leitlinie"), text: "", prioritaet: 2 }] })}>{tt("Leitlinie hinzufügen")}</button>}
 
-        <div style={{ marginTop: 12 }}><b>{tt("Schwerpunkte je Abteilung")}</b> · <b>{tt("Ampel-Schwellen")}</b></div>
+        <div style={{ marginTop: 16 }}><b>{tt("Schwerpunkte je Abteilung")}</b> · <b>{tt("Ampel-Schwellen")}</b></div>
         <div className="gf-kacheln">
           {abteilungen.map((ab) => (
             <label key={ab.rolle} className="kf-item">
@@ -58,7 +58,7 @@ export default function GfLeitlinien({ stand, abteilungen = [], speichern, toast
                 onChange={(e) => setze({ schwerpunkte: e.target.checked ? [...s.schwerpunkte, ab.rolle] : s.schwerpunkte.filter((r) => r !== ab.rolle) })} />
               {" "}{ab.ic} {tt(ab.titel)}
               <span className="hint"> · {tt("rot ab")} </span>
-              <input type="number" min="0" style={{ width: 56 }} disabled={!darf} aria-label={tt("Ampel-Schwelle")}
+              <input className="inp" type="number" min="0" style={{ width: 64 }} disabled={!darf} aria-label={tt("Ampel-Schwelle")}
                 value={s.schwellen[ab.rolle] || ""} onChange={(e) => {
                   const n = Math.floor(+e.target.value); const w = { ...s.schwellen };
                   if (Number.isFinite(n) && n > 0) w[ab.rolle] = n; else delete w[ab.rolle];
@@ -69,7 +69,7 @@ export default function GfLeitlinien({ stand, abteilungen = [], speichern, toast
         </div>
         {darf && <button type="button" className="btn" disabled={!entwurf} title={!entwurf ? tt("Noch keine Änderung.") : ""} onClick={sichern}>{tt("Änderung speichern (wird im Verlauf protokolliert)")}</button>}
 
-        <div style={{ marginTop: 12 }}><b>{tt("Verlauf")}</b></div>
+        <div style={{ marginTop: 16 }}><b>{tt("Verlauf")}</b></div>
         {(s.verlauf || []).length === 0 ? <div className="empty">{tt("Noch keine Änderung.")}</div>
           : <ul className="koo-liste">{s.verlauf.slice(0, 10).map((e, i) => (
             <li key={i} className="kf-item">• {String(e.zeit).slice(0, 16).replace("T", " ")} · {clean(e.wer) || "—"} · {e.was}</li>))}</ul>}

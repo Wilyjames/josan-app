@@ -28,10 +28,10 @@ export default function GfKontrolle({ zahlen, file, zusatz = {}, oeffne = () => 
   const { kacheln, gesamt, gesamtText } = gfAbteilungsKontrolle({ ...((zahlen && zahlen.kachelDaten) || {}), ...zusatz }, file, steuerung);
   const k = (zahlen && zahlen.kennzahlen) || {};
   // gf38 L6 : la vue « Steuerung & Leitlinien » du menu GF — le même écran, seul.
-  if (nurSteuerung) return <div data-anker="gf38.steuerung"><GfLeitlinien stand={steuerung} abteilungen={kacheln} speichern={speichern} toast={toast} /></div>;
+  if (nurSteuerung) return <div className="kf-lt ko-schirm" data-anker="gf38.steuerung"><GfLeitlinien stand={steuerung} abteilungen={kacheln} speichern={speichern} toast={toast} /></div>;
   const geld = (w) => (zahlen && (zahlen.geldFehler || zahlen.lohnFehlt)) || w == null ? tt(NICHT_GEMESSEN) : euro(w);
   return (
-    <div data-anker="gf38.kontrolle">
+    <div className="kf-lt ko-schirm" data-anker="gf38.kontrolle">
       <section className="sec" data-anker="gf38.lagebild">
         <div className="sec-h"><span className="sec-n">{secIkone("🧭")}</span>
           <span className="sec-t">{tt("LAGEBILD")} — {AMPEL_IC[gesamt]} {tt(gesamtText)}</span></div>
