@@ -19,7 +19,10 @@
 //  Le calcul de la paie (AZK, Nachweis, règles D1/D2) n'est PAS touché :
 //  ce module ne sert que le Soll affiché du Stundenkonto.
 // ============================================================
-import { vertragMitVolumen } from "../../lib/vertrag.js";
+import { vertragMitVolumen, maVertragAm } from "../../lib/vertrag.js"; import { schalterAn } from "../../data/backendFlag.js";
+/** M1.ba-03 · L18 (audit M2 lohn.md), interrupteur AUS : le Soll de la semaine se lit au contrat de CETTE
+ *  semaine (`vertragVerlauf`, lib/vertrag.js L-M9), comme l'en-tête le promet. Fiche docs/schalter/lohn-ba03-l17.md. */
+export const WOCHENSTUNDEN_VERTRAG_AM_SCHALTER = "lohn:wochenstunden_vertrag_am"; const vertragAmAn = () => { try { return schalterAn(WOCHENSTUNDEN_VERTRAG_AM_SCHALTER) === true; } catch { return false; } };
 import { isoDay, montagVonWeekTag } from "../../lib/dates.js";
 
 export const STUNDENKONTO_STANDARD = 40;
@@ -43,7 +46,7 @@ export function vertragsWochenstunden(sd, ma, tag, standard = STUNDENKONTO_STAND
     const e = eigen[eigen.length - 1];
     return { stunden: e.stunden, quelle: "eigen", ab: e.ab, fehlt: false };
   }
-  const v = vertragMitVolumen(ma, sd);
+  const v = vertragMitVolumen(tag && vertragAmAn() ? maVertragAm(ma, tag) : ma, sd);   // L18 (AN) : le contrat du lundi
   if (v && Number(v.stunden) > 0)
     return { stunden: zehntel((Number(v.stunden) * 12) / 52), quelle: "vertragsart", ab: null, fehlt: false, vertrag: v.label, monat: Number(v.stunden) };
   const s = Number(standard) > 0 ? Number(standard) : STUNDENKONTO_STANDARD;

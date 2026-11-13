@@ -31,7 +31,7 @@ export function lnFreigabeDateien(lnState, freiKeys) {
   const st = lnState && typeof lnState === "object" ? lnState : {};
   const frei = new Set(freiKeys || []);
   const kandidaten = new Set();
-  for (const k of frei) { const r = st[k]; if (r && r.fileId) kandidaten.add(r.fileId); }
+  for (const k of frei) { const r = st[k]; if (!r) continue; for (const id of [r.fileId, ...(Array.isArray(r.dateien) ? r.dateien.map((d) => d && d.fileId) : [])]) if (id) kandidaten.add(id); }   // L10 (M1.ba-03b) : les PDF 2..n du LN libéré aussi — sinon orphelins
   const beansprucht = new Set();
   for (const [k, rec] of Object.entries(st)) {
     if (!rec || typeof rec !== "object") continue;

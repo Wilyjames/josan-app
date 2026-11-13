@@ -1925,7 +1925,7 @@ export function mindestAusGeld(G, { imZeitraum = null, sonderfaelle = undefined,
     if (!e || !e.date || !G.rateBy || !(e.id in G.rateBy)) continue;
     const k = monthKey(e.date) + "|" + namensSchluessel(e.name);
     const A = jeMannMonat[k] || (jeMannMonat[k] = { name: e.name, rows: [] });
-    A.rows.push({ date: e.date, L: { netMin: +G.netBy[e.id] || 0, rate: +G.rateBy[e.id] || 0 } });
+    A.rows.push({ date: e.date, e, L: { netMin: +G.netBy[e.id] || 0, rate: +G.rateBy[e.id] || 0 } });   // L12 (M1.ba-03b) : l'Einsatz voyage — `mindestZeileIstBuero` / `mindestZeileIstAusfall` lisent `r.e.funktion` / `r.e.status`, comme la paie
   }
   const jeName = {}; let summe = 0;
   for (const A of Object.values(jeMannMonat)) {

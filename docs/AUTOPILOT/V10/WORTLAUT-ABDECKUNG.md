@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-11-13 16:59.
+Compile le 2026-11-13 20:03.
 
 ## Le compte
 
@@ -12,7 +12,7 @@ autres, 531 portent au moins une preuve (citation au code
 livre, Revier a la table, dossier) ; 2 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
-Et sur ces 531, 125 ne tiennent qu'a une REVENDICATION de Revier,
+Et sur ces 531, 124 ne tiennent qu'a une REVENDICATION de Revier,
 sans une seule citation au code ni un dossier. Ce n'est pas une dette (le
 travail hors de src, clause 491, n'a pas d'autre preuve possible), mais ce
 n'est pas la meme chose qu'une preuve qu'on peut aller lire : elles ont leur
@@ -77,7 +77,6 @@ aller lire, et le compte ne doit pas monter en silence.
 93 · TOUS LES MENUS : ULTRA BEAUX, TRÈS PROPRES, CHICS — ET MOBILE
 94 · AUCUNE ACTION SANS SUITE — ET LES NOTIFICATIONS DOIVENT MARCHER,
 95 · ENSUITE : ENCORE UN AUDIT EN PROFONDEUR — DÉMO ET VERSION
-96 · URLAUB & VORSCHUSS : VISIBLES DE VERWALTUNG/EINSATZPLANUNG/LOHN —
 97 · STATISTIK VÉRIFIÉ : TOUS LES KOSTEN REMONTENT, LE FORFAIT JOUE.
 98 · LE PDF DU NACHWEIS SUIT STRICTEMENT LA VORLAGE FOURNIE.
 100 · DEUX DÉFAUTS GRAVES DE NOTIFICATIONS, TROUVÉS ET CORRIGÉS (06.08).
@@ -191,7 +190,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 22 | Dans le DATENCENTER, chaque document doit être VISIONNABLE (aperçu à | code | R22 | 3 | — |
 | 23 | Le KRAFTSTOFF-MANAGER a accès COMPLET au FUHRPARK, mais en LECTURE | code | R12 | 23 | — |
 | 24 | LA DIFFÉRENCE DU TANKBELEG SE SOLDE, ET LA DETTE SE REMET À ZÉRO. | code | R3 | 58 | — |
-| 25 | LA CONVERSATION AUTOUR DU TANKBELEG DOIT ÊTRE VISIBLE ET RÉPONDABLE | code | R3 | 43 | — |
+| 25 | LA CONVERSATION AUTOUR DU TANKBELEG DOIT ÊTRE VISIBLE ET RÉPONDABLE | code | R3 | 44 | — |
 | 26 | LA RÉPARTITION DES COÛTS EST FAUSSE — IL FAUT UN PANNEAU QUI LA RÈGLE. | code | R19 | 1 | — |
 | 27 | MÊME CHOSE POUR LA PSA & LA KLEIDUNG. IL FAUT UN INVENTAIRE DES COÛTS : | code+dossier | R7 | 2 | R07 |
 | 28 | SUPPRIMER UNE SCHICHT DEPUIS SA MINIATURE DOIT DEMANDER CONFIRMATION. | code | R8 | 1 | — |
@@ -262,7 +261,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 93 | TOUS LES MENUS : ULTRA BEAUX, TRÈS PROPRES, CHICS — ET MOBILE | Revier seul | OEIL | 0 | — |
 | 94 | AUCUNE ACTION SANS SUITE — ET LES NOTIFICATIONS DOIVENT MARCHER, | Revier seul | R17 | 0 | — |
 | 95 | ENSUITE : ENCORE UN AUDIT EN PROFONDEUR — DÉMO ET VERSION | Revier seul | METHODE-v10 | 0 | — |
-| 96 | URLAUB & VORSCHUSS : VISIBLES DE VERWALTUNG/EINSATZPLANUNG/LOHN — | Revier seul | R1 | 0 | — |
+| 96 | URLAUB & VORSCHUSS : VISIBLES DE VERWALTUNG/EINSATZPLANUNG/LOHN — | code | R1 | 1 | — |
 | 97 | STATISTIK VÉRIFIÉ : TOUS LES KOSTEN REMONTENT, LE FORFAIT JOUE. | Revier seul | R19 | 0 | — |
 | 98 | LE PDF DU NACHWEIS SUIT STRICTEMENT LA VORLAGE FOURNIE. | Revier seul | R2 | 0 | — |
 | 99 | LE VERLAUF A ENFIN SON ÉCRAN. | code | R22 | 1 | — |

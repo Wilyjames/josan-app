@@ -478,6 +478,7 @@ const _roh = {
   async anlegen({ name, monat, schicht, grund, frist }, akteur) {
     if (!clean(name)) throw new Error("Mitarbeiter ist Pflicht");
     if (!clean(grund)) throw new Error("Der Grund ist Pflicht");
+    { const zu = await monatVerriegelt(monat); if (zu) throw new Error(zu); }   // L08 (M1.ba-03b) : pas de cas neuf dans un mois clos — `fallVerwerfen` refuserait ensuite de l'écarter
     const alt = await _roh.liste();
     // 23.09.2026 (Gate Sweep ⑦) — LE MÊME CAS OUVERT DEUX FOIS. La liste des
     // candidats (KlaerungTab) masque un candidat dès qu'un cas porte son
@@ -575,6 +576,7 @@ const _roh = {
     const alt = await _roh.liste();
     const f = alt.find((x) => x.id === id);
     if (!f) throw new Error("Fall nicht gefunden");
+    if (f.verworfen) throw new Error(tt("Fall verworfen"));   // L07 (M1.ba-03b)
     if (f.status !== "Frage gesendet") throw new Error("Keine offene Frage zu diesem Fall");
     const neu = { ...f, antwort: clean(antwort), antwortVon: akteur || "Einsatzleitung",
       antwortTs: new Date().toISOString(), status: "Antwort erhalten" };
