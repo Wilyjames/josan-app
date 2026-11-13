@@ -806,9 +806,14 @@ export function ProblemBlatt({ k }) {   // exportée pour le banc de comportemen
 }
 
 function LnBlatt({ k }) {
-  const { lnForm, setLnForm, lnFileRef, upLn } = k;
+  const { lnForm, setLnForm, lnFileRef, upLn, week } = k;
+  // AUDIT2-1113 A2-ma-09 : le dépôt (upLn) ne couvre QUE les jours de la semaine affichée — le Zeitraum s'y borne et le texte le dit.
+  const wMo = week && week.monday ? dayDate(week.monday, 0) : null, wSo = week && week.monday ? dayDate(week.monday, 6) : null;
+  const wVon = wMo ? isoDay(wMo) : "", wBis = wSo ? isoDay(wSo) : "";
+  const ausserhalb = (d) => !!(d && wVon && wBis && (String(d) < wVon || String(d) > wBis));
   // MA-DESIGN-2c : « bis » avant « von » → état d'erreur de la palette (aria-invalid + message), envoi bloqué avec son motif
   const lnFehler = lnForm && lnForm.von && lnForm.bis && String(lnForm.bis) < String(lnForm.von) ? tt("Bis-Datum liegt vor Von-Datum.") : "";
+  const lnWoche = lnForm && (ausserhalb(lnForm.von) || ausserhalb(lnForm.bis)) ? `${tt("Nur die Tage dieser Woche werden erfasst")} (${dateLabel(wMo)} – ${dateLabel(wSo)}).` : "";   // A2-ma-09
   return (
     <>
       <input ref={lnFileRef} type="file" accept={PDF_ACCEPT} hidden onChange={upLn} />
@@ -824,11 +829,11 @@ function LnBlatt({ k }) {
               <label className="mx-fld">{tt("A-Nummer")}
                 <input value={lnForm.anr || ""} onChange={(ev) => setLnForm({ ...lnForm, anr: ev.target.value })} placeholder={tt("A-Nr.")} /></label>
               <label className="mx-fld">{tt("Leistungszeitraum von")}
-                <DatumFeld className="mx-q-datum" value={lnForm.von || ""} onChange={(ev) => setLnForm({ ...lnForm, von: ev.target.value })} /></label>
+                <DatumFeld className="mx-q-datum" value={lnForm.von || ""} min={wVon || undefined} max={wBis || undefined} onChange={(ev) => setLnForm({ ...lnForm, von: ev.target.value })} /></label>
               <label className="mx-fld">{tt("bis")}
-                <DatumFeld className="mx-q-datum" value={lnForm.bis || ""} aria-invalid={lnFehler ? "true" : undefined} aria-describedby={lnFehler ? "ln-fehler-2c" : undefined} onChange={(ev) => setLnForm({ ...lnForm, bis: ev.target.value })} /></label>
-              {lnFehler ? <p className="mx-q-fehler" id="ln-fehler-2c" role="alert">{lnFehler}</p> : null}
-              <p className="mx-hint2">{tt("Der LN gilt für alle deine Einsatztage auf dieser Baustelle im Zeitraum. Nach Prüfung durch das LN-Management wird er automatisch an der Baustelle und im Baustellen-Postfach eingetragen.")}</p>
+                <DatumFeld className="mx-q-datum" value={lnForm.bis || ""} min={wVon || undefined} max={wBis || undefined} aria-invalid={lnFehler ? "true" : undefined} aria-describedby={lnFehler ? "ln-fehler-2c" : undefined} onChange={(ev) => setLnForm({ ...lnForm, bis: ev.target.value })} /></label>
+              {lnFehler ? <p className="mx-q-fehler" id="ln-fehler-2c" role="alert">{lnFehler}</p> : null}{lnWoche ? <p className="mx-sd-warn sm" role="status">{lnWoche}</p> : null}
+              <p className="mx-hint2">{tt("Der LN gilt für alle deine Einsatztage dieser Woche auf dieser Baustelle im Zeitraum. Nach Prüfung durch das LN-Management wird er automatisch an der Baustelle und im Baustellen-Postfach eingetragen.")}</p>
             </div>
             <div className="mx-sh-f mx-q-stapel">
               <button className="mx-btn line" onClick={() => setLnForm(null)}>{tt("Abbrechen")}</button>
