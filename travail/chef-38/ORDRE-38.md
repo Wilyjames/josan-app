@@ -113,3 +113,9 @@ puis, dans l'ordre de montage, les listes navigateur de chaque wagon.
 ## Décision M1 09:54Z — LohnBereich.jsx et abschluss/logic.js
 Ordre : ba-03 paie → a2-durch → A2-partiels → T32, un par un. Après chaque wagon : lecteurs de LohnBereich.jsx et de abschluss/logic.js rejoués.
 Un conflit sur abschluss/logic.js se résout DANS LA BRANCHE DU PORTEUR (A2-partiels refait son merge sur la tête du 38), jamais à la main dans le train.
+
+## Mise à jour 09:40Z — a/train37-1113 @c499ae7dcf (reverts T33 et A2-ma-07)
+- Les 28 merges à blanc refaits sur c499ae7dcf : mêmes conflits qu'à 9a31.
+- T18 @cb8000f4a5 : RENDU …5tgm reçu (4 bis 1923, 0 rouge neuf ; 68 nav). Conflit à blanc : manifest. Migrations 401800/401810/401820 < 432400 : FILE-38 d'A.mig.
+- A2-droits-03 partie 2 : m2/s-droits03b-38-1113 @124cebf467, migration 432540 (OUI final A.mig …019o, md5 edb334ce). Merge à blanc PROPRE. ⚠ touche src/lib/rechteKatalog.js : jeton src/lib à vérifier (porteur src/lib M1.a3-lib) avant le montage.
+- ⚠ T33 (@e8248a5b8e) et A2-ma-07 (51da46b404) sont ANCÊTRES du 37 puis REVERTÉS (f76f1b17ca, 4915668ef9). Merger leurs têtes au 38 n'apporte RIEN (« déjà fusionné »). Pour les ramener : une branche neuve du porteur, sur la tête du 38, qui revert le revert puis corrige (T33 : chapitres sans barrel statique dans la coque d'App.jsx, attention T46 ; A2-ma-07 : épingle gesten-klick mtFoto avec OUI écrit de M2). Pas de cherry-pick à la main dans le train.

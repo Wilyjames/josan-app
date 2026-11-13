@@ -58,3 +58,11 @@ Règle : rien n'est oublié au 38. Une ligne par lot : porteur | tête | état |
 | L10 glocke | M3 | @355cf9e1ba | → 38 si pas au 37 | merge propre |
 | W1 (app37) | M3.app37 | @4e96bd5640 | à venir | parse App.jsx sur l'union |
 Tous les RENDUs ci-dessus et …x9sr, …hu9l : « reçu par chef-38 / ba-24 ».
+
+## Mise à jour 09:40Z
+| lot | porteur | tête | état | note |
+|---|---|---|---|---|
+| T18 sauvegardes | M1.a2-gestes | @cb8000f4a5 | → 38, RENDU …5tgm reçu | 0 rouge neuf ; 68 nav ; numéros < 432400 |
+| A2-droits-03 partie 2 | M2.s-droits03b | m2/s-droits03b-38-1113 @124cebf467 | → 38, OUI final A.mig 432540 | touche src/lib/rechteKatalog.js : jeton à vérifier ; RENDU attendu |
+| T33 | M3.tuto37 | revert au 37 (f76f1b17ca) | → 38 | branche neuve nécessaire (revert du revert + chapitres sans barrel) |
+| A2-ma-07 | M1.a2-ma | revert au 37 (4915668ef9) | → 38 | branche neuve + OUI d'épingle gesten-klick mtFoto |
