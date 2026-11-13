@@ -331,14 +331,14 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     const nr = clean(gewaehlteAnr).toLowerCase();
     const kaesten = new Set(checklistenKaesten);
     const alle = await dokumenteListeAbfrage().queryFn();   // DOKUMENTE-TETES : les têtes (vorlage, akte, baustelle, anr, zeitraum)
-    if (!Array.isArray(alle)) return;
+    if (!Array.isArray(alle)) { if (typeof sag === "function") sag(tt("Die Dokumente konnten nicht gelesen werden — die Checkliste wurde nicht angelegt."), "warn"); return; }   // FAUTE-A2-partiels-32 (13.11) : « c'est un effet, pas un silence » (l.306)
     const schon = alle.some((d) => d && d.vorlage === CHECKLISTE_VORLAGE
       && ((nummer && d.akte === nummer) || kaesten.has(d.baustelle))
       && clean(d.anr).toLowerCase() === nr && zeitraumKetteGleich(d.zeitraum, checklistenGruppe && checklistenGruppe.zeitraum));
     if (schon) return;
     const bund = postfachDerGruppe(weeks, { ...g, nurAnr: gewaehlteAnr, zeitraum: (checklistenGruppe && checklistenGruppe.zeitraum) || null });
     const entwurf = bund ? checklisteEntwurf(bund, { akte: nummer || null, verbrauchIndex: matQuelle ? verbrauchIndexFuer(bund, weeks, matQuelle) : null }) : null;
-    if (!entwurf) return;
+    if (!entwurf) { if (typeof sag === "function") sag(tt("Für diese A-Nummer liegt kein Plan vor — keine Checkliste angelegt."), "warn"); return; }   // FAUTE-A2-partiels-32 : le second retour muet se dit aussi
     const r = await dokumentAblage.nachfuehren({
       ...entwurf, akte: entwurf.akte || nummer || null,
       baustellen: checklistenKaesten, von: akteur,
