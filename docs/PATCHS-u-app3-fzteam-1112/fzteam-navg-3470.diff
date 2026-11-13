@@ -1,0 +1,13 @@
+diff --git a/src/legacy/App.jsx b/src/legacy/App.jsx
+index 176f7a33d..528b79b11 100644
+--- a/src/legacy/App.jsx
++++ b/src/legacy/App.jsx
+@@ -3467,7 +3467,7 @@ const NAVG=[
+  // Cahier §9 (Bloc 3) : Unterkunft (🏠 logements) + Fahrgemeinschaft (covoiturage
+  // de chantier) — géré Einsatzplanung/Verwaltung/Fuhrpark, filtré par `allow`.
+  ["UNTERKUNFT & FAHRTEN",[["unterkunft","Unterkunft",I.box],["fahrgemeinschaft","Fahrgemeinschaft",I.users]]],
+- ["FUHRPARK",[["fzliste","Fahrzeugliste",I.grid],["fzzuord","Auto ↔ Mitarbeiter",I.users],["fzprotokoll","Übergabe-Protokolle",I.doc],["fzpostfach","Fahrzeugpostfach",I.inbox],["fzfuehrerschein","Führerscheine",I.user],["fzadac","ADAC",I.check],["fzwartung","TÜV & Wartung",I.clock],["fzereignis","Ereignisse",I.alert],["fzfahrten","Fahrten je Fahrzeug",I.chart],["fzversicherung","Versicherung",I.doc],["fzkosten","Kfz-Kosten",I.euro]]],
++ ["FUHRPARK",[["fzliste","Fahrzeugliste",I.grid],["fzzuord","Auto ↔ Mitarbeiter",I.users],["fzprotokoll","Übergabe-Protokolle",I.doc],["fzpostfach","Fahrzeugpostfach",I.inbox],["fzfuehrerschein","Führerscheine",I.user],["fzadac","ADAC",I.check],["fzwartung","TÜV & Wartung",I.clock],["fzereignis","Ereignisse",I.alert],["fzfahrten","Fahrten je Fahrzeug",I.chart],["fzversicherung","Versicherung",I.doc],["fzkosten","Kfz-Kosten",I.euro],["fzteam","Fahrzeuge meines Teams",I.users]]],
+  // P5 : profil Verwaltung — cinq menus détaillés (Dokumente pilote le blocage
+  // planbar J-30/J-7 ; les Kosten remontent au Statistiker ; medizinisch = DSGVO).
+  ["PERSONAL & KOSTEN",[["dokumente","Dokumente & Befähigungen",I.doc],["schulungen","Schulungen",I.check],["urlaubverw","Urlaub",I.calc],["bestaetigungen","Bestätigungen",I.check],["kosten","Kosten",I.euro],["psakleidung","PSA & Kleidung",I.box],["medizinisch","Medizin. Unterlagen",I.users]]],

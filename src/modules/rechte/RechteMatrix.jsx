@@ -25,7 +25,7 @@ const rolleLabel = (r) => (r === "mitarbeiter" ? "Mitarbeiter" : DROLE_LABEL[r] 
 // C15 · E19/E21 (K1-BAU-E21K, 31.10.2026) : c15Scharf = die scharfen C15-Türen. Fehlt es, liest der
 // Editor jede Tür mit Sonderrechten über c15_tuer_zu (EXECUTE für authenticated) ; nicht lesbar = AUS,
 // das Zeichen „Ohne Serverprüfung" bleibt wie heute.
-export default function RechteMatrix({ supabase, toast = () => {}, tt = (s) => s, darf = true, rolleStart = "teamleiter", c15Scharf }) {
+export function RechteMatrixRollen({ supabase, toast = () => {}, tt = (s) => s, darf = true, rolleStart = "teamleiter", c15Scharf }) {   // Q6 : l'écran d'avant, inchangé ; l'enveloppe RechteMatrix est en bas
   const [rolle, setRolle] = useState(rolleStart);
   const [art, setArt] = useState("alle");
   const [suche, setSuche] = useState("");
@@ -131,3 +131,31 @@ export default function RechteMatrix({ supabase, toast = () => {}, tt = (s) => s
         </details></div>))}</div>
     </div>);
 }
+
+// ============================================================
+//  Q6 · M2 12.11.2026 — L'ONGLET « Einzelne Personen » (migration 20261113432720).
+//  Interrupteur read_from["rechte.je_konto"] (lib/rechte.js jeKontoAn) :
+//  AUS → exactement l'écran d'avant (RechteMatrixRollen, même DOM) ; EIN → deux
+//  onglets, « Rollen » (l'écran d'avant) et « Einzelne Personen ».
+//  Ajouté en fin de module : les lignes du haut sont citées par numéro.
+// ============================================================
+export default function RechteMatrix(props) {
+  const [tab, setTab] = useState("rollen");
+  const [, setStand] = useState(0);
+  useEffect(() => rechteAbonnieren(() => setStand((n) => n + 1)), []);
+  if (!jeKontoAn()) return <RechteMatrixRollen {...props} />;
+  const tt = props.tt || ((s) => s);
+  const reiter = [["rollen", "Rollen"], ["personen", "Einzelne Personen"]];
+  return (
+    <div data-anker="rechte.reiter-rahmen" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+      <div role="tablist" className="seg" data-anker="rechte.reiter" style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+        {reiter.map(([k, l]) => (
+          <button key={k} type="button" role="tab" aria-selected={tab === k} data-anker={"rechte.reiter." + k}
+            className={tab === k ? "btn sm" : "btn-ghost sm"} onClick={() => setTab(k)}>{tt(l)}</button>))}
+      </div>
+      {tab === "personen" ? <RechteJeKonto supabase={props.supabase} toast={props.toast} tt={tt} darf={props.darf !== false} />
+        : <RechteMatrixRollen {...props} />}
+    </div>);
+}
+import RechteJeKonto from "./RechteJeKonto.jsx";   // Q6 : imports en bas — les lignes du haut sont citées par numéro
+import { jeKontoAn } from "../../lib/rechte.js";

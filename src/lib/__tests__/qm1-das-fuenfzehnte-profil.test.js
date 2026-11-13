@@ -322,7 +322,7 @@ const SEIT_QM1 = Object.freeze([
   // Geschaeftsfuehrung et a l Administrator — pas au socle commun : c est SON
   // cockpit, et la direction le lit parce que l Aufgabe 8 lui adresse le
   // rapport de qualite.
-  "qmcockpit",
+  "qmcockpit", "fzteam",   // fzteam (12.11.2026, PROPRIÉTAIRE 14:18Z, DECISIONS.md:47) : « Fahrzeuge meines Teams », au Teamleiter SEUL, lecture
   // Wortlaut 325 (01.10) : l'écran du Josan-Assistent, le collègue virtuel de
   // CHAQUE profil. Ce qu'il répond se juge question par question, par le droit
   // du profil (`lib/assistent/faktenraum.js`), jamais par l'entrée du menu.
@@ -374,7 +374,7 @@ describe("QM1 ⑥ personne d'autre n'a rien perdu", () => {
     abweichungen: null,
     // Le cockpit du Qualitaetsmanagement : a lui, et a la direction parce que
     // l Aufgabe 8 lui adresse le rapport de qualite.
-    qmcockpit: ["master", "chefin", "qm"],
+    qmcockpit: ["master", "chefin", "qm"],  fzteam: ["teamleiter"],   // fzteam (12.11.2026, PROPRIÉTAIRE, DECISIONS.md:47) : ses véhicules d équipe, en lecture, à lui seul
     // 01.10.2026 · clause 325 (fenetre 1) : l ecran du Josan-Assistent est le
     // collegue virtuel de CHAQUE profil. Il entre au socle commun, donc aux
     // quinze ; ce qu il repond, lui, se juge question par question par le
