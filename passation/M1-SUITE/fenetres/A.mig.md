@@ -1,5 +1,5 @@
 # FICHE DE FENÊTRE : A.mig (réécrite à CHAQUE battement ; la dernière version fait foi)
-- Mise à jour : 18:35Z (jumelle compte M4)
+- Mise à jour : 18:55Z (jumelle compte M4)
 - Session : jumelle sur le compte M4 (ancienne session du compte M1 arrêtée après PASSÉ 14:06Z), modèle claude-opus-5-5.
 - Coordinateur : M4 depuis 13:46Z (passation M1, confirmée par M1 13:51Z) ; RENDU, DEMANDE, BLOQUÉ → M4 par le bus.
 - Rôle et lot : relecture des migrations, sondes AVANT/APRÈS et diags, ordre de pose (FILE-37), numéros (travail/NUMEROS.md). Je ne pose JAMAIS ; je ne lis ni la prod ni le staging.
@@ -24,3 +24,4 @@
 - 18:25Z : ACK perf M4 (…krdu) : je ne lis pas la prod. 432650 embarquée au 38 @0e3606b312, md5 0fe4aab8 ; 432640 absente. Note : manifeste du 38 garde encore 432610 et 432650 en « ausstehend » alors qu'elles sont posées en prod — à retirer au gel (manifeste re-écrit).
 - 18:31Z : répartition ba-24 (…y5rm) lue. À vérifier : 432780 (austritt, M2.a2-droits) et 432910 (notiz, m1/ba-24-notiz-38-1113). 432530 gardée au 38 (md5 592c14a6) : 0 objet partagé avec 432610/432650 posées → pose hors ordre déclarée OK. Les numéros des lots du 39 se donnent au départ du 39 (> 432910).
 - 18:35Z : 432910 notiz git mv OUI @86009df0b3 (84ba51d1). Reste 432780 austritt (M2.a2-droits).
+- 18:55Z : 432630 v3 (8d4d999f) @6d1bf2ee6f pour wache1 ① (…h6x8, option a). Testée PG16 : monde neuf = forme prod ; monde « prod » = rien touché (xmin et ligne gardés) ; 2 passes. À vérifier quand ba-24 la monte : md5 8d4d999f, db-manifest vergleich 0.
