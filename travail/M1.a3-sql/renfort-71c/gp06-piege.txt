@@ -1,0 +1,3 @@
+gp06-lot-000.log: tentatives sortantes : 0
+gp06-lot-001.log: tentatives sortantes : 0
+gp06-lot-002.log: tentatives sortantes : 0
