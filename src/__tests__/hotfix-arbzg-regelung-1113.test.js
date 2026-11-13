@@ -85,9 +85,10 @@ describe("hotfix 13.11 · Arbeitszeitregelung", () => {
 
   it("⑥ App.jsx : arbzgMap et beifahrerPlanQuelle passent par l'aiguillage ; la pastille de repos est gardée", () => {
     const app = R("src/legacy/App.jsx");
-    expect(app).toMatch(/import \{[^}]*arbzgMapGeregelt as arbzgMap[^}]*\} from "\.\.\/modules\/assistent\/arbzgRegelung\.js"/);
-    expect(app).toMatch(/beifahrerPlanQuelleGeregelt as beifahrerPlanQuelle/);
-    expect(app).not.toMatch(/import \{[^}]*\barbzgMap\b[^}]*\} from "\.\.\/lib\/planungsAssistent\.js"/);
+    expect(app).toMatch(/import \{[^}]*arbzgMapGeregelt, beifahrerPlanQuelleGeregelt as beifahrerPlanQuelle, arbzgRegelungAn[^}]*\} from "\.\.\/modules\/assistent\/arbzgRegelung\.js"/);
+    expect(app).not.toMatch(/import \{[^}]*\bbeifahrerPlanQuelle\b[^}]*\} from "\.\.\/lib\/smart\/beifahrerPlan\.js"/);
+    expect(app).not.toMatch(/[^.\w]arbzgMap\(/);   // les trois lecteurs (l.4513, 6298, 7156) lisent arbzgMapGeregelt
+    expect((app.match(/arbzgMapGeregelt\(week\)/g) || []).length).toBe(3);
     expect(app).toMatch(/const ruheChip=\(name,weekTag,tag\)=>\{if\(!arbzgRegelungAn\(\)\)return null;/);
   });
 

@@ -51,8 +51,7 @@ import { kontenAusCache, kontenCacheBinden, kontenMerken } from "../../lib/konte
 import { maPasst } from "../../lib/maSuche.js";
 import { mitarbeiterEntfernen } from "../../lib/stammdaten.js";
 import { notificationsRepository } from "../notifications/repository.js";
-import { hatRecht, rechteGeladen, schreibListeSetzen } from "../../lib/rechte.js";
-import ArbzgRegelungSchalter, { ARBZG_REGELUNG_TEXT } from "./ArbzgRegelungSchalter.jsx";   // HOTFIX 13.11 : l'interrupteur de la Arbeitszeitregelung
+import { rechteGeladen, schreibListeSetzen } from "../../lib/rechte.js";
 import { rechteKatalogEinmal } from "../../lib/rechteKatalogEinmal.js";
 import { sGet, schreibFehlerText } from "../../lib/storage.js";
 import { stammNeueFiche } from "../verwaltung/neueFiche.js";
@@ -1049,12 +1048,6 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
         cercle des règles d'exploitation plutôt que celui de la Sperrregel,
         parce qu'un horizon trop long remplit la file de TOUT LE MONDE : c'est
         donc un réglage d'exploitation, pas un réglage de la Verwaltung. */}
-    {/* HOTFIX 13.11 (ordre du propriétaire) — la Arbeitszeitregelung (ArbZG-Prüfung)
-        se met an / aus ICI, par le droit sonder.arbzg_regelung (Geschäftsführung,
-        Master). Le serveur juge le même droit et trace au Verlauf. */}
-    {hatRecht("sonder.arbzg_regelung",drole)&&<Sec anker="stammdaten.arbzg_regelung" n="⏱" t={ARBZG_REGELUNG_TEXT.titel}
-      sub="Prüft der Wochenplan das Arbeitszeitgesetz? Aus: keine Prüfung, keine Warnung, keine Sperre.">
-      <ArbzgRegelungSchalter toast={toast}/></Sec>}
     {darfRegelnAendern&&<Sec n="📅" t="Vorschau — Horizont"
       sub="Wie weit nach vorn sucht die Vorschau nach Nachweisen, die vor einer geplanten Schicht ablaufen?">
       <label className="lbl">{tt(VORSCHAU_HORIZONT_LABEL)}

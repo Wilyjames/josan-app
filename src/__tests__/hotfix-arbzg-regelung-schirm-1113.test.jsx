@@ -53,9 +53,10 @@ describe("hotfix 13.11 · écran Arbeitszeitregelung", () => {
     expect(src).not.toMatch(/setzeReadFrom/);
   });
 
-  it("④ Stammdaten : la section n'existe que sous le droit sonder.arbzg_regelung", () => {
-    const src = R("src/modules/stammdaten/StammdatenSchirm.jsx");
-    expect(src).toMatch(/\{hatRecht\("sonder\.arbzg_regelung",drole\)&&<Sec anker="stammdaten\.arbzg_regelung"[^>]*t=\{ARBZG_REGELUNG_TEXT\.titel\}/);
-    expect(src).toMatch(/<ArbzgRegelungSchalter toast=\{toast\}\/><\/Sec>\}/);
+  it("④ Stammdaten : la section n'existe que sous le droit sonder.arbzg_regelung (App.jsx, au-dessus des Stammdaten ; StammdatenSchirm inchangé)", () => {
+    const app = R("src/legacy/App.jsx");
+    expect(app).toMatch(/\{view==="stamm"&&arbzgRegelungRecht\("sonder\.arbzg_regelung",drole\)&&<Sec anker="stammdaten\.arbzg_regelung"[^>]*t=\{ARBZG_REGELUNG_TEXT\.titel\}[^>]*><ArbzgRegelungSchalter toast=\{toast\}\/><\/Sec>\}\{view==="stamm"&&<Stammdaten /);
+    expect(app).toMatch(/import \{ hatRecht as arbzgRegelungRecht \} from "\.\.\/lib\/rechte\.js";/);
+    expect(R("src/modules/stammdaten/StammdatenSchirm.jsx")).not.toMatch(/arbzg_regelung/);
   });
 });
