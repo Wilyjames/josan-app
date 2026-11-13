@@ -21,7 +21,7 @@
 //  docs/schalter/lohn-nachweis-festsatz-zeile.md. AUS : octet pour octet
 //  comme avant (aucun champ neuf).
 // ============================================================
-import { schalterAn } from "../../lib/schalterKarte.js";
+import { schalterAn } from "../../data/backendFlag.js";
 import { geldLinie } from "../../lib/lohn.js";
 
 export const NACHWEIS_FESTSATZ_SCHALTER = "lohn_nachweis_festsatz_zeile";

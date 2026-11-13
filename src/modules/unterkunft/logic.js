@@ -20,7 +20,7 @@ import { tt } from "../../i18n.js";
 // 24.09.2026 · n°453 — `berlinDatum` : le titre d'une cloche dit la DATE,
 // jamais un compte à rebours. Voir le pavé devant `vertragGlockeTitel`.
 import { isoDay, heuteIso, berlinDatum } from "../../lib/dates.js";
-import { naehe } from "../../lib/geoNaehe.js";
+import { naehe } from "../../lib/geo.js";
 
 /* ------------------------------------------------------------
  *  BUGS-947 · S196 — UN NOMBRE ALLEMAND SE LIT AVEC UN ANALYSEUR,

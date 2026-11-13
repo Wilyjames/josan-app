@@ -12,7 +12,7 @@
 //  normalisées que la porte. AUS : la paie d'aujourd'hui, mot pour mot.
 //  `zweiRichterAbweichung` NOMME l'écart restant (Prüfassistent), quelle que soit la position.
 // ============================================================
-import { schalterAn } from "../../lib/schalterKarte.js";
+import { schalterAn } from "../../data/backendFlag.js";
 import { schluesselKarteNormalisieren } from "../../lib/format.js";
 import { statusWirkung } from "../../lib/lohn.js";
 import * as wocheLib from "../../lib/woche.js";

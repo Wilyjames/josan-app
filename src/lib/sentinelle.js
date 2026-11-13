@@ -26,7 +26,7 @@
 //  dans la même session (§39, pas de bruit) ; le journal est borné
 //  (les 200 derniers constats) ; la Sentinelle n'écrit QUE son journal.
 // ============================================================
-import { sGet, sSet } from "./storage.js"; import { planbarkeitMelderSetzen } from "./planbarkeitMelder.js"; planbarkeitMelderSetzen((lage) => meldePlanbarkeit(lage));   // T40 B : planungsAssistent signale par le témoin injecté
+import { sGet, sSet } from "./storage.js";
 // 03.09.2026 — les deux Lohnarten de retenue viennent de la porte qui les
 // ÉCRIT, elles ne sont plus recopiées ici (voir `ABZUG_LOHNARTEN` plus bas).
 // 03.09 (midi) : la constante vit dans lib — plus d inversion de couche.

@@ -25,7 +25,7 @@
 //  du code, qui EST la semence de la migration (banc w4-rechte-listen-gleich-
 //  katalog). Le client dit donc la même chose avant et après la pose.
 // ============================================================
-import { readFromKarte } from "./schalterKarte.js";   // T40 B : lecteur pur, posé par backendFlag
+import { readFromKarte } from "../data/backendFlag.js";
 import { rechtOderStandard, ansichtOffen } from "./rechteSpeicher.js";
 import { DISPO_ALLOW, siehtLohnJePerson } from "./roles.js";
 

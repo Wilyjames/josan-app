@@ -19,7 +19,7 @@
 //  Interrupteur read_from["funktion.sipo_425"] = "ein" (absent = AUS = comme
 //  avant, byte-gleich). Fiche : docs/schalter/funktion-sipo-425.md.
 // ============================================================
-import { readFromKarte } from "../../lib/schalterKarte.js";   // T40 B : lecteur pur, posé par backendFlag
+import { readFromKarte } from "../../data/backendFlag.js";
 import { funktionsCode, funktionsLabel } from "../../lib/funktionen.js";
 
 export const SIPO_CODE = "100";

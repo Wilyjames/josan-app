@@ -35,7 +35,7 @@
 //  Rein : weder Magazin noch Netz. Kein Import aus lib/lohn.js (lohn.js und vertrag.js lesen diese Datei).
 // ============================================================
 import { clean, parseHM, rund2 } from "./format.js";
-import { lnTag, lnAbgleichGilt, lnOptAb, LN_OPT_AB } from "./lnAbgleich.js"; import { schalterAn as fzSchalterAn } from "./schalterKarte.js";   // T47 : lohn:feiertag_stundengenau, lu dans app_config au moment du calcul
+import { lnTag, lnAbgleichGilt, lnOptAb, LN_OPT_AB } from "./lnAbgleich.js"; import { schalterAn as fzSchalterAn } from "../data/backendFlag.js";   // T47 : lohn:feiertag_stundengenau, lu dans app_config au moment du calcul
 
 export const LN_OPTIMIERUNG_AB = LN_OPT_AB;
 
