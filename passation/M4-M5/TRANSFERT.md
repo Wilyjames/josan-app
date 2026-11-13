@@ -6,7 +6,8 @@ Une session ne change pas de compte : M5 crée un CLONE (même adresse), la fen�
 1. La fenêtre d'origine met à jour SA fiche passation/M1-SUITE/fenetres/<adresse>.md (branche, tête poussée, jetons tenus, ce qui est rendu, PROCHAINE ÉTAPE EXACTE), pousse tout, écrit à M5 et M4 : « FICHE PRÊTE <adresse> @<sha> ». Elle continue de travailler en attendant.
 2. M5 crée le clone sur SON compte : create_session, model nommé explicitement (Opus 5.5), source_revision = NOM de la branche de la fiche (jamais un sha court), prompt = PROMPT TYPE ci-dessous. Il inscrit la session dans travail/M5/FENETRES-M5.md.
 3. Le clone écrit à M4 et M5 : « CLONE PRÊT <adresse> @<sha> ».
-4. M4 archive alors la fenêtre d'origine (une seule fenêtre par adresse). Le clone reprend à la PROCHAINE ÉTAPE EXACTE.
+4. La fenêtre d'origine pousse tout ce qui lui reste, réécrit sa fiche une dernière fois et écrit au clone, à M5 et à M4 : « PASSÉ <adresse> @<sha> » (ce qui est en cours, ce qui est à moitié fait, les jetons tenus, la prochaine étape exacte). Elle s'arrête là.
+4 bis. Le clone ne reprend qu'APRÈS ce PASSÉ, exactement à la PROCHAINE ÉTAPE EXACTE. M4 n'archive l'origine qu'APRÈS le PASSÉ (ordre du propriétaire, 20:17Z : jamais d'archive sans PASSÉ, jamais deux fenêtres actives pour une adresse).
 5. 15 sessions au plus par compte : M5 clone par vagues et archive ce qui est fini.
 
 ## Qui décide quoi après le transfert
