@@ -1021,7 +1021,7 @@
    "staging": null,
    "valeur_ein": "an",
    "fiche": "docs/schalter/abwesenheit-aenderung-nach-genehmigung.md",
-   "migration": "20261112418450_t06_urlaub_aenderung_garde.sql"
+   "migration": "20261113432320_t06_urlaub_aenderung_garde.sql"
   },
   {
    "quelle": "read_from",
