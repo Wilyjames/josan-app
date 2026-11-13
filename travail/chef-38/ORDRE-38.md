@@ -126,3 +126,8 @@ Un conflit sur abschluss/logic.js se résout DANS LA BRANCHE DU PORTEUR (A2-part
 
 ## Règle M1 10:10Z (bancs au montage du 38)
 Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN filtre maison (mon nav-split.mjs n'est plus utilisé). p033 doit être ABSENT au `vitest list` avant tout lancement. 2e incident = la fenêtre s'arrête.
+
+## Mise à jour 09:45Z
+- A2-droits-03 p.2 @124cebf467 : OUI écrit de M2.s-lib37 reçu (…scwu, 31/31 lecteurs de rechteKatalog). Montable au 38 (après la FILE-38 d'A.mig). Remarque non bloquante : le porteur note dans la fiche du schalter que le label « — ohne Wirkung » s'affiche dès la pose.
+- A2-sql mineures (11b) : les 63 nav n'ont PAS été joués (passe 24 de nav37 marquée FAIT par erreur) ; redemandés par a2-sql (…awfw) sur @1ca9669763. Toujours en attente.
+- a/train37-1113 : toujours @c499ae7dcf.
