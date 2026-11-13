@@ -22,9 +22,9 @@ Légende du « manque » : rep = reprise sur la tête du 38/39 ; mig = OUI/numé
 | D4 | rueckzahlung-garde | origin/coord/rueckzahlung-garde (54d382bcd) | M2.a2-droits | client kraftstoff/repository.js:~2760 + mig neuve (ex-201000), 4b | V3 |
 | D5 | ma-erreichbarkeit client (8 fichiers) | origin/coord/ma-erreichbarkeit(-t25) (077e2e1c5, 939ca47df) | M1.ba-22 | rep des 8 fichiers, mig neuves (150500/150700), 4b, nav, vis | V4 |
 | D6 | R7 ist-maid (112/640 sans maId) | origin/coord/ist-maid-r7* | M4 (outil de données) | staging puis prod sur ordre de M4 ; hors train | V5 |
-| D7 | aktueller_mitarbeiter_id (3/48) | — | M2.chef-serveur-2 | code fuhrpark (l.1617/1672) + backfill staging d'abord | V3 (code) / V5 (backfill) |
+| D7 | aktueller_mitarbeiter_id | 20261105010100 POSÉE en prod (manifest) | M1.ba-18 (…srz8) | RIEN À CODER : banc e3-fahrzeuge-aktueller-ma-pglite 6/6 sur le 38 ; « 3/48 » = véhicules qui ont un conducteur. Reste : 1 lecture agrégée prod par M4 (KV mitarbeiterId non vide = count colonne) → clos | — |
 | D8 | bascule zuweisungen → schicht_zeilen | — | M4 + A.mig | décision de séquence ; PAS au gel du 39 sans plan écrit | V5 |
-| D9 | stat-mineurs Kosten/Erlös je MA-Stunde | origin/coord/stat-mineurs (fabec2574) | renfort client | wirtschaft.js, 4b | V4 |
+| D9 | stat-mineurs Kosten/Erlös je MA-Stunde | m1/ba-18-d7-d9-1113 @fce614a889 (base 38 @08b744651f) | M1.ba-18 | FAIT : banc 3 rouges → 4/4 ; 0 ligne insérée ; pas de clé (ni paie ni droit) ; 4 bis 3851 (md5 1dfa5a1c) en cours, nav 214 chez nav37 | V1 |
 | D10 | MaStundenV5 + MJ-D1/D3 | origin/coord/ma-v22-dispo (2c6aef66f4, 97f0c2e6f9) | renfort client | rep, 4b, nav, vis | V4 |
 | D11 | mineurs acceptés (m-k, m-l, ANC1 m-4, K2 ⑥, css m2, ZF-m1/2/3/5, ln-ml1 (i), faul n-2) | voir travail/chef-39/D11-TRI.md (en cours) | M2.chef-37 | rep patch par patch, 4b, nav | V1 |
 | D12 | rouges-charge 3/4 | m2/charge-rouges-1112 (train 35) | ba-24 au gel du 38 | vérification seulement | — |
