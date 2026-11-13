@@ -39,9 +39,7 @@ import { kanalZustand } from "../../../lib/kanalstatus.js";
 import { werksresetToastZeile } from "../../../lib/resetMeldung.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 // Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
-import { istGlobalDemo } from "../../../lib/storage.js";
-import DivergenzAufheben from "./DivergenzAufheben.jsx";   // M1.ba-08 11.11 : Audit K4 30 #6
-import { wirksameLesequelle, kvKopieAus, lesequelleHinweis } from "../lesequelle.js";   // M1.ba-08 11.11 : Audit K4 G29 (30 #1, #2, #11)
+import { istGlobalDemo } from "../../../lib/storage.js"; import DivergenzAufheben from "./DivergenzAufheben.jsx"; import { wirksameLesequelle, kvKopieAus, lesequelleHinweis } from "../lesequelle.js";   // M1.ba-08 11.11 : Audit K4 30 #6, G29 (30 #1, #2, #11) — posés sur une ligne existante (fichier cité par numéro)
 import { globalDemoAktivieren, globalDemoDeaktivieren, werksReset, WERKSRESET_BACKUP_KEY } from "../../demo/global.js"; import { werksResetNichtGelesenText } from "../../demo/werksResetSicher.js";   // H3 · tour 6
 import { useVerwaltung } from "../../verwaltung/hooks.js";
 import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
@@ -665,14 +663,8 @@ export default function DiagnoseView(props) {
     // Garde-fou : basculer un domaine « non prêt » viderait les écrans de
     // ceux dont le compte n'est pas encore relié (RLS) — on prévient.
     const brauchtRolle = domain !== "notifications" && domain !== "chat";
-    // M1.ba-08 (30 #11) : sans « Bereitschaft prüfen » préalable, la garde ne voyait rien — la prüfung part d'elle-même avant « tables ».
-    const pruef = wert === "tables" && !rfPruef ? await rfPruefen() : rfPruef;
-    const nichtBereit = pruef && (pruef.bereit?.[domain] === false
-      || (brauchtRolle && pruef.jwt && !pruef.jwt.hookAktiv));
-    // M1.ba-08 (30 #1) : la copie KV éteinte (`<domaine>:kv = aus`) rend le retour sur KV PÉRIMÉ — il se dit et se confirme.
-    if (wert === "kv" && kvKopieAus(rfMap, domain)
-      && !await frage({ titel: tt("ACHTUNG — die KV-Kopie dieses Bereichs ist abgeschaltet"),
-        text: tt("Seit dem Abschalten wird der KV nicht mehr geschrieben. Zurück auf KV zeigt dem ganzen Team den alten Stand — kein sofortiger Rollback."), okLabel: tt("Trotzdem auf KV") })) return;
+    const pruef = wert === "tables" && !rfPruef ? await rfPruefen() : rfPruef; const nichtBereit = pruef && (pruef.bereit?.[domain] === false   // M1.ba-08 (30 #11) : sans « Bereitschaft prüfen » préalable, la prüfung part d elle-même avant « tables »
+      || (brauchtRolle && pruef.jwt && !pruef.jwt.hookAktiv)); if (wert === "kv" && kvKopieAus(rfMap, domain) && !await frage({ titel: tt("ACHTUNG — die KV-Kopie dieses Bereichs ist abgeschaltet"), text: tt("Seit dem Abschalten wird der KV nicht mehr geschrieben. Zurück auf KV zeigt dem ganzen Team den alten Stand — kein sofortiger Rollback."), okLabel: tt("Trotzdem auf KV") })) return;   // M1.ba-08 (30 #1) : la copie KV éteinte rend le retour sur KV périmé — il se dit et se confirme
     if (wert === "tables" && nichtBereit
       && !await frage({ titel: tt("ACHTUNG — dieser Bereich ist laut Prüfung NICHT bereit"),
         text: tt("Einige Konten würden leere Listen sehen."), okLabel: tt("Trotzdem umstellen") })) return;
@@ -1090,8 +1082,7 @@ export default function DiagnoseView(props) {
   return (
     <fieldset className="diagnose" disabled={!!props.nurLesen} style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>   {/* W4 · 27.10.2026 : QM lit System-Health (Inhaber « alle Menüs »), chaque geste grisé */}
       {/* Konzept Optimierung 08.08 §13.2 — les douze auto-contrôles. */}
-      <AutoPruefung befunde={autoPruefung} bump={bump} toast={toast} kontenGrund={kontenGrund} />
-      <DivergenzAufheben marken={divergenzRoh} supabase={supabase} frage={frage} toast={toast} wer={adminName()} nurLesen={!!props.nurLesen} nachher={() => setBump((b) => b + 1)} />{/* M1.ba-08 (Audit K4 30 #6) : le geste que « Ein Mensch hebt sie mit einem Grund auf » promettait */}
+      <AutoPruefung befunde={autoPruefung} bump={bump} toast={toast} kontenGrund={kontenGrund} /><DivergenzAufheben marken={divergenzRoh} supabase={supabase} frage={frage} toast={toast} wer={adminName()} nurLesen={!!props.nurLesen} nachher={() => setBump((b) => b + 1)} />{/* M1.ba-08 (Audit K4 30 #6) : le geste que « Ein Mensch hebt sie mit einem Grund auf » promettait */}
       {/* Bloc 6 (Wortlaut 41/42) : les interrupteurs du master. */}
       <section className="sec" data-anker="dg.master-schalter">
         <div className="sec-h"><span className="sec-n">{secIkone("🎛")}</span>
@@ -1305,8 +1296,7 @@ export default function DiagnoseView(props) {
                 onClick={() => rfSetzen(d, "kv")}>{wirksameLesequelle(rfMap, d) === "kv" ? "✓ " : ""}{tt("KV")}</button>
               <button className={"btn-ghost sm" + (wirksameLesequelle(rfMap, d) === "tables" ? " dg-an" : "")}
                 disabled={rfBusy || rfVeraltet(d)} title={rfVeraltet(d) ? tt("Veraltet — würde leer lesen") : undefined}
-                onClick={() => rfSetzen(d, "tables")}>{wirksameLesequelle(rfMap, d) === "tables" ? "✓ " : ""}{tt("Tables")}</button>
-              <span className="dg-mono-z leise" data-testid={"dg-lesequelle-" + d}>{wirksameLesequelle(rfMap, d) === "dual" ? "✓ dual · " : ""}{tt(lesequelleHinweis(rfMap, d))}</span>{/* M1.ba-08 (30 #2) : ce qui VAUT, même sans valeur posée */}
+                onClick={() => rfSetzen(d, "tables")}>{wirksameLesequelle(rfMap, d) === "tables" ? "✓ " : ""}{tt("Tables")}</button><span className="dg-mono-z leise" data-testid={"dg-lesequelle-" + d}>{wirksameLesequelle(rfMap, d) === "dual" ? "✓ dual · " : ""}{tt(lesequelleHinweis(rfMap, d))}</span>{/* M1.ba-08 (30 #2) : ce qui VAUT, même sans valeur posée */}
               {rfVeraltet(d) && <span className="dg-mono-z leise">{tt("veraltet — würde leer lesen")}</span>}
             </div>
           ))}

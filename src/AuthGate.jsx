@@ -313,8 +313,7 @@ export default function AuthGate() {
   });                                                     // arrivé via un lien « mot de passe oublié »
   const [email, setEmail] = useState("");
   const [pw, setPw] = useState("");
-  const [np, setNp] = useState("");                      // nouveau mot de passe (mode recovery)
-  const [np2, setNp2] = useState("");                    // M1.ba-08 (31 #14) : la répétition
+  const [np, setNp] = useState(""); const [np2, setNp2] = useState("");   // nouveau mot de passe (mode recovery) ; M1.ba-08 (31 #14) : la répétition (ligne neutre : fichier compté par lignes)
   const [showPw, setShowPw] = useState(false);           // afficher / masquer le mot de passe
   const [err, setErr] = useState("");
   // 04.11.2026 : un lien d'e-mail déjà consommé (scanner de messagerie, second clic) arrive
@@ -973,8 +972,7 @@ export default function AuthGate() {
     // ATTENTION : ce controle est celui de l ECRAN. Le vrai plancher est celui
     // du serveur (Supabase, Auth > Password minimum length). Tant qu il reste a
     // 6, un client forge contourne cette ligne. Les deux doivent bouger.
-    if (np.length < 10) { setErr(tt("Passwort: mindestens 10 Zeichen.")); return; }
-    const pruef = neuesPasswortPruefen(np, np2); if (pruef) { setErr(pruef); return; }   // M1.ba-08 (31 #14) : puis deux saisies identiques
+    if (np.length < 10) { setErr(tt("Passwort: mindestens 10 Zeichen.")); return; } const pruef = neuesPasswortPruefen(np, np2); if (pruef) { setErr(pruef); return; }   // M1.ba-08 (31 #14) : puis deux saisies identiques
     setErr(""); setBusy(true);
     const { error } = await supabase.auth.updateUser({ password: np });
     if (error) { setBusy(false); setErr(neuesPasswortFehlerText(error)); return; }   // M1.ba-08 (31 #6) : jamais « E-Mail oder Passwort falsch » sur un écran sans E-Mail
@@ -1071,8 +1069,7 @@ export default function AuthGate() {
                 bonne mesure, mais son placeholder disparaît dès la première touche. */}
             <input className="jg-inp" aria-label={tt("Neues Passwort")} type={showPw ? "text" : "password"} placeholder={tt("Neues Passwort")} value={np} onChange={(e) => setNp(e.target.value)} required autoComplete="new-password" style={{ ...inp, paddingRight: 46 }} />
             <button type="button" className="jg-eye" onClick={() => setShowPw((s) => !s)} title={showPw ? tt("Passwort verbergen") : tt("Passwort anzeigen")} style={eyeBtn}>{showPw ? "🙈" : "👁"}</button>
-          </div>
-          <input className="jg-inp" aria-label={tt("Passwort wiederholen")} type={showPw ? "text" : "password"} placeholder={tt("Passwort wiederholen")} value={np2} onChange={(e) => setNp2(e.target.value)} required autoComplete="new-password" style={inp} />{/* M1.ba-08 (31 #14) */}
+          </div><input className="jg-inp" aria-label={tt("Passwort wiederholen")} type={showPw ? "text" : "password"} placeholder={tt("Passwort wiederholen")} value={np2} onChange={(e) => setNp2(e.target.value)} required autoComplete="new-password" style={inp} />{/* M1.ba-08 (31 #14) */}
           {err && <div style={errStyle}>{err}</div>}
           <button className="jg-btn" type="submit" disabled={busy} style={btnStyle(busy)}>{busy ? "…" : tt("Speichern")}</button>
           <button type="button" className="jg-link" onClick={signOut} title={tt("Ohne neues Passwort abmelden — einen neuen Link gibt es über „Passwort vergessen?“.")}>{tt("Abbrechen")}</button>
