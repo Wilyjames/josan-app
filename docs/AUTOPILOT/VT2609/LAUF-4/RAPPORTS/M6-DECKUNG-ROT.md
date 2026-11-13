@@ -83,7 +83,7 @@ La preuve de chacune — fichier, ligne, et le cas de banc qui l'appuie — est 
 `src/diagnose/seiten-abdeckung-ausgelassen.json` porte, pour chaque ancre, **qui, quand et
 pourquoi** :
 
-> « ok laisse ce qui ne peut pas se faire » — **Wilfrid, CEO, 08.10.2026**, après « fait tt
+> « ok laisse ce qui ne peut pas se faire » — **Proprietaire, CEO, 08.10.2026**, après « fait tt
 > selon ton vorschlag ca doit atteindre 100% ». Clause **497**.
 
 Onze ancres, onze motifs écrits, **zéro exclusion muette** — et le banc le garde lui-même
@@ -107,7 +107,7 @@ redeviendront jouables d'un coup.
 
 ## 6. Les défauts d'app, par gravité — **les deux premiers sont réparés**
 
-> **12.10.2026, même jour** — Wilfrid : « répare les deux défauts d'app ». C'est fait, et
+> **12.10.2026, même jour** — Proprietaire : « répare les deux défauts d'app ». C'est fait, et
 > chaque réparation a son garde au banc. Les deux sections ci-dessous gardent le constat
 > d'origine, suivi de ce qui a changé.
 

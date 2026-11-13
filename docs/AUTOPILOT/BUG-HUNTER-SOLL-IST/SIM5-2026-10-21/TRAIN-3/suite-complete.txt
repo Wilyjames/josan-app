@@ -53,7 +53,7 @@ Conteneur : cloud, proxy non sélectif — d'où la serrure (règle 9015f749d).
 6. MANIFESTE DES MIGRATIONS : TRAIN-3/MANIFESTE-MIGRATIONS.md (copie de ce répertoire).
    Sept migrations ÉCRITES, aucune appliquée par ce train, staging d'abord :
    20261022220000, 20261022221000, 20261022223000, 20261022224000 (O4), 20261022233000 (Istzeiten),
-   20261023000000 (O4), 20261023001500 (O6, mot de Wilfrid 23.10 03 h 58) ; + fonction Edge notify (O4 78d7f7bc8).
+   20261023000000 (O4), 20261023001500 (O6, mot de Proprietaire 23.10 03 h 58) ; + fonction Edge notify (O4 78d7f7bc8).
 
 7. BUILD (local, tête d509bfd07) : dist/assets/index-DdQdPjPP.js, 2 055 786 octets, md5 b2671048a4ed
    — à comparer au build servi après la pose.

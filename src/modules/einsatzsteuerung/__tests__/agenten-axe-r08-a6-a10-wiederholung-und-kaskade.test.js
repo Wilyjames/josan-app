@@ -161,7 +161,7 @@ describe("A6 · R08 — la repetition : le meme nom, le meme geste, deux fois", 
   });
 
   it("REJEU DU 03.09 (A6/A13) — le geste repete laisse DEUX traces, chacune comptant ce qu'elle a deplace", async () => {
-    setVerlaufAkteur({ name: "Wilfrid Nya", rolle: "Einsatzleitung" });
+    setVerlaufAkteur({ name: "Proprietaire", rolle: "Einsatzleitung" });
     try {
       const w = semaine();
       const nord = einsatz(w, 1, 2);
@@ -172,7 +172,7 @@ describe("A6 · R08 — la repetition : le meme nom, le meme geste, deux fois", 
       expect([n1, n2], "une entree deplacee a chaque coup").toEqual([1, 1]);
       const spuren = (await verlaufListe()).filter((x) => x.aktion === "bestaetigungen_verschoben");
       expect(spuren, "garde n158 : chaque ecriture de decision laisse SA ligne").toHaveLength(2);
-      expect(spuren.every((x) => x.akteur === "Wilfrid Nya")).toBe(true);
+      expect(spuren.every((x) => x.akteur === "Proprietaire")).toBe(true);
       expect(spuren.every((x) => x.details && x.details.verschoben === 1 && x.details.abBlock === 1)).toBe(true);
       expect(spuren.every((x) => x.ref === TAG)).toBe(true);
     } finally { setVerlaufAkteur(null); }

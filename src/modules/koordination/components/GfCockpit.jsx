@@ -73,7 +73,7 @@ import {
   // 29.09.2026 · D4 — la Frist OPPOSABLE (décision 22) et le retard qu'elle
   // définit : la file, le calendrier et le radar ne portent qu'une date.
   istUeberfaellig, massgeblicheFrist,
-  // 04.09.2026 (14 h 32) — l'archive des rapports (Wilfrid). 05.09 : la liste
+  // 04.09.2026 (14 h 32) — l'archive des rapports (Proprietaire). 05.09 : la liste
   // courante ET l'archive passent toutes deux par `berichteEingang` (elle
   // porte le drapeau `archiv`), donc `berichteVon` / `archivierteBerichte`
   // ne sont plus appelées ICI — elles restent la source de `letzteBerichte`.
@@ -83,7 +83,7 @@ import {
   // le 29.09 (D3) l'en-tête de lecture vit dans `BerichtLeser`, qui appelle
   // `berichtPeriode` lui-même : cet écran n'en a plus besoin, et `BerichtChips`
   // porte toujours la paire période / temps couvert sur chaque ligne.
-  // 05.09.2026 (09 h 05), ordre de Wilfrid — LA BOÎTE DES BERICHTE REÇUS :
+  // 05.09.2026 (09 h 05), ordre de Proprietaire — LA BOÎTE DES BERICHTE REÇUS :
   // elle se classe, se trie, se filtre et se cherche. Le tri et le filtre
   // vivent dans la logique (`berichteEingang`), l'écran ne fait que porter
   // les choix — sinon la GF et le Teamleiter trieraient chacun à sa façon.
@@ -204,7 +204,7 @@ export function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbe
     let geldFehler = false, jahr = null;
     try {
       if (data && data.weeks && data.weeks.length) {
-        jahr = firmenErgebnis({ data, fin, fuelwk, rechnreg, ist, st, quellen: fkQ.data, lohnAgregate: lkQ.data, periode: "jahr", anker: new Date(), befund, lohnZaehlt, schichtRechnung: schichtRechnungKarte(ezQ.data) }); const G = jahr.geld; const S = jahr.res.summe;   // 26.10.2026 · DÉCISION DE WILFRID : l'ANNÉE EN COURS, par la fonction de la Statistik « Jahr » (firmenkosten.js)
+        jahr = firmenErgebnis({ data, fin, fuelwk, rechnreg, ist, st, quellen: fkQ.data, lohnAgregate: lkQ.data, periode: "jahr", anker: new Date(), befund, lohnZaehlt, schichtRechnung: schichtRechnungKarte(ezQ.data) }); const G = jahr.geld; const S = jahr.res.summe;   // 26.10.2026 · DÉCISION DE PROPRIETAIRE : l'ANNÉE EN COURS, par la fonction de la Statistik « Jahr » (firmenkosten.js)
         erloese = +S.erloes || 0;
         lohn = +S.lohn || 0;   // les chantiers + les seaux de paie « ohne Baustelle » (plancher 8 h, absences payées, Büro)
         kraftstoff = +S.kraftstoff || 0;   // payé, sinon estimation (echterKraftstoff)
@@ -636,7 +636,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
           <span className="sec-t" data-anker="gf.abteilungen">{tt("DASHBOARDS JE ABTEILUNG")}</span></div>
         <div className="sec-b">
           <div className="gf-kacheln">
-            {/* 04.09.2026 — RÈGLE (2) DE WILFRID (audit C-14). `cursor:"default"`
+            {/* 04.09.2026 — RÈGLE (2) DE PROPRIETAIRE (audit C-14). `cursor:"default"`
                 était écrit À LA MAIN sur ces cartes : la souris annonçait qu'il
                 n'y avait rien à ouvrir, alors que le MORGEN-DIGEST juste
                 au-dessus offre un « Öffnen » pour des faits équivalents. Une
@@ -709,7 +709,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
               <table className="tbl tbl-karten">
                 <thead><tr><th>{tt("Mitarbeiter")}</th><th>{tt("Funktion")}</th><th className="r">{tt("Netto-Stunden")}</th><th className="r">{tt("Note")}</th></tr></thead>
                 <tbody>
-                  {/* 04.09.2026 — RÈGLE (2) DE WILFRID (audit C-17 : « ligne
+                  {/* 04.09.2026 — RÈGLE (2) DE PROPRIETAIRE (audit C-17 : « ligne
                       par Mitarbeiter : nom, fonction, heures nettes, note →
                       le profil complet du Mitarbeiter · Aucun clic »). La
                       ligne entière ouvre les Stammdaten, au clic et au clavier.
@@ -756,7 +756,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
 export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, person = "" }) {
   const wer = person || akteur;
   // ------------------------------------------------------------
-  //  05.09.2026 (09 h 05) · ORDRE DE WILFRID — « la boîte des Berichte reçus
+  //  05.09.2026 (09 h 05) · ORDRE DE PROPRIETAIRE — « la boîte des Berichte reçus
   //  se classe : tri, filtre, recherche ».
   //
   //  L'écran ne portait qu'UN filtre (l'Abteilung) et aucun tri : onze
@@ -826,7 +826,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
   };
 
   // ------------------------------------------------------------
-  //  04.09.2026 (13 h 30) · RÈGLE DE WILFRID — « avant d'effacer quelque
+  //  04.09.2026 (13 h 30) · RÈGLE DE PROPRIETAIRE — « avant d'effacer quelque
   //  chose on doit pouvoir lui demander s'il est sûr, et dire que c'est
   //  irréversible ». Le 🗑 de cette liste appelait `berichtLoeschen` au
   //  PREMIER clic : le rapport d'une Abteilung disparaissait sans un mot,
@@ -862,7 +862,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
   };
 
   // ------------------------------------------------------------
-  //  04.09.2026 (14 h 32) · WILFRID — « le Bericht doit aussi être
+  //  04.09.2026 (14 h 32) · PROPRIETAIRE — « le Bericht doit aussi être
   //  ARCHIVABLE ». Ranger n'est PAS effacer : aucune question de danger, aucun
   //  mot d'irréversible — le rapport garde tout et revient d'un geste. La
   //  RESTAURATION, elle, demande un motif : c'est une décision qu'on défait,
@@ -931,7 +931,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
         <div className="sec-b">
           <div className="hint">{tt("Jede Abteilung meldet ihre Lage hoch — hier laufen alle Berichte zusammen.")}</div>
           <div className="gf-kacheln koo-liste-w">
-            {/* 04.09.2026 (14 h 30) — Wilfrid : « le Bericht doit être ouvrable
+            {/* 04.09.2026 (14 h 30) — Proprietaire : « le Bericht doit être ouvrable
                 et cliquable ». La TUILE ENTIÈRE ouvre la lecture (souris et
                 clavier, `klickbar`), le bouton reste pour dire où cliquer. */}
             {[...letzte.entries()].map(([rolle, b]) => (

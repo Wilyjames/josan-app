@@ -1,4 +1,4 @@
-// 08.11.2026 · LAUF 4 · B1 — décisions de Wilfrid (03:40Z) et de B (correction) sur « Gesendet » :
+// 08.11.2026 · LAUF 4 · B1 — décisions de Proprietaire (03:40Z) et de B (correction) sur « Gesendet » :
 //  ① la 1re étape d'un envoi s'appelle « Gesendet » (plus « Eingereicht ») — chat/gesendetAnsicht.js schritte[0] ;
 //  ② un envoi « abgelehnt » : carte GRISÉE, le MOTIF visible (bearbeitungNotiz de la Dispo, ou kollegeGrund
 //     d'un tausch), SANS bouton, et le libellé de statut sur --st-gefahr (jamais le vert d'une étape franchie).

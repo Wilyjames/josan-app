@@ -1,5 +1,5 @@
 // ============================================================
-//  03.09.2026 — REJEU DES REFUTES (ordre de Wilfrid).
+//  03.09.2026 — REJEU DES REFUTES (ordre de Proprietaire).
 //
 //  CAS REJOUE — R20 : « Un objectif ATTEINT redevient "offen" quand on corrige
 //  son titre » (koordination/repository.js `zielSpeichern` :

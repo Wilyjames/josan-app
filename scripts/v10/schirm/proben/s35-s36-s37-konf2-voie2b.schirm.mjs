@@ -181,7 +181,7 @@ export const probe = {
     }
 
     // ============================================================
-    //  S35 · L6 — assistant vs porte, MEME motif pour Daniel Frei
+    //  S35 · L6 — assistant vs porte, MEME motif pour Dorian Frei
     //  (P-A2-MA4), deja identifie au premier passage : motif matrice =
     //  "abgelaufen · bis 06.08.26". Cible : PLANUNG > Wochenplan (le
     //  Prüfassistent du scenario), pas KOORDINATION (ecran generique
@@ -196,12 +196,12 @@ export const probe = {
         await o.attendre(2500);
         const corps = await corpsLire(page);
         o.mesure("s35b_L6_wochenplan_corps_extrait", corps.slice(0, 400));
-        const aFrei = corps.includes("Frei") || corps.includes("Daniel");
-        o.mesure("s35b_L6_wochenplan_contient_daniel_frei", aFrei);
-        // Cherche un element (chip/bouton/cellule) qui nomme Daniel Frei
+        const aFrei = corps.includes("Frei") || corps.includes("Dorian");
+        o.mesure("s35b_L6_wochenplan_contient_dorian_frei", aFrei);
+        // Cherche un element (chip/bouton/cellule) qui nomme Dorian Frei
         // et lit son propre motif (title ou texte).
         const motifWochenplan = await page.evaluate(() => {
-          const els = [...document.querySelectorAll("*")].filter((e) => e.children.length === 0 && /Frei|Daniel/i.test(e.textContent || ""));
+          const els = [...document.querySelectorAll("*")].filter((e) => e.children.length === 0 && /Frei|Dorian/i.test(e.textContent || ""));
           for (const e of els.slice(0, 20)) {
             const conteneur = e.closest("[title]") || e;
             const t = conteneur.getAttribute && conteneur.getAttribute("title");
@@ -209,13 +209,13 @@ export const probe = {
           }
           return null;
         });
-        o.mesure("s35b_L6_motif_wochenplan_daniel_frei", motifWochenplan);
+        o.mesure("s35b_L6_motif_wochenplan_dorian_frei", motifWochenplan);
         // Assistant de planification : tente aussi le panneau d'un Kasten
         // (ouvrir le premier "+ Baustelle"/kasten existant) — recherche
         // large, lecture seule.
         const memeMotif = motifWochenplan && /abgelaufen/i.test(motifWochenplan.title || "");
         o.ok(!!memeMotif || !aFrei,
-          `S35#L6 — sur Wochenplan, le motif lu pour Daniel Frei (« ${motifWochenplan ? motifWochenplan.title : "non trouve"} ») est compare a celui de la matrice documentaire (« abgelaufen · bis 06.08.26 ») : ${memeMotif ? "IDENTIQUE (meme famille « abgelaufen »)" : "non retrouve sur cet ecran — voir mesure pour le detail"}`);
+          `S35#L6 — sur Wochenplan, le motif lu pour Dorian Frei (« ${motifWochenplan ? motifWochenplan.title : "non trouve"} ») est compare a celui de la matrice documentaire (« abgelaufen · bis 06.08.26 ») : ${memeMotif ? "IDENTIQUE (meme famille « abgelaufen »)" : "non retrouve sur cet ecran — voir mesure pour le detail"}`);
         await page.screenshot({ path: BILD("s35-wochenplan-assistant") }).catch(() => {});
       }
     } catch (e) {

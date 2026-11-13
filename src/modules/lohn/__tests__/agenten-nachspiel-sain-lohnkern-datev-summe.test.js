@@ -9,7 +9,7 @@ import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : O
 //  des chaînes de caractères (`expect(bloc).not.toContain("buero")`,
 //  `expect(SRC_EXCEL.toLowerCase()).not.toContain("vertrag")`). Un grep n'est
 //  pas une mesure : il dit ce qu'un fichier CONTIENT, jamais ce que l'app
-//  PRODUIT. Wilfrid : « chaque cas doit être rejoué par un test FONCTIONNEL
+//  PRODUIT. Proprietaire : « chaque cas doit être rejoué par un test FONCTIONNEL
 //  qui tente de produire l'état dénoncé avec les portes RÉELLES ».
 //
 //  ON TENTE DONC DE PRODUIRE L'ÉTAT, sur le magasin en mémoire :

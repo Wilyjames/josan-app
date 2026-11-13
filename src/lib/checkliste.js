@@ -58,7 +58,7 @@
 //     section n'est remplie, et la liste « à compléter » dit où trancher —
 //     jamais « Josan » par déduction (`eigentumWert` retombe sur `unbekannt`,
 //     jamais sur `josan`). La règle d'avant rangeait ligne par ligne (article
-//     du catalogue en A, jour « fremd » en B) : Wilfrid l'a remplacée.
+//     du catalogue en A, jour « fremd » en B) : Proprietaire l'a remplacée.
 //     Wortlaut 254 : « le eigentum du maßnahme se lit egalement dans le panel
 //     du baustelle (wochenplannung) … tu prend tout ces infos la bas ». Le
 //     Baustellenkasten porte donc sa marque (`block.eigentum`), et chaque jour
@@ -153,7 +153,7 @@ export const CHECKLISTE_VERSIONSKONFLIKT =
  *  lignes de A.4 et les huit de B.4 (FA, LA, PSA, deux « Weiteres Material » ;
  *  FA, LA, ATWS, TD, Sh 2, El 6, Erdungsgarnitur, PSA) imprimaient des cases
  *  pour du matériel que le chantier n'avait pas, et n'avaient pas de place
- *  pour celui qu'il avait. Wilfrid : « la liste du materiel varie..elle n est
+ *  pour celui qu'il avait. Proprietaire : « la liste du materiel varie..elle n est
  *  pas fixe ». A.4 et B.4 portent maintenant une ligne par article planifié,
  *  numérotée à la suite (`materialZeilen`). */
 export const SEKTION_A = Object.freeze({
@@ -559,7 +559,7 @@ function istSchichtTag(b, d) {
 /**
  *  LA PROPRIÉTÉ D'UN JOUR.
  *
- *  01.10.2026 · Wortlaut 293 · Wilfrid : « si le eigentum der maßnahme est josan...tout doit
+ *  01.10.2026 · Wortlaut 293 · Proprietaire : « si le eigentum der maßnahme est josan...tout doit
  *  aller chez josan ( personal , material , leistung usw..) si c est une
  *  fremdfirma tout es pour la fremdfirma..donc ce menu n a pas sa place ».
  *

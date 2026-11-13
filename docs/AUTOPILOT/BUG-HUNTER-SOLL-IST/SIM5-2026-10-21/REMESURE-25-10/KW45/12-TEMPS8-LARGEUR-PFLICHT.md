@@ -93,7 +93,7 @@ Deux sorties, et une seule m'appartient :
    semis au temps ②.
 2. **Décocher les `Pflicht` qui ne devraient pas l'être** — c'est un
    changement de **configuration du monde**, décidé par la coordination ou par
-   Wilfrid, pas par moi, et certainement pas au milieu d'une campagne de
+   Proprietaire, pas par moi, et certainement pas au milieu d'une campagne de
    mesure.
 
 **Je ne fais ni l'un ni l'autre.** Je rends le fait et la question.

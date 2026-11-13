@@ -1,7 +1,7 @@
 // ============================================================
 //  02.10.2026 — SIGNER SUR LE TEMPLATE, À L'ENDROIT INDIQUÉ.
 //
-//  Wilfrid : « le Mitarbeiter montre le Vorlage complet au Bauüberwacher et
+//  Proprietaire : « le Mitarbeiter montre le Vorlage complet au Bauüberwacher et
 //  le Bauüberwacher signe à l'endroit indiqué… sur le template », puis « il
 //  doit y avoir un pad de signature aux endroits indiqués, un peu comme pour
 //  le Übergabeprotokoll de Fahrzeug… de même pour les Checklisten et la

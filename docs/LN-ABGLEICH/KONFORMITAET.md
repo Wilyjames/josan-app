@@ -406,7 +406,7 @@ Saldo NEU des letzten Nachweises) ; 5. Rejeu des Septembers in der App und Vergl
 
 ## 09.11.2026 · LN-OPTIMIERUNG — sieben Vorschläge von A, ab 01.12.2026 (noch NICHT entschieden)
 
-Rejeu der 117 Nachweise 2026 (anonymisiert, Rohdaten außerhalb des Depots). Wilfrid hat Q1–Q7 noch nicht entschieden :
+Rejeu der 117 Nachweise 2026 (anonymisiert, Rohdaten außerhalb des Depots). Proprietaire hat Q1–Q7 noch nicht entschieden :
 jede Regel steht in `src/lib/lnOptimierung.js` hinter EINER Konstante (Vorschlag von A = Standard ; `false` bzw. `0` =
 die Rechnung von heute). Stichtag `LN_OPT_AB` = 01.12.2026 (`src/lib/lnAbgleich.js`, `lnOptAb`) : bis November ändert
 sich nichts ; ein eigenes Stammdaten-Feld verschiebt den Stichtag, « aus » schaltet ab ; `sd.lnAbgleichAb` « aus »
@@ -414,7 +414,7 @@ und die alte Rechnung (`sdOhneAbgleich`) kennen sie nicht.
 
 | # | Konstante | Feld (Stichtag) | Regel ab 01.12.2026 |
 |---|---|---|---|
-| ① | `AZK_STANDARD_VORTRAGEN` | `azkVortragenAb` | Vorschlag « vortragen » : der Aufbau bleibt im Konto, keine 1008 von selbst ; « auszahlen » bleibt Monatsentscheid. Ein gesetztes `sd.azkImKontoAb` geht vor. (Geht dem Entscheid vom 05.11.2026 vor — nur nach Wilfrids Entscheid Q1 aktivieren.) |
+| ① | `AZK_STANDARD_VORTRAGEN` | `azkVortragenAb` | Vorschlag « vortragen » : der Aufbau bleibt im Konto, keine 1008 von selbst ; « auszahlen » bleibt Monatsentscheid. Ein gesetztes `sd.azkImKontoAb` geht vor. (Geht dem Entscheid vom 05.11.2026 vor — nur nach Proprietaires Entscheid Q1 aktivieren.) |
 | ② | `MINIJOB_REST_INS_AZK` | `minijobDeckelAb` | Geringfügig : Brutto (ohne VMA) höchstens `sd.minijobGrenze` (603 €) ; der Rest geht als Stunden ins AZK (erst weniger 1008, dann weniger Abbau, dann mehr Aufbau), bezahlbar. Spur `azk.minijob`. |
 | ③ | `PAUSE_AUS_SCHICHTMODELL` | `pauseSchichtmodellAb` | Pause des Plans (« 21:00-07:45 P45 ») oder des Modells (06–18 / 18–06 : 0 ; 21:00–07:45 / 22:00–08:45 : 45 ; `sd.schichtPausen`) ; sonst die Pausenregel. ArbZG misst weiter die Netto-Minuten. |
 | ④ | `NZ_MAX_6H` | `nachtDeckelAb` | NZ höchstens 6 h je Schicht ; Pause nur vom Teil nach Mitternacht, keine bei einer Schicht ohne Mitternacht (04:00–14:45 → 2 h). |
@@ -424,7 +424,7 @@ und die alte Rechnung (`sdOhneAbgleich`) kennen sie nicht.
 
 Bänke : `src/modules/lohn/__tests__/ln-optimierung-0911.test.js` (P0–P7), Mutanten : `node scripts/ln-optimierung-mutanten.mjs`.
 
-### 09.11.2026 (abends) · ENTSCHIEDEN — die Antworten Wilfrids (QCM + Korrektur zu ⑤/⑦)
+### 09.11.2026 (abends) · ENTSCHIEDEN — die Antworten Proprietaires (QCM + Korrektur zu ⑤/⑦)
 
 | # | Antwort | Konstante / Feld | Wo der Lohn-Manager es einstellt |
 |---|---|---|---|

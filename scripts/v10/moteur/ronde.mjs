@@ -13,7 +13,7 @@
 //               Greffier ingere les boites de sortie et rafraichit le
 //               digest — SEUL ecrivain des registres.
 //  La Porte rejoue le patrimoine toutes les 2 heures (decision 2 de
-//  Wilfrid) ; elle prend elle-meme la fenetre de mesure, et chaque
+//  Proprietaire) ; elle prend elle-meme la fenetre de mesure, et chaque
 //  couloir la respecte avant de lancer un outil qui lit le build ou la
 //  production.
 //
@@ -30,7 +30,7 @@
 //  agents de reparation : 194 reparees, 37 REFUSEES (scenario sans
 //  producteur — la preuve devient un test SAIN), 32 renvoyees. Puis 42
 //  agents, un par banc : 146 preuves de plus reparees, 39 rendues SAINES,
-//  13 laissees debout, 31 questions posees a Wilfrid. Au registre, 69 des 73
+//  13 laissees debout, 31 questions posees a Proprietaire. Au registre, 69 des 73
 //  clefs de campagne sont FERMEES ; QUATRE restent ouvertes — K-1462, K-1463
 //  (Verlauf absent : cloture/reouverture d'un mois de paie, notation), K-1468,
 //  K-1469 (Urlaub corrige sans humain ni trace, ecran qui promet avant de
@@ -63,7 +63,7 @@
 //     des droits, re-posee au meme moment : e1334423811b. Un ecart n'est pas
 //     une panne de l'outil, c'est un constat, et il se depose comme tel ;
 //   · CE QUI N'EST PAS UN ROUGE (03.09, matin) — LA CLASSIFICATION AVANT
-//     L'ACCUSATION. Les TRENTE ET UNE regles ne sont plus en attente : Wilfrid
+//     L'ACCUSATION. Les TRENTE ET UNE regles ne sont plus en attente : Proprietaire
 //     a repondu en bloc (« toutes ont comme reponse ta recommandation ») et
 //     quinze agents les ont POSEES ce matin (ENTSCHEIDUNGEN-31-2026-09-03.md).
 //     Consequence exacte pour la ronde : une sonde mesure desormais la regle
@@ -221,12 +221,12 @@ async function messfensterFrei() {
 // 11:00 : le detail de la sonde qui avait rougi est perdu pour de bon.
 // Un verdict qu'on ne peut plus relire n'est pas une preuve.
 const SCHIRM_RONDE_A = "SCHIRM-RONDE-A.json";
-// DECISION DE WILFRID (02.09) : LA RONDE JOUE AUSSI LES SONDES AUTHENTIFIEES.
+// DECISION DE PROPRIETAIRE (02.09) : LA RONDE JOUE AUSSI LES SONDES AUTHENTIFIEES.
 // Le couloir A tournait sans --profil : les sondes « sitzung » (lohn-*,
 // chrome-handy-daumen) ne pouvaient etre mesurees qu'au P7 d'un deploiement,
 // et cinq d'entre elles restaient rouges depuis le 29.08 sans que personne
 // ne les rejoue. Comme la Porte au P7, la ronde prend le profil MAITRE
-// (celui que Wilfrid connecte a la main) — la fenetre MESS garantit qu'elle
+// (celui que Proprietaire connecte a la main) — la fenetre MESS garantit qu'elle
 // ne le partage jamais avec une Porte en cours ; les mesureurs, eux, ont
 // leurs couloirs (copies). Sans maitre connecte, on joue le public seulement,
 // et on le dit.

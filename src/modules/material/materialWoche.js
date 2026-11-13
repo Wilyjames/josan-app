@@ -1,6 +1,6 @@
 // ============================================================
 //  11.11.2026 · RÉCAPITULATIF DE LA SEMAINE — MATERIAL (HOTFIX-FLOTTE,
-//  complément 2 de Wilfrid 12:15Z, point 4 ; bus …M2-A-o6ki).
+//  complément 2 de Proprietaire 12:15Z, point 4 ; bus …M2-A-o6ki).
 //  « Par semaine : matériel sorti, rendu, manquant, loué (Mietmaterial) et
 //  coût, par Baustelle. Pour la semaine suivante : le besoin anticipé si le
 //  plan le dit. »
@@ -95,7 +95,7 @@ export function mieteKostenInTagen(m, tage, heute = mieteHeute()) {
  *  L'UNITÉ VOYAGE AVEC LA QUANTITÉ — audit JOSAN-P1-027 · n°109(b)
  *  (`logic.js:340`) : « chaque ligne de matériel porte son UNITÉ à côté de
  *  la Menge et s'affiche PARTOUT où la Menge se montre ». Et l'ordre de
- *  Wilfrid du 16.10 : « 60 Meter ATWS au plan s'abgleicht avec 60 + Meter » —
+ *  Proprietaire du 16.10 : « 60 Meter ATWS au plan s'abgleicht avec 60 + Meter » —
  *  un désaccord SE DIT, on ne choisit pas pour le lecteur.
  *
  *  MÊME RÈGLE QUE `radarPlan.planListeJeBaustelle`, le second lecteur du même

@@ -1,6 +1,6 @@
 // ============================================================
 //  rev-zeitbefund 1111 · ⑤ — DÉCISIONS n° 2 et n° 27 (coordinateur, sur ordre
-//  de Wilfrid, 11.11).
+//  de Proprietaire, 11.11).
 //   n° 2  seuil de vraisemblance 14 h : au-delà l'app DEMANDE, elle ne bloque
 //         pas ; le même seuil pour la vue du Sakra (et la porte ne refuse
 //         jamais la saisie du Sakra / Mitarbeiter : elle reste « offen ») ;

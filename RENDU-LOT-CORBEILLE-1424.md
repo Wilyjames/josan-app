@@ -1,7 +1,7 @@
 # RENDU — LOT CORBEILLE 1424
 
 **Branche** `lot-corbeille-1424` · **base** `origin/pose-train11` **404554663**
-(la fenêtre de pose) · ordre nominatif de Wilfrid du 24.10 : « oui pour le lot corbeille ».
+(la fenêtre de pose) · ordre nominatif de Proprietaire du 24.10 : « oui pour le lot corbeille ».
 
 > Ce rendu ne s'appelle pas `RENDU.md` : ce fichier existe déjà sur cette base et porte le
 > rendu d'un AUTRE lot (greffe `kw44-releve` / `greffe-planstille`, 615 lignes, avec ses cinq
@@ -16,9 +16,9 @@ Mon brief dit « part dans le prochain train via POSE », et la règle du lot di
 
 | | `origin/v2-socle` **71d168f34** | `origin/pose-train11` **404554663** |
 |---|---|---|
-| `99af3856b` (commit de Wilfrid du 22.10) est un ancêtre ? | **NON** | OUI |
+| `99af3856b` (commit de Proprietaire du 22.10) est un ancêtre ? | **NON** | OUI |
 | `verweigertBeiseitelegen` dans le dépôt | **0 occurrence** | définie, `storage.js:2163` |
-| `src/lib/storage.js:1424` | `if(!netzFehler)netzFehler=key;` (S89) | la ligne de Wilfrid |
+| `src/lib/storage.js:1424` | `if(!netzFehler)netzFehler=key;` (S89) | la ligne de Proprietaire |
 
 `git branch -a --contains 99af3856b` ne rend que `pose-train11`. `v2-socle` est un ancêtre de
 `pose-train11` (199 commits de retard, zéro divergence). **J'ai donc travaillé sur
@@ -29,7 +29,7 @@ sans la fenêtre de pose, ma branche n'a rien à y greffer : le défaut n'y est 
 
 ## 1. L'HISTOIRE DES DEUX LIGNES — deux correctifs justes, deux bases qui ne se voyaient pas
 
-**`src/lib/storage.js:1424`** — `99af3856b`, **Wilfrid, 22.10 10:18**, « … le refus de droit va
+**`src/lib/storage.js:1424`** — `99af3856b`, **Proprietaire, 22.10 10:18**, « … le refus de droit va
 a la corbeille … ». Au rejeu de la file (`ausstandSendenIntern`), un refus de droit part à la
 corbeille : `ausstandSelbstErledigen(key,{...o[key],grund:"verweigert"},{schonAbgelehnt:true})`
 → `verweigertBeiseitelegen` (`storage.js:2163`) → entrée au `ausstand:papierkorb` avec
@@ -45,11 +45,11 @@ base, un refus essuyé au rejeu tombait dans « toujours hors ligne : on garde, 
 gardait le motif `netz` (donc `wartetAufBestaetigung:false`, donc muet en ligne depuis l'ordre
 du 16.10) et `automatischSenden` le renvoyait **toutes les dix secondes, refusé, sans un mot**.
 Mesuré : `git merge-base --is-ancestor 99af3856b f0624b714` → **NON**. La fenêtre SIM5 ne
-voyait pas le commit de Wilfrid ; à la l.1424 de sa base il n'y avait que la ligne de S89. Les
+voyait pas le commit de Proprietaire ; à la l.1424 de sa base il n'y avait que la ligne de S89. Les
 deux lignes se sont rencontrées à la fusion, trois lignes l'une au-dessus de l'autre. **La
 première `continue`.**
 
-**→ Depuis le 23.10 12:54, la ligne de Wilfrid est du code mort.**
+**→ Depuis le 23.10 12:54, la ligne de Proprietaire est du code mort.**
 
 ---
 
@@ -66,7 +66,7 @@ première `continue`.**
 | dont `sim5-t5-refus-muet-beim-nachsenden` | 11/11 verts | 5 rouges |
 
 **530 essais sur 530 restaient verts avec un `throw` dans la ligne.** Y compris le banc
-canonique de Wilfrid : sa clause ④ entre par `sSet`, donc l'entrée est déjà garée sous un
+canonique de Proprietaire : sa clause ④ entre par `sSet`, donc l'entrée est déjà garée sous un
 `HALTEGRUND` et c'est le chemin de **`storage.js:1351`** qui la règle — le corps de la boucle
 n'est jamais atteint.
 
@@ -81,7 +81,7 @@ réseau. Mesure tour par tour, sur `404554663` :
 | 2 | **1** | 0 | `null` | 0 | 1 |
 | 3-4 | 0 | 0 | `null` | 0 | 1 |
 
-Le geste écrit par Wilfrid rend, **au tour 1** : 1 envoi, `zurueckgehalten` **0**,
+Le geste écrit par Proprietaire rend, **au tour 1** : 1 envoi, `zurueckgehalten` **0**,
 `abbruchGrund` **`null`**, file vide, **1** entrée corbeille.
 
 Les quatre écarts : (i) corbeille au tour **2** au lieu du tour **1** ; (ii) **2** envois au
@@ -109,7 +109,7 @@ Rouge sur `404554663` : **17 verts / 1 rouge (18)** —
 
 ```
 @@ -1421 +1421 @@   (la ligne de SIM5, remplacée ligne pour ligne)
-@@ -1424 +1424 @@   (la ligne de Wilfrid, rendue à S89 : `if(!netzFehler)netzFehler=key;`)
+@@ -1424 +1424 @@   (la ligne de Proprietaire, rendue à S89 : `if(!netzFehler)netzFehler=key;`)
 @@ -2261,0 +2262,47 @@   (l'explication, en fin de fichier — aucune ligne déplacée)
 ```
 
@@ -117,7 +117,7 @@ Rouge sur `404554663` : **17 verts / 1 rouge (18)** —
 `path:line` du dépôt ne bouge (`HERITAGE-LAUF-4.json` cite `storage.js:1449` et `:1458`, tous
 deux en amont de l'ajout).
 
-La l.1421 porte désormais **le geste de Wilfrid d'abord**, et ne retombe sur **celui de SIM5
+La l.1421 porte désormais **le geste de Proprietaire d'abord**, et ne retombe sur **celui de SIM5
 que si la mise de côté n'aboutit pas** — `korbSchreiben` rend `false` (disque plein), le pas
 est figé et `mitFrist` rend « offen », ou ça jette. Alors, et alors seulement : motif
 `verweigert`, comptée retenue, arrêt nommé, la ligne au journal. **La raison d'être du

@@ -1,6 +1,6 @@
 // ============================================================
 //  HOTFIX-TEAM-CSS (11.11.2026) · l'INSTRUMENT DES ÉCRANS — Cockpit → Kommunikation → Team,
-//  les 7 onglets du rail, aux 4 tailles de l'ordre de Wilfrid (1900×980, 1440×900, 390×844, 360×740).
+//  les 7 onglets du rail, aux 4 tailles de l'ordre de Proprietaire (1900×980, 1440×900, 390×844, 360×740).
 //
 //  L'app BÂTIE (vite build, adresse Supabase factice https://bank.supabase.co) tourne sous
 //  http://bank.staging.localhost:<port> ; chaque appel Supabase est rendu par le double
@@ -49,7 +49,7 @@ const konto = KONTEN.find((k) => k.drole === "einsatzleiter");
 const fremd = [];
 
 // --- des tâches À PRENDRE pour l'Abteilung (données ERFUNDEN) : sans elles, Team › Aufgaben est vide
-//     et le bouton « Für meine Abteilung übernehmen » de l'ordre de Wilfrid n'existe pas à l'écran.
+//     et le bouton « Für meine Abteilung übernehmen » de l'ordre de Proprietaire n'existe pas à l'écran.
 //     Même forme que koordination/repository.js (state:koordination = { todos, … }).
 {
   const iso = new Date().toISOString();
@@ -121,7 +121,7 @@ async function eineTaille({ w, h }) {
   await page.waitForTimeout(2500);
 
   const je = {};
-  // L'ordre de Wilfrid parle de la coque AUTOUR de Team (boutons ronds du haut à droite, « + Vollbild »
+  // L'ordre de Proprietaire parle de la coque AUTOUR de Team (boutons ronds du haut à droite, « + Vollbild »
   // collé au titre) : au bureau Team s'ouvre en plein écran et la coque est masquée. On regarde donc les
   // DEUX états — plein écran, puis après « Zurück » (le seul état où la Kopfleiste est là).
   for (const stand of ETATS) {

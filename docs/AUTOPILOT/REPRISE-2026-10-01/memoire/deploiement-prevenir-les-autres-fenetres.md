@@ -8,7 +8,7 @@ metadata:
   modified: 2026-09-13T17:16:06.366Z
 ---
 
-Ordre de Wilfrid, 13.09.2026 : « synchronise toi avec l'autre fenêtre pour le
+Ordre de Proprietaire, 13.09.2026 : « synchronise toi avec l'autre fenêtre pour le
 déploiement ». Ce n'est pas une politesse : ce jour là une fenêtre rejouait
 26 cibles sur le staging depuis 14 h 05 et un verdict pris à cheval sur la
 bascule n'aurait rien valu.
@@ -40,7 +40,7 @@ pourquoi.
   qu'un autre a basculé : le leur dire explicitement, et supprimer le mien
   après la bascule.
 - Ne jamais faire à leur place ce que leur utilisateur leur a interdit, et ne
-  pas amender leurs registres : le 13.09, une fenêtre arrêtée par Wilfrid m'a
+  pas amender leurs registres : le 13.09, une fenêtre arrêtée par Proprietaire m'a
   signalé une ligne fausse dans son BEFUNDE.jsonl — elle reste à elle.
 Lié : [[deploiement-toujours-moi]], [[ne-pas-ecraser-l-autre-fenetre]], [[deploiement-arbre-propre]].
 
@@ -53,5 +53,5 @@ Trois fenêtres déployaient le même matin. Règle : le commit que je déploie 
 TÊTE de la branche partagée (ou y être poussé AVANT ma bascule), jamais une branche à
 côté « pour ne pas embarquer le travail des autres » ; si la tête porte du travail d'un
 autre qui n'est pas prêt, on s'accorde sur UN porteur et une heure, on ne contourne pas.
-Et « attends une heure » demandé par une fenêtre : Wilfrid a demandé pourquoi attendre ;
+Et « attends une heure » demandé par une fenêtre : Proprietaire a demandé pourquoi attendre ;
 la courtoisie entre fenêtres ne prime pas sur son ordre, la mesure coupée se reprend.

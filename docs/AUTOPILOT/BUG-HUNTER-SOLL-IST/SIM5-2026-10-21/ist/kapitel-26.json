@@ -7,7 +7,7 @@
   "mesure_le": "2026-10-22T05:58:00+02:00",
   "build_servi": "index-DDW1eYaE.js",
   "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
-  "resume": "Les 30 instances (S126-S131 x M01-M05), toutes sous p-rolle-lohn, portent le drapeau calendrier (PLAN-DE-JEU.json#drapeau_calendrier=true) : elles traitent la semaine de paie FIN (02-06.11.2026), future au 22.10.2026. BLOCKED_CALENDAR nomme pour chacune, individuellement, sans horloge truquee (CONSIGNES-SIM5.md §6 — ni page.clock ni Date falsifiee, qui casserait aussi supabase-js). Le Grundlohn par-Mitarbeiter necessaire a ces calculs est deja seme et verifie (ist/kapitel-02.json#S008) ; seul le passage reel du calendrier manque. Decision de Wilfrid (21.10 soir, rappelee en §0 bis de CONSIGNES-SIM5.md) : un ecart de paie se compare au Soll recalcule (SOLL-RECALCUL.json) et n est jamais arrondi — s applique des que ces instances deviennent jouables.",
+  "resume": "Les 30 instances (S126-S131 x M01-M05), toutes sous p-rolle-lohn, portent le drapeau calendrier (PLAN-DE-JEU.json#drapeau_calendrier=true) : elles traitent la semaine de paie FIN (02-06.11.2026), future au 22.10.2026. BLOCKED_CALENDAR nomme pour chacune, individuellement, sans horloge truquee (CONSIGNES-SIM5.md §6 — ni page.clock ni Date falsifiee, qui casserait aussi supabase-js). Le Grundlohn par-Mitarbeiter necessaire a ces calculs est deja seme et verifie (ist/kapitel-02.json#S008) ; seul le passage reel du calendrier manque. Decision de Proprietaire (21.10 soir, rappelee en §0 bis de CONSIGNES-SIM5.md) : un ecart de paie se compare au Soll recalcule (SOLL-RECALCUL.json) et n est jamais arrondi — s applique des que ces instances deviennent jouables.",
   "instances": [
     {
       "id": "S126-M01",

@@ -13,7 +13,7 @@
 //  pas divergeer en silence. C'est la seule protection contre la quatrième
 //  copie d'un même calcul.
 //
-//  RIEN NE REFUSE AVANT WILFRID, ET C'EST ÉCRIT DANS LE CODE. La porte a un
+//  RIEN NE REFUSE AVANT PROPRIETAIRE, ET C'EST ÉCRIT DANS LE CODE. La porte a un
 //  interrupteur (`torAktiv`) dont le défaut n'est pas « vrai » : tant qu'il
 //  n'est pas posé, chaque constat dur sort en `hinweis` et jamais en
 //  `verweigert`. L'app se comporte donc exactement comme aujourd'hui, et le
@@ -90,6 +90,19 @@ export const ARBZG_AUSNAHME_REFUS = Object.freeze({
 });
 
 const zahl = (x) => (Number.isFinite(+x) ? +x : 0);
+
+/** FAUTE-A2-plan-02 (audit 13.11) — LE TEMPS DE TRAVAIL D'UN SERVICE POUR LA PORTE
+ *  ÉCRITE (`regel: "porte"`, arbzgSchreiben.js) : la durée brute moins la pause
+ *  LÉGALE minimale (plus de six heures : 30 min ; plus de neuf heures : 45 min).
+ *  Le serveur compte EXACTEMENT ainsi (arbzg_tag_befund, migration A2) : un seul
+ *  juge des deux côtés. La pause de la paie (`PAUSENREGEL`, réglable, « P45 »
+ *  dans la cellule) n'entre pas ici : le serveur ne la connaît pas, et la pause
+ *  légale minimale ne sous-estime jamais le travail. Le plan affiché
+ *  (`arbzgMap`) garde sa lecture d'aujourd'hui. */
+export function arbzgArbeitsMinuten(brutto) {
+  const b = Math.max(0, zahl(brutto));
+  return b > 540 ? b - 45 : b > 360 ? b - 30 : b;
+}
 const text = (x) => String(x == null ? "" : x).trim();
 
 /**
@@ -137,7 +150,7 @@ export function arbzgEinstellungen(einstellungen) {
  *  une Schicht annulée ne contraint plus le repos (n°177), et la clé du nom
  *  se normalise des deux côtés (n°321 puis n°393).
  */
-export function arbzgMessung(woche, name, vorwoche = null, { einsaetze = null } = {}) {   // 27.10.2026 : `einsaetze` = weekEinsaetze(woche) déjà lu par l'appelant (le brouillon de la semaine les lit une fois, pas deux fois par candidat)
+export function arbzgMessung(woche, name, vorwoche = null, { einsaetze = null, regel = null } = {}) {   // FAUTE-A2-plan-02/04 : `regel: "porte"` = la lecture de la porte écrite (pause légale, service coupé), partagée avec le serveur ; absent = la lecture d'aujourd'hui   // 27.10.2026 : `einsaetze` = weekEinsaetze(woche) déjà lu par l'appelant (le brouillon de la semaine les lit une fois, pas deux fois par candidat)
   const schluessel = namensSchluessel(text(name));
   // UNE SEMAINE EST LUE QUAND ELLE PORTE SES BLOCS. Un objet sans `blocks`
   // n'est pas une semaine vide, c'est une semaine qu'on n'a pas lue, et
@@ -267,6 +280,7 @@ export function arbzgMessung(woche, name, vorwoche = null, { einsaetze = null } 
       index.set(zelle, schon);
       if (kennung) index.set(kennung, schon);
     }
+    if (regel === "porte") for (const d of out) d.net = arbzgArbeitsMinuten(d.en - d.s);
     return out;
   };
 
@@ -277,7 +291,7 @@ export function arbzgMessung(woche, name, vorwoche = null, { einsaetze = null } 
   //  qu'elle ne l'etait nulle part : l'audit decrivait l'imputation au jour
   //  de debut comme la seconde moitie de S032-3, et je n'avais pas voulu
   //  trancher en silence (« inventer une regle legale sans l'ecrire est ce
-  //  que ce lot combat »). Wilfrid m'a rendu la main en demandant la tranche
+  //  que ce lot combat »). Proprietaire m'a rendu la main en demandant la tranche
   //  ET son motif. Le motif est une MESURE, pas une opinion : couper les
   //  minutes a 00:00 rend un poste long INVISIBLE au plafond de dix heures.
   //
@@ -351,6 +365,15 @@ export function arbzgMessung(woche, name, vorwoche = null, { einsaetze = null } 
   let maxTag = seg.length ? seg[0].tag : null;
   for (let i = 1; i < seg.length; i += 1) {
     const luecke = seg[i].s - maxEn;
+    // FAUTE-A2-plan-04 (audit 13.11), porte écrite seulement : deux services qui
+    // COMMENCENT le même jour, sans se chevaucher, forment UNE journée de travail
+    // coupée — l'intervalle est une interruption, pas le repos journalier (qui suit
+    // la fin de la journée). Le total du jour reste jugé par le plafond. Un
+    // chevauchement (`luecke < 0`) reste un repos de zéro (JOSAN-V2-R06).
+    if (regel === "porte" && luecke >= 0 && seg[i].tag === maxTag) {
+      if (seg[i].en > maxEn) { maxEn = seg[i].en; maxTag = seg[i].tag; }
+      continue;
+    }
     // DEFAUT JOSAN-V2-R06 — une lacune NEGATIVE veut dire que deux services
     // se CHEVAUCHENT, donc le pire manquement au repos qui soit. Le code la
     // jetait, et la regle du repos ne se declenchait jamais pour elle. Un
@@ -415,6 +438,9 @@ export function ausgleichFenster(bis, wahl) {
     const zielTag = start.getDate();
     start.setMonth(start.getMonth() - 6);
     if (start.getDate() !== zielTag) start.setDate(0);
+    // FAUTE-A2-plan-08 : bornes incluses, six mois et PAS un jour de plus
+    // (comme 24 semaines, `-(24*7)+1`) : on part du lendemain.
+    start.setDate(start.getDate() + 1);
   }
   return Object.freeze({ von: isoDay(start), bis: isoDay(ende), wahl: text(wahl) });
 }
@@ -481,10 +507,10 @@ const befund = ({ regel, text: t, gemessen, erlaubt, urteil, grund = null, fenst
  */
 export function arbzgPruefung({
   name = "", tag = null, woche = null, historie = null,
-  einstellungen = null, bis = null,
+  einstellungen = null, bis = null, vorwoche = null, regel = null,   // FAUTE-A2-plan-03/02/04 : la semaine d'avant et la lecture de la porte écrite (absents = comme avant)
 } = {}) {
   const regeln = arbzgEinstellungen(einstellungen);
-  const messung = arbzgMessung(woche, name);
+  const messung = arbzgMessung(woche, name, vorwoche, { regel });
   const befunde = [];
   const hart = (u) => (regeln.torAktiv ? u : ARBZG_URTEIL.hinweis);
 
@@ -522,7 +548,7 @@ export function arbzgPruefung({
   // ③ Le repos, sur TOUTE lacune dont ce jour est un BORD — celle qui le
   //    precede, et celle qui en PART.
   //
-  //    TRANCHE Q1 du 16.10.2026, posee par Wilfrid et portee par la
+  //    TRANCHE Q1 du 16.10.2026, posee par Proprietaire et portee par la
   //    coordination. Jusqu'ici la porte ne lisait que `l.tag`, le jour
   //    d'ARRIVEE : un jour dont la Schicht du soir ne laisse qu'une heure de
   //    repos passait « frei », alors qu'il est la MOITIE d'une infraction.

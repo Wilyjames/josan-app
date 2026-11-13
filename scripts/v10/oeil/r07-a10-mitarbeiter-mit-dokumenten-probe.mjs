@@ -37,7 +37,7 @@
 //  defaut n°430) : le document survivait vivant, l'alarme ne redescendait
 //  jamais, le Dokumenttyp restait verrouille pour toujours.
 //
-//  Wilfrid a tranche le 02.09 (nuit des 245 defauts ; dossier des regles
+//  Proprietaire a tranche le 02.09 (nuit des 245 defauts ; dossier des regles
 //  K-1525 clos par K-1542) : ARCHIVER. `src/legacy/App.jsx#del` appelle
 //  desormais `verwaltungRepository.mitarbeiterEntfernt(m.id, verlaufAkteur())`,
 //  qui pose `deletedAt` + `archiviertGrund:"mitarbeiter_entfernt"` sur chaque

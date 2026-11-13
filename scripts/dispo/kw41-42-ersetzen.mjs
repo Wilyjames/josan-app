@@ -4,7 +4,7 @@
 //
 //  L'ORDRE, ET CE QU'IL COÛTE, DIT AVANT LE CODE.
 //
-//  Wilfrid a vu les chiffres et a tranché : « Supprimer et importer quand
+//  Proprietaire a vu les chiffres et a tranché : « Supprimer et importer quand
 //  même ». La production portait, au moment de la sauvegarde, 60 Kästen et
 //  132 personnes pour la semaine du 05.10, et 4 Kästen pour celle du 12.10 ;
 //  le classeur en apporte 20 et 7. Cet outil remplace donc 64 Kästen par 27,
@@ -194,7 +194,7 @@ async function main() {
   //     deux états.
   // ------------------------------------------------------------
   //  07.10.2026 · Wortlaut 414 — « Excel fait foi, vécu gardé ». La décision
-  //  de Wilfrid n'est plus « vider puis écrire le classeur » mais la FUSION
+  //  de Proprietaire n'est plus « vider puis écrire le classeur » mais la FUSION
   //  calculée à blanc par scripts/dispo-fusion-kw41-42.mjs sur la sauvegarde
   //  du pas 1. Avec `--fusion=<dossier>`, ce qui s'écrit est ce que ce dossier
   //  porte (woche-*.json : { key, basisVersion, week }), et rien d'autre ; le
@@ -311,8 +311,8 @@ async function main() {
   const photo = {
     am: new Date().toISOString(), welt, werkzeug: WERKZEUG,
     grund: fusionDir
-      ? "Wortlaut 414 — Wilfrid : « Excel fait foi, vécu gardé », « Oui, écris-la » ; fusion calculée à blanc sur la sauvegarde du pas 1"
-      : "Wortlaut 377 — Wilfrid : supprimer et importer quand même, après avoir vu 64 Kästen contre 27",
+      ? "Wortlaut 414 — Proprietaire : « Excel fait foi, vécu gardé », « Oui, écris-la » ; fusion calculée à blanc sur la sauvegarde du pas 1"
+      : "Wortlaut 377 — Proprietaire : supprimer et importer quand même, après avoir vu 64 Kästen contre 27",
     tags: plan.map((p) => p.tag),
     schluessel: Object.fromEntries(plan.map((p) => [p.key, { value: p.rohJetzt, version: p.version }])),
   };
@@ -349,7 +349,7 @@ async function main() {
         aktion: "plan_woche_ersetzt",
         ref: { tags: plan.map((p) => p.tag) },
         details: plan.map((p) => `${p.tag} : ${p.vorher.kaesten} → ${p.nachher.kaesten} Kästen`).join(" ; "),
-        grund: fusionDir ? "Wortlaut 414 — « Excel fait foi, vécu gardé », ordre de Wilfrid du 07.10.2026" : "Wortlaut 377 — ordre de Wilfrid du 07.10.2026",
+        grund: fusionDir ? "Wortlaut 414 — « Excel fait foi, vécu gardé », ordre de Proprietaire du 07.10.2026" : "Wortlaut 377 — ordre de Proprietaire du 07.10.2026",
         vorher: plan.map((p) => `${p.tag}:${p.vorher.kaesten}`).join(","),
         nachher: plan.map((p) => `${p.tag}:${p.nachher.kaesten}`).join(","),
       });

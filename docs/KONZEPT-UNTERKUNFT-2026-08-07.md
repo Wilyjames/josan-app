@@ -1,7 +1,7 @@
-# CONCEPT — UNTERKUNFTSMANAGEMENT (Wilfrid, 07.08.2026)
+# CONCEPT — UNTERKUNFTSMANAGEMENT (Proprietaire, 07.08.2026)
 
 > **Statut.** Document d'autorité pour la refonte du module Unterkunft —
-> transmis par Wilfrid le 07.08.2026, archivé mot à mot. Une première version
+> transmis par Proprietaire le 07.08.2026, archivé mot à mot. Une première version
 > « 360 » (chambres, lits, check-in par personne) a été explicitement retirée
 > (« stop ignore ») ; CELLE-CI la remplace. La règle n°20 la résume : « le
 > module doit rester simple à utiliser et ne pas devenir un système hôtelier ».

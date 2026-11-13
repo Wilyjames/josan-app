@@ -47,7 +47,7 @@ import "./_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rec
 //  de sa DATE, entiere, jamais coupee » (dossier R01/A12, garde armee au
 //  banc modules/lohn/__tests__/agenten-axe-r01-a2-a11-a12-kette-des-euros
 //  ⑨ : « septembre n'en recoit pas la moitie »). Le bloc ③ MESURAIT donc
-//  sans trancher, et le rendu S20.fix.json portait la question a Wilfrid.
+//  sans trancher, et le rendu S20.fix.json portait la question a Proprietaire.
 //
 //  « Nuit du 30.09 21 h → 01.10 05 h (S20) : LA MAISON — une Schicht
 //  appartient entiere au mois de sa date, jamais coupee (R01/A12) ; le

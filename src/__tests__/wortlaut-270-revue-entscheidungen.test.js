@@ -1,6 +1,6 @@
 // ============================================================
 //  WORTLAUT 270 ①②③ — TROIS DÉCISIONS DE LA REVUE PREMIUM, APPLIQUÉES.
-//  Wilfrid, le 30.09.2026 au soir : « 1. selon ton vorschlag  2. selon ton
+//  Proprietaire, le 30.09.2026 au soir : « 1. selon ton vorschlag  2. selon ton
 //  vorschlag , 3.selon ton vorschlag . 4. teamleiter , geschaftführen ,
 //  administrateur ». Le point 4 a son banc à lui
 //  (modules/projekte/__tests__/wortlaut-270-qm-freigabe.test.js).
@@ -160,7 +160,7 @@ describe("③ La barre mobile lit ses libellés en entier", () => {
     // (v10.ein-wort-bricht-nicht-in-der-mitte) réserve « anywhere » aux
     // seules règles qui portent un jeton insécable, parce qu'il ramène la
     // largeur MINIMALE de la boîte à UN caractère — le défaut
-    // « GESPERR / T FÜR / BÜP » que Wilfrid a fait corriger partout. Le
+    // « GESPERR / T FÜR / BÜP » que Proprietaire a fait corriger partout. Le
     // secours voulu par la clause 270 ③ (couper plutôt que cacher la fin,
     // quand le navigateur n'a pas de dictionnaire pour la langue) est porté
     // par « break-word », qui coupe le même mot au même endroit SANS cette
@@ -168,7 +168,7 @@ describe("③ La barre mobile lit ses libellés en entier", () => {
     // test suivant le prouve par la feuille, pas par l'idée.
     // 01.10.2026, SECONDE CORRECTION DU MÊME JOUR, par la clause 307 et par la
     // mesure d'écran. Ce matin cette ligne passait d'« anywhere » à
-    // « break-word », et c'était juste FACE À « anywhere ». Mais Wilfrid a vu
+    // « break-word », et c'était juste FACE À « anywhere ». Mais Proprietaire a vu
     // sur sa capture ce que ni l'un ni l'autre ne réparait : « Entscheidu /
     // ngen », un mot UNIQUE coupé en son milieu, mesuré à 375 px en deux
     // rectangles de 85,8 et 7,3 px. Le commentaire d'origine de la règle disait

@@ -10,7 +10,7 @@ export default function AntraegeKnopf({ onAntraege = () => {}, nurLesen = false,
   if (nurLesen) return null;
   const knopf = (
     <button type="button" className="mx-einr" data-a="w-sheet" data-v="menu" data-anker="ma-team-b1.antraege" onClick={onAntraege}>
-      {/* 09.11 (Wilfrid) : au téléphone le nom long se cache à l'œil, mais le mot court reste ÉCRIT ; 09.11 (Wilfrid, capture iPhone) : une ACTION, plus un nom de liste (« Antrag einreichen » coupait « Team » à 390 px : « Antrag stellen ») */}
+      {/* 09.11 (Proprietaire) : au téléphone le nom long se cache à l'œil, mais le mot court reste ÉCRIT ; 09.11 (Proprietaire, capture iPhone) : une ACTION, plus un nom de liste (« Antrag einreichen » coupait « Team » à 390 px : « Antrag stellen ») */}
       <I d={P.plus} /><span className="mx-einr-wort">{"Anträge & Belege"}</span><span className="mx-einr-kurz" aria-hidden="true">{"Antrag"}<span className="mx-einr-zus">{" stellen"}</span></span>
     </button>
   );

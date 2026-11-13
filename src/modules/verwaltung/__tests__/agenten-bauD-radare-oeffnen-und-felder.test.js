@@ -1,7 +1,7 @@
 // ============================================================
 //  04.09.2026 — BANC DE CONSTRUCTION (ronde des audits, territoire D).
 //
-//  RÈGLE (2) DE WILFRID, 04.09.2026 13 h 30 : « vérifier toutes les tuiles de
+//  RÈGLE (2) DE PROPRIETAIRE, 04.09.2026 13 h 30 : « vérifier toutes les tuiles de
 //  toute l'app : si c'est cliquable, ouvrable, etc. »
 //
 //  CE QUI ÉTAIT MESURÉ (audit-bestaetigung-kacheln, C-13) : les deux radars du

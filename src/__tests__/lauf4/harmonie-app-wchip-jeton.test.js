@@ -32,9 +32,9 @@ import { bisMarke } from "../_fenster.js"; // TRAIN 3 : la borne d une fenetre s
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
+import { quelle } from "../_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
-const APP = fs.readFileSync(
-  path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8");
+const APP = quelle();
 const STYLES = fs.readFileSync(
   path.resolve(process.cwd(), "src/styles.js"), "utf8");
 // 26.10.2026 · P18 : la palette C vit dans src/styles/tokens.js (styles.js la ré-exporte).
@@ -95,7 +95,7 @@ describe("M3-HARMONIE chantier D · App.jsx — les wchip en dur sortent au prof
     // ton imperceptible — mesure, jamais suppose.
     const vert = TOKENS.match(/green:"(#[0-9A-Fa-f]{6})"/);
     const vertDoux = TOKENS.match(/greenSoft:"(#[0-9A-Fa-f]{6})"/);
-    // palette canvas v32 validée par Wilfrid le 05.11.2026 : vert #2A6B45, fond #E6F1EA.
+    // palette canvas v32 validée par Proprietaire le 05.11.2026 : vert #2A6B45, fond #E6F1EA.
     expect(vert[1]).toBe("#2A6B45");
     expect(vertDoux[1]).toBe("#E6F1EA");
     expect(vertDoux[1]).not.toBe("#E9F3EA");

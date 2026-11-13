@@ -465,7 +465,7 @@ export async function joueS84(page, o) {
     const ecrVerlauf = await atteindre(page, o, `${cle}_verlauf`, "PROTOKOLL", "Verlauf (wer hat was getan)", "Administrator");
     if (ecrVerlauf.ok) {
       o.ok(/profil.{0,20}(gewechselt|wechsel)/i.test(ecrVerlauf.corps || ""), `${cle} : le Verlauf porte une trace « Profil gewechselt »`);
-      o.ok(!/\bAdministrator\b.{0,10}(hat|wechselte)/i.test(ecrVerlauf.corps || "") || /Wilfrid/i.test(ecrVerlauf.corps || ""), `${cle} : le Verlauf nomme une personne, pas seulement « Administrator »`);
+      o.ok(!/\bAdministrator\b.{0,10}(hat|wechselte)/i.test(ecrVerlauf.corps || "") || /Proprietaire/i.test(ecrVerlauf.corps || ""), `${cle} : le Verlauf nomme une personne, pas seulement « Administrator »`);
     }
   } finally {
     try { await pageB.close(); } catch { /* rendue quoi qu'il arrive */ }

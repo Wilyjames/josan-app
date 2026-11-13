@@ -7,7 +7,7 @@
 //  garde neuve ; le second (« `wendeStatusAn` avale le `g: null` du snooze »)
 //  a été écarté SUR LECTURE du code : « la garde amont `aktionenFuer` retire
 //  le bouton à toute notification qui porte déjà son `gelesen_am` ».
-//  Wilfrid n'accepte plus un verdict rendu en LISANT. Ce banc-ci rejoue les
+//  Proprietaire n'accepte plus un verdict rendu en LISANT. Ce banc-ci rejoue les
 //  deux cas par les PORTES RÉELLES du module — `_kvBackend.sende`,
 //  `markGelesen`, `erinnern`, `bestaetigen`, `list`, puis `aktionenFuer` et
 //  `gruppiere`, exactement la chaîne de NotificationBell — sur le magasin en

@@ -49,7 +49,7 @@ beforeEach(async () => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
   _resetDemo();
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
   await sSet(FUHRPARK_KEY, JSON.parse(JSON.stringify(ETAT)));
 });
 

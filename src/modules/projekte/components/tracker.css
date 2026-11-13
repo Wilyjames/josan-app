@@ -1,0 +1,31 @@
+/* T51 · W2b — Nachtrag-Tracker (Cockpit, Los, Kurve). Monté seulement sous read_from["projekte:nachtrag_tracker"] = "an".
+   Les 4 teintes des Lose sont celles du tableur (SPEC §7.1), posées en style par Los (trackerEinstellungen.losFarbe). */
+.trk-reiter { display: flex; flex-wrap: wrap; gap: var(--sp-1); margin: var(--sp-2) 0; }
+.trk-reiter .chip-pick { min-height: var(--tap, 44px); }
+.trk-kacheln { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--sp-2); margin: var(--sp-2) 0; }
+.trk-kachel { border: 1px solid var(--linie); border-radius: var(--r-s); padding: var(--sp-2); background: var(--flaeche); min-width: 0; }
+.trk-kachel-los { border-left-width: 4px; }
+.trk-k-label { font-size: var(--fs-xs); color: var(--tx-muted); }
+.trk-k-wert { font-size: var(--fs-md); font-weight: var(--fw-stark); color: var(--tinte); font-variant-numeric: tabular-nums; }
+.trk-k-unter { font-size: var(--fs-xs); color: var(--tx-muted); }
+.trk-balken { height: 8px; border-radius: 4px; background: var(--linie-weich); overflow: hidden; margin: var(--sp-1) 0; }
+.trk-balken > span { display: block; height: 100%; border-radius: 4px; }
+.trk-st { display: inline-block; padding: 0 6px; border-radius: var(--r-s); font-size: var(--fs-xs); white-space: nowrap; }
+.trk-st-alarm, .trk-st-erschoepft { background: var(--st-gefahr-fl); color: var(--st-gefahr); }
+.trk-st-achtung { background: var(--st-warn-fl); color: var(--st-warn); }
+.trk-st-ok { background: var(--st-ok-fl); color: var(--st-ok); }
+.trk-st-leer { background: var(--st-neutral-fl); color: var(--st-neutral); }
+.trk-rot { color: var(--st-gefahr); font-weight: var(--fw-stark); }
+.trk-ocker { color: var(--st-warn); }
+.trk-tbl td, .trk-tbl th { white-space: nowrap; }
+.trk-tbl tr.trk-summe td { font-weight: var(--fw-stark); border-top: 2px solid var(--linie-stark); }
+.trk-kurve { position: relative; margin: var(--sp-2) 0; }
+.trk-kurve svg { display: block; width: 100%; height: auto; overflow: visible; }
+.trk-kurve .trk-achse { stroke: var(--linie); stroke-width: 1; }
+.trk-kurve .trk-gitter { stroke: var(--linie-weich); stroke-width: 1; }
+.trk-kurve .trk-alarm { stroke: var(--st-gefahr); stroke-width: 1.5; stroke-dasharray: 2 3; }
+.trk-kurve text { fill: var(--tx-muted); font-size: 11px; }
+.trk-kurve .trk-label { fill: var(--tinte); }
+.trk-tip { position: absolute; top: 0; pointer-events: none; background: var(--flaeche-hoch, var(--flaeche)); border: 1px solid var(--linie); border-radius: var(--r-s); padding: var(--sp-1) var(--sp-2); font-size: var(--fs-xs); color: var(--tinte); white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+.trk-legende { display: flex; flex-wrap: wrap; gap: var(--sp-3); font-size: var(--fs-xs); color: var(--tinte); }
+.trk-legende svg { vertical-align: middle; margin-right: 4px; }

@@ -2,7 +2,7 @@
 
 Version 3 du 30.09.2026, clause 267, adaptée à l'application. Proposition d'architecture et de produit : ce qui est décrit comme cible reste à construire, et ce document ne construit rien.
 
-La version 1 (f73c8d80) posait l'inversion de propriété. La version 2, réécriture non commitée du même soir, conservée à l'identique en 5847c049, l'a portée au niveau des preuves, des exigences et des décisions. Cette version 3 répond à deux ordres de Wilfrid du 30.09.2026 au soir : « adapte et optimise le concept », puis « le concept doit etre verbessern et adapter par rapport a l app ». Elle garde les principes de la version 2 et les ancre dans le code lu à la tête 22f33dbd : chaque manque nommé a son fichier, chaque remède part d'une pièce qui existe déjà dans l'app, et l'ordre de construction suit les échéances réelles de la maison.
+La version 1 (f73c8d80) posait l'inversion de propriété. La version 2, réécriture non commitée du même soir, conservée à l'identique en 5847c049, l'a portée au niveau des preuves, des exigences et des décisions. Cette version 3 répond à deux ordres de Proprietaire du 30.09.2026 au soir : « adapte et optimise le concept », puis « le concept doit etre verbessern et adapter par rapport a l app ». Elle garde les principes de la version 2 et les ancre dans le code lu à la tête 22f33dbd : chaque manque nommé a son fichier, chaque remède part d'une pièce qui existe déjà dans l'app, et l'ordre de construction suit les échéances réelles de la maison.
 
 ## 0 Le Wortlaut qui fait foi
 
@@ -221,7 +221,7 @@ La question centrale devient : **pour cet objet, cette activité et cette pério
 
 L'inconnu ne devient ni « couvert » ni « manquant », et une absence d'accès ne prouve pas une absence de pièce. Un pourcentage de complétude dit son périmètre et ne cache jamais une exigence bloquante derrière des éléments secondaires satisfaits.
 
-Le catalogue des exigences part de ce que la maison a déjà : les types `pflicht` de `dokumentTypen`, le régime `dokumentRegel`, les seuils J-30 et J-7, le blocage TÜV, l'obligation de LN par Schicht du LN-Management, et les exigences du concept DB (R1 à R17) quand Wilfrid les aura arrêtées. Il devient versionné, avec sa source, son autorité et ses dates d'effet ; les domaines cessent de réimplémenter chacun leur contrôle documentaire, et aucune obligation n'est inventée par un modèle.
+Le catalogue des exigences part de ce que la maison a déjà : les types `pflicht` de `dokumentTypen`, le régime `dokumentRegel`, les seuils J-30 et J-7, le blocage TÜV, l'obligation de LN par Schicht du LN-Management, et les exigences du concept DB (R1 à R17) quand Proprietaire les aura arrêtées. Il devient versionné, avec sa source, son autorité et ses dates d'effet ; les domaines cessent de réimplémenter chacun leur contrôle documentaire, et aucune obligation n'est inventée par un modèle.
 
 Le radar « nicht planbar », la file de décision (`lib/entscheidungen.js`), le Planungsassistent, les Postfächer et le Morgen-Digest lisent ce même résultat. Le Datencenter apporte le résultat documentaire ; les autres causes de non-planifiabilité restent chez leurs autorités. Toute exception permise par une règle garde son autorité, son motif et sa portée, et ne transforme pas une pièce manquante en pièce reçue.
 
@@ -261,7 +261,7 @@ La première forme du paquet, attendue en phase G du concept DB avant le 13.10, 
 
 **Les obligations de toute clé neuve.** Chaque magasin ou table du registre est déclaré dans `lib/backup.js`, dans la sortie d'usine de `modules/demo/global.js` avec sa classe (le registre est de la saisie, classe `betrieb`) et par une migration `tabellen_klassen`, comme `state:dokumente` le 29.09. Le nom `dokumente` est déjà pris par les droits `dokumente.select` et `dokumente.write` de la Personalakte : le registre porte donc un nom à lui, par exemple `dokumentregister` et `dokumentregister_zeiger`.
 
-**Les deux mondes.** Toute migration passe d'abord par le staging ; les migrations de production sont exécutées par Wilfrid ; staging et production restent alignés (banc n°459). La sauvegarde complète des deux mondes est en pause depuis la clause 261 : une sauvegarde fraîche de la production est une condition avant le semis de production.
+**Les deux mondes.** Toute migration passe d'abord par le staging ; les migrations de production sont exécutées par Proprietaire ; staging et production restent alignés (banc n°459). La sauvegarde complète des deux mondes est en pause depuis la clause 261 : une sauvegarde fraîche de la production est une condition avant le semis de production.
 
 **Le semis.** Il se lance d'abord à blanc (`--dry`), écrit en ajout pur, n'écrit jamais un blob entier par dessus l'ancien (leçon de l'import Excel du 16.09), et tient une correspondance durable entre l'identifiant historique (`quelleId`) et la `wurzel`. Le rejouer ne crée ni document ni version ; il compte, source par source, les pièces lues, inscrites et laissées à vérifier. Un échec partiel ne s'annonce pas comme une production intacte : on compte ce qui a été écrit.
 
@@ -298,9 +298,9 @@ Si un Sehtest renouvelé a déjà été reçu, le Datencenter propose de le ratt
 
 Après dépôt et vérification par la Verwaltung, le moteur recalcule la couverture des trois Schichten. Le dossier n'est résolu que si leurs exigences sont effectivement couvertes. L'ancienne version reste dans les preuves historiques, et une consultation ultérieure distingue ce qui était connu avant le renouvellement de ce qui a été reçu ensuite.
 
-## 15 Les décisions de Wilfrid et la traçabilité
+## 15 Les décisions de Proprietaire et la traçabilité
 
-Les décisions qui restent à Wilfrid, chacune avec la recommandation de ce concept :
+Les décisions qui restent à Proprietaire, chacune avec la recommandation de ce concept :
 
 1. **Le registre découpé en table** dès que les deux mondes sont alignés (§13) ; recommandé.
 2. **L'ordre des domaines** : LN et Rechnungen, puis le reste, l'Unterkunft à part (§13) ; recommandé.
@@ -313,7 +313,7 @@ Les décisions qui restent à Wilfrid, chacune avec la recommandation de ce conc
 
 Traçabilité du Wortlaut :
 
-| Mot de Wilfrid | Où ce concept le tient |
+| Mot de Proprietaire | Où ce concept le tient |
 | --- | --- |
 | « la source de tout les document de tout les abteilung » | §4 et §5 : le registre possède chaque document ; §2.2 et §13 : les quinze magasins et l'Unterkunft y entrent |
 | « chaque autre abteilung n ont plus a faire des copie particulier » | C1, C2, C4 ; §7 `zeigerSetzen` ; §11 `DokumentWaehler` |

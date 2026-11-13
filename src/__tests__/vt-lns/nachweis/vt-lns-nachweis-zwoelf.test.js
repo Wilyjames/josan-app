@@ -2,7 +2,7 @@ import "../../_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der
 // ============================================================
 //  VT-LNS · §4 · §5 · §6 — LES DOUZE NACHWEISE, ET CHAQUE CASE DU GABARIT
 //
-//  Cahier allégé (docs/AUTOPILOT/VT-LNS/CAHIER.md, Wilfrid, 05.09.2026) :
+//  Cahier allégé (docs/AUTOPILOT/VT-LNS/CAHIER.md, Proprietaire, 05.09.2026) :
 //   §4 — NW01 est le Nachweis « maximal » : son mois doit contenir presque
 //        tout (Funktion, von, bis, Pause, Std., ÜZ, NZ, SZ, FZ, Baustelle,
 //        VMA, Krank, Urlaub, Feiertag, UP, Büro, AZK).
@@ -84,7 +84,7 @@ const PANEL_ZEILEN = ["Grundlohn", ...FUNKTIONS_KATALOG.map((f) => `${f.code} - 
 /** LES CASES QU'AUCUN MOIS DE CE MONDE NE PEUT REMPLIR, et pourquoi. Chacune
  *  est PROUVÉE plus bas : la liste n'excuse rien, elle nomme. */
 const NICHT_SPEISBAR = {
-  "spalte:ÜZ": "n°282 — le régime « ÜZ ausbezahlt » a été supprimé par Wilfrid le 19.08 : l'excédent part TOUJOURS en Aufbau. La colonne reste imprimée, à zéro.",
+  "spalte:ÜZ": "n°282 — le régime « ÜZ ausbezahlt » a été supprimé par Proprietaire le 19.08 : l'excédent part TOUJOURS en Aufbau. La colonne reste imprimée, à zéro.",
   "panel:ÜZ": "n°282 — idem, côté panneau Lohnkosten.",
   "damier:Feiertag": "le seul férié des deux mois (03.10.2026) tombe un SAMEDI : `kategorienAusDaten` n'écrit de journée de férié que pour un Werktag, et le n°272 (②) ne paie rien d'un férié chômé au chantier. Le férié TRAVAILLÉ, lui, remplit la colonne FZ.",
   "panel:Feiertag": "idem — la LIGNE de catégorie Feiertag, même cause.",
@@ -465,7 +465,7 @@ describe("④ le damier ferme, et la grille du PDF ne perd aucune case", () => {
       for (const c of d.damier)
         expect(gitter, `${c.label} produite mais absente de la grille du PDF`).toContain(c.label);
       // Toutes les Schichten portent leur code : la case « (offen) » du Q10 ne
-      // s'ouvre pas, et le gabarit de Wilfrid reste intact.
+      // s'ouvre pas, et le gabarit de Proprietaire reste intact.
       expect(n.zaehler.ohneFunktion).toBe(0);
       expect(d.damier.some((c) => c.label === "(offen)")).toBe(false);
       expect(gitter).not.toContain("(offen)");
@@ -602,7 +602,7 @@ describe("⑤ deux Nachweise, deux chaînes AZK — et elles ne se touchent pas"
         // (3.367,54 · 3.003,80 · 3.286,61) et non la cible du cahier. Il se
         // resserre sur le seul attendu du §20 ① : le document dit le BRUTTO que
         // la paie verse, et rien d'autre.
-        // 22.10.2026, ordre de Wilfrid : depuis le Stichtag le Brutto porte
+        // 22.10.2026, ordre de Proprietaire : depuis le Stichtag le Brutto porte
         // AUSSI le plancher de 8 h, que le document nomme (`mindest`) — le
         // critère ① compte imprimé + plancher.
         expect(E2(b.lohnkosten.stdUndZulagen + (b.lohnkosten.mindest || 0)), `${m.id} ${monat} · Lohn → Nachweis`)

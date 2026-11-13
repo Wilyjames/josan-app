@@ -1,7 +1,7 @@
 // ============================================================
 //  Z7 · 02.10.2026 — SIGNER SUR LE TEMPLATE, ET UNE VERSION LIBÉRÉE SE SIGNE.
 //
-//  Deux décisions de Wilfrid, dans la même journée :
+//  Deux décisions de Proprietaire, dans la même journée :
 //   · « le Bauüberwacher signe à l'endroit indiqué… sur le template », avec
 //     le pad du Übergabeprotokoll ;
 //   · « tout ne doit pas être complet pour aller faire signer… dès que le

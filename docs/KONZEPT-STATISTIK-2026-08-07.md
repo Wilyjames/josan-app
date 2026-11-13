@@ -1,6 +1,6 @@
-# CONCEPT — OPTIMISATION DE STATISTIK : BAUSTELLEN-WIRTSCHAFTLICHKEIT (Wilfrid, 07.08.2026)
+# CONCEPT — OPTIMISATION DE STATISTIK : BAUSTELLEN-WIRTSCHAFTLICHKEIT (Proprietaire, 07.08.2026)
 
-> **Autorité de la refonte du module Statistik.** Wilfrid : « on va optimiser
+> **Autorité de la refonte du module Statistik.** Proprietaire : « on va optimiser
 > le module statistique ». Archivé mot à mot ; chaque section se trace
 > clause par clause dans l'implémentation.
 

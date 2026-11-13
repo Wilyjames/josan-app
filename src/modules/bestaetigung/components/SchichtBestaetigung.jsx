@@ -74,7 +74,7 @@ export default function SchichtBestaetigung({ e, status, onAntwort, busy }) {
       {st === "geaendert" && (
         <div className="bst-band">
           <b>⚠ {tt("Geändert — bitte neu bestätigen")}</b>
-          {/* 11.08 (Wilfrid) : « le lien google déborde sur la version
+          {/* 11.08 (Proprietaire) : « le lien google déborde sur la version
               téléphone — ce n'est pas responsive mobile. »
               Ce bandeau imprimait la valeur BRUTE. Pour un Treffpunkt, cette
               valeur contient l'URL complète de la carte : quarante caractères

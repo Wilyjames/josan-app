@@ -1,6 +1,6 @@
 // ============================================================
 //  BUGS-947 · lot L04 — `src/lib/dokument/suche.js`, PERIMETRE ETENDU
-//  (Wilfrid, 16.10.2026 : « adopte berlinInstant dans les trois modules, je
+//  (Proprietaire, 16.10.2026 : « adopte berlinInstant dans les trois modules, je
 //  t'etends le perimetre »). Ce fichier portait DEUX defauts de familles
 //  differentes, et le second n'etait pas dans la commande — il a ete trouve
 //  en appliquant le quatrieme piege que le lot L05 avait transmis.

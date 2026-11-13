@@ -14,7 +14,7 @@
 //  (Bloecke ① bis ③ unveraendert, ④ verschaerft sie fuer das Einsetzen).
 //  Das Feld bleibt aenderbar ; eine Aenderung des MA bleibt.
 //
-//  Wilfrid, 22.10 a 23 h 45 : « les adresses des chantier sont pour la plus
+//  Proprietaire, 22.10 a 23 h 45 : « les adresses des chantier sont pour la plus
 //  par les adresse donner dans le treffpunkt... dans le anfrage de carburant
 //  ca doit donner la possibilite d ubernehmen le treffpunkt quand il s agit
 //  d un chantier » — « ca doit proposer le treffpunkt qui est lier au

@@ -20,7 +20,7 @@
 //     « au moins une ligne rendue » dans le mois courant. Le cadre SCHIRM
 //     interdit de semer, September 2026 ne porte aucun Einsatz, et l'écran
 //     dit « Keine Einsätze in diesem Monat. » — qui est LA RÉPONSE JUSTE,
-//     écrite dans LohnBereich.jsx (K-1417, décision de Wilfrid du 02.09).
+//     écrite dans LohnBereich.jsx (K-1417, décision de Proprietaire du 02.09).
 //     La sonde rougissait donc à chaque tour sans rien prouver. Un mois vide
 //     est désormais une MESURE : on exige que l'écran le DISE.
 //

@@ -1,6 +1,6 @@
 -- 07.11.2026 · coordinateur A — Notschalter des rappels MA serveur (D4) AVANT la pose
 -- des migrations mae 20261106120600 et 20261106150200 (train 24).
--- Décision A du 07.11 01:15Z : rappels serveur éteints jusqu'à décision de Wilfrid.
+-- Décision A du 07.11 01:15Z : rappels serveur éteints jusqu'à décision de Proprietaire.
 -- Idempotent ; ne touche aucune autre clé de read_from ; aucun DELETE.
 do $$
 declare n int;

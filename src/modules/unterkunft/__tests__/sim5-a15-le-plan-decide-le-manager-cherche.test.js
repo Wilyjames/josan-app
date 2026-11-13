@@ -1,7 +1,7 @@
 // ============================================================
 //  SIM5 · A15 — LE PLAN DECIDE, LE MANAGER CHERCHE, LE MA LE SAIT.
 //
-//  Wilfrid, 22.10 a 20 h 58 : « le unterkunft doit etre decider egalement ds
+//  Proprietaire, 22.10 a 20 h 58 : « le unterkunft doit etre decider egalement ds
 //  le wochenplannung ». Et a 21 h 00, le complement qui fait la chaine :
 //  « et quand c est fait le unterkunft manager voit qu il doit chercher le
 //  logement,, et la personne concerner voit sur ces info q un unterkunft a
@@ -22,7 +22,7 @@
 //  ATTEINDRE LE PREMIER PAS : il faut deja avoir trouve l'offre pour avoir
 //  le droit de dire qu'on la cherche. Le pas n°1 est inaccessible.
 //
-//  Or c'est EXACTEMENT l'etat que l'ordre de Wilfrid demande : le manager
+//  Or c'est EXACTEMENT l'etat que l'ordre de Proprietaire demande : le manager
 //  « voit qu il doit chercher ». Sans cet etat, ni sa tache ni l'avis au MA
 //  ne peuvent exister — et c'est pourquoi aucun des deux n'existe.
 //

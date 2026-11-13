@@ -1,7 +1,7 @@
 // ============================================================
 //  06.09.2026 — MESUREUR KONF2, voie4 — lot S69 / S70 / S71.
 //
-//  ORDRE DE WILFRID (05.09, 19h50) : « je ne veux absolument pas que tu
+//  ORDRE DE PROPRIETAIRE (05.09, 19h50) : « je ne veux absolument pas que tu
 //  rejoues les tests — je veux JUSTE que tu confirmes les corrections a
 //  l'ecran ». Cette sonde ne rejoue donc AUCUN scenario entier et ne lit
 //  AUCUN tableau d'impact : elle prend, pour chaque S<nn>, UNIQUEMENT les

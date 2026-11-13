@@ -52,7 +52,10 @@ const lesen = (rel) => { const f = path.resolve(process.cwd(), rel); return fs.e
 // Vite la pose au chargement du module, donc absente de `css`. Une classe qu elle ne définit pas reste rouge.
 const STYLE_MA = lesen("src/modules/ma-profil/profilStil.js") + lesen("src/modules/ma-einreichen/ma-c2-host.css") + lesen("src/modules/maB3/ma-b3.css")
   // KOMM-12 (09.11) : la feuille premium Team MA (src/lib/komm12-ma-premium.css), posée en <style> par komm12MaPremium.js (main.jsx:59) — absente de `css`
-  + lesen("src/lib/komm12-ma-premium.css");
+  + lesen("src/lib/komm12-ma-premium.css")
+  // T51 (12.11, M1.ba-14) : les feuilles du Nachtrag-Tracker, importées par leurs composants (TrackerCockpit.jsx & co. `import "./tracker.css"`,
+  // TrackerLoseVergleich.jsx `import "./trackerLoseVergleich.css"`) — Vite les pose au chargement du module, donc absentes de `css`.
+  + lesen("src/modules/projekte/components/tracker.css") + lesen("src/modules/projekte/components/trackerLoseVergleich.css");
 
 
 function jsx(dir) {

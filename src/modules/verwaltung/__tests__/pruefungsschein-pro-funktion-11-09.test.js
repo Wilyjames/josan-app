@@ -60,7 +60,7 @@ const T_HIB = { id: "t-hib", name: "Prüfungsschein 375 HIB Hilfsbediener",
   kategorie: "pruefung", pflicht: false, voraussetzungFuerFunktionen: ["375"], warnungTage: [30, 7] };
 const T_BAHNARZT = { id: "t-arzt", name: "Bahnarzt-Untersuchung",
   kategorie: "medizinisch", pflicht: true, warnungTage: [30, 7] };
-// HOTFIX SPERRE 10.11.2026 — décision du propriétaire (Wilfrid), mot pour mot : « La fonction SAS et Bahnerder et Helfer
+// HOTFIX SPERRE 10.11.2026 — décision du propriétaire (Proprietaire), mot pour mot : « La fonction SAS et Bahnerder et Helfer
 // n'ont pas de Sperre sur le Bahnarzt et le Psycho. Donc, quand on va mettre la Sperre, ça ne doit pas être un facteur
 // bloquant pour ces trois fonctions-là. » Le Bahnarzt n'est donc plus LE Pflicht qui ferme tout sans rien nommer : la
 // moitié du n°75 « qui ne bouge pas » se mesure sur l'Aufenthaltstitel (T_PFLICHT), et le Bahnarzt sur la règle nouvelle
@@ -444,7 +444,7 @@ describe("KETTE · du catalogue semé jusqu'à la porte de planification", () =>
 // ============================================================
 //  ÉTAGE KETTE — LA FUSION SA / SA W ET ARB / ARB W (11.09.2026, 17 h 50).
 //
-//  ORDRE DE WILFRID, mot pour mot :
+//  ORDRE DE PROPRIETAIRE, mot pour mot :
 //    « fusionne SA / SA W également ARB et ARB W dans les Prüfungsscheine ».
 //
 //  CE QUE CE BLOC MESURE. Les maisons ouvertes entre 17 h et 17 h 50 portent

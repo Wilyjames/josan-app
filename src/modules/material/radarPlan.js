@@ -41,7 +41,7 @@ export function planListeJeBaustelle(weeks = [], inventar = [], bewegungen = [])
     //  FAMILLE. `normEinheit` ne connaît que « meter » et « stück » ;
     //  `einheitFamilie` est la table que la maison a nommée comme son
     //  élargissement (`materialName.js:168`) et c'est celle que l'alerte du
-    //  Lager emploie (`lagerBedarf.js`, ordre de Wilfrid du 21.10). Avec la
+    //  Lager emploie (`lagerBedarf.js`, ordre de Proprietaire du 21.10). Avec la
     //  table étroite, un plan qui écrit « Rollen » pour une fiche « Rolle »
     //  était DÉCLARÉ EN CONFLIT, et la carte affichait « rollen » à la place
     //  de l'unité de la fiche. Un faux désaccord use la confiance aussi

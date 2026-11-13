@@ -1,6 +1,6 @@
 // ============================================================
 //  07.11.2026 · T2-n — UNE AUFGABE ATTRIBUÉE DANS TEAM = UNE AUFGABE DU MODULE
-//  (v22, v23, Wilfrid). La porte reste `todoFehler` ; seuls les rôles qui ont
+//  (v22, v23, Proprietaire). La porte reste `todoFehler` ; seuls les rôles qui ont
 //  `todosall` créent l'Aufgabe du module (sinon elle reste dans le chat) ; on
 //  attribue à une personne, à une Abteilung (besitzerRolle ∈ KOORD_ROLLEN,
 //  « Für meine Abteilung übernehmen ») ou à un Mitarbeiter ; la carte du chat

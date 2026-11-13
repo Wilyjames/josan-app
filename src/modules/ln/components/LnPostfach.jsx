@@ -1,7 +1,7 @@
 // ============================================================
 //  LnPostfach — 30.09.2026 · Wortlaut 266 : LE LEISTUNGSNACHWEIS-POSTFACH.
 //
-//  CE QUE WILFRID A DIT : « les lnachweissignerdigitalement ou sur papier
+//  CE QUE PROPRIETAIRE A DIT : « les lnachweissignerdigitalement ou sur papier
 //  form et upload et envoyer au ln manAGERdoivent pouvoir etre ranger ds l app
 //  par kalenderwoche...donc il faut creer une sorte de leistungsnachweis
 //  postfach » ; « qui sera naturellement lier au baustelle postfach » ; « non
@@ -72,7 +72,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx";   // 01.10 : plus un 
 import { dateLabel, revDate, isoDay } from "../../../lib/dates.js";
 import { prepFile, getFile, downloadDataUrl } from "../../../lib/files.js";
 // 23.10.2026 · Wortlaut « oui tout ce qui est LN uniquement en pdf » — MEME le
-// SCAN d un Nachweis papier. La regle coute ici quelque chose, et Wilfrid l a
+// SCAN d un Nachweis papier. La regle coute ici quelque chose, et Proprietaire l a
 // tranchee en connaissant le mot « tout » : celui qui range un papier le
 // convertit en PDF d abord. L autorite est celle des quatre chemins.
 import { PDF_ACCEPT, nurPdfPruefen } from "../../../lib/dokument/nurPdf.js";
@@ -107,7 +107,7 @@ const SICHT_DECKUNG = "deckung"; const SICHT_EINGANG = "eingang";   // K3-LN-NAV
  *  GARDE à la lecture d'entrée : ce qui n'y est pas n'ouvre rien. */
 const SICHTEN = Object.freeze([SICHT_ZUTUN, SICHT_ZEITRAUM, SICHT_DECKUNG, SICHT_EINGANG]);
 
-/** Le libellé d'une axe de tri. Les quatre mots de Wilfrid, dans son ordre. */
+/** Le libellé d'une axe de tri. Les quatre mots de Proprietaire, dans son ordre. */
 const ACHSE_LABEL = { tag: "Pro Tag", woche: "Pro Woche", monat: "Pro Monat", jahr: "Pro Jahr" };
 
 /** Le libellé d'un groupe, tel qu'il se lit. La clé reste la clé (elle trie) ;
@@ -722,7 +722,7 @@ export default function LnPostfach({
               <label className="lnp-feld">
                 <span className="lnp-label">{tt("Baustelle")}</span>
                 {/* Clause 459 : plus de liste NATIVE. Sur le telephone de
-                    Wilfrid, ce <select> ouvrait le panneau gris d Android
+                    Proprietaire, ce <select> ouvrait le panneau gris d Android
                     par-dessus l ecran. JosanWahl prend exactement les memes
                     accessoires et rend le meme evenement : seule la balise
                     change. */}

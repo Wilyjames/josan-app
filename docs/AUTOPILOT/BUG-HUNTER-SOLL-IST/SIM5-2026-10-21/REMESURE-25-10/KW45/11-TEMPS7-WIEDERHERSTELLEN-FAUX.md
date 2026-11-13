@@ -65,7 +65,7 @@ retiré ces pièces aujourd'hui, 25.10, sans refus. Le **retour**
 un mois clos peut l'être, mais ne peut plus revenir.**
 
 Je ne la donne pas comme un défaut, parce que le code dit que c'est voulu :
-règle de Wilfrid du 04.09, « toute décision tranchée reste RÉVISABLE par un
+règle de Proprietaire du 04.09, « toute décision tranchée reste RÉVISABLE par un
 rôle habilité, avec un motif obligatoire, […] **et le verrou du mois clos qui
 refuse** ». Le verrou garde la *révision*, pas la *décision*. C'est
 défendable. Je le signale parce que la **conséquence** est une porte à sens

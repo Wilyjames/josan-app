@@ -1,7 +1,7 @@
 // ============================================================
 //  LA PRÜFUNG DU LOGEMENT, HORS DE TOUT ÉCRAN — Wortlaut 322.
 //
-//  WILFRID, mot pour mot : « le unterkunft entscheidung doit se faire
+//  PROPRIETAIRE, mot pour mot : « le unterkunft entscheidung doit se faire
 //  automatiquement...le prüfung doit se faire tout seul...pas
 //  manuellement..u dois trouver une solution de tel en sorte que le prüfung
 //  se fasse automatiquement..en hintergrund ».
@@ -28,7 +28,7 @@
 //
 //  CE QU'IL NE FAIT PAS, ET CE N'EST PAS UN OUBLI. Il n'enregistre RIEN, il
 //  ne réserve RIEN, il ne décide RIEN. La Prüfung devient automatique ; l'acte
-//  qui engage l'argent reste à l'homme tant que Wilfrid ne dit pas le
+//  qui engage l'argent reste à l'homme tant que Proprietaire ne dit pas le
 //  contraire, et le fichier de la décision le porte écrit depuis sa naissance
 //  (« RIEN NE SE RÉSERVE ICI »). La question lui est posée ; elle n'est pas
 //  tranchée ici.
@@ -299,7 +299,7 @@ export function praemissenLesen({ weeks = null, mitarbeiter = null, baustellenAd
 // ============================================================
 //  LA SÉLECTION AUTOMATIQUE DES CANDIDATS — Wortlaut 322, second temps.
 //
-//  WILFRID : « le prüfung se fait automatiquement et selectionne les
+//  PROPRIETAIRE : « le prüfung se fait automatiquement et selectionne les
 //  canditats.. ensuite un examen se fait humainement. »
 //
 //  Donc la Prüfung ne se contente pas de calculer dans le vide : elle INSCRIT
@@ -876,7 +876,7 @@ export function pruefungLauf({ regeln = null, kandidaten = [], jetztIso = null, 
 //  LE CONCEPT LE DEMANDE depuis le 30.09 : la famille « Conduite et repos »
 //  comprend « Nachtschichten ou horaires laissant peu de temps pour
 //  récupérer ». Le document de rapprochement le portait « à compléter », et
-//  Wilfrid l'a redemandé le 01.10 : « il y a bcp de fonction que u n as pas
+//  Proprietaire l'a redemandé le 01.10 : « il y a bcp de fonction que u n as pas
 //  programmer..relis le concept ».
 //
 //  ET LA MAISON LE MESURE DÉJÀ. `ruheVerstoesse` (lib/woche.js) compte les

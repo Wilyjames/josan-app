@@ -2,7 +2,7 @@
 //  03.09.2026 · Q29 — LA SIGNATURE DISAIT « FACULTATIF », LE CORPS DISAIT
 //  « OBLIGATOIRE ».
 //
-//  CE QUI L'A FAIT NAITRE. Wilfrid a tranche (Q26/Q29) : la garde du mois de
+//  CE QUI L'A FAIT NAITRE. Proprietaire a tranche (Q26/Q29) : la garde du mois de
 //  paie est OBLIGATOIRE. `rolleFehler` refuse depuis lors tout appelant qui ne
 //  se nomme pas — « Rolle fehlt — der Monatsabschluss wird immer unter einem
 //  Profil gefuehrt ». Mais les deux signatures gardaient `rolle = null` :
@@ -55,11 +55,11 @@ describe("Q29 · abschluss — la signature ne promet plus ce que la garde refus
   });
 
   it("RIEN N'A CHANGE POUR QUI SE NOMME — un profil autorise ferme et rouvre comme avant", async () => {
-    const zu = await abschlussRepository.schliessen({ monat: MONAT, akteur: "Wilfrid",
+    const zu = await abschlussRepository.schliessen({ monat: MONAT, akteur: "Proprietaire",
       rolle: "master", schnappschuss: { brutto: 709.29 } });
     expect(zu.status).toBe("geschlossen");
     const auf = await abschlussRepository.oeffnen({ monat: MONAT, grund: "Abzug korrigieren",
-      akteur: "Wilfrid", rolle: "master" });
+      akteur: "Proprietaire", rolle: "master" });
     expect(auf.status).toBe("offen");
     // la photo survit a la reouverture — la promesse de l'en-tete du module
     expect(auf.schnappschuss).toMatchObject({ brutto: 709.29 });

@@ -1,7 +1,7 @@
 // ============================================================
 //  A15 — LA DECISION DE LOGEMENT PRISE DEPUIS LE PLAN, ET SES DEUX BOUTS.
 //
-//  Wilfrid, 22.10 a 21 h 00 : « et quand c est fait le unterkunft manager
+//  Proprietaire, 22.10 a 21 h 00 : « et quand c est fait le unterkunft manager
 //  voit qu il doit chercher le logement,, et la personne concerner voit sur
 //  ces info q un unterkunft a ete freigegeben ».
 //
@@ -103,7 +103,7 @@ export function gewaehlteUnterkunft(e) {
 
 /** LA RECHERCHE EST-ELLE ENCORE A FAIRE ?
  *
- *  « qui ne disparait que quand le logement est reserve » (Wilfrid, 21 h 00).
+ *  « qui ne disparait que quand le logement est reserve » (Proprietaire, 21 h 00).
  *  Donc : `gebucht === true`, ou le pas a atteint `gebucht` — et RIEN
  *  D'AUTRE. `gebucht === null` veut dire « non dit », pas « refuse »
  *  (repository.js le dit en propres termes) : la tache RESTE. `false` aussi.
@@ -118,7 +118,7 @@ export function sucheOffen(eintrag) {
   return true;
 }
 
-/** LA TACHE NOMMEE : qui, quelles nuits, quel chantier. Wilfrid demande
+/** LA TACHE NOMMEE : qui, quelles nuits, quel chantier. Proprietaire demande
  *  qu'elle soit NOMMEE — un compte par chantier (« 2 ohne Unterkunft »,
  *  `bedarfGlocken`) ne dit ni qui ni quelles nuits, et le manager devrait
  *  aller le chercher ailleurs. */

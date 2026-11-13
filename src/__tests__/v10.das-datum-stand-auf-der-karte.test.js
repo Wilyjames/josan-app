@@ -1,7 +1,7 @@
 // ============================================================
 //  V10 · LA DATE ÉTAIT SUR LA CARTE, ET ON LA CHERCHAIT MAL.
 //
-//  12.09.2026, ordre de Wilfrid : « corrige les rouges ».
+//  12.09.2026, ordre de Proprietaire : « corrige les rouges ».
 //
 //  CE QUE LA MESURE A TROUVÉ. Au rejeu du 27.09, le Beleg nr 14 de M13 rendait
 //  BLOCKED « le Beleg n'est peut-être pas encore déposé ». Il l'était : son

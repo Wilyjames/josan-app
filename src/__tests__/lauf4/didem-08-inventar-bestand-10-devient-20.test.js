@@ -15,7 +15,7 @@
 //  d'acheter ou de ne pas acheter. Vingt plaques annoncées pour dix posées,
 //  ce sont dix plaques qu'on ne commandera pas — et un chantier qui s'arrête.
 //
-//  CE BANC ÉTAIT ROUGE ; LA CORRECTION EST POSÉE. Wilfrid a tranché la FORME
+//  CE BANC ÉTAIT ROUGE ; LA CORRECTION EST POSÉE. Proprietaire a tranché la FORME
 //  (a) le 14.10.2026 : « un `clientRequestId` par envoi, le second ignoré ».
 //  La porte prend la clef de l'envoi (`src/modules/material/repository.js:611`) et rend
 //  l'écriture déjà faite quand la clef a déjà été vue — sans erreur rendue à

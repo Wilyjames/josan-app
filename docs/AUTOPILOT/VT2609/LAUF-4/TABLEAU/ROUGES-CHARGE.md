@@ -1,9 +1,9 @@
 # ROUGES-CHARGE — lot neuf, 06.11.2026
 
-Ordre de Wilfrid (06.11, 18:55) : les rouges tolérés DOIVENT être corrigés (lots/rouges-toleres.md,
+Ordre de Proprietaire (06.11, 18:55) : les rouges tolérés DOIVENT être corrigés (lots/rouges-toleres.md,
 UEBERGABE §13.7). Mandat de ce lot : points 3, 4 et 6. Branche `coord/rouges-charge`, partie de
 `0da52d588` (= k3/deploy-t21 = prod). Session `session_016ocQJZtPYz2VMJFVN2ceEe`.
-Coordinateur : `session_016ocQJaH35WqXWHrxctauHm`. Clause 548 levée par Wilfrid (relayé par le
+Coordinateur : `session_016ocQJaH35WqXWHrxctauHm`. Clause 548 levée par Proprietaire (relayé par le
 coordinateur, 06.11 ~19:57).
 
 Aucune borne n'a bougé : ni ratio, ni testTimeout, ni délai de banc.

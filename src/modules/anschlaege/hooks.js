@@ -172,7 +172,7 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
         await refetch();
         return r;
       },
-      // 02.09.2026 — décision de Wilfrid, les 245 : le retrait d'un Aushang
+      // 02.09.2026 — décision de Proprietaire, les 245 : le retrait d'un Aushang
       // écrit au Verlauf. Un journal qui dit « System » ne répond pas à la
       // question pour laquelle il existe ; on lui passe donc la personne qui
       // a cliqué, comme `erstellen` le fait déjà pour l'auteur.
@@ -202,7 +202,7 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
         // vise un RÔLE (dispo:<drole>) que d'autres porteurs n'ont peut-être
         // pas signé ; elle reste.
         if (!(L && L.istDispo)) {
-          await glockenZurueckziehen(anschlagGlockenIds(id, ["ma:" + id2], ["anschlag", "anschlag_erinnerung"]));
+          await glockenZurueckziehen(anschlagGlockenIds(id, ["ma:" + id2], GLOCKEN_ARTEN));   // AUDIT2-1113 A2-gestes-12 : « Anschlag geändert » tombe aussi à la re-signature
         }
         await refetch();
       },

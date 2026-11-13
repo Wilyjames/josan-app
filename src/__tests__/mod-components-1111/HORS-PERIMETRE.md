@@ -41,7 +41,7 @@ chaque ligne dit fichier:ligne, obtenu → attendu, correction proposée.
    la table de mots vit maintenant à deux endroits (App.jsx:14452 `LN_STATI`, SakraMappe.jsx).
    Correction propre : une table exportée par `src/lib` et lue par les deux.
 
-## Dans le périmètre — décisions TRANCHÉES (délégation de Wilfrid du 10.11, relayée par le coordinateur)
+## Dans le périmètre — décisions TRANCHÉES (délégation de Proprietaire du 10.11, relayée par le coordinateur)
 
 Règle suivie : le choix le plus prudent (change le moins ce que chaque profil voit et peut
 faire, ne perd rien, se défait facilement).

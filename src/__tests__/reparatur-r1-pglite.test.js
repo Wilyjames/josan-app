@@ -127,7 +127,7 @@ describe("R1 · avis du KV réinjectés dans la table", { timeout: 600000 }, () 
     expect(ohne.code).toBe(2);
     expect(ohne.text).toMatch(/--akteur=<uuid> est obligatoire/);
     expect(journal).toEqual([]);
-    expect((await jouer([...ARGS, "--anwenden", "--akteur=wilfrid"], { sqlTuer: sql, freigabe: true })).text).toMatch(/n'est pas un uuid/);
+    expect((await jouer([...ARGS, "--anwenden", "--akteur=proprietaire"], { sqlTuer: sql, freigabe: true })).text).toMatch(/n'est pas un uuid/);
     const TEST = "00000000-0000-4000-8000-00000000d1e1", AUS = "00000000-0000-4000-8000-00000000d1e2";
     const r = await mitAenderung(async () => {
       await roh("insert into auth.users (id, email) values ($1, 'p-rolle-master@josan-test.invalid'), ($2, 'aus@r1.test')", [TEST, AUS]);

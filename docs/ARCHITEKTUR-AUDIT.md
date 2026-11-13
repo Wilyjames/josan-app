@@ -134,7 +134,7 @@ Les 23 modules listés au point 2 — inventaire fonctionnel au § « Fonctionna
 ## Risques
 1. **Backend KV sans RLS par requête** : la sécurité fine repose sur l'app ;
    les RLS Supabase sont prêtes mais dormantes (réactivation = staging + clés,
-   territoire de Wilfrid).
+   territoire de Proprietaire).
 2. **App.jsx ~5 500 lignes** : chaque édition y est délicate ; la migration vers
    les modules est engagée mais inachevée.
 3. **Quota localStorage** (miroir offline ~5 Mo) : les gros mondes tronquent le

@@ -152,7 +152,7 @@ const NOM_ORG = `BE-GF Organisation ${LAUF}`;
  *  Organisation avant de la retirer. Si elle echoue entre les deux, l objet
  *  reste a « akzeptiert » : ce n est pas un objet de la campagne (il porte le
  *  tampon du lauf et ce lot l a fabrique lui-meme), donc rien n est abime chez
- *  Wilfrid — mais le PROCHAIN passage du meme geste ne retrouvera plus le bloc
+ *  Proprietaire — mais le PROCHAIN passage du meme geste ne retrouvera plus le bloc
  *  « Organisation vorschlagen », et le rouge d aujourd hui deviendrait un
  *  BLOCKED de demain. Le motif porte donc toujours la porte de retour, en
  *  entier : elle est EN DEUX TEMPS (un lien qui ouvre un champ, un motif
@@ -161,7 +161,7 @@ const NOM_ORG = `BE-GF Organisation ${LAUF}`;
  *  17.09. */
 const REST_ORG = ` · CE QUI RESTE POSE : l Organisation de la tache « ${NOM_ORG} » est ACCEPTEE et n a pas ete retiree.`
   + " AU PUPITRE, la porte de retour existe et se prend en DEUX TEMPS : Koordination › Überwachung, carte de cette tache, bouton « ↺ Organisation » (il ouvre un champ « Begründung »), saisir un motif — le bouton « ↺ Zurücknehmen » reste ferme sans lui —, puis confirmer la question « Ja, Übernahme zurücknehmen »."
-  + " Objet du lot, jamais de la campagne : aucune donnee de Wilfrid n est touchee.";
+  + " Objet du lot, jamais de la campagne : aucune donnee de Proprietaire n est touchee.";
 const NOM_PRUEF = `BE-GF Pruefung ${LAUF}`;
 // Le jour du lauf BE : l horloge de la page y est posee par le lanceur.
 const TAG_ISO = "2026-10-07";

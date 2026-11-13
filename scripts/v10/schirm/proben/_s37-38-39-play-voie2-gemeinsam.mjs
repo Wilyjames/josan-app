@@ -1,7 +1,7 @@
 // ============================================================
 //  05.09.2026 — voie2 · S37, S38, S39 (AUTEUR 2, S21-S40) — JOUE
 //  REELLEMENT, pas une reconnaissance. Troupe P-A2-* deja seme par les
-//  nuits precedentes (Adem Kılıç, Ionuț Barbu, Daniel Frei, Yusuf
+//  nuits precedentes (Adem Kılıç, Ionuț Barbu, Dorian Frei, Yusuf
 //  Demir, Grzegorz Wójcik confirmes presents dans Stammdaten). Un seul
 //  login (coffre DPAPI), role switch par "Profil wechseln".
 // ============================================================
@@ -242,7 +242,7 @@ const probeS39 = {
       }
     }
 
-    // ---- (3) Administrator : Personalakte de Daniel Frei — documents.
+    // ---- (3) Administrator : Personalakte de Dorian Frei — documents.
     const rAdmin = await profilWechseln(page, o, "Administrator");
     const navD = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
     o.ok(navD.ok, `S39 : Dokumente & Scheine atteint sous Administrator${navD.ok ? "" : ` — ${navD.grund}`}`);
@@ -308,13 +308,13 @@ const probeS39 = {
       const idxNP = corps.search(/nicht planbar/i);
       o.mesure("s39_cockpit_nicht_planbar_zone", idxNP >= 0 ? corps.slice(idxNP, idxNP + 400) : "tuile « nicht planbar » absente du GF-Cockpit");
       o.ok(idxNP >= 0, "S39 : la tuile « Mitarbeiter nicht planbar » est au GF-Cockpit");
-      o.mesure("s39_cockpit_frei_present", /Daniel Frei/i.test(corps));
+      o.mesure("s39_cockpit_frei_present", /Dorian Frei/i.test(corps));
     }
     const navW = await naviZu(page, o, "PLANUNG", "Wochenplan");
     if (navW.ok) {
       await o.attendre(2000);
       const corps = await corpsLire(page);
-      o.mesure("s39_wochenplan_frei_present", /Daniel Frei|Frei/i.test(corps));
+      o.mesure("s39_wochenplan_frei_present", /Dorian Frei|Frei/i.test(corps));
     }
   },
 };

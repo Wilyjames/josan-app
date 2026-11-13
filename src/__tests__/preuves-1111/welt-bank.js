@@ -27,7 +27,7 @@ const MIME = { ".js": "text/javascript", ".mjs": "text/javascript", ".css": "tex
 /** Monte le monde, le build, le serveur et Chromium. Rend { db, neueSeite, login, schliessen, netz }. */
 export async function bankStarten() {
   const DIST = fs.mkdtempSync(path.join(os.tmpdir(), "parcours-024-dist-"));
-  execSync(`npx vite build --outDir ${JSON.stringify(DIST)} --emptyOutDir`, { cwd: WURZEL, stdio: ["ignore", "ignore", "inherit"],
+  execSync(`${JSON.stringify(process.execPath)} node_modules/vite/bin/vite.js build --outDir ${JSON.stringify(DIST)} --emptyOutDir`, { cwd: WURZEL, stdio: ["ignore", "ignore", "inherit"],
     // Le build hors de l'environnement de vitest (VITEST*, NODE_ENV=test changeraient le découpage des chunks).
     env: { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^VITEST|^TEST$|^NODE_ENV$/.test(k))),
       NODE_ENV: "production", VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" } });

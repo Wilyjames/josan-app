@@ -44,7 +44,7 @@
 //
 //  CE QUE CE MODULE N'INVENTE PAS. Il ne met RIEN à l'écran de qui que ce
 //  soit. Un bandeau « hors ligne », une pastille, un message : ce serait une
-//  règle d'affaires, et les règles d'affaires appartiennent à Wilfrid. Le
+//  règle d'affaires, et les règles d'affaires appartiennent à Proprietaire. Le
 //  filet des 15 s n'est pas touché non plus, ni le débounce de 180 ms, ni la
 //  relance de Phoenix. Ce module fait UNE chose : il LIT le statut et le
 //  rend lisible — à la console pour le diagnostic, dans un registre pour les

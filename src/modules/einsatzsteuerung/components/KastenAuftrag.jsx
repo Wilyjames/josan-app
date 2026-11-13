@@ -1,7 +1,7 @@
 // ============================================================
 //  KastenAuftrag — LE KUNDE, LA VORLAGE ET LES NUMÉROS DU DONNEUR D'ORDRE.
 //
-//  01.10.2026 · Wortlaut 293 · Wilfrid : « Nummer der auftragsgeber , materiel
+//  01.10.2026 · Wortlaut 293 · Proprietaire : « Nummer der auftragsgeber , materiel
 //  der baustelle , teamdes tages doivent etre prise dan le baustellekaste ( la
 //  ou on einplannen...pas etre ecrit une deuxieme fois dans schichtsdetail) »,
 //  puis, le même jour : « c est la bas [au Schicht-Detail] que tu devais mettre
@@ -22,7 +22,7 @@
 //  CE QU IL N EST PAS. Il n'écrit rien : il rend le Nachweis NEUF par
 //  `onNachweisAendern`, et c'est l'hôte qui passe la porte (`setNachweis`).
 // ============================================================
-import { useState } from "react";
+import { useState } from "react"; import { lnVorbereitetNurAufWunsch } from "../../../lib/lnPapier.js";   // HOTFIX LN-PAPIER 12.11 : la case « LN vorbereitet » n'existe que sous AN
 import { tt } from "../../../i18n.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import {
@@ -32,7 +32,7 @@ import {
 import { KOPF_LABEL, vorlageDesKastens } from "../kastenAuftrag.js";
 import { lnwTypAusName } from "../../../lib/kunden.js";
 
-/** 01.10.2026 · Wilfrid : « on doit pouvoir mettre nous meme le kunde...(
+/** 01.10.2026 · Proprietaire : « on doit pouvoir mettre nous meme le kunde...(
  *  Infrago , Fwd , Fsg ou sonstiges et nous meme on entre...) ». Les trois
  *  Kunden qui ont leur gabarit, et le nom écrit quand aucune fiche des
  *  Stammdaten ne porte déjà ce gabarit. */
@@ -71,7 +71,7 @@ export default function KastenAuftrag({
   // Les Kunden et les A-Nummern du plan, tels que le Kasten les écrit.
   planKunden = [], planAnrs = [],
   kundeAkte = null, nurLesen = false, onNachweisAendern,
-  // 01.10.2026 · Wilfrid : « il doit avoir l espace pour le Anummer ». Quand
+  // 01.10.2026 · Proprietaire : « il doit avoir l espace pour le Anummer ». Quand
   // l'hôte passe cette porte, l'A-Nummer se SAISIT ici, et elle s'écrit dans
   // le jour du plan (`day.anr`) : une seule valeur, celle que le Kasten, la
   // Checkliste et le Nachweis lisent déjà, jamais une copie qui divergerait.
@@ -214,7 +214,7 @@ export default function KastenAuftrag({
                 ankerName={"kasten-auftrag.kopf." + f} value={(n.kopf || {})[f] || ""}
                 onCommit={(wert) => aendern(() => kopfSetzen(n, f, wert))} />}
           </Feld>
-        ))}
+        ))}{/* HOTFIX LN-PAPIER 12.11 (propriétaire) : le LN « vorbereitet » de l'app se COMMANDE ici, dès le départ ; sans la case, le papier fait foi (lu sous AN de ln:vorbereitet_nur_auf_wunsch, dokument/planFolger.js) */}{lnVorbereitetNurAufWunsch() && <Feld anker="kasten-auftrag.ln-vorbereitet" label={tt("LN vorbereitet (App)")}>{lesen ? <span className={n.vorbereitet === true ? "kauf-plan" : "kauf-leer"}>{n.vorbereitet === true ? tt("Ja") : tt("Nein — Papier")}</span> : <label className="kauf-mini"><input type="checkbox" data-anker="kasten-auftrag.ln-vorbereitet.wahl" checked={n.vorbereitet === true} onChange={(ev) => { const an = !!ev.target.checked; aendern(() => { const neu = { ...(n || {}) }; if (an) neu.vorbereitet = true; else delete neu.vorbereitet; return neu; }); }} /> {tt("Die App bereitet den Leistungsnachweis vor (sonst gilt der Papier-LN)")}</label>}</Feld>}
       </div>
       {fehler && <div className="bei-fehler" role="alert" data-anker="kasten-auftrag.fehler">{fehler}</div>}
     </div>

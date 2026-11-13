@@ -2,7 +2,7 @@
 //  14.08 · DÉFAUT n°142 — LE TRANSFERT SE FAISAIT SANS QUE PERSONNE
 //  NE CONFIRME, ET SANS QUE PERSONNE NE SOIT PRÉVENU.
 //
-//  Relevé par Wilfrid en lisant le TEST 42 : « comment est-ce que l'Umbuchung
+//  Relevé par Proprietaire en lisant le TEST 42 : « comment est-ce que l'Umbuchung
 //  se fait sans faire intervenir les Mitarbeiter — personne n'a rien confirmé,
 //  ce n'est pas normal. »
 //

@@ -125,7 +125,7 @@ export function nachweisVorlageDaten(n) {
   // ---------- 2. Le damier ----------
   const damier = [
     ...FUNKTIONS_KATALOG.map((f) => ({ label: f.code, wert: R2(n.zaehler.funktionen[f.code]) })),
-    // 03.09.2026 — WILFRID TRANCHE (Q10) : LE GABARIT IMPRIMÉ PORTE AUSSI
+    // 03.09.2026 — PROPRIETAIRE TRANCHE (Q10) : LE GABARIT IMPRIMÉ PORTE AUSSI
     // LA CASE « (offen) ».
     //  Mesure du 02.09, une Schicht 06:45–15:20, 485 min nettes, SANS code de
     //  fonction : le tableau journalier imprimait « Gesamt 8,08 » et le damier,
@@ -137,10 +137,10 @@ export function nachweisVorlageDaten(n) {
     //  docs/VORLAGE-NACHWEIS.md §2 (« le damier est la somme des lignes »)
     //  redevient LISIBLE sur le document lui-même, pas seulement dans le code.
     //  Elle ne s'ouvre QUE si elle porte des heures : aucune fonction inventée,
-    //  aucun UP inventé, et le gabarit de Wilfrid reste intact dans le cas
+    //  aucun UP inventé, et le gabarit de Proprietaire reste intact dans le cas
     //  normal (13 codes · Krank/Urlaub/Feiertag/UP · Büro · bloc AZK).
     //  Ni couleur ni Zusatz : le template officiel n'en donne aucune à cette
-    //  case, et lui en peindre une serait décider à la place de Wilfrid.
+    //  case, et lui en peindre une serait décider à la place de Proprietaire.
     ...(R2(n.zaehler.ohneFunktion) > 0
       ? [{ label: "(offen)", wert: R2(n.zaehler.ohneFunktion) }] : []),
     { label: "Krank", wert: R2(n.zaehler.kategorien.krank), farbe: VORLAGE_FARBEN.krank },
@@ -188,7 +188,7 @@ export function nachweisVorlageDaten(n) {
   const azkAus = n.azk.auszahlung || null; lz.push({ label: "AZK Auf", total: R2(n.azk.aufbau), menge: azkSatz, summe: null, bewertung: azkSatz != null ? n.azk.aufbauEuro : null, farbe: VORLAGE_FARBEN.azk });   // 31.10.2026 · B-13 (K1E-17) : ab dem Stichtag und nur wenn der Lohn-Manager den Abbau bezahlen lässt, trägt „AZK Ab“ die BEZAHLTEN Stunden × Grundlohn als Summe (in Gesamt), sonst bleibt es Bewertung ; „AZK Auf“ bleibt immer Bewertung (die Stunden sind im Einsatzlohn)
   lz.push({ label: "AZK Ab", total: R2(n.azk.abbau), menge: azkSatz, summe: azkAus && azkAus.abbauStunden ? azkAus.abbauEuro : null, bewertung: azkSatz != null && !(azkAus && azkAus.abbauStunden && !azkAus.abbauUnbezahlt) ? n.azk.abbauEuro : null, farbe: VORLAGE_FARBEN.azk });
   // ============================================================
-  //  06.09.2026 — DÉCISION 39 DE WILFRID : UN MOIS À CHEVAL SUR DEUX VERSIONS
+  //  06.09.2026 — DÉCISION 39 DE PROPRIETAIRE : UN MOIS À CHEVAL SUR DEUX VERSIONS
   //  D'UNE RÈGLE DE ZUSCHLAG IMPRIME LES DEUX.
   //  « Les deux lignes s'impriment (125 % · heures · € et 200 % · heures · €),
   //    une ligne de Lohnart par majoration au DATEV. Le papier dit ce que la
@@ -262,5 +262,5 @@ export function nachweisVorlageDaten(n) {
     neu: n.azk.neu, unterdeckung: !!n.azk.unterdeckung };
 
   return { kopf, damier, tabelle: { spalten, zeilen, gesamt }, lohnkosten, azk,
-    kontrollen: n.kontrollen, istzeitFehlt: tageOhneIstzeit(n) }; // T5 #13 : les journees payees sur le PLAN faute d'Istzeit — le feuillet remis le dit, comme l'ecran (doctrine Wilfrid 23.10 : « avec l'avertissement "Istzeit manquante" sur le Stundenzettel »)
+    kontrollen: n.kontrollen, istzeitFehlt: tageOhneIstzeit(n) }; // T5 #13 : les journees payees sur le PLAN faute d'Istzeit — le feuillet remis le dit, comme l'ecran (doctrine Proprietaire 23.10 : « avec l'avertissement "Istzeit manquante" sur le Stundenzettel »)
 }

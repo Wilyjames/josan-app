@@ -194,4 +194,4 @@ qui est la tête réellement jouée. (Ce paragraphe a lui-même été corrigé :
 annonçait « une seule ligne », ce qui était faux dès que la correction de
 suite-complete.txt est entrée dans le même commit.)
 
-PRODUCTION : au guichet, sur l'ordre de Wilfrid seul.
+PRODUCTION : au guichet, sur l'ordre de Proprietaire seul.

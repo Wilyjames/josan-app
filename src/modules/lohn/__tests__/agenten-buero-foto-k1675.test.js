@@ -14,7 +14,7 @@
 //  `betragZeigen` → photo → tiret, recopiée à l'identique de BueroTab.jsx et
 //  vérifiée contre son texte) sous le profil de l'Einsatzleitung, dont
 //  `state:lohnsaetze` ne rend RIEN (Q15, migration 20260903091000). Ce que
-//  l'œil de Wilfrid verrait, cette cascade le rend.
+//  l'œil de Proprietaire verrait, cette cascade le rend.
 //
 //  Le banc n'a pas de DOM (ni jsdom ni @testing-library dans ce dépôt) : la
 //  cascade de l'écran est donc rejouée en clair ci-dessous, et chacune de ses

@@ -21,7 +21,7 @@
 //  MISE A JOUR 03.09.2026 (tick d'adaptation « oeil-54 ») — l'instrument
 //  avait vieilli sous l'app. Quatre faits mesures cette nuit :
 //
-//  · Q25, tranchee par Wilfrid le 02.09 (App.jsx l.3184-3199) :
+//  · Q25, tranchee par Proprietaire le 02.09 (App.jsx l.3184-3199) :
 //    « + Mitarbeiter » ne pre-choisit PLUS de fonction (« 100 SI » etait
 //    FUNKTIONEN[0] ; le scan du plan reel, K-0079, a montre QUATORZE
 //    lignes « (offen) » qui la portaient par pur heritage de l'ordre de

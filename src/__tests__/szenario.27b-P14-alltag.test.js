@@ -439,7 +439,7 @@ describe("D · les papiers — documents, verrous, DSGVO", () => {
 describe("E · véhicules en mouvement", () => {
   it("E1 · le matin : GG-JS 1 passe à Anna — période ouverte, auteur connu", async () => {
     const fz = await fuhrparkRepository.speichern({ kennzeichen: "GG-JS 1", typ: "auto", verbrauch: "7.5", tuevBis: "2027-06-01" });
-    // P1-033 (décision Wilfrid 07.08) : la Zuordnung exige un permis
+    // P1-033 (décision Proprietaire 07.08) : la Zuordnung exige un permis
     // valable — les fixtures le posent, comme la vraie Verwaltung le ferait.
     await fuhrparkRepository.fuehrerscheinSetzen(ANNA.id, { nummer: "B-" + String(ANNA.id), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnungPeriodeSpeichern({
@@ -671,7 +671,7 @@ describe("G · absences & remplacements — la journée qui change", () => {
   });
   // DÉCISION DU 11.08 — LE COLLÈGUE ACCEPTE D'ABORD.
   //
-  // Wilfrid : « il doit accepter d'abord ». Jusqu'à ce jour, l'Einsatzleitung
+  // Proprietaire : « il doit accepter d'abord ». Jusqu'à ce jour, l'Einsatzleitung
   // accordait un Tausch sans que Bernd — celui qui allait prendre la Schicht —
   // ait été consulté ni même prévenu. Le scénario jouait donc un circuit
   // incomplet : « demandé, ciblé, tranché », sans l'étape où l'on demande à
@@ -699,7 +699,7 @@ describe("G · absences & remplacements — la journée qui change", () => {
       id: t.id, status: "genehmigt", notiz: "Bernd übernimmt", bearbeitetVon: "Einsatzleitung" });
     expect(e.status).toBe("genehmigt");
   });
-  it("G8 · l'heure changée pendant l'absence → au retour d'Anna, sa coche TIENT (ordre de Wilfrid du 22.10, 15 h 12)", async () => {
+  it("G8 · l'heure changée pendant l'absence → au retour d'Anna, sa coche TIENT (ordre de Proprietaire du 22.10, 15 h 12)", async () => {
     // Avant le 22.10, Anna devait re-confirmer. L'ordre (famille clause 553,
     // volet 5 Istzeiten) : l'Uhrzeit ne périme plus une Bestätigung — elle
     // voit le nouvel horaire, rien à re-signer.

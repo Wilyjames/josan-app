@@ -170,7 +170,7 @@ describe("LN garder ② · LE TROU, MESURÉ À L'ENDROIT DE LA PROMESSE", () => 
 //  ROUGE D'ABORD — ce que « LN garder » demande, et qui n'existe pas encore.
 //
 //  Le remède ne touche NI le calcul NI la porte 514 : le document garde ses
-//  Planzeiten, comme Wilfrid l'a voulu. Il ajoute UNE phrase, à l'endroit où
+//  Planzeiten, comme Proprietaire l'a voulu. Il ajoute UNE phrase, à l'endroit où
 //  la maison a déjà promis quelque chose : la Vorbereitung déposée porte des
 //  heures de plan, et le relevé promis EST ARRIVÉ DEPUIS — on peut la mettre
 //  au dernier état.

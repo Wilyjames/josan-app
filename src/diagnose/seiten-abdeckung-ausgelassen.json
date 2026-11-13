@@ -1,6 +1,6 @@
 {
  "klausel": "497",
- "wortlaut": "« ok laisse ce qui ne peut pas se faire » (Wilfrid, CEO, 08.10.2026, après « fait tt selon ton vorschlag ca doit atteindre 100% »)",
+ "wortlaut": "« ok laisse ce qui ne peut pas se faire » (Proprietaire, CEO, 08.10.2026, après « fait tt selon ton vorschlag ca doit atteindre 100% »)",
  "regel": "Une fonction laissée n'est ni PASS ni FAIL : elle sort du compte du jouable, avec la clause 497 et son motif. Le banc refuse une ligne laissée sans motif, sans clause, ou devenue PASS.",
  "ausgelassen": [
   { "anker": "master-einladen", "klausel": "497", "motif": "L'invitation envoie un vrai courriel (inviteUserByEmail) : aucune adresse de test ne le reçoit sans écrire à une personne réelle." },

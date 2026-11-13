@@ -1,6 +1,6 @@
 ---
 name: doctrine-b-ecriture-echouee
-description: Décision Wilfrid 10.09 (K-0336) : après une écriture échouée, l'écran garde la saisie, la barre hors-ligne le dit, la file réessaie ; le serveur converge vers l'utilisateur, jamais l'inverse
+description: Décision Proprietaire 10.09 (K-0336) : après une écriture échouée, l'écran garde la saisie, la barre hors-ligne le dit, la file réessaie ; le serveur converge vers l'utilisateur, jamais l'inverse
 metadata:
   type: feedback
 ---
@@ -8,7 +8,7 @@ metadata:
 Le 10.09.2026, sur K-0336 (écriture de cellule échouée, réseau coupé), deux
 doctrines se contredisaient : A, l'écran revient en 130 s à la valeur du
 serveur ; B, l'écran garde la saisie et la file réessaie (OfflineLeiste,
-10 s). Wilfrid a tranché : **« vas-y pour B »**.
+10 s). Proprietaire a tranché : **« vas-y pour B »**.
 
 **Why:** A jette le travail d'un homme sur un chantier sans réseau. B ne perd
 rien, à condition que l'attente soit VISIBLE (« N Änderungen warten … werden

@@ -1,6 +1,6 @@
 # KONZEPT Josan-Assistent et SMART, version 2 : visible partout, complet pour chaque profil, tout relié
 
-Version 2 du 07.10.2026, clauses 380 et 381. Elle remplace la version 1 du même jour (`KONZEPT-JOSAN-ASSISTENT-V5-SMART-2026-10-07.md`), qui reste pour le chemin de la décision. Proposition de conception et d'architecture : rien n'est construit, et ce document ne construit rien. Les onze questions du §14 ont été tranchées par Wilfrid le 07.10.2026 ; les réponses sont au §15. Le concept est accepté dans ces termes et attend l'ordre de construire.
+Version 2 du 07.10.2026, clauses 380 et 381. Elle remplace la version 1 du même jour (`KONZEPT-JOSAN-ASSISTENT-V5-SMART-2026-10-07.md`), qui reste pour le chemin de la décision. Proposition de conception et d'architecture : rien n'est construit, et ce document ne construit rien. Les onze questions du §14 ont été tranchées par Proprietaire le 07.10.2026 ; les réponses sont au §15. Le concept est accepté dans ces termes et attend l'ordre de construire.
 
 ## 0 Le Wortlaut qui fait foi
 
@@ -437,7 +437,7 @@ Inchangé depuis la version 1. Le concept tient sans modèle (grammaire détermi
 
 ## 11 Ce qui ne bouge pas
 
-Le droit du profil se juge avant toute lecture et avant tout geste. Trois états partout, jamais un zéro inventé. Une porte par geste, avec sa garde et sa trace. Un oui avant tout ce qui écrit. Réversible là où la porte le permet. Aucune décision automatique sur une personne. Aucune règle de droit ou d'argent déduite d'une statistique. Les menus sont sacrés : rien n'est retiré, la couche s'ajoute. Personne n'atterrit ailleurs qu'hier sans la décision de Wilfrid. La version 1 des sept dimensions reste le socle.
+Le droit du profil se juge avant toute lecture et avant tout geste. Trois états partout, jamais un zéro inventé. Une porte par geste, avec sa garde et sa trace. Un oui avant tout ce qui écrit. Réversible là où la porte le permet. Aucune décision automatique sur une personne. Aucune règle de droit ou d'argent déduite d'une statistique. Les menus sont sacrés : rien n'est retiré, la couche s'ajoute. Personne n'atterrit ailleurs qu'hier sans la décision de Proprietaire. La version 1 des sept dimensions reste le socle.
 
 ## 12 Ce qui se mesure : « on ressent le SMART » devient un chiffre
 
@@ -466,7 +466,7 @@ L. **Les ordres permanents et la frontière des données**, selon les décisions
 
 Chaque lot : bancs à deux étages, Gate Sweep, chaîne, staging, captures, puis les deux mondes. A et B d'abord, parce qu'ils répondent à « on ne ressent pas le smart » ; C et D ensuite, parce qu'ils répondent à « savoir tout ce qu'on peut lui demander » et « il le fait » ; E et F parce qu'ils répondent à « rend tout interconnecté ».
 
-## 14 Les onze questions à Wilfrid
+## 14 Les onze questions à Proprietaire
 
 1. La Lage devient-elle l'écran d'arrivée de chaque profil, ou une section en tête de l'écran d'arrivée actuel (règle du n°156) ?
 2. Un groupe « SMART » dans le menu, portant la Lage, le Josan-Assistent, les Entscheidungen et l'Audit-Probe ? Ou la couche sans entrée de menu, seulement le bouton et la bande ?
@@ -480,7 +480,7 @@ Chaque lot : bancs à deux étages, Gate Sweep, chaîne, staging, captures, puis
 10. « Mach das rückgängig » sur une chaîne dont une étape a prévenu des personnes : défaire le plan et envoyer un second message, ou refuser le retour en arrière ?
 11. Un assistant pour chaque profil (clause 383) : un seul Josan avec seize postes (même cerveau, même mémoire de la maison, une face par profil : nom du poste, Lage, catalogue, Kompass, mains ; c'est ce qui rend le relais entre profils possible), ou seize assistants distincts avec chacun son nom, sa personnalité et sa mémoire propre (identité plus forte, mais plus de relais et seize fois le code à tenir) ? Le concept recommande le premier, et propose en plus un nom de métier affiché en grand et un emblème décliné par poste, sans casser le cerveau commun.
 
-## 15 Les onze réponses de Wilfrid (07.10.2026, choix dans la boîte de question, mot pour mot)
+## 15 Les onze réponses de Proprietaire (07.10.2026, choix dans la boîte de question, mot pour mot)
 
 | Question | Réponse | Ce que ça change dans le concept |
 |---|---|---|
@@ -491,7 +491,7 @@ Chaque lot : bancs à deux étages, Gate Sweep, chaîne, staging, captures, puis
 | 5 Bande | « Tous les écrans dès le lot A » | Les 62 écrans du bureau et les 7 onglets du Mitarbeiter portent la bande au premier lot. |
 | 6 Sans oui | « Aucun de ceux qui écrivent » | Seuls les rappels à soi-même et les veilles s'exécutent sans oui. |
 | 7 Mot | « Josan denkt mit » | Le mot de la bande. |
-| 8 Sept mots | « Traduits dans chaque langue » (corrigé par Wilfrid après un premier choix : « non le 8..ca doit etre traduit dans toutes les langues ») | Zwilling, Vorschau, Kompass, Kette, Radar, Erfahrung, Assistent reçoivent chacun six mots, un par langue, dans i18n ; le banc des six langues les tient. |
+| 8 Sept mots | « Traduits dans chaque langue » (corrigé par Proprietaire après un premier choix : « non le 8..ca doit etre traduit dans toutes les langues ») | Zwilling, Vorschau, Kompass, Kette, Radar, Erfahrung, Assistent reçoivent chacun six mots, un par langue, dans i18n ; le banc des six langues les tient. |
 | 9 Wörterbuch | « L'Administrator seul » | Les corrections sont proposées par tous, acceptées par l'Administrator, avec provenance et date. |
 | 10 Rückgängig | « Défaire le plan, envoyer un second message » | Les gestes inverses s'exécutent ; les personnes prévenues reçoivent un message qui dit le retour en arrière, après un oui. |
 | 11 Un ou seize | « Un seul Josan, seize postes » | Même cerveau, même mémoire de la maison, une face par profil. Le relais entre profils est confirmé. |

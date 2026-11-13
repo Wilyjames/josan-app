@@ -109,7 +109,7 @@ describe("T2-a · écran Team MA", () => {
     const liste = renderToStaticMarkup(<MaChatSchichten data={DATA} name="Testa Muster" me={{ id: "ma-x" }} />);
     expect(liste).toContain('data-anker="ma-einreichen"');
     expect(liste).toContain("Einreichen");
-    // 07.11 étape 3 (recalage nommé, Wilfrid v29/v30, B 7z9i b) : la feuille a deux groupes au lieu des pages Häufig / Nach Abteilung.
+    // 07.11 étape 3 (recalage nommé, Proprietaire v29/v30, B 7z9i b) : la feuille a deux groupes au lieu des pages Häufig / Nach Abteilung.
     const blatt = renderToStaticMarkup(<MaEinreichen offenAnfang onWahl={() => {}} />);
     // MA-C2 (8 nov.) : la feuille est celle de la maquette (team.html#ma, conversion automatique) : Häufig + deux groupes.
     expect(blatt).toContain('data-anker="ma-einreichen.blatt"');

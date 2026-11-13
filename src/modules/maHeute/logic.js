@@ -5,7 +5,7 @@ import { weekIndexForDate, weekEinsaetze, sakraOf } from "../../lib/woche.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { gleicherName } from "../../lib/format.js";
 import { schichtFindetStatt, schichtStartIso, checkinRef } from "../antraege/logic.js";
-
+ export function abZeit(u) { const m = /^(?:ab\s+)?(\d{1,2})\s*[:hH.]\s*(\d{2})?$/i.exec(String(u == null ? "" : u).trim()); return m && +m[1] <= 24 && +(m[2] || 0) <= 59 ? `${m[1].padStart(2, "0")}:${m[2] || "00"}` : ""; }  /** AUDIT2-1113 A2-ma-04 — « ab 09:00 », « 09:00 », « 9 h » → « 09:00 » ; "" si l'Uhrzeit ne nomme pas un début seul. *  Même lecture que lib/woche.js `abZeit` (non exportée), bornée à 24:00. Pur. */
 /** Somme des non-lus : Disposition + Baustellen + Abteilungen. */
 export function teamUngelesenSumme({ dispo = 0, schichten = {}, abteilungen = [] } = {}) {
   const s = Object.values(schichten || {}).reduce((a, v) => a + (Number(v) || 0), 0);
@@ -55,10 +55,10 @@ function tagesSchichten(data, name, maId, jetzt) {
       const team = alle.filter((x) => x.block === e.block && x.tag === e.tag && !gleicherName(x.name, name) && schichtFindetStatt(x))
         .map((x) => ({ id: x.id, name: x.name, funktion: x.funktion || "" }));
       let sak; try { sak = sakraOf(week, e.block, e.tag, (data && data.stammdaten) || {}, alle); } catch { sak = null; }
-      return { id: e.id, weekTag: week.tag, block: e.block, tag: e.tag, baustelle: e.baustelle, von: e.von || "", bis: e.bis || "",
+      const von = e.von || abZeit(e.uhrzeit);   /* AUDIT2-1113 A2-ma-04 : « ab 09:00 » commence à 09:00 (comme lib/woche.js abZeit) */ return { id: e.id, weekTag: week.tag, block: e.block, tag: e.tag, baustelle: e.baustelle, von, bis: e.bis || "",
         uhrzeit: e.uhrzeit || "", tp: e.tp || "", funktion: e.funktion || "", team,
         sakra: sak && sak.name ? sak.name : "", binSakra: !!(sak && sak.name && gleicherName(sak.name, name)),
-        ref: checkinRef(week, e, maId), dd, startIso: schichtStartIso(dd, e.von) };
+        ref: checkinRef(week, e, maId), dd, startIso: von ? schichtStartIso(dd, von) : null };   // A2-ma-04 : sans heure, rien n'est mesuré (H1) — jamais 07:00 inventé
     })
     .sort((a, b) => String(a.von).localeCompare(String(b.von)));
 }
@@ -69,11 +69,11 @@ export function schichtPhase(s, jetzt = new Date()) {
   const hm = (t) => { const m = /^(\d{1,2})[:.](\d{2})/.exec(String(t || "")); return m ? +m[1] * 60 + +m[2] : null; };
   const v = hm(s.von), b = hm(s.bis);
   if (v == null) return { phase: "vor", prozent: 0 };
-  const jetztMin = jetzt.getHours() * 60 + jetzt.getMinutes() + (s.vortag ? 24 * 60 : 0);   // H1 : commencée hier
+
   let ende = b == null ? v + 8 * 60 : b; if (ende <= v) ende += 24 * 60;
-  if (jetztMin < v) return { phase: "vor", prozent: 0, minuten: v - jetztMin };
-  if (jetztMin >= ende) return { phase: "nach", prozent: 100 };
-  return { phase: "laeuft", prozent: Math.round(((jetztMin - v) / (ende - v)) * 100), minuten: ende - jetztMin };
+  /* AUDIT2-1113 (changement d'heure) : les minutes RÉELLES — l'heure murale « + 24 × 60 » faisait d'une nuit de 9 h une nuit de 8 h */ /* (« noch 4 Std. 30 Min. » au lieu de 5 h 30). Le jour de base reste celui de `jetzt` (hier si la Schicht a commencé hier, H1). */ const basis = new Date(jetzt); basis.setHours(0, 0, 0, 0); if (s.vortag) basis.setDate(basis.getDate() - 1); const um = (min) => { const d = new Date(basis); d.setMinutes(min); return d.getTime(); }; const t0 = um(v), t1 = um(ende), t = jetzt.getTime(); if (t < t0) return { phase: "vor", prozent: 0, minuten: Math.round((t0 - t) / 60000) };
+  if (t >= t1) return { phase: "nach", prozent: 100 };
+  return { phase: "laeuft", prozent: Math.round(((t - t0) / (t1 - t0)) * 100), minuten: Math.round((t1 - t) / 60000) };
 }
 
 const WT = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];

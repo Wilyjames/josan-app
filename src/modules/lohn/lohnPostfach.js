@@ -1,6 +1,6 @@
 // ============================================================
 //  WORTLAUT 525 — LE LOHN-POSTFACH. « il doit egalement avoir un lohnpostfach
-//  [...] bref chaque profil doit avoir un postfach » (Wilfrid, CEO, 09.10.2026).
+//  [...] bref chaque profil doit avoir un postfach » (Proprietaire, CEO, 09.10.2026).
 //  Concept : docs/KONZEPT-POSTFACH-PRO-PROFIL-2026-10-09.md §4 (Lohnbuchhaltung :
 //  Prüfassistent, Anträge qui touchent la paie, mois à clore, retenues
 //  Kraftstoff) ; QCM 8 a) : seules les absences Urlaub et Krank entrent (la paie

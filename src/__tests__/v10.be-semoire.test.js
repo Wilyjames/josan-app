@@ -43,7 +43,7 @@ import {
   letzterVerdikt, registerDa,
 } from "../../scripts/v10/kampagne/be-lauf.mjs";
 // 24.09.2026 — le contrat des semences Kraftstoff qui PORTENT un justificatif
-// (decision de Wilfrid, 14 h). Module sans effet a l import : des fonctions
+// (decision de Proprietaire, 14 h). Module sans effet a l import : des fonctions
 // pures, et deux fonctions qui ne s executent que DANS la page.
 import {
   KS_SAAT_KETTEN, KS_SAAT_ENTSCHEIDER, KS_SAAT_VERBRAUCHER, ksSaatMarke, ksKetteToken, ksBelegEtikett,
@@ -689,7 +689,7 @@ describe("⑨ le consommateur d aufgabe-gestern lit la cloche DEPLIEE et ne touc
 // ============================================================
 //  ⑩ 24.09.2026, 14 h — LA SEMENCE KRAFTSTOFF PORTE SON JUSTIFICATIF.
 //
-//  DECISION DE WILFRID (reco n°⑨ de la fenetre Gate Sweep). Les semences du
+//  DECISION DE PROPRIETAIRE (reco n°⑨ de la fenetre Gate Sweep). Les semences du
 //  semoir `SAAT["kraftstoff-saat"]` partaient NUES. Sans piece jointe, la garde
 //  du Leitstand `dateiGeprueft` vaut `[].every(...)`, c est-a-dire VRAI : elle
 //  est levee D OFFICE, « ✓ Annehmen » et « ✕ Ablehnen » sont ouverts sans que

@@ -1,6 +1,6 @@
 // ============================================================
 //  B — 26.10.2026 · AUDIT LOHN : « la somme des coûts par Baustelle = la
-//  somme des paies » (règle de Wilfrid, CONSIGNES-SIM5 §0 bis, 21 h 12).
+//  somme des paies » (règle de Proprietaire, CONSIGNES-SIM5 §0 bis, 21 h 12).
 //
 //  MESURÉ : `lohnkostenJeBaustelle` arrondissait par CHANTIER × Lohnart, la
 //  paie par HOMME × Lohnart × MOIS (n°230). Deux découpes, deux arrondis :

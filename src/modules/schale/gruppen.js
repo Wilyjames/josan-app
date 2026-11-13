@@ -1,4 +1,4 @@
-// ============================================================
+// ============================================================ CODE NON MONTÉ (FAUTE-A2-modules-05, 13.11.2026) : aucun écran n'importe ce fichier ; ses bancs le jouent seul et ses promesses ne sont PAS tenues à l'écran par lui. Où vit le vrai code : le vrai repli des groupes est `istGruppeZu` / `menueZuSchalten` de lib/menue.js, appelé par App.jsx (side-grp).
 //  P3 · LA COQUE — LES GROUPES DU MENU SE REPLIENT, ET S'EN SOUVIENNENT.
 //  29.09.2026 — clause 228 du Wortlaut, section 4A règle 2 du concept :
 //  « Les groupes se replient, l'état de repli est mémorisé par appareil
@@ -75,7 +75,7 @@ export function gruppenLesen() {
 export function gruppenSchreiben(karte) {
   try {
     const propre = {};
-    // 22.10.2026 · DÉCISION DE WILFRID, lecture (c) — PAR COMPTE, SUR
+    // 22.10.2026 · DÉCISION DE PROPRIETAIRE, lecture (c) — PAR COMPTE, SUR
     // L'APPAREIL. Ces deux accès lisaient et écrivaient `josan:anzeige` EN
     // DIRECT, sans le compte : au premier rendu qui suit une connexion, le
     // repli du compte PRÉCÉDENT pouvait être lu, et une écriture atterrir

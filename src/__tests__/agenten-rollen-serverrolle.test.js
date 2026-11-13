@@ -31,7 +31,7 @@
 //  09.08 ne les rattrapait plus : il avait déjà joué, et il ne touchait que
 //  les lignes d'alors.
 //
-//  LE SCÉNARIO, tel qu'il se jouait encore le 02.09. Wilfrid crée un accès
+//  LE SCÉNARIO, tel qu'il se jouait encore le 02.09. Proprietaire crée un accès
 //  pour la personne qui tient les logements : profiles.role='disposition',
 //  drole='unterkunft'. Le déclencheur appelle
 //  `rolle_aus_drole('disposition','unterkunft')` → aucune branche ne répond →
@@ -75,7 +75,7 @@
 //  `statistiker` — seed 20260718990000). Un rôle nommé sans permission est
 //  un compte qui EXISTE et ne peut encore rien : c'est strictement mieux
 //  qu'un compte que la base ne nomme pas, et ce n'est pas encore le but. La
-//  question est posée à Wilfrid, elle n'est pas tranchée ici. Ce banc mesure
+//  question est posée à Proprietaire, elle n'est pas tranchée ici. Ce banc mesure
 //  seulement qu'un profil que l'app propose doit exister pour la base —
 //  l'invariant que le commentaire de l'enum pose lui-même : « Doit rester
 //  aligné sur DROLE_ORDER / DISPO_ALLOW (src/lib/roles.js). »

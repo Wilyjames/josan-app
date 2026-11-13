@@ -1,4 +1,4 @@
-// rmh0 (Wilfrid, 09.11.2026) — « le MA voit 8 h ». Décision nommée : l'écran
+// rmh0 (Proprietaire, 09.11.2026) — « le MA voit 8 h ». Décision nommée : l'écran
 // Stunden pose la MÊME question que la paie (lohn/logic.js#mindestJeTag via
 // zeitbefund/maTagesBoden.js) ; la majoration d'un jour est portée une fois,
 // par la dernière ligne du jour ; le compteur du mois l'inclut et la nomme ;

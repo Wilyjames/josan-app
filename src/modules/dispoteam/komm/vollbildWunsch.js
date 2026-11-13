@@ -1,6 +1,6 @@
 // ============================================================
-//  HOTFIX 11.11 · BOUTON TEAM DE LA KOPFLEISTE → TEAM EN VOLLBILD (ordre de Wilfrid).
-//  HOTFIX 11.11 (14:55Z, Wilfrid : « voici comment doit s'ouvrir le Team Dispo DE FAÇON STANDARD : le menu caché ») :
+//  HOTFIX 11.11 · BOUTON TEAM DE LA KOPFLEISTE → TEAM EN VOLLBILD (ordre de Proprietaire).
+//  HOTFIX 11.11 (14:55Z, Proprietaire : « voici comment doit s'ouvrir le Team Dispo DE FAÇON STANDARD : le menu caché ») :
 //  Team s'ouvre TOUJOURS en Vollbild, quelle que soit l'entrée, et le choix « Zurück » ne survit pas à l'ouverture
 //  (plus de mémoire de session). Ce module ne garde que le signal « Vollbild ! » du bouton Kopf quand Team est DÉJÀ
 //  ouvert, menus visibles (au bureau). Minuscule, sans React : la Kopfleiste (bundle de départ) l'importe sans tirer Team.

@@ -2,7 +2,7 @@
 //  Wortlaut 257 (30.09.2026) — LE TYPE DU LEISTUNGSNACHWEIS SE DÉDUIT DU
 //  KUNDE, SINON ON CHOISIT PARMI LES TROIS.
 //
-//  Wilfrid : « pour le type des leistungsnachweis .. quand c est infrago c est
+//  Proprietaire : « pour le type des leistungsnachweis .. quand c est infrago c est
 //  infrago leistungsnachweis , quand c est fwd c est fwd leistungsnachweis....
 //  quand c est fsg c est fasg leistungsnachweis.. pour le reste on doit pouvoir
 //  choisir entre 3 pour l instant ».

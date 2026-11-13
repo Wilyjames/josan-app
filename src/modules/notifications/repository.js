@@ -671,7 +671,7 @@ const kv = {
   // le journal EN DIRECT, hors des deux helpers. « Première fois » se mesure
   // sur une valeur posée (`!neu[k]`) et non sur la présence de la clef — le
   // `g: null` du snooze est donc bien re-datable par la relecture suivante.
-  // 03.09.2026 — WILFRID TRANCHE (Q8) : ce helper ne TRACE pas, et il rend
+  // 03.09.2026 — PROPRIETAIRE TRANCHE (Q8) : ce helper ne TRACE pas, et il rend
   // désormais ce que ses appelants doivent savoir pour tracer JUSTE — `true`
   // quand il a réellement posé quelque chose, `false` quand tout était déjà
   // écrit. Sans ce retour, un double-clic sur « Zur Kenntnis genommen »
@@ -708,7 +708,7 @@ const kv = {
     return !!(eigen && eigen.gelesen_am);
   },
   // ------------------------------------------------------------
-  //  03.09.2026 — WILFRID TRANCHE (Q8) : LA TRACE VIT ICI, PAS DANS LES
+  //  03.09.2026 — PROPRIETAIRE TRANCHE (Q8) : LA TRACE VIT ICI, PAS DANS LES
   //  DEUX HELPERS.
   //
   //  La garde n158 nomme `_setStatus` et `_setStatusErstmals` dans la dette
@@ -1622,7 +1622,7 @@ const tables = {
     return data || 0;
   },
   // ------------------------------------------------------------
-  //  24.09.2026 (chaine push, decision de Wilfrid) — L APPAREIL PASSE PAR UNE
+  //  24.09.2026 (chaine push, decision de Proprietaire) — L APPAREIL PASSE PAR UNE
   //  PORTE SERVEUR, jamais par un upsert sur la table. push_subscriptions ne
   //  laisse plus a un client que LIRE ses propres lignes (migration
   //  20260925090000) ; ecrire passe par deux fonctions security definer qui
@@ -2394,7 +2394,7 @@ export function postfachEingangNotif({ baustelleKey, fileId, name = "", von = ""
 // deux fois. La ligne exacte part dans `offen` (fonction Edge = hors propriété,
 // et une migration ne s'APPLIQUE jamais depuis un banc).
 // ============================================================
-//  24.09.2026 — LE MIROIR PUSH (decision de Wilfrid : « Construire la
+//  24.09.2026 — LE MIROIR PUSH (decision de Proprietaire : « Construire la
 //  chaine »). La table `notifications` n etait nourrie que sous le drapeau
 //  local `v2:write_to = tables` (coupe par defaut depuis le rollback du
 //  24.07) : production, 0 ligne ; staging, 67 lignes sporadiques. Or

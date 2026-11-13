@@ -840,8 +840,8 @@ Trois mesures :
 1. **La garde d'idempotence d'`erstellen` etait DEJA dans la base.**
    `git show origin/bugs947/base:src/modules/anschlaege/repository.js` la
    porte, avec son commentaire date : « **15.10.2026 (LAUF 4, D-IDEM — forme
-   (a), tranchee par Wilfrid)** — UN DOUBLE ENVOI N'EST PAS DEUX ANNONCES ».
-   Le `clientRequestId` et le `gleicherRuf` sont de Wilfrid, pas de moi.
+   (a), tranchee par Proprietaire)** — UN DOUBLE ENVOI N'EST PAS DEUX ANNONCES ».
+   Le `clientRequestId` et le `gleicherRuf` sont de Proprietaire, pas de moi.
 2. **`gate-sweep.json` n'a pas bouge sur ma branche**
    (`git log origin/bugs947/base..HEAD -- src/diagnose/gate-sweep.json` est
    vide), et il a ete engendre le 15.10 a 14:27 UTC. **Mon premier commit est

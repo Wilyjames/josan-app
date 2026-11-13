@@ -1,7 +1,7 @@
 // ============================================================
 //  SIM5 · t9 — LE COCHER DE L'EINSATZLEITER PRIME SUR LA DETECTION.
 //
-//  Wilfrid, 24.10.2026 (correction du concept du 22.10), mot pour mot :
+//  Proprietaire, 24.10.2026 (correction du concept du 22.10), mot pour mot :
 //  « Son cocher PRIME sur la detection automatique. Quand il coche,
 //    l'Unterkunft-Manager repertorie celui qui doit avoir l'Unterkunft et le
 //    traite (console Unterkunft). La detection automatique n'arrive sur le
@@ -105,7 +105,7 @@ export function bedarfFreigegeben(dossiers, maRef, baustelle) {
 /**
  * A-T-IL DROIT A UN LOGEMENT ? UNE SEULE REPONSE, ET UN SEUL ENDROIT.
  *
- * Wilfrid, 24.10.2026, suite de l'ordre : la case du Kasten se montre cochee
+ * Proprietaire, 24.10.2026, suite de l'ordre : la case du Kasten se montre cochee
  * des que le droit EXISTE — que l'Einsatzleiter l'ait dit (la marque) ou que
  * l'Unterkunftmanager l'ait freigegeben (le dossier). UNE case, UN fait :
  * autrement l'ecran peignait le rouge avec la case DECOCHEE, et l'oeil lisait

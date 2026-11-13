@@ -9,7 +9,7 @@
 //  la porte existe et est inatteignable ». Et l.453, la recommandation :
 //  « bewertungLoeschen({bewertungId, grund, akteur}) + ✕ par ligne ».
 //
-//  RÈGLE POSÉE PAR WILFRID le 04.09.2026 : toute décision tranchée reste
+//  RÈGLE POSÉE PAR PROPRIETAIRE le 04.09.2026 : toute décision tranchée reste
 //  RÉVISABLE par un rôle habilité, avec un MOTIF obligatoire, une ligne de
 //  Verlauf avant/après (n°158 : akteur, vorher, nachher, grund) et le verrou
 //  du mois clos qui refuse.
@@ -35,7 +35,7 @@ import { NotenPosten } from "../components/StellungnahmeBereich.jsx";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 
 const eintraege = async (aktion) =>

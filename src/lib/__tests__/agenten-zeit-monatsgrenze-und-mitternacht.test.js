@@ -23,13 +23,13 @@
 //  `it(...)`. Les `it(...)` ordinaires tiennent ce qui est SAIN.
 //
 //  OÙ EN SONT LES DEUX DÉFAUTS, au 03.09.2026 :
-//  ② LA NUIT DE 25 HEURES EST RÉPARÉE (02.09, décision de Wilfrid) — son
+//  ② LA NUIT DE 25 HEURES EST RÉPARÉE (02.09, décision de Proprietaire) — son
 //    describe ne porte plus d'`it.fails` : `ruheVerstoesse` pose l'heure du
 //    poste sur le jour et prend le lendemain à `dayDate`. L'en-tête du ②
 //    raconte l'état disparu, il ne le prétend plus présent.
 //  ① LE MOIS D'UNE SEMAINE À CHEVAL EST DEBOUT, ET IL Y RESTE : c'est de
 //    l'ARGENT (des euros de carburant rangés sous un mois, un pourcentage de
-//    budget, un rapport à la chefin). La question est partie à Wilfrid avec
+//    budget, un rapport à la chefin). La question est partie à Proprietaire avec
 //    ses chiffres ; l'`it.fails` l'attend.
 // ============================================================
 import { describe, it, expect } from "vitest";
@@ -88,7 +88,7 @@ const MONTAG_31_08 = new Date(2026, 7, 31);
 //  sous un mois, le pourcentage de budget (`Budget X € : n % verbraucht`,
 //  App.jsx l.6684) et le rapport WhatsApp mensuel à la chefin. La doctrine
 //  de la maison est que l'argent ne se tranche pas par un agent — la question
-//  part à Wilfrid AVEC SES CHIFFRES, et la preuve reste en place jusqu'à sa
+//  part à Proprietaire AVEC SES CHIFFRES, et la preuve reste en place jusqu'à sa
 //  réponse. Un `it.fails` retourné sans réparation serait le seul mensonge
 //  possible ici.
 //
@@ -97,7 +97,7 @@ const MONTAG_31_08 = new Date(2026, 7, 31);
 //  qu'UN jour dans le mois de leur lundi et six dehors (31.08-06.09 et
 //  30.11-06.12) ; et les treize mois touchés couvrent toute l'année.
 //
-//  ET LE PRÉCÉDENT QUE WILFRID A DÉJÀ POSÉ, sur la question jumelle : Q13
+//  ET LE PRÉCÉDENT QUE PROPRIETAIRE A DÉJÀ POSÉ, sur la question jumelle : Q13
 //  (02.09.2026, R04) — « un congé à cheval sur le 31.12 se COUPE, les jours
 //  de janvier vont sur le droit de l'année suivante »
 //  (modules/verwaltung/logic.js `jahreVonTagen`, repository.js l.589). La
@@ -114,7 +114,7 @@ describe("① le mois d'une semaine à cheval — deux réponses pour un seul fa
     expect(mois).toEqual(["2026-08", "2026-09", "2026-09", "2026-09", "2026-09", "2026-09", "2026-09"]);
   });
 
-  // 03.09.2026 — WILFRID TRANCHE (Q23) : « le carburant range chaque JOUR
+  // 03.09.2026 — PROPRIETAIRE TRANCHE (Q23) : « le carburant range chaque JOUR
   // dans son mois ». La question posee par ce banc a recu sa reponse, et
   // c'est la reponse du frere aine (Q13, le conge a cheval sur le 31.12 qui
   // se coupe). Le it.fails se retourne donc en it(), et il mesure la chose
@@ -141,7 +141,7 @@ describe("① le mois d'une semaine à cheval — deux réponses pour un seul fa
   });
 
   it("les deux règles existent bien, l'une en face de l'autre, dans App.jsx", () => {
-    // 03.09.2026 — WILFRID TRANCHE (Q23). Ce banc epinglait la ligne
+    // 03.09.2026 — PROPRIETAIRE TRANCHE (Q23). Ce banc epinglait la ligne
     // d'AVANT — « Kraftstoff range la semaine par son lundi ». Elle n'existe
     // plus : elle survit UNIQUEMENT en repli, pour les semaines deja
     // calculees sans `proTag`, et l'ecran le DIT alors dans un title. Un banc
@@ -167,7 +167,7 @@ describe("① le mois d'une semaine à cheval — deux réponses pour un seul fa
     expect(acheval.length, `semaines à cheval en 2026 : ${acheval.join(", ")}`).toBeGreaterThanOrEqual(5);
   });
 
-  // 03.09.2026 — LES CHIFFRES DE LA QUESTION POSÉE À WILFRID (voir l'en-tête
+  // 03.09.2026 — LES CHIFFRES DE LA QUESTION POSÉE À PROPRIETAIRE (voir l'en-tête
   // de ce défaut). Le partage exact de chaque semaine à cheval de 2026, mesuré
   // par l'autorité elle-même : c'est la part du relevé Kraftstoff hebdomadaire
   // qui tombe aujourd'hui sous le mois du lundi alors que ses jours sont
@@ -192,7 +192,7 @@ describe("① le mois d'une semaine à cheval — deux réponses pour un seul fa
 });
 
 // ------------------------------------------------------------
-//  ② RÉPARÉ (02.09.2026, décision de Wilfrid, les 245) — LE RADAR DE REPOS
+//  ② RÉPARÉ (02.09.2026, décision de Proprietaire, les 245) — LE RADAR DE REPOS
 //  AJOUTAIT 24 HEURES À UNE NUIT QUI EN DURE 25 : LA FIN DU POSTE DE NUIT
 //  RECULAIT D'UNE HEURE, ET UNE VRAIE VIOLATION ARBZG SE TAISAIT.
 //
@@ -252,7 +252,7 @@ describe("② le radar de repos et la nuit de 25 heures", () => {
     expect(berlinUhr(MITTERNACHT_28_03)).toBe("00:00");
   });
 
-  // 02.09.2026 — décision de Wilfrid, les 245 : le jour suivant se calcule
+  // 02.09.2026 — décision de Proprietaire, les 245 : le jour suivant se calcule
   // avec l'autorité des dates (dayDate), jamais 86400000 ms fixes.
   it("un poste de nuit 22:00–06:00 finit à 06:00, la nuit du changement d'heure aussi", () => {
     // le calcul de woche.js (ruheVerstoesse) réparé, reproduit terme à terme
@@ -270,7 +270,7 @@ describe("② le radar de repos et la nuit de 25 heures", () => {
     expect(berlinUhr(enFruehling), "une heure TROP TARD : le repos paraît plus court").toBe("07:00");
   });
 
-  // 02.09.2026 — décision de Wilfrid, les 245 : remplace l'assertion qui
+  // 02.09.2026 — décision de Proprietaire, les 245 : remplace l'assertion qui
   // épinglait \`if(en<=s)en=new Date(en.getTime()+86400000);\` comme la ligne
   // fautive — elle n'existe plus.
   it("la ligne réparée, et l'autorité qu'elle appelle désormais", () => {

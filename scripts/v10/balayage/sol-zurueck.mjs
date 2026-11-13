@@ -14,7 +14,7 @@
 //  sauvegarde porte, clef par clef.
 //
 //  12.09.2026, POURQUOI CET OUTIL EXISTE. J'ai lancé un semis J0 sur le
-//  staging en déduisant l'autorisation d'une phrase de Wilfrid (« crée le
+//  staging en déduisant l'autorisation d'une phrase de Proprietaire (« crée le
 //  contexte pour que tout puisse se jouer ») au lieu de la lui demander,
 //  alors que j'avais moi-même écrit une heure plus tôt : « je ne sèmerai rien
 //  sans son mot ». La fenêtre de vérification me l'a rappelé, j'ai arrêté le

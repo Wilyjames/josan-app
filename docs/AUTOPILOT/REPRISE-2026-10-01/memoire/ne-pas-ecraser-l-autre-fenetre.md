@@ -1,6 +1,6 @@
 ---
 name: ne-pas-ecraser-l-autre-fenetre
-description: "Ordre de Wilfrid (12.09.2026) — ne jamais écraser ce qu'une autre fenêtre modifie dans l'arbre partagé ; git add explicite, jamais -A, et relire git status avant d'écrire"
+description: "Ordre de Proprietaire (12.09.2026) — ne jamais écraser ce qu'une autre fenêtre modifie dans l'arbre partagé ; git add explicite, jamais -A, et relire git status avant d'écrire"
 metadata: 
   node_type: memory
   type: feedback
@@ -8,7 +8,7 @@ metadata:
   modified: 2026-09-12T05:02:36.928Z
 ---
 
-Wilfrid, le 12.09.2026 : « attention n ecrase plus ce que l autre modifie ».
+Proprietaire, le 12.09.2026 : « attention n ecrase plus ce que l autre modifie ».
 Deux fenêtres travaillent dans le MÊME arbre (C:\Users\wilfr\josan-app) : l'une
 programme, l'autre vérifie. Les fichiers modifiés par l'autre sont vivants et
 non commités ; un `git add -A`, un `git checkout --`, un `Write` sur un fichier
@@ -27,7 +27,7 @@ et personne ne comprend pourquoi le défaut revient.
 - Mes territoires par accord : `docs/ANFORDERUNGEN-WORTLAUT.md`, les recettes
   `scripts/v10/schirm/proben/rz-*`, les rapports `docs/AUTOPILOT/V10/`. Le
   reste de `src/` appartient à la fenêtre qui programme, SAUF ordre direct de
-  Wilfrid — et même alors, seulement sur un fichier qu'elle ne tient pas.
+  Proprietaire — et même alors, seulement sur un fichier qu'elle ne tient pas.
 - Un fichier peut CESSER d'être modifié entre deux regards (elle revient en
   arrière pour refaire autrement). Ne jamais conclure d'un `git status` ancien.
 
@@ -36,5 +36,5 @@ remède comme fait alors que l'autre fenêtre l'avait défait entre-temps.
 Rectifiée aussitôt. Une clause ne décrit jamais du code qui n'existe pas ; si
 le correctif n'est pas commité et déployé, la clause le dit.
 
-Lié : [[arbre-partage-avec-wilfrid]], [[correctif-non-deploye]],
+Lié : [[arbre-partage-avec-proprietaire]], [[correctif-non-deploye]],
 [[dokumentation-chronik-konzept]].

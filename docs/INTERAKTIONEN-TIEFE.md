@@ -500,7 +500,7 @@ Constats de l'audit en cours, tels quels, sans les corriger :
 5. **Le PDF `Lohnabrechnung`** (`App.jsx:3855`) et le téléchargement du
    Mitarbeiterverlauf (`lohn/export.js:22`) n'utilisent pas la Vorlage stricte,
    contrairement au Nachweis (`nachweisPdf.js:174`, livré au Bloc 15b).
-   **Ce n'est pas un trou** : Wilfrid a retiré cette demande (n°69 — « c'était
+   **Ce n'est pas un trou** : Proprietaire a retiré cette demande (n°69 — « c'était
    bien programmé… c'était mon erreur »). À ne pas toucher sans ordre explicite.
 
 ---

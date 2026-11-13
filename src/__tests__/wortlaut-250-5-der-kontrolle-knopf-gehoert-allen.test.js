@@ -1,7 +1,7 @@
 // ============================================================
 //  LE BOUTON DE LA BAUSTELLENKONTROLLE EST A TOUT LE MONDE.
 //
-//  Wortlaut 250 (5), Wilfrid le 29.09 au soir : « 5) tout le monde ». La
+//  Wortlaut 250 (5), Proprietaire le 29.09 au soir : « 5) tout le monde ». La
 //  reponse tranche une question numerotee de l assistant ; la clause l ecrit
 //  en toutes lettres : « Le bouton de la Baustellenkontrolle est ouvert a
 //  TOUT LE MONDE (tous les profils). »
@@ -68,7 +68,7 @@ describe("Wortlaut 250 (5) — le bouton de la Baustellenkontrolle est ouvert a 
     expect(noms.filter((n) => /kontroll/i.test(n)), "aucun domaine de la Kontrolle").toEqual([]);
     // Et la maison compte bien QUINZE profils : « tout le monde » en a un
     // nombre, il n est pas une figure de style. Quatorze jusqu au 01.10.2026 ;
-    // le quinzieme est le Qualitatsmanagement, cree par Wilfrid (Wortlaut 286).
+    // le quinzieme est le Qualitatsmanagement, cree par Proprietaire (Wortlaut 286).
     // Ce compte se releve quand la maison change, et il ne se relache pas en
     // `toBeGreaterThan` : un nombre tenu est ce qui fait remarquer un profil
     // ajoute par megarde.

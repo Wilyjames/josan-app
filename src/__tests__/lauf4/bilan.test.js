@@ -12,7 +12,7 @@
 //   ③ la journée d'un profil sort dans l'ordre de l'horloge ;
 //   ④ un inconnu se dit inconnu, jamais zéro ;
 //   ⑤ le document ne porte ni tiret long ni ligne de liste à tiret ;
-//   ⑥ la tête dit en dix lignes ce que Wilfrid doit savoir ; chaînes,
+//   ⑥ la tête dit en dix lignes ce que Proprietaire doit savoir ; chaînes,
 //     liens, matrice, jalons et volume sont rendus.
 //  Aucune base, aucun navigateur, aucun réseau.
 // ============================================================
@@ -312,7 +312,7 @@ describe("LAUF 4 · bilan (Wortlaut 545)", () => {
 
   it("⑥ la tête tient en dix lignes ; matrice, chaînes, liens et sections sont rendus", () => {
     const md = bilanLaufMd(MODELL);
-    const tete = md.split("## 1. Ce que Wilfrid doit savoir\n\n")[1].split("\n\n## 2.")[0].split("\n");
+    const tete = md.split("## 1. Ce que Proprietaire doit savoir\n\n")[1].split("\n\n## 2.")[0].split("\n");
     expect(tete).toHaveLength(10);
     tete.forEach((l, i) => expect(l.startsWith(`${i + 1}. `)).toBe(true));
     for (const s of ["## 2. Les trois semaines de chaque profil", "## 3. La matrice profil par module, et les tâches de métier", "## 4. Les chaînes T1 à T17, maillon par maillon",
@@ -380,7 +380,7 @@ describe("LAUF 4 · bilan (Wortlaut 545)", () => {
     const vorlage = readFileSync(join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4", "BILAN-VORLAGE.md"), "utf8");
     expect(prosaFehler(vorlage)).toEqual([]);
     const beispiel = vorlage.split("## 8. Un exemple")[1].split("\n").filter((l) => /^\d+\. /.test(l));
-    const tete = bilanTagMd(MODELL, TAG).split("## 1. Ce que Wilfrid doit savoir\n\n")[1].split("\n\n## 2.")[0].split("\n");
+    const tete = bilanTagMd(MODELL, TAG).split("## 1. Ce que Proprietaire doit savoir\n\n")[1].split("\n\n## 2.")[0].split("\n");
     expect(beispiel).toEqual(tete);
   });
 
@@ -398,7 +398,7 @@ describe("LAUF 4 · bilan (Wortlaut 545)", () => {
         fehlendeQuellen: ["liens"],
         trous: { gesamt: 12, parFamille: { funktion: [{ key: "funktion:BE|lohn|lohn-datev", fehlt: ["banc", "ecran"] }], kette: [{ key: "kette:T5|2", fehlt: ["banc"] }] } },
         ausschluesse: {
-          angewendet: [{ id: "profil-modul:lohn|zeiterfassung", motif: "vue relevée par erreur", signiert: { von: "Wilfrid", am: "2026-10-12" } }],
+          angewendet: [{ id: "profil-modul:lohn|zeiterfassung", motif: "vue relevée par erreur", signiert: { von: "Proprietaire", am: "2026-10-12" } }],
           nichtAngewendet: [{ id: "funktion:BE|master|master-cleanup", motif: "le cleanup VT2609 n'est pas joué" }],
         },
         ketten: [{ id: "T5", name: "L'absence qui cogne partout", maillons: 9 }, { id: "T8", name: "Le mois qui se ferme", maillons: 12 }],
@@ -420,10 +420,10 @@ describe("LAUF 4 · bilan (Wortlaut 545)", () => {
       expect(md).toMatch(/\| funktion \| 765 \| 1 \| 10 \| 9 \| 9 \| 755 \|/);
       expect(md).toMatch(/\| lien \| inconnu \(liens absent\) \|/);
       expect(md).toMatch(/Éléments sans geste : 12, par exemple `funktion:BE\|lohn\|lohn-datev`/);
-      expect(md).toMatch(/signée par Wilfrid le 2026-10-12/);
+      expect(md).toMatch(/signée par Proprietaire le 2026-10-12/);
       expect(md).toMatch(/master-cleanup \(le cleanup VT2609 n'est pas joué ; non signée, elle ne vaut pas\)/);
       expect(md).toMatch(/le plan de couverture compte 12 trous/i);
-      expect(md).toMatch(/1 exclusion attend la signature de Wilfrid/i);
+      expect(md).toMatch(/1 exclusion attend la signature de Proprietaire/i);
       // sans plan, le nombre de maillons attendus se dit inconnu
       expect(bilanLaufMd(MODELL)).toMatch(/nombre de maillons attendus inconnu : plan de couverture absent/);
     } finally {

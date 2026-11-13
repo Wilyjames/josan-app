@@ -1,6 +1,6 @@
 // ============================================================
 //  Q30 — UNE REMISE QUI ÉCHOUE PRÉVIENT L'ÉQUIPE, JAMAIS UN HOMME.
-//  Décision de Wilfrid, 02.09.2026.
+//  Décision de Proprietaire, 02.09.2026.
 //
 //  MESURÉ LE 22.08 (RETEST-QUEUE.md l.220) : un Fehlschlag ne prévenait
 //  personne et la cloche du profil ne bougeait pas. Le geste faisait pourtant

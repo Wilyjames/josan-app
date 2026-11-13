@@ -1,7 +1,7 @@
 // ============================================================
 //  L HORLOGE DU PUSH, MISE A L HEURE DANS UN MONDE.
 //
-//  24.09.2026, decision de Wilfrid (« Construire la chaine »). Les deux
+//  24.09.2026, decision de Proprietaire (« Construire la chaine »). Les deux
 //  migrations 20260925090000 (la chaine) et 20260925090100 (l horloge) sont
 //  les memes pour les deux mondes ; ce qui differe est l ADRESSE de
 //  push-dispatch (https://<ref>.supabase.co/functions/v1/push-dispatch), et le

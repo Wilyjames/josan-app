@@ -13,7 +13,7 @@
         "verdict": "Mesure faite avant 14h47, donc avant toute fenetre de congestion documentee. Statut PASS (M01/M03/M05) et FAILED (M02/M04, 100 SI) tiennent tels quels. ist/kapitel-02.json."
       },
       {
-        "instance": "Mission ABSENCES -> PAIE (3 questions de Wilfrid)",
+        "instance": "Mission ABSENCES -> PAIE (3 questions de Proprietaire)",
         "commit": "550dedcce (15:16:29 CEST)",
         "verdict": "Mesure faite avant 15h16, avant la fenetre. Les trois reponses (rien ne change a tort, 3 annonces de regle citees, ecart ABW-LOHN-ANTR-SEES-01) tiennent. ist/absences-paie-lohn.json."
       }
@@ -46,18 +46,18 @@
   },
 
   "partie_2_mesures_lohn_dependantes_istzeiten_central": {
-    "source_autoritaire": "CONSIGNES-SIM5.md §0 bis, 22.10 15h05 (ordre de Wilfrid, cite mot a mot), commit 723baf41c. Chantier sur sim5/feature-istzeiten-zentral (Opus 5, cloud), base sur sim5/integration, rejoint la campagne par l'integration -- jamais directement la production. Pas encore livre a ce jour (sim5/train-2-istzeiten n'existe pas encore comme branche distante au 22.10 19h, verifie par git fetch).",
-    "regle_centrale_citee": "« on bezahlt tjr 8 stunden (...) donc pour le payement les stunden qui sont inferieur a 8 doivent etre majorer automatiquement a 8 (...) mais on doit avoir un reglage manuel pour (...) sonderfall ». Consequence ECRITE PAR WILFRID LUI-MEME, a respecter mot pour mot : 'ce plancher devient le Soll des que le chantier est livre et sert -- un montant releve a 8h ne sera alors PAS un ecart. Avant la livraison, l'ancien comportement reste le mesure.' Donc : RIEN de ce que j'ai deja mesure n'est faux aujourd'hui -- mais plusieurs mesures devront etre REFAITES (pas seulement relues) le jour ou ce chantier est integre, parce que le SOLL lui-meme change, pas parce que mes mesures d'aujourd'hui etaient fausses.",
+    "source_autoritaire": "CONSIGNES-SIM5.md §0 bis, 22.10 15h05 (ordre de Proprietaire, cite mot a mot), commit 723baf41c. Chantier sur sim5/feature-istzeiten-zentral (Opus 5, cloud), base sur sim5/integration, rejoint la campagne par l'integration -- jamais directement la production. Pas encore livre a ce jour (sim5/train-2-istzeiten n'existe pas encore comme branche distante au 22.10 19h, verifie par git fetch).",
+    "regle_centrale_citee": "« on bezahlt tjr 8 stunden (...) donc pour le payement les stunden qui sont inferieur a 8 doivent etre majorer automatiquement a 8 (...) mais on doit avoir un reglage manuel pour (...) sonderfall ». Consequence ECRITE PAR PROPRIETAIRE LUI-MEME, a respecter mot pour mot : 'ce plancher devient le Soll des que le chantier est livre et sert -- un montant releve a 8h ne sera alors PAS un ecart. Avant la livraison, l'ancien comportement reste le mesure.' Donc : RIEN de ce que j'ai deja mesure n'est faux aujourd'hui -- mais plusieurs mesures devront etre REFAITES (pas seulement relues) le jour ou ce chantier est integre, parce que le SOLL lui-meme change, pas parce que mes mesures d'aujourd'hui etaient fausses.",
     "mesures_a_rejouer_apres_livraison_istzeiten_central": [
       {
         "instance": "S008.N01/N02 (chapitre 2, passe du matin) -- 'Lohn automatisch, 0h Stunden' pour les sujets sans Istzeiten",
-        "pourquoi": "Le plancher de 8h vise les journees TRAVAILLEES <=8h ('toute journee travaillee de 8h ou moins'). Un sujet a 0h (aucune Schicht du tout, pas de journee travaillee) n'est PEUT-ETRE PAS concerne par le plancher -- mais c'est une zone d'ambiguite non tranchee explicitement par l'ordre de Wilfrid, a verifier precisement une fois le chantier livre : si une implementation naive majorait aussi les jours sans AUCUNE Schicht a 8h, ce serait un ecart grave (paiement invente sur un jour non travaille), pas une interpretation correcte du plancher.",
+        "pourquoi": "Le plancher de 8h vise les journees TRAVAILLEES <=8h ('toute journee travaillee de 8h ou moins'). Un sujet a 0h (aucune Schicht du tout, pas de journee travaillee) n'est PEUT-ETRE PAS concerne par le plancher -- mais c'est une zone d'ambiguite non tranchee explicitement par l'ordre de Proprietaire, a verifier precisement une fois le chantier livre : si une implementation naive majorait aussi les jours sans AUCUNE Schicht a 8h, ce serait un ecart grave (paiement invente sur un jour non travaille), pas une interpretation correcte du plancher.",
         "a_faire": "Rejouer N01/N02 des que sim5/feature-istzeiten-zentral est fondu dans la campagne, en verifiant explicitement que les 0h restent a 0h (pas de plancher applique a un jour sans Schicht)."
       },
       {
         "instance": "Chapitre 26 (S126-S131, M01-M05) -- recalcul de paie sur la semaine FIN 02-06.11.2026, actuellement BLOCKED_CALENDAR",
         "pourquoi": "Ce sont exactement les instances qui calculent la paie a partir des heures reellement travaillees -- le plancher de 8h, une fois livre, change directement le SOLL de chacune. SOLL-RECALCUL.json (la reference utilisee pour juger ces instances) devra lui-meme etre mis a jour pour integrer le plancher AVANT que ces instances soient jouees, sous peine de comparer a un Soll perime.",
-        "a_faire": "Verifier, au moment de rejouer ces instances (02-06.11.2026 reel), SI sim5/feature-istzeiten-zentral est deja fondu : si oui, s'assurer que SOLL-RECALCUL.json porte le plancher avant de juger un ecart ; si non, l'ancien comportement (pas de plancher) reste le Soll, conformement a la phrase de Wilfrid citee ci-dessus."
+        "a_faire": "Verifier, au moment de rejouer ces instances (02-06.11.2026 reel), SI sim5/feature-istzeiten-zentral est deja fondu : si oui, s'assurer que SOLL-RECALCUL.json porte le plancher avant de juger un ecart ; si non, l'ancien comportement (pas de plancher) reste le Soll, conformement a la phrase de Proprietaire citee ci-dessus."
       },
       {
         "instance": "Clause Wortlaut 222 (Lohn-Manager readjuste les heures, deux valeurs cote a cote -- proposition systeme vs decompte -- sous le regard de trois roles) -- RAPPELEE 20h30 (deja portee par le Soll, voir ist/wortlaut-clauses-lohn.json), gardee ici pour la question FONCTIONNELLE qu'elle pose, independamment de la tenue du Wortlaut",
@@ -67,7 +67,7 @@
       {
         "instance": "Mission 4 (balayage des 19 ecrans) -- specifiquement /durchfuehrung et /lohnmonat",
         "pourquoi": "Ce sont les ecrans Istzeiten/Zeiterfassung actuels, exactement ceux que le chantier centralise va remplacer ou fusionner. Mon resultat ('charge proprement, pas de test fonctionnel approfondi') restera vrai pour l'ANCIEN ecran mais n'engagera rien sur le NOUVEAU.",
-        "a_faire": "Re-balayer /durchfuehrung et /lohnmonat des que le chantier Istzeiten-central est fondu, pour voir ce qui a change structurellement (nouveaux ancres, nouveaux acces pour les six profils cites par Wilfrid)."
+        "a_faire": "Re-balayer /durchfuehrung et /lohnmonat des que le chantier Istzeiten-central est fondu, pour voir ce qui a change structurellement (nouveaux ancres, nouveaux acces pour les six profils cites par Proprietaire)."
       }
     ],
     "mesures_NON_affectees_a_tort_ne_pas_confondre": [

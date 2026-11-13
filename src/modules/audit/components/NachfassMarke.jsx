@@ -1,7 +1,7 @@
 // ============================================================
 //  TRAIN 5 · 23.10.2026 — LA RELANCE, VUE PAR CELUI QUI DÉCIDE.
 //
-//  L'ordre de Wilfrid : le QM « pointe ce qui traîne », et ce pointage
+//  L'ordre de Proprietaire : le QM « pointe ce qui traîne », et ce pointage
 //  doit être VISIBLE par le décideur. La cloche le lui dit une fois ; la
 //  carte de la demande le lui redit chaque fois qu'il l'ouvre — quand, et
 //  qui. Sans cela, une relance lue puis oubliée ne laisserait aucune trace

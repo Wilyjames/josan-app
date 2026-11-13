@@ -11,7 +11,7 @@ const DIST=process.env.PARCOURS_DIST||path.join(os.tmpdir(),"josan-parcours075-d
 const GEJUGT=["src/legacy/App.jsx","src/modules/antraege/logic.js","src/modules/antraege/components/SonstigeAntraegeBereich.jsx","src/lib/smart/startTag.js","src/modules/verwaltung/components/VerwaltungBereich.jsx"];
 export function bauen(){ const idx=path.join(DIST,"index.html");
   if(fs.existsSync(idx)){const t=fs.statSync(idx).mtimeMs; if(GEJUGT.every(f=>!fs.existsSync(f)||fs.statSync(f).mtimeMs<t))return;}
-  execSync(`npx vite build --outDir ${JSON.stringify(DIST)} --emptyOutDir`,{stdio:["ignore","ignore","inherit"],
+  execSync(`${JSON.stringify(process.execPath)} node_modules/vite/bin/vite.js build --outDir ${JSON.stringify(DIST)} --emptyOutDir`,{stdio:["ignore","ignore","inherit"],
     env:{...Object.fromEntries(Object.entries(process.env).filter(([k])=>!/^(VITEST|NODE_ENV|TEST$|MODE$)/.test(k))),NODE_ENV:"production",VITE_SUPABASE_URL_STAGING:"https://bank.supabase.co",VITE_SUPABASE_KEY_STAGING:"sb_publishable_bank"}}); } const FAKE="https://bank.supabase.co";
 const MIME={".js":"text/javascript",".mjs":"text/javascript",".css":"text/css",".html":"text/html",".json":"application/json",".svg":"image/svg+xml",".png":"image/png",".webmanifest":"application/manifest+json",".wasm":"application/wasm",".pdf":"application/pdf"};
 export async function start({seed}={}){

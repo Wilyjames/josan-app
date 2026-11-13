@@ -1,7 +1,7 @@
 // ============================================================
 //  04.09.2026 — BANC DE CONSTRUCTION (ronde des audits, territoire D).
 //
-//  RÈGLES DE WILFRID, 04.09.2026 13 h 30 :
+//  RÈGLES DE PROPRIETAIRE, 04.09.2026 13 h 30 :
 //    (1) avant un acte irréversible ou très important, la boîte demande
 //        « Bist du sicher ? » ET DIT que c'est irréversible ;
 //    (2) toute tuile qui résume un objet s'OUVRE ;
@@ -88,7 +88,7 @@ describe("A2-12 · la Rechnung : de l'argent, donc la phrase entière", () => {
     expect(c).toContain("kasten.title");
     expect(c).toMatch(/const nrn =/);
     expect(c).toMatch(/const summe = rechnungen\.reduce/);
-    expect(c, "le montant doit atteindre le texte de la boîte").toMatch(/eurG\(summe\)/);   // décision Wilfrid 10.11 (écrans M6) : par le formateur du profil
+    expect(c, "le montant doit atteindre le texte de la boîte").toMatch(/eurG\(summe\)/);   // décision Proprietaire 10.11 (écrans M6) : par le formateur du profil
   });
 
   it("⑦ la boîte précède l'appel à la porte", () => {
@@ -132,7 +132,7 @@ describe("A2-13 · le Tankbeleg : deux gestes, deux phrases", () => {
 
   it("⑩ elle nomme la personne et le montant du Beleg", () => {
     expect(c).toContain("b.maName");
-    expect(c).toContain("eurG(b.belegBetrag)");   // décision Wilfrid 10.11 (écrans M6) : par le formateur du profil
+    expect(c).toContain("eurG(b.belegBetrag)");   // décision Proprietaire 10.11 (écrans M6) : par le formateur du profil
     expect(c.indexOf("await frage({")).toBeLessThan(c.indexOf("tankbelegAufheben"));
   });
 });

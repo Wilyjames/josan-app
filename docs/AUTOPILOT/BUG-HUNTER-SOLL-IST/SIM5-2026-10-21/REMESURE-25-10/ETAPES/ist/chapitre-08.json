@@ -8,7 +8,7 @@
     "titre": "S037.P03 — le dépôt de la Vorlage officielle (Urlaubskonto, Verwaltung) ne persiste jamais, sans aucune erreur visible.",
     "constat": "Un petit fichier d'exercice déposé via l'input file du bloc Vorlage (dossier d'Alice Muster) : aucun toast (succès ou erreur) après 3 s, aucun lien « 📎 vorlage-exercice » n'apparaît. Contre-épreuve avec attente LONGUE et interrogée (jusqu'à 60 s, deux passages de 2 s) : toujours rien — ni toast, ni lien, ni après rechargement de l'écran.",
     "hypothese": "Non tranchée. L'écran porte deux `input[type=\"file\"]` (nb_inputs_file_sur_ecran:2) — le dépôt peut cibler un input qui n'écrit nulle part de visible, ou l'écriture peut rejoindre /rest/v1/app_state (le même document unique déjà vu lent/concurrentiel au chapitre 5) sans jamais aboutir. Aucune des deux pistes n'a été départagée par un geste supplémentaire dans cette passe.",
-    "arbitrage_necessaire": "Constaté deux fois (dépôt initial + contre-épreuve à 60 s), toujours sur le même compte/mécanisme. Pas un défaut d'instrument (attente large, geste humain plausible). La décision — corriger ou documenter comme limite connue — appartient à Wilfrid/à la coordination, pas à cette mesure.",
+    "arbitrage_necessaire": "Constaté deux fois (dépôt initial + contre-épreuve à 60 s), toujours sur le même compte/mécanisme. Pas un défaut d'instrument (attente large, geste humain plausible). La décision — corriger ou documenter comme limite connue — appartient à Proprietaire/à la coordination, pas à cette mesure.",
     "preuves": [
       "evidence/chap8-s037-s039-s041/vorlage-exercice.pdf",
       "evidence/chap3-journal/chap8-s037-s039-s041-2026-10-25T08-06-27-500Z.json (vorlage_toast:null, vorlage_visible_apres:false)",
