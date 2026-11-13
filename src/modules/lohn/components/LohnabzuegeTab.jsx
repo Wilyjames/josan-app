@@ -458,7 +458,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
     {/* n°114/115 : L'ÜBERSICHT DES VORSCHÜSSE + LA COUPE AU 15. */}
     <section className="sec">
       <div className="sec-h"><span className="sec-n">{secIkone("💸")}</span>
-        <span className="sec-t">{tt("VORSCHÜSSE — ÜBERSICHT & ABZUG AM 15.")} ({vorschuesse.length})</span>
+        <span className="sec-t">{tt("VORSCHÜSSE — ÜBERSICHT & ABZUG AM 15.")} ({vq.isError ? "?" : vorschuesse.length})</span>
         <span className="grow" />
         {vUeberfaellig.length > 0 &&
           <span className="kf-chip rot">{vUeberfaellig.length} {tt("überfällig")}</span>}
@@ -470,7 +470,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
       </div>
       <div className="sec-b">
         <div className="hint">{tt("Jeder gewährte Vorschuss steht hier mit Name, Datum und Betrag. Er wird beim GEHALT AM 15. abgezogen: bis zum 15. gewährt → 15. dieses Monats; danach → 15. des Folgemonats. Der Klick „am 15. abgezogen“ schließt den Vorgang, hält ihn im Verlauf fest und informiert den Mitarbeiter.")}</div>
-        {!vorschuesse.length && <div className="hint lohn-leer">{tt("Keine Vorschuss-Anträge.")}</div>}
+        {vq.isError && <div className="hint warn" role="alert" data-testid="vorschuss-nicht-lesbar">{tt("Vorschuss-Anträge konnten nicht gelesen werden — die Liste ist NICHT leer, sie ist unbekannt. Vor dem Abzug am 15. bitte neu laden.")}{" "}<button type="button" className="linkbtn" onClick={() => vq.refetch()}>{tt("Neu laden")}</button></div>}{!vq.isError && vq.isLoading && <div className="hint lohn-leer">{tt("Vorschuss-Anträge werden geladen …")}</div>}{!vq.isError && !vq.isLoading && !vorschuesse.length && <div className="hint lohn-leer">{tt("Keine Vorschuss-Anträge.")}</div>}{/* 12.11.2026 · AF-15 (M1.ba-03) — une panne n'est pas une liste vide : la lecture tombée affichait « (0) Keine Vorschuss-Anträge » et la retenue du 15. s'oubliait. */}
         {!!vorschuesse.length &&
           /* 05.09.2026 — PREMIUM §9.2 : neuf colonnes d'argent ne se lisent pas
              sur 360 px. Sous 620 px chaque avance devient une carte dont chaque
@@ -498,7 +498,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
                     <td data-lbl={tt("Status")}>
                       {a.status === "abgezogen"
                         ? <span className="kf-chip blau">✂ {tt("abgezogen")}{a.abzugMonat ? " · " + anzeigeDatum(a.abzugMonat) : ""}</span>
-                        : a.status === "abgelehnt" ? <span className="kf-chip rot">✕ {tt("abgelehnt")}</span>
+                        : a.status === "abgelehnt" ? <span className="kf-chip grau" data-l30="abgelehnt-grau">✕ {tt("abgelehnt")}</span>
                         : a.status === "genehmigt"
                           ? <>
                             <span className={"kf-chip " + (st.stufe === "ueberfaellig" ? "rot" : "gruen")}>

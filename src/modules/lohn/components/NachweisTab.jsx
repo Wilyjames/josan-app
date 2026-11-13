@@ -5,7 +5,7 @@
 //  Le solde AZK du mois précédent se saisit UNE fois (la chaîne s'établit
 //  à partir du premier mois tenu ici) et reste mémorisé.
 // ============================================================
-import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { bueroNachweisStundenProTag } from "../buero.js";
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { bueroNachweisStundenProTag } from "../buero.js"; import { abschlussRepository as nwAbschluss } from "../../abschluss/repository.js"; import { schalterAn as ntSchalterAn } from "../../../data/backendFlag.js"; export const AZK_VORMONAT_MONAT_ZU_SCHALTER = "lohn:azk_vormonat_monat_zu";   /* L23 (M1.ba-03) : interrupteur AUS — « AZK Vormonat (h) » refuse un mois clos, comme azk.js#korrigieren */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // audit2 restes R1 : « 2,5 » ne devient plus « 25 »
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -135,7 +135,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
   // main ») vit dans `azkMerkSchreiben` — l'écran ne fait que l'appliquer.
   // Bloc 12 : une correction manuelle est un MOUVEMENT du journal (Verlauf).
   const setVormonat = async (v) => {   // B-13 Folge (r363.6) : ist der Vormonat Geldquelle, fragt die Tür zuerst den Pflichtgrund (azkVormonatGrund.js) — ohne Grund wird nichts geschrieben
-    if (!merkKey) return; const g = await azkVormonatGrundFragen({ sd, monat, eingabe: v, handWert, name: ma && ma.name }); if (!g.ok) { if (!g.unveraendert) toast && toast(tt(AZK_VORMONAT_GRUND_FEHLT), "err"); return; } const grundHand = g.grund;
+    if ((() => { try { return ntSchalterAn(AZK_VORMONAT_MONAT_ZU_SCHALTER) === true; } catch { return false; } })() && await nwAbschluss.istGeschlossen(monat)) { toast && toast(tt("Dieser Monat ist abgeschlossen — der AZK-Vormonat lässt sich nur nach dem Wiedereröffnen ändern."), "err"); return; } if (!merkKey) return; const g = await azkVormonatGrundFragen({ sd, monat, eingabe: v, handWert, name: ma && ma.name }); if (!g.ok) { if (!g.unveraendert) toast && toast(tt(AZK_VORMONAT_GRUND_FEHLT), "err"); return; } const grundHand = g.grund;
     const alt = await sGet(NACHWEIS_KEY, {});
     // 03.09.2026, agents (R02 ③) — LA RELECTURE TOMBÉE RÉÉCRIVAIT TOUT LE MAGASIN.
     // `state:nachweis` porte les corrections AZK de TOUS les Mitarbeiter, et ces
@@ -193,7 +193,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
     if (v == null) return;                       // le champ n'a pas été touché
     // `v === ""` reste le retrait du n°228 : `azkMerkSchreiben` rend la main à
     // la chaîne automatique (nachweis.js) — l'écran ne tranche pas à sa place.
-    try { await setVormonat(v); } finally { setVormTipp(null); }
+    try { try { await setVormonat(v); } finally { setVormTipp(null); } } catch (e) { toast && toast(tt("Speichern fehlgeschlagen") + (e && e.message ? ": " + e.message : ""), "err"); }   // L24 : un refus ou une panne se dit
   };
 
   const nBaustelle = useMemo(() => {
