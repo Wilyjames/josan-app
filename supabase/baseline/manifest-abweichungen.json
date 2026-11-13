@@ -1029,6 +1029,16 @@
       "spalte:josan_gedaechtnis.stand",
       "spalte:josan_gedaechtnis.wert",
       "tabelle:josan_gedaechtnis"
+    ],
+    "20261113432280": [
+      "funktion:buero_alter_monat_sperre_an()",
+      "koerper:buero_alter_monat_sperre_an()",
+      "koerper:buero_freigabe_frei()",
+      "koerper:buero_monat_offen()"
+    ],
+    "20261113432290": [
+      "funktion:smart_relais_meine_profile()",
+      "koerper:smart_relais_meine_profile()"
     ]
   },
   "jamais": {
