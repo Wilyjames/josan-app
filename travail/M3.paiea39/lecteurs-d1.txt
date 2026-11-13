@@ -62,7 +62,6 @@ src/__tests__/agenten-r26-werksreset-und-ueberleben.test.js
 src/__tests__/agenten-reparatur-app-die-schale-der-drei-loecher.test.js
 src/__tests__/agenten-reparatur-app-worte-des-journals-und-der-kraftstoff.test.js
 src/__tests__/agenten-reset-september-werkzeug.test.js
-src/__tests__/agenten-responsive-browser-defauts.test.js
 src/__tests__/agenten-rollen-bilanz-abschnitte.test.js
 src/__tests__/agenten-rollen-geerbte-rolle.test.js
 src/__tests__/agenten-rollen-konto-ohne-profil.test.js
@@ -151,6 +150,7 @@ src/__tests__/audit-e6/e6-ln-unterschrift-fehlt-erinnerung-pglite.test.js
 src/__tests__/audit-e6/e6-unterweisung-und-ln-glocken-pglite.test.js
 src/__tests__/audit-e8/e8-status-check-12-pglite.test.js
 src/__tests__/audit-e9/e9-status-check-4-pglite.test.js
+src/__tests__/audit-entscheid/d9-konto-umhaengen.test.js
 src/__tests__/audit-entscheid/q13b-kein-fahrzeug-eingeplant.test.js
 src/__tests__/audit-entscheid/q13c-belegpflicht-je-auszahlung.test.js
 src/__tests__/audit-entscheid/q6-meine-unterschriften.test.jsx
@@ -655,7 +655,6 @@ src/__tests__/corr-verwaltung-1111/p096-kleinigkeiten.test.jsx
 src/__tests__/corr-verwaltung-1111/qm-dokumente-schirm.test.jsx
 src/__tests__/corr-verwaltung-1111/r29a-ablauf-passe-gestolpert.test.js
 src/__tests__/corr-verwaltung-1111/r29a-bestaetigungen-lesefehler.test.jsx
-src/__tests__/corr-verwaltung-1111/r29a-ehrlich-offline-browser.test.js
 src/__tests__/corr-verwaltung-1111/r29a-funktionen-zwei-schreiber.test.js
 src/__tests__/corr-verwaltung-1111/r29a-p041-v5-kanal-manuell-tausch.test.jsx
 src/__tests__/corr-verwaltung-1111/r29a-p096-03-anforderung-nennt-dokument.test.js
@@ -998,7 +997,6 @@ src/__tests__/l-woche-1111/pr-lohn-l-01-alleinsaetze-gemerkt.test.js
 src/__tests__/lauf4/anc-decision-c-ankerquelle-testid.test.js
 src/__tests__/lauf4/anc-pose-lohn.test.js
 src/__tests__/lauf4/anc-pose-ma-antrag-status.test.js
-src/__tests__/lauf4/anc-train20-citations.test.js
 src/__tests__/lauf4/ancres-imports-je-zeile.test.js
 src/__tests__/lauf4/audit-0911-glocke-bedingung.test.js
 src/__tests__/lauf4/audit-0911-leser-schirmwoerter.test.js
@@ -1397,7 +1395,6 @@ src/__tests__/ma-v22-fuer-dich-verdrahtet.test.js
 src/__tests__/ma-v22-plan-p1.test.js
 src/__tests__/ma-v22-plan-p2.test.js
 src/__tests__/ma-v22-team-fuer-dich.test.js
-src/__tests__/messung-k1843-k1844-cascade-css-corrections.test.js
 src/__tests__/messung-v10-k1857-oeil-referentiel-perime.test.js
 src/__tests__/mod-abwesenheit-1111/a1-zeile-ohne-name-kein-weisser-schirm.test.js
 src/__tests__/mod-abwesenheit-1111/a2-monat-von-hand-getippt.test.js
@@ -1636,7 +1633,6 @@ src/__tests__/n423-der-name-wird-buchstabe-fuer-buchstabe-getippt.test.js
 src/__tests__/n437-statistik-refus-in-rot.test.js
 src/__tests__/n464-eine-const-vor-ihrer-zeile.test.js
 src/__tests__/n465-der-monatsriegel-wies-eine-wiederholung-ab.test.js
-src/__tests__/n466-die-jahresuebernahme-war-eine-tuer-ohne-griff.test.js
 src/__tests__/n467-die-lohnschirme-trugen-keine-anker.test.js
 src/__tests__/n468-ganzes-haus-hob-den-schleier.test.js
 src/__tests__/n469-die-schulung-war-eine-dauer-ohne-stunden.test.js
@@ -1786,7 +1782,6 @@ src/__tests__/parcours-095-1111/f7-band-sagt-nichts-zu-entscheiden.test.jsx
 src/__tests__/parcours-096-1111/p096-01-bearbeiten-behaelt-pruefung.test.js
 src/__tests__/parcours-096-1111/p096-02-nachweis-uebernehmen-schirm-stumm.test.jsx
 src/__tests__/parcours-096-1111/p096-03-anforderung-ohne-dokumentname.test.js
-src/__tests__/parcours-096-1111/p096-05-10-verwaltung-quelle.test.js
 src/__tests__/parcours-097-1111/glocke-master-doppelt.test.js
 src/__tests__/parcours-098-1111/datev-dialog-ohne-muelleimer.test.js
 src/__tests__/parcours-098-1111/kostenmodell-betrag-deutsch.test.js
@@ -1993,6 +1988,7 @@ src/__tests__/r3638-startseite-warm.test.jsx
 src/__tests__/r3638-tempo-ma-boot.test.js
 src/__tests__/r3638/dokumente-frisch.test.jsx
 src/__tests__/r3638/dokumente-ma-lesen.test.jsx
+src/__tests__/r3638/ln-archiv-fehler-sichtbar.test.js
 src/__tests__/r3638/madokument-maid.test.jsx
 src/__tests__/r3638/pult-antwort-empfaenger.test.js
 src/__tests__/r3638/tempo-mat-konditionen.test.js
@@ -2254,7 +2250,6 @@ src/__tests__/sim5-opt-02-relecture-le-compte-ne-fuit-pas-hors-domaine.test.js
 src/__tests__/sim5-plansenden-knopf.test.js
 src/__tests__/sim5-postfach-profile.test.js
 src/__tests__/sim5-qm-nachfassen-der-knopf-der-erinnert-ohne-zu-entscheiden.test.js
-src/__tests__/sim5-s010-eine-schreibung-die-nie-antwortet-haelt-den-schluessel.test.js
 src/__tests__/sim5-stamm-austritt-zeile-anders.test.js
 src/__tests__/sim5-stamm-neue-fiche-zeile-da.test.js
 src/__tests__/sim5-t11-decisions.test.js
@@ -2697,7 +2692,6 @@ src/components/__tests__/sim5-plan-speicher-wartet-am-schirm.test.js
 src/components/__tests__/wortlaut-475-leser-vor-unterschrift.test.jsx
 src/components/__tests__/wortlaut-510-unterschrift-sichtbar.test.jsx
 src/components/__tests__/wortlaut-513-bauueberwacher-einfach.test.jsx
-src/components/__tests__/wortlaut-ein-klick-der-oeffnet-lud-still-herunter.test.js
 src/data/__tests__/agenten-konf2-S10-kasten-ueberlebt-den-reload.test.js
 src/data/__tests__/f1-u15-die-tabellen-tragen-identitaet-und-boxen.test.js
 src/data/__tests__/f23-readweek-absente-ou-panne.test.js
@@ -4765,7 +4759,6 @@ src/modules/lohn/__tests__/messung-r01-a11-mois-courant-vide-est-la-reponse-just
 src/modules/lohn/__tests__/messung-r01-k1393-etalon-taux-actif-vs-sol-rendu.test.js
 src/modules/lohn/__tests__/messung-r01-k1569-stundensaetze-sektion-inconditionnelle.test.js
 src/modules/lohn/__tests__/mineurs/d1-aus-identique.test.js
-src/modules/lohn/__tests__/mineurs/m1-urlaub-anteilig.test.js
 src/modules/lohn/__tests__/mineurs/m11-grundlohn-zwei-saetze.test.js
 src/modules/lohn/__tests__/mineurs/m11b-taux-explicite-par-fonction.test.js
 src/modules/lohn/__tests__/mineurs/m2-m3-m12-buero-fixgehalt.test.js

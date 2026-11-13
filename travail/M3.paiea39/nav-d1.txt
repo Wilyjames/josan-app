@@ -30,7 +30,6 @@ src/__tests__/banc-ohne-prod/hook-dist-factice.test.js
 src/__tests__/bugs947/l04/adoption-dokument-leser.test.js
 src/__tests__/bugs947/l04/berlinInstant.test.js
 src/__tests__/corr-g3-divers-1111/f2-zur-anfrage-scrollen-palette.test.js
-src/__tests__/corr-verwaltung-1111/r29a-ehrlich-offline-browser.test.js
 src/__tests__/datenschutz/w1a-datenschutz.test.js
 src/__tests__/design.scroll-ueberall.test.js
 src/__tests__/droits-fuites/b1-bestaetigung-parcours-pglite.test.js
