@@ -14,7 +14,7 @@
 //    Kommunikation se masquent ; la barre du bas reste (Mehr). La sortie « ⤡ Zurück » est rendue aussi (compacte).
 //  · HOTFIX 11.11 14:55Z : plus de mémoire — chaque ouverture de Team repart en plein écran (menu caché).
 // ============================================================
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { Ic } from "./kommTeile.jsx";
 import { BUREAU, VERLANGT } from "./vollbildWunsch.js";
@@ -46,6 +46,18 @@ function zaehlen() {
   return { glocke, module };
 }
 
+// La remise à zéro des cadres + la remesure de la coque (KOMM-12, HOTFIX Team CSS 11.11) : voir son appel dans useKommVollbild.
+function cadresZuruecksetzen() {
+  if (typeof document === "undefined") return;
+  for (const e of document.querySelectorAll(".shell, .shell>.main, .shell .content, #komm-maquette, #komm-maquette .app")) if (e.scrollLeft) e.scrollLeft = 0;
+  if (typeof window !== "undefined" && window.scrollX) window.scrollTo(0, window.scrollY);
+  // HOTFIX Team CSS 11.11 (Wilfrid : « hotfix css Team dispo (computer et tel) c est une catastrophe » ; faute 6hw7) : la hauteur
+  // de Team (useResthoehe, KommTeam.jsx) ne se remesurait qu'au montage et au resize — après « Zurück » elle gardait celle du plein
+  // écran (1440×900 : 900 px posés à 57 px, la page défilait de 57 px, la bande sombre sortait, boutons du haut blanc sur blanc).
+  // L'attribut est déjà posé/retiré (effet déclaré plus haut) : on demande la remesure sur la coque à jour.
+  if (typeof window !== "undefined" && typeof Event === "function") window.dispatchEvent(new Event("resize"));
+}
+
 function useKommVollbild() {
   const [voll, setVoll] = useState(lesen);
   const [bureau, setBureau] = useState(() => { const m = mq(); return !!(m && m.matches); });
@@ -75,16 +87,26 @@ function useKommVollbild() {
   }, [an]);
   // KOMM-12 (Wilfrid, 09.11 : « quand on active et désactive le Vollbild, à un moment ça donne ça » — tout poussé à gauche) :
   // un conteneur de la coque gardait un défilement HORIZONTAL d'avant la bascule. Chaque bascule le remet à zéro.
+  // 12.11 · M3.perf-team-rendu (vitesse ressentie) : AU MONTAGE, ce travail (lecture de scrollLeft sur 5 cadres = mise en page
+  // forcée, puis un « resize » que tous les écouteurs de l'app remesurent) tombait DANS le commit de l'ouverture de Team, avant
+  // la première image. useResthoehe (KommTeam, le parent) n'est même pas encore abonné à ce moment-là (les effets de l'enfant
+  // passent d'abord) et se mesure de lui-même à son montage. Au montage, on le fait donc à l'image SUIVANTE ; à chaque
+  // BASCULE (Zurück / Vollbild), comme avant, tout de suite.
+  const montage = useRef(true);
   useLayoutEffect(() => {
-    if (typeof document === "undefined") return;
-    for (const e of document.querySelectorAll(".shell, .shell>.main, .shell .content, #komm-maquette, #komm-maquette .app")) if (e.scrollLeft) e.scrollLeft = 0;
-    if (typeof window !== "undefined" && window.scrollX) window.scrollTo(0, window.scrollY);
-    // HOTFIX Team CSS 11.11 (Wilfrid : « hotfix css Team dispo (computer et tel) c est une catastrophe » ; faute 6hw7) : la hauteur
-    // de Team (useResthoehe, KommTeam.jsx) ne se remesurait qu'au montage et au resize — après « Zurück » elle gardait celle du plein
-    // écran (1440×900 : 900 px posés à 57 px, la page défilait de 57 px, la bande sombre sortait, boutons du haut blanc sur blanc).
-    // L'attribut est déjà posé/retiré (effet déclaré plus haut) : on demande la remesure sur la coque à jour.
-    if (typeof window !== "undefined" && typeof Event === "function") window.dispatchEvent(new Event("resize"));
+    if (typeof document === "undefined") return undefined;
+    if (montage.current && typeof requestAnimationFrame === "function") {
+      montage.current = false;
+      let fait = false;
+      const id = requestAnimationFrame(() => { fait = true; cadresZuruecksetzen(); });
+      // Démonté avant l'image (ou le double passage de StrictMode) : rien n'a été fait, le prochain passage est encore un montage.
+      return () => { if (!fait) { if (typeof cancelAnimationFrame === "function") cancelAnimationFrame(id); montage.current = true; } };
+    }
+    montage.current = false;
+    cadresZuruecksetzen();
+    return undefined;
   }, [an]);
+
   // 09.11 · KOMM-12 (Wilfrid : « quand on met le Vollbild, à un moment ça bugue » — la page glisse à gauche, la liste coupée) :
   // un focus ou un scrollIntoView faisait défiler EN TRAVERS un cadre qui ne doit jamais l'être. Tant que le plein écran est là,
   // tout défilement horizontal de ces cadres est rendu à 0 au moment même (les bandes faites pour glisser — rail, puces — gardent le leur).
