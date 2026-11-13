@@ -489,7 +489,7 @@ export const ablehnungKorrigieren = befehlDefinieren("ablehnungKorrigieren", {
 //  « Ganze Woche bestätigen » pour une personne trouvée par maId : une
 //  écriture par nom de CELLULE, sous wKey(tag, nom de la cellule) — jamais le
 //  nom de la session. Dispo, Lohn, rappels D4, projection droits-fuites et
-//  wochen_bestaetigungen (namens_schluessel du KV) relisent ainsi la
+//  le miroir des semaines confirmées (namens_schluessel du KV) relisent ainsi la
 //  Bestätigung sous la clé qu'ils cherchent déjà. `eigene` : les Schichten
 //  fällig de la personne, { name (cellule), schichtKey, snap, maId }. `beiProjektion(gruen, zelle)` :
 //  la projection v1 de chaque clé, pour l'hôte legacy.
