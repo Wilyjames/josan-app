@@ -91,3 +91,10 @@ puis, dans l'ordre de montage, les listes navigateur de chaque wagon.
 - T51 @1b1f2a83c7 : doublon, non monté.
 - Inbox M2.chef-38 (…x9sr, …hu9l) : reçus par chef-38 / ba-24, aucun accusé de plus.
 - Sha de base du 38 : à la prod du 37. a/train38-1113 non créée.
+
+## Gel 38 : registre des déclencheurs (M1 09:45Z)
+- c-eventlog ⑤ (compte des déclencheurs d'app_state) : au gel du 38, le chef du 38 SEUL met à jour le compte, en UN acte de registre (comme le 94 → 97 du 37), avec la liste des migrations qui ajoutent un déclencheur. L'assertion n'est pas touchée.
+- Déclencheurs ajoutés, connus à ce jour :
+  · T02 (ba-13), migration 432330 (numéro donné par M1 ; ORDRE plus haut disait 418480 : à confirmer par la FILE-38 d'A.mig) : +1. Rouge chez rejeu37 (…ulvd), c'est un acte de registre, pas un défaut.
+  · A2' 431440 : +1 (trg_97_app_state_datei_waise_demarque). La branche le porte déjà (5246a2ecaa, 94 → 95) : conflit à résoudre au gel dans le même acte.
+- Liste à compléter à chaque wagon à migration.
