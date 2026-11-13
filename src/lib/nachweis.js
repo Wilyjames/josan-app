@@ -331,7 +331,7 @@ export function nachweisNormalisieren(n) {
     }
     if (Object.keys(ps).length) o.planStatus = ps;
   }
-  return Object.keys(o).length ? o : null;
+  if (n.vorbereitet === true) o.vorbereitet = true; return Object.keys(o).length ? o : null;   // HOTFIX LN-PAPIER 12.11 : « LN vorbereitet » commandé au Kasten (lu par dokument/planFolger.js, lnPapierGilt) ; absent = papier
 }
 
 /** VRAI quand rien ne merite d'etre stocke au niveau du Kasten. C'est la porte

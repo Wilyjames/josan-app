@@ -1662,3 +1662,28 @@ const _lnPropagationRoh = {
 lnManagementRepository.lnHochladenMehrere = seriellesRepository(LN_KEY, _lnPropagationRoh, {
   wache: torWache("ln", { je: { lnHochladenMehrere: "dateien" } }),
 }).lnHochladenMehrere;
+//  HOTFIX LN-PAPIER (12.11.2026, propriétaire via M2) — LE CHOIX DU LN PAR
+//  SCHICHT, FAIT PAR LE LN-MANAGER (écran 07, « BAUSTELLEN OHNE LN/RE »).
+//  Sous AN de `ln:vorbereitet_nur_auf_wunsch` seulement ; qui écrit le LN
+//  (lnb, master, chefin) ; rangé dans state:ln sous `<tag>|<bi>|lnart`
+//  (lib/lnPapier.js). Passer à « papier » arrête la préparation de ce Schicht
+//  (dokument/planFolger.js) et N'EFFACE RIEN de ce qui existe. En fin de
+//  fichier : ce fichier est cité par numéro de ligne.
+// ============================================================
+import { lnPapierDarf, lnVorbereitetNurAufWunsch, lnArtKey, LN_ART } from "../../lib/lnPapier.js";
+export const LN_ART_AUS = "Die Wahl zwischen vorbereitetem und Papier-LN ist nicht eingeschaltet.";
+export const LN_ART_KEIN_RECHT = "Keine Berechtigung: nur LN-Management, Geschäftsführung und Master wählen den LN.";
+export async function lnArtSetzen({ tag, bi, art, akteur = "", rolle = null }) {
+  if (!lnVorbereitetNurAufWunsch()) throw new Error(LN_ART_AUS);
+  if (!lnPapierDarf(rolle)) throw new Error(LN_ART_KEIN_RECHT);
+  if (art !== LN_ART.VORBEREITET && art !== LN_ART.PAPIER) throw new Error("LN: vorbereitet oder Papier");
+  if (!tag || bi == null || bi === "") throw new Error("Schicht fehlt");
+  const key = lnArtKey(tag, bi);
+  const ln0 = (await sGet(LN_KEY, {})) || {};
+  const alt = ln0[key] || null;
+  if (alt && alt.art === art) return { ln: ln0, rec: alt, unveraendert: true };
+  const rec = { art, wer: akteur || "LN-Management", ts: new Date().toISOString() };
+  await sSet(LN_KEY, { ...ln0, [key]: rec });
+  await logEreignis({ aktion: "ln_art_gewaehlt", akteur, ref: key, details: { art, vorher: (alt && alt.art) || null } });
+  return { ln: { ...ln0, [key]: rec }, rec };
+}
