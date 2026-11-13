@@ -2,11 +2,14 @@
 
 Branche `a/lot-h-banc-rapide-1111`. Pas de PR. Rien de posé, rien de déployé. Adresse bus : M1.lot-h (poste n° 19).
 
-## POINT D'ARRÊT
+## POINT D'ARRÊT (SAUVEGARDE §8, 11.11 09:02Z — arrêt sur ordre du chef de relève ; à reprendre ici)
 
-- **Rendu (wagon 1)** : course complète « après » des 6 tranches VERTE, code 0, 3 231 s contre 4 986 s (**−35,2 %**), sur la branche fusionnée avec `origin/coord/train-ecrans-5` @ac82d59cc9 (0 derrière).
-- **En cours** : gagner les 15 points qui manquent (voir « OÙ PART LE TEMPS ») ; faute F-S5 de A.q-waechter sur `s1-waechter-uhr-ticken` (mon fichier) à corriger ; rejouer `ma-offline.mjs` ; numéroter le commit du script.
-- **Migration** : `20261111301000_sante_prod_ablauf_berliner_tag.sql`, NEUVE, non posée — à poser par A (décision n° 32). `sante-prod/s1-waechter-uhr-ticken` est vert AVEC elle (rouge sans : 2 cas). Sous `ausstehend` dans `manifest-abweichungen.json` ; `db-manifest vergleich` : 0 écart, code 0.
+- **Rendu (wagon 1)** @c7a39fe284 : course complète « après » des 6 tranches VERTE, code 0, 3 231 s contre 4 986 s (**−35,2 %**), branche fusionnée avec `origin/coord/train-ecrans-5` @ac82d59cc9 (0 derrière), `merge-tree` propre, build 0. RENDU sur le bus : 20261111T084916Z-M1_lot-h-M1_chef-lots-osaq.
+- **Migration** : `20261111301000_sante_prod_ablauf_berliner_tag.sql`, NEUVE, non posée — à poser par A (décision n° 32). `sante-prod/s1-waechter-uhr-ticken` vert AVEC elle. Sous `ausstehend` ; `db-manifest vergleich` 0 écart.
+- **WIP NON JOUÉ, au-dessus du wagon** : F-S5 (A.q-waechter, bus 20261111T035742Z-A_q-waechter-M1_lot-h-1g8u, NON ackée) — `src/__tests__/sante-prod/s1-waechter-uhr-ticken-t23-pglite.test.js` : schéma bâti l'horloge tenue au jour de la dernière migration, puis `event_log_partitionen_vorbereiten(3)` au jour réel avant le décor. ÉCRIT, PAS JOUÉ. À faire : jouer le fichier au jour réel (attendu 11 verts) ; puis horloge déplacée `BANC_HORLOGE=2027-10-20T12:00:00Z` (config de a/q-waechter-1111 @c0452b9775, `src/__tests__/sante-prod/horloge/`) : rouge à c7a39fe284 (7 rouges), vert après ; acker F-S5. Si rouge : revenir à c7a39fe284 pour ce fichier. **Le wagon sûr est c7a39fe284.**
+- **Vers −50 % (non atteint, 15 points manquent)** — mesuré : la phase parallèle d'une tranche dure 355 à 504 s pour 491 à 860 s de tests, soit ~2× l'idéal à 4 workers ; le reste est démarrage + import (~1 s par fichier, ~900 fichiers par tranche). Sur 407 fichiers de `src/lib/__tests__` : 100,6 s ; `--experimental.fsModuleCache` 91,9 s à froid, 83,7 s à chaud (transform 37 s → 5 s), 4 927 verts ; `--pool=threads` 87 s mais UN banc rougit (« témoin de l'ancien compte : 19 au lieu de 18 ») → ÉCARTÉ. Mesure de la tranche 5 entière avec fsModuleCache (froid puis chaud) : INTERROMPUE par l'arrêt, à refaire (`npx vitest run src/__tests__ src/lib src/components src/modules --shard=5/6 --maxWorkers=4 --experimental.fsModuleCache`, référence 423 s). Si le gain tient : le brancher dans `scripts/banc-tranches.mjs` (drapeau), pas dans la config.
+- Autres pistes mesurées, à NE PAS toucher : les fichiers les plus longs sont des mesures de coût ou des tueurs de mutants (ext03/dokumente-wache-kosten 271 s, lauf4/m4-rejeu-des-presumes 270 s, srv-app-state-declencheurs/ausloeser ④ 129 s) ; la file des bancs de coût (un fichier à la fois) pèse 191 / 19 / 122 / 34 / 0 / 274 s par tranche. Piste neutre restante : faire partir les fichiers longs EN PREMIER (ausloeser part à 250 s et finit à 384 s en tranche 3 ; schreibmatrix-dispomsgs 351 → 464 s en tranche 4).
+- Reste aussi : rejouer `ma-offline.mjs` après P063-H2 ; numéroter le commit du script.
 
 ## CHIFFRES AVANT / APRÈS (course complète du 11.11, 03:50Z–04:44Z, 4 cœurs / 15 Go, `node scripts/banc-tranches.mjs`)
 
