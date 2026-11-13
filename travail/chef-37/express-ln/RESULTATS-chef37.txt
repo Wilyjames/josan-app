@@ -17,3 +17,6 @@ m04 (4c4bdb80, 400) sur c97ac90542 : 393 verts, 4 sautés, 3 rouges, 0 sortie. s
 05:35Z : CORRIGÉ. ANKER-APP-A-POSER.md refait par scripts/v10/lauf4/leser-anker-poser.mjs (4 007 → 4 009 data-anker), commit 6f5be38c3b poussé sur a/express-ln-papier-1113. leser-anker-poser 21/21 vert.
 NOUVELLE TÊTE EXPRESS : 6f5be38c3b27a5f3b7c49832551df05b3121f5a6. 4 bis c97ac90542..6f5be38c3b : 827 bancs, md5 f09cb7e7781a44d01fe11512c727b9a3 (lecteurs-c97-6f5.txt).
 REJEU SUR 6f5be38c3b : union moitie-0-fin ∪ 827 = 2595 ; propres 2548 (rejeu-6f5-propres.txt, md5 859afcc6), en 5 parts rejeu-6f5-part-00..04 ; nav 47 (rejeu-6f5-nav.txt, md5 4b178ce6) → M2.nav37. Lancé 05:39Z.
+05:46Z : t34-a (…yduc) moitie-0-fin sur c97 : 2 rouges neufs (v10.loi ③c, w2-datenschicht P04 : instruments non relancés). → kette.sh UNE fois sur 6f5be38c3b, toutes portes EXIT=0, commit 5899d6dff3 poussé. v10.loi + w2-datenschicht + leser-anker-poser : 50/50 verts.
+TÊTE EXPRESS FINALE CANDIDATE : 5899d6dff3c63b35fe77e448f6dc76a7edac5dea. 4 bis c97..5899 : 6090/7580 (md5 6554fb52) > 80 % → SUITE ENTIÈRE sur 5899 : suite-5899/ (suite 7580 md5 dfcc1739 ; propres 7334 md5 0b2fbf7f en 8 parts sp-00..07 ; nav 246 md5 ea1a0159). Rejeu 6f5 (part-00..04) ARRÊTÉ (tête périmée).
+Parts sp-00..03 : chef-37, lancées 05:47Z. sp-04..07 : demandées à M1.t34-a. nav 246 : demandée à nav37.
