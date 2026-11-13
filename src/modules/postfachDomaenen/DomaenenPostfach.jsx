@@ -9,7 +9,7 @@
 //  entrée renvoie à l'écran qui traite (`zuSchirm`, la porte de la recherche).
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
-import { tt } from "../../i18n.js"; import { ueberlauf } from "../gemeinsam/ueberlauf.js"; import "./postfachDomaenen.css";   // 13.11 hotfix : les rangées d onglets coupées à 390 disent qu elles continuent
+import { tt } from "../../i18n.js"; import { ueberlauf } from "../gemeinsam/ueberlauf.js";   // 13.11 hotfix : les rangées d onglets coupées à 390 disent qu elles continuent (fondu : gemeinsam/zentraleBand.css, déjà dans la coque : pas d asset de plus)
 import { ansichtenVon } from "../../lib/roles.js";
 import { zuSchirm } from "../suche/ziel.js";
 import { sichtbareDomaenen, quellenLesen, zuErledigen, nachZeitraum, abdeckung,

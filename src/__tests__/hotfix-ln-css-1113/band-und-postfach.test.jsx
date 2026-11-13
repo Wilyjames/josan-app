@@ -12,7 +12,7 @@ import ZentraleBand from "../../modules/gemeinsam/ZentraleBand.jsx";
 const NAV = [["PLANUNG", [["plan", "Wochenplan", null], ["ln", "Leistungsnachweise", null]]], ["MATERIAL", [["material", "Material", null], ["matverfolgung", "Material-QR", null]]]];
 const CSS_BAND = readFileSync(new URL("../../modules/gemeinsam/zentraleBand.css", import.meta.url), "utf8");
 const SRC_PF = readFileSync(new URL("../../modules/postfachDomaenen/DomaenenPostfach.jsx", import.meta.url), "utf8");
-const CSS_PF = (() => { try { return readFileSync(new URL("../../modules/postfachDomaenen/postfachDomaenen.css", import.meta.url), "utf8"); } catch { return ""; } })();
+const CSS_PF = CSS_BAND;   // le fondu vit dans la feuille de la coque (pas d asset de plus, borne 140)
 
 describe("④ la bande du Ressort d'un seul module du même nom", () => {
   it("LN : la bande porte data-einzeln, et la feuille retire la pastille qui répète le Ressort", () => {
