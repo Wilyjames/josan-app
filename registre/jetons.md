@@ -342,3 +342,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 13:46Z M4 : PASSATION M1 → M4 (ordre du propriétaire). Prod lue @5e92b454df, index-OgM5kDJN.js, err24 propre. INFO à 23 adresses.
 - 13:50Z M4 : josan.arbzg_tor = "aus" en STAGING puis en PROD (OK explicite du propriétaire « OK éteins arbzg », 13:49Z). Sonde avant : ein/ein ; après : aus/aus ; planung:arbzg_streng reste "an". Retour : jsonb_set(...'"ein"'). Rallumage après la prod du wagon 36 (38), banc AUS+EIN 390 px vert. err24 à 14:05Z.
 - 13.11 14:01Z M4 : 95 anciennes fenêtres du compte M4 archivées ; 14 jumelles créées (FENETRES-M4.md), en attente des PASSÉ.
+- 13.11 14:52Z M4 : lot 2, 6 jumelles de plus (ordre du propriétaire) ; 21 sessions sur le compte M4.
