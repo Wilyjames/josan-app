@@ -257,8 +257,8 @@ function Erledigen({ zeilen, onGehZu }) {
 }
 
 /** SMART CH11 — HEUTE ZUERST (le matin) et, le soir, ce qui est fait et ce qui reste. */
-function MorgenAbend({ ma, onGehZu }) {
-  const m = ma.morgen;
+function MorgenAbend({ ma, onGehZu, warnungen = [] }) {
+  const m = ma ? ma.morgen : { gelesen: true, zuerst: null };
   const z = m.zuerst;
   const a = z ? z.aufgabe : null;
   const geh = onGehZu && a && a.aktion && a.aktion.view ? () => onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null }) : null;
@@ -277,13 +277,15 @@ function MorgenAbend({ ma, onGehZu }) {
       <div className="sx-karte-kopf">
         <h3 className="sx-h" id="sx-zuerst-t"><StartIcon name="sonne" />{tt(MORGEN_ABEND_TEXT.ZUERST)}</h3>
       </div>
-      {!m.gelesen ? <p className="sx-leer" data-anker="lage.heute-zuerst.nicht-gelesen">{tt(MORGEN_ABEND_TEXT.NICHT_GELESEN)}</p>
-        : !a ? <p className="sx-leer sx-leer-gut" data-anker="lage.heute-zuerst.nichts"><StartIcon name="kreishaken" />{tt(MORGEN_ABEND_TEXT.NICHTS)}</p>
-          : <ul className="sx-tun"><li className="sx-tun-li" data-anker="lage.heute-zuerst.zeile" data-regel={a.regel}>
+      {!m.gelesen && !warnungen.length ? <p className="sx-leer" data-anker="lage.heute-zuerst.nicht-gelesen">{tt(MORGEN_ABEND_TEXT.NICHT_GELESEN)}</p>
+        : !a && !warnungen.length ? <p className="sx-leer sx-leer-gut" data-anker="lage.heute-zuerst.nichts"><StartIcon name="kreishaken" />{tt(MORGEN_ABEND_TEXT.NICHTS)}</p>
+          : <ul className="sx-tun">{a ? <li className="sx-tun-li" data-anker="lage.heute-zuerst.zeile" data-regel={a.regel}>
             {geh ? <button type="button" className="sx-tun-zeile" data-anker="lage.heute-zuerst.oeffnen" onClick={geh}>{inhalt}</button>
               : <div className="sx-tun-zeile">{inhalt}</div>}
-          </li></ul>}
-      {ma.abend ? (
+          </li> : null}
+            {warnungen.map((w) => <WarnZeile key={w.art} w={w} onGehZu={onGehZu} />)}
+          </ul>}
+      {ma && ma.abend ? (
         <div data-anker="lage.abend">
           <h4 className="sx-h">{tt(MORGEN_ABEND_TEXT.ABEND)}</h4>
           <ul className="sx-zeilen">
@@ -294,6 +296,28 @@ function MorgenAbend({ ma, onGehZu }) {
           </ul>
         </div>) : null}
     </section>
+  );
+}
+
+/** HOTFIX 13.11.2026 (propriétaire) : Josan warnt vor, UNE ligne par nature dans « Heute zuerst », au dessin des
+ *  autres lignes (pastille rouge, phrase, deux noms puis « +N », compte, chevron). Le détail reste derrière « Öffnen ». */
+function WarnZeile({ w, onGehZu }) {
+  const geh = onGehZu && w.ziel && w.ziel.view ? () => onGehZu({ view: w.ziel.view, anker: null }) : null;
+  const namen = w.namen.map((n) => tt(n)).join(", ") + (w.mehr > 0 ? ` +${w.mehr}` : "");
+  const inhalt = (<>
+    <span className="sx-tun-ic sx-ton-rot"><i className="sx-dot" aria-hidden="true" /></span>
+    <span className="sx-tun-text">
+      <b className="sx-tun-verb">{tt(w.text)}</b>
+      {namen ? <span className="sx-tun-sub"><span>{namen}</span></span> : null}
+    </span>
+    <b className="sx-tun-n">{w.anzahl}</b>
+    <StartIcon name="rechts" className="sx-chevron" groesse={18} />
+  </>);
+  return (
+    <li className="sx-tun-li" data-anker="lage.heute-zuerst.warnung" data-art={w.art}>
+      {geh ? <button type="button" className="sx-tun-zeile" data-anker="lage.josan-vorwarnung.oeffnen" onClick={geh}>{inhalt}</button>
+        : <div className="sx-tun-zeile">{inhalt}</div>}
+    </li>
   );
 }
 
@@ -322,7 +346,7 @@ export default function Lage({
   onGehZu = null, onSpaeter = null, onVertagen = null,
   onAuftragAnnehmen = null, onAuftragVerwerfen = null, onDossier = null, bilanz = null,
   dossiers = null, onDossiers = null, heute = null, erledigen = null,
-  radarLaden = radarLageLesen, relaisLaden = relaisLageLesen,
+  radarLaden = radarLageLesen, relaisLaden = relaisLageLesen, warnungen = null,
 }) {
   const radar = useRadarLage(drole, { laden: radarLaden });
   const relais = useRelaisLage({ laden: relaisLaden });
@@ -367,7 +391,7 @@ export default function Lage({
       </header>
       {/* 06.11.2026, hotfix Wilfrid : pas de rappel des notifications sur l'accueil de la Dispo (ni invitation, ni QR « aufs Handy ») */}
       {null}
-      {ma ? <MorgenAbend ma={ma} onGehZu={onGehZu} /> : null}
+      {ma || (Array.isArray(warnungen) && warnungen.length) ? <MorgenAbend ma={ma} onGehZu={onGehZu} warnungen={Array.isArray(warnungen) ? warnungen : []} /> : null}
 
       {(heute || zeilen.length) ? (
         <div className={"sx-raster" + (heute && zeilen.length ? "" : " sx-raster-eins")}>

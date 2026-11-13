@@ -19,6 +19,37 @@ import { JOSAN_SCHALTER, josanSchalterAn } from "../josanSchalter.js";
 
 /** Lignes visibles par nature avant le repli. */
 export const VORWARN_SICHTBAR = 3;
+/** Noms montrés dans la ligne compacte de « Heute zuerst » avant « +N ». */
+export const VORWARN_NAMEN_KURZ = 2;
+/** Le mot court de chaque nature, pour la ligne de « Heute zuerst ». */
+export const VORWARN_KURZ = Object.freeze({
+  arbzg: "Arbeitszeitgesetz verletzt",
+  rueckstand: "Rückgaben, Pflichten und Kontrollen in Verzug",
+  anomalie: "Auffälliger Wert in der Reihe",
+  wache: "Deine Beobachtung ist eingetreten",
+});
+
+/**
+ *  HOTFIX 13.11.2026 (2e passe, demande du propriétaire) : Josan warnt vor ne
+ *  porte plus sa propre carte. Il donne UNE LIGNE PAR NATURE, que la Lage pose
+ *  dans « Heute zuerst », au même dessin que les autres lignes de cette carte
+ *  (pastille, phrase, noms courts, compte, chevron). AUS : [] (rien, au bit près).
+ *  @returns {{art, text, anzahl, namen: string[], mehr: number, ziel: {view}, woher}[]}
+ */
+export function vorwarnZeilen({ drole = null, week = null, kennzahlenQuellen = null, anomalie = null,
+  wachen = null, jetzt = null } = {}) {
+  if (!josanSchalterAn(JOSAN_SCHALTER.VORWARNEN)) return [];
+  const { saetze } = vorwarnungen({ drole, week, kennzahlenQuellen, anomalie, wachen, jetzt });
+  const je = new Map();
+  const zeilen = [];
+  for (const s of saetze) {
+    let z = je.get(s.art);
+    if (!z) { z = { art: s.art, text: VORWARN_KURZ[s.art] || s.text, anzahl: 0, alle: [], ziel: s.ziel, woher: s.woher }; je.set(s.art, z); zeilen.push(z); }
+    z.anzahl += typeof s.anzahl === "number" ? s.anzahl : 1;
+    if (s.namen.length) z.alle.push(String(s.namen[0]));
+  }
+  return zeilen.map(({ alle, ...z }) => ({ ...z, namen: alle.slice(0, VORWARN_NAMEN_KURZ), mehr: Math.max(0, alle.length - VORWARN_NAMEN_KURZ) }));
+}
 
 function Zeile({ s }) {
   return (
