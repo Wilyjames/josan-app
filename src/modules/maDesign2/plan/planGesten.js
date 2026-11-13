@@ -20,7 +20,7 @@ import { notificationsRepository } from "../../notifications/repository.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { durchfuehrungRepository } from "../../durchfuehrung/repository.js";
 import { statusMelden as statusMeldenEcht } from "../../antraege/checkinStatus.js";
-import { checkinRef, schichtStartIso } from "../../antraege/logic.js";
+import { checkinRef, schichtStartIso } from "../../antraege/logic.js"; import { abZeit } from "../../maHeute/logic.js";
 import { lnLohnWirkungText, lnNachAbschlussText } from "../../ln/lnMonatSperre.js";
 import { dateiEntfernen } from "../../../lib/files.js";
 import { entfernenAnkuendigen } from "../../../lib/schrumpfRefus.js";
@@ -90,7 +90,7 @@ export async function praesenz({ e, s, week, me, name, mutiereAnwesen, toast, st
   let r;
   try {
     r = await statusMelden({ ref: checkinRef(week, e, me && me.id), status: s,
-      startIso: dd ? schichtStartIso(dd, e.von) : null, baustelle: e.baustelle || null });
+      startIso: dd && (e.von || abZeit(e.uhrzeit)) ? schichtStartIso(dd, e.von || abZeit(e.uhrzeit)) : null, baustelle: e.baustelle || null });   // AUDIT2-1113 A2-ma-04 : « ab 09:00 » → 09:00 ; sans heure, rien n'est mesuré
   } catch (err) { r = { ok: false, fehler: err && err.message }; }
   if (r && !r.ok && r.fehler !== "Demo") toast(tt(r.fehler || "Status nicht gespeichert"), "warn");
 }

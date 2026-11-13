@@ -6,6 +6,13 @@ import { dayDate, isoDay } from "../../lib/dates.js";
 import { gleicherName } from "../../lib/format.js";
 import { schichtFindetStatt, schichtStartIso, checkinRef } from "../antraege/logic.js";
 
+/** AUDIT2-1113 A2-ma-04 — « ab 09:00 », « 09:00 », « 9 h » → « 09:00 » ; "" si l'Uhrzeit ne nomme pas un début seul.
+ *  Même lecture que lib/woche.js `abZeit` (non exportée), bornée à 24:00. Pur. */
+export function abZeit(u) {
+  const m = /^(?:ab\s+)?(\d{1,2})\s*[:hH.]\s*(\d{2})?$/i.exec(String(u == null ? "" : u).trim());
+  return m && +m[1] <= 24 && +(m[2] || 0) <= 59 ? `${m[1].padStart(2, "0")}:${m[2] || "00"}` : "";
+}
+
 /** Somme des non-lus : Disposition + Baustellen + Abteilungen. */
 export function teamUngelesenSumme({ dispo = 0, schichten = {}, abteilungen = [] } = {}) {
   const s = Object.values(schichten || {}).reduce((a, v) => a + (Number(v) || 0), 0);
@@ -55,10 +62,11 @@ function tagesSchichten(data, name, maId, jetzt) {
       const team = alle.filter((x) => x.block === e.block && x.tag === e.tag && !gleicherName(x.name, name) && schichtFindetStatt(x))
         .map((x) => ({ id: x.id, name: x.name, funktion: x.funktion || "" }));
       let sak; try { sak = sakraOf(week, e.block, e.tag, (data && data.stammdaten) || {}, alle); } catch { sak = null; }
-      return { id: e.id, weekTag: week.tag, block: e.block, tag: e.tag, baustelle: e.baustelle, von: e.von || "", bis: e.bis || "",
+      const von = e.von || abZeit(e.uhrzeit);   // AUDIT2-1113 A2-ma-04 : « ab 09:00 » commence à 09:00 (comme lib/woche.js abZeit)
+      return { id: e.id, weekTag: week.tag, block: e.block, tag: e.tag, baustelle: e.baustelle, von, bis: e.bis || "",
         uhrzeit: e.uhrzeit || "", tp: e.tp || "", funktion: e.funktion || "", team,
         sakra: sak && sak.name ? sak.name : "", binSakra: !!(sak && sak.name && gleicherName(sak.name, name)),
-        ref: checkinRef(week, e, maId), dd, startIso: schichtStartIso(dd, e.von) };
+        ref: checkinRef(week, e, maId), dd, startIso: von ? schichtStartIso(dd, von) : null };   // A2-ma-04 : sans heure, rien n'est mesuré (H1) — jamais 07:00 inventé
     })
     .sort((a, b) => String(a.von).localeCompare(String(b.von)));
 }
