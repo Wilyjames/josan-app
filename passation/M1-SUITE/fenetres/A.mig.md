@@ -1,5 +1,5 @@
 # FICHE DE FENÊTRE : A.mig (réécrite à CHAQUE battement ; la dernière version fait foi)
-- Mise à jour : 20:24Z (jumelle compte M4)
+- Mise à jour : 20:29Z (jumelle compte M4)
 - Session : jumelle sur le compte M4 (ancienne session du compte M1 arrêtée après PASSÉ 14:06Z), modèle claude-opus-5-5.
 - Coordinateur : M4 depuis 13:46Z (passation M1, confirmée par M1 13:51Z) ; RENDU, DEMANDE, BLOQUÉ → M4 par le bus.
 - Rôle et lot : relecture des migrations, sondes AVANT/APRÈS et diags, ordre de pose (FILE-37), numéros (travail/NUMEROS.md). Je ne pose JAMAIS ; je ne lis ni la prod ni le staging.
@@ -38,3 +38,4 @@
 - 20:12Z : OUI D5 432940 + 432950 @119849b2d2, sondes @757348536e. Numéros 433020/030/040 (ba-05, M2.a2-droits).
 - 20:14Z : 433020/030/040 RETIRÉS (ba-05 déjà remplacé par 429310/410/420).
 - 20:24Z : 432980 OUI (cond. banc KERN) @ba51b52bfc, sondes @cde8607bf8.
+- 20:29Z : 432990 NON en l'état (upsert juge tout comme neuf) ; v2 demandée à M1.a3-sql.
