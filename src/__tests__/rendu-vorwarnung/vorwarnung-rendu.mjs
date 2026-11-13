@@ -151,7 +151,8 @@ function warnMessen() {
   const arbzg = zeilen.filter((z) => z.getAttribute("data-art") === "arbzg");
   const box = (li) => { const z = li.querySelector(".sx-tun-zeile") || li; const s = getComputedStyle(z); const r = z.getBoundingClientRect();
     const v = li.querySelector(".sx-tun-verb"); const vs = v ? getComputedStyle(v) : null;
-    return { zeilenhoehe: vs ? vs.lineHeight : null, schrift: vs ? vs.fontSize : null, minHoehe: s.minHeight, hoehe: Math.round(r.height), pl: s.paddingLeft, pr: s.paddingRight, pt: s.paddingTop, pb: s.paddingBottom, links: Math.round(r.left), breite: Math.round(r.width), text: (li.innerText || "").replace(/\s+/g, " ").trim().slice(0, 120) }; };
+    const ic = li.querySelector(".sx-tun-ic"); const ir = ic ? ic.getBoundingClientRect() : null;
+    return { pastille: ir ? `${Math.round(ir.width)}x${Math.round(ir.height)}` : null, zeilenhoehe: vs ? vs.lineHeight : null, schrift: vs ? vs.fontSize : null, minHoehe: s.minHeight, hoehe: Math.round(r.height), pl: s.paddingLeft, pr: s.paddingRight, pt: s.paddingTop, pb: s.paddingBottom, links: Math.round(r.left), breite: Math.round(r.width), text: (li.innerText || "").replace(/\s+/g, " ").trim().slice(0, 120) }; };
   // Référence (M1 10:38Z) : la ligne « zuerst » de la même carte ; à défaut, une ligne « Pflicht nicht gedeckt » de la Lage (M1 10:36Z).
   const zuerst = document.querySelector('[data-anker="lage.heute-zuerst"] [data-anker="lage.heute-zuerst.zeile"]');
   const ref = zuerst || [...document.querySelectorAll('[data-anker="lage.tor"] li.sx-tun-li')].find((li) => /Pflicht nicht gedeckt/.test(li.textContent || "") && !li.matches('[data-anker="lage.heute-zuerst.warnung"]'));
