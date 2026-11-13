@@ -90,3 +90,5 @@ File du jeton App.jsx du 39 (mise à jour) : lot j → A2-ma-19 → css m2 → T
 - a3-lib (m1/a3-lib-38-1113 @f28aa348b9) : au 39 (ba-24 …e65s) ; M1.a3-lib arrêtée (incident nav n°2) → reprise par M1.a3-sql ; relectures s-lib37 (akte.js, baustellenArchiv.js) ; App.jsx rang 8. V4.
 - File du jeton App.jsx du 39 : lot j → A2-ma-19 → css m2 → T05 → D5 → design-stamm5-refus → T36 W3 → a3-lib.
 - D5 : épingle d4 6→8 OUI (banc neuf du lot ; 8 vérifiées par nom et ordre).
+- Lot j RENDU m2/lot-j-39-1113 @cbc4410971 (App.jsx 2 lignes remplacées, 22520 ; 4 bis 2116/2116, 5 rouges = base e380 ; nav 251 en attente). JETON App.jsx n°2 → a2-ma (…exwf) à 20:21Z.
+- D1 : 8 clés lohn:* AUS OUI (une par règle) SAUF lohn:urlaub_anteilig, sortie du 39 (contredit le refus du propriétaire du 11.11, AD-4) ; question à M4 (…yhaj).
