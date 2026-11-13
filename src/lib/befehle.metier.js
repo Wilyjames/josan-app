@@ -26,7 +26,7 @@
 //  le dit, avec sa raison — c'est la règle du §14.1 : « rien à faire » se
 //  déclare, il ne se devine pas.
 // ============================================================
-import { befehlDefinieren, OHNE } from "./befehle.js";
+import { befehlDefinieren, OHNE } from "./befehle.js"; import { schreibRechteAktuell } from "./roles.js";
 import { clean } from "./format.js"; import { rechtOderStandard } from "./rechteSpeicher.js";   // K3-FIX-BEISEITE 29.10 : Nachtrag genehmigen/ablehnen = nachtrag.entscheiden (RLS)
 import { durchfuehrungRepository, korrekturKontext } from "../modules/durchfuehrung/repository.js";
 import { fahrgemeinschaftenRepository } from "../modules/fahrgemeinschaft/repository.js";
@@ -71,7 +71,7 @@ export const schichtAendern = befehlDefinieren("schichtAendern", {
 export const durchfuehrungAbschliessen = befehlDefinieren("durchfuehrungAbschliessen", {
   bereich: "durchfuehrung",
   titel: "Durchführung feststellen",
-  rechte: ({ drole }, rechte) => rechte.fehler("durchfuehrung", drole),
+  rechte: ({ drole, overrides }, rechte) => rechte.fehler("durchfuehrung", drole, overrides === undefined ? schreibRechteAktuell() : overrides),   // A2-partiels-26 : les surcharges de la matrice, comme l'écran
   // §5.2 — le mois clos exige un motif ; la règle vit dans le repository
   // (elle doit tenir quel que soit l'appelant), on la consulte ici pour
   // refuser AVANT d'écrire plutôt qu'après.
