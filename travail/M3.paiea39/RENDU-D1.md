@@ -24,7 +24,7 @@ ROUGES (comparés à la base et à la prod coord/train-ecrans-5 @4c2d28014c) :
 |---|---|---|---|---|
 | w2-datenschicht | carte générée = relevé | ROUGE | vert | ROUGE (pas de D1 : echtzeitKarte vient de la paie 3) |
 | lauf4/liens | ④ | ROUGE | vert | ROUGE |
-| lauf4/liens | ⑩ | ROUGE | vert | (vert sur ac9e) |
+| lauf4/liens | ⑩ | ROUGE | vert | ROUGE |
 | lauf4/liens | ⑦ registre complet | vert | ROUGE | ROUGE |
 | lauf4/liens | ⑧ table de jeu | vert | vert | ROUGE ← NEUF |
 liens ⑦⑧ : registre et table générés en retard sur le code (portes d'écriture neuves du lot) ; ils se régénèrent à la pose (node scripts/v10/lauf4/liens.mjs).
