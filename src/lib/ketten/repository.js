@@ -725,7 +725,7 @@ const _kettenRoh = {
         rolle: DROLE_LABEL[rolle] || rolle, ref: zielId,
         vorher: txt(da.kontext && da.kontext.ersatz) || null,
         nachher: txt(neuKtx && neuKtx.ersatz) || null,
-        details: { kette: def.code, angefangen, ...(zielId !== da.id ? { vorherId: da.id } : null), ...(jaZurueck.length ? { jaZurueckgesetzt: jaZurueck } : null) } });   // FAUTE-A2-partiels-13 : les oui retombés sont NOMMÉS au Verlauf   if (jaZurueck.length) { try { await glockeFuerFehlendeFreigabe({ ...da, id: zielId, kontext: neuKtx }, jaZurueck.map((code) => { const d = schrittVon(def, code); return { code, grund: "falsche_rolle", bereich: d ? d.bereich : "" }; })); } catch (e) { console.warn("[kette] ja-zurück Glocke", e); } }   // FAUTE-A2-partiels-13 : qui peut redonner le oui est prévenu
+        details: { kette: def.code, angefangen, ...(zielId !== da.id ? { vorherId: da.id } : null), ...(jaZurueck.length ? { jaZurueckgesetzt: jaZurueck } : null) } });   if (jaZurueck.length) { try { await glockeFuerFehlendeFreigabe({ ...da, id: zielId, kontext: neuKtx }, jaZurueck.map((code) => { const d = schrittVon(def, code); return { code, grund: "falsche_rolle", bereich: d ? d.bereich : "" }; })); } catch (e) { console.warn("[kette] ja-zurück Glocke", e); } }   // FAUTE-A2-partiels-13 : les oui retombés sont NOMMÉS au Verlauf, et qui peut redonner le oui est prévenu (cloche)
       const frisch = findeK(nurListe(await sGet(KETTEN_KEY, null)), zielId);
       return { neu: false, geaendert: true, unveraendert: false,
         kette: { ...frisch, stand: ketteStand(frisch), zaehler: ketteZaehler(frisch) } };
