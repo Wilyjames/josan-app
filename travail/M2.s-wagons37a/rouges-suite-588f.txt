@@ -7,3 +7,6 @@ part-07 | src/__tests__/m2-t12/t12-etat-cible-pglite.test.js « ETAT-CIBLE.json 
 part-09 | src/__tests__/perf-0311/rls-app-state-pglite.test.js ③④ (médiane authorize/master 0.307 < 0.211) | rouge en charge seulement ; rejoué seul : VERT sur 7083743689 ET ee18deeb2c → rouge de charge
 part-10 | src/__tests__/rechte/c13-rolle-folgt-profilwechsel-pglite + c15-anon-tuer-zu-pglite (hook timeout 20 s, charge 13) | rejoués seuls : VERTS sur 7083743689 ET ee18deeb2c → rouges de charge
 part-11 | src/__tests__/sans-collision/sc1-ma-eigene-zeile-pglite (d) (STACK_TRACE_ERROR = timeout sous charge) | rejoué seul : VERT 50/50 sur 7083743689 ET ee18deeb2c → rouge de charge
+part-13 | src/__tests__/w2-datenschicht.test.js P04 (src/lib/echtzeitKarte.js : 2 clés chat:nach_abschluss* perdues au merge e9da8a6d86) | rouge sur 7083743689, VERT sur ee18 → rouge neuf de FICHIER EN AVAL : kette.sh le refait (vérifié : express 5899d6dff3 de chef-37 les a). À déclarer « fichier en aval, kette chef-37 » comme ⑬.
+part-13 | src/__tests__/v10.oeil-sol-propre-port-libre.test.js (3 : build refusé, VITE_SUPABASE_*_STAGING absentes) | rouge sur 7083743689 ET ee18 → préexistant (famille build-ohne-variablen)
+part-13 | src/__tests__/wortlaut-532-stammdaten-fiche-pglite.test.js ⑪ | rouge sur ee18 aussi → préexistant (connu)
