@@ -318,8 +318,8 @@ const A7_GEWOLLT = { qm: ["diagnose", "medizinisch"] };
 const A12_QM_LOHN = ["lohnauto", "loehne", "lohn", "lohnmonat"];
 const A12_KV = ["qm:lohnauto state:buero", "qm:lohnauto state:nachweis", "qm:loehne state:lohnkonfig", "qm:loehne state:nachweis",
   // 27.10.2026 A12 (coordination) : « state:lohnkosten (Aggregat) für qm lesbar » — personalkosten.select rendu.
-  "qm:lohn state:lohnfreigabe", "qm:lohn state:lohnkonfig", "qm:lohn state:nachweis",
-  "qm:lohnmonat state:lohnfreigabe", "qm:lohnmonat state:nachweis"];
+  "qm:lohn state:lohnkonfig", "qm:lohn state:nachweis",   // 13.11.2026 L-D7 v2 : state:lohnfreigabe est projetée (20261113433000) — lue « en part », plus un refus
+  "qm:lohnmonat state:nachweis"];
 const A12_AGGREGAT = ["qm:statkosten state:lohnkosten"];
 const BEKANNT_A7 = { qm: [...A12_QM_LOHN, "diagnose", "medizinisch"] };
 // 27.10.2026 (R3.2, 3b7963886) — coordination : qm garde dokumentation/koordination (Audit-Probe, Nachfassen), pas
