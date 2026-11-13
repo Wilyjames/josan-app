@@ -227,11 +227,8 @@ const jaNein = (v) => (v === true ? true : v === false ? false : null);
 export function nkWirksamkeitVeraltet(n) {
   if (!n || typeof n !== "object") return false;
   const w = n.wirksamkeit;
-  if (!w) return false;
-  const lebend = liste(n.massnahmen).filter((m) => m && !m.zurueckgezogenAm);
-  // AUDIT2-1113 A2-outils-01 (R3.3) : un contrôle POSITIF ne décrit plus l'état présent
-  //  dès qu'une mesure vivante est encore ouverte (ajoutée après lui).
-  if (w.wirksam === true && lebend.some((m) => !m.gemeldetAm)) return true;
+  if (!w) return false; const lebend = liste(n.massnahmen).filter((m) => m && !m.zurueckgezogenAm);   // AUDIT2-1113 A2-outils-01 (R3.3, jeton M1 13.11 04:58Z)
+  if (w.wirksam === true && lebend.some((m) => !m.gemeldetAm)) return true;   // un contrôle POSITIF ne décrit plus l'état présent tant qu'une mesure vivante est ouverte (lignes gardées : fichier cité par numéro)
   const am = txt(w.am);
   if (!am) return false;
   return lebend.some((m) => m.gemeldetAm && txt(m.gemeldetAm) > am);

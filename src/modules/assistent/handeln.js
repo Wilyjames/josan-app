@@ -106,9 +106,7 @@ export async function handelnBefehl(befehl, { tueren = null, karte = null } = {}
     if (typeof t[ANTRAG_TUER] !== "function") return befehl;   // sans la porte de l'hôte : le formulaire, comme avant
     const von = zeitWort(l.zeit);
     zeilen = [["Antrag", "Urlaub"], ["Wann", von]].filter(([, w]) => w);
-    // AUDIT2-1113 A2-outils-05 — DÉCISION DU PROPRIÉTAIRE 13.11 05:00Z : sans date, le formulaire Urlaub
-    //  S'OUVRE et le MA y choisit ses dates. Le contrôle ne refuse plus : il dit où se choisit le jour.
-    if (!von) pruefungen.push({ art: "zeit", stand: PRUEFUNG.OFFEN, text: "Ohne Datum: du wählst die Tage im Formular." });
+    if (!von) pruefungen.push({ art: "zeit", stand: PRUEFUNG.OFFEN, text: "Ohne Datum: du wählst die Tage im Formular." });   // AUDIT2-1113 A2-outils-05 — décision du propriétaire 13.11 05:00Z : sans date, le formulaire Urlaub s'ouvre et le MA y choisit ses dates
     auftrag = {
       id: "antrag-vorbereiten", titel: "Urlaubsformular öffnen", stufe: STUFE.AUSFUEHREN,
       schritte: [{ porte: ANTRAG_TUER, args: { art: "urlaub", zeit: l.zeit || null }, text: "Das Urlaubsformular öffnen" }],
@@ -134,7 +132,6 @@ export function entwurfSchliessen(speicher, id, ja, jetzt = null) {
   if (!id) return null;
   return auftragSetzen(speicher, id, ja ? STAND.ERLEDIGT : STAND.VERWORFEN, ja ? null : "Nein gesagt.", jetzt);
 }
-
 /** AUDIT2-1113 A2-outils-04 : après le « Ja », la ligne du brouillon prend l'état RÉEL du
  *  lauf — ERLEDIGT s'il a abouti, GESCHEITERT (avec son motif) sinon. Elle disait toujours
  *  « Erledigt », même quand la porte, l'ArbZG ou le destinataire avaient refusé. */

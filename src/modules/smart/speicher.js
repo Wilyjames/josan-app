@@ -29,10 +29,6 @@ export function auftragsbuchServerAn(karte = null) {
 let KONTO = null; let KONTO_LOKAL = null; let LETZTES_LADEN = 0;
 const LADE_ABSTAND_MS = 60 * 1000;
 
-// AUDIT2-1113 A2-outils-03 : UNE promesse d'import partagée — `kontoPruefen` lit la session à
-//  chaque appel, et des imports concurrents du même module n'ont pas à se doubler.
-let SB = null;
-const sbLaden = () => (SB ||= import("../../supabase.js").then((m) => m.supabase, (e) => { SB = null; throw e; }));
 async function rpc(name, args) {
   const supabase = await sbLaden();
   const { data, error } = await supabase.rpc(name, args);
@@ -51,6 +47,20 @@ function melden() {
 /** Pour le banc : remet l'enveloppe à zéro. */
 export function _kontoSpeicherVergessen() { KONTO = null; KONTO_LOKAL = null; LETZTES_LADEN = 0; KONTO_GELADEN_FUER = null; }
 
+export function geraeteSpeicher({ karte = null, jetzt = Date.now() } = {}) {
+  const lokal = lokalSpeicher();
+  if (!lokal || !auftragsbuchServerAn(karte)) return lokal;
+  if (!KONTO || KONTO_LOKAL !== lokal) { KONTO = kontoSpeicher({ lokal, rpc, konto: kontoId, melden }); KONTO_LOKAL = lokal; LETZTES_LADEN = 0; }
+  if (jetzt - LETZTES_LADEN >= LADE_ABSTAND_MS) { LETZTES_LADEN = jetzt; const warBereit = KONTO.bereit; const k = KONTO; KONTO.laden().then(() => { if (!warBereit && KONTO && KONTO.bereit) melden(); }, () => {}); kontoId().then((id) => { if (KONTO === k && id) KONTO_GELADEN_FUER = id; }, () => {}); } else kontoPruefen();   // AUDIT2-1113 A2-outils-03 (voir la fin du fichier)
+  return KONTO;
+}
+
+// AUDIT2-1113 A2-outils-03 — posé en FIN de fichier : les lignes du haut sont citées par numéro.
+// UNE promesse d'import partagée : `kontoPruefen` lit la session à chaque appel, et des imports
+//  concurrents du même module n'ont pas à se doubler.
+let SB = null;
+function sbLaden() { return (SB ||= import("../../supabase.js").then((m) => m.supabase, (e) => { SB = null; throw e; })); }
+
 // AUDIT2-1113 A2-outils-03 : le compte pour lequel l'enveloppe a été chargée. Sur un poste
 //  partagé, B se connecte dans le même onglet (l'Abmelden ne recharge pas la page) : l'enveloppe
 //  gardait le compte de A jusqu'au prochain `laden()` espacé de 60 s — B lisait et écrivait le
@@ -64,13 +74,4 @@ function kontoPruefen() {
     KONTO_GELADEN_FUER = id;
     k.laden().then(() => melden(), () => {});
   }, () => {});
-}
-
-export function geraeteSpeicher({ karte = null, jetzt = Date.now() } = {}) {
-  const lokal = lokalSpeicher();
-  if (!lokal || !auftragsbuchServerAn(karte)) return lokal;
-  if (!KONTO || KONTO_LOKAL !== lokal) { KONTO = kontoSpeicher({ lokal, rpc, konto: kontoId, melden }); KONTO_LOKAL = lokal; LETZTES_LADEN = 0; }
-  if (jetzt - LETZTES_LADEN >= LADE_ABSTAND_MS) { LETZTES_LADEN = jetzt; const warBereit = KONTO.bereit; const k = KONTO; KONTO.laden().then(() => { if (!warBereit && KONTO && KONTO.bereit) melden(); }, () => {}); kontoId().then((id) => { if (KONTO === k && id) KONTO_GELADEN_FUER = id; }, () => {}); }
-  else kontoPruefen();
-  return KONTO;
 }
