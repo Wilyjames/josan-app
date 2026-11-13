@@ -61,6 +61,15 @@ describe("hotfix 13.11 · Quelle fehlt — Dokumente sur l'app MA", () => {
     expect(b).toMatch(/Dokumente/);
     expect(quelleFehltGeteilt(["state:dokumente"], akteurRollen(DISPO)).lesefehler).toEqual(["state:dokumente"]);
   });
+  it("⑤ double rôle Dispo + MA en session Dispo : la vraie panne reste dite (relecture s-lib37, OUI M4 18:30Z)", () => {
+    const DOPPEL = { name: "Bank Doppel", rolle: "master", drole: "master", droles: ["master", "mitarbeiter"] };
+    setVerlaufAkteur(DOPPEL);
+    leseFehlerMelden("state:dokumente", fall());
+    const b = band();
+    expect(b).toMatch(/Quelle fehlt/);
+    expect(b).toMatch(/Dokumente/);
+    expect(quelleFehltGeteilt(["state:dokumente"], akteurRollen(DOPPEL)).lesefehler).toEqual(["state:dokumente"]);
+  });
   it("④ sans acteur (bancs, outils) : comme avant, Lesefehler", () => {
     expect(quelleFehltGeteilt(["state:dokumente"], []).lesefehler).toEqual(["state:dokumente"]);
   });
