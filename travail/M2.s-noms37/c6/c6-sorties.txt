@@ -1,0 +1,15 @@
+# C6 · sorties prod jouées par M1 le 13.11 à 09:20Z (requetes.sql md5 6d241e0f…)
+# CORRECTION : app_state.value est du TEXTE, d'où le cast ::jsonb ajouté par M1 (q0 à q3), sans autre changement.
+# ATTENTION : state:monatsabschluss n'est PAS dans app_state, donc q1 (mois clos) et q2 restent vides. read_from dit kvs:antraege=tables : les Anträge vivent dans une TABLE, et la copie app_state (10 lignes) n'est peut-être pas à jour. Refais q1 et q2 sur les tables kvs (voir src/lib/kvs* et les migrations).
+== q0.sql
+[ { "key": "app:stammdaten", "t": "object", "n": 20 }, { "key": "state:antraege", "t": "array", "n": 10 }, { "key": "state:conf", "t": "object", "n": 62 }, { "key": "state:conf2", "t": "object", "n": 135 }, { "key": "state:ist", "t": "object", "n": 577 }]
+
+== q1.sql
+[ { "ma_sans_vertrag": 41, "ma_qui_perdent": 0, "antraege_concernes": 0 }]
+
+== q2.sql
+[ { "mois_rouverts": 0, "encore_ouverts": 0 }]
+
+== q3.sql
+[ { "minijobs": 25 }]
+
