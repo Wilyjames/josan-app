@@ -1,5 +1,5 @@
 // ============================================================
-//  PR-ma-l-04 · BANC ROUGE VOULU (M2.t-urgent, 12.11.2026) — mesure seulement.
+//  PR-ma-l-04 · BANC (M2.t-urgent, 12.11.2026 ; vert le 13.11 par geteilt-ma, M2.s-secu37).
 //  Les écrans du Mitarbeiter (Heute, Team, Tank, Material, Profil, Dokument) tirent
 //  `geteilt-spaet` EN ENTIER (≈ 378 Ko gz sur le build du 34) à leur 1re ouverture.
 //  Jugé sur des NOMS de fichiers : manifeste d'un vrai `vite build` (build de BANC :
@@ -43,7 +43,7 @@ describe("PR-ma-l-04 · un écran du Mitarbeiter ne tire pas geteilt-spaet", () 
     expect(zeilen.filter((z) => z.fehlt).map((z) => z.quelle)).toEqual([]);
     expect(new Set(MA_SCHIRME.map(([r]) => r))).toEqual(new Set(["heute", "team", "tank", "material", "profil", "dokument"]));
   });
-  it("① ROUGE VOULU : aucun écran MA ne tire geteilt-spaet par ses imports statiques", () => {
+  it("① aucun écran MA ne tire geteilt-spaet par ses imports statiques", () => {
     const fautes = zeilen.filter((z) => z.spaet.length).map((z) => `${z.reiter} ${path.basename(z.quelle)} → ${z.spaet.join(", ")}`);
     expect(fautes, "écrans MA qui tirent geteilt-spaet").toEqual([]);
   });
