@@ -1,0 +1,90 @@
+{
+  "nachher": true,
+  "befund": [
+    {
+      "name": "tank-1-ma-390-hell",
+      "breite": 390,
+      "theme": "hell",
+      "scrollWidth": 390,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "tank-2-ma-390-hell",
+      "breite": 390,
+      "theme": "hell",
+      "scrollWidth": 390,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "tank-6-kontrolle-390-hell",
+      "breite": 390,
+      "theme": "hell",
+      "scrollWidth": 390,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "tank-1-ma-390-dunkel",
+      "breite": 390,
+      "theme": "dunkel",
+      "scrollWidth": 390,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "tank-2-ma-390-dunkel",
+      "breite": 390,
+      "theme": "dunkel",
+      "scrollWidth": 390,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "tank-6-kontrolle-390-dunkel",
+      "breite": 390,
+      "theme": "dunkel",
+      "scrollWidth": 390,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "tank-1-ma-1440-hell",
+      "breite": 1440,
+      "theme": "hell",
+      "scrollWidth": 1440,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "tank-2-ma-1440-hell",
+      "breite": 1440,
+      "theme": "hell",
+      "scrollWidth": 1440,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "tank-6-kontrolle-1440-hell",
+      "breite": 1440,
+      "theme": "hell",
+      "scrollWidth": 1440,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "tank-1-ma-1440-dunkel",
+      "breite": 1440,
+      "theme": "dunkel",
+      "scrollWidth": 1440,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "tank-2-ma-1440-dunkel",
+      "breite": 1440,
+      "theme": "dunkel",
+      "scrollWidth": 1440,
+      "themaNachgesetzt": false
+    },
+    {
+      "name": "tank-6-kontrolle-1440-dunkel",
+      "breite": 1440,
+      "theme": "dunkel",
+      "scrollWidth": 1440,
+      "themaNachgesetzt": false
+    }
+  ],
+  "fremd": []
+}
