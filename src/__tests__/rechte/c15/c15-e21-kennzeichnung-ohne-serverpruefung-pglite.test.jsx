@@ -26,6 +26,13 @@
 //    muss SERVER_GEPRUEFT_WENN_SCHARF[<tür>] sein ; ohneServerpruefung(e,
 //    scharfeTueren) und der Editor (c15Scharf, sonst c15_tuer_zu gelesen)
 //    kennzeichnen genau nach dem Schalterzustand.
+//  ①c READ_FROM-SCHALTER (E7 432980, 13.11.2026 ; OUI M4 …b7a2 Punkt 5, Bedingungen A.mig …w1ht) :
+//    eine Funktion, deren ERSTE Anweisung genau die Garde der Form T12 ist —
+//    `if not coalesce((select c.value ->> '<clé>' = 'an' from public.app_config c
+//    where c.key = 'read_from'), false) then return …; end if;` — prüft nur, wenn
+//    read_from[<clé>] = "an" ist (Saat: AUS). Wie eine C15-Tür, aber ohne Editor-Leser :
+//    ein solches Recht steht NICHT in SERVER_GEPRUEFT ; mit dem Schalter AN wird es gemessen.
+//    Eine Garde weiter unten (nach dem hat_recht) zählt NICHT : dann ist das Recht geprüft.
 //  ② der Editor zeigt das Zeichen bei jedem anderen Sonderrecht, und nur dort ;
 //  ③ nichts anderes ändert sich: dieselben Haken, dieselbe Zahl.
 // ============================================================================
@@ -51,6 +58,10 @@ let ausGemessen;    // Messung über die Kandidaten, Schalter wie die Saat (alle
 let jeTuer;         // Tür → Rechte, die NUR mit dieser Tür scharf dazukommen
 let alleGemessen;   // Messung über die Kandidaten, alle Türen scharf
 let gelesen;        // c15ScharfeTuerenLesen über ein rpc auf PGlite, alle Türen scharf
+let hinterRf;       // ①c Recht → read_from-Schlüssel (Form T12, erste Anweisung), Schalter AUS, hinter denen es allein steht
+let rfSchluessel;   // ①c alle read_from-Schlüssel, die als erste Anweisung einer Funktion stehen
+let rfSaat;         // ①c Schlüssel → AN in der Saat ?
+let rfAnGemessen;   // ①c Messung über die Sonderrechte des Codes, alle read_from-Schalter AN
 const { SONDERRECHTE, SERVER_GEPRUEFT, ohneServerpruefung, rechteKatalog } = KATALOG;
 const WENN_SCHARF = KATALOG.SERVER_GEPRUEFT_WENN_SCHARF || {};
 
@@ -59,6 +70,8 @@ const SCHARF_IN_FIXTURE = Object.freeze([]);
 
 // Erste Anweisung `if not [public.]c15_tuer_zu('<tür>') then return …; end if;`
 const TUER_ZUERST = /^\s*(?:declare\b[\s\S]*?)?\bbegin\s+if\s+not\s+(?:public\.)?c15_tuer_zu\(\s*'([a-z0-9_]+)'\s*\)\s+then\s+return\b[^;]*;(?:\s*--[^\n]*)?\s*end\s+if\s*;/i;
+// ①c Erste Anweisung = die Garde der Form T12 (nur diese genaue Form ; A.mig …w1ht ①)
+const T12_ZUERST = /^\s*(?:declare\b[\s\S]*?)?\bbegin\s+if\s+not\s+coalesce\(\s*\(\s*select\s+c\.value\s*->>\s*'([^']+)'\s*=\s*'an'\s+from\s+public\.app_config\s+c\s+where\s+c\.key\s*=\s*'read_from'\s*\)\s*,\s*false\s*\)\s+then\s+return\b[^;]*;(?:\s*--[^\n]*)?\s*end\s+if\s*;/i;
 
 beforeAll(async () => {
   const db = new PGlite({ extensions: { pgcrypto } });
@@ -87,29 +100,36 @@ beforeAll(async () => {
         (has_function_privilege('anon', p.oid, 'execute') or has_function_privilege('authenticated', p.oid, 'execute')) offen,
         exists (select 1 from pg_trigger t where t.tgfoid = p.oid) trig
       from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public'`)).rows
-    .map((f) => ({ ...f, tuer: (f.prosrc.match(TUER_ZUERST) || [])[1] || null, einstieg: f.offen || f.trig || ruf(f.proname).test(pols) }));
+    .map((f) => ({ ...f, tuer: (f.prosrc.match(TUER_ZUERST) || [])[1] || null, rf: (f.prosrc.match(T12_ZUERST) || [])[1] || null,
+      einstieg: f.offen || f.trig || ruf(f.proname).test(pols) }));
+  rfSchluessel = [...new Set(funcs.map((f) => f.rf).filter(Boolean))].sort();
+  const rfLesen = async () => new Map(await Promise.all(rfSchluessel.map(async (k) => [k,
+    (await db.query(`select coalesce((select c.value ->> $1 = 'an' from public.app_config c where c.key = 'read_from'), false) a`, [k])).rows[0].a === true])));
+  rfSaat = await rfLesen();
   const tabs = (await db.query(`select table_name from information_schema.tables where table_schema = 'public'
       and table_name in ('app_state_lesematrix', 'app_state_schreibmatrix', 'app_state_eigen_spec', 'app_state_teilrecht')`)).rows
     .map((r) => r.table_name);
   const edge = fs.readdirSync(FUNCS).filter((d) => fs.existsSync(path.join(FUNCS, d, "index.ts")))
     .map((d) => fs.readFileSync(path.join(FUNCS, d, "index.ts"), "utf8")).join("\n");
   // messen(t, rechte) : { gemessen, hinter } bei der Schaltertafel t.
-  const messen = async (t, rechte) => {
+  const messen = async (t, rechte, rfStand = rfSaat) => {
     // wirkt(f) : greift die Prüfung in f ? { an, tueren } — an = sie greift,
     // tueren = die AUS-Türen, hinter denen sie allein steht.
     const memo = new Map();
     const wirkt = (f, unterwegs = new Set()) => {
       if (memo.has(f.oid)) return memo.get(f.oid);
       let r;
-      if (f.tuer) r = { an: t.get(f.tuer) === true, tueren: [f.tuer] };
-      else if (f.einstieg) r = { an: true, tueren: [] };
+      if (f.tuer) r = { an: t.get(f.tuer) === true, tueren: [f.tuer], rf: [] };
+      else if (f.rf) r = { an: rfStand.get(f.rf) === true, tueren: [], rf: [f.rf] };   // ①c
+      else if (f.einstieg) r = { an: true, tueren: [], rf: [] };
       else {
         const rufer = funcs.filter((g) => g.oid !== f.oid && !unterwegs.has(g.oid) && ruf(f.proname).test(g.prosrc));
-        if (!rufer.length) r = { an: true, tueren: [] };   // kein Rufer gefunden : vorsichtig als Prüfung zählen
+        if (!rufer.length) r = { an: true, tueren: [], rf: [] };   // kein Rufer gefunden : vorsichtig als Prüfung zählen
         else {
           const u = new Set([...unterwegs, f.oid]);
           const rs = rufer.map((g) => wirkt(g, u));
-          r = rs.some((x) => x.an) ? { an: true, tueren: [] } : { an: false, tueren: [...new Set(rs.flatMap((x) => x.tueren))].sort() };
+          r = rs.some((x) => x.an) ? { an: true, tueren: [], rf: [] }
+            : { an: false, tueren: [...new Set(rs.flatMap((x) => x.tueren))].sort(), rf: [...new Set(rs.flatMap((x) => x.rf))].sort() };
         }
       }
       if (!unterwegs.size) memo.set(f.oid, r);
@@ -117,6 +137,7 @@ beforeAll(async () => {
     };
     const g = new Set();
     const hinter = new Map();
+    const hinterR = new Map();   // ①c
     for (const recht of rechte) {
       const lit = "'" + recht + "'";
       const treffer = funcs.filter((f) => f.prosrc.includes(lit)).map((f) => wirkt(f));
@@ -127,11 +148,16 @@ beforeAll(async () => {
       for (const tb of tabs) mt += (await db.query(`select count(*)::int n from public.${tb} x where position($1 in x::text) > 0`, [recht])).rows[0].n;
       const ed = new RegExp(`(rechtFuer|p_recht:)\\s*\\(?\\s*"${recht.replace(/\./g, "\\.")}"`).test(edge);
       if (fn + pol + mt > 0 || ed) g.add(recht);
-      else if (treffer.length) hinter.set(recht, [...new Set(treffer.flatMap((x) => x.tueren))].sort());
+      else if (treffer.length) {
+        const tu = [...new Set(treffer.flatMap((x) => x.tueren))].sort(), rk = [...new Set(treffer.flatMap((x) => x.rf))].sort();
+        if (tu.length || !rk.length) hinter.set(recht, tu);   // C15-Türen : wie bisher (ohne Tür und ohne Schalter → ② sagt es)
+        if (rk.length) hinterR.set(recht, rk);                // ①c read_from-Schalter
+      }
     }
-    return { gemessen: g, hinter };
+    return { gemessen: g, hinter, hinterRf: hinterR };
   };
-  ({ gemessen, hinter: hinterSchalter } = await messen(tafel, SONDERRECHTE.map((s) => s.recht)));
+  ({ gemessen, hinter: hinterSchalter, hinterRf } = await messen(tafel, SONDERRECHTE.map((s) => s.recht)));
+  rfAnGemessen = (await messen(tafel, SONDERRECHTE.map((s) => s.recht), new Map(rfSchluessel.map((k) => [k, true])))).gemessen;   // ①c
 
   // ①b · SCHARF. Kandidaten: jedes Sonderrecht des Katalogs (Code und Server-Tabelle).
   kandidaten = [...new Set([...SONDERRECHTE.map((s) => s.recht),
@@ -181,6 +207,33 @@ describe("C15 · E21 · ① die Liste ist gemessen", () => {
     const ohne = SONDERRECHTE.filter((s) => ohneServerpruefung({ ...s, art: "sonder" }));
     expect(ohne.length).toBe(SONDERRECHTE.length - SERVER_GEPRUEFT.length);
     expect(ohne.length).toBeGreaterThan(SERVER_GEPRUEFT.length);
+  });
+});
+
+describe("C15 · E21 · ①c read_from-Schalter der Form T12 (E7 432980, OUI M4, Bedingungen A.mig)", () => {
+  const KOPF = "declare v int; begin\n  ";
+  const GARDE = "if not coalesce((select c.value ->> 'x:y' = 'an' from public.app_config c where c.key = 'read_from'), false) then\n    return new;   -- AUS\n  end if;\n";
+  const PRUEF = "if coalesce(public.hat_recht('sonder.z'), false) then return new; end if;\n";
+  it("nur die genaue Garde als ERSTE Anweisung zählt (Mutanten : ohne Garde, Garde nach dem hat_recht, andere Form)", () => {
+    expect((KOPF + GARDE + PRUEF + "end").match(T12_ZUERST)?.[1]).toBe("x:y");
+    expect(KOPF + PRUEF + "end", "ohne Garde").not.toMatch(T12_ZUERST);
+    expect(KOPF + PRUEF + GARDE + "end", "Garde NACH dem hat_recht").not.toMatch(T12_ZUERST);
+    expect(KOPF + GARDE.replace("= 'an'", "= 'ein'") + PRUEF + "end", "andere Form").not.toMatch(T12_ZUERST);
+    expect(KOPF + GARDE.replace("c.key = 'read_from'", "c.key = 'andere'") + PRUEF + "end", "anderer Schlüssel").not.toMatch(T12_ZUERST);
+  });
+  it("432980 : sonder.note_korrigieren steht hinter read_from[notation:note_korrigieren_server], Saat AUS — NICHT in SERVER_GEPRUEFT", () => {
+    expect(hinterRf.get("sonder.note_korrigieren")).toEqual(["notation:note_korrigieren_server"]);
+    expect(rfSaat.get("notation:note_korrigieren_server")).toBe(false);
+    expect(gemessen.has("sonder.note_korrigieren")).toBe(false);
+    expect(SERVER_GEPRUEFT.includes("sonder.note_korrigieren")).toBe(false);
+  });
+  it("jedes Recht hinter einem read_from-Schalter : Schalter in der Saat AUS, nicht in SERVER_GEPRUEFT, mit dem Schalter AN gemessen", () => {
+    for (const [recht, keys] of hinterRf) {
+      expect(keys.length, recht).toBeGreaterThan(0);
+      for (const k of keys) expect(rfSaat.get(k), recht + " → " + k).toBe(false);
+      expect(SERVER_GEPRUEFT.includes(recht), recht).toBe(false);
+      expect(rfAnGemessen.has(recht), recht + " mit " + keys.join("/") + " AN").toBe(true);
+    }
   });
 });
 
