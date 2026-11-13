@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-11-13 01:52.
+Compile le 2026-11-13 02:01.
 
 ## Le compte
 
@@ -36,7 +36,7 @@ Leur preuve se lie par le TITRE dans les dossiers, jamais par le numero.
 ## Le code sans loi
 
 Modules de src/modules sans UNE citation du Wortlaut :
-arbeitsunfall, bautagebuch, geraet, ma-einreichen, ma-profil, ma-suche, maHeute, maTabbar, maTabbarB2, maTeamB2, rueckgaengig
+bautagebuch, geraet, ma-einreichen, ma-profil, ma-suche, maHeute, maTabbar, maTabbarB2, maTeamB2, rueckgaengig
 
 ## Les regles prouvees SEULEMENT par une revendication de Revier
 

@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-13T00:51:49.957Z",
+ "erzeugtAm": "2026-11-13T01:01:35.034Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3885,
+  "ancresDansLeCode": 3878,
   "vues": 77,
   "ancresIntrouvables": 215,
   "avecCandidate": 48,
@@ -7481,11 +7481,6 @@
     "zeile": 169
    },
    {
-    "anker": "krank.arbeitsunfall",
-    "datei": "src/modules/arbeitsunfall/components/KrankUnfallFeld.jsx",
-    "zeile": 17
-   },
-   {
     "anker": "kundenmodus",
     "datei": "src/components/KundenModus.jsx",
     "zeile": 81
@@ -12890,21 +12885,6 @@
     "zeile": 3101
    },
    {
-    "anker": "verbandbuch",
-    "datei": "src/modules/arbeitsunfall/components/Verbandbuch.jsx",
-    "zeile": 27
-   },
-   {
-    "anker": "verbandbuch.pdf",
-    "datei": "src/modules/arbeitsunfall/components/Verbandbuch.jsx",
-    "zeile": 31
-   },
-   {
-    "anker": "verbandbuch.zeile",
-    "datei": "src/modules/arbeitsunfall/components/Verbandbuch.jsx",
-    "zeile": 43
-   },
-   {
     "anker": "verbunden",
     "datei": "src/modules/smart/components/VerbundenKnopf.jsx",
     "zeile": 52
@@ -14717,21 +14697,6 @@
     "anker": "urlaubverw",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 3101
-   },
-   {
-    "anker": "verbandbuch",
-    "datei": "src/modules/arbeitsunfall/components/Verbandbuch.jsx",
-    "zeile": 27
-   },
-   {
-    "anker": "verbandbuch.pdf",
-    "datei": "src/modules/arbeitsunfall/components/Verbandbuch.jsx",
-    "zeile": 31
-   },
-   {
-    "anker": "verbandbuch.zeile",
-    "datei": "src/modules/arbeitsunfall/components/Verbandbuch.jsx",
-    "zeile": 43
    },
    {
     "anker": "verbunden",
@@ -22924,21 +22889,6 @@
     "zeile": 3101
    },
    {
-    "anker": "verbandbuch",
-    "datei": "src/modules/arbeitsunfall/components/Verbandbuch.jsx",
-    "zeile": 27
-   },
-   {
-    "anker": "verbandbuch.pdf",
-    "datei": "src/modules/arbeitsunfall/components/Verbandbuch.jsx",
-    "zeile": 31
-   },
-   {
-    "anker": "verbandbuch.zeile",
-    "datei": "src/modules/arbeitsunfall/components/Verbandbuch.jsx",
-    "zeile": 43
-   },
-   {
     "anker": "verbunden",
     "datei": "src/modules/smart/components/VerbundenKnopf.jsx",
     "zeile": 52
@@ -27144,21 +27094,6 @@
     "zeile": 52
    },
    {
-    "anker": "verbandbuch",
-    "datei": "src/modules/arbeitsunfall/components/Verbandbuch.jsx",
-    "zeile": 27
-   },
-   {
-    "anker": "verbandbuch.pdf",
-    "datei": "src/modules/arbeitsunfall/components/Verbandbuch.jsx",
-    "zeile": 31
-   },
-   {
-    "anker": "verbandbuch.zeile",
-    "datei": "src/modules/arbeitsunfall/components/Verbandbuch.jsx",
-    "zeile": 43
-   },
-   {
     "anker": "verbunden",
     "datei": "src/modules/smart/components/VerbundenKnopf.jsx",
     "zeile": 52
@@ -27798,21 +27733,6 @@
     "anker": "alle-zurueckziehen",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
     "zeile": 129
-   },
-   {
-    "anker": "arbeitsunfall.blatt",
-    "datei": "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx",
-    "zeile": 57
-   },
-   {
-    "anker": "arbeitsunfall.fertig",
-    "datei": "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx",
-    "zeile": 68
-   },
-   {
-    "anker": "arbeitsunfall.senden",
-    "datei": "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx",
-    "zeile": 91
    },
    {
     "anker": "bild.zuschnitt",
@@ -34031,21 +33951,6 @@
     "zeile": 3101
    },
    {
-    "anker": "verbandbuch",
-    "datei": "src/modules/arbeitsunfall/components/Verbandbuch.jsx",
-    "zeile": 27
-   },
-   {
-    "anker": "verbandbuch.pdf",
-    "datei": "src/modules/arbeitsunfall/components/Verbandbuch.jsx",
-    "zeile": 31
-   },
-   {
-    "anker": "verbandbuch.zeile",
-    "datei": "src/modules/arbeitsunfall/components/Verbandbuch.jsx",
-    "zeile": 43
-   },
-   {
     "anker": "verbunden",
     "datei": "src/modules/smart/components/VerbundenKnopf.jsx",
     "zeile": 52
@@ -38285,21 +38190,6 @@
     "zeile": 3101
    },
    {
-    "anker": "verbandbuch",
-    "datei": "src/modules/arbeitsunfall/components/Verbandbuch.jsx",
-    "zeile": 27
-   },
-   {
-    "anker": "verbandbuch.pdf",
-    "datei": "src/modules/arbeitsunfall/components/Verbandbuch.jsx",
-    "zeile": 31
-   },
-   {
-    "anker": "verbandbuch.zeile",
-    "datei": "src/modules/arbeitsunfall/components/Verbandbuch.jsx",
-    "zeile": 43
-   },
-   {
     "anker": "verbunden",
     "datei": "src/modules/smart/components/VerbundenKnopf.jsx",
     "zeile": 52
@@ -39781,21 +39671,6 @@
     "anker": "urlaubverw",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 3101
-   },
-   {
-    "anker": "verbandbuch",
-    "datei": "src/modules/arbeitsunfall/components/Verbandbuch.jsx",
-    "zeile": 27
-   },
-   {
-    "anker": "verbandbuch.pdf",
-    "datei": "src/modules/arbeitsunfall/components/Verbandbuch.jsx",
-    "zeile": 31
-   },
-   {
-    "anker": "verbandbuch.zeile",
-    "datei": "src/modules/arbeitsunfall/components/Verbandbuch.jsx",
-    "zeile": 43
    },
    {
     "anker": "verbunden",
@@ -44155,21 +44030,6 @@
     "zeile": 3101
    },
    {
-    "anker": "verbandbuch",
-    "datei": "src/modules/arbeitsunfall/components/Verbandbuch.jsx",
-    "zeile": 27
-   },
-   {
-    "anker": "verbandbuch.pdf",
-    "datei": "src/modules/arbeitsunfall/components/Verbandbuch.jsx",
-    "zeile": 31
-   },
-   {
-    "anker": "verbandbuch.zeile",
-    "datei": "src/modules/arbeitsunfall/components/Verbandbuch.jsx",
-    "zeile": 43
-   },
-   {
     "anker": "verbunden",
     "datei": "src/modules/smart/components/VerbundenKnopf.jsx",
     "zeile": 52
@@ -46136,7 +45996,7 @@
      "2026-11-26|lohn|funktion|lohn-export-csv#v3",
      "2026-11-26|lohn|funktion|lohn-export-datev#v3"
     ],
-    "ancresDeLaVue": 163,
+    "ancresDeLaVue": 160,
     "candidates": [
      {
       "anker": "chefin-lohn-abzuege",
@@ -46335,7 +46195,7 @@
      "2026-11-26|gf|veraltet|verwaltungRepository.dokumentTypSpeichern#kontrolle",
      "2026-11-26|gf|veraltet|verwaltungRepository.dokumentTypSpeichern#kontrolle"
     ],
-    "ancresDeLaVue": 132,
+    "ancresDeLaVue": 129,
     "candidates": [
      {
       "anker": "verwaltung-dokument-entfernen-retour",
@@ -46388,7 +46248,7 @@
      "2026-11-26|lohn|funktion|lohn-buero-pruefen#v3",
      "2026-11-26|lohn|funktion|lohn-buero-pruefung-aufheben#v3"
     ],
-    "ancresDeLaVue": 163,
+    "ancresDeLaVue": 160,
     "candidates": [
      {
       "anker": "lohn.buero-personal.satz-ab",
@@ -46568,7 +46428,7 @@
     "gestes": [
      "2026-11-29|verwaltung|pruefungsschein-lesen|M10#v3"
     ],
-    "ancresDeLaVue": 132,
+    "ancresDeLaVue": 129,
     "candidates": [
      {
       "anker": "kette.fehlgeschlagen",
@@ -47245,7 +47105,7 @@
      "2026-12-07|verwaltung|erfahrung-dunkel|verwaltung#v3",
      "2026-12-07|verwaltung|erfahrung-140|verwaltung#v3"
     ],
-    "ancresDeLaVue": 132,
+    "ancresDeLaVue": 129,
     "candidates": [
      {
       "anker": "schulungen",
@@ -47657,7 +47517,7 @@
      "2026-11-27|gf|vorschuss-entscheiden|M04#v3",
      "2026-11-27|gf|vorschuss-entscheiden|M07#v3"
     ],
-    "ancresDeLaVue": 163,
+    "ancresDeLaVue": 160,
     "candidates": [
      {
       "anker": "lohn-abzuege.vorschuss.",
@@ -47717,7 +47577,7 @@
      "2026-11-26|lohn|ohne-grund|bueroRepository.loeschen#kontrolle",
      "2026-11-26|lohn|passage|bueroRepository.loeschen#kontrolle"
     ],
-    "ancresDeLaVue": 163,
+    "ancresDeLaVue": 160,
     "candidates": [
      {
       "anker": "lohn-buero-abschluss",
@@ -48096,7 +47956,7 @@
      "2026-12-11|mitarbeiter|chat-lesen|material-B08-M06#woche3",
      "2026-12-13|einsatzleiter|unbest-erinnern|KW01-2027-M10#woche3"
     ],
-    "ancresDeLaVue": 233,
+    "ancresDeLaVue": 230,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
@@ -48167,7 +48027,7 @@
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle",
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 233,
+    "ancresDeLaVue": 230,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
@@ -48762,7 +48622,7 @@
      "2026-11-27|qm|falscher-akteur|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle",
      "2026-11-27|gf|veraltet|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle"
     ],
-    "ancresDeLaVue": 132,
+    "ancresDeLaVue": 129,
     "candidates": [
      {
       "anker": "verwaltung-dokument-entfernen-retour",
@@ -48842,7 +48702,7 @@
      "2026-12-11|lohn|vorschuss-lesen|M09#woche3",
      "2026-12-15|mitarbeiter|vorschuss-lesen|M09#woche3"
     ],
-    "ancresDeLaVue": 163,
+    "ancresDeLaVue": 160,
     "candidates": [
      {
       "anker": "bk-summe",
