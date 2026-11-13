@@ -16,9 +16,14 @@
 //     retiré par le dépôt des notifications (`meldungenVomTyp` puis
 //     `zurueckziehenAlle`, la porte de retrait que `schichtGlockenErledigen`
 //     utilise déjà) ;
-//   ② celui qui n'avait pas confirmé retrouve sa cloche « bitte bestätigen »,
-//     posée par la fonction d'envoi de l'appelant (`zuweisen` : dans App.jsx,
-//     `zuweisungStill(schichtZuweisungNotif(…))`, la porte de la pose) ;
+//   ② celui qui n'avait pas confirmé retrouve sa cloche « bitte bestätigen »
+//     si elle a été retirée : on la repose par `melde`, la porte même du bouton
+//     « Plan an alle senden » (planSenden.js : `melde(avis)`), qui ne laisse
+//     partir une cloche d'affectation QUE si le plan a déjà été envoyé à cet
+//     homme (`schichtFreigegeben`). La planification reste silencieuse
+//     (planStille.js) : rien ne sonne qui n'avait déjà sonné. Une cloche
+//     encore ouverte qui couvre la Schicht (cloche groupée `ziel.schichten`)
+//     n'est pas doublée ;
 //   ③ les clés de déduplication de l'écran (retrait et pose) sont rendues :
 //     une VRAIE suppression plus tard préviendra de nouveau.
 //  Celui qui avait confirmé garde sa confirmation (conf2 n'a jamais été
@@ -30,6 +35,7 @@
 import { effektiveZelle } from "../../lib/woche.js";
 import { clean } from "../../lib/format.js";
 import { notificationsRepository } from "../notifications/repository.js";
+import { schichtZuweisungNotif, SCHICHT_ANTWORT_TYPEN } from "../notifications/ereignisse.js";
 
 export const ENTFERNT_TYP = "schicht_entfernt";
 
@@ -65,18 +71,32 @@ export function entferntAvisIds(liste, { maId, weekTag, block, tag } = {}) {
     .map((n) => n.id);
 }
 
+/** Une cloche « bitte bestätigen » encore ouverte couvre-t-elle CETTE Schicht de cette personne ?
+ *  Cloche simple (ziel.block/tag) ou groupée (ziel.schichten). */
+export function glockeOffen(liste, { maId, weekTag, block, tag, pi = 0 } = {}) {
+  const id = clean(maId);
+  if (!id) return false;
+  return (Array.isArray(liste) ? liste : []).some((n) => {
+    if (!n || n.zurueckgezogen_am || n.an !== "ma:" + id || !SCHICHT_ANTWORT_TYPEN.includes(n.typ)) return false;
+    const z = n.ziel || {};
+    if (String(z.weekTag) !== String(weekTag)) return false;
+    if (Array.isArray(z.schichten) && z.schichten.length) return z.schichten.some((x) => x && Number(x.block) === Number(block) && Number(x.tag) === Number(tag) && Number(x.pi == null ? 0 : x.pi) === Number(pi));
+    return Number(z.block) === Number(block) && Number(z.tag) === Number(tag);
+  });
+}
+
 /** L'annulation d'une suppression, côté avis.
  *  @param {object}   p
  *  @param {Array}    p.eintraege   les photos de l'annulation `{ wi, bi, vorher, nachher }`
  *  @param {Function} p.weekTagVon  (eintrag) => le tag de la semaine
  *  @param {Function} [p.maIdVon]   (name) => id, quand la case n'en porte pas
  *  @param {Function} p.bestaetigt  (personne) => true si elle avait confirmé
- *  @param {Function} p.zuweisen    (personne) => pose la cloche « bitte bestätigen »
+ *  @param {Function} p.melde       la porte d'envoi de l'écran (celle du bouton « Plan an alle senden »)
  *  @param {object}   [p.schluessel] { entfernt: Set, zuweis: Set } — les clés de dédup de l'écran
  *  @param {object}   [p.repo]      le dépôt des notifications
  *  @returns {Promise<{personen:number, zurueckgezogen:number, zugewiesen:number}>} */
 export async function meldeWieder({ eintraege = [], weekTagVon, maIdVon = null, bestaetigt = () => false,
-  zuweisen = null, schluessel = null, repo = notificationsRepository } = {}) {
+  melde = null, schluessel = null, repo = notificationsRepository } = {}) {
   const personen = [];
   for (const e of Array.isArray(eintraege) ? eintraege : []) {
     if (!e) continue;
@@ -111,15 +131,23 @@ export async function meldeWieder({ eintraege = [], weekTagVon, maIdVon = null, 
     console.warn("[rueckgaengig] Entfernt-Hinweis blieb stehen", err);
   }
 
-  // ② qui n'avait pas confirmé retrouve sa cloche « bitte bestätigen »
+  // ② qui n'avait pas confirmé retrouve sa cloche, si elle n'est plus là
   let zugewiesen = 0;
-  for (const p of personen) {
-    let ja;
-    try { ja = !!bestaetigt(p); } catch { ja = false; }
-    if (ja || typeof zuweisen !== "function") continue;
-    if (schluessel && schluessel.zuweis && typeof schluessel.zuweis.add === "function")
-      schluessel.zuweis.add(`${p.weekTag}:${p.block}:${p.tag}:${p.maId}`);
-    try { zuweisen(p); zugewiesen++; } catch (err) { console.warn("[rueckgaengig] Zuweisung nicht gesendet", err); }
+  const offen = personen.filter((p) => { try { return !bestaetigt(p); } catch { return true; } });
+  if (offen.length && typeof melde === "function") {
+    let glocken = null;
+    try { glocken = await repo.meldungenVomTyp(SCHICHT_ANTWORT_TYPEN); } catch (err) { console.warn("[rueckgaengig] Glocken nicht lesbar", err); }
+    if (Array.isArray(glocken)) {   // illisible : on ne repose rien plutôt que doubler une cloche
+      for (const p of offen) {
+        if (glockeOffen(glocken, p)) continue;
+        if (schluessel && schluessel.zuweis && typeof schluessel.zuweis.add === "function")
+          schluessel.zuweis.add(`${p.weekTag}:${p.block}:${p.tag}:${p.maId}`);
+        try {
+          const ok = await melde(schichtZuweisungNotif(p.maId, p.baustelle, { wi: p.wi, weekTag: p.weekTag, block: p.block, tag: p.tag }));
+          if (ok !== false) zugewiesen++;
+        } catch (err) { console.warn("[rueckgaengig] Zuweisung nicht gesendet", err); }
+      }
+    }
   }
   return { personen: personen.length, zurueckgezogen, zugewiesen };
 }
