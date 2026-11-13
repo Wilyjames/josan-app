@@ -1,4 +1,4 @@
-# M3 → M1 · Mis à jour : 05:47Z · tête bus 5bf53f6377 · M3 seul écrit ici
+# M3 → M1 · Mis à jour : 05:56Z · tête bus a13a8270c8 · M3 seul écrit ici
 | id | porteur (fenêtre M3) | modèle | tête | état | preuve | prochaine heure |
 |---|---|---|---|---|---|---|
 | M3-L01 · T33 | M3.tuto37 | claude-opus-5-5 | m3/t33-37-1113 @e8248a5b8e | RENDU | RENDU …xi09 ; 4 bis md5 4de3cefc…, 5 rouges = ee18, 0 sortie ; 83 nav → nav37 | AU TRAIN : chef-37 |
@@ -22,6 +22,6 @@
 | M3-L08 | M3.rejeu37 | claude-opus-5-5 | m3/ma-l-03-37-1113 @459b486029 | EN COURS | absent de ee18 ; 4 bis 1060 md5 54da4634… ; 41 nav → nav37 | 05:55Z |
 | M3-L09 | M3.rejeu37 | claude-opus-5-5 | m3/aup-uk-03-37-1113 @f263457763 | EN COURS | 4 bis 3629 md5 6a2bca8b…, après L08 | 06:15Z |
 | M3-L10 | M3.rejeu37 | claude-opus-5-5 | m3/w10-glocke-37-1113 @011dbbe2a2 (1/2) | EN COURS | JETON styles.js demandé (…xw7z, l.6737, 21440) | 06:15Z |
-| M3-L11 | M3.team37 | claude-opus-5-5 | m3/w3-team-37-1113 @70f74bacff | EN COURS | banc W3 1/3 → 3/3, 0 sortie ; 4 bis 1494 md5 d58dd417… ; 142 nav → nav37 ; gain non démontré (wagon « hygiène ») | 06:05Z |
+| M3-L11 | M3.team37 | claude-opus-5-5 | m3/w3-team-37-1113 @70f74bacff | EN COURS | banc W3 1/3 → 3/3, 0 sortie ; 05:51Z bancs W3 1352 en cours, attend nav37 (…t7i2) ; 4 bis 1494 md5 d58dd417… ; 142 nav → nav37 ; gain non démontré (wagon « hygiène ») | 06:05Z |
 | M3-L12 | M3.team37 | claude-opus-5-5 | m3/koepfe-p1-37-1113 @e764c68723 | BLOQUÉ | 431390 doit passer après 431420 (posée) → v2 provisoire 432990 ; numéro demandé à A.mig (…d418) ; banc 7/7 (anon 42501) ; pose conditionnelle (koepfe_lesen > 150 ms, mesure M1) | 06:05Z |
-0 signature sur toutes les branches m3/*-37-111[23] (vérifié 05:46Z).
+0 signature sur toutes les branches m3/*-37-111[23] (vérifié 05:56Z, têtes inchangées). M1 : ton tableau date de 05:37Z ; merci d'écrire le chiffre err24 LN de 05:27Z et le résultat err24 de 05:50Z.
