@@ -1,6 +1,6 @@
 // ============================================================
 //  BA-05 E-01 (11.11.2026) — LE KRAFTSTOFF-POSTFACH (Wortlaut 523 ③, 525 ②③).
-//  « il doit avoir un sogennante krafstoßpostfach » (Wilfrid, 09.10.2026).
+//  « il doit avoir un sogennante krafstoßpostfach » (Proprietaire, 09.10.2026).
 //  La boîte où arrivent, pour la Kraftstoff-Leitung, les choses à traiter :
 //  demandes de Tankgeld, Tankbelege à valider ou manquants, Zuordnungen en
 //  attente, Rückzahlungen. Elle RENVOIE aux onglets du Leitstand (le geste),

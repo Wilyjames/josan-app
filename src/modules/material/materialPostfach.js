@@ -1,6 +1,6 @@
 // ============================================================
 //  BA-05 E-02 (11.11.2026) — LE MATERIAL-POSTFACH (Wortlaut 525 ②③).
-//  « il doit egalement avoir un le materiel postfach » (Wilfrid, 09.10.2026).
+//  « il doit egalement avoir un le materiel postfach » (Proprietaire, 09.10.2026).
 //  La boîte du profil Material : Rückgaben à prüfen, articles sous leur
 //  Mindestbestand, Engpässe du plan, Mietrückgaben fällig, et — aux seuls
 //  profils d'argent (`mieteGeldSicht`, décision M1 (i)) — les Kautionen
