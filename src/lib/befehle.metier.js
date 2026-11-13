@@ -28,7 +28,7 @@
 // ============================================================
 import { befehlDefinieren, OHNE } from "./befehle.js";
 import { clean } from "./format.js"; import { rechtOderStandard } from "./rechteSpeicher.js";   // K3-FIX-BEISEITE 29.10 : Nachtrag genehmigen/ablehnen = nachtrag.entscheiden (RLS)
-import { durchfuehrungRepository, korrekturKontext } from "../modules/durchfuehrung/repository.js";
+import { durchfuehrungRepository, korrekturKontext } from "../modules/durchfuehrung/repository.js"; import { schalterAn } from "../data/backendFlag.js";   // FAUTE-A2-partiels-26 (13.11) : interrupteur en fin de fichier (les numéros de ce fichier sont cités)
 import { fahrgemeinschaftenRepository } from "../modules/fahrgemeinschaft/repository.js";
 import { kraftstoffRepository } from "../modules/kraftstoff/repository.js";
 import { materialRepository } from "../modules/material/repository.js";
@@ -71,7 +71,7 @@ export const schichtAendern = befehlDefinieren("schichtAendern", {
 export const durchfuehrungAbschliessen = befehlDefinieren("durchfuehrungAbschliessen", {
   bereich: "durchfuehrung",
   titel: "Durchführung feststellen",
-  rechte: ({ drole }, rechte) => rechte.fehler("durchfuehrung", drole),
+  rechte: ({ drole, overrides }, rechte) => rechte.fehler("durchfuehrung", drole, durchfuehrungUeberschreibungAn() ? overrides : undefined),   // FAUTE-A2-partiels-26 : sous EIN, les surcharges (Stammdaten › Schreibrechte) comme l'écran
   // §5.2 — le mois clos exige un motif ; la règle vit dans le repository
   // (elle doit tenir quel que soit l'appelant), on la consulte ici pour
   // refuser AVANT d'écrire plutôt qu'après.
@@ -373,3 +373,17 @@ export const fahrgemeinschaftAblehnen = befehlDefinieren("fahrgemeinschaftAblehn
   meldungen: OHNE("aucune : personne n'attendait ce covoiturage"),
   invalidieren: () => [["fahrgemeinschaft"]],
 });
+
+// ============================================================
+//  13.11.2026 · FAUTE-A2-partiels-26 — LA COMMANDE JUGE COMME L'ÉCRAN.
+//  DurchfuehrungBoard lit `darf("durchfuehrung", drole, schreibRechte)`,
+//  surcharges comprises ; la commande `durchfuehrungAbschliessen` jugeait
+//  sans elles. Une surcharge peut AJOUTER un droit (le bouton s'affiche, la
+//  commande refusait) ou en RETIRER un (le bouton est caché, la commande
+//  laissait passer un autre appelant). Retirer = interrupteur AUS :
+//  read_from["durchfuehrung.befehl_ueberschreibungen"] = "an"
+//  (docs/schalter/durchfuehrung-befehl-ueberschreibungen.md). Absent = AUS :
+//  le jugement d'avant, mot pour mot (overrides ignorées).
+// ============================================================
+export const BEFEHL_UEBERSCHREIBUNGEN_SCHALTER = "durchfuehrung.befehl_ueberschreibungen";
+export function durchfuehrungUeberschreibungAn() { try { return schalterAn(BEFEHL_UEBERSCHREIBUNGEN_SCHALTER); } catch { return false; } }

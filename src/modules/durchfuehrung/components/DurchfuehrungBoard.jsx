@@ -233,7 +233,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
     try {
       await durchfuehrungAbschliessen({
         tag: week.tag, name: z.name, maId: maIdVon(z.name), schichtKey: z.schichtKey,
-        status, akteur, drole, baustelle: z.baustelle,
+        status, akteur, drole, baustelle: z.baustelle, overrides: schreibRechte || (sd && sd.schreibrechte) || null,   // FAUTE-A2-partiels-26 : les mêmes surcharges que `darf` (lues par la commande sous EIN)
         datumLabel: z.datum ? dateLabel(z.datum) : "",
         // §5.2 : la commande doit pouvoir juger — sans la DATE elle ne sait
         // pas si le mois est clos, sans le PROFIL elle ne sait pas qui écrit.
