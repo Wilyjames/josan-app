@@ -1,0 +1,66 @@
+inventaire sombre : 65 sélecteurs sous 4,5:1 (C 42, D 12, A 11) ; indécis : 34
+C  1.01:1  #EEEAE1 / #E4EAF2  .bub
+C  1.01:1  #EEEAE1 / #E4EAF2  .day-sep:after
+C  1.01:1  #EEEAE1 / #E4EAF2  .day-sep:before
+C  1.01:1  #EEEAE1 / #E4EAF2  .dka-pdf-seiten
+C  1.01:1  #F5E5E3 / #E4EAF2  .pj-fuell.ueber
+C  1.01:1  #EEEAE1 / #E4EAF2  .wm-tag-knopf.we
+D  1.02:1  #1B222D / #1C2027  .vw-archiv>summary:hover
+D  1.02:1  #1B222D / #1C2027  .vw-korb>summary:hover
+A  1.03:1  #E9EDF2 / #E4EAF2  .signatur-pad
+C  1.03:1  #2E1616 / #1C2027  .stk .st-verdict.neg
+C  1.03:1  #14261A / #1C2027  .stk .st-verdict.pos
+C  1.05:1  #E6F1EA / #E4EAF2  .pj-fuell.ok
+C  1.05:1  #20242B / #1C2027  .stk .st-verdict.warn
+C  1.06:1  #F8EFD8 / #E4EAF2  .lnwv-empf.lnwv-empf-offen
+C  1.06:1  #F8EFD8 / #E4EAF2  .pj-fuell.warnung
+C  1.06:1  #F8EFD8 / #E4EAF2  .stk button.ki-reset:hover:not(:disabled)
+C  1.07:1  #F7F1E3 / #E4EAF2  .chat-abt-karte.neu
+C  1.07:1  #F7F1E3 / #E4EAF2  .dup-tag.an
+C  1.07:1  #F7F1E3 / #E4EAF2  .ueb-posten.an
+C  1.08:1  #E6E1D6 / #E4EAF2  .lg-div
+D  1.08:1  #1B222D / #221A08  .mday.today .mday-date b
+D  1.08:1  #1B222D / #221A08  .mday.today .mday-date em
+C  1.10:1  #F6F4EE / #E4EAF2  .chat-schicht-karte.archiv
+C  1.13:1  #0E141B / #1C2027  .app-bg
+C  1.20:1  #EEEAE1 / #FFFFFF  .wm-inhalt-liste button:hover
+A  1.21:1  #FFFFFF / #E4EAF2  .av-img
+A  1.21:1  #FFFFFF / #E4EAF2  .datei-vorschau-inhalt>iframe
+A  1.21:1  #FFFFFF / #E4EAF2  .dka-pdf-seite
+A  1.21:1  #FFFFFF / #E4EAF2  .dok-bild
+A  1.21:1  #FFFFFF / #E4EAF2  .kmo-seite
+A  1.21:1  #FFFFFF / #E4EAF2  .mat-verf .mat-qr-karte .qr-wrap
+A  1.21:1  #FFFFFF / #E4EAF2  .stk .tbl-wrap.ts-karten table.st-rent tfoot td:first-child
+A  1.21:1  #FFFFFF / #E4EAF2  .stk table.st-rent tfoot tr
+A  1.21:1  #FFFFFF / #E4EAF2  .uk-beendete
+A  1.21:1  #FFFFFF / #E4EAF2  .wa-card.sent
+C  1.48:1  #2F3C57 / #1C2027  .lnwv-empf
+D  1.62:1  #232C39 / #5B3E7A  .wm-band-tag.wm-zl-rund
+D  1.91:1  #1B222D / #8E2A2A  .chk.kr.on
+D  1.91:1  #1B222D / #8E2A2A  .inp.ueber
+D  1.91:1  #1B222D / #8E2A2A  .k2-chk.kr.on
+D  1.91:1  #1B222D / #8E2A2A  .kf-bew-b.neg
+D  1.91:1  #1B222D / #8E2A2A  .linkbtn.warn
+D  1.91:1  #1B222D / #8E2A2A  .neg
+C  1.94:1  #F8EFD8 / #A4AFBE  .sd-nachweis .nw-sek-kopf .n
+D  1.95:1  #C9A44C / #E4EAF2  .ckl-akt-btn
+C  2.10:1  #EEEAE1 / #9AA4B2  .wax-tag.off
+C  2.31:1  #2E2213 / #6F5926  .kmauto
+C  2.33:1  #16212E / #2E5C8A  .kf-ocr
+C  2.39:1  #16261A / #0B6B39  .wax-sentchip
+C  2.39:1  #16261A / #0B6B39  .wax-tag.sent
+C  2.41:1  #16261A / #2D693C  .ma-mat-history-row>span.rein
+C  2.44:1  #2E2213 / #7A5A12  .pj-warn
+C  2.44:1  #2E2213 / #7A5A12  .stk .st-warnhint
+C  2.44:1  #2E2213 / #7A5A12  .wm-spur.s-S
+C  2.48:1  #16261A / #2A6B45  .conf-badge
+C  2.48:1  #16261A / #2A6B45  .dok-zahl.voll
+C  2.48:1  #16261A / #2A6B45  .kfs-dot.done i
+C  2.48:1  #16261A / #2A6B45  .wm-spur.s-F
+C  2.55:1  #161C26 / #6F5926  .sumcol
+C  2.55:1  #161C26 / #6F5926  button.ki-reset
+C  2.68:1  #2E2213 / #5F6672  .wm-fn
+C  2.90:1  #2E2213 / #9B5C12  .ma-mat-history-row>span.raus
+C  2.96:1  #161C26 / #5F6672  .dok-zahl
+C  2.96:1  #161C26 / #5F6672  .kf-ocr.laeuft
+C  4.40:1  #F8EFD8 / #8A6A1F  .k2-zwilling:hover
