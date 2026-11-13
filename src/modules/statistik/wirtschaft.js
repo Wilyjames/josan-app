@@ -1466,7 +1466,7 @@ export function startBaustelle(zeilen = [], gemerkt = "") {
 //  confirmées d'autres mois. Les deux se lisent désormais sur la période
 //  affichée. Clé : le nom de Baustelle en minuscules (celle du cockpit).
 // ============================================================
-export function einsatzKennzahlenJeBaustelle({ einsaetze = [], periode = "jahr", anker = new Date(), lohnZaehlt = null } = {}) {   // ba-07 F7 (12.11.2026) : `lohnZaehlt(e)` = le juge de la PAIE ; une Schicht payable qu'elle refuse est un Lohn VORLÄUFIG
+export function einsatzKennzahlenJeBaustelle({ einsaetze = [], periode = "jahr", anker = new Date(), lohnZaehlt = null, netBy = null } = {}) {   // D9 stat-mineurs (C.aud-stat 07.11, fabec2574) : `netBy` = geld.netBy, les heures que le Lohn a payées (Ist, Zeitbefund) ; sans lui, les minutes du plan · ba-07 F7 (12.11.2026) : `lohnZaehlt(e)` = le juge de la PAIE ; une Schicht payable qu'elle refuse est un Lohn VORLÄUFIG
   const stunden = Object.create(null);
   const unbestaetigt = Object.create(null);
   for (const e of einsaetze || []) {
@@ -1474,7 +1474,7 @@ export function einsatzKennzahlenJeBaustelle({ einsaetze = [], periode = "jahr",
     const k = clean(e.baustelle).toLowerCase();
     if (!k) continue;
     if (e.unbestaetigt || e.lohnZaehltNicht || (typeof lohnZaehlt === "function" && e.wirk && e.wirk.lohn && !lohnZaehlt(e))) unbestaetigt[k] = (unbestaetigt[k] || 0) + 1;   // P038-1 (11.11.2026) : aussi la Schicht que la porte de la paie ne paie pas encore (marquée par firmenkosten.js#lohnPforteMarkiert) · ba-07 F7 : ou refusée par le juge `lohnZaehlt` — union (train 33), une Schicht ne compte qu'une fois
-    if (e.wirk && e.wirk.zaehlt && +e.net > 0) stunden[k] = (stunden[k] || 0) + e.net / 60;
+    const net = netBy ? +(netBy[e.id] || 0) : +e.net; if (e.wirk && e.wirk.zaehlt && net > 0) stunden[k] = (stunden[k] || 0) + net / 60;   // D9 : heures du Lohn si netBy
   }
   return { stunden, unbestaetigt };
 }
