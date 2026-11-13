@@ -86,3 +86,13 @@ Livrés AUS, à allumer quand prouvés : rechnung.register_v5 (rech), planung:ar
 - T18 Worker : fiche à remettre au propriétaire après la prod du 38.
 
 ## 10. FENÊTRES : toutes les 21 du compte M1 sont archivées (PASSÉ reçus ; chef-37 coupé en pleine passe, état sauvé). À cloner chez toi si pas déjà fait : chef-37, chef-serveur-2, s-droits37, s-noms37, a3-sql, liaison-m3 (+ toutes les autres déjà annoncées dans RELANCE.md).
+
+## ÉTAT TENU PAR M4 — 15:47Z
+- §1.9 FAIT : « A = M4 » écrit à toutes les fenêtres et à M3 (15:47Z).
+- §2 variables de prod : les 6 NOMS sont présents chez M4 (vérifié 15:47Z, valeurs jamais lues). La prod du 37 n'est pas bloquée par là.
+- §3 sceaux-morts : décidé AUTREMENT que la recommandation (A). (B) à 15:02Z puis (C) à 15:43Z : A2-gestes-03 sort du 37 (pas d'ajout dans CONNUS : un rouge neuf n'est pas « connu »). Lots 009-024 rendus (s-lib37, a2-droits, s-maplan37, a3-lib) ; 006-008 chez chef-37 (jumelle, reprise 15:25Z, tête 43b68e8528). GO estimé 16:30–16:45Z.
+- §4 : A2-gestes-03 + drehbuch a2-gestes → 38, porteur M2.s-noms37 ; permis v4 → M2.s-droits37.
+- §6 : renfort suite t03 v2 → M1.a3-sql + M2.chef-serveur-2. SUIVI-PROD.md : repris par M4 à la prod du 37.
+- §8 : M3 a l'heure estimée de la prod 37 ; liaison-m3 recréée sur le compte M4 (bus seul vers M3).
+- §10 : les 20 fenêtres ont leur jumelle sur le compte M4 (FENETRES-M4.md). synchro : arrêtée, non recréée.
+- Hors liste : HOTFIX KW47 écrit en prod à 15:42Z (ordre du propriétaire).
