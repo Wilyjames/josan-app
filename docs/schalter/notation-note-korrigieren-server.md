@@ -19,7 +19,7 @@ M1.a3-sql, train 39, E7 (audit trains 1–37). Migration `20261113432980_e7_k27_
 - Les autres comptes n'écrivaient déjà pas state:notation : rien ne change pour eux. Mitarbeiter : inchangé.
 - anon : rien avant, rien après.
 
-Banc : `src/__tests__/e7-1113/k27-6b-note-korrigieren-pglite.test.js` (AUS = prod d'aujourd'hui, AN, retour = AUS ; porteurs du droit ; anon 42501). Mutants tués : garde AUS retirée, contrôle du droit retiré.
+Banc : `src/__tests__/e7-1113/k27-6b-note-korrigieren-pglite.test.js` (AUS = prod d’aujourd’hui, AN, retour = AUS ; porteurs du droit ; anon 42501 ; CHEMIN PAR LIGNES kv_zeilen_setzen avec schreib_zeile.notation = ein : AN sans le droit → 42501). Mutants tués : garde AUS retirée, contrôle du droit retiré.
 
 ## Avant de basculer (staging, puis prod), en lecture seule
 ```sql
