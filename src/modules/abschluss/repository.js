@@ -8,7 +8,7 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
-import { herkunftFelder } from "../../lib/herkunft.js";
+import { herkunftFelder } from "../../lib/herkunft.js"; import { erzwungenOhneGrund } from "./grundPflicht.js";   // A2-partiels-25
 import { queryClient } from "../../data/queryClient.js";
 import { abschlussFehler, exportKanal, EXPORT_KANAELE } from "./logic.js";
 // 05.09.2026 · BEFUND LNS-L02 — LA CLOCHE COMPTE CE QUE LA MAISON GARDE.
@@ -196,7 +196,7 @@ const kv = {
   // signature dit désormais la même chose que le corps.
   async schliessen({ monat, schnappschuss, akteur, erzwungen = false, notiz, rolle, schreibRechte = null, hintergrund = false }) {
     const rf = rolleFehler(rolle, schreibRechte); monat = String(monat == null ? "" : monat).trim();   // mod-abschluss F3 : la forme était jugée sur le mois NETTOYÉ, le verrou posé sous la clé BRUTE — un verrou que personne ne lit
-    if (rf) throw new Error(rf);
+    if (rf) throw new Error(rf); const ohneGrund = erzwungenOhneGrund({ erzwungen, notiz }); if (ohneGrund) throw new Error(tt(ohneGrund));   // A2-partiels-25 (AUS abschluss:grund_pflicht)
     const fehler = abschlussFehler({ monat }) || zukunftFehler(monat);
     if (fehler) throw new Error(fehler);
     const S = await sGet(ABSCHLUSS_KEY, {});
@@ -231,7 +231,7 @@ const kv = {
       geschlossenVon: akteur || null, geschlossenAm: jetzt,
       // Historique des ouvertures/fermetures : qui a touché à quoi, et quand.
       verlauf: [...((alt && alt.verlauf) || []),
-        { id: uid(), aktion: "geschlossen", akteur: akteur || null, ts: jetzt, erzwungen: !!erzwungen }],
+        { id: uid(), aktion: "geschlossen", akteur: akteur || null, ts: jetzt, erzwungen: !!erzwungen, notiz: notiz || null }],   // A2-partiels-25 : le motif de chaque clôture reste
       ...herkunftFelder(akteur, jetzt),
     };
     await sSet(ABSCHLUSS_KEY, { ...(S || {}), [monat]: neu });
