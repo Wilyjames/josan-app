@@ -44,6 +44,7 @@ Ce réglage ne peut pas passer par `app_config.read_from` : `app_config` ne se l
 
 ## Bancs
 - `src/__tests__/m2-rechte-rt-1112/rechte-rt-sitzung.test.js` : rouge 6/7 avant, vert 7/7 après, témoin AUS vert avant et après.
+- `src/__tests__/m2-rechte-rt-1112/rechte-rt-echte-bibliothek.test.js` (13.11, M2.s-droits37) : AN avec la VRAIE bibliothèque `@supabase/realtime-js` (seuls l'auth et la table sont des doubles, socket local refusé, aucun réseau) : re-connexion PENDANT `removeChannel` → un seul canal `rechte_rt`, neuf, abonné à `role_permissions`, aucune erreur ; 3/3. Ce n'est pas un banc navigateur : la vraie poignée de main avec le serveur Realtime n'est pas jouée en local (déclaré).
 - Voisins, 37/37 avant et après :
   - `l-refus-rechte` ;
   - `pr-ma-l-05-rechte-ma-eigene` ;
