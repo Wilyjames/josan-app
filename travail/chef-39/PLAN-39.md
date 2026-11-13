@@ -96,3 +96,4 @@ File du jeton App.jsx du 39 (mise à jour) : lot j → A2-ma-19 → css m2 → T
 - D9 RENDU node (ba-18 …g9kh) : 3637/3637, 0 rouge neuf (5 = base 38).
 - T10 Kaution RENDU (ba-22 …89mk) : m1/ba-22-T10-37-1113 @6d79a7e2e7, 4 bis 3857 (md5 7f5e9894), 0 rouge neuf, nav 202/202. Prêt V1.
 - M4 …l2e9 : lohn:urlaub_anteilig LAISSÉ ; AV-02 : la prod (p046) gagne, lnp3 retire AV-02 du wagon 16, ba-24 vérifie ; porteurs D26 OUI. File App.jsx : rang 9 = ba-01-ma V-18/19.
+- D1 : m1 (Urlaub au prorata) SORTI par paieA39 (…r3pz) ; 7 clés lohn:* AUS restent.
