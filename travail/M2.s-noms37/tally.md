@@ -12,3 +12,9 @@ lot-03 : 3993 verts / 2 rouges / 12 sautés ; 0 tentative sortante
   n486 ④ — rouge sur ee18 (prod) OUI → préexistant (hérité du lanceur, déjà signalé par M1.ba-02)
   m2-s-komm/lot4-dispo-gruppe-seit-pglite (mesure ×2) — vert sur ee18 ; vert SEUL sur la tête → instable sous charge (fichier non touché), à rejouer en fin
 lot-04 : 3055 verts / 0 rouge ; 0 tentative sortante
+lot-05 : 7410 verts / 1 rouge / 4 sautés ; 0 tentative sortante
+  t36/e1-stammdaten-gleicher-text ① sha — VERT sur ee18 (prod), ROUGE sur la tête → ROUGE NEUF, causé par @1daeb06d4e :
+    13 mots changés dans src/modules/stammdaten/StammdatenSchirm.jsx, tous « prénom du propriétaire → Proprietaire » (commentaires), rien d'autre (word-diff vérifié).
+    Le banc compare le sha du texte de la fonction à la fixture fixtures/stammdaten-e1.json (texte d'App.jsx @d819f17877). L'autre test (aufloesung) est vert.
+    BLOQUÉ : décision M1 — (a) StammdatenSchirm.jsx devient une exception (on remet ses 13 mots, comme kontrollen.mjs), ou (b) OUI écrit pour réécrire le sha de la fixture.
+lot-06 : ARRÊTÉ à 04:48Z (relève), non fini. Lots 06 à 12 : NON LANCÉS.
