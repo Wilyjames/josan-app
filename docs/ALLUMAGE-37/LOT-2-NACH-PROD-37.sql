@@ -79,3 +79,15 @@ returning coalesce(value->>'dokumente:ma_beteiligt_schluessel','∅') as k315;
 -- update public.app_config set value = value - 'josan.handeln'        where key='read_from' returning coalesce(value->>'josan.handeln','∅');
 -- update public.app_config set value = value - 'josan.deutsch_zuerst' where key='read_from' returning coalesce(value->>'josan.deutsch_zuerst','∅');
 -- update public.app_config set value = value - 'josan.arbzg_tor'      where key='read_from' returning coalesce(value->>'josan.arbzg_tor','∅');
+
+-- ============================================================
+--  ⑦ 334 postfach:domaenen = an — APRÈS LA PROD DU 37 (M1 12:52Z), fiche m3/fiche-postfach-domaenen-37-1113 @21fe827a2e.
+--  (a) Datencenter : volet repliable « 📥 Postfach », un onglet par domaine que le profil ouvre déjà (Kraftstoff / Material /
+--      Lohn). Lecture seule, personne ne perd rien : classe A. Valeur EIN = "an" (schalterAn).
+--  (b) Banc postfach-334-rendu-browser (m1/rendu-37-1113 @d3edfd70c5) : 7/7 VERT (nav37 bx13, 13:30Z), chefin, lohn,
+--      material, einsatzleiter à 390 px, volet EIN présent / AUS absent, 0 sortie.
+-- ============================================================
+select coalesce((select value ->> 'postfach:domaenen' from public.app_config where key='read_from'),'∅') as wert;   -- attendu ∅ (sinon DÉJÀ)
+update public.app_config set value = value || jsonb_build_object('postfach:domaenen','an') where key='read_from'
+returning value->>'postfach:domaenen' as k334;
+-- retour : update public.app_config set value = value - 'postfach:domaenen' where key='read_from' returning coalesce(value->>'postfach:domaenen','∅') as k334;
