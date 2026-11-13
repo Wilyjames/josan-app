@@ -188,7 +188,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
       empfaengerGeplant: name ? geplant.some((n) => normName(n) === normName(name)) : null, abweichungGrund: empf.grund, inventar });
     if (vorab.fehler.length) { toast && toast(vorab.fehler.map((x) => tt(x)).join(" · "), "err"); return; }
     setArtWahl({ bs, z, stufe: "wahl", ort: "", foto: null });
-    setTimeout(() => { try { const el = document.querySelector('[data-anker="material-ausgabe-art"]'); el && el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch { /* ohne DOM */ } }, 50);
+    setTimeout(() => { try { const el = document.querySelector('[data-anker="material-ausgabe-art"]'); el && el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch { /* ohne DOM */ } }, 50);   // nav37b …db0w : « start », sinon le bas de la carte d'au-dessus reste coupé dans la liste qui défile (390)
   };
   const artWahlSchirm = (bs) => {
     const w = artWahl;

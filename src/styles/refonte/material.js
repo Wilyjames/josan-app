@@ -155,7 +155,7 @@ ${alle(".sec>.sec-h>.sec-t", "padding:12px 6px")}
 ${alle(".sec>.sec-b", "padding:14px")}
 ${alle(".kpi,.kf-lt-b", "padding:14px 16px")}
 ${alle(".kpi .kv", "font-size:26px")}
-${alle(".table-scroll.tbl-karten>.tbl", "display:block;max-height:62vh;overflow-y:auto;overscroll-behavior:auto")}
+${alle(".table-scroll.tbl-karten>.tbl", "display:block;max-height:62vh;overflow-y:auto;overscroll-behavior:auto")}${alle(".tbl.tbl-karten.mv-journal tbody td", "padding-left:10px;padding-right:10px")}
 ${alle(".linkbtn", "min-height:44px;display:inline-flex;align-items:center")}
 ${alle(".seg2", "display:flex;max-width:100%")}
 ${alle(".seg2>button,.chip-pick", "min-height:44px")}

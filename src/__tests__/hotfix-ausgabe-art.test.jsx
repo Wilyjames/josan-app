@@ -31,6 +31,7 @@ import {
 } from "../modules/material/ausgabeArt.js";
 import AusgabeArtWahl from "../modules/material/components/AusgabeArtWahl.jsx";
 import { materialDokumentVerlauf } from "../modules/material/logic.js";
+import { REFONTE_MATERIAL_CSS } from "../styles/refonte/material.js";
 
 const QUELLE = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 
@@ -157,6 +158,13 @@ describe("⑥ l'écran et le Verlauf (câblage)", () => {
     expect(src).toMatch(/const ausgabeKlick = \(bs, z\) => \(ausgabeAblageFotoAn\(\)/);
     expect(src).toMatch(/prepFile\(/);
     expect(src).toMatch(/saveFile\(/);
+  });
+  it("390 (nav37b …db0w) : le bloc se met en vue par le haut ; les cellules du Journal en cartes ont une marge intérieure (Material seulement)", () => {
+    expect(src).toMatch(/material-ausgabe-art"\]'\); el && el\.scrollIntoView\(\{ behavior: "smooth", block: "start" \}\)/);
+    const m = REFONTE_MATERIAL_CSS.indexOf("@media screen and (max-width:620px){");
+    const regel = ".shell .mat-verf .tbl.tbl-karten.mv-journal tbody td";
+    expect(REFONTE_MATERIAL_CSS.indexOf(regel)).toBeGreaterThan(m);
+    expect(REFONTE_MATERIAL_CSS).toMatch(/\.shell \.mat-verf \.tbl\.tbl-karten\.mv-journal tbody td[^{]*\{padding-left:10px;padding-right:10px\}/);
   });
   it("le Journal montre la manière et le lieu", () => {
     const v = QUELLE("../modules/material/components/MaterialVerfolgung.jsx");
