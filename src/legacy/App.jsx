@@ -311,7 +311,7 @@ import { austrittsDatum } from "../lib/stammdaten.js";
 import { tagesSpanne } from "../lib/spanne.js";
 // S32 (04.09.2026) — la porte des comptes refusait (401 mesuré) et l'écran
 // disait « Noch keine Rollen-Zugänge. » : le statut HTTP est le fait, il vit là.
-import { adminAntwortFehler } from "../lib/kontenFehler.js"; import { adminMitFrist } from "../modules/verwaltung/einladung.js"; import { stammNeueFiche } from "../modules/verwaltung/neueFiche.js"; import { neuerMitarbeiterMitSpur as ficheMitSpurAnlegen } from "../modules/verwaltung/mitarbeiterAnlegen.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */   // K4-BUERO-NAME : Frist des Einladungs-Panels, eine Fiche je Doppelklick
+import { adminAntwortFehler } from "../lib/kontenFehler.js"; import { adminMitFrist } from "../modules/verwaltung/einladung.js"; import { stammNeueFiche } from "../modules/verwaltung/neueFiche.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */   // K4-BUERO-NAME : Frist des Einladungs-Panels, eine Fiche je Doppelklick
 // S26 (04.09.2026) : « Lädt … » n'est plus le repli d'une fiche introuvable.
 import { maStartZiel, eigeneAkte, profilEinstieg, EIGENE_AKTE, sitzungsWelt, maWeltEinstieg, WELT_MA } from "../lib/profil-laden.js"; import { unterschriftPerson, kontoOhneAkte } from "../lib/dokument/unterschriftKennung.js"; import UnterschriftNachgesendetHinweis from "../components/UnterschriftNachgesendetHinweis.jsx"; import { maStartUrteil, maStartLeseFehler, maStartNeuLaden, MA_START_QUELLE } from "../lib/maStartLesung.js"; import PlanLeerNeuLaden from "../components/PlanLeerNeuLaden.jsx";   // K29.29 : un Lesefehler n'est pas « keine_akte »
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFuer, safeFuer } from "../lib/psa.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */
@@ -7784,14 +7784,14 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   // Auslastung der ANGEZEIGTEN Woche je Mitarbeiter (Wortlaut §10: nicht überlasten).
   const weekH=weekAuslastung(week);
   const noten=data.stammdaten.noten||{};
-  const AUSL_C={ok:C.green,warn:C.amber,over:C.red};
-  const NOTE_C={gut:C.green,mittel:C.amber,schwach:C.red};
+  const AUSL_C={ok:"var(--st-ok)",warn:"var(--st-warn)",over:"var(--st-gefahr)"};
+  const NOTE_C={gut:"var(--st-ok)",mittel:"var(--st-warn)",schwach:"var(--st-gefahr)"};
   // Wochen-Auslastung als Chip (Σ h/W, Ampel). Nur bei geplanten Stunden.
   // n°321 : `weekAuslastung` pose désormais ses clés sous l'autorité unique —
   // cette porte-ci les demande de la même façon, quel que soit l'appelant.
   const auslChip=(name)=>{const wh=name&&weekH[namensSchluessel(name)];if(!wh)return null;
     return<span className="wchip" title={`${tt("Auslastung diese Woche")} — ${tt("Referenz ArbZG")} ${AUSLASTUNG_SEUIL_H} h/W`}
-      style={{background:C.lineSoft,color:AUSL_C[auslastungStufe(wh)]}}>Σ {fmtH(wh)} {tt("h/W")}</span>;};
+      style={{background:"var(--flaeche-tief)",color:AUSL_C[auslastungStufe(wh)]}}>Σ {fmtH(wh)} {tt("h/W")}</span>;};
   // RUHEZEIT — ArbZG §5 : onze heures entre la fin d'une Schicht et le début
   // de la suivante. `ruheVerstoesse` calculait cela depuis toujours et
   // N'ÉTAIT APPELÉ PAR PERSONNE (inventaire du 08.08) : la règle existait,
@@ -7834,14 +7834,14 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   // pas dépendre d'une espace.
   const ruheChip=(name,weekTag,tag)=>{const r=name&&ruheJeTag[`${namensSchluessel(name)}|${weekTag}|${tag}`];if(!r)return null;
     return<span className="wchip" title={`${tt("Ruhezeit unter 11 h zwischen zwei Schichten")} — ${tt("Referenz ArbZG")} §5`}
-      style={{background:C.lineSoft,color:C.red}}>⏱ {stunden(r.min)}</span>;};/* AUD-D17-007 : heures au format de-DE */
+      style={{background:"var(--flaeche-tief)",color:"var(--st-gefahr)"}}>⏱ {stunden(r.min)}</span>;};/* AUD-D17-007 : heures au format de-DE */
   // Leistungsnote als Chip (★, Ampel). Nur Dispo/Leitung — nie beim Mitarbeiter.
   // U0.1 : quand la cellule est connue, la note se rattache par l'IDENTIFIANT.
   // Le nom seul rendait toujours le premier homonyme — donc la note d'un
   // homme s'affichait sur la ligne d'un autre.
   const noteChip=(name,zelle)=>{const ma=zelle?personDerZelle(data.stammdaten,zelle).ma:(name&&maByName(data.stammdaten,name));const st=ma&&noteStufe(noten[ma.id]);if(!st)return null;
     return<span className="wchip" title={tt("Leistungsnote (nur für Disposition sichtbar)")}
-      style={{background:C.lineSoft,color:NOTE_C[st]}}>★ {String((+noten[ma.id]).toFixed(1)).replace(".",",")}</span>;};
+      style={{background:"var(--flaeche-tief)",color:NOTE_C[st]}}>★ {String((+noten[ma.id]).toFixed(1)).replace(".",",")}</span>;};
   // Assistant de planification (Wortlaut 18.07) : Vorschlag des candidats
   // DISPONIBLES, classés « meilleur candidat » = disponible/veut travailler +
   // BONNE NOTE + MOINS CHER (Stundensatz dans la fonction) + charge équilibrée.
@@ -10451,7 +10451,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                     title={dz.geschaetzt?tt("geschätzt"):tt("gemessen")}>
                     {`${dz.zahl} km${dz.geschaetzt?" ~":""}`}</em>;})()}
                 {nh.stufe&&<em className="fns" title={nh.grund} style={{fontStyle:"normal",color:nc[nh.stufe]}}>🏠 {nl[nh.stufe]}</em>}
-                {satz>0&&<em className="fns" style={{fontStyle:"normal",color:satz===minSatz?C.prim:kvFarbe(C.slate),fontWeight:satz===minSatz?800:400}}>{euro(satz)}{tt("/h")}{satz===minSatz?" 💶":""}</em>}
+                {satz>0&&(!stammSchalterAn("plan:kandidat_lohn_nur_recht")||rechtOderStandard("sonder.plan_lohnschaetzung",drole||"",["master","chefin"]))&&<em className="fns" style={{fontStyle:"normal",color:satz===minSatz?C.prim:kvFarbe(C.slate),fontWeight:satz===minSatz?800:400}}>{euro(satz)}{tt("/h")}{satz===minSatz?" 💶":""}</em>}   {/* lohn-02 (audit ba-17, 12.11) : sous AN plan:kandidat_lohn_nur_recht, le €/h du candidat suit la garde de G40 ; AUS = aujourd'hui. Fiche docs/schalter/plan-kandidat_lohn_nur_recht.md */}
                 <em className="fns" style={{fontStyle:"normal",color:AUSL_C[auslastungStufe(weekH[n]||0)]}}>{fmtH(weekH[n]||0)} {tt("h/W")}</em>
                 <em className="fns" style={{fontStyle:"normal"}}>{fmtH(wl)} {tt("h/M")}{wl<20?" 🌱":""}</em>
                 {/* D1 BASCULEE — l etoile ne pese PLUS dans le classement.
@@ -10513,7 +10513,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
               kopfExtra={<>
               <div style={{display:"flex",flexWrap:"wrap",gap:6,alignItems:"center"}}>
                 <span className={"wchip "+(hatSakra?"green":"red")}>{hatSakra?tt("⭐ Sakra ok"):tt("⚠ kein Sakra")}</span>
-                {teamKost>0&&<span className="wfakt"><span className="k">💶 {tt("Team")}</span>
+                {teamKost>0&&(!stammSchalterAn("plan:kandidat_lohn_nur_recht")||rechtOderStandard("sonder.plan_lohnschaetzung",drole||"",["master","chefin"]))&&<span className="wfakt"><span className="k">💶 {tt("Team")}</span>
                   <span className="v">{euro(teamKost)}</span>
                   <span className="r">{tt("/h")}</span></span>}
                 {/* E5 · U5.1/U5.4 BRANCHEES — le cout du jour, AVEC SES TROUS.
@@ -14823,7 +14823,7 @@ function LnDossierMontage({data,lnState,rechnreg,toast,drole,onKlassischOeffnen}
     // et la question est posée à Wilfrid (rapport E3, point 5 de « offen »).
     fristTage={null}
     darfSchreiben={darfSchreiben("ln",drole,(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null)}
-    gelesen={gelesen}
+    gelesen={gelesen} monatPruefen={lnDossierRepository.monatSperre}
     // La pièce se charge par son `fileId` : `dateienVonRec` ne porte que
     // l'identifiant, et `pdfAnsehen` veut les octets. C'est l'hôte qui sait
     // ouvrir le magasin de fichiers.
@@ -16067,7 +16067,7 @@ function ZuschlagConfig({sd,setStammdaten,drole=null}){   // K1-LOHN-ZUSCHLAG 30
       <div className="fin-form">
         <DatumFeld className="inp" value={fTxt} onChange={e=>setFTxt(e.target.value)}/>
         <button className="btn-ghost sm" onClick={addF}>{tt("+ Feiertag")}</button></div>
-      <div>{(Z.feiertage||[]).map(d=>(<span key={d} className="wchip" style={{background:"#F6EFDD",color:"#8F7434",margin:"0 6px 6px 0",display:"inline-flex",alignItems:"center",gap:6}}>
+      <div>{(Z.feiertage||[]).map(d=>(<span key={d} className="wchip" style={{background:"var(--feiertag-fl, #F6EFDD)",color:"var(--feiertag-tx, #8F7434)",margin:"0 6px 6px 0",display:"inline-flex",alignItems:"center",gap:6}}>
         {d}<button className="edp-del" style={{fontSize:"var(--fs-md)"}} onClick={()=>delF(d)}>{tt("×")}</button></span>))}</div>
     </Sec>
   </div>);
@@ -20020,7 +20020,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
           besoin ; mais crée plutôt une documentation des Mitarbeiter chez les
           trois profils. » Elle existe : c'est la Mitarbeiter-Chronik de l'écran
           Dokumentation, où l'on choisit l'homme et la période. */}
-      {(tab==="antr"||tab==="tank")&&<MaAntraege onTeam={zuTeam} key={tab} nur={tab==="tank"?"kraftstoff":null} antraege={antraege} name={name} setModal={setModal} me={me} data={data} toast={toast} setLnState={setLnState} oeffne={tab==="tank"?null:antrOeffne} nurLesen={nurLesen}
+      {(tab==="antr"||tab==="tank")&&<MaAntraege onTeam={zuTeam} key={tab} nur={tab==="tank"?"kraftstoff":null} antraege={antraege} name={name} setModal={setModal} me={me} data={data} toast={toast} setLnState={setLnState} oeffne={tab==="tank"?null:antrOeffne} nurLesen={nurLesen} meId={(konto&&konto.mitarbeiter_id)||null}
         /* n°243 : « ramene a l'etape manquante » — le Plan, sur la bonne
            semaine, la Schicht depliee. Meme trajet que la notification. */
         zurSchicht={(z)=>{const idx=z&&z.weekTag?data.weeks.findIndex(w=>w.tag===z.weekTag):-1;
@@ -20056,7 +20056,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
           ni les adresses privées des autres. */}
       {tab==="profil"&&!MQ_PROFIL&&<MaFahrgemeinschaftPanel me={me} name={name} toast={toast} nurLesen={nurLesen} weeks={data.weeks}/>}{!MQ_PROFIL&&<>{tab==="profil"&&<MeineUnterschriften dokumente={maDokumente} person={maUnterschreiber} psaq={psaq} weeks={data.weeks} onOeffnen={(id)=>{setMaDokId(id);setTab("heute");}}/>}</>}
       {!maDokId&&<div className="jd-band-ende" data-anker="josan-band-ende">{maBand(true)}</div>}</div>
-    {maSuche&&<MaC2SucheTor ersatz={MaSearch} data={data} name={name} antraege={antraege} onClose={()=>setMaSuche(false)}
+    {maSuche&&<MaC2SucheTor ersatz={MaSearch} data={data} name={name} antraege={antraege} onClose={()=>setMaSuche(false)} meId={(konto&&konto.mitarbeiter_id)||null}
       onNavigate={(zielTab,z)=>{if(zielTab)setTab(zielTab);
         if(zielTab==="plan"&&z){if(z.wi!=null&&data.weeks[z.wi])setWi(z.wi);
           if(z.block!=null&&z.tag!=null)setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});}
@@ -21464,7 +21464,7 @@ function MaChat({data,name,me,msgs,setMsgs,toast,einreichen=null,viewAs,nurLesen
 }
 
 // ---------- MA · ANTRÄGE (+ entrée Kraftstoff v2 — module P3) ----------
-function MaAntraege({onTeam,antraege,name,setModal,me,data,toast,setLnState,zurueckZuTeam=false,oeffne,zurSchicht,nur=null,nurLesen=false}){
+function MaAntraege({onTeam,antraege,name,setModal,me,data,toast,setLnState,zurueckZuTeam=false,oeffne,meId=null,zurSchicht,nur=null,nurLesen=false}){
   // n°303 · Wortlaut 162 — « pas d'Antrag (Vorschuss, Kraftstoff…) ». Les huit
   // entrées étaient ARMÉES, deux touchent de l'argent. La LISTE de ses demandes
   // et les réclamations de LN restent lues ; seules les portes de dépôt
@@ -21473,9 +21473,9 @@ function MaAntraege({onTeam,antraege,name,setModal,me,data,toast,setLnState,zuru
   const gesperrt=nurLesen?{disabled:true,title:tt(MA_ANSICHT_SPERRWORT)}:{};
   const[bereich,setBereichRoh]=useState(nur);const setBereich=(b)=>setBereichRoh(nur||b); // null | "kraftstoff" | "ln" — monte le module v2 ; 07.11 T2-a v20 (jeton A J9) : l onglet Tank (nur="kraftstoff") ne retombe jamais sur la liste des Anträge
   // n°320 — ses ANTRÄGE : le nom porté par l'Antrag contre celui des
-  // Stammdaten, deux saisies libres. Même clé que `buildAbsences`.
+  const antraegeAlle=antraege;if(meId!=null&&meId!==""&&stammSchalterAn("ma:antraege_per_id"))antraege=antraege.filter(a=>{const i=a&&(a.maId!=null&&a.maId!==""?a.maId:a.mitarbeiterId);return !a||i==null||i===""||String(i)===String(meId);});   // Stammdaten, deux saisies libres. Même clé que `buildAbsences`. · SICHT-03 (audit ba-14, 12.11) : sous AN ma:antraege_per_id, une ligne qui porte l'id d'un AUTRE (l'homonyme) sort de « meine » ; sans id, le nom décide ; AUS = aujourd'hui. Fiche docs/schalter/ma-antraege_per_id.md
   const meine=antraege.filter(a=>gleicherName(a.name,name)).sort((a,b)=>String(b.erstellt||b.ts||"").localeCompare(String(a.erstellt||a.ts||"")));   // R3.3 : une absence de la Zeiterfassung n'avait pas d'« erstellt » — TypeError, écran du Mitarbeiter blanc
-  // Wortlaut 24.07 : le Bereich LN s'ouvre à QUICONQUE répond d'un LN — le
+  antraege=antraegeAlle; // Wortlaut 24.07 : le Bereich LN s'ouvre à QUICONQUE répond d'un LN — le   · SICHT-03 : la liste entière revient après « meine » (SakraLnBereich, comme avant)
   // Sakra, ou TOUTE L'ÉQUIPE quand la Schicht n'a pas de Sakra (avant :
   // istSakra seul → une équipe sans Sakra ne pouvait PAS déposer son LN).
   const sakra=istLnPflichtig(data,name);

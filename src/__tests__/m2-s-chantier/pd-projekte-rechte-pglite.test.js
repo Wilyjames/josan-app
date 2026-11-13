@@ -158,13 +158,15 @@ describe("akten_zeilen_setzen (SECURITY INVOKER, interrupteur schreib_zeile.akte
     console.log("[pd-04] 1er, rejeu, création, rejeu, version finale :", JSON.stringify(r));
     expect(r).toEqual(["ok v2", "konflikt", "ok v3", "konflikt", 3]);
   });
-  it.fails("S-CHANTIER-09 (pd-04), monde SANS 421700 : rejouer la même écriture (l'entrée EST déjà `neu`) est un succès sans écriture (« schon »), comme kv_zeilen_setzen", async () => {
+  // zéro rouge ④ (12.11, M1.ba-13) : ex-`it.fails`, retourné. Ce banc monte le monde SANS 20261111421700 (beforeAll,
+  // `ohne`) : il y CONTRÔLE le défaut d'avant. Le vert d'après (AVEC la migration) : zeilen-setzen-schon-pglite.
+  it("S-CHANTIER-09 (pd-04), contrôle du monde SANS 421700 : rejouer la même écriture (l'entrée EST déjà `neu`) n'y est PAS un succès « schon »", async () => {
     const r = await probe(async () => {
       await ein();
       const a = [{ teil: "", id: alt.nummer, alt, neu: JSON.stringify({ ...alt, baustelle: "UMBENANNT" }) }];
       await kode("master", setzen(a));
       return (await kode("master", setzen(a))).ok;
     });
-    expect(r).toBe(true);
+    expect(r).not.toBe(true);
   });
 });

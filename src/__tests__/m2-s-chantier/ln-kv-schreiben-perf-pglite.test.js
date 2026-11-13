@@ -129,6 +129,11 @@ describe("ln-06 · écrire state:ln coûte quadratiquement pour un profil Dispo 
     expect(ln4000.lnb[0] / Math.max(ln1000.lnb[0], 1)).toBeGreaterThan(8);
     expect(ln4000.lnb[0] / Math.max(ln4000.master[0], 1)).toBeGreaterThan(8);   // même écriture, sans la projection
   });
+  // zéro rouge ④ (12.11, M1.ba-13) : ex-`it.fails`, retourné. Ce banc monte le monde SANS 20261111421200 (beforeAll,
+  // `ohne`) : il y CONTRÔLE le défaut d'avant. Le vert d'après (même mesure, AVEC la migration) : ln-kv-schreiben-linear-perf.
+  it("S-CHANTIER-02 (ln-06), contrôle du monde SANS 421200 : écrire state:ln n'y croît PAS comme sa taille (×4 de lignes → au moins ×8 de temps)", () => {
+    expect(M.ln4000.lnb[0] / Math.max(M.ln1000.lnb[0], 1)).not.toBeLessThan(8);
+  });
   // OUI d'A relayé par M2 (12.11 13:00Z) : l'ancien it.fails (« croîtrait comme sa taille », < 8) devient l'affirmation
   // directe de la croissance dans le monde SANS 421200 — même mesure, même seuil 8 ; un CONSTAT qui tombe ne rend plus un faux rouge.
   it("S-CHANTIER-02 (ln-06), monde SANS 421200 : écrire state:ln croît plus vite que sa taille (×4 de lignes → au moins ×8 de temps CPU)", () => {
@@ -138,6 +143,10 @@ describe("ln-06 · écrire state:ln coûte quadratiquement pour un profil Dispo 
   it("CONSTAT : state:rechnungzuordnung (même forme « karte ») — ×4 d'entrées (500 → 2000) → plus de ×8 de temps", () => {
     expect(M.rz2000.lnb[1]).toMatch(/^[0-9a-f]{32}$/);
     expect(M.rz2000.lnb[0] / Math.max(M.rz500.lnb[0], 1)).toBeGreaterThan(8);
+  });
+  // zéro rouge ④ (12.11, M1.ba-13) : ex-`it.fails`, retourné — contrôle du monde SANS 20261111421200 (voir plus haut).
+  it("S-CHANTIER-02 (ln-06), contrôle du monde SANS 421200 : écrire state:rechnungzuordnung n'y croît PAS comme sa taille (au moins ×8)", () => {
+    expect(M.rz2000.lnb[0] / Math.max(M.rz500.lnb[0], 1)).not.toBeLessThan(8);
   });
   it("S-CHANTIER-02 (ln-06), monde SANS 421200 : écrire state:rechnungzuordnung croît plus vite que sa taille (×4 → au moins ×8)", () => {
     expect(M.rz2000.lnb[0] / Math.max(M.rz500.lnb[0], 1)).toBeGreaterThanOrEqual(8);

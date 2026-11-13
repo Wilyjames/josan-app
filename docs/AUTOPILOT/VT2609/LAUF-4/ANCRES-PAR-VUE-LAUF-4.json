@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-12T20:33:04.876Z",
+ "erzeugtAm": "2026-11-13T01:54:45.340Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -19,7 +19,7 @@
   "avecCandidate": 48,
   "sansCandidate": 167,
   "lecturesConcernees": 505,
-  "lecturesTotales": 13902
+  "lecturesTotales": 13920
  },
  "parVue": {
   "*dispo": [
@@ -24355,7 +24355,7 @@
    {
     "anker": "erfahrung.wirt",
     "datei": "src/modules/ln/components/LnwTab.jsx",
-    "zeile": 510
+    "zeile": 512
    },
    {
     "anker": "erloes-geldeingang-je-baustelle",
@@ -24410,12 +24410,12 @@
    {
     "anker": "ln",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1154
+    "zeile": 1155
    },
    {
     "anker": "ln-ar-andere-wochen",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1207
+    "zeile": 1208
    },
    {
     "anker": "ln-klassisch-dossier",
@@ -24930,7 +24930,7 @@
    {
     "anker": "ln-praesenz-zeit",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1355
+    "zeile": 1356
    },
    {
     "anker": "ln-verlauf-dossier",
@@ -24940,27 +24940,27 @@
    {
     "anker": "ln-volet-ausgabe-rueckgabe",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1207
+    "zeile": 1208
    },
    {
     "anker": "ln-volet-dossier",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1245
+    "zeile": 1246
    },
    {
     "anker": "ln-volet-postfach",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1234
+    "zeile": 1235
    },
    {
     "anker": "ln-volet-praesenz",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1217
+    "zeile": 1218
    },
    {
     "anker": "ln.ausgabe-rueckgabe",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1252
+    "zeile": 1253
    },
    {
     "anker": "ln.bereiche",
@@ -24970,7 +24970,7 @@
    {
     "anker": "ln.dateien.abgeleitet",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1466
+    "zeile": 1467
    },
    {
     "anker": "ln.kanal.zuruecknehmen",
@@ -24980,12 +24980,12 @@
    {
     "anker": "ln.kasten.abgeleitet",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 924
+    "zeile": 925
    },
    {
     "anker": "ln.kasten.abgeleitet-oeffnen",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 929
+    "zeile": 930
    },
    {
     "anker": "ln.kopf",
@@ -25005,47 +25005,47 @@
    {
     "anker": "ln.ln-management.akzeptieren",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 632
+    "zeile": 633
    },
    {
     "anker": "ln.ln-management.datei-loeschen",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 638
+    "zeile": 639
    },
    {
     "anker": "ln.ln-management.tankbeleg-aufheben",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1769
+    "zeile": 1770
    },
    {
     "anker": "ln.ln-management.tankbeleg-datei-loeschen",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1513
+    "zeile": 1514
    },
    {
     "anker": "ln.ln-management.tankbeleg-karte",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1767
+    "zeile": 1768
    },
    {
     "anker": "ln.ln-management.tankbeleg-zuordnung-freigeben",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1818
+    "zeile": 1819
    },
    {
     "anker": "ln.ln-management.tankbeleg-zuordnung-verwerfen",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1820
+    "zeile": 1821
    },
    {
     "anker": "ln.lnw-vorbereitung",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1270
+    "zeile": 1271
    },
    {
     "anker": "ln.postfach",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1295
+    "zeile": 1296
    },
    {
     "anker": "ln.womit-anfangen",
@@ -25080,32 +25080,32 @@
    {
     "anker": "ln.zurueckgemeldet",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1191
+    "zeile": 1192
    },
    {
     "anker": "ln.zurueckgemeldet.refus",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1194
+    "zeile": 1195
    },
    {
     "anker": "lnb-ablehnen",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 635
+    "zeile": 636
    },
    {
     "anker": "lnb-akzeptanz-zurueck",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 667
+    "zeile": 668
    },
    {
     "anker": "lnb-als-erhalten",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 650
+    "zeile": 651
    },
    {
     "anker": "lnb-box-akzeptieren",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 968
+    "zeile": 969
    },
    {
     "anker": "lnb-box-einreichung",
@@ -25125,47 +25125,47 @@
    {
     "anker": "lnb-box-manuell",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 971
+    "zeile": 972
    },
    {
     "anker": "lnb-box-monat-zu",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 963
+    "zeile": 964
    },
    {
     "anker": "lnb-box-neu-zuordnen",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 637
+    "zeile": 638
    },
    {
     "anker": "lnb-box-warte-text",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 937
+    "zeile": 938
    },
    {
     "anker": "lnb-box-zuordnung-aufheben",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1105
+    "zeile": 1106
    },
    {
     "anker": "lnb-klaerung-fragen",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 685
+    "zeile": 686
    },
    {
     "anker": "lnb-klaerung-reponse-cloture",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 789
+    "zeile": 790
    },
    {
     "anker": "lnb-ln-anfordern",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 954
+    "zeile": 955
    },
    {
     "anker": "lnb-ln-hochladen",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 956
+    "zeile": 957
    },
    {
     "anker": "lnb-nachtraege-abrechenbar",
@@ -25175,232 +25175,232 @@
    {
     "anker": "lnb-ouvrir-avant-decider",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 617
+    "zeile": 618
    },
    {
     "anker": "lnb-rechnung-abgleich",
     "datei": "src/modules/ln/components/RechnungAbgleich.jsx",
-    "zeile": 190
+    "zeile": 195
    },
    {
     "anker": "lnb-rechnung-schon-auf",
     "datei": "src/modules/ln/components/RechnungAbgleich.jsx",
-    "zeile": 216
+    "zeile": 221
    },
    {
     "anker": "lnb-sakra-anschreiben",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 645
+    "zeile": 646
    },
    {
     "anker": "lnb-sakra-qualitaet",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 1435
+    "zeile": 1436
    },
    {
     "anker": "lnb-zeitraum-multi",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "zeile": 972
+    "zeile": 973
    },
    {
     "anker": "lnd-checkliste",
     "datei": "src/modules/ln/components/LnDossier.jsx",
-    "zeile": 389
+    "zeile": 390
    },
    {
     "anker": "lnd-datei-oeffnen",
     "datei": "src/modules/ln/components/LnDossier.jsx",
-    "zeile": 437
+    "zeile": 438
    },
    {
     "anker": "lnd-dossier",
     "datei": "src/modules/ln/components/LnDossier.jsx",
-    "zeile": 323
+    "zeile": 324
    },
    {
     "anker": "lnd-dossier-felder",
     "datei": "src/modules/ln/components/LnDossier.jsx",
-    "zeile": 341
+    "zeile": 342
    },
    {
     "anker": "lnd-dossier-kopf",
     "datei": "src/modules/ln/components/LnDossier.jsx",
-    "zeile": 330
+    "zeile": 331
    },
    {
     "anker": "lnd-dossier-leer",
     "datei": "src/modules/ln/components/LnDossier.jsx",
-    "zeile": 325
+    "zeile": 326
    },
    {
     "anker": "lnd-dossier-satz",
     "datei": "src/modules/ln/components/LnDossier.jsx",
-    "zeile": 338
+    "zeile": 339
    },
    {
     "anker": "lnd-dossier-status",
     "datei": "src/modules/ln/components/LnDossier.jsx",
-    "zeile": 333
+    "zeile": 334
    },
    {
     "anker": "lnd-entscheidung",
     "datei": "src/modules/ln/components/LnDossier.jsx",
-    "zeile": 508
+    "zeile": 509
    },
    {
     "anker": "lnd-file",
     "datei": "src/modules/ln/components/LnDossier.jsx",
-    "zeile": 279
+    "zeile": 280
    },
    {
     "anker": "lnd-file-eintrag",
     "datei": "src/modules/ln/components/LnDossier.jsx",
-    "zeile": 292
+    "zeile": 293
    },
    {
     "anker": "lnd-file-leer",
     "datei": "src/modules/ln/components/LnDossier.jsx",
-    "zeile": 281
+    "zeile": 282
    },
    {
     "anker": "lnd-filter",
     "datei": "src/modules/ln/components/LnDossier.jsx",
-    "zeile": 242
+    "zeile": 243
    },
    {
     "anker": "lnd-filter-alle",
     "datei": "src/modules/ln/components/LnDossier.jsx",
-    "zeile": 244
+    "zeile": 245
    },
    {
     "anker": "lnd-filter-unbekannt",
     "datei": "src/modules/ln/components/LnDossier.jsx",
-    "zeile": 263
+    "zeile": 264
    },
    {
     "anker": "lnd-gutschrift",
     "datei": "src/modules/ln/components/LnDossier.jsx",
-    "zeile": 366
+    "zeile": 367
    },
    {
     "anker": "lnd-klassisch",
     "datei": "src/modules/ln/components/LnDossier.jsx",
-    "zeile": 229
+    "zeile": 230
    },
    {
     "anker": "lnd-kopf",
     "datei": "src/modules/ln/components/LnDossier.jsx",
-    "zeile": 221
+    "zeile": 222
    },
    {
     "anker": "lnd-kunden-abweichung",
     "datei": "src/modules/ln/components/LnDossier.jsx",
-    "zeile": 381
+    "zeile": 382
    },
    {
     "anker": "lnd-leer-ungemessen",
     "datei": "src/modules/ln/components/LnDossier.jsx",
-    "zeile": 270
+    "zeile": 271
    },
    {
     "anker": "lnd-leser",
     "datei": "src/modules/ln/components/LnDossier.jsx",
-    "zeile": 472
+    "zeile": 473
    },
    {
     "anker": "lnd-pdf-fehler",
     "datei": "src/modules/ln/components/LnDossier.jsx",
-    "zeile": 485
+    "zeile": 486
    },
    {
     "anker": "lnd-pdf-ungelesen",
     "datei": "src/modules/ln/components/LnDossier.jsx",
-    "zeile": 490
+    "zeile": 491
    },
    {
     "anker": "lnd-phase-setzen",
     "datei": "src/modules/ln/components/LnDossier.jsx",
-    "zeile": 533
+    "zeile": 534
    },
    {
     "anker": "lnd-phase-wahl",
     "datei": "src/modules/ln/components/LnDossier.jsx",
-    "zeile": 511
+    "zeile": 512
    },
    {
     "anker": "lnd-phase-zurueck",
     "datei": "src/modules/ln/components/LnDossier.jsx",
-    "zeile": 536
+    "zeile": 537
    },
    {
     "anker": "lnd-schirm",
     "datei": "src/modules/ln/components/LnDossier.jsx",
-    "zeile": 220
+    "zeile": 221
    },
    {
     "anker": "lnd-schritt",
     "datei": "src/modules/ln/components/LnDossier.jsx",
-    "zeile": 560
+    "zeile": 561
    },
    {
     "anker": "lnd-schritte",
     "datei": "src/modules/ln/components/LnDossier.jsx",
-    "zeile": 551
+    "zeile": 552
    },
    {
     "anker": "lnd-schritte-ohne-tor",
     "datei": "src/modules/ln/components/LnDossier.jsx",
-    "zeile": 572
+    "zeile": 573
    },
    {
     "anker": "lnd-seite",
     "datei": "src/modules/ln/components/LnDossier.jsx",
-    "zeile": 496
+    "zeile": 497
    },
    {
     "anker": "lnd-tag",
     "datei": "src/modules/ln/components/LnDossier.jsx",
-    "zeile": 419
+    "zeile": 420
    },
    {
     "anker": "lnd-tag-planx",
     "datei": "src/modules/ln/components/LnDossier.jsx",
-    "zeile": 428
+    "zeile": 429
    },
    {
     "anker": "lnd-tag-unbekannt",
     "datei": "src/modules/ln/components/LnDossier.jsx",
-    "zeile": 423
+    "zeile": 424
    },
    {
     "anker": "lnd-tage",
     "datei": "src/modules/ln/components/LnDossier.jsx",
-    "zeile": 413
+    "zeile": 414
    },
    {
     "anker": "lnd-vergleich",
     "datei": "src/modules/ln/components/LnDossier.jsx",
-    "zeile": 480
+    "zeile": 481
    },
    {
     "anker": "lnd-versionen",
     "datei": "src/modules/ln/components/LnDossier.jsx",
-    "zeile": 453
+    "zeile": 454
    },
    {
     "anker": "lnw.akte-anlegen",
     "datei": "src/modules/ln/components/LnwTab.jsx",
-    "zeile": 463
+    "zeile": 465
    },
    {
     "anker": "lnw.akte-fehlt",
     "datei": "src/modules/ln/components/LnwTab.jsx",
-    "zeile": 460
+    "zeile": 462
    },
    {
     "anker": "lnw.baustelle-waehlen",
     "datei": "src/modules/ln/components/LnwTab.jsx",
-    "zeile": 400
+    "zeile": 402
    },
    {
     "anker": "lnw.ist-nach-ablage",
@@ -25410,12 +25410,12 @@
    {
     "anker": "lnw.leer",
     "datei": "src/modules/ln/components/LnwTab.jsx",
-    "zeile": 429
+    "zeile": 431
    },
    {
     "anker": "lnw.leitfaden",
     "datei": "src/modules/ln/components/LnwTab.jsx",
-    "zeile": 421
+    "zeile": 423
    },
    {
     "anker": "lnw.pflicht-offen",
@@ -25450,7 +25450,7 @@
    {
     "anker": "lnw.schirm",
     "datei": "src/modules/ln/components/LnwTab.jsx",
-    "zeile": 397
+    "zeile": 399
    },
    {
     "anker": "lnw.vorlage-fehlt",
@@ -25460,7 +25460,7 @@
    {
     "anker": "lnw.wahl",
     "datei": "src/modules/ln/components/LnwTab.jsx",
-    "zeile": 398
+    "zeile": 400
    },
    {
     "anker": "lnwv.unterschreitung",
@@ -32359,7 +32359,7 @@
    {
     "anker": "erfahrung.wirt",
     "datei": "src/modules/ln/components/LnwTab.jsx",
-    "zeile": 510
+    "zeile": 512
    },
    {
     "anker": "lade.wache",
@@ -33556,7 +33556,7 @@
    {
     "anker": "erfahrung.wirt",
     "datei": "src/modules/ln/components/LnwTab.jsx",
-    "zeile": 510
+    "zeile": 512
    },
    {
     "anker": "lade.wache",
@@ -43180,7 +43180,7 @@
    {
     "anker": "erfahrung.wirt",
     "datei": "src/modules/ln/components/LnwTab.jsx",
-    "zeile": 510
+    "zeile": 512
    },
    {
     "anker": "herkunft.blatt",
@@ -48819,12 +48819,12 @@
      {
       "anker": "lnb-sakra-anschreiben",
       "datei": "src/modules/ln/components/LnManagementView.jsx",
-      "zeile": 645
+      "zeile": 646
      },
      {
       "anker": "lnb-sakra-qualitaet",
       "datei": "src/modules/ln/components/LnManagementView.jsx",
-      "zeile": 1435
+      "zeile": 1436
      },
      {
       "anker": "teamleiter-praesenz-kontrolle",

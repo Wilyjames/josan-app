@@ -87,7 +87,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
   // n°420 (K-0263, mesuré en production) : deux clics dans le MÊME tour de
   // pile JS créaient DEUX protokolle — `busy` est un état React, posé APRÈS
   // le rendu, donc invisible au second clic. La garde doit être synchrone.
-  const laeuft = useRef(false);
+  const laeuft = useRef(false); const geste = useRef(null);   // FAUTE-FAHRZEUGE-01 (12.11.2026) : UNE clef par geste (feuille ouverte) — le renvoi après « nicht gesendet » ne crée pas une 2e pièce
   const speichern = async () => {
     if (laeuft.current) return;
     laeuft.current = true;
@@ -98,12 +98,12 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
       if (zeitAn && zeitLokal && !zeitIso) throw new Error("Ungültiger Zeitpunkt für das Protokoll");
       const zFehler = zeitIso ? protokollZeitFehler({ fahrzeugId: fahrzeug.id, art, maId: ma?.id || null, maName: ma?.name || maName, km, zeitpunkt: zeitIso, zeitpunktGrund: zeitGrund }, fp.protokolle) : null;
       if (zFehler) throw new Error(zFehler);   // T08 : refusé AVANT la signature déposée (le serveur rejuge)
-      const unterschriftId = (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : "sig-" + Date.now();
+      const unterschriftId = (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : "sig-" + Date.now(); if (!geste.current) geste.current = "pv-" + unterschriftId;
       await saveFile(unterschriftId, { name: `Unterschrift-${fahrzeug.kennzeichen}-${art}.png`, type: "image/png", data: unterschrift });
       const vorher = (() => { try { return fuhrparkStempel(ausstehendeSchreibungen(), FUHRPARK_KEY); } catch { return null; } })();
       const r = await fp.protokollAnlegen({ ...(zeitIso ? { zeitpunkt: zeitIso, zeitpunktGrund: zeitGrund } : {}), fahrzeugId: fahrzeug.id, maId: ma?.id || null, maName: ma?.name || maName,
         art, km, tank, zustand, maengel, bedingungen, bedingungenOk, schaedenUebernahme: schaeden,
-        selbstAbholung: selbst, unterschriftId, wer, rolle });
+        selbstAbholung: selbst, unterschriftId, wer, rolle, clientRequestId: geste.current });
       // 03.11.2026 — la Zuordnung suit le PV par la porte `zuordnen` : le toast
       // dit de qui à qui, ou pourquoi elle n'a pas suivi (jamais en silence).
       const zm = protokollZuordnungMeldung(r && r.zuordnung);

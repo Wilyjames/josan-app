@@ -18,6 +18,9 @@ const F305 = "20261111429305_m2_material_schalter_form.sql";
 const F310 = "20261111429310_m2_material_ma_nicht_erhalten.sql";
 const PRUEF = "public.app_state_ma_pruefen(jsonb, jsonb, jsonb, text, text, jsonb)";
 // Sur la branche du train 34, 429300 (dont ① porte la même greffe) est aussi dans le dossier : ①② la retirent du monde.
+// 12.11 (M3.ln-ordre) : les fichiers postérieurs qui POSENT la forme « schalter » sortent aussi du
+// constat « 429305 est inerte » (sans 429305 ils se taisent, avec elle ils posent leurs règles).
+const SCHALTER_NUTZER = ["20261112432100_ln_ordre_umlauf_natur.sql", "20261112432110_ln_ordre_w6_porte_ln.sql"].filter((f) => fs.existsSync(path.join(MIG, f)));
 const OHNE_C1 = fs.existsSync(path.join(MIG, "20261111429300_m2_material_ma_bewegungen_eng.sql")) ? ["20261111429300_m2_material_ma_bewegungen_eng.sql"] : [];
 
 async function welt(ohne) {
@@ -45,8 +48,8 @@ describe("429305 · forme « schalter » seule (express 33a)", () => {
   }, 600000);
 
   it("② 429305 est inerte : règles, triggers, policies, fonctions et config identiques ; seule ma_pruefen gagne le bloc marqué", async () => {
-    const ohne = await welt([F305, F310, ...OHNE_C1]);
-    const mit = await welt([F310, ...OHNE_C1]);
+    const ohne = await welt([F305, F310, ...OHNE_C1, ...SCHALTER_NUTZER]);
+    const mit = await welt([F310, ...OHNE_C1, ...SCHALTER_NUTZER]);
     expect(await abdruck(mit)).toEqual(await abdruck(ohne));
     const [a, b] = [await def(ohne), await def(mit)];
     expect(a.includes("20261111429300 C1")).toBe(false);

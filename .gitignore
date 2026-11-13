@@ -140,5 +140,7 @@ docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/JOURS-BANC/_coureur.json
 *-prod-[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T*Z.json
 *-production-[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T*Z.json
 docs/AUTOPILOT/*SAUVEGARDE*-prod-*.json
+# 12.11.2026 (Entscheid des Inhabers, Wagen m2/dumps-raus-1112) : jede Prod-Datei unter docs/AUTOPILOT.
+docs/AUTOPILOT/*-prod-*.json
 # 06.11.2026 (relecture R6 tour 3, m-5) : le fichier de secours du Verlauf, TOUS les mondes (staging compris).
 VERLAUF-SECOURS-*.json

@@ -56,8 +56,8 @@ function zusageText(z) {
 function durchText(d, { kunde = false } = {}) {
   if (!d || !d.st || d.st === "offen") return kunde ? "offen" : "noch nicht bestätigt";
   if (d.st === "durchgefuehrt") return kunde ? "durchgeführt" : `durchgeführt${d.akteur ? " (erfasst von " + d.akteur + ")" : ""}`;
-  const grund = grundLabel(d.grundId) || (d.grundId ? String(d.grundId) : "");
-  return `nicht durchgeführt${grund ? ": " + grund : ""}${!kunde && d.notiz ? " — " + d.notiz : ""}${!kunde && d.akteur ? " (erfasst von " + d.akteur + ")" : ""}`;
+  const grund = grundLabel(d.grundId) || (d.grundId ? String(d.grundId) : "");   // FAUTE-DOKU-01 : jamais pour l'Auftraggeber (motif de santé ou de conduite d'une personne nommée)
+  return `nicht durchgeführt${grund && !kunde ? ": " + grund : ""}${!kunde && d.notiz ? " — " + d.notiz : ""}${!kunde && d.akteur ? " (erfasst von " + d.akteur + ")" : ""}`;
 }
 
 /** Les heures Ist (state:ist, clé = id de l'Einsatz). « nicht erfasst » se dit. */
@@ -524,7 +524,7 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
     { label: "Schichten geplant", wert: zaehler.geplant },
     ...(zaehler.storniert ? [{ label: "Storniert", wert: zaehler.storniert }] : []),
     { label: "Durchgeführt", wert: zaehler.durchgefuehrt },
-    { label: "Nicht durchgeführt", wert: zaehler.nichtDurch, sub: [...zaehler.gruende.entries()].map(([g, n]) => `${g}: ${n}`).join(" · ") },
+    { label: "Nicht durchgeführt", wert: zaehler.nichtDurch, sub: kunde ? "" : [...zaehler.gruende.entries()].map(([g, n]) => `${g}: ${n}`).join(" · ") },   // FAUTE-DOKU-01 (12.11.2026) : pour l'Auftraggeber, aucun motif d'Ausfall (« Krank gemeldet » = donnée de santé nommée) — décision ④ « rien d'interne »
     ...(kunde ? [] : [{ label: "Durchführung offen", wert: zaehler.offen }]),
     { label: "Stunden geplant", wert: fmtH(zaehler.stdSoll) + " h" },
     ...(kunde ? [] : [{ label: "Stunden Ist (erfasst)", wert: zaehler.istFaellig ? `${fmtH(zaehler.stdIst)} h`: "—", sub: zaehler.istFaellig ? `erfasst bei ${vonN(zaehler.istErfasst, zaehler.istFaellig)} durchgeführten Schichten` : "" }]),

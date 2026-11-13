@@ -300,7 +300,7 @@ describe("S21/KONF2 ④ — L6 : le geste de creation est une LIGNE, et il se re
       .toMatch(/^const neuerMitarbeiterMitSpur=\(\)=>ficheMitSpurAnlegen\(\{sperre:stammNeueFiche,uid,standardFunktion,logEreignis\b/);
     expect(blocTuer, "ni boite ni Speichern dans la closure").not.toMatch(HALT);
     expect(APP, "et ce module-la est bien celui qu'App.jsx importe")
-      .toContain('import { neuerMitarbeiterMitSpur as ficheMitSpurAnlegen } from "../modules/verwaltung/mitarbeiterAnlegen.js";');
+      .toContain('import { neuerMitarbeiterMitSpur as ficheMitSpurAnlegen } from "../verwaltung/mitarbeiterAnlegen.js";');
     const blocModule = ausschnitt(ANLEGEN, "export function neueMitarbeiterFiche(",
       "/** Eine Zeile im Verlauf der Stammdaten", "mitarbeiterAnlegen.js");
     expect(blocModule, "le module ne demande rien et n'enregistre rien").not.toMatch(HALT);

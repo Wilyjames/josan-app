@@ -1265,7 +1265,7 @@ const kv = {
   //  marque le flux sans Manager, et la notification `prioritaet:"hoch"`
   //  « — Protokoll prüfen » est le contrôle a posteriori que la règle exige.
   async protokollAnlegen(p) {
-    const S = norm(await sGet(FUHRPARK_KEY, null));
+    const S = norm(await sGet(FUHRPARK_KEY, null)); const geste = p ? clean(p.clientRequestId) : ""; const schon = p && (geste || clean(p.unterschriftId)) ? (S.protokolle || []).find((x) => x && !x.widerrufen && x.fahrzeugId === p.fahrzeugId && x.art === p.art && ((geste && x.clientRequestId === geste) || (clean(p.unterschriftId) && x.unterschriftId === p.unterschriftId && +x.km === +p.km && (x.maId || null) === (p.maId || null)))) : null; if (schon) return { ...schon, schon: true };   // FAUTE-FAHRZEUGE-01 (audit ba-01, 12.11.2026) : la MÊME pièce signée (même clef de geste clientRequestId, ou même unterschriftId + véhicule, art, km, conducteur) renvoyée — double clic, file hors ligne — rend la pièce déjà au dossier, sans 2e écriture (idiome clientRequestId l.399-404)
     // 02.09.2026, agents : protokollFehler ne relisait jamais le protocole
     // precedent — le compteur pouvait RECULER de 162 000 km entre l'Ubernahme
     // et la Ruckgabe. Il recoit desormais les protocoles du dossier.
@@ -1313,7 +1313,7 @@ const kv = {
       // lui-même, à la seconde où il change la main.
       mitarbeiterIdVorher: fz.mitarbeiterId || null,
       unterschriftId: p.unterschriftId, wer: clean(p.wer) || clean(p.maName),
-      ts: new Date().toISOString() };
+      ts: new Date().toISOString(), clientRequestId: clean(p.clientRequestId) || null };   // FAUTE-FAHRZEUGE-01 : la clef du geste, portée par la pièce
     // 03.11.2026 (Inhaber : « quand on fait l'Übergabe-Protokoll, la voiture
     // doit être automatiquement zugeordnet ») — CE GESTE N'ÉCRIT PLUS QUE LA
     // PIÈCE. Il recopiait ici, à la main, `fahrzeuge[].mitarbeiterId` et la
@@ -1814,7 +1814,7 @@ async function protokollIstHistorisch(neu) {
   } catch { return false; }
 }
 fuhrparkRepository.protokollAnlegen = async function protokollAnlegen(p) {
-  const neu = await _protokollNurPiece(p);
+  const neu = await _protokollNurPiece(p); if (neu && neu.schon) return { ...neu, zuordnung: null };   // FAUTE-FAHRZEUGE-01 : pièce déjà au dossier → la Zuordnung a déjà suivi, rien ne se rejoue
   // T08 : un protocole antidaté qui n'est PAS le dernier du véhicule raconte le passé — la Zuordnung d'aujourd'hui ne bouge pas.
   const zuordnung = neu.zeitpunkt && (await protokollIstHistorisch(neu)) ? null : await protokollZuordnungFolgen(neu, p);
   return { ...neu, zuordnung };

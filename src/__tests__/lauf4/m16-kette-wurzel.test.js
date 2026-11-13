@@ -55,7 +55,7 @@ describe("LAUF 4 · M16 · ① la porte de l'embauche existe, même comportement
     expect(typeof anlage.mitarbeiterAnlegen).toBe("function");
     expect(anlage.stammdaten.neuerMitarbeiterMitSpur).toBe(anlage.mitarbeiterAnlegen);
     const app = quelle();
-    expect(app).toContain('import { neuerMitarbeiterMitSpur as ficheMitSpurAnlegen } from "../modules/verwaltung/mitarbeiterAnlegen.js";');
+    expect(app).toContain('import { neuerMitarbeiterMitSpur as ficheMitSpurAnlegen } from "../verwaltung/mitarbeiterAnlegen.js";');
     expect(app).toMatch(/const neuerMitarbeiterMitSpur=\(\)=>ficheMitSpurAnlegen\(\{sperre:stammNeueFiche,uid,standardFunktion,logEreignis/);
     expect(app).not.toMatch(/const m=\{id:uid\(\),name:"Neuer Mitarbeiter"/);
     // le corps de `add` commence toujours par l'appel direct (agenten-r22, S21)

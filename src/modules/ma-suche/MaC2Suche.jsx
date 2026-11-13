@@ -57,7 +57,7 @@ export function C2SucheBlatt({ q, onQ, results, aktiv, onAktiv, onWahl, onClose,
   );
 }
 
-export default function MaC2Suche({ data, name, antraege = [], onNavigate, onClose }) {
+export default function MaC2Suche({ data, name, antraege = [], onNavigate, onClose, meId = null }) {
   const material = useMaterial();
   const [q, setQ] = useState("");
   const [sel, setSel] = useState({ q: "", i: 0 });
@@ -71,8 +71,8 @@ export default function MaC2Suche({ data, name, antraege = [], onNavigate, onClo
   const query = String(q || "").toLowerCase().trim();
   const weeks = useMemo(() => (data && data.weeks) || [], [data]);
   const results = useMemo(
-    () => maSuchTreffer({ q, weeks, name, antraege, material: { inventar: material.inventar, bewegungen: material.bewegungen } }),
-    [q, weeks, name, antraege, material.inventar, material.bewegungen]);
+    () => maSuchTreffer({ q, weeks, name, antraege, meId, material: { inventar: material.inventar, bewegungen: material.bewegungen } }),
+    [q, weeks, name, antraege, meId, material.inventar, material.bewegungen]);
   const aktiv = sel.q === query ? aktivIndex(sel.i, results.length) : 0;
   useEffect(() => { if (results.length && typeof document !== "undefined") zeigen(document, aktiv); }, [aktiv, results.length]);   const setAktiv = (fn) => setSel({ q: query, i: typeof fn === "function" ? fn(aktiv) : fn });
   const waehle = (r) => { if (!r) return; onNavigate && onNavigate(r.tab, r.ziel); onClose && onClose(); };

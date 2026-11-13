@@ -188,8 +188,10 @@ describe("dat-07 · clés étrangères sans index sur les tables du domaine", ()
     } finally { await db.exec("rollback"); }
   }, 300000);
 
-  it.fails("S-CHANTIER-07 (dat-07), monde SANS 421400 : chaque clé étrangère des tables du domaine vers dateien / baustellen a son index", async () => {
-    expect(await ohneIndex()).toEqual([]);
+  // zéro rouge ④ (12.11, M1.ba-13) : ex-`it.fails`, retourné. Ce banc monte le monde SANS 20261111421400 (beforeAll,
+  // `ohne`) : il y CONTRÔLE le défaut d'avant. Le vert d'après (AVEC la migration) : fk-indizes-dateien-perf-pglite.
+  it("S-CHANTIER-07 (dat-07), contrôle du monde SANS 421400 : des clés étrangères du domaine vers dateien / baustellen n'y ont PAS d'index", async () => {
+    expect(await ohneIndex()).not.toEqual([]);
   });
 });
 
