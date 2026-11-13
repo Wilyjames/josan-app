@@ -138,3 +138,5 @@ File du jeton App.jsx du 39 (mise à jour) : lot j → A2-ma-19 → css m2 → T
 - 23:01Z : ba-01-ma (a2-ma …cn3z) MONTÉ → a/train39b-1113 @184122e42e (merge propre, 0 auteur tiers ; 11 bancs du lot 77/77) ; rouge neuf liens ⑦ = registre LIENS décalé → régénéré au gel (kette) ; nav chez nav37b ; patch App.jsx V-18/19 au jeton RANG 10.
 - l-audit-mix v1 (s-lib37 …lu51, copie) : NON de forme (insertions au milieu de 5 fichiers src/lib) → repli par s-wagons37b avant montage.
 - l-audit-mix v1 repliée @9de2ed10c1 : OUI s-lib37 (…aseq, 320/320) ; montage au RENDU complet de s-wagons37b (node + nav).
+- a3-lib × D11 (a3-sql …d6ek) : conflit management.js l.196/468 ; OUI (a) chef-39 23:16Z : ml1-zwei-listen ⑤ fige `!istStorniert(D.status)` (attendu remplacé, pas retiré ; ③ et g3 prouvent le comportement). App.jsx a3-lib rang 9.
+- D3 (s-droits37 …ur6d) : @0eaad36a18 = v2 + merge 38 gelé ; hors-nav sur v2 FINI 0 rouge D3 ; rejeu hors-nav sur la nouvelle tête fin ~23:50Z ; nav 321 nav37b ; A.mig OUI 432920 v2, s-lib37 OUI rechteKatalog. Note : merge-tree 38/prod 46b5 conflit manifest-abweichungen.json (préexistant au 38).
