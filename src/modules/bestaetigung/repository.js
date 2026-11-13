@@ -525,7 +525,7 @@ const _bestaetigungRepositoryRoh = {
         : eintrag.gedeckt;
       neu[wk] = { ...eintrag, schichten, gedeckt };
     }
-    if (!verschoben && !ruf) return 0;
+    // AV-11 (AUDIT-1111) : plus de sortie ici sans clé — l'appel de prod n'en passe pas, et les retours / cas ouverts doivent suivre le bloc (positionenNachziehen, deux lignes plus bas) même quand aucune confirmation ne bouge.
     // La clef se garde MÊME pour un décalage à vide : le rejeu d'un geste qui
     // n'a rien déplacé ne doit pas déplacer non plus ce qu'un autre a posé
     // entre-temps. L'entrée méta ne porte pas de `schichten` : la boucle

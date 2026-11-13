@@ -1,3 +1,4 @@
+// RÉÉCRITURE DÉCLARÉE — décision propriétaire 11.11, AD-2 (M2.zero-verwaltung) : UNE seule assertion réécrite, la dernière de « la reprise d'année n'invente ni ne ressuscite un report » : `.toBe(k.jahr === 2027)` (un report qui renaissait si l'année écrite passait à 2027) devient `.toBe(false)` (le report échu le 01.04 reste PERDU au changement d'année). Aucune autre assertion retirée ni changée : 20 avant, 20 après.
 // 27.10.2026 · R3.2 F3 — décision du propriétaire : le report vaut jusqu'au 31.03 inclus, il tombe le 01.04 (dates de ce banc décalées d'autant).
 // ============================================================
 //  03.09.2026 — NACHSPIEL (rejeu) · « Le Verfall du 30.03 dérive d'une année
@@ -103,7 +104,7 @@ describe("NACHSPIEL R04③ ⓑ — le report meurt-il au 1er janvier ?", () => {
     expect(+k.uebertrag || 0,
       "aucune porte ne recharge le report en changeant d'année").toBe(5);
     expect(uebertragGueltig(k, new Date("2027-01-02T09:00:00")),
-      "si l'année écrite a bougé, le 30.03 se juge sur la NOUVELLE — jamais sur l'horloge seule")
-      .toBe(k.jahr === 2027);
+      "AD-2 (décision propriétaire 11.11) : le report échu le 01.04.2026 reste PERDU, que l'année écrite ait bougé ou non")
+      .toBe(false);
   });
 });
