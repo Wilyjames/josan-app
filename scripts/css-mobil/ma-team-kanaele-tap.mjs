@@ -8,10 +8,11 @@
 //   m2  « Gruppe verwalten » (et « + Neue Gruppe » s'il existait) ≥ 44 px.
 //   quer défilement horizontal de la page ; cible : un bouton de la fenêtre Sakra < 44 px.
 // Usage : node scripts/css-mobil/ma-team-kanaele-tap.mjs [url] [sortie.json]   (EXIT 1 si un constat)
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module";
 import { writeFileSync } from "node:fs";
 const require = createRequire(import.meta.url);
-const { chromium } = require("playwright");
+const { chromium } = (await import("../lib/playwright-garde.mjs"));
 
 const BASIS = process.argv[2] || "http://localhost:5291", AUS = process.argv[3] || null;
 const GROESSEN = [[320, 568], [568, 320], [360, 640], [375, 667], [667, 375], [390, 844], [844, 390], [412, 915], [414, 896], [896, 414], [768, 1024], [1024, 768], [1280, 800], [1920, 1080]];

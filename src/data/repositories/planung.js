@@ -491,7 +491,7 @@ export const PLAN_TABELLEN_REFUS = Object.freeze({
   kasten_geaendert: "Dieser Kasten wurde gerade von jemand anderem geändert. Deine Eingabe wurde NICHT gespeichert — bitte erneut eintragen.",   // PR-dispo-c-05 : dite seulement après 3 refusions (bas du fichier) ; plus de promesse de fusion
   struktur_geaendert: "Die Woche wurde gerade umgebaut (Kasten hinzugefügt, entfernt oder verschoben). Beim nächsten Speichern wird zusammengeführt.",
   erst_lesen: "Die Woche muss zuerst neu geladen werden.",
-  woche_ohne_montag: "Diese Woche hat keinen Montag und kann nicht in die Tabellen geschrieben werden.",  spalten_recht: "Keine Berechtigung für diese Spalte des Wochenplans — nur die eigene Spalte (plan_spalten_rechte). Die Woche wurde nicht übernommen.",   // 04.11.2026 · AUD-BACK-G6-002 (Lot B, 20261104120000) : la RPC refuse au rôle « une colonne » un champ hors de sa famille ; « Keine Berechtigung » → istRechtRefus, pas de rejeu
+  woche_ohne_montag: "Diese Woche hat keinen Montag und kann nicht in die Tabellen geschrieben werden.",  spalten_recht: "Keine Berechtigung für diese Spalte des Wochenplans — nur die eigene Spalte (plan_spalten_rechte). Die Woche wurde nicht übernommen.",  monat_geschlossen: "Monat abgeschlossen: keine Änderung mehr möglich. Die Woche wurde nicht übernommen.",   /* 12.11.2026 · T14 (20261112431130) : le serveur refuse un jour d'un mois clos — seulement sous read_from["planung:monat_zu_server"] = ein ; AUS, ce code n'arrive jamais */   // 04.11.2026 · AUD-BACK-G6-002 (Lot B, 20261104120000) : la RPC refuse au rôle « une colonne » un champ hors de sa famille ; « Keine Berechtigung » → istRechtRefus, pas de rejeu
 });
 
 /** 14.10.2026 · URGENCE — LE MITARBEITER N'AVAIT PLUS AUCUNE SCHICHT.
@@ -542,7 +542,7 @@ async function tabellenSchreiben(tag, week, ...basisRejeu) {   // H2 · planung.
   if (data && data.gelesen) { _gelesen.set(tag, data.gelesen); _rohMerken(tag, data); } kvVomServerMerken(tag, data);   // FRISCHE WOCHE · UMZUG D9 (fin du fichier)
   if (!data || data.ok !== true) {
     const code = (data && data.code) || "unbekannt";
-    const e = new Error(PLAN_TABELLEN_REFUS[code] || `plan_woche_schreiben: ${code}`);
+    const e = new Error((code === "monat_geschlossen" && data.meldung) || PLAN_TABELLEN_REFUS[code] || `plan_woche_schreiben: ${code}`);   // T14 : la phrase du serveur NOMME le mois
     e.code = code;
     e.kaesten = (data && data.kaesten) || [];
     throw e;
@@ -844,7 +844,7 @@ const wocheAblage = {
     // relecture ici : elle avancerait la version lue, et le compare-and-swap
     // du n°428 laisserait une page périmée réécrire la semaine. Sans base,
     // rien n'est daté : on ne sait pas ce qui a changé.
-    const vorher = planBasis(tag);
+    const vorher = planBasis(tag); const arbzgFehler = (_t37Karte() || {})["planung:arbzg_streng"] === "an" ? await (await import("../../lib/arbzgSchreiben.js")).arbzgSchreibTor({ tag, alt: vorher, neu: roh, akteur: verlaufAkteur() }) : null; if (arbzgFehler) throw new Error(arbzgFehler);   // T37 : la porte ArbZG de TOUTE écriture de la semaine (writeWeek, wocheSchreiben), read_from["planung:arbzg_streng"] = "an" ; Standard AUS → ni import ni attente, le dépôt KV garde son temps (src/lib/arbzgSchreiben.js)
     const a = verlaufAkteur();
     const week = kopieTragen(vorher, planStandStempeln(vorher, roh, {   // HOTFIX PLAN SENDEN 07.11 : la copie envoyée ne vient jamais d'un écran — un jour qui ne la porte pas la reprend de la base (planKopie.js)
       jetzt: new Date().toISOString(), von: akteurPerson(a && a.name), ma: !!a && a.rolle === "mitarbeiter", // hotfix 06.11 a) : la saisie du MA ne cache pas sa Schicht
@@ -1457,7 +1457,7 @@ function rejeuGrund(e) {
   const code = String((e && e.code) || "");
   if (code === "kv_aermer") return { grund: "kv_aermer", text: PLAN_REJEU_TEXT.kv_aermer, erneut: false };
   if (istNetzAusfall(e)) return { grund: "netz", text: PLAN_REJEU_TEXT.netz, erneut: true };
-  if (code === "ueberholt") return { grund: "ueberholt", text: PLAN_REJEU_TEXT.ueberholt, erneut: false };
+  if (code === "ueberholt") return { grund: "ueberholt", text: PLAN_REJEU_TEXT.ueberholt, erneut: false }; if (code === "monat_geschlossen") return { grund: code, text: String((e && e.message) || PLAN_TABELLEN_REFUS.monat_geschlossen), erneut: false };   // T14 : un mois clos ne se rejoue pas
   if (istRechtRefus(e)) return { grund: "recht", text: PLAN_REJEU_TEXT.recht, erneut: false };
   if (PLAN_TABELLEN_REFUS[code]) return { grund: code, text: PLAN_TABELLEN_REFUS[code], erneut: true };
   return { grund: "unbekannt", text: PLAN_REJEU_TEXT.unbekannt, erneut: true };
@@ -1552,7 +1552,7 @@ if (typeof window !== "undefined" && typeof window.addEventListener === "functio
 //  aujourd'hui. KASTEN-01 : inchangé (la copie EST la semaine du serveur).
 //  Ajouté EN FIN DE FICHIER : les lignes du haut sont citées par numéro.
 // ============================================================
-import { schreibZeile as _d9SchreibZeile, modusFuer as _d9Modus } from "../backendFlag.js";
+import { schreibZeile as _d9SchreibZeile, modusFuer as _d9Modus, konfigZuletzt as _t37Karte } from "../backendFlag.js";   // T37 : la carte read_from déjà lue, sans lecture ni attente (l.847)
 import { schreibAbsichtMerken as _d9Absicht, versionVergessen as _d9VersionVergessen } from "../../lib/storage.js";
 const _d9KvServer = new Set();
 let _d9TuerFehlt = false;

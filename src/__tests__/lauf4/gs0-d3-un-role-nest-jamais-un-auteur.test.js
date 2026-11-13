@@ -35,6 +35,7 @@
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
+import { quelle } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const S = await import("../../lib/storage.js");
 S.setDemo(true);
@@ -87,7 +88,7 @@ describe("LAUF 4 · GS-0 · D3 ⑤ un rôle n'est jamais un auteur", () => {
   });
 
   it("④ LES DEUX SITES D'App.jsx ne portent plus le littéral", () => {
-    const src = readFileSync("src/legacy/App.jsx", "utf8");
+    const src = quelle();
     const appels = src.split("\n").filter((l) => l.includes("distanzRepository.adresseGeaendert("));
     expect(appels.length).toBe(2);
     for (const l of appels) {

@@ -240,9 +240,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungenLeeren (src/modules/material/repository.js:2761)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungenLeeren (src/modules/material/repository.js:2848)",
    "tor": "materialRepository.bewegungenLeeren",
-   "torOrt": "src/modules/material/repository.js:2761",
+   "torOrt": "src/modules/material/repository.js:2848",
    "eingabe": {
     "wer": "Bettina Rau",
     "grund": "LAUF 4, essai : remise à zéro du tableau de bord Material",
@@ -510,9 +510,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1659)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1669)",
    "tor": "fuhrparkRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/fuhrpark/repository.js:1659",
+   "torOrt": "src/modules/fuhrpark/repository.js:1669",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer"
@@ -564,7 +564,7 @@
     "anker": [
      "verwaltung-stamm-mitarbeiter-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:19369 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › « × », un départ (Austritt), cascade vers le Fuhrpark »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1176 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › « × », un départ (Austritt), cascade vers le Fuhrpark »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen"
@@ -582,9 +582,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2804)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2894)",
    "tor": "materialRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/material/repository.js:2804",
+   "torOrt": "src/modules/material/repository.js:2894",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",
@@ -707,7 +707,7 @@
     "anker": [
      "verwaltung-stamm-mitarbeiter-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:19369 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › × (un départ), cascade sans écran propre »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1176 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › × (un départ), cascade sans écran propre »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen",
@@ -782,7 +782,7 @@
     "anker": [
      "verwaltung-stamm-mitarbeiter-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:19369 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.mitarbeiterEntfernt : ansicht « stamm », chemin « Stammdaten › × (Austritt) »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1176 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.mitarbeiterEntfernt : ansicht « stamm », chemin « Stammdaten › × (Austritt) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen"
@@ -970,9 +970,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeLoeschen (src/modules/fuhrpark/repository.js:1673)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeLoeschen (src/modules/fuhrpark/repository.js:1683)",
    "tor": "fuhrparkRepository.zuordnungPeriodeLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1673",
+   "torOrt": "src/modules/fuhrpark/repository.js:1683",
    "eingabe": {
     "id": "<id de la période de m08 sur vt2609-fz-03 rendue par la lecture de l'Historie après zuordnungPeriodeSpeichern>",
     "grund": "LAUF 4, essai : période saisie par erreur",

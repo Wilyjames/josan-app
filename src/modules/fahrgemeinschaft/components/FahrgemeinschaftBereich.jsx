@@ -32,7 +32,7 @@ import FgStatistik from "./FgStatistik.jsx"; import { FG_NUR_LESEN, mitfahrerEin
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
-import DatumFeld from "../../../components/DatumFeld.jsx";
+import DatumFeld from "../../../components/DatumFeld.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { FAHRG_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 // 04.09.2026, R7 — la matrice d'écriture (roles.js:784), lue par l'écran.
 import { darfSchreiben } from "../../../lib/roles.js"; import { baustellenPersonal, baustellenAuswahl } from "../../../lib/einsatzbereich.js";   // EXT-15 : Büro-Personal fährt nicht zur Baustelle
 
@@ -527,9 +527,9 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                 </div>}
             </div>))}
           {/* 05.09.2026, langue de design §7 : l'etat vide a une forme. */}
-          {!fahrten.length && <div className="empty fg-empty">
+          {!fahrten.length && <LeerOderFehlerSchalter quelle={FAHRG_KEY}><div className="empty fg-empty">
             <span className="empty-ic" aria-hidden="true">🚗</span>
-            {tt("Keine Fahrt an diesem Tag.")}</div>}
+            {tt("Keine Fahrt an diesem Tag.")}</div></LeerOderFehlerSchalter>}
 
           {/* ============================================================
               04.09.2026, constructeur B — LE PAPIERKORB DE LA FAHRT.

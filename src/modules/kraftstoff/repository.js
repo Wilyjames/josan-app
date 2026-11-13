@@ -23,7 +23,7 @@
 import { sGet, sSet, DEMO, MEM, dualSchreiben, seriellesRepository, aufSchreiben, kuerzlichGeschrieben } from "../../lib/storage.js"; import { einreichDoppel, doppelSperrText } from "./doppelbeleg.js"; import { getFile } from "../../lib/files.js"; import { sha256VonDatenUrl } from "../../lib/dokument/empreinte.js"; import { darfDoppelbelegFreigeben } from "./logic.js";
 import { torWache } from "../../lib/torwache.js";
 import { logEreignis } from "../../lib/verlauf.js";
-import { backendFuer } from "../../data/backendFlag.js";
+import { backendFuer, readFromKarte } from "../../data/backendFlag.js"; import { wochenArchivAn, archivierenFehler, archivEintraege, archivAusMagazin } from "./wochenArchiv.js"; // M2.reste-non-fait 12.11 : Wortlaut 523 ① (dossier KW par MA), collé — aucune ligne ne bouge
 import { queryClient } from "../../data/queryClient.js";
 import { packWeek } from "../../lib/woche.js";
 import { clean, euro } from "../../lib/format.js";
@@ -53,7 +53,7 @@ import { schichtBereitsFreigegeben, fahrtenDerAnfrage, fahrtenEinreichenFehler, 
 import { belegverlustPruefung } from "./plausibilitaet.js"; import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
 // Clauses 416 et 419 : la porte du motif hors planning (liste fermee, Sonstiges
 // avec un mot) et le seuil de l alerte de la semaine.
-import { motivFehler, VERBRAUCH_SCHWELLE_STANDARD } from "./verbrauchSchaetzung.js"; import { begruendungFehler, begruendungEintrag, klasseFehler } from "./wochenPrognose.js"; import { WEG_TOLERANZ_STANDARD, wegToleranzWert } from "./wegToleranz.js"; // Weg-Toleranz (ordre du 24.10) : collé, aucune ligne ne bouge
+import { motivFehler, VERBRAUCH_SCHWELLE_STANDARD } from "./verbrauchSchaetzung.js"; import { motivPflichtFehler } from "./motivPflicht.js"; import { begruendungFehler, begruendungEintrag, klasseFehler } from "./wochenPrognose.js"; import { WEG_TOLERANZ_STANDARD, wegToleranzWert } from "./wegToleranz.js"; // Weg-Toleranz (ordre du 24.10) : collé, aucune ligne ne bouge
 // DÉCISION n°245 : le §6 que ce fichier cite déjà (« bloquer une demande
 // invalide MÊME SI L'UI EST CONTOURNÉE ») ne couvrait que l'identité du MA.
 // Il couvre désormais aussi la Schicht. Motif complet : data/schichtTor.js.
@@ -571,7 +571,7 @@ const kv = {
     // porte le redit, pour qu un ecran contourne ne range pas un motif
     // inconnu. Une demande sans `motiv` (ancienne, rejeu) passe comme avant.
     const motivF = motivFehler(anfrage);
-    if (motivF) throw new Error(motivF);
+    if (motivF) throw new Error(motivF); { const pflichtF = motivPflichtFehler(anfrage); if (pflichtF) throw new Error(pflichtF); }   // gs0-d1 (12.11.2026, décision du propriétaire) : sous kraftstoff:motiv_pflicht = "ein", une demande NEUVE hors planning sans motif est refusée — même ligne, aucune ligne ne bouge
     await torPruefen(anfrage);
     // DÉCISION n°11 (05.09.2026) : et le VÉHICULE, après la Schicht. Même
     // place que `torPruefen` — APRÈS l'idempotence : un rejeu d'outbox rend
@@ -700,10 +700,10 @@ const kv = {
   /** Upload du Tankbeleg par le MA (cahier §15) : la SAISIE du MA fait foi,
    *  l'OCR n'est stocké que comme Vorschlag ; Beleg < gesendet → bewegung
    *  négative (dette) sur le konto — miroir exact de la RPC serveur. */
-  async belegEinreichen({ maId, transaktionId, dateiId, dateiIds = [], belegBetrag, ocrBetrag, ocrTickets = [], ocrNichtGelesen = [], baustellen = [], trajektReal = "", kmStand = null, tankstelle = "", clientRequestId = null, geschrieben: geschriebenArg = null }, { geschrieben = geschriebenArg } = {}) {   // R3.4 : `geschrieben` voyage aussi DANS les arguments (la façade les passe tels quels)
+  async belegEinreichen({ maId, transaktionId, dateiId, dateiIds = [], belegBetrag, ocrBetrag, ocrTickets = [], ocrNichtGelesen = [], baustellen = [], trajektReal = "", kmStand = null, tankstelle = "", clientRequestId = null, nurEigene = null, geschrieben: geschriebenArg = null }, { geschrieben = geschriebenArg } = {}) {   // R3.4 : `geschrieben` voyage aussi DANS les arguments (la façade les passe tels quels)
     const S = norm(await sGet(FUELREQ_KEY, null));
     const tx = S.transaktionen.find((t) => t.id === transaktionId);
-    if (!tx) throw new Error("Transaktion nicht gefunden");
+    if (!tx) throw new Error("Transaktion nicht gefunden"); if (nurEigene === true || (nurEigene == null && belegNurEigeneAn(readFromKarte()))) { const eigner = tx.maId || (S.anfragen.find((x) => x.id === tx.anfrageId) || {}).maId || null; if (clean(maId) && eigner && clean(maId) !== clean(eigner)) throw new Error(BELEG_NUR_EIGENE_TEXT); maId = eigner || maId; }   // FAUTE-KRAFTSTOFF-02 (audit ba-01, 12.11.2026) : sous read_from["kraftstoff:beleg_nur_eigene"] = "an", le Beleg ne se dépose que sur SA transaction (l'écart va au propriétaire, comme l.1425/1517/1564) ; AUS (défaut) : rien ne change
     const alt = S.belege.find((b) => b.transaktionId === transaktionId);
     if (alt && alt.status !== "fehlt") { if (clean(clientRequestId) && alt.clientRequestId === clean(clientRequestId)) return quittiert(geschrieben, { beleg: alt, differenz: 0, schon: true }); throw new Error("Tankbeleg bereits eingereicht"); }   // 27.10.2026 (R3.2) : le même envoi rejoué (double clic, file hors ligne) rend le Beleg déjà posé
     // Audit 10.11.2026 (tank-fuhrpark M1) : un Tankbeleg SANS pièce n'est pas un Tankbeleg. L'écran demande
@@ -2962,6 +2962,8 @@ const _kraftstoffRepositoryRoh = {
   async wochenBuch() { return kv.wochenBuch(); },
   async wochenBegruendungSpeichern(args) { return kv.wochenBegruendungSpeichern(args); },
   async ausgabeKlassieren(args) { return kv.ausgabeKlassieren(args); },
+  async wochenArchiv() { return wochenArchivLesen(); },
+  async wocheArchivieren(args) { return wocheArchivierenTor(args); }, // M2.reste-non-fait (Wortlaut 523 ①) : collé, fin de fichier
   // `lohnabzuege` reste la DERNIÈRE méthode de cette façade : le détecteur du
   // banc n°158 (⑦/⑩) découpe les corps entre deux `^  async nom(` et attribue
   // donc à la dernière tout ce qui suit l'objet — d'où sa dispense NOMMÉE
@@ -2978,7 +2980,7 @@ const _kraftstoffRepositoryRoh = {
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
-export const kraftstoffRepository = seriellesRepository(FUELREQ_KEY, _kraftstoffRepositoryRoh, { versuche: 2, nurLesen: ["uebersicht", "liste", "offeneAnfragen", "tankbelegPapierkorb", "verbrauchRegeln", "wochenBuch", "doppelVersuche", "leitstand", "fahrzeuge", "lohnabzuege"],
+export const kraftstoffRepository = seriellesRepository(FUELREQ_KEY, _kraftstoffRepositoryRoh, { versuche: 2, nurLesen: ["uebersicht", "liste", "offeneAnfragen", "tankbelegPapierkorb", "verbrauchRegeln", "wochenBuch", "wochenArchiv", "doppelVersuche", "leitstand", "fahrzeuge", "lohnabzuege"],
   // 17.09.2026 — domaine `kraftstoff`, avec DEUX METIERS VOISINS nommes :
   // la RETENUE SUR SALAIRE se decide depuis l'ecran de la Lohnbuchhaltung
   // (LohnabzuegeTab.jsx) et releve donc de `lohn_abzuege` ; le TANKBELEG
@@ -2987,7 +2989,7 @@ export const kraftstoffRepository = seriellesRepository(FUELREQ_KEY, _kraftstoff
   // appellent restent dehors.
   wache: torWache("kraftstoff", {
     je: { lohnabzugBestaetigen: "lohn_abzuege", lohnabzugAblehnen: "lohn_abzuege", lohnabzugStornieren: "lohn_abzuege", tankbelegDirektAnlegen: "dateien", tankbelegDirektLoeschen: "dateien" },
-    ohneWache: ["fahrzeuge", "leitstand", "lohnabzuege", "verbrauchRegeln", "wochenBuch"],
+    ohneWache: ["fahrzeuge", "leitstand", "lohnabzuege", "verbrauchRegeln", "wochenBuch", "wochenArchiv"],
   }),
 });
 
@@ -3617,3 +3619,42 @@ export async function anfrageNummernLesen(ids) {
     return out;
   } catch { return {}; }
 }
+
+// ============================================================
+//  WORTLAUT 523 ① (M2.reste-non-fait, 12.11.2026) — LE DOSSIER KRAFTSTOFF
+//  PAR MITARBEITER : chaque semaine passée est FIGÉE (wochenArchiv.js), la
+//  semaine en cours vit. Même magasin (state:fuelreq, champ `wochenArchiv`,
+//  un tableau), même file sérialisée (la façade passe par seriellesRepository),
+//  même porte de droit que le livre de la semaine. Une semaine archivée ne
+//  s'écrase JAMAIS (le refus le dit). Interrupteur AUS
+//  read_from["kraftstoff:wochen_archiv"] = "an" ; éteint, la porte refuse.
+//  Fiche : docs/schalter/kraftstoff-wochen-archiv.md. Code en FIN de fichier :
+//  ce fichier est cité par numéro de ligne.
+// ============================================================
+async function wochenArchivLesen() {
+  const S = norm(await fuelreqGeteilt(() => sGet(FUELREQ_KEY, null)));
+  return archivAusMagazin(S);
+}
+
+async function wocheArchivierenTor({ week, woche, heuteIso, akteur = null, akteurId = null, rolle = null, schreibRechte = null,
+  an = wochenArchivAn(readFromKarte()) } = {}) {
+  const rf = entscheidungsRechtFehler(rolle, schreibRechte);
+  if (rf) throw new Error("Kein Schreibrecht „Kraftstoff“ — die Woche wurde nicht archiviert");
+  const S = norm(await sGet(FUELREQ_KEY, null));
+  const archiv = archivAusMagazin(S);
+  // IDEMPOTENCE (36, M2 21:18Z) : sous AN, la semaine déjà archivée est RENDUE telle quelle (relue au magasin), sans
+  // second ajout ni seconde ligne de Verlauf ; AUS, rien ne change (archivierenFehler refuse d'abord).
+  const schon = an && week && archiv.find((e) => e && e.weekTag === week.tag);
+  if (schon) return archiv.filter((e) => e && e.weekTag === week.tag);
+  const f = archivierenFehler({ an, week, woche, heuteIso, archiv });
+  if (f) throw new Error(f);
+  const neu = archivEintraege(woche, { week, von: akteur, vonId: akteurId, am: new Date().toISOString() });
+  await sSet(FUELREQ_KEY, { ...S, wochenArchiv: [...archiv, ...neu] });
+  try { await logEreignis({ domaene: "kraftstoff", aktion: "woche_archiviert",
+    ref: `kraftstoff:woche:${week.tag}`, vorher: null, nachher: `${neu.filter((e) => !e.leer).length} Mitarbeiter`,
+    details: { weekTag: week.tag, akteur: clean(akteur) || null } }); } catch (err) { console.warn("[kraftstoff] Verlauf", err); } // best-effort
+  return neu;
+}
+// FAUTE-KRAFTSTOFF-02 (audit ba-01, 12.11.2026) — interrupteur, AUS par défaut : sous « an », belegEinreichen refuse la transaction d'un autre Mitarbeiter.
+export const BELEG_NUR_EIGENE_SCHALTER = "kraftstoff:beleg_nur_eigene"; export const BELEG_NUR_EIGENE_TEXT = "Diese Tankzahlung gehört zu einer anderen Anfrage — den Tankbeleg nur für die eigene Anfrage hochladen.";
+export function belegNurEigeneAn(karte) { return !!karte && typeof karte === "object" && karte[BELEG_NUR_EIGENE_SCHALTER] === "an"; }

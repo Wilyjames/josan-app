@@ -23,7 +23,7 @@ import { useEffect, useMemo, useState } from "react"; import { ZAHL_UNLESBAR, za
 import EinsatzbereichFeld from "./EinsatzbereichFeld.jsx"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js";   // R355 (RETEST R1, #25 6481659420) : lohn stellt Baustelle ↔ Büro HIER um — lohn hat keine Ansicht `stamm`
 import { useQuery, useQueryClient } from "@tanstack/react-query"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // paie G6 : « 5,5 » Urlaubstage ne devient plus « 55 »
+import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx"; import { urlaubSaisieFestAn, URLAUB_NICHT_ERFASST, urlaubAnspruchStandardFest } from "../../verwaltung/urlaubSaisieFest.js"; import { urlaubAnspruchAnzeige } from "../../verwaltung/logic.js";   // paie G6 : « 5,5 » Urlaubstage ne devient plus « 55 »
 import { tt } from "../../../i18n.js";
 import { euroTausend as euro, uid } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
 import { berlinDatum, heuteIso } from "../../../lib/dates.js";
@@ -50,7 +50,7 @@ const FUNKTIONS_VORSCHLAEGE = ["Lohnbuchhaltung", "Verwaltung", "Disposition", "
 const tag = (iso) => (iso ? berlinDatum(iso) : "—");
 const giltAb = (ab, heute) => (ab && ab !== heute ? ` · ${tt("gilt ab")} ${tag(ab)}` : "");   // K3-FIX-BUERO : ein Satz ab dem ersten offenen Lohnmonat sagt, ab wann
 
-export default function BueroPersonal({ sd, drole, toast = null, mutiere = null, schreibRechte = null }) {
+export default function BueroPersonal({ sd, drole, toast = null, mutiere = null, schreibRechte = null, urlaubKonto = null }) { const droitFest = (m) => urlaubAnspruchAnzeige(((m && urlaubKonto) || {})[m && m.id] || null, urlaubAnspruchStandardFest(m)).wert;   // 12.11 · EIN : le droit de la Verwaltung (compte saisi, puis « Urlaub/J. », jamais le contrat) ; `urlaubKonto` = `uebersicht().urlaubKonto` déjà chargé par le parent
   const qc = useQueryClient();
   const sieht = siehtBueroPersonal(drole);
   const q = useQuery({ queryKey: [...BUERO_QK, "personal-konfig"], queryFn: () => bueroRepository.konfigListe(), enabled: sieht });
@@ -130,7 +130,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
       } else {
         if (darfFicheAendern(drole, fiche) && mutiere) {
           const r = await bueroMitFrist(bueroFicheAendern({ sd, maId: fiche.id, felder: ficheFelder(), mutiere, drole, schreibRechte }), tt(BUERO_FICHE_FRIST));   // K3-FIX-BUERO (B) : Frist mit Meldung
-          if (!r.ok) { setFehler(r.fehler); toast && toast(r.fehler, "warn"); return; }
+          if (!r.ok) { setFehler(r.fehler); toast && toast(r.fehler, "warn"); return; } if (r.urlaubKontoFehler) toast && toast(r.urlaubKontoFehler, "err");   // fix congés ③ : le compte Urlaub n'a pas suivi — dit, pas tu
         }
         const kr = konditionen && kGeaendert() ? await bueroMitFrist(bueroKonditionenSetzen({ maId: fiche.id, k: kWerte(),
           ab: form.eintritt && (form.eintritt > heute || !start.stundenlohn || !!start.stundenlohnAb) ? form.eintritt : heute, akteur: wer, drole, schreibRechte }), tt(BUERO_LOHNSATZ_FRIST)) : null;   // K3-FIX-BUERO (ii) : galt heute noch kein Satz, gilt der erste ab dem Eintritt (die Tür schiebt ihn auf den ersten offenen Monat)
@@ -229,7 +229,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
                 <td data-lbl={tt("DATEV-PNr.")}>{m.datevPersonalnr || "—"}</td>
                 <td data-lbl={tt("Konditionen")}>{kText}</td>
                 <td data-lbl={tt("Soll")}>{[s.tag && `${s.tag} h/${tt("Tag")}`, s.woche && `${s.woche} h/${tt("Woche")}`, s.monat && `${s.monat} h/${tt("Monat")}`].filter(Boolean).join(" · ") || "—"}</td>
-                <td data-lbl={tt("Urlaub/J.")}>{m.urlaubTage ?? "—"}</td>
+                <td data-lbl={tt("Urlaub/J.")} data-anker="lohn.buero-personal.urlaubtage">{urlaubSaisieFestAn() ? (droitFest(m) == null ? tt(URLAUB_NICHT_ERFASST) : droitFest(m)) : (m.urlaubTage ?? "—")}</td>
                 <td className="no-print">{z.geloescht
                   ? <button className="btn-ghost sm" disabled={laeuft || !darfBueroWiederherstellen(drole, z.fiche) || !mutiere}
                     title={darfBueroWiederherstellen(drole, z.fiche) ? "" : tt(WIEDERHERSTELLEN_RECHT_FEHLT)} onClick={() => wiederherstellen(z)}>{tt("Wiederherstellen")}</button>
@@ -254,7 +254,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
             <label>{tt("Austritt")}<DatumFeld className="inp" value={form.austritt} disabled={ficheGesperrt} onChange={set("austritt")} /></label>
             <label>{tt("DATEV-PNr.")}<input className="inp" inputMode="numeric" maxLength={5} value={form.datevPersonalnr}
               disabled={ficheGesperrt || !pnr} title={pnr ? tt("DATEV-Personalnummer: 1–5 Ziffern, eindeutig") : tt(DATEV_PNR_RECHT_FEHLT)} onChange={set("datevPersonalnr")} /></label>
-            <label>{tt("Urlaubsanspruch (Tage/Jahr)")}<ZahlFeld className="inp" nachkomma={1} min="0" max="60" value={form.urlaubTage} disabled={ficheGesperrt} onGueltig={(g) => setLesbar({ offen, felder: { urlaubTage: g } })} onChange={set("urlaubTage")} /></label>
+            <label>{tt("Urlaubsanspruch (Tage/Jahr)")}<ZahlFeld className="inp" nachkomma={1} min="0" max="60" value={form.urlaubTage} placeholder={urlaubSaisieFestAn() ? (fiche && droitFest(fiche) != null ? String(droitFest(fiche)) : tt(URLAUB_NICHT_ERFASST)) : undefined} disabled={ficheGesperrt} onGueltig={(g) => setLesbar({ offen, felder: { urlaubTage: g } })} onChange={set("urlaubTage")} /></label>
           </div>
           {fiche && umstellen && <div style={{ marginTop: 8 }}><span className="fns">{tt("Einsatzbereich")} </span><EinsatzbereichFeld key={fiche.id} ma={fiche} sd={sd} drole={drole} mutiere={mutiere} toast={toast} className="inp" nachher={() => setOffen(null)} /></div>}
           <label className="lbl" style={{ marginTop: 8 }}><input type="checkbox" checked={!!form.nichtAbrechnen} disabled={ficheGesperrt} onChange={set("nichtAbrechnen")} /> {tt("nicht über die App abrechnen (z. B. Test-, System- oder Inhaber-Konto)")}</label>

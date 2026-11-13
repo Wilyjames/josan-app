@@ -539,7 +539,7 @@ export function unterschriftEintrag(u) {
   if (!u || typeof u !== "object") return null;
   const bild = txt(u.bild);
   const e = {
-    zone: txt(u.zone), name: txt(u.name), maId: txt(u.maId) || null,
+    zone: txt(u.zone), name: txt(u.name), maId: txt(u.maId) || null, ...(txt(u.konto) ? { konto: txt(u.konto) } : {}),   // T41 (12.11) : le compte du signataire (signaturKonto.js) ; absent = aucune clé, comme hier
     zeit: txt(u.zeit), bild: bild.startsWith("data:image/") ? bild : "",
     geraet: txt(u.geraet) || null, von: txt(u.von) || null,
     // 01.10.2026 · concept LN digital §6.2 — LES TROIS PREUVES SERVEUR, et

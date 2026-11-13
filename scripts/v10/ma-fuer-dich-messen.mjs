@@ -5,7 +5,7 @@
 // Contrôles : pas de défilement horizontal ; le bloc reste dans la fenêtre ; chaque carte
 // et chaque case est atteignable (le centre touche l'élément) ; la Checkliste envoie les
 // points cochés ; aucun mot « Aufgabe » à l'écran. Sortie : exit 1 au moindre défaut.
-import { chromium } from "playwright";
+import { chromium } from "../lib/playwright-garde.mjs";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { readFileSync, writeFileSync } from "node:fs";

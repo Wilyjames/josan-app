@@ -13,7 +13,7 @@ import { heuteIso } from "../../../lib/dates.js";
 import { planungRepository } from "../../../data/repositories/planung.js";
 import { useVerbrauchsWochen, useKraftstoff } from "../hooks.js";
 import { wochenTage, zeileDesMitarbeiters } from "../verbrauchSchaetzung.js"; import { heuteZuerst } from "../meineWocheReihenfolge.js";   // AUD-D11-410 (05.11.2026)
-import { Quelle, Schaetzung, Rest, RestSchaetzung } from "./VerbrauchWoche.jsx";
+import { Quelle, Schaetzung, Rest, RestSchaetzung } from "./VerbrauchWoche.jsx"; import { MeineKraftstoffWochen } from "./KraftstoffDossier.jsx"; // M2.reste-non-fait : Wortlaut 523 ① (collé)
 
 // ------------------------------------------------------------
 //  BUGS-947 S149-6 — L ORDRE DE LA RECHERCHE. La boucle lisait les semaines
@@ -82,7 +82,7 @@ export function useMeineWoche({ me, name, sd = null }) {
 export default function VerbrauchMeineWoche({ me, name, sd = null }) {
   const { weeksQ, laedt, fehler, w, z } = useMeineWoche({ me, name, sd });
   if (weeksQ.isLoading) return null;
-  return (
+  return (<>
     <section className="sec kfv kfv-mein" data-anker="kraftstoff.meine-woche">
       <div className="sec-h"><span className="sec-n">{secIkone("⛽")}</span>
         <span className="sec-t">{tt("MEINE WOCHE — KRAFTSTOFF")}</span></div>
@@ -108,6 +108,6 @@ export default function VerbrauchMeineWoche({ me, name, sd = null }) {
           </div>
         )}
       </div>
-    </section>
-  );
+    </section>{/* M2.reste-non-fait : Wortlaut 523 ① — SES semaines archivées, AUS kraftstoff:wochen_archiv */}<MeineKraftstoffWochen me={me} name={name} />
+  </>);
 }

@@ -1011,3 +1011,12 @@ export function darfBearbeiten(msg, { michId = null, jetzt = Date.now(),
     return { ok: false, grund: "fensterAbgelaufen" };
   return { ok: true, grund: null };
 }
+
+/** BA09-F2 (Wortlaut 203, tranché par M1 le 11.11.2026) — « statistique, teamleiter, projektmanager n'ont par exemple
+ *  pas de lien direct avec les mitarbeiter » : ces profils ne lisent pas le fil Disposition d'un Mitarbeiter
+ *  (`state:msgs`). Cela RÉDUIT ce qu'un profil voit : derrière l'interrupteur `read_from["komm:tl_ohne_dispo_faden"]`
+ *  (AUS par défaut, docs/schalter/komm-tl-ohne-dispo-faden.md, lu dans chat/schalter.js). `an` = valeur de l'interrupteur, passée par l'écran. */
+export const OHNE_MA_DIREKT = Object.freeze(["teamleiter", "statistiker", "projektmanager"]);
+export function maFadenSichtbar(drole, an = false) {
+  return !(an && OHNE_MA_DIREKT.includes(clean(drole)));
+}
