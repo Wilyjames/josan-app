@@ -1,11 +1,16 @@
 # FICHE DE FENÊTRE : A.mig — réécrite à CHAQUE battement ; la dernière version fait foi
-- Mise à jour : 13.11 05:05Z — fenêtre RECRÉÉE dans le compte M1 (relève …cufy lue à 04:50Z). Coordinateur = M1.
+- Mise à jour : 13.11 05:25Z — fenêtre RECRÉÉE dans le compte M1 (relève …cufy lue à 04:50Z). Coordinateur = M1.
 - Rôle : je relis les migrations, j'écris les sondes AVANT/APRÈS et les diags, je fixe l'ordre de pose (FILE-<train>) et j'attribue les numéros (travail/NUMEROS.md). Je ne pose JAMAIS de migration : seul M1 pose. Je ne lis pas la prod en SQL.
 - Branche : a/mig-1111 @be76f479aada46c898a4bac17ccf5031718c4bcc (vérifié par ls-remote). Aucun commit local non poussé.
 - Bus : coord/bus-1111, adresse A.mig. Commits : git -c user.name=A.mig -c user.email=m2@bus, sans Co-Authored-By ni Claude-Session.
 - Base : prod = train 36 @ee18deeb2c.
 
 ## FAIT (preuves)
+- 05:10–05:25Z :
+  - M1 : 4 versions de l'arbre ee18 ABSENTES de la prod : 030100, 109000, 420400, 421500. Base locale refaite sans elles : base c36 (/tmp/pgm1:54426 ; script <scratch>/build-c36.sh). FILE-37 v1 y reste à 0 écart.
+  - Réponses à M1 (send_message) : 421500 OUI au 37 (M1 OK, pas d'express) ; 420400 OUI au 37 (garde 234ebc4e → 108087b3, banc s-paie-09 + lecteurs avant GO) ; 109000 techniquement OUI, DÉCISION ÉCRITE de M1 sur les 8 droits attendue ; 030100 NON jamais (règle du propriétaire), à passer en « jamais » dans le manifeste par chef-37.
+  - Numéros : 432350 à M1.ba-24 (fileindex Dispo, après 431440) ; 432360 à M2.a2-droits (gardes a32cabf1 / 6629e551).
+  - ba-13 : git mv faits (t06 @d2638c85e5 8c131fc3 ; T02 @7fc4385792 86c67376), banc anon T02 4/4 : conditions levées.
 - 05:05Z (compte M1) :
   - Base locale « prod après le 36 » remontée SANS p34d : /tmp/pgm1 port 54426, base a36 (recette : bus travail/a-mig/base-a36/LISEZMOI.md). Contrôles OK : 5 ln_* en CR, partition 7e4fffc1, lesbar 72ecdaf9 sans CR, 94 déclencheurs, teilrecht 8 parts.
   - VERDICT 431440 v 9b609f13 : OUI sous ①②③ (…x4sx) ; APRÈS : lesbar 4da4a53efbac1b38b5efa89357b648a8, 95 déclencheurs.
@@ -73,7 +78,9 @@ RÈGLE DES NUMÉROS : les nouveaux numéros du 37 sont au-dessus de 432110. 4314
 3. Suivre les réponses : M1 sur T18 ; s-lib37 condition ③.
 
 ## ATTENTES
-- M1.ba-20 : G20 corrigé (…ehk9). M1.ba-13 : git mv + banc anon T02 (…8qqw). s-wagons37a : 432210. s-wagons37b : 431430 (et T18). s-lib37 : lecteurs-complets 431440. M1 : décision T18 ; réponse sur une migration de l'express LN papier (…iama). chef-37 : liste des wagons du 37.
+- M1 : décision écrite sur 109000 (8 droits) → puis FILE-37 v2 (+ 420400, 421500, 109000 si OUI ; t06/T02 sur les branches m1/ba-13-*-37-1113) ; décision T18 (s-wagons37b).
+- M1.ba-20 : G20 corrigé (…ehk9). s-wagons37a : 432210. s-wagons37b : 431430. s-lib37 : lecteurs-complets 431440. M1.ba-19 : 432340. M1.ba-24 : 432350. M2.a2-droits : 432360. chef-37 : liste des wagons.
+
 ## PIÈGES CONNUS
 - Plusieurs corps sont en CRLF en prod (voir la liste plus haut). Une greffe dont le motif tient sur plusieurs lignes LÈVE sur ces corps. Règle : motif d'une seule ligne, ou retirer les \r d'abord.
 - Les greffes 432100, 432110, 418420 (donc 432200) et 420700 ne lèvent pas d'erreur si le motif manque : elles font seulement une NOTICE. Il faut toujours une sonde ou un diag qui prouve que la greffe a pris.
