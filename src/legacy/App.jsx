@@ -8679,7 +8679,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       //
       //  Mesuré au TEST 5 : la suppression de `T5-BAU-DELETE` s'inscrivait
       //  « 👤 master · Administrator ». Le même journal, quarante minutes plus
-      //  tôt, portait « 👤 wilfried_r@yahoo.fr · Administrator » pour un simple
+      //  tôt, portait « 👤 ma-4@example.invalid · Administrator » pour un simple
       //  changement de statut. Deux actes de la même session, deux identités.
       //
       //  On passait `drole` — l'identifiant du PROFIL. Or un profil n'est pas
