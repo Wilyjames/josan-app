@@ -23,7 +23,7 @@
     "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)": "corps de 030100, jamais posée, règle du propriétaire (REGLES.md) ; décision M1 13.11 05:58Z"
   },
   "ausstehend": {
-    "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit. · 20261111424000 : à poser dans la MÊME pose que 424010, ordre dur 424000 → 424010 (acte de registre du train 32b, A.mig §11.22). · 20261112402100 (T21, a/t21-1112) : 9 écarts — t21_*, plan_woche_archivieren, et papierkorb_wiederherstellen_innen redéfinie par T21 (l'ancien corps, empreinte = Production, gardé sous _vor_t21) ; mesurés A.mig 12.11 09:22Z sur a/train34-1112 @808f27b1f8. · 20261112402110 (T37, a/t37-1112) : 35 écarts — table arbzg_ausnahmen (RLS, lecture authenticated), 2 constraint triggers différés sur schichten/zuweisungen, 6 fonctions arbzg_* ; interrupteur AUS (arbzg_streng_an). · 20261112402180 (T37b, a/t37b-1112) : 2 écarts — arbzg_tor_faellig() neuve (les arbzg_* redéfinies sont déjà sous 402110) ; à poser dans la même pose que 402110, après elle. · 20261111431000 (m3/perf-team-1111) : 2 écarts — team_buendel_lesen (SECURITY INVOKER, authenticated). · 20261112431350 (m2/verlauf-lohn-verdeckt-1112) : 12 écarts — 6 fonctions verlauf_lohn_* nouvelles (fonction + corps) ; sous AUS aucun objet existant ne change (corps et policies de event_log mot pour mot) ; mesurés M2.smart-f4 12.11 par m02. · 20261113431440 (A2', m2/s-lib37-waise-1113) : 23 écarts — table app_state_datei_waise, 4 fonctions app_state_datei_waise_* (SECURITY DEFINER, ni public ni anon ni authenticated), trg_97_app_state_datei_waise_demarque ; sous AUS (read_from app_state.datei_waise_eng) ; mesurés par m02 sur 7033ef0ddd.",
+    "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit. · 20261111424000 : à poser dans la MÊME pose que 424010, ordre dur 424000 → 424010 (acte de registre du train 32b, A.mig §11.22). · 20261112402100 (T21, a/t21-1112) : 9 écarts — t21_*, plan_woche_archivieren, et papierkorb_wiederherstellen_innen redéfinie par T21 (l'ancien corps, empreinte = Production, gardé sous _vor_t21) ; mesurés A.mig 12.11 09:22Z sur a/train34-1112 @808f27b1f8. · 20261112402110 (T37, a/t37-1112) : 35 écarts — table arbzg_ausnahmen (RLS, lecture authenticated), 2 constraint triggers différés sur schichten/zuweisungen, 6 fonctions arbzg_* ; interrupteur AUS (arbzg_streng_an). · 20261112402180 (T37b, a/t37b-1112) : 2 écarts — arbzg_tor_faellig() neuve (les arbzg_* redéfinies sont déjà sous 402110) ; à poser dans la même pose que 402110, après elle. · 20261111431000 (m3/perf-team-1111) : 2 écarts — team_buendel_lesen (SECURITY INVOKER, authenticated). · 20261112431350 (m2/verlauf-lohn-verdeckt-1112) : 12 écarts — 6 fonctions verlauf_lohn_* nouvelles (fonction + corps) ; sous AUS aucun objet existant ne change (corps et policies de event_log mot pour mot) ; mesurés M2.smart-f4 12.11 par m02. · 20261113431440 (A2', m2/s-lib37-waise-1113) : 23 écarts — table app_state_datei_waise, 4 fonctions app_state_datei_waise_* (SECURITY DEFINER, ni public ni anon ni authenticated), trg_97_app_state_datei_waise_demarque ; sous AUS (read_from app_state.datei_waise_eng) ; mesurés par m02 sur 7033ef0ddd. · 20261113432910 (A3-a3-sql-01, m1/a3-sql-fix-1113) : 5 écarts — les 2 fonctions et le déclencheur de l'interrupteur fuhrpark:fahrzeug_notiz_eng (AUS), mesurés par rekonstruktionPruefen le 13.11.",
     "20261113432920": [
       "funktion:koord_t1_urteil(p_op text, p_key text, p_alt text, p_neu text)",
       "koerper:c15_e18_garde()",
@@ -534,6 +534,11 @@
       "koerper:app_state_still_leer(p jsonb)",
       "koerper:app_state_still_normwerte(p_gk text)",
       "koerper:app_state_still_zusaetze(p_alt jsonb, p_neu jsonb, p_pfad text, p_muster text)"
+    ],
+    "20261113432320": [
+      "funktion:abwesenheit_aenderung_nach_genehmigung_an()",
+      "koerper:abwesenheit_aenderung_nach_genehmigung_an()",
+      "koerper:app_state_antraege_ma_garde()"
     ],
     "20261112418540": [
       "funktion:app_state_foto_eigen_trg()",
@@ -1118,11 +1123,121 @@
       "koerper:dokumente_ma_koepfe_lesen()",
       "koerper:dokumente_ma_wurzeln_schluessel(p_key text, p_wurzeln text[], p_demo boolean)"
     ],
+    "20261113432600": [
+      "constraint:fuhrpark_fs_vorher.fuhrpark_fs_vorher_id_check",
+      "constraint:fuhrpark_fs_vorher.fuhrpark_fs_vorher_pkey",
+      "funktion:app_state_fuhrpark_dispo_sicht(p_wert jsonb)",
+      "funktion:app_state_fuhrpark_garde(p_voll jsonb, p_aus jsonb)",
+      "funktion:fuehrerscheine_planung()",
+      "funktion:fuhrpark_fs_an()",
+      "funktion:fuhrpark_fs_anwenden()",
+      "funktion:fuhrpark_fs_kosten()",
+      "funktion:fuhrpark_fs_kostenfelder()",
+      "funktion:fuhrpark_fs_voll()",
+      "index:fuhrpark_fs_vorher_pkey",
+      "koerper:app_state_eigen_schreiben(p_key text, p_wert text, p_version bigint)",
+      "koerper:app_state_fuhrpark_dispo_sicht(p_wert jsonb)",
+      "koerper:app_state_fuhrpark_garde(p_voll jsonb, p_aus jsonb)",
+      "koerper:app_state_ma_projektion(p_art text, p_key text, p_wert jsonb)",
+      "koerper:fuehrerscheine_planung()",
+      "koerper:fuhrpark_fs_an()",
+      "koerper:fuhrpark_fs_anwenden()",
+      "koerper:fuhrpark_fs_kosten()",
+      "koerper:fuhrpark_fs_kostenfelder()",
+      "koerper:fuhrpark_fs_voll()",
+      "policy:fahrzeug_kosten.fahrzeug_kosten_select",
+      "policy:fuehrerscheine.fuehrerscheine_select",
+      "recht:fuhrpark_fs_vorher anon",
+      "recht:fuhrpark_fs_vorher authenticated",
+      "recht:fuhrpark_fs_vorher service_role",
+      "spalte:fuhrpark_fs_vorher.dispo",
+      "spalte:fuhrpark_fs_vorher.gesetzt_am",
+      "spalte:fuhrpark_fs_vorher.id",
+      "spalte:fuhrpark_fs_vorher.permission",
+      "tabelle:fuhrpark_fs_vorher"
+    ],
     "20261113432610": [
       "funktion:arbzg_ausnahme_setzen_ref(p_ma_ref text, p_datum date, p_grund text, p_rechtsgrundlage text)",
       "funktion:arbzg_ausnahmen_tage(p_von date, p_bis date)",
       "koerper:arbzg_ausnahme_setzen_ref(p_ma_ref text, p_datum date, p_grund text, p_rechtsgrundlage text)",
       "koerper:arbzg_ausnahmen_tage(p_von date, p_bis date)"
+    ],
+    "20261113432330": [
+      "funktion:app_state_fuhrpark_schaden_garde()",
+      "funktion:fuhrpark_schaden_genutzt(p_fp jsonb, p_fz text, p_ids text[])",
+      "funktion:fuhrpark_schaden_melden(p_ereignis jsonb)",
+      "koerper:app_state_fuhrpark_schaden_garde()",
+      "koerper:fuhrpark_schaden_genutzt(p_fp jsonb, p_fz text, p_ids text[])",
+      "koerper:fuhrpark_schaden_melden(p_ereignis jsonb)",
+      "trigger:app_state.trg_15f_app_state_fuhrpark_schaden",
+      "trigger:dokumente_wache_probe.probe_trg_15f_app_state_fuhrpark_schaden"
+    ],
+    "20261113432580": [
+      "constraint:app_state_ma_zellen_stand.app_state_ma_zellen_stand_pkey",
+      "funktion:app_state_ma_zellen_an()",
+      "funktion:app_state_ma_zellen_ausloeser()",
+      "funktion:app_state_ma_zellen_nachfuellen()",
+      "funktion:app_state_ma_zellen_setzen(p_key text, p_value text, p_version bigint)",
+      "index:app_state_ma_zellen_key_idx",
+      "index:app_state_ma_zellen_maid_idx",
+      "index:app_state_ma_zellen_nk_idx",
+      "index:app_state_ma_zellen_stand_pkey",
+      "koerper:app_state_ma_wochen_kurz(p_praefix text, p_tags text[], p_id text, p_name text)",
+      "koerper:app_state_ma_zellen_an()",
+      "koerper:app_state_ma_zellen_ausloeser()",
+      "koerper:app_state_ma_zellen_nachfuellen()",
+      "koerper:app_state_ma_zellen_setzen(p_key text, p_value text, p_version bigint)",
+      "recht:app_state_ma_zellen anon",
+      "recht:app_state_ma_zellen authenticated",
+      "recht:app_state_ma_zellen service_role",
+      "recht:app_state_ma_zellen_stand anon",
+      "recht:app_state_ma_zellen_stand authenticated",
+      "recht:app_state_ma_zellen_stand service_role",
+      "spalte:app_state_ma_zellen.bi",
+      "spalte:app_state_ma_zellen.d",
+      "spalte:app_state_ma_zellen.funktion",
+      "spalte:app_state_ma_zellen.key",
+      "spalte:app_state_ma_zellen.maid",
+      "spalte:app_state_ma_zellen.name",
+      "spalte:app_state_ma_zellen.nk",
+      "spalte:app_state_ma_zellen.pi",
+      "spalte:app_state_ma_zellen.zweit",
+      "spalte:app_state_ma_zellen_stand.key",
+      "spalte:app_state_ma_zellen_stand.version",
+      "tabelle:app_state_ma_zellen",
+      "tabelle:app_state_ma_zellen_stand",
+      "trigger:app_state.trg_98_ma_zellen",
+      "trigger:app_state.trg_98_ma_zellen_weg"
+    ],
+    "20261113432800": [
+      "koerper:buero_tag_nicht_doppelt()"
+    ],
+    "20261113432830": [
+      "koerper:notification_upsert(p_empfaenger uuid, p_typ text, p_prioritaet notification_prioritaet, p_titel text, p_text text, p_ziel jsonb, p_quelle_id text, p_absender uuid, p_vor_start boolean)"
+    ],
+    "20261113432840": [
+      "koerper:uk_fristen_glocken(p_heute date)"
+    ],
+    "20261113432850": [
+      "koerper:reprise_durchfuehrung_aus_kv()",
+      "koerper:reprise_lohn_buero_aus_kv(p_prefix text)",
+      "koerper:reprise_material_aus_kv()",
+      "koerper:uebernahme_antraege()",
+      "koerper:uebernahme_plan_woche(p_tag text)",
+      "koerper:uebernahme_verwaltung()"
+    ],
+    "20261113432860": [
+      "koerper:rechnung_zeitraum_zuordnen(p_rechnung_id uuid, p_von date, p_bis date, p_request_id text)",
+      "koerper:rechnung_zuordnen(p_rechnung_id uuid, p_baustelle_id uuid, p_betrag_anteil numeric, p_request_id text)"
+    ],
+    "20261113432870": [
+      "koerper:uebernahme_ln_und_rechnungen_zuruecknehmen()",
+      "koerper:uebernahme_zuruecknehmen()"
+    ],
+    "20261113432880": [
+      "koerper:kvs_kaskaden(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_notifstatus_eintraege(p_text text)",
+      "koerper:kvs_verwaltung(p_alt text, p_neu text, p_version bigint, p_key text)"
     ],
     "20261113432650": [
       "funktion:arbzg_ausnahme_setzen_bs(p_mitarbeiter uuid, p_datum date, p_grund text, p_rechtsgrundlage text, p_baustelle text)",
@@ -1133,6 +1248,9 @@
       "koerper:arbzg_ausnahme_setzen_ref_bs(p_ma_ref text, p_datum date, p_grund text, p_rechtsgrundlage text, p_baustelle text)",
       "koerper:arbzg_ausnahmen_tage_bs(p_von date, p_bis date)",
       "spalte:arbzg_ausnahmen.baustelle"
+    ],
+    "20261113432660": [
+      "koerper:arbzg_tag_befund(p_ma uuid, p_datum date)"
     ],
     "20261113432750": [
       "constraint:app_state_datei_waise.app_state_datei_waise_autor_quelle_check",
@@ -1204,90 +1322,12 @@
       "koerper:sicherung_export_plan()",
       "koerper:sicherung_export_scheibe(p_tabelle text, p_nach tid, p_grenze integer)"
     ],
-    "20261113432320": [
-      "funktion:abwesenheit_aenderung_nach_genehmigung_an()",
-      "koerper:abwesenheit_aenderung_nach_genehmigung_an()",
-      "koerper:app_state_antraege_ma_garde()"
-    ],
-    "20261113432600": [
-      "constraint:fuhrpark_fs_vorher.fuhrpark_fs_vorher_id_check",
-      "constraint:fuhrpark_fs_vorher.fuhrpark_fs_vorher_pkey",
-      "funktion:app_state_fuhrpark_dispo_sicht(p_wert jsonb)",
-      "funktion:app_state_fuhrpark_garde(p_voll jsonb, p_aus jsonb)",
-      "funktion:fuehrerscheine_planung()",
-      "funktion:fuhrpark_fs_an()",
-      "funktion:fuhrpark_fs_anwenden()",
-      "funktion:fuhrpark_fs_kosten()",
-      "funktion:fuhrpark_fs_kostenfelder()",
-      "funktion:fuhrpark_fs_voll()",
-      "index:fuhrpark_fs_vorher_pkey",
-      "koerper:app_state_eigen_schreiben(p_key text, p_wert text, p_version bigint)",
-      "koerper:app_state_fuhrpark_dispo_sicht(p_wert jsonb)",
-      "koerper:app_state_fuhrpark_garde(p_voll jsonb, p_aus jsonb)",
-      "koerper:app_state_ma_projektion(p_art text, p_key text, p_wert jsonb)",
-      "koerper:fuehrerscheine_planung()",
-      "koerper:fuhrpark_fs_an()",
-      "koerper:fuhrpark_fs_anwenden()",
-      "koerper:fuhrpark_fs_kosten()",
-      "koerper:fuhrpark_fs_kostenfelder()",
-      "koerper:fuhrpark_fs_voll()",
-      "policy:fahrzeug_kosten.fahrzeug_kosten_select",
-      "policy:fuehrerscheine.fuehrerscheine_select",
-      "recht:fuhrpark_fs_vorher anon",
-      "recht:fuhrpark_fs_vorher authenticated",
-      "recht:fuhrpark_fs_vorher service_role",
-      "spalte:fuhrpark_fs_vorher.dispo",
-      "spalte:fuhrpark_fs_vorher.gesetzt_am",
-      "spalte:fuhrpark_fs_vorher.id",
-      "spalte:fuhrpark_fs_vorher.permission",
-      "tabelle:fuhrpark_fs_vorher"
-    ],
-    "20261113432330": [
-      "funktion:app_state_fuhrpark_schaden_garde()",
-      "funktion:fuhrpark_schaden_genutzt(p_fp jsonb, p_fz text, p_ids text[])",
-      "funktion:fuhrpark_schaden_melden(p_ereignis jsonb)",
-      "koerper:app_state_fuhrpark_schaden_garde()",
-      "koerper:fuhrpark_schaden_genutzt(p_fp jsonb, p_fz text, p_ids text[])",
-      "koerper:fuhrpark_schaden_melden(p_ereignis jsonb)",
-      "trigger:app_state.trg_15f_app_state_fuhrpark_schaden",
-      "trigger:dokumente_wache_probe.probe_trg_15f_app_state_fuhrpark_schaden"
-    ],
-    "20261113432580": [
-      "constraint:app_state_ma_zellen_stand.app_state_ma_zellen_stand_pkey",
-      "funktion:app_state_ma_zellen_an()",
-      "funktion:app_state_ma_zellen_ausloeser()",
-      "funktion:app_state_ma_zellen_nachfuellen()",
-      "funktion:app_state_ma_zellen_setzen(p_key text, p_value text, p_version bigint)",
-      "index:app_state_ma_zellen_key_idx",
-      "index:app_state_ma_zellen_maid_idx",
-      "index:app_state_ma_zellen_nk_idx",
-      "index:app_state_ma_zellen_stand_pkey",
-      "koerper:app_state_ma_wochen_kurz(p_praefix text, p_tags text[], p_id text, p_name text)",
-      "koerper:app_state_ma_zellen_an()",
-      "koerper:app_state_ma_zellen_ausloeser()",
-      "koerper:app_state_ma_zellen_nachfuellen()",
-      "koerper:app_state_ma_zellen_setzen(p_key text, p_value text, p_version bigint)",
-      "recht:app_state_ma_zellen anon",
-      "recht:app_state_ma_zellen authenticated",
-      "recht:app_state_ma_zellen service_role",
-      "recht:app_state_ma_zellen_stand anon",
-      "recht:app_state_ma_zellen_stand authenticated",
-      "recht:app_state_ma_zellen_stand service_role",
-      "spalte:app_state_ma_zellen.bi",
-      "spalte:app_state_ma_zellen.d",
-      "spalte:app_state_ma_zellen.funktion",
-      "spalte:app_state_ma_zellen.key",
-      "spalte:app_state_ma_zellen.maid",
-      "spalte:app_state_ma_zellen.name",
-      "spalte:app_state_ma_zellen.nk",
-      "spalte:app_state_ma_zellen.pi",
-      "spalte:app_state_ma_zellen.zweit",
-      "spalte:app_state_ma_zellen_stand.key",
-      "spalte:app_state_ma_zellen_stand.version",
-      "tabelle:app_state_ma_zellen",
-      "tabelle:app_state_ma_zellen_stand",
-      "trigger:app_state.trg_98_ma_zellen",
-      "trigger:app_state.trg_98_ma_zellen_weg"
+    "20261113432910": [
+      "funktion:a3_fahrzeug_notiz_schalten(p_an boolean)",
+      "funktion:a3_fahrzeug_notiz_schalter_folgen()",
+      "koerper:a3_fahrzeug_notiz_schalten(p_an boolean)",
+      "koerper:a3_fahrzeug_notiz_schalter_folgen()",
+      "trigger:app_config.trg_95_a3_fahrzeug_notiz_schalter"
     ]
   },
   "jamais": {

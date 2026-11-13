@@ -465,6 +465,14 @@
   },
   {
    "quelle": "read_from",
+   "cle": "fuhrpark:fahrzeug_notiz_eng",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/fahrzeug-notiz-eng.md",
+   "migration": "20261113432910_a3_fahrzeug_notiz_eng.sql"
+  },
+  {
+   "quelle": "read_from",
    "cle": "glocke:team_alle",
    "prod": null,
    "staging": null,
@@ -1291,6 +1299,24 @@
    "valeur_ein": "an",
    "fiche": "docs/schalter/ma_wochen_index.md",
    "migration": "20261113432580_m2_ma_zellen_index.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "uebernahme:rueckgabe_gesperrt",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/uebernahme-rueckgabe-gesperrt.md",
+   "migration": "20261113432870_a2m_uebernahme_rueckgabe.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "planung:archivierte_woche_gesperrt",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/planung-archivierte-woche-gesperrt.md",
+   "migration": "20261113432890_a2m_plan_woche_archiv_garde.sql"
   },
   {
    "quelle": "c15",

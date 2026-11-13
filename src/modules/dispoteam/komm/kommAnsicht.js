@@ -19,7 +19,7 @@ export const NAMEC = Object.freeze(Array.from({ length: 12 }, (_, i) => `var(--t
 /** Les fonds des avatars de groupe (cav de la maquette). E20 (KOMM-DESIGN-9) : Alle, Eingänge et Brett sur des jetons FIXES
  *  (--tm-name-0 = le bleu de la palette, violet = --tm-name-3 assombri) : --st-info, --lila et --flaeche basculent en sombre et
  *  rendaient un fond pâle sous une icône blanche. */
-export const GRP = Object.freeze({"alle": "var(--tm-name-0)", "brett": "color-mix(in srgb,var(--tm-name-3) 70%,var(--tm-tinte2))", "team": "color-mix(in srgb,var(--akzent) 55%,var(--st-warn))", "eingang": "var(--tm-name-0)", "site": "color-mix(in srgb,var(--akzent) 80%,var(--tm-bordeaux))", "siteZu": "var(--tm-wm-we)", "gruppe": "color-mix(in srgb,var(--st-info) 65%,var(--nacht-creme))", "archiv": "var(--tm-wm-we)"});
+export const GRP = Object.freeze({"alle": "var(--tm-name-0)", "brett": "color-mix(in srgb,var(--tm-name-3) 70%,var(--tm-tinte2))", "team": "color-mix(in srgb,var(--akzent) 55%,var(--st-warn))", "eingang": "var(--tm-name-0)", "site": "color-mix(in srgb,var(--akzent) 80%,var(--tm-bordeaux))", "siteZu": "var(--tm-wm-we)", "gruppe": "color-mix(in srgb,var(--st-info) 65%,var(--nacht-creme))", "archiv": "var(--tm-wm-we)", "sakra": "color-mix(in srgb,var(--st-info) 70%,var(--tm-tinte2))"});
 
 /** Les genres de message de la maquette (TY / ORDER) et leur nom réel (dispoteam `art`). */
 export const TY = Object.freeze({
@@ -146,7 +146,7 @@ export function vorschau(m) {
 }
 
 /** Les fils fixes de la liste, dans l'ordre de la maquette, épinglés. */
-export const FIX = Object.freeze({ alle: "alle", team: "team", archiv: "archiv-showroom", brett: "brett", eingang: "eingaenge" });
+export const FIX = Object.freeze({ alle: "alle", team: "team", archiv: "archiv-showroom", brett: "brett", eingang: "eingaenge", sakra: "sakra-kanal" });   // HOTFIX 13.11 (propriétaire) : le Sakra-Kanal, fil du Team bureau
 /** E8 (KOMM-10) : la source (bezug.konv, serveur 270500) d'une Anforderung posée depuis le fil `cur` — Alle, Schwarzes Brett, Ganzes Team
  *  (= la Dispo-Gruppe) ou un groupe Team ; un DM ou un fil sans source connue du serveur : null (l'Anforderung part sans source). */
 export function anforderungBezug(cur) {
@@ -169,7 +169,7 @@ export function dringendUngelesen(g) { return !!g && Number(g.dringend_ungelesen
 /** B10 : Alle Mitarbeiter — un message Dringend (team_alle_lesen, 260600) que je n'ai pas lu et pas écrit. */
 export function alleDringendUngelesen(nachrichten) { return (Array.isArray(nachrichten) ? nachrichten : []).some((n) => n && n.dringend === true && !n.gelesen && !n.mein && !n.zurueckgezogen); }
 
-export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche = [], teamGruppen = [], showroom = [], ich = {}, jetzt = Date.now(), filter = "alle", suche = "", archiv = null, brett = null, eingaenge = null, baustellen = null, maFaeden = null, alleProfil = null, abteilungName = () => "", meinArchiv = null, meineMerker = null } = {}) {
+export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche = [], teamGruppen = [], showroom = [], ich = {}, jetzt = Date.now(), filter = "alle", suche = "", archiv = null, brett = null, eingaenge = null, baustellen = null, maFaeden = null, alleProfil = null, abteilungName = () => "", meinArchiv = null, meineMerker = null, sakra = null } = {}) {
   // HOTFIX 09.11 (Proprietaire, via A) : DEUX CÔTÉS, jamais mélangés — `seite` "dispo" (Büro : Ganzes Team, collègues, groupes
   //  Dispo, Archiv) puis "ma" (Alle Mitarbeiter, Brett, chantiers, fils des Mitarbeiter). Le tri par dernier message se fait
   //  DANS chaque côté ; les épinglés restent en tête de LEUR côté.
@@ -186,6 +186,9 @@ export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche
     zeilen.push({ id: FIX.brett, seite: "ma", art: "grp", titel: "Schwarzes Brett", farbe: GRP.brett, ikone: "pin", pin: true, ts: b ? b.ts : "", tm: b ? zeileZeit(b.ts, jetzt) : "",
       wer: b && b.von ? b.von + ": " : "", pv: b ? "Aushang: " + (b.titel || "") : "Keine Aushänge", mein: false, u: 0, urg: false });
   }
+  // HOTFIX 13.11 (propriétaire : « le Sakra-Kanal doit aller également sur Team ») : le canal LN-Management ↔ Sakras, une ligne
+  //  épinglée du côté Mitarbeiter, seulement quand KommTeam la passe (rôles du domaine « sakra », jamais en viewAs).
+  if (sakra && Array.isArray(sakra.nachrichten)) zeilen.push(sakraZeile(sakra, jetzt));
   const gm = gruppe && gruppe.nachrichten ? gruppe.nachrichten : [];
   const lg = gm[gm.length - 1] || null;
   const vonMir = (m) => !!m && [ich.email, ich.kontoId].filter(Boolean).map((x) => String(x).toLowerCase()).some((x) => x === String(m.from || "").toLowerCase() || x === String(m.fromId || "").toLowerCase());
@@ -281,6 +284,15 @@ export function mitMeinenMerkern(zeilen, merker) {
     .map((x) => x.z);
 }
 
+/** HOTFIX 13.11 : la ligne « Sakra-Kanal » — le dernier message que CE lecteur voit (kanalSichtFuerLeser), ses non-lus. */
+export function sakraZeile(sakra, jetzt = Date.now()) {
+  const n = sakra && Array.isArray(sakra.nachrichten) ? sakra.nachrichten : [];
+  const l = n[n.length - 1] || null;
+  const mein = !!(l && sakra.michId && l.vonId === sakra.michId);
+  return { id: FIX.sakra, seite: "ma", art: "grp", titel: "Sakra-Kanal", farbe: GRP.sakra, ikone: "group", pin: true, ts: l ? l.ts : "",
+    tm: l ? zeileZeit(l.ts, jetzt) : "", wer: l && !mein && l.vonName ? String(l.vonName).split(" ")[0] + ": " : "",
+    pv: l ? (l.zurueckgenommen ? "Nachricht zurückgenommen" : l.text || "") : "Noch keine Nachrichten", mein, u: (sakra && sakra.ungelesen) || 0, urg: false };
+}
 /** HOTFIX 09.11 : le titre de chaque côté de la liste des chats. */
 export const SEITEN = Object.freeze({ dispo: "Disposition", ma: "Mitarbeiter", bs: "Baustellen" });
 

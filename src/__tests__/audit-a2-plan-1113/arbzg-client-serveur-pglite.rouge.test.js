@@ -56,7 +56,7 @@ beforeAll(async () => {
   await db.query("insert into public.baustellen (id, name) values ($1, 'P-A2-Baustelle')", [BAU]);
   // l'interrupteur reste AUS : on interroge le juge du serveur directement (arbzg_tag_befund)
   await schicht("2026-12-08", "06:00", "16:30", "a2:pause");   // mardi : 10 h 30 brutes, 9 h 45 de travail (pause légale 45 min)
-  await schicht("2026-12-10", "06:00", "17:00", "a2:pause2");  // jeudi : 11 h brutes, 10 h 15 de travail (pause légale 45 min)
+  await schicht("2026-12-10", "06:00", "17:00", "a2:pause2");  // jeudi : 11 h brutes, 10 h de travail (pause de la paie 60 min ; hotfix PAUSE 432660, OUI M4 …dey2)
   await schicht("2026-12-11", "06:00", "10:00", "a2:teil1");   // vendredi : service coupé
   await schicht("2026-12-11", "11:00", "15:00", "a2:teil2");
   await schicht("2026-12-06", "14:00", "23:00", "a2:so");      // dimanche (semaine d'avant)
@@ -72,10 +72,10 @@ describe("client et serveur jugent la même journée de la même façon", () => 
     // ROUGE sur ee18deeb2c : le serveur rend ['tag_plafond'] (630 min brutes) — l'écran dit oui, l'écriture est refusée.
     expect(serveur).toEqual(client);
   });
-  it("FAUTE-A2-plan-02 — jeudi 06:00-17:00 (10 h 15 de travail) : les deux refusent", async () => {
+  it("FAUTE-A2-plan-02 — jeudi 06:00-17:00 (10 h de travail, pause de la paie) : les deux acceptent (OUI M4 …dey2)", async () => {
     const neu = { tag: "KW50", monday: MONTAG, blocks: [kasten({ 3: "06:00-17:00" }, NAME)] };
     const client = arbzgSchreibPruefung({ alt: vorher, neu }).verstoesse.filter((v) => v.tag === 3).flatMap((v) => v.regeln);
-    expect(client).toEqual(["tag_plafond"]);
+    expect(client).toEqual([]);   // avant le hotfix PAUSE : ["tag_plafond"] des deux côtés (pause légale 45 min → 615)
     expect(await befund("2026-12-10")).toEqual(client);
   });
   it("FAUTE-A2-plan-04 — vendredi 06-10 puis 11-15 : ni l'un ni l'autre ne refuse", async () => {
