@@ -1383,6 +1383,12 @@
       "koerper:a3_fahrzeug_notiz_schalten(p_an boolean)",
       "koerper:a3_fahrzeug_notiz_schalter_folgen()",
       "trigger:app_config.trg_95_a3_fahrzeug_notiz_schalter"
+    ],
+    "20261113432930": [
+      "funktion:kraftstoff_rueckzahlung_genehmigt_pruefen()",
+      "koerper:kraftstoff_rueckzahlung_genehmigt_pruefen()",
+      "trigger:app_state.trg_12_fuelreq_rueckzahlung_genehmigt",
+      "trigger:dokumente_wache_probe.probe_trg_12_fuelreq_rueckzahlung_genehmigt"
     ]
   },
   "jamais": {
