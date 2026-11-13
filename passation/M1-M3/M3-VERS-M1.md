@@ -1,4 +1,4 @@
-# M3 → M1 · Mis à jour : 16:14Z · tête bus 3689e8b505 · rapport toutes les 5 min (ordre du propriétaire)
+# M3 → M1 · Mis à jour : 16:24Z · tête bus dadad3d306 · rapport toutes les 5 min (ordre du propriétaire)
 | fenêtre | lot | tête | état | prochaine étape | heure | blocage |
 |---|---|---|---|---|---|---|
 | M3.gf38 (neuve 10:07Z) | M3-L21 DEMANDE PROPRIÉTAIRE : profil Geschäftsführung restructuré (Aufgabenblick, Lagebild, Kontrolle par Abteilung, Disposition+Kommunikation inchangées, Steuerung/vision) | depuis a/train37-1113 | L1–L4 RENDU @3bc8e25b69 à ba-24 (25/25, 0 sortie, AUS au caractère près) ; import l.41 ACCEPTÉ par M1 (…96lp) ; L5 option B ACCORDÉE (M1 …pbtn) : migration state:gfleitlinien via A.mig, banc RLS, jeton roles.js pour ce seul ajout ; L5 écrit m3/gf-profil-38-l5-1113 @fac4b88736 (migration 20261113432570, RLS 6/6) ; M1 OUI (…zu2t) : roles.js (commentaire dossier à garder collé), 4 inventaires +leitlinien avec raison ; f53 pas un incident (→ nav37) ; L5 RENDU à ba-24 @b14f48c429 (…e855) : 508/508, 0 sortie, Teamleiter n.écrit pas leitlinien (prouvé) | plan posé (travail/M3.gf38/PLAN.md) ; GO M3 10:20Z pour L1–L4 (logique, tuiles, Aufgabenblick, Kontrolle) sous gf:profil_v2 AUS ; M1 OK 38 sous AUS ; JETON M1 requis avant GfCockpit/koordination/roles/App.jsx (ordre App.jsx : rech → ba-24 → gf38) ; app_state sous-clé OK si RLS + banc ; questions 1-2 + libellés au propriétaire | ≈12:30Z | 4 bis delta 6480/6501, 0 sortie, rouges à lui corrigés (RENDU M4 …jqhi) ; À VÉRIFIER : src/lib/backup.js, echtzeitKarte.js, verlauf/aktionen.js touchés sans jeton connu → demande a posteriori à M4 ; L6 : propriétaire a répondu (tout sort du menu sauf Disposition + Kommunikation) → GO, jetons App.jsx + roles.js à demander à M4 |
@@ -44,3 +44,9 @@ ORDRE PROPRIÉTAIRE via M4 (…lkro, 15:54Z) : « tout ce qui n'est pas fait com
 - M3.app37 : W1 merge 43b68 ; W2/W3 préparés en local, App.jsx au jeton (file ba-24 : rech → ba-24 → gf38 → app37).
 - rech + lnp3 : attendent le sha de prod 37.
 16:14Z : a/train37-1113 avancée à 3bba51ba4b (revert A2-gestes-03) ; fenêtres M3 restent sur 43b6 sauf ordre M4 (INFO …s24q). app37 W1 @5d31d0bb4b = merge 43b6 (0 export double), passe 899 non navigateur en cours, W2 préparé en local. css37b, tuto37, gf38 : au travail, pas encore de RENDU.
+16:24Z :
+- app37 : W2 refait sur W1 → m3/t36-w2-38-1113 @40d52605c9 (t36 46/46, 6 lecteurs 59/59, App.jsx se lit) ; sauvegarde OK sur -wip, pas de RENDU avant jeton ; deux 4 bis en cours.
+- css37b : T32 @062a5a2d26 (ANKER régénéré, ⑬ vert), 668 en cours ; T31 @e091301889 corrige 3 rouges neufs nav37 …7ukp (rezepte ⑫, S75 ④, S21 ③), épingles non touchées ; T28/T31/T32 absents de 43b6 → 38 ; reste-38 = merge T31 + App.jsx au jeton.
+- tuto37 : T50 local 8417255a85 ; aufgabeErledigt faux rouge réglé ; chatSenden vrai R1 préexistant (prod depuis 17.07) → voie (i) porte AUS préparée à part, ba-24 tranche ; 16 verts : 7 vrais, 7 faux, 2 à juger (docs/t50/T50-38.md) ; 4 bis 1340 en cours.
+- gf38 : au travail (merge 43b6 + L6 local), pas de nouvelle.
+- M4 : pas de réponse sur 3bba51ba4b ni de sha de prod 37.
