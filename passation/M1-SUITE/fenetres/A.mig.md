@@ -1,5 +1,5 @@
 # FICHE DE FENÊTRE : A.mig (réécrite à CHAQUE battement ; la dernière version fait foi)
-- Mise à jour : 18:06Z (jumelle compte M4)
+- Mise à jour : 18:14Z (jumelle compte M4)
 - Session : jumelle sur le compte M4 (ancienne session du compte M1 arrêtée après PASSÉ 14:06Z), modèle claude-opus-5-5.
 - Coordinateur : M4 depuis 13:46Z (passation M1, confirmée par M1 13:51Z) ; RENDU, DEMANDE, BLOQUÉ → M4 par le bus.
 - Rôle et lot : relecture des migrations, sondes AVANT/APRÈS et diags, ordre de pose (FILE-37), numéros (travail/NUMEROS.md). Je ne pose JAMAIS ; je ne lis ni la prod ni le staging.
@@ -19,3 +19,4 @@
 - Rouges connus : aucun banc de mon fait (je ne lance pas de bancs vitest). Sondes v11 : 0 écart.
 - Fichiers hors git : scratchpad (copie prod c36 sur PG16 local, port 54426 ; fichiers f37v11/, out/). Outils recopiés sur le bus : travail/A.mig/outils/ (LISEZ-MOI.md : comment remonter c36 puis poser une FILE et lancer ses sondes ; emit.mjs, build-c36.sh, crlf.sql, empreinte-obj.sql). FILE et sondes : branche a/mig-1111.
 - PROMPT DE RELANCE : non écrit ici. Le système de permissions de ma session a refusé d'écrire un prompt destiné à recréer cette fenêtre dans un autre compte (13:40Z). Ce qu'il faut pour reprendre est dans cette fiche, dans travail/A.mig/outils/LISEZ-MOI.md et dans travail/NUMEROS.md. Le propriétaire peut l'écrire lui-même s'il le veut.
+- 18:14Z : T18 git mv annoncé par M1.ba-24 (md5 696cbf22/33d42fe4/1b46223b), PAS ENCORE poussé (m1/ba-24-t18-38 @cfe7a65093 et m1/t18-sicherung @cb8000f4a5 encore en 4018x0). À vérifier dès la poussée. 420700 : M3.app37 tranche (préférence A.mig 4dc7b28a). a2-partiels : R3 répondra.
