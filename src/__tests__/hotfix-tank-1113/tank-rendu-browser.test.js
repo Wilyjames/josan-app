@@ -173,10 +173,13 @@ describe("hotfix Tankanfrage 13.11 — rendu (demandeur et contrôleur)", () => 
         await page.locator('[data-a="tkNew"]').first().click();
         await page.locator(".mxb3-nk").first().waitFor({ timeout: 30000 });
         await warten(1500);
-        const karte = page.locator('[data-anker="kraftstoff.schicht"]', { hasText: BAUSTELLE || "InfraGo" });
+        const heute = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date());   // la carte du JOUR (le monde a d'autres Schichten sur la même Baustelle)
+        const karte = page.locator(`[data-anker="kraftstoff.schicht"][data-datum="${heute}"]`, { hasText: BAUSTELLE || "InfraGo" });
         await karte.first().waitFor({ timeout: 30000 });
         expect(await bild(page, k(2, "ma"), breite, theme)).toBeLessThanOrEqual(breite);
-        if (NACHHER) expect(await karte.first().locator('[data-anker="kraftstoff.schicht-gesperrt"]').count()).toBe(1);
+        const karten = await page.$$eval('[data-anker="kraftstoff.schicht"]', (bs) => bs.map((x) => [x.getAttribute("data-datum"), x.getAttribute("data-baustelle"), !!x.querySelector('[data-anker="kraftstoff.schicht-gesperrt"]'), !!x.querySelector('[data-anker="kraftstoff.schicht-schon-angefragt"]')]));
+        befund.push({ name: k(2, "ma") + "-karten", heute, schicht: SCHICHT, karten });
+        if (NACHHER) expect(await karte.first().locator('[data-anker="kraftstoff.schicht-gesperrt"]').count(), JSON.stringify({ heute, karten })).toBe(1);
         // ③ clic sur la Schicht déjà demandée
         await karte.first().click();
         await warten(800);

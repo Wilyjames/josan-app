@@ -729,7 +729,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
                 <span className="kfs-heute-t">{tt("Heute geplant")}</span>
                 <span className="kfs-heute-s"><b>{heuteSchicht.baustelle}</b> · {heuteSchicht.uhrzeit}</span>
                 <button type="button" className="btn-ghost sm" data-anker="kraftstoff.schicht-heute-uebernehmen"
-                  onClick={() => waehleSchicht(heuteSchicht)}>{tt("Diese Schicht wählen")}</button>
+                  onClick={() => waehleSchicht(heuteSchicht)}>{tt("Diese Schicht wählen")}</button>{sperrtSchicht(heuteSchicht.schichtId) && <span className="kf-chip rot" data-anker="kraftstoff.schicht-heute-gesperrt" title={tt(SCHICHT_BELEGT_TEXT)}><KfIc n="warn" />{tt("schon angefragt")}</span>}
               </div>
             )}
             <div className="kfs-list">
