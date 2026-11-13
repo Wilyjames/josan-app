@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-13T09:12:22.163Z",
+ "erzeugtAm": "2026-11-13T09:31:02.477Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -5756,12 +5756,12 @@
    {
     "anker": "tutorial.anstoss",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 73
+    "zeile": 70
    },
    {
     "anker": "tutorial.anstoss-fortsetzen",
     "datei": "src/modules/tutorial-integriert/TutorialAnstoss.jsx",
-    "zeile": 120
+    "zeile": 117
    },
    {
     "anker": "tutorial.beenden",
@@ -5846,17 +5846,17 @@
    {
     "anker": "tutorial.leiste",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 59
+    "zeile": 56
    },
    {
     "anker": "tutorial.leiste-beenden",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 62
+    "zeile": 59
    },
    {
     "anker": "tutorial.leiste-kapitel",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 61
+    "zeile": 58
    },
    {
     "anker": "tutorial.leitsatz",
@@ -10013,12 +10013,12 @@
    {
     "anker": "tutorial.anstoss",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 73
+    "zeile": 70
    },
    {
     "anker": "tutorial.anstoss-fortsetzen",
     "datei": "src/modules/tutorial-integriert/TutorialAnstoss.jsx",
-    "zeile": 120
+    "zeile": 117
    },
    {
     "anker": "tutorial.beenden",
@@ -10103,17 +10103,17 @@
    {
     "anker": "tutorial.leiste",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 59
+    "zeile": 56
    },
    {
     "anker": "tutorial.leiste-beenden",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 62
+    "zeile": 59
    },
    {
     "anker": "tutorial.leiste-kapitel",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 61
+    "zeile": 58
    },
    {
     "anker": "tutorial.leitsatz",
