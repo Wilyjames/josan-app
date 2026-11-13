@@ -58,8 +58,8 @@
 import { kontoAktuell } from "./storage.js";
 import { UI_LOKAL_KEY } from "./geraete-schluessel.js";
 import { MERK_KEY } from "./navigation/merkliste.js";
-import { FORTSCHRITT_KEY } from "./tutorial/lauf.js";
-import { ANGEBOTEN_SEITEN_KEY } from "./tutorial/seiten.js";
+import { FORTSCHRITT_KEY } from "./tutorial/schluessel.js";
+import { ANGEBOTEN_SEITEN_KEY } from "./tutorial/schluessel.js";
 
 /** Qui, sur ce poste, possède les réglages posés au premier niveau.
  *  ABSENT  = la clef n'a jamais été cloisonnée (l'existant d'avant ce jour).
