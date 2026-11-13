@@ -15,3 +15,9 @@
 - Fenêtres M2 actives : chef-36, t34-a, mig-a, t-urgent, chef-serveur-2 (lectures à 07:13Z). Archivées cette nuit : chef-uniques-a, audit-lib, s-sicht02, s-paie, preuves-36, smart-ki.
 - M3 : principale seule (veille). M1 : ba-04 et ba-16 archivées ; ba-02 a rendu le 37 @1cc97f8287.
 - Pour le propriétaire (après le 36) : droit TL, T38/R16, table des noms v4, allumages un par un, vue des signalements uk (37).
+
+## Photo 01:56Z (13.11)
+- PROD : 35 @a5949920d9, err24 1 h = 0.
+- 36 : tour unique de 10 reverts en cours chez chef-36 (4e tête). FILE v6 d'A.mig : a/mig-1111 @59f3cda9e2, df1e1e11, sondes ab14cca2, 5 migrations, app_state 94→94, droits inchangés. Ensuite rejeu COMPLET A/B/C + pglite + 62 balayage + c15 + ensemble fixe, pré-vol t34-a, question au propriétaire (prod vers 03:30–04:00Z).
+- Sortis du 36 → 37 : t03, arbeitsunfall, SICHT-02, lohn-05, smart-ki, MaPlan, T48 (et avant : W1, W9, W11, ba-02, T04, fzteam, Q6, lohn-04…).
+- Fenêtres : chef-36, t34-a, mig-a, t-urgent, chef-serveur-2.
