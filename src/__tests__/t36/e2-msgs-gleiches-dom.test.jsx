@@ -4,6 +4,9 @@
 // Sur la base, MsgsView n'était pas exporté : la fixture a été écrite avec le seul mot « export » posé devant
 // `function MsgsView` (même ligne, rien d'autre), puis retiré. Après, App.jsx le réexporte (l.13651).
 // Limite déclarée : rendu serveur (pas d'useEffect, pas de clic) — E1 couvre le reste, le texte étant identique.
+// Stabilité : l'écran monte un composant `faul()` (SchwarzesBrett) ; on rend tous les cas jusqu'à ce que plus rien ne change
+// (comme e2-stammdaten), et l'attribut `data-cstck` (pile de composants que React écrit en dev, avec chemins absolus et
+// numéros de ligne) est retiré avant l'empreinte : il dépend du dossier de travail et de la ligne, pas de l'écran.
 // T36_FIXTURE=schreiben réécrit les HTML attendus — à ne faire QUE sur la base, jamais après le déplacement.
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -54,13 +57,26 @@ describe("T36 · E2 — MsgsView : même DOM pour les mêmes données", () => {
     ({ MsgsView } = await import("../../legacy/App.jsx"));
     ({ QueryClient, QueryClientProvider } = await import("@tanstack/react-query"));
   }, 300000);
+  const rendern = (props) => renderToString(h(QueryClientProvider, { client: new QueryClient() }, h(MsgsView, { toast: noop, setMsgs: noop, dispoProfiles: [], ...props })))
+    .replace(/ data-cstck="[^"]*"/g, "");
+  beforeAll(async () => {
+    let vorher = "";
+    for (let runde = 0; runde < 60; runde++) {
+      let jetzt = "";
+      for (const [, props] of FAELLE) jetzt += sha(rendern(props));
+      if (jetzt === vorher) return;
+      vorher = jetzt;
+      await new Promise((r) => setTimeout(r, 50));
+    }
+    throw new Error("le rendu de MsgsView ne se stabilise pas");
+  }, 600000);
   afterAll(() => { if (process.env.T36_FIXTURE === "schreiben") writeFileSync(FIX, JSON.stringify(neu, null, 1) + "\n"); vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
   it("App.jsx fournit MsgsView", () => { expect(typeof MsgsView).toBe("function"); });
 
   for (const [name, props] of FAELLE) {
     it(`${name} : le HTML est celui de la base`, () => {
-      const html = renderToString(h(QueryClientProvider, { client: new QueryClient() }, h(MsgsView, { toast: noop, setMsgs: noop, dispoProfiles: [], ...props })));
+      const html = rendern(props);
       if (process.env.T36_FIXTURE === "schreiben") { neu[name] = { laenge: html.length, sha: sha(html) }; return; }
       const soll = JSON.parse(readFileSync(FIX, "utf8"))[name];
       if (sha(html) !== soll.sha) writeFileSync(path.join(tmpdir(), `t36-w3-e2-${name}.html`), html);   // l'écart se lit à côté

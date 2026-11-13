@@ -1,22 +1,22 @@
 {
  "master-voll": {
-  "laenge": 3623,
-  "sha": "22f6c71920174d9e3db121ec4177b138f5e04696a1bf5a8e1db81dcd660eaab0"
+  "laenge": 3902,
+  "sha": "aff58bcf37ca3563d5a0aa46594daa33e72d1cea5f013535c3f8fe89e546593e"
  },
  "master-leer": {
-  "laenge": 2877,
-  "sha": "b98c06bf56911723040bc9cfb5aeb8e47d8b60ea5c3a2e1ec631a56268b00ffa"
+  "laenge": 3156,
+  "sha": "babd99eedaffd3b0c5c238632eab3c40d067da677941245f060900716a9bc22a"
  },
  "einsatzleiter-voll": {
-  "laenge": 3338,
-  "sha": "2cc71c5d1124f6e23b17add2d74a4ed6abdd12147fc26c8ef3ba18cfe61c62c8"
+  "laenge": 3617,
+  "sha": "e1325bab72a9c59e331a27f92a0d511cbfb8f67d7cff2e8c1e73e82dad59c5f8"
  },
  "statistiker-voll": {
-  "laenge": 1888,
-  "sha": "8c688254fa2a9dc3e66cd1bedb4b7495cd6d1dca4be94d4554c7d13ba0039a26"
+  "laenge": 739,
+  "sha": "09d99ea6507f1721259ea0b5b663e4abd3e6a04e19f2d9b87e09fd5b88856918"
  },
  "chefin-voll": {
-  "laenge": 3623,
-  "sha": "22f6c71920174d9e3db121ec4177b138f5e04696a1bf5a8e1db81dcd660eaab0"
+  "laenge": 3902,
+  "sha": "aff58bcf37ca3563d5a0aa46594daa33e72d1cea5f013535c3f8fe89e546593e"
  }
 }
