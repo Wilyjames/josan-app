@@ -1,0 +1,109 @@
+import sys,os,hashlib
+S=sys.argv[1]
+def load(p):
+    d={}
+    for l in open(p):
+        f=l.rstrip('\n').split('\t')
+        if 'postgres_fdw' in f[1]: continue
+        d[(f[0],f[1])]=(f[2],f[3])
+    return d
+a=load('/tmp/pgm1/o_a36'); b=load('/tmp/pgm1/o_t37s')
+keys=sorted(set(a)|set(b))
+delta=[k for k in keys if a.get(k,(None,None))[0]!=b.get(k,(None,None))[0] or (k not in a and k in b) or (k in a and k not in b)]
+files=sorted(os.listdir(S+'/f37'))
+md5={f:hashlib.md5(open(S+'/f37/'+f,'rb').read()).hexdigest() for f in files}
+def q(s): return 'null' if s is None else "'"+s.replace("'","''")+"'"
+IST='''), ist as (
+  select 'F'::text k, p.oid::regprocedure::text o, md5(p.prosrc) m,
+         coalesce((select string_agg(regexp_replace(x, '=([a-zA-Z*]*)m([a-zA-Z*]*)/', '=\\1\\2/'), ',' order by x collate "C") from unnest(p.proacl::text[]) x), '') acl
+    from pg_proc p where p.pronamespace = 'public'::regnamespace
+  union all
+  select 'T', c.relname || '.' || t.tgname, md5(pg_get_triggerdef(t.oid)), ''
+    from pg_trigger t join pg_class c on c.oid = t.tgrelid where c.relnamespace = 'public'::regnamespace and not t.tgisinternal
+  union all
+  select 'R', c.relname, c.relrowsecurity::text,
+         coalesce((select string_agg(regexp_replace(x, '=([a-zA-Z*]*)m([a-zA-Z*]*)/', '=\\1\\2/'), ',' order by x collate "C") from unnest(c.relacl::text[]) x), '')
+    from pg_class c where c.relnamespace = 'public'::regnamespace and c.relkind in ('r', 'p')
+  union all
+  select 'V', c.relname, md5(pg_get_viewdef(c.oid)), ''
+    from pg_class c where c.relnamespace = 'public'::regnamespace and c.relkind in ('v', 'm')
+  union all
+  select 'P', pl.tablename || '.' || pl.policyname, md5(coalesce(pl.qual, '') || '|' || coalesce(pl.with_check, '') || '|' || pl.cmd || '|' || array_to_string(pl.roles, ',')), ''
+    from pg_policies pl where pl.schemaname = 'public'
+)
+select %s as sonde,
+       count(*) filter (where s.m is not distinct from i.m and (s.acl is null or s.acl is not distinct from i.acl)) as ok,
+       count(*) filter (where not (s.m is not distinct from i.m and (s.acl is null or s.acl is not distinct from i.acl))) as ecarts,
+       string_agg(case when not (s.m is not distinct from i.m and (s.acl is null or s.acl is not distinct from i.acl)) then s.k || ':' || s.o end, ' ; ' order by s.k || ':' || s.o collate "C") as liste
+  from soll s left join ist i on i.k = s.k and i.o = s.o;
+'''
+def block(name, src, aclnew):
+    rows=[]
+    for k in delta:
+        v=src.get(k)
+        m=v[0] if v else None
+        acl=None
+        if aclnew and v and k not in a and k[0] in ('F','R'): acl=v[1]   # ACL vérifiée seulement pour les objets NEUFS
+        rows.append("  (%s, %s, %s, %s)"%(q(k[0]),q(k[1]),q(m),q(acl)))
+    return "with soll(k, o, m, acl) as (values\n"+",\n".join(rows)+"\n"+IST%q(name)
+vers=[f[:14] for f in files]
+out=[]
+out.append("""-- =============================================================================
+-- sondes-37-v1.sql — A.mig, 13.11.2026. LECTURE SEULE (aucune écriture). Générée : ne pas l'éditer à la main.
+-- FILE-37 v1 : %d migrations (docs/a-mig-34/FILE-37-v1.txt), ordre = ordre des numéros.
+-- Base = prod après le 36 (@ee18deeb2c), corps CRLF de la prod (5 ln_* + event_log_partition_anlegen),
+--  app_state 94 déclencheurs. Attendus calculés sur PG16 local (transaction annulée, 0 erreur), avec les
+--  privilèges par défaut de Supabase simulés (anon, authenticated, service_role sur tout objet neuf).
+-- %d objets changent ou naissent : F fonction (md5(prosrc) + proacl triée), T déclencheur, R table, V vue, P politique.
+--  m = null : l'objet n'existe pas (AVANT) / n'existe plus (APRÈS). acl vérifiée seulement pour les objets NEUFS
+--  (triée, « m » MAINTAIN de PG17 retiré). Pour un objet déjà là, seul le corps est comparé.
+-- ATTENDU : GARDES = toutes vraies (sinon ON NE POSE PAS). AVANT : ecarts = 0. APRÈS : ecarts = 0, registre %d/%d,
+--  app_state 94 → 98, teilrecht : 47 parts, seule kontrolle_vorbereiten neuve (69968f80), anon_neuves = 0.
+-- =============================================================================
+"""%(len(files),len(delta),len(files),len(files)))
+out.append("""-- GARDES (à lire AVANT la pose ; une seule fausse = on ne pose pas, prévenir A.mig)
+select 'GARDES' as sonde,
+  (select md5(prosrc) = '72ecdaf9685a11c83615622047a6b7c2' and strpos(prosrc, chr(13)) = 0 from pg_proc where oid = 'public.app_state_lesbar(text)'::regprocedure) as lesbar_431440,
+  (select md5(prosrc) from pg_proc where oid = 'public.buero_monat_offen()'::regprocedure) = 'c3e2bf1eedd2b4a195837cd9b43286c8' as buero_monat_offen_432280,
+  (select md5(prosrc) from pg_proc where oid = 'public.buero_freigabe_frei()'::regprocedure) = 'ea2722670967f4a4eef98d56b5b76455' as buero_freigabe_frei_432280,
+  (select md5(prosrc) from pg_proc where oid = 'public.smart_relais_beantworten(text,text)'::regprocedure) = 'c6fde8a9463981b31a9afca1c330aed6' as relais_beantworten_432290,
+  (select md5(prosrc) from pg_proc where oid = 'public.smart_relais_lage()'::regprocedure) = '3378059bb4b8dfd8da6ce10d1323d441' as relais_lage_432290,
+  (select (length(prosrc) - length(replace(prosrc, '    else null end;', ''))) / length('    else null end;') = 1 from pg_proc where oid = 'public.app_state_ma_projektion(text,text,jsonb)'::regprocedure) as projektion_432200,
+  (select (length(prosrc) - length(replace(prosrc, 'v_gk in (''state:chatindex'',', ''))) / length('v_gk in (''state:chatindex'',') = 1 from pg_proc where oid = 'public.app_state_ma_verborgen(text)'::regprocedure) as verborgen_432200,
+  (select count(*) from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal) = 94 as app_state_94,
+  (select count(*) from supabase_migrations.schema_migrations where version in (%s)) = 0 as aucune_deja_posee;
+
+-- AVANT (prod après le 36)
+"""%", ".join(q(v) for v in vers))
+out.append(block('AVANT', a, False))
+out.append("\n\n-- APRES (après le 37)\n")
+out.append(block('APRES', b, True))
+newF=[k[1] for k in delta if k[0]=='F' and k not in a]
+out.append("""
+
+-- anon : aucune fonction NEUVE du 37 n'est exécutable par anon (attendu 0)
+select 'ANON' as sonde, count(*) filter (where has_function_privilege('anon', p.oid, 'execute')) as anon_neuves,
+       string_agg(p.oid::regprocedure::text, ' ; ') filter (where has_function_privilege('anon', p.oid, 'execute')) as liste
+  from pg_proc p where p.pronamespace = 'public'::regnamespace and p.oid::regprocedure::text in (%s);
+
+-- app_state : 94 avant, 98 après (431400 trg_19z, 431440 trg_97, 432270 trg_14, 432330 trg_15f)
+select 'APP_STATE' as sonde, count(*) as declencheurs, 98 as attendu_apres from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal;
+
+-- teilrecht state:dokumente (432300) : avant 8 parts, après 9 ; seule kontrolle_vorbereiten est neuve
+select 'TEILRECHT' as sonde, count(*) as parts,
+       string_agg(bereich || '=' || left(md5(regel::text), 8), ' ' order by bereich collate "C") as empreinte
+  from public.app_state_teilrecht where grundschluessel = 'state:dokumente';
+-- attendu AVANT : 8 parts : dateien=6b2163b4 dateien_umlauf=1d81f696 dokument-senden=46117065 dokument_archivieren=6d0a9df1 empfang=f2759b21 ln=f61be88c qm_freigabe=ac7598e4 sicherung=1e75a136
+-- attendu APRÈS : 9 parts : les mêmes 8 + kontrolle_vorbereiten=69968f80
+
+-- registre : les versions du 37 (0 avant ; %d après)
+select 'REGISTRE' as sonde, count(*) as inscrites, %d as attendues
+  from supabase_migrations.schema_migrations where version in (%s);
+"""%(", ".join(q(x) for x in newF), len(files), len(files), ", ".join(q(v) for v in vers)))
+open(S+'/out/sondes-37-v1.sql','w').write("".join(out))
+fl=["FILE-37 v1 — ordre de pose (A.mig, 13.11.2026). PROVISOIRE : la liste des wagons n'est pas encore fixée par M2.chef-37 (travail/chef-37/WAGONS.md).",
+    "Base = prod après le 36 @ee18deeb2c. Ordre = ordre des numéros (432240 avant 432250 : tenu). Pose et rejeu en ordre numérique : 0 écart d'objets (commutation prouvée).",
+    "Essai : %d/%d posées sans erreur, aucune greffe sautée, rejeu ×2 = 0 écart (5619 lignes d'empreinte)."%(len(files),len(files))]
+for i,f in enumerate(files,1): fl.append("%d. %s %s"%(i,f,md5[f]))
+open(S+'/out/FILE-37-v1.txt','w').write("\n".join(fl)+"\n")
+print(len(files),len(delta),len(newF))

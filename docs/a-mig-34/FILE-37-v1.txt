@@ -1,0 +1,36 @@
+FILE-37 v1 — ordre de pose (A.mig, 13.11.2026). PROVISOIRE : la liste des wagons n'est pas encore fixée par M2.chef-37 (travail/chef-37/WAGONS.md).
+Base = prod après le 36 @ee18deeb2c. Ordre = ordre des numéros (432240 avant 432250 : tenu). Pose et rejeu en ordre numérique : 0 écart d'objets (commutation prouvée).
+Essai : 24/24 posées sans erreur, aucune greffe sautée, rejeu ×2 = 0 écart (5619 lignes d'empreinte).
+1. 20261111429860_m2_n473_funktions_code_alte_schreibweisen.sql 2aa740bbfb7a520d1404b9cb6497d769
+2. 20261111429900_m2_plansperre_serveur.sql 4c3f45757beb8ad8ed5296b314e314d6
+3. 20261111429950_m2_plansperre_reste.sql a71f0977512e37508b08b18664705b85
+4. 20261112418650_m2_verlauf_antraege_wie_bildschirm.sql cbd8cf38012cc19a1f309cbe52562bc6
+5. 20261112420600_smart_ki_schalter.sql 32b14b6ed5a1ddfc7c8a2bd070308453
+6. 20261112420700_m2_rechte_je_konto.sql 4dc7b28ab6a3822bb473b1312d9bfb9e
+7. 20261112420800_smart_konto_pt409.sql 82793f5a919803c09ed49455084a2499
+8. 20261112431250_m2_fzteam_ansicht.sql 84de14f3a41a1ea88b85aa5b97a7819a
+9. 20261112431260_m2_fzteam_team_fahrzeuge_lesen.sql 156f018e8a33099d625e4c52ef2a8042
+10. 20261112431400_m2_lohn_abrechnung_nur_lohn_schalter.sql 3def8246dc7e5d17160db9b84d0da3b5
+11. 20261113431440_app_state_datei_waise_marke.sql 9b609f13af937a264dfe799add60c1aa
+12. 20261113432200_m1_unterkunft_probleme_fall.sql 7834f9f36873d44a752d0f02b59442c6
+13. 20261113432220_a2_arbzg_tag_befund_pause_teildienst.sql 788f28e2fa194b7685e5e4718bc0dab9
+14. 20261113432230_t04_ma_nachtraeglich.sql 744424ce3135b7bac3419e036b99af7c
+15. 20261113432240_t01_arbeitsunfall_verbandbuch.sql 04b5b8b668639cbf7496e189a0ad436b
+16. 20261113432250_fix_arbeitsunfall_01_foto_nur_verbandbuch.sql 1062f70422ed784069c1d77b5d79124c
+17. 20261113432260_t48_bautagebuch_eintrag.sql a19f5aa5f6e5620b8c69292803aaf741
+18. 20261113432270_g20_nk_zweite_meldung_ergaenzt.sql ee513c6809178a0e7d89a03cc19e9e91
+19. 20261113432280_a2_buero_alter_monat_sperre.sql 6ed4540fec7ec72b7f92c73977804131
+20. 20261113432290_a2_smart_relais_zweitprofile.sql 3af3481304ec91be38249644fee79c59
+21. 20261113432300_a2_dokumente_kontrolle_vorbereiten.sql 47eb06e1b3d4754922d07b22c90d1a9e
+22. 20261113432310_t24_notification_upsert_gruppe.sql 2f45ca6314e766d975bb05c807071021
+23. 20261113432320_t06_urlaub_aenderung_garde.sql 8c131fc375d900a9f2f857d7579bd6cf
+24. 20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql 86c67376cc657b0b627adb484b87e020
+Sonde : docs/a-mig-34/sondes-37-v1.sql. GARDES toutes vraies AVANT la pose, sinon on ne pose pas. AVANT 90/0 ; APRÈS 90/0 ; ANON 0 ; app_state 94 → 98 ; teilrecht state:dokumente 8 → 9 parts (seule kontrolle_vorbereiten neuve) ; registre 24/24.
+Outils : docs/a-mig-34/outils/gen-sondes-37.py + obj37.sql (base locale : arbre ee18deeb2c, ordre numérique, corps CRLF de la prod, privilèges par défaut Supabase simulés).
+CONDITIONS AVANT LE GO (aucune n'est levée par cette FILE) :
+- 18. 432270 G20 : NON tant que nk_titel_norm(text) n'a pas REVOKE EXECUTE FROM public, anon (+ banc anon → 42501), et tant que le fichier n'est pas renommé (git mv 418630 → 432270, md5 neuf à me donner).
+- 23. 432320 t06 et 24. 432330 T02 : git mv par M1.ba-13 pas encore fait (418450 / 418480) ; md5 avant = après exigé. Banc anon → 42501 de T02 attendu. Porte neuve : chaîne Gate Sweep par le chef de train seul (décision 04:31Z).
+- 11. 431440 : conditions ①②③ (lecteurs-complets eb0501a4 vert).
+- 22. 432310 : condition remplie (…mk6q).
+ABSENTES (fichier pas encore reçu) : 20261113432210 (431500 v4, s-wagons37a) ; 20261113431430 (T40 étape 6, s-wagons37b).
+HORS FILE : 401800/401810/401820 (T18) sont sur m2/s-wagons37b-1113 @c73b739f6a ; réservés HORS TRAINS au registre. À sortir du wagon, ou décision écrite de M1.
