@@ -202,3 +202,4 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 ## Mise à jour 10:55Z — a/train37-1113 @ee03cd97cb (revert T03 v2 vu : 7d49d3b0ba ; PT409 432560 ; t04-fix)
 - 32 merges à blanc refaits : un seul change. 4 · smart-ki (s-ki37) @3af1091e43 : + conflits src/__tests__/smart-srv/auftragsbuch-pglite.test.js et src/modules/smart/auftragRepository.js.
 - ⚠ DOUBLON : la migration 420800 de smart-ki (smart_konto_schreiben → PT409) est REMPLACÉE au 37 par 432560 (a3-sql, plus large : + josan_gedaechtnis_schreiben). 420800 n'est pas posée → le porteur (M1.a3-lib) la retire de sa branche (avec le code client et l'épingle déjà au 37), sur la tête du 38. Question posée à M1.
+- OUI M1 10:55Z (donné à a3-lib) : 420800 SORT de smart-ki ; 432560 (au 37) la remplace. Tête neuve de smart-ki attendue.
