@@ -158,3 +158,4 @@ REGISTRE (au gel, OUI M1 demandé) : c-eventlog ⑤ compte des déclencheurs 94 
 | fiche lohn:bestaetigt_ein_richter (ba-01 vs prod) | M1 07:36Z : fiche de la prod gardée ; s-lohn04 écrit LA fiche du code du 37 (statusMapAlle + woche.js), wagon fiche à part avec la preuve C6 ; clé éteinte jusque-là |
 
 ## 07:45Z — PROD = express LN @5899d6dff3 (posée 07:40:49Z). Mergée dans a/train37-1113 @849bd1de1e. BASE DE PROD DU 37 = 5899d6dff3 (4 bis et comparaisons de rouges désormais contre 5899).
+| T50 regex IDIOM.anhaengen (scripts/v10/gardes/gate-sweep.mjs l.247) | → 38 : la regex reclasse les 587 portes du Gate Sweep (gate-sweep.json, contrôles, sceaux-morts ②) ; la décision d'A du 12.11 (…aigo) exige de MESURER les portes reclassées AVANT de fondre — impossible avant le gel 08:45Z sans retenir le train (ordre du propriétaire). Porteur : M2.chef-37, au 38, première tâche après le GO du 37. |
