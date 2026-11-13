@@ -165,3 +165,8 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
   · Toutes les autres têtes : mêmes conflits.
 - a2-durch-fix (wagon b64c587567) REVERTÉ au 37 (9e0a040645, verdict M1 10:06Z) → part au 38 : branche neuve du porteur sur la tête du 38 (revert du revert + correctif, sans rein.rouge mêlé au code). Même règle que T33 / A2-ma-07.
 - Conteneur redémarré à ~10:20Z : battement relancé ; dist/ refait par le démarrage, effacé.
+
+## Décisions M1 10:27Z
+- T02 : JETON src/lib DONNÉ à M1.ba-24, pour src/lib/echtzeitKarte.js SEUL (pas les autres fichiers src/lib) ; à RENDRE à la fin de T02. a3-lib tient src/lib n°3 pour machbarkeit seulement.
+- A2-ma-07 @a16508cf87 : OUI M1 08:09Z CONFIRMÉ pour l'épingle gesten-klick mtFoto de ce wagon seul.
+- Hotfix en prod 1f28c6c796 (JosanVorwarnung regroupé), josan.vorwarnen = aus. La base du 38 = tête du 37, qui inclura 1f28c6c796 : vérifier `git merge-base --is-ancestor 1f28c6c796 <base 38>` avant de créer a/train38.
