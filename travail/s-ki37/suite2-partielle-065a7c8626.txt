@@ -1,0 +1,8 @@
+     × aucun bouton ne refuse pour une règle ou un état sans le dire 17ms
+     × ② AUCUN SCEAU MORT DE PLUS que les vingt-et-un connus 8ms
+     × ③ tout champ replié sur {} ou [] est écrit quelque part 854ms
+     × ⑬ l'artefact sur disque est au niveau de son générateur 673ms
+ ❯ |baenke| src/__tests__/audit-gesten-und-gardes.test.js (6 tests | 1 failed) 973ms
+ ❯ |baenke| src/__tests__/audit-knopf-ohne-grund.test.js (3 tests | 1 failed) 24ms
+ ❯ |baenke| src/__tests__/lauf4/leser-anker-poser.test.js (21 tests | 1 failed) 3038ms
+ ❯ |baenke| src/__tests__/lauf4/sceaux-morts-aucun-de-plus.test.js (5 tests | 1 failed) 16ms
