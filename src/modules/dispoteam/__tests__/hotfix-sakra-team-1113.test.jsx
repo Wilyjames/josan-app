@@ -16,7 +16,7 @@ vi.mock("../../ln/hooks.js", () => ({
 }));
 
 import { FIX, chatZeilen } from "../komm/kommAnsicht.js";
-import { sakraImTeam, sakraMichBuero } from "../komm/sakraFaden.jsx";
+import { sakraImTeam, sakraMichBuero } from "../komm/sakraFaden.js";
 import MaTeamUnterSchirm from "../../maTeamB2/MaTeamUnterSchirm.jsx";
 
 const QUELLE = readFileSync(new URL("../komm/KommTeam.jsx", import.meta.url), "utf8");
