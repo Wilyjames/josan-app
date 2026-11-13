@@ -1,10 +1,10 @@
 # FICHE DE FENÊTRE : A.mig (réécrite à CHAQUE battement ; la dernière version fait foi)
-- Mise à jour : 16:36Z (jumelle compte M4)
+- Mise à jour : 16:39Z (jumelle compte M4)
 - Session : jumelle sur le compte M4 (ancienne session du compte M1 arrêtée après PASSÉ 14:06Z), modèle claude-opus-5-5.
 - Coordinateur : M4 depuis 13:46Z (passation M1, confirmée par M1 13:51Z) ; RENDU, DEMANDE, BLOQUÉ → M4 par le bus.
 - Rôle et lot : relecture des migrations, sondes AVANT/APRÈS et diags, ordre de pose (FILE-37), numéros (travail/NUMEROS.md). Je ne pose JAMAIS ; je ne lis ni la prod ni le staging.
-- Branche : a/mig-1111 @65ea9b6714 (sondes 432610 ; vérifié ls-remote 16:33Z). Aucun commit local non poussé : OUI.
-- Base : prod 5e92b454df ; tête 37 a/train37-1113 @3bba51ba4b (vs 656f : 0 changement sous supabase/ → FILE-37 v11 tient, contrôlé 15:53Z).
+- Branche : a/mig-1111 @e6d2cdabb2 (sondes 432610 + proposition 432630). Aucun commit local non poussé : OUI.
+- Base : PROD = train 37 @3bba51ba4b (16:35Z, FILE-37 v11 24/24 posées staging + prod ; APRÈS 109 ok + 3 écarts ACL dus à MA simulation des défauts ; SANS_CLASSE 1 → 432630 proposé).
 - FAIT (preuves) :
   - FILE-37 v11 @fe75223184 : docs/a-mig-34/FILE-37-v11.txt (md5 20842476), sondes-37-v11.sql (8087c0ed), outils/gen-sondes-37-v11.py. 24 migrations = 21 neuves de la tête du GEL − 432200 + 109000/420400/421500 + 432560 ; 431120 v2 (328529a3).
     c36 (copie prod-après-36) : GARDES 12/12, DIAG 4/4, AVANT 112/0. Après : APRÈS 112/0, ANON 0, app_state 94→97, TEILRECHT 8, DROITS_109000 8+2, SANS_CLASSE 0, REGISTRE 24. Construction ×2 et re-pose = 0 écart.
