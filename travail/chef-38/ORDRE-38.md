@@ -170,3 +170,6 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 - T02 : JETON src/lib DONNÉ à M1.ba-24, pour src/lib/echtzeitKarte.js SEUL (pas les autres fichiers src/lib) ; à RENDRE à la fin de T02. a3-lib tient src/lib n°3 pour machbarkeit seulement.
 - A2-ma-07 @a16508cf87 : OUI M1 08:09Z CONFIRMÉ pour l'épingle gesten-klick mtFoto de ce wagon seul.
 - Hotfix en prod 1f28c6c796 (JosanVorwarnung regroupé), josan.vorwarnen = aus. La base du 38 = tête du 37, qui inclura 1f28c6c796 : vérifier `git merge-base --is-ancestor 1f28c6c796 <base 38>` avant de créer a/train38.
+
+## Mise à jour 10:31Z — a/train37-1113 @051dbd0a7d (hotfix 1f28c6c796 inclus, vérifié par merge-base)
+- Les 32 merges à blanc refaits : AUCUN changement.
