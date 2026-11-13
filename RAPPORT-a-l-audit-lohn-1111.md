@@ -57,3 +57,14 @@ le Lohn de la Rentabilität inclut le VMA (sinon « 21,27 € de Zuschläge » s
 
 ## Série large lot 2
 Ciblée (src/lib, src/data, modules lohn/ln/zeitbefund/einsatzsteuerung) : 13 933 verts, 1 rouge = wortlaut-477 ⑦ (ancien, corrigé sur a/wortlaut-477-p097-1111).
+
+# LOT 3 — branche a/l-audit-lohn-3-1111 (partie de la prod coord/train-ecrans-5)
+
+Décision A.chef-lib : la PAIE fait foi (geldLinie) ; le chiffre GF suit, sans AUS (aucune paie ne bouge). Jeton statistik/logic.js + StatistikBereich.jsx.
+| Commit | Fichiers | Banc |
+|---|---|---|
+| 7288f197d9 | statistik/logic.js:814 `ct(geldLinie(eur))` (+ import l.32 en place) ; banc p10 ; agenten-phase2-lohn-s59-…:221 **réécriture déclarée** en tête (269,50 → 269,52 : 37,605 → 37,61 comme la paie ; aucune autre assertion) | p10 : rouge (234,80) → vert (226,81 + VMA 8,00 à part = 234,81) |
+| (2e commit) | statistik/logic.js l.785, 815, 1522 (ajouts en fin de ligne) : `lohnVmaCt` / `lohnVma` ; StatistikBereich.jsx l.1376 (fin de ligne) : « inkl. VMA 8,00 € » dans la cellule Lohn, avec un title explicatif | p10 +2 (23 481 / 800 ct ; sans VMA : 22 681 / 0) |
+
+Série ciblée (statistik, lohn, koordination, audit-1111 lib) : 4 935 verts, 0 rouge. Aucun interrupteur, aucune migration.
+⑧ (FZ du 24.12→25.12) : question métier posée à A par A.chef-lib, rien codé.
