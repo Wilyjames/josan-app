@@ -88,15 +88,7 @@ export function adresseZerlegen(text) {
   if (!t) return leer;
   const teile = t.split(",").map(sauber).filter(Boolean);
   let land = "";
-  //  aup-pj-02 · UNE VILLE N'EST PAS UN PAYS. Toute dernière partie sans
-  //  chiffre était prise pour le pays dès qu'il y avait trois morceaux :
-  //  « Industriestraße 5a, Werk 2, Mannheim » donnait land: « Mannheim », que
-  //  `adresseZusammensetzen` réécrivait ensuite comme un pays étranger. Un
-  //  pays ne se croit que s'il SUIT une ligne de ville reconnue — c'est-à-dire
-  //  si une PLZ se trouve dans ce qui reste. Sinon le mot n'est pas jeté : il
-  //  reste dans `strasse`, comme tout ce que ce module ne reconnaît pas.
-  const plzDrin = (liste) => liste.some((x) => /^\d{4,5}\b/.test(x));
-  if (teile.length > 1 && !/\d/.test(teile[teile.length - 1]) && teile.length >= 3 && !/^\d{4,5}$/.test(teile[teile.length - 2]) && plzDrin(teile.slice(0, -1))) land = teile.pop();   // audit 11.11 (mod-lib T9) : « Straße, 69117, Heidelberg » — après une PLZ seule vient la VILLE, pas le pays
+  if (teile.length > 1 && !/\d/.test(teile[teile.length - 1]) && teile.length >= 3 && !/^\d{4,5}$/.test(teile[teile.length - 2]) && plzDrin(teile.slice(0, -1))) land = teile.pop();   // audit 11.11 (mod-lib T9) : « Straße, 69117, Heidelberg » — après une PLZ seule vient la VILLE, pas le pays ; aup-pj-02 : un pays seulement après une PLZ (fin de fichier)
   const idx = teile.findIndex((x) => /^\d{4,5}\b/.test(x));
   if (idx >= 0) {
     const m = /^(\d{4,5})\s*(.*)$/.exec(teile[idx]);
@@ -142,26 +134,7 @@ export function baustellenAdresseFelder(sd, baustelle) {
   if (f && text && adresseZusammensetzen(f) === text)
     return { text, strasse: sauber(f.strasse), plz: sauber(f.plz), ort: sauber(f.ort), land: sauber(f.land) || LAND_STANDARD,
       lat: koord(f.lat), lon: koord(f.lon), geprueft: sauber(f.geprueft), quelle: "felder" };
-  //  aup-pj-01 · LES COORDONNÉES VÉRIFIÉES APPARTIENNENT À L'ADRESSE, PAS AU
-  //  NOM. Au renommage d'une Baustelle, seul `baustellenAdr` suit ; les champs
-  //  vérifiés (lat/lon/geprueft) restent écrits sous l'ANCIEN nom, et sous le
-  //  nouveau l'adresse retombait en « quelle: text », sans coordonnées — une
-  //  vérification humaine perdue par un simple changement de titre. Quand la
-  //  clé n'a pas de champs, on accepte donc ceux d'une autre clé dont
-  //  l'adresse composée est IDENTIQUE au texte : c'est la même adresse, donc
-  //  les mêmes coordonnées. Le texte reste le maître : rien n'est accepté
-  //  d'un texte différent. (Déplacer l'entrée au renommage reste à faire du
-  //  côté appelant, App.jsx:8772 — ici, elle n'est au moins plus perdue.)
-  if (text && !f) {
-    const alle = (sd && sd.baustellenAdrFelder) || {};
-    for (const key of Object.keys(alle)) {
-      const g = alle[key];
-      if (!g || adresseZusammensetzen(g) !== text) continue;
-      return { text, strasse: sauber(g.strasse), plz: sauber(g.plz), ort: sauber(g.ort), land: sauber(g.land) || LAND_STANDARD,
-        lat: koord(g.lat), lon: koord(g.lon), geprueft: sauber(g.geprueft), quelle: "felder" };
-    }
-  }
-  if (!text) return { text: "", strasse: "", plz: "", ort: "", land: LAND_STANDARD, lat: null, lon: null, geprueft: "", quelle: "leer" };
+  if (!text) return { text: "", strasse: "", plz: "", ort: "", land: LAND_STANDARD, lat: null, lon: null, geprueft: "", quelle: "leer" };  if (!f) { const g = felderGleicherAdresse(sd, text); if (g) return g; }   // aup-pj-01 (fin de fichier)
   // Le texte a changé ailleurs (Kraftstoff d'hier, import) : le TEXTE gagne,
   // les champs se relisent depuis lui, et des coordonnées d'un autre texte ne valent plus.
   const z = adresseZerlegen(text);
@@ -191,4 +164,42 @@ export function mitBaustellenAdresse(sd, baustelle, eingabe) {
   else fb[k] = { ...felder, land: felder.land || LAND_STANDARD,
     ...(lat != null && lon != null ? { lat, lon } : {}), ...(geprueft ? { geprueft } : {}) };
   return { ...(sd || {}), baustellenAdr: buch, baustellenAdrFelder: fb };
+}
+
+// ------------------------------------------------------------
+//  Écrit EN FIN DE MODULE (règle src/lib : on remplace en place, le neuf va à
+//  la fin ; aucune ligne citée ne se décale).
+//
+//  aup-pj-02 · UNE VILLE N'EST PAS UN PAYS (`adresseZerlegen`). Toute dernière
+//  partie sans chiffre était prise pour le pays dès qu'il y avait trois
+//  morceaux : « Industriestraße 5a, Werk 2, Mannheim » donnait land:
+//  « Mannheim », que `adresseZusammensetzen` réécrivait ensuite comme un pays
+//  étranger. Un pays ne se croit que s'il SUIT une ligne de ville reconnue —
+//  c'est-à-dire si une PLZ se trouve dans ce qui reste. Sinon le mot n'est pas
+//  jeté : il reste dans `strasse`, comme tout ce que ce module ne reconnaît pas.
+//
+//  aup-pj-01 · LES COORDONNÉES VÉRIFIÉES APPARTIENNENT À L'ADRESSE, PAS AU NOM
+//  (`baustellenAdresseFelder`). Au renommage d'une Baustelle, seul
+//  `baustellenAdr` suit ; les champs vérifiés (lat/lon/geprueft) restent écrits
+//  sous l'ANCIEN nom, et sous le nouveau l'adresse retombait en « quelle:
+//  text », sans coordonnées — une vérification humaine perdue par un simple
+//  changement de titre. Quand la clé n'a pas de champs, on accepte donc ceux
+//  d'une autre clé dont l'adresse composée est IDENTIQUE au texte : c'est la
+//  même adresse, donc les mêmes coordonnées. Le texte reste le maître : rien
+//  n'est accepté d'un texte différent. (Déplacer l'entrée au renommage reste à
+//  faire du côté appelant, App.jsx:8772 — ici, elle n'est au moins plus perdue.)
+// ------------------------------------------------------------
+function plzDrin(liste) {
+  return liste.some((x) => /^\d{4,5}\b/.test(x));
+}
+function felderGleicherAdresse(sd, text) {
+  const koord = (x) => (typeof x === "number" && Number.isFinite(x) ? x : null);
+  const alle = (sd && sd.baustellenAdrFelder) || {};
+  for (const key of Object.keys(alle)) {
+    const g = alle[key];
+    if (!g || adresseZusammensetzen(g) !== text) continue;
+    return { text, strasse: sauber(g.strasse), plz: sauber(g.plz), ort: sauber(g.ort), land: sauber(g.land) || LAND_STANDARD,
+      lat: koord(g.lat), lon: koord(g.lon), geprueft: sauber(g.geprueft), quelle: "felder" };
+  }
+  return null;
 }

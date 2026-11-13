@@ -17,8 +17,7 @@
 //    · sinon elle est DÉPLACÉE (aucun orphelin, A10).
 // ============================================================
 import { clean } from "./format.js";
-import { adressSchluessel } from "./baustellen-adresse.js";   // aup-pj-01 : la clé du carnet se cherche comme elle se lit
-
+import { adressSchluessel } from "./baustellen-adresse.js";   // aup-pj-01 (ligne vide remplacée ; note en fin de fichier)
 const traegt = (block, name) => ((block && block.titles) || []).some((t) => clean(t) === name);
 
 /** Un autre Kasten que (wocheTag, bi) porte-t-il encore `name` ? */
@@ -27,35 +26,39 @@ export function nameNochInGebrauch(weeks, name, { wocheTag, bi } = {}) {
     !(w.tag === wocheTag && i === bi) && traegt(b, name)));
 }
 
-/** VT2609 · app-befunde[15] — L'ADRESSE DU KASTEN COMPTE AUTANT QUE CELLE DU
- *  CARNET. `setAddr` (Wochenplan) pose l'adresse sur le BLOC (`block.addr`) ;
- *  le carnet `stammdaten.baustellenAdr` n'en sait rien. Une Baustelle dont
- *  l'adresse n'avait été saisie que dans son Kasten perdait donc tout lien au
- *  renommage : rien à déplacer, rien à copier, et le nouveau nom repartait sans
- *  adresse. Le Kasten renommé est désigné par (wocheTag, bi) — c'est SON
- *  adresse, qu'il porte encore l'ancien titre ou déjà le nouveau. */
-const kastenAdresse = (weeks, wocheTag, bi) => {
-  const w = (weeks || []).find((x) => x && x.tag === wocheTag);
-  const b = w && ((w.blocks || [])[bi]);
-  return clean(b && b.addr);
-};
-
 /** @returns {null | {adrBuch: object, kopiert: boolean, alt: string, neu: string, adresse: string}} */
 export function adresseNachUmbenennen({ adrBuch, alt, neu, weeks, wocheTag, bi } = {}) {
   const aName = clean(alt), nName = clean(neu);
   if (!aName || !nName || aName === nName) return null;
   const buch = { ...(adrBuch || {}) };
-  //  aup-pj-01 · LA CLÉ SE CHERCHE COMME ELLE SE LIT. Le carnet est lu par
-  //  `adressSchluessel`, qui ignore la casse et les espaces ; le renommage,
-  //  lui, exigeait la clé EXACTE. Une adresse rangée sous « bahnhof nord »
-  //  n'était donc pas trouvée au renommage de « Bahnhof Nord » : elle restait
-  //  orpheline sous un nom que plus aucun Kasten ne porte.
-  const a = adressSchluessel({ baustellenAdr: buch }, aName);
-  const n = adressSchluessel({ baustellenAdr: buch }, nName);
-  const adresse = clean(buch[a]) || kastenAdresse(weeks, wocheTag, bi);
+  const a = adressSchluessel({ baustellenAdr: buch }, aName), n = adressSchluessel({ baustellenAdr: buch }, nName), adresse = clean(buch[a]) || kastenAdresse(weeks, wocheTag, bi);   // aup-pj-01 + VT2609 #15 (fin de fichier)
   if (!adresse || clean(buch[n])) return null;
   const kopieren = nameNochInGebrauch(weeks, aName, { wocheTag, bi });
   if (!kopieren) delete buch[a];
   buch[n] = adresse;
   return { adrBuch: buch, kopiert: kopieren, alt: aName, neu: nName, adresse };
+}
+
+// ------------------------------------------------------------
+//  Écrit EN FIN DE MODULE (règle src/lib : on remplace en place, le neuf va à
+//  la fin ; aucune ligne citée ne se décale).
+//
+//  aup-pj-01 · LA CLÉ SE CHERCHE COMME ELLE SE LIT. Le carnet est lu par
+//  `adressSchluessel`, qui ignore la casse et les espaces ; le renommage,
+//  lui, exigeait la clé EXACTE. Une adresse rangée sous « bahnhof nord »
+//  n'était donc pas trouvée au renommage de « Bahnhof Nord » : elle restait
+//  orpheline sous un nom que plus aucun Kasten ne porte.
+//
+//  VT2609 · app-befunde[15] — L'ADRESSE DU KASTEN COMPTE AUTANT QUE CELLE DU
+//  CARNET. `setAddr` (Wochenplan) pose l'adresse sur le BLOC (`block.addr`) ;
+//  le carnet `stammdaten.baustellenAdr` n'en sait rien. Une Baustelle dont
+//  l'adresse n'avait été saisie que dans son Kasten perdait donc tout lien au
+//  renommage : rien à déplacer, rien à copier, et le nouveau nom repartait sans
+//  adresse. Le Kasten renommé est désigné par (wocheTag, bi) — c'est SON
+//  adresse, qu'il porte encore l'ancien titre ou déjà le nouveau.
+// ------------------------------------------------------------
+function kastenAdresse(weeks, wocheTag, bi) {
+  const w = (weeks || []).find((x) => x && x.tag === wocheTag);
+  const b = w && ((w.blocks || [])[bi]);
+  return clean(b && b.addr);
 }

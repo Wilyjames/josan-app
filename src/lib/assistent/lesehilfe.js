@@ -123,16 +123,6 @@ const gueltigerTag = (j, m, t) => {
 const vierstellig = (j) => (j == null ? null : (j < 100 ? 2000 + j : j));
 const zweistellig = (h, mi) => `${String(h).padStart(2, "0")}:${String(mi || 0).padStart(2, "0")}`;
 
-/** T-06 · « von A bis B » : A est-il une HEURE plutôt qu'une date ? Il l'est
- *  quand B n'est pas lui-même une date valable — « von 7.10 bis 16.00 » (il
- *  n'y a pas de mois 00). « vom 1.10 bis 5.10 » reste une plage de jours. */
-const istZeitspanne = (davor, danach) => {
-  if (!/\bvo[nm]\s*$/.test(davor)) return false;
-  const z = /^\s*bis\s+(\d{1,2})[.:/](\d{1,2})(?:[./](\d{2,4}))?/.exec(danach);
-  if (!z) return false;
-  return !gueltigerTag(vierstellig(z[3] ? +z[3] : null), +z[2], +z[1]);
-};
-
 /** La date de la question : `{ tag, monat, jahr|null, roh }` ou `null`.
  *  Trois écritures : ISO, « 2.10.(2026) » / « 2/10 », et le mois en toutes
  *  lettres (« 2. Oktober », « 2 octobre », « October 2 », « 2 Ekim'de »,
@@ -145,18 +135,9 @@ export function datumAus(text) {
   //  BUGS-947/S037-8 — UNE HEURE N'EST PAS UNE DATE. « Schicht um 6.10 Uhr »
   //  etait lu comme le 6 octobre et la question changeait de jour sans un mot.
   //  « 8.12 » nu reste une date : c'est ce qui SUIT qui tranche.
-  //  T-06 (audit transverse 11.11) — ET SEULE LA PREMIÈRE FORME ÉTAIT JUGÉE.
-  //  S037-8 n'avait écarté que « … Uhr » : dans « von 7.10 bis 16.00 am 6.10. »,
-  //  « 7.10 » est un HORAIRE, il passait quand même et la question changeait de
-  //  jour sans un mot. On essaie donc CHAQUE forme, et on écarte celle qui ouvre
-  //  un « von … bis … » dont l'autre borne n'est pas une date : « von 7.10 bis
-  //  16.00 » est une plage d'heures, « vom 1.10 bis 5.10 » reste une plage de
-  //  jours et garde son premier jour.
-  const num = /\b(\d{1,2})[./](\d{1,2})(?:[./](\d{2,4}))?\b(?!\s*(?:uhr|h)\b)/g;
-  for (let x = num.exec(n); x; x = num.exec(n)) {
-    if (!gueltigerTag(vierstellig(x[3] ? +x[3] : null), +x[2], +x[1])) continue;
-    if (istZeitspanne(n.slice(0, x.index), n.slice(x.index + x[0].length))) continue;
-    return { tag: +x[1], monat: +x[2], jahr: x[3] ? vierstellig(+x[3]) : null, roh: x[0] };
+  m = ersteDatumsform(n);   // T-06 : CHAQUE forme « n.n » est jugée, pas la première seule (note et code en fin de fichier)
+  if (m) {
+    return m;
   }
   const re = /\b(\d{1,2})\.?\s*(?:de\s+|of\s+)?([a-z]+)(?:'?[a-z]*)?(?:\s+(\d{4}))?/g;
   for (let x = re.exec(n); x; x = re.exec(n)) {
@@ -204,3 +185,35 @@ export const jahrAus = (text) => {
   const m = /\b(20\d{2})\b/.exec(String(text == null ? "" : text));
   return m ? +m[1] : null;
 };
+
+// ------------------------------------------------------------
+//  T-06 (audit transverse 11.11) — `datumAus` : SEULE LA PREMIÈRE FORME
+//  « n.n » ÉTAIT JUGÉE. S037-8 n'avait écarté que « … Uhr » : dans « von 7.10
+//  bis 16.00 am 6.10. », « 7.10 » est un HORAIRE, il passait quand même et la
+//  question changeait de jour sans un mot. On essaie donc CHAQUE forme, et on
+//  écarte celle qui ouvre un « von … bis … » dont l'autre borne n'est pas une
+//  date : « von 7.10 bis 16.00 » est une plage d'heures, « vom 1.10 bis 5.10 »
+//  reste une plage de jours et garde son premier jour. BUGS-947/S037-8 tient
+//  toujours : « 6.10 Uhr » n'est pas une date, « 8.12 » nu en reste une.
+//  Écrit EN FIN DE MODULE (règle src/lib) : aucune ligne citée ne se décale.
+// ------------------------------------------------------------
+/** « von A bis B » : A est-il une HEURE plutôt qu'une date ? Il l'est quand B
+ *  n'est pas lui-même une date valable — « von 7.10 bis 16.00 » (il n'y a pas
+ *  de mois 00). « vom 1.10 bis 5.10 » reste une plage de jours. */
+function istZeitspanne(davor, danach) {
+  if (!/\bvo[nm]\s*$/.test(davor)) return false;
+  const z = /^\s*bis\s+(\d{1,2})[.:/](\d{1,2})(?:[./](\d{2,4}))?/.exec(danach);
+  if (!z) return false;
+  return !gueltigerTag(vierstellig(z[3] ? +z[3] : null), +z[2], +z[1]);
+}
+/** La première forme « jour.mois(.année) » qui soit une date et pas un horaire,
+ *  ou `null`. */
+function ersteDatumsform(n) {
+  const num = /\b(\d{1,2})[./](\d{1,2})(?:[./](\d{2,4}))?\b(?!\s*(?:uhr|h)\b)/g;
+  for (let x = num.exec(n); x; x = num.exec(n)) {
+    if (!gueltigerTag(vierstellig(x[3] ? +x[3] : null), +x[2], +x[1])) continue;
+    if (istZeitspanne(n.slice(0, x.index), n.slice(x.index + x[0].length))) continue;
+    return { tag: +x[1], monat: +x[2], jahr: x[3] ? vierstellig(+x[3]) : null, roh: x[0] };
+  }
+  return null;
+}

@@ -43,15 +43,12 @@ export const WOCHEN_SICHTEN = Object.freeze(["plan", "bilanz", "wa", "unbest", "
 const SICHT_RE = /^[a-z][a-z0-9_]{0,40}$/;
 const KW_RE = /^kw(\d{1,2})-(\d{4})$/;
 
-//  T-01 (audit transverse 11.11, ancien constat RAPPORT-L04 « A ROUTER » n°15)
-//  — L'ANNÉE ISO SE LIT SUR LE MÊME CALENDRIER QUE LE NUMÉRO. Ce module avait
-//  sa copie privée d'`isoJahr`, écrite sur les champs LOCAUX (setDate puis
-//  getFullYear), alors que son voisin `isoWeek` lit déjà le calendrier de
-//  Berlin. À l'ouest de UTC, le lundi 29.12.2025 — KW 1 de 2026 — donnait
-//  l'adresse « kw1-2025 » : le lien ouvrait une semaine d'un an trop tôt.
-//  La copie est retirée ; c'est la jumelle de `isoWeek` dans `dates.js`
-//  (BUGS-947, 16.10.2026) qui répond, par la même autorité et le même
-//  calendrier. Une règle, un fabricant.
+//  T-01 (audit transverse 11.11) — la copie privée d'`isoJahr` (champs LOCAUX) est
+//  retirée : à l'ouest de UTC, le lundi 29.12.2025 (KW 1 de 2026) donnait « kw1-2025 ».
+//  `isoJahr` vient désormais de `dates.js`, jumelle de `isoWeek` (calendrier de Berlin).
+//  Une règle, un fabricant. Six lignes pour six lignes : aucune ligne ne se décale.
+//  (Note complète en fin de fichier.)
+//
 
 /** « kw41-2026 » pour le lundi donné ; "" pour une date illisible. */
 export function kwSegment(montag) {
@@ -277,3 +274,14 @@ export function ortAusAdresse(loc) {
   } catch { ort = null; }
   return adresseLesen(ort || l.pathname);
 }
+// ------------------------------------------------------------
+//  T-01 (audit transverse 11.11, ancien constat RAPPORT-L04 « A ROUTER » n°15)
+//  — L'ANNÉE ISO SE LIT SUR LE MÊME CALENDRIER QUE LE NUMÉRO. Ce module avait
+//  sa copie privée d'`isoJahr`, écrite sur les champs LOCAUX (setDate puis
+//  getFullYear), alors que son voisin `isoWeek` lit déjà le calendrier de
+//  Berlin. À l'ouest de UTC, le lundi 29.12.2025 — KW 1 de 2026 — donnait
+//  l'adresse « kw1-2025 » : le lien ouvrait une semaine d'un an trop tôt.
+//  La copie est retirée ; c'est la jumelle de `isoWeek` dans `dates.js`
+//  (BUGS-947, 16.10.2026) qui répond, par la même autorité et le même
+//  calendrier. Une règle, un fabricant.
+// ------------------------------------------------------------
