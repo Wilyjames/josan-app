@@ -17,10 +17,10 @@ Légende du « manque » : rep = reprise sur la tête du 38/39 ; mig = OUI/numé
 | # | item | tête (fetch 19:33Z) | porteur | manque | vague |
 |---|---|---|---|---|---|
 | D1 | lohn-mineurs | origin/coord/lohn-mineurs (15 commits absents du 38) | M3.paieA39 (mesure de M4.r-paie-39 …5k0l transmise) | clé AUS lohn:mineurs_0711 ; jetons App.jsx (5 lignes remplacées) + src/lib (vertrag/lohn/geld/kvEigen, insertions → M4 + s-lib37) ; mig L-D7 (ex-155100) sous AUS, G40 ne couvre qu'en partie ; « ex-190100 » introuvable ; 4b, nav | V2 |
-| D2 | restes paie L-M17, L-M7/L-M12, L-B2 | — (pas commencé) | renfort paie | lot à écrire ; E6 (L-M5) à acter au Wortlaut AVANT | V2 |
+| D2 | restes paie L-M17, L-M7/L-M12, L-B2 | DÉJÀ EN PROD (trains 24/25) ; banc témoin m3/d2-temoin-39-1113 @f9f40c20b9 (7/7, mutant L-B2 rouge) | M3.paieB39 (…dkvm) | monte le banc seul ; E6 (L-M5) reste ouvert chez M4 | V1 |
 | D3 | R3 koord / T1 (droit MAJEUR) | m2/s-koord-d3-39-1113 @5b5c6d0fff (base 38) | M2.s-droits37 (…3n1t) | 1 migration 20261113432920 (A.mig vyqf) sous AUS koordination:aufgaben_garde, fiche + qui perd quoi ; 22/22 ciblés ; 4 bis 1885 en cours (271 nav chez nav37b) ; relecture SQL A.mig | V3 |
 | D4 | rueckzahlung-garde | origin/coord/rueckzahlung-garde (54d382bcd) | M2.a2-droits | client kraftstoff/repository.js:~2760 + mig neuve (ex-201000), 4b | V3 |
-| D5 | ma-erreichbarkeit client (8 fichiers) | origin/coord/ma-erreichbarkeit(-t25) (077e2e1c5, 939ca47df) | M1.ba-22 | rep des 8 fichiers, mig neuves (150500/150700), 4b, nav, vis | V4 |
+| D5 | ma-erreichbarkeit client | m1/ba-22-d5-39-1113 @6bc5e92661 (WIP 2/3) ; serveur : ba-18 (432940, 432950) | M1.ba-22 + M1.ba-18 | clé mae:client AUS ; épingles S095 et hotfix-0611 OUI (avec bancs AUS/EIN) ; 2 it tour4 non repris (OUI) ; jeton App.jsx rang 5 ; jeton src/lib backup.js (M4) ; s-lib37 ; 4b, nav, vis | V4 |
 | D6 | R7 ist-maid (112/640 sans maId) | origin/coord/ist-maid-r7* | M4 (outil de données) | staging puis prod sur ordre de M4 ; hors train | V5 |
 | D7 | aktueller_mitarbeiter_id | 20261105010100 POSÉE en prod (manifest) | M1.ba-18 (…srz8) | RIEN À CODER : banc e3-fahrzeuge-aktueller-ma-pglite 6/6 sur le 38 ; « 3/48 » = véhicules qui ont un conducteur. Reste : 1 lecture agrégée prod par M4 (KV mitarbeiterId non vide = count colonne) → clos | — |
 | D8 | bascule zuweisungen → schicht_zeilen | — | M4 + A.mig | décision de séquence ; PAS au gel du 39 sans plan écrit | V5 |
