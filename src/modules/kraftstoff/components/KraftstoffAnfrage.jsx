@@ -616,8 +616,8 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
       const ruf = entwurf.clientRequestId || uid();
       const dateiIds = dateien.map((_, i) => `file-${ruf}-${i}`);
       for (let i = 0; i < dateien.length; i++) await saveFile(dateiIds[i], dateien[i]);
-      const dateiId = dateiIds[0] || null;
-      await tore.kraftstoff.einreichen({
+      const dateiId = dateiIds[0] || null; const kraftstoff = tore.kraftstoff;   // HOTFIX TANK (C) : en correction, la même porte d'envoi part vers `korrigieren`
+      await kraftstoff.einreichen({
         name,
         // S50 bord ① : la clef du brouillon — deux envois du MÊME brouillon
         // rendent la MÊME demande (repository.js l.359-362), jamais deux.
