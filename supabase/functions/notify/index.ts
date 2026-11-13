@@ -16,7 +16,7 @@
 // Confiance : tout profil AUTHENTIFIÉ et AKTIV peut émettre (parité exacte
 // avec la cloche KV actuelle — outil interne). Longueurs bornées.
 //
-// 24.09.2026 — LA CHAINE PUSH (decision de Wilfrid, « Construire la chaine »).
+// 24.09.2026 — LA CHAINE PUSH (decision de Proprietaire, « Construire la chaine »).
 // Ce qui entre ici part desormais aussi sur des TELEPHONES (push-dispatch,
 // appele par l horloge). Trois consequences, et seulement elles :
 //   · l avis porte son AUTEUR (`p_absender`, colonne notifications.absender_id) :
