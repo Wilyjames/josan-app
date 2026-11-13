@@ -15,7 +15,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 7 | M2.nav37 | 2 | M1.ba-22 (…4irw) | 89a299742a | 28 | 9a161b76 | travail/nav37/listes/t42.txt | **FAIT 06:35Z**
 | 8 | M2.nav37b | 3 | M3.vitesse (…8lho) | f9f8e386e4 | 1 | d751f3aa | travail/nav37/listes/w1.txt | **FAIT 05:54Z** (1/1 vert)
 | 9 | **M2.nav37** (déjà lancée 05:17Z, nav37c la saute) | 3 | M1.ba-18 (…pv23) | aadb682635 | 134 | 7f59e493 | travail/nav37/listes/ba18.txt | **FAIT 05:30Z**
-| 10 | M2.nav37 | 3 | M2.s-wagons37b (…ovzi) | c73b739f6a | 96 | f83fc2e4 | travail/nav37/listes/w37b.txt |
+| 10 | M2.nav37 | 3 | M2.s-wagons37b (…ovzi) | c73b739f6a | 96 | f83fc2e4 | travail/nav37/listes/w37b.txt | **FAIT 07:18Z**
 | 11 | M2.nav37b | 3 | M2.s-rouges37 (…zi5e) | 9c6995d749 | 181 | 24baa46c | travail/nav37/listes/rouges.txt | **FAIT 07:17Z** (180/181, p086 = ee18)
 | 12 | M2.nav37c | 3 | M2.s-secu37 (…860a) | 1d48235f70 | 76 | 12aa278f | travail/nav37/listes/secu.txt | **FAIT 05:39Z**
 | 13 | M2.nav37 | 3 | M2.s-lib37 (…ckby) | 30551c3e8f | 63 | 39887dbc | travail/nav37/listes/lib.txt |
