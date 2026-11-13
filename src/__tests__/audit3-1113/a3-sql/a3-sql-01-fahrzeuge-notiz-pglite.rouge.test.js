@@ -62,11 +62,18 @@ describe("A3-a3-sql-01 · fahrzeuge.notiz / daten et le Mitarbeiter", () => {
     }
   });
 
+  // OUI M1 (13.11 06:33Z) : un droit de colonne vaut pour un RÔLE Postgres, pas pour une personne ;
+  // aucun écran ne lit fahrzeuge.notiz en REST direct. Le compte Fuhrpark garde la note par le KV.
   it("un compte qui lit state:fuhrpark dans le KV lit toujours la note", async () => {
     const kv = await lesen("lea", "select count(*)::int n from public.app_state where key = 'state:fuhrpark'");
     expect(kv.rows[0].n).toBe(1);
-    const r = await lesen("lea", "select notiz from public.fahrzeuge where source_key = 'fz-a3-1'");
-    expect(r.rows).toEqual([{ notiz: NOTIZ }]);
+    const r = await lesen("lea", "select value from public.app_state where key = 'state:fuhrpark'");
+    expect(JSON.parse(r.rows[0].value).fahrzeuge.map((f) => f.notiz)).toEqual([NOTIZ]);
+  });
+
+  it("la liste reste lisible pour le Fuhrpark", async () => {
+    const r = await lesen("lea", "select kennzeichen, status, tuev_bis from public.fahrzeuge where source_key = 'fz-a3-1'");
+    expect(r.rows.map((x) => x.kennzeichen)).toEqual(["X-AA 101"]);
   });
 
   it("anon : aucun accès", async () => {
