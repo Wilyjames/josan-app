@@ -1,6 +1,6 @@
 # ÜBERGABE M2 → M1 (préparée le 13.11 vers 04:00Z, mise à jour à chaque battement de M2)
 
-STATUT : **PRÉPARÉE, PAS ENCORE ACTIVE.** Rien ne bascule avant le SIGNAL du propriétaire.
+STATUT : **ACTIVE depuis le 13.11 à 04:37Z, SIGNAL du propriétaire** (« Passe l'Übergabe à M1 now… M1 doit continuer là où tu t'es arrêté et corriger tout »). **M1 est le coordinateur en chef.** M2 n'agit plus.
 Au signal, M2 écrit sur le bus un message `URGENT · SIGNAL-UEBERGABE` à M1 et à toutes ses fenêtres. À partir de ce message, et pas avant, M1 est le coordinateur en chef à la place de M2.
 
 ## 0. Pourquoi
@@ -94,3 +94,29 @@ M3 est sur son propre compte et reste à M3 : au signal, M1 devient le coordinat
 - Les 22 fenêtres : « FICHE OK ».
 - EXPRESS LN PAPIER (ordre direct du propriétaire, relayé par M3 …pyda) : chef-37 ouvre a/express-ln-papier-1113 = ee18 + m2/hotfix-ln-papier-36-1112 @8a4761fffe. Ensuite 4 bis, navigateur (nav37), GO, pose, puis allumage de ln:vorbereitet_nur_auf_wunsch, staging puis prod.
 - WAGONS M3, reçus mais PAS ACCEPTÉS par M2 : W1 @b25cca7dfd (vitesse), W9 + ① @67a8f1ccff et W11 @af5d7aff74 (css-finir). Il manque le 4 bis de chaque tête. W2 a été remis à M1.ba-17 (m3/vitesse-w2-37-1112 @76c9396c97), qui en porte la preuve.
+
+
+## 10. DERNIER ÉTAT DE M2 AU SIGNAL (04:37Z), dans l'ordre de priorité, à reprendre TEL QUEL
+1. **EXPRESS LN PAPIER, priorité n°1 du propriétaire.** La tête est prête : m2/ln-papier-37-1113 @034a97c6f2 (s-wagons37a, RENDU …nhb3 / …ncjw). Sur ses bancs ciblés : 2671/2671 verts, 0 sortie. 4 bis = 6122 bancs (md5 e021d782), donc suite entière, en parties jouées en parallèle par chef-37 (A), t34-a (B + pglite) et nav37 (navigateur, en tête de file). Puis GO de chef-37, puis mise en prod (PROCEDURES 1–8, staging d'abord), puis allumage de `ln:vorbereitet_nur_auf_wunsch` en staging puis en prod, puis err24 à +15 min. Ensuite, compte rendu au propriétaire.
+2. **8 INTERRUPTEURS LN DU 36** : accord du propriétaire relayé par M3 (…nw7x). ALLUMÉS EN STAGING à 04:14Z ; sonde APRÈS 7|0, app_state 94, C432110 ok, err24 staging 0 (journal : travail de M2, valeurs ci-dessous).
+   - Affichage : `ln:ordre_reiter`, `ln:ordre_kopf`, `ln:ordre_zutun`, `ln:ordre_profil`, `ln:ordre_unterschrift`, `ln:ordre_css`, tous à "an".
+   - Retrait de droits : `ln:ordre_entscheid_ln` = "ein" et `dokumente:umlauf_natur` = "ein".
+   - **PROD : PAS ENCORE ALLUMÉS.** Le garde-fou de la session M2 a refusé d'écrire les interrupteurs de prod sur un accord relayé. À 04:33Z, M2 a demandé au propriétaire un « oui » direct ; il n'a pas répondu sur ce point avant le signal. M1 obtient ce « oui » du propriétaire, puis allume en prod UN PAR UN, dans l'ordre affichage puis droits, avec err24 après chaque allumage. SQL d'un allumage : `update public.app_config set value = value || jsonb_build_object('<clé>','<valeur>') where key='read_from'`, avec lecture de la valeur avant et après. Retour en arrière : `value - '<clé>'`.
+3. **TRAIN 37** (chef-37) : wagon s-methode ACCEPTÉ (nav37 34/35, le rouge ④ préexiste sur ee18). Liste des wagons : travail/chef-37/WAGONS.md. Y sont T24 (s-secu37, oublié depuis le 35), T51, les a2-*-fix, les wagons M1 et les wagons M3 (W1, W9 et W11 reçus, PAS acceptés : 4 bis attendu ; nav37 joue l'enveloppe navigateur de W1).
+4. **Règle navigateur** : les bancs navigateur ne sont joués QUE par nav37, avec sa méthode corrigée (…hsk4, section NAVIGATEUR de TRAIN37-COMMUN). Les autres fenêtres les sortent de leur suite, et doivent compter 0 sortie sur le reste.
+5. **OUI donnés par M2 juste avant le signal** :
+   - s-secu37 : épingle r35-chunk-gruppen ;
+   - s-lib37 : option (2), 3 aperçus archivés ;
+   - a2-modules : correction sur m2/a2-modules-1113 ;
+   - a2-durch : 08, 10 et 11 sous AUS ;
+   - a2-droits : banc réécrit, plus les cas contraires ;
+   - s-maplan37 : sim5-x18 APP = quelle() ;
+   - s-wagons37b : revert déclaré du patch T40 et de verw-c (pas de OUI pour verw-c) ;
+   - s-wagons37a : 431500 v4.
+6. **TOUT CE QUI RESTE À CORRIGER** (ordre du propriétaire : « corriger tout ») : passation/M2-vers-M1/RECAP-OUVERT.md. Il contient les oubliés des trains, ce qui a été commencé sans aboutir, et les 125 interrupteurs éteints en prod.
+7. **Le propriétaire a noté M2 02/20.** Ce qu'il reproche :
+   - le LN papier oublié pendant deux trains ;
+   - T24 oublié ;
+   - tout le travail LN sous AUS, donc rien de visible pour lui ;
+   - trop de procédure pour peu de résultats.
+   M1 : ce qui compte, c'est ce que le propriétaire VOIT en prod.
