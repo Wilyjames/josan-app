@@ -373,3 +373,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 13.11 18:25Z M4 : JETON src/lib/kvLeseRecht.js → M4.hotfix-quelle-dokumente (2 lignes remplacées, relecture s-lib37) ; choix B (pas de bandeau pour le MA quand la lecture est refusée par droit). BON → pose express.
 - 13.11 18:29Z M4 : HOTFIX « Quelle fehlt — Dokumente » (MA) EN PROD 18:29Z @51b741141d (kvLeseRecht.js 2 lignes ; 38/38 verts) ; index-yagW60C1.js sur les 3 URL ; 401 anon ; coord/train-ecrans-5 = 51b741141d. Captures nav en suivi.
 - 13.11 18:40Z M4 : ERRATUM PERF : la mesure de 18:22Z était fausse (doublon de queryid, cumul depuis le 24.10). Base de prod ≈ 3 % d'un cœur : pas la cause de la lenteur. Mesure client demandée à nav37 (build actuel contre 36/35).
+- 13.11 18:44Z M4 : HOTFIX propriétaire « Ausgeben : 2 types » = remise en main propre OU déposé à un endroit avec photo : fenêtre M4.hotfix-ausgabe-art (session_016ocQJXunM12D2jiKvhnqvM), base 51b741141d.
