@@ -173,7 +173,7 @@ describe("R3638 Pult-Antwort · (f) la source relie le fil ouvert à MsgsView", 
   const APP = fs.readFileSync("src/legacy/App.jsx", "utf8");
   const POST = fs.readFileSync("src/modules/chat/components/DispoPosteingang.jsx", "utf8");
   const FADEN = fs.readFileSync("src/modules/chat/components/DispoChatFaeden.jsx", "utf8");
-  const msgsView = APP.slice(APP.indexOf("function MsgsView("), APP.indexOf("function LohnView("));
+  const msgsView = (() => { const M = fs.readFileSync("src/modules/mitteilungen/MsgsView.jsx", "utf8"); return M.slice(M.indexOf("function MsgsView(")); })();   /* T36 W3 (train 38, réécriture DÉCLARÉE) : avant = APP.slice("function MsgsView(" → "function LohnView(") ; après = le module où MsgsView vit, du même « function MsgsView( » à la fin (le corps y est octet pour octet celui d'App.jsx, E1). Mêmes expects, même nombre. */
 
   it("Dispo passe le fil ouvert du Posteingang à MsgsView", () => {
     expect(APP).toMatch(/<DispoPosteingang[\s\S]{0,600}onFaden=\{setPultFaden\}/);
