@@ -1,5 +1,5 @@
 // ============================================================
-//  08.11 · MA-DESIGN-2c — décision de Wilfrid (18:07Z) « je garde josan cockpit » : le logo au trait blanc et or reste,
+//  08.11 · MA-DESIGN-2c — décision de Proprietaire (18:07Z) « je garde josan cockpit » : le logo au trait blanc et or reste,
 //  COMPACT, dans la zone de « J JOSAN » de l'image (écart décidé T-LOGO) ; la liste du menu commence où dk-*.png la met.
 //   ① coque ET générateur : marge haute 11, en-tête sans marge basse d'avant (24), JOSAN 14 ; MaNav : trait de 96 de large ;
 //   ② sonde ma-seitenleiste-logo (1285 × 1374/1285, clair et sombre) : centre de Heute à 101 ± 2 px image, pas 44–48 px

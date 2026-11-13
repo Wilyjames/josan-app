@@ -81,7 +81,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
 
   const schreibRechte = (sd && sd.schreibrechte) || null;
   // ============================================================
-  //  03.09.2026 — WILFRID TRANCHE (Q25). SAISIR LES HEURES DE BUREAU EST UN
+  //  03.09.2026 — PROPRIETAIRE TRANCHE (Q25). SAISIR LES HEURES DE BUREAU EST UN
   //  DOMAINE, PAS UNE LISTE RECOPIÉE DANS L'ÉCRAN.
   //
   //  CE QUI EST REMPLACÉ, mot pour mot :
@@ -172,7 +172,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
   //  jamais un faux montant.
   // ============================================================
   //  ------------------------------------------------------------
-  //  03.09.2026 — WILFRID TRANCHE (Q15 / Q16). LA PAIE SE LIT À DEUX ÉTAGES.
+  //  03.09.2026 — PROPRIETAIRE TRANCHE (Q15 / Q16). LA PAIE SE LIT À DEUX ÉTAGES.
   //
   //  La question que le n°392 laissait ouverte en toutes lettres —
   //  « l'Einsatzleitung DOIT-ELLE voir ces euros ? » — est tranchée :
@@ -212,7 +212,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
   const BETRAG_UNBEKANNT = tt("Kein Betrag berechenbar — die Stunden stehen, der Stundensatz ist für dieses Profil nicht lesbar.");
   const betragZeigen = (betrag, stunden) => saetzeLesbar || +betrag > 0 || !(+stunden > 0);
   // ============================================================
-  //  03.09.2026 — WILFRID TRANCHE (Q15, LA MOITIÉ QUI RESTAIT).
+  //  03.09.2026 — PROPRIETAIRE TRANCHE (Q15, LA MOITIÉ QUI RESTAIT).
   //  UN MONTANT DÉRIVÉ QU'ON NE PEUT PLUS CALCULER SE LIT SUR LA PHOTO.
   //
   //  Ce qui restait ouvert au-dessus (« CHOIX SECONDAIRE ») : l'Einsatzleitung
@@ -286,7 +286,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
     return t && t.brutto != null ? t.brutto : null;
   };
   // ------------------------------------------------------------
-  //  03.09.2026 — WILFRID TRANCHE (Q4). LE BULLETIN NE SE VÉRIFIE PAS À LA
+  //  03.09.2026 — PROPRIETAIRE TRANCHE (Q4). LE BULLETIN NE SE VÉRIFIE PAS À LA
   //  CALCULETTE, ET IL DOIT LE DIRE.
   //
   //  MESURE (R02, ce matin, nachweis.js) : 06:45–15:20 moins 30 min de pause
@@ -853,7 +853,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
               Büro se posait, et les heures de bureau du mois étaient perdues
               pour la paie. Le 02.09 a donné au dépôt son `monatOeffnen` (motif
               exigé, ligne au Verlauf) — mais AUCUN écran ne l'appelait. Du
-              fauteuil de Wilfrid, le défaut mesuré tenait entier : la chip
+              fauteuil de Proprietaire, le défaut mesuré tenait entier : la chip
               verte « Monat geschlossen » et rien d'autre.
 
               Même geste qu'au Monatsabschluss (MonatsAbschluss.jsx#oeffnen),

@@ -370,7 +370,7 @@ const SUPABASE_SPEICHER = {
     //  L'AUTEUR N'Y EST PAS, et ce n'est pas un oubli : `app_state` porte
     //  key/value/version/updated_at et AUCUNE colonne d'auteur (baseline
     //  20260717000000, l.97). Le nommer demanderait une migration — un geste
-    //  de Wilfrid. On ne le devine pas.
+    //  de Proprietaire. On ne le devine pas.
     // ----------------------------------------------------------
     const serverStand = async (k) => {
       try {
@@ -387,7 +387,7 @@ const SUPABASE_SPEICHER = {
     const kollisionsFehler = async (k) => {
       const f = new Error("Kollision: " + k);
       f.kollision = true;
-      const stand = await serverStand(k); if (nullZeilenIstRefus(stand, kannCas && erwartung)) return nurLesenRefus(k);   // T6-S (23.10, décision de Wilfrid) : zéro ligne touchée ET la version relue = l'attendue → personne n'a écrit, la RLS a filtré la ligne : un REFUS, pas une collision. Version autre (a) ou ligne illisible (c) : collision, comme avant. Voir lib/nullZeilenRefus.js.
+      const stand = await serverStand(k); if (nullZeilenIstRefus(stand, kannCas && erwartung)) return nurLesenRefus(k);   // T6-S (23.10, décision de Proprietaire) : zéro ligne touchée ET la version relue = l'attendue → personne n'a écrit, la RLS a filtré la ligne : un REFUS, pas une collision. Version autre (a) ou ligne illisible (c) : collision, comme avant. Voir lib/nullZeilenRefus.js.
       if (stand) f.serverStand = stand;
       return f;
     };
@@ -456,7 +456,7 @@ const SUPABASE_SPEICHER = {
   //  `SIGNED_OUT`. C'est le déclencheur qui manquait — la règle de ce que
   //  l'écran doit alors dire reste celle du n°338, inchangée.
   async sitzungBeenden() {
-    // 14.10.2026, Wilfrid : « quand on fait un update pendant que quelqu'un
+    // 14.10.2026, Proprietaire : « quand on fait un update pendant que quelqu'un
     // travaille, ça le déconnecte ». Un 401 arrive aussi quand le jeton d'accès
     // est périmé et que son renouvellement n'a pas encore eu lieu (auth-js
     // rend alors `session: null`, la requête part en `anon`). Avant de fermer
@@ -610,7 +610,7 @@ try {
 //  SIM5 · OPT-01 (23.10.2026, O4) — LA LECTURE BORNÉE D'UNE FAMILLE DE
 //  TRANCHES.
 //
-//  Ordre de Wilfrid du 23.10, 04 h 43 (CONSIGNES §0 bis, 38267cb2f) : « toute
+//  Ordre de Proprietaire du 23.10, 04 h 43 (CONSIGNES §0 bis, 38267cb2f) : « toute
 //  requête > 100 ms vue dans pg_stat_statements du staging se nomme et se
 //  corrige ». La principale a relevé la seule qui dépasse :
 //  `select key, value from app_state where key like $1` — 213 appels, 274 ms
@@ -1186,4 +1186,4 @@ function blindRefus(key) {
   try { return !!readFromKarteFn && readFromKarteFn().schreib_ohne_lesen === "refus" && !BLIND_FREI.test(String(key || "")); } catch { return false; }
 }
 /** Banc : pose la lecture de la carte read_from (ou la retire) et oublie les clés lues. */
-SUPABASE_SPEICHER._schreibOhneLesenFuerBank = (fn) => { readFromKarteFn = fn || null; gelesenSitzung.clear(); };   /* M1.ba-14 12.11 (M2) : l.53 */ function keinRueckfallAufProduktion(umgebung, welten, hostname, cap) { const nein = (text) => { startSchirmSagt(text); throw new Error(text); }; if (!welten[umgebung]) nein(`[${umgebung}] Unbekannte Umgebung — kein Rückfall auf die Produktion (nur josan-cockpit.de).`); if (umgebung !== "produktion") return; const h = String(hostname || "").trim().toLowerCase(); if (HOSTS_PRODUKTION.includes(h)) return; let nativ; try { nativ = !!(cap && typeof cap.isNativePlatform === "function" && cap.isNativePlatform()); } catch { nativ = false; } if (nativ) return; let ziel; try { ziel = new URL(String(welten.produktion.url || "")).hostname.toLowerCase(); } catch { ziel = ""; } const tot = ["127.0.0.1", "localhost", "::1", "[::1]", "0.0.0.0", "bank.supabase.co"].includes(ziel) || /\.(invalid|test|localhost)$/.test(ziel); if (tot) return; nein(`[${h || "ohne Host"}] Die Produktionsdatenbank ist nur von ${HOSTS_PRODUKTION.join(" / ")} aus erreichbar — kein Rückfall auf die Produktion.`); } /* le throw au chargement laisse l'écran de démarrage (#boot0, index.html) seul : il dit POURQUOI, sous l'ancre de public/boot-wache.js (qui n'ajoute alors pas son « Server nicht erreichbar ») */ function startSchirmSagt(text) { try { const d = typeof document !== "undefined" ? document : null; const b = d && d.getElementById ? d.getElementById("boot0") : null; if (!b || b.querySelector("[data-anker='boot.wache']")) return; const box = d.createElement("div"); box.setAttribute("role", "alert"); box.setAttribute("data-anker", "boot.wache"); box.setAttribute("data-grund", "umgebung"); box.setAttribute("style", "margin-top:22px;text-align:center;color:#D8DFE9;font:600 15px/1.55 system-ui,sans-serif;max-width:340px;padding:0 12px"); const t = d.createElement("div"); t.setAttribute("style", "font-weight:800;font-size:var(--fs-xl);margin-bottom:6px"); t.textContent = "Die App startet hier nicht"; const u = d.createElement("div"); u.setAttribute("style", "color:#9AA6B5"); u.textContent = text; box.appendChild(t); box.appendChild(u); (b.querySelector(".b0c") || b).appendChild(box); } catch { /* écran muet : l'erreur part quand même */ } }
+SUPABASE_SPEICHER._schreibOhneLesenFuerBank = (fn) => { readFromKarteFn = fn || null; gelesenSitzung.clear(); };   /* M1.ba-14 12.11 (M2) : l.53 */ function keinRueckfallAufProduktion(umgebung, welten, hostname, cap) { const nein = (text) => { startSchirmSagt(text); throw new Error(text); }; if (!welten[umgebung]) nein(`[${umgebung}] Unbekannte Umgebung — kein Rückfall auf die Produktion (nur josan-cockpit.de).`); if (umgebung !== "produktion") return; const h = String(hostname || "").trim().toLowerCase(); if (HOSTS_PRODUKTION.includes(h)) return; let nativ; try { nativ = !!(cap && typeof cap.isNativePlatform === "function" && cap.isNativePlatform()); } catch { nativ = false; } if (nativ) return; if (!String(welten.produktion.url || "").trim()) nein(`[${umgebung}] Adresse fehlt im Build (VITE_SUPABASE_URL_PRODUKTION / VITE_SUPABASE_KEY_PRODUKTION) — kein Rückfall auf die Produktion.`); /* 13.11 (s-rouges37) : adresse ABSENTE : refus qui NOMME la variable (avant : « ohne Host ») */ let ziel; try { ziel = new URL(String(welten.produktion.url || "")).hostname.toLowerCase(); } catch { ziel = ""; } const tot = ["127.0.0.1", "localhost", "::1", "[::1]", "0.0.0.0", "bank.supabase.co"].includes(ziel) || /\.(invalid|test|localhost)$/.test(ziel); if (tot) return; nein(`[${h || "ohne Host"}] Die Produktionsdatenbank ist nur von ${HOSTS_PRODUKTION.join(" / ")} aus erreichbar — kein Rückfall auf die Produktion.`); } /* le throw au chargement laisse l'écran de démarrage (#boot0, index.html) seul : il dit POURQUOI, sous l'ancre de public/boot-wache.js (qui n'ajoute alors pas son « Server nicht erreichbar ») */ function startSchirmSagt(text) { try { const d = typeof document !== "undefined" ? document : null; const b = d && d.getElementById ? d.getElementById("boot0") : null; if (!b || b.querySelector("[data-anker='boot.wache']")) return; const box = d.createElement("div"); box.setAttribute("role", "alert"); box.setAttribute("data-anker", "boot.wache"); box.setAttribute("data-grund", "umgebung"); box.setAttribute("style", "margin-top:22px;text-align:center;color:#D8DFE9;font:600 15px/1.55 system-ui,sans-serif;max-width:340px;padding:0 12px"); const t = d.createElement("div"); t.setAttribute("style", "font-weight:800;font-size:var(--fs-xl);margin-bottom:6px"); t.textContent = "Die App startet hier nicht"; const u = d.createElement("div"); u.setAttribute("style", "color:#9AA6B5"); u.textContent = text; box.appendChild(t); box.appendChild(u); (b.querySelector(".b0c") || b).appendChild(box); } catch { /* écran muet : l'erreur part quand même */ } }

@@ -19,7 +19,7 @@ un jour marqué Sonderfall (motivé, tracé, visible) échappe au plancher.
    (Aufstockung) ») — jamais une falsification des minutes réelles.
 5. **La Statistik (coût par Baustelle) reste au réel** : l'Aufstockung est une
    garantie personnelle par journée, pas attribuable à un chantier — noté pour
-   Wilfrid si une attribution est voulue un jour. Le LNW (facturation client)
+   Proprietaire si une attribution est voulue un jour. Le LNW (facturation client)
    ne bouge pas : le plancher est du salaire.
 
 ## Où le calcul vit (un seul, tous les lecteurs le lisent)

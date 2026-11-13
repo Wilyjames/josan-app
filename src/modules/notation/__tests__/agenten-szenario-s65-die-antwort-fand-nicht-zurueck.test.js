@@ -26,7 +26,7 @@
 //  CE QUE CE BANC NE PRÉTEND PAS : il ne fait pas de la note une proposition
 //  en attente de décision. `puenktlichkeitBuchen` pose son delta tout de
 //  suite (composante OBJECTIVE, logic.js `AUTO_QUELLEN`) ; le scénario, lui,
-//  veut une proposition. C'est une règle de FOND, elle est rendue à Wilfrid
+//  veut une proposition. C'est une règle de FOND, elle est rendue à Proprietaire
 //  dans `offen` — on ne la tranche pas ici.
 //
 //  Le banc ne lit AUCUNE source : il joue sur le magasin en mémoire.

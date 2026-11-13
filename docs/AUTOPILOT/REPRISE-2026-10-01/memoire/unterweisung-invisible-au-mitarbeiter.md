@@ -21,4 +21,4 @@ Conséquence pour la campagne VT2609 : les neuf gestes « Mx : Sicherheitsunterw
 
 **Why:** une Unterweisung est un registre légal (ArbSchG §12) : l'intéressé devrait pouvoir constater qu'il a été instruit, et quand. Mais le montrer mal exposerait le dossier de tous à tous.
 
-**How to apply:** la seule voie correcte est une fonction serveur ÉTROITE qui rend les Schulungen du seul `auth.uid()` appelant, sur le modèle du Prüfungsschein par fonction (migration 20260911100000) — jamais le magasin. Et se rappeler que [[une-fonction-security-definer-est-un-droit]] : une telle fonction se referme sur son appelant, sinon elle rend la maison entière. Décision en attente de Wilfrid.
+**How to apply:** la seule voie correcte est une fonction serveur ÉTROITE qui rend les Schulungen du seul `auth.uid()` appelant, sur le modèle du Prüfungsschein par fonction (migration 20260911100000) — jamais le magasin. Et se rappeler que [[une-fonction-security-definer-est-un-droit]] : une telle fonction se referme sur son appelant, sinon elle rend la maison entière. Décision en attente de Proprietaire.

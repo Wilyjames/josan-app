@@ -85,7 +85,7 @@ describe("Retest r356 · notifications:kv = aus (PGlite, 16 Rollen)", () => {
     expect(aus.exit).toBe(0);
     expect(Object.values(aus.rollen).every((r) => r.eigen === 1 && r.zurueck && !r.befunde.length)).toBe(true);
     // die KV-Kopie lesen alle 16 Rollen ; die Büro-Rollen sehen alle 16 Meldungen.
-    // G39 (Wilfrid 09.11.2026) : die Mitarbeiter-Sitzung sieht in glocke_meldungen genau IHRE Meldung.
+    // G39 (Proprietaire 09.11.2026) : die Mitarbeiter-Sitzung sieht in glocke_meldungen genau IHRE Meldung.
     for (const r of ROLLEN) expect(aus.rollen[r], r).toMatchObject({ kv: true, meldungen: r === "mitarbeiter" ? 1 : 16 });
     expect(aus.kv).toEqual({ vorher: 807, nachher: 807 });
     expect(await abdruck()).toEqual(vorher);   // app_state, app_config, keine fremde Meldung

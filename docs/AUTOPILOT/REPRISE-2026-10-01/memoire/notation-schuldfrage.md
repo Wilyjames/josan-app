@@ -8,7 +8,7 @@ metadata:
   modified: 2026-08-06T22:47:16.673Z
 ---
 
-Décisions de Wilfrid du **08.08.2026**, tracées en Wortlaut 117 et 119 :
+Décisions de Proprietaire du **08.08.2026**, tracées en Wortlaut 117 et 119 :
 
 1. **Être nommé dans une Stellungnahme ne coûte rien.** La Schuldfrage reste
    ouverte jusqu'à ce qu'un humain tranche « Verschulden festgestellt » (malus,

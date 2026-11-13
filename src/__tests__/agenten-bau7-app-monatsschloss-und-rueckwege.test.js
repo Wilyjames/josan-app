@@ -78,14 +78,14 @@ const LN_SCHLUESSEL = "2026-W35_0_3";
 beforeEach(() => {
   for (const k of Object.keys(S.MEM)) delete S.MEM[k];
   GESENDET.length = 0;
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 
 /** Ferme un mois SANS passer par `schliessen` : ce banc n'éprouve pas la
  *  clôture (elle a le sien), il éprouve ce que la clôture INTERDIT. */
 async function monatSchliessen(monat) {
   await S.sSet(ABSCHLUSS_KEY, { [monat]: { monat, status: "geschlossen",
-    von: "Wilfrid", ts: new Date().toISOString() } });
+    von: "Proprietaire", ts: new Date().toISOString() } });
   expect(await abschlussRepository.istGeschlossen(monat)).toBe(true);
 }
 
@@ -252,7 +252,7 @@ describe("③ LNView — le chemin muet du <select> est fermé", () => {
   it("la porte EXIGE le motif", async () => {
     await S.sSet(LN_KEY, { [LN_SCHLUESSEL]: geprueft });
     await expect(lnManagementRepository.akzeptanzZuruecknehmen({
-      key: LN_SCHLUESSEL, rec: geprueft, grund: "   ", akteur: "Wilfrid", rolle: "master",
+      key: LN_SCHLUESSEL, rec: geprueft, grund: "   ", akteur: "Proprietaire", rolle: "master",
     })).rejects.toThrow(/Grund ist Pflicht/);
   });
 
@@ -266,7 +266,7 @@ describe("③ LNView — le chemin muet du <select> est fermé", () => {
     await monatSchliessen(MONAT_ZU);
     await S.sSet(LN_KEY, { [LN_SCHLUESSEL]: geprueft });
     const r = await lnManagementRepository.akzeptanzZuruecknehmen({
-      key: LN_SCHLUESSEL, rec: geprueft, grund: "Falsche Baustelle", akteur: "Wilfrid",
+      key: LN_SCHLUESSEL, rec: geprueft, grund: "Falsche Baustelle", akteur: "Proprietaire",
       rolle: "master", monat: MONAT_ZU,
     });
     expect(r.lohnMonatZu).toBe(MONAT_ZU);
@@ -278,7 +278,7 @@ describe("③ LNView — le chemin muet du <select> est fermé", () => {
     await S.sSet(LN_KEY, { [LN_SCHLUESSEL]: geprueft });
     const res = await lnManagementRepository.akzeptanzZuruecknehmen({
       key: LN_SCHLUESSEL, rec: geprueft, grund: "Falsche Baustelle zugeordnet",
-      akteur: "Wilfrid", rolle: "master", monat: "2026-09",
+      akteur: "Proprietaire", rolle: "master", monat: "2026-09",
       baustelle: "BS-NORD", wer: "Sakra Ali", maId: "ma-7", sprache: "de",
     });
     expect(res.rec.st, "le LN redevient à examiner").toBe("hochgeladen");
@@ -290,7 +290,7 @@ describe("③ LNView — le chemin muet du <select> est fermé", () => {
     expect(z.vorher).toBe("akzeptiert");
     expect(z.nachher).toBe("eingereicht");
     expect(z.grund).toBe("Falsche Baustelle zugeordnet");
-    expect(z.akteur).toBe("Wilfrid");
+    expect(z.akteur).toBe("Proprietaire");
 
     const cloche = GESENDET.find((n) => n.typ === "ln_akzeptanz_zurueck");
     expect(cloche, "le déposant n'est pas prévenu").toBeTruthy();
@@ -333,7 +333,7 @@ describe("④ setDay — un jour passé « Storniert » éteint les demandes ouv
       schichtRef: { weekTag: "2026-W36", block: 1, tag: 4, label: "Fr" } });
 
     await sonstigeAntraegeRepository.schichtStorniert({
-      tag: ref.weekTag, schichtRef: ref, akteur: "Wilfrid", grund: "Kunde abgesagt" });
+      tag: ref.weekTag, schichtRef: ref, akteur: "Proprietaire", grund: "Kunde abgesagt" });
 
     const liste = (await sonstigeAntraegeRepository.uebersicht()).antraege;
     expect(antragOffen(liste.find((x) => x.id === a.id).status),

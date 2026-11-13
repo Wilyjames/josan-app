@@ -8,7 +8,7 @@
 //  l'une la réponse du collègue, l'autre l'inscription au plan par
 //  l'Einsatzleitung. Les deux étaient rangées sous « ✓ Bearbeitet ».
 //
-//  Wilfrid : « c'est une erreur ». Et le coût est direct : ce panneau EST
+//  Proprietaire : « c'est une erreur ». Et le coût est direct : ce panneau EST
 //  l'endroit où l'Einsatzleitung vient voir ce qu'il lui reste à faire. Un
 //  compteur à zéro y signifie « rien à faire ».
 //

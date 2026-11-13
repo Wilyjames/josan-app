@@ -118,7 +118,7 @@ describe("S45 · ce que l'écran a déjà montré vert — la porte refuse et se
     expect(motif, "n°332 — l'absent est une lacune de dossier, le périmé un fait établi")
       .toMatch(/abgelaufen/);
     expect(motif, "le refus du périmé ne récite pas le mot de l'absent").not.toMatch(/Kein Führerschein erfasst/);
-    // RESSERRÉ 05.09.2026 — DÉCISION DE WILFRID n°26c-date (ENTSCHEIDUNGEN-26
+    // RESSERRÉ 05.09.2026 — DÉCISION DE PROPRIETAIRE n°26c-date (ENTSCHEIDUNGEN-26
     // §C) : le scénario S45 attend MOT POUR MOT « abgelaufen seit 30.06.2026 ».
     // Ce banc se contentait de la date en ISO, la forme que l'app rendait alors ;
     // il exige maintenant la valeur que le scénario nomme — et l'interdit de

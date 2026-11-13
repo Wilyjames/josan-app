@@ -28,7 +28,7 @@ describe("droleListe — multi-profils par e-mail", () => {
     expect(droleListe({ drole: "statistiker", droles: [] })).toEqual(["statistiker"]);
   });
 
-  // 02.09.2026 — décision de Wilfrid, les 245 : le repli d'un compte sans
+  // 02.09.2026 — décision de Proprietaire, les 245 : le repli d'un compte sans
   // rôle connu n'est plus ["master"]. Ce que cela remplace : l'assertion
   // « repli sûr ["master"] » qui vivait ici depuis l'origine — le « sûr »
   // désignait le profil LE PLUS PUISSANT de la maison. Le repli est

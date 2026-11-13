@@ -302,7 +302,7 @@ describe("R24 · A8 — la coquille et les six langues", () => {
   const SPRACHEN = ["de", "fr", "en", "tr", "pl", "ro"];
 
   it("A8⓾ le manifeste ne parle plus une seule des six langues au nom des cinq autres (Q42, tranchee)", () => {
-    // Decision Q42 de Wilfrid (index.html l.8-17, VERBATIM en source) : nom de
+    // Decision Q42 de Proprietaire (index.html l.8-17, VERBATIM en source) : nom de
     // marque unique et intraduisible, `lang: "mul"`. Ce banc tient la decision.
     expect(MANIFEST.lang, "plusieurs langues, pas « de »").toBe("mul");
     expect(MANIFEST.name).toBe("Josan Cockpit");

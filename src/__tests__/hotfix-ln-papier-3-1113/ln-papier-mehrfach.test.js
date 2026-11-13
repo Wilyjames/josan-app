@@ -4,14 +4,15 @@
 //  docs/schalter/ln-vorbereitet-nur-auf-wunsch.md, section « Phase 3 ».
 //   ① 2 dépôts, 2 périodes, sur 1 Baustelle de 3 semaines : rien n'est
 //     remplacé, chaque fichier reste, chaque jour des périodes est couvert ;
-//   ② la clôture du mois ne compte plus les jours couverts (écart connu levé),
-//     les jours hors des périodes restent « LN fehlen » ; AUS : mot pour mot ;
+//   ② la clôture du mois ne compte plus les jours couverts (écart connu levé
+//     par le train 37, `wochen` = la règle de l'écran 07), les jours hors des
+//     périodes restent « LN fehlen » ; AUS : mot pour mot ;
 //   ③ même fichier deux fois = une seule fiche (empreinte SHA-256) ;
 //   ④ droits profil par profil : lnb, master, chefin ; AUS : personne ;
 //   ⑤ AUS : la porte d'hier demande toujours « ersetzen » (rien ne change).
 //   ⑥ écran 07 : le hook du LN-Management dépose sur toutes les semaines de la période.
-//  Rouge sans le patch : lib/lnPapierMehrfach.js, `lnTagAkzeptiertGedeckt`,
-//  `lnDeckung` et `lnPapierMehrfachHochladen` n'existent pas.
+//  Rouge sans le patch : lib/lnPapierMehrfach.js, `lnTagAkzeptiertGedeckt`
+//  et `lnPapierMehrfachHochladen` n'existent pas.
 //  Données : un monde fictif (« Baustelle Testdorf »). Aucun nom réel.
 // ============================================================
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
@@ -125,19 +126,19 @@ describe("① 2 dépôts, 2 périodes, 1 Baustelle de 3 semaines", () => {
 });
 
 describe("② la clôture du mois ne compte plus les jours couverts", () => {
-  it("AN (lnDeckung) : 0 « LN fehlen » après les 2 dépôts ; les jours hors période restent comptés", async () => {
+  it("AN (wochen, règle de l'écran 07) : 0 « LN fehlen » après les 2 dépôts ; les jours hors période restent comptés", async () => {
     const w = welt();
     const e = einsaetze(w);
-    expect(lnPunkt(abschlussPruefung({ einsaetze: e, lnState: {}, monat: "2026-11", lnDeckung: true })).offen).toBe(15);
+    expect(lnPunkt(abschlussPruefung({ einsaetze: e, lnState: {}, monat: "2026-11", wochen: w.weeks })).offen).toBe(15);
     await ablegen(w, { von: "2026-11-02", bis: "2026-11-11", file: pdf("ln-a") });
     let ln = (await sGet("state:ln", {})) || {};
-    expect(lnPunkt(abschlussPruefung({ einsaetze: e, lnState: ln, monat: "2026-11", lnDeckung: true })).offen, "jeu. sem. 2 → ven. sem. 3").toBe(7);
+    expect(lnPunkt(abschlussPruefung({ einsaetze: e, lnState: ln, monat: "2026-11", wochen: w.weeks })).offen, "jeu. sem. 2 → ven. sem. 3").toBe(7);
     await ablegen(w, { von: "2026-11-11", bis: "2026-11-20", file: pdf("ln-b") });
     ln = (await sGet("state:ln", {})) || {};
-    expect(lnPunkt(abschlussPruefung({ einsaetze: e, lnState: ln, monat: "2026-11", lnDeckung: true })).offen).toBe(0);
+    expect(lnPunkt(abschlussPruefung({ einsaetze: e, lnState: ln, monat: "2026-11", wochen: w.weeks })).offen).toBe(0);
   });
 
-  it("AUS (sans lnDeckung) : le compte d'hier, mot pour mot (seuls les jours qui portent un rec)", async () => {
+  it("AUS (sans wochen) : le compte d'hier, mot pour mot (seuls les jours qui portent un rec)", async () => {
     const w = welt();
     await ablegen(w, { von: "2026-11-02", bis: "2026-11-11", file: pdf("ln-a") });
     await ablegen(w, { von: "2026-11-11", bis: "2026-11-20", file: pdf("ln-b") });

@@ -268,7 +268,7 @@ export function diktieren({ sprache = "de", speicher = null, onText, onEnde, w =
 //  ② SUR ANDROID, LA VOIX ARRIVE APRÈS L'ORDRE. `getVoices()` est
 //  asynchrone : au premier appel la liste est vide, et un `speak()` lancé à
 //  cet instant ne rend AUCUN son, sans erreur ni exception. C'est la cause la
-//  plus probable de ce que Wilfrid voit, et elle explique le silence muet.
+//  plus probable de ce que Proprietaire voit, et elle explique le silence muet.
 //  On attend donc `voiceschanged` une fois, avec une borne de 1,2 s pour ne
 //  jamais rester suspendu, puis on parle. Et on choisit explicitement une
 //  voix de la langue demandée : sans elle, le moteur prend sa voix par

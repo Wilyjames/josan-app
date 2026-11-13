@@ -166,4 +166,4 @@ de la famille A sont relues à la main ; et l'angle mort de l'instrument de K1 l
 §11 du compte rendu plutôt qu'effacé.
 
 **La seule chose que K1 demande** : que la classe et le propriétaire soient écrits, pour que
-ces 18 lignes ne restent pas « connues » au delà du train suivant (règle de Wilfrid, §2).
+ces 18 lignes ne restent pas « connues » au delà du train suivant (règle de Proprietaire, §2).

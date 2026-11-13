@@ -1,7 +1,7 @@
 // ============================================================
 //  LE VEILLEUR DE L'UNTERKUNFT — Wortlaut 322, troisième temps.
 //
-//  WILFRID : « le prüfung se fait automatiquement et selectionne les
+//  PROPRIETAIRE : « le prüfung se fait automatiquement et selectionne les
 //  canditats.. ensuite un examen se fait humainement..en hintergrund ».
 //
 //  C'est ce composant qui fait tourner la Prüfung sans que personne ouvre un
@@ -261,7 +261,7 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
   // ============================================================
   //  23.10.2026 · TRAIN 5 · A15 ② — « UNTERKUNFT FREIGEGEBEN » CHEZ LE MA.
   //
-  //  Wilfrid, 22.10 a 21 h 00 : « la personne concerner voit sur ces info q
+  //  Proprietaire, 22.10 a 21 h 00 : « la personne concerner voit sur ces info q
   //  un unterkunft a ete freigegeben ». L'avis etait calcule puis jete
   //  (relecture lot B, 9566e33a9 : 0 veilleur l'emettait). Il part d'ici, au
   //  SEUL salarie concerne (`ma:<id>`), et s'en va quand la decision est

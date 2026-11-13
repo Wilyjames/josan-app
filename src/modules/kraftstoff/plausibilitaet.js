@@ -47,7 +47,7 @@ export function plausibilitaet(anfrage, umfeld = {}, regeln = null) {
   const add = (schwere, grund) => punkte.push({ schwere, grund });
 
   // Q26 : `||` faisait retomber un ZÉRO accordé sur le Vorschlag — un soupçon
-  // naissait alors d'un argent que personne n'a versé. Wilfrid : bug franc.
+  // naissait alors d'un argent que personne n'a versé. Proprietaire : bug franc.
   const betrag = betragDerAnfrage(a);
   const km = +a.kmBerechnet || 0;
 

@@ -11,7 +11,7 @@
 //  Wortlaut 347 : le concept du Tutorial, version 1. Wortlaut 363 : le point
 //  « Tutorial » du menu doit être mieux présenté.
 //
-//  05.11.2026 · PHASE 2, ordre de Wilfrid : « le système de tutorium doit être
+//  05.11.2026 · PHASE 2, ordre de Proprietaire : « le système de tutorium doit être
 //  actualisé... ça ne doit pas être un module séparé mais un tutoriel qui vit
 //  sur chaque écran et qui peut être activable sur chaque écran ».
 //   · LE DRAPEAU EST OUVERT (`integriertAktiv`, seul un « 0 » le ferme) ;
@@ -39,13 +39,19 @@
 import { useEffect, useState } from "react";
 import { tt } from "../../i18n.js";
 import { integriertAktiv, sichtKapitel, seiteId } from "../../lib/tutorial/sichtRegister.js";
+// T46 · 12.11.2026, phase 2 : l'invitation de la première fois, DERRIÈRE son
+// interrupteur, éteint. Éteint, `einladungStand` rend null et rien ne change.
+import { phase2Aktiv, einladungStand, einladungMerken } from "./phase2.js";
+import TutorialEinladung from "./TutorialEinladung.jsx";
 import { fortschrittLesen, profilStand, kapitelStand } from "../../lib/tutorial/lauf.js";
 import { seiteAngeboten, seiteAngebotenMerken } from "../../lib/tutorial/seiten.js";
 import { fortsetzenVormerken } from "../../lib/tutorial/fortsetzen.js";
+import { tutorialSpeicher } from "../../lib/geraete-konto.js";
 // (le paquet qui tourne, laufendesBuendel, se lit dans reprise.js)
 import LinienIcon from "../gemeinsam/LinienIcon.jsx"; import { angebotHolen, angebotNachKlick } from "./reprise.js";
 
-const geraet = () => { try { return window.localStorage; } catch { return null; } };
+let LAGER = { ls: null, sp: null };   // FAUTE-A2-modules-06 : le magasin du COMPTE (geraete-konto), un par localStorage, stable d un rendu à l autre
+const geraet = () => { try { const ls = window.localStorage; if (!ls) return null; if (LAGER.ls !== ls) LAGER = { ls, sp: tutorialSpeicher(ls) }; return LAGER.sp; } catch { return null; } };
 
 // 05.11.2026 · « le tutoriel doit faire attention aux updates de front end en
 // cours ». Une visite coupée par le rechargement d'une nouvelle version (ou
@@ -91,7 +97,14 @@ export default function TutorialAnstoss({ profil, sicht, onOeffnen, speicher }) 
   const reprise = speicher === undefined ? angebotHolen() : null;
   const weiterHier = !!reprise && reprise.profil === profil && reprise.sicht === sicht;
   const titel = weiterHier ? tt("Erklärung fortsetzen") : tt("Diese Seite erklären");
+  // T46 · phase 2 : l'invitation, une seule fois par appareil. Éteinte, `laden`
+  // est null : le fragment ne rend que le bouton d'aide, comme aujourd'hui.
+  const laden = einladungStand(lager, { aktiv: phase2Aktiv(lager), profil, kapitel });
   return (
+  <>
+    <TutorialEinladung stand={laden} name={profil}
+      onJa={() => { if (onOeffnen) onOeffnen(sicht); }}
+      onWeg={() => { einladungMerken(lager); }} />
     <button type="button" className={"tut-anstoss no-print" + (an && !weiterHier ? " tut-anstoss-neu" : "") + (weiterHier ? " tut-anstoss-weiter" : "")}
       data-anker="tutorial.anstoss" data-sicht={sicht} title={titel} aria-label={titel}
       onClick={() => {
@@ -104,5 +117,6 @@ export default function TutorialAnstoss({ profil, sicht, onOeffnen, speicher }) 
       {weiterHier ? <span className="tut-anstoss-stand tut-anstoss-fortsetzen" data-anker="tutorial.anstoss-fortsetzen">{tt("Weiter")}</span>
         : zeigtStand ? <span className="tut-anstoss-stand">{stand.gesehen} / {stand.von}</span> : null}
     </button>
+  </>
   );
 }

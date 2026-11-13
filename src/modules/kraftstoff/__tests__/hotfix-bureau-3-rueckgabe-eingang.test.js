@@ -1,5 +1,5 @@
 // ============================================================
-//  HOTFIX BUREAU ③ (Wilfrid 11.11 13:45Z) — « le Rückgabe, c'est le
+//  HOTFIX BUREAU ③ (Proprietaire 11.11 13:45Z) — « le Rückgabe, c'est le
 //  classement des Tankbelege REÇUS ». Capture : en KW 44, une Ausgabe dit
 //  « Beleg zurück » et Rückgabe (0) dit « kein Beleg zurückgekommen ».
 //  La Rückgabe se range au jour d'ARRIVÉE du Beleg (eingereicht) ou du

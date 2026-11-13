@@ -1,6 +1,6 @@
 ---
 name: decisions-en-attente-24-09
-description: "Les dix décisions du 24.09 (cascade, Sentinelle, fiches BE, marque de divergence) TRANCHÉES par Wilfrid vers 14 h : « décide tout selon ton vorschlag » ; chaque reco est un ORDRE"
+description: "Les dix décisions du 24.09 (cascade, Sentinelle, fiches BE, marque de divergence) TRANCHÉES par Proprietaire vers 14 h : « décide tout selon ton vorschlag » ; chaque reco est un ORDRE"
 metadata:
   node_type: memory
   type: project

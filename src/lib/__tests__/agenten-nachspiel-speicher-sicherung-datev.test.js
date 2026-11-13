@@ -1,7 +1,7 @@
 // ============================================================
 //  03.09.2026 — REJEU DES REFUS « lib » (nicht-app-lib).
 //
-//  Wilfrid : « tout ce qui a ete mis en faux positif doit etre REJOUE et
+//  Proprietaire : « tout ce qui a ete mis en faux positif doit etre REJOUE et
 //  RE-EVALUE ». Les trois cas ci-dessous ont ete ECARTES le 02-03.09 en
 //  LISANT le code, sans qu'aucune porte de l app soit ouverte. Ce banc les
 //  rejoue FONCTIONNELLEMENT, sur le magasin en memoire de la maison

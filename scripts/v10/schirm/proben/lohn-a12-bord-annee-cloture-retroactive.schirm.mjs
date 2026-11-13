@@ -33,7 +33,7 @@
 //    Einsaetze, lib/lohn.js periodeListe ». DEUX erreurs. La fonction
 //    s'appelle `monateVerfuegbar` et vit dans src/modules/lohn/logic.js
 //    (l.110), pas dans un `periodeListe` de lib/lohn.js — ce nom n'existe
-//    nulle part dans src/. Et depuis K-1417 (decision de Wilfrid, 02.09,
+//    nulle part dans src/. Et depuis K-1417 (decision de Proprietaire, 02.09,
 //    LohnBereich.jsx l.161-166) le MOIS COURANT entre TOUJOURS dans la
 //    barre, meme vide : `monate = monateMitDaten.includes(monatJetzt)
 //    ? monateMitDaten : [...monateMitDaten, monatJetzt].sort()`. La sonde
@@ -296,7 +296,7 @@ export const probe = {
     }
 
     // ---------- 1d. Q30 : LA TRACE DE CLOTURE NOMME LE PROFIL REEL ----------
-    // 03.09.2026 — decision de Wilfrid. Le badge du panneau MONATSABSCHLUSS
+    // 03.09.2026 — decision de Proprietaire. Le badge du panneau MONATSABSCHLUSS
     // ecrivait deux noms en dur ; il ecrit maintenant le libelle du profil qui
     // a AGI. On MESURE ce que chaque mois clos rencontre porte, sans rougir :
     // les photos d'avant ce matin gardent leur ancien nom, et c'est juste.
@@ -343,7 +343,7 @@ export const probe = {
       + ` (mois vides, qui l'écrivent au lieu d'une table : ${JSON.stringify(visites.filter((v) => v.vide).map((v) => v.monatLabel))})`);
 
     // ---------- 1c. K-1417 : le mois COURANT est TOUJOURS dans la barre ----------
-    // Décision de Wilfrid du 02.09 après « ca spingen d aout a decembre ».
+    // Décision de Proprietaire du 02.09 après « ca spingen d aout a decembre ».
     // Le mois courant se lit à l'HORLOGE — aucune date en dur ici.
     const candidatsMois = await libellesDuMoisCourant(page);
     const tousLesMois = [...enHaut, ...visites.map((v) => v.monatLabel)].filter(Boolean);

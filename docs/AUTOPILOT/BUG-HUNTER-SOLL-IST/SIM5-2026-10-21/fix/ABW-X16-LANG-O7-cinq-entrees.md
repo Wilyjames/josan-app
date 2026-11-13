@@ -75,7 +75,7 @@ liste existe — le nom de la maison était passé par `tt()`, ce qui le donnait
 traduire en cinq langues et rendait cinq bancs rouges pour une marque.
 
 **Un nom propre ne se traduit pas.** Le traduire serait le défaut. Rien à
-corriger, et rien à décider par Wilfrid : la règle est déjà écrite et gardée par
+corriger, et rien à décider par Proprietaire : la règle est déjà écrite et gardée par
 un banc — ce n'est donc pas un `SOLL_TO_DECIDE`, c'est un constat clos.
 
 ---

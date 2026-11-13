@@ -29,7 +29,7 @@ const minuten = (hhmm) => {
 //  — or c'est CE chiffre-là qui déclenche `Ist akzeptiert`, part au Lohn et
 //  justifie le Nachtzuschlag. Le calcul se fait sur les plages BRUTES.
 //
-//  21.10.2026 · SOLL-X18-DST — DÉCISION DE WILFRID : « la nuit du 25.10
+//  21.10.2026 · SOLL-X18-DST — DÉCISION DE PROPRIETAIRE : « la nuit du 25.10
 //  compte le temps réellement écoulé, pour le repos et la paie ». Le tour
 //  d'horloge de 1440 minutes ne portait AUCUNE Date, donc le changement
 //  d'heure ne pouvait pas y entrer : 22:00 → 06:00 valait 480 minutes la

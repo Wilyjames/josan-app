@@ -1,7 +1,7 @@
 # Interrupteur `vertrag_komma` — la virgule allemande lue dans les volumes du contrat (audit lib K7)
 
 **Position par défaut : AUS.** C'est une règle de PAIE (Soll mensuel, droit à congés, solde AZK) : la bascule revient à A
-(délégation de Wilfrid du 11.11), après preuve.
+(délégation de Proprietaire du 11.11), après preuve.
 
 ## Ce qu'il change (src/lib/vertrag.js)
 - AUS (aujourd'hui) : `urlaubsAnspruchStandard`, `vertragMitVolumen` et `azkMonat` lisent un TEXTE à virgule

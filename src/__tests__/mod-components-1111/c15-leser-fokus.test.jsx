@@ -1,6 +1,6 @@
 // ============================================================
 //  MOD-COMPONENTS 15 (11.11.2026) — DER LESER NIMMT DEN FOKUS UND GIBT IHN ZURÜCK.
-//  TRANCHÉ selon la recommandation (délégation de Wilfrid du 10.11).
+//  TRANCHÉ selon la recommandation (délégation de Proprietaire du 10.11).
 //  Der Leser nennt sich `role="dialog" aria-modal="true"`, der Fokus blieb aber
 //  auf dem Knopf HINTER dem Schleier : Tab lief im verdeckten Schirm weiter.
 //  Vorsichtig : Fokus auf den Schleier beim Öffnen, zurück beim Schließen ;

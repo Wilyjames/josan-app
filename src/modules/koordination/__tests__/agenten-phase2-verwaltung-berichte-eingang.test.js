@@ -1,5 +1,5 @@
 // ============================================================
-//  05.09.2026 (09 h 05) · ORDRE DE WILFRID, MOT POUR MOT :
+//  05.09.2026 (09 h 05) · ORDRE DE PROPRIETAIRE, MOT POUR MOT :
 //
 //  « tout Bericht porte une pièce jointe (dateiId + nom + type, téléversée par
 //    la porte de fichiers, origine “Bericht”, archivée jamais détruite) ;
@@ -46,7 +46,7 @@ beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
   _resetDemo();
-  setVerlaufAkteur({ name: "Wilfrid Nya", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 
 const ANLAGE = { dateiId: "f-lage-36", dateiName: "Lage-KW36.pdf",
@@ -80,7 +80,7 @@ describe("① Le droit de lire les Berichte vit dans la matrice, pas à côté d
     // Q9 : master, chefin et teamleiter ne peuvent pas se le retirer entre eux.
     // Et il entre comme un porteur ORDINAIRE : les trois inamovibles restent
     // les trois memes, et la Geschaeftsfuehrung peut lui retirer ce droit.
-    // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter »). `unentziehbar` ne filtre plus `DARF_RECHTE_AENDERN` mais `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1.
+    // 24.10.2026, ORDRE DE PROPRIETAIRE (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter »). `unentziehbar` ne filtre plus `DARF_RECHTE_AENDERN` mais `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1.
     expect([...unentziehbar("berichte_lesen")].sort())
       .toEqual(["chefin", "master"]);
   });
@@ -306,7 +306,7 @@ describe("⑤ La pièce jointe d'un Bericht", () => {
       { id: b.id, anlageId: "f-lage-36", akteur: "anna@josan.de" });
     expect(aktiveAnlagen(ohne), "la pièce est encore portée par le rapport").toHaveLength(0);
     const bleibt = berichtAnlagen(ohne);
-    expect(bleibt, "la pièce a été DÉTRUITE — Wilfrid : « jamais détruite »").toHaveLength(1);
+    expect(bleibt, "la pièce a été DÉTRUITE — Proprietaire : « jamais détruite »").toHaveLength(1);
     expect(bleibt[0].archiviert).toBe(true);
     expect(bleibt[0].dateiId, "le fichier a perdu son adresse").toBe("f-lage-36");
     expect((await verlaufListe()).some((e) => e.aktion === "bericht_anlage_archiviert")).toBe(true);
@@ -335,7 +335,7 @@ describe("⑤ La pièce jointe d'un Bericht", () => {
     expect(d.name).toBe("Lage-KW36.pdf");
 
     // Retirée du rapport, la pièce reste au centre — c'est le sens du mot de
-    // Wilfrid : elle n'est plus au Bericht, elle n'est pas détruite.
+    // Proprietaire : elle n'est plus au Bericht, elle n'est pas détruite.
     await koordinationRepository.berichtAnlageEntfernen(
       { id: b.id, anlageId: "f-lage-36", akteur: "anna@josan.de" });
     expect(sammleDokumente({ berichte: await alle() }).some((x) => x.dateiId === "f-lage-36")).toBe(true);

@@ -164,7 +164,7 @@ const MAPPING_FWD = Object.freeze({
   "225": K("Keine Weichen-Variante auf dem FWD-Vordruck"),
   "250": S("M"),
   "275": K("FWD kennt nur „W = AWS-Monteur“ — das ist kein Lokführer"),
-  "300": S("O"),   // 14.10.2026, Wilfrid : « SAS = Schaltantragsteller » — « O » ist auf dem FWD genau das
+  "300": S("O"),   // 14.10.2026, Proprietaire : « SAS = Schaltantragsteller » — « O » ist auf dem FWD genau das
   "325": S("K"),
   "350": U("L", "FWD sagt „Hilfsposten“, ohne Bahnübergang — nicht belegt"),
   "375": U("G", "FWD sagt „Helfer im Bahnbetrieb“; InfraGO setzt dafür „F“ — zwei Kandidaten"),
@@ -208,7 +208,7 @@ const VERBOT_300_FWD = Object.freeze({
   grund: "„O“ bedeutet auf dem FWD-Vordruck „Schaltantragsteller“. Für 300 SAS wäre das eine falsche Berufsangabe gegenüber dem Auftraggeber.",
 });
 
-// 14.10.2026, Wilfrid : « SAS = Schaltantragsteller ». L'interdit du « O » sur
+// 14.10.2026, Proprietaire : « SAS = Schaltantragsteller ». L'interdit du « O » sur
 // FWD et FSG reposait sur le contraire ; il tombe. La porte (`ROLLEN_VERBOTEN`)
 // reste, vide, pour le jour où un autre contresens devra être tenu.
 void VERBOT_300_FWD;
@@ -368,7 +368,7 @@ export function kundeFuer(sd, name) {
  *   · `refus` — nommé, jamais un `false` nu.
  */
 /**
- *  Wortlaut 257 (30.09.2026, Wilfrid) : « pour le type des leistungsnachweis .. quand
+ *  Wortlaut 257 (30.09.2026, Proprietaire) : « pour le type des leistungsnachweis .. quand
  *  c est infrago c est infrago leistungsnachweis , quand c est fwd c est fwd
  *  leistungsnachweis....quand c est fsg c est fasg leistungsnachweis.. pour le reste
  *  on doit pouvoir choisir entre 3 pour l instant ».

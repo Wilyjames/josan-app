@@ -24,7 +24,7 @@ export async function banc({ dist = arg("dist", path.join(process.env.BANK_TMP |
   const DIST = path.resolve(dist);
   if (flag("neu-bauen") || !fs.existsSync(path.join(DIST, "index.html"))) {
     console.error("vite build → " + DIST);
-    execSync(`npx vite build --outDir ${JSON.stringify(DIST)} --emptyOutDir`, { stdio: ["ignore", "ignore", "inherit"],
+    execSync(`${JSON.stringify(process.execPath)} node_modules/vite/bin/vite.js build --outDir ${JSON.stringify(DIST)} --emptyOutDir`, { stdio: ["ignore", "ignore", "inherit"],
       env: { ...process.env, VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank", VITE_MA_SCHLANK: "aus" } });
   }
   const GZ = new Map(); const statisch = [];
@@ -44,7 +44,7 @@ export async function banc({ dist = arg("dist", path.join(process.env.BANK_TMP |
   const { db } = await weltBauen({ ma, log: (s) => console.error("[welt] " + s) });
   if (vorDemStart) await vorDemStart(db);
   const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
-  const CHROME = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && fs.existsSync(p));
+  const CHROME = ["/opt/pw-browsers/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell", process.env.CHROME_PATH].find((p) => p && fs.existsSync(p));   // 13.11 (s-rouges37) : le headless-shell d'abord, jamais le chrome complet (32 sondes Google sous le piège)
   const browser = await chromium.launch({ executablePath: CHROME && fs.statSync(CHROME).isFile() ? CHROME : undefined, args: ["--no-sandbox", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
 
   /** Ouvre une session connectée pour `drole` (master, chefin …). Rend la page et les compteurs. */

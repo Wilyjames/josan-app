@@ -69,11 +69,11 @@ beforeEach(() => { for (const k of Object.keys(S.MEM)) delete S.MEM[k]; });
 
 describe("LAUF 4 · GS-0 · D1 ② le droit se demande à la porte, et l'adaptateur ne le passe pas", () => {
   it("① LE CHEMIN DU BANC : sans `rolle`, la porte refuse — même avec la personne du master", async () => {
-    expect(await motif({ schnappschuss: false, wer: "Wilfrid Nya" })).toBe(REFUS_DROIT);
+    expect(await motif({ schnappschuss: false, wer: "Proprietaire" })).toBe(REFUS_DROIT);
   });
 
   it("② AVEC `rolle: \"master\"`, la garde du droit se taît : c'est la garde SUIVANTE qui parle", async () => {
-    const m = await motif({ schnappschuss: false, wer: "Wilfrid Nya", rolle: "master" });
+    const m = await motif({ schnappschuss: false, wer: "Proprietaire", rolle: "master" });
     expect(m).not.toBe(REFUS_DROIT);                 // le droit ne refuse plus
     expect(m).toBeTruthy();                          // la photo vide, elle, est refusée
     expect(m).not.toMatch(/Administrator/);
@@ -81,7 +81,7 @@ describe("LAUF 4 · GS-0 · D1 ② le droit se demande à la porte, et l'adaptat
 
   it("③ la garde n'est pas décorative : un autre profil est refusé, et c'est tout le sens du 17.10", async () => {
     expect(await motif({ schnappschuss: false, wer: "Sabine Krug", rolle: "lohn" })).toBe(REFUS_DROIT);
-    expect(await motif({ schnappschuss: false, wer: "Wilfrid Nya", rolle: null })).toBe(REFUS_DROIT);
+    expect(await motif({ schnappschuss: false, wer: "Proprietaire", rolle: null })).toBe(REFUS_DROIT);
     // et la maison distingue la personne du droit, à sa ligne
     expect(readFileSync(BACKUP, "utf8"))
       .toMatch(/L'acteur \(`wer`\) reste la PERSONNE pour la\s*\n\/\/\s*trace \(n°159\) ; `rolle` est le DROIT/);

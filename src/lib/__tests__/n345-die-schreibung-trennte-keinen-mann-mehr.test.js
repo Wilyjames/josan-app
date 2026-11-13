@@ -1,7 +1,7 @@
 // ============================================================
 //  DÉFAUT n°345 — LA CASSE NE DISTINGUE PLUS DEUX HOMMES.
 //
-//  Wortlaut 169 (décision de Wilfrid, 26.08, verbatim « q15)a ») :
+//  Wortlaut 169 (décision de Proprietaire, 26.08, verbatim « q15)a ») :
 //  « Hans Müller » et « hans müller » sont le MÊME homme, partout.
 //
 //  Sonde de production du 29.08, AVANT toute ligne de code : ZÉRO paire

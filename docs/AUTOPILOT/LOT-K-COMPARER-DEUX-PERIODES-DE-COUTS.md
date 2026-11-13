@@ -68,5 +68,5 @@ pas.
 Faut-il comparer au taux **€/Einsatztag** ou **€/Einsatz** par défaut ? Les deux
 sortent de la porte, et le choix change le verdict quand la taille des Einsätze
 diffère entre les deux périodes. C'est une décision de conception : elle revient
-à Wilfrid, et le module la portera comme un paramètre dont la réponse nomme la
+à Proprietaire, et le module la portera comme un paramètre dont la réponse nomme la
 valeur retenue, jamais comme une valeur par défaut muette.

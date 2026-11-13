@@ -1,5 +1,5 @@
 // ============================================================
-//  11.08 (Wilfrid) — « est-ce que ça sera scannable ? si on scanne, ça
+//  11.08 (Proprietaire) — « est-ce que ça sera scannable ? si on scanne, ça
 //  marche ? »
 //
 //  La question mérite mieux qu'un raisonnement. Ce banc DÉCODE réellement le

@@ -1,5 +1,5 @@
 // ============================================================
-//  LAUF 4 · rappels-push · P3/P4 (06.11.2026, Wilfrid : « ok fait p3 et p4 »)
+//  LAUF 4 · rappels-push · P3/P4 (06.11.2026, Proprietaire : « ok fait p3 et p4 »)
 //  WER HAT PUSH — die Lesart des Clients.
 //   · pushAbdeckungLesen() : RPC push_abdeckung (20261106150350). Rendet
 //     { eigen: { geraete, handy }, alle: null | { konten, mit_abo, handy,

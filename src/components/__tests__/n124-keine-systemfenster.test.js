@@ -78,7 +78,7 @@ describe("n°124 · aucune fenêtre système dans l'app", () => {
   it("④ la suppression d'un trajet aussi", () => {
     const src = readFileSync(`${RACINE}modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx`, "utf8");
     expect(src).toMatch(/titel: tt\("Fahrt wirklich löschen\?"\)/);
-    // 04.09.2026 (ronde des audits, regle 1 de Wilfrid) : la Fahrt supprimee va au PAPIERKORB (repository.js
+    // 04.09.2026 (ronde des audits, regle 1 de Proprietaire) : la Fahrt supprimee va au PAPIERKORB (repository.js
     // papierkorb / wiederherstellen) — une corbeille demande « Bist du sicher ? » en danger, sans le mot a taper
     // reserve au definitif (la corbeille etait gardee plus severement que le definitif : c est l inverse qui est juste).
     expect(src).toMatch(/gefahr: true/);

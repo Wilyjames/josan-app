@@ -44,7 +44,7 @@ import { abschlussRepository } from "../../abschluss/repository.js";
 // par la commande qui porte ses sept etapes.
 import { rechteDienst } from "../../../lib/dienste.js";
 import { durchfuehrungAbschliessen } from "../../../lib/befehle.metier.js";
-import PraesenzKontrolle from "./PraesenzKontrolle.jsx"; import AblehnungKorrigieren from "../../bestaetigung/components/AblehnungKorrigieren.jsx"; import { useBestaetigung } from "../../bestaetigung/hooks.js";   // HOTFIX 10.11.2026 (Wilfrid) : une Schicht refusée puis travaillée — la ligne où on clique « Durchgeführt » porte aussi le geste qui corrige le refus (même ligne : les numéros de ce fichier sont cités par LAUF-4)
+import PraesenzKontrolle from "./PraesenzKontrolle.jsx"; import AblehnungKorrigieren from "../../bestaetigung/components/AblehnungKorrigieren.jsx"; import { useBestaetigung } from "../../bestaetigung/hooks.js";   // HOTFIX 10.11.2026 (Proprietaire) : une Schicht refusée puis travaillée — la ligne où on clique « Durchgeführt » porte aussi le geste qui corrige le refus (même ligne : les numéros de ce fichier sont cités par LAUF-4)
 import KpiKachel from "../../../components/KpiKachel.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { DURCH_KEY } from "../logic.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 // r3638 · K1-BAU-MATUX : die gemeinsame Kachel — `onOpen` macht sie klickbar (Tastatur, Fokus, Zeiger).
@@ -213,7 +213,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   // jour — un seul fait, réclamé deux fois sous deux noms. Le groupement vit
   // désormais dans `abschluss.js`, où chaque question lit SA donnée : les
   // constats de ligne pour l'un, le statut du jour pour l'autre.
-  // 02.09.2026 — décision de Wilfrid, les 245 : la TROISIÈME question, « les
+  // 02.09.2026 — décision de Proprietaire, les 245 : la TROISIÈME question, « les
   // Ist-Zeiten ont-elles été saisies ? », reçoit enfin SA donnée. `df.liste`
   // ne porte que les heures du PLAN (`{ ...e }`) ; le dossier réel est celui
   // que l'écran tient déjà en main — `ist`, clé `Einsatz.id`, la table même
@@ -252,7 +252,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   const ausfallSpeichern = async (z) => {
     if (!grundId) return toast && toast(tt("Bitte einen Grund wählen"), "warn");
     // ============================================================
-    //  RÈGLE DE WILFRID, 04.09.2026 · audit A1-7.
+    //  RÈGLE DE PROPRIETAIRE, 04.09.2026 · audit A1-7.
     //  « Nicht durchgeführt » RETIRE la paie de cette Schicht — l'étiquette
     //  du champ le dit elle-même. C'était l'un des rares actes d'argent de
     //  l'app à partir sur un seul clic, sans question.
@@ -273,7 +273,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   };
 
   // ============================================================
-  //  RÈGLE DE WILFRID, 04.09.2026 · audit A1-8.
+  //  RÈGLE DE PROPRIETAIRE, 04.09.2026 · audit A1-8.
   //  « Feststellung zurücknehmen » DÉFAIT un constat déjà tranché, donc une
   //  décision de paie déjà prise — dans les deux sens : une Schicht payée
   //  redevient ouverte, une Schicht non payée aussi. Le motif est
@@ -535,7 +535,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
                     {tt(DAYS_S[z.tag])} {z.datum ? dateLabel(z.datum) : ""} · {z.uhrzeit || "—"} · 🛠 {z.baustelle}
                   </span>
                   <span className={"kf-chip " + m.chip}>{m.ic} {tt(m.label)}</span>
-                </div>{z.unbestaetigt && <div className="kf-item-z" data-testid="df-unbestaetigt"><span className="fns">⚠ {tt("Schicht nicht bestätigt – Lohn erst nach Bestätigung")}</span></div>}{/* W3 · 27.10 (coordinateur) : le Konstat reste permis, mais la paie suit la MÊME règle que l'Abrechnung (porte de confirmation, woche.js:877) — le board le dit */}{/* HOTFIX 10.11.2026 (Wilfrid) : « quand on clique qu il a durchgeführt la Schicht ses heures ne sont pas comptées » — un REFUS ne se lève pas par le constat ; il se corrige ici, avec motif, et la paie suit. */}{(() => { const bst = best.statusMap.get(z.id); return bst && bst.st === "abgelehnt" ? <AblehnungKorrigieren week={week} einsatz={z} status={bst} drole={drole} toast={toast} schreibRechte={schreibRechte || (sd && sd.schreibrechte) || null} onKorrigiert={() => best.refresh()} /> : null; })()}
+                </div>{z.unbestaetigt && <div className="kf-item-z" data-testid="df-unbestaetigt"><span className="fns">⚠ {tt("Schicht nicht bestätigt – Lohn erst nach Bestätigung")}</span></div>}{/* W3 · 27.10 (coordinateur) : le Konstat reste permis, mais la paie suit la MÊME règle que l'Abrechnung (porte de confirmation, woche.js:877) — le board le dit */}{/* HOTFIX 10.11.2026 (Proprietaire) : « quand on clique qu il a durchgeführt la Schicht ses heures ne sont pas comptées » — un REFUS ne se lève pas par le constat ; il se corrige ici, avec motif, et la paie suit. */}{(() => { const bst = best.statusMap.get(z.id); return bst && bst.st === "abgelehnt" ? <AblehnungKorrigieren week={week} einsatz={z} status={bst} drole={drole} toast={toast} schreibRechte={schreibRechte || (sd && sd.schreibrechte) || null} onKorrigiert={() => best.refresh()} /> : null; })()}
 
                 {z.status === "nicht_durchgefuehrt" &&
                   <div className="kf-item-z">

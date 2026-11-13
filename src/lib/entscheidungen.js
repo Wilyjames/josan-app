@@ -192,7 +192,7 @@ export const BERICHT_ZIEL_JE_PROFIL = Object.freeze({
   // donner une vue de repli reviendrait à fabriquer une ancre, et un geste
   // qui ne mène nulle part est pire qu un geste absent. Le fait reste donc
   // hors de sa portée, nommé comme tel par le banc de son Écran, et l ouverture
-  // d un écran de lecture pour lui est une décision de Wilfrid.
+  // d un écran de lecture pour lui est une décision de Proprietaire.
 });
 
 /** 01.10.2026 · S2 — LA VORSCHAU D'UNE ÉCHÉANCE SE LIT À DEUX ENDROITS.
@@ -213,7 +213,7 @@ export const VORSCHAU_ZIEL_JE_PROFIL = Object.freeze({
   qm: "plan",
 });
 
-/** 01.10.2026 · QM3 (fenêtre 5, ordre de Wilfrid « corrige tt ») — LES SIX
+/** 01.10.2026 · QM3 (fenêtre 5, ordre de Proprietaire « corrige tt ») — LES SIX
  *  FAITS DU QUALITÄTSMANAGER QUI N ARRIVAIENT NULLE PART.
  *
  *  MESURE. Le §8 du concept donne au Qualitätsmanager six espaces. Deux
@@ -792,7 +792,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
   //  déjà l'absurdité à éviter — « le profil le plus chargé de faits serait le
   //  seul sans un seul fait à lui, son filtre Meine rendant zéro pour
   //  toujours » — et c'est exactement ce que la mesure a trouvé le jour où
-  //  Wilfrid a demandé si tout avait été appliqué : zéro règle portait son nom.
+  //  Proprietaire a demandé si tout avait été appliqué : zéro règle portait son nom.
   //  CES DEUX FAITS SONT SA MATIÈRE, mot pour mot : l'Aufgabe 5 du concept est
   //  « Maßnahmenverfolgung und Wirksamkeitsprüfung ». Vérifier qu'une
   //  correction a AGI est son travail, pas celui de qui l'a déclarée.
@@ -1398,7 +1398,7 @@ export function zaehlerFuerMenue(profil, welt, { abStichtag = false } = {}) {
   const stumm = new Map();
   for (const e of liste) {
     if (e.nichtGemessen) { stumm.set(e.ziel, (stumm.get(e.ziel) || 0) + 1); continue; } if (abStichtag && vorStichtag(e.tag || e.frist)) continue;   // 04.11. (Inhaber, « commencer à zéro ») : ein Fall von vor dem 01.11. zählt in der Pastille nicht mehr — er bleibt im Modul sichtbar
-    // 01.10.2026 · Wortlaut 294 · Wilfrid : « les notifications sur les menus ne fonctionnent
+    // 01.10.2026 · Wortlaut 294 · Proprietaire : « les notifications sur les menus ne fonctionnent
     // plus ». LA PASTILLE COMPTE DES CAS, PAS DES LIGNES. Une source qui ne
     // rend qu'un compte (`bestaetigungOffen: 7`) fait UNE entrée qui porte
     // `anzahl: 7` ; compter les entrées écrivait « 1 » sur un menu qui avait

@@ -1,5 +1,5 @@
 // ============================================================
-//  06.09.2026 (nuit) — S74 · CONFIRMATION KONF2 (voie5). Ordre de Wilfrid
+//  06.09.2026 (nuit) — S74 · CONFIRMATION KONF2 (voie5). Ordre de Proprietaire
 //  (05.09, 19h50) : « je ne veux pas que tu rejoues les tests — je veux
 //  JUSTE que tu confirmes les corrections a l'ecran ». On ne rejoue donc
 //  PAS S74, on ne lit PAS son tableau d'impact entier : on construit, pour
@@ -88,7 +88,7 @@ const lireCloches = `() => {
 export const probe = {
   nom: "s74-konf2-voie5-confirmation",
   braucht: "sitzung",
-  origine: "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/74.fix.json — confirmation KONF2, ordre de Wilfrid 19h50 (confirmer les corrections a l'ecran, ne pas rejouer le scenario)",
+  origine: "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/74.fix.json — confirmation KONF2, ordre de Proprietaire 19h50 (confirmer les corrections a l'ecran, ne pas rejouer le scenario)",
   joue: async (page, o) => {
     if (!(await preambule(page, o, "S74-KONF2"))) return;
 

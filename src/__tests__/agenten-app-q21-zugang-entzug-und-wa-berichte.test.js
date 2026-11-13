@@ -1,5 +1,5 @@
 // ============================================================
-//  03.09.2026 — DEUX DECISIONS DE WILFRID POSEES DANS src/legacy/App.jsx :
+//  03.09.2026 — DEUX DECISIONS DE PROPRIETAIRE POSEES DANS src/legacy/App.jsx :
 //
 //  Q21 (LA PORTEE) — un droit ne se perd pas que par « ✎ Rollen ». Il se perd
 //  AUSSI quand on desactive un compte (la personne perd TOUT, y compris le
@@ -56,7 +56,7 @@ function helperMitCarnet() {
 describe("Q21 · desactiver et supprimer un compte previennent la personne", () => {
   it("① la desactivation part a l'adresse personnelle, en `kritisch`", () => {
     const { melde, gesendet } = helperMitCarnet();
-    melde("KTO-7", "Anna Weber", "Wilfrid", "deaktiviert");
+    melde("KTO-7", "Anna Weber", "Proprietaire", "deaktiviert");
     expect(gesendet.length, "une cloche, et une seule").toBe(1);
     const n = gesendet[0];
     // L'adresse vient du module : UN compte, personne d'autre.
@@ -68,12 +68,12 @@ describe("Q21 · desactiver et supprimer un compte previennent la personne", () 
 
   it("② …et le texte dit CE QUI ARRIVE, pas « tes droits ont change »", () => {
     const { melde, gesendet } = helperMitCarnet();
-    melde("KTO-7", "Anna Weber", "Wilfrid", "deaktiviert");
+    melde("KTO-7", "Anna Weber", "Proprietaire", "deaktiviert");
     const t = gesendet[0].text;
     expect(t, "la personne concernee est nommee").toContain("Anna Weber");
     expect(t, "le geste est nomme").toMatch(/deaktiviert/);
     expect(t, "et sa consequence aussi").toMatch(/nicht mehr anmelden/);
-    expect(t, "l'auteur du geste est nomme").toContain("Wilfrid");
+    expect(t, "l'auteur du geste est nomme").toContain("Proprietaire");
     // Le texte generique du module — « deine Rechte wurden geändert » — ne
     // dirait PAS que le compte est coupe : c'est exactement ce qu'on remplace.
     expect(t).not.toContain("deine Rechte wurden geändert");
@@ -81,13 +81,13 @@ describe("Q21 · desactiver et supprimer un compte previennent la personne", () 
 
   it("③ la suppression le dit autrement — elle est definitive", () => {
     const { melde, gesendet } = helperMitCarnet();
-    melde("KTO-9", "Bruno Kraft", "Wilfrid", "geloescht");
+    melde("KTO-9", "Bruno Kraft", "Proprietaire", "geloescht");
     const t = gesendet[0].text;
     expect(t).toMatch(/gelöscht/);
     expect(t).toMatch(/alle Rechte sind entzogen/);
     // …et ce n'est pas le meme texte que la desactivation, qui est reversible.
     const zweite = helperMitCarnet();
-    zweite.melde("KTO-9", "Bruno Kraft", "Wilfrid", "deaktiviert");
+    zweite.melde("KTO-9", "Bruno Kraft", "Proprietaire", "deaktiviert");
     expect(zweite.gesendet[0].text).not.toBe(t);
   });
 
@@ -95,8 +95,8 @@ describe("Q21 · desactiver et supprimer un compte previennent la personne", () 
     // `rechtEntzogenNotif` rend `null` : une cloche adressee a « konto: »
     // n'atteindrait personne et ferait croire l'inverse a l'emetteur.
     const { melde, gesendet } = helperMitCarnet();
-    melde("", "Anna Weber", "Wilfrid", "deaktiviert");
-    melde(null, "Anna Weber", "Wilfrid", "geloescht");
+    melde("", "Anna Weber", "Proprietaire", "deaktiviert");
+    melde(null, "Anna Weber", "Proprietaire", "geloescht");
     expect(gesendet).toEqual([]);
   });
 

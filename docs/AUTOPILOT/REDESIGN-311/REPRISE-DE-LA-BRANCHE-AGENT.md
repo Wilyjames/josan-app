@@ -60,7 +60,7 @@ C'est exactement la faute que j'ai trouvée ce matin : mon instrument attribuait
 | condition | la colonne pousse (`flex-grow ≥ 1`) **et** porte un `min-width:0` écrit | la colonne pousse (`grow > 0`) **et** sa base vaut 0 |
 | compte annoncé | 7 colonnes, 1 largeur fixe | 1 colonne, 0 largeur fixe |
 
-Le défaut mesuré le 01.10, celui de la capture de Wilfrid, portait les DEUX : `.grow{flex:1}` donne une base de 0, et `.drow .grow{min-width:0}` retire le plancher. Ma lecture est qu'il faut les deux pour écraser : avec une base de 0 mais un `min-width` laissé à `auto`, la colonne ne peut pas descendre sous son contenu minimal, donc la phrase ne s'écrit pas à la verticale.
+Le défaut mesuré le 01.10, celui de la capture de Proprietaire, portait les DEUX : `.grow{flex:1}` donne une base de 0, et `.drow .grow{min-width:0}` retire le plancher. Ma lecture est qu'il faut les deux pour écraser : avec une base de 0 mais un `min-width` laissé à `auto`, la colonne ne peut pas descendre sous son contenu minimal, donc la phrase ne s'écrit pas à la verticale.
 
 Si cette lecture est juste, son critère accuse des colonnes protégées et manque celles qui ont une base automatique et un `min-width:0`. Si elle est fausse, c'est le mien qui est trop large.
 

@@ -2,7 +2,7 @@
 //  DEUX SILENCES DE REFUS — X05 MISSING REASON, HORS DE LA PAIE ET DEDANS.
 //
 //  Perimetre : extension ECRITE (CONSIGNES-SIM5.md §0 bis, 8aff7d93a, 23.10 a
-//  04 h 38, decision DELEGUEE et non mot de Wilfrid), pour ces deux ecarts
+//  04 h 38, decision DELEGUEE et non mot de Proprietaire), pour ces deux ecarts
 //  seulement : src/lib/lohnsaetze.js et src/lib/storage.js. Verifiee a la
 //  source, diff lu. Routes par O1. Pour le TRAIN 4.
 //

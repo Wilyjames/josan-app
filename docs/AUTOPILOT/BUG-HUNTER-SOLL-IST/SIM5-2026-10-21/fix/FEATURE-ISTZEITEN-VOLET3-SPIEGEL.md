@@ -19,7 +19,7 @@ aucune bande jaune de confirmation.
    miroir dit ce que la paie retient, jamais une 2e vérité. La déclaration en
    attente reste visible sur le Plan (ligne « 🕒 Ist », inchangée). Ce « OK »
    là est celui de la PAIE sur la déclaration du Mitarbeiter — pas un OK du
-   Mitarbeiter sur une correction : la règle de Wilfrid vise le second.
+   Mitarbeiter sur une correction : la règle de Proprietaire vise le second.
 3. **Carte absente (vague de chargement)** : le plan tient lieu de reflet et
    `gemessen:false` le DIT — jamais un faux « rien n'est corrigé ».
 

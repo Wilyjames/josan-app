@@ -1,7 +1,7 @@
 // ============================================================
 //  M1.ba-02 · VT2609 #26 (11.11.2026) — LA LIGNE DU COCKPIT VISE LA PERSONNE.
 //
-//  Règle (2) de Wilfrid (04.09.2026, audit C-17) : « ligne par Mitarbeiter :
+//  Règle (2) de Proprietaire (04.09.2026, audit C-17) : « ligne par Mitarbeiter :
 //  nom, fonction, heures nettes, note → le profil complet du Mitarbeiter ».
 //  La ligne n'envoyait que le nom de vue (`oeffne("stamm")`) : les Stammdaten
 //  s'ouvraient sur la liste entière, jamais sur CETTE personne. Le but voyage

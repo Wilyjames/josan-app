@@ -138,7 +138,7 @@ avoir comparé 36 597 clés pour prouver qu'aucune traduction ne change.
 
 Une bascule au milieu du lauf aurait mis la moitié des verdicts sur l'ancien
 paquet et l'autre sur le neuf, dans le même registre et sous les mêmes
-identifiants, sans que rien ne dise lequel. Wilfrid a tranché pour la vitesse
+identifiants, sans que rien ne dise lequel. Proprietaire a tranché pour la vitesse
 tout de suite ; le lauf a donc cédé le passage et se rejouera **entier sur un
 seul paquet**, ce qui vaut mieux que deux moitiés.
 
@@ -170,7 +170,7 @@ retenir, pour chaque jour, les familles nées de ce câblage
   C'est voulu : on lui a appris à ne pas tirer au sort, et le refus nomme les
   cartes vues ainsi que les paramètres qui trancheraient.
 - Le geste `2026-10-07|master|0` reste **BLOCKED sans toucher à la page** : il
-  porte le nettoyage par le manifeste, et Wilfrid a demandé que les données de
+  porte le nettoyage par le manifeste, et Proprietaire a demandé que les données de
   test ne soient pas effacées.
 
 ## La césure, et contre quel paquet on mesure

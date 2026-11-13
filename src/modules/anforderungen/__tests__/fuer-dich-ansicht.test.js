@@ -16,7 +16,7 @@ describe("Für dich · Ansicht", () => {
     expect(a.gruppen[0].karten.map((k) => k.id)).toEqual(["b", "d"]);
     expect(a.offen).toBe(4); expect(a.erledigt).toBe(1); expect(a.ueberfaellig).toBe(2);
   });
-  it("nur Anforderungen MIT Frist (faelligkeit gesetzt) — Entscheid Wilfrid", () => {
+  it("nur Anforderungen MIT Frist (faelligkeit gesetzt) — Entscheid Proprietaire", () => {
     const a = fuerDichAnsicht({ offen: [punkt("a", "ln_anfordern", "spaeter"), { ...punkt("b", "ln_anfordern", "spaeter"), faelligkeit: null }] });
     expect(a.offen).toBe(1);
   });

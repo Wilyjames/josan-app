@@ -22,10 +22,10 @@
  "journalTransfer": [
   "28.08.2026, 11:48 ↩ Rückgabe P-TEST40-Kegel 1 T12-C Lager einsatzbereit · Transfer T12-C → P-R11-BAU — TEST 61 — verification Wortlaut 124 · erfasst von p-rolle-master@josan-test.invalid⇄ TRANSFER 🗑",
   "28.08.2026, 11:48 ➡ Ausgabe P-TEST40-Kegel 1 P-R11-BAU Alain Pierre Nguemnang einsatzbereit · Transfer T12-C → P-R11-BAU — TEST 61 — verification Wortlaut 124 · erfasst von p-rolle-master@josan-test.invalid⇄ TRANSFER ⚠ Nicht angekommen↩ Storno 🗑",
-  "21.08.2026, 09:47 ↩ Rückgabe SH2 Scheibe 4 T10-BAU-CONFIRM Lager einsatzbereit · Transfer T10-BAU-CONFIRM → P-TEST13-BAU — P-N314-20260821-004 Dekor Depot-Uebergabe fuer die Re-Messung · erfasst von wilfried_r@yahoo.fr⇄ TRANSFER 🗑",
-  "21.08.2026, 09:47 ➡ Ausgabe SH2 Scheibe 4 P-TEST13-BAU P-TEST13-ABR einsatzbereit · Transfer T10-BAU-CONFIRM → P-TEST13-BAU — P-N314-20260821-004 Dekor Depot-Uebergabe fuer die Re-Messung · erfasst von wilfried_r@yahoo.fr⇄ TRANSFERFEHLGESCHLAGEN ↩ Storno 🗑",
-  "21.08.2026, 09:20 ↩ Rückgabe SH2 Scheibe 4 T10-BAU-CONFIRM Lager einsatzbereit · Transfer T10-BAU-CONFIRM → P-TEST13-BAU — P-N314-20260821-001 Kampagne: Dekor fuer den Differenzialbeweis der Ankuendigung · erfasst von wilfried_r@yahoo.fr⇄ TRANSFER 🗑",
-  "21.08.2026, 09:20 ➡ Ausgabe SH2 Scheibe 4 P-TEST13-BAU P-TEST13-ABR einsatzbereit · Transfer T10-BAU-CONFIRM → P-TEST13-BAU — P-N314-20260821-001 Kampagne: Dekor fuer den Differenzialbeweis der Ankuendigung · erfasst von wilfried_r@yahoo.fr⇄ TRANSFERFEHLGESCHLAGEN ↩ Storno 🗑"
+  "21.08.2026, 09:47 ↩ Rückgabe SH2 Scheibe 4 T10-BAU-CONFIRM Lager einsatzbereit · Transfer T10-BAU-CONFIRM → P-TEST13-BAU — P-N314-20260821-004 Dekor Depot-Uebergabe fuer die Re-Messung · erfasst von ma-4@example.invalid⇄ TRANSFER 🗑",
+  "21.08.2026, 09:47 ➡ Ausgabe SH2 Scheibe 4 P-TEST13-BAU P-TEST13-ABR einsatzbereit · Transfer T10-BAU-CONFIRM → P-TEST13-BAU — P-N314-20260821-004 Dekor Depot-Uebergabe fuer die Re-Messung · erfasst von ma-4@example.invalid⇄ TRANSFERFEHLGESCHLAGEN ↩ Storno 🗑",
+  "21.08.2026, 09:20 ↩ Rückgabe SH2 Scheibe 4 T10-BAU-CONFIRM Lager einsatzbereit · Transfer T10-BAU-CONFIRM → P-TEST13-BAU — P-N314-20260821-001 Kampagne: Dekor fuer den Differenzialbeweis der Ankuendigung · erfasst von ma-4@example.invalid⇄ TRANSFER 🗑",
+  "21.08.2026, 09:20 ➡ Ausgabe SH2 Scheibe 4 P-TEST13-BAU P-TEST13-ABR einsatzbereit · Transfer T10-BAU-CONFIRM → P-TEST13-BAU — P-N314-20260821-001 Kampagne: Dekor fuer den Differenzialbeweis der Ankuendigung · erfasst von ma-4@example.invalid⇄ TRANSFERFEHLGESCHLAGEN ↩ Storno 🗑"
  ],
  "erreursConsole": []
 }

@@ -10,7 +10,7 @@
 //  /monat énoncent la leur ; /plan, non. Le mot même de la bascule
 //  n'apparaissait nulle part : zéro « Zeitumstellung » dans tout `src/`.
 //
-//  LA RÈGLE, tranchée par Wilfrid le 21.10 au soir et écrite au Soll
+//  LA RÈGLE, tranchée par Proprietaire le 21.10 au soir et écrite au Soll
 //  (CONSIGNES-SIM5 §0 bis) : « Tranche en heures écoulées : la nuit du
 //  25.10 compte le temps réellement écoulé (la nuit fait 9 h de présence
 //  réelle), pour le repos et la paie. » Cet écran l'ÉNONCE ; il ne la

@@ -1,5 +1,5 @@
 // ============================================================
-//  08.11.2026 · LAUF 4 · B.k7-r — DÉCISION D5 B de Wilfrid (02:50Z) : « la
+//  08.11.2026 · LAUF 4 · B.k7-r — DÉCISION D5 B de Proprietaire (02:50Z) : « la
 //  demande d'Urlaub va à la Verwaltung ». Lot donné par A (250600).
 //  CONSTAT (grep) : tout EXISTE déjà, rien n'est à réaligner —
 //   · serveur : team_einreichen_ziel urlaub → verwaltung (20261108202000) ;

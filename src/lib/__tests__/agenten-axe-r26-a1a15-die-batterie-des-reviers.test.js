@@ -45,7 +45,7 @@ async function remplir() {
     psaArtikel: [{ id: "psa1" }], schulungen: [{ id: "s1" }],
     kostenPositionen: [], medizinischZugriffe: [], psaBestellungen: [], maFunktionen: {},
   });
-  await sSet("state:monatsabschluss", { "2026-07": { gesperrt: true, wer: "Wilfrid" } });
+  await sSet("state:monatsabschluss", { "2026-07": { gesperrt: true, wer: "Proprietaire" } });
   // Les SAISIES (partent) :
   await sSet("state:wa", { "KW33|0|0": { gemeldet: "Anna" } });
   await sSet("state:antraege", [{ id: "a1", maId: "m1", tage: 3 }]);
@@ -68,12 +68,12 @@ afterEach(() => { setzeSchreibBeobachter(null); setGlobalDemo(false); });
 describe("R26 · A1 — LES DROITS DU LIEU", () => {
   it("① le Werksreset n'obéit qu'au master ; les deux autres gestes exigent un MOTIF, blancs compris", async () => {
     for (const rolle of ["admin", "teamleiter", "mitarbeiter", "", null, undefined]) {
-      await expect(werksReset("Wilfrid", rolle), `rôle ${rolle}`).rejects.toThrow();
+      await expect(werksReset("Proprietaire", rolle), `rôle ${rolle}`).rejects.toThrow();
     }
     expect(await sGet("state:wa", null), "un refus n'écrit rien").toEqual({ "KW33|0|0": { gemeldet: "Anna" } });
     for (const grund of [undefined, "", "   ", null]) {
-      await expect(dashboardsZuruecksetzen({ rolle: "master",  wer: "Wilfrid", grund })).rejects.toThrow(/Grund ist Pflicht/);
-      await expect(adminProtokolleLoeschen({ rolle: "master",  wer: "Wilfrid", grund })).rejects.toThrow(/Grund ist Pflicht/);
+      await expect(dashboardsZuruecksetzen({ rolle: "master",  wer: "Proprietaire", grund })).rejects.toThrow(/Grund ist Pflicht/);
+      await expect(adminProtokolleLoeschen({ rolle: "master",  wer: "Proprietaire", grund })).rejects.toThrow(/Grund ist Pflicht/);
     }
     expect(await dashboardResetAudit(), "et aucune trace d'un acte qui n'a pas eu lieu").toEqual([]);
     expect(await sGet(EVENTLOG_KEY, null), "le journal est intact").toHaveLength(1);
@@ -81,7 +81,7 @@ describe("R26 · A1 — LES DROITS DU LIEU", () => {
 
   it("② personne ne déclenche un Werksreset pendant la démo globale — le refus se dit en clair", async () => {
     await sSet("app:demoglobal", { aktiv: true, ts: new Date().toISOString() });
-    await expect(werksReset("Wilfrid", "master")).rejects.toThrow(/globale Demo/);
+    await expect(werksReset("Proprietaire", "master")).rejects.toThrow(/globale Demo/);
     expect(await sGet("plan:index", null), "le plan n'a pas bougé").toEqual(["KW33"]);
   });
 });
@@ -97,7 +97,7 @@ describe("R26 · A2 — UN CHIFFRE SUIVI DE BOUT EN BOUT", () => {
     expect(photo.version).toBe(2);
     expect(photo.erstelltAm, "et sa date").toBeTruthy();
 
-    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Wilfrid", grund: "fin de recette" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Proprietaire", grund: "fin de recette" });
     const apres = await lire();
     expect(apres.anspruch, "le DROIT se paramètre : il reste").toBe(30);
     expect(apres.uebertrag).toBe(5);
@@ -150,7 +150,7 @@ describe("R26 · A4 — LES DÉCLENCHEURS", () => {
   it("⑦ …et les trois gestes n'écrivent QUE sur demande explicite, chacun avec sa trace", async () => {
     const ecrits = [];
     setzeSchreibBeobachter((k) => ecrits.push(k));
-    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Wilfrid", grund: "fin de recette" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Proprietaire", grund: "fin de recette" });
     expect(ecrits, "la photo de sécurité passe AVANT le ménage").toContain(AUTO_RESET_BACKUP_KEY);
     expect(ecrits.indexOf(AUTO_RESET_BACKUP_KEY)).toBeLessThan(ecrits.indexOf("state:admin_reset_audit"));
   });
@@ -181,9 +181,9 @@ describe("R26 · A6 — LA RÉPÉTITION", () => {
     expect(Math.abs(g2 - g1), "au plus une tranche de journal née entre les deux").toBeLessThanOrEqual(1);
     expect(await sGet("state:verwaltung", null), "et l'état ne bouge plus").toEqual(etat1);
 
-    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Wilfrid", grund: "un" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Proprietaire", grund: "un" });
     const filet = await sGet(AUTO_RESET_BACKUP_KEY, null);
-    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Wilfrid", grund: "deux, je refais pour être sûr" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Proprietaire", grund: "deux, je refais pour être sûr" });
     const filet2 = await sGet(AUTO_RESET_BACKUP_KEY, null);
     expect(filet2.erstelltAm, "R26 ⒜ : la photo PLEINE reste, le second clic ne l'écrase pas").toBe(filet.erstelltAm);
     expect(filet2.keys["state:wa"], "…et elle porte encore la vraie vie").toEqual({ "KW33|0|0": { gemeldet: "Anna" } });
@@ -194,10 +194,10 @@ describe("R26 · A6 — LA RÉPÉTITION", () => {
   });
 
   it("⑨ le second Werksreset ne trouve plus rien à faire, et ne détruit pas le filet du premier", async () => {
-    await werksReset("Wilfrid", "master");
+    await werksReset("Proprietaire", "master");
     const p1 = await sGet(WERKSRESET_BACKUP_KEY, null);
     expect(p1.keys["state:wa"], "la photo du premier geste porte la vie d'avant").toEqual({ "KW33|0|0": { gemeldet: "Anna" } });
-    await werksReset("Wilfrid", "master");
+    await werksReset("Proprietaire", "master");
     const p2 = await sGet(WERKSRESET_BACKUP_KEY, null);
     expect(p2.keys["state:wa"], "et le second ne l'a pas remplacée par la photo du vide").toEqual({ "KW33|0|0": { gemeldet: "Anna" } });
     expect(await sGet("plan:index", null), "l'app reste vide : le second geste n'a rien de plus à emporter").toEqual([]);
@@ -217,7 +217,7 @@ describe("R26 · A10 — ORPHELINS ET CASCADES", () => {
   });
 
   it("⑪ la portée du Werksreset, clé par clé : les réglages survivent, les saisies partent", async () => {
-    await werksReset("Wilfrid", "master");
+    await werksReset("Proprietaire", "master");
     // CE QUI SE PARAMÈTRE RESTE (Wortlaut 41bis : « zéro SAISIE, pas zéro CONFIGURATION »)
     expect(await sGet("state:qualis", null), "le catalogue des qualifications").toHaveLength(1);
     expect(await sGet("state:dispoprofiles", null), "les accès Disposition").toEqual({ "chef@josan.de": { name: "Chef" } });
@@ -242,7 +242,7 @@ describe("R26 · A10 — ORPHELINS ET CASCADES", () => {
   });
 
   it("⑫ …et rien n'est laissé à `null` : chaque clé du périmètre porte une forme que les vues savent lire", async () => {
-    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Wilfrid", grund: "recette finie" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Proprietaire", grund: "recette finie" });
     for (const k of STATE_KEYS) {
       const v = await sGet(k, null);
       expect(v, `${k} ne doit jamais être null après une remise à zéro`).not.toBe(null);
@@ -260,9 +260,9 @@ describe("R26 · A11 — L'ARGENT", () => {
     expect(ZUSATZ_BACKUP_KEYS, "…et ils sont hors de la portée d'un reset").toContain("state:lohnsaetze");
     expect(STATE_KEYS).not.toContain("state:lohnsaetze");
 
-    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Wilfrid", grund: "recette" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Proprietaire", grund: "recette" });
     expect(await sGet("state:lohnsaetze", null), "le bouton « tableaux » ne les touche pas").toEqual(taux);
-    await werksReset("Wilfrid", "master");
+    await werksReset("Proprietaire", "master");
     expect(await sGet("state:lohnsaetze", null), "la sortie d'usine non plus").toEqual(taux);
 
     await sSet("state:lohnsaetze", { loehne: { m1: 0.01 } });
@@ -326,15 +326,15 @@ describe("R26 · A12 — LE TEMPS", () => {
 // ------------------------------------------------------------
 describe("R26 · A13 — LA TRACE", () => {
   it("⑰ chaque geste laisse QUI, QUAND et sa PORTÉE ; le journal survit à ce qui le vide", async () => {
-    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Wilfrid Nya", grund: "recette terminée" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Proprietaire", grund: "recette terminée" });
     const a1 = await dashboardResetAudit();
     expect(a1).toHaveLength(1);
-    expect(a1[0]).toMatchObject({ aktion: "dashboards_zurueckgesetzt", wer: "Wilfrid Nya", grund: "recette terminée" });
+    expect(a1[0]).toMatchObject({ aktion: "dashboards_zurueckgesetzt", wer: "Proprietaire", grund: "recette terminée" });
     expect(a1[0].ts, "quand").toBeTruthy();
     expect(a1[0].bereiche, "portée : combien de magasins").toBeGreaterThan(0);
     expect(a1[0].backupAm, "et la photo à laquelle revenir").toBeTruthy();
 
-    await adminProtokolleLoeschen({ rolle: "master",  wer: "Wilfrid Nya", grund: "purge annuelle" });
+    await adminProtokolleLoeschen({ rolle: "master",  wer: "Proprietaire", grund: "purge annuelle" });
     const a2 = await dashboardResetAudit();
     expect(a2, "l'audit des remises à zéro SURVIT à l'effacement des protocoles (Q48)").toHaveLength(2);
     const journal = await sGet(EVENTLOG_KEY, []);
@@ -354,7 +354,7 @@ describe("R26 · A13 — LA TRACE", () => {
   });
 
   it("⑲ la photo du Werksreset A un chemin de retour, et le refus ne ment plus", async () => {
-    await werksReset("Wilfrid", "master");
+    await werksReset("Proprietaire", "master");
     const retour = await letztesResetBackup();
     expect(retour, "la photo se retrouve").toBeTruthy();
     expect(retour.quelle, "…et elle dit d'où elle vient").toBe(WERKSRESET_BACKUP_KEY);
@@ -404,7 +404,7 @@ describe("R26 · A15 — SES CLAUSES DU WORTLAUT, UNE PAR UNE", () => {
     // d'usine = zéro SAISIE d'exploitation, pas zéro CONFIGURATION. »
     await sSet("state:fuhrpark", { fahrzeuge: [{ id: "v1", kennz: "KL-JS-1" }], zuordnungen: [{ id: "z1" }], ereignisse: [{ id: "e1" }] });
     await sSet("state:material", { inventar: [{ id: "art1" }], bewegungen: [{ id: "bw1" }] });
-    await werksReset("Wilfrid", "master");
+    await werksReset("Proprietaire", "master");
     expect((await sGet("state:fuhrpark", {})).fahrzeuge, "Fuhrpark : les véhicules RESTENT").toHaveLength(1);
     expect((await sGet("state:fuhrpark", {})).zuordnungen, "leurs affectations de test PARTENT").toEqual([]);
     expect((await sGet("state:material", {})).inventar, "Lager : l'inventaire RESTE").toHaveLength(1);
@@ -518,10 +518,10 @@ describe("R26 · TRANSVERSAL — concurrence, intégrité, panne, répétition, 
   });
 
   it("㉗ FRONTIÈRE R5 (les verrous) — le bouton « tableaux » garde le mois clôturé, la sortie d'usine l'emporte", async () => {
-    const verrou = { "2026-07": { gesperrt: true, wer: "Wilfrid" } };
+    const verrou = { "2026-07": { gesperrt: true, wer: "Proprietaire" } };
     expect(ZUSATZ_BACKUP_KEYS, "il est photographié…").toContain("state:monatsabschluss");
     expect(STATE_KEYS, "…et hors de la portée d'un reset").not.toContain("state:monatsabschluss");
-    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Wilfrid", grund: "recette" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Proprietaire", grund: "recette" });
     expect(await sGet("state:monatsabschluss", null), "le verrou survit au bouton « tableaux »").toEqual(verrou);
     // TRANCHÉ LE 03.09.2026 — LA FRONTIÈRE, PROUVÉE DES DEUX CÔTÉS. Le second
     // bouton de la même carte, lui, l'emporte : `state:monatsabschluss` figure
@@ -537,7 +537,7 @@ describe("R26 · TRANSVERSAL — concurrence, intégrité, panne, répétition, 
     // `src/modules/demo/__tests__/agenten-reparatur-r26-die-zwei-doktrinen-
     //  des-monatsabschlusses.test.js`.
     const photo = await sammleBackup();
-    await werksReset("Wilfrid", "master");
+    await werksReset("Proprietaire", "master");
     expect(await sGet("state:monatsabschluss", null),
       "doctrine tranchée le 03.09 : une clôture est une SAISIE, la sortie d'usine l'emporte").toEqual({});
     // Et l'acte reste réversible : la photo prise juste avant le rend.
@@ -547,7 +547,7 @@ describe("R26 · TRANSVERSAL — concurrence, intégrité, panne, répétition, 
 
   it("㉘ FRONTIÈRE R24 (les canaux du téléphone) — les notifications partent au reset et reviennent par la photo", async () => {
     const photo = await sammleBackup();
-    await werksReset("Wilfrid", "master");
+    await werksReset("Proprietaire", "master");
     expect(await sGet("state:notifv2", null), "les notifications de test partent").toEqual([]);
     expect(await sGet("state:notifstatus", null)).toEqual({});
     await backupWiederherstellen(photo, { rolle: "master" });

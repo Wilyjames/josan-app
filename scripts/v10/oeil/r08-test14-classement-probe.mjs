@@ -23,7 +23,7 @@
 //  ADAPTATION 03.09.2026 (tick oeil-57). Cinq defauts de l'INSTRUMENT, dont
 //  un qui ecrivait en production sur une ligne qui n'etait pas la sienne :
 //
-//   ① Q25 (tranchee par Wilfrid le 02.09.2026) CASSE L'ETAPE 2. « + Mitarbeiter »
+//   ① Q25 (tranchee par Proprietaire le 02.09.2026) CASSE L'ETAPE 2. « + Mitarbeiter »
 //     pose desormais une cellule ENTIEREMENT vide (App.jsx l.3198 :
 //     `row.perDay[d]=leereZelle()` — plus de `FUNKTIONEN[0]`, plus de
 //     « 100 SI »), et la table du jour ne rend une ligne QUE si elle porte

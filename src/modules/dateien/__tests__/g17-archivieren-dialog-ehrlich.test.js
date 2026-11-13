@@ -1,5 +1,5 @@
 // ============================================================
-//  G17 · DÉCISION DE WILFRID (09.11.2026, audit Business) : « archiver
+//  G17 · DÉCISION DE PROPRIETAIRE (09.11.2026, audit Business) : « archiver
 //  seulement la version, avec suivi » (K4 Q9, réponse c = aujourd'hui).
 //  Le comportement reste ; le dialogue, lui, mentait (« verlässt die Mappe »,
 //  alors que la version précédente y revient et que le planFolger poursuit).

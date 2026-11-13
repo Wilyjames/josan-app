@@ -210,7 +210,7 @@ export function abschlussUebersicht(schichten = []) {
 //  point qui revenait toujours était un défaut de l'application elle-même.
 // ============================================================
 // ------------------------------------------------------------
-//  02.09.2026 — décision de Wilfrid, les 245 : `zeitenErfasst` lit
+//  02.09.2026 — décision de Proprietaire, les 245 : `zeitenErfasst` lit
 //  désormais les IST-Zeiten, plus les heures du PLAN.
 //
 //  ANCIENNE RÈGLE, REMPLACÉE (celle qui vivait ici, l.198) :

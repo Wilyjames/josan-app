@@ -1,7 +1,7 @@
 // Branchement des écrans C2 convertis (MaC2Einreichen.jsx) : la maquette
 // nomme ses gestes par data-a / data-v ; chaque bouton les rend à l'hôte (tippe).
 // Aucune écriture, aucune lecture d'identité : le geste remonte à l'hôte.
-export function tippe(e, onAktion) {
+export const EINREICHEN_ZURUECK_EVENT = "ma-einreichen:zurueck"; export function zurueckMelden() { try { if (typeof window !== "undefined" && typeof window.dispatchEvent === "function" && typeof CustomEvent === "function") window.dispatchEvent(new CustomEvent(EINREICHEN_ZURUECK_EVENT)); } catch { /* sans fenêtre : rien */ } } export function tippe(e, onAktion) { /* AUDIT2-1113 A2-ma-20 : « Zurück » d'un formulaire (Krank, Gespräch, Sonstige, Vorschuss) rouvre la feuille « Anträge & Belege » */ /* qui l'a ouvert : le formulaire se ferme et annonce ce retour ; l'hôte de la feuille (Team) l'écoute et la rouvre. */
   const b = e.currentTarget;
   if (onAktion) onAktion({ a: b.getAttribute("data-a"), v: b.getAttribute("data-v") });
 }

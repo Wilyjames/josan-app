@@ -1,6 +1,6 @@
 # Lot rouges-toleres (compte B, B.rouges) — base a1f95e4a4 (prod du train 22)
 
-Ordre de Wilfrid du 06.11 (18:55) : « TOUS doivent être corrigés ». Feuille : coord/uebergabe:lots/rouges-toleres.md.
+Ordre de Proprietaire du 06.11 (18:55) : « TOUS doivent être corrigés ». Feuille : coord/uebergabe:lots/rouges-toleres.md.
 
 ## Liste rayée
 - #1 sim5-t6u ⑨ : dans la base (974376f61 ancêtre de a1f95e4a4 ; citation 2422, l.242). Suite ultérieure : B.unterkunft (2478, son diff).

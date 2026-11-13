@@ -31,7 +31,7 @@
       1 src/__tests__/wortlaut-556-josan-nie-oben.test.jsx
       3 src/lib/__tests__/agenten-axe-r06-a1-a4-a10-a14-a15-die-matrix.test.js
       1 src/lib/__tests__/agenten-bauB-lohn-bereiche-in-der-matrix.test.js
-      1 src/lib/__tests__/sim5-drei-rechte-wilfrid-qm-urlaub-einsatzleiter-stammdaten.test.js
+      1 src/lib/__tests__/sim5-drei-rechte-proprietaire-qm-urlaub-einsatzleiter-stammdaten.test.js
       1 src/lib/demo/__tests__/wortlaut-484-die-demo-erklaert-die-app.test.js
       1 src/modules/diagnose/__tests__/praefixliste-faellt-nicht-hinter-dem-code-zurueck.test.js
       1 src/modules/maTeamB1/__tests__/team-palette-quelle.test.js

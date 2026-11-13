@@ -1,6 +1,6 @@
 # Schulung côté Verwaltung — mesure en lecture seule
 
-> Ordre de Wilfrid, §0 bis (`780b40e76`, 23.10 à 05 h 29) : « quand un schulung
+> Ordre de Proprietaire, §0 bis (`780b40e76`, 23.10 à 05 h 29) : « quand un schulung
 > est pris pour un mitarbeiter il doit etre benacherichtigt.. et le jour du
 > schulung il ne doit paspouvoir etre planifier ».
 >
@@ -63,7 +63,7 @@ akteur })` (l.1907). Et il y en a une **troisième** :
 |---|---|---|
 | `schulungsSperren` | `logic.js:745` | `const wer = s.mitarbeiterId \|\| ALLE` → pose `*\|<jour>` |
 | `inSchulung` | `logic.js:801` | lit la clé **nominative d'abord**, puis `*` — l'ordre du n°425, pour que le motif affiché soit le bon |
-| `kommendeSchulungen` | `logic.js:825` | `s.mitarbeiterId ? s.mitarbeiterId === maId : !!maId` — décision 19 de Wilfrid, « par tête » |
+| `kommendeSchulungen` | `logic.js:825` | `s.mitarbeiterId ? s.mitarbeiterId === maId : !!maId` — décision 19 de Proprietaire, « par tête » |
 | l'avis | `ereignisse.js:1925,1927` | `an: "ma:*"` et un morceau `{ t: "alle" }` dans `textTeile` |
 
 `ALLE = "*"` (`logic.js:740`). Et `einsatzsteuerung/logic.js:402-411` consomme

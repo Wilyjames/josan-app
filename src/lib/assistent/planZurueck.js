@@ -1,6 +1,6 @@
 // ============================================================
 //  Wortlaut 456 ④ (08.10.2026, tranché par la coordination) : « l'annulation
-//  d'un ordre de plan se câble ». Réponse 10 de Wilfrid au concept V2 :
+//  d'un ordre de plan se câble ». Réponse 10 de Proprietaire au concept V2 :
 //  « Défaire le plan, envoyer un second message ».
 //
 //  `planZuruecknehmenTuer` est la porte que `auftragLauf.rueckgaengigAusfuehren`

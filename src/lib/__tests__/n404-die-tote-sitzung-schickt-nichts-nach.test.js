@@ -58,7 +58,7 @@ function stubLocalStorage() {
   return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k), _m: m };
 }
 
-// 14.10.2026, Wilfrid : « un changement doit s'appliquer en Echtzeit sans demander mon avis » — une saisie refusée par une session morte repart SEULE dès qu'une session est là (sa version lue voyage avec elle : une collision reste retenue).
+// 14.10.2026, Proprietaire : « un changement doit s'appliquer en Echtzeit sans demander mon avis » — une saisie refusée par une session morte repart SEULE dès qu'une session est là (sa version lue voyage avec elle : une collision reste retenue).
 describe("n°404 — UNIT/KETTE : ce qu'une session morte a refusé repart seul dès qu'une session est là (14.10.2026)", () => {
   let welt, ls, S;
   beforeEach(async () => {

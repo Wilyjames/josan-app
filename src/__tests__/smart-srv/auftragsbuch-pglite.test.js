@@ -5,7 +5,7 @@
 //  ① AUS (défaut) : les deux portes refusent (42501), rien n'est rangé ;
 //  ② EIN : un ordre posé sur l'appareil A de Tom se lit sur l'appareil B de Tom ;
 //  ③ jamais sur un autre compte (Eva), jamais pour anon, ni pour un compte inactif ;
-//  ④ deux appareils qui écrivent en même temps : rien ne se perd (40001 → relire, fusionner) ;
+//  ④ deux appareils qui écrivent en même temps : rien ne se perd (PT409 → relire, fusionner ; 40001 avant 432560, règle CPU 21.10) ;
 //  ⑤ la migration : additive, rejouable, table illisible en direct.
 //  Rouge sans 420100 (M_ROT=1).
 // ============================================================
@@ -114,7 +114,7 @@ describe("④ deux appareils en même temps", () => {
     await a.sp.laden(); await b.sp.laden();
     expect(auftraegeLesen(a.sp).map((x) => x.titel)).toEqual(["B", "A"]);
     expect(auftraegeLesen(b.sp).map((x) => x.titel)).toEqual(["B", "A"]);
-    expect(await code(geraet("eva").rpc("smart_konto_schreiben", { p_art: "auftraege", p_wert: [], p_stand: 0 }))).toBe("40001");
+    expect(await code(geraet("eva").rpc("smart_konto_schreiben", { p_art: "auftraege", p_wert: [], p_stand: 0 }))).toBe("PT409");
   });
   it("la vieille liste de l'appareil passe au premier compte, et à lui seul", async () => {
     const g = geraet("tom");

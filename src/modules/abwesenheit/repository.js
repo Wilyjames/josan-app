@@ -48,7 +48,7 @@
 //  le journal, avant la cloche : c'est ce que S25 et S36 exigent d'elle. Ce
 //  qu'elle perd, c'est le dernier mot.
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js"; import { offenerVorschussGleicherTag } from "./vorschussTag.js";   // AUDIT2-1113 A2-ma-03 (ligne 51 : la l.54 est prêtée au T06 du 37)
 import { torWache } from "../../lib/torwache.js"; import { logEreignis } from "../../lib/verlauf.js"; import { namensSchluessel } from "../../lib/format.js";   // audit ba-16 MA-05
 import { abwesenheitUeberschneidung, abwesenheitDatumFehler, abwesenheitUnentschieden } from "./logic.js";
 import { ueberschneidungVerdikt } from "../antraege/logic.js";
@@ -141,7 +141,7 @@ const kv = {
     const konflikt = abwesenheitUeberschneidung(frisch, alsAbwesenheit(neu),
       { ignoriereId: neu.id });
     if (konflikt) return { ok: false, konflikt, datumFehler: null, doppelt: false, antraege: frisch };
-    const liste = [...frisch, neu];
+    const vorschussHeute = offenerVorschussGleicherTag(frisch, neu); if (vorschussHeute) return { ok: false, konflikt: null, datumFehler: null, doppelt: false, vorschussHeute, antraege: frisch };   /* AUDIT2-1113 A2-ma-03 : « Pro Tag ist ein offener Vorschuss-Antrag möglich » */ const liste = [...frisch, neu];
     return { ok: await durchSchreiber(schreibe, liste), konflikt: null,
       datumFehler: null, doppelt: false, antraege: liste };
   },

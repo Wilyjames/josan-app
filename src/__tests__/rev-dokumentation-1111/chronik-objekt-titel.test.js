@@ -1,5 +1,5 @@
 // rev-dokumentation 5 (11.11.2026) — n°19 de l'audit, TRANCHÉ selon la
-// recommandation (délégation de Wilfrid du 10.11) : la Mitarbeiter-Chronik
+// recommandation (délégation de Proprietaire du 10.11) : la Mitarbeiter-Chronik
 // recopiait les tables de chaque objet SANS son titre. Les tables de jour du
 // Bautagebuch (« Montag 07.09.2026 · 1 Schicht ») ne disaient pas sur quelle
 // Baustelle ; deux Baustellen le même jour se lisaient comme une seule.

@@ -4,12 +4,12 @@
 >
 > **Clos par la coordination le 21.10.2026 en fin d'après-midi.** Les deux S1 et
 > les deux S5 se sont neutralisées : les reprises se sont retirées comme ce
-> fichier le demandait, et Wilfrid avait entre-temps fermé les sessions
+> fichier le demandait, et Proprietaire avait entre-temps fermé les sessions
 > d'origine. Plus personne ne bâtissait le monde, et la campagne est restée
 > deux heures à l'arrêt, aucun chapitre joué.
 >
 > **Si tu lis ceci aujourd'hui, tu n'es pas un doublon : tu es la seule session
-> de ta ligne.** Wilfrid l'a confirmé avant de te lancer. Ne ferme pas ton
+> de ta ligne.** Proprietaire l'a confirmé avant de te lancer. Ne ferme pas ton
 > navigateur, ne te retire pas, ne cède ta ligne à personne. **Va travailler.**
 >
 > La règle de fond, elle, ne bouge pas : **un compte n'appartient qu'à une seule
@@ -24,7 +24,7 @@ Ce qui suit est le récit de l'épisode, gardé pour sa leçon.
 ## Ce qui s'est passé
 
 Ce matin, les cinq lignes de mesure se sont arrêtées faute du mot de passe de
-campagne. Wilfrid l'a posé dans l'environnement cloud, et j'ai relancé les cinq
+campagne. Proprietaire l'a posé dans l'environnement cloud, et j'ai relancé les cinq
 en sessions **neuves**, sur la croyance qu'« une variable d'environnement
 n'atteint pas une session déjà démarrée ».
 
@@ -62,10 +62,10 @@ trouvé en chemin reste acquis et sert à tout le monde — c'est une reprise qu
 trouvé le second défaut du harnais.
 
 **Exception, une seule : la ligne S2.** Sa session d'origine a été arrêtée par
-Wilfrid lui-même pendant son essai. C'est donc **la reprise S2 qui tient la
+Proprietaire lui-même pendant son essai. C'est donc **la reprise S2 qui tient la
 ligne**, et son modèle est à passer en Sonnet 5.
 
-## Ce qui reste à la main de Wilfrid
+## Ce qui reste à la main de Proprietaire
 
 Fermer, dans l'application, les sessions qui se sont retirées. Aucun outil de la
 coordination ne les atteint : les sessions cloud n'apparaissent ni dans la liste

@@ -1,7 +1,7 @@
 // ============================================================
 //  R05 / R06 · REJEU DE DEUX « SAINS » DU VERROU DU MOIS DE PAIE
 //
-//  POURQUOI CE BANC EXISTE (03.09.2026, ordre de Wilfrid). Deux verdicts du
+//  POURQUOI CE BANC EXISTE (03.09.2026, ordre de Proprietaire). Deux verdicts du
 //  02-03.09 ont ete rendus en LISANT le code, l'un et l'autre appuyes sur un
 //  `grep` : « un verrou pose SANS photo est refuse » (R05, seizieme it.fails,
 //  assertion inversee faute de producteur) et « aucune source de l'app ne

@@ -136,7 +136,7 @@ un écart, un blanc qui tient.
 | Blanc | Cause exacte | Ferme quand |
 |---|---|---|
 | `PSA-STOCK-DELIVERED` / `PSA-COST` non vus à l'écran sous mon compte | Aucun article PSA dans l'inventaire Material actuel (`psa_lignes: []`) — la commande/livraison PSA est un geste du domaine Verwaltung, pas du mien ; l'objet n'existe pas encore côté matériel | une commande PSA est livrée dans l'app (Verwaltung) et apparaît dans l'inventaire Material |
-| Clause 525 (location) | fonctionnalité au stade concept, jamais construite à l'écran (reconfirmé 24.10) | Wilfrid/coordination tranche : construire, ou classer hors périmètre SIM5 |
+| Clause 525 (location) | fonctionnalité au stade concept, jamais construite à l'écran (reconfirmé 24.10) | Proprietaire/coordination tranche : construire, ou classer hors périmètre SIM5 |
 | GMSR cross-Baustelle | candidat du 23.10 NON REPRODUIT ce jour — pas une cause à fermer, un verdict rendu | n/a — candidat clos par non-reproduction, à rouvrir seulement si observé de nouveau |
 
 ## Ce que je n'ai PAS touché
@@ -144,7 +144,7 @@ un écart, un blanc qui tient.
 `App.jsx`, `styles.js`, tout fichier LAUF-4, tout autre compte que `p-rolle-material`,
 aucun SQL, aucune purge, aucun semis (le monde de jeu était déjà posé). Le
 changement « Teamleiter lecture seule sur Material » (24.10, roles.js
-`SCHREIB_BEREICHE.material`, Q1 renversée par Wilfrid) est un fait du compte
+`SCHREIB_BEREICHE.material`, Q1 renversée par Proprietaire) est un fait du compte
 **Teamleiter**, pas du mien : je ne peux ni ne dois le vérifier à l'écran sous
 `p-rolle-material` (ce compte n'a jamais pu écrire ailleurs que son propre domaine).
 Je le mentionne seulement comme contexte lu dans `roles.js`/`CONSIGNES` avant de

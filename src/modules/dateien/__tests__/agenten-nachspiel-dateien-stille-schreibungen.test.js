@@ -1,7 +1,7 @@
 // ============================================================
 //  03.09.2026 — REJEU DE LA CAMPAGNE (territoire « nicht-tests-b »).
 //
-//  ORDRE DE WILFRID : « tout ce qui a ete mis en faux positif doit etre
+//  ORDRE DE PROPRIETAIRE : « tout ce qui a ete mis en faux positif doit etre
 //  REJOUE et RE-EVALUE ». L'item ecarte disait, mot pour mot :
 //    « dateien — 2 ecritures muettes (statusSetzen, fotoHinzufuegen) /
 //      Reparation due a l'agent du module (cluster dateien, 1 item). »
@@ -32,7 +32,7 @@ import { dateienRepository } from "../repository.js";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 
 describe("REJEU · dateien — les deux ecritures dites muettes", () => {

@@ -4,7 +4,7 @@
 //  (Backup), et le bouton « Monat wieder oeffnen » sur Lohn-Monat
 //  (LU SEULEMENT — jamais clique : 2026-09 est le mois REEL en cours,
 //  le fermer/rouvrir pour de vrai casserait la paie reelle de
-//  Wilfrid). N'ecrit rien de permanent.
+//  Proprietaire). N'ecrit rien de permanent.
 // ============================================================
 import { naviZu, assurerAdministrator } from "./_a9-navi.mjs";
 

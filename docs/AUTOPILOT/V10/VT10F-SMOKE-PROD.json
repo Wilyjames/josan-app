@@ -1070,7 +1070,7 @@
     },
     {
       "nom": "k052-063-konf2-voie4",
-      "origine": "KORREKTUREN-REGISTER.json K052..K063 — territoire verwaltung/documents/berichte (ordre de Wilfrid 05.09 09h05 : boite des Berichte recus, piece jointe, gelesen von, droit berichte_lesen ; ordre du 05.09 19h30 : retester a l'ecran, meme les correctifs deja verts)",
+      "origine": "KORREKTUREN-REGISTER.json K052..K063 — territoire verwaltung/documents/berichte (ordre de Proprietaire 05.09 09h05 : boite des Berichte recus, piece jointe, gelesen von, droit berichte_lesen ; ordre du 05.09 19h30 : retester a l'ecran, meme les correctifs deja verts)",
       "verdict": "UEBERSPRUNGEN",
       "assertions": [],
       "mesures": {},

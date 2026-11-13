@@ -2,7 +2,7 @@
 //  LE WORTLAUT DES TROIS IMPRIMÉS, REPRODUIT.
 //
 //  UPDATE 5 · 28.09.2026, puis REPRIS LE 29.09.2026 (mission L1) SUR LES
-//  MANUELS COCKPIT CORRIGÉS PAR WILFRID — clauses 233, 237, 238, 239 et 240 du
+//  MANUELS COCKPIT CORRIGÉS PAR PROPRIETAIRE — clauses 233, 237, 238, 239 et 240 du
 //  Wortlaut, documents régénérés au commit 3fd8085b :
 //  `docs/handbuch/leistungsnachweis/lnw-infrago-cockpit.html`,
 //  `lnw-fwd-cockpit.html`, `lnw-fsg-cockpit.html`. Une version antérieure de
@@ -220,7 +220,7 @@ export const INFRAGO_KOPFFELDER = [
  *  30.09.2026 · Wortlaut 263 ④ — LE N° 12, ET D'OÙ IL VIENT.
  *
  *  « le bauüberwacher doit pouvoir signer au nr 12 ( quelquen soit le type de
- *  LN infrago , FWD ou Fsg) » (Wilfrid). Ce numéro n'est PAS imprimé sur les
+ *  LN infrago , FWD ou Fsg) » (Proprietaire). Ce numéro n'est PAS imprimé sur les
  *  formulaires : ce sont les manuels Cockpit qui numérotent les repères posés
  *  sur l'image du vordruck (`scripts/handbuch/leistungsnachweis.mjs`, appels
  *  `K(n)`), et c'est de ces manuels — corrigés par la clause 240, où le
@@ -289,7 +289,7 @@ export const FWD_UNTERSCHRIFTEN = [
  *  sur l'appareil de la Sakra (repère 12 du manuel, Wortlaut 263 ④).
  *
  *  30.09.2026 · Wortlaut 263 ⑤ — LA CASE « Firma und Name des SAKRA in
- *  Blockschrift », telle que la capture de Wilfrid la montre
+ *  Blockschrift », telle que la capture de Proprietaire la montre
  *  (`docs/AUTOPILOT/PHASE-L/LN-infrago-zone-sakra-30-09.png` : « Sachlich
  *  richtig durch SAKRA : / Datum, Unterschrift : / Josan GmbH / Firma und Name
  *  des SAKRA in Blockschrift : »). Elle ne se SIGNE pas — elle porte le nom en

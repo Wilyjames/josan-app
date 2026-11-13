@@ -77,7 +77,7 @@ export default function Bestaetigen({
       onClick={(e) => !geheimnis && e.target === e.currentTarget && offenSeit.current > 0 && Date.now() - offenSeit.current > 400 && onAbbrechen && onAbbrechen()}>
       <div className="modal frage-box">
         <div className="modal-h">
-          <span className="antrag-ic" style={{ background: gefahr ? C.red : C.prim }}>
+          <span className="antrag-ic" style={{ background: gefahr ? "var(--st-gefahr)" : "var(--akzent)", color: gefahr ? "var(--st-voll-tx)" : "var(--akzent-tinte)" }}>
             {ic || (gefahr ? (!titel || /l(ö|oe|o)sch|entfern|papierkorb|verwerf|supprim|delete|remove|\bsil\b/i.test(`${titel} ${okLabel || ""}`) ? "🗑" : "⚠") : "?")}</span>
           <b>{titel || tt("Wirklich löschen?")}</b>
           {!geheimnis && <button className="m-x" onClick={onAbbrechen}>{tt("×")}</button>}

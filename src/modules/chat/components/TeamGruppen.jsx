@@ -163,7 +163,7 @@ export function GruppeBearbeiten({ server, tt, toast, gruppe = null, onZu }) {
       onZu();
     } catch (e) { if (toast) toast(e && e.code === "22023" ? tt(e.message || "Eingabe prüfen") : fehlerText(e, tt), "err"); } finally { setLaeuft(false); }
   };
-  // KOMM-12 (Wilfrid, 09.11 : « bien cropper la photo avant de la mettre… pourquoi ça la noircit ? ») : le fichier
+  // KOMM-12 (Proprietaire, 09.11 : « bien cropper la photo avant de la mettre… pourquoi ça la noircit ? ») : le fichier
   // choisi passe d'abord par le recadrage (gemeinsam/BildZuschnitt), qui rend un JPEG 256 px sur FOND BLANC.
   const [zuschnitt, setZuschnitt] = useState(null);
   const bild = (f) => { if (f && gruppe) setZuschnitt(f); };

@@ -54,7 +54,7 @@ S1-ma (16 h 43-16 h 57 : mêmes deux requêtes `profiles`/`app_state`
 bloquées, sur des comptes et rôles différents, sans décroissance). Mon
 propre relevé ci-dessus (503 explicites, 14 h 54-14 h 59 UTC) et un second
 contrôle en lecture seule à 17 h 01-17 h 05 locale (APRÈS le gel 17 h 00 de
-Wilfrid : `build_servi` toujours `index-DDW1eYaE.js`, mêmes deux requêtes
+Proprietaire : `build_servi` toujours `index-DDW1eYaE.js`, mêmes deux requêtes
 encore pendantes 7-16 s sans réponse, cette fois sans 503 explicite) sont
 désormais ajoutés comme corroboration sur COORDINATION.md (entrée 17 h 05,
 troisième compte/rôle indépendant). Pas de geste supplémentaire sur le

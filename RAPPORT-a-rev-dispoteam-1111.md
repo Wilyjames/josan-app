@@ -106,12 +106,12 @@ Fusionnés : a/mod-dispoteam-1111 @d0a79ea8ac (audit, mod-dispoteam 1-18, relu c
 Aucune.
 
 ## Interrupteurs
-- `read_from["komm:antraege_ansicht"]` = AUS (Standard). POUR WILFRID : cache la rubrique Anträge aux profils sans vue `antr`.
+- `read_from["komm:antraege_ansicht"]` = AUS (Standard). POUR PROPRIETAIRE : cache la rubrique Anträge aux profils sans vue `antr`.
   Bascule : `update public.app_config set value = value || '{"komm:antraege_ansicht": "an"}'::jsonb where key = 'read_from';`
   Retour : `value - 'komm:antraege_ansicht'`. Runbook : docs/schalter/komm-antraege-ansicht.md.
 
 ## Décisions
-TRANCHÉ (délégation du 10.11) : D6, P067-1, P097-1 ; C6 et D4 conservés comme l'audit. Pour Wilfrid : l'interrupteur ci-dessus.
+TRANCHÉ (délégation du 10.11) : D6, P067-1, P097-1 ; C6 et D4 conservés comme l'audit. Pour Proprietaire : l'interrupteur ci-dessus.
 Ordre de fusion conseillé : a/rev-chat-1111 → a/rev-mitteilungen-1111 (champ fehler de useAnfragen pour H1) → cette branche → Lot C.
 
 ## Bancs (codes nus)
@@ -119,7 +119,7 @@ vitest src/modules/dispoteam + src/__tests__/mod-dispoteam-1111 + src/__tests__/
 + ma-chat-sprache-ui + src/__tests__/rev-chat-1111 (--maxWorkers=4) → 0 (122 fichiers, 756 tests) ; npx eslint → 0 ;
 vite build → 0 (dist/assets 133) ; numstat App.jsx / styles.js / roles.js : vide.
 
-## POINT D'ARRÊT — TRANSMISSION À M2 (ordre de Wilfrid 09:50Z, PROTOCOLE §9) — 11.11 ~09:56Z
+## POINT D'ARRÊT — TRANSMISSION À M2 (ordre de Proprietaire 09:50Z, PROTOCOLE §9) — 11.11 ~09:56Z
 - Tête : a/rev-dispoteam-1111 (voir le commit de ce rapport) ; arbre propre, rien en cours. Contient le train 30 (b8f4157fed) et fddbebab1.
 - FAIT (wagon pour le train 33) : P047-F2 (4a4332ba0), P037-F2/F4/F5 (baadfc43d), PR-dispo-c-07 part dispoteam (3d5e170b0),
   PR-tl-c-04 (55cf4cfeb). P047-F1 vert sans rien changer (P067-1).

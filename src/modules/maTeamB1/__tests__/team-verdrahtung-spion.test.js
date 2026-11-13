@@ -1,4 +1,4 @@
-// 09.11.2026 · FIX-TEAM (A 00:20Z / 00:31Z, ordre de Wilfrid « Team remplace EXACTEMENT l'ancien service ») — banc ESPION :
+// 09.11.2026 · FIX-TEAM (A 00:20Z / 00:31Z, ordre de Proprietaire « Team remplace EXACTEMENT l'ancien service ») — banc ESPION :
 //  pour CHAQUE formulaire de Team › Anträge & Belege, l'appel que fait Team = l'appel que faisait l'ancien écran (MaChat), sur la
 //  MÊME fonction `einreichen` d'App.jsx (même ligne de dispatch : tab → onglet, modal → AntragModal/submit, bereich → MaAntraege).
 //

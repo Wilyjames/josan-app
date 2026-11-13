@@ -46,4 +46,4 @@ L'en-tête du téléphone reste à 145 px (titre sur deux lignes, pastille de ve
 
 ## Ce que ces captures ne prouvent pas
 
-Elles ne disent pas si l'écran se lit bien sur un chantier, ni l'effet de la Dokument-Ansicht embarquée, absente de la démonstration. Le jugement revient à Wilfrid.
+Elles ne disent pas si l'écran se lit bien sur un chantier, ni l'effet de la Dokument-Ansicht embarquée, absente de la démonstration. Le jugement revient à Proprietaire.

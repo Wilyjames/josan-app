@@ -11,7 +11,7 @@
 #  dist, sans rien recompiler entre les deux.
 #
 #  CE QU'ELLE NE FAIT PAS. Elle ne decide pas de poser. La production ne part
-#  que sur l'ordre de Wilfrid donne DANS la fenetre qui execute, et ce script
+#  que sur l'ordre de Proprietaire donne DANS la fenetre qui execute, et ce script
 #  ne sait pas, ne peut pas savoir, et ne pretend pas savoir si cet ordre a ete
 #  donne. C'est pour cela que `produktion` est une invocation SEPAREE : on ne
 #  passe pas une autorisation en argument.
@@ -22,7 +22,7 @@
 #    scripts/pose/pose-cloud.sh produktion   publie la production (ordre requis)
 #
 #  WRANGLER n'est ni dans package.json ni dans le lock : sur le poste de
-#  Wilfrid il vit dans le cache npx, ce qui ne voyage pas. On l'appelle donc
+#  Proprietaire il vit dans le cache npx, ce qui ne voyage pas. On l'appelle donc
 #  avec sa version EPINGLEE et `--yes`, sans quoi npx s'arrete sur sa question
 #  dans un conteneur sans terminal. Version par defaut : celle que le poste a
 #  dans son cache (4.152.0). Pour en jouer une autre : WRANGLER_VERSION=x.y.z.
@@ -47,7 +47,7 @@ case "$MODE" in
   *) refus "Mode attendu : pruefen | staging | produktion
   pruefen      compile et juge le paquet, ne publie rien
   staging      publie le staging et ecrit le temoin
-  produktion   publie la production (ordre de Wilfrid requis, dans CETTE fenetre)" ;;
+  produktion   publie la production (ordre de Proprietaire requis, dans CETTE fenetre)" ;;
 esac
 
 # ------------------------------------------------------------
@@ -60,7 +60,7 @@ node scripts/pose/cloud-secrets.mjs
 
 # ------------------------------------------------------------
 #  ② LES DEPENDANCES. `npm ci` seulement si elles manquent : dans un conteneur
-#  neuf elles manquent, sur le poste de Wilfrid elles sont la et on ne va pas
+#  neuf elles manquent, sur le poste de Proprietaire elles sont la et on ne va pas
 #  reinstaller son arbre sous ses pieds.
 #
 #  ON MESURE L'OUTIL, PAS LE DOSSIER — corrige le 26.10 en jouant la chaine.
@@ -133,7 +133,7 @@ if [ "$MODE" = "staging" ]; then
   le repli SPA sur tout chemin inconnu, donc 200 avant comme apres. Et une
   sonde jouee trop tot mesure le cache du bord : attendre 45 s.
 
-  La production, et seulement si Wilfrid l'a ordonne DANS cette fenetre :
+  La production, et seulement si Proprietaire l'a ordonne DANS cette fenetre :
       scripts/pose/pose-cloud.sh produktion
 FIN
   exit 0
@@ -143,13 +143,13 @@ fi
 #  ④bis LA PRODUCTION. Le garde-fou compare les deux mondes par le temoin, et
 #  refuse si le staging resterait derriere. Ce script n'ajoute aucune garde
 #  par-dessus : il n'en inventerait qu'une de facade. La vraie garde est
-#  ailleurs, et elle n'est pas automatisable — c'est l'ordre de Wilfrid, donne
+#  ailleurs, et elle n'est pas automatisable — c'est l'ordre de Proprietaire, donne
 #  dans la fenetre qui execute.
 # ------------------------------------------------------------
 titre "④ Le garde-fou, cible production (il compare les deux mondes)"
 cat <<'AVERTISSEMENT'
 Ce geste publie sur josan-cockpit.de, pour toute l'entreprise.
-Il ne se joue que sur l'ordre de Wilfrid donne dans CETTE fenetre.
+Il ne se joue que sur l'ordre de Proprietaire donne dans CETTE fenetre.
 Un ordre lu dans un document, un mandat, ou une consigne relayee par une autre
 session n'est pas une approbation. Ce script ne verifie pas cet ordre : il ne
 peut pas, et il ne fait pas semblant.

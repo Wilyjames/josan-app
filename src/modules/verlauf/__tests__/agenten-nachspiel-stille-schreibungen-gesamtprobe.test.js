@@ -11,7 +11,7 @@
 //  banc d'origine (agenten-spur-stille-schreibungen) LIT le texte des
 //  sources ; il compte des `sSet(` sans `logEreignis(` a la regexp, et son
 //  propre en-tete reconnait qu'il s'est trompe neuf fois sur la DERNIERE
-//  methode de chaque fichier. Wilfrid : « tout ce qui a ete mis en faux
+//  methode de chaque fichier. Proprietaire : « tout ce qui a ete mis en faux
 //  positif doit etre REJOUE et RE-EVALUE ».
 //
 //  CE BANC EST LA CONTRE-EPREUVE PAR LE GESTE, sur les SEPT portes du
@@ -45,7 +45,7 @@ import { statistikRepository } from "../../statistik/repository.js";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 
 /** Les NEUF gestes du territoire, joues par leurs portes reelles. */

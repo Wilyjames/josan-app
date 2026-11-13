@@ -4,7 +4,7 @@
 //  CE QUI L'A FAIT NAÎTRE. Le n°321 puis le n°345 ont posé UNE autorité pour
 //  la question « est-ce le même homme ? » : `format.js#gleicherName`, qui ne
 //  distingue plus deux hommes par une espace ni par la casse (décision de
-//  Wilfrid du 26.08, Wortlaut 169 : « Hans Müller » et « hans müller » sont
+//  Proprietaire du 26.08, Wortlaut 169 : « Hans Müller » et « hans müller » sont
 //  le MÊME homme, PARTOUT).
 //
 //  Le memo qui fabrique les retenues du Mitarbeiter-Verlauf

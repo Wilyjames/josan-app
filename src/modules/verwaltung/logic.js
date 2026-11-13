@@ -734,7 +734,7 @@ export function schulungFehler(s, alt = null) { // 23.10 (lot C ⑤) : `alt` = l
 // n°425 (K-0263/K-0265, mesuré en production le 29.08) : le formulaire offre
 // « Mitarbeiter (leer = alle) / Gruppenschulung » et promet « während der
 // Schulung ist der Mitarbeiter NICHT planbar » — mais une Schulung sans
-// Mitarbeiter nommé ne verrouillait PERSONNE. Décision de Wilfrid (02.09) :
+// Mitarbeiter nommé ne verrouillait PERSONNE. Décision de Proprietaire (02.09) :
 // « alle » veut dire tout le monde. La clef `*|<jour>` porte la Gruppenschulung,
 // et `inSchulung` la lit après la clef nominative.
 export const ALLE = "*";
@@ -803,7 +803,7 @@ export function inSchulung(sperren, maId, datum) {
 
 /** Les formations à venir d'un Mitarbeiter — pour son écran et celui de la
  *  Verwaltung. Triées, la plus proche d'abord. */
-//  05.09.2026 · DÉCISION 19 DE WILFRID (ENTSCHEIDUNGEN-26, B/19) —
+//  05.09.2026 · DÉCISION 19 DE PROPRIETAIRE (ENTSCHEIDUNGEN-26, B/19) —
 //  « Gruppenschulung à venir : ELLE COMPTE POUR TOUTE L'ÉQUIPE NOMMÉE ».
 //
 //  CE QUI ÉTAIT MESURÉ (23.fix.json, `offen` ①) : le filtre `s.mitarbeiterId
@@ -1167,7 +1167,7 @@ export function belegteTageAusFakten({ ma, antraege = [], buero = [], schulungen
   }
   for (const s of schulungen || []) {
     // 05.09.2026 · S23 — LE TROISIÈME LECTEUR QUE LE n°425 AVAIT MANQUÉ.
-    // Décision de Wilfrid (02.09) : une Schulung sans Mitarbeiter nommé
+    // Décision de Proprietaire (02.09) : une Schulung sans Mitarbeiter nommé
     // (« Mitarbeiter (leer = alle) » au formulaire) vaut pour TOUT LE MONDE.
     // `schulungsSperren` l'applique depuis le 02.09 (clef `*|<jour>`),
     // `schulungAm` depuis le 03.09 — ICI la comparaison stricte
@@ -1262,7 +1262,7 @@ export function urlaubStornoPlan(gebucht, antragId) {
 }
 
 /** Q13 (02.09.2026, agents) — les jours d'une liste comptés PAR ANNÉE civile.
- *  Règle tranchée par Wilfrid : un congé à cheval sur le 31.12 se COUPE — les
+ *  Règle tranchée par Proprietaire : un congé à cheval sur le 31.12 se COUPE — les
  *  jours de janvier appartiennent au droit de l'année suivante. */
 export function jahreVonTagen(tage) {
   const out = {};
@@ -1274,7 +1274,7 @@ export function jahreVonTagen(tage) {
   return out;
 }
 
-/** Q22 — 03.09.2026, WILFRID TRANCHE : LE PASSAGE D'ANNÉE OUVRE LA POCHE.
+/** Q22 — 03.09.2026, PROPRIETAIRE TRANCHE : LE PASSAGE D'ANNÉE OUVRE LA POCHE.
  *
  *  CE QUE LA COUPE AU 31.12 AVAIT LAISSÉ OUVERT. `jahreVonTagen` ci-dessus
  *  coupe un congé à cheval sur le Nouvel An ; les jours de l'autre année

@@ -1,5 +1,5 @@
 // MA v22 · « Gesendet » — ce que le collaborateur a envoyé, en 3 étapes
-// (Gesendet → In Bearbeitung → Ergebnis ; 1re étape « Gesendet », décision de Wilfrid 08.11). Modèle pur : aucune horloge, aucune écriture.
+// (Gesendet → In Bearbeitung → Ergebnis ; 1re étape « Gesendet », décision de Proprietaire 08.11). Modèle pur : aucune horloge, aucune écriture.
 // « In Bearbeitung » n'existe QUE si le serveur a déjà un statut intermédiaire
 // (in_pruefung, pruefung, rueckfrage, kollege) — rien n'est inventé côté client.
 import { statusWort } from "../gemeinsam/statusWort.js";   // T27 : LA table ; « In Bearbeitung » reste le mot de l'étape 1 (décision du 08.11)
@@ -33,7 +33,7 @@ export function urlaubArbeitstage(von, bis, sd = null) {
   return n;
 }
 const datum = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? `${m[3]}.${m[2]}.` : ""; };
-
+/* AUDIT2-1113 A2-ma-13 : « gesendet am » = le jour de BERLIN de l'instant d'envoi (erstellt est un ISO UTC : 00:40 Berlin le 13.11 */ /* = 23:40Z le 12.11). Une date seule (« 2026-11-13 ») reste telle quelle. */ const sendeTag = (iso) => { const t = String(iso || ""); if (!/T\d{2}:\d{2}/.test(t)) return datum(t); const d = new Date(t); if (isNaN(d.getTime())) return datum(t); return datum(d.toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" })); }; 
 export function gesendetKarte(a, sd = null) {
   const { st, res, mitte } = schritt(a.status);
   const von = datum(a.von), bis = datum(a.bis);
@@ -52,7 +52,7 @@ export function gesendetKarte(a, sd = null) {
     // Urlaub/Krank/Sonstige/Gespräch : entscheidGrund, posé par abwesenheitTor.entscheiden — FIX-TEAM 09.11, défaut APRÈS-A).
     // Jamais `grund` : pour Sonstige il porte au dépôt le texte du MA, qui se lirait comme un motif.
     grund: res === statusWort("abgelehnt") || norm(a.status) === "rueckfrage" ? (String(a.bearbeitungNotiz || a.kollegeGrund || a.entscheidGrund || "").trim() || null) : null,
-    am: datum(a.erstellt || a.ts),
+    am: sendeTag(a.erstellt || a.ts),
   };
 }
 

@@ -146,7 +146,7 @@ describe("n264 UNIT — l'aperçu nomme CHAQUE porteur, avec SA part", () => {
   //  porte l'HISTOIRE : le Journal de `FINALTEST Funkgerät · T12-B` garde quatre
   //  Ausgaben ANNULÉES du 18.08 (23:41 · 2 Bertil, 23:42 · 1 Chris, 23:58 ·
   //  1 Chris, 23:59 · 1 Bertil), dont les STORNO-RÜCKBUCHUNGEN sont bookées par
-  //  le LAGER (`wer` = l'opérateur `wilfried_r@yahoo.fr`, jamais le porteur).
+  //  le LAGER (`wer` = l'opérateur `ma-4@example.invalid`, jamais le porteur).
   //  Le solde du CHANTIER retombait juste, le solde PERSONNEL gardait un
   //  fantôme : Chris pesait 3 au lieu de 1, absorbait tout le disponible, et
   //  l'écran redonnait EXACTEMENT la ligne du défaut — `3 · Chris Tekoh`.
@@ -166,7 +166,7 @@ describe("n264 UNIT — l'aperçu nomme CHAQUE porteur, avec SA part", () => {
     const annule = (id, menge, empf, ts) => ({ id, artikelId: A, typ: "ausgabe", menge,
       baustelle: BAU, empfaenger: empf, storniert: true, ts });
     const rueckLager = (id, menge, ts, stornoVon) => ({ id, artikelId: A, typ: "rueckgabe", menge,
-      baustelle: BAU, wer: "wilfried_r@yahoo.fr", zustand: "einsatzbereit",
+      baustelle: BAU, wer: "ma-4@example.invalid", zustand: "einsatzbereit",
       notiz: "Storno der Ausgabe", quelle: "storno", stornoVon, ts });
     const dr = draussen(zeilen([
       annule("s1", 2, BERTIL, "2026-08-18T21:41:00Z"), rueckLager("r1", 2, "2026-08-18T21:44:00Z", "s1"),
@@ -186,7 +186,7 @@ describe("n264 UNIT — l'aperçu nomme CHAQUE porteur, avec SA part", () => {
     const rate = { id: "f1", artikelId: A, typ: "ausgabe", menge: 2, baustelle: BAU,
       empfaenger: CHRIS, uebergabeArt: "depot", fehlgeschlagen: true, ts: "2026-08-18T21:30:00Z" };
     const rueckLager = { id: "f2", artikelId: A, typ: "rueckgabe", menge: 2, baustelle: BAU,
-      wer: "wilfried_r@yahoo.fr", zustand: "einsatzbereit",
+      wer: "ma-4@example.invalid", zustand: "einsatzbereit",
       quelle: "fehlschlag", fehlschlagVon: "f1", ts: "2026-08-18T21:31:00Z" };
     const dr = draussen(zeilen([rate, rueckLager, AUS_BERTIL]));
     expect(dr.length).toBe(1);

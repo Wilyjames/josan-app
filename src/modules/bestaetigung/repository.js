@@ -24,7 +24,7 @@ import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/
 import { torWache } from "../../lib/torwache.js";
 import { nachZeilenLoeschungReindexieren } from "../../lib/schichtSpeicher.js"; import { abbildNachEinfuegen, abbildNachLoeschung, positionsSchluessel, rueckPositionenNachziehen, faellePositionenNachziehen } from "./positionen.js";   // revue 11.11 (D3)
 import { positionsUmbau } from "../../lib/umzug/d6Ziele.js";   // UMZUG U6 R9 : Umnummerierung über den heutigen Weg
-import { isoWeek, montagVonWeekTag, dayDate, dateLabel } from "../../lib/dates.js";
+import { isoWeek, montagVonWeekTag, dayDate, dateLabel } from "../../lib/dates.js"; import { monatGeschlossenSperre } from "./monatSperre.js";   // AUDIT2-1113 A2-gestes-03
 // AUD-D05-G2-002 (04.11.2026) : le jour de la Schicht, lisible (« Mi 04.11.26 »), pour l'avis de réponse.
 const SCHICHT_TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 const schichtDatumText = (weekTag, tag) => { const d = dayDate(montagVonWeekTag(weekTag), tag);
@@ -179,7 +179,7 @@ const kv = {
     const alt = conf2[k] || { schichten: {} };
     const schichten = materialisiereLegacy({ ...alt.schichten }, conf[k], alleSchichten, k in conf2);
     const ts = new Date().toISOString();
-    const vorher = (schichten[schichtKey] && schichten[schichtKey].st) || "offen";   const altEintrag = schichten[schichtKey] || null;   // HOTFIX 10.11 (Wilfrid) : la réponse que cette écriture remplace — un refus corrigé reste lisible (l.198)
+    const vorher = (schichten[schichtKey] && schichten[schichtKey].st) || "offen";   const altEintrag = schichten[schichtKey] || null;   // HOTFIX 10.11 (Proprietaire) : la réponse que cette écriture remplace — un refus corrigé reste lisible (l.198)
     // PR-dispo-c-06 (11.11.2026) : le geste du MA, REJOUÉ par la file après un 409, ne passe pas
     // par-dessus une décision stellvertretend de la Dispo écrite APRÈS ce geste — l'écran du MA
     // ne le permet pas non plus (carte « abgelehnt » sans bouton). La Dispo garde « la dernière vaut ».
@@ -200,7 +200,7 @@ const kv = {
     if (stellvertretend) {
       eintrag.stellvertretend = true;
       eintrag.erfasst_von = erfasstVon || "";
-      if (grund) eintrag.grund = grund;   if (altEintrag && altEintrag.st === "abgelehnt" && status !== "abgelehnt") eintrag.ablehnung_korrigiert = { st: altEintrag.st, ts: altEintrag.ts || null, grund: altEintrag.grund || null, quelle: altEintrag.quelle || null, ...(altEintrag.stellvertretend ? { stellvertretend: true, erfasst_von: altEintrag.erfasst_von || "" } : {}) };   // HOTFIX 10.11 (Wilfrid) : « rattraper une Schicht abgelehnt, avec Grund » — le refus (motif, heure, source) voyage dans la nouvelle entrée ; rien ne disparaît
+      if (grund) eintrag.grund = grund;   if (altEintrag && altEintrag.st === "abgelehnt" && status !== "abgelehnt") eintrag.ablehnung_korrigiert = { st: altEintrag.st, ts: altEintrag.ts || null, grund: altEintrag.grund || null, quelle: altEintrag.quelle || null, ...(altEintrag.stellvertretend ? { stellvertretend: true, erfasst_von: altEintrag.erfasst_von || "" } : {}) };   // HOTFIX 10.11 (Proprietaire) : « rattraper une Schicht abgelehnt, avec Grund » — le refus (motif, heure, source) voyage dans la nouvelle entrée ; rien ne disparaît
     }
     schichten[schichtKey] = eintrag;
     // §3.4 : répondre à UNE Schicht, c'est aussi l'avoir vue. Sans cette
@@ -227,7 +227,7 @@ const kv = {
     return eintrag;
   },
 
-  // 02.09.2026 — décision de Wilfrid, les 245 : LE VERROU RÉTROACTIF DE LA
+  // 02.09.2026 — décision de Proprietaire, les 245 : LE VERROU RÉTROACTIF DE LA
   // SEMAINE EST POSÉ, ET IL EST POSÉ À LA PORTE — `wocheBestaetigen.pruefen`
   // (befehle.js), exactement là où la porte UNITAIRE porte déjà le §3.4
   // (befehle.js l.74-78). Ce que cela remplace : « la règle rétroactive vit
@@ -341,7 +341,7 @@ async function rpcWoche({ monday }) {
 //  Façade
 // ============================================================
 // revue 11.11 (D3, positionen.js) : les retours (state:warueck) et les cas (state:planungsfaelle) suivent la renumérotation de state:conf2 — sinon « Rückgängig » répond « übersprungen ». Appelé DANS la file de state:conf2 (celle de rueckRepository aussi).
-/** D2 (revue 11.11, POUR WILFRID) — interrupteur `read_from["bestaetigung:woche_ablehnung_kommend"] = "an"` (docs/schalter/bestaetigung-woche-ablehnung.md). AUS : comportement d'hier, byte pour byte. */
+/** D2 (revue 11.11, POUR PROPRIETAIRE) — interrupteur `read_from["bestaetigung:woche_ablehnung_kommend"] = "an"` (docs/schalter/bestaetigung-woche-ablehnung.md). AUS : comportement d'hier, byte pour byte. */
 export const WOCHE_ABLEHNUNG_KOMMEND = "bestaetigung:woche_ablehnung_kommend";
 const wocheAblehnungNurKommend = (rueck) => !!(rueck && rueck.umfang === "woche" && rueck.antwort === "abgelehnt") && (() => { try { return schalterAn(WOCHE_ABLEHNUNG_KOMMEND); } catch { return false; } })();
 async function positionenNachziehen(tag, abbildFuer) { const [rueck, faelle] = await Promise.all([sGet(RUECK_KEY, []), sGet(FAELLE_KEY, [])]); const abbild = abbildFuer(positionsSchluessel(rueck, faelle, tag)); const r = rueckPositionenNachziehen(rueck, tag, abbild); const f = faellePositionenNachziehen(faelle, tag, abbild); if (r.geaendert) await sSet(RUECK_KEY, r.liste); if (f.geaendert) await sSet(FAELLE_KEY, f.liste); return { rueck: r.geaendert, faelle: f.geaendert }; }
@@ -566,7 +566,7 @@ const _bestaetigungRepositoryRoh = {
   //  change de place sans que personne dise pourquoi — et celui qui ne trouve
   //  rien à faire, qui rendait « ok ».
   //
-  //  Règle de Wilfrid pour cette campagne : une écriture refusée faute de motif
+  //  Règle de Proprietaire pour cette campagne : une écriture refusée faute de motif
   //  l'est sur TOUS les chemins de la fonction. Le motif se demande une fois, à
   //  l'écran qui efface la rangée (`delPersonenZeile`, App.jsx l.9390-9398, qui
   //  pose « leere Zeile » quand la rangée ne porte aucun nom) : aucun appel de
@@ -655,7 +655,7 @@ const _rueckRepositoryRoh = {
     // on rend ce qui est rangé.
     const schon = rueck && rueck.id ? (all || []).find((r) => r && r.id === rueck.id) : null;
     if (schon) return schon;
-    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — LE MEME
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — LE MEME
     // RETOUR NE SE TRANSCRIT PAS DEUX FOIS, Y COMPRIS QUAND LA TRANSCRIPTION
     // EST NEUVE. La garde du dessus est armee par l'`id` du retour, et une
     // transcription a la main n'en apporte pas : elle en RECOIT un a sa
@@ -705,7 +705,7 @@ const _rueckRepositoryRoh = {
    *  MÊME horodatage sous la même clé, et `stufeFuer` sautait de 1 à 3 —
    *  c'est-à-dire directement à l'escalade Teamleiter — pour un homme relancé
    *  une seule fois. Le verrou `busy` de l'écran est un useState : il protège
-   *  l'écran, pas le magasin. RÈGLE RETENUE PAR WILFRID (02.09.2026) : bug
+   *  l'écran, pas le magasin. RÈGLE RETENUE PAR PROPRIETAIRE (02.09.2026) : bug
    *  franc — deux relances du même instant comptent pour UN cran. Le geste,
    *  pas le nombre d'appels ni le nombre de cellules : deux orthographes d'un
    *  même nom retombent sur la même clé (n°345) et n'y posent qu'un rappel.
@@ -728,7 +728,7 @@ const _rueckRepositoryRoh = {
       // retry hors-ligne rejoué) tombent presque jamais sur la MÊME
       // milliseconde — ils empilaient donc deux crans pour un homme relancé
       // une seule fois, et `stufeFuer` sautait à l'escalade Teamleiter. La
-      // règle de Wilfrid parle du GESTE : on dédoublonne sur une FENÊTRE.
+      // règle de Proprietaire parle du GESTE : on dédoublonne sur une FENÊTRE.
       if (bisher.some((b) => Math.abs(Date.parse(ts) - Date.parse(b)) < REJEU_FENSTER_MS)) continue;
       neu[k] = [...bisher, ts];
       erinnert.push(n);
@@ -744,7 +744,7 @@ const _rueckRepositoryRoh = {
     return (namen || []).length;
   },
 
-  /** 12.10.2026 — Wilfrid : « le chemin retour doit pouvoir se faire ».
+  /** 12.10.2026 — Proprietaire : « le chemin retour doit pouvoir se faire ».
    *  Reprend une décision validée : chaque Schicht qu'elle a écrite retrouve
    *  son entrée d'avant (`vorher`), sauf celles auxquelles quelqu'un a
    *  répondu depuis (`nimmRueckZurueck`). Le retour reste au registre, marqué
@@ -762,7 +762,7 @@ const _rueckRepositoryRoh = {
     const conf2 = await sGet(CONF2_KEY, {});
     const k = wKey(rueck.tag, rueck.name);
     const alt = conf2[k] || { schichten: {} };
-    const { schichten, wiederhergestellt, uebersprungen } = nimmRueckZurueck(alt.schichten, rueck);
+    const { schichten, wiederhergestellt, uebersprungen } = nimmRueckZurueck(alt.schichten, rueck); await monatGeschlossenSperre(week, wiederhergestellt);   // AUDIT2-1113 A2-gestes-03
     const ts = new Date().toISOString();
     if (wiederhergestellt.length)
       await sSet(CONF2_KEY, { ...conf2, [k]: { ...alt, ts, schichten } });
@@ -807,13 +807,13 @@ const _rueckRepositoryRoh = {
       // n°321 : même appariement que `rueck.js` — retour SAISI contre cellule.
       .filter((e) => (e.wirk.zaehlt || e.unbestaetigt) && gleicherName(e.name, rueck.name))
       .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));
-    const vorbeiAusgelassen = [];   // D2 (POUR WILFRID, interrupteur AUS) : « Ganze Woche abgelehnt » ne touche pas une Schicht déjà terminée quand le MA a parlé
+    const vorbeiAusgelassen = [];   // D2 (POUR PROPRIETAIRE, interrupteur AUS) : « Ganze Woche abgelehnt » ne touche pas une Schicht déjà terminée quand le MA a parlé
     const anwendungen = gedeckteEinsaetze(week, rueck)
       .filter((e) => { if (!wocheAblehnungNurKommend(rueck)) return true; const en = schichtEnde(e, week.monday); const gesagt = new Date(rueck.empfangen_am || rueck.erfasst_am || Date.now()); if (en && Number.isFinite(gesagt.getTime()) && en <= gesagt) { vorbeiAusgelassen.push(sKey(e)); return false; } return true; })
       .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));
     const basis = materialisiereLegacy({ ...alt.schichten }, conf[k], alle, k in conf2);
     const jetzt = new Date();
-    const { schichten, angewendet, uebersprungen } = wendeRueckAn(basis, rueck, anwendungen);
+    const { schichten, angewendet, uebersprungen } = wendeRueckAn(basis, rueck, anwendungen); await monatGeschlossenSperre(week, angewendet);   // AUDIT2-1113 A2-gestes-03 : un mois clos ne bouge plus, par AUCUNE porte
     if (angewendet.length)
       await sSet(CONF2_KEY, { ...conf2, [k]: { ...alt, ts: jetzt.toISOString(), schichten } });
     // 12.10.2026 — l'état d'AVANT, Schicht par Schicht : c'est lui que le
@@ -846,7 +846,7 @@ const _rueckRepositoryRoh = {
 
   /** Refus Einsatzleiter : le retour est rejeté, rien n'est appliqué (tracé).
    *
-   *  04.09.2026 (règle de Wilfrid, audit A1-20) — l'écran demande désormais un
+   *  04.09.2026 (règle de Proprietaire, audit A1-20) — l'écran demande désormais un
    *  MOTIF avant de jeter la réponse d'un Mitarbeiter. Il se garde sur le
    *  retour et part au Verlauf : sans lui, le registre dirait « verworfen »
    *  sans que personne puisse dire pourquoi la parole du MA n'a pas été

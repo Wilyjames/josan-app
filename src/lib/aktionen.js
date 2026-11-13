@@ -194,7 +194,7 @@ export function meldungPrioritaet(meldung = {}, { heute = new Date() } = {}, reg
 
   // ------------------------------------------------------------
   //  n°358 — LE SCORE ENTEND LE DÉCLARÉ (Wortlaut 167, décision de
-  //  Wilfrid du 26.08 : « q12) a) c) »).
+  //  Proprietaire du 26.08 : « q12) a) c) »).
   //
   //  MESURÉ le 21.08 (concordance 0/12) : les six critères dynamiques
   //  ignoraient le mot que l'ÉMETTEUR avait déclaré — un « kritisch »

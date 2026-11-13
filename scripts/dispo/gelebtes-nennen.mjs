@@ -1,9 +1,9 @@
 // ============================================================
 //  LE PAS 2 DE LA CLAUSE 377 — NOMMER LE VÉCU AVANT DE SUPPRIMER.
 //
-//  « on supprime mais avant on sauvegarde » (Wilfrid, 07.10.2026). La
+//  « on supprime mais avant on sauvegarde » (Proprietaire, 07.10.2026). La
 //  procédure ajoute, au pas 2 : un Kasten qui porte un acte VÉCU ne se supprime
-//  pas sans que Wilfrid le voie NOMMÉ. La clause 375 dit que le vécu ne se
+//  pas sans que Proprietaire le voie NOMMÉ. La clause 375 dit que le vécu ne se
 //  copie pas ; il ne s'efface pas davantage par commodité.
 //
 //  CE QUE CE SCRIPT LIT. Un fichier de sauvegarde (le pas 1), c'est à dire une
@@ -58,7 +58,7 @@
 //
 //  Ignorer LN pour rendre le rapport « propre » serait choisir au hasard de
 //  perdre la seconde sorte. Le pas 2 dit « un Kasten qui porte du VÉCU ne se
-//  supprime pas sans que Wilfrid le voie NOMMÉ » : l'outil nomme, l'homme
+//  supprime pas sans que Proprietaire le voie NOMMÉ » : l'outil nomme, l'homme
 //  tranche, et la signature lui donne de quoi trancher vite.
 //  ──────────────────────────────────────────────────────────────────────────
 //
@@ -69,7 +69,7 @@
 //    0  aucune trace de vécu DANS LES CASES ; les trois sources hors cellule
 //       restent à vérifier à la main, et le script le redit.
 //    1  du vécu est trouvé et NOMMÉ : la suppression s'arrête ici et remonte
-//       à Wilfrid.
+//       à Proprietaire.
 //    2  le fichier n'a pas pu être lu, ou il ne porte aucune semaine.
 // ============================================================
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
@@ -242,7 +242,7 @@ function main() {
       "  lecture du classeur elle est vraie d'avance — le parseur ne pose jamais",
       "  d'identifiant — et ne prouve donc rien.",
       "",
-      "Ces Kästen remontent à Wilfrid NOMMÉS, un par un. La clause 375 dit que",
+      "Ces Kästen remontent à Proprietaire NOMMÉS, un par un. La clause 375 dit que",
       "le vécu ne se copie pas ; il ne s'efface pas davantage par commodité.",
       `Rapport : ${ziel}`,
     ].join("\n"));

@@ -36,7 +36,7 @@
     "anzahl": 1
    },
    "profil": "master",
-   "wer": "Wilfrid Nya",
+   "wer": "Proprietaire",
    "rolle": "master",
    "woche": "2026-11-23",
    "jetzt": "2026-11-28T10:00:00.000Z"
@@ -50,7 +50,7 @@
     }
    ]
   },
-  "text": "Wilfrid Nya : un dossier de décision (state:dossiers) sur un fait de la file (ici « Tankbeleg fehlt » de VT2609-B04), au stand « offen » (dossierRepository.anlegen), passage du geste"
+  "text": "Proprietaire : un dossier de décision (state:dossiers) sur un fait de la file (ici « Tankbeleg fehlt » de VT2609-B04), au stand « offen » (dossierRepository.anlegen), passage du geste"
  },
  "varianten": [
   {

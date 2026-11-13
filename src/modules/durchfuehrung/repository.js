@@ -283,7 +283,7 @@ const _durchfuehrungRepositoryRoh = {
     // (vt2609-welt, « aucune ligne acceptée sans rien écrire ») a compté une
     // porte d'argent qui ACCEPTE dans un mois clos sans écrire — la base de
     // la décision de phase F changée par une clause à moi. La famille entière
-    // appartient à Wilfrid : dans un mois clos, la porte refuse ou passe par
+    // appartient à Proprietaire : dans un mois clos, la porte refuse ou passe par
     // la porte de service motivée, même pour une répétition ; le no-op ne
     // vaut que là où écrire serait permis.
     const korrektur = await korrekturKontext({ schichtDatum, rolle, notiz, grundId: grund });
@@ -331,7 +331,7 @@ const _durchfuehrungRepositoryRoh = {
     // lignes plus haut). Il se journalise TOUJOURS. La distinction reste : le
     // cas clos garde son nom `korrektur_<art>`, l'ordinaire prend le sien.
     // 02.09.2026, agents · Q20 — « on ne journalise pas un no-op » (tranché
-    // par Wilfrid). 18.10.2026 : le no-op se reconnaît désormais EN HAUT de la
+    // par Proprietaire). 18.10.2026 : le no-op se reconnaît désormais EN HAUT de la
     // porte, avant l'écriture et avant le verrou (n°465) — arrivé ici, le
     // geste a toujours changé quelque chose, et sa ligne part toujours.
     {

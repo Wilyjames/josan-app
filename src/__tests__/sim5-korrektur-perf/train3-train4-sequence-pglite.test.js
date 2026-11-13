@@ -19,7 +19,7 @@
 //      4. 20261022224000 (O4)        — push_probe_anfordern part tout de suite
 //      5. 20261022233000 (Istzeiten) — matrice += azkkorrektur, lohnsonderfall (lohn)
 //      6. 20261023000000 (O4)        — notification_upsert, idempotence de sens
-//      7. 20261023001500 (O6)        — matrice += nachfassen (qm), posée sur mot de Wilfrid
+//      7. 20261023001500 (O6)        — matrice += nachfassen (qm), posée sur mot de Proprietaire
 //    TRAIN 4 (rapportées ici depuis leurs branches propres, OCTET POUR OCTET,
 //    pour que CE banc puisse les rejouer ensemble — voir le commit) :
 //      8. 20261023002000 (O4, sim5/korrektur-o4) — glocke_senden : plus de

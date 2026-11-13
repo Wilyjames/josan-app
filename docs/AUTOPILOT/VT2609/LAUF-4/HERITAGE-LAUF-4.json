@@ -15,7 +15,7 @@
       "2027-01-06",
       "2027-01-07"
     ],
-    "decision": "Wilfrid, 11.10.2026 au soir : « 21 jours avec les jours d'hiver ciblés »"
+    "decision": "Proprietaire, 11.10.2026 au soir : « 21 jours avec les jours d'hiver ciblés »"
   },
   "regeln": {
     "histoire": "le chemin de code existe aujourd'hui et une ligne du Drehbuch v3 (DREHBUCH-14-TAGE.json, jours 1 à 14) joue la situation : le geste converti qui porte cette herkunft doit lire ce que dit pruefen",
@@ -24,7 +24,7 @@
     "ecarte": "motif écrit : doublon (d une ligne gardée), instrument (défaut de l’outil de test), monde (défaut du jeu de données), question (rétracté, question de code sans comportement à jouer, ou question métier ouverte), perime (le chemin n’existe plus, preuve), retire (le constat a été retiré par sa source), hors-app",
     "methode": "suffixe +fonction : la fonction de la Seitenabdeckung retenue est jouée par son ancre sur cette ligne de l'histoire (champ fonction) ; code : rattachement par le fichier de code (l'écran de la fonction ou de la ligne d'histoire touche le même fichier, imports suivis sur deux pas) ; texte : rapprochement par les mots (cosinus) ; porte : une porte du Gate Sweep du même fichier ; code-faible et texte-faible : meilleur candidat sous le seuil, à relire en premier ; main : décision prise à la main ; geste : porté par un geste d'hiver",
     "attendus": "aucune valeur attendue ne vient d'un test passé : pruefen dit une relation ou une ancre, les nombres viennent de l'oracle dérivé (lot K3)",
-    "kontrolle": "le champ kontrolle d’une ligne porte le verdict du relevé dans le code, sa date, sa preuve et son explication. Verdicts : corrige, present, partiel, disparu, pas-un-defaut-de-l-app, indecis, et defaut-a-jouer (constat confirmé par l’exécution, que Wilfrid traite après le LAUF 4 : le test le joue, il ne le répare pas). Un verdict present ou partiel nomme sa gravité et ce qu on lit à l’écran. La forme est gardée par le cas ⑪ de src/__tests__/lauf4/heritage.test.js."
+    "kontrolle": "le champ kontrolle d’une ligne porte le verdict du relevé dans le code, sa date, sa preuve et son explication. Verdicts : corrige, present, partiel, disparu, pas-un-defaut-de-l-app, indecis, et defaut-a-jouer (constat confirmé par l’exécution, que Proprietaire traite après le LAUF 4 : le test le joue, il ne le répare pas). Un verdict present ou partiel nomme sa gravité et ce qu on lit à l’écran. La forme est gardée par le cas ⑪ de src/__tests__/lauf4/heritage.test.js."
   },
   "quellen": [
     {
@@ -344,7 +344,7 @@
         "gravite": "droits",
         "banc": "src/__tests__/szenario.06-verwaltung.test.js:335 ; src/modules/datencenter/__tests__/agenten-r22-zuordnung-korb-und-rolle.test.js:192",
         "lire_a_l_ecran": "Profil material ou statistiker, écran Datencenter : en vue Mein Bereich les trois catégories confidentielles n'apparaissent pas. Après un clic sur Ganzes Haus, la catégorie Krank- & Urlaubsnachweise liste les lignes Krankmeldung / AU avec le nom de la personne et la date, et les Nachweise du personnel viennent aussi, tandis qu'aucune Lohnabrechnung n'est listée.",
-        "note": "Lu dans le code et les migrations, pas joué sur une base : le contenu du fichier passe par getFile, dont la serrure n'a pas été relue ici. Aucun banc ne joue le bouton Ganzes Haus (les deux bancs cités ne testent que le filtre par défaut). La migration du 09.10 qui retire lohn.select au statistiker est annoncée comme à appliquer en production à la main de Wilfrid."
+        "note": "Lu dans le code et les migrations, pas joué sur une base : le contenu du fichier passe par getFile, dont la serrure n'a pas été relue ici. Aucun banc ne joue le bouton Ganzes Haus (les deux bancs cités ne testent que le filtre par défaut). La migration du 09.10 qui retire lohn.select au statistiker est annoncée comme à appliquer en production à la main de Proprietaire."
       },
       "methode": "code+fonction",
       "score": 0.096,
@@ -353,7 +353,7 @@
         "nummer": "n468",
         "banc": "src/__tests__/n468-ganzes-haus-hob-den-schleier.test.js",
         "was": "« Ganzes Haus » élargit la vue à ce que le profil a le DROIT de voir (`sichtbareKategorien`), jamais au delà : la santé et la paie d'autrui restent fermées. Reste hors correctif, car migration RLS : `state:antraege` lisible en REST par tout compte connecté.",
-        "ordre": "Wilfrid, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
+        "ordre": "Proprietaire, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
       }
     },
     {
@@ -715,7 +715,7 @@
           "symbol": "weg"
         }
       ],
-      "pruefen": "À l'écran, sous einsatzleiter ; ancre einsatzleiter-antr-krank-decider : 13 étapes: Speyer Bf sans LN depuis 9 jours, réclamation à Franck, relance après 3 jours, LN du mauvais jour réaffecté puis accepté, facture du 20 au 24 affectée à tous les chantiers de même A-Nummer, Postfach, recette, doublon supprimé avec trace.",
+      "pruefen": "À l'écran, sous einsatzleiter ; ancre einsatzleiter-antr-krank-decider : 13 étapes: Speyer Bf sans LN depuis 9 jours, réclamation à Fabian, relance après 3 jours, LN du mauvais jour réaffecté puis accepté, facture du 20 au 24 affectée à tous les chantiers de même A-Nummer, Postfach, recette, doublon supprimé avec trace.",
       "methode": "code+fonction",
       "score": 0.143
     },
@@ -5126,7 +5126,7 @@
       "art": "szenario",
       "quelle": "docs/200-SZENARIEN.md",
       "ort": "l.117",
-      "titel": "Franck, qui habite Karlsruhe, n'est pas embarqué de force, et on dit pourquoi",
+      "titel": "Fabian, qui habite Karlsruhe, n'est pas embarqué de force, et on dit pourquoi",
       "entscheidung": "element",
       "tag": "2026-11-28",
       "profil": "einsatzleiter",
@@ -5169,7 +5169,7 @@
       "art": "szenario",
       "quelle": "docs/200-SZENARIEN.md",
       "ort": "l.119",
-      "titel": "Anna saisit le permis de Daniel, l'affectation passe alors",
+      "titel": "Anna saisit le permis de Dorian, l'affectation passe alors",
       "entscheidung": "histoire",
       "tag": "2026-11-29",
       "profil": "einsatzleiter",
@@ -5188,7 +5188,7 @@
       "art": "szenario",
       "quelle": "docs/200-SZENARIEN.md",
       "ort": "l.120",
-      "titel": "Daniel est prévenu par la cloche qu'il a la voiture",
+      "titel": "Dorian est prévenu par la cloche qu'il a la voiture",
       "entscheidung": "histoire",
       "tag": "2026-11-29",
       "profil": "einsatzleiter",
@@ -5208,7 +5208,7 @@
       "art": "szenario",
       "quelle": "docs/200-SZENARIEN.md",
       "ort": "l.121",
-      "titel": "le Fuhrpark retire la voiture à Daniel pour la donner à Teddy, Daniel l'apprend",
+      "titel": "le Fuhrpark retire la voiture à Dorian pour la donner à Timon, Dorian l'apprend",
       "entscheidung": "histoire",
       "tag": "2026-11-30",
       "profil": "fuhrpark",
@@ -5276,7 +5276,7 @@
       "art": "szenario",
       "quelle": "docs/200-SZENARIEN.md",
       "ort": "l.124",
-      "titel": "la Fahrt part avec la bonne voiture, et Teddy monte dedans",
+      "titel": "la Fahrt part avec la bonne voiture, et Timon monte dedans",
       "entscheidung": "histoire",
       "tag": "2026-11-29",
       "profil": "fahrgemeinschaft",
@@ -5508,7 +5508,7 @@
       "art": "szenario",
       "quelle": "docs/200-SZENARIEN.md",
       "ort": "l.137",
-      "titel": "le matériel DÉPOSÉ sur place attend l'accusé de Daniel, et il le donne",
+      "titel": "le matériel DÉPOSÉ sur place attend l'accusé de Dorian, et il le donne",
       "entscheidung": "element",
       "tag": "2026-11-28",
       "profil": "material",
@@ -5653,7 +5653,7 @@
       "art": "szenario",
       "quelle": "docs/200-SZENARIEN.md",
       "ort": "l.143",
-      "titel": "le soir, Daniel rend le matériel avec photo, la Prüfung s'ouvre",
+      "titel": "le soir, Dorian rend le matériel avec photo, la Prüfung s'ouvre",
       "entscheidung": "histoire",
       "tag": "2026-11-26",
       "profil": "projektmanager",
@@ -5678,7 +5678,7 @@
       "art": "szenario",
       "quelle": "docs/200-SZENARIEN.md",
       "ort": "l.147",
-      "titel": "Teddy demande 300 € d'avance depuis son téléphone",
+      "titel": "Timon demande 300 € d'avance depuis son téléphone",
       "entscheidung": "histoire",
       "tag": "2026-11-28",
       "profil": "mitarbeiter",
@@ -6277,7 +6277,7 @@
       "art": "szenario",
       "quelle": "docs/200-SZENARIEN.md",
       "ort": "l.196",
-      "titel": "Daniel demande du carburant pour son trajet",
+      "titel": "Dorian demande du carburant pour son trajet",
       "entscheidung": "histoire",
       "tag": "2026-11-30",
       "profil": "lohn",
@@ -7312,7 +7312,7 @@
           "symbol": "steuerklasseVon"
         }
       ],
-      "pruefen": "À l'écran, sous lohn ; ancre lohn-monat-ouvrir : steuerklasseVon lit la classe du MA (1 pour Daniel, 4 pour Lili) jusqu'à l'export ; une Schicht sans statut reste une prestation normale (lohn vrai).",
+      "pruefen": "À l'écran, sous lohn ; ancre lohn-monat-ouvrir : steuerklasseVon lit la classe du MA (1 pour Dorian, 4 pour Lili) jusqu'à l'export ; une Schicht sans statut reste une prestation normale (lohn vrai).",
       "methode": "code",
       "score": 0.271
     },
@@ -14073,7 +14073,7 @@
       "entscheidung": "ecarte",
       "motif": {
         "code": "monde",
-        "texte": "contrôlé dans le code le 11.10.2026 : ce n'est pas un défaut de l'app mais du jeu de données de test. Le constat vient de la mesure de la campagne VT2609 : dans le monde de test d'alors, l'Ausgangstabelle n'était pas chargée, donc RechnungAbgleich affichait son message vide. Le code charge state:rechnreg pour tous les profils et ne l'écrit que par l'import xlsx de FinanzenView (écran de master, chefin, teamleiter, statistiker), ce qui correspond à la demande de Wilfrid d'importer le registre dans le module statistique. Les dumps de la campagne (WELT-D0-DUMP.json) portent ensuite un state:rechnreg de huit lignes dont RE-VT2609-9005, RE-VT2609-9003-N1 et RE-VT2609-9007 : il manquait la donnée et le geste d'import dans le Drehbuch, pas une fonction de l'app.",
+        "texte": "contrôlé dans le code le 11.10.2026 : ce n'est pas un défaut de l'app mais du jeu de données de test. Le constat vient de la mesure de la campagne VT2609 : dans le monde de test d'alors, l'Ausgangstabelle n'était pas chargée, donc RechnungAbgleich affichait son message vide. Le code charge state:rechnreg pour tous les profils et ne l'écrit que par l'import xlsx de FinanzenView (écran de master, chefin, teamleiter, statistiker), ce qui correspond à la demande de Proprietaire d'importer le registre dans le module statistique. Les dumps de la campagne (WELT-D0-DUMP.json) portent ensuite un state:rechnreg de huit lignes dont RE-VT2609-9005, RE-VT2609-9003-N1 et RE-VT2609-9007 : il manquait la donnée et le geste d'import dans le Drehbuch, pas une fonction de l'app.",
         "preuve": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl:1 : Noch kein Rechnungsausgang geladen"
       },
       "kontrolle": {
@@ -14084,7 +14084,7 @@
           "src/legacy/App.jsx:1740 : lade(\"state:rechnreg\",setRechnregS,{stand:\"\",rows:[]})",
           "src/legacy/App.jsx:16705 : const upReg=(e)=>{const f=e.target.files&&e.target.files[0];if(!f)return;"
         ],
-        "explication": "Le constat vient de la mesure de la campagne VT2609 : dans le monde de test d'alors, l'Ausgangstabelle n'était pas chargée, donc RechnungAbgleich affichait son message vide. Le code charge state:rechnreg pour tous les profils et ne l'écrit que par l'import xlsx de FinanzenView (écran de master, chefin, teamleiter, statistiker), ce qui correspond à la demande de Wilfrid d'importer le registre dans le module statistique. Les dumps de la campagne (WELT-D0-DUMP.json) portent ensuite un state:rechnreg de huit lignes dont RE-VT2609-9005, RE-VT2609-9003-N1 et RE-VT2609-9007 : il manquait la donnée et le geste d'import dans le Drehbuch, pas une fonction de l'app.",
+        "explication": "Le constat vient de la mesure de la campagne VT2609 : dans le monde de test d'alors, l'Ausgangstabelle n'était pas chargée, donc RechnungAbgleich affichait son message vide. Le code charge state:rechnreg pour tous les profils et ne l'écrit que par l'import xlsx de FinanzenView (écran de master, chefin, teamleiter, statistiker), ce qui correspond à la demande de Proprietaire d'importer le registre dans le module statistique. Les dumps de la campagne (WELT-D0-DUMP.json) portent ensuite un state:rechnreg de huit lignes dont RE-VT2609-9005, RE-VT2609-9003-N1 et RE-VT2609-9007 : il manquait la donnée et le geste d'import dans le Drehbuch, pas une fonction de l'app.",
         "note": "Reste mineur côté app, confort seulement : le message vide de RechnungAbgleich (l.159 et l.190) envoie lnb vers Tab Daten, onglet qu'il ne voit pas, alors que BaustellenPostfach (l.493) dit Finanzen. Ouvrir l'import à lnb serait une décision de droits, pas un correctif de défaut. L'état réel du staging n'a pas été relu, seulement les dumps du dépôt."
       }
     },
@@ -14203,7 +14203,7 @@
         "nummer": "n469",
         "banc": "src/__tests__/n469-die-schulung-war-eine-dauer-ohne-stunden.test.js",
         "was": "La durée d'une journée de formation se saisit, la porte la garde, la règle refuse hors 0 à 24, la paie la lit ; le vide garde la journée du contrat, donc aucune Schulung déjà saisie ne change de valeur.",
-        "ordre": "Wilfrid, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
+        "ordre": "Proprietaire, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
       }
     },
     {
@@ -14353,7 +14353,7 @@
         "nummer": "n475",
         "banc": "src/modules/antraege/__tests__/n475-die-art-des-antrags-blieb-deutsch.test.js",
         "was": "Le type reste allemand au MAGASIN (c'est la langue du magasin) et se montre traduit : `antragDetailTeile` découpe la clef à traduire du texte de l'homme. Deux des quatre types n'avaient aucune traduction, elles sont posées.",
-        "ordre": "Wilfrid, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
+        "ordre": "Proprietaire, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
       }
     },
     {
@@ -14435,7 +14435,7 @@
         "nummer": "n483",
         "banc": "src/modules/verwaltung/__tests__/n483-das-fehlende-papier-liess-sich-nicht-verlangen.test.js",
         "was": "Une porte de la Verwaltung (`dokumentAnfordern`), et le bouton aux TROIS endroits où elle voit le trou : les deux radars et l'Unterlagenkasten. Pas un appel à la porte du Datencenter, qui exige un document du centre alors que le radar réclame un TYPE. Un manque trouvé en le faisant : le motif de blocage ne portait que le libellé du type, il porte son id. Art. 9 DSGVO : la cloche ne nomme pas le type, l'écran de l'homme montre laquelle.",
-        "ordre": "Wilfrid, 12.10.2026 : « corrige les 3 défauts restants aussi »"
+        "ordre": "Proprietaire, 12.10.2026 : « corrige les 3 défauts restants aussi »"
       }
     },
     {
@@ -14459,7 +14459,7 @@
       "entscheidung": "ecarte",
       "motif": {
         "code": "question",
-        "texte": "rétracté par la source elle-même (Ce constat est la rétractation du défaut app de la ligne 13 ; le re-semis du J0 et le rejeu complet restent à décider par Wilfrid selon la source.) : aucun défaut à garder"
+        "texte": "rétracté par la source elle-même (Ce constat est la rétractation du défaut app de la ligne 13 ; le re-semis du J0 et le rejeu complet restent à décider par Proprietaire selon la source.) : aucun défaut à garder"
       }
     },
     {
@@ -14648,7 +14648,7 @@
         "nummer": "n481",
         "banc": "src/__tests__/n481-das-problem-nahm-den-anderen-das-wort.test.js",
         "was": "Les deux boutons de l'engagement vivent aussi en « Problem » : les portes n'ont jamais regardé le statut, c'était l'écran qui fermait. Et la carte nomme celui qui s'est décommandé, avec son motif.",
-        "ordre": "Wilfrid, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
+        "ordre": "Proprietaire, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
       }
     },
     {
@@ -14723,7 +14723,7 @@
         "nummer": "n480",
         "banc": "src/__tests__/n480-das-bett-das-niemand-waehlen-konnte.test.js",
         "was": "`bettenNamen` rend les noms de lit que la maison CONNAÎT (catalogue plus ce que les séjours écrivent), donc un lit occupé se vise et l'avertissement de la règle 15 devient atteignable. La règle 15 n'est pas touchée.",
-        "ordre": "Wilfrid, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
+        "ordre": "Proprietaire, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
       }
     },
     {
@@ -14806,7 +14806,7 @@
         "nummer": "n485",
         "banc": "src/modules/chat/__tests__/n485-ein-faden-pro-baustelle.test.js",
         "was": "Un fil par (semaine, CHANTIER) : les Kästen d'un même nom partagent le fil du plus petit index, l'équipe est l'union, le jeton des heures les dit toutes. AUCUNE MIGRATION : les messages écrits sous les autres index sont LUS avec les autres, dans les deux sens (une cloche visant un ancien fil ouvre la conversation entière) ; en mode tables les deux index résolvaient déjà la même ligne de konversationen, d'où le dédoublonnage par id. Un Kasten sans nom ne fusionne avec personne.",
-        "ordre": "Wilfrid, 12.10.2026 : « corrige les 3 défauts restants aussi »"
+        "ordre": "Proprietaire, 12.10.2026 : « corrige les 3 défauts restants aussi »"
       }
     },
     {
@@ -14847,7 +14847,7 @@
         "nummer": "n484",
         "banc": "src/lib/__tests__/n484-die-schreiblast-des-lebenden-fensters.test.js",
         "was": "Même remède que la clause 480, sur l'autre moitié du constat : `state:eventlog` devient la tranche du JOUR EN COURS (même nom, même forme, même rôle, donc aucun lecteur ni banc semeur ne bouge), les jours d'avant vivent sous `state:eventlog_tag_<jour>`, et `verlaufListe()` rassemble. Mesuré sur cent actes avec le harnais de la clause 480 et un témoin gelé tiré de git : 21 004 995 octets avant, 1 540 395 après, 13,6 fois moins. La fenêtre se vide par paquets de cinquante avant de dépasser sa borne, parce que la retirer à l'entrée près réécrivait la tranche la plus ancienne à chaque acte — le défaut déplacé, mesuré et jeté.",
-        "ordre": "Wilfrid, 12.10.2026 : « corrige les 3 défauts restants aussi »"
+        "ordre": "Proprietaire, 12.10.2026 : « corrige les 3 défauts restants aussi »"
       }
     },
     {
@@ -14888,7 +14888,7 @@
         "nummer": "n470",
         "banc": "src/__tests__/n470-der-verbuchte-betrag-nannte-seinen-ausweg-nicht.test.js",
         "was": "Le verrou reste et la correction passe toujours par le Beleg ; seul le refus nomme la sortie, et le garde mort est nommé pour ce qu'il est, une seconde barrière.",
-        "ordre": "Wilfrid, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
+        "ordre": "Proprietaire, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
       }
     },
     {
@@ -14939,7 +14939,7 @@
         "nummer": "n479",
         "banc": "src/modules/chat/__tests__/n479-die-pastille-schwieg-wenn-sie-nicht-oeffnete.test.js",
         "was": "Le geste qui n'aboutit pas le dit à l'écran, là où le doigt a appuyé, et s'efface à l'essai suivant ; la ligne du journal technique reste et le motif voyage dans le `title`.",
-        "ordre": "Wilfrid, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
+        "ordre": "Proprietaire, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
       }
     },
     {
@@ -14962,7 +14962,7 @@
           "symbol": "anderer_tag"
         }
       ],
-      "pruefen": "À l'écran, sous mitarbeiter ; ancre lohn-freigabe-zurueck : La Kraftstoff-Anfrage nr 22 de M07 est posée sur un jour travaillé de M07 (ou la décision de Wilfrid dit qu'elle est voulue le jour d'une AU) ; la Freigabe lit la carte sans BLOCKED, ou avec l'écart de jour mesuré (anderer_tag) quand une seule carte ouverte existe.",
+      "pruefen": "À l'écran, sous mitarbeiter ; ancre lohn-freigabe-zurueck : La Kraftstoff-Anfrage nr 22 de M07 est posée sur un jour travaillé de M07 (ou la décision de Proprietaire dit qu'elle est voulue le jour d'une AU) ; la Freigabe lit la carte sans BLOCKED, ou avec l'écart de jour mesuré (anderer_tag) quand une seule carte ouverte existe.",
       "methode": "texte",
       "score": 0.273
     },
@@ -15015,7 +15015,7 @@
         "nummer": "n478",
         "banc": "src/modules/kraftstoff/__tests__/n478-die-karte-sagte-nicht-dass-sie-sendet.test.js",
         "was": "Un jeton nomme l'instant à côté du statut qu'il explique, et les trois boutons de décision disent ce qu'ils font. Aucune règle d'argent touchée, la porte n'est pas devancée ; la double décision était déjà impossible à la porte.",
-        "ordre": "Wilfrid, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
+        "ordre": "Proprietaire, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
       }
     },
     {
@@ -15121,7 +15121,7 @@
       "art": "defaut",
       "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
       "ort": "ligne 40",
-      "titel": "Cinq clés i18n portent le mot français « Barème » dans l'interface allemande (BaremEditor, bandeau du Wochenplan) : un choix de vocabulaire à trancher par Wilfrid, non corrigé.",
+      "titel": "Cinq clés i18n portent le mot français « Barème » dans l'interface allemande (BaremEditor, bandeau du Wochenplan) : un choix de vocabulaire à trancher par Proprietaire, non corrigé.",
       "entscheidung": "histoire",
       "tag": "2026-11-29",
       "profil": "einsatzleiter",
@@ -15131,7 +15131,7 @@
         "src/legacy/App.jsx:524",
         "src/legacy/App.jsx:515"
       ],
-      "pruefen": "À l'écran, sous einsatzleiter ; ancre einsatzleiter-plan-stellungnahme-banner : L'éditeur de barème et le bandeau du Wochenplan se lisent avec le mot décidé par Wilfrid (« Barème » conservé ou « Bewertungsschema » / « Gewichtung »), dans les cinq langues, et le banc audit-sprache-schluessel.test.js n'a plus à le tolérer nommément (liste TOLERE).",
+      "pruefen": "À l'écran, sous einsatzleiter ; ancre einsatzleiter-plan-stellungnahme-banner : L'éditeur de barème et le bandeau du Wochenplan se lisent avec le mot décidé par Proprietaire (« Barème » conservé ou « Bewertungsschema » / « Gewichtung »), dans les cinq langues, et le banc audit-sprache-schluessel.test.js n'a plus à le tolérer nommément (liste TOLERE).",
       "methode": "code+fonction",
       "score": 0.127
     },
@@ -15224,7 +15224,7 @@
       "entscheidung": "ecarte",
       "motif": {
         "code": "instrument",
-        "texte": "contrôlé dans le code le 11.10.2026 : ce n'est pas un défaut de l'app mais de l'outil de test. Le constat est une limite de portée de l'instrument de test (le banc de rendu hors ligne ne voit que les composants de src/modules/*/components), assortie de deux voies que la source renvoyait à Wilfrid. Les faits décrits sont encore vrais dans le code (App.jsx de plus de 21 000 lignes, vues non exportées, window.storage posé à l'import de supabase.js), mais ce n'est pas un comportement fautif de l'app : aucun écran ne montre quoi que ce soit de faux à cause de cela.",
+        "texte": "contrôlé dans le code le 11.10.2026 : ce n'est pas un défaut de l'app mais de l'outil de test. Le constat est une limite de portée de l'instrument de test (le banc de rendu hors ligne ne voit que les composants de src/modules/*/components), assortie de deux voies que la source renvoyait à Proprietaire. Les faits décrits sont encore vrais dans le code (App.jsx de plus de 21 000 lignes, vues non exportées, window.storage posé à l'import de supabase.js), mais ce n'est pas un comportement fautif de l'app : aucun écran ne montre quoi que ce soit de faux à cause de cela.",
         "preuve": "src/__tests__/audit-schirm-rendu.test.js:7 : CE QUE CE BANC FAIT. Il prend les 96 composants d'écran de src/modules/*/components : le constat décrit la portée de cet instrument"
       },
       "kontrolle": {
@@ -15235,9 +15235,9 @@
           "src/__tests__/audit-schirm-rendu.test.js:411 : describe(\"AUDIT · la portée du rendu hors ligne\") : le banc déclare lui-même sa portée",
           "src/legacy/App.jsx:1019 : export default function App({account,onSignOut}={}){ : les vues restent non exportées, le fichier n'exporte que App et des aides"
         ],
-        "explication": "Le constat est une limite de portée de l'instrument de test (le banc de rendu hors ligne ne voit que les composants de src/modules/*/components), assortie de deux voies que la source renvoyait à Wilfrid. Les faits décrits sont encore vrais dans le code (App.jsx de plus de 21 000 lignes, vues non exportées, window.storage posé à l'import de supabase.js), mais ce n'est pas un comportement fautif de l'app : aucun écran ne montre quoi que ce soit de faux à cause de cela.",
+        "explication": "Le constat est une limite de portée de l'instrument de test (le banc de rendu hors ligne ne voit que les composants de src/modules/*/components), assortie de deux voies que la source renvoyait à Proprietaire. Les faits décrits sont encore vrais dans le code (App.jsx de plus de 21 000 lignes, vues non exportées, window.storage posé à l'import de supabase.js), mais ce n'est pas un comportement fautif de l'app : aucun écran ne montre quoi que ce soit de faux à cause de cela.",
         "banc": "src/__tests__/audit-schirm-rendu.test.js (sa portée y est déclarée, bloc d'ouverture et describe l.411)",
-        "note": "Classe D de la source : question de découpage du monolithe à trancher par Wilfrid. Le banc globbe aujourd'hui src/modules/*/components/*.jsx (178 fichiers jsx contre 96 écrans annoncés alors), toujours sans les vues de App.jsx."
+        "note": "Classe D de la source : question de découpage du monolithe à trancher par Proprietaire. Le banc globbe aujourd'hui src/modules/*/components/*.jsx (178 fichiers jsx contre 96 écrans annoncés alors), toujours sans les vues de App.jsx."
       }
     },
     {
@@ -15477,7 +15477,7 @@
           "src/legacy/App.jsx:13098 - <button className=\"ok\" disabled={locked} title={locked?tt(\"📎 zuerst öffnen\"):\"\"} (idem 13099)",
           "src/modules/ln/components/LnManagementView.jsx:564-565 - disabled={mussOeffnen(e)} / title={mussOeffnen(e) ? tt(\"zuerst öffnen\") : \"\"} (idem 567-568)"
         ],
-        "explication": "Wilfrid a donné l'ordre le 11.09 à 18 h et le commit 00d10416d (11.09.2026, 18:29) a posé 50 motifs en title/aria-label, dont les trois exemples du constat, plus un banc AST qui balaie tout src/**/*.jsx. Ce banc exige un title ou un aria-label sur tout <button disabled>, sauf écriture en vol et champ vide, avec une liste d'exceptions vide ; il passe aujourd'hui (3 tests lancés en lecture). Le banc contrôle la présence d'un motif, pas sa justesse, et ne regarde que la balise <button> : la question posée à Wilfrid est donc tranchée et gardée.",
+        "explication": "Proprietaire a donné l'ordre le 11.09 à 18 h et le commit 00d10416d (11.09.2026, 18:29) a posé 50 motifs en title/aria-label, dont les trois exemples du constat, plus un banc AST qui balaie tout src/**/*.jsx. Ce banc exige un title ou un aria-label sur tout <button disabled>, sauf écriture en vol et champ vide, avec une liste d'exceptions vide ; il passe aujourd'hui (3 tests lancés en lecture). Le banc contrôle la présence d'un motif, pas sa justesse, et ne regarde que la balise <button> : la question posée à Proprietaire est donc tranchée et gardée.",
         "banc": "src/__tests__/audit-knopf-ohne-grund.test.js",
         "note": "Limite du banc : il ne voit pas un bouton rendu actif qui refuse au clic (voir #66, LohnBereich). Les six langues : la phrase 'Bitte zuerst den hochgeladenen Beleg öffnen' a ses 5 traductions dans src/i18n.auto.js. Les numéros de ligne du constat (8269, 454) ne valent plus : les sites sont aujourd'hui 13098, 564."
       },
@@ -15493,7 +15493,7 @@
       "entscheidung": "ecarte",
       "motif": {
         "code": "instrument",
-        "texte": "contrôlé dans le code le 11.10.2026 : ce n'est pas un défaut de l'app mais de l'outil de test. Le constat est une mesure de ligne de base qui ne trouvait rien de fautif et le dit (« rien à corriger, personne ne remesure »). Le code d'aujourd'hui confirme : il reste 12 catch{} de code (AuthGate 1, geo.js 4, App.jsx 7), tous des gardes de meilleur effort autour de sessionStorage, localStorage, history, print ou du réseau géographique, et sitzung-tot.js n'en porte plus que dans ses commentaires. Pour les clés React, le banc de rendu hors ligne intercepte console.error (donc « Each child in a list should have a unique key ») et exige zéro cri ; eslint-plugin-react reste non installé, ce qui est un choix d'outillage laissé à Wilfrid et non un défaut d'écran.",
+        "texte": "contrôlé dans le code le 11.10.2026 : ce n'est pas un défaut de l'app mais de l'outil de test. Le constat est une mesure de ligne de base qui ne trouvait rien de fautif et le dit (« rien à corriger, personne ne remesure »). Le code d'aujourd'hui confirme : il reste 12 catch{} de code (AuthGate 1, geo.js 4, App.jsx 7), tous des gardes de meilleur effort autour de sessionStorage, localStorage, history, print ou du réseau géographique, et sitzung-tot.js n'en porte plus que dans ses commentaires. Pour les clés React, le banc de rendu hors ligne intercepte console.error (donc « Each child in a list should have a unique key ») et exige zéro cri ; eslint-plugin-react reste non installé, ce qui est un choix d'outillage laissé à Proprietaire et non un défaut d'écran.",
         "preuve": "eslint.config.js:40 - 'no-empty': ['error', { allowEmptyCatch: true }]"
       },
       "kontrolle": {
@@ -15504,7 +15504,7 @@
           "src/lib/geo.js:106 - ...p={lat:+j[0].lat,lon:+j[0].lon};}catch{} (idem 132, 136, 153 : géocodeur photon et route OSRM)",
           "src/AuthGate.jsx:746 - try { window.history.replaceState(null, \"\", window.location.pathname); } catch {}"
         ],
-        "explication": "Le constat est une mesure de ligne de base qui ne trouvait rien de fautif et le dit (« rien à corriger, personne ne remesure »). Le code d'aujourd'hui confirme : il reste 12 catch{} de code (AuthGate 1, geo.js 4, App.jsx 7), tous des gardes de meilleur effort autour de sessionStorage, localStorage, history, print ou du réseau géographique, et sitzung-tot.js n'en porte plus que dans ses commentaires. Pour les clés React, le banc de rendu hors ligne intercepte console.error (donc « Each child in a list should have a unique key ») et exige zéro cri ; eslint-plugin-react reste non installé, ce qui est un choix d'outillage laissé à Wilfrid et non un défaut d'écran.",
+        "explication": "Le constat est une mesure de ligne de base qui ne trouvait rien de fautif et le dit (« rien à corriger, personne ne remesure »). Le code d'aujourd'hui confirme : il reste 12 catch{} de code (AuthGate 1, geo.js 4, App.jsx 7), tous des gardes de meilleur effort autour de sessionStorage, localStorage, history, print ou du réseau géographique, et sitzung-tot.js n'en porte plus que dans ses commentaires. Pour les clés React, le banc de rendu hors ligne intercepte console.error (donc « Each child in a list should have a unique key ») et exige zéro cri ; eslint-plugin-react reste non installé, ce qui est un choix d'outillage laissé à Proprietaire et non un défaut d'écran.",
         "banc": "src/__tests__/audit-schirm-rendu.test.js",
         "note": "Le fichier cité par le constat (src/__tests__/audit-gesten-und-gardes.test.js:1) existe encore mais mesure autre chose (boutons sans onClick, liens morts, repli || {}). La question ouverte (ajouter eslint-plugin-react pour react/jsx-key) n'a pas de réponse dans le dépôt."
       }
@@ -15546,7 +15546,7 @@
         "nummer": "n473",
         "banc": "src/modules/verwaltung/__tests__/n473-der-spiegel-kannte-die-alten-schreibweisen-nicht.test.js",
         "was": "Les deux portes qui écrivent ce que le miroir compare normalisent par `normCodes` : la phrase sur laquelle le serveur compte devient vraie. Aucune migration, le choix écrit du serveur est respecté.",
-        "ordre": "Wilfrid, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
+        "ordre": "Proprietaire, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
       }
     },
     {
@@ -15598,7 +15598,7 @@
           "src/modules/dokumentation/logic.js:583 - const nameVon = (e) => clean(e.ab) || clean(e.gm);",
           "src/modules/dokumentation/logic.js:608 - ohneAbrechnung: 0, (plus aucune Schicht écartée)"
         ],
-        "explication": "Le constat disait que la documentation de l'Einsatzleitung était vide parce que le monde n'avait rempli aucune cellule « Abgerechnet als », et notait lui-même que ce n'était pas un défaut de l'application. La suite écrite dans le code : le 12.09 à 05:18 (commit 0b969c9bd), sur reprise de Wilfrid, une case vide vaut « comme déclaré », donc einsatzZeilen cite ab sinon gm et n'écarte plus aucune Schicht (seuls les remplacés sont masqués). Avec 0 cellule abgerechnet sur 420, la documentation n'est donc plus vide aujourd'hui, et deux bancs gardent la règle.",
+        "explication": "Le constat disait que la documentation de l'Einsatzleitung était vide parce que le monde n'avait rempli aucune cellule « Abgerechnet als », et notait lui-même que ce n'était pas un défaut de l'application. La suite écrite dans le code : le 12.09 à 05:18 (commit 0b969c9bd), sur reprise de Proprietaire, une case vide vaut « comme déclaré », donc einsatzZeilen cite ab sinon gm et n'écarte plus aucune Schicht (seuls les remplacés sont masqués). Avec 0 cellule abgerechnet sur 420, la documentation n'est donc plus vide aujourd'hui, et deux bancs gardent la règle.",
         "banc": "src/modules/dokumentation/__tests__/dokumentation-logik.test.js (ligne 173) et dokumentation-depot.test.js (ligne 143)",
         "note": "Reste hors application : le jeu de données (colonne vide dans les 420 cellules) et le geste « abgerechnet als » à ajouter au Drehbuch. Le titre observé « Schichten je Tag, Mitarbeiter laut Abgerechnet als » n'existe plus que comme clé de traduction orpheline (src/i18n.auto.js:5575) : une recette qui chercherait ce titre verrait zéro ligne sans que l'application soit en cause."
       },
@@ -15760,7 +15760,7 @@
         "nummer": "n472",
         "banc": "src/modules/lohn/__tests__/n472-der-knopf-stand-offen-neben-dem-schloss.test.js",
         "was": "Le bouton reste visible mais `disabled`, avec la phrase de la porte en `title` (règle n°54) ; les verrous que l'écran ne lit pas gardent leur chemin.",
-        "ordre": "Wilfrid, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
+        "ordre": "Proprietaire, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
       }
     },
     {
@@ -15799,7 +15799,7 @@
         "nummer": "n471",
         "banc": "src/__tests__/n471-die-kontrolle-eines-dokuments-trug-keinen-namen.test.js",
         "was": "L'hôte bâtit le signataire avec `unterzeichnerName` (Wortlaut 260) : le nom entier du profil, sinon l'adresse, jamais un rôle ; sans nom le contrôle reste non signé et la date ne part plus avec le nom.",
-        "ordre": "Wilfrid, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
+        "ordre": "Proprietaire, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
       }
     },
     {
@@ -15929,7 +15929,7 @@
         "nummer": "n476",
         "banc": "src/__tests__/n476-das-melden-sagte-nichts-waehrend-es-flog.test.js",
         "was": "Deux gardes : `sendetRef` tient le geste entier, `sendet` tient l'écriture seule et c'est elle que le bouton dit. Le bouton est écrit une fois pour les deux cas de l'écran.",
-        "ordre": "Wilfrid, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
+        "ordre": "Proprietaire, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
       }
     },
     {
@@ -16028,7 +16028,7 @@
         "nummer": "n477",
         "banc": "src/modules/fahrgemeinschaft/__tests__/n477-der-wagen-sagte-nicht-dass-einer-fehlt.test.jsx",
         "was": "La carte nomme les hommes planifiés que personne n'emmène (`fgNichtDabei`, une lecture à part, qui ne décide rien). La porte d'embarquement que le constat demandait aussi reste une demande, pas une dette : c'est une fonction neuve.",
-        "ordre": "Wilfrid, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
+        "ordre": "Proprietaire, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
       }
     },
     {
@@ -16067,7 +16067,7 @@
         "nummer": "n474",
         "banc": "src/__tests__/n474-das-erzeugt-am-zeigte-nur-die-uhrzeit.test.js",
         "was": "Les deux cartouches passent par `berlinZeit`, l'autorité d'un horodatage entier ; la copie à la main de la Statistik disparaît. `tsLabel` ne change pas, son raccourci est juste là où il vit.",
-        "ordre": "Wilfrid, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
+        "ordre": "Proprietaire, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
       }
     },
     {
@@ -25188,12 +25188,12 @@
       "art": "defaut",
       "quelle": "src/__tests__/n340-zwei-fragen-eine-nummer.test.js",
       "ort": "src/__tests__/n340-zwei-fragen-eine-nummer.test.js",
-      "titel": "Deux questions portaient le même numéro dans le registre des questions à Wilfrid",
+      "titel": "Deux questions portaient le même numéro dans le registre des questions à Proprietaire",
       "entscheidung": "ecarte",
       "banc": "src/__tests__/n340-zwei-fragen-eine-nummer.test.js",
       "motif": {
         "code": "instrument",
-        "texte": "défaut de l'outil de test, pas de l'app ; sa leçon passe dans LECONS-ECRAN-LAUF-4.json : Deux questions portaient le même numéro dans le registre des questions à Wilfrid"
+        "texte": "défaut de l'outil de test, pas de l'app ; sa leçon passe dans LECONS-ECRAN-LAUF-4.json : Deux questions portaient le même numéro dans le registre des questions à Proprietaire"
       }
     },
     {
@@ -27155,7 +27155,7 @@
       "art": "defaut",
       "quelle": "src/modules/verwaltung/__tests__/n451-eine-eigene-funktion-kann-sperren.test.js",
       "ort": "src/modules/verwaltung/__tests__/n451-eine-eigene-funktion-kann-sperren.test.js",
-      "titel": "Question de Wilfrid (17.09) : une fonction créée par la maison (450 FLAPO) peut-elle exiger un papier ? Le mécanisme est complet mais aucun type n'était créé : « 450 FLAPO » ne fermait rien.",
+      "titel": "Question de Proprietaire (17.09) : une fonction créée par la maison (450 FLAPO) peut-elle exiger un papier ? Le mécanisme est complet mais aucun type n'était créé : « 450 FLAPO » ne fermait rien.",
       "entscheidung": "histoire",
       "tag": "2026-11-30",
       "profil": "verwaltung",
@@ -27604,7 +27604,7 @@
       "rattache": "tor:rechnungRepository.bestaetigen",
       "tag": "2026-12-07",
       "profil": "lnb",
-      "pruefen": "Au banc puis à l'écran, le 07.12 : un Leistungszeitraum qui commence dans un mois ouvert et finit dans un mois clos PASSE bestaetigen et zeitraumZuordnen : l'app l'accepte aujourd'hui, et le test le montre sans le réparer (décision de Wilfrid du 12.10 : traité après le LAUF 4). Témoin : une période qui commence dans le mois clos est refusée avec son motif.",
+      "pruefen": "Au banc puis à l'écran, le 07.12 : un Leistungszeitraum qui commence dans un mois ouvert et finit dans un mois clos PASSE bestaetigen et zeitraumZuordnen : l'app l'accepte aujourd'hui, et le test le montre sans le réparer (décision de Proprietaire du 12.10 : traité après le LAUF 4). Témoin : une période qui commence dans le mois clos est refusée avec son motif.",
       "code": [
         "src/modules/ln/rechnungRepository.js:206",
         "src/modules/ln/rechnungRepository.js:257",
@@ -27632,7 +27632,7 @@
       "rattache": "tor:rechnungRepository.zeitraumZuordnen",
       "tag": "2026-12-07",
       "profil": "lnb",
-      "pruefen": "À l'écran, le 07.12, phase D/F : le même rattachement joué par le chemin des tables (rechnung_zeitraum_zuordnen) passe là où le chemin KV consulte la clôture : classe C, le serveur et le client ne disent pas la même chose. La migration appartient à Wilfrid ; constat à jouer, traité après le LAUF 4.",
+      "pruefen": "À l'écran, le 07.12, phase D/F : le même rattachement joué par le chemin des tables (rechnung_zeitraum_zuordnen) passe là où le chemin KV consulte la clôture : classe C, le serveur et le client ne disent pas la même chose. La migration appartient à Proprietaire ; constat à jouer, traité après le LAUF 4.",
       "code": [
         "supabase/migrations/20260717360000_ln_rechnung_zeitraum.sql:411",
         "src/modules/ln/rechnungRepository.js:163"
@@ -28245,7 +28245,7 @@
       "defaut-a-jouer": 4
     },
     "korrekturen": {
-      "_": "Les défauts du contrôle du 11.10 corrigés DANS l'app le 12.10, sur ordre de Wilfrid. Le verdict du 11.10 n'est pas réécrit : il reste le constat de ce jour-là, et le champ `korrektur` de chaque ligne dit ce qui a été fait, par quel numéro de la série n et avec quel banc.",
+      "_": "Les défauts du contrôle du 11.10 corrigés DANS l'app le 12.10, sur ordre de Proprietaire. Le verdict du 11.10 n'est pas réécrit : il reste le constat de ce jour-là, et le champ `korrektur` de chaque ligne dit ce qui a été fait, par quel numéro de la série n et avec quel banc.",
       "am": "2026-10-12",
       "anzahl": 17,
       "offen": [

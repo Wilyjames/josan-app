@@ -130,7 +130,7 @@ function personVon(e, mitarbeiter) {
 //
 //  Mesuré sur le monde VT2609 (banc `ext10b-eine-aussage-ueberall`) : la
 //  porte du plan (`darfEingeplantWerden`) juge la PAIRE de fonctions d'une
-//  cellule (décision de Wilfrid du 17.09 : qui travaille aussi comme Bahnerder
+//  cellule (décision de Proprietaire du 17.09 : qui travaille aussi comme Bahnerder
 //  a besoin des pièces du Bahnerder) et, pour une cellule SANS fonction, les
 //  fonctions INSCRITES de la personne. Ce fichier ne passait que `funktion`,
 //  ou rien : le plan refusait « SIM5 … (fehlt) » pendant que le cockpit

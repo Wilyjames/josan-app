@@ -148,7 +148,7 @@ Les modèles et leurs Freigaben, ainsi que les rapports à la Geschäftsführung
 
 # Suite du concept, écrite le 01.10.2026 (Wortlaut 277)
 
-Wilfrid, le 01.10 vers 05h10 : « bien sûr que je veux continuer les concepts ». Les sections 1 à 9 ci-dessus sont la version qui fait foi (Wortlaut 274) et ne changent pas d'un mot. Ce qui suit les continue jusqu'au bout : ce que le profil trouverait déjà construit dans l'app, la matrice de ses droits, ses écrans, ses cloches, sa place dans les menus, et la seule décision qui reste à prendre.
+Proprietaire, le 01.10 vers 05h10 : « bien sûr que je veux continuer les concepts ». Les sections 1 à 9 ci-dessus sont la version qui fait foi (Wortlaut 274) et ne changent pas d'un mot. Ce qui suit les continue jusqu'au bout : ce que le profil trouverait déjà construit dans l'app, la matrice de ses droits, ses écrans, ses cloches, sa place dans les menus, et la seule décision qui reste à prendre.
 
 ## 10. Ce que le profil trouverait déjà construit (état mesuré au 01.10.2026)
 
@@ -242,7 +242,7 @@ Créer un profil touche des endroits précis, et la liste est courte parce que l
 | `DROLE_LABEL` | `qm: "Qualitätsmanagement"`, le libellé de l'app, en allemand comme les treize autres |
 | `DROLE_IC` | Un pictogramme libre, la loupe par exemple, les quatorze autres étant pris |
 | `DROLE_DESC` | Ce que le profil fait, en une phrase, pour l'écran des accès |
-| `DROLE_ORDER` | Sa place dans l'ordre d'affichage : après le Teamleiter si Wilfrid le veut lu haut, en fin de liste sinon |
+| `DROLE_ORDER` | Sa place dans l'ordre d'affichage : après le Teamleiter si Proprietaire le veut lu haut, en fin de liste sinon |
 | `DISPO_ALLOW` | La liste de la section 12 |
 | `DROLE_START` | `projekte` |
 | `SCHREIB_BEREICHE` | Les trois domaines de la section 11, et lui seul ajouté aux listes `standard` concernées |
@@ -261,7 +261,7 @@ La qualité cesse d'être un travail que chacun fait dans son coin pour devenir 
 
 **La liste à lire est celle du §21, pas celle-ci.** Les quatre questions ci-dessous ont été posées le 01.10 au matin ; la mesure dans le code en a ajouté trois (le groupe de menu, le masque du médical, la propriété des règles de la file) et le §21 les réunit toutes les sept. Ce tableau reste pour la trace, afin qu'on voie ce qui a été demandé d'abord.
 
-Créer ou non le profil appartient à Wilfrid, et rien n'est inscrit dans `src/lib/roles.js` avant son oui. La proposition ci-dessus est complète pour qu'il puisse répondre d'un mot, et quatre points méritent sa réponse en même temps.
+Créer ou non le profil appartient à Proprietaire, et rien n'est inscrit dans `src/lib/roles.js` avant son oui. La proposition ci-dessus est complète pour qu'il puisse répondre d'un mot, et quatre points méritent sa réponse en même temps.
 
 | Question | Ce que la proposition dit, s'il ne tranche pas autrement |
 | --- | --- |
@@ -274,7 +274,7 @@ La mission d'exécution est écrite et attend ce oui : `docs/AUTOPILOT/REPRISE-2
 
 # Complément mesuré, écrit le 01.10.2026 par la fenêtre 5
 
-Les sections 10 à 16 ci-dessus ont été écrites par la fenêtre intégratrice le 01.10 vers 05h30. Les sections qui suivent les complètent sur les trois points qu'elle a nommés elle-même comme restés courts, et elles le font par la mesure du code, non par la proposition : la file de décision et son périmètre, l'écran d'atterrissage et ce qu'il montre le matin, et le sens exact du mot « statut » pour la lecture du médical. Elles ajoutent deux tables que la section 14 ne nomme pas et qui décideraient du profil sans qu'on les ait vues, et elles rassemblent en une seule liste les questions qui attendent Wilfrid.
+Les sections 10 à 16 ci-dessus ont été écrites par la fenêtre intégratrice le 01.10 vers 05h30. Les sections qui suivent les complètent sur les trois points qu'elle a nommés elle-même comme restés courts, et elles le font par la mesure du code, non par la proposition : la file de décision et son périmètre, l'écran d'atterrissage et ce qu'il montre le matin, et le sens exact du mot « statut » pour la lecture du médical. Elles ajoutent deux tables que la section 14 ne nomme pas et qui décideraient du profil sans qu'on les ait vues, et elles rassemblent en une seule liste les questions qui attendent Proprietaire.
 
 ## 17. La file de décision porte déjà un périmètre, et ce périmètre est la liste des vues
 
@@ -303,7 +303,7 @@ Ce qu'il ne faut pas faire, et la raison est écrite dans le code : ni une secon
 
 ## 18. Son écran d'atterrissage : la mesure contredit la proposition de la section 12
 
-La section 12 propose `projekte` comme écran d'atterrissage, avec l'argument que « la Baustellenkontrolle, l'Audit-Probe et le Nachweis-Paket vivent là ». La mesure dit autre chose, et il vaut mieux le dire avant que Wilfrid réponde.
+La section 12 propose `projekte` comme écran d'atterrissage, avec l'argument que « la Baustellenkontrolle, l'Audit-Probe et le Nachweis-Paket vivent là ». La mesure dit autre chose, et il vaut mieux le dire avant que Proprietaire réponde.
 
 | Ce qui a été mesuré | Fichier |
 | --- | --- |
@@ -330,7 +330,7 @@ La section 12 écrit « `medizinisch` (statut seulement) » sans dire quel statu
 
 Le fait qui compte, et que la section 12 ne pouvait pas voir sans mesurer : l'écran `medizinisch` garde bien son contenu derrière un accès tracé, mais l'écran `dokumente`, lui, affiche le NOM du type médical à côté du nom de la personne et de son échéance, en ne cachant que le contenu. Ouvrir `dokumente` au QM, comme la section 12 le propose au sixième rang, lui donnerait donc les noms des visites médicales de personnes nommées, sans même lui donner `medizinisch`. La porte que l'on croyait fermer était déjà ouverte à côté.
 
-La fenêtre 5 propose ceci, et le nomme comme une décision de droit qui appartient à Wilfrid :
+La fenêtre 5 propose ceci, et le nomme comme une décision de droit qui appartient à Proprietaire :
 
 | Décision | Ce que la proposition dit |
 | --- | --- |
@@ -348,7 +348,7 @@ La section 14 liste onze endroits à toucher. Deux autres décident du profil, e
 | Table | Ce qui se passe si on l'oublie | Ce que la fenêtre 5 propose |
 | --- | --- | --- |
 | `BILANZ_SECS` (`src/lib/roles.js`) | La Wochenbilanz découpe ses neuf blocs par profil, et le code écrit la doctrine : « un profil non tranché n'est pas un profil autorisé », donc un profil absent de la table lit ZÉRO bloc. Le QM ouvrirait la Wochenbilanz sur un écran vide, alors que la section 14 annonce « le niveau de statistiques, lecture » sans nommer la table | Le socle commun (la semaine, les heures par fonction, les gens, les Einsätze du jour, les doubles), plus le bloc du matériel actif, plus les deux blocs qui sont littéralement son Aufgabe 6 : « sans Leistungsnachweis » et « sans libération de facture ». Jamais le bloc 04, le seul de cet écran qui affiche des euros, qui va au carburant et au parc et à personne d'autre. Autrement dit le niveau du LN-Management, augmenté du bloc du matériel |
-| Le groupe de menu de la vue `entscheidungen` | Dans la barre latérale, la file de décision appartient au groupe « GESCHÄFTSFÜHRUNG », avec le Zahlen-Cockpit et les Berichte. Le QM, recevant la file et les Berichte, lirait donc dans son menu un groupe intitulé « DIRECTION » contenant deux entrées. Il n'est pas la direction | Ou bien ce groupe paraît tel quel chez lui, et il faut le dire à Wilfrid, parce qu'un menu est un menu ; ou bien ces deux entrées rejoignent un groupe qui porte son métier. Déplacer une entrée de menu est une refonte de menu, et la règle de la maison la réserve à Wilfrid : la fenêtre 5 ne choisit pas, elle pose la question |
+| Le groupe de menu de la vue `entscheidungen` | Dans la barre latérale, la file de décision appartient au groupe « GESCHÄFTSFÜHRUNG », avec le Zahlen-Cockpit et les Berichte. Le QM, recevant la file et les Berichte, lirait donc dans son menu un groupe intitulé « DIRECTION » contenant deux entrées. Il n'est pas la direction | Ou bien ce groupe paraît tel quel chez lui, et il faut le dire à Proprietaire, parce qu'un menu est un menu ; ou bien ces deux entrées rejoignent un groupe qui porte son métier. Déplacer une entrée de menu est une refonte de menu, et la règle de la maison la réserve à Proprietaire : la fenêtre 5 ne choisit pas, elle pose la question |
 
 Une troisième liste, écrite en dur et longue d'une ligne, se trouve dans la porte de la QM-Freigabe elle-même : `QM_FREIGABE_MELDEN_AN` ne contient que la Geschäftsführung et le Teamleiter, et la cloche saute celui qui vient de faire le geste. Le QM doit y entrer, sinon il n'apprendrait jamais qu'un autre a libéré ou retiré la libération d'un modèle, ce qui est exactement la cloche que la section 13 lui promet au titre de son Aufgabe 1. La porte, elle, n'a aucune liste de profils à corriger : elle juge par le domaine de la matrice, et ajouter le QM au domaine suffit à lui ouvrir le geste.
 
@@ -356,7 +356,7 @@ Un fait de cette même porte confirme l'arbitrage de la section 18 sans avoir é
 
 Un ordre d'exécution, enfin, mesuré et contraignant. La livraison des cloches ne peut pas précéder la création du profil : le contrôle qui juge une adresse de cloche (`istDispoZiel`) demande à la matrice des vues si le profil existe, et une cloche adressée à un profil inconnu n'atterrit chez PERSONNE, pas même chez l'Administrator. Une cloche de qualité posée avant le nom du profil serait donc perdue sans un mot d'erreur.
 
-## 21. Les questions qui attendent Wilfrid, en une seule liste
+## 21. Les questions qui attendent Proprietaire, en une seule liste
 
 Cette liste remplace celle de la section 16 et la contient : quatre questions y étaient déjà, trois s'y ajoutent par la mesure. Rien n'est inscrit dans `src/lib/roles.js` avant la réponse, et le numéro 282 du Wortlaut est réservé pour elle.
 
@@ -368,4 +368,4 @@ Cette liste remplace celle de la section 16 et la contient : quatre questions y 
 | Voit-il la paie ? | Non. Il voit qu'un taux a été appliqué hors de sa date d'effet, jamais le montant payé à une personne |
 | Sur quel écran ouvre-t-il l'app ? | Le Baustellen-Postfach, qui porte les trois boutons de ses écrans, et non le module des Projekte, dont le contenu lui est fermé et dont les gestes seraient signés « Projektmanager » (section 18) |
 | Que lit-il du dossier des pièces ? | L'écran des pièces, avec les visites obligatoires masquées quant à leur nom et conservées quant à leur date ; l'écran médical jamais (section 19) |
-| Dans quel groupe du menu paraissent sa file de décision et ses rapports ? | La question reste ouverte : le groupe actuel s'intitule « DIRECTION », et déplacer une entrée de menu appartient à Wilfrid (section 20) |
+| Dans quel groupe du menu paraissent sa file de décision et ses rapports ? | La question reste ouverte : le groupe actuel s'intitule « DIRECTION », et déplacer une entrée de menu appartient à Proprietaire (section 20) |

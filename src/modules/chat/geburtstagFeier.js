@@ -1,6 +1,6 @@
 // ============================================================
 //  10.11.2026 · KOMM-12 — DIE GEBURTSTAGSFEIER IM KANAL « ALLE MITARBEITER »
-//  (Wilfrid : « lorsqu'un Mitarbeiter a un anniversaire, un message dans le groupe Josan Mitarbeiter — le groupe où il y a
+//  (Proprietaire : « lorsqu'un Mitarbeiter a un anniversaire, un message dans le groupe Josan Mitarbeiter — le groupe où il y a
 //  tout le monde — doit le célébrer, le mettre en avant et appeler à lui souhaiter un joyeux anniversaire, avec un très
 //  beau message en allemand »).
 //

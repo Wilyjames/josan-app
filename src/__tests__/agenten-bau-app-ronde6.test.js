@@ -94,7 +94,7 @@ describe("① S03 — la confirmation d'UN JOUR se retire, et elle laisse sa lig
   });
 
   it("le refus du MOIS CLOS : la question est posée avant d'écrire", async () => {
-    await abschlussRepository.schliessen({ monat: "2026-09", akteur: "Wilfrid", rolle: "master" });
+    await abschlussRepository.schliessen({ monat: "2026-09", akteur: "Proprietaire", rolle: "master" });
     expect(await abschlussRepository.istGeschlossen("2026-09"), "septembre est verrouillé").toBe(true);
     expect(await abschlussRepository.istGeschlossen("2026-10")).toBe(false);
     // L'écran la pose — et il la pose AVANT la boîte de dialogue et l'écriture.

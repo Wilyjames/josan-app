@@ -36,14 +36,14 @@
   ],
   "offen": [
     {
-      "was": "MOTIF OBLIGATOIRE AU RETRAIT D'UN DROIT — non implemente, decision pour Wilfrid.",
-      "chiffres": "Le tableau d'impact de S19 l'exige deux fois : ligne « Roles & droits » (« 2 transitions horodatees, motif obligatoire au retrait ») et ligne « Verlauf » (« recht.entzogen / recht.erteilt · avant/apres · akteur Wilfrid · MOTIF »). Aujourd'hui la case a cocher de VERWALTUNG > Stammdaten > SCHREIBRECHTE bascule au premier clic, sans `frage()` et sans `grund` : `logEreignis` part sans motif.",
+      "was": "MOTIF OBLIGATOIRE AU RETRAIT D'UN DROIT — non implemente, decision pour Proprietaire.",
+      "chiffres": "Le tableau d'impact de S19 l'exige deux fois : ligne « Roles & droits » (« 2 transitions horodatees, motif obligatoire au retrait ») et ligne « Verlauf » (« recht.entzogen / recht.erteilt · avant/apres · akteur Proprietaire · MOTIF »). Aujourd'hui la case a cocher de VERWALTUNG > Stammdaten > SCHREIBRECHTE bascule au premier clic, sans `frage()` et sans `grund` : `logEreignis` part sans motif.",
       "pourquoi_je_ne_tranche_pas": "Trois couts mesures. (1) Le banc voisin agenten-szenario-s31-recht-entzogen-bei-lebender-sitzung.test.js:149 epingle TEXTUELLEMENT la forme de l'appel — `rechteSpur(bereich,vorher,schreibRollen(bereich,{[bereich]:liste}).join(\", \"))` — ; ajouter un 4e argument `grund` le fait rougir, et l'ordre est de ne jamais desarmer un banc voisin. (2) La matrice compte 17 domaines x 14 profils = 238 cases : poser une boite de dialogue sur chacune change le geste le plus courant de l'ecran des droits. (3) Cinq voies de mesure jouent en ce moment meme des scenarios qui cliquent ces cases (S31, S19, S83) : une modale neuve casse leurs sondes en vol. C'est une decision de fond sur la maison, pas une reparation de defaut."
     },
     {
       "was": "LE DOMAINE ET LES CODES DU JOURNAL — le scenario dit `rechte` / `recht.entzogen` / `recht.erteilt` ; le code dit `stammdaten` / `schreibrechte_geaendert`.",
       "chiffres": "La doctrine ecrite dans App.jsx (04.09.2026, S83 puis S31) dit deux fois, mot pour mot : « Aucun code d'action neuf : la trace reste `schreibrechte_geaendert` ». Le journal est APPEND-ONLY : toutes les lignes deja ecrites portent `domaene:\"stammdaten\"`. Renommer le domaine couperait l'historique des droits en deux, et le filtre « Bereiche » de PROTOKOLL > Verlauf montrerait deux entrees pour un seul sujet.",
-      "pourquoi_je_ne_tranche_pas": "Je n'ai donc PAS renomme. J'ai rendu la ligne LISIBLE (elle nomme maintenant « Lohnabzuege » en toutes lettres), ce qui repare le rouge mesure. Si Wilfrid veut le domaine `rechte`, il faut aussi decider du sort des lignes deja ecrites — c'est sa main."
+      "pourquoi_je_ne_tranche_pas": "Je n'ai donc PAS renomme. J'ai rendu la ligne LISIBLE (elle nomme maintenant « Lohnabzuege » en toutes lettres), ce qui repare le rouge mesure. Si Proprietaire veut le domaine `rechte`, il faut aussi decider du sort des lignes deja ecrites — c'est sa main."
     },
     {
       "was": "L'ENDROIT NOMME PAR LE SCENARIO N'EST PAS CELUI DE L'APP.",

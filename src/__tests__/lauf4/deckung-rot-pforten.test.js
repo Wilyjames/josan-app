@@ -157,7 +157,7 @@ describe("U-ZE-10 · les cinq hôtes passent leurs Klärungen à la Zeiterfassun
     // fichier de mesure séparé n'existent pour ce compte (c'est une analyse statique directe
     // du code, pas un registre posé ailleurs) : un plancher, jamais une égalité (règle de la
     // coordination, 13.10) — chaque montage trouvé reste vérifié un par un, ci-dessous.
-    const hotes = ["src/legacy/App.jsx", "src/modules/ln/components/LnManagementView.jsx"];
+    const hotes = ["src/legacy/App.jsx", "src/modules/ln/components/LnManagementView.jsx", "src/modules/ma/MaPlan.jsx"];   // T36 MaPlan : le montage de MaPlan a suivi l’écran
     let montages = 0;
     for (const h of hotes) {
       const src = quelle(h);
@@ -225,7 +225,7 @@ describe("dokument-ansicht-r19 · la zone SAKRA nomme qui peut la signer", () =>
   it("un autre nom reçoit « nicht_zustaendig », AVEC la liste de qui peut", () => {
     const zone = { id: "sakra", recht: { art: RECHT_ART.FUNKTION, codes: ["150", "175"] } };
     const dok = { id: "d1", zustand: "zu_ergaenzen", version: 1, unterschriften: [] };
-    const nein = darfZoneUnterschreiben(zone, { name: "Wilfrid" }, dok, einsaetze);
+    const nein = darfZoneUnterschreiben(zone, { name: "Proprietaire" }, dok, einsaetze);
     expect(nein).toBeTruthy();
     expect(nein.code).toBe("nicht_zustaendig");
     expect(nein.personen).toEqual(["Dorian Hellmann", "Fabian Nack"]);
@@ -366,7 +366,7 @@ describe("bl-r2 · le retrait refusé reste, et il dit pourquoi", () => {
   it("la règle nomme chacune de ses quatre causes", () => {
     expect(anlageEntfernenRefus(b({}), "Timon Neuber")).toBe(null);
     expect(anlageEntfernenRefus(b({ autor: "" }), "", "bau")).toBe(null);
-    expect(anlageEntfernenRefus(b({}), "Wilfrid"))
+    expect(anlageEntfernenRefus(b({}), "Proprietaire"))
       .toBe(ANLAGE_ENTFERNEN_REFUS.NICHT_VERFASSER);
     expect(anlageEntfernenRefus(b({ gelesenAm: "2026-12-08T09:00:00.000Z" }), "Timon Neuber"))
       .toBe(ANLAGE_ENTFERNEN_REFUS.GELESEN);
@@ -383,7 +383,7 @@ describe("bl-r2 · le retrait refusé reste, et il dit pourquoi", () => {
 
   it("le droit n'est plus qu'une lecture du refus : une seule règle", () => {
     expect(darfAnlageEntfernen(b({}), "Timon Neuber")).toBe(true);
-    expect(darfAnlageEntfernen(b({}), "Wilfrid")).toBe(false);
+    expect(darfAnlageEntfernen(b({}), "Proprietaire")).toBe(false);
     expect(quelle("src/modules/koordination/logic.js"))
       .toContain("return anlageEntfernenRefus(b, akteur, drole) === null;");
   });

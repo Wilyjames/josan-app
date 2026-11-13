@@ -2567,7 +2567,7 @@ export const GESTE = {
           + " d abord ces Vorschläge-la carte par carte dans Statistik › Kosten-Zuordnung › section"
           + " « 📥 KOSTEN-ZUORDNUNG — VORSCHLÄGE » › « Vorschlag annehmen » — ce qui les retire de la file"
           + " ouverte et rend le geste de masse sans effet sur eux ; a defaut, c est une decision de"
-          + " conception pour Wilfrid (la carte ne montre aujourd hui aucun identifiant qui permettrait de"
+          + " conception pour Proprietaire (la carte ne montre aujourd hui aucun identifiant qui permettrait de"
           + " retrouver LA sienne). Aucun geste n a ete pose." };
     }
 
@@ -3167,7 +3167,7 @@ export const GESTE = {
           + " (c) QUI POSERAIT CETTE PRECONDITION : aucun profil de la campagne ne le peut sans detruire ce"
           + " qu il faut preserver — c est le pupitre (compte `master`) sur un monde ou aucune decision de"
           + " Zuordnung n a encore ete prise (sortie d usine du staging, ou lot joue avant la campagne). A"
-          + " defaut, c est une decision de conception pour Wilfrid : un « Auswahl zurücksetzen » sur les"
+          + " defaut, c est une decision de conception pour Proprietaire : un « Auswahl zurücksetzen » sur les"
           + " cases a cocher, comme en ont deja les deux gestes de refus, rendrait cette fonction jouable sans"
           + " toucher au monde. Aucun geste n a ete pose."
           + (selbstWeg && !selbstWeg.ok

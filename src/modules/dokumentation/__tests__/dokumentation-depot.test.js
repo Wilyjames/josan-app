@@ -158,7 +158,7 @@ describe("② Einsatzleitung — le VRAI plan, et seulement „Abgerechnet als�
 
   it("la pièce dit ce qu'elle contient, jamais d'où vient le nom", async () => {
     const abs = await faktenFuer("einsatzleitung", SPANNE);
-    // 12.09.2026, ordre de Wilfrid : « ça ne doit pas sortir sur le document PDF
+    // 12.09.2026, ordre de Proprietaire : « ça ne doit pas sortir sur le document PDF
     // ou sur un commentaire que tu as pris le nom dans la colonne "abgerechnet
     // als" ». La pièce nomme les hommes ; elle n'explique pas d'où vient le nom.
     expect(abs[0].hinweis, "toutes les Schichten sont là").toMatch(/alle aufgeführt/);
@@ -452,7 +452,7 @@ describe("⑦ Reprise — la règle de l'Einsatzleitung tient aussi dans le Verl
       .not.toContain("Dorian Hellmann");
     expect(texte, "celui qui compte reste là").toContain("Marek Nowak");
     expect(texte, "et l'acteur du geste aussi").toContain("Nina Kessler");
-    // 12.09.2026, ordre de Wilfrid : « ça ne doit pas sortir sur le document PDF
+    // 12.09.2026, ordre de Proprietaire : « ça ne doit pas sortir sur le document PDF
     // ou sur un commentaire que tu as pris le nom dans la colonne "abgerechnet
     // als" ». La pièce nomme les hommes ; elle n'explique pas d'où vient le nom.
     expect(texte, "la pièce ne cite pas la règle").not.toContain("Anordnung vom 11.09.2026");

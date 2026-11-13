@@ -5,7 +5,7 @@
 //  POURQUOI CE BANC. Le cas « fuhrpark — 19 écritures muettes encore
 //  attrapées par la garde » avait été ÉCARTÉ sans être joué, au motif que
 //  « la réparation est due à l'agent du module ». Un motif d'aiguillage
-//  n'est pas un verdict : Wilfrid a demandé que chaque cas écarté soit
+//  n'est pas un verdict : Proprietaire a demandé que chaque cas écarté soit
 //  REJOUÉ par les portes réelles. C'est ce que fait ce banc — il n'inspecte
 //  aucune source, il APPELLE les dix-neuf gestes sur un magasin en mémoire
 //  et relit le journal universel avec le lecteur de l'écran Verlauf.
@@ -22,7 +22,7 @@ import { fuhrparkRepository } from "../repository.js";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 afterEach(() => { setVerlaufAkteur(null); setDemo(false); });
 
@@ -44,7 +44,7 @@ describe("REJEU n°158 · fuhrpark — les gestes du parc laissent leur ligne", 
       ["einstellungenSpeichern", () => fuhrparkRepository.einstellungenSpeichern({ verbrauchAuto: 8, verbrauchBus: 12 })],
       ["kfzKostenSpeichern", () => fuhrparkRepository.kfzKostenSpeichern({ fahrzeugId: f.id, art: "reparatur", betrag: 120, datum: "2026-09-01" })],
       ["fuehrerscheinSetzen", () => fuhrparkRepository.fuehrerscheinSetzen("ma-1", { klasse: "B", gueltigBis: "2030-01-01" })],
-      ["fahrzeugDokumentAnlegen", () => fuhrparkRepository.fahrzeugDokumentAnlegen({ fahrzeugId: f.id, art: "schein", titel: "Fahrzeugschein", dateiId: "d1", dateiName: "s.pdf", wer: "Wilfrid" })],
+      ["fahrzeugDokumentAnlegen", () => fuhrparkRepository.fahrzeugDokumentAnlegen({ fahrzeugId: f.id, art: "schein", titel: "Fahrzeugschein", dateiId: "d1", dateiName: "s.pdf", wer: "Proprietaire" })],
       ["fahrzeugAnfrageStellen", () => fuhrparkRepository.fahrzeugAnfrageStellen({ maId: "ma-1", maName: "Anna", grund: "Arzttermin" })],
       ["panneMelden", () => fuhrparkRepository.panneMelden({ fahrzeugId: f.id, maId: "ma-1", maName: "Anna", beschreibung: "Reifen platt" })],
     ];
@@ -54,7 +54,7 @@ describe("REJEU n°158 · fuhrpark — les gestes du parc laissent leur ligne", 
       expect(neu[0].domaene, `fuhrpark.${name} : ligne hors domaine`).toBe("fuhrpark");
       expect(neu[0].ts, `fuhrpark.${name} : ligne sans horodatage`).toMatch(/^\d{4}-\d{2}-\d{2}T/);
       // n°159 : la colonne « qui » porte une PERSONNE — l'acteur de session
-      // (Wilfrid) ou le demandeur nomme par le geste (fahrzeugAnfrageStellen
+      // (Proprietaire) ou le demandeur nomme par le geste (fahrzeugAnfrageStellen
       // ecrit « Anna »). Ce qui est interdit, c'est le trou.
       expect(String(neu[0].akteur || "").trim(), `fuhrpark.${name} : ligne sans personne`).not.toBe("");
     }

@@ -1,7 +1,7 @@
 // ============================================================
 //  WORTLAUT 525 ② ③ (09.10.2026) — LA COQUE COMMUNE DU POSTFACH.
 //  « il doit egalement avoir un lohnpostfach , un unterkunftpoßfach , bref
-//  chaque profil doit avoir un postfach » (Wilfrid, CEO). Concept :
+//  chaque profil doit avoir un postfach » (Proprietaire, CEO). Concept :
 //  docs/KONZEPT-POSTFACH-PRO-PROFIL-2026-10-09.md §3 (une seule coque,
 //  déclinée par domaine ; un domaine DÉCLARE ses sources, il n'écrit pas
 //  d'écran de boîte).

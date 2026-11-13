@@ -5,7 +5,7 @@
 //  Le sélecteur « Zeitraum » du Verlauf offrait `heute / 7 Tage / 31 Tage /
 //  alles` : trois fenêtres ancrées sur l'instant d'ouverture de l'écran.
 //  Personne ne relit un journal ainsi. Le scénario S69 le dit mot pour mot —
-//  Jörg filtre le **jour** 30.09.2026, puis Wilfrid la **semaine KW40**, puis
+//  Jörg filtre le **jour** 30.09.2026, puis Proprietaire la **semaine KW40**, puis
 //  le **mois 09/2026**, et « KW40 ⊇ 30.09 ; 09/2026 ⊇ KW40, sans doublon ».
 //  Avec des fenêtres glissantes ces trois lectures n'existent pas : « 31
 //  Tage » lu le 04.11 ne contient plus le 30.09, et rien ne permet de

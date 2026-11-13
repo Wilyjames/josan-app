@@ -74,5 +74,5 @@ miroirs : `localStorage.setItem("v2:write_to","kv")`.
 ## Secrets — inchangé
 
 `service_role`, mot de passe DB, SMTP : uniquement dans les dashboards de
-Wilfrid. L'app n'utilise que l'URL + la clé publishable (publiques par
+Proprietaire. L'app n'utilise que l'URL + la clé publishable (publiques par
 conception, protégées par la RLS).

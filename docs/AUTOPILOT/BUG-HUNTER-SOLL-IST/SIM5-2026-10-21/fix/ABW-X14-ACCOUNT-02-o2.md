@@ -1,13 +1,13 @@
 # ABW-X14-ACCOUNT-02 — CORRIGÉ
 
 **Ligne** : O2 les règles · **Verdict** : CORRIGÉ · **Reproduit** : oui, rouge d'abord.
-**Décision appliquée** : Wilfrid, 21.10.2026 au soir, lecture **(c)** — « `josan:anzeige`
+**Décision appliquée** : Proprietaire, 21.10.2026 au soir, lecture **(c)** — « `josan:anzeige`
 se cloisonne **par compte, sur l'appareil**. Chacun retrouve SON choix sur CE poste ;
 le compte suivant n'hérite plus de rien. » `josan:navigation` suit la même règle
 (CONSIGNES §0 bis, décisions du 21.10 au soir n°2 et du 22.10 au matin n°7).
 
 Le dossier d'O1 (`fix/ABW-X12-PERSIST-01.md` §5, `fix/ABW-X14-ACCOUNT-02.md`) posait
-les trois réponses possibles et recommandait (c). Wilfrid a tranché (c). Ce fix
+les trois réponses possibles et recommandait (c). Proprietaire a tranché (c). Ce fix
 l'exécute.
 
 ## 1. Reproduit — le rouge, pour la bonne raison

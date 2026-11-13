@@ -14,7 +14,7 @@
 //  n'écrit rien, ne crée rien, ne déverse rien, ne touche à aucun réglage et
 //  n'applique aucune migration : une comparaison qui corrigerait ce qu'elle
 //  mesure ne serait plus une mesure. Ce qu'il trouve se répare par la porte
-//  normale — le staging d'abord, la production par Wilfrid.
+//  normale — le staging d'abord, la production par Proprietaire.
 //
 //  CE QU'IL COMPARE : la liste des tables de `public`, leur classe
 //  (`tabellen_klassen`), les tables qui n'ont PAS de classe, et la source lue

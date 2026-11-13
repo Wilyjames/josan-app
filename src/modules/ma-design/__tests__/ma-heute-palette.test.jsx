@@ -135,7 +135,7 @@ describe("MA-DESIGN · les portes (Heute, en-tête)", () => {
     expect(plan).toContain('data-anker="ma-kopf-datum"');
     expect(renderToStaticMarkup(<MaKopfTor altEl={alt} name="MA-13" tab="heute" alt={false} />)).toContain('data-anker="ma-gruss"');
     expect(plan).not.toMatch(/ma-kopf-datum"[^<]*KW/);
-    // Team (onglet « chat ») — FIX-TEAM 09.11 · ORDRE DE WILFRID (A 00:31Z, point 5), remplace team.png « titre seul » :
+    // Team (onglet « chat ») — FIX-TEAM 09.11 · ORDRE DE PROPRIETAIRE (A 00:31Z, point 5), remplace team.png « titre seul » :
     // la même coque que Plan (date sans KW, avatar) + la place du geste ; toujours pas de salut.
     const team = renderToStaticMarkup(<MaKopfTor altEl={alt} name="MA-13" tab="chat" alt={false} />);
     expect(team).toContain('<b data-anker="ma-kopf-titel">Team</b>');

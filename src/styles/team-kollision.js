@@ -1,4 +1,4 @@
-// 08.11.2026 · KOMM-DESIGN-2 — la palette Team n'a pas de préfixe de classes (ordre de Wilfrid : on garde celles de
+// 08.11.2026 · KOMM-DESIGN-2 — la palette Team n'a pas de préfixe de classes (ordre de Proprietaire : on garde celles de
 // team-app). Le préfixe .teamapp empêche Team de déborder sur l'app, pas l'inverse : des règles globales de l'app
 // (styles.js et ses feuilles : .av, .field, .card, .chip, .badge, .btn, .modal…) portent les mêmes noms.
 // Cette remise à zéro, ajoutée en DERNIER à QUALITAET_CSS, ne touche que les éléments de Team qui portent ces noms :

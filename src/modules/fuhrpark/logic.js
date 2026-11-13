@@ -90,7 +90,7 @@ export function tuevInfo(tuevBis, now = new Date()) {
 //  l'affectation (Zuordnung). Retour : message de blocage (tt) ou null si OK.
 //
 //  05.09.2026 — CETTE PHRASE DISAIT AUSSI « et on AVERTIT à la sélection dans
-//  la Kraftstoff-Anfrage ». Wilfrid a tranché l'inverse (décision n°11) : la
+//  la Kraftstoff-Anfrage ». Proprietaire a tranché l'inverse (décision n°11) : la
 //  demande de carburant est REFUSÉE, pas avertie. La règle neuve est plus bas
 //  (`tuevAnfrageSperre`) ; la serrure ci-dessous, elle, ne bouge pas d'un
 //  caractère — le banc n°331 l'épingle mot pour mot et elle est traduite ×6.
@@ -102,7 +102,7 @@ export function fahrzeugNutzungssperre(fahrzeug, now = new Date()) {
 }
 
 // ---------- Q27 — LE TÜV EXPIRÉ SE DIT AUSSI LÀ OÙ PERSONNE NE CONDUIT ----------
-//  Décision de Wilfrid, 02.09.2026 : « un signal visible, jamais un refus ».
+//  Décision de Proprietaire, 02.09.2026 : « un signal visible, jamais un refus ».
 //
 //  Mesuré à l'écran le 22.08 (différentiel A → B sur P-TEST70-FZ, TÜV ramené du
 //  11.09.26 au 01.08.26) : les `<select>` de Kfz-Kosten, Versicherung et
@@ -173,7 +173,7 @@ export function tuevSperrGrund(fahrzeug, now = new Date()) {
     hinweis: TUEV_SPERR_HINWEIS, tage: t.tage };
 }
 
-// ---------- DÉCISION n°11 DE WILFRID (05.09.2026) — LE CARBURANT NE SE
+// ---------- DÉCISION n°11 DE PROPRIETAIRE (05.09.2026) — LE CARBURANT NE SE
 //            DEMANDE PAS POUR UNE VOITURE QUI N'A PAS LE DROIT DE ROULER ----
 //  ENTSCHEIDUNGEN-26, ligne 11 : « Kraftstoff-Anfrage sur véhicule sans TÜV
 //  (S44/S50) → REFUSER la demande à la porte, avec motif. ≠ reco — Q27
@@ -183,7 +183,7 @@ export function tuevSperrGrund(fahrzeug, now = new Date()) {
 //  CE QUI ÉTAIT ÉCRIT ICI, ET QUI NE TIENT PLUS. L'en-tête de
 //  `fahrzeugNutzungssperre` disait, depuis le 289 : « on BLOQUE l'affectation
 //  (Zuordnung) et ON AVERTIT à la sélection dans la Kraftstoff-Anfrage ». Le
-//  rendu S44 du 05.09 (44.fix.json, `offen` ①) a posé la question à Wilfrid
+//  rendu S44 du 05.09 (44.fix.json, `offen` ①) a posé la question à Proprietaire
 //  avec les deux textes en regard — le cahier veut un refus, la doctrine
 //  écrite un avertissement — et il a tranché POUR LE REFUS. La ligne du 289
 //  est corrigée juste au-dessus ; ce bloc est la règle neuve.
@@ -224,7 +224,7 @@ export function tuevAnfrageSperrText(sperre, uebersetzen) {
 }
 
 /** n°418 (K-0263, mesuré en production le 29.08) — un véhicule WERKSTATT se
- *  laissait assigner sans un mot. Décision de Wilfrid (02.09) : l'assignation
+ *  laissait assigner sans un mot. Décision de Proprietaire (02.09) : l'assignation
  *  passe (on prépare un véhicule qui sort de réparation), mais la carte le
  *  DIT et le journal le note. Ce n'est pas une Sperre : rien n'est refusé. */
 export function fahrzeugWarnung(fahrzeug) {
@@ -861,7 +861,7 @@ export function fuehrerscheinStatus(fs, now = new Date()) {
 //  La doctrine existe déjà dans l'application, écrite et motivée dans
 //  `fahrgemeinschaft/logic.js#fuehrerscheinPruefen` : un permis PÉRIMÉ est
 //  un fait établi sur un document réel, un permis ABSENT est une lacune de
-//  dossier. Le Fuhrpark refuse les deux (décision de Wilfrid du 07.08,
+//  dossier. Le Fuhrpark refuse les deux (décision de Proprietaire du 07.08,
 //  JOSAN-P1-033 — elle n'est PAS touchée ici) : ce qui change, c'est ce
 //  qu'il DIT, et le moment où il le dit.
 //  Une seule source pour toutes les portes : Zuordnung immédiate, Zuordnung
@@ -922,7 +922,7 @@ export function fuehrerscheinSperrGrund(fsAkte, now = new Date()) {
  *  `tt()`) et la date en clair (jamais traduite : c'est une date).
  *
  *  05.09.2026 au soir, S45 CONFIRMATION KONF2 — POURQUOI CETTE FONCTION EXISTE.
- *  La règle « `datum` ? `FS_SEIT_WORT` : `grund` » (décision de Wilfrid n°26c)
+ *  La règle « `datum` ? `FS_SEIT_WORT` : `grund` » (décision de Proprietaire n°26c)
  *  était écrite DEUX FOIS : ici, pour la porte, et à la main dans l'écran
  *  (`FuhrparkBereich.jsx#fsMelden`), où elle était restée à l'ancienne forme
  *  « abgelaufen (30.06.2026) ». Le mesureur a donc lu à l'écran, mot pour mot,
@@ -943,7 +943,7 @@ export function fuehrerscheinSperrTeile(sp, fsAkte) {
  *  seit <JJ.MM.AAAA> — <où compléter> ». Prend la FICHE (ce que les quatre
  *  portes du repository ont sous la main) et rend `null` quand rien ne s'oppose.
  *
- *  DÉCISION DE WILFRID DU 05.09.2026, n°26c-date (ENTSCHEIDUNGEN-26 §C) —
+ *  DÉCISION DE PROPRIETAIRE DU 05.09.2026, n°26c-date (ENTSCHEIDUNGEN-26 §C) —
  *  « La maison partout, SAUF LA DATE EN CLAIR : `fuehrerscheinSperrText` dit
  *  “abgelaufen seit 30.06.2026” (quatre portes) ».
  *
@@ -980,7 +980,7 @@ function fsSperrKopf(sp, fsAkte) {
  *  le permis AUJOURD'HUI et acceptait une période entièrement postérieure à
  *  son expiration. Wortlaut 170 : « pas de Zuordnung sans permis valable —
  *  l'absent refusé comme le périmé » ; A12 : « le permis jugé à la date de la
- *  SCHICHT ». Décision de Wilfrid (02.09) : valable sur TOUTE la période —
+ *  SCHICHT ». Décision de Proprietaire (02.09) : valable sur TOUTE la période —
  *  au début (von) et à la fin (bis ; pour une période ouverte, von). */
 export function fuehrerscheinSperrTextFuerZeitraum(fsAkte, name, von, bis) {
   const t = fuehrerscheinSperreFuerZeitraum(fsAkte, von, bis);
@@ -1156,7 +1156,7 @@ export const TUEV_STUFEN = [60, 30, 7];
  *  de la cloche ment sur son propre texte ». `TUEV_STUFEN.filter(s => tage <= s)`
  *  n'avait que la borne HAUTE : un TÜV expiré depuis deux ans (tage = -730)
  *  ouvrait les TROIS échelons à la fois, donc SIX notifications (trois familles
- *  × deux destinataires) pour une seule voiture. Wilfrid a tranché : « bug franc,
+ *  × deux destinataires) pour une seule voiture. Proprietaire a tranché : « bug franc,
  *  réparer comme la recommandation ». Deux gestes, donc :
  *   · un PLANCHER — un TÜV déjà périmé n'est plus un échelier, c'est UNE seule
  *     relance, la plus urgente (7 = kritisch) ;
@@ -1232,7 +1232,7 @@ export const FAHRZEUG_KASKADE_ARTEN = [
 //  `{ id, maId, maName, grund, status, createdAt }` — ZÉRO `fahrzeugId`.
 //  C'était la demande d'UN véhicule en général, jamais d'un véhicule donné :
 //  la boîte annonçait 2 postes sur 3 et ne pouvait pas annoncer le troisième
-//  sans mentir. Deux voies avaient été laissées à Wilfrid ; c'est la (a) —
+//  sans mentir. Deux voies avaient été laissées à Proprietaire ; c'est la (a) —
 //  « ajouter un fahrzeugId OPTIONNEL à la Fahrzeug-Anfrage quand elle vise un
 //  véhicule précis, et alors la compter et la fermer à la suppression ».
 //

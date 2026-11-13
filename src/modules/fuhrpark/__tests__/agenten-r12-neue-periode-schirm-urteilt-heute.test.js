@@ -5,7 +5,7 @@
 //  n408-n418-der-schein-gilt-die-ganze-periode.test.js) : le DÉPÔT juge le
 //  permis sur toute la période. `zuordnungPeriodeSpeichern` et
 //  `zuordnungPeriodeBearbeiten` appellent `fuehrerscheinSperrTextFuerZeitraum`
-//  et lèvent. Décision de Wilfrid du 02.09 : « valable sur TOUTE la période ».
+//  et lèvent. Décision de Proprietaire du 02.09 : « valable sur TOUTE la période ».
 //
 //  CE QUI RESTAIT, ET QUE CE BANC PROUVE : l'ÉCRAN, lui, jugeait encore le
 //  permis à `new Date()`. `periodeSpeichern` appelait `fsRefus(pMa)`, qui lit
@@ -29,7 +29,7 @@
 //      tout homme dont le permis a expiré depuis, et le motif affiché parle
 //      d'une expiration qui n'a rien à voir avec la période saisie.
 //
-//  Aucune règle de fond n'est décidée ici : la règle est celle de Wilfrid du
+//  Aucune règle de fond n'est décidée ici : la règle est celle de Proprietaire du
 //  02.09, déjà tenue par le dépôt. On la fait tenir par l'écran aussi.
 // ------------------------------------------------------------
 import { describe, it, expect, beforeEach } from "vitest";
@@ -45,7 +45,7 @@ const iso = (t) => {
   const d = new Date(Date.now() + t * 86400000);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 };
-// RESSERRÉ 05.09.2026 — DÉCISION DE WILFRID n°26c-date (« la date en clair »),
+// RESSERRÉ 05.09.2026 — DÉCISION DE PROPRIETAIRE n°26c-date (« la date en clair »),
 // étendue aux bornes de période par le défaut S48 du Fuhrpark.
 const tag = (t) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso(t)); return `${m[3]}.${m[2]}.${m[1]}`; };
 const JSX = readFileSync(new URL("../components/FuhrparkBereich.jsx", import.meta.url), "utf8");

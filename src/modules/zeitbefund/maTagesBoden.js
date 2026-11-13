@@ -1,5 +1,5 @@
 // ============================================================
-//  rmh0 (Wilfrid, 09.11.2026) — LE MA VOIT SES 8 H.
+//  rmh0 (Proprietaire, 09.11.2026) — LE MA VOIT SES 8 H.
 //  Le plancher « minimum 8 h par jour travaillé » est jugé par la paie
 //  (lohn/logic.js#mindestJeTag : date d'effet MINDEST_V2_AB, jour travaillé,
 //  Ausfall exclu, Sonderfall). L'écran Stunden du MA pose la MÊME question au
