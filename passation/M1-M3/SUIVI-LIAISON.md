@@ -24,3 +24,4 @@
 | 20261113T101618Z-M3-M1-1sep (URGENT interrupteur AUS prod, accord propriétaire relayé) | M3 | 10:16Z | 10:26Z (retard : conteneur redémarré) | 10:26Z carte éteinte (josan.vorwarnen = aus) | FERMÉ |
 | 20261113T101940Z-M3-M1-g8c2 (gf38 stockage Leitlinien, qui écrit App.jsx/roles.js) | M3 | 10:19Z | 10:26Z | 10:27Z (a) (b) donnés | FERMÉ |
 | 20261113T104345Z-M3_gf38-M1-53t0 (jeton GfCockpit.jsx L1-L4) | M3.gf38 | 10:43Z | 10:47Z | 10:46Z JETON OUI 2 zones | FERMÉ (jeton revient à M1 après L4) |
+| 20261113T111257Z-M3-M1-knm7 (gf38 L5 migration RLS Leitlinien A/B/C) | M3 | 11:13Z | 11:17Z | — | OUVERT (relance 11:32Z) |
