@@ -291,3 +291,9 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 ## Mise à jour 13:10Z
 - 19 · T36 W1 + T6-03 : tête NEUVE m3/t36-w1-37-1113 @c591f91d18 (merge de e40a89899d ; les 6 rouges neufs de l'union sont réglés). RENDU …krpp : 4 bis delta joués (2085 + 1306), 1 rouge = design.klassen-existieren .jv-namen, PRÉEXISTANT au 37 (réglé par mon wagon 34) ; 0 sortie. Merge à blanc PROPRE. App.jsx 22520 (remplacement, jeton W1). 269 nav NON joués → DEMANDE à M2.nav37 (liste travail/M3.app37/w1-38-nav.txt, md5 22c84b37).
 - 36 · URGENT (M1 13:16Z) : « Gemeldet als » déborde à 390 px dans le Kasten du Wochenplan (prod). CSS refonte Planung seul (ni styles.js, ni App.jsx). Confié à M2.s-wagons37b (DEMANDE bus). Preuve : banc nav 390 px neuf rouge→vert (joué par nav37), bancs Planung verts, 4 bis.
+
+## Mise à jour 13:20Z
+- 16 · a2-durch : tête @427a1caba3 (merge simple de e40a fait ; merge à blanc PROPRE). 09 = deux fautes distinctes (37 : schicht_bestaetigen ; lui : Aushang/wochenplan_senden) → les deux gardées. Wagon a2-durch-fix (05, 08, 10, 11) REMIS par revert de 9e0a040645 (le revert du 37). rein.rouge supprimé, ses bancs déplacés dans m2-a2-durch-1113/rein-partiels-02-05.test.js (7/7, aucune assertion retirée). kontrollen ① et liens ⑦ verts sans régénération ; 0 insertion en src/lib (16b24e275c). liens ⑧ rouge : 4 liens neufs « lokal:v2:schalter_gemerkt » → régénération au gel ; s'il reste rouge → a2-durch SORT. 4 bis en cours (5103). OUI s-lib37 à obtenir sur @427a1caba3.
+- 12 · paie @9a72ad28b3 : RENDU complet (…3wqy, …mpdd) : 0 rouge neuf ; liens au chef (gel).
+- 27 · verw-c @95fff9325c : nav37b (…g2mi) 286/287 (④ = ee18), 0 tentative → VERT COMPLET (reste liens ⑧ au gel).
+- 36 · gemeldet390 : M2.s-wagons37b a pris (…iq0m), tête @544c139639, merge à blanc PROPRE, ni styles.js ni App.jsx ; bancs en cours.
