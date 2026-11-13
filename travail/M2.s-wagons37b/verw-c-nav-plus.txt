@@ -1,0 +1,13 @@
+exclus 202 / 4325
+src/__tests__/agenten-fix-a9-ronde9-l2-arbeitsplatz-ohne-ziel-2026-09-04.test.js
+src/__tests__/agenten-fix-instrument-k1928-daumen-ohne-ziel.test.js
+src/__tests__/lauf4/schnappschuss.test.js
+src/__tests__/v10.be-gf-note-korrektur.test.jsx
+src/__tests__/v10.der-tisch-der-nur-im-schema-lebt.test.js
+src/__tests__/v10.schirm-plafond.test.js
+src/__tests__/zero-ouv-1111/p033-abweichungen-satz.test.js
+src/lib/__tests__/admin-accounts-rollen-liste.test.js
+src/modules/einsatzsteuerung/__tests__/q310-die-personalakte-hat-wieder-etwas-zu-trennen.test.js
+src/modules/kraftstoff/__tests__/m1-c-kraft-p033-f5-abweichungen-satz.test.js
+src/modules/lohn/__tests__/agenten-konf2-S07-die-glocke-lag-hinter-den-initialen.test.js
+src/modules/maDesign2/__tests__/mq2-unterkunft-semis.test.js

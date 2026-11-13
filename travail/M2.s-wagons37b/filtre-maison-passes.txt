@@ -1,0 +1,7 @@
+src/__tests__/agenten-fix-a9-ronde9-l2-arbeitsplatz-ohne-ziel-2026-09-04.test.js
+src/__tests__/agenten-fix-instrument-k1928-daumen-ohne-ziel.test.js
+src/__tests__/v10.der-tisch-der-nur-im-schema-lebt.test.js
+src/__tests__/v10.schirm-plafond.test.js
+src/lib/__tests__/admin-accounts-rollen-liste.test.js
+src/modules/lohn/__tests__/agenten-konf2-S07-die-glocke-lag-hinter-den-initialen.test.js
+src/modules/maDesign2/__tests__/mq2-unterkunft-semis.test.js
