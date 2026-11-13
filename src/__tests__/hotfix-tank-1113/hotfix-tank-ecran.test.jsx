@@ -66,6 +66,19 @@ describe("HOTFIX TANK · écran de l'assistant", () => {
   });
 });
 
+describe("HOTFIX TANK · style : un bouton fermé de l'assistant palette en a l'air", () => {
+  const CSS = readFileSync(fileURLToPath(new URL("../../modules/maB3/ma-b3.css", import.meta.url)), "utf8");
+  it(".maapp .mxb3-nk .btn-prim:disabled existe, APRÈS la règle de base (même spécificité), avec opacité et curseur", () => {
+    const basis = CSS.indexOf(".maapp .mxb3-nk .btn-prim{");
+    const zu = CSS.indexOf(".maapp .mxb3-nk .btn-prim:disabled{");
+    expect(basis).toBeGreaterThan(-1);
+    expect(zu).toBeGreaterThan(basis);
+    const regel = CSS.slice(zu, CSS.indexOf("}", zu));
+    expect(regel).toMatch(/opacity:\.6/);
+    expect(regel).toMatch(/cursor:not-allowed/);
+  });
+});
+
 describe("HOTFIX TANK · feuille Tank du MA (source)", () => {
   const TANK = readFileSync(fileURLToPath(new URL("../../modules/maB3/TankMa.jsx", import.meta.url)), "utf8");
   it("le bouton « Anfrage korrigieren » est gardé par l'interrupteur ET par « offen »", () => {
