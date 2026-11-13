@@ -1,4 +1,4 @@
-# ÉTAT M1 — 13.11 13:40Z
+# ÉTAT M1 — 13.11 13:45Z
 
 ## PROD
 - coord/train-ecrans-5 @5e92b454df (prod 36 + hotfix vorwarnung n°1 1f28c6c796 et n°2 5e92b454df). Bundle index-OgM5kDJN.js sur josan-cockpit.de. Anon 401.
@@ -9,14 +9,14 @@
 - Express LN papier (lnp3 @b3824e2021) et rech (@7f1140d7fa, rechnung.register_v5 livré AUS) : à déployer APRÈS la prod du 37, mergés sur le sha prod du 37.
 
 ## TRAIN 37 — EN COURS (chef M2.chef-37, session_013TyqLFSr3s7xKQTvLcAH8N)
-- Tête candidate a/train37-1113 @e40a89899d (= 3d15475f77 + registre gate-sweep problemMelden remis à l'état d'avant T03 v2 ; gate-sweep 40/40 ; kette 2 portes OK ; build 140).
+- Tête candidate a/train37-1113 @0028fc5edb (13:42Z : e40a + bloc FAKTEN idempotenz de wocheArchivieren, sans code ; ②bis vert, gate-sweep 40/40, build 140 ; suite entière RELANCÉE sur 0028 en lots JSON de 300, 7265 fichiers comptés un par un, fin ~14:50Z). Historique : e40a89899d (= 3d15475f77 + registre gate-sweep problemMelden remis à l'état d'avant T03 v2 ; gate-sweep 40/40 ; kette 2 portes OK ; build 140).
 - FILE-37 v11 : OUI A.mig (migrations inchangées depuis 3d15). A.mig pose les migrations au GO (staging puis prod).
 - Suite entière sur e40a en 3 tranches parallèles (2422/2422/2421 fichiers), délai 100 min → fin au plus tard 13:48Z. Si coupée : rejeu en lots JSON de 300 séquentiels sous le piège ; compte prévus/joués par nom.
 - Rouges acceptés : design.klassen-existieren (même message sur 5e92 ; vient du hotfix, corrigé au 38 @979084b845), sceaux-morts ② (préexistant). Rouges de charge verts seuls : papierkorb, waechter-bank-parameter, verlauf-maske-grenze, p2.phasec-rendu. ~10 autres à rejouer seuls à la fin (tête ET 5e92).
 - kontrollen ②bis (wocheArchivieren#IDEMPOTENCE) : VERT sur 5e92 tel quel, ROUGE sur e40a ET sur 5e92 + gate-sweep régénéré (défaut latent révélé). DÉCISION 13:38Z : (b) chef-37 écrit le bloc FAKTEN idempotenz de wocheArchivieren (comportement RÉEL, sans changer le code, sauf vrai défaut → BLOQUÉ), commit, kette, gate-sweep 40/40, ②bis vert, lecteurs rejoués. Limite 30 min (point à 14:05Z).
 - GO attendu de chef-37 avec : sha, compte prévus/joués par tranche, md5 des rouges acceptés.
 - Au GO (M1 ou successeur, depuis /home/user/wt-maj ou un worktree propre de la tête) : vérifier ancêtres (5e92b454df) ; App.jsx 22520 lignes ; A.mig pose FILE-37 v11 staging puis prod ; npm run build (≤ 140 assets) ; npm run deploy:staging (réessai si le proxy refuse Cloudflare) ; err24 staging ; npm run deploy ; curl des URL (nouveau index-*.js) ; rest.mjs + anon-profiles.mjs prod = 401 ; push HEAD:coord/train-ecrans-5 ; `rm -rf "${PWD:?}/dist"` ; registre/jetons.md ligne PROD ; donner le sha à TOUTES les fenêtres et à liaison-m3 ; err24 15 min après.
-- Prod visée : ~14:30Z.
+- Prod visée : ~15:05Z.
 
 ## APRÈS LA PROD DU 37
 1. LOT d'allumage (m1/allumage-1113, docs/ALLUMAGE-37/LOT-NACH-PROD-37.sql @4e70744cd3 et suivants) : staging d'abord, règle DÉJÀ (si la sonde ① montre la valeur, retirer la clé du ② ET du ④). 13 clés : ma:plan_nur_echter_storno=an (307), komm:anfragen_nur_mit_recht=an (326, classe C), smart.zwilling_woche=an, smart.ma_pastille=ein, josan.ma_heute=ein, smart.morgen_abend=ein, smart.kette_kompass=an, smart.vorschau_kette=an, smart.staffelstab_lage=ein, smart.radar_lage=ein, smart.ziele_44=ein, smart.dauerauftrag_server=ein (josan.lernen DÉJÀ). Puis LOT-2 ⑦ postfach:domaenen=an (334, banc 7/7 vert). 315 : banc chez nav37, migrations 432390/432400 posées au 37 requises. C6 : hors lot (preuves s-lohn04 + wagon É1 absentes).
