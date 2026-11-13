@@ -9488,9 +9488,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnDossierRepository.phaseSetzen (src/modules/ln/dossierRepository.js:133)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnDossierRepository.phaseSetzen (src/modules/ln/dossierRepository.js:151)",
    "tor": "lnDossierRepository.phaseSetzen",
-   "torOrt": "src/modules/ln/dossierRepository.js:133",
+   "torOrt": "src/modules/ln/dossierRepository.js:151",
    "eingabe": {
     "key": "30.11-06.12.26|1|3",
     "phase": "entwurf",
@@ -9519,7 +9519,7 @@
      "porte": "lnDossierRepository.phaseSetzen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/ln/dossierRepository.js:139",
+     "zeile": "src/modules/ln/dossierRepository.js:157",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist geschlossen — an diesem Nachweis ändert sich nichts mehr.",
@@ -10474,9 +10474,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.bestaetigen (src/modules/ln/rechnungRepository.js:187)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.bestaetigen (src/modules/ln/rechnungRepository.js:188)",
    "tor": "rechnungRepository.bestaetigen",
-   "torOrt": "src/modules/ln/rechnungRepository.js:187",
+   "torOrt": "src/modules/ln/rechnungRepository.js:188",
    "eingabe": {
     "key": "23.11-29.11.26|0",
     "nr": "RE-VT2609-9001",
@@ -10508,7 +10508,7 @@
      "porte": "rechnungRepository.bestaetigen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:112",
+     "zeile": "src/modules/ln/rechnungRepository.js:113",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "ok"
     }
@@ -10545,9 +10545,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zeitraumZuordnen (src/modules/ln/rechnungRepository.js:237)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zeitraumZuordnen (src/modules/ln/rechnungRepository.js:239)",
    "tor": "rechnungRepository.zeitraumZuordnen",
-   "torOrt": "src/modules/ln/rechnungRepository.js:237",
+   "torOrt": "src/modules/ln/rechnungRepository.js:239",
    "eingabe": {
     "keys": [
      "23.11-29.11.26|0",
@@ -10585,7 +10585,7 @@
      "porte": "rechnungRepository.zeitraumZuordnen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:112",
+     "zeile": "src/modules/ln/rechnungRepository.js:113",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "ok"
     }
@@ -16740,9 +16740,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnDossierRepository.phaseZuruecknehmen (src/modules/ln/dossierRepository.js:194)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnDossierRepository.phaseZuruecknehmen (src/modules/ln/dossierRepository.js:212)",
    "tor": "lnDossierRepository.phaseZuruecknehmen",
-   "torOrt": "src/modules/ln/dossierRepository.js:194",
+   "torOrt": "src/modules/ln/dossierRepository.js:212",
    "eingabe": {
     "key": "30.11-06.12.26|1|3",
     "akteur": "Carla Ihde",
@@ -16770,7 +16770,7 @@
      "porte": "lnDossierRepository.phaseZuruecknehmen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/ln/dossierRepository.js:198",
+     "zeile": "src/modules/ln/dossierRepository.js:216",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist geschlossen — an diesem Nachweis ändert sich nichts mehr.",
@@ -17184,9 +17184,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.ablehnen (src/modules/ln/rechnungRepository.js:289)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.ablehnen (src/modules/ln/rechnungRepository.js:292)",
    "tor": "rechnungRepository.ablehnen",
-   "torOrt": "src/modules/ln/rechnungRepository.js:289",
+   "torOrt": "src/modules/ln/rechnungRepository.js:292",
    "eingabe": {
     "key": "23.11-29.11.26|2",
     "nr": "RE-VT2609-9002",
@@ -17216,7 +17216,7 @@
      "porte": "rechnungRepository.ablehnen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:112",
+     "zeile": "src/modules/ln/rechnungRepository.js:113",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "ok"
     }
@@ -17252,9 +17252,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.aufheben (src/modules/ln/rechnungRepository.js:354)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.aufheben (src/modules/ln/rechnungRepository.js:357)",
    "tor": "rechnungRepository.aufheben",
-   "torOrt": "src/modules/ln/rechnungRepository.js:354",
+   "torOrt": "src/modules/ln/rechnungRepository.js:357",
    "eingabe": {
     "key": "23.11-29.11.26|0|4",
     "akteur": "<LN-Manager du Drehbuch>",
@@ -17283,7 +17283,7 @@
      "porte": "rechnungRepository.aufheben",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:112",
+     "zeile": "src/modules/ln/rechnungRepository.js:113",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "ok"
     }
@@ -20950,9 +20950,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.vorschlagWiederherstellen (src/modules/ln/rechnungRepository.js:334)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.vorschlagWiederherstellen (src/modules/ln/rechnungRepository.js:337)",
    "tor": "rechnungRepository.vorschlagWiederherstellen",
-   "torOrt": "src/modules/ln/rechnungRepository.js:334",
+   "torOrt": "src/modules/ln/rechnungRepository.js:337",
    "eingabe": {
     "key": "23.11-29.11.26|0|4",
     "akteur": "<LN-Manager du Drehbuch>",
@@ -20981,7 +20981,7 @@
      "porte": "rechnungRepository.vorschlagWiederherstellen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:112",
+     "zeile": "src/modules/ln/rechnungRepository.js:113",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "ok"
     }
