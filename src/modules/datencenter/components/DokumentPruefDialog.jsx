@@ -40,7 +40,7 @@ import { frage } from "../../../lib/frage.js";
 // `traegerVon` vit dans `logic.js` : c'est une règle SUR LES DOCUMENTS (qui
 // porte cette pièce), pas un morceau d'écran — et le banc doit pouvoir
 // l'interroger sans monter React.
-import { BEARB_STATUS, bearbMeta, katMeta, traegerVon } from "../logic.js";
+import { BEARB_STATUS, bearbMeta, katMeta, traegerVon } from "../logic.js"; import { dialogA11y } from "../../../lib/dialogFokus.js";
 const FOND_OFFEN = "Nicht gespeichert — deine Eingabe bleibt stehen. Zum Verlassen „Abbrechen“ drücken.";
 export default function DokumentPruefDialog({ dok, akteur = "", onStand, onAnfordern, onClose, toast }) {
   const [status, setStatus] = useState((dok && dok.bearbStatus) || "neu");
@@ -111,11 +111,11 @@ export default function DokumentPruefDialog({ dok, akteur = "", onStand, onAnfor
   const fondVerlassen = () => { if (clean(notiz) !== clean((dok && dok.bearbNotiz) || "") || status !== ((dok && dok.bearbStatus) || "neu")) { setFondFehler(tt(FOND_OFFEN)); toast && toast(tt(FOND_OFFEN), "err"); return; } onClose && onClose(); };   // n°83 : l'écrit reste, le toast alerte
   return (
     <div className="modal-bg" onMouseDown={(e) => { fondGeste.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondGeste.current = fondGeste.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondGeste.current && e.target === e.currentTarget) fondVerlassen(); }}>
-      <div className="modal">
+      <div className="modal" {...dialogA11y(tt("Dokument prüfen"))}>
         <div className="modal-h">
           <span className="antrag-ic blau">🔍</span>
           <b>{tt("Dokument prüfen")}</b>
-          <button className="m-x" onClick={() => onClose && onClose()}>{tt("×")}</button>
+          <button className="m-x" aria-label={tt("Schließen")} onClick={() => onClose && onClose()}>{tt("×")}</button>
         </div>
         <div style={{ padding: "12px 18px 20px" }}>
           <div className="drow fns">
