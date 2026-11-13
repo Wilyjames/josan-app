@@ -87,10 +87,14 @@ for (const [titel, lauf] of [["EIN, smart.morgen_abend EIN", () => ein], ["EIN, 
       expect(w.minHoehe, "min-height").toBe(ref.minHoehe);
       expect(w.pastille, "taille de la pastille").not.toBeNull();
       expect(w.pastille, "taille de la pastille").toBe(ref.pastille);
+      // M1 12:16Z : la correction de la passe 99 est aussi retenue (interligne et taille du texte de la phrase).
+      expect([w.zeilenhoehe, w.schrift], "interligne, taille du texte").toEqual([ref.zeilenhoehe, ref.schrift]);
     });
     it("texte non coupé, focus visible sur « Öffnen », carte « Heute zuerst » avec polster ≥ 16 px, 0 sortie", () => {
       const r = lauf();
       expect(r.warnung.abgeschnitten).toEqual([]);
+      // M1 12:16Z : après Tab, le focus visible est prouvé sur le bouton « Öffnen » LUI-MÊME ([lage.josan-vorwarnung.oeffnen]).
+      expect(r.fokus && r.fokus.aktiv, "le bouton « Öffnen » a le focus").toBe(true);
       expect(r.fokus && r.fokus.sichtbar, JSON.stringify(r.fokus)).toBe(true);
       sauber(r.karten["heute-zuerst"], "heute-zuerst", { polster: true });
       expect(r.fremd).toEqual([]);
@@ -103,7 +107,8 @@ const sauber = (m, name, { polster = false } = {}) => {
   expect(m.sichtbar, `${name} : visible`).toBe(true);
   expect(m.nativ, `${name} : boutons natifs`).toEqual([]);
   expect(m.kleber, `${name} : textes collés au bord`).toEqual([]);
-  expect(m.wiederholt, `${name} : blocs répétés`).toEqual([]);
+  expect(m.wiederholt, `${name} : même texte deux fois dans un même élément`).toEqual([]);
+  expect(m.zuOft, `${name} : plus de 2 fois le même texte sur l'écran`).toEqual([]);
   expect(m.fokus.filter((f) => !f.sichtbar), `${name} : focus invisible`).toEqual([]);
   if (polster) { expect(m.nah, `${name} : à moins de 16 px du bord`).toEqual([]); expect(m.polsterL).toBeGreaterThanOrEqual(16); expect(m.polsterR).toBeGreaterThanOrEqual(16); }
 };

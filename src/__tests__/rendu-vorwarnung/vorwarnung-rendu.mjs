@@ -191,7 +191,8 @@ function allgemeinMessen(sel) {
   const innenL = kr.left + parseFloat(ks.borderLeftWidth); const innenR = kr.right - parseFloat(ks.borderRightWidth);
   const karte = (el) => { const s = getComputedStyle(el); return (parseFloat(s.borderLeftWidth) > 0 && s.borderLeftStyle !== "none") || (s.boxShadow && s.boxShadow !== "none"); };
   const name = (el) => el.tagName.toLowerCase() + (el.getAttribute("data-anker") ? `[${el.getAttribute("data-anker")}]` : "") + (typeof el.className === "string" && el.className ? "." + el.className.trim().split(/\s+/).slice(0, 2).join(".") : "");
-  let minL = Infinity, minR = Infinity; const nah = []; const kleber = []; const saetze = new Map();
+  let minL = Infinity, minR = Infinity; const nah = []; const kleber = []; const saetze = new Map(); const jeElement = new Map(); const ids = new Map();
+  const elementVon = (el) => { let a = el.parentElement; while (a && a !== k) { if (a.tagName === "LI" || karte(a)) break; a = a.parentElement; } return a || k; };
   const w = document.createTreeWalker(k, NodeFilter.SHOW_TEXT); let n;
   while ((n = w.nextNode())) {
     const t0 = n.textContent.trim(); const el = n.parentElement;
@@ -204,13 +205,19 @@ function allgemeinMessen(sel) {
       if (a && a !== k.parentElement) { const ar = a.getBoundingClientRect(); const as = getComputedStyle(a);
         if (t.left - (ar.left + parseFloat(as.borderLeftWidth)) < 4 || (ar.right - parseFloat(as.borderRightWidth)) - t.right < 0) kleber.push(`${t0.slice(0, 30)} ⊂ ${name(a)}`); }
     }
-    if (t0.length >= 25) saetze.set(t0, (saetze.get(t0) || 0) + 1);
+    if (t0.length >= 25) { saetze.set(t0, (saetze.get(t0) || 0) + 1);
+      const e = elementVon(el); if (!ids.has(e)) ids.set(e, ids.size); const key = ids.get(e) + "\u0000" + t0; jeElement.set(key, (jeElement.get(key) || 0) + 1); }
   }
   const UA_FOND = new Set(["rgb(239, 239, 239)", "rgb(240, 240, 240)", "rgb(233, 233, 237)", "rgb(221, 221, 221)", "buttonface"]);
   const knoepfe = [...k.querySelectorAll("button")].filter(sichtbar);
   const nativ = knoepfe.filter((b) => { const s = getComputedStyle(b); return s.borderTopStyle === "outset" || UA_FOND.has(s.backgroundColor); }).map((b) => name(b) + " «" + (b.textContent || "").trim().slice(0, 25) + "»");
   return { da: true, sichtbar: true, polsterL: Math.round(minL), polsterR: Math.round(minR), nah: nah.slice(0, 20), kleber: kleber.slice(0, 20), nativ,
-    knoepfe: knoepfe.length, wiederholt: [...saetze].filter(([, c]) => c > 1).map(([t, c]) => `${c}× ${t.slice(0, 50)}`), klassen: k.className || "", breite: Math.round(kr.width) };
+    knoepfe: knoepfe.length,
+    // M1 12:16Z : répété = le même texte deux fois DANS UN MÊME élément (li ou carte) ; la même note dans deux documents
+    // différents est permise. Limite globale : pas plus de 2 fois le même texte sur l'écran.
+    wiederholt: [...jeElement].filter(([, c]) => c > 1).map(([key, c]) => `${c}× ${key.split("\u0000")[1].slice(0, 50)}`),
+    zuOft: [...saetze].filter(([, c]) => c > 2).map(([t, c]) => `${c}× ${t.slice(0, 50)}`),
+    gleicheNoten: [...saetze].filter(([, c]) => c > 1).map(([t, c]) => `${c}× ${t.slice(0, 50)}`), klassen: k.className || "", breite: Math.round(kr.width) };
 }
 
 const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
