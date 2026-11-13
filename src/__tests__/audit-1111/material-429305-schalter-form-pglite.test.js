@@ -23,7 +23,8 @@ const PRUEF = "public.app_state_ma_pruefen(jsonb, jsonb, jsonb, text, text, json
 const SCHALTER_NUTZER = ["20261112432100_ln_ordre_umlauf_natur.sql", "20261112432110_ln_ordre_w6_porte_ln.sql"].filter((f) => fs.existsSync(path.join(MIG, f)));
 const OHNE_C1 = fs.existsSync(path.join(MIG, "20261111429300_m2_material_ma_bewegungen_eng.sql")) ? ["20261111429300_m2_material_ma_bewegungen_eng.sql"] : [];
 // T04 (M1.ba-12, 12.11) : la migration T04 range aussi une partie sous « schalter » (state:fuelreq.anfragen) et s'arrête (P0001) sans la forme — même retrait que 429300.
-const OHNE_T04 = fs.readdirSync(MIG).filter((f) => /_t04_ma_nachtraeglich\.sql$/.test(f));
+// HOTFIX TANK (M4.hotfix-tank, 13.11) : 432670 range state:fuelreq.anfragen sous « schalter » et s'arrête (P0001) sans la forme — même retrait que T04.
+const OHNE_T04 = fs.readdirSync(MIG).filter((f) => /_t04_ma_nachtraeglich\.sql$|_hotfix_tank_anfrage_korrektur\.sql$/.test(f));
 
 async function welt(ohne) {
   const db = new PGlite({ extensions: { pgcrypto } });
