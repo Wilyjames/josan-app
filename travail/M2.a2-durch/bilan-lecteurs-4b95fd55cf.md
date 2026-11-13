@@ -12,3 +12,5 @@ Total : 1426 fichiers, 13888 tests, 6 rouges.
 Rouges = exactement les 6 de 427a1caba3 (bilan-lecteurs-427a1caba3.md), aucun neuf :
 design.klassen-existieren (prod aussi, même message) ; leser-anker-poser ⑬ (prod aussi, même message) ; kontrollen ② bis (apporté par le 37) ; sceaux-morts ② (+2 du 37) ; liens ⑧ et w2-datenschicht (à moi, fichiers de la chaîne, refaits au gel par kette.sh).
 VERTS : kontrollen ①, liens ⑦, ja-an-ersatz-schalter 6/6 (dont la cloche sous EIN, rouge sur 427a1caba3).
+
+Précision liens ⑧ : 7 liens sur 4b95fd55cf (4 sur 427a1caba3). Les 3 neufs : kettenRepository.vorbereiten > kv:state:notifv2, lokal:josan.glocke.warteschlange, tabelle:notifications = la cloche qui part maintenant vraiment (attendu, vu aussi par s-lib37 …5ydt). Table de jeu à refaire au gel (liens.mjs --plan / kette.sh), avec les 4 schalter_gemerkt.
