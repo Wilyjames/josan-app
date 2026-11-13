@@ -153,3 +153,29 @@ Résultat : 4 fichiers rouges, 5 tests rouges, 1 témoin vert. « tentatives sor
 **Survolés seulement :** BerichtLeser et TeamleiterBereich (hors Ziele).
 
 **Preuve à l'écran :** aucune n'est nécessaire. Toutes les fautes se montrent par les repositories et les fonctions pures.
+
+## Corrections (porteur M1.a2-gestes, branche m1/a2-gestes-fix-1113)
+
+| Faute | Correction | Interrupteur | Banc |
+|---|---|---|---|
+| 01 MAJEUR | `anlegen`, `aendern` et les portes « Bestätigt » des FG relisent l'autre registre du jour | — (règle n°10 existante) | 01 vert |
+| 02 MAJEUR | `entscheidungAufschubZuruecknehmen` retire la ligne VIVANTE du lfd | — | 02 vert |
+| 03 MAJEUR | `validieren`, `zuruecknehmen` (board) et la procuration refusent un mois clôturé (`bestaetigung/monatSperre.js`) | — (même garde que ablehnungKorrigieren) | 03 vert |
+| 04 MAJEUR | une autre Abteilung ne change plus le stand ; le panneau ne lui offre que « Zuweisen » | `todo:fremde_abteilung_sperre` (AUS) | 04 rouge tant que AUS (accord M1), 04b vert |
+| 05 | le nouveau Fahrer quitte la banquette ; le passager d'une autre voiture ne devient pas Fahrer | — (règle n°6) | 05 vert |
+| 06 | « Erledigt » retire la demande au MA | — | 06-11 vert |
+| 07 | la cloche mène à la carte du dossier (décision du propriétaire, a) | `notation:bitte_zur_karte` (AUS) | 07-08 vert |
+| 08 | la pastille objektiv compte les points (décision du propriétaire, a) | `notation:objektiv_mit_punkten` (AUS) | 07-08 vert |
+| 09 | « Zuweisen » vers une autre Abteilung remet l'organisation et le stand à zéro | — | 09 vert |
+| 10 | rôles de bureau sans titulaire écartés du Brett | `anschlaege:nur_besetzte_rollen` (AUS) | 10 vert |
+| 11 | « Löschen » retire la cloche bureau « beantwortet » | — | 06-11 vert |
+| 12 | « Anschlag geändert » tombe à la re-signature | — | (pas de banc de hook ; lecteurs anschlaege verts) |
+| 13 | carte « bewertet », champ fermé (décision du propriétaire, a) | `notation:bewertet_schliesst` (AUS) | 13 vert |
+| 14 | tâche Team d'une personne chez elle seule (décision du propriétaire, a) | `todo:team_person_allein` (AUS) | 14 vert |
+| 15 | un échec partiel de « Wochenplan bestätigen » relit le magasin | — | 15 vert |
+
+**Réécriture du banc 01 ① (OUI écrit de M1, 13.11 05:46Z).**
+- L'ancien cas disait : « le conducteur d'une FG confirmée ne peut pas être Fahrer d'une Fahrt le même jour ».
+- Il contredisait le banc établi `vt10f-g4-fahrgemeinschaft` ③ : la Fahrt du conducteur d'une FG est « la même voiture » (exception G-01). Ce banc l'emporte.
+- Le nouveau cas : « le passager d'une FG confirmée ne devient pas Fahrer d'une Fahrt le même jour ». Il est rouge sur ee18 et vert sur la tête.
+- Le fait vérifié est inchangé : une personne, une voiture par jour.

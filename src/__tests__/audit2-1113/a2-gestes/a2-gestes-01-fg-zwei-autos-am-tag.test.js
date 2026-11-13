@@ -12,11 +12,15 @@ const TAG = "2026-11-16";
 beforeEach(() => { setDemo(true); setGlobalDemo(false); Object.keys(MEM).forEach((k) => delete MEM[k]); });
 
 describe("A2-gestes-01 · une personne, une voiture par jour, quel que soit le registre", () => {
-  it("① le conducteur d'une FG confirmée ne peut pas être Fahrer d'une Fahrt le même jour", async () => {
+  // ① RÉÉCRIT le 13.11 (OUI écrit de M1, 05:46Z). L'ancien cas disait « le CONDUCTEUR d'une FG confirmée ne peut pas
+  //   être Fahrer d'une Fahrt le même jour » ; il contredisait la règle établie du banc vt10f-g4-fahrgemeinschaft ③
+  //   (la Fahrt du conducteur d'une FG est « la même voiture », exception G-01), qui l'emporte. Le fait vérifié reste
+  //   « une personne, une voiture par jour » : le PASSAGER d'une FG confirmée ne devient pas Fahrer d'une autre voiture.
+  it("① le passager d'une FG confirmée ne devient pas Fahrer d'une Fahrt le même jour", async () => {
     await fahrgemeinschaftenRepository.bestaetigen({ datum: TAG, baustelle: "Worms Hbf",
       fahrer: { maId: "ma-a", name: "MA A" }, mitfahrer: [{ maId: "ma-b", name: "MA B" }], plaetze: 3 }, "EL");
     await expect(fahrgemeinschaftRepository.anlegen({ datum: TAG, baustelle: "Bingen",
-      fahrerId: "ma-a", fahrerName: "MA A", plaetze: 3 }, "EL")).rejects.toThrow();
+      fahrerId: "ma-b", fahrerName: "MA B", plaetze: 3 }, "EL")).rejects.toThrow();
   });
 
   it("② une FG ne se confirme pas avec un passager déjà assis dans une Fahrt du même jour", async () => {
