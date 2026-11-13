@@ -54,7 +54,7 @@ import { ablehnungGrundFehler, rueckwirkendFehler } from "./versionierung.js";
 //  Rückmeldung fehlt ») : `tt()` les rend alors telles quelles — le câble est
 //  posé, le dictionnaire suivra (rendu i18n_manquant, S99).
 // ============================================================
-import { tt } from "../../i18n.js"; import { dayDate, monthKey } from "../../lib/dates.js"; import { boardMonatZuFehler } from "./boardMonatZu.js";   /* AV-12 : le board ✓ refuse un mois clos, interrupteur verwaltung:av12_board_monat_zu AUS */
+import { tt } from "../../i18n.js"; import { dayDate, monthKey } from "../../lib/dates.js";
 
 const STATI = ["bestaetigt", "abgelehnt", "pendeln"];
 
@@ -285,7 +285,7 @@ export const rueckmeldungValidieren = befehlDefinieren("rueckmeldungValidieren",
 
   // S38 (05.09.2026) : la surcharge réglée dans Schreibrechte — même raison.
   rechte: ({ drole, schreibRechte = null }, rechte) => rechte.fehler("bestaetigung", drole, schreibRechte),
-  pruefen: async ({ week, id }) => { if (!week || !id) return tt("Woche oder Rückmeldung fehlt"); const zu = await boardMonatZuFehler(week, id); return zu ? tt(zu) : null; },   // AV-12 : mois clos refusé seulement sous l'interrupteur (AUS = comme avant)
+  pruefen: ({ week, id }) => (!week || !id ? tt("Woche oder Rückmeldung fehlt") : null),
 
   // 12.10.2026 — `maId` : la cloche « Bitte bestätigen » du Mitarbeiter tombe
   // avec la décision (Wortlaut 477). L'écran le connaît (Stammdaten), pas le magasin.
