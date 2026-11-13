@@ -25,14 +25,14 @@ export function darfKetteSteuern(drole) {
   return !!d && darfSchreiben("kette", d, schreibRechteAktuell());
 }
 
-/** « Kette abbrechen » : seulement sur une chaîne EN COURS ou BLOQUÉE — au
- *  moins une étape a reçu un oui ou a bougé, rien n'est terminé, rien n'est
- *  déjà interrompu. */
+/** « Kette abbrechen » : sur toute chaîne OUVERTE — rien n'est terminé, rien n'est déjà interrompu. A2-partiels-14
+ *  (décision M1 13.11) : un dossier ouvert SANS aucun oui s'interrompt aussi (fiche smart-vorschau-kette.md:43) ;
+ *  avant, il restait « vorbereitet » pour toujours et comptait dans « läuft » (ketteKompass.js:155). */
 export function ketteAbbrechbar(kette) {
   if (!kette || kette.abgebrochen) return false;
   const ss = Array.isArray(kette.schritte) ? kette.schritte : [];
   if (!ss.length || ss.every((s) => s.stand === "erledigt")) return false;
-  return ss.some((s) => s.freigabe || s.stand === "erledigt" || s.stand === "fehlgeschlagen" || s.stand === "blockiert");
+  return true;   // A2-partiels-14 : plus de condition « au moins un oui ou un mouvement »
 }
 
 /** « Schritt wiederholen » : seulement une étape EN ÉCHEC, d'une chaîne non

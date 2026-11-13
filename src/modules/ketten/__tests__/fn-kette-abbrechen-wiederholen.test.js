@@ -117,7 +117,7 @@ describe("fn-kette · ② qui voit les boutons, et sur quel état", () => {
     expect(ketteAbbrechbar(fertig)).toBe(false);
     expect(peindre(fertig)).not.toContain('data-anker="kette.abbrechen"');
     const vorbereitet = { ...k, schritte: k.schritte.map((s) => ({ ...s, stand: "zu_genehmigen", freigabe: null })) };
-    expect(ketteAbbrechbar(vorbereitet), "dossier ouvert mais pas lancé").toBe(false);
+    expect(ketteAbbrechbar(vorbereitet), "dossier ouvert mais pas lancé : s'interrompt aussi (A2-partiels-14, décision M1 13.11, fiche smart-vorschau-kette.md:43)").toBe(true);
     const ab = { ...k, abgebrochen: { am: "2026-10-01T08:00:00.000Z", von: "Gerda Muster", rolle: "Einsatzleiter", grund: "Absage" } };
     const html = peindre(ab);
     expect(html).not.toContain('data-anker="kette.abbrechen"');
