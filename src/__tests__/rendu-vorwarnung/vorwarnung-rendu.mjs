@@ -28,7 +28,9 @@ import { packWeek } from "../../lib/woche.js";
 
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
 const OHNE_LERNEN = process.argv.includes("--ohne-lernen-rpc");
-const EIN = process.argv.includes("--ein") || OHNE_LERNEN;
+const OHNE_MORGEN = process.argv.includes("--ein-ohne-morgen");   // 10:36Z : vorwarnen EIN, smart.morgen_abend AUS
+const EIN = process.argv.includes("--ein") || OHNE_LERNEN || OHNE_MORGEN;
+const LAUF = OHNE_LERNEN ? "ohne-lernen" : OHNE_MORGEN ? "ohne-morgen" : EIN ? "ein" : "aus";
 const FAKE = "https://bank.supabase.co";
 const HOST = "bank.staging.localhost";
 const DIST = path.resolve(arg("dist", path.join(process.env.BANK_TMP || "/tmp", "vorwarnung-dist")));
@@ -83,7 +85,8 @@ export const SCHLUESSEL = { "josan.vorwarnen": "ein",
   "smart.zwilling_woche": "an", "smart.staffelstab_lage": "ein", "smart.dauerauftrag_server": "ein", "smart.radar_lage": "ein",
   "josan.ma_heute": "ein", "josan.deutsch_zuerst": "ein", "josan.woher": "ein", "josan.zustaendig": "ein", "josan.handeln": "ein",
   "josan.lernen": "ein", "josan.arbzg_tor": "ein" };
-if (EIN) await db.query(`update public.app_config set value = value || $1::jsonb where key = 'read_from'`, [JSON.stringify(SCHLUESSEL)]);
+const GESETZT = OHNE_MORGEN ? Object.fromEntries(Object.entries(SCHLUESSEL).filter(([k]) => k !== "smart.morgen_abend")) : SCHLUESSEL;
+if (EIN) await db.query(`update public.app_config set value = value || $1::jsonb where key = 'read_from'`, [JSON.stringify(GESETZT)]);
 let lernenFunktionen = null;
 if (OHNE_LERNEN) {
   for (const f of (await db.query("select p.oid::regprocedure::text as sig from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname like 'josan_rueckmeldung_%'")).rows)
@@ -131,6 +134,25 @@ function karteMessen() {
     mehrDa: !!mehr, mehrText: mehr ? (mehr.querySelector("summary") || {}).textContent || "" : "", mehrOffen: mehr ? mehr.open : null,
     namen: [...k.querySelectorAll(".jv-namen")].map((x) => x.textContent), breite: Math.round(kr.width),
     queren: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+}
+// 10:36Z (prod 5e92b454df) : plus de carte. UNE ligne par nature dans « Heute zuerst ». On la mesure, et on la compare à
+// la ligne « Pflicht nicht gedeckt » (même dessin attendu : hauteur, polster) quand la Lage en porte une.
+function warnMessen() {
+  const sichtbar = (el) => { const r = el.getBoundingClientRect(); const s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none"; };
+  const zeilen = [...document.querySelectorAll('[data-anker="lage.heute-zuerst.warnung"]')];
+  const arbzg = zeilen.filter((z) => z.getAttribute("data-art") === "arbzg");
+  const box = (li) => { const z = li.querySelector(".sx-tun-zeile") || li; const s = getComputedStyle(z); const r = z.getBoundingClientRect();
+    return { hoehe: Math.round(r.height), pl: s.paddingLeft, pr: s.paddingRight, pt: s.paddingTop, pb: s.paddingBottom, links: Math.round(r.left), breite: Math.round(r.width), text: (li.innerText || "").replace(/\s+/g, " ").trim().slice(0, 120) }; };
+  const ref = [...document.querySelectorAll('[data-anker="lage.tor"] li.sx-tun-li')].find((li) => /Pflicht nicht gedeckt/.test(li.textContent || "") && !li.matches('[data-anker="lage.heute-zuerst.warnung"]'));
+  const w = arbzg[0] || null;
+  const abgeschnitten = w ? [...w.querySelectorAll(".sx-tun-verb, .sx-tun-sub, .sx-tun-sub span, .sx-tun-n")].filter(sichtbar)
+    .filter((el) => el.scrollWidth > el.clientWidth + 1 || getComputedStyle(el).textOverflow === "ellipsis" && el.scrollWidth > el.clientWidth).map((el) => el.className + " «" + el.textContent.slice(0, 40) + "»") : [];
+  return { zeilen: zeilen.length, arbzg: arbzg.length, imHeuteZuerst: arbzg.filter((z) => !!z.closest('[data-anker="lage.heute-zuerst"]')).length,
+    altKarte: document.querySelectorAll(".josan-vorwarnung").length, heuteZuerst: document.querySelectorAll('[data-anker="lage.heute-zuerst"]').length,
+    warn: w ? { ...box(w), verb: (w.querySelector(".sx-tun-verb") || {}).textContent || "", namen: (w.querySelector(".sx-tun-sub") || {}).textContent || "",
+      n: Number((w.querySelector(".sx-tun-n") || {}).textContent || NaN), punkt: !!w.querySelector(".sx-tun-ic.sx-ton-rot .sx-dot"), chevron: !!w.querySelector(".sx-chevron"),
+      oeffnen: w.querySelectorAll('[data-anker="lage.josan-vorwarnung.oeffnen"]').length } : null,
+    ref: ref ? box(ref) : null, abgeschnitten };
 }
 function fokusMessen(sel) {
   const k = document.querySelector(sel || '[data-anker="lage.josan-vorwarnung"]'); if (!k) return [];
@@ -229,11 +251,12 @@ async function karte(page, name, sel, { bild = true } = {}) {
   const m = await page.evaluate(allgemeinMessen, sel);
   await page.keyboard.press("Tab");
   m.fokus = m.da ? await page.evaluate(fokusMessen, sel) : [];
-  if (BILDER && bild && m.da && EIN) { fs.mkdirSync(BILDER, { recursive: true }); await loc.screenshot({ path: path.join(BILDER, `${OHNE_LERNEN ? "ohne-lernen" : "ein"}-390-${name}.png`) }).catch(() => {}); }
+  if (BILDER && bild && m.da && EIN) { fs.mkdirSync(BILDER, { recursive: true }); await loc.screenshot({ path: path.join(BILDER, `${LAUF}-390-${name}.png`) }).catch(() => {}); }
   return m;
 }
 
 const out = { ein: EIN, ohneLernen: OHNE_LERNEN, tag: TAG, tabelle, readFrom: rf ? rf.v : null, lernenFunktionen,
+  lauf: LAUF, morgenAbend: (typeof rfAlle.value === "string" ? JSON.parse(rfAlle.value) : rfAlle.value)["smart.morgen_abend"] || null,
   schluessel: rfAlle ? Object.keys(SCHLUESSEL).filter((k) => (typeof rfAlle.value === "string" ? JSON.parse(rfAlle.value) : rfAlle.value)[k] === SCHLUESSEL[k]).length : 0, karten: {} };
 try {
   // ---------- chefin : Lage ----------
@@ -241,24 +264,19 @@ try {
   if (!OHNE_LERNEN) {
     out.navigiert = await gehZu(page, "lage");
     out.lage = await da(page, '[data-anker="lage.tor"]', 30000);
-    if (EIN) await da(page, '[data-anker="lage.josan-vorwarnung"]', 20000); else await warten(6000);
+    if (EIN) await da(page, '[data-anker="lage.heute-zuerst.warnung"]', 20000); else await warten(6000);
     await warten(2000);
-    const vk = page.locator('[data-anker="lage.josan-vorwarnung"]');
-    if (await vk.count()) await vk.first().scrollIntoViewIfNeeded().catch(() => {});
-    out.karte = await page.evaluate(karteMessen);
-    await page.keyboard.press("Tab");
-    out.fokus = await page.evaluate(fokusMessen, '[data-anker="lage.josan-vorwarnung"]');
+    const hz = page.locator('[data-anker="lage.heute-zuerst"]');
+    if (await hz.count()) await hz.first().scrollIntoViewIfNeeded().catch(() => {});
+    out.warnung = await page.evaluate(warnMessen);
+    out.fokus = await page.evaluate(() => { const b = document.querySelector('[data-anker="lage.heute-zuerst.warnung"][data-art="arbzg"] [data-anker="lage.josan-vorwarnung.oeffnen"]');
+      if (!b) return null; b.focus(); const s = getComputedStyle(b);
+      return { aktiv: document.activeElement === b, sichtbar: document.activeElement === b && ((s.outlineStyle !== "none" && parseFloat(s.outlineWidth) > 0) || (s.boxShadow && s.boxShadow !== "none")), outline: s.outlineStyle + " " + s.outlineWidth, schatten: s.boxShadow }; });
+    await page.evaluate(() => document.activeElement && document.activeElement.blur && document.activeElement.blur());
     if (BILDER) {
       fs.mkdirSync(BILDER, { recursive: true });
-      await page.screenshot({ path: path.join(BILDER, `${EIN ? "ein" : "aus"}-390-seite.png`) }).catch(() => {});
-      if (out.karte.da) {
-        await vk.first().screenshot({ path: path.join(BILDER, "ein-390-karte.png") }).catch(() => {});
-        await page.evaluate(() => { const d = document.querySelector('[data-anker="lage.josan-vorwarnung.mehr"]'); if (d) d.open = true; });
-        await warten(400);
-        out.nachAufklappen = await page.evaluate(() => [...document.querySelectorAll('[data-anker="lage.josan-vorwarnung"] [data-art="arbzg"] [data-anker="lage.josan-vorwarnung.satz"]')].filter((z) => z.getBoundingClientRect().height > 0).length);
-        await vk.first().screenshot({ path: path.join(BILDER, "ein-390-karte-aufgeklappt.png") }).catch(() => {});
-        await page.evaluate(() => { const d = document.querySelector('[data-anker="lage.josan-vorwarnung.mehr"]'); if (d) d.open = false; });
-      }
+      await page.screenshot({ path: path.join(BILDER, `${LAUF}-390-seite.png`) }).catch(() => {});
+      if (await hz.count()) await hz.first().screenshot({ path: path.join(BILDER, `${LAUF}-390-heute-zuerst.png`) }).catch(() => {});
     }
     out.ziele44Stil = await page.evaluate(() => !!document.querySelector("style#smart-ziele-44"));
     await da(page, '[data-anker="lage.relais"]:not(.stumm), [data-anker="lage.radar"]:not(.stumm)', 10000);
@@ -267,6 +285,7 @@ try {
       ["relais", '[data-anker="lage.relais"]'], ["radar", '[data-anker="lage.radar"]']]) out.karten[name] = await karte(page, name, sel);
     out.menueAuditmappe = await page.evaluate(() => !!document.querySelector('[data-anker="menue-eintrag-auditmappe"]'));
   }
+  if (OHNE_MORGEN) { await ctx.close(); throw "fertig"; }
   // ---------- chefin : Assistent ----------
   out.assistentNavigiert = await gehZu(page, "assistent");
   out.assistent = await da(page, '[data-anker="assistent.feld"]', 30000);
@@ -313,7 +332,7 @@ try {
     if (BILDER && EIN) await ma.page.screenshot({ path: path.join(BILDER, "ein-390-ma-heute-seite.png") }).catch(() => {});
     await ma.ctx.close();
   }
-} catch (e) { out.fehler = String(e).slice(0, 300); }
+} catch (e) { if (e !== "fertig") out.fehler = String(e).slice(0, 300); }
 out.fremd = fremd; out.konsole = konsole; out.lernenRufe = lernenRufe;
 await browser.close(); server.close();
 console.log("ERGEBNIS " + JSON.stringify(out));

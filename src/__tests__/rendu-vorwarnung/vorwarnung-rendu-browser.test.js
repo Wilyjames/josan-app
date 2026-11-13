@@ -5,6 +5,10 @@
 //  À jouer sous le lanceur-piège, dans un arbre qui porte la garde (règle « Bancs navigateur »), sur 1f28c6c796.
 //  Captures : $BANK_TMP/vorwarnung-bilder (ein-390-karte.png = la capture pour le propriétaire). JSON : $BANK_TMP/vorwarnung-ergebnis.json.
 //  EIN = read_from["josan.vorwarnen"] = "ein" (josanSchalter.js:36 compare === "ein" ; « an » laisse la carte éteinte).
+//  10:36Z (M1, propriétaire) : la cible change — prod 5e92b454df, plus de carte, UNE ligne par nature dans « Heute zuerst »
+//  ([lage.heute-zuerst.warnung][data-art=arbzg]), au dessin de la ligne « Pflicht nicht gedeckt ». Passes : AUS, EIN (avec
+//  smart.morgen_abend), EIN sans smart.morgen_abend, EIN sans RPC lernen. Capture pour le propriétaire :
+//  $BANK_TMP/vorwarnung-bilder/ein-390-heute-zuerst.png (et ohne-morgen-390-heute-zuerst.png).
 //  E9 (M1 ~10:34Z) : même passage pour les 16 clés allumées à 05:xxZ sans banc de rendu (cartes de la Lage, Assistent,
 //  Plan/Zwilling, MA heute), une capture par carte ($BANK_TMP/vorwarnung-bilder/ein-390-<carte>.png), et josan.lernen
 //  EIN sans la RPC (prod sans 20261112420500) : l'Assistent doit s'ouvrir comme avec.
@@ -27,13 +31,13 @@ const lauf = (args) => {
   return JSON.parse(aus.split("\n").find((z) => z.startsWith("ERGEBNIS ")).slice("ERGEBNIS ".length));
 };
 let aus, ein;
-let ohne;
-beforeAll(() => { aus = lauf(["--neu-bauen"]); ein = lauf(["--ein"]); ohne = lauf(["--ohne-lernen-rpc"]); }, 2700000);
-afterAll(() => { try { fs.writeFileSync(path.join(TMP, "vorwarnung-ergebnis.json"), JSON.stringify({ aus, ein, ohne }, null, 1)); } catch { /* rapport seul */ } });
+let ohne, ohneMorgen;
+beforeAll(() => { aus = lauf(["--neu-bauen"]); ein = lauf(["--ein"]); ohneMorgen = lauf(["--ein-ohne-morgen"]); ohne = lauf(["--ohne-lernen-rpc"]); }, 3600000);
+afterAll(() => { try { fs.writeFileSync(path.join(TMP, "vorwarnung-ergebnis.json"), JSON.stringify({ aus, ein, ohneMorgen, ohne }, null, 1)); } catch { /* rapport seul */ } });
 
 describe("le monde : semaine courante avec cinq personnes à 13 h, Lage ouverte en chefin", () => {
   it("la semaine est écrite dans les tables, la Lage s'ouvre, 0 sortie, sous AUS et sous EIN", () => {
-    for (const r of [aus, ein]) {
+    for (const r of [aus, ein, ohneMorgen]) {
       expect(r.fehler).toBeUndefined();
       expect(r.tabelle && r.tabelle.ok, JSON.stringify(r.tabelle)).toBe(true);
       expect(r.navigiert).toBe(true);
@@ -42,48 +46,53 @@ describe("le monde : semaine courante avec cinq personnes à 13 h, Lage ouverte 
     }
     expect(aus.readFrom).toBeNull();
     expect(ein.readFrom).toBe("ein");
+    expect(ein.morgenAbend).toBe("ein");
+    expect(ohneMorgen.readFrom).toBe("ein");
+    expect(ohneMorgen.morgenAbend).toBeNull();
   });
 });
 
-describe("AUS (état de prod depuis 10:20Z) : la carte est absente", () => {
-  it("aucun [data-anker=lage.josan-vorwarnung]", () => { expect(aus.karte.da).toBe(false); });
+describe("10:36Z (prod 5e92b454df) · AUS : aucune ligne, aucune carte", () => {
+  it("AUS : pas de [lage.heute-zuerst.warnung], pas de .josan-vorwarnung", () => {
+    expect(aus.warnung.zeilen).toBe(0);
+    expect(aus.warnung.altKarte).toBe(0);
+  });
 });
 
-describe("EIN (read_from[\"josan.vorwarnen\"] = \"ein\"), téléphone 390×844", () => {
-  it("une seule phrase ArbZG, un seul groupe ArbZG, un seul « Öffnen » pour lui", () => {
-    expect(ein.karte.da).toBe(true);
-    expect(ein.karte.satzArbzg).toBe(1);
-    expect(ein.karte.gruppenArbzg).toBe(1);
-    expect(ein.karte.oeffnenArbzg).toBe(1);
+for (const [titel, lauf] of [["EIN, smart.morgen_abend EIN", () => ein], ["EIN, smart.morgen_abend AUS", () => ohneMorgen]]) {
+  describe(`10:36Z · ${titel} : UNE ligne ArbZG dans « Heute zuerst », téléphone 390×844, chefin`, () => {
+    it("1 seule ligne ArbZG, à l'intérieur de [lage.heute-zuerst] ; aucun élément .josan-vorwarnung", () => {
+      const r = lauf();
+      expect(r.fehler).toBeUndefined();
+      expect(r.warnung.arbzg).toBe(1);
+      expect(r.warnung.imHeuteZuerst).toBe(1);
+      expect(r.warnung.altKarte).toBe(0);
+    });
+    it("le dessin des autres lignes : pastille rouge, « Arbeitszeitgesetz verletzt », deux noms puis « +N », compte ≥ 5, chevron, un « Öffnen »", () => {
+      const w = lauf().warnung.warn;
+      expect(w.punkt).toBe(true);
+      expect(w.verb.trim()).toBe("Arbeitszeitgesetz verletzt");
+      expect(w.namen).toMatch(/^[^,]+, [^,]+ \+\d+$/);
+      expect(w.n).toBeGreaterThanOrEqual(5);
+      expect(w.chevron).toBe(true);
+      expect(w.oeffnen).toBe(1);
+    });
+    it("même hauteur de ligne et même polster que la ligne « Pflicht nicht gedeckt »", () => {
+      const r = lauf(); const ref = r.warnung.ref || ein.warnung.ref || ohneMorgen.warnung.ref;
+      expect(ref, "aucune ligne « Pflicht nicht gedeckt » dans la Lage du monde : comparaison impossible").not.toBeNull();
+      const w = r.warnung.warn;
+      expect(Math.abs(w.hoehe - ref.hoehe), `hauteur ${w.hoehe} vs ${ref.hoehe}`).toBeLessThanOrEqual(1);
+      expect([w.pl, w.pr, w.pt, w.pb]).toEqual([ref.pl, ref.pr, ref.pt, ref.pb]);
+    });
+    it("texte non coupé, focus visible sur « Öffnen », carte « Heute zuerst » avec polster ≥ 16 px, 0 sortie", () => {
+      const r = lauf();
+      expect(r.warnung.abgeschnitten).toEqual([]);
+      expect(r.fokus && r.fokus.sichtbar, JSON.stringify(r.fokus)).toBe(true);
+      sauber(r.karten["heute-zuerst"], "heute-zuerst", { polster: true });
+      expect(r.fremd).toEqual([]);
+    });
   });
-  it("3 lignes visibles, les autres repliées sous « Alle anzeigen » ; les cinq personnes inventées sont là", () => {
-    expect(ein.karte.zeilenSichtbar).toBe(3);
-    expect(ein.karte.zeilenAlle).toBeGreaterThanOrEqual(5);
-    expect(ein.karte.mehrDa).toBe(true);
-    expect(ein.karte.mehrText.trim()).toBe("Alle anzeigen");
-    expect(ein.karte.mehrOffen).toBe(false);
-    const namen = ein.karte.namen.join(" | ");
-    for (const n of NAMEN) expect(namen).toContain(n);
-    expect(ein.nachAufklappen).toBe(ein.karte.zeilenAlle);
-  });
-  it("polster ≥ 16 px : aucun texte ni bouton à moins de 16 px du bord intérieur de la carte", () => {
-    expect(ein.karte.nah, "textes trop près du bord").toEqual([]);
-    expect(ein.karte.polsterL).toBeGreaterThanOrEqual(16);
-    expect(ein.karte.polsterR).toBeGreaterThanOrEqual(16);
-  });
-  it("boutons de la maison : aucun bouton natif (fond ≠ ButtonFace, pas de bord outset)", () => {
-    expect(ein.karte.knoepfe.length).toBeGreaterThan(0);
-    expect(ein.karte.knoepfe.filter((b) => b.nativ)).toEqual([]);
-  });
-  it("focus clavier visible sur chaque bouton et sur « Alle anzeigen »", () => {
-    expect(ein.fokus.length).toBeGreaterThan(0);
-    expect(ein.fokus.filter((f) => !f.sichtbar)).toEqual([]);
-  });
-  it("pas de défilement horizontal ; aucune erreur console neuve par rapport à AUS", () => {
-    expect(ein.karte.queren).toBeLessThanOrEqual(1);
-    expect(ein.konsole.filter((x) => !aus.konsole.includes(x))).toEqual([]);
-  });
-});
+}
 
 const sauber = (m, name, { polster = false } = {}) => {
   expect(m && m.da, `${name} : présent`).toBe(true);
