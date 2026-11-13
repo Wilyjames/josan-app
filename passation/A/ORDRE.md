@@ -46,12 +46,31 @@ Chaque ligne a un porteur. M1 relit cette liste à chaque battement. Prod = 36 @
 | T13, T16 (reste staging), T41 (LN signé), verlauf:lohn_verdeckt | M1.allumage |
 Ordre : SMART, notify, LN, Planung, Josan, puis les gardes serveur, puis les retraits de droits (classe C).
 
-## 5. Décisions du propriétaire (une seule question groupée, posée par M1)
-| Gate Sweep : portes neuves (T02, t06, T04) | propriétaire |
-| T38 + R16 (exigences Deutsche Bahn) | propriétaire |
-| table des noms v4 | propriétaire |
-| vue uk (lnb écrit dans unterkunft) | propriétaire |
-| FAUTE-A2-partiels-04 (plan MA) | propriétaire |
+## 5. Points tranchés par M1 (le propriétaire, 05:05Z : « tranche selon ta proposition, ne me demande plus rien »)
+| point | décision | porteur |
+|---|---|---|
+| Gate Sweep T02, t06, T04 | décision 04:31Z : seul le chef de train régénère. T04 est fait (17 contrôles) | ba-13 (t06, T02), chef-37 |
+| T38 + R16 | option (a) : tables en classe system, maillon « reprise » | ba-19, relecture par chef-serveur-2 |
+| table des noms v4 | en base seulement, aucun nom dans le dépôt | s-noms37 |
+| vue uk (lnb dans unterkunft) | recommandation de la fiche, AUS si quelque chose est retiré | ba-13 |
+| FAUTE-A2-partiels-04 | n°116 l'emporte, sous AUS | a2-partiels |
+| a2-gestes 07, 08, 13, 14 et A2-outils-05 | choix (a) ; Urlaub ouvre le formulaire | a2-gestes, a2-outils |
+| Allumage classe C | OUI, avec AUS et liste « qui perd quoi » ; C6 (paie) après preuve avant/après | M1 + allumage |
+
+### 5 bis. Oubliés repris d'ERREURS-M2 et de M2-A-FAIRE (05:20Z)
+| quoi | porteur |
+|---|---|
+| paie ba-03 et ba-03b (@b1283eea7a, wagon @c754e9fe9b) ; paie É1 (@f64f2b9738). lohn:bestaetigt_ein_richter n'est PAS allumé avant É1 | s-lohn04 |
+| perf b1 ⑥ (431160) | ba-22 |
+| rechte-rt-session (@f43b9a23ed) | s-droits37 |
+| file:* et state:fileindex des 15 Dispo | ba-24, après 431440 |
+| src/lib : porteur de relecture | s-lib37 |
+| Josan G1–G8 (431320), Josan G3, ma-l-03, aup-uk-03, W10-glocke, W3 Team, koepfe-p1, W1/W9/W11 | M3 (M3-L05 à M3-L12) |
+| verw-c : contradiction (sorti du 37 par s-wagons37b) | s-wagons37b, qui le met au 38 avec une date |
+| garde wocheArchivieren (kraftstoff:wochen_archiv reste INTERDIT) | s-rouges37 |
+| masque Verlauf stammdaten.mitarbeiter_entfernt (le taux horaire est visible pour TL et QM) | a2-droits |
+| 6 clés absentes de LOTS.json (wirtschaft:marge_rechnung, suche:ma_privat_nur_stamm, kraftstoff:beleg_nur_eigene, material.ma_nicht_erhalten, lot_l.antraege_eigen_strikt, verlauf:antraege_wie_bildschirm) | allumage → LOTS v3 |
+| migrations de l'arbre ee18 absentes de la prod : 030100, 109000, 420400, 421500 | A.mig |
 
 ## 6. Ce qui avait été remis à plus tard → commencé MAINTENANT (04:47Z)
 | T19 RGPD (document) | M3 (lot 2) |
