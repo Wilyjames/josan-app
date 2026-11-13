@@ -50,3 +50,5 @@ Pour chacune :
 - 1 incertain : meine_dokumente, à l'app.
 
 - E7 (M4 …hbwx 20:07Z) : D12 backfill ABANDON ; A5 reste + g24 : ABANDON si banc corbeille de a3-sql, sinon une migration sous AUS (numéro sur demande) ; zeile_c/c_delta/d : HORS TRAIN (liste M4 avec D8) ; droits sans lecteur : ABANDON ; meine_dokumente : a3-sql vérifie l'écran.
+- 21:50Z A.mig : A5 reste + k4_g24 → ABANDON proposé par a3-sql (…vinw), banc corbeille fait (g25+g4b 19/19, mutant 3/7 rouges) = la condition de M4 (…hbwx) est remplie ; G25 (20261109110200 app_state_nachtrag_archiv) est bien la dernière définition prod (ma référence l.358). Aucun numéro.
+- 21:50Z A.mig : meine_dokumente → écart confirmé (…2kws) ; 20261113433050 réservé sous condition du OUI de M4.
