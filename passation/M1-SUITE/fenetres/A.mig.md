@@ -1,5 +1,5 @@
 # FICHE DE FENÊTRE : A.mig (réécrite à CHAQUE battement ; la dernière version fait foi)
-- Mise à jour : 18:25Z (jumelle compte M4)
+- Mise à jour : 18:31Z (jumelle compte M4)
 - Session : jumelle sur le compte M4 (ancienne session du compte M1 arrêtée après PASSÉ 14:06Z), modèle claude-opus-5-5.
 - Coordinateur : M4 depuis 13:46Z (passation M1, confirmée par M1 13:51Z) ; RENDU, DEMANDE, BLOQUÉ → M4 par le bus.
 - Rôle et lot : relecture des migrations, sondes AVANT/APRÈS et diags, ordre de pose (FILE-37), numéros (travail/NUMEROS.md). Je ne pose JAMAIS ; je ne lis ni la prod ni le staging.
@@ -22,3 +22,4 @@
 - 18:14Z : T18 git mv annoncé par M1.ba-24 (md5 696cbf22/33d42fe4/1b46223b), PAS ENCORE poussé (m1/ba-24-t18-38 @cfe7a65093 et m1/t18-sicherung @cb8000f4a5 encore en 4018x0). À vérifier dès la poussée. 420700 : M3.app37 tranche (préférence A.mig 4dc7b28a). a2-partiels : R3 répondra.
 - 18:23Z : git mv VÉRIFIÉS sur a/train38-1113 @1660dbedcb : T18 432690/700/710, A2' 432750, fileindex 432770 (md5 inchangés). Restent : 420700→432720 (M3.app37 choisit), 431250/431260, 432260, 432360, 432380, 432420–432520, a2-partiels (R3), 432410, 432650 à embarquer, 432660 (fichier).
 - 18:25Z : ACK perf M4 (…krdu) : je ne lis pas la prod. 432650 embarquée au 38 @0e3606b312, md5 0fe4aab8 ; 432640 absente. Note : manifeste du 38 garde encore 432610 et 432650 en « ausstehend » alors qu'elles sont posées en prod — à retirer au gel (manifeste re-écrit).
+- 18:31Z : répartition ba-24 (…y5rm) lue. À vérifier : 432780 (austritt, M2.a2-droits) et 432910 (notiz, m1/ba-24-notiz-38-1113). 432530 gardée au 38 (md5 592c14a6) : 0 objet partagé avec 432610/432650 posées → pose hors ordre déclarée OK. Les numéros des lots du 39 se donnent au départ du 39 (> 432910).
