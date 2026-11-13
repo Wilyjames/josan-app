@@ -96,7 +96,9 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 86 | M2.nav37b | 2 | M1.ba-23 T51 v6 correctif assets (…y7j0, remplace 68/72/77) ; colonne ee18 + message | 1b1f2a83c7 | 137 | c5316b6f | travail/nav37/listes/t51v6.txt |
 | 87 | M2.nav37c | 3 | M3.css37b T32, train 38 (…zqd1) ; colonne 5899d6dff3 | a975f07025 | 260 | bb2a062e | travail/nav37/listes/t32.txt |
 | 88 | M2.nav37 | 3 | M2.a2-partiels mineures (…seig) | b523896b14 | 124 | voir liste | travail/nav37/listes/partielsmin.txt |
-| 89 | M2.nav37b | 3 | M2.s-wagons37b verw-c TRAIN 38 (…7jh5) ; colonne ee18 ; RENDU 38 → M1.ba-24 | 95fff9325c | 275 | bbafd341 (annoncé f113c7ee : ÉCART) | travail/nav37/listes/verwc.txt |
+| 89 | M2.nav37b | 3 | M2.s-wagons37b verw-c TRAIN 38 (…7jh5) ; colonne ee18 ; RENDU 38 → M1.ba-24 | 95fff9325c | 275 | bbafd341 (confirmé …dpn6) | travail/nav37/listes/verwc.txt |
+| 90 | M2.nav37 | 2 | M3.rech rejeu banc v5 (…6dv5, script corrigé) | 03eaf03d1b | 1 | — | travail/nav37/listes/rechv5.txt |
+| 91 | M2.nav37 | 3 | M1.ba-20 G20 : 7 hotfix-* retirés (…2opw) | 1c22425b7f | 7 | 79f31737 (annoncé) | travail/nav37/listes/g20hot.txt |
 
 En attente : W9-37 @67a8f1ccff et W11-37 @af5d7aff74 (listes demandées à M3.css-finir, …0tjc) → passes 33 (W9, nav37) et 34 (W11, nav37b) quand elles arrivent. Toute demande neuve : ajoutée en bas, numéro suivant.
 État : passes 1 et 32 FAITES par M2.nav37 ; passe 9 (ba-18) EN COURS chez M2.nav37. Exceptions au partage : 9 et 32 sont à M2.nav37 (elles étaient déjà lancées). Chaque porteur écrit « FAIT hh:mmZ » dans sa ligne quand le RENDU est parti.
