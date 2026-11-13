@@ -719,6 +719,7 @@ export const AKTION_LABEL = {
   faden_archiviert: "Unterhaltung archiviert",
   faden_wieder_geoeffnet: "Unterhaltung wieder geöffnet",
   nachtrag_erfasst: "Nachtrag erfasst", nachtrag_geaendert: "Nachtrag geändert", azk_monatsentscheid: "AZK-Monatsentscheid",   // AUD-D14-005 + lot AZK (05.11)
+  nachtrag_antrag_datum: "Nachtrag-Antragsdatum festgeschrieben",   // T51 W5 (E11) : le 1er PDF du NT-Antrag fige la date (projekte/repository.js)
   nachweis_archiviert: "Nachweis archiviert",
   notification_abgelehnt: "Mitteilung abgelehnt",
   notification_bestaetigt: "Mitteilung bestätigt",
