@@ -3,7 +3,7 @@ import { sGet, sSet, sSeriell, sKopf, sGetViele, sDateiMeta } from "./storage.js
 import * as Speicher from "./storage.js";   // F27 : `sGetStand` s'il existe (a/l-storage-1111), sans dépendre de l'ordre des wagons
 import { FILEINDEX_KEY, fileindexIds } from "./fileindex.js";
 import { leseFehlerFuer } from "./leseFehler.js";   // F27 : la lecture tombée, déjà notée par sGet
-import { sha256VonDatenUrl, empreinteBeurteilen } from "./dokument/empreinte.js";
+import { sha256VonDatenUrl, empreinteBeurteilen } from "./dokument/empreinte.js"; import { schalterAn } from "../data/backendFlag.js";   // 01c (13.11) : interrupteur arbeitsunfall:unfall_ohne_fileindex (dateiIndexieren)
 
 export function downloadText(fn,text,type="text/plain"){const b=new Blob([text],{type});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500);}
 // ---------- Dateien (Fotos, AU, Lohnabrechnungen) ----------
@@ -109,7 +109,7 @@ export async function dateiAblegen(id,f,{suchen=true,nurIn=null}={}){
 }
 /** Pour les bancs : oublie les dépôts de la session. */
 export function dateiAblageVergessen(){depotNachSha.clear();}
-let indexStapel=null;   // W2 P09 : le lot de dépôts qui attend sa passe d'index (dateiIndexieren)
+let indexStapel=null; export const UNFALL_OHNE_INDEX_SCHALTER="arbeitsunfall:unfall_ohne_fileindex"; export const UNFALL_PRAEFIX="unfall-"; function unfallOhneIndex(id){if(!String(id).startsWith(UNFALL_PRAEFIX))return false;try{return schalterAn(UNFALL_OHNE_INDEX_SCHALTER);}catch{return false;}}   // W2 P09 : le lot de dépôts qui attend sa passe d'index (dateiIndexieren)  · 01c : le préfixe d'abord — tout autre id ne lit même pas l'interrupteur (AUS = la prod)
 // ------------------------------------------------------------
 //  03.09.2026, R21 — L'ÉCRITURE DE L'INDEX, SÉRIALISÉE ET PARLANTE.
 //
@@ -134,7 +134,7 @@ let indexStapel=null;   // W2 P09 : le lot de dépôts qui attend sa passe d'ind
 // ------------------------------------------------------------
 export async function dateiIndexieren(id){
   const dateiId=String(id||"");
-  if(!dateiId)throw new Error("Datei ist leer");
+  if(!dateiId)throw new Error("Datei ist leer");  if(unfallOhneIndex(dateiId))return false;   // FAUTE-ARBEITSUNFALL-01c (13.11, AUS par défaut) : sous AN, une pièce « unfall-… » (santé) n'entre pas dans state:fileindex, lu par les 15 Dispo ; rend false = non indexé EXPRÈS (pas null : dateiIndexNachholen continue). Fiche docs/schalter/arbeitsunfall-unfall-ohne-fileindex.md
   if(!indexStapel){const st={ids:new Set()};indexStapel=st;st.lauf=sSeriell(FILEINDEX_KEY,async()=>{if(indexStapel===st)indexStapel=null;const ids=[...st.ids];   // W2 P09 (26.10.2026) : les dépôts arrivés pendant que la file tenait l'index partagent UNE lecture-écriture (import de cent pièces : 2 passes au lieu de cent) ; chacun reçoit le même verdict
     const roh=await sGet(FILEINDEX_KEY,[]);
     // l-revue-b (11.11.2026) : UNE LECTURE TOMBÉE N'EST PAS UN INDEX VIDE. Hors

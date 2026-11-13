@@ -22,6 +22,7 @@
 //  et scripts/lenteur/sonde-coupure.mjs).
 // ============================================================
 import { leerlaufNach } from "./leerlauf.js";
+import { letzteRolleLesen } from "./letzteRolle.js";
 
 export const VERZOEGERUNG_MS = 8000;
 
@@ -45,8 +46,20 @@ export const FAUL_ZIELE = Object.freeze([
   "modules/dispoteam/components/TeamChat.jsx",
 ]);
 
+/** 11.11.2026 · PR-ma-l-03 — LE MITARBEITER NE PRÉCHARGE QUE SES ÉCRANS. Avant : la même liste pour tous ; au repos,
+ *  le téléphone du MA téléchargeait 14 écrans Dispo/Büro qu'il ne peut pas ouvrir (514 Ko gzip, tâches longues
+ *  jusqu'à 424 ms). Le rôle vient du merker `josan:letzteRolle`, posé par AuthGate sur la MÊME ligne, juste avant
+ *  l'appel (maSchlankNachProfil → letzteRolleMerken). Sous-liste de FAUL_ZIELE (banc zero-pr-ma-l-03). */
+export const FAUL_ZIELE_MA = Object.freeze([
+  "modules/zeitbefund/components/Zeiterfassung.jsx",
+  "modules/smart/components/LageMitarbeiter.jsx",
+]);
+
 /** Remplacé au build par un JSON (liste d'URL) ; tel quel, ce n'est pas du JSON → aucune URL. */
 const URLS_ROH = "__JOSAN_FAUL_URLS__";
+const URLS_MA_ROH = "__JOSAN_FAUL_URLS_MA__";   // PR-ma-l-03 : les fichiers des seuls FAUL_ZIELE_MA (scripts/lib/faul-karte.mjs)
+/** La liste d'URL du rôle : le MA a la sienne, tout autre rôle (ou aucun connu) la liste entière, comme avant. */
+export function faulUrlsFuer(rolle, roh = URLS_ROH, rohMa = URLS_MA_ROH) { return faulUrls(rolle === "mitarbeiter" ? rohMa : roh); }
 export function faulUrls(roh = URLS_ROH) {
   try { const l = JSON.parse(roh); return Array.isArray(l) ? l.filter((u) => typeof u === "string" && u.startsWith("/")) : []; } catch { return []; }
 }
@@ -59,7 +72,7 @@ let gestartet = false;
 
 /** Lance une fois, au repos, la demande des fichiers des 14 écrans. Rend la
  *  fonction qui annule l'attente. */
-export function faulVorladen({ nach = leerlaufNach, urls = faulUrls(), holen = holenStandard, nav = navJetzt(), fenster = fensterJetzt(), verzoegerung = VERZOEGERUNG_MS } = {}) {
+export function faulVorladen({ nach = leerlaufNach, rolle = letzteRolleLesen(), urls = faulUrlsFuer(rolle), holen = holenStandard, nav = navJetzt(), fenster = fensterJetzt(), verzoegerung = VERZOEGERUNG_MS } = {}) {
   if (gestartet) return () => {};
   try { if (nav && nav.connection && nav.connection.saveData) return () => {}; } catch { /* pas d'API connection */ }
   gestartet = true;

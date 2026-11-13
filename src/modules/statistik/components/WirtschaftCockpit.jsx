@@ -7,6 +7,7 @@
 //  cloches à id déterministe (elles se remplacent). Les seuils §H et la
 //  Verwaltungsregel §B.9 se règlent ici, jamais dans le code.
 // ============================================================
+import { useWurzelMarke, unterSecKind } from "../../gemeinsam/wurzelMarke.js";
 import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
@@ -66,7 +67,7 @@ export function kraftstoffModusWort(info) {
   return tt(KRAFTSTOFF_MODUS_WORT[info.modus]);
 }
 
-export default function WirtschaftCockpit({ ctx }) {
+export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurzelMarke("data-rf-pilotage", unterSecKind); /* M3 11.11 PR-verw-l-06 : remplace :has(> .sec tr[data-baustelle]) */
   // 23.09.2026 : la surcharge des Stammdaten descend aussi, sinon l ecran juge
   // sur le standard pendant que la porte (torWache) juge sur la surcharge.
   const { rentab, toast, drole, schreibRechte = null } = ctx;   // drole : le profil, pour les droits (§14.2)
@@ -406,8 +407,8 @@ export default function WirtschaftCockpit({ ctx }) {
               <th className="r">{tt("Marge")}</th><th className="r">{tt("Prognose")}</th>
               <th>{tt("Status")}</th><th className="r">{tt("Potenzial")}</th><th>{tt("Entscheidung")}</th>
             </tr></thead><tbody>
-              {pilot.rows.map((r) => (
-                <tr data-anker="statistiker-pilotage" key={r.baustelle} style={{ cursor: "pointer" }} data-baustelle={r.baustelle} tabIndex={-1}
+              {pilot.rows.map((r, i) => (
+                <tr data-anker="statistiker-pilotage" key={r.baustelle} style={{ cursor: "pointer" }} data-baustelle={r.baustelle} tabIndex={-1} ref={i === 0 ? pilotMarke : undefined}
                   className="klickbar"
                   onClick={() => setOffenRow(offenRow === r.baustelle ? null : r.baustelle)}>
                   <td className="b" data-lbl={tt("Baustelle")}>{offenRow === r.baustelle ? "▾ " : "▸ "}{r.baustelle}</td>

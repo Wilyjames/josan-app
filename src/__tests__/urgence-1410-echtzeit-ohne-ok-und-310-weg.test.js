@@ -19,9 +19,10 @@
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
+import { quelle } from "./_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const lies = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
-const APP = lies("../legacy/App.jsx");
+const APP = quelle();
 const STYLES = lies("../styles.js");
 const SPEICHER = lies("../lib/storage.js");
 const SUPA = lies("../supabase.js");

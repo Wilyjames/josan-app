@@ -5086,7 +5086,7 @@
     "unterkunft-entscheidung.fall",
     "unterkunft-entscheidung.fall.aktion",
     "unterkunft-entscheidung.fall.angebot.fix",
-    "unterkunft-entscheidung.fall.angebot.geprueft",
+    "unterkunft-entscheidung.fall.angebot.geprueft", "unterkunft-entscheidung.fall.anreise-vorabend", "unterkunft-entscheidung.fall.abreise-folgetag", "unterkunft-entscheidung.fall.als-unterkunft",
     "unterkunft-entscheidung.fall.angebot.gesamt",
     "unterkunft-entscheidung.fall.angebot.haus",
     "unterkunft-entscheidung.fall.angebot.kapazitaet",
@@ -5677,7 +5677,7 @@
     {
      "weg": "Mitarbeiter > Plan (Sakra-Mappe du jour)",
      "sicht": "sakra",
-     "wirt": "src/legacy/App.jsx",
+     "wirt": "src/modules/ma/MaPlan.jsx",
      "anker": [
       "ma-sakra-zeit"
      ]

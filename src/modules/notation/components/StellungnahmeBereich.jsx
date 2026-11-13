@@ -29,7 +29,7 @@ import {
   // 04.09.2026 — R6 : qui peut reprendre un point de note posé à la main.
   darfNoteKorrigieren, regelZahl,
   // 05.09.2026 — S75 : la porte du PREMIER point (voir plus bas).
-  ohneBewertung,
+  ohneBewertung, objektivAnzeige,
 } from "../logic.js";
 // n°201 : la note objective se CALCULE (Wortlaut 19.07) — elle ne s'attendait
 // pas. Le plan et ses réponses vivent chez le voisin ; on les lit, on n'y
@@ -928,7 +928,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
                   {/* n°201 : la note objective CALCULÉE passe devant celle
                       déduite d'événements — c'est elle que le Wortlaut
                       demande. À défaut, l'ancienne reste. */}
-                  <NoteChip wert={objektivLive != null ? objektivLive : n.objektiv} label={tt("objektiv")} regeln={regeln} />
+                  <NoteChip wert={objektivAnzeige(objektivLive, n)} label={tt("objektiv")} regeln={regeln} />{/* AUDIT2-1113 A2-gestes-08 : AUS = objektivLive ?? n.objektiv, au bit près */}
                   {quote != null && (
                     <span className="kf-chip grau st-quelle"
                       title={tt(quelleLabel("bestaetigungs_quote"))}>

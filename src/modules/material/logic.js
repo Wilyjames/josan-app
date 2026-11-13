@@ -30,7 +30,7 @@ import { MAT_STATUS, niemandVorOrt } from "../../lib/woche.js";
 import { statusWirkung } from "../../lib/lohn.js";
 import { periodenKey, periodenLabel } from "../kraftstoff/logic.js";
 // 01.10.2026 · décision 38 — la règle du Verbrauch par article (fichier pur, sans import).
-import { verbrauchSaldo, verbrauchsartVon, verbrauchSoldiert, VERBRAUCH_SALDO_FELD } from "./verbrauchsart.js"; import { lagerPositionen, lagerVerteilen, engpassZeilen } from "./lagerBedarf.js"; import { artikelFuerName, gleichesMaterial, einheitFamilie, einheitWort, artikelEinheit, stueckGanzFehlerEinheit, STUECK_NICHT_GANZ } from "./materialName.js"; import { tt } from "../../i18n.js"; import { ersterGesperrterMonat } from "../../lib/bugs947/monatsgarde.js";   // SIM5 ABW-X04 : la cloture du mois, demandee a l autorite unique
+import { verbrauchSaldo, verbrauchsartVon, verbrauchSoldiert, VERBRAUCH_SALDO_FELD } from "./verbrauchsart.js"; import { lagerPositionen, lagerVerteilen, engpassZeilen } from "./lagerBedarf.js"; import { artikelFuerName, gleichesMaterial, einheitFamilie, einheitWort, artikelEinheit, stueckGanzFehlerEinheit, STUECK_NICHT_GANZ, stueckFamilienAn } from "./materialName.js"; import { tt } from "../../i18n.js"; import { ersterGesperrterMonat } from "../../lib/bugs947/monatsgarde.js";   // SIM5 ABW-X04 : la cloture du mois, demandee a l autorite unique
 export { periodenKey, periodenLabel };
 export { MAT_STATUS };
 
@@ -145,7 +145,7 @@ export function normEinheit(s) {
   if (["m", "meter", "mtr", "lfm"].includes(e)) return "meter";
   if (["stk", "stück", "stueck", "st"].includes(e)) return "stück";
   return e;
-} /** P034-02 : une unité comptée à la pièce (Stück, Paar, Satz, Set) ne se coupe pas — Meter, Kilo, Liter gardent leurs décimales. Même phrase que P004-01. Un article SANS unité n'est pas jugé (n394 ③ ; tout article créé par l'app porte une unité, logic.js neuerArtikel). */ export function mengeGanzFehler(einheit, menge) { const m = mengeZahl(menge); return m != null && Number.isFinite(m) && !Number.isInteger(m) && ["stück", "paar", "satz", "set"].includes(normEinheit(einheit)) ? STUECK_NICHT_GANZ : null; }
+} /** P034-02 : une unité comptée à la pièce (Stück, Paar, Satz, Set) ne se coupe pas — Meter, Kilo, Liter gardent leurs décimales. Même phrase que P004-01. Un article SANS unité n'est pas jugé (n394 ③ ; tout article créé par l'app porte une unité, logic.js neuerArtikel). */ export function mengeGanzFehler(einheit, menge) { const m = mengeZahl(menge); if (stueckFamilienAn()) return m != null && Number.isFinite(m) && clean(einheit) && stueckGanzFehlerEinheit(einheit, Math.abs(m)) ? STUECK_NICHT_GANZ : null; /* 37 (ba-21, tid4) : sous l'interrupteur, le MÊME juge que les cinq portes (table des familles : Stck, pcs, Stücke…) ; l'article sans unité reste non jugé (n394 ③). AUS = ci-dessous, la prod. */ return m != null && Number.isFinite(m) && !Number.isInteger(m) && ["stück", "paar", "satz", "set"].includes(normEinheit(einheit)) ? STUECK_NICHT_GANZ : null; }
 
 // ============================================================
 //  05.09.2026 · S33, CONFIRMATION KONF2 — QUI EST « EINGEPLANT » SUR CE

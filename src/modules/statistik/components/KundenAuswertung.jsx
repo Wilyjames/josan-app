@@ -8,6 +8,7 @@
 //  derselben Tabelle. Die Sortierung ist die des Reiters (« Sortierung »),
 //  der Filter wählt einen Kunden oder « ohne Kunde ».
 // ============================================================
+import { useWurzelMarke } from "../../gemeinsam/wurzelMarke.js";
 import { useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { euro, prozent } from "../../../lib/format.js";
@@ -17,7 +18,7 @@ import { rentabilitaetJeKunde } from "../logic.js"; import { LOHN_NICHT_SICHTBAR
 const eur = (x) => euro(Math.round((+x || 0) * 100) / 100);
 const ALLE = "alle";
 
-export default function KundenAuswertung({ zeilen = [], sortBy = "gewinn", lohnUnbekannt = false }) {
+export default function KundenAuswertung({ zeilen = [], sortBy = "gewinn", lohnUnbekannt = false }) { const sortlMarke = useWurzelMarke("data-rf-sortl"); /* M3 11.11 PR-verw-l-06 */
   const [wahl, setWahl] = useState(ALLE);
   const { kunden } = rentabilitaetJeKunde(zeilen);
   const gueltig = wahl === ALLE || kunden.some((k) => "k:" + k.kunde === wahl);
@@ -29,7 +30,7 @@ export default function KundenAuswertung({ zeilen = [], sortBy = "gewinn", lohnU
       <div className="sec-h"><span className="sec-n">{secIkone("👥")}</span>
         <span className="sec-t">{tt("RENTABILITÄT JE KUNDE")}</span>
         <span className="grow" />
-        <label className="st-sortl">{tt("Kunde")}
+        <label className="st-sortl" ref={sortlMarke}>{tt("Kunde")}
           <JosanWahl className="inp" value={gueltig ? wahl : ALLE} onChange={(e) => setWahl(e.target.value)}>
             <option value={ALLE}>{tt("Alle Kunden")}</option>
             {kunden.map((k) => <option key={"k:" + k.kunde} value={"k:" + k.kunde}>{k.ohneKunde ? tt(k.label) : k.label}</option>)}

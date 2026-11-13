@@ -317,6 +317,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
               {tt(p.grund)}</span>))}
         </div>}
       <div className="kf-item-g">
+        {a.nachtraeglich && <span className="kf-chip orange" data-anker="kraftstoff.anfrage-nachtraeglich">⚠ {tt("Nachträglich, zu prüfen")}: {euro(a.nachtraeglich.betrag)} · {String(a.nachtraeglich.liter).replace(".", ",")} l{a.nachtraeglich.getanktAm ? " · " + a.nachtraeglich.getanktAm : ""} </span>}{a.belegVerlustGemeldet && !a.belegVerlust && <span className="kf-chip orange" data-anker="kraftstoff.anfrage-verlust-gemeldet">⚠ {tt("Beleg verloren gemeldet")}: „{a.belegVerlustGemeldet.grund}“ </span>}{a.zurueckgezogen && <span className="kf-chip grau" data-anker="kraftstoff.anfrage-zurueckgezogen">{tt("Vom Mitarbeiter zurückgezogen")} </span>}
         {a.besonderheit
           ? <>⭐ {tt("Besonderheit")}: „{a.besonderheitGrund}“</>
           : <>🛠 {tt("Schicht")}: {(a.schichtInfo && `${a.schichtInfo.baustelle} · ${tt(a.schichtInfo.tagLabel || "")} ${a.schichtInfo.datum || ""} · ${a.schichtInfo.uhrzeit || ""}`) || "—"}</>}

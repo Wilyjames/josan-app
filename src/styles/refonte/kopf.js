@@ -82,10 +82,10 @@ export const REFONTE_KOPF_CSS = `
    débordait (105 px à 1440). */
 @media screen and (min-width:1300px){
  .shell .main:has(>.mainbar+.nav-faden){display:grid;grid-template-columns:max-content minmax(0,1fr) max-content max-content;align-content:start}
- .shell .main:has(>.mainbar+.nav-faden)>*{grid-column:1/-1;min-width:0}
+ .shell .main>:is(.mainbar:has(+.nav-faden),:has(~.mainbar+.nav-faden),.mainbar+.nav-faden,.mainbar+.nav-faden~*){grid-column:1/-1;min-width:0}
  /* .content est centré par margin:auto : en grille, des marges auto la rétrécissent à son contenu
     (870 px au lieu de 1270 à 1550). width:100% rend la largeur du bloc d'origine, plafonnée par max-width. */
- .shell .main:has(>.mainbar+.nav-faden)>.content{width:100%}
+ .shell .main>.content:is(.mainbar:has(+.nav-faden),:has(~.mainbar+.nav-faden),.mainbar+.nav-faden,.mainbar+.nav-faden~*){width:100%}
  .shell .main>.mainbar+.nav-faden{display:contents}
  .shell .main>.mainbar:has(+.nav-faden){grid-column:2;grid-row:1;padding-left:10px;padding-right:8px;border-bottom:1px solid var(--linie)}
  .shell .main>.mainbar+.nav-faden>:is(.nav-faden-liste,.nav-faden-stern,.nav-faden-link){grid-row:1;position:sticky;top:0;z-index:20;align-self:stretch;box-sizing:border-box;min-height:56px;margin:0;background:var(--flaeche);border-bottom:1px solid var(--linie)}

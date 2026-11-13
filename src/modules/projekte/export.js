@@ -90,3 +90,78 @@ export function projektDokument({ projekt, ist, budget, ansicht = "kw" }) {
     ],
   });
 }
+
+// ============================================================
+//  T51 · W5 (M1.ba-01, 12.11.2026) — LE NT-ANTRAG, document EXPORTABLE (feuille « NT-Antrag »).
+//  Plan : docs/T51-W5-PLAN.md §3 ; décisions M1 10:04Z (§8-1, §8-2) ; E10, E11 du propriétaire (M1 10:58Z).
+//  Paysage ; en-tête Vertrag + Los ; KPI M8–M12 ; TOUTES les lignes du LV du Los, « ▶ » sur les demandées ;
+//  NETTO, MwSt, BRUTTO ; note B34 ; signatures. Aucune donnée de personne. En fin de fichier : export.js est cité
+//  par numéro de ligne. Sous read_from["projekte:nachtrag_tracker"] = "an" seulement (l'appelant, TrackerAntrag).
+// ============================================================
+import { FIRMA } from "../../lib/export/brand.js";
+import { ntAntrag, NT_ANTRAG_NULL_TEXT } from "./ntAntrag.js";
+
+const pctDe = (x) => (x == null || !Number.isFinite(+x) ? "–" : `${(Math.round(+x * 1000) / 10).toFixed(1).replace(".", ",")} %`);
+const vonBis = (z) => `${tagDe(z && z.von)} – ${tagDe(z && z.bis)}`;
+
+/** Le PDF du NT-Antrag d'UN Los, depuis `ntAntrag(...)`. */
+export function ntAntragDokument({ projekt, antrag }) {
+  const a = antrag || {}, k = a.kopf || {}, b = a.budget || {}, s = a.summen || {};
+  const entwurf = k.datumVorlaeufig !== false;
+  return neuesDokument({
+    titel: tt("Nachtrags-Antrag") + (entwurf ? " — " + tt("Entwurf") : ""),
+    untertitel: tt("Mengenermittlung Nachtrag") + " · " + tt("Los") + " " + oder(k.projektNr),
+    querformat: true,
+    meta: [
+      [tt("Auftraggeber"), oder(k.auftraggeber)],
+      [tt("Vergabe-Nr."), oder(k.vergabeNr)],
+      [tt("Maßnahme"), oder(k.massnahme)],
+      [tt("Projekt-Nr."), oder(k.projektNr)],
+      [tt("Projekt"), oder(k.projekt)],
+      [tt("Bestell-Nr."), oder(k.bestellNr)],
+      [tt("Zeitraum"), vonBis(k.zeitraum)],
+      [tt("Nachtrag-Nr."), oder(k.nachtragNr)],
+      ...(clean(k.nrKunde) ? [[tt("Nr. beim Auftraggeber"), clean(k.nrKunde)]] : []),
+      [tt("Datum"), tagDe(k.datum) + (entwurf ? " (" + tt("Entwurf") + ")" : "")],
+    ],
+    dateiname: dateiName("Nachtragsantrag", "pdf", [nameVon(projekt), clean(k.projektNr), clean(k.nachtragNr)].filter(Boolean).join("-")),
+    bloecke: [
+      kpiBlock([
+        { label: tt("Budget bisher netto"), wert: exEuro(b.bisher || 0) },
+        { label: tt("Rest Budget netto"), wert: exEuro(b.rest || 0) },
+        { label: tt("% Rest Budget"), wert: pctDe(b.restAnteil) },
+        { label: tt("Budget-Status"), wert: oder(b.status) },
+        { label: tt("Budget neu (mit NT) netto"), wert: exEuro(b.neu || 0) },
+      ]),
+      tabelleBlock({
+        titel: tt("MENGENERMITTLUNG"),
+        kopf: [tt("Position"), tt("Kurztext"), tt("Preis €"), tt("Menge gesamt"), tt("bezahlt"), tt("Rest"), tt("% Rest"), tt("Status"), tt("Vorschlag"), tt("Menge NT"), tt("Betrag NT netto")],
+        ausrichtung: ["l", "l", "r", "r", "r", "r", "r", "l", "r", "r", "r"],
+        zeilen: (a.zeilen || []).map((z) => [(z.beantragt ? "▶ " : "") + z.nr, oder(z.kurztext), exEuro(z.preis), mengeDe(z.soll), mengeDe(z.ist), mengeDe(z.rest),
+          pctDe(z.restAnteil), oder(z.status), mengeDe(z.vorschlag), z.refus ? tt(NT_ANTRAG_NULL_TEXT) : mengeDe(z.antrag), exEuro(z.betrag)]),
+        summe: [tt("NACHTRAG NETTO"), "", "", "", "", "", "", "", "", "", exEuro(s.netto || 0)],
+      }),
+      tabelleBlock({
+        kopf: [tt("Summe"), tt("Betrag")],
+        ausrichtung: ["l", "r"],
+        zeilen: [[tt("NACHTRAG NETTO"), exEuro(s.netto || 0)], [tt("MwSt") + " " + pctDe(s.mwstSatz), exEuro(s.mwst || 0)], [tt("NACHTRAG BRUTTO"), exEuro(s.brutto || 0)]],
+      }),
+      textBlock(tt(a.hinweis || ""), "hinweis"),
+      tabelleBlock({ kopf: [tt("Ort, Datum"), tt("Auftragnehmer") + " (" + FIRMA.name + ")", tt("Auftraggeber")], ausrichtung: ["l", "l", "l"], zeilen: [["", "", ""]] }),
+    ],
+  });
+}
+
+/**
+ * Génère le PDF : un Nachtrag ENREGISTRÉ fige d'abord sa date (E11 : le premier PDF, une fois — antragDatumFestschreiben) ;
+ * un brouillon pas encore au registre n'a rien où la figer : il porte le jour présent et « Entwurf ».
+ * `festschreiben` : la porte (par défaut projekteRepository.antragDatumFestschreiben, chargée à l'appel).
+ */
+export async function ntAntragPdf(eingang, { akteur = "", festschreiben = null } = {}) {
+  const e = eingang || {}; let nachtrag = e.nachtrag || null;
+  if (nachtrag && nachtrag.id && !clean(nachtrag.antragDatum)) {
+    const tor = festschreiben || (await import("./repository.js")).projekteRepository.antragDatumFestschreiben;
+    nachtrag = (await tor(nachtrag.id, clean(e.heute).slice(0, 10), akteur)) || nachtrag;
+  }
+  return ntAntragDokument({ projekt: e.projekt, antrag: ntAntrag({ ...e, nachtrag }) });
+}

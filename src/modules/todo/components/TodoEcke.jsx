@@ -55,7 +55,7 @@ import {
   bereichZaehler, meinArbeitstag, offeneFristen,
   autoTodos, neueVorschlaege, vorschlaegeFuer, todosKalender, monatVerschieben,
   // deadlineTag : la seule autorite du module sur « ce jour est-il lisible ».
-  deadlineTag, aufgabenZonen, organisationMoeglich, kostenAnomalieTitel,
+  deadlineTag, aufgabenZonen, organisationMoeglich, kostenAnomalieTitel, nurDiePerson,
 } from "../logic.js";
 
 const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
@@ -655,8 +655,8 @@ export function AufgabeKarte({ t, td, wer, toast }) {
             `rolle` de la session lui dit qui rend compte (il refuse un service
             tiers). Le toast le dit aussi, sinon le porteur croirait avoir
             simplement coché une case. */}
-        {t.status !== "erledigt" && !abgeschlossen &&
-          <button className="btn-ghost sm" onClick={() => wrap(() => td.todoStatus({ id: t.id, status: "erledigt", rolle: wer.rolle }),
+        {t.status !== "erledigt" && !abgeschlossen && !(nurDiePerson(t) && wer.id !== t.besitzerId) &&
+          <button className="btn-ghost sm" onClick={() => wrap(() => td.todoStatus({ id: t.id, status: "erledigt", rolle: wer.rolle, konto: wer.id || "" }),
             t.zugewiesenVon || t.gesetztVon ? "Erledigt gemeldet — der Auftraggeber prüft" : "Aufgabe erledigt")}>✓ {tt("Erledigt")}</button>}
         {t.status === "erledigt" &&
           <button className="btn-ghost sm" onClick={() => wrap(() => td.todoStatus({ id: t.id, status: "offen" }), "Aufgabe aktualisiert")}>↺ {tt("Wieder öffnen")}</button>}

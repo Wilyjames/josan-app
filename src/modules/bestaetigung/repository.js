@@ -24,7 +24,7 @@ import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/
 import { torWache } from "../../lib/torwache.js";
 import { nachZeilenLoeschungReindexieren } from "../../lib/schichtSpeicher.js"; import { abbildNachEinfuegen, abbildNachLoeschung, positionsSchluessel, rueckPositionenNachziehen, faellePositionenNachziehen } from "./positionen.js";   // revue 11.11 (D3)
 import { positionsUmbau } from "../../lib/umzug/d6Ziele.js";   // UMZUG U6 R9 : Umnummerierung über den heutigen Weg
-import { isoWeek, montagVonWeekTag, dayDate, dateLabel } from "../../lib/dates.js";
+import { isoWeek, montagVonWeekTag, dayDate, dateLabel } from "../../lib/dates.js"; import { monatGeschlossenSperre } from "./monatSperre.js";   // AUDIT2-1113 A2-gestes-03
 // AUD-D05-G2-002 (04.11.2026) : le jour de la Schicht, lisible (« Mi 04.11.26 »), pour l'avis de réponse.
 const SCHICHT_TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 const schichtDatumText = (weekTag, tag) => { const d = dayDate(montagVonWeekTag(weekTag), tag);
@@ -762,7 +762,7 @@ const _rueckRepositoryRoh = {
     const conf2 = await sGet(CONF2_KEY, {});
     const k = wKey(rueck.tag, rueck.name);
     const alt = conf2[k] || { schichten: {} };
-    const { schichten, wiederhergestellt, uebersprungen } = nimmRueckZurueck(alt.schichten, rueck);
+    const { schichten, wiederhergestellt, uebersprungen } = nimmRueckZurueck(alt.schichten, rueck); await monatGeschlossenSperre(week, wiederhergestellt);   // AUDIT2-1113 A2-gestes-03
     const ts = new Date().toISOString();
     if (wiederhergestellt.length)
       await sSet(CONF2_KEY, { ...conf2, [k]: { ...alt, ts, schichten } });
@@ -813,7 +813,7 @@ const _rueckRepositoryRoh = {
       .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));
     const basis = materialisiereLegacy({ ...alt.schichten }, conf[k], alle, k in conf2);
     const jetzt = new Date();
-    const { schichten, angewendet, uebersprungen } = wendeRueckAn(basis, rueck, anwendungen);
+    const { schichten, angewendet, uebersprungen } = wendeRueckAn(basis, rueck, anwendungen); await monatGeschlossenSperre(week, angewendet);   // AUDIT2-1113 A2-gestes-03 : un mois clos ne bouge plus, par AUCUNE porte
     if (angewendet.length)
       await sSet(CONF2_KEY, { ...conf2, [k]: { ...alt, ts: jetzt.toISOString(), schichten } });
     // 12.10.2026 — l'état d'AVANT, Schicht par Schicht : c'est lui que le

@@ -20,6 +20,7 @@ export const JOSAN_SCHALTER = Object.freeze({
   VORWARNEN: "josan.vorwarnen",
   LERNEN: "josan.lernen",
   HANDELN: "josan.handeln",
+  DIMENSIONEN: "josan.dimensionen",   // 12.11 · G5–G7 : Vorschau, Erfahrung, Verbunden dans la réponse
 });
 
 let leser = null;

@@ -36,8 +36,9 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { FAHRT_STATUS } from "../../modules/zeitbefund/einbindung.js";
+import { quelle } from "../_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
-const APP = fs.readFileSync(path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8");
+const APP = quelle();
 
 describe("K16 · l'ancre du statut de trajet du Mitarbeiter", () => {
   it("témoin : la source est bien lue, et elle porte encore les boutons du statut", () => {

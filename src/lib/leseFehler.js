@@ -61,6 +61,64 @@ export async function leseFehlerProfilDa() {
   }
 }
 
+// ============================================================
+//  13.11.2026 · TRAIN 37 (Prod, Telefon, Chats) — « QUELLE FEHLT — Chat (6) »
+//  BEI GESUNDEM SERVER. Server 02:55–03:05Z : alle kv_tabellen_lesen in 200,
+//  0 Postgres-Fehler. Gefallen war eine Lesung beim CLIENT : ein Android
+//  wacht auf, die Fetches im Flug brechen ab (« Failed to fetch », Status 0),
+//  werden abgebrochen (AbortError) oder laufen in die Leseborne (408 des
+//  Clients, storage.js#mitLeseFrist, `frist`). navigator.onLine bleibt wahr :
+//  das Band blieb stehen, bis jemand « Erneut laden » drückte.
+//  DIE REGEL (Schalter read_from["lesen:fehler_gnade"] = "an", AUS = wie
+//  vorher, Bit für Bit) : ein VORÜBERGEHENDER Ausfall (Status 0, Abbruch,
+//  Client-408) geht nicht sofort ans Band. Er wird gemerkt (FEHLER bleibt :
+//  die Schirme sehen ihn, wie beim Hotfix 10.11) und nach GNADE_MS einmal neu
+//  gelesen — sofort, wenn die Seite wieder sichtbar wird oder das Netz
+//  zurückkommt (`leseFehlerGnadeWecken`, verdrahtet in lib/leseFehlerGnade.js).
+//  Versteckt oder offline wird gewartet, bis die Seite sichtbar und online ist.
+//  Gelingt die Neulesung : nichts zu sagen. Fällt sie wieder (gleich womit) :
+//  das Band, sofort. Ein ECHTER Ausfall (5xx, 4xx, Server-408, Ablehnung) geht
+//  wie vorher sofort ans Band : eine echte Panne wird nie versteckt.
+//  Bank : src/__tests__/s-chat37-1113/quelle-fehlt-gnade.test.jsx
+// ============================================================
+export const GNADE_SCHALTER = "lesen:fehler_gnade";
+export const GNADE_MS = 3000;
+const GNADE = new Map();           // key → Uhr (oder null : wartet auf sichtbar / online)
+const NACHLESEN = new Set();       // Schlüssel, deren Gnaden-Neulesung gerade läuft
+let gnadeAn = () => false;
+const gnadeGilt = () => { try { return !!gnadeAn(); } catch { return false; } };
+/** lib/leseFehlerGnade.js setzt hier den Schalter ein (kein Importkreis über backendFlag.js → storage.js). */
+export function leseFehlerGnadeFrageSetzen(fn) { gnadeAn = typeof fn === "function" ? fn : () => false; }
+/** Vorübergehend : kein HTTP-Status (Netz weg, « Failed to fetch »), ein Abbruch, oder die Leseborne des CLIENTS. */
+export function leseFehlerVoruebergehend(e) {
+  if (!e || typeof e !== "object") return !Number(e && e.status);
+  if (e.frist === true || e.name === "AbortError") return true;
+  return !(Number(e.status) || 0);
+}
+const sichtbar = () => { try { return typeof document === "undefined" || document.visibilityState !== "hidden"; } catch { return true; } };
+const gnadeUhrWeg = (k) => { const u = GNADE.get(k); if (u != null) { try { clearTimeout(u); } catch { /* */ } } };
+const gnadeAus = (k) => { gnadeUhrWeg(k); GNADE.delete(k); };
+function inGnade(k) {
+  if (GNADE.has(k)) return;                  // schon gemerkt : die Neulesung entscheidet
+  GNADE.set(k, null);
+  if (sichtbar() && online()) GNADE.set(k, setTimeout(() => { GNADE.set(k, null); leseFehlerGnadeWecken().catch(() => { /* */ }); }, GNADE_MS));
+}
+/** Die Schlüssel in Gnade jetzt neu lesen (Uhr abgelaufen, Seite sichtbar, Netz zurück).
+ *  Versteckt oder offline : nichts, sie warten. Was danach noch fällt, sagt das Band. */
+export async function leseFehlerGnadeWecken() {
+  if (!GNADE.size || !sichtbar() || !online()) return;
+  const ziel = [...GNADE.keys()];
+  for (const k of ziel) { gnadeAus(k); NACHLESEN.add(k); }
+  try { await leseFehlerErneut(ziel); } catch { /* der Stand unten entscheidet */ }
+  for (const k of ziel) {
+    NACHLESEN.delete(k);
+    if (!FEHLER.has(k)) continue;              // neu gelesen : vorbei, kein Band
+    if (profilFehlt()) VOR_PROFIL.add(k); else insBand(k);
+  }
+}
+/** Die Schlüssel, die gerade auf ihre Gnaden-Neulesung warten. */
+export const leseFehlerInGnade = () => [...GNADE.keys()];
+
 const grund = (key) => String(key || "").replace(/^demo:/, "");
 const melden = () => { const l = leseFehlerListe(); for (const f of HOERER) { try { f(l); } catch { /* ein Hörer bricht nichts */ } } };
 const online = () => { try { return typeof navigator === "undefined" || navigator.onLine !== false; } catch { return true; } };
@@ -72,14 +130,14 @@ export function leseFehlerMelden(key, e) {
   lesungGefallenMerken();
   const neu = !FEHLER.has(k);
   FEHLER.set(k, { key: k, am: Date.now(), status: Number(e && e.status) || 0, roh: String((e && e.message) || e || "") });
-  if (online() && !VON_UNS_IM_BAND.has(k)) { if (profilFehlt()) VOR_PROFIL.add(k); else insBand(k); }   // HOTFIX 10.11 : vor dem Profil gemerkt, nicht gemeldet
+  if (online() && !VON_UNS_IM_BAND.has(k)) { if (profilFehlt()) VOR_PROFIL.add(k); else if (gnadeGilt() && !NACHLESEN.has(k) && leseFehlerVoruebergehend(e)) inGnade(k); else insBand(k); }   // HOTFIX 10.11 : vor dem Profil gemerkt, nicht gemeldet · TRAIN 37 (lesen:fehler_gnade) : vorübergehend → einmal neu lesen, erst dann das Band
   if (neu) melden();
 }
 
 /** Eine Lesung von `key` ist gelungen : der Fehler ist vorbei. */
 export function leseFehlerFrei(key) {
   const k = grund(key);
-  VOR_PROFIL.delete(k);
+  VOR_PROFIL.delete(k); gnadeAus(k);
   if (VON_UNS_IM_BAND.delete(k)) { try { quelleWiederDa(k); } catch { /* Band fehlt */ } }
   if (FEHLER.delete(k)) melden();
 }
@@ -122,5 +180,6 @@ export async function leseFehlerErneut(keys, danach) {
 /** Nur für Bänke. */
 export function _leseFehlerVergessen() {
   for (const k of VON_UNS_IM_BAND) { try { quelleWiederDa(k); } catch { /* */ } }
+  for (const k of [...GNADE.keys()]) gnadeAus(k); NACHLESEN.clear();
   VON_UNS_IM_BAND.clear(); VOR_PROFIL.clear(); FEHLER.clear(); melden();
 }

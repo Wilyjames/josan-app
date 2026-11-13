@@ -6,6 +6,7 @@ import { describe, it, expect } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { kartenStatus, kuerzel, avFarbe, zeit, spanne, mitFunktionsName, MQ2_MANQUE_PLAN } from "../plan/Plan.jsx";
 import { MQ2 } from "../index.js";
+import { quelle, appAllein } from "../../../__tests__/_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const lies = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 const mx = (src) => new Set([...src.matchAll(/\bmx-[a-z0-9-]+/g)].map((m) => m[0]));
@@ -54,7 +55,7 @@ describe("MA-DESIGN-2b · Plan", () => {
     const s = lies("../plan/Plan.jsx");
     expect(s).toContain("sel={!!(rechts && rechts.id === e.id)}");
     expect(s).toMatch(/!binSakra && k\.onChat \?/);
-    const app = lies("../../../legacy/App.jsx");
+    const app = quelle();
     expect(app).toContain("lnZeile=null,josanZeile=null,onChat=null}){");
     // MaPlan (ancien panneau, L20005) reçoit onChat, après la ligne LN (onProfil s'intercale depuis r3637 ②, jeton A)
     // KOMM-12 (09.11) : onChat(e, z) — un nom planifié porte z.direkt (planChatZiel.js) → Team ouvre son chat privé
@@ -72,13 +73,13 @@ describe("MA-DESIGN-2b · Plan", () => {
   it("Schalter an, Lücken benannt, MaPlan als Rückfall in App.jsx (nur das Rendu kippt)", () => {
     expect(MQ2.plan).toBe(true);
     expect(MQ2_MANQUE_PLAN.length).toBeGreaterThan(0);
-    const app = lies("../../../legacy/App.jsx");
+    const app = quelle();
     // 2c (ma-weg-direkt) : sans barrel, chaque module importé directement
     expect(app).toContain('import { MQ2 } from "../modules/maDesign2/mq.js"; import { Stunden } from "../modules/maDesign2/stunden/Stunden.jsx"; import { Plan } from "../modules/maDesign2/plan/Plan.jsx";');
     expect(app).not.toContain("maDesign2/index.js");
     expect(app).toMatch(/\n {2}return\(MQ2\.plan\?<Plan k=\{\{[^\n]*antworte,wocheOk,[^\n]*saveIst,[^\n]*\}\}\/>:\(<>/);
     expect(app).toContain("\n  </>));\n}");
-    expect(app.split("\n").length).toBe(22521);
+    expect(appAllein().split("\n").length).toBe(22521);   // T36 MaPlan : le compte de lignes lit App.jsx SEUL
   });
   it("kein Konto, kein auth.uid() (geliehene Ansicht)", () => {
     for (const f of ["../plan/Plan.jsx", "../plan/planGesten.js"]) expect(lies(f)).not.toMatch(/auth\.uid|supabase\.auth|getSession\(|getUser\(|useAuth\(|useAccount\(/);

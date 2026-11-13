@@ -23,6 +23,15 @@
 //     formulaire Urlaub ; la personne choisit le jour et envoie elle-même.
 //     INTERRUPTEUR `josan.handeln` : AUS → `{}` (aucune porte de plus).
 //
+//  ③ G1 (12.11.2026, RAPPORT m2-josan-suite) — `zwillingVorschau(args)`, posée
+//     par `mitArbzgTor` dans la même copie : la Schicht que l'assistant veut
+//     écrire est posée sur le Zwilling (CH9, `ersatzSimulieren`, seul juge) ;
+//     rend `{ gelesen, anzahl, gruende, unsicher, vorbehalt }` (textes nus).
+//     INTERRUPTEURS : `josan.handeln` = « ein » ET `smart.zwilling_woche` =
+//     « an ». Sinon pas de porte : le brouillon dit la phrase d'avant.
+//     Le contexte de l'hôte (PATCH JA5 : weeks, anzeige, stammdaten, darf)
+//     suffit ; `verf`, `antraege`, `dokumente` absents se disent « nicht gelesen ».
+//
 //  Rien n'est écrit ici : les portes jugent ou ouvrent.
 // ============================================================
 import { planSchichtVorbereiten } from "../../lib/assistent/planTuer.js";
@@ -31,7 +40,10 @@ import { schalterAn } from "../../data/backendFlag.js";
 import { hatRecht } from "../../lib/rechte.js";
 import { arbzgZelle } from "./arbzgZelle.js";
 import { JOSAN_SCHALTER, josanSchalterAn } from "./josanSchalter.js";
-import { handelnAn } from "./handeln.js";
+import { handelnAn, HANDELN_SCHALTER } from "./handeln.js";
+import { ersatzSimulieren, simulationsKontext, WOCHE_PRUEFEN_TEXT } from "../einsatzsteuerung/wochePruefen.js";
+import { ZWILLING_WOCHE_SCHALTER, zwillingWocheAn } from "../einsatzsteuerung/zwillingWocheSchalter.js";
+import { AUSNAHME_TEXT } from "../../lib/zwilling/machbarkeit.js";
 
 const fn = (x) => typeof x === "function";
 const wert = (x, d = null) => (fn(x) ? x() : x === undefined ? d : x);
@@ -73,13 +85,69 @@ export function arbzgVorschauTuer(ctx = {}) {
   };
 }
 
+/** G1 — les deux clés du Zwilling dans le brouillon. `schalter(clé)` injectable (bancs). */
+export function zwillingVorschauAn(schalter = null) {
+  try {
+    if (fn(schalter)) return !!schalter(HANDELN_SCHALTER) && !!schalter(ZWILLING_WOCHE_SCHALTER);
+    return handelnAn() && zwillingWocheAn();
+  } catch { return false; }
+}
+
+const GRUND_WORT = Object.freeze({ ...AUSNAHME_TEXT, [WOCHE_PRUEFEN_TEXT.PERSON_UNBEKANNT]: "nicht in den Stammdaten" });
+const wort = (g) => GRUND_WORT[g] || String(g || "");
+
+/**
+ *  G1 — l'aperçu Zwilling de la cellule que `planSchreiben` écrirait.
+ *  `null` quand la cellule n'est pas trouvée (le refus de `planSchreiben` le dira).
+ */
+export function zwillingVorschauTuer(ctx = {}) {
+  return async function zwillingVorschau(args = {}) {
+    if (!zwillingVorschauAn(ctx.schalter)) return null;
+    const darf = fn(ctx.darf) ? ctx.darf : null;
+    if (!darf) return null;
+    const weeks = wert(ctx.weeks, []) || [];
+    const stammdaten = wert(ctx.stammdaten, null);
+    const r = planSchichtVorbereiten({
+      weeks, anzeige: wert(ctx.anzeige, 0) || 0, args, stammdaten, darf,
+      jetzt: fn(ctx.jetzt) ? ctx.jetzt() : undefined,
+    });
+    if (!r || !r.ok) return null;
+    const week = weeks[r.wi];
+    const b = week && Array.isArray(week.blocks) ? week.blocks[r.bi] : null;
+    const kontext = simulationsKontext({
+      block: r.bi, tag: r.tag, datum: r.iso || "", funktion: r.funktion,
+      baustelle: (b && (b.titles || [])[r.tag]) || "", ersatz: r.name,
+    }, week);
+    const sim = ersatzSimulieren({
+      weeks, sd: stammdaten, kontext,
+      verf: wert(ctx.verf, null), antraege: wert(ctx.antraege, null), dokumente: wert(ctx.dokumente, null),
+      jetzt: fn(ctx.jetzt) ? ctx.jetzt() : null,
+    });
+    if (!sim || !sim.gelesen) return { gelesen: false, anzahl: null, gruende: [], unsicher: [], vorbehalt: [] };
+    return {
+      gelesen: true, anzahl: sim.anzahl,
+      gruende: sim.konflikte.map((x) => wort(x.grund)),
+      unsicher: sim.unsicher.map(wort),
+      vorbehalt: (sim.vorbehalt || []).map((q) => String(q)),
+    };
+  };
+}
+
 /**
  *  ① Les portes du bureau. Clés éteintes : `tueren` lui-même. Allumées : une
- *  copie avec `arbzgVorschau` en plus ; aucune autre porte ne change.
+ *  copie avec `arbzgVorschau` (clés ArbZG) et/ou `zwillingVorschau` (clés G1)
+ *  en plus ; aucune autre porte ne change.
  */
 export function mitArbzgTor(tueren, ctx = {}) {
-  if (!tueren || typeof tueren !== "object" || !arbzgVorschauAn(ctx.schalter)) return tueren;
-  return { ...tueren, arbzgVorschau: arbzgVorschauTuer(ctx) };
+  if (!tueren || typeof tueren !== "object") return tueren;
+  const az = arbzgVorschauAn(ctx.schalter);
+  const zw = zwillingVorschauAn(ctx.schalter);
+  if (!az && !zw) return tueren;
+  return {
+    ...tueren,
+    ...(az ? { arbzgVorschau: arbzgVorschauTuer(ctx) } : null),
+    ...(zw ? { zwillingVorschau: zwillingVorschauTuer(ctx) } : null),
+  };
 }
 
 /**

@@ -40,7 +40,7 @@ const ALLE = Object.values(R);
 
 /** Un sélecteur (liste à virgules) posé sous chaque racine demandée. */
 const k = (sel, wurzeln = ALLE) =>
-  [].concat(wurzeln).flatMap((w) => sel.split(",").map((s) => S + w + (s.trim() ? " " + s.trim() : ""))).join(",");
+  [].concat(wurzeln).flatMap((w) => (sel.match(/(?:[^,(]|\((?:[^()]|\([^()]*\))*\))+/g) || [""]).map((s) => S + w + (s.trim() ? " " + s.trim() : ""))).join(",");
 /** La racine elle-même. */
 const w = (wurzeln = ALLE, x = "") => [].concat(wurzeln).map((r) => S + r + x).join(",");
 const dunkel = (wurzeln = ALLE) => [].concat(wurzeln).map((r) => "[data-theme=dark] " + S + r).join(",");
@@ -142,9 +142,9 @@ ${k(".qmu-liste>.qmu-f:first-child", Q)}{border-top-color:transparent}
 ${k(".qmu-rest>.qmu-liste", Q)}{margin:0}
 ${k(".qmu-f.qmu-info", Q)}{margin-left:0}
 ${k(".qmu-f:not(:has(>.qmu-f-ic))", Q)}{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
-${k(".qmu-f:not(:has(>.qmu-f-ic))>.qmu-btn", Q)}{margin-left:auto}
-${k(".qmu-f:not(:has(>.qmu-f-ic))>.qmu-f-n:first-child", Q)}{font-size:13px;font-weight:650;color:var(--tinte)}
-${k(".qmu-f:not(:has(>.qmu-f-ic))>span:not([class])", Q)}{font-size:12px;font-weight:400;color:var(--tx-muted)}
+${k(".qmu-f>.qmu-btn:not(.qmu-f-ic,.qmu-f-ic~*,:has(~.qmu-f-ic))", Q)}{margin-left:auto}
+${k(".qmu-f>.qmu-f-n:first-child:not(.qmu-f-ic,.qmu-f-ic~*,:has(~.qmu-f-ic))", Q)}{font-size:13px;font-weight:650;color:var(--tinte)}
+${k(".qmu-f>span:not([class]):not(.qmu-f-ic,.qmu-f-ic~*,:has(~.qmu-f-ic))", Q)}{font-size:12px;font-weight:400;color:var(--tx-muted)}
 ${k(".qmu-f.qmu-rot", Q)}{border-left-color:var(--st-gefahr);background:var(--rf-qm-bad-zeile)}
 ${k(".qmu-f.qmu-orange", Q)}{border-left-color:var(--st-warn);background:var(--rf-qm-warn-zeile)}
 ${k(".qmu-f-t", Q)}{font-weight:650}
@@ -181,8 +181,8 @@ ${k(".qmu-raum .qmu-stumm>.qmu-stumm-p", Q)}{background:transparent;border-radiu
  ${k(".qmu-f:has(>.qmu-z):has(>.qmu-btn)", Q)}{grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"ic t z btn" "ic n n btn"}
  ${k(".qmu-f>.qmu-btn", Q)}{justify-self:end;align-self:center;width:auto;min-width:88px}
  ${k(".qmu-f:not(:has(>.qmu-f-ic))", Q)}{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;text-align:left;gap:4px 10px}
- ${k(".qmu-f:not(:has(>.qmu-f-ic))>*", Q)}{flex:0 1 auto;max-width:100%;text-align:left}
- ${k(".qmu-f:not(:has(>.qmu-f-ic))>.qmu-btn", Q)}{margin-left:auto;width:auto}
+ ${k(".qmu-f>*:not(.qmu-f-ic,.qmu-f-ic~*,:has(~.qmu-f-ic))", Q)}{flex:0 1 auto;max-width:100%;text-align:left}
+ ${k(".qmu-f>.qmu-btn:not(.qmu-f-ic,.qmu-f-ic~*,:has(~.qmu-f-ic))", Q)}{margin-left:auto;width:auto}
 }
 /* ---- fin ANKER-css-seite-qm ---- */
 `;

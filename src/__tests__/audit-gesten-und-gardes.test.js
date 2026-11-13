@@ -177,7 +177,11 @@ const SERVEUR_SQL = new Map([
   ["ohne_empfaenger", ["supabase/migrations/20261031123600_qcm_e1_glocke_absender_tor.sql", 319]],
   // 08.11.2026 · MA-DESIGN (A 11:28Z) : `team_fuer_dich_lesen` rend `faelligkeit` (team_faelligkeit(a.frist) : gruppe,
   // ueberfaellig, etikett), lu par chat/maKanaele/todoKarten.js:59.
-  ["faelligkeit",     ["supabase/migrations/20261108203000_team_anforderungen.sql", 435]],   // C.rel-cets m1 : la ligne de team_fuer_dich_lesen (l.421), pas celle de team_anforderungen_lesen (l.400)
+  ["faelligkeit",     ["supabase/migrations/20261108203000_team_anforderungen.sql", 435]],
+  // 13.11.2026 · train 37 (s-rouges37) : T25 v3, `wiederherstellung_pruefen` rend `monate_geoeffnet` et `freigaben_entfernt`
+  // (lus par lib/backup.js et diagnose/wiederherstellungRueckfrage.js).
+  ["monate_geoeffnet",   ["supabase/migrations/20261112431310_t25_wiederherstellung_spalten_benannt.sql", 72]],
+  ["freigaben_entfernt", ["supabase/migrations/20261112431310_t25_wiederherstellung_spalten_benannt.sql", 72]],   // C.rel-cets m1 : la ligne de team_fuer_dich_lesen (l.421), pas celle de team_anforderungen_lesen (l.400)
 ]);
 function preuveServeur(champ) {
   const p = SERVEUR_SQL.get(champ);

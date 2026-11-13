@@ -44,6 +44,9 @@ export const AKTION_LABEL = {
   anfrage_abgelehnt: "Anfrage abgelehnt",
   anfrage_angenommen: "Anfrage angenommen",
   anfrage_eingereicht: "Anfrage eingereicht",
+  // 13.11.2026 · T04 (kraftstoff/maNachtraeglich.js) : le Mitarbeiter corrige ou retire lui-même sa demande, derrière l'interrupteur AUS.
+  anfrage_ma_korrigiert: "Anfrage vom Mitarbeiter korrigiert",
+  anfrage_ma_zurueckgezogen: "Anfrage vom Mitarbeiter zurückgezogen",
   // 05.09.2026 — DÉCISION n°11 de Proprietaire (S44) : une Kraftstoff-Anfrage qui
   // cite un véhicule sans TÜV valable est REFUSÉE à la porte. Le refus est un
   // acte : il se relit avec le véhicule et sa date (`kraftstoff/repository.js`
@@ -308,6 +311,7 @@ export const AKTION_LABEL = {
   belegt: "Belegt",
   belegung_geaendert: "Belegung geändert",
   belegverlust: "Beleg verloren gemeldet",
+  belegverlust_gemeldet: "Belegverlust vom Mitarbeiter gemeldet", // 13.11.2026 · T04, maNachtraeglich.belegVerlustMelden
   // 30.09.2026 · §E1 (update 9 du concept, Wortlaut 219) — LES SIX CODES DU
   // BEFUND de l'écran Wirtschaft. Un Befund nomme une cause et porte une
   // tâche : les six gestes qui le font vivre doivent se lire dans les cinq
@@ -719,6 +723,7 @@ export const AKTION_LABEL = {
   faden_archiviert: "Unterhaltung archiviert",
   faden_wieder_geoeffnet: "Unterhaltung wieder geöffnet",
   nachtrag_erfasst: "Nachtrag erfasst", nachtrag_geaendert: "Nachtrag geändert", azk_monatsentscheid: "AZK-Monatsentscheid",   // AUD-D14-005 + lot AZK (05.11)
+  nachtrag_antrag_datum: "Nachtrag-Antragsdatum festgeschrieben",   // T51 W5 (E11) : le 1er PDF du NT-Antrag fige la date (projekte/repository.js)
   nachweis_archiviert: "Nachweis archiviert",
   notification_abgelehnt: "Mitteilung abgelehnt",
   notification_bestaetigt: "Mitteilung bestätigt",
@@ -779,6 +784,11 @@ export const AKTION_LABEL = {
   planungs_fall_entschieden: "Planungsfall entschieden",
   problem_geklaert: "Problem geklärt",
   problem_gemeldet: "Problem gemeldet",
+  // 13.11.2026 · t03 v2 (K-1676 ②) — les deux pas du signalement d'Unterkunft
+  // (unterkunft/repository.js : prise en main, puis réponse). Libellé allemand
+  // ici ; les autres langues passent par tt(), comme toute la table.
+  problem_in_bearbeitung: "Problem in Bearbeitung",
+  problem_erledigt: "Problem erledigt",
   // 24.09.2026 — chaine push : les deux gestes voulus sur la carte du profil.
   push_geraet_ausgetragen: "Push auf diesem Gerät ausgeschaltet",
   push_geraet_eingetragen: "Push auf diesem Gerät eingeschaltet",

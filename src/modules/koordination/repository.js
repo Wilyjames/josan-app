@@ -440,7 +440,7 @@ const kv = {
   //     elles refusent la Rückmeldung d'un service tiers et la Prüfung de qui
   //     n'a pas donné la tâche.
   // ------------------------------------------------------------
-  async todoStatus({ id, status, wer, rolle, nachbesserung, blockGrund, nachweis, grund }) {
+  async todoStatus({ id, status, wer, rolle, nachbesserung, blockGrund, nachweis, grund, konto = "" }) {   // AUDIT2-1113 A2-gestes-14 : `konto` (compte de l'écran) pour la tâche Team d'une personne
     if (!TODO_STATUS.includes(status)) throw new Error("Unbekannter Status");
     const S = norm(await sGet(KOORD_KEY, null));
     const t = S.todos.find((x) => x.id === id);
@@ -474,7 +474,7 @@ const kv = {
     const alsRolle = urteilRolle(rolle);
     const nb = clean(nachbesserung);
     const verbot = aufgabeStatusFehler(t, { status, rolle: alsRolle, wer,
-      nachbesserung: nb, blockGrund, nachweis, todos: S.todos, grund });
+      nachbesserung: nb, blockGrund, nachweis, todos: S.todos, grund, konto });
     if (verbot) throw new Error(verbot);
     // 05.11.2026 — LE MÊME STATUT, DEUX FOIS, N'EST PAS DEUX ÉTAPES. Un rejeu
     // (ou un double clic) de « erledigt » sur une tâche déjà « erledigt »
@@ -1923,14 +1923,14 @@ const kv = {
     if (!clean(grund)) throw new Error("Ohne Begründung ist keine Korrektur möglich");
     const S = norm(await sGet(KOORD_KEY, null));
     const liste = Array.isArray(S.entscheidungAufschuebe) ? S.entscheidungAufschuebe : [];
-    const alt = liste.find((x) => x && clean(x.lfd) === schluessel);
+    const treffer = liste.filter((x) => x && clean(x.lfd) === schluessel); const ziel = treffer.filter((x) => x.zurueckgezogen !== true).pop() || treffer[treffer.length - 1]; const alt = ziel;   // AUDIT2-1113 A2-gestes-02 : une même date re-vertagée porte le MÊME lfd ; c'est la ligne VIVANTE qu'on retire
     if (!alt) throw new Error("Vertagung nicht gefunden");
     if (alt.zurueckgezogen === true) return alt;
     const mich = clean(wer) || (verlaufAkteur() && verlaufAkteur().name) || null;
     const neu = { ...alt, zurueckgezogen: true, zurueckGrund: clean(grund),
       zurueckVon: mich, zurueckAm: jetzt() };
     await sSet(KOORD_KEY, { ...S,
-      entscheidungAufschuebe: liste.map((x) => (x && clean(x.lfd) === schluessel ? neu : x)) });
+      entscheidungAufschuebe: liste.map((x) => (x === ziel ? neu : x)) });
     await spure({ aktion: "entscheidung_aufschub_zurueckgenommen", akteur: mich,
       ref: alt.id, grund: clean(grund), vorher: alt.art, nachher: "offen",
       details: { regel: alt.regel || null, sid: alt.sid || null,

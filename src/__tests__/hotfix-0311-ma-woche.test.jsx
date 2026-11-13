@@ -14,10 +14,11 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { naechsteAktion, startZeit, wochenBlickTage } from "../modules/ma/maPlanLogik.js";
 import { MaWocheKalender } from "../modules/ma/maWocheKalender.jsx";
 import { css } from "../styles.js";
+import { quelle, bisNaechste } from "./_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const APP = fs.readFileSync(path.join(SRC, "legacy/App.jsx"), "utf8");
-const MAPLAN = APP.slice(APP.indexOf("function MaPlan("), APP.indexOf("function MaStunden("));
+const APP = quelle();
+const MAPLAN = bisNaechste(APP, "function MaPlan(", "function MaStunden(");   // T36 MaPlan : réécriture déclarée, même tranche/ligne (src/__tests__/_quelle.js)
 
 describe("① die App des Mitarbeiters öffnet auf dem Plan", () => {
   it("ein Start-Reiter, überall : plan", async () => {
