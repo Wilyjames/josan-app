@@ -13,6 +13,7 @@
 //    ② anon exécute UNE seule fonction de public : konto_vor_anfrage() ;
 //    ③ anon → 42501 en lecture, écriture et RPC (échantillon nommé + toutes les tables en SELECT) ;
 //    ④ konto_vor_anfrage() reste appelable par anon (sinon toute requête REST anonyme casse, cas 424100).
+//    ⑤ aucun objet de public n'appartient à supabase_admin ; pg_default_acl de postgres sur public : rien pour anon.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -70,5 +71,24 @@ describe("anon · schéma public fermé (s-secu37, point 1)", () => {
   });
   it("④ konto_vor_anfrage() reste appelable par anon (pre-request de PostgREST)", async () => {
     expect(await alsAnon("select public.konto_vor_anfrage()")).toBe("ok");
+  });
+  // ⑤ garde-fous demandés par M2.chef-serveur-2 (…yb2f) et A.mig (…lpvm), sans migration :
+  //   (a) aucun objet de public (relkind r,p,v,m,S et pg_proc) n'appartient à supabase_admin — c'est ce qui rend
+  //       ses privilèges par défaut (déclarés en staging, ouverts à anon) sans effet ;
+  //   (b) les privilèges par défaut de postgres sur public ne donnent rien à anon (ni r, ni a, ni w, ni X).
+  //   Même lecture, agrégée, en staging et en prod (DEMANDE à M1) : travail/s-secu37/pg-default-acl.sql (bus).
+  it("⑤ aucun objet de public n'appartient à supabase_admin ; les droits par défaut de postgres sur public ignorent anon", async () => {
+    const adm = (await db.query(`select
+        (select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace
+           where n.nspname = 'public' and c.relkind in ('r','p','v','m','S')
+             and pg_get_userbyid(c.relowner) = 'supabase_admin')::int rel,
+        (select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+           where n.nspname = 'public' and pg_get_userbyid(p.proowner) = 'supabase_admin')::int fn`)).rows[0];
+    expect(adm).toEqual({ rel: 0, fn: 0 });
+    const acl = (await db.query(`select pg_get_userbyid(d.defaclrole) owner, d.defaclobjtype::text t, a.privilege_type p
+      from pg_default_acl d join pg_namespace n on n.oid = d.defaclnamespace, aclexplode(d.defaclacl) a
+      where n.nspname = 'public' and a.grantee = (select oid from pg_roles where rolname = 'anon')
+        and pg_get_userbyid(d.defaclrole) = 'postgres' order by 1, 2, 3`)).rows;
+    expect(acl.map((r) => `${r.owner} ${r.t} ${r.p}`)).toEqual([]);
   });
 });
