@@ -26,6 +26,14 @@ import { PgRest } from "../../../scripts/r33/boot-bank/pgrest.mjs";
 
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
 const EIN = process.argv.includes("--ein");
+// CONTRÔLE VISUEL (règle du propriétaire 13.11 16:54Z, M4 …kacj) : --breite <px> (390 ou 1440), --dunkel (html[data-theme=dark]
+// maintenu par un script d'init), --nur <nr,nr> (écrans choisis), --schluessel k=v,k=v (SEULES ces clés à EIN, au lieu du lot).
+// Captures pleine page : <bilder>/<ein|aus>-<nr>-<breite>-<hell|dunkel>.png ; mesure de débordement pour tous les écrans.
+const BREITE = arg("breite", "") ? Number(arg("breite", "")) : null;
+const DUNKEL = process.argv.includes("--dunkel");
+const NUR = arg("nur", "") ? arg("nur", "").split(",").map((x) => x.trim()).filter(Boolean) : null;
+const SCHL_ARG = arg("schluessel", "") ? Object.fromEntries(arg("schluessel", "").split(",").map((kv) => { const i = kv.indexOf("="); return [kv.slice(0, i).trim(), kv.slice(i + 1).trim()]; })) : null;
+const SUFFIX = (BREITE || DUNKEL) ? `-${BREITE || "std"}-${DUNKEL ? "dunkel" : "hell"}` : "";
 // LOT 2 (M1 12:39Z) : --nur315 = seule la clé 315 (dokumente:ma_beteiligt_schluessel = "ein") sous EIN, et seulement les écrans
 // des documents (MA et Verwaltung) : la fiche dit « octet pour octet égale à AUS » ; le banc compare le texte rendu.
 const NUR315 = process.argv.includes("--nur315");
@@ -143,7 +151,7 @@ const server = http.createServer((req, res) => {
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const APP = `http://${HOST}:${server.address().port}/`;
 const { db } = await weltBauen({ log: (s) => console.error("[welt] " + s) });
-if (EIN) await db.query(`update public.app_config set value = value || $1::jsonb where key = 'read_from'`, [JSON.stringify(NUR315 ? { "dokumente:ma_beteiligt_schluessel": "ein" } : NUR334 ? { "postfach:domaenen": "an" } : SCHLUESSEL)]);
+if (EIN) await db.query(`update public.app_config set value = value || $1::jsonb where key = 'read_from'`, [JSON.stringify(SCHL_ARG ? SCHL_ARG : NUR315 ? { "dokumente:ma_beteiligt_schluessel": "ein" } : NUR334 ? { "postfach:domaenen": "an" } : SCHLUESSEL)]);
 const readFrom = (await db.query("select value from public.app_config where key = 'read_from'")).rows[0];
 
 const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
@@ -152,7 +160,11 @@ const browser = await chromium.launch({ args: ["--no-sandbox", `--host-resolver-
 async function anmelden(drole) {
   const konto = KONTEN.find((k) => k.drole === drole);
   const rest = new PgRest(db, nutzer);
-  const ctx = await browser.newContext({ viewport: { width: (drole === "mitarbeiter" || NUR334) ? 390 : 1600, height: 1000 }, serviceWorkers: "block" });
+  const ctx = await browser.newContext({ viewport: { width: BREITE || ((drole === "mitarbeiter" || NUR334) ? 390 : 1600), height: 1000 }, serviceWorkers: "block", colorScheme: DUNKEL ? "dark" : "light" });
+  if (DUNKEL) await ctx.addInitScript(() => {
+    const setz = () => { if (document.documentElement.getAttribute("data-theme") !== "dark") document.documentElement.setAttribute("data-theme", "dark"); };
+    setz(); new MutationObserver(setz).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  });
   const page = await ctx.newPage();
   const fremd = []; const konsole = [];
   page.on("console", (m) => { if (m.type() === "error") konsole.push(m.text().slice(0, 200)); });
@@ -225,14 +237,16 @@ async function schirm(sitz, s) {
     r.stumm = await page.evaluate(() => [...document.querySelectorAll("[data-quelle-stumm]")].map((b) => b.getAttribute("data-quelle-stumm")));
     r.breite = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, sicht: window.innerWidth }));
   }
+  if (!r.breite) r.breite = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, sicht: window.innerWidth }));
+  r.thema = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
   r.text = r.wurzel ? await page.evaluate((w) => ((document.querySelector(w) || {}).innerText || "").replace(/\s+/g, " ").trim(), s.wurzel) : null;
   r.zeichenMass = s.zeichen && r.zeichen ? await page.evaluate(messen, s.zeichen) : null;
-  if (BILDER) { fs.mkdirSync(BILDER, { recursive: true }); await page.screenshot({ path: path.join(BILDER, `${EIN ? "ein" : "aus"}-${s.nr}.png`), fullPage: false }).catch(() => {}); }
+  if (BILDER) { fs.mkdirSync(BILDER, { recursive: true }); await page.screenshot({ path: path.join(BILDER, `${EIN ? "ein" : "aus"}-${s.nr}${SUFFIX}.png`), fullPage: SUFFIX ? true : false }).catch(() => {}); }
   if (s.danach && r.zeichen) {
     await klick(page, s.danach.klick); await warten(2000);
     const da = await page.waitForSelector(s.danach.wurzel, { timeout: 15000 }).then(() => true).catch(() => false);
     r.danach = { wurzel: da, mass: da ? await page.evaluate(messen, s.danach.wurzel) : null, fokus: da ? await page.evaluate(fokusMessen, s.danach.wurzel) : null };
-    if (BILDER) await page.screenshot({ path: path.join(BILDER, `${EIN ? "ein" : "aus"}-${s.nr}-danach.png`) }).catch(() => {});
+    if (BILDER) await page.screenshot({ path: path.join(BILDER, `${EIN ? "ein" : "aus"}-${s.nr}-danach${SUFFIX}.png`), fullPage: !!SUFFIX }).catch(() => {});
     await page.keyboard.press("Escape").catch(() => {});
   }
   r.konsole = sitz.konsole.slice(k0); r.fremd = sitz.fremd.slice(f0);
@@ -240,6 +254,7 @@ async function schirm(sitz, s) {
 }
 
 const out = { ein: EIN, nur315: NUR315, nur334: NUR334, schluessel334: readFrom ? (typeof readFrom.value === "string" ? JSON.parse(readFrom.value) : readFrom.value)["postfach:domaenen"] || null : null, schluessel315: readFrom ? (typeof readFrom.value === "string" ? JSON.parse(readFrom.value) : readFrom.value)["dokumente:ma_beteiligt_schluessel"] || null : null, read_from_schluessel: Object.keys(SCHLUESSEL).filter((k) => readFrom && readFrom.value && JSON.parse(typeof readFrom.value === "string" ? readFrom.value : JSON.stringify(readFrom.value))[k] === SCHLUESSEL[k]).length, schirme: [], anmeldung: {} };
+out.breite = BREITE; out.dunkel = DUNKEL; out.nur = NUR; out.schluesselArg = SCHL_ARG;
 const sitze = new Map();
 const P334 = { view: "datencenter", schritte: ['[data-anker="datencenter.postfach.rahmen"] > summary'], wurzel: '[data-anker="datencenter"]', zeichen: '[data-anker="datencenter.postfach"]', zeichenEin: true };
 const SCHIRME_334 = ["chefin", "lohn", "material", "einsatzleiter"].map((d) => ({ nr: "334-" + d, drole: d, ...P334 }));
@@ -247,7 +262,10 @@ const SCHIRME_315 = [
   { nr: "315-ma-heute", drole: "mitarbeiter", tab: "heute", wurzel: '.macontent[data-ma-tab="heute"]', zeichen: null },
   { nr: "315-ma-profil", drole: "mitarbeiter", tab: "heute", schritte: ['[data-anker="ma-kopf-menu"]', '[data-anker="ma-kopf-gesten"] [data-anker="ma-avatar"]'], wurzel: '.macontent[data-ma-tab="profil"]', zeichen: null },   // MeineUnterschriften (maKatalog → dokumente_ma_koepfe_lesen) ; nav37 13:38Z : avatar = ma-kopf-menu → ligne Profil (MaKopfTor.jsx:60/137)
 ];
-for (const s of (NUR315 ? SCHIRME_315 : NUR334 ? SCHIRME_334 : SCHIRME)) {
+const ALLE = [...SCHIRME, ...SCHIRME_334, ...SCHIRME_315, { ...SCHIRME.find((x) => x.nr === "326"), nr: "326-qm", drole: "qm" }];   // contrôle visuel : 326 vu aussi par QM
+const WAHL = NUR ? NUR.map((nr) => ALLE.find((x) => x.nr === nr) || { nr, fehler: "nr inconnu" }) : (NUR315 ? SCHIRME_315 : NUR334 ? SCHIRME_334 : SCHIRME);
+for (const s of WAHL) {
+  if (s.fehler) { out.schirme.push({ nr: s.nr, fehler: s.fehler }); continue; }
   try {
     // un contexte neuf par écran : aucun état d'un écran ne fuit dans le suivant.
     const sitz = await anmelden(s.drole);
