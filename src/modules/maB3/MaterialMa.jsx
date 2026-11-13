@@ -63,7 +63,12 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
   }).filter((m) => m.menge > 0).map((m) => ({ ...m, _ord: bewegungen.findIndex((b) => b.typ === "ausgabe" && b.artikelId === m.artikelId && (clean(b.baustelle) || "—") === m.baustelle) }))
     // Reihenfolge der Zuordnung (material.png : Handlampe, Signalhorn, Funkgerät, Absperrgitter), nicht nach dem Artikelcode
     .sort((x, y) => x._ord - y._ord), [meinRoh, bewegungen, maName]);
-  const gesamt = useMemo(() => mein.reduce((sum, m) => sum + m.menge, 0), [mein]);
+  // AUDIT2-1113 A2-ma-08 : « Teile bei dir » compte des PIÈCES — une position en Stück compte ses pièces (arrondies),
+  // une position en m / kg / l… compte pour UNE (25 m de câble = 1 Teil) ; jamais « 2.3000000000000003 ».
+  const gesamt = useMemo(() => mein.reduce((sum, m) => {
+    const e = String(((inventar.find((x) => x.id === m.artikelId) || {}).einheit) || "Stück").trim();
+    return sum + (/^(st(ü|ue)ck|stk\.?)$/i.test(e) ? Math.round(Number(m.menge) || 0) : 1);
+  }, 0), [mein, inventar]);
   const baustellenAnzahl = useMemo(() => new Set(mein.map((m) => m.baustelle)).size, [mein]);
   const pruefung = useMemo(() => ohneUngesendete(rueckgaben, ungesendet).filter((r) => r.status === "pruefung" && mirZugeordnet(r.maId, r.maName)), [rueckgaben, ungesendet, mirZugeordnet]);
   const uebergaben = useMemo(() => bewegungen.filter((b) => uebergabeNochUnterwegs(b, bewegungen) && mirZugeordnet(b.empfaengerId, b.empfaenger)), [bewegungen, mirZugeordnet]);
