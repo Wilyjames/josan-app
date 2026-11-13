@@ -41,7 +41,7 @@ import { korrekturPruefen } from "./abschluss.js";
 // la Baustelle et le motif restent des DONNEES entre elles. La cloche est
 // ECRITE une fois et relue longtemps : on traduit A L ECRITURE, comme
 // `verwaltung/repository.js` le fait pour ses cloches de documents.
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import { schalterAn } from "../../data/backendFlag.js";   // FAUTE-A2-partiels-08 (13.11) : interrupteur du cadenas (fin de fichier)
 import { DURCH_KEY, DURCH_QK, dwKey, DURCH_STATUS, grundLabel, ausfallGrundFehler,
   // 06.09.2026 · décision 38 — la règle de la Meldung du Sakra vit en logique
   // pure (motif reconduit, clic sans effet, état d'avant sous ses deux formes) :
@@ -293,7 +293,7 @@ const _durchfuehrungRepositoryRoh = {
     const unveraendert = vorherSt === status && (status === "offen"
       || ((vorherEintrag.grundId || "") === (status === "nicht_durchgefuehrt" ? grund : "")
         && (vorherEintrag.notiz || "") === (clean(notiz) || "")));
-    if (unveraendert) return vorherEintrag ? { ...vorherEintrag, unveraendert: true } : null;
+    if (unveraendert) return vorherEintrag ? { ...vorherEintrag, unveraendert: true } : null; if (cadenasAn() && await cadenasZu(tag, schichtKey)) throw new Error(CADENAS_FEHLER);   // FAUTE-A2-partiels-08 (13.11) : sous EIN, rien ne change sous une Kontrolle close (fin de fichier)
 
     if (status === "offen") {
       delete schichten[schichtKey]; // retour à « rien constaté »
@@ -628,3 +628,25 @@ export const durchfuehrungRepository = seriellesRepository(DURCH_KEY, _durchfueh
   // 17.09.2026 — domaine `durchfuehrung`, celui que l'ecran demande deja.
   wache: torWache("durchfuehrung"),
 });
+
+// 13.11.2026 · FAUTE-A2-partiels-08 — LE CADENAS « Kontrolle abgeschlossen »
+// TIENT AUSSI À LA PORTE `setzen`. n°95 (PraesenzKontrolle.jsx) : « ce qui
+// disparaît, c'est la modification SILENCIEUSE sous un cadenas » ; la boîte de
+// clôture : « gesperrt … Ohne ausdrückliches Wiederöffnen ist dieser Schritt
+// endgültig ». Seul l'écran le tenait : ✓→✗ (la paie) se réécrivait dessous.
+// Interrupteur read_from["durchfuehrung.kontrolle_cadenas"] = "an"
+// (docs/schalter/durchfuehrung-kontrolle-cadenas.md). Absent = AUS : la porte
+// d'avant, mot pour mot. Le rejeu (no-op) reste permis. La clé se lit ici sans
+// importer kontrolle.js (qui importe ce fichier) : KONTROLLE_KEY, `${tag}|${bi}|${d}`.
+// Hors de ce correctif : le geste de masse `alleDurchgefuehrt` (dit au RENDU).
+// Écrit en fin de fichier : ses numéros de ligne sont cités ailleurs.
+export const KONTROLLE_CADENAS_SCHALTER = "durchfuehrung.kontrolle_cadenas";
+function cadenasAn() { try { return schalterAn(KONTROLLE_CADENAS_SCHALTER); } catch { return false; } }
+const CADENAS_FEHLER = "Kontrolle abgeschlossen — die Schicht ist gesperrt. Erst die Kontrolle ausdrücklich wieder öffnen, dann ändern.";
+async function cadenasZu(tag, schichtKey) {
+  const m = /^b(\d+):t(\d+):p\d+$/.exec(String(schichtKey || ""));
+  if (!m) return false;
+  const K = await sGet("state:elkontrolle", {});
+  const e = K && K[`${tag}|${m[1]}|${m[2]}`];
+  return !!(e && e.status === "abgeschlossen");
+}
