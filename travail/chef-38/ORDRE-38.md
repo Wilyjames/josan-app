@@ -229,3 +229,8 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
   · ⚠ touche src/lib (arbzg.js, arbzgSchreiben.js, planungsAssistent.js) : jeton src/lib à vérifier (question M1).
   · Le porteur fait un MERGE simple de la tête du 37 dans sa branche (conflits résolus chez lui, pas dans le train), puis de FAUTE-14 ou dans l'ordre que je donnerai.
   · Affichage App.jsx NON câblé (jeton App.jsx avant d'allumer EIN) : AUS seulement au 38.
+
+## Jetons M1 11:53Z (ArbZG nuit, FAUTE-14)
+- src/lib n°9 à M2.a2-plan : arbzg.js, arbzgSchreiben.js, planungsAssistent.js SEULS ; remplacements seulement, aucun fichier neuf ; APRÈS son merge du 37 ; relecture + OUI de M2.s-lib37 AVANT que je reçoive le wagon 31 ; jeton rendu à M1 au RENDU.
+- App.jsx, ligne de FAUTE-14 (wagon 28 @117606bb42) : non couverte jusqu'ici → ajoutée à MON tour App.jsx (file : rech → M1.ba-24 [T4-02 + FAUTE-14, 1 ligne, remplacement] → gf38 → app37 W2). Je la pose moi-même pendant mon tour. ⇒ FAUTE-14 monte AVEC T4-02, en dernier wagon.
+- planung:arbzg_nacht reste AUS au 38 ; un banc de rendu nav sera exigé avant tout allumage (train ultérieur).
