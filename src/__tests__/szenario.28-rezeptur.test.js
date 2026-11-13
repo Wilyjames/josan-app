@@ -32,7 +32,7 @@ import { pruefeFragen, formatiereFragenBefund } from "../../scripts/fragen-regis
 const lies = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
 const SUIVI = lies("../../docs/josan-implementation-progress.md");
 const WORTLAUT = lies("../../docs/ANFORDERUNGEN-WORTLAUT.md");
-const FRAGEN = lies("../../docs/TEST-ULTIME/FRAGEN-WILFRID.md");
+const FRAGEN = lies("../../docs/TEST-ULTIME/FRAGEN-PROPRIETAIRE.md");
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
@@ -78,7 +78,7 @@ describe("1 · l'état de la mission, bloc par bloc", () => {
 
   // n°340 : le MÊME manque, un registre plus loin. La règle d'unicité était
   // armée sur le Wortlaut et sur lui seul — deux `Q10` et deux `Q12` se sont
-  // installés dans le registre des questions, celui dont Wilfrid CITE les
+  // installés dans le registre des questions, celui dont Proprietaire CITE les
   // numéros quand il tranche. Même doctrine qu'au § 1.4 : la règle vit dans
   // scripts/fragen-register.mjs, que le crochet de commit appelle À L'INSTANT
   // de l'écriture ; cette recette est le second filet, et elle lit la MÊME

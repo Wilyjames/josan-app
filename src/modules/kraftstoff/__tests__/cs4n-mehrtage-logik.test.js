@@ -1,4 +1,4 @@
-// cs4n (09.11.2026, Wilfrid) — une Kraftstoff-Anfrage sur une Schicht de
+// cs4n (09.11.2026, Proprietaire) — une Kraftstoff-Anfrage sur une Schicht de
 // plusieurs jours. Décision : le MA choisit la période parmi SES jours
 // planifiés de la même Schicht ; le Manager peut n'en accorder qu'une partie ;
 // une Anfrage ancienne = 1 jour, 1 trajet.

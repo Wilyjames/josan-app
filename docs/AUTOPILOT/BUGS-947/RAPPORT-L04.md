@@ -2,7 +2,7 @@
 
 Branche : `bugs947/l04-lib-donnees`, depuis `origin/bugs947/base` (arbre du commit `76b259d1c`).
 Perimetre tenu : les `src/lib/*.js` A LA RACINE, moins ceux de L03, moins `torwache.js` (L15).
-**ETENDU le 16.10.2026 par Wilfrid** (« adopte berlinInstant dans les trois modules, je
+**ETENDU le 16.10.2026 par Proprietaire** (« adopte berlinInstant dans les trois modules, je
 t'etends le perimetre ») a trois modules et a eux seuls : `src/modules/material/logic.js`,
 `src/lib/dokument/leser.js` + `suche.js`, `src/lib/smart/dossierBestand.js`. Aucun AUTRE
 sous-dossier de `src/lib/` n'a ete modifie (L05, L14). Aucun deploiement, aucun
@@ -279,7 +279,7 @@ fusionner.**
 | T4 / A.2 `statistiker` | CORRIGE (`049b15f03`) — `DROLE_DESC.statistiker` ne promet plus un « Gewinn-Cockpit » que `DISPO_ALLOW.statistiker` ne porte pas. **La maison annonce desormais MOINS, jamais plus** — l'inverse du n°107. Les cinq traductions de l'ancienne phrase sont a reposer : « A router » n°3 |
 | A.2 `normTel` | CORRIGE (`619313e63`) = S064-7 |
 | A.2 `parseRegister`, moitie « nombre allemand » | CORRIGE (`0a98b2e20`) = S062-2 |
-| A.2 `parseRegister`, moitie « clef `seen` par feuille » | **REJETE** — la correction proposee (`sn + "/" + nr`) ferait entrer DEUX FOIS la meme facture quand deux feuilles du meme classeur portent le meme numero, ce qui est le cas normal d'un registre exporte par annee puis reimporte en bloc. `buildGeld` crediterait alors deux fois les memes Schichten. Le dedoublonnage GLOBAL est voulu : le `blatt` est deja rendu dans chaque ligne, pour que celui qui lit sache d'ou elle vient. Un doublon de numero entre deux feuilles est une question pour Wilfrid, pas une consequence d'un import |
+| A.2 `parseRegister`, moitie « clef `seen` par feuille » | **REJETE** — la correction proposee (`sn + "/" + nr`) ferait entrer DEUX FOIS la meme facture quand deux feuilles du meme classeur portent le meme numero, ce qui est le cas normal d'un registre exporte par annee puis reimporte en bloc. `buildGeld` crediterait alors deux fois les memes Schichten. Le dedoublonnage GLOBAL est voulu : le `blatt` est deja rendu dans chaque ligne, pour que celui qui lit sache d'ou elle vient. Un doublon de numero entre deux feuilles est une question pour Proprietaire, pas une consequence d'un import |
 | A.2 `ruheVerstoesse` | CORRIGE (`049b15f03`) — un repos NEGATIF (deux postes qui se chevauchent) sortait du radar en silence ; la borne basse etait un filtre de trop. Le chevauchement se NOMME (`ueberschneidung: true`), et `gap` reste la mesure telle quelle |
 | A.2 `nextShifts` | CORRIGE (`049b15f03`) — un lundi illisible posait un rendez-vous en 1970, rappels compris, dans le calendrier du salarie. La garde `if(!d)` est posee, et le filtre des six heures reste ECRIT TEL QUEL parce qu'un banc le lit dans le texte |
 | X5 — lecteurs `woche.js:1250`, `planNachricht.js:159` | Rien a corriger ICI : ces deux-la LISENT `${wi}_${bi}`, et la clef reste celle-la. Le volet ecrivain (`addWeek`, `copyWeek` re-trient sans remapper) appartient a L01 ; `planNachricht.js` n'est pas dans mon perimetre. Voir « A router » n°6 |
@@ -291,13 +291,13 @@ fusionner.**
 | `isoDay` (`dates.js`), trouve par L06 sous `TZ=America/Los_Angeles` | **REJETE** — le constat est juste (`isoDay(revDate("2026-03-30"))` rend « 2026-03-29 » a l'ouest de l'UTC), la correction proposee ne l'est pas. Mesure du 16.10.2026, `isoDay` delegue a `berlinTag` puis retire : sous `TZ=UTC`, `agenten-zeit-datumsautoritaet.test.js` « tagStart / tagEnde ramenent un jour ISO aux bornes LOCALES » devient ROUGE — `isoDay(tagEnde("2026-08-11"))` rend alors « 2026-08-12 », parce que 23:59 UTC vaut 01:59 a Berlin le lendemain. Ce banc est celui de l'etalon n°252 que le constat invoque. `isoDay` sert DEUX familles d'entrees — des INSTANTS (`new Date()`, le minuit UTC de `revDate`) et des BORNES CONSTRUITES EN LOCAL (`tagStart`, `tagEnde`, `dayDate`) — et nommer un fuseau est juste pour l'une et faux pour l'autre ; rien dans la valeur recue ne dit laquelle. La reparation est au SITE D'APPEL, par `berlinTag`, et la maison l'a deja ecrit (en-tete de `berlinTag`, 12.10). **Le site precis que L06 a mesure rouge n'est pas nomme dans le relais : qu'il me soit donne et je le corrige, s'il est chez moi.** Le refus et sa mesure sont ecrits dans `dates.js`, au-dessus de `isoDay`. CE QUI A ETE CORRIGE de cette famille, en revanche : `heuteIso` et `heuteMonat` nomment desormais `Europe/Berlin` au lieu de lire l'horloge de la machine — elles ne recoivent RIEN, donc toujours un instant, donc aucune des deux faces du dilemme (`049b15f03`) |
 | `S128-6` (`geo.js`), trouve par L10 | CORRIGE (`049b15f03`) — un 429 revenait indistinguable d'une adresse introuvable, et l'ecran du carburant en faisait « Adresse nicht gefunden » puis BLOQUAIT la demande. Chaque interrogation rend un MOTIF (`offline`, `netz`, `zu_viele_anfragen`, `server`, `abgelehnt`), un point trouve par une autre source efface le motif, et **un refus ne se met pas en cache** — un incident de reseau ne condamne pas une adresse. `geocode` garde son contrat exact ; `geocodeMitGrund` rend les deux faits. `adressePruefen` porte `grund` et `geprueft` SANS changer le vocabulaire de `status` : les trois ecrans qui le lisent ne connaissent que « leer », « geprueft » et « unbekannt », et leur inventer une quatrieme valeur ferait disparaitre leur message au lieu de l'ameliorer. Volet ecran a router : n°7. Banc `S128-6.test.js` |
 | `isoWeek` (`dates.js`), trouve par le lot L05 | **CORRIGE** (`9e3ac31a3`) — `isoWeek` lisait les champs LOCAUX de la Date recue (`setHours(0,0,0,0)` puis `getDay()`). La maison ecrit ses lundis en clair et les relit par `revDate`, qui en fait minuit UTC ; a l'ouest de l'UTC ce meme instant tombe la veille, donc parfois dans la semaine PRECEDENTE. Mesure sur le socle, entree `"2026-03-30"` (lundi, premier jour de la KW 14) : **Berlin 14, UTC 14, America/Los_Angeles 13** — le Cockpit d'un poste regle a l'ouest rangeait la semaine entiere sous le numero de la precedente. Repare, les trois fuseaux rendent 14. La reparation ne calcule rien de neuf : le jour de Berlin vient de `berlinTag` (Intl, jamais un decalage ecrit a la main), et l'arithmetique ISO se fait ensuite en UTC, ou aucun jour ne dure 23 ni 25 heures — mot pour mot la technique de `berlinTagPlus`. **Pourquoi celle-ci se repare et `isoDay` non** : `isoDay` sert aussi de FORMATEUR a des bornes construites en local (`tagStart`, `tagEnde`), et un banc de l'etalon n°252 l'epingle a ce titre ; `isoWeek` ne formate rien. Le contournement de L05 (`lib/dokument/suche.js` l.137, `new Date(d + "T12:00:00"`) — midi) n'est plus necessaire ; **il n'est pas retire ici, le fichier est a L05** (« A ROUTER » n°11). Banc `isoWeek.test.js` |
-| `berlinInstant` MANQUANT dans `dates.js`, signale par le lot L05 | **POSEE PUIS ADOPTEE** — fondation en `da7789ba8`, adoption en `6c3238317` apres que Wilfrid a etendu le perimetre. (Le paragraphe ci-dessous a ete ecrit avant l'extension, quand elle n'avait encore aucun appelant ; il est garde tel quel parce qu'il dit pourquoi une fondation sans appelant doit s'annoncer comme telle.) dates.js savait rendre le jour de Berlin et compter des jours, mais pas rendre l'INSTANT qu'une heure MURALE de Berlin designe. Trois modules s'en etaient donc fabrique une porte : `modules/material/logic.js` l.73-98 (prive, avec l'aveu du manque dans son propre en-tete), `lib/dokument/leser.js` l.97 et `lib/dokument/suche.js` l.137 (l'emprunt de MIDI — ca tient a Berlin et a Los Angeles, ca ne dit pas quelle heure il est), `lib/smart/dossierBestand.js` (des comparaisons de chaines de jour, sans fuseau du tout). `berlinTeile` et `berlinInstant` sont desormais exportes, nommant `Europe/Berlin` par `BERLIN_TZ` deja la, avec les DEUX passes qu'exige l'inverse d'une heure murale (une seule se trompe d'une heure les deux nuits de bascule de chaque annee) ; une date illisible ou un champ non fini rend `null`. **Les trois consommateurs ne sont PAS reecrits : ils appartiennent a L05 et L06, qui ont fini.** Le banc ne se contente pas de constater les exports : il mesure ① l'independance au fuseau de la machine (trois processus), ② qu'une nuit de bascule compte pour UN jour, 23 h au printemps et 25 h en automne, et ③ que la fondation rend EXACTEMENT ce que calcule l'implementation privee de material/logic.js, sur six ancres dont les deux nuits de bascule — **donc l'adoption sera une substitution, pas une reecriture.** Adoption routee : « A ROUTER » n°11. Banc `berlinInstant.test.js` |
+| `berlinInstant` MANQUANT dans `dates.js`, signale par le lot L05 | **POSEE PUIS ADOPTEE** — fondation en `da7789ba8`, adoption en `6c3238317` apres que Proprietaire a etendu le perimetre. (Le paragraphe ci-dessous a ete ecrit avant l'extension, quand elle n'avait encore aucun appelant ; il est garde tel quel parce qu'il dit pourquoi une fondation sans appelant doit s'annoncer comme telle.) dates.js savait rendre le jour de Berlin et compter des jours, mais pas rendre l'INSTANT qu'une heure MURALE de Berlin designe. Trois modules s'en etaient donc fabrique une porte : `modules/material/logic.js` l.73-98 (prive, avec l'aveu du manque dans son propre en-tete), `lib/dokument/leser.js` l.97 et `lib/dokument/suche.js` l.137 (l'emprunt de MIDI — ca tient a Berlin et a Los Angeles, ca ne dit pas quelle heure il est), `lib/smart/dossierBestand.js` (des comparaisons de chaines de jour, sans fuseau du tout). `berlinTeile` et `berlinInstant` sont desormais exportes, nommant `Europe/Berlin` par `BERLIN_TZ` deja la, avec les DEUX passes qu'exige l'inverse d'une heure murale (une seule se trompe d'une heure les deux nuits de bascule de chaque annee) ; une date illisible ou un champ non fini rend `null`. **Les trois consommateurs ne sont PAS reecrits : ils appartiennent a L05 et L06, qui ont fini.** Le banc ne se contente pas de constater les exports : il mesure ① l'independance au fuseau de la machine (trois processus), ② qu'une nuit de bascule compte pour UN jour, 23 h au printemps et 25 h en automne, et ③ que la fondation rend EXACTEMENT ce que calcule l'implementation privee de material/logic.js, sur six ancres dont les deux nuits de bascule — **donc l'adoption sera une substitution, pas une reecriture.** Adoption routee : « A ROUTER » n°11. Banc `berlinInstant.test.js` |
 
 ---
 
 ## Perimetre etendu — l'adoption de `berlinInstant`, et les quatre defauts qu'elle a reveles
 
-Wilfrid, 16.10.2026 : « adopte berlinInstant dans les trois modules, je t'etends le
+Proprietaire, 16.10.2026 : « adopte berlinInstant dans les trois modules, je t'etends le
 perimetre ». Fait, commit `6c3238317`. **Et il faut separer deux choses que ce commit porte
 ensemble, sinon ce rapport mentirait** : ce qui est une substitution, et ce qui est une
 reparation.
@@ -571,7 +571,7 @@ et non pas seulement ce que le conflit affiche.
 ## A ROUTER — ce qui tombe hors de mon perimetre
 
 1. **`src/lib/__tests__/dates.test.js` l.76-79** (sous-dossier de `src/lib/`, donc L05/L14) — banc de caracterisation nomme « quartalLabel a cheval sur deux annees : l'annee de depart est PERDUE (bizarrerie) ». S047-3 / defaut 42 corrige cette bizarrerie, demandee par mon lot ET par L16 (dont le test `A#42` exige l'inverse de ce banc). **Attendu a retourner : `"Dez 2025–Jan 2026"`.** C'est le SEUL rouge que mes corrections laissent dans `src/lib/__tests__` sous `TZ=Europe/Berlin`.
-2. **`src/lib/format.js` l.203 (commentaire)** — il promet « 1.750,00 € » quand `euro` rend « 1750,00 € », et c'est ce commentaire qui a cause S064-4 / S065-3. Le corriger demande de trancher : soit le commentaire s'aligne sur les quatre bancs (ma recommandation, une ligne), soit `euro` change et les quatre bancs avec lui, dont un montant ECRIT AU JOURNAL. Ce n'est pas une question de lot, c'est une question pour Wilfrid.
+2. **`src/lib/format.js` l.203 (commentaire)** — il promet « 1.750,00 € » quand `euro` rend « 1750,00 € », et c'est ce commentaire qui a cause S064-4 / S065-3. Le corriger demande de trancher : soit le commentaire s'aligne sur les quatre bancs (ma recommandation, une ligne), soit `euro` change et les quatre bancs avec lui, dont un montant ECRIT AU JOURNAL. Ce n'est pas une question de lot, c'est une question pour Proprietaire.
 3. **`src/i18n.auto.js`** — la nouvelle phrase de `DROLE_DESC.statistiker` (« Rentabilität je Baustelle · Kosten-Zuordnung (Vorschläge) · Kostenmodell · Defizit-Analyse ») n'a pas d'entree : les cinq langues autres que l'allemand afficheront l'allemand pour cette seule ligne. L'ancienne clef (avec « · Gewinn-Cockpit ») est a remplacer dans les cinq blocs. Les bancs de traduction restent verts.
 4. **`src/legacy/App.jsx:3296`** (L01) — le repli « 0000 » de la porte de connexion. S062-8 a ferme la fabrique du PIN ; tant que la porte accepte « 0000 » pour une fiche sans PIN, une fiche posee par un AUTRE chemin garde le trou. Et il reste a exiger un changement a la premiere ouverture.
 5. **La primitive de SUPPRESSION d'un Lohnsatz / Funktionszusatz** (`src/data/repositories/stammdatenTabellen.js`) — S085-3 les NOMME (`bericht.lohnVerschwunden`) ; les effacer demande une ecriture que `STANDARD_SCHREIBER` ne porte pas. Celui qui retire un taux le voit maintenant dans le compte rendu, mais la ligne reste dans sa table.
@@ -581,11 +581,11 @@ et non pas seulement ce que le conflit affiche.
 9. **`src/__tests__/lauf4/ecran-p5.test.js` ⑤** — ROUGE SUR LA BASE INTACTE, et pas de mon fait : il attend `App.jsx:5536` quand le registre dit `App.jsx:5542`. Les fichiers accuses (`scripts/v10/lauf4/ecran/p5.mjs`, `src/legacy/App.jsx`) sont hors de mon perimetre. Verifie sur `origin/bugs947/base`.
 10. **Les cinq gardes de la partie C que L16 a ecrites** (`src/__tests__/bugs947/l16/`) — ce dossier ne vit que sur `origin/bugs947/l16-ancienne-main`, je ne peux donc pas les retourner. Elles rougiront a la fusion, et c'est leur objet : **`A#42`** (quartalLabel — attendre « Dez 2026–Jan 2027 »), **`A#44`** (revDate en minuit UTC — **a GARDER tel quel** : voir le refus du defaut 44, c'est la mesure de l'etalon), **`A#5-②`** (`DUPLIKATION_PIPE_SPEICHER` sans « state:hinweise » — **a GARDER tel quel** : la clef est bien dans sa propre famille, `DUPLIKATION_HINWEIS_SPEICHER`, et c'est le point du refus de la « ligne unique »), **`A.2/ruheVerstoesse`** (exige `[]` sur deux postes qui se chevauchent — a retourner : un chevauchement EST une violation, et le texte `if(gap>=0&&gap<11` n'existe plus), **`A.2/nextShifts`** (exige une Schicht en 1970 — a retourner : un lundi illisible ne produit plus de Schicht). `A#5-①` est un temoin entierement simule et appartient a L01.
 
-11. **~~L'ADOPTION de `berlinTeile` / `berlinInstant`~~ — FAITE** (`6c3238317`, perimetre etendu par Wilfrid le 16.10.2026). `material/logic.js` importe les deux portes et ses trois lecteurs prives sont supprimes ; l'emprunt de MIDI de `dokument/leser.js` et `suche.js` est retire. Voir la section « Perimetre etendu ». **Ce qui reste de cette famille est n°14 et n°15.**
+11. **~~L'ADOPTION de `berlinTeile` / `berlinInstant`~~ — FAITE** (`6c3238317`, perimetre etendu par Proprietaire le 16.10.2026). `material/logic.js` importe les deux portes et ses trois lecteurs prives sont supprimes ; l'emprunt de MIDI de `dokument/leser.js` et `suche.js` est retire. Voir la section « Perimetre etendu ». **Ce qui reste de cette famille est n°14 et n°15.**
 12. **1213 citations de ligne devenues fausses, dans 96 fichiers** — et c'est une tache de FUSION, pas de lot. Mes corrections deplacent des lignes dans `src/lib/*.js` ; tout ce qui cite un `src/lib/<fichier>.js:<ligne>` en dur pointe maintenant a cote. Releve du 16.10.2026 (`/tmp/claude-0/zitate.mjs`, balayage de `src`, `scripts`, `docs`) : la quasi-totalite est de l'artefact genere sous `docs/AUTOPILOT/VT2609/LAUF-4/`, qui se regenere ; **trois bancs en rougissent** — `src/__tests__/gate-sweep.test.js` (« hors banc n'est pas une phrase »), et `src/__tests__/lauf4/kontrollen.test.js` ① (« les fichiers de jour sont exactement ce que le generateur rend ») et ⑦ (« chaque motif cite se lit a sa ligne de source ») ; **deux fichiers tenus a la main demandent une vraie retouche** — `scripts/v10/lauf4/kontrollen.mjs` (39 citations) et `scripts/v10/lauf4/register-spalten.mjs` (2, dont `src/lib/storage.js:682`) ; plus l'instantane `src/diagnose/gate-sweep.json`. Je ne les ai pas touches : ils sont hors perimetre, et les regenerer demande de lancer un script qui ECRIT, ce que mes consignes interdisent. `src/lib/dates.js` est le plus deplace (32 citations, toutes au-dessus de la ligne 222, toutes decalees de +46 par la reecriture de `isoWeek` et son en-tete). **A faire une fois, apres la fusion des seize lots, pas seize fois.**
 13. **Trois rouges qui ne sont pas de mon fait, verifies sur la base intacte** (arbre de travail temoin en `git worktree`, `origin/bugs947/base`) — `src/__tests__/agenten-bauB-app-material-monatsschloss-und-rollen.test.js` C6 (« `mutMat` porte desormais la garde, et les trois gestes lui donnent le `tag` ») et les deux de `src/modules/antraege/__tests__/agenten-szenario-s19-recht-entzogen-lohnwoche.test.js` ⑧. Ils accusent des fichiers hors de mon perimetre. Je les signale pour qu'ils ne me soient pas attribues a la fusion ; voir aussi n°9.
 
-14. **`src/modules/smart/components/DossierSchirm.jsx` l.146 — l'appel de `berlinInstant` le plus utile du depot, et il tient sur une ligne.** `tagAlsIso` fabrique le `bis` d'un report avec `new Date(jahr, monat - 1, tag, 6, 0, 0, 0).toISOString()` : **six heures du matin DANS LE FUSEAU DU NAVIGATEUR.** La Koordination choisit un JOUR (« le dossier revient le 20 novembre ») et la maison range 06:00 de la machine qui a clique. Depuis un poste a Los Angeles, le dossier revient a 15:00 heure de Berlin ; depuis un poste assez a l'est, il revient la VEILLE a Berlin. Le remplacement est `berlinInstant(+m[1], +m[2], +m[3], 6)` plus l'import. Je ne l'ai pas fait : c'est un ecran, hors des trois modules que Wilfrid a nommes. **Ma correction de `dossierBestand.js` (E4) est juste AVANT comme APRES ce changement**, puisqu'elle compare des instants — il n'y a donc aucune urgence de synchronisation, seulement un gain.
+14. **`src/modules/smart/components/DossierSchirm.jsx` l.146 — l'appel de `berlinInstant` le plus utile du depot, et il tient sur une ligne.** `tagAlsIso` fabrique le `bis` d'un report avec `new Date(jahr, monat - 1, tag, 6, 0, 0, 0).toISOString()` : **six heures du matin DANS LE FUSEAU DU NAVIGATEUR.** La Koordination choisit un JOUR (« le dossier revient le 20 novembre ») et la maison range 06:00 de la machine qui a clique. Depuis un poste a Los Angeles, le dossier revient a 15:00 heure de Berlin ; depuis un poste assez a l'est, il revient la VEILLE a Berlin. Le remplacement est `berlinInstant(+m[1], +m[2], +m[3], 6)` plus l'import. Je ne l'ai pas fait : c'est un ecran, hors des trois modules que Proprietaire a nommes. **Ma correction de `dossierBestand.js` (E4) est juste AVANT comme APRES ce changement**, puisqu'elle compare des instants — il n'y a donc aucune urgence de synchronisation, seulement un gain.
 15. **Quatre copies privees de `isoJahr` qui restent, toutes sur les champs LOCAUX** — `src/lib/lnw.js` l.209, `src/lib/bedarfsprognose.js` l.177, `src/lib/navigation/adresse.js` l.46, `src/modules/ln/postfach.js` l.132 (`isoJahrVonTag`), plus `src/modules/bestaetigung/repository.js` l.241 (`isoJahrKw`) qui en fait autant. `dates.js` exporte desormais `isoJahr`, nomme sur Berlin et calcule exactement comme `isoWeek` pour que les deux ne puissent pas se contredire. **CORRECTION DU 16.10.2026 — une premiere redaction de cette ligne disait « les deux premiers sont dans MON perimetre » : c'etait FAUX pour `lnw.js`, qui appartient a L03** (il est nomme neuf fois dans `L03-lib-paie-et-plan.md`). Je ne l'ai jamais modifie — verifie : l'intersection entre mes 36 fichiers `src/lib/*.js` modifies et la liste de L03 est VIDE, et `torwache.js` (L15) n'y est pas non plus. **Celui qui est a moi est `bedarfsprognose.js`, et lui seul.** Je ne l'ai pas adopte, et c'est un choix : il est deja corrige, teste et commite plus haut dans ce lot, et le rouvrir pour une substitution a comportement identique sous Berlin, a quelques heures de la fusion de seize branches, est un risque sans gain mesurable. La substitution est mecanique et sans danger apres la fusion — et il faut la faire dans le MEME commit que la suppression du `function isoJahr` local, sinon l'import et la declaration locale se heurtent (SyntaxError, pas un silence : c'est le seul cas ou le piege des noms aboie).
 
 16. **TROUVE EN VERIFIANT L16, NON CORRIGE, ET LE MOTIF EST UNE DECISION : `state:zeitbefunde` n'est pas dans la cascade de suppression d'une Baustelle.** L16 a signale que sa ligne `X11` comptait sept familles « dont le Zeitbefund que j'avais manque ». J'ai mesure plutot que de me ranger derriere son attribution a L01, puisque la cascade (`src/lib/baustelleCascade.js`) est a moi.
@@ -1011,7 +1011,7 @@ et non pas seulement ce que le conflit affiche.
 
     **CE QUI ARRIVE A CE ROUGE — ET CE PARAGRAPHE A ETE FAUX PENDANT DEUX HEURES ET DEMIE, PAR UNE
     FAUTE DE CANAL QUI N'EST PAS LA MIENNE MAIS QUI A FAIT TRAVAILLER LA MIENNE DE TRAVERS.**
-    Wilfrid a ordonne un GEL DE PRODUCTION (relaye par la fenetre puis par la coordination, deux
+    Proprietaire a ordonne un GEL DE PRODUCTION (relaye par la fenetre puis par la coordination, deux
     relais) : plus aucun deploiement ni ecriture en prod jusqu'a son mot. **J'ai donc ecrit ici que
     le defaut resterait vivant en production jusqu'a la levee. LE GEL A ETE LEVE DANS L'INTERVALLE
     ET LA LEVEE NE M'A PAS ETE RELAYEE** — elle l'a ete a L11 et a L09, qui l'ont citee, pas a moi.
@@ -1192,7 +1192,7 @@ et non pas seulement ce que le conflit affiche.
     porte sur le LIEN.**
 
 
-28. **LE REMEDE STRUCTUREL DE MES TROIS ROUGES EXISTE, IL EST DE WILFRID, ET IL N'EST SUR AUCUN
+28. **LE REMEDE STRUCTUREL DE MES TROIS ROUGES EXISTE, IL EST DE PROPRIETAIRE, ET IL N'EST SUR AUCUN
     ARBRE DE LA CAMPAGNE — verifie plutot que cru sur parole. ET EN LE VERIFIANT J'AI TROUVE UNE
     CITATION QUI MENT A COTE, DU MEME MAL, NON REMEDIEE.**
 
@@ -1200,7 +1200,7 @@ et non pas seulement ce que le conflit affiche.
     PROPRIETE » — a ete ecrite avant moi. **Je suis alle lire le commit plutot que de le croire :**
 
     ```
-    2da42ab5f  15.10.2026 17:37:59 +0200  Wilfrid
+    2da42ab5f  15.10.2026 17:37:59 +0200  Proprietaire
       « App.jsx rend ses 15 lignes de commentaire, et la citation de la cloche se DERIVE du
         texte : elle mentait de 63 lignes en restant verte »
     sur origin/corr-citations-cloche SEULE · ancetre de l'integration : NON · de la base : NON
@@ -1219,7 +1219,7 @@ et non pas seulement ce que le conflit affiche.
     REGENERE, donc il derive — **mais il STOCKE le resultat**, ce qui le remet dans la famille un
     cran plus bas. C'est pourquoi il rougit a chaque commit qui deplace une ligne au lieu de ne
     jamais rougir. **La regeneration est le bon geste pour aujourd'hui ; la sortie est celle de
-    Wilfrid, et elle appartient au train 3.**
+    Proprietaire, et elle appartient au train 3.**
 
     **ET LA TROUVAILLE, en verifiant le voisin du fichier qu'il a repare — meme mal, non
     remediee, sur la tete d'integration `8d847a275` :**
@@ -1237,14 +1237,14 @@ et non pas seulement ce que le conflit affiche.
     `data-anker="bilanz.tor"`. **Deux citations cote a cote, de la meme forme, dans la meme
     table : l'une mente de 61 lignes, l'autre tient. La difference n'est pas le soin de qui les a
     ecrites — c'est que l'un des deux fichiers a bouge et l'autre pas.** C'est la generalisation
-    que je retiens du mot de Wilfrid : **la verite d'une citation par adresse est fonction du
+    que je retiens du mot de Proprietaire : **la verite d'une citation par adresse est fonction du
     hasard, pas de la rigueur.**
 
     **CE QUE JE BORNE, parce que c'est la moitie qui decide de l'urgence** : ces deux citations
     sont de la PROSE, dans le troisieme champ d'un cas de `--controle` ; le cas lui-meme designe
     l'ancre par son NOM (`lage.bilanz-tor`), qui est derive du contenu. **Aucun banc ne depend du
     litteral `5653`** — mesure : `grep -rn 5653 --include=*.test.* src scripts` rend zero.
-    **Donc ca MENT et ca ne CASSE PAS, et c'est exactement le cas que Wilfrid designe comme le
+    **Donc ca MENT et ca ne CASSE PAS, et c'est exactement le cas que Proprietaire designe comme le
     plus dangereux, parce qu'il reste vert.** Hors de mon perimetre, je n'y touche pas : route.
     **Et c'est la deuxieme fois aujourd'hui qu'une verification faite par scrupule — relire la
     source d'une maxime qu'on me relaie — rend un defaut que personne ne cherchait.**
@@ -1274,7 +1274,7 @@ et non pas seulement ce que le conflit affiche.
     ```
 
     **La regle retrouve les quatre justes a l'identique ET les deux periment, sans qu'on lui dise
-    lesquelles.** C'est le geste de Wilfrid applique a ce registre-ci : **le `praefix` est deja la
+    lesquelles.** C'est le geste de Proprietaire applique a ce registre-ci : **le `praefix` est deja la
     propriete derivable, le nom fournit la desambiguisation, et `ort` devient un cache — ou rien du
     tout.** Le suffixe est necessaire precisement la ou le prefixe est partage : `plan-konflikt-`
     porte cinq ancres voisines (167, 178, **182**, 189, 193) et seule la 182 porte `-nimm-meins`.
@@ -1477,7 +1477,7 @@ et non pas seulement ce que le conflit affiche.
     se raconte bien.** Ce qui est vrai : l'elagage des fusions cache des ecritures AILLEURS, et
     c'est pourquoi le drapeau existe ; ici il n'etait pas necessaire.
 
-    **C'est l'argument que le remede de Wilfrid attendait, et il est mesure plutot que raisonne.**
+    **C'est l'argument que le remede de Proprietaire attendait, et il est mesure plutot que raisonne.**
     La cellule DERIVEE a suivi les deux deplacements sans que personne la touche (5 605 → 5 601) ;
     le registre par adresse a ete regenere a la main et il mentait de nouveau un commit plus tard.
     **Ce n'est donc pas une question de discipline de regeneration : c'est que la regeneration ne
@@ -1492,7 +1492,7 @@ et non pas seulement ce que le conflit affiche.
     la coordination l'a mesuree : **les dix-huit branches sont ancetres de la tete, plus rien n'est
     a fondre.** Une regeneration faite maintenant tiendrait donc, **tant qu'aucun commit n'arrive
     apres elle — et c'est exactement ce qui a manque a celle de 16h56, puisque les trois ordres du
-    soir sont tombes apres.** Remede du train 3 : celui de Wilfrid, et la mesure ci-dessus est son
+    soir sont tombes apres.** Remede du train 3 : celui de Proprietaire, et la mesure ci-dessus est son
     dossier.
 
 

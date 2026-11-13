@@ -1,4 +1,4 @@
-// 09.11.2026 · FIX-TEAM (Wilfrid, prod 390 : en-tête coupé en haut ; « c'est ça ma maquette ? ») — feuille « Anträge & Belege ».
+// 09.11.2026 · FIX-TEAM (Proprietaire, prod 390 : en-tête coupé en haut ; « c'est ça ma maquette ? ») — feuille « Anträge & Belege ».
 //  ① l'en-tête (.mx-sh-h) reste collé en haut de la feuille qui défile (sticky, fond hérité de la feuille) ;
 //  ② les tuiles « Häufig » sont les cartes teintées de team.html#ma (dégradé de --c, coin --sp-4 + --sp-1, hauteur ≥ 118) ;
 //  ③ l'icône de tuile est pleine (--c) et fait 44 (--sp-7 − --sp-1). Sonde : en-tête à 93 px avant ET après un défilement de 300 px (390×664).

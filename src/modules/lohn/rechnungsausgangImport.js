@@ -1,5 +1,5 @@
 // ============================================================
-//  G1 · DÉCISION DE WILFRID (09.11.2026, audit Business) : « Lohn/Büro
+//  G1 · DÉCISION DE PROPRIETAIRE (09.11.2026, audit Business) : « Lohn/Büro
 //  importe le Rechnungsausgang chaque mois ».
 //
 //  Le même geste que FinanzenView#upReg (src/legacy/App.jsx), pour le profil

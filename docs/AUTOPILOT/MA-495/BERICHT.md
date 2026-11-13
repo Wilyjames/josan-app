@@ -1,6 +1,6 @@
 # Wortlaut 495 · le Mitarbeiter au téléphone, moderne, aéré, premium
 
-Rapport du 08.10.2026, branche w495-ma-telefon depuis origin/v2-socle (tête 3c0dfa9bb). Les mots de Wilfrid : « non le menu en bas du tel n es pas ok » (494) ; « sur ton tel l app a l air trop serrer et touffu » ; « u dois corriger ca...sur ton tel tt doit etre moderne et beau » ; « corrige ca... » (495). Lu avec 443, 447, 453, 474, 476, 489 et 494.
+Rapport du 08.10.2026, branche w495-ma-telefon depuis origin/v2-socle (tête 3c0dfa9bb). Les mots de Proprietaire : « non le menu en bas du tel n es pas ok » (494) ; « sur ton tel l app a l air trop serrer et touffu » ; « u dois corriger ca...sur ton tel tt doit etre moderne et beau » ; « corrige ca... » (495). Lu avec 443, 447, 453, 474, 476, 489 et 494.
 
 Un seul fichier de l'app change : `src/styles.js`, un bloc de fin étiqueté « WORTLAUT 495 », placé après le bloc 489 (le cockpit, que rien ne touche). Aucun JSX modifié, aucune ancre de recette renommée, aucune phrase nouvelle à traduire. Le bloc ne vit que sous `.maapp` et sous 621 px : au bureau, rien ne bouge, et l'empreinte de cascade le prouve.
 
@@ -53,7 +53,7 @@ Le bloc 489 (le cockpit, « ça ne doit plus changer ») : 0 valeur changée sur
 3. **La salutation reste au-dessus du nom** (444, « très accueillante et vivante ») : les deux lignes tiennent dans la hauteur du pouce, la tête fait une seule rangée.
 4. **Les boîtes de la tête deviennent des icônes nues** : la tête lit le nom et la cloche. Le Tutorial, la loupe et la sortie gardent 44 px et un fond au toucher.
 5. **Le rail d'état des cartes de plan reste**, à 3 px : il dit « geändert » (ambre) et « abgelehnt » (rouge), ce n'est pas un ornement.
-6. **Le corps monte à 15 px même si les pages s'allongent de 7 à 11 %** : Wilfrid a demandé « moderne et beau », pas plus court ; le lettrage de 13 px était la première cause du « touffu » avec la bande.
+6. **Le corps monte à 15 px même si les pages s'allongent de 7 à 11 %** : Proprietaire a demandé « moderne et beau », pas plus court ; le lettrage de 13 px était la première cause du « touffu » avec la bande.
 
 ## 5. Les bancs joués (tous verts, `--maxWorkers=1`)
 
@@ -67,7 +67,7 @@ Captures avant : `vorher/<onglet>-<thème>.png` ; après : `nachher/<onglet>-<th
 
 ## 7. Ce qui reste
 
-1. Le pixel réel d'un téléphone : la zone sûre vaut 0 en headless ; à voir sur l'appareil de Wilfrid, à 360, 375 et 412 px (le relevé a été fait à 375 ; l'outil prend `--breite 360x740` et `412x915`).
+1. Le pixel réel d'un téléphone : la zone sûre vaut 0 en headless ; à voir sur l'appareil de Proprietaire, à 360, 375 et 412 px (le relevé a été fait à 375 ; l'outil prend `--breite 360x740` et `412x915`).
 2. Les initiales de 8 px dans les pastilles d'avatar du Chat (`.csk-ini`) et six spans sans classe (Stunden, Material) restent sous 12 px : ils demandent une classe dans le JSX ou une règle plus large, hors de ce lot.
 3. L'or posé sur du texte (avant-titre de Material, liens du Chat, 4,2 de contraste) : charte 4B, lot à part.
 4. La bannière d'anniversaire (dégradé doré de 40 px) reste telle quelle : un jour par an.

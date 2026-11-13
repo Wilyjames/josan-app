@@ -11,13 +11,13 @@
     { "akt": "Einsatzleitung navigue PLANUNG > Wochenplan", "bildschirm": "Wochenplan", "knopf": "n/a", "gelesen": "navigation reussie (inchange, c'est la preuve attendue)", "verdikt": "ecran atteint" },
     { "akt": "Verwaltung navigue PERSONAL & KOSTEN > Dokumente & Scheine", "bildschirm": "Dokumente & Scheine", "knopf": "n/a", "gelesen": "navigation reussie", "verdikt": "ecran atteint" },
     { "akt": "Administrator navigue PROTOKOLL > Verlauf", "bildschirm": "Verlauf", "knopf": "n/a", "gelesen": "navigation reussie", "verdikt": "ecran atteint" },
-    { "akt": "p-rolle-mitarbeiter (Daniel) tente PushOptIn/NotificationCenter", "bildschirm": "« Kein Mitarbeiter-Datensatz »", "knopf": "aucun", "gelesen": "compte sans Mitarbeiter lie apres le reset de ce soir", "verdikt": "BLOQUE" }
+    { "akt": "p-rolle-mitarbeiter (Dorian) tente PushOptIn/NotificationCenter", "bildschirm": "« Kein Mitarbeiter-Datensatz »", "knopf": "aucun", "gelesen": "compte sans Mitarbeiter lie apres le reset de ce soir", "verdikt": "BLOQUE" }
   ],
   "rot": [
     { "was": "1 seule cloche TÜV malgre 6 recharges, meme created_at aux 6 passages", "wo": "NotificationCenter de Bernd (Fuhrpark)", "erwartet": "created_at identique aux 6 passages, jamais 2 exemplaires", "gelesen": "non mesure — repetition non rejouee (quota de chargements)", "ecran_manquant": false },
-    { "was": "Snooze 24h : la cloche disparait puis revient exactement a l'heure dite", "wo": "liste des non-lues de Daniel", "erwartet": "absente 18.09 11:00 -> 19.09 11:00, presente ensuite", "gelesen": "non mesurable — exige une attente reelle de 24h", "ecran_manquant": false },
+    { "was": "Snooze 24h : la cloche disparait puis revient exactement a l'heure dite", "wo": "liste des non-lues de Dorian", "erwartet": "absente 18.09 11:00 -> 19.09 11:00, presente ensuite", "gelesen": "non mesurable — exige une attente reelle de 24h", "ecran_manquant": false },
     { "was": "PushOptIn : 1 subscription, 1 push par nouveau fait, 0 retroactif ; miroir serveur (meme gelesen_am sur 2 appareils)", "wo": "PushOptIn, onglet Profil cote Mitarbeiter", "erwartet": "comportement decrit au terrain", "gelesen": "non mesure — sonde Mitarbeiter bloquee (compte orphelin)", "ecran_manquant": false },
-    { "was": "Retrait de la cloche TÜV des que le fait est regle, y compris en snooze", "wo": "NotificationCenter de Daniel", "erwartet": "0 cloche TÜV le 19.09 a 09h01", "gelesen": "non mesure (depend du snooze 24h ci-dessus)", "ecran_manquant": false }
+    { "was": "Retrait de la cloche TÜV des que le fait est regle, y compris en snooze", "wo": "NotificationCenter de Dorian", "erwartet": "0 cloche TÜV le 19.09 a 09h01", "gelesen": "non mesure (depend du snooze 24h ci-dessus)", "ecran_manquant": false }
   ],
   "sol": "Aucune ecriture effectuee (reconnaissance seule). Rien seme, rien a rendre.",
   "sonde": "scripts/v10/schirm/proben/s73-t5.schirm.mjs (+ _s71-75-kommunikation-gemeinsam.mjs) ; cote Mitarbeiter : s71-75-mitarbeiter-terrain5.schirm.mjs",

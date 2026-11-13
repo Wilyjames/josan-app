@@ -1,6 +1,6 @@
 // ============================================================
 //  09.11.2026 · LAUF 4, FUHRPARK-SUCHE — « dans le module fuhrpark tu dois
-//  instaurer un systeme de recherche » (Wilfrid, mot pour mot).
+//  instaurer un systeme de recherche » (Proprietaire, mot pour mot).
 //
 //  CE QUE CE BANC TIENT :
 //   ① un Kennzeichen tapé n'importe comment (GG-JS 214, gg js214, ggjs-214)

@@ -19,20 +19,20 @@
     {
       "was": "S59 verlangt ZWEI SCHLOESSER: \"La serrure du Lohn refuse un cout Lohn sur 09/2026\" und \"La serrure du Lohn NE BLOQUE PAS un cout Kfz — acceptee, 09/2026\". Die Tuer kennt heute nur EIN Schloss: monatsWache(datum) weist JEDE datierte Statistik-Schreibung im geschlossenen Monat ab, ohne die Kostenart zu fragen (repository.js:104-118, Entscheidung vom 04.09: \"le mois paye le 01.10 se laissait reecrire le 02.10, en silence\"). Das ist eine GELD-REGEL, keine Panne: eine Re-Zuordnung von 332,00 EUR Kfz im abgeschlossenen 09/2026 bewegt die Rentabilitaet eines bereits bezahlten Monats. Nicht entschieden.",
       "zahlen": "Kfz 664,00 EUR, davon 332,00 EUR zum Bahnhof; Defizit P-S41-TUNNEL-OST -1 280,20 EUR; Monat 09/2026",
-      "frage_an_wilfrid": "Soll der Monatsabschluss (ein LOHN-Schloss) nur lohnnahe Kosten einfrieren und Kfz/Material/Kraftstoff-Zuordnungen offen lassen — oder friert er weiter ALLE Kosten des Monats ein (Stand heute)?"
+      "frage_an_proprietaire": "Soll der Monatsabschluss (ein LOHN-Schloss) nur lohnnahe Kosten einfrieren und Kfz/Material/Kraftstoff-Zuordnungen offen lassen — oder friert er weiter ALLE Kosten des Monats ein (Stand heute)?"
     },
     {
       "was": "S59 verlangt eine Defizit-Zerlegung in genau die fuenf Posten Lohn / Unterkunft / Kraftstoff / Material / Kfz. defizitAnalyse zerlegt heute in fuenf ANDERE Posten (logic.js:1053): lohn, kraftstoff, material, sonstige, pauschalUmlage. Unterkunft und Kfz haben keinen eigenen Eimer — sie fallen in \"sonstige\" bzw. \"Pauschal-Umlage\". Die Zahlen des Szenarios (Unterkunft 800,00 EUR, Kfz 664,00 EUR) sind auf dem Defizit-Bildschirm also nicht als eigene Zeile lesbar. Eigene Eimer zu schaffen aendert das Geldmodell der ganzen Rentabilitaet (Spalten, CSV, DATEV, Summenzeile) — nicht entschieden.",
       "zahlen": "Lohn 3 640,00 · Unterkunft 800,00 · Kraftstoff 214,20 · Material 62,00 · Kfz 664,00 = 5 380,20 EUR Kosten gegen 4 100,00 EUR Erloes",
-      "frage_an_wilfrid": "Bekommen Unterkunft und Kfz eigene Kostenspalten in der Rentabilitaet/Defizit-Analyse (5 -> 7 Posten), oder bleibt es bei den fuenf heutigen Eimern und das Szenario wird auf sie umgeschrieben?"
+      "frage_an_proprietaire": "Bekommen Unterkunft und Kfz eigene Kostenspalten in der Rentabilitaet/Defizit-Analyse (5 -> 7 Posten), oder bleibt es bei den fuenf heutigen Eimern und das Szenario wird auf sie umgeschrieben?"
     },
     {
       "was": "\"1 refus trace\": das Haus fuehrt Buch ueber SCHREIBUNGEN (Doktrin n158), nicht ueber ABWEISUNGEN — kein einziger Repository der Maison schreibt heute eine Verlauf-Zeile, wenn eine Rollen-Wache abweist (grep verweigert/zugriff_verweigert: 0 Treffer ausserhalb von ln). Eine Abweis-Spur einzufuehren ist eine hausweite Doktrin-Entscheidung, keine Reparatur an dieser Tuer. Gemessen und geliefert ist der harte Teil der Zelle: Knopf weg + Tuer zu + 0 Schreibung.",
-      "frage_an_wilfrid": "Sollen abgewiesene Schreibversuche (Rolle/geschlossener Monat) eine eigene Verlauf-Zeile bekommen — in allen Modulen, oder nirgends?"
+      "frage_an_proprietaire": "Sollen abgewiesene Schreibversuche (Rolle/geschlossener Monat) eine eigene Verlauf-Zeile bekommen — in allen Modulen, oder nirgends?"
     },
     {
       "was": "Kein echtes Statistiker-Konto: der Messer konnte den Netz-Refus (401/403) einer SEPARATEN Statistiker-Sitzung nicht spielen, weil kein reales p-rolle-statistiker existiert (Feststellung 04.09, am 05.09 nicht widerlegt). Die Tuer weist ihn jetzt ab (Bank ②), aber der Beweis am Bildschirm mit eigener Sitzung fehlt weiterhin.",
-      "frage_an_wilfrid": "Konto p-rolle-statistiker@josan-test.invalid anlegen, damit die Zelle \"refus serveur\" mit einer echten Sitzung gelesen werden kann?"
+      "frage_an_proprietaire": "Konto p-rolle-statistiker@josan-test.invalid anlegen, damit die Zelle \"refus serveur\" mit einer echten Sitzung gelesen werden kann?"
     }
   ],
   "falsche_rote": [],

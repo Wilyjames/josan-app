@@ -2,7 +2,7 @@
 //  SIM5 · LE GESTE QUI POINTE SANS ORDONNER — volet (b) du droit QM
 //
 //  LE SOLL : `CONSIGNES-SIM5.md:278` (origin/sim5/kampagne, 22.10 21 h 05
-//  heure réelle), les mots de Wilfrid — « ... et pointer cela pour que ca
+//  heure réelle), les mots de Proprietaire — « ... et pointer cela pour que ca
 //  soit rapidemnt fait » — et la limite de Wortlaut 287 : « il propose, il
 //  n'ordonne pas ».
 //

@@ -97,7 +97,7 @@ export const BREITE_FEIN_CSS = `${CSS_SWEEP_0411_CSS}${TUTORIAL_SEITE_CSS}
 }
 @media print{.content .qmu .qmu-raum>.qmu-liste{max-height:none;overflow:visible}}
 
-/* MEIN KONTO — 08.11.2026 (B, DÉCIDÉ ; Wilfrid : « aucune fonction manquante ») : UN seul bandeau navy, et les sauts restent.
+/* MEIN KONTO — 08.11.2026 (B, DÉCIDÉ ; Proprietaire : « aucune fonction manquante ») : UN seul bandeau navy, et les sauts restent.
    L'onglet « Mein Konto » de la Kopfleiste (en-tête gelé, la bande navy de la Ressort TEAM) reste seul en navy ; la bande
    de l'écran perd son fond navy et son titre en double, et ses quatre sauts (Zugang, Benachrichtigungen, Team & Rollen,
    Anzeige) deviennent une rangée compacte de liens clairs juste dessous. Spécificité 0,4,0 / 0,5,0 : elle doit battre

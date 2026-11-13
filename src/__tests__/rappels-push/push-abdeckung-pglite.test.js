@@ -1,5 +1,5 @@
 // ============================================================
-//  LAUF 4 · rappels-push · P4 (06.11.2026, Wilfrid : « ok fait p3 et p4 »)
+//  LAUF 4 · rappels-push · P4 (06.11.2026, Proprietaire : « ok fait p3 et p4 »)
 //  20261106150350_rappels_push_abdeckung.sql sous un vrai Postgres (PGlite),
 //  toutes les migrations du dépôt posées avant.
 //   ① push_abdeckung : chacun lit SES appareils (nombre, téléphone oui/non) ;

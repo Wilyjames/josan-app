@@ -1,7 +1,7 @@
 // ============================================================
 //  RENVOI n°7 — LA MARQUE DE RECTIFICATION PASSE PAR LA PORTE DU MODULE.
 //
-//  03.09.2026 — WILFRID TRANCHE : « RichtigstellungMarke.jsx appelle
+//  03.09.2026 — PROPRIETAIRE TRANCHE : « RichtigstellungMarke.jsx appelle
 //  richtigstellungenMitArchiv(bezug) au lieu de la version sans archives :
 //  une rectification ne meurt plus avec l'âge du journal. »
 //

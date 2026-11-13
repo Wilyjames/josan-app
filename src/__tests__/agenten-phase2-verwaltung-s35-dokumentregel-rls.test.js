@@ -17,7 +17,7 @@
 //  si quelqu'un la change, ce banc suit — et INTERROGE la base, rôle par rôle.
 //  Il ne dit PAS que la migration a été APPLIQUÉE à l'exploitation : un fichier
 //  au dépôt n'est pas un droit en base (leçon n°367), et l'application reste un
-//  geste de Wilfrid.
+//  geste de Proprietaire.
 //
 //  DOUBLE APPLICATION. C'est la règle de la maison depuis n°403 : une migration
 //  se rejoue. Elle est donc passée DEUX fois, et l'état mesuré après la

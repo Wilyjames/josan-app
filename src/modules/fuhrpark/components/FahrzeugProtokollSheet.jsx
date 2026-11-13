@@ -23,7 +23,7 @@ import { fuhrparkStempel, fuhrparkNichtGesendet, NICHT_GESENDET_PROTOKOLL } from
 import { laufendePeriodeDesFahrers, TANKSTAND, fuehrerscheinStatus, fuehrerscheinSperre, fuehrerscheinSperrGrund, letztesProtokoll, tuevSperrGrund, protokollZuordnungMeldung, protokollFehler, fuehrerscheinSperreHinweis } from "../logic.js";
 import { lesbar } from "../../../lib/farbeLesbar.js"; import { fotosVorbereiten, fotosAblegen, FZ_FOTOS_MAX, FZ_FOTO_OHNE_NETZ_TEXT } from "../fotoAnhang.js";   // BA-05 terrain (12.11) : les photos de l'état
 const FOND_OFFEN = "Das Protokoll ist noch nicht unterschrieben — deine Eingabe bleibt stehen. Zum Verlassen „Abbrechen“ drücken.";
-// Q58 (02.09.2026, agents) — DÉCISION WILFRID : « seul le conducteur courant ou
+// Q58 (02.09.2026, agents) — DÉCISION PROPRIETAIRE : « seul le conducteur courant ou
 // le rôle Fuhrpark peut signer la Rückgabe ». Le sheet transmet donc le rôle de
 // l'écran qui l'ouvre (`rolle`) ; le flux QR self-service n'en a pas, et c'est
 // exactement le point : là-bas, seul le conducteur courant signe sa restitution.

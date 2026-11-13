@@ -1,4 +1,4 @@
-// MA-13 · 09.11.2026 — L'AIR DU FIL ET DE LA LISTE AU BUREAU, ET LA RESPONSIVITÉ (Wilfrid, deux ordres du
+// MA-13 · 09.11.2026 — L'AIR DU FIL ET DE LA LISTE AU BUREAU, ET LA RESPONSIVITÉ (Proprietaire, deux ordres du
 // même jour : « ici c'est à rendre également premium… ça a l'air vraiment très très touffu », puis
 // « attention l'app Mitarbeiter doit être responsive et s'adapter à toute taille de l'écran »).
 // Ce banc lit le GÉNÉRATEUR (src/styles/ma-app.js est fabriqué) et vérifie :

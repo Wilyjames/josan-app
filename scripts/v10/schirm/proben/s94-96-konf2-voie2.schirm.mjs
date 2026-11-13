@@ -1,6 +1,6 @@
 // ============================================================
 //  06.09.2026 — KONF2, voie2 · CONFIRMATION A L'ECRAN des correctifs
-//  S94 / S95 / S96 (ordre de Wilfrid, 05.09 19h30 puis 19h50 : on NE
+//  S94 / S95 / S96 (ordre de Proprietaire, 05.09 19h30 puis 19h50 : on NE
 //  rejoue PAS les scenarios, on confirme SEULEMENT les lignes
 //  repariert[] des .fix.json du 05.09).
 //

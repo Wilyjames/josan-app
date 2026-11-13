@@ -1,4 +1,4 @@
-// G1 (Wilfrid 09.11.2026) : « Lohn/Büro importe le Rechnungsausgang chaque mois ».
+// G1 (Proprietaire 09.11.2026) : « Lohn/Büro importe le Rechnungsausgang chaque mois ».
 // Le bloc du module Lohn ; la logique vit dans ../rechnungsausgangImport.js.
 import { useState } from "react";
 import { tt } from "../../../i18n.js";

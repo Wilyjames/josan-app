@@ -3,7 +3,7 @@
 Audit fusionné : a/mod-datencenter-1111 @0a71dd393e — 9 commits, tous BON (n°4 complété par R2, banc ④ réécrit aussi strict).
 
 ## Corrigé (banc de comportement chacun, src/__tests__/rev-datencenter-1111/)
-- R4 1b49ac4ebb · R5 1bc248fdc6 · R6 (rev 3) · R1 TRANCHÉ 91b1a38345 · R2 TRANCHÉ 1845ce4025 · R3 : décision n°13 de Wilfrid, INCHANGÉ (rien de caché)
+- R4 1b49ac4ebb · R5 1bc248fdc6 · R6 (rev 3) · R1 TRANCHÉ 91b1a38345 · R2 TRANCHÉ 1845ce4025 · R3 : décision n°13 de Proprietaire, INCHANGÉ (rien de caché)
 - 066-F1 (rev 5) · 066-F1 bis (rev 6) · 066-F2 db03b913fe
 - P086-2 6b6826077b · P086-1 part datencenter 11b5610b5d (part App.jsx → lot C, voir HORS-PERIMETRE H5)
 - P056-2 996824a32a (le voile suit la catégorie SOURCE ; ferme aussi une fuite : Lohnabrechnung reclassée « Sonstiges » vue du Material)

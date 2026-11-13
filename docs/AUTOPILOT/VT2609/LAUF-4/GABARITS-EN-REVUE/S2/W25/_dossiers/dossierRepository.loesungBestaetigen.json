@@ -25,7 +25,7 @@
   },
   "eingabe": {
    "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
-   "wer": "Wilfrid Nya",
+   "wer": "Proprietaire",
    "rolle": "master",
    "jetzt": "2026-11-28T10:00:00.000Z",
    "text": "LAUF 4, essai : Beleg ist da, Lösung bestätigt",
@@ -44,7 +44,7 @@
     }
    ]
   },
-  "text": "Wilfrid Nya : la résolution que la file a constatée est confirmée : le dossier passe « erledigt » avec la main qui confirme et l'heure du constat ; le responsable du fait est prévenu (dossierRepository.loesungBestaetigen), passage du geste"
+  "text": "Proprietaire : la résolution que la file a constatée est confirmée : le dossier passe « erledigt » avec la main qui confirme et l'heure du constat ; le responsable du fait est prévenu (dossierRepository.loesungBestaetigen), passage du geste"
  },
  "varianten": [
   {

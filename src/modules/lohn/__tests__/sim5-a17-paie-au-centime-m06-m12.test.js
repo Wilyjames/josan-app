@@ -2,7 +2,7 @@ import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : O
 // ============================================================
 //  A17 · M06-M12 — « LE CALCUL DU LOHN DOIT ETRE PRECIS » (suite d'O4)
 //
-//  Règle de Wilfrid, 22.10.2026 21 h 12 (ses mots), vérifiée à la source :
+//  Règle de Proprietaire, 22.10.2026 21 h 12 (ses mots), vérifiée à la source :
 //  CONSIGNES-SIM5.md §0 bis l.280, branche sim5/kampagne, commit f47d3d9eb.
 //  Exigence (1), citée : « LA PAIE EST EXACTE AU CENTIME : chaque montant de
 //  la paie d'un Mitarbeiter se recalcule à la main depuis ses Istzeiten, son

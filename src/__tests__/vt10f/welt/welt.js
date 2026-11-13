@@ -221,7 +221,7 @@ export async function weltBauen() {
     }
     for (const z of DATENSATZ.fahrzeugZuordnung || []) {
       const ma = maVon(z.maId);
-      // Le VERROU du module (décision Wilfrid 07.08, JOSAN-P1-033) : sans
+      // Le VERROU du module (décision Proprietaire 07.08, JOSAN-P1-033) : sans
       // permis contrôlé, `zuordnen` refuse — et c'est bien ce qu'on veut.
       // Le monde le pose donc par la porte, comme le ferait le Fuhrpark.
       await fuhrparkRepository.fuehrerscheinSetzen(ma.id, {

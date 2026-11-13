@@ -107,7 +107,7 @@ const ANTRAG_ART_WAHL = { innerhalb: ".modal-bg .modal:not(.frage-box)", index: 
 // 24.09.2026 — la sequence finale : garde d hote, photo A et fichier d etat
 // vivent chez le master, une seule fois (be/_master-gemeinsam.mjs).
 import { stagingWache, photoAusStand, standLesen, standSchreiben, standSchritt } from "./_master-gemeinsam.mjs";
-// 24.09.2026 — l exception au §1.3 (decision de Wilfrid) : la porte et la
+// 24.09.2026 — l exception au §1.3 (decision de Proprietaire) : la porte et la
 // sequence du mot de passe. Aucun secret ne traverse ce lot.
 import { ausnahmeTor, passwortWechselProbe, AUSNAHME_VAR } from "../../../oeil/vt2609-passwort-ausnahme.mjs";
 
@@ -117,7 +117,7 @@ import { ausnahmeTor, passwortWechselProbe, AUSNAHME_VAR } from "../../../oeil/v
 //  s y joue pour de vrai : mitarbeiter-fahrgemeinschaft (« ✗ Kann nicht
 //  mitfahren » sur une Fahrgemeinschaft de rebut que la restauration de A
 //  reprend). mitarbeiter-passwort n y est PAS, et n a pas a y etre : son
-//  exception au §1.3 (Wilfrid, 24.09.2026) se remet elle-meme en etat
+//  exception au §1.3 (Proprietaire, 24.09.2026) se remet elle-meme en etat
 //  (ancien secret remis ET prouve) et ne depend d aucune photo A. Elle se
 //  joue par be-lauf sous JOSAN_BE_PASSWORT_AUSNAHME=1 (voir le geste).
 // ------------------------------------------------------------
@@ -704,7 +704,7 @@ async function fgNachlesen(page) {
 }
 
 // ------------------------------------------------------------
-//  24.09.2026 — S20 PUSH, LE JOUR OU LA CLE EST SERVIE (decision de Wilfrid :
+//  24.09.2026 — S20 PUSH, LE JOUR OU LA CLE EST SERVIE (decision de Proprietaire :
 //  paire VAPID posee par scripts/v10/balayage/push-schluessel-setzen.mjs, cle
 //  PUBLIQUE dans .env, build unique). Trois outils pour la recette, et chacun
 //  mesure un fait que la puce « aktiv » ne dit pas a elle seule.
@@ -1683,7 +1683,7 @@ export const GESTE = {
         //  (lu par `vite --mode staging`, le dev local seul). Et le build est
         //  UNIQUE pour les deux mondes (docs/EIN-BUILD-ZWEI-WELTEN.md) : une
         //  cle posee dans .env part aussi en production au prochain deploiement.
-        //  24.09.2026 (decision de Wilfrid) : la pose a son outil,
+        //  24.09.2026 (decision de Proprietaire) : la pose a son outil,
         //  scripts/v10/balayage/push-schluessel-setzen.mjs ; le motif dit
         //  lequel des deux gestes manque, selon que .env porte deja la cle.
         kein_schluessel: "le build servi par le staging n'embarque AUCUNE clé VITE_VAPID_PUBLIC_KEY (support complet, permission non refusée, service worker enregistré : il ne reste que la clé, lue par push.js dans `import.meta.env`). "
@@ -1697,7 +1697,7 @@ export const GESTE = {
         //  (un `overridePermissions(origine, [...])` refuse tout ce qu il ne
         //  nomme pas) le produit aussi ; mitarbeiter-1 le faisait au Notfall
         //  (S13, joue avant S20) jusqu a ce jour.
-        verweigert: "la permission Notification de ce navigateur est « denied ». Deux causes possibles, que la page ne distingue pas : le profil Chrome du joueur la refuse (paramètres du site du staging › Notifications › Autoriser, geste de Wilfrid, jamais une recette), ou une surcharge du protocole laissée par une recette précédente du même lauf (`overridePermissions` refuse tout ce qu'il ne nomme pas ; mitarbeiter-1 le faisait au Notfall jusqu'au 24.09). Rejouer l'ancre seule dans un Chrome neuf tranche : si le refus survit, il est au profil",
+        verweigert: "la permission Notification de ce navigateur est « denied ». Deux causes possibles, que la page ne distingue pas : le profil Chrome du joueur la refuse (paramètres du site du staging › Notifications › Autoriser, geste de Proprietaire, jamais une recette), ou une surcharge du protocole laissée par une recette précédente du même lauf (`overridePermissions` refuse tout ce qu'il ne nomme pas ; mitarbeiter-1 le faisait au Notfall jusqu'au 24.09). Rejouer l'ancre seule dans un Chrome neuf tranche : si le refus survit, il est au profil",
         unsupported: "ce navigateur n'offre pas serviceWorker / PushManager / Notification",
         illisible: "l'état n'a pas pu être mesuré dans la page",
       };
@@ -1750,7 +1750,7 @@ export const GESTE = {
   //  le mot de passe du compte mNN de la campagne, celui-là même dont les
   //  profils Chrome portent la session.
   //
-  //  L'EXCEPTION DU 24.09.2026 (Wilfrid : « corrige et fait selon ton
+  //  L'EXCEPTION DU 24.09.2026 (Proprietaire : « corrige et fait selon ton
   //  vorschlag », REZEPTE §1.3). Sous JOSAN_BE_PASSWORT_AUSNAHME=1, et la page
   //  sur le staging (garde d'hôte AVANT tout clic), le geste se joue en entier
   //  par `passwortWechselProbe` : nouveau secret écrit au coffre DPAPI puis
@@ -1804,7 +1804,7 @@ export const GESTE = {
       nicht_gespielt: ["la frappe d'un mot de passe", "les deux gardes (6 caractères, saisies identiques)", "supabase.auth.updateUser"],
     };
     return { statut: "BLOCKED", lu,
-      grund: `geste non joué : REZEPTE §1.3 (« aucun mot de passe n'est jamais tapé, lu ni écrit par une recette ») et §4.3 tiennent sans ${AUSNAHME_VAR}=1. L'exception accordée par Wilfrid le 24.09.2026 joue le geste en entier sur le staging et remet l'ancien secret : be-lauf --profil mitarbeiter --anker mitarbeiter-passwort sous ${AUSNAHME_VAR}=1. La section, ses deux champs \`type=password\`, son bouton 👁 (basculé et remis, effet relu) et son bouton « Passwort speichern » sont relevés dans \`lu\`` };
+      grund: `geste non joué : REZEPTE §1.3 (« aucun mot de passe n'est jamais tapé, lu ni écrit par une recette ») et §4.3 tiennent sans ${AUSNAHME_VAR}=1. L'exception accordée par Proprietaire le 24.09.2026 joue le geste en entier sur le staging et remet l'ancien secret : be-lauf --profil mitarbeiter --anker mitarbeiter-passwort sous ${AUSNAHME_VAR}=1. La section, ses deux champs \`type=password\`, son bouton 👁 (basculé et remis, effet relu) et son bouton « Passwort speichern » sont relevés dans \`lu\`` };
   },
 
   // ----------------------------------------------------------

@@ -4,7 +4,7 @@ ETAT : EN ATTENTE — se joue quand les 26 Reviere sont SEC, AVANT le
 reset final. Le Greffier sert ce dossier de lui-même à ce moment-là
 (greffier.mjs, --naechste) ; aucun humain n'a besoin d'y penser.
 
-Ordre de Wilfrid, verbatim (27.08.2026) : « a la fin de la campagne
+Ordre de Proprietaire, verbatim (27.08.2026) : « a la fin de la campagne
 avant le reset final tu dois tester toutes les migrations..si elles
 sont vraiment effectives et bien configurees tester avec l application
 sur le browser..avec les valeurs de la consolescomparer ..bref toutes
@@ -29,7 +29,7 @@ toutes.
      droit NEUF se prouve des deux côtés (Wortlaut 177) exactement
      comme un droit retiré. -->
 
-<!-- 03.09.2026, matin · WILFRID TRANCHE (« toutes les questions ont
+<!-- 03.09.2026, matin · PROPRIETAIRE TRANCHE (« toutes les questions ont
      comme réponse ta recommandation … et tu implémentes tout ») :
      QUATRE migrations de plus, 53 → 57. La 4e du lot (20260903031700,
      posée avant les trois ci-dessous) rend leur rôle serveur à

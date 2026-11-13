@@ -35,7 +35,7 @@ describe("W3c (1) · un montant de paie PAR PERSONNE ne se lit que par Admin, GF
       expect(siehtLohnJePerson(r), String(r)).toBe(false);
   });
   it("Monat & Statistik : « Verdienst € », sa note et les euros par Funktion suivent la liste ; les heures restent", () => {
-    expect(APP).not.toContain("const geld=siehtLohnJePerson(drole);");   // 27.10.2026 (liste des modules n°5, Wilfrid : « pk devrais il recalculer la paie alors que le lohn le fait deja? ») : Monat & Statistik ne porte plus aucun montant
+    expect(APP).not.toContain("const geld=siehtLohnJePerson(drole);");   // 27.10.2026 (liste des modules n°5, Proprietaire : « pk devrais il recalculer la paie alors que le lohn le fait deja? ») : Monat & Statistik ne porte plus aucun montant
     expect(APP).not.toContain('{geld&&<th className="r">{tt("Verdienst €")}</th>}');
     expect(APP).not.toContain('{geld&&<td className="r b">{euro(v.eur)}</td>}');
     expect(APP).toContain("<span className=\"bv\">{fmtH(v.net)}</span></div>))}");
@@ -43,7 +43,7 @@ describe("W3c (1) · un montant de paie PAR PERSONNE ne se lit que par Admin, GF
     expect(APP).toContain('<td className="r pet">{fmtH(v.net)}</td></tr>))}</tbody></table></div>');   // heures par personne : toujours
   });
   it("les coûts AGRÉGÉS par Baustelle sont montrés à tous", () => {
-    expect(APP).toContain("const B=perB[e.baustelle]=perB[e.baustelle]||{count:0,net:0};B.count++;B.net+=e.net;");   // 27.10.2026 (liste des modules n°5, Wilfrid : « pk devrais il recalculer la paie alors que le lohn le fait deja? ») : Monat & Statistik ne porte plus aucun montant : le coût par Baustelle se lit dans la Statistik (Rentabilität je Baustelle, `state:lohnkosten`, l'agrégat sans nom)
+    expect(APP).toContain("const B=perB[e.baustelle]=perB[e.baustelle]||{count:0,net:0};B.count++;B.net+=e.net;");   // 27.10.2026 (liste des modules n°5, Proprietaire : « pk devrais il recalculer la paie alors que le lohn le fait deja? ») : Monat & Statistik ne porte plus aucun montant : le coût par Baustelle se lit dans la Statistik (Rentabilität je Baustelle, `state:lohnkosten`, l'agrégat sans nom)
     expect(APP).not.toContain('data-testid="monat-bst-kosten"');
   });
 });

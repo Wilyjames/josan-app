@@ -6,7 +6,7 @@ ajoutée.
 
 ## 1. Ce qui ne marchait pas
 
-Wilfrid a donné au QM l'accès aux Tankanfragen (§0 bis du 22.10 à 23 h 20), et
+Proprietaire a donné au QM l'accès aux Tankanfragen (§0 bis du 22.10 à 23 h 20), et
 `roles.js` a été fait au train 2 : **la matrice porte bien `"fuel"` pour
 `qm`**. Mais `KraftstoffFuelView` (`App.jsx:15020`) jugeait sur **une liste de
 profils recopiée** — `["master","chefin","kraftstoff"]` — où le QM n'était
