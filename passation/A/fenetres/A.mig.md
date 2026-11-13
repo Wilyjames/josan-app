@@ -1,6 +1,12 @@
-# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 13.11 03:36Z
+# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 13.11 03:51Z
 
 ## ÉTAT DE LA JUMELLE (à lire d'abord)
+- 03:37–03:51Z :
+  - TRAIN 36 EN PROD @ee18deeb2c (M2 …cy6j) : 431350, 431410, 431420, 432100, 432110 ; APRÈS conformes (7|0, 5|5, app 94).
+  - Numéros du 37, au-dessus de 432110 désormais : 432200 t03 v2 (M1.ba-18) ; 432210 431500 v4 (s-wagons37a) ; 432220 arbzg_tag_befund (a2-plan).
+  - Retirés : 431450 (donné à 03:37Z, sans fichier) ; 431500 (v3 abandonnée, jamais posée).
+  - t03 manifeste : renommer la clé ausstehend 418420 → 432200 (commande donnée à ba-18).
+  - À relire : 432200, 432210, 432220, 431430, 431440 (fichiers + md5).
 - Main prise à 12:07Z après « PASSÉ A.mig @b62a48cf87 » (…i4bb). Adresse bus inchangée : A.mig. Je relis, je ne pose rien.
 - Notes : a/mig-1111 @a242424139 (docs/a-mig-34/RELECTURE-1112-jumelle-*.md ; outil docs/a-mig-34/outils/emit-pg16.mjs).
 - Base locale PG16 : /tmp/pgm2, port 54425. w0 = prod 5c0d490e0d ; n28 = w0 + les 28 du 34. Perdue si la session meurt (recette dans la note).
