@@ -498,6 +498,17 @@ const kv = {
     const fehler = zuordnungPeriodeFehler({ mitarbeiterId: alt.mitarbeiterId, von: vonIso, bis: bisIso,
       fahrzeugId: alt.fahrzeugId, id, zuordnungen: S.zuordnungen });
     if (fehler) throw new Error(fehler); if (alt.bis && !bisIso && alt.mitarbeiterId) { const fzR = S.fahrzeuge.find((x) => x.id === alt.fahrzeugId); const tuevR = fzR && fahrzeugNutzungssperre(fzR); if (tuevR) throw new Error(tuevR); }   // MOD-FUHRPARK 2 : rouvrir = remettre quelqu'un au volant — la serrure du TÜV (REP.1) vaut ici aussi
+    // BA-05 / R-02 (M2.audit-flotte) : déplacer ou prolonger une période ne contourne pas le TÜV —
+    // même règle que la création (REP.1, QCM 30.10 : le TÜV vaut sur TOUTE la période, début et fin).
+    // Seul l'ALLONGEMENT est jugé : clore ou raccourcir une période (rendre la voiture) passe toujours ;
+    // la réouverture d'une période close (`bis` retiré) a déjà sa garde, juste au-dessus.
+    const fzB = alt.mitarbeiterId ? S.fahrzeuge.find((x) => x.id === alt.fahrzeugId) : null;
+    if (fzB) {
+      const vonFrueher = vonIso && alt.von && Date.parse(vonIso) < Date.parse(alt.von);
+      const bisSpaeter = bisIso && alt.bis && Date.parse(bisIso) > Date.parse(alt.bis);
+      const tuevB = (vonFrueher && fahrzeugNutzungssperre(fzB, new Date(vonIso))) || (bisSpaeter && fahrzeugNutzungssperre(fzB, new Date(bisIso)));
+      if (tuevB) throw new Error(tuevB);
+    }
     // n°408 : déplacer ou prolonger une période ne contourne pas le permis.
     if (alt.mitarbeiterId) {
       const txt = fuehrerscheinSperrTextFuerZeitraum((await fuehrerscheineLesen(S))[alt.mitarbeiterId], alt.mitarbeiterName, vonIso, bisIso);
@@ -844,6 +855,12 @@ const kv = {
     const S = norm(await sGet(FUHRPARK_KEY, null));
     if (!v.fahrzeugId || !S.fahrzeuge.some((f)=>f.id===v.fahrzeugId)) throw new Error("Fahrzeug wählen");
     if (!clean(v.versicherungsnummer)) throw new Error("Versicherungsnummer ist Pflicht"); if (v.von && v.bis && String(v.bis).slice(0, 10) < String(v.von).slice(0, 10)) throw new Error("Bis muss nach Von liegen");   // P039-2
+    // BA-05 / R-06 (M2.audit-flotte) : la porte juge la prime comme `kfzKostenFehler` juge un Betrag —
+    // vide = 0 (comme avant), illisible ou négative = refus (l'écran la gardait, l'API non).
+    for (const [feld, wort] of [["beitrag", "Beitrag"], ["beitragBisJanuar", "Beitrag bis Januar"]]) {
+      const roh = v[feld];
+      if (roh != null && String(roh).trim() !== "" && !(Number(roh) >= 0)) throw new Error(`${wort} darf nicht negativ oder unlesbar sein`);
+    }
     const felder={fahrzeugId:v.fahrzeugId,kennzeichen:clean(v.kennzeichen)||null,
       versicherungsnummer:clean(v.versicherungsnummer),von:v.von||null,bis:v.bis||null,
       beitrag:Number(v.beitrag)||0,status:clean(v.status)||"aktiv",beitragBisJanuar:Number(v.beitragBisJanuar)||0,
@@ -1546,6 +1563,8 @@ const kv = {
     await monatsWache(alt.datum || alt.ts, "Pannen-Status setzen");
     const status = patch?.panneStatus;
     if (status && !PANNE_STATUS.includes(status)) throw new Error("Unbekannter Status");
+    // BA-05 / R-06 : `panneStatusSetzen({ kosten: -7 })` passait — même règle que l'Ereignis (logic.js:676).
+    if (patch && patch.kosten != null && String(patch.kosten).trim() !== "" && !(+patch.kosten >= 0)) throw new Error("Kosten dürfen nicht negativ sein");
     // AUDIT 06.08 (JOSAN-P1-034) — le garde-fou avait le trou qu'il dit boucher
     // deux lignes plus bas : `+null` et `+""` valent **0**, et `0 >= 0` passe.
     // Effacer le champ « Kosten » après une faute de frappe faisait donc
