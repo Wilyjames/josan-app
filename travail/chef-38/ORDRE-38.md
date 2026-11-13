@@ -98,3 +98,14 @@ puis, dans l'ordre de montage, les listes navigateur de chaque wagon.
   · T02 (ba-13), migration 432330 (numéro donné par M1 ; ORDRE plus haut disait 418480 : à confirmer par la FILE-38 d'A.mig) : +1. Rouge chez rejeu37 (…ulvd), c'est un acte de registre, pas un défaut.
   · A2' 431440 : +1 (trg_97_app_state_datei_waise_demarque). La branche le porte déjà (5246a2ecaa, 94 → 95) : conflit à résoudre au gel dans le même acte.
 - Liste à compléter à chaque wagon à migration.
+
+## Mise à jour 09:35Z (base a/train37 @9a31a62649)
+| n° | lot | tête | merge à blanc | état |
+|---|---|---|---|---|
+| 16 bis | A2-partiels mineures | m2/a2-partiels-mineures-1113 @12a982274a (sur 983d du 37) | conflits : WORTLAUT-ABDECKUNG.md, ANKER-APP-A-POSER.md (générés : régénérer sur la tête du train, mêmes commandes), abschluss/logic.js (aussi a2-durch), lohn/components/LohnBereich.jsx (4e wagon) | RENDU …fjk1 : 0 rouge neuf ; 124 nav en attente (…seig) ; 3 AUS neufs |
+| 24 | s-wagons37b | @ca94bc5303 | propre | RENDU …l934 : node 1945/1945, 0 rouge neuf ; 182 transitifs à nav37 (…18hg) |
+| 27 | verw-c | m2/verw-c-38-1113 @95fff9325c | conflit : material/repository.js | 4 bis en cours, RENDU ≈ 13:00Z |
+| — | A2-droits-03 partie 2 | ? | — | numéro A.mig 432540 (…gm5x), OUI SOUS CONDITION (texte de l'erklaerung à corriger par le porteur) |
+- LohnBereich.jsx : 4 wagons maintenant. Ordre M1 : ba-03 → a2-durch → T32 ; A2-partiels à placer (question à M1). abschluss/logic.js : a2-durch ET A2-partiels.
+- Revert T18 dans s-wagons37b (ca94bc5303) : essai à blanc T18 @cb8000f4a5 puis ca94, et l'ordre inverse : les migrations et scripts/sicherung de T18 RESTENT (2c794a57a5 n'est pas dans le wagon T18). Pas de piège.
+- Fichiers générés à régénérer au gel (outils officiels) : WORTLAUT-ABDECKUNG.md (wortlaut-abdeckung.mjs), ANKER-APP-A-POSER.md (leser-anker-poser.mjs), LIENS-*.json (kette).

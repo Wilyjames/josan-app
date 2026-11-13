@@ -20,6 +20,7 @@ Règle : rien n'est oublié au 38. Une ligne par lot : porteur | tête | état |
 | a2-plan 09 | M2.a2-plan | ? | → 38 | décision propriétaire attendue |
 | a2-plan 14 | M2.a2-plan (non archivée, code la faute 14) | ? | → 38 | décision a2-plan ; FAUTE 09 : question au propriétaire |
 | a2-partiels 06 | M2.a2-partiels | ? | → 38 | casse liens ⑧ ; règle PR-ma-f-06 n°116 |
+| A2-partiels mineures | M2.a2-partiels | @12a982274a | → 38, RENDU …fjk1 reçu | 0 rouge neuf ; 124 nav en attente |
 | a2-durch (13, w65b Gesehen, 14, 20, 35) | M2.a2-durch | min3 @6a976de877 | → 38 | OUI M1 08:21Z au 38 ; AUS ketten.ja_an_ersatz, anforderungen.antwort_vor_ort, ketten.vorbereitet_nicht_laeuft, abschluss.laufender_monat_zu ; 35 : texte + OUI d'épingle anfragen-premium.test.jsx:83 |
 | a2-modules mineures | sans porteur (a2-modules archivée) | @ebd47be25b sur sa branche | → 38 | chef-38 les prend ; RENDU 4 bis 2421, 0 rouge neuf |
 | a2-ma ajout | M1.a2-ma | @11ea25aa2a | → 38 | |
@@ -32,10 +33,10 @@ Règle : rien n'est oublié au 38. Une ligne par lot : porteur | tête | état |
 | T45 e7ad8b75dc | M3.metier37 | e7ad8b75dc (le wagon reste @c87c1ca2e8) | → 38 | NE PAS LIVRER dans le 37 |
 | T50 regex IDIOM.anhaengen | M2.chef-37 | RENDU L5 @ff5ea54c81 | → 38 | 18 portes RÜCKWEG reclassées ; première tâche après le GO du 37 |
 | L07 Josan G3 | M3.josan37 | @d631e38201 (contient L06) | → 38, RENDU …r5nh | 2776 blancs, 0 rouge neuf ; 304 nav en attente |
-| verw-c | s-wagons37b / M3 | ? | → 38 | date à fixer |
+| verw-c | M2.s-wagons37b | @95fff9325c | → 38 | 4 bis en cours, RENDU ≈ 13:00Z |
 | koepfe P2 | — | — | → 38 | jamais accepté (DECISIONS 05:10Z) |
 | smart-ki (s-ki37) | M1.a3-lib (porteur depuis M1 09:06Z) | m2/s-ki37 @3af1091e43 | → 38 | passation s-ki37 ; RENDU 2 ≈ 10:30Z non tenu |
-| s-wagons37b : decor-colonnes, T40 ét.1-2, km-kopfzahl v2 | M2.s-wagons37b | @ca94bc5303 | → 38 | RENDU ≈ 09:40Z |
+| s-wagons37b : decor-colonnes, T40 ét.1-2, km-kopfzahl v2 | M2.s-wagons37b | @ca94bc5303 | → 38, RENDU …l934 reçu | node 0 rouge neuf ; 182 transitifs à nav37 |
 | fileindex Dispo 432350 | M1.ba-24 | m1/ba-24-fileindex-dispo-37-1113 @032f92d0c0 (contient A2' @a83815d7d6) | → 38, RENDU vert (…hu9l, 08:46Z) | 4 bis 4638 md5 73093d81 ; 0 rouge neuf ; nav 71/73 = ee18 sur @016fb38407, repasse demandée (…4csr) ; OUI technique A.mig ; reçu par chef-38 / ba-24 |
 | piste ma-l-04 −2 (KraftstoffEinstieg → geteilt-ma) | M1.ba-24 / s-secu37 | ? | → 38 | pour tenir 140 assets si besoin |
 
