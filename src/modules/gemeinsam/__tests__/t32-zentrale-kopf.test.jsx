@@ -38,4 +38,29 @@ describe("T32 · Zentrale-Kopf", () => {
     expect(kennzahl(4, "offen")).toEqual({ wert: "4", label: "offen" });
     expect(typeof zentraleKopfAn()).toBe("boolean");
   });
+
+  it("④ ZentraleKopf : AUS → rien ; EIN → kopf « Ressort » sans chiffre inventé", async () => {
+    await lade(false);
+    let K = (await import("../ZentraleKopf.jsx")).default;
+    expect(r(h(K, { anker: "fuhrpark-zentrale", titel: "Fuhrpark" }))).toBe("");
+    await lade(true);
+    K = (await import("../ZentraleKopf.jsx")).default;
+    const html = r(h(K, { anker: "fuhrpark-zentrale", titel: "Fuhrpark" }));
+    expect(html).toContain('data-anker="fuhrpark-zentrale.kopf"');
+    expect(html).toContain("Fuhrpark");
+    expect(html).not.toContain("mod-kopf-satz");
+    expect(html).not.toContain("mod-kopf-ring");
+  });
+  it.each([
+    ["../../statistik/components/StatistikBereich.jsx", '<ZentraleKopf anker="controlling-zentrale" titel="Controlling" />'],
+    ["../../fuhrpark/components/FuhrparkBereich.jsx", '<ZentraleKopf anker="fuhrpark-zentrale" titel="Fuhrpark" />'],
+    ["../../verwaltung/components/VerwaltungBereich.jsx", '<ZentraleKopf anker="personal-zentrale" titel="Personal" />'],
+    ["../../lohn/components/LohnBereich.jsx", '<ZentraleKopf anker="lohn-zentrale" titel="Lohn & Gehalt" />'],
+    ["../../dokumentation/components/DokumentationBereich.jsx", '<ZentraleKopf anker="dokumentation-zentrale" titel="Dokumentation" />'],
+  ])("⑤ %s porte le kopf (titre seul : aucun compte déjà affiché à reprendre)", async (f, z) => {
+    const { readFileSync } = await import("node:fs");
+    const src = readFileSync(new URL(f, import.meta.url), "utf8");
+    expect(src.split(z).length - 1).toBe(1);
+    expect(src).toMatch(/import ZentraleKopf from "\.\.\/\.\.\/gemeinsam\/ZentraleKopf\.jsx";/);
+  });
 });

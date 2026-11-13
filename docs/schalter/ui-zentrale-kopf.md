@@ -14,7 +14,16 @@ Projekte, Kraftstoff, Fahrgemeinschaft, Mitteilungen.
 - LN-Zentrale (`src/modules/ln/components/LnZentrale.jsx`) : Kopf « Ressort · Leistungsnachweise »,
   Satz « {angenommen} von {alle ausgegeben} angenommen », Ring « {neu · zu prüfen} zu prüfen ».
   Die Zahlen sind dieselben wie die Kacheln darunter (`lnZentrale(...).zahlen`, ohne Teil-Filter).
-- Die anderen fünf Zentralen : noch nicht (Zahl je Zentrale = fachliche Wahl, Vorschlag an M3).
+- Fuhrpark, Personal (VerwaltungBereich), Lohn & Gehalt, Controlling (Statistik), Dokumentation : Kopf mit
+  Ressort und Titel, OHNE Satz und OHNE Ring. Grund : keine dieser Zentralen zeigt heute schon die Zählung,
+  die der Satz bräuchte ; eine neue Rechnung ist ausgeschlossen (Regel : nur Zahlen, die das Schirm schon zeigt).
+- Komponente : `src/modules/gemeinsam/ZentraleKopf.jsx` (AUS → `null`).
+
+## Wortlaut — VORSCHLAG, vom Inhaber vor dem Einschalten zu bestätigen
+- LN : « X von Y angenommen » · Ring « zu prüfen » (gebaut).
+- Fuhrpark « X von Y Fahrzeuge einsatzbereit », Lohn « X von Y Mitarbeiter freigegeben » (Monat ; nur Anzahlen,
+  NIE ein Betrag), Personal « X von Y Fristen erledigt », Dokumentation « X von Y Dokumente aktuell »,
+  Controlling : Titel allein. Nicht gebaut, solange das Schirm diese Zählung nicht selbst zeigt.
 - Nur Anzeige : keine Daten, kein Recht, keine Lesung, kein Schreiben.
 
 ## Wer gewinnt / verliert was
