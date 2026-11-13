@@ -1,7 +1,7 @@
 // ============================================================
 //  HOTFIX 13.11.2026 · « Quelle fehlt — Dokumente » — CONTRÔLE VISUEL (règle du propriétaire 16:54Z).
 //  Lance rendu.mjs (même dossier) : build de prod local à adresses FACTICES, monde PGlite, la première lecture
-//  de state:dokumente tombe (503). Matrice : Mitarbeiter (Plan) 390 clair + sombre ; Dispo (master) 390 clair.
+//  de la VALEUR de state:dokumente tombe (503) ; chez le MA, la porte des têtes tombe d'abord une fois (repli du catalogue, nav37b d6au). Matrice : Mitarbeiter (Plan) 390 clair + sombre ; Dispo (master) 390 clair.
 //  Jugé : la chute a bien eu lieu ; MA → AUCUNE bande « Quelle fehlt » ni « Eingeschränkte Sicht » ;
 //  Dispo → « Quelle fehlt » avec « Dokumente » (une vraie panne reste dite) ; thème, débordement, 0 sortie.
 //  ROUGE attendu sur 1e9ec7af02 (MA : bande ambre), VERT sur la tête du hotfix. Captures : $BANK_TMP/quelle-dok-bilder.
@@ -35,7 +35,8 @@ for (const [d, dunkel] of MATRIX) {
   describe(`${d} · 390 px · ${dunkel ? "sombre" : "clair"}`, () => {
     it(d === "mitarbeiter" ? "Plan : la lecture de state:dokumente est tombée, et AUCUNE bande n'en parle" : "Dispo : la même chute reste dite « Quelle fehlt — Dokumente »", () => {
       const r = R[`${d}-${dunkel}`];
-      console.log("QUELLE-DOK", d, dunkel ? "dunkel" : "hell", JSON.stringify({ gefallen: r.gefallen, band: r.band, dok: (r.dokAnfragen || []).length, thema: r.thema }));
+      console.log("QUELLE-DOK", d, dunkel ? "dunkel" : "hell", JSON.stringify({ tuerFall: r.tuerFall, gefallen: r.gefallen, band: r.band, dok: (r.dokAnfragen || []).length, thema: r.thema }));
+      if (d === "mitarbeiter") expect(r.tuerFall, "la porte des têtes est tombée une fois (le MA passe au repli)").toHaveLength(1);
       expect(r.fehler, "rendu").toBeUndefined();
       expect(r.wurzel, "écran ouvert").toBe(true);
       expect(r.gefallen.length, "la chute injectée a eu lieu").toBe(1);
