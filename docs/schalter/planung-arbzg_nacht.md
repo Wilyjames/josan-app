@@ -21,4 +21,7 @@ Décision du propriétaire (13.11) : option A, la règle de nuit légale, sous A
   - Demande un jeton App.jsx : l'affichage. App.jsx appelle `arbzgMap(week)` sans l'option et ne connaît pas le motif neuf (l.6303 du 13.11). Le motif n'y apparaît donc pas tant que ce câblage n'est pas fait.
 - Code : `src/lib/arbzg.js`, `src/lib/arbzgSchreiben.js`, `src/modules/assistent/arbzgZelle.js`, `src/lib/planungsAssistent.js`, `src/modules/assistent/vorwarnen.js`.
 - Banc : `src/__tests__/audit-a2-plan-1113/arbzg-nacht.rouge.test.js`.
+- LIMITES CONNUES (remarques de M2.s-lib37, 13.11), à lire avant tout allumage :
+  - ① La porte d'écriture ne refuse jamais la nuit. Elle ne reçoit aucune période passée (`bis`, historique). La moyenne n'est donc jamais mesurable à la porte. Le constat sort « nicht bewertet » : un avertissement, pas un refus.
+  - ② Le serveur ne connaît pas la règle de nuit. La porte du serveur (migration A2) ne juge que le plafond et le repos. Une écriture qui passe à côté de l'app n'est pas jugée sur la nuit.
 - Allumage : staging, puis sonde, puis prod. Retour : `value - 'planung:arbzg_nacht'`.
