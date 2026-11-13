@@ -1039,6 +1039,17 @@
     "20261113432290": [
       "funktion:smart_relais_meine_profile()",
       "koerper:smart_relais_meine_profile()"
+    ],
+    "20261113432270": [
+      "funktion:app_state_nk_zweite_meldung()",
+      "funktion:nk_titel_norm(p text)",
+      "funktion:nk_zweite_meldung_an()",
+      "koerper:app_state_ma_kvd_nk_sicht(p_wert jsonb, p_id text, p_name text)",
+      "koerper:app_state_nk_zweite_meldung()",
+      "koerper:nk_titel_norm(p text)",
+      "koerper:nk_zweite_meldung_an()",
+      "trigger:app_state.trg_14_nk_zweite_meldung",
+      "trigger:dokumente_wache_probe.probe_trg_14_nk_zweite_meldung"
     ]
   },
   "jamais": {
