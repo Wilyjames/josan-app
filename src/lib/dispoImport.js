@@ -1229,8 +1229,8 @@ function inhaltsZeile(ws, b, r, d, cur, zellen, gemein, karte) {
     // (l'aperçu le marque « Doppelt ») ne s'écrit pas une seconde fois. La
     // cellule reste notée, pour que l'aperçu la montre.
     const nom = (clean(werte[5]) || clean(werte[4])).toLowerCase();
-    const schonDa = nom && cur.pers.some((p) => [p.perDay[d].gemeldet, p.perDay[d].abgerechnet]
-      .some((v) => clean(v).toLowerCase() === nom));
+    const schonDa = nom && cur.pers.some((p) => { const x = (p.perDay || [])[d] || {};
+      return [x.gemeldet, x.abgerechnet].some((v) => clean(v).toLowerCase() === nom); });
     const zeile = schonDa ? { perDay: Array.from({ length: 7 }, () => ({})) } : personalZeile(cur, d);
     for (const [feld, o] of [["gemeldet", 4], ["abgerechnet", 5]]) {
       if (verbraucht[o] || !clean(werte[o])) continue;
@@ -1810,13 +1810,16 @@ function blockFusionieren(ziel, quelle) {
       if (i >= 0) { haus.splice(i, 1); continue; }                                                // ①
       rest.push({ p, x });
     }
-    for (const { p, x } of rest) {
+    for (const { x } of rest) {
       const fk = fnSchluessel(x.funktion);
-      const i = haus.findIndex((y) => fnSchluessel(y.funktion) === fk);
+      // ② ne vaut que pour une fonction NOMMÉE : une personne sans fonction
+      // n'est pas absorbée par n'importe quelle place sans fonction (relecture s-lib37 ①).
+      const i = fk ? haus.findIndex((y) => fnSchluessel(y.funktion) === fk) : -1;
       if (i >= 0) { haus.splice(i, 1); continue; }                                                // ②
       let zeile = (ziel.pers || []).find((q) => leer(q.perDay && q.perDay[d]));                   // ③
       if (!zeile) {
-        zeile = { ...kopie(p), perDay: Array.from({ length: 7 }, () => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) };
+        // Une ligne n'a que `perDay` (unpackWeek) : on ne copie que la forme (relecture s-lib37 ③).
+        zeile = { perDay: Array.from({ length: 7 }, () => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) };
         ziel.pers.push(zeile);
       }
       zeile.perDay[d] = kopie(x);

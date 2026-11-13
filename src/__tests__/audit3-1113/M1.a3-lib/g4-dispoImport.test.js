@@ -14,7 +14,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { dispoLesen, dispoZusammenfuehren } from "../../../lib/dispoImport.js";
-import { packWeek, unpackWeek, weekEinsaetze } from "../../../lib/woche.js";
+import { emptyBlock, packWeek, unpackWeek, weekEinsaetze } from "../../../lib/woche.js";
 
 function zelle(col, r) { let s = "", n = col; while (n > 0) { const x = (n - 1) % 26; s = String.fromCharCode(65 + x) + s; n = Math.floor((n - 1) / 26); } return s + r; }
 const BLATT = "21.09.26-27.09.26";
@@ -90,5 +90,16 @@ describe("g4 · dispoImport — un réimport ne double personne", () => {
     expect(r.statistik.duplikate).toBeGreaterThan(0);          // l'aperçu le dit
     const nach = schreiben(null, r.wochen[0].week);
     expect(wieOft(nach, "Alfa Testkraft", 0)).toBe(1);
+  });
+  it("⑤ (relecture s-lib37 ①) une personne importée SANS fonction n'est pas absorbée par une place sans fonction de la maison", () => {
+    const woche = (name) => {
+      const b = emptyBlock();
+      for (let d = 0; d < 7; d++) b.titles[d] = "Baustelle Nord";
+      b.pers = [{ perDay: Array.from({ length: 7 }, (_, d) => ({ funktion: "", gemeldet: d === 0 ? name : "", abgerechnet: "", auto: "" })) }];
+      return { tag: "21.09-27.09.26", monday: new Date("2026-09-21T00:00:00.000Z").toISOString(), blocks: [b] };
+    };
+    const nach = dispoZusammenfuehren(woche("Alfa Testkraft"), woche("Beta Testkraft"));
+    expect(wieOft(nach, "Alfa Testkraft", 0)).toBe(1);
+    expect(wieOft(nach, "Beta Testkraft", 0), "Beta entre").toBe(1);
   });
 });
