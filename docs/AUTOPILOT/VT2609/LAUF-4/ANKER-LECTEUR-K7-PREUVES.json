@@ -1,11 +1,11 @@
 {
- "erzeugtAm": "2026-11-13T10:28:07.063Z",
+ "erzeugtAm": "2026-11-13T10:38:07.721Z",
  "lots": [
   "woche3",
   "stoerung"
  ],
  "gesten": 7938,
- "releve": 4605,
+ "releve": 4606,
  "noms": 6,
  "citations": 17,
  "dossier": [
@@ -1984,7 +1984,6 @@
       "src/modules/smart/components/DossierListe.jsx",
       "src/modules/gemeinsam/ZentraleBand.jsx",
       "src/hooks/MinutenTakt.js",
-      "src/modules/assistent/components/JosanVorwarnung.jsx",
       "src/modules/smart/components/BilanzWoche.jsx",
       "src/modules/cockpitMetier/CockpitMetier.jsx",
       "src/modules/audit/components/QmUebersicht.jsx",
@@ -4016,12 +4015,6 @@
       "lage.bilanz-tor@src/legacy/App.jsx:5688",
       "lage.cockpit-metier.aufgaben@src/modules/cockpitMetier/CockpitMetier.jsx:43",
       "lage.cockpit-metier@src/modules/cockpitMetier/CockpitMetier.jsx:27",
-      "lage.josan-vorwarnung.gruppe@src/modules/assistent/components/JosanVorwarnung.jsx:52",
-      "lage.josan-vorwarnung.mehr@src/modules/assistent/components/JosanVorwarnung.jsx:59",
-      "lage.josan-vorwarnung.oeffnen@src/modules/assistent/components/JosanVorwarnung.jsx:67",
-      "lage.josan-vorwarnung.satz@src/modules/assistent/components/JosanVorwarnung.jsx:25",
-      "lage.josan-vorwarnung.zahl@src/modules/assistent/components/JosanVorwarnung.jsx:47",
-      "lage.josan-vorwarnung@src/modules/assistent/components/JosanVorwarnung.jsx:45",
       "lage.tor@src/legacy/App.jsx:5683",
       "lm-volet-zeit@src/legacy/App.jsx:16678",
       "ln-ar-andere-wochen@src/modules/ln/components/LnManagementView.jsx:1208",

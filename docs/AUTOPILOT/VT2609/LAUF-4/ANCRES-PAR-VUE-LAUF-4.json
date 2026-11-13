@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-13T10:28:02.325Z",
+ "erzeugtAm": "2026-11-13T10:38:02.644Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3939,
+  "ancresDansLeCode": 3940,
   "vues": 77,
   "ancresIntrouvables": 217,
   "avecCandidate": 48,
@@ -24148,27 +24148,27 @@
    {
     "anker": "lage.abend",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 313
+    "zeile": 315
    },
    {
     "anker": "lage.abend.satz",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 317
+    "zeile": 319
    },
    {
     "anker": "lage.auftraege",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 526
+    "zeile": 550
    },
    {
     "anker": "lage.beruf",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 528
+    "zeile": 552
    },
    {
     "anker": "lage.bilanz",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 524
+    "zeile": 548
    },
    {
     "anker": "lage.bilanz-tor",
@@ -24208,17 +24208,17 @@
    {
     "anker": "lage.dimensionen",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 517
+    "zeile": 541
    },
    {
     "anker": "lage.dossiers",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 499
+    "zeile": 523
    },
    {
     "anker": "lage.dossiers.oeffnen",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 504
+    "zeile": 528
    },
    {
     "anker": "lage.fristkette",
@@ -24296,6 +24296,11 @@
     "zeile": 309
    },
    {
+    "anker": "lage.heute-zuerst.warnung",
+    "datei": "src/modules/smart/components/Lage.jsx",
+    "zeile": 343
+   },
+   {
     "anker": "lage.heute-zuerst.zeile",
     "datei": "src/modules/smart/components/Lage.jsx",
     "zeile": 308
@@ -24303,47 +24308,22 @@
    {
     "anker": "lage.horizont",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 480
+    "zeile": 504
    },
    {
     "anker": "lage.horizont.leer",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 493
+    "zeile": 517
    },
    {
     "anker": "lage.horizonte",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 475
-   },
-   {
-    "anker": "lage.josan-vorwarnung",
-    "datei": "src/modules/assistent/components/JosanVorwarnung.jsx",
-    "zeile": 45
-   },
-   {
-    "anker": "lage.josan-vorwarnung.gruppe",
-    "datei": "src/modules/assistent/components/JosanVorwarnung.jsx",
-    "zeile": 52
-   },
-   {
-    "anker": "lage.josan-vorwarnung.mehr",
-    "datei": "src/modules/assistent/components/JosanVorwarnung.jsx",
-    "zeile": 59
+    "zeile": 499
    },
    {
     "anker": "lage.josan-vorwarnung.oeffnen",
     "datei": "src/modules/assistent/components/JosanVorwarnung.jsx",
-    "zeile": 67
-   },
-   {
-    "anker": "lage.josan-vorwarnung.satz",
-    "datei": "src/modules/assistent/components/JosanVorwarnung.jsx",
-    "zeile": 25
-   },
-   {
-    "anker": "lage.josan-vorwarnung.zahl",
-    "datei": "src/modules/assistent/components/JosanVorwarnung.jsx",
-    "zeile": 47
+    "zeile": 98
    },
    {
     "anker": "lage.ketten",
@@ -24398,17 +24378,17 @@
    {
     "anker": "lage.kompass",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 453
+    "zeile": 477
    },
    {
     "anker": "lage.kopf",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 378
+    "zeile": 402
    },
    {
     "anker": "lage.nicht-gelesen",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 411
+    "zeile": 435
    },
    {
     "anker": "lage.radar",
@@ -24478,7 +24458,7 @@
    {
     "anker": "lage.schirm",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 377
+    "zeile": 401
    },
    {
     "anker": "lage.tor",
@@ -24503,37 +24483,37 @@
    {
     "anker": "start.alle",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 447
+    "zeile": 471
    },
    {
     "anker": "start.alle.oeffnen",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 449
+    "zeile": 473
    },
    {
     "anker": "start.aufgaben",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 406
+    "zeile": 430
    },
    {
     "anker": "start.aufgaben.stumm",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 441
+    "zeile": 465
    },
    {
     "anker": "start.aufgaben.zahl",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 409
+    "zeile": 433
    },
    {
     "anker": "start.datum",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 380
+    "zeile": 404
    },
    {
     "anker": "start.dringend.oeffnen",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 430
+    "zeile": 454
    },
    {
     "anker": "start.entwuerfe",
@@ -24568,7 +24548,7 @@
    {
     "anker": "start.gruss",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 385
+    "zeile": 409
    },
    {
     "anker": "start.heute",
@@ -24633,32 +24613,32 @@
    {
     "anker": "start.kachel",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 429
+    "zeile": 453
    },
    {
     "anker": "start.kacheln",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 413
+    "zeile": 437
    },
    {
     "anker": "start.kw",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 383
+    "zeile": 407
    },
    {
     "anker": "start.mehr",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 472
+    "zeile": 496
    },
    {
     "anker": "start.satz",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 387
+    "zeile": 411
    },
    {
     "anker": "start.stand",
     "datei": "src/modules/smart/components/Lage.jsx",
-    "zeile": 393
+    "zeile": 417
    }
   ],
   "ln": [
