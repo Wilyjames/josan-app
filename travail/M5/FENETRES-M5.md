@@ -6,7 +6,7 @@ Ordre : M4 …knqu (transfert, vague 1) ; règle …j60a : le clone attend le PA
 |---|---|---|---|---|---|---|---|
 | 0 | M5 (adjoint de M4) | session_013TyqLE8yzRgZZfAcvzredu | coord/bus-1111 | 20:17Z | — | — | actif, battement 12 min |
 | 1 | M2.chef-37 | session_013TyqLGXyuJMt9LhXWEYDQ2 | m2/d11-39-1113 | 20:18Z | 20:27Z @95dd62a6b1 | | attend le PASSÉ |
-| 2 | M1.liaison-m3 | session_013TyqLHYpXtFa6ujNYn5CLC | coord/bus-1111 | 20:19Z | 20:22Z @f52a8f4a7b | | attend le PASSÉ |
+| 2 | M1.liaison-m3 | session_013TyqLHYpXtFa6ujNYn5CLC | coord/bus-1111 | 20:19Z | 20:22Z @f52a8f4a7b | 20:29Z @7597e16882 | ACTIF (a repris) ; origine À ARCHIVER (dit à M4 20:33Z) |
 | 3 | M2.a2-durch | session_013TyqLF2gVyK2FXR5T5ThGm | m2/a2-durch-ki-1113 | 20:19Z | 20:28Z @2cbfd289d0 | | attend le PASSÉ |
 | 4 | M2.chef-serveur-2 | session_013TyqLGgdoXnULGyYGNtDv9 | m4/hotfix-perf-index-1113 | 20:19Z | 20:30Z @af47370afa | | attend le PASSÉ |
 | 5 | M1.a2-ma | session_013TyqLE5XdJocH4h32qgttN | m1/a2-ma-fix-1113 | 20:19Z | 20:30Z @83b62c0d26 | | attend le PASSÉ |
@@ -23,7 +23,8 @@ Ordre : M4 …knqu (transfert, vague 1) ; règle …j60a : le clone attend le PA
 
 ## PLAFOND ATTEINT (20:31Z) : 14 clones + M5 = 15 sessions
 - M2.a2-droits : pas de place (décision M4 n°6 : allumage et r-paie-39 d'abord). Reste active sur le compte M4. Entre à la première place libre.
-- M1.a3-lib : LIBRE, pas clonée (reprise par M1.a3-sql).
+- M1.a3-lib : FICHE PRÊTE @f28aa348b9 (m1/a3-lib-38-1113), bancs arrêtés, tient les jetons baustellenArchiv.js et akte.js. Pas de place : proposition à M4 (décision n°11) : pas de clone, PASSÉ direct à M1.a3-sql qui reprend le lot.
 - Première place à libérer : M2.s-maplan37 (attend seulement la nav de torWache) ou M2.s-wagons37b (après le 4 bis verw-c).
 ## À ARCHIVER (origine, compte M4) : seulement après CLONE PRÊT + PASSÉ
-(aucune pour l'instant : 6 CLONE PRÊT reçus, 0 PASSÉ)
+- M1.liaison-m3 : CLONE PRÊT 20:22Z + PASSÉ 20:29Z → « À ARCHIVER » écrit à M4 à 20:33Z.
+(6 CLONE PRÊT reçus, 1 PASSÉ)

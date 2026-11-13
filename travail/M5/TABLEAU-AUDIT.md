@@ -1,5 +1,5 @@
 # TABLEAU DE L'AUDIT — trains 1 à 37 → prod (tenu par M5, adjoint de M4)
-Mise à jour : 13.11 20:30Z (v3). Prochaine : à chaque battement (12 min).
+Mise à jour : 13.11 20:33Z (v4). Prochaine : à chaque battement (12 min).
 Sources : travail/M4/AUDIT-TRAIN1-37.md, travail/chef-38/REPARTITION-AUDIT-38-39.md (verdict M4 …j6hw), travail/chef-39/PLAN-39.md (verdicts M4 …yoda, …h0qw), travail/M1.allumage/PROGRAMME-COMPLET.md, registre/jetons.md.
 Repères : prod = coord/train-ecrans-5 @4c2d28014c (20:08Z). Train 38 = a/train38-1113, gel 21:30Z (chef M1.ba-24). Train 39 = a/train39-1113, créée au gel du 38 (chef M2.chef-37).
 Les têtes de cette v1 viennent des documents ; M5 les confirme par ls-remote à chaque RENDU (colonne « état » : « tête vue » quand c'est fait).
@@ -16,7 +16,7 @@ Lecture des colonnes : décision = pris / laissé / clos (M4) · manque : rep = 
 ## D — oubliés
 | # | item | décision M4 | train | porteur | tête | manque | état |
 |---|---|---|---|---|---|---|---|
-| D1 | lohn-mineurs (paie, accepté le 07.11) | pris, ÉTEINT (clé lohn:mineurs_0711) | 39 (V2) | M3.paieA39 ; L-D7 v2 (433000) : M4.r-paie-39 | origin/coord/lohn-mineurs (15 commits) | jetons src/lib reçus (fichier neuf lohnMineurs.js) ; mig L-D7 v2 ; 4b, nav. La règle « Urlaub au prorata » SORT du 39 (refus du propriétaire du 11.11, M4 20:24Z) : raison écrite | en cours, pas rendu |
+| D1 | lohn-mineurs (paie, accepté le 07.11) | pris, ÉTEINT (clé lohn:mineurs_0711) | 39 (V2) | M3.paieA39 ; L-D7 v2 (433000) : M4.r-paie-39 | origin/coord/lohn-mineurs (15 commits) | jetons src/lib reçus (fichier neuf lohnMineurs.js) ; mig L-D7 v2 ; 4b, nav. « Urlaub au prorata » : ENLEVÉ, définitif (propriétaire 20:31Z : « Non, c'est à enlever ») ; contrôle prod + 38 demandé à M3.paiea39 et M3.lnp3 avant 21:10Z (retrait par hotfix s'il en existe un) | en cours, pas rendu |
 | D2 | restes audit paie (L-M17, L-M7/M12, L-B2) | clos : déjà en prod (trains 24/25) ; on monte le banc témoin | 39 (V1) | M3.paieB39 | m3/d2-temoin-39-1113 @f9f40c20b9 | montage du banc ; E6 reste ouvert | banc 7/7 |
 | D3 | R3 koord / T1 (droit majeur) | pris, sous AUS koordination:aufgaben_garde | 39 (V3) | M2.s-droits37 (clone M5 lancé 20:20Z) | m2/s-koord-d3-39-1113 @5b5c6d0fff | 4b en cours (k00 fait), 271 nav chez nav37b ; 432920 : OUI A.mig (tnt3) | 22/22 ciblés |
 | D4 | rueckzahlung-garde | pris, sous AUS | 39 (V3) | M2.a2-droits | @d914a88907 (432930) | 4b, mig, nav | en cours |
@@ -51,7 +51,7 @@ Lecture des colonnes : décision = pris / laissé / clos (M4) · manque : rep = 
 | E3 | staging : août 2026 fermé, miroir Stammdaten | pris, hors train | staging seul (V5) | M4 | geste staging | pas commencé |
 | E4 | paie : tableau prod vs Lohnnachweise, réalignement par l'app | pris, hors train | hors train (V5) | M4 + renfort paie | par l'app seulement, jamais SQL ; accord | pas commencé |
 | E5 | patchs ag-E3, 98 ancres, h2-ca85 | à classer (reprendre ou dépassé) | 39 (V4) | renfort G (M2.s-noms37) | tri ligne par ligne | pas commencé |
-| E6 | Wortlaut L-M5 (ÜZ 25 % > 8 h/jour) | à acter par le propriétaire, via M4 | préalable de D2 | M4 | accord (phrase du propriétaire) | ouvert |
+| E6 | Wortlaut L-M5 (ÜZ 25 % > 8 h/jour) | CLOS par M4 (20:30Z) : le Wortlaut n°560 du 07.11 vaut acte | 39 | M3.paieA39 (le pose dans la base du Wortlaut) | écriture du n°560 | à poser |
 | E7 | 31/32 migrations d'avant le train 1 | tri fait : 5 couvertes, 1 en partie, 10 remplacées, 14 à reprendre, 2 incertaines | 39 (V3) | M1.a3-sql + A.mig | verdicts ligne par ligne, numéros neufs ; QCM sous AUS ; D12 backfill : décision écrite | attend A.mig |
 | E8 | en vol le 13.11 | 432540 : monté au 38 ; 439999 torWache : 38 (432530) ; a2m : DOUBLON (432800–830 au 38) ; 432620 / gf38 : 38 si jeton, sinon 39 ; 432670 Tank : hotfix ce soir si nav verte, sinon 39 | 38 / hotfix / 39 | gf38 ; M4.hotfix-tank ; s-maplan37 | Tank : nav (1 rouge neuf be-semoire à classer) | en cours |
 
@@ -65,7 +65,7 @@ Lecture des colonnes : décision = pris / laissé / clos (M4) · manque : rep = 
 | L5 | lohn:abrechnung_nur_lohn, buero:alter_monat_sperre, lohn:bestaetigt_ein_richter, lohn:feiertag_stundengenau, lohn:minijob_baustelle_mindest, lohn:urlaub_ohne_vertrag_unbezahlt | paie | ÉTEINT jusqu'à preuve | preuve de paie par personne (AUS contre EIN), phrase d'accord, une clé à la fois | pas commencé |
 | HORS | planung:arbzg_streng, josan.arbzg_tor, josan.vorwarnen ; smart.kein_modell ; smart.auftragsbuch_server | — | LAISSÉS éteints : décision du propriétaire (ArbZG coupé le 13.11 ; kein_modell par QCM ; auftragsbuch interdit au registre) | réallumage ArbZG : seulement sur OK du propriétaire | raison écrite |
 | après le 38 | 23 clés de fiche sans code en prod (22 au 38, 1 ni prod ni 38 : bestaetigung.homonyme_getrennt → 39) | — | allumables après la prod du 38 | une ligne chacune au programme du 38 | attend le 38 |
-| à trancher | 3 clés de ba-05-material (429310/410/420) et geld_sicht.material (s-flotte) | droits/argent | reste l'allumage (M4) | fiche, comptage, accord | à inscrire au programme |
+| L4 (ajout 20:30Z) | 3 clés de ba-05-material (429310/410/420) et geld_sicht.material (s-flotte) | droits/argent | pris : entrent en L4 (M4 20:30Z) | fiche, comptage, banc AUS/EIN | à inscrire par M1.allumage |
 
 ## G — abandonnés / remplacés
 | item | décision M4 | train | porteur | manque / raison |
@@ -76,7 +76,7 @@ Lecture des colonnes : décision = pris / laissé / clos (M4) · manque : rep = 
 | design-stamm5-refus | PRIS | 39 (V4) | M3.css37b | jeton App.jsx (rang 6), contrôle visuel |
 | mod-tutorial | PRIS comme base du tutoriel 13 chapitres | 39 (V4) | M3.tuto37 | jeton src/lib/tutorial, 12 chapitres à corriger avant |
 | zero-g38 PDF (429880), 431360, 20261108990000 | PRIS seulement si l'apport manque en prod, sinon doublon prouvé | 39 (V3) | M1.a3-sql + A.mig | preuve d'apport |
-| AD-4 prorata | LAISSÉ : refus écrit du propriétaire (11.11) | — | M3.lnp3 (contrôle « rien ne proratise ») | preuve |
+| AD-4 prorata et lohn:urlaub_anteilig | LAISSÉS, définitif : refus du propriétaire (11.11, redit 20:31Z « à enlever ») | — | M3.lnp3 (contrôle « rien ne proratise ») | preuve |
 | la vidéo | LAISSÉE, définitif (propriétaire 19:58Z) | — | — | — |
 | R1 unterkunft, kvs:lohnsaetze, Q1/Q4 | LAISSÉS : décisions du propriétaire déjà exécutées | — | — | — |
 | 030100 | LAISSÉ : reste hors prod (règle permanente) | — | — | — |
@@ -87,6 +87,5 @@ Lecture des colonnes : décision = pris / laissé / clos (M4) · manque : rep = 
 Voir travail/M5/DECISIONS-POUR-M4.md (liste vivante, relue par M4 à chaque battement).
 
 ## Phrases d'accord à préparer (pour M4)
-- E6 : « Les heures au-delà de 8 h par jour sont-elles majorées de 25 % (audit L-M5), ou garde-t-on la règle n°154 du Wortlaut ? »
 - kvs:dokumente : « Les documents se lisent par les tables (plus rapide, même écran) : oui ? »
 - L4 et L5 : une phrase par clé, écrite quand le comptage (droits) ou la preuve par personne (paie) existe.
