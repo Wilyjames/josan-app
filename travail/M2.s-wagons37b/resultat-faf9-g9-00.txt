@@ -1,0 +1,5 @@
+tentatives sortantes : 0
+fichiers 1321 tests ok 3830 ko 3 fichiers rouges 3
+ROUGE src/__tests__/design.klassen-existieren.test.js :: chaque classe écrite en clair existe dans la feuille de style aucun écran n'utilise une classe qui n'a jamais été définie
+ROUGE src/__tests__/lauf4/kontrollen.test.js :: LAUF 4 · les essais du Gate Sweep (Wortlaut 541) ② bis · ce que le générateur n'a pas pu engendrer est nommé, et la liste ne grandit pas
+ROUGE src/__tests__/lauf4/sceaux-morts-aucun-de-plus.test.js :: LAUF 4 · les sceaux dont le geste est mort ② AUCUN SCEAU MORT DE PLUS que les vingt-et-un connus
