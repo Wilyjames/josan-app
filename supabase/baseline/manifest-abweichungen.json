@@ -868,6 +868,14 @@
     ],
     "20261113432460": [
       "koerper:uk_fristen_glocken(p_heute date)"
+    ],
+    "20261113432470": [
+      "koerper:reprise_durchfuehrung_aus_kv()",
+      "koerper:reprise_lohn_buero_aus_kv(p_prefix text)",
+      "koerper:reprise_material_aus_kv()",
+      "koerper:uebernahme_antraege()",
+      "koerper:uebernahme_plan_woche(p_tag text)",
+      "koerper:uebernahme_verwaltung()"
     ]
   },
   "jamais": {
