@@ -1,7 +1,7 @@
 # Runbook · Schalter `ma:arbeitsunfall` (T01 · Arbeitsunfall melden + Verbandbuch, 12.11.2026)
 
 Client: `src/modules/arbeitsunfall/logic.js` (`ARBEITSUNFALL_SCHALTER`, gelesen über `data/backendFlag.js#schalterAn`).
-Server: Migration `20261112418460_t01_arbeitsunfall_verbandbuch.sql` (Funktion `public.arbeitsunfall_an()`, von allen vier RPC geprüft).
+Server: Migration `20261113432240_t01_arbeitsunfall_verbandbuch.sql` (Funktion `public.arbeitsunfall_an()`, von allen vier RPC geprüft).
 Bänke: `src/modules/arbeitsunfall/__tests__/t01-arbeitsunfall-client.test.jsx` (Client AUS/EIN), `src/modules/arbeitsunfall/__tests__/t01-arbeitsunfall-pglite.test.js` (Server AUS/EIN, Rechte).
 
 **Gelesener Wert:** genau `read_from["ma:arbeitsunfall"] = "an"`. Jeder andere Wert und kein Eintrag = AUS.
@@ -15,7 +15,7 @@ Bänke: `src/modules/arbeitsunfall/__tests__/t01-arbeitsunfall-client.test.jsx` 
   - Andere Profile bekommen 42501, ohne medizinische Daten.
 - Wird später wieder AUS geschaltet: alles verschwindet aus der Oberfläche, die gespeicherten Zeilen bleiben unberührt (kein DELETE, `archiviert_am`).
 
-Voraussetzung: die Migration 20261112418460 ist gelegt (Staging vor Prod, nach dem OUI von A.mig). Ohne Migration bleibt EIN wirkungslos: die RPC fehlen, und der Client zeigt den Fehler an.
+Voraussetzung: die Migration 20261113432240 ist gelegt (Staging vor Prod, nach dem OUI von A.mig). Ohne Migration bleibt EIN wirkungslos: die RPC fehlen, und der Client zeigt den Fehler an.
 
 ```sql
 -- EIN (Geste von A, erst Staging, dann Prod)

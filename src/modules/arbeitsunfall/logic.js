@@ -1,6 +1,6 @@
 // ============================================================
 //  T01 · ARBEITSUNFALL MELDEN + VERBANDBUCH (12.11.2026, M1.ba-04, file commune URGENT).
-//  Pur : aucune I/O. Le serveur (20261112418460) rejuge tout ; ces règles ne servent
+//  Pur : aucune I/O. Le serveur (20261113432240) rejuge tout ; ces règles ne servent
 //  qu'à dire le refus À CÔTÉ du champ, avant l'envoi, avec les mêmes mots.
 //
 //  ART. 9 DSGVO — CE QUI SORT DU REGISTRE. Le Verbandbuch (Hergang, Körperteil,

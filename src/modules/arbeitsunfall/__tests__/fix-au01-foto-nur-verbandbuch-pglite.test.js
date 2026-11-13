@@ -23,7 +23,7 @@ const leser = async (key) => {
 
 beforeAll(async () => {
   db = await basisAufbauen({});
-  // basisAufbauen remet role_permissions aux droits de prod d'avant t01 : on y ajoute le semis de 418460 ② (inchangé)
+  // basisAufbauen remet role_permissions aux droits de prod d'avant t01 : on y ajoute le semis de 432240 ② (inchangé)
   await q(`insert into public.role_permissions (rolle, permission) values ('administrator','lesen.verbandbuch'), ('geschaeftsfuehrung','lesen.verbandbuch'),
            ('verwaltung','lesen.verbandbuch'), ('lohn','lesen.verbandbuch') on conflict do nothing`);
   // le geste de t01 : le MA dépose la photo (saveFile) puis déclare (la ligne porte foto_datei)

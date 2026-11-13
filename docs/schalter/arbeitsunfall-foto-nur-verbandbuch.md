@@ -1,6 +1,6 @@
 # Runbook · Schalter `arbeitsunfall:foto_nur_verbandbuch` (FAUTE-ARBEITSUNFALL-01, 12.11.2026)
 
-Server: Migration `20261112418640_fix_arbeitsunfall_01_foto_nur_verbandbuch.sql`.
+Server: Migration `20261113432250_fix_arbeitsunfall_01_foto_nur_verbandbuch.sql`.
 - Funktion `public.arbeitsunfall_foto_urteil(text)`.
 - Eine Zeile wird in `public.app_state_datei_gesundheit(text)` gepfropft.
 Bank: `src/modules/arbeitsunfall/__tests__/fix-au01-foto-nur-verbandbuch-pglite.test.js` (AUS-Zeuge, EIN, anderer Dateischlüssel unverändert).
@@ -18,7 +18,7 @@ Roter Ursprungsbank: Zweig `m1/audit-ba04-1112`, `src/__tests__/audit-ba04-1112/
 - Danach fehlt noch der Eintrag in `state:fileindex` (src/lib, A.chef-lib): die ID « unfall-… » bleibt für alle Dispo sichtbar, der Inhalt nicht mehr.
 
 ```sql
--- EIN (Geste von A, erst Staging, dann Prod; nach dem OUI von A.mig und dem Legen von 418640)
+-- EIN (Geste von A, erst Staging, dann Prod; nach dem OUI von A.mig und dem Legen von 432250)
 update public.app_config set value = value || '{"arbeitsunfall:foto_nur_verbandbuch": "an"}'::jsonb where key = 'read_from';
 -- AUS (Rückweg)
 update public.app_config set value = value - 'arbeitsunfall:foto_nur_verbandbuch' where key = 'read_from';

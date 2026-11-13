@@ -1,5 +1,5 @@
 // ============================================================
-//  T01 · ARBEITSUNFALL MELDEN + VERBANDBUCH — le serveur (20261112418460) sous un vrai Postgres (PGlite,
+//  T01 · ARBEITSUNFALL MELDEN + VERBANDBUCH — le serveur (20261113432240) sous un vrai Postgres (PGlite,
 //  TOUTES les migrations). Rouge sans la migration (aucune porte), vert avec.
 //   ① AUS (sans le schalter) : toute porte refuse, rien n'est écrit
 //   ② déclaration complète enregistrée, sous l'id de fiche de l'appelant (jamais un autre)
@@ -14,7 +14,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, als, KONTEN, code } from "../../../__tests__/team-t2k/_welt.js";
 import { migrationsListe, spielen } from "../../../__tests__/bugs947/l15/_pglite-dekor.js";
 
-const MIG = "20261112418460_t01_arbeitsunfall_verbandbuch.sql";
+const MIG = "20261113432240_t01_arbeitsunfall_verbandbuch.sql";
 let db, rechteVorher;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
 const schalter = (an) => q(`insert into public.app_config (key, value) values ('read_from', $1::jsonb)
