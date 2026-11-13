@@ -13,7 +13,7 @@
 //  l'état frais, et une Krankmeldung déjà posée sur ce jour (ouverte ou
 //  accordée) ne se double pas.
 // ============================================================
-import { clean } from "../../lib/format.js"; import { berlinDatum } from "../../lib/dates.js";
+import { clean } from "../../lib/format.js"; import { berlinDatum } from "../../lib/dates.js"; import { logEreignis } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { abwesenheitTor } from "./repository.js";
 
@@ -44,4 +44,18 @@ export async function krankAusDurchfuehrung({ name, maId = null, tag, akteur = n
         : "Bitte die Krankmeldung erfassen (sie konnte nicht automatisch angelegt werden)."),
     ziel: { view: "antr" } }).catch(() => {});
   return { angelegt, antrag: angelegt ? neu : null };
+}
+
+/** 12.11.2026 · ba04-8 — le constat corrigé retire la Krankmeldung qu'il avait ouverte (porte
+ *  `abwesenheitTor.ausDurchfuehrungErledigen`). Rend la réponse de la porte ; une porte refusée
+ *  (profil sans `abwesenheit`) rend `{ ok: false, fehler }` — l'appelant sonne alors la Verwaltung. */
+export async function krankAusDurchfuehrungZuruecknehmen({ name, tag, akteur = null, grund = "Durchführung korrigiert" } = {}) {
+  let r; try { r = await abwesenheitTor.ausDurchfuehrungErledigen({ name, tag, grund, akteur }); }
+  catch (e) { console.warn("[abwesenheit] Krank aus Durchführung zurück", e); return { ok: false, fehler: String((e && e.message) || e) }; }
+  const a = r && r.ok && !r.unveraendert ? r.antrag : null;   // la trace d'un retrait réel (jamais d'un second appel sans effet)
+  if (a) await logEreignis({ domaene: "antraege", aktion: "antrag_zurueckgezogen", akteur: akteur || null,
+    vorher: r.vorher || "eingereicht", nachher: "storniert", grund: a.zurueckGrund,
+    ref: { antragId: a.id, typ: a.typ, name: a.name, von: a.von, bis: a.bis || a.von }, details: { quelle: "durchfuehrung" } })
+    .catch((e) => console.warn("[abwesenheit] Verlauf", e));
+  return r;
 }

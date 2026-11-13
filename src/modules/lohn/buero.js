@@ -15,7 +15,8 @@
 // `DEMO` est un `export let` : le lien ESM est vivant, la bascule de
 // `setDemo()` se voit ici sans relire le module.
 import { sGet, sSet, seriellesRepository, DEMO, istTeamModus } from "../../lib/storage.js"; import { csvDeutsch } from "../../lib/export/brand.js"; import { datevPnr } from "../../lib/datevPersonalnr.js";   // E06-4 (Inhaber 28.10) : Dezimalkomma + CRLF
-import { torWache } from "../../lib/torwache.js";
+import { torWache } from "../../lib/torwache.js"; import { konfigAm, konditionDatiertAn, konditionDatieren, bueroEchtesDatum } from "./bueroDatiert.js"; export { BUERO_KONDITION_DATIERT_SCHALTER, bueroKonditionAm, bueroEchtesDatum } from "./bueroDatiert.js";   // L04 (M1.ba-03, AUS) + L05 (M1.ba-03b) : voir bueroDatiert.js
+import { krankInWartezeit, absenzBezahlt } from "../../lib/vertrag.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js"; import { abwesenheitInKraft, urlaubUnbezahlt } from "../abwesenheit/regeln.js"; import { gleicherName } from "../../lib/format.js";   // 07.11 · Wartezeit EFZG, Fixgehalt (m3/m12)
 import { queryClient } from "../../data/queryClient.js";
 // 05.09.2026 (16 h) · DÉCISION 29 — la clôture du bureau compte SES fichiers,
 // dans le même journal que le chantier et par le même compteur, à un canal
@@ -217,7 +218,7 @@ const _roh = {
    *  soit un nombre d'heures direct. */
   /** @rueckweg loeschen — une heure de bureau saisie se retire (corbeille). */
   async eintragen({ maId, datum, von = "", bis = "", stunden = null, notiz = "", akteur, quelle = null, clientRequestId = null }) {
-    if (!maId || !datum) throw new Error("Mitarbeiter und Datum sind Pflicht."); if (!/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(String(datum))) throw new Error(tt("Datum ungültig"));   // c-lohn1 : même garde que `bearbeiten` (S161-7) — une date illisible sortait de tous les mois et de tous les verrous
+    if (!maId || !datum) throw new Error("Mitarbeiter und Datum sind Pflicht."); if (!bueroEchtesDatum(datum)) throw new Error(tt("Datum ungültig"));   // L05 (M1.ba-03b) : un jour du CALENDRIER — « 2026-02-31 » n'existe pas   // c-lohn1 : même garde que `bearbeiten` (S161-7) — une date illisible sortait de tous les mois et de tous les verrous
     // Wortlaut 227 : une source qu'on ne connaît pas ne s'invente pas, et une
     // source qu'on ne reconnaît pas ne se range pas non plus en douce.
     if (quelle != null && !BUERO_QUELLEN.includes(quelle))
@@ -407,7 +408,7 @@ const _roh = {
     // ignore. Les deux gardes répondaient donc OUI, la ligne était écrite…
     // et plus aucun mois ne la trouvait : ses heures disparaître de la paie
     // sans un mot. Une date se nomme comme la maison la nomme.
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(neuDatum))
+    if (!bueroEchtesDatum(neuDatum))   // L05 (M1.ba-03b) : « 2026-13-05 » passait la forme et sortait la ligne de tous les mois
       throw new Error(tt("Datum ungültig"));
     await wennOffen(String(e.datum).slice(0, 7));
     if (String(neuDatum).slice(0, 7) !== String(e.datum).slice(0, 7))
@@ -651,7 +652,7 @@ const _roh = {
     await wennOffen(m);
     const alt = await _roh.konfigListe();
     const vorher = alt[maId] || null;
-    const neu = { ...(vorher || {}), ...patch, von: akteur || "Lohnbüro", ts: new Date().toISOString() };
+    const neu = { ...(vorher || {}), ...patch, von: akteur || "Lohnbüro", ts: new Date().toISOString() }; if (konditionDatiertAn()) konditionDatieren(vorher, neu, m);   // L04 (AN) : la condition prend effet au mois `m`, la précédente reste pour les mois d'avant
     await sSet(BUERO_KONFIG_KEY, { ...alt, [maId]: neu });
     const journal = () => logEreignis({ domaene: "lohn", aktion: "buero_kondition", akteur: neu.von,
       ref: maId, vorher: vorher ? JSON.stringify({ modus: vorher.modus, fixgehalt: vorher.fixgehalt }) : null,
@@ -812,7 +813,7 @@ const _roh = {
     const personen = (foto && foto.lohn && foto.lohn.mitarbeiter != null)
       ? foto.lohn.mitarbeiter : null;
     const meldung = abschlussMeldungText(dateien, personen);
-    for (const an of ["dispo:chefin", "dispo:lohn"]) {
+    for (const an of (lohnMineurAn(LOHN_MINEURS.GLOCKEN_NUR_LOHN) ? ["dispo:lohn"] : ["dispo:chefin", "dispo:lohn"])) {   // Wortlaut n°560 ② (07.11) : la paie seule (le master voit tout) ; plus la chefin — D1 : sous lohn:glocken_nur_lohn
       try {
         await notificationsRepository.sende({
           an, typ: "buero_monat_geschlossen", prioritaet: "wichtig",
@@ -863,7 +864,7 @@ const _roh = {
     // que la clôture, le motif en texte. L'`id` porte l'instant : chaque
     // levée est un acte distinct et se raconte, même mois, même lecteur. Et la
     // cloche ne retient pas la réouverture — le verrou est déjà levé au-dessus.
-    for (const an of ["dispo:chefin", "dispo:lohn"]) {
+    for (const an of (lohnMineurAn(LOHN_MINEURS.GLOCKEN_NUR_LOHN) ? ["dispo:lohn"] : ["dispo:chefin", "dispo:lohn"])) {   // Wortlaut n°560 ② (07.11) : la paie seule (le master voit tout) ; plus la chefin — D1 : sous lohn:glocken_nur_lohn
       try {
         await notificationsRepository.sende({
           an, typ: "buero_monat_geoeffnet", prioritaet: "wichtig",
@@ -931,7 +932,7 @@ export function bueroMonat(eintraege, sd, monat) {
  *  les écritures VALIDÉES (geprueft). Modus « fix » : le salaire mensuel
  *  FIXE tombe tel quel (les heures restent affichées à titre de suivi) ;
  *  sinon : heures validées × Grundlohn individuel. */
-export function bueroLohnMonat(eintraege, sd, monat, konfig = {}, kategorienJeMa = null) {   // F0 (R354) : `kategorienJeMa` (maId → Tage, `bueroKategorienJeMa`) — die bezahlten Abwesenheiten im Modus Stundenlohn
+export function bueroLohnMonat(eintraege, sd, monat, konfig = {}, kategorienJeMa = null) { konfig = konfigAm(konfig, monat);   // L04 (AN) : la condition du mois   // F0 (R354) : `kategorienJeMa` (maId → Tage, `bueroKategorienJeMa`) — die bezahlten Abwesenheiten im Modus Stundenlohn
   const je = {}; const aus = bueroNichtAbrechnen(sd, monat);   // EXT-15 (9′, Inhaber 09:33Z) : « nicht über die App abrechnen » — keine Büro-Lohnzeile, keine DATEV-Zeile ; ohne Schalter wie bisher. R353 (b) : gelöscht → ab dem Löschmonat nichts mehr, die Monate davor unverändert
   for (const e of eintraege || []) {
     if (String(e.datum || "").slice(0, 7) !== monat || aus.has(e.maId)) continue;
@@ -948,7 +949,7 @@ export function bueroLohnMonat(eintraege, sd, monat, konfig = {}, kategorienJeMa
     if (!k || k.modus !== "fix" || !(+k.fixgehalt > 0) || aus.has(maId)) continue; const anteil = bueroFixAnteil(((sd && sd.mitarbeiter) || []).find((m) => m && m.id === maId), monat); if (!(anteil > 0) && !je[maId]) continue;   // F2 (R355, Inhaber) : nach Kalendertagen im Arbeitsverhältnis ; davor / danach 0 € und keine Zeile
     if (!je[maId]) je[maId] = { stunden: 0, erfasst: 0, betrag: 0, eintraege: 0, fix: false };
     je[maId].betrag = Math.round((+k.fixgehalt) * anteil * 100) / 100;
-    je[maId].fix = true;
+    je[maId].fix = true; if (lohnMineurAn(LOHN_MINEURS.BUERO_FIXGEHALT)) je[maId].fixgehalt = +k.fixgehalt;   // m3 (07.11) : la base du retrait des jours non payés
   }
   return bueroAussendienstDazu(kategorienJeMa ? bueroAbwesenheitDazu(je, sd, monat, kategorienJeMa) : je, eintraege, sd, monat, aus);   // 09.11.2026 · LN-OPTIMIERUNG ⑦b : der VMA Außendienst neben dem Bürolohn (nur markierte Tage)
 }
@@ -1222,24 +1223,23 @@ export function bueroImArbeitsverhaeltnis(ma, iso) {
  *  tout contrat (EFZG §3, PROTOCOLE §0) — SAUF pendant la Wartezeit : « Der Anspruch … entsteht nach
  *  vierwöchiger ununterbrochener Dauer des Arbeitsverhältnisses » (EFZG §3 Abs. 3). Eintritt le 01.10 →
  *  le droit naît le 29.10 (Eintritt + 28 jours). Sans Eintritt lisible : pas de Wartezeit (rien à inventer). */
-export function bueroKrankInWartezeit(ma, iso) {
-  const t = _isoTag(iso), ein = _isoTag(ma && ma.eintritt); if (!t || !ein) return false;
-  const d = new Date(ein + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + 28);
-  return t < d.toISOString().slice(0, 10);
-}
+export const bueroKrankInWartezeit = (ma, iso) => krankInWartezeit(ma, iso);   // 07.11 · une seule borne, chantier et Büro (lib/vertrag.js)
 
 /** maId → die Abwesenheitstage des Monats (ohne die Büro-Arbeitstage), für
  *  jede Büro-Fiche im Modus Stundenlohn. Rein. */
-export function bueroKategorienJeMa({ sd, monat, eintraege = [], antraege = [], schulungen = [], konfig = {}, einsaetze = [], modus = BUERO_ABWESENHEIT_STUNDEN }) {
+export function bueroKategorienJeMa({ sd, monat, eintraege = [], antraege = [], schulungen = [], konfig: konfigRoh = {}, einsaetze = [], modus = BUERO_ABWESENHEIT_STUNDEN }) { const konfig = konfigAm(konfigRoh, monat);   // L04 (AN)
   const map = new Map();
   const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
   for (const ma of (sd && sd.mitarbeiter) || []) {
     if (!ma || !istBuero(ma) || !ma.name) continue;
-    const k = (konfig || {})[ma.id];
-    if (k && k.modus === "fix") continue;
+    const k = (konfig || {})[ma.id]; const fix = !!(k && k.modus === "fix");   // m3 (07.11) : le Fixgehalt lit aussi ses absences (seulement pour retirer les jours NON payés)
     const kats = kategorienAusDaten({ monat, ma, antraege: antraege || [], schulungen: schulungen || [], buero: eintraege || [],
       stundenProTag: bueroStundenJeAbwesenheitstag(k, modus), feiertage, einsaetze: einsaetze || [], sd })
       .filter((x) => x && x.kuerzel !== "Büro" && bueroImArbeitsverhaeltnis(ma, x.datum));   // 06.11.2026 · AUDIT L-M1 (décision A, point 7) : hors Eintritt…Austritt, aucun jour d'absence (le férié du 25.12 après une sortie au 15.12 se payait 160 €)
+    if (fix && !lohnMineurAn(LOHN_MINEURS.BUERO_FIXGEHALT)) continue;   // D1 : AUS = le Fixgehalt ne lit pas ses absences, comme avant
+    if (fix) for (const a of antraege || []) if (a && abwesenheitInKraft(a) && urlaubUnbezahlt(a) && gleicherName(a.name, ma.name))
+      for (const d of _tageVonBis(a.von, a.bis || a.von)) if (d.slice(0, 7) === monat && bueroImArbeitsverhaeltnis(ma, d)) kats.push({ kuerzel: UNBEZAHLT_KUERZEL, datum: d, stunden: 0 });
+    if (fix) kats.fix = true;   // la liste d'un Fixgehalt ne sert qu'au retrait ; jamais payée comme un Stundenlohn
     if (kats.length) map.set(ma.id, kats);
   }
   return map;
@@ -1257,11 +1257,13 @@ export function bueroNichtAbrechnen(sd, monat) {
 export function bueroAbwesenheitDazu(je, sd, monat, kategorienJeMa) {
   const mas = (sd && sd.mitarbeiter) || []; const aus = bueroNichtAbrechnen(sd, monat);
   for (const [maId, kats] of (kategorienJeMa instanceof Map ? kategorienJeMa : new Map())) {
-    if (aus.has(maId) || (je[maId] && je[maId].fix)) continue;
+    if (aus.has(maId)) continue;
     const ma = mas.find((m) => m && m.id === maId);
     if (!ma) continue;
+    if (je[maId] && je[maId].fix) { if (lohnMineurAn(LOHN_MINEURS.BUERO_FIXGEHALT)) bueroFixAbzug(je[maId], ma, sd, monat, kats); continue; }   // m3/m12 (07.11) — D1 : sous lohn:buero_fixgehalt_unbezahlt
+    if (lohnMineurAn(LOHN_MINEURS.BUERO_FIXGEHALT) && ((kats && kats.fix) || (kats || []).every((x) => x && x.kuerzel === UNBEZAHLT_KUERZEL))) continue;   // sans ligne fixe (Statistik hors mois entier) : comme avant, rien
     const wartezeit = (kats || []).filter((x) => x && zeitKategorie(x.kuerzel) && zeitKategorie(x.kuerzel).id === "krank" && bueroKrankInWartezeit(ma, x.datum));   // L-B2 : EFZG §3 Abs. 3
-    const maB = ma.vertrag ? ma : { ...ma, vertrag: "vollzeit" }; const rB = (sd && sd.absenzRegeln) || {}; const kl = kategorienLohn({ ...sd, absenzRegeln: { ...rB, [maB.vertrag]: { ...(rB[maB.vertrag] || {}), krank: true } } }, maB, (kats || []).filter((x) => !wartezeit.includes(x)));   // R355 Nachtrag (#25 6480248442) : im Büro-Lohn Krank IMMER bezahlt, auch Teilzeit (Stunden = Soll/Tag, `bueroStundenJeAbwesenheitstag`) ; die anderen Kategorien behalten das Raster, die Baustellen-Regel `krankBezahlt` bleibt · R355 (Ende-zu-Ende lohn) : eine Büro-Fiche OHNE Vertrag (das Büro-Personal kennt das Feld nicht) gilt als Vollzeit — Krank bezahlt (Inhaber F0) ; ein gesetzter Vertrag bleibt die Regel
+    const maB = ma.vertrag ? ma : { ...ma, vertrag: lohnMineurAn(LOHN_MINEURS.BUERO_FIXGEHALT) ? "vollzeit_168" : "vollzeit" };   /* m2 (07.11) : la vraie clé Vollzeit de la grille — D1 : sous lohn:buero_fixgehalt_unbezahlt */ const rB = (sd && sd.absenzRegeln) || {}; const kl = kategorienLohn({ ...sd, absenzRegeln: { ...rB, [maB.vertrag]: { ...(rB[maB.vertrag] || {}), krank: true } } }, maB, (kats || []).filter((x) => !wartezeit.includes(x)));   // R355 Nachtrag (#25 6480248442) : im Büro-Lohn Krank IMMER bezahlt, auch Teilzeit (Stunden = Soll/Tag, `bueroStundenJeAbwesenheitstag`) ; die anderen Kategorien behalten das Raster, die Baustellen-Regel `krankBezahlt` bleibt · R355 (Ende-zu-Ende lohn) : eine Büro-Fiche OHNE Vertrag (das Büro-Personal kennt das Feld nicht) gilt als Vollzeit — Krank bezahlt (Inhaber F0) ; ein gesetzter Vertrag bleibt die Regel
     if (!(+kl.stunden > 0) && !(+kl.betrag > 0)) continue;
     if (!je[maId]) je[maId] = { stunden: 0, erfasst: 0, betrag: 0, eintraege: 0, fix: false };
     je[maId].abwesenheit = { stunden: Math.round((+kl.stunden || 0) * 100) / 100, betrag: Math.round((+kl.betrag || 0) * 100) / 100, je: kl.je };
@@ -1269,6 +1271,50 @@ export function bueroAbwesenheitDazu(je, sd, monat, kategorienJeMa) {
     je[maId].betrag = Math.round((je[maId].betrag + (+kl.betrag || 0)) * 100) / 100;
   }
   return je;
+}
+
+// ============================================================
+//  07.11.2026 · MINEURS PAIE m3 / m12 (AUDIT-lohn) — LE FIXGEHALT ET LES JOURS NON PAYÉS.
+//  F0 (R354, Inhaber) : « das Fixgehalt deckt die Abwesenheit » — une absence PAYÉE ne s'ajoute pas au fixe.
+//  Mais une journée NON payée ne retirait rien : la grille (n°153/179 : « c'est le contrat, jamais le lieu »),
+//  « Unbezahlt frei » et la Wartezeit EFZG (§ 3 Abs. 3, L-B2) étaient sans effet sur un Fixgehalt. Décision dans
+//  l'esprit des deux règles : rien en plus pour une absence payée ; une journée non payée se retire au prorata des
+//  jours OUVRÉS du mois (lun.–ven., hors fériés) : Fixgehalt ÷ Arbeitstage × jours non payés (méthode concrète,
+//  celle d'un Stundenlohn qui ne paie pas le jour). Le Feiertag reste couvert (n°152). Jamais sous 0.
+// ============================================================
+const UNBEZAHLT_KUERZEL = "Unbezahlt";
+const _tageVonBis = (von, bis) => { const out = []; const a = /^\d{4}-\d{2}-\d{2}$/.test(String(von || "").slice(0, 10)) ? String(von).slice(0, 10) : null, b = String(bis || von || "").slice(0, 10);
+  if (!a || !/^\d{4}-\d{2}-\d{2}$/.test(b)) return out; const d = new Date(a + "T12:00:00Z"); for (let i = 0; i < 400 && d.toISOString().slice(0, 10) <= b; i++) { out.push(d.toISOString().slice(0, 10)); d.setUTCDate(d.getUTCDate() + 1); } return out; };
+const _werktag = (iso, feiertage) => { const w = new Date(iso + "T12:00:00Z").getUTCDay(); return w !== 0 && w !== 6 && !(feiertage || []).some((f) => String((f && f.datum) || f).slice(0, 10) === iso); };
+export function bueroArbeitstage(monat, feiertage = []) {
+  const [j, m] = String(monat).split("-").map(Number); const n = new Date(Date.UTC(j, m, 0)).getUTCDate(); let at = 0;
+  for (let d = 1; d <= n; d++) if (_werktag(`${monat}-${String(d).padStart(2, "0")}`, feiertage)) at++;
+  return at;
+}
+export function bueroFixAbzug(zeile, ma, sd, monat, kats) {
+  const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
+  const maB = ma.vertrag ? ma : { ...ma, vertrag: "vollzeit_168" };
+  const tage = new Set();
+  for (const x of kats || []) {
+    if (!x || !x.datum || !_werktag(String(x.datum).slice(0, 10), x.kuerzel === UNBEZAHLT_KUERZEL ? [] : feiertage)) continue;   // m3b (07.11, EFZG § 2 Lohnausfallprinzip) : un Feiertag DANS un Unbezahlt n'est pas payé ; ailleurs il l'est
+    const zk = zeitKategorie(x.kuerzel);
+    const unbezahlt = x.kuerzel === UNBEZAHLT_KUERZEL || (zk && zk.id !== "feiertag" && zk.id !== "buero" && zk.bezahlt
+      && (zk.id === "krank" ? krankInWartezeit(ma, x.datum) : !absenzBezahlt(sd, maB, zk.id, x.datum)));   // L-B2 : le Krank Büro payé pour tout contrat, sauf Wartezeit
+    if (unbezahlt) tage.add(String(x.datum).slice(0, 10));
+  }
+  const at = bueroArbeitstage(monat, []);   // m3b : la base = lun.–ven. du mois, Feiertage compris (le Fixgehalt les paie)
+  if (!tage.size || !(at > 0) || !(+zeile.fixgehalt > 0)) return zeile;
+  const betrag = Math.min(+zeile.betrag || 0, Math.round(((+zeile.fixgehalt * tage.size) / at) * 100) / 100);
+  zeile.fixAbzug = { tage: [...tage].sort(), arbeitstage: at, betrag };
+  zeile.betrag = Math.round(((+zeile.betrag || 0) - betrag) * 100) / 100;
+  return zeile;
+}
+/** C.aud-lohn 07:24 n°4 (07.11.2026) — ce que l'écran Büro dit du retrait : les jours, la base, l'euro (des DONNÉES ;
+ *  les mots passent par `tt()` côté écran). `null` sans retrait. */
+export function bueroFixAbzugHinweis(fa) {
+  if (!fa || !Array.isArray(fa.tage) || !fa.tage.length) return null;
+  return { n: fa.tage.length, basis: fa.arbeitstage, betrag: +fa.betrag || 0,
+    tage: fa.tage.map((t) => `${String(t).slice(8, 10)}.${String(t).slice(5, 7)}.`).join(", ") };
 }
 
 /** Die Abwesenheitstage, aus dem Magasin gelesen (die Photo beim Schließen) :

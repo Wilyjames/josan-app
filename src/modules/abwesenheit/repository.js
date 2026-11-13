@@ -244,6 +244,39 @@ const kv = {
     return { ok, aus: false, fehlt: false, fremd: false, entschieden: false, antrag: neu, antraege: liste };
   },
 
+  /** 12.11.2026 · ba04-8 (M1.ba-03) — LA KRANKMELDUNG QUE LE SYSTÈME A OUVERTE, LE SYSTÈME LA RETIRE.
+   *  « nicht durchgeführt — Krank gemeldet » ouvre `krank-df-…` (ausDurchfuehrung.js, quelle
+   *  `durchfuehrung`, `eingereicht`). Corrigé ensuite (durchgeführt, autre motif, repris), le constat
+   *  la laissait ouverte chez la Verwaltung pour un jour travaillé : `zurueckziehen` n'est qu'à l'auteur.
+   *  Cette porte ne touche QUE la ligne `quelle: "durchfuehrung"` de ce nom et de ce jour encore
+   *  `eingereicht` — jamais une ligne accordée, refusée ou saisie à la main. Une MARQUE (`storniert`,
+   *  `zurueckGrund`), jamais une suppression ; mois clos → refus nommé (`monatZu`) ; trace au Verlauf.
+   *  Aucune suite de paie : une Krankmeldung `eingereicht` n'en a pas.
+   * → { ok, unveraendert?, fehlt?, entschieden?, monatZu?, antrag } */
+  async ausDurchfuehrungErledigen({ name, tag, grund, akteur = null, jetzt = null } = {}) {
+    const wer = String(name || "").trim().toLowerCase(), t = String(tag || "").slice(0, 10);
+    if (!String(grund || "").trim()) throw new Error("Grund ist Pflicht");
+    if (!wer || !/^\d{4}-\d{2}-\d{2}$/.test(t)) return { ok: false, fehlt: true, antrag: null };
+    const frisch = await frischeListe();
+    const passt = (x) => x && !x.deletedAt && x.quelle === "durchfuehrung" && x.typ === "krank"
+      && String(x.name || "").trim().toLowerCase() === wer && String(x.von || "").slice(0, 10) === t && String(x.bis || x.von || "").slice(0, 10) === t;
+    const kandidaten = frisch.filter(passt);
+    const a = kandidaten.find((x) => x.status === "eingereicht") || null;
+    if (!a) {
+      if (kandidaten.some((x) => x.status === "storniert")) return { ok: true, unveraendert: true, antrag: kandidaten.find((x) => x.status === "storniert") };
+      return { ok: false, fehlt: !kandidaten.length, entschieden: !!kandidaten.length, antrag: null };
+    }
+    const mz = await monatZuFuer(a);
+    if (mz) return { ok: false, monatZu: mz, antrag: null };
+    const neu = { ...a, status: "storniert", zurueckGrund: String(grund).trim(),
+      zurueckgezogenVon: String(akteur || "System (Durchführung)").trim(), zurueckgezogenAm: jetzt || new Date().toISOString() };
+    const ok = await zeilenSchreiber(a.id)(frisch.map((x) => (x && x.id === a.id ? neu : x)), { gelesen: a });
+    if (!ok) return { ok: false, entschieden: true, antrag: null };
+    // La trace du Verlauf est posée par l'appelant (ausDurchfuehrung.js#krankAusDurchfuehrungZuruecknehmen) :
+    // cette porte garde ses deux traces d'origine (banc lauf4/gs0-abwesenheit-erfassen ⑦).
+    return { ok: true, antrag: neu, vorher: a.status };
+  },
+
 };
 
 /** (tour 3) L'ECRIVAIN de `zurueckziehen`, UNE LIGNE A LA FOIS. La porte lui passe

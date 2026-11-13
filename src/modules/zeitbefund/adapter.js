@@ -31,7 +31,7 @@
 //  le constat vient du magasin qu'on lui passe, et de lui seul. Sans cela, la
 //  pureté serait une façade et le banc mesurerait un décor.
 // ============================================================
-import { clean, namensSchluessel } from "../../lib/format.js"; import { abwesenheitInKraft } from "../abwesenheit/regeln.js";
+import { clean, namensSchluessel, gleicherName } from "../../lib/format.js"; import { abwesenheitInKraft } from "../abwesenheit/regeln.js"; import { schalterAn as zbSchalterAn } from "../../data/backendFlag.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { dwKey, dsKey } from "../durchfuehrung/logic.js";
 import { wKey, sKey } from "../bestaetigung/logic.js";
@@ -193,7 +193,7 @@ export function zeitbefundFuerEinsatz(e, { weekTag = "", sid = "", tagIso = "",
   //    `planNetto` (son `plan`) voyagent avec, pour que le miroir puisse
   //    reposer la case SANS rien perdre : ce sont eux que `istEinsatz`
   //    (lib/lohn.js l. 586) relit pour décider si la paie prend le réel.
-  zb.ist = istBrancheVon(I[k]);
+  zb.ist = istGehoertZu(I[k], e) ? istBrancheVon(I[k]) : null;   // L25 (AUS : toujours vrai)
 
   // ⑤ LE CONSTAT — `state:durchfuehrung`, la seule des quatre clés qui ait
   //    sa propre forme (`dwKey` → `schichten[dsKey]`).
@@ -392,7 +392,7 @@ export function antragFuerTag(antraege, name, tag) {
  *  présent alors que `state:anwesen` se tait, ce serait deux vérités pour une
  *  journée, exactement ce que l'update 17 supprime. */
 function mitZusatz(zb, Z) {
-  const z = zb.id ? Z[zb.id] : null;
+  const z = zb.id ? (Z[zb.id] || (ohneSidAn() ? zusatzOhneSid(zb, Z) : null)) : null;   // AB-ZB1 (AUS) : l'Einsatz de la paie n'a pas de sid
   if (!z || typeof z !== "object") return zb;
   const q = z.quellen && typeof z.quellen === "object" ? z.quellen : null;
   if (q) {
@@ -495,4 +495,41 @@ export function zeitbefundFinden(liste, { sid = "", tag = "", person = null } = 
   const id = zeitbefundId({ sid, tag, person });
   if (!id) return null;
   return (liste || []).find((z) => z && z.id === id) || null;
+}
+// ============================================================
+//  12.11.2026 · M1.ba-03b · L25 (audit M2 docs/AUDIT-1111/lohn.md, MAJEURE ; ancien BUGS-947 L16 A.2/LL480 = S6) —
+//  interrupteur AUS `zeitbefund:ist_folgt_person`. Le relevé Ist est rangé sous l'id POSITIONNEL de la case
+//  (lib/woche.js:827) : une case réattribuée rendait le relevé de l'ancien occupant au nouveau (payé 660 min au lieu
+//  de 480). AN : un relevé qui porte un maId/name (saveIst les écrit) n'est rendu qu'à cette personne ; un relevé
+//  sans nom (ancien) reste lu comme avant. Patch d'A.l-audit-lohn (docs/AUDIT-1111/a-l-audit-lohn-L25-zeitbefund.patch
+//  sur a/l-audit-lohn-1111), posé ici derrière l'interrupteur. Fiche docs/schalter/zeitbefund-ba03-l25.md.
+// ============================================================
+export const IST_FOLGT_PERSON_SCHALTER = "zeitbefund:ist_folgt_person";
+const istFolgtPersonAn = () => { try { return zbSchalterAn(IST_FOLGT_PERSON_SCHALTER) === true; } catch { return false; } };
+export function istGehoertZu(roh, e) {
+  if (!istFolgtPersonAn()) return true;
+  if (!roh || typeof roh !== "object" || !e) return true;
+  if (roh.maId != null && roh.maId !== "" && e.maId != null && e.maId !== "") return String(roh.maId) === String(e.maId);
+  if (clean(roh.name)) return gleicherName(roh.name, e.name);
+  return true;
+}
+// ============================================================
+//  12.11.2026 · M1.ba-03b · AB-ZB1 (geste terrain, banc local) — interrupteur AUS `zeitbefund:abrechnung_ohne_sid`.
+//  LE DÉCOMPTE DU LOHN-MANAGER N'ATTEIGNAIT PAS LE LOHN-MONAT. La Zeiterfassung range le décompte sous l'identité
+//  `s:<sid>|p:<personne>` (la cellule porte son sid) ; l'Einsatz que la paie lit (`lib/woche.js#weekEinsaetze`) ne
+//  porte PAS le sid (woche.js « F1 — le sid de la cellule ne voyage pas avec l'Einsatz »), donc son identité est
+//  `t:<jour>|p:<personne>` et la ligne du sidecar n'était jamais trouvée : 10 h décomptées, la paie restait à
+//  10:57. AN : à défaut de l'identité exacte, la ligne du sidecar du MÊME jour, de la MÊME personne et de la MÊME
+//  case (weekTag, bloc, jour) — et seulement si elle est UNIQUE. Fiche docs/schalter/zeitbefund-ba03-abzb1.md.
+// ============================================================
+export const ABRECHNUNG_OHNE_SID_SCHALTER = "zeitbefund:abrechnung_ohne_sid";
+const ohneSidAn = () => { try { return zbSchalterAn(ABRECHNUNG_OHNE_SID_SCHALTER) === true; } catch { return false; } };
+export function zusatzOhneSid(zb, Z) {
+  if (!zb || !zb.id || !/^t:/.test(zb.id) || !Z || typeof Z !== "object") return null;
+  const p = namensSchluessel((zb.person && zb.person.name) || ""); const o = zb.ort || {};
+  if (!p || !zb.tag) return null;
+  const treffer = Object.values(Z).filter((z) => z && typeof z === "object" && String(z.tag || "") === zb.tag
+    && namensSchluessel((z.person && z.person.name) || "") === p && z.ort
+    && String(z.ort.weekTag || "") === String(o.weekTag || "") && Number(z.ort.bi) === Number(o.bi) && Number(z.ort.d) === Number(o.d));
+  return treffer.length === 1 ? treffer[0] : null;
 }

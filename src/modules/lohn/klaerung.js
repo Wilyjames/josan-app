@@ -17,7 +17,7 @@
 //  portes de la paie refusent en silence : une date illisible n'est plus un
 //  `continue` muet, elle remonte ici. Voir le bloc « Datum unlesbar » plus bas.
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js";   // D1 (13.11) : lohn:glocken_nur_lohn
 import { torWache } from "../../lib/torwache.js";
 import { clean, gleicherName } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -403,7 +403,7 @@ const monatFreigeraeumt = async (liste, f, akteur) => {
     ref: monat, vorher: "offen: 1", nachher: "offen: 0",
     details: { monat, letzterFall: f.id, name: f.name, status: f.status },
   });
-  await melde({ an: "dispo:chefin", typ: "lohn_klaerung", prioritaet: "wichtig",
+  await melde({ an: lohnMineurAn(LOHN_MINEURS.GLOCKEN_NUR_LOHN) ? "dispo:lohn" : "dispo:chefin", typ: "lohn_klaerung", prioritaet: "wichtig",   // D1 : sous lohn:glocken_nur_lohn — Wortlaut n°560 ② (07.11) : Lohn-Klärung au seul profil Lohn
     // `view: "lohn"` — l'écran de clôture du mois vit DANS le Lohn (App.jsx,
     // `mode==="monat"`) : c'est l'adresse que les autres cloches du module
     // emploient déjà, et la seule qui ouvre quelque chose.
@@ -478,6 +478,7 @@ const _roh = {
   async anlegen({ name, monat, schicht, grund, frist }, akteur) {
     if (!clean(name)) throw new Error("Mitarbeiter ist Pflicht");
     if (!clean(grund)) throw new Error("Der Grund ist Pflicht");
+    { const zu = await monatVerriegelt(monat); if (zu) throw new Error(zu); }   // L08 (M1.ba-03b) : pas de cas neuf dans un mois clos — `fallVerwerfen` refuserait ensuite de l'écarter
     const alt = await _roh.liste();
     // 23.09.2026 (Gate Sweep ⑦) — LE MÊME CAS OUVERT DEUX FOIS. La liste des
     // candidats (KlaerungTab) masque un candidat dès qu'un cas porte son
@@ -575,6 +576,7 @@ const _roh = {
     const alt = await _roh.liste();
     const f = alt.find((x) => x.id === id);
     if (!f) throw new Error("Fall nicht gefunden");
+    if (f.verworfen) throw new Error(tt("Fall verworfen"));   // L07 (M1.ba-03b)
     if (f.status !== "Frage gesendet") throw new Error("Keine offene Frage zu diesem Fall");
     const neu = { ...f, antwort: clean(antwort), antwortVon: akteur || "Einsatzleitung",
       antwortTs: new Date().toISOString(), status: "Antwort erhalten" };

@@ -26,7 +26,7 @@
 // Les trois dernières portes qui l'appelaient (la ligne du mois, les
 // catégories payées du mois, celles du Verlauf) passent par `lohnStamm` —
 // la porte unique de la paie, qui connaît aussi celui qui vient de partir.
-import { lohnVoll, zuschlaegeFuer, statusWirkung, lohnStamm, kategorienLohn, geldLinie, istEinsatz, ZUSCHLAG_DEF, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, regelGiltAm, vmaRegelAm, vmaTagesSatz, mindestAufstockung, MINDEST_PFLICHT_AB, ausfallZuschlagAltRecht, konstatOffen } from "../../lib/lohn.js";
+import { lohnVoll, zuschlaegeFuer, statusWirkung, lohnStamm, kategorienLohn, geldLinie, istEinsatz, ZUSCHLAG_DEF, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, regelGiltAm, vmaRegelAm, vmaTagesSatz, mindestAufstockung, MINDEST_PFLICHT_AB, ausfallZuschlagAltRecht, konstatOffen, mitUezTagesVorlauf } from "../../lib/lohn.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js";
 import { gleicherName, namensSchluessel } from "../../lib/format.js";
 import { zuschlaegeErlaubt, vmaVertragErlaubt } from "../../lib/vertrag.js"; import { lnAbgleichGilt } from "../../lib/lnAbgleich.js"; import { vmaAussendienstSatz } from "../../lib/lnOptimierung.js";   // 09.11.2026 · LN-OPTIMIERUNG ⑦
 import { isoDay, dateLabel, monthKey, monthLabel, isoWeek } from "../../lib/dates.js";
@@ -334,7 +334,8 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
       nachtraege: 0,
     };
   };
-  for (const e of einsaetze) {
+  const gezahlt = (e) => !!(e && e.date && (!monat || monthKey(e.date) === monat) && zaehltMit(e, K, statusMap) && !konstatOffen(e, karte.istFuer(e), e.date));
+  for (const e of (lohnMineurAn(LOHN_MINEURS.UEZ_JE_TAG) ? mitUezTagesVorlauf((einsaetze || []).filter(gezahlt), (x) => istEinsatz(x, karte.istFuer(x)).e.net) : einsaetze)) {   // D1 (13.11) : sous lohn:uez_je_tag ; AUS = la boucle d'avant   // m6 (07.11) : l'ÜZ du JOUR — le Vorlauf ne compte que les Einsätze payés, au net payé
     if (!e || !e.date) continue;
     if (monat && monthKey(e.date) !== monat) continue;
     if (!zaehltMit(e, K, statusMap)) continue;
@@ -1925,7 +1926,7 @@ export function mindestAusGeld(G, { imZeitraum = null, sonderfaelle = undefined,
     if (!e || !e.date || !G.rateBy || !(e.id in G.rateBy)) continue;
     const k = monthKey(e.date) + "|" + namensSchluessel(e.name);
     const A = jeMannMonat[k] || (jeMannMonat[k] = { name: e.name, rows: [] });
-    A.rows.push({ date: e.date, L: { netMin: +G.netBy[e.id] || 0, rate: +G.rateBy[e.id] || 0 } });
+    A.rows.push({ date: e.date, e, L: { netMin: +G.netBy[e.id] || 0, rate: +G.rateBy[e.id] || 0 } });   // L12 (M1.ba-03b) : l'Einsatz voyage — `mindestZeileIstBuero` / `mindestZeileIstAusfall` lisent `r.e.funktion` / `r.e.status`, comme la paie
   }
   const jeName = {}; let summe = 0;
   for (const A of Object.values(jeMannMonat)) {

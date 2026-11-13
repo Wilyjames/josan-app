@@ -7,7 +7,7 @@
 //    · il est prêt → on ferme, et on garde la photo ;
 //    · il est fermé → on montre la photo, et l'écart s'il a bougé.
 // ============================================================
-import { useState, useRef } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useState, useRef } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { lohnMineurAn, LOHN_MINEURS } from "../../../lib/lohnMineurs.js";   // D1 (13.11) : lohn:glocken_nur_lohn
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
 import { tt } from "../../../i18n.js";
@@ -232,7 +232,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
     const ja = await frage({
       titel: tt("Monat wieder öffnen"),
       text: `${monatLabel} · „${grund.trim()}“`,
-      details: tt("Die Stunden und Sätze dieses Monats werden wieder änderbar. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf; Geschäftsführung und Lohnbuchhaltung werden benachrichtigt."),   // 17-M2 : so meldet repository.js oeffnen (dispo:chefin, dispo:lohn)
+      details: lohnMineurAn(LOHN_MINEURS.GLOCKEN_NUR_LOHN) ? tt("Die Stunden und Sätze dieses Monats werden wieder änderbar. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf; die Lohnbuchhaltung wird benachrichtigt.") : tt("Die Stunden und Sätze dieses Monats werden wieder änderbar. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf; Geschäftsführung und Lohnbuchhaltung werden benachrichtigt."),   // 17-M2 / m8 (07.11.2026, Wortlaut n°560 ②) : so meldet repository.js oeffnen (dispo:lohn ; der master sieht sie mit)
       gefahr: true,
       okLabel: tt("Öffnen"),
     });
