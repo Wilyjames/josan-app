@@ -31,3 +31,17 @@ export function apres() {
   expect(globalThis.__M3_WELT, "weltPruefen(page) non appelé").toBeTruthy();
   expect(r.fremd).toEqual([]);
 }
+
+/** 13.11.2026 (W11 pour le 37) — M3_MID, l'identifiant du harnais MA (?mid=…), lu par maMid() d'abri.mjs.
+ *  Au 36, les 2 bancs NAV de W11 sont restés rouges faute de M3_MID. Ordre : la valeur de l'environnement si elle est
+ *  valide (règle de maMid : /^[a-z0-9-]{3,60}$/) ; sinon le 2e mitarbeiter des données de démo du dépôt
+ *  (demoData().stammdaten.mitarbeiter[1].id) — le MA des bancs MA déjà verts (p007-team-ma-browser, ma-kontrast-cible).
+ *  Posé dans process.env de CE processus seulement ; jamais écrit ni affiché (c'est le slug d'une personne de la démo).
+ *  Rend la source : "env" ou "demo". */
+export async function midSetzen() {
+  const m = String(process.env.M3_MID || "").trim();
+  if (/^[a-z0-9-]{3,60}$/.test(m)) return "env";
+  const { demoData } = await import("../../src/lib/demoData.js");
+  process.env.M3_MID = demoData().stammdaten.mitarbeiter[1].id;
+  return "demo";
+}

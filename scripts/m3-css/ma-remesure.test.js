@@ -5,6 +5,7 @@
 //  par défaut de la sonde), puis compte sticky-transparent dans son JSONL (w11-criteres.mjs, maVert).
 //  docs/audit-css-1111/ma.json N'EST PAS réécrit : la sortie va dans M3_SORTIE (un .jsonl hors du dépôt).
 //  Arbre : comme sticky-peinture.test.js (scripts/m3-css de m3/css-balayage-1111 @307c3bc25b dans l'arbre de travail).
+//  M3_MID : facultatif. Absent = le MA de démo des bancs MA verts, tiré de src/lib/demoData.js à l'exécution (_garde-nav.mjs).
 //  Commande :
 //    M3_NAV=1 M3_SORTIE=/chemin/ma.jsonl <lanceur-piège @fe84f2af50> \
 //      ./node_modules/.bin/vitest run --project baenke scripts/m3-css/ma-remesure.test.js
@@ -15,11 +16,12 @@
 import { it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import { actif, avant, apres } from "./_garde-nav.mjs";
+import { actif, avant, apres, midSetzen } from "./_garde-nav.mjs";
 import { maVert } from "./w11-criteres.mjs";
 
 it("W11 · re-mesure ma : sticky-transparent 100 → 0", async () => {
   if (!actif()) return;
+  await midSetzen();   // M3_MID : environnement, sinon données de démo (voir _garde-nav.mjs)
   const sortie = path.resolve(process.env.M3_SORTIE || "ma.jsonl");
   avant(path.resolve("scripts/m3-css/sonde.mjs"), ["--profils", "ma", "--themes", "hell,dunkel", "--onglets", "--out", sortie]);
   await import("./sonde.mjs");
