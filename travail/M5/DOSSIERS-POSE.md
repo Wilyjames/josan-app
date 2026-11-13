@@ -1,6 +1,8 @@
 # DOSSIERS DE POSE — déploiement de ~21:15Z (M5 pour M4) — état du bus à 20:35Z, têtes par ls-remote à 20:37Z
 Prod : coord/train-ecrans-5 @4c2d28014c. Ton ordre …46t5 (20:10Z) : tout hotfix merge 4c2d avant son BON.
-**À 20:37Z : aucun des 10 n'est COMPLET.** Le plus proche : plan-update. Mise à jour à chaque tour.
+**À 20:37Z : aucun des 10 n'est COMPLET.**
+**DÉCISION M4 20:45Z** : à 21:15Z partent perf index @af47370afa, plan-update @05751add35, crédit @9a60907080 (accepté 5/6, le rouge 360 est préexistant) ; lohn-pause @fb5a57345c SEULEMENT si OUI s-lib37 sur fb5a + verdict visuel avant 21:05Z. Déploiement suivant (~22:15Z) : tank + 432670, arbzg-schalter + 432680 (jetons donnés a posteriori), Planungsassistent, rech, quelle-dokumente, ausgabe-art, lnp3.
+**Reste à voir par M5 pour 21:15Z** : merge de 4c2d poussé pour perf index et plan-update ; jeton schluessel.js au registre ; OUI s-lib37 fb5a.
 
 | # | hotfix | branche @tête (ls-remote 20:37Z) | BON | OUI s-lib37 | OUI A.mig (md5, sondes) | nav « défauts vus : 0 » | clé AUS | verdict |
 |---|---|---|---|---|---|---|---|---|
