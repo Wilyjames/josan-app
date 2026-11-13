@@ -31,6 +31,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { normTel, waLink } from "../lib/format.js";
 import { waHref, telHref } from "../lib/kontakt.js";
+import { quelle } from "./_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 // Les FORMES relevées dans app:stammdaten — chiffres inventés, longueurs et
 // préfixes identiques aux vrais. C'est le préfixe qui casse le lien, pas la
@@ -90,7 +91,7 @@ describe("n°167 · UNIT — wa.me n'accepte qu'une seule forme", () => {
 //  Sens 2 (écran -> module) : les vrais fichiers appellent bien waLink avec
 //    la valeur brute — c'est pourquoi la garde doit vivre dans waLink.
 // ------------------------------------------------------------
-const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8")
+const APP = quelle()
   .replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
 const BOARD = readFileSync(new URL("../modules/bestaetigung/components/UnbestaetigtBoard.jsx", import.meta.url), "utf8")
   .replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");

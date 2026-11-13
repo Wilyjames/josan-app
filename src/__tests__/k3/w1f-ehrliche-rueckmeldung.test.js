@@ -9,6 +9,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { quelle } from "../_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const file = { liste: [] };
 vi.mock("../../lib/storage.js", async (orig) => ({
@@ -21,7 +22,7 @@ const { letzteSchreibfolge } = await import("../../lib/letzteSchreibfolge.js");
 const { planAnAlleSenden } = await import("../../modules/einsatzsteuerung/planSenden.js");
 
 const lies = (p) => readFileSync(fileURLToPath(new URL("../../" + p, import.meta.url)), "utf8");
-const APP = lies("legacy/App.jsx");
+const APP = quelle();
 const zwischen = (src, a, b) => { const i = src.indexOf(a); expect(i, a).toBeGreaterThan(-1); const j = src.indexOf(b, i + a.length); return src.slice(i, j < 0 ? undefined : j); };
 
 beforeEach(() => { file.liste = []; });

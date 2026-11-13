@@ -37,13 +37,13 @@
 //  la ligne de mesure.
 // ============================================================
 import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
 import { istAbweichung, istMeldung } from "../modules/durchfuehrung/differenz.js";
+import { quelle } from "./_quelle.js";
 
-const ICI = dirname(fileURLToPath(import.meta.url));
-const APP = readFileSync(join(ICI, "..", "legacy", "App.jsx"), "utf8");
+// T37 (M2.s-maplan37) : l'écran /plan (MaPlan) est sorti d'App.jsx vers src/modules/ma/MaPlan.jsx (T36),
+// corps octet pour octet (E1). Ses deux appels sont partis avec lui, inchangés. `quelle()` = App.jsx PUIS
+// chaque module sorti : ①② trouvent l'appel où il vit, ③ compte sur App.jsx ET les modules sortis.
+const APP = quelle();
 
 /** La nuit où l'horloge recule : 24 → 25.10.2026, 25 heures. */
 const NACHT_LANG = "2026-10-24";

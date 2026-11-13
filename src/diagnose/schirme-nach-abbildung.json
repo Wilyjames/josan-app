@@ -5677,7 +5677,7 @@
     {
      "weg": "Mitarbeiter > Plan (Sakra-Mappe du jour)",
      "sicht": "sakra",
-     "wirt": "src/legacy/App.jsx",
+     "wirt": "src/modules/ma/MaPlan.jsx",
      "anker": [
       "ma-sakra-zeit"
      ]

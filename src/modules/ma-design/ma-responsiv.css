@@ -18,7 +18,7 @@
 /* MA-G4 · clavier ouvert (iPad paysage : la fenêtre fond de 40 %), le champ touché d'un formulaire (Urlaub & Abwesenheit) passait
    SOUS la barre d'envoi collée en bas (.m-actions, sticky : styles/maPremium.js) — on tapait à l'aveugle. Le défilement d'un
    formulaire réserve en bas la hauteur de cette barre : le navigateur remonte le champ au-dessus d'elle (scroll-padding). */
-.maapp .modal:has(.m-actions),.maapp .modal:has(.m-actions) *{scroll-padding-bottom:calc(var(--mx-ziel) + var(--sp-2) + var(--sp-5) + var(--sp-3) + env(safe-area-inset-bottom, 0px))}
+.maapp .modal:has(.m-actions),.maapp .modal :has(.m-actions){scroll-padding-bottom:calc(var(--mx-ziel) + var(--sp-2) + var(--sp-5) + var(--sp-3) + env(safe-area-inset-bottom, 0px))}
 /* MA-G5 · tablette et iPad en paysage (1024–1199 px, menu de gauche) — tranché par A au RENDU 2 : la page du Mitarbeiter restait une
    colonne de 760 px collée à gauche, et le Plan n'en prenait que 382 px (la grille à deux colonnes de maDesign2/stil.js:114 s'applique
    dès que le menu de gauche est là, mais le détail de droite n'est rendu qu'à partir de 1200 px : breit.js) — un grand vide à droite.
