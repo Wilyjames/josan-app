@@ -113,7 +113,9 @@ export function ausgabeRueckgabe({ ausgabe = [], rueckgabe = [] } = {}, zustand 
   return {
     kw: kwAus(zustand && zustand.kw),
     kwLabel: kwLabel(zustand && zustand.kw),
-    ausgabe: { anzahl: a.length, offen: a.filter((e) => e.offen === true).length, gruppen: nachBaustelle(a) },
+    ausgabe: { anzahl: a.length, offen: a.filter((e) => e.offen === true).length, gruppen: nachBaustelle(a),
+      // FAUTE-A2-partiels-17 (décision M1 13.11) : le non-rendu d'une KW PASSÉE ne sort plus du compteur — « davon N aus früheren KW »
+      offenFrueher: kwAus(zustand && zustand.kw) ? ordnungFiltern(ausgabe, { ...(zustand || {}), kw: null }).filter((e) => e.offen === true && vorKw(e, zustand.kw)).length : 0 },
     rueckgabe: { anzahl: r.length, gruppen: nachBaustelle(r) },
     baustellen: baustellenOptionen([ausgabe, rueckgabe], zustand && zustand.kw),
   };
@@ -134,4 +136,12 @@ export function anfragenNachBaustelleUndKw(liste, zustand = {}) {
     }
     return { ...g, wochen: [...w.values()].sort((a, b) => (b.kw || "").localeCompare(a.kw || "")) };
   });
+}
+
+/** A2-partiels-17 : le Eintrag est-il ENTIÈREMENT avant la KW choisie ? (toutes ses semaines `kws`, sinon celle de sa date) */
+function vorKw(e, kw) {
+  const z = kwSchluessel(kw);
+  if (!z) return false;
+  const ks = e && Array.isArray(e.kws) && e.kws.length ? e.kws : [kwSchluessel(kwVon(e && e.datum))];
+  return ks.length > 0 && ks.every((k) => !!k && k < z);
 }
