@@ -7,10 +7,10 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | passe | porteur | prio | demandeur (id) | tête | bancs | md5 | liste |
 |---|---|---|---|---|---|---|---|
 | 1 | M2.nav37 | 1 | M2.chef-37 (…kw9d) | c97ac90542 | 3 | 8e686562 | travail/nav37/listes/lnv10.txt | **FAIT 05:17Z** (3/3 verts)
-| 2 | M2.nav37b | 2 | M1.ba-12 (…k0ot) | 1c7c0eeb18 | 91 | a55bc0c6 | travail/nav37/listes/ba12b.txt |
+| 2 | M2.nav37b | 2 | M1.ba-12 (…k0ot) | 1c7c0eeb18 | 91 | a55bc0c6 | travail/nav37/listes/ba12b.txt | **FAIT 05:46Z** (89/91, 2 rouges = ee18)
 | 3 | M2.nav37c | 2 | M1.ba-24 (…2tae) | 089c43b328 | 46 | 0037189a | travail/nav37/listes/t15.txt | **FAIT 05:30Z**
 | 4 | M2.nav37 | 2 | M1.ba-24 (…2tae) | d733536472 | 46 | 0037189a | travail/nav37/listes/t22.txt | **FAIT 05:50Z**
-| 5 | M2.nav37b | 2 | M1.ba-22 (…4irw) | 7d72690acd | 56 | 3026f39b | travail/nav37/listes/t07.txt |
+| 5 | M2.nav37b | 2 | M1.ba-22 (…4irw) | 7d72690acd | 56 | 3026f39b | travail/nav37/listes/t07.txt | **FAIT 05:46Z** (55/56, p086 = ee18)
 | 6 | M2.nav37c | 2 | M1.ba-22 (…4irw) | 1966b4d1b7 | 26 | 7fbf73a4 | travail/nav37/listes/t10.txt | **FAIT 05:33Z**
 | 7 | M2.nav37 | 2 | M1.ba-22 (…4irw) | 89a299742a | 28 | 9a161b76 | travail/nav37/listes/t42.txt |
 | 8 | M2.nav37b | 3 | M3.vitesse (…8lho) | f9f8e386e4 | 1 | d751f3aa | travail/nav37/listes/w1.txt |
