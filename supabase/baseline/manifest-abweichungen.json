@@ -1105,6 +1105,19 @@
       "koerper:plan_sperre_serveur_ein()",
       "koerper:plan_woche_schreiben_kern(p_tag text, p_woche jsonb, p_gelesen jsonb)",
       "koerper:plansperre_streng_codes(p_typ uuid)"
+    ],
+    "20261113432390": [
+      "funktion:dokumente_kopf_beteiligt_schluessel(p_kopf jsonb)",
+      "koerper:dokumente_kopf_beteiligt_schluessel(p_kopf jsonb)",
+      "spalte:dokumente_kopf_zeile.beteiligt"
+    ],
+    "20261113432400": [
+      "funktion:dokumente_ma_beteiligt_schluessel_an()",
+      "funktion:dokumente_ma_wurzeln_schluessel(p_key text, p_wurzeln text[], p_demo boolean)",
+      "koerper:dokumente_ma_beteiligt_schluessel_an()",
+      "koerper:dokumente_ketten_der_ids(p_ids text[])",
+      "koerper:dokumente_ma_koepfe_lesen()",
+      "koerper:dokumente_ma_wurzeln_schluessel(p_key text, p_wurzeln text[], p_demo boolean)"
     ]
   },
   "jamais": {
