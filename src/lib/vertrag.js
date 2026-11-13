@@ -109,7 +109,7 @@ export function vertragWechsel(ma, neu, ab) {
   // A.rel-paie (L-B4-W, 06.11) : DEUX gestes le même jour (clic corrigé). L'entrée qui finit déjà la veille FAIT FOI
   // — le contrat passé ne change pas ; si le nouveau contrat est le sien, le changement est annulé (entrée retirée).
   const meme = verlaufVon(ma).find((e) => e.bis === bis);
-  const verlauf = meme ? (String(meme.vertrag || "") === nach ? vorher : [...vorher, meme]) : alt ? [...vorher, { bis, vertrag: alt }] : vorher;
+  const altW = vertragSchalterAn(VERTRAGWECHSEL_RUECKWIRKEND) ? vertragAm(ma, bis) : alt; const verlauf = meme ? (String(meme.vertrag || "") === nach ? vorher : [...vorher, meme]) : altW ? [...vorher, { bis, vertrag: altW }] : vorher;   // audit-1111 L20 (interrupteur AUS) : EIN = le contrat en vigueur la veille de `ab`
   return verlauf.length ? { ...patch, vertragVerlauf: verlauf } : (ma && Array.isArray(ma.vertragVerlauf) && ma.vertragVerlauf.length ? { ...patch, vertragVerlauf: undefined } : patch);
 }
 
@@ -316,3 +316,11 @@ export function urlaubOhneVertragUnbezahlt() {
   try { return uovSchalterAn(URLAUB_OHNE_VERTRAG_SCHALTER) === true; } catch { return false; }
 }
 export function urlaubOhneVertragUnbezahltSetzen(an) { URLAUB_OHNE_VERTRAG_UNBEZAHLT = an == null ? undefined : !!an; }
+// audit-1111 L20 (MINEURE) — un vertragWechsel RÉTROACTIF (posé avant un changement existant) écrivait dans le Verlauf
+// le contrat d'AUJOURD'HUI. Interrupteur `lohn:vertragwechsel_rueckwirkend` (read_from d'app_config), AUS par défaut =
+// écriture d'avant ; EIN = vertragAm(ma, bis). Fiche : docs/schalter/lohn-vertragwechsel-rueckwirkend.md.
+// Le lecteur est posé par src/data/backendFlag.js ; sans lecteur : AUS.
+export const VERTRAGWECHSEL_RUECKWIRKEND = "lohn:vertragwechsel_rueckwirkend";
+var VERTRAG_SCHALTER = null;
+export function vertragSchalterLeserSetzen(fn) { VERTRAG_SCHALTER = typeof fn === "function" ? fn : null; }
+export function vertragSchalterAn(name) { try { return !!VERTRAG_SCHALTER && VERTRAG_SCHALTER(name) === true; } catch { return false; } }
