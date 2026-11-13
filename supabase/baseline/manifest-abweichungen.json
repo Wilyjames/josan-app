@@ -23,7 +23,7 @@
     "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)": "corps de 030100, jamais posée, règle du propriétaire (REGLES.md) ; décision M1 13.11 05:58Z"
   },
   "ausstehend": {
-    "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit. · 20261111424000 : à poser dans la MÊME pose que 424010, ordre dur 424000 → 424010 (acte de registre du train 32b, A.mig §11.22). · 20261112402100 (T21, a/t21-1112) : 9 écarts — t21_*, plan_woche_archivieren, et papierkorb_wiederherstellen_innen redéfinie par T21 (l'ancien corps, empreinte = Production, gardé sous _vor_t21) ; mesurés A.mig 12.11 09:22Z sur a/train34-1112 @808f27b1f8. · 20261112402110 (T37, a/t37-1112) : 35 écarts — table arbzg_ausnahmen (RLS, lecture authenticated), 2 constraint triggers différés sur schichten/zuweisungen, 6 fonctions arbzg_* ; interrupteur AUS (arbzg_streng_an). · 20261112402180 (T37b, a/t37b-1112) : 2 écarts — arbzg_tor_faellig() neuve (les arbzg_* redéfinies sont déjà sous 402110) ; à poser dans la même pose que 402110, après elle. · 20261111431000 (m3/perf-team-1111) : 2 écarts — team_buendel_lesen (SECURITY INVOKER, authenticated). · 20261112431350 (m2/verlauf-lohn-verdeckt-1112) : 12 écarts — 6 fonctions verlauf_lohn_* nouvelles (fonction + corps) ; sous AUS aucun objet existant ne change (corps et policies de event_log mot pour mot) ; mesurés M2.smart-f4 12.11 par m02. · 20261113431440 (A2', m2/s-lib37-waise-1113) : 23 écarts — table app_state_datei_waise, 4 fonctions app_state_datei_waise_* (SECURITY DEFINER, ni public ni anon ni authenticated), trg_97_app_state_datei_waise_demarque ; sous AUS (read_from app_state.datei_waise_eng) ; mesurés par m02 sur 7033ef0ddd.",
+    "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit. · 20261111424000 : à poser dans la MÊME pose que 424010, ordre dur 424000 → 424010 (acte de registre du train 32b, A.mig §11.22). · 20261112402100 (T21, a/t21-1112) : 9 écarts — t21_*, plan_woche_archivieren, et papierkorb_wiederherstellen_innen redéfinie par T21 (l'ancien corps, empreinte = Production, gardé sous _vor_t21) ; mesurés A.mig 12.11 09:22Z sur a/train34-1112 @808f27b1f8. · 20261112402110 (T37, a/t37-1112) : 35 écarts — table arbzg_ausnahmen (RLS, lecture authenticated), 2 constraint triggers différés sur schichten/zuweisungen, 6 fonctions arbzg_* ; interrupteur AUS (arbzg_streng_an). · 20261112402180 (T37b, a/t37b-1112) : 2 écarts — arbzg_tor_faellig() neuve (les arbzg_* redéfinies sont déjà sous 402110) ; à poser dans la même pose que 402110, après elle. · 20261111431000 (m3/perf-team-1111) : 2 écarts — team_buendel_lesen (SECURITY INVOKER, authenticated). · 20261112431350 (m2/verlauf-lohn-verdeckt-1112) : 12 écarts — 6 fonctions verlauf_lohn_* nouvelles (fonction + corps) ; sous AUS aucun objet existant ne change (corps et policies de event_log mot pour mot) ; mesurés M2.smart-f4 12.11 par m02. · 20261113431440 (A2', m2/s-lib37-waise-1113) : 23 écarts — table app_state_datei_waise, 4 fonctions app_state_datei_waise_* (SECURITY DEFINER, ni public ni anon ni authenticated), trg_97_app_state_datei_waise_demarque ; sous AUS (read_from app_state.datei_waise_eng) ; mesurés par m02 sur 7033ef0ddd. · 20261113432720 (Q6, m2/q6-je-konto-1112) : 28 écarts — table rechte_je_konto (RLS, lecture : le compte et rechte.write ; aucune écriture directe), 5 fonctions rechte_je_konto_* ; authorize et hat_recht_fuer GREFFÉS (corps de la Production + « or rechte_je_konto_gilt_fuer », retour exact par le ROLLBACK écrit) ; interrupteur AUS (read_from « rechte.je_konto ») ; posée APRÈS 420600.",
     "20261113432750": [
       "constraint:app_state_datei_waise.app_state_datei_waise_autor_quelle_check",
       "constraint:app_state_datei_waise.app_state_datei_waise_pkey",
@@ -1273,6 +1273,40 @@
       "tabelle:app_state_ma_zellen_stand",
       "trigger:app_state.trg_98_ma_zellen",
       "trigger:app_state.trg_98_ma_zellen_weg"
+    ],
+    "20261113432740": [
+      "funktion:team_fahrzeuge_lesen()",
+      "koerper:team_fahrzeuge_lesen()"
+    ],
+    "20261113432720": [
+      "constraint:rechte_je_konto.rechte_je_konto_grund_kurz",
+      "constraint:rechte_je_konto.rechte_je_konto_konto_fkey",
+      "constraint:rechte_je_konto.rechte_je_konto_liste",
+      "constraint:rechte_je_konto.rechte_je_konto_pkey",
+      "funktion:rechte_je_konto_an()",
+      "funktion:rechte_je_konto_beenden(p_konto uuid, p_recht text)",
+      "funktion:rechte_je_konto_gebbar()",
+      "funktion:rechte_je_konto_geben(p_konto uuid, p_recht text, p_bis timestamp with time zone, p_grund text)",
+      "funktion:rechte_je_konto_gilt_fuer(p_uid uuid, p_recht text)",
+      "index:rechte_je_konto_pkey",
+      "koerper:authorize(p_permission text)",
+      "koerper:hat_recht_fuer(p_uid uuid, p_recht text)",
+      "koerper:rechte_je_konto_an()",
+      "koerper:rechte_je_konto_beenden(p_konto uuid, p_recht text)",
+      "koerper:rechte_je_konto_gebbar()",
+      "koerper:rechte_je_konto_geben(p_konto uuid, p_recht text, p_bis timestamp with time zone, p_grund text)",
+      "koerper:rechte_je_konto_gilt_fuer(p_uid uuid, p_recht text)",
+      "policy:rechte_je_konto.rechte_je_konto_lesen",
+      "recht:rechte_je_konto anon",
+      "recht:rechte_je_konto authenticated",
+      "recht:rechte_je_konto service_role",
+      "spalte:rechte_je_konto.bis",
+      "spalte:rechte_je_konto.gegeben_am",
+      "spalte:rechte_je_konto.gegeben_von",
+      "spalte:rechte_je_konto.grund",
+      "spalte:rechte_je_konto.konto",
+      "spalte:rechte_je_konto.recht",
+      "tabelle:rechte_je_konto"
     ]
   },
   "jamais": {
