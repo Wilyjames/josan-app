@@ -251,3 +251,4 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 
 ## Mise à jour 12:17Z — tête candidate du 37 @e40a89899d (registre problemMelden d'avant T03 v2 + Gate Sweep + kette)
 - 35 têtes en merge à blanc : 34 inchangées. a2-plan @b471f973cb : 2 conflits NEUFS, WORTLAUT-ABDECKUNG.md et LIENS-LAUF-4.json (fichiers générés : régénérés au gel par les outils officiels, ou merge de e40a par le porteur).
+- 11c · torWache/MA @c35045cfbb (432530) : RENDU …ejb1 : node 1551, 0 rouge neuf ; nav 265 en file. Merge à blanc sur e40a : conflits mécaniques (ETAT-CIBLE, w4-reihenfolge, manifest).
