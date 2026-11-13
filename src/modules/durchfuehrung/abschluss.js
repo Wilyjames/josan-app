@@ -271,9 +271,9 @@ export function abschlussDatenJeSchicht(liste, statusVon = () => "", istZeiten =
     const g = je.get(k);
     g.personen += 1;
     const rec = karte.istFuer(z);
-    if (rec && String(rec.von || "").trim() && String(rec.bis || "").trim()) g.mitZeit += 1;
+    if (rec && String(rec.von || "").trim() && String(rec.bis || "").trim()) g.mitZeit += 1; if (z.status !== "nicht_durchgefuehrt") { g.dehors = (g.dehors || 0) + 1; if (rec && String(rec.von || "").trim() && String(rec.bis || "").trim()) g.dehorsMitZeit = (g.dehorsMitZeit || 0) + 1; }   // FAUTE-A2-partiels-05 (13.11) : Q27 réclame le réel de « la personne qui était dehors » — un « nicht durchgeführt » n'y était pas ; exiger son Ist-Zeit gardait l'Ampel rouge pour toujours, ou forçait des heures fausses (abwesend_mit_zeit)
   }
-  return [...je.entries()].map(([k, { z0, personen, mitZeit }]) => {
+  return [...je.entries()].map(([k, { z0, personen, mitZeit, dehors = 0, dehorsMitZeit = 0 }]) => {
     const st = String(statusVon(z0.block, z0.tag) || "").trim();
     // 03.09.2026 (rejeu des « sains ») — Q27 : à partir de la bascule, le réel
     // se réclame de CHAQUE personne constatée, pas d'une seule. Avant elle,
@@ -284,7 +284,7 @@ export function abschlussDatenJeSchicht(liste, statusVon = () => "", istZeiten =
       durchgefuehrt: (offen.get(k) || 0) === 0,
       statusGesetzt: !!st,
       teamErfasst: personen > 0,
-      zeitenErfasst: pflicht ? (personen > 0 && mitZeit === personen) : mitZeit > 0,
+      zeitenErfasst: pflicht ? (personen > 0 && dehorsMitZeit === dehors) : mitZeit > 0,   // FAUTE-A2-partiels-05 : avant la bascule, mot pour mot
       // LN et matériel ne sont pas connus d'ici : on ne les invente pas.
       lnNoetig: false };
   });

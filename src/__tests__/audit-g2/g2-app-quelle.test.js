@@ -87,7 +87,7 @@ describe("AUD-D05-G2-008 · le board ne relance pas les absents ; AUD-D07-G2-007
     expect(BOARD).toContain("nochWartend(z).length > 0");
   });
   it("PraesenzKontrolle juge « bestätigt » et n'inscrit pas l'adresse de connexion", () => {
-    expect(PK).toContain('if (status === "bestaetigt") {');
+    expect(PK).toContain('if (pruefungGilt(status)) {'); expect(PK).toContain('export function pruefungGilt(status) { return status === "bestaetigt" ||');   // 13.11 OUI M1 (…5maz) : FAUTE-A2-partiels-11 — « bestätigt » reste toujours jugé
     expect(PK).toContain("bestaetigenPruefung({ g, datumIso: gruppenDatum(g),");
     expect(PK).toContain("wer: akteurAnzeige || null");
   });
