@@ -109,3 +109,7 @@ puis, dans l'ordre de montage, les listes navigateur de chaque wagon.
 - LohnBereich.jsx : 4 wagons maintenant. Ordre M1 : ba-03 → a2-durch → T32 ; A2-partiels à placer (question à M1). abschluss/logic.js : a2-durch ET A2-partiels.
 - Revert T18 dans s-wagons37b (ca94bc5303) : essai à blanc T18 @cb8000f4a5 puis ca94, et l'ordre inverse : les migrations et scripts/sicherung de T18 RESTENT (2c794a57a5 n'est pas dans le wagon T18). Pas de piège.
 - Fichiers générés à régénérer au gel (outils officiels) : WORTLAUT-ABDECKUNG.md (wortlaut-abdeckung.mjs), ANKER-APP-A-POSER.md (leser-anker-poser.mjs), LIENS-*.json (kette).
+
+## Décision M1 09:54Z — LohnBereich.jsx et abschluss/logic.js
+Ordre : ba-03 paie → a2-durch → A2-partiels → T32, un par un. Après chaque wagon : lecteurs de LohnBereich.jsx et de abschluss/logic.js rejoués.
+Un conflit sur abschluss/logic.js se résout DANS LA BRANCHE DU PORTEUR (A2-partiels refait son merge sur la tête du 38), jamais à la main dans le train.
