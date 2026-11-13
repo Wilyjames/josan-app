@@ -241,3 +241,8 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 - Preuve sous piège v2 : base → design.klassen-existieren ROUGE (seule entrée « JosanVorwarnung.jsx: .jv-namen »), hotfix-1311-vorwarnung-gruppe vert ; tête → 2/2 fichiers, 13/13, tentatives 0.
 - lecteurs-complets 3d15475f77..979084b845 : 1913 (md5 eeee320c, travail/M1.ba-24/lecteurs-jvnamen-979084b845.txt) — NON joués (régime économe) → au montage.
 - 34 · OUI M1 12:08Z pour @979084b845 ; les 1913 lecteurs se jouent AU MONTAGE du 38.
+
+## 28 + 31 fusionnés (a2-plan) — 12:14Z
+- m2/a2-plan-09-nacht-1113 @b471f973cb (RENDU …7jdo) = nuit ArbZG (31) + merge de a/train37 @3d15475f77 + FAUTE-14 (28) SANS App.jsx. Merge à blanc PROPRE sur @3d15475f77. Morceau App.jsx de FAUTE-14 : travail/a2-plan/faute14-App.jsx.diff (à poser par MOI pendant mon tour App.jsx).
+- Bancs ciblés : ArbZG 1623/1624, 14 : 2145/2149 ; kontrollen ② bis = base ; 3 rouges attendent la ligne App.jsx (27/27 avec le diff). ⇒ le wagon fusionné monte EN DERNIER, avec T4-02, quand j'ai le jeton App.jsx.
+- ⚠ src/lib : jeton n°9 = arbzg.js, arbzgSchreiben.js, planungsAssistent.js. La tête touche AUSSI src/lib/duplikationFrisch.js (existant) et crée src/lib/duplikatNeuZuordnen.js (FICHIER NEUF), tous deux de FAUTE-14 (85c1d959cd, 117606bb42) : hors jeton n°9 → question M1. OUI s-lib37 demandé par le porteur.
