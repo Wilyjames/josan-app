@@ -1,0 +1,9 @@
+HOTFIX ArbZG GF, règle du propriétaire (17:11Z) « au plus 4 jours de suite par personne ET PAR BAUSTELLE » — 20261113432650 (A.mig, 13.11.2026).
+Remplace 432640 (RETIRÉE, jamais posée : registre staging et prod, M4 17:14Z). Les sondes et la fiche 432640 sont caduques.
+Porteur M2.s-wagons37b, m2/hotfix-arbzg-gf-1113 @d66f09b29c. Fichier supabase/migrations/20261113432650_hotfix_arbzg_ausnahme_4_tage_je_baustelle.sql, md5 0fe4aab8f0f2fdc69cdb34ac4e2d5574.
+Objets : colonne arbzg_ausnahmen.baustelle (text, null pour les anciennes lignes) ; NEUVES arbzg_ausnahme_setzen_bs, arbzg_ausnahme_setzen_ref_bs, arbzg_ausnahmen_tage_bs ; arbzg_ausnahme_setzen (4-arg) = appel de _bs avec null. _ref et _tage (432610) non touchées.
+Pose : M4 seul, APRÈS 432610, staging puis prod. GARDES_432650 (7 vraies, sinon on ne pose pas) ; DIAG_432650 (information) ; APRES_432650 (8 vraies).
+Essai A.mig (PG16 local, bouchons, 402180 + 432610 posées) : pose ×2 OK ; GARDES 7/7, APRÈS 8/8.
+Cas : 4 même Baustelle OK ; 5e refusé (même avec « main  koridor » pour « Main KORIDOR », par _bs et _ref_bs) ; autre Baustelle le 5e jour OK ; même jour même Baustelle OK ; 4-arg et _ref 4-arg bornées sur le groupe sans Baustelle (vide = sans) ; pont 2+1+2 même Baustelle refusé, autre Baustelle OK ; trou puis 4 OK ; tage_bs sans droit 42501 ; _ref_bs sans droit + ref inconnue 42501 ; anon refusé sur les 3 neuves.
+Verrou : deux transactions simultanées (4e et 5e jour, même Baustelle) → la 2e attend puis est refusée ; 4 jours.
+Retour : rejouer le bloc arbzg_ausnahme_setzen de 402180 (corps b16dd61c) ; drop des 3 fonctions _bs ; la colonne reste (aucun DELETE, inerte).
