@@ -2,8 +2,8 @@
 //  FICHIERS ORPHELINS (13.11.2026, M2.s-lib37 ; constat M1.ba-04 …srks ; mesure prod de M2 : 13 file:* sans
 //  référence, lisibles par les 15 Dispo). Migration MIG ci-dessous, interrupteur read_from["app_state.datei_waise_eng"].
 //  Monde = toutes les migrations + seed + droits de PRODUCTION, 15 profils Dispo + 1 MA (droits-fuites/_basis.js).
-//   ① AUS = aujourd'hui : pour 5 fichiers (orphelin, référencé app_state, référencé colonne, AU de Krankmeldung,
-//      fichier du MA), les lecteurs sont les MÊMES que dans un monde SANS la migration ;
+//   ① AUS = aujourd'hui : pour 9 fichiers (orphelin, référencés app_state — state:ln, baustellenfotos, dokumente,
+//      chat —, référencés colonne, AU de Krankmeldung, fichier du MA), les lecteurs sont les MÊMES que dans un monde SANS la migration ;
 //   ② AN : l'orphelin ne se lit que par son auteur et Admin/GF (sonder.vollzugriff) ;
 //   ③ AN : un fichier référencé par une autre valeur app_state, par une COLONNE de table
 //      (arbeitsunfaelle.foto_datei, ln_dateien.datei_key) ou l'AU d'une Krankmeldung : lecteurs inchangés ;
@@ -26,6 +26,9 @@ const F = {
   lnspalte: "lnkey-11111111-aaaa-4bbb-8ccc-000000000004",
   krank: "au-11111111-aaaa-4bbb-8ccc-000000000005",
   ma: "maeigen-11111111-aaaa-4bbb-8ccc-000000000006",
+  fotos: "bfoto-11111111-aaaa-4bbb-8ccc-000000000007",
+  doku: "doku-11111111-aaaa-4bbb-8ccc-000000000008",
+  chat: "chatanh-11111111-aaaa-4bbb-8ccc-000000000009",
 };
 const blob = JSON.stringify({ name: "x.jpg", type: "image/jpeg", data: "data:image/jpeg;base64,RVJGVU5ERU4=" });
 
@@ -37,6 +40,10 @@ async function saeen(db) {
   await q("insert into public.app_state (key, value, version) values ('state:ln', $1, 1) on conflict (key) do update set value = excluded.value", [JSON.stringify([{ id: "ln-1", dateiId: F.appstate }])]);
   await q("insert into public.app_state (key, value, version) values ('state:antraege', $1, 1) on conflict (key) do update set value = excluded.value",
     [JSON.stringify([{ id: "a-1", typ: "krank", maId: "anna-a", fileId: F.krank, von: "2026-11-02", bis: "2026-11-03" }])]);
+  // les références « sans juge nommé » que M2 a nommées (03:24Z) : Baustellenfotos, Dokumente, un chat
+  await q("insert into public.app_state (key, value, version) values ('state:baustellenfotos', $1, 1) on conflict (key) do update set value = excluded.value", [JSON.stringify({ "bs-1": [{ id: "p-1", fileId: F.fotos }] })]);
+  await q("insert into public.app_state (key, value, version) values ('state:dokumente', $1, 1) on conflict (key) do update set value = excluded.value", [JSON.stringify([{ id: "d-1", dateiId: F.doku }])]);
+  await q("insert into public.app_state (key, value, version) values ('chat:konv:team-1', $1, 1) on conflict (key) do update set value = excluded.value", [JSON.stringify([{ id: "m-1", text: "Foto", anhang: { fileId: F.chat } }])]);
   await q("insert into public.app_state (key, value, version) values ('state:fileindex', $1, 1) on conflict (key) do update set value = excluded.value", [JSON.stringify(Object.values(F))]);
   // une table neuve qui tient un id en colonne (comme arbeitsunfaelle de 418460) : couverte par le catalogue
   await q("create table if not exists public.arbeitsunfaelle (id uuid primary key default gen_random_uuid(), foto_datei text)");
@@ -71,7 +78,7 @@ describe("orphelins file:* — AUS = aujourd'hui", () => {
   it("témoin : sans la migration, l'orphelin est lu par les 15 Dispo (la faute)", () => {
     expect(vorher.waise).toEqual([...DROLES].sort());
   });
-  it("① AUS : les lecteurs des 6 fichiers sont identiques au monde SANS la migration", async () => {
+  it("① AUS : les lecteurs des 9 fichiers sont identiques au monde SANS la migration", async () => {
     await schalter(mit, false);
     expect(await alleLeser(mit)).toEqual(vorher);
   });
@@ -95,6 +102,9 @@ describe("orphelins file:* — AN", () => {
     expect((await mit.query("select count(*)::int n from public.ln_dateien where datei_key = $1", [F.lnspalte])).rows[0].n).toBe(1);
     expect(nachher.lnspalte).toEqual(vorher.lnspalte);
     expect(nachher.lnspalte.length).toBeGreaterThan(3);
+  });
+  it("③ référencés par state:baustellenfotos, state:dokumente et un chat : lecteurs inchangés", () => {
+    for (const k of ["fotos", "doku", "chat"]) { expect(nachher[k], k).toEqual(vorher[k]); expect(nachher[k].length, k).toBeGreaterThan(3); }
   });
   it("③ l'AU d'une Krankmeldung référencée (cas témoin ba-04) garde SES lecteurs", () => {
     expect(nachher.krank).toEqual(vorher.krank);
