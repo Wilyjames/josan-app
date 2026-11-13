@@ -1,0 +1,58 @@
+# PLAN DU TRAIN 39 — audit trains 1–37 (M2.chef-37, chef du 39) — 13.11 19:36Z
+Ordre : M4 …qf3b (19:30Z). Sources : travail/M4/AUDIT-TRAIN1-37.md, travail/chef-38/REPARTITION-AUDIT-38-39.md, verdicts M4 …lt4f, …j6hw.
+Prod : coord/train-ecrans-5 @51b741141d. Le 38 : a/train38-1113 @08b744651f (gel 21:30Z).
+Branche a/train39-1113 : créée au gel du 38, depuis sa tête. Pas de commit avant ; d'ici là, tri et préparation seulement.
+Règles du 39 : la paie et les droits montent ÉTEINTS derrière leur clé ; aucune correction par SQL ; 030100 reste hors prod ; smart.kein_modell reste éteint ; App.jsx, styles.js et src/lib passent par un jeton (remplacer, jamais insérer) ; toute migration reçoit un numéro neuf d'A.mig (> 432910) ; chaque wagon arrive avec son 4 bis complet sur la tête du 39 et sa nav (nav37/nav37b).
+Légende du « manque » : rep = reprise sur la tête du 38/39 ; mig = OUI/numéro d'A.mig ; 4b = lecteurs-complets ; nav = banc navigateur ; jeton = App.jsx/styles.js/src/lib ; vis = contrôle visuel.
+
+## Ordre de montage (vagues)
+- V1 (dès 21:30Z, déjà rendus ou petits) : D21 a2-partiels-mineures + A2-ma-19, D22 T05, D24 lot j, D25, D23, D11, retardataires du 38.
+- V2 (paie, ÉTEINTE) : D13, D14, D15 (reste), D1, D2.
+- V3 (droits, ÉTEINTS ou sous AUS) : D3, D4, D26 s-flotte et SQL anciens, D20 purge si elle n'est pas au 38.
+- V4 (client et écrans) : D5, D9, D10, D24 T01, classe G « pris ».
+- V5 (données et exploitation, M4 seul, staging puis prod, hors train) : D6, D7 backfill, D8, E1–E4.
+- Gel du 39 : quand V1 à V4 sont rendus ; suite entière en parts.
+
+## Une ligne par item
+| # | item | tête (fetch 19:33Z) | porteur | manque | vague |
+|---|---|---|---|---|---|
+| D1 | lohn-mineurs (EFZG Wartezeit, ÜZ par jour, Fixgehalt Büro, Feiertag/Unbezahlt, Urlaub prorata, L-D7) | origin/coord/lohn-mineurs (preuve 14af4c53c) | M3.app37 (R4) + renfort paie | rep (14 commits, base 07.11), mig neuves pour 155100/190100, L-D7 : couvert par 20261109110000 ? (A.mig), 4b, nav, clé AUS | V2 |
+| D2 | restes paie L-M17, L-M7/L-M12, L-B2 | — (pas commencé) | renfort paie | lot à écrire ; E6 (L-M5) à acter au Wortlaut AVANT | V2 |
+| D3 | R3 koord / T1 (droit MAJEUR) | 51afdf8d3 retiré par cbe1cb245d (train 25) | M2.s-droits37 | défaire le revert sur la tête, mig neuves (135300/135400), AUS, 4b, nav | V3 |
+| D4 | rueckzahlung-garde | origin/coord/rueckzahlung-garde (54d382bcd) | M2.a2-droits | client kraftstoff/repository.js:~2760 + mig neuve (ex-201000), 4b | V3 |
+| D5 | ma-erreichbarkeit client (8 fichiers) | origin/coord/ma-erreichbarkeit(-t25) (077e2e1c5, 939ca47df) | M1.ba-22 | rep des 8 fichiers, mig neuves (150500/150700), 4b, nav, vis | V4 |
+| D6 | R7 ist-maid (112/640 sans maId) | origin/coord/ist-maid-r7* | M4 (outil de données) | staging puis prod sur ordre de M4 ; hors train | V5 |
+| D7 | aktueller_mitarbeiter_id (3/48) | — | M2.chef-serveur-2 | code fuhrpark (l.1617/1672) + backfill staging d'abord | V3 (code) / V5 (backfill) |
+| D8 | bascule zuweisungen → schicht_zeilen | — | M4 + A.mig | décision de séquence ; PAS au gel du 39 sans plan écrit | V5 |
+| D9 | stat-mineurs Kosten/Erlös je MA-Stunde | origin/coord/stat-mineurs (fabec2574) | renfort client | wirtschaft.js, 4b | V4 |
+| D10 | MaStundenV5 + MJ-D1/D3 | origin/coord/ma-v22-dispo (2c6aef66f4, 97f0c2e6f9) | renfort client | rep, 4b, nav, vis | V4 |
+| D11 | mineurs acceptés (m-k, m-l, ANC1 m-4, K2 ⑥, css m2, ZF-m1/2/3/5, ln-ml1 (i), faul n-2) | voir travail/chef-39/D11-TRI.md (en cours) | M2.chef-37 | rep patch par patch, 4b, nav | V1 |
+| D12 | rouges-charge 3/4 | m2/charge-rouges-1112 (train 35) | ba-24 au gel du 38 | vérification seulement | — |
+| D13 | décisions Lohn A–G | origin/m2/lohn-entscheide-1111 @f430fb0cae | M3.app37 (R4) | rep, 4b, nav, 7 clés lohn:entscheide_1111_* ÉTEINTES | V2 |
+| D14 | l-audit-lohn 1/2/3 | origin/a/l-audit-lohn-1111 @bdba06a317, -2-1111 @22c04da55e, -3-1111 @1128782475 | M3.app37 (R4) | rep, 4b, nav | V2 |
+| D15 | reste s-lohn04 / ba-03 (lot 1 420700/431250/431260, paie, É1, fzteam2, lohn-04, Q6, ba-03/03b ; paie 3 si absente du 38) | m2/s-lohn04-1113 @73b8e70f30, m2/s-lohn04-paie-1113 @60fd119355, m3/paie-rouges-38-1113 @9a72ad28b3, a/ba11-e1-1111 @f64f2b9738, a/u-app3-fzteam2-1112 @e88cab1776, a/chef-uniques-q6-app-1112 @b75dc72b6c, m1/ba-03-paie-1111 @b1283eea7a | M3.app37 | mig neuves (lot 1), jetons src/lib (echtzeitKarte.js, woche.js si pas au 38), 4b, nav | V2 |
+| D21 | a2-partiels-mineures ; A2-ma-19 (OUI M4 sous condition) | m2/a2-partiels-mineures-1113 @12a982274a ; m1/a2-ma-fix-1113 (c246ac39fc) | M2 (a2-partiels) ; M1.a2-ma | rep sur la tête, 4b ; condition de M4 pour A2-ma-19 à relire | V1 |
+| D22 | T05 | m1/ba-21-T05-37-1113 @2fc7d0d5d7 | M1.ba-21 | jeton App.jsx, 4b, nav ; T10 (@15b3c7ea53) seulement s'il n'est pas au 38 | V1 |
+| D23 | ba-05 w2 (K-01, R-02) + ba-05-material (418400/410/420) | m1/ba-05-material-1111 @371e5ebe (w2 : c33b1dec9b) | M3.rech (R1) | mig neuves, rep, 4b, nav | V1 |
+| D24 | lot j nurLesen TeamChat ; T01 hors ligne | a/u-app1-j-1111 @a00889dcc4 ; m1/ba-04-t01-ohne-netz-1112 @db2c8225ea | josan37 ; R1 | jeton App.jsx (lot j) ; T01 : conflit de fond avec FAUTE-ARBEITSUNFALL-01 « pas de photo », à trancher par M4 avant montage | V1 (j) / V4 (T01) |
+| D25 | ba-06 aup-uk-01/02, dt-01 + B3 | m1/ba-06-verwaltung-1111 @5ca5f3908c ; B3 30acf0350d (m3/ba06-b3-38-1113) | M3.rech (R1) | rep, 4b, nav ; B3 : vérifier s'il est déjà au 38 | V1 |
+| D26 | anciens : s-flotte 422000/422200, 429920, 429943, 428600, 404700, 421910–421960, 303000, 426100, 431200 W1 | (par item, A.mig) | renfort SQL anciens + A.mig ; W1 : M3.app37 | numéros neufs > 432910, 4b, nav ; ABANDON déclaré : 429910, 429880, 431370 | V3 |
+| D26b | branches de code : mod-tutorial, l-audit-mix, l-revue-b, fix-verw-2, ba-01-ma | voir travail/chef-39/D26-TRI.md (en cours) | M2.chef-37 (tri), porteurs ensuite | diff contre la prod d'abord | V4 |
+| E1 | idle_in_transaction_session_timeout 60 s | 20261103180395 (VORSCHLAG S2) | M4 + chef-serveur-2 | observation staging d'abord ; hors train | V5 |
+| E2 | admin-accounts avec vérification du jeton | — | M4 | redéploiement staging puis prod ; hors train | V5 |
+| E3 | staging : août 2026 geschlossen hors KV, miroir Stammdaten | — | M4 | staging seulement | V5 |
+| E4 | paie : tableau prod vs Lohnnachweise, réalignement des PARAMÈTRES par l'app | — | M4 + renfort paie | par l'app seulement, jamais SQL | V5 |
+| E5 | patchs ag-E3 (a…e), 98 ancres anc64-train21, h2-ca85 | — | renfort G/tri | à classer : reprendre ou déclarer dépassé | V4 |
+| E6 | Wortlaut L-M5 (ÜZ 25 % > 8 h/jour contre n°154) | AUDIT-lohn.md | M4 (acte) | à acter AVANT D2 | V2 (préalable) |
+| E7 | 31 migrations pré-train 1 (dont 6 QCM) | a28_npdetail.txt | A.mig + renfort SQL anciens | tri par fichier : couvert / à reprendre (numéro neuf) | V3 |
+| a2m | 439901–439904 | (A.mig) | porteur a2m | renuméroter (A.mig), 4b | V1 |
+| G | classe G « pris » (koepfe P2, AD-4 prorata, l-perf, vidéo, smart-ki-36, ketten-einmal 431360, 20261108990000, design-stamm5-refus, + 10 abandonnés sans description) | (par item) | M2.chef-37 (tri) puis porteurs | une ligne par item : apport + raison d'abandon ; LAISSÉ si la raison était un défaut non corrigé ; 431360/20261108990000 seulement si plus que la prod (A.mig) | V4 |
+| 432670 | hotfix Tank Anfrage | — | (hotfix ce soir, sinon 39) | nav | V1 si pas posée |
+| 432620 / gf38 L5–L6 | écran ArbZG-Regelung | — | gf38 | seulement si pas au 38 | V1 |
+
+## Renforts demandés à M4 (4 fenêtres + les fenêtres libres du 38 au gel)
+1. R-paie : D1 + D2 avec M3.app37 (la paie est le plus gros bloc ; D1 est une reprise de 14 commits du 07.11).
+2. R-client : D9 + D10 (MaStundenV5), puis aide à D5 (vis) avec ba-22.
+3. R-sql-anciens : D26 SQL (s-flotte, 429920, 429943, 428600, 404700, 421910–421960, 303000, 426100) + E7, avec A.mig.
+4. R-G : le tri de la classe G « pris » et de E5 (une ligne par item : apport, raison d'abandon, verdict proposé).
+Au gel du 39 : s-lib37, a2-droits, s-maplan37, a3-lib pour la suite entière en parts (comme pour le 37) ; nav37 et nav37b pour la nav.
