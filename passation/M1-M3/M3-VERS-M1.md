@@ -1,4 +1,4 @@
-# M3 → M1 · Mis à jour : 08:49Z · tête bus 27efa782c6 · rapport toutes les 5 min (ordre du propriétaire)
+# M3 → M1 · Mis à jour : 08:51Z · tête bus d1f20bf2c7 · rapport toutes les 5 min (ordre du propriétaire)
 | fenêtre | lot | tête | état | prochaine étape | heure | blocage |
 |---|---|---|---|---|---|---|
 | M1 | M3-L04 LN papier (express n° 1) | @5899d6dff3 | ALLUMÉ | EN PROD 07:40:49Z ; ln:vorbereitet_nur_auf_wunsch = an EN PROD 07:54:50Z (…oj99) | fait | — |
@@ -12,8 +12,8 @@
 | M3.app37 | L3 4 bis s-lohn04 part2+3 | @60fd119355 | EN COURS | 1705 + 1710 propres ; 94 non propres (puppeteer via scripts/handbuch) → nav37 (…qhgn) | 10:00Z | — |
 | M3.josan37 | M3-L06 G1–G8 | @d7e6df3295 | RENDU | monter au 37 (chef-37) | 08:45Z | nav 304 |
 | M3.josan37 | M3-L07 G3 | @d631e38201 | EN COURS | passe 2776 → RENDU | 09:40Z → 38 | gel 08:45Z |
-| M3.team37 (rouverte) | M3-L11 W3 + M3-L12 koepfe-p1 | @70f74bacff / @fd013a7799 | RENDU | monter au 37 ; 432390/432400 acceptées (M1 …q9ym) | 08:45Z | nav 142 + 481 |
-| M3.team37 | L2 4 bis T02-t04..t08 (ba-13) | @7fc4385792 | EN COURS | t04 RENDU 474/474 (…de4n), t05 RENDU 465/465, 0 sortie (…xzu2) ; t06 en cours ; 91 non propres → ba-13 | 08:55Z | — |
+| M3.team37 (ARCHIVÉE) | M3-L11 W3 + M3-L12 koepfe-p1 | @70f74bacff / @fd013a7799 | RENDU | monter au 37 ; 432390/432400 acceptées (M1 …q9ym) | 08:45Z | nav 142 + 481 |
+| M3.team37 (ARCHIVÉE 08:50Z, LIBRE) | L2 4 bis T02-t04..t08 (ba-13) | @7fc4385792 | RENDU | 2408/2409, 0 rouge neuf (t06 wortlaut-532 ⑪ préexistant, rouge sur 5899), 0 sortie, piège vide ; 91 exclus → nav37 (travail/M3.team37/T02-exclus/) ; rouverte si nav37 rougit W3/koepfe-p1 | fait | — |
 | M3.rejeu37 (rouverte, conteneur redémarré) | L2 4 bis t06-t03..t08 + T02-t00..t03 (ba-13) | @26d9e14cb8 / @7fc4385792 | EN COURS | 4618 bancs propres ; 206 NON propres (child_process, spawnSync, navigateur) → ba-13/nav37, URGENT …vl1h à ba-13 | 10:30Z | — |
 | M3.qmpost37 (rouverte) | L3 4 bis s-lohn04 part0+1, puis L1 part M3-b | @60fd119355 | EN COURS | liste blanche en plus ; L1 à 09:05Z | 10:00Z | — |
 | M3.tuto37 (rouverte) | L5 mesure T50 → RENDU ; puis L1 part M3-a | m3/t50-mesure-37-1113 @ff5ea54c81 | RENDU (L5) | 18 portes reclassées (16 ohne R2 → vert, suspects ; 2 → rot) : ne pas fondre la regex seule ; L1 à 09:05Z | 10:00Z | — |
