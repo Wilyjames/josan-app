@@ -11,8 +11,9 @@
 --  CE QUE FAIT CETTE MIGRATION (rien n'est retiré à personne → pas d'interrupteur serveur,
 --  cadre A.mig ③) :
 --   ① droit NEUF lohn.urlaubkuerzung_entscheiden au catalogue (standard lohn, master ; master
---      inamovible), donné à la pose aux rôles qui portent AUJOURD'HUI schreiben.lohn
---      (requête lue à la pose, pas une liste recopiée) et à administrator ;
+--      inamovible), donné à la pose au rôle lohn (le Lohnmanager) et à administrator SEULEMENT
+--      (décision M4 22:43Z n3qj, mot du propriétaire « le Lohnmanager ») ; la Geschäftsführung
+--      ne le reçoit PAS d'office (question au propriétaire par M4 ; sinon l'écran des droits) ;
 --   ② la clé neuve state:urlaubkuerzung : lecture ENTIÈRE par ce droit (lesematrix, scharf) ;
 --      écriture par le bereich « lohn » (schreibmatrix), comme la Lohn-Freigabe ;
 --   ③ une garde (trigger) sur state:urlaubkuerzung : sans le droit → 42501 ; une entrée dont le
@@ -29,6 +30,7 @@
 --
 --  RÜCKWEG :
 --   drop trigger if exists trg_17_urlaubkuerzung_garde on public.app_state;
+--   select public.dokumente_probe_wachen_angleichen();
 --   drop function if exists public.urlaubkuerzung_garde();
 --   delete from public.app_state_lesematrix where grundschluessel = 'state:urlaubkuerzung';
 --   delete from public.app_state_schreibmatrix where grundschluessel = 'state:urlaubkuerzung';
@@ -51,12 +53,8 @@ begin
     on conflict (recht) do nothing;
   end if;
   if v_erster then
-    insert into public.role_permissions (rolle, permission)
-    select distinct rp.rolle, 'lohn.urlaubkuerzung_entscheiden'
-      from public.role_permissions rp
-     where rp.permission = 'schreiben.lohn'
-    on conflict do nothing;
     insert into public.role_permissions (rolle, permission) values
+      ('lohn',          'lohn.urlaubkuerzung_entscheiden'),
       ('administrator', 'lohn.urlaubkuerzung_entscheiden')
     on conflict do nothing;
   end if;
@@ -100,7 +98,10 @@ begin
   end if;
   begin
     v_neu := coalesce(new.value::jsonb, '{}'::jsonb);
-    v_alt := case when tg_op = 'UPDATE' then coalesce(old.value::jsonb, '{}'::jsonb) else '{}'::jsonb end;
+    -- v2 (A.mig 1y07 ①) : un UPSERT lance d'abord le BEFORE INSERT ; on relit la ligne existante, sinon
+    -- toute décision INCHANGÉE d'un mois clos serait jugée « changée » et bloquerait chaque écriture.
+    v_alt := case when tg_op = 'UPDATE' then coalesce(old.value::jsonb, '{}'::jsonb)
+                  else coalesce((select s.value::jsonb from public.app_state s where s.key = new.key), '{}'::jsonb) end;
   exception when others then
     raise exception 'Urlaubskürzung: Wert unlesbar' using errcode = '22P02', hint = 'urlaubkuerzung_form';
   end;
@@ -130,3 +131,12 @@ create trigger trg_17_urlaubkuerzung_garde
   before insert or update on public.app_state
   for each row when (new.key in ('state:urlaubkuerzung', 'demo:state:urlaubkuerzung'))
   execute function public.urlaubkuerzung_garde();
+
+-- ④ la sonde recopie les déclencheurs de app_state (A.mig 1y07 ② ; comme 20261111420900 / 432670 ③) --------
+do $probe$
+begin
+  if to_regprocedure('public.dokumente_probe_wachen_angleichen()') is not null then
+    perform public.dokumente_probe_wachen_angleichen();
+  end if;
+end
+$probe$;

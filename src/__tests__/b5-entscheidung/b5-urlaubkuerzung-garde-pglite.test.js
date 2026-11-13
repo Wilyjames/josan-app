@@ -3,7 +3,7 @@
 //  state:urlaubkuerzung : avec le droit lohn.urlaubkuerzung_entscheiden → écrit et lu ;
 //  sans le droit (15 profils + MA) → 42501 ; mois clos → 42501 ; anon → 42501 ;
 //  MUTANT (monde sans la migration) : un profil sans le droit écrit → le banc le voit.
-//  Le droit est donné aux porteurs de schreiben.lohn ; rien n'est retiré à personne.
+//  Le droit va au rôle lohn + administrator (décision M4 n3qj) ; rien n'est retiré à personne.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -40,13 +40,12 @@ beforeAll(async () => { alt = await basisAufbauen({ ohne: [MIG] }); neu = await 
 afterAll(async () => { await alt?.close(); await neu?.close(); });
 
 describe("B5 · migration 433060 : le droit, la clé, la garde", () => {
-  it("le droit neuf va aux porteurs de schreiben.lohn (+ administrator) ; schreiben.lohn ne bouge pas", async () => {
-    const [vorher, nachher] = [await schreibLohn(alt), await schreibLohn(neu)];
-    expect(nachher).toEqual(vorher);
-    const r = await recht(neu);
-    for (const x of vorher) expect(r).toContain(x);
-    expect(r).toContain("administrator");
+  it("le droit neuf va au rôle lohn + administrator SEULEMENT (décision M4 n3qj) ; la Geschäftsführung ne l'a pas d'office ; schreiben.lohn ne bouge pas", async () => {
+    expect(await schreibLohn(neu)).toEqual(await schreibLohn(alt));
+    expect(await recht(neu)).toEqual(["administrator", "lohn"]);
     expect(await recht(alt)).toEqual([]);
+    await leeren(neu); await oeffnen(neu);
+    expect((await schreiben(neu, "chefin", eintrag("2026-10"))).hint).toBe("urlaubkuerzung_recht");
   });
   it("lohn (porteur) : écrit, puis relit ; mois ouvert", async () => {
     await leeren(neu); await oeffnen(neu);
@@ -77,6 +76,27 @@ describe("B5 · migration 433060 : le droit, la clé, la garde", () => {
     const r = await schreiben(neu, "lohn", eintrag("2026-10", { status: "zurueckgenommen" }));
     expect(r).toEqual({ code: "42501", hint: "urlaubkuerzung_monat_zu" });
     await oeffnen(neu);
+  });
+  it("UPSERT (comme src/supabase.js) : une décision INCHANGÉE d'un mois clos + une décision neuve d'un mois ouvert → OK (A.mig 1y07 ①)", async () => {
+    await leeren(neu); await oeffnen(neu);
+    expect(await schreiben(neu, "lohn", eintrag("2026-10"))).toBe("ok");
+    await schliessen(neu, "2026-10");
+    const mitNeu = { ...eintrag("2026-10"), "b6|2026": { ...eintrag("2026-12")["b5|2026"], maId: "b6" } };
+    expect(await schreiben(neu, "lohn", mitNeu)).toBe("ok");
+    await oeffnen(neu);
+  });
+  it("MUTANT v1 (v_alt = '{}' sur INSERT) : le même upsert est refusé → le banc le voit", async () => {
+    const sql = fs.readFileSync(path.join(process.cwd(), "supabase/migrations", MIG), "utf8");
+    const v1 = sql.replace(/else coalesce\(\(select s\.value::jsonb from public\.app_state s where s\.key = new\.key\), '\{\}'::jsonb\) end;/, "else '{}'::jsonb end;");
+    expect(v1).not.toBe(sql);
+    await neu.exec(v1);
+    try {
+      await leeren(neu); await oeffnen(neu);
+      expect(await schreiben(neu, "lohn", eintrag("2026-10"))).toBe("ok");
+      await schliessen(neu, "2026-10");
+      const r = await schreiben(neu, "lohn", { ...eintrag("2026-10"), "b6|2026": { ...eintrag("2026-12")["b5|2026"], maId: "b6" } });
+      expect(r).toEqual({ code: "42501", hint: "urlaubkuerzung_monat_zu" });
+    } finally { await oeffnen(neu); await neu.exec(sql); }
   });
   it("anon : 42501", async () => {
     await neu.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ role: "anon" })]);
