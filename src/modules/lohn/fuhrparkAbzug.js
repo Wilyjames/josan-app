@@ -20,7 +20,7 @@
 //  (docs/schalter/fuhrpark-bussgeld-abzug.md). AUS : ce module ne lit rien et
 //  rend des listes vides.
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js"; import { torWache } from "../../lib/torwache.js";   // T07 (13.11) : la porte du Lohn, comme azkEinstellungen — la clé entre dans la matrice (r31 ⑤, migration state:lohnabzug_fuhrpark → lohn)
 import { clean, euro } from "../../lib/format.js";
 import { heuteIso } from "../../lib/dates.js";
 import { logEreignis } from "../../lib/verlauf.js";
@@ -123,4 +123,4 @@ const _roh = {
   },
 };
 
-export const fuhrparkAbzugRepository = seriellesRepository(LOHNABZUG_FUHRPARK_KEY, _roh, { nurLesen: ["uebersicht", "bestaetigte"] });
+export const fuhrparkAbzugRepository = seriellesRepository(LOHNABZUG_FUHRPARK_KEY, _roh, { nurLesen: ["uebersicht", "bestaetigte"], wache: torWache("lohn") });
