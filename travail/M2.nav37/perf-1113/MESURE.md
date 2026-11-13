@@ -110,3 +110,30 @@ perf51b mitarbeiter lectures démarrage (tour 0) : GET /rest/v1/app_state×10, P
 ## D. JS du démarrage, gzip (calculé sur les fichiers du build)
 - 36 : Dispo 2223 Ko, MA 2295 Ko. Prod : Dispo 2282 Ko, MA 2354 Ko (+59 Ko, +2,6 %).
 - Fichier d'entrée index (chargé AVANT le formulaire de connexion) : 139 Ko gzip au 36 → 427 Ko gzip en prod. geteilt baisse 1182 → 970 Ko. Du code est passé de geteilt dans index : le formulaire de connexion arrive plus tard ; le total après connexion est presque le même.
+
+## E. Bissection du fichier d'entrée index (build seul, 103 commits first-parent ee18..51b7)
+Script : bis-index.sh (arbre jetable, borne MAX_ASSETS levée SEULEMENT pour builder les commits intermédiaires qui avaient 141 assets ; rien de commité). Journal : bissection.log.
+- dernier bon : 260ba81b2d (wagon t45) → index 138 Ko gzip
+- FAUTIF : 8148f73663 = wagon m2/a2-modules-min-1113 @7a34054e35 → index 414 Ko gzip (puis 427 en prod)
+- Cause (sourcemaps comparées) : src/lib/geraete-konto.js (dans le démarrage) importe maintenant
+  `FORTSCHRITT_KEY` de ./tutorial/lauf.js et `ANGEBOTEN_SEITEN_KEY` de ./tutorial/seiten.js.
+  lauf.js tire tutorial/kapitel/* et, par eux, les logic.js des modules (einsatzsteuerung 275 Ko, lohn 140, kraftstoff 125, koordination 123, unterkunft 123, lohn/nachweis 111, lib/verlauf 107, lib/lohn 107, woche 96…).
+  index passe de 112 à 223 modules (1,5 Mo → 4,3 Mo de source). Liste : index-modules-ajoutes-8148.txt (111 modules).
+- Toujours présent en prod 51b741141d (même import, lignes 61-62).
+- Piste de correction (je ne modifie rien) : mettre les deux clés dans un petit fichier sans import (ex. tutorial/schluessel.js) importé par lauf.js, seiten.js ET geraete-konto.js ; le banc des préfixes garde sa résolution par import.
+
+## F. Ouverture → formulaire de connexion visible (CPU ×4, 100 ms par requête REST, JS servi en local sans frein, 5 tours)
+| mesure (médiane de 3) | Fee18 | F51b |
+|---|---|---|
+| einsatzleiter login→prêt ms | 2517 | 2825 |
+| einsatzleiter ouverture→formulaire ms | 829 | 937 |
+| einsatzleiter tâches>200 démarrage | 7 | 7 |
+| einsatzleiter tâche max ms démarrage | 626 | 627 |
+| einsatzleiter somme tâches ms démarrage | 3955 | 4579 |
+| mitarbeiter login→prêt ms | 1930 | 1819 |
+| mitarbeiter ouverture→formulaire ms | 619 | 821 |
+| mitarbeiter tâches>200 démarrage | 3 | 4 |
+| mitarbeiter tâche max ms démarrage | 300 | 414 |
+| mitarbeiter somme tâches ms démarrage | 1225 | 1365 |
+Tours : 36 MA 697/615/606/703/619, Dispo 829/858/624/684/845 ; prod MA 810/821/841/883/775, Dispo 912/937/962/841/1009.
+Le téléchargement n'est pas freiné ici : sur réseau mobile, ajouter le temps de +288 Ko gzip dans le fichier d'entrée.

@@ -1,0 +1,17 @@
+50 cc1359895b index=425 geteilt=966 App=441 stil=304
+24 759ee90c5d BUILD ECHEC
+échec 24
+FAUTIF cc1359895b (avant: 51b741141d)
+--- reprise lo=-1 hi=50
+24 759ee90c5d BUILD ECHEC
+25 1ab65a4496 BUILD ECHEC
+23 8148f73663 BUILD ECHEC
+26 bda6a20484 BUILD ECHEC
+--- reprise borne assets levée
+24 759ee90c5d index=414 geteilt=963 App=441 stil=304
+11 dbff5c0e04 index=138 geteilt=1180 App=452 stil=304
+17 2cf9812d79 index=138 geteilt=1184 App=463 stil=304
+20 cf0862b15e index=138 geteilt=1205 App=463 stil=304
+22 260ba81b2d index=138 geteilt=1209 App=462 stil=304
+23 8148f73663 index=414 geteilt=963 App=440 stil=304
+FAUTIF 8148f73663 (dernier bon: 260ba81b2d)

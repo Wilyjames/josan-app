@@ -4,6 +4,7 @@ const et=process.argv.slice(2);const D={};for(const e of et){try{D[e]=JSON.parse
 const rows=[];const add=(k,f)=>rows.push([k,...et.map(e=>D[e]?f(D[e]):"—")]);
 for(const r of ["einsatzleiter","mitarbeiter"]){const g=(d)=>d.filter(x=>x.rolle===r);
  add(r+" login→prêt ms",d=>med(g(d).map(x=>x.loginBisFertig)));
+ add(r+" ouverture→formulaire ms",d=>med(g(d).map(x=>x.gotoBisForm)));
  add(r+" login→réseau calme ms",d=>med(g(d).map(x=>x.loginBisRuhe)));
  add(r+" REST jusqu'à prêt",d=>med(g(d).map(x=>x.restBisFertig)));
  add(r+" REST jusqu'à calme (5 s)",d=>med(g(d).map(x=>x.restBisRuhe)));

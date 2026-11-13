@@ -265,6 +265,7 @@ async function sitzung(drole) {
   await page.goto(APP, { waitUntil: "domcontentloaded" });
   globalThis.__T.dom = Date.now();
   await page.waitForSelector("input[type=email]", { timeout: 120000 });
+  globalThis.__T.form = Date.now();
   if (drole !== "mitarbeiter") await page.getByText("Disposition", { exact: true }).first().click().catch(() => {});
   await page.fill("input[type=email]", konto.email);
   await page.fill("input[type=password]", PASSWORT);
@@ -314,7 +315,7 @@ try {
       const z = await sitzung(rolle); const T = { ...globalThis.__T }; const R0 = globalThis.__R.slice();
       const m0 = await mess(z.page);
       const imFenster = R0.filter((x) => x.t <= T.fertig + 5000);
-      const e = { rolle, breite: b, lauf: i, loginBisFertig: T.fertig - T.submit, gotoBisDom: T.dom - T.t0,
+      const e = { rolle, breite: b, lauf: i, loginBisFertig: T.fertig - T.submit, gotoBisDom: T.dom - T.t0, gotoBisForm: T.form - T.t0,
         loginBisRuhe: imFenster.length ? Math.max(...imFenster.map((x) => x.t)) - T.submit : null,
         restBisFertig: R0.filter((x) => x.t <= T.fertig).length, restBisRuhe: imFenster.length,
         restTabellen: Object.entries(imFenster.reduce((o, x) => { const k = x.m + " " + x.u; o[k] = (o[k] || 0) + 1; return o; }, {})).sort((a, c) => c[1] - a[1]),
