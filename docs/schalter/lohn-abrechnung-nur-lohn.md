@@ -33,16 +33,20 @@ Aucune donnée n'est touchée : pas d'UPDATE, pas de DELETE ; les décomptes anc
 - **einsatzleiter** et **lnb** : perdent l'écriture d'un décompte par la part (5 gestes jugés chacun : écrire, écrire dans un Zeitbefund neuf, modifier, reprendre, retirer). Le retrait d'un Zeitbefund ENTIER est déjà refusé aujourd'hui (P0001, `trg_19_app_state_listen_wache`) ; la garde passe APRÈS lui (`trg_19z`) et ne change pas ce code. L'app ne leur
   offre déjà pas ce geste (ABRECHNUNG_FALSCHE_ROLLE) : aucun écran ne change.
 - lohn, chefin, master : rien ne change.
-- teamleiter : rien ne change TANT QU'il porte `sonder.zeit_abrechnen` en prod (voir ci-dessous).
+- teamleiter : rien ne change, il garde `sonder.zeit_abrechnen` (décision du propriétaire 13.11, voir ci-dessous).
 - Les autres profils, le Mitarbeiter, anon : déjà refusés, même code qu'AUS.
 
-## Teamleiter — À TRANCHER par le propriétaire (non tranché ici)
-En prod, `sonder.zeit_abrechnen` est porté par administrator, geschaeftsfuehrung, lohn ET teamleiter ; le concept
-Zeitbefund (« Corrigent : Lohnbuchhaltung, GF, Administrator ») l'exclut. La garde suit le DROIT, pas un nom de rôle :
-- le propriétaire garde le TL → rien à faire ;
-- le propriétaire retire le TL → retirer la ligne `(teamleiter, sonder.zeit_abrechnen)` par la gestion des droits
-  de l'app (interrupteur et preuve par profil comme tout retrait de droit) ; la garde refuse alors son décompte
-  (banc ④, cas « droit retiré » : 42501). Aucun changement de cette migration.
+## Teamleiter — TRANCHÉ par le propriétaire (13.11.2026, ≈02:40Z)
+Le Teamleiter GARDE `sonder.zeit_abrechnen`. La garde laisse donc passer Lohn ET Teamleiter (et GF, Administrator) ;
+seuls l'Einsatzleitung, le LN-Management et les profils sans le droit sont refusés (42501). La garde suit le DROIT,
+pas un nom de rôle : la migration 431400 ne change pas (même fichier, même md5). Bancs :
+- `src/__tests__/m2-s-paie/lohn-05-abrechnung-nur-lohn-pglite.test.js` ④ : TL avec le droit → accepté ; si un jour le
+  droit lui était retiré (role_permissions, avec interrupteur et preuve par profil), la garde le refuserait (42501) ;
+- `src/__tests__/audit-ba17-1112/lohn-05-zeitbefund-abrechnung-ohne-lohnrecht-pglite.test.js` (banc de M1.ba-17 repris
+  au train 37) : Lohn accepté, Einsatzleitung refusée, Teamleiter ACCEPTÉ (cas ③ inversé).
+Le concept Zeitbefund (docs/KONZEPT-PROFESSIONALISIERUNG-2026-09-28.md, Update 16) est mis à jour.
+Note : le message de refus reste mot pour mot celui du client (ABRECHNUNG_FALSCHE_ROLLE) ; il ne nomme pas le
+Teamleiter, il n'est montré qu'à un profil refusé.
 
 ## Allumer (staging, puis prod)
 ```sql

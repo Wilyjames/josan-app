@@ -256,7 +256,7 @@ describe("FAUTE-lohn-05 · ③ AN : seul le décompte sans droit change", () => 
   }, 60000);
 });
 
-describe("FAUTE-lohn-05 · ④ Teamleiter : la garde suit le droit de PROD (À TRANCHER, non tranché ici)", () => {
+describe("FAUTE-lohn-05 · ④ Teamleiter : la garde suit le droit de PROD (TRANCHÉ 13.11 par le propriétaire : le TL garde sonder.zeit_abrechnen)", () => {
   it("avec sonder.zeit_abrechnen (prod d'aujourd'hui) : son décompte passe, comme sous AUS", async () => {
     expect(await rechtVon(db, "teamleiter")).toBe(true);
     const r = await geste(db, "teamleiter", "part", GESTE.abrechnung_neu, "an");
