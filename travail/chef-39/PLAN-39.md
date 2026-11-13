@@ -25,16 +25,16 @@ Légende du « manque » : rep = reprise sur la tête du 38/39 ; mig = OUI/numé
 | D7 | aktueller_mitarbeiter_id | 20261105010100 POSÉE en prod (manifest) | M1.ba-18 (…srz8) | RIEN À CODER : banc e3-fahrzeuge-aktueller-ma-pglite 6/6 sur le 38 ; « 3/48 » = véhicules qui ont un conducteur. Reste : 1 lecture agrégée prod par M4 (KV mitarbeiterId non vide = count colonne) → clos | — |
 | D8 | bascule zuweisungen → schicht_zeilen | — | M4 + A.mig | décision de séquence ; PAS au gel du 39 sans plan écrit | V5 |
 | D9 | stat-mineurs Kosten/Erlös je MA-Stunde | m1/ba-18-d7-d9-1113 @fce614a889 (base 38 @08b744651f) | M1.ba-18 | FAIT : banc 3 rouges → 4/4 ; 0 ligne insérée ; pas de clé (ni paie ni droit) ; 4 bis 3851 (md5 1dfa5a1c) en cours, nav 214 chez nav37 | V1 |
-| D10 | MaStundenV5 + MJ-D1/D3 | origin/coord/ma-v22-dispo (2c6aef66f4, 97f0c2e6f9) | renfort client | rep, 4b, nav, vis | V4 |
+| D10 | MaStundenV5 + MJ-D1/D3 | prod/38 : MQ2.stunden=true → écran MA-DESIGN-2 (8606ce0923, en prod) | M1.a3-sql (…l9pb) | COUVERT pour MJ-D1, m-D2, Urlaub ; MJ-D3 (contraste sombre ≥ 4,5:1) en mesure, correctif éventuel dans maDesign2/stil.js ; pas de jeton App.jsx | V1 si correctif |
 | D11 | mineurs acceptés (m-k, m-l, ANC1 m-4, K2 ⑥, css m2, ZF-m1/2/3/5, ln-ml1 (i), faul n-2) | voir travail/chef-39/D11-TRI.md (en cours) | M2.chef-37 | rep patch par patch, 4b, nav | V1 |
 | D12 | rouges-charge 3/4 | m2/charge-rouges-1112 (train 35) | ba-24 au gel du 38 | vérification seulement | — |
 | D13 | décisions Lohn A–G | origin/m2/lohn-entscheide-1111 @f430fb0cae | M3.app37 (R4) | rep, 4b, nav, 7 clés lohn:entscheide_1111_* ÉTEINTES | V2 |
 | D14 | l-audit-lohn 1/2/3 | origin/a/l-audit-lohn-1111 @bdba06a317, -2-1111 @22c04da55e, -3-1111 @1128782475 | M3.app37 (R4) | rep, 4b, nav | V2 |
 | D15 | reste s-lohn04 / ba-03 (lot 1 420700/431250/431260, paie, É1, fzteam2, lohn-04, Q6, ba-03/03b ; paie 3 si absente du 38) | m2/s-lohn04-1113 @73b8e70f30, m2/s-lohn04-paie-1113 @60fd119355, m3/paie-rouges-38-1113 @9a72ad28b3, a/ba11-e1-1111 @f64f2b9738, a/u-app3-fzteam2-1112 @e88cab1776, a/chef-uniques-q6-app-1112 @b75dc72b6c, m1/ba-03-paie-1111 @b1283eea7a | M3.app37 | mig neuves (lot 1), jetons src/lib (echtzeitKarte.js, woche.js si pas au 38), 4b, nav | V2 |
-| D21 | a2-partiels-mineures ; A2-ma-19 (OUI M4 sous condition) | m2/a2-partiels-mineures-1113 @12a982274a ; m1/a2-ma-fix-1113 (c246ac39fc) | M2 (a2-partiels) ; M1.a2-ma | rep sur la tête, 4b ; condition de M4 pour A2-ma-19 à relire | V1 |
+| D21 | a2-partiels-mineures ; A2-ma-19 | a2-partiels @12a982274a = DOUBLON (fautes 12–36 déjà au 38 par a2-durch, s-noms37 …pmhk) ; A2-ma-19 : m1/a2-ma-fix-1113 @249807b4bc | M1.a2-ma (+ aide s-noms37 pour le 4 bis) | A2-ma-19 : clé zeiten:ist_offen_bis_antwort, épingles OUI M4 19:14Z, jeton App.jsx (602abfe0b0, 18ae677274), 4b | V1 |
 | D22 | T05 | m1/ba-21-T05-37-1113 @2fc7d0d5d7 | M1.ba-21 | jeton App.jsx, 4b, nav ; T10 (@15b3c7ea53) seulement s'il n'est pas au 38 | V1 |
 | D23 | ba-05 w2 (K-01, R-02) + ba-05-material (418400/410/420) | m1/ba-05-material-1111 @371e5ebe (w2 : c33b1dec9b) | M3.rech (R1) | mig neuves, rep, 4b, nav | V1 |
-| D24 | lot j nurLesen TeamChat ; T01 hors ligne | a/u-app1-j-1111 @a00889dcc4 ; m1/ba-04-t01-ohne-netz-1112 @db2c8225ea | josan37 ; R1 | jeton App.jsx (lot j) ; T01 : conflit de fond avec FAUTE-ARBEITSUNFALL-01 « pas de photo », à trancher par M4 avant montage | V1 (j) / V4 (T01) |
+| D24 | lot j nurLesen TeamChat ; T01 hors ligne | lot j : m2/lot-j-39-1113 (à refaire à la main : 2 lignes remplacées App.jsx l.5810/6136 + 1 banc) ; T01 : m1/ba-04-t01-ohne-netz-1112 @db2c8225ea | s-noms37 (lot j) ; R1 (T01) | lot j : JETON App.jsx (demandé à M4), 4b, nav ; T01 : conflit FAUTE-ARBEITSUNFALL-01, verdict M4 avant montage | V1 (j) / V4 (T01) |
 | D25 | ba-06 aup-uk-01/02, dt-01 + B3 | m1/ba-06-verwaltung-1111 @5ca5f3908c ; B3 30acf0350d (m3/ba06-b3-38-1113) | M3.rech (R1) | rep, 4b, nav ; B3 : vérifier s'il est déjà au 38 | V1 |
 | D26 | anciens : s-flotte 422000/422200, 429920, 429943, 428600, 404700, 421910–421960, 303000, 426100, 431200 W1 | (par item, A.mig) | renfort SQL anciens + A.mig ; W1 : M3.app37 | numéros neufs > 432910, 4b, nav ; ABANDON déclaré : 429910, 429880, 431370 | V3 |
 | D26b | branches de code : mod-tutorial, l-audit-mix, l-revue-b, fix-verw-2, ba-01-ma | voir travail/chef-39/D26-TRI.md (en cours) | M2.chef-37 (tri), porteurs ensuite | diff contre la prod d'abord | V4 |
@@ -45,7 +45,7 @@ Légende du « manque » : rep = reprise sur la tête du 38/39 ; mig = OUI/numé
 | E5 | patchs ag-E3 (a…e), 98 ancres anc64-train21, h2-ca85 | — | renfort G/tri | à classer : reprendre ou déclarer dépassé | V4 |
 | E6 | Wortlaut L-M5 (ÜZ 25 % > 8 h/jour contre n°154) | AUDIT-lohn.md | M4 (acte) | à acter AVANT D2 | V2 (préalable) |
 | E7 | 31 migrations pré-train 1 (dont 6 QCM) | a28_npdetail.txt | A.mig + renfort SQL anciens | tri par fichier : couvert / à reprendre (numéro neuf) | V3 |
-| a2m | 439901–439904 | (A.mig) | porteur a2m | renuméroter (A.mig), 4b | V1 |
+| a2m | 439901–439904 | DOUBLON : renumérotées 432800–432830 (m3/a2-sql-min-38-1113, M3.lnp3, au 38) | — | rien | — |
 | G | classe G « pris » (koepfe P2, AD-4 prorata, l-perf, vidéo, smart-ki-36, ketten-einmal 431360, 20261108990000, design-stamm5-refus, + 10 abandonnés sans description) | (par item) | M2.chef-37 (tri) puis porteurs | une ligne par item : apport + raison d'abandon ; LAISSÉ si la raison était un défaut non corrigé ; 431360/20261108990000 seulement si plus que la prod (A.mig) | V4 |
 | 432670 | hotfix Tank Anfrage | — | (hotfix ce soir, sinon 39) | nav | V1 si pas posée |
 | 432620 / gf38 L5–L6 | écran ArbZG-Regelung | — | gf38 | seulement si pas au 38 | V1 |
