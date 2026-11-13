@@ -1,4 +1,5 @@
-# SUIVI PROD (M1.synchro) — mis à jour 13.11 07:55Z
+# SUIVI PROD (M1.synchro) — mis à jour 13.11 08:30Z
+ARCHIVÉES (M1 08:30Z, plus de demande d'état) : s-ki37, s-lohn04, s-rouges37. → 38 sans dérogation : smart-ki, lot 1 s-lohn04, s-wagons37b. Hotfix « Quelle fehlt » chez M1 : ne pas toucher storage.js, kvEigen.js, leseFehler.js, OfflineLeiste.jsx, kvLeseRecht.js. Express n°2 lnp3 et n°3 Rechnungsausgang (M3) : OUI. ba-23 T51 @1b1f2a83c7 : chef-37 vérifie 140 assets avec t34-a.
 États : EN COURS → RENDU → MONTÉ (37) → EN PROD → ALLUMÉ · BLOQUÉ · → 38. Fermé = EN PROD et ALLUMÉ (ou EN PROD sans interrupteur).
 Base : a/train37-1113 (WAGONS.md 07:58Z : 40+ montés). GEL 08:45Z. Prod actuelle = express LN @5899d6dff3 (posée 07:40Z, EN PROD, interrupteur ln:vorbereitet_nur_auf_wunsch AUS → pas ALLUMÉ).
 
@@ -7,18 +8,18 @@ Base : a/train37-1113 (WAGONS.md 07:58Z : 40+ montés). GEL 08:45Z. Prod actuell
 | chef-37 | express LN papier | a/express-ln-papier-1113 @5899d6dff3 | EN PROD (AUS) | allumage LN | ? | 07:46Z |
 | chef-37 | train 37 | a/train37-1113 | EN COURS (40+ montés) | gel, suite entière, Gate Sweep | 08:45Z | 07:46Z |
 | nav37/37b/37c | passes nav | travail/nav37/FILE.md | EN COURS | passes 23, 63… avant 08:40Z | 08:40Z | 07:51Z |
-| a2-modules | modules | @a84ff0137c / @7a34054e35 | MONTÉ | — | — | 07:45Z |
+| a2-modules | modules | @a84ff0137c / @7a34054e35 ; mineures @ebd47be25b | MONTÉ ; mineures → 38 | — | — | 08:07Z |
 | a2-plan | FAUTES 01-07 | @f9e7818484 | EN COURS | RENDU à chef-37 sans attendre nav 23 (M1 07:54Z) | 08:15Z | 07:46Z |
 | a2-gestes | T18 sauvegardes | m1/t18-sicherung-1113 @cb8000f4a5 | EN COURS (→ 38 déjà décidé M1 07:33Z) | 4 bis 1923 | ? | 07:46Z |
 | a2-gestes | a2-gestes lot | @9300887d15 | MONTÉ | — | — | 07:46Z |
-| s-rouges37 | rouges | @9c6995d749 | MONTÉ | — | — | 07:46Z |
-| s-noms37 | noms37 | m2/s-noms37-1113 @b404d2c3d1 | RENDU? (nouvelle tête, était BLOQUÉ) | revue chef-37 | avant 08:45Z | 07:50Z |
+| s-rouges37 | rouges | @9c6995d749 / p086 @305194620c | MONTÉ ; ARCHIVÉE (LIBRE) | p086 en tête chez nav37/nav37b | — | 08:24Z |
+| s-noms37 | noms37 | @a1cdfba2b0 | RENDU (incident navigateur n°1, liste blanche) | nav 30 chez nav37 | avant 08:45Z | 08:14Z |
 | s-wagons37a | Plansperre, LN box | @588f00b69f | RENDU | montage chef-37 | avant gel | 07:50Z |
-| s-wagons37b | T40, decor, km | @c73b739f6a (sans T18) | EN COURS | rejeu | avant gel | ? |
+| s-wagons37b | T40, decor, km | @ca94bc5303 | → 38 (RENDU ≈09:40Z, pas de dérogation) | rejeu | 09:40Z | 08:21Z |
 | s-droits37 | SICHT-02, lohn-05 | @6a9f4dd36f | MONTÉ ; droits-03 @18fa264373 = DEMANDE (…y4ie) | OUI M1 + numéro | ? | 07:50Z |
 | s-lib37 | 01c, A2' | @30551c3e8f | MONTÉ | — | — | ? |
-| s-ki37 | smart-ki | @3af1091e43 | EN COURS | RENDU visé avant 08:45Z | 08:45Z | 07:45Z (écrit à M1) |
-| s-lohn04 | lohn-04 etc. | @3dc6c5b86a | EN COURS | suite à finir | avant gel | ? |
+| s-ki37 | smart-ki | @3af1091e43 | → 38 ; fenêtre ARCHIVÉE (incident navigateur n°2) | — | — | 08:25Z |
+| s-lohn04 | lot 1 @73b8e70f30, paie @60fd119355, C6 @a5c64b3738 | — | → 38 ; ARCHIVÉE (incident n°2) | — | — | 08:24Z |
 | s-maplan37 | maplan | @d7075a634c | MONTÉ | — | — | ? |
 | s-secu37 | T24 + banc | @28120c988c | MONTÉ ; nav 49 | nav | — | 07:39Z |
 | a2-durch | durch | @8c3519df77 | EN COURS | nav 492 | avant gel | ? |
@@ -27,7 +28,7 @@ Base : a/train37-1113 (WAGONS.md 07:58Z : 40+ montés). GEL 08:45Z. Prod actuell
 | a2-sql | 03-05 | @0bba6453ff | MONTÉ | — | — | ? |
 | a2-ma | ma | @51a14a08dc | EN COURS | 16 nav neufs | avant gel | ? |
 | a2-outils | outils | fix @4a5d554c54 ; premier tour @9e10e2f557 | EN COURS (4 rouges = ee18) | RENDU chef-37 | 08:25-08:40Z | 07:55Z |
-| a3-app | T4-02 | — | → 38 (OUI M1 07:54Z) | — | — | 07:50Z |
+| a3-app | T4-02 → 38 ; wagon @3520804e50 | — | RENDU | montage | avant gel | 08:19Z |
 | a3-lib / a3-sql | audit 3 | — | EN COURS | fautes | ? | ? |
 | A.mig | migrations | FILE-37 v5 | EN COURS | relectures | ? | ? |
 | chef-serveur-2 | relecture | — | ? | — | — | ? |
