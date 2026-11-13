@@ -258,7 +258,11 @@ describe.each([0, 14])("④ appel API direct : schicht_bestaetigen sur une Schic
   it("AVEC le fichier : mardi refusé (42501), lundi confirmé ; semaine non envoyée : refusé", async () => {
     const db = await welt({ K });
     await setzeWa(db, ws);
-    await expect(direkt(db, 1)).rejects.toThrow(/noch nicht gesendet/);
+    // A.mig 11.11 (20261111430000) : passé son jour, mardi n'est « ok » que par l'exception du jour passé ;
+    // le refus en tout temps vit derrière read_from["schicht:nach_versand_streng"] = "an" (AUS = la règle du 06.11).
+    await db.query(`insert into public.app_config (key, value) values ('read_from', '{"schicht:nach_versand_streng":"an"}')
+      on conflict (key) do update set value = public.app_config.value || excluded.value`);
+    await expect(direkt(db, 1)).rejects.toThrow(/noch nicht gesendet|nach dem Versand hinzugefügt/);
     await expect(direkt(db, 1)).rejects.toMatchObject({ code: "42501" });
     await direkt(db, 0);
     expect(await bestaetigtTage(db)).toEqual([0]);

@@ -2,7 +2,7 @@
 //  DOKUMENTATION — la porte : elle LIT les magasins, elle ÉCRIT la trace,
 //  elle fait partir la cloche. Tout ce qui pense vit dans `logic.js`.
 //
-//  ORDRE DE WILFRID (11.09.2026) — Wortlaut n°189 ; voir l'en-tête de
+//  ORDRE DE PROPRIETAIRE (11.09.2026) — Wortlaut n°189 ; voir l'en-tête de
 //  `logic.js` pour le texte complet.
 //
 //  TROIS RÈGLES DE CE FICHIER :
@@ -54,7 +54,7 @@ import { allEinsaetze } from "../../lib/woche.js";
 import { normSd } from "../../lib/lohn.js";
 import { buildGeld, normFin } from "../../lib/geld.js";
 // Phase C (12.09.2026) : l'archive des pièces (⑮), l'Unternehmensbuch (⑫), « Mein Buch » (⑬).
-import { DOKUMENTATIONEN_KEY, normArchiv, archivEintragBauen, archivEintragEinfuegen, mitNummer, archivFuer, archivSchluessel } from "./archiv.js";
+import { DOKUMENTATIONEN_KEY, normArchiv, archivEintragBauen, archivEintragEinfuegen, mitNummer, archivFuer, archivSchluessel } from "./archiv.js"; import { archivBasisMitServer } from "./archivNummer.js";
 import { unternehmensbuch } from "./buecher/unternehmen.js";
 import { mitarbeiterChronik, CHRONIK_REIHENFOLGE } from "./buecher/mitarbeiter.js";
 import { ABTEILUNGEN } from "./logic.js";
@@ -146,7 +146,7 @@ const SAMMLER = {
     alle.sort((a, b) => String(a.datum).localeCompare(String(b.datum))
       || String(a.baustelle).localeCompare(String(b.baustelle)));
     const gefiltert = einsatzZeilen(alle);
-    // 12.09.2026 : la pièce ne dit pas d'où vient le nom (ordre de Wilfrid).
+    // 12.09.2026 : la pièce ne dit pas d'où vient le nom (ordre de Proprietaire).
     const hinweis = `Schichten im Zeitraum: ${gefiltert.gesamt}, alle aufgeführt.`;
     return [{
       titel: "Schichten je Tag",
@@ -614,7 +614,7 @@ async function wochenLesen(spanne, { rueckstandTage = 0 } = {}) {
   // PR-verw-l-02 / S-INDEX-09 (11.11.2026) : par lots de 60, une lecture groupée par lot (planung.js#wochenLesen), plus une semaine après l'autre ;
   // sans porte groupée, les semaines en parallèle. Une semaine illisible rend null et manque ici, comme avant ; un lot entier tombé manque de même.
   const gruppe = typeof wochenGruppe === "function" ? wochenGruppe : (ts) => Promise.all(ts.map((t) => planungRepository.readWeek(t, { basis: false }).catch(() => null)));
-  for (let i = 0; i < gewaehlt.length; i += 60) for (const w of await gruppe(gewaehlt.slice(i, i + 60), { basis: false }).catch(() => [])) if (w) weeks.push(w);
+  const merk = wochenMerkAktiv(); if (merk) { await wochenMerkFuellen(merk, gewaehlt, gruppe); for (const t of gewaehlt) { const w = merk.get(t); if (w) weeks.push(w); } } else for (let i = 0; i < gewaehlt.length; i += 60) for (const w of await gruppe(gewaehlt.slice(i, i + 60), { basis: false }).catch(() => [])) if (w) weeks.push(w);   // S-CHANTIER pd-08 (b) : dans un livre composé, chaque semaine se lit UNE fois (fin de fichier)
   return weeks;
 }
 
@@ -718,6 +718,8 @@ async function lohnMonateLesen(spanne, weeks, sd) {
   const konfig = lohnMonatKonfig(konfigRoh || {}); const statusMap = konfig.nurBestaetigt ? statusMapAlle({ weeks }, conf || {}, conf2 || {}) : null; const einsaetze = lohnZaehltMarkiert(allEinsaetze({ weeks, stammdaten: sd }).map((e) => ({ ...e, date: dayDate(e.monday, e.tag) })).filter((e) => e.date), konfig, statusMap);   // audit 10.11 (lot « reste », suite de Lohn M1) : la porte du Lohn-Monat — « nur bestätigt », bisTag/bisJetzt — et la marque lohnZaehltNicht, comme l'écran
   const sonstige = (sonstigeU && sonstigeU.antraege) || [];
   const monate = {}; const rechne = lohnMonatRechner({ einsaetze, sd, konfig, statusMap, lager: { ist: ist || {}, anwesen, durchfuehrung, antraege: antraege || [], conf2: conf2 || {}, zeitbefunde, verwaltung: u, azkEinstellungen, merk, azkKorrekturen, abschluesse, sonderfaelle } });
+  // T07 : retenues Fuhrpark CONFIRMÉES par le Lohn (toutes, filtrées par mois plus bas) ; bestaetigte() rend [] sans lecture quand fuhrpark:bussgeld_abzug est AUS
+  let fpa; try { const fpm = await import("../lohn/fuhrparkAbzug.js"); fpa = (await fpm.fuhrparkAbzugRepository.bestaetigte()) || []; } catch { fpa = []; }
   let m = spanne.von.slice(0, 7); let schutz = 0;
   while (m <= spanne.bis.slice(0, 7) && schutz++ < 400) {
     // paie A1 (10.11.2026) : LA RECETTE DE L'ÉCRAN, entière (lohn/lohnMonatRezept.js). Hier ce livre refaisait la carte des
@@ -730,7 +732,7 @@ async function lohnMonateLesen(spanne, weeks, sd) {
       res = rechne(m);
       let ks = [];
       try { ks = await kraftstoffRepository.lohnabzuege(m); } catch { ks = []; }
-      res = mitAbzuegen(res, abzuegeJeMitarbeiter({ antraege: sonstige, kraftstoff: ks || [], monat: m }));
+      res = mitAbzuegen(res, abzuegeJeMitarbeiter({ antraege: sonstige, kraftstoff: ks || [], monat: m, fuhrpark: fpa }));
     } catch (e) { console.warn("[dokumentation] Lohn-Monat", m, e); }
     if (res) monate[m] = res;
     const j = Number(m.slice(0, 4)), mo = Number(m.slice(5, 7));
@@ -794,7 +796,7 @@ LESER.statistik = async (spanne, { jetzt = new Date() } = {}) => {
   const [{ fahrzeugKostenAnteilig }, { wirkungFuer, kostenmodell, expandRecurring, kostenHorizont }] = await Promise.all([import("../fuhrpark/kostenAnteil.js"), import("../statistik/logic.js")]); const stPeriode = spanne.art === "woche" ? "woche" : spanne.art; let rent = rentabilitaetJeBaustelle({ einsaetze: geld.all, lohnBy: geld.lohnBy, fuelBy: geld.fuelBy, echterKraftstoff: baustellenMitEchtemKraftstoff(kostenPositionen), erloes: geld.erloes, lohnTeile: geld.lohnTeileBy,   // 06.11.2026 (AUDIT-KOSTEN K04) : « payé, sinon estimation » (décision du 26.10), comme l'écran (firmenkosten.js) — `fuelBy: {}` datait du 12.09, d'avant la règle ; EXT-01 (28.10.2026) : la même répartition des coûts de véhicule que l'écran (firmenkosten.js)
     kostenPositionen: fahrzeugKostenAnteilig(unterkunftBelegungenAufloesen(expandRecurring(kostenPositionen, { bis: kostenHorizont(stPeriode, spanne.von) }) /* statistik W6 (10.11.2026) : les coûts récurrents dépliés jusqu'à l'horizon, comme l'écran (firmenkosten.js#kostenPositionenFuer) — un Leasing mensuel ne pesait que sur le mois de sa saisie */, geld.all), { fahrzeuge: leer(fp && fp.fahrzeuge), zuordnungen: leer(fp && fp.zuordnungen), anfragen: leer(fuelreq && fuelreq.anfragen), mitarbeiter: sd.mitarbeiter || [], einsaetze: geld.all }, { decisions: (stat && stat.zuordnungen) || {}, ausnehmen: (kp) => wirkungFuer(kp, kostenmodell(stat && stat.einstellungen)) === "nicht_umlegen" }), decisions: (stat && stat.zuordnungen) || {}, periode: stPeriode, ankerIso: spanne.von, einstellungen: stat && stat.einstellungen });
   try { const [{ mitFirmenSeaue, mitLohnAgregat, lohnDatenFehlenIn }, { firmenQuellenLesen }, { lohnkostenRepository }] = await Promise.all([import("../statistik/firmenkosten.js"), import("../statistik/firmenQuellen.js"), import("../statistik/lohnkosten.js")]);   // statistik W7 (10.11.2026) : le total du livre = celui de l'écran — Lohn-Agregat sans taux, puis les seaux « ohne Baustelle » (Abwesenheiten, Büro, Mindestlohn, Gemeinkosten, nicht zugeordnet), par les fonctions de l'écran (firmenkosten.js#ergebnisAusGeld)
-    const fehlt = lohnDatenFehlenIn(geld, rent), lk = mitLohnAgregat({ geld, res: rent, lohnDatenFehlen: fehlt }, await lohnkostenRepository.liste().catch(() => null)); rent = mitFirmenSeaue(lk.res, { geld, sd, quellen: await firmenQuellenLesen(), lohnDatenFehlen: fehlt, periode: stPeriode, anker: spanne.von, ist: ist || {}, befund: lq.befund }).res || rent; } catch (e) { console.warn("[dokumentation] statistik · seaux", e); }
+    const fehlt = lohnDatenFehlenIn(geld, rent), lk = mitLohnAgregat({ geld, res: rent, lohnDatenFehlen: fehlt }, await lohnkostenRepository.liste().catch(() => null)); rent = mitFirmenSeaue(lk.res, { geld, sd, quellen: await firmenQuellenLesen(), lohnDatenFehlen: fehlt, periode: stPeriode, anker: spanne.von, ist: ist || {}, befund: lq.befund }).res || rent; } catch (e) { console.warn("[dokumentation] statistik · seaux", e); } try { const [{ margeRechnungAnwenden }, { margeRechnungAn }, { inPeriode, sortiereRentabilitaet }] = await Promise.all([import("../../lib/geld.js"), import("../../lib/margeRechnungSchalter.js"), import("../statistik/logic.js")]); rent = margeRechnungAnwenden(rent, geld, { an: margeRechnungAn(), imZeitraum: (t) => inPeriode(t, stPeriode, spanne.von), sortiere: (z) => sortiereRentabilitaet(z, "gewinn") }); } catch (e) { console.warn("[dokumentation] marge auf Rechnungen", e); }   // M2 hotfix marge : le livre lit la même porte que l'écran
   let kostenListe;
   try { kostenListe = kostenZuordnungListe({ kostenPositionen: unterkunftBelegungenAufloesen(kostenPositionen, geld.all), decisions: (stat && stat.zuordnungen) || {}, einstellungen: stat && stat.einstellungen, baustellen: (rent.zeilen || []).map((z) => z.baustelle) }); } catch { kostenListe = []; }
   let entscheidungen, regeln;
@@ -1041,12 +1043,12 @@ const _dokumentationRepositoryRoh = {
       // illisible SE NOMME »). On la tient ici aussi : la chute entre dans
       // `fehlend`, et le livre rend une page « nicht verfuegbar » pour cette
       // Abteilung, avec le motif.
-      const fehlend = [];
+      const fehlend = []; const wochenMerk = new Map();   // S-CHANTIER pd-08 (b) : les semaines du plan lues pour une Abteilung servent aux suivantes (fin de fichier)
       for (const a of ABTEILUNGEN) {
         if (a.id === abteilungId || (BUECHER[a.id] && BUECHER[a.id].zusammengesetzt)) continue;
         if (teile && !teile.includes(a.id)) continue;
         try {
-          const r = await this.zusammenstellen({ abteilungId: a.id, art, datum, drole, akteur, schreibRechte, jetzt, fokus, teilVon: abteilungId });
+          const r = await mitWochenMerk(wochenMerk, () => this.zusammenstellen({ abteilungId: a.id, art, datum, drole, akteur, schreibRechte, jetzt, fokus, teilVon: abteilungId }));
           buecher[a.id] = r.buch; labels[a.id] = a.label;
           buecherOhne[a.id] = r.buchOhneBetraege || r.buch;
           if (r.buchOhneBetraege) hatBetraege = true;
@@ -1133,8 +1135,8 @@ const _dokumentationRepositoryRoh = {
   async archivieren({ abteilungId, spanne, dok, fokus = "", variante = "", akteur = null, drole = null, stand = "vorlaeufig", datei = null, jetzt = new Date(), betraege = false } = {}) {
     if (!dok || !dok.titel) throw new Error("Kein Dokument zum Archivieren");
     const abteilung = abteilungVon(abteilungId);
-    const alt = normArchiv(await sGet(DOKUMENTATIONEN_KEY, null));
-    const erstelltVon = { name: clean(akteur) || "—", rolle: ROLLEN_LABEL[drole] || clean(drole) || "—" };
+    const altGelesen = normArchiv(await sGet(DOKUMENTATIONEN_KEY, null));
+    const erstelltVon = { name: clean(akteur) || "—", rolle: ROLLEN_LABEL[drole] || clean(drole) || "—" }; const { alt, serverNr } = await archivBasisMitServer(altGelesen, { abteilungId, art: spanne.art, schluessel: spanne.schluessel, fokus, variante, dok, erstelltVon, stand, jetzt, betraege });   // LOT G 3, suite (11.11.2026) : le serveur donne le numéro d'une pièce neuve quand nummern_server est EIN ; sinon `alt` = le carnet lu, comme avant
     const { neu, eintrag, archiv } = archivEintragBauen(alt, { abteilungId, art: spanne.art, schluessel: spanne.schluessel, fokus, variante, dok, erstelltVon, stand, jetzt, betraege });
     const dokMitNummer = mitNummer(dok, eintrag);
     if (!neu) return { neu: false, eintrag, dok: dokMitNummer };
@@ -1142,7 +1144,7 @@ const _dokumentationRepositoryRoh = {
     // le dépôt et dans la file (plus bas) : `konflikt` (refus), `schon` (la
     // même empreinte est déjà rangée : on rend cette pièce) ou `archiv`.
     const gegenFrisch = (frisch, e) => {
-      const r = archivEintragEinfuegen(frisch, { alt, archiv, eintrag: e });
+      const r = archivEintragEinfuegen(frisch, { alt, archiv, eintrag: e, serverNr });
       if (!r.konflikt) return { archiv: r.archiv };
       const nochmal = archivEintragBauen(normArchiv(frisch), { abteilungId, art: spanne.art, schluessel: spanne.schluessel, fokus, variante, dok, erstelltVon, stand, jetzt, betraege });
       return nochmal.neu ? { konflikt: r.konflikt } : { schon: nochmal.eintrag };
@@ -1276,7 +1278,7 @@ const _dokumentationRepositoryRoh = {
     return { archiviert, fehler, unveraendert };
   },
 
-  // 12.09.2026 — la porte « Mein Buch » est RETIRÉE : ordre de Wilfrid, la
+  // 12.09.2026 — la porte « Mein Buch » est RETIRÉE : ordre de Proprietaire, la
   // documentation d'un homme ne se lit plus chez lui mais chez le Teamleiter,
   // l'Administrator et la Geschäftsführung (Abteilung « Mitarbeiter-Chronik »).
   /** Assemble ET journalise — l'acte que le bouton « Erstellen » accomplit.
@@ -1616,3 +1618,29 @@ export const bilderBlockFuerTest = bilderBlockFuer;
  *  mesurés sans l'écran — le banc quelle-fehlt-lesematrix lit `notation` tel
  *  que le livre le reçoit (Einsatzleitung, Koordination). */
 export const LESER_FUER_TEST = LESER;
+
+// ============================================================
+//  S-CHANTIER pd-08 (b) (12.11.2026, M1.ba-13) — LE LIVRE COMPOSÉ LIT CHAQUE SEMAINE DU PLAN UNE FOIS.
+//  L'Unternehmensbuch (et la Mitarbeiter-Chronik) se compose Abteilung après Abteilung (`zusammenstellen`,
+//  `teilVon`) ; chaque livre relisait par `wochenLesen` les semaines de SA période — les mêmes semaines,
+//  relues d'Abteilung en Abteilung. Pendant la composition d'un livre composé, `wochenLesen` passe par une
+//  mémoire { tag → semaine } : une semaine lue pour une Abteilung est rendue telle quelle aux suivantes,
+//  seules les semaines encore absentes partent (par lots de 60, la même porte groupée). Chaque livre reçoit
+//  EXACTEMENT les semaines de sa période, comme avant ; une semaine illisible reste absente, comme avant.
+//  La mémoire vit le temps d'une composition (`mitWochenMerk` la pose et la retire, finally).
+//  En fin de fichier : ce fichier est cité par numéro de ligne.
+// ============================================================
+let _wochenMerk = null;
+function wochenMerkAktiv() { return _wochenMerk; }
+async function mitWochenMerk(merk, fn) {
+  const vorher = _wochenMerk; _wochenMerk = merk;
+  try { return await fn(); } finally { _wochenMerk = vorher; }
+}
+async function wochenMerkFuellen(merk, tags, gruppe) {
+  const fehlen = tags.filter((t) => !merk.has(t));
+  for (let i = 0; i < fehlen.length; i += 60) {
+    const teil = fehlen.slice(i, i + 60);
+    const r = await gruppe(teil, { basis: false }).catch(() => []);
+    teil.forEach((t, j) => merk.set(t, (Array.isArray(r) && r[j]) || null));
+  }
+}

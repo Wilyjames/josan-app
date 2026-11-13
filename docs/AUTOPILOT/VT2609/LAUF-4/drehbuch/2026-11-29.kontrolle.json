@@ -524,7 +524,7 @@
      "porte": "rueckRepository.erfassen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1026",
+     "zeile": "src/modules/bestaetigung/repository.js:1029",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -661,7 +661,7 @@
      "porte": "rueckRepository.erfassen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1026",
+     "zeile": "src/modules/bestaetigung/repository.js:1029",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -889,7 +889,7 @@
      "porte": "rueckRepository.erinnern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1026",
+     "zeile": "src/modules/bestaetigung/repository.js:1029",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1029,7 +1029,7 @@
      "porte": "rueckRepository.erinnern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1026",
+     "zeile": "src/modules/bestaetigung/repository.js:1029",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -1238,7 +1238,7 @@
      "porte": "rueckRepository.fallErledigt",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1026",
+     "zeile": "src/modules/bestaetigung/repository.js:1029",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1363,7 +1363,7 @@
      "porte": "rueckRepository.fallErledigt",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1026",
+     "zeile": "src/modules/bestaetigung/repository.js:1029",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -1633,7 +1633,7 @@
      "porte": "rueckRepository.validieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1026",
+     "zeile": "src/modules/bestaetigung/repository.js:1029",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1747,7 +1747,7 @@
      "porte": "rueckRepository.validieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1026",
+     "zeile": "src/modules/bestaetigung/repository.js:1029",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -1894,9 +1894,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.direktOeffnen (src/modules/chat/repository.js:1465)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.direktOeffnen (src/modules/chat/repository.js:1464)",
    "tor": "chatRepository.direktOeffnen",
-   "torOrt": "src/modules/chat/repository.js:1465",
+   "torOrt": "src/modules/chat/repository.js:1464",
    "eingabe": {
     "schichtId": "<id de la Schicht B06 de M07 en KW 48>",
     "michName": "Kamil Nowak",
@@ -1928,7 +1928,7 @@
      "porte": "chatRepository.direktOeffnen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1536",
+     "zeile": "src/modules/chat/repository.js:1535",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2024,9 +2024,9 @@
     "konto": "p-vt2609-m02"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.direktOeffnen (src/modules/chat/repository.js:1465)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.direktOeffnen (src/modules/chat/repository.js:1464)",
    "tor": "chatRepository.direktOeffnen",
-   "torOrt": "src/modules/chat/repository.js:1465",
+   "torOrt": "src/modules/chat/repository.js:1464",
    "eingabe": {
     "schichtId": "<id de la Schicht B06 de M07 en KW 48>",
     "michName": "Kamil Nowak",
@@ -2054,7 +2054,7 @@
      "porte": "chatRepository.direktOeffnen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1536",
+     "zeile": "src/modules/chat/repository.js:1535",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -2106,9 +2106,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.direktOeffnen (src/modules/chat/repository.js:1465)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.direktOeffnen (src/modules/chat/repository.js:1464)",
    "tor": "chatRepository.direktOeffnen",
-   "torOrt": "src/modules/chat/repository.js:1465",
+   "torOrt": "src/modules/chat/repository.js:1464",
    "eingabe": {
     "schichtId": "<id de la Schicht B06 de M07 en KW 48>",
     "michName": "Kamil Nowak",
@@ -2237,7 +2237,7 @@
      "porte": "dateienRepository.fotoHinzufuegen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:705",
+     "zeile": "src/modules/dateien/repository.js:720",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2312,7 +2312,7 @@
     "anker": [
      "bau-postfach.foto-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:642 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoHinzufuegen : ansicht « postfach », chemin « Baustellen-Postfach › Foto hinzufügen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:655 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoHinzufuegen : ansicht « postfach », chemin « Baustellen-Postfach › Foto hinzufügen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-postfach-foto"
@@ -2369,7 +2369,7 @@
      "porte": "dateienRepository.fotoHinzufuegen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:705",
+     "zeile": "src/modules/dateien/repository.js:720",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -2394,7 +2394,7 @@
     "anker": [
      "bau-postfach.foto-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:642 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoHinzufuegen : ansicht « postfach », chemin « Baustellen-Postfach › Foto hinzufügen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:655 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoHinzufuegen : ansicht « postfach », chemin « Baustellen-Postfach › Foto hinzufügen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-postfach-foto"
@@ -2500,7 +2500,7 @@
     "anker": [
      "bau-postfach.foto-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:642 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoHinzufuegen : ansicht « postfach », chemin « Baustellen-Postfach › Foto hinzufügen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:655 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoHinzufuegen : ansicht « postfach », chemin « Baustellen-Postfach › Foto hinzufügen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-postfach-foto"
@@ -2518,9 +2518,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoVerschieben (src/modules/dateien/repository.js:650)",
+   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoVerschieben (src/modules/dateien/repository.js:665)",
    "tor": "dateienRepository.fotoVerschieben",
-   "torOrt": "src/modules/dateien/repository.js:650",
+   "torOrt": "src/modules/dateien/repository.js:665",
    "eingabe": {
     "vonKey": "23.11-29.11.26|0",
     "nachKey": "23.11-29.11.26|1",
@@ -2559,7 +2559,7 @@
      "porte": "dateienRepository.fotoVerschieben",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:655",
+     "zeile": "src/modules/dateien/repository.js:670",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -2591,9 +2591,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoVerschieben (src/modules/dateien/repository.js:650)",
+   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoVerschieben (src/modules/dateien/repository.js:665)",
    "tor": "dateienRepository.fotoVerschieben",
-   "torOrt": "src/modules/dateien/repository.js:650",
+   "torOrt": "src/modules/dateien/repository.js:665",
    "eingabe": {
     "vonKey": "23.11-29.11.26|0",
     "nachKey": "23.11-29.11.26|1",
@@ -2656,7 +2656,7 @@
      "porte": "dateienRepository.fotoVerschieben",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:705",
+     "zeile": "src/modules/dateien/repository.js:720",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2664,7 +2664,7 @@
      "porte": "dateienRepository.fotoVerschieben",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:664",
+     "zeile": "src/modules/dateien/repository.js:679",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -2674,7 +2674,7 @@
      "porte": "dateienRepository.fotoVerschieben",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:659",
+     "zeile": "src/modules/dateien/repository.js:674",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une photo déjà arrivée, la source ne l'a plus et la cible la porte : la porte rend S, ne dédouble rien et n'écrit aucune seconde ligne",
@@ -2684,7 +2684,7 @@
      "porte": "dateienRepository.fotoVerschieben",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:676",
+     "zeile": "src/modules/dateien/repository.js:691",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "foto_verschoben",
@@ -2694,7 +2694,7 @@
      "porte": "dateienRepository.fotoVerschieben",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:689",
+     "zeile": "src/modules/dateien/repository.js:704",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -2734,9 +2734,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoVerschieben (src/modules/dateien/repository.js:650)",
+   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoVerschieben (src/modules/dateien/repository.js:665)",
    "tor": "dateienRepository.fotoVerschieben",
-   "torOrt": "src/modules/dateien/repository.js:650",
+   "torOrt": "src/modules/dateien/repository.js:665",
    "eingabe": {
     "vonKey": "23.11-29.11.26|0",
     "nachKey": "23.11-29.11.26|1",
@@ -2775,7 +2775,7 @@
      "porte": "dateienRepository.fotoVerschieben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:705",
+     "zeile": "src/modules/dateien/repository.js:720",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -2819,9 +2819,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoVerschieben (src/modules/dateien/repository.js:650)",
+   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoVerschieben (src/modules/dateien/repository.js:665)",
    "tor": "dateienRepository.fotoVerschieben",
-   "torOrt": "src/modules/dateien/repository.js:650",
+   "torOrt": "src/modules/dateien/repository.js:665",
    "eingabe": {
     "vonKey": "23.11-29.11.26|0",
     "nachKey": "23.11-29.11.26|1",
@@ -2840,7 +2840,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:baustellenfotos",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/dateien/repository.js:670"
+      "clefQuelle": "src/modules/dateien/repository.js:685"
      },
      {
       "was": "état final",
@@ -2870,14 +2870,14 @@
      "porte": "dateienRepository.fotoVerschieben",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:670",
+     "zeile": "src/modules/dateien/repository.js:685",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:baustellenfotos",
-      "clefQuelle": "src/modules/dateien/repository.js:670"
+      "clefQuelle": "src/modules/dateien/repository.js:685"
      },
      "endzustand": "les deux photos sont dans le Kasten d'arrivée et plus dans la source ; la seconde écriture, rejouée sur l'état frais, relit les deux listes après le premier déplacement"
     }
@@ -4412,7 +4412,7 @@
     "anker": [
      "mitarbeiter-sakra-team"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20971 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.sakraMeldung : ansicht « ma », chemin « Mitarbeiter-App › Plan › ⭐ Team melden (Sakra) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma/MaPlan.jsx:542 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.sakraMeldung : ansicht « ma », chemin « Mitarbeiter-App › Plan › ⭐ Team melden (Sakra) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-sakra-team"
@@ -4488,7 +4488,7 @@
     "anker": [
      "mitarbeiter-sakra-team"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20971 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.sakraMeldung : ansicht « ma », chemin « Mitarbeiter-App › Plan › ⭐ Team melden (Sakra) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma/MaPlan.jsx:542 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.sakraMeldung : ansicht « ma », chemin « Mitarbeiter-App › Plan › ⭐ Team melden (Sakra) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-sakra-team"
@@ -4569,7 +4569,7 @@
     "anker": [
      "mitarbeiter-sakra-team"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20971 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.sakraMeldung : ansicht « ma », chemin « Mitarbeiter-App › Plan › ⭐ Team melden (Sakra) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma/MaPlan.jsx:542 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.sakraMeldung : ansicht « ma », chemin « Mitarbeiter-App › Plan › ⭐ Team melden (Sakra) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-sakra-team"
@@ -5197,7 +5197,7 @@
      "porte": "fahrgemeinschaftRepository.aendern",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:189",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:172",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -6891,9 +6891,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.kfzKostenSpeichern (src/modules/fuhrpark/repository.js:1689)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.kfzKostenSpeichern (src/modules/fuhrpark/repository.js:1699)",
    "tor": "fuhrparkRepository.kfzKostenSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1689",
+   "torOrt": "src/modules/fuhrpark/repository.js:1699",
    "eingabe": {
     "id": "vt2609-kk-lauf4-1",
     "art": "reparatur",
@@ -6956,7 +6956,7 @@
      "porte": "fuhrparkRepository.kfzKostenSpeichern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1716",
+     "zeile": "src/modules/fuhrpark/repository.js:1726",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -6964,7 +6964,7 @@
      "porte": "fuhrparkRepository.kfzKostenSpeichern",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:741",
+     "zeile": "src/modules/fuhrpark/repository.js:742",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -6974,7 +6974,7 @@
      "porte": "fuhrparkRepository.kfzKostenSpeichern",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:739",
+     "zeile": "src/modules/fuhrpark/repository.js:740",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "reposer la même position (même id, mêmes champs) la rend telle quelle : ni écriture, ni ligne de Verlauf (Gate Sweep 7)",
@@ -6984,7 +6984,7 @@
      "porte": "fuhrparkRepository.kfzKostenSpeichern",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:775",
+     "zeile": "src/modules/fuhrpark/repository.js:776",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "kfz_kosten_erfasst",
@@ -7045,9 +7045,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.kfzKostenSpeichern (src/modules/fuhrpark/repository.js:1689)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.kfzKostenSpeichern (src/modules/fuhrpark/repository.js:1699)",
    "tor": "fuhrparkRepository.kfzKostenSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1689",
+   "torOrt": "src/modules/fuhrpark/repository.js:1699",
    "eingabe": {
     "id": "vt2609-kk-lauf4-1",
     "art": "reparatur",
@@ -7085,7 +7085,7 @@
      "porte": "fuhrparkRepository.kfzKostenSpeichern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1716",
+     "zeile": "src/modules/fuhrpark/repository.js:1726",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -7135,9 +7135,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.kfzKostenSpeichern (src/modules/fuhrpark/repository.js:1689)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.kfzKostenSpeichern (src/modules/fuhrpark/repository.js:1699)",
    "tor": "fuhrparkRepository.kfzKostenSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1689",
+   "torOrt": "src/modules/fuhrpark/repository.js:1699",
    "eingabe": {
     "id": "vt2609-kk-lauf4-2",
     "art": "leasing",
@@ -7156,7 +7156,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:767"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:768"
      },
      {
       "was": "état final",
@@ -7186,14 +7186,14 @@
      "porte": "fuhrparkRepository.kfzKostenSpeichern",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:767",
+     "zeile": "src/modules/fuhrpark/repository.js:768",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:767"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:768"
      },
      "endzustand": "les deux positions (210 € et 300 €) sont au ledger : la seconde, rejouée sur l'état frais, s'ajoute ; deux lignes kfz_kosten_erfasst"
     }
@@ -7232,9 +7232,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.speichern (src/modules/fuhrpark/repository.js:1641)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.speichern (src/modules/fuhrpark/repository.js:1651)",
    "tor": "fuhrparkRepository.speichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1641",
+   "torOrt": "src/modules/fuhrpark/repository.js:1651",
    "eingabe": {
     "id": "vt2609-fz-09",
     "kennzeichen": "HD-VT 2609",
@@ -7291,7 +7291,7 @@
      "porte": "fuhrparkRepository.speichern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1716",
+     "zeile": "src/modules/fuhrpark/repository.js:1726",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -7299,7 +7299,7 @@
      "porte": "fuhrparkRepository.speichern",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1643",
+     "zeile": "src/modules/fuhrpark/repository.js:1653",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -7309,7 +7309,7 @@
      "porte": "fuhrparkRepository.speichern",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:266",
+     "zeile": "src/modules/fuhrpark/repository.js:267",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "reposer la même fiche avec son id réécrit les mêmes champs, createdAt est conservé, aucun doublon ; une ligne fahrzeug_geaendert s'ajoute",
@@ -7319,7 +7319,7 @@
      "porte": "fuhrparkRepository.speichern",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:280",
+     "zeile": "src/modules/fuhrpark/repository.js:281",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fahrzeug_angelegt",
@@ -7381,9 +7381,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.speichern (src/modules/fuhrpark/repository.js:1641)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.speichern (src/modules/fuhrpark/repository.js:1651)",
    "tor": "fuhrparkRepository.speichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1641",
+   "torOrt": "src/modules/fuhrpark/repository.js:1651",
    "eingabe": {
     "id": "vt2609-fz-09",
     "kennzeichen": "HD-VT 2609",
@@ -7400,7 +7400,7 @@
      "filter": {
       "key": "eq.state:fuhrpark"
      },
-     "quelle": "src/modules/fuhrpark/repository.js:271"
+     "quelle": "src/modules/fuhrpark/repository.js:272"
     }
    },
    "erwartet": {
@@ -7424,7 +7424,7 @@
      "porte": "fuhrparkRepository.speichern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1716",
+     "zeile": "src/modules/fuhrpark/repository.js:1726",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -7475,9 +7475,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.speichern (src/modules/fuhrpark/repository.js:1641)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.speichern (src/modules/fuhrpark/repository.js:1651)",
    "tor": "fuhrparkRepository.speichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1641",
+   "torOrt": "src/modules/fuhrpark/repository.js:1651",
    "eingabe": {
     "id": "vt2609-fz-10",
     "kennzeichen": "HD-VT 2610",
@@ -7498,7 +7498,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:271"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:272"
      },
      {
       "was": "état final",
@@ -7528,14 +7528,14 @@
      "porte": "fuhrparkRepository.speichern",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:271",
+     "zeile": "src/modules/fuhrpark/repository.js:272",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:271"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:272"
      },
      "endzustand": "les deux véhicules (vt2609-fz-09 et vt2609-fz-10) sont dans le parc, la seconde écriture rejouée sur l'état frais s'ajoute ; rien de perdu"
     }
@@ -7575,9 +7575,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungSpeichern (src/modules/fuhrpark/repository.js:1691)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungSpeichern (src/modules/fuhrpark/repository.js:1701)",
    "tor": "fuhrparkRepository.versicherungSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1691",
+   "torOrt": "src/modules/fuhrpark/repository.js:1701",
    "eingabe": {
     "id": "vt2609-vs-lauf4-1",
     "fahrzeugId": "vt2609-fz-03",
@@ -7643,7 +7643,7 @@
      "porte": "fuhrparkRepository.versicherungSpeichern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1716",
+     "zeile": "src/modules/fuhrpark/repository.js:1726",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -7651,7 +7651,7 @@
      "porte": "fuhrparkRepository.versicherungSpeichern",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:824",
+     "zeile": "src/modules/fuhrpark/repository.js:825",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -7661,7 +7661,7 @@
      "porte": "fuhrparkRepository.versicherungSpeichern",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:824",
+     "zeile": "src/modules/fuhrpark/repository.js:825",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "reposer la même police avec son id réécrit les mêmes champs : aucun doublon, une ligne versicherung_geaendert de plus",
@@ -7671,7 +7671,7 @@
      "porte": "fuhrparkRepository.versicherungSpeichern",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:870",
+     "zeile": "src/modules/fuhrpark/repository.js:871",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "versicherung_angelegt",
@@ -7732,9 +7732,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungSpeichern (src/modules/fuhrpark/repository.js:1691)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungSpeichern (src/modules/fuhrpark/repository.js:1701)",
    "tor": "fuhrparkRepository.versicherungSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1691",
+   "torOrt": "src/modules/fuhrpark/repository.js:1701",
    "eingabe": {
     "id": "vt2609-vs-lauf4-1",
     "fahrzeugId": "vt2609-fz-03",
@@ -7775,7 +7775,7 @@
      "porte": "fuhrparkRepository.versicherungSpeichern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1716",
+     "zeile": "src/modules/fuhrpark/repository.js:1726",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -7825,9 +7825,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungSpeichern (src/modules/fuhrpark/repository.js:1691)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungSpeichern (src/modules/fuhrpark/repository.js:1701)",
    "tor": "fuhrparkRepository.versicherungSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1691",
+   "torOrt": "src/modules/fuhrpark/repository.js:1701",
    "eingabe": {
     "id": "vt2609-vs-lauf4-2",
     "fahrzeugId": "vt2609-fz-05",
@@ -7849,7 +7849,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:865"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:866"
      },
      {
       "was": "état final",
@@ -7879,14 +7879,14 @@
      "porte": "fuhrparkRepository.versicherungSpeichern",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:865",
+     "zeile": "src/modules/fuhrpark/repository.js:866",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:865"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:866"
      },
      "endzustand": "les deux polices (vt2609-fz-03 à 120 € et vt2609-fz-05 à 100 €) sont au dossier : la seconde, rejouée sur l'état frais, s'ajoute ; deux lignes versicherung_angelegt"
     }
@@ -9043,7 +9043,7 @@
      "porte": "kraftstoffRepository.lohnabzugBestaetigen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2988",
+     "zeile": "src/modules/kraftstoff/repository.js:2990",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -9176,7 +9176,7 @@
      "porte": "kraftstoffRepository.lohnabzugBestaetigen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2988",
+     "zeile": "src/modules/kraftstoff/repository.js:2990",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohnabzüge“ nicht schreiben",
@@ -12754,7 +12754,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "gleicher_zustand",
-      "quelle": "src/lib/dokument/objekt.js:956"
+      "quelle": "src/lib/dokument/objekt.js:961"
      },
      "gelesen": "une seule étape gesendet dans le verlauf de la fiche et une seule ligne ausgangsdokument_gesendet"
     },
@@ -13348,9 +13348,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:879)",
+   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:874)",
    "tor": "ln.sakraAnschreiben",
-   "torOrt": "src/modules/ln/hooks.js:879",
+   "torOrt": "src/modules/ln/hooks.js:874",
    "eingabe": {
     "key": "23.11-29.11.26|5",
     "baustelle": "VT2609-B06 Nürnberg",
@@ -13396,7 +13396,7 @@
      "porte": "ln.sakraAnschreiben",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/hooks.js:879",
+     "zeile": "src/modules/ln/hooks.js:874",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -13404,7 +13404,7 @@
      "porte": "ln.sakraAnschreiben",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/ln/hooks.js:889",
+     "zeile": "src/modules/ln/hooks.js:884",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "sakra_angeschrieben",
@@ -13468,7 +13468,7 @@
     "anker": [
      "lnb-sakra-anschreiben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:645 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:646 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-anschreiben"
@@ -13483,9 +13483,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:879)",
+   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:874)",
    "tor": "ln.sakraAnschreiben",
-   "torOrt": "src/modules/ln/hooks.js:879",
+   "torOrt": "src/modules/ln/hooks.js:874",
    "eingabe": {
     "key": "23.11-29.11.26|5",
     "baustelle": "VT2609-B06 Nürnberg",
@@ -13516,7 +13516,7 @@
      "porte": "ln.sakraAnschreiben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/hooks.js:884",
+     "zeile": "src/modules/ln/hooks.js:879",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Leistungsnachweise“ nicht schreiben",
@@ -13541,7 +13541,7 @@
     "anker": [
      "lnb-sakra-anschreiben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:645 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:646 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-anschreiben"
@@ -13566,9 +13566,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:879)",
+   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:874)",
    "tor": "ln.sakraAnschreiben",
-   "torOrt": "src/modules/ln/hooks.js:879",
+   "torOrt": "src/modules/ln/hooks.js:874",
    "eingabe": {
     "key": "23.11-29.11.26|5",
     "baustelle": "VT2609-B06 Nürnberg",
@@ -13619,7 +13619,7 @@
     "anker": [
      "lnb-sakra-anschreiben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:645 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:646 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-anschreiben"
@@ -13791,7 +13791,7 @@
     "anker": [
      "lnb-ln-anfordern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:954 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:955 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-anfordern",
@@ -13881,7 +13881,7 @@
     "anker": [
      "lnb-ln-anfordern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:954 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:955 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-anfordern",
@@ -14003,7 +14003,7 @@
     "anker": [
      "lnb-ln-anfordern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:954 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:955 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-anfordern",
@@ -14526,7 +14526,7 @@
     "anker": [
      "lnb-als-erhalten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:650 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:651 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
    },
    "funktion": [
     "BE|lnb|lnb-als-erhalten"
@@ -14605,7 +14605,7 @@
     "anker": [
      "lnb-als-erhalten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:650 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:651 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
    },
    "funktion": [
     "BE|lnb|lnb-als-erhalten"
@@ -14708,7 +14708,7 @@
     "anker": [
      "lnb-als-erhalten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:650 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:651 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
    },
    "funktion": [
     "BE|lnb|lnb-als-erhalten"
@@ -14869,7 +14869,7 @@
     "anker": [
      "lnb-box-manuell"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:971 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:972 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-manuell",
@@ -14954,7 +14954,7 @@
     "anker": [
      "lnb-box-manuell"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:971 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:972 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-manuell",
@@ -15068,7 +15068,7 @@
     "anker": [
      "lnb-box-manuell"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:971 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:972 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-manuell",
@@ -15243,7 +15243,7 @@
     "anker": [
      "lnb-box-neu-zuordnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:637 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:638 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
    },
    "funktion": [
     "BE|lnb|lnb-box-neu-zuordnen"
@@ -15340,7 +15340,7 @@
     "anker": [
      "lnb-box-neu-zuordnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:637 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:638 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
    },
    "funktion": [
     "BE|lnb|lnb-box-neu-zuordnen"
@@ -15461,7 +15461,7 @@
     "anker": [
      "lnb-box-neu-zuordnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:637 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:638 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
    },
    "funktion": [
     "BE|lnb|lnb-box-neu-zuordnen"
@@ -15625,7 +15625,7 @@
     "anker": [
      "lnb-ln-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:956 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:957 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-hochladen",
@@ -15713,7 +15713,7 @@
     "anker": [
      "lnb-ln-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:956 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:957 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-hochladen",
@@ -15825,7 +15825,7 @@
     "anker": [
      "lnb-ln-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:956 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:957 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-hochladen",
@@ -17079,7 +17079,7 @@
     "anker": [
      "lnb-zeitraum-multi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:972 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:973 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
    },
    "funktion": [
     "BE|lnb|lnb-zeitraum-multi"
@@ -17206,7 +17206,7 @@
     "anker": [
      "lnb-zeitraum-multi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:972 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:973 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
    },
    "funktion": [
     "BE|lnb|lnb-zeitraum-multi"
@@ -17336,7 +17336,7 @@
     "anker": [
      "lnb-zeitraum-multi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:972 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:973 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
    },
    "funktion": [
     "BE|lnb|lnb-zeitraum-multi"
@@ -17502,7 +17502,7 @@
     "anker": [
      "mitarbeiter-ln"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:21080 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.einreichen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/ma/MaPlan.jsx:651 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.einreichen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-ln"
@@ -17589,7 +17589,7 @@
     "anker": [
      "mitarbeiter-ln"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:21080 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.einreichen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/ma/MaPlan.jsx:651 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.einreichen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-ln"
@@ -17704,7 +17704,7 @@
     "anker": [
      "mitarbeiter-ln"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:21080 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.einreichen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/ma/MaPlan.jsx:651 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.einreichen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-ln"
@@ -19610,7 +19610,7 @@
     "anker": [
      "statistiker-kostenmodell-aendern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:165 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:166 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-kostenmodell-aendern"
@@ -19689,7 +19689,7 @@
     "anker": [
      "statistiker-kostenmodell-aendern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:165 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:166 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-kostenmodell-aendern"
@@ -19792,7 +19792,7 @@
     "anker": [
      "statistiker-kostenmodell-aendern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:165 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:166 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-kostenmodell-aendern"
@@ -19861,7 +19861,7 @@
     "anker": [
      "statistiker-kostenmodell-aendern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:165 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:166 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-kostenmodell-aendern"
@@ -19936,7 +19936,7 @@
     "anker": [
      "statistiker-leistungszeitraum"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:850 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:851 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum"
@@ -20062,7 +20062,7 @@
     "anker": [
      "statistiker-leistungszeitraum"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:850 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:851 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum"
@@ -20138,7 +20138,7 @@
     "anker": [
      "statistiker-leistungszeitraum"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:850 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:851 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum"
@@ -20216,7 +20216,7 @@
     "anker": [
      "statistiker-leistungszeitraum"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:850 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:851 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum"
@@ -23097,7 +23097,7 @@
      "porte": "rueckRepository.abwesenheitAbgleichen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1026",
+     "zeile": "src/modules/bestaetigung/repository.js:1029",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -23191,7 +23191,7 @@
      "porte": "rueckRepository.erfassen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1026",
+     "zeile": "src/modules/bestaetigung/repository.js:1029",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -23279,7 +23279,7 @@
      "porte": "rueckRepository.erinnern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1026",
+     "zeile": "src/modules/bestaetigung/repository.js:1029",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -23364,7 +23364,7 @@
      "porte": "rueckRepository.fallErledigt",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1026",
+     "zeile": "src/modules/bestaetigung/repository.js:1029",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -23444,7 +23444,7 @@
      "porte": "rueckRepository.validieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1026",
+     "zeile": "src/modules/bestaetigung/repository.js:1029",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -23529,7 +23529,7 @@
      "porte": "rueckRepository.verwerfen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1026",
+     "zeile": "src/modules/bestaetigung/repository.js:1029",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -23610,7 +23610,7 @@
      "porte": "rueckRepository.zuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1026",
+     "zeile": "src/modules/bestaetigung/repository.js:1029",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -24400,7 +24400,7 @@
     "anker": [
      "mitarbeiter-sakra-team"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20971 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.sakraMeldung : ansicht « ma », chemin « Mitarbeiter-App › Plan › ⭐ Team melden (Sakra) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma/MaPlan.jsx:542 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.sakraMeldung : ansicht « ma », chemin « Mitarbeiter-App › Plan › ⭐ Team melden (Sakra) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-sakra-team"
@@ -25519,7 +25519,7 @@
     "anker": [
      "lnb-ln-anfordern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:954 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:955 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-anfordern",
@@ -26828,7 +26828,7 @@
      "porte": "rueckRepository.verwerfen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1026",
+     "zeile": "src/modules/bestaetigung/repository.js:1029",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -26972,7 +26972,7 @@
      "porte": "rueckRepository.verwerfen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1026",
+     "zeile": "src/modules/bestaetigung/repository.js:1029",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -27240,7 +27240,7 @@
      "porte": "rueckRepository.zuruecknehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1026",
+     "zeile": "src/modules/bestaetigung/repository.js:1029",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -27365,7 +27365,7 @@
      "porte": "rueckRepository.zuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:1026",
+     "zeile": "src/modules/bestaetigung/repository.js:1029",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -27621,7 +27621,7 @@
      "porte": "dateienRepository.fotoLoeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:705",
+     "zeile": "src/modules/dateien/repository.js:720",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -27764,7 +27764,7 @@
      "porte": "dateienRepository.fotoLoeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:705",
+     "zeile": "src/modules/dateien/repository.js:720",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -28033,7 +28033,7 @@
      "porte": "dateienRepository.statusEntfernen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:705",
+     "zeile": "src/modules/dateien/repository.js:720",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -28164,7 +28164,7 @@
      "porte": "dateienRepository.statusEntfernen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:705",
+     "zeile": "src/modules/dateien/repository.js:720",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -30024,9 +30024,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.kfzKostenLoeschen (src/modules/fuhrpark/repository.js:1690)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.kfzKostenLoeschen (src/modules/fuhrpark/repository.js:1700)",
    "tor": "fuhrparkRepository.kfzKostenLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1690",
+   "torOrt": "src/modules/fuhrpark/repository.js:1700",
    "eingabe": {
     "id": "vt2609-kk-lauf4-1",
     "grund": "",
@@ -30060,7 +30060,7 @@
      "porte": "fuhrparkRepository.kfzKostenLoeschen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:788",
+     "zeile": "src/modules/fuhrpark/repository.js:789",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
@@ -30098,9 +30098,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.kfzKostenLoeschen (src/modules/fuhrpark/repository.js:1690)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.kfzKostenLoeschen (src/modules/fuhrpark/repository.js:1700)",
    "tor": "fuhrparkRepository.kfzKostenLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1690",
+   "torOrt": "src/modules/fuhrpark/repository.js:1700",
    "eingabe": {
     "id": "vt2609-kk-lauf4-1",
     "grund": "LAUF 4, essai : Position saisie par erreur",
@@ -30159,7 +30159,7 @@
      "porte": "fuhrparkRepository.kfzKostenLoeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1716",
+     "zeile": "src/modules/fuhrpark/repository.js:1726",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -30167,7 +30167,7 @@
      "porte": "fuhrparkRepository.kfzKostenLoeschen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:788",
+     "zeile": "src/modules/fuhrpark/repository.js:789",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -30177,7 +30177,7 @@
      "porte": "fuhrparkRepository.kfzKostenLoeschen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:791",
+     "zeile": "src/modules/fuhrpark/repository.js:792",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une position déjà retirée, la porte rend { id, schon: true } : le magasin n'est pas réécrit, aucune seconde ligne de Verlauf",
@@ -30187,7 +30187,7 @@
      "porte": "fuhrparkRepository.kfzKostenLoeschen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:795",
+     "zeile": "src/modules/fuhrpark/repository.js:796",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "kfz_kosten_geloescht",
@@ -30266,9 +30266,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.kfzKostenLoeschen (src/modules/fuhrpark/repository.js:1690)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.kfzKostenLoeschen (src/modules/fuhrpark/repository.js:1700)",
    "tor": "fuhrparkRepository.kfzKostenLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1690",
+   "torOrt": "src/modules/fuhrpark/repository.js:1700",
    "eingabe": {
     "id": "vt2609-kk-lauf4-1",
     "grund": "LAUF 4, essai : Position saisie par erreur",
@@ -30302,7 +30302,7 @@
      "porte": "fuhrparkRepository.kfzKostenLoeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1716",
+     "zeile": "src/modules/fuhrpark/repository.js:1726",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -30352,9 +30352,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.kfzKostenLoeschen (src/modules/fuhrpark/repository.js:1690)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.kfzKostenLoeschen (src/modules/fuhrpark/repository.js:1700)",
    "tor": "fuhrparkRepository.kfzKostenLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1690",
+   "torOrt": "src/modules/fuhrpark/repository.js:1700",
    "eingabe": {
     "id": "vt2609-kk-lauf4-1",
     "grund": "LAUF 4, essai : second onglet, même retrait",
@@ -30369,7 +30369,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:794"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:795"
      },
      {
       "was": "état final",
@@ -30399,14 +30399,14 @@
      "porte": "fuhrparkRepository.kfzKostenLoeschen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:794",
+     "zeile": "src/modules/fuhrpark/repository.js:795",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:794"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:795"
      },
      "endzustand": "la position est retirée une seule fois ; la seconde écriture, rejouée sur l'état frais, ne la trouve plus et rend schon:true ; une seule ligne kfz_kosten_geloescht"
     }
@@ -30445,9 +30445,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.loeschen (src/modules/fuhrpark/repository.js:1655)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.loeschen (src/modules/fuhrpark/repository.js:1665)",
    "tor": "fuhrparkRepository.loeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1655",
+   "torOrt": "src/modules/fuhrpark/repository.js:1665",
    "eingabe": {
     "id": "vt2609-fz-09",
     "akteur": "Dennis Baum",
@@ -30512,7 +30512,7 @@
      "porte": "fuhrparkRepository.loeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1716",
+     "zeile": "src/modules/fuhrpark/repository.js:1726",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -30520,7 +30520,7 @@
      "porte": "fuhrparkRepository.loeschen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:932",
+     "zeile": "src/modules/fuhrpark/repository.js:933",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -30530,7 +30530,7 @@
      "porte": "fuhrparkRepository.loeschen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:931",
+     "zeile": "src/modules/fuhrpark/repository.js:932",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un véhicule déjà retiré, la porte rend { id, geloescht: false } : le magasin n'est pas réécrit, aucune seconde ligne de Verlauf",
@@ -30540,7 +30540,7 @@
      "porte": "fuhrparkRepository.loeschen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:970",
+     "zeile": "src/modules/fuhrpark/repository.js:971",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fahrzeug_geloescht",
@@ -30550,7 +30550,7 @@
      "porte": "fuhrparkRepository.loeschen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:977",
+     "zeile": "src/modules/fuhrpark/repository.js:978",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -30618,9 +30618,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungLoeschen (src/modules/fuhrpark/repository.js:1692)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungLoeschen (src/modules/fuhrpark/repository.js:1702)",
    "tor": "fuhrparkRepository.versicherungLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1692",
+   "torOrt": "src/modules/fuhrpark/repository.js:1702",
    "eingabe": {
     "id": "vt2609-vs-lauf4-1",
     "grund": "",
@@ -30654,7 +30654,7 @@
      "porte": "fuhrparkRepository.versicherungLoeschen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1042",
+     "zeile": "src/modules/fuhrpark/repository.js:1043",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
@@ -30692,9 +30692,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungLoeschen (src/modules/fuhrpark/repository.js:1692)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungLoeschen (src/modules/fuhrpark/repository.js:1702)",
    "tor": "fuhrparkRepository.versicherungLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1692",
+   "torOrt": "src/modules/fuhrpark/repository.js:1702",
    "eingabe": {
     "id": "vt2609-vs-lauf4-1",
     "grund": "LAUF 4, essai : Police saisie par erreur",
@@ -30753,7 +30753,7 @@
      "porte": "fuhrparkRepository.versicherungLoeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1716",
+     "zeile": "src/modules/fuhrpark/repository.js:1726",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -30761,7 +30761,7 @@
      "porte": "fuhrparkRepository.versicherungLoeschen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1047",
+     "zeile": "src/modules/fuhrpark/repository.js:1048",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -30771,7 +30771,7 @@
      "porte": "fuhrparkRepository.versicherungLoeschen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1046",
+     "zeile": "src/modules/fuhrpark/repository.js:1047",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une police déjà retirée, la porte rend { id, schon: true } : le magasin n'est pas réécrit, aucune seconde ligne de Verlauf",
@@ -30781,7 +30781,7 @@
      "porte": "fuhrparkRepository.versicherungLoeschen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1052",
+     "zeile": "src/modules/fuhrpark/repository.js:1053",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "versicherung_geloescht",
@@ -30850,9 +30850,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungLoeschen (src/modules/fuhrpark/repository.js:1692)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungLoeschen (src/modules/fuhrpark/repository.js:1702)",
    "tor": "fuhrparkRepository.versicherungLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1692",
+   "torOrt": "src/modules/fuhrpark/repository.js:1702",
    "eingabe": {
     "id": "vt2609-vs-lauf4-1",
     "grund": "LAUF 4, essai : Police saisie par erreur",
@@ -30886,7 +30886,7 @@
      "porte": "fuhrparkRepository.versicherungLoeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1716",
+     "zeile": "src/modules/fuhrpark/repository.js:1726",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -30936,9 +30936,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungLoeschen (src/modules/fuhrpark/repository.js:1692)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungLoeschen (src/modules/fuhrpark/repository.js:1702)",
    "tor": "fuhrparkRepository.versicherungLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1692",
+   "torOrt": "src/modules/fuhrpark/repository.js:1702",
    "eingabe": {
     "id": "vt2609-vs-lauf4-1",
     "grund": "LAUF 4, essai : second onglet, même retrait",
@@ -30953,7 +30953,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1051"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1052"
      },
      {
       "was": "état final",
@@ -30983,14 +30983,14 @@
      "porte": "fuhrparkRepository.versicherungLoeschen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1051",
+     "zeile": "src/modules/fuhrpark/repository.js:1052",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1051"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1052"
      },
      "endzustand": "la police est retirée une seule fois ; la seconde écriture, rejouée sur l'état frais, ne la trouve plus et rend schon:true ; une seule ligne versicherung_geloescht"
     }
@@ -31739,7 +31739,7 @@
      "porte": "kraftstoffRepository.lohnabzugStornieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2988",
+     "zeile": "src/modules/kraftstoff/repository.js:2990",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -31850,7 +31850,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/kraftstoff/repository.js:2253"
+    "quelle": "src/modules/kraftstoff/repository.js:2256"
    },
    "lesen": [
     {
@@ -31872,7 +31872,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/kraftstoff/repository.js:2253"
+     "quelle": "src/modules/kraftstoff/repository.js:2256"
     }
    ],
    "deckt": [
@@ -31945,7 +31945,7 @@
      "porte": "kraftstoffRepository.rueckzahlungWiederOeffnen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2988",
+     "zeile": "src/modules/kraftstoff/repository.js:2990",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -32972,7 +32972,7 @@
     "anker": [
      "lnb-box-zuordnung-aufheben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1105 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1106 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-zuordnung-aufheben"
@@ -33133,7 +33133,7 @@
     "anker": [
      "lnb-box-zuordnung-aufheben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1105 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1106 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-zuordnung-aufheben"
@@ -33219,7 +33219,7 @@
     "anker": [
      "lnb-box-zuordnung-aufheben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1105 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1106 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-zuordnung-aufheben"
@@ -33329,7 +33329,7 @@
     "anker": [
      "lnb-box-zuordnung-aufheben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1105 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1106 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-zuordnung-aufheben"
@@ -33492,7 +33492,7 @@
     "anker": [
      "lnb-datei-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1325 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1347 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
    },
    "funktion": [
     "BE|lnb|lnb-datei-loeschen"
@@ -34480,7 +34480,7 @@
     "anker": [
      "mitarbeiter-ln"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:21080 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.entfernen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/ma/MaPlan.jsx:651 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.entfernen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-ln"
@@ -34623,7 +34623,7 @@
     "anker": [
      "mitarbeiter-ln"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:21080 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.entfernen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/ma/MaPlan.jsx:651 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.entfernen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-ln"
@@ -34704,7 +34704,7 @@
     "anker": [
      "mitarbeiter-ln"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:21080 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.entfernen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/ma/MaPlan.jsx:651 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.entfernen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-ln"
@@ -34804,7 +34804,7 @@
     "anker": [
      "mitarbeiter-ln"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:21080 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.entfernen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/ma/MaPlan.jsx:651 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.entfernen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-ln"
@@ -35917,7 +35917,7 @@
     "anker": [
      "statistiker-kostenmodell-standard"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:181 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:182 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-kostenmodell-standard"
@@ -36058,7 +36058,7 @@
     "anker": [
      "statistiker-kostenmodell-standard"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:181 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:182 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-kostenmodell-standard"
@@ -36146,7 +36146,7 @@
     "anker": [
      "statistiker-kostenmodell-standard"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:181 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:182 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-kostenmodell-standard"
@@ -36249,7 +36249,7 @@
     "anker": [
      "statistiker-kostenmodell-standard"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:181 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:182 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-kostenmodell-standard"
@@ -36325,7 +36325,7 @@
     "anker": [
      "statistiker-leistungszeitraum-reset"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:905 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:906 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum-reset"
@@ -36471,7 +36471,7 @@
     "anker": [
      "statistiker-leistungszeitraum-reset"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:905 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:906 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum-reset"
@@ -36555,7 +36555,7 @@
     "anker": [
      "statistiker-leistungszeitraum-reset"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:905 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:906 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum-reset"
@@ -36635,7 +36635,7 @@
     "anker": [
      "statistiker-leistungszeitraum-reset"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:905 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:906 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum-reset"
@@ -37654,7 +37654,7 @@
      "porte": "dateienRepository.fotoWiederherstellen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:705",
+     "zeile": "src/modules/dateien/repository.js:720",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -37687,7 +37687,7 @@
      "porte": "dateienRepository.fotoWiederherstellen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:598",
+     "zeile": "src/modules/dateien/repository.js:613",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "foto_wiederhergestellt",
@@ -37697,7 +37697,7 @@
      "porte": "dateienRepository.fotoWiederherstellen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:607",
+     "zeile": "src/modules/dateien/repository.js:622",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -37785,7 +37785,7 @@
      "porte": "dateienRepository.fotoWiederherstellen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:705",
+     "zeile": "src/modules/dateien/repository.js:720",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -37852,7 +37852,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
       "quelle": "src/supabase.js:386",
-      "lacune": "la porte écrit 2 magasins (state:baustellenfotos, state:baustellenfotos_papierkorb) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
+      "lacune": "la porte écrit 2 magasins (state:baustellenfotos_papierkorb, state:baustellenfotos) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
       "was": "état final",
@@ -37891,7 +37891,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: {key}",
-      "lacune": "la porte écrit 2 magasins (state:baustellenfotos, state:baustellenfotos_papierkorb) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
+      "lacune": "la porte écrit 2 magasins (state:baustellenfotos_papierkorb, state:baustellenfotos) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      "endzustand": "la photo est revenue au dossier une seule fois ; la seconde écriture, rejouée sur l'état frais, ne la trouve plus au Papierkorb et refuse en le disant"
     }
@@ -37972,7 +37972,7 @@
      "porte": "dateienRepository.wiederherstellen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:705",
+     "zeile": "src/modules/dateien/repository.js:720",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -38120,7 +38120,7 @@
      "porte": "dateienRepository.wiederherstellen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:705",
+     "zeile": "src/modules/dateien/repository.js:720",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -38730,7 +38730,7 @@
     "anker": [
      "lnb-datei-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1325 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1347 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
    },
    "funktion": [
     "BE|lnb|lnb-datei-loeschen"
@@ -39597,9 +39597,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoVerschieben (src/modules/dateien/repository.js:650)",
+   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoVerschieben (src/modules/dateien/repository.js:665)",
    "tor": "dateienRepository.fotoVerschieben",
-   "torOrt": "src/modules/dateien/repository.js:650",
+   "torOrt": "src/modules/dateien/repository.js:665",
    "eingabe": {
     "vonKey": "23.11-29.11.26|0",
     "nachKey": "23.11-29.11.26|1",
@@ -40014,7 +40014,7 @@
     "anker": [
      "mitarbeiter-sakra-team"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20971 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.sakraMeldung : ansicht « ma », chemin « Mitarbeiter-App › Plan › ⭐ Team melden (Sakra) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma/MaPlan.jsx:542 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.sakraMeldung : ansicht « ma », chemin « Mitarbeiter-App › Plan › ⭐ Team melden (Sakra) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-sakra-team"
@@ -40495,9 +40495,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungSpeichern (src/modules/fuhrpark/repository.js:1691)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungSpeichern (src/modules/fuhrpark/repository.js:1701)",
    "tor": "fuhrparkRepository.versicherungSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1691",
+   "torOrt": "src/modules/fuhrpark/repository.js:1701",
    "eingabe": {
     "id": "vt2609-vs-lauf4-1",
     "fahrzeugId": "vt2609-fz-03",
@@ -40935,9 +40935,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:879)",
+   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:874)",
    "tor": "ln.sakraAnschreiben",
-   "torOrt": "src/modules/ln/hooks.js:879",
+   "torOrt": "src/modules/ln/hooks.js:874",
    "eingabe": {
     "key": "23.11-29.11.26|5",
     "baustelle": "VT2609-B06 Nürnberg",
@@ -40988,7 +40988,7 @@
     "anker": [
      "lnb-sakra-anschreiben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:645 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:646 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-anschreiben"
@@ -41701,7 +41701,7 @@
     "anker": [
      "statistiker-kostenmodell-aendern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:165 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/KostenInventar.jsx:166 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung »"
    },
    "funktion": [
     "BE|statistiker|statistiker-kostenmodell-aendern"
@@ -41784,7 +41784,7 @@
     "anker": [
      "statistiker-leistungszeitraum"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:850 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:851 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum"
@@ -42477,7 +42477,7 @@
     "anker": [
      "lnb-box-zuordnung-aufheben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1105 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1106 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-zuordnung-aufheben"
@@ -42567,7 +42567,7 @@
     "anker": [
      "lnb-datei-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1325 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1347 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
    },
    "funktion": [
     "BE|lnb|lnb-datei-loeschen"
@@ -42719,7 +42719,7 @@
     "anker": [
      "mitarbeiter-ln"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:21080 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.entfernen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/ma/MaPlan.jsx:651 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.entfernen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-ln"
@@ -42901,7 +42901,7 @@
     "anker": [
      "lnb-datei-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1325 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1347 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
    },
    "funktion": [
     "BE|lnb|lnb-datei-loeschen"
@@ -43315,7 +43315,7 @@
     "anker": [
      "lnb-ln-anfordern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:954 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:955 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-anfordern",
@@ -43396,7 +43396,7 @@
     "anker": [
      "lnb-als-erhalten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:650 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:651 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
    },
    "funktion": [
     "BE|lnb|lnb-als-erhalten"
@@ -43484,7 +43484,7 @@
     "anker": [
      "lnb-box-neu-zuordnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:637 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:638 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
    },
    "funktion": [
     "BE|lnb|lnb-box-neu-zuordnen"
@@ -43557,7 +43557,7 @@
     "anker": [
      "lnb-zeitraum-multi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:972 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:973 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
    },
    "funktion": [
     "BE|lnb|lnb-zeitraum-multi"

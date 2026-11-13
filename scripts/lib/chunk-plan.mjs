@@ -35,7 +35,23 @@
 export const START_DAZU = ["/src/lib/rechte.js"];
 /** Faule Module, die App beim Boot ohne Geste lädt (gemessen 30.10., boot-zeit : 11 von 16 Rollen holen
  *  `planFolger` vor « bedienbar ») — ihre statische Hülle gehört zum Boot, sonst ziehen sie `geteilt-spaet` nach. */
-export const HUELLE_DAZU = ["/src/lib/dokument/planFolger.js"];
+export const HUELLE_DAZU = ["/src/lib/dokument/planFolger.js",
+  // PR-verw-l-03 (11.11.2026) : les bandeaux qu'App monte DÈS le premier écran, sans geste (App.jsx:5683
+  // ZentraleBand, :5719 DispoTeamLeiste). Hors de la Hülle, leurs deux petits modules partagés
+  // (gemeinsam/ueberlauf.js, dispoteam/TeamAvatar.jsx) tombaient dans geteilt-spaet : le démarrage tirait
+  // tout geteilt-spaet (1,3 Mo bruts) avant « utilisable ». Banc : scripts/zero-pr-1111/pr-verw-l-03-boot-ohne-geteilt-spaet.mjs
+  "/src/modules/gemeinsam/ZentraleBand.jsx", "/src/modules/dispoteam/components/DispoTeamLeiste.jsx"];
+/** PR-ma-l-04 (13.11.2026) : les écrans du Mitarbeiter (onglets heute, team, tank, material, profil, dokument),
+ *  chargés à la demande par legacy/App.jsx. Leur partagé tombait dans geteilt-spaet (≈ 378 Ko gz) : la 1re
+ *  ouverture d'un écran MA tirait TOUT geteilt-spaet. Ce qu'ils partagent (≥ 2 morceaux) va dans `geteilt-ma`,
+ *  fermé sur lui-même (la Hülle statique de ces écrans), hors du boot. Banc :
+ *  src/__tests__/zero-pr-ma-l-04/ma-schirme-ohne-geteilt-spaet.test.js (liste identique : MA_SCHIRME du compteur). */
+export const MA_DAZU = ["/src/modules/smart/components/LageMitarbeiter.jsx", "/src/modules/chat/maKanaele/MaTeamKanaele.jsx",
+  "/src/modules/maB3/KraftstoffEinstieg.jsx", "/src/modules/kraftstoff/components/KraftstoffBereich.jsx",
+  "/src/modules/maB3/MaterialMaEinstieg.jsx", "/src/modules/ma-profil/ProfilMaquette.jsx", "/src/components/MaDokument.jsx"];
+/** PR-ma-l-04 : écran MA à la demande (onglet « antr ») fondu DANS geteilt-ma, pour rester sous MAX_ASSETS
+ *  (public/sw.js) — le morceau de plus est payé par le morceau de moins. */
+export const MA_EIGEN = ["/src/modules/notation/components/MaStellungnahme.jsx"];
 /** Stil-Tokens : von `main.jsx` UND `styles.js` gebraucht — im stabilen Chunk, damit `stil` nicht `index` importiert. */
 export const STIL_TOKENS = /\/src\/styles\/tokens\.js$/;
 export const STIL = /\/src\/(styles\.js|styles\/tablet\.js)$/;
@@ -56,26 +72,46 @@ export function huelleVon(wurzel, info, menge = new Set()) {
 }
 
 /** Rein : aus dem Modulgraphen START und HÜLLE berechnen. `ids` = alle Modul-IDs, `info(id)` = { isEntry, importedIds, dynamicallyImportedIds }. */
-export function bootPlan(ids, info, startDazu = START_DAZU, huelleDazu = HUELLE_DAZU) {
+export function bootPlan(ids, info, startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, maDazu = MA_DAZU, maEigen = MA_EIGEN) {
   const start = new Set();
   for (const id of ids) if (info(id) && info(id).isEntry) huelleVon(id, info, start);
   for (const s of startDazu) for (const id of ids) if (norm(id).endsWith(s)) huelleVon(id, info, start);
   const huelle = new Set(start);
   for (const id of start) for (const d of (info(id) && info(id).dynamicallyImportedIds) || []) huelleVon(d, info, huelle);
   for (const h of huelleDazu) for (const id of ids) if (norm(id).endsWith(h)) huelleVon(id, info, huelle);
-  return { start, huelle };
+  // geteilt-ma (PR-ma-l-04) : hors Hülle, src seulement, un module de la Hülle statique d'un écran MA qui est partagé
+  // — par ≥ 2 écrans MA, importé aussi hors de ces écrans, ou chargé aussi par import() —, plus les écrans de MA_EIGEN eux-mêmes. Le compte
+  // est fait ici (pas de minShareCount) pour que MA_EIGEN tienne dans le MÊME morceau.
+  const zahl = new Map(); const ma = new Set(); const wurzeln = new Set();
+  for (const m of [...maDazu, ...maEigen]) for (const id of ids) if (norm(id).endsWith(m)) {
+    wurzeln.add(id); for (const x of huelleVon(id, info)) { ma.add(x); zahl.set(x, (zahl.get(x) || 0) + 1); }
+  }
+  const eigen = (id) => maEigen.some((e) => norm(id).endsWith(e));
+  const maGeteilt = new Set();
+  for (const id of ma) {
+    if (huelle.has(id) || NM.test(id) || !SRC.test(norm(id))) continue;
+    if (eigen(id)) { maGeteilt.add(id); continue; }
+    const j = info(id) || {};
+    const aussen = (j.importers || []).some((i) => !ma.has(i));
+    // un écran MA garde son morceau (le chargement de legacy/App.jsx par import() le vise) sauf s'il est importé ailleurs
+    if (wurzeln.has(id) ? aussen : (zahl.get(id) >= 2 || aussen || (j.dynamicImporters || []).length > 0)) maGeteilt.add(id);
+  }
+  // fermé sur ses dépendances statiques : un module tiré à la fois par geteilt-ma et par un écran retomberait sinon
+  // dans geteilt-spaet (2 morceaux), et l'écran le tirerait de nouveau.
+  for (const id of [...maGeteilt]) for (const x of huelleVon(id, info)) if (!huelle.has(x) && !NM.test(x) && SRC.test(norm(x))) maGeteilt.add(x);
+  return { start, huelle, ma, maGeteilt };
 }
 
 /** Plugin + Gruppen, die denselben Plan teilen. Ohne Graph (z. B. in einer Bank, die nur die Config liest) bleiben die Mengen leer. */
-export function chunkPlan({ startDazu = START_DAZU, huelleDazu = HUELLE_DAZU } = {}) {
-  let plan = { start: new Set(), huelle: new Set() };
+export function chunkPlan({ startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, maDazu = MA_DAZU, maEigen = MA_EIGEN } = {}) {
+  let plan = { start: new Set(), huelle: new Set(), ma: new Set(), maGeteilt: new Set() };
   const plugin = {
     name: "k4-chunk-plan",
     apply: "build",
-    buildStart() { plan = { start: new Set(), huelle: new Set() }; },
+    buildStart() { plan = { start: new Set(), huelle: new Set(), ma: new Set(), maGeteilt: new Set() }; },
     buildEnd() {
       const ids = [...this.getModuleIds()];
-      plan = bootPlan(ids, (id) => this.getModuleInfo(id), startDazu, huelleDazu);
+      plan = bootPlan(ids, (id) => this.getModuleInfo(id), startDazu, huelleDazu, maDazu, maEigen);
     },
   };
   const gruppen = [
@@ -87,6 +123,9 @@ export function chunkPlan({ startDazu = START_DAZU, huelleDazu = HUELLE_DAZU } =
     // läge geteilt-spaet VOR geteilt, zöge es Boot-Module mit, und der Boot lüde es (gemessen 30.10. : 775 KB gz).
     // Darum greift `geteilt` (nur die Hülle, deren Abhängigkeiten wieder in der Hülle liegen) ZUERST.
     { name: "geteilt", test: (id) => SRC.test(norm(id)) && plan.huelle.has(id), priority: 15, minShareCount: 2 },
+    // PR-ma-l-04 : même raison d'ordre — la Hülle des écrans MA est fermée (ses dépendances y sont toutes) ; elle
+    // passe AVANT geteilt-spaet, sinon geteilt-spaet la prendrait avec lui.
+    { name: "geteilt-ma", test: (id) => plan.maGeteilt.has(id), priority: 12 },
     { name: "geteilt-spaet", test: (id) => SRC.test(norm(id)) && !NM.test(id), priority: 10, minShareCount: 2 },
   ];
   return { plugin, gruppen, plan: () => plan };

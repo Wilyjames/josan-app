@@ -2,7 +2,7 @@
 // `.mobbar-platz` (64 px, styles.js:12680) reste : la page défile de 64 px de vide sous Team — à verdir par la correction dans
 // src/styles.js:12680 (PATCHS-STYLES/HOTFIX-TEAM-1.md).
 // ============================================================
-//  HOTFIX-TEAM-CSS (ordre de Wilfrid, 11.11 : « hotfix css Team dispo (computer et tel) c'est une catastrophe »).
+//  HOTFIX-TEAM-CSS (ordre de Proprietaire, 11.11 : « hotfix css Team dispo (computer et tel) c'est une catastrophe »).
 //  MESURÉ dans l'app locale (vite, ?dev=dispo, 390×844 et 360×740, Kommunikation › Team, plein écran) :
 //  .teamapp 0,0,390,844 ; .shell 908 px de haut ; enfants de .shell : main 844 px, nav.mobbar display:none,
 //  div.mobbar-platz 0,844,390,64 (display:block) ; document.scrollHeight 908 pour une fenêtre de 844.

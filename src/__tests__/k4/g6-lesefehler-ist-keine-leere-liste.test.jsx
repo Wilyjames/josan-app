@@ -17,6 +17,7 @@ import { MEM, setDemo, sGet } from "../../lib/storage.js";
 import { leseFehlerFuer, leseFehlerListe, _leseFehlerVergessen, leseFehlerErneut } from "../../lib/leseFehler.js";
 import { quelleFehltListe, quelleFehltMelden, quelleWiederDa } from "../../lib/kvEigen.js";
 import { LeerOderFehler } from "../../components/LeseFehler.jsx";
+import { quelle } from "../_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 let echt;
 let antwort;
@@ -103,8 +104,11 @@ describe("G6 ③ der leere Zustand wird zur Fehlerform mit « Erneut laden »", 
 describe("G6 ④ die Schirme sind verdrahtet", () => {
   const lies = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
   it("App.jsx : Empty kennt `quelle`, MA-Anträge/Nachrichten/Plan tragen ihre Quelle, « Erneut laden » relit par refresh", () => {
-    const app = lies("../../legacy/App.jsx");
-    expect(app).toMatch(/function Empty\(\{children,quelle=null,onErneut=null\}\)/);
+    const app = quelle();
+    // RÉÉCRIT ET DÉCLARÉ (FAUTE T28-2, 12.11, M2.chef-uniques-a) : Empty prend aussi `schalterQuelle` (lue sous ui:fehlerzustand) ;
+    // `quelle` reste le premier mot et l'emporte toujours.
+    expect(app).toMatch(/function Empty\(\{children,quelle:q=null,schalterQuelle=null,onErneut=null\}\)/);
+    expect(app).toContain("const quelle=q||(schalterQuelle&&fehlerzustandAn()?schalterQuelle:null);");
     expect(app).toMatch(/<Empty quelle=\{\["state:antraege","state:sonstige_antraege"\]\}>\{tt\("Noch keine Anträge\."\)\}/);
     expect(app).toMatch(/<Empty quelle="state:msgs">\{tt\("Noch keine Mitteilungen mit der Disposition\."\)\}/);
     expect((app.match(/<Empty quelle="plan:week:\*">/g) || []).length).toBe(2);

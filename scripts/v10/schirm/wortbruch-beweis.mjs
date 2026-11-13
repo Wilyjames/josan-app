@@ -31,7 +31,7 @@ import { chromePfad } from "../gemeinsam.mjs";
 import { mitSchleuse } from "../moteur/schleuse.mjs";
 import { css, FONT_STACK } from "../../../src/styles.js";
 
-/** Le mot de la capture de Wilfrid. Sans accent : ce fichier mesure des
+/** Le mot de la capture de Proprietaire. Sans accent : ce fichier mesure des
  *  largeurs, pas un encodage. */
 const MOT = "GESPERRT FUR BUP";
 
@@ -77,7 +77,7 @@ async function navigateur() {
 // ============================================================
 //  L ECLUSE, ET POURQUOI ELLE N EST PAS UNE FORMALITE ICI.
 //
-//  Decision de Wilfrid du 29.08 : les mesureurs restent, mais un seul Chrome
+//  Decision de Proprietaire du 29.08 : les mesureurs restent, mais un seul Chrome
 //  vit a la fois. La machine a 7,2 Go ; pool plein, il en reste 0,17 de libres,
 //  et le worker qui manque de memoire RENONCE A L ECRAN pour lire le code —
 //  neuf rubriques ont ainsi ete rendues vertes sans avoir jamais ete jouees.

@@ -43,7 +43,7 @@ export const UNTERKUNFT_ENTSCHEIDUNG_ANKER = Object.freeze([
   "unterkunft-entscheidung.fall",
   "unterkunft-entscheidung.fall.aktion",
   "unterkunft-entscheidung.fall.angebot.fix",
-  "unterkunft-entscheidung.fall.angebot.geprueft",
+  "unterkunft-entscheidung.fall.angebot.geprueft", "unterkunft-entscheidung.fall.anreise-vorabend", "unterkunft-entscheidung.fall.abreise-folgetag", "unterkunft-entscheidung.fall.als-unterkunft",   // M1.ba-01 12.11 · T42
   "unterkunft-entscheidung.fall.angebot.gesamt",
   "unterkunft-entscheidung.fall.angebot.haus",
   "unterkunft-entscheidung.fall.angebot.kapazitaet",
@@ -185,6 +185,7 @@ export const UNTERKUNFT_SEG_ANKER = Object.freeze([
   "unterkunft.seg-woche", // K1 30.10 : l'onglet Woche (KW für KW)
   "unterkunft.seg-adressen", // K1 30.10 : l'onglet Baustellen-Adressen (panneau central)
   "unterkunft.seg-bedarf", // r363.6 K1-UNTERKUNFT-NAVI : l'onglet Bedarf (Arbeitssicht du Unterkunft-Manager)
+  "unterkunft.seg-postfach", // M2.reste-non-fait 12.11 (Wortlaut 525) : l'onglet Postfach, EN QUEUE, AUS postfach:unterkunft
 ]);
 
 /** LES ANCRES INVITÉES — posées dans mes écrans par un composant d un AUTRE

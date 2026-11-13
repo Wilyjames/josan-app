@@ -116,12 +116,13 @@ export function datevPnrPrueflisteBuero(lohn, sd) {
 /** LE REFUS. Aucune ligne écrite : la liste se montre, et « Zur Akte » ouvre la
  *  ligne de la première personne. Rend toujours `false` (pas de fichier). */
 export async function datevPnrVerweigern(liste, { frage = null, oeffne = null, toast = null } = {}) {
-  const details = liste.map((x) => x.text).join("\n");
-  if (typeof frage === "function") {
-    const ja = await frage({ titel: tt("DATEV-Export — keine Datei"),
+  if (!Array.isArray(liste) || !liste.length) return false;   // P098-5 (revue) : rien à dire → ni boîte ni plantage sur liste[0]
+  const details = liste.map((x) => x.text).join("\n"); const zurAkte = typeof oeffne === "function";
+  if (typeof frage === "function") {   // P098-5 : un refus n'est pas une suppression → `gefahr: false` (icône « ? », bouton normal)
+    const ja = await frage({ titel: tt("DATEV-Export — keine Datei"), gefahr: false,
       text: tt("Ohne gültige, eindeutige DATEV-Personalnummer (1–5 Ziffern) wird keine Datei erstellt. Bitte in den Stundenlöhnen eintragen:"),
-      details, okLabel: tt("Zur Akte") + ": " + liste[0].name });
-    if (ja && typeof oeffne === "function") oeffne(liste[0].ziel);
+      details, okLabel: zurAkte ? tt("Zur Akte") + ": " + liste[0].name : tt("OK") });
+    if (ja && zurAkte) oeffne(liste[0].ziel);
   } else if (typeof toast === "function") toast(tt("DATEV-Export — keine Datei") + ": " + details, "warn");
   return false;
 }

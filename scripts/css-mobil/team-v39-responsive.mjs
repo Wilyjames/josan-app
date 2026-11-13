@@ -13,8 +13,9 @@
 //   saisie       fil ouvert : le champ de saisie et le bouton d'envoi sont premiers sous le doigt
 //  Usage : node scripts/css-mobil/team-v39-responsive.mjs [url] [sortie.json] [images]
 // ============================================================
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
 import { createRequire } from "node:module"; import { writeFileSync, mkdirSync } from "node:fs";
-const require = createRequire(import.meta.url); const { chromium } = require("playwright");
+const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const BASIS = process.argv[2] || "http://localhost:5202", AUS = process.argv[3] || "team-v39-responsive.json", BILDER = process.argv[4] || null;
 const GROESSEN = [[320, 568], [568, 320], [360, 640], [375, 667], [667, 375], [390, 844], [844, 390], [414, 896], [896, 414], [768, 1024], [1024, 768], [1280, 800], [1440, 900], [1920, 1080]];
 const EINSPALTIG = (w, h) => w <= 720 || (h <= 520 && w <= 1000);
@@ -39,7 +40,7 @@ function messen({ einspaltig, faden }) {
     const imRahmen = rangee && (() => { const ar = rangee.getBoundingClientRect(); return ar.right <= W + 1 && ar.left >= -1; })();
     if (!imRahmen && (r.right > W + 1 || r.left < -1)) { R.push({ art: "hors-ecran", wo: name(e), was: `${Math.round(r.left)}..${Math.round(r.right)}/${W}` }); if (R.length > 30) break; }
     const cs = getComputedStyle(e);
-    // KOMM-11 (A 23:27Z, « l'image prime ») : liste FERMÉE des éléments que la palette Team de Wilfrid (maquettes/palette-team,
+    // KOMM-11 (A 23:27Z, « l'image prime ») : liste FERMÉE des éléments que la palette Team de Proprietaire (maquettes/palette-team,
     // dk-chats / ph-chats / dk-cockpit) dessine coupés sur une ligne : l'aperçu d'une ligne (.pv), le nom d'une ligne (.nm), les membres
     // sous le titre du fil (.chead .who small). Tout autre élément coupé reste rouge.
     if (e.matches("#komm-maquette .row .pv, #komm-maquette .row .nm, #komm-maquette .chead .who small")) continue;

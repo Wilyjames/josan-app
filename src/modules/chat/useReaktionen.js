@@ -30,12 +30,14 @@ export function useReaktionen(konvId, { aus = false, stand = 0, ichName = "", on
   const timer = useRef(null);
   const lauf = useRef(0);
   const holen = useCallback(() => {
-    if (!konvId || aus) return Promise.resolve();
+    // BA09-R1 (11.11) : un fil sans message n'a pas de réaction — et sa clé n'existe pas encore (1:1 neuf) :
+    // la lecture tombait en 42501 (403 en console, toutes les 30 s). `stand` change au premier message : on lit alors.
+    if (!konvId || aus || !stand) return Promise.resolve();
     const n = ++lauf.current;
     return repo.lesen(konvId)
       .then((z) => { if (n === lauf.current) setStand({ konvId, karte: reaktionenJeNachricht(z) }); })
       .catch(() => { /* fil illisible ou hors ligne : on garde ce qu'on a, le serveur reste juge */ });
-  }, [konvId, aus, repo]);
+  }, [konvId, aus, stand, repo]);
   useEffect(() => {
     if (!konvId || aus) return undefined;
     const t0 = setTimeout(holen, 0);

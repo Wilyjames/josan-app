@@ -4,7 +4,7 @@
 // était une session morte. Le fait est désormais LU. La règle de
 // reconnaissance vit à côté, sans import, pour rester relisible.
 import { outboxIdbAn, outboxSchreiben, outboxDepot, outboxStarten, outboxBereit } from "./outboxIdb.js"; import { rohLeseBuendel } from "./rohLesung.js";   // AUD-X-003 (04.11.2026)
-import { istSitzungTot, sitzungTotMelden, sitzungWiederDa } from "./sitzung-tot.js"; import { istSchrumpfRefus, schrumpfRefusMelden, SCHRUMPF_SCHLUESSEL, listenFormen, entfernenNehmen } from "./schrumpfRefus.js";   // EXT-19 (3.5.2) : sans import retour
+import { elementKennung, elementSchluessel, idsEntkollidieren } from "./elementSid.js"; import { istSitzungTot, sitzungTotMelden, sitzungWiederDa } from "./sitzung-tot.js"; import { istSchrumpfRefus, schrumpfRefusMelden, SCHRUMPF_SCHLUESSEL, listenFormen, entfernenNehmen } from "./schrumpfRefus.js";   // EXT-19 (3.5.2) : sans import retour
 
 // 02.09.2026, agents — UN REFUS QUE LE TEMPS NE GUÉRIRA PAS. Le serveur a
 // répondu, il a compris, et il a dit NON : RLS qui refuse l'écriture à ce rôle
@@ -16,7 +16,7 @@ export const istVerweigert=(fehler)=>{
   return (String(fehler&&fehler.code||"")==="42501"||/Keine Berechtigung/i.test(String(fehler&&fehler.message||""))||Number.isFinite(st)&&st>=400&&st<500&&st!==401&&st!==408&&st!==429)&&!istSitzungTot(fehler);  // ABW-REFUS-SANS-STATUT-NOMME-HORS-LIGNE : voir en fin de fichier
 };
 // Les motifs de file qui ne repartent JAMAIS seuls : ils attendent un geste (`ausstandBestaetigen`).
-// 14.10.2026, Wilfrid : « un changement doit s'appliquer en Echtzeit sans demander mon avis » — « sitzung » n'en fait plus partie : la saisie repart seule dès qu'une session est là (sa version lue voyage toujours avec elle : une collision reste retenue).
+// 14.10.2026, Proprietaire : « un changement doit s'appliquer en Echtzeit sans demander mon avis » — « sitzung » n'en fait plus partie : la saisie repart seule dès qu'une session est là (sa version lue voyage toujours avec elle : une collision reste retenue).
 const HALTEGRUENDE=new Set(["kollision","verweigert"]);const BEKANNTE_GRUENDE=new Set(["sitzung","kollision","verweigert"]);
 // ============================================================
 //  12.08 · DÉFAUT n°98 — L'APP ENTIÈRE ÉTAIT RETOMBÉE SUR LE localStorage.
@@ -678,7 +678,7 @@ function meldeSchreiben(key){
 }
 
 // ============================================================
-//  GARDE ANTI-ÉCHO (06.08, bug réel signalé par Wilfrid : « la saisie est
+//  GARDE ANTI-ÉCHO (06.08, bug réel signalé par Proprietaire : « la saisie est
 //  compromise et s'efface seule »). Chaque écriture LOCALE est horodatée ;
 //  le cycle temps réel d'App consulte kuerzlichGeschrieben() et NE recharge
 //  PAS une clé que CE client vient d'écrire — l'écho du serveur arrivait
@@ -776,7 +776,7 @@ export function setzeSchreibBeobachter(fn){ schreibBeobachter = typeof fn === "f
 //  28.09 · DÉFAUT n°460 ① — DEUX GESTES RAPPROCHÉS SUR LA MÊME CLÉ SE
 //  REFUSAIENT L'UN L'AUTRE, ET L'ÉCRAN ACCUSAIT UN APPAREIL ABSENT.
 //
-//  LE FAIT (Wilfrid, 28.09.2026) : « a peine on change quelque choses dans
+//  LE FAIT (Proprietaire, 28.09.2026) : « a peine on change quelque choses dans
 //  l app il ya ce genre d erreur ».
 //
 //  `spiegelSchreiben` (App.jsx) écrit l'état React tel quel, hors de la file
@@ -1165,7 +1165,7 @@ function ausstandGrundSetzen(key,grund){
 export function ausstandBestaetigen(key){
   const o=ausstandLesen();
   if(!o[key]||!HALTEGRUENDE.has(o[key].grund))return false;if(h2Geparkt(o[key])&&o[key].geparkt.ursache==="spur_zu_gross")return false;/* tour 5 · B-1 : jamais envoyée, décidée ou non */schleifeVergessen(key);   // H2-bis · M2 : la décision rouvre CINQ fusions, pas une infinité (tour 3 · m2 : seulement sur une entrée RETENUE)
-  if(h2Geparkt(o[key])){const{geparkt,...rest}=o[key];ausstandSchreiben({...o,[key]:{...rest,...geparktKontoSignieren(rest),grund:"bestaetigt",entschieden:true,...(geparkt&&geparkt.sv!==undefined?{entschiedenAuf:geparkt.sv}:{})}});/* tour 5 · (3) : décidée SUR cette version du serveur */meldeSchreiben(key);return true;}   // H2 · fusion tours 6-7 : décider sur une entrée GARÉE = « bestaetigt » comme ca85 (servie à l'écran), erw gardée et marque `entschieden` : une collision passe par la fusion à trois voies TRACÉE, jamais un upsert aveugle de la clé entière
+  if(h2Geparkt(o[key])){const{geparkt,...rest}=o[key];ausstandSchreiben({...o,[key]:{...rest,...geparktKontoSignieren(rest),grund:"bestaetigt",entschieden:true,...(geparkt&&geparkt.ursache==="sensibel"?{meinsGilt:true}:{}),...(geparkt&&geparkt.sv!==undefined?{entschiedenAuf:geparkt.sv}:{})}});/* tour 5 · (3) : décidée SUR cette version du serveur */meldeSchreiben(key);return true;}   // H2 · fusion tours 6-7 : décider sur une entrée GARÉE = « bestaetigt » comme ca85 (servie à l'écran), erw gardée et marque `entschieden` : une collision passe par la fusion à trois voies TRACÉE, jamais un upsert aveugle de la clé entière
   // 03.09.2026, agents — la reconfirmation EST le geste qui tranche. La version
   // lue avant la coupure a fait son travail : elle a ARRETE le rejeu aveugle et
   // fait revenir la personne sur sa saisie. La garder maintenant ferait refuser
@@ -2110,7 +2110,7 @@ export async function sGetBereich(rohPraefix, von, bis) { werteKontoAngleichen()
 //
 //  Banc : src/lib/__tests__/sim5-t5-refus-muet-beim-nachsenden.test.js
 // ============================================================
-//  22.10.2026 — TROISIÈME ORDRE DE WILFRID : RIEN N'ATTEND PLUS UN OK.
+//  22.10.2026 — TROISIÈME ORDRE DE PROPRIETAIRE : RIEN N'ATTEND PLUS UN OK.
 //
 //  « on a pas besoin de bestätigen un changement ça doit se faire tout seul »
 //  (14.10) ; « je ne veux plus voir cette ligne jaune » (16.10) ; « je ne veux
@@ -2180,9 +2180,9 @@ const kanonisch=(x)=>Array.isArray(x)?x.map(kanonisch)
   :(x&&typeof x==="object")?Object.fromEntries(Object.keys(x).sort().map((k)=>[k,kanonisch(x[k])])):x;
 const gleichwertig=(a,b)=>JSON.stringify(kanonisch(a))===JSON.stringify(kanonisch(b));
 const istObjekt=(x)=>x!==null&&typeof x==="object"&&!Array.isArray(x);
-const kennung=(x)=>istObjekt(x)?(x.id??x.sid??x.tag??null):null;
-const istKennungsListe=(a)=>Array.isArray(a)&&a.length>0&&a.every((e)=>kennung(e)!=null)
-  &&new Set(a.map((e)=>String(kennung(e)))).size===a.length;
+const kennung=elementKennung;   // LOT C (11.11.2026) : `sid` d'élément (e1-…) d'abord, sinon id ?? sid ?? tag comme avant (lib/elementSid.js)
+const istKennungsListe=(a,k=kennung)=>Array.isArray(a)&&a.length>0&&a.every((e)=>k(e)!=null)
+  &&new Set(a.map((e)=>String(k(e)))).size===a.length;
 /** Fusion à trois voies, PURE. `basis` = ta lecture, `meins` = ta saisie,
  *  `server` = ce que le serveur porte maintenant. Rend `{wert, konflikte}` :
  *  `konflikte` liste les chemins changés des deux côtés, avec les deux valeurs
@@ -2199,16 +2199,16 @@ const istKennungsListe=(a)=>Array.isArray(a)&&a.length>0&&a.every((e)=>kennung(e
 // en est une : la rotation du jour la vide). Le prix, nommé : une ligne que l'autre
 // côté a déplacée vers une tranche peut y figurer deux fois — un doublon vaut mieux
 // qu'une perte.
-const zeilenListe=(a)=>Array.isArray(a)&&(a.length===0||istKennungsListe(a));
+const zeilenListe=(a,k=kennung)=>Array.isArray(a)&&(a.length===0||istKennungsListe(a,k));
 export function zeilenVereinigen(meins,server,{meinsGewinnt=true}={}){
-  const konflikte=[];const m=new Map(meins.map((e)=>[String(kennung(e)),e]));
+  const konflikte=[];const kennung=elementSchluessel(meins,server);const m=new Map(meins.map((e)=>[String(kennung(e)),e]));
   const wert=server.map((s)=>{
     const id=String(kennung(s));if(!m.has(id))return s;
     const e=m.get(id);m.delete(id);if(gleichwertig(e,s))return s;
     konflikte.push({pfad:`[${id}]`,server:s,meins:e,gewinner:meinsGewinnt?"meins":"server"});
     return meinsGewinnt?e:s;
   });
-  return{wert:[...wert,...m.values()],konflikte};
+  return{wert:idsEntkollidieren([...wert,...m.values()],((r)=>(e)=>!r.has(e))(new Set(m.values()))),konflikte};   // LOT C : deux naissances, la même id calculée, deux sid → deux éléments
 }
 // Les compteurs de ces listes ({anzahl, stand}) ne se choisissent pas : ils
 // s'ADDITIONNENT. Avec la lecture de départ, le serveur plus ce que ta saisie y
@@ -2247,20 +2247,20 @@ function dreiWege(basis,meins,server,pfad,konflikte,meinsGewinnt){
     }
     return wert;
   }
-  const basisListe=Array.isArray(basis)&&(basis.length===0||istKennungsListe(basis));
+  const kennung=Array.isArray(meins)&&Array.isArray(server)?elementSchluessel(basis,meins,server):elementKennung;const basisListe=Array.isArray(basis)&&(basis.length===0||istKennungsListe(basis,kennung));
   // une liste VIDE est une liste de lignes (la rotation du jour vide state:eventlog) :
   // sinon la clé entière allait au plus récent et la ligne ajoutée se perdait (essai réel ②)
-  if(zeilenListe(meins)&&zeilenListe(server)&&(meins.length||server.length)&&(basis===undefined||basisListe)){
+  if(zeilenListe(meins,kennung)&&zeilenListe(server,kennung)&&(meins.length||server.length)&&(basis===undefined||basisListe)){
     const b=new Map((Array.isArray(basis)?basis:[]).map((e)=>[String(kennung(e)),e]));
     const m=new Map(meins.map((e)=>[String(kennung(e)),e]));
     const s=new Map(server.map((e)=>[String(kennung(e)),e]));
     const folge=[...m.keys(),...[...s.keys()].filter((id)=>!m.has(id))];
-    const wert=[];
+    const wert=[];const srv=new Set();
     for(const id of folge){
       const r=dreiWege(b.get(id),m.get(id),s.get(id),`${pfad}[${id}]`,konflikte,meinsGewinnt);
-      if(r!==undefined)wert.push(r);
+      if(r!==undefined){wert.push(r);if(s.has(id))srv.add(r);}
     }
-    return wert;
+    return idsEntkollidieren(wert,(e)=>srv.has(e));   // LOT C : la naissance en attente garde son élément, sa `id` calculée en double est dérivée de sa sid
   }
   konflikte.push({pfad:pfad||"(ganz)",server,meins,gewinner:meinsGewinnt?"meins":"server"});
   return meinsGewinnt?meins:server;
@@ -2426,7 +2426,7 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
     // sans heure connue), ta saisie gagne — doctrine B. Mesure de la clé
     // entière : un doute laisse en place ce qui est ENREGISTRÉ.
     const serverZeit=da&&(stand.updated_at||stand.am)?Date.parse(stand.updated_at||stand.am):NaN;
-    meinsGewinnt=!(Number.isFinite(serverZeit)&&Number.isFinite(eintrag.ts)&&serverZeit>eintrag.ts);
+    const eg=entschiedenGilt(key,eintrag,stand);meinsGewinnt=eg&&eg.entschieden&&(eg.meinsGilt||eg.serverGilt)?!eg.serverGilt:!(Number.isFinite(serverZeit)&&Number.isFinite(eintrag.ts)&&serverZeit>eintrag.ts);   // LOT G 1 (11.11.2026) : sur une entrée garée « sensibel », c'est le CHOIX de la personne qui tranche, pas l'heure
     const basis=typeof basisJson==="string"?lies(basisJson):undefined;
     const z=!da?{wert:meins,konflikte:[]}
       :ZAEHLER_SCHLUESSEL.has(key)?zaehlerZusammenfuehren(basis,meins,server)
@@ -2435,8 +2435,8 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
       :zeilenListe(meins)&&zeilenListe(server)?zeilenVereinigen(meins,server,{meinsGewinnt})
       :{wert:meinsGewinnt?meins:server,konflikte:[{pfad:"(ganz, ohne Ausgangsstand)",server,meins,gewinner:meinsGewinnt?"meins":"server"}]};
     wert=z.wert;konflikte=z.konflikte;json=JSON.stringify(wert);schonDa=da&&!konflikte.length&&gleichwertig(meins,server);
-    {const parken=h2ParkGrund(key,{da,basis,meins,server,konflikte,eintrag:entschiedenGilt(key,eintrag,stand)});if(parken)return zurEntscheidungParken(key,eintrag,parken,da?stand.version:null);}   // H2 · fusion : garée, jamais fusionnée seule (bloc en fin de fichier)
-    {const eg=entschiedenGilt(key,eintrag,stand);if(da&&!schonDa&&!(eg&&eg.entschieden)){const regel=nachPruefungGrund(key,{wert,server,meins,basis});if(regel)return zurEntscheidungParken(key,eintrag,"regel",stand.version,{regel});}}   // PR-verw-c-09 (11.11.2026) : la règle du métier annoncée par le module rejuge la valeur FUSIONNÉE (bloc en fin de fichier)
+    {const parken=h2ParkGrund(key,{da,basis,meins,server,konflikte,eintrag:eg});if(parken)return zurEntscheidungParken(key,eintrag,parken,da?stand.version:null,parken==="sensibel"?sensibleKonflikte(key,konflikte):undefined);}   // H2 · fusion : garée, jamais fusionnée seule (bloc en fin de fichier)
+    {if(da&&!schonDa&&!(eg&&eg.entschieden)){const regel=nachPruefungGrund(key,{wert,server,meins,basis});if(regel)return zurEntscheidungParken(key,eintrag,"regel",stand.version,{regel});}}   // PR-verw-c-09 (11.11.2026) : la règle du métier annoncée par le module rejuge la valeur FUSIONNÉE (bloc en fin de fichier)
   }
   const zeile={aktion:"ausstand_automatisch_zusammengefuehrt",key,eintrag:{grund:eintrag.grund,konto:eintrag.konto||null,ts:eintrag.ts||null},
     details:{mitAusgangsstand:typeof basisJson==="string",konflikte:konflikte.length,
@@ -2474,7 +2474,7 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
 //  24.10.2026 · LOT CORBEILLE 1424 — DEUX CORRECTIFS JUSTES, POSÉS SUR DEUX
 //  BASES QUI NE SE VOYAIENT PAS : LE SECOND N'A JAMAIS TOURNÉ.
 //
-//  LE FAIT. Le 22.10 à 10:18, Wilfrid écrit `99af3856b` (« le refus de droit
+//  LE FAIT. Le 22.10 à 10:18, Proprietaire écrit `99af3856b` (« le refus de droit
 //  va a la corbeille ») : au rejeu de la file, un refus de droit n'attend plus
 //  un geste — il part à la corbeille (`verweigertBeiseitelegen`, spure
 //  `ausstand_automatisch_beiseitegelegt`), récupérable, et le serveur qui
@@ -2486,9 +2486,9 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
 //  garde, on réessaiera », gardait `netz`, et repartait toutes les dix
 //  secondes, refusé, sans un mot. Les deux lignes se sont retrouvées à la
 //  fusion, trois lignes l'une au-dessus de l'autre. La PREMIÈRE `continue` :
-//  depuis le 23.10 12:54, la ligne de Wilfrid était DU CODE MORT.
+//  depuis le 23.10 12:54, la ligne de Proprietaire était DU CODE MORT.
 //
-//  LA MESURE. Un `throw` planté dans la ligne de Wilfrid laissait 44 bancs et
+//  LA MESURE. Un `throw` planté dans la ligne de Proprietaire laissait 44 bancs et
 //  530 essais ENTIÈREMENT VERTS — y compris son propre banc canonique
 //  (urgence-2210-nichts-wartet-auf-ok) : sa clause ④ entre par `sSet`, donc
 //  la file est déjà garée et c'est le chemin des `HALTEGRUENDE` (plus haut
@@ -2502,7 +2502,7 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
 //  Verlauf) pour une saisie que la file réglait elle-même, ce que la ronde S41
 //  interdit nommément (« l'alarme criait sur un fait qui n'avait pas eu lieu »).
 //
-//  LE RÉTABLISSEMENT, 1:1. La ligne porte maintenant le geste de Wilfrid
+//  LE RÉTABLISSEMENT, 1:1. La ligne porte maintenant le geste de Proprietaire
 //  D'ABORD, et ne retombe sur celui de SIM5 que si la mise de côté n'aboutit
 //  PAS (`korbSchreiben` rend `false` sur un disque plein, ou le pas est figé
 //  et `mitFrist` rend « offen », ou ça jette) : alors, et alors seulement,
@@ -3035,29 +3035,29 @@ async function eventlogTuerLaden(){try{await import("./verlauf.js");}catch(e){co
 //  une décision explicite : `ausstandBestaetigen` (envoyer) ou
 //  `ausstandVerwerfen` (corbeille, récupérable). Jamais supprimée.
 // ============================================================
-import { D6_WERT_INDEX_SCHLUESSEL as H2_D6_WERT, D6_POSITIONS_SCHLUESSEL as H2_D6_POS } from "./umzug/d6Ziele.js";
+import { D6_WERT_INDEX_SCHLUESSEL as H2_D6_WERT, D6_POSITIONS_SCHLUESSEL as H2_D6_POS } from "./umzug/d6Ziele.js"; import { sensibleKonflikte } from "./offlineSensibel.js";   // LOT G 1 (11.11.2026) : champs sensibles, module pur
 const H2_POSITIONELL=new Set([...H2_D6_WERT,...H2_D6_POS]);   // 2183 : index du Kasten dans la CLÉ (ist, anwesen, psaq, hinweise, elkontrolle)
 const h2Positionell=(key)=>H2_POSITIONELL.has(String(key||"").replace(/^demo:/,""));
 const h2Block=(k)=>!!k&&(Array.isArray(k.server)||Array.isArray(k.meins));
 const H2_UEBERHOLT="Automatisch zurückgehalten (Zusammenführung unsicher), dann von einer neuen Eingabe abgelöst — hier aufbewahrt";   // une saisie garée qu'une nouvelle remplace va au Papierkorb, jamais à la trappe ; quota plein → elle reste en file
-function h2Geparkt(e){return !!(e&&e.geparkt&&HALTEGRUENDE.has(e.grund));}
+function h2Geparkt(e){return !!(e&&e.geparkt&&HALTEGRUENDE.has(e.grund));} const h2Sensibel=(key,konflikte)=>offlineSensibelAn&&!istEventlogFamilie(key)&&!ZAEHLER_SCHLUESSEL.has(key)&&sensibleKonflikte(key,konflikte).felder.length>0;   // LOT G 1 : un champ sensible (heures, paie, argent, quantités, statut) changé des DEUX côtés ne se tranche jamais seul — derrière l'interrupteur read_from["offline_sensibel"] (AUS par défaut : l'ordre du 22.10 « tout automatiquement, sans OK » reste la règle ; fin du fichier)
 /** Le jeu des chemins (index compris) de deux valeurs est-il le même ? Une ré-indexation retire, ajoute ou décale des chemins. */
 function h2Pfade(v,pre="",aus=new Set()){if(v&&typeof v==="object"){const k=Object.keys(v);if(!k.length)aus.add(pre+"{}");for(const x of k)h2Pfade(v[x],pre+"/"+x,aus);}else aus.add(pre);return aus;}
 function h2GleicheIndizes(a,b){const x=h2Pfade(a),y=h2Pfade(b);if(x.size!==y.size)return false;for(const p of x)if(!y.has(p))return false;return true;}
 /** La cause qui interdit la fusion automatique, ou null. */
 function h2ParkGrund(key,{da,basis,meins,server,konflikte,eintrag}){
   if(!da||gleichwertig(meins,server)||(eintrag&&eintrag.entschieden))return null;   // tour 6 : la personne a décidé → la fusion de ca85                     // rien à écraser / déjà là
-  if(h2Positionell(key))return basis!==undefined&&(gleichwertig(server,basis)||h2GleicheIndizes(basis,server))?null:"positionell";   // 2205 / 2183 : index du Kasten dans la valeur ou dans la clé — les gardes D6 ne passent pas par ici · tour 4 : garée seulement si les INDEX ont bougé (jeu de chemins différent) ; mêmes index → fusion à trois voies, comme ca85
+  if(h2Positionell(key))return basis!==undefined&&(gleichwertig(server,basis)||h2GleicheIndizes(basis,server))?(h2Sensibel(key,konflikte)?"sensibel":null):"positionell";   // 2205 / 2183 : index du Kasten dans la valeur ou dans la clé — les gardes D6 ne passent pas par ici · tour 4 : garée seulement si les INDEX ont bougé (jeu de chemins différent) ; mêmes index → fusion à trois voies, comme ca85
   if(konflikte.some(h2Block))return"liste_ohne_id";                   // 2205 : une liste sans id ne se tranche pas en bloc
   if(basis===undefined&&eintrag&&eintrag.vorab&&!istEventlogFamilie(key))return"vorab_ohne_ausgangsstand";   // 819 : dépôt pré-réseau / pagehide mort avant la réponse — copie peut-être périmée, aucune base : jamais la clé entière
   if(basis===undefined&&zeilenListe(meins)&&zeilenListe(server)&&!istEventlogFamilie(key))return"ohne_ausgangsstand";   // 2374 : l'union sans lecture de départ ressuscite ce que l'autre a supprimé — réservée aux clés à lignes ajoutées (state:eventlog*)
-  return null;
+  return h2Sensibel(key,konflikte)?"sensibel":null;   // LOT G 1 (11.11.2026) : garée avec les deux valeurs, la personne choisit
 }
 /** Garer : la saisie reste en file, entière ; rien n'est écrit ni retiré. */
 function zurEntscheidungParken(key,eintrag,ursache,sv,mehr){
   const o=ausstandLesen();const e=o[key];
   if(!e||e.json!==eintrag.json)return"offen";                          // une saisie plus récente a pris la place : jugée à son tour
-  if(!h2Geparkt(e)){const{entschieden,entschiedenAuf,...r}=e;void entschieden;void entschiedenAuf;ausstandSchreiben({...o,[key]:{...r,grund:"kollision",geparkt:{ursache,am:Date.now(),...(sv!==undefined?{sv}:{}),...(mehr&&typeof mehr==="object"?mehr:{})}}});}   // tour 5 · (3) : la version du serveur VUE ; garée, une décision passée ne vaut plus
+  if(!h2Geparkt(e)){const{entschieden,entschiedenAuf,meinsGilt,serverGilt,...r}=e;void entschieden;void entschiedenAuf;void meinsGilt;void serverGilt;ausstandSchreiben({...o,[key]:{...r,grund:"kollision",geparkt:{ursache,am:Date.now(),...(sv!==undefined?{sv}:{}),...(mehr&&typeof mehr==="object"?mehr:{})}}});}   // tour 5 · (3) : la version du serveur VUE ; garée, une décision passée ne vaut plus
   console.warn("[storage] Zusammenfuehrung nicht automatisch — wartet auf Entscheidung:",key,ursache);
   meldeSchreiben(key);
   return"offen";
@@ -3375,7 +3375,7 @@ export function ausstandAlsDatei(key){
 function hostKenntKonten(){try{return typeof window!=="undefined"&&!!window.storage&&typeof window.storage.kontoId==="function";}catch{return false;}}
 function kontoUnbekanntParken(e){if(!e||!hostKenntKonten()||h2Geparkt(e))return;e.grund=HALTEGRUENDE.has(e.grund)?e.grund:"kollision";e.geparkt={ursache:"konto_unbekannt",am:Date.now()};}
 function geparktKontoSignieren(e){if(e&&e.konto)return{};const k=kontoJetzt();return k?{konto:k}:{};}
-function rueckkehrGeschuetzt(e){return !!(e&&typeof e==="object"&&!e.vorab&&!h2Geparkt(e)&&!HALTEGRUENDE.has(e.grund)&&e.erw&&typeof e.erw==="object"&&e.erw.da===true&&e.erw.v!=null);}   // PR-off-c-01 (11.11.2026) : la raison de H2-ter · 1 est « sans `erw`, la valeur du collègue est écrasée sans regard » — une entrée du compte qui revient, avec la version qu'elle a lue, ni `vorab` ni déjà retenue, repart seule (Wilfrid 16.10 / 22.10 : « tout doit se faire automatiquement ») ; banc src/__tests__/l-storage-1111/off-c-01-rueckkehr-mit-erwartung-geht-allein.test.js
+function rueckkehrGeschuetzt(e){return !!(e&&typeof e==="object"&&!e.vorab&&!h2Geparkt(e)&&!HALTEGRUENDE.has(e.grund)&&e.erw&&typeof e.erw==="object"&&e.erw.da===true&&e.erw.v!=null);}   // PR-off-c-01 (11.11.2026) : la raison de H2-ter · 1 est « sans `erw`, la valeur du collègue est écrasée sans regard » — une entrée du compte qui revient, avec la version qu'elle a lue, ni `vorab` ni déjà retenue, repart seule (Proprietaire 16.10 / 22.10 : « tout doit se faire automatiquement ») ; banc src/__tests__/l-storage-1111/off-c-01-rueckkehr-mit-erwartung-geht-allein.test.js
 function kontoRueckkehrParken(e){if(!e||typeof e!=="object"||h2Geparkt(e))return e;return{...e,grund:HALTEGRUENDE.has(e.grund)?e.grund:"kollision",geparkt:{ursache:"konto_rueckkehr",am:Date.now()}};}   // H2-ter · 1 : sorties existantes (« Prüfen & senden », « Verwerfen »)
 // ------------------------------------------------------------
 //  H2-ter · 4 (supabase.js:353) — UNE PART LUE AVANT UN CHANGEMENT DE DROITS. Une saisie composée sur une PART
@@ -3406,6 +3406,37 @@ async function teilFusion(key){
   const stand=g?{value:g.value,version:g.version==null?null:g.version,updated_at:g.updated_at||g.am||null}:{value:null,version:null,updated_at:null};
   return zusammenfuehrenUndSenden(key,e,stand);
 }
+// ============================================================
+//  11.11.2026 · LOT G 1 — LE SECOND CHOIX D'UNE ENTRÉE GARÉE « sensibel » :
+//  « Gespeicherten Wert behalten ». Sur les champs changés des deux côtés,
+//  la valeur ENREGISTRÉE reste ; tout le reste de la saisie part (fusion à
+//  trois voies, tracée : la valeur écartée est gardée sur l'appareil,
+//  `ueberschriebeneWerte`, et au Verlauf). Comme `ausstandBestaetigen`, la
+//  décision vaut pour la version du serveur VUE au parcage : si le serveur a
+//  encore changé, l'entrée est rejugée (et regarée avec les valeurs fraîches).
+//  Le premier choix (« Meine Eingabe senden ») est `ausstandBestaetigen`.
+//  Banc : src/__tests__/lot-g-1111/offline-sensibel-file.test.js
+// ============================================================
+export function ausstandServerBehalten(key){
+  const o=ausstandLesen();const e=o[key];
+  if(!e||!h2Geparkt(e)||e.geparkt.ursache!=="sensibel")return false;
+  schleifeVergessen(key);
+  const{geparkt,...rest}=e;
+  ausstandSchreiben({...o,[key]:{...rest,...geparktKontoSignieren(rest),grund:"bestaetigt",entschieden:true,serverGilt:true,...(geparkt.sv!==undefined?{entschiedenAuf:geparkt.sv}:{})}});
+  meldeSchreiben(key);return true;
+}
+// ============================================================
+//  11.11.2026 · LOT G 1 — L'INTERRUPTEUR. `app_config.read_from["offline_sensibel"] = "ein"`
+//  (data/backendFlag.js le pose ici à chaque lecture de la carte ; surcharge locale `v2:read_from`
+//  comme partout). Absent ou toute autre valeur : AUS — la file règle seule, à l'heure, tracé, exactement
+//  comme depuis le 22.10 (ordre de Proprietaire : « tout doit se faire automatiquement, sans qu'on ne clique
+//  sur ok », banc urgence-2210-nichts-wartet-auf-ok). EIN : un champ sensible changé des deux côtés est
+//  garé et la personne choisit. Retour : retirer la valeur (relue toutes les 5 minutes) ; une entrée déjà
+//  garée reste garée jusqu'à sa décision. Runbook : docs/schalter/offline-sensibel.md
+// ============================================================
+let offlineSensibelAn=false;
+export function offlineSensibelSetzen(w){offlineSensibelAn=w==="ein";}
+export function offlineSensibelIstAn(){return offlineSensibelAn;}
 
 // ============================================================
 //  PR-verw-c-09 (11.11.2026, M2.p-verw-c) — LA RÈGLE DU MÉTIER REJUGE LA FUSION DU REJEU.

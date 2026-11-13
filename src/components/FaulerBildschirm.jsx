@@ -23,6 +23,7 @@ import { tt } from "../i18n.js";
 import { istVeralteterChunk, darfNeuLaden, NEULADEN_ABSTAND_MS, modulGeliefert } from "../lib/chunkFehler.js";
 import { nachDerEingabe } from "../lib/updateOhneKlick.js";
 import { hartNeuLaden } from "../lib/hartNeuLaden.js";
+import { fehlerKlartext } from "../lib/fehlerKlartext.js";
 // S88 — la saisie en cours passe avant le rechargement automatique.
 // HOTFIX NEU-LADEN 11.11. : la garde du chunk périmé ne compte plus le simple geste (un clic de moins de 45 s
 // retenait le rechargement presque à chaque fois) ; seul le texte non enregistré retient. Même nom ici, la
@@ -58,7 +59,7 @@ export function versucheNeuLaden(fehler, jetzt = Date.now()) {
 const NACHGEHOLT = "diag:neuladen-nachgeholt";
 
 /**
- * 02.10.2026 · ordre de Wilfrid : « l update de l app doit se faire
+ * 02.10.2026 · ordre de Proprietaire : « l update de l app doit se faire
  * automatiquement ». Quand `versucheNeuLaden` a dû renoncer, on ne laisse
  * plus le bouton comme seule issue :
  *  · une saisie en cours → on attend qu elle finisse, puis on recharge ;
@@ -90,6 +91,17 @@ export function planeNachholen(fehler, {
   const warten = Math.max(0, zuletztGeladen() + NEULADEN_ABSTAND_MS + 500 - jetzt);
   const id = fenster.setTimeout(nochmal, warten);
   return () => fenster.clearTimeout(id);
+}
+
+// M1.ba-10 (11.11.2026) · T-11 (M2.audit-transverse ; AUDIT-BUSINESS 37 #5) : la Grenze n'affiche plus le
+// message JS brut (« Cannot read properties of undefined … ») dans une app en allemand. Le texte passe par
+// fehlerKlartext ; un message resté non allemand devient une phrase sûre ; l'original part en console.
+const WIE_DEUTSCH = /[äöüßÄÖÜ]|\b(der|die|das|nicht|bitte|wurde|keine?|ist|und|fehlgeschlagen|Fehler)\b/;
+export function grenzFehlerText(fehler) {
+  const roh = typeof fehler === "string" ? fehler : (fehler && typeof fehler.message === "string" ? fehler.message : "");
+  try { console.warn("[Grenze] Bereich nicht geladen:", fehler); } catch { /* ohne Konsole */ }
+  const klar = roh ? fehlerKlartext(fehler) : "";
+  return klar && klar !== "[object Object]" && WIE_DEUTSCH.test(klar) ? klar : "Ein unerwarteter Fehler ist aufgetreten.";
 }
 
 class Grenze extends React.Component {
@@ -147,7 +159,7 @@ class Grenze extends React.Component {
         <div style={{ opacity: 0.75, marginBottom: 10 }}>
           {veraltet
             ? tt(offline ? "Nichts ist verloren." : "Die App wurde soeben aktualisiert, während dieses Fenster offen war. Nichts ist verloren.")
-            : String((fehler && fehler.message) || fehler)}
+            : tt(grenzFehlerText(fehler))}
         </div>
         {!offline && <button className="btn-prim" onClick={() => hartNeuLaden()}>{/* 03.11. : « Neu laden » holt sicher die neue Version, in jedem Browser */}
           {tt("Neu laden")}
@@ -177,11 +189,11 @@ export function faul(lade, { still = false } = {}) {   // audit2 F2 : `still` �
   // qui permet de le poser PENDANT `beforeprint` (sichtbarDruck.js) : un
   // Suspense ne montrerait que son gabarit sur le papier. Le chemin se choisit
   // au montage de chaque instance : une saisie en cours n'est jamais remontée.
-  let fertig = null;
+  let fertig = null; let unterwegs = null; const Gezeigt = ({ merke }) => { React.useLayoutEffect(() => { merke.current = true; }, [merke]); return null; };   // PR-gf-l-02 : un seul téléchargement partagé (lazy + vorladen) ; `Gezeigt` note que le contenu sous Suspense est posé
   // R3.4 (U6) : un module livré vide devient une erreur de chunk périmé.
-  const nachladen = () => ladeMitNachladen(lade, { importieren: (u) => import(/* @vite-ignore */ u) }); const L = React.lazy(() => Promise.resolve().then(nachladen).then(modulGeliefert));   // K4-MA-SPINNER (Hotfix 15) : Chunk-Fehler (404 nach Deploy, alter SW) → EINMAL mit Cache-Bust nachladen, sonst Fehlertext der Grenze ; ein Chunk ohne Antwort → LadeWache
+  const nachladen = () => unterwegs || (unterwegs = ladeMitNachladen(lade, { importieren: (u) => import(/* @vite-ignore */ u) }).catch((e) => { unterwegs = null; throw e; })); const L = React.lazy(() => Promise.resolve().then(nachladen).then(modulGeliefert));   // K4-MA-SPINNER (Hotfix 15) : Chunk-Fehler (404 nach Deploy, alter SW) → EINMAL mit Cache-Bust nachladen, sonst Fehlertext der Grenze ; ein Chunk ohne Antwort → LadeWache
   const F = (props) => {
-    const [direkt] = React.useState(() => fertig);
+    const [direkt, setDirekt] = React.useState(() => fertig); const [gezeigt] = React.useState(() => { const g = { current: false }; if (!fertig) F.vorladen().then(() => { if (!g.current && fertig) setDirekt(() => fertig); }, () => { /* l'échec passe par React.lazy et la Grenze */ }); return g; });   // PR-gf-l-02 : fichier arrivé, gabarit encore là → l'écran se pose par un état ordinaire, sans les 300 ms que React impose à un Suspense déjà retombé ; contenu déjà posé (`Gezeigt`) : on n'y touche pas, pas de remontage. useState seul : des bancs appellent F hors rendu
     return (
     <Grenze>{direkt ? React.createElement(direkt, props) : (
       <React.Suspense fallback={still ? null : <LadeWache kompakt>
@@ -191,7 +203,7 @@ export function faul(lade, { still = false } = {}) {   // audit2 F2 : `still` �
           <div className="skel skel-z kurz" />
           <span className="fns">{tt("Wird geladen …")}</span>
         </div></LadeWache>}>
-        <L {...props} />
+        <L {...props} /><Gezeigt merke={gezeigt} />
       </React.Suspense>)}
     </Grenze>
     );

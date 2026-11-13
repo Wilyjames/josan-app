@@ -1665,7 +1665,7 @@
     "anker": [
      "nk.geste.massnahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:478 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeHinzufuegen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:480 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeHinzufuegen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    }
   },
   {
@@ -1746,7 +1746,7 @@
     "anker": [
      "nk.geste.massnahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:478 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeHinzufuegen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:480 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeHinzufuegen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-04|qm|passage|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle"
@@ -1849,7 +1849,7 @@
     "anker": [
      "nk.geste.massnahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:478 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeHinzufuegen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:480 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeHinzufuegen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-04|qm|passage|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle"
@@ -2870,7 +2870,7 @@
      "porte": "dateienRepository.fotoHinzufuegen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:705",
+     "zeile": "src/modules/dateien/repository.js:720",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -2895,7 +2895,7 @@
     "anker": [
      "bau-postfach.foto-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:642 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoHinzufuegen : ansicht « postfach », chemin « Baustellen-Postfach › Foto hinzufügen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:655 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoHinzufuegen : ansicht « postfach », chemin « Baustellen-Postfach › Foto hinzufügen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-postfach-foto"
@@ -2959,7 +2959,7 @@
      "porte": "dateienRepository.fotoLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:705",
+     "zeile": "src/modules/dateien/repository.js:720",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -3001,9 +3001,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoVerschieben (src/modules/dateien/repository.js:650)",
+   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoVerschieben (src/modules/dateien/repository.js:665)",
    "tor": "dateienRepository.fotoVerschieben",
-   "torOrt": "src/modules/dateien/repository.js:650",
+   "torOrt": "src/modules/dateien/repository.js:665",
    "eingabe": {
     "vonKey": "23.11-29.11.26|0",
     "nachKey": "23.11-29.11.26|1",
@@ -3042,7 +3042,7 @@
      "porte": "dateienRepository.fotoVerschieben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:705",
+     "zeile": "src/modules/dateien/repository.js:720",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -3116,7 +3116,7 @@
      "porte": "dateienRepository.fotoWiederherstellen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:705",
+     "zeile": "src/modules/dateien/repository.js:720",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -3199,7 +3199,7 @@
      "porte": "dateienRepository.statusEntfernen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:705",
+     "zeile": "src/modules/dateien/repository.js:720",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -3365,7 +3365,7 @@
      "porte": "dateienRepository.wiederherstellen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/repository.js:705",
+     "zeile": "src/modules/dateien/repository.js:720",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -4611,7 +4611,7 @@
      "porte": "kraftstoffRepository.tankbelegDirektAnlegen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2988",
+     "zeile": "src/modules/kraftstoff/repository.js:2990",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -4636,7 +4636,7 @@
     "anker": [
      "kraftstoff-postfach-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:625 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektAnlegen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 📎 Tankbeleg hochladen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:638 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektAnlegen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 📎 Tankbeleg hochladen »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-postfach-hochladen"
@@ -4696,7 +4696,7 @@
      "porte": "kraftstoffRepository.tankbelegDirektLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2988",
+     "zeile": "src/modules/kraftstoff/repository.js:2990",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -4721,7 +4721,7 @@
     "anker": [
      "kraftstoff-postfach-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1424 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1446 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-postfach-entfernen"
@@ -5431,7 +5431,7 @@
     "anker": [
      "lnw.schirm"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnwTab.jsx:397 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.nachfuehren : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Vorbereitung anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnwTab.jsx:399 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.nachfuehren : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Vorbereitung anlegen »"
    },
    "funktion": [
     "U|baustellen-checkliste|baustellen-checkliste-r7",
@@ -6042,7 +6042,7 @@
     "anker": [
      "lnb-box-manuell"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:971 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:972 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-manuell",
@@ -6137,7 +6137,7 @@
     "anker": [
      "lnb-datei-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1325 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1347 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
    },
    "funktion": [
     "BE|lnb|lnb-datei-loeschen"
@@ -6232,7 +6232,7 @@
     "anker": [
      "lnb-ln-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:956 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:957 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-hochladen",
@@ -7125,9 +7125,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.aufheben (src/modules/ln/rechnungRepository.js:354)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.aufheben (src/modules/ln/rechnungRepository.js:357)",
    "tor": "rechnungRepository.aufheben",
-   "torOrt": "src/modules/ln/rechnungRepository.js:354",
+   "torOrt": "src/modules/ln/rechnungRepository.js:357",
    "eingabe": {
     "key": "23.11-29.11.26|0",
     "akteur": "Carla Ihde",
@@ -7163,7 +7163,7 @@
      "porte": "rechnungRepository.aufheben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:385",
+     "zeile": "src/modules/ln/rechnungRepository.js:388",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -7188,7 +7188,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1392 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.aufheben : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung aufheben »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1414 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.aufheben : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung aufheben »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -7211,9 +7211,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zeitraumZuordnen (src/modules/ln/rechnungRepository.js:237)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zeitraumZuordnen (src/modules/ln/rechnungRepository.js:239)",
    "tor": "rechnungRepository.zeitraumZuordnen",
-   "torOrt": "src/modules/ln/rechnungRepository.js:237",
+   "torOrt": "src/modules/ln/rechnungRepository.js:239",
    "eingabe": {
     "keys": [
      "23.11-29.11.26|0",
@@ -7259,7 +7259,7 @@
      "porte": "rechnungRepository.zeitraumZuordnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:385",
+     "zeile": "src/modules/ln/rechnungRepository.js:388",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -7284,7 +7284,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1392 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zeitraumZuordnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnen par Leistungszeitraum »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1414 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zeitraumZuordnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnen par Leistungszeitraum »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -7492,7 +7492,7 @@
      "porte": "kraftstoffRepository.tuevAbweisen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2988",
+     "zeile": "src/modules/kraftstoff/repository.js:2990",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -7715,7 +7715,7 @@
     "anker": [
      "nk.geste.erfassen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:248 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erfassen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:250 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erfassen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|nichtkonformitaet_melden|einsatzleiter#kontrolle"
@@ -9671,9 +9671,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragBearbeiten (src/modules/antraege/repository.js:1760)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragBearbeiten (src/modules/antraege/repository.js:1765)",
    "tor": "sonstigeAntraegeRepository.antragBearbeiten",
-   "torOrt": "src/modules/antraege/repository.js:1760",
+   "torOrt": "src/modules/antraege/repository.js:1765",
    "eingabe": {
     "id": "vt2609-av-m08-vorschuss-0412",
     "status": "genehmigt",
@@ -9737,9 +9737,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragStellen (src/modules/antraege/repository.js:1759)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragStellen (src/modules/antraege/repository.js:1764)",
    "tor": "sonstigeAntraegeRepository.antragStellen",
-   "torOrt": "src/modules/antraege/repository.js:1759",
+   "torOrt": "src/modules/antraege/repository.js:1764",
    "eingabe": {
     "id": "vt2609-av-m08-vorschuss-0412",
     "typ": "vorschuss",
@@ -9793,7 +9793,7 @@
     "anker": [
      "mitarbeiter-vorschuss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:308 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-vorschuss",
@@ -9809,9 +9809,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.checkinBuchen (src/modules/antraege/repository.js:1775)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.checkinBuchen (src/modules/antraege/repository.js:1780)",
    "tor": "sonstigeAntraegeRepository.checkinBuchen",
-   "torOrt": "src/modules/antraege/repository.js:1775",
+   "torOrt": "src/modules/antraege/repository.js:1780",
    "eingabe": {
     "zuweisungRef": "30.11-06.12.26:0:3:m01",
     "mitarbeiterId": "m01",
@@ -9859,7 +9859,7 @@
     "anker": [
      "mitarbeiter-checkin"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:82 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.checkinBuchen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 📍 Check-in « Ich bin vor Ort » »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:88 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.checkinBuchen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 📍 Check-in « Ich bin vor Ort » »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-checkin"
@@ -9874,9 +9874,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.schichtStorniert (src/modules/antraege/repository.js:1795)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.schichtStorniert (src/modules/antraege/repository.js:1800)",
    "tor": "sonstigeAntraegeRepository.schichtStorniert",
-   "torOrt": "src/modules/antraege/repository.js:1795",
+   "torOrt": "src/modules/antraege/repository.js:1800",
    "eingabe": {
     "tag": "<tag de la semaine 30.11>",
     "schichtKey": null,
@@ -9939,9 +9939,9 @@
     "konto": "p-vt2609-m10"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwort (src/modules/antraege/repository.js:1790)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwort (src/modules/antraege/repository.js:1795)",
    "tor": "sonstigeAntraegeRepository.tauschKollegeAntwort",
-   "torOrt": "src/modules/antraege/repository.js:1790",
+   "torOrt": "src/modules/antraege/repository.js:1795",
    "eingabe": {
     "id": "vt2609-av-m13-tausch-0412",
     "mitarbeiterId": "m14",
@@ -9989,7 +9989,7 @@
     "anker": [
      "mitarbeiter-tausch-antwort"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:458 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.tauschKollegeAntwort : ansicht « ma », chemin « Mitarbeiter-App › Anträge › Antwort sur une demande de Tausch (✓ Ich tausche mit dir) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:467 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.tauschKollegeAntwort : ansicht « ma », chemin « Mitarbeiter-App › Anträge › Antwort sur une demande de Tausch (✓ Ich tausche mit dir) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-tausch-antwort"
@@ -10004,9 +10004,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschUmsetzen (src/modules/antraege/repository.js:1805)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschUmsetzen (src/modules/antraege/repository.js:1810)",
    "tor": "sonstigeAntraegeRepository.tauschUmsetzen",
-   "torOrt": "src/modules/antraege/repository.js:1805",
+   "torOrt": "src/modules/antraege/repository.js:1810",
    "eingabe": {
     "id": "vt2609-av-m13-tausch-0412",
     "umgesetztVon": "einsatzleiter",
@@ -10895,9 +10895,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.bloeckeVerschieben (src/modules/chat/repository.js:1471)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.bloeckeVerschieben (src/modules/chat/repository.js:1470)",
    "tor": "chatRepository.bloeckeVerschieben",
-   "torOrt": "src/modules/chat/repository.js:1471",
+   "torOrt": "src/modules/chat/repository.js:1470",
    "eingabe": {
     "weekTag": "30.11-06.12.26",
     "abBi": 9
@@ -10958,9 +10958,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.direktOeffnen (src/modules/chat/repository.js:1465)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.direktOeffnen (src/modules/chat/repository.js:1464)",
    "tor": "chatRepository.direktOeffnen",
-   "torOrt": "src/modules/chat/repository.js:1465",
+   "torOrt": "src/modules/chat/repository.js:1464",
    "eingabe": {
     "schichtId": "<id de la Schicht B06 de M07 en KW 48>",
     "michName": "Kamil Nowak",
@@ -11803,7 +11803,7 @@
     "anker": [
      "bau-postfach.foto-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:642 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoHinzufuegen : ansicht « postfach », chemin « Baustellen-Postfach › Foto hinzufügen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:655 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoHinzufuegen : ansicht « postfach », chemin « Baustellen-Postfach › Foto hinzufügen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-postfach-foto"
@@ -11818,9 +11818,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoVerschieben (src/modules/dateien/repository.js:650)",
+   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoVerschieben (src/modules/dateien/repository.js:665)",
    "tor": "dateienRepository.fotoVerschieben",
-   "torOrt": "src/modules/dateien/repository.js:650",
+   "torOrt": "src/modules/dateien/repository.js:665",
    "eingabe": {
     "vonKey": "23.11-29.11.26|0",
     "nachKey": "23.11-29.11.26|1",
@@ -13696,7 +13696,7 @@
     "anker": [
      "mitarbeiter-sakra-team"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20971 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.sakraMeldung : ansicht « ma », chemin « Mitarbeiter-App › Plan › ⭐ Team melden (Sakra) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma/MaPlan.jsx:542 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.sakraMeldung : ansicht « ma », chemin « Mitarbeiter-App › Plan › ⭐ Team melden (Sakra) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-sakra-team"
@@ -14178,7 +14178,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:676 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:707 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft",
@@ -14275,9 +14275,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.einstellungenSpeichern (src/modules/fuhrpark/repository.js:1675)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.einstellungenSpeichern (src/modules/fuhrpark/repository.js:1685)",
    "tor": "fuhrparkRepository.einstellungenSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1675",
+   "torOrt": "src/modules/fuhrpark/repository.js:1685",
    "eingabe": {
     "verbrauchAuto": 7.5,
     "verbrauchBus": 10.5
@@ -14338,9 +14338,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageErledigen (src/modules/fuhrpark/repository.js:1698)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageErledigen (src/modules/fuhrpark/repository.js:1708)",
    "tor": "fuhrparkRepository.fahrzeugAnfrageErledigen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1698",
+   "torOrt": "src/modules/fuhrpark/repository.js:1708",
    "eingabe": {
     "id": "<id de l'Anfrage de m10 rendue par fahrzeugAnfrageStellen>",
     "antwort": "LAUF 4, essai M2 : Ersatzfahrzeug vt2609-fz-02 ab Montag"
@@ -14404,9 +14404,9 @@
     "konto": "p-vt2609-m10"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1697)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1707)",
    "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1697",
+   "torOrt": "src/modules/fuhrpark/repository.js:1707",
    "eingabe": {
     "maId": "m04",
     "maName": "Oliver Grant",
@@ -14470,9 +14470,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentAnlegen (src/modules/fuhrpark/repository.js:1696)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentAnlegen (src/modules/fuhrpark/repository.js:1706)",
    "tor": "fuhrparkRepository.fahrzeugDokumentAnlegen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1696",
+   "torOrt": "src/modules/fuhrpark/repository.js:1706",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-08",
     "art": "adac",
@@ -14538,9 +14538,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fuehrerscheinSetzen (src/modules/fuhrpark/repository.js:1695)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fuehrerscheinSetzen (src/modules/fuhrpark/repository.js:1705)",
    "tor": "fuhrparkRepository.fuehrerscheinSetzen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1695",
+   "torOrt": "src/modules/fuhrpark/repository.js:1705",
    "eingabe": {
     "maId": "m10",
     "nummer": "F-2609-4410",
@@ -14605,9 +14605,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollAnlegen (src/modules/fuhrpark/repository.js:1700)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollAnlegen (src/modules/fuhrpark/repository.js:1710)",
    "tor": "fuhrparkRepository.protokollAnlegen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1700",
+   "torOrt": "src/modules/fuhrpark/repository.js:1710",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-05",
     "maId": "m02",
@@ -14682,9 +14682,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.speichern (src/modules/fuhrpark/repository.js:1641)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.speichern (src/modules/fuhrpark/repository.js:1651)",
    "tor": "fuhrparkRepository.speichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1641",
+   "torOrt": "src/modules/fuhrpark/repository.js:1651",
    "eingabe": {
     "id": "vt2609-fz-09",
     "kennzeichen": "HD-VT 2609",
@@ -14752,9 +14752,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnen (src/modules/fuhrpark/repository.js:1661)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnen (src/modules/fuhrpark/repository.js:1671)",
    "tor": "fuhrparkRepository.zuordnen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1661",
+   "torOrt": "src/modules/fuhrpark/repository.js:1671",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-02",
     "mitarbeiterId": "m09",
@@ -14818,9 +14818,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeBearbeiten (src/modules/fuhrpark/repository.js:1672)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeBearbeiten (src/modules/fuhrpark/repository.js:1682)",
    "tor": "fuhrparkRepository.zuordnungPeriodeBearbeiten",
-   "torOrt": "src/modules/fuhrpark/repository.js:1672",
+   "torOrt": "src/modules/fuhrpark/repository.js:1682",
    "eingabe": {
     "id": "<id de la période de m08 sur vt2609-fz-03 rendue par la lecture de l'Historie après zuordnungPeriodeSpeichern>",
     "bis": "2026-12-03"
@@ -14881,9 +14881,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeSpeichern (src/modules/fuhrpark/repository.js:1671)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeSpeichern (src/modules/fuhrpark/repository.js:1681)",
    "tor": "fuhrparkRepository.zuordnungPeriodeSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1671",
+   "torOrt": "src/modules/fuhrpark/repository.js:1681",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-03",
     "mitarbeiterId": "m08",
@@ -16381,9 +16381,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.doppelbelegFreigeben (src/modules/kraftstoff/repository.js:2973)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.doppelbelegFreigeben (src/modules/kraftstoff/repository.js:2975)",
    "tor": "kraftstoffRepository.doppelbelegFreigeben",
-   "torOrt": "src/modules/kraftstoff/repository.js:2973",
+   "torOrt": "src/modules/kraftstoff/repository.js:2975",
    "eingabe": {
     "versuchId": "{versuchId}",
     "grund": "LAUF 4, essai : deux pleins le même jour, deux vrais tickets",
@@ -16640,6 +16640,78 @@
    }
   },
   {
+   "id": "2026-12-04|kraftstoff|ohne-m2|kraftstoffRepository.wocheArchivieren#kontrolle",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T19:44",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.wocheArchivieren (src/modules/kraftstoff/repository.js:2966)",
+   "tor": "kraftstoffRepository.wocheArchivieren",
+   "torOrt": "src/modules/kraftstoff/repository.js:2966",
+   "eingabe": {
+    "week": {
+     "tag": "23.11-29.11.26"
+    },
+    "woche": "{la semaine 23.11-29.11.26 telle que wochenSollIst la rend}",
+    "heuteIso": "2026-11-30",
+    "akteur": "Kraftstoff-Manager",
+    "akteurId": null,
+    "rolle": "kraftstoff",
+    "schreibRechte": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuelreq"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "kraftstoff",
+     "schirm": "fuel",
+     "anker": "fuel",
+     "ort": "Kraftstoff › Leitstand › 📈 Verbrauch › Woche archivieren"
+    }
+   ],
+   "kontrollen": [
+    "CLOSED MONTH"
+   ],
+   "pruefungen": [
+    {
+     "porte": "kraftstoffRepository.wocheArchivieren",
+     "kontrolle": "CLOSED MONTH",
+     "stand": "ohne",
+     "grund": "M2",
+     "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
+     "ergebnis": "ok",
+     "erwartung": "M2 : l'archive d'une semaine n'écrit ni paie ni montant de mois ; la porte ne lit pas le verrou du mois"
+    }
+   ],
+   "deckt": [
+    "kontrolle:kraftstoffRepository.wocheArchivieren|CLOSED MONTH",
+    "tor:kraftstoffRepository.wocheArchivieren"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "CLOSED MONTH (M2) de kraftstoffRepository.wocheArchivieren : M2 : l'archive d'une semaine n'écrit ni paie ni montant de mois ; la porte ne lit pas le verrou du mois",
+   "rezept": {
+    "schirm": "fuel",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.wocheArchivieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › 📈 Verbrauch › Woche archivieren »"
+   }
+  },
+  {
    "id": "2026-12-04|kraftstoff|ohne-m2|kraftstoffRepository.wochenBegruendungSpeichern#kontrolle",
    "tag": "2026-12-04",
    "uhr": "2026-12-04T19:44",
@@ -16709,9 +16781,82 @@
    }
   },
   {
+   "id": "2026-12-04|mitarbeiter|ohne-m2|maNachtraeglichRepository.belegVerlustMelden#kontrolle",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T19:45",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m13"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#maNachtraeglichRepository.belegVerlustMelden (src/modules/kraftstoff/maNachtraeglich.js:157)",
+   "tor": "maNachtraeglichRepository.belegVerlustMelden",
+   "torOrt": "src/modules/kraftstoff/maNachtraeglich.js:157",
+   "eingabe": {
+    "anfrageId": "{anfrageId}",
+    "maId": "m13",
+    "grund": "Quittung an der Tankstelle nicht mitgenommen",
+    "akteur": "Piotr Zieliński",
+    "karte": {
+     "kraftstoff:ma_nachtraeglich": "ein"
+    },
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuelreq"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:antr",
+     "anker": "mitarbeiter-kraftstoff-beleg-verloren",
+     "ort": "Anträge › ⛽ Kraftstoff › Anfrage « Tankbeleg fehlt » › « Beleg verloren »"
+    }
+   ],
+   "kontrollen": [
+    "CLOSED MONTH"
+   ],
+   "pruefungen": [
+    {
+     "porte": "maNachtraeglichRepository.belegVerlustMelden",
+     "kontrolle": "CLOSED MONTH",
+     "stand": "ohne",
+     "grund": "M2",
+     "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
+     "ergebnis": "ok",
+     "erwartung": "M2 : le 04.12, après la clôture de novembre du 03.12, la déclaration passe : elle ne déplace aucun euro (le Lohnabzug éventuel se décide au bureau, sous la garde du mois)"
+    }
+   ],
+   "deckt": [
+    "kontrolle:maNachtraeglichRepository.belegVerlustMelden|CLOSED MONTH",
+    "tor:maNachtraeglichRepository.belegVerlustMelden"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "CLOSED MONTH (M2) de maNachtraeglichRepository.belegVerlustMelden : M2 : le 04.12, après la clôture de novembre du 03.12, la déclaration passe : elle ne déplace aucun euro (le Lohnabzug éventuel se décide au bureau, sous la garde du mois)",
+   "rezept": {
+    "schirm": "ma:antr",
+    "ankerVorschlag": [
+     "mitarbeiter-kraftstoff-beleg-verloren"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche maNachtraeglichRepository.belegVerlustMelden : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Anfrage « Tankbeleg fehlt » › « Beleg verloren » » ; ancre non trouvée dans le code : « mitarbeiter-kraftstoff-beleg-verloren » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   }
+  },
+  {
    "id": "2026-12-04|master|ohne-m2|backup.adminProtokolleLoeschen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:44",
+   "uhr": "2026-12-04T19:45",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -16774,7 +16919,7 @@
   {
    "id": "2026-12-04|master|ohne-m2|backup.backupWiederherstellen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:45",
+   "uhr": "2026-12-04T19:46",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -16840,7 +16985,7 @@
   {
    "id": "2026-12-04|master|ohne-m2|backup.dashboardsZuruecksetzen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:45",
+   "uhr": "2026-12-04T19:46",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -16903,7 +17048,7 @@
   {
    "id": "2026-12-04|master|ohne-m2|baustelleCascade.verwaisteBaustellendatenBereinigen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:46",
+   "uhr": "2026-12-04T19:47",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -16966,7 +17111,7 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|dokumentAblage.akzeptieren#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:46",
+   "uhr": "2026-12-04T19:47",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -17038,7 +17183,7 @@
   {
    "id": "2026-12-04|master|ohne-m2|dokumentAblage.archivieren#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:47",
+   "uhr": "2026-12-04T19:48",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -17107,7 +17252,7 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|dokumentAblage.entwurfAnlegen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:47",
+   "uhr": "2026-12-04T19:48",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -17167,7 +17312,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|dokumentAblage.exportieren#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:48",
+   "uhr": "2026-12-04T19:49",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -17228,7 +17373,7 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|dokumentAblage.freigeben#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:48",
+   "uhr": "2026-12-04T19:49",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -17293,7 +17438,7 @@
   {
    "id": "2026-12-04|mitarbeiter|ohne-m2|dokumentAblage.geoeffnet#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:49",
+   "uhr": "2026-12-04T19:50",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -17358,7 +17503,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|dokumentAblage.geteilt#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:49",
+   "uhr": "2026-12-04T19:50",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -17430,7 +17575,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|dokumentAblage.heruntergeladen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:50",
+   "uhr": "2026-12-04T19:51",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -17493,7 +17638,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|dokumentAblage.korrekturAnfordern#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:50",
+   "uhr": "2026-12-04T19:51",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -17568,7 +17713,7 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|dokumentAblage.nachfuehren#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:51",
+   "uhr": "2026-12-04T19:52",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -17637,7 +17782,7 @@
     "anker": [
      "lnw.schirm"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnwTab.jsx:397 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.nachfuehren : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Vorbereitung anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnwTab.jsx:399 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.nachfuehren : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Vorbereitung anlegen »"
    },
    "funktion": [
     "U|baustellen-checkliste|baustellen-checkliste-r7",
@@ -17647,7 +17792,7 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|dokumentAblage.papierLnAnlegen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:51",
+   "uhr": "2026-12-04T19:52",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -17724,7 +17869,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|dokumentAblage.rueckgabe#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:52",
+   "uhr": "2026-12-04T19:53",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -17790,7 +17935,7 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|dokumentAblage.speichern#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:52",
+   "uhr": "2026-12-04T19:53",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -17845,7 +17990,7 @@
   {
    "id": "2026-12-04|mitarbeiter|ohne-m2|dokumentAblage.unterschreiben#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:53",
+   "uhr": "2026-12-04T19:54",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -17922,7 +18067,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|dokumentAblage.versenden#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:53",
+   "uhr": "2026-12-04T19:54",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -17995,7 +18140,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|dokumentAblage.versionAnlegen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:54",
+   "uhr": "2026-12-04T19:55",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -18067,7 +18212,7 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|dokumentAblage.zuordnen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:54",
+   "uhr": "2026-12-04T19:55",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -18141,7 +18286,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|dokumentAblage.zustand#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:55",
+   "uhr": "2026-12-04T19:56",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -18214,7 +18359,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|kettenRepository.vorbereiten#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:55",
+   "uhr": "2026-12-04T19:56",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -18286,7 +18431,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|nichtkonformitaetenRepository.erfassen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:56",
+   "uhr": "2026-12-04T19:57",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -18359,13 +18504,13 @@
     "anker": [
      "nk.geste.erfassen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:248 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erfassen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:250 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erfassen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    }
   },
   {
    "id": "2026-12-04|mitarbeiter|ohne-m2|nichtkonformitaetenRepository.erklaerungAbgeben#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:56",
+   "uhr": "2026-12-04T19:57",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -18440,7 +18585,7 @@
   {
    "id": "2026-12-04|qm|ohne-m2|nichtkonformitaetenRepository.erklaerungAnfordern#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:57",
+   "uhr": "2026-12-04T19:58",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -18508,13 +18653,13 @@
     "anker": [
      "nk.geste.erklaerung"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:472 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungAnfordern : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:474 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungAnfordern : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    }
   },
   {
    "id": "2026-12-04|qm|ohne-m2|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:57",
+   "uhr": "2026-12-04T19:58",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -18584,7 +18729,7 @@
     "anker": [
      "nk.geste.massnahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:478 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeHinzufuegen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:480 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeHinzufuegen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-04|qm|passage|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle"
@@ -18593,7 +18738,7 @@
   {
    "id": "2026-12-04|qm|ohne-m2|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:58",
+   "uhr": "2026-12-04T19:59",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -18659,13 +18804,13 @@
     "anker": [
      "nk.geste.sofort"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:460 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.sofortmassnahme : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:462 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.sofortmassnahme : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    }
   },
   {
    "id": "2026-12-04|qm|ohne-m2|nichtkonformitaetenRepository.ursacheFesthalten#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:58",
+   "uhr": "2026-12-04T19:59",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -18738,13 +18883,13 @@
     "anker": [
      "nk.geste.ursache"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:466 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.ursacheFesthalten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:468 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.ursacheFesthalten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    }
   },
   {
    "id": "2026-12-04|statistiker|ohne-m2|erloesSchichtRepository.zuordnen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:59",
+   "uhr": "2026-12-04T20:00",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -18807,15 +18952,15 @@
   {
    "id": "2026-12-04|teamleiter|ohne-m2|kanalRepository.alsGelesen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T19:59",
+   "uhr": "2026-12-04T20:00",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kanalRepository.alsGelesen (src/modules/ln/kanalRepository.js:142)",
+   "herkunft": "src/diagnose/gate-sweep.json#kanalRepository.alsGelesen (src/modules/ln/kanalRepository.js:184)",
    "tor": "kanalRepository.alsGelesen",
-   "torOrt": "src/modules/ln/kanalRepository.js:142",
+   "torOrt": "src/modules/ln/kanalRepository.js:184",
    "eingabe": {
     "michId": "drole:teamleiter",
     "basis": {
@@ -18868,7 +19013,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1417 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1418 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal"
@@ -18877,15 +19022,15 @@
   {
    "id": "2026-12-04|teamleiter|ohne-m2|kanalRepository.pinnen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:00",
+   "uhr": "2026-12-04T20:01",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kanalRepository.pinnen (src/modules/ln/kanalRepository.js:114)",
+   "herkunft": "src/diagnose/gate-sweep.json#kanalRepository.pinnen (src/modules/ln/kanalRepository.js:156)",
    "tor": "kanalRepository.pinnen",
-   "torOrt": "src/modules/ln/kanalRepository.js:114",
+   "torOrt": "src/modules/ln/kanalRepository.js:156",
    "eingabe": {
     "id": "{id du message créé par kanalRepository.senden}",
     "on": true,
@@ -18939,7 +19084,7 @@
     "anker": [
      "lnb-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1417 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1418 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-kanal",
@@ -18952,15 +19097,15 @@
   {
    "id": "2026-12-04|teamleiter|ohne-m2|kanalRepository.senden#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:00",
+   "uhr": "2026-12-04T20:01",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kanalRepository.senden (src/modules/ln/kanalRepository.js:49)",
+   "herkunft": "src/diagnose/gate-sweep.json#kanalRepository.senden (src/modules/ln/kanalRepository.js:67)",
    "tor": "kanalRepository.senden",
-   "torOrt": "src/modules/ln/kanalRepository.js:49",
+   "torOrt": "src/modules/ln/kanalRepository.js:67",
    "eingabe": {
     "text": "Wochenhinweis vom 04.12. : Nachweise der KW 49 bitte rechtzeitig.",
     "vonName": "Marco Lenz",
@@ -19012,7 +19157,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1417 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1418 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal",
@@ -19022,7 +19167,7 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|klaerungRepository.abschliessen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:01",
+   "uhr": "2026-12-04T20:02",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -19085,7 +19230,7 @@
     "anker": [
      "lnb-klaerung-reponse-cloture"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:789 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.abschliessen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Entscheidung »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:790 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.abschliessen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Entscheidung »"
    },
    "funktion": [
     "BE|lnb|lnb-klaerung-reponse-cloture"
@@ -19097,7 +19242,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|klaerungRepository.antworten#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:01",
+   "uhr": "2026-12-04T20:02",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -19172,7 +19317,7 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|klaerungRepository.fragen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:02",
+   "uhr": "2026-12-04T20:03",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -19233,7 +19378,7 @@
     "anker": [
      "lnb-klaerung-fragen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:685 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.fragen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Frage an die Einsatzleitung »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:686 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.fragen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Frage an die Einsatzleitung »"
    },
    "funktion": [
     "BE|lnb|lnb-klaerung-fragen"
@@ -19242,15 +19387,15 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|ln.sakraAnschreiben#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:02",
+   "uhr": "2026-12-04T20:03",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:879)",
+   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:874)",
    "tor": "ln.sakraAnschreiben",
-   "torOrt": "src/modules/ln/hooks.js:879",
+   "torOrt": "src/modules/ln/hooks.js:874",
    "eingabe": {
     "key": "23.11-29.11.26|5",
     "baustelle": "VT2609-B06 Nürnberg",
@@ -19301,7 +19446,7 @@
     "anker": [
      "lnb-sakra-anschreiben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:645 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:646 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-anschreiben"
@@ -19310,7 +19455,7 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|lnAnfrageRepository.anfordern#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:03",
+   "uhr": "2026-12-04T20:04",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -19377,7 +19522,7 @@
     "anker": [
      "lnb-ln-anfordern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:954 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:955 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-anfordern",
@@ -19387,7 +19532,7 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|lnAnfrageRepository.erledigen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:03",
+   "uhr": "2026-12-04T20:04",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -19447,7 +19592,7 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|lnPostfachRepository.ausnahmeSetzen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:04",
+   "uhr": "2026-12-04T20:05",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -19510,7 +19655,7 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|lnPostfachRepository.erwartungBestaetigen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:04",
+   "uhr": "2026-12-04T20:05",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -19576,7 +19721,7 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|lnPostfachRepository.kwSchliessen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:05",
+   "uhr": "2026-12-04T20:06",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -19642,7 +19787,7 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|lnPostfachRepository.prioritaetSetzen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:05",
+   "uhr": "2026-12-04T20:06",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -19707,7 +19852,7 @@
   {
    "id": "2026-12-04|lohn|ohne-m2|lohnKlaerungRepository.anlegen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:06",
+   "uhr": "2026-12-04T20:07",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -19774,7 +19919,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|lohnKlaerungRepository.antworten#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:06",
+   "uhr": "2026-12-04T20:07",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -19846,7 +19991,7 @@
   {
    "id": "2026-12-04|lohn|ohne-m2|lohnKlaerungRepository.fragen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:07",
+   "uhr": "2026-12-04T20:08",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -19921,7 +20066,7 @@
   {
    "id": "2026-12-04|lohn|ohne-m2|lohnKlaerungRepository.freigeben#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:07",
+   "uhr": "2026-12-04T20:08",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -19992,7 +20137,7 @@
   {
    "id": "2026-12-04|lohn|ohne-m2|lohnKlaerungRepository.geklaert#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:08",
+   "uhr": "2026-12-04T20:09",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -20064,7 +20209,7 @@
   {
    "id": "2026-12-04|lohn|ohne-m2|lohnRepository.konfigSetzen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:08",
+   "uhr": "2026-12-04T20:09",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -20132,7 +20277,7 @@
   {
    "id": "2026-12-04|lohn|ohne-m2|lohnRepository.nachweisErzeugt#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:09",
+   "uhr": "2026-12-04T20:10",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -20200,7 +20345,7 @@
   {
    "id": "2026-12-04|master|ohne-m2|sonderfallNamenRepository.umhaengen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:09",
+   "uhr": "2026-12-04T20:10",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -20247,7 +20392,7 @@
   {
    "id": "2026-12-04|material|ohne-m2|baustellenQrRepository.baustellenQrEntziehen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:10",
+   "uhr": "2026-12-04T20:11",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -20317,7 +20462,7 @@
   {
    "id": "2026-12-04|material|ohne-m2|baustellenQrRepository.baustellenQrErzeugen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:10",
+   "uhr": "2026-12-04T20:11",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -20387,15 +20532,15 @@
   {
    "id": "2026-12-04|material|ohne-m2|materialRepository.bewegungBuchen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:11",
+   "uhr": "2026-12-04T20:12",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungBuchen (src/modules/material/repository.js:2736)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungBuchen (src/modules/material/repository.js:2828)",
    "tor": "materialRepository.bewegungBuchen",
-   "torOrt": "src/modules/material/repository.js:2736",
+   "torOrt": "src/modules/material/repository.js:2828",
    "eingabe": {
     "artikelId": "vt2609-art-absperr",
     "typ": "ausgabe",
@@ -20470,15 +20615,15 @@
   {
    "id": "2026-12-04|material|ohne-m2|materialRepository.fehlschlagVerbuchen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:11",
+   "uhr": "2026-12-04T20:12",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagVerbuchen (src/modules/material/repository.js:2768)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagVerbuchen (src/modules/material/repository.js:2860)",
    "tor": "materialRepository.fehlschlagVerbuchen",
-   "torOrt": "src/modules/material/repository.js:2768",
+   "torOrt": "src/modules/material/repository.js:2860",
    "eingabe": {
     "id": "{id de l'Ausgabe a12 : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02, 26.11}",
     "wer": "Tim Reuter",
@@ -20542,15 +20687,15 @@
   {
    "id": "2026-12-04|material|ohne-m2|materialRepository.inventarFeld#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:12",
+   "uhr": "2026-12-04T20:13",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarFeld (src/modules/material/repository.js:2734)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarFeld (src/modules/material/repository.js:2826)",
    "tor": "materialRepository.inventarFeld",
-   "torOrt": "src/modules/material/repository.js:2734",
+   "torOrt": "src/modules/material/repository.js:2826",
    "eingabe": {
     "id": "vt2609-art-atws",
     "feld": "mindest",
@@ -20608,15 +20753,15 @@
   {
    "id": "2026-12-04|material|ohne-m2|materialRepository.inventarSpeichern#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:12",
+   "uhr": "2026-12-04T20:13",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarSpeichern (src/modules/material/repository.js:2733)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarSpeichern (src/modules/material/repository.js:2825)",
    "tor": "materialRepository.inventarSpeichern",
-   "torOrt": "src/modules/material/repository.js:2733",
+   "torOrt": "src/modules/material/repository.js:2825",
    "eingabe": {
     "name": "VT2609 Testartikel LAUF 4",
     "kategorie": "werkzeug",
@@ -20686,15 +20831,15 @@
   {
    "id": "2026-12-04|mitarbeiter|ohne-m2|materialRepository.nichtErhaltenMelden#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:13",
+   "uhr": "2026-12-04T20:14",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.nichtErhaltenMelden (src/modules/material/repository.js:2749)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.nichtErhaltenMelden (src/modules/material/repository.js:2841)",
    "tor": "materialRepository.nichtErhaltenMelden",
-   "torOrt": "src/modules/material/repository.js:2749",
+   "torOrt": "src/modules/material/repository.js:2841",
    "eingabe": {
     "weekTag": "23.11-29.11.26",
     "block": 0,
@@ -20763,15 +20908,15 @@
   {
    "id": "2026-12-04|gf|ohne-m2|materialRepository.qrEinzelKategorieSetzen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:13",
+   "uhr": "2026-12-04T20:14",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.qrEinzelKategorieSetzen (src/modules/material/repository.js:2771)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.qrEinzelKategorieSetzen (src/modules/material/repository.js:2863)",
    "tor": "materialRepository.qrEinzelKategorieSetzen",
-   "torOrt": "src/modules/material/repository.js:2771",
+   "torOrt": "src/modules/material/repository.js:2863",
    "eingabe": {
     "kategorie": "werkzeug",
     "aktiv": true,
@@ -20835,15 +20980,15 @@
   {
    "id": "2026-12-04|mitarbeiter|ohne-m2|materialRepository.rueckgabeEinreichen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:14",
+   "uhr": "2026-12-04T20:15",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEinreichen (src/modules/material/repository.js:2774)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEinreichen (src/modules/material/repository.js:2866)",
    "tor": "materialRepository.rueckgabeEinreichen",
-   "torOrt": "src/modules/material/repository.js:2774",
+   "torOrt": "src/modules/material/repository.js:2866",
    "eingabe": {
     "artikelId": "vt2609-art-absperr",
     "baustelle": "VT2609-B01 Frankfurt",
@@ -20914,15 +21059,15 @@
   {
    "id": "2026-12-04|material|ohne-m2|materialRepository.transferBuchen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:14",
+   "uhr": "2026-12-04T20:15",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.transferBuchen (src/modules/material/repository.js:2760)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.transferBuchen (src/modules/material/repository.js:2852)",
    "tor": "materialRepository.transferBuchen",
-   "torOrt": "src/modules/material/repository.js:2760",
+   "torOrt": "src/modules/material/repository.js:2852",
    "eingabe": {
     "artikelId": "vt2609-art-absperr",
     "vonBaustelle": "VT2609-B03 Karlsruhe",
@@ -20993,15 +21138,15 @@
   {
    "id": "2026-12-04|mitarbeiter|ohne-m2|materialRepository.uebergabeBestaetigen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:15",
+   "uhr": "2026-12-04T20:16",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2758)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2850)",
    "tor": "materialRepository.uebergabeBestaetigen",
-   "torOrt": "src/modules/material/repository.js:2758",
+   "torOrt": "src/modules/material/repository.js:2850",
    "eingabe": {
     "id": "{id de l'Ausgabe en dépôt a19 : 2 × VT2609 Funkgerät → VT2609-B01 Frankfurt, M03, 28.11}",
     "maName": "Camille Perrin",
@@ -21067,15 +21212,15 @@
   {
    "id": "2026-12-04|material|ohne-m2|materialRepository.verbrauchsartSetzen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:15",
+   "uhr": "2026-12-04T20:16",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchsartSetzen (src/modules/material/repository.js:2754)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchsartSetzen (src/modules/material/repository.js:2846)",
    "tor": "materialRepository.verbrauchsartSetzen",
-   "torOrt": "src/modules/material/repository.js:2754",
+   "torOrt": "src/modules/material/repository.js:2846",
    "eingabe": {
     "id": "vt2609-art-verbrauch",
     "verbrauchsart": "verbrauchbar",
@@ -21136,15 +21281,15 @@
   {
    "id": "2026-12-04|material|ohne-m2|materialRepository.verlustBuchen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:16",
+   "uhr": "2026-12-04T20:17",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verlustBuchen (src/modules/material/repository.js:2796)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verlustBuchen (src/modules/material/repository.js:2888)",
    "tor": "materialRepository.verlustBuchen",
-   "torOrt": "src/modules/material/repository.js:2796",
+   "torOrt": "src/modules/material/repository.js:2888",
    "eingabe": {
     "artikelId": "vt2609-art-funk",
     "art": "verlust",
@@ -21216,15 +21361,15 @@
   {
    "id": "2026-12-04|material|ohne-m2|materialRepository.vorschlagEntscheiden#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:16",
+   "uhr": "2026-12-04T20:17",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.vorschlagEntscheiden (src/modules/material/repository.js:2772)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.vorschlagEntscheiden (src/modules/material/repository.js:2864)",
    "tor": "materialRepository.vorschlagEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2772",
+   "torOrt": "src/modules/material/repository.js:2864",
    "eingabe": {
     "vorschlag": {
      "key": "nachbestellen|vt2609-art-atws",
@@ -21296,7 +21441,7 @@
   {
    "id": "2026-12-04|gf|ohne-m2|notationRepository.bewertungHinzufuegen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:17",
+   "uhr": "2026-12-04T20:18",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -21367,7 +21512,7 @@
   {
    "id": "2026-12-04|gf|ohne-m2|notationRepository.regelnSpeichern#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:17",
+   "uhr": "2026-12-04T20:18",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -21433,7 +21578,7 @@
   {
    "id": "2026-12-04|gf|ohne-m2|notationRepository.stellungnahmeAntworten#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:18",
+   "uhr": "2026-12-04T20:19",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -21494,7 +21639,7 @@
   {
    "id": "2026-12-04|gf|ohne-m2|notationRepository.stellungnahmeStatus#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:18",
+   "uhr": "2026-12-04T20:19",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -21559,15 +21704,15 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|notificationsRepository.erinnern#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:19",
+   "uhr": "2026-12-04T20:20",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.erinnern (src/modules/notifications/repository.js:1940)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.erinnern (src/modules/notifications/repository.js:1942)",
    "tor": "notificationsRepository.erinnern",
-   "torOrt": "src/modules/notifications/repository.js:1940",
+   "torOrt": "src/modules/notifications/repository.js:1942",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -21625,21 +21770,21 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.erinnern : ansicht « aucune », chemin « Glocke (en-tête) › ⏰ Erinnerung »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.erinnern : ansicht « aucune », chemin « Glocke (en-tête) › ⏰ Erinnerung »"
    }
   },
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|notificationsRepository.markAlleGelesen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:19",
+   "uhr": "2026-12-04T20:20",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markAlleGelesen (src/modules/notifications/repository.js:1937)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markAlleGelesen (src/modules/notifications/repository.js:1939)",
    "tor": "notificationsRepository.markAlleGelesen",
-   "torOrt": "src/modules/notifications/repository.js:1937",
+   "torOrt": "src/modules/notifications/repository.js:1939",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -21695,21 +21840,21 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markAlleGelesen : ansicht « aucune », chemin « Glocke (en-tête) › Alle als gelesen markieren »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markAlleGelesen : ansicht « aucune », chemin « Glocke (en-tête) › Alle als gelesen markieren »"
    }
   },
   {
    "id": "2026-12-04|mitarbeiter|ohne-m2|notificationsRepository.markGelesen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:20",
+   "uhr": "2026-12-04T20:21",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markGelesen (src/modules/notifications/repository.js:1924)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markGelesen (src/modules/notifications/repository.js:1926)",
    "tor": "notificationsRepository.markGelesen",
-   "torOrt": "src/modules/notifications/repository.js:1924",
+   "torOrt": "src/modules/notifications/repository.js:1926",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -21766,7 +21911,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markGelesen : ansicht « ma », chemin « Glocke › une cloche ouverte (la lecture se pose seule) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markGelesen : ansicht « ma », chemin « Glocke › une cloche ouverte (la lecture se pose seule) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -21775,15 +21920,15 @@
   {
    "id": "2026-12-04|fuhrpark|ohne-m2|notificationsRepository.raeumeAuf#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:20",
+   "uhr": "2026-12-04T20:21",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.raeumeAuf (src/modules/notifications/repository.js:2028)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.raeumeAuf (src/modules/notifications/repository.js:2030)",
    "tor": "notificationsRepository.raeumeAuf",
-   "torOrt": "src/modules/notifications/repository.js:2028",
+   "torOrt": "src/modules/notifications/repository.js:2030",
    "eingabe": {
     "praefix": "fz-tuev:",
     "typen": [
@@ -21838,15 +21983,15 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|notificationsRepository.sende#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:21",
+   "uhr": "2026-12-04T20:22",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sende (src/modules/notifications/repository.js:2078)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sende (src/modules/notifications/repository.js:2080)",
    "tor": "notificationsRepository.sende",
-   "torOrt": "src/modules/notifications/repository.js:2078",
+   "torOrt": "src/modules/notifications/repository.js:2080",
    "eingabe": {
     "n": {
      "id": "schicht-zuweisung:m03:30.11-06.12.26:2:4",
@@ -21897,15 +22042,15 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|notificationsRepository.sendeAlle#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:21",
+   "uhr": "2026-12-04T20:22",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sendeAlle (src/modules/notifications/repository.js:2126)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sendeAlle (src/modules/notifications/repository.js:2128)",
    "tor": "notificationsRepository.sendeAlle",
-   "torOrt": "src/modules/notifications/repository.js:2126",
+   "torOrt": "src/modules/notifications/repository.js:2128",
    "eingabe": {
     "liste": [
      {
@@ -21958,7 +22103,7 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|aktenRepository.konsolidieren#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:22",
+   "uhr": "2026-12-04T20:23",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -22037,7 +22182,7 @@
   {
    "id": "2026-12-04|projektmanager|ohne-m2|aktenRepository.punktGeprueft#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:22",
+   "uhr": "2026-12-04T20:23",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -22100,7 +22245,7 @@
   {
    "id": "2026-12-04|projektmanager|ohne-m2|aktenRepository.setzen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:23",
+   "uhr": "2026-12-04T20:24",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -22169,7 +22314,7 @@
   {
    "id": "2026-12-04|projektmanager|ohne-m2|projekteRepository.aendern#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:23",
+   "uhr": "2026-12-04T20:24",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -22248,7 +22393,7 @@
   {
    "id": "2026-12-04|projektmanager|ohne-m2|projekteRepository.anlegen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:24",
+   "uhr": "2026-12-04T20:25",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -22321,7 +22466,7 @@
   {
    "id": "2026-12-04|projektmanager|ohne-m2|projekteRepository.katalogSetzen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:24",
+   "uhr": "2026-12-04T20:25",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -22394,7 +22539,7 @@
   {
    "id": "2026-12-04|projektmanager|ohne-m2|projekteRepository.nachtragErfassen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:25",
+   "uhr": "2026-12-04T20:26",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -22477,7 +22622,7 @@
   {
    "id": "2026-12-04|projektmanager|ohne-m2|projekteRepository.nachtragStatus#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:25",
+   "uhr": "2026-12-04T20:26",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -22560,7 +22705,7 @@
   {
    "id": "2026-12-04|gf|ohne-m2|projekteRepository.varianteAnnehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:26",
+   "uhr": "2026-12-04T20:27",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -22646,7 +22791,7 @@
   {
    "id": "2026-12-04|projektmanager|ohne-m2|projekteRepository.varianteSpeichern#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:26",
+   "uhr": "2026-12-04T20:27",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -22753,7 +22898,7 @@
   {
    "id": "2026-12-04|master|ohne-m2|bilanzRepository.wochenbildVormerken#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:27",
+   "uhr": "2026-12-04T20:28",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -22826,7 +22971,7 @@
   {
    "id": "2026-12-04|master|ohne-m2|dossierRepository.abgleichen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:27",
+   "uhr": "2026-12-04T20:28",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -22885,7 +23030,7 @@
   {
    "id": "2026-12-04|master|ohne-m2|dossierRepository.anlegen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:28",
+   "uhr": "2026-12-04T20:29",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -22959,7 +23104,7 @@
   {
    "id": "2026-12-04|master|ohne-m2|dossierRepository.aufschieben#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:28",
+   "uhr": "2026-12-04T20:29",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -23018,13 +23163,13 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.aufschieben : ansicht « lage », chemin « Lage › Dossier › Aufschieben »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.aufschieben : ansicht « lage », chemin « Lage › Dossier › Aufschieben »"
    }
   },
   {
    "id": "2026-12-04|master|ohne-m2|dossierRepository.entscheiden#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:29",
+   "uhr": "2026-12-04T20:30",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -23083,13 +23228,13 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.entscheiden : ansicht « lage », chemin « Lage › Dossier › Entscheiden »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.entscheiden : ansicht « lage », chemin « Lage › Dossier › Entscheiden »"
    }
   },
   {
    "id": "2026-12-04|master|ohne-m2|dossierRepository.ketteVermerken#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:29",
+   "uhr": "2026-12-04T20:30",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -23146,13 +23291,13 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.ketteVermerken : ansicht « lage », chemin « Lage › Dossier › Kette öffnen (suivre la chaîne du fait) »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.ketteVermerken : ansicht « lage », chemin « Lage › Dossier › Kette öffnen (suivre la chaîne du fait) »"
    }
   },
   {
    "id": "2026-12-04|master|ohne-m2|dossierRepository.loesungBestaetigen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:30",
+   "uhr": "2026-12-04T20:31",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -23210,13 +23355,13 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.loesungBestaetigen : ansicht « lage », chemin « Lage › Dossier › Lösung bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.loesungBestaetigen : ansicht « lage », chemin « Lage › Dossier › Lösung bestätigen »"
    }
   },
   {
    "id": "2026-12-04|master|ohne-m2|dossierRepository.weitergeben#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:30",
+   "uhr": "2026-12-04T20:31",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -23276,13 +23421,13 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.weitergeben : ansicht « lage », chemin « Lage › Dossier › Weitergeben »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.weitergeben : ansicht « lage », chemin « Lage › Dossier › Weitergeben »"
    }
   },
   {
    "id": "2026-12-04|master|ohne-m2|woerterbuchRepository.annehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:31",
+   "uhr": "2026-12-04T20:32",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -23344,7 +23489,7 @@
   {
    "id": "2026-12-04|master|ohne-m2|woerterbuchRepository.vorschlagen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:31",
+   "uhr": "2026-12-04T20:32",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -23397,7 +23542,7 @@
   {
    "id": "2026-12-04|teamleiter|ohne-m2|entscheidungRepository.statusSetzen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:32",
+   "uhr": "2026-12-04T20:33",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -23453,7 +23598,7 @@
     "anker": [
      "entscheidung.status-weiter"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:779 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:780 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.statusSetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-entscheidung-umsetzen"
@@ -23465,7 +23610,7 @@
   {
    "id": "2026-12-04|statistiker|ohne-m2|entscheidungRepository.vorschlagen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:32",
+   "uhr": "2026-12-04T20:33",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -23530,7 +23675,7 @@
     "anker": [
      "statistiker-entscheidung-vorschlagen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:734 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:735 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.vorschlagen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen »"
    },
    "funktion": [
     "BE|statistiker|statistiker-entscheidung-vorschlagen"
@@ -23539,7 +23684,7 @@
   {
    "id": "2026-12-04|teamleiter|ohne-m2|entscheidungRepository.wirkungErfassen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:33",
+   "uhr": "2026-12-04T20:34",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -23605,7 +23750,7 @@
   {
    "id": "2026-12-04|master|ohne-m2|lohnkostenRepository.hinterlegen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:33",
+   "uhr": "2026-12-04T20:34",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -23665,7 +23810,7 @@
   {
    "id": "2026-12-04|statistiker|ohne-m2|wirtschaftRegelnRepository.setzen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:34",
+   "uhr": "2026-12-04T20:35",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -23722,7 +23867,7 @@
     "anker": [
      "statistiker-wirtschaftsregeln-aendern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:462 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche wirtschaftRegelnRepository.setzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Wirtschafts-Regeln ändern »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:463 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche wirtschaftRegelnRepository.setzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Wirtschafts-Regeln ändern »"
    },
    "funktion": [
     "BE|statistiker|statistiker-wirtschaftsregeln-aendern"
@@ -23731,7 +23876,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|todoRepository.todoNachricht#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:34",
+   "uhr": "2026-12-04T20:35",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -23803,7 +23948,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|todoRepository.todoOrganisation#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:35",
+   "uhr": "2026-12-04T20:36",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -23874,7 +24019,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|todoRepository.todoSpeichern#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:35",
+   "uhr": "2026-12-04T20:36",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -23952,7 +24097,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|todoRepository.vorschlagUebernehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:36",
+   "uhr": "2026-12-04T20:37",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -24031,7 +24176,7 @@
   {
    "id": "2026-12-04|mitarbeiter|ohne-m2|unterkunft.problemMelden#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:36",
+   "uhr": "2026-12-04T20:37",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -24097,7 +24242,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|unterkunftElMarkeRepository.setzen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:37",
+   "uhr": "2026-12-04T20:38",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -24168,7 +24313,7 @@
   {
    "id": "2026-12-04|unterkunft|ohne-m2|unterkunftEntscheidungRegelnRepository.parameterSetzen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:37",
+   "uhr": "2026-12-04T20:38",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -24240,7 +24385,7 @@
   {
    "id": "2026-12-04|unterkunft|ohne-m2|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:38",
+   "uhr": "2026-12-04T20:39",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -24308,7 +24453,7 @@
   {
    "id": "2026-12-04|unterkunft|ohne-m2|unterkunftRegelnRepository.setzen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:38",
+   "uhr": "2026-12-04T20:39",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -24381,7 +24526,7 @@
   {
    "id": "2026-12-04|unterkunft|ohne-m2|unterkunftRepository.anlegen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:39",
+   "uhr": "2026-12-04T20:40",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -24453,7 +24598,7 @@
   {
    "id": "2026-12-04|unterkunft|ohne-m2|unterkunftRepository.nachfassBestaetigen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:39",
+   "uhr": "2026-12-04T20:40",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -24526,7 +24671,7 @@
   {
    "id": "2026-12-04|unterkunft|ohne-m2|unterkunftZahlungRepository.klaerung#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:40",
+   "uhr": "2026-12-04T20:41",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -24588,7 +24733,7 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|funktionenRepository.funktionenBestaetigen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:40",
+   "uhr": "2026-12-04T20:41",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -24651,13 +24796,13 @@
     "anker": [
      "stammdaten.funktionen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:19425 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenBestaetigen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1232 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenBestaetigen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen »"
    }
   },
   {
    "id": "2026-12-04|master|ohne-m2|verwaltung.dokumentRegelSetzen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:41",
+   "uhr": "2026-12-04T20:42",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -24724,7 +24869,7 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.dokumentAblaufMelden#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:41",
+   "uhr": "2026-12-04T20:42",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -24786,7 +24931,7 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.dokumentAnfordern#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:42",
+   "uhr": "2026-12-04T20:43",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -24849,7 +24994,7 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.dokumentPruefen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:42",
+   "uhr": "2026-12-04T20:43",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -24914,7 +25059,7 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.dokumentSpeichern#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:43",
+   "uhr": "2026-12-04T20:44",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -24985,7 +25130,7 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.dokumentTypPflichtUmschalten#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:43",
+   "uhr": "2026-12-04T20:44",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -25057,7 +25202,7 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.dokumentTypSpeichern#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:44",
+   "uhr": "2026-12-04T20:45",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -25124,7 +25269,7 @@
   {
    "id": "2026-12-04|teamleiter|ohne-m2|verwaltungRepository.einsatzFreigabeAnfordern#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:44",
+   "uhr": "2026-12-04T20:45",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -25197,7 +25342,7 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.funktionenSetzen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:45",
+   "uhr": "2026-12-04T20:46",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -25275,7 +25420,7 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.medizinischOeffnen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:45",
+   "uhr": "2026-12-04T20:46",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -25346,7 +25491,7 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.psaArtikelSpeichern#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:46",
+   "uhr": "2026-12-04T20:47",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -25413,7 +25558,7 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.uebertragVerfallBuchen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:46",
+   "uhr": "2026-12-04T20:47",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -25495,7 +25640,7 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.urlaubJahrUebernehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:47",
+   "uhr": "2026-12-04T20:48",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -25561,7 +25706,7 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.urlaubSpeichern#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:47",
+   "uhr": "2026-12-04T20:48",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -25635,7 +25780,7 @@
   {
    "id": "2026-12-04|gf|ohne-m2|verwaltungRepository.urlaubVerbuchen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:48",
+   "uhr": "2026-12-04T20:49",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -25701,7 +25846,7 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.urlaubVorlageSetzen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:48",
+   "uhr": "2026-12-04T20:49",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -25765,7 +25910,7 @@
   {
    "id": "2026-12-04|master|ohne-m2|zeitbefundNamenRepository.umhaengen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:49",
+   "uhr": "2026-12-04T20:50",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -25812,7 +25957,7 @@
   {
    "id": "2026-12-04|gf|monat-zu|zeitbefundRepository.abrechnungNachtragen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:49",
+   "uhr": "2026-12-04T20:50",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -25896,7 +26041,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|zeitbefundRepository.durchfuehrungSetzen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:50",
+   "uhr": "2026-12-04T20:51",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -25973,7 +26118,7 @@
   {
    "id": "2026-12-04|teamleiter|ohne-m2|zeitbefundRepository.korrekturAlsGelesen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:50",
+   "uhr": "2026-12-04T20:51",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -26048,7 +26193,7 @@
   {
    "id": "2026-12-04|mitarbeiter|ohne-m2|anschlaegeRepository.lesungZuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:51",
+   "uhr": "2026-12-04T20:52",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -26118,7 +26263,7 @@
   {
    "id": "2026-12-04|projektmanager|ohne-m2|anschlaegeRepository.loeschen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:51",
+   "uhr": "2026-12-04T20:52",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -26188,15 +26333,15 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|sonstigeAntraegeRepository.antragLoeschen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:52",
+   "uhr": "2026-12-04T20:53",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragLoeschen (src/modules/antraege/repository.js:1761)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragLoeschen (src/modules/antraege/repository.js:1766)",
    "tor": "sonstigeAntraegeRepository.antragLoeschen",
-   "torOrt": "src/modules/antraege/repository.js:1761",
+   "torOrt": "src/modules/antraege/repository.js:1766",
    "eingabe": {
     "id": "vt2609-av-m12-vorschuss",
     "grund": "LAUF 4, essai M2 : suppression après la clôture de novembre"
@@ -26245,15 +26390,15 @@
   {
    "id": "2026-12-04|gf|ohne-m2|sonstigeAntraegeRepository.genehmigungZuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:52",
+   "uhr": "2026-12-04T20:53",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.genehmigungZuruecknehmen (src/modules/antraege/repository.js:1769)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.genehmigungZuruecknehmen (src/modules/antraege/repository.js:1774)",
    "tor": "sonstigeAntraegeRepository.genehmigungZuruecknehmen",
-   "torOrt": "src/modules/antraege/repository.js:1769",
+   "torOrt": "src/modules/antraege/repository.js:1774",
    "eingabe": {
     "id": "vt2609-av-m12-vorschuss",
     "grund": "LAUF 4, essai M2 : reprise après la clôture de novembre",
@@ -26304,15 +26449,15 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:53",
+   "uhr": "2026-12-04T20:54",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen (src/modules/antraege/repository.js:1765)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen (src/modules/antraege/repository.js:1770)",
    "tor": "sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen",
-   "torOrt": "src/modules/antraege/repository.js:1765",
+   "torOrt": "src/modules/antraege/repository.js:1770",
    "eingabe": {
     "id": "vt2609-av-m13-tausch-0412",
     "grund": "LAUF 4, essai M2 : reprise après la clôture de novembre",
@@ -26363,15 +26508,15 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|sonstigeAntraegeRepository.tauschZurueckziehen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:53",
+   "uhr": "2026-12-04T20:54",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschZurueckziehen (src/modules/antraege/repository.js:1773)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschZurueckziehen (src/modules/antraege/repository.js:1778)",
    "tor": "sonstigeAntraegeRepository.tauschZurueckziehen",
-   "torOrt": "src/modules/antraege/repository.js:1773",
+   "torOrt": "src/modules/antraege/repository.js:1778",
    "eingabe": {
     "id": "vt2609-av-m13-tausch-0412",
     "akteur": "einsatzleiter",
@@ -26422,7 +26567,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|bestaetigungRepository.zeileEntfernt#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:54",
+   "uhr": "2026-12-04T20:55",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -26484,7 +26629,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|bestaetigungRepository.zuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:54",
+   "uhr": "2026-12-04T20:55",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -26548,7 +26693,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|rueckRepository.verwerfen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:55",
+   "uhr": "2026-12-04T20:56",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -26612,7 +26757,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|rueckRepository.zuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:55",
+   "uhr": "2026-12-04T20:56",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -26674,7 +26819,7 @@
   {
    "id": "2026-12-04|mitarbeiter|ohne-m2|chatRepository.lesungZuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:56",
+   "uhr": "2026-12-04T20:57",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m07"
@@ -26737,7 +26882,7 @@
   {
    "id": "2026-12-04|mitarbeiter|ohne-m2|chatRepository.nachrichtZuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:56",
+   "uhr": "2026-12-04T20:57",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m07"
@@ -26803,7 +26948,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|dateienRepository.fotoLoeschen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:57",
+   "uhr": "2026-12-04T20:58",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -26864,7 +27009,7 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|dateienRepository.statusEntfernen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:57",
+   "uhr": "2026-12-04T20:58",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -26934,7 +27079,7 @@
   {
    "id": "2026-12-04|master|ohne-m2|dokumentregisterRepository.ficheZuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:58",
+   "uhr": "2026-12-04T20:59",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -26986,7 +27131,7 @@
   {
    "id": "2026-12-04|master|ohne-m2|dokumentregisterZeigerRepository.vorschlagVerwerfen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:58",
+   "uhr": "2026-12-04T20:59",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -27059,7 +27204,7 @@
   {
    "id": "2026-12-04|master|ohne-m2|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:59",
+   "uhr": "2026-12-04T21:00",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -27119,7 +27264,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|dispoNachrichtenRepository.erinnerungAbsagen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T20:59",
+   "uhr": "2026-12-04T21:00",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -27187,7 +27332,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|dispoNachrichtenRepository.zuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:00",
+   "uhr": "2026-12-04T21:01",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -27256,7 +27401,7 @@
   {
    "id": "2026-12-04|master|ohne-m2|distanzRepository.entfernenWo#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:00",
+   "uhr": "2026-12-04T21:01",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -27322,7 +27467,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|faelleRepository.antwortZuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:01",
+   "uhr": "2026-12-04T21:02",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -27384,7 +27529,7 @@
   {
    "id": "2026-12-04|master|ohne-m2|faelleRepository.entfernenWo#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:01",
+   "uhr": "2026-12-04T21:02",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -27450,7 +27595,7 @@
   {
    "id": "2026-12-04|fahrgemeinschaft|ohne-m2|fgProblemRepository.wiederOeffnen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:02",
+   "uhr": "2026-12-04T21:03",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -27522,7 +27667,7 @@
   {
    "id": "2026-12-04|fahrgemeinschaft|ohne-m2|fgVorschlagRepository.entfernen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:02",
+   "uhr": "2026-12-04T21:03",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -27574,15 +27719,15 @@
   {
    "id": "2026-12-04|fuhrpark|ohne-m2|fuhrparkRepository.fahrzeugDokumentLoeschen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:03",
+   "uhr": "2026-12-04T21:04",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentLoeschen (src/modules/fuhrpark/repository.js:1699)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentLoeschen (src/modules/fuhrpark/repository.js:1709)",
    "tor": "fuhrparkRepository.fahrzeugDokumentLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1699",
+   "torOrt": "src/modules/fuhrpark/repository.js:1709",
    "eingabe": {
     "id": "<id d'une pièce du Postfach>",
     "grund": "LAUF 4, essai M2 : mauvais document déposé"
@@ -27637,15 +27782,15 @@
   {
    "id": "2026-12-04|fuhrpark|ohne-m2|fuhrparkRepository.loeschen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:03",
+   "uhr": "2026-12-04T21:04",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.loeschen (src/modules/fuhrpark/repository.js:1655)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.loeschen (src/modules/fuhrpark/repository.js:1665)",
    "tor": "fuhrparkRepository.loeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1655",
+   "torOrt": "src/modules/fuhrpark/repository.js:1665",
    "eingabe": {
     "id": "vt2609-fz-09",
     "akteur": "Dennis Baum",
@@ -27701,15 +27846,15 @@
   {
    "id": "2026-12-04|fuhrpark|ohne-m2|fuhrparkRepository.zuordnungPeriodeLoeschen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:04",
+   "uhr": "2026-12-04T21:05",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeLoeschen (src/modules/fuhrpark/repository.js:1673)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeLoeschen (src/modules/fuhrpark/repository.js:1683)",
    "tor": "fuhrparkRepository.zuordnungPeriodeLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1673",
+   "torOrt": "src/modules/fuhrpark/repository.js:1683",
    "eingabe": {
     "id": "<id de la période de m08 sur vt2609-fz-03 rendue par la lecture de l'Historie après zuordnungPeriodeSpeichern>",
     "grund": "LAUF 4, essai M2 : période saisie par erreur"
@@ -27764,7 +27909,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|koordinationRepository.berichtAnlageEntfernen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:04",
+   "uhr": "2026-12-04T21:05",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -27838,7 +27983,7 @@
   {
    "id": "2026-12-04|gf|ohne-m2|koordinationRepository.berichtLoeschen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:05",
+   "uhr": "2026-12-04T21:06",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -27909,7 +28054,7 @@
   {
    "id": "2026-12-04|gf|ohne-m2|koordinationRepository.berichtWiederherstellen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:05",
+   "uhr": "2026-12-04T21:06",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -27982,7 +28127,7 @@
   {
    "id": "2026-12-04|material|ohne-m2|koordinationRepository.entscheidungAblehnen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:06",
+   "uhr": "2026-12-04T21:07",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -28053,7 +28198,7 @@
   {
    "id": "2026-12-04|master|ohne-m2|koordinationRepository.entscheidungAufschubZuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:06",
+   "uhr": "2026-12-04T21:07",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -28122,7 +28267,7 @@
   {
    "id": "2026-12-04|master|ohne-m2|koordinationRepository.entscheidungZuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:07",
+   "uhr": "2026-12-04T21:08",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -28191,7 +28336,7 @@
   {
    "id": "2026-12-04|teamleiter|ohne-m2|koordinationRepository.todoLoeschen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:07",
+   "uhr": "2026-12-04T21:08",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -28262,7 +28407,7 @@
   {
    "id": "2026-12-04|gf|ohne-m2|koordinationRepository.todoOrganisationZurueckziehen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:08",
+   "uhr": "2026-12-04T21:09",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -28335,7 +28480,7 @@
   {
    "id": "2026-12-04|gf|ohne-m2|koordinationRepository.todoPruefungAufheben#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:08",
+   "uhr": "2026-12-04T21:09",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -28409,7 +28554,7 @@
   {
    "id": "2026-12-04|teamleiter|ohne-m2|koordinationRepository.zielLoeschen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:09",
+   "uhr": "2026-12-04T21:10",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -28480,15 +28625,15 @@
   {
    "id": "2026-12-04|kraftstoff|ohne-m2|kraftstoffRepository.doppelVersuchVerwerfen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:09",
+   "uhr": "2026-12-04T21:10",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.doppelVersuchVerwerfen (src/modules/kraftstoff/repository.js:2974)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.doppelVersuchVerwerfen (src/modules/kraftstoff/repository.js:2976)",
    "tor": "kraftstoffRepository.doppelVersuchVerwerfen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2974",
+   "torOrt": "src/modules/kraftstoff/repository.js:2976",
    "eingabe": {
     "versuchId": "{versuchId}",
     "grund": "LAUF 4, essai : même photo envoyée deux fois",
@@ -28543,7 +28688,7 @@
   {
    "id": "2026-12-04|mitarbeiter|ohne-m2|kraftstoffRepository.tuevAbweisen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:10",
+   "uhr": "2026-12-04T21:11",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m13"
@@ -28606,9 +28751,156 @@
    ]
   },
   {
+   "id": "2026-12-04|mitarbeiter|ohne-m2|maNachtraeglichRepository.anfrageKorrigieren#kontrolle",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T21:11",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m03"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#maNachtraeglichRepository.anfrageKorrigieren (src/modules/kraftstoff/maNachtraeglich.js:110)",
+   "tor": "maNachtraeglichRepository.anfrageKorrigieren",
+   "torOrt": "src/modules/kraftstoff/maNachtraeglich.js:110",
+   "eingabe": {
+    "anfrageId": "{anfrageId}",
+    "maId": "m03",
+    "betragVorschlag": 280,
+    "grund": "Betrag nach Tankquittung korrigiert",
+    "akteur": "Camille Perrin",
+    "karte": {
+     "kraftstoff:ma_nachtraeglich": "ein"
+    },
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuelreq"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:antr",
+     "anker": "mitarbeiter-kraftstoff-korrigieren",
+     "ort": "Anträge › ⛽ Kraftstoff › une Anfrage « eingereicht » › « Korrigieren »"
+    }
+   ],
+   "kontrollen": [
+    "CLOSED MONTH"
+   ],
+   "pruefungen": [
+    {
+     "porte": "maNachtraeglichRepository.anfrageKorrigieren",
+     "kontrolle": "CLOSED MONTH",
+     "stand": "ohne",
+     "grund": "M2",
+     "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
+     "ergebnis": "ok",
+     "erwartung": "M2 : le 04.12, après la clôture de novembre du 03.12, la correction d'une Anfrage encore eingereicht passe : la porte ne lit aucun mois (0 occurrence de monatSperrePruefen dans maNachtraeglich.js) ; l'argent ne bouge qu'à la Freigabe, qui garde le mois (kraftstoffRepository.annehmen)"
+    }
+   ],
+   "deckt": [
+    "kontrolle:maNachtraeglichRepository.anfrageKorrigieren|CLOSED MONTH",
+    "tor:maNachtraeglichRepository.anfrageKorrigieren"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "CLOSED MONTH (M2) de maNachtraeglichRepository.anfrageKorrigieren : M2 : le 04.12, après la clôture de novembre du 03.12, la correction d'une Anfrage encore eingereicht passe : la porte ne lit aucun mois (0 occurrence de monatSperrePruefen dans maNachtraeglich.js) ; l'argent ne bouge qu'à la Freigabe, qui garde le mois (kraftstoffRepository.annehmen)",
+   "rezept": {
+    "schirm": "ma:antr",
+    "ankerVorschlag": [
+     "mitarbeiter-kraftstoff-korrigieren"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche maNachtraeglichRepository.anfrageKorrigieren : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › une Anfrage « eingereicht » › « Korrigieren » » ; ancre non trouvée dans le code : « mitarbeiter-kraftstoff-korrigieren » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   }
+  },
+  {
+   "id": "2026-12-04|mitarbeiter|ohne-m2|maNachtraeglichRepository.anfrageZurueckziehen#kontrolle",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T21:12",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m03"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#maNachtraeglichRepository.anfrageZurueckziehen (src/modules/kraftstoff/maNachtraeglich.js:141)",
+   "tor": "maNachtraeglichRepository.anfrageZurueckziehen",
+   "torOrt": "src/modules/kraftstoff/maNachtraeglich.js:141",
+   "eingabe": {
+    "anfrageId": "{anfrageId}",
+    "maId": "m03",
+    "grund": "Doch nicht getankt",
+    "akteur": "Camille Perrin",
+    "karte": {
+     "kraftstoff:ma_nachtraeglich": "ein"
+    },
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuelreq"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:antr",
+     "anker": "mitarbeiter-kraftstoff-zurueckziehen",
+     "ort": "Anträge › ⛽ Kraftstoff › une Anfrage « eingereicht » › « Zurückziehen »"
+    }
+   ],
+   "kontrollen": [
+    "CLOSED MONTH"
+   ],
+   "pruefungen": [
+    {
+     "porte": "maNachtraeglichRepository.anfrageZurueckziehen",
+     "kontrolle": "CLOSED MONTH",
+     "stand": "ohne",
+     "grund": "M2",
+     "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
+     "ergebnis": "ok",
+     "erwartung": "M2 : le 04.12, après la clôture de novembre du 03.12, le retrait d'une Anfrage encore eingereicht passe : la porte ne lit aucun mois et aucun euro ne bouge (rien n'était libéré)"
+    }
+   ],
+   "deckt": [
+    "kontrolle:maNachtraeglichRepository.anfrageZurueckziehen|CLOSED MONTH",
+    "tor:maNachtraeglichRepository.anfrageZurueckziehen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "CLOSED MONTH (M2) de maNachtraeglichRepository.anfrageZurueckziehen : M2 : le 04.12, après la clôture de novembre du 03.12, le retrait d'une Anfrage encore eingereicht passe : la porte ne lit aucun mois et aucun euro ne bouge (rien n'était libéré)",
+   "rezept": {
+    "schirm": "ma:antr",
+    "ankerVorschlag": [
+     "mitarbeiter-kraftstoff-zurueckziehen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche maNachtraeglichRepository.anfrageZurueckziehen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › une Anfrage « eingereicht » › « Zurückziehen » » ; ancre non trouvée dans le code : « mitarbeiter-kraftstoff-zurueckziehen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   }
+  },
+  {
    "id": "2026-12-04|mitarbeiter|ohne-m2|dokumentAblage.anManagerZurueck#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:10",
+   "uhr": "2026-12-04T21:12",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -28673,7 +28965,7 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|dokumentAblage.korrigieren#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:11",
+   "uhr": "2026-12-04T21:13",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -28762,7 +29054,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|kettenRepository.schrittZurueckziehen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:11",
+   "uhr": "2026-12-04T21:13",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -28835,7 +29127,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|kettenRepository.starten#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:12",
+   "uhr": "2026-12-04T21:14",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -28904,7 +29196,7 @@
   {
    "id": "2026-12-04|qm|ohne-m2|nichtkonformitaetenRepository.bewerten#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:12",
+   "uhr": "2026-12-04T21:14",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -28972,13 +29264,13 @@
     "anker": [
      "nk.geste.bewerten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:454 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.bewerten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:456 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.bewerten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    }
   },
   {
    "id": "2026-12-04|qm|ohne-m2|nichtkonformitaetenRepository.erklaerungZurueckziehen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:13",
+   "uhr": "2026-12-04T21:15",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -29045,13 +29337,13 @@
     "anker": [
      "nk.geste.erklaerung-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:442 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:444 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    }
   },
   {
    "id": "2026-12-04|statistiker|ohne-m2|erloesSchichtRepository.entfernen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:13",
+   "uhr": "2026-12-04T21:15",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -29112,9 +29404,76 @@
    }
   },
   {
+   "id": "2026-12-04|teamleiter|ohne-m2|kanalRepository.zuruecknehmen#kontrolle",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T21:16",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#kanalRepository.zuruecknehmen (src/modules/ln/kanalRepository.js:134)",
+   "tor": "kanalRepository.zuruecknehmen",
+   "torOrt": "src/modules/ln/kanalRepository.js:134",
+   "eingabe": {
+    "id": "{id du message de Marco Lenz du 30.11 (kanalRepository.senden)}",
+    "vonId": "drole:teamleiter",
+    "vonName": "Marco Lenz",
+    "grund": "Falscher Termin genannt",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:sakrakanal"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "ln",
+     "anker": "ln",
+     "ort": "Leistungsnachweise › Sakra-Kanal › mon message › « Zurücknehmen »"
+    }
+   ],
+   "kontrollen": [
+    "CLOSED MONTH"
+   ],
+   "pruefungen": [
+    {
+     "porte": "kanalRepository.zuruecknehmen",
+     "kontrolle": "CLOSED MONTH",
+     "stand": "ohne",
+     "grund": "M2",
+     "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
+     "ergebnis": "ok",
+     "erwartung": "M2 : un message n'a ni date de paie ni montant ; la porte ne lit pas le verrou du mois"
+    }
+   ],
+   "deckt": [
+    "kontrolle:kanalRepository.zuruecknehmen|CLOSED MONTH",
+    "tor:kanalRepository.zuruecknehmen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "CLOSED MONTH (M2) de kanalRepository.zuruecknehmen : M2 : un message n'a ni date de paie ni montant ; la porte ne lit pas le verrou du mois",
+   "rezept": {
+    "schirm": "ln",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.zuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › mon message › « Zurücknehmen » »"
+   }
+  },
+  {
    "id": "2026-12-04|lnb|ohne-m2|lnManagementRepository.dateiLoeschen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:14",
+   "uhr": "2026-12-04T21:16",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -29178,7 +29537,7 @@
     "anker": [
      "lnb-datei-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1325 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1347 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
    },
    "funktion": [
     "BE|lnb|lnb-datei-loeschen"
@@ -29187,7 +29546,7 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|lnManagementRepository.tankbelegDateiLoeschen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:14",
+   "uhr": "2026-12-04T21:17",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -29252,7 +29611,7 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|lnManagementRepository.tankbelegZuordnungVerwerfen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:15",
+   "uhr": "2026-12-04T21:17",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -29316,7 +29675,7 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|lnPostfachRepository.ausnahmeZuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:15",
+   "uhr": "2026-12-04T21:18",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -29379,7 +29738,7 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|lnPostfachRepository.erwartungZuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:16",
+   "uhr": "2026-12-04T21:18",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -29445,7 +29804,7 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|lnPostfachRepository.kwOeffnen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:16",
+   "uhr": "2026-12-04T21:19",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -29506,7 +29865,7 @@
   {
    "id": "2026-12-04|mitarbeiter|ohne-m2|lnRepository.entfernen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:17",
+   "uhr": "2026-12-04T21:19",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -29560,7 +29919,7 @@
     "anker": [
      "mitarbeiter-ln"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:21080 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.entfernen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/ma/MaPlan.jsx:651 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.entfernen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-ln"
@@ -29569,15 +29928,15 @@
   {
    "id": "2026-12-04|material|ohne-m2|materialRepository.nichtErhaltenZuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:17",
+   "uhr": "2026-12-04T21:20",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.nichtErhaltenZuruecknehmen (src/modules/material/repository.js:2750)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.nichtErhaltenZuruecknehmen (src/modules/material/repository.js:2842)",
    "tor": "materialRepository.nichtErhaltenZuruecknehmen",
-   "torOrt": "src/modules/material/repository.js:2750",
+   "torOrt": "src/modules/material/repository.js:2842",
    "eingabe": {
     "id": "{id du signalement posé par nichtErhaltenMelden}",
     "grund": "LAUF 4, essai : méprise, l'équipement était là",
@@ -29629,7 +29988,7 @@
   {
    "id": "2026-12-04|gf|ohne-m2|notationRepository.regelnZuruecksetzen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:18",
+   "uhr": "2026-12-04T21:20",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -29693,15 +30052,15 @@
   {
    "id": "2026-12-04|mitarbeiter|ohne-m2|notificationsRepository.ablehnen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:18",
+   "uhr": "2026-12-04T21:21",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnen (src/modules/notifications/repository.js:1939)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnen (src/modules/notifications/repository.js:1941)",
    "tor": "notificationsRepository.ablehnen",
-   "torOrt": "src/modules/notifications/repository.js:1939",
+   "torOrt": "src/modules/notifications/repository.js:1941",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -29759,7 +30118,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnen : ansicht « ma », chemin « Glocke › ✕ Ablehnen (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnen : ansicht « ma », chemin « Glocke › ✕ Ablehnen (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -29768,15 +30127,15 @@
   {
    "id": "2026-12-04|mitarbeiter|ohne-m2|notificationsRepository.ablehnungGrundKorrigieren#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:19",
+   "uhr": "2026-12-04T21:21",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnungGrundKorrigieren (src/modules/notifications/repository.js:1972)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnungGrundKorrigieren (src/modules/notifications/repository.js:1974)",
    "tor": "notificationsRepository.ablehnungGrundKorrigieren",
-   "torOrt": "src/modules/notifications/repository.js:1972",
+   "torOrt": "src/modules/notifications/repository.js:1974",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -29827,21 +30186,21 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnungGrundKorrigieren : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.ablehnungGrundKorrigieren : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren »"
    }
   },
   {
    "id": "2026-12-04|mitarbeiter|ohne-m2|notificationsRepository.bestaetigen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:19",
+   "uhr": "2026-12-04T21:22",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.bestaetigen (src/modules/notifications/repository.js:1938)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.bestaetigen (src/modules/notifications/repository.js:1940)",
    "tor": "notificationsRepository.bestaetigen",
-   "torOrt": "src/modules/notifications/repository.js:1938",
+   "torOrt": "src/modules/notifications/repository.js:1940",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -29898,7 +30257,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.bestaetigen : ansicht « ma », chemin « Glocke › ✓ Bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.bestaetigen : ansicht « ma », chemin « Glocke › ✓ Bestätigen »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -29907,15 +30266,15 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|notificationsRepository.letzteLesemarkierungZuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:20",
+   "uhr": "2026-12-04T21:22",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.letzteLesemarkierungZuruecknehmen (src/modules/notifications/repository.js:1966)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.letzteLesemarkierungZuruecknehmen (src/modules/notifications/repository.js:1968)",
    "tor": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
-   "torOrt": "src/modules/notifications/repository.js:1966",
+   "torOrt": "src/modules/notifications/repository.js:1968",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -29972,21 +30331,21 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.letzteLesemarkierungZuruecknehmen : ansicht « aucune », chemin « Glocke (en-tête) › Alle-gelesen zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.letzteLesemarkierungZuruecknehmen : ansicht « aucune », chemin « Glocke (en-tête) › Alle-gelesen zurücknehmen »"
    }
   },
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|notificationsRepository.zurueckziehen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:20",
+   "uhr": "2026-12-04T21:23",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehen (src/modules/notifications/repository.js:1985)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehen (src/modules/notifications/repository.js:1987)",
    "tor": "notificationsRepository.zurueckziehen",
-   "torOrt": "src/modules/notifications/repository.js:1985",
+   "torOrt": "src/modules/notifications/repository.js:1987",
    "eingabe": {
     "id": "schicht-zuweisung:m03:30.11-06.12.26:2:4"
    },
@@ -30024,15 +30383,15 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|notificationsRepository.zurueckziehenAlle#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:21",
+   "uhr": "2026-12-04T21:23",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehenAlle (src/modules/notifications/repository.js:2007)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehenAlle (src/modules/notifications/repository.js:2009)",
    "tor": "notificationsRepository.zurueckziehenAlle",
-   "torOrt": "src/modules/notifications/repository.js:2007",
+   "torOrt": "src/modules/notifications/repository.js:2009",
    "eingabe": {
     "ids": [
      "schicht-zuweisung:m03:30.11-06.12.26:2:4"
@@ -30072,7 +30431,7 @@
   {
    "id": "2026-12-04|projektmanager|ohne-m2|projekteRepository.loeschen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:21",
+   "uhr": "2026-12-04T21:24",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -30141,7 +30500,7 @@
   {
    "id": "2026-12-04|projektmanager|ohne-m2|projekteRepository.varianteVerwerfen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:22",
+   "uhr": "2026-12-04T21:24",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -30221,7 +30580,7 @@
   {
    "id": "2026-12-04|master|ohne-m2|dossierRepository.wiederOeffnen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:22",
+   "uhr": "2026-12-04T21:25",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -30279,13 +30638,13 @@
     "anker": [
      "dossier.geste"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:220 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.wiederOeffnen : ansicht « lage », chemin « Lage › Dossier › Wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/DossierSchirm.jsx:221 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.wiederOeffnen : ansicht « lage », chemin « Lage › Dossier › Wieder öffnen »"
    }
   },
   {
    "id": "2026-12-04|master|ohne-m2|woerterbuchRepository.ablehnen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:23",
+   "uhr": "2026-12-04T21:25",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -30348,7 +30707,7 @@
   {
    "id": "2026-12-04|statistiker|ohne-m2|entscheidungRepository.korrigieren#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:23",
+   "uhr": "2026-12-04T21:26",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -30414,7 +30773,7 @@
     "anker": [
      "statistiker-entscheidung-korrigieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:794 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.korrigieren : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Vorschlag korrigieren »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:795 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.korrigieren : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › Vorschlag korrigieren »"
    },
    "funktion": [
     "BE|statistiker|statistiker-entscheidung-korrigieren"
@@ -30426,7 +30785,7 @@
   {
    "id": "2026-12-04|statistiker|ohne-m2|wirtschaftRegelnRepository.zuruecksetzen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:24",
+   "uhr": "2026-12-04T21:26",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -30480,7 +30839,7 @@
     "anker": [
      "statistiker-wirtschaftsregeln-reset"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:463 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche wirtschaftRegelnRepository.zuruecksetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › ↺ Auf Standard zurücksetzen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/WirtschaftCockpit.jsx:464 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche wirtschaftRegelnRepository.zuruecksetzen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › ↺ Auf Standard zurücksetzen »"
    },
    "funktion": [
     "BE|statistiker|statistiker-wirtschaftsregeln-reset"
@@ -30489,7 +30848,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|todoRepository.todoStatus#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:24",
+   "uhr": "2026-12-04T21:27",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -30564,7 +30923,7 @@
   {
    "id": "2026-12-04|unterkunft|ohne-m2|aufenthaltRepository.aufenthaltEntfernen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:25",
+   "uhr": "2026-12-04T21:27",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -30637,7 +30996,7 @@
   {
    "id": "2026-12-04|unterkunft|ohne-m2|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:25",
+   "uhr": "2026-12-04T21:28",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -30706,7 +31065,7 @@
   {
    "id": "2026-12-04|teamleiter|ohne-m2|verlaufRepository.richtigstellen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:26",
+   "uhr": "2026-12-04T21:28",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -30780,7 +31139,7 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|funktionenRepository.funktionenZuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:26",
+   "uhr": "2026-12-04T21:29",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -30838,13 +31197,13 @@
     "anker": [
      "stammdaten.funktionen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:19425 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenZuruecknehmen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen › Einordnung zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1232 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenZuruecknehmen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen › Einordnung zurücknehmen »"
    }
   },
   {
    "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.dokumentLoeschen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:27",
+   "uhr": "2026-12-04T21:29",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -30917,7 +31276,7 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.dokumentTypLoeschen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:27",
+   "uhr": "2026-12-04T21:30",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -30990,7 +31349,7 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.psaArtikelLoeschen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:28",
+   "uhr": "2026-12-04T21:30",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -31054,7 +31413,7 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.urlaubVorlageEntfernen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:28",
+   "uhr": "2026-12-04T21:31",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -31118,7 +31477,7 @@
   {
    "id": "2026-12-04|lohn|monat-zu|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:29",
+   "uhr": "2026-12-04T21:31",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -31187,15 +31546,15 @@
   {
    "id": "2026-12-04|gf|ohne-m2|sonstigeAntraegeRepository.antragWiederherstellen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:29",
+   "uhr": "2026-12-04T21:32",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragWiederherstellen (src/modules/antraege/repository.js:1763)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragWiederherstellen (src/modules/antraege/repository.js:1768)",
    "tor": "sonstigeAntraegeRepository.antragWiederherstellen",
-   "torOrt": "src/modules/antraege/repository.js:1763",
+   "torOrt": "src/modules/antraege/repository.js:1768",
    "eingabe": {
     "id": "vt2609-av-m12-vorschuss",
     "grund": "LAUF 4, essai M2 : retour après la clôture de novembre",
@@ -31246,7 +31605,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|dateienRepository.fotoWiederherstellen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:30",
+   "uhr": "2026-12-04T21:32",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -31307,7 +31666,7 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|dateienRepository.wiederherstellen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:30",
+   "uhr": "2026-12-04T21:33",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -31376,7 +31735,7 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|dokumentAblage.akzeptanzZuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:31",
+   "uhr": "2026-12-04T21:33",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -31448,7 +31807,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|kettenRepository.freigeben#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:31",
+   "uhr": "2026-12-04T21:34",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -31520,7 +31879,7 @@
   {
    "id": "2026-12-04|lnb|ohne-m2|lnManagementRepository.dateiWiederherstellen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:32",
+   "uhr": "2026-12-04T21:34",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -31591,7 +31950,7 @@
     "anker": [
      "lnb-datei-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1325 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1347 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
    },
    "funktion": [
     "BE|lnb|lnb-datei-loeschen"
@@ -31600,15 +31959,15 @@
   {
    "id": "2026-12-04|mitarbeiter|ohne-m2|notificationsRepository.markUngelesen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:32",
+   "uhr": "2026-12-04T21:35",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markUngelesen (src/modules/notifications/repository.js:1962)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markUngelesen (src/modules/notifications/repository.js:1964)",
    "tor": "notificationsRepository.markUngelesen",
-   "torOrt": "src/modules/notifications/repository.js:1962",
+   "torOrt": "src/modules/notifications/repository.js:1964",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -31666,7 +32025,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markUngelesen : ansicht « ma », chemin « Glocke › ↩ Als ungelesen markieren (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markUngelesen : ansicht « ma », chemin « Glocke › ↩ Als ungelesen markieren (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -31675,7 +32034,7 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.dokumentTypEndgueltigLoeschen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:33",
+   "uhr": "2026-12-04T21:35",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -31741,7 +32100,7 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.dokumentTypWiederherstellen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:33",
+   "uhr": "2026-12-04T21:36",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -31815,7 +32174,7 @@
   {
    "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.psaArtikelWiederherstellen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:34",
+   "uhr": "2026-12-04T21:36",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -31888,7 +32247,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|kettenRepository.schrittAusfuehren#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:34",
+   "uhr": "2026-12-04T21:37",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -31964,7 +32323,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|todoRepository.todoLoeschen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:35",
+   "uhr": "2026-12-04T21:37",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -32038,7 +32397,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|kettenRepository.schrittWiederholen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:35",
+   "uhr": "2026-12-04T21:38",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -32096,15 +32455,15 @@
   {
    "id": "2026-12-04|mitarbeiter|ohne-m2|notificationsRepository.quittungZuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:36",
+   "uhr": "2026-12-04T21:38",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.quittungZuruecknehmen (src/modules/notifications/repository.js:1963)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.quittungZuruecknehmen (src/modules/notifications/repository.js:1965)",
    "tor": "notificationsRepository.quittungZuruecknehmen",
-   "torOrt": "src/modules/notifications/repository.js:1963",
+   "torOrt": "src/modules/notifications/repository.js:1965",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -32162,7 +32521,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:314 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.quittungZuruecknehmen : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.quittungZuruecknehmen : ansicht « ma », chemin « Glocke › ↩ Entscheidung ändern (motif) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-cloche"
@@ -32171,7 +32530,7 @@
   {
    "id": "2026-12-04|einsatzleiter|ohne-m2|kettenRepository.abbrechen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:36",
+   "uhr": "2026-12-04T21:39",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -32228,7 +32587,7 @@
   {
    "id": "2026-12-04|master|ohne-grund|dokumentregisterZeigerRepository.vorschlagVerwerfen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:37",
+   "uhr": "2026-12-04T21:39",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -32304,7 +32663,7 @@
   {
    "id": "2026-12-04|master|passage|dokumentregisterZeigerRepository.vorschlagVerwerfen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:37",
+   "uhr": "2026-12-04T21:40",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -32480,7 +32839,7 @@
   {
    "id": "2026-12-04|statistiker|falscher-akteur|dokumentregisterZeigerRepository.vorschlagVerwerfen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:38",
+   "uhr": "2026-12-04T21:40",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -32568,7 +32927,7 @@
   {
    "id": "2026-12-04|gf|veraltet|dokumentregisterZeigerRepository.vorschlagVerwerfen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:38",
+   "uhr": "2026-12-04T21:41",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -32667,7 +33026,7 @@
   {
    "id": "2026-12-04|master|ohne-grund|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:39",
+   "uhr": "2026-12-04T21:41",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -32730,7 +33089,7 @@
   {
    "id": "2026-12-04|master|passage|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:39",
+   "uhr": "2026-12-04T21:42",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -32898,7 +33257,7 @@
   {
    "id": "2026-12-04|statistiker|falscher-akteur|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:40",
+   "uhr": "2026-12-04T21:42",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -32973,7 +33332,7 @@
   {
    "id": "2026-12-04|gf|veraltet|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:40",
+   "uhr": "2026-12-04T21:43",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -33049,7 +33408,7 @@
   {
    "id": "2026-12-04|mitarbeiter|passage|kraftstoffRepository.tuevAbweisen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:41",
+   "uhr": "2026-12-04T21:43",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m13"
@@ -33107,7 +33466,7 @@
      "porte": "kraftstoffRepository.tuevAbweisen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2988",
+     "zeile": "src/modules/kraftstoff/repository.js:2990",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -33204,7 +33563,7 @@
   {
    "id": "2026-12-04|statistiker|falscher-akteur|kraftstoffRepository.tuevAbweisen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:41",
+   "uhr": "2026-12-04T21:44",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -33240,7 +33599,7 @@
      "porte": "kraftstoffRepository.tuevAbweisen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2988",
+     "zeile": "src/modules/kraftstoff/repository.js:2990",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -33284,7 +33643,7 @@
   {
    "id": "2026-12-04|mitarbeiter|ohne-s3|kraftstoffRepository.tuevAbweisen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:42",
+   "uhr": "2026-12-04T21:44",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m13"
@@ -33353,7 +33712,7 @@
   {
    "id": "2026-12-04|qm|ohne-grund|nichtkonformitaetenRepository.erklaerungZurueckziehen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:42",
+   "uhr": "2026-12-04T21:45",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -33423,13 +33782,13 @@
     "anker": [
      "nk.geste.erklaerung-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:442 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:444 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    }
   },
   {
    "id": "2026-12-04|statistiker|falscher-akteur|nichtkonformitaetenRepository.erklaerungZurueckziehen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:43",
+   "uhr": "2026-12-04T21:45",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -33501,7 +33860,7 @@
     "anker": [
      "nk.geste.erklaerung-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:442 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:444 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-03|qm|passage|nichtkonformitaetenRepository.erklaerungZurueckziehen#kontrolle"
@@ -33517,7 +33876,7 @@
   {
    "id": "2026-12-04|gf|veraltet|nichtkonformitaetenRepository.erklaerungZurueckziehen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:43",
+   "uhr": "2026-12-04T21:46",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -33606,7 +33965,7 @@
     "anker": [
      "nk.geste.erklaerung-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:442 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:444 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-03|qm|passage|nichtkonformitaetenRepository.erklaerungZurueckziehen#kontrolle"
@@ -33615,7 +33974,7 @@
   {
    "id": "2026-12-04|qm|passage|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:44",
+   "uhr": "2026-12-04T21:46",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -33769,7 +34128,7 @@
     "anker": [
      "nk.geste.zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:414 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:416 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-04|qm|passage|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle"
@@ -33783,7 +34142,7 @@
   {
    "id": "2026-12-04|lohn|ohne-grund|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:44",
+   "uhr": "2026-12-04T21:47",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -33860,7 +34219,7 @@
   {
    "id": "2026-12-04|lohn|passage|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:45",
+   "uhr": "2026-12-04T21:47",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -34035,7 +34394,7 @@
   {
    "id": "2026-12-04|qm|falscher-akteur|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:45",
+   "uhr": "2026-12-04T21:48",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -34122,7 +34481,7 @@
   {
    "id": "2026-12-04|gf|veraltet|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:46",
+   "uhr": "2026-12-04T21:48",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -34220,7 +34579,7 @@
   {
    "id": "2026-12-04|master|ohne-r2|dokumentregisterZeigerRepository.zeigerSetzen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:46",
+   "uhr": "2026-12-04T21:49",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -34316,7 +34675,7 @@
   {
    "id": "2026-12-04|mitarbeiter|ohne-r2|nichtkonformitaetenRepository.erklaerungAbgeben#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:47",
+   "uhr": "2026-12-04T21:49",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -34400,7 +34759,7 @@
   {
    "id": "2026-12-04|mitarbeiter|ohne-r0|kraftstoffRepository.tuevAbweisen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:47",
+   "uhr": "2026-12-04T21:50",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m13"
@@ -34474,7 +34833,7 @@
   {
    "id": "2026-12-04|master|ohne-m0|abschlussRepository.oeffnen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:48",
+   "uhr": "2026-12-04T21:50",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -34530,7 +34889,7 @@
     "anker": [
      "lohn-abschluss-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:440 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:441 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat »"
    },
    "funktion": [
     "BE|master|master-mois-reouvrir",
@@ -34541,7 +34900,7 @@
   {
    "id": "2026-12-04|lohn|ohne-m0|abschlussRepository.schliessen#kontrolle",
    "tag": "2026-12-04",
-   "uhr": "2026-12-04T21:48",
+   "uhr": "2026-12-04T21:51",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -34612,7 +34971,7 @@
     "anker": [
      "lohn-abschluss-schliessen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:333 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.schliessen : ansicht « lohnmonat », chemin « Lohn-Monat › Monatsabschluss (pied de page) »"
+    "quelle": "ancre relevée dans le code : src/modules/abschluss/components/MonatsAbschluss.jsx:334 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.schliessen : ansicht « lohnmonat », chemin « Lohn-Monat › Monatsabschluss (pied de page) »"
    },
    "funktion": [
     "BE|lohn|lohn-abschluss-schliessen",

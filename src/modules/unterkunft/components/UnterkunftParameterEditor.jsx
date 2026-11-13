@@ -1,7 +1,7 @@
 // ============================================================
 //  07.10.2026 — L'ÉDITEUR DES PARAMÈTRES DE LA SÉLECTION.
 //
-//  Wilfrid : « on doit pouvoir paramétrer en profondeur les paramètres qui
+//  Proprietaire : « on doit pouvoir paramétrer en profondeur les paramètres qui
 //  sélectionnent les candidats ». Le volet ne faisait que MONTRER les
 //  valeurs ; celui-ci les CHANGE, par la porte `parameterSetzen`, qui garde
 //  ses refus et écrit le Verlauf.

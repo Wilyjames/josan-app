@@ -15,6 +15,7 @@ describe("P067-3 · la porte des Nachrichten", () => {
     expect(msgs({}).view).toBe("msgs");
   });
   it("avec `ungelesenView` : la ligne mène là où le compte se lit", () => {
-    expect(msgs({ ungelesenView: "showroom" })).toMatchObject({ view: "showroom", verb: "Nachrichten beantworten", zahl: 2 });
+    // A.l-zero (11.11.2026, P037-F6) : le libellé dit CE qu'il compte (les Mitarbeiter) — porte et compte inchangés.
+    expect(msgs({ ungelesenView: "showroom" })).toMatchObject({ view: "showroom", verb: "Mitarbeiter-Nachrichten beantworten", zahl: 2 });
   });
 });

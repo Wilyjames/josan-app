@@ -34,17 +34,17 @@ import { funktionsCode, funktionsLabel, funktionAnzeige, funktionenTeilen, abrec
 import { absenzBezahlt, maVertragAm, vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat, upRegelNeu, istVollzeit, zuschlagVertragGesperrt, vmaVertragErlaubt } from "../../lib/vertrag.js"; import { schalterAn as nwSchalterAn } from "../../data/backendFlag.js"; export const NACHWEIS_FEIERTAG_VERTRAG_AM_SCHALTER = "lohn:nachweis_feiertag_vertrag_am", NACHWEIS_VERLAUF_FEIERTAGE_SCHALTER = "lohn:nachweis_verlauf_feiertage_berechnet"; const nwSchalter = (k) => { try { return nwSchalterAn(k) === true; } catch { return false; } };   /* c-lohn1 11.11.2026 : N1 / N2, interrupteurs AUS (paie) */
 // Z3 (clause 226) — la porte de lecture du Zeitbefund. Pure : ni magasin, ni
 // réseau ; le Nachweis reste aussi calculable hors app qu'auparavant.
-import { azkAuszahlungFuer, azkBrauchtGuthaben, azkGuthabenAusJournal } from "./azkAuszahlungRegel.js"; import { istBueroName, istBuero } from "../../lib/einsatzbereich.js"; import { lnAbgleichGilt } from "../../lib/lnAbgleich.js"; import { azkFolgemonat, azkFolgemonatGeld, azkSchlussauszahlung } from "./azkFolgemonat.js";   /* 04.11.2026 · LN-ABGLEICH */ import { azkEntscheidAnwenden, entscheidAbschliessen } from "./azkMonatsentscheidRegel.js";   /* 05.11.2026 · AZK-Monatsentscheid des Lohnmanagers */ import { karteOder } from "../zeitbefund/leser.js"; import { azkImKontoGilt, minijobDeckelGilt, minijobDeckeln, minijobGrenze, vmaAussendienstZeilen, vmaAussendienstSumme, vmaAussendienstBueroZeilen } from "../../lib/lnOptimierung.js"; /* 09.11.2026 · LN-OPTIMIERUNG ① ② ⑦ */ import { azkEinstellungAm, azkStartpunkte, azkMerkmale, azkEinstellungenFuer, azkStandardReferenz } from "./azkEinstellungenRegel.js";   // 30.10.2026 · K1-AZK : les réglages de l'AZK (Soll, Startsaldo, Grenzen), « gültig ab » — sans ligne, rien ne change
+import { festsatzMerken, festsatzAufteilen, festsatzZeileAn } from "./nachweisFestsatz.js"; import { azkAuszahlungFuer, azkBrauchtGuthaben, azkGuthabenAusJournal } from "./azkAuszahlungRegel.js"; import { istBueroName, istBuero } from "../../lib/einsatzbereich.js"; import { lnAbgleichGilt } from "../../lib/lnAbgleich.js"; import { azkFolgemonat, azkFolgemonatGeld, azkSchlussauszahlung } from "./azkFolgemonat.js";   /* 04.11.2026 · LN-ABGLEICH */ import { azkEntscheidAnwenden, entscheidAbschliessen } from "./azkMonatsentscheidRegel.js";   /* 05.11.2026 · AZK-Monatsentscheid des Lohnmanagers */ import { karteOder } from "../zeitbefund/leser.js"; import { azkImKontoGilt, minijobDeckelGilt, minijobDeckeln, minijobGrenze, vmaAussendienstZeilen, vmaAussendienstSumme, vmaAussendienstBueroZeilen } from "../../lib/lnOptimierung.js"; /* 09.11.2026 · LN-OPTIMIERUNG ① ② ⑦ */ import { azkEinstellungAm, azkStartpunkte, azkMerkmale, azkEinstellungenFuer, azkStandardReferenz } from "./azkEinstellungenRegel.js";   // 30.10.2026 · K1-AZK : les réglages de l'AZK (Soll, Startsaldo, Grenzen), « gültig ab » — sans ligne, rien ne change
 
 export const NACHWEIS_SAETZE_STANDARD = { uez: 25, nz: 25, sz: 50, fz: 100 };
 
 // ============================================================
-//  DÉCISION WILFRID 07.08 (JOSAN-P0-005) — « je dois pouvoir einstellen cela
+//  DÉCISION PROPRIETAIRE 07.08 (JOSAN-P0-005) — « je dois pouvoir einstellen cela
 //  dans l'app » : UNE SEULE SOURCE pour les pourcentages, réglable.
 //
 //  L'écart historique : le gabarit imprimait FZ 100 %, la paie appliquait la
 //  règle `z-fei` à 125 % — 36 € d'écart sur une journée de 8 h à 18 €/h, deux
-//  documents officiels en désaccord. Wilfrid a tranché : le taux se règle dans
+//  documents officiels en désaccord. Proprietaire a tranché : le taux se règle dans
 //  l'app, et il gouverne LES DEUX documents.
 //
 //  Concrètement : NZ, SZ et FZ du Nachweis sont DÉRIVÉS des règles de
@@ -57,7 +57,7 @@ export const NACHWEIS_SAETZE_STANDARD = { uez: 25, nz: 25, sz: 50, fz: 100 };
 // ============================================================
 /** Le pourcentage que la PAIE applique pour un type de règle, ou `null`.
  *
- *  CONSTAT G10 — TRANCHÉ PAR WILFRID LE 08.08 : ON NE CHANGE RIEN.
+ *  CONSTAT G10 — TRANCHÉ PAR PROPRIETAIRE LE 08.08 : ON NE CHANGE RIEN.
  *  Une règle DÉSACTIVÉE (et non pas absente) rend `null`, et le repli
  *  réinstalle le taux du gabarit — FZ 100 % — sur le Nachweis, pendant que
  *  la paie, elle, ne verse rien. Le Stundenzettel annonce donc une
@@ -244,7 +244,7 @@ const TAGE_KURZ = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
  *  qu'alors il l'affirme, au lieu de le recopier. */
 export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = [],
   azkVormonat = 0, sollStunden = null, ohneEigenenSoll = false, ist = {},
-  vmaAusLohn = null, mindestAusLohn = null, befund = null, azkKorrekturen = null, azkEinstellungen = null, azkGuthabenBezahlbar = null, azkVormonatAufbau = 0, azkBezahlbar = null }) {   // LN-ABGLEICH 04.11.2026 : `azkVormonatAufbau` — der Aufbau des Vormonats (Stunden), in diesem Monat ausgezahlt (`azkVormonatAufbauFuer`)   // B-13 : `azkGuthabenBezahlbar` — bezahlbares AZK-Guthaben (Stunden) vor dem Abbau, aus der Kette ; null = 0
+  vmaAusLohn = null, mindestAusLohn = null, befund = null, azkKorrekturen = null, azkEinstellungen = null, azkGuthabenBezahlbar = null, azkVormonatAufbau = 0, azkBezahlbar = null, festsatzZeile = undefined }) {   // LN-ABGLEICH 04.11.2026 : `azkVormonatAufbau` — der Aufbau des Vormonats (Stunden), in diesem Monat ausgezahlt (`azkVormonatAufbauFuer`)   // B-13 : `azkGuthabenBezahlbar` — bezahlbares AZK-Guthaben (Stunden) vor dem Abbau, aus der Kette ; null = 0
   // 29.09.2026 · Z3, clause 226 — LE STUNDENZETTEL NE FOUILLE PLUS `state:ist`.
   // `(ist || {})[e.id]` disait DEUX choses à la fois : « prends la case » et
   // « s'il n'y a pas de magasin, fais comme s'il était vide ». La seconde est
@@ -293,7 +293,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     const code = abrechnungsCode(e.funktion);
     // 17.09.2026 (Zweitfunktion) : la colonne « als » écrit les DEUX fonctions,
     // « 300 SAS / 250 BE » ; les heures et le Zusatz se comptent sous `code`,
-    // la première — décision de Wilfrid : « la première pour le Lohn ».
+    // la première — décision de Proprietaire : « la première pour le Lohn ».
     // Une écriture d'un seul trait (« SAS/BE », « 302 SAS/BE ») porte sa
     // seconde fonction en elle : elle se lit par `funktionenTeilen`.
     const zweitCode = funktionsCode(e.zweitfunktion) || funktionsCode(funktionenTeilen(e.funktion).zweitfunktion);
@@ -481,14 +481,14 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     : { satz: grundsatz, grund: grundsatz, zusatz: 0 });
   let einsatzLohnExakt = 0;   // Σ (Grundlohn + Zusatz) × heures, par Einsatz
   const zusatzExakt = {};     // la part de Zusatz du même Σ, par code
-  const letzterTagJeCode = {}; // E2b : le jour qui donne son taux IMPRIMÉ au code
+  const festJeCode = {}; const letzterTagJeCode = {}; // E2b : le jour qui donne son taux IMPRIMÉ au code · P052-4 : festJeCode = la part payée à un taux EXPLICITE, par code (nachweisFestsatz.js)
   for (const z of zeilen) {
     if (z.art !== "einsatz") continue;
     const h = (z.netMin || 0) / 60;
     const hk = herkunftVon(z.als, z.datum);
     einsatzLohnExakt += h * hk.satz;
     if (z.code && hk.zusatz) zusatzExakt[z.code] = (zusatzExakt[z.code] || 0) + h * hk.zusatz;
-    if (z.code) letzterTagJeCode[z.code] = z.datum;
+    if (z.code) letzterTagJeCode[z.code] = z.datum; festsatzMerken(festJeCode, z.code, h, hk, grundsatz);
   }
   // LA ligne de Lohnart des Einsätze du mois — celle que la paie verse.
   const einsatzLohn = geldLinie(einsatzLohnExakt);
@@ -520,7 +520,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     // Le compte de jours voyage à côté de l'euro : le lecteur du gabarit doit
     // pouvoir refaire « 13 jours × 14,00 € » de tête.
     vma: 0,
-  };
+  }; festsatzAufteilen(lohnkosten, festJeCode, { an: festsatzZeile === undefined ? festsatzZeileAn() : !!festsatzZeile, stunden: zaehler.funktionen });   // P052-4 (interrupteur lohn_nachweis_festsatz_zeile, AUS) : la part au taux explicite sur la ligne de sa fonction
   const vmaTage = zeilen.reduce((s, z) => s + (z.vma ? 1 : 0), 0);
   const vmaZahlTage = zeilen.reduce((s, z) => s + (z.vmaZahlt ? 1 : 0), 0);
   // La ligne du gabarit — TOUT le VMA du mois, arrondi une fois (n°230).
@@ -585,7 +585,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     // sur elle, une fois, comme à la porte de la paie.
     const summe = mitZuschlag ? geldLinie(teile.reduce((s, v) => s + v.eur, 0)) : 0;
     // ============================================================
-    //  06.09.2026 — DÉCISION 39 DE WILFRID : « NACHWEIS — MOIS À CHEVAL SUR
+    //  06.09.2026 — DÉCISION 39 DE PROPRIETAIRE : « NACHWEIS — MOIS À CHEVAL SUR
     //  DEUX VERSIONS DE ZUSCHLAG : LES DEUX LIGNES S'IMPRIMENT (125 % ·
     //  heures · € et 200 % · heures · €), UNE LIGNE DE LOHNART PAR MAJORATION
     //  AU DATEV. LE PAPIER DIT CE QUE LA PAIE A FAIT. »
@@ -634,7 +634,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     + Object.values(lohnkosten.zuschlaege).reduce((s, x) => s + x.summe, 0));
   lohnkosten.stdUndZulagen = geldLinie(lohnkosten.grundlohn.summe + zulagenSumme);
   // LNS-005 : le total ne dit qu'un montant que la paie VERSE (« hinweis » en sort).
-  // 22.10, ordre de Wilfrid (15 h 05) : le PLANCHER DE 8 H entre au total — lu de la
+  // 22.10, ordre de Proprietaire (15 h 05) : le PLANCHER DE 8 H entre au total — lu de la
   // paie quand l'appelant l'apporte (`mindestAusLohn`), sinon la MÊME règle (`mindestJeTag`).
   const mindestGeliefert = mindestAusLohn == null ? null : (typeof mindestAusLohn === "object" ? +mindestAusLohn.betrag || 0 : +mindestAusLohn || 0);
   const miNw = mindestGeliefert == null ? mindestJeTag(zeilen.filter((z) => z.art === "einsatz").map((z) => ({ date: z.datum, ausfall: !!z.ausfall, lmEntschieden: !!z.lmEntschieden, buero: !!z.buero, L: { netMin: z.netMin, rate: ma.id ? rateFor(sd, ma.id, z.als, z.datum) : grundsatz } })), { name, sd }) : null;
@@ -643,7 +643,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   lohnkosten.gesamt = geldLinie(lohnkosten.stdUndZulagen + (lohnkosten.mindest || 0) + lohnkosten.vmaAusgezahlt);
 
   // ---------- 4. La chaîne AZK (Wortlaut 154) ----------
-  // n°282 — le régime « ÜZ ausbezahlt » n'existe plus (Wilfrid 19.08 : « les
+  // n°282 — le régime « ÜZ ausbezahlt » n'existe plus (Proprietaire 19.08 : « les
   // heures supplementaire vont au compteur » · « et sont considerer le moi
   // d apres ») : l'excédent part TOUJOURS en Aufbau, le `Math.min(ist, soll)`
   // est retiré avec le régime. n°227 : un mois sans la moindre saisie (un
@@ -660,7 +660,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     : { soll: 0, ist: azkIstStunden, vormonat: +azkVormonat || 0, aufbau: 0, abbau: 0,
       neu: +azkVormonat || 0, unterdeckung: false,
       ohneVertrag: !ohneEigenenSoll, ohneBueroSoll: !!ohneEigenenSoll };
-  // 22.10, ordre de Wilfrid (23 h) : « le lohnmanager peut pouvoir einstellen
+  // 22.10, ordre de Proprietaire (23 h) : « le lohnmanager peut pouvoir einstellen
   // le Azk manuellement » — les lignes de correction du mois (azk.js, liste
   // DÉJÀ coupée pour ce compte par `azkKorrekturenFuer`) entrent au solde ;
   // une REPRISE ne compte plus. Le pli vit ICI, une fois pour tous les lecteurs.
@@ -1129,7 +1129,7 @@ export function nachweisReihe({ name, sd, einsaetze = [], kategorienVon = () => 
 //  catégorie existait partout (catalogue `ZEIT_KATEGORIEN`, damier du gabarit,
 //  grille n°104, liste 🎌 des dates) sans que RIEN n'en fasse une journée. Il
 //  a donc posé l'écrivain ici, dans le seul pont. Mais il l'a fait payer le
-//  férié CHÔMÉ à tout le monde, et c'était faux : Wilfrid a tranché le 19.08
+//  férié CHÔMÉ à tout le monde, et c'était faux : Proprietaire a tranché le 19.08
 //  (Wortlaut 152) que le férié ne se paie qu'au travail RÉELLEMENT FAIT au
 //  chantier, le Büro gardant sa règle propre. Le n°272 retire donc au n°223
 //  le cas qu'il n'aurait jamais dû écrire — la règle complète, avec ses trois
@@ -1148,7 +1148,7 @@ export function einsatzTageVon(einsaetze = [], name, monat) {
   }
   return tage;
 }
-/** AUDIT 10.11.2026 · URLAUB B1 — DÉCISION A (Wilfrid) : « le travail l'emporte ». Les jours où CE Mitarbeiter a une Schicht PAYÉE — la même question que la paie : Wirkung `lohn` (storniert / non confirmée / nicht durchgeführt : non), constat D2 pas en suspens, jour passé ou aujourd'hui. Ce jour-là un Urlaub accordé n'est ni payé (ici, `kategorienAusDaten`) ni débité (`verwaltung/logic.js#belegteTageAusFakten` → « Arbeit »), et l'écran le dit (`abwesenheit/arbeitStattUrlaub.js`). */ export function arbeitsTageVon(einsaetze = [], name, monat = null, heute = berlinTag(new Date())) { const tage = new Set(); for (const e of einsaetze || []) { if (!e || !gleicherName(e.name, name)) continue; const w = e.wirk || statusWirkung(e.status); if (!w || !w.lohn || e.lohnZaehltNicht) continue; const d = e.date instanceof Date ? e.date : dayDate(e.monday, e.tag); if (!d || isNaN(d)) continue; const iso = isoDay(d); if ((monat && iso.slice(0, 7) !== monat) || (heute && iso > heute) || konstatOffen(e, null, d)) continue; tage.add(iso); } return tage; }
+/** AUDIT 10.11.2026 · URLAUB B1 — DÉCISION A (Proprietaire) : « le travail l'emporte ». Les jours où CE Mitarbeiter a une Schicht PAYÉE — la même question que la paie : Wirkung `lohn` (storniert / non confirmée / nicht durchgeführt : non), constat D2 pas en suspens, jour passé ou aujourd'hui. Ce jour-là un Urlaub accordé n'est ni payé (ici, `kategorienAusDaten`) ni débité (`verwaltung/logic.js#belegteTageAusFakten` → « Arbeit »), et l'écran le dit (`abwesenheit/arbeitStattUrlaub.js`). */ export function arbeitsTageVon(einsaetze = [], name, monat = null, heute = berlinTag(new Date())) { const tage = new Set(); for (const e of einsaetze || []) { if (!e || !gleicherName(e.name, name)) continue; const w = e.wirk || statusWirkung(e.status); if (!w || !w.lohn || e.lohnZaehltNicht) continue; const d = e.date instanceof Date ? e.date : dayDate(e.monday, e.tag); if (!d || isNaN(d)) continue; const iso = isoDay(d); if ((monat && iso.slice(0, 7) !== monat) || (heute && iso > heute) || konstatOffen(e, null, d)) continue; tage.add(iso); } return tage; }
 export function kategorienAusDaten({ monat, ma, antraege = [], schulungen = [], buero = [],
   stundenProTag = 8, feiertage = [], einsaetze = [], sd = null, heute = undefined }) {   // 27.10.2026 (R3.2, F1) : `sd` — l'option « Urlaubsentgelt 13 Wochen » se lit dans les Stammdaten
   const out = [];
@@ -1183,7 +1183,7 @@ export function kategorienAusDaten({ monat, ma, antraege = [], schulungen = [], 
     jeTag(s.von, s.bis, (iso) => out.push({ datum: iso, kuerzel: "UP", stunden: s.stundenProTag == null || String(s.stundenProTag).trim() === "" || !Number.isFinite(+s.stundenProTag) ? stundenProTag : +s.stundenProTag })); // 23.10 : `||` avalait un 0 SAISI (paye 8 h) ; le magasin distingue vide de zero (verwaltung/repository.js l.1798) et la porte autorise 0 (verwaltung/logic.js l.700) — ce test est le LEUR, repris tel quel ; `Number.isFinite` garde le repli NaN que l ancien `||` avait par accident
   }
   // ── DÉFAUT n°272 (19.08) — LE FÉRIÉ NE SE PAIE QU'AU TRAVAIL RÉELLEMENT FAIT.
-  //  Wortlaut 152, correction de Wilfrid, qui PRIME sur le défaut de la grille
+  //  Wortlaut 152, correction de Proprietaire, qui PRIME sur le défaut de la grille
   //  n°104 : « Un salarié à temps plein a un jour férié dans son mois, sans
   //  travailler ce jour-là N EST PAS PAYER...il est payer si et seulement si il
   //  travaille ce jour la » · « mais pour le buro c est payer ».

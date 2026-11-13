@@ -16,6 +16,7 @@ import { bisMarke } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre se
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { quelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const RACINE = join(ICI, "..", "..");
@@ -115,7 +116,7 @@ describe("point 4 · master-3 : la matrice par libelle, les traces du Verlauf at
     // les trois memes. La Geschaeftsfuehrung peut lui retirer ce droit d un
     // clic dans les Schreibrechte, ce qui est la difference entre un acces
     // accorde et un acces grave dans la pierre.
-    // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter »). `unentziehbar` ne filtre plus `DARF_RECHTE_AENDERN` mais `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1.
+    // 24.10.2026, ORDRE DE PROPRIETAIRE (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter »). `unentziehbar` ne filtre plus `DARF_RECHTE_AENDERN` mais `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1.
     expect(unentziehbar("berichte_lesen").sort()).toEqual(["chefin", "master"]);
     // Ce que le lot n'a PAS fait, et qui est la vraie garde : il n'a ouvert
     // le droit à personne d'autre. Les dix profils ci-dessous le lisaient
@@ -381,7 +382,7 @@ describe("point 8 · mitarbeiter-1 : la semence Ist exige « offen », lue par l
   const { nettoMinuten, IST_ECART_MIN } = await import("../../scripts/v10/schirm/proben/be/mitarbeiter-1.mjs");
   const { netMinutes, PAUSE_DEF } = await import("../../src/lib/lohn.js");
   const SRC = LOT("mitarbeiter-1.mjs");
-  const APP = lies("src", "legacy", "App.jsx");
+  const APP = quelle();
   const istOffen = SRC.slice(SRC.indexOf("async function istOffenSaeen("), SRC.indexOf("// ============================================================\n//  LA TABLE DES GESTES"));
 
   it("la cause du faux vert du 26.09 : +45 min brutes franchissent le palier de pause, il ne reste que 15 min nettes", () => {
@@ -448,7 +449,7 @@ describe("point 9 · lnb-3 : le registre compose et relu AVANT televersement ; l
   const { writeFileSync, mkdtempSync, rmSync } = await import("node:fs");
   const { tmpdir } = await import("node:os");
   const SRC = LOT("lnb-3.mjs");
-  const APP = lies("src", "legacy", "App.jsx");
+  const APP = quelle();
 
   const datei = (zeilen) => {
     const dir = mkdtempSync(join(tmpdir(), "be310-"));
@@ -521,7 +522,7 @@ describe("point 10 · mitarbeiter-erstlogin sous master par le mode demo local (
   const m5 = await import("../../scripts/v10/schirm/proben/be/mitarbeiter-5.mjs");
   const { UMSPIELER, umspielerAnker } = await import("../../scripts/v10/kampagne/be-lauf.mjs");
   const SRC = LOT("mitarbeiter-5.mjs");
-  const APP = lies("src", "legacy", "App.jsx");
+  const APP = quelle();
   const demo = SRC.slice(SRC.indexOf("async function erstloginDemo("), SRC.indexOf("/** Attend qu'un sélecteur soit là"));
 
   it("la chaine existe dans l app telle que la recette la vise", () => {

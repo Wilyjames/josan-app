@@ -2,7 +2,7 @@
 //  WORTLAUT 515 (08.10.2026) : LA PARTIE PURE DE « SUPPRIMER TOUTE LA
 //  PLANIFICATION DE LA KW 41 ».
 //
-//  Wilfrid, CEO, 08.10.2026 à 17 h 00 : « supprime completement toute la
+//  Proprietaire, CEO, 08.10.2026 à 17 h 00 : « supprime completement toute la
 //  planification du kw41..suoprime complement tout les baustelle tout tout
 //  ce qui s y refere pour le kw41 ».
 //
@@ -37,7 +37,7 @@
 //  LA RÈGLE DE PRUDENCE DE LA CLAUSE : un document déjà SIGNÉ (`unterschriften`
 //  non vide) ou déjà ENVOYÉ au client (`zustand` « gesendet ») est listé à
 //  part et NON supprimé ; il tient lieu de preuve envers le client. Seule
-//  l'option `auchSignierte` (un oui séparé de Wilfrid) le retire.
+//  l'option `auchSignierte` (un oui séparé de Proprietaire) le retire.
 //
 //  CE QUE LE PLAN GARDE, ET POURQUOI : `plan:index` (les étiquettes restent,
 //  comme après « Gesamte Einsatzplanung entfernen ») ; `plan:praesenz:<tag>`
@@ -226,7 +226,7 @@ function familie(key, geste, extra = {}) {
 /**
  *  Le plan complet. `werte` : `{ [key]: valeur parsée }` (absente = non lue
  *  ou inexistante) ; `unpack` : `unpackWeek` de la maison ; `auchSignierte` :
- *  le oui séparé de Wilfrid pour les documents protégés.
+ *  le oui séparé de Proprietaire pour les documents protégés.
  *  Rend `{ merkmale, woche, familien }` ; chaque famille porte `key`, `geste`
  *  (`vider` | `entfernen` | `behalten` | `unveraendert`), `vorher`, `entfernt`,
  *  `bleibt`, `apart` (listé à part, gardé), `neu` (la valeur à écrire quand
@@ -300,7 +300,7 @@ export function kw41Loeschplan({ tag = "05.10-11.10.26", werte = {}, unpack = nu
     else if (wi < 0) familien.push(familie(key, "behalten", { vorher: anzahl(werte[key]), bleibt: anzahl(werte[key]), motiv: "l'étiquette n'est pas dans plan:index : l'index de semaine des clés `wi_bi` ne se résout pas" }));
     else {
       const alt = werte[key]; const neu = {}; let entfernt = 0;
-      for (const [k, v] of Object.entries(istObjekt(alt) ? alt : {})) { if (new RegExp(`^${wi}_\\d+$`).test(k)) entfernt += 1; else neu[k] = v; }
+      for (const [k, v] of Object.entries(istObjekt(alt) ? alt : {})) { if (new RegExp(`^${wi}_\\d+$`).test(k) || /^\d+$/.test(k.startsWith(M.pipe) ? k.slice(M.pipe.length) : "")) entfernt += 1; else neu[k] = v; }   // L-REFUS-7 · A#5/X5 : la clé stable de la semaine part avec elle
       familien.push(familie(key, entfernt ? "entfernen" : "unveraendert", { vorher: anzahl(alt), entfernt, bleibt: anzahl(alt) - entfernt, neu: entfernt ? neu : undefined, motiv: `notes de Kasten à l'index de semaine ${wi}` }));
     }
   }

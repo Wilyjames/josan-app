@@ -135,6 +135,6 @@ describe("lenteur B-1bis · plugin faul-karte", () => {
     expect(() => p.generateBundle.call({ error: (m) => { throw new Error(m); } }, {}, bundle)).toThrow(/sans chunk/);
   });
   it("vite.config.js branche le plugin (la liste figée par r355-css-kommentare reste)", () => {
-    expect(VITE).toMatch(/plugins: \[react\(\), cssKommentarePlugin\(\)\]\.concat\(PLAN\.plugin, assetGrenze\(MAX_ASSETS\), faulKarte\(\)\),/);
+    expect(VITE).toMatch(/plugins: \[(?:bancOhneProd\(\), )?react\(\), cssKommentarePlugin\(\)\]\.concat\(PLAN\.plugin, assetGrenze\(MAX_ASSETS\), faulKarte\(\)\),/);
   });
 });

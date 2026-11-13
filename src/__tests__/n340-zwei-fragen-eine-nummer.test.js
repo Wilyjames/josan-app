@@ -2,7 +2,7 @@
 //  DÉFAUT n°340 — DEUX QUESTIONS, UN SEUL NUMÉRO
 //  (RETEST-QUEUE `P1` l.7 — famille (iii), le déclencheur manquant)
 //
-//  LE FAIT MESURÉ, DATÉ PAR GIT : `docs/TEST-ULTIME/FRAGEN-WILFRID.md`
+//  LE FAIT MESURÉ, DATÉ PAR GIT : `docs/TEST-ULTIME/FRAGEN-PROPRIETAIRE.md`
 //  portait DEUX questions numérotées `Q10` et DEUX numérotées `Q12`.
 //   · `Q10` puce   « la TROISIÈME cloche Rückgabe fällig … »  3d8f788d 21.08 05:03
 //   · `Q10` titre  « le permis pas au dossier : refuser ? »   f52062e3 22.08 08:44
@@ -10,7 +10,7 @@
 //   · `Q12` titre  « un nom qui ne désigne personne … »        93d554a4 22.08 09:57
 //
 //  POURQUOI C'EST UN DÉFAUT ET PAS UNE COQUETTERIE DE REGISTRE : ce numéro
-//  est ce que Wilfrid CITE quand il tranche. Une réponse citée « Q12 »
+//  est ce que Proprietaire CITE quand il tranche. Une réponse citée « Q12 »
 //  devient inapplicable sans deviner — et appliquée au mauvais sujet, elle
 //  DÉGÈLE une question qu'il n'a pas tranchée. Le coût n'est pas la
 //  confusion, c'est une règle métier écrite sans son accord.
@@ -47,7 +47,7 @@ import { pruefeFragen, formatiereFragenBefund, FORMEN } from "../../scripts/frag
 const RACINE = fileURLToPath(new URL("../../", import.meta.url));
 const HOOK = join(RACINE, "scripts", "githooks", "pre-commit");
 const PRUEFER = join(RACINE, "scripts", "fragen-register.mjs");
-const FRAGEN_REL = "docs/TEST-ULTIME/FRAGEN-WILFRID.md";
+const FRAGEN_REL = "docs/TEST-ULTIME/FRAGEN-PROPRIETAIRE.md";
 
 const git = (cwd, args) => spawnSync("git", args, { cwd, encoding: "utf8" });
 
@@ -244,7 +244,7 @@ describe("n°340 · KETTE — la porte du commit appelle la règle, et son verdi
     const hook = readFileSync(HOOK, "utf8");
     expect(hook).toContain("docs/ANFORDERUNGEN-WORTLAUT.md");
     expect(hook).toContain("wortlaut-registre.mjs");
-    expect(hook).toContain("le Wortlaut est le document de Wilfrid, lui seul le numerote.");
+    expect(hook).toContain("le Wortlaut est le document de Proprietaire, lui seul le numerote.");
     expect(hook).toContain(FRAGEN_REL);
     expect(hook).toContain("fragen-register.mjs");
     // Un doublon dans l'un ne doit jamais faire passer l'autre en silence.

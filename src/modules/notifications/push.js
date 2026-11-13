@@ -11,7 +11,7 @@
 //  pushAbmelden()        — au depart voulu : l appareil cesse d etre a ce compte.
 //  pushProbeSenden()     — une notification de test vers CET appareil seul.
 //
-//  24.09.2026, decision de Wilfrid (« Construire la chaine ») : la carte ne
+//  24.09.2026, decision de Proprietaire (« Construire la chaine ») : la carte ne
 //  dit « aktiv » que si un envoi PEUT parvenir a cet appareil, c est a dire si
 //  quatre choses sont vraies ensemble, et chacune se relit :
 //    ① la cle est servie (le build porte VITE_VAPID_PUBLIC_KEY) ;
@@ -66,7 +66,7 @@ export function bauePushPayload(n) {
   return {
     titel: (n && n.titel) || "Josan Cockpit",
     text: (n && n.text) || "",
-    url: "/?notif=" + (n && n.id),
+    url: "/?notif=" + encodeURIComponent(String(n && n.id)),   // AUDIT-1111 komm N2 : « + & # » d'un id de Baustelle ne cassent plus le lien (miroir Edge : chef-serveur-2)
     id: n && n.id,
     prioritaet: (n && n.prioritaet) || "info",
     tag: "josan-" + (n && n.id),
@@ -127,7 +127,7 @@ const ua = () => (typeof navigator !== "undefined" ? navigator.userAgent : null)
 function inhaberLesen() { try { return localStorage.getItem(PUSH_INHABER_KEY) || null; } catch { return null; } }
 function inhaberSetzen(id) { try { if (id) localStorage.setItem(PUSH_INHABER_KEY, id); } catch { /* stockage refuse */ } }
 function inhaberVergessen() { try { localStorage.removeItem(PUSH_INHABER_KEY); } catch { /* stockage refuse */ } }
-// 09.11.2026 (Wilfrid : « quand on a eingeschaltet, ça redemande à chaque fois ») : la déconnexion voulue désabonne
+// 09.11.2026 (Proprietaire : « quand on a eingeschaltet, ça redemande à chaque fois ») : la déconnexion voulue désabonne
 // l'appareil (S70, la paie du compte d'avant ne doit pas arriver chez le suivant) — mais LE MÊME compte qui revient
 // sur CE téléphone, permission toujours accordée, est réabonné sans rien redemander. Le marqueur ne dit que « qui
 // était là » ; un autre compte ne le reprend jamais. « Ausschalten » (unsubscribeFromPush) l'efface : là, la personne a dit non.

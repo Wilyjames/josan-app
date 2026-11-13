@@ -127,6 +127,10 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
     ref.current = { leser, mId, mKeys, empfaengerQuellen };
   });
 
+  // BA09-G7c (11.11) : le `ref` n'est posé qu'APRÈS le premier rendu (effet) — un écran ouvert sur des données déjà en
+  // cache ne se re-rend pas, et ses compteurs (« 0/5 gelesen ») partaient d'une liste de destinataires vide. On prend
+  // donc ceux du rendu courant tant que le `ref` ne les a pas.
+  const quellenJetzt = empfaengerQuellen;
   return useMemo(() => {
     const refetch = () => Promise.all([storeQ.refetch(), lesQ.refetch()]).then(() => {}, (e) => console.warn("[anschlaege] Auffrischung", e));
     return {
@@ -144,7 +148,7 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
       bilanz: (id, gesamt) => lesungenBilanz(lesungen, id, gesamt,
         (liste || []).find((x) => x && x.id === id) || null),
       erstellen: async (payload) => {
-        const { leser: L, empfaengerQuellen: Q } = ref.current;
+        const { leser: L } = ref.current, Q = ref.current.empfaengerQuellen || quellenJetzt;
         // S72 — la porte relit la MEME matrice que l'écran, surcharges des
         // Stammdaten comprises : elles voyagent avec le lecteur.
         const r = await anschlaegeRepository.erstellen({
@@ -168,7 +172,7 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
         await refetch();
         return r;
       },
-      // 02.09.2026 — décision de Wilfrid, les 245 : le retrait d'un Aushang
+      // 02.09.2026 — décision de Proprietaire, les 245 : le retrait d'un Aushang
       // écrit au Verlauf. Un journal qui dit « System » ne répond pas à la
       // question pour laquelle il existe ; on lui passe donc la personne qui
       // a cliqué, comme `erstellen` le fait déjà pour l'auteur.
@@ -181,7 +185,7 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
       // porte ne verrait jamais rien. Elle vient de l'ecran, qui l'a frappee
       // une fois.
       loeschen: async (id, grund, clientRequestId = null) => {
-        const { leser: L, empfaengerQuellen: Q } = ref.current;
+        const { leser: L } = ref.current, Q = ref.current.empfaengerQuellen || quellenJetzt;
         await anschlaegeRepository.loeschen({ id, grund: grund || null,
           von: (L && L.name) || null, vonRolle: (L && L.drole) || null,
           schreibRechte: (L && L.schreibRechte) || null, clientRequestId });
@@ -198,7 +202,7 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
         // vise un RÔLE (dispo:<drole>) que d'autres porteurs n'ont peut-être
         // pas signé ; elle reste.
         if (!(L && L.istDispo)) {
-          await glockenZurueckziehen(anschlagGlockenIds(id, ["ma:" + id2], ["anschlag", "anschlag_erinnerung"]));
+          await glockenZurueckziehen(anschlagGlockenIds(id, ["ma:" + id2], GLOCKEN_ARTEN));   // AUDIT2-1113 A2-gestes-12 : « Anschlag geändert » tombe aussi à la re-signature
         }
         await refetch();
       },
@@ -211,7 +215,7 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
       //  best-effort — un avis corrigé et écrit ne se dé-écrit pas parce
       //  qu'une notification est tombée.
       aendern: async (id, felder, grund) => {
-        const { leser: L, empfaengerQuellen: Q } = ref.current;
+        const { leser: L } = ref.current, Q = ref.current.empfaengerQuellen || quellenJetzt;
         const r = await anschlaegeRepository.aendern({
           ...felder, id, grund,
           von: (L && L.name) || null, vonRolle: (L && L.drole) || null,
@@ -259,7 +263,7 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
       //  toast (« N Erinnerung gesendet ») est donc enfin celui du
       //  dénominateur « N ohne Lesebestätigung », et non sa moitié.
       erinnern: async (id) => {
-        const { empfaengerQuellen: Q } = ref.current;
+        const Q = ref.current.empfaengerQuellen || quellenJetzt;
         const a = (liste || []).find((x) => x && x.id === id);
         if (!a) return { erinnert: 0 };
         const offen = offeneLeser(a, lesungen, Q || {});
@@ -269,12 +273,12 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
         return { erinnert: notifs.length };
       },
       dispoGelesen: (id) => {
-        const { empfaengerQuellen: Q } = ref.current;
+        const Q = ref.current.empfaengerQuellen || quellenJetzt;
         const a = (liste || []).find((x) => x && x.id === id);
         return a ? dispoGelesenAnzahl(a, lesungen, Q || {}) : 0;
-      }, maGelesen: (id) => { const a = (liste || []).find((x) => x && x.id === id); return a ? maGelesenAnzahl(a, lesungen, ref.current.empfaengerQuellen || {}) : 0; },   // 11.11 : numérateur des Mitarbeiter VISÉS
+      }, maGelesen: (id) => { const a = (liste || []).find((x) => x && x.id === id); return a ? maGelesenAnzahl(a, lesungen, ref.current.empfaengerQuellen || quellenJetzt || {}) : 0; },   // 11.11 : numérateur des Mitarbeiter VISÉS
       offeneLeser: (id) => {
-        const { empfaengerQuellen: Q } = ref.current;
+        const Q = ref.current.empfaengerQuellen || quellenJetzt;
         const a = (liste || []).find((x) => x && x.id === id);
         return a ? offeneLeser(a, lesungen, Q || {}) : [];
       },

@@ -15,16 +15,18 @@ import { frage } from "../../lib/frage.js";
 
 export const FG_KASKADE_TITEL = "Fahrgemeinschaft nicht angepasst";
 const TEXT = {
+  recht: "Die Fahrgemeinschaft wurde NICHT angepasst: dein Profil darf Fahrgemeinschaften nicht ändern. Bitte die Einsatzleitung informieren, damit die Fahrgemeinschaft nachgezogen wird.",
   ausfall: "Der Fahrer wurde NICHT aus seiner Fahrgemeinschaft genommen: der Stand des Monatsabschlusses ist nicht lesbar und wird wie geschlossen behandelt. Bitte die Fahrgemeinschaft prüfen, sobald der Monatsabschluss wieder gelesen werden kann.",
   zurueck: "Der Fahrer wurde NICHT in seine Fahrgemeinschaft zurückgesetzt: der Stand des Monatsabschlusses ist nicht lesbar und wird wie geschlossen behandelt. Bitte die Fahrgemeinschaft prüfen, sobald der Monatsabschluss wieder gelesen werden kann.",
 };
 
-/** Annonce le refus d'un mois illisible (marque `angekuendigt`) ; ne lève jamais. */
+/** Annonce le refus d'un mois illisible, ou d'un profil sans droit Fahrgemeinschaft (PR-lohn-f-02), marque `angekuendigt` ; ne lève jamais. */
 export function fgKaskadeRefusMelden(e, was = "ausfall") {
-  if (!e || !e.monatUnlesbar || e.angekuendigt) return;
+  const recht = !!e && !e.monatUnlesbar && /Keine Berechtigung|Kein Schreibrecht/.test(String(e.message || ""));   // PR-lohn-f-02 : un refus de DROIT se dit aussi (Lohn, Teamleiter, LN constatent sans écrire la FG)
+  if (!e || !(e.monatUnlesbar || recht) || e.angekuendigt) return;
   e.angekuendigt = true;
   try {
-    frage({ titel: FG_KASKADE_TITEL, text: TEXT[was] || TEXT.ausfall, details: String(e.message || ""), gefahr: false,
+    frage({ titel: FG_KASKADE_TITEL, text: (recht ? TEXT.recht : (TEXT[was] || TEXT.ausfall)), details: String(e.message || ""), gefahr: false,
       okLabel: "Verstanden", abbrechenLabel: "Schließen" }).catch(() => {});
   } catch { /* sans hôte : la question attend (lib/frage.js) */ }
 }

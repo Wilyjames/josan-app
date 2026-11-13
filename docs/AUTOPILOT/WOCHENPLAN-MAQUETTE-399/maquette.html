@@ -188,18 +188,18 @@ const HEUTE=2;
 const B=[
  {name:"Lohr am Main",kunde:"Infrago",anr:"A639419",soll:"2 SA · 6 SIPO",spuren:["N"],tage:{
    0:{N:{zeit:"21:00–07:45",leute:[["SA","Antoine Kamdem",1],["SA","Reza Ansari",1],["SA","Emmanuele Waffo"],["SI","Mustafa Al Baroodi",1],["SI","Mohammed Saad"],["SI","Lili Diffo"],["SI","Aziz Daoudi",1],["SI","Fahad Ahmad"],["SI","Saron Afewerki"]],ln:1}},
-   1:{N:{zeit:"21:00–07:45",leute:[["SA","Antoine Kamdem",1],["SA","Reza Ansari"],["SA","Emmanuele Waffo"],["SI","Franck Manga Ndi"],["SI","Kamal Soulimani"],["SI","Lili Diffo"],["SI","Aziz Daoudi"],["SI","Fahad Ahmad"]]}},
-   2:{N:{zeit:"21:00–07:45",leute:[["SA","Antoine Kamdem"],["SA","Reza Ansari"],["SI","Franck Manga Ndi"],["SI","Kamal Soulimani"],["SI","Noute Michel"],["SI","Aziz Daoudi"],["SI","Brice Tchouami"],["SI","Saron Afewerki"]]}},
-   3:{N:{zeit:"21:00–07:45",leute:[["SA","Antoine Kamdem"],["SA","Reza Ansari"],["SI","Franck Manga Ndi"],["SI","Kamal Soulimani"],["SI","Lili Diffo"],["SI","Aziz Daoudi"],["SI","Fahad Ahmad"],["SI","Saron Afewerki"]]}}}},
+   1:{N:{zeit:"21:00–07:45",leute:[["SA","Antoine Kamdem",1],["SA","Reza Ansari"],["SA","Emmanuele Waffo"],["SI","Fabian Manga Ndi"],["SI","Kamal Soulimani"],["SI","Lili Diffo"],["SI","Aziz Daoudi"],["SI","Fahad Ahmad"]]}},
+   2:{N:{zeit:"21:00–07:45",leute:[["SA","Antoine Kamdem"],["SA","Reza Ansari"],["SI","Fabian Manga Ndi"],["SI","Kamal Soulimani"],["SI","Noute Michel"],["SI","Aziz Daoudi"],["SI","Brice Tchouami"],["SI","Saron Afewerki"]]}},
+   3:{N:{zeit:"21:00–07:45",leute:[["SA","Antoine Kamdem"],["SA","Reza Ansari"],["SI","Fabian Manga Ndi"],["SI","Kamal Soulimani"],["SI","Lili Diffo"],["SI","Aziz Daoudi"],["SI","Fahad Ahmad"],["SI","Saron Afewerki"]]}}}},
  {name:"Main Koridor",kunde:"Arge Stölting",anr:"",soll:"1 HIBA",spuren:["T","N"],uhr:true,tage:Object.fromEntries([0,1,2,3,4,5,6].map(d=>[d,{
-   T:{zeit:"06:00–18:00",leute:[["HIB",d<2?"Teddy Noumsi":d<4?"Bashar Alsaleh":"Reza Ansari",d<3?1:0]]},
+   T:{zeit:"06:00–18:00",leute:[["HIB",d<2?"Timon Neuber":d<4?"Bashar Alsaleh":"Reza Ansari",d<3?1:0]]},
    N:{zeit:"18:00–06:00",leute:[["HIB",d<4?"Keitchoum Lutrin":"Bashar Alsaleh"]]}}]))},
  {name:"Rastatt",kunde:"Infrago",anr:"A650864",soll:"2 BAE",spuren:["N"],offen:4,tage:Object.fromEntries([1,2,3,4].map(d=>[d,{
    N:{zeit:"22:00–06:00",leute:[["BAE","Mustafa Al Baroodi"],["BAE","Mohammed Saad"]],offen:["Treffpunkt","Fahrzeug"]}}]))},
  {name:"FSG (NW)",kunde:"FWD",anr:"A831495",soll:"",spuren:["N"],tage:Object.fromEntries([0,1,2,3,4,5].map(d=>[d,{
    N:{zeit:"21:00–06:00",leute:[["SA","Behzad Khairi"],["?","Blend Lushaku"]],storno:true}}]))},
  {name:"Niederbrechen / Bad Camberg",kunde:"Infrago",anr:"A837457",soll:"1 SA · 4 SIPO · 2 BÜP · 2 HIBA",spuren:["N"],offen:1,tage:{
-   2:{N:{zeit:"22:00–06:00",leute:[["SA","Alain Nguemnang",1],["SI","Annie Begue",1],["SI","Thierry Yaffo",1],["SI","Lili Diffo",1],["SI","Marc Wandji",1],["BÜP","Teddy Noumsi",1],["BÜP","Dylan Rühl"],["HIB","Yannick Fongang",1],["HIB",""],["BED","Yves Mendoza",1],["HFE","Fahad Ahmad"],["HFE","Evrey Vaneck Nya"],["Fahrer","Foko Yannick"]],offen:["HIBA offen"]}}}},
+   2:{N:{zeit:"22:00–06:00",leute:[["SA","Alain Nguemnang",1],["SI","Annie Begue",1],["SI","Thierry Yaffo",1],["SI","Lili Diffo",1],["SI","Marc Wandji",1],["BÜP","Timon Neuber",1],["BÜP","Dylan Rühl"],["HIB","Yannick Fongang",1],["HIB",""],["BED","Yves Mendoza",1],["HFE","Fahad Ahmad"],["HFE","Evrey Vaneck Nya"],["Fahrer","Foko Yannick"]],offen:["HIBA offen"]}}}},
  {name:"Bf Bad Friedrichshall",kunde:"Infrago",anr:"A649170",soll:"1 SA",spuren:["T"],tage:Object.fromEntries([0,1,2,3,4,5,6].map(d=>[d,{
    T:{zeit:"08:00–17:00",leute:[["SA","Juri Karavasileiadis",d<3?1:0]],ln:d<2}}]))}];
 document.getElementById("tage").innerHTML=TAGE.map(([t,n],d)=>`<div class="${d===HEUTE?"heute":""} ${d>4?"we":""}"><b>${t}</b><span>${n}.10.</span></div>`).join("");

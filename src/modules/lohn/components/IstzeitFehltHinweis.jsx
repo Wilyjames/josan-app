@@ -13,7 +13,7 @@
 //  JAMAIS CONSTATÉES, et rien ne le disait. Le document part au Mitarbeiter et
 //  au Steuerberater : il doit dire sur quoi il a compté.
 //
-//  DOCTRINE, TRANCHÉE PAR WILFRID (23.10, relayé par la principale) :
+//  DOCTRINE, TRANCHÉE PAR PROPRIETAIRE (23.10, relayé par la principale) :
 //  « Oui : sans Istzeit, la journée se paie sur le plan, avec l'avertissement
 //  "Istzeit manquante" sur le Stundenzettel. » La phrase n'est donc pas un
 //  pis-aller en attendant un changement de calcul : elle EST la règle. Le

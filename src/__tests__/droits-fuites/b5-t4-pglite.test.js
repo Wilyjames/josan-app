@@ -36,7 +36,8 @@ beforeAll(async () => {
   await q("insert into public.mitarbeiter (name, source_key) values ('Bert Brandt', 'ma:bert-b')");
   await q("insert into public.app_config (key, value) values ('kv_spiegel', $1::jsonb) on conflict (key) do update set value = public.app_config.value || excluded.value",
     [JSON.stringify({ verwaltung: "an", verwaltung_dokumente: "an" })]);
-  const in30 = (await q("select (current_date + 30)::text d"))[0].d;
+  //  JOUR DE BERLIN (bancs datés, A.q-waechter, 11.11.2026) : dokumente_ablauf_pruefen compte au jour de Berlin (301000).
+  const in30 = (await q("select ((now() at time zone 'Europe/Berlin')::date + 30)::text d"))[0].d;
   await setzen("state:verwaltung", {
     dokumentTypen: [{ id: "t-med", name: NAMEN[0], kategorie: "medizinisch" }, { id: "t-ohne", name: NAMEN[1] },
       { id: "t-frei", name: NAMEN[2], kategorie: "schein" }],

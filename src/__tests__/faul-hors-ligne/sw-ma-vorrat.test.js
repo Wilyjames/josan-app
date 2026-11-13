@@ -143,13 +143,16 @@ describe("maVorratListe / plugin — scripts/lib/ma-vorrat.mjs", () => {
   });
   it("un écran sans chunk est signalé (le build échoue)", () => {
     const r = maVorratListe([ch("assets/a.js", ["/r/src/a.jsx"])], MA_FAUL);
-    expect(r.ohne.length).toBe(14);
+    expect(r.ohne.length).toBe(20);
     // restes 2 B (10.11.2026) : la liste EXACTE — les 13 écrans du 06.11, plus l'onglet Team du MA (TeamMaB1), jamais précaché jusque-là.
     expect(MA_FAUL).toEqual(["src/modules/audit/components/MaNkErklaerungen.jsx", "src/modules/notation/components/MaStellungnahme.jsx",
       "src/modules/kraftstoff/components/KraftstoffBereich.jsx", "src/modules/ln/components/SakraLnBereich.jsx", "src/components/MaDokument.jsx",
       "src/components/SakraMappe.jsx", "src/modules/chat/components/MaChatSchichten.jsx", "src/modules/audit/components/MaAbweichungMelden.jsx",
       "src/modules/assistent/components/AssistentFrage.jsx", "src/modules/ma/MeineUnterschriften.jsx", "src/modules/antraege/components/MaSonstigeAntraege.jsx",
-      "src/modules/anschlaege/components/MaAnschlaege.jsx", "src/modules/material/components/MaterialMaBereich.jsx", "src/modules/maTeamB1/TeamMaB1.jsx"]);
+      "src/modules/anschlaege/components/MaAnschlaege.jsx", "src/modules/material/components/MaterialMaBereich.jsx", "src/modules/maTeamB1/TeamMaB1.jsx",
+      // M1.ba-10 (11.11.2026) : les six écrans faul que le MA rend depuis (onglets Tank et Material mesurés en panne hors ligne) — banc ba10-ma-vorrat-vollstaendig
+      "src/modules/maB3/KraftstoffEinstieg.jsx", "src/modules/maB3/MaterialMaEinstieg.jsx", "src/modules/chat/maKanaele/MaTeamKanaele.jsx",
+      "src/modules/chat/components/AlleMitarbeiterKanal.jsx", "src/modules/ma-profil/ProfilMaquette.jsx", "src/modules/smart/components/LageMitarbeiter.jsx"]);
     // chaque écran de la liste existe, et App.jsx le charge bien par `faul(() => import(…))` (un écran statique n'aurait pas de chunk à lui)
     const app = fs.readFileSync("src/legacy/App.jsx", "utf8");
     for (const q of MA_FAUL) {

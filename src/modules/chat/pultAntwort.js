@@ -30,6 +30,7 @@
 //  Sans fil ouvert, `MsgsView` garde EXACTEMENT son comportement d'hier.
 // ============================================================
 import { slug } from "../../lib/format.js";
+import { maByName } from "../../lib/lohn.js";   // AUDIT-1111 komm C6 (lecture seule)
 import { abteilungAusKonvId, istAbteilungFaden, partnerAus } from "./logic.js";
 
 const clean = (s) => String(s == null ? "" : s).trim();
@@ -74,8 +75,16 @@ export function fadenGlockenEmpfaenger(data, team, michName) {
     .filter((m) => m && m.name && m.name !== michName)
     .map((m) => {
       const p = partnerAus(data, m.name);
-      return clean(m.id) ? { ...p, id: clean(m.id) } : p;
-    });
+      if (clean(m.id)) return { ...p, id: clean(m.id) };
+      // AUDIT-1111 komm C6 : hors registre, partnerAus rend slug(nom) — une adresse que
+      // personne ne porte. On ne sonne pas une adresse inventée, et on le dit.
+      if (!maByName(data && data.stammdaten, m.name)) {
+        console.warn("[chat] Glocke: kein Eintrag im Register für", m.name);
+        return null;
+      }
+      return p;
+    })
+    .filter(Boolean);
 }
 
 /** Envoi de la zone de `MsgsView` quand un fil d'Abteilung est ouvert : la

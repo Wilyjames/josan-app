@@ -13,6 +13,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path"; import process from "node:process";
 import { describe, it, expect } from "vitest";
+import { quelle } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const POSES = [
    "data-anker=\"einsatzleiter-cockpit-ist-zeiten\" data-id={id}",
@@ -40,7 +41,7 @@ const POSES = [
   ]
 ;
 
-const src = readFileSync(resolve(process.cwd(), "src/legacy/App.jsx"), "utf8");
+const src = quelle();
 
 describe("ANC2 · K16 : le nom et l'identité voyagent ensemble (App.jsx)", () => {
   for (const p of POSES) {

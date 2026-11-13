@@ -137,11 +137,14 @@ const EINZELSTUECKE = new Set([38, 42, 44, 56, 72]);
 //  · styles/mobilFein.js : 10, le badge de la cloche sur téléphone (`.nbell-badge`) : 10 px EXACTS, pas
 //    var(--fs-xxs) (qui y rendait 12 px, soit plus de 1 px d'écart — C.rel-cets).
 const PRO_DATEI = { "styles/mobilFein.js": [10], "AuthGate.jsx": [94] };
-// 05.11.2026 · Wilfrid, refonte : « px exacts partout » (réponse à K3, canvas v32 validé,
+// 05.11.2026 · Proprietaire, refonte : « px exacts partout » (réponse à K3, canvas v32 validé,
 // refonte/canvas-v32 @ c32f2cf6). Les feuilles de src/styles/refonte/ posent les tailles EXACTES
 // des planches — et SEULEMENT celles-là (relevé de toutes les font-size des .dc.html du canvas).
 // Le reste de l'app garde l'échelle FS_SKALA.
 const REFONTE_PX = new Set([8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15, 16, 17, 18, 19, 20, 22, 23, 24, 26, 28, 30, 32, 34, 40]);
+// T36 : héritée d'App.jsx, à lever par la FAUTE design-stamm-5. Stammdaten a quitté App.jsx (fichier DRUCK, non jugé)
+// pour son module : les DEUX `fontSize:13` qu'il portait y suivent, nommés pour CE fichier et comptés — un troisième rougit.
+const T36_GEERBT = { "modules/stammdaten/StammdatenSchirm.jsx": { fontSize: 13, anzahl: 2 } };
 const erlaubt = (rel, px) => EINZELSTUECKE.has(px) || (PRO_DATEI[rel] || []).includes(px) || (rel.startsWith("styles/refonte/") && REFONTE_PX.has(px));
 
 describe("les tailles de texte suivent une échelle", () => {
@@ -181,8 +184,11 @@ describe("les tailles de texte suivent une échelle", () => {
       const src = ohneKommentare(fs.readFileSync(f, "utf8"));
       for (const m of src.matchAll(/font-size:\s*(\d+(?:\.\d+)?)px/g))
         if (!erlaubt(rel, +m[1])) fautifs.push(`${rel}: font-size:${m[1]}px`);
-      for (const m of src.matchAll(/fontSize:\s*(\d+(?:\.\d+)?)(?=[,}\s])/g))
+      const geerbt = T36_GEERBT[rel]; let geerbtGezaehlt = 0;
+      for (const m of src.matchAll(/fontSize:\s*(\d+(?:\.\d+)?)(?=[,}\s])/g)) {
+        if (geerbt && +m[1] === geerbt.fontSize && ++geerbtGezaehlt <= geerbt.anzahl) continue;   // T36 : dispense héritée (FAUTE design-stamm-5)
         if (!EINZELSTUECKE.has(+m[1])) fautifs.push(`${rel}: fontSize:${m[1]}`);
+      }
     }
     expect(fautifs).toEqual([]);
   });

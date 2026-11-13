@@ -35,7 +35,7 @@
 //  de 44 px, mode sombre complet. Chaque texte passe par `tt()`.
 // ============================================================
 import { useMemo, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { lnOrdreUnterschriftAn, ZUR_UNTERSCHRIFT_SENDEN } from "../lnOrdre.js";   // W5 (b) 12.11 : le verbe unique sous ln:ordre_unterschrift (même ligne : fichier zeilenneutral)
 import { clean } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
 import { kundeEntscheidung, LNW_TYP_LABEL, PERIODIZITAET_LABEL } from "../../../lib/kunden.js"; import { kundeFuerPlan } from "../../../lib/lnwPlanEingaben.js"; // AUDIT 12-1 : en fin de ligne, ce fichier ne bouge pas
@@ -130,7 +130,7 @@ export default function LnwVorbereitung({
     const m = {};
     if (!lage || lage.refus) return m;
     for (const v of lage.vorbereitungen) {
-      // 26.10.2026 — WORTLAUT 449 LEVÉ PAR WILFRID : « on doit tjrs pouvoir
+      // 26.10.2026 — WORTLAUT 449 LEVÉ PAR PROPRIETAIRE : « on doit tjrs pouvoir
       // alles vorbereiten dans tout les cas ». L'original qui manque est une
       // INFORMATION, et non plus une barrière : la pièce est déjà composée sur
       // un Muster connu, seul le papier manque. Il se dit dans la carte.
@@ -177,7 +177,7 @@ export default function LnwVorbereitung({
     // ON NE FILTRE PAS UNE SECONDE FOIS. `dokumentEmpfaenger` a DÉJÀ appliqué
     // la règle Schicht par Schicht : ne garder ici que les `grund: "sakra"`
     // ferait tomber l'équipe entière d'une Schicht qui n'a pas de Sakra —
-    // exactement la moitié de la règle que Wilfrid a nommée. Mesuré au banc
+    // exactement la moitié de la règle que Proprietaire a nommée. Mesuré au banc
     // (« deux Schichten, une seule avec Sakra ») avant d'être écrit ainsi.
     const sakras = leute.filter((p) => p.grund === EMPFANG_GRUND.SAKRA).length;
     return {
@@ -376,10 +376,10 @@ export default function LnwVorbereitung({
               // pas la première trouvée (`abgelegteVorbereitung`).
               const st = staende[v.periode.von] || { schon: null, stand: null, inhalt: null, planBekannt: false };
               const schon = st.schon; const sperre = schon ? pflichtVereinigt(offenePflicht(schon), pflicht) : pflicht; // W2 : ce qui ferme l'ENVOI est ce que la pièce DÉPOSÉE porte encore (`senden` le rejuge)
-              // 26.10.2026 — WORTLAUT 449 LEVÉ, SUR L'ORDRE DE WILFRID.
+              // 26.10.2026 — WORTLAUT 449 LEVÉ, SUR L'ORDRE DE PROPRIETAIRE.
               // Ici se tenait une carte « blockiert » qui n'offrait AUCUN geste :
               // sans formulaire original, le Leistungsnachweis préparé par le
-              // système était une impasse définitive, et c'est elle que Wilfrid
+              // système était une impasse définitive, et c'est elle que Proprietaire
               // a nommée. Ce qu'elle disait de vrai — l'original manque — se dit
               // désormais dans la carte normale, en ambre, et le dépôt reste
               // offert. Ces dix lignes tiennent la place des treize qu'occupait
@@ -473,7 +473,7 @@ export default function LnwVorbereitung({
                     );
                   })()}
 
-                  {/* W2 · 26.10.2026 — « il doit plus avoir de blocage » (Wilfrid). La liste
+                  {/* W2 · 26.10.2026 — « il doit plus avoir de blocage » (Proprietaire). La liste
                       ne ferme plus rien : chaque point dit où il se lève (« So beheben Sie
                       das: … »), et ce que la source a déjà levé se reprend d'un geste.
                       Seul l'envoi au Sakra attend qu'elle soit vide. */}
@@ -510,7 +510,7 @@ export default function LnwVorbereitung({
                       <button className="btn-prim" disabled={laeuft} onClick={() => senden(schon, v)}
                         data-testid={"lnwv-senden-" + v.periode.von}
                         data-planzeiten={v.zumKunden.betroffen || 0}>
-                        {tt("An den Sakra senden")}
+                        {lnOrdreUnterschriftAn() ? `✉ ${tt(ZUR_UNTERSCHRIFT_SENDEN)}` : tt("An den Sakra senden")}
                         {/* 514 ① : le bouton reste actif et porte le compte. */}
                         {v.zumKunden.warnung && <> · {planzeitenHinweis(v.zumKunden.betroffen, tt).knopf}</>}
                       </button>}

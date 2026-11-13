@@ -69,7 +69,7 @@ import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 // part parce qu'il a sa propre densite : le melanger a ce fichier aurait rendu
 // les deux illisibles.
 import NachweisPanel from "./NachweisPanel.jsx";
-import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
+import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx"; import { neueTechnischeId } from "../../../lib/elementSid.js";   // LOT C (11.11.2026) : « h » + Date.now() se calculait pareil sur deux appareils
 import {
   KONTAKT_ARTEN, HINWEIS_KATEGORIEN, EIGENTUM_WERT,
   EINWEISUNG_LABEL, KONTAKT_LABEL, KATEGORIE_LABEL, EIGENTUM_LABEL,
@@ -141,7 +141,7 @@ export default function SchichtDetail({
   // plan (`day.ap`) : « Noch kein Kontakt hinterlegt » se lisait sous une
   // Schicht qui en portait un. Il se montre ici, en lecture, avec sa source.
   planAp = "",
-  // 01.10.2026 · Wilfrid : « il doit avoir l espace pour le Anummer ». La
+  // 01.10.2026 · Proprietaire : « il doit avoir l espace pour le Anummer ». La
   // porte du jour : l'A-Nummer saisie ici s'écrit dans `day.anr`.
   onAnrAendern, onKundeAendern, kundenNamen = [],
   // PHASE C · 29.09.2026 (clause 219) — la cle du chantier, `${week.tag}|${bi}`,
@@ -486,7 +486,7 @@ export default function SchichtDetail({
               title={!String(neuerHinweis.text).trim() ? tt("Ein Hinweis braucht einen Text.") : ""}
               onClick={() => {
                 const ok = aendern(() => hinweisSetzen(zed, {
-                  id: "h" + Date.now(), text: neuerHinweis.text, kategorie: neuerHinweis.kategorie,
+                  id: neueTechnischeId("h"), text: neuerHinweis.text, kategorie: neuerHinweis.kategorie,
                   kritisch: neuerHinweis.kritisch, autor: akteur, zeit: jetzt(),
                   quelle: QUELLE.HAND, geltung: GELTUNGEN[0],
                 }));
@@ -497,7 +497,7 @@ export default function SchichtDetail({
       </div>
 
       {/* ---------------- EIGENTUM DER MASSNAHME ----------------
-          01.10.2026 · Wilfrid : « quand on choisi eigentum der maßnahme ca ne
+          01.10.2026 · Proprietaire : « quand on choisi eigentum der maßnahme ca ne
           fnctionne pas » et « si le eigentum der maßnahme est josan...tout doit
           aller chez josan ( personal , material , leistung usw..) si c est une
           fremdfirma tout es pour la fremdfirma..donc ce menu n a pas sa place ».
@@ -637,7 +637,7 @@ export default function SchichtDetail({
               title={!String(neueBemerkung).trim() ? tt("Eine Bemerkung braucht einen Text.") : ""}
               onClick={() => {
                 const ok = aendern(() => bemerkungHinzufuegen(zed, {
-                  id: "b" + Date.now(), text: neueBemerkung, autor: akteur, zeit: jetzt(),
+                  id: neueTechnischeId("b"), text: neueBemerkung, autor: akteur, zeit: jetzt(),
                   quelle: QUELLE.HAND, geltung: GELTUNGEN[0],
                 }));
                 if (ok) setNeueBemerkung("");

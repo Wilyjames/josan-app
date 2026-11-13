@@ -1,5 +1,5 @@
 // ============================================================
-//  MA-13 · 09.11.2026 — LE RENDU DES MESSAGES « STYLE WHATSAPP » DE TEAM MA (ordre de Wilfrid :
+//  MA-13 · 09.11.2026 — LE RENDU DES MESSAGES « STYLE WHATSAPP » DE TEAM MA (ordre de Proprietaire :
 //  « ça a l'air vraiment très très touffu »). La Disposition envoie son plan de semaine en TEXTE BRUT,
 //  comme sur un téléphone : *gras*, _italique_, ~barré~, des liens Google Maps entiers, quarante lignes
 //  d'un bloc. L'écran le montrait tel quel : astérisques visibles, URL de 140 signes, pavé sans air.

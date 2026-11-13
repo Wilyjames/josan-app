@@ -35,8 +35,8 @@ const personText = (v) => {
 
 describe("n°128 · l'écran d'audit tient debout, quoi qu'il lise", () => {
   it("① le cas qui a cassé la production : un objet {name, rolle}", () => {
-    const t = personText({ name: "wilfried_r@yahoo.fr", rolle: "master" });
-    expect(t, "on affiche le nom, on ne jette pas").toBe("wilfried_r@yahoo.fr");
+    const t = personText({ name: "ma-4@example.invalid", rolle: "master" });
+    expect(t, "on affiche le nom, on ne jette pas").toBe("ma-4@example.invalid");
     expect(typeof t, "et surtout : une CHAÎNE, jamais un objet").toBe("string");
   });
 

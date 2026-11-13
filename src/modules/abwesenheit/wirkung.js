@@ -163,6 +163,32 @@ export async function urlaubStornoWirkung(a, { data = null, akteur = null, grund
   }
 }
 
+/** 12.11.2026 · T06 (M1.ba-02) — UNE ÄNDERUNG ACCEPTÉE SUR UN URLAUB ACCORDÉ :
+ *  le solde suit tout seul (règle du propriétaire : il baisse ou remonte avec
+ *  les demandes approuvées), par les MÊMES portes que le storno et l'accord.
+ *  storno → `urlaubStornoWirkung` (les jours reviennent) ; kuerzen → storno de
+ *  l'entrée, puis `urlaubVerbuchen` des jours qui restent (même antragId).
+ *  Rend { ok, zurueck, neu, delta, satz } — `delta` = jours rendus au solde. */
+export async function urlaubAenderungWirkung(alt, neu, { data = null, akteur = null } = {}) {
+  const grund = neu && neu.aenderung && neu.aenderung.grund ? "Änderung angenommen — " + clean(neu.aenderung.grund) : "Änderung angenommen";
+  const s = await urlaubStornoWirkung(alt, { data, akteur, grund });
+  if (!s.ok) return { ok: false, zurueck: 0, neu: 0, delta: 0, satz: s.satz };
+  if (!neu || neu.status === "storniert") return { ok: true, zurueck: s.tage, neu: 0, delta: s.tage, satz: s.satz };
+  const sd = data && data.stammdaten;
+  const m = maVonAntrag(alt, sd);
+  try {
+    const r = await verwaltungRepository.urlaubVerbuchen({ maId: m.id, antragId: alt.id, von: neu.von, bis: neu.bis || neu.von,
+      art: clean(alt.art) || null, feiertage: feiertageZeitraum(sd, neu.von, neu.bis || neu.von), akteur: akteur || "Verwaltung" });
+    const d = (s.tage || 0) - (r.tage || 0);
+    return { ok: true, zurueck: s.tage || 0, neu: r.tage || 0, delta: d,
+      satz: `Urlaub verkürzt — ${d} ${tt("Urlaubstag(e) zurückgebucht")}` };
+  } catch (e) {
+    console.warn("[urlaub] Änderung · Verbuchung", e);
+    return { ok: false, zurueck: s.tage || 0, neu: 0, delta: s.tage || 0, fehler: e,
+      satz: "Urlaub verkürzt — die verbleibenden Tage konnten NICHT neu verbucht werden" };
+  }
+}
+
 /** Le message au Mitarbeiter — DANS sa poche (state:msgs), une fois par
  *  Antrag et par statut : la clef est dérivée, un second passage ne double
  *  rien. `herkunft` : "telefon" | "zeiterfassung" | "entscheidung". */

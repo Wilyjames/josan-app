@@ -1,5 +1,5 @@
 // ============================================================
-//  09.11.2026 · KOMM-12 — le fil Dispo ↔ Mitarbeiter DANS Team (Wilfrid : « on doit pouvoir écrire à n'importe quel
+//  09.11.2026 · KOMM-12 — le fil Dispo ↔ Mitarbeiter DANS Team (Proprietaire : « on doit pouvoir écrire à n'importe quel
 //  Mitarbeiter », « l'ancien système de Nachrichten doit être retiré »). Même source et même envoi que l'ancien écran
 //  MsgsView (App.jsx) : `msgs` de l'app, message { from:"dispo", topic, … }, cloche du Mitarbeiter (mitteilungNotif).
 //  Les thèmes du profil (ROLE_TOPICS) bornent ce qu'on lit et ce qu'on écrit — aucun droit neuf. Balisage des fils Team
@@ -15,7 +15,7 @@ import { notificationsRepository } from "../../notifications/repository.js";
 import { Ic } from "./kommTeile.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { avatarFarbe, initialen, uhr } from "./kommAnsicht.js";
-import { erlaubteThemen, maFaden, maGelesen, maNachricht } from "./maFaeden.js";
+import { erlaubteThemen, maAnhaengen, maFaden, maGelesen, maGelesenAuf, maNachricht } from "./maFaeden.js";
 import { msgZitat, zitatLesen, zuZitat } from "../../chat/msgZitat.js";   // 09.11 : répondre à un message précis
 
 export default function MaFaden({ ma, msgs = [], setMsgs = null, themen, von = "Disposition", nurLesen = false, onZurueck = () => {}, onAktionen = null }) {
@@ -26,13 +26,19 @@ export default function MaFaden({ ma, msgs = [], setMsgs = null, themen, von = "
   const [zitat, setZitat] = useState(null); const [gewaehlt, setGewaehlt] = useState(null);   // la réponse en cours ; la bulle touchée (téléphone)
   const faden = useMemo(() => maFaden(msgs, ma.id, themen), [msgs, ma.id, themen]);
   // ouvrir le fil le lit (comme MsgsView) — jamais en Nur-Ansicht
-  useEffect(() => { if (nurLesen || !setMsgs) return; const n = maGelesen(msgs, ma.id, themen); if (n !== msgs) setMsgs(n); }, [msgs, ma.id]);   // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (nurLesen || !setMsgs) return; if (maGelesen(msgs, ma.id, themen) !== msgs) setMsgs(maGelesenAuf(ma.id, themen)); }, [msgs, ma.id]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { const b = box.current; if (b) b.scrollTop = b.scrollHeight; }, [faden.length, ma.id]);
   const kann = !nurLesen && !!setMsgs && erlaubt.length > 0;
-  const senden = () => {
-    const t = clean(text); if (!t || !kann) return;
+  // PR-dispo-c-07 : l'envoi s'applique sur la liste FRAÎCHE de l'app (fonction), et la saisie n'est vidée qu'au verdict — refusé
+  // (« Ein anderes Gerät war schneller »), le texte reste dans le champ, prêt à renvoyer ; pas de cloche pour un message refusé.
+  const [sendet, setSendet] = useState(false);
+  const senden = async () => {
+    const t = clean(text); if (!t || !kann || sendet) return;
     const m = maNachricht({ ma, text: t, topic, von, id: uid(), zitat });
-    setMsgs([...(Array.isArray(msgs) ? msgs : []), m]);
+    setSendet(true);
+    let ok;
+    try { ok = await setMsgs(maAnhaengen(m)); } catch { ok = false; } finally { setSendet(false); }
+    if (ok === false) return;
     const n = mitteilungNotif(ma.id, { msgId: m.id, text: t, von, thema: TOPICS[topic] || "" });
     if (n) Promise.resolve().then(() => notificationsRepository.sendeAlle([n])).catch((e) => console.warn("[team] mitteilung", e));   // best-effort, comme MsgsView : un message écrit ne se dé-écrit pas
     setText(""); setZitat(null);

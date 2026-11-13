@@ -73,7 +73,7 @@ export const DM_GLOCKE_TYP = "dispo_nachricht";
 
 const clean = (s) => String(s == null ? "" : s).trim();
 export const em = (e) => clean(e).toLowerCase();
-/** 06.11.2026 (Regel Wilfrid, vorrangig) : ein Testkonto der Produktion
+/** 06.11.2026 (Regel Proprietaire, vorrangig) : ein Testkonto der Produktion
  *  (@josan-test.invalid) erscheint NIRGENDS in der Nachrichtenwelt — Liste,
  *  Empfänger, Gruppe, Haken, « schreibt… », Glocke/Push. EINE Prüfung ; die SQL-
  *  Schwester heißt public.ist_testkonto (20261106140100). */
@@ -271,7 +271,10 @@ export function teamGruppen({ team = {}, msgs = [], ich = null, suche = "", prof
   const aktiv = aktiveAdressen(konten);
   const weg = (k) => !!aktiv && !!k.email && !aktiv.has(k.email);
   const on = liste(team.online).filter((k) => !weg(k)), off = liste(team.offline);
-  const alle = [...on, ...off];
+  // AUDIT-1111 komm D3 : un compte désactivé ENCORE en ligne passe aussi par la boucle
+  // (sinon son fil disparaît alors que ses non-lus restent comptés) ; il y devient « Ehemalige ».
+  const alle = [...on, ...off, ...liste(team.online).filter((k) => weg(k))];
+  const schonEhemalig = new Set();
   const dringend = new Set();
   const letzte = letzteNachrichten(msgs, ich, [...liste(team.online), ...off], jetzt, dringend);
   const gespraeche = [], online = [], rest = [], ehemalige = [];
@@ -281,6 +284,8 @@ export function teamGruppen({ team = {}, msgs = [], ich = null, suche = "", prof
     // ein Faden mit ihm bleibt lesbar (« Ehemalige », nur lesen).
     if (weg(k)) {
       const m = letzte.get(k.email);
+      if (schonEhemalig.has(k.email)) continue;
+      schonEhemalig.add(k.email);
       if (m && suchePasst(k, suche, profilName)) ehemalige.push({ ...k, online: false, ehemalig: true, letzte: nachrichtVorschau(m, ich) });
       continue;
     }
@@ -789,9 +794,21 @@ export function verweisOeffnen(ziel) {
   } catch { return false; }
 }
 
+/** HOTFIX 11.11 (Team-Glocke) : la cible d'une cloche → le fil de KommTeam. Le groupe Dispo
+ *  (« gruppe:dispo ») ouvre le fil Team, un groupe Team (« g:<id> ») son fil, « alle » le fil Alle,
+ *  une adresse la conversation à deux (« dm:<email> »). Avant : tout partait en « dm:… ». */
+export function dtZielFaden(a) {
+  const z = em(a);
+  if (!z) return null;
+  if (z === "gruppe:dispo" || z === "team") return "team";
+  if (z === "alle") return "alle";
+  if (z.startsWith("g:") && z.length > 2) return z;
+  return "dm:" + z;
+}
+
 /** Das Fenster öffnen — von überall (Leiste, Glocke). Die Kopfleiste hört zu. */
 export const OEFFNEN_EREIGNIS = "dispoteam:oeffnen";
-let dtAusstehend = null; export function dtAusstehendNehmen() { const e = dtAusstehend; dtAusstehend = null; return e; }   /* 09.11 Wilfrid : la cible attend l'écran Team (KommTeam la prend au montage) */ export function dispoTeamOeffnen(email = "") {
+let dtAusstehend = null; export function dtAusstehendNehmen() { const e = dtAusstehend; dtAusstehend = null; return e; }   /* 09.11 Proprietaire : la cible attend l'écran Team (KommTeam la prend au montage) */ export function dispoTeamOeffnen(email = "") {
   dtAusstehend = em(email) || null; try {
     if (typeof window !== "undefined" && typeof CustomEvent === "function")
       window.dispatchEvent(new CustomEvent(OEFFNEN_EREIGNIS, { detail: { email: em(email) } }));

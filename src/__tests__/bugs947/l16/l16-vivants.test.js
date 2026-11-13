@@ -50,9 +50,10 @@ import { istHM } from "../../../lib/bugs947/zeit.js";
 import { DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER,
   DUPLIKATION_HINWEIS_SPEICHER,
   nachDuplikationReindexieren } from "../../../lib/baustelleCascade.js";
+import { quelle } from "../../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const lies = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
-const APP = lies("../../../legacy/App.jsx");
+const APP = quelle();
 const GATE = lies("../../../AuthGate.jsx");
 const ADMIN = lies("../../../../supabase/functions/admin-accounts/index.ts");
 const tranche = (src, von, bis) => {
@@ -365,7 +366,7 @@ describe("L16 · II — reparations gardees dans legacy/App.jsx et AuthGate.jsx"
   });
 
   it("A#41 — les champs Verbrauch et Preis peuvent se vider", () => {
-    expect(APP.match(/verbrauch:e\.target\.value===""\?"":\+e\.target\.value/g).length).toBe(1);   // 27.10.2026 : un seul éditeur (Wilfrid, « Module Carburant ») — Stammdaten lit seulement
+    expect(APP.match(/verbrauch:e\.target\.value===""\?"":\+e\.target\.value/g).length).toBe(1);   // 27.10.2026 : un seul éditeur (Proprietaire, « Module Carburant ») — Stammdaten lit seulement
     expect(APP.match(/preis:e\.target\.value===""\?"":\+e\.target\.value/g).length).toBe(1);
     expect(APP).not.toContain("verbrauch:+e.target.value||8");
     expect(APP).not.toContain("preis:+e.target.value||2");

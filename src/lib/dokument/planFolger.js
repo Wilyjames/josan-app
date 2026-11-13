@@ -5,7 +5,7 @@
 //  « le system de signature de leistungsnachweis n est pas deployer..les cran
 //  n existe pas..pour les templates » puis « il ya pas les ecrans neccessaire
 //  pour la signature...ca existe seulement dans la demo..mais pas en
-//  production » (Wilfrid, CEO, 08.10.2026, 12 h 55 et 13 h 05).
+//  production » (Proprietaire, CEO, 08.10.2026, 12 h 55 et 13 h 05).
 //
 //  LA CAUSE, LUE DANS LE CODE. L'écran de signature (DokumentAnsicht, le
 //  lecteur 475, le pad) existe et il est hébergé : la Mappe de la Sakra
@@ -43,7 +43,7 @@
 //  08.10.2026 · WORTLAUT 516 — EN PRODUCTION, SUR LES VRAIES DONNÉES, IL N'Y
 //  AVAIT TOUJOURS PAS D'ÉCRAN POUR SIGNER. « ouvre le server...tume montre
 //  comment unterschreiben..il ya pasl ecran....ce que u vois n est que pour
-//  la demo.. » puis « montre moicomment on signe » (Wilfrid, CEO, 17 h 25).
+//  la demo.. » puis « montre moicomment on signe » (Proprietaire, CEO, 17 h 25).
 //
 //  LA CAUSE, MESURÉE SUR LA COPIE DE LA KW 42 DE LA PRODUCTION (sauvegarde
 //  377, docs/AUTOPILOT/LN-516/MESSUNG.md) : dix grappes ; huit dérivaient
@@ -55,7 +55,7 @@
 //
 //  CE QUI CHANGE (décision 456, motif écrit) : UNE PRÉCONDITION QUI MANQUE
 //  NE REFUSE PLUS LE DOCUMENT, ELLE S'ÉCRIT DEDANS (« Noch zu ergänzen »,
-//  décision de Wilfrid du 02.10 : une Pflichtangabe ouverte ne refuse pas ;
+//  décision de Proprietaire du 02.10 : une Pflichtangabe ouverte ne refuse pas ;
 //  514 : avertir, ne pas bloquer).
 //   · Kunde sans LNW-Typ réglé : le gabarit se choisit d'après le nom
 //     (InfraGO, FWD, FSG, Fahrwegdienste ; `lnwTypAusName`), sinon le
@@ -146,7 +146,7 @@ export function planAbleiten(data, gruppe) {
   out.vorgabe = g ? g.kp.vorgabe : null;
   out.offen = g ? g.offen.map((o) => o.feld) : [];
   for (const u of fassung.uebersprungen) if (u !== "kein_kasten") out.uebersprungen.push(u);
-  for (const v of fassung.vorbereitungen) out.ln.push(v);
+  if (lnPapierGilt(weeks, gruppe, data && data.lnArtKarte)) out.uebersprungen.push("ln_papier"); else for (const v of fassung.vorbereitungen) out.ln.push(v);   // HOTFIX LN-PAPIER 12.11 (propriétaire, sous AN de ln:vorbereitet_nur_auf_wunsch) : sans « LN vorbereitet » commandé au Kasten, le papier fait foi — aucun LN préparé ni rangé ; la Checkliste reste (fin de fichier)
   const anrs = Array.isArray(bund.anrs) ? bund.anrs : [];
   // ---- la Checkliste : UNE A-Nummer par fiche (Wortlaut 246). Sans
   //      A-Nummer elle naît avec son manque écrit ; à plusieurs, une par
@@ -187,7 +187,7 @@ async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass =
     gehalten: 0 };
   if (!ablage || typeof ablage.nachfuehren !== "function") return { ...bilanz, nichtGemessen: true };
   const weeks = data && Array.isArray(data.weeks) ? data.weeks : null;
-  if (!weeks || !weeks.length) return { ...bilanz, nichtGemessen: true };
+  if (!weeks || !weeks.length) return { ...bilanz, nichtGemessen: true }; const lnArtKarte = await lnArtKarteLesen();   // HOTFIX LN-PAPIER (AN) : une lecture par passage
   const zaehle = (ziel, r, was) => {
     if (!r || r.refus) { ziel.refus.push({ was, code: r && r.refus ? r.refus.code || "refus" : "keine_antwort" }); return; }
     if (r.art === "unveraendert") { ziel.unveraendert += 1; if (r.gehalten) bilanz.gehalten += 1; }
@@ -228,7 +228,7 @@ async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass =
   //     sessions n'en posent pas deux), au nom de qui a planifié, et UNE fois
   //     par onglet, même si l'écriture échoue.
   // Sans cliché (doublure, lecture tombée), la porte seule, comme avant.
-  const fuehreNach = async (auftrag, planStaende = []) => {
+  const fuehreNach = async (auftrag, planStaende = []) => { let geburtId = null;   // L-REFUS-6 · F-PLAN-06 : l'id d'une naissance tentée par ce passage
     if (still) return { refus: { code: "keine_berechtigung", still: true } };
     // K4-PLANFOLGER-TIEFE (PRÜFER-25 Auflage (b)) : „laden“ reist als `nurGeburt` bis in die Ablage — ohne
     // Vergleich (Doublure, Köpfe gefallen) oder mit blinden Köpfen wird eine bestehende Kette dort gehalten.
@@ -248,11 +248,11 @@ async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass =
       } else {
         const id = "dok-" + empreinte(JSON.stringify([auftrag.vorlage, auftrag.akte || null, auftrag.anr || null,
           [auftrag.baustelle, ...(auftrag.baustellen || [])].filter(Boolean).map(String).sort(), (auftrag.zeitraum && auftrag.zeitraum.von) || null]));
-        if (!einmalJeTab("planfolger-geburt|" + id)) return { art: "unveraendert", gehalten: true, dokument: null };
+        if (!einmalJeTab("planfolger-geburt|" + id)) { if (GEBURT_NACH_REFUS.has(id)) geburtOffen.n++; return { art: "unveraendert", gehalten: true, dokument: null }; } geburtId = id;   // L-REFUS-6 · F-PLAN-06 : une naissance REFUSÉE dans cet onglet, retenue par la marque, n'est pas « propre »
         auftrag = { ...auftrag, von: stand.von || PLANFOLGER_VON_PLAN, am: stand.am || null, id };
       }
     }
-    const r = await ablage.nachfuehren({ ...auftrag, ohneGeste: true }, { gebuendelt: true });   // R3.5.5 (EXT-25 Nachtrag2, Koordinator #34 18:50Z) : naissance sans geste — refusée, jamais rejouée seule ; R3.5.5 (EXT-27) : une invalidation par passage (planFolgen)
+    const r = await ablage.nachfuehren({ ...auftrag, ohneGeste: true }, { gebuendelt: true }); if (geburtId) { if (r && r.refus) GEBURT_NACH_REFUS.add(geburtId); else GEBURT_NACH_REFUS.delete(geburtId); }   // R3.5.5 (EXT-25 Nachtrag2, Koordinator #34 18:50Z) : naissance sans geste — refusée, jamais rejouée seule ; R3.5.5 (EXT-27) : une invalidation par passage (planFolgen)
     if (p && r && !r.refus) {
       if (r.art === "unveraendert" || !r.dokument) pruefer = undefined;
       else p.gesehen(r.dokument);
@@ -261,7 +261,7 @@ async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass =
   };
   for (const gruppe of checklisteGrappen({ weeks })) { await kurzAtmen();   // PERF 03.11 : entre deux grappes, la main revient à l'écran (une macro-tâche dès qu'un morceau dépasse 12 ms)
     bilanz.grappen += 1;
-    const ab = planAbleiten(data, gruppe);
+    const ab = planAbleiten(lnArtKarte ? { ...data, lnArtKarte } : data, gruppe);   // HOTFIX LN-PAPIER (AN) : le choix du LN-Manager par Schicht
     const planStaende = planStaendeDerGruppe(weeks, gruppe);
     for (const u of ab.uebersprungen) bilanz.uebersprungen.push(`${gruppe.baustelle || "?"}: ${u}`);
     if (ab.ln.length && ab.offen && ab.offen.length) bilanz.offen.push(`${gruppe.baustelle || "?"}: ${ab.offen.join(", ")}`);
@@ -441,7 +441,7 @@ export async function planFolgenAufGeraet(data, { ablage, von = "Disposition", w
   const inhalt = weeks ? ruhig(() => empreinte(JSON.stringify([weeks, (data && data.stammdaten) || null, (data && data.anwesen) || null, (data && data.antraege) || null]))) : null;
   const schluessel = PLANFOLGER_GERAET_KEY + String(wer || "");
   const vorher = kopfMarke(await ruhigAsync(kopf));
-  const sig = inhalt && vorher ? [PLANFOLGER_REGEL, inhalt, vorher].join("|") : null;
+  const sig = inhalt && vorher ? [PLANFOLGER_REGEL, String(anlass || ""), inhalt, vorher].join("|") : null;   // L-REFUS-6 · F-PLAN-07 : la signature porte `anlass` — un passage « laden » ne fait pas sauter le « plan » du même contenu
   if (sig && lager && ruhig(() => lager.getItem(schluessel)) === sig) return { ...leereBilanz(), geraetUebersprungen: true };
   const aufKoepfen = koepfeAbgleich(ablage);   // reprend une lecture fraîche des têtes (menu), sinon la lance (koepfe.js)
   // K3-LN-MITTEL (Audit 12-8) : les têtes tombées (réseau, 5xx) → ce passage ne mesure rien, et ne retombe
@@ -450,8 +450,8 @@ export async function planFolgenAufGeraet(data, { ablage, von = "Disposition", w
     try { await koepfeFuerPlanFolger(); }
     catch (e) { if (e && e.code === KOEPFE_AUSGEFALLEN) { planFolgerDiag("koepfeAusgefallen"); return { ...leereBilanz(), nichtGemessen: true, koepfeAusgefallen: true }; } }
   }
-  const bilanz = await planFolgen(data, { ablage: aufKoepfen || ablage, von, anlass });
-  const sauber = !bilanz.nichtGemessen && !bilanz.ln.refus.length && !bilanz.checkliste.refus.length;
+  const offenVorher = geburtOffen.n; const bilanz = await planFolgen(data, { ablage: aufKoepfen || ablage, von, anlass });
+  const sauber = !bilanz.nichtGemessen && !bilanz.ln.refus.length && !bilanz.checkliste.refus.length && geburtOffen.n === offenVorher;   // L-REFUS-6 · F-PLAN-06 : une naissance refusée puis retenue par la marque d'onglet ne range pas la signature (le rechargement la retente)
   const geschrieben = bilanz.ln.angelegt.length + bilanz.ln.neue_version.length + bilanz.checkliste.angelegt.length + bilanz.checkliste.neue_version.length;
   // Retenu seulement si propre, sans écriture, et le catalogue n'a pas bougé pendant le passage.
   const behalten = sig && lager && sauber && !geschrieben && kopfMarke(await ruhigAsync(kopf)) === vorher;
@@ -497,4 +497,51 @@ function leereBilanz() {
   return { grappen: 0, ln: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] },
     checkliste: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] }, uebersprungen: [],
     offen: [], vorgabe: { standard: [], name: [] }, gehalten: 0 };
+}
+
+// ============================================================
+//  L-REFUS-6 · F-PLAN-06 (11.11.2026) — UNE NAISSANCE REFUSÉE N'EST PAS UNE NAISSANCE FAITE.
+//  `einmalJeTab("planfolger-geburt|…")` (l. 251) est consommé AVANT l'écriture : refusée (réseau), la
+//  naissance était ensuite « gehalten » sans appel, le passage se disait propre et rangeait la signature
+//  appareil — même après rechargement, LN et Checkliste ne naissaient plus tant que le plan ne bougeait pas.
+//  Ici : l'id d'une naissance refusée est noté ; un passage qui la retient par la marque d'onglet compte
+//  `geburtOffen`, n'est pas « sauber », et ne range pas la signature. Le même onglet ne bat pas (la marque
+//  tient, comme R3.4 le veut) ; le rechargement la retente. Réussie, l'id sort de la liste.
+//  Ajouté en fin de module : les lignes du haut sont citées par numéro (lauf4/liens ⑦).
+// ============================================================
+const GEBURT_NACH_REFUS = new Set();
+const geburtOffen = { n: 0 };
+
+// ============================================================
+//  HOTFIX LN-PAPIER (12.11.2026, propriétaire, via M2) — LE LN « VORBEREITET »
+//  SEULEMENT SUR COMMANDE.
+//  « Les LN vorbereitet par l'application, c'est uniquement sur commande :
+//  seulement si cela a été commandé dès le départ. Sinon c'est le papier qui
+//  gilt. Le système ne produit le LN vorbereitet que si on le lui demande (on
+//  optimise le Speicher). »
+//  La commande vit AU KASTEN, avec Kunde, Vorlage et numéros du donneur
+//  d'ordre : `block.nachweis.vorbereitet === true` (lib/nachweis.js), posée à
+//  la mise au plan (KastenAuftrag, Schicht-Detail). Une grappe dont AUCUN
+//  Kasten ne la porte ne reçoit ni ne range de LN préparé (bilan :
+//  « ln_papier ») ; la Checkliste n'est pas touchée.
+//  Interrupteur `ln:vorbereitet_nur_auf_wunsch` (read_from, "an" = allumé ;
+//  absent, autre valeur, carte illisible : AUS = la naissance d'aujourd'hui pour
+//  chaque grappe). Rien de déjà rangé n'est effacé ni archivé.
+//  docs/schalter/ln-vorbereitet-nur-auf-wunsch.md.
+// ============================================================
+import { lnVorbereitetNurAufWunsch, lnVorbereitetNurAufWunschSetzen, LN_VORBEREITET_SCHALTER, lnArtWirksam, lnArtKarteAus, LN_ART } from "../lnPapier.js"; import { sGet as lnArtSGet } from "../storage.js";
+export { lnVorbereitetNurAufWunsch, lnVorbereitetNurAufWunschSetzen, LN_VORBEREITET_SCHALTER };
+/** VRAI : sous AN, aucun Kasten de la grappe n'a commandé le LN vorbereitet — le papier fait foi. */
+export function lnPapierGilt(weeks, gruppe, karte = null) {
+  if (!lnVorbereitetNurAufWunsch()) return false;
+  for (const { kasten, week: w } of gruppenKaesten(weeks || [], gruppe)) {
+    const b = w && Array.isArray(w.blocks) ? w.blocks[Number(kasten.bi)] : null;
+    if (b && lnArtWirksam({ karte, tag: w.tag, bi: Number(kasten.bi), nachweis: b.nachweis }) === LN_ART.VORBEREITET) return false;
+  }
+  return true;
+}
+/** Une fois par passage : la carte des choix du LN-Manager (state:ln, `…|lnart`). Sous AUS : null, rien n'est lu. */
+async function lnArtKarteLesen() {
+  if (!lnVorbereitetNurAufWunsch()) return null;
+  try { return lnArtKarteAus(await lnArtSGet("state:ln", {})); } catch { return {}; }
 }

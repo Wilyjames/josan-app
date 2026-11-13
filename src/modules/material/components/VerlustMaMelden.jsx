@@ -1,0 +1,94 @@
+// ============================================================
+//  VerlustMaMelden — H-MAT-VERLUST · VOLET MA (12.11.2026, réponse du propriétaire).
+//  Dans l'app du MA (MaterialMaBereich) : « Verlust melden » ouvre une feuille
+//  courte — Baustelle (celles où il a eu du matériel, passées comprises),
+//  Artikel, Menge, Grund (Pflicht), date de constatation, photo facultative.
+//  C'est une DÉCLARATION au bureau : le Bestand ne bouge pas ici.
+//  Rendu NUL si l'une des deux clés est éteinte (verlustMaAn) ou en lecture
+//  seule : l'écran MA d'aujourd'hui, à l'identique.
+// ============================================================
+import { useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { tt } from "../../../i18n.js";
+import { clean } from "../../../lib/format.js";
+import { berlinTag } from "../../../lib/dates.js";
+import { anhangOderOhneNetz } from "../../../lib/files.js";
+import { queryClient } from "../../../data/queryClient.js";
+import { materialRepository } from "../repository.js";
+import { normName } from "../logic.js";
+import MaterialFotoAnhang from "./MaterialFotoAnhang.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import DatumFeld from "../../../components/DatumFeld.jsx";   // jamais « tt.mm.jjjj » nu (agenten-datumfeld ③)
+import { verlustMaAn, verlustMaBaustellen, verlustMaFehler, verlustMaStand, VERLUST_MA_TEXTE } from "../verlustNachtraeglich.js";
+
+const neueId = () => (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : "vm-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
+/** Le bouton seul : rien si le volet est éteint, en lecture seule, ou sans nom. */
+export default function VerlustMaMelden({ maName = "", weeks = [], toast, nurLesen = false, an, daten }) {
+  const [offen, setOffen] = useState(false);
+  if (nurLesen || !clean(maName) || !verlustMaAn({ an })) return null;
+  return (<>
+    <button type="button" className="btn-ghost sm no-print" data-anker="ma-material-verlust-melden" onClick={() => setOffen(true)}>⚠ {tt(VERLUST_MA_TEXTE.knopf)}</button>
+    {offen && <VerlustMaBlatt maName={maName} weeks={weeks} toast={toast} daten={daten} onClose={() => setOffen(false)} />}
+  </>);
+}
+
+export function VerlustMaBlatt({ maName, weeks = [], toast, onClose, daten: datenVorgabe = null }) {
+  const q = useQuery({ queryKey: ["material", "inventar"], queryFn: () => materialRepository.uebersicht(), enabled: !datenVorgabe });
+  const d = datenVorgabe || q.data || {};
+  const inventar = d.inventar || [], bewegungen = d.bewegungen || [];
+  const heute = berlinTag(new Date());
+  const [bs, setBs] = useState(""), [artikelId, setArtikelId] = useState(""), [menge, setMenge] = useState("1");
+  const [feststellung, setFeststellung] = useState(heute), [grund, setGrund] = useState(""), [foto, setFoto] = useState(null);
+  const [fehler, setFehler] = useState(""), [busy, setBusy] = useState(false), [erfolg, setErfolg] = useState("");
+  const [ruf] = useState(neueId);   // une déclaration = un clientRequestId : un double appui ne double rien
+  const baustellen = useMemo(() => verlustMaBaustellen({ bewegungen, weeks, maName }), [bewegungen, weeks, maName]);
+  const artikel = inventar.find((a) => a.id === artikelId) || null;
+  const meine = (d.verlustMeldungenMa || []).filter((m) => m && normName(m.gemeldetVon) === normName(maName)).slice(-5).reverse();
+  const entscheide = d.verlustMeldungenMaEntscheid || [];
+
+  const senden = async () => {
+    if (busy || erfolg) return;
+    const f = verlustMaFehler({ artikel, baustelle: bs, menge, grund, feststellung, heute });
+    if (f) { setFehler(tt(f)); return; }
+    setBusy(true); setFehler("");
+    try {
+      let fotoId = null, ohneNetz = false;
+      if (foto) { const id = neueId(); const r = await anhangOderOhneNetz(id, foto); if (r.gespeichert) fotoId = id; else ohneNetz = true; }
+      await materialRepository.verlustMaMelden({ artikelId, baustelle: bs, menge, grund, feststellungsDatum: feststellung || heute,
+        fotoId, fotoName: foto ? foto.name : null, wer: maName, clientRequestId: ruf });
+      queryClient.invalidateQueries({ queryKey: ["material"] });
+      const wort = "✓ " + tt(VERLUST_MA_TEXTE.gesendet) + (ohneNetz ? " · " + tt("Foto ohne Netz nicht hochgeladen") : "");
+      setErfolg(wort);
+      if (toast) { toast(wort, ohneNetz ? "warn" : undefined); onClose && onClose(); }
+    } catch (e) { setFehler(tt(e.message)); }
+    finally { setBusy(false); }
+  };
+  const standWort = (m) => { const e = verlustMaStand(m, entscheide); return e ? tt(VERLUST_MA_TEXTE[e.entscheid] || e.entscheid) + (e.grund ? " — " + e.grund : "") : tt(VERLUST_MA_TEXTE.offen); };
+
+  return (
+    <div className="modal-bg" role="dialog" aria-modal="true" onClick={onClose}>
+      <div className="modal mat-aktion-sheet" data-anker="ma-material-verlust-blatt" onClick={(e) => e.stopPropagation()}>
+        <div className="modal-h"><b>⚠ {tt(VERLUST_MA_TEXTE.titel)}</b><button className="m-x" aria-label="Schließen" onClick={onClose}>{tt("×")}</button></div>
+        <div className="modal-b">
+          <div className="hint" data-anker="ma-material-verlust-hinweis">{tt(VERLUST_MA_TEXTE.hinweis)}</div>
+          <label className="lbl">{tt("Baustelle")} *
+            <input className="inp" list="ma-material-verlust-bs" value={bs} onChange={(e) => setBs(e.target.value)} placeholder={tt("Baustelle suchen …")} data-anker="ma-material-verlust-baustelle" />
+            <datalist id="ma-material-verlust-bs">{baustellen.map((b) => <option key={b} value={b} />)}</datalist></label>
+          <label className="lbl">{tt("Artikel")} *
+            <JosanWahl className="inp" value={artikelId} onChange={(e) => setArtikelId(e.target.value)} data-anker="ma-material-verlust-artikel">
+              <option value="">{tt("— Artikel wählen —")}</option>
+              {[...inventar].sort((a, b) => String(a.name).localeCompare(String(b.name), "de")).map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
+            </JosanWahl></label>
+          <label className="lbl">{tt("Menge")} *<input className="inp" inputMode="decimal" value={menge} onChange={(e) => setMenge(e.target.value)} data-anker="ma-material-verlust-menge" /></label>
+          <label className="lbl">{tt("Datum der Feststellung")}<DatumFeld className="inp" max={heute} value={feststellung} onChange={(e) => setFeststellung(e.target.value)} /></label>
+          <label className="lbl">{tt("Grund des Verlusts (Pflicht)")}<textarea className="inp ta" rows={3} value={grund} onChange={(e) => setGrund(e.target.value)} data-anker="ma-material-verlust-grund" /></label>
+          <MaterialFotoAnhang foto={foto} onFoto={setFoto} onFehler={(m) => setFehler(tt(m))} />
+          {erfolg && <div className="hint" role="status" data-anker="ma-material-verlust-erfolg">{erfolg}</div>}
+          {fehler && <div className="hint rot" role="alert" data-anker="ma-material-verlust-fehler">{fehler}</div>}
+          <button type="button" className="btn-prim" disabled={busy || !!erfolg} title={erfolg ? tt("Dieser Verlust ist bereits gemeldet.") : ""} data-anker="ma-material-verlust-senden" onClick={senden}>{tt("Verlust melden")}</button>
+          {meine.length > 0 && <div className="hint" data-anker="ma-material-verlust-meine"><b>{tt(VERLUST_MA_TEXTE.meine)}</b>
+            {meine.map((m) => <div key={m.id}>{m.artikel} · {m.baustelle} · {m.menge} — {standWort(m)}</div>)}</div>}
+        </div>
+      </div>
+    </div>);
+}

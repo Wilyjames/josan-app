@@ -3,7 +3,7 @@
 //  28.09.2026 (Wortlaut 219, clauses 228 et 249).
 //
 //  CE QU'IL REMPLACE. La « Defizitanalyse » (`DefizitTab` de
-//  StatistikBereich.jsx) posait un score et une liste de leviers. Wilfrid :
+//  StatistikBereich.jsx) posait un score et une liste de leviers. Proprietaire :
 //  « diagnostic démontrable, pas seulement un score ». Cet écran montre
 //  donc, dans cet ordre et jamais dans un autre :
 //
@@ -35,7 +35,7 @@
 import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query"; import { periodenFenster } from "../logic.js"; import { BEFUND_STATUS_WORT, SZENARIO_WORT, BELEG_ART_WORT, wortAus } from "../kostenKategorien.js"; import { DROLE_LABEL, darfSchreiben } from "../../../lib/roles.js";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { eingangsZeile } from "../../../lib/geld.js";   // M2 hotfix marge : les trois niveaux partent de l'encaissé de la ligne
 import { euro, clean, prozent, zahlAusDe } from "../../../lib/format.js";
 // BUGS-947 · S189-3 : le mois d'un instant À BERLIN. `lib/dates.js` le rend
 // par Intl (l'heure d'été se déplace, un décalage écrit à la main mentirait).
@@ -43,7 +43,7 @@ import { berlinTag } from "../../../lib/dates.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { befundRepository } from "../befunde.js";
-import { BefundRueckwege } from "./BefundRueckwege.jsx";
+import { BefundRueckwege } from "./BefundRueckwege.jsx"; import { befundMonateZu } from "../befundRueckwege.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import {
   erloesStufenJeBaustelle, lueckenJeBaustelle, vollstaendigkeit, defizitUrteil,
@@ -51,7 +51,8 @@ import {
   NENNER_WORT, reihen, REIHEN_ACHSEN, budgetAbweichung, szenarioRechnen,
   ursacheArt, befundFehler, doppelVerdacht, nennerWert, DEFIZIT_SEL, startBaustelle, kostenBewegungen,
   erloesBewegungen,   // 04.11.2026 · AUD-D17-005
-} from "../wirtschaft.js";
+  einsatzKennzahlenJeBaustelle,   // P038-2 : les Schichten non confirmées, comme le Cockpit
+} from "../wirtschaft.js"; import { lohnPforteMarkiert } from "../firmenkosten.js";
 
 /** Les profils qui peuvent PORTER un Befund (koordination/logic.js#KOORD_ROLLEN,
  *  restreint à ceux qui ont un levier sur l'argent d'un chantier). */
@@ -79,7 +80,7 @@ function Betrag({ posten, anker }) {
 /** Une somme, sa formule et sa réserve. Le triangle ouvre la DESCENTE :
  *  les actes source, par identifiant. Un acte sans identifiant se montre
  *  comme un trou nommé, jamais comme un lien mort. */
-function StufenKarte({ summe, anker, ton }) {
+export function StufenKarte({ summe, anker, ton }) {   // c-stat 06 : exporté pour son banc (P038-5)
   const [offen, setOffen] = useState(false);
   const teile = herkunft(summe);
   return (
@@ -103,7 +104,7 @@ function StufenKarte({ summe, anker, ton }) {
         aria-expanded={offen} data-anker={anker + ".herkunft-schalter"}
         title={teile.length ? tt("Die Belege hinter dieser Zahl zeigen")
           : tt("Keine Belege hinter dieser Zahl")}>
-        {offen ? "▾" : "▸"} {teile.length} {tt("Belege")}
+        {offen ? "▾" : "▸"} {teile.length} {teile.length === 1 ? tt("Beleg") : tt("Belege")}{/* c-stat 06 (P038-5) : « 1 Beleg » */}
       </button>
       {offen &&
         <ul className="wis-belege" data-anker={anker + ".herkunft"}>
@@ -174,7 +175,7 @@ function WirtschaftInhalt({ ctx }) {
   /* ---------- ③ LES TROIS NIVEAUX ---------- */
   const stufen = useMemo(
     // 27.10.2026 R3.3 E2 (6) : « fakturiert » de la PÉRIODE ; les Forderungen à part.
-    () => erloesStufenJeBaustelle({ zeile, forderungen, periode: ctx.periode, anker: ctx.anker }),
+    () => erloesStufenJeBaustelle({ zeile: eingangsZeile(zeile), forderungen, periode: ctx.periode, anker: ctx.anker }),
     [zeile, forderungen, ctx.periode, ctx.anker]);
 
   /* ---------- ⑤ LA RÉFÉRENCE COMPARABLE ---------- */
@@ -183,9 +184,12 @@ function WirtschaftInhalt({ ctx }) {
     [zeile, zeilen, nenner]);
 
   /* ---------- ① LA COMPLÉTUDE, ② LE VERDICT ---------- */
+  // P038-2 (11.11.2026) : les Schichten non confirmées de la Baustelle sur la période — la MÊME lecture que le Cockpit (WirtschaftCockpit.jsx).
+  const unbestaetigt = useMemo(() => (zeile ? einsatzKennzahlenJeBaustelle({ einsaetze: lohnPforteMarkiert(geld.all, geld), periode: ctx.periode, anker: ctx.anker }).unbestaetigt[clean(zeile.baustelle).toLowerCase()] || 0 : 0),
+    [zeile, geld, ctx.periode, ctx.anker]);
   const voll = useMemo(
-    () => vollstaendigkeit({ luecken: zeile ? lueckenJeBaustelle({ zeile, stufen, vergleich }) : [] }),
-    [zeile, stufen, vergleich]);
+    () => vollstaendigkeit({ luecken: zeile ? lueckenJeBaustelle({ zeile, stufen, vergleich, unbestaetigt }) : [] }),
+    [zeile, stufen, vergleich, unbestaetigt]);
   const urteil = useMemo(
     () => defizitUrteil({ ergebnis: zeile ? zeile.gewinn : null, vollstaendig: voll }),
     [zeile, voll]);
@@ -302,11 +306,8 @@ function WirtschaftInhalt({ ctx }) {
   // boutons de retour se grisent là où la porte refuserait. Inconnu = ouvert.
   const befundMonate = useMemo(() => [...new Set(befunde.map((b) => clean(b.monat)).filter((m) => /^\d{4}-\d{2}$/.test(m)))].sort(), [befunde]);
   const qZu = useQuery({ queryKey: ["abschluss", "befundMonateZu", befundMonate.join(",")], enabled: befundMonate.length > 0,
-    queryFn: async () => {
-      const zu = {};
-      for (const m of befundMonate) { try { zu[m] = !!(await abschlussRepository.istGeschlossen(m)); } catch { zu[m] = false; } }
-      return zu;
-    } });
+    queryFn: () => befundMonateZu(befundMonate, abschlussRepository),   // c-stat 03 (S-INDEX-15) : UNE lecture de state:abschluss, plus une par mois affiché
+    });
   const [form, setForm] = useState({ titel: "", besitzerRolle: "verwaltung", frist: "",
     nachweis: "", ausVergleich: false, belege: [], betrag: null });
   const [nachher, setNachher] = useState({});
@@ -432,7 +433,7 @@ function WirtschaftInhalt({ ctx }) {
           <span>{tt("Ergebnis")}</span>
           <b className={zeile.gewinn < 0 ? "wis-rot-t" : "wis-gruen-t"}>{euro(zeile.gewinn)}</b>
           <span>{tt("Marge")}</span>
-          <b>{zeile.marge == null ? tt("nicht berechenbar") : prozent(zeile.marge)}</b>
+          <b>{zeile.marge == null ? tt("nicht berechenbar") : prozent(zeile.marge)}</b>{zeile.zuKassieren != null && <><span>{tt("Noch zu kassieren")}</span><b data-anker="wirtschaft.zu-kassieren">{euro(zeile.zuKassieren)}</b></>}
         </div>
       </div></section>
 

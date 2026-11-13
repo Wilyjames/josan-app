@@ -1,5 +1,5 @@
 // ============================================================
-//  08.11.2026 · KOMM-DESIGN — l'écran Team de la maquette de Wilfrid
+//  08.11.2026 · KOMM-DESIGN — l'écran Team de la maquette de Proprietaire
 //  (coord/uebergabe, maquettes/kommunikation/p/team-app.html), transposé tel quel.
 //
 //  Ce fichier est la VUE PURE : il traduit les données réelles (fil Dispo-Team
@@ -10,7 +10,7 @@
 //  DispoTeamPanel / DispoGruppe / AlleMitarbeiterKanal (passation KOMM-3).
 // ============================================================
 
-/** Les palettes de la maquette (AVC = fond de l'avatar, NAMEC = couleur du nom) : les 12 couleurs de la palette Team de Wilfrid,
+/** Les palettes de la maquette (AVC = fond de l'avatar, NAMEC = couleur du nom) : les 12 couleurs de la palette Team de Proprietaire,
  *  posées en C.teamAv0–11 et C.teamName0–11 (tokens.js) et lues ici par les jetons --tm-av-* / --tm-name-* (team-tokens.js) : aucun hex dans Team. */
 // KOMM-DESIGN-9 (A 11:18Z, contraste ≥ 4,5:1) : --km-av-* = la même teinte assombrie juste assez sous l'initiale blanche, posée dans les
 // rubriques seulement (kommRubriken.css, .km-rubrik) ; ailleurs, la couleur de la palette.
@@ -37,12 +37,14 @@ export const tyVonArt = (art) => ART_ZU_TY[art] || "msg";
 export const DUES = Object.freeze(["Heute", "Morgen", "Freitag", "Nächste Woche"]);
 export const QUICK = Object.freeze(["👍", "❤️", "😂", "😮", "😢", "🙏", "✅"]);   // 7 avec ✅, comme REAKTIONEN_SCHNELL (modern.js, décision A 08.11)
 
-/** KOMM-DESIGN-10 · masquage du bloc du haut (demande de Wilfrid) : la pastille du bouton = la somme des compteurs que le bloc
+/** KOMM-DESIGN-10 · masquage du bloc du haut (demande de Proprietaire) : la pastille du bouton = la somme des compteurs que le bloc
  *  masqué cache — rail (Chats, Mitteilungen, Postfach, Aufgaben, Anträge, Anforderung) et ligne « Archiviert ». La puce
  *  « Ungelesen N » répète Chats : comptée une fois. Rouge si une pastille cachée est rouge (Dringend non lu, Anforderung en retard). */
 export function kopfZahlen({ zahl = {}, chatsU = 0, archivU = 0, dringend = false, railFest = false } = {}) {
   const n = (x) => (Number.isFinite(Number(x)) && Number(x) > 0 ? Number(x) : 0);
-  // 09.11 · A (a) : au bureau (≥ 1024) le rail reste visible — la pastille ne compte que ce que le bouton cache (« Archiviert »).
+  // 09.11 · A (a) : `railFest` valait « au bureau le rail reste visible ». Depuis §46 (kommRahmen.css:1540) le bouton masque le rail
+  // à TOUTES les largeurs : KommTeam ne passe plus `railFest`, et la pastille porte bien la somme de ce qui est caché. Le drapeau
+  // reste pour l'écran qui garderait le rail (aucun aujourd'hui) — c'est la seule façon de ne RIEN perdre quand la barre est repliée.
   const summe = (railFest ? 0 : n(chatsU) + n(zahl.bell) + n(zahl.post) + n(zahl.aufg) + n(zahl.antr) + n(zahl.outbox)) + n(archivU);
   return { summe, rot: summe > 0 && (!!dringend || (!railFest && n(zahl.outbox) > 0)) };
 }
@@ -51,6 +53,14 @@ export const KOPF_KEY = "komm.team.kopf";
  *  maquette) ; « auf » / « zu » gardés par appareil l'emportent (localStorage indisponible : le défaut de l'écran). */
 export function kopfZuLesen(speicher, bureau = false) { try { const v = (speicher || window.localStorage).getItem(KOPF_KEY); return v === "auf" ? false : v === "zu" ? true : !bureau; } catch { return !bureau; } }
 export function kopfZuSchreiben(zu, speicher) { try { (speicher || window.localStorage).setItem(KOPF_KEY, zu ? "zu" : "auf"); } catch { /* stockage indisponible : le choix vit pour la séance */ } }
+/** HOTFIX 11.11 · « quand on ouvre Team, version desktop, version Dispo, ça s'ouvre avec les menus cachés » (ordre de Proprietaire,
+ *  capture du bureau, josan-cockpit.de, profil Dispo, en montrant LA BARRE DE RUBRIQUES de Team). Au bureau ET sur tablette
+ *  (`bureau` = le seuil BUREAU de komm/vollbildWunsch.js), CHAQUE ouverture de Team replie la barre : le choix ne survit pas à
+ *  l'ouverture, exactement comme le plein écran (hotfix 14:55Z). Ailleurs (téléphone) rien ne bouge : le défaut de l'écran
+ *  (`breit`) et le choix gardé par appareil, comme avant. */
+export function kopfZuStart({ bureau = false, breit = false, speicher } = {}) { return bureau ? true : kopfZuLesen(speicher, breit); }
+/** Le même hotfix côté écriture : au bureau le choix vit pour l'ouverture seulement — rien n'est gardé. Au téléphone, comme avant. */
+export function kopfZuMerken(zu, { bureau = false, speicher } = {}) { if (!bureau) kopfZuSchreiben(zu, speicher); }
 export const EMO = Object.freeze(["😀", "😂", "😊", "😍", "🤔", "😅", "😮", "😢", "🙏", "👍", "👎", "👏", "💪", "🙌", "🔥", "❤️", "✅", "❌", "⚠️", "👀", "📌", "⏰", "🚧", "🚚", "🏗️", "🔧", "📋", "📎", "☕", "🎉", "🌧️", "☀️", "📞", "💡", "🕐", "👷"]);
 
 const WOCHENTAG = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
@@ -160,7 +170,7 @@ export function dringendUngelesen(g) { return !!g && Number(g.dringend_ungelesen
 export function alleDringendUngelesen(nachrichten) { return (Array.isArray(nachrichten) ? nachrichten : []).some((n) => n && n.dringend === true && !n.gelesen && !n.mein && !n.zurueckgezogen); }
 
 export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche = [], teamGruppen = [], showroom = [], ich = {}, jetzt = Date.now(), filter = "alle", suche = "", archiv = null, brett = null, eingaenge = null, baustellen = null, maFaeden = null, alleProfil = null, abteilungName = () => "", meinArchiv = null, meineMerker = null } = {}) {
-  // HOTFIX 09.11 (Wilfrid, via A) : DEUX CÔTÉS, jamais mélangés — `seite` "dispo" (Büro : Ganzes Team, collègues, groupes
+  // HOTFIX 09.11 (Proprietaire, via A) : DEUX CÔTÉS, jamais mélangés — `seite` "dispo" (Büro : Ganzes Team, collègues, groupes
   //  Dispo, Archiv) puis "ma" (Alle Mitarbeiter, Brett, chantiers, fils des Mitarbeiter). Le tri par dernier message se fait
   //  DANS chaque côté ; les épinglés restent en tête de LEUR côté.
   const zeilen = [];
@@ -179,7 +189,7 @@ export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche
   const gm = gruppe && gruppe.nachrichten ? gruppe.nachrichten : [];
   const lg = gm[gm.length - 1] || null;
   const vonMir = (m) => !!m && [ich.email, ich.kontoId].filter(Boolean).map((x) => String(x).toLowerCase()).some((x) => x === String(m.from || "").toLowerCase() || x === String(m.fromId || "").toLowerCase());
-  /* KOMM-12 (ordre de Wilfrid) : le nom et la photo du groupe viennent du serveur quand 20261109100000 est posée ;
+  /* KOMM-12 (ordre de Proprietaire) : le nom et la photo du groupe viennent du serveur quand 20261109100000 est posée ;
      sans elle gruppeProfil rend « Dispo » et aucune photo, et la ligne garde exactement l'aspect d'avant. */
   const gp = (gruppe && gruppe.profil) || null;
   zeilen.push({ id: FIX.team, seite: "dispo", art: "grp", titel: (gp && gp.vomServer && gp.name) || "Ganzes Team", bild: gp ? gp.bild : null, farbe: GRP.team, ikone: "group", pin: true, ts: lg ? lg.ts : "",
@@ -201,7 +211,7 @@ export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche
     const grpFarbe = (!g.archiviert && grpFarben[grpRang++]) || GRP.gruppe;
     const l = g.letzte || null;
     // HOTFIX 09.11 : un groupe est du côté Dispo ; une Unterweisung s'adresse aux Mitarbeiter
-    // HOTFIX 10.11 (Wilfrid : « mettre une photo dans un groupe qu'on vient de créer ne marche pas ») : la photo du groupe
+    // HOTFIX 10.11 (Proprietaire : « mettre une photo dans un groupe qu'on vient de créer ne marche pas ») : la photo du groupe
     // (team_gruppen_meine → bild) suit la ligne ; sans elle, le rond restait le pictogramme.
     dms.push({ id: "g:" + g.id, seite: g.typ === "unterweisung" ? "ma" : "dispo", art: "grp", titel: g.name || "Gruppe", bild: g.bild || null, farbe: grpFarbe, ikone: "group", ts: l ? l.am : "", tm: l ? zeileZeit(l.am, jetzt) : "",
       // KOMM-DESIGN-6 · API f (B.k7-s) : `ungelesen` (non-lus) quand le serveur le rend, sinon `offen` (confirmations dues) ;
@@ -214,12 +224,12 @@ export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche
   for (const b of Array.isArray(baustellen) ? baustellen : []) {
     const f = b && b.faden; if (!f || !f.id) continue;
     const l = b.letzte || null;
-    dms.push({ id: "bs:" + f.id, seite: "bs", konvId: f.id, art: "grp", titel: f.baustelle || "Baustelle", farbe: f.archiviert ? GRP.siteZu : avatarFarbe(f.baustelle || f.id), ikone: "site",   // KOMM-12 (Wilfrid : « pourquoi les couleurs ne sont pas là ? ») : chaque chantier SA couleur
+    dms.push({ id: "bs:" + f.id, seite: "bs", konvId: f.id, art: "grp", titel: f.baustelle || "Baustelle", farbe: f.archiviert ? GRP.siteZu : avatarFarbe(f.baustelle || f.id), ikone: "site",   // KOMM-12 (Proprietaire : « pourquoi les couleurs ne sont pas là ? ») : chaque chantier SA couleur
       ts: l ? l.ts : "", tm: l ? zeileZeit(l.ts, jetzt) : "", wer: l && l.wer ? l.wer + ": " : "", mein: false,
       pv: l ? (l.zurueckgezogen ? "Nachricht zurückgezogen" : String(l.text || (l.dateiName ? "📎 " + l.dateiName : ""))) : (f.zeitraumLabel || ""),
       u: Number(b.u) || 0, urg: false, pin: false, archiviert: !!f.archiviert });
   }
-  // 09.11 · KOMM-12 (Wilfrid) : les fils Dispo ↔ Mitarbeiter (l'ancien écran « Nachrichten ») sont DANS Team — maFaeden.js
+  // 09.11 · KOMM-12 (Proprietaire) : les fils Dispo ↔ Mitarbeiter (l'ancien écran « Nachrichten ») sont DANS Team — maFaeden.js
   for (const f of Array.isArray(maFaeden) ? maFaeden : []) {
     const ma = f && f.ma; if (!ma || !ma.id) continue;
     const l = f.letzte || null;
@@ -235,7 +245,7 @@ export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche
     tm: ls ? zeileZeit(ls.ts, jetzt) : "", wer: ls && ls.fromName ? String(ls.fromName).split(" ")[0] + ": " : "", pv: ls ? String(ls.text || "") : "Nur lesen · alte Beiträge des Showrooms",
     mein: false, u: 0, urg: false, leer: !sr.length, archiviert: true });
   // les deux côtés, dans l'ordre : Dispo puis Mitarbeiter (sort stable : épinglés, puis le plus récent d'abord, gardés)
-  // HOTFIX 09.11 (Wilfrid, 21:53) : TROIS côtés — Disposition, Mitarbeiter, Baustellen (les chats de chantier ont le leur)
+  // HOTFIX 09.11 (Proprietaire, 21:53) : TROIS côtés — Disposition, Mitarbeiter, Baustellen (les chats de chantier ont le leur)
   const gemerkt = mitMeinenMerkern(zeilen, meineMerker);   // KOMM-12 ⑧ (112300) : mes épinglés en tête de leur côté, mes favoris
   const getrennt = mitMeinemArchiv([...gemerkt.filter((z) => z.seite !== "ma" && z.seite !== "bs"), ...gemerkt.filter((z) => z.seite === "ma"), ...gemerkt.filter((z) => z.seite === "bs")], meinArchiv);
   const q = String(suche || "").trim().toLowerCase();
@@ -301,7 +311,7 @@ export function faelligAus(due, jetzt = Date.now()) {
 }
 
 /** « 8 Dispo · 12 Baustelle · alle sehen alles » (en-tête de Alle Mitarbeiter, maquette). */
-/** 09.11 · Vollbild ⑥ (capture de prod de Wilfrid : « I., O., A., … ») : la ligne des membres d'un groupe. Le prénom de chacun (le premier
+/** 09.11 · Vollbild ⑥ (capture de prod de Proprietaire : « I., O., A., … ») : la ligne des membres d'un groupe. Le prénom de chacun (le premier
  *  mot qui n'est pas une initiale) ; si un seul membre n'a qu'une initiale, la ligne dit « 23 Mitglieder » — jamais une suite d'initiales. */
 export function mitgliederZeile(namen, tt = (x) => x) {
   // Audit métier 10.11.2026 (ecrans-roles m5) : une entrée peut être { name, rolle } ; deux prénoms identiques

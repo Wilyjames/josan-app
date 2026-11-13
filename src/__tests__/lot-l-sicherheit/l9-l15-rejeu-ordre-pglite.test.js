@@ -47,7 +47,9 @@ describe("lot L, relecture · rejeu et ordre des neuf migrations 1800 … 1970",
     const vor = await bild();
     // train 32b (A.mig) : 20261111421980 (s-chantier-3) GREFFE un préfiltre sur les corps de 1900/1940 ; rejouer lot L seul
     // rend ces corps sans la greffe (même jugement, lecture plus lente). L'ordre réel rejoue donc lot L PUIS la greffe.
-    const GREFFEN = fs.readdirSync(DIR).filter((f) => f === "20261111421980_s_chantier_datei_richter_vorfilter_greffe.sql");
+    // zéro EIN (M2.chef-serveur-2, 11.11) : 428500/428510 reprennent les corps de 1970 (app_state_spec_recht, les deux juges « ohne ») + leur correctif : elles suivent 1970.
+    const GREFFEN = fs.readdirSync(DIR).filter((f) => ["20261111421980_s_chantier_datei_richter_vorfilter_greffe.sql",
+      "20261111428500_lot_l_antraege_zeitbefund_liste_ganz.sql", "20261111428510_lot_l_antraege_kurz_mit_archiv.sql", "20261112431180_antraege_eigene_ohne_ansicht.sql", "20261112402160_t23_edge_drossel_admin_konfig.sql", "20261113432250_fix_arbeitsunfall_01_foto_nur_verbandbuch.sql"].includes(f)).sort();   // 431180 (Anträge eigene, 12.11) reprend le corps de app_state_spec_recht de 428500 : elle suit aussi   // T23 12.11 : 402160 redéfinit edge_drossel_zaehlen de 1800 (même cas que 428500/428510)   // 432250 (FIX-AU-01) greffe aussi app_state_datei_gesundheit
     for (let k = 0; k < 2; k++) for (const f of [...NEUF, ...GREFFEN]) await spiel(f);
     expect(await bild()).toEqual(vor);
   });
@@ -65,7 +67,7 @@ describe("lot L, relecture · rejeu et ordre des neuf migrations 1800 … 1970",
     await spiel(NEUF.find((f) => f.includes("1111111900")));
     expect(await md5fn(sig), "1900 seule n'est PAS l'état final : toujours rejouer 1940 derrière").not.toBe(gut);
     await spiel(NEUF.find((f) => f.includes("1111111940")));
-    for (const f of fs.readdirSync(DIR).filter((x) => x === "20261111421980_s_chantier_datei_richter_vorfilter_greffe.sql")) await spiel(f);   // train 32b (A.mig) : la greffe de 421980 suit 1940, comme en pose
+    for (const f of fs.readdirSync(DIR).filter((x) => x === "20261111421980_s_chantier_datei_richter_vorfilter_greffe.sql" || x === "20261113432250_fix_arbeitsunfall_01_foto_nur_verbandbuch.sql").sort()) await spiel(f);   // train 32b (A.mig) : la greffe de 421980 suit 1940, comme en pose
     expect(await md5fn(sig)).toBe(gut);
   });
 

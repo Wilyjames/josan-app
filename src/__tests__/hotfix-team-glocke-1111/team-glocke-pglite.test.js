@@ -1,0 +1,144 @@
+// ============================================================
+//  11.11.2026 · HOTFIX team-glocke — 20261111430100 sous Postgres (PGlite, et
+//  rejoué sur un Postgres 16 natif : docs/schalter/glocke-team.md, « Preuve »).
+//  Chaque message de groupe Team ou d'Alle crée UNE entrée regroupée dans la
+//  cloche de chaque AUTRE membre actif (typ team_nachricht, sans le texte, ziel
+//  = le fil), jamais chez l'auteur, ni chez un non-membre, ni chez qui a archivé
+//  la conversation. ROUGE sans 430100 (le constat), VERT avec. AUS → rien.
+//  Tout est INVENTÉ.
+// ============================================================
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { weltAufbauen, als, KONTEN } from "../team-t2k/_welt.js";
+import { migrationsListe } from "../bugs947/l15/_pglite-dekor.js";
+
+export const HOTFIX = "20261111430100_hotfix_team_glocke.sql";
+const id = (n) => KONTEN[n].sub;
+const schalter = (db, an) => db.query(
+  "insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = coalesce(public.app_config.value, '{}'::jsonb) || excluded.value",
+  [JSON.stringify({ "glocke:team_gruppe": an ? "an" : "aus", "glocke:team_alle": an ? "an" : "aus" })]);
+const glocken = async (db, wer, praefix) => (await db.query(
+  "select quelle_id, typ, titel, text, ziel, gelesen_am from public.notifications where empfaenger_id = $1 and quelle_id like $2 order by quelle_id",
+  [id(wer), praefix + "%"])).rows;
+
+async function welt({ ohne = [] } = {}) {
+  const db = await weltAufbauen({ ohne });
+  await schalter(db, true);
+  const rpc = (wer, sql, p = []) => als(db, wer, () => db.query(sql, p));
+  // un groupe Team : tom (créateur, Verwalter), eva, anna — ben n'en est PAS
+  const g = (await rpc("tom", "select public.team_gruppe_anlegen('Halle Nord', 'allgemein', $1) r", [[id("eva"), id("anna")]])).rows[0].r;
+  return { db, rpc, g };
+}
+
+describe("constat : sans 430100 un message de groupe Team ou d'Alle ne sonne chez personne", () => {
+  it("rouge avant (la cause du hotfix)", async () => {
+    expect(migrationsListe()).toContain(HOTFIX);
+    const { db, rpc, g } = await welt({ ohne: [HOTFIX] });
+    try {
+      await rpc("tom", "select public.team_gruppe_senden($1, 'grp-vorher-1', 'Hallo', false)", [g]);
+      await rpc("anna", "select public.team_alle_senden('alle-vorher-1', 'Moin')");
+      expect((await db.query("select count(*)::int n from public.notifications where typ = 'team_nachricht'")).rows[0].n).toBe(0);
+    } finally { await db.close(); }
+  }, 600_000);
+});
+
+describe("avec 430100 (interrupteurs AN)", () => {
+  let db, rpc, g;
+  beforeAll(async () => { ({ db, rpc, g } = await welt()); }, 600_000);
+  afterAll(async () => { await db?.close(); });
+  const q = (wer) => `tgn:${g}:konto:${id(wer)}`;
+
+  it("groupe Team : chaque autre membre, sans le texte, ziel = le fil", async () => {
+    await rpc("tom", "select public.team_gruppe_senden($1, 'grp-000001', 'Geheimer Inhalt', false)", [g]);
+    for (const wer of ["eva", "anna"]) {
+      const l = await glocken(db, wer, "tgn:");
+      expect(l).toHaveLength(1);
+      expect(l[0]).toMatchObject({ quelle_id: q(wer), typ: "team_nachricht", titel: "Halle Nord", text: "Neue Nachricht von Tom", gelesen_am: null });
+      expect(l[0].ziel).toEqual({ dispoTeam: "g:" + g, team: { art: "gruppe", gruppeId: g }, nachricht: "grp-000001" });
+    }
+    expect(JSON.stringify((await db.query("select titel, text, ziel from public.notifications")).rows)).not.toContain("Geheimer");
+  });
+
+  it("l'auteur ne se notifie pas", async () => {
+    expect(await glocken(db, "tom", "tgn:")).toEqual([]);
+    await rpc("anna", "select public.team_gruppe_senden($1, 'grp-000002', 'Von Anna', false)", [g]);
+    expect(await glocken(db, "tom", "tgn:")).toHaveLength(1);
+    expect((await glocken(db, "anna", "tgn:"))[0].ziel.nachricht).toBe("grp-000001");   // la sienne n'a pas bougé
+  });
+
+  it("un non-destinataire (hors groupe) ne reçoit rien", async () => {
+    expect(await glocken(db, "ben", "tgn:")).toEqual([]);
+  });
+
+  it("regroupement : plusieurs messages = UNE entrée, mise à jour et de nouveau non lue", async () => {
+    await db.query("update public.notifications set gelesen_am = now() where quelle_id = $1", [q("eva")]);
+    await rpc("tom", "select public.team_gruppe_dringend_senden($1, 'grp-000003', 'Sofort')", [g]);
+    await rpc("anna", "select public.team_gruppe_zitat_senden($1, 'grp-000004', 'Antwort', 'grp-000001', false)", [g]);
+    await rpc("anna", "select public.team_gruppe_zitat_senden($1, 'grp-000004', 'Antwort', 'grp-000001', false)", [g]);   // rejeu
+    const l = await glocken(db, "eva", "tgn:");
+    expect(l).toHaveLength(1);
+    expect(l[0]).toMatchObject({ text: "Neue Nachricht von Anna", gelesen_am: null });
+    expect(l[0].ziel.nachricht).toBe("grp-000004");
+    expect((await db.query("select count(*)::int n from public.notifications where quelle_id like 'tgn:%'")).rows[0].n).toBe(3);   // eva, anna, tom
+  });
+
+  it("un membre sorti ou qui a archivé la conversation ne reçoit rien", async () => {
+    await rpc("anna", "select public.team_chat_archiv_setzen($1, true)", ["g:" + g]).catch(() => null);   // archive Dispo seulement
+    await rpc("eva", "select public.team_chat_archiv_setzen($1, true)", ["g:" + g]);
+    await db.query("delete from public.notifications where quelle_id like 'tgn:%'");
+    await rpc("tom", "select public.team_gruppe_senden($1, 'grp-000005', 'Nach Archiv', false)", [g]);
+    expect(await glocken(db, "eva", "tgn:")).toEqual([]);
+    expect(await glocken(db, "anna", "tgn:")).toHaveLength(1);
+    await rpc("eva", "select public.team_chat_archiv_setzen($1, false)", ["g:" + g]);
+    await rpc("anna", "select public.team_gruppe_verlassen($1)", [g]);
+    await rpc("tom", "select public.team_gruppe_senden($1, 'grp-000006', 'Nach Austritt', false)", [g]);
+    expect((await glocken(db, "anna", "tgn:"))[0].ziel.nachricht).toBe("grp-000005");
+    expect((await glocken(db, "eva", "tgn:"))[0].ziel.nachricht).toBe("grp-000006");
+  });
+
+  it("Unterweisung mit Lesebestätigung : pas de team_nachricht en double (260300 la sonne)", async () => {
+    const u = (await rpc("tom", "select public.team_gruppe_anlegen('Sicherheit', 'unterweisung', $1) r", [[id("eva")]])).rows[0].r;
+    await rpc("tom", "select public.team_gruppe_senden($1, 'unt-000001', 'Helm', true)", [u]);
+    expect(await glocken(db, "eva", `tgn:${u}`)).toEqual([]);
+    expect(await glocken(db, "eva", "tg:unt-000001")).toHaveLength(1);
+  });
+
+  it("Alle : une entrée regroupée par autre membre actif ; ni l'auteur, ni compte désactivé, ni Testkonto", async () => {
+    await rpc("anna", "select public.team_alle_senden('alle-000001', 'An alle')");
+    await rpc("ben", "select public.team_alle_senden('alle-000002', 'Auch an alle')");
+    for (const wer of ["tom", "eva"]) {
+      const l = await glocken(db, wer, "tan:");
+      expect(l).toHaveLength(1);
+      expect(l[0]).toMatchObject({ typ: "team_nachricht", titel: "Alle", text: "Neue Nachricht von Ben" });
+      expect(l[0].ziel).toEqual({ dispoTeam: "alle", team: { art: "alle" }, nachricht: "alle-000002" });
+    }
+    expect((await glocken(db, "ben", "tan:"))[0].ziel.nachricht).toBe("alle-000001");
+    expect((await glocken(db, "anna", "tan:"))[0].ziel.nachricht).toBe("alle-000002");
+    for (const wer of ["alt", "probe", "cem"]) expect(await glocken(db, wer, "tan:")).toEqual([]);
+  });
+
+  it("groupe Dispo (inchangé) : le collègue reçoit, l'auteur non, un Mitarbeiter hors groupe non", async () => {
+    await rpc("tom", "select public.dispo_gruppe_senden('dg-000001', '{\"text\":\"Hallo Dispo\"}'::jsonb)");
+    expect(await glocken(db, "eva", "dg:dg-000001")).toHaveLength(1);
+    expect(await glocken(db, "tom", "dg:dg-000001")).toEqual([]);
+    expect(await glocken(db, "anna", "dg:dg-000001")).toEqual([]);
+  });
+
+  it("interrupteurs AUS : rien de neuf (avant, mot pour mot)", async () => {
+    await schalter(db, false);
+    try {
+      const vorher = (await db.query("select count(*)::int n, max(created_at) t from public.notifications where typ = 'team_nachricht'")).rows[0];
+      await rpc("tom", "select public.team_gruppe_senden($1, 'grp-aus-01', 'x', false)", [g]);
+      await rpc("anna", "select public.team_alle_senden('alle-aus-01', 'x')");
+      expect((await db.query("select count(*)::int n, max(created_at) t from public.notifications where typ = 'team_nachricht'")).rows[0]).toEqual(vorher);
+    } finally { await schalter(db, true); }
+  });
+
+  it("rejouable : la migration rejouée ne double ni déclencheur ni cloche", async () => {
+    const fs = await import("node:fs");
+    await db.exec(fs.readFileSync("supabase/migrations/" + HOTFIX, "utf8"));
+    expect((await db.query("select count(*)::int n from pg_trigger where tgname in ('trg_hotfix_team_glocke', 'trg_hotfix_team_alle_glocke')")).rows[0].n).toBe(2);
+    await db.query("delete from public.notifications where quelle_id like 'tgn:%'");
+    await rpc("tom", "select public.team_gruppe_senden($1, 'grp-000007', 'y', false)", [g]);
+    expect(await glocken(db, "eva", "tgn:")).toHaveLength(1);
+  });
+});

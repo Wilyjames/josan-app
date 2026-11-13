@@ -82,7 +82,7 @@ describe("BUGS-947 L11 · B-004 — une creation idempotente ne fait pas de doub
     // annonces », et c'etait vrai du code d'alors : l'emetteur seul frappait
     // la clef (SchwarzesBrett#neuRuf), et qui ne la frappait pas payait un
     // doublon. La porte a depuis appris a reconnaitre un rejeu sans clef, et
-    // c'est voulu : la forme tranchee par Wilfrid pour buero (14-16.10) est
+    // c'est voulu : la forme tranchee par Proprietaire pour buero (14-16.10) est
     // posee ici — egalite de contenu ENTIERE dans la minute, en sautant les
     // pieces qui portent une clef. Un F5 pendant l'envoi ne coute donc plus
     // une annonce vraie a l'autre bout de la retention.

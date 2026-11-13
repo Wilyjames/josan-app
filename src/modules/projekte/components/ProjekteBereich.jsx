@@ -10,7 +10,7 @@
 //  personnel, exigences). Les candidats Nachtrag sortent pré-chiffrés ;
 //  l'homme erfasst, reicht ein, la décision du Kunde s'enregistre.
 // ============================================================
-import { Fragment, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { PJ_BEREICHE, PJ_REITER_LABEL } from "../pjBereiche.js"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm, zielSetzen } from "../../suche/ziel.js"; import { projekteSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L6 */
+import { Fragment, useEffect, useMemo, useState } from "react"; import { planLaedtNoch, aufPlanLadestand, PLAN_LAEDT_TEXT } from "../../../lib/ladeplan.js";   /* BA-04 · G23 : la lib L-REFUS-8 lue à l'écran */ import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { PJ_BEREICHE, PJ_REITER_LABEL } from "../pjBereiche.js"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm, zielSetzen } from "../../suche/ziel.js"; import { projekteSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L6 */
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // G6 (30.10)
 // 04.09.2026, ronde « formatage » : les heures passent par l'autorité de la
@@ -22,7 +22,7 @@ import { projekteRepository, PROJEKTE_QK, NACHTRAG_AENDERBAR } from "../reposito
 import {
   projektIst, budgetStand, budgetHinweis, nachtragKandidaten, unbekannteNummern, fnCode, mitIstKorrektur,
   baustellenRegister, baustellenVorschlaegeFuerProjekt,
-} from "../logic.js"; import { zahlDe, projektIstRand, projektIstGemerkt } from "../logic.js"; import { sollMaterialAusText, sollMaterialText, schreibGeste } from "../eingabe.js"; import { projektForecast } from "../nachtrag.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { P15_SCHALTER } from "../nachtrag.js";   // audit 11.11 ; revue 11.11 (P-15) : l'interrupteur
+} from "../logic.js"; import { zahlDe, projektIstRand, projektIstGemerkt } from "../logic.js"; import { sollMaterialAusText, sollMaterialText, schreibGeste } from "../eingabe.js"; import { projektForecast } from "../nachtrag.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { P15_SCHALTER } from "../nachtrag.js"; import { NACHTRAG_TRACKER_SCHALTER, trackerZielOeffnen } from "../einsatzProjekt.js"; /* T51-W1 */   // audit 11.11 ; revue 11.11 (P-15) : l'interrupteur
 // §9.3 : le chemin des statuts et la vue d'ensemble vivent ici — une seule
 // source pour l'écran et le repository.
 import { NACHTRAG_UEBERGANG, NACHTRAG_STATUS_WORT, nachtragUebersicht, nachtragErkennen } from "../nachtrag.js";
@@ -32,8 +32,8 @@ import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 // WebView native et incapable de dire ce qu'on perd.
 import { frage } from "../../../lib/frage.js";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import TarifFeld from "../../../components/TarifFeld.jsx"; import { kommaText } from "../../../lib/tarifZahl.js"; // EXT-08 : même ligne, les citations par numéro tiennent
-import { nachtragEinreichen } from "../../../lib/befehle.metier.js";
-import MachbarkeitPanel from "./MachbarkeitPanel.jsx"; import LvLosePanel from "./LvLosePanel.jsx";
+import { nachtragEinreichen as befehlNachtragEinreichen } from "../../../lib/befehle.metier.js";   // T51 W3 · E4 : l'alias ; statusSetzen (l.360) en tire `nachtragEinreichen`, et l'appel de la l.407 reste mot pour mot
+import MachbarkeitPanel from "./MachbarkeitPanel.jsx"; import LvLosePanel from "./LvLosePanel.jsx"; import TrackerRegister from "./TrackerRegister.jsx"; import TrackerLosWahl from "./TrackerLosWahl.jsx"; import TrackerMengeGenehmigt from "./TrackerMengeGenehmigt.jsx"; import { losPflicht, mengenFuerEntscheid, mengenGenehmigtAnwenden, betragGenehmigtVorschau } from "../trackerStatus.js";   /* T51 W3 (la clé NACHTRAG_TRACKER_SCHALTER : l.25, celle de W1) */
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
 const CODES = FUNKTIONEN.map(fnCode);
 // 04.09.2026 — la MÊME couleur dit le même degré partout sur cet écran :
@@ -72,7 +72,7 @@ function BudgetBalken({ stand }) {
     <>
       <div className="pj-balken" title={`${euro(stand.verbraucht)} / ${euro(stand.gesamt)}${herkunft}`}>
         <div className={"pj-fuell " + stand.stufe} style={{ width: breite + "%" }} />
-        {/* 04.09.2026, règle (4) de Wilfrid · audit des cadres, point 7 :
+        {/* 04.09.2026, règle (4) de Proprietaire · audit des cadres, point 7 :
             `.pj-balken` a une hauteur fixe de 22 px et `overflow:hidden`.
             La FAMILLE 6 donne l'ellipse — une ellipse sans `title` cache
             le chiffre au lieu de le couper proprement. Le texte entier
@@ -98,7 +98,7 @@ function IstKopf({ ist }) {
 }
 
 /** ============================================================
- *  04.09.2026, ronde « formatage » (Wilfrid, 17 h 20, capture de la liste
+ *  04.09.2026, ronde « formatage » (Proprietaire, 17 h 20, capture de la liste
  *  des huit projets) — « PROJEKTE & NACHTRÄGE (8) doit être mieux formaté ».
  *
  *  Ce qu'on lisait : un titre, « Kein Budget gesetzt » en gris, et tout au
@@ -179,14 +179,14 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
   const [begruendung, setBegruendung] = useState({}); // ref -> texte
   // n°115 : le motif de la DÉCISION — id du Nachtrag -> texte. Il part dans
   // le `verlauf` et dans l'événement ; sans lui, un refus reste inexplicable.
-  const [entscheidGrund, setEntscheidGrund] = useState({});
+  const [entscheidGrund, setEntscheidGrund] = useState({}); const [mengenEntwurf, setMengenEntwurf] = useState({});   // T51 W3 · E4 : la Menge genehmigt saisie (sous AN)
   const [registerSuche, setRegisterSuche] = useState("");
   const [registerKunde, setRegisterKunde] = useState(null); // Kunde déplié
   // n°108 : un Nachtrag que la machine ne voit pas — saisie LIBRE.
   const [freiOffen, setFreiOffen] = useState(false);
   const [frei, setFrei] = useState({ betreff: "", menge: "", einheit: "h", betrag: "", begruendung: "" });
   // n°112 : rattacher une Baustelle à la main.
-  const [bstNeu, setBstNeu] = useState("");
+  const [bstNeu, setBstNeu] = useState("");   const [, setLadeTick] = useState(0); useEffect(() => { const ab = aufPlanLadestand(() => setLadeTick((n) => n + 1)); return () => { ab(); }; }, []); const planLaedt = planLaedtNoch(null, berlinTag(new Date()));   // BA-04 · G23 : une semaine passée encore en chargement → l'Ist peut être trop petit, et l'écran le dit
 
   const projekt = projekte.find((p) => p.id === offenId) || null;
   const katalog = useMemo(() => projekt ? (kataloge[projekt.kunde] || {}) : {}, [projekt, kataloge]);
@@ -197,7 +197,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
   const ist = useMemo(() => planIst ? mitIstKorrektur(planIst, projekt, katalog) : null,
     [planIst, projekt, katalog]);
   const projektNachtraege = useMemo(() => nachtraege.filter((n) => projekt && n.projektId === projekt.id)
-    .sort((a, b) => String(b.ts).localeCompare(String(a.ts))), [nachtraege, projekt]);   /* SUCHE-MODULE L6 : même projet → l'événement ; autre projet (ou la liste) → l'écran change et SA barre prend la cible au montage. */ const suchKopf = <SucheKopf modulId="projekte" quellen={projekteSuchQuellen({ projekte, nachtraege, label: { status: (x) => tt(NACHTRAG_STATUS_WORT[x] || x) }, oeffnen: (k, pid) => { const ziel = pid || null; setPjSeg("projekte"); if (ziel === offenId) zuSchirm("projekte", k, { aktuelleView: "projekte" }); else { setOffenId(ziel); zielSetzen("projekte", k); } } })} views={["projekte"]} view="projekte" label={tt("Projekte durchsuchen")} platzhalter={tt("Projekt, Kunde, Nummer oder Nachtrag suchen")} kurz={tt("Projekte durchsuchen")} />;
+    .sort((a, b) => String(b.ts).localeCompare(String(a.ts))), [nachtraege, projekt]);   /* SUCHE-MODULE L6 : même projet → l'événement ; autre projet (ou la liste) → l'écran change et SA barre prend la cible au montage. */ const suchKopf = <SucheKopf modulId="projekte" beimZiel={(z) => { trackerZielOeffnen(z, { an: schalterAn(NACHTRAG_TRACKER_SCHALTER), setPjSeg, setOffenId }); }} quellen={projekteSuchQuellen({ projekte, nachtraege, label: { status: (x) => tt(NACHTRAG_STATUS_WORT[x] || x) }, oeffnen: (k, pid) => { const ziel = pid || null; setPjSeg("projekte"); if (ziel === offenId) zuSchirm("projekte", k, { aktuelleView: "projekte" }); else { setOffenId(ziel); zielSetzen("projekte", k); } } })} views={["projekte"]} view="projekte" label={tt("Projekte durchsuchen")} platzhalter={tt("Projekt, Kunde, Nummer oder Nachtrag suchen")} kurz={tt("Projekte durchsuchen")} />;
   // n°114 : le cadre du jour, avenants accordés compris — pas celui du
   // premier jour. Sans eux, l'écran criait « dépassé » sur un projet que le
   // client venait justement d'élargir.
@@ -280,7 +280,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
     return schreibGeste(() => projekteRepository.aendern(projekt.id, patch, akteur), toast);
   };
   // ============================================================
-  //  04.09.2026, règle (1) de Wilfrid · audit A1-13 — LE « × » QUI
+  //  04.09.2026, règle (1) de Proprietaire · audit A1-13 — LE « × » QUI
   //  DÉPLAÇAIT UN BUDGET SANS UN MOT.
   //
   //  Les deux croix de « BAUSTELLEN DES PROJEKTS » appelaient `sollSetzen`
@@ -321,7 +321,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
     const nomme = projekt.titel || projekt.pnr || projekt.id;
     const a = await frage({
       titel: tt("Projekt wirklich löschen?"), text: nomme, gefahr: true,
-      // 04.09.2026, règle (1) de Wilfrid · audit A2-37 : « le plus proche de
+      // 04.09.2026, règle (1) de Proprietaire · audit A2-37 : « le plus proche de
       // la conformité de toute l'app — il manque littéralement une phrase ».
       // `projekteRepository.loeschen` n'a pas de Papierkorb (audit §0.3) :
       // le projet et ses Nachträge ne reviennent pas. La ligne du Verlauf
@@ -340,7 +340,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
       setOffenId(null); setAufgeklappt(null);
       toast && toast(tt("Projekt gelöscht ✓"));
     } catch (e) { toast && toast(e.message, "err"); }
-  }; const projektArchivieren = async () => { const zurueck = !!projekt.archiviert; const a = await frage({ titel: tt(zurueck ? "Projekt aus dem Archiv holen?" : "Projekt archivieren?"), text: projekt.titel || projekt.pnr || projekt.id, details: tt(zurueck ? "Das Projekt erscheint wieder in der Liste, sein LV-Alarm läuft wieder." : "Das Projekt verschwindet aus der Liste und sein LV-Alarm schweigt. Nichts wird gelöscht — „Archiv anzeigen“ holt es zurück."), okLabel: tt(zurueck ? "Zurückholen" : "Archivieren"), gefahr: !zurueck }); if (!a) return; try { await projekteRepository.aendern(projekt.id, zurueck ? { archiviert: false, archiviertAm: null, archiviertVon: null } : { archiviert: true, archiviertAm: new Date().toISOString(), archiviertVon: akteur || null }, akteur); if (!zurueck) { setOffenId(null); setAufgeklappt(null); } toast && toast(tt(zurueck ? "Projekt zurückgeholt ✓" : "Projekt archiviert ✓")); } catch (e) { toast && toast(e.message, "err"); } };   // audit 10.11 (ln m1, décision Wilfrid) : archiver CACHE, ne supprime jamais, et se défait
+  }; const projektArchivieren = async () => { const zurueck = !!projekt.archiviert; const a = await frage({ titel: tt(zurueck ? "Projekt aus dem Archiv holen?" : "Projekt archivieren?"), text: projekt.titel || projekt.pnr || projekt.id, details: tt(zurueck ? "Das Projekt erscheint wieder in der Liste, sein LV-Alarm läuft wieder." : "Das Projekt verschwindet aus der Liste und sein LV-Alarm schweigt. Nichts wird gelöscht — „Archiv anzeigen“ holt es zurück."), okLabel: tt(zurueck ? "Zurückholen" : "Archivieren"), gefahr: !zurueck }); if (!a) return; try { await projekteRepository.aendern(projekt.id, zurueck ? { archiviert: false, archiviertAm: null, archiviertVon: null } : { archiviert: true, archiviertAm: new Date().toISOString(), archiviertVon: akteur || null }, akteur); if (!zurueck) { setOffenId(null); setAufgeklappt(null); } toast && toast(tt(zurueck ? "Projekt zurückgeholt ✓" : "Projekt archiviert ✓")); } catch (e) { toast && toast(e.message, "err"); } };   // audit 10.11 (ln m1, décision Proprietaire) : archiver CACHE, ne supprime jamais, et se défait
   const erfassen = async (k) => {
     try {
       const n = await projekteRepository.nachtragErfassen({ projektId: projekt.id, ref: k.ref, typ: k.typ,
@@ -357,7 +357,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
     // vérifie le droit, le circuit, et dit ce que le pas entraîne.
     // n°115 : …et le MOTIF part avec. La commande refuse une Ablehnung sans
     // lui ; le message revient par le `catch` et s'affiche tel quel.
-    const notiz = (entscheidGrund[n.id] || "").trim(); let rechnungNr = "";   // audit 10.11 (ln M4) : la Rechnungs-Nr. du pas « abgerechnet »
+    const notiz = (entscheidGrund[n.id] || "").trim(); let rechnungNr = ""; const mengenGenehmigt = status === "genehmigt" && schalterAn(NACHTRAG_TRACKER_SCHALTER) ? mengenFuerEntscheid(n, mengenEntwurf[n.id]) : null; if (mengenGenehmigt) { try { mengenGenehmigtAnwenden(n, mengenGenehmigt); } catch (e) { toast && toast(e.message, "err"); return; } } const nachtragEinreichen = mengenGenehmigt ? (a) => befehlNachtragEinreichen({ ...a, mengenGenehmigt }) : befehlNachtragEinreichen;   /* T51 W3 · E4 : AUS = null → la commande telle quelle, le pas d'aujourd'hui ; AN → la même commande, avec les Mengen */   // audit 10.11 (ln M4) : la Rechnungs-Nr. du pas « abgerechnet »
     // ============================================================
     //  04.09.2026 — DÉCISION DE LA SESSION (audit §F) : les décisions non
     //  destructrices mais IMPORTANTES, prises d'un clic direct avec motif,
@@ -394,7 +394,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
         // fois d'une Ablehnung qui n'est pas à l'ordre du jour. Le motif écrit
         // se montre toujours ; le rappel de l'obligation ne se dit que là où
         // la porte l'exige vraiment.
-        details: wirkung
+        details: (mengenGenehmigt ? `${tt("Betrag genehmigt netto")}: ${euro(betragGenehmigtVorschau(n, mengenGenehmigt))} (${tt("beantragt")}: ${euro(n.betrag)})\n\n` : "") + wirkung   /* T51 W3 · E4 (AN) : le montant ACCORDÉ ; AUS : mengenGenehmigt = null, la boîte d'aujourd'hui */
           + (notiz ? `\n\n${tt("Grund der Entscheidung")}: ${notiz}`
             : status === "abgerechnet" ? ""
               : "\n\n" + tt("Kein Grund eingetragen — bei einer Ablehnung verlangt ihn die Tür.")),
@@ -407,7 +407,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
       const { auswirkungen } = await nachtragEinreichen({ nachtrag: n, status, akteur, drole, notiz, rechnungNr });
       const erloes = auswirkungen.find((a) => a.was === "erloes");
       toast && toast(tt("Gespeichert ✓") + (erloes ? " · " + tt(erloes.text) : ""));
-      setEntscheidGrund((g) => ({ ...g, [n.id]: "" }));
+      setEntscheidGrund((g) => ({ ...g, [n.id]: "" })); if (mengenGenehmigt) setMengenEntwurf((g) => ({ ...g, [n.id]: undefined }));
     } catch (e) { toast && toast(e.message, "err"); }
   };
   const pdf = async (n) => {
@@ -483,7 +483,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               du budget, l'en-tête porte le titre et les jetons du Kasten,
               la ligne méta aligne Budget · Soll · Ist · Abweichung, et le
               bloc de droite met le montant consommé de tous les projets sur
-              la MÊME colonne. Ce que Wilfrid voyait avant : trois faits de
+              la MÊME colonne. Ce que Proprietaire voyait avant : trois faits de
               rangs différents empilés sur une ligne, rien d'alignable.
               ============================================================ */}
           <div className="kf-liste pj-abstand" data-pj-teil="projekte">
@@ -535,7 +535,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                       lit comme les autres. */}
                   <span className={"kf-chip " + (STUFE_FARBE[pStand.stufe] || "grau")}>
                     {!pStand.gesamt ? tt("Kein Budget gesetzt") : pStand.ohnePreis ? tt("Kein Preis hinterlegt") : `${prozent((pStand.quote || 0) * 100)} ${tt("Budget")}`}</span>
-                  {pIst.korrigiert && <span className="kf-chip grau">✎ {tt("(von Hand korrigiert)")}</span>}
+                  {pIst.korrigiert && <span className="kf-chip grau">✎ {tt("(von Hand korrigiert)")}</span>}{planLaedt && <span className="kf-chip orange" data-anker="projekte.plan-laedt" title={tt(PLAN_LAEDT_TEXT)}>⏳ {tt("Plan wird noch geladen")}</span>}
                   {offenN > 0 && <span className="kf-chip orange">⚖ {offenN} {tt("Nachtrag offen")}</span>}
                   {genehmigtEur > 0 && <span className="kf-chip gruen">✓ {euro(genehmigtEur)} {tt("genehmigt")}</span>}
                   {/* AUD-D14-002 (04.11.2026) : « Kein Preis hinterlegt · 0,00 € » — sans prix, le verbrauch
@@ -689,7 +689,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               Le garde-fou est celui des Baustellen — le mot LÖSCHEN — plus
               le MOTIF, que le repository exige déjà et qui part au Verlauf.
               ============================================================ */}
-          {darfProjekt && (
+          {darfProjekt && (!schalterAn("projekte:loeschen-nur-mit-nachtrag") || darfSchreiben) /* pd-05 (décision du propriétaire 12.11) : sous AN, supprimer demande aussi darf("nachtrag") — sinon demi-suppression (pj02) ; AUS = avant */ && (
             <button className="btn-ghost sm danger" data-anker="pm-projekt-loeschen"
               onClick={projektLoeschen}>🗑 {tt("Löschen")}</button>
           )}{darfProjekt && <button className="btn-ghost sm" data-anker="pm-projekt-archivieren" onClick={projektArchivieren}>{projekt.archiviert ? "↩ " + tt("Aus dem Archiv holen") : "🗄 " + tt("Archivieren")}</button>}
@@ -725,7 +725,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           <div className="kf-liste pj-abstand"><BudgetBalken stand={stand} /></div>
           {/* n°116 — l'alerte de PILOTAGE, à côté du budget qu'elle commente.
               Elle informe ; elle ne propose plus de facturer un avenant.
-              (Décision Wilfrid du 13.08, en jouant S-100.) */}
+              (Décision Proprietaire du 13.08, en jouant S-100.) */}
           {budgetWarnung && (
             /* Pas un `wchip` : celui-ci passe la phrase en CAPITALES, et une
                ligne entière de majuscules crie — précisément ce qu'on vient de
@@ -921,7 +921,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("📈")}</span>
           {/* n°89 (a) : le même en-tête portait la même contradiction. */}
-          <span className="sec-t" data-anker="projekte.verlauf">{tt("VERLAUF")} — <IstKopf ist={ist} /> · {euro(ist.verbraucht)}</span>
+          <span className="sec-t" data-anker="projekte.verlauf">{tt("VERLAUF")} — <IstKopf ist={ist} /> · {euro(ist.verbraucht)}</span>{planLaedt && <span className="fns" data-anker="projekte.verlauf.plan-laedt"> ⏳ {tt(PLAN_LAEDT_TEXT)}</span>}
           <div className="sec-act no-print"><div className="pj-tabs">
             {[["kw", "KW"], ["monat", tt("Monat")], ["jahr", tt("Jahr")]].map(([k, l]) => (
               <button key={k} className={ansicht === k ? "on" : ""} onClick={() => { setAnsicht(k); setAufgeklappt(null); }}>{l}</button>))}
@@ -1038,7 +1038,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             {!freiOffen
               ? <button className="btn-ghost sm" onClick={() => setFreiOffen(true)}>➕ {tt("Nachtrag frei erfassen")}</button>
               : <div className="fgrid">
-                <label className="f2">{tt("Betreff")}
+                {schalterAn(NACHTRAG_TRACKER_SCHALTER) && <TrackerLosWahl lose={projekt.lose || []} value={frei.losId || ""} onChange={(v) => setFrei({ ...frei, losId: v })} />}{/* T51 W3 · E16 : sous AN, le Los est obligatoire */}<label className="f2">{tt("Betreff")}
                   <input className="inp" value={frei.betreff} onChange={(e) => setFrei({ ...frei, betreff: e.target.value })} /></label>
                 <label>{tt("Menge")}
                   <ZahlFeld className="inp w-menge" value={frei.menge} onChange={(e) => setFrei({ ...frei, menge: e.target.value })} /></label>
@@ -1050,12 +1050,12 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                   <input className="inp" value={frei.begruendung} onChange={(e) => setFrei({ ...frei, begruendung: e.target.value })} /></label>
                 <div className="fakt">
                   <button className="btn-ghost sm" onClick={() => setFreiOffen(false)}>{tt("Abbrechen")}</button>
-                  <button className="btn-dark" onClick={async () => {
-                    try {
-                      const n = await projekteRepository.nachtragErfassen({ projektId: projekt.id, typ: "frei",
+                  <button className="btn-dark" disabled={schalterAn(NACHTRAG_TRACKER_SCHALTER) && !!losPflicht(frei, projekt.lose)} title={schalterAn(NACHTRAG_TRACKER_SCHALTER) && losPflicht(frei, projekt.lose) ? tt(losPflicht(frei, projekt.lose)) : undefined} onClick={async () => {
+                    try { const trackerAn = schalterAn(NACHTRAG_TRACKER_SCHALTER), losFehler = trackerAn ? losPflicht(frei, projekt.lose) : null; if (losFehler) throw new Error(tt(losFehler));   /* T51 W3 · E16 : AUS = la création d'aujourd'hui, sans Los */
+                      const n = await projekteRepository.nachtragErfassen({ projektId: projekt.id, typ: "frei", ...(trackerAn ? { ref: `lv:${frei.losId}` } : {}),
                         betreff: frei.betreff, menge: +frei.menge || 0, einheit: frei.einheit,
                         betrag: +frei.betrag || 0, begruendung: frei.begruendung }, akteur);
-                      setFreiOffen(false); setFrei({ betreff: "", menge: "", einheit: "h", betrag: "", begruendung: "" });
+                      setFreiOffen(false); setFrei({ betreff: "", menge: "", einheit: "h", betrag: "", begruendung: "", losId: "" });
                       toast && toast(n && n.schonVorhanden
                         ? tt("Dieser Nachtrag ist schon erfasst — es wurde kein zweiter angelegt.")
                         : tt("Nachtrag erfasst ✓"));
@@ -1069,7 +1069,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               gauche, l'objet qui replie, le montant à droite en tabulaire.
               Le liseré de la carte porte la couleur du statut : on voit d'un
               coup d'œil ce qui dort en « erfasst » et ce qui est acquis. */}
-          <div className="kf-liste">
+          {schalterAn(NACHTRAG_TRACKER_SCHALTER) && <TrackerRegister projekt={projekt} nachtraege={projektNachtraege} />}{/* T51 W3 : le registre du Tracker, read_from projekte:nachtrag_tracker (AUS : pas monté, la liste reste telle quelle) ; les gestes restent sur les cartes */}<div className="kf-liste">
           {projektNachtraege.map((n) => {
             // §9.3 : le chemin autorisé vit dans nachtrag.js — une seule
             // source, pour que l'écran et le repository ne divergent pas.
@@ -1111,10 +1111,10 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                     commande du client a sa place ici. Le texte rejoint le
                     `verlauf` du Nachtrag et l'événement, et il part au
                     Projektmanager avec la notification. */}
-                {darfSchreiben && naechste.some((s) => s === "genehmigt" || s === "abgelehnt" || s === "storniert") && (   /* AUD-D14-005 : le storno demande son motif */
+                {darfSchreiben && schalterAn(NACHTRAG_TRACKER_SCHALTER) && naechste.includes("genehmigt") && (n.positionen || []).length > 0 && <TrackerMengeGenehmigt n={n} value={mengenEntwurf[n.id]} onChange={(m) => setMengenEntwurf((g) => ({ ...g, [n.id]: m }))} />}{/* T51 W3 · E4 (AN) */}{darfSchreiben && naechste.some((s) => s === "genehmigt" || s === "abgelehnt" || s === "storniert") && (   /* AUD-D14-005 : le storno demande son motif */
                   <label className="lbl pj-abstand">
                     {tt("Grund der Entscheidung (Pflicht bei Ablehnung)")}
-                    {/* 04.09.2026, règle (3) de Wilfrid · audit des champs,
+                    {/* 04.09.2026, règle (3) de Proprietaire · audit des champs,
                         territoire 5 : ce champ n'avait AUCUNE className —
                         ni bordure, ni rayon, ni padding, ni la police de la
                         maison, à côté de boutons `.btn-ghost`. Le motif d'un

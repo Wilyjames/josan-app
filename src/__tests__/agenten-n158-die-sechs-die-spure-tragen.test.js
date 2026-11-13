@@ -1,7 +1,7 @@
 // ============================================================
 //  03.09.2026 — LES SIX QUE L'ON DISAIT « FAUX POSITIFS ».
 //
-//  CE QUI L'A FAIT NAITRE. Wilfrid, 03.09 : « revois les faux positifs : tout
+//  CE QUI L'A FAIT NAITRE. Proprietaire, 03.09 : « revois les faux positifs : tout
 //  ce qui a ete mis en faux positif doit etre REJOUE et RE-EVALUE ». La liste
 //  BEKANNT du banc n°158 (src/__tests__/n158-kein-akt-ohne-spur.test.js,
 //  clause ⑦) porte six noms declares faux positifs du detecteur, avec pour
@@ -73,7 +73,7 @@ import { notationRepository } from "../modules/notation/repository.js";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);                       // KV en memoire — I/O seulement
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 
 /** La forme canonique du cahier §1, appliquee a une ligne relue par l'ECRAN.
@@ -151,7 +151,7 @@ describe("n°158 · REJEU — les six « faux positifs » passes par la porte re
       domaene: "antraege", aktion: "tausch_umgesetzt",
       refPasst: (r) => r && r.antragId === a.id,
     });
-    expect(e.akteur, "un role a repris la place de quelqu'un").toBe("Wilfrid");
+    expect(e.akteur, "un role a repris la place de quelqu'un").toBe("Proprietaire");
     expect(e.rolle).toBe("Administrator");
   });
 
@@ -257,7 +257,7 @@ describe("n°158 · REJEU — les six « faux positifs » passes par la porte re
       domaene: "koordination", aktion: "bericht_geloescht",
       refPasst: (r) => r === b.id,
     });
-    expect(e.akteur).toBe("Wilfrid");
+    expect(e.akteur).toBe("Proprietaire");
     expect(e.rolle).toBe("Administrator");
   });
 
@@ -356,7 +356,7 @@ describe("n°158 · REJEU — les six « faux positifs » passes par la porte re
     //  point, que personne n'avait mesure : par CETTE porte-ci — celle de
     //  l'ecran, sans `akteur` (LohnBereich.jsx l.983 → hooks.js l.27, UN seul
     //  argument) — le repli vaut le SERVICE, « Lohnbüro », et il s'inscrit
-    //  dans la colonne « qui », session ouverte au nom de Wilfrid. A l'ecran :
+    //  dans la colonne « qui », session ouverte au nom de Proprietaire. A l'ecran :
     //  « 👤 Lohnbüro · Administrator ». C'est la forme du n°159 (« un role
     //  n'est jamais un auteur »), et la garde `akteurPerson` (lib/verlauf.js)
     //  ne l'attrape pas : sa liste ROLLEN_WORTE est batie sur DROLE_LABEL, qui
@@ -370,11 +370,11 @@ describe("n°158 · REJEU — les six « faux positifs » passes par la porte re
     //  (« MESURE 03.09.2026 : c'est la porte qui signe, pas l'homme ») et
     //  l.91, agenten-lohnkern-konfig-spur.test.js l.60 — et par le commentaire
     //  pose le meme jour dans modules/lohn/repository.js (l.98-107), qui laisse
-    //  le repli INTACT et renvoie la question a Wilfrid. Trancher ici, depuis
+    //  le repli INTACT et renvoie la question a Proprietaire. Trancher ici, depuis
     //  un banc n158, choisirait a sa place et ferait rougir trois bancs.
     //
     //  Alors ce banc MESURE au lieu de decider : il epingle ce que l'app fait
-    //  vraiment, pour que le jour ou Wilfrid tranche, le changement se voie
+    //  vraiment, pour que le jour ou Proprietaire tranche, le changement se voie
     //  ici aussi. La question part en `offen`.
     // ------------------------------------------------------------
     // 03.09.2026, 14 h — TRANCHE dans la meme vague (n°159, « un role n'est
@@ -384,7 +384,7 @@ describe("n°158 · REJEU — les six « faux positifs » passes par la porte re
     // la regle d'aujourd'hui.
     expect(e.akteur,
       "MESURE 03.09.2026 (apres n°159) — par la porte de l'ecran, c'est l'homme"
-      + " de la session qui signe, pas le service").toBe("Wilfrid");
+      + " de la session qui signe, pas le service").toBe("Proprietaire");
     // Le ROLE, lui, vient bien de la session : la ligne n'est pas apatride.
     expect(e.rolle).toBe("Administrator");
   });

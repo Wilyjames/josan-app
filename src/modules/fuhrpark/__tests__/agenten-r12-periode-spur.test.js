@@ -38,6 +38,7 @@ import { MEM, setDemo } from "../../../lib/storage.js";
 import { fuhrparkRepository } from "../repository.js";
 import { zuordnungMitPeriode, zuordnungenAktualisiert, historieVon } from "../logic.js";
 import { herkunftText } from "../../../lib/herkunft.js";
+import { berlinTag } from "../../../lib/dates.js";
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
@@ -90,7 +91,7 @@ describe("R12 — n°417 n'est repare que sur un des deux chemins", () => {
     // la FERMETURE — ne change pas : la releve part du jour meme.
     await fuhrparkRepository.zuordnungPeriodeSpeichern({
       fahrzeugId: f.id, mitarbeiterId: "ma-bruno", mitarbeiterName: "Bruno",
-      von: new Date().toISOString().slice(0, 10), bis: "", akteur: "Einsatzleiter",
+      von: berlinTag(new Date()), bis: "", akteur: "Einsatzleiter",  //  jour de Berlin, comme le code (bancs datés, A.q-waechter)
     });
     const u = await fuhrparkRepository.uebersicht();
     const annas = u.zuordnungen.find((z) => z.fahrzeugId === f.id && z.mitarbeiterId === "ma-anna");

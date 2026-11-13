@@ -10,6 +10,7 @@
 //    · statkosten  — Kostenmodell : Kosten propres (flexible) + remontées
 //    · defizit     — Defizit-Analyse : mesures + chiffres (Wortlaut §20)
 // ============================================================
+import { useWurzelMarke, stFormKette } from "../../gemeinsam/wurzelMarke.js";
 import { useMemo, useState, useEffect, useRef } from "react"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { controllingSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L4 */ import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { KAT_LABEL } from "../kostenKategorien.js"; import { fahrzeugHerkunftText } from "../../fuhrpark/kostenAnteil.js";   // R3.4 S4 : le nom de la catégorie dans la Herkunft ; EXT-01 : le véhicule et ses jours
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
@@ -72,7 +73,7 @@ import { exEuro, dateiName, FARBEN } from "../../../lib/export/brand.js";
 import { DROLE_LABEL, darfSchreiben, siehtLohnJePerson } from "../../../lib/roles.js"; import { torWache } from "../../../lib/torwache.js";   // audit 10.11 (écrans M4)
 import { herkunftText } from "../../../lib/herkunft.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
-import { normFin, isRegStorno, registerNummern } from "../../../lib/geld.js";
+import { normFin, isRegStorno, registerNummern, margeRechnungAnwenden } from "../../../lib/geld.js"; import { margeRechnungAn } from "../../../lib/margeRechnungSchalter.js"; import { sortiereRentabilitaet as margeSortierung } from "../logic.js";   // M2 hotfix marge : `wirtschaft:marge_rechnung`
 import {
   csvDownload,
 } from "../../../lib/export/datev.js"; import { buchungsstapelExtf, extfSaetze } from "../../../lib/export/datevBuchungsstapel.js"; import DatevEinstellungen from "./DatevEinstellungen.jsx";   // EXT-06b · X1
@@ -232,7 +233,7 @@ export function PeriodSwitch({ periode, setPeriode, anker, setAnker }) {
     <div data-anker="statistiker-periode" className="st-period">
       <div className="seg">
         {PERIODEN.map((p) => (
-          <button key={p} className={periode === p ? "on" : ""} onClick={() => setPeriode(p)}>
+          <button key={p} className={periode === p ? "on" : ""} onClick={() => setPeriode(p)} style={{ minWidth: "var(--mx-ziel, 44px)" }}>{/* c-stat 09 : un onglet = une commande, 44 px de large aussi (« Tag » faisait 27 px au téléphone) */}
             {tt(periodeLabel(p))}
           </button>
         ))}
@@ -263,8 +264,8 @@ const SEAU_WORT = {
 // Assemble toutes les données de rentabilité (buildGeld + Kosten + carburant).
 export function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen, periode, anker, sortBy, befund = null, ablegen = true }) {   // B.r33 (08.11.2026, R3.3) : exporté pour le Lohn-Monat (LohnkostenAblage.jsx) ; `ablegen` faux = pas de dépôt avant le geste — la Statistik garde son défaut (vrai)
   const lohnZaehlt = useLohnPforte(data);   // LAUF 4 · R2 : la porte de la paie (nur bestätigt)
-  const ezQ = useQuery({ queryKey: ERLOES_SCHICHT_QK, queryFn: () => erloesSchichtRepository.list() }); const roh = useMemo(() => {   // QCM A1 (K1-ERLOES) : la Nr. posée sur la Schicht
-    const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist, befund, lohnZaehlt, schichtRechnung: schichtRechnungKarte(ezQ.data) });   // LAUF 4 · R2 : l'Ist par le Zeitbefund, comme la paie
+  const ezQ = useQuery({ queryKey: ERLOES_SCHICHT_QK, queryFn: () => erloesSchichtRepository.list() }); const geld = useMemo(() => buildGeld(data, fin, { fuelwk, rechnreg, ist, befund, lohnZaehlt, schichtRechnung: schichtRechnungKarte(ezQ.data) }), [data, fin, fuelwk, rechnreg, ist, befund, lohnZaehlt, ezQ.data]); const roh = useMemo(() => {   // QCM A1 (K1-ERLOES) : la Nr. posée sur la Schicht · LAUF 4 · R2 : l'Ist par le Zeitbefund, comme la paie
+    // c-stat 01 (11.11.2026) : `buildGeld` a SON `useMemo` (ligne du dessus) — il ne lit ni la période, ni le tri, ni les Kosten ; un clic de tri ou « Monat → Jahr » ne le rejoue plus (mesuré, 19 008 Einsätze : 3,4 s contre 25–90 ms pour la rentabilité d'une période).
     // 26.10.2026 — LES BESONDERE FAHRTEN NE SE COMPTENT PLUS DEUX FOIS. `kostenAusKraftstoff` (sammler.js) range déjà toute
     // Anfrage genehmigt, Besondere Fahrt comprise, en position pauschale — avec son Vorschuss et sa correction par Beleg.
     // Les rajouter ici depuis `ksAnfragen` doublait le même euro (mesuré sur la démo : 108 €). Le paramètre de la logique reste.
@@ -334,7 +335,7 @@ export function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfra
     // && lohnWerte.every((v) => !(+v > 0))
     // && (res && res.zeilen ? res.zeilen.length : 0) > 0;
     return { geld, res, lohnDatenFehlen };
-  }, [data, fin, fuelwk, rechnreg, ist, befund, lohnZaehlt, ezQ.data, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, ksAnfragen, periode, anker, sortBy]);
+  }, [geld, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, st.fahrzeugPlan, ksAnfragen, periode, anker, sortBy]);
 
   // ============================================================
   //  LE TRANSPORT QUI MANQUAIT (voir l'en-tete de ../lohnkosten.js).
@@ -375,7 +376,7 @@ export function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfra
     return () => { vivant = false; };
   }, [ablegen, ankerKey, roh.lohnDatenFehlen, roh.res, fertig.lohnSeaue]);
 
-  return useMemo(() => ({ ...fertig, ...ablageDerPeriode({ ablageFehler, ablageStand }, ablageFuer, ankerKey) }), [fertig, ablageFehler, ablageStand, ablageFuer, ankerKey]);
+  return useMemo(() => ({ ...fertig, res: margeRechnungAnwenden(fertig.res, fertig.geld, { an: margeRechnungAn(), imZeitraum: (t) => inPeriode(t, periode, anker), sortiere: (z) => margeSortierung(z, sortBy) }), ...ablageDerPeriode({ ablageFehler, ablageStand }, ablageFuer, ankerKey) }), [fertig, ablageFehler, ablageStand, ablageFuer, ankerKey, periode, anker, sortBy]);   // M2 hotfix marge : marge sur factures + reste à encaisser (AUS : le même `res`)
 }
  /** mod-statistik 16 — le dépôt n'a rien tenté de neuf (même contenu, déjà essayé sur cette page). */ /** mod-statistik 16b — le résultat d'un dépôt ne se montre que sous SA période : l'erreur du dépôt d'octobre restait affichée sous novembre (les sorties anticipées de l'effet ne remettaient rien à zéro). */ export const ablageDerPeriode = (stand, fuer, ankerKey) => (fuer != null && fuer === ankerKey ? { ablageFehler: stand.ablageFehler || null, ablageStand: stand.ablageStand || null } : { ablageFehler: null, ablageStand: null }); export const ablageNurWiederholung = (r) => !!r && !r.geschrieben && !r.fehler && r.grund === "auf dieser Seite schon versucht";
 // Baustellen-Namen candidates pour la Zuordnung manuelle (depuis le plan).
@@ -966,7 +967,7 @@ function NachtragErloesStreifen() {
 // deux. Ce module n'a ni jsdom ni testing-library ; `react-dom/server` suffit,
 // à condition que l'onglet soit atteignable. Aucun appelant de production ne
 // change — `StatistikBereich` continue de le router par sa prop `view`.
-export function RentabilitaetTab({ ctx, goto }) {
+export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMarke("data-rf-sortl"); /* M3 11.11 PR-verw-l-06 : remplace .kf-lt.stk:has(.st-sortl) */
   const { res, geld, lohnDatenFehlen, ausAgregat, fehlend, agregatTs } = ctx.rentab;
   // Trois etats, pas deux : on calcule soi-meme (rien a dire) ; on lit un
   // agregat depose par qui a les taux (on le dit, avec sa date) ; on n'a ni
@@ -1020,7 +1021,7 @@ export function RentabilitaetTab({ ctx, goto }) {
     { label: tt("Erlös"), wert: exEuro(summeRow.erloes) },
     { label: tt("Kosten"), wert: exEuro(summeRow.kosten) },
     { label: tt("Gewinn"), wert: exEuro(summeRow.gewinn), farbe: summeRow.gewinn < 0 ? FARBEN.red : FARBEN.green,
-      sub: summeRow.marge == null ? "" : `${tt("Marge")} ${prozent(summeRow.marge)}` },
+      sub: (summeRow.marge == null ? "" : `${tt("Marge")} ${prozent(summeRow.marge)}`) + (summeRow.zuKassieren != null ? ` · ${tt("Noch zu kassieren")} ${exEuro(summeRow.zuKassieren)}` : "") },
     { label: tt("Baustellen im Minus"), wert: String(summeRow.defizitaer || 0),
       farbe: summeRow.defizitaer ? FARBEN.red : FARBEN.green },
   ];
@@ -1248,7 +1249,7 @@ export function RentabilitaetTab({ ctx, goto }) {
               maison font le travail : `.sec-act` la range a droite, `.kf-lt-akt`
               la replie avec sa gouttiere et ses cibles de 44 px. */}
           <div data-anker="statistiker-rentab-export" className="sec-act kf-lt-akt">
-            <label className="st-sortl">{tt("Sortierung")}
+            <label className="st-sortl" ref={sortlMarke}>{tt("Sortierung")}
               <JosanWahl className="inp" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
                 {SORT_FELDER.map((f) => <option key={f} value={f}>{tt(sortLabel(f))}</option>)}
               </JosanWahl>
@@ -1336,7 +1337,7 @@ export function RentabilitaetTab({ ctx, goto }) {
                   date quand le depot est du jour meme, et un libelle qui promet
                   une date ne se formate jamais avec un formateur qui peut
                   l'omettre (defaut releve le matin meme sur « Erzeugt am 10:29 »,
-                  que Wilfrid a lu comme un 29 octobre).
+                  que Proprietaire a lu comme un 29 octobre).
                   12.10.2026 · n°474 — ce formateur etait RECOPIE ici a la main,
                   alors que la maison en a un : `berlinZeit` (lib/dates.js), le
                   meme qui signe le controle d'un document. Une forme de date
@@ -1356,7 +1357,7 @@ export function RentabilitaetTab({ ctx, goto }) {
               cadre qui laisse la feuille replier chaque ligne en carte sous
               620 px. Chaque cellule porte donc son etiquette `data-lbl` —
               sans elle, la carte afficherait onze chiffres nus. */}
-          {!!res.zeilen.length && (
+          {res.summe && res.summe.margeBasis === "rechnung" && <div className="hint" data-anker="rentab.marge-rechnung">{tt("Erlös = fakturiert (netto, ohne Storno) · Marge auf Rechnungen")} · {tt("Eingegangen")}: <b>{eur(res.summe.eingegangen)}</b> · {tt("Noch zu kassieren")}: <b>{eur(res.summe.zuKassieren)}</b></div>}{!!res.zeilen.length && (
             <div className="tbl-wrap ts-karten">
               <table className="tbl st-rent">
                 <thead><tr>
@@ -1491,7 +1492,7 @@ function sortLabel(f) {
 // ============================================================
 //  3) KOSTENMODELL — Kosten propres (flexible) + remontées (lecture)
 // ============================================================
-function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = null }) {
+export function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = null }) { const formMarke = useWurzelMarke("data-rf-form", stFormKette); /* M3 11.11 PR-verw-l-06 : remplace :has(> .sec > .sec-b > .st-form:not([style])) */   // c-stat 05 : exporté pour son banc (double tap)
   const leer = { id: null, kategorie: "frei", kategorieFrei: "", bezeichnung: "", betrag: "", datum: isoDay(new Date()), baustelle: "", verteilungsregel: "direkt", rhythmus: "einmalig", guelltigBis: "", satzModus: "betrag", satz: "", einheit: "einsatztag", aufteilung: [], von: "", bis: "" };
   const [form, setForm] = useState(leer);
   // 04.09.2026 — le droit d'écrire se DEMANDE (roles.js:755, domaine « kosten »).
@@ -1511,28 +1512,34 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
   const ruf = () => (rufRef.current = rufRef.current
     || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
 
+  // c-stat 05 (11.11.2026, P038-4) : un envoi à la fois. Le second tap pendant l'envoi (ou pendant la boîte du motif)
+  // ne fait rien : la donnée était déjà protégée (D-IDEM), mais « Kosten erfasst » se disait deux fois. Rouvert à la fin, réussi ou refusé.
+  const laeuftRef = useRef(false);
   const speichern = async () => {
+    if (laeuftRef.current) return;
     const fehler = eigeneKostenFehler(kostenFormWerte(form));
     if (fehler) { toast && toast(tt(fehler), "err"); return; }   // mod-statistik 23 : un refus se peint en refus (n°437)
-    // ✏ CORRECTION D'UN MONTANT DÉJÀ ENREGISTRÉ — la règle de la maison :
-    // une décision qu'on révise porte son motif, et le motif entre au Verlauf.
-    let grund = null;
-    if (form.id) {
-      const a = await frage({
-        titel: tt("Grund der Korrektur? (Pflicht)"),
-        text: tt("Der Betrag ist bereits in der Rentabilität. Die Korrektur bleibt im Verlauf sichtbar."),
-        eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Korrigieren"),
-      });
-      if (!a || !a.ok) return;
-      grund = a.text;
-    }
+    laeuftRef.current = true;
     try {
+      // ✏ CORRECTION D'UN MONTANT DÉJÀ ENREGISTRÉ — la règle de la maison :
+      // une décision qu'on révise porte son motif, et le motif entre au Verlauf.
+      let grund = null;
+      if (form.id) {
+        const a = await frage({
+          titel: tt("Grund der Korrektur? (Pflicht)"),
+          text: tt("Der Betrag ist bereits in der Rentabilität. Die Korrektur bleibt im Verlauf sichtbar."),
+          eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Korrigieren"),
+        });
+        if (!a || !a.ok) return;
+        grund = a.text;
+      }
       await st.eigeneKostenSpeichern({ ...kostenFormWerte(form),
         akteur: akteurName(drole), drole, grund, clientRequestId: ruf() });
       rufRef.current = null;
       setForm(leer);
       toast && toast(form.id ? tt("Kosten korrigiert") : tt("Kosten erfasst"));
     } catch (e) { toast && toast(String(e.message || e), "err"); }
+    finally { laeuftRef.current = false; }
   };
   /** ✏ — la porte SAVAIT modifier (repository, champ `id`) ; il manquait ce
    *  bouton. Sans lui, corriger 1 150,00 € frappé pour 1 150,50 € imposait de
@@ -1589,7 +1596,7 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
           {/* 11.09.2026 (audit de l'app) — « Remontées » : même défaut que le
               titre de la section plus bas, et la même réparation. */}
           <div className="hint">{tt("Der Statistiker bleibt flexibel: eigene Kosten und freie Kategorien zusätzlich zu den Kosten aus den Abteilungen.")}</div>
-          <div className="st-form">
+          <div className="st-form" ref={formMarke}>
             <label>{tt("Kategorie")}
               <JosanWahl className="inp" value={form.kategorie} onChange={(e) => setForm({ ...form, kategorie: e.target.value })}>
                 {EIGEN_KATEGORIEN.map((k) => <option key={k} value={k}>{kostenKategorieLabel(k)}</option>)}
@@ -1737,7 +1744,7 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
           <div className="kf-liste">
             {st.eigeneKosten.map((k) => (
               <div key={k.id} className="kf-item blau" data-such-key={"eigene:" + k.id}>
-                <div className="kf-item-h"><b className="kf-item-t">💶 {kostenPositionLabel(k)}</b>
+                <div className="kf-item-h"><b className="kf-item-t" style={{ overflowWrap: "anywhere" }}>💶 {kostenPositionLabel(k)}</b>
                   <span className="kf-chip blau">{k.satzModus === "satz"
                     ? `${eur(k.satz)} / ${k.einheit === "einsatz" ? tt("Einsatz") : tt("Einsatztag")}`
                     : eur(k.betrag)}</span></div>
@@ -1854,7 +1861,7 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
           <div className="kf-liste">
             {[...st.verwaltungKosten, ...(st.fuhrparkKosten || [])].map((k) => (
               <div key={k.id} className="kf-item">
-                <div className="kf-item-h"><b className="kf-item-t">💶 {kostenPositionLabel(k)}</b>
+                <div className="kf-item-h"><b className="kf-item-t" style={{ overflowWrap: "anywhere" }}>💶 {kostenPositionLabel(k)}</b>
                   <span className="kf-chip grau">{eur(k.betrag)}</span></div>
                 <div className="kf-item-z">
                   <span>{kostenKategorieLabel(k.kategorie)}</span>
@@ -2133,13 +2140,13 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
   // fait disparaître le précédent oblige à rechercher ce qu'on lisait hier.
   if (view === "defizit")   return (<div data-anker="statistik.wirtschaft">{suchKopf}
     <Wirtschaft ctx={ctx} /><ErloesSchirm data={data} rechnreg={rechnreg} fin={fin} drole={drole} toast={toast} schreibRechte={schreibRechte} />
-    {/* 27.10.2026 · ORDRE DE WILFRID (« rien ne doit être redondant », choix « retirer l'ancien ») : `DefizitTab` n'est plus monté sous Wirtschaft — le détail par poste vit en ④, la liste des déficits au Wirtschafts-Cockpit, et la Baustelle de « Analysieren » est lue par Wirtschaft. */}
+    {/* 27.10.2026 · ORDRE DE PROPRIETAIRE (« rien ne doit être redondant », choix « retirer l'ancien ») : `DefizitTab` n'est plus monté sous Wirtschaft — le détail par poste vit en ④, la liste des déficits au Wirtschafts-Cockpit, et la Baustelle de « Analysieren » est lue par Wirtschaft. */}
   </div>);
   return <>{suchKopf}<RentabilitaetTab ctx={ctx} goto={goto} /></>;
 }
 
 // ============================================================
-//  26.10.2026 · ORDRE DE WILFRID — « surtout si tous les Kosten remontent ».
+//  26.10.2026 · ORDRE DE PROPRIETAIRE — « surtout si tous les Kosten remontent ».
 //  Le résultat de la période, complété des seaux de l'entreprise
 //  (firmenkosten.js#mitFirmenSeaue, la porte du GF-Cockpit aussi).
 //  `lohnSeaue` (null tant que les sources ne sont pas lues, ou sans les taux)

@@ -30,7 +30,7 @@ import { MAT_STATUS, niemandVorOrt } from "../../lib/woche.js";
 import { statusWirkung } from "../../lib/lohn.js";
 import { periodenKey, periodenLabel } from "../kraftstoff/logic.js";
 // 01.10.2026 · décision 38 — la règle du Verbrauch par article (fichier pur, sans import).
-import { verbrauchSaldo, verbrauchsartVon, verbrauchSoldiert, VERBRAUCH_SALDO_FELD } from "./verbrauchsart.js"; import { lagerPositionen, lagerVerteilen, engpassZeilen } from "./lagerBedarf.js"; import { artikelFuerName, gleichesMaterial } from "./materialName.js"; import { tt } from "../../i18n.js"; import { ersterGesperrterMonat } from "../../lib/bugs947/monatsgarde.js";   // SIM5 ABW-X04 : la cloture du mois, demandee a l autorite unique
+import { verbrauchSaldo, verbrauchsartVon, verbrauchSoldiert, VERBRAUCH_SALDO_FELD } from "./verbrauchsart.js"; import { lagerPositionen, lagerVerteilen, engpassZeilen } from "./lagerBedarf.js"; import { artikelFuerName, gleichesMaterial, einheitFamilie, einheitWort, artikelEinheit, stueckGanzFehlerEinheit, STUECK_NICHT_GANZ, stueckFamilienAn } from "./materialName.js"; import { tt } from "../../i18n.js"; import { ersterGesperrterMonat } from "../../lib/bugs947/monatsgarde.js";   // SIM5 ABW-X04 : la cloture du mois, demandee a l autorite unique
 export { periodenKey, periodenLabel };
 export { MAT_STATUS };
 
@@ -136,7 +136,7 @@ export function normName(s) {
 // Ergebnis, aus dem Puffer (Muster funktionen.js:27 GROSS_PUFFER).
 const NORM_NAME_PUFFER = new Map();
 function normNameRoh(roh) { return roh.trim().toLowerCase().replace(/\s+/g, " "); }
-/** 16.10.2026 (ordre de Wilfrid) — l'unité se compare par sa famille, pas
+/** 16.10.2026 (ordre de Proprietaire) — l'unité se compare par sa famille, pas
  *  par sa lettre : « m », « Meter », « meter » sont UNE unité ; « Stk »,
  *  « Stück » aussi. Tout le reste se compare tel quel, en minuscules. */
 export function normEinheit(s) {
@@ -145,7 +145,7 @@ export function normEinheit(s) {
   if (["m", "meter", "mtr", "lfm"].includes(e)) return "meter";
   if (["stk", "stück", "stueck", "st"].includes(e)) return "stück";
   return e;
-} /** P034-02 : une unité comptée à la pièce (Stück, Paar, Satz, Set) ne se coupe pas — Meter, Kilo, Liter gardent leurs décimales. Même phrase que P004-01. Un article SANS unité n'est pas jugé (n394 ③ ; tout article créé par l'app porte une unité, logic.js neuerArtikel). */ export function mengeGanzFehler(einheit, menge) { const m = mengeZahl(menge); return m != null && Number.isFinite(m) && !Number.isInteger(m) && ["stück", "paar", "satz", "set"].includes(normEinheit(einheit)) ? "Stückzahl muss eine ganze Zahl sein" : null; }
+} /** P034-02 : une unité comptée à la pièce (Stück, Paar, Satz, Set) ne se coupe pas — Meter, Kilo, Liter gardent leurs décimales. Même phrase que P004-01. Un article SANS unité n'est pas jugé (n394 ③ ; tout article créé par l'app porte une unité, logic.js neuerArtikel). */ export function mengeGanzFehler(einheit, menge) { const m = mengeZahl(menge); if (stueckFamilienAn()) return m != null && Number.isFinite(m) && clean(einheit) && stueckGanzFehlerEinheit(einheit, Math.abs(m)) ? STUECK_NICHT_GANZ : null; /* 37 (ba-21, tid4) : sous l'interrupteur, le MÊME juge que les cinq portes (table des familles : Stck, pcs, Stücke…) ; l'article sans unité reste non jugé (n394 ③). AUS = ci-dessous, la prod. */ return m != null && Number.isFinite(m) && !Number.isInteger(m) && ["stück", "paar", "satz", "set"].includes(normEinheit(einheit)) ? STUECK_NICHT_GANZ : null; }
 
 // ============================================================
 //  05.09.2026 · S33, CONFIRMATION KONF2 — QUI EST « EINGEPLANT » SUR CE
@@ -259,7 +259,7 @@ export const MATERIAL_STAMMDATEN = [
   ["std-buero-tisch", "Besprechungstisch", "buero_moebel", "Möbel"],
   ["std-buero-schrank", "Aktenschrank", "buero_moebel", "Möbel"],
 ].map(([id, name, kategorie, gruppe, einheit]) => ({
-  //  16.10.2026 (ordre de Wilfrid) : « les mêmes Einheiten doivent être dans
+  //  16.10.2026 (ordre de Proprietaire) : « les mêmes Einheiten doivent être dans
   //  le Lager » — l'ATWS et la FA se planifient en METER (« FA 100 M »,
   //  « ATWS 130 m »), leurs articles d'usine parlent donc Meter aussi.
   id, name, kategorie, gruppe, einheit: einheit || "Stück", bestand: 0, mindest: 0,
@@ -341,7 +341,7 @@ export function materialVerlauf(weeks, { inventar = [], bewegungen = [], rueckga
           // se montre ». L'unite est saisie et serialisee, mais elle s'arretait
           // au Kasten : le Materialwirt lisait « 250 » sans savoir 250 quoi.
           name: m.name || "", menge: m.menge, einheit: clean(m.einheit) || "",
-          //  16.10.2026 (ordre de Wilfrid) : la regle de la ligne voyage —
+          //  16.10.2026 (ordre de Proprietaire) : la regle de la ligne voyage —
           //  « taeglich » fera compter la semaine par jour au lieu du sejour.
           regel: m.regel === "taeglich" ? "taeglich" : "",
           status: m.status || ableitung.status,
@@ -498,7 +498,7 @@ export function materialBestand(verlauf) {
 // ---------- Plan : encore dehors, sur une semaine passée ----------
 /** n°309 — DEUX LISTES PORTAIENT LE MÊME NOM.
  *
- *  WORTLAUT 164 (21.08.2026 — Q9, déléguée par Wilfrid : « q9 et q8 choisi
+ *  WORTLAUT 164 (21.08.2026 — Q9, déléguée par Proprietaire : « q9 et q8 choisi
  *  ce qui est optimal ») : « ① le nom “Rückgabe-Radar” appartient au SEUL
  *  calcul défini par l'entrée 160 : `offeneRueckgaben` sur l'inventaire QR.
  *  ② la tuile de la Geschäftsführung est RENOMMÉE pour dire ce qu'elle
@@ -616,7 +616,7 @@ export function lagerInventar(inventar, verlauf, { bewegungen = null, verbrauch 
       const st = stand ? stand[String(a.id)] : null;
       const d = st ? st.draussen : (draussen[normName(a.name)] || 0);
       const defekt = st ? st.defekt || 0 : 0;
-      // 02.09.2026 — decision de Wilfrid, les 245 : le disponible de ce
+      // 02.09.2026 — decision de Proprietaire, les 245 : le disponible de ce
       // tableau ne descend plus sous zero. L'ANCIENNE REGLE que cela
       // remplace est le choix rendu a l'ecran — `src/legacy/App.jsx`,
       // colonne « Verfügbar » du tableau « INVENTAR — LAGERBESTAND » :
@@ -683,7 +683,7 @@ const INVENTAR_ZAHL_LABEL = { bestand: "Bestand", mindest: "Mindestbestand",
 /** Q57 — « le refus du formulaire ment sur son motif » (02.09.2026, agents).
  *  `!(+x.preis >= 0)` attrapait le NÉGATIF et le MAL FORMÉ, et n'accusait que
  *  le signe : « 12,50 » (la seule virgule qu'un clavier DE produise) renvoyait
- *  le magasinier chercher un moins qui n'existe pas. Wilfrid a tranché « bug
+ *  le magasinier chercher un moins qui n'existe pas. Proprietaire a tranché « bug
  *  franc » : la virgule allemande se LIT, comme `mengeZahl` la lit déjà partout
  *  ailleurs dans le module, et ce qui n'est pas un nombre est refusé en nommant
  *  le FORMAT — un refus dit POURQUOI (doctrine du 09.08, n°289, n°317).
@@ -915,7 +915,7 @@ export function qrEinheiten(artikel, qrEinzelKategorien = {}) {
   // toujours » (02.09.2026, agents) : `bestand: 3 · qrAnzahl: 10` imprimait
   // Nr. 1-10, et sept objets partaient avec une étiquette qu'AUCUNE Ausgabe
   // ne pouvait booker (le plafond du Bestand, repository.js / `einheitFehler`).
-  // Wilfrid a tranché « bug franc » : le Bestand est le PLAFOND des DEUX
+  // Proprietaire a tranché « bug franc » : le Bestand est le PLAFOND des DEUX
   // branches. `qrAnzahl` choisit toujours COMBIEN d'étiquettes on tire — mais
   // jamais au-dessus de ce que le magasin possède, exactement comme la branche
   // de catégorie le fait depuis le n°289 (« 0 Bestand → 0 étiquette »).
@@ -1326,7 +1326,19 @@ export function rueckgabeStand(artikel, baustelle, bewegungen = [], rueckgaben =
 export function rueckgabeFehler({ artikel, baustelle, menge }, bewegungen = [], rueckgaben = []) {
   const m = mengeZahl(menge) || 0;
   if (!(m > 0)) return null;
-  const { inPruefung, frei } = rueckgabeStand(artikel, baustelle, bewegungen, rueckgaben); { const ganz = mengeGanzFehler(artikel && artikel.einheit, m); if (ganz && Math.abs(m - frei) > 1e-9) return ganz; }   // P034-02 : une pièce se rend entière ; seul le reste d'une ancienne demi-pièce se rend tel quel, en une fois
+  // §17.22 (11.11) — P004-01 AUSSI ICI, ET DANS LE MÊME ORDRE QUE LA PORTE.
+  // n°394 exige un seul juge, de l'écran jusqu'au magasin : `bewegungBuchen`
+  // refuse la demi-pièce AVANT de peser le plafond (le nombre est fautif par
+  // lui-même, le plafond parle du monde). Si ce juge-ci l'ignorait, l'écran
+  // nommerait le plafond là où le magasin nomme la pièce — deux mots pour un
+  // seul refus, exactement ce que n°394 a fermé.
+  // Verdict A (bus …2zfy, train 33) : §17.22 + P034-02 ENSEMBLE. Une demi-pièce
+  // NEUVE est refusée ; le reste EXACT d'une ANCIENNE demi-pièce (écrite avant
+  // la règle) se rend tel quel, en une fois — sinon il resterait dehors pour
+  // toujours. Un seul juge : `stueckRestFehler`.
+  const { inPruefung, frei } = rueckgabeStand(artikel, baustelle, bewegungen, rueckgaben);
+  const ganz = stueckRestFehler(artikel, m, frei);
+  if (ganz) return ganz;
   if (m <= frei) return null;
   return inPruefung > 0
     ? "Für diese Menge läuft bereits eine Rückgabe-Prüfung"
@@ -2049,7 +2061,7 @@ export function ueberfaelligGrundLabel(grund) {
 /** Rückgaben offen : chaque (article × Baustelle) encore dehors, depuis quand,
  *  et POURQUOI il est überfällig. Tri : urgents d'abord, puis les plus anciens.
  *
- *  WORTLAUT 160 (21.08.2026 — réponse de Wilfrid à Q5, « corrige le 1 ») :
+ *  WORTLAUT 160 (21.08.2026 — réponse de Proprietaire à Q5, « corrige le 1 ») :
  *  le radar montre TOUT matériel jamais rendu qui remplit L'UNE OU L'AUTRE
  *  condition — ① dernier Stand plus vieux que `RADAR_TAGE` jours, encore
  *  « auf Baustelle » ou « bei Mitarbeiter » (ce que le texte du radar promet
@@ -2197,11 +2209,42 @@ export function verfolgungKennzahlen(inventar = [], bewegungen = [], weeks = [],
     artikelDraussen: new Set(offen.map((o) => o.artikelId)).size,
     baustellenMitMaterial: new Set(offen.map((o) => o.baustelle)).size,
     mengeDraussen: Math.round(offen.reduce((s, o) => s + (o.menge || 0), 0) * 100) / 100,
+    // 11.11.2026 · BUGS-947 · S169-4/6 (fenêtre c-material) : la somme ci-dessus
+    // traverse les unités. Elle reste lisible, mais elle ne suffit plus à un
+    // écran : voici les mêmes quantités, chaque unité pour elle-même.
+    mengenJeEinheit: mengenJeEinheit(offen, inventar),
     ueberfaellig: offen.filter((o) => o.ueberfaellig).length,
     inPruefung: offen.filter((o) => (o.inPruefung || 0) > 0).length,
     // AUD-D09-302 (04.11.2026) : l'excédent de retours, compté à part (jamais soustrait de « draußen »).
     ohneAusgabe: rueckgabenOhneAusgabe(inventar, bewegungen),
   };
+}
+
+/** LES QUANTITÉS DEHORS, UNE UNITÉ À LA FOIS (11.11.2026 · BUGS-947 · S169-4/6).
+ *
+ *  « Des unités mélangées ne font pas un nombre. » 20 Stück + 50 Meter + 7
+ *  Rollen ne font pas « 77 Stück » : le mot signerait un fait inventé. Les
+ *  quantités se regroupent donc par FAMILLE d'unité (`einheitFamilie`, la même
+ *  autorité que le plan et le radar), la plus grande d'abord, et chaque part
+ *  porte son mot d'écran. Une position sans unité écrite compte comme « Stück »,
+ *  comme le catalogue (`artikelEinheit`). Rien n'est jeté : `mengeDraussen`
+ *  garde la somme brute pour qui la lit en connaissance.
+ *
+ *  @returns [{ familie, einheit, menge }] — vide s'il n'y a rien dehors.
+ */
+export function mengenJeEinheit(posten = [], inventar = []) {
+  const art = new Map((inventar || []).map((a) => [a && a.id, a]));
+  const je = new Map();
+  for (const o of posten || []) {
+    // L'unité de la position quand elle la porte (les vues du module l'écrivent
+    // déjà, depuis l'article), sinon celle de l'article au Lager.
+    const wort = clean(o && o.einheit) || artikelEinheit(art.get(o && o.artikelId) || {});
+    const familie = einheitFamilie(wort) || wort;
+    const v = je.get(familie) || { familie, einheit: einheitWort(familie) || wort, menge: 0 };
+    v.menge = Math.round((v.menge + (Number(o && o.menge) || 0)) * 100) / 100;
+    je.set(familie, v);
+  }
+  return [...je.values()].sort((a, b) => b.menge - a.menge || a.einheit.localeCompare(b.einheit, "de"));
 }
 
 /** n°261 — LA PORTÉE D'UN STORNO DE POSITION, CALCULÉE AVANT LE GESTE.
@@ -2548,7 +2591,7 @@ export function planBedarfJeArtikelBaustelle(weeks = [], inventar = []) {
     if (!geplant[k]) geplant[k] = { name: v.name, artikelId: v.artikelId || null, baustelle: v.baustelle, menge: 0, jeTag: {}, einheiten: new Set(), einheitenRoh: new Set(), taeglich: false };
     const tag = v.dateIso || `${v.wi || 0}|${v.d != null ? v.d : v.tag || "?"}`;
     geplant[k].jeTag[tag] = (geplant[k].jeTag[tag] || 0) + (mengeZahl(v.menge) || 0);
-    //  16.10.2026, ordre de Wilfrid — « le einsatzleiter doit pouvoir dire que
+    //  16.10.2026, ordre de Proprietaire — « le einsatzleiter doit pouvoir dire que
     //  c'est le meme materiel qui laufen sur le reste du chantier ou pas » :
     //  une ligne marquee « taeglich » fait compter la semaine PAR JOUR (la
     //  somme) ; sans la marque, c'est le sejour (Vorhaltung, le plus gros
@@ -2558,7 +2601,7 @@ export function planBedarfJeArtikelBaustelle(weeks = [], inventar = []) {
     geplant[k].menge = geplant[k].taeglich
       ? Object.values(geplant[k].jeTag).reduce((s, w2) => s + w2, 0)
       : Math.max(...Object.values(geplant[k].jeTag));
-    //  16.10.2026 · ORDRE DE WILFRID — « les mêmes Einheiten doivent être
+    //  16.10.2026 · ORDRE DE PROPRIETAIRE — « les mêmes Einheiten doivent être
     //  dans le Lager : 60 Meter ATWS au plan s'abgleicht avec 60 + Meter ».
     //  L'unité du plan voyage avec la demande ; elle se comparera à celle de
     //  l'article, et un désaccord SE DIT au lieu de comparer deux nombres
@@ -2613,7 +2656,7 @@ export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], 
       { artikelId: o.artikelId, baustelle: o.baustelle, menge: faellig });
     // ------------------------------------------------------------
     //  n°346 — LA CLÉ PORTE LE FAIT, PAS LA PAIRE À VIE (Wortlaut 166,
-    //  décision de Wilfrid du 26.08 : « Q11) b »).
+    //  décision de Proprietaire du 26.08 : « Q11) b »).
     //
     //  Mesuré le 21.08 : un Vorschlag ACCEPTÉ la veille faisait taire pour
     //  toujours la paire article×Baustelle — la marchandise re-sortie le
@@ -2646,7 +2689,7 @@ export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], 
       grund: o.grund,
       detail: `${faellig} noch draußen — ${vorschlagGrundText(o.grund, o.ende)}.`
         + (o.inPruefung ? ` ${o.inPruefung} bereits zur Prüfung eingereicht.` : ""),
-      // 06.09 (Wilfrid) — les FAITS a cote de la phrase : l ecran les range en grille, la phrase reste pour les bancs.
+      // 06.09 (Proprietaire) — les FAITS a cote de la phrase : l ecran les range en grille, la phrase reste pour les bancs.
       fakten: [["Baustelle", o.baustelle || "—"], ["Menge", faellig], ["Draußen seit", seitTag === "ohne-datum" ? "—" : seitTag],
         ...(o.inPruefung ? [["Zur Prüfung", o.inPruefung]] : [])],
       aktion: { typ: "rueckgabe", artikelId: o.artikelId, baustelle: o.baustelle, menge: faellig },
@@ -2672,7 +2715,7 @@ export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], 
 
   // 3) Ausgeben geplant — le plan prévoit du matériel non (assez) sorti en QR,
   //    pour une Baustelle dont l'Einsatz n'est pas encore terminé.
-  //  16.10.2026 · ORDRE DE WILFRID — « quand un même matériel est dans un même
+  //  16.10.2026 · ORDRE DE PROPRIETAIRE — « quand un même matériel est dans un même
   //  chantier sur une semaine, le Materialmanager ne doit pas hochzählen :
   //  10 Sh2 Scheibe à Frankfurt de lundi à vendredi, c'est 10, pas 50 —
   //  ce sont les mêmes 10 qui restent au chantier ».
@@ -2694,7 +2737,7 @@ export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], 
     const draussenHier = key ? st.jeBaustelle[key] : 0;
     const fehlt = Math.round((g.menge - draussenHier) * 100) / 100;
     if (fehlt <= 0) continue;
-    //  16.10.2026 (ordre de Wilfrid) : la demande parle avec SON unité, et un
+    //  16.10.2026 (ordre de Proprietaire) : la demande parle avec SON unité, et un
     //  plan qui parle Meter contre un article qui compte Stück ne rend pas un
     //  chiffre nu — il nomme le désaccord, pour que le Lager se corrige
     //  (le champ Einheit de l'article est libre) au lieu de comparer faux.
@@ -3014,15 +3057,30 @@ export function materialWochenBericht(inventar, bewegungen, { vonIso = null, bis
     g[sorte] += m;
     const a = invById.get(b.artikelId);
     const pk = b.artikelId;
-    const p = g.posten[pk] || (g.posten[pk] = { artikelId: b.artikelId, name: a ? a.name : b.artikelId, ausgegeben: 0, zurueck: 0, verloren: 0 });
+    const p = g.posten[pk] || (g.posten[pk] = { artikelId: b.artikelId, name: a ? a.name : b.artikelId,
+      einheit: (a && clean(artikelEinheit(a))) || clean(b.einheit) || "", ausgegeben: 0, zurueck: 0, verloren: 0 });
     p[sorte] += m;
   }
   // `offen` = ce qui est ENCORE dehors : sorti, moins rendu, moins perdu.
   // Jamais negatif — un chantier ne tient pas une quantite negative.
   const offenVon = (x) => Math.max(0, Math.round((x.ausgegeben - x.zurueck - x.verloren) * 100) / 100);
+  // 11.11.2026 · revue c-material §17.17 — DES UNITÉS MÉLANGÉES NE FONT PAS
+  // UN NOMBRE (BUGS-947 · S169-4/6). Les quatre nombres de ce rapport sont des
+  // sommes de TOUS les articles d'un chantier : des Stück avec des Meter et
+  // des Rollen. Ils RESTENT (le tri, les seuils et les bancs les lisent), mais
+  // le rapport porte désormais, à côté, ce que chaque unité vaut POUR ELLE —
+  // c'est cela que l'écran montre. Même autorité que `verfolgungKennzahlen`.
+  const jeEinheit = (g, sorte) => mengenJeEinheit(Object.values(g.posten)
+    .map((p) => ({ artikelId: p.artikelId, einheit: p.einheit, menge: p[sorte] }))
+    .filter((p) => (Number(p.menge) || 0) > 0), inventar || []);
   return Object.values(jeBaustelle).map((g) => ({
     ...g, offen: offenVon(g),
     posten: Object.values(g.posten).map((p) => ({ ...p, offen: offenVon(p) })),
+    einheiten: { ausgegeben: jeEinheit(g, "ausgegeben"), zurueck: jeEinheit(g, "zurueck"),
+      verloren: jeEinheit(g, "verloren"),
+      offen: mengenJeEinheit(Object.values(g.posten)
+        .map((p) => ({ artikelId: p.artikelId, einheit: p.einheit, menge: offenVon(p) }))
+        .filter((p) => p.menge > 0), inventar || []) },
   })).sort((a, b) => b.offen - a.offen || String(a.baustelle).localeCompare(String(b.baustelle)));
 }
 
@@ -3415,4 +3473,49 @@ export function maVerlaufWort(x) {
   if (!x) return "";
   if (x.typ === "rueckgabe") return x.quelle === "storno" ? "Ausgabe storniert" : x.quelle === "fehlschlag" ? "Ausgabe fehlgeschlagen" : x.quelle === "teilannahme" ? "nicht angenommen" : "zurückgebracht";
   return x.annahme === "abgelehnt" ? "Übergabe abgelehnt" : "mitgenommen";
+}
+
+// ============================================================
+//  11.11.2026 · REVUE c-material §17.22 — P004-01 (« une pièce se rend
+//  entière ») JUGEAIT AVEC LE JUGE LE PLUS ÉTROIT, ET NE GARDAIT QU'UNE
+//  PORTE SUR QUATRE.
+//
+//  ① LE JUGE. La règle demandait `normEinheit(einheit) === "stück"`.
+//  `normEinheit` (l. 142) ne connaît que quatre formes — « stk », « stück »,
+//  « stueck », « st » — et elle NE PLIE PAS les accents. La table des
+//  familles (`einheitFamilie`, materialName.js), que la maison a elle-même
+//  nommée « l'élargissement de `normEinheit` », en connaît huit : « stck »,
+//  « stuck » (le mot sans tréma, tel qu'on le tape vite), « stuecke »,
+//  « stucke », « pcs ». Un article écrit « Stck » ou « Stuck » échappait donc
+//  à la règle : on pouvait rendre 0,5 pièce, et c'était ÉCRIT.
+//
+//  ② LES PORTES. La règle vivait dans `rueckgabeEinreichen` SEULE — le retour
+//  du Mitarbeiter. Le comptoir (`bewegungBuchen`, les deux sens) et la perte
+//  (`verlustBuchen`) ne la portaient pas : une demi-pièce pouvait sortir du
+//  Lager, y rentrer, ou être déclarée perdue. Même geste, même marchandise,
+//  même règle — c'est le balayage de famille de la maison (§17.12).
+//  La phrase est celle qui existait déjà : aucune phrase neuve n'entre.
+//
+//  Le juge est ICI, en un seul endroit, pour que les quatre portes et l'écran
+//  du Mitarbeiter lisent la même règle (leçon du n°288 : « une règle, un texte »).
+// ============================================================
+
+/** Vrai si l'article se compte en PIÈCES, toutes les formes de la table. */
+export const istStueckArtikel = (artikel) => einheitFamilie(artikelEinheit(artikel)) === "stück";
+
+/** Le motif de refus d'une quantité fractionnaire sur un article en pièces,
+ *  ou « » quand la quantité est recevable. Une longueur garde ses décimales. */
+export function stueckGanzFehler(artikel, menge) {
+  // §17.28 : UNE autorité, et elle juge une UNITÉ (materialName.js). Ici, celle
+  // de la FICHE ; `bewegung.js` lui passe celle de la LIGNE de Verbrauch.
+  return stueckGanzFehlerEinheit(artikelEinheit(artikel), menge);
+}
+// Verdict A (bus …2zfy) : P034-02 dans le juge de §17.22. Aux portes de RETOUR
+// (Rückgabe, Rückgabe-Einreichung, Transfer), le reste exact d'une ancienne
+// demi-pièce passe ; toute autre demi-pièce reste refusée avec la même phrase.
+export function stueckRestFehler(artikel, menge, rest) {
+  const f = stueckGanzFehler(artikel, menge);
+  if (!f) return f;
+  const m = Number(menge), r = Number(rest);
+  return Number.isFinite(r) && r > 0 && Math.abs(m - r) <= 1e-9 ? "" : f;
 }

@@ -8,6 +8,7 @@
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import PdfSeiten from "../../../components/PdfSeiten.jsx";
+import { stilEinsetzen as datencenterZieleStil } from "../datencenterZieleStil.js"; datencenterZieleStil();   // M3.css-fuhrpark-kw 12.11 : cibles 44 px (🗑, Suche) à 768/820, posées une fois dans <head> au chargement du module (aucun fichier de plus dans dist/assets ; pas de hook : les bancs appellent la vue comme une fonction)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";
 import { DROLE_LABEL, darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
@@ -53,7 +54,7 @@ import { geraeteTextIndex, textFuerEintraege } from "../textExtraktion.js";
 import { kaestenAusWochen } from "../../ln/postfachAdapter.js";
 import { ortMelden } from "../../../lib/navigation/ort.js";
 import { empreinte } from "../../../lib/navigation/adresse.js";
-import { isoDay } from "../../../lib/dates.js";
+import { isoDay } from "../../../lib/dates.js"; import DomaenenPostfach from "../../postfachDomaenen/DomaenenPostfach.jsx"; import { schalterAn } from "../../../data/backendFlag.js"; import { POSTFACH_SCHALTER } from "../../postfachDomaenen/logik.js";   // T39 : la boîte par domaine, AUS par défaut
 
 /** Le texte se lit par paquets bornés : un clic ne lance jamais l'OCR de
  *  tout le centre (« le chargement se paie avant la montre »). */
@@ -307,7 +308,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
   //  posee `geloescht` etait carrement HORS du `<select>` (BEARB_STATUS,
   //  datencenter/logic.js, n en compte que quatre) — le statut existait, la
   //  case pour en revenir n existait pas. C est le meme mensonge que la
-  //  Kraftstoff-Karte de Wilfrid : un etat qu on peut poser et pas defaire.
+  //  Kraftstoff-Karte de Proprietaire : un etat qu on peut poser et pas defaire.
   //  Le geste porte donc son propre bouton, la ou la piece se voit, et il
   //  appelle la porte NOMMEE — pas l homonyme.
   // ------------------------------------------------------------
@@ -345,7 +346,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
       gefahr: true,
       // 04.09.2026, ronde des audits · A2-38 — le code se décrivait lui-même
       // comme TERMINAL (garde G8, rouge), et la boîte ne le disait pas. La
-      // règle de Wilfrid demande les DEUX moitiés : « Bist du sicher ? » ET la
+      // règle de Proprietaire demande les DEUX moitiés : « Bist du sicher ? » ET la
       // phrase qui nomme l'irréversible. `statusEntfernen` n'a pas de
       // corbeille (audit §0.3) : ni le suivi, ni QUI l'avait posé, ni QUAND ne
       // reviennent — seule une nouvelle saisie peut les recréer.
@@ -474,7 +475,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
               trois écrans : la place et l'entrée de menu du centre ne bougent
               pas (« les menus existants ne bougent pas »). Le compte de
               « Zu klären » est celui des trois files qu'il porte. */}
-          <div className="dc-blicke no-print" role="tablist" data-anker="datencenter.blicke">
+          <DomaenenPostfach drole={drole} an={schalterAn(POSTFACH_SCHALTER)} /><div className="dc-blicke no-print" role="tablist" data-anker="datencenter.blicke">
             {/* Une prise LITTÉRALE par onglet (`anker`) : chaque onglet est la
                 porte d'un regard au registre des écrans, et une porte se vise
                 par son nom écrit, jamais par un gabarit. */}

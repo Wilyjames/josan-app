@@ -6,7 +6,7 @@
 // ouvert, et prend 57 à 59 % du cadre pendant que la liste de l'onglet coupe ses titres — à verdir par
 // HOTFIX-TEAM-CSS/5-dispoteam-rechtes-feld-ohne-faden.patch
 // ============================================================
-//  HOTFIX-TEAM-CSS-5 (Wilfrid, 11.11.2026 : « 3 volet droit Team — Wähle einen Chat aus vide et trop large sur un onglet sans fil ») —
+//  HOTFIX-TEAM-CSS-5 (Proprietaire, 11.11.2026 : « 3 volet droit Team — Wähle einen Chat aus vide et trop large sur un onglet sans fil ») —
 //  banc NAVIGATEUR (Chromium, Vite), scène browser/rechts.jsx (TeamChat RÉEL en mode démo, coque complète avec la barre latérale, feuilles réelles, aucun réseau).
 //  Vu dans l'app bâtie (monde de banc, Einsatzleitung) : à 1900×980 le volet droit prend 918 px sur 1548 (59 %) et la liste 630 ;
 //  à 1440×900, 632 px sur 1108 (57 %) et la liste 476 — sur Meldungen, Postfach, Aufgaben, Anträge ET Anforderung.
@@ -42,6 +42,12 @@ async function messen(width, height, reiter) {
   const page = await browser.newPage({ viewport: { width, height } });
   await page.route("**/*", (r) => { const u = new URL(r.request().url()); if (u.hostname === "127.0.0.1" || u.protocol === "data:") return r.continue(); fremd.push(u.href); return r.abort(); });
   await page.goto(basis + SEITE);
+  // HOTFIX 11.11 (rubriques de Team, A.hotfix-team-rubriken) : Team s'ouvre désormais BARRE DE RUBRIQUES REPLIÉE au bureau et sur
+  // tablette (ordre de Proprietaire : « ça s'ouvre avec les menus cachés »). Le banc fait donc ce que la personne fait : il montre la
+  // barre par le geste nommé (le chevron près de « Chats », aria-expanded) avant de choisir un onglet. Rien n'est jugé ici-dessus ;
+  // ce que ce banc mesure, une fois l'onglet ouvert, est inchangé.
+  await page.waitForSelector('#komm-maquette.teamapp [data-anker^="team.kopf.umschalten."]', { timeout: 90000 });
+  await page.evaluate(() => { const k = document.querySelector('#komm-maquette.teamapp [data-anker^="team.kopf.umschalten."]'); if (k && k.getAttribute("aria-expanded") === "false") k.click(); });
   await page.waitForSelector("#komm-maquette.teamapp #rail", { timeout: 90000 });
   await page.click(`[data-anker="team.rail.${reiter}"]`);
   await page.waitForTimeout(500);

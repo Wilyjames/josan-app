@@ -42,6 +42,14 @@ export const MA_FAUL = [
   "src/modules/anschlaege/components/MaAnschlaege.jsx",
   "src/modules/material/components/MaterialMaBereich.jsx",
   "src/modules/maTeamB1/TeamMaB1.jsx",
+  // M1.ba-10 (11.11.2026) : les écrans faul que le MA rend depuis — mesuré au banc local, Tank et Material tombaient hors ligne
+  // (« Failed to fetch dynamically imported module »). Banc : src/modules/pwa/__tests__/ba10-ma-vorrat-vollstaendig.test.js.
+  "src/modules/maB3/KraftstoffEinstieg.jsx",
+  "src/modules/maB3/MaterialMaEinstieg.jsx",
+  "src/modules/chat/maKanaele/MaTeamKanaele.jsx",
+  "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
+  "src/modules/ma-profil/ProfilMaquette.jsx",
+  "src/modules/smart/components/LageMitarbeiter.jsx",
 ];
 
 export const MARKE = "[] /*__MA_VORRAT__*/"; export const MARKE_BUILD = "[] /*__BUILD_ASSETS__*/";   // audit2 perf P3 (10.11.2026) : la liste des fichiers /assets/ de ce build, pour le ménage du cache (public/sw.js, zuVielAssets)

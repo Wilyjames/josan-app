@@ -3,11 +3,11 @@
 //  d'INSTRUMENT trouves dans le suivi 1 : (1) le semis S38 avait pioche
 //  « Hayreddin Öztürk » (present au datalist k2-manames mais refuse par
 //  darfEingeplantWerden — le datalist n'est pas la verite des fiches
-//  valides) : on retente avec « Daniel Frei », fiche confirmee active
+//  valides) : on retente avec « Dorian Frei », fiche confirmee active
 //  aujourd'hui (document medical, dropdown Verwaltung) ; (2) le clic de
 //  purge S39 cherchait « frei » dans le texte de la LIGNE ARCHIVEE —
 //  cette ligne ne repete pas le nom (le panneau est deja filtre sur
-//  Daniel Frei), elle ne montre que le type de document : on prend la
+//  Dorian Frei), elle ne montre que le type de document : on prend la
 //  ligne UNIQUE (compteur « (1) » deja lu au suivi 1), sans filtre de nom.
 // ============================================================
 import { assurerAdministrator, naviZu, aufDerMaison } from "./_a9-navi.mjs";
@@ -54,7 +54,7 @@ async function frageBox(page, o, { texte, confirmer }) {
 export const probe = {
   nom: "s38-s39-konf2-voie3-suivi2",
   braucht: "sitzung",
-  origine: "KONF2 05.09 21h35 — suivi2 : S38 semis avec Daniel Frei, S39 purge sur la ligne archivee unique",
+  origine: "KONF2 05.09 21h35 — suivi2 : S38 semis avec Dorian Frei, S39 purge sur la ligne archivee unique",
   joue: async (page, o) => {
     const akteS38 = [];
     const akteS39 = [];
@@ -64,7 +64,7 @@ export const probe = {
     if (!maison.ok) { o.mesure("akte_s38_v3", akteS38); o.mesure("akte_s39_v3", akteS39); return; }
     o.ok(await assurerAdministrator(page, o), "role Administrator actif au depart");
 
-    // ---- S38 : semis avec Daniel Frei sur une ligne NEUVE de B-A2-04.
+    // ---- S38 : semis avec Dorian Frei sur une ligne NEUVE de B-A2-04.
     let ligneCible = null;
     try {
       const navW = await naviZu(page, o, "PLANUNG", "Wochenplan");
@@ -89,7 +89,7 @@ export const probe = {
           const inp = derniere && derniere.querySelector("td:nth-child(2) input");
           if (!inp) return { ok: false, motif: "champ introuvable", nRows: rows.length };
           const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
-          setter.call(inp, "Daniel Frei");
+          setter.call(inp, "Dorian Frei");
           inp.dispatchEvent(new Event("input", { bubbles: true }));
           inp.dispatchEvent(new Event("blur", { bubbles: true }));
           return { ok: true };
@@ -104,15 +104,15 @@ export const probe = {
           return inp ? inp.value : null;
         });
         const cActuel = await corps(page);
-        const refuse = /Daniel Frei\s*kann nicht eingeplant werden/i.test(cActuel);
+        const refuse = /Dorian Frei\s*kann nicht eingeplant werden/i.test(cActuel);
         o.mesure("s38_v3_seed", { addOk, pose, relu, refuse });
-        if (relu === "Daniel Frei" && !refuse) ligneCible = "Daniel Frei";
+        if (relu === "Dorian Frei" && !refuse) ligneCible = "Dorian Frei";
         akteS38.push({
-          akt: "SUIVI2 SEMIS — « + Mitarbeiter » sur une ligne neuve de B-A2-04, saisie « Daniel Frei » (fiche confirmee active aujourd'hui), attente longue avant lecture",
+          akt: "SUIVI2 SEMIS — « + Mitarbeiter » sur une ligne neuve de B-A2-04, saisie « Dorian Frei » (fiche confirmee active aujourd'hui), attente longue avant lecture",
           bildschirm: "Wochenplan — Kasten B-A2-04",
-          knopf: `+ Mitarbeiter(${JSON.stringify(addOk)}) → saisie « Daniel Frei »`,
+          knopf: `+ Mitarbeiter(${JSON.stringify(addOk)}) → saisie « Dorian Frei »`,
           gelesen: `valeur relue: « ${relu} » ; refus detecte: ${refuse}`,
-          verdikt: ligneCible ? "VERT (semis) — « Daniel Frei » accepte, ligne non confirmee prete" : `ROUGE — semis echoue (relu: ${relu}, refuse: ${refuse})`,
+          verdikt: ligneCible ? "VERT (semis) — « Dorian Frei » accepte, ligne non confirmee prete" : `ROUGE — semis echoue (relu: ${relu}, refuse: ${refuse})`,
         });
       }
     } catch (e) {
@@ -188,7 +188,7 @@ export const probe = {
     o.mesure("akte_s38_v3", akteS38);
 
     // ---- S39 : purge sur la ligne archivee UNIQUE (pas de filtre de nom,
-    // le panneau Dokumente & Scheine est deja scope a Daniel Frei).
+    // le panneau Dokumente & Scheine est deja scope a Dorian Frei).
     try {
       await profilWechseln(page, o, "Administrator");
       const navD = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
@@ -197,9 +197,9 @@ export const probe = {
       if (navD.ok) {
         await o.attendre(1500);
         await page.evaluate(() => {
-          const sel = [...document.querySelectorAll("select.inp")].find((s) => [...s.options].some((op) => /Daniel Frei/.test(op.textContent || "")));
+          const sel = [...document.querySelectorAll("select.inp")].find((s) => [...s.options].some((op) => /Dorian Frei/.test(op.textContent || "")));
           if (!sel) return;
-          const opt = [...sel.options].find((op) => /Daniel Frei/.test(op.textContent || ""));
+          const opt = [...sel.options].find((op) => /Dorian Frei/.test(op.textContent || ""));
           const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
           setter.call(sel, opt.value); sel.dispatchEvent(new Event("change", { bubbles: true }));
         });
@@ -216,7 +216,7 @@ export const probe = {
           if (!det) return { ok: false, motif: "aucun <details> archive" };
           const items = [...det.querySelectorAll(".kf-item")];
           if (!items.length) return { ok: false, motif: "0 ligne archivee", nItems: 0 };
-          const item = items[0]; // panneau deja filtre sur Daniel Frei — pas d'autre filtre a appliquer
+          const item = items[0]; // panneau deja filtre sur Dorian Frei — pas d'autre filtre a appliquer
           const btn = [...item.querySelectorAll("button")].find((b) => /Endgültig löschen/i.test(b.innerText || ""));
           if (!btn) return { ok: false, motif: "bouton Endgültig löschen introuvable sur la ligne unique", ligneTexte: (item.innerText || "").slice(0, 200) };
           btn.scrollIntoView({ block: "center" }); btn.click();
@@ -245,11 +245,11 @@ export const probe = {
       }
       o.mesure("s39_v3_verlauf_apres_purge", { verlaufApresPurge, nomFuit });
       akteS39.push({
-        akt: "SUIVI2 — Dokumente & Scheine > Daniel Frei > Archivierte Dokumente, ligne UNIQUE (deja comptee « (1) » au passage precedent, pas de filtre de nom applique sur la ligne elle-meme), « 🗑 Endgültig löschen », motif, OK — purge REELLE",
+        akt: "SUIVI2 — Dokumente & Scheine > Dorian Frei > Archivierte Dokumente, ligne UNIQUE (deja comptee « (1) » au passage precedent, pas de filtre de nom applique sur la ligne elle-meme), « 🗑 Endgültig löschen », motif, OK — purge REELLE",
         bildschirm: "Dokumente & Scheine — Archivierte Dokumente → boite → Verlauf",
         knopf: cliquePurge ? `🗑 Endgültig löschen(${JSON.stringify(cliquePurge)}) → motif → OK(${JSON.stringify(reponsePurge && reponsePurge.resultat)})` : "condition prealable manquante",
         gelesen: `archive avant: ${archiveAvant} ; archive apres: ${archiveApres} ; Verlauf: ${JSON.stringify(verlaufApresPurge)} ; nom de fichier lisible pres de la ligne de purge: ${nomFuit}`,
-        verdikt: (cliquePurge && cliquePurge.ok && reponsePurge && reponsePurge.resultat && reponsePurge.resultat.ok && archiveApres === "aucune section archivee (liste vide)") ? "VERT — purge reelle executee, l'archive de Daniel Frei est desormais vide" : "ROUGE — la purge n'a pas abouti comme attendu",
+        verdikt: (cliquePurge && cliquePurge.ok && reponsePurge && reponsePurge.resultat && reponsePurge.resultat.ok && archiveApres === "aucune section archivee (liste vide)") ? "VERT — purge reelle executee, l'archive de Dorian Frei est desormais vide" : "ROUGE — la purge n'a pas abouti comme attendu",
       });
     } catch (e) {
       akteS39.push({ akt: "SUIVI2 S39 — purge", bildschirm: "Dokumente & Befähigungen", knopf: "n/a", gelesen: `EXCEPTION: ${String(e).slice(0, 250)}`, verdikt: "ROUGE — exception" });

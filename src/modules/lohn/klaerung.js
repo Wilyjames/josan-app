@@ -92,7 +92,7 @@ export const offeneFaelleImMonat = (liste, monat) =>
   offeneFaelle(liste).filter((f) => !monat || f.monat === monat);
 
 // ============================================================
-//  05.09.2026 — DÉCISION 26b DE WILFRID : UN CAS A UN NUMÉRO LISIBLE.
+//  05.09.2026 — DÉCISION 26b DE PROPRIETAIRE : UN CAS A UN NUMÉRO LISIBLE.
 //
 //  MESURÉ (12.fix.json, question 2) : « L'app ne porte AUCUN numéro lisible :
 //  l'id d'un cas est un crypto.randomUUID (rid()), et il n'apparaît nulle part
@@ -211,7 +211,7 @@ export const naechsteNummer = (liste, monat) => {
 //  horloge, NI tâche de fond, NI cloche de relance : le cahier demande qu'un
 //  cas en retard SE VOIE, pas qu'il agisse. Écrire une relance automatique
 //  serait trancher une règle de conduite (« au bout de combien de temps
-//  relance-t-on l'Einsatzleitung ? ») que Wilfrid n'a pas tranchée — et un
+//  relance-t-on l'Einsatzleitung ? ») que Proprietaire n'a pas tranchée — et un
 //  statut qui bougerait tout seul est exactement la signature d'échec nommée
 //  par le cahier (« le cas se ferme seul à l'échéance »).
 //
@@ -238,7 +238,7 @@ export const ueberfaelligeFaelle = (liste, heute = null) =>
   offeneFaelle(liste).filter((f) => istUeberfaellig(f, heute));
 
 // ============================================================
-//  03.09.2026 — WILFRID TRANCHE (Q1) : UN EINSATZ DONT LA DATE EST
+//  03.09.2026 — PROPRIETAIRE TRANCHE (Q1) : UN EINSATZ DONT LA DATE EST
 //  ILLISIBLE N'EST PLUS INVISIBLE.
 //
 //  LA GARDE DES DATES NE BOUGE PAS. `lib/dates.js#dayDate` rend `null`
@@ -412,7 +412,7 @@ const monatFreigeraeumt = async (liste, f, akteur) => {
 };
 
 // ============================================================
-//  04.09.2026 — WILFRID TRANCHE : TOUTE DÉCISION TRANCHÉE RESTE RÉVISABLE.
+//  04.09.2026 — PROPRIETAIRE TRANCHE : TOUTE DÉCISION TRANCHÉE RESTE RÉVISABLE.
 //
 //  « für Lohn freigegeben » est le dernier mot du circuit — et il ne parle pas
 //  que du cas : `offeneFaelleImMonat` (plus haut) le lit, et la clôture du mois
@@ -492,11 +492,11 @@ const _roh = {
     const schon = offeneFaelle(alt).find((x) => x.name === clean(name)
       && (x.monat || "") === (clean(monat) || "") && (x.schicht || "") === (clean(schicht) || "")
       && x.grund === clean(grund));
-    if (schon) return schon; const fallId = rid(), nm = clean(monat) || isoDay(new Date()).slice(0, 7), lokal = naechsteNummer(alt, nm);   // paie E3 : l'id d'abord — la RPC est idempotente par cas
+    if (schon) return schon; const fallId = rid(), nm = clean(monat) || isoDay(new Date()).slice(0, 7), lokal = await fallNummerVergeben(alt, nm, [clean(name), clean(schicht), clean(grund)]);   // paie E3 : l'id d'abord — la RPC est idempotente par cas
     const f = { id: fallId, name: clean(name), monat: clean(monat) || "",
       schicht: clean(schicht) || "", grund: clean(grund),
       // Le numéro naît AVEC le cas — jamais recalculé ensuite.
-      nummer: nummerWaehlen(lokal, await serverNummer(fallId, nm), alt.map((x) => x && x.nummer)),   // paie E3 : le numéro du serveur s'il répond et s'il est sûr, sinon celui du client (comme hier)
+      nummer: await nummerVomServer(nummerWaehlen(lokal, await serverNummer(fallId, nm), alt.map((x) => x && x.nummer)), lokal, () => fallNummerVergeben(alt, nm, [clean(name), clean(schicht), clean(grund)])),   // paie E3 + LOT G 3 : le numéro de la RPC E3 s'il est sûr ; sinon `nummer_ziehen` (interrupteur nummern_server) ; sinon — hors ligne, AUS, absent — le numéro du client, à l'octet
       // Une échéance illisible n'est pas une échéance : on n'en garde aucune
       // plutôt qu'une fausse (même règle que `lib/dates.js#dayDate`).
       frist: /^\d{4}-\d{2}-\d{2}$/.test(clean(frist)) ? clean(frist) : "",
@@ -506,7 +506,7 @@ const _roh = {
       entscheidung: null, geklaertVon: null, geklaertTs: null,
       freigegebenVon: null, freigabeTs: null,
       von: akteur || "Lohn", createdAt: new Date().toISOString() };
-    await sSet(LOHN_KLAERUNG_KEY, [...alt, f]);
+    await sSet(LOHN_KLAERUNG_KEY, [...alt, f]); fallNummerErledigt(f.nummer, [f.name, f.schicht, f.grund]);
     await klaerungSpur("lohnklaerung_angelegt", f,
       // 18.10.2026 · train 4 — le motif exigé (l.480) voyage au premier étage
       // de la ligne (l'enveloppe le porte déjà, l.363) ; details le garde.
@@ -521,7 +521,7 @@ const _roh = {
     const alt = await _roh.liste();
     const f = alt.find((x) => x.id === id);
     if (!f) throw new Error("Fall nicht gefunden");
-    if (f.status === FREI) throw new Error("Bereits für Lohn freigegeben");
+    if (f.status === FREI) throw new Error("Bereits für Lohn freigegeben"); if (f.verworfen) throw new Error(tt("Fall verworfen")); if (f.status === "geklärt") throw new Error("Inzwischen entschieden (Status: geklärt) — bitte neu laden");   // PR-gf-c-09 (11.11) : un cas décidé ne retombe pas en « Frage gesendet » depuis un écran périmé
     // ============================================================
     //  24.10.2026 · GATE SWEEP ① — LA MÊME QUESTION REJOUÉE RÉÉCRIVAIT SON
     //  HEURE. L'id déterministe de la cloche (plus bas) empêchait le second
@@ -609,7 +609,7 @@ const _roh = {
     // fichier (« Der Fall ist bereits verworfen », « … ist nicht verworfen »)
     // disent autre chose. Inventer une phrase neuve qui redit ce qu'une clef
     // traduite dit déjà serait une dette inutile.
-    if (f.verworfen) throw new Error(tt("Fall verworfen"));
+    if (f.verworfen) throw new Error(tt("Fall verworfen")); if (f.status === "geklärt" && f.entscheidung === clean(entscheidung)) return f;   // PR-lohn-c-03 / PR-gf-c-09 (11.11) : le même « geklärt » rejoué n'écrit pas deux fois
     const neu = { ...f, entscheidung: clean(entscheidung),
       geklaertVon: akteur || "Lohn", geklaertTs: new Date().toISOString(),
       status: "geklärt" };
@@ -674,7 +674,7 @@ const _roh = {
   },
 
   // ============================================================
-  //  04.09.2026 — WILFRID TRANCHE : UN CAS OUVERT PAR ERREUR S'ÉCARTE
+  //  04.09.2026 — PROPRIETAIRE TRANCHE : UN CAS OUVERT PAR ERREUR S'ÉCARTE
   //  (audit ENTSCHEIDUNGEN-OHNE-RUECKWEG, ligne 91).
   //
   //  CE QUI ÉTAIT MESURÉ : `anlegen` (plus haut) ouvre un cas d'un clic —
@@ -707,7 +707,7 @@ const _roh = {
     const f = alt.find((x) => x.id === id);
     if (!f) throw new Error("Fall nicht gefunden");
     if (f.verworfen) throw new Error(tt("Der Fall ist bereits verworfen"));
-    if (f.status === FREI) throw new Error(tt("Bereits für Lohn freigegeben"));
+    if (f.status === FREI) throw new Error(tt("Bereits für Lohn freigegeben")); const erwartet = arguments.length > 5 ? arguments[5] : null; if (erwartet != null && f.status !== erwartet) throw new Error("Der Fall wurde inzwischen bearbeitet (Status: " + f.status + ") — bitte neu laden");   // PR-lohn-c-04 (11.11) : l'écran dit le statut qu'il a vu (6e argument, hors signature : le Wächter des portes la garde à 5) ; écarter un cas « geklärt » reste permis quand on le voit (S166-7)
     const mv = await monatVerriegelt(f.monat);
     if (mv) throw new Error(mv);
     const jetzt = new Date().toISOString();
@@ -779,3 +779,38 @@ export const offeneFaelleFuerPerson = (liste, monat, name) => {
   if (!clean(name)) return offen;
   return offen.filter((f) => !clean(f.name) || gleicherName(f.name, name));
 };
+
+// ============================================================
+//  11.11.2026 · LOT G 3 — LE NUMÉRO D'UN CAS NEUF EST DEMANDÉ AU SERVEUR.
+//  `naechsteNummer` (le plus haut du mois + 1) reste l'autorité du REPLI et
+//  donne le plancher : le serveur (nummer_ziehen, 20261111107000) ne rend
+//  jamais un numéro déjà posé. Interrupteur AUS, fonction absente, hors ligne :
+//  le numéro local d'avant, à l'octet (lib/serverNummer.js).
+//  Le même geste rejoué par le repository (collision → relecture → rejeu)
+//  porte la même demande, donc le même numéro.
+//  Banc : src/__tests__/lot-g-1111/server-nummer.test.js
+// ============================================================
+import { nummerZiehen, anfrageFuer, anfrageErledigt } from "../../lib/serverNummer.js";
+const fallSignatur = (monat, teile) => "lohnklaerung|" + monat + "|" + JSON.stringify(teile || []);
+export async function fallNummerVergeben(liste, monat, teile) {
+  const lokal = naechsteNummer(liste, monat);
+  const m = NUMMER_RE.exec(lokal);
+  const lauf = await nummerZiehen({ domaene: "lohnklaerung", bereich: m[1], boden: Number(m[2]) - 1, anfrage: anfrageFuer(fallSignatur(m[1], teile)) });
+  return lauf ? fallNummerText(m[1], lauf) : lokal;
+}
+export function fallNummerErledigt(nummer, teile) {
+  const m = NUMMER_RE.exec(clean(nummer));
+  if (m) anfrageErledigt(fallSignatur(m[1], teile));
+}
+// ============================================================
+//  11.11.2026 · LOT G × paie E3 — DEUX SOURCES SERVEUR, UN SEUL NUMÉRO.
+//  La RPC d'E3 (`lohn_klaerung_nummer_vergeben`, par cas) d'abord : si elle rend
+//  un numéro sûr pour la liste (`nummerWaehlen`), on le garde. Sinon (migration
+//  pas posée, hors ligne, refus) `nummer_ziehen` du lot G, derrière son
+//  interrupteur `nummern_server` (AUS par défaut). Les deux muets : le numéro
+//  du client, exactement celui d'hier.
+//  Banc : src/__tests__/lot-g-1111/klaerung-nummer-zwei-quellen.test.js
+// ============================================================
+export async function nummerVomServer(gewaehlt, lokal, ziehen) {
+  return gewaehlt !== lokal ? gewaehlt : ziehen();
+}

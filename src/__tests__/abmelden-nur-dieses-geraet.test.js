@@ -1,7 +1,7 @@
 // ============================================================
 //  24.09.2026 · « ABMELDEN » FERME L'APPAREIL COURANT, PAS LE COMPTE.
 //
-//  DÉCISION DE WILFRID (24.09, question « Abmelden ») : « Appareil courant ».
+//  DÉCISION DE PROPRIETAIRE (24.09, question « Abmelden ») : « Appareil courant ».
 //
 //  LE FAIT. `AuthGate.signOut` appelait `supabase.auth.signOut()` SANS
 //  argument, et `@supabase/auth-js` 2.110.2 prend alors la portée `global` :
@@ -208,14 +208,16 @@ describe("A · chaque départ de la personne ferme l'appareil courant", () => {
     expect(etat.abmeldungen).toEqual([[{ scope: "local" }]]);
   });
 
-  it("②bis le compte DÉSACTIVÉ (aktiv:false) montre le même écran, et le même départ local", async () => {
+  it("②bis le compte DÉSACTIVÉ (aktiv:false) montre l'écran-porte, avec SON texte (M1.ba-08, 31 #10), et le même départ local", async () => {
     // Le compte désactivé n'a pas de déconnexion automatique côté écran :
     // c'est la personne qui clique. La révocation d'un compte désactivé
     // n'appartient pas à ce bouton (voir `admin-accounts`, action setActive).
     const etat = supabaseFeint({ profil: { ...PROFIL, aktiv: false } });
     const { rendre } = monte();
     const ecran = await jusquAuBout(rendre);
-    expect(textes(ecran).join(" | ")).toContain(tt("Konto noch nicht freigeschaltet"));
+    // M1.ba-08 11.11 (Audit K4 31 #10) : « noch nicht freigeschaltet … keiner Rolle zugeordnet » était FAUX pour un compte désactivé.
+    expect(textes(ecran).join(" | ")).toContain(tt("Dieses Konto wurde deaktiviert"));
+    expect(textes(ecran).join(" | ")).not.toContain(tt("keiner Rolle zugeordnet"));
     await bouton(ecran, "Abmelden").props.onClick();
     expect(etat.abmeldungen).toEqual([[{ scope: "local" }]]);
   });
@@ -248,6 +250,9 @@ describe("A · chaque départ de la personne ferme l'appareil courant", () => {
     const ecran = rendre();
     const champ = cherche(ecran, (p) => typeof p.onChange === "function" && "value" in p);
     champ.props.onChange({ target: { value: "MeinNeuesPasswort1" } });
+    // M1.ba-08 (11.11, Audit K4 31 #14) : l'écran demande la répétition — même saisie dans le second champ.
+    const wiederholen = cherche(rendre(), (p) => p["aria-label"] === "Passwort wiederholen");
+    wiederholen.props.onChange({ target: { value: "MeinNeuesPasswort1" } });
     const form = cherche(rendre(), (p) => typeof p.onSubmit === "function");
     await form.props.onSubmit({ preventDefault() {} });
     expect(etat.abmeldungen, "le changement de mot de passe ferme toutes les sessions du compte")

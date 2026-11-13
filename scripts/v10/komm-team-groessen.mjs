@@ -1,5 +1,5 @@
 // KOMM 08.11.2026 — RESPONSIVE de « Team » (Kommunikation, côté Dispo), sur le modèle de
-// ma-groessen.mjs. Wilfrid : « Team remplace Showroom et Mitteilungen » (Anträge
+// ma-groessen.mjs. Proprietaire : « Team remplace Showroom et Mitteilungen » (Anträge
 // garde sa carte, 00:42Z) ; tout doit
 // être responsive, quelle que soit la taille de l'écran.
 // Lance `vite` en développement (harnais `?dev=dispo` : compte Disposition/master et données
@@ -17,7 +17,7 @@
 //      (ni « Team online », ni bandeau, ni Gruppen au-dessus), et le chat est visible au PREMIER
 //      écran (page en haut) : au moins 240 px du chat dans la fenêtre, sur toute taille ≥ 700 px de haut.
 // Usage : node scripts/v10/komm-team-groessen.mjs (code 0 = 0 défaut).
-import { chromium } from "playwright";
+import { chromium } from "../lib/playwright-garde.mjs";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 

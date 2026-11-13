@@ -123,19 +123,19 @@ describe("N1 · étage 2 : l'hôte écrit, relit et juge par `go`", () => {
     expect(APP).toMatch(/import \{[^}]*adresseBauen[^}]*\} from "\.\.\/lib\/navigation\/adresse\.js"/);
     expect(APP).toMatch(/window\.history\.pushState\(\{josanOrt:pfad\}/);
     expect(APP).toMatch(/window\.addEventListener\("popstate",an\)/);
-    expect(APP).toMatch(/ortAnwendenRef\.current\(adresseLesen\(window\.location\.pathname\)\)/);
+    expect(APP).toMatch(/ortAnwendenRef\.current\(adresseLesen\(window\.location\.pathname\)(,true)?\)/);   // u-app1-h : P040-03, le Retour se dit (,true)
   });
 
   it("après une relecture, le geste suivant POSE une entrée au lieu de remplacer", () => {
     // TÉMOIN, vu au navigateur le 07.10 : sans ce drapeau, le premier geste
     // après un chargement sur une adresse remplaçait l'entrée, et Retour
     // depuis un dossier quittait la page au lieu de revenir au Wochenplan.
-    const anwenden = APP.slice(APP.indexOf("const ortAnwenden=(a)=>{"), APP.indexOf("const ortAnwendenRef="));
+    const anwenden = APP.slice(APP.indexOf("const ortAnwenden=(a"), APP.indexOf("const ortAnwendenRef="));
     expect(anwenden).toMatch(/ortGeschrieben\.current=true;/);
   });
 
   it("une adresse n'est pas un droit : la relecture passe par `go`", () => {
-    expect(APP).toMatch(/if\(a\.view!==view&&!go\(a\.view\)\)/);
+    expect(APP).toMatch(/if\(a\.view!==view&&(\(\(zurueck&&rechtNochDa\(\)&&!allow\.includes\(a\.view\)\)\|\|)?!go\(a\.view\)\)/);   // u-app1-h : P040-03 — un Retour vers une vue hors du profil est refusé SANS go (pas de toast ni de trace) ; tout le reste passe par go
   });
 
   it("le mode client garde son piège : ses entrées d'historique ne sont pas relues", () => {

@@ -31,7 +31,7 @@
 //  AUCUN NOMBRE DANS UNE PHRASE. Les comptes vivent dans leur pastille, à
 //  côté du mot ; les phrases restent nues et traduisibles.
 // ============================================================
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useInsertionEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query"; import { nkListeNachGeste, nkGesteWort } from "../nkGeste.js";   // R3.4 Q1
 import { tt } from "../../../i18n.js";
@@ -43,6 +43,7 @@ import {
   NK_MASSNAHME_ART, nkStatus, nkSichtbarFuer, nkAlleMassnahmenGemeldet, nkSchritteVorAbschluss, NK_STATUS_WORT, NK_FEHLT_WORT, NK_SCHWERE_WORT, NK_ART_WORT, nkSichtbareMassnahmen, nkWirksamkeitWort,
 } from "../../../lib/audit/nichtkonformitaeten.js";
 import { NK_BEREICH } from "../rechte.js";
+import { stilEinsetzen as nkInfoZielStil } from "./nkInfoZielStil.js";   // M3.css-cibles-2 (12.11.2026, wagon W5c) : la zone de 44 px du « ⓘ », posée dans <head> (aucun fichier de plus dans dist/assets)
 
 /** Le mot de chaque état. Le statut est DÉRIVÉ du dossier ; cette table ne
  *  fait que le dire en allemand, et `tt` le dit dans les cinq autres. */
@@ -134,6 +135,7 @@ export default function NkRegister({
   drole = "", person = null, schreibRechte = null,
   baustellen = [], mitarbeiter = [], toast = null,
 }) {
+  useInsertionEffect(() => { nkInfoZielStil(); }, []);   // M3.css-cibles-2 (12.11.2026, wagon W5c) : posée avant la mise en page, une seule fois (patron de gemeinsam/ModulSuche.jsx)
   const qc = useQueryClient();
   const frage = useQuery({ queryKey: NK_QK, queryFn: () => REGISTER.liste() });
   const [filter, setFilter] = useState("offen");
@@ -169,7 +171,7 @@ export default function NkRegister({
   /** Le chemin UNIQUE vers une porte. Un seul endroit qui appelle, un seul
    *  qui lit le refus : c'est ce qui permet que tous les refus se ressemblent
    *  et qu'aucun ne se perde. */
-  // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — LA CLEF DE
+  // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — LA CLEF DE
   // L'ENVOI, UNE PAR GESTE OUVERT. Deux portes de ce registre EMPILAIENT sur
   // un second depart du meme clic : `massnahmeHinzufuegen` posait `-M01` ET
   // `-M02` pour une decision (donc deux echeances a tenir pour une promise),
@@ -378,7 +380,7 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
               : <span className="nk-offen" data-anker="nk.wirksamkeit">{tt("Nicht geprüft")}</span>}
           </dd>
         </div>
-      </dl>
+      </dl>{n.ursache ? <NkUrsache n={n} /> : null}{/* AUDIT2-1113 A2-outils-02 */}
 
       {/* CE QUI MANQUE SE NOMME. Le bordereau du Nachweis-Paket lit la même
           liste : un dossier à moitié rempli ne se lit pas comme un dossier
@@ -580,8 +582,8 @@ function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, on
   const [wesentlich, setWesentlich] = useState("");
   const [begruendung, setBegruendung] = useState("");
   const [eins, setEins] = useState("");
-  const [warum, setWarum] = useState(["", "", "", "", ""]);
-  const [ergebnis, setErgebnis] = useState("");
+  const [warum, setWarum] = useState(() => warumVorher(n));   // AUDIT2-1113 A2-outils-02 : le panneau repart des « Warum » déjà écrits (voir la fin du fichier)
+  const [ergebnis, setErgebnis] = useState(() => String((n && n.ursache && n.ursache.ergebnis) || ""));
   const [art, setArt] = useState("korrektur");
   const [verantwortlich, setVerantwortlich] = useState("");
   const [frist, setFrist] = useState("");
@@ -906,5 +908,33 @@ function ErfassenPanel({ baustellen, mitarbeiter, busy, onAbbrechen, onErfassen 
           onChange={(e) => setBeschreibung(e.target.value)} />
       </Feld>
     </PanelRahmen>
+  );
+}
+
+// AUDIT2-1113 A2-outils-02 — posé en FIN de fichier (les lignes du haut sont citées par numéro).
+// Les « Warum » déjà écrits : le panneau en repart, et le dossier les montre. La porte
+// `ursacheFesthalten` REMPLACE l'analyse : un panneau vide les effaçait sans le dire.
+function warumVorher(n) {
+  const alt = (n && n.ursache && Array.isArray(n.ursache.warum) ? n.ursache.warum : []).map((w) => String(w || ""));
+  return alt.length >= 5 ? alt : [...alt, ...Array(5 - alt.length).fill("")];
+}
+function NkUrsache({ n }) {
+  const w = n && n.ursache && Array.isArray(n.ursache.warum) ? n.ursache.warum : [];
+  if (!w.length) return null;
+  return (
+    <ol className="nk-m-liste" data-anker="nk.ursache">
+      {w.map((x, i) => (
+        <li key={i} className="nk-m" data-anker="nk.ursache.warum">
+          <span className="nk-m-art">{tt("Warum?")}</span>
+          <span className="nk-m-t">{x}</span>
+        </li>
+      ))}
+      {n.ursache.ergebnis
+        ? <li className="nk-m" data-anker="nk.ursache.ergebnis">
+          <span className="nk-m-art">{tt("Ergebnis")}</span>
+          <span className="nk-m-t">{n.ursache.ergebnis}</span>
+        </li>
+        : null}
+    </ol>
   );
 }

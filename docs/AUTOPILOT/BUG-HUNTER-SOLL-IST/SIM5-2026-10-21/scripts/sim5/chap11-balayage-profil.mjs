@@ -1,5 +1,5 @@
 // Balayage de tous les ecrans accessibles au profil p-rolle-fuhrpark (ordre
-// de Wilfrid : chaque module, chaque profil). LECTURE SEULE : aucune
+// de Proprietaire : chaque module, chaque profil). LECTURE SEULE : aucune
 // ecriture, aucun clic sur un bouton d'action — seulement la navigation
 // d'un ecran a l'autre et la lecture de ce qui s'affiche. Deux colonnes :
 // ecarts (l'ecran existe mais affiche quelque chose de visiblement casse)

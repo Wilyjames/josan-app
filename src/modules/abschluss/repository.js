@@ -8,9 +8,9 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
-import { herkunftFelder } from "../../lib/herkunft.js";
+import { herkunftFelder } from "../../lib/herkunft.js"; import { schalterAn } from "../../data/backendFlag.js";   // FAUTE-A2-partiels-25 (13.11) : interrupteur en fin de fichier (les numéros de ce fichier sont cités)
 import { queryClient } from "../../data/queryClient.js";
-import { abschlussFehler, exportKanal, EXPORT_KANAELE } from "./logic.js";
+import { abschlussFehler, exportKanal, EXPORT_KANAELE, monatLaeuftNoch } from "./logic.js";
 // 05.09.2026 · BEFUND LNS-L02 — LA CLOCHE COMPTE CE QUE LA MAISON GARDE.
 // Décision 28, mot pour mot : « La cloche compte alors ce que la maison garde,
 // plus ce que le journal a vu partir. » Le dépôt tient le premier nombre
@@ -51,7 +51,7 @@ import { tt } from "../../i18n.js"; import { heuteIso } from "../../lib/dates.js
 // prend une rolle et refuse). On aligne, sans casser personne : la rolle est
 // FACULTATIVE, et seul un appelant qui la fournit se fait juger.
 //
-// 02.09.2026 — decision de Wilfrid, les 245 : LA PORTE DU MOIS LIT LE REGLAGE
+// 02.09.2026 — decision de Proprietaire, les 245 : LA PORTE DU MOIS LIT LE REGLAGE
 // DE LA MATRICE. L ancienne regle posait la question SANS troisieme argument
 // (`darfSchreiben("abschluss", rolle)`) et recitait dans son refus trois
 // profils fixes — la Geschaeftsfuehrung, la Lohnbuchhaltung, l Administrator.
@@ -64,7 +64,7 @@ import { tt } from "../../i18n.js"; import { heuteIso } from "../../lib/dates.js
 // contre `schreibRechte` (stammdaten.schreibrechte) et NOMME la liste
 // effective. La rolle reste FACULTATIVE : rendre la garde obligatoire est une
 // autre decision (question 17), elle n est pas prise ici.
-// 03.09.2026 — WILFRID TRANCHE (Q26, Q29). LA GARDE DEVIENT OBLIGATOIRE. Un
+// 03.09.2026 — PROPRIETAIRE TRANCHE (Q26, Q29). LA GARDE DEVIENT OBLIGATOIRE. Un
 // appelant qui ne se nommait pas n etait jamais juge : monatSchliessen(mois,
 // « Skript ») figeait le mois de paie, et rouvrait un mois fige, sans qu aucun
 // des quatorze profils ait a repondre de rien. L ecran passe toujours son
@@ -83,7 +83,7 @@ export const ABSCHLUSS_KEY = "state:monatsabschluss";
 // temps : « 2062-08 » (2062 frappé pour 2026) posait un verrou à trente-six
 // ans d'ici. Toute correction de ce mois serait ensuite refusée par
 // `korrekturKontext` (durchfuehrung/repository.js) et personne n'irait
-// chercher le verrou là-bas. RÈGLE, tranchée par Wilfrid : on refuse TOUT
+// chercher le verrou là-bas. RÈGLE, tranchée par Proprietaire : on refuse TOUT
 // mois futur, on autorise le mois COURANT (on ferme le mois où l'on est).
 const laufenderMonat = () => {
   // rev-abschluss TRANCHÉ 2 (11.11) : le jour de BERLIN (`heuteIso`), plus l'horloge de l'appareil — à 00 h 30 le 1er à Berlin, le nouveau mois est le mois courant.
@@ -197,7 +197,7 @@ const kv = {
   async schliessen({ monat, schnappschuss, akteur, erzwungen = false, notiz, rolle, schreibRechte = null, hintergrund = false }) {
     const rf = rolleFehler(rolle, schreibRechte); monat = String(monat == null ? "" : monat).trim();   // mod-abschluss F3 : la forme était jugée sur le mois NETTOYÉ, le verrou posé sous la clé BRUTE — un verrou que personne ne lit
     if (rf) throw new Error(rf);
-    const fehler = abschlussFehler({ monat }) || zukunftFehler(monat);
+    const fehler = abschlussFehler({ monat }) || zukunftFehler(monat) || laufendZuFehler(monat) || ((erzwungen && erzwungenNotizAn() && !String(notiz == null ? "" : notiz).trim()) ? "Ein erzwungener Abschluss braucht eine Notiz (Begründung)." : "");   // FAUTE-A2-partiels-25 : sous EIN, « erzwungen » exige son motif (règle 17-M3) À LA PORTE
     if (fehler) throw new Error(fehler);
     const S = await sGet(ABSCHLUSS_KEY, {});
     const alt = (S || {})[monat];
@@ -213,7 +213,7 @@ const kv = {
       // clôture redéfinit vraiment.
       ...(alt || {}),
       monat, status: "geschlossen",
-      // 02.09.2026 — decision de Wilfrid, les 245 : REFERMER SANS PHOTO NE
+      // 02.09.2026 — decision de Proprietaire, les 245 : REFERMER SANS PHOTO NE
       // DETRUIT PLUS CELLE QU ON AVAIT ARRETEE. L ancienne regle — la ligne
       // `schnappschuss: schnappschuss || null` — remplace ici : elle partait
       // bien de l ancien enregistrement (correctif du 08.08 ci-dessus), puis
@@ -231,7 +231,7 @@ const kv = {
       geschlossenVon: akteur || null, geschlossenAm: jetzt,
       // Historique des ouvertures/fermetures : qui a touché à quoi, et quand.
       verlauf: [...((alt && alt.verlauf) || []),
-        { id: uid(), aktion: "geschlossen", akteur: akteur || null, ts: jetzt, erzwungen: !!erzwungen }],
+        { id: uid(), aktion: "geschlossen", akteur: akteur || null, ts: jetzt, erzwungen: !!erzwungen, ...(erzwungenNotizAn() ? { notiz: notiz || null } : {}) }],   // FAUTE-A2-partiels-25 : sous EIN, chaque clôture garde SON motif dans le verlauf (une re-clôture n'efface plus l'ancien)
       ...herkunftFelder(akteur, jetzt),
     };
     await sSet(ABSCHLUSS_KEY, { ...(S || {}), [monat]: neu });
@@ -250,7 +250,7 @@ const kv = {
       details: { erzwungen: !!erzwungen, offenBeimSchliessen: (schnappschuss && schnappschuss.offenBeimSchliessen) ?? null },
     }); } catch (e) { verlaufFehler = String((e && e.message) || e).slice(0, 160); console.warn("[abschluss] Verlauf", e); }   // rev-abschluss TRANCHÉ 3 : l'écran le DIT
     // DÉCISION 10 — la cloche, ici et seulement ici. Deux destinataires nommés
-    // par Wilfrid ; deux ids déterministes, pour qu'un mois refermé remplace
+    // par Proprietaire ; deux ids déterministes, pour qu'un mois refermé remplace
     // son avis au lieu d'en empiler un second.
     // DÉCISION 29 — et ce sont les fichiers du CHANTIER qu'elle compte. La
     // clôture du Büro a la sienne (lohn/buero.js#monatSchliessen), avec son
@@ -436,3 +436,31 @@ export const archivMeldung = (d) => {
   }
   return { typ: "ok", text: `${tt("Monatsbücher archiviert:")} ${ok}` };
 };
+
+// ============================================================
+//  13.11.2026 · FAUTE-A2-partiels-25 — « ERZWUNGEN » SANS MOTIF.
+//  La porte acceptait `erzwungen:true` sans `notiz` (la règle 17-M3 n'était
+//  tenue que par dialogTexte.js), et une re-clôture écrasait l'ancien motif
+//  sans que le `verlauf` du mois le garde. Interrupteur
+//  read_from["abschluss.erzwungen_mit_notiz"] = "an"
+//  (docs/schalter/abschluss-erzwungen-mit-notiz.md). Absent = AUS : la
+//  porte d'avant, mot pour mot.
+// ============================================================
+export const ERZWUNGEN_NOTIZ_SCHALTER = "abschluss.erzwungen_mit_notiz";
+function erzwungenNotizAn() { try { return schalterAn(ERZWUNGEN_NOTIZ_SCHALTER); } catch { return false; } }
+
+// ============================================================
+//  13.11.2026 · FAUTE-A2-partiels-20 (OUI M1 …4q8n) — LE MOIS COURANT
+//  SE FERMAIT PAR LE DÉPÔT. L'écran refuse « Monat schließen » tant que le
+//  mois court (AUD-D16-G5-002), mais la porte du dépôt l'acceptait (Q15) :
+//  un appel direct, un second onglet ou un geste de fond fermait un mois
+//  qui reçoit encore ses Schichten. Sous EIN, la porte dit la même chose
+//  que l'écran, au jour de Berlin. Sous AUS (défaut), la porte d'avant,
+//  mot pour mot. Aucune migration. Fiche : docs/schalter/abschluss-laufender-monat-zu.md
+// ============================================================
+export const LAUFENDER_MONAT_ZU_SCHALTER = "abschluss.laufender_monat_zu";
+function laufenderMonatZuAn() { try { return schalterAn(LAUFENDER_MONAT_ZU_SCHALTER); } catch { return false; } }
+function laufendZuFehler(monat) {
+  if (!laufenderMonatZuAn()) return null;
+  return monatLaeuftNoch(monat, heuteIso()) ? "Monat schließen — erst nach dem Monatsende möglich" : null;
+}

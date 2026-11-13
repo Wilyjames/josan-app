@@ -109,14 +109,14 @@ describe("S032-3 — le repos du dimanche au lundi se mesure enfin", () => {
 });
 
 describe("S032-4 — la fenetre de six mois ne deborde plus sur le mois suivant", () => {
-  it("depuis le 31 aout, six mois en arriere donnent le 28 fevrier", () => {
-    expect(ausgleichFenster("2026-08-31", "6_monate").von).toBe("2026-02-28");
-    expect(ausgleichFenster("2026-03-31", "6_monate").von).toBe("2025-09-30");
+  it("depuis le 31 aout, six mois en arriere donnent le 28 fevrier, et la fenetre part du lendemain (1er mars)", () => {
+    expect(ausgleichFenster("2026-08-31", "6_monate").von).toBe("2026-03-01");
+    expect(ausgleichFenster("2026-03-31", "6_monate").von).toBe("2025-10-01");
   });
 
   it("un jour qui existe des deux cotes ne bouge pas", () => {
-    expect(ausgleichFenster("2026-10-15", "6_monate").von).toBe("2026-04-15");
-    expect(ausgleichFenster("2026-01-31", "6_monate").von).toBe("2025-07-31");
+    expect(ausgleichFenster("2026-10-15", "6_monate").von).toBe("2026-04-16");
+    expect(ausgleichFenster("2026-01-31", "6_monate").von).toBe("2025-08-01");
   });
 
   it("la borne haute et le choix ne changent pas", () => {

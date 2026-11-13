@@ -11,7 +11,7 @@ import { useBuero } from "./useBuero.js"; import { kopfDatum, kopfKuerzel, kopfG
 import { euro } from "../../lib/format.js";
 import { useKraftstoff, useFahrzeuge } from "../kraftstoff/hooks.js";
 import { statusInfo, anfrageZeitpunkt, belegFehlt, fahrtenDerAnfrage, fahrtenFreigegebenDer, fahrtenText } from "../kraftstoff/logic.js";
-import { useMeineWoche } from "../kraftstoff/components/VerbrauchMeineWoche.jsx";
+import { useMeineWoche } from "../kraftstoff/components/VerbrauchMeineWoche.jsx"; import { MeineKraftstoffWochen } from "../kraftstoff/components/KraftstoffDossier.jsx"; // M2.reste-non-fait : Wortlaut 523 ① (collé)
 import { meineWocheKacheln, kwLabel } from "../kraftstoff/meineWoche.js";
 import { tankUebersicht, anfrageTitel, anfrageBetrag, zurAnfrageScrollen } from "../kraftstoff/tankHeld.js";
 import Blatt from "./Blatt.jsx";
@@ -21,6 +21,7 @@ import TankBlattBeleg from "./TankBlattBeleg.jsx";
 import TankBlattNeu from "./TankBlattNeu.jsx";
 import TankBlattFil from "./TankBlattFil.jsx";
 import TankBelegAkte from "./TankBelegAkte.jsx";
+import { TankBlattNotfall, TankMaAktionen } from "./TankNachtraeglich.jsx"; import { nachtraeglichAn } from "../kraftstoff/maNachtraeglich.js";   // T04 (12.11) : derrière read_from["kraftstoff:ma_nachtraeglich"] = "ein", AUS = rien de monté
 import "./ma-b3.css";
 
 const STATUS_KLASSE = { eingereicht: "o", angenommen: "g", ausgezahlt: "g", beleg_erhalten: "b", abgeschlossen: "p", abgelehnt: "r" };
@@ -36,6 +37,7 @@ const minus = (t) => String(t).replace(/^-/, "\u2212");
 
 export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf = false, onTeam, onGlocke, onProfil, onZuSchichten = null, glockeZahl = 0 }) {
   const buero = useBuero();
+  const t04 = !nurLesen && nachtraeglichAn();
   const [ansicht, setAnsicht] = useState("bild");
   const [blatt, setBlatt] = useState(null);   // { art: "konto" } | { art: "det", id } | { art: "beleg", id }
   const kf = useKraftstoff(me);
@@ -82,6 +84,9 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
               <path d="M12 5v14M5 12h14" />
             </svg>
             {"Neue Anfrage"}
+          </button>}
+          {t04 && <button className="mx-btn line mx-hcta" data-a="tkNotfall" onClick={() => setAnsicht("notfall")}>
+            {"Ohne Anfrage getankt?"}
           </button>}
           <div className="mx-hst c3">
             <button data-a="tkJump" data-v="pruef" onClick={() => setAnsicht("liste")}>
@@ -195,6 +200,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
           </p>
         </section>
   );
+  const wochenArchiv = <MeineKraftstoffWochen me={me} name={name} karte />;   // M2.reste-non-fait : Wortlaut 523 ① — AUS kraftstoff:wochen_archiv : rend null
   const list = (
         <section className="mx-card" id="tk-liste">
           <div className="mx-sec-h">
@@ -225,8 +231,8 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
                         <b>
                           {anfrageTitel(a)}
                         </b>
-                        <span className={"mx-mst " + (STATUS_KLASSE[a.status] || "")}>
-                          {st.label}
+                        <span className={"mx-mst " + (a.zurueckgezogen ? "" : (STATUS_KLASSE[a.status] || ""))}>
+                          {a.zurueckgezogen ? "zurückgezogen" : st.label}
                         </span>
                       </span>
                       <small>
@@ -265,7 +271,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
             })}
           </div>
           <p className="mx-lead" style={{ paddingBottom: "12px" }}>
-            {"Neueste zuerst. Eine gesendete Anfrage kann man nicht ändern. Fragen dazu im Chat "}
+            {t04 ? "Neueste zuerst. Solange eine Anfrage nicht bearbeitet ist, kannst du sie korrigieren oder zurückziehen. Fragen dazu im Chat " : "Neueste zuerst. Eine gesendete Anfrage kann man nicht ändern. Fragen dazu im Chat "}
             <b role="button" tabIndex={0} onClick={() => onTeam && onTeam("kraftstoff")} onKeyDown={tasteKlick(() => onTeam && onTeam("kraftstoff"))}>
               {"Kraftstoff"}
             </b>
@@ -330,7 +336,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
               {list}
             </div>
             <div className="mx-col">
-              {woche}
+              {woche}{wochenArchiv}
               {konto}
             </div>
           </>
@@ -338,7 +344,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
           <>
             {hero}
             {warn}
-            {woche}
+            {woche}{wochenArchiv}
             {list}
             {konto}
             <div style={{ height: "6px" }} />
@@ -353,11 +359,18 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
             onClose={() => setBlatt(null)} onTeam={() => fadenOeffnen(blatt.id)}
             akte={<TankBelegAkte anfrage={anfragen.find((x) => x.id === blatt.id)} toast={toast} />}
             onBeleg={(id) => { setBlatt(null); beleg(id); }} />}
+          {blatt.art === "det" && t04 && anfragen.find((x) => x.id === blatt.id) && <TankMaAktionen anfrage={anfragen.find((x) => x.id === blatt.id)} me={me} toast={toast}
+            onFertig={() => { setBlatt(null); kf.refresh && kf.refresh(); }} />}
           {blatt.art === "fil" && anfragen.find((x) => x.id === blatt.id) && <TankBlattFil anfrage={anfragen.find((x) => x.id === blatt.id)}
             chats={kf.chats || []} chatSenden={kf.chatSenden} name={(me && me.name) || name || ""} toast={toast} nurLesen={nurLesen}
             onClose={() => setBlatt(null)} onZurueck={() => setBlatt({ art: "det", id: blatt.id })} />}
           {blatt.art === "beleg" && anfragen.find((x) => x.id === blatt.id) && <TankBlattBeleg anfrage={anfragen.find((x) => x.id === blatt.id)}
             onEinreichen={kf.belegEinreichen} onErgaenzen={kf.belegErgaenzen} toast={toast} onClose={() => setBlatt(null)} />}
+        </Blatt>
+      )}
+      {ansicht === "notfall" && t04 && (
+        <Blatt onClose={() => setAnsicht("bild")}>
+          <TankBlattNotfall me={me} name={name} toast={toast} onFertig={() => kf.refresh && kf.refresh()} onClose={() => setAnsicht("bild")} />
         </Blatt>
       )}
       {ansicht === "neu" && !nurLesen && (

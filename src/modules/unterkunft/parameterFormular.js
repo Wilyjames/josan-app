@@ -1,7 +1,7 @@
 // ============================================================
 //  07.10.2026 — LES PARAMÈTRES DE LA SÉLECTION, ÉDITABLES.
 //
-//  WILFRID : « dans le module Unterkunft on doit pouvoir paramétrer en
+//  PROPRIETAIRE : « dans le module Unterkunft on doit pouvoir paramétrer en
 //  profondeur les paramètres qui sélectionnent les candidats... corrige et
 //  optimise ».
 //

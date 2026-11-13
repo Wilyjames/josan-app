@@ -126,7 +126,7 @@ export function wocheUmbenennen(woche, alt, neu, id) {
 export function umbenennenPlan({ mitarbeiter, weeks, conf, wa, durchfuehrung, antraege, id, alt, neu } = {}) {
   const a = namensSchluessel(alt), b = namensSchluessel(neu);
   // Une casse qui change, un espace en trop : aucune clef ne bouge.
-  if (!a || !b || a === b) return { nichts: true };
+  if (!a || !b || a === b) return b && nameGeteilt(mitarbeiter, neu, id) ? { nichts: true, geteilt: true, namensgleich: namensgleicheKollegen(mitarbeiter, neu, id) } : { nichts: true };   // L-REFUS-7 · E03 : une fiche neuve au nom d'un collègue le DIT
 
   // Les trois cartes sont clefees par le NOM : un homonyme des deux cotes
   // rend leur contenu ambigu. On n'y touche pas, et on le dit.
@@ -158,4 +158,20 @@ export function umbenennenPlan({ mitarbeiter, weeks, conf, wa, durchfuehrung, an
     conf: c.karte, wa: w.karte, durchfuehrung: d.karte, antraege: an.antraege,
     wochen, zahlen,
   };
+}
+
+// ------------------------------------------------------------
+//  L-REFUS-7 · E03 (12.11.2026) — UNE FICHE NEUVE AU NOM D'UN COLLÈGUE.
+//  Une fiche neuve n'a pas d'ancien nom : `umbenennenPlan` rendait
+//  `{ nichts: true }` sans regarder si le nom NEUF est déjà porté par un autre,
+//  et l'écran (qui avertit sur `geteilt`) se taisait. Les trois cartes clefées
+//  par le nom (Bestätigungen, WhatsApp, Zeitbefund) mêlent alors deux personnes.
+//  Rien n'est écrit de plus ; le plan rend `geteilt: true` et les fiches qui
+//  portent déjà ce nom (`namensgleich`, leurs ids et noms), pour que l'écran
+//  avertisse.
+// ------------------------------------------------------------
+export function namensgleicheKollegen(mitarbeiter, n, id) {
+  const k = namensSchluessel(n);
+  if (!k) return [];
+  return (mitarbeiter || []).filter((m) => m && m.id !== id && namensSchluessel(m.name) === k).map((m) => ({ id: m.id, name: m.name }));
 }

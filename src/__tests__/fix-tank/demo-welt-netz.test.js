@@ -8,7 +8,7 @@ import { demoWeltFetch, demoWeltOhneNetz } from "../../lib/demoWeltNetz.js";
 
 const SUPA = readFileSync(fileURLToPath(new URL("../../supabase.js", import.meta.url)), "utf8");
 const verdrahtet = (q) => /import \{ demoWeltFetch \} from "\.\/lib\/demoWeltNetz\.js";/.test(q)
-  && /createClient\(welt\.url, welt\.key, \{ global: \{ fetch: ohneSitzungFetch\(\(\) => demoWeltFetch\(globalThis\.fetch\)\) \} \}\)/.test(q);
+  && /createClient\(welt\.url, welt\.key, \{ global: \{ fetch: (?:frischeFetch\()?ohneSitzungFetch\(\(\) => demoWeltFetch\(globalThis\.fetch\)\)\)? \} \}\)/.test(q);
 
 async function sendetNachAussen(wrap, aktiv) {
   const echt = vi.fn(async () => new Response("[]", { status: 200 }));

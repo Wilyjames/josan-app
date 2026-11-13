@@ -1,0 +1,13 @@
+--- a/src/__tests__/preuves-1111/p057-lohn-kommunikation.rouge.test.js
++++ b/src/__tests__/preuves-1111/p057-lohn-kommunikation.rouge.test.js
+@@ -36,6 +36,10 @@
+   if (team) return team;
+   await W.klick(page, "Kommunikation"); await warten(1500);
+   await W.klick(page, "Team"); await page.waitForSelector('[data-anker="team.chat"]', { timeout: 30000 }); await warten(2500);
++  // 12.11 (M2.reste-partiel) : au bureau, Team s'ouvre la barre des rubriques REPLIÉE (ordre du propriétaire du 11.11,
++  // komm/kommAnsicht.js kopfZuStart) ; le bouton ⌄ « Bereiche einblenden » la rend. Le témoin la déplie d'abord.
++  const zu = await page.evaluate(() => document.querySelector("#app") && document.querySelector("#app").getAttribute("data-kopf") === "zu");
++  if (zu) { await page.locator('[data-anker^="team.kopf.umschalten."]').first().click(); await warten(800); }
+   const rail = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll(".rail .rb")].map((b) => {
+     const t = b.innerText.split("\n").map((x) => x.trim()).filter(Boolean); const n = t.find((x) => /^\d+$/.test(x)); return [t.find((x) => !/^\d+$/.test(x)), n ? Number(n) : 0]; })));
+   team = { rail };

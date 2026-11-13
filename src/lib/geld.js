@@ -534,7 +534,7 @@ export function buildGeld(data,fin,opts){
   //  paie, il doit se retrouver dans les Lohnkosten de la Baustelle, sous SON
   //  numéro de Lohnart et avec son arrondi à lui. En régime « hinweis » il
   //  vaut 0 et rien ne change — pas un centime de Rentabilität ne bouge.
-  const lohnBy={};const zuBy={};const netBy={};const lohnTeileBy={};const rateBy={}; // A (26.10) : le taux voyage, pour que le plancher 8 h se relise (`lohn/logic.js#mindestAusGeld`)
+  const lohnBy={};const lohnNicht=new Set();const zuBy={};const netBy={};const lohnTeileBy={};const rateBy={}; // A (26.10) : le taux voyage, pour que le plancher 8 h se relise (`lohn/logic.js#mindestAusGeld`)
   // LAUF 4 · R2 (audit remontée) : l'Ist d'une Schicht se lit comme la PAIE —
   // par le Zeitbefund (`befund.istFuer`, décompte du Lohn-Manager compris) quand
   // l'appelant le donne ; et `lohnZaehlt(e, ist)` (la porte de la paie :
@@ -543,7 +543,7 @@ export function buildGeld(data,fin,opts){
   const istVon=(O.befund&&typeof O.befund.istFuer==="function")?(e)=>O.befund.istFuer(e):(e)=>istMap[e.id];
   const lohnZaehlt=typeof O.lohnZaehlt==="function"?O.lohnZaehlt:null;
   //  (aligné sur L-M7, coord/paie-reelle : une Schicht non comptée n'a ni minutes ni taux → pas de plancher 8 h)
-  all.forEach(e=>{const istRec=istVon(e);if(lohnZaehlt&&!lohnZaehlt(e,istRec)){lohnBy[e.id]=0;zuBy[e.id]=0;netBy[e.id]=0;lohnTeileBy[e.id]={grund:0,zu:[],vma:0,vmaLohnart:null};return;}
+  all.forEach(e=>{const istRec=istVon(e);if(lohnZaehlt&&!lohnZaehlt(e,istRec)){lohnNicht.add(e.id);lohnBy[e.id]=0;zuBy[e.id]=0;netBy[e.id]=0;lohnTeileBy[e.id]={grund:0,zu:[],vma:0,vmaLohnart:null};return;}
     const L=lohnVoll(sd,e,e.date,istRec);lohnBy[e.id]=L.total;zuBy[e.id]=L.zu.sum;netBy[e.id]=L.net;rateBy[e.id]=L.rate;
     const vmaR=vmaRegelAm(sd,e.date);
     const vmaEur=(vmaR.modus==="auszahlung"&&L.wirk&&L.wirk.lohn&&vmaVertragErlaubt(maByName(sd,e.name),sd,e.date))?vmaTagesSatz(L.net,vmaR):0;   // LN-KONFORMITÄT : VMA nur Vollzeit / Werkstudent
@@ -559,10 +559,10 @@ export function buildGeld(data,fin,opts){
   const doppelt=doppelteZuordnung(data,O.rechnreg);
   // 03.09.2026 (Q23 bis) — `fuelModus` voyage avec les euros : sans lui, un
   // écran ne peut pas savoir si « pro Tag » est une mesure ou une moyenne.
-  return{all,valid,erloes,lohnBy,zuBy,netBy,rateBy,lohnTeileBy,fuelBy,fuelModus,unmatched,forderungen,anrOffen,F,rnOf,doppelt,gutschriften:gut.liste,erloesQuellen,rechnungen,sd};}   // `sd` voyage (aligné sur L-M7 : mindestAusGeld lit sd.mindestAus…)
+  return{all,valid,erloes,lohnBy,lohnNicht,zuBy,netBy,rateBy,lohnTeileBy,fuelBy,fuelModus,unmatched,forderungen,anrOffen,F,rnOf,doppelt,gutschriften:gut.liste,erloesQuellen,rechnungen,sd};}   // `sd` voyage (aligné sur L-M7 : mindestAusGeld lit sd.mindestAus…)
 
 // ------------------------------------------------------------
-//  03.09.2026 — WILFRID TRANCHE (Q23) : LE CARBURANT DE LA SEMAINE
+//  03.09.2026 — PROPRIETAIRE TRANCHE (Q23) : LE CARBURANT DE LA SEMAINE
 //  SE LIT AUSSI JOUR PAR JOUR.
 //
 //  MESURE D'AVANT. `calcFuelWeek` ne rendait qu'un TOTAL DE SEMAINE
@@ -694,3 +694,74 @@ export function einsatzIndex(valid,rnOf){
   const mitAnr=(set)=>{const teile=[];set.forEach(a=>{const l=anr.get(a);if(l)teile.push(l);});
     return teile.length===1?teile[0]:teile.flat().sort((a,b)=>pos.get(a)-pos.get(b));};
   return{nr,anr,bst,bstN,mitAnr};}
+
+// ------------------------------------------------------------
+//  11.11.2026 · M2 HOTFIX MARGE — LA MÊME MARGE SUR TOUS LES ÉCRANS.
+//
+//  Le propriétaire : « Wirtschaft distingue déjà correctement facturé,
+//  encaissé et réalisé non facturé. Je reporterais cette clarté partout : le
+//  calcul principal de rentabilité utilise encore les recettes encaissées. »
+//  `buildGeld` ne répartit que `eingNetto` (l'ENCAISSÉ) ; la Rentabilité, les
+//  Cockpits, Finanzen et l'export en tiraient Gewinn et Marge. 10 000 €
+//  facturés, 7 000 € de coûts, paiement en attente : « Erlös 0 €, −7 000 € ».
+//
+//  LA RÈGLE, DEUX LECTURES, UNE FORMULE (`margeAufRechnung`) :
+//    · marge sur factures = facturé net (storno exclus) − coûts ;
+//    · reste à encaisser  = facturé − encaissé.
+//  « Facturé » d'une Baustelle = exactement le « fakturiert (in der Periode) »
+//  de Wirtschaft (`statistik/wirtschaft.js#erloesStufenJeBaustelle`) :
+//  l'encaissé déjà réparti + les créances ouvertes dont la facture tombe dans
+//  la période, à la part que le rapprochement leur donne (`anteile`).
+//
+//  Derrière l'interrupteur client `wirtschaft:marge_rechnung` (AUS par défaut,
+//  lu par `lib/margeRechnungSchalter.js`). AUS : `margeRechnungAnwenden` rend
+//  le MÊME objet — aucun chiffre ne bouge. Les coûts ne bougent jamais.
+//  Fiche : docs/schalter/wirtschaft-marge-rechnung.md.
+// ------------------------------------------------------------
+export const MARGE_RECHNUNG_SCHALTER="wirtschaft:marge_rechnung";
+const margeCt=(x)=>Math.round((+x||0)*100);
+/** LA formule des deux lectures (euros en entrée, euros au centime en sortie).
+ *  `marge` en % (une décimale, comme la Rentabilität) ; `null` sans facture. */
+export function margeAufRechnung({fakturiert=0,eingegangen=0,kosten=0}={}){
+  const f=margeCt(fakturiert),e=margeCt(eingegangen),k=margeCt(kosten),g=f-k;
+  return{fakturiert:f/100,eingegangen:e/100,kosten:k/100,gewinn:g/100,
+    marge:f>0?Math.round((g/f)*1000)/10:null,zuKassieren:(f-e)/100};}
+/** La part d'une facture pour UNE Baustelle : celle du rapprochement
+ *  (`anteile`, posé ici par `buildGeld`) ; sans `anteile` (lecteur ancien), le
+ *  texte du registre ; `anteile: null` = non rapprochée → 0. Wirtschaft la lit
+ *  (`rechnungsAnteil`). */
+export function anteilDerRechnung(r,baustelle){
+  const name=clean(baustelle).toLowerCase();
+  if(!r||!name)return 0;
+  if(!("anteile" in r))return clean(r.baustelle).toLowerCase()===name?1:0;
+  if(!r.anteile)return 0;
+  return Object.entries(r.anteile).reduce((s,[b,q])=>s+(clean(b).toLowerCase()===name?+q||0:0),0);}
+/** Pose les deux lectures sur un résultat FINAL de Rentabilität (`{zeilen,
+ *  summe}`, après Lohn-Agregat et seaux) : `erloes` devient le facturé,
+ *  `gewinn`/`marge`/`defizit`/`erloesFehlt` suivent ; `eingegangen`,
+ *  `zuKassieren`, `fakturiert`, `margeBasis: "rechnung"` s'ajoutent.
+ *  `imZeitraum(isoTag)` : la période (date de facture, sinon `von`) ; absent =
+ *  toutes les créances. `sortiere(zeilen)` : l'ordre de l'écran, refait. */
+export function margeRechnungAnwenden(res,geld,{an=false,imZeitraum=null,sortiere=null}={}){
+  if(!an||!res||!Array.isArray(res.zeilen))return res;
+  const tagVon=(f)=>String((f&&(f.datum||f.von))||"").slice(0,10);
+  const ford=((geld&&geld.forderungen)||[]).filter(Boolean)
+    .filter((f)=>{if(typeof imZeitraum!=="function")return true;const t=tagVon(f);return !!t&&imZeitraum(t);});
+  const offenCtVon=(b)=>ford.reduce((s,f)=>s+(f.offen==null||f.offen===""?0:margeCt(+f.offen*anteilDerRechnung(f,b))),0);
+  const neu=res.zeilen.map((z)=>{
+    const m=margeAufRechnung({fakturiert:(margeCt(z.erloes)+offenCtVon(z.baustelle))/100,eingegangen:z.erloes,kosten:z.kosten});
+    const fCt=margeCt(m.fakturiert),gCt=margeCt(m.gewinn);
+    return{...z,erloes:m.fakturiert,gewinn:m.gewinn,marge:m.marge,fakturiert:m.fakturiert,eingegangen:m.eingegangen,zuKassieren:m.zuKassieren,
+      margeBasis:"rechnung",defizit:fCt>0&&gCt<0,erloesFehlt:fCt===0&&margeCt(z.kosten)>0,
+      ...(z._ct?{_ct:{...z._ct,erloes:fCt,gewinn:gCt}}:{})};});
+  const zeilen=typeof sortiere==="function"?sortiere(neu):neu;
+  const s=res.summe;
+  if(!s)return{...res,zeilen};
+  const zuCt=zeilen.reduce((a,z)=>a+margeCt(z.zuKassieren),0);
+  const m=margeAufRechnung({fakturiert:(margeCt(s.erloes)+zuCt)/100,eingegangen:s.erloes,kosten:s.kosten});
+  return{...res,zeilen,summe:{...s,erloes:m.fakturiert,gewinn:m.gewinn,marge:m.marge,fakturiert:m.fakturiert,
+    eingegangen:m.eingegangen,zuKassieren:m.zuKassieren,margeBasis:"rechnung",
+    defizitaer:zeilen.filter((z)=>z.defizit).length,erloesFehlt:zeilen.filter((z)=>z.erloesFehlt).length}};}
+/** Pour Wirtschaft : ses trois niveaux partent de l'ENCAISSÉ de la ligne.
+ *  Ligne sur factures → `erloes` reprend `eingegangen` ; sinon, la ligne telle quelle. */
+export const eingangsZeile=(z)=>(z&&z.margeBasis==="rechnung"?{...z,erloes:z.eingegangen}:z);

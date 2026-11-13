@@ -16,7 +16,7 @@
 // Confiance : tout profil AUTHENTIFIÉ et AKTIV peut émettre (parité exacte
 // avec la cloche KV actuelle — outil interne). Longueurs bornées.
 //
-// 24.09.2026 — LA CHAINE PUSH (decision de Wilfrid, « Construire la chaine »).
+// 24.09.2026 — LA CHAINE PUSH (decision de Proprietaire, « Construire la chaine »).
 // Ce qui entre ici part desormais aussi sur des TELEPHONES (push-dispatch,
 // appele par l horloge). Trois consequences, et seulement elles :
 //   · l avis porte son AUTEUR (`p_absender`, colonne notifications.absender_id) :
@@ -82,7 +82,7 @@ const json = (obj: unknown, status = 200) =>
 
 const clean = (s: unknown) => String(s ?? "").trim();
 const UPSERT_PARALLEL = 10;   // S-EDGE-05 : destinataires écrits ensemble, par vagues
-const FUNKTION_VERSION = "notify v12 (2026-11-11.2, lot L)";
+const FUNKTION_VERSION = "notify v13 (2026-11-12, T24)";
 const PRIOS = ["info", "wichtig", "kritisch"];
 // n°344 (Wortlaut 173), BALAYAGE DE FAMILLE — la porte de la table était le
 // site le plus grave : l'enum `notification_prioritaet` ne connaît que trois
@@ -234,6 +234,46 @@ function maBrauchtTeilnehmer(an: string, ich: { id: string; mitarbeiter_id?: str
   return a.art === "konto" ? a.wer !== ich.id : a.wer !== (ich.mitarbeiter_id || "");
 }
 // ---- /s2:notifyRegeln
+// ---- zero-aus:ohneRecht — AUS-04 (11.11.2026). Pur : le banc
+//  src/__tests__/zero-aus-edge-1111/ la joue. Vrai = l'envoi est de ceux
+//  qu'un profil Dispo SANS DROIT ne fait plus quand l'interrupteur est EIN :
+//  `ma:*` (toute prio), ou `konto:<un autre>` en kritisch.
+const NOTIFY_OHNE_RECHT_SCHALTER = "notify.ohne_recht_nur_eigene";
+function notifyOhneRechtBetroffen(an: string, ichId: string, prio: string): boolean {
+  if (an === "ma:*") return true;
+  const a = maAdresse(an);
+  return !!a && a.art === "konto" && a.wer !== ichId && prio === "kritisch";
+}
+// ---- /zero-aus:ohneRecht
+
+// ---- t24:rejeu — T24 (12.11.2026) · ENVOI GROUPÉ, SANS DOUBLON.
+//  ① UN AVIS SANS `id` SE DOUBLAIT S'IL ÉTAIT REJOUÉ. Sans clé, la base
+//     n'absorbe le doublon que tant que l'avis est NON LU (20261023000000) :
+//     un rejeu (réseau, double clic, file client) après lecture, ou deux
+//     rejeux simultanés, posaient une seconde ligne — et un second push.
+//     Désormais, interrupteur read_from["notify:id_stabil"] = "ein" (AUS par
+//     défaut), l'avis sans id reçoit une clé DÉTERMINISTE :
+//       notify-rejeu:<sha256(auteur, adresse, typ, prio, titre, texte, cible,
+//                           sichtbarAb, fenêtre de 10 min)>
+//     Le même envoi rejoué dans la fenêtre (ou la précédente, si la ligne y
+//     existe déjà chez ce destinataire) retombe sur LA MÊME ligne. Hors
+//     fenêtre, un rappel identique redevient un avis nouveau (pas de bâillon).
+//     Préfixe propre : il ne recoupe ni `auto-taeglich:` (T44), ni `kv:`, ni
+//     aucune clé posée par l'app ; un avis qui porte un `id` n'est pas touché.
+//  ② UN ENVOI À N DESTINATAIRES FAISAIT N APPELS. Un seul appel désormais :
+//     notification_upsert_gruppe (20261113432310, ex-402170), qui joue
+//     notification_upsert(_geplant) ligne à ligne, chaque ligne dans son
+//     propre sous-bloc (un refus ne fait pas tomber les autres, il est
+//     compté). Migration absente ou refus global : les vagues d'avant.
+//  Banc : src/__tests__/t24/t24-notify-rejeu-gruppe.test.js (+ pglite).
+const REJEU_PRAEFIX = "notify-rejeu:";
+const REJEU_FENSTER_MS = 10 * 60 * 1000;
+async function rejeuKennung(teile: unknown[], fenster: number): Promise<string> {
+  const roh = new TextEncoder().encode(JSON.stringify([...teile, fenster]));
+  const h = new Uint8Array(await crypto.subtle.digest("SHA-256", roh));
+  return REJEU_PRAEFIX + Array.from(h, (x) => x.toString(16).padStart(2, "0")).join("");
+}
+// ---- /t24:rejeu
 
 const behandeln = async (req: Request): Promise<Response> => {
   if (req.method !== "POST") return json({ error: "POST erwartet" }, 405);   // AUD-BACK-G6-027 (04.11.2026) : deutsch
@@ -295,14 +335,19 @@ const behandeln = async (req: Request): Promise<Response> => {
     // Dispo sans droit retirait encore toute cloche d'autrui par quelle_id.
     // Même mesure ici, pour l'uid du demandeur : rollen_von(uid), puis une
     // ligne role_permissions au moins. Toute erreur = « sans droit » (borné).
-    if (b?.aktion === "zurueckziehen" && absender.role === "disposition") {
+    // AUS-04 (audit serveur 11.11.2026) : la même mesure sert aussi à l'envoi
+    // (plus bas) — une seule écriture du critère.
+    const ohneRechtMessen = async (): Promise<boolean> => {
       let ohneRecht = true;
       const { data: rollen, error: rErr } = await admin.rpc("rollen_von", { p_uid: absender.id });
       if (!rErr && Array.isArray(rollen) && rollen.length) {
         const { data: rp, error: pErr } = await admin.from("role_permissions").select("rolle").in("rolle", rollen).limit(1);
         ohneRecht = !!pErr || !Array.isArray(rp) || rp.length === 0;
       }
-      absender.ohne_recht = ohneRecht;
+      return ohneRecht;
+    };
+    if (b?.aktion === "zurueckziehen" && absender.role === "disposition") {
+      absender.ohne_recht = await ohneRechtMessen();
     }
     if (b?.aktion === "zurueckziehen") {
       const ids = (Array.isArray(b?.ids) ? b.ids : []).map((x: unknown) => clean(x).slice(0, 120)).filter(Boolean).slice(0, 50);
@@ -339,6 +384,29 @@ const behandeln = async (req: Request): Promise<Response> => {
     // (Ne pas recopier ici un litteral de code du bloc : le meme banc juge des
     // POSITIONS par indexOf — une citation en commentaire deplace la mesure.)
     if (an === "ma:*" && absender.role !== "disposition") return json({ error: "Keine Berechtigung" }, 403);
+
+    // AUS-04 (audit serveur 11.11.2026) — UN PROFIL DISPO SANS AUCUN DROIT
+    // diffusait comme la Disposition : `ma:*` (toute la maison) ou l'adresse
+    // personnelle d'un AUTRE compte en priorité kritisch (push sur le
+    // téléphone). Même critère que le retrait ci-dessus (rollen_von, puis une
+    // ligne role_permissions ; toute erreur = sans droit). Derrière
+    // l'interrupteur app_config read_from["notify.ohne_recht_nur_eigene"] = "ein" :
+    // des émetteurs automatiques du client (Wächter) envoient en kritisch
+    // depuis toute session Dispo, et le banc ne peut pas exclure qu'un tel
+    // profil en porte un. AUS ou illisible : comme avant, mot pour mot.
+    // (Adresse lue par maAdresse : aucun littéral du bloc de routage ici.)
+    if (absender.role === "disposition" && notifyOhneRechtBetroffen(an, absender.id as string, prioNorm(clean(b?.prioritaet)))) {
+      let schalterEin = false;
+      try {
+        const { data: cfg } = await admin.from("app_config").select("value").eq("key", "read_from").maybeSingle();
+        schalterEin = (cfg?.value as Record<string, unknown> | null)?.[NOTIFY_OHNE_RECHT_SCHALTER] === "ein";
+      } catch { /* AUS : wie bisher */ }
+      if (schalterEin && await ohneRechtMessen()) {
+        console.warn("notify: verweigert (Dispo ohne Recht)", { uid: absender.id, an: an.slice(0, 60) });
+        return json({ error: "Dieses Profil hat keine Rechte — es kann keine Rundmitteilung und keine kritische Mitteilung an andere senden.",
+          grund: "ohne_recht" }, 403);
+      }
+    }
 
     // S2 · M2 ① : ein Mitarbeiter adressiert die Disposition und die Seinen
     // (s2:notifyRegeln). Hier, VOR dem Routage, aus demselben Grund wie die
@@ -423,10 +491,19 @@ const behandeln = async (req: Request): Promise<Response> => {
     // Schalter (app_config read_from, glocke_fremde_fest) ; AUS oder nicht lesbar : wie bisher.
     const fremde = new Set<string>();
     const kennung = clean(b?.id).slice(0, 160);
-    if (absender.role !== "disposition" && kennung && (empfaenger || []).length) {
+    // T24 : read_from est lu UNE fois, par qui en a besoin (LOT L, T24 ①).
+    let readFrom: Record<string, unknown> | null | undefined;
+    const schalterLesen = async (): Promise<Record<string, unknown> | null> => {
+      if (readFrom !== undefined) return readFrom;
       try {
         const { data: cfg } = await admin.from("app_config").select("value").eq("key", "read_from").maybeSingle();
-        if ((cfg?.value as Record<string, unknown> | null)?.glocke_fremde_fest === "ein") {
+        readFrom = (cfg?.value as Record<string, unknown> | null) || null;
+      } catch { readFrom = null; }
+      return readFrom;
+    };
+    if (absender.role !== "disposition" && kennung && (empfaenger || []).length) {
+      try {
+        if ((await schalterLesen())?.glocke_fremde_fest === "ein") {
           const { data: da } = await admin.from("notifications").select("empfaenger_id,absender_id")
             .eq("quelle_id", kennung).in("empfaenger_id", (empfaenger || []).map((p: { id: string }) => p.id));
           for (const z of da || []) if (z.absender_id !== absender.id) fremde.add(String(z.empfaenger_id));
@@ -442,30 +519,64 @@ const behandeln = async (req: Request): Promise<Response> => {
     //  et rien d'autre — tout pouvait échouer, la réponse disait 200 « ok ».
     //  Le motif va au journal (sans titre ni texte de l'avis) ; la réponse
     //  compte les échecs, et quand AUCUNE ligne n'est écrite c'est un 500.
-    let n = 0, fehlgeschlagen = 0;
+    //  T24 (12.11.2026) : un seul appel pour tous les destinataires (t24:rejeu ②) ;
+    //  les vagues ci-dessous ne restent que le repli.
+    const pTyp = typNorm(b?.typ);
+    const pPrio = PRIOS.includes(prioNorm(clean(b?.prioritaet))) ? prioNorm(clean(b?.prioritaet)) : "info";
+    const pText = clean(b?.text).slice(0, 600) || null;
+    const pZiel = zielBegrenzt(b?.ziel);
+    const ziele: { id: string }[] = [];
+    for (const p of empfaenger || []) if (!fremde.has(String(p.id))) ziele.push(p);   // LOT L : la cloche d'un AUTRE absender reste
+    // T24 ① : la clé déterministe d'un avis SANS id (interrupteur notify:id_stabil).
+    const stabil = new Map<string, string>();
+    if (!kennung && ziele.length && (await schalterLesen())?.["notify:id_stabil"] === "ein") {
+      const teile = [absender.id, an, pTyp, pPrio, titel, pText, pZiel, sichtbarAb];
+      const f = Math.floor(Date.now() / REJEU_FENSTER_MS);
+      const jetzt = await rejeuKennung(teile, f), vorher = await rejeuKennung(teile, f - 1);
+      const schonVorher = new Set<string>();
+      try {
+        const { data: da, error: daErr } = await admin.from("notifications").select("empfaenger_id")
+          .eq("quelle_id", vorher).in("empfaenger_id", ziele.map((p: { id: string }) => p.id));
+        if (!daErr) for (const z of da || []) schonVorher.add(String(z.empfaenger_id));
+      } catch { /* fenêtre courante seule */ }
+      for (const p of ziele) stabil.set(String(p.id), schonVorher.has(String(p.id)) ? vorher : jetzt);
+    }
+    const quelleVon = (p: { id: string }) => stabil.get(String(p.id)) ?? (clean(b?.id).slice(0, 160) || null);
+    let n = 0, fehlgeschlagen = 0, gruppiert = false;
+    if (ziele.length) {
+      try {
+        const { data: g, error: gErr } = await admin.rpc("notification_upsert_gruppe", {
+          p_empfaenger: ziele.map((p: { id: string }) => p.id),
+          p_quelle_ids: ziele.map(quelleVon),
+          p_typ: pTyp, p_prioritaet: pPrio, p_titel: titel, p_text: pText, p_ziel: pZiel,
+          p_absender: absender.id, p_sichtbar_ab: sichtbarAb,
+        });
+        const gg = g as { geschrieben?: number; fehlgeschlagen?: number; erster_fehler?: string } | null;
+        if (!gErr && gg && Number.isFinite(gg.geschrieben)) {
+          gruppiert = true;
+          n = Number(gg.geschrieben);
+          fehlgeschlagen = Number(gg.fehlgeschlagen) || 0;
+          if (fehlgeschlagen) console.error("notify upsert:", String(gg.erster_fehler || ""));
+        }
+      } catch { /* repli : les vagues */ }
+    }
     const einer = async (p: { id: string }): Promise<void> => {
-      if (fremde.has(String(p.id))) return;   // LOT L : la cloche d'un AUTRE absender reste (glocke_fremde_fest)
       // 06.11.2026 · Dispo-Team, Erinnerung (Migration 20261106140000) : mit
       // einer Zeit die geplante Pforte ; ohne, die von gestern, unverändert.
       const { error } = await admin.rpc(sichtbarAb ? "notification_upsert_geplant" : "notification_upsert", {
         p_empfaenger: p.id,
+        // T24 au 37 : le repli garde les expressions d'origine (même valeur que pTyp, pPrio, pText, pZiel,
+        // fonctions pures) — s2-edge-funktionen ② les lit mot pour mot.
         p_typ: typNorm(b?.typ),
         p_prioritaet: PRIOS.includes(prioNorm(clean(b?.prioritaet)))
           ? prioNorm(clean(b?.prioritaet)) : "info",
         p_titel: titel,
         p_text: clean(b?.text).slice(0, 600) || null,
         p_ziel: zielBegrenzt(b?.ziel),
-        // ABW-NOTIF-FZ-TUEV-DOPPELT-01 — 120 ETAIT UNE SECONDE REGLE POUR LA
-        // MEME CLEF. `glocke_senden` coupe `quelle_id` a 160
-        // (20261010110000, l.168) ; ici on coupait a 120. Un avis dont l id
-        // depasse 120 recevait donc DEUX clefs differentes selon le chemin,
-        // et le `on conflict (empfaenger_id, quelle_id)` ne pouvait plus
-        // apparier : la MEME cloche s ecrivait deux fois. Les deux limites
-        // sont desormais la meme, et la migration
-        // 20261023000000 pose la meme coupe cote serveur pour que la regle
-        // vive a un seul endroit meme si un appelant oublie de couper.
-        // CODE ECRIT, JAMAIS DEPLOYE.
-        p_quelle_id: clean(b?.id).slice(0, 160) || null,
+        // ABW-NOTIF-FZ-TUEV-DOPPELT-01 — une seule coupe (160) pour la même
+        // clef que glocke_senden et la migration 20261023000000 ; T24 : la
+        // clé déterministe d'un avis sans id passe avant (quelleVon).
+        p_quelle_id: quelleVon(p),
         p_absender: absender.id,
         ...(sichtbarAb ? { p_sichtbar_ab: sichtbarAb } : {}),
       });
@@ -475,12 +586,14 @@ const behandeln = async (req: Request): Promise<Response> => {
         if (fehlgeschlagen === 1) console.error("notify upsert:", error.message);
       }
     };
-    let welle: Promise<void>[] = [];
-    for (const p of empfaenger || []) {
-      welle.push(einer(p));
-      if (welle.length >= UPSERT_PARALLEL) { await Promise.all(welle); welle = []; }
+    if (!gruppiert) {
+      let welle: Promise<void>[] = [];
+      for (const p of ziele) {
+        welle.push(einer(p));
+        if (welle.length >= UPSERT_PARALLEL) { await Promise.all(welle); welle = []; }
+      }
+      await Promise.all(welle);
     }
-    await Promise.all(welle);
     if (fehlgeschlagen) console.error("notify upsert: fehlgeschlagen", fehlgeschlagen, "von", (empfaenger || []).length);
     if (fehlgeschlagen && n === 0)
       return json({ error: "Mitteilung konnte nicht gespeichert werden (Details im Server-Protokoll).", empfaenger: 0, fehlgeschlagen }, 500);

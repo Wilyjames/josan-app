@@ -18,7 +18,7 @@
 //  dans un mois ouvert et FINIT dans un mois clos passe donc les deux portes,
 //  et de l'argent se rattache à un mois déjà arrêté.
 //
-//  CE BANC JOUE LE CONSTAT, IL NE LE RÉPARE PAS. Décision de Wilfrid du
+//  CE BANC JOUE LE CONSTAT, IL NE LE RÉPARE PAS. Décision de Proprietaire du
 //  12.10.2026 : resserrer ce verrou change ce que l'app REFUSE sur de
 //  l'argent, donc la facturation d'une entreprise en service. Le constat est
 //  traité APRÈS le LAUF 4. Ce banc est donc VERT en prouvant ce que l'app
@@ -84,7 +84,7 @@ const AKTEUR = "LN-Management";
 
 async function monatSchliessen(monat) {
   await S.sSet(ABSCHLUSS_KEY, { [monat]: { monat, status: "geschlossen",
-    von: "Wilfrid", ts: "2026-12-03T17:00:00.000Z" } });
+    von: "Proprietaire", ts: "2026-12-03T17:00:00.000Z" } });
   expect(await abschlussRepository.istGeschlossen(monat)).toBe(true);
 }
 
@@ -93,7 +93,7 @@ const sidecar = () => S.sGet(RECHNUNG_ZUORDNUNG_KEY, {});
 beforeEach(() => {
   for (const k of Object.keys(S.MEM)) delete S.MEM[k];
   GESENDET.length = 0;
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 
 // ------------------------------------------------------------

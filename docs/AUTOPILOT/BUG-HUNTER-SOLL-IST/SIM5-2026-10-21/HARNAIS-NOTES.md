@@ -22,7 +22,7 @@ valeur de jeton.
    dans `scripts/sim5/comptes.mjs` et `scripts/sim5/fumee.mjs` : les deux
    essaient désormais `executablePath: resoudreCheminChromium()` d'abord, et
    ne retombent sur `channel: "chrome"` que si `resoudreCheminChromium()`
-   rend `undefined` (poste avec un vrai Chrome, ex. machine de Wilfrid —
+   rend `undefined` (poste avec un vrai Chrome, ex. machine de Proprietaire —
    rien ne change pour elle). Vérifié : lance proprement, version Chromium
    141.0.7390.37 sous `/opt/pw-browsers/chromium-1194/chrome-linux/chrome`.
 3. **Piège chemin d'état Windows — RÉEL ET CONFIRMÉ ICI** :
@@ -38,7 +38,7 @@ valeur de jeton.
    `!= win32`, le dossier d'état est désormais `homedir()/JosanV10/sim5-state`
    (ici : `/root/JosanV10/sim5-state`, confirmé hors du dépôt) ; le chemin
    Windows littéral reste inchangé pour `win32` (rien ne change pour
-   Wilfrid).
+   Proprietaire).
 4. **Garde réseau (lot 0, point B)** : `garde-reseau.mjs` fonctionne tel
    quel, à condition que `.env` porte `VITE_SUPABASE_URL_STAGING` et
    `VITE_SUPABASE_URL_PRODUKTION` (hôtes seuls, aucune clé — ces refs sont
@@ -67,7 +67,7 @@ disque hors du dépôt. Ce n'est pas un défaut de script : c'est l'instruction
 explicite de la mission (« si la variable est absente : arrête-toi là, dis-le,
 ne contourne pas ») qui s'applique ici mot pour mot.
 
-**Pour qu'une prochaine session puisse se connecter** : Wilfrid pose la
+**Pour qu'une prochaine session puisse se connecter** : Proprietaire pose la
 variable `JOSAN_V10_KAMPAGNE_PASSWORT` dans les réglages de CET
 environnement cloud (menu de l'environnement dans la barre de titre de la
 session → Edit → variable d'environnement, ou section secrets réseau si
@@ -79,7 +79,7 @@ ce poste (pas de DPAPI sous Linux).
 avec le mot de passe de campagne)
 
 - **`scripts/sim5/_diag-login.mjs`** : outil de diagnostic écrit pour la
-  machine de Wilfrid — `process.env.USERPROFILE`, `powershell.exe -Command`
+  machine de Proprietaire — `process.env.USERPROFILE`, `powershell.exe -Command`
   pour lire le coffre DPAPI. Plante immédiatement sur Linux
   (`USERPROFILE` indéfini, `powershell.exe` absent). Non corrigé ici : c'est
   un outil de diagnostic ponctuel, pas une pièce du harnais réutilisable ; sa
@@ -296,7 +296,7 @@ la connexion elle-même).
 toutes à 200, zéro abandon de la garde réelle. `p-rolle-chefin` confirmé de
 même (10 écritures, 200). Le correctif tient.
 
-### ⚠ Contradiction trouvée entre deux consignes de coordination — à régler par Wilfrid, pas par cette session
+### ⚠ Contradiction trouvée entre deux consignes de coordination — à régler par Proprietaire, pas par cette session
 
 `PERIMETRES-SIM5.md` demande explicitement à S1 (« La première tâche de
 chacun ») de jouer l'essai de fumée sur **les quinze profils**. Mais le
@@ -351,4 +351,4 @@ miens), `kraftstoff`, `unterkunft` (hors périmètre, pas retestés).
 2. Relire `PARAMETRES-GELES.json` / `SOLL-ABGLEICH.md` avant de juger
    PASS/FAILED toute instance des chapitres 17-19 (LNW) et 23-25
    (Rentabilität) : un point SOLL_TO_DECIDE y attend l'arbitrage de
-   Wilfrid (modèle LNW par chantier vs par client).
+   Proprietaire (modèle LNW par chantier vs par client).

@@ -82,4 +82,4 @@ n339 et s-index-16 restent verts après la fusion.
 Aucune.
 
 ## POINT D'ARRÊT
-Tranches 1-10 faites, plus les 32b et 32c fusionnés. En attente chez les autres : P028-1 ② (A.u-app2). Il reste la série large et le RENDU express.
+Tranches 1-11 faites (tête 77c1491f3b), RENDU …. En attente : P028-1 ② (A.u-app2, App.jsx). Poste fini, sauf nouvel ordre.

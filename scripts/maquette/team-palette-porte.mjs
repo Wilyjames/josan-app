@@ -1,6 +1,6 @@
-// KOMM-DESIGN-2 08.11.2026 — PORTE de l'écran Team contre la PALETTE TEAM de Wilfrid
+// KOMM-DESIGN-2 08.11.2026 — PORTE de l'écran Team contre la PALETTE TEAM de Proprietaire
 // (coord/uebergabe, maquettes/palette-team/img : dk-*.jpg à 1440 — rendu 1400×875 —, ph-*.jpg à 390×844).
-// Les images remplacent team-app.html comme juge (ordre de Wilfrid via A, 08.11).
+// Les images remplacent team-app.html comme juge (ordre de Proprietaire via A, 08.11).
 //
 // L'app tourne en dev avec le seed `?dev=dispo&welt=komm` (les données des images). Pour chaque vue, l'écran
 // Team (#komm-maquette.teamapp) est rendu À LA TAILLE de l'image (le banc le pose en plein cadre : les images
@@ -9,7 +9,8 @@
 // Seuils de la palette elle-même : < 6 % au bureau, < 11 % au téléphone.
 // Sorties : <sortie>/<vue>.png (image | app | différences en rouge) + resultats.json. Code 0 = toutes les vues sous leur seuil.
 // Usage : node scripts/maquette/team-palette-porte.mjs <maquettes/palette-team> <sortie> [--seuil 24] [--nur dk-chats,ph-chats]
-import { chromium } from "playwright";
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
+import { chromium } from "../lib/playwright-garde.mjs";
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -35,8 +36,8 @@ export const VUES = {
 };
 const SCHWELLE = (v) => (v.startsWith("dk-") ? 6 : 11);
 
-const PORT = 5198, BASE = `http://127.0.0.1:${PORT}`;
-const vite = spawn("npx", ["vite", "--port", String(PORT), "--host", "127.0.0.1", "--strictPort"], { cwd: ROOT, stdio: "ignore" });
+const PORT = 5198, BASE = process.env.SONDE_BASIS || `http://127.0.0.1:${PORT}`;   // sondes-garde : le serveur vient du lanceur
+const vite = process.env.SONDE_BASIS ? { kill() {} } : spawn("npx", ["vite", "--port", String(PORT), "--host", "127.0.0.1", "--strictPort"], { cwd: ROOT, stdio: "ignore" });   // sondes-garde : pas de vite enfant sous le lanceur
 for (let i = 0; i < 120; i++) { try { if ((await fetch(BASE + "/")).ok) break; } catch { /* pas encore */ } await new Promise((r) => setTimeout(r, 500)); }
 
 function ecart(a, b) {
@@ -72,7 +73,7 @@ async function referenz(datei) {
 // Le jour des images : jeudi 12.11.2026, 10:00 (Montag/Dienstag/Gestern s'y rapportent).
 export const JOUR = "2026-11-12T10:00:00+01:00";
 // KOMM-DESIGN-10 : le bloc du haut (rail, recherche, puces…) est masqué par défaut ; la palette le dessine. KOPF=auf (défaut) = la mesure
-// BRUTE contre la palette ; KOPF=zu = l'écran tel qu'il s'ouvre (le dessin de Wilfrid change, la palette ne l'a pas).
+// BRUTE contre la palette ; KOPF=zu = l'écran tel qu'il s'ouvre (le dessin de Proprietaire change, la palette ne l'a pas).
 const KOPF = process.env.KOPF === "zu" ? "zu" : "auf";
 async function teamOeffnen(pa) {
   await pa.addInitScript((k) => { try { localStorage.setItem("komm.team.kopf", k); } catch { /* sans stockage : masqué */ } }, KOPF);
@@ -102,7 +103,7 @@ try {
     const vw = tel ? 390 : 1440, vh = tel ? 844 : Math.round(ref.height * 1440 / ref.width);
     const ctx = await browser.newContext({ viewport: { width: vw, height: vh }, deviceScaleFactor: ref.width / vw, timezoneId: "Europe/Berlin", locale: "de-DE" });
     const pa = await ctx.newPage();
-    // KOMM-11 (Wilfrid 19:26Z) : au bureau Team s'ouvre en plein écran ; l'image cockpit dessine Team DANS la coque (barre latérale,
+    // KOMM-11 (Proprietaire 19:26Z) : au bureau Team s'ouvre en plein écran ; l'image cockpit dessine Team DANS la coque (barre latérale,
     // Kopfleiste) = l'état « Zurück » (menu rétabli). Elle est mesurée dans cet état ; les autres vues montrent Team seul.
     if (vue === "dk-cockpit") await pa.addInitScript(() => { try { sessionStorage.setItem("komm.team.vollbild", "aus"); } catch { /* sans stockage */ } });
     await teamOeffnen(pa);

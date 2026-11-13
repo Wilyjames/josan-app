@@ -32,7 +32,7 @@ import { kraftstoffNavigation, kraftstoffZeilen } from "../navigation.js";
 import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js"; import KraftstoffAusgabeRueckgabe from "./KraftstoffAusgabeRueckgabe.jsx"; import KraftstoffMaEingang from "./KraftstoffMaEingang.jsx"; import { kraftstoffAusgabeRueckgabe, kraftstoffArWorte, KRAFTSTOFF_AR_STAND, kraftstoffMaEingangTitel as maEingangTitel } from "../ausgabeRueckgabe.js"; // K1-AUSGABE-RUECKGABE (31.10.2026)
 // Clauses 416 et 419 : la semaine estimee, ce qui s en defalque, et l alerte.
 import VerbrauchWoche, { VerbrauchAlarm } from "./VerbrauchWoche.jsx"; import Wochenprognose from "./Wochenprognose.jsx"; // HOTFIX-FLOTTE K-PROGNOSE : collé, aucune ligne ne bouge
-import { leitstandKopfSatz } from "../leitstandKopf.js";
+import { leitstandKopfSatz } from "../leitstandKopf.js"; import KraftstoffDossier from "./KraftstoffDossier.jsx"; // M2.reste-non-fait 12.11 : Wortlaut 523 ① (collé)
 import { tankbelegeLeitstand, rueckzahlungsFaelle, belegFehlt, auszahlungenOhneBeleg } from "../logic.js";
 // WORTLAUT 269 — le carburant regarde l'Unterkunft AVANT d'überweisen : les
 // maisons (un lit déjà là ?), les décisions de la Dispo (le contrôle déjà
@@ -169,7 +169,7 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
         <LeitstandZuordnung lt={lt} kaesten={kaesten || []} zuordnung={zuordnung || {}}
           onZuordnen={onZuordnen} onAufheben={onAufheben} toast={toast} />}
       {seg === "verbrauch" && <Wochenprognose lt={lt} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} />}{seg === "verbrauch" && <VerbrauchWoche lt={lt} weeks={weeks} mitarbeiter={mitarbeiter}
-        preisEurL={preisEurL} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} onEinstellungenOeffnen={() => setSeg("einstellungen")} />}
+        preisEurL={preisEurL} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} onEinstellungenOeffnen={() => setSeg("einstellungen")} />}{seg === "verbrauch" && <KraftstoffDossier lt={lt} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} />/* M2.reste-non-fait : Wortlaut 523 ①, AUS kraftstoff:wochen_archiv */}
       {/* La recherche, les chips et le sélecteur ◀ KW nn ▶ viendront de
           `ModulNavigation` (K1-NAVI, `feat/modul-navigation`) : cet écran
           garde leur place libre plutôt que d'en bâtir une seconde — les

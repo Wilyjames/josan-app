@@ -162,9 +162,9 @@ describe("K1-RECHTE-27 · Zugänge wie am 27.10. nach den Entscheiden des Inhabe
     expect(Object.entries(sch["C1.b"]).filter(([k, v]) => k !== "state:tankbelegzuordnung" && !DROITS_FUITES_B1.includes(k) && !KV_DROITS.includes(k) && !LN_L123.includes(k) && !NOTATION_BRETT.includes(k) && !DOKU_MINEURS.includes(k) && !LOT_L_1111.includes(k) && v.spec && "ma" in v.spec)).toEqual([]);   // 03.11 : la part MA de tankbelegzuordnung (20261103160000) n'est pas une projection C1.b — elle reste
     // t24 · notation-brett (20261107132500 ③) resserre APRÈS le Stichtag la part MA de state:notation (notenVorschlaege : les siennes) ;
     // le Rückweg ne la rouvre pas (même règle que B1, KV-DROITS, LN-L123) : elle reste celle de 132500, sans « ma » de plus.
-    const NACH_STICHTAG_ENGER = ["state:notation", ...LOT_L_1111];   // lot L (20261111111300) : state:monatsabschluss, la part MA = le statut seul
+    const NACH_STICHTAG_ENGER = ["state:notation", "state:fuelreq", ...LOT_L_1111];   // train 33 : + state:fuelreq (20261111422100, S-FLOTTE-03)   // lot L (20261111111300) : state:monatsabschluss, la part MA = le statut seul
     for (const [k, v] of Object.entries(W.S27.schalter["C1.b"])) if (!NACH_STICHTAG_ENGER.includes(k)) expect([k, ohneDispo(sch["C1.b"][k])]).toEqual([k, v]);
-    for (const k of NACH_STICHTAG_ENGER) expect(String(sch["C1.b"][k] && sch["C1.b"][k].notiz), k).toContain(k === "state:notation" ? "de ses propositions" : "LOT L 11.11.2026");
+    for (const k of NACH_STICHTAG_ENGER) expect(String(sch["C1.b"][k] && sch["C1.b"][k].notiz), k).toContain(k === "state:notation" ? "de ses propositions" : k === "state:fuelreq" ? "(20261111422100)" : "LOT L 11.11.2026");
     // A.mig (train 32) : la note ne suffit pas — lot L n'ajoute QUE la part « ma » (statut seul) et sa clé d'interrupteur ;
     // ôtées ces deux clés et la phrase « LOT L », state:monatsabschluss est le Stichtag (à L-D1 près), à l'identique.
     { const ist = sch["C1.b"]["state:monatsabschluss"];
@@ -173,6 +173,16 @@ describe("K1-RECHTE-27 · Zugänge wie am 27.10. nach den Entscheiden des Inhabe
       const s = { ...ist.spec }; delete s.ma; delete s.ma_schalter;
       const ohneLotL = { ...ist, spec: s, notiz: String(ist.notiz).replace(/ · LOT L 11\.11\.2026 : .*$/, "") };
       expect(["state:monatsabschluss", ohneDispo(ohneLotL)]).toEqual(["state:monatsabschluss", W.S27.schalter["C1.b"]["state:monatsabschluss"]]); }
+    // ACTE DE REGISTRE (A.mig, 12.11.2026, train 33 ; modèle t24) — 20261111422100 (S-FLOTTE-03 / P023-D1) resserre APRÈS le Stichtag
+    // state:fuelreq : elle n'ajoute QUE la clé « einsatzleitung_ohne » (lue par app_state_eigen_spec_von seulement pour l'Einsatzleitung,
+    // derrière kraftstoff:geld_einsatzleitung_maske) et une phrase de notiz. Le Rückweg ne la rouvre pas. Ôtées cette clé et cette phrase,
+    // state:fuelreq est le Stichtag à l'identique ; aucune autre assertion n'est touchée.
+    { const ist = sch["C1.b"]["state:fuelreq"];
+      expect(Array.isArray(ist.spec.einsatzleitung_ohne) && ist.spec.einsatzleitung_ohne.length > 0).toBe(true);
+      expect("ma" in ist.spec).toBe(false);
+      const s = { ...ist.spec }; delete s.einsatzleitung_ohne; s.teile = (s.teile || []).filter((t) => t.feld !== "wochenArchiv");   // M2.reste-non-fait (20261112431150, Wortlaut 523 ①) : la part MA reçoit APRÈS le Stichtag le seul teil « wochenArchiv » (ses semaines archivées, lecture seule) ; sa phrase de notiz suit celle de 422100 (ôtée par la même expression) ; le reste : le Stichtag à l'identique
+      const ohne422100 = { ...ist, spec: s, notiz: String(ist.notiz).replace(/ · S-FLOTTE-03 \/ P023-D1 11\.11\.2026 \(20261111422100\) : .*$/, "") };
+      expect(["state:fuelreq", ohneDispo(ohne422100)]).toEqual(["state:fuelreq", W.S27.schalter["C1.b"]["state:fuelreq"]]); }
     // K4-RECHTE-ZURUECK-2 : QCM C3 b (20261031138200) legt nach dem Stichtag zwei Zeilen an.
     // Ihre Spec hat kein « ma », der Rückweg fasst sie nicht an — und darf sie nicht löschen :
     // ohne sie zeigte state:buerokonfig den Fixgehalt je Person wieder (Entscheid nach dem 27.10.).

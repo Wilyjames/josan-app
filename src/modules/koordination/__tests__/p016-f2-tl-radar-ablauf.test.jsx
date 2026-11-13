@@ -35,6 +35,9 @@ vi.mock("../hooks.js", async (orig) => {
 const { default: TeamleiterBereich } = await import("../components/TeamleiterBereich.jsx");
 
 const JETZT = "2026-11-02T06:00:00.000Z";   // lundi de la semaine démo 02.11-08.11.26 (monde inventé)
+//  HORLOGE TENUE DÈS LE CHARGEMENT (bancs datés, A.q-waechter) : le monde démo se calcule ici, à la collecte,
+//  avant le beforeAll ; sans cela il suit l'horloge réelle et le banc rougit dès le 01.01.2027.
+vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date(JETZT));
 const D = demoData();
 const MA = D.stammdaten.mitarbeiter;
 

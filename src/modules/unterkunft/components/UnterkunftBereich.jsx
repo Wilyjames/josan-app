@@ -9,7 +9,7 @@
 //  🏠 vit dans l'Einsatztabelle (App.jsx), le bloc « Meine Unterkunft »
 //  chez le Mitarbeiter (sans finances).
 // ============================================================
-import { useMemo, useState } from "react"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { unterkunftSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L3 */ import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { UK_BEREICHE, UK_REITER_LABEL } from "../ukBereiche.js";
+import { useMemo, useState } from "react"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { unterkunftSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L3 */ import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { UK_BEREICHE, UK_REITER_LABEL } from "../ukBereiche.js"; import UnterkunftPostfach from "./UnterkunftPostfach.jsx"; import { ukPostfachAn } from "../unterkunftPostfach.js"; import { readFromKarte } from "../../../data/backendFlag.js"; // M2.reste-non-fait 12.11 : Wortlaut 525 Unterkunft-Postfach (collé)
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { unterkunftRepository, unterkunftZuordnungRepository,
@@ -70,7 +70,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
     preisEurL: (kraftstoffStamm && kraftstoffStamm.preisEurL) || null,
   };
   // ============================================================
-  //  04.09.2026 · RÈGLE (2) DE WILFRID, audit C-10 — LA PORTE DES ALERTES.
+  //  04.09.2026 · RÈGLE (2) DE PROPRIETAIRE, audit C-10 — LA PORTE DES ALERTES.
   //  L'Übersicht nomme des maisons et des montants ; le cockpit est le seul
   //  qui sache où elles vivent. Il ouvre l'onglet « Unterkünfte » ET dit
   //  LAQUELLE — sans le second, on retombe sur une liste à parcourir.
@@ -176,7 +176,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   // ============================================================
   //  WORTLAUT 322 — LA PRÜFUNG N'HABITE PLUS CE RENDU.
   //
-  //  Wilfrid : « le prüfung doit se faire tout seul...pas manuellement..en
+  //  Proprietaire : « le prüfung doit se faire tout seul...pas manuellement..en
   //  hintergrund ». Ces cent soixante lignes de calcul pur vivaient ICI, dans
   //  un `useMemo` : elles ne s'exécutaient donc que si quelqu'un OUVRAIT
   //  l'écran. Elles sont passées telles quelles dans `pruefung.js`, pour que
@@ -222,7 +222,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   // ============================================================
   //  CE QU'UN HOMME RELÈVE ICI S'ENREGISTRE — Wortlaut 341.
   //
-  //  Wilfrid a répondu « oui » à la question que j'avais laissée ouverte le
+  //  Proprietaire a répondu « oui » à la question que j'avais laissée ouverte le
   //  02.10 : ce relevé ne vivait que dans l'état de ce composant, donc le
   //  veilleur d'arrière-plan — qui ne lit que des magasins — ne le voyait
   //  JAMAIS. Un homme pouvait lire 78 km à l'écran sur un dossier que la
@@ -291,14 +291,14 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
       <SucheKopf modulId="unterkunft" quellen={suchQuellen} views={["unterkunft"]} view="unterkunft" beimZiel={(z) => { const x = (z && z.extra) || {}; if (x.hausId) oeffneHaus(x.hausId); else if (x.seg) setSeg(x.seg); }} label={tt("Unterkunft durchsuchen")} platzhalter={tt("Unterkunft, Adresse, Baustelle, Eigentümer oder Vertrag suchen")} kurz={tt("Unterkunft durchsuchen")} /><div className="seg2 wide no-print" data-reiter="uk" style={{ marginBottom: 12 }}>
         {/* F2 (update 13, Wortlaut 219) : « Unterkunft-Entscheidung entre dans
             Unterkunft comme premier onglet ». Il est PREMIER ; l'écran
-            d'arrivée reste l'Übersicht tant que Wilfrid n'a pas tranché où
+            d'arrivée reste l'Übersicht tant que Proprietaire n'a pas tranché où
             l'on atterrit, parce que déplacer un atterrissage sans le dire
             ferait passer un choix pour une conséquence. */}
         <button className={seg === "entscheidung" ? "on" : ""} data-gruppe="entscheiden" data-anker="unterkunft.seg-entscheidung" onClick={() => setSeg("entscheidung")}>🧭 {tt("Entscheidung")}</button>
         <button className={seg === "uebersicht" ? "on" : ""} data-gruppe="bestand" data-anker="unterkunft.seg-uebersicht" onClick={() => setSeg("uebersicht")}>📊 {tt("Übersicht")}</button>
         <button className={seg === "haeuser" ? "on" : ""} data-gruppe="bestand" data-anker="unterkunft.seg-haeuser" onClick={() => { setFokusHaus(null); setSeg("haeuser"); }}>🏠 {tt("Unterkünfte")}</button>
         <button className={seg === "zuordnungen" ? "on" : ""} data-gruppe="baustellen" data-anker="unterkunft.seg-zuordnungen" onClick={() => setSeg("zuordnungen")}>🏗 {tt("Baustellen")}</button>
-        <button className={seg === "vertraege" ? "on" : ""} data-gruppe="vertraege" data-anker="unterkunft.seg-vertraege" onClick={() => setSeg("vertraege")}>📄 {tt("Verträge & Zahlungen")}</button> <button className={seg === "woche" ? "on" : ""} data-gruppe="bestand" data-anker="unterkunft.seg-woche" onClick={() => setSeg("woche")}>📅 {tt("Woche")}</button> <button className={seg === "adressen" ? "on" : ""} data-gruppe="baustellen" data-anker="unterkunft.seg-adressen" onClick={() => setSeg("adressen")}>📍 {tt("Baustellen-Adressen")}</button> <button className={seg === "bedarf" ? "on" : ""} data-gruppe="entscheiden" data-anker="unterkunft.seg-bedarf" onClick={() => setSeg("bedarf")}>🛏 {tt("Bedarf")}</button>{/* K1 30.10 (Inhaber 22:55) : KW für KW + Baustellen-Adressen aus dem Modul ; 1:1 (sim5-a15 ⑤) */}
+        <button className={seg === "vertraege" ? "on" : ""} data-gruppe="vertraege" data-anker="unterkunft.seg-vertraege" onClick={() => setSeg("vertraege")}>📄 {tt("Verträge & Zahlungen")}</button> <button className={seg === "woche" ? "on" : ""} data-gruppe="bestand" data-anker="unterkunft.seg-woche" onClick={() => setSeg("woche")}>📅 {tt("Woche")}</button> <button className={seg === "adressen" ? "on" : ""} data-gruppe="baustellen" data-anker="unterkunft.seg-adressen" onClick={() => setSeg("adressen")}>📍 {tt("Baustellen-Adressen")}</button> <button className={seg === "bedarf" ? "on" : ""} data-gruppe="entscheiden" data-anker="unterkunft.seg-bedarf" onClick={() => setSeg("bedarf")}>🛏 {tt("Bedarf")}</button> {ukPostfachAn(readFromKarte()) && <button className={seg === "postfach" ? "on" : ""} data-gruppe="entscheiden" data-anker="unterkunft.seg-postfach" onClick={() => setSeg("postfach")}>📥 {tt("Postfach")}</button>}{/* K1 30.10 (Inhaber 22:55) : KW für KW + Baustellen-Adressen aus dem Modul ; 1:1 (sim5-a15 ⑤) */}
       </div>
 
       {lese.zustand === "fehler" && <LeseFehlerHinweis fehler onErneut={ukErneut} className="hint" text={tt("Die Unterkünfte konnten nicht geladen werden — die Liste ist also nicht unbedingt leer.")} />}{alleGeladen && (lese.veraltet || !!lf) && <LeseFehlerHinweis fehler onErneut={ukErneut} className="hint" text={tt("Nicht alle Unterkunfts-Daten wurden gelesen — angezeigt wird der zuletzt bekannte Stand.")} />}{lese.zustand === "laedt" &&
@@ -308,7 +308,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
           <div className="skel skel-z kurz" />
         </div>}
 
-      {alleGeladen && seg === "entscheidung" &&
+      {seg === "postfach" && ukPostfachAn(readFromKarte()) && <UnterkunftPostfach qZahlungen={qZa} qVertraege={qV} qEntscheidungen={qEnt} unterkuenfte={unterkuenfte} onSeg={setSeg} />/* M2.reste-non-fait : Wortlaut 525, AUS postfach:unterkunft */}{alleGeladen && seg === "entscheidung" &&
         <UnterkunftEntscheidung faelle={mitElBerechtigung(faelleMitVerbund, { marken: qEl.isSuccess ? qEl.data : null, dossiers: qEnt.isSuccess ? qEnt.data : null })} unterkuenfte={unterkuenfte}
           messen={messen} toast={toast} akteur={akteur} geladen={alleGeladen}
           mitarbeiterNamen={baustellenPersonal(mitarbeiter || []).map((m) => m && m.name).filter(Boolean)}

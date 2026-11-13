@@ -243,3 +243,34 @@ export function ansichtVerweigertText({ label, profil, tt } = {}) {
   if (!l) return t("Diese Seite gibt es nicht (mehr).");
   return `${l} — ${t("Diese Ansicht ist für dein Profil nicht freigegeben")} (${String(profil == null ? "" : profil)})`;
 }
+
+// ============================================================
+//  11.11.2026 · « LINK KOPIEREN » (décision du propriétaire, bus …a6t4 ;
+//  020-F1, P070-02, P060-F6) — LES DEUX PORTES DU LIEN COPIÉ, PURES.
+//
+//  Depuis le 05.11 (lib/startAnsicht.js ①②), tout CHEMIN redevient
+//  l'accueil au démarrage et à la connexion : un rechargement repart de
+//  « / ». Un lien COPIÉ porte donc l'endroit dans la query, que la garde
+//  garde : `/?ort=/verlauf`. La coque le relit UNE fois au montage, l'efface
+//  de l'adresse, et l'ouvre PAR `go` (App.jsx, `ortAnwenden`) : sans le droit,
+//  `go` refuse, rien ne s'ouvre et l'adresse revient à l'accueil.
+//  App.jsx (l.4948 lecture, l.4961 lien) fait exactement ceci en ligne ;
+//  src/__tests__/m2-link-kopieren-1111/link-coque-gleich-adresse.test.js tient
+//  les deux écritures ensemble.
+// ============================================================
+/** Le lien qu'on copie pour un chemin d'endroit : l'accueil, l'endroit en query. */
+export function linkAdresse(pfad) {
+  return "/?ort=" + encodeURIComponent(String(pfad || "/"));
+}
+
+/** L'endroit qu'une arrivée demande : la marque `?ort=` d'un lien copié
+ *  (un chemin local, jamais `//hôte`), sinon le chemin. `null` = l'accueil. */
+export function ortAusAdresse(loc) {
+  const l = loc || {};
+  let ort = null;
+  try {
+    const q = new URLSearchParams(String(l.search || "")).get("ort");
+    if (q && /^\/(?!\/)/.test(q)) ort = q;
+  } catch { ort = null; }
+  return adresseLesen(ort || l.pathname);
+}

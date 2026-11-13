@@ -12,7 +12,7 @@
 // datalist, le côté Stammdaten est canonique — les comparer à l'octet près
 // laisserait passer un doublon pour un espace surnuméraire.
 import { tagGeplant } from "../../lib/tagMarken.js";
-import { clean, gleicherName } from "../../lib/format.js";
+import { clean, gleicherName, euro } from "../../lib/format.js";
 import { niemandVorOrt } from "../../lib/woche.js";
 import { isoDay, BERLIN_TZ, berlinTagPlus, berlinTeile } from "../../lib/dates.js"; import { deutscheFeiertage } from "../../lib/lohn.js";   // 11.11.2026 : X3 (Schicht de nuit) · P005-01 (fériés fédéraux par défaut)
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; import { geldSichtAn, vorschussBetragRecht } from "../../lib/geldSicht.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
@@ -95,7 +95,7 @@ export const ANTRAG_STATUS = ["beantragt", "kollege", "pruefung", "rueckfrage",
 //     (`vorschussAbziehen`).
 //  Mesuré en production : « SCHICHT-TAUSCH (0 offen) » alors que DEUX
 //  demandes attendaient un geste — l'une le collègue, l'autre l'Einsatzleitung.
-//  Wilfrid : « c'est une erreur ». Or ce panneau est précisément l'endroit où
+//  Proprietaire : « c'est une erreur ». Or ce panneau est précisément l'endroit où
 //  l'on vient voir ce qu'il reste à faire : un compteur à zéro y vaut
 //  « rien à faire », et il envoyait tout le monde se coucher.
 //
@@ -127,7 +127,7 @@ export const antragWartetAufEntscheidung = (status) => antragOffen(status) && St
 // ------------------------------------------------------------
 //  « Le 15 tombe un jour trop tôt : l'échéance du Vorschuss se calcule sur
 //  le jour de Greenwich, pas sur celui de Berlin » — 02.09.2026, agents
-//  (R03/A4-A12, R18/A12). Wilfrid : bug franc, on répare.
+//  (R03/A4-A12, R18/A12). Proprietaire : bug franc, on répare.
 //
 //  Ce qu'on donne à `abzugFaelligkeit` n'est pas une date mais un
 //  horodatage UTC (`repository.js` : `abzugFaelligkeit(jetztIso)`).
@@ -269,7 +269,7 @@ export function typInfo(typ) {
 }
 
 // ------------------------------------------------------------
-//  24.09.2026 — ORDRE DE WILFRID (100 % Seitenabdeckung) : LA PASTILLE
+//  24.09.2026 — ORDRE DE PROPRIETAIRE (100 % Seitenabdeckung) : LA PASTILLE
 //  N'AVAIT PAS DE CLÉ, SEULEMENT UNE COULEUR.
 //
 //  MESURÉ : `kollege`, `beantragt` et `rueckfrage` rendent TOUS LES TROIS
@@ -374,7 +374,7 @@ export function antragEntscheider(typ) {
 export const ANTRAG_SICHT_FEST = Object.freeze(["verwaltung"]);
 
 /** Wer die Glocke einer Demande bekommt: Entscheider + feste Sicht + die Empfänger
- *  des Routings (Wilfrid 09.11.2026 : Krank → Verwaltung + Lohn ; Gespräch/Sonstiges →
+ *  des Routings (Proprietaire 09.11.2026 : Krank → Verwaltung + Lohn ; Gespräch/Sonstiges →
  *  Verwaltung + Geschäftsführung + Einsatzleitung). Empfangen heißt nicht entscheiden. */
 export function antragGlockenEmpfaenger(typ) {
   const art = { sonstige: "sonstiges", tausch: "schicht_tausch" }[String(typ || "")] || String(typ || "");
@@ -401,7 +401,7 @@ export const kreisGlockenIds = (basis, altLeser = null) =>
 
 // n°96 : « tout doit être visible par ces Abteilungen (Verwaltung,
 // Einsatzplanung, Lohn) » — la VISIBILITÉ est plus large que la décision.
-const SICHTBAR_ALLE = ["verwaltung", "einsatzleiter", "lohn", "chefin", "teamleiter", "master"];   /* audit 10.11 Écrans M2 — G40 (Wilfrid 09.11) : « l'Einsatzleitung ne voit EN AUCUN CAS les salaires ». Elle voit qu'un Vorschuss existe (n°96), JAMAIS son montant : carte, corbeille, recherche, boîte de décision et cloche le taisent. */ export const VORSCHUSS_BETRAG_NIE = ["einsatzleiter"]; export const vorschussBetragSichtbar = (drole) => !VORSCHUSS_BETRAG_NIE.includes(String(drole || "")) && (!geldSichtAn("vorschuss") || vorschussBetragRecht(String(drole || "")));   /* LOT J 11.11 : interrupteur geld_sicht.vorschuss EIN → le droit antraege.vorschuss_betrag_sehen décide (docs/schalter/geld-sicht.md) ; AUS → comme avant */
+const SICHTBAR_ALLE = ["verwaltung", "einsatzleiter", "lohn", "chefin", "teamleiter", "master"];   /* audit 10.11 Écrans M2 — G40 (Proprietaire 09.11) : « l'Einsatzleitung ne voit EN AUCUN CAS les salaires ». Elle voit qu'un Vorschuss existe (n°96), JAMAIS son montant : carte, corbeille, recherche, boîte de décision et cloche le taisent. */ export const VORSCHUSS_BETRAG_NIE = ["einsatzleiter"]; export const vorschussBetragSichtbar = (drole) => !VORSCHUSS_BETRAG_NIE.includes(String(drole || "")) && (!geldSichtAn("vorschuss") || vorschussBetragRecht(String(drole || "")));   /* LOT J 11.11 : interrupteur geld_sicht.vorschuss EIN → le droit antraege.vorschuss_betrag_sehen décide (docs/schalter/geld-sicht.md) ; AUS → comme avant */
 export function sichtbarTyp(drole, typ) {
   return rechtOderStandard("sonder.antraege_alle_sehen", drole, SICHTBAR_ALLE) || kannBearbeiten(drole, typ);   // W4 · 27.10.2026 : `sonder.antraege_alle_sehen`
 }
@@ -488,7 +488,7 @@ export function antragFehler(a) {
   //  accepte est en amont, celle qui refuse est en aval, et l'homme apprenait
   //  des jours plus tard que sa demande ne pouvait rien produire.
   //
-  //  Wilfrid tranche : le dépôt s'ALIGNE sur l'exécution. Ce qui ne peut pas
+  //  Proprietaire tranche : le dépôt s'ALIGNE sur l'exécution. Ce qui ne peut pas
   //  s'écrire dans le plan n'entre plus au magasin. Les trois champs de
   //  l'exécution sont donc demandés ici : la Schicht visée (même forme,
   //  `schichtBenannt` — une seule autorité pour les deux portes), le collègue
@@ -863,7 +863,7 @@ export function tauschImPlan(week, ref, name, wer = null) {
 }
 
 // ============================================================
-//  05.09.2026 · DÉCISION 15 (Wilfrid, matin, ~05 h 40) — L'ANTRAG QUI
+//  05.09.2026 · DÉCISION 15 (Proprietaire, matin, ~05 h 40) — L'ANTRAG QUI
 //  CHEVAUCHE UNE ABSENCE DÉJÀ EN VIGUEUR N'EST NI ACCORDÉ NI REFUSÉ :
 //  IL RETOURNE À L'HOMME.
 //
@@ -874,7 +874,7 @@ export function tauschImPlan(week, ref, name, wer = null) {
 //  Mitarbeiter recevait « ✅ genehmigt » dans sa langue.
 //
 //  La première réparation (05.09, matin) REFUSAIT l'accord, sèchement. Le
-//  correcteur de S36 avait justement rendu la question à Wilfrid — « refuser
+//  correcteur de S36 avait justement rendu la question à Proprietaire — « refuser
 //  avec motif ? avertir et laisser passer ? renvoyer en Rückfrage ? »
 //  (36.fix.json, offen ②) — et il a tranché, DÉCISION 15 :
 //  « Rückfrage : décision suspendue, l'homme est interrogé. »
@@ -1030,7 +1030,9 @@ export function checkinPlanName(week, ort, maId) {
 }
 
 /** H1 — le mot d'un pointage dans la cloche de correction : « +12′ », « pünktlich », ou « ohne Startzeit » quand rien n'a pu être mesuré. */
-export const checkinWort = (minuten, stufe) => (stufe === "unbekannt" ? "ohne Startzeit" : minuten > 0 ? `+${minuten}′` : "pünktlich");
+// A4 (audit komm, repris par M1.ba-09 11.11) : « zu früh » et « anderer Tag » ont leur mot — la cloche disait « pünktlich » / « +600′ ».
+export const checkinWort = (minuten, stufe) => (stufe === "unbekannt" ? "ohne Startzeit" : stufe === "zu_frueh" ? `${Math.abs(minuten)}′ zu früh`
+  : stufe === "andere_schicht" ? "anderer Tag" : minuten > 0 ? `+${minuten}′` : "pünktlich");
 
 /** P095-Q1 (11.11.2026) — les ANCIENS « tausch » / « vorschuss » restés dans state:antraege (le formulaire les y
  *  écrivait avant le module Tausch/Vorschuss ; la liste héritée les exclut, `siehtAltAntrag`). Ceux que ce profil a
@@ -1056,4 +1058,21 @@ export function antraegeZuEntscheiden({ antraege, sonstige, drole } = {}) {
   const zaehlt = (a, wartet) => !!a && !a.deletedAt && wartet(a.status) && kannBearbeiten(drole, a.typ);
   return (Array.isArray(antraege) ? antraege : []).filter((a) => zaehlt(a, abwesenheitUnentschieden)).length
     + (Array.isArray(sonstige) ? sonstige : []).filter((a) => zaehlt(a, antragWartetAufEntscheidung)).length;
+}
+
+// ============================================================
+//  12.11.2026 · M1.ba-01 (faute terrain trouvée par M1.ba-03b) — « MEINE VORSCHÜSSE » DIT CE QUI EST RETENU, ET QUAND.
+//  Après une coupe partielle, la liste du Mitarbeiter disait « 300,00 € genehmigt » ; la cloche du même geste disait
+//  « 226,81 € … verrechnet. Offen bleiben 73,19 € ». Une ligne, bâtie sur `abzugStand` (la règle de la Verwaltung et du
+//  Lohn) : chaque coupe avec son mois, puis le reste et son échéance. Aucun chiffre ne change. Banc ba01-vorschuss-abzug-sichtbar.
+// ============================================================
+const monatKurz = (m) => { const x = /^(\d{4})-(\d{2})/.exec(String(m || "")); return x ? `${x[2]}.${x[1]}` : ""; };
+const tagDe = (d) => { const x = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d || "")); return x ? `${x[3]}.${x[2]}.${x[1]}` : ""; };
+export function vorschussAbzugText(antrag, heute = new Date(), t = (w) => w) {   // `t` : la traduction des MOTS (tt chez l'écran) — ici, aucune i18n
+  const st = abzugStand(antrag, heute);
+  const abzuege = (Array.isArray(antrag && antrag.abzuege) ? antrag.abzuege : []).filter((z) => z && +z.betrag > 0);
+  if (!st || !abzuege.length) return null;
+  const teile = abzuege.map((z) => `${euro(+z.betrag)} ${t("abgezogen")}${monatKurz(z.monat) ? ` (${monatKurz(z.monat)})` : ""}`);
+  if (st.rest > 0) teile.push(`${euro(st.rest)} ${t("offen")}${st.faellig ? ` — ${t("fällig")} ${tagDe(st.faellig)}` : ""}`);
+  return teile.join(" · ");
 }

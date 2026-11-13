@@ -34,7 +34,7 @@ export function blickPunkt(st, storno = false) {
  * Schichten (Baustelle, Zeit, Punkt). Liest nur, was der Plan schon hat.
  * @param {{tage:string[], datumVon:(d:number)=>Date|null, eins:object[], statusVon:(e:object)=>object, abwesend:(dd:Date|null)=>string|null, heute:Date}} p
  */
-export function wochenBlickTage({ tage, datumVon, eins = [], statusVon, abwesend, heute }) {
+export function wochenBlickTage({ tage, datumVon, eins = [], statusVon, abwesend, heute, nurEchterStorno = nurEchterStornoAn() }) {
   const h = heute instanceof Date ? heute.toDateString() : "";
   return tage.map((kurz, d) => {
     const dd = datumVon(d);
@@ -44,7 +44,7 @@ export function wochenBlickTage({ tage, datumVon, eins = [], statusVon, abwesend
       abw: (abwesend && abwesend(dd)) || null,
       schichten: eins.filter((e) => e.tag === d).map((e) => ({
         id: e.id, block: e.block, tag: e.tag, baustelle: e.baustelle || "", zeit: e.uhrzeit || "",
-        punkt: blickPunkt(((statusVon && statusVon(e)) || {}).st, !!(e.wirk && !e.wirk.zaehlt && !e.unbestaetigt)),
+        ...((w) => ({ punkt: blickPunkt(((statusVon && statusVon(e)) || {}).st, w.storno), ...(w.label ? { label: w.label } : {}) }))(stornoUndLabel(e, nurEchterStorno)),   // FAUTE-A2-partiels-04 : interrupteur AUS ma:plan_nur_echter_storno
       })),
     };
   });
@@ -69,7 +69,7 @@ export function startZeit(uhrzeit) {
  *  geaendert (neu zu bestätigen) · ok (alles bestätigt) · leer (keine Schicht).
  * @returns {{art:string, anzahl:number, text:string, knopf:string|null}}
  */
-//  06.11.2026 · ORDRE DE WILFRID — « ça doit être eindeutig… compréhensible… ça doit être
+//  06.11.2026 · ORDRE DE PROPRIETAIRE — « ça doit être eindeutig… compréhensible… ça doit être
 //  Wochenplan bestätigen » : UN libellé, toujours le même. Et « après un update, en cliquant
 //  sur ce bouton, ce n'est que l'update qu'on bestätigt ». L'état « geändert » ne renvoie plus
 //  à « Ansehen » (03.11, 0b60cc9f6) : le même bouton confirme la ou les Schichten mises à jour
@@ -89,3 +89,5 @@ export function naechsteAktion({ faellige = 0, geaenderte = 0, alleGruen = false
   if (vorbei > 0) return { art: "vorbei", anzahl: vorbei, text: "Vorbei — die Einsatzleitung bestätigt", knopf: null };
   return { art: "ok", anzahl: 0, text: "Alles beantwortet", knopf: null };
 }
+
+import { stornoUndLabel, nurEchterStornoAn } from "./stornoSchalter.js";   // FAUTE-A2-partiels-04 (en fin de fichier : aucune ligne ne bouge)

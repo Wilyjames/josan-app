@@ -2,7 +2,7 @@ import "../../_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der
 // ============================================================
 //  VT-LNS · §11 · §12 — LE NACHWEIS CONTRE LA PAIE, AU CENTIME ET À LA MINUTE
 //
-//  Cahier allégé (docs/AUTOPILOT/VT-LNS/CAHIER.md, Wilfrid, 05.09.2026) :
+//  Cahier allégé (docs/AUTOPILOT/VT-LNS/CAHIER.md, Proprietaire, 05.09.2026) :
 //   §11 — pour chaque salarié, le Nachweis généré se COMPARE au Lohn :
 //         A. les heures par fonction = le détail Lohn ;
 //         B. von / bis / Pause / Std. = l'Ist ;
@@ -485,7 +485,7 @@ describe("§11.F · le VMA : la quantité du Nachweis, et ce qu'il y a en face",
   });
 
   it("régime « hinweis » (le défaut) : rien ne sort par la paie, et le document ne le compte plus (BEFUND LNS-005)", () => {
-    // 05.09.2026 — LE BEFUND EST FERMÉ PAR UN CHOIX (ordre de Wilfrid,
+    // 05.09.2026 — LE BEFUND EST FERMÉ PAR UN CHOIX (ordre de Proprietaire,
     // 23 h 15). Le §11.F demande « même quantité entre Lohn et Nachweis » ;
     // sous le régime PAR DÉFAUT de la maison — « nur Hinweis » — la réponse
     // est ZÉRO des deux côtés : la paie ne verse rien, et « Lohnkosten-
@@ -672,7 +672,7 @@ describe("BEFUNDE — la comparaison §11 et la chaîne §12", () => {
     for (const monat of MONATE) {
       const n = dok("nw03", "baustelle", monat);
       const A = zeile(monat, "nw03");
-      // 22.10.2026, ordre de Wilfrid (« il doit par jour travailler 8 heures
+      // 22.10.2026, ordre de Proprietaire (« il doit par jour travailler 8 heures
       // au moins ») : depuis le Stichtag, le brutto porte AUSSI le plancher
       // (Lohnart 1006) — et le Stundenzettel dit le MÊME euro (§20 étendu).
       expect(E2(n.lohnkosten.mindest || 0), `NW03 ${monat} · même plancher des deux côtés`).toBe(E2(A.mindest || 0));
@@ -715,7 +715,7 @@ describe("BEFUNDE — la comparaison §11 et la chaîne §12", () => {
     expect(x.summe, "l'euro, lui, vient des minutes exactes").toBe(95.67);
     expect(E2(119.58 * 0.8), "…et non de l'heure arrondie de la colonne").toBe(95.66);
     expect(n.lohnkosten.stdUndZulagen).toBe(3367.55);
-    // 22.10.2026, ordre de Wilfrid : depuis le Stichtag, les jours d'octobre
+    // 22.10.2026, ordre de Proprietaire : depuis le Stichtag, les jours d'octobre
     // sous 8 h portent le plancher — le brutto de la paie est stdUndZulagen
     // + plancher, et le Stundenzettel nomme le même euro (Lohnart 1006).
     const A = zeile("2026-10", "nw02");
