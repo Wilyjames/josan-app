@@ -15,7 +15,7 @@ Règle : rien n'est oublié au 38. Une ligne par lot : porteur | tête | état |
 | A3-lib-13 machbarkeit | M1.a3-lib | @3165a92432 | → 38 | |
 | A3-01 | M1.a3-sql (veille, NON archivée) | @8884569c49 | → 38 | attend ses 69 bancs nav |
 | A2' (s-lib37) | M2.s-lib37 | @a83815d7d6 | → 38, RENDU …alhb reçu | 4636/4636 md5 eb0501a4, 0 rouge neuf |
-| perf b1 ⑥ (431160) | M1.ba-22 | origine m2/b1-eigen-viele-1112 @3200589e9e (M2.t-serveur) | → 38, PAS COMMENCÉ | après RENDU T07 (~12:30Z), non daté ; ba-22 demande si M1 veut l'avancer |
+| perf b1 ⑥ (431160) → A.mig NON tel quel (2 tables sans classe), numéro neuf 432580 proposé | M1.ba-22 | origine m2/b1-eigen-viele-1112 @3200589e9e (M2.t-serveur) | → 38, PAS COMMENCÉ | après RENDU T07 (~12:30Z), non daté ; ba-22 demande si M1 veut l'avancer |
 | T07 Bußgeld | M1.ba-22 | @c1418bcfd5 | → 38 | migration 432370 |
 | a2-plan 09 (nuit ArbZG) | M2.a2-plan (fenêtre rouverte) | ? | → 38 | décision du propriétaire : option A sous AUS planung:arbzg_nacht |
 | a2-plan 14 | M2.a2-plan (non archivée, code la faute 14) | ? | → 38 | décision a2-plan ; FAUTE 09 : question au propriétaire |
