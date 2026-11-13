@@ -11,6 +11,13 @@ im Klartext an jedes Profil mit `verlauf.select` (Teamleiter, QM …) : über `v
 (Policy `event_log_select`, `verlauf_direkt_verdeckt`, 304200). Der Bildschirm maskiert ihn schon (FAUTE-lohn-03,
 `lohnMaske.js`, unter `verlauf:lohnsatz_maske`) — das schützt nichts, solange der Server ihn schickt.
 
+## Die zwei Schlüssel ergänzen sich (Entscheidung M1, 13.11 07:33Z)
+- **Bildschirm** (lohnMaske.js, FAUTE-lohn-03) : bleibt unter `verlauf:lohnsatz_maske` — unverändert, in Prod an seit 06:01Z ;
+  Bank audit-ba17-1112/lohn-03 unberührt.
+- **Server** (Migration 20261113432360 : RPC und direkte Lesung) : unter `verlauf:austritt_satz_maske`, eigener Schlüssel, AUS.
+- Erst wenn BEIDE an sind, ist der Stundenlohn eines entfernten Mitarbeiters für TL/QM überall still. Der Bildschirm allein
+  schützt nichts, solange der Server ihn schickt ; der Server allein ändert nichts am Bildschirm.
+
 ## Wer verliert was (mit `an`)
 Jedes Profil **ohne** `lohn.betraege_lesen` (Teamleiter, QM, Einsatzleitung, Verwaltung, … — nicht Administrator,
 Geschäftsführung, Lohn) :
