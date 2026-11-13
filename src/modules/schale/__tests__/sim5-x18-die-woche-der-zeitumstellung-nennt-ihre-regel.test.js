@@ -10,7 +10,7 @@
 //  (« Verdienst = Netto-Stunden × Stundenlohn je Funktion (Stammdaten) +
 //  Zuschläge. Brutto-Schätzung ohne Abzüge. »).
 //
-//  LA DÉCISION, prise par Wilfrid le 21.10 au soir et écrite au Soll
+//  LA DÉCISION, prise par Proprietaire le 21.10 au soir et écrite au Soll
 //  (CONSIGNES-SIM5 §0 bis) : « Tranche en heures écoulées : la nuit du
 //  25.10 compte le temps réellement écoulé (la nuit fait 9 h de présence
 //  réelle), pour le repos et la paie. » Ce banc garde la phrase d'écran

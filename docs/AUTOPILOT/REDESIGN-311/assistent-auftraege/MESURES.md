@@ -27,7 +27,7 @@ Le panneau des travaux, lui, a lu une liste vide et l'a dit comme un fait lu : �
 
 ## Ce que ces mesures ne prouvent pas
 
-Elles ne disent pas si la liste se lit au pouce d'un homme debout, ni si quatre onglets sont le bon nombre. Elles disent ce qui a été mesuré. Le jugement revient à Wilfrid.
+Elles ne disent pas si la liste se lit au pouce d'un homme debout, ni si quatre onglets sont le bon nombre. Elles disent ce qui a été mesuré. Le jugement revient à Proprietaire.
 
 Et elles sont LOCALES. Les deux panneaux ne sont pas encore en ligne : la bascule du 02.10 à 01 h 37 a précédé leur écriture.
 
@@ -35,4 +35,4 @@ Et elles sont LOCALES. Les deux panneaux ne sont pas encore en ligne : la bascul
 
 Le staging sert bien le build annoncé, et sa page d'entrée répond. Mais l'écran du Mitarbeiter ne se charge qu'APRÈS une connexion, et je n'ai pas le droit d'entrer un mot de passe. J'ai donc vérifié ce qui se vérifie sans session : la page d'entrée est servie et ne déclare que six morceaux de code, ceux de la connexion. Le morceau qui porte la porte n'y est pas, et c'est normal, il se charge à la demande.
 
-La mesure en ligne demande donc une session ouverte par Wilfrid ou par la fenêtre 1. Je ne la remplace pas par une capture locale présentée comme en ligne.
+La mesure en ligne demande donc une session ouverte par Proprietaire ou par la fenêtre 1. Je ne la remplace pas par une capture locale présentée comme en ligne.

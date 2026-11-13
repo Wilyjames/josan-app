@@ -1,6 +1,6 @@
 // ============================================================
 //  05/06.09.2026 (nuit) — S39 · CONFIRMATION KONF2, voie3, VAGUE 2 (apres
-//  le correcteur, S39.fix.json dans 2026-09-05-KONF2). Ordre de Wilfrid
+//  le correcteur, S39.fix.json dans 2026-09-05-KONF2). Ordre de Proprietaire
 //  (19h50) : construire la situation MINIMALE de la ligne repariert(4) —
 //  UPLOAD FRAIS a l'ecran (le correcteur : "personne n'a encore vu, d'un
 //  oeil, un document medical fraichement televerse dont le Verlauf ne cite

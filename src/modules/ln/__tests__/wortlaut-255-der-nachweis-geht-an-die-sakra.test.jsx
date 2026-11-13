@@ -1,7 +1,7 @@
 // ============================================================
 //  WORTLAUT 255 — LE NACHWEIS PART A LA SAKRA DE LA SCHICHT.
 //
-//  Wilfrid (30.09.2026) : « on doit juste senden au sakra du schicht ou a qui
+//  Proprietaire (30.09.2026) : « on doit juste senden au sakra du schicht ou a qui
 //  de droit..comme pour les leistungsnachweis ».
 //
 //  LE TROU, mesure sur la tete de P5 (f76324ae) et nomme dans le Nachtrag du

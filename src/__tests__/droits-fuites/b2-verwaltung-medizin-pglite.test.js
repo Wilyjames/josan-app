@@ -1,6 +1,6 @@
 // ============================================================
 //  DROITS-FUITES B2 (06.11.2026) — LES PIÈCES MÉDICALES DE state:verwaltung,
-//  ET LE OUI / NON DU SERVEUR (décision de Wilfrid, option 3).
+//  ET LE OUI / NON DU SERVEUR (décision de Proprietaire, option 3).
 //
 //  Base de bout en bout (toutes les migrations, droits de PRODUCTION,
 //  interrupteurs de prod, miroirs KV allumés comme en prod). DF_ROT=1 : la base

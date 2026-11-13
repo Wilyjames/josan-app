@@ -86,7 +86,7 @@
 //  lot n a donc son objet tout pret, et le profil `kraftstoff` ne peut PAS
 //  deposer une Anfrage (c est le Mitarbeiter qui le fait, KraftstoffAnfrage.jsx).
 //  La version d avant fabriquait ses preconditions par les portes de RETOUR du
-//  module, c est-a-dire sur les dossiers de Wilfrid : une demande VT2609
+//  module, c est-a-dire sur les dossiers de Proprietaire : une demande VT2609
 //  encore ouverte refusee au nom de la recette, un refus de campagne rouvert
 //  (et son « ✕ Ablehnungsgrund » efface de l ecran, l effacement servant meme
 //  de critere de vert), un Tankbeleg controle rouvert puis laisse a mi-chemin,
@@ -219,7 +219,7 @@ import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
 import { naviZu } from "../_a9-navi.mjs";
 // 24.09.2026 — la fenetre de la sequence finale (chaine S, argent reel).
 import { fensterPruefen, ketteSLesen, ketteSSchreiben, KETTE_S } from "./_schluss-fenster.mjs";
-// 24.09.2026 (decision de Wilfrid, 14 h, reco n°⑨ de Gate Sweep) — le contrat
+// 24.09.2026 (decision de Proprietaire, 14 h, reco n°⑨ de Gate Sweep) — le contrat
 // des semences qui PORTENT un justificatif : la marque de generation
 // « -BELEG », et l ouverture OBLIGATOIRE de chaque piece avant « ✓ Annehmen »
 // et « ✕ Ablehnen ». Voir son en-tete pour la garde `dateiGeprueft` lue dans
@@ -309,7 +309,7 @@ const istUnsere = (c) => !!c && String(c.txt || "").includes(PRAEFIX);
 //  Vorschlag non nul, sur la Schicht du vendredi du moyeu), deposee par le
 //  semoir « kraftstoff-saat-s » de mitarbeiter-2. Seules les branches ARMEES
 //  (`fensterPruefen`) la visent ; hors fenetre, aucune ancre ne la prend.
-//  24.09.2026, 14 h — LA GENERATION « -BELEG » (decision de Wilfrid, reco n°⑨).
+//  24.09.2026, 14 h — LA GENERATION « -BELEG » (decision de Proprietaire, reco n°⑨).
 //  Les semences A, R et V portent desormais « BE-KS1-<chaine>-BELEG » et un
 //  VRAI justificatif : sans piece, la garde `dateiGeprueft` du Leitstand est
 //  levee d office (`[].every(...)` vaut vrai) et « ✓ Annehmen » ne prouve rien
@@ -1295,7 +1295,7 @@ const gutenMonatZuerst = (liste) => [...liste].sort((a, b) => {
   return ka - kb;
 });
 
-/** LA GARDE, EXIGEE (24.09.2026, decision de Wilfrid, 14 h, reco n°⑨).
+/** LA GARDE, EXIGEE (24.09.2026, decision de Proprietaire, 14 h, reco n°⑨).
  *
  *  La carte DOIT porter au moins un justificatif, chacun doit s OUVRIR, et la
  *  garde doit se LEVER apres : c est la seule facon qu un « ✓ Annehmen » ou un
@@ -1365,7 +1365,7 @@ async function dokumenteOeffnen(page, schluessel) {
  *  appelante allait ensuite trancher, accepter ou corriger — et, a defaut, elle
  *  ROUVRAIT un refus de la campagne (effacant son « ✕ Ablehnungsgrund » de
  *  l ecran) pour s en fabriquer une. Les deux chemins consommaient un dossier
- *  de Wilfrid. Elle ne retient desormais qu une carte marquee `BE-KS1`.
+ *  de Proprietaire. Elle ne retient desormais qu une carte marquee `BE-KS1`.
  *
  *  Les deux gestes de retour restent ecrits plus bas (`wiederOeffnenTun`,
  *  `ablehnenTunIntern`, `annehmenTun`, `korrigierenTunIntern`) : ils sont
@@ -1389,7 +1389,7 @@ async function sorgeFuerEingereichte(page, o, g, { motifWas = "Vorbedingung wied
     if (!doc.ok) {
       return { ok: false, statut: doc.statut, lu: doc.lu,
         grund: doc.ohneBeleg
-          ? `${doc.grund}. La semence « ${ketteMarke(kette)} » de « ${c.name} » est NUE : elle a ete posee avant la decision de Wilfrid du 24.09, 14 h, `
+          ? `${doc.grund}. La semence « ${ketteMarke(kette)} » de « ${c.name} » est NUE : elle a ete posee avant la decision de Proprietaire du 24.09, 14 h, `
             + "ou son depot n a pas porte son justificatif. Le semoir `SAAT[\"kraftstoff-saat\"]` de be/mitarbeiter-2.mjs en pose desormais une qui porte "
             + "un PNG marque par la recette (marque de generation « -BELEG ») : c est lui qu il faut rejouer, et cette semence-ci n est plus visee par ce lot"
           : doc.grund };
@@ -2029,7 +2029,7 @@ export const GESTE = {
   //  LE REFUS ROUVERT EST LE NOTRE, JAMAIS CELUI DE LA CAMPAGNE (revue 2-3).
   //  Cette ancre prenait le premier refus rouge de l ecran, c est-a-dire un
   //  refus pose pendant les quatorze jours. Elle le ramenait a « eingereicht »,
-  //  faisait disparaitre le motif de Wilfrid de la carte, sonnait chez le
+  //  faisait disparaitre le motif de Proprietaire de la carte, sonnait chez le
   //  Mitarbeiter — et s arretait la : la demande restait ouverte apres le lauf
   //  et la decision VT2609 n existait plus a l ecran. Pire, l assertion du
   //  « ✕ Ablehnungsgrund disparu » faisait de cet effacement la CONDITION du
@@ -3280,7 +3280,7 @@ async function korrigierenTunIntern(page, schluessel, betragNeu, grundText) {
 //  Mitarbeiter — un menage qui se signe, jamais un silence.
 //
 //  24.09.2026, 14 h (correcteur) — LA GENERATION « -BELEG » LUI DONNE CINQ
-//  AUTRES ORPHELINES. Depuis la decision de Wilfrid, les consommateurs ne
+//  AUTRES ORPHELINES. Depuis la decision de Proprietaire, les consommateurs ne
 //  visent plus que le jeton « BE-KS1-<chaine>-BELEG » : les semences NUES
 //  « BE-KS1-A / -R / -V / -GA / -GR » du 23 et du 24.09 ne sont plus visees
 //  par aucune ancre, et celles qui sont « eingereicht » resteraient ORANGE au

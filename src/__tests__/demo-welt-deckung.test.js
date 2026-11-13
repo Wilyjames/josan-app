@@ -1,5 +1,5 @@
 // ============================================================
-//  11.09.2026, 23 h 40 — ORDRE DE WILFRID : « adapte également les données de
+//  11.09.2026, 23 h 40 — ORDRE DE PROPRIETAIRE : « adapte également les données de
 //  démo qu'elles soient adaptées à toute l'app ». La démo est faite de vingt
 //  semis (App.jsx#useDemo), écrits module par module depuis juillet ; l'app a
 //  gagné des modules et des clés depuis. Ce banc JOUE la démo entière hors
@@ -113,7 +113,7 @@ export async function demoSpielen() {
   return { d, fehler, stand, rest: rest.stand };
 }
 
-/** Les clés que la démo DOIT remplir depuis le 11.09 (ordre de Wilfrid) : celles que le semis du reste couvre. */
+/** Les clés que la démo DOIT remplir depuis le 11.09 (ordre de Proprietaire) : celles que le semis du reste couvre. */
 export const PFLICHT = [
   "state:lohnsaetze", "state:fahrgemeinschaften", "state:unterkunft_zuordnungen", "state:unterkunft_vertraege", "state:unterkunft_zahlungen",
   "state:durchfuehrung", "state:personalakte", "state:projekte", "state:nachtraege", "state:kundenkataloge", "state:lohnfreigabe",
@@ -131,6 +131,6 @@ describe("La démo couvre toute l'app", () => {
     console.log("DEMO fehler : " + (fehler.join(" | ") || "aucune"));
     expect(fehler, "un semis a jeté").toEqual([]);
     const pflichtLeer = PFLICHT.filter((k) => !stand[k]);
-    expect(pflichtLeer, "clés que la démo doit remplir (Wilfrid, 11.09) et qui restent vides").toEqual([]);
+    expect(pflichtLeer, "clés que la démo doit remplir (Proprietaire, 11.09) et qui restent vides").toEqual([]);
   }, 90000);
 });

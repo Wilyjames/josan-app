@@ -7,7 +7,7 @@
 //  + deux cloches » — avec ce motif : « elle exige un Antrag Tausch depose
 //  depuis la propre session d'un Mitarbeiter » et « le temoin dedie
 //  P-KETTE-MA2-V5 n'a pas pu recevoir de compte : Einladen refuse 400 puis
-//  401 par admin-accounts » (decision 28 — geste reserve a Wilfrid).
+//  401 par admin-accounts » (decision 28 — geste reserve a Proprietaire).
 //
 //  LE CORRECTEUR A RELU LE CODE ET LA SONDE : le ROUGE est un FAUX ROUGE
 //  D'INSTRUMENT. Trois causes, chacune suffisante a elle seule, AUCUNE dans

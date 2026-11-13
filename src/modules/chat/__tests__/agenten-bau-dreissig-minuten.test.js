@@ -12,7 +12,7 @@
 //  MaChatSchichten.jsx:256-282 rend les bulles sans ✎ ni 🗑 · IRRÉVERSIBLE » ;
 //  l.263 : « aucun `.update()` / `.delete()` sur `nachrichten` dans tout le
 //  module » ; l.439 : « soit tenir la promesse des 30 minutes sur le fil de
-//  chantier ». WILFRID A TRANCHÉ : on la TIENT, on ne retire pas la phrase.
+//  chantier ». PROPRIETAIRE A TRANCHÉ : on la TIENT, on ne retire pas la phrase.
 //
 //  Et le second point du même audit, l.266 : « `alsGelesen` (KV) · quittance
 //  idempotente · AUCUN retour, et l'acte est AUTOMATIQUE : MaChatSchichten
@@ -38,7 +38,7 @@ const MICH = "dorian";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 
 const eintraege = async (aktion) =>

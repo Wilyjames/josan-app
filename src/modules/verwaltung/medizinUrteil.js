@@ -2,7 +2,7 @@
 //  DROITS-FUITES B2 (06.11.2026) — LE OUI / NON DU SERVEUR SUR LES PIÈCES
 //  MÉDICALES, POUR QUI NE LES LIT PLUS.
 //
-//  Décision de Wilfrid (06.11.2026, option 3) : un profil sans
+//  Décision de Proprietaire (06.11.2026, option 3) : un profil sans
 //  `dokumente.medizinisch.select` (Lohn, Einsatzleitung, Teamleiter, QM et les
 //  autres profils Dispo) ne reçoit plus aucune pièce médicale de
 //  state:verwaltung (migration 20261106120500 : la part « dispo » les retire).

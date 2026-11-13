@@ -1,0 +1,158 @@
+{
+ "version": 1,
+ "base": "coord/train-ecrans-5 @ed6b4c7ad0 (prod 33b)",
+ "regle": "Fin des doubles écritures, domaine par domaine. Une étape = UNE valeur posée par A dans app_config.read_from, staging d'abord, avec la preuve d'égalité KV = tables au vert juste avant. Retour : la valeur d'avant (cache client relu en 5 min). La prod sur décision du propriétaire. Écrit par M2.t-serveur (T22).",
+ "domaines": [
+  {
+   "domaine": "notifications",
+   "ordre": 1,
+   "statut": "a_basculer",
+   "aujourdhui": "read_from.notifications = tables en prod (relevé du 26.10) : table d'abord (rpc glocke_senden) PUIS copie blob state:notifv2 = double écriture.",
+   "etape": "poser read_from[\"notifications:kv\"] = \"aus\" : kvAus(\"notifications\") coupe la copie blob (repository.js 2099, 2147 ; postfach.js 242 ; backup.js ; baustelleCascade.js).",
+   "preuve": [
+    "src/__tests__/k4/k4-notif-kv-aus-pglite.test.js",
+    "src/__tests__/k4/k4-notif-kv-messung-pglite.test.js",
+    "src/__tests__/retest356/notif-kvaus-16-pglite.test.js"
+   ],
+   "preuve_staging": "select public.glocke_kv_paritaet();  -- lecture seule, doit rendre 0 écart",
+   "pose": "update public.app_config set value = value || '{\"notifications:kv\":\"aus\"}'::jsonb where key = 'read_from';",
+   "retour": "update public.app_config set value = value - 'notifications:kv' where key = 'read_from';",
+   "bloquant": "konfig_read_from_setzen (20261111427100) refuse la valeur \"aus\" : la pose se fait en SQL par A, pas depuis System-Health.",
+   "qui_leve": null
+  },
+  {
+   "domaine": "planung",
+   "ordre": 2,
+   "statut": "a_basculer",
+   "aujourdhui": "read_from.planung = tables (TEAM_STANDARD) : rpc plan_woche_schreiben PUIS copie KV kvKopie par le client, sauf si le serveur la fait (schreib_zeile.plan_week = ein, D9).",
+   "etape": "vérifier que schreib_zeile.plan_week et schreib_zeile.plan_index valent \"ein\" sur le staging : la copie blob passe alors au serveur, le client n'écrit plus deux fois.",
+   "preuve": [
+    "src/__tests__/r34-werkzeug-kv-gleich-tabellen-pglite.test.js",
+    "src/__tests__/umzug/d9-plan-week-pglite.test.js",
+    "src/data/repositories/__tests__/s02-planung-abgleich-benannt.test.js"
+   ],
+   "preuve_staging": "select value ->> 'schreib_zeile.plan_week' w, value ->> 'schreib_zeile.plan_index' i from public.app_config where key = 'read_from';",
+   "pose": "update public.app_config set value = value || '{\"schreib_zeile.plan_week\":\"ein\",\"schreib_zeile.plan_index\":\"ein\"}'::jsonb where key = 'read_from';",
+   "retour": "update public.app_config set value = value - 'schreib_zeile.plan_week' - 'schreib_zeile.plan_index' where key = 'read_from';",
+   "bloquant": "aucun écrit ; ne pas toucher le drapeau local v2:read_from (m2/fix-plansperre-client-2-1111).",
+   "qui_leve": null
+  },
+  {
+   "domaine": "verwaltung",
+   "ordre": 3,
+   "statut": "bloque",
+   "aujourdhui": "read_from.verwaltung = tables en prod (relevé du 26.10) : rpc stammdaten_fiche_schreiben PUIS blob app:stammdaten (lohnsaetze.js 646-675). Aucun kvAus pour ce domaine.",
+   "etape": "AUCUNE coupure de la copie blob : app:stammdaten reste une SOURCE de lecture (voir bloquant). Ce qu'il faut d'abord : (a) stammdatenLesen lit les lignes et non le blob ; (b) la part « en part » de app:stammdaten est projetée depuis les tables ; (c) les lecteurs client directs passent par le repository.",
+   "preuve": [
+    "src/__tests__/s04-stammdaten-paritaet-pglite.test.js",
+    "src/data/__tests__/s04-stammdaten-paritaet.test.js"
+   ],
+   "preuve_staging": "parité fiches/lignes : node scripts/w2-kv/kv-spiegel.mjs paritaet verwaltung (lecture seule)",
+   "pose": null,
+   "retour": null,
+   "bloquant": "src/lib/lohnsaetze.js:221 (stammdatenLesen lit sGet(STAMMDATEN_KEY) d'abord) ; src/lib/kvEigen.js:28 (app:stammdaten est une clé EIGEN : sa part est projetée depuis le blob, supabase/migrations/20261028020700_r32_feldprojektion_eigen.sql:6-9) ; supabase/migrations/20261026231100_kvs_stammdaten.sql:2 (miroir serveur nourri par le blob) ; 39 fichiers de src/ lisent STAMMDATEN_KEY ou \"app:stammdaten\".",
+   "qui_leve": "(a) et (c) : A.chef-lib (src/lib/lohnsaetze.js, src/lib/kvEigen.js) ; (b) : M2 serveur, une migration demandée à A.mig ; la mesure de parité : A (lecture seule, staging)."
+  },
+  {
+   "domaine": "lohn",
+   "ordre": 4,
+   "statut": "bloque",
+   "aujourdhui": "read_from.lohn = tables en prod (relevé du 26.10) : rpc lohnsatz_schreiben PUIS blob state:lohnsaetze. Aucun kvAus.",
+   "etape": "AUCUNE bascule tant que la condition n'est pas mesurée : lohn_stundensaetze doit porter les mêmes taux que le blob (sinon l'écran montre loehne: {} — lohnsaetze.js 248-262).",
+   "preuve": [
+    "src/__tests__/umzug-u3/lohnsaetze-tabelle-kv-pglite.test.js",
+    "src/__tests__/hotfix-0311/lohn-spiegel-angleichen-pglite.test.js"
+   ],
+   "preuve_staging": "select count(*) from public.lohn_stundensaetze;  select public.kvs_lohnsaetze_paritaet();  -- lecture seule",
+   "pose": null,
+   "retour": null,
+   "bloquant": "src/lib/lohnsaetze.js:248-262 (mesure du 01.10 : lohn_stundensaetze vide, read_from.lohn=tables afficherait loehne: {}). Depuis, des reprises existent (supabase/migrations/20261008100000_w477_fuenf_reprisen_folgen_dem_depot.sql:543, 20261010150000_w532_lohnsaetze.sql:95) : l'avertissement n'est peut-être plus vrai, mais rien dans le dépôt ne le MESURE sur la prod. Aucun kvAus(\"lohn\") non plus (même cas que verwaltung : state:lohnsaetze est lu par lohnsaetzeLesen).",
+   "qui_leve": "A : mesurer en lecture seule (preuve_staging) et écrire le résultat ici ; propriétaire de src/lib/lohnsaetze.js (A.chef-lib) : remplacer l'avertissement par la mesure. Paie : aucune correction par SQL."
+  },
+  {
+   "domaine": "verlauf",
+   "ordre": 5,
+   "statut": "bloque",
+   "aujourdhui": "kv par défaut ; dual écrit KV puis event_log ; verlaufKvAus coupe le KV en dual.",
+   "etape": "après correction de la fonction konfig (FAUTE à son propriétaire) : dual sur le staging, puis verlauf:kv = aus.",
+   "preuve": [
+    "src/lib/__tests__/p15-verlauf-tabelle.test.js"
+   ],
+   "preuve_staging": "comparer le nombre d'entrées state:eventlog et event_log sur une semaine (lecture seule)",
+   "pose": null,
+   "retour": null,
+   "bloquant": "supabase/functions/konfig/index.ts:60-62 : DOMAENEN ne contient pas \"verlauf\" ; l'action setzen rend 400 (index.ts:207) alors que la ligne 211 prévoit kv|dual|tables pour verlauf.",
+   "qui_leve": "propriétaire de supabase/functions/konfig (FAUTE envoyée le 12.11) : ajouter \"verlauf\" à DOMAENEN ; puis A : dual sur le staging."
+  },
+  {
+   "domaine": "chat",
+   "ordre": 0,
+   "statut": "reste_kv",
+   "aujourdhui": "KV + miroir serveur chat_kv_nachrichten. La branche tables lit d'anciennes tables vides (TABLES_WEICHE_VERALTET).",
+   "etape": "ne pas basculer : pas de double écriture active (copie seulement si dualSchreiben, local).",
+   "preuve": [
+    "src/__tests__/w2/kv4-spiegel-pglite.test.js"
+   ],
+   "preuve_staging": null,
+   "pose": null,
+   "retour": null,
+   "bloquant": "branche tables obsolète"
+  },
+  {
+   "domaine": "kraftstoff",
+   "ordre": 0,
+   "statut": "reste_kv",
+   "aujourdhui": "KV + miroirs kraftstoff_kv_eintraege / kraftstoff_wochen. Branche tables obsolète.",
+   "etape": "ne pas basculer.",
+   "preuve": [
+    "src/__tests__/w2/kv5-spiegel-pglite.test.js"
+   ],
+   "preuve_staging": null,
+   "pose": null,
+   "retour": null,
+   "bloquant": "branche tables obsolète"
+  },
+  {
+   "domaine": "ln",
+   "ordre": 0,
+   "statut": "reste_kv",
+   "aujourdhui": "KV + miroirs ln_kv_nachweise / ln_kv_anfragen. Branche tables obsolète.",
+   "etape": "ne pas basculer.",
+   "preuve": [
+    "src/__tests__/w2/kv4-spiegel-pglite.test.js"
+   ],
+   "preuve_staging": null,
+   "pose": null,
+   "retour": null,
+   "bloquant": "branche tables obsolète"
+  },
+  {
+   "domaine": "material",
+   "ordre": 0,
+   "statut": "reste_kv",
+   "aujourdhui": "aucune branche de lecture ; miroir serveur kvs_material.",
+   "etape": "ne pas basculer.",
+   "preuve": [
+    "src/__tests__/k1/umzug-u4-material-pglite.test.js"
+   ],
+   "preuve_staging": null,
+   "pose": null,
+   "retour": null,
+   "bloquant": "pas de branche"
+  },
+  {
+   "domaine": "dateien",
+   "ordre": 0,
+   "statut": "hors_sujet",
+   "aujourdhui": "fichiers file:/foto: vers le bucket kv-dateien (kv|dual|storage) ; pas de table métier.",
+   "etape": "suivi par son propre plan (EXT-28).",
+   "preuve": [
+    "src/__tests__/ext28/dateien-schalter.test.js"
+   ],
+   "preuve_staging": null,
+   "pose": null,
+   "retour": null,
+   "bloquant": null
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-# VT-LOHN-NACHWEIS-STATISTIK — le cahier allégé (Wilfrid, 05.09.2026)
+# VT-LOHN-NACHWEIS-STATISTIK — le cahier allégé (Proprietaire, 05.09.2026)
 
 Oui. Alors on réduit le Volltest à **deux blocs seulement** :
 

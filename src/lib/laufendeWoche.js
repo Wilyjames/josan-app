@@ -1,7 +1,7 @@
 // ============================================================
 //  24.09.2026 — LA SEMAINE COURANTE MANQUANTE : L'ÉCRITURE, PUIS SA TRACE.
 //
-//  D'OÙ VIENT CE FICHIER. La décision 25 de Wilfrid (05.09, pavé complet dans
+//  D'OÙ VIENT CE FICHIER. La décision 25 de Proprietaire (05.09, pavé complet dans
 //  `ladeplan.js#laufendeWocheFehlt`) veut qu'au démarrage, si la semaine
 //  courante manque au plan, l'app la crée et y saute. La RÈGLE — quoi créer,
 //  et quand ne rien faire — vit dans `ladeplan.js`, pure, et s'y mesure sans
@@ -43,9 +43,9 @@
 //  parmi les autres entrées nées du même chargement peut changer. Le
 //  Verlauf se range par `ts`, et aucun banc ne dépendait de cet ordre. Et
 //  TENTER reste permis à tout le monde : refuser la tentative en amont
-//  serait un choix de conception, il appartient à Wilfrid.
+//  serait un choix de conception, il appartient à Proprietaire.
 //
-//  BEST-EFFORT, JAMAIS BLOQUANT — c'est ce que Wilfrid a demandé au 05.09 :
+//  BEST-EFFORT, JAMAIS BLOQUANT — c'est ce que Proprietaire a demandé au 05.09 :
 //  l'écran montre la semaine courante même si rien n'a pu être écrit. Cette
 //  fonction ne jette donc jamais ; l'échec se dit à la console, comme avant.
 //

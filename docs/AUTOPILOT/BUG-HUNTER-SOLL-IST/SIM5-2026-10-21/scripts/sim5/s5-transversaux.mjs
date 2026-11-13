@@ -102,7 +102,7 @@ try {
   //     voient le MEME ecran /unterkunft et le MEME /fahrgemeinschaft : un
   //     fait lu par l'un doit se relire a l'identique chez l'autre.
   //
-  //  REMESURE 24.10 — REPARTAGE DE COMPTES (ordre de Wilfrid relaye par d2,
+  //  REMESURE 24.10 — REPARTAGE DE COMPTES (ordre de Proprietaire relaye par d2,
   //  17 h 51) : p-rolle-fahrgemeinschaft ne m'appartient plus, la ligne S5B
   //  l'a pris. Ce cas-ci exigeait les DEUX comptes : je ne peux plus
   //  l'eprouver seule. BLANC NOMME, pas un echec suppose.
@@ -152,7 +152,7 @@ try {
 //  « Deconnexion puis reconnexion d'un profil a l'autre — caches, pieces et
 //    commandes restent au bon proprietaire. »
 //
-//  REMESURE 24.10 — NON JOUE. Le repartage de comptes (ordre de Wilfrid
+//  REMESURE 24.10 — NON JOUE. Le repartage de comptes (ordre de Proprietaire
 //  relaye par d2, coordination, 17 h 51) retire p-rolle-fahrgemeinschaft de
 //  ma ligne (il passe a S5B) : X14 exige de se CONNECTER comme L'AUTRE
 //  compte dans le meme contexte, ce que la regle des comptes m'interdit

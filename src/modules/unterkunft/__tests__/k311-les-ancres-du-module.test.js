@@ -1,7 +1,7 @@
 // ============================================================
 //  01.10.2026 — CLAUSE 311 : LES ANCRES DU MODULE, DANS LES DEUX SENS.
 //
-//  WILFRID, clause 311 : « tout ce qui a ete programmer depui lundi est
+//  PROPRIETAIRE, clause 311 : « tout ce qui a ete programmer depui lundi est
 //  tellement moche en design que ca soit sur l ordinateur ou sur e tel..tout
 //  ca doit etre redesigner d urgence... ».
 //

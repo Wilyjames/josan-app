@@ -1,5 +1,5 @@
 // ============================================================
-//  22.10.2026 · ORDRE DE WILFRID (15 h 05, chantier Istzeiten) — LE RÉGLAGE
+//  22.10.2026 · ORDRE DE PROPRIETAIRE (15 h 05, chantier Istzeiten) — LE RÉGLAGE
 //  MANUEL DES SONDERFAELLE DU PLANCHER DE 8 H.
 //
 //  Ses mots : « on doit avoir un reglage manuel pour manuellement parametrer

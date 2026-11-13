@@ -189,8 +189,8 @@ Sans lui, MA-03 aurait reçu *« bestätige deinen Wochenplan (0 offen) »* avec
 liste vide — lui répondre qu'on ne l'a pas lu. Un refus ne se relance pas, il se
 remplace (`versionierung.js:80`).
 
-**Banc :** le test affirmait l'ancien comportement (`not.toContain("Mesut
-Akbas")`) ; il affirme le bon, avec la raison écrite à côté.
+**Banc :** le test affirmait l'ancien comportement (`not.toContain("Milan
+Alder")`) ; il affirme le bon, avec la raison écrite à côté.
 
 **Vérifié en production :**
 > WER HAT NICHT BESTÄTIGT (1) · FINALTEST-MA-03 · **1 abgelehnt** ·
@@ -508,7 +508,7 @@ Le point qui me paraît indiscutable quelle que soit la lecture retenue : **un
 mois ne devrait pas être déclaré `ABSCHLUSSBEREIT` tant qu'il contient des
 Schichten futures ou non constatées.** Aujourd'hui il l'est.
 
-**→ Décision attendue de Wilfrid.** Verdict provisoire : `SPEC-CONFLICT`.
+**→ Décision attendue de Proprietaire.** Verdict provisoire : `SPEC-CONFLICT`.
 
 ---
 
@@ -551,7 +551,7 @@ Ce n'est ni `DORMANT` (le chemin utilisateur existe) ni `NOT IMPLEMENTED` (le
 code est là). C'est une troisième espèce, qu'aucun test de module n'aurait vue :
 **implémenté, atteignable, et débranché**.
 
-### Scénario de déblocage — à faire avec Wilfrid, pas sans lui
+### Scénario de déblocage — à faire avec Proprietaire, pas sans lui
 
 1. décider quels types sont réellement des prérequis (probablement les deux
    médicaux) ;
@@ -611,7 +611,7 @@ n'existe pas dans l'objet construit. Troisième fois de la journée qu'une règl
 écrite et testée n'a aucun chemin pour s'exécuter, et celle-ci gardait l'argent.
 
 **Ce que j'ai corrigé, et ce que je n'ai pas tranché.** La question « le
-planifié-confirmé doit-il compter avant la Durchführung ? » reste à Wilfrid :
+planifié-confirmé doit-il compter avant la Durchführung ? » reste à Proprietaire :
 elle engage la paie. J'ai corrigé le seul point qui ne dépend d'aucune des deux
 lectures — **une Schicht qui n'a pas encore eu lieu ne peut pas avoir été
 constatée**, et un mois qui en contient ne se clôt pas. Ce n'est pas un jugement
@@ -666,7 +666,7 @@ téléphones qu'après plusieurs rechargements.**
 
 ## « Unbekannte Rolle » — quatre listes de rôles, écrites à la main, toutes en retard
 
-Signalé par Wilfrid à l'écran pendant que j'ajoutais les profils manquants à son
+Signalé par Proprietaire à l'écran pendant que j'ajoutais les profils manquants à son
 compte : *« unbekannte Rolle : Unterkunft, Fahrgemeinschaft »*, et un bouton
 `Speichern` qui ne faisait rien. Son hypothèse — *« le rôle doit être eingestellt
 dans Supabase peut-être »* — était la bonne, et plus large qu'il ne pensait.
@@ -681,7 +681,7 @@ dans Supabase peut-être »* — était la bonne, et plus large qu'il ne pensait
 |---|---|---|
 | `KOORD_ROLLEN` (`koordination/logic.js`) | `unterkunft`, `fahrgemeinschaft`, `projektmanager` | **corrigé + déployé** |
 | `ALLOWED` (Edge Function `admin-accounts`) | `unterkunft`, `fahrgemeinschaft` | **corrigé + déployé en production** |
-| Enum `public.rolle` (Postgres) | les trois | **migration écrite** — à appliquer par Wilfrid |
+| Enum `public.rolle` (Postgres) | les trois | **migration écrite** — à appliquer par Proprietaire |
 | Traduction `drole → rolle` | les trois → rendait `null` | **migration écrite** — idem |
 
 Le commentaire au-dessus d'`ALLOWED` raconte **le même oubli** pour
@@ -695,7 +695,7 @@ base, donc **aucun droit RLS**. Le refus du serveur était juste ; c'est la base
 qui était en retard sur le métier.
 
 ### Résultat
-Le compte de Wilfrid porte désormais les **14 profils**, Einsatzleitung,
+Le compte de Proprietaire porte désormais les **14 profils**, Einsatzleitung,
 Unterkunft et Fahrgemeinschaft compris. Ce qui débloque la moitié des scénarios
 restants — l'Einsatzleiter est le profil qui en exécute le plus.
 
@@ -881,7 +881,7 @@ Gültigkeitszeitraum »*.
 
 ## DÉFAUT 10 — le TÜV était jugé au jour du clic, pas au jour où la voiture roule
 
-**Trouvé grâce à Wilfrid.** En essayant d'affecter un véhicule, il écrit : *« il
+**Trouvé grâce à Proprietaire.** En essayant d'affecter un véhicule, il écrit : *« il
 faut d'abord régler la TÜV »*.
 
 ### Première vérification : ce qu'il voyait n'était pas un blocage
@@ -1104,7 +1104,7 @@ garantie écrite que refuser le trajet **ne touche pas la Schicht**.
 point de rendez-vous, ni heure de départ.
 
 L'information existe donc, et elle est complète. La question est de savoir si
-elle est à l'endroit où on la cherche. **À trancher par Wilfrid** — c'est un
+elle est à l'endroit où on la cherche. **À trancher par Proprietaire** — c'est un
 choix d'ergonomie, pas un mécanisme cassé.
 
 ---
@@ -1458,7 +1458,7 @@ déroulante, avec des doublons sémantiques visibles : `im Lager` / `zurück im
 Lager`, et quatre manières de dire « partiellement » (`teilweise erhalten`,
 `teilweise angenommen`, `teilweise geliefert`, plus `Ausgabe fehlgeschlagen`
 à côté de `fehlgeschlagen`). Je n'y touche pas : c'est du **vocabulaire métier**,
-et le réduire est une décision de Wilfrid, pas une correction de test.
+et le réduire est une décision de Proprietaire, pas une correction de test.
 
 **VERDICT — PASS sur les trois, aucun défaut.**
 
@@ -1602,7 +1602,7 @@ ligne    : FINALTEST Funkgerät   5 Stück   –   1   4   3   120,00 €
 scan     : « Sonstiges · 4 im Lager · 0 draußen »       sortie : placeholder « max 4 »
 ```
 
-**RESTE À TRANCHER PAR WILFRID.** `LAGERWERT` affiche toujours `600,00 €` —
+**RESTE À TRANCHER PAR PROPRIETAIRE.** `LAGERWERT` affiche toujours `600,00 €` —
 c'est `bestand × prix`, et c'est cohérent avec la décision ci-dessus : l'objet
 existe. Mais `wertVerfuegbar` est **déjà calculé** et n'est affiché nulle part.
 Faut-il montrer la valeur *utile* du stock à côté de la valeur *comptable* ?
@@ -1656,7 +1656,7 @@ Je ne l'implémente pas, et ce n'est pas de la prudence de façade : retenir du
 matériel non rendu sur un salaire est très encadré par le droit du travail
 allemand. Le carburant, lui, a ce chemin — mais il repose sur une **avance
 d'argent** consentie, ce qui n'est pas la même chose juridiquement. **Décision
-pour Wilfrid**, pas pour moi.
+pour Proprietaire**, pas pour moi.
 
 **MÉTHODE NAVIGATEUR.** Sortie de 2 pièces vers `FINALTEST-MA-02`, puis lecture
 de la carte, boutons compris. Avant : deux boutons, rien d'autre. Après :
@@ -1740,7 +1740,7 @@ son commentaire promet. C'est rare assez pour être dit.
 
 ---
 
-# DEMANDE DE WILFRID (09.08) — L'UMBUCHUNG A → B, ET LE REMPLISSAGE DU PDF NACHWEIS
+# DEMANDE DE PROPRIETAIRE (09.08) — L'UMBUCHUNG A → B, ET LE REMPLISSAGE DU PDF NACHWEIS
 
 ## 1. Umbuchung d'un chantier A vers un chantier B — **PASS**
 
@@ -1779,7 +1779,7 @@ Le Journal écrit **deux lignes liées** — un retour de A, une sortie vers B �
 portant le même motif, la puce `⇄ TRANSFER`, le destinataire et l'état.
 
 **DÉFAUT n°23, trouvé là.** La colonne `EMPFÄNGER` du Journal affichait
-`wilfried_r@yahoo.fr` sur la ligne de retour. Le rendu retombait sur l'auteur :
+`ma-4@example.invalid` sur la ligne de retour. Le rendu retombait sur l'auteur :
 `{b.empfaenger || b.wer || "—"}`. Or sur une Rückgabe, `empfaenger` est `null`
 **par construction** — le repository l'écrit ainsi.
 
@@ -1849,7 +1849,7 @@ après déploiement : `Monat: August 2026`.
 
 ---
 
-# DEMANDE DE WILFRID — TOUTES LES FONCTIONS DU NACHWEIS
+# DEMANDE DE PROPRIETAIRE — TOUTES LES FONCTIONS DU NACHWEIS
 
 **Méthode.** J'ai fabriqué de quoi remplir *chaque* case, par la chaîne réelle :
 contrat `Vollzeit 168 h` + taux 18 €/h ; un congé demandé **par le salarié** puis
@@ -1910,7 +1910,7 @@ vérifiait la correspondance.
 chaque case produite doit trouver sa place, et aucune ne doit y figurer deux fois
 (un total compté double serait pire que manquant).
 
-## FAUSSE PISTE — j'ai failli corriger une décision de Wilfrid
+## FAUSSE PISTE — j'ai failli corriger une décision de Proprietaire
 
 `Büro` manque **aussi** au panneau Lohnkosten du PDF, alors que l'écran affiche
 `Büro 7,5 · 18,00 € · 135,00 €`. J'allais le « corriger ». Le code disait :
@@ -2003,7 +2003,7 @@ les deux écrans affichent `6 · 44:00 · 412,07 €`. Le `MONATSABSCHLUSS` est 
 de `15 OFFEN` à `16 OFFEN` : une Schicht de plus est visible, donc un point de
 contrôle de plus à trancher — c'est le comportement juste, elle était invisible.
 
-**Wilfrid, à cette occasion : « deploie tjrs toi meme »** — autorisation
+**Proprietaire, à cette occasion : « deploie tjrs toi meme »** — autorisation
 durable, plus de demande d'accord avant `wrangler deploy`.
 
 ---
@@ -2236,11 +2236,11 @@ Material réservé — puis la passer en Storniert. Contrôler UNE PAR UNE les
 conséquences. »
 
 **L'univers monté pour ça, en production.** `FINALTEST-BAU-007`, mercredi
-12.08.26, 07:00-15:00, InfraGo. Deux hommes : **Daniel Hebinger** (première
+12.08.26, 07:00-15:00, InfraGo. Deux hommes : **Dorian Hellmann** (première
 session Mitarbeiter du test final) et `FINALTEST-MA-04`. Les deux confirment.
-Daniel dépose une demande de carburant de **28,48 €** (178 km, DA-AB 1070) — le
+Dorian dépose une demande de carburant de **28,48 €** (178 km, DA-AB 1070) — le
 Kraftstoff l'**accepte**, l'argent part. MA-04 en dépose une de **11,23 €** qui
-reste **eingereicht**. Une **Fahrt** est créée pour 05:30, Daniel au volant,
+reste **eingereicht**. Une **Fahrt** est créée pour 05:30, Dorian au volant,
 MA-04 passager. Puis la Schicht passe en **Storniert**.
 
 ## Ce que la première session avait déjà trouvé (défauts n°32 à n°34)
@@ -2268,7 +2268,7 @@ demain, la carte **nomme** le jour : « Mittwoch 12.08.26 ». Un nom ne se
 recalcule pas à minuit.
 
 **n°34 — la cloche demandait de confirmer une Schicht déjà annulée.** Le plan de
-Daniel était juste (pastille STORNIERT, boutons retirés) ; sa cloche portait
+Dorian était juste (pastille STORNIERT, boutons retirés) ; sa cloche portait
 **deux lignes sur la même Schicht**, toutes deux dans « ZU ERLEDIGEN » :
 
 ```
@@ -2346,7 +2346,7 @@ Mesuré avant correction :
 
 | | avant storno | après storno |
 |---|---|---|
-| `maFgStatusAm(Daniel)` | `fahrer` | **`fahrer`** — inchangé |
+| `maFgStatusAm(Dorian)` | `fahrer` | **`fahrer`** — inchangé |
 | `maFgStatusAm(MA-04)` | `mitfahrer` | **`mitfahrer`** — inchangé |
 
 Le même homme lisait, à un écran d'écart, « Dieser Einsatz findet nicht statt »
@@ -2383,7 +2383,7 @@ Sur la Schicht annulée, la carte affichait encore, sans un mot :
 
 ```
 🚗 FINALTEST-BAU-007 · 05:30 · Alzeyer Straße 113
-👤 Fahrer: Daniel Hebinger    🚙 DA-AB 1070
+👤 Fahrer: Dorian Hellmann    🚙 DA-AB 1070
 🧑 FINALTEST-MA-04            🎯 Talstraße 40, 66424 Homburg
 ```
 
@@ -2428,10 +2428,10 @@ Caches et service worker vidés, hash du build servi contrôlé.
 | Kraftstoff · en-tête Anfragen | `(1 offen)` | **`(1 offen)` + `🚫 1 OHNE SCHICHT`** |
 | Kraftstoff · bandeau | — | **« ANFRAGEN OHNE SCHICHT (1) — die Fahrt findet nicht statt. Entscheiden: ablehnen oder trotzdem freigeben »** |
 | Kraftstoff · carte MA-04 | aucune mention | **« 🚫 Schicht findet nicht statt — Schicht storniert »**, niveau **UNGEWÖHNLICH**, les deux boutons intacts |
-| Kraftstoff · GELD MUSS ZURÜCK | `(0)` « alles sauber » | **`(1)` — Daniel Hebinger · 28,48 € · SCHICHT STORNIERT · `↩ Rückzahlung anfordern`** |
+| Kraftstoff · GELD MUSS ZURÜCK | `(0)` « alles sauber » | **`(1)` — Dorian Hellmann · 28,48 € · SCHICHT STORNIERT · `↩ Rückzahlung anfordern`** |
 | Fahrgemeinschaft · Fahrt du 12.08 | carte intacte, muette | **« 🚫 Schicht findet nicht statt — niemand aus dieser Fahrt ist noch für diese Baustelle eingeplant »** |
-| Plan de Daniel | — | **STORNIERT**, boutons retirés, « 0:00 h », « Diese Woche keine Einsätze » |
-| Cloche de Daniel | — | « Baustelle storniert » ; **aucune** demande de confirmation |
+| Plan de Dorian | — | **STORNIERT**, boutons retirés, « 0:00 h », « Diese Woche keine Einsätze » |
+| Cloche de Dorian | — | « Baustelle storniert » ; **aucune** demande de confirmation |
 
 **Contrôle de non-régression du n°34, refait à la main :** annulée, réactivée,
 ré-annulée — le compteur de « Baustelle storniert » reste à **4** (trois
@@ -2643,7 +2643,7 @@ absente rend son défaut et non `undefined`, et un `[]` attendu ne devient jamai
 | S-005 | **PASS** après correction | 2 — **majeurs** | 2, déployés et revérifiés |
 | S-006 | **PASS** | — | — |
 | S-007 | **PASS** | — | — |
-| S-008 | **BLOCKED** — raison nommée | 1 constat de configuration | — (décision Wilfrid) |
+| S-008 | **BLOCKED** — raison nommée | 1 constat de configuration | — (décision Proprietaire) |
 | S-010 | **PASS** | — | — |
 | S-140 | **PASS** sur 5 profils | — | — |
 | S-031 | **PASS** sur l'explication | — | données de test à compléter |
@@ -2687,7 +2687,7 @@ absente rend son défaut et non `undefined`, et un `[]` attendu ne devient jamai
 
 ## ⚠ CORRECTION DE CE JOURNAL — CE QUI A ÉTÉ JOUÉ, ET CE QUI A ÉTÉ MESURÉ
 
-Wilfrid, 10.08 : **« je ne vois pas où tu as joué les 150 scénarios »**. Il a
+Proprietaire, 10.08 : **« je ne vois pas où tu as joué les 150 scénarios »**. Il a
 raison, et ce journal disait « PASS » pour deux choses différentes.
 
 | | Méthode | Portée |
@@ -2856,7 +2856,7 @@ sorti.
 mardi jour), `FINALTEST-BAU-002` (lundi matin) en KW 33, `FINALTEST-BAU-003`
 (lundi journée) en KW 32 — semaine ajoutée pour atteindre une Schicht
 **terminée**, condition du constat de Durchführung — et `FINALTEST-BAU-007`
-(mercredi 12.08, **Daniel Hebinger** + `FINALTEST-MA-04`), montée entière puis
+(mercredi 12.08, **Dorian Hellmann** + `FINALTEST-MA-04`), montée entière puis
 annulée pour le grand scénario n°8 : deux confirmations, deux demandes de
 carburant dont une acceptée, une Fahrt à 05:30. Aucun des défauts trouvés
 n'aurait été vu par un test de module : il a fallu qu'une personne refuse pour
@@ -2902,7 +2902,7 @@ dû pour S-091 → S-150.**
 
 # PASSAGE NAVIGATEUR — S-091 → S-120 JOUÉS DANS L'APP (10.08, matin)
 
-Après la remarque de Wilfrid, ces scénarios ont été **rejoués dans
+Après la remarque de Proprietaire, ces scénarios ont été **rejoués dans
 l'application**, profil par profil. Le premier résultat justifie à lui seul la
 reprise : **le banc était vert, et l'app mentait.**
 
@@ -2935,7 +2935,7 @@ suffi — `GfCockpit` comptait lui-même, avec sa propre règle.
 | Morgen-Digest | 📉 3 im Minus | 🧾 3 ohne erfassten Erlös (Rechnung fehlt) |
 
 **Aucun banc ne pouvait voir cela** : chaque fonction était juste isolément.
-C'est la démonstration de ce que Wilfrid reprochait à la méthode.
+C'est la démonstration de ce que Proprietaire reprochait à la méthode.
 
 ## Le reste, joué à l'écran
 
@@ -3026,7 +3026,7 @@ et propose le geste.
 
 ---
 
-# QUESTION DE WILFRID (10.08) — « UN SCHICHT STORNIERT OU GELÖSCHT EST-IL COMPLÈTEMENT WEG DE TOUTE L'APP ? »
+# QUESTION DE PROPRIETAIRE (10.08) — « UN SCHICHT STORNIERT OU GELÖSCHT EST-IL COMPLÈTEMENT WEG DE TOUTE L'APP ? »
 
 Traitée comme un scénario : balayage de **tous** les écrans à la recherche de
 `FINALTEST-BAU-007` — Schicht `STORNIERT` du mercredi 12.08, montée entière
@@ -3039,7 +3039,7 @@ Traitée comme un scénario : balayage de **tous** les écrans à la recherche d
 | Wochenbilanz KW33 | **absent** — 5 Schichten · 36:30 h · 3 MA |
 | Wochen-Übersicht | **absent** |
 | Heures par Mitarbeiter | `FINALTEST-MA-04` = 2 Einsätze · 15:00 — sa Schicht du 12.08 exclue |
-| Daniel Hebinger (uniquement sur BAU-007) | **n'apparaît nulle part** |
+| Dorian Hellmann (uniquement sur BAU-007) | **n'apparaît nulle part** |
 | Durchführung | **absent** — rien à constater |
 | Leistungsnachweise | **absent** — aucun LN réclamé |
 
@@ -3238,7 +3238,7 @@ elle doit être dite plutôt que masquée par un « PASS ».
 
 ## S-122 / S-123 — LA TÂCHE TRAVERSE UNE ABTEILUNG ET REVIENT (joués à l'écran)
 
-Wilfrid a assigné la tâche à la main — mon pilotage synthétique n'atteignait
+Proprietaire a assigné la tâche à la main — mon pilotage synthétique n'atteignait
 pas les `<select>` React du formulaire. Le reste du cycle a été joué.
 
 **S-122 · PASS.** La tâche arrive, rangée sous son Abteilung, avec son auteur :
@@ -3256,7 +3256,7 @@ quoi faire : *« Dir wurde diese Aufgabe zugewiesen. Bitte schlage eine
 Organisation vor (wie & bis wann) und halte die Frist ein. »*
 
 Bonus non demandé par le scénario : deux **propositions système**
-(`🤖 Tankbeleg fehlt: Daniel Hebinger`), anomalies détectées automatiquement et
+(`🤖 Tankbeleg fehlt: Dorian Hellmann`), anomalies détectées automatiquement et
 à *reprendre* explicitement — la règle n°34 appliquée aux tâches.
 
 **S-123 · PASS, et mieux que demandé.** Après `✓ Erledigt` côté Kraftstoff
@@ -3312,13 +3312,13 @@ d'un jour, envoi du plan à N Mitarbeiter, message à TOUS les Mitarbeiter,
 suppression d'une Lohnabrechnung…
 
 **Je n'en fais pas un défaut, et c'est délibéré.** Les refondre en modales de
-l'app est une décision d'ergonomie — elle appartient à Wilfrid, pas au test.
+l'app est une décision d'ergonomie — elle appartient à Proprietaire, pas au test.
 Ce qui mérite quand même son attention : certaines de ces confirmations gardent
 des actes **lourds et irréversibles** (envoyer un message à tous les
 Mitarbeiter, effacer toutes les semaines importées), et sur un téléphone une
 fenêtre système se valide d'un geste distrait.
 
-## DÉCISION DE WILFRID (10.08) — « oui corrige »
+## DÉCISION DE PROPRIETAIRE (10.08) — « oui corrige »
 
 Les **27 fenêtres système de `legacy/App.jsx` ont disparu.** Il n'en reste
 aucune : `grep -c "confirm(" src/legacy/App.jsx` ne trouve plus que le
@@ -3654,7 +3654,7 @@ LN ne prouve rien s'il a simplement disparu du plan. Il fallait donc d'abord
 
 ```
 FINALTEST-BAU-007   STORNIERT   07:00-15:00   InfraGo
-   Daniel Hebinger · 100 SI      FINALTEST-MA-04 · 100 SI
+   Dorian Hellmann · 100 SI      FINALTEST-MA-04 · 100 SI
 ```
 
 Deux personnes planifiées dessus. **À l'écran Leistungsnachweise**, sur la même
@@ -3821,7 +3821,7 @@ Lint : **102 → 0**. Suite **5416/5416**, déployé (`D7Li9uo_`).
 
 # CE QUI RESTE — ÉTAT AU 10.08 AU SOIR
 
-## 1. La correction de Wilfrid : la vue Mitarbeiter existait déjà
+## 1. La correction de Proprietaire : la vue Mitarbeiter existait déjà
 
 J'ai répété toute la journée que les gestes du Mitarbeiter étaient injouables
 faute de comptes. **C'est faux.** Le profil Administrator porte un groupe de
@@ -3925,7 +3925,7 @@ créerait une **seconde instance** du module dont l'abonné vaut `null` : la
 question partirait dans une file que rien ne rend. Le piège est connu et
 documenté — le contourner produirait une fausse mesure.
 
-**Reste donc à faire, avec l'accord de Wilfrid :** remettre à zéro le mot de
+**Reste donc à faire, avec l'accord de Proprietaire :** remettre à zéro le mot de
 passe de `FINALTEST-MA-05` — compte de test, personne n'est gêné — et mesurer
 alors le champ copiable, le bouton unique `Notiert`, et l'insensibilité à Échap
 et au clic extérieur.
@@ -3975,13 +3975,13 @@ défaut — voir n°50 ci-dessous.
 
 ## Ce que je n'ai PAS pu mesurer, et pourquoi
 
-**La boîte à secret — bloquée sur une question de compte.** Wilfrid a donné son
+**La boîte à secret — bloquée sur une question de compte.** Proprietaire a donné son
 accord pour `FINALTEST-MA-05`, mais **ce compte n'existe pas** : l'écran des
 accès ne porte que onze comptes Disposition, tous rattachés à des **personnes
-réelles** (`a.begue@josan-gmbh.de`, `kayathie@yahoo.fr`, …). Cliquer un `Reset`
+réelles** (`a.begue@josan-gmbh.de`, `ma-9@example.invalid`, …). Cliquer un `Reset`
 mettrait un collègue dehors jusqu'à ce qu'on lui transmette le nouveau mot.
 
-Il faut donc soit un compte Disposition jetable, soit que Wilfrid déclenche
+Il faut donc soit un compte Disposition jetable, soit que Proprietaire déclenche
 lui-même le Reset sur un compte de son choix. **Non mesurée reste non mesurée.**
 
 **L'onglet `Rechnungen`** de l'écran LN ne répond pas à mon pilotage synthétique
@@ -4249,7 +4249,7 @@ session décide.
 
 # LA CLOCHE, CENTRE DE TOUS LES PROFILS (10.08 au soir)
 
-Demande de Wilfrid, au mot : *« la cloche de notification principale doit
+Demande de Proprietaire, au mot : *« la cloche de notification principale doit
 recevoir toutes les notifications relatives au profil… et ça pour tous les
 profils de l'app »*. Elle est née d'une observation juste : le Statistiker
 n'avait reçu **aucune cloche** pour l'Aushang qui le visait.
@@ -4436,9 +4436,9 @@ son contexte (client, adresse) et **cliquable** — aucun résultat mort.
 Mesuré :
 
 ```
-wilfried_r@yahoo.fr (du)   ✓ Aktiv   [Reset]
+ma-4@example.invalid (du)   ✓ Aktiv   [Reset]
 a.begue@josan-gmbh.de      ✓ Aktiv   [Reset] [Deaktivieren] [Löschen]
-berbatov_kanel@yahoo.fr    ⏳ Eingeladen
+ma-7@example.invalid    ⏳ Eingeladen
 ```
 
 **Le compte de la personne connectée ne porte NI `Deaktivieren` NI `Löschen`.**
@@ -4449,13 +4449,13 @@ autres comptes portent les trois actions, et la colonne STATUS distingue
 **Ce qui reste non mesuré, et je ne le forcerai pas :** « il ne peut plus rien,
 et on sait quand » exige de désactiver un compte réel. Les onze comptes
 Disposition appartiennent tous à des personnes de l'entreprise ; en désactiver
-un les met dehors. Il faut un compte jetable, ou que Wilfrid le fasse.
+un les met dehors. Il faut un compte jetable, ou que Proprietaire le fasse.
 
 ---
 
 # DÉFAUT n°56 — LE SEUIL NE SUFFISAIT PAS
 
-Wilfrid, 11.08 : **« les autres profils ne recevaient pas toutes les
+Proprietaire, 11.08 : **« les autres profils ne recevaient pas toutes les
 notifications par la cloche »**.
 
 Le garde-fou posé pour le n°53 ne vérifiait qu'un **seuil** : *au moins un
@@ -4580,7 +4580,7 @@ L'écran montrait trois personnes sur FINALTEST-BAU-001 le 10.08. La structure
 imbriquée des blocs m'avait échappé. *Encore une fois : l'écran dit vrai, la
 lecture indirecte se trompe.*
 
-## Deux observations recueillies au passage — à décider par Wilfrid
+## Deux observations recueillies au passage — à décider par Proprietaire
 
 Ni l'une ni l'autre n'est un défaut du n°56 ; les deux sont réelles et vues.
 
@@ -4656,7 +4656,7 @@ raison*) : **le message est affirmatif, et il est faux.** Un rechargement, une
 fois le réseau revenu, a rendu la session intacte — preuve que le compte n'avait
 rien.
 
-Non corrigé dans cette session : à trancher avec Wilfrid (distinguer
+Non corrigé dans cette session : à trancher avec Proprietaire (distinguer
 « rôle absent » de « rôle pas encore chargé » touche au chemin d'authentification).
 
 ## ⚠ DONNÉES DE PRODUCTION CRÉÉES OU MODIFIÉES CE JOUR
@@ -4677,7 +4677,7 @@ Non corrigé dans cette session : à trancher avec Wilfrid (distinguer
 Les trois Startpunkt sont le seul changement qui n'était pas strictement
 nécessaire au test : sans eux l'analyse ne produit aucun Vorschlag, donc
 `fahrgemeinschaft_abgelehnt` n'était pas déclenchable. À conserver ou à retirer
-selon ce que Wilfrid veut pour la suite.
+selon ce que Proprietaire veut pour la suite.
 
 ---
 
@@ -4829,7 +4829,7 @@ doublon. Le statut a été remis à vide après la mesure : rien n'a bougé au p
 
 Trouvé, corrigé, déployé et **vérifié à l'écran** le 11.08.2026.
 
-## La question de Wilfrid
+## La question de Proprietaire
 
 > « le problème avec la cloche de notification centrale de tous les profils est résolu ? »
 
@@ -4847,7 +4847,7 @@ cloche par cloche.
 | Fahrgemeinschaft | 1 | | **Administrator** | **aucun compteur** |
 
 Les n°53 et n°56 sont bien clos — les quatre profils autrefois muets reçoivent.
-**Mais un treizième cas restait**, et c'est celui que Wilfrid utilise.
+**Mais un treizième cas restait**, et c'est celui que Proprietaire utilise.
 
 ## Le fait
 
@@ -4862,7 +4862,7 @@ tout par ailleurs »*.
 
 **Le raisonnement tenait sur l'émission et se trompait sur la lecture.**
 « Personne ne lui écrit » n'est pas « il ne peut rien lire ». Il a accès à tous
-les écrans ; sa cloche, elle, ne lui montrait rien. Décision de Wilfrid :
+les écrans ; sa cloche, elle, ne lui montrait rien. Décision de Proprietaire :
 l'Administrator **voit tout le Dispo**.
 
 ## Le correctif
@@ -4928,7 +4928,7 @@ seulement lui donner quelque chose à grouper.
 
 # DÉFAUT n°61 — L'ACCUSÉ DE LECTURE NE POUVAIT PAS DIRE « SUR COMBIEN »
 
-Wilfrid, à l'écran : **« le Lesebestätigung est obsolète »**. Il l'était, et
+Proprietaire, à l'écran : **« le Lesebestätigung est obsolète »**. Il l'était, et
 pour une raison qu'on peut montrer du doigt — `SchwarzesBrett.jsx` :
 
 ```js
@@ -4950,7 +4950,7 @@ Le test porte sur un **tableau**. Le sélecteur de l'écran produit une
 Et l'affichage est `{gelesen}{gesamt ? "/" + gesamt : ""}` : un dénominateur
 nul ne se voit pas, **il disparaît**. L'écran montrait donc « 3 gelesen »,
 sans jamais dire sur combien. Un accusé qui ne se rapporte à rien ne prouve
-rien — le mot de Wilfrid était exact.
+rien — le mot de Proprietaire était exact.
 
 ## La correction : le dénominateur EST la liste des destinataires
 
@@ -4985,7 +4985,7 @@ Avant le correctif, ce nombre n'avait aucun dénominateur.
 
 Mais **`0 gelesen`** s'affichait pour un avis qui ne vise **aucun ouvrier**.
 Un compteur qui ne se rapporte à personne est du bruit — la même faute que
-celle que Wilfrid avait nommée, un cran plus bas. Chaque public ne paraît
+celle que Proprietaire avait nommée, un cran plus bas. Chaque public ne paraît
 désormais que s'il est visé, et un avis qui ne vise personne le **dit** :
 `Niemand angesprochen`, au lieu d'un « 0 » muet.
 
@@ -5088,7 +5088,7 @@ deux faits différents. Rien n'est déclaré tant que ce n'est pas mesuré.
 # BLOC LOHN — CINQ SCÉNARIOS MESURÉS À L'ÉCRAN (11.08.2026)
 
 Production `index-CROaQtOk.js`, session master, volet visible.
-Univers : KW32/KW33, FINALTEST-MA-01…04 + Daniel Hebinger, août 2026.
+Univers : KW32/KW33, FINALTEST-MA-01…04 + Dorian Hellmann, août 2026.
 Réglage lu avant la mesure : `nurBestaetigt: true`, `ausfallBezahltZuschlaege: true`.
 
 ## L'état de départ, relevé avant de juger
@@ -5100,7 +5100,7 @@ Réglage lu avant la mesure : `nurBestaetigt: true`, `ausfallBezahltZuschlaege: 
 | Mo 10.08 · BAU-002 · 07:00-15:00 | MA-01 **0/1** | — |
 | Di 11.08 · BAU-001 · 07:00-15:00 | MA-03 ✔ 1/1 | — |
 | Di 11.08 · BAU-002 · 07:00-15:00 | MA-04 ✔ 1/1 | — |
-| Mi 12.08 · BAU-007 · 07:00-15:00 | Daniel ✔ · MA-04 ✔ | **Storniert** |
+| Mi 12.08 · BAU-007 · 07:00-15:00 | Dorian ✔ · MA-04 ✔ | **Storniert** |
 
 MA-02 avait confirmé un `20:00-05:00` quand le plan dit `22:00-05:00` : la
 Schicht a changé après coup et **le badge affiche 1/3**. L'invalidation d'une
@@ -5114,7 +5114,7 @@ confirmation périmée fonctionne — mesuré, pas supposé.
 | MA-03 | Di 11.08 BAU-001 7:30 |
 | MA-04 | Mo 03.08 BAU-003 7:30 · Di 11.08 BAU-002 7:30 |
 | MA-02 | **absent du tableau** |
-| Daniel Hebinger | **absent du tableau** |
+| Dorian Hellmann | **absent du tableau** |
 
 **S-101 · confirmée ET réalisée → comptée — PASS.** MA-03 n'a qu'une ligne :
 Di 11.08 BAU-001, 7:30. Sa Schicht `abgelehnt` du 10.08 n'y est pas.
@@ -5124,8 +5124,8 @@ Di 11.08 BAU-001, 7:30. Sa Schicht `abgelehnt` du 10.08 n'y est pas.
 confirmation est périmée, est absent du tableau entier.
 
 **S-103 · confirmée mais NON réalisée → non comptée — PASS.** Les deux
-Storniert confirmées (MA-01 et MA-04 le 10.08 ; Daniel et MA-04 le 12.08) sont
-toutes absentes. Daniel Hebinger, qui n'avait que celle-là, disparaît du
+Storniert confirmées (MA-01 et MA-04 le 10.08 ; Dorian et MA-04 le 12.08) sont
+toutes absentes. Dorian Hellmann, qui n'avait que celle-là, disparaît du
 tableau.
 
 ### Deux exceptions rencontrées — et elles sont écrites, pas subies
@@ -5278,7 +5278,7 @@ Verlauf ne se corrige jamais, et c'est très bien ainsi.
 
 # DÉFAUT n°63 — LE NACHWEIS BÜRO EMPRUNTAIT LE CONTRAT DU CHANTIER
 
-Trouvé sur une question de Wilfrid : *« as-tu testé les ÜZ, FZ, AZK etc,
+Trouvé sur une question de Proprietaire : *« as-tu testé les ÜZ, FZ, AZK etc,
 Lohnsteuer ? »* — non, et l'AZK cachait ceci.
 
 ## Le fait, mesuré en production
@@ -5375,7 +5375,7 @@ plus.
 
 # DÉFAUT n°64 — LE LIEN DE TREFFPUNKT DÉBORDAIT PARTOUT
 
-Signalé par Wilfrid : *« le lien Google Maps pour le Treffpunkt étant très
+Signalé par Proprietaire : *« le lien Google Maps pour le Treffpunkt étant très
 long, c'est disharmonieux même lorsqu'on veut donner le message sur WhatsApp,
 même sur le compte Mitarbeiter, même sur le Baustellenkasten — partout où ce
 lien se retrouve. »*
@@ -5458,7 +5458,7 @@ So 09.08, FINALTEST-BAU-006, 18:00-02:00, statut `Problem` (donc comptable,
 Zuschläge inclus), MA-01 et MA-04 dessus. Elle n'entre pas dans la paie parce
 qu'elle n'est **pas confirmée**.
 
-Et elle ne peut plus l'être par le Mitarbeiter — **c'est la règle de Wilfrid** :
+Et elle ne peut plus l'être par le Mitarbeiter — **c'est la règle de Proprietaire** :
 
 > « on n'a pas le droit de bestätigen une Schicht dans le passé — seul
 > l'Einsatzleiter doit pouvoir le faire manuellement avec Grund »
@@ -5687,7 +5687,7 @@ le lire à la même source.*
 
 # LE PRÜFASSISTENT MÈNE MAINTENANT À L'ENDROIT DU PROBLÈME
 
-Demande de Wilfrid, 11.08 : *« les cas qui remontent dans le Prüfassistent
+Demande de Proprietaire, 11.08 : *« les cas qui remontent dans le Prüfassistent
 doivent pouvoir être cliquables afin d'arriver à l'endroit où le problème se
 trouve. »*
 
@@ -5765,7 +5765,7 @@ dans les cinq langues.
 
 # PLUS AUCUN CLIC EN SILENCE — ET LE LOHN VOIT CE QU'IL DOIT VOIR
 
-Trois demandes de Wilfrid, le 11.08, qui se sont révélées être **une seule
+Trois demandes de Proprietaire, le 11.08, qui se sont révélées être **une seule
 maladie** :
 
 > « durchfuhrung doit aussi etre vue et bearbeitet par le lohn manager »
@@ -5797,7 +5797,7 @@ envoyaient dans le vide.
 | `fuel` | la retenue carburant qui n'est pas arrivée (règle ⑧) |
 
 `plan` venait déjà de `STATS_BASE`. **Voir n'est pas écrire** : seul
-`durchfuehrung` a été ouvert à l'écriture, parce que Wilfrid l'a nommé —
+`durchfuehrung` a été ouvert à l'écriture, parce que Proprietaire l'a nommé —
 « vue ET bearbeitet ». Vérifié à l'écran dans le profil Lohnbuchhaltung :
 l'écran Bestätigungen n'offre **plus** le bouton `Rückmeldung erfassen`
 (répondre à la place d'un Mitarbeiter reste à l'Einsatzleitung), tandis que
@@ -5943,7 +5943,7 @@ lisent côte à côte sur la même capture**, chacun avec son mot.
 
 Le compteur du panneau dit **« SCHICHT-TAUSCH (0 offen) »** alors qu'une
 demande `genehmigt` attendait encore l'acte de l'Einsatzleitung — elle était
-rangée sous « ✓ Bearbeitet ». *Décidé ou non ?* À trancher avec Wilfrid : une
+rangée sous « ✓ Bearbeitet ». *Décidé ou non ?* À trancher avec Proprietaire : une
 demande qui attend un geste n'est pas « bearbeitet », et le panneau est
 justement l'endroit où l'Einsatzleitung vient voir ce qui lui reste à faire.
 
@@ -5951,7 +5951,7 @@ justement l'endroit où l'Einsatzleitung vient voir ce qui lui reste à faire.
 
 # DÉFAUT n°69 — « OFFEN » VOULAIT DIRE « PAS ENCORE DÉCIDÉ »
 
-Signalé à la fin du n°68 comme question ouverte. Réponse de Wilfrid :
+Signalé à la fin du n°68 comme question ouverte. Réponse de Proprietaire :
 **« c'est une erreur »**. Corrigé.
 
 ## Le fait
@@ -6049,7 +6049,7 @@ ouvert*). **5646/5646**, lint 0 erreur.
 
 # S-016 · SCHICHT-TAUSCH — CE QUE FAIT LA ZUSAGE, MESURÉ
 
-Question de Wilfrid : *« et quand le Einsatzleiter zusagen, qu'est-ce qui se
+Question de Proprietaire : *« et quand le Einsatzleiter zusagen, qu'est-ce qui se
 passe ? Y a-t-il un changement dans le plan ? »*
 
 ## La réponse : NON — et c'est délibéré
@@ -6089,7 +6089,7 @@ Oui. Le tableau des Bestätigungen est passé à **« WER HAT NICHT BESTÄTIGT (
 et contient désormais **FINALTEST-MA-05 · 1 offen**. Et comme la Schicht est
 déjà passée, il porte la bonne mention : *« ⌛ SCHICHT LIEGT IN DER
 VERGANGENHEIT — NUR DER EINSATZLEITER KANN NOCH NACHTRAGEN »*. La règle de
-Wilfrid s'applique aussi à une Schicht reçue par échange.
+Proprietaire s'applique aussi à une Schicht reçue par échange.
 
 **MA-03 ne réclame plus rien sur la Schicht cédée** — il n'apparaît que pour
 son refus du lundi.
@@ -6112,7 +6112,7 @@ et la confirmation réclamée au nouveau porteur.
 
 # DÉFAUT n°70 — L'HEURE QUI N'ÉTAIT PLUS À PERSONNE
 
-Trouvé en répondant à Wilfrid : *« quand le Einsatzleiter zusagen, qu'est-ce
+Trouvé en répondant à Proprietaire : *« quand le Einsatzleiter zusagen, qu'est-ce
 qui se passe ? »* — puis affiné par ses deux remarques : *« il a bien été
 interrogé et a déjà donné son aval »*, et *« son nom est en rouge, ça attend
 encore le Bestätigung »*.
@@ -6134,7 +6134,7 @@ rien ne le signale.**
 
 ## Le défaut n'est pas la porte — c'est que personne ne la franchissait
 
-La règle du ⑦ est celle de Wilfrid, et elle est juste. `rueckwirkendFehler` la
+La règle du ⑦ est celle de Proprietaire, et elle est juste. `rueckwirkendFehler` la
 formalise déjà : Einsatzleitung + motif + source.
 
 Le trou : `tauschUmsetzen` transportait le **nom** dans le plan, jamais
@@ -6181,7 +6181,7 @@ campagne, elle s'applique aussi à moi.*
 Le journal devait cette mesure : *« Le correctif n'est PAS vérifié à l'écran. »*
 Elle est faite, sur le second Antrag tenu prêt (MA-03 → MA-02, même Schicht).
 
-## Ce que Wilfrid avait vu juste
+## Ce que Proprietaire avait vu juste
 
 > « L'échange de MA-05 a été exécuté avant mon correctif : celui-ci ne vaut que
 > pour les échanges à venir, il ne répare pas celui qui est déjà cassé. »
@@ -6274,11 +6274,11 @@ langues.
 | ⑦ | la coupe | `✂ Vom Lohn abgezogen — 300,00 €` · `abzuege:[{300, 2026-08}]` |
 | ⑧ | l'alerte s'éteint | `4 schwere Punkte` → **3**, la ligne disparaît |
 
-> **Wilfrid : « est-ce que la GF a approuvé ? »** — Non : `bearbeitetVon: master`.
+> **Proprietaire : « est-ce que la GF a approuvé ? »** — Non : `bearbeitetVon: master`.
 > L'Administrator a tranché, et la trace le nomme sans prétendre autre chose.
 > `kannBearbeiten` l'autorise ; l'écran, lui, désigne la GF. Dit, et accepté.
 
-## Où va le Abzug — la question de Wilfrid
+## Où va le Abzug — la question de Proprietaire
 
 | Où | Ce qu'on y voit |
 |---|---|
@@ -6289,7 +6289,7 @@ langues.
 | **Nachweis** | **rien** — mesuré : le document s'arrête à `Lohnkosten-Gesamt 1341,29 €` |
 
 Le Nachweis totalise le **coût employeur** ; un Vorschuss remboursé n'est pas
-un coût. Décision de Wilfrid : *« ça doit être signalé, pas forcément dans le
+un coût. Décision de Proprietaire : *« ça doit être signalé, pas forcément dans le
 Nachweis — mais on doit voir le montant général et le montant avec les
 Abzüge. »*
 
@@ -6297,7 +6297,7 @@ Abzüge. »*
 
 # DÉFAUT n°72 — LE MONTANT « APRÈS RETENUES » N'EN CONNAISSAIT QU'UNE
 
-Wilfrid : *« que ce soit le carburant ou le Vorschuss ? où est-ce que c'est
+Proprietaire : *« que ce soit le carburant ou le Vorschuss ? où est-ce que c'est
 coupé ? »* Les deux sont coupés au **même endroit**, l'onglet Abzüge. Et
 `lohnZeilenAus` construit bien les deux — `vorschussOffen` **et**
 `kraftstoffAbzugOffen`. Mais la simulation ne déduisait que la première :
@@ -6322,7 +6322,7 @@ coexistent, on n'en cache aucun.
 
 # n°73 — LE VERLAUF PORTE MAINTENANT LES DEUX MONTANTS
 
-Wilfrid, en toutes lettres : *« on doit voir les Abzüge là concrètement dans
+Proprietaire, en toutes lettres : *« on doit voir les Abzüge là concrètement dans
 le Verlauf … qu'on voie le montant SANS Abzüge, après le montant AVEC
 Abzüge … sehr sehr wichtig. »*
 
@@ -6373,7 +6373,7 @@ Arithmétiquement juste. **Humainement faux** : l'app laissait retenir 450 €
 sur un mois qui en produit 333, et présentait un versement **négatif** comme
 un résultat normal.
 
-## La décision de Wilfrid
+## La décision de Proprietaire
 
 *« refuse la coupe qui dépasse, reporte le reste au mois suivant. »*
 
@@ -6419,7 +6419,7 @@ toujours par ne plus dire pareil.
 
 ## La mesure
 
-Simulation demandée par Wilfrid : « tous les Kosten possibles, puis l'Erlös ».
+Simulation demandée par Proprietaire : « tous les Kosten possibles, puis l'Erlös ».
 Registre `Rechnungsausgang` chargé (l'écran l'atteste : *« Quelle:
 Einsatzplanung + Rechnungsausgang (Register vom 11.8.2026) »*). Trois factures
 saisies à la main, **toutes marquées BEZAHLT** :
@@ -6514,7 +6514,7 @@ cause.
 
 # TOUS LES KOSTEN REMONTENT — SIMULATION COMPLÈTE (12.08, prod `D4CLMKMa`)
 
-Wilfrid : *« tout les kosten possible tu les simules … ensuite tu vois si ça
+Proprietaire : *« tout les kosten possible tu les simules … ensuite tu vois si ça
 remonte dans les stats … et l'Erlös »*, puis *« doit être calculé bien et
 sûrement »*. Voici la mesure, catégorie par catégorie et au centime.
 
@@ -6601,7 +6601,7 @@ dans les cinq langues, ce que le banc `i18n.logik` a exigé aussitôt.
 
 # 11.08 · LE COCKPIT ÉCONOMIQUE, JOUÉ AVEC UN SCÉNARIO RÉEL
 
-Wilfrid : *« simule avec des scénarios réels qui mettent tout ça en relation »*,
+Proprietaire : *« simule avec des scénarios réels qui mettent tout ça en relation »*,
 puis *« saisis les coûts, après tu effaceras »*.
 
 Huit coûts saisis **à l'écran**, dans Kostenmodell, un par chemin jamais
@@ -6730,7 +6730,7 @@ l'onglet **Abzüge** rend ses deux Vorschüsse, aucune erreur en console.
 
 # CE QUE J'AI TENTÉ ET RETIRÉ — LA PORTE CARBURANT AU DÉPÔT
 
-Demande de Wilfrid : *« quand on demande le carburant et qu'une Schicht est là
+Demande de Proprietaire : *« quand on demande le carburant et qu'une Schicht est là
 et non bestätigt, il doit recevoir un message qui l'invite à bestätigen
 d'abord sa Schicht. »*
 
@@ -6849,7 +6849,7 @@ tape un **numéro**, les montants viennent seuls.
 rattacher une **vraie facture** (le registre en porte 413, réelles) à une
 Baustelle FINALTEST. Cela donne à un chantier de test une recette qui
 appartient à la comptabilité réelle, et « consomme » un numéro qu'une vraie
-Baustelle pourrait réclamer. **Décision de Wilfrid, pas la mienne.**
+Baustelle pourrait réclamer. **Décision de Proprietaire, pas la mienne.**
 
 Deux mécanismes voisins restent donc eux aussi sans preuve :
 - les **`vorschlaege`** — le registre propose des factures par A-Nummer quand
@@ -6862,7 +6862,7 @@ Deux mécanismes voisins restent donc eux aussi sans preuve :
 
 # LES DEUX ÉCRANS CHIFFRÉS QUE PERSONNE N'AVAIT SCÉNARISÉS (12.08.2026)
 
-Question de Wilfrid : *« as-tu testé tous les modules de statistique, avec des
+Question de Proprietaire : *« as-tu testé tous les modules de statistique, avec des
 scénarios ? »* — la carte honnête a montré deux trous. Les voici comblés.
 
 | Écran | Couverture avant | Maintenant |
@@ -6933,7 +6933,7 @@ Supprimable par la corbeille de sa carte.
 
 # S-117 · LA MOITIÉ AUTOMATIQUE — **PASS** · ET LE DÉFAUT n°82
 
-Wilfrid a autorisé l'essai sur une vraie facture, à charge de défaire après.
+Proprietaire a autorisé l'essai sur une vraie facture, à charge de défaire après.
 Fait, et la dette de S-117 est soldée — avec un défaut trouvé en chemin.
 
 ## Le garde-fou des factures stornierte — et son mensonge
@@ -7077,7 +7077,7 @@ lint 0.
 Les 4 modes de répartition non mesurés, les récurrences, le taux €/Einsatz, les
 4 écrans, les bascules de période, l'export CSV.
 
-**À décider par Wilfrid :** les données FINALTEST posées en production (7
+**À décider par Proprietaire :** les données FINALTEST posées en production (7
 positions de coût, 4 factures manuelles dont FT-ORPHELINE 1 234 €, 3 demandes
 de Tausch en double) restent en place. Je ne les efface pas sans son mot.
 
@@ -7284,7 +7284,7 @@ ne se juge pas. Banc : 12 mesures (`n86-n87-tagesansicht.test.js`) + le banc ⑥
 de `pauschal-restcent` retourné, avec le motif du changement. **5787/5787**,
 lint 0.
 
-> **À l'attention de Wilfrid** — le n°86 change une règle de calcul qui avait
+> **À l'attention de Proprietaire** — le n°86 change une règle de calcul qui avait
 > été posée exprès. Aucun euro ne disparaît : ce qui n'est plus imputé est
 > annoncé « nicht verteilt » sur le bandeau. Si vous préférez l'ancienne
 > répartition, elle se rétablit en une ligne.
@@ -7499,7 +7499,7 @@ composé à la main. **5820/5820** (305 fichiers), lint 0.
 
 ---
 
-# LES TROIS DÉCISIONS DE WILFRID — 12.08
+# LES TROIS DÉCISIONS DE PROPRIETAIRE — 12.08
 
 ## 1 · Les données de test — FT-ORPHELINE retirée
 
@@ -7717,7 +7717,7 @@ sur un chantier de test.
 
 ---
 
-# LES DEUX QUESTIONS DE WILFRID — 12.08
+# LES DEUX QUESTIONS DE PROPRIETAIRE — 12.08
 
 ## « Que se passe-t-il si on enlève le Rechnungsausgang ? Les Zuordnungen sautent-elles ? »
 
@@ -7821,7 +7821,7 @@ le statut du groupe**.
 **Mesuré en production** sur la carte
 
 > FINALTEST-BAU-001 · Di 11.08.26 · **abgeschlossen** ·
-> wilfried_r@yahoo.fr · 12.08.2026, 09:35
+> ma-4@example.invalid · 12.08.2026, 09:35
 
 les deux champs Ist étaient présents et **`disabled === false`**.
 
@@ -7990,7 +7990,7 @@ Simulation, la Defizit-Analyse et le Kostenmodell sont tous mesurés.
 
 # 12.08 · CE QUI RESTE VRAIMENT À JOUER — LE PROGRAMME
 
-Wilfrid m'a repris : *« c'est faux, les 150 scénarios ne sont pas tous
+Proprietaire m'a repris : *« c'est faux, les 150 scénarios ne sont pas tous
 joués »*. Il avait raison, et quatre fois de suite.
 
 ## D'abord, l'aveu de méthode
@@ -8515,7 +8515,7 @@ Relevés dans la même minute, bundle `index-BViGudWH.js` :
 **Invariant vérifié partout** : `0 + 3 + 9 = 12`. Quatre lecteurs, un seul
 fait. C'est ce que les trois défauts précédents ont coûté à obtenir.
 
-## La question de Wilfrid : « pourquoi VERTRÄGE: FRIST IM BLICK reste à 0 ? »
+## La question de Proprietaire : « pourquoi VERTRÄGE: FRIST IM BLICK reste à 0 ? »
 
 Parce qu'il n'y avait rien à rater. Le contrat d'UK-01 est `bis: offen`, et la
 règle exige **les deux** :
@@ -8882,13 +8882,13 @@ sur place, et gardera son domicile comme point de départ.
 Ce n'est pas un oubli de câblage : c'est la règle 20, *« pas un système
 hôtelier »*. Mais l'effet pratique mérite d'être écrit — **un covoiturage
 peut partir du domicile pour quelqu'un qui dort au chantier**, si personne n'a
-saisi de Belegung nominative. À trancher par Wilfrid, pas par moi : soit on
+saisi de Belegung nominative. À trancher par Proprietaire, pas par moi : soit on
 accepte, soit `einquartieren` devient le geste obligatoire dès qu'un
 covoiturage existe.
 
 ### LA MESURE À L'ÉCRAN — la réserve ci-dessus est levée
 
-Session rouverte par Wilfrid. Le terrain portait déjà le cas : FINALTEST-MA-01
+Session rouverte par Proprietaire. Le terrain portait déjà le cas : FINALTEST-MA-01
 logé à UK-01 (**Bahnhofstrasse 20, Saarbrücken**) du 09 au **10.08**, MA-02 logé
 depuis le 10.08 sans fin, MA-03 rentré chez lui le 09.
 
@@ -9251,7 +9251,7 @@ déclenché »*. Même champ, mêmes événements, un nom **non absent** :
 | Saisie | Résultat |
 |---|---|
 | `FINALTEST-MA-03` (Urlaub genehmigt) | refusé, champ vidé |
-| `FINALTEST-MA-05` (libre) | **écrit** — plan mercredi : `Daniel Hebinger, FINALTEST-MA-04, FINALTEST-MA-05` |
+| `FINALTEST-MA-05` (libre) | **écrit** — plan mercredi : `Dorian Hellmann, FINALTEST-MA-04, FINALTEST-MA-05` |
 
 *C'est le contrôle qui transforme une absence de réaction en preuve de refus.*
 
@@ -9627,7 +9627,7 @@ déjà planifiés (MA-01, MA-03, MA-04), soit malades (MA-02).
 **Terrain rendu** : l'absence de test est **stornierte** (elle ne compte plus,
 `buildAbsences` ne retient que `genehmigt`) et reste lisible au Verlauf.
 
-## DÉCISION DE WILFRID (12.08) — un BÜP ne remplace pas un Sakra
+## DÉCISION DE PROPRIETAIRE (12.08) — un BÜP ne remplace pas un Sakra
 
 La question méritait d'être posée : le n°94 venait d'établir l'inverse pour le
 **Leistungsnachweis** — le BÜP (325/350) le **porte** comme le Sakra.
@@ -9701,7 +9701,7 @@ refusée reste lisible avec son motif ; rien ne disparaît.
 
 **Aucun défaut. Aucun code modifié.**
 
-## QUESTION DE WILFRID · « les Kosten du carburant remontent-elles au Statistik ET au Lohn ? »
+## QUESTION DE PROPRIETAIRE · « les Kosten du carburant remontent-elles au Statistik ET au Lohn ? »
 
 **Oui aux deux — et ce sont deux circuits différents, pour deux faits
 différents.** Mesuré à l'écran, pas cité de mémoire.
@@ -9714,7 +9714,7 @@ différents.** Mesuré à l'écran, pas cité de mémoire.
 |---|---|---|
 | Kraftstoff **FINALTEST-MA-01 — FINALTEST-BAU-002** | 0,42 € | bestätigt |
 | Kraftstoff **FINALTEST-MA-01 — FINALTEST-BAU-001** | 0,42 € | bestätigt |
-| Kraftstoff **Daniel Hebinger — FINALTEST-BAU-007** | 28,48 € | bestätigt |
+| Kraftstoff **Dorian Hellmann — FINALTEST-BAU-007** | 28,48 € | bestätigt |
 
 Chaque demande **libérée** devient une position **nommée** — qui a roulé, pour
 quel chantier — et part dans la Rentabilität par la catégorie `kraftstoff`.
@@ -9758,7 +9758,7 @@ décidé.**
 
 ## 13.08 · DÉFAUT n°113 — LE MOIS DE PAIE S'ARRÊTAIT AU BRUTTO
 
-**Trouvé par Wilfrid**, pas par un scénario : « dans le Lohn je ne vois pas de
+**Trouvé par Proprietaire**, pas par un scénario : « dans le Lohn je ne vois pas de
 Abzüge et de montant avant et après les Abzüge comme je l'ai demandé ». Sa
 demande du 11.08 était écrite mot pour mot dans le code, en commentaire :
 
@@ -10036,7 +10036,7 @@ structure : selon qui a annulé, elle se facture ou non. La liste le dit dans
 son titre — « la machine reconnaît, l'homme décide » — et le texte au-dessus
 insiste : « was hier steht, ist noch kein Nachtrag ». **Légitime.**
 
-### Une réserve, trouvée en route — à trancher par Wilfrid
+### Une réserve, trouvée en route — à trancher par Proprietaire
 
 Mon premier essai portait un budget de 3 000 € (100 h × 30 €). Avec 80 h
 faites, l'écran affichait :
@@ -10062,7 +10062,7 @@ liste munie d'un bouton « Als Nachtrag erfassen » est, dans l'esprit exact de
 ce scénario n°12, une invitation au faux Nachtrag.
 
 **Je n'ai rien changé** : retirer une alerte est une décision commerciale, pas
-un correctif technique. La question est posée à Wilfrid.
+un correctif technique. La question est posée à Proprietaire.
 
 ---
 
@@ -10071,7 +10071,7 @@ un correctif technique. La question est posée à Wilfrid.
 « La facture est rattachée à la Baustelle → l'Erlös apparaît, et n'existait pas
 avant. » Joué sur `FINALTEST-BAU-003`, la seule Baustelle d'août sans recette.
 
-L'écran `Kosten & Erlöse` nomme lui-même les deux chemins — ceux que Wilfrid
+L'écran `Kosten & Erlöse` nomme lui-même les deux chemins — ceux que Proprietaire
 avait demandé de tester tous les deux :
 
 > « Erlös zuordnen: **AUTOMATISCH** — Rechnungs-Nr. am Kasten … holt die
@@ -10117,7 +10117,7 @@ sie werden hier nicht gewertet und nicht als Fehler gezählt.
 
 ## 13.08 · DÉFAUT n°116 — LE BUDGET QUI SE REMPLIT N'EST PAS UN AVENANT
 
-**Décision de Wilfrid** sur la réserve laissée par S-100, option 1 : « garder
+**Décision de Proprietaire** sur la réserve laissée par S-100, option 1 : « garder
 l'alerte, hors de la liste des candidats — elle informe, elle ne propose plus
 d'avenant ».
 
@@ -10207,7 +10207,7 @@ qui est fait, et masque ce qui ne l'est pas »*.
 
 **S-135 et S-136 gardent leur réserve** et ne seront jamais déclarés PASS par
 cette voie : la vue `Mitarbeiter-Ansicht` prouve l'écran, pas le verrou. Il y
-faut une vraie session authentifiée — donc un compte de test que Wilfrid seul
+faut une vraie session authentifiée — donc un compte de test que Proprietaire seul
 peut créer.
 
 **S-139 reste partiel** : désactiver un compte, ce sont onze personnes réelles
@@ -10276,7 +10276,7 @@ refusée par §3.4, à juste titre.
 créée au Wochenplan avant de les jouer — sans quoi on mesurerait le refus
 §3.4, pas la file hors ligne.
 
-### Une question pour Wilfrid
+### Une question pour Proprietaire
 
 Sur une Schicht passée, le bouton **« ✓ Neu bestätigen » reste proposé et
 actif**, alors que la règle le refusera toujours. L'app explique clairement
@@ -10492,7 +10492,7 @@ n'était pas le refus, c'était **l'effet parti sans lui**.
 
 ## 13.08 · S-144 rejoué PROPREMENT — pourquoi, et ce que ça change
 
-La première passe s'est faite pendant que Wilfrid modifiait `state:antraege`
+La première passe s'est faite pendant que Proprietaire modifiait `state:antraege`
 en direct, et après deux sondes fautives de ma part. **Une mesure prise sur un
 terrain qui bouge n'est pas une mesure** — je l'ai donc entièrement rejouée
 sur un terrain stable, bundle `index-DbmsIgX4.js`, avec un instantané de
@@ -10523,7 +10523,7 @@ l'autre appareil avant que le filet n'ait à intervenir.
 
 ### Terrain
 
-Restauré à l'identique de l'instantané, modifications de Wilfrid comprises.
+Restauré à l'identique de l'instantané, modifications de Proprietaire comprises.
 
 > **Ce que cette reprise m'apprend, au-delà du scénario** : j'avais déjà écrit
 > le verdict. Il se trouve qu'il tenait — mais je ne pouvais pas le savoir, et
@@ -10898,7 +10898,7 @@ inchangée prouve que la branche du refus a été prise. Le message est sur ce
 chemin, mais **je ne l'ai pas vu de mes yeux, et je ne l'écris donc pas comme
 observé.**
 
-## L'audit de code — et un point qui attend Wilfrid
+## L'audit de code — et un point qui attend Proprietaire
 
 Les cinq chemins vers `setView` ont été tracés : `go()` (le seul chemin de
 navigation, qui vérifie et **nomme** la vue refusée), les deux deep-links QR
@@ -10921,7 +10921,7 @@ habituelle est l'inverse : un compte dont on ne sait pas ce qu'il peut faire ne
 devrait **rien** pouvoir, pas **tout** pouvoir.
 
 **Je n'y touche pas** — fermer ce repli verrouillerait dehors tout compte réel
-qui serait dans ce cas. C'est une décision de Wilfrid, pas une correction
+qui serait dans ce cas. C'est une décision de Proprietaire, pas une correction
 technique.
 
 ## S-136 garde sa réserve, entière
@@ -10935,7 +10935,7 @@ nécessaire — **S-136 n'est pas PASS, et ne le sera pas par cette voie.**
 
 # 13.08 · S-150, SECONDE PASSE — EFFACER *TOUT* FINALTEST
 
-Décision de Wilfrid : « tu effaces tout de finaltest ». Le journal du matin
+Décision de Proprietaire : « tu effaces tout de finaltest ». Le journal du matin
 avait laissé 545 références en place pour garder le terrain de S-135/S-136 ;
 S-135 étant joué, la porte s'ouvre.
 
@@ -11090,7 +11090,7 @@ Aucune maison n'a été supprimée entre le déploiement de la mauvaise cascade 
 sa correction. **Les quatre contrats sont là.** Je l'ai vérifié avant de le
 dire.
 
-### Une conséquence pour la demande de Wilfrid
+### Une conséquence pour la demande de Proprietaire
 
 « Efface tout de FINALTEST » se heurte ici à une règle de l'app : ces quatre
 contrats ne peuvent pas être supprimés par un chemin normal — ils peuvent
@@ -11146,13 +11146,13 @@ elles étaient trois à ne pas s'ouvrir.
 
 ## ⚠ RECTIFICATION — J'AI AFFIRMÉ UNE ABSENCE QUE JE N'AVAIS PAS VÉRIFIÉE
 
-J'ai écrit plus haut, et dans un message à Wilfrid :
+J'ai écrit plus haut, et dans un message à Proprietaire :
 
 > « Il n'existe dans l'app **ni suppression ni archivage** d'un Mitarbeiter …
 > pas même un `Austritt` … personne ne peut marquer qu'un employé a quitté la
 > maison. »
 
-**C'est faux, et Wilfrid l'a relevé** : *« il y a l'archivage non… il y a un
+**C'est faux, et Proprietaire l'a relevé** : *« il y a l'archivage non… il y a un
 système de suppression… prüfen »*. Il avait raison sur les deux points.
 
 | Ce qui existe | Où |
@@ -11270,11 +11270,11 @@ plus le supposer.
 # 13.08 · S-139 — UN COMPTE EST DÉSACTIVÉ · **PASS** après DÉFAUT n°127
 
 Ce scénario était classé **PARTIEL — limite éthique** depuis le 10.08 : je ne
-voulais couper l'accès de personne. Wilfrid a tranché en désignant un compte :
+voulais couper l'accès de personne. Proprietaire a tranché en désignant un compte :
 *« teste la desactivation sur le compte de asaph »*. Et l'acte est
 **réversible**, ce qui lève l'objection — le compte a été rétabli aussitôt.
 
-## Mesuré, sur `asaphnana@yahoo.fr`
+## Mesuré, sur `ma-6@example.invalid`
 
 | | |
 |---|---|
@@ -11317,7 +11317,7 @@ l'auteur. Deux garde-fous dans la correction :
 
 ```
 zugang_deaktiviert · domaine « zugaenge »
-akteur : wilfried_r@yahoo.fr (master)
+akteur : ma-4@example.invalid (master)
 ts     : 2026-08-13T14:07:53
 toast  : « Zugang deaktiviert — im Verlauf dokumentiert »
 ```
@@ -11407,7 +11407,7 @@ verrou côté serveur) est **écarté par la mesure**.
 
 ## Ce qu'il faudrait, exactement
 
-Un compte de test avec `drole = "einsatzleiter"`, que Wilfrid seul peut créer.
+Un compte de test avec `drole = "einsatzleiter"`, que Proprietaire seul peut créer.
 Trois requêtes suffiraient alors, et elles sont déjà écrites :
 
 ```
@@ -11420,7 +11420,7 @@ Le jour où ce compte existe, S-136 se joue en trois minutes.
 
 ## Une alerte pendant la mesure, et ce qu'elle enseigne
 
-Wilfrid a vu Material, Lohn-Monat et la plupart des modules disparaître de son
+Proprietaire a vu Material, Lohn-Monat et la plupart des modules disparaître de son
 écran, et m'a demandé ce que j'avais effacé. **Rien** : cette manche n'a
 produit que des lectures (jeton, `GET` REST, matrice). Ce qu'il voyait était le
 menu du profil **Einsatzleitung**, sur lequel j'avais basculé l'app pour
@@ -11485,7 +11485,7 @@ n'existait pas.
 par le réflexe de calculer ce qu'un bouton allait effacer. 231 chantiers réels
 attendaient derrière une confirmation qui n'annonçait ni nom ni nombre.
 
-## Ce qui reste à Wilfrid, et à lui seul
+## Ce qui reste à Proprietaire, et à lui seul
 
 **Un compte de test `drole = einsatzleiter`.** Trois requêtes suffiront, elles
 sont écrites au journal. C'est la dernière ligne de la campagne.

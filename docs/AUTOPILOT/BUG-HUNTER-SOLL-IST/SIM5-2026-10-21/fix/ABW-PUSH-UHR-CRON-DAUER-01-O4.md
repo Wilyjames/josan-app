@@ -2,7 +2,7 @@
 
 **O4 · paie et administration · 22.10.2026 · branche `sim5/korrektur-o4`**
 Périmètre étendu par écrit au §0 bis le 22.10 à 22 h 02, par délégation de
-Wilfrid, pour ce seul ordre : `supabase/migrations/` (écrites, **jamais
+Proprietaire, pour ce seul ordre : `supabase/migrations/` (écrites, **jamais
 appliquées**), `src/modules/notifications/`, `supabase/functions/` (code écrit,
 **jamais déployé**). Rien n'est appliqué, rien n'est déployé, **aucun droit
 n'est touché**.

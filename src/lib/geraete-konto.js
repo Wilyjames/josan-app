@@ -1,7 +1,7 @@
 // ============================================================
 //  LES RÉGLAGES DE CE POSTE, CLOISONNÉS PAR COMPTE.
 //
-//  DÉCISION DE WILFRID, 21.10.2026 au soir, lecture (c) : « `josan:anzeige`
+//  DÉCISION DE PROPRIETAIRE, 21.10.2026 au soir, lecture (c) : « `josan:anzeige`
 //  se cloisonne PAR COMPTE, SUR L'APPAREIL. Chacun retrouve SON choix sur CE
 //  poste ; le compte suivant n'hérite plus de rien. » `josan:navigation`
 //  (les récents et les favoris) suit la même règle : elle ne porte aucun
@@ -58,6 +58,8 @@
 import { kontoAktuell } from "./storage.js";
 import { UI_LOKAL_KEY } from "./geraete-schluessel.js";
 import { MERK_KEY } from "./navigation/merkliste.js";
+import { FORTSCHRITT_KEY } from "./tutorial/lauf.js";
+import { ANGEBOTEN_SEITEN_KEY } from "./tutorial/seiten.js";
 
 /** Qui, sur ce poste, possède les réglages posés au premier niveau.
  *  ABSENT  = la clef n'a jamais été cloisonnée (l'existant d'avant ce jour).
@@ -80,6 +82,16 @@ const ANZEIGE = {
 const NAVIGATION = {
   lesen: (sp) => sp.getItem(MERK_KEY),
   schreiben: (sp, text) => sp.setItem(MERK_KEY, text),
+};
+// FAUTE-A2-modules-06 (13.11.2026) : le Tutorial suit la même règle (décision
+// (c)) : son progrès et son « déjà proposé » se rangent PAR COMPTE, SUR CE POSTE.
+const TUTORIAL_FORTSCHRITT = {
+  lesen: (sp) => sp.getItem(FORTSCHRITT_KEY),
+  schreiben: (sp, text) => sp.setItem(FORTSCHRITT_KEY, text),
+};
+const TUTORIAL_ANGEBOTEN = {
+  lesen: (sp) => sp.getItem(ANGEBOTEN_SEITEN_KEY),
+  schreiben: (sp, text) => sp.setItem(ANGEBOTEN_SEITEN_KEY, text),
 };
 
 const istReserviert = (k) => k === INHABER_FELD || k === KONTEN_FELD;
@@ -245,5 +257,32 @@ export function merkSpeicher(speicher = (typeof localStorage !== "undefined" ? l
       try { const o = JSON.parse(wert); return o && typeof o === "object" ? o : {}; }
       catch { return {}; }
     }),
+  };
+}
+
+/**
+ * LE MAGASIN DU TUTORIAL POUR LE COMPTE CONNECTÉ (FAUTE-A2-modules-06).
+ *
+ * `lib/tutorial/lauf.js` et `seiten.js` reçoivent leur magasin en paramètre :
+ * on ne les touche pas, on leur donne celui-ci. Il sert DEUX clefs, chacune
+ * nommée par sa constante (le banc des préfixes les résout par l'import) :
+ * `josan:tutorial:fortschritt` et `josan:tutorial:angeboten-seiten`. Une
+ * autre clef ne passe pas : il rend `null` et n'écrit rien.
+ * Tablette partagée : le compte suivant n'hérite pas du progrès du premier ;
+ * le revenant retrouve le sien (garé, jamais effacé).
+ */
+export function tutorialSpeicher(speicher = (typeof localStorage !== "undefined" ? localStorage : null)) {
+  const torVon = (k) => (k === FORTSCHRITT_KEY ? TUTORIAL_FORTSCHRITT : k === ANGEBOTEN_SEITEN_KEY ? TUTORIAL_ANGEBOTEN : null);
+  return {
+    getItem: (k) => { const tor = torVon(k); return tor ? JSON.stringify(nurLebendes(angleichen(tor, speicher))) : null; },
+    setItem: (k, wert) => {
+      const tor = torVon(k);
+      if (!tor) return false;
+      if (!schreiben(tor, speicher, () => {
+        try { const o = JSON.parse(wert); return o && typeof o === "object" && !Array.isArray(o) ? o : {}; }
+        catch { return {}; }
+      })) throw new Error("tutorial: nicht gespeichert");
+      return true;
+    },
   };
 }

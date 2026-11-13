@@ -1,5 +1,5 @@
 // ============================================================
-//  05.09.2026 (09 h 05) · ORDRE DE WILFRID — LA BOÎTE DES BERICHTE REÇUS :
+//  05.09.2026 (09 h 05) · ORDRE DE PROPRIETAIRE — LA BOÎTE DES BERICHTE REÇUS :
 //  « il doit y avoir un suivi ou un système de classement des Berichte reçus
 //  — tri, filtre, recherche ; “gelesen von <nom> le <date>” tracé ; tous les
 //  Berichte doivent pouvoir porter un Anlage. »
@@ -19,7 +19,7 @@
 //     tout tant que personne ne l'a ouvert : on n'invente pas un accusé ;
 //   · `BerichtAnlagen` — les pièces, avec leur poids ; l'auteur peut retirer
 //     la sienne TANT QUE le rapport n'est pas lu, et retirer veut dire
-//     ARCHIVER (Wilfrid : « jamais détruite »).
+//     ARCHIVER (Proprietaire : « jamais détruite »).
 //
 //  AUCUNE RÈGLE ICI. Le droit (`berichte_lesen`), le classement, la
 //  visibilité et le retrait vivent dans `logic.js` et à la porte ; cet écran

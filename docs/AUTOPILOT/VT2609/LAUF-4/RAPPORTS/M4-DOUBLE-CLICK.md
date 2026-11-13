@@ -205,7 +205,7 @@ ne peut pas se déclencher pour le cas joué.
 `notationRepository.bewertungHinzufuegen` 2, `anschlaegeRepository.loeschen` 1.
 **Quatre d'entre elles portent de l'argent.**
 
-### **BLOQUÉ** — la question exacte, pour Wilfrid
+### **BLOQUÉ** — la question exacte, pour Proprietaire
 
 Le défaut est établi et mesuré. **La FORME du correctif dépasse mon rôle** : il
 ne se pose pas sur une porte, il se pose sur un PATRON suivi par douze portes,
@@ -287,7 +287,7 @@ correction de ① ne les touche pas. **À instruire au prochain tour.**
   Un désaccord base/porte ne peut pas s'y voir.
 - **La production.** Rien de ce qui est écrit ici n'y est posé. La correction
   de ① est une SOURCE sur `lauf4-m4-reprise` ; elle passe au guichet, sur
-  l'ordre de Wilfrid seul.
+  l'ordre de Proprietaire seul.
 
 ## UN CONSTAT COLLATÉRAL, QUI N'EST LA CAUSE D'AUCUN DE CES 326 CAS
 

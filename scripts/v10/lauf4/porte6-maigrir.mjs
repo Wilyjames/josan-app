@@ -2,7 +2,7 @@
 //  LAUF 4 · PORTE 6 — LA LISTE MAIGRIT (M7, garde debout du 12.10 soir).
 //
 //  Le concept (§12 décision 4, §2 précision 3) : une exclusion n'existe que
-//  signée, ligne par ligne avec son motif. Wilfrid a délégué la signature des
+//  signée, ligne par ligne avec son motif. Proprietaire a délégué la signature des
 //  226 éléments d'origine (commit 0a8d30c99, « le reste tu decides selon ton
 //  vorschlag ») À LA CONDITION que « une ligne SORT de la liste sans nouvelle
 //  signature dès qu'un lot rend un geste jouable qui la couvre ». Ce script
@@ -15,7 +15,7 @@
 //  ecran.spielbar === false (les deux posés, les deux faux). Un geste encore
 //  NON MESURÉ (ni banc ni ecran renseigné) n'est pas mort : il n'a pas encore
 //  tranché, et le compter mort inventerait un défaut. C'est la même garde que
-//  Wilfrid a posée ailleurs (« une mesure faite dans la demo peut inventer un
+//  Proprietaire a posée ailleurs (« une mesure faite dans la demo peut inventer un
 //  defaut ») appliquée ici à l'absence de mesure.
 //
 //  CE QU'IL NE FAIT PAS : il ne touche AUCUN autre fichier, il n'écrit RIEN

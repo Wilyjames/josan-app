@@ -17,7 +17,7 @@ $Maison = Join-Path $env:USERPROFILE "JosanV10"
 $Journal = Join-Path $Maison "recharge-correctifs.log"
 $Stop = Join-Path $Maison "STOP"
 # 03.09.2026 - la signature : ce STOP est LE NOTRE. Sans elle, la fin
-# du script retirait n'importe quel STOP - y compris celui que Wilfrid
+# du script retirait n'importe quel STOP - y compris celui que Proprietaire
 # aurait pose entre-temps pour coucher le moteur volontairement. On ne
 # releve que le drapeau qu'on a plante soi-meme.
 $Signature = "recharge autonome des correctifs (tache Windows, hors session Claude)"

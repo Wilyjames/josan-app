@@ -1,7 +1,7 @@
 // ============================================================
 //  V10 · LA GARDE DES MIGRATIONS (Wortlaut 184 — l'étage 1 des trois).
 //
-//  Décision de Wilfrid du 27.08 soir (« ok va y selon ton vorschlag ») :
+//  Décision de Proprietaire du 27.08 soir (« ok va y selon ton vorschlag ») :
 //  la vérification des migrations vit à TROIS étages — la dérive en
 //  continu (ICI, couloir C de la ronde, zéro token), le territoire
 //  (chaque Revier éprouve le sien à l'écran), l'épreuve finale

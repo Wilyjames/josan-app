@@ -286,7 +286,7 @@ describe("⑥ le mois ne se verrouille pas parce qu'on a donné une Aufgabe", ()
     const nach = await holen(t.id);
     expect(todoZusammenfassung([nach]).offen).toBe(1);
     expect(istUeberfaellig(nach, new Date("2026-09-20T12:00:00.000Z"))).toBe(false);
-    // 05.09 — LA QUESTION QUE CE BANC AVAIT RENDUE À WILFRID EST TRANCHÉE :
+    // 05.09 — LA QUESTION QUE CE BANC AVAIT RENDUE À PROPRIETAIRE EST TRANCHÉE :
     // DÉCISION n°22, « Deux Fristen (S64) : L'ACCEPTÉE est opposable aux
     // compteurs et au tri ». Le banc constatait que `istUeberfaellig` ne lisait
     // que `deadline` (22.09) et jamais `organisationDeadline` (21.09) — 24 h à

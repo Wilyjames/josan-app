@@ -1,7 +1,7 @@
 /* ============================================================
    LA BANDE DU GARDE DE SESSION — à coller dans src/styles.js.
 
-   07.10.2026, clause de Wilfrid : la session se ferme après vingt-cinq
+   07.10.2026, clause de Proprietaire : la session se ferme après vingt-cinq
    minutes sans un geste, et la dernière minute avertit. La bande se pose en
    HAUT de l'écran et ne recouvre rien d'autre : elle doit se voir sans voler
    le clavier à celui qui écrit — c'est pour cela que ce n'est pas une boîte.

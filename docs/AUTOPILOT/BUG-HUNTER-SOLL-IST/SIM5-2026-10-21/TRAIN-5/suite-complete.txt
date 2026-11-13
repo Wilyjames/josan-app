@@ -172,7 +172,7 @@ INCIDENTS
    bruttoJeMitarbeiter (3275,2 → 3422,2 ; 2856 → 2991 ; 2924,08 → 3056,08 ;
    3423,48 → 3576,48 … ≈ +4,5 %). Ni commité ni régénéré : interdit.
    Tranché depuis par la coordination : la dérive est ORDONNÉE — plancher de
-   paie de 8 h, ordre de Wilfrid du 22.10 15h05 (CONSIGNES-SIM5.md l.274),
+   paie de 8 h, ordre de Proprietaire du 22.10 15h05 (CONSIGNES-SIM5.md l.274),
    code 5e1e25bc6 déjà dans le train 3 ; le fichier était périmé depuis
    56874f503 (08.10). Les oracles ont été mis à jour PAR LEUR OUTIL en
    f2f13d4dd, avec citations.

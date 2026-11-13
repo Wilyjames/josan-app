@@ -60,7 +60,7 @@ beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
   _resetDemo();
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 
 const alle = async () => (await sonstigeAntraegeRepository.uebersicht()).antraege;
@@ -128,7 +128,7 @@ describe("R03 · A1 — qui accorde une avance, qui reconnait une perte", () => 
       { transaktionId: tx.id, grund: "Bon verloren" }, "Lohn", "lohn"))
       .rejects.toThrow();
     const v = await kraftstoffRepository.belegverlustErfassen(
-      { transaktionId: tx.id, grund: "Bon verloren" }, "Wilfrid", "kraftstoff");
+      { transaktionId: tx.id, grund: "Bon verloren" }, "Proprietaire", "kraftstoff");
     expect(v.id).toBeTruthy();
   });
 
@@ -326,7 +326,7 @@ describe("R03 · A15 — entree 25 : la conversation du Tankbeleg, visible et re
       const tx = u0.anfragen.find((x) => x.id === anfrage.id).transaktion;
 
       await kraftstoffRepository.chatSenden({ transaktionId: tx.id, von: "kraftstoff",
-        name: "Wilfrid", text: "Abweichung von 10 EUR — bitte den zweiten Bon nachreichen." });
+        name: "Proprietaire", text: "Abweichung von 10 EUR — bitte den zweiten Bon nachreichen." });
       // « sa réponse repart vers le Kraftstoff-Manager » — le MA repond.
       await kraftstoffRepository.chatSenden({ transaktionId: tx.id, von: "mitarbeiter",
         name: BERTIL.name, text: "Ich reiche den zweiten Bon morgen nach." });
@@ -335,7 +335,7 @@ describe("R03 · A15 — entree 25 : la conversation du Tankbeleg, visible et re
       const fil = (u.chats || []).filter((c) => c.transaktionId === tx.id);
       expect(fil, "le fil doit porter les DEUX messages").toHaveLength(2);
       expect(fil.map((c) => c.von)).toEqual(["kraftstoff", "mitarbeiter"]);
-      expect(fil[0].name).toBe("Wilfrid");
+      expect(fil[0].name).toBe("Proprietaire");
       expect(fil[1].name).toBe(BERTIL.name);
       // Le message ENTIER est lisible — pas seulement 120 caracteres de cloche.
       expect(fil[0].text).toBe("Abweichung von 10 EUR — bitte den zweiten Bon nachreichen.");

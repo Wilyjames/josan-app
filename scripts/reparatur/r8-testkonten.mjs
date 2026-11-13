@@ -4,7 +4,7 @@
 //  setActive : profiles.aktiv = false, trace « zugang_deaktiviert »).
 //  Réversible : --zurueck=<ts> réactive les SEULS comptes de la photo <ts>.
 //  Décision : src/lib/reparatur/r8Testkonten.js. Cadre : ./_rahmen.mjs.
-//  Les comptes communs master et chefin n'y entrent jamais (geste de Wilfrid).
+//  Les comptes communs master et chefin n'y entrent jamais (geste de Proprietaire).
 //
 //  USAGE
 //    node scripts/reparatur/r8-testkonten.mjs --abfragen
@@ -100,7 +100,7 @@ async function r8(argv, { sqlTuer = null, freigabe = false } = {}) {
   const { z, konten, bindungen } = await lesen();
   const plan = r8Plan({ konten, bindungen });
   console.log(`\nR8 · monde « ${weltKurz} » · comptes test : ${z.test_aktiv} actif(s), ${z.test_inaktiv} inactif(s) ; comptes réels actifs : ${z.echte_aktiv}`);
-  console.log(`  à archiver : ${plan.lot.length} ; communs master/chefin (exclus, geste de Wilfrid) : ${plan.gemeinsam.length} ; liés à une fiche (exclus, décision de Wilfrid) : ${plan.gebunden.length} ; déjà inactifs : ${plan.schonInaktiv.length}`);
+  console.log(`  à archiver : ${plan.lot.length} ; communs master/chefin (exclus, geste de Proprietaire) : ${plan.gemeinsam.length} ; liés à une fiche (exclus, décision de Proprietaire) : ${plan.gebunden.length} ; déjà inactifs : ${plan.schonInaktiv.length}`);
   for (const k of plan.lot) console.log(`  − ${k.id} · ${k.drole || "?"}`);
   for (const k of plan.gemeinsam) console.log(`  = ${k.id} · ${k.drole || "?"} · COMMUN, non touché`);
   for (const k of plan.gebunden) console.log(`  ! ${k.id} · lié à la fiche ${k.fichen.join(", ")} · non touché`);

@@ -24,8 +24,9 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
+import { quelle } from "./_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
-const SRC = readFileSync("src/legacy/App.jsx", "utf8");
+const SRC = quelle();
 const PLAN = readFileSync("src/modules/maDesign2/plan/Plan.jsx", "utf8");
 /** ⑦ — UNE passoire (n°636) : une seule définition ; chaque appel avec les MÊMES arguments ; exactement deux
  *  consommateurs, l'ancien panneau (cartes du jour) et le Plan MQ2 (21b5e44373 : `karten` calculées ici, une fois) ;

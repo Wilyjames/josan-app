@@ -35,7 +35,7 @@
     "rolle": "weistNach",
     "herkunft": "vorschlag"
    },
-   "von": "Wilfrid Nya",
+   "von": "Proprietaire",
    "jetzt": "2026-12-04T08:55:00.000Z",
    "grund": "",
    "basis": {
@@ -60,7 +60,7 @@
     }
    ]
   },
-  "text": "Wilfrid Nya : pose un rattachement (Zeiger) d'une fiche vers un objet ; une proposition de l'app (herkunft « vorschlag ») n'est pas confirmée et fait sonner la question (dokumentregisterZeigerRepository.zeigerSetzen), passage du geste"
+  "text": "Proprietaire : pose un rattachement (Zeiger) d'une fiche vers un objet ; une proposition de l'app (herkunft « vorschlag ») n'est pas confirmée et fait sonner la question (dokumentregisterZeigerRepository.zeigerSetzen), passage du geste"
  },
  "varianten": [
   {

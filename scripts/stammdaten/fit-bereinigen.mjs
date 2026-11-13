@@ -1,5 +1,5 @@
 // ============================================================
-//  09.10.2026 · APRÈS L'IMPORT FIT_ELBA (clause 529) — DEUX ORDRES DE WILFRID.
+//  09.10.2026 · APRÈS L'IMPORT FIT_ELBA (clause 529) — DEUX ORDRES DE PROPRIETAIRE.
 //   ① « enlève tout ce qui concerne les 20 fiches dans toute l'app », et
 //     Max Mustermann : les fiches sont déjà retirées par le geste de l'écran ;
 //     cet outil retire ce que le geste garde (pièces, fonctions, trace de
@@ -135,7 +135,7 @@ export async function fitBereinigen({ sql, welt, weltKurz, anwenden = false, wie
   const ts = new Date().toISOString().replace(/[:.]/g, "-");
   const photoKey = PHOTO_PREFIX + ts;
   await anlegen(photoKey, JSON.stringify({ am: new Date().toISOString(), welt: weltKurz, werkzeug: "fit-bereinigen",
-    grund: "Wilfrid 09.10 : les 20 fiches FIT_ELBA et Max Mustermann retirés partout ; FIT 2026 au 31.12.2026",
+    grund: "Proprietaire 09.10 : les 20 fiches FIT_ELBA et Max Mustermann retirés partout ; FIT 2026 au 31.12.2026",
     schluessel: Object.fromEntries(keys.map((k) => [k, { value: gelesen[k].value, version: gelesen[k].version }])),
     ...(aus ? { glocke: { quelle: "tabelle", ab, ids: glockeWeg } } : {}) }));
   const relu = json((await lesen(photoKey) || {}).value);

@@ -360,7 +360,7 @@ describe("RENDU · Wortlaut 266 — les cinq langues", () => {
 
 // ============================================================
 //  LES QUATRE TRIS — Tag, Woche, Monat, Jahr (concept §6).
-//  Les quatre mots de Wilfrid : « le sortierung pourra se faire pro tag ,
+//  Les quatre mots de Proprietaire : « le sortierung pourra se faire pro tag ,
 //  pro woche , pro monat ou pro jahr ».
 // ============================================================
 describe("RENDU · Wortlaut 266 — les quatre tris se rendent, et ils comptent juste", () => {

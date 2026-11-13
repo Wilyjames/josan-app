@@ -275,7 +275,7 @@ export default function LnwTab({
   // seule porte vers « Akte anlegen » était la Checkliste du module Projekte,
   // que ce profil n'a pas. Le geste passe par la MÊME porte du registre
   // (`aktenRepository.konsolidieren`, celle de PhaseCSchirme), sous le droit
-  // `akte` que Wilfrid a ouvert aux quatorze profils : un numéro tiré au
+  // `akte` que Proprietaire a ouvert aux quatorze profils : un numéro tiré au
   // compteur de la maison, jamais un second chemin.
   const ohnePersonal = useMemo(() => {
     const k = gewaehlt ? rohKasten(weeks, gewaehlt) : null;

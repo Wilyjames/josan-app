@@ -147,7 +147,7 @@ export function sdOhneAbgleich(sdRoh) {
 //    nachtDeckelAb            — ④ NZ höchstens 6 h, Pause nur über Mitternacht
 //    feiertagGanzeSchichtAb   — ⑤ FZ auf die ganze am Feiertag beginnende Schicht
 //    werkstudentOhneZulagenAb — ⑥ Werkstudent ohne Zuschläge / VMA
-//    vmaAussendienstAb        — ⑦ VMA Außendienst (8 €, Wilfrid) auf Code 999
+//    vmaAussendienstAb        — ⑦ VMA Außendienst (8 €, Proprietaire) auf Code 999
 // ============================================================
 export const LN_OPT_AB = "2026-12-01";
 export const LN_OPT_FELDER = Object.freeze(["azkVortragenAb", "minijobDeckelAb", "pauseSchichtmodellAb", "nachtDeckelAb",

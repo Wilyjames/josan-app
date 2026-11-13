@@ -1,4 +1,4 @@
-// 09.11.2026 · FIX-TEAM P0 (Wilfrid, prod : « tu envoies un message… rien ne fonctionne ») — le chemin ENTIER de TeamMaB1, backend KV
+// 09.11.2026 · FIX-TEAM P0 (Proprietaire, prod : « tu envoies un message… rien ne fonctionne ») — le chemin ENTIER de TeamMaB1, backend KV
 //  (prod : read_from.chat = kv, A 00:11Z) : ouvrir depuis la LIGNE (schichtZumOeffnen → schichtKonvId) → envoyer comme TeamFil
 //  (useKonversation.senden : { vonId, vonName, text, baustelle, sendeSchluessel }) → relire le fil de la ligne.
 //  ① Baustelle : le message est dans LE fil de la ligne (celui de l'aperçu), pas dans « bau:… » ;

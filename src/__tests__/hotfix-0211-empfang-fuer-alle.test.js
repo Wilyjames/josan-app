@@ -7,7 +7,7 @@
 //
 //   · DISPOSITION (die Profile der Matrix) → die LAGE. `startAnsicht` bringt
 //     sie dorthin (roles.js, SMART v2 Los B) ; der Bildschirm des Inhabers vom
-//     02.11. 09:49 zeigt sie: « Guten Morgen, Wilfrid ».
+//     02.11. 09:49 zeigt sie: « Guten Morgen, Proprietaire ».
 //   · BAUSTELLE (der Mitarbeiter — auch der Sakra, dessen Sitzung drole
 //     « mitarbeiter » trägt, roles.js Klausel 226) → der Reiter « heute »,
 //     sein Empfang, auf dem LageMitarbeiter steht: « Schön, dass du da bist ».

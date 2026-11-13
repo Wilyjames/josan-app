@@ -67,7 +67,7 @@ Méthode : la suite ENTIÈRE (`src/__tests__ src/lib src/components src/modules`
 ## MIGRATIONS
 
 - `20261111400100_a_q_waechter_berliner_tag.sql` (numéro reçu de A, registre/jetons.md 11.11 04:05Z) — F-S4, NON posée (A pose). Nouvelle `public.server_heute()` + 12 fonctions en create or replace (corps = définitions en vigueur après 20261111400000, `current_date` → `public.server_heute()`), derrière l'interrupteur `app_config.read_from["berliner_tag"]` (AUS = absent = `current_date`, comportement d'aujourd'hui). Fiche : `docs/schalter/berliner-tag.md`.
-- Tranché sans Wilfrid (Wortlaut / décision n°32 « le jour compté est celui de Berlin ») : `dokumente_ablauf_pruefen()` n'est PAS reprise (13e fonction) : elle appartient à `20261111301000` du lot H ; la reprendre en 400100 écraserait sa correction (numéro plus haut). Seule migration du lot H qui touche ces 13 fonctions : celle-là (vérifié sur `origin/a/lot-h-banc-rapide-1111`).
+- Tranché sans Proprietaire (Wortlaut / décision n°32 « le jour compté est celui de Berlin ») : `dokumente_ablauf_pruefen()` n'est PAS reprise (13e fonction) : elle appartient à `20261111301000` du lot H ; la reprendre en 400100 écraserait sa correction (numéro plus haut). Seule migration du lot H qui touche ces 13 fonctions : celle-là (vérifié sur `origin/a/lot-h-banc-rapide-1111`).
 
 ## WAGON 2 — état au 11.11 08:35Z (WIP, relève)
 

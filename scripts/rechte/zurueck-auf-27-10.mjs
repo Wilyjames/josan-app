@@ -152,7 +152,7 @@ const K05_4B_EINSATZPLANER = Object.freeze(["abschluss.summen_lesen", "anschlaeg
 //  zurück, was 20261029180500 genommen hatte, Ziel und HEUTE sind gleich.)
 const QCM_R1_ZEILEN = Object.freeze([["einsatzleiter", "ansicht.todosall"], ["einsatzleiter", "todos.alle_lesen"], ["einsatzleiter", "todos.zuweisen"], ["lohn", "ansicht.urlaubverw"], ["verwaltung", "sonder.antrag_urlaub"]]);
 
-// G40 (Wilfrid 09.11.2026, 20261109110000_g40_einsatzleitung_ohne_lohn) : « l'Einsatzleitung
+// G40 (Proprietaire 09.11.2026, 20261109110000_g40_einsatzleitung_ohne_lohn) : « l'Einsatzleitung
 // ne voit en aucun cas les salaires » — remplace Q23 du 02.09. Décision du propriétaire APRÈS le
 // Stichtag, comme K05.4b : le Rückweg ne rend pas ces quatre droits à l'EL. Je Zeile ein Retrait.
 export const G40_EL_OHNE_LOHN = Object.freeze(["lohn.select", "lohn.saetze_lesen", "sonder.plan_lohnschaetzung", "ansicht.lohnauto"]);
@@ -169,10 +169,10 @@ export const ENTSCHEIDE = Object.freeze([
   ...QCM_R1_ZEILEN.map(([rolle, permission]) => ({ id: "QCM.R1", rolle, permission, soll: true, schonSo: true,
     grund: "R1 geht vor (FEHLER 69, #43 6538582210) : 20261031150000 hat diese Zeile nach dem Stichtag gesetzt — sie bleibt" })),
   ...G40_EL_OHNE_LOHN.map((permission) => ({ id: "G40", rolle: "einsatzleiter", permission, soll: false, schonSo: true,
-    grund: "Retrait : G40 (Wilfrid 09.11.2026, 20261109110000) — die Einsatzleitung sieht keine Löhne ; der Rückweg vergibt sie nicht wieder" })),
-  // G1 (Wilfrid 09.11.2026, 20261109110500) : « Lohn/Büro importe le Rechnungsausgang chaque mois » — après le Stichtag ; elle reste.
+    grund: "Retrait : G40 (Proprietaire 09.11.2026, 20261109110000) — die Einsatzleitung sieht keine Löhne ; der Rückweg vergibt sie nicht wieder" })),
+  // G1 (Proprietaire 09.11.2026, 20261109110500) : « Lohn/Büro importe le Rechnungsausgang chaque mois » — après le Stichtag ; elle reste.
   { id: "G1", rolle: "lohn", permission: "rechnung.register.import", soll: true, schonSo: true,
-    grund: "G1 (Wilfrid 09.11.2026, 20261109110500) : Lohn importiert den Rechnungsausgang jeden Monat — die Zeile bleibt" },
+    grund: "G1 (Proprietaire 09.11.2026, 20261109110500) : Lohn importiert den Rechnungsausgang jeden Monat — die Zeile bleibt" },
   // N30 (DECISIONS-1111 n° 30, 11.11.2026, 20261111308000) : la Geschäftsführung pflegt les Führerscheine — après le Stichtag ; elle reste.
   { id: "N30", rolle: "geschaeftsfuehrung", permission: "sonder.fuehrerschein_pflegen", soll: true, schonSo: true,
     grund: "N30 (DECISIONS-1111 n° 30, 11.11.2026, 20261111308000) : die Geschäftsführung pflegt Führerscheine — die Zeile bleibt" },
@@ -233,6 +233,8 @@ export const NOTATION_BRETT = Object.freeze(["state:anschlaege", "state:anschlag
 export const DOKU_MINEURS = Object.freeze(["state:dokumentationen"]);
 // lot L (20261111111300) : le Mitarbeiter lit le statut du mois clos, sans le schnappschuss (minutes payées des collègues) — une part MA posée après le Stichtag, pas une projection C1.b.
 export const LOT_L_1111 = Object.freeze(["state:monatsabschluss"]);
+// M1.ba-01 (20261112418420, 12.11) : Unterkunft — le MA lit ses signalements (clé neuve, née après le Stichtag) — une part MA posée après le Stichtag, pas une projection C1.b.
+export const UK_PROBLEME_1112 = Object.freeze(["state:unterkunft_probleme"]);
 export const DROITS_FUITES_B1 = Object.freeze(["state:ist", "state:conf", "state:conf2", "state:verf", "state:wa", "state:qualis", "state:durchfuehrung"]);
 /** C1.b : die Teil-Spec eines Schlüssels ohne die MA-Projektion — genau die ROLLBACK-Köpfe von
  *  20261029180600/180700 (« spec - 'ma' », leere Zeile weg) und die Weißliste von state:fuhrpark zurück. */
@@ -247,6 +249,7 @@ export function specOhneMa(k, v) {
   if (NOTATION_BRETT.includes(k)) return v;   // t24 : idem pour notation-brett (sinon C1.b compte 15 > 13)
   if (DOKU_MINEURS.includes(k)) return v;   // t25 : idem pour doku-mineurs D-3 (sinon C1.b compte 14 > 13)
   if (LOT_L_1111.includes(k)) return v;   // lot L : idem pour state:monatsabschluss (sinon C1.b compte 14 > 13)
+  if (UK_PROBLEME_1112.includes(k)) return v;   // M1.ba-01 12.11 : idem pour state:unterkunft_probleme (sinon C1.b compte 14 > 13)
   // 06.11.2026 (DROITS-FUITES B1, 20261106120000, décision du propriétaire) : la part MA de ces sept clés
   // ferme une fuite mesurée en prod (le MA lisait les blobs entiers de ses collègues) — pas une projection
   // 20261029180600/180700 : C1.b ne la reprend pas.

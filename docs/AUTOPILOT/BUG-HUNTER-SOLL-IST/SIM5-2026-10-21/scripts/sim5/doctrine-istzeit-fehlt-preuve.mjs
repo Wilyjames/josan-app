@@ -1,6 +1,6 @@
 // ============================================================
 //  SIM5-2026-10-21 · TRAIN LOHN — PREUVE 2 demandée par le coordinateur
-//  (02h56 UTC réel) : mot de Wilfrid (CONSIGNES-SIM5.md §0 bis, 04h55 réel,
+//  (02h56 UTC réel) : mot de Proprietaire (CONSIGNES-SIM5.md §0 bis, 04h55 réel,
 //  commit 62501eaf6) : « sans Istzeit, la journée se paie sur le plan,
 //  avec l'avertissement "Istzeit manquante" sur le Stundenzettel. »
 //
@@ -70,7 +70,7 @@ async function main() {
   const hotes = supabaseHosts();
   const r = {
     konto: "p-rolle-lohn", quand: new Date().toISOString(),
-    instance: "DOCTRINE PAIE -- mot de Wilfrid (62501eaf6) : Istzeit manquante paie le plan + avertissement affiché, sujets sans/avec Istzeit après ISTZEIT_PFLICHT_AB",
+    instance: "DOCTRINE PAIE -- mot de Proprietaire (62501eaf6) : Istzeit manquante paie le plan + avertissement affiché, sujets sans/avec Istzeit après ISTZEIT_PFLICHT_AB",
   };
   let c;
   try {

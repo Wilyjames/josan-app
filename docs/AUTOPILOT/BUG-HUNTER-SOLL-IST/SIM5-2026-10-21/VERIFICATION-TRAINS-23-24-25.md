@@ -1,6 +1,6 @@
 # VÉRIFICATION DES TRAINS 23, 24 ET 25 DANS CE QUI EST SERVI
 
-Demandée par Wilfrid. Mesurée depuis la fenêtre de pose cloud, en **lecture
+Demandée par Proprietaire. Mesurée depuis la fenêtre de pose cloud, en **lecture
 seule**, aux deux mondes. Aucun compte applicatif n'a été ouvert.
 État servi au moment de la mesure : le paquet du train 26
 (`index-DfuFB3rB.js`, md5 `f9879dfc38c6f9aa96758d8a1f9c1096`, identique

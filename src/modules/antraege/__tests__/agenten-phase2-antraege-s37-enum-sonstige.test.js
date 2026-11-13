@@ -9,13 +9,13 @@
 //  demande ; l'homme détournait « Gespräch ».
 //
 //  CE QUI RESTAIT OUVERT. Le correcteur de S37 a construit le type dans la
-//  famille legacy `data.antraege` et a rendu la raison à Wilfrid
+//  famille legacy `data.antraege` et a rendu la raison à Proprietaire
 //  (37.fix.json, offen ①) : la table que le cahier nomme,
 //  `public.sonstige_antraege`, se contraint à un enum qui n'a que DEUX
 //  valeurs — `create type public.sonstiger_antrag_typ as enum ('tausch',
 //  'vorschuss')` (p5, l. 94) — et une migration lui était interdite.
 //  Réponse : ouvrir l'enum. La migration existe désormais, elle N'EST PAS
-//  APPLIQUÉE (geste de Wilfrid), et ce banc est sa preuve.
+//  APPLIQUÉE (geste de Proprietaire), et ce banc est sa preuve.
 //
 //  CE QUE CE BANC MESURE, ET POURQUOI DEUX FOIS.
 //   ① le TEXTE de la migration : elle ouvre un CONTENANT, pas un droit —

@@ -8,7 +8,7 @@ metadata:
   modified: 2026-09-24T10:24:55.396Z
 ---
 
-Wilfrid ouvre un Stundenzettel PDF sorti de l'application et voit une bouillie
+Proprietaire ouvre un Stundenzettel PDF sorti de l'application et voit une bouillie
 de lettres en haut de page. Mesuré sur son fichier : le titre part à x=155,3 et
 fait 198,5 pt, la case « Monat: » commence à x=325. Vingt-neuf points de
 chevauchement. L'en-tête pose ses quatre textes à des fractions fixes de la

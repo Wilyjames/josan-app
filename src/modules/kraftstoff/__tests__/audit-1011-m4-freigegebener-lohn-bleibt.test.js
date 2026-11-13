@@ -1,5 +1,5 @@
 // ============================================================
-//  Audit métier 10.11.2026 · tank-fuhrpark M4 — décision de Wilfrid (10.11) : « si la paie du mois est déjà
+//  Audit métier 10.11.2026 · tank-fuhrpark M4 — décision de Proprietaire (10.11) : « si la paie du mois est déjà
 //  freigegeben, un Lohnabzug Kraftstoff ne la modifie pas. Il est reporté sur le mois suivant, et le Lohn reçoit une
 //  alerte. Une paie freigegeben ne change jamais. » Avant : la retenue tombait sous le cadenas (948,19 → 934,66 €
 //  « 🔒 freigegeben »). ROUGE sur b3166c1009, VERT après. Aucune migration : seule la retenue NOUVELLE choisit son mois.
@@ -18,7 +18,7 @@ async function schuld() {
 }
 beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); _resetDemo(); });
 
-describe("décision Wilfrid 10.11 — une paie freigegeben ne change jamais", () => {
+describe("décision Proprietaire 10.11 — une paie freigegeben ne change jamais", () => {
   it("le mois : demandé s'il n'est pas libéré ; sinon le premier suivant qui ne l'est pas", async () => {
     expect(naechsterMonat("2026-12")).toBe("2027-01");
     expect(await lohnabzugZielMonat("2026-11", ANNA.id)).toBe("2026-11");

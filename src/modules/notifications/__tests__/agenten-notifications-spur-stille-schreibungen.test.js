@@ -45,7 +45,7 @@ const AN = "ma:dorian-hellmann";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(false); // le chemin KV : celui qui tourne en production
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
   _resetDemo && _resetDemo();
 });
 
@@ -55,7 +55,7 @@ function formGeprueft(e, aktion) {
   expect(e.domaene).toBe("notifications");
   expect(e.aktion).toBe(aktion);
   expect(e.ts, "sans horodatage").toMatch(/^\d{4}-\d{2}-\d{2}T/);
-  expect(e.akteur, "sans auteur").toBe("Wilfrid");
+  expect(e.akteur, "sans auteur").toBe("Proprietaire");
   expect(e.rolle, "sans rôle — le cahier exige utilisateur ET rôle").toBe("Administrator");
   expect(e.ref, "sans référence d'objet").toBeTruthy();
 }

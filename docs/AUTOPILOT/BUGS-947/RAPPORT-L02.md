@@ -988,7 +988,7 @@ pas tranche.**
 Le 16.10 a 12h24, la coordination me relaie que la fenetre a tranche : **`LN`
 tel quel pour les trois premieres clefs**, les cinq valeurs de L09 et mes huit,
 attribution gardee ; la 4e clef reste ouverte. Le relais cite un mandat de
-Wilfrid (« decide tout selon ton vorschlag tu as mon approbation »).
+Proprietaire (« decide tout selon ton vorschlag tu as mon approbation »).
 
 **Le bloc ci-dessus reste pret, et il n'est pas pose.** La raison n'a pas
 change d'un mot depuis que je l'ai ecrite : *une chaine existante vue par un
@@ -1003,7 +1003,7 @@ langues, sur ma branche.
 treize valeurs elle-meme, dans ce meme `nachtraege()`, avec le bloc ci-dessus
 copie tel quel. **Rien ne rougit en attendant** — aucun banc ne les reclame,
 et c'est mesure : les quatre clefs ont deja une valeur dans les cinq langues,
-seulement pas la bonne convention. Si l'instruction me parvient de Wilfrid
+seulement pas la bonne convention. Si l'instruction me parvient de Proprietaire
 lui-meme, je la pose dans la minute.
 
 **Et une attribution que je ne peux pas confirmer.** La decision de garder mes

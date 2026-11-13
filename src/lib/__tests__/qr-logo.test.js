@@ -1,5 +1,5 @@
 // ============================================================
-//  11.08 (Wilfrid) — « je veux qu'il y ait le logo de Josan en miniature sur
+//  11.08 (Proprietaire) — « je veux qu'il y ait le logo de Josan en miniature sur
 //  tous les QR code produits par l'app ».
 //
 //  Il est posé dans `qrSvg`, et non écran par écran : tous les QR de la

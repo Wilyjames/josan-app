@@ -8,7 +8,7 @@ import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { notationRepository } from "./repository.js";   // K4-NOTATION-BAU (30.10.2026, ROT 6531963988 B2) : der Leser fragt IMMER — der Server liefert die ganze Zeile oder die Dispo-Projektion
 
-// 05.09.2026 — décision n°20 de Wilfrid (« Pünktlichkeit : proposition puis
+// 05.09.2026 — décision n°20 de Proprietaire (« Pünktlichkeit : proposition puis
 // décision humaine »). Le repli du hook doit porter le MÊME jeu de clefs que
 // `uebersicht()`, sinon l'écran lit `undefined` pendant le premier rendu et
 // rend « aucune proposition » là où il y en a — un écran qui ment pendant
@@ -38,7 +38,7 @@ export function useNotation() {
       // MACHINE et pas encore décidés. Sans cette ligne, la proposition
       // n'atteignait aucun écran : « proposition puis décision humaine » se
       // serait lu « proposition puis rien », la note ne bougeant plus jamais
-      // pour un retard — le contraire de ce que Wilfrid a tranché.
+      // pour un retard — le contraire de ce que Proprietaire a tranché.
       notenVorschlaege: daten.notenVorschlaege || [],
       // le barème réglé par l'entreprise (toujours complété par le standard)
       regeln: daten.regeln || null,
@@ -100,7 +100,7 @@ export function useMeineStellungnahmen(mitarbeiterId) {
     laedt: q.isLoading,
     liste: liste || [],
     // Ce qu'on attend ENCORE de lui — le seul compteur dont il ait besoin.
-    offen: (liste || []).filter((s) => s.status === "offen" && !s.beantwortet),
+    offen: (liste || []).filter((s) => s.status === "offen" && !s.beantwortet && s.bewertet !== true),   // AUDIT2-1113 A2-gestes-13 : jugé = plus attendu (champ absent sous AUS)
     antworten: async (a) => {
       const r = await notationRepository.stellungnahmeAntworten(a);
       queryClient.invalidateQueries({ queryKey: ["notation"] });

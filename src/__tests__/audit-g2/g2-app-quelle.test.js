@@ -8,13 +8,14 @@ import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
+import { quelle, appAllein } from "../_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
-const APP = fs.readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8");
+const APP = quelle();
 const BOARD = fs.readFileSync(path.join(process.cwd(), "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx"), "utf8");
 const PK = fs.readFileSync(path.join(process.cwd(), "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx"), "utf8");
 
 describe("App.jsx — invariant", () => {
-  it("22520 lignes", () => { expect(APP.split("\n").length - 1).toBe(22520); });
+  it("22520 lignes", () => { expect(appAllein().split("\n").length - 1).toBe(22520); });   // T36 MaPlan : le compte de lignes lit App.jsx SEUL
 });
 
 describe("AUD-D07-G2-001 · le verrou « Monat abgeschlossen » du Cockpit lit la date construite", () => {
@@ -86,7 +87,7 @@ describe("AUD-D05-G2-008 · le board ne relance pas les absents ; AUD-D07-G2-007
     expect(BOARD).toContain("nochWartend(z).length > 0");
   });
   it("PraesenzKontrolle juge « bestätigt » et n'inscrit pas l'adresse de connexion", () => {
-    expect(PK).toContain('if (status === "bestaetigt") {');
+    expect(PK).toContain('if (pruefungGilt(status)) {'); expect(PK).toContain('export function pruefungGilt(status) { return status === "bestaetigt" ||');   // 13.11 OUI M1 (…5maz) : FAUTE-A2-partiels-11 — « bestätigt » reste toujours jugé
     expect(PK).toContain("bestaetigenPruefung({ g, datumIso: gruppenDatum(g),");
     expect(PK).toContain("wer: akteurAnzeige || null");
   });

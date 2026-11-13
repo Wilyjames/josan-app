@@ -1,7 +1,7 @@
 // ============================================================
 //  V10 · LA LANGUE DU POSTE DE MESURE SE FIXE, ELLE NE SE SUBIT PAS.
 //
-//  12.09.2026, ordre de Wilfrid : « repare deja toi meme ces erreur..rend les
+//  12.09.2026, ordre de Proprietaire : « repare deja toi meme ces erreur..rend les
 //  vert ».
 //
 //  CE QUE LA MESURE A TROUVÉ. Trois BLOCKED au rejeu du 28.09 : « caméra :
@@ -9,7 +9,7 @@
 //  CONDITION (MaterialVerfolgung.jsx:755). Il s'écrit `📷 {tt("Scannen")}` :
 //  sur un navigateur laissé en français, il dit « 📷 Numériser ».
 //
-//  POURQUOI C'EST MOI QUI L'AI CAUSÉ. Ce matin même, sur ordre de Wilfrid
+//  POURQUOI C'EST MOI QUI L'AI CAUSÉ. Ce matin même, sur ordre de Proprietaire
 //  (Wortlaut n°208, « la langue se change aussi localement »), la langue est
 //  devenue propre à chaque poste et vit dans `localStorage["josan:anzeige"]`.
 //  C'est le comportement voulu, et c'est aussi une dépendance invisible entre

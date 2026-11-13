@@ -106,27 +106,27 @@ export const DISPO_ZIELE = Object.freeze(["kasten", "tag", "feld"]);
  *  LECTURE du classeur de la Dispo, pas une écriture de la maison ; le banc la
  *  confronte au catalogue réel, sigle par sigle.
  *
- *  07.10.2026 — « BAE » SORT DE LA TABLE. Wilfrid : « BE ( Bahnerder ) doit
+ *  07.10.2026 — « BAE » SORT DE LA TABLE. Proprietaire : « BE ( Bahnerder ) doit
  *  etre BAE ». BAE est désormais le sigle OFFICIEL de 250 : la maison le lit
  *  elle-même, comme « SA », et une table de la Dispo ne traduit que ce que la
  *  maison ne connaît pas. « BED » reste : la maison écrit « ATWS BED ».
  */
 export const DISPO_SCHREIBWEISEN = Object.freeze({ BED: "ATWS BED",
   // 08.10.2026 · Wortlaut 463 ① : « Absperrposten » est SIPO (code 100).
-  // Wilfrid, à la question « Absperrposten vaut-il SIPO, code 100 ? » : « oui ».
+  // Proprietaire, à la question « Absperrposten vaut-il SIPO, code 100 ? » : « oui ».
   // L'original du Tagesnachweis FWD et FSG l'imprime sur la même ligne :
   // « A = Sicherungsposten / Absperrposten ».
   ABSPERRPOSTEN: "SIPO" });
 /**
  *  08.10.2026 · Wortlaut 463 ② : « Helfer ATWS », « ATWS Helfer », « HFE
- *  Helfer » ; Wilfrid : « regarde sur le nachweis pdf ». La fonction qui paie
+ *  Helfer » ; Proprietaire : « regarde sur le nachweis pdf ». La fonction qui paie
  *  est celle qui a sa LETTRE dans la légende « beschäftigt als / Tätigkeit »
  *  des originaux (docs/AUTOPILOT/V10/VORLAGEN/leer/), et « Helfer » n'est que
  *  la précision.
  *    · « HFE » : l'original InfraGO imprime « V: HFE-Bediener ATWS », la
  *      lettre de 425 WS HFE (`ROLLEN_MAPPING`, kunden.js). « HFE Helfer » et
  *      « Helfer HFE » se lisent 425.
- *    · « ATWS » (code 400) : 200 ARB. Wilfrid, le 08.10.2026 : « helfer atws
+ *    · « ATWS » (code 400) : 200 ARB. Proprietaire, le 08.10.2026 : « helfer atws
  *      n est pas hiba » (Wortlaut 464), « athelfer atws et hib n est pas la
  *      meme chose » et « 400 est mit pourquoi? » (Wortlaut 465), puis « je
  *      crois  que Helfer atws = arbeiter » (Wortlaut 466). « Helfer ATWS » et
@@ -137,8 +137,8 @@ export const DISPO_SCHREIBWEISEN = Object.freeze({ BED: "ATWS BED",
 export const DISPO_HELFER_MIT = Object.freeze({ "400": "ARB", "425": "HFE" });
 /**
  *  08.10.2026 · Wortlaut 463 ③ : « RINGO » (05.10!G30, seul dans la colonne
- *  fonction du mardi de « Bf Einsiedlerhof ») est Ringo Fischer ; Wilfrid :
- *  « oui ». Un nom court que la Dispo écrit SEUL sur sa ligne, et que Wilfrid
+ *  fonction du mardi de « Bf Einsiedlerhof ») est Ringo Fischer ; Proprietaire :
+ *  « oui ». Un nom court que la Dispo écrit SEUL sur sa ligne, et que Proprietaire
  *  a nommé : la table ne devine aucun autre nom.
  */
 export const DISPO_KURZNAMEN = Object.freeze({ RINGO: "Ringo Fischer" });
@@ -514,7 +514,7 @@ export function dispoTextErkennen(text) {
 // ------------------------------------------------------------
 //  « <nom> : Von 14.09.2026 bis 25.09.2026 », neuf lignes sur les quatre
 //  onglets, sous un bandeau `Mitarbeiter Abwesendheit`. Elles n'appartiennent à
-//  aucun chantier et à aucun jour. D1 §7 décision 4 laisse à Wilfrid le choix
+//  aucun chantier et à aucun jour. D1 §7 décision 4 laisse à Proprietaire le choix
 //  de les faire entrer au module Urlaub ; tant qu'il n'a pas tranché, elles
 //  sont RENDUES À PART et rien ne les écrit — un rapprochement de noms fait
 //  ici poserait une absence sur la mauvaise personne.
@@ -1161,7 +1161,7 @@ function inhaltsZeile(ws, b, r, d, cur, zellen, gemein, karte) {
         art: "personal", klassifizierung: "vorgeschlagen", feld: `pers[].${feld}`, regel: "person-ohne-funktion" });
     }
   }
-  // 08.10.2026 · Wortlaut 463 ③ : un nom court que Wilfrid a nommé
+  // 08.10.2026 · Wortlaut 463 ③ : un nom court que Proprietaire a nommé
   // (`DISPO_KURZNAMEN`), SEUL sur sa ligne, est cette personne, sans fonction
   // (la cellule n'en dit aucune) ; son mot d'origine reste en remarque.
   const kurzname = !funktion && !etikett && cur && werte.slice(1).every((v) => !clean(v))
@@ -1225,7 +1225,13 @@ function inhaltsZeile(ws, b, r, d, cur, zellen, gemein, karte) {
     }
   }
   if (istPersonal && cur) {
-    const zeile = personalZeile(cur, d);
+    // 13.11.2026 · A3-lib-11 : un nom DÉJÀ posé ce jour-là dans ce Kasten
+    // (l'aperçu le marque « Doppelt ») ne s'écrit pas une seconde fois. La
+    // cellule reste notée, pour que l'aperçu la montre.
+    const nom = (clean(werte[5]) || clean(werte[4])).toLowerCase();
+    const schonDa = nom && cur.pers.some((p) => { const x = (p.perDay || [])[d] || {};
+      return [x.gemeldet, x.abgerechnet].some((v) => clean(v).toLowerCase() === nom); });
+    const zeile = schonDa ? { perDay: Array.from({ length: 7 }, () => ({})) } : personalZeile(cur, d);
     for (const [feld, o] of [["gemeldet", 4], ["abgerechnet", 5]]) {
       if (verbraucht[o] || !clean(werte[o])) continue;
       verbraucht[o] = true;
@@ -1234,7 +1240,7 @@ function inhaltsZeile(ws, b, r, d, cur, zellen, gemein, karte) {
         art: "personal", feld: `pers[].${feld}`, regel: "name" });
     }
     funktionSetzen(zeile, d, fz);
-    if (rolle) rolleMerken(cur, d, rolle, clean(werte[5]) || clean(werte[4]), zellAdresse(b, r));
+    if (rolle && !schonDa) rolleMerken(cur, d, rolle, clean(werte[5]) || clean(werte[4]), zellAdresse(b, r));
   }
 
   // 08.10.2026 · Wortlaut 440 : CE QUI RESTE se relit une dernière fois
@@ -1567,7 +1573,7 @@ function blattLesen(ws, erkannt) {
 //  18:00-06:00, sept jours). Ces Kästen sont la MÊME Baustelle : même nom ET
 //  même A-Nummer. Ils reçoivent la même ligne (`zeile`) et chacun sa Spur.
 //
-//  16.10.2026 · ORDRE DE WILFRID (« non Früh c'est 06h-14h, Spät c'est
+//  16.10.2026 · ORDRE DE PROPRIETAIRE (« non Früh c'est 06h-14h, Spät c'est
 //  14h-22h et Nachtschicht c'est 22h-06h… ça doit être la règle même pour
 //  les prochains ») — LA LOI DES TROIS BANDES. L'ancienne lecture (début
 //  4-11 h = Früh, 11-18 h = Spät, sinon Nacht) classait un 21:00-05:00 hors
@@ -1777,12 +1783,47 @@ function blockFusionieren(ziel, quelle) {
   const fnSchluessel = (f) => funktionsCode(f) || clean(f);
   const signatur = (p) => ((p && p.perDay) || []).map((x) =>
     `${fnSchluessel(x && x.funktion)}|${clean(x && x.gemeldet)}|${clean(x && x.abgerechnet)}`).join("\u0001");
+  // 13.11.2026 · A3-lib-01 : la signature des SEPT jours ne suffit pas.
+  // L'import remplit les lignes jour par jour : un jour qui change d'une ligne
+  // (une personne ajoutée en tête du mardi) décalait toutes les lignes
+  // suivantes, qui revenaient EN ENTIER — personnes et heures payées doublées,
+  // correction humaine défaite. On fusionne donc JOUR PAR JOUR :
+  //  ① une personne déjà posée ce jour-là (même nom) n'est pas reposée ;
+  //  ② une place que la maison tient déjà pour la même fonction ce jour-là
+  //     (un nom changé à la main) est gardée : le réimport ne la défait pas ;
+  //  ③ seul ce qui reste en plus entre, dans une ligne libre ce jour-là.
+  // Une ligne identique sur sept jours retombe dans ① chaque jour : rien ne change.
+  const leer = (x) => !clean(x && x.funktion) && !clean(x && x.gemeldet) && !clean(x && x.abgerechnet);
+  const namen = (x) => [clean(x && x.gemeldet).toLowerCase(), clean(x && x.abgerechnet).toLowerCase()].filter(Boolean);
+  const kopie = (x) => JSON.parse(JSON.stringify(x));
   const bekannt = new Set((ziel.pers || []).map(signatur));
-  for (const p of quelle.pers || []) {
-    const s = signatur(p);
-    if (bekannt.has(s)) continue;
-    bekannt.add(s);
-    ziel.pers.push(JSON.parse(JSON.stringify(p)));
+  const quellPers = (quelle.pers || []).filter((p) => !bekannt.has(signatur(p)));
+  for (let d = 0; d < 7; d++) {
+    // Le relevé de la maison ce jour-là, pris AVANT tout ajout.
+    const haus = (ziel.pers || []).map((q) => q.perDay && q.perDay[d]).filter((y) => !leer(y));
+    const rest = [];
+    for (const p of quellPers) {
+      const x = (p.perDay || [])[d];
+      if (leer(x)) continue;
+      const nx = namen(x);
+      const i = nx.length ? haus.findIndex((y) => namen(y).some((n) => nx.includes(n))) : -1;
+      if (i >= 0) { haus.splice(i, 1); continue; }                                                // ①
+      rest.push({ p, x });
+    }
+    for (const { x } of rest) {
+      const fk = fnSchluessel(x.funktion);
+      // ② ne vaut que pour une fonction NOMMÉE : une personne sans fonction
+      // n'est pas absorbée par n'importe quelle place sans fonction (relecture s-lib37 ①).
+      const i = fk ? haus.findIndex((y) => fnSchluessel(y.funktion) === fk) : -1;
+      if (i >= 0) { haus.splice(i, 1); continue; }                                                // ②
+      let zeile = (ziel.pers || []).find((q) => leer(q.perDay && q.perDay[d]));                   // ③
+      if (!zeile) {
+        // Une ligne n'a que `perDay` (unpackWeek) : on ne copie que la forme (relecture s-lib37 ③).
+        zeile = { perDay: Array.from({ length: 7 }, () => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) };
+        ziel.pers.push(zeile);
+      }
+      zeile.perDay[d] = kopie(x);
+    }
   }
   // 30.09.2026 · Wortlaut 254 — la marque « Eigentum der Maßnahme » du Kasten
   // suit la règle des champs de base : une marque DÉJÀ posée ne bouge pas, une

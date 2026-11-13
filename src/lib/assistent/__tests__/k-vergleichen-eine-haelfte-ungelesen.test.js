@@ -235,7 +235,7 @@ describe("K · la chaîne entière, d'un bout à l'autre", () => {
 //  L'ÉTAGE DU VRAI MODULE. Le banc d'en bas donne une doublure ; celui-ci
 //  branche la fonction de la maison, telle qu'elle est, sur une semaine
 //  fabriquée. Si sa forme change, c'est ici que ça se voit, et pas sur
-//  l'écran de Wilfrid.
+//  l'écran de Proprietaire.
 // ============================================================
 describe("K · branché sur le VRAI stundenJePerson de la maison", () => {
   /** Une semaine où une personne travaille deux jours de huit heures. */

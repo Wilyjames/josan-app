@@ -87,7 +87,7 @@ describe("Wortlaut 526 ① · le dossier porte le retour au manager", () => {
 describe("Wortlaut 526 ③ · les LN au pied de leur Kasten", () => {
   const fenster = { anrs: ["A-104"], von: "2026-10-05", bis: "2026-10-11" };
 
-  //  17.10.2026, Wilfrid : « n'a le droit de figurer en bas du
+  //  17.10.2026, Proprietaire : « n'a le droit de figurer en bas du
   //  Baustellenkasten que le Leistungsnachweis VOLLSTÄNDIG qui a été
   //  zugeordnet par le LN-Manager » — les cas du pied jouent donc avec un
   //  dossier dont la feuille signée est revenue (rueckmeldung).
@@ -118,7 +118,7 @@ describe("Wortlaut 526 ③ · les LN au pied de leur Kasten", () => {
     expect(l).toEqual([]);
   });
 
-  //  17.10.2026, Wilfrid : « le LN a 2 possibilités — signé sur papier, ou
+  //  17.10.2026, Proprietaire : « le LN a 2 possibilités — signé sur papier, ou
   //  vorbereitet sur l'app et signé digitalement … am Ende ce qui compte
   //  c'est le LN qui a été zugeordnet par le LN-Manager. »
   //  27.10.2026 (R3.3, Koordinator-Entscheid) — DATIERT NACHGEZOGEN. Ce cas

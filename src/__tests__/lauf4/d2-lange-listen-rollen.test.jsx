@@ -2,7 +2,7 @@
 //  LAUF 4 · D2 · 25.10.2026 — LES LONGUES LISTES DEFILENT DANS LEUR CADRE,
 //  PLUS DANS LA PAGE.
 //
-//  ORDRE DE WILFRID (25.10.2026) : « ouvre l app dans le browser interne..la
+//  ORDRE DE PROPRIETAIRE (25.10.2026) : « ouvre l app dans le browser interne..la
 //  ou il ya des longues liste qui fait a ce qu on doit bcp scroller..tu repare
 //  cela..je t ai dit que la taille des info doit avoir un taille standart..et
 //  puis pourque la taille ne soit pas indefinie il faut mettre un systeme de
@@ -46,7 +46,7 @@
 //    revient AU BUREAU SEULEMENT ; sous 620 px les lignes sont des CARTES et
 //    la clause 311 tient toujours « none », ce que son banc exige encore.
 //
-//  ET L ECRAN QUE WILFRID A MONTRE porte un second defaut, de structure :
+//  ET L ECRAN QUE PROPRIETAIRE A MONTRE porte un second defaut, de structure :
 //  la liste des fils du Baustellen-Chat (`DispoChatFaeden`) est un
 //  `.kf-liste GANZ`, et `.ganz` ANNULE nommement la borne de la maison
 //  (styles.js l.3533, posee le 04.09 pour les Stellungnahmen et la
@@ -113,14 +113,14 @@ const ZONEN = [
   ["qmcockpit", ".qmu-raeume"],
   // relevee APRES la pose, en rebalayant ce qui restait non borne
   ["stamm (PSA)", ".sec-b:has(>.psa-row)"],
-  // le Datencenter, rentre dans le groupe le 25.10 apres la reponse de Wilfrid
+  // le Datencenter, rentre dans le groupe le 25.10 apres la reponse de Proprietaire
   ["datencenter", ".dz-tabelle>.table-scroll"],
 ];
 
 describe("D2 · le defilement standard des longues listes", () => {
   it("la maison a UNE regle commune, pas dix regles ad hoc", () => {
     expect(BLOC_STANDARD, "le bloc == ANKER-D2-LANGE-LISTEN == est absent de styles.js").not.toBe("");
-    // un jeton, donc une seule valeur a changer si Wilfrid veut une autre taille
+    // un jeton, donc une seule valeur a changer si Proprietaire veut une autre taille
     expect(css, "le jeton --h-lange-liste n'est pas declare").toMatch(/--h-lange-liste:\s*min\(\d+vh,\s*\d+px\)/);
     // l idiome de la maison, pas un autre : min(Xvh,Ypx) + overflow auto
     const i = BLOC_STANDARD.indexOf("max-height:var(--h-lange-liste)");
@@ -206,7 +206,7 @@ describe("D2 · la liste des fils du Baustellen-Chat est bornee", () => {
 
 // ============================================================
 //  LA TAILLE DES BLOCS D INFO — « la taille des info doit avoir un taille
-//  standart » (Wilfrid, 25.10).
+//  standart » (Proprietaire, 25.10).
 //
 //  MESURE DU 25.10, hauteur MEDIANE d un item, au navigateur, 1440 x 900 :
 //    msgs .msgs-item        59 px      todos .aufg-liste>li    68 px

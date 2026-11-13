@@ -1,6 +1,6 @@
 // ============================================================
 //  BUGS-947 · LOT L14 — `datevDatum` : UN JOUR NU N'EST PLUS UN INSTANT.
-//  Constat de L14, tranche par Wilfrid le 16.10.2026, ordre « la date derivee
+//  Constat de L14, tranche par Proprietaire le 16.10.2026, ordre « la date derivee
 //  a Berlin, jamais les accesseurs locaux sur un instant UTC ».
 //
 //  POURQUOI CE BANC LANCE UN AUTRE PROCESSUS. Un defaut de fuseau ne se prouve

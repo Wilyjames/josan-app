@@ -50,7 +50,7 @@
 //  CE QUI N'A PAS BOUGÉ : la règle, le correctif, les attendus. Seule
 //  l'étiquette change. Un TROISIÈME porteur du numéro 108 a été mesuré et
 //  laissé INTACT : la clause (108) du Wortlaut — « PROJEKTE & NACHTRÄGE »
-//  — dont la numérotation appartient à Wilfrid et se lit en lecture seule.
+//  — dont la numérotation appartient à Proprietaire et se lit en lecture seule.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { teamHatSakra, buildAbsences } from "../woche.js";
@@ -128,7 +128,7 @@ describe("n°341 · un Sakra malade ne tient plus le poste", () => {
 });
 
 // ============================================================
-//  DÉCISION 12.08 (Wilfrid) : « un BÜP ne peut pas remplacer un Sakra ».
+//  DÉCISION 12.08 (Proprietaire) : « un BÜP ne peut pas remplacer un Sakra ».
 //
 //  La question s'est posée parce que le n°94 venait d'établir l'inverse pour
 //  le Leistungsnachweis : le BÜP (325/350) le PORTE comme le Sakra. Les deux

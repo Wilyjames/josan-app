@@ -1,0 +1,26 @@
+{
+ "woche-voll": {
+  "laenge": 9141,
+  "sha": "e524e8ed9288cf3bb6987398221d953897300c5b68efe6b8a0f0d32ddedbd03b"
+ },
+ "woche-leer": {
+  "laenge": 5521,
+  "sha": "3d1218c968aaae6ec709d5936e5867797782064ec2dea35559e6dece81cfc639"
+ },
+ "ln-hochgeladen": {
+  "laenge": 8989,
+  "sha": "ba1f69495b8b7afb8257bce58dcfd367b124b03e618f3453973680b8fc691b86"
+ },
+ "ln-coquille": {
+  "laenge": 9141,
+  "sha": "e524e8ed9288cf3bb6987398221d953897300c5b68efe6b8a0f0d32ddedbd03b"
+ },
+ "andere-person": {
+  "laenge": 8470,
+  "sha": "4d1fd52c455e93015a321adc76c297f1e359f83a080fcb5a88753652a538abae"
+ },
+ "nicht-freigegeben": {
+  "laenge": 7320,
+  "sha": "24e2e7bd62bc1a0622228afbd33ac9ae16119dbcc9228d34d7336f309894316c"
+ }
+}

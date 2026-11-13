@@ -520,7 +520,7 @@ export function dokumentEintraege({ dokumente = [], quellen = {}, weeks = [] } =
  *
  *  01.10.2026 · K1, LA PASSERELLE. `register` et `zeiger` sont les deux
  *  magasins du registre (`state:dokumentregister`, `state:dokumentregister_zeiger`).
- *  Tant que la bascule de lecture n'est pas décidée (décision ① de Wilfrid),
+ *  Tant que la bascule de lecture n'est pas décidée (décision ① de Proprietaire),
  *  `sammleDokumente` continue de servir le centre : une pièce inscrite au
  *  registre serait donc lue deux fois, par sa source et par sa fiche. Le
  *  registre tranche, par les `quelleIds` de ses fiches, et l'entrée rendue

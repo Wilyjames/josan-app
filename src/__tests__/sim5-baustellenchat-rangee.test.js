@@ -1,7 +1,7 @@
 // ============================================================
 //  SIM5 · T10 — LA RANGÉE DU BAUSTELLEN-CHAT N'ÉTAIT PAS UNE RANGÉE.
 //
-//  CE QUE WILFRID A LU SUR L'ÉCRAN DE PRODUCTION, LE 24.10.2026, dans le
+//  CE QUE PROPRIETAIRE A LU SUR L'ÉCRAN DE PRODUCTION, LE 24.10.2026, dans le
 //  Baustellen-Chat (onglet « Schichten », chantier « Karlsruhe West », badge
 //  ARCHIVIERT) : sous l'en-tête du fil, chaque coéquipier est une pastille
 //  blanche (initiales + prénom + petite enveloppe) SUIVIE de boutons d'action

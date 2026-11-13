@@ -3,7 +3,7 @@
 //
 //    node scripts/lauf4-m6/instruire-groupes.mjs <GROUPES.jsonl> [--art=contraste_faible]
 //
-//  POURQUOI CET OUTIL EXISTE. Wilfrid : « corrige les tous, que rien ne
+//  POURQUOI CET OUTIL EXISTE. Proprietaire : « corrige les tous, que rien ne
 //  reste ». 277 groupes ne s'instruisent pas à la main sans que la main
 //  fatigue et se mette à supposer. Celui-ci fait pour chacun ce que j'ai fait
 //  à la main pour les six premiers : il reconstruit la pile d'ancêtres depuis

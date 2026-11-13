@@ -1,4 +1,4 @@
-// 09.11.2026 · KOMM-11 — Vollbild, d'après la capture de prod de Wilfrid (relayée par A) :
+// 09.11.2026 · KOMM-11 — Vollbild, d'après la capture de prod de Proprietaire (relayée par A) :
 //  ③ l'en-tête de la liste : un seul compteur clair (la cloche) — la somme brute des autres modules (192/1180) n'y est plus ;
 //  ⑥ la ligne des membres : prénoms, ou « N Mitglieder » — jamais « I., O., A., … » ;
 //  ⑦ une sorte de message non permise dans ce chat (Frage, Aufgabe, Erinnerung, Dringend) est ABSENTE, pas grisée.

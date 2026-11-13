@@ -1,5 +1,5 @@
 // ============================================================
-//  06.11.2026 · ORDRE DE WILFRID (hotfix prod) — LE ZWILLING NE S'ARRÊTE QUE
+//  06.11.2026 · ORDRE DE PROPRIETAIRE (hotfix prod) — LE ZWILLING NE S'ARRÊTE QUE
 //  QUAND ON LE DÉSACTIVE.
 //
 //  « Le Zwilling, activé pour bearbeiten une planification, ne s'arrête QUE

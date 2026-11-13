@@ -24,6 +24,7 @@ import { join, relative } from "node:path";
 import { MEM, setDemo, sGet } from "../../lib/storage.js";
 import { saveFile, dateiEntfernen } from "../../lib/files.js";
 import { FILEINDEX_KEY, fileindexZeilenPruefen } from "../../lib/fileindex.js";
+import { quelle } from "../_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const SRC = new URL("../../", import.meta.url).pathname;
 const blob = (n) => ({ name: n + ".pdf", type: "application/pdf", data: "data:application/pdf;base64," + n });
@@ -65,7 +66,7 @@ describe("Teil 2 · kein Löschweg ohne seine Index-Zeile", () => {
   });
 
   it("App.jsx : die acht Löschwege gehen durch `dateiEntfernen` (importiert aus lib/files.js)", () => {
-    const app = readFileSync(join(SRC, "legacy/App.jsx"), "utf8");
+    const app = quelle();
     expect(app).toMatch(/import \{[^}]*\bdateiEntfernen\b[^}]*\} from "\.\.\/lib\/files\.js";/);
     // T36 W1 (train 37) : six des huit Löschwege sont partis avec SpeicherView (modules/dateien/SpeicherView.jsx, même import
     //  de ../../lib/files.js) ; le compte se fait sur quelle() = App.jsx PUIS les écrans sortis.

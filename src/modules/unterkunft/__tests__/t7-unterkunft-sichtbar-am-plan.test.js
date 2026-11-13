@@ -2,7 +2,7 @@
 //  23.10.2026 · TRAIN 7 · lot unterkunft-sichtbar — LA 🏠 POSÉE NE SE
 //  VOYAIT PAS SUR LE PLAN.
 //
-//  ORDRE DE WILFRID, 23.10, avec une capture d'écran du Wochenplan mobile,
+//  ORDRE DE PROPRIETAIRE, 23.10, avec une capture d'écran du Wochenplan mobile,
 //  mot pour mot :
 //    « Sur le planning ça doit être mieux visible quand on setzen le
 //      unterkunft à un mitarbeiter... j'ai l'impression que le niveau
@@ -73,7 +73,7 @@ const knopf = (zustand, thema = "hell") => {
 };
 const wert = (m, k) => (m.get(k) && m.get(k).wert) || "";
 
-describe("T7 · la 🏠 posée se voit sur le plan (ordre de Wilfrid, 23.10)", () => {
+describe("T7 · la 🏠 posée se voit sur le plan (ordre de Proprietaire, 23.10)", () => {
   it("① la couleur d'état atteint le CADRE VISIBLE — le bouton .jw-knopf", () => {
     expect(STYLES).toMatch(/\.jw\.k2-in-uk\.k2-uk-vorhanden \.jw-knopf\{[^}]*border-color:var\(--st-ok\)/);
     expect(STYLES).toMatch(/\.jw\.k2-in-uk\.k2-uk-andere \.jw-knopf\{[^}]*border-color:var\(--st-warn\)/);
@@ -93,7 +93,7 @@ describe("T7 · la 🏠 posée se voit sur le plan (ordre de Wilfrid, 23.10)", (
     expect(ZELLE, "cellule 🏠 introuvable").not.toBe("");
     // La signature figée par n149 reste intacte.
     expect(ZELLE).toMatch(/const stufe=nmw\?hausStufeVon\(nmw,uh,b\.addr,title\):null;/);
-    // RE-VISEE 24.10 (ordre de Wilfrid, capture) : le menu de choix manuel quitte la colonne —
+    // RE-VISEE 24.10 (ordre de Proprietaire, capture) : le menu de choix manuel quitte la colonne —
     // la classe d'état vit sur un <span> en lecture, même calcul ukPlanAnzeige.
     expect(ZELLE).toMatch(/const ua=ukPlanAnzeige\(stufe,uh\);return\(<><span className=\{"k2-in cell k2-in-uk"\+\(ua\.klasse\?" "\+ua\.klasse:""\)\}/);
     expect(ZELLE).not.toMatch(/<JosanWahl/); // le menu ne revient pas
@@ -142,7 +142,7 @@ describe("T7 · la 🏠 posée se voit sur le plan (ordre de Wilfrid, 23.10)", (
       title: "🏠 Pension Rheinblick Speyer · «Unterkunft gehört zu einer anderen Baustelle»" });
 
     // ============================================================
-    //  24.10.2026 · Wilfrid, capture de la PRODUCTION (KW 44 fraîchement
+    //  24.10.2026 · Proprietaire, capture de la PRODUCTION (KW 44 fraîchement
     //  posée, une maison rouge sur chaque nom planifié) : « le signal là ne
     //  doit être là que si le unterkunft a été attribué manuellement à un
     //  mitarbeiter par le einsatzleiter... déjà le signe des maisons là n'a

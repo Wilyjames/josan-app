@@ -12,7 +12,7 @@
 // racines (modèle side.js). Le clair vient de Main/Assistent/Entscheidungen.dc.html, le sombre de
 // LageDunkel.dc.html (planche 04, LA référence du sombre de la Lage) ; la seule teinte que la
 // planche sombre ne donne pas (pastille « info ») reprend les jetons sombres de la maison.
-// Tailles de texte : les px EXACTS des planches (décision de Wilfrid, « px exacts partout ») ; un
+// Tailles de texte : les px EXACTS des planches (décision de Proprietaire, « px exacts partout ») ; un
 // jeton --fs-* ne reste que sur un élément propre à l'app, sans pendant dans la planche ; rayons,
 // marges et hauteurs : les px de la planche. Pas de !important, rien de fixe ni de collant neuf.
 
@@ -173,6 +173,25 @@ ${LAGE} .sx-mehr-knopf:hover{background:var(--rfa-papier)}
 ${LAGE} .sx-mehr-t{font-size:var(--fs-lg);font-weight:650;color:var(--rfa-tinte)}
 ${LAGE} .sx-mehr-wer{font-size:var(--fs-md);color:var(--rfa-leise)}
 ${LAGE} .sx-mehr-inhalt{padding:0 20px 20px}
+
+/* HOTFIX 13.11.2026 (Prod, Telefon, Inhaber) — les cartes SMART allumées ce matin (Ketten CH7, Fristen-Ketten CH8,
+   Radar CH6, Staffelstab CH4) : la carte porte padding:0 (ci-dessus) et chaque enfant son propre polster ; leurs
+   enfants (bouton nu, ligne sans .sx-tun-zeile, .kf-item, .lage-h, .jd-*) n'en avaient pas → collés au bord, bouton
+   gris natif. Même polster que les autres cartes (20 px, 16 px au téléphone), aspect seulement, aucun texte. */
+${LAGE} .lage-ketten>button.sx-alle-knopf{${GHOST};min-height:44px;margin:4px 20px 16px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+${LAGE} .lage-ketten>button.sx-alle-knopf:hover{background:var(--rfa-papier)}
+${LAGE} .lage-ketten>button.sx-alle-knopf:focus-visible{outline:2px solid var(--rfa-gold);outline-offset:2px}
+${LAGE} .lage-fristketten .sx-tun-li{display:flex;flex-direction:column;gap:10px;padding:14px 20px}
+${LAGE} .lage-fristketten .kf-item{box-shadow:none;border-color:var(--rfa-weich);background:var(--rfa-papier);color:var(--rfa-tinte)}
+${LAGE} .lage-fristketten .kf-item-g{font-size:13px;color:var(--rfa-leise)}
+${unter(LAGE, ".lage-radar>.lage-h,.lage-relais>.lage-h")}{display:flex;align-items:center;margin:0;padding:16px 20px;border-bottom:1px solid var(--rfa-weich);font-size:17px;font-weight:650;line-height:1.3;letter-spacing:0;text-transform:none;color:var(--rfa-tinte)}
+${unter(LAGE, ".lage-radar>p,.lage-relais>p")}{margin:0;padding:16px 20px;font-size:13px;color:var(--rfa-leise)}
+${unter(LAGE, ".lage-radar>.jd-liste>li,.lage-relais>.jd-liste>li")}{padding:12px 20px;font-size:14px;color:var(--rfa-tinte)}
+${unter(LAGE, ".lage-radar>.jd-liste>li+li,.lage-relais>.jd-liste>li+li")}{border-top:1px solid var(--rfa-weich)}
+@media (max-width:759px){
+${LAGE} .lage-ketten>button.sx-alle-knopf{margin:4px 16px 14px}
+${unter(LAGE, ".lage-fristketten .sx-tun-li,.lage-radar>.lage-h,.lage-relais>.lage-h,.lage-radar>p,.lage-relais>p,.lage-radar>.jd-liste>li,.lage-relais>.jd-liste>li")}{padding-left:16px;padding-right:16px}
+}
 
 /* ==== 02 · JOSAN-ASSISTENT : le fil sur papier, la question en bulle de nuit, la réponse en carte ==== */
 ${ASSI}{${KARTE};max-width:none;gap:14px;padding:0 24px;background:var(--rfa-papier)}

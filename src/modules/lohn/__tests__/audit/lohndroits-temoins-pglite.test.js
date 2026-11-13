@@ -219,7 +219,7 @@ describe("témoins L-D8 / L-D9 · photo Büro et pièces archivées", () => {
       ent("doku-variante", { betraege: true, variante: "ohneBetraege" }), ent("doku-qm", { abteilungId: "qm" })] });
     for (const id of ["doku-alt-ma", "doku-alt-un", "doku-ohne", "doku-variante", "doku-qm"]) await setzen(db, "file:" + id, DATEI);
   }, 120000);
-  //  G40 (Wilfrid 09.11.2026, 20261109110000) remplace l'ancien témoin « l'EL garde heures,
+  //  G40 (Proprietaire 09.11.2026, 20261109110000) remplace l'ancien témoin « l'EL garde heures,
   //  Abwesenheit et total » : « l'Einsatzleitung ne voit en aucun cas les salaires ». Le total
   //  de la photo Büro (betrag 7777.77) est un montant de salaire : l'EL ne lit plus rien de la clé.
   it("L-D8 · G40 : l'EL ne lit RIEN de la photo Büro (ni total, ni ausgleich, ni brut)", async () => {

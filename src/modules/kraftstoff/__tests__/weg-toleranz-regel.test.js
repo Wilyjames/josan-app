@@ -1,5 +1,5 @@
 // ============================================================
-//  WEG-TOLERANZ DU VORSCHLAG — ORDRE DE WILFRID (24.10.2026, Wortlaut) :
+//  WEG-TOLERANZ DU VORSCHLAG — ORDRE DE PROPRIETAIRE (24.10.2026, Wortlaut) :
 //  « Pour le carburant, tu n'as pas mis la tolérance. La tolérance : quand on
 //    calcule le Verbrauch par rapport au kilomètre et au prix de l'essence,
 //    on peut par exemple ajouter 5% sur le trajet. Et ce n'est pas encore
@@ -135,7 +135,7 @@ describe("④ la règle se lit depuis le RÉGLAGE, pas du code", () => {
 });
 
 // ============================================================
-//  SUITE DU 24.10 (mot de Wilfrid, relayé) : « applique la tolérance aussi à
+//  SUITE DU 24.10 (mot de Proprietaire, relayé) : « applique la tolérance aussi à
 //  la Wochenschätzung et au comparatif Unterkunft, et prépare la migration de
 //  la RPC hors-ligne. » Les trois blocs ⑤ à ⑦ tiennent ces trois promesses.
 // ============================================================

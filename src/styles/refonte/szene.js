@@ -30,7 +30,7 @@ const G = (p) => `color-mix(in srgb,var(--rf-gold) ${p}%,transparent)`;
 const E = (p) => `color-mix(in srgb,var(--nacht-elfenbein) ${p}%,transparent)`;
 
 // Les scenes : la bande d une Zentrale (pleine) et la tete d un module.
-// 06.11.2026, décision de Wilfrid (« la longueur des en-têtes doit être uniforme à tous les menus et
+// 06.11.2026, décision de Proprietaire (« la longueur des en-têtes doit être uniforme à tous les menus et
 // sous-menus ») : la bande d'une Zentrale est la Ressort-Leiste compacte de 56 px (Band.dc.html) sur
 // TOUS les écrans, et non plus seulement sous un module qui a sa propre tête (data-kompakt). La grande
 // bande (ZB) ne vise plus aucun élément : ses règles restent, inertes, pour pouvoir revenir en arrière.
@@ -191,12 +191,12 @@ ${ZK} .zentrale-glied.an .zentrale-glied-t{color:var(--rf-nacht)}
   ${ZK}{min-height:50px;padding-top:8px;padding-bottom:8px}
   ${ZK} .zentrale-glieder{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
   ${ZK}>.zentrale-kopf{padding-right:8px}
-  /* 09.11.2026, Wilfrid (captures téléphone, entourées) : « les entêtes doivent être sous forme de LIGNES, même au
+  /* 09.11.2026, Proprietaire (captures téléphone, entourées) : « les entêtes doivent être sous forme de LIGNES, même au
      téléphone » ; « en bas des entêtes il ne doit y avoir AUCUN dashboard ». Au téléphone l'en-tête est la seule
      Ressort-Leiste ; la tête du module (sigle, chiffre, gestes) disparaît, ses Bereiche deviennent UNE ligne nuit
      qui défile, collée sous la bande. Les mêmes Bereiche mènent aux mêmes écrans : aucun geste n'est perdu. */
   ${MK}{display:none}
-  /* Wilfrid : « la deuxième ligne ne doit pas être une deuxième entête… juste des menus », « ultra premium ».
+  /* Proprietaire : « la deuxième ligne ne doit pas être une deuxième entête… juste des menus », « ultra premium ».
      Les Bereiche sont un MENU À ONGLETS, la grammaire déjà posée par les onglets de LN (.ln-reiter) : texte fin,
      filet sous la rangée, l'actif à l'encre avec un trait d'or de 2 px ; compteur en petite pastille. Une ligne qui défile. */
   ${MB}{display:flex;flex-wrap:nowrap;align-items:stretch;gap:20px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 0 14px;padding:0 4px;background:transparent;border:0;border-bottom:1px solid var(--linie);border-radius:0;box-shadow:none}
@@ -221,7 +221,7 @@ ${ZK} .zentrale-glied.an .zentrale-glied-t{color:var(--rf-nacht)}
 }
 /* TÉLÉPHONE AU DOIGT : les modules de la bande et les gestes de la tête de module font 40 px. */
 @media (max-width:620px) and (pointer:coarse){${ZK} .zentrale-glied{min-height:40px;height:40px}${ZK}>.zentrale-kopf{height:40px}${MK} .mod-kopf-aktionen>button{min-height:40px}}
-/* 09.11.2026 (Wilfrid : « corrige tt ces pb de css ») — TÉLÉPHONE : un sous-menu d'écran n'est jamais une grille
+/* 09.11.2026 (Proprietaire : « corrige tt ces pb de css ») — TÉLÉPHONE : un sous-menu d'écran n'est jamais une grille
    de boutons. Lohn (seg2 à 8), Abweichungen (nk-filter), Stammdaten (sprungleiste), Postfach (seg), Datencenter,
    Assistent, Entscheidungen : UNE ligne d'onglets soulignés qui
    défile, même grammaire que les Bereiche (MB) et les onglets LN. Un choix binaire (seg2 à 2 ou 3) reste segmenté.
@@ -238,7 +238,7 @@ ${ZK} .zentrale-glied.an .zentrale-glied-t{color:var(--rf-nacht)}
 .shell .content .zentrale:has(.zentrale-glied+.zentrale-glied){overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none}
 .shell .content .zentrale:has(.zentrale-glied+.zentrale-glied) .zentrale-glieder{flex:0 0 auto;flex-wrap:nowrap;overflow:visible;-webkit-mask-image:none;mask-image:none}
 }
-/* 09.11.2026 hotfix Wilfrid : ① l'en-tête sombre du LN-Management s'efface ; ② au bureau, les barres d'onglets Leitstand | Auswertung et Ausgabe · Rückgabe | Anfragen (Kraftstoff, LN) prennent toute la largeur. */
+/* 09.11.2026 hotfix Proprietaire : ① l'en-tête sombre du LN-Management s'efface ; ② au bureau, les barres d'onglets Leitstand | Auswertung et Ausgabe · Rückgabe | Anfragen (Kraftstoff, LN) prennent toute la largeur. */
 .shell .content .ln-mgmt>.ln-kopf{display:none}
 @media (min-width:1025px){.shell .content :is(.rf-kraft,.kf-lt,.ln-mgmt) .seg2.seg2:is(.ks-ansicht,.kf-reiter,.ln-reiter){display:flex;flex-wrap:nowrap;width:100%;max-width:none}.shell .content :is(.rf-kraft,.kf-lt,.ln-mgmt) .seg2.seg2:is(.ks-ansicht,.kf-reiter,.ln-reiter)>button{flex:1 1 0;justify-content:center} /* .seg2.seg2 : passe devant material.js « .seg2.wide{max-width:720px} » (racine .rf-kraft), sans !important */}
 /* audit métier 10.11.2026 (ecrans-roles m7) : la barre de RECHERCHE du Datencenter n'est pas une bande d'onglets — au téléphone

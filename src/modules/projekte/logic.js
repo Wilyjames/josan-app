@@ -457,7 +457,7 @@ export function nachtragKandidaten({ projekt, ist, katalogKunde = {}, vorhandene
  *    · un CANDIDAT = « on a fait plus que convenu », ça se facture ;
  *    · une ALERTE  = « le budget se remplit », ça se pilote.
  *
- *  DÉCISION DU 13.08 (Wilfrid, option 1) : « garder l'alerte, hors de la
+ *  DÉCISION DU 13.08 (Proprietaire, option 1) : « garder l'alerte, hors de la
  *  liste des candidats — elle informe, elle ne propose plus d'avenant ».
  *  L'information ne se perd pas ; c'est le bouton qui disparaît.
  *  ============================================================

@@ -12,7 +12,7 @@ export const ORIGINAL_LNW_FWD = "lnw-fwd";
 export const ORIGINAL_LNW_INFRAGO = "lnw-infrago";
 
 /** L'identifiant du GABARIT → l'original qui le porte. Le FSG s'écrit sur le
- *  formulaire du FWD : Wilfrid a remis UN vierge « pour fwd et fsg ». */
+ *  formulaire du FWD : Proprietaire a remis UN vierge « pour fwd et fsg ». */
 const NACH_GABARIT = Object.freeze({
   "Baustellen-Checkliste": ORIGINAL_CHECKLISTE,
   "JOS-QM-FB-IBK-001": ORIGINAL_KONTROLLE,

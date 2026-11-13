@@ -103,7 +103,7 @@ let jetonChrome = false;
 export async function ecran({ neu = false, viewport = { width: 1600, height: 1100 }, profil = "Administrator" } = {}) {
   if (page && !neu) return page;
   if (!nav) {
-    // L'ECLUSE DU NAVIGATEUR (29.08, decision de Wilfrid). Six mesureurs
+    // L'ECLUSE DU NAVIGATEUR (29.08, decision de Proprietaire). Six mesureurs
     // tournent toujours -- sa regle ne bouge pas -- mais un seul Chrome vit
     // a la fois. La machine a 7,2 Go ; six navigateurs n'y tiennent pas, et
     // le worker qui manque de memoire renonce a l'ecran pour lire du code :

@@ -1,7 +1,7 @@
 // ============================================================
 //  BestaetigungsStand — LE STAND DE TOUTE LA SEMAINE, UN HOMME PAR LIGNE.
 //
-//  L'ORDRE. Wilfrid, 23.10.2026 à 04 h 43 (CONSIGNES-SIM5 §0 bis, 38267cb2f,
+//  L'ORDRE. Proprietaire, 23.10.2026 à 04 h 43 (CONSIGNES-SIM5 §0 bis, 38267cb2f,
 //  point (2)) : « panel des Mitarbeiter : Schichten bestätigt / pas encore ».
 //
 //  CE PANNEAU NE CALCULE RIEN, ET C'EST SA SEULE RAISON D'ÊTRE AINSI.

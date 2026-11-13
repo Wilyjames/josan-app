@@ -3,7 +3,7 @@
 //  docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json
 //  (territoire « phase1-3 · lohn »).
 //
-//  ORDRE DE WILFRID (05.09, 19h30 puis 06.09, 01h50) : tous les correctifs
+//  ORDRE DE PROPRIETAIRE (05.09, 19h30 puis 06.09, 01h50) : tous les correctifs
 //  d'aujourd'hui se RETESTENT A L'ECRAN, meme corriges. Le build servi
 //  (dist/, index-CN_pofE6.js) est compile a 01:50 depuis d1e284dd — NE PAS
 //  RECOMPILER, servi tel quel par `npx vite preview`.

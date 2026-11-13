@@ -37,7 +37,7 @@ describe("R07 · A15 — les clauses, VERBATIM puis jouees", () => {
       .toContain("les document type  ou les register ne doivent pas etre je funktion.parceque si les voraussetzung ne sont pas respecter c est tout les fonctions qui sont bloqué");
     // JOUEE : un type Pflicht sans AUCUNE fonction nommee bloque un homme dont
     // la fonction n'est meme pas au registre.
-    // HOTFIX SPERRE 10.11.2026 — décision du propriétaire (Wilfrid), mot pour mot : « La fonction SAS et
+    // HOTFIX SPERRE 10.11.2026 — décision du propriétaire (Proprietaire), mot pour mot : « La fonction SAS et
     // Bahnerder et Helfer n'ont pas de Sperre sur le Bahnarzt et le Psycho. Donc, quand on va mettre la Sperre, ça ne
     // doit pas être un facteur bloquant pour ces trois fonctions-là. »
     // La clause 75 se joue donc sur un Pflicht que la décision ne touche pas (l'Aufenthaltstitel) : il ferme TOUT,

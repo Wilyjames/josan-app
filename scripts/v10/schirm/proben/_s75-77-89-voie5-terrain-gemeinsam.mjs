@@ -1,6 +1,6 @@
 // ============================================================
 //  05.09.2026 — S75, S77, S89 · REMESURE voie 5 (mesureur Sonnet). Ordre de
-//  Wilfrid : « faire integralement les 100 scenarios », JOUER les actes et
+//  Proprietaire : « faire integralement les 100 scenarios », JOUER les actes et
 //  LIRE les valeurs — pas une reconnaissance d'ecran. Les trois sondes ci-
 //  dessous SEMENT leur propre sol (prefixe P-KETTE-S75/S77/S89), jouent le
 //  mecanisme central a l'ecran, lisent les cellules du tableau d'impact

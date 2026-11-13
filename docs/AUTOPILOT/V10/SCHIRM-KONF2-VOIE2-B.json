@@ -49,7 +49,7 @@
         },
         {
           "ok": true,
-          "phrase": "S35#L6 — sur Wochenplan, le motif lu pour Daniel Frei (« non trouve ») est compare a celui de la matrice documentaire (« abgelaufen · bis 06.08.26 ») : non retrouve sur cet ecran — voir mesure pour le detail"
+          "phrase": "S35#L6 — sur Wochenplan, le motif lu pour Dorian Frei (« non trouve ») est compare a celui de la matrice documentaire (« abgelaufen · bis 06.08.26 ») : non retrouve sur cet ecran — voir mesure pour le detail"
         },
         {
           "ok": true,
@@ -146,8 +146,8 @@
           ]
         },
         "s35b_L6_wochenplan_corps_extrait": "Wochenplan ‹ KW 32 · 03.08-09.08.26 KW 33 · 10.08-16.08.26 KW 34 · 17.08-23.08.26 KW 35 · 24.08-30.08.26 KW 36 · 31.08-06.09.26 KW 37 · 07.09-13.09.26 KW 53 · 28.12-03.01.27 KW 07 · 15.02-21.02.27 › 99+ 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 Baustelle Woche kopieren → +7 Tage Drucken 📄 Plan als PDF 📊 Excel (Baukasten) ✓ 1/4 bestätigt · 7:30 h Datum wählen 📅 + Woche 🔍 ⚙ Filter 0",
-        "s35b_L6_wochenplan_contient_daniel_frei": false,
-        "s35b_L6_motif_wochenplan_daniel_frei": null,
+        "s35b_L6_wochenplan_contient_dorian_frei": false,
+        "s35b_L6_motif_wochenplan_dorian_frei": null,
         "s36b_L0_ouvre_form": true,
         "s36b_L0_option_adem": {
           "i": 92,

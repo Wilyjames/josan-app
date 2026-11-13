@@ -126,7 +126,7 @@ dans le même train que ce document (voir `BASIS-KANDIDATEN.json`).
 | Phase | Porte, mot pour mot | État mesuré le 15.10 sur `b450252e0` |
 |---|---|---|
 | A. Le socle | suite complète verte | **ouverte** — son rouge connu (`imports-pass`) est corrigé sur `origin/phase-a` `168664819`, non fondu ; la suite des 105 fichiers ne finit pas, donc la porte n'est pas jugeable |
-| B. Le Drehbuch | zéro élément sans geste, zéro fonction sans ses liens, liste des exclusions remise à Wilfrid | **FERMÉE** — `--porte-b` OUVERT 0 ; liste **591 lignes**, **signée par Wilfrid le 15.10** (« je resigne  pour la phase B ») |
+| B. Le Drehbuch | zéro élément sans geste, zéro fonction sans ses liens, liste des exclusions remise à Proprietaire | **FERMÉE** — `--porte-b` OUVERT 0 ; liste **591 lignes**, **signée par Proprietaire le 15.10** (« je resigne  pour la phase B ») |
 | C. Le banc des 21 jours | 100 % au banc, oracle fermé, 5 522 contrôles joués | **ouverte** — 4 216/7 283 jouables (57,9 %), 0 faute de schéma, 0 faute d'ordre ; obstacles : aucune recette 1 066, sans ancre 552, basis 62 |
 | D. L'écran à blanc | zéro ancre manquante, zéro recette sans geste | **fermée pour 13 jours sur 28** (§3) |
 | E. Le J0 relu | le staging égale l'instantané du banc au J0 | **ouverte, et mesurée ici pour la première fois** : 1 égale, 16 différentes ; aucun instantané de staging au J0 (§2) |

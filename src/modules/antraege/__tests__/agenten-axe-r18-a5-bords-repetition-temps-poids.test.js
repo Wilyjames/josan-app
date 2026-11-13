@@ -76,7 +76,7 @@ describe("R18 · A5 — les bords du Tausch et de la demande", () => {
     // La règle pure dit la même chose, seule : c'est elle qui porte le motif.
     expect(antragFehler({ typ: "tausch", mitarbeiterId: "m1", zielMitarbeiterId: "m1", grund: "x" }))
       .toMatch(/sich selbst/);
-    // 06.09.2026 · DÉCISION 37 — LE BORD DU BORD A CHANGÉ DE CÔTÉ. Wilfrid :
+    // 06.09.2026 · DÉCISION 37 — LE BORD DU BORD A CHANGÉ DE CÔTÉ. Proprietaire :
     // « Le dépôt exige Grund ET Schicht — la porte `antragFehler` s'aligne sur
     // `tauschUmsetzbarFehler` ; les deux <select> refusent le vide. » Un
     // « — egal — » n'est donc plus permis : ce qui ne peut pas s'écrire dans
@@ -272,7 +272,7 @@ describe("R18 · A6 — la double soumission, la double décision, le double poi
     expect(S.checkins.filter((c) => c.zuweisungRef === "z-a6-doppelt")).toHaveLength(1);
     expect(schonEingecheckt(S.checkins, "z-a6-doppelt")).toBe(true);
     // La chaîne qui finit en euros ne compte le retard qu'UNE fois.
-    // 05.09.2026 — décision n°20 de Wilfrid (S65) : ce que le pointage écrit
+    // 05.09.2026 — décision n°20 de Proprietaire (S65) : ce que le pointage écrit
     // est désormais une PROPOSITION (« proposition puis décision humaine »).
     // La clause de ce banc — le rejeu ne compte pas deux fois — ne se
     // desserre pas : elle se mesure là où l'écriture a lieu.
@@ -373,7 +373,7 @@ describe("R18 · A14 — une saison de demandes, la liste du décideur sous char
   // 05.09.2026 — LA SAISON A CHANGÉ D'ÉQUIPE, PAS DE MESURE. Ce banc pèse la
   // FILE D'ÉCRITURE : deux cent quarante dépôts, rien de perdu, rien de
   // doublé, le compteur juste. Il les faisait tous porter par Anna — ce qui,
-  // depuis la décision 9 de Wilfrid (« un Vorschuss par jour », désormais
+  // depuis la décision 9 de Proprietaire (« un Vorschuss par jour », désormais
   // jugée à la porte `antragStellen`), voudrait dire cent vingt avances au
   // MÊME homme le MÊME jour : la maison les refuse maintenant, et c'est
   // exactement ce qu'elle doit faire. Chaque Vorschuss part donc d'un homme à

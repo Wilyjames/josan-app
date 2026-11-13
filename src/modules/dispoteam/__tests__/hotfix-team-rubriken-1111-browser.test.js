@@ -1,5 +1,5 @@
 // ============================================================
-//  11.11.2026 · HOTFIX « Team s'ouvre AVEC LA BARRE DE RUBRIQUES CACHÉE » (ordre de Wilfrid, capture au bureau,
+//  11.11.2026 · HOTFIX « Team s'ouvre AVEC LA BARRE DE RUBRIQUES CACHÉE » (ordre de Proprietaire, capture au bureau,
 //  josan-cockpit.de, profil Dispo, Team ouvert : « quand on ouvre Team, version desktop, version Dispo, ça s'ouvre
 //  avec les menus cachés », en montrant la barre du haut de Team : « je parle de CE menu »).
 //  CE MENU : la barre de rubriques de Team (#rail) — Chats, Meldungen, Postfach, Aufgaben, Anträge, Anforderung, Anfragen.

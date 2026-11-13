@@ -1,5 +1,5 @@
 // ============================================================
-//  lv-lose (09.11.2026, Wilfrid) — suivi par POSITIONS LV et par LOS.
+//  lv-lose (09.11.2026, Proprietaire) — suivi par POSITIONS LV et par LOS.
 //
 //  Un projet (Maßnahme, une Vergabe-Nr.) peut avoir plusieurs Lose ; chaque
 //  Los a sa Projekt-Nr., son Zeitraum, son LV (positions : Preis × Menge-LV)
@@ -14,7 +14,7 @@
 //  Alarme : il reste ≤ 25 % (réglable) → « Nachtrag beantragen » ; ≤ 0 →
 //  « LV überschritten ». Logique PURE : aucun accès au stockage ici.
 //
-//  lv-lose L4 (09.11.2026, Wilfrid) — « À chaque fois qu'un LN ET la facture
+//  lv-lose L4 (09.11.2026, Proprietaire) — « À chaque fois qu'un LN ET la facture
 //  équivalente du projet sortent, la somme est défalquée. » Le budget ne
 //  baisse donc QUE par la PAIRE : un Abruf compté (LN + facture écrite et
 //  validée) défalque ses quantités des positions ET le netto de sa facture du
@@ -23,7 +23,7 @@
 //  totale du Los (et du projet entier), 25 % de la quantité totale de chaque
 //  position (LV + Nachtrag).
 // ============================================================
-import { clean, euro } from "../../lib/format.js";
+import { clean, euro } from "../../lib/format.js"; import { mengeGenehmigtVon } from "./trackerStatus.js";   // T51 W3
 import { isRegStorno, istGutschrift } from "../../lib/geld.js";
 
 export const LV_REST_SCHWELLE = 0.25;
@@ -103,12 +103,12 @@ export function rechnungenDesLos(los, reg, alleLose = []) {
 
 /** Audit 10.11.2026 (baustelle-ln M2) — la Menge-NT ACCORDÉE par l'app : les Nachträge `genehmigt` ou
  *  `abgerechnet` d'un Los (ref `lv:<losId>`), position par position. { [nr]: menge } */
-export function nachtragMengenDesLos(losId, nachtraege = []) {
+export function nachtragMengenDesLos(losId, nachtraege = [], { an = false } = {}) {
   const aus = {};
   (Array.isArray(nachtraege) ? nachtraege : []).forEach((n) => {
     if (!n || n.ref !== `lv:${losId}` || !["genehmigt", "abgerechnet"].includes(n.status)) return;
     (Array.isArray(n.positionen) ? n.positionen : []).forEach((p) => {
-      const k = nrKey(p && p.nr), m = num(p && p.menge);
+      const k = nrKey(p && p.nr), m = num(an ? mengeGenehmigtVon(p) : p && p.menge);   // T51 W3 (E4) sous AN SEULEMENT : la Menge ACCORDÉE (clé absente = demandée). AUS (décision M1 11:01Z) : la lecture d'aujourd'hui, même si W3 a écrit mengeGenehmigt
       if (k && m > 0) aus[k] = R3((aus[k] || 0) + m);
     });
   });
@@ -129,7 +129,7 @@ export function losStand(los, ctx = {}) {
   // Audit 10.11.2026 (baustelle-ln M2) : la Menge-NT accordée dans l'app (Nachtrag genehmigt, ref lv:<losId>) compte.
   // Contre la Menge-NT de l'import (colonne « Menge - NT »), on garde la PLUS GRANDE des deux : le même Nachtrag,
   // repris plus tard dans le fichier du client, n'est pas compté deux fois.
-  const ntApp = nachtragMengenDesLos(los.id, ctx.nachtraege);
+  const ntApp = nachtragMengenDesLos(los.id, ctx.nachtraege, { an: !!ctx.trackerAn });
   const positionen = (los.positionen || []).map((p) => {
     const k = nrKey(p.nr), preis = num(p.preis);
     const mengeNT = Math.max(num(p.mengeNT), ntApp[k] || 0);
@@ -179,7 +179,7 @@ const RANG = { ok: 0, ohne_lv: 0, nachtrag: 1, erschoepft: 2, ueber: 3 };
 export function projektLvStand(projekt, ctx = {}) {
   const lose = (projekt && projekt.lose) || [];
   if (!lose.length) return null;
-  const schwelle = projekt.lvSchwelle != null ? projekt.lvSchwelle : ctx.schwelle;
+  const schwelle = ctx.trackerAn && projekt.tracker && projekt.tracker.alarm != null && projekt.tracker.alarm !== "" && Number.isFinite(+projekt.tracker.alarm) ? +projekt.tracker.alarm : projekt.lvSchwelle != null ? projekt.lvSchwelle : ctx.schwelle;   // T51 W6 : AN → le seuil des Parameter du Tracker (tracker.js) ; AUS → la règle d'aujourd'hui
   const stand = lose.map((l) => losStand(l, { ...ctx, schwelle, alleLose: lose }));
   const soll = R2(stand.reduce((s, l) => s + l.budget.soll, 0));
   const ist = R2(stand.reduce((s, l) => s + l.budget.nachAbrechnung, 0));

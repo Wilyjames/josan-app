@@ -28,7 +28,7 @@
 import { useEffect, useInsertionEffect, useRef, useState } from "react"; import { zieleStilEinsetzen } from "../../smart/zieleStil.js";   /* 12.11 : cibles ≥ 44 px en tactile (smart.ziele_44, AUS : rien) */ import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";
 import { relaisStellen } from "../../smart/relaisRepository.js";   // SMART CH4 (12.11)
 import { tt, ttFor, activeLocale } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-008 (04.11.2026)
-import { frageStellen, frageSchluessel, FRAGEN, ansichtFuerFrage, woerterDerWelt } from "../../../lib/assistent/faktenraum.js";
+import { frageStellen, frageSchluessel, FRAGEN, ansichtFuerFrage, woerterDerWelt } from "../../../lib/assistent/faktenraum.js"; import { platzhalterFrageId } from "../platzhalter.js";   // BA-07 F2 (ligne existante)
 // Wortlaut 456 ④ et Wortlaut 455 lot C (08.10.2026) — les ordres appelés
 // depuis l'écran, leur retour en arrière, et l'onglet « Heute ».
 import { lernenAn, lernenLesen, lernenMerken, lernenZuruecksetzen, beispieleOrdnen, weniger as lernenWeniger, LERNEN_SCHWELLE } from "../lernenRepository.js";   // SMART JA8 (12.11) : Josan apprend des refus (josan.lernen ; AUS : rien)
@@ -38,7 +38,7 @@ import {
   dauerauftraegeLesen, dauerauftragNeu, dauerauftragMerken, dauerauftragSetzen, dauerauftragGetan,
 } from "../../../lib/assistent/dauerauftraege.js";
 import AuftragKarte from "./AuftragKarte.jsx";
-import { handelnAn, handelnBefehl, entwurfMerken, entwurfSchliessen } from "../handeln.js";   // SMART JA5 (12.11) : agir avec oui — brouillon, contrôles, « wartet auf Ja » (josan.handeln ; AUS : rien)
+import { handelnAn, handelnBefehl, entwurfMerken, entwurfSchliessen, entwurfNachLauf } from "../handeln.js";   // SMART JA5 (12.11) : agir avec oui — brouillon, contrôles, « wartet auf Ja » (josan.handeln ; AUS : rien)
 import HeuteReiter from "./HeuteReiter.jsx";
 // SMART §7.3 (07.10.2026) — le relais entre profils, et le livre qui l'envoie.
 import { relaisVorschlagen, relaisAlsAuftrag, istRelaisAntwort } from "../../../lib/assistent/staffelstab.js";
@@ -52,6 +52,7 @@ import { formulieren } from "../../../lib/assistent/formulierung.js";
 import { mitWoher } from "../woher.js"; import Herkunft from "../../smart/components/Herkunft.jsx";   // JA3 (12.11) : « Woher? » sur chaque chiffre, interrupteur josan.woher (AUS = comme avant)
 import { gesteAusfuehren } from "../../../lib/assistent/geste.js";
 // SMART-JA09 (12.11.2026, josan.ma_heute, AUS = prod) — l'onglet Heute du Mitarbeiter : Josan parle le premier, quatre exemples, le vers du jour.
+import { dimensionenAn, wasKommtFrage, wasKommtAntwort } from "../dimensionen.js"; import AntwortDimensionen from "./AntwortDimensionen.jsx";   // G5–G7 (12.11) : Vorschau, Erfahrung, Verbunden, interrupteur josan.dimensionen (AUS = comme avant)
 import { maHeuteAn, istMaHeute, MA_BEISPIELE, MA_BRIEFING, maFrageArt, maAntwort, maVersHeute } from "../maHeute.js";
 // LOT F et LOT M (02.10.2026, clause 340) — la liste des travaux et le retour
 // sous une reponse. Les deux modules sont PURS : le stockage leur est passe.
@@ -366,6 +367,8 @@ export default function AssistentFrage({
   speicher = undefined, jetzt = undefined,
   // SMART-JA09 — le plan que l'hôte du Mitarbeiter tient déjà (`data.weeks`), lu seulement sous `josan.ma_heute`.
   maWochen = null,
+  // G6 (12.11) — banc seulement : la liste brute des leçons ; absente, la requête de la Lage.
+  lehren = undefined,
 }) {
   useInsertionEffect(() => { zieleStilEinsetzen(); }, []);   // 12.11 : posée une fois, avant la mise en page (smart.ziele_44)
   const sp = speicher === undefined ? geraeteSpeicher() : speicher;
@@ -453,6 +456,14 @@ export default function AssistentFrage({
       setErgebnis(null); setFaden([eintragM]); setText(""); merken(q, fM, eintragM.zeit);
       return;
     }
+    // G5 (12.11) — « Was kommt diese Woche? » pour un profil de bureau : les Fristen de SA file (Kompass), sous josan.dimensionen.
+    if (!maArt && !ersetzt && kontext && kontext.drole && dimensionenAn() && wasKommtFrage(q)) {
+      zaehler.current += 1;
+      const fV = wasKommtAntwort({ profil: kontext.drole, welt: fileWeltJetzt() || null, aufschuebe, jetzt: jetzt || new Date(), sprache });
+      const eintragV = { id: `a${zaehler.current}`, text: q, e: { erkannt: true, frage: null, verstanden: [] }, f: fV, zeit: (jetzt || new Date()).toISOString() };
+      setErgebnis(null); setFaden((alt) => (gross ? [...alt, eintragV] : [eintragV])); setText(""); setReiter("gespraech"); merken(q, fV, eintragV.zeit);
+      return;
+    }
     const e = frageStellen(q, kontext, w0);
     // Wortlaut 456 ④ — UNE PHRASE QUI N'EST PAS UNE QUESTION PEUT ÊTRE UN ORDRE.
     // Le Faktenraum garde la priorité ; sinon le catalogue des ordres la lit, et
@@ -516,7 +527,7 @@ export default function AssistentFrage({
     try {
       const lauf = await auftragAusfuehren(x.befehl.auftrag, { akteur: akteurJetzt(), tueren, speicher: sp, frage: x.text });
       fadenSetzen(x.id, { lauf, stand: "lauf" });
-      if (x.entwurfId) entwurfSchliessen(sp, x.entwurfId, true);   // SMART JA5 : le oui solde la ligne « wartet auf Ja »
+      if (x.entwurfId) entwurfNachLauf(sp, x.entwurfId, lauf);   // AUDIT2-1113 A2-outils-04 : la ligne prend l'état réel du lauf (SMART JA5 : le oui solde la ligne « wartet auf Ja »)
       if (gross) setAuftraege(auftraegeLesen(sp));
       if (x.dauerId) dauerGetan(x.dauerId);
     } finally { setLaeuft(false); }
@@ -690,7 +701,7 @@ export default function AssistentFrage({
   const listeRoh = Array.isArray(beispiele) && beispiele.length ? beispiele : (gross ? erlaubt : Object.keys(FRAGEN));
   const liste = beispieleOrdnen(listeRoh, lernStand);   // SMART JA8 : une famille refusée 3× passe en fin ; sans stand (AUS), la liste elle-même
   const wenigerHier = lernenWeniger(lernStand).filter((id) => liste.includes(id) && FRAGEN[id]);
-  const platzhalter = FRAGEN[liste[0]] ? tt(FRAGEN[liste[0]].beispiel) : tt("Frag mich etwas …"); const [eingabeFeld, eingabePh, eingabeTitel] = usePasstPlatzhalter(platzhalter, tt("Frag mich etwas …")); // r363.6 (O1) : im schmalen Feld die Kurzform
+  const phId = platzhalterFrageId(liste, kontext && kontext.drole); const platzhalter = phId ? tt(FRAGEN[phId].beispiel) : tt("Frag mich etwas …"); const [eingabeFeld, eingabePh, eingabeTitel] = usePasstPlatzhalter(platzhalter, tt("Frag mich etwas …")); // r363.6 (O1) : im schmalen Feld die Kurzform
   const name = vorname(kontext && kontext.person && kontext.person.name);
 
   return (
@@ -819,6 +830,9 @@ export default function AssistentFrage({
                 onKorrektur={(neu) => stellen(neu)}
                 relais={relaisFuer(x)} onRelais={relaisSenden}
                 gehZu={tueren && typeof tueren.gehZu === "function" ? tueren.gehZu : null} />}
+              {/* G6 · G7 (12.11) — la leçon et le bouton « Verbunden » de l'objet nommé (josan.dimensionen ; AUS : rien). */}
+              {!x.befehl && x.e && dimensionenAn() ? <AntwortDimensionen eintrag={x} kontext={kontext} welt={weltJetzt()} fileWelt={fileWeltJetzt() || null}
+                lehren={lehren} onGehZu={tueren && typeof tueren.gehZu === "function" ? tueren.gehZu : null} /> : null}
               {/* Wortlaut 455, lot F (§9) : une phrase « Plane … » se reconnaît ici
                   et s'ouvre dans le Planungsassistent, en brouillon. Le geste
                   ne paraît que si l'hôte donne la porte de navigation. */}

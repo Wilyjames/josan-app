@@ -6,13 +6,13 @@
 //  garde comme donnees, ou va une question, et ce qu'un manquement coute.
 //  Le reste (les gestes du metier) vient du fichier du profil.
 //
-//  REGLE DE REDACTION (Wilfrid, 21.08.2026) : aucun tiret cadratin, aucune
+//  REGLE DE REDACTION (Proprietaire, 21.08.2026) : aucun tiret cadratin, aucune
 //  liste a « - » dans le texte allemand. Ponctuation classique.
 // ============================================================
 
 export const HAUS = {
   firma: "Josan GmbH, Josan-Bahnbetrieb",
-  // 11.09.2026, Wilfrid : l'Unterweisung est menee par l'Administrator,
+  // 11.09.2026, Proprietaire : l'Unterweisung est menee par l'Administrator,
   // pas par la Geschaftsfuhrung. Ce champ nourrit la derniere page des
   // quinze documents, ligne « Unterweisung durchgefuhrt von ».
   unterweiser: "Administrator",

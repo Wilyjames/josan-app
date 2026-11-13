@@ -1,5 +1,5 @@
 // ============================================================
-//  STAMM-NEUE-FICHE-ZWEIMAL — 25.10.2026, hotfix de production (Wilfrid) :
+//  STAMM-NEUE-FICHE-ZWEIMAL — 25.10.2026, hotfix de production (Proprietaire) :
 //  « on ne peut pas ajouter de nouveaux Mitarbeiter … et quand on ajoute et
 //  on recharge, ça donne le mauvais ».
 //

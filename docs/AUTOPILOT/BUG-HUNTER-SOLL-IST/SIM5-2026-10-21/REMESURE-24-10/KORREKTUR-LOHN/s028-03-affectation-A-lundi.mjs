@@ -158,7 +158,7 @@ try {
   const resultat = {
     schema: "sim5-korrektur-lohn-s028-03-affectation-A-lundi-v1", ligne: "KORREKTUR-LOHN",
     konto_ouvert: COMPTE, konto_habituel: "p-rolle-lohn",
-    ordre: "Wilfrid, 25.10, confirmé une 2e fois via d2 : « Oui il doit faire le s028 au staging »",
+    ordre: "Proprietaire, 25.10, confirmé une 2e fois via d2 : « Oui il doit faire le s028 au staging »",
     niveau_preuve: "BROWSER_STAGING", staging: STAGING, t0: new Date().toISOString(),
     assertion_jouee: "S028.P01 — « la bonne personne et la bonne fonction sont enregistrées sur chaque journée » (source page 11)",
     ecritures_assumees: "DEUX affectations sur la carte du lundi 02.11.2026 de Musterstadt A : Benoit Muster (M02) sur « 100 SI », Cem Muster (M03) sur « 150 SA ». Rien d'autre",

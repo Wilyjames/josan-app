@@ -91,7 +91,7 @@ Une remarque sur la plage utilisée. Plusieurs onglets déclarent un `!ref` qui 
 
 ### 2.1 L'affirmation des six colonnes est EXACTE
 
-L'affirmation de Wilfrid est que le jour occupe six colonnes et que les sept groupes commencent en A, G, M, S, Y, AE et AK. La mesure la confirme entièrement, sur les quatre onglets.
+L'affirmation de Proprietaire est que le jour occupe six colonnes et que les sept groupes commencent en A, G, M, S, Y, AE et AK. La mesure la confirme entièrement, sur les quatre onglets.
 
 Première preuve, la ligne 1. Elle porte sept fois le même motif, et à des intervalles de six colonnes exactement.
 
@@ -379,7 +379,7 @@ Reste non classé, 7 cellules, dont les plus parlantes.
 
 **Signatures.** Aucune cellule de signature n'a été trouvée dans les quatre onglets. Deux cellules seulement demandent qu'un document soit signé, `21.09!AE31` et `21.09!AE80`, toutes deux portant le même texte `Einweisung SAS bitte unterschreiben lassen, das ist Mitte`. La présence éventuelle d'images ou de dessins signés à l'intérieur des feuilles est **inconnue** : la bibliothèque `xlsx` 0.20.3 utilisée ici n'expose pas les dessins d'une feuille, et les seules clés techniques présentes sur les quatre onglets sont `!ref`, `!margins`, `!merges` et, pour 07.09 seulement, `!autofilter`. Pour savoir s'il y a des images, il faudrait ouvrir le `.xlsx` comme une archive et lister `xl/drawings/` et `xl/media/`.
 
-## 7. Ce qui reste à trancher par Wilfrid
+## 7. Ce qui reste à trancher par Proprietaire
 
 **1. Le découpage du Kunde et de l'A-Nr.** Le classeur écrit `Infrago A719293`, `FWD  A822635`, `FWG  A820533` mais aussi `Arge Stölting`, `Infrago Projekt FSG` et `FWD  ` sans aucun numéro. Faut-il couper sur le premier groupe qui ressemble à un numéro d'affaire, et laisser `anr` vide quand il n'y en a pas, ou bien garder la cellule entière dans `kunde` et ne jamais remplir `anr` ? La seconde voie ne perd rien mais ne gagne rien non plus. La première suppose une règle de reconnaissance du numéro, et le classeur en montre au moins quatre formes : `A719293`, `821904` sans la lettre, `SBR-4189`, `STG-5335`.
 

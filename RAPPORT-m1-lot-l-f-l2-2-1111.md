@@ -15,7 +15,7 @@ interrupteur `read_from.antraege_eigen_strikt` (AUS = absent). Garde : remplace 
 - `node scripts/db-manifest.mjs vergleich` : 0 écart, code 0. `npx eslint src/__tests__/lot-l-f-l2-2` : 0.
 - Défaut trouvé en route et corrigé : la garde « exception » et le `revoke` hors bloc cassaient lot-c/eigen-lesen-schnell et w4/r35 (mondes sans la Prod-Fassung) → NOTICE + revoke dans le bloc.
 
-## POINT D'ARRÊT (transmission à M2, ordre de Wilfrid 09:59Z)
+## POINT D'ARRÊT (transmission à M2, ordre de Proprietaire 09:59Z)
 FAIT : migration, fiche, banc rouge/vert, manifeste, bancs voisins verts.
 MANQUE : `git merge-tree --write-tree origin/coord/train-ecrans-5 HEAD` à relever (attendu propre : branche = train + 1 commit) ; `npm run build` non joué
 sur cette branche (aucun fichier client touché) ; RENDU « WAGON urgent F-L2-2 » (prio urgente) à A.file + copie M1.chef-lots — NON ENVOYÉ.

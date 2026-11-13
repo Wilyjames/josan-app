@@ -1,7 +1,7 @@
 // ============================================================
 //  BAU-E · 04.09.2026 — LES TROIS GESTES DU CIRCUIT LN SE DEMANDENT.
 //
-//  RÈGLE DE WILFRID (04.09) : avant un acte TRÈS IMPORTANT, la boîte de la
+//  RÈGLE DE PROPRIETAIRE (04.09) : avant un acte TRÈS IMPORTANT, la boîte de la
 //  maison demande « Bist du sicher ? » ; avant un acte IRRÉVERSIBLE elle dit
 //  EN PLUS que c'est irréversible.
 //

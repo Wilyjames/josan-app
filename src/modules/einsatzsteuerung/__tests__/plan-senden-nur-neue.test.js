@@ -1,5 +1,5 @@
 // ============================================================
-//  24.10.2026 · ORDRE DE WILFRID — « si un mitarbeiter a déjà reçu le
+//  24.10.2026 · ORDRE DE PROPRIETAIRE — « si un mitarbeiter a déjà reçu le
 //  planning, ça ne doit plus envoyer à ce mitarbeiter-là. Ça ne doit
 //  envoyer qu'à ceux qui n'ont pas reçu. Et le chiffre entre parenthèses
 //  doit dire cela. »
@@ -16,6 +16,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { planSendenLage, planAnAlleSenden, schichtFreigegeben, weltFuerMa } from "../planSenden.js";
 import { wKey } from "../../bestaetigung/logic.js";
+import { quelle } from "../../../__tests__/_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const WEEK = { tag: "26.10-01.11.26", monday: "2026-10-26", blocks: [] };
 const EINS = [
@@ -70,7 +71,7 @@ describe("tout commence par Plan senden : la semaine à venir n'existe pas pour 
   }] };
   const WELT = { stammdaten: STAMM, weeks: [ZUKUNFT] };
 
-  //  06.11.2026 · ORDRE DE WILFRID (hotfix prod) — LES DEUX DÉCISIONS DU 24.10
+  //  06.11.2026 · ORDRE DE PROPRIETAIRE (hotfix prod) — LES DEUX DÉCISIONS DU 24.10
   //  SONT REMPLACÉES (98aaa386f : « semaine commencée → visible » ;
   //  60e28611c : « il navigue, mais il ne confirme pas encore »). Mot pour mot :
   //  « Un Mitarbeiter ne voit SA planification (et une Schicht ajoutée) QUE
@@ -86,12 +87,12 @@ describe("tout commence par Plan senden : la semaine à venir n'existe pas pour 
   });
 
   //  ----------------------------------------------------------------
-  //  RE-VISÉE DU 24.10.2026 — CETTE CLAUSE ÉPINGLAIT UN ÉCRAN QUE WILFRID A
+  //  RE-VISÉE DU 24.10.2026 — CETTE CLAUSE ÉPINGLAIT UN ÉCRAN QUE PROPRIETAIRE A
   //  DEPUIS DÉCIDÉ AUTREMENT, et elle a coûté la navigation à 86 personnes.
   //
   //  Elle exigeait que les cases du Mitarbeiter soient VIDÉES dans une
   //  semaine à venir non envoyée (`toEqual({})`). Elle appliquait le
-  //  QUATRIÈME ordre de Wilfrid, qui nommait trois choses d'un seul souffle :
+  //  QUATRIÈME ordre de Proprietaire, qui nommait trois choses d'un seul souffle :
   //  « La confirmation, la notification et même le fait que la Schicht
   //  apparaisse dans le compte du Mitarbeiter : il faut d'abord qu'on appuie
   //  sur Plan senden. »
@@ -138,7 +139,7 @@ describe("tout commence par Plan senden : la semaine à venir n'existe pas pour 
       name: "Anna Muster", waState: { [wKey(ZUKUNFT.tag, "Anna Muster")]: "x" }, heute: HEUTE }),
       "envoyée : il confirme").toBe(true);
     //  et l'ÉCRAN la lit vraiment — sinon la décision ne serait qu'un commentaire
-    const APP = readFileSync(fileURLToPath(new URL("../../../legacy/App.jsx", import.meta.url)), "utf8");
+    const APP = quelle();
     expect(APP, "le portail calcule la permission et la descend")
       .toMatch(/wocheFreigegeben=\{schichtFreigegeben\(/);
     //  LES DEUX PORTES, COMPTÉES — et le compte n'est pas une coquetterie :

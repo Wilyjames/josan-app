@@ -8,7 +8,7 @@
 //  D'UNE AUTRE section (« Keine offenen Rückmeldungen. ») au lieu de
 //  chercher la PHRASE DE REFUS elle-meme ; (3) la boucle de semis testait
 //  deux noms SANS laisser le toast du premier se dissiper, contaminant la
-//  lecture du second (« Daniel Frei » lu « refuse » a tort, probable). Le
+//  lecture du second (« Dorian Frei » lu « refuse » a tort, probable). Le
 //  premier passage avait AUSSI un vrai bug de sonde en S39 : apres avoir
 //  lu le Verlauf, il tentait le clic 🗑 SANS revenir sur Medizin.
 //  Unterlagen — corrige ici (renavigation explicite avant chaque geste).
@@ -280,7 +280,7 @@ export const probe = {
         await o.attendre(1000);
         const rempli = await page.evaluate(() => {
           const sels = [...document.querySelectorAll("select.inp")];
-          const selMa = sels.find((s) => [...s.options].some((op) => /Daniel Frei/i.test(op.textContent || "")));
+          const selMa = sels.find((s) => [...s.options].some((op) => /Dorian Frei/i.test(op.textContent || "")));
           // FAUX ROUGE CORRIGE (correcteur KONF2, 05.09 22 h) — « G25 » est le
           // nom du CAHIER de S39 ; la maison reelle ne connait que
           // « Bahnarzt-Untersuchung » / « Psychologische Untersuchung ». Sans
@@ -290,7 +290,7 @@ export const probe = {
           if (!selMa || !selTyp) return { ok: false, motif: "select introuvable",
             optionen: sels.map((s) => [...s.options].map((op) => (op.textContent || "").trim()).join(" | ").slice(0, 240)) };
           const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
-          const optMa = [...selMa.options].find((op) => /Daniel Frei/i.test(op.textContent || ""));
+          const optMa = [...selMa.options].find((op) => /Dorian Frei/i.test(op.textContent || ""));
           setter.call(selMa, optMa.value); selMa.dispatchEvent(new Event("change", { bubbles: true }));
           const optTyp = [...selTyp.options].find((op) => (op.value || "") !== "");
           setter.call(selTyp, optTyp.value); selTyp.dispatchEvent(new Event("change", { bubbles: true }));
@@ -322,11 +322,11 @@ export const probe = {
       }
       const docPresent = freiDejaLa || uploadReussi;
       akteS39.push({
-        akt: `SUIVI SEMIS — ${freiDejaLa ? "un document Daniel Frei actif existait DEJA (semis anterieur d'aujourd'hui, reutilise)" : `upload REEL tente (fichier ${NOM_FICHIER}, bouton Speichern cherche en non-exact)`}`,
+        akt: `SUIVI SEMIS — ${freiDejaLa ? "un document Dorian Frei actif existait DEJA (semis anterieur d'aujourd'hui, reutilise)" : `upload REEL tente (fichier ${NOM_FICHIER}, bouton Speichern cherche en non-exact)`}`,
         bildschirm: "Medizin. Unterlagen",
         knopf: freiDejaLa ? "n/a — deja present" : "voir mesure s39_v2_semis",
-        gelesen: `document actif Daniel Frei present: ${docPresent}`,
-        verdikt: docPresent ? "VERT — un document medical actif pour Daniel Frei est present, exploitable pour les lignes 1/2/3" : "ROUGE — aucun document medical actif disponible, l'upload a echoue",
+        gelesen: `document actif Dorian Frei present: ${docPresent}`,
+        verdikt: docPresent ? "VERT — un document medical actif pour Dorian Frei est present, exploitable pour les lignes 1/2/3" : "ROUGE — aucun document medical actif disponible, l'upload a echoue",
       });
       if (!docPresent) { o.mesure("akte_s39_suivi", akteS39); return; }
 
@@ -352,7 +352,7 @@ export const probe = {
       await o.attendre(1500);
       const cliqueSuppr = await page.evaluate(() => {
         const item = [...document.querySelectorAll(".kf-item")].find((el) => /frei/i.test(el.innerText || "") && !/nguemnang|marinescu|demir|wójcik|wojcik/i.test(el.innerText || ""));
-        if (!item) return { ok: false, motif: "kf-item Daniel Frei introuvable" };
+        if (!item) return { ok: false, motif: "kf-item Dorian Frei introuvable" };
         const btn = item.querySelector("button.linkbtn.del") || [...item.querySelectorAll("button")].find((b) => (b.innerText || "").trim() === "🗑");
         if (!btn) return { ok: false, motif: "bouton 🗑 introuvable" };
         btn.scrollIntoView({ block: "center" }); btn.click(); return { ok: true };
@@ -377,7 +377,7 @@ export const probe = {
       }
       o.mesure("s39_v2_verlauf_apres_suppr", { verlaufApresSuppr, acteurLu });
       akteS39.push({
-        akt: "SUIVI — retour explicite sur Medizin. Unterlagen, clic 🗑 sur Daniel Frei, LÖSCHEN, OK — retrait REEL ; puis Verlauf",
+        akt: "SUIVI — retour explicite sur Medizin. Unterlagen, clic 🗑 sur Dorian Frei, LÖSCHEN, OK — retrait REEL ; puis Verlauf",
         bildschirm: "Medizin. Unterlagen → boite → Verlauf",
         knopf: `🗑(${JSON.stringify(cliqueSuppr)}) → LÖSCHEN → OK(${JSON.stringify(reponseSuppr && reponseSuppr.resultat)})`,
         gelesen: `retire de la liste active: ${freiPartiDeLaListe} ; Verlauf: ${JSON.stringify(verlaufApresSuppr)} ; acteur nomme: ${acteurLu}`,
@@ -386,8 +386,8 @@ export const probe = {
       if (!(cliqueSuppr.ok && freiPartiDeLaListe)) { o.mesure("akte_s39_suivi", akteS39); return; }
 
       akteS39.push({
-        akt: "Recherche d'un ecran administrateur montrant la cloche recue par Daniel Frei (MA4) apres le retrait",
-        bildschirm: "aucun trouve — Daniel Frei n'a pas de compte de connexion propre",
+        akt: "Recherche d'un ecran administrateur montrant la cloche recue par Dorian Frei (MA4) apres le retrait",
+        bildschirm: "aucun trouve — Dorian Frei n'a pas de compte de connexion propre",
         knopf: "n/a", gelesen: "doctrine S10/S19-21 : aucun ecran de supervision par mitarbeiter atteignable",
         verdikt: "kein Bildschirm — la cloche existe cote fonction (melde(), verifiee au banc), aucune surface d'ecran administrateur ne la rend lisible sans compte propre au temoin",
       });
@@ -399,9 +399,9 @@ export const probe = {
       if (navD.ok) {
         await o.attendre(1500);
         await page.evaluate(() => {
-          const sel = [...document.querySelectorAll("select.inp")].find((s) => [...s.options].some((op) => /Daniel Frei/.test(op.textContent || "")));
+          const sel = [...document.querySelectorAll("select.inp")].find((s) => [...s.options].some((op) => /Dorian Frei/.test(op.textContent || "")));
           if (!sel) return;
-          const opt = [...sel.options].find((op) => /Daniel Frei/.test(op.textContent || ""));
+          const opt = [...sel.options].find((op) => /Dorian Frei/.test(op.textContent || ""));
           const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
           setter.call(sel, opt.value); sel.dispatchEvent(new Event("change", { bubbles: true }));
         });
@@ -417,7 +417,7 @@ export const probe = {
           cliquePurge = await page.evaluate(() => {
             const det = document.querySelector("details.vw-archiv");
             const item = [...det.querySelectorAll(".kf-item")].find((el) => /frei/i.test(el.innerText || "") && !/nguemnang|marinescu|demir|wójcik|wojcik/i.test(el.innerText || ""));
-            if (!item) return { ok: false, motif: "ligne archivee Daniel Frei introuvable" };
+            if (!item) return { ok: false, motif: "ligne archivee Dorian Frei introuvable" };
             const btn = [...item.querySelectorAll("button")].find((b) => /Endgültig löschen/i.test(b.innerText || ""));
             if (!btn) return { ok: false, motif: "bouton introuvable" };
             btn.scrollIntoView({ block: "center" }); btn.click(); return { ok: true };
@@ -444,7 +444,7 @@ export const probe = {
       }
       o.mesure("s39_v2_verlauf_apres_purge", { verlaufApresPurge, fuiteNomPurge, archiveTexteApres });
       akteS39.push({
-        akt: "SUIVI — retour explicite sur Dokumente & Scheine, Daniel Frei, Archivierte Dokumente, « 🗑 Endgültig löschen », motif, OK — purge REELLE ; puis archive et Verlauf",
+        akt: "SUIVI — retour explicite sur Dokumente & Scheine, Dorian Frei, Archivierte Dokumente, « 🗑 Endgültig löschen », motif, OK — purge REELLE ; puis archive et Verlauf",
         bildschirm: "Dokumente & Scheine → boite → Verlauf",
         knopf: cliquePurge ? `🗑 Endgültig löschen(${JSON.stringify(cliquePurge)}) → motif → OK(${JSON.stringify(reponsePurge && reponsePurge.resultat)})` : "condition prealable manquante",
         gelesen: `archive apres purge: ${archiveTexteApres} ; Verlauf: ${JSON.stringify(verlaufApresPurge)}`,

@@ -346,13 +346,13 @@ export const probe = {
     // ---- Re-lecture de la cloche (role Unterkunft) : elle doit RESTER. ----
     // 05.09 — FAUX ROUGE corrige par le correcteur. Cette sonde attendait le
     // retrait de la cloche des que le compte existe. WORTLAUT 168 (verbatim,
-    // docs/ANFORDERUNGEN-WORTLAUT.md l.3707, decision de Wilfrid du 26.08,
+    // docs/ANFORDERUNGEN-WORTLAUT.md l.3707, decision de Proprietaire du 26.08,
     // « q14)b ») dit l'inverse : « le probleme est regle quand L'OCCUPATION
     // DISPARAIT […] PAS QUAND QUELQU'UN A ETE PREVENU AUTREMENT. Seuls les
     // gestes qui retirent l'occupation retirent la cloche. » Le tableau
     // d'impact de S55 le repete (« Seul le retrait de l'occupation retire la
     // cloche ») ; seule la ligne de recit du 14.09 09:00 dit le contraire, et
-    // elle part en `offen` pour Wilfrid. La sonde mesure donc la LOI.
+    // elle part en `offen` pour Proprietaire. La sonde mesure donc la LOI.
     await profilWechseln(page, o, "Unterkunft");
     await naviZu(page, o, "UNTERKUNFT & FAHRTEN", "Unterkunft");
     await o.attendre(1000);

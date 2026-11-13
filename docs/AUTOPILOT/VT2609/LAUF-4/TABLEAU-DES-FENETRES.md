@@ -6,7 +6,7 @@ Le depot est partage entre tous les worktrees : `origin/v2-socle` bouge des
 qu'une fenetre fetche, donc chaque ligne porte sa base ou elle ne vaut rien.
 
 Mandat : aucune fenetre ne doit rester sans travail. Je ne tranche rien.
-Contenu, registre signe, oracle, production, Wilfrid : tout remonte a la
+Contenu, registre signe, oracle, production, Proprietaire : tout remonte a la
 coordination (fenetre « Etat du test »).
 
 ## Partage avec l'adjointe 1 (PLAN_TAG), convenu sans correction
@@ -33,7 +33,7 @@ EN MAIN / RENDU / BLOQUE, quoi, la date, le hash. Je lis par fetch.
 | M3 Phase D, l'ecran a blanc | occupee, bridee par la RAM | trois passes pretes (einsatzleiter 20, master 16, p-vt2609-m01 6), attend le signal de la coordination |
 | M7 Les invariants du soir | occupee, rien de bloque | ecrit le banc vitest de `porte6-maigrir.mjs`, joue apres l'annonce de l'Assistant ; quatre bancs de garde a rejouer quand la machine respire |
 | Deploiement JOSAN Assistant | hors de mon tableau | Assistant d'avant fonte, canal direct de la coordination |
-| Einsatzleiter manual shift confirmation | hors de mon tableau | lot 10 PRODUCTION, Wilfrid seul |
+| Einsatzleiter manual shift confirmation | hors de mon tableau | lot 10 PRODUCTION, Proprietaire seul |
 
 ### Cloud, depechees par moi au tour 1 (12)
 
@@ -87,7 +87,7 @@ a deja les pieges.
   leurs SOURCES, les artefacts naissent a la pose, un fichier fabrique
   appartient a son poseur.
 - Un fichier partage se LIT avant d'etre ecrit. La porte 6 detruite cette
-  nuit (226 elements sous la signature de Wilfrid) vient d'une ecriture sans
+  nuit (226 elements sous la signature de Proprietaire) vient d'une ecriture sans
   lecture.
 - Preuve d'ecran : la livraison porte DEUX LIGNES ou l'Assistant la classe
   NON VERIFIABLE. Comment Vite a ete lance (par URL dans son propre arbre,
@@ -131,7 +131,7 @@ ou Opus 5, JAMAIS 5.5, ecrit dans leurs briefs. Elles ne sont pas mesurables
 depuis une fenetre locale. Mesure locale faite par moi : coordination sur
 `claude-fable-5`, PLAN_TAG, M3, l'Assistant, le lot 10 et moi sur
 `claude-opus-5`, M7 sur `claude-sonnet-5`. Aucune fenetre locale sur Opus 5.5.
-La coordination repond elle meme a Wilfrid sur ce point.
+La coordination repond elle meme a Proprietaire sur ce point.
 
 ## Mouvements du tour 1 bis
 
@@ -269,8 +269,8 @@ Un seul gros banc a la fois, chacun annonce avant et apres.
 
 ① relevé VERGLEICH : oui, sur la tete du jour. ② les 226 : K11 applique, F1
 verifie. ③ K6A : position validee et signee, on ne contourne JAMAIS un refus ;
-si le classifieur de K4 refuse aussi, ca monte a Wilfrid et pas a une
-troisieme fenetre. ④ K6C « en attente d'un humain » : remonte a Wilfrid, son
+si le classifieur de K4 refuse aussi, ca monte a Proprietaire et pas a une
+troisieme fenetre. ④ K6C « en attente d'un humain » : remonte a Proprietaire, son
 approbation seule. ⑤ les trois passes de M3 au CLOUD : oui, M3 garde la
 conduite et la garde de provenance, `p3-lectures-cloud` execute, arbre a jour
 et pieges dans le brief. ⑥ les rendues : chacune a son relevé (ci-dessus).
@@ -500,10 +500,10 @@ Et l'argument qui ferme le dossier du voile : `seite.navigieren` appelle le
 `go` de l'app DANS la page, pas par un clic. Un voile n'intercepte que les
 clics, donc il ne peut pas empecher le depart. Il n'y avait rien a forcer.
 
-## SEPT fenetres attendent un geste de WILFRID et de personne d'autre
+## SEPT fenetres attendent un geste de PROPRIETAIRE et de personne d'autre
 
 Les six sessions Sonnet de CET (S1, S3, S4, S5, S6, S7) ont REFUSE un brief
-venu d'une session pair et attendent, dans chacune, que Wilfrid confirme que
+venu d'une session pair et attendent, dans chacune, que Proprietaire confirme que
 la tache vient de lui. A l'arret depuis 01:18. Plus K6C, « en attente d'un
 humain ».
 Je n'ai PAS replace leurs lots ailleurs : ce qu'elles attendent est la
@@ -511,7 +511,7 @@ confirmation de l'UTILISATEUR, et donner les memes lots a des fenetres qui
 acceptent les instructions d'un pair substituerait mon jugement au sien. Meme
 mecanique qu'un refus de permission qu'on ferait executer par une autre
 fenetre. CET est du meme avis et ne confirme pas a sa place.
-Si Wilfrid dit de replacer : lots dans `GABARITS-EN-REVUE/LOTS.md` (branche de
+Si Proprietaire dit de replacer : lots dans `GABARITS-EN-REVUE/LOTS.md` (branche de
 CET, `4aa1abeb2`), soit W21-W23, W27-W38, R1-R2, FAM ; chaque fenetre ecrit
 sous `GABARITS-EN-REVUE/<fenetre>/<lot>/` ; CET relit, mesure et pose seul, et
 archive les sessions bloquees pour qu'aucun lot ne soit fait deux fois.
@@ -617,7 +617,7 @@ Le verificateur TIENT le creneau : un seul vitest, `ecran-rezepte`,
 lui avait nommee). Il rend la machine apres. CET ne demande AUCUN creneau :
 ses bancs tournent dans son conteneur.
 
-## Ce qui attend Wilfrid, et personne d'autre
+## Ce qui attend Proprietaire, et personne d'autre
 
 1. Le correctif Buero n'est PAS deploye : le guichet attend son mot.
 2. Six fenetres Sonnet attendent qu'il confirme dans chacune que la tache
@@ -660,7 +660,7 @@ navigation. Motif : le geste est reproductible, l'adresse en decoule.
 
 ## Le thermometre a ses QUATRE elements
 
-**Le thermometre du LAUF 4 est le JOUBAR**, par le Wortlaut de Wilfrid. Le
+**Le thermometre du LAUF 4 est le JOUBAR**, par le Wortlaut de Proprietaire. Le
 plan recoit son propre nom, « couverture-plan », et ne s'appelle jamais
 thermometre. La phrase publique porte : instrument + denominateur + hash +
 rejoueur independant (F2, hors chaine, dans un arbre separe puisque l'outil

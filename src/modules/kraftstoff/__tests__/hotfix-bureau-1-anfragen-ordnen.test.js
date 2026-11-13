@@ -1,5 +1,5 @@
 // ============================================================
-//  HOTFIX BUREAU ① (Wilfrid 11.11 13:45Z) — « ANFRAGEN — FREIGABE » : les
+//  HOTFIX BUREAU ① (Proprietaire 11.11 13:45Z) — « ANFRAGEN — FREIGABE » : les
 //  cartes de deux jours différents étaient mêlées dans une grille sans
 //  en-tête. Attendu : Tag / KW / Monat, en-têtes, compte par groupe, le jour
 //  de la SCHICHT ; Vorschlag et Freigegeben inchangés. Données fictives.

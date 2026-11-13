@@ -1,7 +1,7 @@
 // ============================================================
 //  DÉFAUT n°357 — LA CLOCHE DE LA DISPO SUIT L'UNION ET NOMME SON MOTIF.
 //
-//  Wortlaut 172 (décision de Wilfrid, 27.08, verbatim « q10a ») : la
+//  Wortlaut 172 (décision de Proprietaire, 27.08, verbatim « q10a ») : la
 //  notification `dispo:material` de `rueckgabeFaelligNotifikationen`
 //  lit la MÊME population que le Vorschlag — l'union du Wortlaut 160
 //  (Einsatz fini OU > 7 jours jamais rendu) — et son texte nomme le

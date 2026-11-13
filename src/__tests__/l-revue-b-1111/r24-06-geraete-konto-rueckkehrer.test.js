@@ -6,7 +6,7 @@
 //  beaucoup de comptes (déjà 8 réglages garés), celui qui revient retrouvait
 //  l'allemand et le thème standard — son choix avait disparu, alors que
 //  l'en-tête de `lib/geraete-konto.js` promet « il lui revient dès qu'il
-//  revient » (décision de Wilfrid du 21.10.2026, Wortlaut 207/208).
+//  revient » (décision de Proprietaire du 21.10.2026, Wortlaut 207/208).
 //
 //  CAUSE : à l'arrivée d'un autre compte, `angleichen` GARAIT d'abord le
 //  partant — ce qui portait les garés à 9 — puis coupait le plus ancien,

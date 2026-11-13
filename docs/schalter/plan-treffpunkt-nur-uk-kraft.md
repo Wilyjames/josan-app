@@ -1,7 +1,7 @@
-# Schalter `plan:treffpunkt_nur_uk_kraft` (HOTFIX-FLOTTE, 11.11.2026 — Bascule : Wilfrid)
+# Schalter `plan:treffpunkt_nur_uk_kraft` (HOTFIX-FLOTTE, 11.11.2026 — Bascule : Proprietaire)
 
 ## Worum es geht
-Ordre de Wilfrid (11.11 ~12:05Z, point 5) : « SEULS le Unterkunft-Manager et le Tank-Manager peuvent modifier le
+Ordre de Proprietaire (11.11 ~12:05Z, point 5) : « SEULS le Unterkunft-Manager et le Tank-Manager peuvent modifier le
 Treffpunkt. » Heute schreibt jeder, der den Wochenplan schreibt (`darfSchreiben("plan")`), das Feld `tp` eines Tages
 (App.jsx:10717, Kasten « Treffpunkt »). Für die Einsatzleitung ist das ein RETRAIT de droit → hinter einem Schalter,
 Standard AUS (règle permanente : aucun droit retiré sans interrupteur AUS).
@@ -33,5 +33,5 @@ Standard AUS (règle permanente : aucun droit retiré sans interrupteur AUS).
 - Zurück : Wert entfernen. Der Cache liest alle 5 Minuten neu, kein Redeploy. Keine Daten werden geändert.
 
 ## Entscheidung
-Nimmt der Einsatzleitung eine Schrift → **Bascule : Wilfrid**, nach Beweis auf Staging (Geste von A).
+Nimmt der Einsatzleitung eine Schrift → **Bascule : Proprietaire**, nach Beweis auf Staging (Geste von A).
 Bank : `src/__tests__/hotfix-flotte-1111/treffpunkt-schalter.test.js` (AUS = wie gestern für jedes Profil ; AN = nur die vier).

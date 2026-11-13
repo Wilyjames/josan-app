@@ -4,7 +4,7 @@
 - **Prochaine étape** : (1) refaire `git fetch origin a/mod-dispoteam-1111` et relire tout commit après d0a79ea8ac ; (2) Lot C (App.jsx) :
   App.jsx:6139 passer `fokusKonvId={chatZiel} onFokusVerbraucht={()=>setChatZiel(null)}` à TeamChat ; App.jsx:4335 ajouter
   `usePostfachUngelesen(drole, lesId)` (src/modules/dispoteam/komm/postfachZahl.js) — puis rejouer les cas P067-2/P067-3/P057-1 des
-  branches de parcours ; (3) Wilfrid : bascule `komm:antraege_ansicht` (docs/schalter/komm-antraege-ansicht.md).
+  branches de parcours ; (3) Proprietaire : bascule `komm:antraege_ansicht` (docs/schalter/komm-antraege-ansicht.md).
 - **Derniers bancs (codes nus)** : vitest src/modules/dispoteam + src/__tests__/mod-dispoteam-1111 + src/__tests__/rev-dispoteam-1111 +
   v10.ladewache-echter-geste + ma-chat-sprache-ui + src/__tests__/rev-chat-1111, --maxWorkers=4 → 0 (122 fichiers, 756 tests) ;
   npx eslint (fichiers touchés) → 0 ; vite build → 0 (dist/assets 133) ; numstat App.jsx/styles.js/roles.js vide.
@@ -41,7 +41,7 @@ Base : claude/coord-trains-27-28-pamhni ; audit fusionné : a/mod-dispoteam-1111
 - a/rev-chat-1111 @61524bbb84 fusionné (conflit du garde audio : version rev-chat, sur-ensemble).
 - F20-H3 : Dringend du Verwalter dans un groupe Team (0a7da4798d) ; 2 bancs de câblage réécrits aussi stricts.
 - Parcours 067/085/087 (d57a246b18) : P067-1, P067-2 (part Team), P067-3 (part Team), P067-4, P067-5 = P085-4 = P087-F5,
-  P085-5, P087-F2 (+ maxLength retiré), P085-1 = P087-F1 derrière `komm:antraege_ansicht` (AUS, POUR WILFRID).
+  P085-5, P087-F2 (+ maxLength retiré), P085-1 = P087-F1 derrière `komm:antraege_ansicht` (AUS, POUR PROPRIETAIRE).
   Banc p027-6 ② de l'audit réécrit (il épinglait le cul-de-sac go("msgs")).
 - Reste chez Lot C (App.jsx) : passer `fokusKonvId={chatZiel} onFokusVerbraucht={()=>setChatZiel(null)}` à TeamChat (App.jsx:6139) ;
   la Lage (App.jsx:4335) ajoute `usePostfachUngelesen(drole, lesId)` de src/modules/dispoteam/komm/postfachZahl.js ; startTag.js:134 (Revue smart).

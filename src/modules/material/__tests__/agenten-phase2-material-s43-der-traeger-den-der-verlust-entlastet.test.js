@@ -13,7 +13,7 @@
 //      … Chiffres du cas : 2 unites sorties, 2 soldees au stock, 2 encore
 //      comptees chez l'homme. »
 //
-//  et il posait la question de fond à Wilfrid : (a) nommer un porteur,
+//  et il posait la question de fond à Proprietaire : (a) nommer un porteur,
 //  (b) répartir au prorata, (c) laisser la position ouverte.
 //
 //  LA RÉPONSE EST (a), ET ELLE EST DANS LE MANDAT : « le materiel perdu ne

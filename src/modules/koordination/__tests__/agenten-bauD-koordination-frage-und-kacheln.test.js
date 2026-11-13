@@ -2,7 +2,7 @@
 //  RONDE DES AUDITS · 04.09.2026 — KOORDINATION : QUATRE GESTES QUI NE
 //  DEMANDAIENT RIEN, ET DEUX TUILES MUETTES.
 //
-//  LES RÈGLES DE WILFRID (04.09.2026, 13 h 30) :
+//  LES RÈGLES DE PROPRIETAIRE (04.09.2026, 13 h 30) :
 //    (1) avant un acte irréversible ou très important, la boîte de la maison
 //        demande « Bist du sicher ? » ET DIT que c'est irréversible ;
 //    (2) toute tuile qui résume un objet s'OUVRE — au clic ET au clavier.
@@ -130,7 +130,7 @@ describe("KOORDINATION · C-14 — chaque Kachel d'Abteilung mène à son écran
     // Les clés lues dans NAVG (legacy/App.jsx l.1519 sq.) le jour du chantier.
     const VUES = ["unbest", "fuel", "fzliste", "dokumente", "lohnauto", "ln",
       "material", "rentab",
-      // lv-lose L3 (09.11.2026, Wilfrid) : la tuile « LV & Nachträge » ouvre
+      // lv-lose L3 (09.11.2026, Proprietaire) : la tuile « LV & Nachträge » ouvre
       // « Projekte & Nachträge » — une vue du menu, vérifiée ci-dessous dans NAVG.
       "projekte"];
     for (const v of Object.values(ABTEILUNG_VIEW)) expect(VUES, v).toContain(v);

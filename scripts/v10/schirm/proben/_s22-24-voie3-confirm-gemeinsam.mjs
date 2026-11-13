@@ -6,7 +6,7 @@
 //
 //  TROUPE REUTILISEE (semee par voie2 le 05.09, sol partage, JAMAIS
 //  rendue — doctrine reset-september) : Mitarbeiter P-A2-MA1 (Adem
-//  Kılıç, tr), P-A2-MA2 (Grzegorz Wójcik, pl), P-A2-MA4 (Daniel Frei,
+//  Kılıç, tr), P-A2-MA2 (Grzegorz Wójcik, pl), P-A2-MA4 (Dorian Frei,
 //  de) dans Stammdaten ; Baustellen P-A2-B01/B02/B03 dans Wochenplan ;
 //  un exemplaire perime+renouvele de « Prüfungsschein » (doublure T1)
 //  sur Adem ; un exemplaire perime de « Ausbildungs- & FIT-Zertifikate »
@@ -149,7 +149,7 @@ async function lireEcranDokument(page, typNom, nomCandidat) {
 }
 
 const ADEM = "P-A2-MA1 (Adem Kılıç)";
-const FREI = "P-A2-MA4 (Daniel Frei)";
+const FREI = "P-A2-MA4 (Dorian Frei)";
 const T1_TYPE = "Prüfungsschein";
 const T2_TYPE = "Ausbildungs- & FIT-Zertifikate";
 const WARN60_TYPE = "P-KETTE-S22-WARN60";
@@ -438,7 +438,7 @@ const s23 = {
 // S24 confirmation — le verrou documentaire tient-il DESORMAIS sur la
 // porte de la Freigabe (dokumentSperre, repository.js), la ou le fix
 // dit qu'avant la porte « ne lisait AUCUN document » ? Structurel :
-// aucune ligne Lohn-Monat n'existe pour Daniel Frei (aucun Einsatz reel
+// aucune ligne Lohn-Monat n'existe pour Dorian Frei (aucun Einsatz reel
 // en 09/2026) — reconfirme, comme au lot precedent, sans le fabriquer.
 // ============================================================
 const s24 = {
@@ -454,7 +454,7 @@ const s24 = {
       const ouvert = await ouvrirDossier(page, o, FREI);
       o.ok(ouvert, `s24c : dossier de ${FREI} ouvert (sol du lot precedent)`);
       if (ouvert) {
-        const eT2 = await lireEcranDokument(page, T2_TYPE, "Daniel Frei");
+        const eT2 = await lireEcranDokument(page, T2_TYPE, "Dorian Frei");
         o.mesure("s24c_t2_perime_ecran", eT2);
         o.ok(eT2.candidat_gesperrt, `s24c : ${FREI} reste GESPERRT pour « ${T2_TYPE} » perime apres reconstruction du build (baseline inchangee) — motif : ${eT2.candidat_gesperrt_detail}${eT2.candidat_gesperrt ? "" : " — N'EST PLUS GESPERRT : REGRESSION"}`);
       }
@@ -479,9 +479,9 @@ const s24 = {
     await o.attendre(800);
 
     const ligneFreiPresente = await page.evaluate(() => [...document.querySelectorAll("table.tbl tbody tr")]
-      .some((tr) => (tr.innerText || "").includes("Daniel Frei")));
-    o.mesure("s24c_ligne_daniel_frei_presente", ligneFreiPresente);
-    o.ok(!ligneFreiPresente, `s24c : STRUCTUREL, RECONFIRME APRES LE FIX — aucune ligne « Daniel Frei » dans le "
+      .some((tr) => (tr.innerText || "").includes("Dorian Frei")));
+    o.mesure("s24c_ligne_dorian_frei_presente", ligneFreiPresente);
+    o.ok(!ligneFreiPresente, `s24c : STRUCTUREL, RECONFIRME APRES LE FIX — aucune ligne « Dorian Frei » dans le "
       + "tableau Lohn-Monat 09/2026 (aucun Einsatz/Ist-Zeit reel ce mois pour lui). Le verrou documentaire "
       + "(dokumentSperre, corrige) protege desormais une porte reelle (verifie au banc par le correcteur, 13 "
       + "tests verts), mais SANS LIGNE SALARIALE il n'a rien a proteger a l'ecran : cette cellule reste NON "
@@ -510,7 +510,7 @@ const s24 = {
 
     o.mesure("s24c_bilan", { motif: "Baseline S24 reconfirmee apres reconstruction (Frei reste GESPERRT sur le "
       + "document perime). Le coeur du fix (dokumentSperre bloque reellement la Freigabe, motif nommant le type "
-      + "et la date) reste NON LU A L'ECRAN pour Daniel Frei : structurellement, aucune ligne Lohn-Monat n'existe "
+      + "et la date) reste NON LU A L'ECRAN pour Dorian Frei : structurellement, aucune ligne Lohn-Monat n'existe "
       + "pour lui en 09/2026 (aucun Einsatz reel), et la produire exigerait de semer un mois complet de travail "
       + "(Schicht posee sur un Kasten, confirmee, marquee durchgeführt — chaine dont le geste d'ecran n'est "
       + "documente par AUCUNE sonde du depot, hors budget de ce lot de 3 scenarios en 60 minutes). Cellule NON "

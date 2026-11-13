@@ -36,7 +36,7 @@
 //  ------------------------------------------------------------
 //  CE QUE CE LOT S INTERDIT, ET POURQUOI IL S EN INTERDIT AUTANT.
 //
-//  Ordre de Wilfrid du 13.09 : « ne pas effacer les donnees de test ». Le
+//  Ordre de Proprietaire du 13.09 : « ne pas effacer les donnees de test ». Le
 //  staging porte la campagne VT2609 jouee sur quatorze jours, et quatorze
 //  autres lots du bloc BE la relisent. Or LES DIX FONCTIONS DE CE LOT SONT
 //  PRESQUE TOUTES DESTRUCTRICES quand on les pointe sur un objet trouve :
@@ -278,7 +278,7 @@ const ROLLE_LABEL = {
  *  l index prefere ne colle pas, on cherche la premiere ligne qui porte cette
  *  meme signature. IL N Y A PAS DE TROISIEME REPLI, et c est une correction :
  *  « la premiere ligne sans surcharge » annulait tout l argument ci-dessus.
- *  Si `berichte_lesen` porte deja une surcharge (Wilfrid, un lauf precedent,
+ *  Si `berichte_lesen` porte deja une surcharge (Proprietaire, un lauf precedent,
  *  une autre voie), la premiere ligne sans surcharge est l index 0, `plan`, et
  *  la recette accordait alors le droit d ecrire l EINSATZTABELLE au premier
  *  profil libre venu, le temps de deux ecritures — pendant lesquelles une
@@ -1086,7 +1086,7 @@ async function maSichern(page, o, name, mail) {
     //  COMPTE, pas une identite. Or `add()` ecrit par
     //  `mitarbeiterSchreiben(frisch => ({...frisch, mitarbeiter:[...frisch
     //  .mitarbeiter, m]}))`, donc sur l etat FRAIS du serveur : si une autre
-    //  voie (JOSAN_V10_VOIES=3) ou la fenetre de Wilfrid pose une fiche dans
+    //  voie (JOSAN_V10_VOIES=3) ou la fenetre de Proprietaire pose une fiche dans
     //  le meme intervalle, la table gagne bien exactement une ligne — mais la
     //  derniere n est pas la notre. La recette renommait alors un M01..M15 de
     //  la campagne, et `master-mitarbeiter-crud` enchainait en le SUPPRIMANT

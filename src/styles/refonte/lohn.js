@@ -5,24 +5,24 @@
 //   58  .rf-lohn-monat            LohnBereich/MonatTab (onglet « Lohn-Monat ») et App.jsx#LohnMonatView (.rf-lohn-monat-alt)
 //   59  .rf-lohn-auto   racine de LohnBereich (ancre existante, aucune classe ajoutée)
 //   60  .rf-lohnabr               App.jsx#LohnView (racine ; posée avec le marqueur de domaine .rf-lohn, sans règle propre)
-//   61  div:has(> .rf-lohn-zustaendig-loehne)   App.jsx#LohnSaetzeView (classe rf- écrite en dur sur le hint, la racine reste sans classe : ext08/ext08b)
+//   61  div.rf-lohn-zustaendig-loehne (+ ~ frères) App.jsx#LohnSaetzeView (classe rf- écrite en dur sur le hint, la racine reste sans classe : ext08/ext08b)
 //
 // Les sélecteurs d'ancre s'écrivent entre apostrophes : le compteur des ancres littérales (wortlaut-abdeckung) ne compte que les poses
 // d'ancre dans le JSX, et une feuille qui LIT une ancre ne doit pas le faire monter.
-// Tailles : les px EXACTS des planches 58-61 (décision de Wilfrid, 05.11, « px exacts partout » ; banc design.schrift-einheitlich).
+// Tailles : les px EXACTS des planches 58-61 (décision de Proprietaire, 05.11, « px exacts partout » ; banc design.schrift-einheitlich).
 // LOIS DU TERRITOIRE LOHN (styles.js « lohn — premium 05.09 ») tenues : le padding de .sec-b n'est pas touché,
 // 44 px au pouce gardés (toute hauteur réduite vit sous @media(min-width:…)), le régime en cartes sous 620 px
 // garde le dernier mot (paddings de tableau seulement au-dessus de 620 px). Tout est sous @media screen :
 // l'impression garde son papier blanc.
 
-const R61 = "div:has(> .rf-lohn-zustaendig-loehne)";
-const PORTEES = [".rf-lohn-monat", ".rf-lohn-auto", ".rf-lohnabr", R61];
+const R61 = "div.rf-lohn-zustaendig-loehne"; // M3 11.11 : plus de div:has(> …) (invalidation :has, PR-verw-l-06) : le hint est le 1er enfant de la racine → frères (~), même spécificité (0,1,1)
+const PORTEES = [".rf-lohn-monat", ".rf-lohn-auto", ".rf-lohnabr", R61]; const unter = (S, p) => S !== R61 ? [`${S} ${p}`] : p.startsWith(">") ? [`${S} ~ ${p.slice(1).trim()}`, ...(/^[.:[]/.test(p.slice(1).trim()) ? [`${S}${p.slice(1).trim()}`] : [])] : [`${S} ~ ${p}`, `${S} ~ * ${p}`, `${S} ${p}`, ...(/^[.:[]/.test(p) ? [`${S}${p}`] : [])];
 
 // Préfixe chaque sélecteur de la liste par la portée, en clair ET sous [data-theme=dark]
 // (les couches sombres de styles.js portent [data-theme=dark] : la variante préfixée les dépasse).
 const pre = (S, sel) =>
-  sel.split(",").map((p) => p.trim()).filter(Boolean)
-    .map((p) => `${S} ${p},[data-theme=dark] ${S} ${p}`).join(",");
+  (sel.match(/(?:[^,(]|\((?:[^()]|\([^()]*\))*\))+/g) || []).map((p) => p.trim()).filter(Boolean)
+    .flatMap((p) => unter(S, p)).map((f) => `${f},[data-theme=dark] ${f}`).join(",");
 
 // Le langage commun de la planche : carte, en-tête de carte, tableau, puces, boutons, notes.
 const bloc = (S) => {
@@ -54,7 +54,7 @@ ${k(".btn-prim.sm,.btn-ghost.sm")}{border-radius:8px;font-size:12px}
 ${k(".seg2")}{background:var(--grund);border:1px solid var(--linie);border-radius:10px;padding:3px;gap:2px}
 ${k(".seg2 button")}{background:transparent;border-radius:8px;font-size:13px;font-weight:600;color:var(--tx-muted);box-shadow:none}
 ${k(".seg2 button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:var(--sh-1)}
-[data-theme=dark] ${S} .seg2 button.on{background:var(--flaeche-hoch)}
+${unter(S, ".seg2 button.on").map((f) => "[data-theme=dark] " + f).join(",")}{background:var(--flaeche-hoch)}
 /* — mois (pilule « November 2026 ») — */
 ${k(".mp")}{border:1px solid var(--linie);background:var(--grund);border-radius:10px;padding:3px;gap:4px}
 ${k(".mp button")}{border:0;background:transparent;border-radius:8px;color:var(--tinte)}
@@ -140,8 +140,8 @@ ${k(".lohn-pruef .kf-zahlen>.kf-zahl")}{flex:1 1 150px;min-width:0;margin:0;bord
 ${k(".lohn-pruef .kf-zahlen>.kf-zahl:first-child")}{border-left:0}
 ${k(".sec-b>.drow:has(>.ma-punkt)")}{display:grid;grid-template-columns:20px minmax(140px,220px) minmax(84px,max-content) minmax(0,1fr);column-gap:12px;row-gap:2px;align-items:baseline}
 ${k(".sec-b>.drow:has(>.ma-punkt)>.w150")}{width:auto;min-width:0}
-${k(".sec-b>.drow:has(>.ma-punkt)>:nth-child(n+5)")}{grid-column:4}
-${k(".sec-b>.drow:has(>.ma-punkt)>:nth-child(3)")}{justify-self:start;margin-left:0}
+${k(".sec-b>.drow>:nth-child(n+5):is(.ma-punkt,.ma-punkt~*,:has(~.ma-punkt))")}{grid-column:4}
+${k(".sec-b>.drow>:nth-child(3):is(.ma-punkt,.ma-punkt~*,:has(~.ma-punkt))")}{justify-self:start;margin-left:0}
 @media(min-width:621px){
  ${k(".lohn-tbl td.b:first-child")}{min-width:220px}
  ${k(".table-scroll>.tbl:not(.lohn-tbl)>tbody>tr>td.b:first-child")}{min-width:150px}
@@ -156,7 +156,7 @@ ${k(".sec-b>.drow:has(>.ma-punkt)>:nth-child(3)")}{justify-self:start;margin-lef
  ${k(".lohn-pruef .kf-zahlen>.kf-zahl:nth-child(-n+2)")}{border-top:0}
  ${k(".lohn-pruef .kf-zahl b")}{font-size:clamp(17px,5vw,22px)}
  ${k(".sec-b>.drow:has(>.ma-punkt)")}{grid-template-columns:20px minmax(0,1fr) auto}
- ${k(".sec-b>.drow:has(>.ma-punkt)>:nth-child(n+4)")}{grid-column:2/-1}
+ ${k(".sec-b>.drow>:nth-child(n+4):is(.ma-punkt,.ma-punkt~*,:has(~.ma-punkt))")}{grid-column:2/-1}
 }
 /* ---- fin ANKER-css-seite-lohnauto ---- */
 `;

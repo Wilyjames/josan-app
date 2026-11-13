@@ -7,7 +7,7 @@
 //  (bouton activer) · verweigert (bloqué navigateur) ·
 //  unsupported · kein_schluessel / kein_sw / nicht_bereit (serveur pas prêt).
 //
-//  24.09.2026 (chaine push, decision de Wilfrid) : « aktiv » ne se dit plus
+//  24.09.2026 (chaine push, decision de Proprietaire) : « aktiv » ne se dit plus
 //  sur la seule foi du navigateur. getPushStatus relit le serveur (cet
 //  appareil, ce compte) et la chaine de CE monde (horloge, secret, dernier
 //  tour reussi) ; tant que la chaine ne peut rien livrer, la carte le dit
@@ -105,7 +105,7 @@ function PushOptInKern({ toast }) {
   );
 }
 
-// 06.11.2026 · rappels-push P4 (Wilfrid : « ok fait p3 et p4 ») — DIE ZAHL FÜR
+// 06.11.2026 · rappels-push P4 (Proprietaire : « ok fait p3 et p4 ») — DIE ZAHL FÜR
 // DIE VERWALTUNG. Der Server (push_abdeckung, 20261106150350) gibt die Zahlen
 // aller aktiven Konten nur administrator und geschaeftsfuehrung (config.write) ;
 // alle anderen bekommen `alle: null` und sehen hier nichts. Nur Zahlen.

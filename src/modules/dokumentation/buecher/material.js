@@ -1,7 +1,7 @@
 // ============================================================
 //  LE BESTANDSBUCH — le matériel, article par article (12.09.2026). Pur.
 //
-//  ORDRE DE WILFRID (Wortlaut 195) : « Material c'est la documentation de
+//  ORDRE DE PROPRIETAIRE (Wortlaut 195) : « Material c'est la documentation de
 //  tous les matériaux sortis et entrés ». Concept §4.3 : l'objet est
 //  l'ARTIKEL (Bestand am ersten Tag, ses mouvements, Bestand am letzten Tag
 //  et où il se trouve), puis la Baustelle, puis le Mitarbeiter.

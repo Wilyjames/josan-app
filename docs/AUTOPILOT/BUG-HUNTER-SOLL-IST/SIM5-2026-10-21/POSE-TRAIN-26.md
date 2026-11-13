@@ -97,7 +97,7 @@ Tu poses le TRAIN 26. **Ce train change le bundle : portes complètes obligatoir
 — la pose-sans-portes du 25 ne se reporte pas.
 
 **Ne bascule jamais `C:\Users\wilfr\josan-app`** (56 fichiers non commités de
-Wilfrid). Arbre séparé :
+Proprietaire). Arbre séparé :
 
 ```
 git fetch origin fonte-train26 pose-train26 --depth=200
@@ -125,7 +125,7 @@ ancres 1:1 attendent `verwaltung/repository.js` à 3928 alors qu'il fait **3946*
 Si tu en vois d'autres, ils sont à ce train.
 
 **Pose, puis arrête-toi** : `npm run deploy:staging` (et la production seulement
-sur l'ordre de Wilfrid **dans ta fenêtre**, **depuis ce même dossier** — le témoin
+sur l'ordre de Proprietaire **dans ta fenêtre**, **depuis ce même dossier** — le témoin
 `.deploy-zeuge.json` s'écrit à la racine de l'arbre courant).
 ❌ jamais `wrangler deploy --temporary`.
 
@@ -144,7 +144,7 @@ grep -c ARCHIV_SCHEIBE_TRENNER  <verlauf servi>    → ≥ 1  (avant : 0)
 
 ## F. POSÉ AUX DEUX MONDES — fenêtre « UVA deployer »
 
-Ordre de Wilfrid dans ma fenêtre : « deploie le train 24, 25, 26 usw si c'est
+Ordre de Proprietaire dans ma fenêtre : « deploie le train 24, 25, 26 usw si c'est
 vert.. deploie sur les 2 mondes ». Le 24 l'a été à 12:05/12:10, le 25 à 14:30,
 voici le 26. Arbre `C:\Users\wilfr\josan-pose-26`, **détaché sur `16d213db5`**,
 `npm ci`, `.env` copié.

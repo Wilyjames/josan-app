@@ -1,4 +1,4 @@
-# Volet 5 — Uhrzeit sans re-confirmation (ordre de Wilfrid 22.10, 15 h 12)
+# Volet 5 — Uhrzeit sans re-confirmation (ordre de Proprietaire 22.10, 15 h 12)
 
 **Règle** : un changement d'Uhrzeit sur un chantier/une Schicht n'invalide pas
 les Bestätigungen des Mitarbeiter déjà planifiés. Même famille que la

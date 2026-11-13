@@ -41,7 +41,7 @@ describe("n°423 — un nom en cours de frappe n'est pas un inconnu", () => {
   //  qui reconnaissait le préfixe et rendait la main, plus un `StabilesFeld`
   //  qui gardait le texte. Il tenait, et il a tenu treize mois.
   //
-  //  Wilfrid (clause 241 ③) : « Quand on choisit le nom dans la liste
+  //  Proprietaire (clause 241 ③) : « Quand on choisit le nom dans la liste
   //  déroulante en tapant le nom ça ne doit plus faire de fehler .. en
   //  ecrivant ca doit proposer le nom correspondant dans la liste
   //  deroulante ». W3 attaque donc la CAUSE au lieu du symptôme : le champ

@@ -15,7 +15,7 @@
          coque dans la rangee ; au bureau la coque la garde en tete d ecran. */}
 -    {telefon&&josanBand?<DispoFalte k="josan" telefon titel={tt("Josan denkt mit")} zahl={josanBandZahl}>{josanBand}</DispoFalte>:null}
 +    {telefon&&josanBand?<DispoFalte k="josan" telefon titel={tt("Josan denkt mit")} zahl={josanBandZahl}>{josanBand}</DispoFalte>:null}{zwillingWocheAn()?<DispoFalte k="zwilling" telefon={telefon} titel={tt("Diese Woche prüfen")}><WochePruefen week={week} weeks={data&&data.weeks} sd={data&&data.stammdaten} verf={verf} antraege={antraege} qualis={qualis}/></DispoFalte>:null/* SMART CH9 (12.11.) : AUS = rien */}
-     {rechtOderStandard("sonder.plan_lohnschaetzung",drole||"",["master","chefin"]/* G40 Wilfrid 09.11 : EL sans salaires */)&&(()=>{
+     {rechtOderStandard("sonder.plan_lohnschaetzung",drole||"",["master","chefin"]/* G40 Proprietaire 09.11 : EL sans salaires */)&&(()=>{
        // CORRECTION 08.08 (S001, navigateur) : ce bandeau annonce des heures
        // « GEPLANT » et un Lohn ESTIME — deux chiffres de PLANIFICATION. Le
 @@ -12227,7 +12227,7 @@

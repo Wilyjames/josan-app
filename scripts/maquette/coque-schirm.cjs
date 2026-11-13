@@ -15,7 +15,7 @@ const [, , png, uhr, tab = "heute", w = "390", port = "5173", echelle = "1"] = p
   await p.waitForSelector(".maapp", { timeout: 60000 });
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(2500);
-  // L'app s'ouvre sur Plan (décision de Wilfrid) : on passe à l'onglet voulu par la barre du bas, comme un doigt.
+  // L'app s'ouvre sur Plan (décision de Proprietaire) : on passe à l'onglet voulu par la barre du bas, comme un doigt.
   const wort = { heute: "Heute", plan: "Plan", stunden: "Stunden", team: "Team", tank: "Tank", material: "Material" }[tab] || tab;
   const knopf = p.locator(".tabbar button, .mx-tabbar button, nav button").filter({ hasText: new RegExp("^\\s*" + wort) }).last();
   if (await knopf.count()) await knopf.click();

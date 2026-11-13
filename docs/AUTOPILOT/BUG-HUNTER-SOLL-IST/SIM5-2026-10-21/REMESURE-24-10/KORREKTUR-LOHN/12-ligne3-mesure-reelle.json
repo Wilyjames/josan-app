@@ -6,8 +6,8 @@
  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
  "t0": "2026-10-25T07:51:33.454Z",
  "build_servi": "index-C6paDQ0l.js",
- "decision_source_primaire": "origin/d2-decision-ligne3 @ 1ae75edb8 — DECISIONS/LIGNE-3-SCHICHT-CONFIRMEE-NON-REALISEE.md (verbatim de Wilfrid, 25.10 ~08h05 UTC)",
- "ce_que_je_ne_mesure_pas_et_pourquoi": "la section « Conséquences » de ce document demande de mesurer « statusWirkung paie PLEIN une Schicht confirmée non réalisée ». Cette phrase n'est pas de Wilfrid et elle est bâtie sur une affirmation de MON RENDU que j'ai RÉTRACTÉE : la règle existe, en amont, dans la Durchführung (woche.js:835-847 + NICHT_DURCHGEFUEHRT, woche.js:59, Wortlaut 24.07). Mesurer cela serait mesurer un fantôme.",
+ "decision_source_primaire": "origin/d2-decision-ligne3 @ 1ae75edb8 — DECISIONS/LIGNE-3-SCHICHT-CONFIRMEE-NON-REALISEE.md (verbatim de Proprietaire, 25.10 ~08h05 UTC)",
+ "ce_que_je_ne_mesure_pas_et_pourquoi": "la section « Conséquences » de ce document demande de mesurer « statusWirkung paie PLEIN une Schicht confirmée non réalisée ». Cette phrase n'est pas de Proprietaire et elle est bâtie sur une affirmation de MON RENDU que j'ai RÉTRACTÉE : la règle existe, en amont, dans la Durchführung (woche.js:835-847 + NICHT_DURCHGEFUEHRT, woche.js:59, Wortlaut 24.07). Mesurer cela serait mesurer un fantôme.",
  "ecart_reformule": "une Schicht confirmée, passée, SANS constat (durchfuehrungStatus rend « offen », woche.js:53) et SANS statut est payée PLEIN, Zuschläge compris — alors que la décision dit « se résout TOUJOURS en l'un des trois ». La règle n'est pas absente : la RÉSOLUTION n'est pas forcée. Famille déjà connue de la maison : woche.js:837-845 raconte un garde-fou du Prüfassistent dormant depuis sa naissance, qui laissait « un mois plein d'heures jamais constatées se clôturer sans un mot ».",
  "arrivee": {
   "ok": true,

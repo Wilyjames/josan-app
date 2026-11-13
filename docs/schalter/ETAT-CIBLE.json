@@ -54,6 +54,14 @@
   },
   {
    "quelle": "c15",
+   "cle": "e21_02",
+   "prod": false,
+   "staging": false,
+   "fiche": "docs/schalter/verlauf-antraege-wie-bildschirm.md",
+   "migration": "20261112418650_m2_verlauf_antraege_wie_bildschirm.sql"
+  },
+  {
+   "quelle": "c15",
    "cle": "e22_12",
    "prod": true,
    "staging": true,
@@ -265,6 +273,15 @@
    "staging": null,
    "fiche": "docs/schalter/app-state-stempel.md",
    "migration": "20261111426000_s_rt_app_state_stempel_server.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "arbeitsunfall:foto_nur_verbandbuch",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/arbeitsunfall-foto-nur-verbandbuch.md",
+   "migration": "20261113432250_fix_arbeitsunfall_01_foto_nur_verbandbuch.sql"
   },
   {
    "quelle": "read_from",
@@ -586,6 +603,15 @@
    "staging": null,
    "fiche": "docs/schalter/lohn-freigabe-monat-garde.md",
    "migration": "20261111420900_s_lohn_freigabe_monat_garde_schalter.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "ma:arbeitsunfall",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/ma-arbeitsunfall.md",
+   "migration": "20261113432240_t01_arbeitsunfall_verbandbuch.sql"
   },
   {
    "quelle": "read_from",
@@ -1043,6 +1069,15 @@
   },
   {
    "quelle": "read_from",
+   "cle": "db:pflichten",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/db-pflichten.md",
+   "migration": "20261112431100_m2_t38_r9_re_nur_mit_ln.sql"
+  },
+  {
+   "quelle": "read_from",
    "cle": "planung:monat_zu_server",
    "prod": null,
    "staging": null,
@@ -1097,6 +1132,15 @@
   },
   {
    "quelle": "read_from",
+   "cle": "lohn:abrechnung_nur_lohn",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/lohn-abrechnung-nur-lohn.md",
+   "migration": "20261112431400_m2_lohn_abrechnung_nur_lohn_schalter.sql"
+  },
+  {
+   "quelle": "read_from",
    "cle": "dokumente:archiv_ohne_warten",
    "prod": null,
    "staging": null,
@@ -1112,6 +1156,78 @@
    "valeur_ein": "an",
    "fiche": "docs/schalter/verlauf-lohn-verdeckt.md",
    "migration": "20261112431350_m2_verlauf_lohn_verdeckt.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "buero:alter_monat_sperre",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/buero-alter-monat.md",
+   "migration": "20261113432280_a2_buero_alter_monat_sperre.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "verlauf:antraege_wie_bildschirm",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/verlauf-antraege-wie-bildschirm.md",
+   "migration": "20261112418650_m2_verlauf_antraege_wie_bildschirm.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "funktion.code_normalisieren",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/funktion-code-normalisieren.md",
+   "migration": "20261111429860_m2_n473_funktions_code_alte_schreibweisen.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "plan.sperre_serveur",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/plan-sperre-serveur.md",
+   "migration": "20261111429900_m2_plansperre_serveur.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "plansperre.je_funktion",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/plansperre-je-funktion.md",
+   "migration": "20261111429900_m2_plansperre_serveur.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "josan.gedaechtnis",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/josan-gedaechtnis.md",
+   "migration": "20261112431320_josan_gedaechtnis.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "dokumente:ma_beteiligt_schluessel",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/dokumente-ma-beteiligt-schluessel.md",
+   "migration": "20261113432390_m2_dokumente_kopf_beteiligt_spalte.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "nk:zweite_meldung",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/nk-zweite-meldung.md",
+   "migration": "20261113432270_g20_nk_zweite_meldung_ergaenzt.sql"
   }
  ]
 }

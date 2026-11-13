@@ -86,7 +86,7 @@
 //     §2, avec sa date de fin ;
 //   · une formation dont le thème ne le nomme pas → elle est citée, et
 //     `funktionBekannt: false` dit que le lien formation → titre n'est pas une
-//     donnée saisie. C'est la question posée à Wilfrid dans le rapport.
+//     donnée saisie. C'est la question posée à Proprietaire dans le rapport.
 //
 //  ────────────────────────────────────────────────────────────────────
 //  AUCUNE ÉCRITURE. « Une simulation ne modifie pas le réel » (§8). Ce fichier

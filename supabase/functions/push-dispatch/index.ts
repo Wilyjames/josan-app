@@ -1,6 +1,6 @@
 // Edge Function "push-dispatch" — fan-out Web Push VAPID (PLAN-V2 §5, phase P2).
 //
-// 24.09.2026, decision de Wilfrid (« Construire la chaine ») — L HORLOGE.
+// 24.09.2026, decision de Proprietaire (« Construire la chaine ») — L HORLOGE.
 // L appel vient de pg_cron, par la fonction SQL public.push_uhr_ticken
 // (migrations 20260925090000 et 20260925090100) : une minute au plus apres
 // qu un avis attend un appareil connu, ou toutes les quinze minutes pour une

@@ -2,7 +2,7 @@
 //  Wortlaut 232 : le Gate Sweep à zéro rouge est la moitié de la clause (l autre moitié, le registre des pages à 100 %, vit dans seiten-abdeckung).
 //  GATE SWEEP DES PORTES DE REPOSITORY — le bloc BF du cahier, au banc.
 //
-//  POURQUOI CE FICHIER EXISTE (ordre de Wilfrid, 11.09.2026). Le cahier
+//  POURQUOI CE FICHIER EXISTE (ordre de Proprietaire, 11.09.2026). Le cahier
 //  V10 (docs/AUTOPILOT/VT2609/CAHIER-V10-14-TAGE.md, §16 bloc BF) nomme un
 //  « Gate Sweep des 604 Repository Gates » et ses onze contrôles. Jusqu'à
 //  ce jour il n'existait NULLE PART : ni dans src/, ni dans un banc, ni à
@@ -10,7 +10,7 @@
 //  (scripts/v10/schirm/proben/rz-frei-master.schirm.mjs, geste du 07.10 :
 //  « aucun composant ne porte 604 portes … non tentés »). Un contrôle que
 //  personne ne peut ni jouer ni lire n'est pas un contrôle : c'est une
-//  phrase dans un document. Wilfrid a tranché : les deux registres du
+//  phrase dans un document. Proprietaire a tranché : les deux registres du
 //  cahier doivent EXISTER et se LIRE À L'ÉCRAN, dans l'app, par le Master.
 //
 //  CE QUE CE BANC FAIT. Il énumère les PORTES de la maison — les méthodes

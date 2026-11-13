@@ -23,7 +23,7 @@ import { materialRepository } from "../repository.js";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 afterEach(() => { setVerlaufAkteur(null); setDemo(false); });
 
@@ -52,7 +52,7 @@ describe("REJEU n°158 · material", () => {
   //  et révocable », avec ce mot exact — « si quelqu'un l'y ajoute un jour, ce
   //  banc rougira et il faudra LE DIRE, pas le laisser glisser ». Voici le dit.
   //
-  //  CE QUI LE RENVERSE : l'ordre de Wilfrid du 11.09.2026 — « l'app doit être
+  //  CE QUI LE RENVERSE : l'ordre de Proprietaire du 11.09.2026 — « l'app doit être
   //  programmée de telle sorte que TOUT soit documentable », et la
   //  documentation d'une Abteilung « doit couvrir tout ce qui s'est fait
   //  pendant le travail et tous les détails ». La sortie et le retour de
@@ -70,7 +70,7 @@ describe("REJEU n°158 · material", () => {
   //
   //  LE REVENIR EN ARRIÈRE TIENT EN UNE LIGNE : retirer le `logEreignis` de
   //  `material/repository.js#bewegungBuchen` et remettre `toBe(0)` ci-dessous.
-  //  Ce choix appartient à Wilfrid ; ce banc le garde visible dans les deux
+  //  Ce choix appartient à Proprietaire ; ce banc le garde visible dans les deux
   //  sens.
   // ============================================================
   it("une BEWEGUNG est dans les DEUX journaux : celui du module ET le Verlauf central", async () => {
@@ -78,7 +78,7 @@ describe("REJEU n°158 · material", () => {
       { rolle: "material", name: "Nachspiel-Helm", kategorie: "psa", bestand: 10 });
     const { res, neu } = await gespielt(() => materialRepository.bewegungBuchen(
       { artikelId: a.id, typ: "ausgabe", baustelle: "B1", menge: 2,
-        wer: "Wilfrid", empfaenger: "Anna", empfaengerId: "ma-1" }));
+        wer: "Proprietaire", empfaenger: "Anna", empfaengerId: "ma-1" }));
     expect(res && res.id, "aucun mouvement posé — le banc ne mesure rien").toBeTruthy();
     // ① le mouvement EXISTE, et se relit dans le magasin du module.
     const S = await sGet("state:material", null);
@@ -88,7 +88,7 @@ describe("REJEU n°158 · material", () => {
     const ligne = neu.find((e) => e.aktion === "ausgabe_gebucht");
     expect(ligne, "la sortie de matériel est redevenue muette au Verlauf central").toBeTruthy();
     expect(ligne.domaene).toBe("material");
-    expect(ligne.akteur, "la ligne ne nomme pas qui a sorti le matériel").toBe("Wilfrid");
+    expect(ligne.akteur, "la ligne ne nomme pas qui a sorti le matériel").toBe("Proprietaire");
     expect(ligne.details.artikel).toBe("Nachspiel-Helm");
     expect(ligne.details.menge).toBe(2);
     expect(ligne.details.baustelle).toBe("B1");
@@ -99,9 +99,9 @@ describe("REJEU n°158 · material", () => {
     const a = await materialRepository.inventarSpeichern(
       { rolle: "material", name: "Nachspiel-Kelle", kategorie: "sonstiges", bestand: 6 });
     await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe",
-      baustelle: "B1", menge: 3, wer: "Wilfrid", empfaenger: "Anna", empfaengerId: "ma-1" });
+      baustelle: "B1", menge: 3, wer: "Proprietaire", empfaenger: "Anna", empfaengerId: "ma-1" });
     const { neu } = await gespielt(() => materialRepository.bewegungBuchen(
-      { artikelId: a.id, typ: "rueckgabe", baustelle: "B1", menge: 3, wer: "Wilfrid" }));
+      { artikelId: a.id, typ: "rueckgabe", baustelle: "B1", menge: 3, wer: "Proprietaire" }));
     expect(neu.map((e) => e.aktion)).toContain("rueckgabe_gebucht");
     expect(neu.map((e) => e.aktion)).not.toContain("ausgabe_gebucht");
   });

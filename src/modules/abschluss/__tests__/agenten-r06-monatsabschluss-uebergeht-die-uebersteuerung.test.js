@@ -45,7 +45,7 @@
 //  — la garde ne juge QUE l'appelant qui se nomme (l.23, « rolle &&
 //  … »). Un appelant qui omet `rolle` ferme le mois sans être jugé.
 //  L'audit G17 le dit lui-même en commentaire ; c'est une porte laissée
-//  ouverte volontairement, elle revient donc à Wilfrid.
+//  ouverte volontairement, elle revient donc à Proprietaire.
 //
 //  RÈGLE MÉTIER — oui pour ④ (une garde facultative est une décision).
 //  Non pour ①-③ : la table dit qu'elle est réglable, et deux étages sur
@@ -60,13 +60,13 @@
 //  (`oeffnen`), et les deux passent `rolle: drole`. Deux conséquences :
 //   · un garde-fou SAIN épingle ce fait — le jour où une source de l'app
 //     ferme un mois sans se nommer, ce banc rougit ;
-//   · ⑥ reste à Wilfrid, mais il ne mesure plus le TEXTE du dépôt
+//   · ⑥ reste à Proprietaire, mais il ne mesure plus le TEXTE du dépôt
 //     (`/rolle = null/`, qui pinçait l'écriture et non la porte : une garde
 //     rendue obligatoire peut très bien garder ce défaut de paramètre). Il
 //     mesure désormais LA PORTE, exercée : un appelant nu ferme le mois, et
 //     un appelant nu ROUVRE un mois figé — c'est la seconde qui manquait.
 //
-//  03.09.2026, matin — WILFRID TRANCHE (Q29). « La garde du dépôt de clôture
+//  03.09.2026, matin — PROPRIETAIRE TRANCHE (Q29). « La garde du dépôt de clôture
 //  devient OBLIGATOIRE : un appel sans rôle est refusé comme un profil non
 //  autorisé » (docs/AUTOPILOT/V10/ENTSCHEIDUNGEN-31-2026-09-03.md, Q29). Le
 //  dépôt porte la garde en tête de `rolleFehler` (repository.js l.44-49) et
@@ -123,7 +123,7 @@ beforeEach(() => {
 });
 
 describe("R06 · garde-fou du banc — les deux étages sont bien ceux-là", () => {
-  // 02.09.2026 — décision de Wilfrid, les 245 : « la porte du mois lit le
+  // 02.09.2026 — décision de Proprietaire, les 245 : « la porte du mois lit le
   // réglage de la matrice (troisième argument de darfSchreiben /
   // rechteDienst.darf) aux deux étages ». Ces deux garde-fous PROTÉGEAIENT
   // l'ancienne règle : ils vérifiaient mot pour mot que la question était
@@ -177,7 +177,7 @@ describe("R06 · garde-fou du banc — les deux étages sont bien ceux-là", () 
 });
 
 describe("R06 · le Monatsabschluss et la matrice réglable", () => {
-  // RÉPARÉ le 02.09.2026 (décision de Wilfrid, les 245). Les deux étages
+  // RÉPARÉ le 02.09.2026 (décision de Proprietaire, les 245). Les deux étages
   // passent la surcharge : repository.js `rolleFehler(rolle, schreibRechte)`
   // et MonatsAbschluss.jsx `rechteDienst.darf("abschluss", drole || "",
   // schreibRechte)`. ①②③④⑤ sont redevenus des `it` ordinaires.
@@ -223,8 +223,8 @@ describe("R06 · le Monatsabschluss et la matrice réglable", () => {
     })).rejects.toThrow(/Geschäftsführung/);
   });
 
-  // ⑥ ÉTAIT UN DÉFAUT À WILFRID (question 17), IL EST TRANCHÉ.
-  // 03.09.2026 — WILFRID TRANCHE (Q29, docs/AUTOPILOT/V10/
+  // ⑥ ÉTAIT UN DÉFAUT À PROPRIETAIRE (question 17), IL EST TRANCHÉ.
+  // 03.09.2026 — PROPRIETAIRE TRANCHE (Q29, docs/AUTOPILOT/V10/
   // ENTSCHEIDUNGEN-31-2026-09-03.md) : « Obligatoire : un appel sans rôle est
   // refusé comme un profil non autorisé. » Le dépôt ne dit plus « la rolle
   // reste FACULTATIVE » : `rolleFehler` (repository.js l.44) commence par

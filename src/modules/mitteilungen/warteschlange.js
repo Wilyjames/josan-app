@@ -27,7 +27,7 @@
 // ============================================================
 import { kannBearbeiten, vorschussBetragSichtbar } from "../antraege/logic.js";
 import { abwesenheitUnentschieden } from "../abwesenheit/logic.js";
-import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; import { anfragenNurMitRechtAn } from "./schalter.js";
 import { darfSchreiben, msgTopic } from "../../lib/roles.js";
 import { kwVon } from "../gemeinsam/modulNavigation.js"; import { euro, zahlAusDe } from "../../lib/format.js"; import { berlinTag } from "../../lib/dates.js";
 
@@ -59,7 +59,7 @@ const SONSTIGE_ERLEDIGT = new Set(["abgelehnt", "abgezogen", "umgesetzt", "entfa
  * Rechte : Ansicht im Menü (`ansichten`) und, wo die Domäne eines hat, das
  * Entscheidungsrecht. Nie weiter als der Schirm, auf den « Öffnen » führt.
  */
-export function sichtbareArten({ drole, ansichten = [], schreibRechte = null, ohneMaFaden = false } = {}) {
+export function sichtbareArten({ drole, ansichten = [], schreibRechte = null, ohneMaFaden = false, nurMitRecht = anfragenNurMitRechtAn() } = {}) {   // FAUTE-A2-partiels-03 : interrupteur AUS komm:anfragen_nur_mit_recht
   const d = clean(drole);
   if (!d) return [];
   const hat = (v) => Array.isArray(ansichten) && ansichten.includes(v);
@@ -69,9 +69,9 @@ export function sichtbareArten({ drole, ansichten = [], schreibRechte = null, oh
     antrag: hat("antr") && (kannBearbeiten(d, "sonstige") || kannBearbeiten(d, "tausch") || kannBearbeiten(d, "vorschuss")),
     kraftstoff: hat("fuel") && rechtOderStandard("kraftstoff.bearbeiten", d, ["master", "chefin", "kraftstoff"]),
     material: hat("material") && darfSchreiben("material", d, schreibRechte),
-    ln: hat("ln"),
+    ln: hat("ln") && (!nurMitRecht || darfSchreiben("ln", d, schreibRechte)),
     unterkunft: hat("unterkunft"),
-    stellungnahme: hat("notation"),
+    stellungnahme: hat("notation") && (!nurMitRecht || darfSchreiben("notation", d, schreibRechte)),
   };
   return ART_REIHE.filter((a) => darf[a]);
 }
@@ -101,7 +101,7 @@ export function wartetSeitText(seit, jetzt = new Date()) {
   return tage === 1 ? "seit 1 Tag" : `seit ${tage} Tagen`;
 }
 
-/** ANFR-1 (09.11.2026 · Wilfrid : « le texte doit être plus premium… mieux
+/** ANFR-1 (09.11.2026 · Proprietaire : « le texte doit être plus premium… mieux
  *  dargestellt ») : DIE DAUER ALLEIN, für die Zeile — « eben », « 12 Min. »,
  *  « 3 Std. », « 1 Tag », « 20 Tage ». Der ganze Satz (`wartetSeitText`)
  *  bleibt im `aria-label` : kürzer im Auge, gleich für den Schirmleser. */
@@ -222,7 +222,7 @@ function ausAntraegen(antraege, drole, jetzt) {
 
 const SONSTIGE_WORT = { tausch: "Schichttausch", vorschuss: "Vorschuss" };
 
-function ausSonstigen(antraege, drole, jetzt) {
+const isoTagOderNull = (x) => (typeof x === "string" && /^\d{4}-\d{2}-\d{2}/.test(x) ? x : null); function ausSonstigen(antraege, drole, jetzt) {   // FAUTE-A2-partiels-02 (audit 13.11) : `schichtRef.tag` est l'INDEX du jour (0-6, App.jsx:9388), pas une date — `Date.parse("3")` tombait en 2001 et classait « Dringend ». Seule une date AAAA-MM-JJ est une échéance.
   return (antraege || []).filter((a) => a && !a.geloescht && !a.deletedAt
     && !SONSTIGE_ERLEDIGT.has(clean(a.status)) && !WARTET_AUF_ANDERE.has(clean(a.status)) && kannBearbeiten(drole, a.typ))
     .map((a) => {
@@ -234,7 +234,7 @@ function ausSonstigen(antraege, drole, jetzt) {
         id: `sonstig:${a.id}`, maName: a.name, maId: a.mitarbeiterId || null,
         titel: (SONSTIGE_WORT[a.typ] || "Antrag") + (genehmigt ? " · genehmigt, Umsetzung offen" : ""),
         detail: [betrag, clean(a.grund)].filter(Boolean).join(" · "),
-        baustelle: ref.baustelle || "", seit: a.createdAt || null, faellig: ref.tag || ref.datum || null,
+        baustelle: ref.baustelle || "", seit: a.createdAt || null, faellig: isoTagOderNull(ref.datum) || isoTagOderNull(ref.tag),
         ziel: { view: "antr" }, aktionen: [{ id: "oeffnen", label: genehmigt ? "Umsetzen" : "Entscheiden", ziel: "antr" }],
       }, jetzt);
     });
@@ -295,7 +295,7 @@ export function sortiereWarteschlange(zeilen) {
 }
 
 /**
- * ANFR-1 : DIE BÄNDER DER SCHLANGE — « mieux sortiert » (Wilfrid, 09.11.2026).
+ * ANFR-1 : DIE BÄNDER DER SCHLANGE — « mieux sortiert » (Proprietaire, 09.11.2026).
  * Die Disposition liest von oben nach unten : was überfällig ist, dann was
  * diese Woche fällig wird, dann das Neue. Die Reihenfolge INNERHALB eines
  * Bandes bleibt die der Schlange (das Älteste vorn) — nichts wird umgestellt,
