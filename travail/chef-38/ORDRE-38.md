@@ -298,3 +298,4 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 - 27 · verw-c @95fff9325c : nav37b (…g2mi) 286/287 (④ = ee18), 0 tentative → VERT COMPLET (reste liens ⑧ au gel).
 - 36 · gemeldet390 : M2.s-wagons37b a pris (…iq0m), tête @544c139639, merge à blanc PROPRE, ni styles.js ni App.jsx ; bancs en cours.
 - 16 · a2-durch @427a1caba3 : NON s-lib37 (M1 13:22Z) : ketten/repository.js l.728, l'appel glockeFuerFehlendeFreigabe est APRÈS un « // » (en commentaire) → sous EIN la cloche ne part jamais. Correctif : le code AVANT le commentaire + banc neuf « cloche part sous EIN, pas sous AUS ». liens ⑧ (4 liens neufs) : régénération au gel par moi, s'il reste rouge → a2-durch sort. Puis nouvelle relecture s-lib37.
+- 27 · verw-c : RENDU COMPLET (…oldg) ; seul neuf = liens ⑧ attendu (gel).
