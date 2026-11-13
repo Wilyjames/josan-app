@@ -1021,7 +1021,7 @@
    "staging": null,
    "valeur_ein": "an",
    "fiche": "docs/schalter/doku-bautagebuch.md",
-   "migration": "20261112418470_t48_bautagebuch_eintrag.sql"
+   "migration": "20261113432260_t48_bautagebuch_eintrag.sql"
   },
   {
    "quelle": "read_from",

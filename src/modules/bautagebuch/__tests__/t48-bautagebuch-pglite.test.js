@@ -1,5 +1,5 @@
 // ============================================================
-//  T48 · BAUTAGEBUCH DE CHANTIER — le serveur (20261112418470) sous un vrai Postgres (PGlite,
+//  T48 · BAUTAGEBUCH DE CHANTIER — le serveur (20261113432260) sous un vrai Postgres (PGlite,
 //  TOUTES les migrations). Rouge sans la migration (aucune porte), vert avec.
 //   ① AUS (sans le schalter) : toute porte refuse, rien n'est écrit
 //   ② le Sakra de la Schicht écrit SA journée ; la Baustelle et le jour viennent du PLAN
@@ -14,7 +14,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, als, KONTEN, code } from "../../../__tests__/team-t2k/_welt.js";
 import { migrationsListe, spielen } from "../../../__tests__/bugs947/l15/_pglite-dekor.js";
 
-const MIG = "20261112418470_t48_bautagebuch_eintrag.sql";
+const MIG = "20261113432260_t48_bautagebuch_eintrag.sql";
 const WOCHE = "KW46-T48";
 // La semaine du plan, forme rangée (lib/woche.js#packWeek) : bloc 0 « Bahnhof Probe » (Anna Sakra,
 // Ben simple MA, le mercredi d = 2) ; bloc 1 « Brücke Muster » (Ben Sakra le même jour).
