@@ -49,3 +49,18 @@ Ouverts : les 73 sondes Chromium vers Google (s-methode) face au « 0 obligatoir
 ## EXPRESS LN PAPIER (prioritaire, ordre M2 04:10Z)
 - a/express-ln-papier-1113 depuis ee18deeb2c (locale), seul wagon : m2/ln-papier-37-1113 (s-wagons37a ; ee18 + @8a4761fffe, conflits résolus comme e9da8a6d86). Le LN papier est RETIRÉ du wagon 37a pour ne pas le monter deux fois.
 - 04:16Z : BLOQUÉ au pré-vol. 2 conflits (BaustellenPostfach.jsx, ln/managementRepository.js : ba-13 du 36 contre LN papier phase 2) → au porteur (merge ee18 dans sa branche).
+
+## ÉTAT 05:25Z (M2.chef-37, compte M1) — a/train37-1113 @606fe3a32c (poussée, ls-remote vérifié)
+MONTÉS (merge --no-ff, pré-vol merge-tree propre, 0 fichier réservé, 0 migration posée touchée, App/styles/roles 22520/21440/1901, 0 signature) :
+- s-methode @1f154915b2 (déjà, e62d14ff0b)
+- ba-19 arbeitsunfall v2 @e843f51ae0 (432240, 432250 neuves ; OUI M1 …26ro)
+- T15 ba-24 @089c43b328
+- T19 M3 @fc5181f2ba (document)
+- W1 M3.vitesse @0cf27a05be
+- W9 + ① M3 css-contraste @67a8f1ccff
+- W11 M3 css-chat-cls @af5d7aff74
+- s-maplan37 @d7075a634c (conflits : LohnBereich.jsx l.19 union d'import ; WORTLAUT-ABDECKUNG + LIENS-LAUF-4 refaits par leurs instruments)
+- s-secu37 @b391b37838 (s-secu37 + banc ⑤)
+4 bis de l'union : À FAIRE (après l'express LN, qui passe en premier).
+ATTENDUS : T04 ba-12 @1c7c0eeb18 (4 bis + nav37 à finir ; porte neuve → régénération Gate Sweep par chef-37) ; t03 ba-18 @e9b408e4c0 (RENDU …7zja : liens ⑧ neuf structurel → kette.sh, examen chef-37) ; uk-06/07 @b7925f6002 (4 bis/nav) ; s-droits37 @5138c37d5a (suite partielle, 431410 attend OUI M1) ; s-lib37 @30551c3e8f (partiel) ; s-wagons37a @7083743689 / 37b @c73b739f6a (suites à relancer) ; s-rouges37 @9c6995d749 (2 rouges restent) ; s-noms37 @1f6aa2c056 (1 rouge neuf BLOQUÉ) ; s-ki37 @3af1091e43 (suite à relancer) ; s-lohn04 @63369b1187 (bancs non finis) ; s-chat37 ; T24 @28120c988c (partiel) ; a2-* (4 bis à faire ; a2-partiels casse liens ⑧) ; ba-20, ba-21, ba-22, ba-23 (pas de RENDU).
+REFUSÉS : G20 (A.mig FILE-37 v1 : NON).
