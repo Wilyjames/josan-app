@@ -277,3 +277,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
   - Déploiement : deploy:beide rc=0 ; 139 assets ; les 3 URL servent index-DYtMpDKk.js. Le build de contrôle de chef-36 (index-BwBXCaT-.js) a été fait sous le piège, avec d'autres variables : c'est pourquoi le hash diffère, avec le même nombre d'assets.
   - Anon : 401 (app_config, profiles). err24 avant : 0 erreur d'app.
   - Le relevé err24 de 15 min reste à faire, vers 04:01Z.
+  - 04:05Z (13.11) M2 : err24 de 15 min après le 36 (24 min de journal) : 0 erreur d'app. Les 2 lignes « permission denied » (app_config, profiles) sont les sondes anon de M2, c'est-à-dire le 401 attendu. TRAIN 36 CLOS.
