@@ -12,7 +12,7 @@ import { describe, it, expect, beforeAll } from "vitest";
 import { weltAufbauen, als } from "../audit-droits/_welt.js";
 import fs from "node:fs";
 import path from "node:path";
-// v4 : la migration 20261113432210 (numéro d'A.mig) ; son amorçage ① est rejoué après _welt.
+// v4 : la migration 20261113432600 (numéro d'A.mig) ; son amorçage ① est rejoué après _welt.
 const MIGRATION_V4 = fs.readdirSync(path.resolve("supabase/migrations")).filter((f) => /_m2_fuhrpark_fuehrerschein_tl_el_v4\.sql$/.test(f));
 const AMORCE = (() => {
   const s = fs.readFileSync(path.resolve("supabase/migrations", MIGRATION_V4[0]), "utf8");
@@ -95,7 +95,7 @@ async function zeileEinfuegen(tabelle, werte) {
   await db.exec(`insert into public.${tabelle} (${namen.join(",")}) values (${ausdr.join(",")})`);
 }
 
-describe("20261113432210 (v4 de 431500) · permis : TL et EL voient classe et validité, sans numéro ni coûts", () => {
+describe("20261113432600 (v4 de 431500) · permis : TL et EL voient classe et validité, sans numéro ni coûts", () => {
   let vorher, ausSicht, abdruckVorher;
   beforeAll(async () => {
     db = await weltAufbauen();

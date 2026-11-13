@@ -1,7 +1,7 @@
 # Schalter `read_from["fuhrpark:fuehrerschein_tl_el"]` — Teamleiter und Einsatzleiter sehen Klasse und Gültigkeit, keine Führerscheinnummer und keine Fahrzeugkosten
 
 M2.chef-serveur-2, 12.11.2026. Entscheidung des Inhabers (über M2, 16:00Z): „nur Klasse und Gültigkeit“.
-Migration `20261113432210_m2_fuhrpark_fuehrerschein_tl_el_v4.sql` (v4, M2.s-wagons37a 13.11.2026, Nummer von A.mig, bus …amfv ; 20261112431500 ist zurückgezogen). NICHT GESETZT: M2 macht Staging und Sonde. Ersetzt die v3 `20261112431500` (nie gesetzt, bleibt unverändert auf `m2/fuehrerschein-tl-el-1112`) und die Stufe 1 (`m2/fuehrerschein-maske-1112`, nie gesetzt).
+Migration `20261113432600_m2_fuhrpark_fuehrerschein_tl_el_v4.sql` (v4, M2.s-wagons37a 13.11.2026, Nummer von A.mig, bus …amfv ; 20261112431500 ist zurückgezogen). NICHT GESETZT: M2 macht Staging und Sonde. Ersetzt die v3 `20261112431500` (nie gesetzt, bleibt unverändert auf `m2/fuehrerschein-tl-el-1112`) und die Stufe 1 (`m2/fuehrerschein-maske-1112`, nie gesetzt).
 
 **v4 (Entscheidung M2 03:50Z):** Die v3 vergab die neuen Rechte über eine Funktion „außer teamleiter und einsatzleiter“, die bei jedem Umlegen neu lief: ein Recht hing damit fest am Rollennamen (Rechte-Regel ③, Bank `rechte/rollen-inventar-wache` rot). Die v4 setzt die 13 Zeilen EINMAL als Daten; danach entscheidet allein der Rechte-Editor. `fuhrpark_fs_rechte_ergaenzen()` gibt es nicht mehr, und `fuhrpark_fs_anwenden()` ändert keine Rechte.
 Bank: `src/__tests__/m2-fuehrerschein-tl-el-1112/fuehrerschein-tl-el-pglite.test.js`. v4: mit Migration alle Tests grün (siehe RENDU), dazu ⑧ und ⑧ bis (13 Zeilen, keine Rechteänderung durch das Umlegen, keine Regel nach Rollennamen). AUS entspricht dem heutigen Verhalten, das ist bewiesen.
