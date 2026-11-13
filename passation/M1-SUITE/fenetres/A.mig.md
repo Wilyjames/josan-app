@@ -1,5 +1,5 @@
 # FICHE DE FENÊTRE : A.mig (réécrite à CHAQUE battement ; la dernière version fait foi)
-- Mise à jour : 19:45Z (jumelle compte M4)
+- Mise à jour : 19:50Z (jumelle compte M4)
 - Session : jumelle sur le compte M4 (ancienne session du compte M1 arrêtée après PASSÉ 14:06Z), modèle claude-opus-5-5.
 - Coordinateur : M4 depuis 13:46Z (passation M1, confirmée par M1 13:51Z) ; RENDU, DEMANDE, BLOQUÉ → M4 par le bus.
 - Rôle et lot : relecture des migrations, sondes AVANT/APRÈS et diags, ordre de pose (FILE-37), numéros (travail/NUMEROS.md). Je ne pose JAMAIS ; je ne lis ni la prod ni le staging.
@@ -30,3 +30,4 @@
 - 19:36Z : numéros 39 : 432920 (D3 koord, M2.s-droits37, une seule migration), 432930 (D4 rueckzahlung, M2.a2-droits). Relecture à faire quand les fichiers arrivent.
 - 19:40Z : numéros D5 : 432940 (ex-150500, tel quel OK), 432950 (ex-150700, à refaire sur le corps 418520 : corps périmé).
 - 19:45Z : OUI 432920 (D3, de35df98) et 432930 (D4, 323588df), sondes @68da573548.
+- 19:50Z : 432960 (ex-420600 smart-ki, M2.a2-durch, FILE-39), contenu OK, OUI final après git mv. E7 : M1.a3-sql trie les 32 pré-train, j'attends E7-tri.md.
