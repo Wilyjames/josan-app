@@ -24,6 +24,11 @@ Aide : t34-a (pré-vol et pglite). Migrations : FILE-37 à demander à A.mig qua
 | M1 uk-06/07 (b) | @b7925f6002 | — | — | — | attendu |
 | M1 t03 v2 (ba-18) | ? | — | — | 418420 ? | attendu |
 | M1 autres (ba-19, ba-20 t48-v2, …) | ? | — | — | 418470 ? | attendu |
+| M1 ba-19 arbeitsunfall v2 | m1/ba-19-arbeitsunfall-v2-1113 @e7e28274da | …l8vg, vérif M1 …9228 | — | 418460, 418640 → numéros neufs A.mig (…ahq3) | reçu ; OUI M1 après numéros + nav37 (48) |
+| M1 ba-20 T48 v2 | m1/ba-20-t48-v2-1113 @4231a7dce1 | — | — | 418470 → numéro neuf (…ahq3) | attendu |
+| M1 ba-20 G20 | m1/ba-15-g20-1112 @1c22425b7f | — | — | 418630 → numéro neuf (…ahq3) | attendu |
+| M1 ba-12 T04 | m1/ba-12-t04-t37-1112 @fd11a8f7d1 | — | — | 418410 → numéro neuf (…ahq3) | attendu |
+| M1 T51 Nachtrag-Tracker | m1/t51-w2-1112 @b65b8cf3cb (oublié 35/36, …dwt3) ; ba-21 doit merger ee18 | — | — | aucune (AUS projekte:nachtrag_tracker) | inscrit ; attend RENDU ba-21 |
 | a2-droits-fix | ? | — | — | — | attendu (après) |
 | a2-plan-fix | ? | — | — | — | attendu (après) |
 
