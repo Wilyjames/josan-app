@@ -140,5 +140,6 @@ export function lnPapierMehrfachText(r, tt = (s) => s) {
   if (!r.geschrieben.length && r.schonDa.length) return tt(LN_PAPIER_MEHRFACH_SCHON);
   const z = r.zeitraum || {};
   const n = r.geschrieben.length;
-  return `${tt(LN_PAPIER_MEHRFACH_OK)} ${z.von || ""} – ${z.bis || ""} · ${n} ${n === 1 ? tt("Baustelle") : tt("Baustellen")}`;
+  const de = (iso) => String(iso || "").split("-").reverse().join(".");   // nav37b …yx8x : la date se lit en allemand (13.07.2026), pas en ISO
+  return `${tt(LN_PAPIER_MEHRFACH_OK)} ${de(z.von)} – ${de(z.bis)} · ${n} ${n === 1 ? tt("Baustelle") : tt("Baustellen")}`;
 }
