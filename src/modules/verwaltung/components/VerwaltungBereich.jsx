@@ -12,7 +12,7 @@
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import Verbandbuch from "../../arbeitsunfall/components/Verbandbuch.jsx"; import { ARBEITSUNFALL_SCHALTER } from "../../arbeitsunfall/logic.js"; import { schalterAn as t01SchalterAn } from "../../../data/backendFlag.js";   /* T01 (12.11) : le Verbandbuch, derrière read_from["ma:arbeitsunfall"] */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { allEinsaetze } from "../../../lib/woche.js"; import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
-import { tt } from "../../../i18n.js"; import { montageMelden } from "../montageMeldung.js"; import { sipoAutomatisch, SIPO_AUTO_TEXT } from "../sipo425.js";   // H3 : un abandon du montage se dit
+import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt } from "../../../i18n.js"; import { montageMelden } from "../montageMeldung.js"; import { sipoAutomatisch, SIPO_AUTO_TEXT } from "../sipo425.js";   // H3 : un abandon du montage se dit
 import { frage } from "../../../lib/frage.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx";   // 11.11 · Lot E
 import { dateLabel, berlinZeit, isoDay, heuteIso } from "../../../lib/dates.js"; import { FS_TYP_ID } from "../../../lib/befaehigungen.js"; import { FuehrerscheinFelder, EingereichteNachweise } from "../BefaehigungFelder.jsx";
 import { clean, euro, prozent } from "../../../lib/format.js";
@@ -3109,5 +3109,5 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, ba
     case "dokumente":
     default:             return <div className="jt-tor rf-personal-root rf-personal-dok" data-anker="dokumente"><DokumenteTab vw={medizinSicht(vw, rolle)} suchPerson={suchPerson} mitarbeiter={ma} toast={toast} einstellungen={einstellungen} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg}
       unterzeichner={unterzeichner} weeks={weeks} qualis={qualis} onVorschauAktion={onVorschauAktion} /><PapierkorbAnsicht drole={rolle} toast={toast} /></div>;
-  } })(); return <>{suchKopf}{schirm}</>;
+  } })(); return <><ZentraleKopf anker="personal-zentrale" titel="Personal" />{suchKopf}{schirm}</>;
 }

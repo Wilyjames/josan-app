@@ -39,7 +39,7 @@
 //  non une position. Elles sont listees dans le rapport de la mission.
 // ============================================================
 import { useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import LeerZustand from "../../gemeinsam/LeerZustand.jsx";   // T32 : l'état vide commun
 // Wortlaut 257 : la regle du gabarit vit dans `lib/kunden.js` et LnwVorbereitung
 // la cite deja. Ce panneau la CITE lui aussi, il ne la recopie pas.
 import { rollenCodeFuer } from "../../../lib/kunden.js";
@@ -332,12 +332,8 @@ export default function NachweisPanel({
           statut (Wortlaut 262), parce qu'il ne se déduit pas toujours. */}
       <Sektion anker="nw-material" titel="Material der Baustelle" zahl={String(material.length)}>
         {material.length === 0 && (
-          <div className="empty" data-anker="nw-material-leer">
-            {tt("Im Baustellenkasten ist für diese Baustelle kein Material geplant.")}
-            <span className="empty-grund">
-              {tt("Ohne geplantes Material bleiben die Materialspalten des Nachweises leer — sie werden nie geraten.")}
-            </span>
-          </div>
+          <LeerZustand anker="nw-material-leer" text="Im Baustellenkasten ist für diese Baustelle kein Material geplant."
+            grund="Ohne geplantes Material bleiben die Materialspalten des Nachweises leer — sie werden nie geraten." />
         )}
         {material.length > 0 && (
           <div className="tbl-wrap nw-mat-wrap nw-karten">
@@ -492,10 +488,7 @@ export default function NachweisPanel({
           {tt("Das Team kommt aus dem Baustellenkasten. Hier werden nur die Sakra des Tages und der Buchstabe für den Nachweis festgelegt.")}
         </p>
         {personen.length === 0 && (
-          <div className="empty" data-anker="nw-team-leer">
-            {tt("Im Baustellenkasten ist für diesen Tag niemand eingeteilt.")}
-            <span className="empty-grund">{tt("Ohne Team hat der Nachweis dieses Tages keine Zeile.")}</span>
-          </div>
+          <LeerZustand anker="nw-team-leer" text="Im Baustellenkasten ist für diesen Tag niemand eingeteilt." grund="Ohne Team hat der Nachweis dieses Tages keine Zeile." />
         )}
         {personen.length > 0 && (
           <div className="tbl-wrap nw-karten">
@@ -618,10 +611,7 @@ export default function NachweisPanel({
         zahl={String((l.gemeldet || []).length)}>
         {material.length === 0
           ? (
-            <div className="empty" data-anker="nw-meldung-leer">
-              {tt("Ohne geplantes Material gibt es nichts zu melden.")}
-              <span className="empty-grund">{tt("Erst das Material im Baustellenkasten planen, dann die Meldung des Tages.")}</span>
-            </div>
+            <LeerZustand anker="nw-meldung-leer" text="Ohne geplantes Material gibt es nichts zu melden." grund="Erst das Material im Baustellenkasten planen, dann die Meldung des Tages." />
           )
           : meldungZeilen.map((m, i) => {
             const art = artikelVon(m.artikel);
