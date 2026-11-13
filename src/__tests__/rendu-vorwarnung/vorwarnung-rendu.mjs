@@ -76,8 +76,16 @@ await db.query(`insert into public.app_state (key, value, version) values ($1, $
 const master = KONTEN.find((k) => k.drole === "master");
 await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: master.id, role: "authenticated" })]);
 await db.exec("set role authenticated");
-let tabelle = null;
-try { tabelle = (await db.query("select public.plan_woche_schreiben($1, $2::jsonb, null) as r", [TAG, JSON.stringify(woche)])).rows[0].r; } catch (e) { tabelle = { fehler: String(e.message).slice(0, 200) }; }
+// passe 98 (nav37) : écrire sans empreintes sur une semaine déjà posée → refus CAS « erst_lesen » (voulu, wortlaut-532 ⑤).
+// On LIT d'abord par plan_woche_lesen (comme l'app), on ajoute les cinq blocs à la semaine LUE, et on écrit avec ses empreintes.
+let tabelle = null, gelesenAus = null;
+try {
+  const lu = (await db.query("select public.plan_woche_lesen($1) as r", [TAG])).rows[0].r;
+  const basis = lu && lu.woche ? lu.woche : woche;
+  gelesenAus = lu && lu.gelesen ? "plan_woche_lesen" : null;
+  const ziel = lu && lu.woche ? { ...basis, blocks: [...(basis.blocks || []), ...neu.blocks] } : woche;
+  tabelle = (await db.query("select public.plan_woche_schreiben($1, $2::jsonb, $3::jsonb) as r", [TAG, JSON.stringify(ziel), lu && lu.gelesen ? JSON.stringify(lu.gelesen) : null])).rows[0].r;
+} catch (e) { tabelle = { fehler: String(e.message).slice(0, 200) }; }
 await db.exec("reset role");
 // Les valeurs EIN exactes (LOTS.json v4 ; lecteurs : smartSchalterAn/josanSchalterAn === "ein", trois lecteurs === "an").
 export const SCHLUESSEL = { "josan.vorwarnen": "ein",
@@ -258,7 +266,7 @@ async function karte(page, name, sel, { bild = true } = {}) {
   return m;
 }
 
-const out = { ein: EIN, ohneLernen: OHNE_LERNEN, tag: TAG, tabelle, readFrom: rf ? rf.v : null, lernenFunktionen,
+const out = { ein: EIN, ohneLernen: OHNE_LERNEN, tag: TAG, tabelle, gelesenAus, readFrom: rf ? rf.v : null, lernenFunktionen,
   lauf: LAUF, morgenAbend: (typeof rfAlle.value === "string" ? JSON.parse(rfAlle.value) : rfAlle.value)["smart.morgen_abend"] || null,
   schluessel: rfAlle ? Object.keys(SCHLUESSEL).filter((k) => (typeof rfAlle.value === "string" ? JSON.parse(rfAlle.value) : rfAlle.value)[k] === SCHLUESSEL[k]).length : 0, karten: {} };
 try {
