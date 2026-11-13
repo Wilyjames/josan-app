@@ -544,6 +544,9 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // explication lui est demandée ; son banc le mesure
       // (lib/audit/__tests__/nk-erklaerung-des-mitarbeiters).
       "audit/MaNkErklaerungen",
+      "bautagebuch/BautagebuchBuero",      // T48 · 12.11.2026 : `if (!ein) return null` — interrupteur read_from["doku:bautagebuch"] AUS (absent) : le bureau ne voit pas l'onglet ; peint sous AN dans bautagebuch/__tests__/t48-bautagebuch-client
+      "bautagebuch/BautagebuchEintrag",    // T48 · 12.11.2026 : `if (!schicht) return null` — sans Schicht, aucune feuille à ouvrir ; la feuille peinte est bancée dans bautagebuch/__tests__/t48-bautagebuch-client
+      "bautagebuch/BautagebuchKnopf",      // T48 · 12.11.2026 : `if (!ein || nurLesen || !schicht || !schicht.binSakra) return null` — AUS, ou pas le Sakra de cette Schicht : pas de bouton
       "bestaetigung/GanzeWocheLeiste",     // `if (!sammel && !neu) return null`
       // 24.10.2026 · TRAIN 9 rueckzug-sagt-sich-dem-ma — le bandeau « Deine
       // Bestätigung wurde zurückgestellt » : sans statut pendeln motivé
