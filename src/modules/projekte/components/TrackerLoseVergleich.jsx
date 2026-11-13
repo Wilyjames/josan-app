@@ -16,8 +16,7 @@ import { losFarbe } from "../trackerEinstellungen.js";
 import { pct1 } from "../trackerDaten.js";
 import { fixedDe } from "../tracker.js";
 import { handlungsbedarf } from "../alarmZentrale.js";
-import "./tracker.css";
-import "./trackerLoseVergleich.css";
+import "./trackerStil.js";   // tracker.css + trackerLoseVergleich.css, posées dans <head> (MAX_ASSETS, train 37)
 
 const zahl = (x) => (Number.isFinite(+x) ? +x : 0);
 const monatKurz = (iso) => { const [y, m] = String(iso).split("-"); return `${m}.${String(y).slice(2)}`; };
