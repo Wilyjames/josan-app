@@ -49,8 +49,8 @@ def block(name, src, aclnew):
 vers=[f[:14] for f in files]
 out=[]
 out.append("""-- =============================================================================
--- sondes-37-v5.sql — A.mig, 13.11.2026. LECTURE SEULE (aucune écriture). Générée : ne pas l'éditer à la main.
--- FILE-37 v5 : %d migrations (docs/a-mig-34/FILE-37-v5.txt), ordre = ordre des numéros.
+-- sondes-37-v6.sql — A.mig, 13.11.2026. LECTURE SEULE (aucune écriture). Générée : ne pas l'éditer à la main.
+-- FILE-37 v6 : %d migrations (docs/a-mig-34/FILE-37-v6.txt), ordre = ordre des numéros.
 -- Base = prod après le 36 (@ee18deeb2c), corps CRLF de la prod (5 ln_* + event_log_partition_anlegen),
 --  app_state 94 déclencheurs. Attendus calculés sur PG16 local (transaction annulée, 0 erreur), avec les
 --  privilèges par défaut de Supabase simulés (anon, authenticated, service_role sur tout objet neuf).
@@ -133,10 +133,10 @@ select 'SANS_CLASSE' as sonde, count(*) as tables, 0 as attendu, string_agg(c.re
 select 'REGISTRE' as sonde, count(*) as inscrites, %d as attendues
   from supabase_migrations.schema_migrations where version in (%s);
 """%(", ".join(q(x) for x in newF), len(files), len(files), ", ".join(q(v) for v in vers)))
-open(S+'/out/sondes-37-v5.sql','w').write("".join(out))
-fl=["FILE-37 v5 — ordre de pose (A.mig, 13.11.2026). PROVISOIRE : la liste des wagons n'est pas encore fixée par M2.chef-37 (travail/chef-37/WAGONS.md).",
+open(S+'/out/sondes-37-v6.sql','w').write("".join(out))
+fl=["FILE-37 v6 — ordre de pose (A.mig, 13.11.2026). PROVISOIRE : la liste des wagons n'est pas encore fixée par M2.chef-37 (travail/chef-37/WAGONS.md).",
     "Base = prod après le 36 @ee18deeb2c. Ordre = ordre des numéros (432240 avant 432250 : tenu). Pose et rejeu en ordre numérique : 0 écart d'objets (commutation prouvée).",
-    "Essai : %d/%d posées sans erreur, aucune greffe sautée, rejeu ×2 = 0 écart (6535 lignes d'empreinte). v5 = v4 + T38 (431100, 431110, 431120, 432340) + T07 432370 ; G20 432270 corrigé (revoke nk_titel_norm)."%(len(files),len(files))]
+    "Essai : %d/%d posées sans erreur, aucune greffe sautée, rejeu ×2 = 0 écart (6536 lignes d'empreinte). v6 = v5 avec 432360 v2 (cf3f9976, clé neuve verlauf:austritt_satz_maske, décision M1) à la place de v1 (a239b9dc). v5 = v4 + T38 (431100, 431110, 431120, 432340) + T07 432370 ; G20 432270 corrigé."%(len(files),len(files))]
 for i,f in enumerate(files,1): fl.append("%d. %s %s"%(i,f,md5[f]))
-open(S+'/out/FILE-37-v5.txt','w').write("\n".join(fl)+"\n")
+open(S+'/out/FILE-37-v6.txt','w').write("\n".join(fl)+"\n")
 print(len(files),len(delta),len(newF))
