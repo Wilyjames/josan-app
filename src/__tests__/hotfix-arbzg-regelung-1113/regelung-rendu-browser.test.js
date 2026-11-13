@@ -26,7 +26,7 @@ import { execFileSync } from "node:child_process";
 import { chromium } from "playwright";
 import { weltBauen, KONTEN, PASSWORT } from "../../../scripts/r33/boot-bank/welt.mjs";
 import { PgRest } from "../../../scripts/r33/boot-bank/pgrest.mjs";
-import { weekEinsaetze } from "../../lib/woche.js";
+import { weekEinsaetze, unpackWeek } from "../../lib/woche.js";
 
 const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const NACHHER = fs.existsSync(path.join(WURZEL, "src/modules/assistent/arbzgRegelung.js"));
@@ -62,15 +62,15 @@ async function schichtHeute(tags) {
     if (!(r && r.ok)) throw new Error("plan_woche_schreiben : " + JSON.stringify(r).slice(0, 300));
     const woche = { ...kv, ...w, tag, monday: kv.monday };
     await admin("update public.app_state set value = $1, version = version + 1 where key = $2", [JSON.stringify(woche), "plan:week:" + tag]);
-    const e = weekEinsaetze(woche).find((x) => x && String(x.name || "").trim() === MA.name && x.tag === d);
-    if (!e) throw new Error("Schicht du MA introuvable dans la semaine " + tag);
+    const e = weekEinsaetze(unpackWeek(woche)).find((x) => x && String(x.name || "").trim() === MA.name && x.tag === d);
+    if (!e) throw new Error("Schicht du MA introuvable dans la semaine " + tag + " : " + JSON.stringify(weekEinsaetze(unpackWeek(woche)).map((x) => [x.name, x.tag]).slice(0, 12)));
     return { tag, schichtId: e.id, baustelle: e.baustelle || b.a || "", tagIndex: d };
   }
   throw new Error("aucune semaine du monde de banc ne contient aujourd'hui");
 }
 
 beforeAll(async () => {
-  execFileSync("npx", ["vite", "build", "--outDir", DIST, "--emptyOutDir"], { cwd: WURZEL, stdio: ["ignore", "ignore", "inherit"],
+  execFileSync(process.execPath, [path.join(WURZEL, "node_modules/vite/bin/vite.js"), "build", "--outDir", DIST, "--emptyOutDir"], { cwd: WURZEL, stdio: ["ignore", "ignore", "inherit"],
     env: { ...process.env, NODE_ENV: "production", VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" } });
   let tags;
   ({ db, tags } = await weltBauen({ log: () => {} }));
