@@ -1,0 +1,23 @@
+# Suite 37 — tête gelée a/train37-1113 @5d19e0c9194aa17b31657a57d9f70a0f3c435775
+4 bis : lecteurs-complets 89ccf69722..5d19e0c919 = 7788 bancs (md5 624012af) → suite entière.
+Liste blanche transitive (blanche.mjs) : 7272 propres, 516 nav. « exec( » et « fork( » : appel nu seulement (pas `.exec(` des regex).
+
+Lancement (non-nav), dans un worktree à 5d19e0c919 :
+env -u CHROME_PATH -u VITE_SUPABASE_URL -u VITE_SUPABASE_ANON_KEY bash lanceur-sur.sh node node_modules/vitest/vitest.mjs run $(cat gp-NN.txt) --maxWorkers=3
+Piège v2 @497c453ffc ; « tentatives sortantes : 0 » exigé.
+
+| part | qui | n | md5 |
+|---|---|---|---|
+| gp-00 | M2.chef-37 | 1049 | e2621669 |
+| gp-01 | M2.chef-37 | 972 | 9c9b07ac |
+| gp-02 | t34-a | 922 | 36c2f831 |
+| gp-03 | t34-a | 993 | 79f3c22e |
+| gp-04 | ba-12 | 882 | 31535a81 |
+| gp-05 | ba-21 | 785 | 95641cb8 |
+| gp-06 | a2-gestes | 874 | 80832008 |
+| gp-07 | allumage | 795 | a73c1eaa |
+| gn-00 | nav37 | 180 | 9ea9a755 |
+| gn-01 | nav37b | 167 | c19fe945 |
+| gn-02 | nav37c | 169 | 1ea67b29 |
+
+RENDU à M2.chef-37 copie M1 : nombre vert/rouge, chaque rouge rejoué seul, colonne « rouge aussi sur 89ccf69722 (prod) ? ».
