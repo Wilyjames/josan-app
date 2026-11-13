@@ -105,7 +105,7 @@ export default function ErsatzKetteHost({
   const dossierLesen = useCallback(async (id) => {
     if (!id) { setDossier(null); return; }
     const d = await kettenRepository.dossierStand({ ketteId: id });
-    setDossier(d && !d.refus ? d : null);
+    if (d && d.refus) setFehler(refusText(d)); setDossier(d && !d.refus ? d : null);   // A2-partiels-19 : un refus de dossierStand se dit, il ne vide pas en silence
   }, []);
 
   // Le contexte arrive comme un objet NEUF à chaque rendu de l hôte : l effet
@@ -163,7 +163,7 @@ export default function ErsatzKetteHost({
     let lebt = true;
     (async () => {
       const v = await kettenRepository.vorschau({ kette: ketteCode, drole, kontext: JSON.parse(kontextSchluessel) });   // PLAN SMART 12.11 · CH10 : l'aperçu montre aussi l'étape qu'une leçon exige (lue dans le contexte)
-      if (lebt) setVorschau(v && !v.refus ? (v.vorschau || v) : null);   // la porte rend { vorschau, sammelJaErlaubt } : l'écran lit .schritte
+      if (lebt) { if (v && v.refus) setFehler(refusText(v)); setVorschau(v && !v.refus ? (v.vorschau || v) : null); }   // la porte rend { vorschau, sammelJaErlaubt } : l'écran lit .schritte
       const id = ketteId(ketteCode, JSON.parse(kontextSchluessel));
       const da = await kettenRepository.holen(id);
       if (!lebt) return;
@@ -179,7 +179,7 @@ export default function ErsatzKetteHost({
       //  portee courante et y a ete mis expres. Une lecture vide ne prouve pas
       //  qu il faut l effacer — seulement que le pere nomme la cellule
       //  autrement depuis que la chaine l a modifiee.
-    })().catch((e) => console.warn("[kette] Hôte", e));
+    })().catch((e) => { console.warn("[kette] Hôte", e); if (lebt) setFehler("Die Kette konnte nicht gelesen werden — bitte neu öffnen."); });   // A2-partiels-19 : une lecture ratée le dit
     return () => { lebt = false; };
   }, [kontextSchluessel, ketteCode, drole, dossierLesen]);
 
