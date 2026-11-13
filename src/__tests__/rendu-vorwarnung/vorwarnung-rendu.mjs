@@ -10,6 +10,11 @@
 //  EIN = read_from["josan.vorwarnen"] = "ein" dans la base du monde : c'est la carte que readFromKarte() lit, celle que
 //  _readFromFuerBank() remplace dans les bancs node. Un build de prod ne sert pas /src : la ligne read_from est le même
 //  levier, par le chemin réel. Valeur exacte : josanSchalterAn compare === "ein" (josanSchalter.js:36).
+//  E9 (M1 ~10:34Z) : le même passage couvre les 16 clés allumées à 05:xxZ qui n'avaient aucun banc de rendu :
+//    Lage chefin (heute-zuerst, ketten, fristketten, relais, radar ; ziele_44 en tactile), Assistent chefin
+//    (feld, woher, Heute/dauer.server, essai d'un ordre tapé → befehl.entwurf), Plan chefin (zwilling.woche),
+//    MA heute (josan-knopf, assistent.vers). --ohne-lernen-rpc : EIN, et les 3 fonctions josan_rueckmeldung_*
+//    supprimées du monde (prod sans la migration 20261112420500) : l'Assistent s'ouvre-t-il pareil ?
 //  Rend une ligne « ERGEBNIS {json} ».
 // ============================================================
 import fs from "node:fs";
@@ -22,7 +27,8 @@ import { PgRest } from "../../../scripts/r33/boot-bank/pgrest.mjs";
 import { packWeek } from "../../lib/woche.js";
 
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
-const EIN = process.argv.includes("--ein");
+const OHNE_LERNEN = process.argv.includes("--ohne-lernen-rpc");
+const EIN = process.argv.includes("--ein") || OHNE_LERNEN;
 const FAKE = "https://bank.supabase.co";
 const HOST = "bank.staging.localhost";
 const DIST = path.resolve(arg("dist", path.join(process.env.BANK_TMP || "/tmp", "vorwarnung-dist")));
@@ -71,7 +77,20 @@ await db.exec("set role authenticated");
 let tabelle = null;
 try { tabelle = (await db.query("select public.plan_woche_schreiben($1, $2::jsonb, null) as r", [TAG, JSON.stringify(woche)])).rows[0].r; } catch (e) { tabelle = { fehler: String(e.message).slice(0, 200) }; }
 await db.exec("reset role");
-if (EIN) await db.query(`update public.app_config set value = value || '{"josan.vorwarnen":"ein"}'::jsonb where key = 'read_from'`);
+// Les valeurs EIN exactes (LOTS.json v4 ; lecteurs : smartSchalterAn/josanSchalterAn === "ein", trois lecteurs === "an").
+export const SCHLUESSEL = { "josan.vorwarnen": "ein",
+  "smart.ma_pastille": "ein", "smart.morgen_abend": "ein", "smart.ziele_44": "ein", "smart.kette_kompass": "an", "smart.vorschau_kette": "an",
+  "smart.zwilling_woche": "an", "smart.staffelstab_lage": "ein", "smart.dauerauftrag_server": "ein", "smart.radar_lage": "ein",
+  "josan.ma_heute": "ein", "josan.deutsch_zuerst": "ein", "josan.woher": "ein", "josan.zustaendig": "ein", "josan.handeln": "ein",
+  "josan.lernen": "ein", "josan.arbzg_tor": "ein" };
+if (EIN) await db.query(`update public.app_config set value = value || $1::jsonb where key = 'read_from'`, [JSON.stringify(SCHLUESSEL)]);
+let lernenFunktionen = null;
+if (OHNE_LERNEN) {
+  for (const f of (await db.query("select p.oid::regprocedure::text as sig from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname like 'josan_rueckmeldung_%'")).rows)
+    await db.exec(`drop function ${f.sig}`);
+  lernenFunktionen = Number((await db.query("select count(*)::int as n from pg_proc where proname like 'josan_rueckmeldung_%'")).rows[0].n);
+}
+const rfAlle = (await db.query("select value from public.app_config where key = 'read_from'")).rows[0];
 const rf = (await db.query("select value ->> 'josan.vorwarnen' as v from public.app_config where key = 'read_from'")).rows[0];
 
 // ---- mesures dans la page ----
@@ -113,10 +132,10 @@ function karteMessen() {
     namen: [...k.querySelectorAll(".jv-namen")].map((x) => x.textContent), breite: Math.round(kr.width),
     queren: document.documentElement.scrollWidth - document.documentElement.clientWidth };
 }
-function fokusMessen() {
-  const k = document.querySelector('[data-anker="lage.josan-vorwarnung"]'); if (!k) return [];
+function fokusMessen(sel) {
+  const k = document.querySelector(sel || '[data-anker="lage.josan-vorwarnung"]'); if (!k) return [];
   const out = [];
-  for (const b of k.querySelectorAll("button, summary")) {
+  for (const b of [...k.querySelectorAll("button:not([disabled]), summary")].slice(0, 8)) {
     if (!b.getBoundingClientRect().width) continue;
     b.focus();
     const s = getComputedStyle(b);
@@ -126,68 +145,176 @@ function fokusMessen() {
   }
   return out;
 }
+// Mesure générique d'une carte / d'un écran : polster (texte et boutons vs bord intérieur), textes collés (< 4 px du bord
+// d'un ancêtre encadré), boutons natifs, blocs répétés (même phrase ≥ 25 caractères dans deux feuilles distinctes).
+function allgemeinMessen(sel) {
+  const k = document.querySelector(sel);
+  if (!k) return { da: false };
+  const sichtbar = (el) => { const r = el.getBoundingClientRect(); const s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none"; };
+  if (!sichtbar(k)) return { da: true, sichtbar: false };
+  const ks = getComputedStyle(k); const kr = k.getBoundingClientRect();
+  const innenL = kr.left + parseFloat(ks.borderLeftWidth); const innenR = kr.right - parseFloat(ks.borderRightWidth);
+  const karte = (el) => { const s = getComputedStyle(el); return (parseFloat(s.borderLeftWidth) > 0 && s.borderLeftStyle !== "none") || (s.boxShadow && s.boxShadow !== "none"); };
+  const name = (el) => el.tagName.toLowerCase() + (el.getAttribute("data-anker") ? `[${el.getAttribute("data-anker")}]` : "") + (typeof el.className === "string" && el.className ? "." + el.className.trim().split(/\s+/).slice(0, 2).join(".") : "");
+  let minL = Infinity, minR = Infinity; const nah = []; const kleber = []; const saetze = new Map();
+  const w = document.createTreeWalker(k, NodeFilter.SHOW_TEXT); let n;
+  while ((n = w.nextNode())) {
+    const t0 = n.textContent.trim(); const el = n.parentElement;
+    if (!t0 || !el || !sichtbar(el) || el.closest("svg")) continue;
+    const rg = document.createRange(); rg.selectNodeContents(n); const t = rg.getBoundingClientRect(); if (!t.width) continue;
+    const l = t.left - innenL, r = innenR - t.right; minL = Math.min(minL, l); minR = Math.min(minR, r);
+    if (l < 16 || r < 16) nah.push(`${t0.slice(0, 30)} (${Math.round(l)}/${Math.round(r)} px)`);
+    if (!el.closest("button,input,select,textarea")) {
+      let a = el; while (a && a !== k.parentElement && !karte(a)) a = a.parentElement;
+      if (a && a !== k.parentElement) { const ar = a.getBoundingClientRect(); const as = getComputedStyle(a);
+        if (t.left - (ar.left + parseFloat(as.borderLeftWidth)) < 4 || (ar.right - parseFloat(as.borderRightWidth)) - t.right < 0) kleber.push(`${t0.slice(0, 30)} ⊂ ${name(a)}`); }
+    }
+    if (t0.length >= 25) saetze.set(t0, (saetze.get(t0) || 0) + 1);
+  }
+  const UA_FOND = new Set(["rgb(239, 239, 239)", "rgb(240, 240, 240)", "rgb(233, 233, 237)", "rgb(221, 221, 221)", "buttonface"]);
+  const knoepfe = [...k.querySelectorAll("button")].filter(sichtbar);
+  const nativ = knoepfe.filter((b) => { const s = getComputedStyle(b); return s.borderTopStyle === "outset" || UA_FOND.has(s.backgroundColor); }).map((b) => name(b) + " «" + (b.textContent || "").trim().slice(0, 25) + "»");
+  return { da: true, sichtbar: true, polsterL: Math.round(minL), polsterR: Math.round(minR), nah: nah.slice(0, 20), kleber: kleber.slice(0, 20), nativ,
+    knoepfe: knoepfe.length, wiederholt: [...saetze].filter(([, c]) => c > 1).map(([t, c]) => `${c}× ${t.slice(0, 50)}`), klassen: k.className || "", breite: Math.round(kr.width) };
+}
 
 const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
 const browser = await chromium.launch({ args: ["--no-sandbox", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
-const konto = KONTEN.find((k) => k.drole === "chefin");
-const rest = new PgRest(db, nutzer);
-const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, serviceWorkers: "block" });
-const page = await ctx.newPage();
-const fremd = []; const konsole = [];
-page.on("console", (m) => { if (m.type() === "error") konsole.push(m.text().slice(0, 200)); });
-page.on("pageerror", (e) => konsole.push("pageerror: " + String(e).slice(0, 200)));
-await ctx.routeWebSocket(/.*/, (ws) => {
-  ws.onMessage((r0) => {
-    let m; try { m = JSON.parse(String(r0)); } catch { return; }
-    const arr = Array.isArray(m); const [jr, ref, topic, event, payload] = arr ? m : [m.join_ref, m.ref, m.topic, m.event, m.payload];
-    const antwort = (resp) => ws.send(JSON.stringify(arr ? [jr, ref, topic, "phx_reply", { status: "ok", response: resp }] : { join_ref: jr, ref, topic, event: "phx_reply", payload: { status: "ok", response: resp } }));
-    if (event === "phx_join") antwort({ postgres_changes: ((payload && payload.config && payload.config.postgres_changes) || []).map((c, i) => ({ ...c, id: i + 1 })) });
-    else if (event === "heartbeat" || event === "access_token" || event === "phx_leave") antwort({});
+const fremd = []; const konsole = []; const lernenRufe = [];
+async function sitzung(drole) {
+  const konto = KONTEN.find((k) => k.drole === drole);
+  const rest = new PgRest(db, nutzer);
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, serviceWorkers: "block" });
+  const page = await ctx.newPage();
+  page.on("console", (m) => { if (m.type() === "error") konsole.push(drole + ": " + m.text().slice(0, 200)); });
+  page.on("pageerror", (e) => konsole.push(drole + ": pageerror: " + String(e).slice(0, 200)));
+  await ctx.routeWebSocket(/.*/, (ws) => {
+    ws.onMessage((r0) => {
+      let m; try { m = JSON.parse(String(r0)); } catch { return; }
+      const arr = Array.isArray(m); const [jr, ref, topic, event, payload] = arr ? m : [m.join_ref, m.ref, m.topic, m.event, m.payload];
+      const antwort = (resp) => ws.send(JSON.stringify(arr ? [jr, ref, topic, "phx_reply", { status: "ok", response: resp }] : { join_ref: jr, ref, topic, event: "phx_reply", payload: { status: "ok", response: resp } }));
+      if (event === "phx_join") antwort({ postgres_changes: ((payload && payload.config && payload.config.postgres_changes) || []).map((c, i) => ({ ...c, id: i + 1 })) });
+      else if (event === "heartbeat" || event === "access_token" || event === "phx_leave") antwort({});
+    });
   });
-});
-await ctx.route("**/*", async (route) => {
-  const r = route.request(); const url = r.url();
-  if (url.startsWith(APP.slice(0, -1))) return route.continue();
-  if (!url.startsWith(FAKE)) { fremd.push(url.slice(0, 120)); return route.abort(); }
-  let antwort;
-  try { antwort = await rest.behandeln({ method: r.method(), url, headers: r.headers(), body: r.postData() }); }
-  catch (e) { antwort = { status: 500, body: JSON.stringify({ message: String(e) }) }; }
-  await route.fulfill({ status: antwort.status, headers: { "content-type": "application/json", "access-control-allow-origin": "*", ...(antwort.headers || {}) }, body: antwort.body });
-});
-const out = { ein: EIN, tag: TAG, tabelle, readFrom: rf ? rf.v : null };
-try {
+  await ctx.route("**/*", async (route) => {
+    const r = route.request(); const url = r.url();
+    if (url.startsWith(APP.slice(0, -1))) return route.continue();
+    if (!url.startsWith(FAKE)) { fremd.push(url.slice(0, 120)); return route.abort(); }
+    let antwort;
+    try { antwort = await rest.behandeln({ method: r.method(), url, headers: r.headers(), body: r.postData() }); }
+    catch (e) { antwort = { status: 500, body: JSON.stringify({ message: String(e) }) }; }
+    if (/rpc\/josan_rueckmeldung_/.test(url)) lernenRufe.push({ rpc: url.split("rpc/")[1].split("?")[0], status: antwort.status });
+    await route.fulfill({ status: antwort.status, headers: { "content-type": "application/json", "access-control-allow-origin": "*", ...(antwort.headers || {}) }, body: antwort.body });
+  });
   await page.goto(APP, { waitUntil: "domcontentloaded" });
   await page.waitForSelector("input[type=email]", { timeout: 120000 });
-  await page.getByText("Disposition", { exact: true }).first().click().catch(() => {});
+  if (drole !== "mitarbeiter") await page.getByText("Disposition", { exact: true }).first().click().catch(() => {});
   await page.fill("input[type=email]", konto.email);
   await page.fill("input[type=password]", PASSWORT);
   await page.evaluate(() => document.querySelector("form button[type=submit]").click());
-  await page.waitForFunction(() => !document.querySelector("input[type=email]") && !document.querySelector(".boot") && !!document.querySelector("[data-view]"), null, { timeout: 120000 });
+  const fertig = drole === "mitarbeiter" ? '[data-anker="ma-tabbar"]' : "[data-view]";
+  await page.waitForFunction((f) => !document.querySelector("input[type=email]") && !document.querySelector(".boot") && !!document.querySelector(f), fertig, { timeout: 120000 });
   await warten(5000);
-  out.navigiert = await page.evaluate(() => { const el = document.querySelector('[data-anker="menue-eintrag-lage"]') || document.querySelector('[data-view="lage"]'); if (el) el.click(); return !!el; });
-  await page.evaluate(() => { document.querySelector(".side")?.classList.remove("open"); document.body.classList.remove("nav-open"); });
-  out.lage = await page.waitForSelector('[data-anker="lage.tor"]', { timeout: 30000 }).then(() => true).catch(() => false);
-  if (EIN) await page.waitForSelector('[data-anker="lage.josan-vorwarnung"]', { timeout: 20000 }).catch(() => {});
-  else await warten(6000);
-  await warten(1500);
-  const karte = page.locator('[data-anker="lage.josan-vorwarnung"]');
-  if (await karte.count()) await karte.first().scrollIntoViewIfNeeded().catch(() => {});
-  out.karte = await page.evaluate(karteMessen);
+  return { ctx, page };
+}
+const klick = (page, sel) => page.evaluate((s) => { const el = document.querySelector(s); if (el) el.click(); return !!el; }, sel);
+const gehZu = async (page, view) => { const ok = (await klick(page, `[data-anker="menue-eintrag-${view}"]`)) || (await klick(page, `[data-view="${view}"]`));
+  await page.evaluate(() => { document.querySelector(".side")?.classList.remove("open"); document.body.classList.remove("nav-open"); }); await warten(2500); return ok; };
+const da = (page, sel, ms = 15000) => page.waitForSelector(sel, { timeout: ms, state: "attached" }).then(() => true).catch(() => false);
+async function karte(page, name, sel, { bild = true } = {}) {
+  const loc = page.locator(sel).first();
+  if (await loc.count()) await loc.scrollIntoViewIfNeeded().catch(() => {});
+  await warten(300);
+  const m = await page.evaluate(allgemeinMessen, sel);
   await page.keyboard.press("Tab");
-  out.fokus = await page.evaluate(fokusMessen);
-  if (BILDER) {
-    fs.mkdirSync(BILDER, { recursive: true });
-    await page.screenshot({ path: path.join(BILDER, `${EIN ? "ein" : "aus"}-390-seite.png`) }).catch(() => {});
-    if (out.karte.da) {
-      await karte.first().screenshot({ path: path.join(BILDER, "ein-390-karte.png") }).catch(() => {});
-      await page.evaluate(() => { const d = document.querySelector('[data-anker="lage.josan-vorwarnung.mehr"]'); if (d) d.open = true; });
-      await warten(400);
-      out.nachAufklappen = await page.evaluate(() => [...document.querySelectorAll('[data-anker="lage.josan-vorwarnung"] [data-art="arbzg"] [data-anker="lage.josan-vorwarnung.satz"]')].filter((z) => z.getBoundingClientRect().height > 0).length);
-      await karte.first().screenshot({ path: path.join(BILDER, "ein-390-karte-aufgeklappt.png") }).catch(() => {});
+  m.fokus = m.da ? await page.evaluate(fokusMessen, sel) : [];
+  if (BILDER && bild && m.da && EIN) { fs.mkdirSync(BILDER, { recursive: true }); await loc.screenshot({ path: path.join(BILDER, `${OHNE_LERNEN ? "ohne-lernen" : "ein"}-390-${name}.png`) }).catch(() => {}); }
+  return m;
+}
+
+const out = { ein: EIN, ohneLernen: OHNE_LERNEN, tag: TAG, tabelle, readFrom: rf ? rf.v : null, lernenFunktionen,
+  schluessel: rfAlle ? Object.keys(SCHLUESSEL).filter((k) => (typeof rfAlle.value === "string" ? JSON.parse(rfAlle.value) : rfAlle.value)[k] === SCHLUESSEL[k]).length : 0, karten: {} };
+try {
+  // ---------- chefin : Lage ----------
+  const { ctx, page } = await sitzung("chefin");
+  if (!OHNE_LERNEN) {
+    out.navigiert = await gehZu(page, "lage");
+    out.lage = await da(page, '[data-anker="lage.tor"]', 30000);
+    if (EIN) await da(page, '[data-anker="lage.josan-vorwarnung"]', 20000); else await warten(6000);
+    await warten(2000);
+    const vk = page.locator('[data-anker="lage.josan-vorwarnung"]');
+    if (await vk.count()) await vk.first().scrollIntoViewIfNeeded().catch(() => {});
+    out.karte = await page.evaluate(karteMessen);
+    await page.keyboard.press("Tab");
+    out.fokus = await page.evaluate(fokusMessen, '[data-anker="lage.josan-vorwarnung"]');
+    if (BILDER) {
+      fs.mkdirSync(BILDER, { recursive: true });
+      await page.screenshot({ path: path.join(BILDER, `${EIN ? "ein" : "aus"}-390-seite.png`) }).catch(() => {});
+      if (out.karte.da) {
+        await vk.first().screenshot({ path: path.join(BILDER, "ein-390-karte.png") }).catch(() => {});
+        await page.evaluate(() => { const d = document.querySelector('[data-anker="lage.josan-vorwarnung.mehr"]'); if (d) d.open = true; });
+        await warten(400);
+        out.nachAufklappen = await page.evaluate(() => [...document.querySelectorAll('[data-anker="lage.josan-vorwarnung"] [data-art="arbzg"] [data-anker="lage.josan-vorwarnung.satz"]')].filter((z) => z.getBoundingClientRect().height > 0).length);
+        await vk.first().screenshot({ path: path.join(BILDER, "ein-390-karte-aufgeklappt.png") }).catch(() => {});
+        await page.evaluate(() => { const d = document.querySelector('[data-anker="lage.josan-vorwarnung.mehr"]'); if (d) d.open = false; });
+      }
     }
+    out.ziele44Stil = await page.evaluate(() => !!document.querySelector("style#smart-ziele-44"));
+    await da(page, '[data-anker="lage.relais"]:not(.stumm), [data-anker="lage.radar"]:not(.stumm)', 10000);
+    await warten(2500);
+    for (const [name, sel] of [["heute-zuerst", '[data-anker="lage.heute-zuerst"]'], ["ketten", '[data-anker="lage.ketten"]'], ["fristketten", '[data-anker="lage.fristketten"]'],
+      ["relais", '[data-anker="lage.relais"]'], ["radar", '[data-anker="lage.radar"]']]) out.karten[name] = await karte(page, name, sel);
+    out.menueAuditmappe = await page.evaluate(() => !!document.querySelector('[data-anker="menue-eintrag-auditmappe"]'));
+  }
+  // ---------- chefin : Assistent ----------
+  out.assistentNavigiert = await gehZu(page, "assistent");
+  out.assistent = await da(page, '[data-anker="assistent.feld"]', 30000);
+  await warten(3000);
+  out.karten["assistent"] = await karte(page, "assistent", '[data-anker="assistent.feld"]');
+  out.beispiele = await page.evaluate(() => [...document.querySelectorAll('[data-anker="assistent.beispiel"]')].map((b) => (b.textContent || "").trim()));
+  out.woherDa = await page.evaluate(() => document.querySelectorAll('[data-anker="assistent.woher"]').length);
+  out.quelleFehlt = await page.evaluate(() => /Quelle fehlt/.test(document.body.innerText));
+  out.lernenWeniger = await page.evaluate(() => document.querySelectorAll('[data-anker="assistent.lernen.weniger"]').length);
+  out.ziele44StilAssistent = await page.evaluate(() => !!document.querySelector("style#smart-ziele-44"));
+  if (!OHNE_LERNEN) {
+    out.heuteReiter = await klick(page, '[data-anker="assistent.reiter-heute"]');
+    out.dauerServer = await da(page, '[data-anker="assistent.dauer.server"]', 15000);
+    await warten(1500);
+    out.karten["dauer-server"] = await karte(page, "dauer-server", '[data-anker="assistent.dauer.server"]');
+    // Essai (présence relevée, pas jugée) : un ordre tapé → [assistent.befehl.entwurf] (josan.handeln).
+    await klick(page, '[data-anker="assistent.reiter-gespraech"]');
+    await warten(800);
+    out.befehlGetippt = await page.fill('[data-anker="assistent.eingabe"]', "Erinnere Anna Muster an den Leistungsnachweis").then(() => true).catch(() => false);
+    if (out.befehlGetippt) { await klick(page, '[data-anker="assistent.fragen"]'); await warten(3500); }
+    out.befehlEntwurf = await page.evaluate(() => document.querySelectorAll('[data-anker="assistent.befehl.entwurf"]').length);
+    if (out.befehlEntwurf) out.karten["befehl-entwurf"] = await karte(page, "befehl-entwurf", '[data-anker="assistent.befehl.entwurf"]');
+    out.woherNachFrage = await page.evaluate(() => document.querySelectorAll('[data-anker="assistent.woher"]').length);
+    out.zustaendig = await page.evaluate(() => document.querySelectorAll('[data-anker="assistent.niemand-zustaendig"], [data-anker="assistent.zustaendig-person"]').length);
+    // ---------- chefin : Plan (zwilling.woche) ----------
+    out.planNavigiert = await gehZu(page, "plan");
+    out.zwillingDa = await da(page, '[data-anker="zwilling.woche"]', 30000);
+    await page.evaluate(() => { const d = document.querySelector('details[data-falte="zwilling"]'); if (d) d.open = true; });
+    await warten(600);
+    out.zwillingGeklickt = await klick(page, '[data-anker="zwilling.woche.pruefen"]');
+    out.zwillingErgebnis = await da(page, '[data-anker="zwilling.woche.ergebnis"], [data-anker="zwilling.woche.leer"]', 20000);
+    await warten(800);
+    out.karten["zwilling"] = await karte(page, "zwilling", '[data-anker="zwilling.woche"]');
+  }
+  await ctx.close();
+  // ---------- mitarbeiter : heute (ma_pastille, ma_heute) ----------
+  if (!OHNE_LERNEN) {
+    const ma = await sitzung("mitarbeiter");
+    await klick(ma.page, '[data-anker="ma-tab-heute"]'); await warten(3000);
+    out.maHeute = await da(ma.page, '.macontent[data-ma-tab="heute"]', 20000);
+    out.josanKnopf = await ma.page.evaluate(() => { const b = document.querySelector('[data-anker="josan-knopf"]'); return b ? { da: true, stumm: b.classList.contains("jd-knopf-stumm"), zahl: !!document.querySelector('[data-anker="josan-knopf-zahl"]') } : { da: false }; });
+    out.maVers = await ma.page.evaluate(() => document.querySelectorAll('[data-anker="assistent.vers"]').length);
+    out.karten["ma-heute"] = await karte(ma.page, "ma-heute", '.macontent[data-ma-tab="heute"]');
+    if (BILDER && EIN) await ma.page.screenshot({ path: path.join(BILDER, "ein-390-ma-heute-seite.png") }).catch(() => {});
+    await ma.ctx.close();
   }
 } catch (e) { out.fehler = String(e).slice(0, 300); }
-out.fremd = fremd; out.konsole = konsole;
-await ctx.close(); await browser.close(); server.close();
+out.fremd = fremd; out.konsole = konsole; out.lernenRufe = lernenRufe;
+await browser.close(); server.close();
 console.log("ERGEBNIS " + JSON.stringify(out));
 process.exit(0);

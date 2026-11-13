@@ -5,6 +5,9 @@
 //  À jouer sous le lanceur-piège, dans un arbre qui porte la garde (règle « Bancs navigateur »), sur 1f28c6c796.
 //  Captures : $BANK_TMP/vorwarnung-bilder (ein-390-karte.png = la capture pour le propriétaire). JSON : $BANK_TMP/vorwarnung-ergebnis.json.
 //  EIN = read_from["josan.vorwarnen"] = "ein" (josanSchalter.js:36 compare === "ein" ; « an » laisse la carte éteinte).
+//  E9 (M1 ~10:34Z) : même passage pour les 16 clés allumées à 05:xxZ sans banc de rendu (cartes de la Lage, Assistent,
+//  Plan/Zwilling, MA heute), une capture par carte ($BANK_TMP/vorwarnung-bilder/ein-390-<carte>.png), et josan.lernen
+//  EIN sans la RPC (prod sans 20261112420500) : l'Assistent doit s'ouvrir comme avec.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { execFileSync } from "node:child_process";
@@ -24,8 +27,9 @@ const lauf = (args) => {
   return JSON.parse(aus.split("\n").find((z) => z.startsWith("ERGEBNIS ")).slice("ERGEBNIS ".length));
 };
 let aus, ein;
-beforeAll(() => { aus = lauf(["--neu-bauen"]); ein = lauf(["--ein"]); }, 1800000);
-afterAll(() => { try { fs.writeFileSync(path.join(TMP, "vorwarnung-ergebnis.json"), JSON.stringify({ aus, ein }, null, 1)); } catch { /* rapport seul */ } });
+let ohne;
+beforeAll(() => { aus = lauf(["--neu-bauen"]); ein = lauf(["--ein"]); ohne = lauf(["--ohne-lernen-rpc"]); }, 2700000);
+afterAll(() => { try { fs.writeFileSync(path.join(TMP, "vorwarnung-ergebnis.json"), JSON.stringify({ aus, ein, ohne }, null, 1)); } catch { /* rapport seul */ } });
 
 describe("le monde : semaine courante avec cinq personnes à 13 h, Lage ouverte en chefin", () => {
   it("la semaine est écrite dans les tables, la Lage s'ouvre, 0 sortie, sous AUS et sous EIN", () => {
@@ -78,5 +82,64 @@ describe("EIN (read_from[\"josan.vorwarnen\"] = \"ein\"), téléphone 390×844",
   it("pas de défilement horizontal ; aucune erreur console neuve par rapport à AUS", () => {
     expect(ein.karte.queren).toBeLessThanOrEqual(1);
     expect(ein.konsole.filter((x) => !aus.konsole.includes(x))).toEqual([]);
+  });
+});
+
+const sauber = (m, name, { polster = false } = {}) => {
+  expect(m && m.da, `${name} : présent`).toBe(true);
+  expect(m.sichtbar, `${name} : visible`).toBe(true);
+  expect(m.nativ, `${name} : boutons natifs`).toEqual([]);
+  expect(m.kleber, `${name} : textes collés au bord`).toEqual([]);
+  expect(m.wiederholt, `${name} : blocs répétés`).toEqual([]);
+  expect(m.fokus.filter((f) => !f.sichtbar), `${name} : focus invisible`).toEqual([]);
+  if (polster) { expect(m.nah, `${name} : à moins de 16 px du bord`).toEqual([]); expect(m.polsterL).toBeGreaterThanOrEqual(16); expect(m.polsterR).toBeGreaterThanOrEqual(16); }
+};
+
+describe("E9 · les 16 clés de 05:xxZ, EIN, téléphone 390×844 (chefin, puis le profil cible)", () => {
+  it("les 17 clés sont posées à leur valeur exacte", () => { expect(ein.schluessel).toBe(17); expect(aus.schluessel).toBe(0); });
+  for (const [name, nr] of [["heute-zuerst", "smart.morgen_abend"], ["ketten", "smart.kette_kompass"], ["fristketten", "smart.vorschau_kette"],
+    ["relais", "smart.staffelstab_lage"], ["radar", "smart.radar_lage"]]) {
+    it(`Lage chefin · ${nr} : carte ${name} avec polster ≥ 16 px, sans bouton natif, sans texte collé, sans bloc répété, focus visible`, () => {
+      sauber(ein.karten[name], name, { polster: true });
+    });
+  }
+  it("smart.radar_lage : l'entrée de menu auditmappe est là pour chefin", () => { expect(ein.menueAuditmappe).toBe(true); });
+  it("smart.ziele_44 : la feuille tactile est posée en Lage et dans l'Assistent (contexte tactile)", () => {
+    expect(ein.ziele44Stil).toBe(true); expect(ein.ziele44StilAssistent).toBe(true);
+  });
+  it("Assistent chefin (josan.woher, ziele_44) : l'écran est propre", () => { expect(ein.assistent).toBe(true); sauber(ein.karten.assistent, "assistent"); });
+  it("smart.dauerauftrag_server : onglet Heute, [assistent.dauer.server] propre", () => {
+    expect(ein.heuteReiter).toBe(true); expect(ein.dauerServer).toBe(true); sauber(ein.karten["dauer-server"], "dauer-server");
+  });
+  it("josan.handeln (essai) : si l'ordre tapé donne un brouillon, il est propre", () => {
+    if (ein.befehlEntwurf) sauber(ein.karten["befehl-entwurf"], "befehl-entwurf");
+    expect(ein.fremd).toEqual([]);
+  });
+  it("smart.zwilling_woche : Plan, « prüfen » donne un résultat, la section est propre", () => {
+    expect(ein.zwillingDa).toBe(true); expect(ein.zwillingGeklickt).toBe(true); expect(ein.zwillingErgebnis).toBe(true);
+    sauber(ein.karten.zwilling, "zwilling");
+  });
+  it("smart.ma_pastille + josan.ma_heute : MA heute, bouton Josan non muet, vers de l'assistant, écran propre", () => {
+    expect(ein.maHeute).toBe(true);
+    expect(ein.josanKnopf.da).toBe(true); expect(ein.josanKnopf.stumm).toBe(false);
+    expect(ein.maVers).toBeGreaterThan(0);
+    sauber(ein.karten["ma-heute"], "ma-heute");
+  });
+  it("0 sortie, aucune erreur console neuve par rapport à AUS", () => {
+    expect(ein.fremd).toEqual([]);
+    expect(ein.konsole.filter((x) => !aus.konsole.includes(x))).toEqual([]);
+  });
+});
+
+describe("josan.lernen EIN sans la RPC (migration 20261112420500 absente)", () => {
+  it("les 3 fonctions sont absentes ; l'Assistent s'ouvre comme avec la RPC : mêmes exemples, pas de « Weniger davon », pas de « Quelle fehlt », 0 sortie", () => {
+    expect(ohne.fehler).toBeUndefined();
+    expect(ohne.lernenFunktionen).toBe(0);
+    expect(ohne.assistent).toBe(true);
+    expect(ohne.beispiele).toEqual(ein.beispiele);
+    expect(ohne.lernenWeniger).toBe(0);
+    expect(ohne.quelleFehlt).toBe(false);
+    expect(ohne.fremd).toEqual([]);
+    sauber(ohne.karten.assistent, "assistent sans RPC");
   });
 });
