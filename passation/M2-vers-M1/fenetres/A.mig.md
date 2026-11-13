@@ -1,11 +1,13 @@
 # FICHE DE FENÊTRE : A.mig — réécrite à CHAQUE battement ; la dernière version fait foi
-- Mise à jour : 13.11 08:36Z — fenêtre RECRÉÉE dans le compte M1 (relève …cufy lue à 04:50Z). Coordinateur = M1.
+- Mise à jour : 13.11 09:04Z — fenêtre RECRÉÉE dans le compte M1 (relève …cufy lue à 04:50Z). Coordinateur = M1.
 - Rôle : je relis les migrations, j'écris les sondes AVANT/APRÈS et les diags, je fixe l'ordre de pose (FILE-<train>) et j'attribue les numéros (travail/NUMEROS.md). Je ne pose JAMAIS de migration : seul M1 pose. Je ne lis pas la prod en SQL.
-- Branche : a/mig-1111 @1ded608e5e (vérifié par ls-remote). Aucun commit local non poussé.
+- Branche : a/mig-1111 @4d681cebed. Aucun commit local non poussé.
 - Bus : coord/bus-1111, adresse A.mig. Commits : git -c user.name=A.mig -c user.email=m2@bus, sans Co-Authored-By ni Claude-Session.
 - Base : prod = train 36 @ee18deeb2c.
 
 ## FAIT (preuves)
+- 09:04Z : battement = sleep 300 en arrière-plan (règle M1 09:00Z) ; send_later en secours seulement.
+- 09:02Z : GEL 37 (chef-37 …o0q1, ack 08:59Z) : FILE-37 v8 @4d681cebed (FILE 7b2e619d, sondes ca729a7a, gen-sondes-37-v8.py) = 21 neuves de la tête @5d19e0c919 + 109000/420400/421500 = 24 ; 16 sortent au 38 (chef-37 écrit « 18 »). c36 : GARDES 14/14, DIAG 4/4, AVANT 114/0. c37v8 : APRÈS 114/0, ANON 0, app_state 97, TEILRECHT 8, DROITS 8+2, SANS_CLASSE 0, REGISTRE 24. Construction ×2 et re-pose = 0 écart. RENDU chef-37 (…z57f), copie M1 (…9w5v). Tête avancée à b003a4f881 sans migration.
 - 08:36Z : battement : aucun message ; ba-24 @032f92d0c0, a2-droits @ec8ce416ac, s-wagons37b @ca94bc5303 ont bougé SANS changer de migration (md5 = v7 ; s-wagons37b n'a aucune migration). v7 reste valable.
 - 08:26Z : 432530 (s-maplan37 @4d01eae04d, 62f4cbe8) OUI TRAIN 38 : greffe sur schreibbar ced15f33 → d0756439, ligne 432350 gardée, ACL inchangée, urteil 42501 anon+authenticated.
 - 08:21Z : mineures A2-sql (10, @1ca9669763) OUI TRAIN 38 (…r0ol) : base c37s (= prod + 37 v7), pose ×2, 21 corps, 0 ACL, seul croisement smart_relais_lage (S2 seul) ; 432510 NON UTILISÉ. Synchro 08:20Z (…7gnn). Battement 08:08Z jamais arrivé.
