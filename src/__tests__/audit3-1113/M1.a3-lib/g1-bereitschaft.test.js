@@ -1,28 +1,40 @@
 // ============================================================
-//  AUDIT 3e tour (M1.a3-lib, groupe g1) — SCHICHT-BEREITSCHAFT.
+//  AUDIT 3e tour (M1.a3-lib, groupe g1) — SCHICHT-BEREITSCHAFT. A3-lib-05.
 //
-//  FAUTE : la Stellungnahme ouverte (« hinweis ») est déclarée « JAMAIS
-//  bloquant » (bereitschaft.js:93-99, Wortlaut §117.2 « une alerte graduée,
-//  aucun verrou »). Mais à moins de 24 h du départ, bereitschaft.js:145 rend
-//  « Kritisch » dès qu'UN contrôle quelconque est ouvert : une Schicht
-//  complète, confirmée, sans aucun problème, porte alors la pastille rouge
-//  « Kritisch » — le même mot que « niemand eingeplant » — parce qu'une
-//  Schuldfrage d'un homme est ouverte dans Notation, ce qu'aucun geste de
-//  l'Einsatzleiter ne peut lever avant le départ.
+//  Question : une Stellungnahme ouverte (« hinweis », bereitschaft.js:93-99)
+//  rend « Kritisch » une Schicht prête à moins de 24 h (bereitschaft.js:145).
+//  Deux lectures du Wortlaut §117.2 (SZENARIEN TEST 31, exigence 3
+//  « NON BLOQUANT … aucun verrou, aucun refus de planifier ») :
+//   (a) le signal ne doit jamais donner le niveau « Kritisch » ;
+//   (b) « non bloquant » veut dire : pas de verrou (`blockierend` faux, la
+//       Schicht se planifie) ; le NIVEAU suit la règle commune « à 24 h, tout
+//       point ouvert est Kritisch ».
+//  DÉCISION M1 13.11 06:21Z : on applique la lecture qui suit le texte mot
+//  pour mot, et si le texte reste ambigu, la plus prudente pour le MA (alerte
+//  plus tôt). Le texte dit « aucun verrou » : c'est (b), qui est aussi la plus
+//  prudente. Ce n'est donc PAS une faute ; ce banc ÉPINGLE le comportement
+//  décidé (vert sur ee18deeb2c) pour qu'il ne change pas sans décision.
 //
-//  Monde inventé. ATTENDU : la Schicht n'est pas « kritisch ». ROUGE aujourd'hui.
+//  Monde inventé.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { schichtBereitschaft } from "../../../lib/bereitschaft.js";
 
-describe("g1 · Bereitschaft — le signal qui suit l'homme reste non bloquant", () => {
-  it("à 10 h du départ, une Schicht prête + une Schuldfrage ouverte n'est pas « Kritisch »", () => {
-    const br = schichtBereitschaft({
-      personen: [{ name: "A. Muster", funktion: "150 SA", bestaetigt: true }],
-      zeitOk: true, stundenBisStart: 10,
-      hinweise: [{ name: "A. Muster", text: "Schuldfrage offen: Muster-Vorfall" }],
-    });
-    expect(br.blockiert).toBe(false);
-    expect(br.stufe).not.toBe("kritisch");
+const mitHinweis = (stundenBisStart) => schichtBereitschaft({
+  personen: [{ name: "A. Muster", funktion: "150 SA", bestaetigt: true }],
+  zeitOk: true, stundenBisStart,
+  hinweise: [{ name: "A. Muster", text: "Schuldfrage offen: Muster-Vorfall" }],
+});
+
+describe("g1 · Bereitschaft — le signal qui suit l'homme : aucun verrou (décision M1 06:21Z, lecture b)", () => {
+  it("le signal n'est jamais un verrou : la Schicht reste planifiable", () => {
+    for (const h of [10, 48, 200]) expect(mitHinweis(h).blockiert).toBe(false);
+  });
+  it("à 10 h du départ, le niveau suit la règle commune des 24 h : « Kritisch » (alerte plus tôt)", () => {
+    expect(mitHinweis(10).stufe).toBe("kritisch");
+  });
+  it("le signal reste gradué loin du départ (« Heute bearbeiten » à 48 h, « Beobachten » à 200 h)", () => {
+    expect(mitHinweis(48).stufe).toBe("heute");
+    expect(mitHinweis(200).stufe).toBe("beobachten");
   });
 });
