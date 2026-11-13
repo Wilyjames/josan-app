@@ -27,6 +27,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { schreibFile } from "../lib/schreibfile.js";
 import { antwortUmbasieren, serverWocheUebernehmen } from "../lib/planAntwortUebernehmen.js";
+import { eingabeBeginnt, eingabeLaeuft, eingabenVergessen, saisieLaeuftIrgendwo, aktivitaetVergessen } from "../modules/pwa/neue-version.js";
 
 const APP = readFileSync(resolve(__dirname, "../legacy/App.jsx"), "utf8");
 
@@ -38,7 +39,7 @@ function gardeAusApp(saveT, kuerzlichGeschrieben) {
   return new Function("saveT", "kuerzlichGeschrieben", "return (tag)=>" + m[1])(saveT, kuerzlichGeschrieben);
 }
 
-afterEach(() => { vi.useRealTimers(); });
+afterEach(() => { vi.useRealTimers(); eingabenVergessen(); aktivitaetVergessen(); });
 
 const TAG = "2026-W47";
 const W0 = { tag: TAG, monday: "2026-11-16", blocks: [{ id: "b1", name: "Karlsruhe West", zellen: { mo: "" } }] };
@@ -90,5 +91,41 @@ describe("HOTFIX 13.11 · une écriture du plan EN VOL n'est jamais écrasée pa
   it("③ App.jsx : la garde du rafraîchissement compte l'écriture en vol", () => {
     const m = APP.match(/const inTipparbeit=\(tag\)=>([\s\S]*?);\n/);
     expect(m && m[1]).toContain("schreibtGerade");
+  });
+});
+
+describe("HOTFIX 13.11 · le rechargement d'une mise à jour attend la fin des écritures du plan", () => {
+  it("④ une écriture du plan en attente OU en vol retient le rechargement ; finie, elle le libère", async () => {
+    vi.useFakeTimers();
+    let loesen;
+    const f = schreibFile({ verzoegerung: 400, belegen: (k) => eingabeBeginnt("plan:schreiben:" + k),
+      schreiben: () => new Promise((r) => { loesen = r; }) });
+    expect(eingabeLaeuft()).toBe(false);
+    f.plane(TAG, W1);
+    expect(saisieLaeuftIrgendwo(null, { ohneHand: true }), "en attente : la page ne se recharge pas").toBe(true);
+    await vi.advanceTimersByTimeAsync(400);
+    expect(saisieLaeuftIrgendwo(null, { ohneHand: true }), "en vol : la page ne se recharge pas").toBe(true);
+    f.plane(TAG, { ...W1, x: 2 });                         // une frappe de plus pendant le vol
+    loesen();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(eingabeLaeuft(), "la frappe suivante attend encore").toBe(true);
+    await vi.advanceTimersByTimeAsync(400);
+    loesen();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(eingabeLaeuft(), "tout est parti : le rechargement peut passer").toBe(false);
+  });
+
+  it("⑤ une écriture qui échoue libère aussi (la voix a parlé, rien ne reste coincé)", async () => {
+    vi.useFakeTimers();
+    const f = schreibFile({ verzoegerung: 400, belegen: (k) => eingabeBeginnt("plan:schreiben:" + k),
+      schreiben: async () => { throw new Error("kasten_geaendert"); }, aufFehler: () => {} });
+    f.plane(TAG, W1);
+    expect(eingabeLaeuft()).toBe(true);
+    await vi.advanceTimersByTimeAsync(400);
+    expect(eingabeLaeuft()).toBe(false);
+  });
+
+  it("⑥ App.jsx : la file du plan s'inscrit au registre des saisies", () => {
+    expect(APP).toMatch(/saveT\.current=schreibFile\(\{belegen:\(k\)=>eingabeBeginnt\("plan:schreiben:"\+k\),/);
   });
 });
