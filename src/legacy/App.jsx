@@ -8240,9 +8240,9 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     const inNaechste=alleZiele.includes(7)&&!monatSperrt(7);
     if(!ziele.length&&!inNaechste){setDupBogen(null);return;}
     const vorher=JSON.parse(JSON.stringify(week.blocks[bi]));
-    let raus=[];let bericht={personen:0,material:0};let nachher=null;let personenIds=new Map();
-    mut(w=>{let b=w.blocks[bi];if(!b)return;const r0=[];const rep={personen:0,material:0};const ids=new Map();
-      for(const d of ziele){const r=tagDuplizieren(b,von,d,{modus:bogen.modi[d],teile});if(r.refus)continue;b=r.block;
+    let raus=[];let bericht={personen:0,material:0};let nachher=null;let personenIds=new Map();const dupEntfernt=[];/* FAUTE-A2-plan-06 : les retirés par l'écrasement */
+    mut(w=>{let b=w.blocks[bi];if(!b)return;const r0=[];const rep={personen:0,material:0};const ids=new Map();dupEntfernt.length=0;
+      for(const d of ziele){const r=tagDuplizieren(b,von,d,{modus:bogen.modi[d],teile});if(r.refus)continue;b=r.block;for(const e of (r.entfernt||[]))dupEntfernt.push({...e,tag:d});
         rep.personen+=r.kopiert.personen;rep.material+=r.kopiert.material;
         (b.pers||[]).forEach(pp=>{const pd=pp.perDay&&pp.perDay[d];if(!pd)return;
           for(const x of kopieDurchDieTuer(pd,(nm)=>tuerFuerName(nm,dayDate(week.monday,d),clean(pd.funktion),clean(pd.zweitfunktion))))
@@ -8250,7 +8250,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
           const eff=effektivePerson(pd,data.stammdaten);
           if(eff.maId){if(!ids.has(eff.maId))ids.set(eff.maId,[]);ids.get(eff.maId).push(d);}});}
       w.blocks[bi]=b;nachher=JSON.parse(JSON.stringify(b));raus=r0;bericht=rep;personenIds=ids;});
-    setDupBogen(null);
+    setDupBogen(null);for(const e of [...new Map(dupEntfernt.map(x=>[x.pi+"|"+x.tag,x])).values()]){const eff=effektivePerson(e,data.stammdaten);meldeEntfernt(bi,e.pi,e.tag,eff.name,eff.maId);if(eff.name)zuweisNotifFreigeben(bi,e.pi,e.tag,eff.name);}/* FAUTE-A2-plan-06 : comme Übertragen (l.8218), le retiré est prévenu */
     // UN message par personne pour toute la duplication (concept §5.9).
     const baustelle=clean((vorher.titles||[])[von])||clean((vorher.titles||[]).find(Boolean))||"—";
     personenIds.forEach((tage,id)=>{const key=`${week.tag}:${bi}:dup:${id}:${tage.join(",")}`;
