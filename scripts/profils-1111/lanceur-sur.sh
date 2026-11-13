@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# v2 (13.11, train 37, OUI M2 03:40Z) : MASQUE UN SEUL AVERTISSEMENT, UNDICI-EHPA (« EnvHttpProxyAgent is experimental »),
+#   que R1 (NODE_USE_ENV_PROXY=1) fait écrire à chaque node enfant sur stderr ; il rougissait les bancs qui exigent
+#   un stderr vide (banc-vergleich ②, n486 ④). Rien d'autre n'est masqué ; le compte des tentatives est inchangé.
 # LANCEUR SÛR pour tout navigateur local (alerte A …mr93, règle …acuw du 12.11).
 # - vide les variables Supabase de l'environnement (4 + 2 anciennes) ;
 # - force TOUT le trafic sortant (HTTP_PROXY/HTTPS_PROXY/ALL_PROXY, Chromium et node compris) vers un PROXY-PIÈGE local
@@ -49,6 +52,8 @@ for v in JAVA_TOOL_OPTIONS JAVA_OPTS _JAVA_OPTIONS; do
 done
 # R1 : node 22 n'applique HTTPS_PROXY à fetch()/https QUE avec ce drapeau (① l'a retiré : on le repose)
 export NODE_USE_ENV_PROXY=1
+# v2 : seul le code UNDICI-EHPA est tu (voir l'en-tête) ; NODE_OPTIONS existant gardé.
+export NODE_OPTIONS="${NODE_OPTIONS:+$NODE_OPTIONS }--disable-warning=UNDICI-EHPA"
 # ② gestionnaires de paquets hors ligne
 export npm_config_offline=true YARN_ENABLE_OFFLINE_MODE=1
 # R3 : TOUTES les variables Supabase (VITE_SUPABASE*, SUPABASE_* : clé de service, jeton d'accès…)

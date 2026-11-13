@@ -76,6 +76,16 @@ describe("lanceur-piège · les proxys des OUTILS vont au piège", () => {
     expect(r.n, "le piège compte le fetch").toBeGreaterThanOrEqual(1);
   });
 
+  it("v2 · UNDICI-EHPA tu, et le TÉMOIN fetch toujours compté et refusé ; un autre avertissement reste visible", () => {
+    const r = lancer([process.execPath, "-e", "process.emitWarning('autre','DeprecationWarning','TEMOIN-DEP');fetch('https://temoin-v2.invalid/').then(()=>console.log('FETCH-OK'),e=>console.log('FETCH-ERR '+(e.cause&&e.cause.code||e.message)))"],
+      { NODE_OPTIONS: undefined });
+    expect(r.sortie, r.sortie).not.toMatch(/UNDICI-EHPA|EnvHttpProxyAgent is experimental/);
+    expect(r.sortie, "seul UNDICI-EHPA est tu").toMatch(/TEMOIN-DEP/);
+    expect(r.sortie, r.sortie).not.toMatch(/FETCH-OK|ENOTFOUND/);
+    expect(r.sortie, "le journal nomme l'hôte témoin").toMatch(/temoin-v2\.invalid/);
+    expect(r.n, "le piège compte le fetch témoin").toBeGreaterThanOrEqual(1);
+  });
+
   it("R1 · https.get de node passe par le piège : compté", () => {
     const r = lancer([process.execPath, "-e", "require('https').get('https://x.invalid/',()=>{}).on('error',e=>console.log('GET-ERR '+e.code))"]);
     expect(r.sortie, r.sortie).not.toMatch(/ENOTFOUND/);
