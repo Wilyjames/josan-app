@@ -855,7 +855,7 @@ const kv = {
     if ((s.status || null) === (status || null)) return s;
     const neu = { ...s, status, updatedAt: jetzt(),
       erledigtAm: status === "erledigt" ? jetzt() : null };
-    await sSet(NOTATION_KEY, { ...S, stellungnahmen: S.stellungnahmen.map((x) => x.id === id ? neu : x) });
+    await sSet(NOTATION_KEY, { ...S, stellungnahmen: S.stellungnahmen.map((x) => x.id === id ? neu : x) }); if (status === "erledigt") for (const maId of (s.verursacher || [])) { try { await notificationsRepository.zurueckziehen(MELDUNG_BITTE(id, maId)); } catch (e) { console.warn("[notation] Meldung zurückziehen", e); } }   // AUDIT2-1113 A2-gestes-06 : une affaire close ne réclame plus « Stellungnahme erbeten »
     // 03.09.2026 — WILFRID TRANCHE (« toutes les corrections », A13) :
     // DÉCISION MUETTE réparée. Clore une Stellungnahme, c'est arrêter de
     // réclamer sa version des faits à des hommes NOMMÉS dans une affaire qui
@@ -1069,7 +1069,7 @@ const kv = {
     // plus rien et n'annonce plus rien. Sans cela le Mitarbeiter gardait
     // « explique-toi » sur un dossier qui n'existe plus — impossible à
     // classer, impossible à comprendre.
-    for (const maId of ((alt && alt.verursacher) || [])) await zieheMeldungenZurueck(id, maId);
+    for (const maId of ((alt && alt.verursacher) || [])) { await zieheMeldungenZurueck(id, maId); try { await notificationsRepository.zurueckziehen(MELDUNG_ANTWORT(id, maId)); } catch (e) { console.warn("[notation] Meldung zurückziehen", e); } }   // AUDIT2-1113 A2-gestes-11 : la cloche bureau « beantwortet » tombe aussi
     // 03.09.2026 — banc SPUR (A10). Ce geste efface une AFFAIRE et le malus
     // qu'elle portait : deux notes bougent d'un coup. C'est l'acte qu'on relit
     // le plus tard, quand plus personne ne se souvient — il se nomme (n°129).
