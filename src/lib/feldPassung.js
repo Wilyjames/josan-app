@@ -192,6 +192,53 @@ export function platzhalterPasst(feld, text, innenBreite) {
   return !breite || breite <= innen + 1;
 }
 
+// ------------------------------------------------------------
+//  l-revue-b (11.11.2026) · n°51 — LA DÉCISION PRISE AVEC LA POLICE DE
+//  REMPLACEMENT NE SE REPRENAIT JAMAIS.
+//
+//  Ce fichier existe pour une raison : « ein Platzhalter, der nicht ins Feld
+//  passt, wird durch seine Kurzform ersetzt ». La mesure se fait avec la
+//  police DU CHAMP — et au premier rendu, cette police n'est pas encore là :
+//  c'est la police de remplacement du système qui mesure. `leinwandBreite` le
+//  sait déjà et refuse de METTRE EN CACHE une largeur mesurée pendant
+//  `document.fonts.status === "loading"` (R71). Mais la décision, elle,
+//  partait quand même avec cette largeur-là — et plus rien ne la reprenait :
+//  `usePasstPlatzhalter` ne mesure QUE dans le rappel du ResizeObserver, et
+//  l'échange de police ne change pas la largeur d'un `<input>` dont le CSS
+//  fixe la taille. Aucun `resize`, donc aucune mesure de plus.
+//
+//  Résultat, selon que la police de remplacement est plus large ou plus
+//  étroite que la vraie : la forme courte restait dans un champ où le texte
+//  long passe, ou — le défaut même que ce fichier corrige — le texte long
+//  restait coupé (« Baustelle, Person, Kunde, Nu »), jusqu'au prochain F5.
+//
+//  On attend donc UNE fois, et seulement quand il y a quelque chose à
+//  attendre (`status === "loading"`) : ni observateur de plus, ni mesure de
+//  plus dans le cas normal. `loadingdone` ET `fonts.ready`, parce que les deux
+//  n'arrivent pas partout, et la première des deux gagne. Sans
+//  `document.fonts` (serveur, jsdom, vieux navigateur) : rien du tout.
+// ------------------------------------------------------------
+/** Appelle `neuMessen` UNE fois quand les polices du poste sont posées.
+ *  Rend la fonction qui se désabonne, ou `null` s'il n'y a rien à attendre. */
+export function schriftenAbwarten(neuMessen) {
+  if (typeof neuMessen !== "function" || typeof document === "undefined" || !document) return null;
+  const f = document.fonts;
+  if (!f || f.status !== "loading") return null;
+  let fertig = false;
+  const ab = () => {
+    try { if (typeof f.removeEventListener === "function") f.removeEventListener("loadingdone", einmal); } catch { /* un désabonnement qui échoue ne change rien */ }
+  };
+  function einmal() {
+    if (fertig) return;
+    fertig = true;
+    ab();
+    neuMessen();
+  }
+  try { if (typeof f.addEventListener === "function") f.addEventListener("loadingdone", einmal); } catch { /* sans écouteur, `ready` suffit */ }
+  try { if (f.ready && typeof f.ready.then === "function") f.ready.then(einmal, einmal); } catch { /* une promesse absente n'est pas une panne */ }
+  return () => { fertig = true; ab(); };
+}
+
 /** [ref, placeholder, title] : der lange Platzhalter, oder die Kurzform, wo er nicht passt.
  *  PERF 03.11 : gemessen wird NUR im Rückruf des ResizeObserver (er meldet
  *  sich beim Beobachten ohnehin einmal) — vorher zusätzlich direkt, also
@@ -202,13 +249,19 @@ export function usePasstPlatzhalter(lang, kurz) {
   useEffect(() => {
     if (!feld || !kurz) return undefined;
     const messen = (b) => setPasst(platzhalterPasst(feld, lang, b));
-    if (typeof ResizeObserver !== "function") { messen(); return undefined; }
+    //  n°51 — et une fois de plus quand les polices du poste sont posées : la
+    //  première mesure s'est faite avec la police de remplacement.
+    const abSchriften = schriftenAbwarten(() => messen());
+    if (typeof ResizeObserver !== "function") {
+      messen();
+      return () => { if (abSchriften) abSchriften(); };
+    }
     const ro = new ResizeObserver((eintraege) => {
       const e = eintraege && eintraege[eintraege.length - 1];
       messen(e && e.contentRect ? e.contentRect.width : undefined);
     });
     ro.observe(feld);
-    return () => ro.disconnect();
+    return () => { ro.disconnect(); if (abSchriften) abSchriften(); };
   }, [feld, lang, kurz]);
   const kuerzen = !passt && !!kurz;
   return [setFeld, kuerzen ? kurz : lang, kuerzen ? lang : undefined];
