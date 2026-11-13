@@ -1,4 +1,4 @@
-# Schalter `plan:ist_offen_bis_antwort` — AUDIT2-1113 A2-ma-19 (M1.a2-ma, 13.11.2026, OUI M1 08:10Z)
+# Schalter `zeiten:ist_offen_bis_antwort` — AUDIT2-1113 A2-ma-19 (M1.a2-ma, 13.11.2026, OUI M1 08:10Z)
 
 ## Worum es geht
 Plan › Schicht › « Zeiten erfassen » › « speichern » : la saisie se fermait AU TAP dès que les deux heures se lisaient,
@@ -6,7 +6,7 @@ même quand l'enregistrement était ensuite refusé (rückfrage « Ist-Zeit prü
 porte `state:ist` qui refuse). Le commentaire P002-8 promettait l'inverse. Le MA croyait son Ist enregistré.
 
 ## Schalter
-- `app_config.read_from["plan:ist_offen_bis_antwort"] = "an"` → EIN.
+- `app_config.read_from["zeiten:ist_offen_bis_antwort"] = "an"` → EIN.
 - fehlt / jeder andere Wert / Karte nicht lesbar → AUS (Standard, Prod) : **wie heute** — la saisie se ferme au tap si
   les deux heures se lisent ; une heure illisible la laisse ouverte.
 - Client : `src/modules/maDesign2/plan/istOffen.js` (`istBisAntwort()`, via `schalterAn`, `src/data/backendFlag.js`).
@@ -28,4 +28,4 @@ porte `state:ist` qui refuse). Le commentaire P002-8 promettait l'inverse. Le MA
   `undefined` et `false` (épingle inversée, OUI M1).
 
 ## Basculer (A seul ; staging d'abord, puis prod, après PATCH-A2-ma-19)
-`read_from["plan:ist_offen_bis_antwort"] = "an"`. Retour : retirer la valeur (cache relu toutes les 5 min).
+`read_from["zeiten:ist_offen_bis_antwort"] = "an"`. Retour : retirer la valeur (cache relu toutes les 5 min).

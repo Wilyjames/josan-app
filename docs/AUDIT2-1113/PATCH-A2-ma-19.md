@@ -1,6 +1,6 @@
 # PATCH-A2-ma-19 — App.jsx : `saveIst` dit quand il refuse (rend `false`)
 
-Contexte : le geste « speichern » du Plan (Plan.jsx l.709, derrière l'interrupteur `plan:ist_offen_bis_antwort`,
+Contexte : le geste « speichern » du Plan (Plan.jsx l.709, derrière l'interrupteur `zeiten:ist_offen_bis_antwort`,
 STANDARD AUS) ne ferme la saisie, sous EIN, que si `saveIst` ne rend pas `false`. Aujourd'hui `saveIst` rend
 `undefined` partout, refus compris. Ce patch le fait rendre `false` sur ses refus, et rien d'autre.
 Sous AUS, le Plan n'en tient pas compte (même conduite qu'aujourd'hui). L'autre appelant (App.jsx l.21109) ignore
