@@ -61,7 +61,7 @@
 //  Diese Datei ist rein : weder Magazin noch Netz.
 // ============================================================
 import { geldLinie } from "../../lib/lohn.js";
-import { lnAbgleichGilt } from "../../lib/lnAbgleich.js"; import { geprueftSchreiben } from "./stammdatenRueckleser.js";   // L21 (M1.ba-03b)
+import { lnAbgleichGilt } from "../../lib/lnAbgleich.js";   // L21 (M1.ba-03b) : geprueftSchreiben chargé à l'appel (13.11, ba-24 …q8a7 : casse la boucle mindestGrund → lohn/logic → abschluss → ln → … → nachweis → ici → stammdatenRueckleser → mindestGrund)
 
 export const AZK_AUSZAHLUNG_AB_STANDARD = "2026-11-01";
 export const AZK_ABBAU_BEZAHLT_STANDARD = true;   // B-13 Folge-3 : Inhaber 31.10. ~09:05Z « les interrupteurs AZK sur ON »
@@ -201,7 +201,11 @@ export function azkAuszahlungSetzen(sd, setStammdaten, journal, feld, wert, toas
   if (wert === STANDARD[feld]) delete roh[feld]; else roh[feld] = wert;
   const neu = { ...sd }; if (Object.keys(roh).length) neu.azkAuszahlung = roh; else delete neu.azkAuszahlung;
   const wort = (x) => (typeof x === "boolean" ? (x ? "ja" : "nein") : x);
-  return geprueftSchreiben(setStammdaten(neu), (f) => azkAuszahlungEinstellungen(f)[feld] === wert, { toast, was: AZK_AUSZAHLUNG_TEXT[feld], ok: () => { if (journal) journal("azk_auszahlung_geaendert", { regel: AZK_AUSZAHLUNG_TEXT[feld] }, wort(vorher), wort(wert)); } });   // L21 (M1.ba-03b) : le journal après relecture
+  const ok = () => { if (journal) journal("azk_auszahlung_geaendert", { regel: AZK_AUSZAHLUNG_TEXT[feld] }, wort(vorher), wort(wert)); };   // L21 (M1.ba-03b) : le journal après relecture
+  const schreiben = setStammdaten(neu);   // l'écriture part tout de suite, comme avant
+  if (!schreiben || typeof schreiben.then !== "function") { try { ok("ohneZusage"); } catch { /* journal */ } return Promise.resolve("ohneZusage"); }   // même branche que geprueftSchreiben, synchrone comme avant
+  if (typeof schreiben.catch === "function") schreiben.catch(() => {});   // pas de rejet « non géré » pendant le chargement ; geprueftSchreiben attend la même promesse
+  return import("./stammdatenRueckleser.js").then(({ geprueftSchreiben }) => geprueftSchreiben(schreiben, (f) => azkAuszahlungEinstellungen(f)[feld] === wert, { toast, was: AZK_AUSZAHLUNG_TEXT[feld], ok }));
   // (L21 : `setStammdaten` ne rejette jamais — sans relecture, le journal disait « geändert » sur un « ok » muet du serveur)
 }
 
