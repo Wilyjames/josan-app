@@ -60,11 +60,14 @@ describe("T36 · E2 — MsgsView : même DOM pour les mêmes données", () => {
   const rendern = (props) => renderToString(h(QueryClientProvider, { client: new QueryClient() }, h(MsgsView, { toast: noop, setMsgs: noop, dispoProfiles: [], ...props })))
     .replace(/ data-cstck="[^"]*"/g, "");
   beforeAll(async () => {
+    // Fini quand AUCUN cas ne porte plus la marque d'un Suspense abandonné (le composant faul est chargé) ET que deux
+    // tours de suite rendent la même chose. Sous charge, deux tours « Wird geladen » identiques ne suffisent pas.
+    const ABGEBROCHEN = "Switched to client rendering";
     let vorher = "";
-    for (let runde = 0; runde < 60; runde++) {
-      let jetzt = "";
-      for (const [, props] of FAELLE) jetzt += sha(rendern(props));
-      if (jetzt === vorher) return;
+    for (let runde = 0; runde < 400; runde++) {
+      const htmls = FAELLE.map(([, props]) => rendern(props));
+      const jetzt = htmls.map(sha).join("");
+      if (jetzt === vorher && !htmls.some((x) => x.includes(ABGEBROCHEN))) return;
       vorher = jetzt;
       await new Promise((r) => setTimeout(r, 50));
     }
