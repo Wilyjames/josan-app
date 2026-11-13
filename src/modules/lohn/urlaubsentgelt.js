@@ -28,6 +28,11 @@
 import { lohnVoll, grundlohnAm } from "../../lib/lohn.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { gleicherName } from "../../lib/format.js";
+import { schalterAn } from "../../data/backendFlag.js";
+/** M1.ba-03 · L17 (audit M2 lohn.md), interrupteur AUS : la moyenne des 13 semaines ne compte que le PAYÉ
+ *  (§ 11 BUrlG, Arbeitsverdienst) — une Schicht `lohnZaehltNicht` (non payée) en sort. Fiche docs/schalter/lohn-ba03-l17.md. */
+export const URLAUBSENTGELT_NUR_BEZAHLT_SCHALTER = "lohn:urlaubsentgelt_nur_bezahlt";
+const nurBezahltAn = () => { try { return schalterAn(URLAUBSENTGELT_NUR_BEZAHLT_SCHALTER) === true; } catch { return false; } };
 
 export const URLAUBSENTGELT_WOCHEN = 13;
 /** L'option est-elle active ? Absente ou autre valeur = le calcul d'avant. */
@@ -54,9 +59,10 @@ export function urlaubStundensatz({ sd, ma, einsaetze = [], von, tag = null } = 
   if (!sd || !ma || !/^\d{4}-\d{2}-\d{2}$/.test(start))
     return { satz: grund, quelle: "grundlohn", stunden: 0, betrag: 0, ab: null, bis: null };
   const ab = tageVor(start, URLAUBSENTGELT_WOCHEN * 7), bis = tageVor(start, 1);
-  let min = 0, eur = 0;
+  let min = 0, eur = 0; const nurBezahlt = nurBezahltAn();
   for (const e of einsaetze || []) {
     if (!e || !gleicherName(e.name, ma.name)) continue;
+    if (nurBezahlt && e.lohnZaehltNicht) continue;   // L17 (AN) : non payée → hors de la moyenne
     const t = datumVon(e);
     if (!t || t < ab || t > bis) continue;
     const L = lohnVoll(sd, e, e.date instanceof Date ? e.date : new Date(t + "T12:00:00"));

@@ -61,7 +61,7 @@
 //  Diese Datei ist rein : weder Magazin noch Netz.
 // ============================================================
 import { geldLinie } from "../../lib/lohn.js";
-import { lnAbgleichGilt } from "../../lib/lnAbgleich.js";
+import { lnAbgleichGilt } from "../../lib/lnAbgleich.js"; import { geprueftSchreiben } from "./stammdatenRueckleser.js";   // L21 (M1.ba-03b)
 
 export const AZK_AUSZAHLUNG_AB_STANDARD = "2026-11-01";
 export const AZK_ABBAU_BEZAHLT_STANDARD = true;   // B-13 Folge-3 : Inhaber 31.10. ~09:05Z « les interrupteurs AZK sur ON »
@@ -192,7 +192,7 @@ export const AZK_AUSZAHLUNG_TEXT = { abbauBezahlt: "AZK-Abbau wird bezahlt", abb
 
 /** Die Regel zuerst, der Zeuge danach (S164-5). Ein Wert gleich dem Standard
  *  wird nicht gespeichert ; ohne Feld gilt der Standard. */
-export function azkAuszahlungSetzen(sd, setStammdaten, journal, feld, wert) {
+export function azkAuszahlungSetzen(sd, setStammdaten, journal, feld, wert, toast = null) {
   if (!(feld in STANDARD)) return;
   if (feld === "ab" && !ISO_TAG.test(String(wert || ""))) return;
   const vorher = azkAuszahlungEinstellungen(sd)[feld];
@@ -200,9 +200,9 @@ export function azkAuszahlungSetzen(sd, setStammdaten, journal, feld, wert) {
   const roh = { ...((sd && sd.azkAuszahlung) || {}) };
   if (wert === STANDARD[feld]) delete roh[feld]; else roh[feld] = wert;
   const neu = { ...sd }; if (Object.keys(roh).length) neu.azkAuszahlung = roh; else delete neu.azkAuszahlung;
-  setStammdaten(neu);
   const wort = (x) => (typeof x === "boolean" ? (x ? "ja" : "nein") : x);
-  if (journal) journal("azk_auszahlung_geaendert", { regel: AZK_AUSZAHLUNG_TEXT[feld] }, wort(vorher), wort(wert));
+  return geprueftSchreiben(setStammdaten(neu), (f) => azkAuszahlungEinstellungen(f)[feld] === wert, { toast, was: AZK_AUSZAHLUNG_TEXT[feld], ok: () => { if (journal) journal("azk_auszahlung_geaendert", { regel: AZK_AUSZAHLUNG_TEXT[feld] }, wort(vorher), wort(wert)); } });   // L21 (M1.ba-03b) : le journal après relecture
+  // (L21 : `setStammdaten` ne rejette jamais — sans relecture, le journal disait « geändert » sur un « ok » muet du serveur)
 }
 
 /*  31.10.2026 · B-13 Folge (r363.6) — DER DATEV-EXPORT WARTET AUF DIE

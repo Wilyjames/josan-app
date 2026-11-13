@@ -14,6 +14,14 @@
 //  que la soustraction.
 // ============================================================
 import { gleicherName } from "../../lib/format.js";
+import { schalterAn } from "../../data/backendFlag.js";
+
+/** M1.ba-03 · L11 (audit M2 lohn.md, MAJEURE), interrupteur AUS : le Vorschuss au format ANCIEN
+ *  (`status: "abgezogen"`, `abzugMonat`/`abzugBetrag`, sans `abzuege[]`) que la paie retient
+ *  (logic.js#abzuegeJeMitarbeiter) n'était pas soustrait du disponible → double retenue possible.
+ *  AN : la même lecture que la paie. Fiche docs/schalter/lohn-ba03-l11.md. */
+export const ABZUG_VERFUEGBAR_ALTFORMAT_SCHALTER = "lohn:abzug_verfuegbar_altformat";
+const altFormatAn = () => { try { return schalterAn(ABZUG_VERFUEGBAR_ALTFORMAT_SCHALTER) === true; } catch { return false; } };
 
 const monatVon = (x) => String(x || "").slice(0, 7);
 
@@ -31,7 +39,9 @@ export function abzugVerfuegbar({ name, monat, zeilen = [], vorschuesse = [], kr
   let schon = 0;
   for (const v of vorschuesse || []) {
     if (!v || v.typ !== "vorschuss" || !gleicherName(v.name, name)) continue;
-    for (const z of (Array.isArray(v.abzuege) ? v.abzuege : []))
+    const liste = Array.isArray(v.abzuege) && v.abzuege.length ? v.abzuege
+      : (altFormatAn() && v.status === "abgezogen" ? [{ monat: v.abzugMonat, betrag: v.abzugBetrag != null ? v.abzugBetrag : v.betrag }] : []);   // L11 : la forme de logic.js#abzuegeJeMitarbeiter
+    for (const z of liste)
       if (monatVon(z.monat) === m) schon += (+z.betrag || 0);
   }
   for (const l of kraftstoff || [])
