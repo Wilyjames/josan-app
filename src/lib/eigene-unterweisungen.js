@@ -62,4 +62,4 @@ export async function eigeneUnterweisungen(maId) {
     return tabellenZeilenErgaenzen(r, data || [], new Date(), { maId, nurEigene });
   } catch { return r; }
 }
-import { leseFehlerFuer } from "./leseFehler.js"; import { DEMO } from "./storage.js"; import { demoOhneNetz } from "./demoWeltNetz.js"; import { schalterAn } from "../data/backendFlag.js"; export const UW_NUR_EIGENE_SCHALTER = "unterweisung:nur_eigene"; function nurEigeneAn() { try { return schalterAn(UW_NUR_EIGENE_SCHALTER); } catch { return false; } }   // A3-lib-03 (13.11) : l interrupteur AUS de la table ; 09.11 APRÈS-A : DEMO / harnais muets aussi (table schulungen) — import en bas, hissé
+import { leseFehlerFuer } from "./leseFehler.js"; import { DEMO } from "./storage.js"; import { demoOhneNetz } from "./demoWeltNetz.js"; import { nurEigeneAn } from "./unterweisungSchalter.js"; export { UW_NUR_EIGENE_SCHALTER } from "./unterweisungSchalter.js";   // A3-lib-03 (13.11) : l interrupteur AUS de la table ; 09.11 APRÈS-A : DEMO / harnais muets aussi (table schulungen) — import en bas, hissé

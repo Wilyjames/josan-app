@@ -1,6 +1,6 @@
 # Interrupteur `unterweisung:nur_eigene` — « Meine Unterweisungen » ne montre que les lignes du dossier (A3-lib-03)
 
-13.11.2026 · audit métier 3e tour, faute A3-lib-03 (docs/AUDIT3-1113/M1.a3-lib.md). Client seul : `src/lib/eigene-unterweisungen.js`
+13.11.2026 · audit métier 3e tour, faute A3-lib-03 (docs/AUDIT3-1113/M1.a3-lib.md). Client seul : `src/lib/unterweisungSchalter.js` (la clé), `src/lib/eigene-unterweisungen.js`
 (`UW_NUR_EIGENE_SCHALTER`, `nurEigeneAn`), `src/lib/unterweisung-zeilen.js` (`tabellenZeilenErgaenzen`, option `nurEigene`). Aucune migration.
 
 **Position par défaut : AUS.** La correction retire des lignes d'un écran (voir « qui perd quoi »).
