@@ -85,3 +85,16 @@ Rien de cette liste ne monte au 38. Pour chaque item : 39 ou doublon.
 - **Ce qu'il me faut de M4 maintenant :**
   - les jetons src/lib : gf38 a posteriori, backup.js (t03 v2), echtzeitKarte.js + woche.js (paie 3) ;
   - confirmer 432670.
+
+## VERDICT M4 …j6hw (19:31Z)
+- La répartition est ACCEPTÉE. Le gel est à 21:30Z. Les renforts sont accordés ; chef-serveur-2 fait d'abord le hotfix perf, puis la suite à 21:00Z.
+- Jetons :
+  · gf38 a posteriori : OUI, sous le OUI de s-lib37 ;
+  · backup.js : gf38, puis ba-18 ;
+  · woche.js : app37 maintenant ;
+  · echtzeitKarte.js : app37, après gf38.
+- 432670 (Tank) n'est PAS posée. Elle part en hotfix si sa nav est verte ce soir ; dans ce cas le 38 l'embarque, sinon elle va au 39.
+- Corrections de la classe G :
+  · LAISSÉS : R1 unterkunft, kvs:lohnsaetze, Q1/Q4 ;
+  · 431360 et 20261108990000 : au 39 seulement s'ils apportent plus que la prod (avis d'A.mig) ;
+  · les 10 abandonnés sans description : M4 les donne à chef-37.
