@@ -28,6 +28,16 @@ async function geste(rolle, sql, p) {
     try { const r = await db.query(sql, p); return "ok:" + (r.affectedRows ?? 0); } catch (e) { return e.code; } finally { await db.exec("rollback"); }
   });
 }
+/** RETOURNÉS (M1.ba-02, 12.11, périmètre M1 13:19Z) : ln-09/09bis corrigés en prod par
+ *  20261111421800 (S-CHANTIER-18) derrière read_from["sakra:schreiben_fest"] = "an" ; ln-10 par
+ *  20261111421300 (S-CHANTIER-03) derrière read_from["chantier:spiegel_fest"] = "an" ; STANDARD AUS.
+ *  Le banc garde les interrupteurs de prod (les CONSTAT = aujourd'hui) ; ces it allument le leur le
+ *  temps de la mesure. ROUGES sans la migration, VERTS avec. */
+async function mitSchalter(schluessel, fn) {
+  await db.query(`insert into public.app_config (key, value) values ('read_from', jsonb_build_object($1::text, 'an'))
+                  on conflict (key) do update set value = public.app_config.value || excluded.value`, [schluessel]);
+  try { return await fn(); } finally { await db.query("update public.app_config set value = value - $1::text where key = 'read_from'", [schluessel]); }
+}
 // profils par droit (droits de PRODUCTION, supabase/baseline/rollenrechte-produktion.json)
 const LN_SELECT = ["master", "chefin", "teamleiter", "statistiker", "lnb", "qm"];
 const LN_BEARBEITEN = ["master", "lnb"];
@@ -126,8 +136,10 @@ describe("lecture × 16 rôles (ordre : 15 profils Dispo, puis ma)", () => {
     const pol = await w("select qual from pg_policies where schemaname = 'public' and tablename = 'ln_anfragen' and policyname = 'ln_anfragen_select'");
     expect(pol).toContain("e.anfrage_id = e.id");   // la sous-requête compare la table des destinataires à elle-même
   });
-  it.fails("S-CHANTIER ln-07 : le Mitarbeiter destinataire lit SA demande de LN (1), pas celle d'un autre", async () => {
-    expect(await sieht("ma", "ln_anfragen")).toBe(1);
+  // RETOURNÉ (M1.ba-02, 12.11) : décision du propriétaire (M2 13:48Z) ; correctif 20261112418560 derrière
+  // read_from["chantier:ln_anfrage_empfaenger"] = "an" (STANDARD AUS). ROUGE sans la migration, VERT avec.
+  it("S-CHANTIER ln-07 : le Mitarbeiter destinataire lit SA demande de LN (1), pas celle d'un autre (chantier:ln_anfrage_empfaenger = an, 418560)", async () => {
+    expect(await mitSchalter("chantier:ln_anfrage_empfaenger", () => sieht("ma", "ln_anfragen"))).toBe(1);
   });
 });
 
@@ -192,15 +204,15 @@ describe("écriture × 16 rôles", () => {
     expect(await geste("ma", SPOOF, [KONTEN.ma.sub])).toBe("ok:1");
     expect(await geste("ma", "update public.sakra_kanal_nachrichten set gepinnt = true where id = $1", [o.N2])).toBe("ok:0");
   });
-  it.fails("S-CHANTIER ln-09 : un Mitarbeiter ne poste pas un message épinglé au nom d'un autre rôle", async () => {
-    expect(await geste("ma", SPOOF, [KONTEN.ma.sub])).toBe("42501");
+  it("S-CHANTIER ln-09 : un Mitarbeiter ne poste pas un message épinglé au nom d'un autre rôle (sakra:schreiben_fest = an, 421800)", async () => {
+    expect(await mitSchalter("sakra:schreiben_fest", () => geste("ma", SPOOF, [KONTEN.ma.sub]))).toBe("42501");
   });
   it("CONSTAT ln-09bis : sakra_kanal_lesungen — un profil SANS lecture du canal (material) pose un « lu » sur un message qu'il ne voit pas", async () => {
     expect(await sieht("material", "sakra_kanal_nachrichten")).toBe(0);
     expect(await geste("material", "insert into public.sakra_kanal_lesungen (nachricht_id, leser_key, leser_id) values ($1,'material', $2)", [o.N1, KONTEN.material.sub])).toBe("ok:1");
   });
-  it.fails("S-CHANTIER ln-09bis : on ne marque « lu » qu'un message que l'on peut lire", async () => {
-    expect(await geste("material", "insert into public.sakra_kanal_lesungen (nachricht_id, leser_key, leser_id) values ($1,'material', $2)", [o.N1, KONTEN.material.sub])).toBe("42501");
+  it("S-CHANTIER ln-09bis : on ne marque « lu » qu'un message que l'on peut lire (sakra:schreiben_fest = an, 421800)", async () => {
+    expect(await mitSchalter("sakra:schreiben_fest", () => geste("material", "insert into public.sakra_kanal_lesungen (nachricht_id, leser_key, leser_id) values ($1,'material', $2)", [o.N1, KONTEN.material.sub]))).toBe("42501");
   });
 
   it("CONSTAT ln-10 : ln_postfach_abschluesse — 10 profils (dateien.write) effacent la clôture d'une semaine ; parmi eux material, qui n'écrit PAS la clé KV state:ln_postfach", async () => {
@@ -210,7 +222,7 @@ describe("écriture × 16 rôles", () => {
     const kv = await als(db, "material", async () => (await q("select public.app_state_schreibbar('state:ln_postfach') s"))[0].s);
     expect(kv).toBe(false);
   });
-  it.fails("S-CHANTIER ln-10 : la table suit la clé KV — material n'efface pas une clôture de semaine du LN-Postfach", async () => {
-    expect(await geste("material", "delete from public.ln_postfach_abschluesse")).toBe("ok:0");
+  it("S-CHANTIER ln-10 : la table suit la clé KV — material n'efface pas une clôture de semaine du LN-Postfach (chantier:spiegel_fest = an, 421300)", async () => {
+    expect(await mitSchalter("chantier:spiegel_fest", () => geste("material", "delete from public.ln_postfach_abschluesse"))).toBe("ok:0");
   });
 });

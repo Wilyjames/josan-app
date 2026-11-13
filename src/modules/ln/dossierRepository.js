@@ -47,6 +47,7 @@ import { abschlussRepository } from "../abschluss/repository.js"; import { monat
 import { notificationsRepository } from "../notifications/repository.js";
 import { LN_STATUS_NEU, statusBekannt, uebergangErlaubt, dossierStatusMitBox, dossierMeta } from "./dossier.js";
 import { lnMonatAusKey, lnRecMitInhalt } from "./logic.js";
+import { readFromKarte } from "../../data/backendFlag.js";
 
 export const LN_DOSSIER_KEY = "state:ln"; // le magasin v1, inchangé
 
@@ -115,9 +116,26 @@ async function monatGeschlossen(key) {
   return zu ? monat : (unlesbar || !monatSicherGelesen()) ? { monat, unlesbar: true } : null;
 }
 
+/** La phrase de la serrure du mois — UNE source pour la porte (refus au clic) et pour l'écran (bouton grisé). */
+export function monatSperrSatz(zu) {
+  if (!zu) return "";
+  return zu.unlesbar ? `${MONAT_UNLESBAR} (${zu.monat}) — an diesem Nachweis ändert sich nichts.` : `Monat ${zu} ist geschlossen — an diesem Nachweis ändert sich nichts mehr.`;
+}
+
+// 12.11.2026 · lot ln-dossier-props (M3 INVENTAIRE §D) — l'écran LnDossier voit le mois clos AVANT le clic.
+// INTERRUPTEUR AUS par défaut : read_from["ln:dossier_monatssperre"] = "ein". À AUS, `monatSperre` rend ""
+// sans rien lire : l'écran est celui de c502, la porte serveur ci-dessous refuse au clic comme avant.
+// Fiche : docs/schalter/ln-dossier-monatssperre.md.
+export const LN_DOSSIER_MONATSSPERRE_SCHALTER = "ln:dossier_monatssperre";
+export function lnDossierMonatssperreAn(karte = readFromKarte()) {
+  return !!karte && karte[LN_DOSSIER_MONATSSPERRE_SCHALTER] === "ein";
+}
+
 const _roh = {
   /** Lecture pure — la map `state:ln` telle quelle. */
   async list() { return sGet(LN_DOSSIER_KEY, {}); },
+  /** Lecture pure — la phrase de la serrure du mois pour cette clé, ou "" (mois ouvert, ou interrupteur AUS). */
+  async monatSperre(key) { if (!lnDossierMonatssperreAn() || !clean(key)) return ""; return monatSperrSatz(await monatGeschlossen(clean(key))); },
 
   // ============================================================
   //  PORTE ① — POSER UNE PHASE.
@@ -137,7 +155,7 @@ const _roh = {
     if (!statusBekannt(p) || !SCHREIBBARE_PHASEN.includes(p)) throw new Error(`${PHASE_UNBEKANNT}: ${p || "—"}`);
     if (PHASEN_MIT_GRUND.includes(p) && !clean(grund)) throw new Error(PHASE_OHNE_GRUND);
     const zu = await monatGeschlossen(k);
-    if (zu) throw new Error(zu.unlesbar ? `${MONAT_UNLESBAR} (${zu.monat}) — an diesem Nachweis ändert sich nichts.` : `Monat ${zu} ist geschlossen — an diesem Nachweis ändert sich nichts mehr.`);
+    if (zu) throw new Error(monatSperrSatz(zu));
 
     // ⑥ La relecture est DANS la file : `seriellesRepository` sérialise déjà
     //    cette porte sur `state:ln` (une deuxième file sur la MÊME clé se
@@ -196,7 +214,7 @@ const _roh = {
     if (!k) throw new Error(PHASE_OHNE_SCHLUESSEL);
     if (!clean(grund)) throw new Error(PHASE_OHNE_GRUND);
     const zu = await monatGeschlossen(k);
-    if (zu) throw new Error(zu.unlesbar ? `${MONAT_UNLESBAR} (${zu.monat}) — an diesem Nachweis ändert sich nichts.` : `Monat ${zu} ist geschlossen — an diesem Nachweis ändert sich nichts mehr.`);
+    if (zu) throw new Error(monatSperrSatz(zu));
 
     // ⑥ Même règle que la porte sœur : la relecture vit dans la file de
     //    `seriellesRepository`, jamais dans une seconde file sur la même clé.
@@ -225,6 +243,6 @@ const _roh = {
 // celui du Leistungsnachweis, réglable dans les Stammdaten (SCHREIB_BEREICHE)
 // — la matrice tranche, aucune liste de profils n'est recopiée ici.
 export const lnDossierRepository = seriellesRepository(LN_DOSSIER_KEY, _roh, {
-  nurLesen: ["list"],
+  nurLesen: ["list", "monatSperre"],
   wache: torWache("ln"),
 });

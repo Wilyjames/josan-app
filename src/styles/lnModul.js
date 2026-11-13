@@ -26,6 +26,11 @@ export const LN_MODUL_CSS = `
 .plan-toolbar[data-ln-gruppe="vorbereitung"] .ln-reiter>button[data-gruppe]:not([data-gruppe="vorbereitung"]),
 .plan-toolbar[data-ln-gruppe="abrechnung"] .ln-reiter>button[data-gruppe]:not([data-gruppe="abrechnung"]),
 .plan-toolbar[data-ln-gruppe="archiv"] .ln-reiter>button[data-gruppe]:not([data-gruppe="archiv"]){display:none}
+/* LN-ORDRE W2 (12.11.2026, sous AN de ln:ordre_reiter) : quatre groupes ; l'attribut data-ln-ordre n'est posé que sous AN */
+.plan-toolbar[data-ln-ordre="zutun"] .ln-reiter>button[data-ordre]:not([data-ordre="zutun"]),
+.plan-toolbar[data-ln-ordre="baustellen"] .ln-reiter>button[data-ordre]:not([data-ordre="baustellen"]),
+.plan-toolbar[data-ln-ordre="abrechnung"] .ln-reiter>button[data-ordre]:not([data-ordre="abrechnung"]),
+.plan-toolbar[data-ln-ordre="mehr"] .ln-reiter>button[data-ordre]:not([data-ordre="mehr"]){display:none}
 @media(max-width:560px){.ln-bereiche{grid-template-columns:1fr 1fr}.ln-bereich-unter{display:none}}
 /* ============================================================
    03.11.2026 · MODULE LEISTUNGSNACHWEISE — LA FINITION PREMIUM.

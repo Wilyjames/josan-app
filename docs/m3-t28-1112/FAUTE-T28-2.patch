@@ -1,0 +1,58 @@
+diff --git a/src/legacy/App.jsx b/src/legacy/App.jsx
+index 1b1ae78884..4e61f75ec2 100644
+--- a/src/legacy/App.jsx
++++ b/src/legacy/App.jsx
+@@ -32,7 +32,7 @@ import { LOGO } from "../lib/logo.js"; import LinienLogo from "../components/Lin
+ // 03.09 (renvoi de la vague 2) : un NOM de chantier n est pas une adresse. Seul
+ // point de passage autorise vers le carnet — il rend "" au lieu de deviner.
+ import { baustellenAdresse } from "../lib/baustellen-adresse.js";
+-import { LANG, tt, ttSatz, ttFor, activeLocale } from "../i18n.js"; import { fehlerKlartext } from "../lib/fehlerKlartext.js"; import { LeerOderFehler, LeseFehlerHinweis } from "../components/LeseFehler.jsx"; import { leseFehlerRelesenSetzen } from "../lib/leseFehler.js";   // 30.10 G7/G6
++import { LANG, tt, ttSatz, ttFor, activeLocale } from "../i18n.js"; import { fehlerKlartext } from "../lib/fehlerKlartext.js"; import { LeerOderFehler, LeseFehlerHinweis } from "../components/LeseFehler.jsx"; import { leseFehlerRelesenSetzen } from "../lib/leseFehler.js"; import { fehlerzustandAn } from "../modules/gemeinsam/FehlerZustand.jsx";   // 30.10 G7/G6
+ import { supabase } from "../supabase.js"; import { rechnungSchonErfasst, rechnungDoppeltText } from "../lib/rechnungDoppelt.js";
+ import { eigeneUnterweisungen } from "../lib/eigene-unterweisungen.js";
+ import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, montagVonWeekTag, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel, heuteIso, zukunftAnker, zukunftsWochen, monatsLeiste, berlinDatum, berlinTag, berlinTageDiff, berlinZeit, anzeigeTag } from "../lib/dates.js";
+@@ -919,7 +919,7 @@ const kvFarbe=(f)=>(typeof CSS!=="undefined"&&CSS&&CSS.supports&&!CSS.supports("
+   return(<div {...auf}><div className="ka" style={{background:c||C.ink}}/>
+   <div className="kpi-row"><div className={"kv"+(String(v??"").length>10?" long":"")} style={c?{color:kvFarbe(c===C.prim?C.primDeep:c)}:undefined}>{v}</div>{ic&&<span className="kic" style={{color:c?kvFarbe(c===C.prim?C.primDeep:c):kvFarbe(C.slate)}}>{ic}</span>}</div>
+   <div className="kl">{tt(l)}</div></div>);}
+-function Empty({children,quelle=null,onErneut=null}){const inhalt=typeof children==="string"?tt(children):children;return quelle?<LeerOderFehler quelle={quelle} onErneut={onErneut}>{inhalt}</LeerOderFehler>:<div className="empty">{inhalt}</div>;}   // G6 (30.10) : `quelle` = la clef lue ; tombée, le vide se dit « nicht geladen »
++function Empty({children,quelle:q=null,schalterQuelle=null,onErneut=null}){const inhalt=typeof children==="string"?tt(children):children;const quelle=q||(schalterQuelle&&fehlerzustandAn()?schalterQuelle:null);return quelle?<LeerOderFehler quelle={quelle} onErneut={onErneut}>{inhalt}</LeerOderFehler>:<div className="empty">{inhalt}</div>;}   // G6 (30.10) : `quelle` = la clef lue ; tombée, le vide se dit « nicht geladen »   // T28 (12.11) : `schalterQuelle`, lue SEULEMENT sous read_from["ui:fehlerzustand"]="an" (AUS : comme avant)
+ // n°105 : un état vide n'est jamais un cul-de-sac — il mène à la Planung,
+ // où la semaine se crée DIRECTEMENT dans l'app.
+ function KeineWoche({go}){return(<Empty>
+@@ -12194,7 +12194,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
+         « nicht gemessen ». Le montage non embarqué était déjà juste. */}
+     {postfachBi!=null&&week.blocks[postfachBi]&&<BaustellenPostfach embedded data={data} lnState={lnState!=null?lnState:undefined} rechnreg={rechnreg}
+       toast={toast} drole={drole} updateWeek={updateWeek} setLnState={setLnState} baustelleKey={`${week.tag}|${postfachBi}`} onClose={()=>setPostfachBi(null)}/>}
+-    {!week.blocks.length&&<Empty>{tt("Noch keine Baustelle — oben „+ Baustelle\".")}</Empty>}
++    {!week.blocks.length&&<Empty schalterQuelle="plan:week:*">{tt("Noch keine Baustelle — oben „+ Baustelle\".")}</Empty>}
+     </>),
+   };
+ 
+@@ -12362,7 +12362,7 @@ function Bilanz({week,sd,drole,anfragen,lnState,antraege}){
+       <div key={fn} className="bar"><span className="bl">{fn}{isSakraFn(fn)&&" ⭐"}</span>
+         <div className="bt"><div className="bf" style={{width:`${v.net/maxFn*100}%`,background:C.prim}}/></div>
+         <span className="bv">{fmtH(v.net)} · {v.count}{tt("×")}</span></div>))}
+-      {!Object.keys(S.perFn).length&&<Empty>{tt("Keine Einsätze.")}</Empty>}</Sec>}
++      {!Object.keys(S.perFn).length&&<Empty schalterQuelle="plan:week:*">{tt("Keine Einsätze.")}</Empty>}</Sec>}
+     {showSec("03")&&<Sec n="03" t="MITARBEITER DER WOCHE (ABGERECHNET ALS)"
+       sub={'Name = Spalte "Abgerechnet als" — leer bedeutet: wie gemeldet. Nur die Doppelschicht-Tabelle (09) läuft über "Gemeldet als".'}>
+       {/* 04.09 (ronde responsive) : quatre colonnes de LECTURE — le brief de la
+@@ -13140,7 +13140,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
+             :<div className="hint">{tt("Wird geladen …")}</div>}</div>
+           :<div className="wax-phone"><div className="wax-bubble">{curMsg}<span className="wax-time">{curSent?"✓✓":""}</span></div></div>}
+       </div>
+-    </div>:<Empty>{tt("Keine Einsätze in dieser Woche.")}</Empty>}</div>);
++    </div>:<Empty schalterQuelle="plan:week:*">{tt("Keine Einsätze in dieser Woche.")}</Empty>}</div>);
+ }
+ 
+ // ---------- ANTRÄGE (inkl. Krankmeldung mit AU-Datei) ----------
+@@ -21131,7 +21131,7 @@ function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,wi,setW
+                 {open[ok+"s"]&&<ul className="acc-list safe">{safeFuer(data.stammdaten,e.funktion,e.zweitfunktion).map((x,i)=><li key={i}>{tt(x)}</li>)}</ul>}
+               </div></div>);})}
+         </div>);}):<Empty quelle="plan:week:*">{tt("Noch keine Wochen geplant.")}</Empty>}
+-      {week&&!eins.length&&!DAYS.some((_,d)=>isAbsent(abs,name,dayDate(week.monday,d)))&&<Empty>{tt("Diese Woche hast du keine Einsätze — genieß die freie Zeit. 🌿")}</Empty>}
++      {week&&!eins.length&&!DAYS.some((_,d)=>isAbsent(abs,name,dayDate(week.monday,d)))&&<Empty schalterQuelle="plan:week:*">{tt("Diese Woche hast du keine Einsätze — genieß die freie Zeit. 🌿")}</Empty>}
+     </div>
+     <div className={cbarKlasse({week,best,eins})}>{week&&(()=>{  /* r363.7 · MA-PLAN : nur der Knopf « Wochenplan bestätigen » klebt ; « bestätigt » und die Hinweise sind ein Status im Fluss (cbar-status), nie über der Karte. P2 : barre récap du tri-état (l'action passe par le repository) */
+       // Test final 09.08 · S-002 : une Schicht PAS ENCORE confirmée porte

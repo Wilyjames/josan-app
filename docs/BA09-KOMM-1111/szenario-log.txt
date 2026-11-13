@@ -1,0 +1,20 @@
+A1 Team true
+A2 Chat Disposition true
+A3 Eingabe da 1
+A4 MA DOM BA09-Frage-62110: 1 · DB ["state:msgs×1"] · Eingabe leer: true
+A5 Enter+Klick DOM: 1 · DB ["state:msgs×1"]
+A konsole [] fehl []
+A schreib ["200 POST /rest/v1/rpc/alle_kanal_profil_lesen_schlank {}","200 POST /rest/v1/rpc/team_alle_lesen {\"p_seit\":null}","200 POST /rest/v1/rpc/team_tausch_lesen {}","200 POST /rest/v1/rpc/team_gruppen_meine_schlank {}","200 POST /rest/v1/rpc/team_fuer_dich_lesen {}","200 POST /rest/v1/rpc/app_state_eigen_schreiben {\"p_key\":\"state:msgs\",\"p_wert\":\"[{\\\"id\\\":\\\"bday-dorian-hellmann-2026\\\",\\\"maId\\\":\\\"dorian-h","200 POST /rest/v1/rpc/app_state_eigen_schreiben {\"p_key\":\"state:msgs\",\"p_wert\":\"[{\\\"id\\\":\\\"bday-dorian-hellmann-2026\\\",\\\"maId\\\":\\\"dorian-h","200 POST /rest/v1/rpc/app_state_eigen_schreiben {\"p_key\":\"state:msgs\",\"p_wert\":\"[{\\\"id\\\":\\\"bday-dorian-hellmann-2026\\\",\\\"maId\\\":\\\"dorian-h"]
+B einsatzleiter-1440 sieht BA09-Frage-62110 im Team: 1
+B1 Faden geöffnet row unread · Eingaben ["Chats durchsuchen","Nachricht"]
+B2 Antwort DB ["state:msgs×1","state:notifv2×1"] DOM 2
+B einsatzleiter-1440 konsole [] fehl []
+B einsatzleiter-390 sieht BA09-Frage-62110 im Team: 0
+B einsatzleiter-390 konsole [] fehl []
+B lohn-1440 sieht BA09-Frage-62110 im Team: 0
+B lohn-1440 konsole [] fehl []
+B statistiker-1440 sieht BA09-Frage-62110 im Team: 0
+B statistiker-1440 konsole [] fehl []
+C Liste zeigt Antwort: 1 · Badge-Text: 🎂 Alles Gute zum Geburtstag, Dorian! 🎉 Mi., 11.11.2026 Team Anträge & Belege A
+C Faden zeigt Antwort: 1, Frage: 2
+C konsole []

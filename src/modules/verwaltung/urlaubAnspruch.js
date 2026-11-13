@@ -12,7 +12,7 @@
 //  Regel: leer oder gleich dem Standard → `""` („aus Stammdaten/Vertrag“);
 //  nur eine echte Abweichung wird als Zahl gespeichert.
 // ============================================================
-import { vertragsAnspruch } from "../../lib/vertrag.js";
+import { vertragsAnspruch } from "../../lib/vertrag.js"; import { urlaubSaisieFestAn, URLAUB_NICHT_ERFASST } from "./urlaubSaisieFest.js";   // fix congés 11.11 (verwaltung:urlaub_saisie_fest)
 
 const leer = (v) => v == null || String(v).trim() === "";
 
@@ -22,7 +22,7 @@ export function anspruchZumSpeichern(eingabe, standard = null) {
   if (leer(eingabe)) return "";
   const n = Number(String(eingabe).trim());
   if (!Number.isFinite(n)) return eingabe;
-  if (standard != null && n === +standard) return "";
+  if (standard != null && n === +standard && !urlaubSaisieFestAn()) return "";   // fix congés ① (EIN) : la saisie égale au défaut reste un NOMBRE
   return n;
 }
 
@@ -31,13 +31,13 @@ export function anspruchQuelle(ma) {
   const eigen = ma && ma.urlaubTage;
   if (!leer(eigen) && Number.isFinite(Number(eigen)) && Number(eigen) >= 0)
     return { wert: Number(eigen), quelle: "Stammdaten „Urlaub/J.“" };
-  const v = vertragsAnspruch(ma);
+  const v = urlaubSaisieFestAn() ? null : vertragsAnspruch(ma);   // « nicht erfasst » (12.11, EIN) : le contrat n'est pas une saisie — aucune source « Vertrag »
   return v == null ? { wert: null, quelle: null } : { wert: v, quelle: "Vertrag" };
 }
 
 /** Der Hinweis unter dem Feld. */
 export function anspruchHinweis(ma) {
   const q = anspruchQuelle(ma);
-  if (q.wert == null) return "Leer = kein Standard (weder „Urlaub/J.“ noch Vertrag)";
-  return `Leer oder ${q.wert} = aus ${q.quelle}`;
+  if (q.wert == null) return urlaubSaisieFestAn() ? `Leer = ${URLAUB_NICHT_ERFASST} (kein Wert aus dem Vertrag)` : "Leer = kein Standard (weder „Urlaub/J.“ noch Vertrag)";   // « nicht erfasst » (12.11, EIN)
+  return urlaubSaisieFestAn() ? `Leer = aus ${q.quelle} (${q.wert})` : `Leer oder ${q.wert} = aus ${q.quelle}`;   // fix congés ① (EIN) : un nombre saisi égal au défaut reste une saisie
 }

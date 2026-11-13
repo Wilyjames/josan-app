@@ -52,9 +52,10 @@ import { unbekannteZellen, darfBestaetigen, zellenSchluessel,
   hinweisSetzen } from "../../modules/einsatzsteuerung/zusatz.js";
 import ImportVorschau from "../../modules/einsatzsteuerung/components/ImportVorschau.jsx";
 import { AKTION_LABEL } from "../../modules/verlauf/aktionen.js";
+import { quelle } from "../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const lire = (p) => fs.readFileSync(path.resolve(process.cwd(), p), "utf8");
-const APP = lire("src/legacy/App.jsx");
+const APP = quelle();
 
 // ------------------------------------------------------------
 //  Le classeur inventé — la grammaire de la Dispo, aucun vrai nom.

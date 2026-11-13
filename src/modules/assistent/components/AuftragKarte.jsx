@@ -58,13 +58,24 @@ export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stan
         </div>
       ) : (
         <>
+          {befehl.wartetAufJa ? (
+            <div data-anker="assistent.befehl.entwurf" data-art={befehl.entwurf ? befehl.entwurf.art : ""}>
+              <p className="jab-sub">{tt(befehl.blockiert ? "Entwurf — so nicht möglich" : "Entwurf — wartet auf dein Ja")}</p>
+              {befehl.entwurf && befehl.entwurf.zeilen.length ? (
+                <dl>{befehl.entwurf.zeilen.map(([k, w]) => <div key={k}><dt>{tt(k)}</dt><dd>{w}</dd></div>)}</dl>
+              ) : null}
+              <ul data-anker="assistent.befehl.pruefungen">
+                {(befehl.pruefungen || []).map((p) => <li key={p.art} data-pruefung={p.art} data-stand={p.stand}>{tt(p.text)}</li>)}
+              </ul>
+            </div>
+          ) : null}
           <p className="jab-sub">{tt("Das passiert nach deinem Ja:")}</p>
           <ol className="jab-vorschau" data-anker="assistent.befehl.vorschau">
             {a.vorschau.map((v, i) => <li key={i}>{tt(v)}</li>)}
           </ol>
           {stand === "offen" ? (
             <div className="ja-gesten">
-              {typeof onJa === "function"
+              {typeof onJa === "function" && !befehl.blockiert
                 ? <button type="button" className="ja-btn ja-btn-stark" data-anker="assistent.befehl.ja" disabled={busy} onClick={onJa}>{tt("Ja, ausführen")}</button>
                 : null}
               {typeof onNein === "function"
