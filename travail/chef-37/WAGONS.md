@@ -12,7 +12,7 @@ Aide : t34-a (pré-vol et pglite). Migrations : FILE-37 à demander à A.mig qua
 | s-maplan37 | ? | — | — | — | attendu |
 | s-lohn04 | ? | — | — | 431400 ? | attendu |
 | s-lib37 (c) | ? | — | — | — | attendu |
-| s-wagons37a | ? | — | — | 429860, 429900, 429950, 431500 | attendu |
+| s-wagons37a | m2/s-wagons37a-1113 (SANS le LN papier : il passe par l'express) | — | — | 429860, 429900, 429950, 431500 | attendu |
 | s-wagons37b | ? | — | — | — | attendu |
 | s-rouges37 | ? | — | — | — | attendu |
 | s-noms37 | ? | — | — | — | attendu |
@@ -29,11 +29,16 @@ Aide : t34-a (pré-vol et pglite). Migrations : FILE-37 à demander à A.mig qua
 | M1 ba-20 G20 | m1/ba-15-g20-1112 @1c22425b7f | — | — | 418630 → numéro neuf (…ahq3) | attendu |
 | M1 ba-12 T04 | m1/ba-12-t04-t37-1112 @fd11a8f7d1 | — | — | 418410 → numéro neuf (…ahq3) | attendu |
 | M1 T51 Nachtrag-Tracker | m1/t51-w2-1112 @b65b8cf3cb (oublié 35/36, …dwt3) ; ba-21 doit merger ee18 | — | — | aucune (AUS projekte:nachtrag_tracker) | inscrit ; attend RENDU ba-21 |
+| T24 (oublié depuis le 35) | a/t24-1112 @c7645b0644 → m2/t24-37-1113 (porteur s-secu37) | — | — | 402170 → numéro neuf A.mig | attendu |
+| a2-modules | m2/a2-modules-1113 (pas de -fix) | — | — | — | attendu (après) |
+| a2-sql-fix | ? | — | — | — | attendu (après) |
+| a2-partiels-fix | ? | — | — | — | attendu (après) |
+| a2-durch-fix | ? | — | — | — | attendu (après) |
 | a2-droits-fix | ? | — | — | — | attendu (après) |
 | a2-plan-fix | ? | — | — | — | attendu (après) |
 
 Ouverts : les 73 sondes Chromium vers Google (s-methode) face au « 0 obligatoire » de TRAIN37-COMMUN (règle headless-shell de s-rouges37, 03:55Z).
 
 ## EXPRESS LN PAPIER (prioritaire, ordre M2 04:10Z)
-- a/express-ln-papier-1113 depuis ee18deeb2c (locale), seul wagon : m2/hotfix-ln-papier-36-1112 @8a4761fffe.
+- a/express-ln-papier-1113 depuis ee18deeb2c (locale), seul wagon : m2/ln-papier-37-1113 (s-wagons37a ; ee18 + @8a4761fffe, conflits résolus comme e9da8a6d86). Le LN papier est RETIRÉ du wagon 37a pour ne pas le monter deux fois.
 - 04:16Z : BLOQUÉ au pré-vol. 2 conflits (BaustellenPostfach.jsx, ln/managementRepository.js : ba-13 du 36 contre LN papier phase 2) → au porteur (merge ee18 dans sa branche).
