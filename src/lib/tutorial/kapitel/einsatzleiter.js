@@ -45,8 +45,8 @@ export const KAPITEL_EINSATZLEITER = Object.freeze([
     wozu: "Der Assistent schlägt für jeden offenen Posten eine passende Person vor. Du entscheidest.",
     schritte: [
       { id: "panel", anker: "planung.panel", geste: "lesen", satz: "Der Planungsassistent sammelt, was in dieser Woche noch zu tun ist." },
-      { id: "vorschlagen", anker: "planung.woche-vorschlagen", geste: "tippen", satz: "„Woche vorschlagen“ sucht für jeden offenen Posten eine Person.",
-        beweis: { art: "anker_da", anker: "planung.vorschlag" } },
+      { id: "oeffnen", anker: "planung.panel", geste: "tippen", satz: "Am Telefon öffnet ein Tipp auf seine Zeile den Assistenten. Am großen Bildschirm ist er schon offen.", beweis: { art: "anker_da", anker: "planung.woche-vorschlagen" } },   // 13.11.2026 (M3, poste 23) : au téléphone, « Woche vorschlagen » et la liste vivent dans un tiroir fermé.
+      { id: "vorschlagen", anker: "planung.woche-vorschlagen", geste: "tippen", satz: "„Woche vorschlagen“ sucht für jeden offenen Posten eine Person.", beweis: { art: "anker_da", anker: "planung.vorschlag" } },
       { id: "vorschlag", anker: "planung.vorschlag", geste: "lesen", satz: "Jeder Vorschlag nennt seine Gründe: Qualifikation, Ruhezeit und Entfernung." },
       { id: "ja", anker: "planung.vorschlag", geste: "lesen", satz: "Erst dein Ja trägt eine Person in den Plan ein. Vorher ist nichts gespeichert." },
     ],

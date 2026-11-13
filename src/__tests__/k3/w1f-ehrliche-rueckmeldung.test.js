@@ -80,7 +80,7 @@ describe("03-H2 / 03-K5 — Ist-Meldung und Bestätigung", () => {
     const s = zwischen(APP, "const saveIst=async(", "const all=useMemo(");
     const w = s.indexOf("await rueckmeldung(setIst(");
     expect(w).toBeGreaterThan(-1);
-    expect(s).toMatch(/if\(r&&!r\.ok\)return;/);
+    expect(s).toMatch(/if\(r&&!r\.ok\)return false;/);   // AUDIT2-1113 PATCH-A2-ma-19 (OUI M1 08:29Z) : la porte refuse → saveIst le dit (false), rien d'autre ne part
     expect(w).toBeLessThan(s.indexOf("logEreignis("));
     expect(w).toBeLessThan(s.indexOf("ist_abweichung"));
     expect(s).toMatch(/toast\(st==="ok"\?\(r&&r\.wartet\?tt\(WARTET_TEXT\)/);   // le mot lit toujours le verdict `st` (garde l16-a2)

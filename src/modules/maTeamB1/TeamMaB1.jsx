@@ -16,13 +16,13 @@ import { FuerDichRechts } from "./TeamChats.jsx";
 import { ChatFil } from "../chat/components/MaChatSchichten.jsx";
 import { abteilungKonvId, partnerAus } from "../chat/logic.js";
 import TeamFil from "./TeamFil.jsx";
-import { unterSchirmZiel } from "./teamUnterSchirm.js";
+import { unterSchirmZiel } from "./teamUnterSchirm.js"; import { teamStartUnter } from "./teamZiel.js";
 // MA-13 : le plein écran de Team au bureau (ordre de Proprietaire : « il faut également le vollbild modus »)
 import { useTeamVollbild } from "./useTeamVollbild.js";
 
 // B1-r4 (consigne 5) : les sous-écrans de B2 (claude/ma-design-b2 eb4c056640, ACCEPTÉ) par import STATIQUE.
 import MaTeamUnterSchirm from "../maTeamB2/MaTeamUnterSchirm.jsx";
-import AlleMitarbeiterKanal from "../chat/components/AlleMitarbeiterKanal.jsx";
+import "../maTeamB2/team-b2.css"; /* HOTFIX 13.11 : la feuille du sous-écran, au même rang qu'avant */ import AlleMitarbeiterKanal from "../chat/components/AlleMitarbeiterKanal.jsx";
 import TeamGruppen from "../chat/components/TeamGruppen.jsx";
 // 09.11.2026 (Proprietaire) : l ancien SakraKanal n est plus monté dans Team — le fil Sakra est TeamSakra (MaTeamUnterSchirm art="sakra").
 import MaAnschlaege from "../anschlaege/components/MaAnschlaege.jsx";
@@ -73,6 +73,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   const [dispoThema, setDispoThema] = useState("allgemein");
   // 09.11 APRÈS-A (parité 2) : Tank / Material → onTeam(arg) → le fil de l'Abteilung s'ouvre au montage (même id que zurAbteilung)
   const startKonv = startAbteilung && startAbteilung.id ? abteilungKonvId(startAbteilung.id, name) : null;
+  const startUnter = startKonv ? null : teamStartUnter(startAbteilung, { nurLesen });   // V-18 (ba-01) : Heute → le groupe / le Brett
   const [ansicht, setAnsicht] = useState(() => (startKonv ? "fil" : "list"));   // list | todo | sent | fil | alle | gruppen | sakra | brett
   const [aktiv, setAktiv] = useState(() => (startKonv ? { art: "abteilung", konvId: startKonv, abteilung: { id: startAbteilung.id, label: startAbteilung.label }, vorlage: "" } : null));
   // consommé une fois : revenir plus tard sur Team rouvre la liste, pas ce fil
@@ -137,6 +138,9 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   // KOMM-12 (Proprietaire) : Plan → un nom planifié → SON chat privé ici (planChatZiel.js) ; consommé une fois, même chemin que « Privat schreiben »
   const startDirekt = useRef(startAbteilung && startAbteilung.direkt ? startAbteilung.direkt : null);
   useEffect(() => { const d = startDirekt.current; if (!d) return; startDirekt.current = null; oeffneDirekt(d.schicht, d.partner); }, [oeffneDirekt]);
+  // V-18 : venu de Heute pour un groupe / le Brett, le sous-écran s'ouvre une fois au montage (même chemin que le tap sur sa ligne)
+  const startUnterRef = useRef(startUnter);
+  useEffect(() => { const u = startUnterRef.current; if (!u) return; startUnterRef.current = null; standardOffen.current = true; setUnter(u); setAnsicht("unter"); }, []);   // pas le chantier d'office non plus
   useEffect(() => {
     const z = standardFaden(held, breit, zeilen);
     if (!z || standardOffen.current || ansicht !== "list" || aktiv) return;
