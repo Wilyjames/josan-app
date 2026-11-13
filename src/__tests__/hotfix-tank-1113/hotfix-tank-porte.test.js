@@ -12,7 +12,7 @@ const S = await import("../../lib/storage.js");
 S.setDemo(true);
 const { setVerlaufAkteur, verlaufListe } = await import("../../lib/verlauf.js");
 const { _readFromFuerBank } = await import("../../data/backendFlag.js");
-const { kraftstoffRepository, FUELREQ_KEY } = await import("../../modules/kraftstoff/repository.js");
+const { kraftstoffRepository, kraftstoffKorrektur, FUELREQ_KEY } = await import("../../modules/kraftstoff/repository.js");
 const K = await import("../../modules/kraftstoff/anfrageKorrektur.js");
 
 const SCHALTER = "kraftstoff:anfrage_korrektur";
@@ -78,7 +78,7 @@ describe("HOTFIX TANK · (A)(B) une nouvelle demande pour la même Schicht", () 
 });
 
 describe("HOTFIX TANK · (C) corriger sa demande offen", () => {
-  const korr = (args) => kraftstoffRepository.anfrageKorrigieren(args).then(() => null, (e) => e.message);
+  const korr = (args) => kraftstoffKorrektur.anfrageKorrigieren(args).then(() => null, (e) => e.message);
 
   it("AUS : refus avant toute écriture", async () => {
     schalter(null);

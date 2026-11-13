@@ -692,35 +692,6 @@ const kv = {
   //  véhicule nommé, véhicule inconnu du parc, fiche sans date, magasin
   //  illisible. L'appelant ne juge pas : il rapporte ce que la porte a dit.
   // ============================================================
-  // HOTFIX TANK (C) 13.11 — le Mitarbeiter corrige SA demande tant qu'elle est offen (eingereicht, sans bearbeiter,
-  // sans ablehnungsgrund, pas retirée). Seuls les champs de saisie bougent (anfrageKorrektur.js#KORRIGIERBARE_FELDER) ;
-  // les portes d'aujourd'hui sont rejouées sur la fassung corrigée (Schicht/Baustellen, TÜV, période). Le serveur juge
-  // la même chose sur l'ANCIENNE valeur (règle MA state:fuelreq, migration hotfix_tank_anfrage_korrektur).
-  async anfrageKorrigieren({ anfrageId, maId, eingabe = {}, akteur = null, karte = null } = {}) {
-    if (!korrekturAn(karte)) throw new Error(KORREKTUR_AUS_TEXT);
-    const S = norm(await sGet(FUELREQ_KEY, null));
-    const alt = S.anfragen.find((x) => x && x.id === anfrageId);
-    if (!alt || !clean(maId) || alt.maId !== maId) throw new Error("Anfrage nicht gefunden");
-    if (!korrigierbar(alt)) throw new Error(KORREKTUR_ZU_SPAET_TEXT);
-    const { neu, geaendert } = korrekturAnwenden(alt, eingabe);
-    if (!geaendert.length) return alt;
-    if (neu.betragVorschlag != null) neu.betragVorschlag = rund2(neu.betragVorschlag);
-    const motivF = motivFehler(neu); if (motivF) throw new Error(motivF);
-    await torPruefen(neu);
-    if (schichtBelegtDurch(S.anfragen, neu)) throw new Error(SCHICHT_BELEGT_TEXT);
-    await tuevTor(neu);
-    { const fahrtFehler = fahrtenEinreichenFehler(neu); if (fahrtFehler) throw new Error(fahrtFehler); }
-    await sSet(FUELREQ_KEY, { ...S, anfragen: S.anfragen.map((x) => (x.id === alt.id ? neu : x)) });
-    await logEreignis({ domaene: "kraftstoff", aktion: "anfrage_ma_korrigiert", akteur: clean(akteur) || clean(alt.name) || "Mitarbeiter",
-      ref: alt.id, vorher: alt.betragVorschlag == null ? null : euro(alt.betragVorschlag),
-      nachher: neu.betragVorschlag == null ? null : euro(neu.betragVorschlag), grund: clean(neu.grund) || null,
-      details: { felder: geaendert, korrektur: neu.korrektur.anzahl, schicht: neu.schichtId || null } });
-    await melde({ an: "dispo:kraftstoff", typ: "kraftstoff_anfrage", prioritaet: "info", id: "ks-anfrage:" + alt.id,
-      titel: "Kraftstoff-Anfrage korrigiert", text: `${clean(alt.name) || "Mitarbeiter"} — ${neu.betragVorschlag != null ? euro(neu.betragVorschlag) : "Betrag offen"}`,
-      ziel: { view: "fuel" } });
-    return neu;
-  },
-
   async tuevAbweisen(anfrage) {
     try { await tuevTor(anfrage); return null; }
     catch (e) { return (e && e.message) || null; }
@@ -2696,7 +2667,6 @@ async function mitarbeiterUuidFinden(maId) {
 // ============================================================
 const _kraftstoffRepositoryRoh = {
   async uebersicht(maId) { return kv.uebersicht(maId); },
-  async anfrageKorrigieren(args) { return kv.anfrageKorrigieren(args); },   // HOTFIX TANK (C) 13.11 : sous kraftstoff:anfrage_korrektur, AUS = refus avant toute lecture
 
   /** 'tables' : RPC en plus (best-effort) — le sidecar KV reste le modèle
    *  de lecture jusqu'au câblage des ids (comme bestaetigung en P2). */
@@ -3688,3 +3658,34 @@ async function wocheArchivierenTor({ week, woche, heuteIso, akteur = null, akteu
 // FAUTE-KRAFTSTOFF-02 (audit ba-01, 12.11.2026) — interrupteur, AUS par défaut : sous « an », belegEinreichen refuse la transaction d'un autre Mitarbeiter.
 export const BELEG_NUR_EIGENE_SCHALTER = "kraftstoff:beleg_nur_eigene"; export const BELEG_NUR_EIGENE_TEXT = "Diese Tankzahlung gehört zu einer anderen Anfrage — den Tankbeleg nur für die eigene Anfrage hochladen.";
 export function belegNurEigeneAn(karte) { return !!karte && typeof karte === "object" && karte[BELEG_NUR_EIGENE_SCHALTER] === "an"; }
+
+// HOTFIX TANK (C) 13.11 — le Mitarbeiter corrige SA demande tant qu'elle est offen (eingereicht, sans bearbeiter,
+// sans ablehnungsgrund, pas retirée). Seuls les champs de saisie bougent (anfrageKorrektur.js#KORRIGIERBARE_FELDER) ;
+// les portes d'aujourd'hui sont rejouées sur la fassung corrigée (Schicht/Baustellen, TÜV, période). Le serveur juge
+// la même chose sur l'ANCIENNE valeur (règle MA state:fuelreq, migration hotfix_tank_anfrage_korrektur).
+async function anfrageKorrigierenRoh({ anfrageId, maId, eingabe = {}, akteur = null, karte = null } = {}) {
+  if (!korrekturAn(karte)) throw new Error(KORREKTUR_AUS_TEXT);
+  const S = norm(await sGet(FUELREQ_KEY, null));
+  const alt = S.anfragen.find((x) => x && x.id === anfrageId);
+  if (!alt || !clean(maId) || alt.maId !== maId) throw new Error("Anfrage nicht gefunden");
+  if (!korrigierbar(alt)) throw new Error(KORREKTUR_ZU_SPAET_TEXT);
+  const { neu, geaendert } = korrekturAnwenden(alt, eingabe);
+  if (!geaendert.length) return alt;
+  if (neu.betragVorschlag != null) neu.betragVorschlag = rund2(neu.betragVorschlag);
+  const motivF = motivFehler(neu); if (motivF) throw new Error(motivF);
+  await torPruefen(neu);
+  if (schichtBelegtDurch(S.anfragen, neu)) throw new Error(SCHICHT_BELEGT_TEXT);
+  await tuevTor(neu);
+  { const fahrtFehler = fahrtenEinreichenFehler(neu); if (fahrtFehler) throw new Error(fahrtFehler); }
+  await sSet(FUELREQ_KEY, { ...S, anfragen: S.anfragen.map((x) => (x.id === alt.id ? neu : x)) });
+  await logEreignis({ domaene: "kraftstoff", aktion: "anfrage_ma_korrigiert", akteur: clean(akteur) || clean(alt.name) || "Mitarbeiter",
+    ref: alt.id, vorher: alt.betragVorschlag == null ? null : euro(alt.betragVorschlag),
+    nachher: neu.betragVorschlag == null ? null : euro(neu.betragVorschlag), grund: clean(neu.grund) || null,
+    details: { felder: geaendert, korrektur: neu.korrektur.anzahl, schicht: neu.schichtId || null } });
+  await melde({ an: "dispo:kraftstoff", typ: "kraftstoff_anfrage", prioritaet: "info", id: "ks-anfrage:" + alt.id,
+    titel: "Kraftstoff-Anfrage korrigiert", text: `${clean(alt.name) || "Mitarbeiter"} — ${neu.betragVorschlag != null ? euro(neu.betragVorschlag) : "Betrag offen"}`,
+    ziel: { view: "fuel" } });
+  return neu;
+}
+/** HOTFIX TANK (C) : la correction, dans la MÊME file que state:fuelreq (comme kraftstoffRepository), à la fin du fichier pour ne décaler aucune ligne citée. */
+export const kraftstoffKorrektur = seriellesRepository(FUELREQ_KEY, { anfrageKorrigieren: anfrageKorrigierenRoh }, { versuche: 2, wache: torWache("kraftstoff") });
