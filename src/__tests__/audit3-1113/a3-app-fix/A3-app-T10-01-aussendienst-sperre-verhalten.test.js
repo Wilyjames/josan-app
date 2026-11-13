@@ -7,9 +7,9 @@ import { aussendienstMonatSperre, aussendienstMonatssperreAn, AUSSENDIENST_MONAT
 
 describe("A3-app-T10-01 · aussendienstMonatSperre", () => {
   it("le nom de l'interrupteur et AUS par défaut", () => {
-    expect(AUSSENDIENST_MONATSSPERRE_SCHALTER).toBe("lohn:aussendienst_monatssperre");
+    expect(AUSSENDIENST_MONATSSPERRE_SCHALTER).toBe("lohn.aussendienst_monatssperre");
     expect(aussendienstMonatssperreAn({})).toBe(false);
-    expect(aussendienstMonatssperreAn({ "lohn:aussendienst_monatssperre": "ein" })).toBe(true);
+    expect(aussendienstMonatssperreAn({ "lohn.aussendienst_monatssperre": "ein" })).toBe(true);
   });
   it("AUS : rien n'est lu, le geste passe", async () => {
     let gelesen = 0;

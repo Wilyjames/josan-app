@@ -1,4 +1,4 @@
-# Runbook · Schalter `lohn:aussendienst_monatssperre` (13.11.2026 · M1.a3-app, faute A3-app-T10-01)
+# Runbook · Schalter `lohn.aussendienst_monatssperre` (13.11.2026 · M1.a3-app, faute A3-app-T10-01)
 
 Client: `aussendienstMonatSperre` (`src/modules/lohn/components/nachweis/AussendienstKnopf.jsx`), aufgerufen beim
 Klick auf « Außendienst » im Lohn › Nachweis. Bänke: `src/__tests__/audit3-1113/a3-app/A3-app-T10-01-aussendienst-monat-zu.rouge.test.jsx`,
@@ -13,8 +13,8 @@ Befund: der Knopf schaltete `sd.aussendienst[maId]` auch an einem Tag eines gesc
 
 ```sql
 -- EIN (Geste des Eigentümers)
-update public.app_config set value = value || '{"lohn:aussendienst_monatssperre": "ein"}'::jsonb where key = 'read_from';
+update public.app_config set value = value || '{"lohn.aussendienst_monatssperre": "ein"}'::jsonb where key = 'read_from';
 -- AUS
-update public.app_config set value = value - 'lohn:aussendienst_monatssperre' where key = 'read_from';
+update public.app_config set value = value - 'lohn.aussendienst_monatssperre' where key = 'read_from';
 ```
 Der Client liest `read_from` alle fünf Minuten neu.
