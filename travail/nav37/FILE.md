@@ -80,7 +80,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 70 | M2.nav37 | 3 | M3.lnp3 LN papier mehrfach (…ce9v), base express 5899 | 5cc7c12202 | 293 | 8fb888f8 | travail/nav37/listes/lnp3.txt |
 | 71 | M2.nav37b | 3 | M2.s-lohn04 fiche C6 (…mxjw) | a5c64b3738 | 112 | 109d194b | travail/nav37/listes/c6.txt |
 | 72 | M2.nav37c | 3 | M1.ba-23 T51 +14 hors liste blanche (…mzfp) | 263f5914c0 | 14 | d6020040 | travail/nav37/listes/t51blanche.txt | → REMPLACÉE par 86 (…y7j0)
-| 73 | M2.nav37 | 3 | M1.a3-sql (…hxbz) | 2400a5b4df | 69 | voir liste | travail/nav37/listes/a3sql.txt |
+| 73 | M2.nav37 | 3 | M1.a3-sql (…hxbz) | 2400a5b4df | 69 | voir liste | travail/nav37/listes/a3sql.txt | → REMPLACÉE par 100 (…63a5)
 | 74 | M2.nav37b | 3 | M1.a3-app (…lg31) | 2a96c66f8b | 93 | 288132e4 | travail/nav37/listes/a3app.txt |
 | 75 | M2.nav37c | 3 | M3.app37 paie part2+3 (…qhgn) ; colonne de comparaison = 5899d6dff3 | 60fd119355 | 94 | 0bd45b61 | travail/nav37/listes/paie23.txt | **FAIT 09:18Z**
 | 76 | M2.nav37 | 3 | M2.s-droits37 A2-droits-03 p2, TRAIN 38 (…f3f8, remplace 857v) ; RENDU → s-droits37, M1, M1.ba-24 (…wi40, filtre officiel) | 65cbbb9188 | 469 | bcd299ee | travail/nav37/listes/d03b.txt |
@@ -107,6 +107,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 97 | — ANNULÉE | — | M3.app37 W1-38 (…so6j annulée par …s5z2) | b02f01967f | — | — | — |
 | 98 | M2.nav37 | 1 | M1.allumage banc rendu vorwarnen (…bgec, …waj1 ; 25 it, 4 passes) ; capture ein-390-heute-zuerst.png pour le propriétaire | 37304999b1 | 1 | — | travail/nav37/listes/vorw.txt  **FAIT 11:49Z** (14/25 ; monde non posé : plan_woche_schreiben → erst_lesen ; capture heute-zuerst non produite)  ; v2 @245f880e4c **FAIT 12:08Z** (19/25, capture heute-zuerst produite)  ; v5 @6b651ecef4 **FAIT 12:20Z** (25/25) |
 | 99 | **M2.nav37** FAIT 11:14Z | 1 | M2.chef-37 GO 37 umzug-u4-material + k436 (…9g49) | ee03cd97cb | 2 | — | 2/2 verts |
+| 100 | M2.nav37 | 2 | M1.a3-sql A3-01 après merge 37 @3bba (DEMANDE ba-24 …q6m8), TRAIN 38 ; RENDU → M1.a3-sql, copie M1.ba-24 | 63a584b228 | 277 | 1fa101e4 | travail/nav37/listes/a3sql-63a5.txt |
 
 En attente : W9-37 @67a8f1ccff et W11-37 @af5d7aff74 (listes demandées à M3.css-finir, …0tjc) → passes 33 (W9, nav37) et 34 (W11, nav37b) quand elles arrivent. Toute demande neuve : ajoutée en bas, numéro suivant.
 État : passes 1 et 32 FAITES par M2.nav37 ; passe 9 (ba-18) EN COURS chez M2.nav37. Exceptions au partage : 9 et 32 sont à M2.nav37 (elles étaient déjà lancées). Chaque porteur écrit « FAIT hh:mmZ » dans sa ligne quand le RENDU est parti.
