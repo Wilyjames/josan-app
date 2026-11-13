@@ -329,6 +329,10 @@ const SCHIRME_CLES = [
   // Programme complet l.15 (kraftstoff:wochen_archiv=an) : Leitstand › Verbrauch (KraftstoffFuelView, App.jsx view "fuel") et Tank du MA (TankMa).
   { nr: "K15-leitstand", drole: "kraftstoff", view: "fuel", vorher: [{ sel: '[data-anker="kraftstoff.reiter-verbrauch"]' }], wurzel: '[data-anker="kraftstoff.leitstand"]', zeichen: '[data-anker="kraftstoff.dossier"]', zeichenEin: true },
   { nr: "K15-ma", drole: "mitarbeiter", tab: "tank", wurzel: '.macontent[data-ma-tab="tank"]', zeichen: '[data-anker="kraftstoff.meine-wochen"]', zeichenEin: true },
+  // L3 (clone M5, 13.11) : l.17 chat:nach_abschluss(+_tage) — Team du MA (TeamFil) ; l.20 nk:zweite_meldung — registre NK du QM
+  // (App.jsx view "abweichungen" → NkRegister). Effets surtout serveur : on juge l'écran avec la clé EIN (zeichen null, comme 307/310).
+  { nr: "L17-chat", drole: "mitarbeiter", tab: "chat", wurzel: '.macontent[data-ma-tab="chat"]', zeichen: null },
+  { nr: "L20-nk-qm", drole: "qm", view: "abweichungen", wurzel: '[data-anker="abweichungen.tor"]', zeichen: null },
   { nr: "D5-dokument", drole: "verwaltung", view: "dokumente", vorher: [{ text: "Fabian Nack" }], wurzel: "body", zeichen: '[data-anker="verbunden"][data-objekt="dokument"]', zeichenEin: true },
 ];
 const ALLE = [...SCHIRME_CLES, ...SCHIRME, ...SCHIRME_334, ...SCHIRME_315, { ...SCHIRME.find((x) => x.nr === "326"), nr: "326-qm", drole: "qm" }];   // contrôle visuel : 326 vu aussi par QM
