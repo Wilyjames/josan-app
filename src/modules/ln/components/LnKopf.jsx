@@ -17,8 +17,8 @@ import { tt } from "../../../i18n.js";
 // (`bilanz`, par jour) et les Boxen (`boxBilanz`). Chaque nombre dit désormais
 // ce qu'il compte : « Rückgaben zu prüfen », « Tage … komplett », « Boxen komplett ».
 
-export default function LnKopf({ wocheTag = "", bilanz = {}, boxBilanz = {}, zuPruefen = 0, onSchritt, onAnmahnen, laedt = false }) {   // AUD-D08-410 (05.11.2026, lot E1) : `laedt` — tant que la Dokumentenablage (LN dérivés du plan) se lit, aucun compte (mesuré : « 9 Schichten ohne LN » puis 5 sans geste)
-  const ohneLn = bilanz.ohneLn || 0;
+export default function LnKopf({ wocheTag = "", bilanz = {}, boxBilanz = {}, zuPruefen = 0, onSchritt, onAnmahnen, laedt = false, mitRe = false }) {   /* LN-ORDRE W1 (12.11) : `mitRe` — sous AN de ln:ordre_kopf les tuiles disparaissent, la tête dit aussi « ohne RE » */   // AUD-D08-410 (05.11.2026, lot E1) : `laedt` — tant que la Dokumentenablage (LN dérivés du plan) se lit, aucun compte (mesuré : « 9 Schichten ohne LN » puis 5 sans geste)
+  const ohneLn = bilanz.ohneLn || 0; const ohneRe = mitRe ? bilanz.ohneRe || 0 : 0;
   const gesamt = bilanz.gesamt || 0;
   const komplett = bilanz.komplett || 0;
   const anteil = gesamt ? Math.round((komplett / gesamt) * 100) : 0;
@@ -33,8 +33,8 @@ export default function LnKopf({ wocheTag = "", bilanz = {}, boxBilanz = {}, zuP
         <span className="ln-kopf-ueber">{tt("Leistungsnachweise")}{wocheTag ? ` · ${wocheTag}` : ""}</span>
         <h2 className="ln-kopf-titel">{tt("Leistungsnachweise")}</h2>
         <p className="ln-kopf-satz">
-          {laedt ? tt("Stand wird geladen …") : ohneLn || zuPruefen
-            ? [ohneLn ? `${ohneLn} ${tt(ohneLn === 1 ? "Schicht ohne LN" : "Schichten ohne LN")}` : "", zuPruefen ? `${zuPruefen} ${tt(zuPruefen === 1 ? "Rückgabe zu prüfen" : "Rückgaben zu prüfen")}` : "",   /* REV-LN 1111 · D4 : le singulier */
+          {laedt ? tt("Stand wird geladen …") : ohneLn || zuPruefen || ohneRe
+            ? [ohneLn ? `${ohneLn} ${tt(ohneLn === 1 ? "Schicht ohne LN" : "Schichten ohne LN")}` : "", zuPruefen ? `${zuPruefen} ${tt(zuPruefen === 1 ? "Rückgabe zu prüfen" : "Rückgaben zu prüfen")}` : "", ohneRe ? `${ohneRe} ${tt(ohneRe === 1 ? "Schicht ohne RE" : "Schichten ohne RE")}` : "",   /* REV-LN 1111 · D4 : le singulier */
               `${komplett}/${gesamt} ${tt("Tage komplett")}`].filter(Boolean).join(" · ")
             : tt("Alles erledigt in dieser Woche.")}
         </p>

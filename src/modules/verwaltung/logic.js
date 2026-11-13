@@ -10,7 +10,7 @@
 //  Aucune I/O ici — le repository (kv/tables) branche ces fonctions.
 // ============================================================
 import { clean } from "../../lib/format.js"; import { antragGehoertZu } from "./antragZuordnung.js"; import { pflichtRestFunktionen } from "./pflichtAusnahme.js"; import { strengFuer, hinweiseBerechnen } from "./plansperreFunktion.js";   // Hotfix Sperre 10.11.2026 : Bahnarzt / Psycho ne ferment pas Helfer, BAE, SAS   // HOTFIX PLANSPERRE 11.11.2026 : réglage par Funktion (interrupteur plansperre.je_funktion, AUS = comme avant)
-import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js";
+import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js"; import { pruefungNachAenderungAn } from "./pruefungNachAenderung.js"; import { halbeUrlaubstage } from "./urlaubHalbtag.js";   // fix congés ② (11.11)
 // 11.09.2026 — le blocage est PRO FUNKTION : la comparaison des fonctions
 // passe par le catalogue officiel, jamais par une égalité de chaînes (« 375 »,
 // « 375 HIB » et « HIBA » désignent le même homme sur la même voie).
@@ -157,7 +157,7 @@ export const PRUEF_STATUS = ["geprueft", "unklar", "ungueltig"];
 export const PRUEF_LABEL = { geprueft: "geprüft", unklar: "unklar", ungueltig: "ungültig",
   ungeprueft: "noch nicht kontrolliert" };
 export function dokumentPruefung(d) {
-  if (d && d.pruefung && PRUEF_STATUS.includes(d.pruefung.status)) return d.pruefung.status;
+  if (d && d.pruefung && PRUEF_STATUS.includes(d.pruefung.status)) return d.pruefung.status;   if (d && d.pruefungOffenSeit && pruefungNachAenderungAn()) return "ungeprueft";   // p046 ① (12.11.2026, AUS) : la pièce changée a perdu son Bestandsschutz
   if (d && String(d.createdAt || "").slice(0, 10) < PRUEF_STICHTAG) return "geprueft"; // Bestand
   return "ungeprueft";
 }
@@ -1206,11 +1206,11 @@ export function gebuchteUrlaubstage(konto) {
  *  Feiertag), pour qu'il n'y ait qu'UNE autorité sur « qu'est devenu ce jour ».
  *  Rend [{ tag, statt }] trié — vide quand rien n'a cédé. */
 export function verdraengteUrlaubstage(konto, belegtDurch) {
-  const b = belegtDurch || {};
+  const b = belegtDurch || {}; const halbe = halbeUrlaubstage(konto, wirksameUrlaubstage);   // fix congés ② : vide sans entrée « halb » (la prod n'en porte aucune)
   const out = [];
   for (const tag of gebuchteUrlaubstage(konto).filter((t) => t.slice(0, 4) === String(+(konto && konto.jahr) || new Date().getFullYear()))) {   // r33 (V1) : seuls les jours de l ANNÉE DU COMPTE se rendent à ce compte — un Krank de 2026 ne rend rien au droit de 2027
     const kat = b[tag];
-    if (kat && kat !== "Urlaub") out.push({ tag, statt: kat });
+    if (kat && kat !== "Urlaub" && !(halbe.has(tag) && kat === "Büro")) out.push(halbe.has(tag) ? { tag, statt: kat, anteil: 0.5 } : { tag, statt: kat });   // fix congés ② : la moitié travaillée au bureau EST l'autre moitié du jour ; un fait plus fort ne rend que 0,5
   }
   return out;
 }
@@ -1223,7 +1223,7 @@ export function urlaubGenommenEffektiv(konto, belegtDurch) {
   const tage = verdraengteUrlaubstage(konto, belegtDurch);
   // Un compte repris à la main peut être plus bas que le registre : on ne rend
   // jamais plus de jours qu'il n'en reste de comptés.
-  const verdraengt = Math.min(gebucht, tage.length);
+  const verdraengt = Math.min(gebucht, tage.reduce((s, t) => s + (t.anteil == null ? 1 : t.anteil), 0));   // fix congés ② : = tage.length sans demi-journée
   return { gebucht, verdraengt, effektiv: gebucht - verdraengt, tage };
 }
 

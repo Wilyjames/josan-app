@@ -11,8 +11,9 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { zahlEingabeLesen, zahlAnzeige } from "../../lib/zahlEingabe.js";
+import { quelle } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = readFileSync(globalThis.process.env.AUD_APPJSX || new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 const zeile = (nadel) => APP.split("\n").find((l) => l.includes(nadel)) || "";
 
 describe("punktIstDezimal — « , » et « . » sont la décimale", () => {

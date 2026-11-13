@@ -568,7 +568,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // sache est qu'on n'a pas encore regardé. Il PEINT dès qu'on lui passe
       // une liste ; son banc de livraison le mesure ainsi
       // (modules/einsatzsteuerung/__tests__/w2-plan-konflikte-und-praesenz-schirm).
-      "einsatzsteuerung/PlanPraesenz",
+      "einsatzsteuerung/PlanPraesenz", "einsatzsteuerung/WochePruefen", /* SMART CH9 (12.11.) : sans read_from["smart.zwilling_woche"] = "an" le panneau se tait ; peint dans einsatzsteuerung/__tests__/woche-pruefen. Sur la ligne de la voisine : aucune ligne citée ne bouge. */
       // 08.10.2026 · Wortlaut 474 — la rangée des dépliants de la Dispo n'est
       // qu'un rangement : au bureau (sans `telefon`) elle rend ses enfants
       // tels quels, et sans enfants elle ne rend rien. Elle peint au
@@ -578,7 +578,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       "fuhrpark/FuhrparkWaechter",        // les Wächter ne peignent que l'alerte
       "koordination/KoordinationWaechter", "projekte/LvWaechter",   // lv-lose L4 (09.11.2026) : la cloche LV, un Wächter comme les autres
       "kraftstoff/DateiLink", "kraftstoff/FahrtenWahl", "kraftstoff/FreigabeFahrten",   // DateiLink : `if (!dateiId) return null` ; cs4n 09.11.2026 : sans jours de Schicht (FahrtenWahl) ou sans Anfrage multi-jours (FreigabeFahrten), rien à choisir — ils PEIGNENT dans kraftstoff/__tests__/cs4n-mehrtage-ma-schirm et cs4n-mehrtage-leitstand
-      "kraftstoff/KraftstoffWaechter", "kraftstoff/LeitstandDoppelbelege",   // 27.10.2026 (R3.2) : sans Beleg refusé comme doublon, rien à décider — il PEINT dès qu’un essai attend (kraftstoff/__tests__/r32-doppelbeleg-sperre)
+      "kraftstoff/KraftstoffWaechter", "kraftstoff/LeitstandDoppelbelege", "kraftstoff/KraftstoffDossier",   // 27.10.2026 (R3.2) : sans Beleg refusé comme doublon, rien à décider — il PEINT dès qu’un essai attend (kraftstoff/__tests__/r32-doppelbeleg-sperre) ; 12.11.2026 (M2.reste-non-fait, Wortlaut 523 ①) : KraftstoffDossier rend `null` sous l’interrupteur AUS kraftstoff:wochen_archiv — il PEINT allumé (m2-reste-1112/k523-1-kraftstoff-wochenarchiv)
       "ln/LnPruefPanel",                   // liste vide
       // 30.09.2026 · Wortlaut 263 ② — `if (!dokument || !gabarit) return null`.
       // L'écran de correction du Leistungsnachweis-Manager se monte DANS
@@ -590,7 +590,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // (lib/__tests__/wortlaut-263-der-ln-wird-digital, bloc « l'écran rendu
       // offre la correction »).
       "ln/LnwBearbeiten",
-      "material/MaterialWaechter", "lohn/AbwesenheitHinweise", "lohn/AzkMonatsentscheid", /* 05.11.2026 · AZK-Monatsentscheid : `if (!zeilen.length) return null` (modules/lohn/components/AzkMonatsentscheid.jsx) — ohne Mitarbeiter mit AZK-Bewegung im Monat gibt es nichts zu entscheiden ; genährt MALT er (modules/lohn/__tests__/azk-monatsentscheid.test.js, Übersicht). Auf der Zeile seiner Nachbarin : keine zitierte Zeile bewegt sich. */ /* 30.10.2026 · LOS-B1 B5 (Nachtrag K3-B6) : `if (!krank.length && !kuerzung.length) return null` (modules/lohn/components/AbwesenheitHinweise.jsx l.36). Der Sack dieses Banks trägt weder `antraege` noch `sd`, also bleiben beide Fakten leer — ohne Krankheitswochen und ohne Kürzung hat der Hinweiskasten nichts zu sagen. Ein gemalter leerer Kasten hieße « keine 7. Krankheitswoche, keine gekürzten Tage » : eine Aussage, die dieser Schirm aus leeren Props nicht treffen kann. Er MALT genährt, GEMESSEN und nicht vermutet — modules/lohn/__tests__/k3-b6-nachtrag-abwesenheit-hinweise-genaehrt : ② füttert die echten Regeln und erwartet `data-anker="lohn-krank-7-woche"` UND `data-anker="lohn-urlaub-kuerzung-unbezahlt"` im HTML (samt der vier Gifte dieses Banks, keines davon drin), ③ jede Hälfte für sich, ④ hält das Schweigen ohne Props fest. Auf der Zeile seiner Nachbarin gesetzt: keine zitierte Zeile bewegt sich. */
+      "material/MaterialWaechter", "material/VerlustMaMelden", /* H-MAT volet MA (12.11.2026, M1.ba-16) : `if (nurLesen || !clean(maName) || !verlustMaAn({ an })) return null` — les deux clés material:verlust_nachtraeglich (an) ET material.ma_verlust_melden (ein), AUS par défaut : l'écran MA d'aujourd'hui à l'octet (banc h-mat-verlust/verlust-ma.test.jsx ①④) */ "material/VerlustMelden", /* H-MAT-VERLUST (12.11.2026, M1.ba-05) : `if (!verlustNachtraeglichAn({ an }) || !darf) return null` — interrupteur material:verlust_nachtraeglich AUS par défaut : l'écran d'aujourd'hui, aucun bouton ; il PEINT allumé pour qui écrit le matériel : src/__tests__/h-mat-verlust/verlust-nachtraeglich.test.jsx (⑥). Sur la ligne de sa voisine : aucune ligne citée ne bouge. */ "lohn/AbwesenheitHinweise", "lohn/AzkMonatsentscheid", /* 05.11.2026 · AZK-Monatsentscheid : `if (!zeilen.length) return null` (modules/lohn/components/AzkMonatsentscheid.jsx) — ohne Mitarbeiter mit AZK-Bewegung im Monat gibt es nichts zu entscheiden ; genährt MALT er (modules/lohn/__tests__/azk-monatsentscheid.test.js, Übersicht). Auf der Zeile seiner Nachbarin : keine zitierte Zeile bewegt sich. */ /* 30.10.2026 · LOS-B1 B5 (Nachtrag K3-B6) : `if (!krank.length && !kuerzung.length) return null` (modules/lohn/components/AbwesenheitHinweise.jsx l.36). Der Sack dieses Banks trägt weder `antraege` noch `sd`, also bleiben beide Fakten leer — ohne Krankheitswochen und ohne Kürzung hat der Hinweiskasten nichts zu sagen. Ein gemalter leerer Kasten hieße « keine 7. Krankheitswoche, keine gekürzten Tage » : eine Aussage, die dieser Schirm aus leeren Props nicht treffen kann. Er MALT genährt, GEMESSEN und nicht vermutet — modules/lohn/__tests__/k3-b6-nachtrag-abwesenheit-hinweise-genaehrt : ② füttert die echten Regeln und erwartet `data-anker="lohn-krank-7-woche"` UND `data-anker="lohn-urlaub-kuerzung-unbezahlt"` im HTML (samt der vier Gifte dieses Banks, keines davon drin), ③ jede Hälfte für sich, ④ hält das Schweigen ohne Props fest. Auf der Zeile seiner Nachbarin gesetzt: keine zitierte Zeile bewegt sich. */
       "notation/MaStellungnahme",          // `if (st.laedt || !st.liste.length) return null`
       "notation/StellungnahmeBanner",      // aucun avis ouvert sur la Baustelle
       // 30.09.2026 · P5 — `if (!bar.eintraege.length) return null`. La barre
@@ -624,7 +624,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       "smart/Herkunft",
       "smart/JosanBand",
       "smart/JosanKnopf",
-      "smart/Lage", "smart/LageZiele", /* Hotfix 02.11. : ohne Datenquelle (QueryClient) und ohne offene Ziele schweigt der Block ; gemalt in src/__tests__/hotfix-0211-ziele-alle-abteilungen-empfang (LageZieleTafel). Auf der Zeile der Nachbarin : keine zitierte Zeile bewegt sich. */ "notifications/PushEinladung", /* 03.11.2026 (design/lage-real, nachgetragen) : die Einladung zu den Benachrichtigungen schweigt ohne bereites Gerät (kein Push-Support, schon abonniert oder « Später ») ; gemalt in src/__tests__/hotfix-0311/push-einladung. Auf der Zeile der Nachbarin : keine zitierte Zeile bewegt sich. */
+      "smart/Lage", "smart/LageKetten", /* SMART CH7 (12.11.) : sans `ketten` (interrupteur smart.kette_kompass AUS) la vue se tait ; peinte dans modules/smart/__tests__/lage-ketten-gerendert. Sur la ligne de la voisine : aucune ligne citée ne bouge. */ "smart/LageZiele", /* Hotfix 02.11. : ohne Datenquelle (QueryClient) und ohne offene Ziele schweigt der Block ; gemalt in src/__tests__/hotfix-0211-ziele-alle-abteilungen-empfang (LageZieleTafel). Auf der Zeile der Nachbarin : keine zitierte Zeile bewegt sich. */ "assistent/JosanVorwarnung", /* JA7 (12.11.) : interrupteur josan.vorwarnen AUS, ou rien à prévenir → la carte se tait ; peinte EIN dans modules/smart/__tests__/josan-vorwarnen. Sur la ligne de la voisine : aucune ligne citée ne bouge. */ "smart/VerbundenKnopf", /* SMART CH5 (12.11.) : interrupteur smart.verbunden_alle AUS → le bouton se tait ; peint EIN dans modules/smart/__tests__/verbunden-acht (②). Sur la ligne de la voisine : aucune ligne citée ne bouge. */ "notifications/PushEinladung", /* 03.11.2026 (design/lage-real, nachgetragen) : die Einladung zu den Benachrichtigungen schweigt ohne bereites Gerät (kein Push-Support, schon abonniert oder « Später ») ; gemalt in src/__tests__/hotfix-0311/push-einladung. Auf der Zeile der Nachbarin : keine zitierte Zeile bewegt sich. */
       // 01.10.2026 · Wortlaut 322 : le veilleur de l'Unterkunft. Il tourne en
       // arrière-plan, inscrit des candidats et sonne ; il ne peint rien, comme
       // les trois autres veilleurs de cette liste.
@@ -682,7 +682,6 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // n'apprendrait plus rien la semaine où il compte »). Sa contrepartie
       // le rend NOURRI, les deux bascules et les cinq langues :
       // modules/schale/__tests__/sim5-x18-die-woche-der-zeitumstellung-nennt-ihre-regel.
-      "schale/ZeitumstellungHinweis",
       // 23.10.2026 · SIM5 lot A — TROIS ECRANS A MOI, INSCRITS EN RETARD, ET
       // C'EST MA DETTE : meme cas que la piece du lot X18 declaree plus haut
       // (l.510-515), et je reprends ses mots parce qu'ils sont justes — « la
@@ -772,7 +771,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
     ];
     const vides = RAPPORT.filter((r) => r.art === "ok" && r.laenge === 0).map((r) => r.nom).sort();
     expect(vides,
-      "un écran s'est éteint, ou l'un de ces trente-sept s'est rallumé").toEqual([...new Set(VIDE_PAR_DESSEIN)].sort()); // 23.10 : le message disait « vingt-cinq » quand la liste en portait 33 — un compte perime egare le prochain lecteur du rouge. 36 avec mes trois. (Et `schale/ZeitumstellungHinweis` y est declare DEUX fois, l.516 et l.584, par deux lots qui ne se voyaient pas : le `Set` l'absorbe, je le nomme sans y toucher pour ne deplacer aucune ligne citee.)
+      "un écran s'est éteint, ou l'un de ceux de VIDE_PAR_DESSEIN s'est rallumé")  /* 12.11 (A.chef-uniques) : plus de compte écrit dans le message, il périmait à chaque entrée */.toEqual([...new Set(VIDE_PAR_DESSEIN)].sort()); // 23.10 : le message disait « vingt-cinq » quand la liste en portait 33 — un compte perime egare le prochain lecteur du rouge. 36 avec mes trois. (Et `schale/ZeitumstellungHinweis` y est declare DEUX fois, l.516 et l.584, par deux lots qui ne se voyaient pas : le `Set` l'absorbe, je le nomme sans y toucher pour ne deplacer aucune ligne citee.)
   });
 
   it("⑩ la toile n'est pas blanche : soixante-seize écrans peints, huit cent mille caractères", () => {

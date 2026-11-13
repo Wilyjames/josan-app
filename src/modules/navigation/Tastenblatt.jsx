@@ -6,6 +6,7 @@
 import { useEffect } from "react";
 import { tt } from "../../i18n.js";
 import { GEHE_ZU } from "../../lib/navigation/tasten.js";
+import "./zielZonen.css";   // M3.css-cibles (12.11.2026, wagon W5-cibles)
 
 export default function Tastenblatt({ allow = [], onClose }) {
   useEffect(() => {

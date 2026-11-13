@@ -10,9 +10,9 @@ import { umbenennenPlan, karteUmhaengen, antraegeUmbenennen, wocheUmbenennen,
 import { wKey } from "../../../modules/bestaetigung/logic.js";
 import { dwKey } from "../../../modules/durchfuehrung/logic.js";
 import { buildAbsences, isAbsent } from "../../../lib/woche.js";
+import { quelle } from "../../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = fs.readFileSync(
-  new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 
 const zelle = (gemeldet, maId) => ({ funktion: "SIPO", gemeldet, maId, abgerechnet: "", abMaId: "" });
 const woche = (tag, noms) => ({ tag, monday: "2026-10-05T00:00:00.000Z",

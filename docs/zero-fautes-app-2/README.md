@@ -1,0 +1,10 @@
+# zéro fautes app 2 — M2.reste-partiel, 12.11.2026 (prod 33a @bcf6e6d236)
+
+Les quatre fautes mesurées par M2.chef-preuves. Chaque cause est rejouée au navigateur sous les 3 conditions, sous le lanceur-piège, avec le chrome headless-shell : tentatives sortantes 0 à chaque fois.
+
+| Banc | Verdict | Cause (fichier:ligne) | Suite |
+|---|---|---|---|
+| p046 ① | FAUTE APP, corrigée derrière l'interrupteur AUS `verwaltung:pruefung_nach_aenderung` | verwaltung/logic.js:161 : le Bestandsschutz (pièce créée avant le 04.08.2026) relit « geprüft » une pièce dont le contrôle vient d'être effacé (repository.js S205-2). Le serveur fait la même chose : 20261110111100…sql:172-175 | Banc unitaire rouge avant, vert après. Au navigateur : AUS rouge, EIN vert. Miroir serveur : numéro demandé à A.mig. NE PAS allumer avant cette migration. |
+| p078 F2 | DÉJÀ PORTÉ par le lot C, derrière l'interrupteur AUS `lo_setzen_nur_schreiber` (App.jsx:5894, 16856) | App.jsx:5894 passe `updateWeek` à un profil qui n'a pas le droit d'écrire ; App.jsx:17475/17075 annoncent un succès | Au navigateur : AUS rouge, EIN vert. Seule la fiche manquait : docs/schalter/lo-setzen-nur-schreiber.md. ⚠ Avec EIN, la Lohnbuchhaltung perd aussi « LO setzen ». A doit compter avant d'allumer. |
+| p028 (toast nommé) | BANC PÉRIMÉ | Le témoin navigue par un popstate, qui est un geste « retour ». Depuis P040-03 (décision adoptée, 70bdcc54d4, App.jsx:4830), un retour vers la vue d'un autre profil est volontairement silencieux. Par la vraie porte `go` (ordre de l'assistant), le toast « Lohn-Monat — Diese Ansicht ist für dein Profil nicht freigegeben (Einsatzleitung) » s'affiche (mesuré). | PATCH-p028-temoin.patch pour le porteur du banc (M2.chef-preuves) ; témoin vert, N=0. |
+| p057 (Postfach du rail) | BANC PÉRIMÉ | Team s'ouvre au bureau avec la barre des rubriques REPLIÉE (ordre du propriétaire, 11.11, komm/kommAnsicht.js:56-61 kopfZuStart). Le rail est donc en display:none et le texte « Postfach1 » se lit hors mise en page. | PATCH-p057-temoin.patch (le témoin déplie d'abord la barre avec ⌄) : p057 4/4 vert sur la 33a, N=0. |

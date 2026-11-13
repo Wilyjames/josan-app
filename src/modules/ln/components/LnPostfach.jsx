@@ -91,14 +91,14 @@ import {
   LN_TRAEGER, KONTROLLE_OFFEN, KONTROLLE_ANGENOMMEN, KONTROLLE_KORREKTUR,
   AKTION, ERWARTUNG_STAND, Z_ARCHIVIERT, EINGANG_MITARBEITER, MA_STATUS, MA_STATUS_TEXT, MA_HINWEIS_ZU, MA_HINWEIS_SIGNIERT, vonMitarbeiter, maStatusTrifft, mitarbeiterAuswahl, baustellenAuswahl, offenVorAnnahme, annahmeGrund, dossierHerkunft,
 } from "../postfach.js";
-import { postfachRechnen, LN_ZEIGER_QK } from "../postfachLage.js";
+import { postfachRechnen, LN_ZEIGER_QK } from "../postfachLage.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { LN_POSTFACH_KEY } from "../postfachRepository.js";   // T28 (12.11) : la panne n'est pas « rien »
 import { kwNachpruefung, BESTAETIGT_DURCH } from "../postfachRadar.js"; import { LN_EINHEIT_REGEL } from "../logic.js";   // AUD-D08-422
 import {
   postfachAufgaben, zuordnungVorschlaege, pruefHinweise, anfrageEntwurf,
   postfachRechte, archivVorschlag, uebergangsTabelle, PRIO_STUFEN,
   KEINE_FRIST, KEINE_PERSON, ARCHIV_OHNE_ZUORDNUNG_TEXT,
 } from "../postfachFile.js";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LnPruefDialog from "./LnPruefDialog.jsx"; import { lnKorrekturGrundListe, grundListeSetzen, grundListeTor } from "../korrekturGrund.js"; import { unterschriftAnfordern, anforderungMeldung } from "../unterschriftAnfordern.js"; import { zurUnterschriftMelden } from "../zurUnterschrift.js"; import LnEingangTafel from "./LnEingangTafel.jsx";   // K3-LN-MITTEL (Audit 13-M1, 13-M2, 13-K1) · K3-LN-NAVI (#43 6534206218) : la vue de l'EINGANG
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LnPruefDialog from "./LnPruefDialog.jsx"; import { lnOrdreZutunAn, lnOrdreUnterschriftAn, ZUR_UNTERSCHRIFT_SENDEN } from "../lnOrdre.js";   /* LN-ORDRE W3 (12.11) : « Prüfen » depuis la lecture Eingang */ import { lnKorrekturGrundListe, grundListeSetzen, grundListeTor } from "../korrekturGrund.js"; import { unterschriftAnfordern, anforderungMeldung } from "../unterschriftAnfordern.js"; import { zurUnterschriftMelden } from "../zurUnterschrift.js"; import LnEingangTafel from "./LnEingangTafel.jsx";   // K3-LN-MITTEL (Audit 13-M1, 13-M2, 13-K1) · K3-LN-NAVI (#43 6534206218) : la vue de l'EINGANG
 
 const SICHT_ZUTUN = "zutun";
 const SICHT_ZEITRAUM = "zeitraum";
@@ -201,7 +201,7 @@ export default function LnPostfach({
   // LA SÉLECTION VIT ICI, avec les filtres : ouvrir un dossier puis revenir
   // retrouve la période et les filtres, sur téléphone comme sur ordinateur
   // (§3, « sur mobile, le détail s'ouvre en conservant la période »).
-  const [gewaehlt, setGewaehlt] = useState("");
+  const [gewaehlt, setGewaehlt] = useState(""); const zutunAn = lnOrdreZutunAn(); const eingangOeffnen = zutunAn ? (id) => { setGewaehlt(id); if (typeof window !== "undefined" && window.requestAnimationFrame) window.requestAnimationFrame(() => { const el = document.querySelector('[data-testid="ln-postfach-eingang-offen"]'); if (el && el.scrollIntoView) el.scrollIntoView({ block: "start", behavior: "smooth" }); }); } : null;   // LN-ORDRE W3 : sous AN, « Prüfen » d'une ligne Eingang ouvre CE dossier au-dessus de la lecture
   const [fehler, setFehler] = useState("");
   const [laeuft, setLaeuft] = useState(false);
   const [zuordnenFuer, setZuordnenFuer] = useState("");
@@ -674,7 +674,7 @@ export default function LnPostfach({
                   : tt("Die Fassung ist geprüft und darf zur Unterschrift hinausgehen.")}
             onClick={() => d.dokumentId && mitPorte(
               async () => { const r = await dokumentAblage.freigeben(d.dokumentId, { von: wer }); await zurUnterschriftMelden(r, { data }); return r; }, "Bereit zur Unterschrift")}>   {/* AUD E6 ③ (05.11.2026) : la libération sonne chez les destinataires de la Fassung */}
-            ✅ {tt("Bereit zur Unterschrift")}
+            {lnOrdreUnterschriftAn() ? `✉ ${tt(ZUR_UNTERSCHRIFT_SENDEN)}` : <>✅ {tt("Bereit zur Unterschrift")}</>}   {/* LN-ORDRE W5 : sous AN, un seul verbe pour la libération */}
           </button>
           <button type="button" className="btn-ghost" data-anker="ln-postfach.annehmen"
             disabled={!rechte.annehmen.darf || laeuft || !d.dokumentId
@@ -867,7 +867,7 @@ export default function LnPostfach({
           {kaesten === null ? ` ${tt("Plan")} — ${tt(NICHT_GEMESSEN)}.` : ""}
         </p>)}
 
-      {zahlenBlock()} {sicht === SICHT_EINGANG && (<LnEingangTafel lesung={lesung} deckungsStand={rechnung.deck} kaesten={kaesten} vorFilter={{ baustelleKey }} achse={achse} />)}
+      {zahlenBlock()} {sicht === SICHT_EINGANG && zutunAn && offenesDossier && (<div className="lnp-liste" data-testid="ln-postfach-eingang-offen">{Zeile(offenesDossier, null)}</div>)} {sicht === SICHT_EINGANG && (<LnEingangTafel lesung={lesung} deckungsStand={rechnung.deck} kaesten={kaesten} vorFilter={{ baustelleKey }} achse={achse} onOeffnen={eingangOeffnen} />)}
 
       {sicht !== SICHT_EINGANG && (<div className="lnp-filter" data-anker="ln-postfach.filter">
         <input className="inp" type="search" value={suche} data-anker="ln-postfach.suche"
@@ -952,9 +952,9 @@ export default function LnPostfach({
             </div>
             : zuTun.length
               ? zuTun.map((d) => Zeile(d, null))
-              : <div className="empty">{tt("Nichts zu tun in diesem Bereich.")}
+              : <LeerOderFehlerSchalter quelle={LN_POSTFACH_KEY}><div className="empty">{tt("Nichts zu tun in diesem Bereich.")}
                 <span className="empty-grund">{tt("Jeder Leistungsnachweis dieser Auswahl hat seine nächste Handlung hinter sich.")}</span>
-              </div>}
+              </div></LeerOderFehlerSchalter>}
           {/* §8 — LA PRESTATION CONFIRMÉE SANS LN EST UNE TÂCHE DE LA MÊME FILE
               (`ln_fehlt:<sid>`) : elle n'a pas de dossier, elle a une attente. */}
           {fehltAufgaben.map((a) => (
@@ -992,14 +992,14 @@ export default function LnPostfach({
           </div>
           <div className="lnp-liste" data-anker="ln-postfach.zeitraum">
             {!tri.gruppen.length && !tri.ohneZeitraum.length
-              ? <div className="empty">
+              ? <LeerOderFehlerSchalter quelle={LN_POSTFACH_KEY}><div className="empty">
                 {lesung.gemessen ? tt("Kein Leistungsnachweis in diesem Bereich.") : tt(NICHT_GEMESSEN)}
                 <span className="empty-grund">
                   {lesung.gemessen
                     ? tt("Die Lesung ist gelungen und hat nichts gefunden.")
                     : tt("Eine Quelle dieses Postfachs hat nicht geantwortet — es wird keine Null geschrieben.")}
                 </span>
-              </div>
+              </div></LeerOderFehlerSchalter>
               : null}
             {tri.gruppen.map((g) => (
               <div className="lnp-gruppe" key={g.schluessel} data-anker="ln-postfach.gruppe">
