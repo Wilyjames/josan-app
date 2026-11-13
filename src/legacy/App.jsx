@@ -5584,7 +5584,7 @@ function Dispo(props){
               petit écran pour que la barre tienne sur UNE ligne (titre lisible). */}
           <button className="mbt m-dup" title={tt("Hell / Dunkel")} onClick={()=>setUi({...ui,theme:ui.theme==="dunkel"?"hell":"dunkel"})}>{ui.theme==="dunkel"?<LinienIcon name="sonne" size={18}/>:<LinienIcon name="mond" size={18}/>}</button>
           <button className="mbt m-dup" title={tt("Passwort ändern")} onClick={()=>setPwModal(true)}><LinienIcon name="schloss" size={18}/></button>
-          <button className="mbt" title={tt("Abmelden")} onClick={onHome}>{I.logout}</button>
+          <button className="mbt" data-anker="schale-abmelden" title={tt("Abmelden")} onClick={onHome}>{I.logout}</button>
         </div>
       </header>
       {/* Clause 407, lots N1 et N2 : le fil d'Ariane, toujours sous le titre, et
