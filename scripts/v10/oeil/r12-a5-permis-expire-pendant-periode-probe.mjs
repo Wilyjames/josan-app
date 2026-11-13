@@ -19,7 +19,7 @@
 //  K-1542) : n°408 A ÉTÉ RÉPARÉ. Relu dans src cette nuit :
 //   · logic.js l.647-663 — `fuehrerscheinSperrTextFuerZeitraum(fsAkte,
 //     nom, von, bis)` juge le permis AU DÉBUT (von) **et À LA FIN**
-//     (bis ; pour une période ouverte, von seul). Décision de Wilfrid
+//     (bis ; pour une période ouverte, von seul). Décision de Proprietaire
 //     du 02.09 : « valable sur TOUTE la période ». Quand il est valable
 //     au début mais plus à la fin, le motif porte en plus le suffixe
 //     « — innerhalb der Periode (<von> – <bis>) ».

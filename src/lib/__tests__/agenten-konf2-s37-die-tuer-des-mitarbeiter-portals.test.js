@@ -42,7 +42,7 @@
 //      depot ne peut s'authentifier sous `p-rolle-mitarbeiter`. Ce n'est
 //      pas « temps insuffisant », c'est un mecanisme ABSENT, nomme ici.
 //
-//  13.10.2026 — LA GÉOGRAPHIE A UNE TROISIÈME PORTE. Wilfrid rapporte la
+//  13.10.2026 — LA GÉOGRAPHIE A UNE TROISIÈME PORTE. Proprietaire rapporte la
 //  double casquette (Dimitri, Nya, Arthur : Disposition UND Mitarbeiter, un
 //  seul compte parce qu'Auth refuse deux comptes sur un e-mail). Ce que ⑥
 //  nommait « mécanisme ABSENT » existe désormais, et SEULEMENT sous cette

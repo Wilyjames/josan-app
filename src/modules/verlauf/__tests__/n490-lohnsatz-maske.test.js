@@ -1,4 +1,4 @@
-// n° 26 (11.11.2026, décision du coordinateur sur ordre de Wilfrid) — les taux horaires PAR PERSONNE
+// n° 26 (11.11.2026, décision du coordinateur sur ordre de Proprietaire) — les taux horaires PAR PERSONNE
 // se taisent dans le journal global pour qui n'a pas `sonder.verdienst_je_person`, DERRIÈRE
 // l'interrupteur `read_from["verlauf:lohnsatz_maske"] = "an"` (absent = AUS = comme aujourd'hui).
 import { describe, it, expect, afterEach } from "vitest";

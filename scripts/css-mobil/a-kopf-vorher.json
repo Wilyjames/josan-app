@@ -5003,7 +5003,7 @@
    "th": "hell",
    "v": "lage",
    "ziel": "h2[start.gruss].lage-gruss.sx-gruss",
-   "text": "Guten Abend, Wilfrid",
+   "text": "Guten Abend, Proprietaire",
    "unter": "header.mainbar.no-print",
    "px": 61
   },
@@ -5410,7 +5410,7 @@
    "th": "hell",
    "v": "assistent",
    "ziel": "header[assistent.buehne].ja-buehne",
-   "text": "JGuten Abend, WilfridDein Assi",
+   "text": "JGuten Abend, ProprietaireDein Assi",
    "unter": "header.mainbar.no-print",
    "px": 61
   },
@@ -5421,7 +5421,7 @@
    "th": "hell",
    "v": "assistent",
    "ziel": "h2.ja-titel",
-   "text": "Guten Abend, Wilfrid",
+   "text": "Guten Abend, Proprietaire",
    "unter": "header.mainbar.no-print",
    "px": 61
   },
@@ -23274,7 +23274,7 @@
    "th": "dunkel",
    "v": "lage",
    "ziel": "h2[start.gruss].lage-gruss.sx-gruss",
-   "text": "Guten Abend, Wilfrid",
+   "text": "Guten Abend, Proprietaire",
    "unter": "header.mainbar.no-print",
    "px": 61
   },
@@ -23681,7 +23681,7 @@
    "th": "dunkel",
    "v": "assistent",
    "ziel": "header[assistent.buehne].ja-buehne",
-   "text": "JGuten Abend, WilfridDein Assi",
+   "text": "JGuten Abend, ProprietaireDein Assi",
    "unter": "header.mainbar.no-print",
    "px": 61
   },
@@ -23692,7 +23692,7 @@
    "th": "dunkel",
    "v": "assistent",
    "ziel": "h2.ja-titel",
-   "text": "Guten Abend, Wilfrid",
+   "text": "Guten Abend, Proprietaire",
    "unter": "header.mainbar.no-print",
    "px": 61
   },

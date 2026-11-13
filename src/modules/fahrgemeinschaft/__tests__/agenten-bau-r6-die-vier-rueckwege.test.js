@@ -26,7 +26,7 @@
 //  26.08 : personne ne conduit sans permis au dossier. La porte du permis
 //  est donc posée sur `fahrerWechseln`, et ce banc la joue.
 //
-//  ATTENDUS : la règle posée par Wilfrid le 04.09.2026 — motif Pflicht,
+//  ATTENDUS : la règle posée par Proprietaire le 04.09.2026 — motif Pflicht,
 //  Verlauf avant/après, cloche aux intéressés, verrou du mois clos — et les
 //  règles 9/10 que le module s'est données (« personne dans deux
 //  Fahrgemeinschaften CONFIRMÉES le même jour », repository.js `pruefeKollision`).

@@ -1,6 +1,6 @@
 // ============================================================
 //  07.10.2026 — LE NOM DU PRÜFUNGSSCHEIN SUIT LE SIGLE DE SA FONCTION.
-//  Wilfrid : « BE ( Bahnerder ) doit etre BAE et ATWS -B doit etre ATWS -BED ».
+//  Proprietaire : « BE ( Bahnerder ) doit etre BAE et ATWS -B doit etre ATWS -BED ».
 //
 //  UNIT (`scheinSiglenNachziehen`, pur) :
 //   ① le type intact à l'ancien nom standard prend le nouveau ; son id, ses

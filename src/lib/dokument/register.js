@@ -543,7 +543,7 @@ export const zeigerBeweisend = (z) => zeigerOffen(z) && z.bestaetigt === true;
  *  LE REGISTRE ET LES SOURCES, LUS ENSEMBLE ET SANS DOUBLON.
  *
  *  Tant que la bascule n'est pas décidée (`app_config.read_from`, décision ① de
- *  Wilfrid), `sammleDokumente` continue de servir le centre. Une pièce inscrite
+ *  Proprietaire), `sammleDokumente` continue de servir le centre. Une pièce inscrite
  *  au registre est donc lue DEUX fois : par sa source et par sa fiche. Cette
  *  fonction tranche en faveur du registre, par les `quelleIds` de la fiche :
  *  l'entrée de la source disparaît, la fiche prend sa place, et l'identité

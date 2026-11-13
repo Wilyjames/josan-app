@@ -67,7 +67,7 @@ src/__tests__/rev-rechte-1111/HORS-PERIMETRE.md @ca7709ef22. Boîte bus : vide.
 - **(a) P029/P030 `stammGruppeDarf` — LIVRÉE AUS.** roles.js l.966 remplacée une pour une (numstat 1/1) : interrupteur
   `read_from["stammdaten.schreiben_ohne_plan"] = "ein"` ; AUS = hier, profil par profil ; EIN = `plan` seul n'ouvre plus
   `stamm` / `mitarbeiter` (une seule ligne touchée par les droits standard : l'Einsatzleitung). Raison : roles.js l.279,
-  mot de Wilfrid « doit pouvoir VOIR les stammdaten » — LECTURE. Aucun nom de rôle ajouté (rollen-inventar-wache : seule
+  mot de Proprietaire « doit pouvoir VOIR les stammdaten » — LECTURE. Aucun nom de rôle ajouté (rollen-inventar-wache : seule
   ligne rouge = R6). Fiche docs/schalter/stammdaten-schreiben-ohne-plan.md.
   Banc u-roles-1111/stamm-schreiben-ohne-plan-schalter.test.js : 6 failed avant, 6 passed après.
   RESTE hors de mon fichier : ① le câblage `setRollenSchalter(readFromKarte)` (roles.js ne peut pas importer

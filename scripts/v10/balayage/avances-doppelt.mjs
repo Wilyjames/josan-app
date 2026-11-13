@@ -2,12 +2,12 @@
 //  V10 · BALAYAGE — L'AVANCE RECOUVREE QUE LA PAIE N'A JAMAIS COUPEE.
 //  Lecture seule. Aucun reseau. Aucune ecriture. Aucun mois retouche.
 //
-//  03.09.2026 — WILFRID TRANCHE (Q5) : ON NE RETOUCHE AUCUN MOIS CLOS
+//  03.09.2026 — PROPRIETAIRE TRANCHE (Q5) : ON NE RETOUCHE AUCUN MOIS CLOS
 //  AUTOMATIQUEMENT. Un mois ferme est une parole donnee au Steuerberater ;
 //  une machine n'a pas le droit de la reprendre dans le dos de personne.
 //  Ce fichier est donc un INSTRUMENT DE LECTURE : il DIT ou l'argent a pu
 //  partir deux fois, il ne repare rien, il ne rouvre rien, il n'ecrit rien.
-//  Wilfrid decide ensuite, cas par cas — voir
+//  Proprietaire decide ensuite, cas par cas — voir
 //  docs/AUTOPILOT/V10/Q5-AVANCES-2026-09-03.md.
 //
 //  LE DEFAUT QUE CET INSTRUMENT CHERCHE (mesure, et deja ferme en amont).
@@ -101,7 +101,7 @@ const ZU_ZEIGEN = new Set(["FEHLT", "TEILWEISE", "OHNE STAMMDATEN",
   "NAMENSABWEICHUNG", "UNBEKANNT"]);
 
 /** Le sac de clefs d'un export, quelle que soit sa forme.
- *  Deux formes acceptees, parce que les deux existent chez Wilfrid :
+ *  Deux formes acceptees, parce que les deux existent chez Proprietaire :
  *   · la sauvegarde Diagnose entiere — `{ app, typ:"backup", keys:{…} }` ;
  *   · une carte de clefs nue — `{ "state:sonstige_antraege": {…}, … }`.
  *  Rien d'autre : un objet qu'on ne reconnait pas rend un sac VIDE plutot

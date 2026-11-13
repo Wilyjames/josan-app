@@ -86,7 +86,7 @@ export function useTeamMaHeld({ data, name, me, nurLesen = false, toast = null, 
         schicht: { ref, startIso: schichtStartIso(s.datum, s.uhrzeit), baustelle: s.baustelle } });
     } finally { setBusy(false); }
   }, [nurLesen, ref, busy, s, sa, me, toast]);
-  // FIX-TEAM 09.11 (ordre de Wilfrid) : la carte verte TOUJOURS — sans Einsatz aujourd'hui, la variante « Heute kein Einsatz »
+  // FIX-TEAM 09.11 (ordre de Proprietaire) : la carte verte TOUJOURS — sans Einsatz aujourd'hui, la variante « Heute kein Einsatz »
   const held = s ? { konvId: bau ? bau.id : null, zeit: s.uhrzeit || "", titel: String(s.baustelle || ""), ort: String(s.funktion || ""), offen: offen.n, ueberfaellig: offen.ue, da, busy }
     : { ...heldOhneEinsatz(naechsteSchicht(alleSchichten)), offen: offen.n, ueberfaellig: offen.ue, da: false, busy: false };
   // B1-r5 : monde palette → le héros de team.png (texte et compte de l'image) ; le geste « Ich bin da » reste le vrai (da, busy)

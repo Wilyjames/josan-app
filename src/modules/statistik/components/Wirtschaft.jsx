@@ -3,7 +3,7 @@
 //  28.09.2026 (Wortlaut 219, clauses 228 et 249).
 //
 //  CE QU'IL REMPLACE. La « Defizitanalyse » (`DefizitTab` de
-//  StatistikBereich.jsx) posait un score et une liste de leviers. Wilfrid :
+//  StatistikBereich.jsx) posait un score et une liste de leviers. Proprietaire :
 //  « diagnostic démontrable, pas seulement un score ». Cet écran montre
 //  donc, dans cet ordre et jamais dans un autre :
 //

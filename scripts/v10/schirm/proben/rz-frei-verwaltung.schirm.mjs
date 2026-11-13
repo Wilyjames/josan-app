@@ -890,7 +890,7 @@ async function gesteDokumentAbgelaufen(page, o, g, homme) {
  *    déclenche `verwaltungRepository.mitarbeiterEntfernt` : les Dokumente et
  *    les Nachweise de l'homme sont archivés, sa voiture rendue, son lit
  *    libéré, ses Ausgaben de Material marquées, ses cellules de plan touchées.
- *    L'homme retiré est l'un des QUINZE du monde de test, et Wilfrid a tranché
+ *    L'homme retiré est l'un des QUINZE du monde de test, et Proprietaire a tranché
  *    que les données de test ne s'effacent pas
  *    ([[donnees-de-test-ne-pas-effacer]]). Une sonde ne joue pas
  *    l'irréversible pour obtenir un verdict.
@@ -966,7 +966,7 @@ async function gesteAustritt(page, o, g, homme) {
       : `Le sol ne porte AUCUN austritt sur ${homme.nom} (${homme.code}) : le départ n'est pas semé, et il n'est pas non plus joué ici. `}`
       + `Le seul chemin que l'app offre est « Mitarbeiter entfernen? » avec le mot LÖSCHEN à taper (App.jsx l.18045)`
       + `${lu.porte_du_retrait.da ? `, et il est bien présent sur cet écran (« ${lu.porte_du_retrait.texte} »)` : ", et il n'est pas offert à ce profil sur cet écran"} : `
-      + `il archive les Dokumente et les Nachweise, rend la voiture, libère le lit, marque les Ausgaben de Material et touche les cellules de plan de l'un des QUINZE hommes du monde de test. Wilfrid a tranché que les données de test ne s'effacent pas, et une sonde ne joue pas l'irréversible pour obtenir un verdict. `
+      + `il archive les Dokumente et les Nachweise, rend la voiture, libère le lit, marque les Ausgaben de Material et touche les cellules de plan de l'un des QUINZE hommes du monde de test. Proprietaire a tranché que les données de test ne s'effacent pas, et une sonde ne joue pas l'irréversible pour obtenir un verdict. `
       + `CE QUI A ÉTÉ RELU, et c'est un pas réel : ${homme.nom} est ${lu.encore_dans_la_matrice ? "encore présent" : "déjà absent"} dans la matrice des dossiers ; les cascades le nomment chez ${nommees.length ? nommees.join(", ") : "aucun de ses quatre écrans"}`
       + `${nonLues.length ? ` (et ${nonLues.join(", ")} n'ont pas pu être lus : ${nonLues.map((k) => `${k} — ${lu.cascades[k].grund}`).join(" ; ")})` : ""}. `
       + `Personalakte medizinisch / DSGVO, Archiv, Restore et Purge ne sont PAS des gestes de cet écran : ce sont les opérations de sauvegarde de l'Administrator (System-Health · Datensicherung), et un Purge efface définitivement. Ce geste ne les a donc pas joués, et il ne le prétend pas` };

@@ -32,7 +32,7 @@
 //  navigateur — aucune ne DÉPOSE de pièce dans la maison, et le seul
 //  « Postfach » du dépôt est le Baustellen-Postfach (dossier d'un chantier).
 //  Ce banc ne fabrique pas ce dépôt : c'est un lieu neuf, une décision de
-//  Wilfrid, rendue en `offen`. Il pose seulement le témoin qui, lui, permet
+//  Proprietaire, rendue en `offen`. Il pose seulement le témoin qui, lui, permet
 //  DÉJÀ de compter les sorties — deux lignes de Verlauf pour deux fichiers.
 // ============================================================
 import { describe, it, expect } from "vitest";

@@ -106,7 +106,7 @@ fabriquer un chiffre :
   18 signes (`niedz., 06.09.2026`, pl). Mais un caractère ne vaut pas 1ch :
   en lettres proportionnelles cette chaîne pèse ~12ch, pas 18. Un banc bâti sur
   « 1 caractère = 1ch » serait rouge pour une mauvaise raison et m'aurait fait
-  élargir le champ de 3ch — **contre le Wortlaut de Wilfrid posé juste au-dessus
+  élargir le champ de 3ch — **contre le Wortlaut de Proprietaire posé juste au-dessus
   de la règle** (styles.js:5181) : *« toutes les colonnes ou il y a des dates :
   trop d espace, trop large, grossier »*. J'ai retiré ce banc faux avant de
   l'appuyer ; il n'a jamais gardé quoi que ce soit.
@@ -225,7 +225,7 @@ texte entier en `title` (`App.jsx:6744`).
 > de le trancher seul** : faut-il qu'un plan de sept jours défile sur 1890 px au
 > téléphone ? C'est une question de **dessein**, pas un défaut de feuille, et le
 > raster vit dans `src/legacy/App.jsx` (O1). Je ne casse pas un défileur à
-> glissement sans un mot de Wilfrid. Aucun routage n'est posé : je ne route pas
+> glissement sans un mot de Proprietaire. Aucun routage n'est posé : je ne route pas
 > un défaut auquel je ne crois pas.
 
 ---

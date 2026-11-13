@@ -1,7 +1,7 @@
 // ============================================================
 //  QM3 · 01.10.2026 — L'ÜBERSICHT DU QUALITÄTSMANAGEMENT.
 //
-//  CE QUE WILFRID A DEMANDÉ, ses mots : « Il manque un module dans ce profil
+//  CE QUE PROPRIETAIRE A DEMANDÉ, ses mots : « Il manque un module dans ce profil
 //  qui guide le Qualitätsmanager à avoir un Übersicht general de tt ce qu il a
 //  a faire… il doit avoir en quelque sorte un QM assistant qui le guide dans
 //  son analyse. »
@@ -84,7 +84,7 @@ function Fakt({ e, onGehZu }) {
  *  exactement ces deux-la (« Nachfassen ohne Anfrage » sinon). Le bouton n a
  *  donc rien ou s accrocher avant que la file existe.
  *
- *  L INTERDIT DE WILFRID DU 22.10, 21 h 05, TENU ET ECRIT : « le QM pointe,
+ *  L INTERDIT DE PROPRIETAIRE DU 22.10, 21 h 05, TENU ET ECRIT : « le QM pointe,
  *  il ne decide rien. » Le seul geste offert est la relance. Le domaine
  *  lui-meme s appelle « Nachfassen (Erinnerung ohne Entscheidung) » dans
  *  `SCHREIB_BEREICHE` : la limite est dans le nom du droit, elle est aussi
@@ -220,7 +220,7 @@ function NachfassTankanfragen({ profil, anfragen = null }) {
 
 /*  TRAIN 5 · 23.10.2026 — LES URLAUB QUI TRAINENT, ET LE MEME BOUTON.
  *
- *  L ORDRE DE WILFRID : « le QM lit les Tankanfragen et les Urlaub et ne
+ *  L ORDRE DE PROPRIETAIRE : « le QM lit les Tankanfragen et les Urlaub et ne
  *  decide RIEN, il POINTE ce qui traine ». La section des Tank existait ;
  *  celle des Urlaub manquait. Elle suit le MEME patron, et ses trois
  *  autorites sont les memes :
@@ -355,7 +355,7 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
             {/* ============================================================
                 07.10.2026 · Q3 — LES TROIS PHASES DU CHANTIER, EN TÊTE.
 
-                ORDRE DE WILFRID : « son profil devrait etre orienté en trois
+                ORDRE DE PROPRIETAIRE : « son profil devrait etre orienté en trois
                 phase...preparation avant le baustelle ..le travail fait
                 pendant le baustelle et ce qui vient apres le baustelle » et
                 « le QM übersicht doit etre mieux optimiser ».
@@ -455,7 +455,7 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
                       /* NI UN ZÉRO NI UN INCONNU : UN ESPACE HORS DE PORTÉE.
                          Aucune règle de cet espace n'arrive sur une vue de ce
                          profil. Le dire est la seule forme honnête ; l'ouvrir
-                         serait une décision de droit, et elle est à Wilfrid. */
+                         serait une décision de droit, et elle est à Proprietaire. */
                       ? <p className="qmu-leer" data-anker="qm.raum.ohne-quelle">
                         {tt("Keine Quelle für dieses Profil: dieser Raum wird von keiner sichtbaren Regel gespeist.")}</p>
                       : r.eigeneStumme.length

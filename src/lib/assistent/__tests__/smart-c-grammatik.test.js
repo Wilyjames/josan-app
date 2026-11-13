@@ -20,7 +20,7 @@ import { SMART_KATALOG } from "../../smart/katalog.js";
 const WOERTER = {
   baustellen: ["Hanau", "Bf Lambrecht", "Niederbrechen", "Kandel"],
   kunden: ["Infrago", "FWD", "FSG"],
-  personen: ["Alain Nguemnang", "Teddy Noumsi", "Dylan Rühl"],
+  personen: ["Alain Nguemnang", "Timon Neuber", "Dylan Rühl"],
   funktionen: ["SA", "SIPO", "BÜP", "HFE"],
 };
 const JETZT = new Date(2026, 9, 7, 9, 0, 0);
@@ -174,7 +174,7 @@ describe("CHAÎNE · ⑦ le Faktenraum prend la grammaire comme SECOND lecteur",
     jetzt: JETZT,
     data: {
       stammdaten: {
-        mitarbeiter: [{ name: "Alain Nguemnang" }, { name: "Teddy Noumsi" }],
+        mitarbeiter: [{ name: "Alain Nguemnang" }, { name: "Timon Neuber" }],
         kunden: ["Infrago", "FWD"],
       },
       weeks: [{ monday: "2026-10-05", blocks: [{ titles: ["Kandel", "", "", "", "", "", ""] }] }],

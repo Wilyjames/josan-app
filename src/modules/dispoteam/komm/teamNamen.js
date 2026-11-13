@@ -1,5 +1,5 @@
 // ============================================================
-//  10.11.2026 · KOMM-12 · lot ⑦ — les NOMS COMPLETS dans Team (Wilfrid : « c'est les noms et prénoms qui doivent être
+//  10.11.2026 · KOMM-12 · lot ⑦ — les NOMS COMPLETS dans Team (Proprietaire : « c'est les noms et prénoms qui doivent être
 //  dans les chats, pas les coupures d'e-mail »). Le serveur (team_namen_lesen) rend, pour « Alle Mitarbeiter » et pour
 //  un groupe Team, le nom de chaque auteur et de chaque membre : la fiche Stammdaten d'un Mitarbeiter, sinon le nom du
 //  compte, sinon (comme avant) le nom tiré de l'e-mail. Tant que la migration n'est pas posée, ou en démo : null —
@@ -93,7 +93,7 @@ export function volleNamenFuerInfo(liste, mitglieder, volle) {
   });
 }
 
-/** HOTFIX 10.11 (Wilfrid : « sur le chat on doit voir les prénoms ») — la qualité d'un nom : chaque mot plein (deux lettres au
+/** HOTFIX 10.11 (Proprietaire : « sur le chat on doit voir les prénoms ») — la qualité d'un nom : chaque mot plein (deux lettres au
  *  moins, pas une initiale « A. ») compte. « Anna Nkem » (2) > « A Nkem » / « A. Nkem » (1) > « » (0). */
 export function nameGuete(n) {
   const w = String(n == null ? "" : n).trim().split(/\s+/).filter(Boolean);
