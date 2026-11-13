@@ -221,6 +221,11 @@ begin
     if v_neu <> v_def then execute v_neu; v_aus := v_aus || (case when v_an then '+' else '-' end || r.proname); end if;
   end loop;
 
+  -- train 37 (condition ① de chef-serveur-2) : interrupteur AN mais porte e21 fermée = masque INACTIF, on le DIT.
+  if v_an and not public.c15_tuer_zu('e21') then
+    raise notice 'verlauf-antraege : interrupteur an, mais porte C15 e21 fermée — masque inactif (ouvrir e21 d''abord)';
+    return 'an (e21 zu : masque inactif) : ' || coalesce(array_to_string(v_aus, ', '), '');
+  end if;
   return case when v_an then 'an' else 'aus' end || ' : ' || coalesce(array_to_string(v_aus, ', '), '');
 end
 $$;

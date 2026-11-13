@@ -18,7 +18,7 @@ Die Regel, ganz (Rechte aus `role_permissions`, wie der Schirm sie liest):
 | sonstige, gespraech | `sonder.antrag_sonstige` |
 | vorschuss | `antraege.vorschuss_entscheiden` |
 | tausch | `sonder.antrag_tausch` |
-| jeder andere (z. B. sonst) | `sonder.antrag_sonstige` oder Rolle Einsatzleiter |
+| jeder andere (z. B. sonst) | `sonder.antrag_sonstige` (Zug 37: kein Rollenname mehr — die Einsatzleitung liest über `sonder.antraege_alle_sehen`, siehe Kontrolle ③) |
 
 Bleibt lesbar wie heute:
 - alle Zeilen außerhalb der Domäne `antraege`;
@@ -32,6 +32,14 @@ Wege, die die Klausel bekommen:
 
 Kein Recht wird geändert, keine Daten werden geschrieben (kein UPDATE, kein DELETE). 431350 (Lohn-Maske) bleibt unverändert: beide Klauseln werden je mit ihrem eigenen Text gesetzt und entfernt, in beiden Reihenfolgen.
 
+## Zug 37 (13.11.2026, M2.s-droits37) — Tür C15 e21 und kein Rollenname
+
+- **Tür e21**: `verlauf_antraege_sicht()` beginnt mit `if not public.c15_tuer_zu('e21') then return null; end if;`. Die Maske wirkt NUR, wenn **e21 scharf** UND der Schalter `an` ist. Ist e21 zu, ist alles lesbar wie unter AUS (sicherer Fehlerweg: kein Geste verloren, kein Recht entzogen). Grund: der Rechte-Editor liest den Zustand von e21 (`c15_tuer_zu`) und kennzeichnet die Antrags-Rechte nur dann als „Server prüft“ (Bank c15-e21, gemessen 13/13; `SERVER_GEPRUEFT_WENN_SCHARF.e21` + `sonder.antraege_alle_sehen`). Relecture chef-serveur-2 03:25Z: OUI.
+- `verlauf_antraege_anwenden()` meldet bei Schalter `an` und geschlossener e21: `an (e21 zu : masque inactif) : …` und ein RAISE NOTICE — das Einschalten bleibt nie stumm.
+- **e21 schließen schaltet auch die Maske SICHT-02 aus** (die Anträge werden wieder für alle Büro-Profile lesbar). Für e21 gibt es keine eigene Fiche (ETAT-CIBLE `fiche: null`); diese Zeile gilt als ihr Eintrag.
+- **Stand laut ETAT-CIBLE: e21 ist in Staging UND Prod AUS.** SICHT-02 einschalten verlangt also zuerst e21 scharf — mit dessen eigener Wirkung (der Server entscheidet die Antrags-Rechte, `c15_e21_garde`). Das ist ein eigener Geste mit eigener Prüfung.
+- Kein Rollenname mehr: der Rückfall „Rolle Einsatzleiter“ für unbekannte Typen ist weg (rollen-inventar-wache). In Prod trägt die Einsatzleitung `sonder.antraege_alle_sehen` und sieht alles: keine Änderung für sie (Kontrolle ③ VOR der Pose).
+
 ## Reihenfolge
 
 1. **Migration 418650** einspielen. Sie legt nur neue Funktionen an. Ohne Schalter bleiben **alle bestehenden Körper und Policies Wort für Wort** wie nach 431350 (Bank ①: `anwenden()` meldet `aus : `).
@@ -40,6 +48,7 @@ Kein Recht wird geändert, keine Daten werden geschrieben (kein UPDATE, kein DEL
    update public.app_config set value = value || '{"verlauf:antraege_wie_bildschirm":"an"}'::jsonb where key = 'read_from';
    select public.verlauf_antraege_anwenden();   -- meldet: an : +policy …, +event_log_partition_anlegen, +verlauf_…
    ```
+   Reihenfolge des Einschaltens: **zuerst e21 scharf** (`update public.app_state_c15_schalter set scharf = true where tuer = 'e21'`, eigene Prüfung), **DANN** `verlauf:antraege_wie_bildschirm = an` und `anwenden()`. Meldet `anwenden()` « e21 zu », wirkt die Maske nicht.
 3. **Prod**: Schritt 1, dann mit dem OK des Inhabers Schritt 2.
 
 ## Kontrolle (nur Lesen, nur Summen)
@@ -53,6 +62,14 @@ select (select value ->> 'verlauf:antraege_wie_bildschirm' from public.app_confi
        (select count(*) from pg_proc where proname = 'event_log_partition_anlegen'
           and prosrc like '%verlauf_antraege_partition%') as partition_zeile;
 -- AN erwartet: an | (Partitionen + 1) | 4 | 1 · AUS erwartet: null | 0 | 0 | 0
+
+-- ② die Tür e21 (braucht das Einschalten einen e21-Geste mehr?)
+select tuer, scharf from public.app_state_c15_schalter where tuer = 'e21';
+
+-- ③ VOR der Pose (chef-serveur-2) : muss mindestens sonder.antraege_alle_sehen liefern ; sonst verliert die EL
+--    unter AN den « * » (unbekannte Typen) → dann ein AUS nötig
+select rolle, permission from public.role_permissions
+ where permission in ('sonder.antraege_alle_sehen', 'sonder.antrag_sonstige') and rolle = 'einsatzleiter';
 
 -- wie viele Antrags-Zeilen es je Typ gibt (keine Namen, keine Inhalte)
 select substring(ref_text from '"typ"\s*:\s*"([^"\\]*)"') as typ, count(*)
