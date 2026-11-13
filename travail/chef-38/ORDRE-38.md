@@ -188,3 +188,9 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 ## Mise à jour 10:43Z — a/train37-1113 @face1f7265 (hotfix n°2 5e92b454df inclus)
 - 32 merges à blanc refaits : AUCUN changement.
 - T03 v2 (ba-18) m1/ba-18-t03-v2-1113 @e9b408e4c0 + migration 432200 : SORT du 37 (revert -m 1 2cf9812d79 annoncé par chef-37 …vod4, verdict M1 10:38Z ; revert pas encore vu dans face1f7265). Au 38 : branche neuve de ba-18 sur la tête du 38 (revert du revert ; gestes nommés SANS baisser la borne banc-spielen 30). 432200 non posée → renommée > 432400 (A.mig).
+
+## Décisions du propriétaire (M1 10:45Z)
+- 31 · Règle de nuit ArbZG, option A sous AUS planung:arbzg_nacht : a2-plan rouverte, RENDU à chef-38 (attendu).
+- T18 : le Worker est installé PAR LE PROPRIÉTAIRE au bureau, APRÈS la prod du 38. Fiche FR simple (≈15 min, test final = sauvegarde arrivée) préparée par M1.ba-24 sur la branche du wagon T18.
+- koepfe P2 : ABANDONNÉ (ligne retirée d'ENTREE-38).
+- Logo APK/exe « JC » : maquette de M1 au propriétaire AVANT tout code ; aucun wagon tant que ce n'est pas validé.

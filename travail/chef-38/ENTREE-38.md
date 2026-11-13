@@ -37,7 +37,6 @@ Règle : rien n'est oublié au 38. Une ligne par lot : porteur | tête | état |
 | T50 regex IDIOM.anhaengen | M2.chef-37 | RENDU L5 @ff5ea54c81 | → 38 | 18 portes RÜCKWEG reclassées ; première tâche après le GO du 37 |
 | L07 Josan G3 | M3.josan37 | @d631e38201 (contient L06) | → 38, RENDU …r5nh | 2776 blancs, 0 rouge neuf ; 304 nav en attente |
 | verw-c | M2.s-wagons37b | @95fff9325c | → 38 | 4 bis en cours, RENDU ≈ 13:00Z |
-| koepfe P2 | — | — | → 38 | jamais accepté (DECISIONS 05:10Z) |
 | smart-ki (s-ki37) | M1.a3-lib (porteur depuis M1 09:06Z) | m2/s-ki37 @3af1091e43 | → 38 | passation s-ki37 ; RENDU 2 ≈ 10:30Z non tenu |
 | s-wagons37b : decor-colonnes, T40 ét.1-2, km-kopfzahl v2 | M2.s-wagons37b | @ca94bc5303 | → 38, RENDU …l934 reçu | node 0 rouge neuf ; 182 transitifs à nav37 |
 | fileindex Dispo 432350 | M1.ba-24 | m1/ba-24-fileindex-dispo-37-1113 @032f92d0c0 (contient A2' @a83815d7d6) | → 38, RENDU vert (…hu9l, 08:46Z) | 4 bis 4638 md5 73093d81 ; 0 rouge neuf ; nav 71/73 = ee18 sur @016fb38407, repasse demandée (…4csr) ; OUI technique A.mig ; reçu par chef-38 / ba-24 |
