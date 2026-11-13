@@ -93,7 +93,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 83 | M2.nav37 | 2 | M2.s-ki37 p033 (…3xx3) | 3af1091e43 | 1 | — | travail/nav37/listes/p033.txt | **FAIT 09:16Z**
 | 84 | M2.nav37 | 2 | M3.rech banc vitest Rechnungsausgang v5 (…5jjn, remplace jor4) ; tête ET 5899d6dff3 ; captures à rendre | 715a9ad661 + 5899d6dff3 | 1 | — | travail/nav37/listes/rechv5.txt | **FAIT 09:30Z** (5/6, AUS rouge = lecture du banc)
 | 85 | M2.nav37 | 3 | M2.s-wagons37a v4 permis (…x2vg) ; + les 45 de …kszm | 5b78091fa3 | 83 | 7dfbc4ea | travail/nav37/listes/v4permis.txt |
-| 86 | M2.nav37b | 2 | M1.ba-23 T51 v6 correctif assets (…y7j0, remplace 68/72/77) ; colonne ee18 + message | 1b1f2a83c7 | 137 | c5316b6f | travail/nav37/listes/t51v6.txt |
+| 86 | M2.nav37b | 2 | M1.ba-23 T51 v6 correctif assets (…y7j0, remplace 68/72/77) ; colonne ee18 + message | 1b1f2a83c7 | 137 | c5316b6f | travail/nav37/listes/t51v6.txt | **FAIT 09:33Z** (135/137, ④ = ee18, p015 charge)
 | 87 | M2.nav37c | 3 | M3.css37b T32, train 38 (…zqd1) ; colonne 5899d6dff3 | a975f07025 | 260 | bb2a062e | travail/nav37/listes/t32.txt |
 | 88 | M2.nav37 | 3 | M2.a2-partiels mineures (…seig) | b523896b14 | 124 | voir liste | travail/nav37/listes/partielsmin.txt |
 | 89 | M2.nav37b | 3 | M2.s-wagons37b verw-c TRAIN 38 (…7jh5) ; colonne ee18 ; RENDU 38 → M1.ba-24 | 95fff9325c | 275 | bbafd341 (confirmé …dpn6) | travail/nav37/listes/verwc.txt |
