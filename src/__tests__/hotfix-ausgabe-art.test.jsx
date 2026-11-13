@@ -80,7 +80,7 @@ describe("② le choix en deux options", () => {
     expect(ok).not.toMatch(/data-anker="material-ausgabe-ablage-buchen"[^>]*disabled=""/);
     expect(ok).toContain("a.jpg");
     expect(ok.split("a.jpg").length - 1).toBe(1);
-    expect(ok).toMatch(/<label class="btn-ghost"[^>]*>📷/);
+    expect(ok).toMatch(/<label class="btn-ghost"[^>]*white-space:nowrap[^>]*>📷/);
     expect(ok).toMatch(/type="file"[^>]*style="position:absolute;inset:0;opacity:0/);
     expect(ok).not.toMatch(/placeholder="z\. B\. Container, Baustelle, Fahrzeug"/);
   });
@@ -162,14 +162,15 @@ describe("⑥ l'écran et le Verlauf (câblage)", () => {
     const v = QUELLE("../modules/material/components/MaterialVerfolgung.jsx");
     expect(v).toMatch(/uebergabeWort\(b\)/);
   });
-  it("le MATERIAL-VERLAUF (colonne Dokumentation) montre la manière et le lieu ; une ligne d'avant ne change pas (nav37 13.11, défaut 1)", () => {
+  it("le MATERIAL-VERLAUF montre la manière et le lieu dans la colonne « Aktion » (visible à 390) ; une ligne d'avant ne change pas (nav37 13.11, …v76m 1 et …eqa0 1)", () => {
     const zeilen = materialDokumentVerlauf([], { inventar: [{ id: "a", name: "Gitter" }], bewegungen: [
       { id: "b1", artikelId: "a", typ: "ausgabe", menge: 2, baustelle: "S", empfaenger: "T", uebergabe: "abgelegt", uebergabeArt: "depot", ablageOrt: "Container 3", fotoId: "f", ts: "2026-11-13T10:00:00.000Z" },
       { id: "b2", artikelId: "a", typ: "ausgabe", menge: 1, baustelle: "S", empfaenger: "T", uebergabe: "persoenlich", uebergabeArt: "direkt", ts: "2026-11-13T09:00:00.000Z" },
       { id: "b3", artikelId: "a", typ: "ausgabe", menge: 1, baustelle: "S", empfaenger: "T", uebergabeArt: "direkt", ts: "2026-11-13T08:00:00.000Z" }] });
-    const je = Object.fromEntries(zeilen.filter((z) => z.quelle !== "planung").map((z) => [z.id, z.dokumentation]));
-    expect(je.b1).toBe("📍 Abgelegt: Container 3");
-    expect(je.b2).toBe("🤝 Persönlich übergeben");
-    expect(je.b3).toBe(null);
+    const je = Object.fromEntries(zeilen.filter((z) => z.quelle !== "planung").map((z) => [z.id, z]));
+    expect(je.b1.aktion).toBe("Ausgabe · 📍 Abgelegt: Container 3");
+    expect(je.b2.aktion).toBe("Ausgabe · 🤝 Persönlich übergeben");
+    expect(je.b3.aktion).toBe("Ausgabe");
+    expect([je.b1.dokumentation, je.b2.dokumentation, je.b3.dokumentation]).toEqual([null, null, null]);
   });
 });

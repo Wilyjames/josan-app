@@ -36,8 +36,8 @@ export default function AusgabeArtWahl({ artikelName = "", menge = 0, einheit = 
             <span className="fns">{tt("z. B. Container, Baustelle, Fahrzeug")}</span></label>
           {/* nav37 13.11 : plus de contrôle natif gris (« Choose File ») — un bouton de l'app ; le nom du fichier n'est dit qu'une fois. */}
           <div className="lbl" style={{ flex: "1 1 240px" }}>{tt("Foto des Ablageorts")} *
-            <label className="btn-ghost" style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: 6, cursor: "pointer", alignSelf: "flex-start" }}>
-              📷 {tt(fotoName ? "Anderes Foto wählen" : "Foto aufnehmen oder wählen")}
+            <label className="btn-ghost" style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: 6, cursor: "pointer", alignSelf: "flex-start", whiteSpace: "nowrap" }}>
+              📷 {tt(fotoName ? "Anderes Foto" : "Foto hinzufügen")}
               <input data-anker="material-ausgabe-ablagefoto" type="file" accept="image/*" capture="environment"
                 style={{ position: "absolute", inset: 0, opacity: 0, overflow: "hidden", pointerEvents: "none" }}
                 onChange={(e) => onFoto && onFoto((e.target.files && e.target.files[0]) || null)} /></label>

@@ -40,7 +40,7 @@ export function uebergabeFelder(art, { ort = "", fotoId = null, fotoName = null 
 /** Was einer Ablage noch fehlt (null = vollständig). Der Empfänger muss ein
  *  bekannter Mitarbeiter sein : nur er kann den Empfang später bestätigen. */
 export function ablageFehler({ ort = "", foto = null, empfaengerId = null } = {}) {
-  if (!clean(ort)) return "Ablageort fehlt (z. B. Container, Baustelle, Fahrzeug)";
+  if (!clean(ort)) return "Ablageort fehlt";
   if (!foto) return "Foto des Ablageorts ist Pflicht";
   if (!clean(empfaengerId)) return "Empfänger für die spätere Übergabe wählen";
   return null;
@@ -52,7 +52,7 @@ export function uebergabePruefen({ typ = null, uebergabe = null, ablageOrt = nul
   let fehler = null;
   if (ueb && !UEBERGABEN.includes(ueb)) fehler = "Unbekannte Übergabe";
   else if (ueb && typ !== "ausgabe") fehler = "Nur eine Ausgabe hat eine Übergabeart";
-  else if (ueb === UEBERGABE.ABGELEGT && !ort) fehler = "Ablageort fehlt (z. B. Container, Baustelle, Fahrzeug)";
+  else if (ueb === UEBERGABE.ABGELEGT && !ort) fehler = "Ablageort fehlt";
   else if (ueb === UEBERGABE.ABGELEGT && !clean(fotoId)) fehler = "Foto des Ablageorts ist Pflicht";
   return { ueb, ort, fehler };
 }

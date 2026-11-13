@@ -403,7 +403,7 @@ export function materialDokumentVerlauf(weeks, {
     return {
       id: b.id, quelle: b.quelle || "qr", aktion: istRueckgabe
         ? (b.quelle === "rueckgabe_pruefung" ? "Rückgabe freigegeben" : "Rückgabe")
-        : "Ausgabe",
+        : (uebergabeWort(b) ? "Ausgabe · " + uebergabeWort(b) : "Ausgabe"),   // HOTFIX ausgabe-art (13.11., nav37 …eqa0) : la colonne « Aktion » se voit à 390 ; les lignes d'avant gardent « Ausgabe »
       ts: b.ts || null, date: d && !isNaN(d) ? d : null,
       dateIso: d && !isNaN(d) ? isoDay(d) : null, tag: "QR", dtag: null,
       baustelle: b.baustelle || "—", artikelId: b.artikelId,
@@ -417,7 +417,7 @@ export function materialDokumentVerlauf(weeks, {
       fotoName: b.fotoName || null,
       dokumentation: b.quelle === "rueckgabe_pruefung"
         ? `Rückgabe geprüft${b.freigegebenVon ? ` von ${b.freigegebenVon}` : ""}`
-        : uebergabeWort(b),   // HOTFIX ausgabe-art (13.11.) : « 📍 Abgelegt: <Ort> » / « 🤝 Persönlich übergeben » ; null pour les lignes d'avant
+        : null,
     };
   });
 

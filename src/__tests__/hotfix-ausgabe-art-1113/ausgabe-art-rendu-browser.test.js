@@ -264,10 +264,11 @@ describe("hotfix Ausgabe-Art 13.11 — rendu (Admin et Material-Manager)", () =>
         expect(nach[nach.length - 1]).toMatchObject({ uebergabe: "abgelegt", uebergabeArt: "depot", ablageOrt: "Container 3" });
         expect(String(nach[nach.length - 1].fotoId || "")).not.toBe("");
         // ④ le MATERIAL-VERLAUF (Material › QR-Verfolgung & Verlauf › « Verlauf », App.jsx seg « verlauf ») :
-        //    colonne « Dokumentation » = « 📍 Abgelegt: Container 3 » (nav37 13.11, défaut 1 : le Journal n'était pas ce chemin).
+        //    colonne « Aktion » = « Ausgabe · 📍 Abgelegt: Container 3 » (visible à 390 ; nav37 …v76m 1, …eqa0 1).
         const verlaufKnopf = page.locator('button[data-gruppe="verfolgung"]', { hasText: /^\s*Verlauf\s*$/ }).locator("visible=true");
         if (!(await verlaufKnopf.count())) {
-          const bereich = page.locator("button, a", { hasText: "QR-Verfolgung & Verlauf" }).locator("visible=true");
+          // après une 1re Ausgabe, Material-QR montre « Überblick · Prüfen & Entscheiden · Journal & Verlauf » (nav37 …eqa0, NB pilote)
+          const bereich = page.locator("button, a", { hasText: /QR-Verfolgung & Verlauf|Journal & Verlauf/ }).locator("visible=true");
           if (await bereich.count()) { await bereich.first().click(); await warten(1500); }
         }
         await verlaufKnopf.first().click();
