@@ -1,0 +1,10 @@
+# C6 v2 · sorties prod jouées par M1 le 13.11 à 09:29Z (c6-select-v2.sql md5 3a3dd2eb…, joué sans modification)
+== q0.sql
+[ { "t": "antraege", "lignes": 16, "quelle_antraege": 10, "urlaub_genehmigt": 6 }, { "t": "monatsabschluss", "lignes": 0, "quelle_antraege": 0, "urlaub_genehmigt": 0 }]
+
+== q1.sql
+[ { "ma_sans_vertrag": 41, "ma_qui_perdent": 0, "urlaub_antraege_concernes": 0, "dont_mois_courant_ou_futur": 0 }]
+
+== q2.sql
+[ { "mois_rouverts": 0, "encore_ouverts": 0 }]
+
