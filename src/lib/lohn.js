@@ -1487,6 +1487,8 @@ function pauseFuerSchicht(von,bis,brutto,datum,quelle){
 // `lohn:netminutes_24h_null` (read_from d'app_config), AUS par défaut = paie d'avant (docs/schalter/lohn-netminutes-24h-null.md).
 // Le lecteur est posé par src/data/backendFlag.js (lohn.js ne charge pas la carte lui-même) ; sans lecteur : AUS.
 export const NETMIN_24H_NULL="lohn:netminutes_24h_null";
+// D14 (train 39) : L01, L03 et ⑩ n'avaient pas de clé dans la source ; ils montent ÉTEINTS comme L02 (AUS = calcul d'avant).
+export const LNW_ZUSCHLAEGE_WIE_PAIE="lohn:lnw_zuschlaege_wie_paie",LNW_BIS_2400="lohn:lnw_bis_2400",RENTABILITAET_WIE_PAIE="lohn:rentabilitaet_wie_paie";
 var LOHN_SCHALTER=null;
 export function lohnSchalterLeserSetzen(fn){LOHN_SCHALTER=typeof fn==="function"?fn:null;}
 export function lohnSchalterAn(name){try{return !!LOHN_SCHALTER&&LOHN_SCHALTER(name)===true;}catch{return false;}}

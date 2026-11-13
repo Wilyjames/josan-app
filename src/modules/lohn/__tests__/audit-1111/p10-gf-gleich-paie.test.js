@@ -4,8 +4,10 @@
 // CONSTAT : 213,53 (Grund) + 13,28 (ÜZ) = 226,81 = Brutto de la paie ; la paie verse EN PLUS 8,00 € de VMA (steuerfrei,
 // ligne à part, A.vma) ; la GF compte ce VMA comme coût de main-d'œuvre (BEFUND LNS-005, statistik/logic.js:785) :
 // 213,53 + 13,28 + 8,00 = 234,81 ≈ 234,80. Même moteur (lohnVoll → zuschlaegeFuer) ; l'écart est le VMA.
-import { describe, it, expect } from "vitest";
-import { statusWirkung, lohnVoll, normSd, vmaRegelAm, vmaTagesSatz, maByName, geldLinie } from "../../../../lib/lohn.js";
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { statusWirkung, lohnVoll, normSd, vmaRegelAm, vmaTagesSatz, maByName, geldLinie, lohnSchalterLeserSetzen, RENTABILITAET_WIE_PAIE } from "../../../../lib/lohn.js";
+// D14 (train 39) : ⑩ monte ÉTEINT (clé lohn:rentabilitaet_wie_paie) ; ce banc l'allume. Clé AUS : le banc s59 garde 269,50 € (inchangé).
+beforeAll(() => lohnSchalterLeserSetzen((k) => k === RENTABILITAET_WIE_PAIE)); afterAll(() => lohnSchalterLeserSetzen(null));
 import { vmaVertragErlaubt } from "../../../../lib/vertrag.js";
 import { berechneLohnMonat } from "../../logic.js";
 import { baustellenBasis, rentabilitaetCsv } from "../../../statistik/logic.js";

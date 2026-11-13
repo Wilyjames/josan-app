@@ -102,7 +102,7 @@ import { DAYS_S, isoDay, isoWeek, revDate } from "./dates.js";
 // règle de `lib/lnwMaterial.js#pauseMinuten` et l'heure celle d'`istEinsatz`.
 // Les deux noms ne servaient plus qu'à se faire citer dans des commentaires,
 // qui restent — ils nomment où la règle vit, ils n'en importent rien.
-import { istEinsatz, zuschlaegeFuer, zuschlagPflicht, zuschlagRegelnAm, statusWirkung, ZUSCHLAG_DEF } from "./lohn.js";
+import { istEinsatz, zuschlaegeFuer, zuschlagPflicht, zuschlagRegelnAm, statusWirkung, ZUSCHLAG_DEF, lohnSchalterAn, LNW_ZUSCHLAEGE_WIE_PAIE, LNW_BIS_2400 } from "./lohn.js";
 // Z3 (clause 226) — la porte de lecture du Zeitbefund. `leser.js` est pur :
 // ce fichier reste sans I/O, comme son en-tête le promet.
 import { karteOder } from "../modules/zeitbefund/leser.js"; /** 26.10.2026 · Proprietaire : « le ln se fait avec les heures qui sont sur le wochenplan..les istzeiten c est pour le lohn ». Le Leistungsnachweis ne lit plus l'Ist (ni `ist`, ni la carte du Zeitbefund) : ses heures sont celles du Wochenplan, à l'écran comme dans le planFolger. Les paramètres `ist`/`befund` restent acceptés et sont ignorés. */ export const LNW_LIEST_IST = false; /** 26.10.2026 — le réglage du Kunde qui relie le LN aux Istzeiten (désactivé par défaut). */ export const lnwMitIstzeiten = (kunde) => !!(kunde && kunde.lnwMitIstzeiten === true);
@@ -303,7 +303,7 @@ function monateZwischen(a, b) {
 export function bruttoMinuten(von, bis) {
   const lire = (s) => { const m = /^(\d{1,2}):(\d{2})$/.exec(txt(s)); if (!m) return null;
     const h = Number(m[1]), mi = Number(m[2]);
-    return ((h >= 0 && h <= 23 && mi >= 0 && mi <= 59) || (h === 24 && mi === 0)) ? h * 60 + mi : null; /* audit-1111 L03 : « 24:00 » = 1440, comme la paie (lohn.js echteUhrzeit) */ };
+    return ((h >= 0 && h <= 23 && mi >= 0 && mi <= 59) || (h === 24 && mi === 0 && lohnSchalterAn(LNW_BIS_2400))) ? h * 60 + mi : null; /* audit-1111 L03 (clé lohn:lnw_bis_2400, AUS) : « 24:00 » = 1440, comme la paie (lohn.js echteUhrzeit) */ };
   const a = lire(von), b = lire(bis);
   if (a == null || b == null) return 0;
   let d = b - a;
@@ -348,7 +348,7 @@ function stundenDerRegeln(sd, typ, einsatz, datum) {
   const regeln = zuschlagRegelnAm(sd, datum).filter((r) => r.typ === typ);
   if (!regeln.length) return 0;
   const Z = (sd && sd.zuschlaege) || ZUSCHLAG_DEF;
-  const zu = zuschlaegeFuer({ ...(sd || {}), zuschlaege: { ...Z, regeln } }, einsatz, datum, 1);   // audit-1111 L01 : le sd ENTIER (pauseZuschlagAb, lnAbgleichAb…) — sinon le LN diffère de la paie
+  const zu = zuschlaegeFuer({ ...(lohnSchalterAn(LNW_ZUSCHLAEGE_WIE_PAIE) ? (sd || {}) : {}), zuschlaege: { ...Z, regeln } }, einsatz, datum, 1);   // audit-1111 L01 (clé lohn:lnw_zuschlaege_wie_paie, AUS) : le sd ENTIER (pauseZuschlagAb, lnAbgleichAb…) — sinon le LN diffère de la paie
   return (zu.list || []).reduce((m, x) => Math.max(m, Number(x.h) || 0), 0);
 }
 
