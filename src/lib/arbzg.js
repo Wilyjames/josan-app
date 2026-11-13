@@ -438,6 +438,9 @@ export function ausgleichFenster(bis, wahl) {
     const zielTag = start.getDate();
     start.setMonth(start.getMonth() - 6);
     if (start.getDate() !== zielTag) start.setDate(0);
+    // FAUTE-A2-plan-08 : bornes incluses, six mois et PAS un jour de plus
+    // (comme 24 semaines, `-(24*7)+1`) : on part du lendemain.
+    start.setDate(start.getDate() + 1);
   }
   return Object.freeze({ von: isoDay(start), bis: isoDay(ende), wahl: text(wahl) });
 }

@@ -238,7 +238,7 @@ describe("G2 ⑤ dix heures ne se négocient pas", () => {
     const f = ausgleichFenster("2026-08-20", "24_wochen");
     expect(f.bis).toBe("2026-08-20");
     expect(f.von < f.bis).toBe(true);
-    expect(ausgleichFenster("2026-08-20", "6_monate").von).toBe("2026-02-20");
+    expect(ausgleichFenster("2026-08-20", "6_monate").von).toBe("2026-02-21");
   });
 
   it("le diviseur de la moyenne SE DIT, et les dimanches n'y entrent pas", () => {
