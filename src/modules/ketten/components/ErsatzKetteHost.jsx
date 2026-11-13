@@ -26,7 +26,7 @@ import { KETTE_ABWESENHEIT, kandidatenLage } from "../../../lib/ketten/abwesenhe
 import { sidVon } from "../../../lib/ketten/planErsatz.js";
 import { sGet } from "../../../lib/storage.js";
 import { gleicherName } from "../../../lib/format.js";
-import { FEHLER_WORT, fehlerText } from "../wortlaut.js"; import { zwillingWocheAn } from "../../einsatzsteuerung/zwillingWocheSchalter.js"; import { faul } from "../../../components/FaulerBildschirm.jsx"; const ErsatzSimulation = faul(() => import("./ErsatzSimulation.jsx"), { still: true });   // SMART CH9 (12.11.) : le remplaçant simulé sur le Zwilling avant le oui (AUS smart.zwilling_woche)
+import { FEHLER_WORT, fehlerText, nichtsGegebenText } from "../wortlaut.js"; import { zwillingWocheAn } from "../../einsatzsteuerung/zwillingWocheSchalter.js"; import { faul } from "../../../components/FaulerBildschirm.jsx"; const ErsatzSimulation = faul(() => import("./ErsatzSimulation.jsx"), { still: true });   // SMART CH9 (12.11.) : le remplaçant simulé sur le Zwilling avant le oui (AUS smart.zwilling_woche)
 
 // 11.11.2026 (audit du domaine) — UN ÉCHEC SE DIT AUSSI. La porte rend deux
 //  formes de « non » : `{ refus }`, et `{ art: "fehlgeschlagen", fehler }` quand
@@ -35,7 +35,7 @@ import { FEHLER_WORT, fehlerText } from "../wortlaut.js"; import { zwillingWoche
 const refusText = (r) => {
   if (r && r.refus) return r.refus.text || r.refus.code || "";
   if (r && r.art === "fehlgeschlagen") return fehlerText(r.fehler) || FEHLER_WORT.unbekannt;
-  return "";
+  return nichtsGegebenText(r);   // A2-partiels-12 : un « Ja » ou un Start qui n'a rien posé faute de droit se dit
 };
 
 /** L identifiant du remplaçant choisi. L appelant qui le connaît le nomme

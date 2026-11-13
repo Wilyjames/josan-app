@@ -310,3 +310,20 @@ export const ZURUECK_WORT = Object.freeze({
 // identifiant est celui de sa Schicht ou de son Akte) ; l'écran le DIT, et
 // dit où finir le travail, au lieu de laisser croire à un oubli de bouton.
 export const ABGEBROCHEN_WEITER = "Eine abgebrochene Kette wird nicht wieder geöffnet. Was noch fehlt, bitte direkt im zuständigen Bereich erledigen, zum Beispiel im Wochenplan.";
+
+/** FAUTE-A2-partiels-12 (audit 13.11) : un « Ja » (ou un Start) qui n'a RIEN posé, faute de droit, se dit.
+ *  La porte rend alors `{ gegeben: [], verweigert: [...] }` (freigeben) ou un `plan.ohneRecht` (starten), sans
+ *  `refus` : l'écran n'affichait rien. → le texte, ou "" quand quelque chose a été posé ou était déjà là. */
+const VERWEIGERT_WORT = Object.freeze({
+  falsche_rolle: "Dieses Profil darf diesen Schritt nicht freigeben.",
+  schon_erledigt: "Dieser Schritt ist schon erledigt.",
+  unbekannt: "Dieser Schritt ist unbekannt.",
+});
+export function nichtsGegebenText(r) {
+  if (!r || !Array.isArray(r.gegeben) || r.gegeben.length || (Array.isArray(r.schon) && r.schon.length)) return "";
+  const v = Array.isArray(r.verweigert) ? r.verweigert : [];
+  if (v.length) return VERWEIGERT_WORT[v[0] && v[0].grund] || VERWEIGERT_WORT.falsche_rolle;
+  const ohne = r.plan && Array.isArray(r.plan.ohneRecht) ? r.plan.ohneRecht : [];
+  if (ohne.length) return "Dieses Profil darf den Kern dieser Kette nicht freigeben — nichts gestartet.";
+  return "";
+}
