@@ -68,7 +68,7 @@ export function sichtbarFuer(anschlag, tokens = []) {
  *  `mitarbeiter` : [{ id, name, funktion }]  ·  `droles` : ["master", …]
  *  `istSakra(m)` : reconnaît un Sakra (sa fonction), pour la Zielgruppe dédiée.
  */
-export function anschlagEmpfaenger(anschlag, { mitarbeiter = [], droles = [], istSakra = () => false } = {}) {
+export function anschlagEmpfaenger(anschlag, quellen = {}) { const { mitarbeiter = [], droles = [], istSakra = () => false } = quellen || {};
   const z = (anschlag && anschlag.zielgruppe) || ZIELGRUPPE_ALLE;
   const liste = Array.isArray(z) ? z : [z];
   const alle = liste.includes(ZIELGRUPPE_ALLE);
@@ -84,9 +84,9 @@ export function anschlagEmpfaenger(anschlag, { mitarbeiter = [], droles = [], is
   }
 
   // « dispo » vise tous les profils de bureau ; un rôle nommé ne vise que lui.
-  const willDispo = alle || liste.includes("dispo");
+  const willDispo = alle || liste.includes("dispo"); const besetzt = besetzteRollen(quellen);   // AUDIT2-1113 A2-gestes-10 (interrupteur AUS) : annuaire chargé → seuls les rôles qu'une personne porte
   for (const d of droles || []) {
-    if (!d) continue;
+    if (!d || (besetzt && !besetzt.has(d))) continue;
     if (willDispo || liste.includes(d)) out.add("dispo:" + d);
   }
   return [...out];
@@ -665,4 +665,20 @@ export function maGelesenAnzahl(anschlag, lesungen, quellen = {}) {
   return anschlagEmpfaenger(anschlag, quellen)
     .filter((a) => a.startsWith("ma:") && lesungGueltig(anschlag, gelesen[a.slice(3)]))
     .length;
+}
+
+// AUDIT2-1113 · A2-gestes-10 — LE BRETT NE COMPTE PAS DES RÔLES QUE PERSONNE N'OCCUPE.
+// Les appelants passent les 15 rôles (`["master", ...DROLE_ORDER]`) : avec un annuaire de 2 profils, tous deux
+// signés, le Brett disait « 2/15 Disposition » et « Erinnern » sonnait 13 adresses que personne ne lit.
+// Sous l'interrupteur `anschlaege:nur_besetzte_rollen` (AUS = la prod d'aujourd'hui) et SEULEMENT quand l'annuaire
+// est chargé et non vide : un rôle sans titulaire n'est plus visé. « master » reste toujours visé (le compte du
+// propriétaire n'est pas forcément dans l'annuaire). Fiche : docs/schalter/anschlaege-nur-besetzte-rollen.md.
+export const NUR_BESETZTE_ROLLEN_SCHALTER = "anschlaege:nur_besetzte_rollen";
+// L'interrupteur est lu par l'APPELANT (SchwarzesBrett.jsx) et voyage dans `quellen.nurBesetzteRollen` : ce module
+// reste pur (sans import de la carte des interrupteurs), comme le reste de logic.js.
+function besetzteRollen(quellen) {
+  if (!(quellen && quellen.nurBesetzteRollen === true)) return null;
+  const profile = dispoProfile(quellen || {});
+  if (!profile.length) return null;
+  return new Set(["master", ...profile.map((p) => p.drole)]);
 }

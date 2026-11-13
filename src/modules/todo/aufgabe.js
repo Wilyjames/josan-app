@@ -76,7 +76,7 @@ import { clean } from "../../lib/format.js";
 // lecture que la maison a tranchée au n°252 — trancher un ISO rend le jour
 // UTC, « entre 00:00 et 02:00 UTC est encore la veille ».
 import { isoDay } from "../../lib/dates.js";
-import { verlaufAkteur } from "../../lib/verlauf.js";
+import { verlaufAkteur } from "../../lib/verlauf.js"; import { schalterAn } from "../../data/backendFlag.js"; import { nurDiePerson } from "./logic.js";   // AUDIT2-1113 A2-gestes-04 / -14
 import { istProfil, DROLE_LABEL } from "../../lib/roles.js";
 import {
   TODO_STATUS, massgeblicheFrist, aufgabePoseur, istUeberfaellig,
@@ -250,7 +250,7 @@ export function poseurIstTraeger(t) {
  *  fonction reste pure et rejouable au banc. */
 export function aufgabeStatusFehler(t, {
   status, rolle = "", wer = "", nachbesserung = "",
-  blockGrund = undefined, nachweis = undefined, todos = null, grund = "" } = {}) {
+  blockGrund = undefined, nachweis = undefined, todos = null, grund = "", konto = "" } = {}) {
   if (!TODO_STATUS.includes(status)) return "Unbekannter Status";
   if (!t) return "Aufgabe nicht gefunden";
   const r = text(rolle);
@@ -278,7 +278,7 @@ export function aufgabeStatusFehler(t, {
     if (status === "erledigt" && !darfAufgabeMelden(t, r))
       return "Nur die zuständige Abteilung kann diese Aufgabe melden";
     if ((status === "geprueft" || status === "unzureichend") && !darfAufgabePruefen(t, r))
-      return "Nur wer die Aufgabe gegeben hat, kann sie prüfen";
+      return "Nur wer die Aufgabe gegeben hat, kann sie prüfen"; if (status === "erledigt" && text(konto) && nurDiePerson(t) && text(konto) !== text(t.besitzerId) && !darfAufgabePruefen(t, r)) return "Nur die genannte Person meldet diese Aufgabe"; if (FREMDE_ABTEILUNG_STATUS.includes(status) && fremdeAbteilungGesperrt(t, r)) return "Nur die zuständige Abteilung (oder wer die Aufgabe gegeben hat) ändert ihren Stand";   // AUDIT2-1113 A2-gestes-14 et -04 (interrupteurs AUS) : docs/schalter/todo-team-person-allein.md, todo-fremde-abteilung-sperre.md
   }
 
   // — L'EXÉCUTANT NE SIGNE PAS SA PROPRE ENDABNAHME. Sans argument : la
@@ -490,7 +490,7 @@ export const WIEDEROEFFNEN_BEFEHL = Object.freeze({ id: "wiederoeffnen",
  *  pour qui en a le droit. */
 export function befehleFuer(t, rolle) {
   if (t && AUFGABE_ENDZUSTAENDE.includes(t.status))
-    return darfAufgabeWiederoeffnen(text(rolle)) ? [WIEDEROEFFNEN_BEFEHL] : [];
+    return darfAufgabeWiederoeffnen(text(rolle)) ? [WIEDEROEFFNEN_BEFEHL] : []; if (fremdeAbteilungGesperrt(t, text(rolle))) return BEFEHLE.filter((b) => b.id === "zuweisen");   // AUDIT2-1113 A2-gestes-04 (interrupteur AUS) : une autre Abteilung ne voit que « Zuweisen » (D1 du 11.11)
   return BEFEHLE;
 }
 
@@ -556,7 +556,7 @@ export function aufgabenFiltern(todos, wahl = {}, { rolle = "", id = "", now = n
   const verant = alsText(wahl.verantwortlich);
   return (todos || []).filter((t) => {
     if (!t) return false;
-    if (wahl.meine && !((rolle && t.besitzerRolle === rolle) || (id && t.besitzerId === id)))
+    if (wahl.meine && !((rolle && t.besitzerRolle === rolle && !nurDiePerson(t)) || (id && t.besitzerId === id)))   // AUDIT2-1113 A2-gestes-14 (AUS)
       return false;
     // BUGS-947 S193-2 — ce filtre comparait l'horodatage de l'echeance a
     // l'instant present. Une echeance nee d'un champ date dort en minuit UTC,
@@ -605,6 +605,21 @@ export function zuweisungsNutzlast(t, rolle, profil = "") {
     id: x.id, titel: x.titel, beschreibung: x.beschreibung || null,
     besitzerRolle: ziel, quelle: "zugewiesen", gesetztVon: text(profil) || null,
     status: x.status === "offen" ? "zugewiesen" : x.status,
-    ...(wechsel ? { besitzerId: null, besitzerName: null } : {}),
+    ...(wechsel ? { besitzerId: null, besitzerName: null, organisationStatus: null, organisationDeadline: null, ...(["in_arbeit", "blockiert", "unzureichend"].includes(x.status) ? { status: "zugewiesen", blockGrund: null } : {}) } : {}),   // AUDIT2-1113 A2-gestes-09 : la nouvelle Abteilung n'hérite ni de la Frist promise par l'ancienne, ni de son stand
   };
+}
+
+// AUDIT2-1113 · A2-gestes-04 — UNE AUTRE ABTEILUNG NE CHANGE PAS LE STAND D'UNE TÂCHE QUI N'EST PAS LA SIENNE.
+// La garde de rôle ne couvrait que erledigt / geprueft / unzureichend : « Starten », « Blockieren » ou « Offen »
+// d'un profil étranger passaient, et `todoStatus` effaçait `erledigtAm` d'un travail rendu. Sous l'interrupteur
+// `todo:fremde_abteilung_sperre` (AUS = la prod d'aujourd'hui) : seuls l'Abteilung porteuse, le poseur et
+// `sonder.koordination_ueber` (darfAufgabeMelden / darfAufgabePruefen) le font. Fiche : docs/schalter/todo-fremde-abteilung-sperre.md.
+export const FREMDE_ABTEILUNG_SCHALTER = "todo:fremde_abteilung_sperre";
+const FREMDE_ABTEILUNG_STATUS = ["offen", "zugewiesen", "in_arbeit", "blockiert"];
+export function fremdeAbteilungGesperrt(t, rolle) {
+  const r = text(rolle);
+  if (!t || !r) return false;
+  let an = false; try { an = schalterAn(FREMDE_ABTEILUNG_SCHALTER); } catch { an = false; }
+  if (!an) return false;
+  return !darfAufgabeMelden(t, r) && !darfAufgabePruefen(t, r);
 }
