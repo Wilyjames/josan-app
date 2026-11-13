@@ -109,7 +109,7 @@ const messen = async () => {
 
 let VOR, NACH;
 beforeAll(async () => {
-  db = await basisAufbauen({ ohne: [MIG, "20261110112000_sperre_ohne_funktion_ist_helfer.sql"] });   // restes 2 A : la migration SUIVANTE réécrit ma_voraussetzung_offen (sans fonction = Helfer) — ce banc mesure 111100 seule ; la suite : restes2-ohne-funktion-helfer-pglite
+  db = await basisAufbauen({ ohne: [MIG, "20261110112000_sperre_ohne_funktion_ist_helfer.sql", "20261112431140_p046_pruefung_nach_aenderung_serveur.sql"] });   /* p046 serveur (12.11) : 431140 reprend le corps de planbar_medizinisch de 111100 — même raison que 112000 */   // restes 2 A : la migration SUIVANTE réécrit ma_voraussetzung_offen (sans fonction = Helfer) — ce banc mesure 111100 seule ; la suite : restes2-ohne-funktion-helfer-pglite
   await setzen("app:stammdaten", STAMM(null));
   await setzen(VK, { dokumentTypen: TYPEN, maDokumente: DOKS, maFunktionen: {} });
   // le miroir en table, posé sans déclencheur (on mesure les deux fonctions, pas le trigger)

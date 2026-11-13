@@ -27,6 +27,7 @@ import { queryClient } from "../../../data/queryClient.js";
 import ModulKopf from "../../gemeinsam/ModulKopf.jsx";
 import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx";
 import { chatRepository } from "../../chat/repository.js";
+import { maFadenSichtbar } from "../../chat/logic.js"; import { tlOhneDispoFadenAn } from "../../chat/schalter.js";   // BA09-F2 (203)
 import { DispoFaden } from "../../chat/components/DispoChatFaeden.jsx";
 import {
   ARTEN, anfragenWarteschlange, filtereWarteschlange, warteschlangeZahlen,
@@ -122,10 +123,13 @@ export default function MitteilungenZentrale({ data = null, drole = null, ansich
   // Die Arten dieses Profils zuerst — die Quellen lesen nur, was gezeigt wird. 11.11 (revue) : le CONTENU de `ansichten`/`topics`
   //  (`allow` est une liste neuve à chaque rendu de App.jsx) — la file n'est plus refaite à chaque rendu ni à chaque frappe.
   const ansichtenKey = (ansichten || KEINE).join("|"), topicsKey = Array.isArray(topics) ? topics.join("|") : topics;
-  const artenVorab = useMemo(() => anfragenWarteschlange({ drole, ansichten, schreibRechte }).arten, [drole, ansichtenKey, schreibRechte]);   // eslint-disable-line react-hooks/exhaustive-deps
+  // BA09-F2 (Wortlaut 203, M1 11.11) : interrupteur AUS `komm:tl_ohne_dispo_faden` — AN, le Teamleiter (et Statistiker,
+  // Projektmanager) ne lit plus les messages des Mitarbeiter ici ; AUS : comme aujourd'hui.
+  const ohneMaFaden = !maFadenSichtbar(drole, tlOhneDispoFadenAn());
+  const artenVorab = useMemo(() => anfragenWarteschlange({ drole, ansichten, schreibRechte, ohneMaFaden }).arten, [drole, ansichtenKey, schreibRechte, ohneMaFaden]);   // eslint-disable-line react-hooks/exhaustive-deps
   const quellen = useQuellen({ arten: artenVorab, drole, michId, marke, data, msgs, antraege, lnState });
-  const schlange = useMemo(() => anfragenWarteschlange({ drole, ansichten, schreibRechte, quellen, mitarbeiter, topics }),
-    [drole, ansichtenKey, schreibRechte, quellen, mitarbeiter, topicsKey]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const schlange = useMemo(() => anfragenWarteschlange({ drole, ansichten, schreibRechte, quellen, mitarbeiter, topics, ohneMaFaden }),
+    [drole, ansichtenKey, schreibRechte, quellen, mitarbeiter, topicsKey, ohneMaFaden]);   // eslint-disable-line react-hooks/exhaustive-deps
   const zahlen = useMemo(() => warteschlangeZahlen(schlange.zeilen), [schlange.zeilen]);
   const artGueltig = art === "alle" || schlange.arten.includes(art) ? art : "alle";
   const sichtbar = useMemo(() => filtereWarteschlange(schlange.zeilen, { art: artGueltig, suche }), [schlange.zeilen, artGueltig, suche]);

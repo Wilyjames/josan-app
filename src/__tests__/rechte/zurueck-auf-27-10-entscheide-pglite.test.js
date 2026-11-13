@@ -180,7 +180,7 @@ describe("K1-RECHTE-27 · Zugänge wie am 27.10. nach den Entscheiden des Inhabe
     { const ist = sch["C1.b"]["state:fuelreq"];
       expect(Array.isArray(ist.spec.einsatzleitung_ohne) && ist.spec.einsatzleitung_ohne.length > 0).toBe(true);
       expect("ma" in ist.spec).toBe(false);
-      const s = { ...ist.spec }; delete s.einsatzleitung_ohne;
+      const s = { ...ist.spec }; delete s.einsatzleitung_ohne; s.teile = (s.teile || []).filter((t) => t.feld !== "wochenArchiv");   // M2.reste-non-fait (20261112431150, Wortlaut 523 ①) : la part MA reçoit APRÈS le Stichtag le seul teil « wochenArchiv » (ses semaines archivées, lecture seule) ; sa phrase de notiz suit celle de 422100 (ôtée par la même expression) ; le reste : le Stichtag à l'identique
       const ohne422100 = { ...ist, spec: s, notiz: String(ist.notiz).replace(/ · S-FLOTTE-03 \/ P023-D1 11\.11\.2026 \(20261111422100\) : .*$/, "") };
       expect(["state:fuelreq", ohneDispo(ohne422100)]).toEqual(["state:fuelreq", W.S27.schalter["C1.b"]["state:fuelreq"]]); }
     // K4-RECHTE-ZURUECK-2 : QCM C3 b (20261031138200) legt nach dem Stichtag zwei Zeilen an.

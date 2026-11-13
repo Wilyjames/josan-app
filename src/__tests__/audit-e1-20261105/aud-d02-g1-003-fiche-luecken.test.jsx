@@ -9,6 +9,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import { ficheLuecken, ficheLueckenListe } from "../../modules/stammdaten/ficheLuecken.js";
 import FicheLueckenHinweis from "../../modules/stammdaten/FicheLueckenHinweis.jsx";
+import { quelle, appAllein } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const sd = { mitarbeiter: [
   { id: "m1", name: "AUDIT Voll", funktionen: ["SAS"], datevPersonalnr: "123", eintritt: "2025-01-01" },
@@ -42,8 +43,8 @@ describe("AUD-D02-G1-003 — Pflichtangaben fehlen", () => {
     expect(renderToStaticMarkup(createElement(FicheLueckenHinweis, { sd, laedt: true }))).toBe("");
   });
   it("④ la table MITARBEITER (App.jsx) porte l'alerte", () => {
-    const s = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+    const s = quelle();
     expect(s).toContain("<FicheLueckenHinweis sd={sd} maFunktionen={vwFn.laedt?null:vwFn.maFunktionen} laedt={!!vwFn.laedt} heute={heuteIso()}/>");
-    expect(s.split("\n").length).toBe(22521);
+    expect(appAllein().split("\n").length).toBe(22521);   // T36 : le wc mesure App.jsx seul
   });
 });

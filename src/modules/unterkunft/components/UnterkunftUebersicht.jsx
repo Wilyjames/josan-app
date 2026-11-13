@@ -18,7 +18,7 @@ import { euro, prozent } from "../../../lib/format.js";
 import { C } from "../../../styles.js";
 // 05.09.2026 · S53 — `isoDay` borne la fenêtre du doublon à la fin du mois
 // affiché : la bannière voit ce qui est ÉCRIT, pas seulement ce qui est ce soir.
-import { monthKey, heuteIso as heute, isoDay } from "../../../lib/dates.js";
+import { monthKey, heuteIso as heute, isoDay } from "../../../lib/dates.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { UNTERKUNFT_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 import { notificationsRepository } from "../../notifications/repository.js"; import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js"; const UEBERSICHT_TOR = waechterTor();   // AUD-D12-006 (04.11.2026)
 import { unterkunftRepository,
   UNTERKUNFT_ZAHLUNG_EMPFAENGER, UNTERKUNFT_VERTRAG_EMPFAENGER,
@@ -823,9 +823,9 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
           `.empty` (bord tirete, icone, texte centre) dit « il n'y a rien
           ici » ; les mots ne changent pas. */}
       {!unterkuenfte.length &&
-        <div className="empty uk-empty" data-anker="unterkunft.uebersicht.leer">
+        <LeerOderFehlerSchalter quelle={UNTERKUNFT_KEY}><div className="empty uk-empty" data-anker="unterkunft.uebersicht.leer">
           <span className="empty-ic" aria-hidden="true">🏠</span>
-          {tt("Noch keine Unterkunft angelegt — im Reiter Unterkünfte beginnen.")}</div>}
+          {tt("Noch keine Unterkunft angelegt — im Reiter Unterkünfte beginnen.")}</div></LeerOderFehlerSchalter>}
     </>
   );
 }

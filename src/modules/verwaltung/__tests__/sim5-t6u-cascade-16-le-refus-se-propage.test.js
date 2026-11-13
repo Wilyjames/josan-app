@@ -77,6 +77,7 @@ import { unterkunftRepository as U } from "../../unterkunft/repository.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { _resetDemo } from "../../notifications/repository.js";
 import { heuteIso } from "../../../lib/dates.js";
+import { quelle } from "../../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const AKTEUR = "SIM5-T6U-Kaskade-16";
 const monatPlus = (m, n) => {
@@ -209,7 +210,7 @@ describe("SIM5 T6-U — cascade ⑯ : le refus du mois clos se propage", () => {
   });
 
   it("⑧ L'ÉCRAN : `del` demande la cascade dans le try du retrait, avant mitarbeiterSchreiben", () => {
-    const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+    const APP = quelle();
     const a = APP.indexOf("const del=async(i)=>{const m=sd.mitarbeiter[i];");
     expect(a, "la porte de l'écran existe").toBeGreaterThan(0);
     const del = APP.slice(a, APP.indexOf("// ---- Gestion des comptes", a));

@@ -23,7 +23,7 @@ import { monatsBereich, wochenRaster, wocheFuer } from "./monate.js"; import { g
 import { sGet } from "../../../lib/storage.js";
 import { maByName, PAUSENREGEL, konstatOffen } from "../../../lib/lohn.js";
 import { funktionKurz } from "../../../lib/funktionen.js";
-import { urlaubsAnspruchStandard } from "../../../lib/vertrag.js";
+import { urlaubAnspruchStandardFest, urlaubSaisieFestAn, URLAUB_NICHT_ERFASST } from "../../verwaltung/urlaubSaisieFest.js";   // « nicht erfasst » (12.11, verwaltung:urlaub_saisie_fest) : AUS = urlaubsAnspruchStandard (prod)
 import { spiegelFuer } from "../../zeitbefund/spiegel.js";
 import { istGeprueft } from "../../zeitbefund/maRecht.js";
 import { maStundenTeilen, wocheImZeitraum, istGeleistet } from "../../zeitbefund/maStundenZeitraum.js";
@@ -223,7 +223,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const kontoRoh = (vwMa.urlaubKonto || {})[ma && ma.id] || {};
   const now = new Date(jetztMin * 60000);
   const anzJ = urlaubKontoAnzeige(kontoRoh, now); const konto = anzJ.konto;
-  const std = urlaubsAnspruchStandard(ma || {});
+  const std = urlaubAnspruchStandardFest(ma || {});
   const anz = urlaubAnspruchAnzeige(konto, std);
   const yr = anzJ.uebernommen ? now.getFullYear() : (kontoRoh.jahr || now.getFullYear());
   const total = anz.wert == null ? 0 : anz.wert;
@@ -308,7 +308,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
         <section className="mx-card">
           <div className="mx-sec-h"><h3>{tt("Urlaub & Stundenkonto")}</h3></div>
           <div className="mx-ul">
-            <div className="mx-ur"><span>{tt("Urlaubsanspruch")} {yr}</span><b>{anz.wert == null ? "—" : `${total} ${tt("Tage")}`}</b></div>
+            <div className="mx-ur"><span>{tt("Urlaubsanspruch")} {yr}</span><b>{anz.wert == null ? (urlaubSaisieFestAn() ? tt(URLAUB_NICHT_ERFASST) : "—") : `${total} ${tt("Tage")}`}</b></div>
             <div className="mx-ur"><span>{tt(uebOffen ? "Übertrag aus Vorjahr (gilt bis 31.03.)" : "Übertrag aus Vorjahr (bis 31.03. genommen)")}</span><b>{uebertrag} {tt("Tage")}</b></div>
             <div className="mx-ur mx-q-genommen"><span>{tt("Genommen")} {yr}</span><b>{usedThis} {tt("Tage")}{genU.verdraengt > 0 && <>{" "}<i className="mx-mst" title={genU.tage.map((t) => t.tag + " → " + t.statt).join(" · ")}>{tt("gebucht")} {genU.gebucht} · −{genU.verdraengt} {tt("verdrängt")}</i></>}</b></div>
             <div className="mx-ur"><span>{tt("Resturlaub verfügbar")}</span><b className={restA.unbekannt ? "" : "gr"}>{restA.unbekannt ? "—" : `${rest} ${tt("Tage")}`}</b></div>

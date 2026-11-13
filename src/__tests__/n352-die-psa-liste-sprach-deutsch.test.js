@@ -20,9 +20,10 @@ import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { setActiveLang } from "../i18n.js";
+import { quelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const APP = readFileSync(join(RACINE, "src", "legacy", "App.jsx"), "utf8");
+const APP = quelle();
 
 afterEach(() => setActiveLang("de"));
 

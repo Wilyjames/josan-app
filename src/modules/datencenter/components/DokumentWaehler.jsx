@@ -12,7 +12,7 @@ import { useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";
 import { tt, activeLocale } from "../../../i18n.js";
 import { useDatencenter } from "../hooks.js";
-import { katMeta, KATEGORIEN, sichtbareKategorien, istAutoName } from "../logic.js";
+import { katMeta, KATEGORIEN, sichtbareKategorien, istAutoName } from "../logic.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { REGISTER_KEY } from "../registerRepository.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 const datumLabel = (iso) => {
   if (!iso) return "—";
@@ -100,8 +100,8 @@ export default function DokumentWaehler({
               </div>
             </div>}
           {!dz.laedt && !liste.length &&
-            <div className="empty vw-leer"><span className="empty-ic">🗄</span>
-              {tt("Kein passendes Dokument im Datencenter.")}</div>}
+            <LeerOderFehlerSchalter quelle={REGISTER_KEY}><div className="empty vw-leer"><span className="empty-ic">🗄</span>
+              {tt("Kein passendes Dokument im Datencenter.")}</div></LeerOderFehlerSchalter>}
 
           {!!liste.length &&
             <div className="table-scroll tbl-karten" style={{ marginTop: 10, maxHeight: "50vh" }}>

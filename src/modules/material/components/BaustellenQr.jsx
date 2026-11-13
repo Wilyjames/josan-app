@@ -16,7 +16,7 @@ import { darfSchreiben } from "../../../lib/roles.js";
 import { QrCode, druckeQrEtiketten } from "../../../components/QrCode.jsx";
 import { artikelStand, matKategorieIcon } from "../logic.js"; import { einheitZusatz } from "../materialName.js";   // §17.23 : « im Lager: 50 » dit de quoi
 import { bsQrLink, bsQrSchluessel, bsQrFehlend } from "../baustellenQrLogik.js";
-import { useBaustellenQr, baustellenAusgabeBuchen, ohneGebuchteZeilen, bsQrAutoVersuch } from "../baustellenQr.js"; import ZahlFeld from "../../../components/ZahlFeld.jsx";
+import { useBaustellenQr, baustellenAusgabeBuchen, ohneGebuchteZeilen, bsQrAutoVersuch } from "../baustellenQr.js"; import ZahlFeld from "../../../components/ZahlFeld.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { MATERIAL_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 export function BaustellenQrVerwaltung({ baustellen = [], drole = "material", wer = null, toast = null }) {
   const { baustellenQr, erzeugen, entziehen, geladen, ergaenzen } = useBaustellenQr();
@@ -139,7 +139,7 @@ export function BaustellenAusgabeSheet({ baustelle, inventar = [], bewegungen = 
           <div className="hint">{tt("Materialien und Mengen wählen — die Ausgabe wird auf diese Baustelle gebucht.")}</div>
           <label className="lbl">{tt("Material suchen")}
             <input className="inp" value={suche} onChange={(e) => setSuche(e.target.value)} placeholder={tt("Name")} /></label>
-          {!liste.length && <div className="empty"><span className="empty-ic">📦</span>{tt("Kein Material im Lager verfügbar.")}</div>}
+          {!liste.length && <LeerOderFehlerSchalter quelle={MATERIAL_KEY}><div className="empty"><span className="empty-ic">📦</span>{tt("Kein Material im Lager verfügbar.")}</div></LeerOderFehlerSchalter>}
           {liste.map(({ a, frei }) => (
             <label key={a.id} className="lbl" style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", justifyContent: "space-between" }}>
               <span>{matKategorieIcon(a.kategorie)} {a.name} <small className="fns">({tt("im Lager")}: {frei}{einheitZusatz(a)})</small></span>
