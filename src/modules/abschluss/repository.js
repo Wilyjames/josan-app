@@ -8,7 +8,7 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
-import { herkunftFelder } from "../../lib/herkunft.js"; import { erzwungenOhneGrund } from "./grundPflicht.js";   // A2-partiels-25
+import { herkunftFelder } from "../../lib/herkunft.js"; import { erzwungenOhneGrund } from "./grundPflicht.js"; import { laufenderMonatFehler } from "./monatEnde.js";   // A2-partiels-25 · 20
 import { queryClient } from "../../data/queryClient.js";
 import { abschlussFehler, exportKanal, EXPORT_KANAELE } from "./logic.js";
 // 05.09.2026 · BEFUND LNS-L02 — LA CLOCHE COMPTE CE QUE LA MAISON GARDE.
@@ -197,7 +197,7 @@ const kv = {
   async schliessen({ monat, schnappschuss, akteur, erzwungen = false, notiz, rolle, schreibRechte = null, hintergrund = false }) {
     const rf = rolleFehler(rolle, schreibRechte); monat = String(monat == null ? "" : monat).trim();   // mod-abschluss F3 : la forme était jugée sur le mois NETTOYÉ, le verrou posé sous la clé BRUTE — un verrou que personne ne lit
     if (rf) throw new Error(rf); const ohneGrund = erzwungenOhneGrund({ erzwungen, notiz }); if (ohneGrund) throw new Error(tt(ohneGrund));   // A2-partiels-25 (AUS abschluss:grund_pflicht)
-    const fehler = abschlussFehler({ monat }) || zukunftFehler(monat);
+    const fehler = abschlussFehler({ monat }) || zukunftFehler(monat) || laufenderMonatFehler(monat, heuteIso());   // A2-partiels-20 (AUS abschluss:nach_monatsende)
     if (fehler) throw new Error(fehler);
     const S = await sGet(ABSCHLUSS_KEY, {});
     const alt = (S || {})[monat];
