@@ -113,3 +113,12 @@ Tant que ces deux preuves manquent : aucune écriture.
 - SUSPENDU (M4 rpmb) : smart.morgen_abend + josan.vorwarnen (carte heute-zuerst : textes collés ; le 37 a changé cette carte, Lage.jsx : A2-outils-12 « Offene Aufgaben: N » et liste start.entwuerfe) — cause app/banc en cours chez nav37.
 - 312 unterkunft:meldung_status : wagon T03 v2 + 432200 RETIRÉS du 37 (revert 7d49d3b0ba) → au 38. Pas une régression.
 - lot2 (josan.woher, zustaendig, handeln, deutsch_zuerst, DÉJÀ ein en prod) : build du banc cassé (dist partagé) → corrigé @5c021c21c5, rejeu urgent demandé. woher et handeln couverts en partie par E9 (vert).
+
+## MISE À JOUR 17:28Z — ordre du propriétaire 17:14Z « allumer avec contrôle CSS » (M4 s7ip, gi2p, gj9m)
+- lot2 9/9 VERT sur 37 (nav37 yeo3) : woher, zustaendig, handeln, deutsch_zuerst prouvées.
+- heute-zuerst : défaut de l'APP (carte changée au 37), corrigé par CSS en prod ac4659d5b8 ; vorwarnung 25/25.
+- 17:23Z : planung:arbzg_streng = aus (staging + prod), ordre du propriétaire ; josan.arbzg_tor reste aus ; correctif « pause réelle du plan » demandé (s-wagons37b).
+- josan.vorwarnen : RETIRÉE (M4 gi2p) — reste aus.
+- PARTENT après contrôle visuel nav (défauts 0 ou corrigés par M4.hotfix-ln-css) : A (storno 307, komm 326, postfach 334), projekte:nachtrag_tracker, smart.band_sieben, smart.erfahrung_verbunden, smart.verbunden_alle.
+- smart.auftragsbuch_server : NE PART PAS avant la levée de l'interdit (sonde PT409, 2 bancs, ligne de registre : RENDU 8r5n).
+- smart.kein_modell : NE PART PAS sans décision nominative du propriétaire.
