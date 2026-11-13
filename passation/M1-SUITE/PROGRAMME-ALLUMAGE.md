@@ -107,3 +107,9 @@ Tant que ces deux preuves manquent : aucune écriture.
 | P38 + rejeu vert | josan.arbzg_tor ; app_state.ma_schreiben_nur_regel ; verlauf:austritt_satz_maske ; fuhrpark:fahrzeug_notiz_eng |
 | P38 + choix + câblage App.jsx + rendu vert | planung:arbzg_nacht |
 | preuves C6 | C6 |
+
+## MISE À JOUR 16:5xZ — prod du 37 @3bba51ba4b (16:35Z), rejeu des bancs (nav37 vfqc)
+- VERT sur 3bba : 11 clés du lot 1 (toutes sauf smart.morgen_abend), 334, 315, lernen. Liste et SQL sans morgen_abend : RENDU msqs.
+- SUSPENDU (M4 rpmb) : smart.morgen_abend + josan.vorwarnen (carte heute-zuerst : textes collés ; le 37 a changé cette carte, Lage.jsx : A2-outils-12 « Offene Aufgaben: N » et liste start.entwuerfe) — cause app/banc en cours chez nav37.
+- 312 unterkunft:meldung_status : wagon T03 v2 + 432200 RETIRÉS du 37 (revert 7d49d3b0ba) → au 38. Pas une régression.
+- lot2 (josan.woher, zustaendig, handeln, deutsch_zuerst, DÉJÀ ein en prod) : build du banc cassé (dist partagé) → corrigé @5c021c21c5, rejeu urgent demandé. woher et handeln couverts en partie par E9 (vert).
