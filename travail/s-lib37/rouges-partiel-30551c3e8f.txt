@@ -1,0 +1,5 @@
+src/__tests__/lauf4/banc-vergleich.test.js (92 tests | 1 failed) 2635ms
+src/__tests__/lauf4/sceaux-morts-aucun-de-plus.test.js (5 tests | 1 failed) 17ms
+src/__tests__/wortlaut-532-stammdaten-fiche-pglite.test.js (17 tests | 1 failed) 2596ms
+src/__tests__/audit-gesten-und-gardes.test.js (6 tests | 1 failed) 727ms
+src/__tests__/audit-knopf-ohne-grund.test.js (3 tests | 1 failed) 9ms
