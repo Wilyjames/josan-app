@@ -392,3 +392,4 @@ Légende : [x] = prêt à monter (node + nav rendus, 0 rouge neuf) · [~] = en c
 - 19:50Z a2-ma-fix → 39 (porteur, …tpwy). Paie 3 → 39 (nav 21:20Z > coupure).
 - 19:54Z MONTÉ notiz = A3-01 (m1/ba-24-notiz-38-1113 @86009df0b3, 432910 ; A3-01 rendu vert node 1589 + nav 277 ; 1605 lecteurs sur le 38 : 0 rouge neuf, les rouges sont ceux de sa base 0e36 corrigés depuis + chaîne du gel + 1 charge). Tête @729e94851f ; vergleich 0 (1035) ; 22520/21440/1901 ; 87 ; directs 46/46, 0 sortie.
 - 19:55Z T48 et T10 → 39 (4 bis après la coupure). a2-ma-fix : 39 sauf avis contraire de M4. Abandonnés PRIS : tous au 39 (M4 …h0qw).
+- 20:05Z a3-lib → 39 (incident navigateur 19:59Z, 70 refusées 0 acceptée ; RENDU impossible avant la coupure). Répétition du gel sur scratchpad/wtgel @729e94851f : gate-sweep 40/40, kette.sh 2 portes EXIT=0 ; kontrollen EXIT=1 : fehlendeFakten 6 (t06 ×2, T07 ×4), fiches FAKTEN en préparation pour le gel.
