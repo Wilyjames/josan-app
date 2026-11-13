@@ -303,7 +303,7 @@ export function sortiereWarteschlange(zeilen) {
  * Recht, keine neue Regel.
  */
 export const GRUPPEN = Object.freeze([
-  { id: "dringend", prio: 3, titel: "Dringend", unter: "überfällig oder heute fällig" },
+  { id: "dringend", prio: 3, titel: "Dringend", unter: "überfällig, heute oder morgen fällig, krankgemeldet oder seit 2 Tagen offen" },   // A2-partiels-35 (OUI M1 07:56Z) : mot pour mot la règle dringlichkeit (p=3 : tageBis ≤ 1, krank, wartestufe « lange » ≥ 2 Tage) — la règle ne change pas
   { id: "bald", prio: 2, titel: "Diese Woche", unter: "wartet seit einem Tag oder wird bald fällig" },
   { id: "neu", prio: 1, titel: "Neu", unter: "neu oder ohne Datum" },
 ]);

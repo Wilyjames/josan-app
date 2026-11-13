@@ -80,7 +80,7 @@ describe("ANFR-1 · mieux sortiert : la file se lit en trois bandes", () => {
     expect(h).toMatch(/data-gruppe="dringend"/);
     expect(h).toMatch(/class="mz-band-titel">Dringend</);
     expect(h).toMatch(/class="mz-band-n">1</);
-    expect(h).toMatch(/class="mz-band-unter">überfällig oder heute fällig</);
+    expect(h).toMatch(/class="mz-band-unter">überfällig, heute oder morgen fällig, krankgemeldet oder seit 2 Tagen offen</);   // A2-partiels-35 : épingle suivie (OUI M1 07:56Z), le texte dit la règle p=3
     expect(h).toMatch(/data-anker="mitteilungen\.band\.dringend"/);
   });
 });
