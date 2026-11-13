@@ -184,3 +184,7 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 | ba-03 + É1 + lot 1 (s-lohn04) | lot 1 @73b8e70f30 ; paie @60fd119355 ; C6 @a5c64b3738 | 5, 12, 13 | passation travail/M2.s-lohn04/PASSATION.md ; migrations 420700/431250/431260 → FILE-38 ; conflits src/lib/rechte.js (jeton à demander) |
 | T18 | m1/t18-sicherung-1113 @cb8000f4a5 | 1 | heure de Berlin DÉJÀ corrigée dans b06363bc44 (incluse) ; 4018xx → FILE-38 ; nav 68 |
 | T4-02 | rien de commité | dernier | jeton App.jsx après M3.rech + OUI M2 konf2-S03 |
+
+## Mise à jour 10:43Z — a/train37-1113 @face1f7265 (hotfix n°2 5e92b454df inclus)
+- 32 merges à blanc refaits : AUCUN changement.
+- T03 v2 (ba-18) m1/ba-18-t03-v2-1113 @e9b408e4c0 + migration 432200 : SORT du 37 (revert -m 1 2cf9812d79 annoncé par chef-37 …vod4, verdict M1 10:38Z ; revert pas encore vu dans face1f7265). Au 38 : branche neuve de ba-18 sur la tête du 38 (revert du revert ; gestes nommés SANS baisser la borne banc-spielen 30). 432200 non posée → renommée > 432400 (A.mig).
