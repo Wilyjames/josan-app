@@ -105,7 +105,18 @@ describe("D4 · rappels de Bestätigung sur les données réelles", () => {
     const i = mig.indexOf("20261106120600_lauf4_bestaetigung_erinnerung.sql");
     expect(i).toBeGreaterThan(-1);
     const df = mig.filter((x) => x.includes("droits_fuites"));
-    expect(df.length).toBe(6);
+    // D5 (39, OUI chef-39 …kgi6) : 6 → 8 — le 38 porte aussi 120510 et 120520, toutes deux AVANT 120600 ; vérifiées par NOM et par ORDRE.
+    expect(df).toEqual([
+      "20261106120000_droits_fuites_b1_ma_eigene_zeilen.sql",
+      "20261106120100_droits_fuites_glocke_zurueckziehen.sql",
+      "20261106120200_droits_fuites_dokumente_vor_ganzer_geste.sql",
+      "20261106120300_droits_fuites_ma_dokumente_meta.sql",
+      "20261106120400_droits_fuites_team_kontakte.sql",
+      "20261106120500_droits_fuites_b2_verwaltung_medizin.sql",
+      "20261106120510_droits_fuites_ma2_ablauf_einsatzleiter.sql",
+      "20261106120520_droits_fuites_probe_lotb_angleichen.sql",
+    ]);
+    expect(df.map((f) => mig.indexOf(f))).toEqual([...df.map((f) => mig.indexOf(f))].sort((x, y) => x - y));   // l'ordre de jeu suit l'ordre des noms
     for (const f of df) expect(mig.indexOf(f), f).toBeLessThan(i);
   });
   it("jamais la nuit : 21:00 Berlin → rien", async () => {
