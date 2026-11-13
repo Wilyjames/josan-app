@@ -1,0 +1,3113 @@
+{
+ "aus": {
+  "ein": false,
+  "nur315": false,
+  "nur334": false,
+  "schluessel334": null,
+  "schluessel315": null,
+  "read_from_schluessel": 0,
+  "schirme": [
+   {
+    "nr": "austritt-teamleiter",
+    "drole": "teamleiter",
+    "wo": "verlauf",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     "Verlauf (wer hat was getan)"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 4,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 370
+    },
+    "fokus": [],
+    "zeichen": null,
+    "text": "VERLAUF — WER HAT WAS GETAN ⬇ CSV Jede Entscheidung der App steht hier: wer, wann, was — vorher und nachher, mit Grund. Nur Lesen: kein Eintrag wird überschrieben oder gelöscht — eine Richtigstellung kommt als neue Zeile dazu. 6+ EINTRÄGE (AKTUELL) 6 HEUTE 3 BEREICHE unbekannt IM ARCHIV Bereich alle Bereiche ▾ Wer Zeitraum alles ▾ Suche 🗄 Archiv einblenden 0 Einträge · Archiv nicht durchsucht 🧾 Keine Einträge für diese Auswahl.",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": [],
+    "rest": [
+     {
+      "m": "POST",
+      "pfad": "/auth/v1/token",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "rechte_katalog",
+      "status": 200,
+      "n": 325,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "role_permissions",
+      "status": 200,
+      "n": 1000,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "role_permissions",
+      "status": 200,
+      "n": 862,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "profiles",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "plan_wochen",
+      "status": 200,
+      "n": 25,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_config",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 17,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 25,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/plan_wochen_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 2,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 2,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/dispo_gruppe_seit_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/dokumente_koepfe_stand_seit",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/kv_tabellen_lesen",
+      "status": 200,
+      "n": 2,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_schreibbar",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "app_state",
+      "status": 201,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_praefix_lesen",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "app_state",
+      "status": 201,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "app_state",
+      "status": 201,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/dokument_setzen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "app_state",
+      "status": 201,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/dokumente_kopf_stand_fiche",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/dokument_setzen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/dokumente_kopf_stand_fiche",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/dokument_setzen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "PATCH",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/dokumente_kopf_stand_fiche",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/dokument_setzen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/dokumente_kopf_stand_fiche",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "PATCH",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "PATCH",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "PATCH",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "PATCH",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     }
+    ],
+    "restFehler": [],
+    "lohnGesehen": false,
+    "fahrzeugeN": null,
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    }
+   },
+   {
+    "nr": "austritt-qm",
+    "drole": "qm",
+    "wo": "verlauf",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     "Verlauf (wer hat was getan)"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 4,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 370
+    },
+    "fokus": [],
+    "zeichen": null,
+    "text": "VERLAUF — WER HAT WAS GETAN ⬇ CSV Jede Entscheidung der App steht hier: wer, wann, was — vorher und nachher, mit Grund. Nur Lesen: kein Eintrag wird überschrieben oder gelöscht — eine Richtigstellung kommt als neue Zeile dazu. 6+ EINTRÄGE (AKTUELL) 6 HEUTE 3 BEREICHE unbekannt IM ARCHIV Bereich alle Bereiche ▾ Wer Zeitraum alles ▾ Suche 🗄 Archiv einblenden 0 Einträge · Archiv nicht durchsucht 🧾 Keine Einträge für diese Auswahl.",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": [],
+    "rest": [
+     {
+      "m": "POST",
+      "pfad": "/auth/v1/token",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "rechte_katalog",
+      "status": 200,
+      "n": 325,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "role_permissions",
+      "status": 200,
+      "n": 1000,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "role_permissions",
+      "status": 200,
+      "n": 862,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "profiles",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "plan_wochen",
+      "status": 200,
+      "n": 25,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_config",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 17,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 25,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/plan_wochen_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 4,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/dispo_gruppe_seit_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/dokumente_koepfe_stand_seit",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/kv_tabellen_lesen",
+      "status": 200,
+      "n": 2,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_schreibbar",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_praefix_lesen",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     }
+    ],
+    "restFehler": [],
+    "lohnGesehen": false,
+    "fahrzeugeN": null,
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    }
+   },
+   {
+    "nr": "austritt-lohn",
+    "drole": "lohn",
+    "wo": "verlauf",
+    "schritte": [
+     "tippen: [data-anker=\"verlauf.suche\"] absent"
+    ],
+    "navigiert": false,
+    "titel": [
+     "Lage"
+    ],
+    "wurzel": false,
+    "mass": null,
+    "fokus": null,
+    "zeichen": null,
+    "text": null,
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": [],
+    "rest": [
+     {
+      "m": "POST",
+      "pfad": "/auth/v1/token",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "rechte_katalog",
+      "status": 200,
+      "n": 325,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "role_permissions",
+      "status": 200,
+      "n": 1000,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "role_permissions",
+      "status": 200,
+      "n": 862,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "profiles",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "plan_wochen",
+      "status": 200,
+      "n": 25,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_config",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 17,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 25,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/plan_wochen_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 4,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/dispo_gruppe_seit_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/dokumente_koepfe_stand_seit",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/kv_tabellen_lesen",
+      "status": 200,
+      "n": 2,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/dokumente_offene_pflicht_zaehlen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_schreibbar",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/verlauf_seite",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_praefix_lesen",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     }
+    ],
+    "restFehler": [],
+    "lohnGesehen": false,
+    "fahrzeugeN": null,
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    }
+   },
+   {
+    "nr": "austritt-master",
+    "drole": "master",
+    "wo": "verlauf",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     "Verlauf (wer hat was getan)"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 4,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 370
+    },
+    "fokus": [],
+    "zeichen": null,
+    "text": "VERLAUF — WER HAT WAS GETAN ⬇ CSV Jede Entscheidung der App steht hier: wer, wann, was — vorher und nachher, mit Grund. Nur Lesen: kein Eintrag wird überschrieben oder gelöscht — eine Richtigstellung kommt als neue Zeile dazu. 8+ EINTRÄGE (AKTUELL) 8 HEUTE 5 BEREICHE unbekannt IM ARCHIV Bereich alle Bereiche ▾ Wer Zeitraum alles ▾ Suche 🗄 Archiv einblenden 0 Einträge · Archiv nicht durchsucht 🧾 Keine Einträge für diese Auswahl.",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": [],
+    "rest": [
+     {
+      "m": "POST",
+      "pfad": "/auth/v1/token",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "rechte_katalog",
+      "status": 200,
+      "n": 325,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "role_permissions",
+      "status": 200,
+      "n": 1000,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "role_permissions",
+      "status": 200,
+      "n": 862,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "profiles",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "plan_wochen",
+      "status": 200,
+      "n": 25,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_config",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 19,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 25,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/plan_wochen_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 7,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/dispo_gruppe_seit_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/dokumente_koepfe_stand_seit",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 4,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/kv_tabellen_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_schreibbar",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 2,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 2,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "app_state",
+      "status": 201,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_praefix_lesen",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "app_state",
+      "status": 201,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "PATCH",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 2,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "app_state",
+      "status": 201,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/push_kette_bereit",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "PATCH",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_lesen",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     }
+    ],
+    "restFehler": [],
+    "lohnGesehen": false,
+    "fahrzeugeN": null,
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    }
+   }
+  ],
+  "anmeldung": {
+   "teamleiter": {
+    "konsole": [],
+    "fremd": []
+   },
+   "qm": {
+    "konsole": [],
+    "fremd": []
+   },
+   "lohn": {
+    "konsole": [],
+    "fremd": []
+   },
+   "master": {
+    "konsole": [],
+    "fremd": []
+   }
+  },
+  "satz": "austritt",
+  "cle": "verlauf:austritt_satz_maske",
+  "wert": null,
+  "readFrom": {
+   "ln": "kv",
+   "chat": "kv",
+   "lohn": "kv",
+   "buero": "kv",
+   "kaskade": "kv",
+   "planung": "tables",
+   "verlauf": "kv",
+   "antraege": "kv",
+   "finanzen": "kv",
+   "material": "kv",
+   "notation": "kv",
+   "personal": "kv",
+   "sicherung": "kv",
+   "anschlaege": "kv",
+   "kraftstoff": "kv",
+   "unterkunft": "kv",
+   "verwaltung": "kv",
+   "notifications": "kv",
+   "fahrgemeinschaft": "kv",
+   "verlauf:lohnsatz_maske": "an",
+   "schreib_zeile.plan_week": "ein",
+   "schreib_zeile.plan_index": "ein"
+  }
+ },
+ "ein": {
+  "ein": true,
+  "nur315": false,
+  "nur334": false,
+  "schluessel334": null,
+  "schluessel315": null,
+  "read_from_schluessel": 0,
+  "schirme": [
+   {
+    "nr": "austritt-teamleiter",
+    "drole": "teamleiter",
+    "wo": "verlauf",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     "Verlauf (wer hat was getan)"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 4,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 370
+    },
+    "fokus": [],
+    "zeichen": null,
+    "text": "VERLAUF — WER HAT WAS GETAN ⬇ CSV Jede Entscheidung der App steht hier: wer, wann, was — vorher und nachher, mit Grund. Nur Lesen: kein Eintrag wird überschrieben oder gelöscht — eine Richtigstellung kommt als neue Zeile dazu. 6+ EINTRÄGE (AKTUELL) 6 HEUTE 3 BEREICHE unbekannt IM ARCHIV Bereich alle Bereiche ▾ Wer Zeitraum alles ▾ Suche 🗄 Archiv einblenden 0 Einträge · Archiv nicht durchsucht 🧾 Keine Einträge für diese Auswahl.",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": [],
+    "rest": [
+     {
+      "m": "POST",
+      "pfad": "/auth/v1/token",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "rechte_katalog",
+      "status": 200,
+      "n": 325,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "role_permissions",
+      "status": 200,
+      "n": 1000,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "role_permissions",
+      "status": 200,
+      "n": 862,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "profiles",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "plan_wochen",
+      "status": 200,
+      "n": 25,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_config",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 17,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 25,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/plan_wochen_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 2,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 2,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/dispo_gruppe_seit_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/dokumente_koepfe_stand_seit",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/kv_tabellen_lesen",
+      "status": 200,
+      "n": 2,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_schreibbar",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "app_state",
+      "status": 201,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_praefix_lesen",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "app_state",
+      "status": 201,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "app_state",
+      "status": 201,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/dokument_setzen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "app_state",
+      "status": 201,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/dokumente_kopf_stand_fiche",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/dokument_setzen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/dokumente_kopf_stand_fiche",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/dokument_setzen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "PATCH",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/dokumente_kopf_stand_fiche",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/dokument_setzen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/dokumente_kopf_stand_fiche",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "PATCH",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "PATCH",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "PATCH",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "PATCH",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     }
+    ],
+    "restFehler": [],
+    "lohnGesehen": false,
+    "fahrzeugeN": null,
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    }
+   },
+   {
+    "nr": "austritt-qm",
+    "drole": "qm",
+    "wo": "verlauf",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     "Verlauf (wer hat was getan)"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 4,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 370
+    },
+    "fokus": [],
+    "zeichen": null,
+    "text": "VERLAUF — WER HAT WAS GETAN ⬇ CSV Jede Entscheidung der App steht hier: wer, wann, was — vorher und nachher, mit Grund. Nur Lesen: kein Eintrag wird überschrieben oder gelöscht — eine Richtigstellung kommt als neue Zeile dazu. 6+ EINTRÄGE (AKTUELL) 6 HEUTE 3 BEREICHE unbekannt IM ARCHIV Bereich alle Bereiche ▾ Wer Zeitraum alles ▾ Suche 🗄 Archiv einblenden 0 Einträge · Archiv nicht durchsucht 🧾 Keine Einträge für diese Auswahl.",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": [],
+    "rest": [
+     {
+      "m": "POST",
+      "pfad": "/auth/v1/token",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "rechte_katalog",
+      "status": 200,
+      "n": 325,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "role_permissions",
+      "status": 200,
+      "n": 1000,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "role_permissions",
+      "status": 200,
+      "n": 862,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "profiles",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "plan_wochen",
+      "status": 200,
+      "n": 25,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_config",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 17,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 25,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/plan_wochen_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 4,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/dispo_gruppe_seit_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/dokumente_koepfe_stand_seit",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/kv_tabellen_lesen",
+      "status": 200,
+      "n": 2,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_schreibbar",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_praefix_lesen",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     }
+    ],
+    "restFehler": [],
+    "lohnGesehen": false,
+    "fahrzeugeN": null,
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    }
+   },
+   {
+    "nr": "austritt-lohn",
+    "drole": "lohn",
+    "wo": "verlauf",
+    "schritte": [
+     "tippen: [data-anker=\"verlauf.suche\"] absent"
+    ],
+    "navigiert": false,
+    "titel": [
+     "Lage"
+    ],
+    "wurzel": false,
+    "mass": null,
+    "fokus": null,
+    "zeichen": null,
+    "text": null,
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": [],
+    "rest": [
+     {
+      "m": "POST",
+      "pfad": "/auth/v1/token",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "rechte_katalog",
+      "status": 200,
+      "n": 325,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "role_permissions",
+      "status": 200,
+      "n": 1000,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "role_permissions",
+      "status": 200,
+      "n": 862,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "profiles",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "plan_wochen",
+      "status": 200,
+      "n": 25,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_config",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 17,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 25,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/plan_wochen_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 4,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/dispo_gruppe_seit_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/dokumente_koepfe_stand_seit",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/kv_tabellen_lesen",
+      "status": 200,
+      "n": 2,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/dokumente_offene_pflicht_zaehlen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_schreibbar",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/verlauf_seite",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_praefix_lesen",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     }
+    ],
+    "restFehler": [],
+    "lohnGesehen": false,
+    "fahrzeugeN": null,
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    }
+   },
+   {
+    "nr": "austritt-master",
+    "drole": "master",
+    "wo": "verlauf",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     "Verlauf (wer hat was getan)"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 4,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 370
+    },
+    "fokus": [],
+    "zeichen": null,
+    "text": "VERLAUF — WER HAT WAS GETAN ⬇ CSV Jede Entscheidung der App steht hier: wer, wann, was — vorher und nachher, mit Grund. Nur Lesen: kein Eintrag wird überschrieben oder gelöscht — eine Richtigstellung kommt als neue Zeile dazu. 8+ EINTRÄGE (AKTUELL) 8 HEUTE 5 BEREICHE unbekannt IM ARCHIV Bereich alle Bereiche ▾ Wer Zeitraum alles ▾ Suche 🗄 Archiv einblenden 0 Einträge · Archiv nicht durchsucht 🧾 Keine Einträge für diese Auswahl.",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": [],
+    "rest": [
+     {
+      "m": "POST",
+      "pfad": "/auth/v1/token",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "rechte_katalog",
+      "status": 200,
+      "n": 325,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "role_permissions",
+      "status": 200,
+      "n": 1000,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "role_permissions",
+      "status": 200,
+      "n": 862,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "profiles",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "plan_wochen",
+      "status": 200,
+      "n": 25,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_config",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 19,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 25,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/plan_wochen_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 7,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/dispo_gruppe_seit_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/dokumente_koepfe_stand_seit",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 4,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/kv_tabellen_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_schreibbar",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 2,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 2,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "app_state",
+      "status": 201,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_praefix_lesen",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "app_state",
+      "status": 201,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "PATCH",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 2,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "app_state",
+      "status": 201,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_viele_lesen",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/push_kette_bereit",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "PATCH",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "POST",
+      "pfad": "rpc/app_state_eigen_lesen",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 0,
+      "lohn": false
+     },
+     {
+      "m": "GET",
+      "pfad": "app_state",
+      "status": 200,
+      "n": 1,
+      "lohn": false
+     }
+    ],
+    "restFehler": [],
+    "lohnGesehen": false,
+    "fahrzeugeN": null,
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    }
+   }
+  ],
+  "anmeldung": {
+   "teamleiter": {
+    "konsole": [],
+    "fremd": []
+   },
+   "qm": {
+    "konsole": [],
+    "fremd": []
+   },
+   "lohn": {
+    "konsole": [],
+    "fremd": []
+   },
+   "master": {
+    "konsole": [],
+    "fremd": []
+   }
+  },
+  "satz": "austritt",
+  "cle": "verlauf:austritt_satz_maske",
+  "wert": "an",
+  "readFrom": {
+   "ln": "kv",
+   "chat": "kv",
+   "lohn": "kv",
+   "buero": "kv",
+   "kaskade": "kv",
+   "planung": "tables",
+   "verlauf": "kv",
+   "antraege": "kv",
+   "finanzen": "kv",
+   "material": "kv",
+   "notation": "kv",
+   "personal": "kv",
+   "sicherung": "kv",
+   "anschlaege": "kv",
+   "kraftstoff": "kv",
+   "unterkunft": "kv",
+   "verwaltung": "kv",
+   "notifications": "kv",
+   "fahrgemeinschaft": "kv",
+   "verlauf:lohnsatz_maske": "an",
+   "schreib_zeile.plan_week": "ein",
+   "schreib_zeile.plan_index": "ein",
+   "verlauf:austritt_satz_maske": "an"
+  }
+ }
+}
