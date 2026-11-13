@@ -41,7 +41,7 @@ import { korrekturPruefen } from "./abschluss.js";
 // la Baustelle et le motif restent des DONNEES entre elles. La cloche est
 // ECRITE une fois et relue longtemps : on traduit A L ECRITURE, comme
 // `verwaltung/repository.js` le fait pour ses cloches de documents.
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import { schalterAn } from "../../data/backendFlag.js";   // FAUTE-A2-partiels-08 (13.11) : interrupteur du cadenas (fin de fichier)
 import { DURCH_KEY, DURCH_QK, dwKey, DURCH_STATUS, grundLabel, ausfallGrundFehler,
   // 06.09.2026 · décision 38 — la règle de la Meldung du Sakra vit en logique
   // pure (motif reconduit, clic sans effet, état d'avant sous ses deux formes) :
@@ -293,7 +293,7 @@ const _durchfuehrungRepositoryRoh = {
     const unveraendert = vorherSt === status && (status === "offen"
       || ((vorherEintrag.grundId || "") === (status === "nicht_durchgefuehrt" ? grund : "")
         && (vorherEintrag.notiz || "") === (clean(notiz) || "")));
-    if (unveraendert) return vorherEintrag ? { ...vorherEintrag, unveraendert: true } : null;
+    if (unveraendert) return vorherEintrag ? { ...vorherEintrag, unveraendert: true } : null; if (cadenasAn() && await cadenasZu(tag, schichtKey)) throw new Error(CADENAS_FEHLER);   // FAUTE-A2-partiels-08 (13.11) : sous EIN, rien ne change sous une Kontrolle close (fin de fichier)
 
     if (status === "offen") {
       delete schichten[schichtKey]; // retour à « rien constaté »
@@ -651,4 +651,16 @@ async function cadenasZu(tag, schichtKey) {
   return !!(e && e.status === "abgeschlossen");
 }
 
-// =====================================================
+// ============================================================
+//  13.11.2026 · FAUTE-A2-partiels-22 — « ALLE OFFENEN BESTÄTIGEN » NE
+//  RÉÉCRIT PLUS CE QU'UN AUTRE ONGLET VIENT DE TRANCHER. La boîte dit
+//  « noch offen » ; entre son ouverture et le clic, un « nicht durchgeführt »
+//  posé ailleurs était écrasé. Interrupteur
+//  read_from["durchfuehrung.masse_gesehen"] = "an"
+//  (docs/schalter/durchfuehrung-masse-gesehen.md). Sous EIN, chaque entrée
+//  porte `gesehen` (le statut que l'écran montrait) : une ligne qui a changé
+//  depuis est laissée telle quelle et rendue dans `geaendert`. Absent = AUS :
+//  le geste d'avant (l'écrasement voulu que fige r10-massenkonstat:126).
+// ============================================================
+export const MASSE_GESEHEN_SCHALTER = "durchfuehrung.masse_gesehen";
+function masseGesehenAn() { try { return schalterAn(MASSE_GESEHEN_SCHALTER); } catch { return false; } }
