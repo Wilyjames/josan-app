@@ -163,7 +163,7 @@ function DossierInnen({ lt, weeks, mitarbeiter, preisEurL, drole, schreibRechte,
             <span className="kfv-offen">{`${offen.length} ${tt(offen.length === 1 ? "abgelaufene Woche noch nicht archiviert" : "abgelaufene Wochen noch nicht archiviert")}`}</span>
             {darf
               ? <button type="button" className="btn-ghost sm" data-anker="kraftstoff.dossier-archivieren"
-                  disabled={laeuft || !wochen} onClick={archivieren}>🔒 {tt("Abgelaufene Wochen archivieren")}</button>
+                  disabled={laeuft || !wochen} title={!wochen ? tt("Die Schätzung ist noch nicht gelesen.") : ""} onClick={archivieren}>🔒 {tt("Abgelaufene Wochen archivieren")}</button>
               : <span className="kfv-klein">{tt("Archivieren: nur mit Schreibrecht „Kraftstoff“")}</span>}
           </div>
         )}
