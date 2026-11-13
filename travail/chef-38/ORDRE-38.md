@@ -142,3 +142,8 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 - a2-partiels, a2-sql, t34-a : archivés, lots rendus → je les monte moi-même sur le sha du 38 (sans porteur ; conflit abschluss/logic.js d'A2-partiels : à refaire par moi dans une branche de wagon, pas dans le train).
 - T4-02 (a3-app, archivée) : SANS porteur, à moi. RIEN de commité (m1/a3-app-1113 n'a que le banc rouge). Le correctif touche src/legacy/App.jsx (l.9144, 9151, 10240, 10718) et 2 épingles de konf2-S03 (l.171, 173 ; OUI M2 demandé …fa8i, pas reçu). ⚠ Ma règle : je ne touche JAMAIS App.jsx → question à M1 (jeton à mon nom ou autre porteur).
 - T4-02 (M1 09:57Z) : DERNIER wagon du 38. Pas de jeton App.jsx tant que M3.rech le tient (express après la prod du 37). Jeton (4 lignes, porteur M1.ba-24) donné APRÈS le rendu de rech ET avec le OUI de M2 sur konf2-S03 (…fa8i). D'ici là : on n'y touche pas.
+
+## Mise à jour 09:59Z (base @c499ae7dcf)
+- 11c 432530 @c35045cfbb : OUI A.mig confirmé (…1wds).
+- 28 · A2-plan-14 : m2/a2-plan-14-1113 @117606bb42 — merge à blanc PROPRE. RENDU …v9ym : 0 rouge neuf, 0 nav. ⚠ touche App.jsx (1 ligne remplacée) : jeton à vérifier ; delta du renommage joué en lecteurs directs seulement (le reste à la suite du train).
+- 29 · A2-ma-07 (branche neuve) : m1/a2-ma-07-38-1113 @a16508cf87 — merge à blanc PROPRE. nav37c : 07 prouvé (vert tête, rouge c499), 3 rouges de charge verts seuls. Épingle gesten-klick mtFoto : OUI M2 à vérifier.
