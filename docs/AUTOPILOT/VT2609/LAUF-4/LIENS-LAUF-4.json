@@ -1,6 +1,6 @@
 {
   "format": "liens-lauf-4/2",
-  "erzeugtAm": "2026-11-13T11:57:51.431Z",
+  "erzeugtAm": "2026-11-13T12:04:00.308Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -5740,8 +5740,8 @@
     "ouvert": 0,
     "regle": "une fonction à un côté vide reçoit son lien, son geste au Drehbuch, ou une ligne motivée dans EXCLUSIONS-PHASE-B.md ; ouvert = hors classe, ou classée trou-du-releve"
    },
-   "sites": 2183,
-   "sitesNonResolus": 82,
+   "sites": 2184,
+   "sitesNonResolus": 83,
    "ecrituresHorsPortes": 257,
    "rayesSignes": 1,
    "liensSansEcran": 529,
@@ -33722,6 +33722,13 @@
     "datei": "src/lib/dokument/serverZaehler.js",
     "zeile": 29,
     "ausdruck": "name"
+   },
+   {
+    "art": "kv",
+    "modus": "liest",
+    "datei": "src/lib/duplikatNeuZuordnen.js",
+    "zeile": 45,
+    "ausdruck": "n"
    },
    {
     "art": "kv",
