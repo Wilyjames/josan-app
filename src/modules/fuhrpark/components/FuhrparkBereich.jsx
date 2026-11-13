@@ -77,7 +77,7 @@ import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx"; // AUD-D10-301 (04.11.2026) : la virgule ne tombe plus
 import FahrzeugProtokollSheet from "./FahrzeugProtokollSheet.jsx"; import { BussgeldFormTeil, BussgeldZeileTeil } from "./BussgeldTeil.jsx"; import { bussgeldAbzugAn, EREIGNIS_TYP_BUSSGELD } from "../bussgeld.js";   /* T07 — derrière fuhrpark:bussgeld_abzug */ import FahrzeugBedarf from "./FahrzeugBedarf.jsx";   // HOTFIX-FLOTTE F-BEDARF
-import { periodeGrundKlaeren } from "../periodeGrund.js"; import { inTagenWort, tageZahl, ueberfaelligWort } from "../tageWort.js";
+import { periodeGrundKlaeren } from "../periodeGrund.js"; import { inTagenWort, tageZahl, ueberfaelligWort } from "../tageWort.js"; import { dialogA11y } from "../../../lib/dialogFokus.js";
 // 11.09.2026 · ORDRE DE PROPRIETAIRE — « le Fahrzeug-Postfach doit pouvoir être
 // téléchargeable ». Le bouton vit dans le module Dokumentation, avec celui du
 // Baustellen-Postfach : un seul comportement, un seul journal.
@@ -1147,7 +1147,7 @@ function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose, drole = "" }) 
   };
   return (
     <div className="modal-bg" onMouseDown={(e) => { fondGeste.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondGeste.current = fondGeste.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondGeste.current && e.target === e.currentTarget) onClose(); }}>
-      <div className="modal ma-mat-sheet" onClick={(e) => e.stopPropagation()}>
+      <div className="modal ma-mat-sheet" {...dialogA11y(tt("Fahrzeugpostfach"))} onClick={(e) => e.stopPropagation()}>
         <div className="modal-h"><b>📮 {tt("Fahrzeugpostfach")} · {f.kennzeichen}{f.name ? ` · ${f.name}` : ""}</b>
           {/* n°406 : refermer n'écrit rien — un rôle en lecture seule doit
               pouvoir sortir de la boîte qu'il vient enfin d'ouvrir. */}

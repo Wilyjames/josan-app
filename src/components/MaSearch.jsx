@@ -13,7 +13,7 @@ import { dateLabel } from "../lib/dates.js";
 import { weekEinsaetze } from "../lib/woche.js";
 import { useMaterial } from "../modules/material/hooks.js";
 import { meinMaterial, matArtikelCode, matEinheitCode, matKategorieLabel, scanTreffer } from "../modules/material/logic.js";
-import { lesbar } from "../lib/farbeLesbar.js"; import { schalterAn } from "../data/backendFlag.js";
+import { lesbar } from "../lib/farbeLesbar.js"; import { schalterAn } from "../data/backendFlag.js"; import { dialogA11y } from "../lib/dialogFokus.js";
 
 const norm = (s) => String(s || "").toLowerCase(); const ANTRAG_TYP_TEXT = { urlaub: "Urlaubsantrag", krank: "Krankmeldung", vorschuss: "Vorschuss", korr: "Korrektur", korrektur: "Korrektur", tausch: "Tauschanfrage", gespraech: "Mitarbeitergespräch", sonstige: "Sonstiger Antrag", sonst: "Sonstiger Antrag" };   // REV-COMPONENTS 10 (H2) + 17 (P010-5) : les mots du Mitarbeiter (chat/gesendetAnsicht.js#TITEL, « Urlaubsantrag »), pas les codes bruts
 
@@ -121,10 +121,10 @@ export default function MaSearch({ data, name, antraege = [], onNavigate, onClos
 
   return (
     <div className="modal-bg" onClick={(e) => e.target === e.currentTarget && onClose && onClose()}>
-      <div className="modal" style={{ maxWidth: 560, width: "94vw", maxHeight: "82vh", overflow: "auto" }}>
+      <div className="modal" {...dialogA11y(tt("Suchen"))} style={{ maxWidth: 560, width: "94vw", maxHeight: "82vh", overflow: "auto" }}>
         <div className="modal-h"><span className="antrag-ic" style={{ background: C.prim }}>🔎</span>
           <b>{tt("Suchen")}</b>
-          <button className="m-x" onClick={onClose}>{tt("×")}</button></div>
+          <button className="m-x" aria-label={tt("Schließen")} onClick={onClose}>{tt("×")}</button></div>
         {/* 04.09.2026, règle (3) : le placeholder n'est pas une étiquette. */}
         <input ref={inputRef} className="inp" aria-label={tt("Suchen")} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={tastatur}
           role="combobox" aria-expanded={results.length > 0} aria-activedescendant={results.length ? "mas-opt-" + aktiv : undefined}

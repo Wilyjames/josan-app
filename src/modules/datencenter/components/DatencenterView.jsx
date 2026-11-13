@@ -54,7 +54,7 @@ import { geraeteTextIndex, textFuerEintraege } from "../textExtraktion.js";
 import { kaestenAusWochen } from "../../ln/postfachAdapter.js";
 import { ortMelden } from "../../../lib/navigation/ort.js";
 import { empreinte } from "../../../lib/navigation/adresse.js";
-import { isoDay } from "../../../lib/dates.js"; import DomaenenPostfach from "../../postfachDomaenen/DomaenenPostfach.jsx"; import { schalterAn } from "../../../data/backendFlag.js"; import { POSTFACH_SCHALTER } from "../../postfachDomaenen/logik.js";   // T39 : la boîte par domaine, AUS par défaut
+import { isoDay } from "../../../lib/dates.js"; import DomaenenPostfach from "../../postfachDomaenen/DomaenenPostfach.jsx"; import { schalterAn } from "../../../data/backendFlag.js"; import { POSTFACH_SCHALTER } from "../../postfachDomaenen/logik.js"; import { dialogA11y } from "../../../lib/dialogFokus.js";   // T39 : la boîte par domaine, AUS par défaut
 
 /** Le texte se lit par paquets bornés : un clic ne lance jamais l'OCR de
  *  tout le centre (« le chargement se paie avant la montre »). */
@@ -839,11 +839,11 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
       {/* VISIONNER — aperçu à l'écran (Wortlaut 22) */}
       {ansicht &&
         <div className="modal-bg" onMouseDown={(e) => { fondAnsicht.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondAnsicht.current = fondAnsicht.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondAnsicht.current && e.target === e.currentTarget) setAnsicht(null); }}>
-          <div className="modal gross">
+          <div className="modal gross" {...dialogA11y(ansicht.dok.name)}>
             <div className="modal-h">
               <span className="antrag-ic blau">👁</span>
               <b>{ansicht.dok.name}</b>
-              <button className="m-x" onClick={() => setAnsicht(null)}>{tt("×")}</button>
+              <button className="m-x" aria-label={tt("Schließen")} onClick={() => setAnsicht(null)}>{tt("×")}</button>
             </div>
             <div style={{ padding: "12px 18px" }}>
               <div className="fns" style={{ marginBottom: 8 }}>
@@ -884,11 +884,11 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
       {/* MODIFIER — nom et catégorie, DANS LE CENTRE uniquement */}
       {bearbeiten &&
         <div className="modal-bg" onMouseDown={(e) => { fondBearb.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondBearb.current = fondBearb.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondBearb.current && e.target === e.currentTarget) fondBearbVerlassen(); }}>
-          <div className="modal">
+          <div className="modal" {...dialogA11y(tt("Dokument bearbeiten"))}>
             <div className="modal-h">
               <span className="antrag-ic blau">✎</span>
               <b>{tt("Dokument bearbeiten")}</b>
-              <button className="m-x" onClick={() => setBearbeiten(null)}>{tt("×")}</button>
+              <button className="m-x" aria-label={tt("Schließen")} onClick={() => setBearbeiten(null)}>{tt("×")}</button>
             </div>
             <div style={{ padding: "12px 18px 20px" }}>
               <label className="lbl">{tt("Name")}

@@ -80,7 +80,7 @@ export default function Bestaetigen({
           <span className="antrag-ic" style={{ background: gefahr ? "var(--st-gefahr)" : "var(--akzent)", color: gefahr ? "var(--st-voll-tx)" : "var(--akzent-tinte)" }}>
             {ic || (gefahr ? (!titel || /l(ö|oe|o)sch|entfern|papierkorb|verwerf|supprim|delete|remove|\bsil\b/i.test(`${titel} ${okLabel || ""}`) ? "🗑" : "⚠") : "?")}</span>
           <b>{titel || tt("Wirklich löschen?")}</b>
-          {!geheimnis && <button className="m-x" onClick={onAbbrechen}>{tt("×")}</button>}
+          {!geheimnis && <button className="m-x" aria-label={tt("Schließen")} onClick={onAbbrechen}>{tt("×")}</button>}
         </div>
         <div className="frage-b">
           {text && <p className="frage-t">{text}</p>}
