@@ -65,3 +65,18 @@ Au gel du 39 : s-lib37, a2-droits, s-maplan37, a3-lib pour la suite entière en 
 - Base : le 38 a fusionné la prod 51b7 (tête @e3803489d3).
 - Renforts : R-client = M1.ba-18 (aide D5) ; R-sql-anciens = M1.a3-sql (E1/E7 + D26 SQL, avec A.mig) ; R-G = M2.s-noms37 après le lot j ; R-paie = fenêtre neuve de M4, avec app37.
 - G smart-ki-36 : m2/a2-durch-ki-1113 @e677769900 (38 + m1/a3-lib-ki-1113 @e7a04744df ; 420800 → 432560 déjà) — a2-durch (…7tmm). Manque : JETON src/lib/rechteKatalog.js (2 lignes remplacées, M4) + relecture s-lib37 ; numéro A.mig pour 420600 ; suite entière (> 80 %, 7317, fin ~21:30Z) ; 517 nav chez nav37. smart.kein_modell et smart.auftragsbuch_server restent éteints. V4.
+
+## Abandonnés : verdict M4 …h0qw (19:51Z) — porteurs nommés par chef-39
+| item | verdict M4 | porteur | manque | vague |
+|---|---|---|---|---|
+| koepfe P2 + koepfe-direkt (431370) | PRIS, réécrits sur 432400, numéro neuf | M2.s-noms37 (R-G, après le lot j) | numéro A.mig, 4b, nav | V4 |
+| AD-4 prorata (m2/verwaltung-ad4-prorata-1111 @825dde3edb) | PRIS avec le wagon Verwaltung, ÉTEINT | M3.lnp3 | ⚠ REFUSÉ par le propriétaire le 11.11 23:20Z (« l'app ne réduit rien d'elle-même », M3 …b4he) → question renvoyée à M4 avant tout montage | bloqué |
+| l-perf (a/l-perf-1111 @3fadf21efd) | PRIS après le hotfix perf index, mesuré par nav37 | M2.chef-serveur-2 | mesure avant/après, on ne garde que ce qui gagne | V4 |
+| smart-ki-36 (420600 ; 420800 → 432560) | PRIS ; smart.kein_modell : code oui, clé éteinte | M2.a2-durch (m2/a2-durch-ki-1113 @e677769900) | jeton src/lib rechteKatalog.js, numéro 420600, suite, 517 nav | V4 |
+| design-stamm5-refus | PRIS, jeton App.jsx + contrôle visuel | M3.css37b | file du jeton App.jsx du 39 : rang 6 (après D5) | V4 |
+| mod-tutorial | PRIS comme base du tutoriel 13 chapitres ; 12 chapitres corrigés avant montage | M3.tuto37 (m3/tutorial-13-39-1113) | jeton src/lib/tutorial + relecture, rendu visé 22:30Z | V4 |
+| zero-g38 PDF (429880), 431360, 20261108990000 | PRIS seulement si apport absent de la prod (A.mig), sinon doublon prouvé | M1.a3-sql (R-sql-anciens) + A.mig | preuve d'apport | V3 |
+| la vidéo (a/video-ma-1111 @52bc451b7a selon M3) | à décrire | — | M3 : aucun code d'app, défauts corrigés ailleurs → proposition LAISSÉ (doublon) | — |
+LAISSÉS (définitif) : 030100 ; 57 numéros remplacés + branches dépassées ; 429910 (sous 431350) ; ketten-einmal (431340 en prod) ; T45 ; k3/deploy-t27 ; R1 unterkunft ; kvs:lohnsaetze ; Q1/Q4 ; s-lib37-waise-brouillon ; ZF-m4.
+Autres rattrapages M3 (…b4he) : T40 étape 5 (M3.t40e5, m3/t40-e5-39-1113, jetons src/lib) ; T36 W3 (gf38, jeton App.jsx après L07) ; lot H reste F-S5 (css37b) ; D1 → M3.paieA39 ; D2 → M3.paieB39 ; app37 : paie 3 → D15 → D13 → D14.
+File du jeton App.jsx du 39 (mise à jour) : lot j → A2-ma-19 → css m2 → T05 → D5 → design-stamm5-refus → T36 W3.
