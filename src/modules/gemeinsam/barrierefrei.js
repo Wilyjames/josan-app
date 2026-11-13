@@ -9,17 +9,12 @@
 //  ② `klickZeile(fn)` : une ligne `<div onClick>` ne se prenait pas au clavier.
 //    `{...klickZeile(fn)}` à côté de son onClick : rôle bouton, Tab, Entrée/Espace.
 //
-//  ③ `fenster(nom)` / `schliessen()` : une fenêtre .modal se dit fenêtre (rôle, nom,
-//    focus, Tab piégé — lib/dialogFokus.js, relu par s-lib37) ; le « × » se nomme.
-//
 //  Interrupteur `read_from["ui:barrierefrei"] = "an"`, STANDARD AUS :
 //  AUS, les deux rendent {} — l'app d'aujourd'hui, octet pour octet.
 //  Fiche : docs/schalter/ui-barrierefrei.md
 //  Banc : src/modules/gemeinsam/__tests__/t31-barrierefrei.test.jsx
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
-import { dialogA11y } from "../../lib/dialogFokus.js";
-import { tt } from "../../i18n.js";
 
 export const BARRIEREFREI_SCHALTER = "ui:barrierefrei";
 const LEER = Object.freeze({});
@@ -49,12 +44,3 @@ export function klickZeile(fn) {
   };
 }
 
-/** Fenêtre .modal : rôle dialog, nom, focus, Tab piégé ; {} sous AUS. */
-export function fenster(name) {
-  return barrierefreiAn() ? dialogA11y(name) : LEER;
-}
-
-/** Bouton « × » : son nom « Schließen » ; {} sous AUS. */
-export function schliessen() {
-  return barrierefreiAn() ? { "aria-label": tt("Schließen") } : LEER;
-}
