@@ -14,8 +14,9 @@
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { STAMM_ORDNUNG, STAMM_SPRUENGE, zielStundenNormal, stammRechteZeile } from "../../modules/stammdaten/stammSchirm.js";
+import { quelle } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 
 // Direkte Kinder des äußersten Elements: [{tag, attrs}] (kleiner Zähler für
 // renderToString-HTML, void-Elemente ohne Schluss-Tag).

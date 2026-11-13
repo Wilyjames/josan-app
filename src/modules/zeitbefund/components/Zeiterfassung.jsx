@@ -1614,7 +1614,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
                 onCommit={setNachtragGrund} />
             </label>
           ) : null}
-          {mindestGrundPflicht({ tag: z.tag, minuten, funktion: z.plan && z.plan.funktion, sd: sdQ.data || null, name: z.person && z.person.name }) ? <MindestGrundFeld value={mindestGrund} onCommit={setMindestGrund} /> : null}{/* Décision 41 : la pièce, CHOISIE dans le dépôt existant — aucun
+          {mindestGrundPflicht({ tag: z.tag, minuten, funktion: z.plan && z.plan.funktion, sd: sdQ.data || null, name: z.person && z.person.name, andereMinuten: z.andereMinutenTag || 0 }) ? <MindestGrundFeld value={mindestGrund} onCommit={setMindestGrund} /> : null}{/* Décision 41 : la pièce, CHOISIE dans le dépôt existant — aucun
               champ de fichier ici, donc aucun second magasin. Facultative. */}
           <label className="ze-abr-feld ze-abr-feld-breit">
           <span className="ze-abr-l">{tt("Beleg")}</span>

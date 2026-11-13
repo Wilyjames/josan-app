@@ -30,6 +30,7 @@ import { useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
+import { zurUnterschriftSenden } from "../lnOrdre.js";
 import { clean } from "../../../lib/format.js";
 // `dateLabel` est LE formateur de date de la maison, et il vit dans dates.js :
 // l'importer depuis format.js passait sous vitest (export absent lu comme
@@ -56,8 +57,8 @@ import { lnwPlanGrundlage, lnwPlanEingaben, lnwPersonalnummern } from "../../../
 // 01.10.2026 · S6 — l'Erfahrungsgedächtnis dans la préparation (concept
 // concret v1, §4). La carte lit ses sources elle-même ; l'hôte ne lui donne
 // que la situation (client, Kasten, début) et les contacts du chantier.
-import ErfahrungAbschnitt from "../../erfahrung/components/ErfahrungAbschnitt.jsx";
-import { kontakteFuer } from "../../../lib/erfahrung/lesen.js";
+import ErfahrungAbschnitt from "../../erfahrung/components/ErfahrungAbschnitt.jsx"; import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx";   // PLAN SMART 12.11 · CH5 : « Verbunden » sur le LN (AUS smart.verbunden_alle)
+import { kontakteFuer } from "../../../lib/erfahrung/lesen.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { LN_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 /** Le Kasten BRUT d'une entrée de la liste : l'entrée ne porte ni les
  *  personnes ni les titres réels (son titre de repli « Baustelle N » est
@@ -147,7 +148,7 @@ export default function LnwTab({
 
   const gruppe = useMemo(
     () => (gewaehlt ? gruppeAusBaustelleKey(weeks, gewaehlt.key) : null),
-    [weeks, gewaehlt]);
+    [weeks, gewaehlt]); const verbundenWelt = useMemo(() => ({ jetzt: new Date().toISOString(), weeks, ...(sd ? { stammdaten: sd } : {}) }), [weeks, sd]);   // PLAN SMART 12.11 · CH5 : le plan que l'onglet a lu ; la file des LN n'est pas lue ici (« nicht gelesen »)
 
   const grundlage = useMemo(() => (gruppe ? lnwPlanGrundlage({ weeks, stammdaten: sd, anwesen, antraege }, gruppe) : null), [weeks, sd, gruppe, anwesen, antraege]); /* W2 · 26.10.2026 : LA routine du LN du plan, la même que le planFolger */ const bund = useMemo(
     () => (grundlage ? grundlage.bund : null),
@@ -360,7 +361,8 @@ export default function LnwTab({
     const gab = dok ? gabaritFuerDokument(dok) : null;
     if (!dok || !gab) return { refus: { text: "Dieses Dokument gibt es nicht" } };
     const leute = dokumentEmpfaenger((Array.isArray(ziele) ? ziele : []).map((n) => ({ name: n })), sd);
-    const r = await dokumentAblage.versenden(id, gab, { empfaenger: leute, von: von || akteur });
+    // W5 (b) : sous `ln:ordre_unterschrift`, libérer puis envoyer en un geste ; AUS : versenden seul, comme hier
+    const r = await zurUnterschriftSenden({ ablage: dokumentAblage, id, gabarit: gab, empfaenger: leute, von: von || akteur });
     frisch();
     return r;
   };
@@ -426,7 +428,7 @@ export default function LnwTab({
       </ol>
 
       {!gewaehlt && (
-        <div className="empty" data-anker="lnw.leer">
+        <LeerOderFehlerSchalter quelle={LN_KEY}><div className="empty" data-anker="lnw.leer">
           {baustellen.length
             ? tt("Wählen Sie die Baustelle, für die der Leistungsnachweis vorbereitet werden soll.")
             : tt("In dieser Woche gibt es keine Baustelle, für die etwas vorzubereiten wäre.")}
@@ -435,11 +437,11 @@ export default function LnwTab({
               ? tt("Die Vorbereitung deckt danach die ganze Akte ab, nicht nur diese Woche.")
               : tt("Der Plan dieser Woche enthält keinen Kasten mit einer Baustelle.")}
           </span>
-        </div>
+        </div></LeerOderFehlerSchalter>
       )}
 
       {gewaehlt && !gruppe && (
-        <div className="empty" data-anker="lnw.leer">
+        <LeerOderFehlerSchalter quelle={LN_KEY}><div className="empty" data-anker="lnw.leer">
           {/* 07.10.2026 · Wortlaut 408 — LE MOT JUSTE. Le registre qui donne
               son groupe à une Baustelle se bâtit sur les personnes PLANIFIÉES :
               une Baustelle où personne n'est encore nommé n'en a pas. L'écran
@@ -453,7 +455,7 @@ export default function LnwTab({
               ? tt("Sobald im Wochenplan eine Person auf dieser Baustelle steht, öffnet sich die Vorbereitung hier.")
               : tt("Im Wochenplan den Namen oder die A-Nummer der Baustelle eintragen.")}
           </span>
-        </div>
+        </div></LeerOderFehlerSchalter>
       )}
 
       {gewaehlt && gruppe && aktenRegister && !akte && (
@@ -511,7 +513,7 @@ export default function LnwTab({
           <ErfahrungAbschnitt bereich="ln" kontext={erfahrungKontext} weeks={weeks}
             stammdaten={sd} kontakte={erfahrungKontakte} toast={toast} />
         </div>
-      )}
+      )}{gewaehlt && <VerbundenKnopf objekt={{ art: "ln", baustelle: gewaehlt.title, weekTag: gewaehlt.weekTag }} welt={verbundenWelt} profil={drole} />}
     </section>
   );
 }

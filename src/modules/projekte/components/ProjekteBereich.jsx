@@ -10,7 +10,7 @@
 //  personnel, exigences). Les candidats Nachtrag sortent pré-chiffrés ;
 //  l'homme erfasst, reicht ein, la décision du Kunde s'enregistre.
 // ============================================================
-import { Fragment, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { PJ_BEREICHE, PJ_REITER_LABEL } from "../pjBereiche.js"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm, zielSetzen } from "../../suche/ziel.js"; import { projekteSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L6 */
+import { Fragment, useEffect, useMemo, useState } from "react"; import { planLaedtNoch, aufPlanLadestand, PLAN_LAEDT_TEXT } from "../../../lib/ladeplan.js";   /* BA-04 · G23 : la lib L-REFUS-8 lue à l'écran */ import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { PJ_BEREICHE, PJ_REITER_LABEL } from "../pjBereiche.js"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm, zielSetzen } from "../../suche/ziel.js"; import { projekteSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L6 */
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // G6 (30.10)
 // 04.09.2026, ronde « formatage » : les heures passent par l'autorité de la
@@ -186,7 +186,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
   const [freiOffen, setFreiOffen] = useState(false);
   const [frei, setFrei] = useState({ betreff: "", menge: "", einheit: "h", betrag: "", begruendung: "" });
   // n°112 : rattacher une Baustelle à la main.
-  const [bstNeu, setBstNeu] = useState("");
+  const [bstNeu, setBstNeu] = useState("");   const [, setLadeTick] = useState(0); useEffect(() => { const ab = aufPlanLadestand(() => setLadeTick((n) => n + 1)); return () => { ab(); }; }, []); const planLaedt = planLaedtNoch(null, berlinTag(new Date()));   // BA-04 · G23 : une semaine passée encore en chargement → l'Ist peut être trop petit, et l'écran le dit
 
   const projekt = projekte.find((p) => p.id === offenId) || null;
   const katalog = useMemo(() => projekt ? (kataloge[projekt.kunde] || {}) : {}, [projekt, kataloge]);
@@ -535,7 +535,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                       lit comme les autres. */}
                   <span className={"kf-chip " + (STUFE_FARBE[pStand.stufe] || "grau")}>
                     {!pStand.gesamt ? tt("Kein Budget gesetzt") : pStand.ohnePreis ? tt("Kein Preis hinterlegt") : `${prozent((pStand.quote || 0) * 100)} ${tt("Budget")}`}</span>
-                  {pIst.korrigiert && <span className="kf-chip grau">✎ {tt("(von Hand korrigiert)")}</span>}
+                  {pIst.korrigiert && <span className="kf-chip grau">✎ {tt("(von Hand korrigiert)")}</span>}{planLaedt && <span className="kf-chip orange" data-anker="projekte.plan-laedt" title={tt(PLAN_LAEDT_TEXT)}>⏳ {tt("Plan wird noch geladen")}</span>}
                   {offenN > 0 && <span className="kf-chip orange">⚖ {offenN} {tt("Nachtrag offen")}</span>}
                   {genehmigtEur > 0 && <span className="kf-chip gruen">✓ {euro(genehmigtEur)} {tt("genehmigt")}</span>}
                   {/* AUD-D14-002 (04.11.2026) : « Kein Preis hinterlegt · 0,00 € » — sans prix, le verbrauch
@@ -689,7 +689,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               Le garde-fou est celui des Baustellen — le mot LÖSCHEN — plus
               le MOTIF, que le repository exige déjà et qui part au Verlauf.
               ============================================================ */}
-          {darfProjekt && (
+          {darfProjekt && (!schalterAn("projekte:loeschen-nur-mit-nachtrag") || darfSchreiben) /* pd-05 (décision du propriétaire 12.11) : sous AN, supprimer demande aussi darf("nachtrag") — sinon demi-suppression (pj02) ; AUS = avant */ && (
             <button className="btn-ghost sm danger" data-anker="pm-projekt-loeschen"
               onClick={projektLoeschen}>🗑 {tt("Löschen")}</button>
           )}{darfProjekt && <button className="btn-ghost sm" data-anker="pm-projekt-archivieren" onClick={projektArchivieren}>{projekt.archiviert ? "↩ " + tt("Aus dem Archiv holen") : "🗄 " + tt("Archivieren")}</button>}
@@ -921,7 +921,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("📈")}</span>
           {/* n°89 (a) : le même en-tête portait la même contradiction. */}
-          <span className="sec-t" data-anker="projekte.verlauf">{tt("VERLAUF")} — <IstKopf ist={ist} /> · {euro(ist.verbraucht)}</span>
+          <span className="sec-t" data-anker="projekte.verlauf">{tt("VERLAUF")} — <IstKopf ist={ist} /> · {euro(ist.verbraucht)}</span>{planLaedt && <span className="fns" data-anker="projekte.verlauf.plan-laedt"> ⏳ {tt(PLAN_LAEDT_TEXT)}</span>}
           <div className="sec-act no-print"><div className="pj-tabs">
             {[["kw", "KW"], ["monat", tt("Monat")], ["jahr", tt("Jahr")]].map(([k, l]) => (
               <button key={k} className={ansicht === k ? "on" : ""} onClick={() => { setAnsicht(k); setAufgeklappt(null); }}>{l}</button>))}

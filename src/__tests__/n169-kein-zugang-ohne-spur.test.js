@@ -29,6 +29,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { logEreignis, akteurPerson } from "../lib/verlauf.js";
+import { quelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 describe("n°169 · UNIT — une trace d'accès nomme QUI, et dit l'avant/après", () => {
   it("① le journal accepte un acte d'accès complet et le rend relisible", async () => {
@@ -64,7 +65,7 @@ describe("n°169 · UNIT — une trace d'accès nomme QUI, et dit l'avant/après
 //  ⚠ OUTIL : sur App.jsx, retirer les commentaires de BLOC avale du code
 //  (mesuré au n°168) — on ne retire donc que les commentaires de LIGNE.
 // ------------------------------------------------------------
-const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8")
+const APP = quelle()
   .replace(/^\s*\/\/.*$/gm, "");
 
 /** Le corps du gestionnaire qui contient cet appel admin — borné par
