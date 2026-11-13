@@ -61,6 +61,6 @@ MONTÉS (merge --no-ff, pré-vol merge-tree propre, 0 fichier réservé, 0 migra
 - W11 M3 css-chat-cls @af5d7aff74
 - s-maplan37 @d7075a634c (conflits : LohnBereich.jsx l.19 union d'import ; WORTLAUT-ABDECKUNG + LIENS-LAUF-4 refaits par leurs instruments)
 - s-secu37 @b391b37838 (s-secu37 + banc ⑤)
-4 bis de l'union : À FAIRE (après l'express LN, qui passe en premier).
+4 bis de l'union ee18..606fe3a32c : 6930 bancs sur 7607 (md5 87c73a4b, lecteurs-606fe3a32c.txt) > 80 % → SUITE ENTIÈRE sur la tête gelée, après l'express.
 ATTENDUS : T04 ba-12 @1c7c0eeb18 (4 bis + nav37 à finir ; porte neuve → régénération Gate Sweep par chef-37) ; t03 ba-18 @e9b408e4c0 (RENDU …7zja : liens ⑧ neuf structurel → kette.sh, examen chef-37) ; uk-06/07 @b7925f6002 (4 bis/nav) ; s-droits37 @5138c37d5a (suite partielle, 431410 attend OUI M1) ; s-lib37 @30551c3e8f (partiel) ; s-wagons37a @7083743689 / 37b @c73b739f6a (suites à relancer) ; s-rouges37 @9c6995d749 (2 rouges restent) ; s-noms37 @1f6aa2c056 (1 rouge neuf BLOQUÉ) ; s-ki37 @3af1091e43 (suite à relancer) ; s-lohn04 @63369b1187 (bancs non finis) ; s-chat37 ; T24 @28120c988c (partiel) ; a2-* (4 bis à faire ; a2-partiels casse liens ⑧) ; ba-20, ba-21, ba-22, ba-23 (pas de RENDU).
 REFUSÉS : G20 (A.mig FILE-37 v1 : NON).
