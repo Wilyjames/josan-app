@@ -1,0 +1,4799 @@
+{
+ "aus": {
+  "ein": false,
+  "lauf": "arbzg-aus",
+  "tag": "09.11-15.11.26",
+  "kw": "kw46-2026",
+  "jTag": 5,
+  "tabelle": {
+   "ok": true,
+   "woche": {
+    "tag": "09.11-15.11.26",
+    "blocks": [
+     {
+      "a": "Güterbahnhof Karlsruhe",
+      "d": [
+       [
+        "07:00-15:00",
+        "InfraGo",
+        "A-2270",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwf2me2t-35-xdoo3b"
+       ],
+       [
+        "20:00-04:30",
+        "InfraGo",
+        "A-2270",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwf2me2t-36-o50tn2"
+       ],
+       [
+        "08:00-16:00",
+        "InfraGo",
+        "A-2270",
+        "",
+        "",
+        "",
+        "Storniert",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwf2me2t-37-63kbdn"
+       ],
+       [
+        "08:00-16:00",
+        "InfraGo",
+        "A-2270",
+        "",
+        "",
+        "",
+        "Ausfallschicht",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwf2me2t-38-a93sfp"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwf2me2t-39-9gqvpd"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwf2me2t-3a-i48q3y"
+       ],
+       [
+        "06:00-14:00",
+        "InfraGo",
+        "A-2270",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwf2me2t-3b-63bdrg"
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "100 SI",
+         "Dorian Hellmann",
+         "Dorian Hellmann",
+         "X"
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "150 SA",
+         "Fabian Nack",
+         "Fabian Nack",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Dorian Hellmann",
+         "Dorian Hellmann",
+         "X"
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Dorian Hellmann",
+         "Dorian Hellmann",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "150 SA",
+         "Fabian Nack",
+         "Fabian Nack",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Milan Alder",
+         "Milan Alder",
+         "X"
+        ]
+       ]
+      ],
+      "t": [
+       "Karlsruhe Gbf",
+       "Karlsruhe Gbf",
+       "Karlsruhe Gbf",
+       "Karlsruhe Gbf",
+       "",
+       "",
+       "Karlsruhe Gbf"
+      ],
+      "rn": "26001"
+     },
+     {
+      "a": "Bahnübergang Wiesloch",
+      "d": [
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwf2me2t-3c-2x3wsf"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwf2me2t-3d-n2gpfn"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwf2me2t-3e-47uavx"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwf2me2t-3f-epuu9q"
+       ],
+       [
+        "22:00-06:00",
+        "Fwd",
+        "A-2280",
+        "",
+        "",
+        "",
+        "Ausfallschicht bezahlt",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwf2me2t-3g-mcxzlc"
+       ],
+       [
+        "14:00-22:00",
+        "Fwd",
+        "A-2280",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "JA",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwf2me2t-3h-lz8n28"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwf2me2t-3i-l71s36"
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "325 BÜP",
+         "Bertil Bornemann",
+         "Bertil Bornemann",
+         "X"
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "300 SAS",
+         "Timon Neuber",
+         "Timon Neuber",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Timon Neuber",
+         "Timon Neuber",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      ],
+      "t": [
+       "",
+       "",
+       "",
+       "",
+       "BÜ Wiesloch",
+       "BÜ Wiesloch",
+       ""
+      ],
+      "rn": ""
+     },
+     {
+      "a": "",
+      "d": [
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "06:00-14:00",
+        "Musterbahn",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         "100 SI",
+         "Dorian Hellmann",
+         "",
+         null,
+         "dorian-hellmann",
+         ""
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ],
+       [
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         "300 SAS",
+         "Timon Neuber",
+         "",
+         null,
+         "timon-neuber",
+         ""
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ],
+       [
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         "150 SA",
+         "Fabian Nack",
+         "",
+         null,
+         "fabian-nack",
+         ""
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ],
+       [
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         "100 SI",
+         "Milan Alder",
+         "",
+         null,
+         "milan-alder",
+         ""
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ],
+       [
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         "325 BÜP",
+         "Bertil Bornemann",
+         "",
+         null,
+         "bertil-bornemann",
+         ""
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ]
+      ],
+      "t": [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "Banc ArbZG Lang",
+       ""
+      ],
+      "rn": ""
+     },
+     {
+      "a": "",
+      "d": [
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "15:00-19:00",
+        "Musterbahn",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         "100 SI",
+         "",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ],
+       [
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         "300 SAS",
+         "",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ],
+       [
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         "150 SA",
+         "",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ],
+       [
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         "100 SI",
+         "",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ],
+       [
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         "325 BÜP",
+         "",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ]
+      ],
+      "t": [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "Banc ArbZG Kurz EL",
+       ""
+      ],
+      "rn": ""
+     },
+     {
+      "a": "",
+      "d": [
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "15:00-19:00",
+        "Musterbahn",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         "100 SI",
+         "",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ],
+       [
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         "300 SAS",
+         "",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ],
+       [
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         "150 SA",
+         "",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ],
+       [
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         "100 SI",
+         "",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ],
+       [
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         "325 BÜP",
+         "",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ]
+      ],
+      "t": [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "Banc ArbZG Kurz GF",
+       ""
+      ],
+      "rn": ""
+     }
+    ],
+    "monday": "2026-11-08T23:00:00.000Z"
+   },
+   "gelesen": {
+    "bloecke": [
+     "35c8ae94ffcb0fadefe852bc1ddf3a69",
+     "b9d3d5db5da1a8471e6ed6f767fa3814",
+     "de6131107ce64f7730ab113575d2daa7",
+     "523e522604f1f5074b26f851ca7be341",
+     "7320a527ee43d178866dead39484db94"
+    ],
+    "struktur": "f4a81b49bc730670a3218504d2933d01"
+   },
+   "version": 2,
+   "geschrieben": [
+    2,
+    3,
+    4
+   ]
+  },
+  "gelesenAus": "plan_woche_lesen",
+  "seedKontrolle": {
+   "lang": {
+    "bi": 2,
+    "gefunden": true,
+    "gemeldet": "Dorian Hellmann",
+    "abgerechnet": ""
+   },
+   "el": {
+    "bi": 3,
+    "gefunden": true,
+    "gemeldet": "",
+    "abgerechnet": ""
+   },
+   "gf": {
+    "bi": 4,
+    "gefunden": true,
+    "gemeldet": "",
+    "abgerechnet": ""
+   }
+  },
+  "readFrom": {
+   "tor": null,
+   "streng": "an"
+  },
+  "rechte": {
+   "geschaeftsfuehrung": [
+    "plan.write",
+    "schreiben.plan",
+    "sonder.arbzg_ausnahme"
+   ],
+   "einsatzleiter": [
+    "plan.write",
+    "schreiben.plan"
+   ]
+  },
+  "kandidaten": [
+   {
+    "name": "Dorian Hellmann",
+    "funktion": "100 SI"
+   },
+   {
+    "name": "Timon Neuber",
+    "funktion": "300 SAS"
+   },
+   {
+    "name": "Fabian Nack",
+    "funktion": "150 SA"
+   },
+   {
+    "name": "Milan Alder",
+    "funktion": "100 SI"
+   },
+   {
+    "name": "Bertil Bornemann",
+    "funktion": "325 BÜP"
+   }
+  ],
+  "uk": {
+   "drole": "unterkunft",
+   "planNavigiert": true,
+   "view": "plan",
+   "wochenboard": 5,
+   "text": "☰ Wochenplan ‹ KW 46 · 09.11-15.11.26 ▾ › 4 ‹ Disposition › Wochenplan ☆ 🔗 Disposition Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter 🔒 Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Änderungen nimmst du in deinem eigenen Bereich vor. Drucken Plan als PDF ✓ 1/5 Leute bestätigt · 23:00 h PLANUNGSQUALITÄT 15 › ENTFERNUNGS-MATRIX › PLANUNGSASSISTENT 10 › REIHENFOLGE DER VORSCHLÄGE › OPTIMIERBAR 0 / 10 › UNTERKUNFT-FÄLLE 0 › PLAN / IST 1 / 14 › FRAGE AN JOSAN › Filter 0 KW 46 Montag 09.11 – Sonntag 15.11.2026 Übersicht Normal Detail Tag Woche ⛔ 10 Schichten unvollständig Nächste ↓ Baustellen ▾ ↑ Anfang ↓ Ende Mo 09 1 Di 10 1 Mi 11 1 Do 12 1 Fr 13 1 Sa 14 4 So 15 1 Karlsruhe Gbf InfraGo · A-2270 MO–SO · 5 TAGE 5 unvollständig kein Einsatz BÜ Wiesloch Fwd · A-2280 FR–SA · DURCHGEHEND 2 unvollständig 22:00-06:00 3 fehlt bis Sa 06:00 BÜP Bertil Bornemann 🚗 LN RE LO ⚠ 0/1 Banc ArbZG Lang Musterbahn 1 unvollständig Banc ArbZG Kurz EL Musterbahn 1 unvollständig Banc ArbZG Kurz GF Musterbahn 1 unvollständig ＋ Neue Baustelle am gewählten Tag ＋ BAUSTELLE Weniger als elf Stunden Ruhe zwischen zwei Schichten BÜ Wiesloch +10 ›",
+   "textNorm": "☰ Wochenplan ‹ KW # · #.#-#.#.# ▾ › # ‹ Disposition › Wochenplan ☆ 🔗 Disposition Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter 🔒 Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Änderungen nimmst du in deinem eigenen Bereich vor. Drucken Plan als PDF ✓ #/# Leute bestätigt · #:# h PLANUNGSQUALITÄT # › ENTFERNUNGS-MATRIX › PLANUNGSASSISTENT # › REIHENFOLGE DER VORSCHLÄGE › OPTIMIERBAR # / # › UNTERKUNFT-FÄLLE # › PLAN / IST # / # › FRAGE AN JOSAN › Filter # KW # Montag #.# – Sonntag #.#.# Übersicht Normal Detail Tag Woche ⛔ # Schichten unvollständig Nächste ↓ Baustellen ▾ ↑ Anfang ↓ Ende Mo # # Di # # Mi # # Do # # Fr # # Sa # # So # # Karlsruhe Gbf InfraGo · A-# MO–SO · # TAGE # unvollständig kein Einsatz BÜ Wiesloch Fwd · A-# FR–SA · DURCHGEHEND # unvollständig #:#-#:# # fehlt bis Sa #:# BÜP Bertil Bornemann 🚗 LN RE LO ⚠ #/# Banc ArbZG Lang Musterbahn # unvollständig Banc ArbZG Kurz EL Musterbahn # unvollständig Banc ArbZG Kurz GF Musterbahn # unvollständig ＋ Neue Baustelle am gewählten Tag ＋ BAUSTELLE Weniger als elf Stunden Ruhe zwischen zwei Schichten BÜ Wiesloch +# ›",
+   "kasten": {
+    "titel": "Banc ArbZG Kurz EL",
+    "weg": "wochenplan.zeile",
+    "planNavigiert": true,
+    "wochenboard": true,
+    "zeilen": [
+     "Karlsruhe Gbf",
+     "BÜ Wiesloch",
+     "Banc ArbZG Lang",
+     "Banc ArbZG Kurz EL",
+     "Banc ArbZG Kurz GF"
+    ],
+    "kastenTitel": "Banc ArbZG Kurz EL",
+    "nurLesen": true,
+    "felder": [
+     {
+      "zeile": "0",
+      "kasten": "3",
+      "wert": "",
+      "disabled": true
+     },
+     {
+      "zeile": "1",
+      "kasten": "3",
+      "wert": "",
+      "disabled": true
+     },
+     {
+      "zeile": "2",
+      "kasten": "3",
+      "wert": "",
+      "disabled": true
+     },
+     {
+      "zeile": "3",
+      "kasten": "3",
+      "wert": "",
+      "disabled": true
+     },
+     {
+      "zeile": "4",
+      "kasten": "3",
+      "wert": "",
+      "disabled": true
+     }
+    ]
+   },
+   "kastenText": "✎ BAUSTELLEN-NAME MASSNAHME unbekannt 🗂 Nur lesen — für den Wochenplan fehlt das Schreibrecht. ✕ Zuklappen ⚑ 📍 🧾 Mo Di Mi Do Fr Sa So ⛔ UNVOLLSTÄNDIG · 11 fehlen: A-Nummer, Ansprechpartner, Treffpunkt, 100 SI · Name fehlt, 300 SAS · Name fehlt, 150 SA · Name fehlt, 100 SI · Name fehlt, 325 BÜP · Name fehlt, Personal, Material (oder „Kein Material nötig“), Fahrzeug (oder „Ohne Fahrzeug“) Kein Material nötig Ohne Fahrzeug Samstag 🧠 Assistent: 0 🗒 Keine Zusatz-Angaben — Kontakte, Hinweise, Einweisung und Eigentum stehen noch offen. Schicht-Details FUNKTION GEMELDET ALS ABGERECHNET ALS 🏠 🚗 — Funktion — 100 SI 150 SA 175 SA W 200 HELFER 225 ARB W 250 BAE 275 MO LF 300 SAS 325 BÜP 350 HBÜP 375 HIB 400 ATWS BED 425 WS HFE SA/BAE 302 SAS/BAE SI/BAE HIB/SI SA/ATWS BED HELFER/BAE — Funktion — 300 SAS 100 SI 150 SA 175 SA W 200 HELFER 225 ARB W 250 BAE 275 MO LF 325 BÜP 350 HBÜP 375 HIB 400 ATWS BED 425 WS HFE SA/BAE 302 SAS/BAE SI/BAE HIB/SI SA/ATWS BED HELFER/BAE — Funktion — 150 SA 100 SI 175 SA W 200 HELFER 225 ARB W 250 BAE 275 MO LF 300 SAS 325 BÜP 350 HBÜP 375 HIB 400 ATWS BED 425 WS HFE SA/BAE 302 SAS/BAE SI/BAE HIB/SI SA/ATWS BED HELFER/BAE ⭐ — Funktion — 100 SI 150 SA 175 SA W 200 HELFER 225 ARB W 250 BAE 275 MO LF 300 SAS 325 BÜP 350 HBÜP 375 HIB 400 ATWS BED 425 WS HFE SA/BAE 302 SAS/BAE SI/BAE HIB/SI SA/ATWS BED HELFER/BAE — Funktion — 325 BÜP 100 SI 150 SA 175 SA W 200 HELFER 225 ARB W 250 BAE 275 MO LF 300 SAS 350 HBÜP 375 HIB 400 ATWS BED 425 WS HFE SA/BAE 302 SAS/BAE SI/BAE HIB/SI SA/ATWS BED HELFER/BAE 🧰 MATERIAL — Status — ▾ Kritisch LN RE LO ⛽ KRAFTSTOFF & TANKBELEGE ⛽ Kein Kraftstoff/Tankbeleg für diese Baustelle 📄 LEISTUNGSNACHWEISE DIESER BAUSTELLE 📄 Dieser Baustelle ist in dieser Woche kein vollständiger Leistungsnachweis zugeordnet.",
+   "kastenTextNorm": "✎ BAUSTELLEN-NAME MASSNAHME unbekannt 🗂 Nur lesen — für den Wochenplan fehlt das Schreibrecht. ✕ Zuklappen ⚑ 📍 🧾 Mo Di Mi Do Fr Sa So ⛔ UNVOLLSTÄNDIG · # fehlen: A-Nummer, Ansprechpartner, Treffpunkt, # SI · Name fehlt, # SAS · Name fehlt, # SA · Name fehlt, # SI · Name fehlt, # BÜP · Name fehlt, Personal, Material (oder „Kein Material nötig“), Fahrzeug (oder „Ohne Fahrzeug“) Kein Material nötig Ohne Fahrzeug Samstag 🧠 Assistent: # 🗒 Keine Zusatz-Angaben — Kontakte, Hinweise, Einweisung und Eigentum stehen noch offen. Schicht-Details FUNKTION GEMELDET ALS ABGERECHNET ALS 🏠 🚗 — Funktion — # SI # SA # SA W # HELFER # ARB W # BAE # MO LF # SAS # BÜP # HBÜP # HIB # ATWS BED # WS HFE SA/BAE # SAS/BAE SI/BAE HIB/SI SA/ATWS BED HELFER/BAE — Funktion — # SAS # SI # SA # SA W # HELFER # ARB W # BAE # MO LF # BÜP # HBÜP # HIB # ATWS BED # WS HFE SA/BAE # SAS/BAE SI/BAE HIB/SI SA/ATWS BED HELFER/BAE — Funktion — # SA # SI # SA W # HELFER # ARB W # BAE # MO LF # SAS # BÜP # HBÜP # HIB # ATWS BED # WS HFE SA/BAE # SAS/BAE SI/BAE HIB/SI SA/ATWS BED HELFER/BAE ⭐ — Funktion — # SI # SA # SA W # HELFER # ARB W # BAE # MO LF # SAS # BÜP # HBÜP # HIB # ATWS BED # WS HFE SA/BAE # SAS/BAE SI/BAE HIB/SI SA/ATWS BED HELFER/BAE — Funktion — # BÜP # SI # SA # SA W # HELFER # ARB W # BAE # MO LF # SAS # HBÜP # HIB # ATWS BED # WS HFE SA/BAE # SAS/BAE SI/BAE HIB/SI SA/ATWS BED HELFER/BAE 🧰 MATERIAL — Status — ▾ Kritisch LN RE LO ⛽ KRAFTSTOFF & TANKBELEGE ⛽ Kein Kraftstoff/Tankbeleg für diese Baustelle 📄 LEISTUNGSNACHWEISE DIESER BAUSTELLE 📄 Dieser Baustelle ist in dieser Woche kein vollständiger Leistungsnachweis zugeordnet.",
+   "schreibbar": false,
+   "queren": 0
+  },
+  "el": {
+   "drole": "einsatzleiter",
+   "kasten": {
+    "titel": "Banc ArbZG Kurz EL",
+    "weg": "adresse",
+    "planNavigiert": true,
+    "wochenboard": false,
+    "zeilen": [],
+    "pfad": "/plan/kw46-2026/kasten-3",
+    "kastenTitel": "Banc ArbZG Kurz EL",
+    "nurLesen": false,
+    "felder": [
+     {
+      "zeile": "0",
+      "kasten": "3",
+      "wert": "",
+      "disabled": false
+     },
+     {
+      "zeile": "1",
+      "kasten": "3",
+      "wert": "",
+      "disabled": false
+     },
+     {
+      "zeile": "2",
+      "kasten": "3",
+      "wert": "",
+      "disabled": false
+     },
+     {
+      "zeile": "3",
+      "kasten": "3",
+      "wert": "",
+      "disabled": false
+     },
+     {
+      "zeile": "4",
+      "kasten": "3",
+      "wert": "",
+      "disabled": false
+     }
+    ]
+   },
+   "versuche": [
+    {
+     "pi": 0,
+     "name": "Dorian Hellmann",
+     "feld": true,
+     "vorher": "",
+     "disabled": false,
+     "listeOffen": false,
+     "refus": "",
+     "refusA11y": null,
+     "wertNach": "Dorian Hellmann",
+     "toastsFrueh": [],
+     "toastsAlle": [
+      {
+       "ms": 480,
+       "typ": "err",
+       "text": "ArbZG: Speichern verweigert — Dorian Hellmann (Tag 6: tag_plafond)"
+      },
+      {
+       "ms": 2712,
+       "typ": "plan",
+       "text": "Aus dem Wochenplan abgeleitet: 1 Leistungsnachweis(e) · 1 Checkliste(n)"
+      }
+     ],
+     "server": {
+      "bi": 3,
+      "gefunden": true,
+      "gemeldet": "",
+      "abgerechnet": ""
+     },
+     "art": "gesetzt",
+     "funktion": "100 SI"
+    }
+   ],
+   "ergebnis": {
+    "pi": 0,
+    "name": "Dorian Hellmann",
+    "feld": true,
+    "vorher": "",
+    "disabled": false,
+    "listeOffen": false,
+    "refus": "",
+    "refusA11y": null,
+    "wertNach": "Dorian Hellmann",
+    "toastsFrueh": [],
+    "toastsAlle": [
+     {
+      "ms": 480,
+      "typ": "err",
+      "text": "ArbZG: Speichern verweigert — Dorian Hellmann (Tag 6: tag_plafond)"
+     },
+     {
+      "ms": 2712,
+      "typ": "plan",
+      "text": "Aus dem Wochenplan abgeleitet: 1 Leistungsnachweis(e) · 1 Checkliste(n)"
+     }
+    ],
+    "server": {
+     "bi": 3,
+     "gefunden": true,
+     "gemeldet": "",
+     "abgerechnet": ""
+    },
+    "art": "gesetzt"
+   },
+   "nameFelder": {
+    "sicht": 390,
+    "felder": [
+     [
+      205,
+      365
+     ],
+     [
+      205,
+      365
+     ],
+     [
+      205,
+      365
+     ],
+     [
+      205,
+      365
+     ],
+     [
+      205,
+      365
+     ]
+    ],
+    "maxRechts": 365,
+    "minLinksSelect": null,
+    "zeilen": [
+     {
+      "feld": [
+       205,
+       365
+      ],
+      "selects": []
+     },
+     {
+      "feld": [
+       205,
+       365
+      ],
+      "selects": []
+     },
+     {
+      "feld": [
+       205,
+       365
+      ],
+      "selects": []
+     },
+     {
+      "feld": [
+       205,
+       365
+      ],
+      "selects": []
+     },
+     {
+      "feld": [
+       205,
+       365
+      ],
+      "selects": []
+     }
+    ],
+    "anzahl": 5
+   },
+   "feldMeldung": {
+    "da": false
+   },
+   "toastMeldung": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 17,
+    "polsterR": 17,
+    "nah": [],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 0,
+    "wiederholt": [],
+    "zuOft": [],
+    "text": "ArbZG: Speichern verweigert — Dorian Hellmann (Tag 6: tag_plafond)",
+    "klassen": "toast err",
+    "links": 10,
+    "rechts": 380,
+    "breite": 370,
+    "fenster": 390,
+    "ueberlauf": false,
+    "queren": 0
+   },
+   "feldFokus": {
+    "da": true,
+    "sichtbar": true,
+    "vor": {
+     "rand": "rgb(210, 184, 121)",
+     "schatten": "rgba(176, 137, 60, 0.15) 0px 0px 0px 2.02002px",
+     "outline": "none 3px"
+    },
+    "nach": {
+     "rand": "rgb(210, 184, 121)",
+     "schatten": "rgba(176, 137, 60, 0.15) 0px 0px 0px 2.02002px",
+     "outline": "none 3px"
+    }
+   },
+   "fokus": [
+    {
+     "text": "Josan",
+     "sichtbar": true,
+     "outline": "solid 2px",
+     "schatten": "none"
+    },
+    {
+     "text": "Fremdfirma",
+     "sichtbar": true,
+     "outline": "solid 2px",
+     "schatten": "none"
+    },
+    {
+     "text": "unbekannt",
+     "sichtbar": true,
+     "outline": "solid 2px",
+     "schatten": "rgba(26, 39, 56, 0.05) 0px 1px 2px 0px"
+    },
+    {
+     "text": "⟳ Zwilling",
+     "sichtbar": true,
+     "outline": "solid 2px",
+     "schatten": "none"
+    },
+    {
+     "text": "🗂",
+     "sichtbar": true,
+     "outline": "solid 2px",
+     "schatten": "none"
+    },
+    {
+     "text": "",
+     "sichtbar": true,
+     "outline": "solid 2px",
+     "schatten": "none"
+    },
+    {
+     "text": "🗑 Zeile",
+     "sichtbar": true,
+     "outline": "solid 2px",
+     "schatten": "none"
+    },
+    {
+     "text": "🗑 Baustelle",
+     "sichtbar": true,
+     "outline": "solid 2px",
+     "schatten": "none"
+    }
+   ],
+   "kastenMessung": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 17,
+    "polsterR": 32,
+    "nah": [],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 41,
+    "wiederholt": [
+     "2× Schicht kürzen oder Person tauschen"
+    ],
+    "zuOft": [],
+    "text": "✎ BAUSTELLEN-NAME MASSNAHME unbekannt Josan Fremdfirma unbekannt ⟳ Zwilling 🗂 🗑 Zeile 🗑 Baustelle ✕ Zuklappen ⚑ 📍 🧾 Mo Di Mi Do Fr Sa So SCHICHTEN ＋ Früh ＋ Tag ＋ Spät ＋ Nacht ◷ Rund um die Uhr Soll ⛔ UNVOLLSTÄNDIG · 9 fehlen: A-Nummer, Ansprechpartner, Treffpunkt, 300 SAS · Name fehlt, 150 SA ·",
+    "klassen": "k2-detail",
+    "links": 0,
+    "rechts": 390,
+    "breite": 390,
+    "fenster": 390,
+    "ueberlauf": false,
+    "queren": 0
+   },
+   "queren": 0
+  },
+  "gf": {
+   "drole": "chefin",
+   "kasten": {
+    "titel": "Banc ArbZG Kurz GF",
+    "weg": "adresse",
+    "planNavigiert": true,
+    "wochenboard": false,
+    "zeilen": [],
+    "pfad": "/plan/kw46-2026/kasten-4",
+    "kastenTitel": "Banc ArbZG Kurz GF",
+    "nurLesen": false,
+    "felder": [
+     {
+      "zeile": "0",
+      "kasten": "4",
+      "wert": "",
+      "disabled": false
+     },
+     {
+      "zeile": "1",
+      "kasten": "4",
+      "wert": "",
+      "disabled": false
+     },
+     {
+      "zeile": "2",
+      "kasten": "4",
+      "wert": "",
+      "disabled": false
+     },
+     {
+      "zeile": "3",
+      "kasten": "4",
+      "wert": "",
+      "disabled": false
+     },
+     {
+      "zeile": "4",
+      "kasten": "4",
+      "wert": "",
+      "disabled": false
+     }
+    ]
+   },
+   "versuche": [
+    {
+     "pi": 0,
+     "name": "Dorian Hellmann",
+     "feld": true,
+     "vorher": "",
+     "disabled": false,
+     "listeOffen": false,
+     "refus": "",
+     "refusA11y": null,
+     "wertNach": "Dorian Hellmann",
+     "toastsFrueh": [],
+     "toastsAlle": [
+      {
+       "ms": 466,
+       "typ": "err",
+       "text": "ArbZG: Speichern verweigert — Dorian Hellmann (Tag 6: tag_plafond)"
+      },
+      {
+       "ms": 3249,
+       "typ": "plan",
+       "text": "Aus dem Wochenplan abgeleitet: 1 Leistungsnachweis(e) · 1 Checkliste(n)"
+      }
+     ],
+     "server": {
+      "bi": 4,
+      "gefunden": true,
+      "gemeldet": "",
+      "abgerechnet": ""
+     },
+     "art": "gesetzt",
+     "funktion": "100 SI"
+    }
+   ],
+   "ergebnis": {
+    "pi": 0,
+    "name": "Dorian Hellmann",
+    "feld": true,
+    "vorher": "",
+    "disabled": false,
+    "listeOffen": false,
+    "refus": "",
+    "refusA11y": null,
+    "wertNach": "Dorian Hellmann",
+    "toastsFrueh": [],
+    "toastsAlle": [
+     {
+      "ms": 466,
+      "typ": "err",
+      "text": "ArbZG: Speichern verweigert — Dorian Hellmann (Tag 6: tag_plafond)"
+     },
+     {
+      "ms": 3249,
+      "typ": "plan",
+      "text": "Aus dem Wochenplan abgeleitet: 1 Leistungsnachweis(e) · 1 Checkliste(n)"
+     }
+    ],
+    "server": {
+     "bi": 4,
+     "gefunden": true,
+     "gemeldet": "",
+     "abgerechnet": ""
+    },
+    "art": "gesetzt"
+   },
+   "nameFelder": {
+    "sicht": 390,
+    "felder": [
+     [
+      205,
+      365
+     ],
+     [
+      205,
+      365
+     ],
+     [
+      205,
+      365
+     ],
+     [
+      205,
+      365
+     ],
+     [
+      205,
+      365
+     ]
+    ],
+    "maxRechts": 365,
+    "minLinksSelect": null,
+    "zeilen": [
+     {
+      "feld": [
+       205,
+       365
+      ],
+      "selects": []
+     },
+     {
+      "feld": [
+       205,
+       365
+      ],
+      "selects": []
+     },
+     {
+      "feld": [
+       205,
+       365
+      ],
+      "selects": []
+     },
+     {
+      "feld": [
+       205,
+       365
+      ],
+      "selects": []
+     },
+     {
+      "feld": [
+       205,
+       365
+      ],
+      "selects": []
+     }
+    ],
+    "anzahl": 5
+   },
+   "feldMeldung": {
+    "da": false
+   },
+   "toastMeldung": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 17,
+    "polsterR": 17,
+    "nah": [],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 0,
+    "wiederholt": [],
+    "zuOft": [],
+    "text": "ArbZG: Speichern verweigert — Dorian Hellmann (Tag 6: tag_plafond)",
+    "klassen": "toast err",
+    "links": 10,
+    "rechts": 380,
+    "breite": 370,
+    "fenster": 390,
+    "ueberlauf": false,
+    "queren": 0
+   },
+   "feldFokus": {
+    "da": true,
+    "sichtbar": true,
+    "vor": {
+     "rand": "rgb(201, 164, 76)",
+     "schatten": "rgba(176, 137, 60, 0.22) 0px 0px 0px 3px",
+     "outline": "none 3px"
+    },
+    "nach": {
+     "rand": "rgb(201, 164, 76)",
+     "schatten": "rgba(176, 137, 60, 0.22) 0px 0px 0px 3px",
+     "outline": "none 3px"
+    }
+   },
+   "fokus": [
+    {
+     "text": "Josan",
+     "sichtbar": true,
+     "outline": "solid 2px",
+     "schatten": "none"
+    },
+    {
+     "text": "Fremdfirma",
+     "sichtbar": true,
+     "outline": "solid 2px",
+     "schatten": "none"
+    },
+    {
+     "text": "unbekannt",
+     "sichtbar": true,
+     "outline": "solid 2px",
+     "schatten": "rgba(26, 39, 56, 0.05) 0px 1px 2px 0px"
+    },
+    {
+     "text": "⟳ Zwilling",
+     "sichtbar": true,
+     "outline": "solid 2px",
+     "schatten": "none"
+    },
+    {
+     "text": "🗂",
+     "sichtbar": true,
+     "outline": "solid 2px",
+     "schatten": "none"
+    },
+    {
+     "text": "",
+     "sichtbar": true,
+     "outline": "solid 2px",
+     "schatten": "none"
+    },
+    {
+     "text": "🗑 Zeile",
+     "sichtbar": true,
+     "outline": "solid 2px",
+     "schatten": "none"
+    },
+    {
+     "text": "🗑 Baustelle",
+     "sichtbar": true,
+     "outline": "solid 2px",
+     "schatten": "none"
+    }
+   ],
+   "kastenMessung": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 17,
+    "polsterR": 32,
+    "nah": [],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 41,
+    "wiederholt": [
+     "2× Schicht kürzen oder Person tauschen"
+    ],
+    "zuOft": [],
+    "text": "✎ BAUSTELLEN-NAME MASSNAHME unbekannt Josan Fremdfirma unbekannt ⟳ Zwilling 🗂 🗑 Zeile 🗑 Baustelle ✕ Zuklappen ⚑ 📍 🧾 Mo Di Mi Do Fr Sa So SCHICHTEN ＋ Früh ＋ Tag ＋ Spät ＋ Nacht ◷ Rund um die Uhr Soll ⛔ UNVOLLSTÄNDIG · 9 fehlen: A-Nummer, Ansprechpartner, Treffpunkt, 300 SAS · Name fehlt, 150 SA ·",
+    "klassen": "k2-detail",
+    "links": 0,
+    "rechts": 390,
+    "breite": 390,
+    "fenster": 390,
+    "ueberlauf": false,
+    "queren": 0
+   },
+   "queren": 0
+  },
+  "fremd": [],
+  "konsole": [
+   "unterkunft: [planung] Double-écriture tables échouée pour 09.11-15.11.26 Error: KV-Kopie aermer als die Tabellen (2 < 5 getragene Kaesten): eine LESUNG schreibt sie nicht zurueck (KASTEN-01).\n    at TEe (http://b",
+   "einsatzleiter: [planung] Double-écriture tables échouée pour 09.11-15.11.26 Error: KV-Kopie aermer als die Tabellen (2 < 5 getragene Kaesten): eine LESUNG schreibt sie nicht zurueck (KASTEN-01).\n    at TEe (http://b",
+   "einsatzleiter: [planung] Double-écriture tables échouée pour 09.11-15.11.26 Error: KV-Kopie aermer als die Tabellen (2 < 5 getragene Kaesten): eine LESUNG schreibt sie nicht zurueck (KASTEN-01).\n    at TEe (http://b",
+   "chefin: [planung] Double-écriture tables échouée pour 09.11-15.11.26 Error: KV-Kopie aermer als die Tabellen (2 < 5 getragene Kaesten): eine LESUNG schreibt sie nicht zurueck (KASTEN-01).\n    at TEe (http://b",
+   "chefin: [planung] Double-écriture tables échouée pour 09.11-15.11.26 Error: KV-Kopie aermer als die Tabellen (2 < 5 getragene Kaesten): eine LESUNG schreibt sie nicht zurueck (KASTEN-01).\n    at TEe (http://b"
+  ]
+ },
+ "ein": {
+  "ein": true,
+  "lauf": "arbzg-ein",
+  "tag": "09.11-15.11.26",
+  "kw": "kw46-2026",
+  "jTag": 5,
+  "tabelle": {
+   "ok": true,
+   "woche": {
+    "tag": "09.11-15.11.26",
+    "blocks": [
+     {
+      "a": "Güterbahnhof Karlsruhe",
+      "d": [
+       [
+        "07:00-15:00",
+        "InfraGo",
+        "A-2270",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwf2oyc7-35-heldln"
+       ],
+       [
+        "20:00-04:30",
+        "InfraGo",
+        "A-2270",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwf2oyc7-36-msuptg"
+       ],
+       [
+        "08:00-16:00",
+        "InfraGo",
+        "A-2270",
+        "",
+        "",
+        "",
+        "Storniert",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwf2oyc7-37-muz1q4"
+       ],
+       [
+        "08:00-16:00",
+        "InfraGo",
+        "A-2270",
+        "",
+        "",
+        "",
+        "Ausfallschicht",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwf2oyc7-38-zzgv44"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwf2oyc7-39-3qjsxj"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwf2oyc7-3a-vq5jbl"
+       ],
+       [
+        "06:00-14:00",
+        "InfraGo",
+        "A-2270",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwf2oyc7-3b-myuqpd"
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "100 SI",
+         "Dorian Hellmann",
+         "Dorian Hellmann",
+         "X"
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "150 SA",
+         "Fabian Nack",
+         "Fabian Nack",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Dorian Hellmann",
+         "Dorian Hellmann",
+         "X"
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Dorian Hellmann",
+         "Dorian Hellmann",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "150 SA",
+         "Fabian Nack",
+         "Fabian Nack",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Milan Alder",
+         "Milan Alder",
+         "X"
+        ]
+       ]
+      ],
+      "t": [
+       "Karlsruhe Gbf",
+       "Karlsruhe Gbf",
+       "Karlsruhe Gbf",
+       "Karlsruhe Gbf",
+       "",
+       "",
+       "Karlsruhe Gbf"
+      ],
+      "rn": "26001"
+     },
+     {
+      "a": "Bahnübergang Wiesloch",
+      "d": [
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwf2oyc7-3c-x20dsz"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwf2oyc7-3d-670j2c"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwf2oyc7-3e-zw5qfg"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwf2oyc7-3f-ls7myn"
+       ],
+       [
+        "22:00-06:00",
+        "Fwd",
+        "A-2280",
+        "",
+        "",
+        "",
+        "Ausfallschicht bezahlt",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwf2oyc7-3g-w1d70h"
+       ],
+       [
+        "14:00-22:00",
+        "Fwd",
+        "A-2280",
+        "X",
+        "",
+        "",
+        "Erfolgreich",
+        "JA",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwf2oyc7-3h-50lm9c"
+       ],
+       [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "s1-mwf2oyc7-3i-z2tf51"
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "325 BÜP",
+         "Bertil Bornemann",
+         "Bertil Bornemann",
+         "X"
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "300 SAS",
+         "Timon Neuber",
+         "Timon Neuber",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "100 SI",
+         "Timon Neuber",
+         "Timon Neuber",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      ],
+      "t": [
+       "",
+       "",
+       "",
+       "",
+       "BÜ Wiesloch",
+       "BÜ Wiesloch",
+       ""
+      ],
+      "rn": ""
+     },
+     {
+      "a": "",
+      "d": [
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "06:00-14:00",
+        "Musterbahn",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         "100 SI",
+         "Dorian Hellmann",
+         "",
+         null,
+         "dorian-hellmann",
+         ""
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ],
+       [
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         "300 SAS",
+         "Timon Neuber",
+         "",
+         null,
+         "timon-neuber",
+         ""
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ],
+       [
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         "150 SA",
+         "Fabian Nack",
+         "",
+         null,
+         "fabian-nack",
+         ""
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ],
+       [
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         "100 SI",
+         "Milan Alder",
+         "",
+         null,
+         "milan-alder",
+         ""
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ],
+       [
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         "325 BÜP",
+         "Bertil Bornemann",
+         "",
+         null,
+         "bertil-bornemann",
+         ""
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ]
+      ],
+      "t": [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "Banc ArbZG Lang",
+       ""
+      ],
+      "rn": ""
+     },
+     {
+      "a": "",
+      "d": [
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "15:00-19:00",
+        "Musterbahn",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         "100 SI",
+         "",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ],
+       [
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         "300 SAS",
+         "",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ],
+       [
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         "150 SA",
+         "",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ],
+       [
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         "100 SI",
+         "",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ],
+       [
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         "325 BÜP",
+         "",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ]
+      ],
+      "t": [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "Banc ArbZG Kurz EL",
+       ""
+      ],
+      "rn": ""
+     },
+     {
+      "a": "",
+      "d": [
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        "15:00-19:00",
+        "Musterbahn",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      ],
+      "m": [],
+      "p": [
+       [
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         "100 SI",
+         "",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ],
+       [
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         "300 SAS",
+         "",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ],
+       [
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         "150 SA",
+         "",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ],
+       [
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         "100 SI",
+         "",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ],
+       [
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         "325 BÜP",
+         "",
+         "",
+         null
+        ],
+        [
+         null,
+         null,
+         null,
+         null
+        ]
+       ]
+      ],
+      "t": [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "Banc ArbZG Kurz GF",
+       ""
+      ],
+      "rn": ""
+     }
+    ],
+    "monday": "2026-11-08T23:00:00.000Z"
+   },
+   "gelesen": {
+    "bloecke": [
+     "d1c5a95a1398fbc61dfcd57fb07dae01",
+     "c7007dfaf8ccf60e6d65117389a5a9bf",
+     "de6131107ce64f7730ab113575d2daa7",
+     "523e522604f1f5074b26f851ca7be341",
+     "7320a527ee43d178866dead39484db94"
+    ],
+    "struktur": "f4a81b49bc730670a3218504d2933d01"
+   },
+   "version": 2,
+   "geschrieben": [
+    2,
+    3,
+    4
+   ]
+  },
+  "gelesenAus": "plan_woche_lesen",
+  "seedKontrolle": {
+   "lang": {
+    "bi": 2,
+    "gefunden": true,
+    "gemeldet": "Dorian Hellmann",
+    "abgerechnet": ""
+   },
+   "el": {
+    "bi": 3,
+    "gefunden": true,
+    "gemeldet": "",
+    "abgerechnet": ""
+   },
+   "gf": {
+    "bi": 4,
+    "gefunden": true,
+    "gemeldet": "",
+    "abgerechnet": ""
+   }
+  },
+  "readFrom": {
+   "tor": "ein",
+   "streng": "an"
+  },
+  "rechte": {
+   "geschaeftsfuehrung": [
+    "plan.write",
+    "schreiben.plan",
+    "sonder.arbzg_ausnahme"
+   ],
+   "einsatzleiter": [
+    "plan.write",
+    "schreiben.plan"
+   ]
+  },
+  "kandidaten": [
+   {
+    "name": "Dorian Hellmann",
+    "funktion": "100 SI"
+   },
+   {
+    "name": "Timon Neuber",
+    "funktion": "300 SAS"
+   },
+   {
+    "name": "Fabian Nack",
+    "funktion": "150 SA"
+   },
+   {
+    "name": "Milan Alder",
+    "funktion": "100 SI"
+   },
+   {
+    "name": "Bertil Bornemann",
+    "funktion": "325 BÜP"
+   }
+  ],
+  "uk": {
+   "drole": "unterkunft",
+   "planNavigiert": true,
+   "view": "plan",
+   "wochenboard": 5,
+   "text": "☰ Wochenplan ‹ KW 46 · 09.11-15.11.26 ▾ › 4 ‹ Disposition › Wochenplan ☆ 🔗 Disposition Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter 🔒 Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Änderungen nimmst du in deinem eigenen Bereich vor. Drucken Plan als PDF ✓ 1/5 Leute bestätigt · 23:00 h PLANUNGSQUALITÄT 15 › ENTFERNUNGS-MATRIX › PLANUNGSASSISTENT 10 › REIHENFOLGE DER VORSCHLÄGE › OPTIMIERBAR 0 / 10 › UNTERKUNFT-FÄLLE 0 › PLAN / IST 1 / 14 › FRAGE AN JOSAN › Filter 0 KW 46 Montag 09.11 – Sonntag 15.11.2026 Übersicht Normal Detail Tag Woche ⛔ 10 Schichten unvollständig Nächste ↓ Baustellen ▾ ↑ Anfang ↓ Ende Mo 09 1 Di 10 1 Mi 11 1 Do 12 1 Fr 13 1 Sa 14 4 So 15 1 Karlsruhe Gbf InfraGo · A-2270 MO–SO · 5 TAGE 5 unvollständig kein Einsatz BÜ Wiesloch Fwd · A-2280 FR–SA · DURCHGEHEND 2 unvollständig 22:00-06:00 3 fehlt bis Sa 06:00 BÜP Bertil Bornemann 🚗 LN RE LO ⚠ 0/1 Banc ArbZG Lang Musterbahn 1 unvollständig Banc ArbZG Kurz EL Musterbahn 1 unvollständig Banc ArbZG Kurz GF Musterbahn 1 unvollständig ＋ Neue Baustelle am gewählten Tag ＋ BAUSTELLE Weniger als elf Stunden Ruhe zwischen zwei Schichten BÜ Wiesloch +10 ›",
+   "textNorm": "☰ Wochenplan ‹ KW # · #.#-#.#.# ▾ › # ‹ Disposition › Wochenplan ☆ 🔗 Disposition Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter 🔒 Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Änderungen nimmst du in deinem eigenen Bereich vor. Drucken Plan als PDF ✓ #/# Leute bestätigt · #:# h PLANUNGSQUALITÄT # › ENTFERNUNGS-MATRIX › PLANUNGSASSISTENT # › REIHENFOLGE DER VORSCHLÄGE › OPTIMIERBAR # / # › UNTERKUNFT-FÄLLE # › PLAN / IST # / # › FRAGE AN JOSAN › Filter # KW # Montag #.# – Sonntag #.#.# Übersicht Normal Detail Tag Woche ⛔ # Schichten unvollständig Nächste ↓ Baustellen ▾ ↑ Anfang ↓ Ende Mo # # Di # # Mi # # Do # # Fr # # Sa # # So # # Karlsruhe Gbf InfraGo · A-# MO–SO · # TAGE # unvollständig kein Einsatz BÜ Wiesloch Fwd · A-# FR–SA · DURCHGEHEND # unvollständig #:#-#:# # fehlt bis Sa #:# BÜP Bertil Bornemann 🚗 LN RE LO ⚠ #/# Banc ArbZG Lang Musterbahn # unvollständig Banc ArbZG Kurz EL Musterbahn # unvollständig Banc ArbZG Kurz GF Musterbahn # unvollständig ＋ Neue Baustelle am gewählten Tag ＋ BAUSTELLE Weniger als elf Stunden Ruhe zwischen zwei Schichten BÜ Wiesloch +# ›",
+   "kasten": {
+    "titel": "Banc ArbZG Kurz EL",
+    "weg": "wochenplan.zeile",
+    "planNavigiert": true,
+    "wochenboard": true,
+    "zeilen": [
+     "Karlsruhe Gbf",
+     "BÜ Wiesloch",
+     "Banc ArbZG Lang",
+     "Banc ArbZG Kurz EL",
+     "Banc ArbZG Kurz GF"
+    ],
+    "kastenTitel": "Banc ArbZG Kurz EL",
+    "nurLesen": true,
+    "felder": [
+     {
+      "zeile": "0",
+      "kasten": "3",
+      "wert": "",
+      "disabled": true
+     },
+     {
+      "zeile": "1",
+      "kasten": "3",
+      "wert": "",
+      "disabled": true
+     },
+     {
+      "zeile": "2",
+      "kasten": "3",
+      "wert": "",
+      "disabled": true
+     },
+     {
+      "zeile": "3",
+      "kasten": "3",
+      "wert": "",
+      "disabled": true
+     },
+     {
+      "zeile": "4",
+      "kasten": "3",
+      "wert": "",
+      "disabled": true
+     }
+    ]
+   },
+   "kastenText": "✎ BAUSTELLEN-NAME MASSNAHME unbekannt 🗂 Nur lesen — für den Wochenplan fehlt das Schreibrecht. ✕ Zuklappen ⚑ 📍 🧾 Mo Di Mi Do Fr Sa So ⛔ UNVOLLSTÄNDIG · 11 fehlen: A-Nummer, Ansprechpartner, Treffpunkt, 100 SI · Name fehlt, 300 SAS · Name fehlt, 150 SA · Name fehlt, 100 SI · Name fehlt, 325 BÜP · Name fehlt, Personal, Material (oder „Kein Material nötig“), Fahrzeug (oder „Ohne Fahrzeug“) Kein Material nötig Ohne Fahrzeug Samstag 🧠 Assistent: 0 🗒 Keine Zusatz-Angaben — Kontakte, Hinweise, Einweisung und Eigentum stehen noch offen. Schicht-Details FUNKTION GEMELDET ALS ABGERECHNET ALS 🏠 🚗 — Funktion — 100 SI 150 SA 175 SA W 200 HELFER 225 ARB W 250 BAE 275 MO LF 300 SAS 325 BÜP 350 HBÜP 375 HIB 400 ATWS BED 425 WS HFE SA/BAE 302 SAS/BAE SI/BAE HIB/SI SA/ATWS BED HELFER/BAE — Funktion — 300 SAS 100 SI 150 SA 175 SA W 200 HELFER 225 ARB W 250 BAE 275 MO LF 325 BÜP 350 HBÜP 375 HIB 400 ATWS BED 425 WS HFE SA/BAE 302 SAS/BAE SI/BAE HIB/SI SA/ATWS BED HELFER/BAE — Funktion — 150 SA 100 SI 175 SA W 200 HELFER 225 ARB W 250 BAE 275 MO LF 300 SAS 325 BÜP 350 HBÜP 375 HIB 400 ATWS BED 425 WS HFE SA/BAE 302 SAS/BAE SI/BAE HIB/SI SA/ATWS BED HELFER/BAE ⭐ — Funktion — 100 SI 150 SA 175 SA W 200 HELFER 225 ARB W 250 BAE 275 MO LF 300 SAS 325 BÜP 350 HBÜP 375 HIB 400 ATWS BED 425 WS HFE SA/BAE 302 SAS/BAE SI/BAE HIB/SI SA/ATWS BED HELFER/BAE — Funktion — 325 BÜP 100 SI 150 SA 175 SA W 200 HELFER 225 ARB W 250 BAE 275 MO LF 300 SAS 350 HBÜP 375 HIB 400 ATWS BED 425 WS HFE SA/BAE 302 SAS/BAE SI/BAE HIB/SI SA/ATWS BED HELFER/BAE 🧰 MATERIAL — Status — ▾ Kritisch LN RE LO ⛽ KRAFTSTOFF & TANKBELEGE ⛽ Kein Kraftstoff/Tankbeleg für diese Baustelle 📄 LEISTUNGSNACHWEISE DIESER BAUSTELLE 📄 Dieser Baustelle ist in dieser Woche kein vollständiger Leistungsnachweis zugeordnet.",
+   "kastenTextNorm": "✎ BAUSTELLEN-NAME MASSNAHME unbekannt 🗂 Nur lesen — für den Wochenplan fehlt das Schreibrecht. ✕ Zuklappen ⚑ 📍 🧾 Mo Di Mi Do Fr Sa So ⛔ UNVOLLSTÄNDIG · # fehlen: A-Nummer, Ansprechpartner, Treffpunkt, # SI · Name fehlt, # SAS · Name fehlt, # SA · Name fehlt, # SI · Name fehlt, # BÜP · Name fehlt, Personal, Material (oder „Kein Material nötig“), Fahrzeug (oder „Ohne Fahrzeug“) Kein Material nötig Ohne Fahrzeug Samstag 🧠 Assistent: # 🗒 Keine Zusatz-Angaben — Kontakte, Hinweise, Einweisung und Eigentum stehen noch offen. Schicht-Details FUNKTION GEMELDET ALS ABGERECHNET ALS 🏠 🚗 — Funktion — # SI # SA # SA W # HELFER # ARB W # BAE # MO LF # SAS # BÜP # HBÜP # HIB # ATWS BED # WS HFE SA/BAE # SAS/BAE SI/BAE HIB/SI SA/ATWS BED HELFER/BAE — Funktion — # SAS # SI # SA # SA W # HELFER # ARB W # BAE # MO LF # BÜP # HBÜP # HIB # ATWS BED # WS HFE SA/BAE # SAS/BAE SI/BAE HIB/SI SA/ATWS BED HELFER/BAE — Funktion — # SA # SI # SA W # HELFER # ARB W # BAE # MO LF # SAS # BÜP # HBÜP # HIB # ATWS BED # WS HFE SA/BAE # SAS/BAE SI/BAE HIB/SI SA/ATWS BED HELFER/BAE ⭐ — Funktion — # SI # SA # SA W # HELFER # ARB W # BAE # MO LF # SAS # BÜP # HBÜP # HIB # ATWS BED # WS HFE SA/BAE # SAS/BAE SI/BAE HIB/SI SA/ATWS BED HELFER/BAE — Funktion — # BÜP # SI # SA # SA W # HELFER # ARB W # BAE # MO LF # SAS # HBÜP # HIB # ATWS BED # WS HFE SA/BAE # SAS/BAE SI/BAE HIB/SI SA/ATWS BED HELFER/BAE 🧰 MATERIAL — Status — ▾ Kritisch LN RE LO ⛽ KRAFTSTOFF & TANKBELEGE ⛽ Kein Kraftstoff/Tankbeleg für diese Baustelle 📄 LEISTUNGSNACHWEISE DIESER BAUSTELLE 📄 Dieser Baustelle ist in dieser Woche kein vollständiger Leistungsnachweis zugeordnet.",
+   "schreibbar": false,
+   "queren": 0
+  },
+  "el": {
+   "drole": "einsatzleiter",
+   "kasten": {
+    "titel": "Banc ArbZG Kurz EL",
+    "weg": "adresse",
+    "planNavigiert": true,
+    "wochenboard": false,
+    "zeilen": [],
+    "pfad": "/plan/kw46-2026/kasten-3",
+    "kastenTitel": "Banc ArbZG Kurz EL",
+    "nurLesen": false,
+    "felder": [
+     {
+      "zeile": "0",
+      "kasten": "3",
+      "wert": "",
+      "disabled": false
+     },
+     {
+      "zeile": "1",
+      "kasten": "3",
+      "wert": "",
+      "disabled": false
+     },
+     {
+      "zeile": "2",
+      "kasten": "3",
+      "wert": "",
+      "disabled": false
+     },
+     {
+      "zeile": "3",
+      "kasten": "3",
+      "wert": "",
+      "disabled": false
+     },
+     {
+      "zeile": "4",
+      "kasten": "3",
+      "wert": "",
+      "disabled": false
+     }
+    ]
+   },
+   "versuche": [
+    {
+     "pi": 0,
+     "name": "Dorian Hellmann",
+     "feld": true,
+     "vorher": "",
+     "disabled": false,
+     "listeOffen": false,
+     "refus": "ArbZG: Speichern verweigert — Dorian Hellmann (Tag 6: tag_plafond)",
+     "refusA11y": {
+      "role": "status",
+      "ariaLive": null,
+      "describedby": false,
+      "sichtbar": true,
+      "links": 205,
+      "rechts": 365,
+      "sicht": 390,
+      "ueberlauf": false
+     },
+     "wertNach": "Dorian Hellmann",
+     "toastsFrueh": [],
+     "toastsAlle": [],
+     "server": {
+      "bi": 3,
+      "gefunden": true,
+      "gemeldet": "",
+      "abgerechnet": ""
+     },
+     "art": "arbzg-feld",
+     "funktion": "100 SI"
+    }
+   ],
+   "ergebnis": {
+    "pi": 0,
+    "name": "Dorian Hellmann",
+    "feld": true,
+    "vorher": "",
+    "disabled": false,
+    "listeOffen": false,
+    "refus": "ArbZG: Speichern verweigert — Dorian Hellmann (Tag 6: tag_plafond)",
+    "refusA11y": {
+     "role": "status",
+     "ariaLive": null,
+     "describedby": false,
+     "sichtbar": true,
+     "links": 205,
+     "rechts": 365,
+     "sicht": 390,
+     "ueberlauf": false
+    },
+    "wertNach": "Dorian Hellmann",
+    "toastsFrueh": [],
+    "toastsAlle": [],
+    "server": {
+     "bi": 3,
+     "gefunden": true,
+     "gemeldet": "",
+     "abgerechnet": ""
+    },
+    "art": "arbzg-feld"
+   },
+   "nameFelder": {
+    "sicht": 390,
+    "felder": [
+     [
+      205,
+      365
+     ],
+     [
+      205,
+      365
+     ],
+     [
+      205,
+      365
+     ],
+     [
+      205,
+      365
+     ],
+     [
+      205,
+      365
+     ]
+    ],
+    "maxRechts": 365,
+    "minLinksSelect": null,
+    "zeilen": [
+     {
+      "feld": [
+       205,
+       365
+      ],
+      "selects": []
+     },
+     {
+      "feld": [
+       205,
+       365
+      ],
+      "selects": []
+     },
+     {
+      "feld": [
+       205,
+       365
+      ],
+      "selects": []
+     },
+     {
+      "feld": [
+       205,
+       365
+      ],
+      "selects": []
+     },
+     {
+      "feld": [
+       205,
+       365
+      ],
+      "selects": []
+     }
+    ],
+    "anzahl": 5
+   },
+   "feldMeldung": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 0,
+    "polsterR": 29,
+    "nah": [
+     "ArbZG: Speichern verweigert —  (0/29 px)"
+    ],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 0,
+    "wiederholt": [],
+    "zuOft": [],
+    "text": "ArbZG: Speichern verweigert — Dorian Hellmann (Tag 6: tag_plafond)",
+    "klassen": "nwahl-refus",
+    "links": 205,
+    "rechts": 365,
+    "breite": 160,
+    "fenster": 390,
+    "ueberlauf": false,
+    "queren": 0
+   },
+   "toastMeldung": {
+    "da": false
+   },
+   "feldFokus": {
+    "da": true,
+    "sichtbar": true,
+    "vor": {
+     "rand": "rgb(142, 42, 42)",
+     "schatten": "rgb(245, 229, 227) 0px 0px 0px 3px",
+     "outline": "none 3px"
+    },
+    "nach": {
+     "rand": "rgb(142, 42, 42)",
+     "schatten": "rgb(245, 229, 227) 0px 0px 0px 3px",
+     "outline": "none 3px"
+    }
+   },
+   "fokus": [
+    {
+     "text": "Josan",
+     "sichtbar": true,
+     "outline": "solid 2px",
+     "schatten": "none"
+    },
+    {
+     "text": "Fremdfirma",
+     "sichtbar": true,
+     "outline": "solid 2px",
+     "schatten": "none"
+    },
+    {
+     "text": "unbekannt",
+     "sichtbar": true,
+     "outline": "solid 2px",
+     "schatten": "rgba(26, 39, 56, 0.05) 0px 1px 2px 0px"
+    },
+    {
+     "text": "⟳ Zwilling",
+     "sichtbar": true,
+     "outline": "solid 2px",
+     "schatten": "none"
+    },
+    {
+     "text": "🗂",
+     "sichtbar": true,
+     "outline": "solid 2px",
+     "schatten": "none"
+    },
+    {
+     "text": "",
+     "sichtbar": true,
+     "outline": "solid 2px",
+     "schatten": "none"
+    },
+    {
+     "text": "🗑 Zeile",
+     "sichtbar": true,
+     "outline": "solid 2px",
+     "schatten": "none"
+    },
+    {
+     "text": "🗑 Baustelle",
+     "sichtbar": true,
+     "outline": "solid 2px",
+     "schatten": "none"
+    }
+   ],
+   "kastenMessung": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 17,
+    "polsterR": 32,
+    "nah": [],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 41,
+    "wiederholt": [],
+    "zuOft": [],
+    "text": "✎ BAUSTELLEN-NAME MASSNAHME unbekannt Josan Fremdfirma unbekannt ⟳ Zwilling 🗂 🗑 Zeile 🗑 Baustelle ✕ Zuklappen ⚑ 📍 🧾 Mo Di Mi Do Fr Sa So SCHICHTEN ＋ Früh ＋ Tag ＋ Spät ＋ Nacht ◷ Rund um die Uhr Soll ⛔ UNVOLLSTÄNDIG · 11 fehlen: A-Nummer, Ansprechpartner, Treffpunkt, 100 SI · Name fehlt, 300 SAS ",
+    "klassen": "k2-detail",
+    "links": 0,
+    "rechts": 390,
+    "breite": 390,
+    "fenster": 390,
+    "ueberlauf": false,
+    "queren": 0
+   },
+   "queren": 0
+  },
+  "gf": {
+   "drole": "chefin",
+   "kasten": {
+    "titel": "Banc ArbZG Kurz GF",
+    "weg": "adresse",
+    "planNavigiert": true,
+    "wochenboard": false,
+    "zeilen": [],
+    "pfad": "/plan/kw46-2026/kasten-4",
+    "kastenTitel": "Banc ArbZG Kurz GF",
+    "nurLesen": false,
+    "felder": [
+     {
+      "zeile": "0",
+      "kasten": "4",
+      "wert": "",
+      "disabled": false
+     },
+     {
+      "zeile": "1",
+      "kasten": "4",
+      "wert": "",
+      "disabled": false
+     },
+     {
+      "zeile": "2",
+      "kasten": "4",
+      "wert": "",
+      "disabled": false
+     },
+     {
+      "zeile": "3",
+      "kasten": "4",
+      "wert": "",
+      "disabled": false
+     },
+     {
+      "zeile": "4",
+      "kasten": "4",
+      "wert": "",
+      "disabled": false
+     }
+    ]
+   },
+   "versuche": [
+    {
+     "pi": 0,
+     "name": "Dorian Hellmann",
+     "feld": true,
+     "vorher": "",
+     "disabled": false,
+     "listeOffen": false,
+     "refus": "",
+     "refusA11y": null,
+     "wertNach": "",
+     "toastsFrueh": [],
+     "toastsAlle": [],
+     "server": {
+      "bi": 4,
+      "gefunden": true,
+      "gemeldet": "",
+      "abgerechnet": ""
+     },
+     "art": "gesetzt",
+     "funktion": "100 SI"
+    }
+   ],
+   "ergebnis": {
+    "pi": 0,
+    "name": "Dorian Hellmann",
+    "feld": true,
+    "vorher": "",
+    "disabled": false,
+    "listeOffen": false,
+    "refus": "",
+    "refusA11y": null,
+    "wertNach": "",
+    "toastsFrueh": [],
+    "toastsAlle": [],
+    "server": {
+     "bi": 4,
+     "gefunden": true,
+     "gemeldet": "",
+     "abgerechnet": ""
+    },
+    "art": "gesetzt"
+   },
+   "nameFelder": {
+    "sicht": 390,
+    "felder": [
+     [
+      205,
+      365
+     ],
+     [
+      205,
+      365
+     ],
+     [
+      205,
+      365
+     ],
+     [
+      205,
+      365
+     ],
+     [
+      205,
+      365
+     ]
+    ],
+    "maxRechts": 365,
+    "minLinksSelect": null,
+    "zeilen": [
+     {
+      "feld": [
+       205,
+       365
+      ],
+      "selects": []
+     },
+     {
+      "feld": [
+       205,
+       365
+      ],
+      "selects": []
+     },
+     {
+      "feld": [
+       205,
+       365
+      ],
+      "selects": []
+     },
+     {
+      "feld": [
+       205,
+       365
+      ],
+      "selects": []
+     },
+     {
+      "feld": [
+       205,
+       365
+      ],
+      "selects": []
+     }
+    ],
+    "anzahl": 5
+   },
+   "feldMeldung": {
+    "da": false
+   },
+   "toastMeldung": {
+    "da": false
+   },
+   "feldFokus": {
+    "da": true,
+    "sichtbar": true,
+    "vor": {
+     "rand": "rgb(230, 225, 214)",
+     "schatten": "none",
+     "outline": "none 3px"
+    },
+    "nach": {
+     "rand": "rgb(230, 225, 214)",
+     "schatten": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+     "outline": "none 3px"
+    }
+   },
+   "fokus": [
+    {
+     "text": "Josan",
+     "sichtbar": true,
+     "outline": "solid 2px",
+     "schatten": "none"
+    },
+    {
+     "text": "Fremdfirma",
+     "sichtbar": true,
+     "outline": "solid 2px",
+     "schatten": "none"
+    },
+    {
+     "text": "unbekannt",
+     "sichtbar": true,
+     "outline": "solid 2px",
+     "schatten": "rgba(26, 39, 56, 0.05) 0px 1px 2px 0px"
+    },
+    {
+     "text": "⟳ Zwilling",
+     "sichtbar": true,
+     "outline": "solid 2px",
+     "schatten": "none"
+    },
+    {
+     "text": "🗂",
+     "sichtbar": true,
+     "outline": "solid 2px",
+     "schatten": "none"
+    },
+    {
+     "text": "",
+     "sichtbar": true,
+     "outline": "solid 2px",
+     "schatten": "none"
+    },
+    {
+     "text": "🗑 Zeile",
+     "sichtbar": true,
+     "outline": "solid 2px",
+     "schatten": "none"
+    },
+    {
+     "text": "🗑 Baustelle",
+     "sichtbar": true,
+     "outline": "solid 2px",
+     "schatten": "none"
+    }
+   ],
+   "kastenMessung": {
+    "da": true,
+    "sichtbar": true,
+    "polsterL": 17,
+    "polsterR": 32,
+    "nah": [],
+    "kleber": [],
+    "nativ": [],
+    "knoepfe": 41,
+    "wiederholt": [],
+    "zuOft": [],
+    "text": "✎ BAUSTELLEN-NAME MASSNAHME unbekannt Josan Fremdfirma unbekannt ⟳ Zwilling 🗂 🗑 Zeile 🗑 Baustelle ✕ Zuklappen ⚑ 📍 🧾 Mo Di Mi Do Fr Sa So SCHICHTEN ＋ Früh ＋ Tag ＋ Spät ＋ Nacht ◷ Rund um die Uhr Soll ⛔ UNVOLLSTÄNDIG · 11 fehlen: A-Nummer, Ansprechpartner, Treffpunkt, 100 SI · Name fehlt, 300 SAS ",
+    "klassen": "k2-detail",
+    "links": 0,
+    "rechts": 390,
+    "breite": 390,
+    "fenster": 390,
+    "ueberlauf": false,
+    "queren": 0
+   },
+   "queren": 0
+  },
+  "fremd": [],
+  "konsole": [
+   "unterkunft: [planung] Double-écriture tables échouée pour 09.11-15.11.26 Error: KV-Kopie aermer als die Tabellen (2 < 5 getragene Kaesten): eine LESUNG schreibt sie nicht zurueck (KASTEN-01).\n    at TEe (http://b",
+   "einsatzleiter: [planung] Double-écriture tables échouée pour 09.11-15.11.26 Error: KV-Kopie aermer als die Tabellen (2 < 5 getragene Kaesten): eine LESUNG schreibt sie nicht zurueck (KASTEN-01).\n    at TEe (http://b",
+   "chefin: [planung] Double-écriture tables échouée pour 09.11-15.11.26 Error: KV-Kopie aermer als die Tabellen (2 < 5 getragene Kaesten): eine LESUNG schreibt sie nicht zurueck (KASTEN-01).\n    at TEe (http://b"
+  ]
+ }
+}
