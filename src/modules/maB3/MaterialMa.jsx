@@ -413,7 +413,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
       {blatt && (
         <Blatt onClose={() => setBlatt(null)}>
           {blatt === "bs" && <MaterialBlattBs mein={mein} artikelVon={artikelVon} onClose={() => setBlatt(null)}
-            onArt={(id) => { setBlatt(null); setAlt({ id }); }} onScan={() => { setBlatt(null); setScan(true); }} />}
+            onArt={(id) => { setBlatt(null); setAlt({ id }); }} onScan={nurLesen ? null : () => { setBlatt(null); setScan(true); }} />}
           {blatt === "pr" && <MaterialBlattPr offen={pruefung.map((r) => ({ id: r.id, artikelId: r.artikelId, menge: r.menge, baustelle: r.baustelle, ts: r.ts || r.createdAt }))}
             entschieden={verlauf.filter((x) => x.typ === "pruefung" && x.status !== "pruefung").slice(0, 5)} artikelVon={artikelVon} berlinZeit={berlinZeit}
             onClose={() => setBlatt(null)} onArt={(id) => { setBlatt(null); setAlt({ id }); }} onJump={() => { setBlatt(null); springe("mt-bei"); }} />}
