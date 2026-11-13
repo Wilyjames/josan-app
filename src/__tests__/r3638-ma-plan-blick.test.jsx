@@ -12,10 +12,9 @@ import { describe, it, expect } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { css } from "../styles.js";
-import { quelle } from "./_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const APP = quelle();
+const APP = fs.readFileSync(path.join(SRC, "legacy/App.jsx"), "utf8");
 const ab = (a, b) => APP.slice(APP.indexOf(a), APP.indexOf(b, APP.indexOf(a) + 1));
 const MAPLAN = ab("function MaPlan(", "function MaStunden(");
 

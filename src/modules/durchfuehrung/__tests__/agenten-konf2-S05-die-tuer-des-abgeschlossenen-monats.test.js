@@ -60,13 +60,12 @@ import { readFileSync } from "node:fs";
 import { praesenzGrundFehler, praesenzAktion, praesenzWortlaut } from "../logic.js";
 // Z3 (clause 226) : l'autorité unique de la clé des trois anciennes cases.
 import { eKey } from "../../zeitbefund/adapter.js";
-import { quelle } from "../../../__tests__/_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const lies = (rel) =>
   readFileSync(new URL(rel, import.meta.url), "utf8").replace(/\r\n/g, "\n");
 
 const PKX = lies("../components/PraesenzKontrolle.jsx");
-const APP = quelle();
+const APP = lies("../../../legacy/App.jsx");
 
 /** Le bloc `anwesenSetzen` seul — on ne juge pas le reste de l'écran. */
 const BLOC = PKX.slice(PKX.indexOf("const anwesenSetzen"),

@@ -153,44 +153,44 @@ export const REFONTE_SIDE_CSS = `
       logo, la recherche, les espacements et le pied se resserrent pour en montrer le plus possible ;
    ③ au doigt (pointer:coarse : iPad paysage 1024 / 1180) chaque cible de la barre garde 44 px. -- */
 @media (min-width:1021px){
- .side.no-print:not([data-mvs-grp]) .side-nav.side-nav{display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(2px,0.6vh,8px)}
- .side.no-print:not([data-mvs-grp]) .side-nav.side-nav:has(>:nth-child(15)){gap:0}
- .side.no-print:not([data-mvs-grp]) .side-nav>.side-grp:not(.nav-fav),.side.no-print:not([data-mvs-grp]) .side-nav>.side-grp:not(.nav-fav)>.side-grp-items{display:contents}
- .side.no-print:not([data-mvs-grp]) .side-nav>.side-ordnung{flex-shrink:0}
- .side.no-print:not([data-mvs-grp]) .side-nav .side-grp-items>button,.side.no-print:not([data-mvs-grp]) .side-nav>.tut-tor.tut-tor{flex:0 1 auto;height:clamp(44px,6.2vh,52px);min-height:44px;max-height:52px;margin:0;font-size:14px}
+ .side.no-print:not(:has(.mvs-grp)) .side-nav.side-nav{display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(2px,0.6vh,8px)}
+ .side.no-print:not(:has(.mvs-grp)) .side-nav.side-nav:has(>:nth-child(15)){gap:0}
+ .side.no-print:not(:has(.mvs-grp)) .side-nav>.side-grp:not(.nav-fav),.side.no-print:not(:has(.mvs-grp)) .side-nav>.side-grp:not(.nav-fav)>.side-grp-items{display:contents}
+ .side.no-print:not(:has(.mvs-grp)) .side-nav>.side-ordnung{flex-shrink:0}
+ .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor{flex:0 1 auto;height:clamp(44px,6.2vh,52px);min-height:44px;max-height:52px;margin:0;font-size:14px}
 }
 @media (min-width:1021px) and (min-height:860px){
- .side.no-print:not([data-mvs-grp]) .side-nav .side-grp-items>button,.side.no-print:not([data-mvs-grp]) .side-nav>.tut-tor.tut-tor{font-size:14.5px}
+ .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor{font-size:14.5px}
 }
 @media (min-width:1021px) and (min-height:1000px){
- .side.no-print:not([data-mvs-grp]) .side-nav .side-grp-items>button,.side.no-print:not([data-mvs-grp]) .side-nav>.tut-tor.tut-tor{font-size:15px;gap:12px}
- .side.no-print:not([data-mvs-grp]) .side-nav .side-grp-items>button>svg,.side.no-print:not([data-mvs-grp]) .side-nav>.tut-tor.tut-tor>svg{width:20px;height:20px;flex-basis:20px}
+ .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor{font-size:15px;gap:12px}
+ .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button>svg,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor>svg{width:20px;height:20px;flex-basis:20px}
 }
 @media (min-width:1021px) and (min-height:1200px){
- .side.no-print:not([data-mvs-grp]) .side-nav .side-grp-items>button,.side.no-print:not([data-mvs-grp]) .side-nav>.tut-tor.tut-tor{font-size:15px;gap:14px}
- .side.no-print:not([data-mvs-grp]) .side-nav .side-grp-items>button>svg,.side.no-print:not([data-mvs-grp]) .side-nav>.tut-tor.tut-tor>svg{width:22px;height:22px;flex-basis:22px}
+ .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor{font-size:15px;gap:14px}
+ .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button>svg,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor>svg{width:22px;height:22px;flex-basis:22px}
 }
 @media (min-width:1021px) and (max-height:940px){
- .side.no-print:not([data-mvs-grp]) .side-nav .side-grp-items>button,.side.no-print:not([data-mvs-grp]) .side-nav>.tut-tor.tut-tor{margin:0}
- .side.no-print:not([data-mvs-grp]) .side-nav.side-nav{gap:0}
- .side.no-print:not([data-mvs-grp]) .side-nav>.side-ordnung{margin-top:0;padding:0 10px}
- .side.no-print:not([data-mvs-grp]) .side-nav>.side-ordnung .side-ordnung-b{min-height:26px}
+ .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor{margin:0}
+ .side.no-print:not(:has(.mvs-grp)) .side-nav.side-nav{gap:0}
+ .side.no-print:not(:has(.mvs-grp)) .side-nav>.side-ordnung{margin-top:0;padding:0 10px}
+ .side.no-print:not(:has(.mvs-grp)) .side-nav>.side-ordnung .side-ordnung-b{min-height:26px}
 }
 @media (min-width:1021px) and (max-height:820px){
- .side.no-print:not([data-mvs-grp]){gap:8px;padding-top:10px;padding-bottom:8px}
- .side.no-print:not([data-mvs-grp]) .side-brand .linien-logo{padding:0;gap:4px}
- .side.no-print:not([data-mvs-grp]) .side-brand .linien-logo>svg{width:64px;height:auto}
- .side.no-print:not([data-mvs-grp]) .side-brand .linien-schrift b{font-size:13px;letter-spacing:3px}
- .side.no-print:not([data-mvs-grp]) .side-brand .linien-schrift i{font-size:9.5px;letter-spacing:4px}
- .side.no-print:not([data-mvs-grp]) .side-suche{height:32px}
- .side.no-print:not([data-mvs-grp]) .side-foot.side-foot{gap:4px;padding-top:6px}
+ .side.no-print:not(:has(.mvs-grp)){gap:8px;padding-top:10px;padding-bottom:8px}
+ .side.no-print:not(:has(.mvs-grp)) .side-brand .linien-logo{padding:0;gap:4px}
+ .side.no-print:not(:has(.mvs-grp)) .side-brand .linien-logo>svg{width:64px;height:auto}
+ .side.no-print:not(:has(.mvs-grp)) .side-brand .linien-schrift b{font-size:13px;letter-spacing:3px}
+ .side.no-print:not(:has(.mvs-grp)) .side-brand .linien-schrift i{font-size:9.5px;letter-spacing:4px}
+ .side.no-print:not(:has(.mvs-grp)) .side-suche{height:32px}
+ .side.no-print:not(:has(.mvs-grp)) .side-foot.side-foot{gap:4px;padding-top:6px}
 }
 @media (min-width:1021px) and (pointer:coarse){
- .side.no-print:not([data-mvs-grp]) .side-nav .side-grp-items>button,.side.no-print:not([data-mvs-grp]) .side-nav>.tut-tor.tut-tor{min-height:44px;flex-basis:auto;margin:0}
- .side.no-print:not([data-mvs-grp]) .side-suche{height:44px}
- .side.no-print:not([data-mvs-grp]) .side-nav>.side-ordnung .side-ordnung-b{min-height:44px}
- .side.no-print:not([data-mvs-grp]) .side-foot .ui-tgl .ui-ic,.side.no-print:not([data-mvs-grp]) .side-foot .ui-tgl .fs-grp,.side.no-print:not([data-mvs-grp]) .side-foot .ui-tgl button,.side.no-print:not([data-mvs-grp]) .side-foot .ui-tgl .fs-btn{min-height:44px;height:44px}
- .side.no-print:not([data-mvs-grp]) .side-foot .ui-tgl .ui-ic,.side.no-print:not([data-mvs-grp]) .side-foot .ui-tgl .fs-btn{width:44px;min-width:44px}
- .side.no-print:not([data-mvs-grp]) .side-foot .lang-sel .jw-knopf,.side.no-print:not([data-mvs-grp]) .side-foot .side-out.side-out{min-height:44px;height:44px}
+ .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor{min-height:44px;flex-basis:auto;margin:0}
+ .side.no-print:not(:has(.mvs-grp)) .side-suche{height:44px}
+ .side.no-print:not(:has(.mvs-grp)) .side-nav>.side-ordnung .side-ordnung-b{min-height:44px}
+ .side.no-print:not(:has(.mvs-grp)) .side-foot .ui-tgl .ui-ic,.side.no-print:not(:has(.mvs-grp)) .side-foot .ui-tgl .fs-grp,.side.no-print:not(:has(.mvs-grp)) .side-foot .ui-tgl button,.side.no-print:not(:has(.mvs-grp)) .side-foot .ui-tgl .fs-btn{min-height:44px;height:44px}
+ .side.no-print:not(:has(.mvs-grp)) .side-foot .ui-tgl .ui-ic,.side.no-print:not(:has(.mvs-grp)) .side-foot .ui-tgl .fs-btn{width:44px;min-width:44px}
+ .side.no-print:not(:has(.mvs-grp)) .side-foot .lang-sel .jw-knopf,.side.no-print:not(:has(.mvs-grp)) .side-foot .side-out.side-out{min-height:44px;height:44px}
 }
 `;

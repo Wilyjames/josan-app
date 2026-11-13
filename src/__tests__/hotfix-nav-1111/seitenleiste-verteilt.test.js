@@ -32,7 +32,7 @@ function seite(n, admin) {
   const liste = Array.from({ length: n }, (_, i) => eintrag("Eintrag " + (i + 1), i % 3)).join("");
   const mvs = admin ? `<div class="side-grp mvs-grp"><button class="side-grp-h"><span>Mitarbeiter-Ansicht</span></button><div class="side-grp-items"></div></div>` : "";
   return `<!doctype html><html data-theme="light"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body>
-<div class="shell"><aside class="side no-print"${admin ? ' data-mvs-grp=""' : ""}><div class="side-brand"><span class="linien-logo" style="display:inline-flex;flex-direction:column;gap:8px"><svg viewBox="0 0 136 60" width="136" height="60"></svg><span class="linien-schrift"><b>JOSAN</b><i>COCKPIT</i></span></span></div>
+<div class="shell"><aside class="side no-print"><div class="side-brand"><span class="linien-logo" style="display:inline-flex;flex-direction:column;gap:8px"><svg viewBox="0 0 136 60" width="136" height="60"></svg><span class="linien-schrift"><b>JOSAN</b><i>COCKPIT</i></span></span></div>
 <button type="button" class="side-suche no-print"><span>Suchen …</span><kbd>Ctrl K</kbd></button>
 <nav class="side-nav" id="side-nav"><button type="button" class="tut-tor no-print">${ICON}<span>Tutorial</span></button>${liste}
 <div class="side-ordnung no-print"><button class="side-ordnung-b">☑ Nach Nutzung ordnen</button></div>${mvs}</nav>

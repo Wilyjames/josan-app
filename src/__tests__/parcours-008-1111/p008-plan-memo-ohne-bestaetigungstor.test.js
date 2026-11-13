@@ -18,9 +18,8 @@ import { readFileSync } from "node:fs";
 import { weekEinsaetze, setBestaetigungsTor } from "../../lib/woche.js";
 import { gleicherName } from "../../lib/format.js";
 import { demoData } from "../../lib/demoData.js";
-import { quelle } from "../_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
-const APP = quelle().split("\n");
+const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8").split("\n");
 const NAME = "Dorian Hellmann";   // personne INVENTÉE de demoData.js
 
 /** useMemo comme React : recalcule si une dépendance change (Object.is), sinon rend l'ancienne valeur. */

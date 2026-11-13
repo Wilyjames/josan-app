@@ -3,7 +3,6 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { MA_PLAN_V22_KARTE_CSS as CSS } from "../styles/maPlanV22Karte.js";
 import { stilEinsetzen } from "../lib/maPlanV22Karte.js";
-import { quelle, appAllein } from "./_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 describe("MA-Plan v22 · P2 (carte)", () => {
   it("tout sous .maapp, sous 1100 px", () => {
@@ -54,8 +53,8 @@ describe("MA-Plan v22 · P2 (carte)", () => {
 
 describe("P3 mcAuf (jeton 7oz9)", () => {
   it("offen/geändert ouverts par défaut, sans ligne ajoutée", () => {
-    const s = quelle();
-    expect(appAllein().split("\n").length).toBe(22521);   // 22520 lignes + fin de fichier   // T36 MaPlan : le compte de lignes lit App.jsx SEUL
+    const s = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
+    expect(s.split("\n").length).toBe(22521);   // 22520 lignes + fin de fichier
     expect(s).not.toContain("??isToday");
     expect((s.match(/isToday\|\|bst\.st==="offen"\|\|bst\.st==="geaendert"/g) || []).length).toBe(5);
   });

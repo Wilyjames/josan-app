@@ -30,7 +30,7 @@ export const TUTORIAL_SEITE_CSS = `
 .tut-anstoss>svg{flex:0 0 auto}
 .mahead-r .tut-anstoss{color:var(--coque-tinte)}
 .mainbar-tools .tut-anstoss-stand,.mahead-r .tut-anstoss-stand{position:absolute;top:0;right:0;min-width:1.6em;padding:0 var(--sp-1);border-radius:var(--r-voll);background:var(--akzent);color:var(--akzent-tinte);font-size:var(--fs-xs);line-height:1.5;text-align:center;opacity:1}
-.mahead-r:has(.tut-anstoss) .iconbtn:where([data-anker="ma-tutorial"]){display:none}
+.mahead-r:has(.tut-anstoss) [data-anker="ma-tutorial"]{display:none}
 .tut-anstoss-neu{animation:tut-anstoss-puls 1.8s ease-in-out 4}
 @keyframes tut-anstoss-puls{0%,100%{box-shadow:0 0 0 0 var(--akzent-weich)}50%{box-shadow:0 0 0 8px var(--akzent-weich)}}
 .tut-seite{display:contents}

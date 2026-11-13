@@ -39,9 +39,8 @@ import { durchfuehrungRepository } from "../repository.js";
 import { sakraGrund, anwesenVorher, praesenzGrundFehler, praesenzWortlaut,
   SAKRA_MELDUNG_AKTION } from "../logic.js";
 import { AKTION_LABEL, aktionLabel } from "../../verlauf/aktionen.js";
-import { quelle } from "../../../__tests__/_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
-const APP = quelle()
+const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8")
   .replace(/\r\n/g, "\n");
 // ============================================================
 //  29.09.2026 · Z4 — LA FENÊTRE SE FERME SUR UNE BORNE, PLUS SUR UN NOMBRE.

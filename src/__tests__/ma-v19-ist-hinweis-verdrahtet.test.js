@@ -3,9 +3,8 @@
 // module qui les écrit est importé une seule fois.
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { quelle } from "./_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
-const SRC = quelle();
+const SRC = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
 
 describe("MA-App v19 · Hinweise sous la saisie de l'Ist-Zeit", () => {
   it("App.jsx importe maIstHinweise une fois", () => {
