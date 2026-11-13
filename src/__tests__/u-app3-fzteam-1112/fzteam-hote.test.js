@@ -52,8 +52,9 @@ describe("fzteam · le montage dans App (remplacements seuls)", () => {
     expect(lignes("lib/roles.js")).toBe(1901);
   });
   it("import à la demande et route view==='fzteam' (lecture seule : ni toast ni écriture passés)", () => {
-    expect(app).toContain('const TeamFahrzeugeAnsicht=faul(()=>import("../modules/fuhrpark/components/TeamFahrzeugeAnsicht.jsx"));');
-    expect(app).toContain('{view==="fzteam"&&<TeamFahrzeugeAnsicht data={data} account={props.account}/>}');
+    expect(app).toContain('const FuhrparkBereich=faul(()=>import("../modules/fuhrpark/components/FuhrparkBereich.jsx"));');   // 13.11 : fzteam voyage dans le chunk FuhrparkBereich (borne sw.js 140)
+    expect(src("modules/fuhrpark/components/FuhrparkBereich.jsx")).toContain('p.view === "fzteam" ? <TeamFahrzeugeAnsicht data={p.data} account={p.account}/>');
+    expect(app).toContain('{view==="fzteam"&&<FuhrparkBereich view="fzteam" data={data} account={props.account}/>}');
   });
   it("l'écran ne lit que le Fuhrpark (aucune action d'écriture appelée)", () => {
     const a = src("modules/fuhrpark/components/TeamFahrzeugeAnsicht.jsx");
