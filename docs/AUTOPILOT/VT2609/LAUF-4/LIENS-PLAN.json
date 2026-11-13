@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-13T00:01:50.247Z",
+ "erzeugtAm": "2026-11-13T00:51:05.328Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -24,12 +24,12 @@
   ]
  },
  "summe": {
-  "liens": 5180,
+  "liens": 5178,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 7921,
   "gestesPorteurs": 5888,
-  "liensOuverts": 5180,
+  "liensOuverts": 5178,
   "liensFermes": 937,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
@@ -18835,9 +18835,7 @@
      "deckt": [
       "lien:unterkunft.problemMelden>kv:state:eventlog",
       "lien:unterkunft.problemMelden>kv:state:notifv2",
-      "lien:unterkunft.problemMelden>kv:state:unterkunft_probleme",
       "lien:unterkunft.problemMelden>lokal:josan.glocke.warteschlange",
-      "lien:unterkunft.problemMelden>lokal:v2:schalter_gemerkt",
       "lien:unterkunft.problemMelden>lokal:verlauf:offen",
       "lien:unterkunft.problemMelden>tabelle:app_state",
       "lien:unterkunft.problemMelden>tabelle:kv_dateien_stand",
@@ -18854,9 +18852,7 @@
      "deckt": [
       "lien:unterkunft.problemMelden>kv:state:eventlog",
       "lien:unterkunft.problemMelden>kv:state:notifv2",
-      "lien:unterkunft.problemMelden>kv:state:unterkunft_probleme",
       "lien:unterkunft.problemMelden>lokal:josan.glocke.warteschlange",
-      "lien:unterkunft.problemMelden>lokal:v2:schalter_gemerkt",
       "lien:unterkunft.problemMelden>lokal:verlauf:offen",
       "lien:unterkunft.problemMelden>tabelle:app_state",
       "lien:unterkunft.problemMelden>tabelle:kv_dateien_stand",
@@ -18967,9 +18963,7 @@
      "deckt": [
       "lien:unterkunft.problemMelden>kv:state:eventlog",
       "lien:unterkunft.problemMelden>kv:state:notifv2",
-      "lien:unterkunft.problemMelden>kv:state:unterkunft_probleme",
       "lien:unterkunft.problemMelden>lokal:josan.glocke.warteschlange",
-      "lien:unterkunft.problemMelden>lokal:v2:schalter_gemerkt",
       "lien:unterkunft.problemMelden>lokal:verlauf:offen",
       "lien:unterkunft.problemMelden>tabelle:app_state",
       "lien:unterkunft.problemMelden>tabelle:kv_dateien_stand",
@@ -18986,9 +18980,7 @@
      "deckt": [
       "lien:unterkunft.problemMelden>kv:state:eventlog",
       "lien:unterkunft.problemMelden>kv:state:notifv2",
-      "lien:unterkunft.problemMelden>kv:state:unterkunft_probleme",
       "lien:unterkunft.problemMelden>lokal:josan.glocke.warteschlange",
-      "lien:unterkunft.problemMelden>lokal:v2:schalter_gemerkt",
       "lien:unterkunft.problemMelden>lokal:verlauf:offen",
       "lien:unterkunft.problemMelden>tabelle:app_state",
       "lien:unterkunft.problemMelden>tabelle:kv_dateien_stand",
@@ -19170,9 +19162,7 @@
      "deckt": [
       "lien:unterkunft.problemMelden>kv:state:eventlog",
       "lien:unterkunft.problemMelden>kv:state:notifv2",
-      "lien:unterkunft.problemMelden>kv:state:unterkunft_probleme",
       "lien:unterkunft.problemMelden>lokal:josan.glocke.warteschlange",
-      "lien:unterkunft.problemMelden>lokal:v2:schalter_gemerkt",
       "lien:unterkunft.problemMelden>lokal:verlauf:offen",
       "lien:unterkunft.problemMelden>tabelle:app_state",
       "lien:unterkunft.problemMelden>tabelle:kv_dateien_stand",
@@ -19209,9 +19199,7 @@
      "deckt": [
       "lien:unterkunft.problemMelden>kv:state:eventlog",
       "lien:unterkunft.problemMelden>kv:state:notifv2",
-      "lien:unterkunft.problemMelden>kv:state:unterkunft_probleme",
       "lien:unterkunft.problemMelden>lokal:josan.glocke.warteschlange",
-      "lien:unterkunft.problemMelden>lokal:v2:schalter_gemerkt",
       "lien:unterkunft.problemMelden>lokal:verlauf:offen",
       "lien:unterkunft.problemMelden>tabelle:app_state",
       "lien:unterkunft.problemMelden>tabelle:kv_dateien_stand",
@@ -23004,9 +22992,7 @@
      "deckt": [
       "lien:unterkunft.problemMelden>kv:state:eventlog",
       "lien:unterkunft.problemMelden>kv:state:notifv2",
-      "lien:unterkunft.problemMelden>kv:state:unterkunft_probleme",
       "lien:unterkunft.problemMelden>lokal:josan.glocke.warteschlange",
-      "lien:unterkunft.problemMelden>lokal:v2:schalter_gemerkt",
       "lien:unterkunft.problemMelden>lokal:verlauf:offen",
       "lien:unterkunft.problemMelden>tabelle:app_state",
       "lien:unterkunft.problemMelden>tabelle:kv_dateien_stand",
@@ -24817,9 +24803,7 @@
     "sonstigeAntraegeRepository.tauschZurueckziehen>tabelle:role_permissions",
     "unterkunft.problemMelden>kv:state:eventlog",
     "unterkunft.problemMelden>kv:state:notifv2",
-    "unterkunft.problemMelden>kv:state:unterkunft_probleme",
     "unterkunft.problemMelden>lokal:josan.glocke.warteschlange",
-    "unterkunft.problemMelden>lokal:v2:schalter_gemerkt",
     "unterkunft.problemMelden>lokal:verlauf:offen",
     "unterkunft.problemMelden>tabelle:app_state",
     "unterkunft.problemMelden>tabelle:kv_dateien_stand",
@@ -64369,9 +64353,7 @@
      "deckt": [
       "lien:unterkunft.problemMelden>kv:state:eventlog",
       "lien:unterkunft.problemMelden>kv:state:notifv2",
-      "lien:unterkunft.problemMelden>kv:state:unterkunft_probleme",
       "lien:unterkunft.problemMelden>lokal:josan.glocke.warteschlange",
-      "lien:unterkunft.problemMelden>lokal:v2:schalter_gemerkt",
       "lien:unterkunft.problemMelden>lokal:verlauf:offen",
       "lien:unterkunft.problemMelden>tabelle:app_state",
       "lien:unterkunft.problemMelden>tabelle:kv_dateien_stand",
@@ -65072,9 +65054,7 @@
     "statistikRepository.zuordnungSetzen>tabelle:role_permissions",
     "unterkunft.problemMelden>kv:state:eventlog",
     "unterkunft.problemMelden>kv:state:notifv2",
-    "unterkunft.problemMelden>kv:state:unterkunft_probleme",
     "unterkunft.problemMelden>lokal:josan.glocke.warteschlange",
-    "unterkunft.problemMelden>lokal:v2:schalter_gemerkt",
     "unterkunft.problemMelden>lokal:verlauf:offen",
     "unterkunft.problemMelden>tabelle:app_state",
     "unterkunft.problemMelden>tabelle:kv_dateien_stand",
@@ -87549,9 +87529,7 @@
      "deckt": [
       "lien:unterkunft.problemMelden>kv:state:eventlog",
       "lien:unterkunft.problemMelden>kv:state:notifv2",
-      "lien:unterkunft.problemMelden>kv:state:unterkunft_probleme",
       "lien:unterkunft.problemMelden>lokal:josan.glocke.warteschlange",
-      "lien:unterkunft.problemMelden>lokal:v2:schalter_gemerkt",
       "lien:unterkunft.problemMelden>lokal:verlauf:offen",
       "lien:unterkunft.problemMelden>tabelle:app_state",
       "lien:unterkunft.problemMelden>tabelle:kv_dateien_stand",
@@ -93027,9 +93005,7 @@
     "todoRepository.vorschlagUebernehmen>tabelle:role_permissions",
     "unterkunft.problemMelden>kv:state:eventlog",
     "unterkunft.problemMelden>kv:state:notifv2",
-    "unterkunft.problemMelden>kv:state:unterkunft_probleme",
     "unterkunft.problemMelden>lokal:josan.glocke.warteschlange",
-    "unterkunft.problemMelden>lokal:v2:schalter_gemerkt",
     "unterkunft.problemMelden>lokal:verlauf:offen",
     "unterkunft.problemMelden>tabelle:app_state",
     "unterkunft.problemMelden>tabelle:kv_dateien_stand",

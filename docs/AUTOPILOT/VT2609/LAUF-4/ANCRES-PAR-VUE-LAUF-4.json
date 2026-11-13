@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-13T00:02:21.760Z",
+ "erzeugtAm": "2026-11-13T00:51:49.957Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3895,
+  "ancresDansLeCode": 3885,
   "vues": 77,
   "ancresIntrouvables": 215,
   "avecCandidate": 48,
@@ -25598,24 +25598,9 @@
     "zeile": 58
    },
    {
-    "anker": "ma-unterkunft-meine-meldungen",
-    "datei": "src/modules/ma-profil/ProfilMaquette.jsx",
-    "zeile": 788
-   },
-   {
-    "anker": "ma-unterkunft-meldung",
-    "datei": "src/modules/ma-profil/ProfilMaquette.jsx",
-    "zeile": 793
-   },
-   {
     "anker": "ma-unterkunft-problem",
     "datei": "src/legacy/App.jsx",
     "zeile": 20149
-   },
-   {
-    "anker": "ma-unterkunft-problem-foto",
-    "datei": "src/modules/ma-profil/ProfilMaquette.jsx",
-    "zeile": 783
    },
    {
     "anker": "ma-verfuegbarkeit",
@@ -43523,11 +43508,6 @@
     "zeile": 65
    },
    {
-    "anker": "unterkunft.gemeldete-probleme",
-    "datei": "src/modules/unterkunft/components/UkProbleme.jsx",
-    "zeile": 51
-   },
-   {
     "anker": "unterkunft.haeuser",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
     "zeile": 418
@@ -43641,36 +43621,6 @@
     "anker": "unterkunft.postfach",
     "datei": "src/modules/unterkunft/components/UnterkunftPostfach.jsx",
     "zeile": 23
-   },
-   {
-    "anker": "unterkunft.problem-alle",
-    "datei": "src/modules/unterkunft/components/UkProbleme.jsx",
-    "zeile": 74
-   },
-   {
-    "anker": "unterkunft.problem-erledigen",
-    "datei": "src/modules/unterkunft/components/UkProbleme.jsx",
-    "zeile": 64
-   },
-   {
-    "anker": "unterkunft.problem-erledigt",
-    "datei": "src/modules/unterkunft/components/UkProbleme.jsx",
-    "zeile": 70
-   },
-   {
-    "anker": "unterkunft.problem-foto",
-    "datei": "src/modules/unterkunft/components/UkProbleme.jsx",
-    "zeile": 62
-   },
-   {
-    "anker": "unterkunft.problem-offen",
-    "datei": "src/modules/unterkunft/components/UkProbleme.jsx",
-    "zeile": 58
-   },
-   {
-    "anker": "unterkunft.problem-uebernehmen",
-    "datei": "src/modules/unterkunft/components/UkProbleme.jsx",
-    "zeile": 63
    },
    {
     "anker": "unterkunft.seg-adressen",
@@ -47493,7 +47443,7 @@
      "2026-12-07|unterkunft|erfahrung-dunkel|unterkunft#v3",
      "2026-12-07|unterkunft|erfahrung-140|unterkunft#v3"
     ],
-    "ancresDeLaVue": 236,
+    "ancresDeLaVue": 229,
     "candidates": [
      {
       "anker": "unterkunft",
@@ -48554,7 +48504,7 @@
      "2026-11-26|gf|veraltet|kanalRepository.alsGelesen#kontrolle",
      "2026-11-26|gf|veraltet|kanalRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 390,
+    "ancresDeLaVue": 387,
     "candidates": [
      {
       "anker": "ln.kanal.zuruecknehmen",
