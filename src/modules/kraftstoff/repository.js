@@ -23,7 +23,7 @@
 import { sGet, sSet, DEMO, MEM, dualSchreiben, seriellesRepository, aufSchreiben, kuerzlichGeschrieben } from "../../lib/storage.js"; import { einreichDoppel, doppelSperrText } from "./doppelbeleg.js"; import { getFile } from "../../lib/files.js"; import { sha256VonDatenUrl } from "../../lib/dokument/empreinte.js"; import { darfDoppelbelegFreigeben } from "./logic.js";
 import { torWache } from "../../lib/torwache.js";
 import { logEreignis } from "../../lib/verlauf.js";
-import { backendFuer, readFromKarte } from "../../data/backendFlag.js"; import { wochenArchivAn, archivierenFehler, archivEintraege, archivAusMagazin } from "./wochenArchiv.js"; // M2.reste-non-fait 12.11 : Wortlaut 523 ① (dossier KW par MA), collé — aucune ligne ne bouge
+import { backendFuer, readFromKarte } from "../../data/backendFlag.js"; import { wochenArchivAn, archivierenFehler, archivEintraege, archivAusMagazin } from "./wochenArchiv.js"; import { chatZuruecknehmenAn, darfChatZuruecknehmen } from "./chatZuruecknehmen.js"; // M2.reste-non-fait 12.11 : Wortlaut 523 ① (dossier KW par MA), collé — aucune ligne ne bouge — T50 voie (i) : import chatZuruecknehmen collé de même
 import { queryClient } from "../../data/queryClient.js";
 import { packWeek } from "../../lib/woche.js";
 import { clean, euro } from "../../lib/format.js";
@@ -2482,6 +2482,30 @@ const kv = {
   async fahrzeuge() {
     return fuhrparkRepository.liste();
   },
+  /** T50 voie (i) (13.11.2026) — L'AUTEUR RETIRE SON MESSAGE du fil d'un Tankbeleg, dans les 30 minutes, avec un motif.
+   *  Interrupteur read_from["kraftstoff:chat_zuruecknehmen"] (AUS : refus, l'app d'aujourd'hui). Rien n'est effacé :
+   *  le message reste, marqué `zurueckgenommen` {am, von, grund}. Idempotent. Fiche : docs/schalter/kraftstoff-chat-zuruecknehmen.md. */
+  async chatZuruecknehmen({ id, von, maId = null, name = null, grund = "" }) {
+    if (!chatZuruecknehmenAn()) throw new Error("Zurücknehmen ist noch nicht eingeschaltet");
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    const chats = S.chats || [];
+    const alt = chats.find((m) => m && m.id === id);
+    if (!alt) throw new Error("Nachricht nicht gefunden");
+    if (alt.zurueckgenommen) return alt;
+    const tx = S.transaktionen.find((t) => t.id === alt.transaktionId);
+    const anfrage = tx ? S.anfragen.find((a) => a.id === tx.anfrageId) : null;
+    const anfrageMaId = anfrage ? anfrage.maId : null;
+    if (alt.von !== von || (von === "ma" && (!maId || maId !== anfrageMaId)))
+      throw new Error("Nur wer die Nachricht geschrieben hat, kann sie zurücknehmen");
+    if (!darfChatZuruecknehmen(alt, { von, maId, anfrageMaId })) throw new Error("Zurücknehmen geht nur in den ersten 30 Minuten");
+    const msg = { ...alt, zurueckgenommen: { am: new Date().toISOString(), von: clean(name) || alt.name || null, grund: clean(grund) } };
+    await sSet(FUELREQ_KEY, { ...S, chats: chats.map((m) => (m && m.id === id ? msg : m)) });
+    await logEreignis({ domaene: "kraftstoff", aktion: "nachricht_zurueckgenommen", ref: alt.transaktionId,
+      vorher: "gesendet", nachher: "zurueckgenommen", grund: clean(grund),
+      details: { nachricht: id, von: alt.von, name: msg.zurueckgenommen.von, auszug: String(alt.text || "").slice(0, 120) || null } });
+    return msg;
+  },
 };
 
 // ============================================================
@@ -2928,6 +2952,7 @@ const _kraftstoffRepositoryRoh = {
   // le KV porte la version légère jusqu'à ces bascules.
   async erinnern(args) { return kv.erinnern(args); },
   async chatSenden(args) { return kv.chatSenden(args); },
+  /** T50 voie (i) : l'auteur retire son message (30 min, motif), sous interrupteur AUS — kv.chatZuruecknehmen. */ async chatZuruecknehmen(args) { return kv.chatZuruecknehmen(args); },
   // Coupure sur salaire (Wortlaut 25.07, 24) : proposée par le Kraftstoff,
   // tranchée par la Lohnbuchhaltung — elle seule remet le compte à zéro.
   async lohnabzugVorschlagen(args) { return kv.lohnabzugVorschlagen(args); },
