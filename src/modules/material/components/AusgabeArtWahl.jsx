@@ -40,7 +40,8 @@ export default function AusgabeArtWahl({ artikelName = "", menge = 0, einheit = 
         <div className="hint" style={{ marginTop: 6 }}>{tt("Das Material verlässt das Lager sofort. Der Empfänger bestätigt den Empfang am Ablageort.")}</div>
         {fehler && <div className="warnrow" style={{ marginTop: 6 }}>⚠️ <b>{tt(fehler)}</b></div>}
         <div className="kf-lt-akt" style={{ flexWrap: "wrap", gap: 8, marginTop: 6 }}>
-          <button type="button" className="btn-prim" data-anker="material-ausgabe-ablage-buchen" disabled={busy || !!fehler} onClick={onBuchen}>
+          <button type="button" className="btn-prim" data-anker="material-ausgabe-ablage-buchen" disabled={busy || !!fehler}
+            title={fehler ? tt(fehler) : busy ? tt("Buchung läuft …") : ""} onClick={onBuchen}>
             ✓ {tt("Ablage buchen")}</button>
           <button type="button" className="btn-ghost" onClick={onZurueck}>← {tt("Zurück")}</button>
           <button type="button" className="btn-ghost" onClick={onAbbrechen}>{tt("Abbrechen")}</button>

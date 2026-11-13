@@ -45,6 +45,17 @@ export function ablageFehler({ ort = "", foto = null, empfaengerId = null } = {}
   return null;
 }
 
+/** Die Prüfung der Tür `bewegungBuchen` : { ueb, ort, fehler }. Ohne `uebergabe` : nichts geprüft (die Zeile von heute). */
+export function uebergabePruefen({ typ = null, uebergabe = null, ablageOrt = null, fotoId = null } = {}) {
+  const ueb = clean(uebergabe) || null, ort = clean(ablageOrt).slice(0, ORT_MAX);
+  let fehler = null;
+  if (ueb && !UEBERGABEN.includes(ueb)) fehler = "Unbekannte Übergabe";
+  else if (ueb && typ !== "ausgabe") fehler = "Nur eine Ausgabe hat eine Übergabeart";
+  else if (ueb === UEBERGABE.ABGELEGT && !ort) fehler = "Ablageort fehlt (z. B. Container, Baustelle, Fahrzeug)";
+  else if (ueb === UEBERGABE.ABGELEGT && !clean(fotoId)) fehler = "Foto des Ablageorts ist Pflicht";
+  return { ueb, ort, fehler };
+}
+
 /** Das Wort des Verlaufs ; null bei Bewegungen ohne dieses Feld (alte Zeilen). */
 export function uebergabeWort(b) {
   if (!b) return null;

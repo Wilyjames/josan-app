@@ -33,7 +33,7 @@ import { sGet, sSet as sSetRoh, DEMO, seriellesRepository, istTeamModus, ausstan
 import { bestandStrengFehler } from "./bestandStreng.js"; import { torWache } from "../../lib/torwache.js"; import "./schreibZeile.js"; import "./stueckJuge.js";   // K1-UMZUG-U4 : state:material meldet sich beim KERN an (Schalter schreib_zeile.material, Standard AUS)
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis, verlaufAkteur, akteurPerson } from "../../lib/verlauf.js";
-import { clean } from "../../lib/format.js"; import { UEBERGABEN } from "./ausgabeArt.js"; import { schalterAn } from "../../data/backendFlag.js";   // audit ba-16 MA-02 : material:uebergabe_nur_empfaenger
+import { clean } from "../../lib/format.js"; import { uebergabePruefen } from "./ausgabeArt.js"; import { schalterAn } from "../../data/backendFlag.js";   // audit ba-16 MA-02 : material:uebergabe_nur_empfaenger
 // BUGS-947 · R1-12 — LE MOIS D'UNE ECRITURE EST UN MOIS DE BERLIN.
 // `berlinTag` est l'autorite du depot pour « quel jour calendaire de Berlin
 // porte cet instant » (etalon n°252). Le verrou de mois la lit desormais au
@@ -925,14 +925,7 @@ const kv = {
     if (schon) return schon;
     const artikel = S.inventar.find((a) => a.id === artikelId);
     if (!artikel) throw new Error("Artikel nicht gefunden");
-    if (typ !== "ausgabe" && typ !== "rueckgabe") throw new Error("Unbekannte Bewegung");
-    // HOTFIX ausgabe-art (Inhaber 13.11.) — die Art der Übergabe (ausgabeArt.js) : persönlich = direkt ;
-    // abgelegt = depot, mit Ablageort UND Foto (Pflicht). Ohne das Feld : die Zeile von heute, unverändert.
-    const ueb = clean(uebergabe) || null, ort = clean(ablageOrt).slice(0, 80);
-    if (ueb && !UEBERGABEN.includes(ueb)) throw new Error("Unbekannte Übergabe");
-    if (ueb && typ !== "ausgabe") throw new Error("Nur eine Ausgabe hat eine Übergabeart");
-    if (ueb === "abgelegt" && !ort) throw new Error("Ablageort fehlt (z. B. Container, Baustelle, Fahrzeug)");
-    if (ueb === "abgelegt" && !clean(fotoId)) throw new Error("Foto des Ablageorts ist Pflicht");
+    if (typ !== "ausgabe" && typ !== "rueckgabe") throw new Error("Unbekannte Bewegung"); const { ueb, ort, fehler: uebFehler } = uebergabePruefen({ typ, uebergabe, ablageOrt, fotoId }); if (uebFehler) throw new Error(uebFehler);   // HOTFIX ausgabe-art (Inhaber 13.11.) : persönlich = direkt ; abgelegt = depot + Ablageort + Foto (Pflicht) ; ohne Feld : die Zeile von heute
     const unit = einheitZahl(einheitNr);
     const m = unit ? 1 : zahl(menge);
     if (!(m > 0)) throw new Error("Menge muss größer 0 sein"); if (typ === "ausgabe") { const f = stueckGanzFehler(artikel, m); if (f) throw new Error(f); }   // §17.22 + P034-02 : une pièce sort entière ; la Rückgabe est jugée plus bas par rueckgabeFehler (le juge de l'écran, qui laisse rentrer le reste d'une ancienne demi-pièce — verdict A …2zfy)
@@ -1016,8 +1009,7 @@ const kv = {
       // déjà parti. Une seule date, jamais dans le passé — une « planification »
       // rétroactive serait une écriture antidatée, pas un plan.
       geplantFuer: geplant,
-      uebergabeArt: ueb === "abgelegt" ? "depot" : ueb === "persoenlich" ? "direkt" : (clean(uebergabeArt) || "direkt"),
-      ...(ueb ? { uebergabe: ueb } : {}), ...(ueb === "abgelegt" ? { ablageOrt: ort } : {}),   // HOTFIX ausgabe-art
+      uebergabeArt: ueb === "abgelegt" ? "depot" : ueb === "persoenlich" ? "direkt" : (clean(uebergabeArt) || "direkt"), ...(ueb ? { uebergabe: ueb } : {}), ...(ueb === "abgelegt" ? { ablageOrt: ort } : {}),   // HOTFIX ausgabe-art
       zustand: clean(zustand) || "einsatzbereit", notiz: clean(notiz) || null,
       ts: new Date().toISOString(), ...(ruf ? { clientRequestId: ruf } : {}),   // K12
     };
