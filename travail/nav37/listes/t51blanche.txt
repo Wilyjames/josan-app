@@ -1,0 +1,14 @@
+src/modules/material/__tests__/r35-m1-artikel-code-eindeutig.test.js
+src/modules/schale/__tests__/mod-navigation-1111-zeitumstellung-fuseau.test.js
+src/modules/stammdaten/__tests__/perf-stamm-1111/stamm-oeffnen-browser.test.js
+src/modules/verwaltung/__tests__/helfer-standard-meldung-10.test.js
+src/modules/zeitbefund/__tests__/z5-le-jour-vient-de-l-hote.test.js
+src/__tests__/datenschutz/w1a-datenschutz.test.js
+src/__tests__/lauf4/banc-vergleich.test.js
+src/__tests__/lauf4/compteurs-neufs.test.js
+src/__tests__/lauf4/leser-anker-dossier.test.js
+src/__tests__/lauf4/portes-menage.test.js
+src/__tests__/n298-registre-ausloeser.test.js
+src/__tests__/n340-zwei-fragen-eine-nummer.test.js
+src/__tests__/qcm-f8-prod-sicherungen-ausserhalb.test.js
+src/__tests__/t10-gs-rueckweg-la-cause-des-22-rouges.test.js
