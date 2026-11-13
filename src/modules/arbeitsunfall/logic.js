@@ -44,16 +44,24 @@ export function jetztLokal(d = new Date()) {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
 }
 
-/** Les cloches d'une déclaration : Verwaltung et Einsatzleitung, SANS rien de médical. */
+/** Les cloches d'une déclaration : Verwaltung et Einsatzleitung, SANS rien de médical.
+ *  CIBLES (train 37, M1.ba-19) : chaque `ziel` nomme une vue Disposition qui EXISTE et
+ *  que le profil destinataire a dans son allow (roles.js) — banc
+ *  interaktion.notif-ziele-existent ② ③.
+ *   - Verwaltung → view « medizinisch » : c'est l'écran où le Verbandbuch est rendu
+ *     (VerwaltungBereich, case "medizinisch"). Plus de `tab` : « tab » est l'espace
+ *     des onglets Mitarbeiter, pas celui de la Disposition.
+ *   - Einsatzleitung → view « plan » : « Einsatz prüfen » se fait dans la Planung ;
+ *     « dispo » n'est pas une vue, et « plan » est dans STATS_BASE, donc ouvrable. */
 export function unfallGlocken(r) {
   if (!r || !r.id) return [];
   const wann = r.unfall_am ? wannText(r.unfall_am) : "";
   const text = [r.ma_name || "Ein Mitarbeiter", r.baustelle || "", wann].filter(Boolean).join(" · ");
   return [
     { an: "dispo:verwaltung", typ: "arbeitsunfall", prioritaet: "wichtig", id: `arbeitsunfall:${r.id}:verwaltung`,
-      titel: "Arbeitsunfall gemeldet", text: text + " — Eintrag im Verbandbuch", ziel: { view: "verwaltung", tab: "verbandbuch" } },
+      titel: "Arbeitsunfall gemeldet", text: text + " — Eintrag im Verbandbuch", ziel: { view: "medizinisch" } },
     { an: "dispo:einsatzleiter", typ: "arbeitsunfall", prioritaet: "wichtig", id: `arbeitsunfall:${r.id}:einsatzleiter`,
-      titel: "Arbeitsunfall gemeldet", text: text + " — bitte Einsatz prüfen", ziel: { view: "dispo" } },
+      titel: "Arbeitsunfall gemeldet", text: text + " — bitte Einsatz prüfen", ziel: { view: "plan" } },
   ];
 }
 
