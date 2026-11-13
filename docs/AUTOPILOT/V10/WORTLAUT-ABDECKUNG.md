@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-11-13 21:02.
+Compile le 2026-11-14 00:11.
 
 ## Le compte
 
@@ -228,7 +228,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 61 | LN : PAS DE VORSCHLAG SANS UPLOAD — ZEITRAUM PAR LE SAKRA — | code | R2 | 3 | — |
 | 62 | LA WOCHEN-ÜBERSICHT OFFRE LE FUTUR SANS FIN. | code+dossier | R8 | 1 | R08 |
 | 63 | LES STATUTS REMONTENT AUSSI DANS LES LOHNS. | Revier seul | R1 | 0 | — |
-| 64 | KRANK PAYÉ UNIQUEMENT EN VOLLZEIT — URLAUB 12/24 JOURS. TRÈS IMPORTANT. | code | R4 | 5 | — |
+| 64 | KRANK PAYÉ UNIQUEMENT EN VOLLZEIT — URLAUB 12/24 JOURS. TRÈS IMPORTANT. | code | R4 | 4 | — |
 | 65 | LE NOUVEAU TEMPLATE DE LOHN REMPLACE COMPLÈTEMENT L'ANCIEN. | code | R1 | 3 | — |
 | 66 | UN BLOC DÉDIÉ AUX TEMPLATES/PDF — APRÈS LE MODULE LOHN. | Revier seul | R1 | 0 | — |
 | 67 | ENCHAÎNER TOUS LES BLOCS SANS S'ARRÊTER. | Revier seul | METHODE-v10 | 0 | — |
@@ -706,4 +706,4 @@ aller lire, et le compte ne doit pas monter en silence.
 | 557 | L'ACCUEIL EST CHALEUREUX — AU TÉLÉPHONE COMME AU BUREAU, UNE PAGE QUI DONNE ENVIE, PAS UN MUR DE TÂCHES. Reçu l | code | — | 1 | — |
 | 558 | RIEN N'EXISTE POUR LE MITARBEITER AVANT « PLAN SENDEN » ; UN SEUL BOUTON « WOCHENPLAN BESTÄTIGEN », QUI APRÈS U | code | — | 5 | — |
 | 559 | OPUS 5.5 EST PERMIS ; LA CLAUSE 548 EST LEVÉE. Reçu le 06.11.2026. ① Une fenêtre, un agent ou une session de tr | aucune | — | 0 | — |
-| 560 | ÜZ PAR JOUR GARDÉE ; CLOCHES LOHN AU SEUL PROFIL LOHN (+ MASTER). Reçu le 07.11.2026. ① Le Zuschlag ÜZ de 25 % | code | — | 6 | — |
+| 560 | ÜZ PAR JOUR GARDÉE ; CLOCHES LOHN AU SEUL PROFIL LOHN (+ MASTER). Reçu le 07.11.2026. ① Le Zuschlag ÜZ de 25 % | code | — | 5 | — |

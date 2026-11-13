@@ -192,3 +192,19 @@ describe("hotfix ArbZG GF — au plus 4 jours de suite (client, outil)", () => {
     expect(await O.folgenPruefen(l("b", "Main", "2026-11-16"), da("a", "Main", "2026-11-12", "2026-11-13", "2026-11-14", "2026-11-15", "2026-11-16"))).toEqual([]);
   });
 });
+
+describe("hotfix PAUSE — la porte du client : greatest(légale, paie), la règle du serveur 432660", () => {
+  it("arbzgArbeitsMinuten(brut) : ≥ 600 → 60 ; > 540 → 45 ; > 360 → 30 ; un 2e argument (net du plan) est ignoré", async () => {
+    const { arbzgArbeitsMinuten } = await import("../../lib/arbzg.js");
+    expect([300, 360, 361, 540, 541, 599, 600, 660, 720].map((x) => arbzgArbeitsMinuten(x))).toEqual([300, 360, 331, 510, 496, 554, 540, 600, 660]);
+    expect(arbzgArbeitsMinuten(660, 640)).toBe(600);
+    expect(arbzgArbeitsMinuten(660, 500)).toBe(600);
+  });
+  it("07–18 passe la porte (paie 600) ; 06–18 est refusé (660)", () => {
+    const tag = (uhr) => { const b = emptyBlock(); b.titles[0] = "P-PAUSE"; b.days[0] = { ...b.days[0], uhrzeit: uhr, status: "Erfolgreich" };
+      b.pers = [{ perDay: Array.from({ length: 7 }, (_, d) => (d === 0 ? { funktion: "100 SI", gemeldet: NAME, abgerechnet: "", auto: "" } : { funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) }];
+      return { tag: "16.11-22.11.26", monday: new Date(2026, 10, 16).toISOString(), blocks: [b] }; };
+    expect(T.arbzgSchreibPruefung({ neu: tag("07:00-18:00") }).verstoesse).toEqual([]);
+    expect(T.arbzgSchreibPruefung({ neu: tag("06:00-18:00") }).verstoesse.map((v) => v.regeln)).toEqual([["tag_plafond"]]);
+  });
+});

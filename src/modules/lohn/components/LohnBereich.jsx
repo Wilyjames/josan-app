@@ -21,7 +21,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { NUR_SUIVI_ROLLEN } from "../rechte.js";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query"; import LohnPostfach from "./LohnPostfach.jsx"; import { lohnPostfachAn } from "../lohnPostfach.js"; import { readFromKarte, schalterAn } from "../../../data/backendFlag.js"; // M2.reste-non-fait 12.11 : Wortlaut 525 Lohn-Postfach, AUS postfach:lohn (collé)
-import { tt } from "../../../i18n.js"; import RechnungsausgangImport from "./RechnungsausgangImport.jsx";   // G1 (Proprietaire 09.11.2026)
+import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt } from "../../../i18n.js"; import RechnungsausgangImport from "./RechnungsausgangImport.jsx";   // G1 (Proprietaire 09.11.2026)
 import { clean, euroTausend as euro, fmtH, gleicherName, namensSchluessel, rund2 } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
 import { dateLabel, monthKey, monthLabel, dayDate, DAYS_S, heuteIso, berlinDatum } from "../../../lib/dates.js";
 // 04.09.2026, scénario S34 — « die Waisenzeile, die ihren Namen behält ». La
@@ -2761,7 +2761,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
      (7 cit., KONTROLLE) et `hoch474-lohnauto` (4 cit., V3) demandent la MÊME
      valeur, comme `BilanzSchirm.jsx:39`. Une seule pose. */
   return (
-    <div className="rf-lohn-auto" data-anker="lohnauto">
+    <div className="rf-lohn-auto" data-anker="lohnauto"><ZentraleKopf anker="lohn-zentrale" titel="Lohn & Gehalt" />
       {/* 05.09.2026 — `lohn-bar` n'ajoute qu'un ancrage : la barre garde
           `plan-toolbar` et `seg2` (les sondes les lisent). La règle de
           territoire donne au pouce ses 44 px et fait passer la recherche

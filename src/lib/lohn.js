@@ -1,4 +1,4 @@
-import { clean, gleicherName, parseHM, rund2 } from "./format.js"; import { einsatzWeltGeaendert } from "./einsatzWelt.js"; import { PAUSE_AUS_SCHICHTMODELL, schichtmodellPauseMin, schichtPausenTafel, zuschlagStundenOpt } from "./lnOptimierung.js"; import { lnTag, lnOptAb } from "./lnAbgleich.js"; import { schalterAn as lohnFlagAn } from "../data/backendFlag.js";   // 09.11.2026 · LN-OPTIMIERUNG ③ ④ ⑤
+import { clean, gleicherName, parseHM, rund2 } from "./format.js"; import { einsatzWeltGeaendert } from "./einsatzWelt.js"; import { PAUSE_AUS_SCHICHTMODELL, schichtmodellPauseMin, schichtPausenTafel, zuschlagStundenOpt, satzFunktionAm } from "./lnOptimierung.js"; import { lnTag, lnOptAb } from "./lnAbgleich.js"; import { schalterAn as lohnFlagAn } from "../data/backendFlag.js"; import { lohnEntscheidAn, LOHN_ENTSCHEIDE_SCHALTER } from "./lohnEntscheide1111.js";   // 09.11.2026 · LN-OPTIMIERUNG ③ ④ ⑤
 import { revDate, isoDay, minutenSeitBasis, berlinTag, berlinTeile, berlinInstant, datesSchalterAn, MINUTEN_BERLIN } from "./dates.js";   // audit-1111 ⑦ : la lecture murale de Berlin (interrupteur AUS)
 import { ROLLEN_DEF } from "./roles.js";
 import { mitStandardStammdaten, ausgeschiedenerStamm } from "./stammdaten.js";
@@ -666,24 +666,6 @@ export const geldLinie=(eur)=>rund2(eur);
 export const einsatzAnzeigeTotal=(L)=>{
   const liste=((L&&L.zu&&L.zu.list)||(L&&L.zuschlaege&&L.zuschlaege.list)||[]);
   return geldLinie(geldLinie((L&&L.grund)||0)+liste.reduce((s,z)=>s+geldLinie(z.eur),0));};
-// ============================================================
-//  07.11.2026 · MINEURS PAIE m6 (AUDIT-lohn C7) — L'ÜZ SE JUGE PAR JOUR.
-//  KONFORMITAET.md (04.11) : « ÜZ 25 % über 8 h netto je Tag » ; le type s'appelle « nach X h/Tag ». Le moteur jugeait
-//  chaque Einsatz seul : 06–12 + 13–19 le même jour = 12 h nettes, 0 h d'ÜZ. `mitUezTagesVorlauf` rend des COPIES
-//  portant `uezVorlaufMin` : les minutes nettes de la même personne, le même jour civil, dans les Einsätze qui
-//  commencent avant (ordre : jour, début, id). L'ÜZ du jour tombe ainsi sur ses dernières heures, une seule fois.
-//  Sans ce champ (appelant pas encore branché), le calcul reste celui d'un Einsatz seul.
-// ============================================================
-const _uezTag=(e)=>{const d=e&&e.date;if(d instanceof Date&&!isNaN(d))return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;const s=String(d||"").slice(0,10);return/^\d{4}-\d{2}-\d{2}$/.test(s)?s:"";};
-export function mitUezTagesVorlauf(einsaetze,netVon=null){   // `netVon(e)` : le net PAYÉ (Ist, abrechnung) quand l'appelant le connaît
-  const liste=(einsaetze||[]).map((e,i)=>({e,i,tag:_uezTag(e),wer:String((e&&(e.maId||e.name))||"").trim().toLowerCase(),ab:parseHM(e&&e.von)}));
-  const ord=[...liste].sort((x,y)=>x.wer<y.wer?-1:x.wer>y.wer?1:x.tag<y.tag?-1:x.tag>y.tag?1:((x.ab??0)-(y.ab??0))||String((x.e&&x.e.id)||"").localeCompare(String((y.e&&y.e.id)||""))||x.i-y.i);
-  const out=new Array(liste.length);let key="",sum=0;
-  for(const x of ord){if(!x.e||typeof x.e!=="object"){out[x.i]=x.e;continue;}const k=x.wer+"|"+x.tag;if(k!==key){key=k;sum=0;}
-    const nv=netVon?netVon(x.e):null;const net=(Number.isFinite(+nv)&&nv!=null?+nv:0)||+x.e.net||((x.e.von&&x.e.bis)?netMinutes(x.e.von,x.e.bis,x.e.date||null):0)||0;
-    out[x.i]=x.tag&&x.wer?{...x.e,uezVorlaufMin:sum}:x.e;sum+=Math.max(0,net);}
-  return out;
-}
 export function zuschlaegeFuer(sd,e,date,rate){
   const Z=(sd&&sd.zuschlaege)||ZUSCHLAG_DEF;
   if(!e.von||!e.bis||!rate||!e.net)return{list:[],sum:0};
@@ -878,7 +860,7 @@ export function lohnVoll(sd,e,date,istRec,opts=null){ const w=(!(opts&&opts.scha
   // n'est en vigueur ce jour-là : sans version, pas un centime ne bouge. Le
   // barème daté se pose APRÈS `lohnStamm`, pour qu'un homme parti garde ses
   // versions datées par-dessus la ligne que le registre des départs a gardée.
-  const rate=id?rateFor(sdZumTag(st.sd,date),id,e.funktion):0;
+  const rate=id?rateFor(sdZumTag(st.sd,date),id,satzFunktionAm(st.sd,m,e.funktion,date)):0;   // 11.11.2026 · ENTSCHEID (F) : ab 01.10.2026 der Satz der Lohngruppe des Vertrags (lib/lnOptimierung.js ⑧) ; ohne Lohngruppe e.funktion, wie bisher
   if(!w.lohn)return{rate,grund:0,zu:{list:[],sum:0},total:0,wirk:w,net:0,ist:false,von:e.von,bis:e.bis};
   const {e:eff,ist:useIst}=istEinsatz(e,istRec,date);
   const grund=eff.net/60*rate;
@@ -1093,7 +1075,7 @@ const minOk=(s)=>!REVUE_LIB||+((/^\d{1,2}[:.](\d{2})/.exec(clean(s))||[])[1]||0)
 
 export function netMinutes(von,bis,datum,pauseQuelle){const a=parseHM(von),b=parseHM(bis);   // LN-OPTIMIERUNG ③ : `pauseQuelle` — die Pause des Plans (Minuten oder Uhrzeit-Zelle « … P45 »)
   if(!echteUhrzeit(a)||!echteUhrzeit(b)||!minOk(von)||!minOk(bis))return 0;
-  let d=b-a;if(d===0||(d===1440&&lohnSchalterAn(NETMIN_24H_NULL)))return 0;if(d<0)d+=1440;const s=datum?minutenSeitBasis(datum,0,a):null,e=datum?minutenSeitBasis(datum,b<=a?1:0,b):null;if(s!=null&&e!=null&&e>s)d=e-s;
+  let d=b-a;if(d===0||(d===1440&&lohnSchalterAn(NETMIN_24H_NULL)))return 0;if(d<0)d+=1440;const uhr=uhrzeitStattGelebt(datum);const s=datum&&!uhr?minutenSeitBasis(datum,0,a):null,e=datum&&!uhr?minutenSeitBasis(datum,b<=a?1:0,b):null;if(s!=null&&e!=null&&e>s)d=e-s;   /* 11.11.2026 · ENTSCHEID (C) : ab 01.10.2026 die UHRZEIT (bis − von − Pause), nicht die gelebte Zeit — `uhrzeitStattGelebt` */
   return Math.max(0,d-pauseFuerSchicht(von,bis,d,datum,pauseQuelle));}
 // AUDIT G10 — `maByName(sd || {}, …)` est écrit à DEUX endroits (l'export
 // DATEV et le calcul du mois) : les auteurs attendaient de cette fonction
@@ -1419,10 +1401,10 @@ export function zuschlagBasisAm(sd,maId,datum,satz){
  *  le jour `d` qui la porte. Sans `base` exploitable : la lecture d'horloge
  *  d'avant, sur `brut` minutes. */
 export function gelebteMinuten(base,a,b0,brut,versatz){   // ZF-01 (06.11.2026) : `versatz` — l Ist commence au jour VÉCU (±1 jour du plan, `istTagVersatz`) ; sans lui, rien ne bouge
-  const vt=versatz===1||versatz===-1?versatz:0;{const gb=datesSchalterAn(MINUTEN_BERLIN)?gelebteBerlin(base,a,b0,vt):null;if(gb)return gb;}/* audit-1111 ⑦ : interrupteur lohn:minuten_seit_basis_berlin (AUS) — EIN = heures murales de BERLIN */   // 05.11.2026 · D19-G1 (Lohn-Monatswechsel 2,8 s) : gemerkt je (Instant, a, b0, brut) — die AZK-Kette fragt dieselbe Schicht dutzendfach ; `d` ist EIN Datum je Kalendertag (gelesen werden nur getDay/isoDay), nur gelesen, nie verändert
-  const k=base instanceof Date&&!isNaN(base)?base.getTime()+"|"+a+"|"+b0+"|"+brut+(vt?"|"+vt:""):null;const alt=k!=null?GELEBT_MERK.get(k):undefined;if(alt)return alt;const out=[];const merk=()=>{if(k!=null){if(GELEBT_MERK.size>=2000)GELEBT_MERK.clear();GELEBT_MERK.set(k,out);}return out;};
-  const von=base?minutenSeitBasis(base,vt,a):null;
-  const bis=base?minutenSeitBasis(base,vt+(b0<=a?1:0),b0):null;
+  const vt=versatz===1||versatz===-1?versatz:0;   // 05.11.2026 · D19-G1 (Lohn-Monatswechsel 2,8 s) : gemerkt je (Instant, a, b0, brut) — die AZK-Kette fragt dieselbe Schicht dutzendfach ; `d` ist EIN Datum je Kalendertag (gelesen werden nur getDay/isoDay), nur gelesen, nie verändert
+  const uhr=uhrzeitStattGelebt(base);{const gb=!uhr&&datesSchalterAn(MINUTEN_BERLIN)?gelebteBerlin(base,a,b0,vt):null;if(gb)return gb;}/* audit-1111 ⑦ (AUS) — la décision C passe devant */ const k=base instanceof Date&&!isNaN(base)?base.getTime()+"|"+a+"|"+b0+"|"+brut+(vt?"|"+vt:"")+(uhr?"|u":""):null;const alt=k!=null?GELEBT_MERK.get(k):undefined;if(alt)return alt;const out=[];const merk=()=>{if(k!=null){if(GELEBT_MERK.size>=2000)GELEBT_MERK.clear();GELEBT_MERK.set(k,out);}return out;};   // 11.11.2026 · ENTSCHEID (C) : ab 01.10.2026 die Minuten der UHR (die Lesung ohne Datum, Tag des Kalenders) — wie netMinutes
+  const von=base&&!uhr?minutenSeitBasis(base,vt,a):null;
+  const bis=base&&!uhr?minutenSeitBasis(base,vt+(b0<=a?1:0),b0):null;
   if(von==null||bis==null||bis<=von){let dk=null,dd=null;
     for(let i=0;i<brut;i++){const tag=vt+Math.floor((a+i)/1440);if(base&&tag!==dk){dk=tag;dd=new Date(base.getFullYear(),base.getMonth(),base.getDate()+tag);}
       out.push({t:(a+i)%1440,d:base?dd:null});}
@@ -1491,11 +1473,37 @@ export const MINDEST_PFLICHT_AB = "2026-10-22";
 //  Zustand wie `setPausenregelAb` (normSd setzt ihn, mitPausenregelAb stellt ihn wieder her) ; `var` : lesbar vor
 //  der Auswertung dieser Zeilen (undefined = Standard).
 // ============================================================
-var SCHICHT_PAUSEN_SD, PAUSE_MODELL_AB_SD;
-export function setSchichtmodellPausen(sd){SCHICHT_PAUSEN_SD=sd&&sd.schichtPausen?schichtPausenTafel(sd):null;PAUSE_MODELL_AB_SD=sd&&(sd.pauseSchichtmodellAb||sd.lnAbgleichAb)?lnOptAb(sd,"pauseSchichtmodellAb"):null;einsatzWeltGeaendert("schichtPausen",JSON.stringify(SCHICHT_PAUSEN_SD||null)+"|"+String(PAUSE_MODELL_AB_SD));}
-export function schichtmodellZustand(z){if(z===undefined)return[SCHICHT_PAUSEN_SD,PAUSE_MODELL_AB_SD];SCHICHT_PAUSEN_SD=z[0];PAUSE_MODELL_AB_SD=z[1];einsatzWeltGeaendert("schichtPausen",JSON.stringify(SCHICHT_PAUSEN_SD||null)+"|"+String(PAUSE_MODELL_AB_SD));return z;}
+var SCHICHT_PAUSEN_SD, PAUSE_MODELL_AB_SD, UHRZEIT_AB_SD;   // UHRZEIT_AB_SD : 11.11.2026 · ENTSCHEID (C), `sd.uhrzeitStattGelebtAb` (normSd setzt ihn, mitPausenregelAb stellt ihn wieder her)
+export function setSchichtmodellPausen(sd){SCHICHT_PAUSEN_SD=sd&&sd.schichtPausen?schichtPausenTafel(sd):null;PAUSE_MODELL_AB_SD=sd&&(sd.pauseSchichtmodellAb||sd.lnAbgleichAb)?lnOptAb(sd,"pauseSchichtmodellAb"):null;UHRZEIT_AB_SD=sd&&(sd.uhrzeitStattGelebtAb||sd.lnAbgleichAb)?{uhrzeitStattGelebtAb:sd.uhrzeitStattGelebtAb,lnAbgleichAb:sd.lnAbgleichAb}:null;einsatzWeltGeaendert("schichtPausen",JSON.stringify(SCHICHT_PAUSEN_SD||null)+"|"+String(PAUSE_MODELL_AB_SD)+"|"+JSON.stringify(UHRZEIT_AB_SD||null));}
+export function schichtmodellZustand(z){if(z===undefined)return[SCHICHT_PAUSEN_SD,PAUSE_MODELL_AB_SD,UHRZEIT_AB_SD];SCHICHT_PAUSEN_SD=z[0];PAUSE_MODELL_AB_SD=z[1];UHRZEIT_AB_SD=z[2];einsatzWeltGeaendert("schichtPausen",JSON.stringify(SCHICHT_PAUSEN_SD||null)+"|"+String(PAUSE_MODELL_AB_SD)+"|"+JSON.stringify(UHRZEIT_AB_SD||null));return z;}
 export const pauseSchichtmodellAb=()=>PAUSE_MODELL_AB_SD||lnOptAb(null,"pauseSchichtmodellAb");
 function pauseFuerSchicht(von,bis,brutto,datum,quelle){
   if(PAUSE_AUS_SCHICHTMODELL&&datum!=null&&datum!==""){const t=lnTag(datum);
     if(t&&t>=pauseSchichtmodellAb()){const p=schichtmodellPauseMin(von,bis,{quelle,tafel:SCHICHT_PAUSEN_SD||null});if(p!=null&&p>=0&&p<brutto)return p;}}
   return pauseMinFor(brutto,datum);} export const NETMIN_24H_NULL="lohn:netminutes_24h_null"; export const LNW_ZUSCHLAEGE_WIE_PAIE="lohn:lnw_zuschlaege_wie_paie",LNW_BIS_2400="lohn:lnw_bis_2400",RENTABILITAET_WIE_PAIE="lohn:rentabilitaet_wie_paie"; let LOHN_SCHALTER=null; export function lohnSchalterLeserSetzen(fn){LOHN_SCHALTER=typeof fn==="function"?fn:null;} export function lohnSchalterAn(name){try{return (LOHN_SCHALTER||lohnFlagAn)(name)===true;}catch{return false;}} const GELEBT_BERLIN_MERK=new Map(); function gelebteBerlin(base,a,b0,vt){ if(!(base instanceof Date)||isNaN(base))return null; const bt=berlinTeile(base);const n0=bt&&berlinInstant(bt.jahr,bt.monat,bt.tag);if(!n0)return null; const von=minutenSeitBasis(base,vt,a),bis=minutenSeitBasis(base,vt+(b0<=a?1:0),b0); if(von==null||bis==null||bis<=von)return null; const k=n0.getTime()+"|"+von+"|"+bis;const alt=GELEBT_BERLIN_MERK.get(k);if(alt)return alt; const out=[];let dk="",dd=null,tz=null,tzBis=-Infinity; for(let i=von;i<bis;i++){const ms=n0.getTime()+i*60000; if(ms>=tzBis){const p=berlinTeile(new Date(ms));tz={ms,min:p.stunde*60+p.minute,jahr:p.jahr,monat:p.monat,tag:p.tag};tzBis=ms+(60-p.minute)*60000;}/* une lecture Intl par heure : un changement d heure tombe toujours sur une heure pleine */ const m=tz.min+Math.round((ms-tz.ms)/60000);const key=tz.jahr+"-"+tz.monat+"-"+tz.tag; if(key!==dk){dk=key;dd=new Date(tz.jahr,tz.monat-1,tz.tag);} out.push({t:m,d:dd});} if(GELEBT_BERLIN_MERK.size>=2000)GELEBT_BERLIN_MERK.clear();GELEBT_BERLIN_MERK.set(k,out);return out;}   /* audit-1111 L02/L01/L03/⑩/⑦ (interrupteurs AUS) : fiches docs/schalter/lohn-*.md ; lu par backendFlag.schalterAn importé ici (plus d import lohn.js dans backendFlag : cycle) ; le setter ne sert qu aux bancs */
+// ============================================================
+//  07.11.2026 · MINEURS PAIE m6 (AUDIT-lohn C7) — L'ÜZ SE JUGE PAR JOUR.
+//  KONFORMITAET.md (04.11) : « ÜZ 25 % über 8 h netto je Tag » ; le type s'appelle « nach X h/Tag ». Le moteur jugeait
+//  chaque Einsatz seul : 06–12 + 13–19 le même jour = 12 h nettes, 0 h d'ÜZ. `mitUezTagesVorlauf` rend des COPIES
+//  portant `uezVorlaufMin` : les minutes nettes de la même personne, le même jour civil, dans les Einsätze qui
+//  commencent avant (ordre : jour, début, id). L'ÜZ du jour tombe ainsi sur ses dernières heures, une seule fois.
+//  Sans ce champ (appelant pas encore branché), le calcul reste celui d'un Einsatz seul.
+// ============================================================
+const _uezTag=(e)=>{const d=e&&e.date;if(d instanceof Date&&!isNaN(d))return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;const s=String(d||"").slice(0,10);return/^\d{4}-\d{2}-\d{2}$/.test(s)?s:"";};
+export function mitUezTagesVorlauf(einsaetze,netVon=null){   // `netVon(e)` : le net PAYÉ (Ist, abrechnung) quand l'appelant le connaît
+  const liste=(einsaetze||[]).map((e,i)=>({e,i,tag:_uezTag(e),wer:String((e&&(e.maId||e.name))||"").trim().toLowerCase(),ab:parseHM(e&&e.von)}));
+  const ord=[...liste].sort((x,y)=>x.wer<y.wer?-1:x.wer>y.wer?1:x.tag<y.tag?-1:x.tag>y.tag?1:((x.ab??0)-(y.ab??0))||String((x.e&&x.e.id)||"").localeCompare(String((y.e&&y.e.id)||""))||x.i-y.i);
+  const out=new Array(liste.length);let key="",sum=0;
+  for(const x of ord){if(!x.e||typeof x.e!=="object"){out[x.i]=x.e;continue;}const k=x.wer+"|"+x.tag;if(k!==key){key=k;sum=0;}
+    const nv=netVon?netVon(x.e):null;const net=(Number.isFinite(+nv)&&nv!=null?+nv:0)||+x.e.net||((x.e.von&&x.e.bis)?netMinutes(x.e.von,x.e.bis,x.e.date||null):0)||0;
+    out[x.i]=x.tag&&x.wer?{...x.e,uezVorlaufMin:sum}:x.e;sum+=Math.max(0,net);}
+  return out;
+}
+
+/** 11.11.2026 · ENTSCHEID DES INHABERS (C), interrupteur `lohn:entscheide_1111_uhrzeit` (AUS par défaut = le temps vécu
+ *  d'aujourd'hui, partout ; docs/schalter/lohn-entscheide-1111.md) — LA NUIT DU CHANGEMENT D'HEURE SE PAIE EN HEURE D'HORLOGE, pour les
+ *  Schichten à partir du 01.10.2026 (`sd.uhrzeitStattGelebtAb`, Standard lib/lnAbgleich.js#LN_OPT_FELD_STANDARD) :
+ *  bis − von − Pause. Remplace, pour ces jours-là seulement, la décision du 21.10 (temps vécu, 455 bis) ; avant le
+ *  01.10.2026, rien ne bouge. Un jour illisible garde la lecture d'avant. `function` : lue par netMinutes, plus haut. */
+export function uhrzeitStattGelebtAb(){return lnOptAb(UHRZEIT_AB_SD||null,"uhrzeitStattGelebtAb");}
+function uhrzeitStattGelebt(datum){if(datum==null||datum===""||!lohnEntscheidAn(LOHN_ENTSCHEIDE_SCHALTER.uhrzeit))return false;const t=lnTag(datum);return !!t&&t>=uhrzeitStattGelebtAb();}

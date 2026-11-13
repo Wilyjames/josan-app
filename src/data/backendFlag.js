@@ -400,4 +400,4 @@ export function schalterAnGemerkt(domain) {
   if (konfig) return konfig[domain] === "an";
   if (!GEMERKTE_SCHALTER.includes(domain)) return false;
   try { return typeof localStorage !== "undefined" && JSON.parse(localStorage.getItem(GEMERKT_KEY) || "{}")[domain] === "an"; } catch { return false; }
-} import { datesSchalterLeserSetzen } from "../lib/dates.js"; datesSchalterLeserSetzen(schalterAn);   // audit-1111 lot 2 ⑦ : dates.js reçoit le lecteur (`lohn:minuten_seit_basis_berlin`, AUS par défaut)
+} import { datesSchalterLeserSetzen } from "../lib/dates.js"; datesSchalterLeserSetzen(schalterAn); import { lohnEntscheideQuelle } from "../lib/lohnEntscheide1111.js"; lohnEntscheideQuelle(schalterAn);   // 11.11.2026 · ENTSCHEIDE DES INHABERS (m2/lohn-entscheide-1111) : die Schalter `lohn:entscheide_1111_*` (src/lib/lohnEntscheide1111.js, rein) lesen `read_from` über `schalterAn` — nur "an" schaltet EIN ; Fiche docs/schalter/lohn-entscheide-1111.md

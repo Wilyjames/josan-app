@@ -47,7 +47,7 @@ describe("⑨ l'état global des pauses ne fuit pas d'un calcul à l'autre", () 
   });
   it("setSchichtmodellPausen(null) : rien, et la date standard", () => {
     setSchichtmodellPausen(null);
-    expect(schichtmodellZustand()).toEqual([null, null]);
+    expect(schichtmodellZustand()).toEqual([null, null, null]);   // D13 (décision C) : 3e élément UHRZEIT_AB_SD, null lui aussi
     expect(pauseSchichtmodellAb()).toBe(LN_OPT_AB);
   });
 });

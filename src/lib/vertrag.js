@@ -38,15 +38,6 @@ export const vertragsart = (id) => VERTRAGSARTEN.find((v) => v.id === id) || nul
 export const istVollzeit = (ma) => String((ma && ma.vertrag) || "").startsWith("vollzeit");
 export const istTeilzeit = (ma) => String((ma && ma.vertrag) || "").startsWith("teilzeit");
 export const krankBezahlt = (ma) => istVollzeit(ma);
-// 07.11.2026 · MINEURS PAIE (AUDIT-lohn FIN) — EFZG §3 Abs. 3 : « Der Anspruch … entsteht nach vierwöchiger
-// ununterbrochener Dauer des Arbeitsverhältnisses ». Le Büro l'appliquait seul (L-B2) ; n°179 veut la même règle
-// des deux côtés. Eintritt 01.10 → droit le 29.10 (Eintritt + 28 jours). Sans Eintritt ou sans date : pas de Wartezeit.
-const _isoJour = (v) => { const s = String(v || "").slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : ""; };
-export function krankInWartezeit(ma, iso) {
-  const t = _isoJour(iso), ein = _isoJour(ma && ma.eintritt); if (!t || !ein) return false;
-  const d = new Date(ein + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + 28);
-  return t < d.toISOString().slice(0, 10);
-}
 // r33 · 27.10.2026 — LA COLONNE « Urlaub/J. » DES STAMMDATEN N'AVAIT AUCUN
 // EFFET. Elle écrit `ma.urlaubTage` (le droit annuel saisi pour CETTE
 // personne), et plus aucun écran ne le lisait depuis l'audit du 06.08 : la
@@ -227,8 +218,7 @@ export function upRegelNeu(sd, datum) {
 //  standard (UP payée pour tous), même recalculé. `datum` = le jour de la
 //  catégorie (ISO) ; sans date, la règle en vigueur.
 export function absenzBezahlt(sd, ma, kategorieId, datum) {
-  ma = maVertragAm(ma, datum);   // L-M9 : le Krank du jour suit le contrat du jour
-  if (kategorieId === "krank" && lohnMineurAn(LOHN_MINEURS.WARTEZEIT_KRANK) && krankInWartezeit(ma, datum)) return false;   // EFZG §3 Abs. 3 : la loi passe avant la grille — D1 : sous lohn:wartezeit_krank_baustelle seulement
+  ma = maVertragAm(ma, datum); if (kategorieId === "krank" && lohnMineurAn(LOHN_MINEURS.WARTEZEIT_KRANK) && krankInWartezeit(ma, datum)) return false;   // L-M9 : le Krank du jour suit le contrat du jour · EFZG §3 Abs. 3 : la loi passe avant la grille — D1 : sous lohn:wartezeit_krank_baustelle seulement
   const vertrag = String((ma && ma.vertrag) || "");
   const regel = sd && sd.absenzRegeln && sd.absenzRegeln[vertrag];
   if (regel && regel[kategorieId] != null) return !!regel[kategorieId];
@@ -326,3 +316,12 @@ export function urlaubOhneVertragUnbezahlt() {
   try { return uovSchalterAn(URLAUB_OHNE_VERTRAG_SCHALTER) === true; } catch { return false; }
 }
 export function urlaubOhneVertragUnbezahltSetzen(an) { URLAUB_OHNE_VERTRAG_UNBEZAHLT = an == null ? undefined : !!an; } export const VERTRAGWECHSEL_RUECKWIRKEND = "lohn:vertragwechsel_rueckwirkend"; let VERTRAG_SCHALTER = null; export function vertragSchalterLeserSetzen(fn) { VERTRAG_SCHALTER = typeof fn === "function" ? fn : null; } export function vertragSchalterAn(name) { try { return (VERTRAG_SCHALTER || uovSchalterAn)(name) === true; } catch { return false; } }   // audit-1111 L20 (interrupteur AUS, fiche docs/schalter/lohn-vertragwechsel-rueckwirkend.md) : lu par uovSchalterAn (déjà importé : aucun cycle backendFlag ↔ vertrag) ; le setter ne sert qu aux bancs
+// 07.11.2026 · MINEURS PAIE (AUDIT-lohn FIN) — EFZG §3 Abs. 3 : « Der Anspruch … entsteht nach vierwöchiger
+// ununterbrochener Dauer des Arbeitsverhältnisses ». Le Büro l'appliquait seul (L-B2) ; n°179 veut la même règle
+// des deux côtés. Eintritt 01.10 → droit le 29.10 (Eintritt + 28 jours). Sans Eintritt ou sans date : pas de Wartezeit.
+const _isoJour = (v) => { const s = String(v || "").slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : ""; };
+export function krankInWartezeit(ma, iso) {
+  const t = _isoJour(iso), ein = _isoJour(ma && ma.eintritt); if (!t || !ein) return false;
+  const d = new Date(ein + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + 28);
+  return t < d.toISOString().slice(0, 10);
+}
