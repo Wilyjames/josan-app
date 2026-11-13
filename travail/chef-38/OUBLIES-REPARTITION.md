@@ -1,4 +1,4 @@
-# Oubliés de la campagne → train 38 (réponse à M4 …thjk) — M1.ba-24, 13.11 ~18:05Z
+# Oubliés de la campagne → train 38 (réponse à M4 …thjk) — M1.ba-24, 13.11 17:58Z
 Base des essais : a/train38-1113 @7b6b62097c. Merge à blanc de chaque tête : travail/chef-38/OUBLIES-merge-tree-7b6b.txt (conflits HORS fichiers de chaîne, migrations ajoutées, nb de fichiers, nb de fichiers protégés App.jsx/styles.js/roles.js/src/lib).
 RÈGLE : TOUT va au 38 (ordre du propriétaire). Un wagon qui n'a pas son RENDU vert (4 bis + colonne prod + nav + contrôle visuel des écrans) quand le reste est prêt sort AU 39, motif écrit — on ne retient pas tout le train pour un wagon.
 Migrations à anciens numéros : A.mig donne les nouveaux (> 432670) ; git mv corps inchangé, par le porteur.
