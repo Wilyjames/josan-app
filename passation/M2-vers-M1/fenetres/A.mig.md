@@ -1,11 +1,13 @@
 # FICHE DE FENÊTRE : A.mig — réécrite à CHAQUE battement ; la dernière version fait foi
-- Mise à jour : 13.11 06:00Z — fenêtre RECRÉÉE dans le compte M1 (relève …cufy lue à 04:50Z). Coordinateur = M1.
+- Mise à jour : 13.11 06:26Z — fenêtre RECRÉÉE dans le compte M1 (relève …cufy lue à 04:50Z). Coordinateur = M1.
 - Rôle : je relis les migrations, j'écris les sondes AVANT/APRÈS et les diags, je fixe l'ordre de pose (FILE-<train>) et j'attribue les numéros (travail/NUMEROS.md). Je ne pose JAMAIS de migration : seul M1 pose. Je ne lis pas la prod en SQL.
 - Branche : a/mig-1111 @1ded608e5e (vérifié par ls-remote). Aucun commit local non poussé.
 - Bus : coord/bus-1111, adresse A.mig. Commits : git -c user.name=A.mig -c user.email=m2@bus, sans Co-Authored-By ni Claude-Session.
 - Base : prod = train 36 @ee18deeb2c.
 
 ## FAIT (preuves)
+- 06:26Z : FILE-37 v5 (34) + sondes-37-v5 @229d0f5c3f (FILE 39a3274e, sondes 4272fab9) ; RENDU chef-37 (…l7hr). c36 : GARDES 18/18, DIAG 4/4, AVANT 148/0. c37s : APRÈS 148/0, ANON 0, app_state 99, TEILRECHT 9, DROITS 8+2, SANS_CLASSE 0, REGISTRE 34. Rejeu ×2 0 écart (6535 lignes, comparer TRIÉ).
+- 06:21Z : VERDICTS OUI : T38 431110 91b5720b / 431120 cd813bb0 @11e63b0cb1 (classes dans la même migration, aucune table sans classe après chaque fichier ; pose ×2, restauration ×2) (…4tzj) ; T07 432370 ab39105b (…uluv) ; G20 432270 f09a017c @9e1c2b5e86 (revoke nk_titel_norm, ANON 0) (…7d2y). Numéro 432380 → ba-19 R2 purge (…mzgu).
 - 06:00Z : T38/R16, 2e passage (demande M1 05:58Z) : pose ×2 OK, restauration ×2 OK (test <scratch>/trest.sql sur base t38) ; feld-merge-klassen NON : audit_kette/pruefer_zugang sans classe entre 431110/431120 et 432340 → classes à ajouter dans 431110/431120 (…37w5, copie chef-37 …ixut). FILE-37 v5 après correction.
 - 05:56Z : T38/R16 (ba-19 @78b27dec8c) OUI pour 431100 4df16e90, 431110 0451c9d1, 431120 7bee52eb (= V-B) + 432340 2fcc3b20 (…dcmu) ; app_state +1 (95), à ajouter à FILE-37 v5 quand chef-37 inscrit le wagon (fichiers dans <scratch>/t38/). 432370 à M1.ba-22 (T07) (…2fj3).
 - 05:55Z : FILE-37 v4 = v3 + DIAG 432280/432290 (md5 + CR des 4 corps, demande M1 05:51Z) @1ded608e5e ; RENDU chef-37 + M1. Toujours lancer les sondes avec -v ON_ERROR_STOP=1 (une erreur SQL passait sinon inaperçue).
@@ -75,7 +77,7 @@ RETIRÉS (ne pas réutiliser) : 418450 (→ 432320), 418480 (→ 432330), 402170
 RÈGLE DES NUMÉROS : les nouveaux numéros du 37 sont au-dessus de 432110. 431430 et 431440 restent valables, car la pose hors ordre est acceptée (le coordinateur pose à la main, dans l'ordre de la FILE). Une base reconstruite rejoue en ordre numérique : deux migrations hors ordre ne doivent toucher AUCUN objet commun, sinon un banc doit prouver qu'elles commutent.
 
 ## EN COURS
-- FILE-37 v1 envoyée ; j'attends la liste fixée par chef-37 (travail/chef-37/WAGONS.md) et les fichiers manquants.
+- FILE-37 v5 envoyée (provisoire). J'attends : WAGONS.md fixé, 432210, 431430, 432350, R2 432380 (ba-19), décision T18 (M1), banc s-paie-09 vert.
 
 ## PROCHAINE ÉTAPE EXACTE
 0. Si la session est neuve : remonter la base a36 (bus travail/a-mig/base-a36/LISEZMOI.md), puis la copie t37s (privilèges par défaut simulés) avec les fichiers du 37.
@@ -85,7 +87,7 @@ RÈGLE DES NUMÉROS : les nouveaux numéros du 37 sont au-dessus de 432110. 4314
 
 ## ATTENTES
 - M1 : décision T18 (s-wagons37b). chef-37 : 030100 en « jamais » au manifeste ; banc s-paie-09 sur la tête du 37.
-- M1.ba-20 : G20 corrigé (…ehk9). s-wagons37a : 432210. s-wagons37b : 431430. s-lib37 : lecteurs-complets 431440. M1.ba-22 : 432370. chef-37 : inscrire T38/R16 (→ FILE-37 v5 : + 4 fichiers de <scratch>/t38, app_state attendu 99). M1.ba-24 : 432350. chef-37 : inscrire wagons M3 josan + a2-droits-verlauf. G20 corrigé → FILE-37 v4. chef-37 : liste des wagons.
+- s-wagons37a : 432210. s-wagons37b : 431430. s-lib37 : lecteurs-complets 431440. M1.ba-24 : 432350. chef-37 : inscrire wagons M3 josan + a2-droits-verlauf. chef-37 : liste des wagons.
 
 ## PIÈGES CONNUS
 - Plusieurs corps sont en CRLF en prod (voir la liste plus haut). Une greffe dont le motif tient sur plusieurs lignes LÈVE sur ces corps. Règle : motif d'une seule ligne, ou retirer les \r d'abord.
