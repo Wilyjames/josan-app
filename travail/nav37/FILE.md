@@ -101,7 +101,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 91 | M2.nav37 | 3 | M1.ba-20 G20 : 7 hotfix-* retirés (…2opw) | 9329e34740 (…rv97) | 7 | 79f31737 (annoncé) | travail/nav37/listes/g20hot.txt |
 | 92 | **M2.nav37** (prio : allumage) | 1 | M1.allumage banc rendu 37, 21 it (…cl3h, débloque 8vn7) ; RENDU à M1 + M1.allumage, verdict par nr | 04d7e4c937 | 1 | 2a7110f5 | travail/nav37/listes/rendu37.txt | **FAIT 10:05Z** (19/21)
 | 93 | M2.nav37 | 3 | M1.ba-20 G20 p0.design-premium (…rv97) : tête ET ee18 | 9329e34740 + ee18deeb2c | 1 | — | travail/nav37/listes/designprem.txt |
-| 94 | M2.nav37 | 2 | M2.a2-sql mineurs, TRAIN 38 wagon 11b (…i0hc) ; RENDU → M1.ba-24, copie M2.a2-sql | 1ca9669763 | 63 | 58570c02 | travail/nav37/listes/a2sql.txt |
+| 94 | M2.nav37 | 2 | M2.a2-sql mineurs, TRAIN 38 wagon 11b (…i0hc) ; RENDU → M1.ba-24, copie M2.a2-sql | 1ca9669763 | 63 | 58570c02 | travail/nav37/listes/a2sql.txt | **FAIT 12:28Z**
 | 95 | M2.nav37 | 1 | M1.allumage banc rendu 37 v2 (…6oyr : 307 et 326 corrigés) | 5f7e280bc9 | 1 | — | travail/nav37/listes/rendu37.txt  **FAIT 11:36Z** (20/21 ; 307 vert ; 326 rouge AUS+EIN, ancre team.rail.anfr absente) |
 | 96 | M2.nav37c | 3 | M3.app37 correctifs paie, TRAIN 38 (…yncj, …ztcd) ; après la prod du 37 | 9a72ad28b3 | 219 | a7f643bc | travail/nav37/listes/paie38.txt |
 | 97 | — ANNULÉE | — | M3.app37 W1-38 (…so6j annulée par …s5z2) | b02f01967f | — | — | — |
