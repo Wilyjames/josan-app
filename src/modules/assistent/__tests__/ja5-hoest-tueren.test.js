@@ -151,7 +151,7 @@ describe("⑥ la source : App.jsx pose les portes (PATCH A.chef-uniques)", () =>
   const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
   const CTX = "{weeks:()=>data.weeks,anzeige:()=>wi,stammdaten:()=>data.stammdaten,darf:planTuerDarf,drole})";
   it("l'import des portes JA5", () => {
-    expect(APP).toContain('import { mitArbzgTor, antragTuer } from "../modules/assistent/handelnTueren.js";');
+    expect(APP).toContain('import { mitArbzgTor, antragTuer, ANTRAG_TUER_ARTEN } from "../modules/assistent/handelnTueren.js";');   // G3 (12.11) : la liste fermée des formulaires
   });
   it("les deux hôtes du bureau ajoutent l'aperçu ; planSchreibenTuer reste la porte qui écrit", () => {
     expect(APP.split("tueren={mitArbzgTor({empfaengerFuer:").length - 1).toBe(2);
@@ -163,6 +163,6 @@ describe("⑥ la source : App.jsx pose les portes (PATCH A.chef-uniques)", () =>
     expect(APP).not.toContain("lib/planung/arbzgTor");
   });
   it("l'hôte du Mitarbeiter ouvre le formulaire Urlaub, en respectant la lecture seule", () => {
-    expect(APP).toContain('...antragTuer({oeffne:()=>setModal("urlaub"),nurLesen:()=>nurLesen})');
+    expect(APP).toContain('...antragTuer({oeffne:(m)=>setModal(ANTRAG_TUER_ARTEN.includes(m)?m:"urlaub"),nurLesen:()=>nurLesen})');   // G3 (12.11) : la porte ouvre le formulaire NOMMÉ (urlaub, krank, sonstige), « urlaub » sinon
   });
 });
