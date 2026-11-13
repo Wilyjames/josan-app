@@ -29,7 +29,7 @@ describe("T29 · l'offre d'annulation", () => {
   it("② 8 secondes, pas plus — et sans porte de retour, pas d'offre", () => {
     expect(RUECKGAENGIG_MS).toBe(8000);
     const t0 = 1_000_000;
-    const a = angebotBauen({ was: "geloescht", text: "🗑 gelöscht", zurueck: () => {}, jetzt: t0 });
+    const a = angebotBauen({ was: "geloescht", text: "🗑 gelöscht", stand: "x", standJetzt: () => "x", zurueck: () => {}, jetzt: t0 });
     expect(a.bis - t0).toBe(8000);
     expect(angebotLebt(a, t0 + 7999)).toBe(true);
     expect(angebotLebt(a, t0 + 8000)).toBe(false);
@@ -57,14 +57,14 @@ describe("T29 · l'offre d'annulation", () => {
 
   it("⑤ passé 8 s, plus rien ne part ; et sans offre, rien non plus", async () => {
     const durch = [];
-    const a = angebotBauen({ was: "geloescht", zurueck: () => durch.push("tuer"), jetzt: 0 });
+    const a = angebotBauen({ was: "geloescht", stand: "x", standJetzt: () => "x", zurueck: () => durch.push("tuer"), jetzt: 0 });
     expect(await angebotAnnehmen({ angebot: a, jetzt: 8000 })).toEqual({ status: "abgelaufen", text: ABGELAUFEN_TEXT });
     expect(durch).toEqual([]);
     expect(await angebotAnnehmen({})).toEqual({ status: "leer" });
   });
 
   it("⑥ une porte qui refuse ne jette pas : l'écran reçoit le motif", async () => {
-    const a = angebotBauen({ was: "geloescht", zurueck: () => { throw new Error("Nicht gespeichert."); }, jetzt: 0 });
+    const a = angebotBauen({ was: "geloescht", stand: "x", standJetzt: () => "x", zurueck: () => { throw new Error("Nicht gespeichert."); }, jetzt: 0 });
     expect(await angebotAnnehmen({ angebot: a, jetzt: 10 })).toEqual({ status: "fehler", text: "Nicht gespeichert." });
   });
 });
