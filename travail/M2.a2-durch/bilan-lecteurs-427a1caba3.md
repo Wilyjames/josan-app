@@ -10,3 +10,5 @@ Liste : filtre-transitif.mjs --propres = 5103 bancs ; p033-f1-doppeltipp-frage a
 | 01 | | | lauf4/liens ⑧ (4 liens neufs « schalter_gemerkt » : lecture des interrupteurs 08, 22, 27) | NON | NON (sur la prod c'est ⑦ qui rougit, pas ⑧) | À MOI : table de jeu de la chaîne (liens.mjs --plan) |
 | 01 | | | lauf4/leser-anker-poser ⑬ | NON (vert sur le 37) | OUI, même message | artefact de la chaîne (leser-anker-poser.mjs) |
 | 02 | 6151 | 1 | w2-datenschicht (carte echtzeitKarte) | NON (vert) | NON (vert) | À MOI : carte de la chaîne (echtzeit-karte.mjs), en retard sur mes lectures d'interrupteurs ; je ne régénère rien |
+| 03 | 7605 | 0 | — | | | |
+| 04 | 5101 | 0 | — | | | |
