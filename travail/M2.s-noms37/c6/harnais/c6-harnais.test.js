@@ -1,7 +1,7 @@
 // ============================================================
 //  C6 · HARNAIS LOCAL #209 / #210 / #211 — M2.s-noms37, 13.11.2026, ordre M1 (09:21Z, 09:29Z).
 //  À poser (sans commit) dans un worktree : src/__tests__/allumage-c6/c6-harnais.test.js, puis :
-//  C6_EINGABE=<sortie de c6-export.mjs> C6_SORTIE=<comptes.json> env -u CHROME_PATH -u VITE_SUPABASE_URL -u VITE_SUPABASE_ANON_KEY \
+//  C6_EINGABE=<sortie de c6-export.mjs> C6_SORTIE=<comptes.json> (variables navigateur et Supabase retirées : voir LISEZ-MOI.md) \
 //    bash lanceur-sur.sh node node_modules/vitest/vitest.mjs run src/__tests__/allumage-c6/c6-harnais.test.js
 //  Hors ligne (sous le piège), aucune écriture. Il passe les VRAIES fonctions de paie (berechneLohnMonat,
 //  statusMapAlle, la porte de Bestätigung) une fois AUS puis une fois EIN, clé par clé, sur chaque mois qui a
