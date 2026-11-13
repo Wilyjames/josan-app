@@ -1,0 +1,32 @@
+{
+ "sha": "59f69ac12d979bcbcdaf418ed2d22a971b1f74b10945aee5b51afa6efdbda37e",
+ "zeilen": 151,
+ "aufloesung": {
+  "C": "src/styles.js#C",
+  "Date": "global",
+  "Empty": "src/legacy/App.jsx#Empty",
+  "I": "src/legacy/App.jsx#I",
+  "Kpi": "src/legacy/App.jsx#Kpi",
+  "Math": "global",
+  "MonatsAbschluss": "src/modules/abschluss/components/MonatsAbschluss.jsx#default",
+  "Object": "global",
+  "Sec": "src/legacy/App.jsx#Sec",
+  "Set": "global",
+  "allEinsaetze": "src/lib/woche.js#allEinsaetze",
+  "ansichtenVon": "src/lib/roles.js#ansichtenVon",
+  "clean": "src/lib/format.js#clean",
+  "dayDate": "src/lib/dates.js#dayDate",
+  "fmtH": "src/lib/format.js#fmtH",
+  "geplanteSchicht": "src/lib/woche.js#geplanteSchicht",
+  "isSakraFn": "src/lib/lohn.js#isSakraFn",
+  "isoDay": "src/lib/dates.js#isoDay",
+  "monthKey": "src/lib/dates.js#monthKey",
+  "monthLabel": "src/lib/dates.js#monthLabel",
+  "namensSchluessel": "src/lib/format.js#namensSchluessel",
+  "tt": "src/i18n.js#tt",
+  "undefined": "global",
+  "useEffect": "react#useEffect",
+  "useMemo": "react#useMemo",
+  "useState": "react#useState"
+ }
+}
