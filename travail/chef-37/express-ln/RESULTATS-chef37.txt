@@ -20,3 +20,4 @@ REJEU SUR 6f5be38c3b : union moitie-0-fin ∪ 827 = 2595 ; propres 2548 (rejeu-6
 05:46Z : t34-a (…yduc) moitie-0-fin sur c97 : 2 rouges neufs (v10.loi ③c, w2-datenschicht P04 : instruments non relancés). → kette.sh UNE fois sur 6f5be38c3b, toutes portes EXIT=0, commit 5899d6dff3 poussé. v10.loi + w2-datenschicht + leser-anker-poser : 50/50 verts.
 TÊTE EXPRESS FINALE CANDIDATE : 5899d6dff3c63b35fe77e448f6dc76a7edac5dea. 4 bis c97..5899 : 6090/7580 (md5 6554fb52) > 80 % → SUITE ENTIÈRE sur 5899 : suite-5899/ (suite 7580 md5 dfcc1739 ; propres 7334 md5 0b2fbf7f en 8 parts sp-00..07 ; nav 246 md5 ea1a0159). Rejeu 6f5 (part-00..04) ARRÊTÉ (tête périmée).
 Parts sp-00..03 : chef-37, lancées 05:47Z. sp-04..07 : demandées à M1.t34-a. nav 246 : demandée à nav37.
+sp-00 (0abeb55b, 1068) sur 5899 : 1066 verts, 2 rouges (audit-gesten-und-gardes, audit-knopf-ohne-grund : rouges aussi sur ee18), 0 sortie.
