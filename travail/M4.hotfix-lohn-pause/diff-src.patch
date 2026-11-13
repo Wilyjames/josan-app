@@ -1,5 +1,5 @@
 diff --git a/src/legacy/App.jsx b/src/legacy/App.jsx
-index d253454910..4be200f013 100644
+index d253454910..1b01a02ce5 100644
 --- a/src/legacy/App.jsx
 +++ b/src/legacy/App.jsx
 @@ -287,7 +287,7 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
@@ -7,7 +7,7 @@ index d253454910..4be200f013 100644
  import { lohnDateiname, csvDeutsch } from "../lib/export/brand.js"; import { datevPnrPruefliste, datevPnrVerweigern, datevPnrSperre } from "../lib/datevPersonalnr.js"; import DatevPnrFeld from "../modules/lohn/components/DatevPnrFeld.jsx"; import FicheLueckenHinweis from "../modules/stammdaten/FicheLueckenHinweis.jsx"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import LohnAusgleichHinweis from "../components/LohnAusgleichHinweis.jsx"; // AUD-D02-G1-003 + LN-ABGLEICH · lot E1 (05.11.2026) : même ligne (App.jsx cité par numéro de ligne)
  import { siehtLohnJePerson, schreibRechteAktuell, stammGruppeDarf, DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, unterzeichnerName, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, darfMitarbeiterEinladen, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT, setSchreibRechteAktuell } from "../lib/roles.js"; import { themenVon, darfRechteAendern, darfBetriebsregeln } from "../lib/roles.js"; import { rechteGeladen, schreibListeSetzen } from "../lib/rechte.js"; import { useRechteStand } from "../lib/rechteLive.js"; import { rechtOderStandard } from "../lib/rechteSpeicher.js"; import { standardRollen } from "../lib/rechteKatalog.js"; import RechteMatrix from "../modules/rechte/RechteMatrix.jsx";import { schalterAn as stammSchalterAn } from "../data/backendFlag.js"; import { rechteKatalogEinmal } from "../lib/rechteKatalogEinmal.js"; import ModuleJeProfil from "../modules/rechte/ModuleJeProfil.jsx"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import LohnBetragHinweis from "../modules/lohn/components/LohnBetragHinweis.jsx"; import UrlaubArbeitHinweis from "../modules/abwesenheit/components/UrlaubArbeitHinweis.jsx";   // W4 · 27.10.2026 : Inhaber « Module je Profil »
 -import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, isSakraEinsatz, netMinutes, maByName, rateFor, satzHerkunft, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, gueltigAbVon, regelGiltAm, MINDEST_PFLICHT_AB } from "../lib/lohn.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { darfZuschlaegeBearbeiten, ZS_NUR_LESEN, ZS_FS } from "../modules/lohn/zuschlagSaetze.js"; import { ZuschlagEinheitWahl, UezSchwelle, UezHinweis } from "../modules/lohn/components/ZuschlagRegelZusatz.jsx";
-+import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, isSakraEinsatz, netMinutes, maByName, rateFor, satzHerkunft, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, gueltigAbVon, regelGiltAm, MINDEST_PFLICHT_AB } from "../lib/lohn.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { darfZuschlaegeBearbeiten, ZS_NUR_LESEN, ZS_FS } from "../modules/lohn/zuschlagSaetze.js"; import { ZuschlagEinheitWahl, UezSchwelle, UezHinweis } from "../modules/lohn/components/ZuschlagRegelZusatz.jsx"; import { uhrzeitOhnePauseMarke } from "../lib/lnOptimierung.js";   /* hotfix 13.11 : la cellule « 06:00-18:00 P0 / ohne Pause » n'est pas une faute de format */
++import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, isSakraEinsatz, netMinutes, maByName, rateFor, satzHerkunft, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, gueltigAbVon, regelGiltAm, MINDEST_PFLICHT_AB } from "../lib/lohn.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { darfZuschlaegeBearbeiten, ZS_NUR_LESEN, ZS_FS } from "../modules/lohn/zuschlagSaetze.js"; import { ZuschlagEinheitWahl, UezSchwelle, UezHinweis } from "../modules/lohn/components/ZuschlagRegelZusatz.jsx"; import { uhrzeitOhnePauseMarke } from "../lib/ohnePauseSchicht.js";   /* hotfix 13.11 : la cellule « 06:00-18:00 P0 / ohne Pause » n'est pas une faute de format */
  // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
  // dans son module, lisible par un test sans DOM.
  import { mitarbeiterEntfernen } from "../lib/stammdaten.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */
@@ -31,10 +31,10 @@ index d253454910..4be200f013 100644
                   et « InfraGo » ou « A-2291 » ne disaient plus ce qu'ils étaient. */
 diff --git a/src/lib/__tests__/hotfix-lohn-ohne-pause-1113.test.js b/src/lib/__tests__/hotfix-lohn-ohne-pause-1113.test.js
 new file mode 100644
-index 0000000000..4f8918c92b
+index 0000000000..3aa5d4c46c
 --- /dev/null
 +++ b/src/lib/__tests__/hotfix-lohn-ohne-pause-1113.test.js
-@@ -0,0 +1,97 @@
+@@ -0,0 +1,99 @@
 +// HOTFIX 13.11 (propriétaire) — « Dans le Lohn, les postes de 12 h « ohne Pause » sont comptés SANS déduction de pause. »
 +// Le marqueur est la cellule horaire du Kasten (« 06:00-18:00 P0 » / « … ohne Pause »), l'interrupteur
 +// lohn:ohne_pause_schicht (AUS par défaut). Ce banc prouve : AN + marqueur → 12 h payées ; tout le reste ne bouge pas.
@@ -43,7 +43,8 @@ index 0000000000..4f8918c92b
 +import { emptyBlock, weekEinsaetze } from "../woche.js";
 +import { weekEinsaetzeGemerkt } from "../weekEinsaetzeCache.js";
 +import { netMinutes, istEinsatz } from "../lohn.js";
-+import { ohnePauseSchichtSetzen, ohnePauseMarke, uhrzeitOhnePauseMarke, ohnePauseSchicht, OHNE_PAUSE_SCHICHT_SCHALTER, PAUSE_AUS_SCHICHTMODELL } from "../lnOptimierung.js";
++import { ohnePauseSchichtSetzen, ohnePauseMarke, uhrzeitOhnePauseMarke, ohnePauseSchicht, OHNE_PAUSE_SCHICHT_SCHALTER } from "../ohnePauseSchicht.js";
++import { PAUSE_AUS_SCHICHTMODELL } from "../lnOptimierung.js";
 +import { ECHTZEIT_KARTE } from "../echtzeitKarte.js";
 +
 +afterEach(() => ohnePauseSchichtSetzen(null));
@@ -128,66 +129,30 @@ index 0000000000..4f8918c92b
 +      expect(uhrzeitOhnePauseMarke(z)).toBe(k); expect(FORMAT.test(uhrzeitOhnePauseMarke(z)), z).toBe(true);
 +    }
 +    for (const z of ["21:00-07:45 P45", "06:00-18:00", "25:99-15:00", "", "abc"]) expect(uhrzeitOhnePauseMarke(z)).toBe(z);
++    ohnePauseSchichtSetzen(true); expect(netMinutes("07:00", "15:00", "2026-11-16", "07:00-15:00 P0")).toBe(480);   // pas de borne de durée : le marqueur décide
 +    expect(uhrzeitOhnePauseMarke(null)).toBe("");
 +    expect(FORMAT.test(uhrzeitOhnePauseMarke("21:00-07:45 P45"))).toBe(false);   // P45 : l'écran avertit comme avant
 +  });
 +});
 diff --git a/src/lib/echtzeitKarte.js b/src/lib/echtzeitKarte.js
-index d76b641125..c9069edd45 100644
+index d76b641125..7b1562a027 100644
 --- a/src/lib/echtzeitKarte.js
 +++ b/src/lib/echtzeitKarte.js
 @@ -38,6 +38,7 @@ export const ECHTZEIT_KARTE = {
    "lohn:minijob_baustelle_mindest": [["lohn"]],
    "lohn:nachweis_feiertag_vertrag_am": [["abschluss"],["antraege"],["erloeszuordnung"],["lohn"],["lohnkosten"],["nachweis"],["verwaltung"]],
    "lohn:nachweis_verlauf_feiertage_berechnet": [["abschluss"],["antraege"],["erloeszuordnung"],["lohn"],["lohnkosten"],["nachweis"],["verwaltung"]],
-+  "lohn:ohne_pause_schicht": [["antraege"],["dokumente"],["kraftstoff"],["lohn"],["nachweis"],["verwaltung"]],
++  "lohn:ohne_pause_schicht": [["antraege"],["dokumente"],["kraftstoff"]],
    "lohn:pruef_vertrag_volumen": [["lohn"]],
    "lohn:urlaub_ohne_vertrag_unbezahlt": [["antraege"],["dokumente"],["erloeszuordnung"],["fin"],["kraftstoff"],["ln"],["lohn"],["nachweis"]],
    "lohn:vma_regel_geschlossen": [["lohn"]],
-diff --git a/src/lib/lnOptimierung.js b/src/lib/lnOptimierung.js
-index 71645100d0..9951e8fe00 100644
---- a/src/lib/lnOptimierung.js
-+++ b/src/lib/lnOptimierung.js
-@@ -323,3 +323,32 @@ export function feiertagStundengenau() {
-   try { return fzSchalterAn(FEIERTAG_STUNDENGENAU_SCHALTER) === true; } catch { return false; }
- }
- export function feiertagStundengenauSetzen(an) { FEIERTAG_STUNDENGENAU = an == null ? undefined : !!an; }
-+
-+// ---------- HOTFIX 13.11 (propriétaire) · POSTE « OHNE PAUSE » ----------
-+//  « Dans le Lohn, les postes de 12 h « ohne Pause » sont comptés SANS déduction de pause. »
-+//  Le marqueur est porté par le POSTE, dans le champ que le plan a déjà : la cellule horaire du Kasten
-+//  (D.uhrzeit, woche.js:837), « 06:00-18:00 P0 » (format de planPauseAus) ou « 06:00-18:00 ohne Pause ».
-+//  splitUhrzeit (format.js) ne lit que le début : von–bis ne changent pas. AN + marqueur : pause 0 (plan et Ist,
-+//  lohn.js pauseFuerSchicht / istEinsatz), sans Stichtag. AUS (défaut), carte illisible ou cellule sans marqueur :
-+//  rien ne change. Indépendant de ③ (PAUSE_AUS_SCHICHTMODELL reste éteint, aucun autre poste ne bouge).
-+//  Interrupteur : app_config read_from["lohn:ohne_pause_schicht"] === "an", lu à chaque calcul (le cache de
-+//  weekEinsaetze le prend dans sa clé). Fiche : docs/schalter/lohn-ohne-pause-schicht.md.
-+export const OHNE_PAUSE_SCHICHT_SCHALTER = "lohn:ohne_pause_schicht";
-+var OHNE_PAUSE_SCHICHT;   // undefined = la carte app_config ; true/false = forcé par un banc
-+export function ohnePauseSchichtAn() {
-+  if (OHNE_PAUSE_SCHICHT !== undefined) return OHNE_PAUSE_SCHICHT;
-+  try { return fzSchalterAn(OHNE_PAUSE_SCHICHT_SCHALTER) === true; } catch { return false; }
-+}
-+export function ohnePauseSchichtSetzen(an) { OHNE_PAUSE_SCHICHT = an == null ? undefined : !!an; }
-+/** La cellule du poste dit-elle « sans pause » (P0, Pause 0, ohne Pause) ? Un nombre n'est pas un marqueur. */
-+export function ohnePauseMarke(quelle) {
-+  if (typeof quelle !== "string") return false;
-+  return /(?:^|[\s(,;/])ohne\s*pause\s*\)?\s*$/i.test(clean(quelle)) || planPauseAus(quelle) === 0;
-+}
-+/** Pause 0 pour ce poste ? (marqueur ET interrupteur AN) */
-+export function ohnePauseSchicht(quelle) { return ohnePauseMarke(quelle) && ohnePauseSchichtAn(); }
-+/** L'heure du poste sans le marqueur (pour les contrôles de format de l'écran) ; sans marqueur : la cellule telle quelle. */
-+export function uhrzeitOhnePauseMarke(u) {
-+  const s = u == null ? "" : String(u);
-+  return ohnePauseMarke(s) ? s.replace(/[\s(,;/]+(?:ohne\s*pause|p(?:ause)?\s*[:=]?\s*\d{1,3}\s*(?:min\.?|['′])?)\s*\)?\s*$/i, "") : s;
-+}
 diff --git a/src/lib/lohn.js b/src/lib/lohn.js
-index 1aacc9abad..1e6de4d692 100644
+index 1aacc9abad..b1ec752482 100644
 --- a/src/lib/lohn.js
 +++ b/src/lib/lohn.js
 @@ -1,4 +1,4 @@
 -import { clean, gleicherName, parseHM, rund2 } from "./format.js"; import { einsatzWeltGeaendert } from "./einsatzWelt.js"; import { PAUSE_AUS_SCHICHTMODELL, schichtmodellPauseMin, schichtPausenTafel, zuschlagStundenOpt } from "./lnOptimierung.js"; import { lnTag, lnOptAb } from "./lnAbgleich.js";   // 09.11.2026 · LN-OPTIMIERUNG ③ ④ ⑤
-+import { clean, gleicherName, parseHM, rund2 } from "./format.js"; import { einsatzWeltGeaendert } from "./einsatzWelt.js"; import { PAUSE_AUS_SCHICHTMODELL, ohnePauseSchicht, schichtmodellPauseMin, schichtPausenTafel, zuschlagStundenOpt } from "./lnOptimierung.js"; import { lnTag, lnOptAb } from "./lnAbgleich.js";   // 09.11.2026 · LN-OPTIMIERUNG ③ ④ ⑤
++import { clean, gleicherName, parseHM, rund2 } from "./format.js"; import { einsatzWeltGeaendert } from "./einsatzWelt.js"; import { PAUSE_AUS_SCHICHTMODELL, schichtmodellPauseMin, schichtPausenTafel, zuschlagStundenOpt } from "./lnOptimierung.js"; import { lnTag, lnOptAb } from "./lnAbgleich.js"; import { ohnePauseSchicht } from "./ohnePauseSchicht.js";   // 09.11.2026 · LN-OPTIMIERUNG ③ ④ ⑤
  import { revDate, isoDay, minutenSeitBasis, berlinTag } from "./dates.js";
  import { ROLLEN_DEF } from "./roles.js";
  import { mitStandardStammdaten, ausgeschiedenerStamm } from "./stammdaten.js";
@@ -208,8 +173,44 @@ index 1aacc9abad..1e6de4d692 100644
 +  if(ohnePauseSchicht(quelle))return 0;   /* hotfix 13.11 (propriétaire) : poste marqué « P0 / ohne Pause » + lohn:ohne_pause_schicht AN → aucune pause (lnOptimierung.js) */ if(PAUSE_AUS_SCHICHTMODELL&&datum!=null&&datum!==""){const t=lnTag(datum);
      if(t&&t>=pauseSchichtmodellAb()){const p=schichtmodellPauseMin(von,bis,{quelle,tafel:SCHICHT_PAUSEN_SD||null});if(p!=null&&p>=0&&p<brutto)return p;}}
    return pauseMinFor(brutto,datum);}
+diff --git a/src/lib/ohnePauseSchicht.js b/src/lib/ohnePauseSchicht.js
+new file mode 100644
+index 0000000000..db94feaed4
+--- /dev/null
++++ b/src/lib/ohnePauseSchicht.js
+@@ -0,0 +1,30 @@
++// HOTFIX 13.11 (propriétaire) · POSTE « OHNE PAUSE » — fichier neuf (relecture M2.s-lib37 : 0 ligne insérée dans lnOptimierung.js).
++import { clean } from "./format.js"; import { planPauseAus } from "./lnOptimierung.js"; import { schalterAn } from "../data/backendFlag.js";
++// ---------- HOTFIX 13.11 (propriétaire) · POSTE « OHNE PAUSE » ----------
++//  « Dans le Lohn, les postes de 12 h « ohne Pause » sont comptés SANS déduction de pause. »
++//  Le marqueur est porté par le POSTE, dans le champ que le plan a déjà : la cellule horaire du Kasten
++//  (D.uhrzeit, woche.js:837), « 06:00-18:00 P0 » (format de planPauseAus) ou « 06:00-18:00 ohne Pause ».
++//  splitUhrzeit (format.js) ne lit que le début : von–bis ne changent pas. AN + marqueur : pause 0 (plan et Ist,
++//  lohn.js pauseFuerSchicht / istEinsatz), sans Stichtag. AUS (défaut), carte illisible ou cellule sans marqueur :
++//  rien ne change. Indépendant de ③ (PAUSE_AUS_SCHICHTMODELL reste éteint, aucun autre poste ne bouge). Pas de borne de durée : P0 sur un poste de 8 h paie aussi 8 h sans pause.
++//  Interrupteur : app_config read_from["lohn:ohne_pause_schicht"] === "an", lu à chaque calcul (le cache de
++//  weekEinsaetze le prend dans sa clé). Fiche : docs/schalter/lohn-ohne-pause-schicht.md.
++export const OHNE_PAUSE_SCHICHT_SCHALTER = "lohn:ohne_pause_schicht";
++var OHNE_PAUSE_SCHICHT;   // undefined = la carte app_config ; true/false = forcé par un banc
++export function ohnePauseSchichtAn() {
++  if (OHNE_PAUSE_SCHICHT !== undefined) return OHNE_PAUSE_SCHICHT;
++  try { return schalterAn(OHNE_PAUSE_SCHICHT_SCHALTER) === true; } catch { return false; }
++}
++export function ohnePauseSchichtSetzen(an) { OHNE_PAUSE_SCHICHT = an == null ? undefined : !!an; }
++/** La cellule du poste dit-elle « sans pause » (P0, Pause 0, ohne Pause) ? Un nombre n'est pas un marqueur. */
++export function ohnePauseMarke(quelle) {
++  if (typeof quelle !== "string") return false;
++  return /(?:^|[\s(,;/])ohne\s*pause\s*\)?\s*$/i.test(clean(quelle)) || planPauseAus(quelle) === 0;
++}
++/** Pause 0 pour ce poste ? (marqueur ET interrupteur AN) */
++export function ohnePauseSchicht(quelle) { return ohnePauseMarke(quelle) && ohnePauseSchichtAn(); }
++/** L'heure du poste sans le marqueur (pour les contrôles de format de l'écran) ; sans marqueur : la cellule telle quelle. */
++export function uhrzeitOhnePauseMarke(u) {
++  const s = u == null ? "" : String(u);
++  return ohnePauseMarke(s) ? s.replace(/[\s(,;/]+(?:ohne\s*pause|p(?:ause)?\s*[:=]?\s*\d{1,3}\s*(?:min\.?|['′])?)\s*\)?\s*$/i, "") : s;
++}
 diff --git a/src/lib/weekEinsaetzeCache.js b/src/lib/weekEinsaetzeCache.js
-index 28d29e0611..ab99ce56ba 100644
+index 28d29e0611..b340749b31 100644
 --- a/src/lib/weekEinsaetzeCache.js
 +++ b/src/lib/weekEinsaetzeCache.js
 @@ -15,7 +15,7 @@
@@ -217,7 +218,7 @@ index 28d29e0611..ab99ce56ba 100644
  // ============================================================
  import { weekEinsaetze } from "./woche.js";
 -import { einsatzWeltStand } from "./einsatzWelt.js";
-+import { einsatzWeltStand } from "./einsatzWelt.js"; import { ohnePauseSchichtAn } from "./lnOptimierung.js";   // hotfix 13.11 : l'interrupteur lohn:ohne_pause_schicht change le net d'un poste marqué
++import { einsatzWeltStand } from "./einsatzWelt.js"; import { ohnePauseSchichtAn } from "./ohnePauseSchicht.js";   // hotfix 13.11 : l'interrupteur lohn:ohne_pause_schicht change le net d'un poste marqué
  import { istEntwurf } from "./wocheEntwurf.js";
  
  const CACHE = new WeakMap();
