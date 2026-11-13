@@ -83,3 +83,10 @@ Restent actives : chef-serveur-2, fautes-app (noms v3, lots 02–11), t-urgent, 
   RESTENT AU PROPRIÉTAIRE (aucun travail à lancer sans lui) : T38/R16 (3 options, fiche @28b7c74965), table des noms v4, vue des signalements uk, allumages des interrupteurs un par un.
 - 03:09Z OUVERTE : M2.s-chat37 (session_01CJuqpoZEJY8DHdpKhWFYVN, Opus 5.5 nommé) : faux bandeau « Quelle fehlt — Chat (6) » après sortie de veille, relecture automatique sous AUS (37). Incident prod du 13.11 03:01Z : côté serveur tout en 200 (kv_tabellen_lesen*), 0 erreur Postgres ; lecture client tombée. Pas neuf dans le 35, et le 36 ne touche pas ce chemin.
 - 03:16Z ARCHIVÉE : M2.t-urgent (LIBRE, worktree propre, rien de non poussé). Sa part C et les pglite du 36 sont repris par chef-36 (final-C) et t34-a (340 pglite).
+
+## 13.11 03:27Z — audit métier, 2e tour (M2, Opus 5.5, carte s-methode md5 09964077, code ee18deeb2c, audit seul : aucun src/ ni migration)
+| M2.a2-droits | session_01CJuqpoRoovJ9qn4jBCQMp3 | m2/a2-droits-1113 | cœur des droits src/lib (rechte*, kvLeseRecht, treffpunktRecht) |
+| M2.a2-plan | session_01CJuqppA6J1YnM4qxN6DVnM | m2/a2-plan-1113 | arbzg, planung*, stammdaten, duplikation, src/hooks |
+| M2.a2-modules | session_01CJuqpkxwUuFdppYiEnrXyb | m2/a2-modules-1113 | pflichten, schale, tutorial-integriert, geraet, rueckgaengig, maTabbarB2, maTeamB2, audit-kosten |
+| M2.a2-sql | session_01CJuqpmJ9tRFvg7koTcNDEH | m2/a2-sql-1113 | métier SQL des 17 préfixes (bancs PGlite) |
+| M2.a2-partiels | session_01CJuqpmmMFD1VCursbkEkBB | m2/a2-partiels-1113 | 12 modules partiels + écran feed d'App.jsx |
