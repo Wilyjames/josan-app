@@ -22,4 +22,4 @@
 | 20261113T100558Z-M3_app37-M1-hdjy (épingle n158 ⑦ paie) | M3.app37 | 10:05Z | 10:16Z | 10:22Z OUI (a) | FERMÉ |
 | 20261113T100709Z-M3-M1-zqfu (M3-L21 profil Geschäftsführung, gf38) | M3 | 10:07Z | 10:16Z | 10:22Z OUI (a) | FERMÉ |
 | 20261113T101618Z-M3-M1-1sep (URGENT interrupteur AUS prod, accord propriétaire relayé) | M3 | 10:16Z | 10:26Z (retard : conteneur redémarré) | 10:26Z carte éteinte (josan.vorwarnen = aus) | FERMÉ |
-| 20261113T101940Z-M3-M1-g8c2 (gf38 stockage Leitlinien, qui écrit App.jsx/roles.js) | M3 | 10:19Z | 10:26Z | — | OUVERT (relance 10:41Z) |
+| 20261113T101940Z-M3-M1-g8c2 (gf38 stockage Leitlinien, qui écrit App.jsx/roles.js) | M3 | 10:19Z | 10:26Z | 10:27Z (a) (b) donnés | FERMÉ |
