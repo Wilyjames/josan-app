@@ -1,0 +1,4 @@
+     × ③ tout champ replié sur {} ou [] est écrit quelque part 3265ms
+     × ⑪ plus une seule fonction de la maison ne lève 40001, et les deux écrivains portent PT409 57ms
+     × ② AUCUN SCEAU MORT DE PLUS que les vingt-et-un connus 47ms
+     × aucun bouton ne refuse pour une règle ou un état sans le dire 7ms
