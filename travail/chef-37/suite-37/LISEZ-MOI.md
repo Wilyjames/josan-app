@@ -26,3 +26,8 @@ RENDU à M2.chef-37 copie M1 : nombre vert/rouge, chaque rouge rejoué seul, col
 Fusion de la prod da87c48200 (3 hotfix : leseFehler, versionsWache/neue-version, styles/refonte/assistenz.js). Build 140, rc 0.
 Les parts ne changent pas. Lancez sur b003a4f881. Si votre part tourne déjà sur 5d19e0c919, finissez-la : le chef rejoue lui-même les lecteurs des 3 fichiers du hotfix.
 gp-08-hotfix (3 bancs neufs) : chef, déjà vert sous le piège (10/10, 0 sortante).
+
+## 09:05Z — 10 parts non-nav (ordre M1 : M3 prend 2 parts)
+- M3-a = gp-01 (972, md5 9c9b07ac) : M3.tuto37 (au lieu de M2.chef-37)
+- M3-b = gp-03 (993, md5 79f3c22e) : M3.qmpost37 (au lieu de t34-a)
+Donc chef-37 : gp-00 + gp-08-hotfix ; t34-a : gp-02 seulement. Le reste ne change pas. Tête b003a4f881.
