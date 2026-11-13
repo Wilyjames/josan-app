@@ -77,9 +77,9 @@ for (const [titel, lauf] of [["EIN, smart.morgen_abend EIN", () => ein], ["EIN, 
       expect(w.chevron).toBe(true);
       expect(w.oeffnen).toBe(1);
     });
-    it("même hauteur de ligne et même polster que la ligne « Pflicht nicht gedeckt »", () => {
+    it("même hauteur de ligne et même polster que la ligne « zuerst » (à défaut : « Pflicht nicht gedeckt »)", () => {
       const r = lauf(); const ref = r.warnung.ref || ein.warnung.ref || ohneMorgen.warnung.ref;
-      expect(ref, "aucune ligne « Pflicht nicht gedeckt » dans la Lage du monde : comparaison impossible").not.toBeNull();
+      expect(ref, "ni ligne « zuerst » ni ligne « Pflicht nicht gedeckt » dans la Lage du monde : comparaison impossible").not.toBeNull();
       const w = r.warnung.warn;
       expect(Math.abs(w.hoehe - ref.hoehe), `hauteur ${w.hoehe} vs ${ref.hoehe}`).toBeLessThanOrEqual(1);
       expect([w.pl, w.pr, w.pt, w.pb]).toEqual([ref.pl, ref.pr, ref.pt, ref.pb]);

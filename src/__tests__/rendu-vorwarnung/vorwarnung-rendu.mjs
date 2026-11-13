@@ -143,7 +143,10 @@ function warnMessen() {
   const arbzg = zeilen.filter((z) => z.getAttribute("data-art") === "arbzg");
   const box = (li) => { const z = li.querySelector(".sx-tun-zeile") || li; const s = getComputedStyle(z); const r = z.getBoundingClientRect();
     return { hoehe: Math.round(r.height), pl: s.paddingLeft, pr: s.paddingRight, pt: s.paddingTop, pb: s.paddingBottom, links: Math.round(r.left), breite: Math.round(r.width), text: (li.innerText || "").replace(/\s+/g, " ").trim().slice(0, 120) }; };
-  const ref = [...document.querySelectorAll('[data-anker="lage.tor"] li.sx-tun-li')].find((li) => /Pflicht nicht gedeckt/.test(li.textContent || "") && !li.matches('[data-anker="lage.heute-zuerst.warnung"]'));
+  // Référence (M1 10:38Z) : la ligne « zuerst » de la même carte ; à défaut, une ligne « Pflicht nicht gedeckt » de la Lage (M1 10:36Z).
+  const zuerst = document.querySelector('[data-anker="lage.heute-zuerst"] [data-anker="lage.heute-zuerst.zeile"]');
+  const ref = zuerst || [...document.querySelectorAll('[data-anker="lage.tor"] li.sx-tun-li')].find((li) => /Pflicht nicht gedeckt/.test(li.textContent || "") && !li.matches('[data-anker="lage.heute-zuerst.warnung"]'));
+  const refArt = zuerst ? "zuerst" : ref ? "pflicht" : null;
   const w = arbzg[0] || null;
   const abgeschnitten = w ? [...w.querySelectorAll(".sx-tun-verb, .sx-tun-sub, .sx-tun-sub span, .sx-tun-n")].filter(sichtbar)
     .filter((el) => el.scrollWidth > el.clientWidth + 1 || getComputedStyle(el).textOverflow === "ellipsis" && el.scrollWidth > el.clientWidth).map((el) => el.className + " «" + el.textContent.slice(0, 40) + "»") : [];
@@ -152,7 +155,7 @@ function warnMessen() {
     warn: w ? { ...box(w), verb: (w.querySelector(".sx-tun-verb") || {}).textContent || "", namen: (w.querySelector(".sx-tun-sub") || {}).textContent || "",
       n: Number((w.querySelector(".sx-tun-n") || {}).textContent || NaN), punkt: !!w.querySelector(".sx-tun-ic.sx-ton-rot .sx-dot"), chevron: !!w.querySelector(".sx-chevron"),
       oeffnen: w.querySelectorAll('[data-anker="lage.josan-vorwarnung.oeffnen"]').length } : null,
-    ref: ref ? box(ref) : null, abgeschnitten };
+    ref: ref ? { ...box(ref), art: refArt } : null, abgeschnitten };
 }
 function fokusMessen(sel) {
   const k = document.querySelector(sel || '[data-anker="lage.josan-vorwarnung"]'); if (!k) return [];
