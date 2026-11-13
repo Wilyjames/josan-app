@@ -12,11 +12,11 @@ import { DURCH_KEY, dwKey } from "../../modules/durchfuehrung/logic.js";
 
 const TAG = "03.08-09.08.26";
 const zeilen = [
-  { name: "Anna", schichtKey: "b0:t0:p0", datum: "2026-08-03", gesehen: "offen" },
-  { name: "Bruno", schichtKey: "b0:t0:p1", datum: "2026-08-03", gesehen: "offen" },
+  { name: "MA A", schichtKey: "b0:t0:p0", datum: "2026-08-03", gesehen: "offen" },
+  { name: "MA B", schichtKey: "b0:t0:p1", datum: "2026-08-03", gesehen: "offen" },
 ];
 const st = async (name, sk) => (await sGet(DURCH_KEY, {}))[dwKey(TAG, name)]?.schichten?.[sk]?.st;
-const anderswo = () => durchfuehrungRepository.setzen({ tag: TAG, name: "Anna", maId: "MA-22-1", schichtKey: "b0:t0:p0",
+const anderswo = () => durchfuehrungRepository.setzen({ tag: TAG, name: "MA A", maId: "MA-22-1", schichtKey: "b0:t0:p0",
   status: "nicht_durchgefuehrt", grundId: "nicht_erschienen", akteur: "Einsatzleitung" });
 
 beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); setVerlaufAkteur({ name: "Test EL", drole: "einsatzleiter" }); });
@@ -29,7 +29,7 @@ describe("FAUTE-A2-partiels-22 · geste de masse et ce que la boîte a vu", () =
     _readFromFuerBank({});
     await anderswo();
     const res = await durchfuehrungRepository.alleDurchgefuehrt({ tag: TAG, eintraege: zeilen, akteur: "Einsatzleitung" });
-    expect(await st("Anna", "b0:t0:p0")).toBe("durchgefuehrt");
+    expect(await st("MA A", "b0:t0:p0")).toBe("durchgefuehrt");
     expect(res.geaendert).toBeUndefined();
   });
 
@@ -37,17 +37,17 @@ describe("FAUTE-A2-partiels-22 · geste de masse et ce que la boîte a vu", () =
     _readFromFuerBank({ [MASSE_GESEHEN_SCHALTER]: "an" });
     await anderswo();
     const res = await durchfuehrungRepository.alleDurchgefuehrt({ tag: TAG, eintraege: zeilen, akteur: "Einsatzleitung" });
-    expect(await st("Anna", "b0:t0:p0")).toBe("nicht_durchgefuehrt");
-    expect(await st("Bruno", "b0:t0:p1")).toBe("durchgefuehrt");
+    expect(await st("MA A", "b0:t0:p0")).toBe("nicht_durchgefuehrt");
+    expect(await st("MA B", "b0:t0:p1")).toBe("durchgefuehrt");
     expect(res.anzahl).toBe(1);
-    expect(res.geaendert.map((e) => e.name)).toEqual(["Anna"]);
+    expect(res.geaendert.map((e) => e.name)).toEqual(["MA A"]);
   });
 
   it("EIN sans `gesehen` (autre appelant) : le geste d'avant", async () => {
     _readFromFuerBank({ [MASSE_GESEHEN_SCHALTER]: "an" });
     await anderswo();
     await durchfuehrungRepository.alleDurchgefuehrt({ tag: TAG, eintraege: zeilen.map(({ gesehen, ...z }) => z), akteur: "Einsatzleitung" });
-    expect(await st("Anna", "b0:t0:p0")).toBe("durchgefuehrt");
+    expect(await st("MA A", "b0:t0:p0")).toBe("durchgefuehrt");
   });
 
   it("l'écran passe ce que la boîte montre, et nomme ce qui n'a pas été réécrit", () => {
