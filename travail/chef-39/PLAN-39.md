@@ -44,7 +44,7 @@ Légende du « manque » : rep = reprise sur la tête du 38/39 ; mig = OUI/numé
 | E4 | paie : tableau prod vs Lohnnachweise, réalignement des PARAMÈTRES par l'app | — | M4 + renfort paie | par l'app seulement, jamais SQL | V5 |
 | E5 | patchs ag-E3 (a…e), 98 ancres anc64-train21, h2-ca85 | — | renfort G/tri | à classer : reprendre ou déclarer dépassé | V4 |
 | E6 | Wortlaut L-M5 (ÜZ 25 % > 8 h/jour contre n°154) | AUDIT-lohn.md | M4 (acte) | à acter AVANT D2 | V2 (préalable) |
-| E7 | 31 migrations pré-train 1 (dont 6 QCM) | a28_npdetail.txt | A.mig + renfort SQL anciens | tri par fichier : couvert / à reprendre (numéro neuf) | V3 |
+| E7 | 31/32 migrations pré-train 1 | travail/M1.a3-sql/E7-tri.md (liste E7-32.txt) | M1.a3-sql + A.mig (…em4p) | tri fait : couvertes 5, en partie 1 (A5), remplacées/abandonnées 10, À REPRENDRE 14, incertaines 2 ; attend verdicts ligne par ligne + numéros neufs d'A.mig ; QCM K26.7d, K27.6b, W1D.1 sous AUS ; D12 backfill = décision écrite requise | V3 |
 | a2m | 439901–439904 | DOUBLON : renumérotées 432800–432830 (m3/a2-sql-min-38-1113, M3.lnp3, au 38) | — | rien | — |
 | G | classe G « pris » (koepfe P2, AD-4 prorata, l-perf, vidéo, smart-ki-36, ketten-einmal 431360, 20261108990000, design-stamm5-refus, + 10 abandonnés sans description) | (par item) | M2.chef-37 (tri) puis porteurs | une ligne par item : apport + raison d'abandon ; LAISSÉ si la raison était un défaut non corrigé ; 431360/20261108990000 seulement si plus que la prod (A.mig) | V4 |
 | 432670 | hotfix Tank Anfrage | — | (hotfix ce soir, sinon 39) | nav | V1 si pas posée |
