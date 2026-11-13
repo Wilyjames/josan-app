@@ -26,7 +26,7 @@ import { offeneKaskadenHinweise, kaskadeWiederaufnahmeVorschau, baustelleKaskade
 // les mêmes que le pied du tiroir (App.jsx, `WarteschlangeFuss`, S97).
 import { frage } from "../lib/frage.js"; import { schalterAn } from "../data/backendFlag.js";
 import { verlaufAkteur, aufAkteur } from "../lib/verlauf.js";
-import { quelleFehltListe, aufQuelleFehlt } from "../lib/kvEigen.js"; import { ohneProfil } from "../lib/leseFehlerProfil.js"; import { quelleFehltGeteilt, useRechteStand, akteurRollen } from "../lib/kvLeseRecht.js"; import { planAusGeraet, aufPlanAusGeraet, planRejeuOffen, aufPlanRejeuOffen, planRejeuErneut, planRejeuVerstanden } from "../data/repositories/planung.js";   // K4-NOTATION-BAU (ROT 6531963988)  +  K1-OFFLINE G35/G36 : la semaine montrée depuis l'appareil, la semaine rejouée que les tables n'ont pas prise
+import { quelleFehltListe, aufQuelleFehlt } from "../lib/kvEigen.js"; import { ohneProfil } from "../lib/leseFehlerProfil.js"; import "../lib/leseFehlerGnade.js"; import { quelleFehltGeteilt, useRechteStand, akteurRollen } from "../lib/kvLeseRecht.js"; import { planAusGeraet, aufPlanAusGeraet, planRejeuOffen, aufPlanRejeuOffen, planRejeuErneut, planRejeuVerstanden } from "../data/repositories/planung.js";   // K4-NOTATION-BAU (ROT 6531963988)  +  K1-OFFLINE G35/G36 : la semaine montrée depuis l'appareil, la semaine rejouée que les tables n'ont pas prise
 
 // 05.09 (a9-r06, ma-ansicht-serrure) : en VUE EMPRUNTÉE (la Disposition regarde
 // l'écran d'un Mitarbeiter, `viewAsMa`), aucune commande d'écriture n'est armée —
