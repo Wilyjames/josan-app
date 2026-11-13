@@ -147,3 +147,4 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 - 11c 432530 @c35045cfbb : OUI A.mig confirmé (…1wds).
 - 28 · A2-plan-14 : m2/a2-plan-14-1113 @117606bb42 — merge à blanc PROPRE. RENDU …v9ym : 0 rouge neuf, 0 nav. ⚠ touche App.jsx (1 ligne remplacée) : jeton à vérifier ; delta du renommage joué en lecteurs directs seulement (le reste à la suite du train).
 - 29 · A2-ma-07 (branche neuve) : m1/a2-ma-07-38-1113 @a16508cf87 — merge à blanc PROPRE. nav37c : 07 prouvé (vert tête, rouge c499), 3 rouges de charge verts seuls. Épingle gesten-klick mtFoto : OUI M2 à vérifier.
+- 20 · T32 @a975f07025 : nav passe 87 (…xi99) 257/260, 1 ROUGE NEUF lauf4/leser-anker-poser ⑬ (ANKER-APP-A-POSER non régénéré). Fichier généré : le porteur (M3.css37b) régénère par leser-anker-poser.mjs dans SA branche avant le montage, ou au gel par le chef avec l'outil officiel. Aucun rouge n'entre : T32 ne monte pas avec ce rouge.
