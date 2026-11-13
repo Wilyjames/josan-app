@@ -13,8 +13,12 @@
 --          urlaub → sonder.antrag_urlaub ; krank → sonder.antrag_krank ;
 --          sonstige, gespraech → sonder.antrag_sonstige ; vorschuss → antraege.vorschuss_entscheiden ;
 --          tausch → sonder.antrag_tausch ;
---          tout autre type (ex. « sonst ») → sonder.antrag_sonstige, sinon le profil einsatzleiter
---          (zustaendigFuer).
+--          tout autre type (ex. « sonst ») → sonder.antrag_sonstige (train 37 : le repli « profil einsatzleiter »
+--          de l'écran, zustaendigFuer, n'est PAS recopié : un droit ne dépend pas d'un nom de rôle ; en prod
+--          l'Einsatzleitung porte sonder.antraege_alle_sehen, elle voit donc tout, rien ne change pour elle).
+--   PORTE (train 37) : le masque n'agit que si la porte C15 e21 est scharf (c15_tuer_zu('e21')) ET l'interrupteur
+--          AN. e21 est la porte où le serveur juge les droits des Anträge ; le Rechte-Editor lit son état
+--          (c15_tuer_zu) et marque ces droits « Server prüft » seulement quand elle est scharf (banc c15-e21).
 --   Les droits sont lus dans role_permissions (public.authorize), comme l'écran les lit (table du serveur ;
 --   les 6 droits sont au catalogue, donc l'écran n'utilise jamais son standard du code pour eux).
 --   Restent lisibles : les lignes hors domaine « antraege » ; les lignes SANS « typ » dans la ref (rien à
@@ -71,6 +75,7 @@ as $$
 declare
   v_typen text[] := '{}';
 begin
+  if not public.c15_tuer_zu('e21') then return null; end if;   -- train 37 : derrière la porte C15 e21 (droits des Anträge jugés par le serveur)
   if not public.verlauf_antraege_an()
      or public.authorize('sonder.antraege_alle_sehen')
      or public.app_state_ma_sitzung() then
@@ -81,8 +86,7 @@ begin
   if public.authorize('sonder.antrag_sonstige') then v_typen := v_typen || array['sonstige', 'gespraech']; end if;
   if public.authorize('antraege.vorschuss_entscheiden') then v_typen := v_typen || 'vorschuss'::text; end if;
   if public.authorize('sonder.antrag_tausch') then v_typen := v_typen || 'tausch'::text; end if;
-  if public.authorize('sonder.antrag_sonstige')
-     or 'einsatzleiter'::public.rolle = any (public.aktuelle_rollen_enum()) then
+  if public.authorize('sonder.antrag_sonstige') then   -- train 37 : plus de nom de rôle (rollen-inventar-wache) ; un droit seulement
     v_typen := v_typen || '*'::text;
   end if;
   return v_typen;
