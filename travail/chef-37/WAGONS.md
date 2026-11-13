@@ -19,15 +19,17 @@ Aide : t34-a (pré-vol et pglite). Migrations : FILE-37 à demander à A.mig qua
 | s-secu37 | ? | — | — | — | attendu |
 | s-chat37 | ? | — | — | — | attendu |
 | M3.css-finir W9 + ① | @67a8f1ccff | — | — | — | reçu, en attente du 4 bis |
-| M3.css-finir W11 | @af5d7aff74 | — | — | — | reçu, en attente du 4 bis |
+| M3.css-finir W11 | @af5d7aff74 | …e88r | 5698ddd4 (11628/11636, 5 rouges = ee18) | — | 4 bis reçu ; à monter après l'express |
 | M3.vitesse W1 | @b25cca7dfd (verlaufTabelle.js l.162-166 + 215) | — | — | — | reçu, en attente du 4 bis |
 | M1 uk-06/07 (b) | @b7925f6002 | — | — | — | attendu |
 | M1 t03 v2 (ba-18) | ? | — | — | 418420 ? | attendu |
 | M1 autres (ba-19, ba-20 t48-v2, …) | ? | — | — | 418470 ? | attendu |
-| M1 ba-19 arbeitsunfall v2 | m1/ba-19-arbeitsunfall-v2-1113 @e7e28274da | …l8vg, vérif M1 …9228 | — | 418460, 418640 → numéros neufs A.mig (…ahq3) | reçu ; OUI M1 après numéros + nav37 (48) |
+| M1 ba-19 arbeitsunfall v2 | m1/ba-19-arbeitsunfall-v2-1113 @e843f51ae0 (RENDU …3r2r ; 432240/432250) | …l8vg, vérif M1 …9228 | — | 418460, 418640 → numéros neufs A.mig (…ahq3) | reçu ; OUI M1 après numéros + nav37 (48) |
 | M1 ba-20 T48 v2 | m1/ba-20-t48-v2-1113 @4231a7dce1 | — | — | 418470 → numéro neuf (…ahq3) | attendu |
 | M1 ba-20 G20 | m1/ba-15-g20-1112 @1c22425b7f | — | — | 418630 → numéro neuf (…ahq3) | attendu |
-| M1 ba-12 T04 v2 | m1/ba-12-t04-t37-1112 @fd11a8f7d1 | — | — | 418410 → numéro neuf (…ahq3) | EN ATTENTE : 3 gestes neufs = chaîne Gate Sweep, point du propriétaire (comme T02, t06) |
+| M1 ba-12 T04 v2 | @1c7c0eeb18 | — | — | 418410 → numéro neuf (…ahq3) | attendu ; DÉCISION PROPRIÉTAIRE 04:31Z (…r6i0) : chef-37 SEUL régénère drehbuch/BEWEIS/gate-sweep par l'outil officiel sur l'union, déclaré (portes, contrôles, md5 avant/après) |
+| M1 t06 (ba-13) | m1/ba-02-train37-1113 @7f38fdf8fc | — | — | — | revient dans la file (…r6i0) |
+| M1 T02 (ba-13) | m1/t02-1112 @03f8b15442 | — | — | — | revient dans la file (…r6i0) |
 | M1 T05 | @bed76aabdd (ba-21) | — | — | — | attendu |
 | M1 T09 | @30ffa7dd36 (ba-21) | — | — | — | attendu |
 | M1 T07 Bußgeld | @9e3b839ff1 (ba-22) | — | — | — | attendu |
