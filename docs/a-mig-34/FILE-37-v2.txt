@@ -1,0 +1,41 @@
+FILE-37 v2 — ordre de pose (A.mig, 13.11.2026). PROVISOIRE : la liste des wagons n'est pas encore fixée par M2.chef-37 (travail/chef-37/WAGONS.md).
+Base = prod après le 36 @ee18deeb2c. Ordre = ordre des numéros (432240 avant 432250 : tenu). Pose et rejeu en ordre numérique : 0 écart d'objets (commutation prouvée).
+Essai : 27/27 posées sans erreur, aucune greffe sautée, rejeu ×2 = 0 écart (5619 lignes d'empreinte).
+1. 20261111109000_geld_sicht_rechte.sql c655824ed23e95643900cc5801e0d3f0
+2. 20261111420400_s_paie_09_pfad_ohne_linear.sql e700a0acc563d80c2880192b27bd5d10
+3. 20261111421500_s_chantier_spiegel_lesen_wie_kv_schalter.sql f5a08d4afd132d79c08282ba32c08421
+4. 20261111429860_m2_n473_funktions_code_alte_schreibweisen.sql 2aa740bbfb7a520d1404b9cb6497d769
+5. 20261111429900_m2_plansperre_serveur.sql 4c3f45757beb8ad8ed5296b314e314d6
+6. 20261111429950_m2_plansperre_reste.sql a71f0977512e37508b08b18664705b85
+7. 20261112418650_m2_verlauf_antraege_wie_bildschirm.sql cbd8cf38012cc19a1f309cbe52562bc6
+8. 20261112420600_smart_ki_schalter.sql 32b14b6ed5a1ddfc7c8a2bd070308453
+9. 20261112420700_m2_rechte_je_konto.sql 4dc7b28ab6a3822bb473b1312d9bfb9e
+10. 20261112420800_smart_konto_pt409.sql 82793f5a919803c09ed49455084a2499
+11. 20261112431250_m2_fzteam_ansicht.sql 84de14f3a41a1ea88b85aa5b97a7819a
+12. 20261112431260_m2_fzteam_team_fahrzeuge_lesen.sql 156f018e8a33099d625e4c52ef2a8042
+13. 20261112431400_m2_lohn_abrechnung_nur_lohn_schalter.sql 3def8246dc7e5d17160db9b84d0da3b5
+14. 20261113431440_app_state_datei_waise_marke.sql 9b609f13af937a264dfe799add60c1aa
+15. 20261113432200_m1_unterkunft_probleme_fall.sql 7834f9f36873d44a752d0f02b59442c6
+16. 20261113432220_a2_arbzg_tag_befund_pause_teildienst.sql 788f28e2fa194b7685e5e4718bc0dab9
+17. 20261113432230_t04_ma_nachtraeglich.sql 744424ce3135b7bac3419e036b99af7c
+18. 20261113432240_t01_arbeitsunfall_verbandbuch.sql 04b5b8b668639cbf7496e189a0ad436b
+19. 20261113432250_fix_arbeitsunfall_01_foto_nur_verbandbuch.sql 1062f70422ed784069c1d77b5d79124c
+20. 20261113432260_t48_bautagebuch_eintrag.sql a19f5aa5f6e5620b8c69292803aaf741
+21. 20261113432270_g20_nk_zweite_meldung_ergaenzt.sql ee513c6809178a0e7d89a03cc19e9e91
+22. 20261113432280_a2_buero_alter_monat_sperre.sql 6ed4540fec7ec72b7f92c73977804131
+23. 20261113432290_a2_smart_relais_zweitprofile.sql 3af3481304ec91be38249644fee79c59
+24. 20261113432300_a2_dokumente_kontrolle_vorbereiten.sql 47eb06e1b3d4754922d07b22c90d1a9e
+25. 20261113432310_t24_notification_upsert_gruppe.sql 2f45ca6314e766d975bb05c807071021
+26. 20261113432320_t06_urlaub_aenderung_garde.sql 8c131fc375d900a9f2f857d7579bd6cf
+27. 20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql 86c67376cc657b0b627adb484b87e020
+Remplace FILE-37 v1 (be76f479aa). Base corrigée : prod = arbre ee18deeb2c MOINS les 4 versions absentes (030100, 109000, 420400, 421500 ; liste M1 05:22Z).
+Décisions M1 05:27Z (D-1113-0527) : 109000 en 1re position ; 420400 puis 421500 ; 030100 JAMAIS (manifeste → « jamais » par chef-37).
+Sonde : docs/a-mig-34/sondes-37-v2.sql. GARDES (12) toutes vraies AVANT, sinon on ne pose pas. AVANT 98/0 ; APRÈS 98/0 ; ANON 0 ; app_state 94 → 98 ; DROITS_109000 0 → 8 (+ 2 catalogue ; vorschuss = porteurs de lohn.betraege_lesen) ; teilrecht state:dokumente 8 → 9 ; registre 27/27.
+Rejeu ×2 des 27 : 0 écart (5619 lignes d'empreinte).
+CONDITIONS AVANT LE GO :
+- 420400 : banc src/__tests__/m2-s-paie/s-paie-09-pfad-ohne-pglite.test.js et ses lecteurs verts sur la tête du 37 ; garde pfad_ohne 234ebc4e → APRÈS 108087b307a51443ff0c1086a2b37347.
+- 432270 G20 : NON tant que nk_titel_norm(text) n'a pas REVOKE public, anon (+ banc anon) et que le fichier n'est pas renommé depuis 418630 (la sonde ANON le voit : 1 au lieu de 0).
+- 431440 : ①②③ (lecteurs-complets eb0501a4).
+- 432320 t06 (m1/ba-13-t06-37-1113 @d2638c85e5) et 432330 T02 (m1/ba-13-t02-37-1113 @7fc4385792) : git mv conformes, banc anon T02 vert. Porte neuve : chaîne Gate Sweep par le chef de train seul (04:31Z).
+ABSENTES : 432210 (s-wagons37a), 431430 (s-wagons37b). À VENIR : 432340 (ba-19), 432350 (ba-24), 432360 (a2-droits).
+HORS FILE : T18 401800/401810/401820 sur m2/s-wagons37b-1113 (réservés hors trains) : décision M1 attendue.

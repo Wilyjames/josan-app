@@ -1,0 +1,4 @@
+P="psql -h /tmp/pgm1 -p 54426 -U postgres"
+$P -qc "drop database if exists c36" -c "create database c36"
+cd /tmp/claude-0/-home-user-josan-app/dac08e45-3fd1-5811-ad35-092cbd69f959/scratchpad/em
+for f in 000_decor.sql $(ls | grep -E '^[0-9]{4}_2026' | grep -vE '20261111421500|20261105030100|20261111109000|20261111420400' | awk -F_ '!($2>"20261112431340")') /tmp/claude-0/-home-user-josan-app/dac08e45-3fd1-5811-ad35-092cbd69f959/scratchpad/crlf.sql $(ls | grep -E '^[0-9]{4}_2026' | awk -F_ '$2>"20261112431340"'); do $P -q -d c36 -v ON_ERROR_STOP=1 -1 -f $f >/dev/null 2>/tmp/claude-0/-home-user-josan-app/dac08e45-3fd1-5811-ad35-092cbd69f959/scratchpad/e || { echo "ÉCHEC $f"; grep ERROR /tmp/claude-0/-home-user-josan-app/dac08e45-3fd1-5811-ad35-092cbd69f959/scratchpad/e|head -3; exit 1; }; done; echo FINI
