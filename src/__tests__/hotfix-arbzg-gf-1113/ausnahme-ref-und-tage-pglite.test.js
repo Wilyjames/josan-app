@@ -81,6 +81,7 @@ describe("hotfix ArbZG GF — serveur", () => {
   it("① les contrôles d'arbzg_ausnahme_setzen restent : sans le droit 42501, AUS 55000", async () => {
     await schalter(db, "an");
     expect(await als(db, EL, () => fehler(setzen(db, REF, "2027-02-04")))).toMatch(/42501.*Geschäftsführung/);
+    expect(await als(db, EL, () => fehler(setzen(db, "ma-inconnu", "2027-02-04")))).toMatch(/42501.*Geschäftsführung/);   // A.mig …ld2n : pas de fuite d'existence
     await schalter(db, null);
     expect(await als(db, GF, () => fehler(setzen(db, REF, "2027-02-04")))).toMatch(/55000/);
     await schalter(db, "an");

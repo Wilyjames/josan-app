@@ -3,7 +3,8 @@
 -- GESCHÄFTSFÜHRUNG, ENREGISTRÉE PAR LA RÉFÉRENCE DU PLAN ET LUE PAR LA PORTE.
 -- Extension de 20261112402110 et 20261112402180 (JAMAIS réécrites).
 --
---  ① arbzg_ausnahme_setzen_ref(p_ma_ref text, …) : le plan porte l'id de
+--  ① arbzg_ausnahme_setzen_ref(p_ma_ref text, …) : le droit sonder.arbzg_ausnahme
+--    d'abord (42501, avant toute lecture). Puis : le plan porte l'id de
 --    app:stammdaten (KV), pas l'uuid de public.mitarbeiter. Le pont est
 --    mitarbeiter.source_key (20260912170000 l.111), puis id::text. La
 --    fonction trouve la personne et appelle arbzg_ausnahme_setzen telle
@@ -31,6 +32,11 @@ set search_path = public, pg_temp
 as $$
 declare r text := btrim(coalesce(p_ma_ref, '')); ids uuid[];
 begin
+  -- Le droit AVANT toute lecture de mitarbeiter (relecture A.mig …ld2n) : sans lui,
+  -- aucun compte ne peut tester l'existence d'une référence (22023 contre 42501).
+  if not coalesce(public.hat_recht('sonder.arbzg_ausnahme'), false) then
+    raise exception 'Eine ArbZG-Ausnahme kann nur die Geschäftsführung setzen (sonder.arbzg_ausnahme).' using errcode = '42501';
+  end if;
   if r = '' then
     raise exception 'Eine Ausnahme braucht die Person.' using errcode = '22023';
   end if;
