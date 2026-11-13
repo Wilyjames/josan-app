@@ -177,6 +177,7 @@ src/__tests__/rev-stammdaten-1111/adressen-panel-browser.test.js
 src/__tests__/sante-prod/horloge/horloge-navigateur.test.js
 src/__tests__/smart-ziele44/ziele-44-browser.test.js
 src/__tests__/sondes-garde/sonde-lauf.test.js
+src/__tests__/u-app3-1111/gf-l-04-schalter.test.js
 src/__tests__/u-styles-1111/023-f3-kraftstoff-schnapp-telefon.test.js
 src/__tests__/u-styles-1111/026-2-refus-motif-telefon.test.js
 src/__tests__/u-styles-1111/hotfix-team-css-e-pastille-initialen.test.js
@@ -239,6 +240,7 @@ src/modules/maB3/__tests__/rev-mab3-1111-null-euro.test.js
 src/modules/maDesign2/__tests__/mq2-gold-kontrast.test.js
 src/modules/maDesign2/__tests__/mq2-ziel-44.test.js
 src/modules/notation/__tests__/agenten-konf2-S75-das-barem-kam-nicht-zurueck.test.js
+src/modules/stammdaten/__tests__/perf-stamm-1111/stamm-oeffnen-browser.test.js
 src/modules/statistik/__tests__/c-stat-04-lohnkosten-periode-knoepfe.test.jsx
 src/modules/statistik/__tests__/c-stat-09-perioden-tabs-daumenbreit.test.jsx
 src/modules/verwaltung/__tests__/agenten-konf2-S21-die-spalte-die-die-sonde-nie-las.test.js
