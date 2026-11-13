@@ -160,7 +160,7 @@ export function tabelleLesen(arg = {}) {
   const k = JSON.stringify([domaene, von, bis, ref, max]);
   let p = LESEN_IM_FLUG.get(k);
   if (!p) {
-    p = tabelleLesenRoh({ domaene, von, bis, ref, max });
+    const breit = domaene != null && domaene !== "app" && ref == null ? LESEN_IM_FLUG.get(JSON.stringify([null, von, bis, null, max])) : null; p = breit ? breit.then((r) => (r.abgeschnitten ? tabelleLesenRoh({ domaene, von, bis, ref, max }) : { eintraege: r.eintraege.filter((e) => e.domaene === domaene), abgeschnitten: false }), () => tabelleLesenRoh({ domaene, von, bis, ref, max })) : tabelleLesenRoh({ domaene, von, bis, ref, max });   // W1-37 (M3.vitesse, 13.11) : au Wochenplan, la Marke (verlaufListe(), domaine null) et PlanEdit (verlaufListe("plan")) partent dans le même montage : un domaine précis se prend dans la lecture LARGE en vol (même fenêtre, sans ref), filtrée ici comme le serveur le fait (domaene ≠ "app" : seul « app » porte un domaene_roh) ; coupée (abgeschnitten) ou en échec : sa propre lecture, comme avant
     LESEN_IM_FLUG.set(k, p);
     const weg = () => { if (LESEN_IM_FLUG.get(k) === p) LESEN_IM_FLUG.delete(k); };
     p.then(weg, weg);
@@ -212,7 +212,7 @@ export function vereinigen(ausKv, ausTabelle) {
 
 /** La borne entre fenêtre vive et archive, côté table (ISO). */
 export function liveGrenze(jetzt = Date.now()) {
-  return new Date(jetzt - LIVE_TAGE * 86400000).toISOString();
+  return new Date(Math.floor(jetzt / 60000) * 60000 - LIVE_TAGE * 86400000).toISOString();   // W1 (M3.vitesse, 12.11) : arrondie à la minute. Deux lecteurs montés à quelques ms d'écart ont la MÊME clé de partage en vol (tabelleLesen) : un seul verlauf_seite
 }
 
 /** r35 : la porte du journal MANQUE (client plus neuf que la base) — le seul

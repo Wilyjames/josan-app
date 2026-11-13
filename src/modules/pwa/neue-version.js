@@ -63,7 +63,7 @@ export function eingabeImDom(dokument) {
 }
 
 // ============================================================
-//  16.10.2026 · ORDRE DE WILFRID — « l'application se déconnecte trop vite…
+//  16.10.2026 · ORDRE DE PROPRIETAIRE — « l'application se déconnecte trop vite…
 //  ça se déconnecte brutalement à cause d'un update ou de je ne sais quoi ».
 //  La garde ne voyait que la SAISIE : un formulaire inscrit, ou un champ
 //  texte en focus avec une valeur. Qui travaillait SANS taper — lire le
@@ -77,6 +77,7 @@ export const RUHE_MS = 45_000;
 let letzteAktivitaet = 0;
 let bewacht = false;
 let dateiWahlOffen = false;
+let letzteDateiRueckkehr = 0;   // HOTFIX 13.11 MAJ-OUVERTURE
 export function aktivitaetBewachen(ziel) {
   const w = ziel || (typeof window === "undefined" ? null : window);
   if (!w || bewacht) return;
@@ -92,7 +93,7 @@ export function aktivitaetBewachen(ziel) {
   // Fenster oder mit der nächsten Berührung (oben) — und die Uhr läuft neu an.
   const istDatei = (e) => { const t = e && e.target; return !!t && String(t.tagName || "").toUpperCase() === "INPUT" && String(t.type || "").toLowerCase() === "file"; };
   w.addEventListener("click", (e) => { if (istDatei(e)) dateiWahlOffen = true; }, { passive: true, capture: true });
-  const zurueck = () => { if (dateiWahlOffen) jetzt(); };
+  const zurueck = () => { if (dateiWahlOffen) { letzteDateiRueckkehr = Date.now(); jetzt(); } };   // HOTFIX 13.11 MAJ-OUVERTURE : die Rückkehr von der Kamera merkt sich die Zeit (saisieOhneHandLaeuft)
   for (const ev of ["change", "cancel"])
     w.addEventListener(ev, (e) => { if (istDatei(e)) zurueck(); }, { passive: true, capture: true });
   w.addEventListener("focus", (e) => { if (e && e.target === w) zurueck(); }, { passive: true, capture: true });
@@ -125,8 +126,22 @@ export function handWarGeradeDa(now = Date.now()) {
   return letzteAktivitaet > 0 && now - letzteAktivitaet < RUHE_MS;
 }
 /** Test-only reset of the activity memory. */
-export function aktivitaetVergessen() { letzteAktivitaet = 0; dateiWahlOffen = false; getippt.clear(); }
+export function aktivitaetVergessen() { letzteAktivitaet = 0; dateiWahlOffen = false; getippt.clear(); letzteDateiRueckkehr = 0; }
 
-export function saisieLaeuftIrgendwo(dokument) {
+// ============================================================
+//  13.11.2026 · MAJ-OUVERTURE (Inhaber : « un update doit directement toucher
+//  l'app »). GEMESSEN : beim Öffnen/Zurückkehren hält `handWarGeradeDa` jedes
+//  Update — der erste Fingertipp nach der Rückkehr setzt die 45-s-Uhr, wer die
+//  App benutzt, hat nie 45 s Ruhe, die alte Fassung blieb stundenlang. Im
+//  AUGENBLICK des Öffnens/Zurückkehrens zählt nur ECHTE Arbeit : ein Feld mit
+//  Fokus, eine laufende Eingabe, ein getippter Entwurf, eine offene oder eben
+//  beendete Datei-/Kamerawahl. Die Hand allein hält dort nicht.
+// ============================================================
+export function saisieOhneHandLaeuft(dokument, now = Date.now()) {
+  return eingabeLaeuft() || eingabeImDom(dokument) || dateiWahlOffen || entwurfLiegt(now)
+    || (letzteDateiRueckkehr > 0 && now - letzteDateiRueckkehr < RUHE_MS);
+}
+export function saisieLaeuftIrgendwo(dokument, opt) {
+  if (opt && opt.ohneHand) return saisieOhneHandLaeuft(dokument);   // MAJ-OUVERTURE : der Augenblick des Öffnens/Zurückkehrens
   return eingabeLaeuft() || eingabeImDom(dokument) || handWarGeradeDa() || dateiWahlOffen || entwurfLiegt();
 }

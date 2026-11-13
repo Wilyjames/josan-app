@@ -1,6 +1,6 @@
 // ============================================================
 //  09.11.2026 · LN-OPTIMIERUNG ⑤b — DIE FEIERTAGE, EINSTELLBAR (Lohn › Konditionen, bei den Zuschlägen).
-//  Wilfrid (Korrektur 09.11.2026) : « ajouter ou retirer un Feiertag, avec une date et un nom ; le FZ lit cette
+//  Proprietaire (Korrektur 09.11.2026) : « ajouter ou retirer un Feiertag, avec une date et un nom ; le FZ lit cette
 //  liste ; le calendrier actuel (Hesse) sert de liste de départ ». Die Logik : lib/feiertagListe.js. Ohne das Recht
 //  lohn.zuschlaege_bearbeiten (`darf`) : nur lesen. Eigene Datei : LohnBereich.jsx wird mit Zeilennummern zitiert.
 // ============================================================

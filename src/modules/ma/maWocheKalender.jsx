@@ -23,7 +23,7 @@ function Tag({ t, onTag }) {
   const s = t.schichten.filter((x) => x.punkt !== "storno");
   const hat = s.length > 0;
   const wort = hat
-    ? s.map((x) => `${x.baustelle} ${x.zeit} (${tt(PUNKT_WORT[x.punkt] || PUNKT_WORT.offen)})`).join(", ")
+    ? s.map((x) => `${x.baustelle} ${x.zeit} (${tt(x.label || PUNKT_WORT[x.punkt] || PUNKT_WORT.offen)})`).join(", ")   // A2-partiels-04 : le vrai statut (AN)
     : (t.abw || tt("frei"));
   return (
     <li className={"mwk-tag" + (t.heute ? " heute" : "") + (hat ? " belegt" : " frei") + (t.abw ? " abw" : "")}>

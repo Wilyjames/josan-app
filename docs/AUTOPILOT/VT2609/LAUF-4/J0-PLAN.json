@@ -217,7 +217,7 @@
     },
     {
       "objet": "Lohnkosten de la Statistik (state:lohnkosten)",
-      "valeur": "reecrites le 10.10.2026 par la session de Wilfrid (hors Drehbuch), valeur anterieure non connue de ce lot",
+      "valeur": "reecrites le 10.10.2026 par la session de Proprietaire (hors Drehbuch), valeur anterieure non connue de ce lot",
       "pourquoi_sans_porte": "une porte existe (ressaisir la valeur dans l'ecran de la Statistik) mais exige de CONNAITRE l'ancienne valeur, que ni le D0 ni le reliquat ne portent.",
       "decision": "a instruire par la coordination avant le J0 : soit la valeur d'avant le 10.10 est retrouvee et ressaisie, soit l'ecart est accepte et nomme dans l'oracle de la Statistik."
     }

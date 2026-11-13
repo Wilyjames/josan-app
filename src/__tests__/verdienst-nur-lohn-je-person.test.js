@@ -103,7 +103,7 @@ describe("V1 · V2 · U1/U2 · U3 — la garde est posée sur la même liste", (
     expect(S).toContain("{lohnJePerson && <button className=\"btn\" onClick={datevLohn}");
   });
   it("déjà en place : Monat & Statistik (W3c)", () => {
-    expect(lies("../legacy/App.jsx")).not.toContain("const geld=siehtLohnJePerson(drole);");   // 27.10.2026 (liste des modules n°5, Wilfrid : « pk devrais il recalculer la paie alors que le lohn le fait deja? ») : Monat & Statistik ne porte plus aucun montant — la garde n'a plus rien à garder
+    expect(lies("../legacy/App.jsx")).not.toContain("const geld=siehtLohnJePerson(drole);");   // 27.10.2026 (liste des modules n°5, Proprietaire : « pk devrais il recalculer la paie alors que le lohn le fait deja? ») : Monat & Statistik ne porte plus aucun montant — la garde n'a plus rien à garder
   });
 });
 

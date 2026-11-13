@@ -1,4 +1,4 @@
-// REV-LN 1111 · D2 — TRANCHÉ (délégation de Wilfrid du 10.11 ; aucun montant
+// REV-LN 1111 · D2 — TRANCHÉ (délégation de Proprietaire du 10.11 ; aucun montant
 // touché : seule la file d'affichage change) : un Kasten à DEUX A-Nummern sans
 // AUCUNE facture au registre était compté « zu bestätigen » (file manuelle
 // « mehrere Auftragsnummern ») au lieu de « ohne Rechnung ». Données inventées.

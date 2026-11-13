@@ -6,7 +6,7 @@
 //  pied du héros, bouton flottant) : team-b1.css, écrit à la main, jetons MA seulement.
 //  Aucune feuille de team.html. Données : chatsZeilen.js (inchangé) ; comportements : props.
 // ============================================================
-import { useState } from "react";
+import { useState } from "react"; import { useWurzelMarke } from "../gemeinsam/wurzelMarke.js";
 import "./team-b1.css";
 import "./team-kontrast-1111.css";   // W3-ma (M3.css-ma, 11.11) : contraste et cibles — team-b1.css est à sa borne 79/80
 import { ABTEILUNG_IKONEN, ABTEILUNG_IKONE_LEER } from "../../lib/abteilungIkonen.js";
@@ -16,7 +16,7 @@ import TeamVollbildKnopf from "./TeamVollbild.jsx";   // MA-13 : « ⤢ Vollbild
 import { verzeichnisZeilen, sucheTrifft } from "./chatsZeilen.js";
 import { heldFuss } from "./heldImmer.js";
 import { P, IKONE, HAKEN } from "./teamIkonen.js";
-import { fadenFarben } from "./fadenFarbe.js";   // MA-13 (Wilfrid : « multicolore j'ai dit ») : deux teintes par fil, stables
+import { fadenFarben } from "./fadenFarbe.js";   // MA-13 (Proprietaire : « multicolore j'ai dit ») : deux teintes par fil, stables
 
 // teintes d'avatar : jetons --mx-team-* posés par la coque (A1) ; gruppe et brett restent sur les jetons MA
 const SUCHE = "M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5-5-5Zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9Z";
@@ -43,7 +43,7 @@ export function FuerDichRechts() {
   );
 }
 
-// FIX-TEAM 09.11 · ORDRE DE WILFRID (A 00:31Z, point 6) : au bureau, sans chantier aujourd'hui, le volet droit est un
+// FIX-TEAM 09.11 · ORDRE DE PROPRIETAIRE (A 00:31Z, point 6) : au bureau, sans chantier aujourd'hui, le volet droit est un
 // accueil qui reprend la carte verte (le jour, le prochain Einsatz) et mène au Chat de la Disposition ; sinon « Wähle einen Chat ».
 function Willkommen({ held, onOeffne }) {
   if (!held || !held.keinEinsatz) return WAEHLE;
@@ -57,7 +57,7 @@ function Willkommen({ held, onOeffne }) {
   );
 }
 
-// KOMM-12 (Wilfrid) : « dans Team, le Baustelle du jour doit être mis en exergue » — la ligne du fil du chantier du héros
+// KOMM-12 (Proprietaire) : « dans Team, le Baustelle du jour doit être mis en exergue » — la ligne du fil du chantier du héros
 // (même fil, ou — monde palette, ids de démo — même titre de chantier)
 const norm = (x) => String(x || "").trim().toLowerCase();
 const istHeute = (r, held) => !!(r && held && !held.keinEinsatz && r.art === "bau"
@@ -85,7 +85,7 @@ function Zeile({ r, onOeffne, heute = false }) {
 
 export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {}, held = null, pushAus = false, nurLesen = false, tab = "list",
   onOeffne = () => {}, onTab = () => {}, onCheckin = () => {}, onNeu = () => {}, onAntraege = () => {}, onEinschalten = () => {}, onSpaeter = () => {},
-  breit = false, rechts = null, antraegeOffen = 0, vb = null }) {
+  breit = false, rechts = null, antraegeOffen = 0, vb = null }) { const dkMarke = useWurzelMarke("data-mx-team-dk", null, ".maapp"); /* M3 12.11 PR-verw-l-06 : .maapp:has(.mx-team-dk)>:not(…) → .maapp[data-mx-team-dk]>:not(…) */
   const z = { chats: 0, fuerDich: 0, mitteilungen: 0, archiviert: 0, ...zahlen };
   // FIX-TEAM 09.11 · AUDIT DE PARITÉ G2 (A 00:35Z) : la recherche de l'ancien MaChat (TeamSuche + teamHeld.trifft) —
   // Baustelle, Kolleg:in ou Abteilung ; elle filtre les fils ET l'annuaire, l'état vide le dit.
@@ -93,7 +93,7 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
   const verzeichnis = verzeichnisZeilen(zeilen).filter((r) => sucheTrifft(suche, r));
   const fuss = held ? heldFuss({ offen: held.offen, ueberfaellig: held.ueberfaellig, antraegeOffen, unbekannt: held.unbekannt }) : null;
   const IK = { list: P.chat, todo: P.stern, bell: P.glocke };
-  const seg = [["list", "Chats", z.chats], ["todo", "Für dich", z.fuerDich]];   // FIX-TEAM 09.11 (Wilfrid : « Mitteilungen löschen partout, Team le remplace ») : plus de pilule Mitteilungen ; ses lignes sont dans Für dich (Hinweise)
+  const seg = [["list", "Chats", z.chats], ["todo", "Für dich", z.fuerDich]];   // FIX-TEAM 09.11 (Proprietaire : « Mitteilungen löschen partout, Team le remplace ») : plus de pilule Mitteilungen ; ses lignes sont dans Für dich (Hinweise)
   const liste = (
     <div className="mx-tph mx-team">
       {/* MA-13 : la barre de la colonne — « Anträge & Belege » (rendu ici en plein écran, l'en-tête de page étant masqué)
@@ -140,7 +140,7 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
               {held.keinEinsatz ? <button type="button" className="mx-btn glass" data-a="w-open" data-v="dispo" onClick={() => onOeffne({ art: "dispo" })}>{"Chat Disposition"}</button>
                 : <button type="button" className="mx-btn glass" data-a="w-open" data-v={held.konvId} onClick={() => onOeffne({ art: "bau", konvId: held.konvId })}><I d={P.chat} />{"Chat"}</button>}
             </div>
-            {/* FIX-TEAM 09.11 (ordre de Wilfrid, maquette) : le pied est TOUJOURS là — offene Punkte, sinon Anträge en attente, sinon « Keine offenen Punkte » */}
+            {/* FIX-TEAM 09.11 (ordre de Proprietaire, maquette) : le pied est TOUJOURS là — offene Punkte, sinon Anträge en attente, sinon « Keine offenen Punkte » */}
             {fuss && (
               <button type="button" className="mx-team-held-fuss" data-a="w-tab" data-v="todo" data-anker="ma-team-b1.held-fuss" onClick={() => onTab("todo")}>
                 {fuss.zahl > 0 && <i className="mx-ub">{fuss.zahl}</i>}<span>{fuss.text}</span>
@@ -172,7 +172,7 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
         {zeilen.filter((r) => !r.archiviert && !r.leer && sucheTrifft(suche, r)).map((r) => <Zeile key={r.id} r={r} onOeffne={onOeffne} heute={istHeute(r, held)} />)}
         {suche && !zeilen.some((r) => !r.archiviert && !r.leer && sucheTrifft(suche, r)) && !verzeichnis.length && (
           <div className="mx-sysm" data-anker="ma-team-b1.suche-leer">{`Nichts gefunden für „${suche.trim()}“.`}</div>)}
-        {/* FIX-TEAM 09.11 (ordre de Wilfrid) : ENSUITE l annuaire des services qu il peut contacter, meme sans message — une carte soignee, pas des fils vides */}
+        {/* FIX-TEAM 09.11 (ordre de Proprietaire) : ENSUITE l annuaire des services qu il peut contacter, meme sans message — une carte soignee, pas des fils vides */}
         {verzeichnis.length > 0 && (<section data-anker="ma-team-b1.abteilungen">
           <div className="mx-sec-h"><h3>{"Abteilungen"}</h3></div>
           <div className="mx-card mx-rows">
@@ -191,5 +191,5 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
     </div>
   );
   if (!breit) return liste;
-  return <div className="mx-tdk mx-team-dk"><div className="mx-tl">{liste}</div><div className="mx-tc">{rechts || <Willkommen held={held} onOeffne={onOeffne} />}</div></div>;
+  return <div className="mx-tdk mx-team-dk" ref={dkMarke}><div className="mx-tl">{liste}</div><div className="mx-tc">{rechts || <Willkommen held={held} onOeffne={onOeffne} />}</div></div>;
 }

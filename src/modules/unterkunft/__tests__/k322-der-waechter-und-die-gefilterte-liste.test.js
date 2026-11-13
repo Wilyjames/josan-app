@@ -1,7 +1,7 @@
 // ============================================================
 //  01.10.2026 — WORTLAUT 322, TROISIÈME TEMPS : LE VEILLEUR.
 //
-//  WILFRID : « le prüfung se fait automatiquement et selectionne les
+//  PROPRIETAIRE : « le prüfung se fait automatiquement et selectionne les
 //  canditats.. ensuite un examen se fait humainement..en hintergrund ».
 //
 //  CE BANC TIENT LE PIÈGE QUI M'A ARRÊTÉ EN ÉCRIVANT LE VEILLEUR, et c'est

@@ -43,7 +43,7 @@ describe("S31 ① 14 h 02 — le retrait s'écrit, et les deux saisies fausses s
   });
 
   it("retirer la Geschäftsführung est REFUSÉ, et le motif la nomme (unentziehbar)", () => {
-    // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter ») — `unentziehbar` filtre `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1.
+    // 24.10.2026, ORDRE DE PROPRIETAIRE (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter ») — `unentziehbar` filtre `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1.
     const fehler = schreibRechteFehler("plan", ["master", "einsatzleiter"]);
     expect(fehler).toMatch(/^Diese Profile behalten ihr Schreibrecht: /);
     expect(fehler).toContain("Geschäftsführung");

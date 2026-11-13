@@ -2,7 +2,7 @@
 //  V10 · BALAYAGE — LE RESET DE SEPTEMBRE, SECOND TEMPS :
 //  RETIRER LES TÉMOINS DE TEST DES RÉFÉRENCES QUI SURVIVENT.
 //
-//  ORDRE DE WILFRID, 04.09.2026, 22 h 25 : « je veux vraiment tout, sauf les
+//  ORDRE DE PROPRIETAIRE, 04.09.2026, 22 h 25 : « je veux vraiment tout, sauf les
 //  67 Mitarbeiter, les 44 voitures et les 24 articles ». La session a précisé
 //  ce qui est la MAISON et reste : les 8 Kunden, le catalogue des fonctions et
 //  les taux horaires, les règles de pause, les 6 vrais Dokumenttypen, les
@@ -13,7 +13,7 @@
 //  LE GESTE SE JOUE EN DEUX TEMPS, ET CELUI-CI EST LE SECOND
 //
 //  ① LE WERKSRESET DE L'APP (`werksReset`, src/modules/demo/global.js,
-//    bouton « Werksreset » de l'écran Diagnose). C'est WILFRID qui clique.
+//    bouton « Werksreset » de l'écran Diagnose). C'est PROPRIETAIRE qui clique.
 //    Il prend d'abord sa photo complète (`backup:werksreset:latest`, via
 //    `sicherungAblegen` — une photo du vide n'écrase jamais une photo pleine),
 //    puis il efface TOUTES LES SAISIES : `KOMPLETT_LEEREN` (les semaines, les
@@ -64,7 +64,7 @@
 //  laissé en place. C'est un préfixe et pas une ressemblance : « Contest GmbH »
 //  porte « test » au milieu et n'est pas un témoin.
 //
-//  Les nombres attendus après le geste sont ceux de Wilfrid, et ils sont une
+//  Les nombres attendus après le geste sont ceux de Proprietaire, et ils sont une
 //  CONDITION : si l'un d'eux ne serait pas atteint (66 Mitarbeiter au lieu de
 //  67), l'outil imprime la différence et NE TOUCHE À RIEN.
 //
@@ -101,7 +101,7 @@
 //       `where key = … and version = <la version lue>`. Si quelqu'un a écrit
 //       entre-temps, ZÉRO ligne est touchée et l'outil s'arrête en le disant.
 //    8. IL RETIRE LES ACCÈS DE CAMPAGNE, PAS LES COMPTES QUI SONT DERRIÈRE.
-//       04.09.2026, 23 h 05 — Wilfrid tranche : « oui, les deux doivent
+//       04.09.2026, 23 h 05 — Proprietaire tranche : « oui, les deux doivent
 //       partir ». Les sept `p-rolle-*@josan-test.invalid` de
 //       `state:dispoprofiles` et l'entrée `T12-C` de
 //       `app:stammdaten.baustellenAdr` entrent dans la liste nommée. Mais
@@ -110,7 +110,7 @@
 //       n'écrit QUE `public.app_state`. `scripts/v10/oeil/rollen-konten.mjs`,
 //       qui a créé ces comptes, ne sait que LISTER et CRÉER — il n'a aucune
 //       option de suppression. Le bilan le dit et nomme les sept : leur
-//       suppression est un geste de console, à la main de Wilfrid.
+//       suppression est un geste de console, à la main de Proprietaire.
 //       LES ACCÈS RÉELS NE BOUGENT PAS : un e-mail hors de la liste nommée
 //       reste, et un e-mail de la liste sans le domaine de campagne est
 //       refusé — la même double serrure que partout ailleurs ici.
@@ -118,11 +118,11 @@
 //       ANCIEN TEXTE, gardé pour dire ce qui a changé : « `state:dispoprofiles`
 //       et les huit accès
 //       `p-rolle-*@josan-test.invalid` sont NOMMÉS au bilan et LAISSÉS :
-//       Wilfrid a tranché que les comptes/profils/rôles sont la maison, et
+//       Proprietaire a tranché que les comptes/profils/rôles sont la maison, et
 //       RESET-SEPTEMBER.md §« reste à trancher » ①  recommandait déjà de les
 //       garder (ce sont les instruments de mesure, pas des données). » — La
 //       recommandation valait tant que la campagne courait ; l'exploitation
-//       commence, Wilfrid a tranché l'inverse, et c'est lui qui décide.
+//       commence, Proprietaire a tranché l'inverse, et c'est lui qui décide.
 //
 //  Même chemin d'accès que `produktion-putzen.mjs` et `migration-anwenden.mjs` :
 //  jeton sbp_ du coffre Windows par `jeton-lesen.ps1`, référence du projet lue
@@ -131,7 +131,7 @@
 //
 //  Usage : node scripts/v10/balayage/reset-september.mjs [--pruefen]
 //          node scripts/v10/balayage/reset-september.mjs --anwenden
-//  `--anwenden` est LE GESTE DE WILFRID. Aucun agent ne le joue.
+//  `--anwenden` est LE GESTE DE PROPRIETAIRE. Aucun agent ne le joue.
 // ============================================================
 import { historischGesperrt } from "../../lib/historisch.mjs";
 import { readFileSync } from "node:fs";
@@ -184,7 +184,7 @@ export const SAISIE_KEYS = ["plan:index", "state:msgs", "state:antraege", "state
 //  (docs/AUTOPILOT/V10/RESET-SEPTEMBER.md § « Ce qui PART — nommément »,
 //   RESET-SEPTEMBER-INVENTAR.md §4.3). Écrite en dur parce qu'elle a été LUE.
 // ------------------------------------------------------------
-/** LES TÉMOINS DE MESURE — 05.09.2026, décision de Wilfrid (« restaurer les 9
+/** LES TÉMOINS DE MESURE — 05.09.2026, décision de Proprietaire (« restaurer les 9
  *  témoins, définitivement »). Le 04.09 à 22 h 24 le geste les a emportés
  *  (ils étaient les 9 de `ZEUGEN.mitarbeiter`) ; à 03 h 28 le ticket de la
  *  Porte rendait 27 sondes rouges sur 61, 25 pour cette seule cause — toutes
@@ -204,10 +204,10 @@ export const ZEUGEN = {
    *  trois de la cohorte de juillet sont devenus `MESSZEUGEN` : ils RESTENT. */
   mitarbeiter: [],
   /** Aucun. Les 8 clients sont la maison — y compris « DB InfraGO (Demo) »,
-   *  que Wilfrid a gardé (il porte son origine dans son nom, pas la marque). */
+   *  que Proprietaire a gardé (il porte son origine dans son nom, pas la marque). */
   kunden: [],
   /** 4 sur 48. RESET-SEPTEMBER-INVENTAR.md §4.3 en comptait 6 (donc 42) ;
-   *  RESET-SEPTEMBER.md en nomme 4 (donc 44), et c'est le chiffre que Wilfrid
+   *  RESET-SEPTEMBER.md en nomme 4 (donc 44), et c'est le chiffre que Proprietaire
    *  a redit le 04.09 (« les 44 voitures »). On ne retire que ce qui est
    *  NOMMÉ : les deux autres, s'ils existent, seront imprimés sous
    *  « marqués hors liste » et laissés à sa décision. */
@@ -223,7 +223,7 @@ export const ZEUGEN = {
    *  Ausbildungs- & FIT-Zertifikate, Aufenthaltstitel, Arbeitserlaubnis,
    *  Prüfungsschein, Psychologische Untersuchung). */
   dokumenttypen: ["P-R07-A10-CASCADE-TYP"],
-  /** 04.09.2026, 23 h 05 — WILFRID TRANCHE : « oui, les deux doivent partir ».
+  /** 04.09.2026, 23 h 05 — PROPRIETAIRE TRANCHE : « oui, les deux doivent partir ».
    *  1 sur 1, mesurée au run du 04.09 : le carnet d'adresses de chantier
    *  (`Baustelle → adresse`) ne porte qu'une entrée, et c'est un témoin. Elle
    *  part dans la MÊME réécriture de `app:stammdaten` que les Mitarbeiter —
@@ -234,7 +234,7 @@ export const ZEUGEN = {
    *  connaît ONZE comptes de campagne, mais `state:dispoprofiles` n'inscrit un
    *  accès qu'à sa PREMIÈRE entrée dans la Disposition — quatre des onze n'y
    *  sont jamais entrés).
-   *  LES HUIT QUI RESTENT SONT LA MAISON : les comptes de rôle que Wilfrid a
+   *  LES HUIT QUI RESTENT SONT LA MAISON : les comptes de rôle que Proprietaire a
    *  créés le 04.09 à 06 h 10 et les personnes réelles. Un e-mail qui n'est pas
    *  dans cette liste RESTE, quoi qu'il arrive ; un e-mail de cette liste qui
    *  ne finirait pas par `@josan-test.invalid` serait REFUSÉ (double serrure).
@@ -254,11 +254,11 @@ export const ZEUGEN = {
   ],
 };
 
-/** Les nombres de Wilfrid, 04.09.2026. Ce sont des CONDITIONS d'écriture.
+/** Les nombres de Proprietaire, 04.09.2026. Ce sont des CONDITIONS d'écriture.
  *  23 h 00 : le « 67 » du 03.09 comptait une fiche « Neuer Mitarbeiter » vide comme
- *  réelle ; Wilfrid a supprimé les deux fiches vides à la main (77 → 75), il reste
+ *  réelle ; Proprietaire a supprimé les deux fiches vides à la main (77 → 75), il reste
  *  donc 75 − 9 témoins = 66 Mitarbeiter réels. */
-/*  04.09.2026, 23 h 05 — WILFRID TRANCHE LES DEUX SIGNALEMENTS DU PREMIER
+/*  04.09.2026, 23 h 05 — PROPRIETAIRE TRANCHE LES DEUX SIGNALEMENTS DU PREMIER
  *  RUN : « oui, les deux doivent partir ». Ils entrent donc dans la liste
  *  nommée et cessent d'être « signalés, jamais touchés ».
  *   · `baustellenAdr` : 1 entrée, `T12-C`, mesurée le 04.09 — attendu 0 ;
@@ -317,7 +317,7 @@ export function istZeuge(name) {
  *
  *  Les onze comptes de campagne connus du dépôt sont tous des
  *  `p-rolle-*@josan-test.invalid` (scripts/v10/oeil/rollen-konten.mjs) : ils
- *  portent donc les DEUX marques. Les comptes réels de Wilfrid, eux, n'en
+ *  portent donc les DEUX marques. Les comptes réels de Proprietaire, eux, n'en
  *  portent aucune. */
 export function istZugangZeuge(mail) {
   return /@josan-test\.invalid$/i.test(clean(mail));
@@ -463,7 +463,7 @@ export function bereinige(zustand = {}, { zeugen = ZEUGEN, erwartet = ERWARTET }
   }
 
   // ── state:dispoprofiles — LES ACCÈS DE CAMPAGNE.
-  //  Décision de Wilfrid du 04.09, 23 h 05 : les sept `p-rolle-*@josan-test
+  //  Décision de Proprietaire du 04.09, 23 h 05 : les sept `p-rolle-*@josan-test
   //  .invalid` partent. Les onze accès de la maison (les comptes de rôle créés
   //  le 04.09 à 06 h 10 et les personnes réelles) ne bougent pas — ils ne sont
   //  pas dans la liste nommée, et c'est la seule chose qui décide.
@@ -627,7 +627,7 @@ export function bereinige(zustand = {}, { zeugen = ZEUGEN, erwartet = ERWARTET }
 // ============================================================
 //  LE BALAYAGE COMPLET — `--alles`
 //
-//  ORDRE DE WILFRID, 04.09.2026, 23 h 25, répété deux fois : « je t'ai dit
+//  ORDRE DE PROPRIETAIRE, 04.09.2026, 23 h 25, répété deux fois : « je t'ai dit
 //  que TOUT doit être effacé sauf ce dont je t'ai parlé » — c'est-à-dire les
 //  66 Mitarbeiter, les 44 véhicules, les 24 articles, et ce qui se PARAMÈTRE.
 //
@@ -662,7 +662,7 @@ export const HAUS_KEYS = [STAMMDATEN_KEY, LOHNSAETZE_KEY, FUHRPARK_KEY, MATERIAL
 // ------------------------------------------------------------
 //  LE VERDICT PAR CHAMP, POUR LES SIX CLEFS MIXTES.
 //
-//  La question posée à chaque champ est celle de Wilfrid, mot pour mot :
+//  La question posée à chaque champ est celle de Proprietaire, mot pour mot :
 //  « est-ce une SAISIE d'exploitation, ou une PROPRIÉTÉ des 66 / 44 / 24 ? »
 //  La réponse est écrite à côté de chacun — c'est le seul endroit du fichier
 //  où une opinion est engagée, et elle doit donc se lire.
@@ -685,7 +685,7 @@ export const FELD_VERDIKT = {
     // catalogue des fonctions, qui reste. Il reste avec lui.
     psa: HAUS,
     // Vidés sur ordre du 23 h 25. Les 8 Kunden étaient la maison au premier
-    // temps ; Wilfrid a tranché l'inverse au troisième (« TOUT sauf les
+    // temps ; Proprietaire a tranché l'inverse au troisième (« TOUT sauf les
     // 66/44/24 »), et c'est lui qui décide. `baustellenAdr` est un carnet
     // d'adresses de CHANTIERS — des chantiers de test, tous partis.
     kunden: LEEREN, baustellenAdr: LEEREN,
@@ -722,7 +722,7 @@ export const FELD_VERDIKT = {
     maFunktionen: HAUS,     // la fonction de chacun des 66 : une PROPRIÉTÉ d'eux
     psaArtikel: HAUS,       // le catalogue PSA : un réglage
     // Vidés. `urlaubKonto` mérite son mot : les DEUX resets de la maison le
-    // gardent (le droit à congé se paramètre, Q46), et Wilfrid a tranché
+    // gardent (le droit à congé se paramètre, Q46), et Proprietaire a tranché
     // l'inverse ici — « TOUT doit être effacé sauf ce dont je t'ai parlé ».
     // La divergence est NOMMÉE au bilan pour qu'il la voie avant de cliquer.
     urlaubKonto: LEEREN, urlaubFreigaben: LEEREN,
@@ -1199,7 +1199,7 @@ function berichtDrucken(plan, zustand, gelesen) {
     if (t.entfernt.length) console.log(`   RETIRER : ${t.entfernt.map((e) => anzeigeName(f, e)).join(", ")}`);
     if (t.fehlend.length) console.log(`   NON TROUVES en base (deja partis ou renommes) : ${t.fehlend.join(", ")}`);
     if (t.verweigert.length) console.log(`   REFUS : ${t.verweigert.map((v) => `« ${v.name} » nomme mais SANS la marque`).join(" · ")}`);
-    if (t.markiertOhneListe.length) console.log(`   MARQUES HORS LISTE (laisses en place, a l'oeil de Wilfrid) : ${t.markiertOhneListe.join(", ")}`);
+    if (t.markiertOhneListe.length) console.log(`   MARQUES HORS LISTE (laisses en place, a l'oeil de Proprietaire) : ${t.markiertOhneListe.join(", ")}`);
   }
 
   console.log("\n── ORPHELINS (ce qui pointe vers un temoin et n'aurait plus d'objet)");
@@ -1209,7 +1209,7 @@ function berichtDrucken(plan, zustand, gelesen) {
     console.log(`   ${k} : ${Object.entries(plan.waisen[k]).map(([f, n]) => `${f} −${n}`).join(" · ")}`);
 
   // ── CE QUE LE RETRAIT D'UN ACCÈS NE FAIT PAS, et qui doit être dit.
-  //  Décision de Wilfrid du 04.09, 23 h 05 : les sept accès de campagne
+  //  Décision de Proprietaire du 04.09, 23 h 05 : les sept accès de campagne
   //  partent. Mais `state:dispoprofiles` est un INDEX d'écran — le compte
   //  Supabase (`auth.users`) qui est derrière a une vie séparée, et cet outil
   //  ne touche jamais à `auth.*` (il n'écrit que `public.app_state`).
@@ -1217,7 +1217,7 @@ function berichtDrucken(plan, zustand, gelesen) {
   //  ne sait que LISTER (`GET /auth/v1/admin/users`) et CRÉER
   //  (`POST /auth/v1/admin/users`) : il n'a AUCUNE option de suppression, ni
   //  `--entfernen`, ni `--loeschen`, ni un seul `DELETE`. La suppression des
-  //  comptes est donc un geste de la console Supabase, à la main de Wilfrid.
+  //  comptes est donc un geste de la console Supabase, à la main de Proprietaire.
   const sd = alsObjekt(zustand.stammdaten);
   const weg = plan.familien.dispoprofiles.entfernt;
   console.log("\n── LES COMPTES DERRIERE LES ACCES RETIRES (cet outil n'y touche pas)");
@@ -1226,7 +1226,7 @@ function berichtDrucken(plan, zustand, gelesen) {
     console.log(`   ${weg.length} acces quittent ${DISPOPROFILES_KEY}. Leur COMPTE Supabase (auth.users) RESTE :`);
     console.log("   cet outil n'ecrit que public.app_state, et rollen-konten.mjs (qui les a crees)");
     console.log("   ne sait que lister et creer — aucune option de suppression. La console Supabase");
-    console.log("   est le seul chemin, et c'est le geste de Wilfrid :");
+    console.log("   est le seul chemin, et c'est le geste de Proprietaire :");
     for (const e of weg) console.log(`     · ${e}`);
     console.log(`   Restent aussi en base leurs vignettes « foto:d:<e-mail> » (backup.js, dpAvatarId) —`);
     console.log("   hors de la liste nommee, donc jamais touchees par ce geste-ci.");
@@ -1264,7 +1264,7 @@ const main = async () => {
   const ref = refLesen();
   console.log(`projet ${ref.slice(0, 4)}… · mode ${anwenden ? "--ANWENDEN (la base sera ECRITE)" : "--pruefen (aucune ecriture)"}${alles ? " · --ALLES (balayage complet)" : ""}`);
   console.log(alles
-    ? "RESET DE SEPTEMBRE · BALAYAGE COMPLET — « TOUT doit etre efface sauf ce dont je t'ai parle » (Wilfrid, 23 h 25)."
+    ? "RESET DE SEPTEMBRE · BALAYAGE COMPLET — « TOUT doit etre efface sauf ce dont je t'ai parle » (Proprietaire, 23 h 25)."
     : "RESET DE SEPTEMBRE · SECOND TEMPS — les temoins de test des REFERENCES qui survivent au Werksreset.");
 
   const gelesen = await schluesselLesen(jeton, ref, [...GELESENE_KEYS, ...SAISIE_KEYS]);
@@ -1301,7 +1301,7 @@ const main = async () => {
     console.log("\n   ✗ LES COMPTES ATTENDUS NE SERAIENT PAS ATTEINTS :");
     for (const a of plan.abweichungen) console.log(`     · ${a}`);
     console.log("   RIEN n'est ecrit. La liste nommee ou la base a change depuis la mesure du 03.09 :");
-    console.log("   il faut relire RESET-SEPTEMBER.md avec Wilfrid AVANT de toucher quoi que ce soit.");
+    console.log("   il faut relire RESET-SEPTEMBER.md avec Proprietaire AVANT de toucher quoi que ce soit.");
     // ── ET ON MONTRE CE QU'ON A, plutôt que de laisser l'opérateur deviner.
     //  INVENTAR §6.2 le demande en toutes lettres : « ce sont les 67 noms, les
     //  42 vehicules et les 24 articles qui comptent : il faut qu'il les
@@ -1310,7 +1310,7 @@ const main = async () => {
     for (const [f, titel] of FAMILIEN) {
       const t = plan.familien[f];
       if (t.behalten.length === ERWARTET[f]) continue;
-      console.log(`\n   LES ${t.behalten.length} ${titel} QUI RESTERAIENT (${ERWARTET[f]} attendus) — a lire par Wilfrid :`);
+      console.log(`\n   LES ${t.behalten.length} ${titel} QUI RESTERAIENT (${ERWARTET[f]} attendus) — a lire par Proprietaire :`);
       const namen = t.behalten.map((e) => anzeigeName(f, e)).sort((a, b) => a.localeCompare(b));
       namen.forEach((n, i) => console.log(`     ${String(i + 1).padStart(3, " ")}. ${n}`));
       // Un nom porté deux fois est la première chose à regarder quand le
@@ -1326,7 +1326,7 @@ const main = async () => {
   }
   console.log(`   ✓ les ${FAMILIEN.length} comptes attendus (${FAMILIEN.map(([f]) => ERWARTET[f]).join("/")}) seraient atteints.`);
 
-  if (!anwenden) { console.log("\nFINI — --pruefen : RIEN n'a ete ecrit. Le geste --anwenden est celui de Wilfrid."); return; }
+  if (!anwenden) { console.log("\nFINI — --pruefen : RIEN n'a ete ecrit. Le geste --anwenden est celui de Proprietaire."); return; }
 
   // ── LE GESTE. La serrure s'ouvre ici, et nulle part ailleurs.
   if (anwenden) schreibenErlaubt = true;

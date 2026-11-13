@@ -20,7 +20,7 @@
 //      « Non évalué », jamais « Manquant ».
 //    · `deckungsScore` porte les exigences bloquantes SÉPARÉMENT, et son
 //      `anteil` ne mêle aucun inconnu à un fait.
-//    · Les champs que le §16 laisse à Wilfrid (`freigabeAutoritaet`, `frist`,
+//    · Les champs que le §16 laisse à Proprietaire (`freigabeAutoritaet`, `frist`,
 //      `blockierend`) sortent `null` AVEC leur motif. `offeneEntscheidungen`
 //      les compte pour qu'un écran les montre comme des décisions attendues et
 //      non comme des manquements.

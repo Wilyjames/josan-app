@@ -40,7 +40,7 @@
 //
 //  LE SOLL N'EST PAS TIRÉ DU CODE CORRIGÉ. Il est écrit noir sur blanc
 //  au-dessus de `einheitFehler` (modules/material/logic.js), décision de
-//  Wilfrid du 08.08 :
+//  Proprietaire du 08.08 :
 //      « le porteur du téléphone remplissait tout le formulaire avant
 //        d'apprendre que l'unité n° 7 était déjà sortie. Elle devient
 //        pure, et l'écran la fait valoir AVANT le formulaire. »

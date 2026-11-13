@@ -1,5 +1,5 @@
 // ============================================================
-//  PROFIL DU MITARBEITER, TEL QUE LA PALETTE DE WILFRID LE DESSINE.
+//  PROFIL DU MITARBEITER, TEL QUE LA PALETTE DE PROPRIETAIRE LE DESSINE.
 //
 //  Structure : la conversion brute de la maquette (scripts/maquette/extraire.mjs,
 //  commit 308b053f4f), classes passées à la palette « mx- » par

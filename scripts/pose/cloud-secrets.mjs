@@ -12,7 +12,7 @@
 //  cloud.
 //
 //  CE QU'IL FAIT. Il prend les valeurs dans l'ENVIRONNEMENT du conteneur (les
-//  secrets de l'environnement cloud, poses une fois pour toutes par Wilfrid
+//  secrets de l'environnement cloud, poses une fois pour toutes par Proprietaire
 //  dans son interface) et en ecrit le `.env` que le build attend. Rien d'autre :
 //  il ne compile pas, il ne publie pas, il ne joint aucun service.
 //
@@ -38,7 +38,7 @@
 //
 //  UN `.env` DEJA PRESENT N'EST JAMAIS ECRASE sans qu'on le demande
 //  (--ueberschreiben), et ce n'est pas une politesse : sur le poste de
-//  Wilfrid, c'est le sien qui fait foi, et un ecrasement silencieux par un
+//  Proprietaire, c'est le sien qui fait foi, et un ecrasement silencieux par un
 //  environnement incomplet ferait parler la production a la base de test.
 //
 //  USAGE :  node scripts/pose/cloud-secrets.mjs               (ecrit ./.env)
@@ -89,7 +89,7 @@ const ATTENDU = [
 // ------------------------------------------------------------
 //  QUI FAIT FOI, ET DANS QUEL ORDRE — corrige le 26.10 en jouant la chaine.
 //
-//  Mon premier jet demandait l'environnement d'abord : sur le poste de Wilfrid,
+//  Mon premier jet demandait l'environnement d'abord : sur le poste de Proprietaire,
 //  qui a deja son `.env`, la chaine mourait a l'etape ① en reclamant cinq
 //  variables dont elle n'avait aucun besoin. Le fichier est l'autorite quand il
 //  existe ; l'environnement n'est que la SOURCE dont on le fabrique quand il

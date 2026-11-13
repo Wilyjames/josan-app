@@ -81,7 +81,7 @@ cherche sur la forme MINIFIEE, jamais sur la forme du source.
 Lie : [[un-format-qui-ne-colle-pas-se-lit-comme-une-absence]].
 
 **LA SUITE, 24.09 vers 13h40 — LE CORRECTIF EST PROUVE PAR L EFFET, et il
-reste UNE intention a fermer a la main.** Wilfrid a ouvert la production avec
+reste UNE intention a fermer a la main.** Proprietaire a ouvert la production avec
 le compte administrateur ; la fenetre Gate Sweep a relu `state:kaskade_journal`
 en SQL, toutes les 30 a 60 s de 11:37 a 11:41 UTC.
 

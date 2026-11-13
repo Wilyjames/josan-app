@@ -1,6 +1,6 @@
 # Übergabe Deploy-Agent — 01.11.2026, 05:05Z
 
-Ab jetzt übernimmt ein neues Konto. Inhaber: Wilfrid. Berichte an den Inhaber kurz und auf Französisch, an K1/K2 auf Deutsch.
+Ab jetzt übernimmt ein neues Konto. Inhaber: Proprietaire. Berichte an den Inhaber kurz und auf Französisch, an K1/K2 auf Deutsch.
 
 ## Stand PROD (uvtruhrykxkvjutbzkup)
 - Client: **index-C6CIhG4x** (Worker 9b65a54d), live seit 04:58Z = r363.7.2 (89b2c6be70) + **Hotfix MA-Plan rot** (dieser Branch, `hotfix/ma-plan-rot`).

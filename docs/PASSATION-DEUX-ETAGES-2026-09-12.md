@@ -21,7 +21,7 @@ migration, pas encore sa source.
 
 ## 2. Ce qui est passé en production, et rien d'autre
 
-Trois migrations de sécurité, appliquées par Wilfrid lui-même et vérifiées par
+Trois migrations de sécurité, appliquées par Proprietaire lui-même et vérifiées par
 leurs effets.
 
 La première ferme le contournement du verrou de la paie par le préfixe du monde

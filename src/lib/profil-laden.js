@@ -207,7 +207,7 @@ export function maStartZiel({ role = "", mitarbeiterId = null, email = "", mitar
 //  13.10.2026 · LA DOUBLE CASQUETTE — UN COMPTE DISPOSITION QUI EST AUSSI UN
 //  SALARIÉ.
 //
-//  LE FAIT, rapporté par Wilfrid le 13.10 (Dimitri, Nya, Arthur) : une personne
+//  LE FAIT, rapporté par Proprietaire le 13.10 (Dimitri, Nya, Arthur) : une personne
 //  qui travaille à la Disposition ET sur les chantiers n'a qu'UN compte (Auth
 //  refuse deux comptes sur un même e-mail, admin-accounts l.287), et ce compte
 //  n'avait qu'UN monde. `role=disposition` : la coquille dispo, où sa propre
@@ -281,7 +281,7 @@ export function profilEinstieg({ droleList = [], akte = null, gemerkt = null, ko
 }
 
 // ------------------------------------------------------------
-//  14.10.2026 · URGENCE (Wilfrid, Wortlaut 550) — DEUX PORTES, DEUX MONDES.
+//  14.10.2026 · URGENCE (Proprietaire, Wortlaut 550) — DEUX PORTES, DEUX MONDES.
 //
 //  « les comptes Mitarbeiter doivent être bien séparés des comptes
 //  Disposition, même à l'Anmeldung… il faut choisir obligatoirement

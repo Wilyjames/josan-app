@@ -48,3 +48,28 @@ update public.app_config set value = value - 'josan.handeln' where key = 'read_f
 ## Banc
 
 `src/modules/assistent/__tests__/handeln-mit-ja.test.js` — vrai catalogue, vrai livre des ordres, portes qui comptent : AUS = objet identique, 0 appel ; chaque porte rend un brouillon « wartet auf Ja » ; 0 écriture sans oui ; 1 écriture et 1 retour avec oui ; ArbZG / destinataire / date refusés = bloqué, pas de « Ja » ; « wartet auf Ja » au livre des ordres, soldé ou écarté.
+
+## Suite G1 · G2 · G4 (12.11.2026, RAPPORT m2-josan-suite)
+
+Les trois points sont dans les modules seulement : pas de migration, pas d'App.jsx, pas de src/lib. Ils sont derrière la même clé.
+
+- **G1 — Zwilling.** La Schicht préparée est posée sur le Zwilling de CH9 (`ersatzSimulieren`).
+  - Le brouillon dit alors « Simuliert auf dem Zwilling : n Konflikte » et nomme les motifs.
+  - C'est un contrôle **montré, pas bloquant** : seul l'ArbZG bloque le oui.
+  - Il faut **aussi** `smart.zwilling_woche` = « an ». La porte `zwillingVorschau` est posée par `mitArbzgTor`, qui est déjà dans le PATCH JA5. Il n'y a donc **aucun nouveau PATCH**.
+  - L'hôte ne passe ni les disponibilités ni les absences. Le brouillon le dit (« zu bestätigen », « nicht gelesen ») ; il n'écrit jamais un « 0 » sans réserve.
+  - Si une des deux clés manque, le brouillon garde la phrase d'avant (« nicht simuliert »).
+- **G2 — Kompass.** Chaque brouillon « wartet auf Ja » du livre des ordres devient une ligne de la carte « Deine Aufgaben » de la Lage.
+  - La ligne dit « Wartet auf dein Ja », le titre, et « seit » avec la date.
+  - Elle mène à l'écran de l'assistant, où le oui se donne.
+  - Le oui ou le non la retire. Rien ne s'écrit depuis la Lage.
+- **G4 — Ketten.** Une relance dont la phrase parle d'une absence (krank, fällt aus, ausgefallen, abwesend, nicht da) ajoute au même brouillon l'étape « Ersatz-Kette öffnen ».
+  - C'est `ketteStarten`, chaîne `abwesenheit`, seulement si l'hôte offre cette porte (l'écran Assistent du bureau).
+  - Il n'y a pas de Kette sans oui ; avec le oui, la relance part et l'écran des absences s'ouvre.
+  - Le retour arrière de cette étape le dit honnêtement : l'hôte n'a pas de porte `ketteAbbrechen` (l'étape n'a fait qu'ouvrir un écran).
+  - **Antrag** : aucun hôte n'offre à la fois `antragVorbereiten` et `ketteStarten`. Le MA ne lance pas de Kette. Rien n'est donc ajouté à l'Antrag.
+
+Banc : `src/modules/assistent/__tests__/handeln-g124.test.jsx` (11).
+- Sur la base : 7 rouges (EIN) et 4 verts (gardes AUS).
+- Sur la branche : 11 verts.
+- Voisins : 38 fichiers, 737/737, identiques avant et après.

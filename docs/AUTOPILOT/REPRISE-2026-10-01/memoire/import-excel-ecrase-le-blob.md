@@ -9,7 +9,7 @@ metadata:
 ---
 
 Le 16.09.2026 à 22:26, mon banc `import-wochen.mjs` (scratchpad db-anlage) a importé
-KW 37 + KW 38 (format Baukasten fabriqué depuis la Dispo Excel de Wilfrid) dans la
+KW 37 + KW 38 (format Baukasten fabriqué depuis la Dispo Excel de Proprietaire) dans la
 PRODUCTION alors que je croyais lancer un « --dry » : `run.ps1` n'a pas transmis
 l'argument (PowerShell a mangé `--dry`), et le script n'imprimait pas son argv.
 

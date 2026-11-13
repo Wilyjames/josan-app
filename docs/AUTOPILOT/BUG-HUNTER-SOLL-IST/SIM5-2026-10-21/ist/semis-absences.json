@@ -1,6 +1,6 @@
 {
   "quand": "2026-10-22T12:30:06.638Z",
-  "mission": "S1-bureau — nouvelle priorite du 22.10 14h30 (ordre de Wilfrid relaye par la coordination) : semis Urlaub/Krankmeldung pour tester leur impact dans le Lohn",
+  "mission": "S1-bureau — nouvelle priorite du 22.10 14h30 (ordre de Proprietaire relaye par la coordination) : semis Urlaub/Krankmeldung pour tester leur impact dans le Lohn",
   "methode": "Chemin bureau (S043-equivalent, chapitre 9) : Verwaltung -> Antraege -> Telefonisch gemeldet -> Abwesenheit erfassen, PUIS decision chefin (Genehmigen/Bestaetigen). Les DEUX gestes sont dans mes trois comptes (verwaltung, chefin) — aucun compte p-sim5-m0X requis pour CE chemin. La part auto-service du salarie (S038, M03 depose SA PROPRE demande par son compte) reste DELEGUEE a S1-ma (DEMANDES-MA.jsonl, meme periode) : c est un AUTRE chemin d entree, qui teste un AUTRE Soll ; si S1-ma la joue sur la MEME periode, le garde-fou n36 (un jour ne compte jamais deux fois) refusera l un des deux — resultat attendu et informatif, pas un echec.",
   "semis": {
     "INC-B-LEAVE": {

@@ -1,5 +1,5 @@
 // ============================================================
-//  08.11.2026 · MA-DESIGN (essai 4, ordre de Wilfrid 14:00Z) — n°39, interaktion.invalidation-clefs :
+//  08.11.2026 · MA-DESIGN (essai 4, ordre de Proprietaire 14:00Z) — n°39, interaktion.invalidation-clefs :
 //  la Unterweisung de Team se confirme dans TeamGruppen (son propre état), pas sur Heute. Au retour sur Heute,
 //  la ligne « Unterweisung lesen und bestätigen » doit être partie TOUT DE SUITE — pas après staleTime (30 s)
 //  ni le balayage global des 15 s. Heute invalide donc SA clé ["team-gruppen-meine"] à chaque montage.

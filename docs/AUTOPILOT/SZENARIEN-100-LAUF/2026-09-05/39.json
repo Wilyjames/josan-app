@@ -2,7 +2,7 @@
   "nr": "S39",
   "titre": "Das Medizinische ist löschbar — und alles andere bleibt",
   "verdikt": "ROUGE",
-  "motif": "Le refus structurel aux voisins du medical (Statistiker, Lohnbuchhaltung) a ete REJOUE REELLEMENT cette session (bascule de role reelle, deux roles, deux lectures independantes du menu — pas une reprise du constat du 04.09) : sous Statistiker ET sous Lohnbuchhaltung, `.side-grp-h` (les groupes du menu) NE PORTE AUCUN groupe « PERSONAL & KOSTEN » — refus plus strict que « existence visible, contenu cache » (ni l'un ni l'autre n'est meme accessible), donc CONFORME a la loi du scenario. Le dossier de Daniel Frei (P-A2-MA4) a ete atteint sous Administrator : son nom figure bien dans Medizin. Unterlagen (l'existence du T4 medizinisch est confirmee a l'ecran, condition de depart du scenario). En revanche, la MECANIQUE CENTRALE du scenario — supprimer le document medical, le voir passer par le Papierkorb, le purger, verifier la trace au Verlauf SANS le contenu, lancer un backup puis une restauration de controle qui ne fait pas revenir le document, et l'aller-retour du regime documentaire (auch_fehlend) — n'A PAS ete jouee cette session : c'est un geste DESTRUCTEUR sur un document reel d'un homme de troupe deja seme par une nuit precedente (P-A2-MA4, documents T2/T3/T4 herites de S24), et ce passage a manque de temps pour l'executer avec le soin qu'exige sa restauration exacte (le sol doit revenir par un instantane P-A2-*, jamais par le backup reel — §« Sol » du scenario). Faute de ce geste, les cellules Datencenter (Papierkorb avant/apres purge), Dateien/Postfach, Verwaltung (T2/T3 inchanges — lecture tentee mais brouillee par un chevauchement d'ecran, voir rot), Wochenplan (compteur nicht planbar, aller-retour du regime), Lohn/Statistik (inchanges), Notifications MA4, Backup/Wiederherstellung et Verlauf du contenu supprime restent NON LUES. L'onglet « Papierkorb » de Datencenter a ete verifie PRESENT (bouton/onglet reel repere) ; le bouton de Backup dans System-Health n'a PAS ete confirme de facon fiable (une mesure automatique de ce passage a matche par erreur le mot « Versicherung », qui contient la sous-chaine « sicherung » — releve comme un defaut d'INSTRUMENT, pas d'ecran, et non retenu). Rendu ROUGE (cellules lues + cellules non lues nommees), jamais SANS_MESURE : le refus structurel — coeur de la premiere moitie du scenario — a ete reellement rejoue et confirme sur deux roles distincts.",
+  "motif": "Le refus structurel aux voisins du medical (Statistiker, Lohnbuchhaltung) a ete REJOUE REELLEMENT cette session (bascule de role reelle, deux roles, deux lectures independantes du menu — pas une reprise du constat du 04.09) : sous Statistiker ET sous Lohnbuchhaltung, `.side-grp-h` (les groupes du menu) NE PORTE AUCUN groupe « PERSONAL & KOSTEN » — refus plus strict que « existence visible, contenu cache » (ni l'un ni l'autre n'est meme accessible), donc CONFORME a la loi du scenario. Le dossier de Dorian Frei (P-A2-MA4) a ete atteint sous Administrator : son nom figure bien dans Medizin. Unterlagen (l'existence du T4 medizinisch est confirmee a l'ecran, condition de depart du scenario). En revanche, la MECANIQUE CENTRALE du scenario — supprimer le document medical, le voir passer par le Papierkorb, le purger, verifier la trace au Verlauf SANS le contenu, lancer un backup puis une restauration de controle qui ne fait pas revenir le document, et l'aller-retour du regime documentaire (auch_fehlend) — n'A PAS ete jouee cette session : c'est un geste DESTRUCTEUR sur un document reel d'un homme de troupe deja seme par une nuit precedente (P-A2-MA4, documents T2/T3/T4 herites de S24), et ce passage a manque de temps pour l'executer avec le soin qu'exige sa restauration exacte (le sol doit revenir par un instantane P-A2-*, jamais par le backup reel — §« Sol » du scenario). Faute de ce geste, les cellules Datencenter (Papierkorb avant/apres purge), Dateien/Postfach, Verwaltung (T2/T3 inchanges — lecture tentee mais brouillee par un chevauchement d'ecran, voir rot), Wochenplan (compteur nicht planbar, aller-retour du regime), Lohn/Statistik (inchanges), Notifications MA4, Backup/Wiederherstellung et Verlauf du contenu supprime restent NON LUES. L'onglet « Papierkorb » de Datencenter a ete verifie PRESENT (bouton/onglet reel repere) ; le bouton de Backup dans System-Health n'a PAS ete confirme de facon fiable (une mesure automatique de ce passage a matche par erreur le mot « Versicherung », qui contient la sous-chaine « sicherung » — releve comme un defaut d'INSTRUMENT, pas d'ecran, et non retenu). Rendu ROUGE (cellules lues + cellules non lues nommees), jamais SANS_MESURE : le refus structurel — coeur de la premiere moitie du scenario — a ete reellement rejoue et confirme sur deux roles distincts.",
   "sonde": "scripts/v10/schirm/proben/s39-play-voie2.schirm.mjs (via _s37-38-39-play-voie2-gemeinsam.mjs), lauf ROUGE 11/12 assertions (le seul echec initial venait d'un mauvais nom de groupe de menu cote sonde, corrige et re-verifie dans le meme passage via s38-full-voie2 : VERWALTUNG, pas LOHN, pour le role Lohnbuchhaltung) — docs/AUTOPILOT/V10/SCHIRM-VOIE2.json",
   "akte": [
     {
@@ -23,8 +23,8 @@
       "akt": "Administrator ouvre PERSONAL & KOSTEN > Medizin. Unterlagen",
       "bildschirm": "Medizin. Unterlagen",
       "knopf": "n/a (lecture)",
-      "gelesen": "« Daniel Frei » present dans la liste des dossiers medicaux",
-      "verdikt": "conforme — condition de depart confirmee : le T4 medizinisch de Daniel Frei existe bien avant toute suppression"
+      "gelesen": "« Dorian Frei » present dans la liste des dossiers medicaux",
+      "verdikt": "conforme — condition de depart confirmee : le T4 medizinisch de Dorian Frei existe bien avant toute suppression"
     },
     {
       "akt": "Administrator ouvre PLANUNG > Datencenter, cherche l'onglet Papierkorb",
@@ -43,7 +43,7 @@
   ],
   "rot": [
     {
-      "was": "Suppression reelle du document T4 (medizinisch) de Daniel Frei, avec confirmation demandee",
+      "was": "Suppression reelle du document T4 (medizinisch) de Dorian Frei, avec confirmation demandee",
       "wo": "Personalakte Frei → medizinisch (role Verwaltung)",
       "erwartet": "0 document apres suppression, une confirmation est demandee au clic",
       "gelesen": "non jouee : geste destructeur non tente ce passage, par prudence sur le temps disponible pour une restauration exacte"
@@ -73,7 +73,7 @@
       "gelesen": "non lue : aucune suppression n'a eu lieu, donc aucune ecriture a verifier"
     },
     {
-      "was": "Wochenplan — Daniel Frei reste planifiable en regime standard ; il basculerait en auch_fehlend puis reviendrait",
+      "was": "Wochenplan — Dorian Frei reste planifiable en regime standard ; il basculerait en auch_fehlend puis reviendrait",
       "wo": "tuile « Wer ist nicht planbar », regime standard puis auch_fehlend puis retour",
       "erwartet": "Frei absent de la liste en standard ; +1 puis -1 en aller-retour de regime",
       "gelesen": "non lue : le texte « nicht planbar » n'a pas ete trouve sur l'ecran Wochenplan tel qu'atteint (peut-etre porte par un autre onglet/vue non explore, ex. Wochen-Übersicht) — a rejouer"
@@ -85,7 +85,7 @@
       "gelesen": "non lue : aucune comparaison avant/apres possible sans le geste de suppression"
     },
     {
-      "was": "Notifications — Daniel Frei informe de la suppression de SA piece",
+      "was": "Notifications — Dorian Frei informe de la suppression de SA piece",
       "wo": "cloche du compte MA4",
       "erwartet": "1 notification dokument_geloescht",
       "gelesen": "non lue : aucune suppression n'a eu lieu"
