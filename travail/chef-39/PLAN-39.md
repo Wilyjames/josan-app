@@ -98,3 +98,4 @@ File du jeton App.jsx du 39 (mise à jour) : lot j → A2-ma-19 → css m2 → T
 - M4 …l2e9 : lohn:urlaub_anteilig LAISSÉ ; AV-02 : la prod (p046) gagne, lnp3 retire AV-02 du wagon 16, ba-24 vérifie ; porteurs D26 OUI. File App.jsx : rang 9 = ba-01-ma V-18/19.
 - D1 : m1 (Urlaub au prorata) SORTI par paieA39 (…r3pz) ; 7 clés lohn:* AUS restent.
 - A2-ma-19 4 bis (s-noms37 …qatl) : 1518/1518, 0 rouge neuf ; nav 190 en attente.
+- D4 point 2 @029217a44e (…2kz5) : sonde corrigée dans 432930 (relecture A.mig) ; c-eventlog ⑤ : acte de registre AU GEL DU 39 par le chef (101→102, trg_12_fuelreq_rueckzahlung_genehmigt) ; 99→101 = rouge du 38 (ba-24 au gel).
