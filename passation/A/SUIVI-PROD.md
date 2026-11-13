@@ -1,5 +1,5 @@
 # SUIVI PROD (M1.synchro) — mis à jour 13.11 08:30Z
-ARCHIVÉES (M1 08:30Z, plus de demande d'état) : s-ki37, s-lohn04, s-rouges37. → 38 sans dérogation : smart-ki, lot 1 s-lohn04, s-wagons37b. Hotfix « Quelle fehlt » chez M1 : ne pas toucher storage.js, kvEigen.js, leseFehler.js, OfflineLeiste.jsx, kvLeseRecht.js. Express n°2 lnp3 et n°3 Rechnungsausgang (M3) : OUI. ba-23 T51 @1b1f2a83c7 : chef-37 vérifie 140 assets avec t34-a.
+ARCHIVÉES (M1 08:30Z, plus de demande d'état) : s-ki37, s-lohn04, s-rouges37. → 38 sans dérogation : smart-ki, lot 1 s-lohn04, s-wagons37b. T33 et A2-ma-07 : reverts faits dans a/train37 @c499ae7dcf (→ 38). Gardées par M1 (09:57Z) : s-lib37 (porteur A2', relectures src/lib), chef-serveur-2 (relectures serveur, classe C, perf 13:35Z). Hotfix « Quelle fehlt » chez M1 : ne pas toucher storage.js, kvEigen.js, leseFehler.js, OfflineLeiste.jsx, kvLeseRecht.js. Express n°2 lnp3 et n°3 Rechnungsausgang (M3) : OUI. ba-23 T51 @1b1f2a83c7 : chef-37 vérifie 140 assets avec t34-a.
 États : EN COURS → RENDU → MONTÉ (37) → EN PROD → ALLUMÉ · BLOQUÉ · → 38. Fermé = EN PROD et ALLUMÉ (ou EN PROD sans interrupteur).
 Base : a/train37-1113 (WAGONS.md 07:58Z : 40+ montés). GEL 08:45Z. Prod actuelle = express LN @5899d6dff3 (posée 07:40Z, EN PROD, interrupteur ln:vorbereitet_nur_auf_wunsch AUS → pas ALLUMÉ).
 

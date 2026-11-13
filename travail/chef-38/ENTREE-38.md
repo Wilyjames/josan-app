@@ -27,7 +27,8 @@ Règle : rien n'est oublié au 38. Une ligne par lot : porteur | tête | état |
 | A2-ma-19 + 3 fautes | M1.a2-ma | @084692c291 | → 38 | interrupteur zeiten:ist_offen_bis_antwort |
 | T18 sauvegardes (401800/401810/401820) | M1.a2-gestes | m1/t18-sicherung-1113 @cb8000f4a5 | → 38 | heure de Berlin à corriger ; 4 bis 1923 |
 | T36 W1 + T6-03 | M3.app37 | @0f3af77350 | → 38 | 6 rouges neufs sur l'union |
-| T33 (perf/ma-weg-direkt ①) | M3.tuto37 | @e8248a5b8e | décision chef-37 | rouge neuf gp-02 ; verdict M1 : à sa décision |
+| T33 (perf/ma-weg-direkt ①) | M3.tuto37 | @e8248a5b8e | → 38 (revert fait dans a/train37 @c499ae7dcf) | barrel ajouté dans la coque d'App.jsx |
+| A2-ma-07 | M1.a2-ma | @51da46b404 | → 38 (revert fait dans a/train37 @c499ae7dcf) | attend un OUI d'épingle (gesten-klick mtFoto) |
 | T36 W2 MonatView et suivants | M3.app37 | ? | → 38 | un écran par wagon |
 | T28 / T31 / T32 | M3.css37b | T28 @c8d52e866e ; T31 @6853ede4cd ; T32 @a975f07025 | → 38 | T28 2 rouges neufs ; T31 jeton App.jsx |
 | T45 e7ad8b75dc | M3.metier37 | e7ad8b75dc (le wagon reste @c87c1ca2e8) | → 38 | NE PAS LIVRER dans le 37 |
