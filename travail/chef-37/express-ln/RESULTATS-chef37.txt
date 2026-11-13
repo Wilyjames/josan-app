@@ -10,3 +10,4 @@ bancs à part (wortlaut-459 ×2, k1676, ohne-plantag, ln-liegt-vor + 6 LN) : 11/
 m04 (4c4bdb80, 400 fichiers) : NON JOUÉ — À JOUER
 Reste aussi : t34-a moitie-0-fin.txt (b39d7d87, 1980, lancé 04:45Z, fin prévue 05:03Z) ; nav37 nav-exclus.txt (ea1a0159, 246) + 3 v10 (be-semoire, ein-bericht, porte-baum), fin prévue 05:00Z. moitie-1 (388cfe84) : VERT chez t34-a (3354/3354, r3638 banc de temps, vert seul sur tête et ee18).
 04:58Z : t34-a archivé — moitie-0-fin (b39d7d87) : AUCUN lot fini → À REJOUER EN ENTIER (M1.t34-a ou M1.chef-37). Sauf les 6 écartés : 3 joués verts par chef-37, 3 v10 chez nav37.
+04:58Z (mise à jour t34-a) : moitie-0-fin lot 1 = les 400 premiers des 1974 filtrés (= moitie-0-m05.txt moins les écartés), FINI : 2500 verts, 1 rouge n486 ④ (rouge aussi sur ee18), 0 sortie. Lots 2 à 5 (1574 fichiers = m06–m09) : À REJOUER.
