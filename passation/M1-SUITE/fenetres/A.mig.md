@@ -1,10 +1,10 @@
 # FICHE DE FENÊTRE : A.mig (réécrite à CHAQUE battement ; la dernière version fait foi)
-- Mise à jour : 15:32Z (jumelle compte M4)
+- Mise à jour : 15:37Z (jumelle compte M4)
 - Session : jumelle sur le compte M4 (ancienne session du compte M1 arrêtée après PASSÉ 14:06Z), modèle claude-opus-5-5.
 - Coordinateur : M4 depuis 13:46Z (passation M1, confirmée par M1 13:51Z) ; RENDU, DEMANDE, BLOQUÉ → M4 par le bus.
 - Rôle et lot : relecture des migrations, sondes AVANT/APRÈS et diags, ordre de pose (FILE-37), numéros (travail/NUMEROS.md). Je ne pose JAMAIS ; je ne lis ni la prod ni le staging.
 - Branche : a/mig-1111 @fe75223184 (vérifié par ls-remote 14:14Z). Aucun commit local non poussé : OUI.
-- Base : prod 5e92b454df ; tête 37 a/train37-1113 @656f5a40ce = v11 (24 md5 recomparés par la jumelle à 14:14Z, 0 écart ; 030100 du 37 et 432200 absentes).
+- Base : prod 5e92b454df ; tête 37 a/train37-1113 @43b68e8528 (vs 656f : 0 changement sous supabase/ → FILE-37 v11 tient, contrôlé 15:37Z).
 - FAIT (preuves) :
   - FILE-37 v11 @fe75223184 : docs/a-mig-34/FILE-37-v11.txt (md5 20842476), sondes-37-v11.sql (8087c0ed), outils/gen-sondes-37-v11.py. 24 migrations = 21 neuves de la tête du GEL − 432200 + 109000/420400/421500 + 432560 ; 431120 v2 (328529a3).
     c36 (copie prod-après-36) : GARDES 12/12, DIAG 4/4, AVANT 112/0. Après : APRÈS 112/0, ANON 0, app_state 94→97, TEILRECHT 8, DROITS_109000 8+2, SANS_CLASSE 0, REGISTRE 24. Construction ×2 et re-pose = 0 écart.
@@ -12,7 +12,7 @@
   - Historique : v8 (GEL, …z57f) → v9 (+432560 PT409, …2k3c) → v10 (−432200 T03 v2, …wnac) → v11 (431120 alias uid, …2bju).
   - Train 38, OUI donnés : 432530 (s-maplan37, 592c14a6, …vu9l) ; 432540 (s-droits37, edb334ce, …3a3y) ; 432570 migration gf38 (cc69f36d @fac4b88736, …yz2w ; bornes de 4 bancs d'inventaire + roles.js = décision M1, …eiv8) ; 432580 b1 ⑥ (ex 431160, f8aec8da @52baf46a16, …9qxm ; absente prod+staging …ul7z).
   - Numéros RETIRÉS : 420800 (→ 432560), 431160 (→ 432580), 431380/431390 ; 432510 inutilisé.
-- EN COURS : t03 v2 432590 : OUI (md5 7834f9f3 @5beb0fe3f2, …p3ij ; recontrôlé 15:32Z sur @c07e5fca95 = merge 37 : vs 656f seulement +432590 et manifeste, 432200 absent). 432210 → 432600 (OUI chef-38 …gbpj), à poser APRÈS 432590 ; j'attends le git mv de s-wagons37a sur m2/fuehrerschein-v4-38-1113 pour contrôler md5 + manifeste. FILE-38 à écrire quand les têtes du 38 sont connues.
+- EN COURS : t03 v2 432590 : OUI (md5 7834f9f3 @5beb0fe3f2, …p3ij ; recontrôlé 15:32Z sur @71c384c88f : vs 43b6 seulement +432590 et manifeste ; note : ce commit touche src/lib echtzeitKarte.js + kvEigen.js (commentaire), affaire du jeton src/lib, pas d'A.mig). 432210 → 432600 (OUI chef-38 …gbpj), à poser APRÈS 432590 ; j'attends le git mv de s-wagons37a sur m2/fuehrerschein-v4-38-1113 pour contrôler md5 + manifeste. FILE-38 à écrire quand les têtes du 38 sont connues.
 - PROCHAINE ÉTAPE EXACTE : battement (sleep 300 en arrière-plan) : bus pull + lire --moi A.mig + ack < 15 min ; git fetch origin a/train37-1113 et comparer les md5 de supabase/migrations (diff 89ccf69722..tête) à FILE-37 v11 ; si écart → FILE-37 v12 (gen-sondes) et RENDU chef-37 + M1 ; relire toute migration qui arrive (pose ×2 sur c37v11, ACL, anon, classes de table, CR).
 - ATTENTES : aucune. Reprise annoncée à M4.
 - OUI reçus : M1 a acké les RENDU v8 à v11.
