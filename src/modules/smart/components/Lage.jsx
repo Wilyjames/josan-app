@@ -56,7 +56,7 @@ import { herkunftVon } from "../../../lib/smart/herkunft.js";   // 03.11. : die 
 import LageKetten from "./LageKetten.jsx"; import ErneuerungVorschlaege from "../../ketten/components/ErneuerungVorschlaege.jsx"; import { zwillingWocheAn } from "../../einsatzsteuerung/zwillingWocheSchalter.js";   // SMART CH7 / CH8 / CH9 (12.11.) : la vue « Ketten » (smart.kette_kompass), une échéance propose sa chaîne (smart.vorschau_kette), « Was wäre, wenn … » depuis la Herkunft (smart.zwilling_woche) — chacun AUS par défaut
 // SMART CH11 · 12.11.2026 (PLAN-SMART-1112) : le matin (« Heute zuerst ») et le soir dans la Lage, interrupteur smart.morgen_abend (AUS = rien de neuf).
 import { lageMorgenAbend, MORGEN_ABEND_TEXT } from "../morgenAbend.js";
-import { useRadarLage, radarLageLesen } from "../radarRepository.js";
+import { useRadarLage, radarLageLesen } from "../radarRepository.js"; import { readFromKarte } from "../../../data/backendFlag.js"; import { ansichtenVon } from "../../../lib/roles.js";   // AUDIT2-1113 A2-outils-06 (posé sur une ligne existante : fichier cité par numéro)
 import { useRelaisLage, relaisLageLesen } from "../relaisRepository.js";   // SMART CH4 (12.11) : le relais dans la Lage, derrière smart.staffelstab_lage (AUS : rien)
 import { profilWort } from "../../../lib/assistent/staffelstab.js";   // SMART CH6 (12.11) : le Radar vivant, derrière smart.radar_lage (AUS : rien)
 // (06.11.2026, hotfix Wilfrid : PushEinladung et PushAufsHandy ne montent plus sur l'accueil Dispo)   // 06.11. rappels-push P3 : am PC den Push aufs Handy holen (QR)
@@ -293,9 +293,9 @@ function MorgenAbend({ ma, onGehZu }) {
     <span className={"sx-tun-ic sx-ton-" + (SCHWERE_TON[a.schwere] || "info")}><i className="sx-dot" aria-hidden="true" /></span>
     <span className="sx-tun-text">
       <b className="sx-tun-verb">{tt(a.text)}</b>
-      {z.wort || namen ? <span className="sx-tun-sub">{z.wort ? <span>{tt(z.wort)}</span> : null}{namen ? <span>{namen}</span> : null}</span> : null}
+      {z.wort || namen || z.zahl > 1 ? <span className="sx-tun-sub">{z.wort ? <span>{tt(z.wort)}</span> : null}{!z.wort && z.zahl > 1 ? <span>{`${tt("Offene Aufgaben")}: ${z.zahl}`}</span> : null}{namen ? <span>{namen}</span> : null}</span> : null}
     </span>
-    <b className="sx-tun-n">{z.zahl}</b>
+    {z.wort ? <b className="sx-tun-n">{z.zahl}</b> : null}
     <StartIcon name="rechts" className="sx-chevron" groesse={18} />
   </>) : null;
   return (
@@ -465,7 +465,7 @@ export default function Lage({
 
       <RelaisKarte r={relais} />
 
-      <RadarKarte r={radar} onGehZu={onGehZu} />
+      <RadarKarte r={radar} onGehZu={radarOeffnenErlaubt(drole) ? onGehZu : null} />
 
       {/* MEHR : Vorschau, Dossiers, Dimensionen, Bilanz und Aufträge an Josan —
           unverändert, nur nicht mehr die erste Wand der Seite. */}
@@ -534,4 +534,18 @@ export default function Lage({
       </details>
     </section>
   );
+}
+
+// AUDIT2-1113 — posé en FIN de fichier (les lignes du haut sont citées par numéro).
+// A2-outils-12 : dans « Heute zuerst », sans lecture du matin (`wort` vide), le nombre est celui de TOUT
+//  le Kompass — il se dit en mots (« Offene Aufgaben: 7 »), au lieu de se lire « 7 × cette tâche ».
+/** AUDIT2-1113 A2-outils-06 — interrupteur `read_from["smart:radar_oeffnen_recht"]` (AUS par défaut,
+ *  docs/schalter/smart-radar-oeffnen-recht.md). EIN : « Öffnen » du Radar n'est offert qu'au profil qui
+ *  a la vue `projekte` (LN-Management la voyait, et `go` refusait). AUS : comme aujourd'hui. */
+export const RADAR_OEFFNEN_SCHALTER = "smart:radar_oeffnen_recht";
+export function radarOeffnenErlaubt(drole, karte = null) {
+  let an = false;
+  try { const k = karte || readFromKarte(); an = !!k && k[RADAR_OEFFNEN_SCHALTER] === "ein"; } catch { an = false; }
+  if (!an) return true;
+  try { return ansichtenVon(drole).includes("projekte"); } catch { return false; }
 }
