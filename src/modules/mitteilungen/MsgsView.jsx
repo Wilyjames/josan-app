@@ -23,6 +23,7 @@ import { notificationsRepository } from "../notifications/repository.js";
 import { INVITE_AN_MITARBEITER, themenSatz } from "../schale/mitteilung-themen.js";
 import { sortiereChatListe } from "./chatListe.js";
 import { ChatLeer, MaTon } from "./components/MitteilungenChatTeile.jsx";
+import { eigeneNachricht } from "./eigeneNachricht.js";   // A3-app-T5-03, sous interrupteur AUS
 import { Avatar, Empty, I, SchwarzesBrett } from "../../legacy/App.jsx";
 const {useEffect,useRef,useState}=React;
 
@@ -189,7 +190,7 @@ export function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles,pul
       </div>
       <div className="bubbles">
         {thread.length?thread.map(m=>{const mine=m.from==="dispo";
-          const frisch=mine&&(new Date()-new Date(m.ts))<30*60000;
+          const frisch=mine&&eigeneNachricht(m,drole)&&(new Date()-new Date(m.ts))<30*60000;   /* A3-app-T5-03 : sous komm:nur_eigene_nachrichten="an", seul l'auteur ; AUS = comme avant */
           const dk=dayKey(m.ts);const showDay=dk!==lastDay;lastDay=dk;
           return(<React.Fragment key={m.id}>
           {showDay&&<div className="day-sep"><span>{dk}</span></div>}
