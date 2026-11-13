@@ -184,14 +184,15 @@ export const SERVER_GEPRUEFT = Object.freeze([
 // rechte/c15/c15-e21-kennzeichnung-ohne-serverpruefung (Messung „scharf").
 //   e19 (20261031160500) : c15_e19_urteil → authorize('sonder.chat_alle_abteilungen')
 //   e21 (20261031160600) : c15_e21_garde → c15_e21_typ_recht (Antrag) und sonder.woche_abrechnen
-//       + (train 37, 20261112418650 SICHT-02) verlauf_antraege_sicht → sonder.antraege_alle_sehen und die
-//         Entscheidungsrechte der Anträge, erst wenn e21 scharf ist (UND verlauf:antraege_wie_bildschirm = an)
+//   e21_02 (train 37, 20261112418650 SICHT-02, eigene Tür — nicht e21) : verlauf_antraege_sicht →
+//       sonder.antraege_alle_sehen und die Entscheidungsrechte der Anträge (UND verlauf:antraege_wie_bildschirm = an)
 export const SERVER_GEPRUEFT_WENN_SCHARF = Object.freeze({
   e19: Object.freeze(["sonder.chat_alle_abteilungen"]),
   // sonder.antrag_tausch : vérifié SANS porte depuis 20261108200000 (team_tausch_dispo_konto) — e21 ne l'ajoute plus ;
   // hors du catalogue client (20261031097000), il n'entre pas non plus dans SERVER_GEPRUEFT.
-  e21: Object.freeze(["sonder.antraege_alle_sehen", "sonder.antrag_krank", "sonder.antrag_sonstige", "sonder.antrag_urlaub",
+  e21: Object.freeze(["sonder.antrag_krank", "sonder.antrag_sonstige", "sonder.antrag_urlaub",
     "sonder.woche_abrechnen"]),
+  e21_02: Object.freeze(["sonder.antraege_alle_sehen", "sonder.antrag_krank", "sonder.antrag_sonstige", "sonder.antrag_urlaub"]),
 });
 
 /** C15 · die Sonderrechte, die der Server bei diesen scharfen Türen prüft (ohne Tür: SERVER_GEPRUEFT). */

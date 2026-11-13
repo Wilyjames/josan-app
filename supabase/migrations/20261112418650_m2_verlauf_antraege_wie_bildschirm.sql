@@ -16,9 +16,12 @@
 --          tout autre type (ex. « sonst ») → sonder.antrag_sonstige (train 37 : le repli « profil einsatzleiter »
 --          de l'écran, zustaendigFuer, n'est PAS recopié : un droit ne dépend pas d'un nom de rôle ; en prod
 --          l'Einsatzleitung porte sonder.antraege_alle_sehen, elle voit donc tout, rien ne change pour elle).
---   PORTE (train 37) : le masque n'agit que si la porte C15 e21 est scharf (c15_tuer_zu('e21')) ET l'interrupteur
---          AN. e21 est la porte où le serveur juge les droits des Anträge ; le Rechte-Editor lit son état
---          (c15_tuer_zu) et marque ces droits « Server prüft » seulement quand elle est scharf (banc c15-e21).
+--   PORTE (train 37, chef-serveur-2 03:30Z) : le masque n'agit que si SA porte C15 e21_02 est scharf
+--          (c15_tuer_zu('e21_02')) ET l'interrupteur AN. Porte À PART de e21 (e21 peut retirer des gestes ; SICHT-02
+--          ferme une fuite de lecture : deux risques opposés ne partagent pas un interrupteur). Nom e21_02 : la table
+--          impose ^e[0-9]{2}(_[0-9]{2})?$ (contrainte inchangée). Le Rechte-Editor lit son état (c15_tuer_zu) et marque
+--          ces droits « Server prüft » seulement quand elle est scharf (banc c15-e21). Allumage : porte e21_02 scharf,
+--          PUIS read_from an ; retour dans l'ordre inverse.
 --   Les droits sont lus dans role_permissions (public.authorize), comme l'écran les lit (table du serveur ;
 --   les 6 droits sont au catalogue, donc l'écran n'utilise jamais son standard du code pour eux).
 --   Restent lisibles : les lignes hors domaine « antraege » ; les lignes SANS « typ » dans la ref (rien à
@@ -49,6 +52,11 @@
 -- Fiche : docs/schalter/verlauf-antraege-wie-bildschirm.md. Banc : src/__tests__/m2-sicht02-1112/.
 -- =============================================================================
 
+-- ⓪ la porte C15 propre à SICHT-02 (train 37) : une ligne neuve, AUS ; aucune ligne existante touchée -------
+insert into public.app_state_c15_schalter (tuer, scharf, notiz) values
+  ('e21_02', false, 'SICHT-02 (418650) : masque des Anträge au Verlauf (comme l''écran). Standard AUS. Allumage : scharf, PUIS read_from verlauf:antraege_wie_bildschirm = an. Fiche docs/schalter/verlauf-antraege-wie-bildschirm.md.')
+on conflict (tuer) do nothing;
+
 -- ① l'interrupteur ---------------------------------------------------------------
 create or replace function public.verlauf_antraege_an()
 returns boolean
@@ -75,7 +83,7 @@ as $$
 declare
   v_typen text[] := '{}';
 begin
-  if not public.c15_tuer_zu('e21') then return null; end if;   -- train 37 : derrière la porte C15 e21 (droits des Anträge jugés par le serveur)
+  if not public.c15_tuer_zu('e21_02') then return null; end if;   -- train 37 : derrière SA porte C15 e21_02 (chef-serveur-2 03:30Z)
   if not public.verlauf_antraege_an()
      or public.authorize('sonder.antraege_alle_sehen')
      or public.app_state_ma_sitzung() then
@@ -221,10 +229,10 @@ begin
     if v_neu <> v_def then execute v_neu; v_aus := v_aus || (case when v_an then '+' else '-' end || r.proname); end if;
   end loop;
 
-  -- train 37 (condition ① de chef-serveur-2) : interrupteur AN mais porte e21 fermée = masque INACTIF, on le DIT.
-  if v_an and not public.c15_tuer_zu('e21') then
-    raise notice 'verlauf-antraege : interrupteur an, mais porte C15 e21 fermée — masque inactif (ouvrir e21 d''abord)';
-    return 'an (e21 zu : masque inactif) : ' || coalesce(array_to_string(v_aus, ', '), '');
+  -- train 37 (condition ① de chef-serveur-2) : interrupteur AN mais porte e21_02 fermée = masque INACTIF, on le DIT.
+  if v_an and not public.c15_tuer_zu('e21_02') then
+    raise notice 'verlauf-antraege : interrupteur an, mais porte C15 e21_02 fermée — masque inactif (ouvrir e21_02 d''abord)';
+    return 'an (e21_02 zu : masque inactif) : ' || coalesce(array_to_string(v_aus, ', '), '');
   end if;
   return case when v_an then 'an' else 'aus' end || ' : ' || coalesce(array_to_string(v_aus, ', '), '');
 end

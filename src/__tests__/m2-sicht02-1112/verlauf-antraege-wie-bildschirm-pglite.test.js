@@ -98,8 +98,8 @@ const anwenden = async (w) => (await w.q("select public.verlauf_antraege_anwende
 const lohnAnwenden = async (w) => (await w.q("select public.verlauf_lohn_maske_anwenden() r"))[0].r;
 
 let mit, ohne, BILD_OHNE, BILD_AUS, LES_OHNE, LES_AUS, LES_AN, AN_ERG, BILD_AN, SCREEN;
-let ZU_ERG, ZU_HINWEISE, LES_ZU, ZU_RUECK;   // train 37 : interrupteur AN, porte C15 e21 FERMÉE
-const e21 = (w, scharf) => w.q(`insert into public.app_state_c15_schalter (tuer, scharf) values ('e21', $1)
+let ZU_ERG, ZU_HINWEISE, LES_ZU, ZU_RUECK;   // train 37 : interrupteur AN, porte C15 e21_02 FERMÉE
+const tuerE21_02 = (w, scharf) => w.q(`insert into public.app_state_c15_schalter (tuer, scharf) values ('e21_02', $1)
     on conflict (tuer) do update set scharf = excluded.scharf`, [scharf]);
 
 beforeAll(async () => {
@@ -115,8 +115,8 @@ beforeAll(async () => {
   SCREEN = Object.fromEntries(ROLLEN.map((r) => [r, FAELLE.filter((f) => sichtbarTyp(ROLLE_ZU_DROLE[r], f.typ)).map((f) => `s02-${f.fall}`)]));
   BILD_AUS = await bild(mit);
   LES_AUS = await alleLesen(mit);
-  // train 37 (condition ① de chef-serveur-2) : AN avec e21 fermée — le masque n'agit pas, et anwenden le DIT
-  await e21(mit, false);
+  // train 37 (condition ① de chef-serveur-2) : AN avec e21_02 fermée — le masque n'agit pas, et anwenden le DIT
+  await tuerE21_02(mit, false);
   await schalter(mit, KLEE, true);
   ZU_HINWEISE = [];
   const horch = (m) => { if (m && m.message) ZU_HINWEISE.push(m.message); };
@@ -124,8 +124,8 @@ beforeAll(async () => {
   LES_ZU = await alleLesen(mit);
   await schalter(mit, KLEE, false);
   ZU_RUECK = await anwenden(mit);
-  // ensuite, l'ordre de la fiche : e21 scharf, PUIS l'interrupteur
-  await e21(mit, true);
+  // ensuite, l'ordre de la fiche : e21_02 scharf, PUIS l'interrupteur
+  await tuerE21_02(mit, true);
   await schalter(mit, KLEE, true);
   AN_ERG = await anwenden(mit);
   BILD_AN = await bild(mit);
@@ -145,10 +145,10 @@ describe("418650 ① sous AUS : identique à 431350", () => {
   });
 });
 
-describe("418650 ⑦ (train 37) interrupteur AN, porte C15 e21 fermée : masque inactif, et on le dit", () => {
-  it("anwenden rend « an (e21 zu : masque inactif) » et lève un NOTICE", () => {
-    expect(ZU_ERG).toMatch(/^an \(e21 zu : masque inactif\) : /);
-    expect(ZU_HINWEISE.join("\n")).toMatch(/porte C15 e21 fermée — masque inactif/);
+describe("418650 ⑦ (train 37) interrupteur AN, porte C15 e21_02 fermée : masque inactif, et on le dit", () => {
+  it("anwenden rend « an (e21_02 zu : masque inactif) » et lève un NOTICE", () => {
+    expect(ZU_ERG).toMatch(/^an \(e21_02 zu : masque inactif\) : /);
+    expect(ZU_HINWEISE.join("\n")).toMatch(/porte C15 e21_02 fermée — masque inactif/);
   });
   it("lectures : identiques à AUS, profil par profil (16) — aucun geste perdu", () => {
     expect(LES_ZU).toEqual(LES_AUS);

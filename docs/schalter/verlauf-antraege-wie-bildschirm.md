@@ -32,12 +32,10 @@ Wege, die die Klausel bekommen:
 
 Kein Recht wird geändert, keine Daten werden geschrieben (kein UPDATE, kein DELETE). 431350 (Lohn-Maske) bleibt unverändert: beide Klauseln werden je mit ihrem eigenen Text gesetzt und entfernt, in beiden Reihenfolgen.
 
-## Zug 37 (13.11.2026, M2.s-droits37) — Tür C15 e21 und kein Rollenname
+## Zug 37 (13.11.2026, M2.s-droits37) — eigene C15-Tür e21_02 und kein Rollenname
 
-- **Tür e21**: `verlauf_antraege_sicht()` beginnt mit `if not public.c15_tuer_zu('e21') then return null; end if;`. Die Maske wirkt NUR, wenn **e21 scharf** UND der Schalter `an` ist. Ist e21 zu, ist alles lesbar wie unter AUS (sicherer Fehlerweg: kein Geste verloren, kein Recht entzogen). Grund: der Rechte-Editor liest den Zustand von e21 (`c15_tuer_zu`) und kennzeichnet die Antrags-Rechte nur dann als „Server prüft“ (Bank c15-e21, gemessen 13/13; `SERVER_GEPRUEFT_WENN_SCHARF.e21` + `sonder.antraege_alle_sehen`). Relecture chef-serveur-2 03:25Z: OUI.
-- `verlauf_antraege_anwenden()` meldet bei Schalter `an` und geschlossener e21: `an (e21 zu : masque inactif) : …` und ein RAISE NOTICE — das Einschalten bleibt nie stumm.
-- **e21 schließen schaltet auch die Maske SICHT-02 aus** (die Anträge werden wieder für alle Büro-Profile lesbar). Für e21 gibt es keine eigene Fiche (ETAT-CIBLE `fiche: null`); diese Zeile gilt als ihr Eintrag.
-- **Stand laut ETAT-CIBLE: e21 ist in Staging UND Prod AUS.** SICHT-02 einschalten verlangt also zuerst e21 scharf — mit dessen eigener Wirkung (der Server entscheidet die Antrags-Rechte, `c15_e21_garde`). Das ist ein eigener Geste mit eigener Prüfung.
+- **Eigene Tür `e21_02`** (Relecture chef-serveur-2 03:30Z, NICHT e21): `verlauf_antraege_sicht()` beginnt mit `if not public.c15_tuer_zu('e21_02') then return null; end if;`. Die Maske wirkt NUR, wenn **e21_02 scharf** UND der Schalter `an` ist. Ist die Tür zu, ist alles lesbar wie unter AUS (sicherer Fehlerweg). Warum eine eigene Tür: e21 kann Gesten verweigern (der Server entscheidet die Antrags-Rechte), SICHT-02 schließt eine Lese-Lücke — zwei entgegengesetzte Risiken teilen keinen Schalter. Warum überhaupt eine Tür: der Rechte-Editor liest ihren Zustand (`c15_tuer_zu`) und kennzeichnet die Antrags-Rechte nur dann als „Server prüft“ (Bank c15-e21, gemessen; `SERVER_GEPRUEFT_WENN_SCHARF.e21_02`). Name `e21_02`: die Tafel verlangt `^e[0-9]{2}(_[0-9]{2})?$` (Constraint unverändert). Die Migration legt die Zeile `('e21_02', false)` an (`on conflict do nothing`); keine bestehende Zeile wird berührt. e21 bleibt unverändert.
+- `verlauf_antraege_anwenden()` meldet bei Schalter `an` und geschlossener e21_02: `an (e21_02 zu : masque inactif) : …` und ein RAISE NOTICE — das Einschalten bleibt nie stumm.
 - Kein Rollenname mehr: der Rückfall „Rolle Einsatzleiter“ für unbekannte Typen ist weg (rollen-inventar-wache). In Prod trägt die Einsatzleitung `sonder.antraege_alle_sehen` und sieht alles: keine Änderung für sie (Kontrolle ③ VOR der Pose).
 
 ## Reihenfolge
@@ -48,7 +46,7 @@ Kein Recht wird geändert, keine Daten werden geschrieben (kein UPDATE, kein DEL
    update public.app_config set value = value || '{"verlauf:antraege_wie_bildschirm":"an"}'::jsonb where key = 'read_from';
    select public.verlauf_antraege_anwenden();   -- meldet: an : +policy …, +event_log_partition_anlegen, +verlauf_…
    ```
-   Reihenfolge des Einschaltens: **zuerst e21 scharf** (`update public.app_state_c15_schalter set scharf = true where tuer = 'e21'`, eigene Prüfung), **DANN** `verlauf:antraege_wie_bildschirm = an` und `anwenden()`. Meldet `anwenden()` « e21 zu », wirkt die Maske nicht.
+   Einschalten in ZWEI Gesten, nacheinander: **zuerst die Tür** `update public.app_state_c15_schalter set scharf = true where tuer = 'e21_02';` **DANN** `verlauf:antraege_wie_bildschirm = an` und `anwenden()`. Meldet `anwenden()` « e21_02 zu », wirkt die Maske nicht.
 3. **Prod**: Schritt 1, dann mit dem OK des Inhabers Schritt 2.
 
 ## Kontrolle (nur Lesen, nur Summen)
@@ -63,8 +61,8 @@ select (select value ->> 'verlauf:antraege_wie_bildschirm' from public.app_confi
           and prosrc like '%verlauf_antraege_partition%') as partition_zeile;
 -- AN erwartet: an | (Partitionen + 1) | 4 | 1 · AUS erwartet: null | 0 | 0 | 0
 
--- ② die Tür e21 (braucht das Einschalten einen e21-Geste mehr?)
-select tuer, scharf from public.app_state_c15_schalter where tuer = 'e21';
+-- ② die eigene Tür e21_02 (nach der Pose: Zeile da, scharf = false bis zum Einschalten)
+select tuer, scharf from public.app_state_c15_schalter where tuer = 'e21_02';
 
 -- ③ VOR der Pose (chef-serveur-2) : muss mindestens sonder.antraege_alle_sehen liefern ; sonst verliert die EL
 --    unter AN den « * » (unbekannte Typen) → dann ein AUS nötig
@@ -86,6 +84,7 @@ Prüfen in der App (lokal, nie Staging- oder Prod-App öffnen): Bank `src/__test
 update public.app_config set value = value - 'verlauf:antraege_wie_bildschirm' where key = 'read_from';
 select public.verlauf_antraege_anwenden();   -- meldet: aus : -policy …, -… ; Körper und Policies wie vorher (md5 gleich, Bank ④)
 ```
+Danach (umgekehrte Reihenfolge) die Tür: `update public.app_state_c15_schalter set scharf = false where tuer = 'e21_02';`
 Ohne den zweiten Aufruf bleibt die Klausel stehen, lässt aber alles durch (`verlauf_antraege_sicht()` = null).
 
 ## Kosten
