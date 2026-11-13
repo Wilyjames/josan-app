@@ -1443,8 +1443,7 @@ function lnPapierMehrfachFuer({ lies, sync, toast, verlaufQ }) {
     let r;
     try {
       r = await lnPapierMehrfachAblegen({ ziele, file, vorhanden, von, bis, akteur: akteur || "", drole,
-        repo: lnManagementRepository, lnLesen: () => sGet("state:ln", {}),
-        dateiSpeichern: (pf) => saveFile(uid(), pf, { einmal: true, nurIn: "state:ln" }) });
+        repo: lnManagementRepository, lnLesen: () => sGet("state:ln", {}) });   // le fichier : magasin par contenu, réservé au LN (lib/lnPapierMehrfach.js)
     } catch (err) {
       toast && toast(tt(String((err && err.message) || err)), "err");
       return null;

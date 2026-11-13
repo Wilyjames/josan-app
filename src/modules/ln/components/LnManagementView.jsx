@@ -31,7 +31,7 @@ import { lnLohnWirkungText, ersterZuMonat, useGeschlosseneMonate } from "../lnMo
 // ci-dessous). Il ouvre desormais une vue.
 // 23.10.2026 · Wortlaut « oui tout ce qui est LN uniquement en pdf » — le depot
 // direct du LN-Manager rejoint les deux chemins du Sakra.
-import { PDF_ACCEPT } from "../../../lib/dokument/nurPdf.js"; import { lnVorbereitetNurAufWunsch, lnPapierDarf, lnArtKarteAus, lnArtWirksam, LN_ART } from "../../../lib/lnPapier.js"; import { lnPapierStandardZeitraum, lnPapierZeitraum, LN_PAPIER_DIALOG_TITEL, LN_PAPIER_ZEITRAUM_FEHLT } from "../../../lib/lnPapierMehrfach.js"; import { zielBefund as zielBefundP3 } from "../../dateien/logic.js";   /* HOTFIX LN-PAPIER phase 3 (13.11) */
+import { PDF_ACCEPT } from "../../../lib/dokument/nurPdf.js"; import { lnVorbereitetNurAufWunsch, lnPapierDarf, lnArtKarteAus, lnArtWirksam, LN_ART } from "../../../lib/lnPapier.js"; import { lnPapierStandardZeitraum, lnPapierZeitraum, LN_PAPIER_DIALOG_TITEL, LN_PAPIER_ZEITRAUM_FEHLT } from "../../../lib/lnPapierMehrfach.js"; import { zielBefund as zielBefundP3 } from "../../dateien/logic.js"; import DatumFeld from "../../../components/DatumFeld.jsx";   /* HOTFIX LN-PAPIER phase 3 (13.11) */
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { euroOderStrich } from "../../../lib/format.js";
@@ -1846,8 +1846,8 @@ function LnPapierZeitraumDialog({ dialog, onClose, onWaehlen }) {
         <div className="modal-h"><b>📎 {tt(LN_PAPIER_DIALOG_TITEL)}</b><button className="m-x" aria-label="Schließen" onClick={onClose}>{tt("×")}</button></div>
         <div className="modal-b">
           <div className="fns">{(dialog.box && dialog.box.title) || ""}</div>
-          <label className="lbl">{tt("von")}<input className="inp" type="date" data-anker="ln.papier.zeitraum.von" value={von} onChange={(e) => setVon(e.target.value)} /></label>
-          <label className="lbl">{tt("bis")}<input className="inp" type="date" data-anker="ln.papier.zeitraum.bis" value={bis} onChange={(e) => setBis(e.target.value)} /></label>
+          <label className="lbl">{tt("von")}<DatumFeld className="inp" data-anker="ln.papier.zeitraum.von" value={von} onChange={(e) => setVon(e.target.value)} /></label>
+          <label className="lbl">{tt("bis")}<DatumFeld className="inp" data-anker="ln.papier.zeitraum.bis" value={bis} onChange={(e) => setBis(e.target.value)} /></label>
           {!z && <div className="fns" style={{ color: "var(--st-warn)" }}>{tt(LN_PAPIER_ZEITRAUM_FEHLT)}</div>}
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 8 }}>
             <button type="button" className="btn btn-sm" data-anker="ln.papier.zeitraum.datei" disabled={!z} onClick={() => z && onWaehlen(z)}>📎 {tt("Datei wählen")}</button>

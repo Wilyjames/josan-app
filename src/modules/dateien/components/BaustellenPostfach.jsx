@@ -1710,8 +1710,7 @@ async function postfachLnMehrfach({ file, vorhanden, ziele, von, bis, akteur, dr
   setBusy(true);
   try {
     const r = await lnPapierMehrfachAblegen({ ziele, file, vorhanden, von, bis, akteur: akteur || "", drole,
-      repo: lnManagementRepository, lnLesen: () => sGet("state:ln", {}),
-      dateiSpeichern: (pf) => saveFile(uid(), pf, { einmal: true, nurIn: "state:ln" }) });
+      repo: lnManagementRepository, lnLesen: () => sGet("state:ln", {}) });   // le fichier : magasin par contenu, réservé au LN (lib/lnPapierMehrfach.js)
     for (const g of r.geschrieben) lnPlanMarkeSetzen(updateWeek, g.z);   // 016-F5 : la marque suit la porte du plan
     if (setLnState) setLnState(await sGet("state:ln", {}));
     toast && toast(lnPapierMehrfachText(r, tt));

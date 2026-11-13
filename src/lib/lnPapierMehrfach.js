@@ -31,6 +31,11 @@
 import { lnVorbereitetNurAufWunsch, lnPapierDarf, lnPapierDatei } from "./lnPapier.js";
 import { lnRecMitInhalt } from "../modules/ln/logic.js";
 import { dayDate, isoDay } from "./dates.js";
+import { saveFile } from "./files.js";
+import { uid } from "./format.js";
+
+/** Le magasin par contenu, réservé au LN (comme les dépôts LN de ln/hooks.js, banc d1-ln-teilt-nur-mit-ln). */
+const lnDateiSpeichern = (pf) => saveFile(uid(), pf, { einmal: true, nurIn: "state:ln" });
 
 export const LN_PAPIER_MEHRFACH_KEIN_RECHT = "Keine Berechtigung: nur LN-Management, Geschäftsführung und Master laden den Papier-LN hoch.";
 export const LN_PAPIER_MEHRFACH_AUS = "Mehrere Papier-LN je Baustelle sind nicht eingeschaltet.";
@@ -96,10 +101,10 @@ export function lnPapierSchonInBox(lnState, z, fileId) {
 /** LE DÉPÔT. Rend `{ geschrieben, schonDa, ohneFreienTag, fileId, zeitraum }`.
  *  - `ziele` : les boxes de la Baustelle dans la période (`ablageZiele`) ;
  *  - `repo` : `lnManagementRepository` (portes `lnHochladen`, `alsErhalten`) ;
- *  - `lnLesen()` : state:ln ; `dateiSpeichern(pf)` : l'id au magasin (contenu) ;
+ *  - `lnLesen()` : state:ln ; `dateiSpeichern(pf)` : l'id au magasin (contenu ; défaut : `saveFile(…, { einmal, nurIn: "state:ln" })`) ;
  *  - `vorhanden` : `{ dateiId, name }` d'un document déjà au Datencenter. */
 export async function lnPapierMehrfachAblegen({ ziele, file = null, vorhanden = null, von, bis, akteur = "", drole = null,
-  repo, lnLesen, dateiSpeichern, ruf = null } = {}) {
+  repo, lnLesen, dateiSpeichern = lnDateiSpeichern, ruf = null } = {}) {
   if (!lnVorbereitetNurAufWunsch()) throw new Error(LN_PAPIER_MEHRFACH_AUS);
   if (!lnPapierDarf(drole)) throw new Error(LN_PAPIER_MEHRFACH_KEIN_RECHT);
   const zeitraum = lnPapierZeitraum(von, bis);
