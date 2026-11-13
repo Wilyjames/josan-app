@@ -103,3 +103,4 @@
 | 20261113432350 | M1.ba-24 | state:fileindex filtré pour les Dispo (AUS neuf), APRÈS 431440, sans redéfinir app_state_lesbar — m1/ba-24-fileindex-dispo-37-1113 — train 37 ; attribué par A.mig 05:45Z ; relecture A.mig |
 | 20261113432360 | M2.a2-droits | stundenlohn de mitarbeiter_entfernt masqué au serveur (verlauf_details_maske + verlauf_direkt_verdeckt, depuis 304000/304200) — train 37 ; attribué par A.mig 05:45Z ; relecture A.mig |
 | 20261113432370 | M1.ba-22 | T07 Bußgeld : app_state_schreibmatrix state:lohnabzug_fuhrpark → lohn (clé neuve, OUI M1 05:52Z) — m1/ba-22-T07-37-1113 — train 37 ; attribué par A.mig 05:58Z ; relecture A.mig |
+| 20261113432380 | M1.ba-19 | T38 R2 sceau « purge » : s2_aufbewahrung_purgen (create or replace) + maillon audit_kette art 'purge' — après 432340 — train 37 ou 38 selon M1 ; attribué par A.mig 06:30Z ; relecture A.mig avant pose (fonction neuve éventuelle : REVOKE public, anon + banc anon 42501) |
