@@ -86,7 +86,10 @@ beforeEach(async () => {
   setVerlaufAkteur({ name: "Clara Muster", drole: "disposition" });
 });
 
-describe("korrigieren · une pièce déclarée partie hors de l'app ne se réécrit pas", () => {
+//  `schalter: true` : l'interrupteur `schon_unterwegs_streng` passé À LA MAIN
+//  (A.chef-lib, 11.11.2026 — cf. schonUnterwegsStreng.js). Éteint, le critère
+//  reste `istVerteilt` ; c'est le bloc du bas qui le mesure.
+describe("korrigieren · INTERRUPTEUR ALLUMÉ : une pièce déclarée partie hors de l'app ne se réécrit pas", () => {
   it("① après « Als gesendet markieren », la correction fait la version SUIVANTE", async () => {
     const e = await entwurf();
     const z = await dokumentAblage.zustand(e.id, Z_GESENDET, { von: "Clara Muster", grund: "Dokument versenden" });
@@ -101,7 +104,7 @@ describe("korrigieren · une pièce déclarée partie hors de l'app ne se rééc
     const alteVersion = parti.version;
 
     const k = await dokumentAblage.korrigieren(parti.id, GABARIT, {
-      aenderungen: KORREKTUR, von: "Clara Muster", grund: "Tippfehler in der Menge",
+      aenderungen: KORREKTUR, von: "Clara Muster", grund: "Tippfehler in der Menge", schalter: true,
     });
     expect(k.refus, JSON.stringify(k.refus || {})).toBeFalsy();
     expect(k.neueVersion, "← rouge avant : la pièce partie était réécrite en place").toBe(true);
@@ -130,10 +133,10 @@ describe("korrigieren · une pièce déclarée partie hors de l'app ne se rééc
     await dokumentAblage.zustand(e.id, Z_GESENDET, { von: "Clara Muster" });
     const parti = await dok();
 
-    const un = await dokumentAblage.korrigieren(parti.id, GABARIT, { aenderungen: KORREKTUR, von: "Clara Muster" });
+    const un = await dokumentAblage.korrigieren(parti.id, GABARIT, { aenderungen: KORREKTUR, von: "Clara Muster", schalter: true });
     expect(un.neueVersion).toBe(true);
     const deux = await dokumentAblage.korrigieren(parti.id, GABARIT, {
-      aenderungen: [{ art: "feld", feld: "bemerkung", wert: "noch anders" }], von: "Clara Muster",
+      aenderungen: [{ art: "feld", feld: "bemerkung", wert: "noch anders" }], von: "Clara Muster", schalter: true,
     });
     expect(deux.refus, "la chaîne ne bifurque pas").toBeTruthy();
     expect(deux.refus.code).toBe("schon_nachfolger");
@@ -153,4 +156,54 @@ describe("korrigieren · une pièce déclarée partie hors de l'app ne se rééc
     expect(liste[0].felder.bemerkung.wert).toBe("korrigiert");
     expect(liste[0].id).toBe(e.id);
   });
+});
+
+// ============================================================
+//  L'INTERRUPTEUR ÉTEINT — c'est le Standard et l'état de Prod. Le critère
+//  redevient celui d'avant n°39 : la seule marque de distribution. Une pièce
+//  seulement DÉCLARÉE partie se corrige donc en place, comme aujourd'hui ;
+//  une pièce DISTRIBUÉE fait toujours la version suivante, parce que cette
+//  lecture-là ne dépend pas de l'interrupteur (A.chef-lib, 11.11.2026).
+// ============================================================
+describe("korrigieren · INTERRUPTEUR ÉTEINT : le critère reste la marque de distribution", () => {
+  it("« Als gesendet markieren » puis correction : EN PLACE, comme avant n°39", async () => {
+    const e = await entwurf();
+    await dokumentAblage.zustand(e.id, Z_GESENDET, { von: "Clara Muster" });
+    const parti = await dok();
+    expect(istVerteilt(parti)).toBe(false);
+    const k = await dokumentAblage.korrigieren(parti.id, GABARIT, {
+      aenderungen: KORREKTUR, von: "Clara Muster", schalter: false,
+    });
+    expect(k.refus, JSON.stringify(k.refus || {})).toBeFalsy();
+    expect(k.neueVersion, "éteint : aucune version neuve").toBeFalsy();
+    const liste = await alle();
+    expect(liste.length, "une seule pièce").toBe(1);
+    expect(liste[0].felder.bemerkung.wert).toBe("korrigiert");
+  });
+
+  it("éteint aussi sans personne pour passer l'interrupteur : la carte est absente en banc", async () => {
+    const e = await entwurf();
+    await dokumentAblage.zustand(e.id, Z_GESENDET, { von: "Clara Muster" });
+    const k = await dokumentAblage.korrigieren((await dok()).id, GABARIT, {
+      aenderungen: KORREKTUR, von: "Clara Muster",
+    });
+    expect(k.refus).toBeFalsy();
+    expect(k.neueVersion, "au moindre doute : ÉTEINT").toBeFalsy();
+    expect((await alle()).length).toBe(1);
+  });
+
+  it("mais une pièce DISTRIBUÉE fait la version suivante, interrupteur ou non", async () => {
+    const e = await entwurf();
+    const ex = await dokumentAblage.exportieren(e.id, GABARIT, { von: "Clara Muster" });
+    expect(ex.refus, JSON.stringify(ex.refus || {})).toBeFalsy();
+    const g = await dokumentAblage.geteilt((await dok()).id, { von: "Clara Muster" });
+    expect(g.refus, JSON.stringify(g.refus || {})).toBeFalsy();
+    expect(istVerteilt(await dok()), "la marque est posée").toBe(true);
+    const k = await dokumentAblage.korrigieren((await dok()).id, GABARIT, {
+      aenderungen: KORREKTUR, von: "Clara Muster", schalter: false,
+    });
+    expect(k.refus, JSON.stringify(k.refus || {})).toBeFalsy();
+    expect(k.neueVersion, "cette lecture-là ne dépend pas de l'interrupteur").toBe(true);
+    expect((await alle()).length).toBe(2);
+  }, 60000);
 });
