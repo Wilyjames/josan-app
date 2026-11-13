@@ -12,6 +12,12 @@ import { laufen, finde, gemeinsam, schluessel } from "./rendu-serveur-hilfe.js";
 let aus, ein;
 beforeAll(() => { ({ aus, ein } = laufen("austritt")); }, 3600000);
 const s = (r, d) => finde(r, "austritt-" + d).sonde || {};
+// v4 (nav37b …ph7d) : les deux mondes tournent à une minute d'écart et l'app écrit elle-même des lignes pendant la session
+// (« Ausgangsdokument erzeugt », Wochenplan automatique). On compare donc l'ENSEMBLE des entrées, sans heures, ids générés
+// ni compteurs. Une entrée du monde qui disparaît sous EIN reste rouge.
+const eintraege = (t) => new Set(String(t || "").split(/\d{2}\.\d{2}\.\d{4}, \d{2}:\d{2}/).slice(1)
+  .map((x) => x.replace(/\b\d{1,2}:\d{2}\b/g, "HH:MM").replace(/#[0-9a-f]{6,}/g, "#ID").replace(/\bdok-[a-z0-9]+/g, "dok-ID")
+    .replace(/\b(FREITAG|MONTAG|DIENSTAG|MITTWOCH|DONNERSTAG|SAMSTAG|SONNTAG) · .*$/, "").trim()));
 
 describe("austritt_satz_maske : le monde porte la clé seule (et le masque écran des deux côtés)", () => {
   it("EIN : an ; AUS : absente ; lohnsatz_maske = an des deux côtés", () => {
@@ -23,9 +29,9 @@ describe("austritt_satz_maske : le monde porte la clé seule (et le masque écra
 
 describe("austritt_satz_maske : écrans à 390 px, rien de neuf sous EIN", () => {
   for (const d of ["teamleiter", "qm", "lohn", "master"]) {
-    it(`austritt-${d} : ouvert, propre, 0 appel REST en erreur neuf, 0 sortie, texte identique AUS / EIN`, () => {
+    it(`austritt-${d} : ouvert, propre, 0 appel REST en erreur neuf, 0 sortie, mêmes entrées AUS / EIN`, () => {
       const { e, a } = gemeinsam(aus, ein, "austritt-" + d);
-      expect(e.text, `texte de l'écran (${d})`).toBe(a.text);
+      expect([...eintraege(e.text)].sort(), `entrées de l'écran (${d})`).toEqual([...eintraege(a.text)].sort());
     });
   }
 });
@@ -44,10 +50,17 @@ describe("austritt_satz_maske : ce que le SERVEUR envoie (appel direct, session 
       expect(s(ein, d).direktLohn, "EIN : event_log direct").toBe(false);
     });
   }
-  for (const d of ["lohn", "master"]) {
-    it(`${d} : Stundenlohn servi sous AUS et sous EIN (inchangé)`, () => {
-      expect(s(aus, d).rpcLohn, "AUS").toBe(true);
-      expect(s(ein, d).rpcLohn, "EIN").toBe(true);
+  it("master (Administrator) : Stundenlohn servi sous AUS et sous EIN (inchangé)", () => {
+    expect(s(aus, "master").rpcLohn, "AUS").toBe(true);
+    expect(s(ein, "master").rpcLohn, "EIN").toBe(true);
+  });
+  it("lohn : réponse du serveur inchangée AUS / EIN (v4 : lohn ne lit pas cette ligne de stammdaten, ni avant ni après)", () => {
+    expect(s(ein, "lohn")).toEqual(s(aus, "lohn"));
+  });
+  for (const d of ["teamleiter", "qm", "master"]) {
+    it(`${d} : la ligne de sortie s'affiche au Verlauf sous AUS ET sous EIN (verlauf=tables, comme la prod)`, () => {
+      expect(/Rendu Austritt/.test(finde(aus, "austritt-" + d).text || ""), "AUS").toBe(true);
+      expect(/Rendu Austritt/.test(finde(ein, "austritt-" + d).text || ""), "EIN").toBe(true);
     });
   }
   it("relevé (non jugé) : sondes par profil", () => {
