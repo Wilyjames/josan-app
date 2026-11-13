@@ -1,0 +1,1 @@
+src/__tests__/rendu-vorwarnung/lot2-rendu-browser.test.js
