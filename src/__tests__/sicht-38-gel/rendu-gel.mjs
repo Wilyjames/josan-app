@@ -282,9 +282,9 @@ const SCHIRME_UI = [
   { nr: "uk-verwaltung", drole: "verwaltung", view: "unterkunft", wurzel: DISPO_WURZEL, zeichen: null },
   { nr: "a2droits03-stamm-master", drole: "master", view: "stamm", wurzel: DISPO_WURZEL, zeichen: null },
   { nr: "a2ma07-ma-material", drole: "mitarbeiter", tab: "material", wurzel: '.macontent[data-ma-tab="material"]', zeichen: null },
-  { nr: "a2sql-plan-chefin", schritte: ['[data-anker^="zentrale."][data-anker$=".plan"]'], drole: "chefin", view: "plan", wurzel: DISPO_WURZEL, zeichen: null },
-  { nr: "arbzg-plan-chefin", schritte: ['[data-anker^="zentrale."][data-anker$=".plan"]'], drole: "chefin", view: "plan", wurzel: DISPO_WURZEL, zeichen: null },
-  { nr: "arbzg-plan-master", schritte: ['[data-anker^="zentrale."][data-anker$=".plan"]'], drole: "master", view: "plan", wurzel: DISPO_WURZEL, zeichen: null },
+  { nr: "a2sql-plan-chefin", schritte: ['[data-anker^="zentrale."][data-anker$=".plan"]'], drole: "chefin", view: "plan", wurzel: '[data-anker^="wochenplan."]', zeichen: null },
+  { nr: "arbzg-plan-chefin", schritte: ['[data-anker^="zentrale."][data-anker$=".plan"]'], drole: "chefin", view: "plan", wurzel: '[data-anker^="wochenplan."]', zeichen: null },
+  { nr: "arbzg-plan-master", schritte: ['[data-anker^="zentrale."][data-anker$=".plan"]'], drole: "master", view: "plan", wurzel: '[data-anker^="wochenplan."]', zeichen: null },
 ];
 const ALLE = [...SCHIRME, ...SCHIRME_334, ...SCHIRME_315, ...SCHIRME_UI, { ...SCHIRME.find((x) => x.nr === "326"), nr: "326-qm", drole: "qm" }];   // contrôle visuel : 326 vu aussi par QM
 const WAHL = NUR ? NUR.map((nr) => ALLE.find((x) => x.nr === nr) || { nr, fehler: "nr inconnu" }) : (NUR315 ? SCHIRME_315 : NUR334 ? SCHIRME_334 : SCHIRME);
