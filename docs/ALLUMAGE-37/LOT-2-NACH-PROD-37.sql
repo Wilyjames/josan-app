@@ -26,6 +26,9 @@
 select k, coalesce((select value ->> k from public.app_config where key='read_from'),'∅') as wert
   from unnest(array['josan.arbzg_tor','planung:arbzg_streng']) as k;
 
+-- PROD (sonde M1 12:41Z) : les 4 clés ci-dessous ET josan.arbzg_tor sont DÉJÀ à "ein", planung:arbzg_streng à "an" →
+--   en PROD, ② et ④ ne s'exécutent PAS (règle DÉJÀ). Bancs de rendu en PRIORITÉ 1 sur 5e92 (rouge → M1 éteint la clé avec ④).
+--   ② / ④ ne servent qu'en STAGING si la sonde ① y donne ∅.
 -- ① SONDE AVANT (attendu ∅ ; sinon DÉJÀ)
 select k, coalesce((select value ->> k from public.app_config where key='read_from'),'∅') as wert
   from unnest(array['josan.woher','josan.zustaendig','josan.handeln','josan.deutsch_zuerst']) as k;

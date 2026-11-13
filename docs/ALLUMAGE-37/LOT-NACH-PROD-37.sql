@@ -3,7 +3,7 @@
 --  M1 EXÉCUTE, STAGING D'ABORD, puis prod. Valeurs EIN exactes lues dans le code (an = schalterAn/=== "an" ; ein = smartSchalterAn/josanSchalterAn).
 --  Bancs : rendu-37 (m1/rendu-37-1113 @e77a1fd87b, 21/21) et rendu-vorwarnung + E9 (m1/rendu-vorwarnung-1113 @6b651ecef4, 25/25), joués par nav37, 0 sortie.
 --  HORS LOT : josan.vorwarnen (attend l'OK du propriétaire) ; josan.woher, zustaendig, handeln, deutsch_zuerst, arbzg_tor (pas jugés
---  au rendu) ; josan.lernen à part en ③b (attend son banc) ; 315 ; C6 ; 334 (fiche absente).
+--  au rendu) ; josan.lernen retirée (DÉJÀ en prod, M1 12:41Z) ; 315 ; C6 ; 334 (fiche absente).
 --  Croisé avec les lignes INTERDIT de registre/jetons.md : aucune.
 -- ============================================================
 
@@ -40,11 +40,8 @@ returning value->>'ma:plan_nur_echter_storno' as "ma:plan_nur_echter_storno", va
 update public.app_config set value = value || jsonb_build_object('smart.ziele_44','ein', 'smart.dauerauftrag_server','ein') where key='read_from'
 returning value->>'smart.ziele_44' as "smart.ziele_44", value->>'smart.dauerauftrag_server' as "smart.dauerauftrag_server";
 
--- ③b josan.lernen — LIGNE SÉPARÉE (M1 12:24Z) : seulement si le banc lernen-rendu-browser (m1/rendu-vorwarnung-1113) est VERT.
---     Les 3 RPC josan_rueckmeldung_* sont en prod (sonde M1 12:24Z).
-select coalesce((select value ->> 'josan.lernen' from public.app_config where key='read_from'),'∅') as wert;   -- attendu ∅ (sinon DÉJÀ)
-update public.app_config set value = value || jsonb_build_object('josan.lernen','ein') where key='read_from' returning value->>'josan.lernen' as wert;
--- retour : update public.app_config set value = value - 'josan.lernen' where key='read_from' returning coalesce(value->>'josan.lernen','∅') as wert;
+-- ③b josan.lernen — RETIRÉE DU LOT (M1 12:41Z) : DÉJÀ à "ein" en prod (sonde M1 12:41Z) ; banc lernen-rendu-browser 7/7.
+--     Aucune écriture. Sonde seule : select coalesce((select value ->> 'josan.lernen' from public.app_config where key='read_from'),'∅');  -- attendu ein
 
 -- ③ SONDE APRÈS : relancer ①, attendu = colonne ein ; puis err24.mjs staging ≤ 0,3 après 15 min.
 
