@@ -67,7 +67,7 @@ export const SCHIRME = [
   { nr: "321", drole: "verwaltung", view: "dokumente", wurzel: '[data-anker="verwaltung.plansperre-je-funktion"]', zeichen: '[data-testid="plansperre-schalter-aus"]', zeichenEin: false },
   // 324 : pas d'écran propre (porte serveur). Ce qui RESTE se rend : le Verbandbuch de qui garde lesen.verbandbuch.
   { nr: "324", drole: "verwaltung", view: "medizinisch", wurzel: '[data-anker="medizinisch"]', zeichen: '[data-anker="verbandbuch"]', zeichenEin: true },
-  { nr: "326", drole: "teamleiter", view: "showroom", schritte: ['[data-anker="team.rail.anfr"]'], wurzel: '[data-anker="team.chat"]', zeichen: '[data-anker="team.anfragen.geste"]', zeichenEin: false },
+  { nr: "326", drole: "teamleiter", view: "showroom", ecranPruef: '[data-anker="team.chat"]', schritte: ['[data-anker="team.rail.anfr"]'], wurzel: '[data-anker="team.chat"]', zeichen: '[data-anker="team.anfragen.geste"]', zeichenEin: false },
   { nr: "327", drole: "mitarbeiter", tab: "chat", schritte: ['[data-anker="ma-team-b1.antraege"]'], wurzel: ".macontent", zeichen: null },
   { nr: "328", drole: "chefin", view: "todos", schritte: ['[data-anker="aufgabe-panel-filter-meine"]'], wurzel: '[data-anker="aufgabe-panel"]', zeichen: null },
   { nr: "329", drole: "einsatzleiter", view: "todos", schritte: ['[data-anker="aufgabe-panel-zeile"]'], wurzel: '[data-anker="aufgabe-panel"]', zeichen: '[data-anker="aufgabe-panel-starten"]', zeichenEin: false },
@@ -192,6 +192,15 @@ async function schirm(sitz, s) {
   // passe 92 : l'entrée du menu latéral d'abord (le 1er [data-view] du DOM peut être une copie), sinon le 1er [data-view].
   r.navigiert = s.view ? ((await klick(page, `[data-anker="menue-eintrag-${s.view}"]`)) || (await klick(page, `[data-view="${s.view}"]`))) : await klick(page, `[data-anker="ma-tab-${s.tab}"]`);
   await warten(2500);
+  const titel = () => page.evaluate(() => ((document.querySelector('[data-anker="schale-schirm-titel"]') || {}).textContent || "").trim());
+  r.titel = [await titel()];
+  // passe 95 (326) : le menu a laissé le Teamleiter sur « Bestätigungen ». Si l'écran attendu n'est pas monté, on passe par
+  // l'onglet de la bande Zentrale (même go(view) que le menu, ZentraleBand.jsx:70/84), et on relève le titre à chaque essai.
+  if (s.view && s.ecranPruef && !(await page.waitForSelector(s.ecranPruef, { timeout: 15000, state: "attached" }).then(() => true).catch(() => false))) {
+    r.zentrale = await klick(page, `[data-anker^="zentrale."][data-anker$=".${s.view}"]`);
+    await warten(2500); r.titel.push(await titel());
+    r.menue = await page.evaluate((v) => [...document.querySelectorAll(`[data-anker="menue-eintrag-${v}"], [data-view="${v}"], [data-anker^="zentrale."][data-anker$=".${v}"]`)].map((e) => e.getAttribute("data-anker") || e.tagName), s.view);
+  }
   if (s.tippen) { await page.fill(s.tippen[0], s.tippen[1]).catch(() => r.schritte.push("tippen: " + s.tippen[0] + " absent")); }
   for (const sel of s.schritte || []) { const ok = await klickWarten(page, sel); r.schritte.push(sel + (ok ? " ✓" : " absent")); await warten(1500); }
   r.wurzel = await page.waitForSelector(s.wurzel, { timeout: 20000 }).then(() => true).catch(() => false);
