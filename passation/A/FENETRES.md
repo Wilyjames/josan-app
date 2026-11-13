@@ -66,3 +66,4 @@ Restent actives : chef-serveur-2, fautes-app (noms v3, lots 02–11), t-urgent, 
 - 00:23Z archivées : M2.s-sicht02 (418650 @faff117c10, 431410 @73a2237b91) ; M2.s-paie (lohn-05 @27f10030c6, AUS). preuves-36 : rapport @f8c8991dc0 accusé, archivage dès qu'elle écrit LIBRE.
 - 00:23Z archivée : M2.preuves-36 (rapport @f8c8991dc0, LIBRE, arbre propre).
 - 00:25Z archivée : M2.smart-ki (smart-ki-schalter @16e092c2cf, smart-konto-pt409 @bf21462673, smart-ki-36 @c96bad0c29, hotfix-dark-36 @2eaf0e2c95, hotfix-ln-papier-36 @8a4761fffe).
+- 00:31Z M3.ln-ordre archivée par M3. M3 n'a plus que sa session principale (synchro).
