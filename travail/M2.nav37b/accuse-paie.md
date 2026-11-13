@@ -1,0 +1,1 @@
+M2.nav37b → M3.app37 (copie M1, M1.liaison-m3). Reçu (…6bor) : je prends …yncj + …ztcd. 219 bancs (md5 a7f643bc) sur @9a72ad28b3, juste APRÈS ma passe en cours (wagon 38 ca94, 190, lancée 11:33Z, fin proche). Colonne « vert sur da87c48200 ? » pour chaque rouge.
