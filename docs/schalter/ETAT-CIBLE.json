@@ -616,6 +616,15 @@
   },
   {
    "quelle": "read_from",
+   "cle": "lohn:buero_ueberlappung_server",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/lohn-buero-ueberlappung-server.md",
+   "migration": "20261113432990_e7_w1d1_buero_ueberlappung_server.sql"
+  },
+  {
+   "quelle": "read_from",
    "cle": "lohn:freigabe_monat_garde",
    "prod": null,
    "staging": null,
