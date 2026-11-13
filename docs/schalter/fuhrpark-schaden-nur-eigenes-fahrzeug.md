@@ -13,7 +13,7 @@ La règle propre de `state:fuhrpark` (`ereignisse` : `nur_neu`, `eigen: id:meldu
   - La panne d'aujourd'hui sur SON véhicule attribué passe.
 
 ## Prérequis
-Migration `20261112418480_fuhrpark_schaden_jedes_fahrzeug.sql`, partie ②. Elle crée `fuhrpark_schaden_genutzt`, `app_state_fuhrpark_schaden_garde` et le déclencheur, puis réaligne la sonde des déclencheurs (`dokumente_probe_wachen_angleichen`).
+Migration `20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql`, partie ②. Elle crée `fuhrpark_schaden_genutzt`, `app_state_fuhrpark_schaden_garde` et le déclencheur, puis réaligne la sonde des déclencheurs (`dokumente_probe_wachen_angleichen`).
 
 ## Allumer / éteindre
 ```sql

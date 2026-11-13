@@ -11,7 +11,7 @@
   - L'écriture suit le même cycle que la panne d'aujourd'hui : `typ: "panne"`, `panneStatus: "gemeldet"`, la nature dans `schadenArt`. Le Fuhrpark la traite à l'écran d'aujourd'hui, rien ne change en aval.
 
 ## Prérequis
-Migration `20261112418480_fuhrpark_schaden_jedes_fahrzeug.sql`, qui crée `public.fuhrpark_schaden_melden`. Numéro attribué par M1 (travail/NUMEROS.md) ; relecture A.mig. Sans la fonction (42883/PGRST202), le client écrit par la règle propre d'aujourd'hui (`ereignisse` `nur_neu`, `id:meldungMaId`).
+Migration `20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql`, qui crée `public.fuhrpark_schaden_melden`. Numéro attribué par M1 (travail/NUMEROS.md) ; relecture A.mig. Sans la fonction (42883/PGRST202), le client écrit par la règle propre d'aujourd'hui (`ereignisse` `nur_neu`, `id:meldungMaId`).
 
 ## Ce qui reste (dit à A)
 Un client qui écrit le blob directement par la règle propre n'est pas jugé sur le véhicule. Fermer ce chemin retirerait un droit : ce serait seulement derrière un interrupteur AUS séparé, sur décision.

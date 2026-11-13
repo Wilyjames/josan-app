@@ -19,7 +19,7 @@
 //   · photo (fotoId, chemin fotoAnhang.js) et lieu facultatifs.
 //  Interrupteur `read_from["fuhrpark:schaden_jedes_fahrzeug"]`, AUS par défaut :
 //  aucun bouton, l'app d'aujourd'hui. Porte serveur public.fuhrpark_schaden_melden
-//  (migration 20261112418480) : rejuge le véhicule utilisé, le moment, le motif.
+//  (migration 20261113432330) : rejuge le véhicule utilisé, le moment, le motif.
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { schalterAn } from "../../data/backendFlag.js";
