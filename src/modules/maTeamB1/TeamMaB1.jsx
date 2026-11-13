@@ -22,7 +22,7 @@ import { useTeamVollbild } from "./useTeamVollbild.js";
 
 // B1-r4 (consigne 5) : les sous-écrans de B2 (claude/ma-design-b2 eb4c056640, ACCEPTÉ) par import STATIQUE.
 import MaTeamUnterSchirm from "../maTeamB2/MaTeamUnterSchirm.jsx";
-import AlleMitarbeiterKanal from "../chat/components/AlleMitarbeiterKanal.jsx";
+import "../maTeamB2/team-b2.css"; /* HOTFIX 13.11 : la feuille du sous-écran, au même rang qu'avant */ import AlleMitarbeiterKanal from "../chat/components/AlleMitarbeiterKanal.jsx";
 import TeamGruppen from "../chat/components/TeamGruppen.jsx";
 // 09.11.2026 (Proprietaire) : l ancien SakraKanal n est plus monté dans Team — le fil Sakra est TeamSakra (MaTeamUnterSchirm art="sakra").
 import MaAnschlaege from "../anschlaege/components/MaAnschlaege.jsx";
