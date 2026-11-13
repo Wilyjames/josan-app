@@ -1245,7 +1245,7 @@ export default function GfCockpit({ view, toast, akteur = "chefin", benutzerVorn
     case "gfaufgaben": if (gfProfilV2An()) return <GfAufgabenblick ko={ko} akteur={akteur}
       file={entscheidungenFuer(akteur, welt)} oeffne={goto} />;
     // falls through
-    case "gfkontrolle": if (view === "gfkontrolle" && gfProfilV2An()) return <GfKontrolle zahlen={zahlen}
+    case "gfsteuerung": case "gfkontrolle": if ((view === "gfkontrolle" || view === "gfsteuerung") && gfProfilV2An()) return <GfKontrolle zahlen={zahlen} nurSteuerung={view === "gfsteuerung"}
       file={entscheidungenFuer(akteur, welt)} oeffne={goto} istErreichbar={istErreichbar}
       zusatz={{
         qm: nkOffen ? { wirksamkeitOffen: nkOffen.wirksamkeitOffen.length, massnahmenUeberfaellig: nkOffen.fristUeberschritten.length } : undefined,

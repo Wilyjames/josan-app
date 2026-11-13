@@ -25,7 +25,7 @@ import { zaehlerFuerMenue, zaehlerUnvollstaendig } from "../lib/entscheidungen.j
 import { entscheidungenFuer, entscheidungen as entscheidungenAlle } from "../lib/entscheidungen.js";
 // La SEULE fabrique du monde que les écrans passent à la file (D4) : une source
 // absente y reste absente, et la file la rend « nicht gemessen ».
-import { weltFuerKoordination } from "../modules/koordination/sichten.js";import { toastRueckgaengigAn, RUECKGAENGIG_MS } from "../modules/rueckgaengig/angebot.js"; import { meldeWieder } from "../modules/rueckgaengig/wiederMelden.js"; import { rueckgaengigGesperrt } from "../modules/rueckgaengig/monatGarde.js";   // T29 12.11 : interrupteur read_from["ui:toast_rueckgaengig"], AUS par défaut (import posé sur une ligne existante — App.jsx est cité par numéro de ligne)
+import { weltFuerKoordination } from "../modules/koordination/sichten.js"; import { gfNav, gfNavAlle, GF_NAV_ANSICHTEN } from "../modules/koordination/gfKontrolle.js";import { toastRueckgaengigAn, RUECKGAENGIG_MS } from "../modules/rueckgaengig/angebot.js"; import { meldeWieder } from "../modules/rueckgaengig/wiederMelden.js"; import { rueckgaengigGesperrt } from "../modules/rueckgaengig/monatGarde.js";   // T29 12.11 : interrupteur read_from["ui:toast_rueckgaengig"], AUS par défaut (import posé sur une ligne existante — App.jsx est cité par numéro de ligne)
 import { wirdVomCacheGeleert, WOCHENPLAN_DICHTE_KEY, WOCHENPLAN_ANSICHT_KEY } from "../lib/geraete-schluessel.js";
 import { kundenModusGemerkt } from "../lib/kundenmodus-sperre.js";
 import { LOGO } from "../lib/logo.js"; import LinienLogo from "../components/LinienLogo.jsx"; import { PwIcon, PwTitel } from "../components/ProfilWahlZier.jsx"; import { PW_STIL } from "../components/profilWahlStil.js";   // 06.11 design : le logo au trait (barre, chargement, portail)
@@ -4037,7 +4037,7 @@ function Dispo(props){
   const sitzung=dispoSitzung({drole,droleList:props.droleList,ansicht:gewaehlteAnsicht});
   const allow=sitzung.menu;
   const view=sitzung.ansicht;const[tabZiel,setTabZiel]=useState(null);   // W3f : l'onglet qu'un lien nomme (kurzwege.js)
-  const NAV=NAVG.map(([grp,items])=>[grp,(grp==="SMART"&&kastenKarte()["smart.radar_lage"]==="ein"?[...items,["auditmappe","Audit-Probe",I.check]]:items).filter(it=>allow.includes(it[0]))]).filter(g=>g[1].length);   // SMART CH6 (12.11, M2.smart-f2) : V5 §15 r.2 — l'Audit-Probe entre au groupe SMART (sans quitter QUALITÄT) quand smart.radar_lage est EIN ; AUS : le menu d'hier
+  const NAV=gfNav(drole,NAVG,I).map(([grp,items])=>[grp,(grp==="SMART"&&kastenKarte()["smart.radar_lage"]==="ein"?[...items,["auditmappe","Audit-Probe",I.check]]:items).filter(it=>allow.includes(it[0]))]).filter(g=>g[1].length);   // SMART CH6 (12.11, M2.smart-f2) : V5 §15 r.2 — l'Audit-Probe entre au groupe SMART (sans quitter QUALITÄT) quand smart.radar_lage est EIN ; AUS : le menu d'hier
   const[menuOpen,setMenuOpen]=useState(false);
   // ============================================================
   //  05.09.2026 — COQUILLE PREMIUM · LE FOCUS REVIENT AU ☰.
@@ -4165,7 +4165,7 @@ function Dispo(props){
     else props.toast&&props.toast(tt("Fahrzeug-Zuordnung — Diese Ansicht ist für dein Profil nicht freigegeben"),"warn");
     const u=new URL(window.location.href);u.searchParams.delete("fz");window.history.replaceState({},"",u.pathname+u.search+u.hash);
   }catch{/* noop */}},[]);
-  const[openGrp,setOpenGrp]=useState(()=>{const v=startAnsicht(drole);return (NAVG.find(g=>g[1].some(it=>it[0]===v))||NAVG[0]||["",[]])[0];});
+  const[openGrp,setOpenGrp]=useState(()=>{const v=startAnsicht(drole);return (gfNav(drole,NAVG,I).find(g=>g[1].some(it=>it[0]===v))||gfNav(drole,NAVG,I)[0]||["",[]])[0];});
   // ============================================================
   //  30.09.2026 · D5 (clause 219, section 4A, règles ② et ③) — LE MENU DE CET
   //  APPAREIL : CE QUI EST REPLIÉ, ET DANS QUEL ORDRE.
@@ -4268,7 +4268,7 @@ function Dispo(props){
   // menu ouvert ; le rendu, lui, n'attend rien. Il écoute aussi la liste
   // fraîche du compte : c'est elle qui porte le retrait.
   useEffect(()=>{if(!allow.includes(gewaehlteAnsicht)){const d=sitzung.start;setView(d);
-    setOpenGrp((NAVG.find(g=>g[1].some(it=>it[0]===d))||NAVG[0]||["",[]])[0]);}
+    setOpenGrp((gfNav(drole,NAVG,I).find(g=>g[1].some(it=>it[0]===d))||gfNav(drole,NAVG,I)[0]||["",[]])[0]);}
   },[drole,(props.droleList||[]).join("|")]);
   const week=data.weeks[wi];
   // ============================================================
@@ -4632,7 +4632,7 @@ function Dispo(props){
     if(!z.vollstaendig||fileUnvollstaendig.includes(id))
       return tt("Teilweise gemessen — mindestens eine Quelle dieses Moduls hat nicht geantwortet.");
     return z.zahl>0?tt("Wartet auf eine Entscheidung"):"";};
-  const label=NAVG.flatMap(g=>g[1]).find(n=>n[0]===view)?.[1]||"";
+  const label=gfNavAlle(drole,NAVG,I).flatMap(g=>g[1]).find(n=>n[0]===view)?.[1]||"";
   // ============================================================
 //  go — CHANGER DE VUE, ET DIRE POURQUOI QUAND ON NE PEUT PAS.
 //
@@ -4695,7 +4695,7 @@ function Dispo(props){
       return false;}
     // On NOMME la vue refusée : « nicht freigegeben » sans dire laquelle est
     // un demi-refus. Le libellé vient du menu (NAVG), pas d'une table à part.
-    const nom=NAVG.flatMap(g=>g[1]).find(n=>n[0]===v)?.[1]||null;   /* P019-F6 : une vue que le menu ne connaît pas n a pas de nom — ce n est pas un refus de profil */
+    const nom=gfNavAlle(drole,NAVG,I).flatMap(g=>g[1]).find(n=>n[0]===v)?.[1]||null;   /* P019-F6 : une vue que le menu ne connaît pas n a pas de nom — ce n est pas un refus de profil */
     // ============================================================
     //  04.09.2026 — S83, 08:13 : « le refus est tracé au Verlauf ».
     //
@@ -4978,7 +4978,7 @@ function Dispo(props){
     if(o.art==="person"){const m=(data.stammdaten.mitarbeiter||[]).find(x=>x&&String(x.id)===o.id);return{art:"person",text:m?m.name:""};}
     if(o.art==="datencenter")return{art:"datencenter",text:o.dok?tt("Dokument"):o.blick==="situationen"?tt("Zu klären"):tt("Dossiers")};
     return null;})();
-  const navFaden=fadenBauen({navg:NAVG,view,
+  const navFaden=fadenBauen({navg:gfNavAlle(drole,NAVG,I),view,
     woche:WOCHEN_SICHTEN.includes(view)&&data.weeks[wi]?kwText(data.weeks[wi].monday,tt("KW")):"",
     sache:fadenSache});
   // N3 : les décisions de la file du profil, telles que la loupe les lit.
@@ -6098,7 +6098,7 @@ function Dispo(props){
             et la règle de la file cesse d'écrire « nicht gemessen ». Même
             précaution que pour la Verwaltung : un catalogue vide se lit « non
             lu » tant que la mission B3 n'a pas donné sa marque à cette clé. */}
-        {["gfcockpit","berichte","entscheidungen"].includes(view)&&
+        {["gfcockpit","berichte","entscheidungen",...GF_NAV_ANSICHTEN].includes(view)&&
           <GfCockpit view={view} toast={props.toast} akteur={drole} person={akteurPerson(verlaufAkteur())||""}
             benutzerVorname={dispoVorname(props.account?.email,props.dispoProfiles)}
             mitarbeiter={data.stammdaten.mitarbeiter} data={data} fin={props.fin} fuelwk={props.fuelwk} rechnreg={props.rechnreg} ist={props.ist} befund={props.befund}

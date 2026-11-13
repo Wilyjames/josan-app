@@ -26,3 +26,11 @@ Recette locale : surcharge `v2:read_from` (vite, `?demo=…`).
 ```sql
 update public.app_config set value = value - 'gf:profil_v2' where key = 'read_from';
 ```
+
+## L6 · le menu GF (13.11.2026, réponse du propriétaire : « Oui sort tout du menu sauf Disposition et Kommunikation »)
+Avec "an", et pour le profil chefin seulement :
+- en tête, GESCHÄFTSFÜHRUNG : Aufgabenblick (`gfaufgaben`, écran d'arrivée), Lagebild (`gfcockpit`), Abteilungen im Blick (`gfkontrolle`), Steuerung & Leitlinien (`gfsteuerung`) ;
+- puis PLANUNG (Material et Kraftstoff y sont), KOMMUNIKATION, UNTERKUNFT & FAHRTEN : copiés de NAVG tels quels, dans l'ordre de NAVG ;
+- tout le reste sort du MENU, mais pas des droits : on y arrive par « Details ansehen ». `DISPO_ALLOW.chefin` reçoit les 3 vues neuves et ne perd rien.
+AUS : `gfNav` rend NAVG lui-même, donc le menu ne change pas ; l'écran d'arrivée reste la Lage. Les 3 vues neuves y retombent sur l'écran `gfcockpit` d'aujourd'hui.
+Banc : src/modules/koordination/__tests__/gf38-l6-menu.test.js.

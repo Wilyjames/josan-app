@@ -167,3 +167,37 @@ export function gfAufgabenblick({ todos = null, ziele = null, berichte = null, f
     },
   };
 }
+
+// ------------------------------------------------------------
+//  L6 · LE MENU GF (13.11.2026, réponse du propriétaire : « Oui sort tout du
+//  menu sauf Disposition et Kommunikation »). Fonction PURE : elle reçoit
+//  NAVG (App.jsx) et rend le menu à montrer.
+//   · AUS (défaut) ou tout autre profil que chefin : NAVG LUI-MÊME (le même
+//     objet), donc le menu d'aujourd'hui au caractère près ;
+//   · "an" + chefin : en tête les quatre écrans GF, puis les groupes de
+//     Disposition (PLANUNG — Material et Kraftstoff y sont —, UNTERKUNFT &
+//     FAHRTEN) et KOMMUNIKATION, copiés de NAVG tels quels, dans l'ordre de
+//     NAVG. Tout le reste sort du MENU, pas des droits : « Details ansehen »
+//     y mène (GF_KONTROLLE_VIEW), et l'allow du profil ne perd rien.
+// ------------------------------------------------------------
+export const GF_NAV_GRUPPE = "GESCHÄFTSFÜHRUNG";
+export const GF_NAV_BLEIBEN = Object.freeze(["PLANUNG", "KOMMUNIKATION", "UNTERKUNFT & FAHRTEN"]);
+export const GF_NAV_ANSICHTEN = Object.freeze(["gfaufgaben", "gfcockpit", "gfkontrolle", "gfsteuerung"]);
+export function gfNavKopf(I = {}) {
+  return [GF_NAV_GRUPPE, [
+    ["gfaufgaben", "Aufgabenblick", I.inbox],
+    ["gfcockpit", "Lagebild", I.chart],
+    ["gfkontrolle", "Abteilungen im Blick", I.cockpit],
+    ["gfsteuerung", "Steuerung & Leitlinien", I.check],
+  ]];
+}
+export function gfNav(drole, navg, I = {}, an = gfProfilV2An) {
+  if (drole !== "chefin" || !an()) return navg;
+  return [gfNavKopf(I), ...(Array.isArray(navg) ? navg : []).filter((g) => GF_NAV_BLEIBEN.includes(g && g[0]))];
+}
+/** Pour NOMMER une vue (libellé, fil d'Ariane, refus) : le menu GF d'abord,
+ *  puis NAVG entier — une vue sortie du menu garde son nom. AUS : NAVG lui-même. */
+export function gfNavAlle(drole, navg, I = {}, an = gfProfilV2An) {
+  const m = gfNav(drole, navg, I, an);
+  return m === navg ? navg : [...m, ...(Array.isArray(navg) ? navg : [])];
+}
