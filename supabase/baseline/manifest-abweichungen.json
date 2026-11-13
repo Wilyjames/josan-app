@@ -1118,6 +1118,12 @@
       "funktion:arbzg_ausnahmen_tage(p_von date, p_bis date)",
       "koerper:arbzg_ausnahme_setzen_ref(p_ma_ref text, p_datum date, p_grund text, p_rechtsgrundlage text)",
       "koerper:arbzg_ausnahmen_tage(p_von date, p_bis date)"
+    ],
+    "20261113432670": [
+      "funktion:kraftstoff_schicht_neu_garde()",
+      "koerper:kraftstoff_schicht_neu_garde()",
+      "trigger:app_state.trg_15u_kraftstoff_schicht_neu",
+      "trigger:dokumente_wache_probe.probe_trg_15u_kraftstoff_schicht_neu"
     ]
   },
   "jamais": {

@@ -190,6 +190,21 @@ describe("HOTFIX TANK · serveur : une Schicht = une demande vivante ; corriger 
     }, 120000);
   });
 
+  it("④ demo:state:fuelreq : même garde (EIN : 2e demande même Schicht → 22023 ; AUS : passe)", async () => {
+    const DEMO = "demo:state:fuelreq";
+    await mit.query("insert into public.app_state (key, value, version, updated_at) values ($1, $2, 1, now()) on conflict (key) do update set value = excluded.value, version = public.app_state.version + 1", [DEMO, JSON.stringify(START())]);
+    const zweite = async () => {
+      const w = START(); neu("d-neu", "s1")(w);
+      return code(als(mit, "kraftstoff", () => mit.query("update public.app_state set value = $2, version = version + 1 where key = $1", [DEMO, JSON.stringify(w)])));
+    };
+    await schalter(mit, "ein");
+    expect(await zweite()).toBe("22023");
+    expect(JSON.parse((await mit.query("select value from public.app_state where key = $1", [DEMO])).rows[0].value)).toEqual(START());
+    await schalter(mit, null);
+    expect(await zweite()).toBe("ok");
+    await schalter(mit, "ein");
+  }, 120000);
+
   it("④ anon : la garde ne s'exécute pas (42501)", async () => {
     const c = await code((async () => {
       await mit.exec("set role anon");
