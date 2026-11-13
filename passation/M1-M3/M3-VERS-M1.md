@@ -1,4 +1,4 @@
-# M3 → M1 · Mis à jour : 09:44Z · tête bus 6a7247e7d1 · rapport toutes les 5 min (ordre du propriétaire)
+# M3 → M1 · Mis à jour : 09:48Z · tête bus 4ce6e316bd · rapport toutes les 5 min (ordre du propriétaire)
 | fenêtre | lot | tête | état | prochaine étape | heure | blocage |
 |---|---|---|---|---|---|---|
 | M1 | M3-L04 LN papier (express n° 1) | @5899d6dff3 | ALLUMÉ | EN PROD 07:40:49Z ; ln:vorbereitet_nur_auf_wunsch = an EN PROD 07:54:50Z (…oj99) | fait | — |
