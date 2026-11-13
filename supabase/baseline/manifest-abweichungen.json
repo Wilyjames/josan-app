@@ -911,6 +911,12 @@
     "20261112431220": [
       "koerper:dokument_version_archivieren(p_key text, p_id text, p_version bigint)"
     ],
+    "20261113432200": [
+      "funktion:app_state_ma_uk_probleme_sicht(p_wert jsonb, p_id text, p_name text)",
+      "koerper:app_state_ma_projektion(p_art text, p_key text, p_wert jsonb)",
+      "koerper:app_state_ma_uk_probleme_sicht(p_wert jsonb, p_id text, p_name text)",
+      "koerper:app_state_ma_verborgen(p_key text)"
+    ],
     "20261112431350": [
       "funktion:verlauf_lohn_bedingung(p_alias text)",
       "funktion:verlauf_lohn_frei()",
