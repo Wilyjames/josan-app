@@ -40,6 +40,7 @@
 - 20:24Z : 432980 OUI (cond. banc KERN) @ba51b52bfc, sondes @cde8607bf8.
 - 20:29Z : 432990 NON en l'état (upsert juge tout comme neuf) ; v2 demandée à M1.a3-sql.
 - 20:34Z : 432980 OUI final. 433000 v2 SQL OUI (pose bloquée : décision écrite), sondes @f436b59620.
+- 21:39Z : 433000 v2 @77f51423d2 (md5 263a9d28) : diff = 2 lignes de commentaire (décision M4 …ey7i) → OUI tient. Reste 4 bis + jeton kvEigen.js.
 - 20:41Z : OUI 432930 complément (926f4842) ; OUI 432990 v2 (170c3b58), sondes @2b279ebf8e ; NON 432970 (classe + banc KERN).
 - 20:49Z : D3 432920 : option A possible (porte e18_t1) → re-relecture si réécrite.
 - 21:05Z : prod coord/train-ecrans-5 @46b5f01613 ; vs 1e9ec7af02 : +432650 +432660 seulement (cohérent avec les poses). 432680 pas encore dans l'arbre de prod.
