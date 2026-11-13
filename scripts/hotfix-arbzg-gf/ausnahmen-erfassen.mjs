@@ -65,6 +65,16 @@ export function setzenSql({ gf, ref, datum, grund, rechtsgrundlage }) {
 select public.arbzg_ausnahme_setzen_ref(${q(ref)}, ${q(datum)}::date, ${q(grund)}, ${q(rechtsgrundlage)}) as id; commit;`;
 }
 
+/** Règle du propriétaire (13.11) : au plus 4 jours de suite par personne. Rend les refs qui dépasseraient,
+ *  avec les exceptions déjà là (`da` : Set « ref|AAAA-MM-JJ ») et les jours de la liste. */
+export async function folgenPruefen(liste, da) {
+  const { arbzgLaengsteFolge, ARBZG_AUSNAHME_MAX_TAGE } = await import("../../src/lib/arbzgSchreiben.js");
+  const jeRef = new Map();
+  for (const k of da) { const i = k.lastIndexOf("|"); const r = k.slice(0, i); jeRef.set(r, [...(jeRef.get(r) || []), k.slice(i + 1)]); }
+  for (const z of liste) jeRef.set(z.ref, [...(jeRef.get(z.ref) || []), z.datum]);
+  return [...jeRef].filter(([r, tage]) => liste.some((z) => z.ref === r) && arbzgLaengsteFolge(tage) > ARBZG_AUSNAHME_MAX_TAGE).map(([r]) => r);
+}
+
 /** Le jugement de la semaine, comme la porte du client, avec les exceptions lues. */
 export async function urteil(woche, zeilen, nachbarn = {}) {
   const { arbzgSchreibPruefung, arbzgAusnahmenLaden, arbzgAusnahmeErfasst } = await import("../../src/lib/arbzgSchreiben.js");
@@ -90,6 +100,8 @@ async function main() {
   const da = new Set((await tage("1900-01-01", "2999-12-31")).map((r) => `${r.ma_ref}|${r.datum}`));
   const neu = liste.filter((z) => !da.has(`${z.ref}|${z.datum}`) && gefunden.has(z.ref));
   console.log(`déjà enregistrées : ${liste.length - neu.length - liste.filter((z) => !gefunden.has(z.ref)).length} · à poser : ${neu.length}`);
+  const zuLang = await folgenPruefen(liste.filter((z) => gefunden.has(z.ref)), da);
+  if (zuLang.length) { console.log(`REFUS « höchstens 4 Tage am Stück » : ${zuLang.join(", ")} — rien n'est posé`); process.exitCode = 5; return; }
   if (a.anwenden) {
     let ok = 0;
     for (const z of neu) {

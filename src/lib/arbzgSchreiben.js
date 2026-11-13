@@ -31,12 +31,12 @@ export const ARBZG_AUSNAHME_ROLLEN = Object.freeze(["chefin"]); export const ARB
 
 export const ARBZG_SCHREIB_TEXT = Object.freeze({
   verweigert: "ArbZG: Speichern verweigert",
-  nur_gf: "Eine ArbZG-Ausnahme kann nur die Geschäftsführung setzen.",
+  nur_gf: "Eine ArbZG-Ausnahme kann nur die Geschäftsführung setzen.", vier_tage: "Eine ArbZG-Ausnahme gilt höchstens 4 Tage am Stück.",   // HOTFIX GF : règle du propriétaire (13.11 16:59Z), le même texte que le serveur (20261113432640)
 });
-
+/** HOTFIX GF (règle du propriétaire 13.11) : une exception couvre au plus 4 jours DE SUITE par personne. `arbzgLaengsteFolge(["AAAA-MM-JJ", …])` = la plus longue suite de jours distincts consécutifs. */ export const ARBZG_AUSNAHME_MAX_TAGE = 4; export function arbzgLaengsteFolge(tage) { const t = [...new Set([...(tage || [])].map((x) => String(x).slice(0, 10)))].map((x) => Date.UTC(+x.slice(0, 4), +x.slice(5, 7) - 1, +x.slice(8, 10))).filter((x) => Number.isFinite(x)).sort((a, b) => a - b); let best = 0, lauf = 0; for (let i = 0; i < t.length; i++) { lauf = i && t[i] - t[i - 1] === 86400000 ? lauf + 1 : 1; best = Math.max(best, lauf); } return best; }
 const REGELN = Object.freeze({ arbzg: Object.freeze({ torAktiv: true }) });
 const text = (x) => String(x == null ? "" : x).trim();
-
+/** HOTFIX GF : vrai si les jours `neu` (AAAA-MM-JJ) de la personne `ref`, avec ses exceptions enregistrées (chargées), font plus de 4 jours de suite. */ export function arbzgAusnahmeFolgeZuLang(ref, neu = []) { const r = text(ref); if (!r) return false; const da = [...erfasst].filter((k) => k.startsWith(`${r}|`)).map((k) => k.slice(r.length + 1)); return arbzgLaengsteFolge([...da, ...neu]) > ARBZG_AUSNAHME_MAX_TAGE; }
 /** Les personnes d'une semaine (noms tels qu'écrits), sans doublon de clé. */
 function personen(...wochen) {
   const m = new Map();
@@ -50,7 +50,7 @@ function personen(...wochen) {
   }
   return [...m.values()];
 }
-
+/** HOTFIX GF : les constats `verstoesse` de la semaine `woche` (personne par son `maId`, jour daté), ajoutés aux exceptions enregistrées, font-ils plus de 4 jours de suite pour une personne ? (porte et écran, un seul juge) */ export function arbzgAusnahmeFolgeZuLangFuer(verstoesse, woche) { const jeRef = new Map(); for (const v of verstoesse || []) { const k = namensSchluessel(v && v.name); const refs = [...new Set(weekEinsaetze(woche).filter((e) => e && text(e.maId) && namensSchluessel(e.name) === k).map((e) => text(e.maId)))]; const d = tagDatum(woche, v && v.tag); if (refs.length === 1 && d) jeRef.set(refs[0], [...(jeRef.get(refs[0]) || []), d]); } for (const [r, tage] of jeRef) if (arbzgAusnahmeFolgeZuLang(r, tage)) return true; return false; }
 const spur = (messung, tag, nach = null) => messung && messung.gemessen
   ? JSON.stringify([messung.jeTag[tag] || 0, ruheLueckenAmTag(messung, tag).map((l) => l.minuten), tag === 6 ? nach : null])
   : null;
@@ -146,7 +146,7 @@ export async function arbzgSchreibTor({ tag: wochenTag = null, alt = null, neu =
     const r = arbzgAusnahme({ pruefung: v.pruefung, von, grund: a.grund, rechtsgrundlage: a.rechtsgrundlage });
     if (!r.ok) return `${ARBZG_SCHREIB_TEXT.verweigert} — ${r.grund}`;
     genommen.push({ v, a, ausnahme: r.ausnahme });
-  }
+  } if (gf && genommen.length && arbzgAusnahmeFolgeZuLangFuer(genommen.map((x) => x.v), neu)) return `${ARBZG_SCHREIB_TEXT.verweigert} — ${ARBZG_SCHREIB_TEXT.vier_tage}`;   // HOTFIX GF : au plus 4 jours de suite (enregistrés + ceux de ce geste), sinon rien n'est écrit ni enregistré
   if (offen.length) {
     const t = offen.map((v) => `${v.name} (Tag ${v.tag + 1}: ${v.regeln.join(", ")})`).join("; ");
     return `${ARBZG_SCHREIB_TEXT.verweigert} — ${t}`;

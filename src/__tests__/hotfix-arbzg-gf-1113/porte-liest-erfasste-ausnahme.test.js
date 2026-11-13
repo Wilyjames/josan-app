@@ -114,3 +114,71 @@ describe("hotfix ArbZG GF — l'outil ausnahmen-erfassen (sans réseau)", () => 
     expect(await O.urteil(neu, [{ ma_ref: REF, datum: "2026-11-16" }])).toMatchObject({ konstate: 1, gedeckt: 1, offen: [] });
   });
 });
+
+describe("hotfix ArbZG GF — au plus 4 jours de suite (client, outil)", () => {
+  // La personne travaille 12 h du lundi au vendredi (5 jours) ; la GF pose ses exceptions à l'écran.
+  function woche5(tage = [0, 1, 2, 3, 4], uhr = "06:00-18:00") {
+    const b = emptyBlock();
+    const perDay = Array.from({ length: 7 }, (_, d) => (tage.includes(d) ? { funktion: "100 SI", gemeldet: NAME, maId: REF, abgerechnet: "", auto: "" } : { funktion: "", gemeldet: "", abgerechnet: "", auto: "" }));
+    for (const d of tage) { b.titles[d] = "P-HFGF-KORRIDOR"; b.days[d] = { ...b.days[d], uhrzeit: uhr, status: "Erfolgreich" }; }
+    b.pers = [{ perDay }];
+    return { tag: "16.11-22.11.26", monday: new Date(2026, 10, 16).toISOString(), blocks: [b] };
+  }
+  const gfWoche = async ({ tage, erfasst = [], spur = [], schreiben = async () => {} }) => {
+    for (const d of tage) arbzgAusnahmeVormerken({ name: NAME, tag: d, woche: "16.11-22.11.26", grund: "KW47", rechtsgrundlage: "§ 14 ArbZG" });
+    return arbzgSchreibTor({ tag: "16.11-22.11.26", alt: woche5(tage, "07:00-15:00"), neu: woche5(tage), akteur: { name: "P-HFGF-GF", drole: "chefin" },
+      schalter: schalter(true), protokoll: (e) => spur.push(e), recht: () => true, ausnahmenLesen: async () => erfasst, ausnahmeSchreiben: schreiben });
+  };
+  it("arbzgLaengsteFolge : jours distincts consécutifs", () => {
+    expect(T.arbzgLaengsteFolge([])).toBe(0);
+    expect(T.arbzgLaengsteFolge(["2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19"])).toBe(4);
+    expect(T.arbzgLaengsteFolge(["2026-11-16", "2026-11-17", "2026-11-19", "2026-11-20", "2026-11-21"])).toBe(3);
+    expect(T.arbzgLaengsteFolge(["2026-11-16", "2026-11-16", "2026-11-17"])).toBe(2);
+    expect(T.arbzgLaengsteFolge(["2026-10-24", "2026-10-25", "2026-10-26"])).toBe(3);   // passage à l'heure d'hiver
+    expect(T.ARBZG_AUSNAHME_MAX_TAGE).toBe(4);
+  });
+  it("porte : 4 jours de suite = OK, enregistrés", async () => {
+    const appels = [];
+    expect(await gfWoche({ tage: [0, 1, 2, 3], schreiben: async (x) => { appels.push(x.datum); } })).toBe(null);
+    expect(appels).toEqual(["2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19"]);
+  });
+  it("porte : 5 jours de suite = refus « höchstens 4 Tage am Stück », rien d'enregistré ni tracé", async () => {
+    const appels = [], spur = [];
+    expect(await gfWoche({ tage: [0, 1, 2, 3, 4], spur, schreiben: async (x) => { appels.push(x); } }))
+      .toBe(`${ARBZG_SCHREIB_TEXT.verweigert} — ${ARBZG_SCHREIB_TEXT.vier_tage}`);
+    expect(appels).toEqual([]); expect(spur).toEqual([]);
+  });
+  it("porte : 3 enregistrés + 2 nouveaux voisins = refus ; même jour deux fois = pas un jour de plus", async () => {
+    const reg = ["2026-11-14", "2026-11-15"].map((datum) => ({ ma_ref: REF, datum }));   // sa. + di. de la semaine d'avant
+    expect(await gfWoche({ tage: [0, 1, 2], erfasst: reg })).toMatch(/höchstens 4 Tage am Stück/);
+    _arbzgAusnahmenLeeren();
+    const vier = ["2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19"].map((datum) => ({ ma_ref: REF, datum }));
+    expect(await arbzgSchreibTor({ tag: "16.11-22.11.26", alt: woche5([0], "07:00-15:00"), neu: woche5([0]), akteur: { name: "P-HFGF-GF", drole: "chefin" },
+      schalter: schalter(true), protokoll: () => {}, recht: () => true, ausnahmenLesen: async () => vier })).toBe(null);
+  });
+  it("porte : trou d'un jour puis 4 = OK", async () => {
+    const reg = [{ ma_ref: REF, datum: "2026-11-14" }];   // samedi d'avant ; dimanche libre
+    expect(await gfWoche({ tage: [0, 1, 2, 3], erfasst: reg })).toBe(null);
+  });
+  it("écran (arbzgZelle) : la GF est refusée AVANT la boîte au 5e jour", async () => {
+    const { setJosanSchalterLeser, JOSAN_SCHALTER } = await import("../../modules/assistent/josanSchalter.js");
+    const { arbzgZelle } = await import("../../modules/assistent/arbzgZelle.js");
+    setJosanSchalterLeser(() => ({ [JOSAN_SCHALTER.ARBZG_TOR]: "ein" }));
+    try {
+      const w = woche5([0, 1, 2, 3], "07:00-15:00");
+      const ohneFr = () => { const x = woche5([0, 1, 2, 3, 4]); x.blocks[0].pers[0].perDay[4] = { funktion: "100 SI", gemeldet: "", abgerechnet: "", auto: "" }; return x; };   // vendredi 12 h, personne pas encore posée
+      const az = (d, gf = true) => arbzgZelle({ week: ohneFr(), bi: 0, pi: 0, d, feld: "gemeldet", wert: NAME,
+        drole: "chefin", schalter: schalter(gf), recht: () => true });
+      await T.arbzgAusnahmenLaden(w, { lesen: async () => ["2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19"].map((datum) => ({ ma_ref: REF, datum })) });
+      expect(az(4)).toMatchObject({ erlaubt: false, grund: `${ARBZG_SCHREIB_TEXT.verweigert} — ${ARBZG_SCHREIB_TEXT.vier_tage}` });
+      expect(az(4, false)).toMatchObject({ erlaubt: true });
+    } finally { setJosanSchalterLeser(null); }
+  });
+  it("outil : refuse avant tout envoi la personne qui dépasserait 4 jours", async () => {
+    const O = await import("../../../scripts/hotfix-arbzg-gf/ausnahmen-erfassen.mjs");
+    const l = (r, ...t) => t.map((datum) => ({ ref: r, datum }));
+    expect(await O.folgenPruefen(l("a", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19"), new Set())).toEqual([]);
+    expect(await O.folgenPruefen(l("a", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20"), new Set(["a|2026-11-16"]))).toEqual(["a"]);
+    expect(await O.folgenPruefen(l("b", "2026-11-16"), new Set(["a|2026-11-12", "a|2026-11-13", "a|2026-11-14", "a|2026-11-15", "a|2026-11-16"]))).toEqual([]);
+  });
+});

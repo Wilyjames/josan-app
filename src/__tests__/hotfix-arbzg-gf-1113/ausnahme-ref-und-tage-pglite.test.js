@@ -31,7 +31,7 @@ const BAU = "00000000-0000-4000-8000-00000000e4b1";
 async function welt({ mitFix = true, zweimal = false } = {}) {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
-  for (const f of migrationsListe()) if (mitFix || f !== DATEI) await spielen(db, f);
+  for (const f of migrationsListe()) if (mitFix || f < DATEI) await spielen(db, f);   // sans le correctif : rien de 432610 ni d'après (432640 redéfinit arbzg_ausnahme_setzen)
   if (mitFix && zweimal) await spielen(db, DATEI);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
