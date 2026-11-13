@@ -27,3 +27,9 @@
 - 36 @ee18deeb2c : part B et pré-vol VERTS (t34-a) ; FILE v6 = la tête (A.mig) ; parts A (chef-36) et C + pglite (t-urgent) en cours, fin vers 03:15Z. Puis la question au propriétaire.
 - 37 lancé (OUI du propriétaire 02:58Z et 02:59Z) : 11 fenêtres M2 neuves (voir FENETRES.md), M1 avec ba-18/19/20 + ba-02/12/13/17, M3 avec W1/W2/W9/W11. Consignes : passation/A/TRAIN37-COMMUN.md.
 - Restent au propriétaire : T38/R16, table des noms v4, vue des signalements uk, allumages.
+
+## PHOTO 13.11 03:58Z (M2, battement)
+- PROD : TRAIN 36 @ee18deeb2c depuis 03:46Z (coord/train-ecrans-5 = ee18). index-DYtMpDKk.js sur les 3 URL. Anon 401. err24 1 h : 0 erreur d'app (les 3 lignes viennent des sondes M2 : diag raté, anon app_config/profiles). err24 15 min : à 04:01Z.
+- TRAIN 37 : M2.chef-37 (ex chef-36), a/train37-1113 depuis ee18, aide t34-a. Wagon 1 (s-methode) fusionné en local, en bancs. Bancs navigateur : M2.nav37 (neuve). RENDU en attente : s-droits37, s-ki37, s-maplan37, s-lohn04, s-lib37, s-wagons37a/b, s-rouges37, s-noms37, s-secu37, s-chat37, M3 (W9, W11, W1), M1 (uk-06/07 (b), t03 431450…).
+- AUDIT 2e TOUR (M2) : droits 1 MAJEUR, plan 6, modules 1, sql 5, partiels 11. Chaque audit porte ses fautes au 37 (a2-*-fix), plus M2.a2-durch (neuve). M1 lance 3 audits (ma hors modules, gestes, outils).
+- POINTS DU PROPRIÉTAIRE (non tranchés, non demandés) : T38/R16, table des noms v4, vue uk (écriture lnb), T02 et t06 (portes neuves sans chaîne Gate Sweep, REGLES l.27), FAUTE-A2-partiels-04 (deux règles écrites qui se contredisent dans le plan MA).
