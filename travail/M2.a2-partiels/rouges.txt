@@ -1,0 +1,11 @@
+src/__tests__/audit-gesten-und-gardes.test.js
+src/__tests__/audit-knopf-ohne-grund.test.js
+src/__tests__/wortlaut-532-stammdaten-fiche-pglite.test.js
+src/__tests__/banc-ohne-prod/build-ohne-variablen.test.js
+src/__tests__/lauf4/banc-vergleich.test.js
+src/__tests__/lauf4/kontrollen.test.js
+src/__tests__/lauf4/liens.test.js
+src/__tests__/lauf4/sceaux-morts-aucun-de-plus.test.js
+src/__tests__/lot-c-app-1111/g3-2-kette-ma-id-vom-plan.test.js
+src/__tests__/preuves-1111/p057-lohn-kommunikation.test.js
+src/lib/ketten/__tests__/f47-h4-dossier-ohne-kennung.test.js
