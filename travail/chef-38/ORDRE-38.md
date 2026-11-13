@@ -235,3 +235,8 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 - App.jsx, ligne de FAUTE-14 (wagon 28 @117606bb42) : non couverte jusqu'ici → ajoutée à MON tour App.jsx (file : rech → M1.ba-24 [T4-02 + FAUTE-14, 1 ligne, remplacement] → gf38 → app37 W2). Je la pose moi-même pendant mon tour. ⇒ FAUTE-14 monte AVEC T4-02, en dernier wagon.
 - planung:arbzg_nacht reste AUS au 38 ; un banc de rendu nav sera exigé avant tout allumage (train ultérieur).
 - 9 · 432360 @7c8cb15515 : rejoué au filtre officiel (…w8yi) : 0 rouge neuf, 0 sortie. Tête inchangée.
+
+## 34 · .jv-namen (M1 12:06Z, porteur M1.ba-24)
+- m1/ba-24-jvnamen-38-1113 @979084b845 (base a/train37 @3d15475f77) : 1 ligne CSS dans src/styles/refonte/assistenz.js, bloc josan-vorwarnung. Ni styles.js ni App.jsx.
+- Preuve sous piège v2 : base → design.klassen-existieren ROUGE (seule entrée « JosanVorwarnung.jsx: .jv-namen »), hotfix-1311-vorwarnung-gruppe vert ; tête → 2/2 fichiers, 13/13, tentatives 0.
+- lecteurs-complets 3d15475f77..979084b845 : 1913 (md5 eeee320c, travail/M1.ba-24/lecteurs-jvnamen-979084b845.txt) — NON joués (régime économe) → au montage.
