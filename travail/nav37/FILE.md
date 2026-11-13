@@ -1,4 +1,5 @@
 # FILE NAVIGATEUR DU 37
+**TRAIN 38 (M1 09:26Z)** : chef = M1.ba-24 ; RENDU du 38 → M1.ba-24, copie M1 (+ M2.chef-38).
 **SUITE 37 (09:00Z)** : tête gelée a/train37-1113 @5d19e0c919 ; prod = 89ccf69722. gn-00 = nav37, gn-01 = nav37b, gn-02 = nav37c (travail/chef-37/suite-37/LISEZ-MOI.md). EN PREMIER.
 **RÈGLE M1 07:53Z** : la nav de la SUITE ENTIÈRE du 37 (à partir de 09:05Z) fait foi. D'ici là seulement : 23, 40, 47 (nav37) ; 20, 41 (nav37b) ; 42 (nav37c). Le reste après le 37.
  (M2.nav37, 05:20Z, ordre M1 05:22Z)
