@@ -37,7 +37,7 @@ Légende du « manque » : rep = reprise sur la tête du 38/39 ; mig = OUI/numé
 | D24 | lot j nurLesen TeamChat ; T01 hors ligne | lot j : m2/lot-j-39-1113 (à refaire à la main : 2 lignes remplacées App.jsx l.5810/6136 + 1 banc) ; T01 : m1/ba-04-t01-ohne-netz-1112 @db2c8225ea | s-noms37 (lot j) ; R1 (T01) | lot j : JETON App.jsx (demandé à M4), 4b, nav ; T01 : conflit FAUTE-ARBEITSUNFALL-01, verdict M4 avant montage | V1 (j) / V4 (T01) |
 | D25 | ba-06 aup-uk-01/02, dt-01 + B3 | m1/ba-06-verwaltung-1111 @5ca5f3908c ; B3 30acf0350d (m3/ba06-b3-38-1113) | M3.rech (R1) | rep, 4b, nav ; B3 : vérifier s'il est déjà au 38 | V1 |
 | D26 | anciens : s-flotte 422000/422200, 429920, 429943, 428600, 404700, 421910–421960, 303000, 426100, 431200 W1 | (par item, A.mig) | renfort SQL anciens + A.mig ; W1 : M3.app37 | numéros neufs > 432910, 4b, nav ; ABANDON déclaré : 429910, 429880, 431370 | V3 |
-| D26b | branches de code : mod-tutorial, l-audit-mix, l-revue-b, fix-verw-2, ba-01-ma | voir travail/chef-39/D26-TRI.md (en cours) | M2.chef-37 (tri), porteurs ensuite | diff contre la prod d'abord | V4 |
+| D26b | branches de code | travail/chef-39/D26-TRI.md | porteurs à nommer | PRENDRE : l-audit-mix, l-revue-b (src/lib, jetons), fix-verw-2 (sans AV-02/AV-21, rapprocher de D16), ba-01-ma-propre ; LAISSER : mod-tutorial | V4 |
 | E1 | idle_in_transaction_session_timeout 60 s | 20261103180395 (VORSCHLAG S2) | M4 + chef-serveur-2 | observation staging d'abord ; hors train | V5 |
 | E2 | admin-accounts avec vérification du jeton | — | M4 | redéploiement staging puis prod ; hors train | V5 |
 | E3 | staging : août 2026 geschlossen hors KV, miroir Stammdaten | — | M4 | staging seulement | V5 |
