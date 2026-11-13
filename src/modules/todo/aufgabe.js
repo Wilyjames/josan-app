@@ -607,7 +607,7 @@ export function zuweisungsNutzlast(t, rolle, profil = "") {
     id: x.id, titel: x.titel, beschreibung: x.beschreibung || null,
     besitzerRolle: ziel, quelle: "zugewiesen", gesetztVon: text(profil) || null,
     status: x.status === "offen" ? "zugewiesen" : x.status,
-    ...(wechsel ? { besitzerId: null, besitzerName: null } : {}),
+    ...(wechsel ? { besitzerId: null, besitzerName: null, organisationStatus: null, organisationDeadline: null, ...(["in_arbeit", "blockiert", "unzureichend"].includes(x.status) ? { status: "zugewiesen", blockGrund: null } : {}) } : {}),   // AUDIT2-1113 A2-gestes-09 : la nouvelle Abteilung n'hérite ni de la Frist promise par l'ancienne, ni de son stand
   };
 }
 
