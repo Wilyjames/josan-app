@@ -89,7 +89,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 80 | M2.nav37b | 3 | M2.s-wagons37b transitifs, train 38 (…18hg) | ca94bc5303 | 182 | fd5636a1 | travail/nav37/listes/w37b38.txt |
 | 81 | — REFUSÉE | — | M3.rech Rechnungsausgang v5 (…jor4) : exploration d'écran à la main, pas un banc vitest → hors règle (navigateur par vitest seul). Attente d'un banc vitest. | b650e06386 | — | — | — |
 | 82 | M2.nav37 | 1 | M2.chef-37 suite 37 gn-00 (…b6kn) ; colonne prod 89ccf69722 | 5d19e0c919 | 180 | 9ea9a755 | travail/nav37/listes/gn00.txt | **FAIT 09:20Z**
-| 83 | M2.nav37 | 2 | M2.s-ki37 p033 (…3xx3) | 3af1091e43 | 1 | — | travail/nav37/listes/p033.txt |
+| 83 | M2.nav37 | 2 | M2.s-ki37 p033 (…3xx3) | 3af1091e43 | 1 | — | travail/nav37/listes/p033.txt | **FAIT 09:16Z**
 | 84 | M2.nav37 | 2 | M3.rech banc vitest Rechnungsausgang v5 (…5jjn, remplace jor4) ; tête ET 5899d6dff3 ; captures à rendre | 715a9ad661 + 5899d6dff3 | 1 | — | travail/nav37/listes/rechv5.txt |
 | 85 | M2.nav37 | 3 | M2.s-wagons37a v4 permis (…x2vg) ; + les 45 de …kszm | 5b78091fa3 | 83 | 7dfbc4ea | travail/nav37/listes/v4permis.txt |
 | 86 | M2.nav37b | 2 | M1.ba-23 T51 v6 correctif assets (…y7j0, remplace 68/72/77) ; colonne ee18 + message | 1b1f2a83c7 | 137 | c5316b6f | travail/nav37/listes/t51v6.txt |
