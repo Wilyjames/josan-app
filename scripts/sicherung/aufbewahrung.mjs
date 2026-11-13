@@ -1,7 +1,7 @@
 // =============================================================================
 // T18 · rétention : 30 quotidiennes + la PREMIÈRE de chacun des 12 derniers mois
 // (mois courant compris). Miroir exact de public.sicherung_aufbewahrung_markieren
-// (supabase/migrations/20261112401800_*) ; un banc compare les deux.
+// (supabase/migrations/20261113432690_*) ; un banc compare les deux.
 // On ARCHIVE (déplacer sous archiv/ dans le compartiment), on n'efface jamais.
 //
 //   node scripts/sicherung/aufbewahrung.mjs 2026-11-12 < liste-des-jours.txt

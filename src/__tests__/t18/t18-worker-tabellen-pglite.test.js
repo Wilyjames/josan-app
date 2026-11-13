@@ -3,7 +3,7 @@
 //  Mesure M2 (14:44Z) : 193 Mo exportés en prod (app_state 70,8 Mo) → la borne de 24 Mo du paquet entier est
 //  dépassée ; export PAR TABLE, tranches bornées EN SQL, gzip + AES-GCM par segment, R2 multipart, SHA-256 par
 //  segment et manifeste.
-//  Monde : PGlite + toutes les migrations (401800 v3, 401810, 401820) ; R2 factice AVEC multipart (il refuse des
+//  Monde : PGlite + toutes les migrations (432690 v3, 432700, 432710) ; R2 factice AVEC multipart (il refuse des
 //  parties de tailles inégales, comme R2) ; la nuit tourne SOUS le rôle sicherung_robot, le plan et les tranches
 //  dans UNE transaction REPEATABLE READ READ ONLY.
 //   ① une nuit : manifeste + données (quotidienne et mensuelle) ; le Worker ne peut pas relire ; le propriétaire
@@ -14,14 +14,14 @@
 //   ④ R2 rend des données altérées → erreur, AUCUNE preuve ; un segment déplacé ne se déchiffre pas (AAD) ;
 //   ⑤ une ligne > GRENZE, ou un plan périmé → arrêt AVANT tout envoi ; une panne au milieu de l'envoi →
 //     multipart ANNULÉ, aucun manifeste, aucune preuve ; la nuit suivante repart proprement ;
-//   ⑥ la tranche est bornée EN SQL et refuse les tables hors export ; le plan égale les empreintes de 401800 ;
-//   ⑦ le robot : PUBLIC + ses CINQ fonctions (les trois de 401810 + plan et tranche), aucune table ;
+//   ⑥ la tranche est bornée EN SQL et refuse les tables hors export ; le plan égale les empreintes de 432690 ;
+//   ⑦ le robot : PUBLIC + ses CINQ fonctions (les trois de 432700 + plan et tranche), aucune table ;
 //   ⑧ les fichiers : index.js appelle la v3 dans une transaction RR READ ONLY, pas de secret, pas de route,
 //     aucun effacement ; TEIL ≥ 5 Mio, GRENZE 16 Mo (une ligne seule) ;
 //   ⑨ mémoire (avis chef-serveur-2 14:48Z) : le Worker ne fait JAMAIS JSON.parse d'une tranche de données
 //     (seulement le plan et les manifestes), avec une ligne de 40 ko pleine d'umlauts ;
 //   ⑩ décision M2 15:10Z : ALARME au manifeste et au journal pour une ligne > 10 Mo (la nuit continue, prouvée) ;
-//     le robot : statement_timeout 5 min, idle_in_transaction_session_timeout 20 min (401820) ;
+//     le robot : statement_timeout 5 min, idle_in_transaction_session_timeout 20 min (432710) ;
 //   ⑪ décision M2 15:16Z : le PLAN mesure sa durée (manifeste plan_ms) ; > 3 min → alarme T18_PLAN_LANG ;
 //   ⑫ avis chef-serveur-2 (M2 15:44Z) : table > 256 Mo → T18_TABELLE_GROSS (md5 d'une table = une valeur, 1 Go max) ;
 //     transaction (elle retient le VACUUM) mesurée, tx_ms au manifeste ; > 10 min → T18_TX_LANG. Nuit prouvée.
@@ -249,7 +249,7 @@ describe("T18 (C) v3 · la nuit du Worker par table", () => {
     expect([r.taeglich.stand, r.bestaetigt]).toEqual(["neu", 1]);
   });
 
-  it("⑥ la tranche : bornée en SQL, refuse les tables hors export ; le plan égale les empreintes de 401800", async () => {
+  it("⑥ la tranche : bornée en SQL, refuse les tables hors export ; le plan égale les empreintes de 432690", async () => {
     const [s] = await alsRobot("select n, bytes, fertig from public.sicherung_export_scheibe('event_log', '(0,0)'::tid, 3000)");
     expect(s.n).toBeGreaterThan(0);
     expect(Number(s.bytes)).toBeLessThanOrEqual(3000);

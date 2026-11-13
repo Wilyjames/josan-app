@@ -10,7 +10,7 @@ compatibility_flags = ["nodejs_compat"]
 workers_dev = false            # aucune adresse publique : le Worker n'a pas de route
 
 # Cloudflare compte en UTC. DEUX réveils (00:17 et 01:17 UTC) ; src/uhr.js n'en laisse travailler qu'UN : 02:17 Berlin
-# été comme hiver (03:17 le seul dimanche de mars où 02:17 n'existe pas). Le pg_cron de 401800 reste à 01:17 UTC : la
+# été comme hiver (03:17 le seul dimanche de mars où 02:17 n'existe pas). Le pg_cron de 432690 reste à 01:17 UTC : la
 # photo du jour est idempotente, le Worker la demande lui-même.
 [triggers]
 crons = ["17 0 * * *", "17 1 * * *"]

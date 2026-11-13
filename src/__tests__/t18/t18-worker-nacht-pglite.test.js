@@ -2,7 +2,7 @@
 //  T18 (C) · LE WORKER DE SAUVEGARDE — banc LOCAL (aucun réseau, aucun Cloudflare, aucun secret).
 //  Décision du propriétaire (14:08Z) : Worker planifié séparé, liaison R2 native, rôle sicherung_robot,
 //  chiffrement hybride (clé PUBLIQUE dans le Worker, clé privée hors ligne).
-//  Monde : PGlite + toutes les migrations (401800 v3 et le rôle robot) ; R2 factice (head/put/get) ;
+//  Monde : PGlite + toutes les migrations (432690 v3 et le rôle robot) ; R2 factice (head/put/get) ;
 //  la nuit tourne SOUS le rôle sicherung_robot.
 //   ① une nuit : quotidienne + mensuelle posées ; le Worker ne peut pas relire (clé publique seule) ; le
 //     propriétaire, avec la clé privée, relit le paquet ENTIER (wiederherstellen.lesen) ; preuve R2 posée ;
@@ -149,7 +149,7 @@ describe("T18 (C) · la nuit du Worker", () => {
     expect((await q1("select count(*)::int n from public.sicherungen")).n).toBe(vorher);
   });
 
-  it("⑦ le robot ne peut rien de plus que PUBLIC + ses fonctions (3 de 401810, 2 de 401820)", async () => {
+  it("⑦ le robot ne peut rien de plus que PUBLIC + ses fonctions (3 de 432700, 2 de 432710)", async () => {
     const r = await q1("select rolsuper, rolbypassrls, rolcreaterole, rolcreatedb, rolinherit, rolcanlogin, rolconnlimit from pg_roles where rolname = 'sicherung_robot'");
     expect(r).toEqual({ rolsuper: false, rolbypassrls: false, rolcreaterole: false, rolcreatedb: false, rolinherit: false, rolcanlogin: true, rolconnlimit: 2 });
     expect((await q1("select count(*)::int n from pg_auth_members m join pg_roles r on r.oid = m.member where r.rolname = 'sicherung_robot'")).n).toBe(0);
@@ -164,7 +164,7 @@ describe("T18 (C) · la nuit du Worker", () => {
       where n.nspname = 'public' and has_function_privilege('sicherung_robot', p.oid, 'execute')
         and not coalesce((select bool_or(a.grantee = 0) from aclexplode(coalesce(p.proacl, acldefault('f', p.proowner))) a where a.privilege_type = 'EXECUTE'), false)
       order by 1`)).rows.map((x) => x.f);
-    expect(mehr).toEqual(["sicherung_export_buendel()", "sicherung_export_plan()", "sicherung_export_scheibe(text,tid,integer)", "sicherung_nacht_abschluss(date,text)", "sicherung_taeglich(date)"]);   // + 401820 (v3 par table), DÉCLARÉ
+    expect(mehr).toEqual(["sicherung_export_buendel()", "sicherung_export_plan()", "sicherung_export_scheibe(text,tid,integer)", "sicherung_nacht_abschluss(date,text)", "sicherung_taeglich(date)"]);   // + 432710 (v3 par table), DÉCLARÉ
     for (const f of ["sicherung_archiv_leeren(uuid,text)", "sicherung_r2_bestaetigen(date,text)", "sicherung_aufbewahrung_markieren(date)", "sicherung_tabellen_schreiben_intern(uuid)"]) {
       expect((await q1("select has_function_privilege('sicherung_robot', $1, 'execute') d", [`public.${f}`])).d, f).toBe(false);
     }

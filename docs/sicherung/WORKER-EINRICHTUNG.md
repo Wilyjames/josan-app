@@ -10,7 +10,7 @@ commit ou un message. **Rien n'est déployé** tant que le propriétaire n'a pas
 ## 0. Avant tout (lecture seule, A) — préalables de l'étude
 1. Taille de l'export en prod : MESURÉE par M2 (14:44Z) : **193 Mo** de tables exportées (app_state 70,8 Mo). Le paquet
    entier (borne 24 Mo) ne passe pas : le Worker fait donc l'export **PAR TABLE ET PAR TRANCHES** (v3, migration
-   T18 401820, `workers/sicherung/src/tabellen.js`). Contrôle en lecture seule, la plus grosse ligne par table :
+   T18 432710, `workers/sicherung/src/tabellen.js`). Contrôle en lecture seule, la plus grosse ligne par table :
    `select t->>'tabelle', (t->>'groesste')::bigint from jsonb_array_elements(public.sicherung_export_plan()->'tabellen') t order by 2 desc limit 5;`
    Une ligne seule au-delà de **24 Mo** arrête la nuit AVANT tout envoi (« Zeile > Grenze … nichts gesendet »).
 2. Le plan Workers du compte : gzip + chiffrement de ~200 Mo demandent plus que les 30 s de CPU par défaut ;
@@ -43,9 +43,9 @@ commit ou un message. **Rien n'est déployé** tant que le propriétaire n'a pas
 - Il est créé par la migration T18 (C) (numéro donné par A.mig), **sans mot de passe**.
 - Le propriétaire lui pose un mot de passe dans sa propre session SQL : `alter role sicherung_robot password …`.
   Ce mot de passe ne va nulle part ailleurs que dans Hyperdrive (§ 4).
-- Droits : `execute` sur `sicherung_taeglich`, `sicherung_export_buendel`, `sicherung_nacht_abschluss` (401810),
-  `sicherung_export_plan`, `sicherung_export_scheibe` (401820, lecture seule), et rien d'autre.
-  Aucune table. Au plus 2 connexions. Requête bornée à 5 min, transaction inactive coupée après 20 min (401820).
+- Droits : `execute` sur `sicherung_taeglich`, `sicherung_export_buendel`, `sicherung_nacht_abschluss` (432700),
+  `sicherung_export_plan`, `sicherung_export_scheibe` (432710, lecture seule), et rien d'autre.
+  Aucune table. Au plus 2 connexions. Requête bornée à 5 min, transaction inactive coupée après 20 min (432710).
 
 ## 4. La liaison Postgres (Hyperdrive)
 - `wrangler hyperdrive create josan-sicherung-db --caching-disabled` avec la connexion de l'utilisateur `sicherung_robot`.
@@ -62,7 +62,7 @@ commit ou un message. **Rien n'est déployé** tant que le propriétaire n'a pas
 - Déjà réglée dans `wrangler.toml` : deux réveils, `17 0 * * *` et `17 1 * * *` (Cloudflare compte en UTC).
   `src/uhr.js` n'en laisse travailler qu'UN : **02:17 à Berlin, été comme hiver** (le dernier dimanche de mars,
   où 02:17 n'existe pas : 03:17). L'autre réveil écrit une ligne `T18_UHR` au journal et s'arrête. Rien à faire.
-- Le pg_cron de 401800 reste à 01:17 UTC (03:17 l'été) : il ne fait que la photo du jour, idempotente, que le
+- Le pg_cron de 432690 reste à 01:17 UTC (03:17 l'été) : il ne fait que la photo du jour, idempotente, que le
   Worker demande aussi lui-même avant d'exporter.
 
 ## 7. Le déploiement — geste À PART, avec sa question au propriétaire

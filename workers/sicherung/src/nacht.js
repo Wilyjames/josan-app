@@ -4,7 +4,7 @@
 // et `fach` (la liaison R2 native : head / put / get) sont donnés par index.js — ou par le banc.
 //
 //  ① la clé PUBLIQUE est contrôlée d'abord (une clé privée dans le Worker = refus, rien n'est fait) ;
-//  ② la photo du jour dans la base (sicherung_taeglich, idempotente ; le pg_cron de 401800 la fait aussi) ;
+//  ② la photo du jour dans la base (sicherung_taeglich, idempotente ; le pg_cron de 432690 la fait aussi) ;
 //  ③ l'export (sicherung_export_buendel) lu en ::text (jamais en jsonb parsé), BORNÉ EN SQL AVANT le transfert :
 //     la base mesure octet_length et ne rend le texte que sous GRENZE (24 Mo : marge ×4–5 dans 128 Mo — UTF-16,
 //     gzip, tampon chiffré ; avis chef-serveur-2). Au-delà la nuit S'ARRÊTE, rien n'est transféré : l'export

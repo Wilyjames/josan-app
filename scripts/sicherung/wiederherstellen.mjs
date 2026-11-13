@@ -14,7 +14,7 @@
 // table). Chaque table est remplacée, séquences recalées, puis
 // CONTRÔLE : compte et empreinte md5 de chaque table relus dans la base et
 // comparés au paquet. Un seul écart → exception → TOUT est annulé.
-// La base cible doit porter la migration 20261112401800 (mêmes fonctions).
+// La base cible doit porter la migration 20261113432690 (mêmes fonctions).
 // T18 (C) : une copie « JOSAN-SICHERUNG-2 » (Worker, chiffrement hybride) se lit avec la clé PRIVÉE du
 // propriétaire : --privat FICHIER.jwk (ou SICHERUNG_PRIVAT_DATEI) ; une copie v1 garde SICHERUNG_SCHLUESSEL.
 // T18 (C) v3 « JOSAN-SICHERUNG-3 » (par table, en segments) : DEUX objets, le manifeste et les données :

@@ -1,6 +1,6 @@
 # T18 — Sauvegardes automatiques, copie chiffrée, restauration
 
-Migration : `supabase/migrations/20261112401800_t18_sicherung_taeglich_und_aussen.sql`
+Migration : `supabase/migrations/20261113432690_t18_sicherung_taeglich_und_aussen.sql`
 Scripts : `scripts/sicherung/` (krypto, exportieren, wiederherstellen, aufbewahrung)
 Banc : `src/__tests__/t18/t18-sicherung-pglite.test.js` (aller-retour prouvé sur PGlite)
 
@@ -54,7 +54,7 @@ shred -u "${T:?}/restore.sql"; rmdir "${T:?}"
   (comptes de connexion : sauvegarde de la plateforme ; à recréer si la base est neuve).
 
 ## 5. Test sur le staging (joué par A)
-Prérequis : migration 20261112401800 posée sur le staging ; `SICHERUNG_SCHLUESSEL` de test dans l'environnement ;
+Prérequis : migration 20261113432690 posée sur le staging ; `SICHERUNG_SCHLUESSEL` de test dans l'environnement ;
 `STAGING_DB_URL` dans l'environnement (jamais dans un message).
 ```sh
 umask 077; T=$(mktemp -d); cd /home/user/josan-app

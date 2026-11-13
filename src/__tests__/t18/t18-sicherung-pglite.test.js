@@ -1,7 +1,7 @@
 // ============================================================
 //  T18 · SAUVEGARDES AUTOMATIQUES ET HORS DE LA BASE (A.t18, 12.11.2026)
 //
-//  Rouge sans 20261112401800 (ni cron, ni fonctions), vert avec.
+//  Rouge sans 20261113432690 (ni cron, ni fonctions), vert avec.
 //    ① le cron 'sicherung-taeglich' est posé, il n'appelle que la fonction ;
 //    ② sicherung_taeglich : une photo 'taeglich' + ses tables ; le même jour
 //      ne double rien ;
@@ -34,7 +34,7 @@ import { wiederherstellungsSql } from "../../../scripts/sicherung/wiederherstell
 import { aufbewahrung } from "../../../scripts/sicherung/aufbewahrung.mjs";
 
 const DIR = "supabase/migrations";
-const NEU = "20261112401800_t18_sicherung_taeglich_und_aussen.sql";
+const NEU = "20261113432690_t18_sicherung_taeglich_und_aussen.sql";
 
 async function aufbauen() {
   const db = new PGlite({ extensions: { pgcrypto } });

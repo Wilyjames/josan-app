@@ -38,7 +38,7 @@ export const TEIL = 8 * 1024 * 1024;        // une partie multipart (R2 : ≥ 5 
 export const FRISCH = 15 * 60 * 1000;
 // le PLAN mesure sa propre durée (manifeste : plan_ms) ; au-delà, alarme T18_PLAN_LANG (décision M2 15:16Z)
 export const PLAN_LANG = 3 * 60 * 1000;
-// avis chef-serveur-2 (relayé par M2 15:44Z), sans renuméroter 401820 :
+// avis chef-serveur-2 (relayé par M2 15:44Z), sans renuméroter 432710 :
 // · le md5 du plan agrège UNE table entière en une seule valeur (limite Postgres : 1 Go par valeur) →
 //   alarme T18_TABELLE_GROSS au-delà de 256 Mo par table (prod : app_state 70,8 Mo) ;
 // · la transaction REPEATABLE READ retient le VACUUM tant qu'elle vit (plan + tranches + envoi R2) →

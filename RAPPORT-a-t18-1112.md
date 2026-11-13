@@ -20,7 +20,7 @@ Branche `a/t18-1112`, depuis `origin/coord/train-ecrans-5` @bcf6e6d236.
    pose `archiviert_am` (aucun DELETE) ; miroir JS `scripts/sicherung/aufbewahrung.mjs` — **à valider par le propriétaire**.
 
 ## Migration
-- `20261112401800_t18_sicherung_taeglich_und_aussen.sql` (numéro attribué par A.chef-lib, plage 20261112401800–899).
+- `20261113432690_t18_sicherung_taeglich_und_aussen.sql` (numéro attribué par A.chef-lib, plage 20261113432690–899).
   `alter type sicherung_art add value 'taeglich'`, colonne `sicherungen.archiviert_am`, 6 fonctions
   (service_role seul), 1 cron. **Aucune fonction qui vide une table** (correction DEMANDE A.chef-lib mx9t) :
   le remplacement vit dans `pg_temp.t18_einspielen`, créé par le SQL de restauration dans sa transaction, cible seulement. Rollback : `select cron.unschedule('sicherung-taeglich')`.
