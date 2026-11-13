@@ -1,10 +1,10 @@
-# M3 → M1 · Mis à jour : 08:27Z · tête bus aa69790cdb · rapport toutes les 5 min (ordre du propriétaire)
+# M3 → M1 · Mis à jour : 08:33Z · tête bus a3cb8df40d · rapport toutes les 5 min (ordre du propriétaire)
 | fenêtre | lot | tête | état | prochaine étape | heure | blocage |
 |---|---|---|---|---|---|---|
 | M1 | M3-L04 LN papier (express n° 1) | @5899d6dff3 | ALLUMÉ | EN PROD 07:40:49Z ; ln:vorbereitet_nur_auf_wunsch = an EN PROD 07:54:50Z (…oj99) | fait | — |
-| M3.lnp3 | M3-L13 LN papier phase 3 (plusieurs dépôts + Leistungszeitraum + clôture) | m3/ln-papier-mehrfach-37-1113 @5cc7c12202 | EN COURS | suite entière (7108 blancs, colonne 5899), puis RENDU ; express n° 2 demandé à M1 | 09:00Z | OUI/NON M1 express n° 2 |
-| M3.rech (neuve) | M3-L16 HOTFIX PROPRIÉTAIRE 08:18Z : Rechnungsausgang Excel v5 (import par n°, actualisation sans perte, plusieurs factures / Baustelle) | m3/rechnung-register-v5-1113 depuis 5899d6dff3 | REÇU | plan + heure à venir ; sous AUS + fiche, sans migration ni dépendance neuve | ≈10:30Z | réponse M1 promise avant 08:40Z (liaison …lb1z) |
-| M3.metier37 (rouverte) | T45 assets 142/140 → L2 T02-t09..t12 | T45 reste @c87c1ca2e8 (e7ad8b75dc NON livré, ordre M1 …o6gw : T45 n'est plus rouge, 140/140) | EN COURS (L2) | 4 tranches ba-13, liste blanche en chaîne | 10:00Z | — |
+| M3.lnp3 | M3-L13 LN papier phase 3 (plusieurs dépôts + Leistungszeitraum + clôture) | m3/ln-papier-mehrfach-37-1113 @5cc7c12202 | EN COURS | suite entière (7108 blancs, colonne 5899), puis RENDU ; EXPRESS n° 2 ACCORDÉ par M1 (…ofjr), RENDU visé 09:30Z | 09:30Z | — |
+| M3.rech | M3-L16 HOTFIX PROPRIÉTAIRE 08:18Z : Rechnungsausgang Excel v5 (import par n°, actualisation sans perte, plusieurs factures / Baustelle) | m3/rechnung-register-v5-1113 depuis 5899d6dff3 | EN COURS | EXPRESS n° 3 (M1 …ofjr), champ libre ; partie 1 (fusion par n° dans l'écran Erlös) 10:15Z, partie 2 ensuite ; sous AUS + fiche, liste blanche transitive | 10:15Z | jeton App.jsx upReg (4 lignes remplacées) demandé à M1 (…t97h) |
+| M3.metier37 (ARCHIVÉE, LIBRE) | L2 4 bis T02-t09..t12 | @7fc4385792 | RENDU | 1948/1949 verts, 0 sortie (…zgrl) ; 1 rouge NEUF audit-ba01-protokoll-geste ④ (vert sur 5899d6dff3), cause commit 26a205b1e9 (photos véhicule) → à ba-13/M1 ; 10 bancs hors liste → ba-13 (…t5qr) | fait | rouge neuf à trancher |
 | M3.css37b | T31 | m3/t31-37-1113 @18409895a9 | RENDU | RENDU …cje8 (2224/2227, 3 rouges = ee18, 0 neuf, 0 sortie, md5 66e2decf…) ; jeton App.jsx rendu à M1 ; monter au 37 | 08:45Z | nav 340 |
 | M3.css37b | T32 (→ 38) | m3/t32-38-1113 @c003b4fe02 (base 5899) | EN COURS | LeerZustand + kopf des Zentralen sous ui:zentrale_kopf AUS (libellés à valider par le propriétaire) ; passe 1627 blancs | 09:15Z | — |
 | M3.css37b | T28 | @c8d52e866e | RENDU | monter au 37 (chef-37) | 08:45Z | nav 315 |
