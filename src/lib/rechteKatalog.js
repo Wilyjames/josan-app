@@ -278,7 +278,7 @@ export function standardMatrix() {
 //  l'éditeur ne donnent plus ce droit au Mitarbeiter. Personne ne perd un écran.
 //  Fiche : docs/schalter/rechte-verdienst-eigen-leer.md.
 // ============================================================
-import { schalterAn } from "../data/backendFlag.js";
+import { schalterAn } from "./schalterKarte.js";   // T40 B : lecteur pur, posé par backendFlag
 export const VERDIENST_EIGEN_LEER_SCHALTER = "rechte:verdienst_eigen_leer";
 export const VERDIENST_EIGEN_RECHT = "sonder.verdienst_eigen";
 function verdienstEigenLeerAn() { try { return schalterAn(VERDIENST_EIGEN_LEER_SCHALTER) === true; } catch { return false; } }
