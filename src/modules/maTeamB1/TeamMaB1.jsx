@@ -95,7 +95,10 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   const vb = useTeamVollbild();
   const qc = useQueryClient();
   // B1-r8 : le retour à la liste invalide CIBLÉ les deux lectures de l'écran (Alle Mitarbeiter, groupes) — la clé change aussi (marke), mais Heute lit « team-gruppen-meine » sous une autre clé
-  const zurueck = useCallback(() => { setAktiv(null); setVoll(false); setAnsicht("list"); setMarke((m) => m + 1); qc.invalidateQueries({ queryKey: ["team-alle"] }); qc.invalidateQueries({ queryKey: ["team-gruppen-meine"] }); }, [qc]); useTeamZurueckGeste(ansicht !== "list" && !breit && !nurLesen, zurueck);   // rev-mateam P007-1 : Retour ferme le sous-écran
+  // AUDIT2-1113 (Team) : au téléphone le fil cache la liste où vit l'alerte — l'échec de « Privat schreiben » se dit aussi par toast,
+  // et le retour à la liste efface l'alerte périmée.
+  const sagFehler = useCallback((m) => { setFehler(m); if (typeof toast === "function") toast(m, "err"); }, [toast]);
+  const zurueck = useCallback(() => { setFehler(""); setAktiv(null); setVoll(false); setAnsicht("list"); setMarke((m) => m + 1); qc.invalidateQueries({ queryKey: ["team-alle"] }); qc.invalidateQueries({ queryKey: ["team-gruppen-meine"] }); }, [qc]); useTeamZurueckGeste(ansicht !== "list" && !breit && !nurLesen, zurueck);   // rev-mateam P007-1 : Retour ferme le sous-écran
 
   const oeffne = useCallback(async (z) => {
     setFehler("");
@@ -127,10 +130,10 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
     let konvId;
     try {
       konvId = await chatRepository.direktOeffnen({ schichtId: schicht.id, michName: name, partnerName, partnerProfilId: partner.id });
-    } catch (e) { console.warn("[team] direktOeffnen", e); setFehler((e && e.message) || "direktOeffnen"); return; }
-    if (!konvId) { setFehler(tt("Dieser Faden ist noch nicht angelegt")); return; }
+    } catch (e) { console.warn("[team] direktOeffnen", e); sagFehler((e && e.message) || "direktOeffnen"); return; }
+    if (!konvId) { sagFehler(tt("Dieser Faden ist noch nicht angelegt")); return; }
     setVoll(false); setAktiv({ art: "direkt", konvId, schicht, partner, archiviert: !!(aktiv && aktiv.archiviert) }); setAnsicht("fil");
-  }, [data, name, nurLesen, tt, aktiv]);
+  }, [data, name, nurLesen, tt, aktiv, sagFehler]);
 
   // FIX-TEAM 09.11 (point 6) : au bureau, le fil du chantier du jour s'ouvre d'office, une seule fois (retour = l'accueil)
   const standardOffen = useRef(!!(startAbteilung && startAbteilung.direkt));   // KOMM-12 : venu du Plan pour un chat privé, pas le chantier d'office
