@@ -266,4 +266,13 @@ describe("G20 · la seconde Meldung du Mitarbeiter (chemin réel : sa part, sa f
     expect(r.length, "le déclencheur existe (rouge sans la migration)").toBe(1);
     expect(r[0].d).toMatch(/new\.key = ANY \(ARRAY\['state:nichtkonformitaeten'::text, 'demo:state:nichtkonformitaeten'::text\]\)/);
   });
+  it("⑰ nk_titel_norm (fonction NEUVE) : anon ne l'appelle pas — APPEL RÉEL → 42501 (verdict A.mig …ehk9, règle du 12.11 17:45Z)", async () => {
+    let code = null;
+    await db.exec("set role anon");
+    try { await db.query("select public.nk_titel_norm('  Kabel  offen ')"); code = "aucun refus"; }
+    catch (e) { code = e.code; }
+    finally { await db.exec("reset role"); }
+    expect(code, "anon appelle nk_titel_norm : il faut revoke execute … from public, anon").toBe("42501");
+    // le déclencheur (security definer) l'appelle toujours : le chemin du MA reste vert (② et ⑧).
+  });
 });

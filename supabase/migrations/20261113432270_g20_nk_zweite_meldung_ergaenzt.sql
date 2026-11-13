@@ -94,6 +94,9 @@ as $$
 $$;
 comment on function public.nk_titel_norm(text) is
   'G20 : le titre comparé pour le jumeau — bords, casse et espaces multiples ne comptent pas.';
+-- Fonction NEUVE : pas d'EXECUTE pour public ni anon (verdict A.mig, règle du 12.11 17:45Z).
+-- Seul le déclencheur (security definer, propriétaire) l'appelle : aucun grant n'est nécessaire.
+revoke execute on function public.nk_titel_norm(text) from public, anon;
 
 create or replace function public.app_state_nk_zweite_meldung()
 returns trigger

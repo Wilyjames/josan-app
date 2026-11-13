@@ -3,8 +3,8 @@
 Décision du propriétaire (12.11, 14:10Z, choix A) : l'Ergänzung du Mitarbeiter **s'ajoute** au dossier ouvert,
 en **ajout seulement**. Migration `supabase/migrations/20261113432270_g20_nk_zweite_meldung_ergaenzt.sql`
 (fonctions `nk_zweite_meldung_an`, `nk_titel_norm`, `app_state_nk_zweite_meldung`, `app_state_ma_kvd_nk_sicht` redéfinie — sous AUS mot pour mot —, déclencheur `trg_14_nk_zweite_meldung` et son jumeau `probe_trg_14_*`).
-Banc : `src/__tests__/g20-1112/g20-zweite-meldung-server-pglite.test.js` (18 tests ; 11 ROUGES sans le fichier :
-`G20_OHNE_MIGRATION=1`). État : **AUS partout** (clé absente). Toute valeur autre que `"an"` = AUS.
+Banc : `src/__tests__/g20-1112/g20-zweite-meldung-server-pglite.test.js` (19 tests ; 12 ROUGES sans le fichier :
+`G20_OHNE_MIGRATION=1` ; ⑰ : `nk_titel_norm` refusée à public et anon, appel réel → 42501, verdict A.mig …ehk9). État : **AUS partout** (clé absente). Toute valeur autre que `"an"` = AUS.
 
 ## Le constat
 La part du MA sur `state:nichtkonformitaeten` (`app_state_ma_kvd_nk_sicht`, « verbergen ») ne porte pas le
