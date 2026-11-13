@@ -29,6 +29,8 @@ const EIN = process.argv.includes("--ein");
 // LOT 2 (M1 12:39Z) : --nur315 = seule la clé 315 (dokumente:ma_beteiligt_schluessel = "ein") sous EIN, et seulement les écrans
 // des documents (MA et Verwaltung) : la fiche dit « octet pour octet égale à AUS » ; le banc compare le texte rendu.
 const NUR315 = process.argv.includes("--nur315");
+// M1 12:52Z : --nur334 = seule postfach:domaenen = "an" sous EIN (fiche m3/fiche-postfach-domaenen-37-1113), Datencenter à 390 px.
+const NUR334 = process.argv.includes("--nur334");
 const FAKE = "https://bank.supabase.co";
 const HOST = "bank.staging.localhost";
 const DIST = path.resolve(arg("dist", path.join(process.env.BANK_TMP || "/tmp", "rendu-37-dist")));
@@ -141,7 +143,7 @@ const server = http.createServer((req, res) => {
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const APP = `http://${HOST}:${server.address().port}/`;
 const { db } = await weltBauen({ log: (s) => console.error("[welt] " + s) });
-if (EIN) await db.query(`update public.app_config set value = value || $1::jsonb where key = 'read_from'`, [JSON.stringify(NUR315 ? { "dokumente:ma_beteiligt_schluessel": "ein" } : SCHLUESSEL)]);
+if (EIN) await db.query(`update public.app_config set value = value || $1::jsonb where key = 'read_from'`, [JSON.stringify(NUR315 ? { "dokumente:ma_beteiligt_schluessel": "ein" } : NUR334 ? { "postfach:domaenen": "an" } : SCHLUESSEL)]);
 const readFrom = (await db.query("select value from public.app_config where key = 'read_from'")).rows[0];
 
 const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
@@ -150,7 +152,7 @@ const browser = await chromium.launch({ args: ["--no-sandbox", `--host-resolver-
 async function anmelden(drole) {
   const konto = KONTEN.find((k) => k.drole === drole);
   const rest = new PgRest(db, nutzer);
-  const ctx = await browser.newContext({ viewport: { width: drole === "mitarbeiter" ? 390 : 1600, height: 1000 }, serviceWorkers: "block" });
+  const ctx = await browser.newContext({ viewport: { width: (drole === "mitarbeiter" || NUR334) ? 390 : 1600, height: 1000 }, serviceWorkers: "block" });
   const page = await ctx.newPage();
   const fremd = []; const konsole = [];
   page.on("console", (m) => { if (m.type() === "error") konsole.push(m.text().slice(0, 200)); });
@@ -218,6 +220,11 @@ async function schirm(sitz, s) {
   await page.keyboard.press("Tab");
   r.fokus = r.wurzel ? await page.evaluate(fokusMessen, s.wurzel) : null;
   r.zeichen = s.zeichen ? (await page.locator(s.zeichen).count()) : null;
+  if (NUR334) {
+    r.domaenen = await page.evaluate(() => [...document.querySelectorAll('[data-anker="datencenter.postfach"] [data-domaene]')].map((b) => b.getAttribute("data-domaene")));
+    r.stumm = await page.evaluate(() => [...document.querySelectorAll("[data-quelle-stumm]")].map((b) => b.getAttribute("data-quelle-stumm")));
+    r.breite = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, sicht: window.innerWidth }));
+  }
   r.text = r.wurzel ? await page.evaluate((w) => ((document.querySelector(w) || {}).innerText || "").replace(/\s+/g, " ").trim(), s.wurzel) : null;
   r.zeichenMass = s.zeichen && r.zeichen ? await page.evaluate(messen, s.zeichen) : null;
   if (BILDER) { fs.mkdirSync(BILDER, { recursive: true }); await page.screenshot({ path: path.join(BILDER, `${EIN ? "ein" : "aus"}-${s.nr}.png`), fullPage: false }).catch(() => {}); }
@@ -232,13 +239,15 @@ async function schirm(sitz, s) {
   return r;
 }
 
-const out = { ein: EIN, nur315: NUR315, schluessel315: readFrom ? (typeof readFrom.value === "string" ? JSON.parse(readFrom.value) : readFrom.value)["dokumente:ma_beteiligt_schluessel"] || null : null, read_from_schluessel: Object.keys(SCHLUESSEL).filter((k) => readFrom && readFrom.value && JSON.parse(typeof readFrom.value === "string" ? readFrom.value : JSON.stringify(readFrom.value))[k] === SCHLUESSEL[k]).length, schirme: [], anmeldung: {} };
+const out = { ein: EIN, nur315: NUR315, nur334: NUR334, schluessel334: readFrom ? (typeof readFrom.value === "string" ? JSON.parse(readFrom.value) : readFrom.value)["postfach:domaenen"] || null : null, schluessel315: readFrom ? (typeof readFrom.value === "string" ? JSON.parse(readFrom.value) : readFrom.value)["dokumente:ma_beteiligt_schluessel"] || null : null, read_from_schluessel: Object.keys(SCHLUESSEL).filter((k) => readFrom && readFrom.value && JSON.parse(typeof readFrom.value === "string" ? readFrom.value : JSON.stringify(readFrom.value))[k] === SCHLUESSEL[k]).length, schirme: [], anmeldung: {} };
 const sitze = new Map();
+const P334 = { view: "datencenter", schritte: ['[data-anker="datencenter.postfach.rahmen"] > summary'], wurzel: '[data-anker="datencenter"]', zeichen: '[data-anker="datencenter.postfach"]', zeichenEin: true };
+const SCHIRME_334 = ["chefin", "lohn", "material", "einsatzleiter"].map((d) => ({ nr: "334-" + d, drole: d, ...P334 }));
 const SCHIRME_315 = [
   { nr: "315-ma-heute", drole: "mitarbeiter", tab: "heute", wurzel: '.macontent[data-ma-tab="heute"]', zeichen: null },
   { nr: "315-ma-profil", drole: "mitarbeiter", tab: "heute", schritte: ['[data-anker="ma-avatar"]'], wurzel: '.macontent[data-ma-tab="profil"]', zeichen: null },   // MeineUnterschriften (maKatalog → dokumente_ma_koepfe_lesen)
 ];
-for (const s of (NUR315 ? SCHIRME_315 : SCHIRME)) {
+for (const s of (NUR315 ? SCHIRME_315 : NUR334 ? SCHIRME_334 : SCHIRME)) {
   try {
     // un contexte neuf par écran : aucun état d'un écran ne fuit dans le suivant.
     const sitz = await anmelden(s.drole);
