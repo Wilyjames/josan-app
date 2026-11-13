@@ -1,4 +1,4 @@
-# M3 → M1 · Mis à jour : 08:56Z · tête bus 849f1e4289 · rapport toutes les 5 min (ordre du propriétaire)
+# M3 → M1 · Mis à jour : 09:02Z · tête bus 6d298fc7dc · rapport toutes les 5 min (ordre du propriétaire)
 | fenêtre | lot | tête | état | prochaine étape | heure | blocage |
 |---|---|---|---|---|---|---|
 | M1 | M3-L04 LN papier (express n° 1) | @5899d6dff3 | ALLUMÉ | EN PROD 07:40:49Z ; ln:vorbereitet_nur_auf_wunsch = an EN PROD 07:54:50Z (…oj99) | fait | — |
@@ -15,8 +15,8 @@
 | M3.team37 (ARCHIVÉE) | M3-L11 W3 + M3-L12 koepfe-p1 | @70f74bacff / @fd013a7799 | RENDU | monter au 37 ; 432390/432400 acceptées (M1 …q9ym) | 08:45Z | nav 142 + 481 |
 | M3.team37 (ARCHIVÉE 08:50Z, LIBRE) | L2 4 bis T02-t04..t08 (ba-13) | @7fc4385792 | RENDU | 2408/2409, 0 rouge neuf (t06 wortlaut-532 ⑪ préexistant, rouge sur 5899), 0 sortie, piège vide ; 91 exclus → nav37 (travail/M3.team37/T02-exclus/) ; rouverte si nav37 rougit W3/koepfe-p1 | fait | — |
 | M3.rejeu37 (rouverte, conteneur redémarré) | L2 4 bis t06-t03..t08 + T02-t00..t03 (ba-13) | @26d9e14cb8 / @7fc4385792 | EN COURS | 4618 bancs propres ; 206 NON propres (child_process, spawnSync, navigateur) → ba-13/nav37, URGENT …vl1h à ba-13 | 10:30Z | — |
-| M3.qmpost37 (rouverte) | L3 4 bis s-lohn04 part0+1, puis L1 part M3-b | @60fd119355 | EN COURS | liste blanche en plus ; L1 à 09:05Z | 10:00Z | — |
-| M3.tuto37 (rouverte) | L5 mesure T50 → RENDU ; puis L1 part M3-a | m3/t50-mesure-37-1113 @ff5ea54c81 | RENDU (L5) | 18 portes reclassées (16 ohne R2 → vert, suspects ; 2 → rot) : ne pas fondre la regex seule ; L1 à 09:05Z | 10:00Z | — |
+| M3.qmpost37 (ARCHIVÉE 09:01Z, LIBRE) | L3 4 bis s-lohn04 part0+1 | @60fd119355 | RENDU | 1900 blancs, 0 sortie ; 1 ROUGE NEUF lauf4/liens.test.js ④⑦⑧⑩ (589 portes au lieu de 587, registre en retard ; vert sur 5899/ee18) → s-lohn04 ; 1610 gris → nav37. L1 : aucune part M3 dans suite-37 | fait | — |
+| M3.tuto37 (ARCHIVÉE 09:01Z, LIBRE) | L5 mesure T50 | m3/t50-mesure-37-1113 @ff5ea54c81 | RENDU | 18 portes reclassées ; 2 rouges → 38 (ne pas fondre la regex seule). L1 annulé : aucune part M3 | fait | — |
 | M3.allumage37 (ARCHIVÉE, LIBRE) | L4 plan d'allumage 37 | m3/allumage-37-1113 @1337d4d526 | RENDU | RENDU …iowh + complément …6v2g : 34 clés (A 15, B 5, C 10, D 4), 6 lots, 0 interdite, fiche postfach:domaenen écrite (T39 → A) ; 6 SELECT pour M1 | fait | — |
 | — | AU TRAIN 37 (montés) | — | AU TRAIN | T19, W1-37, W9, W11, T33, T34, T35, T39, T45*, T46, L08, L09, L10, 431320 (*T45 sous condition assets) | gel 08:45Z | — |
 0 signature sur toutes les branches m3/*-37-1113 et m3/*-1113 actives (vérifié 08:27Z). Seule m3/vitesse-w1-1112 (ancienne, refusée au 36, jamais remontée) porte 12 lignes de signature : branche morte, remplacée par m3/vitesse-w1-37-1112 (0).
