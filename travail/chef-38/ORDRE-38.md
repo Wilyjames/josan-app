@@ -135,3 +135,9 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 ## Mise à jour 09:50Z
 - A2-droits-03 p.2 : tête neuve m2/s-droits03b-38-1113 @65cbbb9188 (docs seul depuis 124cebf467 ; 432540 md5 edb334ce inchangée). Merge à blanc propre sur @c499ae7dcf. Nav : liste wi40 (469) chez nav37.
 - s-wagons37b : déclaration de filtre maison (…fo5n, 0 sortie). RENDU ca94 tient : 1938 node officiels (blanche) joués, 0 p033 ; +8 nav à nav37. verw-c relancé sur la liste officielle (RENDU ≈ 13:00Z).
+
+## Mise à jour 09:58Z (M1 09:56Z)
+- 11c · s-maplan37 torWache : m2/s-maplan37-torwache-1113 @c35045cfbb, migration 432530 (OUI A.mig, md5 592c14a6). Conflits à blanc sur @c499ae7dcf : ETAT-CIBLE.json, w4-reihenfolge, manifest (mécaniques). RENDU attendu.
+- a2-durch @6a976de877 : 1 ROUGE NEUF nav (kontrollen ①, passe nav37c 66, 489/492 ; vert sur la prod). NE MONTE PAS avant correction par a2-durch. Aucun rouge n'entre.
+- a2-partiels, a2-sql, t34-a : archivés, lots rendus → je les monte moi-même sur le sha du 38 (sans porteur ; conflit abschluss/logic.js d'A2-partiels : à refaire par moi dans une branche de wagon, pas dans le train).
+- T4-02 (a3-app, archivée) : SANS porteur, à moi. RIEN de commité (m1/a3-app-1113 n'a que le banc rouge). Le correctif touche src/legacy/App.jsx (l.9144, 9151, 10240, 10718) et 2 épingles de konf2-S03 (l.171, 173 ; OUI M2 demandé …fa8i, pas reçu). ⚠ Ma règle : je ne touche JAMAIS App.jsx → question à M1 (jeton à mon nom ou autre porteur).
