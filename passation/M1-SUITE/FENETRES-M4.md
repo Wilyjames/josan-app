@@ -24,6 +24,7 @@ Jumelles créées 14:01Z (claude-opus-5-5). Elles attendent le PASSÉ de l'ancie
 | M2.s-noms37 | session_016ocQJY1MhP651L4CAitT21 |
 | M1.a3-sql | session_016ocQJazrmgN2wCi8Yoz8Rd |
 | M1.ba-18 | session_016ocQJYZUV3fCbE69w62Uvj |
+| M4.hotfix-lohn-pause (neuve) | session_016ocQJYYWCJKyFbavW7Xjvy |
 
 Lot 2 (14:52Z, ordre du propriétaire) : les 6 dernières aussi. Toutes les fenêtres de M1 ont leur jumelle ici (20 + M4). M1.synchro : arrêtée, pas de jumelle (M4 lit le bus). M1.synchro : arrêt demandé.
 Anciennes fenêtres du compte M4 : 95 archivées à 13:55Z (A.*, M1.r*, chefs du 11.11).
