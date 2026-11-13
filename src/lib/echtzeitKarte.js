@@ -38,6 +38,7 @@ export const ECHTZEIT_KARTE = {
   "lohn:minijob_baustelle_mindest": [["lohn"]],
   "lohn:nachweis_feiertag_vertrag_am": [["abschluss"],["antraege"],["erloeszuordnung"],["lohn"],["lohnkosten"],["nachweis"],["verwaltung"]],
   "lohn:nachweis_verlauf_feiertage_berechnet": [["abschluss"],["antraege"],["erloeszuordnung"],["lohn"],["lohnkosten"],["nachweis"],["verwaltung"]],
+  "lohn:ohne_pause_schicht": [["antraege"],["dokumente"],["kraftstoff"]],
   "lohn:pruef_vertrag_volumen": [["lohn"]],
   "lohn:urlaub_ohne_vertrag_unbezahlt": [["antraege"],["dokumente"],["erloeszuordnung"],["fin"],["kraftstoff"],["ln"],["lohn"],["nachweis"]],
   "lohn:vma_regel_geschlossen": [["lohn"]],
