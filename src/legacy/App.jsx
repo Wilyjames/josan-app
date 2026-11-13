@@ -93,7 +93,7 @@ import { kollisionsMeldung, schreibFehlerSatz, haltZeile, schluesselText, zeitTe
 // 28.09.2026 · UPDATE 14, n°461 — les deux clefs qui ne portent aucune saisie.
 import { istProjektion, projektionAufFrisch } from "../lib/projektionen.js";
 // 05.09.2026 · S10 — la file d'écriture qui se vide avant que la page ne meure.
-import { schreibFile } from "../lib/schreibfile.js"; import { antwortUmbasieren, serverWocheUebernehmen, umbasierteKonflikte, umbasierteKonflikteVerwerfen } from "../lib/planAntwortUebernehmen.js";
+import { schreibFile } from "../lib/schreibfile.js"; import { eingabeBeginnt } from "../modules/pwa/neue-version.js"; import { antwortUmbasieren, serverWocheUebernehmen, umbasierteKonflikte, umbasierteKonflikteVerwerfen } from "../lib/planAntwortUebernehmen.js";
 import { letzteSchreibfolge } from "../lib/letzteSchreibfolge.js";
 import { distanceKm, naehe, adresseAusPunkt } from "../lib/geo.js"; import { baustellenOrt } from "../lib/baustellenOrt.js"; import { kurzLinkPunkt } from "../lib/kartenlink.js";   // HOTFIX-FLOTTE 11.11 : Adresse der Baustelle = Treffpunkt (ligne remplacée)
 import { demoData } from "../lib/demoData.js"; import { fehlerInSicht } from "../lib/fehlerInSicht.js"; import MaC2Antrag from "../modules/ma-einreichen/MaC2Antrag.jsx"; import { MQ_EINR } from "../modules/ma-einreichen/mq.js"; import { C2_ANTRAG_TYPEN } from "../modules/ma-einreichen/ma-c2-verdrahtung.js"; import { teamServer } from "../modules/chat/teamRechte.js"; import { EINGANG_ART } from "../modules/ma-einreichen/ma-c2-verdrahtung.js"; import MaC2SucheTor from "../modules/ma-suche/MaC2SucheTor.jsx"; import { teamAbteilungZiel } from "../modules/maTeamB1/teamZiel.js"; import { vorschussHeuteSchonText } from "../modules/antraege/timeline.js"; // EXT-11 (28.10) : le refus d une modale sort de sous la rangee collante
@@ -1684,7 +1684,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       // suivants. Un vrai changement distant est rattrapé au tick suivant.
       // 05.09.2026 · S10 — la file sait dire elle-même ce qui attend
       // (`hatOffene`) depuis qu'elle sait se vider (src/lib/schreibfile.js).
-      const inTipparbeit=(tag)=>!!(saveT.current&&saveT.current.hatOffene&&saveT.current.hatOffene(tag))
+      const inTipparbeit=(tag)=>!!(saveT.current&&saveT.current.hatOffene&&saveT.current.hatOffene(tag))||!!(saveT.current&&saveT.current.schreibtGerade&&saveT.current.schreibtGerade(tag))   // HOTFIX 13.11 plan : l'écriture EN VOL aussi (RPC, aucune marque avant la réponse)
         ||kuerzlichGeschrieben("plan:week:"+tag);
       const wochenTags=tout||(keys.has("plan:index")&&!indexStand.current)?[]:[...keys].filter(k=>k.startsWith("plan:week:")).map(k=>k.slice("plan:week:".length));
       for(const tag of wochenTags){
@@ -2361,7 +2361,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   //      est une saisie perdue avec l'air d'avoir été enregistrée.
   // ============================================================
   const[planKonflikte,setPlanKonflikte]=useState(null);
-  if(!saveT.current||!saveT.current.plane)saveT.current=schreibFile({
+  if(!saveT.current||!saveT.current.plane)saveT.current=schreibFile({belegen:(k)=>eingabeBeginnt("plan:schreiben:"+k),   // HOTFIX 13.11 plan : une mise à jour ne recharge pas la page tant qu une semaine attend ou vole
     schreiben:async(tag,w)=>{
       const r=await planungRepository.writeWeekZusammengefuehrt(tag,w);
       // ① La semaine FUSIONNÉE redevient la vérité de l'écran. `setData` est
