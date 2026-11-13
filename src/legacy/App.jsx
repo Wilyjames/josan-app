@@ -25,7 +25,7 @@ import { zaehlerFuerMenue, zaehlerUnvollstaendig } from "../lib/entscheidungen.j
 import { entscheidungenFuer, entscheidungen as entscheidungenAlle } from "../lib/entscheidungen.js";
 // La SEULE fabrique du monde que les écrans passent à la file (D4) : une source
 // absente y reste absente, et la file la rend « nicht gemessen ».
-import { weltFuerKoordination } from "../modules/koordination/sichten.js";import { toastRueckgaengigAn, RUECKGAENGIG_MS } from "../modules/rueckgaengig/angebot.js"; import { meldeWieder } from "../modules/rueckgaengig/wiederMelden.js";   // T29 12.11 : interrupteur read_from["ui:toast_rueckgaengig"], AUS par défaut (import posé sur une ligne existante — App.jsx est cité par numéro de ligne)
+import { weltFuerKoordination } from "../modules/koordination/sichten.js";import { toastRueckgaengigAn, RUECKGAENGIG_MS } from "../modules/rueckgaengig/angebot.js"; import { meldeWieder } from "../modules/rueckgaengig/wiederMelden.js"; import { rueckgaengigGesperrt } from "../modules/rueckgaengig/monatGarde.js";   // T29 12.11 : interrupteur read_from["ui:toast_rueckgaengig"], AUS par défaut (import posé sur une ligne existante — App.jsx est cité par numéro de ligne)
 import { wirdVomCacheGeleert, WOCHENPLAN_DICHTE_KEY, WOCHENPLAN_ANSICHT_KEY } from "../lib/geraete-schluessel.js";
 import { kundenModusGemerkt } from "../lib/kundenmodus-sperre.js";
 import { LOGO } from "../lib/logo.js"; import LinienLogo from "../components/LinienLogo.jsx"; import { PwIcon, PwTitel } from "../components/ProfilWahlZier.jsx"; import { PW_STIL } from "../components/profilWahlStil.js";   // 06.11 design : le logo au trait (barre, chargement, portail)
@@ -8299,7 +8299,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     const zielListe=[...ziele.map(d=>tt(DAYS_S[d])),...(naechsteText?[naechsteText]:[])].join(", ");
     if(zielListe)toast(`⧉ ${tt("Dupliziert")}: ${tt(DAYS_S[von])} → ${zielListe}${refus?" · "+refus:""}`,refus||naechsteText.includes("⛔")?"warn":"ok");
     if(eintraege.length)setDupZurueck({eintraege,bis:Date.now()+10000});};
-  const dupRueckgaengig=()=>{const u=dupZurueck;if(!u||nurLesen)return;
+  const dupRueckgaengig=()=>{const u=dupZurueck;if(!u||nurLesen)return;if(rueckgaengigGesperrt(u.eintraege,wi,monatSperrt)){setDupZurueck(null);return;}   /* FAUTE-A2-modules-03 (13.11) : la garde du mois clos REDITE, comme delSchichtAusfuehren (S99) — la clôture a pu tomber pendant les 8 s */
     // On ne défait que ce qu'on a fait : si le Kasten a bougé depuis (un
     // collègue, une autre saisie), l'annulation se refuse et le dit.
     // La comparaison se fait sur la forme STOCKÉE (packWeek) : le Kasten relu
