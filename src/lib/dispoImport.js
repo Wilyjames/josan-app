@@ -1225,7 +1225,13 @@ function inhaltsZeile(ws, b, r, d, cur, zellen, gemein, karte) {
     }
   }
   if (istPersonal && cur) {
-    const zeile = personalZeile(cur, d);
+    // 13.11.2026 · A3-lib-11 : un nom DÉJÀ posé ce jour-là dans ce Kasten
+    // (l'aperçu le marque « Doppelt ») ne s'écrit pas une seconde fois. La
+    // cellule reste notée, pour que l'aperçu la montre.
+    const nom = (clean(werte[5]) || clean(werte[4])).toLowerCase();
+    const schonDa = nom && cur.pers.some((p) => [p.perDay[d].gemeldet, p.perDay[d].abgerechnet]
+      .some((v) => clean(v).toLowerCase() === nom));
+    const zeile = schonDa ? { perDay: Array.from({ length: 7 }, () => ({})) } : personalZeile(cur, d);
     for (const [feld, o] of [["gemeldet", 4], ["abgerechnet", 5]]) {
       if (verbraucht[o] || !clean(werte[o])) continue;
       verbraucht[o] = true;
@@ -1234,7 +1240,7 @@ function inhaltsZeile(ws, b, r, d, cur, zellen, gemein, karte) {
         art: "personal", feld: `pers[].${feld}`, regel: "name" });
     }
     funktionSetzen(zeile, d, fz);
-    if (rolle) rolleMerken(cur, d, rolle, clean(werte[5]) || clean(werte[4]), zellAdresse(b, r));
+    if (rolle && !schonDa) rolleMerken(cur, d, rolle, clean(werte[5]) || clean(werte[4]), zellAdresse(b, r));
   }
 
   // 08.10.2026 · Wortlaut 440 : CE QUI RESTE se relit une dernière fois
@@ -1777,12 +1783,44 @@ function blockFusionieren(ziel, quelle) {
   const fnSchluessel = (f) => funktionsCode(f) || clean(f);
   const signatur = (p) => ((p && p.perDay) || []).map((x) =>
     `${fnSchluessel(x && x.funktion)}|${clean(x && x.gemeldet)}|${clean(x && x.abgerechnet)}`).join("\u0001");
+  // 13.11.2026 · A3-lib-01 : la signature des SEPT jours ne suffit pas.
+  // L'import remplit les lignes jour par jour : un jour qui change d'une ligne
+  // (une personne ajoutée en tête du mardi) décalait toutes les lignes
+  // suivantes, qui revenaient EN ENTIER — personnes et heures payées doublées,
+  // correction humaine défaite. On fusionne donc JOUR PAR JOUR :
+  //  ① une personne déjà posée ce jour-là (même nom) n'est pas reposée ;
+  //  ② une place que la maison tient déjà pour la même fonction ce jour-là
+  //     (un nom changé à la main) est gardée : le réimport ne la défait pas ;
+  //  ③ seul ce qui reste en plus entre, dans une ligne libre ce jour-là.
+  // Une ligne identique sur sept jours retombe dans ① chaque jour : rien ne change.
+  const leer = (x) => !clean(x && x.funktion) && !clean(x && x.gemeldet) && !clean(x && x.abgerechnet);
+  const namen = (x) => [clean(x && x.gemeldet).toLowerCase(), clean(x && x.abgerechnet).toLowerCase()].filter(Boolean);
+  const kopie = (x) => JSON.parse(JSON.stringify(x));
   const bekannt = new Set((ziel.pers || []).map(signatur));
-  for (const p of quelle.pers || []) {
-    const s = signatur(p);
-    if (bekannt.has(s)) continue;
-    bekannt.add(s);
-    ziel.pers.push(JSON.parse(JSON.stringify(p)));
+  const quellPers = (quelle.pers || []).filter((p) => !bekannt.has(signatur(p)));
+  for (let d = 0; d < 7; d++) {
+    // Le relevé de la maison ce jour-là, pris AVANT tout ajout.
+    const haus = (ziel.pers || []).map((q) => q.perDay && q.perDay[d]).filter((y) => !leer(y));
+    const rest = [];
+    for (const p of quellPers) {
+      const x = (p.perDay || [])[d];
+      if (leer(x)) continue;
+      const nx = namen(x);
+      const i = nx.length ? haus.findIndex((y) => namen(y).some((n) => nx.includes(n))) : -1;
+      if (i >= 0) { haus.splice(i, 1); continue; }                                                // ①
+      rest.push({ p, x });
+    }
+    for (const { p, x } of rest) {
+      const fk = fnSchluessel(x.funktion);
+      const i = haus.findIndex((y) => fnSchluessel(y.funktion) === fk);
+      if (i >= 0) { haus.splice(i, 1); continue; }                                                // ②
+      let zeile = (ziel.pers || []).find((q) => leer(q.perDay && q.perDay[d]));                   // ③
+      if (!zeile) {
+        zeile = { ...kopie(p), perDay: Array.from({ length: 7 }, () => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) };
+        ziel.pers.push(zeile);
+      }
+      zeile.perDay[d] = kopie(x);
+    }
   }
   // 30.09.2026 · Wortlaut 254 — la marque « Eigentum der Maßnahme » du Kasten
   // suit la règle des champs de base : une marque DÉJÀ posée ne bouge pas, une
