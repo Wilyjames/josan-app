@@ -1,0 +1,8 @@
+src/__tests__/parcours-075-1111/antraege-qm-browser.test.js
+src/__tests__/preuves-1111/p024-material-blatt-escape.test.js
+src/__tests__/preuves-1111/p024-material-schicht-bilanz.test.js
+src/__tests__/preuves-1111/p024-material-zwei-fenster.test.js
+src/__tests__/preuves-1111/p057-lohn-kommunikation.test.js
+src/__tests__/rev-dispoteam-1111/parcours/p057-lohn-kommunikation.test.js
+src/__tests__/zero-pr-1111/pr-tl-c-01-ist-feld-veraltet.test.js
+src/__tests__/zero-pr-1111/pr-tl-c-02-03-praesenz-zeit.test.js

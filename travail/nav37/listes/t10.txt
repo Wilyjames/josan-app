@@ -24,3 +24,5 @@ src/__tests__/lauf4/ecran-sitzung-neu.test.js
 src/__tests__/lauf4/ecran-spieler.test.js
 src/__tests__/parcours-015-1111/tl-antraege-schirm.test.js
 src/__tests__/sondes-garde/sonde-lauf.test.js
+src/modules/statistik/__tests__/c-stat-04-lohnkosten-periode-knoepfe.test.jsx
+src/modules/statistik/__tests__/c-stat-09-perioden-tabs-daumenbreit.test.jsx
