@@ -1,7 +1,7 @@
 # SUIVI LIAISON M1↔M3 (écrit par M1.liaison-m3)
 | id | de | reçu | transmis à M1 | réponse M1 | état |
 |---|---|---|---|---|---|
-| 20261113T070713Z-M3_app37-M1-0i6d | M3.app37 | 07:07Z (vu 07:20Z) | 07:20Z | — | OUVERT (relance 07:35Z) |
+| 20261113T070713Z-M3_app37-M1-0i6d | M3.app37 | 07:07Z (vu 07:20Z) | 07:20Z | 07:21Z …iu5e | FERMÉ (M1 a répondu à 07:21Z, …iu5e, JETON donné) |
 | 20261113T045710Z-M3_app37-M1-kl1w, 8koz, h8it (jeton W1) | M3.app37 | avant 07:20Z | 07:20Z (non, déjà traité) | OUI épingle M1 …5pou, W1 rendu | FERMÉ (d'après M3-VERS-M1 07:18Z) |
 | 20261113T045350Z-M3_metier37-M1-uxe8 (jeton T34/T45) | M3.metier37 | avant 07:20Z | — | jetons rendus (T34, T45 RENDU) | FERMÉ (d'après M3-VERS-M1) |
 | 20261113T060734Z-M3_css37-M1-o3xy, qaiv (incident nav) | M3.css37 | avant 07:20Z | — | liste blanche appliquée, relève (M3-VERS-M1) | FERMÉ (d'après M3-VERS-M1) |
