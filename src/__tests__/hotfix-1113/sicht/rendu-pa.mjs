@@ -274,9 +274,11 @@ const SCHIRME_315 = [
 ];
 // M3.css37b : écrans du hotfix Planungsassistent (CSS refonte/dispo.js, capture du propriétaire 17:20Z). Pas de clé :
 // le correctif est toujours là ; le banc tourne SANS --ein et juge l'écran tel quel. Wochenplan (view "plan").
+// nav37 …m8w6 / M4 22:43Z : la vue « plan » rouvre la dernière sous-vue de Disposition (Baustellen-Postfach) :
+// clic Disposition › Wochenplan d'abord ; racine = planung.panel (absente si l'écran n'est pas le Wochenplan).
 // Le tiroir (390) s'ouvre par planung.tiroir-oeffnen (clic sans effet s'il n'existe pas) ; puis l'onglet voulu.
 const PA = (nr, drole, reiter, zeichen) => ({ nr, drole, view: "plan",
-  schritte: ['[data-anker="planung.tiroir-oeffnen"]', ...(reiter ? [`[data-anker="planung.reiter-${reiter}"]`] : [])],
+  schritte: ['[data-anker^="zentrale."][data-anker$=".plan"]', '[data-anker="planung.tiroir-oeffnen"]', ...(reiter ? [`[data-anker="planung.reiter-${reiter}"]`] : [])],
   wurzel: '[data-anker="planung.panel"]', zeichen, zeichenEin: null });
 const SCHIRME_UI = [
   PA("pa-zutun-einsatzleiter", "einsatzleiter", null, '[data-anker="planung.panel"]'),
