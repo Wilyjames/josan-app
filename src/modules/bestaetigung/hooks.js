@@ -16,7 +16,7 @@ import { bestaetigungRepository, rueckRepository } from "./repository.js";
 // §14.1 — l'écran n'écrit plus : il COMMANDE. Les règles (qui a le droit,
 // ce que le métier interdit, ce que l'acte entraîne, ce qu'il faut
 // rafraîchir) vivent dans la commande, une fois, pour tous ses appelants.
-import { schichtBestaetigen, wocheBestaetigen as wocheBefehl, projektionAus, antwortProjektion } from "./befehle.js"; import { maeClientAn } from "./maeClient.js"; import { wochenAuftraege } from "./logic.js";   // D5 (39) : sous mae:client, une écriture par nom de CELLULE (M3)
+import { schichtBestaetigen, wocheBestaetigen as wocheBefehl, projektionAus, antwortProjektion, wocheNachZellenBestaetigen } from "./befehle.js"; import { maeClientAn } from "./maeClient.js";   // D5 (39) : sous mae:client, une écriture par nom de CELLULE (M3)
 import { unbestaetigteZeilen } from "./rueck.js"; import { weekEinsaetze } from "../../lib/woche.js";
 import { wochenplanListe, wochenplanBestaetigen } from "./wochenplanBestaetigen.js";
 import {
@@ -135,13 +135,9 @@ export function useBestaetigung(week, name, { onLegacy, ausser = null, maId = nu
           // 477 : l'identifiant effectif voyage, pour solder les cloches.
           const eigene = faellige.map((e) => ({ name: e.name, schichtKey: sKey(e), snap: schnappschuss(e, week.monday), maId: e.maId || null }));
           if (!maeClientAn()) { ({ auswirkungen } = await wocheBefehl({ week, name, faellige: eigene.map(({ name: _n, ...f }) => f) })); return; }
-          // D5 · M3 (sous mae:client) : une écriture par nom de CELLULE, chacune sous sa clé conf2 ; la projection v1 de chaque clé va à l'hôte.
-          for (const { name: zelle, faellige: teil } of wochenAuftraege(eigene)) {
-            const r = await wocheBefehl({ week, name: zelle, faellige: teil, maId: maId || null });
-            const g = projektionAus(r && r.auswirkungen);
-            if (onLegacyRef.current && g != null && zelle !== name) onLegacyRef.current(g, zelle);
-            if (zelle === name || auswirkungen == null) auswirkungen = r && r.auswirkungen;
-          }
+          // D5 · M3 (sous mae:client) : une écriture par nom de CELLULE, chacune sous sa clé conf2 (befehle.js) ; la projection v1 de chaque clé va à l'hôte.
+          await wocheNachZellenBestaetigen({ week, maId, eigene,
+            beiProjektion: (gruen, zelle) => onLegacyRef.current && onLegacyRef.current(gruen, zelle) });
         },
         einzeln: async (e) => {
           ({ auswirkungen } = await schichtBestaetigen({ week, einsatz: e, name: e.name, status: "bestaetigt", grund: null }));
