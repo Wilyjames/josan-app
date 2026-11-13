@@ -270,3 +270,7 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 ## perf b1 ⑥ (M1.ba-22) — 12:40Z
 - m1/ba-22-b1-38-1113 @91f59b19fa, migration 431160 (md5 4f66aa77) : A.mig NON tel quel (…26bf) — les 2 tables neuves app_state_ma_zellen et app_state_ma_zellen_stand n'ont PAS de classe (règle : la classe dans la MÊME migration). Remède : git mv vers 20261113432580 (réservé) + 2 lignes tabellen_klassen ; A.mig relit le diff et donne le OUI. Vérifier que 431160 n'est posée ni en prod ni en staging (schema_migrations) : M1.
 - Déclencheurs app_state +2 (trg_98_ma_zellen, trg_98_ma_zellen_weg) → registre c-eventlog au gel.
+
+## Mise à jour 12:45Z
+- perf b1 ⑥ : tête neuve m1/ba-22-b1-38-1113 @52baf46a16, migration 432580 (md5 f8aec8da) : OUI A.mig (…9emq), classes « system » posées dans la même migration ; 431160 RETIRÉ (NUMEROS). Reste M1 : schema_migrations prod + staging sans 431160. Déclencheurs app_state +2 au registre du gel. Rang : après 432570.
+- a2-plan @b471f973cb : OUI de M2.s-lib37 (…pk8d) sur les jetons n°9 et n°10 (lecteurs 98/99 ; seul rouge = duplikat-neu-zuordnen ③, ATTENDU jusqu'à ma ligne App.jsx). Remarques NON bloquantes, à porter dans les fiches avant tout allumage : ① la porte d'écriture ne refuse jamais la nuit (pas de période) ; ② le serveur ne connaît pas la règle de nuit ; ③ duplikatNeuZuordnen NON idempotent (un 2e passage après échec partiel décale deux fois) → à traiter AVANT de passer DUPLIKAT_NEU_ZUORDNEN à « an ».
