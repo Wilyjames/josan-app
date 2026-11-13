@@ -40,7 +40,7 @@ export function fuerDichKarte(a) {
     ziel: a.typ === "dokument_anfordern" ? "profil" : Object.prototype.hasOwnProperty.call(FLUSS_ZIEL, fluss) ? FLUSS_ZIEL[fluss] : null,   // derselbe Fluss wie oben ; TRANCHÉ D1 : « Dokument senden » → Profil (Meine Nachweise), nichts wird ohne Dokument geschlossen
     punkte,
     erledigtePunkte,
-    erinnert: Number(a.erinnert_zahl) > 0, gesehen: a.typ === "erinnerung", vorOrt: a.typ === "aushang_lesebestaetigung" && antwortVorOrtAn() ? { label: "Gelesen & verstanden", antwort: { ja: true } } : null,   /* FAUTE-A2-partiels-09 (13.11, OUI M1) : sous EIN, l'Aushang se confirme SUR PLACE */   // TRANCHÉ D1 : eine Erinnerung (260100) beantwortet der MA mit « Gesehen » = team_anforderung_antworten(id, {})
+    erinnert: Number(a.erinnert_zahl) > 0, gesehen: a.typ === "erinnerung", vorOrt: !antwortVorOrtAn() ? null : a.typ === "aushang_lesebestaetigung" ? { label: "Gelesen & verstanden", antwort: { ja: true } } : a.typ === "wochenplan_senden" ? { label: "Gesehen", antwort: { ja: true } } : null,   /* FAUTE wochenplan_senden (13.11, OUI M1 …4q8n) : « Gesehen » ferme l'Anforderung, le lien Plan reste */   /* FAUTE-A2-partiels-09 (13.11, OUI M1) : sous EIN, l'Aushang se confirme SUR PLACE */   // TRANCHÉ D1 : eine Erinnerung (260100) beantwortet der MA mit « Gesehen » = team_anforderung_antworten(id, {})
   };
 }
 

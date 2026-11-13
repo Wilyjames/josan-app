@@ -13,6 +13,7 @@ Les deux écrans d'avant, mot pour mot.
 ## EIN
 - « Für dich » : un bouton « Gelesen & verstanden » répond sur place (`ja: true`).
 - Carte du chat : « Gelesen & verstanden » répond sur place ; à côté, « Aushang öffnen » mène au chat comme avant.
+- « wochenplan_senden » (faute à part, OUI M1 …4q8n) : un bouton « Gesehen » répond sur place (`ja: true`), dans les deux écrans ; le lien vers le Plan reste. Avant, rien ne fermait jamais cette Anforderung.
 - Les autres types ne changent pas.
 
 ## Qui perd quoi
@@ -20,4 +21,4 @@ Personne. Le Mitarbeiter gagne une réponse sur place ; le lien reste.
 
 ## Basculer
 `… value || '{"anforderungen.antwort_vor_ort":"an"}'::jsonb …` ; retour : `value - 'anforderungen.antwort_vor_ort'`.
-Textes neufs (allemand, à traduire) : « Aushang öffnen », « Bestätigt ».
+Textes neufs (allemand, à traduire) : « Aushang öffnen », « Bestätigt » (« Gesehen » existe déjà).

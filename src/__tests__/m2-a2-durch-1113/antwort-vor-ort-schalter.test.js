@@ -38,3 +38,20 @@ describe("FAUTE-A2-partiels-09 · « Gelesen & verstanden » sur place", () => {
     expect(J).toContain("gesehen(k, k.vorOrt.antwort, \"Bestätigt\")");
   });
 });
+
+describe("wochenplan_senden ne se fermait jamais (OUI M1 …4q8n) · « Gesehen » sur place", () => {
+  const W = { id: "anf-2", typ: "wochenplan_senden", details: {}, faelligkeit: {} };
+  it("AUS : seulement le lien Plan, comme avant", () => {
+    _readFromFuerBank({});
+    expect(fuerDichKarte(W).vorOrt).toBe(null);
+    expect(anforderungKarte(W).knoepfe.every((k) => !k.antwort)).toBe(true);
+  });
+  it("EIN : « Gesehen » répond ja=true dans les deux écrans, le lien Plan reste", () => {
+    _readFromFuerBank({ [ANTWORT_VOR_ORT_SCHALTER]: "an" });
+    expect(fuerDichKarte(W).vorOrt).toEqual({ label: "Gesehen", antwort: { ja: true } });
+    const kn = anforderungKarte(W).knoepfe;
+    expect(kn.find((k) => k.antwort)).toMatchObject({ label: "Gesehen", antwort: { ja: true } });
+    expect(kn.some((k) => !k.antwort)).toBe(true);
+  });
+});
+
