@@ -1128,6 +1128,9 @@
       "koerper:arbzg_ausnahme_setzen_ref_bs(p_ma_ref text, p_datum date, p_grund text, p_rechtsgrundlage text, p_baustelle text)",
       "koerper:arbzg_ausnahmen_tage_bs(p_von date, p_bis date)",
       "spalte:arbzg_ausnahmen.baustelle"
+    ],
+    "20261113432660": [
+      "koerper:arbzg_tag_befund(p_ma uuid, p_datum date)"
     ]
   },
   "jamais": {
