@@ -36,6 +36,10 @@
 --     (AUS-06) ; les juges nommés passent avant. Ancre d'UNE ligne. Corps EN VIGUEUR relu
 --     (pg_get_functiondef), greffe une fois. ANCRE ABSENTE → NOTICE « WAISE : ancre … absente, rien
 --     greffé » : la marque existe alors, mais la lecture ne change pas (à lire au journal de pose).
+--     ANCRE EN DOUBLE → EXCEPTION (la pose s'arrête, rien n'est greffé de travers).
+-- AVANT LA POSE (A.mig …jj8a) : select md5(prosrc), prosrc like E'%\r%' from pg_proc
+--  where oid = 'public.app_state_lesbar(text)'::regprocedure; → attendu 72ecdaf9685a11c83615622047a6b7c2 | f.
+--  Sinon : ne pas poser, prévenir A.mig. Déclencheurs d'app_state : 94 → 95 (trg_97).
 -- DROITS : sous AUS, RIEN ne change (④ rend NULL, ③ ne fait rien). Sous AN, un orphelin MARQUÉ est
 --  retiré aux profils Dispo qui n'en sont ni l'auteur ni Admin/GF. Aucun droit ajouté.
 -- LIMITES DÉCLARÉES : (i) un dépôt bureau d'avant le 07.11 sans auteur α : Admin/GF seulement, même
@@ -205,8 +209,9 @@ security definer
 set search_path = public, pg_temp
 as $$
 begin
-  if not public.app_state_datei_waise_an() then return null; end if;          -- AUS : rien
   begin
+    -- l'interrupteur se lit DANS le bloc protégé (relecture …rggu) : si app_config ne se lit pas, l'écriture passe
+    if not public.app_state_datei_waise_an() then return null; end if;        -- AUS : rien
     if new.key like 'file:%' or new.key like 'demo:file:%'
        or new.key in ('state:fileindex', 'demo:state:fileindex') or new.value is null then
       return null;
@@ -265,6 +270,9 @@ begin
   if position(v_anker in v_def) = 0 then
     raise notice 'WAISE : ancre AUS-06 absente dans app_state_lesbar, rien greffé (la marque existe, la lecture ne change pas)';
     return;
+  end if;
+  if (length(v_def) - length(replace(v_def, v_anker, ''))) / length(v_anker) <> 1 then   -- remarque A.mig …jj8a
+    raise exception 'WAISE : ancre AUS-06 présente plusieurs fois dans app_state_lesbar, greffe refusée';
   end if;
   execute replace(v_def, v_anker, 'public.app_state_datei_waise_urteil(p_key) /* WAISE 13.11 */, ' || v_anker);
 end

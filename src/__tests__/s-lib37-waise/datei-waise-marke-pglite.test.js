@@ -170,6 +170,24 @@ describe("A2' · le trigger de démarque", () => {
     expect(await markiert(mit, "alpha")).toBe(true);
     await mit.query("delete from public.app_state where key = 'state:aus_probe'");   // nettoyage du banc (monde local)
   });
+  it("⑤ même si l'interrupteur ne se lit pas (app_config illisible), l'écriture passe", async () => {
+    await mit.exec("alter function public.app_state_datei_waise_an() rename to app_state_datei_waise_an_weg");
+    try {
+      expect(await code(mit.query("insert into public.app_state (key, value, version) values ('state:panne_schalter', '[1]', 1)"))).toBe("ok");
+    } finally { await mit.exec("alter function public.app_state_datei_waise_an_weg() rename to app_state_datei_waise_an"); }
+  });
+  it("⑧ une ancre AUS-06 en DOUBLE fait refuser la greffe (exception, rien posé)", async () => {
+    const d = (await mit.query("select pg_get_functiondef('public.app_state_lesbar(text)'::regprocedure) d")).rows[0].d;
+    const ohne = d.replace("public.app_state_datei_waise_urteil(p_key) /* WAISE 13.11 */, ", "");
+    const anker = "public.app_state_lese_rest_urteil(p_key) /* 20261111429500 AUS-06 */";
+    await mit.exec("begin");
+    try {
+      await mit.exec(ohne.replace(anker, anker + ", " + anker));
+      expect(await code(mit.exec(MIG_SQL))).not.toBe("ok");
+    } finally { await mit.exec("rollback"); }
+    const d2 = (await mit.query("select pg_get_functiondef('public.app_state_lesbar(text)'::regprocedure) d")).rows[0].d;
+    expect(d2).toBe(d);
+  });
   it("⑤ une erreur dans la démarque ne fait JAMAIS tomber l'écriture", async () => {
     await schalter(mit, true);
     await mit.exec("alter table public.app_state_datei_waise rename to app_state_datei_waise_weg");

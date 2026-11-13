@@ -46,6 +46,14 @@ Vérifier en lecture seule : `select extname from pg_extension where extname = '
 - absent : on ne l'installe PAS ; appel service_role depuis une tâche planifiée existante.
 Ce fichier ne planifie rien.
 
+## Avant la pose (A.mig …jj8a, chef-serveur-2 …rggu)
+- Prod, lecture seule : `select md5(prosrc), prosrc like E'%\r%' from pg_proc where oid = 'public.app_state_lesbar(text)'::regprocedure;`
+  → attendu `72ecdaf9685a11c83615622047a6b7c2 | f`. Si la valeur diffère : NE PAS POSER, prévenir A.mig.
+- Les déclencheurs d'app_state passent de 94 à 95 (`trg_97_app_state_datei_waise_demarque`) : la sonde-37 l'attend.
+- Ancre AUS-06 en double → la migration lève une EXCEPTION et rien n'est posé.
+- (α) suppose `storage.objects.name` = la clé app_state « file:… ». Si le nom diffère, owner reste null et l'accès revient à
+  Admin/GF seulement (sens sûr). À vérifier sur le staging en lisant `markiert_ohne_autor`.
+
 ## Allumer
 Ordre : migration en prod (AUS) → calcul sur le staging → lecture AGRÉGÉE (`markiert` ≤ 13, `markiert_ohne_autor`) →
 EIN staging + preuve par profil → prod, avec sonde avant et après.
