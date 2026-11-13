@@ -11,7 +11,7 @@
 //  Testable sans React ni base.
 // ============================================================
 import { clean, slug, emLow } from "../../lib/format.js";
-import { isoDay } from "../../lib/dates.js"; import { schalterAn } from "../../data/backendFlag.js";   // AUDIT2-1113 A2-gestes-10
+import { isoDay } from "../../lib/dates.js";
 // S62 (05.09) — le libellé allemand d'un profil de bureau, et le prénom dont
 // l'écran fabrique sa clé de signature. Deux constantes pures : `roles.js` ne
 // tire que `format.js`, il n'entre donc aucune base ni aucun React ici.
@@ -674,9 +674,10 @@ export function maGelesenAnzahl(anschlag, lesungen, quellen = {}) {
 // est chargé et non vide : un rôle sans titulaire n'est plus visé. « master » reste toujours visé (le compte du
 // propriétaire n'est pas forcément dans l'annuaire). Fiche : docs/schalter/anschlaege-nur-besetzte-rollen.md.
 export const NUR_BESETZTE_ROLLEN_SCHALTER = "anschlaege:nur_besetzte_rollen";
+// L'interrupteur est lu par l'APPELANT (SchwarzesBrett.jsx) et voyage dans `quellen.nurBesetzteRollen` : ce module
+// reste pur (sans import de la carte des interrupteurs), comme le reste de logic.js.
 function besetzteRollen(quellen) {
-  let an = false; try { an = schalterAn(NUR_BESETZTE_ROLLEN_SCHALTER); } catch { an = false; }
-  if (!an) return null;
+  if (!(quellen && quellen.nurBesetzteRollen === true)) return null;
   const profile = dispoProfile(quellen || {});
   if (!profile.length) return null;
   return new Set(["master", ...profile.map((p) => p.drole)]);

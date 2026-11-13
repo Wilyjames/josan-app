@@ -1,6 +1,6 @@
 # Interrupteur `read_from["anschlaege:nur_besetzte_rollen"] = "an"` (M1.a2-gestes, AUDIT2-1113 A2-gestes-10)
 
-13.11.2026. Aucune migration : la règle vit dans le client (`src/modules/anschlaege/logic.js`, `besetzteRollen`).
+13.11.2026. Aucune migration : la règle vit dans le client (`src/modules/anschlaege/logic.js`, `besetzteRollen`) ; l’interrupteur est lu par `SchwarzesBrett.jsx`, qui pose `nurBesetzteRollen: true` dans les quellen (les autres lecteurs de `anschlagEmpfaenger` restent AUS).
 Faute : `docs/AUDIT2-1113/a2-gestes.md` A2-gestes-10 (moyenne, plausible).
 Banc : `src/__tests__/audit2-1113/a2-gestes/a2-gestes-10-brett-besetzte-rollen.test.js` (AUS = aujourd'hui ; EIN = rôles vides écartés ; sans annuaire = aujourd'hui).
 État : **AUS partout**. AUS = la prod d'aujourd'hui, au bit près (`besetzteRollen` rend `null`, la boucle des rôles est inchangée).

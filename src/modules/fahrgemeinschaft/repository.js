@@ -133,7 +133,7 @@ const _roh = {
     // Grund (l'objectif : pas de véhicules inutiles).
     const schonDa = schonUnterwegs(alt, daten.datum, daten.baustelle, null);
     if (schonDa > 0 && !String(daten.mehrfahrzeugGrund || "").trim())
-      throw new Error(MEHRFAHRZEUG_PFLICHT); { const mitFg = [...alt, ...await fgDesTages(daten.datum)]; const belegt = belegungsFehler(mitFg, daten, { fahrzeuge: daten.fahrzeuge }) || fahrerSitztSchon(mitFg, daten, null); if (belegt) throw new Error(belegt); }   // PR-dispo-c-01/02 : une voiture, un conducteur, une Fahrt à la fois — sur la liste FRAÎCHE
+      throw new Error(MEHRFAHRZEUG_PFLICHT); { const mitFg = [...alt, ...await fgDesTages(daten.datum)]; const belegt = belegungsFehler(alt, daten, { fahrzeuge: daten.fahrzeuge }) || fahrerSitztSchon(mitFg, daten, null); if (belegt) throw new Error(belegt); }   // PR-dispo-c-01/02 : une voiture, un conducteur, une Fahrt à la fois — sur la liste FRAÎCHE
     const f = { id: rid(), datum: daten.datum, baustelle: daten.baustelle,
       abfahrtOrt: daten.abfahrtOrt || "", abfahrtZeit: daten.abfahrtZeit || "",
       // Bloc 25 : la DESTINATION est un champ propre (défaut : la Baustelle).
@@ -208,7 +208,7 @@ const _roh = {
     // Même raison que le véhicule : une règle posée à la seule création se
     // contourne par une modification. Changer la destination ou le jour, c'est
     // se poser la question du deuxième véhicule pour la PREMIÈRE fois.
-    if (patch && ["fahrzeugId", "fahrerId", "datum", "abfahrtZeit"].some((k) => k in patch && patch[k] !== f[k])) { const mitFg = [...alt, ...await fgDesTages(neu.datum)]; const belegt = belegungsFehler(mitFg, neu, { ausserId: id, fahrzeuge: patch.fahrzeuge }) || fahrerSitztSchon(mitFg, neu, id); if (belegt) throw new Error(belegt); } if (patch && ("fahrerId" in patch || "fahrerName" in patch)) neu.mitfahrer = (neu.mitfahrer || []).filter((m) => !((neu.fahrerId && m.maId === neu.fahrerId) || (clean(neu.fahrerName) && gleicherName(m.name, neu.fahrerName))));   /* AUDIT2-1113 A2-gestes-05 : le nouveau Fahrer quitte la banquette, et ne roule pas ailleurs (Fahrt ou FG) */ if (patch && ("baustelle" in patch || "datum" in patch)) {   // PR-dispo-c-01/02 : « Fahrt bearbeiten » aussi (une voiture, un conducteur)
+    if (patch && ["fahrzeugId", "fahrerId", "datum", "abfahrtZeit"].some((k) => k in patch && patch[k] !== f[k])) { const mitFg = [...alt, ...await fgDesTages(neu.datum)]; const belegt = belegungsFehler(alt, neu, { ausserId: id, fahrzeuge: patch.fahrzeuge }) || fahrerSitztSchon(mitFg, neu, id); if (belegt) throw new Error(belegt); } if (patch && ("fahrerId" in patch || "fahrerName" in patch)) neu.mitfahrer = (neu.mitfahrer || []).filter((m) => !((neu.fahrerId && m.maId === neu.fahrerId) || (clean(neu.fahrerName) && gleicherName(m.name, neu.fahrerName))));   /* AUDIT2-1113 A2-gestes-05 : le nouveau Fahrer quitte la banquette, et ne roule pas ailleurs (Fahrt ou FG) */ if (patch && ("baustelle" in patch || "datum" in patch)) {   // PR-dispo-c-01/02 : « Fahrt bearbeiten » aussi (une voiture, un conducteur)
       const schonDa = schonUnterwegs(alt, neu.datum, neu.baustelle, id);
       if (schonDa > 0 && !String(neu.mehrfahrzeugGrund || "").trim())
         throw new Error(MEHRFAHRZEUG_PFLICHT);
@@ -1869,7 +1869,8 @@ if (typeof nachPruefungTor === "function") {
 //  AUDIT2-1113 · A2-gestes-01 / -05 — UNE PERSONNE, UNE VOITURE PAR JOUR, QUEL QUE SOIT LE REGISTRE.
 //  Les Fahrten (FAHRG_KEY) et les FG confirmées (FAHRGN_KEY) sont lues comme une seule réalité par les
 //  écrans (`fgAlsFahrten`) ; les portes d'écriture, elles, ne regardaient que leur propre registre.
-//  La FG d'un MÊME conducteur reste « la même voiture » (même exception que G-01).
+//  La FG d'un MÊME conducteur reste « la même voiture » (même exception que G-01, et banc vt10f-g4 ③ : la Fahrt du
+//  conducteur d'une FG confirmée se crée) : seul le PASSAGER d'une autre voiture ne devient pas Fahrer.
 // ============================================================
 async function fgDesTages(datum) {
   if (!datum) return [];
