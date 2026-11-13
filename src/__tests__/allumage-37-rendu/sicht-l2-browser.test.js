@@ -2,7 +2,8 @@
 //  M1.allumage (13.11.2026, programme complet …eq1n) — CONTRÔLE VISUEL des clés L2/L3 qui ont déjà un écran dans rendu-37.
 //  Clés (défaut) : verwaltung:kosten_archiviert (303), material:stueck_familien (318), kraftstoff:ma_nachtraeglich (314),
 //  ma:arbeitsunfall + arbeitsunfall:foto_nur_verbandbuch (313, 313-verbandbuch, 324), verlauf:archiv_tabelle (310), plansperre (321).
-//  Autre lot : SICHT_NR="nr,nr" et SICHT_SCHL="k=v,k=v" (même forme que --nur / --schluessel). Arbre = tête de prod + bancs.
+//  Autre lot : SICHT_NR="nr,nr" et SICHT_SCHL="k=v,k=v" (même forme que --nur / --schluessel) ; SICHT_WELT=1 = monde --welt-cles
+//  (ex. l.9 : SICHT_WELT=1 SICHT_NR=B9-brett SICHT_SCHL=anschlaege:nur_besetzte_rollen=an). Arbre = tête de prod + bancs.
 //  Matrice : 390 et 1440 px × clair et sombre ; AUS (relevé) puis EIN (jugé). Captures pleine page dans $BANK_TMP/sicht-37-bilder.
 //  Jugé sous EIN, ABSOLU (pas « neuf ») : écran ouvert, thème demandé appliqué, aucun bouton natif, aucun texte collé au bord
 //  d'une carte, focus visible, aucun débordement horizontal, élément de la clé présent, 0 sortie. Les défauts déjà là sous AUS
@@ -24,7 +25,7 @@ const NR = process.env.SICHT_NR ? process.env.SICHT_NR.split(",").map((x) => x.t
 const ZEICHEN = { "303": true, "313": true, "313-verbandbuch": true, "314": true, "324": true, "321": false };
 const MATRIX = [[390, false], [390, true], [1440, false], [1440, true]];
 const lauf = (args) => {
-  const aus = execFileSync(process.execPath, [SKRIPT, "--dist", DIST, "--bilder", BILDER, "--nur", NR.join(","), "--schluessel", SCHL, ...args],
+  const aus = execFileSync(process.execPath, [SKRIPT, "--dist", DIST, "--bilder", BILDER, "--nur", NR.join(","), "--schluessel", SCHL, ...(process.env.SICHT_WELT === "1" ? ["--welt-cles"] : []), ...args],
     { env: { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(VITEST|VITE_TEST|TEST$|NODE_ENV$|MODE$)/.test(k))), TZ: "Europe/Berlin" },
       encoding: "utf8", timeout: 1700000, maxBuffer: 1 << 26 });
   return JSON.parse(aus.split("\n").find((z) => z.startsWith("ERGEBNIS ")).slice("ERGEBNIS ".length));

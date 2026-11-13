@@ -173,6 +173,8 @@ if (process.argv.includes("--welt-cles")) {
   await kvSetz("state:dossiers", [{ id: "dos-bank1-1", faktId: "f-bank-1", nr: 1, stand: "offen", version: 1, profile: ["chefin"], woche: null,
     angelegtAm: "2026-11-12T08:00:00Z", fakt: { id: "f-bank-1", regel: "R7", text: "Prüfung offen – Gerüst", baustelle: "Baustelle Süd", besitzer: "chefin", schwere: "orange" },
     faktDa: true, fassungen: [], loesung: null, aufschub: null, entscheidungen: [], abschluss: null, weitergegebenAn: [], ketten: [], verlauf: [] }]);
+  await kvSetz("state:anschlaege", { items: [{ id: "an-bank-1", titel: "Aushang Bank (erfunden)", text: "Sicherheitsunterweisung am Montag 7 Uhr (erfunden).",
+    dateiName: null, dateiId: null, zielgruppe: "alle", gueltigBis: null, von: "Bank", vonRolle: "chefin", ts: "2026-11-12T08:00:00.000Z" }] });
   await kvSetz("state:verwaltung", { dokumentTypen: [{ id: "dt-bank-1", name: "Führungszeugnis", kategorie: "allgemein", warnungTage: 30 }],
     maDokumente: [{ id: "md-bank-1", mitarbeiterId: "fabian-nack", typId: "dt-bank-1", ausgestelltAm: "2026-01-10", ablaufAm: "2027-01-10" }], schulungen: [], kostenPositionen: [] });
 }
@@ -256,6 +258,10 @@ async function schirm(sitz, s) {
       const a = await klickWarten(page, st.wahl[0]); await warten(800);
       const b = await page.evaluate((t) => { const o = [...document.querySelectorAll('[role=option]')].find((x) => (x.textContent || "").trim().startsWith(t)); if (o) o.click(); return !!o; }, st.wahl[1]);
       r.schritte.push(`wahl ${st.wahl[0]} « ${st.wahl[1]} » ` + (a && b ? "✓" : "absent")); await warten(2000);
+    } else if (st.wenn) {
+      // [sélecteur, attribut, valeur, à cliquer] : clique seulement si l'attribut a cette valeur (ex. en-tête de Team replié : data-kopf="zu").
+      const ok = await page.evaluate(([q, at, w, k]) => { const e = document.querySelector(q); if (!e || e.getAttribute(at) !== w) return "déjà"; const b = document.querySelector(k); if (b) b.click(); return b ? "✓" : "absent"; }, st.wenn);
+      r.schritte.push(`wenn ${st.wenn[0]}[${st.wenn[1]}=${st.wenn[2]}] → ${st.wenn[3]} ${ok}`); await warten(1500);
     } else if (st.text) {
       const ok = await page.evaluate((t) => { const b = [...document.querySelectorAll("button, [role=button], summary, a, tr, li")].find((x) => (x.textContent || "").includes(t) && x.getBoundingClientRect().width > 0); if (b) b.click(); return !!b; }, st.text);
       r.schritte.push(`texte « ${st.text} » ` + (ok ? "✓" : "absent")); await warten(2000);
@@ -316,6 +322,10 @@ const SCHIRME_CLES = [
   { nr: "D5-monat", drole: "lohn", view: "lohnauto", wurzel: '[data-anker="lohnauto"]', zeichen: '[data-anker="verbunden"][data-objekt="monat"]', zeichenEin: true },
   { nr: "D5-dossier", drole: "chefin", view: "lage", vorher: [{ sel: '[data-anker="lage.dossiers.oeffnen"][data-stapel="offen"]' }, { sel: '[data-anker="dossiers.zeile"][data-dossier="dos-bank1-1"]' }],
     wurzel: '[data-anker="dossier.tor"]', zeichen: '[data-anker="verbunden"][data-objekt="dossier"]', zeichenEin: true },
+  // Programme complet l.9 (anschlaege:nur_besetzte_rollen) : Team › Schwarzes Brett de la chefin (darfVerwalten → compteur « x/y Disposition »),
+  // chemin du parcours P067-1a. L'élément est là sous AUS ET sous EIN (dans le monde de banc tous les rôles sont portés) : on juge l'écran.
+  { nr: "B9-brett", drole: "chefin", view: "showroom", vorher: [{ wenn: ["#komm-maquette #app", "data-kopf", "zu", '[data-anker="team.kopf.umschalten.liste"]'] }, { text: "Schwarzes Brett" }],
+    wurzel: '[data-anker="teamleiter-schwarzes-brett"]', zeichen: '[data-anker="teamleiter-schwarzes-brett"]', zeichenEin: null },
   { nr: "D5-dokument", drole: "verwaltung", view: "dokumente", vorher: [{ text: "Fabian Nack" }], wurzel: "body", zeichen: '[data-anker="verbunden"][data-objekt="dokument"]', zeichenEin: true },
 ];
 const ALLE = [...SCHIRME_CLES, ...SCHIRME, ...SCHIRME_334, ...SCHIRME_315, { ...SCHIRME.find((x) => x.nr === "326"), nr: "326-qm", drole: "qm" }];   // contrôle visuel : 326 vu aussi par QM
