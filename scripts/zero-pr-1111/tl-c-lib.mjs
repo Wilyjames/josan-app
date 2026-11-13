@@ -37,7 +37,7 @@ const CHROME = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium_headless_she
 
 export function bauen() {
   if (fs.existsSync(path.join(DIST, "index.html"))) return;
-  execSync(`npx vite build --outDir ${JSON.stringify(DIST)} --emptyOutDir`, { cwd: ROOT, stdio: ["ignore", "ignore", "inherit"],
+  execSync(`node node_modules/vite/bin/vite.js build --outDir ${JSON.stringify(DIST)} --emptyOutDir`, { cwd: ROOT, stdio: ["ignore", "ignore", "inherit"],
     env: { ...process.env, NODE_ENV: "production", VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" } });
 }
 
