@@ -294,3 +294,13 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 05:35:50Z M1 : PROD L00-marge : wirtschaft:marge_rechnung = ein (hotfix marge demandé par le propriétaire). err24 avant (0,15 h) : 0. Retour : value - 'wirtschaft:marge_rechnung'.
 - 05:30:01Z M1 : STAGING, retrait de plan:treffpunkt_nur_uk_kraft et stunden_ohne_plan_write (sortis de C4, en D ; Q10/Q11 dans passation/A/allumage/RESULTATS-Q10-11-1113.md).
 - 05:52Z M1 : PROD stamm:faul = an (preuve nav37 9/9) et lot C1-LN-droits (RETRAITS) : ln.box_manuell_nur_ln = an, ln_einreichen_streng = ein, chantier:foto_eigen = an ; umlauf_natur DÉJÀ. err24 avant : prod et staging 0,3 h = 0. Qui perd quoi : les profils hors domaine ln n'ont plus de « Box manuell » (le dépôt LN reste) ; un compte bureau sans fiche MA ni ln.bearbeiten ne peut plus déposer de LN hors Sakra (usage sur 60 jours = 0) ; foto:<maId> exige mitarbeiter.write, et foto:d:<email> est réservé à son titulaire ou à sonder.vollzugriff. Retour : zurueck_sql. err24 à 05:58Z, puis C3.
+- 06:01:19Z M1 : PROD lot C3-vues (RETRAITS DE VUE), 8 clés. err24 avant (0,2 h) : 0. INTERDIT de 23:30Z (lohn_verdeckt avant 431410) levé : 20261112431410 est posée en prod (lue à 06:00Z). Qui perd quoi :
+  - verlauf:lohn_verdeckt : un rôle sans lohn.betraege_lesen ne voit plus les montants de paie dans le Verlauf ;
+  - verlauf:lohnsatz_maske : seuls Admin, GF et Lohn voient encore les taux horaires dans le Verlauf ;
+  - verlauf_richtigstellung_recht : qui ne lit pas tout le journal ne peut plus faire de Richtigstellung (usage sur 60 jours = 0) ;
+  - personalakte_datei_folgt : le fichier suit le droit sur la ligne state:personal… ;
+  - statistik:regeln_lesen : 0 lecteur client ;
+  - glocke:kraftstoff_geld_buero : les cloches Kraftstoff restent, mais sans montants, pour les sessions bureau hors des profils concernés ;
+  - smart.bilanz_lesen_recht : 11 profils ne lisent plus l'instantané Bilanz ;
+  - suche:ma_privat_nur_stamm : 10 profils ne trouvent plus l'adresse ni l'e-mail par la recherche.
+  Retour : zurueck_sql. err24 à 06:07Z, puis C4.
