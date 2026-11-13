@@ -1934,3 +1934,5 @@ html:not([data-theme=dark]) #komm-maquette#komm-maquette#komm-maquette.teamapp .
 #komm-maquette.teamapp .km-sakra-ma .mx-team .mx-comp input{height:var(--mx-ziel)}
 #komm-maquette.teamapp .km-sakra-ma .mx-team-sakra .mx-txt{overflow-wrap:anywhere}
 @media (min-width:64em){#komm-maquette.teamapp .km-sakra-ma .mx-team-sakra .mx-msgs{padding-inline:max(var(--sp-3),calc((100% - var(--mx-team-liste-b,560px)*1.5)/2))}}
+/* nav37b (sombre 1440) : le texte du bandeau « Angeheftet » sur la nuit — l'encre « sur nuit » de la palette, comme la bulle « me ». */
+#komm-maquette.teamapp .km-sakra-ma .mx-team-sakra .mx-cbar{color:var(--mx-auf-nacht)}
