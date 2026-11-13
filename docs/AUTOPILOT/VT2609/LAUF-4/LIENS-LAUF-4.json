@@ -1,6 +1,6 @@
 {
   "format": "liens-lauf-4/2",
-  "erzeugtAm": "2026-11-13T05:49:05.211Z",
+  "erzeugtAm": "2026-11-13T06:22:10.818Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -30606,7 +30606,7 @@
      },
      {
       "datei": "src/modules/dateien/SpeicherView.jsx",
-      "zeile": 110,
+      "zeile": 109,
       "einheit": "SpeicherView"
      },
      {
@@ -33363,7 +33363,7 @@
     "art": "lokal",
     "modus": "schreibt",
     "datei": "src/modules/dateien/SpeicherView.jsx",
-    "zeile": 110,
+    "zeile": 109,
     "ausdruck": "k"
    },
    {
@@ -34939,7 +34939,7 @@
     {"modul":"anschlaege","ecran":"SchwarzesBrett","datei":"src/modules/anschlaege/components/SchwarzesBrett.jsx","zeile":171,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/files.js#getFile"]},
     {"modul":"antraege","ecran":"AntragKarte","datei":"src/modules/antraege/components/SonstigeAntraegeBereich.jsx","zeile":163,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"aufruf","via":["src/lib/files.js#getFile"]},
     {"modul":"chat","ecran":"ChatAnhang","datei":"src/modules/chat/components/ChatAnhang.jsx","zeile":19,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/files.js#getFile"]},
-    {"modul":"dateien","ecran":"SpeicherView","datei":"src/modules/dateien/SpeicherView.jsx","zeile":57,"profile":["master","gf","lnb","qm"],"weg":"aufruf","via":["src/lib/files.js#getFile"]},
+    {"modul":"dateien","ecran":"SpeicherView","datei":"src/modules/dateien/SpeicherView.jsx","zeile":56,"profile":["master","gf","lnb","qm"],"weg":"aufruf","via":["src/lib/files.js#getFile"]},
     {"modul":"dateien","ecran":"FotoThumb","datei":"src/modules/dateien/components/BaustellenPostfach.jsx","zeile":229,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/files.js#getFile"]},
     {"modul":"dateien","ecran":"BaustellenPostfach","datei":"src/modules/dateien/components/BaustellenPostfach.jsx","zeile":864,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/files.js#getFile"]},
     {"modul":"datencenter","ecran":"DatencenterNachweisPaket","datei":"src/modules/datencenter/components/DatencenterNachweisPaket.jsx","zeile":47,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/files.js#getFileStand","src/lib/files.js#dateiEmpreinte","src/lib/dokument/nachweisPaket.js#nachweisPaketErstellen","src/modules/datencenter/nachweisPaketVorbereiten.js#nachweisPaketVorbereiten"]},
@@ -36055,7 +36055,7 @@
     {"modul":"chat","fonction":"_chatRepositoryRoh.archivieren","datei":"src/modules/chat/repository.js","zeile":1285,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/outboxIdb.js#outboxIdbAn","src/lib/storage.js#sSet"]},
     {"modul":"chat","fonction":"_chatRepositoryRoh.reaktivieren","datei":"src/modules/chat/repository.js","zeile":1300,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/outboxIdb.js#outboxIdbAn","src/lib/storage.js#sSet"]},
     {"modul":"chat","fonction":"_chatRepositoryRoh.bloeckeVerschieben","datei":"src/modules/chat/repository.js","zeile":1493,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/outboxIdb.js#outboxIdbAn","src/lib/storage.js#sSet"]},
-    {"modul":"dateien","ecran":"SpeicherView","datei":"src/modules/dateien/SpeicherView.jsx","zeile":73,"profile":["master","gf","lnb","qm"],"weg":"aufruf","via":["src/lib/outboxIdb.js#outboxIdbAn","src/lib/storage.js#sSet","src/lib/files.js#dateiEntfernen"]},
+    {"modul":"dateien","ecran":"SpeicherView","datei":"src/modules/dateien/SpeicherView.jsx","zeile":72,"profile":["master","gf","lnb","qm"],"weg":"aufruf","via":["src/lib/outboxIdb.js#outboxIdbAn","src/lib/storage.js#sSet","src/lib/files.js#dateiEntfernen"]},
     {"modul":"dateien","ecran":"AktionenPanel","datei":"src/modules/dateien/components/BaustellenPostfach.jsx","zeile":363,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/outboxIdb.js#outboxIdbAn","src/lib/storage.js#sSet","src/lib/files.js#saveFile"]},
     {"modul":"dateien","fonction":"_lohnExportRepositoryRoh.hinterlegen","datei":"src/modules/dateien/lohnexport.js","zeile":378,"profile":["master","gf","lohn","qm"],"weg":"aufruf","via":["src/lib/outboxIdb.js#outboxIdbAn","src/lib/storage.js#sSet"]},
     {"modul":"dateien","fonction":"_dateienRepositoryRoh.statusSetzen","datei":"src/modules/dateien/repository.js","zeile":145,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/outboxIdb.js#outboxIdbAn","src/lib/storage.js#sSet"]},
