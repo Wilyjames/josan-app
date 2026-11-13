@@ -1,0 +1,11 @@
+Express LN papier @c97ac90542 — résultats de chef-37 (sous le piège, 0 sortie)
+m00 (a6c82653, 400 fichiers) : Test Files  2 failed | 398 passed (400)
+ FAIL  |baenke| src/__tests__/audit-gesten-und-gardes.test.js
+ FAIL  |baenke| src/__tests__/audit-knopf-ohne-grund.test.js
+m01 (acc1ac28, 400 fichiers) : Test Files  400 passed (400)
+m02 (6a5b9838, 400 fichiers) : Test Files  400 passed (400)
+m03 (f7922ce4, 400 fichiers) : EN COURS au moment de l'archivage (04:55Z) — À REJOUER
+bancs à part (wortlaut-459 ×2, k1676, ohne-plantag, ln-liegt-vor + 6 LN) : 11/11, 77/77 verts
+écartés par t34-a, joués par chef-37 : parcours-015 ×2 + qcm-f8 : 3/3, 29/29 verts
+m04 (4c4bdb80, 400 fichiers) : NON JOUÉ — À JOUER
+Reste aussi : t34-a moitie-0-fin.txt (b39d7d87, 1980, lancé 04:45Z, fin prévue 05:03Z) ; nav37 nav-exclus.txt (ea1a0159, 246) + 3 v10 (be-semoire, ein-bericht, porte-baum), fin prévue 05:00Z. moitie-1 (388cfe84) : VERT chez t34-a (3354/3354, r3638 banc de temps, vert seul sur tête et ee18).
