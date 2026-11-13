@@ -49,7 +49,7 @@ import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark
 // neuf : ce module importe déjà `fuhrpark/repository.js`, qui importe déjà
 // `fuhrpark/logic.js`.
 import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../fuhrpark/logic.js";
-import { schichtBereitsFreigegeben, fahrtenDerAnfrage, fahrtenEinreichenFehler, fahrtenFreigabeFehler, fahrtenFreigegebenDer, fahrtenText, DOPPEL_FREIGABE_FEHLER, anfrageZeitpunkt, rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, freigabeStand, freigabeZielFehler, freigabeZieleAusserhalb, rueckforderungBetrag, belegBasis, zuordnungMitStatus } from "./logic.js"; import { sSeriell } from "../../lib/storage.js"; // 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file (`zuordnungAendern`, fin de fichier)
+import { schichtBereitsFreigegeben, fahrtenDerAnfrage, fahrtenEinreichenFehler, fahrtenFreigabeFehler, fahrtenFreigegebenDer, fahrtenText, DOPPEL_FREIGABE_FEHLER, anfrageZeitpunkt, rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, freigabeStand, freigabeZielFehler, freigabeZieleAusserhalb, rueckforderungBetrag, belegBasis, zuordnungMitStatus, istGenehmigt } from "./logic.js"; import { sSeriell } from "../../lib/storage.js"; // 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file (`zuordnungAendern`, fin de fichier)
 import { belegverlustPruefung } from "./plausibilitaet.js"; import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
 // Clauses 416 et 419 : la porte du motif hors planning (liste fermee, Sonstiges
 // avec un mot) et le seuil de l alerte de la semaine.
@@ -2766,8 +2766,8 @@ const _kraftstoffRepositoryRoh = {
     // une). Comme partout : sans `rolle`, rien n est juge.
     const rfRA = entscheidungsRechtFehler(rolle, schreibRechte);
     if (rfRA) throw new Error(rfRA);
-    const S = norm(await sGet(FUELREQ_KEY, null));
-    if ((S.rueckzahlungen || []).some((r) => r.anfrageId === anfrageId && r.status === "offen"))
+    const S = norm(await sGet(FUELREQ_KEY, null)); const rgAn = rueckzahlungNurGenehmigtAn(readFromKarte());   // D4 rueckzahlung-garde (train 39, ex-201000, preuve ACCEPTÉ 54d382bcd) : sous read_from["kraftstoff:rueckzahlung_nur_genehmigt"] = "an" ; AUS (défaut) : rien ne change
+    if ((S.rueckzahlungen || []).some((r) => (rgAn ? (r && r.anfrageId === anfrageId && r.status !== "storniert") : (r.anfrageId === anfrageId && r.status === "offen"))))   // D4 (T2, C1) sous EIN : une Anfrage, UNE Rückforderung tant qu elle n est pas storniert (= écran rueckzahlungsFaelle « schon », = serveur trg_12)
       throw new Error("Rückzahlung bereits angefordert");
     // 17.09.2026 (Gate Sweep ④) — réclamer un remboursement pose un montant
     // dû dans le mois de la demande, et sa suite (`rueckzahlungErledigt`)
@@ -2777,7 +2777,7 @@ const _kraftstoffRepositoryRoh = {
     // n importe quel mois, ferme compris. Une reclamation se rattache toujours
     // a une demande : si elle manque, on ne devine pas son mois, on refuse.
     const aRueck = (S.anfragen || []).find((x) => x.id === anfrageId) || null;
-    if (!aRueck) throw new Error("Anfrage nicht gefunden");
+    if (!aRueck) throw new Error("Anfrage nicht gefunden"); if (rgAn && !istGenehmigt(aRueck.status)) throw new Error(RUECKZAHLUNG_NUR_GENEHMIGT_TEXT + " (Status " + (aRueck.status || "–") + ")");   // D4 (e4rr) sous EIN : l écran ne propose que les Anfragen genehmigt ; la porte et le serveur (trg_12) aussi
     await monatsTor(monatDerAnfrage(aRueck));
     const neu = { id: uid(), anfrageId, maId: maId || null, maName: maName || null,
       betrag: Math.round((+betrag || 0) * 100) / 100, grund: grund || null,
@@ -3657,4 +3657,4 @@ async function wocheArchivierenTor({ week, woche, heuteIso, akteur = null, akteu
 }
 // FAUTE-KRAFTSTOFF-02 (audit ba-01, 12.11.2026) — interrupteur, AUS par défaut : sous « an », belegEinreichen refuse la transaction d'un autre Mitarbeiter.
 export const BELEG_NUR_EIGENE_SCHALTER = "kraftstoff:beleg_nur_eigene"; export const BELEG_NUR_EIGENE_TEXT = "Diese Tankzahlung gehört zu einer anderen Anfrage — den Tankbeleg nur für die eigene Anfrage hochladen.";
-export function belegNurEigeneAn(karte) { return !!karte && typeof karte === "object" && karte[BELEG_NUR_EIGENE_SCHALTER] === "an"; }
+export function belegNurEigeneAn(karte) { return !!karte && typeof karte === "object" && karte[BELEG_NUR_EIGENE_SCHALTER] === "an"; } export const RUECKZAHLUNG_NUR_GENEHMIGT_SCHALTER = "kraftstoff:rueckzahlung_nur_genehmigt"; export const RUECKZAHLUNG_NUR_GENEHMIGT_TEXT = "Rückzahlung nur für eine genehmigte Anfrage"; export function rueckzahlungNurGenehmigtAn(karte) { return !!karte && typeof karte === "object" && karte[RUECKZAHLUNG_NUR_GENEHMIGT_SCHALTER] === "an"; }   // D4 rueckzahlung-garde (train 39) : AUS par défaut
