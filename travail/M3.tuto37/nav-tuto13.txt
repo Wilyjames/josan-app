@@ -1,0 +1,13 @@
+Tutoriel 13 chapitres — m3/tutorial-13-39-1113 (tête locale 3fa96c78a4, poussée après jeton M4)
+Rejeu à l'écran demandé à nav37 : outil src/__tests__/mod-tutorial-1111/rejouer-les-chapitres.mjs (vite 5199 ; MOBIL=1 pour 360).
+Tailles : 360, 820, 1440 (clair et sombre pour 390/1440 si contrôle visuel).
+Chapitres (attendu : 0 étape « nicht auf dem Bildschirm ») :
+- fuhrpark : fp-fahrzeuge, fp-protokolle
+- verwaltung : vw-nachweis-erfassen, vw-nachweis-pruefen
+- teamleiter : tl-abweichungen-lesen, tl-durchfuehrung-pruefen, tl-lnw-vorbereiten
+- lohn : lohn-abweichung-klaeren, lohn-stunden-pruefen
+- statistiker : st-beitraege, st-reihen
+- projektmanager : pm-machbarkeit
+- einsatzleiter : el-planungsassistent (surtout 360 : étape « oeffnen » ouvre le tiroir ; « Zeig es mir » doit ouvrir le tiroir par la ligne)
+Écrans changés : Planungsassistent (ligne du téléphone : attribut data-tut-tipp, aucun changement visible) ; aucun CSS, aucun App.jsx/styles.js.
+Pas d'interrupteur : rien n'est retiré (ni droit ni vue) ; seules les données des chapitres et le geste « Zeig es mir » changent.
