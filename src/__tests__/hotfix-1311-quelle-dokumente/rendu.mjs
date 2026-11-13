@@ -7,9 +7,9 @@
 //    node src/__tests__/hotfix-1311-quelle-dokumente/rendu.mjs --dist <dir> [--neu-bauen] [--bilder <dir>]
 //         --drole mitarbeiter|master [--breite 390] [--dunkel]
 //
-//  LA PANNE INJECTÉE : la PREMIÈRE requête qui peut faire tomber sGet("state:dokumente") répond 503
+//  LA PANNE INJECTÉE (corrigée nav37b d6au, kq8n) : toute requête qui peut faire tomber sGet("state:dokumente") répond 500
 //  (GET /rest/v1/app_state … key=eq.state:dokumente, ou POST /rpc/app_state_eigen_lesen avec p_key
-//  state:dokumente) ; toutes les suivantes passent. Rend une ligne « ERGEBNIS {json} » :
+//  state:dokumente ; seule ou en lot), toute la session ; chez le MA, la porte des têtes tombe d'abord une fois. Rend une ligne « ERGEBNIS {json} » :
 //  gefallen (requêtes tombées), dokAnfragen, band (texte des .off-leiste), thema, fremd, konsole.
 // ============================================================
 import fs from "node:fs";
@@ -58,10 +58,13 @@ const browser = await chromium.launch({ args: ["--no-sandbox", `--host-resolver-
 const DOK = /state(:|%3A)dokumente(?![\w:])/i;
 // nav37b d6au : une sonde de version (select=version,updated_at) tombe sans bande (sKopf rend null) — on ne vise que la VALEUR.
 const kannFallen = (methode, url, body) =>
-  (methode === "GET" && /\/rest\/v1\/app_state\?/.test(url) && /key=eq\.state(:|%3A)dokumente(&|$)/i.test(url) && /[?&]select=[^&]*value/i.test(url))
+// nav37b kq8n : postgrest-js REJOUE seul un GET en 503/520 (RETRYABLE_STATUS_CODES) — la 2e tentative passait, rien ne tombait.
+// La panne est donc un 500 (non rejoué), sur TOUTE lecture de la valeur de la clé, seule (eq) ou en lot (in.(…)), toute la session :
+// une lecture en lot qui tombe se relit clé par clé (storage.js#sGetViele) ; seule state:dokumente retombe.
+  (methode === "GET" && /\/rest\/v1\/app_state\?/.test(url) && /key=(eq\.state(:|%3A)dokumente(&|$)|in\.[^&]*state(:|%3A)dokumente)/i.test(url) && /[?&]select=[^&]*value/i.test(url))
   || (methode === "POST" && /\/rest\/v1\/rpc\/app_state_eigen_lesen(\?|$)/.test(url) && DOK.test(String(body || "")));
 // nav37b d6au : le MA ne lit JAMAIS la ligne tant que ses portes répondent (maKatalog.js) ; la ligne n'est lue qu'en REPLI,
-// quand la porte des têtes échoue (dokumentAblage.liste → sGet). On fait donc tomber UNE fois la porte des têtes (503),
+// quand la porte des têtes échoue (dokumentAblage.liste → sGet). On fait donc tomber UNE fois la porte des têtes (500),
 // comme une porte surchargée en prod, puis la première lecture de la valeur. Côté Dispo : rien de plus.
 const TUER = /\/rest\/v1\/rpc\/dokumente_(wahlkoepfe_lesen|ma_koepfe_lesen|wahlkoepfe_seit|ma_koepfe_seit)(\?|$)/;
 
@@ -93,11 +96,11 @@ try {
     if (angemeldet && /\/rest\/v1\/rpc\//.test(url) && out.rpc.length < 200) out.rpc.push(url.replace(FAKE + "/rest/v1/rpc/", "").split("?")[0]);
     if (angemeldet && !tuerGefallen && r.method() === "POST" && TUER.test(url)) {
       tuerGefallen = true; out.tuerFall.push(url.replace(FAKE, "").slice(0, 140));
-      return route.fulfill({ status: 503, headers: { "content-type": "application/json", "access-control-allow-origin": "*" }, body: JSON.stringify({ message: "Service Unavailable (banc, porte)" }) });
+      return route.fulfill({ status: 500, headers: { "content-type": "application/json", "access-control-allow-origin": "*" }, body: JSON.stringify({ message: "Service Unavailable (banc, porte)" }) });
     }
-    if (angemeldet && !schonGefallen && kannFallen(r.method(), url, body)) {
+    if (angemeldet && kannFallen(r.method(), url, body)) {
       schonGefallen = true; out.gefallen.push(r.method() + " " + url.replace(FAKE, "").slice(0, 140));
-      return route.fulfill({ status: 503, headers: { "content-type": "application/json", "access-control-allow-origin": "*" }, body: JSON.stringify({ message: "Service Unavailable (banc)" }) });
+      return route.fulfill({ status: 500, headers: { "content-type": "application/json", "access-control-allow-origin": "*" }, body: JSON.stringify({ message: "Service Unavailable (banc)" }) });
     }
     let antwort;
     try { antwort = await rest.behandeln({ method: r.method(), url, headers: r.headers(), body }); }
@@ -123,6 +126,7 @@ try {
   } else {
     out.wurzel = await page.waitForSelector("main.main .content", { timeout: 20000 }).then(() => true).catch(() => false);
   }
+  void schonGefallen;
   // La chute doit avoir eu lieu ; sinon on la provoque une fois de plus par un aller-retour d'écran (sans rien deviner).
   for (let i = 0; i < 3 && !out.gefallen.length; i++) {
     if (DROLE === "mitarbeiter") { await klick('[data-anker="ma-tab-heute"]'); await warten(2500); await klick('[data-anker="ma-tab-plan"]'); }
