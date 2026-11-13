@@ -150,5 +150,6 @@ s-methode @1f154915b2 · ba-19 AU v2 @e843f51ae0 · T15 ba-24 @089c43b328 · T19
 ## MISE À JOUR 07:58Z — a/train37-1113 @6ecb5c43bf
 MONTÉS EN PLUS (12) : T35 @3767d5a0e4 · T39 @58f7132906 · M3-L09 aup-uk-03 @f263457763 · ba-21 juge de la pièce @1d9eacaad1 · T51 ba-23 @263f5914c0 · s-chat37 @2b4ef7e3d4 · s-lib37 @30551c3e8f · s-rouges37 @9c6995d749 · G20 ba-20 @9e1c2b5e86 (432270) · T04 v2 ba-12 @d1b9158369 (432230 ; gate-sweep.json régénéré par chef-37 au gel) · s-droits37 @6a9f4dd36f (418650 v3, 431400).
 TOTAL MONTÉS : 37.
-BLOQUÉS : s-noms37 @aaba581c00 (réécrit 6 ORAKEL-*.json, interdit ; …dd9e) · s-wagons37b @c73b739f6a (401800/401810/401820 T18 hors FILE-37 v5 : OUI A.mig + M1).
+BLOQUÉS : s-noms37 @aaba581c00 (réécrit 6 ORAKEL-*.json, interdit ; …dd9e ; blocage confirmé M1). s-wagons37b @c73b739f6a : T18 → 38 (M1 07:33Z, porteur M1.a2-gestes) ; le wagon revient SANS 401800/401810/401820.
 REGISTRE (au gel, OUI M1 demandé) : c-eventlog ⑤ compte des déclencheurs 94 → 97 ; t12-etat-cible : gardes neuves en AUS dans ETAT-CIBLE.json. Rouges par accumulation sur la tête, pas la faute d'un wagon.
+| T18 sauvegardes (401800, 401810, 401820) | M1 07:33Z : → 38, porteur M1.a2-gestes (m1/t18-sicherung-1113, heure de Berlin à corriger) |
