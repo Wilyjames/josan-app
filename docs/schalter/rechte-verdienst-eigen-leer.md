@@ -1,6 +1,6 @@
 # Interrupteur `rechte:verdienst_eigen_leer` — le standard de `sonder.verdienst_eigen` devient vide (FAUTE-A2-droits-03)
 
-M2.a2-droits (audit 2, 13.11.2026), porté par M2.s-droits37 sur ordre de M1. Client seul, aucune migration.
+M2.a2-droits (audit 2, 13.11.2026), porté par M2.s-droits37 sur ordre de M1. Interrupteur : client seul. Texte (partie 2) : migration 20261113432540, sans interrupteur.
 **Position par défaut : AUS.** A ou M1 l'allume après la preuve (staging d'abord, contrôle avant et après).
 
 ## Le défaut
@@ -16,11 +16,18 @@ La décision ② du propriétaire (`20261028030100`, hors prod) dit : le Mitarbe
 
 La table `role_permissions` ne change pas (aucune écriture, aucune migration).
 
-Label et erklaerung (« — ohne Wirkung ») : PAS dans ce wagon. L'écran les lit dans la table `rechte_katalog`
-(`katalogZusammen`, `src/lib/rechte.js` : la ligne serveur passe avant le code) et le bloc W4 de `20261028030000`
-doit rester byte-égal au code (`scripts/w4/rechte-saat.mjs`, banc w4-rechte-einheit). Leur correction demande une
-migration (`update public.rechte_katalog set label …, erklaerung …`) et une entrée « après W4 » dans le générateur,
-comme `STANDARD_NACH_W4` : DEMANDE à M1 et A.mig.
+## Label et erklaerung (partie 2) — SANS interrupteur
+| Partie | Avant | Après |
+|---|---|---|
+| label | « Eigenen Verdienst in € sehen (Mitarbeiter-App) » | « … — ohne Wirkung » |
+| erklaerung | « Der Mitarbeiter sieht in seiner App die Euro-Beträge seines eigenen Verdienstes. » | « Ohne Wirkung : kein Bildschirm liest dieses Recht. Der Mitarbeiter sieht keine eigenen €-Beträge. » |
+
+**Attention : ce texte s'affiche DÈS LA POSE, interrupteur AUS ou AN.** C'est du texte, pas un droit : il ne dépend PAS de
+`rechte:verdienst_eigen_leer`. Ne pas le prendre pour un effet de l'interrupteur (remarque s-lib37, relecture wgtz).
+Il est porté par la migration `20261113432540_m2_verdienst_eigen_ohne_wirkung.sql` (table `rechte_katalog`, que l'écran lit :
+`katalogZusammen`, `src/lib/rechte.js`) et par `src/lib/rechteKatalog.js` ; le bloc W4 de `20261028030000` reste byte-égal
+grâce à `TEXT_NACH_W4` (`scripts/w4/rechte-saat.mjs`). Numéro et relecture A.mig (nabj, 3a3y). Retour arrière : le ROLLBACK
+de l'en-tête de la migration (texte d'avant).
 
 ## Qui perd quoi (AN)
 | Profil | Perd | Effet visible |
