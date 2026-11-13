@@ -150,3 +150,6 @@
 - 13.11 04:10Z · M2 · FAUTE-A2-partiels-04 (ma : tout wirk.zaehlt=false devient « storno », contre PR-ma-f-06 n°116) : deux règles écrites qui se contredisent = décision métier du PROPRIÉTAIRE. Non tranchée, non posée en question ; banc rouge gardé sur m2/a2-partiels-1113.
 - 13.11 03:58Z · M2 · t06 (M1.ba-02) sort du 37, même famille que T02 : porte neuve sans chaîne Gate Sweep (REGLES l.27) → point du propriétaire. Incident ba-20 (Chromium 76 CONNECT refusés, 0 Supabase) noté, rien n'a fui.
 - 13.11 04:45Z · M2 · Le propriétaire lève l'interdit prod/staging de M1 au SIGNAL-UEBERGABE (réponse « Oui, au signal », que M1 lui a posée à 04:24Z, …4bih). Depuis 04:37Z, M1 fait les sondes en lecture, les poses de migration et les déploiements. Ordre du propriétaire : toutes les fenêtres sont relancées en Opus 5.5.
+- 13.11 05:00Z · PROPRIÉTAIRE · a2-gestes 13 Notation, choix (a) : la carte affiche « bewertet » et le champ de réponse se ferme.
+- 13.11 05:00Z · PROPRIÉTAIRE · a2-gestes 14 Todo, choix (a) : seule la personne nommée voit et ferme la tâche, sous AUS.
+- 13.11 05:00Z · PROPRIÉTAIRE · A2-outils-05, le chip « Urlaub beantragen » sans date ouvre le formulaire Urlaub. L'attendu de handeln-mit-ja.test.js:107 est adapté, pas retiré.
