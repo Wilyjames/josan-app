@@ -52,6 +52,7 @@ import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js"; import { logEreignis } from "../../lib/verlauf.js"; import { namensSchluessel } from "../../lib/format.js";   // audit ba-16 MA-05
 import { abwesenheitUeberschneidung, abwesenheitDatumFehler, abwesenheitUnentschieden } from "./logic.js";
 import { ueberschneidungVerdikt } from "../antraege/logic.js";
+import { berlinTag as berlinTagAntrag } from "../antraege/logic.js";   // AUDIT2-1113 A2-ma-03
 /** AUDIT FONCTIONS 09.11 ② : la demande n'existe plus sur l'état frais — le geste ne passe pas, et il le DIT. */
 export const ANTRAG_FEHLT_MELDUNG = "Antrag nicht mehr vorhanden — er wurde inzwischen geändert oder entfernt. Nichts wurde entschieden ; bitte die Liste neu laden."; export const ANTRAG_UEBERHOLT_MELDUNG = "Dieser Antrag wurde inzwischen auf einem anderen Gerät entschieden — nichts wurde geändert ; bitte die Liste neu laden.";   // P025-F7
 
@@ -62,6 +63,23 @@ export const ABWESENHEIT_KEY = "state:antraege";
 async function frischeListe() {
   const l = await sGet(ABWESENHEIT_KEY, []);
   return Array.isArray(l) ? l : [];
+}
+
+/** AUDIT2-1113 A2-ma-03 — le Vorschuss encore à décider du MÊME homme (nom normalisé, ou id de fiche quand les deux en portent),
+ *  déposé le MÊME jour de Berlin que `neu` ; null sinon. Une date illisible ne refuse rien. Pur. */
+export function offenerVorschussGleicherTag(liste, neu) {
+  if (!neu || String(neu.typ || "").trim() !== "vorschuss") return null;
+  const tag = berlinTagAntrag(neu.erstellt || neu.createdAt || new Date().toISOString());
+  if (!tag) return null;
+  const wer = namensSchluessel(neu.name || ""), maId = String(neu.maId || neu.mitarbeiterId || "").trim();
+  if (!wer && !maId) return null;
+  return (liste || []).find((x) => {
+    if (!x || x.deletedAt || x.geloescht || x.id === neu.id) return false;
+    if (String(x.typ || "").trim() !== "vorschuss" || !abwesenheitUnentschieden(x.status)) return false;
+    const xId = String(x.maId || x.mitarbeiterId || "").trim();
+    const gleich = maId && xId ? xId === maId : !!wer && namensSchluessel(x.name || "") === wer;
+    return gleich && berlinTagAntrag(x.erstellt || x.createdAt || "") === tag;
+  }) || null;
 }
 
 /** La porte ne tient pas la plume : elle la passe a l'unique ecrivain et
@@ -141,6 +159,11 @@ const kv = {
     const konflikt = abwesenheitUeberschneidung(frisch, alsAbwesenheit(neu),
       { ignoriereId: neu.id });
     if (konflikt) return { ok: false, konflikt, datumFehler: null, doppelt: false, antraege: frisch };
+    // AUDIT2-1113 A2-ma-03 : « Pro Tag ist ein offener Vorschuss-Antrag möglich » (formulaire du téléphone) — la règle de la décision 9
+    // (antraege/timeline.js offenerVorschussAmTag) vaut aussi pour CETTE porte, celle du dépôt du Mitarbeiter : un second Vorschuss
+    // non décidé du même homme, le même jour de Berlin, n'est pas écrit. `vorschussHeute` nomme le premier (montant, heure).
+    const vorschussHeute = offenerVorschussGleicherTag(frisch, neu);
+    if (vorschussHeute) return { ok: false, konflikt: null, datumFehler: null, doppelt: false, vorschussHeute, antraege: frisch };
     const liste = [...frisch, neu];
     return { ok: await durchSchreiber(schreibe, liste), konflikt: null,
       datumFehler: null, doppelt: false, antraege: liste };
