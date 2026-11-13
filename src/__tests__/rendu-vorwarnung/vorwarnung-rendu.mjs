@@ -208,7 +208,9 @@ function allgemeinMessen(sel) {
       if (a && a !== k.parentElement) { const ar = a.getBoundingClientRect(); const as = getComputedStyle(a);
         if (t.left - (ar.left + parseFloat(as.borderLeftWidth)) < 4 || (ar.right - parseFloat(as.borderRightWidth)) - t.right < 0) kleber.push(`${t0.slice(0, 30)} ⊂ ${name(a)}`); }
     }
-    if (t0.length >= 25) { saetze.set(t0, (saetze.get(t0) || 0) + 1);
+    // M1 13:01Z : on juge par élément ; les bulles de l'utilisateur (assistent.frage) et les puces de suggestion
+    // (assistent.beispiel / assistent.vorschlag) ne comptent pas dans « répété » ni « plus de 2 fois ».
+    if (t0.length >= 25 && !el.closest('[data-anker="assistent.frage"],[data-anker="assistent.beispiel"],[data-anker="assistent.vorschlag"]')) { saetze.set(t0, (saetze.get(t0) || 0) + 1);
       const e = elementVon(el); if (!ids.has(e)) ids.set(e, ids.size); const key = ids.get(e) + "\u0000" + t0; jeElement.set(key, (jeElement.get(key) || 0) + 1); }
   }
   const UA_FOND = new Set(["rgb(239, 239, 239)", "rgb(240, 240, 240)", "rgb(233, 233, 237)", "rgb(221, 221, 221)", "buttonface"]);
