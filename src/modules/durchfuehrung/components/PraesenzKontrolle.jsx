@@ -39,7 +39,7 @@ import { rechteDienst } from "../../../lib/dienste.js";
 // S119-5 : `schreibFehlerText` est LE mot de la maison pour une ecriture qui
 // n'a pas tenu (collision de file comprise) ; on n'en ecrit pas un second.
 import { schreibFehlerText, sGet } from "../../../lib/storage.js";
-import { bestaetigenPruefung } from "../bestaetigenPruefung.js"; import { abwesenheitsPruefer } from "../../abwesenheit/deckung.js";
+import { bestaetigenPruefung } from "../bestaetigenPruefung.js"; import { abwesenheitsPruefer } from "../../abwesenheit/deckung.js"; import { schalterAn } from "../../../data/backendFlag.js";   // FAUTE-A2-partiels-11 (13.11) : interrupteur, voir la fin du fichier
 import { DROLE_LABEL } from "../../../lib/roles.js"; import { weekEinsaetze as wocheEinsaetzeG2 } from "../../../lib/woche.js";
 
 const STATUS_FARBE = {
@@ -201,7 +201,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
       // 04.11.2026 · AUD-D07-G2-007 — « bestätigt » se juge aussi : pas avant
       // le début de la Schicht ; et la boîte nomme qui n'est pas contrôlé et
       // qui est présent malgré une absence ACCORDÉE (relue avant de juger).
-      if (status === "bestaetigt") {
+      if (status === "bestaetigt" || (status === "abgeschlossen" && abschlussPruefungAn())) {   // FAUTE-A2-partiels-11 (13.11) : sous EIN, le cadenas (geste plus fort) passe par les mêmes gardes que « bestätigen » — pas avant le début, les « noch nicht geprüft » nommés
         const antraege = await sGet("state:antraege", []).catch(() => []);
         const proId = new Map(wocheEinsaetzeG2(week).map((e) => [e.id, e]));
         const abw = abwesenheitsPruefer({ antraege: Array.isArray(antraege) ? antraege : [], monday: week.monday });
@@ -209,11 +209,11 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
           abwesend: (p) => abw(proId.get(p.id) || { name: p.name, tag: g.tag }) });
         if (pr.fehler) { toast && toast("⛔ " + tt(pr.fehler), "err"); return; }
         if (pr.ungeprueft.length || pr.widerspruch.length) {
-          const ja = await frage({ titel: tt("Situation trotzdem bestätigen?"), gefahr: true,
+          const ja = await frage({ titel: status === "abgeschlossen" ? tt("Kontrolle trotzdem abschließen?") : tt("Situation trotzdem bestätigen?"), gefahr: true,
             text: `${g.baustelle || "—"} · ${gruppenDatum(g) ? dateLabel(dayDate(week.monday, g.tag)) : ""}`,
             details: [pr.ungeprueft.length ? `${tt("noch nicht geprüft")}: ${pr.ungeprueft.join(", ")}` : "",
               ...pr.widerspruch.map((w) => `${w.name}: ${tt("vor Ort")} — ${tt("genehmigt")} ${w.typ}`)].filter(Boolean).join("\n"),
-            okLabel: tt("Trotzdem bestätigen") });
+            okLabel: status === "abgeschlossen" ? tt("Trotzdem abschließen") : tt("Trotzdem bestätigen") });
           if (!ja) return;
         }
       }
@@ -712,3 +712,13 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
     })}
   </div>);
 }
+
+// 13.11.2026 · FAUTE-A2-partiels-11 — « 🔒 Kontrolle abschließen » passait à
+// côté de `bestaetigenPruefung` (AUD-D07-G2-007) : à 03:13, une Schicht de
+// 07:00 se fermait et s'attestait. Interrupteur
+// read_from["durchfuehrung.abschluss_pruefung"] = "an"
+// (docs/schalter/durchfuehrung-abschluss-pruefung.md). Absent = AUS : le
+// cadenas d'avant, mot pour mot. Écrit en fin de fichier : ses numéros de
+// ligne sont cités ailleurs.
+export const ABSCHLUSS_PRUEFUNG_SCHALTER = "durchfuehrung.abschluss_pruefung";
+function abschlussPruefungAn() { try { return schalterAn(ABSCHLUSS_PRUEFUNG_SCHALTER); } catch { return false; } }
