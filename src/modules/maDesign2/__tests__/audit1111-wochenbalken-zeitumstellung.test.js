@@ -4,7 +4,7 @@
 //  Schicht de ce lundi (datée 00:00) entrait dans la barre de la semaine d'AVANT. Cas : lundi 29.03.2027 (KW 13)
 //  compté dans la KW 12. Règle : une semaine va de son lundi au lundi suivant, par date calendaire.
 // ============================================================
-/* global process */
+// process : globale Node, eslint.config.js bloc des bancs (F22b)
 process.env.TZ = "Europe/Berlin";
 import { describe, it, expect } from "vitest";
 import { wochenRaster, wocheFuer } from "../stunden/monate.js";

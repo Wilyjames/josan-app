@@ -84,7 +84,7 @@ export function chatsZeilen({ baustellen = [], unread = {}, letzte = {}, alle = 
   for (const b of baustellen || []) {
     if (!b || !b.id) continue;
     const l = letzte[b.id] || null;
-    team.push({ id: "bau:" + b.id, art: "bau", konvId: b.id, titel: String(b.baustelle || b.block || "Baustelle"),
+    team.push({ id: "bau:" + b.id, art: "bau", konvId: b.id, titel: String(b.baustelle || b.block || "Baustelle") + (b.zeitraumLabel ? " · " + b.zeitraumLabel : ""),   // BA09-F1 (P6, ba-01) : un fil par Schicht/semaine se distingue par sa période
       vorschau: l ? mitVon(l.von, l.text) : kollegen(b.teamOhneMich), ts: l ? l.ts : null, ungelesen: Number(unread[b.id]) || 0, archiviert: !!b.archiviert,
       team: (b.teamOhneMich || []).map((t) => t && t.name).filter(Boolean) });   // FIX-TEAM 09.11 (B1) : les collègues du fil, pour « Privat schreiben »
   }
@@ -156,10 +156,11 @@ export function chatsZahlen(zeilen) {
 // FIX-TEAM 09.11 · ORDRE DE PROPRIETAIRE (A 00:31Z, point 7 « plus de couleur ») : un Hinweis prend la couleur et le pictogramme
 // de la Stelle dont il parle (même table que les Abteilungen) ; le titre décide d'abord, le texte ensuite ; rien de reconnu → la cloche.
 const HINWEIS_STELLE = [
-  [/schwarzes brett|aushang/i, "brett"], [/leistungsnachweis|\bLN\b/i, "ln"], [/lohn/i, "lohn"], [/tank|kraftstoff/i, "kraftstoff"],
+  [/schwarzes brett|aushang/i, "brett"], [/leistungsnachweis|(?<!\p{L})LN(?!\p{L})/iu, "ln"], [/lohn/i, "lohn"], [/tank|kraftstoff/i, "kraftstoff"],
   [/material/i, "material"], [/fahrzeug|fuhrpark|kfz/i, "fuhrpark"], [/unterkunft|hotel/i, "unterkunft"], [/fahrgemeinschaft/i, "fahrgemeinschaft"],
   [/unterweisung|sicherheit|qualit/i, "qualitaet"], [/schicht|einsatz|wochenplan|disposition/i, "disposition"], [/urlaub|krank|antrag|verwaltung/i, "verwaltung"],
 ];
+// T7 (M2.audit-komm, ba-01) : « \b » ne connaît que l'ASCII — « Köln » contenait un « LN » isolé ; la borne est une lettre Unicode.
 export function hinweisStelle(n) {
   for (const feld of [n && n.titel, n && n.text]) {
     const t = String(feld || "");

@@ -31,11 +31,11 @@ import { fahrgemeinschaftenRepository, fgProblemRepository } from "../../fahrgem
 const jetzt = () => new Date().toISOString();
 
 /** « ✋ Kann nicht — Einsatzleitung informieren » (PL-14). */
-export async function kannNicht({ e, dd, name, me, setMsgs, toast }) {
+export async function kannNicht({ e, dd, name, me, setMsgs, toast }, vorgabe = "") {
   const a = await frage({ titel: tt("Kann nicht — Einsatzleitung informieren"),
     text: `${e.baustelle} · ${tt(DAYS[e.tag])}${dd ? " " + dateLabel(dd) : ""}`,
-    eingabe: { label: "Warum kannst du nicht? (geht an die Einsatzleitung)", pflicht: true, mehrzeilig: true },
-    okLabel: tt("Absagen") });
+    eingabe: { label: "Warum kannst du nicht? (geht an die Einsatzleitung)", pflicht: true, mehrzeilig: true, ...(vorgabe ? { vorgabe } : {}) },
+    okLabel: tt(vorgabe ? "Erneut senden" : "Absagen") });
   if (!a || !a.ok) return;
   const m = { id: uid(), maId: me && me.id, name, from: "ma", topic: "allgemein",
     text: `✋ ABSAGE · ${e.baustelle} · ${tt(DAYS[e.tag])}${dd ? " " + dateLabel(dd) : ""}: ${a.text}`,
@@ -43,7 +43,11 @@ export async function kannNicht({ e, dd, name, me, setMsgs, toast }) {
   // PR-ma-c-04 : le verdict de l'écriture (App.jsx setMsgs : false = refusé, « NICHT gespeichert » déjà dit) décide de la cloche —
   // pas d'alerte vers un message qui n'est pas en base (règle de W1-f / dispoSenden).
   let urteil; try { urteil = await setMsgs((p) => [...(p || []), m]); } catch { urteil = false; }
-  if (urteil === false) return;
+  // M1.ba-01 (merge 33) : refusée → l'avis le dit et la boîte se rouvre avec le texte tapé (`eingabe.vorgabe`), pour renvoyer sans retaper.
+  if (urteil === false) {
+    toast(tt("Absage NICHT gespeichert — bitte erneut senden"), "err");
+    return kannNicht({ e, dd, name, me, setMsgs, toast }, a.text || "");
+  }
   const ok = await maMeldungSenden(notificationsRepository, "absage", { msgId: m.id, text: m.text });
   ok ? toast(tt("Absage gemeldet — die Einsatzleitung plant um"))
     : toast(tt("Absage im Chat gespeichert — Benachrichtigung nicht gesendet"), "warn");
@@ -64,7 +68,7 @@ export function standortSenden({ name, me, setMsgs, toast }) {
         text: `🚨 NOTFALL-STANDORT von ${name}: ${url}`, ts: jetzt(), rd: false, rm: true };
       // PR-ma-c-04 : pas de cloche pour un message refusé (verdict de setMsgs : false = « NICHT gespeichert »).
       let urteil; try { urteil = await setMsgs((p) => [...(p || []), m]); } catch { urteil = false; }
-      if (urteil === false) return;
+      if (urteil === false) return toast(tt("Standort NICHT gespeichert — bitte erneut senden oder 112 anrufen"), "err");
       const ok = await maMeldungSenden(notificationsRepository, "notfall", { msgId: m.id, text: m.text });
       ok ? toast(tt("Standort an die Einsatzleitung gesendet"))
         : toast(tt("Standort im Chat gespeichert — Benachrichtigung nicht gesendet"), "warn");
