@@ -1,5 +1,5 @@
 // ============================================================
-//  09.11.2026 · KOMM-12 · lot ⑤ — « Nachrichteninfo » d'un message à moi dans un groupe (Wilfrid : « on doit pouvoir voir
+//  09.11.2026 · KOMM-12 · lot ⑤ — « Nachrichteninfo » d'un message à moi dans un groupe (Proprietaire : « on doit pouvoir voir
 //  qui a vu le message dans le groupe » ; « ça doit être comme ça… premium » — capture de la messagerie) :
 //  une PAGE plein écran, ← Nachrichteninfo ; la bulle sur le fond du fil ; « Gesehen von » (✓✓ bleu) puis
 //  « N verbleibend », « Zugestellt an » (✓✓ gris) — une ligne par personne : avatar, nom, « Heute, 18:17 ».

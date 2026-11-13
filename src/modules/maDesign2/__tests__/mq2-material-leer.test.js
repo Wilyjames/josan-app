@@ -1,5 +1,5 @@
 // ============================================================
-//  09.11 · MA-DESIGN-2c (Wilfrid en prod, via A 23:58Z) — Material, monde vide : « Noch bei mir (0) » était une carte
+//  09.11 · MA-DESIGN-2c (Proprietaire en prod, via A 23:58Z) — Material, monde vide : « Noch bei mir (0) » était une carte
 //  creuse (phrase « Diese Positionen wurden dir zugeordnet … » au-dessus d'une liste vide). Rien chez le MA → un état
 //  vide soigné : tuile or au trait, « Gerade ist kein Material bei dir. », le geste (QR-Code) ; aucune liste vide.
 //   ① source : l'état vide (data-anker ma-material-leer) à zéro, la liste seulement s'il y a du matériel ;

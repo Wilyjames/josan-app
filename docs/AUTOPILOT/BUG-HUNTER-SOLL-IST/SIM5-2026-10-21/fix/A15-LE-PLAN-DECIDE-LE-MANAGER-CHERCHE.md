@@ -1,7 +1,7 @@
 # A15 — le plan décide, le manager cherche, la personne le sait
 
 **Ligne :** O6 (« les moyens »), branche `sim5/korrektur-o6`.
-**Ordre :** Wilfrid, 22.10 à 20 h 58 et 21 h 00 (CONSIGNES-SIM5.md l.288-292).
+**Ordre :** Proprietaire, 22.10 à 20 h 58 et 21 h 00 (CONSIGNES-SIM5.md l.288-292).
 
 > « le unterkunft doit etre decider egalement ds le wochenplannung »
 >
@@ -60,7 +60,7 @@ bedarf_bestaetigt → angebot_gefunden → gewaehlt → gebucht → beendet
 ```
 
 Le premier, « Bedarf bestätigt », veut dire : *le besoin est confirmé, l'offre
-reste à chercher.* C'est **exactement** l'état que l'ordre de Wilfrid
+reste à chercher.* C'est **exactement** l'état que l'ordre de Proprietaire
 demande — « le manager voit qu'il doit chercher le logement ».
 
 Mais `entscheidungFehler` exigeait `angebotName`, `quelle` et `kostenEuro`

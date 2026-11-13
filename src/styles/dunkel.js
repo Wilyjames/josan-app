@@ -86,4 +86,27 @@ export const DUNKEL_CSS = `
 [data-theme=dark] .lnwb-kopf h4,[data-theme=dark] .lnwb-gruppe h5,[data-theme=dark] .lnwb-tab>summary{color:var(--tinte)}
 [data-theme=dark] .lnwb-hinweis,[data-theme=dark] .lnwb-leer,[data-theme=dark] .lnwb-label,[data-theme=dark] .lnwb-grund{color:var(--tx-muted)}
 [data-theme=dark] .lnwb-warn{color:var(--st-warn)}
+/* 13.11.2026 · M2.s-secu37 — INVENTAIRE SOMBRE DU TRAIN 37 (scripts/s-secu37/audit-sombre.mjs, banc
+   src/__tests__/s-secu37-sombre/). Les plus graves d abord : clair sur clair (C) et sombre sur sombre (D), puis
+   les paires à moitié corrigées (fond sombre posé, texte clair-thème resté en dur). Jetons sombres EXISTANTS
+   seulement, UNIQUEMENT sous [data-theme=dark] : le thème clair ne bouge pas d un pixel. */
+[data-theme=dark] .app-bg{color:var(--tinte)}
+[data-theme=dark] .bub,[data-theme=dark] .dka-pdf-seiten,[data-theme=dark] .wm-tag-knopf.we,[data-theme=dark] .lg-div,[data-theme=dark] .chat-schicht-karte.archiv,[data-theme=dark] .wm-inhalt-liste button:hover,[data-theme=dark] .chat-abt-karte.neu,[data-theme=dark] .dup-tag.an,[data-theme=dark] .ueb-posten.an{background:var(--flaeche-hoch);color:var(--tinte)}
+[data-theme=dark] .day-sep:before,[data-theme=dark] .day-sep:after{background:var(--linie)}
+[data-theme=dark] .wax-tag.off{background:var(--flaeche-hoch);color:var(--tx-muted)}
+[data-theme=dark] .lnwv-empf.lnwv-empf-offen,[data-theme=dark] .pj-fuell.warnung,[data-theme=dark] .stk button.ki-reset:hover:not(:disabled),[data-theme=dark] .k2-zwilling:hover,[data-theme=dark] .sd-nachweis .nw-sek-kopf .n{background:var(--akzent-weich);color:var(--akzent-tx)}
+[data-theme=dark] .pj-fuell.ueber{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
+[data-theme=dark] .pj-fuell.ok{background:var(--st-ok-fl);color:var(--st-ok)}
+[data-theme=dark] .vw-archiv>summary:hover,[data-theme=dark] .vw-korb>summary:hover,[data-theme=dark] .lnwv-empf,[data-theme=dark] .stk .st-verdict.neg,[data-theme=dark] .stk .st-verdict.pos,[data-theme=dark] .stk .st-verdict.warn{color:var(--tinte)}
+[data-theme=dark] .wm-band-tag.wm-zl-rund{color:var(--lila)}
+[data-theme=dark] .chk.kr.on,[data-theme=dark] .inp.ueber,[data-theme=dark] .k2-chk.kr.on,[data-theme=dark] .kf-bew-b.neg,[data-theme=dark] .linkbtn.warn,[data-theme=dark] .neg{color:var(--st-gefahr)}
+[data-theme=dark] .ckl-akt-btn{color:var(--akzent-tinte)}
+[data-theme=dark] .kf-ocr{color:var(--st-info)}
+[data-theme=dark] .wax-sentchip,[data-theme=dark] .wax-tag.sent,[data-theme=dark] .ma-mat-history-row>span.rein,[data-theme=dark] .conf-badge,[data-theme=dark] .dok-zahl.voll,[data-theme=dark] .kfs-dot.done i,[data-theme=dark] .wm-spur.s-F{color:var(--st-ok)}
+[data-theme=dark] .kmauto,[data-theme=dark] .pj-warn,[data-theme=dark] .stk .st-warnhint,[data-theme=dark] .wm-spur.s-S,[data-theme=dark] .ma-mat-history-row>span.raus{color:var(--st-warn)}
+[data-theme=dark] .sumcol,[data-theme=dark] button.ki-reset{color:var(--akzent-tx)}
+[data-theme=dark] .wm-fn,[data-theme=dark] .dok-zahl,[data-theme=dark] .kf-ocr.laeuft{color:var(--tx-muted)}
+[data-theme=dark] .stk table.st-rent tfoot tr,[data-theme=dark] .stk .tbl-wrap.ts-karten table.st-rent tfoot td:first-child{background:var(--flaeche-tief);color:var(--tinte)}
+[data-theme=dark] .uk-beendete{background:var(--flaeche);color:var(--tinte)}
+[data-theme=dark] .wa-card.sent{background:var(--st-ok-fl);color:var(--tinte)}
 `;

@@ -28,7 +28,7 @@ metadata:
 - 255 : `dokumentEmpfaenger` suit la règle LN du 24.07 (`sakrasDesTeams`) Schicht par Schicht, et rend `grund` sakra ou team.
 - 256 : `personalAnlage` trie par premier jour, puis heure, fonction et nom.
 
-**À la voisine** (Wilfrid : « synchronise toi avec l autre fenetre..parcek c est son travail ») :
+**À la voisine** (Proprietaire : « synchronise toi avec l autre fenetre..parcek c est son travail ») :
 - 257, le type de LNW déduit du Kunde : InfraGO, FWD, FSG, sinon un choix parmi trois.
 - 258, le document visible EN PDF avant téléchargement, LNW-Vorbereitung comprise.
 - Ne rien toucher de la LNW sans son accord.
@@ -47,7 +47,7 @@ metadata:
 - La voisine a réglé la limite du prénom : App.jsx passe `unterzeichner` (nom complet du profil Dispo, sinon l'e-mail) à PhaseCTor, et PhaseCSchirme le préfère ; l'acteur de session reste le repli.
 - EN LIGNE le 30.09 à 18h09 : e21fc26c (avec 65f81646), build index-Djvoyz1R.js, staging 9b1aa36a et production 7ae5d057, chaîne code 0 (1 748 fichiers, Gate Sweep 531 portes, 0 rouge).
 - 000ee400 (30.09 soir, sur e21fc26c, pas encore en ligne) : la bande de 24 px du `.phc-voile` fermée, voir [[sticky-colle-au-contenu-du-defileur]].
-- OUVERT pour Wilfrid : la QM-Freigabe du modèle de Kontrolle ne se saisit nulle part (PhaseCSchirme ne passe jamais `freigabe`) ; tant qu'elle manque, aucune Kontrolle ne part ni ne se signe dans l'app (règle 30 : l'export officiel attend le QM).
+- OUVERT pour Proprietaire : la QM-Freigabe du modèle de Kontrolle ne se saisit nulle part (PhaseCSchirme ne passe jamais `freigabe`) ; tant qu'elle manque, aucune Kontrolle ne part ni ne se signe dans l'app (règle 30 : l'export officiel attend le QM).
 
 **Livré le 30.09** : b88d9bd4 (254 à 256), e407512f (bloc CSS déplacé hors de la fin du gabarit, où P5 ajoute), 3f4f6d70 (fusion v2-socle, Wortlaut rangé 252, 254 à 258, la 253 vide), 0f6696ea et e690860e (ma part de 258 : `pdfAnsehen`, bouton « PDF ansehen », `lib/pdfjsLaden.js`).
 

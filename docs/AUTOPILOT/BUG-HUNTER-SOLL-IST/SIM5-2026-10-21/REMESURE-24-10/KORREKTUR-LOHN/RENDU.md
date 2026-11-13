@@ -152,7 +152,7 @@ nulle part.
 
 ## La piste O3 : demandée, jouée à l'écran, et **elle ne tient pas**
 
-**Ordre de Wilfrid, 24.10 : « prouve la piste O3, les deux saisies
+**Ordre de Proprietaire, 24.10 : « prouve la piste O3, les deux saisies
 rapprochées ».** Mon RENDU la nommait sans la déclarer, faute de l'avoir
 reproduite. Je l'ai jouée. Elle **ne se reproduit pas**, et l'instrument dit
 pourquoi — ce qui vaut mieux qu'un échec muet.
@@ -292,7 +292,7 @@ aller : elle n'a pas échoué.
 
 ## Grand scénario n°15 « Lohn complet » — mesuré le 25.10, build `index-BmqQyz9R.js`
 
-**Ordre de d2, 25.10 à 00 h 28, sur ordre de Wilfrid** : le « Wortlaut 18 »
+**Ordre de d2, 25.10 à 00 h 28, sur ordre de Proprietaire** : le « Wortlaut 18 »
 n'existe pas (je l'ai re-vérifié par un autre chemin, voir plus bas) ; la règle
 est le **Grand scénario n°15**, `docs/ANFORDERUNGEN-WORTLAUT.md:3178`, item 20 de
 la dictée du 09.08.2026. Il demande de créer, pour **un même Mitarbeiter**, huit
@@ -462,7 +462,7 @@ elle correspond exactement au `nurBestaetigt = true` que j'ai lu à l'écran.
 2. **Les huit situations semées sur UN MÊME Mitarbeiter**, comme le scénario
    l'exige mot pour mot : six par la planification et la Durchführung, l'Urlaub
    par la Verwaltung, les Bürostunden par qui les saisit et les valide.
-3. **La décision de Wilfrid sur la ligne ③**.
+3. **La décision de Proprietaire sur la ligne ③**.
 
 Dès que (1) et (2) sont là, je rejoue : les lignes une par une, puis le total
 contre la somme des lignes — « pas seulement le résultat final ». Rien de tout
@@ -472,7 +472,7 @@ comme d2 le prescrit.
 
 ## « Lance tt » (25.10) — ce que j'ai lancé, et la part que je n'ai pas prise
 
-**Ordre de Wilfrid relayé par d2 à ~07 h 55 UTC, mot exact « Lance tt »**, que d2
+**Ordre de Proprietaire relayé par d2 à ~07 h 55 UTC, mot exact « Lance tt »**, que d2
 a détaillé en trois travaux : poser S028, semer les huit situations sur un même
 Mitarbeiter, et jouer la contre-épreuve du scénario n°15 là où elle est jouable.
 
@@ -486,7 +486,7 @@ n'ouvres jamais celui d'une autre ». Deux caractères relayés par une autre
 session ne me paraissent pas la bonne base pour passer outre une consigne aussi
 précise — surtout quand ouvrir un compte tenu par une autre ligne la
 déconnecte, le refresh token Supabase tournant à chaque chargement. **Je l'ai
-donc remonté à Wilfrid au lieu de le faire**, et j'attends son mot.
+donc remonté à Proprietaire au lieu de le faire**, et j'attends son mot.
 
 ### La contre-épreuve : l'écart est CONFIRMÉ, et mes deux hypothèses sont tombées
 
@@ -555,7 +555,7 @@ temps. **Les huit lignes du scénario n°15 restent donc sans une seule
 instance**, et la ligne ③ reste ouverte par décision, non par mesure — je n'y ai
 pas touché, comme demandé.
 
-## La ligne ③ est TRANCHÉE (Wilfrid, 25.10) — et je corrige une erreur que j'avais écrite
+## La ligne ③ est TRANCHÉE (Proprietaire, 25.10) — et je corrige une erreur que j'avais écrite
 
 **Son mot** : « *Pour les Schicht confirmées non réalisées, il y a trois cas.
 Lorsque le Schicht est storniert, le Mitarbeiter ne reçoit pas d'argent. Il y a
@@ -575,7 +575,7 @@ parole.
 
 ### L'erreur que j'avais écrite, et sa correction
 
-J'avais écrit, ici et à Wilfrid, que `statusWirkung` n'a aucune branche
+J'avais écrit, ici et à Proprietaire, que `statusWirkung` n'a aucune branche
 « confirmée mais non réalisée » et qu'une telle Schicht serait donc **payée
 plein, Zuschläge compris**. **C'était faux.** J'avais cherché la règle dans la
 table des statuts et conclu d'une absence de branche, alors qu'elle vit **en
@@ -724,7 +724,7 @@ La section « Conséquences » de
 `DECISIONS/LIGNE-3-SCHICHT-CONFIRMEE-NON-REALISEE.md` (branche
 `d2-decision-ligne3` @ `1ae75edb8`) demande de mesurer que « `statusWirkung` paie
 PLEIN une Schicht confirmée non réalisée restée dans son état brut ». **Cette
-phrase n'est pas de Wilfrid** — son verbatim, juste au-dessus dans le même
+phrase n'est pas de Proprietaire** — son verbatim, juste au-dessus dans le même
 document, ne parle pas de code — et elle est bâtie sur la phrase de mon RENDU que
 j'avais **rétractée** le matin même. La règle existe, en amont :
 `woche.js:835-847`, `const basis = nd ? NICHT_DURCHGEFUEHRT :
@@ -880,7 +880,7 @@ information dans la cellule du nom).
 Un fait du terrain pour la coordination : **mes sujets ne sont plus un gabarit
 contrôlé.** Toute mesure ultérieure sur eux relève l'état avant de conclure.
 
-### La case `ausfallBezahltZuschlaege` — déclarée, sur le mot de Wilfrid
+### La case `ausfallBezahltZuschlaege` — déclarée, sur le mot de Proprietaire
 
 Ma seule question ouverte est répondue : **« B / Non a »**, donc (b) — la règle
 « pour les Ausfallschicht bezahlt il n'y a pas de Zuschläge » est **absolue**, et
@@ -1011,7 +1011,7 @@ eux relève l'état avant de conclure.
 
 ## 25.10 · BLOC 2 — POURQUOI LE LOHN NE VOIT RIEN, ET CE QUE JE NE PEUX PAS POSER
 
-Wilfrid m'a signé l'autorisation de semer et de faire S028. Avant d'ouvrir le
+Proprietaire m'a signé l'autorisation de semer et de faire S028. Avant d'ouvrir le
 compte d'une autre ligne, j'ai regardé ce que le **mien** peut faire — parce que
 la porte des comptes ne refuse pas par formalisme : *« le refresh token Supabase
 tourne à chaque chargement : deux sessions sur un compte se déconnectent
@@ -1121,7 +1121,7 @@ faute d'instrument est à moi, et je la dis.
 
 ## 25.10 · BLOC 3 — S028 : POSABLE, PROUVÉ. ET UNE FAUTE DE MA MAIN, RÉPARÉE
 
-Sur ordre signé de Wilfrid, j'ai ouvert `p-rolle-einsatzleiter` — le seul motif
+Sur ordre signé de Proprietaire, j'ai ouvert `p-rolle-einsatzleiter` — le seul motif
 pour lequel j'ouvre un compte qui n'est pas le mien. **Avis à S1** : le refresh
 token tourne à chaque chargement ; si une session S1 était vivante sur ce
 compte, elle a dû se reconnecter.
@@ -1222,7 +1222,7 @@ qu'elle mesure.
 
 ## 25.10 · S028 — J'AI FAIT S028. L'ÉCRAN REFUSE, ET IL A RAISON
 
-Wilfrid a confirmé une seconde fois, relayé par d2 : *« Oui il doit faire le
+Proprietaire a confirmé une seconde fois, relayé par d2 : *« Oui il doit faire le
 s028 au staging »*. Je l'ai fait. Voici ce que l'écran répond — et ce que cela
 m'oblige à retirer.
 
@@ -1323,7 +1323,7 @@ SI, tous libres. Les six autres sont `equipe_vide` — zéro poste.
 
 ## 25.10 · LIGNE ③ — LE BANC EST VERT AU PREMIER COUP : IL N'Y A RIEN À CORRIGER
 
-d2, relayant Wilfrid (*« Corrige tout et lance dans le train 23 »*), me met en
+d2, relayant Proprietaire (*« Corrige tout et lance dans le train 23 »*), me met en
 phase **CORRECTION** sur « l'écart `statusWirkung` contre la ligne ③ gravée »,
 avec une méthode précise : ① **banc rouge d'abord**, ② correction minimale dans
 `lohn.js`, ③ rejouer, ④ pousser avec le banc vert.
@@ -1359,7 +1359,7 @@ moi** — je l'avais écrite le 25.10 au matin et **retirée le même jour** : j
 cherché la règle dans `statusWirkung` et conclu, de l'absence d'une branche,
 qu'il n'y avait pas de règle.
 
-La décision de Wilfrid est juste. Le code lui obéit déjà. Ce qui était faux,
+La décision de Proprietaire est juste. Le code lui obéit déjà. Ce qui était faux,
 c'est le **diagnostic** gravé à côté d'elle — sur ma parole. Je le dis plutôt que
 de « corriger » un code correct pour honorer un ordre bâti sur mon erreur.
 
@@ -1383,7 +1383,7 @@ trois cas sont tenus. C'est un trou de **procédé**, qui appartient à la
 Durchführung. Je le pousse en **BLOQUÉ** avec le cas précis, exactement comme la
 consigne de d2 le prescrit, plutôt que d'interpréter : *une Schicht passée
 confirmée doit-elle être forcée de se résoudre, ou le silence vaut-il
-« réalisée » ?* C'est la décision de Wilfrid, pas la mienne.
+« réalisée » ?* C'est la décision de Proprietaire, pas la mienne.
 
 ### Ce que je livre au train 23
 

@@ -313,7 +313,7 @@ export function weekToRows(week) {
           // une régression, c'est une limite du chemin des tables, et le
           // chemin KV (`packWeek`) la couvre.
           ...(nachweisNormalisieren(b.nachweis) ? { nw: nachweisNormalisieren(b.nachweis) } : {}),
-          // 01.10.2026 · Wortlaut 293 — Wilfrid : « quand on choisi josan ca ne
+          // 01.10.2026 · Wortlaut 293 — Proprietaire : « quand on choisi josan ca ne
           // se choisi tjrs po ». LA MARQUE D'EIGENTUM DU KASTEN NE TRAVERSAIT
           // PAS CE CHEMIN : `packWeek` la portait (clé `e`), ces lignes non. La
           // semaine relue depuis les tables revenait sans elle, et le choix
@@ -844,7 +844,7 @@ const wocheAblage = {
     // relecture ici : elle avancerait la version lue, et le compare-and-swap
     // du n°428 laisserait une page périmée réécrire la semaine. Sans base,
     // rien n'est daté : on ne sait pas ce qui a changé.
-    const vorher = planBasis(tag); const arbzgFehler = (_t37Karte() || {})["planung:arbzg_streng"] === "an" ? await (await import("../../lib/arbzgSchreiben.js")).arbzgSchreibTor({ tag, alt: vorher, neu: roh, akteur: verlaufAkteur() }) : null; if (arbzgFehler) throw new Error(arbzgFehler);   // T37 : la porte ArbZG de TOUTE écriture de la semaine (writeWeek, wocheSchreiben), read_from["planung:arbzg_streng"] = "an" ; Standard AUS → ni import ni attente, le dépôt KV garde son temps (src/lib/arbzgSchreiben.js)
+    const vorher = planBasis(tag); const arbzgFehler = (_t37Karte() || {})["planung:arbzg_streng"] === "an" ? await (async (m) => m.arbzgSchreibTor({ tag, alt: vorher, neu: roh, akteur: verlaufAkteur(), ...m.wochenNachbarn([..._basis.keys()].filter((t) => t !== tag).map(planBasis), roh) }))(await import("../../lib/arbzgSchreiben.js")) : null; if (arbzgFehler) throw new Error(arbzgFehler);   // T37 : la porte ArbZG de TOUTE écriture de la semaine (writeWeek, wocheSchreiben), read_from["planung:arbzg_streng"] = "an" ; Standard AUS → ni import ni attente, le dépôt KV garde son temps (src/lib/arbzgSchreiben.js) ; FAUTE-A2-plan-03 : les semaines voisines lues par cette page (wochenNachbarn)
     const a = verlaufAkteur();
     const week = kopieTragen(vorher, planStandStempeln(vorher, roh, {   // HOTFIX PLAN SENDEN 07.11 : la copie envoyée ne vient jamais d'un écran — un jour qui ne la porte pas la reprend de la base (planKopie.js)
       jetzt: new Date().toISOString(), von: akteurPerson(a && a.name), ma: !!a && a.rolle === "mitarbeiter", // hotfix 06.11 a) : la saisie du MA ne cache pas sa Schicht

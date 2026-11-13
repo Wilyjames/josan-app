@@ -10,7 +10,7 @@
 //  s'ancrait sur la DERNIÈRE semaine existante, quelle qu'elle soit.
 //
 //  Ce banc fixe l'ancre ; le nettoyage des tags égarés est une décision de
-//  Wilfrid (données de production), posée à part.
+//  Proprietaire (données de production), posée à part.
 // ------------------------------------------------------------
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";

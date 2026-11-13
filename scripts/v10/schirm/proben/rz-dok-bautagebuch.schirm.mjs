@@ -1,9 +1,9 @@
 // ============================================================
-//  RECETTE · LE BAUTAGEBUCH, APRÈS LE « CORRIGE » DE WILFRID (Wortlaut 200 et 201).
+//  RECETTE · LE BAUTAGEBUCH, APRÈS LE « CORRIGE » DE PROPRIETAIRE (Wortlaut 200 et 201).
 //
 //  DEUX CLAUSES DE LA NUIT DU 12.09, MESURÉES À L'ÉCRAN ET DANS LA PIÈCE.
 //
-//  n°200 — le n°189 est relu sur décision de Wilfrid : aucune Schicht n'est
+//  n°200 — le n°189 est relu sur décision de Proprietaire : aucune Schicht n'est
 //  écartée, le nom cité est celui de « Abgerechnet als » quand la case porte un
 //  nom, celui du déclaré quand elle est vide, et le livre porte toutes les
 //  infos de toutes les Baustellen de la période, à TOUTES les périodes. Avant,

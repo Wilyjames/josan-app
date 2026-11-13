@@ -1,5 +1,5 @@
 // ============================================================
-//  08.10.2026 · Wortlaut 440. Wilfrid : « n oublie pas aussi d adapter
+//  08.10.2026 · Wortlaut 440. Proprietaire : « n oublie pas aussi d adapter
 //  l import du einsatzplannung par rapport au fichier excel que j ai mis
 //  ici.. », le classeur « Einsatzplanung Dispo 2026 (3).xlsx », état du 07.10 à 23 h 28.
 //
@@ -61,7 +61,7 @@ describe("① l'étiquette avec ses deux points, sa valeur dans la même cellule
   // « Trefpunkt » (9), « Ansprecchpartner » (30), « Ansprehpartner » (16).
   const w = lesen(({ titel, zeile }) => {
     titel(0, 29, "Kaiserslautern", "07:00-19:00", "FWD A613779");
-    zeile(0, 30, "BüP", "Yasar Yaman", "Mesut Akbas");
+    zeile(0, 30, "BüP", "Yasar Yaman", "Milan Alder");
     zeile(0, 33, "Treffpunkt: 07:00");
     titel(1, 29, "Osthofen", "07:00-19:00", "Infrago A434195");
     zeile(1, 31, "Ansprechpartner: Ismail Dagasan 0162 1956784");
@@ -147,19 +147,19 @@ describe("④ la fonction suivie d'un numéro ou d'un « + » garde sa fonction 
   // Einweisung » ; 20.04!G203 « ATWS   200 M  TD  » (une longueur).
   const w = lesen(({ titel, zeile, setze }) => {
     titel(0, 160, "Stuttgart", "07:00-17:00", "Infrago A700001");
-    zeile(0, 161, "SIPO 1 (07:00-17:00)", "Wagner, Daniel", "Wagner, Daniel");
-    zeile(0, 162, "SAS +6 STD Einweisung", "Teddy Noumsi", "Teddy Noumsi");
+    zeile(0, 161, "SIPO 1 (07:00-17:00)", "Wagner, Dorian", "Wagner, Dorian");
+    zeile(0, 162, "SAS +6 STD Einweisung", "Timon Neuber", "Timon Neuber");
     zeile(0, 163, "ATWS   200 M  TD  ");
     setze(SP(0) + 1, 163, "ATWS 2 (km34,330-34,530)200 M");
   });
   const b = kasten(w, "Stuttgart");
   it("SIPO et SAS, les deux noms, et le reste en remarque", () => {
     const p = leute(b, 0);
-    expect(p.find((x) => x.gemeldet === "Wagner, Daniel")).toMatchObject({ funktion: "SIPO" });
-    expect(p.find((x) => x.gemeldet === "Teddy Noumsi")).toMatchObject({ funktion: "SAS" });
+    expect(p.find((x) => x.gemeldet === "Wagner, Dorian")).toMatchObject({ funktion: "SIPO" });
+    expect(p.find((x) => x.gemeldet === "Timon Neuber")).toMatchObject({ funktion: "SAS" });
     const bem = JSON.stringify(b.days[0].z.bemerkungen);
-    expect(bem).toContain("1 (07:00-17:00): Wagner, Daniel");
-    expect(bem).toContain("+6 STD Einweisung: Teddy Noumsi");
+    expect(bem).toContain("1 (07:00-17:00): Wagner, Dorian");
+    expect(bem).toContain("+6 STD Einweisung: Timon Neuber");
   });
   it("« ATWS 200 M TD » n'est pas une fonction, et sa voisine n'est pas une croix", () => {
     expect(leute(b, 0)).toHaveLength(2);
@@ -179,7 +179,7 @@ describe("⑤ Wortlaut 463 : Absperrposten est SIPO, le Helfer paie selon la lé
     zeile(3, 27, "Absperrposten", "Annie Begue", "Frau von Juri");
     zeile(3, 28, "Atws Helfer", "Noute Michel", "Noute Michel");
     zeile(3, 29, "Helfer ATWS", "Honnore Nzoupet", "Honnore Nzoupet");
-    zeile(3, 30, "HFE Helfer", "Franck Manga", "Franck Manga");
+    zeile(3, 30, "HFE Helfer", "Fabian Manga", "Fabian Manga");
     zeile(3, 31, "Helfer HFE", "Engin Muhacir", "Engin Muhacir");
     zeile(3, 32, "BED Zöllner", "Diffi Nidelle", "Diffi Nidelle");
   });
@@ -196,7 +196,7 @@ describe("⑤ Wortlaut 463 : Absperrposten est SIPO, le Helfer paie selon la lé
     expect(JSON.stringify(b.days[3].z.bemerkungen)).toContain("Atws Helfer: Noute Michel");
   });
   it("« Helfer » avec HFE : 425, la lettre « V: HFE-Bediener ATWS »", () => {
-    expect(fn("Franck Manga").funktion).toMatch(/HFE/);
+    expect(fn("Fabian Manga").funktion).toMatch(/HFE/);
     expect(fn("Engin Muhacir").funktion).toMatch(/HFE/);
   });
   it("« BED Zöllner » ne change pas : la fonction BED, « Zöllner » en remarque", () => {
@@ -243,13 +243,13 @@ describe("⑦ ce qui reste se relit une dernière fois : contact, lieu, travaux,
     expect(dispoRestErkennen("RE2250 19.01-27.01 STORNO")).toMatchObject({ art: "warnung", kritisch: true });
     expect(dispoRestErkennen("liogkas@gral-rail.de")).toMatchObject({ regel: "e-mail" });
   });
-  it("« RINGO » n'est pas une règle de texte : c'est un nom que Wilfrid a nommé (⑮)", () => {
+  it("« RINGO » n'est pas une règle de texte : c'est un nom que Proprietaire a nommé (⑮)", () => {
     expect(dispoRestErkennen("RINGO")).toBeNull();
   });
   it("dans un Kasten : un contact, le nom à gauche d'un numéro seul, la Betra dans son champ", () => {
     const w = lesen(({ titel, zeile, setze }) => {
       titel(3, 24, "Pforzheim Bf", "22:00-06:00", "Infrago A645599");
-      zeile(3, 25, "SA", "Franck Nami", "Franck Nami");
+      zeile(3, 25, "SA", "Fabian Nack", "Fabian Nack");
       setze(SP(3) + 4, 31, " Marco Wahl  +49 6324 93678 - 22");
       zeile(3, 32, "", "Marwah Alqadhi", "01523-3361000");
       setze(SP(3), 33, "Betra Antrag-Nr.: 454655");
@@ -270,7 +270,7 @@ describe("⑧ la note juste au-dessus du premier titre d'un jour entre dans ce K
   const w = lesen(({ titel, zeile, setze }) => {
     setze(SP(5), 7, "NOCH ZU KLÄREN ");
     titel(5, 9, "Lohr Am Main", "21:00-07:45", "Infrago A639419");
-    zeile(5, 10, "SA", "Franck Nami", "Franck Nami");
+    zeile(5, 10, "SA", "Fabian Nack", "Fabian Nack");
     setze(SP(5), 2, "loin du titre");
   });
   it("elle est une consigne du samedi de Lohr, et non une cellule « kein Kasten »", () => {
@@ -306,9 +306,9 @@ describe("⑩ les groupes de colonnes se lisent sur la ligne 1 : le vendredi éc
   };
   const ws = blatt(({ titel, zeile }) => {
     titel(0, 31, "Lohr Am Main", "21:00 - 07:45", "Infrago A639419", 1 + 6 * 6);
-    zeile(0, 32, "SA", "Franck Nami", "Franck Nami", 1 + 6 * 6);
+    zeile(0, 32, "SA", "Fabian Nack", "Fabian Nack", 1 + 6 * 6);
     titel(0, 31, "Lohr Am Main", "21:00 - 07:45", "Infrago A639419", 1 + 7 * 6);
-    zeile(0, 32, "SA", "Franck Nami", "Franck Nami", 1 + 7 * 6);
+    zeile(0, 32, "SA", "Fabian Nack", "Fabian Nack", 1 + 7 * 6);
   }, kopf);
   it("dispoTagGruppen rend huit groupes, deux le vendredi, AK le samedi, AQ le dimanche", () => {
     expect(dispoTagGruppen(ws, new Date(2026, 7, 31))).toEqual([
@@ -320,7 +320,7 @@ describe("⑩ les groupes de colonnes se lisent sur la ligne 1 : le vendredi éc
     const b = kasten(w, "Lohr Am Main");
     expect(b.titles[5]).toBe("Lohr Am Main");
     expect(b.titles[6]).toBe("Lohr Am Main");
-    expect(leute(b, 6)[0]).toMatchObject({ funktion: "SA", gemeldet: "Franck Nami" });
+    expect(leute(b, 6)[0]).toMatchObject({ funktion: "SA", gemeldet: "Fabian Nack" });
   });
   it("sans en-tête (les fixtures, l'onglet du 02.03), la grille mesurée reste", () => {
     expect(dispoTagGruppen({}, new Date(2026, 2, 2)).map((g) => g.b)).toEqual([1, 7, 13, 19, 25, 31, 37]);
@@ -382,7 +382,7 @@ describe("⑬ ce qui ressemblait à du matériel et n'en est pas", () => {
 describe("⑭ l'invariant des comptes tient toujours", () => {
   const w = lesen(({ titel, zeile }) => {
     titel(0, 29, "Kaiserslautern", "07:00-19:00", "FWD A613779");
-    zeile(0, 30, "SIPO 1", "Yasar Yaman", "Mesut Akbas");
+    zeile(0, 30, "SIPO 1", "Yasar Yaman", "Milan Alder");
     zeile(0, 33, "Treffpunkt: 07:00", "", "RE2194");
   });
   it("gelesen = zugeordnet + struktur + ohneZiel", () => {
@@ -393,7 +393,7 @@ describe("⑭ l'invariant des comptes tient toujours", () => {
 
 describe("⑮ Wortlaut 463 ③ : « RINGO » est Ringo Fischer", () => {
   // 05.10!G30 : « RINGO », seul dans la colonne fonction du mardi de « Bf
-  // Einsiedlerhof » (titre G29). Wilfrid : « oui ».
+  // Einsiedlerhof » (titre G29). Proprietaire : « oui ».
   const w = lesen(({ titel, setze }) => {
     titel(1, 29, "Bf Einsiedlerhof", "BETRA", "Infrago A748651");
     setze(SP(1), 30, "RINGO");
@@ -413,7 +413,7 @@ describe("⑮ Wortlaut 463 ③ : « RINGO » est Ringo Fischer", () => {
 });
 
 describe("⑯ Wortlaut 466 et 467 : « Helfer ATWS » est Arbeiter, hors du Leistungsnachweis, compté en paie", () => {
-  // Wilfrid : « je crois  que Helfer atws = arbeiter », puis « dans le
+  // Proprietaire : « je crois  que Helfer atws = arbeiter », puis « dans le
   // leistungsnachweis arbeiter ne remonte pas...mais ca monte au lohn... ».
   // La ligne importée passe par l'aller-retour de la maison (packWeek,
   // unpackWeek), puis par les deux portes : `lnwZeile` (lnw.js, clause 410 ④,

@@ -6,7 +6,7 @@
 //  mobilité, indisponibilité du logement ou dépassement — entraîne une
 //  réévaluation ciblée avec historique. »
 //
-//  C'était la DERNIÈRE fonction du concept portée « ouvert », et Wilfrid l'a
+//  C'était la DERNIÈRE fonction du concept portée « ouvert », et Proprietaire l'a
 //  redemandée : « tu dois tout programmer le concept ».
 //
 //  CE QUE CE BANC TIENT, et les trois mots de la phrase y sont :

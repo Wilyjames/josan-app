@@ -115,7 +115,7 @@ export const probe = {
       ["Anmeldung (demo)", "headers", "5 profils, 5 langues, monde demo (fr pour Marlene, de pour Bernd)"],
     ];
     for (const [module, ou, attendu] of cellulesNonJouees) {
-      o.mesure(`s91_cellule_${module.toLowerCase().replace(/[^a-z0-9]+/g, "_")}`, { non_jouee: true, geste_global: "Demo globale interdite par Wilfrid (04.09.2026)", ou, attendu });
+      o.mesure(`s91_cellule_${module.toLowerCase().replace(/[^a-z0-9]+/g, "_")}`, { non_jouee: true, geste_global: "Demo globale interdite par Proprietaire (04.09.2026)", ou, attendu });
     }
     o.ok(true, `[ACTE 3] ${cellulesNonJouees.length} cellules du tableau d'impact necessitent la population reelle du monde demo (geste global interdit, partage entre 5 voies actives) — marquees "non jouee : geste global", pas SANS_MESURE`);
   },

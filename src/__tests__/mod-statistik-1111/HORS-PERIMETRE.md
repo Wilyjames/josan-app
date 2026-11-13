@@ -42,19 +42,19 @@ Numéros de ligne : tête de `a/mod-statistik-1111`.
   écrit encore deux pas. **Correction** : passer une clé de geste (`clientRequestId`) depuis le Cockpit
   (`wirkungRufe` existe déjà dans `WirtschaftCockpit.jsx`) jusqu'à `statusSetzen(…, { clientRequestId })`.
 
-## H6 · POUR WILFRID · `src/modules/statistik/befunde.js:160` — la cloche du Befund porte le montant
+## H6 · POUR PROPRIETAIRE · `src/modules/statistik/befunde.js:160` — la cloche du Befund porte le montant
 - `melde({ an: "dispo:" + besitzerRolle, … })` : la cloche part vers le porteur (lnb, material, teamleiter…) avec le
   montant du chantier et un lien vers la vue « defizit », que ces rôles n'ont pas forcément.
-- **POUR WILFRID** : retirer le montant = cacher à un profil ce qu'il voit. Livré derrière l'interrupteur
+- **POUR PROPRIETAIRE** : retirer le montant = cacher à un profil ce qu'il voit. Livré derrière l'interrupteur
   `v2:befund_glocke_ohne_betrag`, **AUS** : éteint, la cloche est celle d'aujourd'hui au caractère près ; allumé,
   « Betrag im Befund » remplace le montant. Banc : `ms31-glocke-befund-schalter-aus.test.js`. Le lien « defizit »
   n'est pas changé (vers quelle vue pour ces rôles ? — même décision).
 
-# Décisions tranchées (délégation de Wilfrid du 10.11 — la recommandation la plus prudente)
+# Décisions tranchées (délégation de Proprietaire du 10.11 — la recommandation la plus prudente)
 
 | n° | Tranché | Alternative écartée | Où |
 |---|---|---|---|
-| T1 | Sans le droit Kosten, les gestes d'un Befund restent VISIBLES, grisés, avec leur raison | les cacher (reste chez Wilfrid) | 29b, `Wirtschaft.jsx` |
+| T1 | Sans le droit Kosten, les gestes d'un Befund restent VISIBLES, grisés, avec leur raison | les cacher (reste chez Proprietaire) | 29b, `Wirtschaft.jsx` |
 | T2 | Export Excel/PDF/CSV d'un profil sans Lohn : l'export sort, colonnes Lohn/Gewinn/Marge marquées « ohne Lohn » | refuser l'export (retire un geste au profil) | 15, 15b |
 | T3 | Position SANS date : la règle ne bouge pas (elle compte dans chaque période) ; la date doit venir du collecteur (H1, lot J) | l'écarter des périodes (perd un montant à l'écran, casse des bancs existants) | `logic.js` inchangé |
 | T4 | Satz avec rythme : taux continu ST-06, Jahr = Σ des mois | garder les occurrences datées (Jahr ≠ Σ mois) | 28 |

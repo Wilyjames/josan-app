@@ -8,7 +8,7 @@
 ## 1. Le Soll, vérifié au texte primaire
 
 `CONSIGNES-SIM5.md:278`, branche `origin/sim5/kampagne`, **22.10 à 21 h 05 (heure
-réelle)** — réponse de Wilfrid à ma question (1), ses mots :
+réelle)** — réponse de Proprietaire à ma question (1), ses mots :
 
 > « nn il ne decident rien mais il dois lire pour pouvoir voir ce qui n a pas ete
 > vite repondu et pointer cela pour que ca soit rapidemnt fait »
@@ -307,8 +307,8 @@ teamleiter y passait de 32 à **33**, et la borne absolue tombait.
 
 J'aurais pu relever la borne — le fichier montre que la maison l'a déjà fait, « la
 borne suit le don ». **Mais la borne avait raison et mon analogie avait tort :
-l'ordre de Wilfrid nomme LE QM.** Le bon patron n'était pas `qm_freigabe` mais
-celui de l'**Audit-Mappe** — `[master, chefin, qm]` — l'autre outil que Wilfrid a
+l'ordre de Proprietaire nomme LE QM.** Le bon patron n'était pas `qm_freigabe` mais
+celui de l'**Audit-Mappe** — `[master, chefin, qm]` — l'autre outil que Proprietaire a
 donné au QM. Le droit est donc réduit à trois profils, la borne ne bouge pas, et
 **il y avait un rouge de moins à corriger chez les autres**.
 
@@ -318,7 +318,7 @@ C'est, au mot près, la règle que ce banc énonce lui-même pour les domaines d
 > **Pourquoi je ne mesure PAS ici « exactement ceux qui ouvrent l'écran ».** Cette
 > règle du 04.09 servait à *régulariser des écritures de fait* : un domaine naissait
 > pour nommer un droit que du code exerçait déjà en dur. `nachfassen` est
-> l'inverse — un droit **neuf**, que Wilfrid donne à un profil nommé. Appliquer la
+> l'inverse — un droit **neuf**, que Proprietaire donne à un profil nommé. Appliquer la
 > mesure donnerait **dix** profils (tous ceux qui voient une des deux files) et
 > inventerait neuf droits que personne n'a demandés.
 
@@ -381,7 +381,7 @@ l'approximer. Routée à O1 dans `ROUTAGE.jsonl`.
 ## 8. Ce que je demande avant de coder
 
 Rien ne me bloque : je code sur les lectures ci-dessus, en les énonçant. Deux points
-méritent pourtant un mot de Wilfrid, parce qu'ils changent un chiffre et un comptage :
+méritent pourtant un mot de Proprietaire, parce qu'ils changent un chiffre et un comptage :
 
 1. **« 48 h ouvrées » compte-t-il le samedi ?** Avec l'autorité `arbzg` de la maison,
    oui. C'est réglable, et c'est son seuil.

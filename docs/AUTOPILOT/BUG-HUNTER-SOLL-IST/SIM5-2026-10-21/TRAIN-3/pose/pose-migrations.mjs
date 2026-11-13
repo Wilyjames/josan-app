@@ -7,7 +7,7 @@
 //   - une migration deja au registre est SAUTEE et dite (une meme migration portee par deux
 //     branches fondues ne se pose donc qu'une fois) ;
 //   - `create index concurrently` est REFUSE : il ne passe pas par cette porte (a poser a la
-//     main par le terminal de Wilfrid) ;
+//     main par le terminal de Proprietaire) ;
 //   - la tete attendue est verifiee avant tout geste, et l'etat est relu avant et apres.
 import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync } from "node:fs";

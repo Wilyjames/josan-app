@@ -1,6 +1,6 @@
 // ============================================================
 //  09.11.2026 · LAUF 4, FUHRPARK-SUCHE — LA RECHERCHE D'UN MODULE.
-//  Wilfrid, mot pour mot : « dans le module fuhrpark tu dois instaurer un
+//  Proprietaire, mot pour mot : « dans le module fuhrpark tu dois instaurer un
 //  systeme de recherche », puis (élargissement du même jour) « dans les
 //  modules où il y a beaucoup de données tu dois mettre un système de
 //  recherche ».

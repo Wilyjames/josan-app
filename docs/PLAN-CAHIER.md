@@ -1,6 +1,6 @@
 # Le cahier du 25.07 — comment je vais m'y prendre
 
-> Ceci est ma consigne à moi-même : le cahier de Wilfrid traduit en travail exécutable,
+> Ceci est ma consigne à moi-même : le cahier de Proprietaire traduit en travail exécutable,
 > dans mes mots. Le texte qui fait foi reste `CAHIER-2026-07-25.md` — celui-ci dit
 > seulement dans quel ORDRE, et POURQUOI cet ordre-là.
 
@@ -163,7 +163,7 @@ Ce cahier représente plusieurs semaines. Je ne le finis pas en une fois et je n
 prétendre le contraire. Ce qui est en revanche vrai : chaque bloc part en production dès
 qu'il est fini, donc l'app s'améliore en continu au lieu d'attendre un grand soir.
 
-**Deux choses ne dépendent que de Wilfrid**, et je ne peux pas les faire à sa place :
+**Deux choses ne dépendent que de Proprietaire**, et je ne peux pas les faire à sa place :
 - confirmer la mise en page exacte du Vorlage-Nachweis (le PDF est un scan, je n'ai pu en
   extraire que la liste des colonnes, qu'il a heureusement écrite dans son texte) ;
 - dire quel Grundlohn et quel Zusatz s'appliquent réellement à chaque fonction — je mets

@@ -36,7 +36,7 @@
   "offen": [
     {
       "quoi": "INCIDENT NON RESOLU — deux documents fictifs restent sur le dossier d'un salarie REEL",
-      "detail": "Deux « Bahnarzt-Untersuchung » (categorie MEDIZINISCH, Art. 9 DSGVO), statut NOCH NICHT KONTROLLIERT, dates factices, avec un fichier temoin, ont ete enregistrees le 05.09 sur la Personalakte d'Alain Pierre Nguemnang par la sonde S21. Le correcteur n'ecrit pas dans la base d'exploitation : le retrait appartient a Wilfrid.",
+      "detail": "Deux « Bahnarzt-Untersuchung » (categorie MEDIZINISCH, Art. 9 DSGVO), statut NOCH NICHT KONTROLLIERT, dates factices, avec un fichier temoin, ont ete enregistrees le 05.09 sur la Personalakte d'Alain Pierre Nguemnang par la sonde S21. Le correcteur n'ecrit pas dans la base d'exploitation : le retrait appartient a Proprietaire.",
       "chemin_de_retrait": "VERWALTUNG > Dokumente & Scheine > UNTERLAGENKASTEN — JE MITARBEITER > choisir « Alain Pierre Nguemnang » > sur chaque piece « Bahnarzt-Untersuchung » du 05.09 : bouton 🗑 (question « Dokument wirklich entfernen? » qui nomme type · porteur · echeance). Si elles apparaissent aussi sous VERWALTUNG > Medizin. Unterlagen : bouton 🗑 « Dokument löschen » avec le mot LÖSCHEN a taper. Le retrait pose un `deletedAt` et reste lisible au Verlauf — rien n'est efface en silence.",
       "verification": "PROTOKOLL > Verlauf, 05.09, `dokument_hinzugefuegt` sur ref Alain Pierre Nguemnang — deux lignes ; apres retrait, deux `dokument_geloescht` en regard."
     },
@@ -53,7 +53,7 @@
       "detail": "Sept des dix lignes du tableau S21 n'ont jamais ete lues a l'ecran, faute d'Elena : Wochenplan (le refus doit nommer « T1 fehlt · T3 fehlt », pas « nicht möglich »), Verwaltung/Prüfung (T1+T3 `geprueft`), Verwaltung/planbar (1 → 0), Bestaetigung (bestätigt 05:07, ecran `ro`), Notifications (1 cloche MA6, 0 pour MA1..MA5), Unterkunft (INCHANGE : 4 lits, Elena absente), Nachweis/LN (Popa 8,00 h). Aucun defaut ne peut leur etre impute tant qu'elles n'ont pas ete jouees — je n'ai rien touche a ces chemins."
     },
     {
-      "quoi": "QUESTION DE FOND pour Wilfrid — l'embauche est eclatee sur deux ecrans",
+      "quoi": "QUESTION DE FOND pour Proprietaire — l'embauche est eclatee sur deux ecrans",
       "detail": "S21 decrit UNE creation qui porte Funktion, Vertragsart, Steuerklasse, langue et Grundlohn. L'app les repartit : nom / Startpunkt / telephone / Geburtstag / e-mail / langue (posee ce jour) / Urlaub dans VERWALTUNG > Stammdaten ; Vertragsart, Steuerklasse et Grundlohn dans VERWALTUNG > Stundenlöhne (`LohnSaetze`) ; les Funktionen dans la Personalakte. Ce n'est pas un defaut — c'est un choix de la maison — mais le scenario suppose un formulaire unique. Je ne tranche pas : soit S21 se reecrit en deux ecrans, soit la maison veut un vrai formulaire d'embauche. Chiffre : trois ecrans, six champs obligatoires pour rendre un homme planifiable et payable."
     }
   ],

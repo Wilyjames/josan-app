@@ -132,7 +132,7 @@ describe("Le chip de sujet garde sa teinte NUE, et c'est mesuré", () => {
   it("UNE DETTE QUE CETTE MESURE DÉCOUVRE, et qui n'est pas à moi", async () => {
     // Le sujet le plus pâle tient son blanc à 4,45 : un cheveu SOUS le seuil
     // de 4,5. Défaut PRÉEXISTANT, dans la palette de données, donc un
-    // arbitrage de sens qui revient à Wilfrid et non à moi. Ce cas le garde
+    // arbitrage de sens qui revient à Proprietaire et non à moi. Ce cas le garde
     // chiffré pour qu'il ne se perde pas, et il tombera le jour où la teinte
     // sera décidée — en mieux, jamais en pire.
     const pire = Object.entries(TOPIC)

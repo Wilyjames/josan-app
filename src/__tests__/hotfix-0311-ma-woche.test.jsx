@@ -14,10 +14,11 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { naechsteAktion, startZeit, wochenBlickTage } from "../modules/ma/maPlanLogik.js";
 import { MaWocheKalender } from "../modules/ma/maWocheKalender.jsx";
 import { css } from "../styles.js";
+import { quelle, bisNaechste } from "./_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const APP = fs.readFileSync(path.join(SRC, "legacy/App.jsx"), "utf8");
-const MAPLAN = APP.slice(APP.indexOf("function MaPlan("), APP.indexOf("function MaStunden("));
+const APP = quelle();
+const MAPLAN = bisNaechste(APP, "function MaPlan(", "function MaStunden(");   // T36 MaPlan : réécriture déclarée, même tranche/ligne (src/__tests__/_quelle.js)
 
 describe("① die App des Mitarbeiters öffnet auf dem Plan", () => {
   it("ein Start-Reiter, überall : plan", async () => {
@@ -28,7 +29,7 @@ describe("① die App des Mitarbeiters öffnet auf dem Plan", () => {
 });
 
 describe("② die nächste Aktion", () => {
-  // 06.11.2026, ordre de Wilfrid (hotfix Schicht) : « ça doit être eindeutig… Wochenplan bestätigen » —
+  // 06.11.2026, ordre de Proprietaire (hotfix Schicht) : « ça doit être eindeutig… Wochenplan bestätigen » —
   // un seul libellé (remplace « Alle N bestätigen » / « Schicht bestätigen » / « Ansehen » du 03.11, 0b60cc9f6).
   it("fällige zuerst, mit Anzahl und Knopf", () => {
     expect(naechsteAktion({ faellige: 3, schichten: 4 })).toMatchObject({ art: "bestaetigen", knopf: "Wochenplan bestätigen" });
@@ -69,7 +70,7 @@ describe("③ der Kalender", () => {
     expect(html).toContain("22:00");
     expect(html).toMatch(/mwk-punkt ok/);
     expect(html).toMatch(/mwk-punkt offen/);
-    expect(html).toContain("Wochenplan bestätigen")  /* 06.11, ordre de Wilfrid : un seul libellé */;
+    expect(html).toContain("Wochenplan bestätigen")  /* 06.11, ordre de Proprietaire : un seul libellé */;
     expect(html).toContain('data-anker="ma-woche-cta"');
   });
   it("ohne Knopf, wenn die Aktion keinen hat", () => {

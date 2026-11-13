@@ -2,7 +2,7 @@
 //  M1.ba-10 (11.11.2026) — BANC .ROUGE : « Wochenplan / Ganze Woche bestätigen »
 //  écrit au serveur mais l'écran du Mitarbeiter reste « 2 Schichten warten auf
 //  deine Antwort » et chaque Schicht « offen » jusqu'au rechargement — en ligne
-//  comme hors ligne. Geste du terrain cité par Wilfrid (« confirmer son planning »).
+//  comme hors ligne. Geste du terrain cité par Proprietaire (« confirmer son planning »).
 //
 //  Vu au navigateur (build local, banc PGlite, MA 390 px) : Plan › Nächste Woche ›
 //  « ✓✓ Ganze Woche bestätigen » → POST state:conf2 + state:conf (201/200) ; 4 s

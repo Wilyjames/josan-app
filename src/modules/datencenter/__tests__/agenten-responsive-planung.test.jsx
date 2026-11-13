@@ -1,6 +1,6 @@
 // ============================================================
 //  04.09.2026, 20 h 25 — RONDE « RESPONSIVE », TERRITOIRE PLANUNG.
-//  Wilfrid : « rends d'urgence toute l'application mobile responsive,
+//  Proprietaire : « rends d'urgence toute l'application mobile responsive,
 //  c'est très très moche ».
 //
 //  CE QUE J'AI VU, ET OÙ. L'écran a été photographié en production à

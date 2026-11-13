@@ -78,7 +78,7 @@ const sansCommentaires = (source) => source.split("\n").filter((l) => !/^\s*\/\/
 // Un faux document dans l'ORDRE DU DOM : le resume du plan d'abord (il est
 // rendu tout en haut de System-Health), la carte Datensicherung ensuite.
 const RESUME_TEXTE = "2 technisch reparierbar, 2 brauchen eine Entscheidung";
-const CARTE_TEXTE = "💾 Letztes Vollbackup heruntergeladen: 03:00 · wilfried_r@yahoo.fr · 114 Einträge · 8 Wochen";
+const CARTE_TEXTE = "💾 Letztes Vollbackup heruntergeladen: 03:00 · ma-4@example.invalid · 114 Einträge · 8 Wochen";
 
 function faussePage({ nom = true, carte = CARTE_TEXTE, carteDa = true } = {}) {
   const resume = { innerText: RESUME_TEXTE, testid: "dg-plan-text", classe: "kf-item-z dg-teil" };

@@ -7,7 +7,7 @@
 //  la fassung de l'autre (les mètres de la FA et leurs Pflichtangaben
 //  apparaissaient puis disparaissaient).
 //
-//  Et la règle des heures, de Wilfrid (26.10.2026) : « le Ln-vorbereitung doit
+//  Et la règle des heures, de Proprietaire (26.10.2026) : « le Ln-vorbereitung doit
 //  suivre les heures mit ds le wochenplan..mais le ln manager peut les changer
 //  a sa guise...le istzeiten n a erstmal rien avoir avec..on doit peut etre ds
 //  la mesure du possible avoir un parametre qui verbunden ca avec les istzeit

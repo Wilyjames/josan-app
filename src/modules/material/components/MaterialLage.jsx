@@ -55,7 +55,7 @@ export default function MaterialLage({ positionen = [], bestand = [] }) {
     ? einheitenWort(lage.einheiten[feld]) : lage[feld]);
 
   // ------------------------------------------------------------
-  //  04.09.2026 (règle 2 de Wilfrid) — audit C-6 / C-7 : les tuiles de « CE QUE
+  //  04.09.2026 (règle 2 de Proprietaire) — audit C-6 / C-7 : les tuiles de « CE QUE
   //  LE MATÉRIEL COÛTE POUR RIEN » nommaient une perte en euros et ne
   //  s'ouvraient sur rien. Cet écran est monté par le legacy avec DEUX props
   //  seulement (`positionen`, `bestand`) : aucun `goto` n'arrive ici, et le

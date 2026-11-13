@@ -42,7 +42,7 @@
       "was": "RÈGLE DE FOND, non tranchée par moi : après une mort de session pendant le rejeu, la saisie exige maintenant un SECOND OK humain (elle repasse en « sitzung »). C'est la lettre du n°404 appliquée au rejeu, et c'est ce qui rend vraie la phrase du bandeau. Le coût : une personne dont la session meurt deux fois de suite doit confirmer deux fois. Aucune des 30 décisions du 05.09 ne parle de la file d'attente hors ligne ; je m'aligne donc sur le n°404 et le n°339, qui sont les seules règles écrites sur ce fait.",
       "wo": "src/lib/storage.js, boucle de `ausstandSendenIntern`",
       "chiffres": "1 clef = 2 tentatives serveur maximum tant qu'aucun humain ne reconfirme (banc ⑥). Avant : 1 tentative par événement `online`, sans plafond.",
-      "warum_pas_touche": "Tranché dans le sens des règles existantes, mais signalé : si Wilfrid veut qu'un seul OK vaille pour toute la panne, c'est une décision de doctrine, pas un défaut."
+      "warum_pas_touche": "Tranché dans le sens des règles existantes, mais signalé : si Proprietaire veut qu'un seul OK vaille pour toute la panne, c'est une décision de doctrine, pas un défaut."
     }
   ],
   "fichiers": [

@@ -504,7 +504,7 @@ paquet, et il le CONFIRME :**
 **Donc : rien à retirer, et je n'ai pas posé 100 ancres dont 40 tombent demain.** Ce qui
 tombe est ailleurs, et c'est le point précédent : 28 des 93.
 
-## MA RECOMMANDATION, sous la règle nouvelle de Wilfrid
+## MA RECOMMANDATION, sous la règle nouvelle de Proprietaire
 
 **Je recommande : NE PAS me donner le jeton maintenant. Que D1 finisse et que son
 `App.jsx` entre dans un train. Je pose après, dans la fenêtre suivante.**
