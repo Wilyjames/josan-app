@@ -10,3 +10,4 @@
 | (M1→M3.team37, M3-L12) pose 432390/432400 | M1 | 07:38Z | — | 07:39Z VERDICT posté | FERMÉ |
 | URGENT gel train 37 08:45Z → 8 fenêtres (css37b, app37, josan37, rejeu37, team37, tuto37, qmpost37, metier37) | M1 | 07:45Z | envoyé 07:46Z | — | OUVERT : noter qui dit ne pas tenir l'heure |
 | M1→M3 DEMANDE L1/L2/L3 (suite 37, aide 38) | M1 | 07:50Z | posté 07:51Z | attendu : REÇU + porteurs + heures | OUVERT |
+| L04b express LN papier | M1 | 07:55Z | — | ALLUMÉ en prod 07:54:50Z | FERMÉ (contrôle 08:10Z) |

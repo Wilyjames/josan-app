@@ -24,5 +24,5 @@
 | M3-L10 | M3.rejeu37 (LIBRE) | m3/w10-glocke-37-1113 @7f9a9c3ca1 | RENDU | AU TRAIN : chef-37 |
 | M3-L11 | M3.team37 | m3/w3-team-37-1113 @70f74bacff | EN COURS | 06:15Z |
 | M3-L12 | M3.team37 | m3/koepfe-p1-37-1113 @fd013a7799 | EN COURS | 07:50Z |
-| M3-L04b · express LN papier (suivi) | M1 | a/express-ln-papier-1113 @5899d6dff3 | EN COURS | 07:55Z |
+| M3-L04b · express LN papier (suivi) | M1 | a/express-ln-papier-1113 @5899d6dff3 | ALLUMÉ (prod 07:40:49Z ; clé an en prod 07:54:50Z) | contrôle erreurs 08:10Z |
 | M3-L13 · LN papier phase 3 (PROPRIÉTAIRE 07:05Z) | M3.lnp3 (…WYwf) | m3/ln-papier-mehrfach-37-1113 @5cc7c12202 (base @5899d6dff3) | EN COURS | 09:00Z |
