@@ -1,6 +1,6 @@
 {
- "sha": "8bef74ea5ba18e529f93520ba27ad73731e5af647ee2778685798e46b4bb6164",
- "zeilen": 138,
+ "sha": "55430eebca84bd55a9b61a8acafc3a59ada513b66f50d876d58319ccb3139ed4",
+ "zeilen": 143,
  "aufloesung": {
   "Array": "global",
   "Boolean": "global",
@@ -14,6 +14,7 @@
   "Sec": "src/legacy/App.jsx#Sec",
   "Set": "global",
   "String": "global",
+  "alleUploadsFreigeben": "src/modules/dateien/speicherAlle.js#alleUploadsFreigeben",
   "dateiEntfernen": "src/lib/files.js#dateiEntfernen",
   "frage": "src/lib/frage.js#frage",
   "getFile": "src/lib/files.js#getFile",

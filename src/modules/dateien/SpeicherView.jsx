@@ -12,6 +12,7 @@ import { dateiEntfernen, getFile } from "../../lib/files.js";
 import { frage } from "../../lib/frage.js";
 import { istAdmin } from "../../lib/roles.js";
 import { lnFreigabeDateien } from "../ln/speicherFreigabe.js";
+import { alleUploadsFreigeben } from "./speicherAlle.js";
 import { sGet } from "../../lib/storage.js";
 import { tt } from "../../i18n.js";
 import { wirdVomCacheGeleert } from "../../lib/geraete-schluessel.js";
@@ -92,10 +93,15 @@ export function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLo
       // 04.09.2026, règle (1) : son frère `freigebenWoche` disait « endgültig »,
       // le geste de MASSE ne le disait pas. L'incohérence est levée.
       details:tt("Status, Namen & Nachweise bleiben erhalten.")+"\n"+tt("Dieser Schritt ist unwiderruflich."),wort:tt("LÖSCHEN")}))return;
-    const ns={...lnState};for(const id of lnFreigabeDateien(lnState,lnAll.map(x=>x.k)).entfernen)await dateiEntfernen(id);/* doku-d123 D-1 */for(const x of lnAll){ns[x.k]={...x.rec,fileId:null,freigegeben:true,freiTs:new Date().toISOString()};}setLnState(ns);
-    if(vollzugriff){for(const a of auAlt)await dateiEntfernen(a.fileId);setAntraege(antraege.map(a=>a.fileId&&!a.freigegeben?{...a,freigegeben:true,freiTs:new Date().toISOString()}:a));
-      for(const l of lohnD)await dateiEntfernen(l.fileId);setLohn(lohn.map(l=>l.fileId?{...l,fileId:null,freigegeben:true}:l));}
-    setSizes(null);toast(tt("Alle Upload-Dateien gelöscht"));};
+    // AUDIT3 A3-app-T6-03 : comme ses frères, on note ce qui est VRAIMENT parti (doku-d123 D-1 : un binaire partagé reste) ;
+    //  au premier échec on s'arrête, on ne marque que ce qui est parti, et l'écran le DIT. Mises à jour fonctionnelles.
+    const garde=lnFreigabeDateien(lnState,lnAll.map(x=>x.k));/* doku-d123 D-1 */
+    const {lnFrei,auFrei,lohnFrei,fehler}=await alleUploadsFreigeben({garde,lnAll,auAlt,lohnD,vollzugriff,entfernen:dateiEntfernen});
+    const ts=new Date().toISOString(),ns={};for(const x of lnAll)if(lnFrei.includes(x.k))ns[x.k]={...x.rec,fileId:null,freigegeben:true,freiTs:ts};
+    setLnState(p=>({...(p||{}),...ns}));
+    if(auFrei.size)setAntraege(p=>(p||[]).map(a=>auFrei.has(a.id)?{...a,freigegeben:true,freiTs:ts}:a));
+    if(lohnFrei.size)setLohn(p=>(p||[]).map(l=>lohnFrei.has(l.id)?{...l,fileId:null,freigegeben:true}:l));
+    setSizes(null);if(fehler)toast(tt("Nicht gespeichert")+": "+((fehler&&fehler.message)||String(fehler)),"err");else toast(tt("Alle Upload-Dateien gelöscht"));};
   // Vider le cache local + recharger (les données de la base restent intactes)
   const clearCache=async()=>{if(!await frage({titel:tt("App-Cache leeren und neu laden?"),gefahr:false,
     text:tt("Deine Daten in der Datenbank bleiben erhalten."),okLabel:tt("Leeren & neu laden")}))return;
