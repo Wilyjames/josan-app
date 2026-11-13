@@ -18,7 +18,7 @@ Légende du « manque » : rep = reprise sur la tête du 38/39 ; mig = OUI/numé
 |---|---|---|---|---|---|
 | D1 | lohn-mineurs (EFZG Wartezeit, ÜZ par jour, Fixgehalt Büro, Feiertag/Unbezahlt, Urlaub prorata, L-D7) | origin/coord/lohn-mineurs (preuve 14af4c53c) | M3.app37 (R4) + renfort paie | rep (14 commits, base 07.11), mig neuves pour 155100/190100, L-D7 : couvert par 20261109110000 ? (A.mig), 4b, nav, clé AUS | V2 |
 | D2 | restes paie L-M17, L-M7/L-M12, L-B2 | — (pas commencé) | renfort paie | lot à écrire ; E6 (L-M5) à acter au Wortlaut AVANT | V2 |
-| D3 | R3 koord / T1 (droit MAJEUR) | 51afdf8d3 retiré par cbe1cb245d (train 25) | M2.s-droits37 | défaire le revert sur la tête, mig neuves (135300/135400), AUS, 4b, nav | V3 |
+| D3 | R3 koord / T1 (droit MAJEUR) | m2/s-koord-d3-39-1113 @5b5c6d0fff (base 38) | M2.s-droits37 (…3n1t) | 1 migration 20261113432920 (A.mig vyqf) sous AUS koordination:aufgaben_garde, fiche + qui perd quoi ; 22/22 ciblés ; 4 bis 1885 en cours (271 nav chez nav37b) ; relecture SQL A.mig | V3 |
 | D4 | rueckzahlung-garde | origin/coord/rueckzahlung-garde (54d382bcd) | M2.a2-droits | client kraftstoff/repository.js:~2760 + mig neuve (ex-201000), 4b | V3 |
 | D5 | ma-erreichbarkeit client (8 fichiers) | origin/coord/ma-erreichbarkeit(-t25) (077e2e1c5, 939ca47df) | M1.ba-22 | rep des 8 fichiers, mig neuves (150500/150700), 4b, nav, vis | V4 |
 | D6 | R7 ist-maid (112/640 sans maId) | origin/coord/ist-maid-r7* | M4 (outil de données) | staging puis prod sur ordre de M4 ; hors train | V5 |
@@ -26,7 +26,7 @@ Légende du « manque » : rep = reprise sur la tête du 38/39 ; mig = OUI/numé
 | D8 | bascule zuweisungen → schicht_zeilen | — | M4 + A.mig | décision de séquence ; PAS au gel du 39 sans plan écrit | V5 |
 | D9 | stat-mineurs Kosten/Erlös je MA-Stunde | m1/ba-18-d7-d9-1113 @fce614a889 (base 38 @08b744651f) | M1.ba-18 | FAIT : banc 3 rouges → 4/4 ; 0 ligne insérée ; pas de clé (ni paie ni droit) ; 4 bis 3851 (md5 1dfa5a1c) en cours, nav 214 chez nav37 | V1 |
 | D10 | MaStundenV5 + MJ-D1/D3 | prod/38 : MQ2.stunden=true → écran MA-DESIGN-2 (8606ce0923, en prod) | M1.a3-sql (…l9pb) | COUVERT pour MJ-D1, m-D2, Urlaub ; MJ-D3 (contraste sombre ≥ 4,5:1) en mesure, correctif éventuel dans maDesign2/stil.js ; pas de jeton App.jsx | V1 si correctif |
-| D11 | mineurs acceptés (m-k, m-l, ANC1 m-4, K2 ⑥, css m2, ZF-m1/2/3/5, ln-ml1 (i), faul n-2) | voir travail/chef-39/D11-TRI.md (en cours) | M2.chef-37 | rep patch par patch, 4b, nav | V1 |
+| D11 | mineurs acceptés | travail/chef-39/D11-TRI.md ; branche de travail m2/d11-39-1113 | M2.chef-37 | 7 commits repris (4 propres + 3 triviaux) ; css m2 au jeton App.jsx ; ZF-m1/2/3/5 = reprise de lot (src/lib/lnw.js) en V2 | V1 (ZF : V2) |
 | D12 | rouges-charge 3/4 | m2/charge-rouges-1112 (train 35) | ba-24 au gel du 38 | vérification seulement | — |
 | D13 | décisions Lohn A–G | origin/m2/lohn-entscheide-1111 @f430fb0cae | M3.app37 (R4) | rep, 4b, nav, 7 clés lohn:entscheide_1111_* ÉTEINTES | V2 |
 | D14 | l-audit-lohn 1/2/3 | origin/a/l-audit-lohn-1111 @bdba06a317, -2-1111 @22c04da55e, -3-1111 @1128782475 | M3.app37 (R4) | rep, 4b, nav | V2 |
