@@ -683,6 +683,15 @@
   },
   {
    "quelle": "read_from",
+   "cle": "notation:note_korrigieren_server",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/notation-note-korrigieren-server.md",
+   "migration": "20261113432980_e7_k27_6b_note_korrigieren_server.sql"
+  },
+  {
+   "quelle": "read_from",
    "cle": "notation:vorschlag_null_weglassen",
    "prod": null,
    "staging": null,
