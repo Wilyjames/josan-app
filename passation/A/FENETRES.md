@@ -94,3 +94,4 @@ Restent actives : chef-serveur-2, fautes-app (noms v3, lots 02–11), t-urgent, 
 - 13.11 03:55Z · M2.chef-36 devient CHEF-37 (a/train37-1113 depuis ee18deeb2c) ; M2.t34-a reste son aide (pré-vol, B, pglite).
 - 13.11 03:52Z · M2.a2-droits et M2.a2-plan : audit rendu, ils deviennent porteurs de leurs fautes pour le 37 (m2/a2-droits-fix-1113, m2/a2-plan-fix-1113).
 - 13.11 04:05Z · M2.nav37 CRÉÉE (session_01CJuqpmgTpf58XP3u5xm1qf, Opus 5.5) : bancs navigateur / npx du 37 écartés par --propres, méthode headless-shell, 0 sonde ; chef direct chef-37.
+- 13.11 04:10Z · M2.a2-durch CRÉÉE (session_01CJuqpokyVNb7X8a6DEZPyK, Opus 5.5) : porteur des fautes A2-partiels 05/08/10/11 (durchfuehrung), m2/a2-durch-fix-1113. M2.a2-partiels devient porteur de 01/07/02/03/06/09.
