@@ -16,7 +16,7 @@
 //  et que buildGeld) ; les conditions vivent dans stammdaten (édition via
 //  setStammdaten) — app = source unique. N'altère pas le Lohn v1.
 // ============================================================
-import { meldeLohnDivergenz } from "../../../lib/sentinelle.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { useWurzelMarke, stFormKette } from "../../gemeinsam/wurzelMarke.js"; import Verbandbuch from "../../arbeitsunfall/components/Verbandbuch.jsx"; import { ARBEITSUNFALL_SCHALTER } from "../../arbeitsunfall/logic.js"; import { schalterAn as t01SchalterAn } from "../../../data/backendFlag.js";   /* T01 (12.11) : Verbandbuch */
+import { meldeLohnDivergenz } from "../../../lib/sentinelle.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { NUR_SUIVI_ROLLEN } from "../rechte.js";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -1915,7 +1915,7 @@ const spurVorher = {};
 // Un taux en lecture : « 16,50 » (virgule allemande), ou le signe du vide.
 // Inhaber 30.10.2026 : dit désormais `matrixZelle` (stundensatz.js) — le taux DU JOUR, « 15 (Std.) » hérité, « 0 € » marqué.
 
-function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = null }) { const formMarke = useWurzelMarke("data-rf-form", stFormKette); /* M3 11.11 PR-verw-l-06 */ const darfZ = darfZuschlaegeBearbeiten(drole);   // K3-ZUSCHLAG-SAETZE : lohn.zuschlaege_bearbeiten — ohne Recht LESEND (Rechte-Regel 6491613069 ②, K3-PRÜFER-G 6522716428)
+function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = null }) { const darfZ = darfZuschlaegeBearbeiten(drole);   // K3-ZUSCHLAG-SAETZE : lohn.zuschlaege_bearbeiten — ohne Recht LESEND (Rechte-Regel 6491613069 ②, K3-PRÜFER-G 6522716428)
   const konfig = kf.konfig;
   // 24.09.2026 (VT2609, BE|lohn|lohn-stundenloehne) — les fonctions que
   // chaque homme exerce, pour les nommer sous son nom au tableau des
@@ -2337,7 +2337,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
         <div className="sec-h"><span className="sec-n">{secIkone("⚙")}</span>
           <span className="sec-t">{tt("AUTOMATISCHER LOHN — REGELN")}</span></div>
         <div className="sec-b">
-          <div className="st-form" ref={formMarke}>
+          <div className="st-form">
             {/* D1, 26.10.2026 — décision de Wilfrid : « jamais de Zuschläge » sur un Ausfall bezahlt. La case
                 « Ausfall (bezahlt): Zuschläge einrechnen » est RETIRÉE : à partir du 01.10.2026 le moteur ne l'écoute
                 plus (lib/lohn.js#ausfallZuschlagAltRecht) ; la valeur rangée ne vaut que pour les mois déjà payés. */}
@@ -2790,7 +2790,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
           porte de paie. Sans lui il imprimait le PLAN à côté d'un euro calculé
           sur le RÉEL — 7,5 h · 165,00 € contre 4 h · 88,00 € le 19.08. */}
       {seg === "nachweis" && <StammdatenSchreiben.Provider value={setStammdaten}><NachweisTab einsaetze={einsaetze} sd={sd} ist={ist} toast={toast} suche={suche} befund={befund} sonderfaelle={sonderfaelle} /></StammdatenSchreiben.Provider>}
-      {seg === "buero" && t01SchalterAn(ARBEITSUNFALL_SCHALTER) && <Verbandbuch toast={toast} />}{seg === "buero" && <RechnungsausgangImport drole={drole} rechnreg={rechnreg} setRechnreg={setRechnreg} data={data} toast={toast} />}{seg === "buero" && <BueroTab {...gemein} mutiereStammdaten={mutiereStammdaten} />}
+      {seg === "buero" && <RechnungsausgangImport drole={drole} rechnreg={rechnreg} setRechnreg={setRechnreg} data={data} toast={toast} />}{seg === "buero" && <BueroTab {...gemein} mutiereStammdaten={mutiereStammdaten} />}
       {/* 11.08 — « refuse la coupe qui dépasse, reporte le reste au mois
           suivant ». Pour connaître le plafond, celui qui coupe doit connaître
           la paie du mois : il reçoit les mêmes entrées que Lohn-Monat et

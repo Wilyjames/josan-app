@@ -23,7 +23,6 @@ import { Plan } from "../plan/Plan.jsx";
 import { stundenPalette } from "../seedPalette.stunden.js";
 import { PALETTE_ICH } from "../seedPalette.plan.js";
 import { vi as viHorloge, afterAll as apresTout } from "vitest";
-import { quelle, zeilenIndex } from "../../../__tests__/_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 //  HORLOGE TENUE (bancs datés, A.q-waechter, 11.11.2026) : les données de ce banc sont datées de novembre 2026 ;
 //  sans horloge tenue il rougit dès le 25.11 / 01.12.2026 / 01.01.2027 (rejeu daté). Tenue dès le chargement
 //  (le monde du banc peut se calculer à la collecte), rendue à la fin. Mêmes assertions, à date fixe.
@@ -32,7 +31,7 @@ apresTout(() => { viHorloge.useRealTimers(); });
 
 const STUNDEN = readFileSync(new URL("../stunden/Stunden.jsx", import.meta.url), "utf8");
 const PLAN = readFileSync(new URL("../plan/Plan.jsx", import.meta.url), "utf8");
-const APP = quelle().split("\n");
+const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8").split("\n");
 
 const welt = stundenPalette(); const kw = welt.weeks[welt.weeks.length - 1];
 const e = { ...weekEinsaetze(kw).find((x) => x.name === PALETTE_ICH), weekTag: kw.tag };
@@ -87,7 +86,7 @@ describe("MA-DESIGN-2b · vue empruntée : rien ne s'écrit, rien du compte qui 
         expect(auf).toEqual(nurLesen || !zu ? [] : [false]);
       }
     }
-    expect(APP[zeilenIndex(20582)]).toMatch(/^\s*const saveIst=async\(e,dd,von,bis\)=>\{if\(nurLesen\)return sperrHinweis\(\);/);
+    expect(APP[20581]).toMatch(/^\s*const saveIst=async\(e,dd,von,bis\)=>\{if\(nurLesen\)return sperrHinweis\(\);/);
   });
   it("② Stunden ne voit que le MA regardé", () => {
     expect(STUNDEN).toContain("export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = null, nurLesen = false })");

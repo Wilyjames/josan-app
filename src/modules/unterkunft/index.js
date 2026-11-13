@@ -5,7 +5,7 @@ export {
   unterkunftVertragRepository, UNTERKUNFT_VERTRAG_KEY,
   unterkunftZahlungRepository, UNTERKUNFT_ZAHLUNG_KEY,
   unterkunftRegelnRepository, UNTERKUNFT_REGELN_KEY,
-  unterkunftProblemMelden, UNTERKUNFT_PROBLEM_EMPFAENGER, unterkunftProblemErledigen, unterkunftProblemUebernehmen, UK_PROBLEM_STATUS, ukProblemeListe, ukMeineMeldungen, ukProblemFallAn, UK_PROBLEM_KEY, UK_PROBLEM_QK, UK_PROBLEM_SCHALTER,
+  unterkunftProblemMelden, UNTERKUNFT_PROBLEM_EMPFAENGER,
   // F2, update 13 du concept (Wortlaut 219) : la décision d'Unterkunft, sa
   // reprise et les paramètres de la clause 224.
   unterkunftEntscheidungRepository, UNTERKUNFT_ENTSCHEIDUNG_KEY,

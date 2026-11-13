@@ -123,7 +123,7 @@ ${R} .datum-feld .datum-anzeige{right:28px}
 /* == écran : 56 PSA & Arbeitskleidung == */
 .rf-personal-psa>.kf-lt,.rf-personal-psa .kf-lt{gap:16px}
 .rf-personal-psa .okrow{border-radius:var(--r-s)}
-.rf-personal-psa .tbl tr>td:is(td.rot,td.rot~*,:has(~td.rot)){background:var(--akzent-weich)}
+.rf-personal-psa .tbl tr:has(td.rot)>td{background:var(--akzent-weich)}
 .rf-personal-psa .tbl td.r{font-weight:650}
 
 /* == écran : 57 Medizinische Unterlagen == */

@@ -6,7 +6,7 @@
 //  pied du héros, bouton flottant) : team-b1.css, écrit à la main, jetons MA seulement.
 //  Aucune feuille de team.html. Données : chatsZeilen.js (inchangé) ; comportements : props.
 // ============================================================
-import { useState } from "react"; import { useWurzelMarke } from "../gemeinsam/wurzelMarke.js";
+import { useState } from "react";
 import "./team-b1.css";
 import "./team-kontrast-1111.css";   // W3-ma (M3.css-ma, 11.11) : contraste et cibles — team-b1.css est à sa borne 79/80
 import { ABTEILUNG_IKONEN, ABTEILUNG_IKONE_LEER } from "../../lib/abteilungIkonen.js";
@@ -85,7 +85,7 @@ function Zeile({ r, onOeffne, heute = false }) {
 
 export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {}, held = null, pushAus = false, nurLesen = false, tab = "list",
   onOeffne = () => {}, onTab = () => {}, onCheckin = () => {}, onNeu = () => {}, onAntraege = () => {}, onEinschalten = () => {}, onSpaeter = () => {},
-  breit = false, rechts = null, antraegeOffen = 0, vb = null }) { const dkMarke = useWurzelMarke("data-mx-team-dk", null, ".maapp"); /* M3 12.11 PR-verw-l-06 : .maapp:has(.mx-team-dk)>:not(…) → .maapp[data-mx-team-dk]>:not(…) */
+  breit = false, rechts = null, antraegeOffen = 0, vb = null }) {
   const z = { chats: 0, fuerDich: 0, mitteilungen: 0, archiviert: 0, ...zahlen };
   // FIX-TEAM 09.11 · AUDIT DE PARITÉ G2 (A 00:35Z) : la recherche de l'ancien MaChat (TeamSuche + teamHeld.trifft) —
   // Baustelle, Kolleg:in ou Abteilung ; elle filtre les fils ET l'annuaire, l'état vide le dit.
@@ -191,5 +191,5 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
     </div>
   );
   if (!breit) return liste;
-  return <div className="mx-tdk mx-team-dk" ref={dkMarke}><div className="mx-tl">{liste}</div><div className="mx-tc">{rechts || <Willkommen held={held} onOeffne={onOeffne} />}</div></div>;
+  return <div className="mx-tdk mx-team-dk"><div className="mx-tl">{liste}</div><div className="mx-tc">{rechts || <Willkommen held={held} onOeffne={onOeffne} />}</div></div>;
 }

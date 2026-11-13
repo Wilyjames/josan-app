@@ -12,9 +12,8 @@ import { readFileSync } from "node:fs";
 import { setRechteZeilen, setRechteKatalog } from "../../lib/rechteSpeicher.js";
 import { DISPO_PLAN_SCHREIBT } from "../../lib/roles.js";
 import * as M from "../../modules/notifications/maMeldung.js";
-import { quelle } from "../_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
-const APP = quelle();
+const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
 const zeileMit = (s) => APP.split("\n").findIndex((l) => l.includes(s));
 const block = (start, n) => APP.split("\n").slice(start, start + n).join("\n");
 

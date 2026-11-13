@@ -19,11 +19,10 @@ import { cbarKlasse } from "../../modules/ma/maPlanLogik.js";
 import { MaIcon } from "../../modules/ma/maPlanSchirm.jsx";
 import { MA_PLAN_FEIN_CSS } from "../../styles/maPlanFein.js";
 import { css } from "../../styles.js";
-import { quelle, appAllein, bisNaechste } from "../_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const APP = quelle();
-const MAPLAN = bisNaechste(APP, "function MaPlan(", "function MaStunden(");   // T36 MaPlan : réécriture déclarée, même tranche/ligne (src/__tests__/_quelle.js)
+const APP = fs.readFileSync(path.join(SRC, "legacy/App.jsx"), "utf8");
+const MAPLAN = APP.slice(APP.indexOf("function MaPlan("), APP.indexOf("function MaStunden("));
 
 describe("① eine Hauptaktion", () => {
   it("kein klebender « Wochenplan bestätigen »-Knopf mehr ; die Woche bestätigt « Deine Woche »", () => {
@@ -63,7 +62,7 @@ describe("② die Regel « vorbei » bleibt, nur ruhiger gezeigt", () => {
 
 describe("③ Raster, Icons, Feuille", () => {
   it("links die Seite, rechts die Tage — App.jsx zeilengenau", () => {
-    expect(appAllein().split("\n").length).toBe(22521);   // T36 MaPlan : le compte de lignes lit App.jsx SEUL
+    expect(APP.split("\n").length).toBe(22521);
     expect(MAPLAN).toContain('<div className="mpl-seite">{next&&');
     expect(MAPLAN).toContain('<div className="mpl-haupt">{week&&(()=>{const ns=best.neueSeit();');
   });

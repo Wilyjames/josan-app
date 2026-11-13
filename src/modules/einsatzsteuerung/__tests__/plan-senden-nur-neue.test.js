@@ -16,7 +16,6 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { planSendenLage, planAnAlleSenden, schichtFreigegeben, weltFuerMa } from "../planSenden.js";
 import { wKey } from "../../bestaetigung/logic.js";
-import { quelle } from "../../../__tests__/_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const WEEK = { tag: "26.10-01.11.26", monday: "2026-10-26", blocks: [] };
 const EINS = [
@@ -139,7 +138,7 @@ describe("tout commence par Plan senden : la semaine à venir n'existe pas pour 
       name: "Anna Muster", waState: { [wKey(ZUKUNFT.tag, "Anna Muster")]: "x" }, heute: HEUTE }),
       "envoyée : il confirme").toBe(true);
     //  et l'ÉCRAN la lit vraiment — sinon la décision ne serait qu'un commentaire
-    const APP = quelle();
+    const APP = readFileSync(fileURLToPath(new URL("../../../legacy/App.jsx", import.meta.url)), "utf8");
     expect(APP, "le portail calcule la permission et la descend")
       .toMatch(/wocheFreigegeben=\{schichtFreigegeben\(/);
     //  LES DEUX PORTES, COMPTÉES — et le compte n'est pas une coquetterie :

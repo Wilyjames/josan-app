@@ -10,10 +10,9 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { quelle, appAllein } from "../../../__tests__/_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const PLAN = readFileSync(new URL("../plan/Plan.jsx", import.meta.url), "utf8");
-const APP = quelle();
+const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
 const json = (f) => JSON.parse(readFileSync(new URL(`../../../../scripts/css-mobil/${f}`, import.meta.url), "utf8"));
 const ALT = '<div className="mx-page">{kopf}<Leer onProfil={k.nurLesen ? null : k.onProfil || null} /></div>';
 const WOCHE = '<div className="mx-pl-days" data-anker="ma-plan-leerwoche">';
@@ -29,7 +28,7 @@ describe("MA-DESIGN-2c · la semaine vide reste une semaine", () => {
     expect(APP).toContain('onBeleg={()=>{setTab("tank");}}/>} verf={verf} onProfil=');   // après lnZeile : r3637 ② lit « <MaPlan lnZeile= »
     expect(APP).toContain("function MaPlan({verf=null,onProfil=null,");
     expect(APP).toContain("MQ2.plan?<Plan k={{onChat,onProfil,data,name,me,verf,");
-    expect(appAllein().split("\n").length - (appAllein().endsWith("\n") ? 1 : 0)).toBe(22520);   // T36 MaPlan : le compte de lignes lit App.jsx SEUL
+    expect(APP.split("\n").length - (APP.endsWith("\n") ? 1 : 0)).toBe(22520);
   });
   it("② sonde : 7 jours, aujourd'hui, pas de grand vide — 360/390 clair et sombre, bureau", () => {
     const j = json("ma-plan-leerwoche.json");

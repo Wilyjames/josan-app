@@ -31,7 +31,6 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { quelle } from "../../../__tests__/_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const KEY = "state:anwesen";
 
@@ -120,7 +119,7 @@ describe("② le geste d'APRÈS : file par clef, relecture, écriture par ENTRÉ
 });
 
 describe("③ les trois plumes de l'application passent par la file", () => {
-  const APP = quelle();
+  const APP = lire("src/legacy/App.jsx");
   const PKX = lire("src/modules/durchfuehrung/components/PraesenzKontrolle.jsx");
   const BOARD = lire("src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx");
 

@@ -157,7 +157,7 @@ describe("U-ZE-10 · les cinq hôtes passent leurs Klärungen à la Zeiterfassun
     // fichier de mesure séparé n'existent pour ce compte (c'est une analyse statique directe
     // du code, pas un registre posé ailleurs) : un plancher, jamais une égalité (règle de la
     // coordination, 13.10) — chaque montage trouvé reste vérifié un par un, ci-dessous.
-    const hotes = ["src/legacy/App.jsx", "src/modules/ln/components/LnManagementView.jsx", "src/modules/ma/MaPlan.jsx"];   // T36 MaPlan : le montage de MaPlan a suivi l’écran
+    const hotes = ["src/legacy/App.jsx", "src/modules/ln/components/LnManagementView.jsx"];
     let montages = 0;
     for (const h of hotes) {
       const src = quelle(h);
