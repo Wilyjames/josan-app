@@ -174,11 +174,11 @@ describe("T18 (C) · la nuit du Worker", () => {
     for (const rolle of ["anon", "authenticated"]) expect((await q1("select has_function_privilege($1, 'public.sicherung_nacht_abschluss(date,text)', 'execute') d", [rolle])).d).toBe(false);
   });
 
-  it("⑧ les fichiers du Worker : pas de secret, pas de route, cron 01:17 UTC, R2 UE + Hyperdrive, aucun effacement", () => {
+  it("⑧ les fichiers du Worker : pas de secret, pas de route, crons 00:17 + 01:17 UTC, R2 UE + Hyperdrive, aucun effacement", () => {
     const toml = fs.readFileSync("workers/sicherung/wrangler.toml", "utf8");
     const code = fs.readFileSync("workers/sicherung/src/index.js", "utf8") + fs.readFileSync("workers/sicherung/src/nacht.js", "utf8");
     const ohne = toml.split("\n").filter((l) => !l.trim().startsWith("#")).join("\n");
-    expect(ohne).toMatch(/^crons = \["17 1 \* \* \*"\]$/m);
+    expect(ohne).toMatch(/^crons = \["17 0 \* \* \*", "17 1 \* \* \*"\]$/m); // deux crons + garde uhr.js : OUI M1 07:27Z (bus 20261113T072712Z)
     expect(ohne).toMatch(/\[\[r2_buckets\]\]\nbinding = "SICHERUNG"\nbucket_name = "josan-sicherung"\njurisdiction = "eu"/);
     expect(toml).toMatch(/CACHE ARRÊTÉ \(création avec --caching-disabled\)/);
     expect(fs.readFileSync("docs/sicherung/WORKER-EINRICHTUNG.md", "utf8")).toMatch(/hyperdrive create josan-sicherung-db --caching-disabled/);
