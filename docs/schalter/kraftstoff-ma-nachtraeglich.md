@@ -1,7 +1,7 @@
 # Interrupteur · `read_from["kraftstoff:ma_nachtraeglich"]` — Kraftstoff côté Mitarbeiter (T04)
 
 > M1.ba-12, 12.11.2026, branche `m1/ba-12-t04-1112`. Concept `coord/bus-1111:travail/concepts/T04.md` (validé par le propriétaire).
-> Migration `supabase/migrations/20261112418410_t04_ma_nachtraeglich.sql`. **Standard AUS. Ce document ne bascule rien.** Seul A bascule, staging d'abord.
+> Migration `supabase/migrations/20261113432230_t04_ma_nachtraeglich.sql`. **Standard AUS. Ce document ne bascule rien.** Seul A bascule, staging d'abord.
 
 ## Clé
 `app_config.read_from["kraftstoff:ma_nachtraeglich"]` — `"ein"` = EIN ; absente ou toute autre valeur (`"an"`, `"aus"`…) = AUS.
