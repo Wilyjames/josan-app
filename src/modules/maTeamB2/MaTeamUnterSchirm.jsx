@@ -5,7 +5,7 @@
 //  viewAs (`nurLesen`) : ni confirmation, ni envoi, ni « lu » ; le geste dit pourquoi.
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
-import "./team-b2.css"; // palette MA (ma-app.js, déjà dans la feuille de la maison) + ce qu'elle ne dit pas
+// HOTFIX 13.11 : team-b2.css (palette MA + ce qu'elle ne dit pas) est importée par les CONTENEURS (TeamMaB1, harnais __vorschau__) — le Team bureau (KommTeam) monte ce sous-écran sans créer de feuille partagée de plus (MAX_ASSETS 140)
 import TeamGruppe from "./TeamGruppe.jsx";
 import { TeamB2Icon } from "./teamB2Icons.jsx";
 import { useMaGruppe, NICHT_IN_ANSICHT } from "./useMaGruppe.js";

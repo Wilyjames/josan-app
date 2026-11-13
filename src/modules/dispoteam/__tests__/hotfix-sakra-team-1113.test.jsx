@@ -40,7 +40,17 @@ describe("hotfix-sakra-team : le fil dans la liste du Team bureau", () => {
   });
   it("KommTeam monte la source de la ligne et ouvre le fil dans MaTeamUnterSchirm art=\"sakra\" avec l'identité bureau", () => {
     expect(QUELLE).toMatch(/sakraHier && <SakraZeilenQuelle ich=\{ich\} onStand=\{setSakraStand\} \/>/);
-    expect(QUELLE).toMatch(/cur === FIX\.sakra && sakraHier \? <section[^>]*data-anker="team\.sakra"><Suspense fallback=\{null\}><MaTeamUnterSchirmFaul art="sakra" buero=\{sakraMichBuero\(ich\)\}/);
+    expect(QUELLE).toMatch(/cur === FIX\.sakra && sakraHier \? <section[^>]*data-anker="team\.sakra"><div className="maapp km-sakra-ma"><MaTeamUnterSchirm art="sakra" buero=\{sakraMichBuero\(ich\)\}/);
+  });
+  it("aucune feuille ni aucun morceau de plus (MAX_ASSETS 140) : import statique, team-b2.css chez les conteneurs, le cadre dans kommRahmen.css", () => {
+    expect(QUELLE).toContain('import MaTeamUnterSchirm from "../../maTeamB2/MaTeamUnterSchirm.jsx";');
+    expect(QUELLE).not.toMatch(/import\(["']\.\.\/\.\.\/maTeamB2\/MaTeamUnterSchirm/);
+    const unter = readFileSync(new URL("../../maTeamB2/MaTeamUnterSchirm.jsx", import.meta.url), "utf8");
+    expect(unter).not.toMatch(/^import\s+["'][^"']+\.css["']/m);
+    expect(readFileSync(new URL("../../maTeamB1/TeamMaB1.jsx", import.meta.url), "utf8")).toContain('import "../maTeamB2/team-b2.css";');
+    const rahmen = readFileSync(new URL("../komm/kommRahmen.css", import.meta.url), "utf8");
+    expect(rahmen).toContain("#komm-maquette.teamapp .km-postfach-voll>.km-sakra-ma.maapp{");
+    expect(rahmen).toContain("#komm-maquette.teamapp .km-postfach-voll>.km-sakra-ma.maapp>.mx-team.mx-team-sakra{position:static;");
     expect(QUELLE).toMatch(/if \(id === FIX\.sakra\) \{ if \(!sakraHier\) return;/);
   });
 });
