@@ -1,4 +1,4 @@
-// T31 (M3.css37b, 13.11) — App.jsx : 4 fenêtres .modal se disent fenêtres (dialogA11y) ; 6 boutons « × » ont un nom.
+// T31 (M3.css37b, 13.11) — App.jsx : 4 fenêtres .modal se disent fenêtres (dialogA11y) ; 4 boutons « × » ont un nom.
 // Banc de source (App.jsx ne s'importe pas seul) : rouge sans le patch, vert avec. Remplacement seul (22520 lignes).
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
@@ -23,7 +23,8 @@ describe("T31 · App.jsx : fenêtres et boutons ×", () => {
   it("④ les 2 boutons m-x hors MaPlan portent « Schließen »", () => {
     for (const t of ['onClick={onClose}>{tt("×")}', "<button className=\"m-x\" aria-label={tt(\"Schließen\")} onClick={anfrageSchliessen}>"]) expect(eine(t)).toContain('aria-label={tt("Schließen")}');
   });
-  it.each(["onClick={()=>delP(bi,pi,d)}", "onClick={()=>del(l)}", "onClick={()=>del(i)}", "onClick={()=>delF(d)}"])("⑤ × « Entfernen » : %s", (t) => {
+  // delP et del(i) : hors lot — épinglés mot pour mot par agenten-11-09-rezepte ⑫, konf2-S75 ④, konf2-S21 ③.
+  it.each(["onClick={()=>del(l)}", "onClick={()=>delF(d)}"])("⑤ × « Entfernen » : %s", (t) => {
     expect(eine(t)).toContain('aria-label={tt("Entfernen")}');
   });
   it("⑥ le fichier garde son nombre de lignes", () => { expect(L.length).toBe(22521); });

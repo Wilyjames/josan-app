@@ -10942,7 +10942,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                   // Konzept FG §20 : Fahrer / Mitfahrer / Problem, à côté du Auto-Häkchen.
                   const c=fgChipVon(nmw,dd);
                   return c?<span className="wchip fg" title={c.titel} style={{background:c.farbe,color:"#fff",marginLeft:2}}>🚗{c.txt}</span>:null;})()}</td>
-                <td className="c">{!nurLesen&&<button className="edp-del" aria-label={tt("Entfernen")} onClick={()=>delP(bi,pi,d)}>{tt("×")}</button>}</td></tr>);})}
+                <td className="c">{!nurLesen&&<button className="edp-del" onClick={()=>delP(bi,pi,d)}>{tt("×")}</button>}</td></tr>);})}
             </tbody></table>
             {!nurLesen&&<button className="btn-addp" data-anker="kasten.mitarbeiter-plus" data-datum={isoDay(dd)} onClick={()=>addP(bi,d)}>+ {tt("Mitarbeiter")}</button>}
             {/* U1.3 / DEFAUT n153 — LE TIROIR, VISIBLE AVEC LE PLAN.
@@ -16059,7 +16059,7 @@ function ZuschlagConfig({sd,setStammdaten,drole=null}){   // K1-LOHN-ZUSCHLAG 30
             {gueltigAbVon(r)&&!regelGiltAm(r,new Date())&&<span className="wchip amber" style={{marginLeft:6}}>{tt("noch nicht in Kraft")}</span>}</td>
           <td className="r" data-lbl={tt("Lohnart")}><input className="inp cell lohn zr-lohnart" type="number" step="1" value={lohnartFuerRegel(r,i)} {...spur(`zr|${r.id||i}|lohnart`,"zuschlag_regel_geaendert",{regel:r.name||"—",feld:"DATEV-Lohnart"})} onChange={e=>upd(i,"lohnart",e.target.value===""?"":+e.target.value)}/>
             {kollidiert(r,i)&&<span className="wchip amber" style={{marginLeft:6}}>{tt("Nummer doppelt vergeben")}</span>}</td>
-          <td><button className="edp-del" aria-label={tt("Entfernen")} onClick={()=>del(i)}>{tt("×")}</button></td></tr>))}
+          <td><button className="edp-del" onClick={()=>del(i)}>{tt("×")}</button></td></tr>))}
         </tbody></table></div>
       <button className="btn-addp" style={{marginTop:8}} onClick={add}>{tt("+ Zuschlag-Regel")}</button>
     </Sec>
