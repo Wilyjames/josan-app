@@ -63,7 +63,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 57 | M2.nav37c | 3 | M1.allumage sans-npx 2 (…q5ae) : APRÈS e61b0dae91 ET AVANT ee18deeb2c | e61b0dae91 + ee18deeb2c | 21 | voir liste | travail/nav37/listes/sansnpx2.txt (bancs cités + importeurs des harnais changés ; RENDU à chef-37, copie M1, M1.allumage) | **FAIT 07:25Z**
 | 58 | M2.nav37 | 3 | M2.s-maplan37 torWache (…4aic) | e1d777cdde | 43 | 71731df3 | travail/nav37/listes/torwache.txt |
 | 59 | M2.nav37b | 3 | M3.metier37 T45 (…lvi8) | c87c1ca2e8 | 54 (A 49 ∪ B 54) | e5a5f285 | travail/nav37/listes/t45.txt |
-| 60 | M2.nav37c | 3 | M3.tuto37 T46 (…gtno) | c936d7721f | 83 | voir liste | travail/nav37/listes/t46.txt |
+| 60 | M2.nav37c | 3 | M3.tuto37 T46 (…gtno) | c936d7721f | 83 | voir liste | travail/nav37/listes/t46.txt | **FAIT 07:33Z**
 | 61 | M2.nav37 | 3 | M3.qmpost37 T39 gris (…83zx) | 58f7132906 (…t5la) | 784 | 1d539e05 | travail/nav37/listes/t39gris.txt |
 | 62 | M2.nav37b | 3 | M3.rejeu37 L10 W10-glocke (…l5y9) | 7f9a9c3ca1 | 240 | voir liste | travail/nav37/listes/l10.txt |
 | 63 | M2.nav37c | 3 | M1.ba-17 W2 (…m2fs) : tête ET ee18deeb2c | 5c62902551 + ee18deeb2c | 144 | 56ec739c | travail/nav37/listes/w2.txt |
