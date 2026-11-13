@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-11-13 08:23.
+Compile le 2026-11-13 09:09.
 
 ## Le compte
 
@@ -162,8 +162,8 @@ aller lire, et le compte ne doit pas monter en silence.
 493 · TOUS LES FILMS VIDÉO SE FONT AVEC FABLE 5.1 ; LES CAPTURES SONT
 494 · LE MENU DU BAS DU TÉLÉPHONE (LA BARRE DES ONGLETS DU MITARBEITER) N EST PAS BON. Reçu le 08.10.2026. Sur les ca
 496 · LE FILM DU MITARBEITER RESTE À LA FENÊTRE DU FILM, QUI CONTINUE
-498 · L ÉCRAN MITARBEITER AU TÉLÉPHONE REDESSINÉ (495) EST VALIDÉ PAR PROPRIETAIRE : « C est top ». Reçu le 08.10.2026. Il
-499 · LE FILM N EST DANS AUCUNE CHAÎNE : IL N ENTRE PAS DANS L APP, IL EST REMIS À PROPRIETAIRE ICI EN TÉLÉCHARGEMENT, ET
+498 · L ÉCRAN MITARBEITER AU TÉLÉPHONE REDESSINÉ (495) EST VALIDÉ PAR PROPRIETAIRE : « C est top ». Reçu le 08.10.202
+499 · LE FILM N EST DANS AUCUNE CHAÎNE : IL N ENTRE PAS DANS L APP, IL EST REMIS À PROPRIETAIRE ICI EN TÉLÉCHARGEMENT
 501 · LA CHAÎNE 9 PART TOUT DE SUITE, SANS ATTENDRE LES CAPTURES DU FILM. Reçu le 08.10.2026. Lancée à 11 h 00 sur la
 503 · LE FILM DU MITARBEITER REVIENT À LA COORDINATION, QUI LE FAIT FAIRE PAR FABLE 5.1 : LES CAPTURES SONT REFAITES,
 504 · LE FILM : LES CAPTURES EXISTANTES SERVENT, ON Y AJOUTE CE QU IL FAUT POUR QUE LA VIDÉO SOIT LA PLUS EXPLICATIVE
@@ -652,15 +652,15 @@ aller lire, et le compte ne doit pas monter en silence.
 | 495 | SUR LE TÉLÉPHONE, L'APP DU MITARBEITER A L'AIR TROP SERRÉE ET | code | Los w495-ma-telefon (der Mitarbeiter am Telefon, modern und luftig, Block WORTLAUT 495 am Ende von src/styles.js, Kette 9) | 3 | — |
 | 496 | LE FILM DU MITARBEITER RESTE À LA FENÊTRE DU FILM, QUI CONTINUE | Revier seul | FENSTER-Film (der Film bleibt beim Fenster des Films, so viele kurze Videos wie noetig) | 0 | — |
 | 497 | LA SEITENABDECKUNG VA À 100 % DE CE QUI PEUT SE JOUER, SELON LA | code | FENSTER-Koordination (Los H2 und H3: Seitenabdeckung zu 100 % des Spielbaren, der Rest benannt) | 6 | — |
-| 498 | L ÉCRAN MITARBEITER AU TÉLÉPHONE REDESSINÉ (495) EST VALIDÉ PAR PROPRIETAIRE : « C est top ». Reçu le 08.10.2026. Il | Revier seul | Los w495-ma-telefon (das neu gezeichnete Mitarbeiter-Telefon ist vom CEO angenommen, Block WORTLAUT 495, Kette 9) | 0 | — |
-| 499 | LE FILM N EST DANS AUCUNE CHAÎNE : IL N ENTRE PAS DANS L APP, IL EST REMIS À PROPRIETAIRE ICI EN TÉLÉCHARGEMENT, ET | Revier seul | FENSTER-Film (der Film ist in keiner Kette, er wird dem CEO zum Herunterladen uebergeben) | 0 | — |
+| 498 | L ÉCRAN MITARBEITER AU TÉLÉPHONE REDESSINÉ (495) EST VALIDÉ PAR PROPRIETAIRE : « C est top ». Reçu le 08.10.202 | Revier seul | Los w495-ma-telefon (das neu gezeichnete Mitarbeiter-Telefon ist vom CEO angenommen, Block WORTLAUT 495, Kette 9) | 0 | — |
+| 499 | LE FILM N EST DANS AUCUNE CHAÎNE : IL N ENTRE PAS DANS L APP, IL EST REMIS À PROPRIETAIRE ICI EN TÉLÉCHARGEMENT | Revier seul | FENSTER-Film (der Film ist in keiner Kette, er wird dem CEO zum Herunterladen uebergeben) | 0 | — |
 | 500 | LA SEITENABDECKUNG NE PEUT PAS ÊTRE À 100 %, PARCE QUE DES RECETTES ONT BESOIN DES SEMIS QUI SONT SUR LE STAGIN | code | FENSTER-Koordination (Los H3: die Seitenabdeckung kann nicht 100 % erreichen, die Rezepte mit Staging-Saaten werden benannt) | 3 | — |
 | 501 | LA CHAÎNE 9 PART TOUT DE SUITE, SANS ATTENDRE LES CAPTURES DU FILM. Reçu le 08.10.2026. Lancée à 11 h 00 sur la | Revier seul | FENSTER-Koordination (Kette 9 startet sofort, ohne die Aufnahmen des Films abzuwarten) | 0 | — |
 | 502 | AU TÉLÉPHONE, LES PANNEAUX DE LA DISPO DU WOCHENPLAN VONT EN HAUT, | code | Los w502-dispo-oben (am Telefon stehen die Dispo-Panels des Wochenplans oben, ueber dem Plan, dispoReihenfolge.js, Kette 10) | 7 | — |
 | 503 | LE FILM DU MITARBEITER REVIENT À LA COORDINATION, QUI LE FAIT FAIRE PAR FABLE 5.1 : LES CAPTURES SONT REFAITES, | Revier seul | FENSTER-Koordination (der Film kehrt zur Koordination zurueck, Aufnahmen ultra premium, Maximum je Thema, ausserhalb der App) | 0 | — |
 | 504 | LE FILM : LES CAPTURES EXISTANTES SERVENT, ON Y AJOUTE CE QU IL FAUT POUR QUE LA VIDÉO SOIT LA PLUS EXPLICATIVE | Revier seul | FENSTER-Koordination (der Film: vorhandene Aufnahmen ergaenzt, Thema 1 DE und TR dringend, dann Thema 2, dann alles) | 0 | — |
 | 505 | LE FILM NE SE FAIT PAS PAR UN AGENT FABLE 5.1 : IL SE FAIT ICI, DANS LA FENÊTRE DE COORDINATION, PAR ELLE-MÊME | Revier seul | FENSTER-Koordination (der Film im Koordinationsfenster selbst; durch 506 aufgehoben) | 0 | — |
-| 506 | LE FILM SE FAIT PAR UN AGENT FABLE 5.1 PILOTÉ DEPUIS LA FENÊTRE DE COORDINATION, POUR MÉNAGER L USAGE DE WILFRI | code | FENSTER-Koordination (der Film durch einen Fable-5.1-Agenten, von der Koordination gefuehrt, um den Verbrauch zu schonen) | 1 | — |
+| 506 | LE FILM SE FAIT PAR UN AGENT FABLE 5.1 PILOTÉ DEPUIS LA FENÊTRE DE COORDINATION, POUR MÉNAGER L USAGE DE PROPRI | code | FENSTER-Koordination (der Film durch einen Fable-5.1-Agenten, von der Koordination gefuehrt, um den Verbrauch zu schonen) | 1 | — |
 | 507 | DEUX DÉFAUTS URGENTS SUR LE TÉLÉPHONE : ① LE DÉFILEMENT BUGUE, ON | code | — | 13 | — |
 | 508 | À PARTIR DE MAINTENANT, LE FILM NE SE FAIT QU EN ALLEMAND. Reçu le 08.10.2026, précise 496, 504 et 506. Les vid | Revier seul | FENSTER-Film (ab jetzt nur noch deutsche Videos; Beweis ausserhalb von src nach Klausel 491: output/video-mitarbeiter/LIEFERUNG/503/LIVRAISONS.txt, nur Zeilen de seit 13:22) | 0 | — |
 | 509 | LE FILM CONTINUE AVEC UN AGENT OPUS 5, DANS LE MÊME SENS. Reçu le 08.10.2026, précise 506 et 508. L agent Fable | Revier seul | FENSTER-Film (der Film geht mit einem Opus-5-Agenten weiter, nicht mehr mit Fable; Beweis: Zeilen ETAT (agent Opus 5) in output/video-mitarbeiter/LIEFERUNG/503/LIVRAISONS.txt) | 0 | — |
@@ -671,7 +671,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 514 | LA MARQUE « GEPLANT » SUR LES LIGNES D'UN LEISTUNGSNACHWEIS NE BLOQUE | code | — | 11 | — |
 | 515 | SUPPRIMER COMPLÈTEMENT TOUTE LA PLANIFICATION DE LA KW 41 EN | code | — | 5 | — |
 | 516 | EN PRODUCTION, SUR LES VRAIES DONNÉES, IL N'Y A TOUJOURS PAS | code | — | 21 | — |
-| 517 | LA SEITENABDECKUNG CONTINUE, PUIS PROPRIETAIRE TESTE SUR L ÉCRAN. Reçu le 08.10.2026, après 473, 497 et 500. État : | code | — | 3 | — |
+| 517 | LA SEITENABDECKUNG CONTINUE, PUIS PROPRIETAIRE TESTE SUR L ÉCRAN. Reçu le 08.10.2026, après 473, 497 et 500. Ét | code | — | 3 | — |
 | 518 | L'ÜBERSICHT DU QUALITÄTSMANAGER ENTRE DANS L'INVENTAIRE DU | code | — | 3 | — |
 | 519 | UN MITARBEITER PORTE PLUSIEURS FONCTIONS À LA FOIS, ET SA ZUORDNUNG | code | — | 2 | — |
 | 520 | LA LISTE DES PRÉFIXES RATTRAPE LE CODE, ET « RÉPARER » DEVIENT UN | code | — | 4 | — |
