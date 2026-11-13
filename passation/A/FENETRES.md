@@ -67,3 +67,9 @@ Restent actives : chef-serveur-2, fautes-app (noms v3, lots 02–11), t-urgent, 
 - 00:23Z archivée : M2.preuves-36 (rapport @f8c8991dc0, LIBRE, arbre propre).
 - 00:25Z archivée : M2.smart-ki (smart-ki-schalter @16e092c2cf, smart-konto-pt409 @bf21462673, smart-ki-36 @c96bad0c29, hotfix-dark-36 @2eaf0e2c95, hotfix-ln-papier-36 @8a4761fffe).
 - 00:31Z M3.ln-ordre archivée par M3. M3 n'a plus que sa session principale (synchro).
+- 02:55Z OUVERTES pour le train 37 (OUI du propriétaire 02:58Z « lance tout maintenant »), base @ee18deeb2c, consignes passation/A/TRAIN37-COMMUN.md :
+  · M2.s-droits37 (session_01CJuqpm5AYN3iMRAKALmkEk) : SICHT-02 v2 + lohn-05 v2 (TL garde le droit), c15-e21, rollen-inventar ; jeton src/lib/rechteKatalog.js.
+  · M2.s-ki37 (session_01CJuqpkobAFyhswqugCkLHw) : smart-ki v2 (droit au lieu d'un nom de rôle, e2-stammdaten, wortlaut-532 ⑪).
+  · M2.s-maplan37 (session_01CJuqpnjrVTWBcw92TmtCVN) : MaPlan v2 (sim5-x18).
+  · M2.s-lohn04 (session_01CJuqpkWiAQs3pDhsH8V1qK) : lohn-04 + fzteam + fzteam2 + Q6 (union App.jsx l.289, NACH_W4).
+  · M2.s-lib37 (session_01CJuqpnPJE3ThjwCSqsTb8U) : ARBEITSUNFALL-01c (fileindex) + fichiers orphelins (rien supprimé sans OUI de M2).
