@@ -100,7 +100,7 @@ const erstStation = (tickets) => {
   return "";
 };
 
-import { LEER, ALS_LISTE, LISTEN, norm, rueckzahlungAmVon, rueckzahlungStatusVon, leitstandAus, verbrauchRegelnAus } from "./fuelreqRein.js";   // T40 e5 (M3.t40e5, OUI M4 …zv0x) : les normaliseurs purs de state:fuelreq, partagés avec l'edge ks-schaetz-waechter
+import { LEER, ALS_LISTE as alsListeRein, LISTEN, norm as fuelreqNorm, rueckzahlungAmVon, rueckzahlungStatusVon, leitstandAus, verbrauchRegelnAus } from "./fuelreqRein.js";   // T40 e5 (M3.t40e5, OUI M4 …zv0x) : les normaliseurs purs de state:fuelreq, partagés avec l'edge ks-schaetz-waechter
 //   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
 // 03.09.2026 · R15/A7 — UN MAGASIN ABÎMÉ FAISAIT EXPLOSER TOUTES LES PORTES.
 // L'étalement `{...LEER, ...(s||{})}` ne remplaçait une collection que si elle
@@ -109,15 +109,15 @@ import { LEER, ALS_LISTE, LISTEN, norm, rueckzahlungAmVon, rueckzahlungStatusVon
 // normalisation et faisait lever `.map is not a function` à `uebersicht`,
 // `leitstand`, `einreichen` — l'écran du Mitarbeiter tombait en blanc au lieu
 // de montrer une liste vide. La panne doit se LIRE, pas exploser.
+const ALS_LISTE = (x) => alsListeRein(x);   // T40 e5 : le corps est dans fuelreqRein.js ; le nom local reste (relevé LAUF 4)
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+const norm = (s) => {   // T40 e5 : le corps est dans fuelreqRein.js ; le nom local reste (le relevé LAUF 4 suit les écrivains par lui)
 //   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
 //   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
 //   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
-//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
-//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
-//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
-//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
-//   ↳ déplacé vers ./fuelreqRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
-     let fuelreqLesung = null; try { aufSchreiben(() => { fuelreqLesung = null; }); } catch { /* doublure de banc sans bus d'écritures */ } const seitherGeschrieben = (ab) => { try { return kuerzlichGeschrieben(FUELREQ_KEY, Date.now() - ab + 1); } catch { return true; } }; const fuelreqGeteilt = (lesen) => { const l = fuelreqLesung; if (l && !seitherGeschrieben(l.ab)) return l.p; const e = fuelreqLesung = { ab: Date.now(), p: null }; e.p = lesen(); const fertig = () => { if (fuelreqLesung === e) fuelreqLesung = null; }; Promise.resolve(e.p).then(fertig, fertig); return e.p; };   // K4-PERF-KRAFTSTOFF (30.10.2026) : les LECTURES PURES lancées dans le même tour (le Leitstand ouvre leitstand + verbrauchRegeln + doppelVersuche ensemble) partagent UNE lecture de state:fuelreq au lieu de trois — seulement TANT QU'ELLE EST EN VOL : rendue, elle est oubliée, et toute écriture de CE poste l'oublie aussi : achevée (`aufSchreiben`) ou seulement COMMENCÉE depuis son départ (`kuerzlichGeschrieben`) — la réponse d'une lecture partie avant l'écriture porte l'état d'avant (30.10, K4-ROT : une lecture gardée jusqu'au tour suivant rendait l'état d'AVANT l'écriture) ; les écritures lisent toujours par `sGet`
+  return fuelreqNorm(s);
+};   let fuelreqLesung = null; try { aufSchreiben(() => { fuelreqLesung = null; }); } catch { /* doublure de banc sans bus d'écritures */ } const seitherGeschrieben = (ab) => { try { return kuerzlichGeschrieben(FUELREQ_KEY, Date.now() - ab + 1); } catch { return true; } }; const fuelreqGeteilt = (lesen) => { const l = fuelreqLesung; if (l && !seitherGeschrieben(l.ab)) return l.p; const e = fuelreqLesung = { ab: Date.now(), p: null }; e.p = lesen(); const fertig = () => { if (fuelreqLesung === e) fuelreqLesung = null; }; Promise.resolve(e.p).then(fertig, fertig); return e.p; };   // K4-PERF-KRAFTSTOFF (30.10.2026) : les LECTURES PURES lancées dans le même tour (le Leitstand ouvre leitstand + verbrauchRegeln + doppelVersuche ensemble) partagent UNE lecture de state:fuelreq au lieu de trois — seulement TANT QU'ELLE EST EN VOL : rendue, elle est oubliée, et toute écriture de CE poste l'oublie aussi : achevée (`aufSchreiben`) ou seulement COMMENCÉE depuis son départ (`kuerzlichGeschrieben`) — la réponse d'une lecture partie avant l'écriture porte l'état d'avant (30.10, K4-ROT : une lecture gardée jusqu'au tour suivant rendait l'état d'AVANT l'écriture) ; les écritures lisent toujours par `sGet`
 
 // ------------------------------------------------------------
 //  COUPURE SUR SALAIRE (Wortlaut 25.07, point 24)
@@ -2562,7 +2562,7 @@ async function rpcLeitstand(name, params, uuidNoetig) {
   return data;
 }
 
-import { FAHRZEUG_AUSSER_DIENST, FAHRZEUG_SPALTEN, fahrzeugZeileAus } from "./fuelreqRein.js"; export { FAHRZEUG_AUSSER_DIENST }; export async function tablesFahrzeuge() {   // T40 e5 : constante, projection et forme des lignes dans fuelreqRein.js (partagées avec l'edge) ;   // 03.11.2026 (audit serveur) : l'enum fahrzeug_status (20260717200000) = verfuegbar, unterwegs, werkstatt, stillgelegt ; « ausgemustert » n'existe pas (22P02 dès read_from.kraftstoff = tables) ; le chemin KV exclut « stillgelegt » — même règle ici (ligne neutre : registres LAUF 4)
+import { FAHRZEUG_AUSSER_DIENST as AUSSER_DIENST_REIN, FAHRZEUG_SPALTEN, fahrzeugZeileAus } from "./fuelreqRein.js"; export const FAHRZEUG_AUSSER_DIENST = AUSSER_DIENST_REIN; export async function tablesFahrzeuge() {   // T40 e5 : constante, projection et forme des lignes dans fuelreqRein.js (partagées avec l'edge) ;   // 03.11.2026 (audit serveur) : l'enum fahrzeug_status (20260717200000) = verfuegbar, unterwegs, werkstatt, stillgelegt ; « ausgemustert » n'existe pas (22P02 dès read_from.kraftstoff = tables) ; le chemin KV exclut « stillgelegt » — même règle ici (ligne neutre : registres LAUF 4)
   const supabase = await sb();
   // Test final 09.08 — `tuev_bis` MANQUAIT à cette projection.
   //
