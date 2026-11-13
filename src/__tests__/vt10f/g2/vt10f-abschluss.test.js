@@ -115,7 +115,7 @@ describe("① Abschluss VT10F · septembre se ferme sous un profil, avec sa phot
     expect(spur.vorher).toBe("offen");
     expect(spur.nachher).toBe("geschlossen");
     const glocken = (await glockenVom("lohn_monat_geschlossen")).filter((n) => n.id.includes("2026-09"));
-    expect(glocken.map((n) => n.an).sort()).toEqual(["dispo:chefin", "dispo:lohn"]);
+    expect(glocken.map((n) => n.an).sort()).toEqual(["dispo:lohn"]);   // m8 (07.11.2026) : Lohn + master (qui voit dispo:lohn), plus la chefin
   });
 });
 

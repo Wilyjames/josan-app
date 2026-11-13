@@ -57,11 +57,11 @@ beforeEach(() => {
 });
 
 describe("Décision 10 · la cloche de la clôture du mois", () => {
-  it("① la clôture sonne chez la CHEFIN et chez le LOHN — les deux profils nommés", async () => {
+  it("① la clôture sonne chez le LOHN (le master la voit) — m8 07.11.2026 : plus chez la chefin", async () => {
     await abschlussRepository.schliessen({ monat: MONAT, akteur: "Uwe Pfaff",
       rolle: "lohn", schnappschuss: FOTO });
     expect(gesendet.map((n) => n.an).sort(),
-      "un seul destinataire, ou aucun").toEqual(["dispo:chefin", "dispo:lohn"]);
+      "m8 : la paie seule (+ master)").toEqual(["dispo:lohn"]);
     for (const n of gesendet) {
       expect(n.titel, "le titre ne nomme pas le mois").toContain(MONAT);
       expect(n.ziel, "la cloche n'ouvre rien").toEqual({ view: "lohn" });
@@ -112,7 +112,7 @@ describe("Décision 10 · la cloche de la clôture du mois", () => {
       rolle: "lohn", schnappschuss: FOTO });
     const ids = gesendet.map((n) => n.id);
     expect(new Set(ids).size, "deux clôtures du même mois font deux avis").toBe(ids.length);
-    expect(ids).toEqual([`lohn-monat-geschlossen:${MONAT}:dispo:chefin`,
+    expect(ids).toEqual([   // m8 (07.11.2026) : plus la chefin
       `lohn-monat-geschlossen:${MONAT}:dispo:lohn`]);
   });
 

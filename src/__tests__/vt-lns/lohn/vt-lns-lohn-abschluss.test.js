@@ -113,7 +113,7 @@ describe("① Abschluss · septembre se ferme à l'horloge, sous un profil et av
     // Décision 10 : la cloche part à la Geschäftsführung ET au Lohnbüro.
     const glocken = (await glockenVom("lohn_monat_geschlossen"))
       .filter((n) => n.id.includes("2026-09"));
-    expect(glocken.map((n) => n.an).sort()).toEqual(["dispo:chefin", "dispo:lohn"]);
+    expect(glocken.map((n) => n.an).sort()).toEqual(["dispo:lohn"]);   // m8 (07.11.2026) : Lohn + master (qui voit dispo:lohn), plus la chefin
     for (const n of glocken) expect(n.titel).toContain("2026-09");
     // Décision 29 : ce sont les fichiers du CHANTIER qu'elle compte.
     expect(exportKanal({ modul: "Lohn-Monat" })).toBe("baustelle");

@@ -227,7 +227,7 @@ describe("② Klärung · trancher ne paie rien — c'est la porte d'origine qui
     const glocke = (await notificationsRepository.meldungenVomTyp(["lohn_klaerung"]))
       .find((n) => n.id === "lohnklaerung-monat-frei:2026-09");
     expect(glocke, "« Alle Lohn-Klärungen erledigt — 2026-09 »").toBeTruthy();
-    expect(glocke.an).toBe("dispo:chefin");
+    expect(glocke.an).toBe("dispo:lohn");   // m8 (07.11.2026) : la Lohnbuchhaltung (+ master), plus la chefin
   });
 });
 
