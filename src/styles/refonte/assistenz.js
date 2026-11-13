@@ -346,5 +346,20 @@ ${EF} .ef-btn{min-height:44px}
 @media (min-width:1024px) and (max-width:1279px){
 ${LAGE} .sx-raster:not(.sx-raster-eins){grid-template-columns:minmax(0,1fr)}
 }
+/* HOTFIX 13.11.2026 (propriétaire, contrôle visuel nav37 @ac4659d5b8) — trois défauts de la Lage :
+   ① le bouton J (.jd-knopf, fixe, 56 px à 16 px du bas et de la droite) couvrait la colonne de droite (chevron de
+     « Leistungsnachweise einholen ») et la fin de la page : la Lage garde à droite et en bas la place du bouton,
+     dès qu'il flotte sur la page (au téléphone, ≤ 430 px, il loge dans la barre du bas : rien à réserver) ;
+   ② ≥ 1280 px : « Heute im Einsatz » s'étirait à la hauteur de « Jetzt erledigen » (~110 px vides) : chaque carte
+     de la grille garde sa propre hauteur ;
+   ③ ≤ 759 px : la règle du téléphone des lignes (16 px) était posée AVANT la règle de base (20 px) et perdait ;
+     les lignes de « Heute zuerst » sortaient à 20 px, son en-tête et son bilan du soir à 16 px. Reposée après. */
+@media (min-width:431px){
+${LAGE}{padding-right:calc(56px + var(--sp-2));padding-bottom:calc(56px + var(--sp-4) + var(--sp-2))}
+}
+${LAGE} .sx-raster>*{align-self:start}
+@media (max-width:759px){
+${LAGE} .sx-tun-zeile{padding:12px 16px;gap:12px}
+}
 /* ---- fin ANKER-css-seite-lage ---- */
 `;
