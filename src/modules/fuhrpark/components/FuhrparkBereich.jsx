@@ -36,7 +36,7 @@ import { herkunftText } from "../../../lib/herkunft.js";
 import { dateLabel, isoDay, dayDate, heuteIso, monthKey } from "../../../lib/dates.js";
 import { clean, euro } from "../../../lib/format.js"; import { BETRAG_VERDECKT } from "../../dateien/postfachGeld.js"; import { kfGeldMaske } from "../kfGeld.js";
 import { allEinsaetze } from "../../../lib/woche.js";
-import { prepFile, saveFile, getFile } from "../../../lib/files.js";
+import { prepFile, saveFile, getFile } from "../../../lib/files.js"; import { protokollBefund } from "../fotoAnhang.js";   // BA-05 terrain (12.11) : Zustand · Mängel · Fotos au bureau
 import {
   verbrauchPlausibelFrage, kostenPlausibelFrage, /* AUD-D10-302 (04.11.2026) */ FAHRZEUG_STATUS, statusInfo, tuevInfo, tuevAmpelFarbe, fahrzeugNutzungssperre, effektiverVerbrauch, historieVon,
   // Inventaire 08.08 : existait, testée, jamais appelée.
@@ -1229,7 +1229,7 @@ function ProtokollListe({ fp, toast, drole = "", schreibRechte = null, akteur = 
       if (f && f.data) setVorschau({ ...f, name: `Unterschrift · ${p.kennzeichen} · ${p.maName}` });
       else toast && toast(tt("Unterschrift nicht gefunden"), "err");
     } catch (err) { toast && toast(tt(err && err.message ? err.message : "Unterschrift nicht gefunden"), "err"); }
-  };
+  }; const fotoOeffnen = async (p, id, i) => { try { const f = await getFile(id); if (f && f.data) setVorschau({ ...f, name: `Foto ${i + 1} · ${p.kennzeichen} · ${p.maName}` }); else toast && toast(tt("Foto nicht gefunden"), "err"); } catch (err) { toast && toast(tt(err && err.message ? err.message : "Foto nicht gefunden"), "err"); } };
   const treffer = [...(fp.protokolle || [])].filter((p) => listePasst(protokollFelder(p, fp), q)).sort((a, b) => String(b.ts).localeCompare(String(a.ts))); const liste = treffer.slice(0, 60); const weitere = treffer.length - liste.length;   // REV-FUHRPARK 4 (11.11.2026, n°11) : au-delà de 60, les plus anciens tombaient sans un mot
   if (!liste.length) return null;
   return (
@@ -1247,7 +1247,7 @@ function ProtokollListe({ fp, toast, drole = "", schreibRechte = null, akteur = 
           <td className="b" data-l={tt("Fahrzeug")}>{p.kennzeichen}</td>
           <td data-l={tt("Art")}>{p.art === "uebernahme" ? "➡ " + tt("Übernahme") : "↩ " + tt("Rückgabe")}{p.selbstAbholung && <span className="kf-chip orange" style={{ marginLeft: 5 }}>{tt("QR")}</span>}</td>
           <td data-l={tt("Mitarbeiter")}>{p.maName}</td><td className="r mono" data-l={tt("km")}>{p.km}</td><td className="fns" data-l={tt("Tank")}>{p.tank || "—"}</td><td className="fns" data-l={tt("Ort")}>{tt("Betrieb")}</td>
-          <td className="fns" data-l={tt("Hinweis")}>{p.schaedenUebernahme ? "✔ " + tt("Schäden/Strafen übernommen") : ""}
+          <td className="fns" data-l={tt("Hinweis")}>{p.schaedenUebernahme ? "✔ " + tt("Schäden/Strafen übernommen") : ""}{(() => { const b = protokollBefund(p); return <span data-anker="fp.protokoll-befund">{b.zustand && <div>{tt("Zustand")}: {b.zustand}</div>}{b.maengel && <div>{tt("Mängel")}: {b.maengel}</div>}{b.fotos.map((id, i) => <button key={id} className="linkbtn" data-anker="fp.protokoll-foto" onClick={() => fotoOeffnen(p, id, i)}>📷 {tt("Foto")} {i + 1}</button>)}</span>; })()}
             {p.widerrufen && <span className="kf-chip rot" style={{ marginLeft: 5 }}
               title={(p.widerrufGrund || "") + (p.widerrufVon ? ` · ${p.widerrufVon}` : "")}>
               {tt("widerrufen")}</span>}</td>
@@ -1853,7 +1853,7 @@ function EreignisseTab({ fp, toast, mitarbeiter = [], akteur = "" }) { const bgA
                   <span className="grow" />
                   <span className="kf-chip grau">📅 {tagLbl(e.datum)}</span>
                   {e.kosten > 0 && <span className="kf-chip blau">{euro(e.kosten)}</span>}
-                  {e.dateiId && <button className="linkbtn no-print" onClick={() => anhangOeffnen(e)}>📎 {tt("Anhang")}</button>}
+                  {e.dateiId && <button className="linkbtn no-print" onClick={() => anhangOeffnen(e)}>📎 {tt("Anhang")}</button>}{e.fotoId && <button className="linkbtn no-print" data-anker="fuhrpark-panne-foto" onClick={() => ansicht.oeffnen(e.fotoId, `${tt("Foto der Panne")} · ${e.meldungVon || ""}`)}>📷 {tt("Foto")}</button>}{/* BA-05 terrain (12.11, geste 2) : la photo du MA */}
                   <button className="linkbtn no-print" onClick={() => setForm({ ...e, kosten: e.kosten })}>✎</button>
                   <button className="linkbtn no-print" data-anker="fuhrpark.fuhrpark.ereignis-loeschen" onClick={() => loeschen(e)}>🗑</button>
                 </div>

@@ -1123,6 +1123,24 @@
   },
   {
    "quelle": "read_from",
+   "cle": "fuhrpark:schaden_jedes_fahrzeug",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fuhrpark-schaden-jedes-fahrzeug.md",
+   "migration": "20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fuhrpark:schaden_nur_eigenes_fahrzeug",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fuhrpark-schaden-nur-eigenes-fahrzeug.md",
+   "migration": "20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql"
+  },
+  {
+   "quelle": "read_from",
    "cle": "dokumente:ketten_filter_vorher",
    "prod": null,
    "staging": null,

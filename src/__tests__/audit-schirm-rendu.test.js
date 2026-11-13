@@ -575,7 +575,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // téléphone autour des panneaux de PlanEdit ; son banc la mesure ainsi
       // (src/__tests__/wortlaut-474-portrait.test.js).
       "einsatzsteuerung/DispoFalten",
-      "fuhrpark/FuhrparkWaechter",        // les Wächter ne peignent que l'alerte
+      "fuhrpark/FuhrparkWaechter", "fuhrpark/SchadenMelden",        // les Wächter ne peignent que l'alerte ; T02 (12.11.2026, M1.ba-05) SchadenMelden : `if (!schadenJedesFahrzeugAn({ an }) || nurLesen) return null` — interrupteur fuhrpark:schaden_jedes_fahrzeug AUS par défaut, le profil d'aujourd'hui ; il PEINT allumé : src/__tests__/t02-schaden/t02-schaden-jedes-fahrzeug.test.jsx. Sur la ligne de son voisin : aucune ligne citée ne bouge.
       "koordination/KoordinationWaechter", "projekte/LvWaechter",   // lv-lose L4 (09.11.2026) : la cloche LV, un Wächter comme les autres
       "kraftstoff/DateiLink", "kraftstoff/FahrtenWahl", "kraftstoff/FreigabeFahrten",   // DateiLink : `if (!dateiId) return null` ; cs4n 09.11.2026 : sans jours de Schicht (FahrtenWahl) ou sans Anfrage multi-jours (FreigabeFahrten), rien à choisir — ils PEIGNENT dans kraftstoff/__tests__/cs4n-mehrtage-ma-schirm et cs4n-mehrtage-leitstand
       "kraftstoff/KraftstoffWaechter", "kraftstoff/LeitstandDoppelbelege", "kraftstoff/KraftstoffDossier",   // 27.10.2026 (R3.2) : sans Beleg refusé comme doublon, rien à décider — il PEINT dès qu’un essai attend (kraftstoff/__tests__/r32-doppelbeleg-sperre) ; 12.11.2026 (M2.reste-non-fait, Wortlaut 523 ①) : KraftstoffDossier rend `null` sous l’interrupteur AUS kraftstoff:wochen_archiv — il PEINT allumé (m2-reste-1112/k523-1-kraftstoff-wochenarchiv)

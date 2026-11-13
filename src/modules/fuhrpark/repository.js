@@ -24,7 +24,7 @@ import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, istTeamModus } fr
 import { torWache } from "../../lib/torwache.js"; import { h3RegisterGeprueft } from "../verwaltung/sichereLesung.js";   // H3 · tour 4 : fuehrerscheinInsZiel, branche locale
 import { herkunftFelder } from "../../lib/herkunft.js"; import { hatRecht } from "../../lib/rechte.js";
 import { queryClient } from "../../data/queryClient.js";
-import { isoDay, heuteIso, berlinTag, berlinDatum } from "../../lib/dates.js";
+import { isoDay, heuteIso, berlinTag, berlinDatum } from "../../lib/dates.js"; import { genutzteFahrzeuge, schadenFehler, schadenTuerSenden, SCHADEN_ART_WORT } from "./schadenMelden.js";   // T02 (12.11)
 import { clean, euro } from "../../lib/format.js";
 // Q58 (02.09.2026) — la Rückgabe ne se signe pas par n'importe qui : le rôle
 // qui écrit sur le Fuhrpark est nommé une seule fois, dans roles.js.
@@ -1332,7 +1332,7 @@ const kv = {
       // était : le déduire après coup, c'est deviner. Le PV le porte donc
       // lui-même, à la seconde où il change la main.
       mitarbeiterIdVorher: fz.mitarbeiterId || null,
-      unterschriftId: p.unterschriftId, wer: clean(p.wer) || clean(p.maName),
+      unterschriftId: p.unterschriftId, wer: clean(p.wer) || clean(p.maName), fotoIds: [...new Set((Array.isArray(p.fotoIds) ? p.fotoIds : []).map((x) => clean(x)).filter(Boolean))].slice(0, 6),   // BA-05 terrain (12.11) : les photos de l'état (fotoAnhang.js) — sur la ligne de sa voisine : aucune ligne citée par le drehbuch du Gate Sweep ne bouge
       ts: new Date().toISOString(), clientRequestId: clean(p.clientRequestId) || null };   // FAUTE-FAHRZEUGE-01 : la clef du geste, portée par la pièce
     // 03.11.2026 (Inhaber : « quand on fait l'Übergabe-Protokoll, la voiture
     // doit être automatiquement zugeordnet ») — CE GESTE N'ÉCRIT PLUS QUE LA
@@ -1357,7 +1357,7 @@ const kv = {
       ref: neu.id, akteur: neu.wer || null,
       vorher: fz.mitarbeiterId || null,
       nachher: p.art === "uebernahme" ? (neu.maId || fz.mitarbeiterId || null) : null,
-      dateien: neu.unterschriftId ? [neu.unterschriftId] : undefined,
+      dateien: neu.unterschriftId || neu.fotoIds.length ? [...(neu.unterschriftId ? [neu.unterschriftId] : []), ...neu.fotoIds] : undefined,
       details: { fahrzeugId: fz.id, kennzeichen: fz.kennzeichen, art: neu.art,
         maId: neu.maId, maName: neu.maName, km: neu.km, tank: neu.tank,
         maengel: neu.maengel, selbstAbholung: neu.selbstAbholung,
@@ -1731,7 +1731,7 @@ const _fuhrparkRepositoryRoh = {
   // 04.09.2026, constructeur B — le PV signé se révoque (marqué, jamais effacé).
   async protokollWiderrufen(id, grund, wer, opt) { return kv.protokollWiderrufen(id, grund, wer, opt); },
   /** @rueckweg panneStatusSetzen — une panne signalée se referme par son statut. */
-  async panneMelden(args) { return kv.panneMelden(args); },
+  async panneMelden(args) { return kv.panneMelden(args); }, async schadenMelden(args) { return schadenKv.schadenMelden(args); },   // T02 (12.11) : la méthode vit en fin de fichier (drehbuch cité par ligne)
   async panneStatusSetzen(id, patch) { return kv.panneStatusSetzen(id, patch); },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
@@ -2000,3 +2000,48 @@ function demoFuehrerscheine(jetzt = new Date()) {
     "bertil-bornemann": { ...fs("DEMO-B1103-BB", "B", 2400, 200), privatAuto: true },
   };
 }
+
+// ------------------------------------------------------------
+// T02 · posé EN FIN DE FICHIER : le drehbuch du Gate Sweep cite ce fichier par
+// numéro de ligne ; rien n'est inséré au-dessus d'une ligne citée.
+const schadenKv = {
+  // ============================================================
+  //  T02 (12.11.2026) — Schaden / Unfall sur TOUT véhicule que le MA a utilisé
+  //  (schadenMelden.js). Même cycle que la panne : `typ: "panne"`, la nature
+  //  dans `schadenArt`, le moment déclaré dans `zeitpunkt` (passé, 7 jours au
+  //  plus sans motif). Équipe : la porte serveur rejuge (fuhrpark_schaden_melden).
+  // ============================================================
+  async schadenMelden({ fahrzeugId, maId, maName, art, beschreibung, zeitpunkt = null, ort = null, spaetGrund = null,
+    fotoId = null, clientRequestId = null }) {
+    const S = norm(await sGet(FUHRPARK_KEY, null));
+    const fz = S.fahrzeuge.find((f) => f.id === fahrzeugId);
+    if (!fz) throw new Error("Fahrzeug wählen");
+    const fg = await sGet("state:fahrgemeinschaften", null);
+    const genutzt = genutzteFahrzeuge({ fp: S, fahrgemeinschaften: (fg && fg.fahrgemeinschaften) || [], ma: { id: maId, name: maName } });
+    const jetzt = new Date();
+    const f = schadenFehler({ art, beschreibung, zeitpunkt, spaetGrund, fahrzeugId, genutzt, jetzt });
+    if (f) throw new Error(f);
+    const ruf = clean(clientRequestId) || null;
+    const gleicherRuf = ruf && S.ereignisse.find((x) => x && x.clientRequestId === ruf);
+    if (gleicherRuf) return gleicherRuf;
+    const zp = zeitpunkt ? new Date(zeitpunkt).toISOString() : jetzt.toISOString();
+    const datum = berlinTag(new Date(zp));
+    await monatsWache(datum, "Schaden melden");
+    const neu = { id: uid(), fahrzeugId, typ: "panne", schadenArt: art, datum, zeitpunkt: zp,
+      beschreibung: clean(beschreibung), kosten: null, fotoId: fotoId || null, ort: clean(ort) || null,
+      spaetGrund: clean(spaetGrund) || null, panneStatus: "gemeldet", meldungVon: clean(maName) || null, meldungMaId: maId || null,
+      clientRequestId: ruf, createdAt: jetzt.toISOString() };
+    const tuer = !DEMO && istTeamModus() ? await schadenTuerSenden({ ereignis: neu }) : null;
+    const geschrieben = tuer && tuer.gesendet && tuer.ereignis ? tuer.ereignis : neu;
+    if (!(tuer && tuer.gesendet)) await sSet(FUHRPARK_KEY, { ...S, ereignisse: [...S.ereignisse, neu] });
+    await spure({ aktion: "panne_gemeldet", ref: geschrieben.id, akteur: geschrieben.meldungVon || null,
+      vorher: null, nachher: geschrieben.panneStatus, dateien: geschrieben.fotoId ? [geschrieben.fotoId] : undefined,
+      details: { fahrzeugId, kennzeichen: fz.kennzeichen, datum, zeitpunkt: zp, art, ort: geschrieben.ort,
+        beschreibung: geschrieben.beschreibung, meldungVon: geschrieben.meldungVon, meldungMaId: geschrieben.meldungMaId,
+        spaetGrund: geschrieben.spaetGrund } });
+    await fpMelden({ an: "dispo:fuhrpark", typ: "fz_panne", prioritaet: "hoch",
+      titel: `${SCHADEN_ART_WORT[art]} gemeldet`, text: `${fz.kennzeichen} · ${clean(maName) || "—"} — ${clean(beschreibung).slice(0, 90)}`,
+      id: `fz-panne:${geschrieben.id}`, ziel: { view: "fzereignis" } });
+    return geschrieben;
+  },
+};

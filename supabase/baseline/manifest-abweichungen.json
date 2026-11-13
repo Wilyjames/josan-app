@@ -1113,6 +1113,16 @@
       "koerper:dokumente_ma_koepfe_lesen()",
       "koerper:dokumente_ma_wurzeln_schluessel(p_key text, p_wurzeln text[], p_demo boolean)"
     ],
+    "20261113432330": [
+      "funktion:app_state_fuhrpark_schaden_garde()",
+      "funktion:fuhrpark_schaden_genutzt(p_fp jsonb, p_fz text, p_ids text[])",
+      "funktion:fuhrpark_schaden_melden(p_ereignis jsonb)",
+      "koerper:app_state_fuhrpark_schaden_garde()",
+      "koerper:fuhrpark_schaden_genutzt(p_fp jsonb, p_fz text, p_ids text[])",
+      "koerper:fuhrpark_schaden_melden(p_ereignis jsonb)",
+      "trigger:app_state.trg_15f_app_state_fuhrpark_schaden",
+      "trigger:dokumente_wache_probe.probe_trg_15f_app_state_fuhrpark_schaden"
+    ],
     "20261113432580": [
       "constraint:app_state_ma_zellen_stand.app_state_ma_zellen_stand_pkey",
       "funktion:app_state_ma_zellen_an()",

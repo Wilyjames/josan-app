@@ -88,7 +88,7 @@ export const ECHTZEIT_KARTE = {
   "state:fahrgemeinschaft_probleme": [["durchfuehrung"],["fahrgemeinschaft"],["verwaltung"]],
   "state:fahrgemeinschaft_regeln": [["durchfuehrung"],["fahrgemeinschaft"],["verwaltung"]],
   "state:fahrgemeinschaft_vorschlaege": [["durchfuehrung"],["fahrgemeinschaft"],["verwaltung"]],
-  "state:fahrgemeinschaften": [["chat-unread"],["durchfuehrung"],["fahrgemeinschaft"],["kraftstoff"],["verwaltung"]],
+  "state:fahrgemeinschaften": [["chat-unread"],["dateien"],["datencenter"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["fahrgemeinschaft"],["fuhrpark"],["kraftstoff"],["verwaltung"]],
   "state:finanzen": [["abschluss"],["alle-profil"],["anschlaege"],["chat-unread"],["durchfuehrung"],["fin"],["kraftstoff"],["ln"],["notation"],["team-alle"],["team-gruppen-meine"]],
   "state:fuelreq": [["abschluss"],["alle-profil"],["anschlaege"],["dateien"],["datencenter"],["durchfuehrung"],["erloeszuordnung"],["eventlog"],["fahrgemeinschaft"],["kraftstoff"],["ln"],["lohn"],["nichtkonformitaeten"],["sonstige_antraege"],["unterkunft"]],
   "state:fuelwk": [["abschluss"],["durchfuehrung"]],
