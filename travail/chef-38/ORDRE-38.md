@@ -215,3 +215,5 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 - Merge à blanc sur @3d15475f77 : WORTLAUT-ABDECKUNG.md, ANKER-APP-A-POSER.md (générés : régénérés au gel), lohn/components/LohnBereich.jsx (ordre M1 : 1er des 4).
 - ⚠ touche src/lib/echtzeitKarte.js (mon jeton = T02 SEUL), src/lib/woche.js et un banc src/lib/__tests__ : jeton src/lib à vérifier avant montage (question à M1).
 - Ne contient pas le lot 1 (@73b8e70f30) : monter lot 1 (5) avant.
+- Wagon paie (M1 11:32Z) : jeton src/lib DONNÉ APRÈS COUP à M3.app37 (echtzeitKarte.js, woche.js, ce wagon seul) ; je le MONTE. Conditions : (1) merge-tree T02 @8b809a976d × paie @9a72ad28b3 = PROPRE ; echtzeitKarte.js fusionné garde les deux intentions (T02 : 1 ligne state:fahrgemeinschaften ; paie : clés lohn:* + ECHTZEIT_OHNE_LESER), 0 marqueur. Fichier produit par scripts/echtzeit-karte.mjs : le rejouer au gel sur la tête du train et comparer. (2) Lecteurs de woche.js dans la 4 bis du montage. (3) Rien de retiré, aucune borne neuve.
+- Correction M1 : @60fd = ba-03 paie, au 38 (pas l'express lnp3).
