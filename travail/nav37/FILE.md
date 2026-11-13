@@ -14,7 +14,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 2 | M2.nav37b (GEL 08:45Z) | 2 | M1.ba-12 (…k0ot) | d2334951b3 (…wvpj) | 91 | a55bc0c6 | travail/nav37/listes/ba12b.txt | **FAIT 05:46Z** (89/91, 2 rouges = ee18)
 | 3 | M2.nav37c | 2 | M1.ba-24 (…2tae) | 089c43b328 | 46 | 0037189a | travail/nav37/listes/t15.txt | **FAIT 05:30Z**
 | 4 | M2.nav37 | 2 | M1.ba-24 (…2tae) | d733536472 | 46 | 0037189a | travail/nav37/listes/t22.txt | **FAIT 05:50Z**
-| 5 | M2.nav37b | 2 | M1.ba-22 T07, TRAIN 38 (…uw5c : liste LARGE, remplace 090z) | c1418bcfd5 | 333 | bf2c2f91 | travail/nav37/listes/t07.txt |
+| 5 | M2.nav37b | 3 | M1.ba-22 T07, TRAIN 38 (…w4ef : liste blanche officielle, remplace uw5c) | c1418bcfd5 | 505 | bb0d12e2 | travail/nav37/listes/t07.txt |
 | 6 | M2.nav37c | 2 | M1.ba-22 (…4irw) | 15b3c7ea53 (…jg36) | 28 | 4b99ac6d | travail/nav37/listes/t10.txt | **FAIT 05:33Z** v2 @15b3c7ea53 **FAIT 06:53Z**
 | 7 | M2.nav37 | 2 | M1.ba-22 (…4irw) | 89a299742a | 28 | 9a161b76 | travail/nav37/listes/t42.txt | **FAIT 06:35Z**
 | 8 | M2.nav37b | 3 | M3.vitesse (…8lho) | f9f8e386e4 | 1 | d751f3aa | travail/nav37/listes/w1.txt | **FAIT 05:54Z** (1/1 vert)
@@ -45,7 +45,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 35 | M2.nav37b | 3 | M2.a2-partiels (…9jcu) | 0aba61dbcb | 118 | 754155a3 | travail/nav37/listes/partiels.txt |
 | 36 | M2.nav37c | 3 | M2.a2-modules mineures (…xib4, remplace ban7) | ebd47be25b | 65 | b4d02afd | travail/nav37/listes/a2modmin.txt | **FAIT 08:02Z**
 | 37 | M2.nav37 | 3 | M1.ba-13 t06 (…gkq4) | 94e6a0b13a (…aq4t) | 89 | 254e4368 | travail/nav37/listes/t06.txt |
-| 38 | M2.nav37b | 3 | M1.ba-13 T02 (…gkq4, …p15l) | b5925c96b2 (…uc30) | 98 | 16b97cbe | travail/nav37/listes/t02.txt |
+| 38 | M2.nav37b | 3 | M1.ba-13 T02 (…gkq4, …p15l) | 8b809a976d (…ml5l) | 98 | 16b97cbe | travail/nav37/listes/t02.txt |
 | 39 | M2.nav37c | 3 | M1.a2-ma (…npdc) | 87a839d318 | 6 + enveloppe | 79d2aa08 | travail/nav37/listes/a2ma.txt + docs/AUDIT2-1113/NAV-A2-ma-06-07.md de la tête (colonne ee18 = faute visible) | @de958a0c9f **FAIT 07:04Z** (06 rouge) ; v3 @51a14a08dc **FAIT 07:31Z** (06-07 prouvés)
 | 40 | M2.nav37 | 3 | M2.s-lib37 A2' (…dzmw) | 7033ef0ddd | 85 | 1047e0e1 | travail/nav37/listes/libwaise.txt | **FAIT 08:47Z**
 | 41 | M2.nav37b | 3 | M2.s-lohn04 (…gi8g) | 73b8e70f30 (…cgih) | 585 | d03f1315 | travail/nav37/listes/lohn04.txt |
@@ -97,11 +97,14 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 87 | M2.nav37c | 3 | M3.css37b T32, train 38 (…zqd1) ; colonne 5899d6dff3 | a975f07025 | 260 | bb2a062e | travail/nav37/listes/t32.txt | **FAIT 10:02Z**
 | 88 | M2.nav37 | 3 | M2.a2-partiels mineures (…seig) | b523896b14 | 124 | voir liste | travail/nav37/listes/partielsmin.txt |
 | 89 | M2.nav37b | 3 | M2.s-wagons37b verw-c TRAIN 38 (…7jh5) ; colonne ee18 ; RENDU 38 → M1.ba-24 | 95fff9325c | 288 (+plus …tkr1) | 907bdab4 | travail/nav37/listes/verwc.txt |
-| 90 | M2.nav37 | 2 | M3.rech rejeu banc v5 (…6dv5, script corrigé) | 03eaf03d1b | 1 | — | travail/nav37/listes/rechv5.txt |
+| 90 | M2.nav37 | 2 | M3.rech rejeu banc v5 (…6dv5, script corrigé) | 0fd0d7852b (…23lz) | 1 | — | travail/nav37/listes/rechv5.txt |
 | 91 | M2.nav37 | 3 | M1.ba-20 G20 : 7 hotfix-* retirés (…2opw) | 9329e34740 (…rv97) | 7 | 79f31737 (annoncé) | travail/nav37/listes/g20hot.txt |
 | 92 | **M2.nav37** (prio : allumage) | 1 | M1.allumage banc rendu 37, 21 it (…cl3h, débloque 8vn7) ; RENDU à M1 + M1.allumage, verdict par nr | 04d7e4c937 | 1 | 2a7110f5 | travail/nav37/listes/rendu37.txt | **FAIT 10:05Z** (19/21)
 | 93 | M2.nav37 | 3 | M1.ba-20 G20 p0.design-premium (…rv97) : tête ET ee18 | 9329e34740 + ee18deeb2c | 1 | — | travail/nav37/listes/designprem.txt |
 | 94 | M2.nav37 | 2 | M2.a2-sql mineurs, TRAIN 38 wagon 11b (…i0hc) ; RENDU → M1.ba-24, copie M2.a2-sql | 1ca9669763 | 63 | 58570c02 | travail/nav37/listes/a2sql.txt |
+| 95 | M2.nav37 | 1 | M1.allumage banc rendu 37 v2 (…6oyr : 307 et 326 corrigés) | 5f7e280bc9 | 1 | — | travail/nav37/listes/rendu37.txt |
+| 96 | M2.nav37c | 3 | M3.app37 correctifs paie, TRAIN 38 (…yncj, …ztcd) ; après la prod du 37 | 9a72ad28b3 | 219 | a7f643bc | travail/nav37/listes/paie38.txt |
+| 97 | — ANNULÉE | — | M3.app37 W1-38 (…so6j annulée par …s5z2) | b02f01967f | — | — | — |
 
 En attente : W9-37 @67a8f1ccff et W11-37 @af5d7aff74 (listes demandées à M3.css-finir, …0tjc) → passes 33 (W9, nav37) et 34 (W11, nav37b) quand elles arrivent. Toute demande neuve : ajoutée en bas, numéro suivant.
 État : passes 1 et 32 FAITES par M2.nav37 ; passe 9 (ba-18) EN COURS chez M2.nav37. Exceptions au partage : 9 et 32 sont à M2.nav37 (elles étaient déjà lancées). Chaque porteur écrit « FAIT hh:mmZ » dans sa ligne quand le RENDU est parti.
