@@ -191,9 +191,12 @@ const registerVon = (sd) => (sd && sd.austritte && typeof sd.austritte === "obje
  *  de la premiere ligne ecrite, celle que le message de collision du BLOC
  *  nommera ensuite.
  *
- *  JETTE au premier echec, avec la ligne nommee. L'appelant ne doit alors
- *  RIEN poser dans le bloc : une saisie a moitie posee est pire qu'une saisie
- *  refusee, parce qu'elle a l'air d'avoir reussi.
+ *  JETTE au premier echec, avec la ligne nommee. L'appelant ne pose alors
+ *  RIEN dans le bloc. FAUTE-A2-plan-13 : les lignes DEJA ecrites avant
+ *  l'echec, elles, RESTENT (une ligne part a la fois, sans transaction) ;
+ *  l'erreur les nomme dans `e.dejaGeschrieben` ({mitarbeiter, ausgetreten,
+ *  loehne, zusaetze}) pour que l'appelant le dise. Le tout-ou-rien demande
+ *  une fonction serveur (une transaction), hors de ce module.
  *
  *  UNE FICHE DISPARUE N'EST PAS UNE LIGNE SUPPRIMEE. Si le registre des
  *  departs du bloc neuf nomme l'id qui vient de disparaitre, la ligne passe
@@ -223,10 +226,16 @@ export async function zeilenZuerstSchreiben({
     alleZeilen: sd.alleZeilen, lohnAlleZeilen: null, ersteZeile: null,
   };
   const merken = (ziel) => { if (!bericht.ersteZeile) bericht.ersteZeile = ziel; };
+  const zeilenFehlerHier = (e, ziel) => {
+    const f = zeilenFehler(e, ziel);
+    f.dejaGeschrieben = { mitarbeiter: [...bericht.mitarbeiter], ausgetreten: [...bericht.ausgetreten],
+      loehne: [...bericht.loehne], zusaetze: [...bericht.zusaetze] };
+    return f;
+  };
 
   for (const z of sd.geaendert) {
     const ziel = maZeileNennen(z);
-    try { await s.mitarbeiter(z); } catch (e) { throw zeilenFehler(e, ziel); }
+    try { await s.mitarbeiter(z); } catch (e) { throw zeilenFehlerHier(e, ziel); }
     bericht.mitarbeiter.push(ziel.id);
     merken(ziel);
   }
@@ -236,7 +245,7 @@ export async function zeilenZuerstSchreiben({
     const eintrag = register ? register[ref] : undefined;
     if (!eintrag) { bericht.verschwunden.push(ref); continue; }
     const ziel = { tabelle: "mitarbeiter", id: ref, name: nameOder(eintrag.name) };
-    try { await s.austritt(ref, eintrag); } catch (e) { throw zeilenFehler(e, ziel); }
+    try { await s.austritt(ref, eintrag); } catch (e) { throw zeilenFehlerHier(e, ziel); }
     bericht.ausgetreten.push(ref);
     merken(ziel);
   }
@@ -249,13 +258,13 @@ export async function zeilenZuerstSchreiben({
     bericht.lohnAlleZeilen = lohn.alleZeilen;
     for (const z of lohn.saetze) {
       const ziel = satzZeileNennen(z, nameVon);
-      try { await s.satz(z); } catch (e) { throw zeilenFehler(e, ziel); }
+      try { await s.satz(z); } catch (e) { throw zeilenFehlerHier(e, ziel); }
       bericht.loehne.push(satzSchluessel(z));
       merken(ziel);
     }
     for (const z of lohn.zusaetze) {
       const ziel = zusatzZeileNennen(z);
-      try { await s.zusatz(z); } catch (e) { throw zeilenFehler(e, ziel); }
+      try { await s.zusatz(z); } catch (e) { throw zeilenFehlerHier(e, ziel); }
       bericht.zusaetze.push(zusatzSchluessel(z));
       merken(ziel);
     }

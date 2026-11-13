@@ -185,10 +185,14 @@ export function tagUebertragen(quelle, von, ziel, nach, { modus = DUP_MODUS.UEBE
 
   if (t.material) {
     if (!Array.isArray(b.mat)) b.mat = [];
-    if (ueber) b.mat = b.mat.filter((m) => !(m && Number(m.tag) === Number(nach)));
+    // FAUTE-A2-plan-10 : écraser ne retire que le matériel PRÉVU du jour ; une
+    // ligne déjà sortie ou scannée (status non vide) est du vécu, elle reste,
+    // et la source ne la double pas.
+    if (ueber) b.mat = b.mat.filter((m) => !(m && Number(m.tag) === Number(nach) && !clean(m.status)));
+    // Après ce filtre, en écrasant, `da` ne garde que les noms vécus.
     const da = new Set(b.mat.filter((m) => m && Number(m.tag) === Number(nach)).map((m) => clean(m.name).toLowerCase()));
     for (const m of qMat) {
-      if (!ueber && da.has(clean(m.name).toLowerCase())) continue;
+      if (da.has(clean(m.name).toLowerCase())) continue;
       // L'état d'un matériel (sorti, scanné) est du vécu : il ne suit pas.
       b.mat.push({ ...m, tag: nach, status: "" });
       kopiert.material++;
