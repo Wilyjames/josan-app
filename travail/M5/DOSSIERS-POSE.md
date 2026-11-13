@@ -4,6 +4,14 @@ Prod : coord/train-ecrans-5 @4c2d28014c. Ton ordre …46t5 (20:10Z) : tout hotfi
 **DÉCISION M4 20:45Z** : à 21:15Z partent perf index @af47370afa, plan-update @05751add35, crédit @9a60907080 (accepté 5/6, le rouge 360 est préexistant) ; lohn-pause @fb5a57345c SEULEMENT si OUI s-lib37 sur fb5a + verdict visuel avant 21:05Z. Déploiement suivant (~22:15Z) : tank + 432670, arbzg-schalter + 432680 (jetons donnés a posteriori), Planungsassistent, rech, quelle-dokumente, ausgabe-art, lnp3.
 **Reste à voir par M5 pour 21:15Z** : merge de 4c2d poussé pour perf index et plan-update ; jeton schluessel.js au registre ; OUI s-lib37 fb5a.
 
+## CONTRÔLE DE 21:00Z pour le déploiement de 21:15Z (ls-remote + merge-base, dépôt de l'app)
+| hotfix | tête 21:00Z | contient la prod 4c2d ? | pièces | verdict M5 |
+|---|---|---|---|---|
+| perf index | @af47370afa | NON (26 derrière) ; merge fait en local par le porteur, pas poussé | BON, OUI s-lib37, 189 nav verts ; jeton schluessel.js pas au registre | PAS COMPLET : merge à pousser (ou branche de pose de M4) + ligne de jeton |
+| plan-update | @05751add35 | NON (26 derrière) | BON, OUI s-lib37, nav « 0 défaut neuf » | PAS COMPLET : merge de 4c2d |
+| crédit connexion | @30320782dc (a encore bougé : débordement 24 px corrigé, …205435) | OUI | accepté par M4 sur 9a60 (5/6) ; pas de BON ni de nav sur 3032 | PAS COMPLET : BON + rejeu nav sur 3032 (ou poser 9a60, la tête acceptée) |
+| lohn-pause | @0176375eab (merge de la prod, …205514) | OUI | OUI s-lib37 sur fb5a (…205229, 10/10) ; suite relancée sur 0176 ; verdict visuel : pas trouvé | PAS COMPLET : suite sur 0176 + verdict visuel → sort de 21:15Z selon ta règle |
+
 | # | hotfix | branche @tête (ls-remote 20:37Z) | BON | OUI s-lib37 | OUI A.mig (md5, sondes) | nav « défauts vus : 0 » | clé AUS | verdict |
 |---|---|---|---|---|---|---|---|---|
 | 1 | perf index | m4/hotfix-perf-index-1113 @af47370afa (= annoncée) | OUI (…etm6 20:11Z), 1526 joués, 3 rouges préexistants | OUI @af47 (…wu9m, 131/131) | — | pas d'écran ; 189 nav verts (…n62s) ; mesure MA 10 tours : total égal | — | MANQUE : jeton du fichier neuf src/lib/tutorial/schluessel.js (aucune ligne au registre) ; TA décision de poser (DECISIONS n°13) ; merge 4c2d fait en local (140 assets, 152/152) mais PAS poussé |
