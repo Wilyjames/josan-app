@@ -18,7 +18,8 @@
 -- docs/schalter/fahrzeug-notiz-eng.md) :
 --   'an'  → revoke select on fahrzeuge from public, anon, authenticated, puis
 --           grant select (toutes les colonnes sauf notiz, daten) to authenticated ;
---   quitter 'an' → grant select on fahrzeuge to authenticated (= le ROLLBACK).
+--   quitter 'an' → revoke select (table et colonnes) puis grant select on fahrzeuge
+--           to authenticated (= le ROLLBACK : relacl ET attacl identiques à l'avant).
 -- Un déclencheur AFTER sur app_config (clé read_from) n'agit que si CET interrupteur
 -- change d'état. À la pose, l'état courant est appliqué une fois (AUS : rien).
 -- Aucune donnée, aucune policy, aucune écriture touchée. Idempotente (pose x2).
@@ -45,6 +46,8 @@ begin
     revoke select on public.fahrzeuge from public, anon, authenticated;
     execute format('grant select (%s) on public.fahrzeuge to authenticated', v_spalten);
   else
+    -- retire aussi les droits de COLONNE posés à AN (pg_attribute.attacl), puis rend le droit de table
+    revoke select on public.fahrzeuge from authenticated;
     grant select on public.fahrzeuge to authenticated;
   end if;
 end $fn$;

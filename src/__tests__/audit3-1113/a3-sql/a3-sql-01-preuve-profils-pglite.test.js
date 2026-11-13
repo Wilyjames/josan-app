@@ -21,6 +21,7 @@ const M = { aus: {}, an: {}, zurueck: {} };
 const ACL = {};
 const MIG = path.join(process.cwd(), "supabase", "migrations", "20261113432410_a3_fahrzeug_notiz_eng.sql");
 const acl = async () => (await db.query("select relacl::text a from pg_class where oid = 'public.fahrzeuge'::regclass")).rows[0].a;
+const attacl = async () => (await db.query("select string_agg(attname || '=' || coalesce(attacl::text, '-'), ';' order by attnum) a from pg_attribute where attrelid = 'public.fahrzeuge'::regclass and attnum > 0 and not attisdropped")).rows[0].a;
 const spalten = async () => (await db.query("select column_name from information_schema.column_privileges where table_schema = 'public' and table_name = 'fahrzeuge' and grantee = 'authenticated' and privilege_type = 'SELECT' order by 1")).rows.map((r) => r.column_name);
 
 const zeilen = (sp, sql) => als(db, sp, () => code(db.query(sql).then((r) => { if (!r.rows.length) throw { code: "0" }; })));
@@ -49,15 +50,15 @@ beforeAll(async () => {
     on conflict (key) do update set value = public.app_config.value || excluded.value`);
   await db.query("insert into public.app_state (key, value) values ('state:fuhrpark', $1) on conflict (key) do update set value = excluded.value",
     [JSON.stringify({ fahrzeuge: [{ id: "fz-p1", kennzeichen: "X-PP 1", typ: "auto", status: "verfuegbar", notiz: "erfunden" }] })]);
-  ACL.aus = await acl();
+  ACL.aus = await acl(); ACL.ausSp = await attacl();
   await db.exec(fs.readFileSync(MIG, "utf8"));   // pose x2 (la 1re vient de la liste des migrations)
-  ACL.aus2 = await acl();
+  ACL.aus2 = await acl(); ACL.aus2Sp = await attacl();
   await messen(M.aus);
   await schalter(true);
   ACL.an = await acl(); ACL.anSpalten = await spalten();
   await messen(M.an);
   await schalter(false);
-  ACL.zurueck = await acl();
+  ACL.zurueck = await acl(); ACL.zurueckSp = await attacl();
   await messen(M.zurueck);
   for (const sp of ["anon", "ma", "fuhrpark"]) {
     ACL[`rpc_${sp}_schalten`] = await als(db, sp, () => code(db.query("select public.a3_fahrzeug_notiz_schalten(true)")));
@@ -100,6 +101,8 @@ describe("A3-a3-sql-01 · preuve par profil (fahrzeug_notiz_eng)", () => {
     expect(ACL.anSpalten).not.toContain("daten");
     expect(ACL.anSpalten).toEqual(expect.arrayContaining(["id", "kennzeichen", "status", "aktueller_mitarbeiter_id", "tuev_bis"]));
     expect(ACL.zurueck).toBe(ACL.aus);
+    expect(ACL.aus2Sp).toBe(ACL.ausSp);
+    expect(ACL.zurueckSp).toBe(ACL.ausSp);   // A.mig 07:36Z : les droits de COLONNE (attacl) aussi
   });
 
   it("les 2 fonctions DEFINER : refus 42501 pour anon, Mitarbeiter et Fuhrpark", () => {
