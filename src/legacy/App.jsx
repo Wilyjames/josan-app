@@ -70,8 +70,8 @@ import { wochenFenster, inBloecken, ordneNachIndex, laufendeWocheFehlt, indexMit
 import { laufendeWocheAnlegen } from "../lib/laufendeWoche.js";
 import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";import "../modules/ma-design/ma-stil.js";import { maAppMarke } from "../modules/ma-design/maAppMarke.js";import { useWurzelMarke } from "../modules/gemeinsam/wurzelMarke.js";import MaHeuteTor from "../modules/ma-design/MaHeuteTor.jsx";import { grussVorname } from "../modules/ma-design/kopfLogik.js";import { meinMaterialNetto } from "../modules/maB3/meinNetto.js";import { ersterGesperrterMonat, gesperrterWochenMonat, wochenMonate } from "../lib/bugs947/monatsgarde.js";import { sichtbareWahl, wahlIstSichtbar } from "../lib/bugs947/sichtbareWahl.js";import { deMenge } from "../lib/bugs947/deZahl.js";import { frischerWert } from "../lib/bugs947/frischerWert.js";import { wocheDesTages } from "../lib/bugs947/wochenFinden.js";import { monatlicheAusgabeZaehlt, vorMonatSchluessel } from "../lib/bugs947/periode.js";import { esc, sichereUrl } from "../lib/bugs947/htmlText.js";import { tempPasswort } from "../lib/bugs947/zufall.js";import { istHM } from "../lib/bugs947/zeit.js";import { geburtstagHeute } from "../lib/bugs947/geburtstag.js";import { wochenEinnahmen } from "../lib/bugs947/wochenGeld.js";import { umbenennenPlan, wocheUmbenennen } from "../lib/bugs947/umbenennen.js";import { lnLohnWirkungText, lnNachAbschlussText, useGeschlosseneMonate } from "../modules/ln/lnMonatSperre.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */   // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 11:40Z) : le LN passe toujours, le mois clos se DIT (keine Lohnwirkung)
 import { kopieDurchDieTuer } from "../lib/kopieTuer.js";
-import { gemerkt, wochenFuerMonate, wochenUm } from "../lib/planSelektoren.js"; import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, euroTausend, fmtH, stunden, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js"; import { uhrzeitAnzeige } from "../lib/uhrzeitAnzeige.js";   /* R35 Cockpit : l heure se lit d une seule graphie */ import { msgsErinnerungErneuern } from "../lib/msgsErneuern.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */
-import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt, planModell, planBildBegleittext, schichtModell } from "../lib/planNachricht.js"; import MaSchichtInfo from "../components/MaSchichtInfo.jsx"; import { planAnAlleSenden, weltFuerMa, schichtFreigegeben } from "../modules/einsatzsteuerung/planSenden.js"; import PlanSendenZeile from "../modules/einsatzsteuerung/components/PlanSendenKnopf.jsx"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */   // 24.10 : l'envoi du plan a UN fabricant, et sa ligne vit au Planungsassistent apres Zwilling (imports poses sur une ligne existante — App.jsx est cite par numero de ligne)
+import { gemerkt, wochenFuerMonate, wochenUm } from "../lib/planSelektoren.js"; import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, euroTausend, fmtH, stunden, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js"; import { uhrzeitAnzeige } from "../lib/uhrzeitAnzeige.js"; import { meineFiche } from "../modules/einsatzsteuerung/meineSchicht.js"; import NichtGesendetMarke from "../modules/einsatzsteuerung/components/NichtGesendetMarke.jsx"; import { maeClientAn } from "../modules/bestaetigung/maeClient.js";   /* R35 Cockpit : l heure se lit d une seule graphie */ import { msgsErinnerungErneuern } from "../lib/msgsErneuern.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */
+import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt, planModell, planBildBegleittext, schichtModell } from "../lib/planNachricht.js"; import MaSchichtInfo from "../components/MaSchichtInfo.jsx"; import { planAnAlleSenden, weltFuerMa, schichtFreigegeben, nichtGesendeteSchichten, planAusschluss, waGesendet, waPersonGesendet, zellNamenImText, personenKanon, waOhneUmhaengen } from "../modules/einsatzsteuerung/planSenden.js"; export { WochenboardGrid }; import PlanSendenZeile from "../modules/einsatzsteuerung/components/PlanSendenKnopf.jsx"; import { useErinnerungenWoche } from "../modules/bestaetigung/erinnerungenWoche.js"; import { useWaOhne } from "../modules/einsatzsteuerung/useWaOhne.js"; import WaZeileHinweis from "../modules/einsatzsteuerung/components/WaZeileHinweis.jsx"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */   // 24.10 : l'envoi du plan a UN fabricant, et sa ligne vit au Planungsassistent apres Zwilling (imports poses sur une ligne existante — App.jsx est cite par numero de ligne)
 import { planBildBlob } from "../lib/planBild.js";
 // SMART · lot E (§2.4) — « Verbunden » : tout ce qui est relié à une personne,
 // à travers les modules. Le volet ne lit rien lui-même ; cet écran lui donne le
@@ -3047,7 +3047,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // écrans de repli compris (ils sortent avant le reste de l app).
     :(tutAuftrag&&demoOn&&!session?<TutorialLeiste onUebersicht={tutorialBeenden}/>:null);
 
-  const mitarbeiterUmbenennen=(mid,alt,neu)=>{const p=umbenennenPlan({mitarbeiter:data&&data.stammdaten&&data.stammdaten.mitarbeiter,weeks:data&&data.weeks,conf,wa:waState,durchfuehrung,antraege,id:mid,alt,neu});if(p.nichts)return p;const imClient=()=>{p.wochen.forEach(x=>updateWeek(x.tag,w=>{wocheUmbenennen(w,alt,neu,mid);}));if(p.zahlen.conf)setConf(p.conf);if(p.zahlen.wa)setWaState(p.wa);if(p.zahlen.durchfuehrung){setDurchfuehrung(p.durchfuehrung);setDurchfuehrungState(p.durchfuehrung);sSet("state:durchfuehrung",p.durchfuehrung).catch(e=>console.warn("[stammdaten] Zeitbefund-Umbenennung",e));}if(p.zahlen.antraege)setAntraege(p.antraege);if(!p.geteilt)bestaetigungNamenRepository.umhaengen(alt,neu).catch(e=>console.warn("[stammdaten] Bestätigungs-Umbenennung",e));if(!p.geteilt){zeitbefundNamenRepository.umhaengen(alt,neu,{mitarbeiter:data&&data.stammdaten&&data.stammdaten.mitarbeiter,id:mid}).catch(e=>console.warn("[stammdaten] Zeitbefund-Umbenennung (state:zeitbefunde)",e));sonderfallNamenRepository.umhaengen(alt,neu,{mitarbeiter:data&&data.stammdaten&&data.stammdaten.mitarbeiter,id:mid}).catch(e=>console.warn("[stammdaten] Sonderfall-Umbenennung",e));}};p.fertig=umbenennenAmServer(mid,alt,neu).then(r=>{if(r===null){imClient();return true;}try{if(frischLesen.current)frischLesen.current({});}catch{/* le filet des deux minutes reste */}return true;}).catch(e=>{console.warn("[stammdaten] Umbenennung (Server)",e);toast(String((e&&e.message)||e),"err");return false;});return p;};   /* P019-F1b : le serveur d abord — la cascade du plan ne part plus du client quand le serveur la fait (25 refus « Einsatztabelle ») ; `fertig` dit si le succès peut se dire */   /* R3.3 (Befund Produktion, ´ → ’) : en équipe, toute la cascade passe par mitarbeiter_umbenennen (une transaction, droit schreiben.verwaltung) ; imClient = repli démo/hors ligne */const shared={mitarbeiterUmbenennen,onTutorial:tutOeffnen,data,wi,setWi,antraege,setAntraege,hinweise,setHinweise,conf,setConf,waState,setWaState,
+  const mitarbeiterUmbenennen=(mid,alt,neu)=>{const p=umbenennenPlan({mitarbeiter:data&&data.stammdaten&&data.stammdaten.mitarbeiter,weeks:data&&data.weeks,conf,wa:waState,durchfuehrung,antraege,id:mid,alt,neu});if(p.nichts)return p;const imClient=()=>{p.wochen.forEach(x=>updateWeek(x.tag,w=>{wocheUmbenennen(w,alt,neu,mid);}));if(p.zahlen.conf)setConf(p.conf);if(maeClientAn()){if(!p.geteilt)waOhneUmhaengen(alt,neu,mid).then(n=>{if(n===null){console.warn("[stammdaten] state:wa_ohne nicht frisch gelesen — Sendezeiten bleiben beim alten Namen (erneut senden)");return;}if(p.zahlen.wa)setWaState(p.wa);});}else if(p.zahlen.wa)setWaState(p.wa);   /* D5 (39) : sous mae:client */if(p.zahlen.durchfuehrung){setDurchfuehrung(p.durchfuehrung);setDurchfuehrungState(p.durchfuehrung);sSet("state:durchfuehrung",p.durchfuehrung).catch(e=>console.warn("[stammdaten] Zeitbefund-Umbenennung",e));}if(p.zahlen.antraege)setAntraege(p.antraege);if(!p.geteilt)bestaetigungNamenRepository.umhaengen(alt,neu).catch(e=>console.warn("[stammdaten] Bestätigungs-Umbenennung",e));if(!p.geteilt){zeitbefundNamenRepository.umhaengen(alt,neu,{mitarbeiter:data&&data.stammdaten&&data.stammdaten.mitarbeiter,id:mid}).catch(e=>console.warn("[stammdaten] Zeitbefund-Umbenennung (state:zeitbefunde)",e));sonderfallNamenRepository.umhaengen(alt,neu,{mitarbeiter:data&&data.stammdaten&&data.stammdaten.mitarbeiter,id:mid}).catch(e=>console.warn("[stammdaten] Sonderfall-Umbenennung",e));}};p.fertig=umbenennenAmServer(mid,alt,neu).then(r=>{if(r===null){imClient();return true;}try{if(frischLesen.current)frischLesen.current({});}catch{/* le filet des deux minutes reste */}return true;}).catch(e=>{console.warn("[stammdaten] Umbenennung (Server)",e);toast(String((e&&e.message)||e),"err");return false;});return p;};   /* P019-F1b : le serveur d abord — la cascade du plan ne part plus du client quand le serveur la fait (25 refus « Einsatztabelle ») ; `fertig` dit si le succès peut se dire */   /* R3.3 (Befund Produktion, ´ → ’) : en équipe, toute la cascade passe par mitarbeiter_umbenennen (une transaction, droit schreiben.verwaltung) ; imClient = repli démo/hors ligne */const shared={mitarbeiterUmbenennen,onTutorial:tutOeffnen,data,wi,setWi,antraege,setAntraege,hinweise,setHinweise,conf,setConf,waState,setWaState,
     msgs,setMsgs,lohn,setLohn,fin,setFin,fuelwk,setFuelwk,lohnAb,setLohnAb,abschluss,setAbschluss,
     qualis,setQualis,rechnreg,setRechnreg,lnState,setLnState,ist,setIst,verf,setVerf,
     brett,setBrett,brettAck,setBrettAck,psaq,setPsaq,anwesen,setAnwesen,mutiereAnwesen,ui,setUi,setUiWieImHaus,setUiStandard,toast,setStammdaten,mutiereStammdaten,clearWeeks,importSharePoint,demoOn,setDemoMode,updateWeek,wocheFertig,
@@ -6481,7 +6481,7 @@ function wbStatus(D){
 // que le catalogue STATUS, pour qu'ils ne puissent plus diverger), jamais de la
 // classe de couleur. Le drapeau `kritisch` garde sa couleur et son ⚠ : ce n'est
 // pas un statut, il ne s'affiche donc pas comme tel.
-function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onOpen,onAddDay,onDelSchicht,onTagAktivieren,onDuplizieren,onSpuren,onSoll,vorwoche=null,onVerschieben=null,onLoeschen,onZwilling=null,zwillingLage=null,sperreVon=null,ukVon=null}){
+function WochenboardGrid({week,conf,bestVon,ngVon=null,search,filters,maxH,qualis,arbzg,onOpen,onAddDay,onDelSchicht,onTagAktivieren,onDuplizieren,onSpuren,onSoll,vorwoche=null,onVerschieben=null,onLoeschen,onZwilling=null,zwillingLage=null,sperreVon=null,ukVon=null}){
   // Wortlaut 374 : l'état du compteur de l'incomplet (filtre et saut). Posé
   // AVANT le retour anticipé : un hook ne vit jamais derrière une condition.
   const [nurLuecken,setNurLuecken]=useState(false);
@@ -6542,7 +6542,7 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
         // portaient l ordre INVERSE — la carte du Kasten montrait le remplace
         // et la pastille de Bestatigung se lisait sur lui.
         maId:effektiveZelle(pd).maId,   // n155 : l identifiant voyage avec le nom
-        farbe:bestVon?bestVon(bi,d,pi):null, /* T7 23.10 (Proprietaire : « ça doit être bien visuel ») : le jeton 🏠 du jour, règle unique du parent (ukVon) */ sperre:sperreVon&&effektiveZelle(pd).name?sperreVon(pd,dayDate(week.monday,d)):null,uk:ukVon&&effektiveZelle(pd).name?ukVon(effektiveZelle(pd).name,dayDate(week.monday,d),b.addr,clean(b.titles&&b.titles[d])):null}));
+        farbe:bestVon?bestVon(bi,d,pi):null,ng:ngVon?ngVon(bi,d,pi):null, /* LAUF 4 · D1 : nicht gesendet */ /* T7 23.10 (Proprietaire : « ça doit être bien visuel ») : le jeton 🏠 du jour, règle unique du parent (ukVon) */ sperre:sperreVon&&effektiveZelle(pd).name?sperreVon(pd,dayDate(week.monday,d)):null,uk:ukVon&&effektiveZelle(pd).name?ukVon(effektiveZelle(pd).name,dayDate(week.monday,d),b.addr,clean(b.titles&&b.titles[d])):null}));
     const names=team.map(t=>t.nm).filter(Boolean);const dd=dayDate(week.monday,d);
     const warn=team.some(t=>t.nm&&((qualis?expiredCerts(qualis,t.nm,dd,t.maId).length:0)||arbzgHinweise(arbzg,t.nm,d).length));
     // Wortlaut 374/375 : ce qui manque à la Schicht, NOMMÉ (lib/schichtVollstaendig.js).
@@ -6720,7 +6720,7 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
               {c.team.length>0
                 ?<div className="wm-crew" data-anker="wochenplan.besetzung">{c.team.map((t,i)=>(
                   <div key={i} className={"wm-crow"+(t.nm?"":" offen")}><em className="wm-fn" title={t.fn||""}>{t.fn?t.fn.replace(/\b\d+\s+/g,""):"—"}</em>
-                    <b className={t.nm&&t.farbe?"bst-nm-"+t.farbe:""}>{t.nm||tt("offen")}</b>{(t.auto||t.uk||t.sperre)&&<span className="wm-zusatz">{t.sperre&&<span className="wm-car wm-sperre" role="img" aria-label={t.sperre} title={t.sperre}>⛔</span>}{t.auto&&<span className="wm-car" title={tt("mit Fahrzeug")}>🚗</span>}{t.uk&&<span className={"wm-uk "+t.uk.ton} role="img" aria-label={t.uk.title} title={t.uk.title}>{t.uk.zeichen}</span>}</span>}</div>))}</div>
+                    <b className={t.nm&&t.farbe?"bst-nm-"+t.farbe:""}>{t.nm||tt("offen")}</b><NichtGesendetMarke grund={t.ng}/>{(t.auto||t.uk||t.sperre)&&<span className="wm-zusatz">{t.sperre&&<span className="wm-car wm-sperre" role="img" aria-label={t.sperre} title={t.sperre}>⛔</span>}{t.auto&&<span className="wm-car" title={tt("mit Fahrzeug")}>🚗</span>}{t.uk&&<span className={"wm-uk "+t.uk.ton} role="img" aria-label={t.uk.title} title={t.uk.title}>{t.uk.zeichen}</span>}</span>}</div>))}</div>
                 :<div className="wm-crew wm-crew-leer">{tt("Noch niemand eingeplant")}</div>}
               {/* Les puces ne portent aucune classe : la seule règle neuve de
                   cette session est celle du conteneur, et `design.klassen-
@@ -7234,7 +7234,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   // P2 : tri-état lecture seule pour le Wochenboard (règle verte —
   // vert = bestätigt à la version courante ; les heures « bestätigt »
   // ne comptent QUE le vert ; les totaux computeWeek/Lohn restent inchangés).
-  const best=useBestaetigung(week);
+  const best=useBestaetigung(week);const mae=maeClientAn();const planAusser=useMemo(()=>mae?planAusschluss({statusMap:best.statusMap,antraege,freigaben:vw.urlaubFreigaben,monday:week&&week.monday}):null,[mae,best.statusMap,antraege,vw.urlaubFreigaben,week]);const nichtGesendet=useMemo(()=>!mae||vw.urlaubFreigabenStand==="laedt"?new Map():nichtGesendeteSchichten({week,waState,stammdaten:data&&data.stammdaten,ausser:planAusser}),[mae,week,waState,data,planAusser,vw.urlaubFreigabenStand]);   // LAUF 4 · D1 : nicht gesendet, Schicht par Schicht ; D5 (39) : sous mae:client
   // Wortlaut 23.07 (11) : le planner voit le FUHRPARK en planifiant —
   // Führerschein, voiture privée/de firme, véhicules encore verfügbar.
   const fpk=useFuhrpark();
@@ -10753,7 +10753,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
               const nmC=effektiveZelle(pd).name; // 09.10.2026 : la personne effective = « abgerechnet als » (toujours rempli par la porte d'écriture)
               // Système de couleur Bestätigung AUSSI pendant la planification (Wortlaut 18.07 :
               // « ça doit aussi se montrer sur la grosse carte pendant qu'il planifie ») — live via statusMap.
-              const bstFarbe=best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`); // "gruen"|"orange"|"rot"|null
+              const bstFarbe=best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`);const ngS=nichtGesendet.get(`${week.tag}_${bi}_${d}_${pi}`)||null; // "gruen"|"orange"|"rot"|null
               // Wortlaut 376 (07.10.2026) : « c est le nom de abgerechnet als
               // qui va au chantier.. c est ce nom la qui doit avoir le system
               // de couleur selon son bestätigung ». La Bestätigung est tenue au
@@ -10842,7 +10842,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                      Puis : « tout le reste, absence, Schein expiré… c'est toujours sur abgerechnet als ».
                      Tout se calculait déjà sur le nom effectif (`effektiveZelle`, `nmC`) ; l'affichage
                      suit maintenant : sous « Gemeldet als » il ne reste que le Doppel. */
-                  chips={<>{auslChip(nmC)}{ruheChip(nmC,week.tag,d)}{noteChip(nmC,pd)}{a&&<span className="wchip red">{a}!</span>}{/* 02.10.2026 · SMART v1 §6 — la personne est absente sur sa Schicht : la chaîne du remplacement s ouvre ICI, là où l absence se voit. */}{sakraAbgesagtZeile(bi,pi,d)&&<span className="wchip red" data-anker="kasten.sakra-abgesagt" title={tt("Der Sakra dieser Schicht hat abgelehnt — die Schicht hat keinen Sakra.")}>⚠ {tt("Sakra hat abgesagt")}</span>}{(a||ketteOffenFuer(bi,pi,d))&&!nurLesen&&<button type="button" className="wchip" data-anker="kette.oeffnen" title={tt("Ersatz vorbereiten")} onClick={()=>setErsatzKette({bi,pi,d,kontext:a?null:ketteOffenFuer(bi,pi,d)})}>🔁 {tt("Ersatz vorbereiten")}</button>}{exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ {tt("Zert. abgelaufen")}</span>}{az.map((w,wj)=><span key={wj} className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}</>}
+                  chips={<><NichtGesendetMarke grund={ngS}/>{auslChip(nmC)}{ruheChip(nmC,week.tag,d)}{noteChip(nmC,pd)}{a&&<span className="wchip red">{a}!</span>}{/* 02.10.2026 · SMART v1 §6 — la personne est absente sur sa Schicht : la chaîne du remplacement s ouvre ICI, là où l absence se voit. */}{sakraAbgesagtZeile(bi,pi,d)&&<span className="wchip red" data-anker="kasten.sakra-abgesagt" title={tt("Der Sakra dieser Schicht hat abgelehnt — die Schicht hat keinen Sakra.")}>⚠ {tt("Sakra hat abgesagt")}</span>}{(a||ketteOffenFuer(bi,pi,d))&&!nurLesen&&<button type="button" className="wchip" data-anker="kette.oeffnen" title={tt("Ersatz vorbereiten")} onClick={()=>setErsatzKette({bi,pi,d,kontext:a?null:ketteOffenFuer(bi,pi,d)})}>🔁 {tt("Ersatz vorbereiten")}</button>}{exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ {tt("Zert. abgelaufen")}</span>}{az.map((w,wj)=><span key={wj} className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}</>}
                   zeileChips={(en)=>(<>{auslChip(en.name)}{ruheChip(en.name,week.tag,d)}{noteChip(en.name,{gemeldet:en.name,maId:en.maId})}</>)}/></td>
                 {/* Wortlaut 45bis : LA COLONNE UNTERKUNFT — remontée automatique
                     du module, setzen manuel par jour et par homme. Choisir un
@@ -11923,7 +11923,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
           {tt("Übernehmen")}</button>
         <button className="linkbtn" onClick={()=>setSim(null)}>{tt("Verwerfen")}</button>
       </div></DispoFalte>);
-    })()}{/* 24.10 : la ligne « Plan senden » vit APRES Zwilling (ordre de Proprietaire, capture a l'appui) — rendu pose sur la ligne existante, App.jsx est cite par numero de ligne */}{!nurLesen&&<PlanSendenZeile data={data} week={week} wi={wi} hinweise={hinweise} drole={drole} toast={toast} setMsgs={setMsgs} setWaState={setWaState} waState={waState} telefon={telefon} schreibtPlan/>}
+    })()}{/* 24.10 : la ligne « Plan senden » vit APRES Zwilling (ordre de Proprietaire, capture a l'appui) — rendu pose sur la ligne existante, App.jsx est cite par numero de ligne */}{!nurLesen&&<PlanSendenZeile data={data} week={week} wi={wi} hinweise={hinweise} drole={drole} toast={toast} setMsgs={setMsgs} setWaState={setWaState} waState={waState} {...(mae?{ausser:planAusser,pruefung:vw.urlaubFreigabenStand}:{})} telefon={telefon} schreibtPlan/>}
     </DispoFalten>),
     suche:(<>
     {/* Wortlaut 401 : « la recherche doit se faire a cote du wochenplannung pas
@@ -11947,7 +11947,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       </div>);})()}
     </>),
     plan:(<>
-    <WochenboardGrid week={week} wi={wi} conf={conf} bestVon={(bi,d,pi)=>best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`)} search={search} filters={filters} maxH={openBi!=null?mosaicH:null} qualis={qualis} arbzg={arbzg} onOpen={openKasten} onAddDay={nurLesen?null:addForDay} onDelSchicht={nurLesen?null:delSchicht} onTagAktivieren={nurLesen?null:(bi,d)=>{toggleDay(bi,d).catch(e=>console.warn("[plan] Tag aktivieren",e));}}
+    <WochenboardGrid week={week} wi={wi} conf={conf} bestVon={(bi,d,pi)=>best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`)} ngVon={mae?(bi,d,pi)=>nichtGesendet.get(`${week.tag}_${bi}_${d}_${pi}`)||null:null} search={search} filters={filters} maxH={openBi!=null?mosaicH:null} qualis={qualis} arbzg={arbzg} onOpen={openKasten} onAddDay={nurLesen?null:addForDay} onDelSchicht={nurLesen?null:delSchicht} onTagAktivieren={nurLesen?null:(bi,d)=>{toggleDay(bi,d).catch(e=>console.warn("[plan] Tag aktivieren",e));}}
       onZwilling={nurLesen?null:zwillingAuftrag}
       zwillingLage={zwillingBlase&&week&&zwillingBlase.tag===week.tag?zwillingBlase:null}
       onDuplizieren={nurLesen?null:dupOeffnen} onSpuren={nurLesen?null:spurenOeffnen} onSoll={nurLesen?null:sollOeffnen}
@@ -12821,13 +12821,13 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
       gefahr:true,okLabel:tt("Zurücknehmen"),
       eingabe:{label:tt("Grund (Pflicht)"),pflicht:true}});
     if(!a||!a.ok)return;
-    const n={...conf};delete n[key];
-    try{await bestaetigungRepository.zuruecknehmen(week.tag,name,a.text.trim()); // P2 : le tri-état repart à « offen »
+    const n={...conf};const zellen=mae?zellNamenImText(eins,name):[];delete n[key];zellen.forEach(x=>delete n[wKey(week.tag,x)]);   // tour 5 (B1) : chaque nom de cellule de la personne (D5 : sous mae:client)
+    try{await bestaetigungRepository.zuruecknehmen(week.tag,name,a.text.trim());for(const x of zellen)if(!gleicherName(x,name))await bestaetigungRepository.zuruecknehmen(week.tag,x,a.text.trim()); // P2 : le tri-état repart à « offen »
     setConf(n);best.refresh(); // la pastille lit le tri-état : sans ça elle reste verte
     toast(`Bestätigung von ${name} zurückgenommen`);}catch(e){toast(schreibFehlerText(e),"err");}};
   // `geplanteSchicht` (n°190) : CE QUI EST PRÉVU, confirmé ou non. Lire
   // `wirk.zaehlt` ici revenait à n'écrire qu'à ceux qui avaient déjà répondu.
-  const eins=useMemo(()=>weekEinsaetze(week).filter(geplanteSchicht),[week]);
+  const mae=maeClientAn();const eins=useMemo(()=>mae?personenKanon(weekEinsaetze(week).filter(geplanteSchicht),data.stammdaten).eins:weekEinsaetze(week).filter(geplanteSchicht),[mae,week,data.stammdaten]);const erinnerungen=useErinnerungenWoche(mae&&week?week.tag:null);useWaOhne();   // LAUF 4 · tour 5 (B1) ; D5 (39) : sous mae:client (AUS : le 38, aucune lecture)
   // n°321/345 : le fabricant unique de la liste des destinataires — le même
   // que celui du TXT et du bloc « alle Texte », dédoublonné par
   // `namensSchluessel`, pour qu'une graphie divergente ne fasse pas deux
@@ -12871,7 +12871,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   // même texte que le lien wa.me emporte, pas une traduction d'écran.
   const curMsg=cur?planNachricht(cur,week,eins,wi,hinweise,data.stammdaten,{sprache:spracheVon(data.stammdaten,cur),wochen:data.weeks}):"";
   const curTel=telOf(cur);const curKey=wKey(week.tag,cur); // n°345 : le fabricant unique
-  const curSent=!!waState[curKey];
+  const curSent=mae?waPersonGesendet(week,eins,cur,waState,data.stammdaten):!!waState[curKey];
   // n°270 : le compteur de l ecran doit dire le MEME nombre que l apercu du
   // message qu il affiche a cote — sinon la meme page annonce « 2 Einsatze »
   // au-dessus d un texte qui en annonce 1 et un Ausfall.
@@ -12917,9 +12917,9 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
       okLabel:tt("Zurücknehmen")});
     if(!a||!a.ok)return;
     try{
-      await bestaetigungRepository.antwort({tag:week.tag,name:cur,maId:(z.e&&z.e.maId)||null,schichtKey:z.schichtKey,   /* QCM 30.10.2026 · E1 */
+      await bestaetigungRepository.antwort({tag:week.tag,name:mae?((z.e&&(z.e.zellName||z.e.name))||cur):cur,maId:(z.e&&z.e.maId)||null,schichtKey:z.schichtKey,   /* QCM 30.10.2026 · E1 */
         status:"offen",grund:a.text,quelle:"dispo-tag",
-        alleSchichten:bstAlleSchichten(week,cur)});
+        alleSchichten:bstAlleSchichten(week,mae?((z.e&&(z.e.zellName||z.e.name))||cur):cur)});
       const m=maByName(data.stammdaten,cur);
       if(m)notificationsRepository.sende({an:"ma:"+m.id,typ:"bestaetigung_zurueckgenommen",
         prioritaet:"wichtig",titel:tt("Bestätigung zurückgenommen"),
@@ -12970,7 +12970,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
       if(st==="bestaetigt")ok++;else if(st==="abgelehnt")ab++;else offen++;});
     return{offen,ok,ab,alle:offen+ok+ab};};
   const istGruen=(n)=>{const z=zustandVon(n);return z.alle>0&&z.offen===0&&z.ab===0;};
-  const nSent=names.filter(n=>waState[wKey(week.tag,n)]).length;
+  const nSent=names.filter(n=>mae?waPersonGesendet(week,eins,n,waState,data.stammdaten):waState[wKey(week.tag,n)]).length;
   const nOk=names.filter(istGruen).length;
   // Ceux dont on attend encore une réponse — le MÊME compte que le bouton
   // « Alle erinnern » du board : un refus ne se relance pas, il se remplace.
@@ -13021,7 +13021,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   const ladeBild=(datei)=>{const a=document.createElement("a");a.href=URL.createObjectURL(datei);a.download=datei.name;
     document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);};
   const[kopiertHinweis,setKopiertHinweis]=useState(null); // { fuer, text }
-  const gesendet=()=>{if(!darfConf&&!["bestaetigung","plan","verwaltung"].some(b=>darfSchreiben(b,drole,data&&data.stammdaten&&data.stammdaten.schreibrechte)))return;return setWaState({...waState,[curKey]:new Date().toISOString()});};   // P077-1 : sans droit d écrire state:wa (S1 20261103180000 : bestaetigung|plan|verwaltung|sonder.wa_bestaetigen), aucun essai — le serveur refusait déjà
+  const gesendet=()=>{if(!darfConf&&!["bestaetigung","plan","verwaltung"].some(b=>darfSchreiben(b,drole,data&&data.stammdaten&&data.stammdaten.schreibrechte)))return;if(mae){waGesendet({week,eins,name:cur,stammdaten:data.stammdaten,waState,setWaState}).then((ok)=>{if(ok===false)toast(tt("Sendezeit nicht gespeichert — bitte erneut senden."),"err");});return;}return setWaState({...waState,[curKey]:new Date().toISOString()});};   // P077-1 : sans droit d écrire state:wa (S1 20261103180000 : bestaetigung|plan|verwaltung|sonder.wa_bestaetigen), aucun essai — le serveur refusait déjà
   const amTelefon=()=>typeof window!=="undefined"&&!!window.matchMedia&&window.matchMedia("(pointer:coarse)").matches;
   // le chat du BON numéro, sans texte : ce qui part est collé (Strg+V)
   const chatOeffnen=()=>window.open(waLink(curTel,""),"_blank","noopener");
@@ -13080,11 +13080,11 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
     </div>
     {names.length?<div className="wax-grid">
       <div className="wax-list">
-        {names.map(n=>{const sent=!!waState[wKey(week.tag,n)];const z=zustandVon(n);const ok=z.alle>0&&z.offen===0&&z.ab===0;
+        {names.map(n=>{const sent=mae?waPersonGesendet(week,eins,n,waState,data.stammdaten):!!waState[wKey(week.tag,n)];const z=zustandVon(n);const ok=z.alle>0&&z.offen===0&&z.ab===0;
           const cnt=eins.filter(e=>gleicherName(e.name,n)&&findetStatt(e)).length;
           return(<button key={n} className={"wax-row"+(n===cur?" on":"")} onClick={()=>setSelName(n)}>
             <span className={"wax-dot"+(ok?" ok":z.ab?" ab":sent?" sent":"")}/>
-            <span className="wax-rn">{n}</span>
+            <span className="wax-rn">{n}{mae&&<WaZeileHinweis week={week} eins={eins} name={n} stammdaten={data.stammdaten} erinnerungen={erinnerungen}/>}</span>
             <span className="wax-rc">{cnt}</span>
             {/* Le jeton dit l'ÉTAT DES RÉPONSES, pas celui de l'envoi : un
                 refus est le cas le plus urgent du board, il ne doit pas se
@@ -19577,7 +19577,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
   const week=data.weeks[wi];
   // n°322 : la vue MITARBEITER compare déjà ses Einsätze par `gleicherName`
   // (l. 9004) ; son propre dossier, lui, se cherchait à l'octet près.
-  const me=maByName(data.stammdaten,name);
+  const me=maeClientAn()?meineFiche(data.stammdaten,name,!viewAs&&konto&&konto.mitarbeiter_id):maByName(data.stammdaten,name);   // LAUF 4 · D3 tour 2 ; D5 (39) : sous mae:client
   // 30.09.2026 · M1 (Wortlaut 260, 263 ④⑤⑥) — LES DOCUMENTS DE LA JOURNÉE.
   // `undefined` = PAS ENCORE LU ; `[]` = lu et vide. La distinction voyage
   // jusqu'à la Mappe : un « aucun document » affiché sur une lecture qui n'a pas

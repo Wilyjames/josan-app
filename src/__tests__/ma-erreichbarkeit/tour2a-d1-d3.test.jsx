@@ -184,10 +184,10 @@ describe("M4 · M6 — l'écran se rend", () => {
 
 describe("App.jsx branche CES fabricants (la table du Kasten ne se rend pas seule : la ligne qui décide est épinglée)", () => {
   it("le setter de state:wa EST verdiktSetter ; `me` EST meineFiche (jamais sous viewAs) ; la cellule du Kasten lit la Map", () => {
-    expect(APP).toMatch(/const setWaState=verdiktSetter\(\{frisch,feld:"waState",/);
-    expect(APP).toMatch(/const me=meineFiche\(data\.stammdaten,name,!viewAs&&konto&&konto\.mitarbeiter_id\);/);
+    expect(APP).toMatch(/const setWaState=\(v\)=>\{if\(typeof v==="function"\|\|!v\|\|typeof v!=="object"\)return frischRejouer\("state:wa","waState",v,setWaStateS,\{\}\);/);   // D5 (39) : le setter du 39 (PR-dispo-c-07/14, rejoué après collision) REND déjà son verdict — c'était le bloquant 1 ; verdiktSetter n'est pas reposé par-dessus (il perdrait le rejeu)
+    expect(APP).toMatch(/const me=maeClientAn\(\)\?meineFiche\(data\.stammdaten,name,!viewAs&&konto&&konto\.mitarbeiter_id\):maByName\(data\.stammdaten,name\);/);   // D5 (39) : recalé sur la forme sous la clé mae:client
     expect(APP).toMatch(/const ngS=nichtGesendet\.get\(`\$\{week\.tag\}_\$\{bi\}_\$\{d\}_\$\{pi\}`\)\|\|null;/);
-    expect(APP).toMatch(/ausser=\{planAusser\}/);
+    expect(APP).toMatch(/\{\.\.\.\(mae\?\{ausser:planAusser,/);   // D5 (39) : recalé sur la forme sous la clé mae:client
     expect(APP.split("\n").length - (APP.endsWith("\n") ? 1 : 0)).toBe(22520);
   });
 });

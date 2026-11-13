@@ -87,16 +87,16 @@ for (const [TAG, MON, mo, di] of [
 
 describe("B1 · l'écran WhatsApp branche CES règles (lignes remplacées)", () => {
   it("Einsätze canonisés ; « gesendet » écrit les clés du TEXTE ; « gesendet » s'affiche quand CHAQUE nom l'est", () => {
-    expect(APP).toContain("const eins=useMemo(()=>personenKanon(weekEinsaetze(week).filter(geplanteSchicht),data.stammdaten).eins,[week,data.stammdaten]);");
-    expect(APP).toContain('const gesendet=()=>{waGesendet({week,eins,name:cur,stammdaten:data.stammdaten,waState,setWaState}).then((ok)=>{if(ok===false)toast(tt("Sendezeit nicht gespeichert — bitte erneut senden."),"err");});};');
-    expect(APP).toContain("const curSent=waPersonGesendet(week,eins,cur,waState,data.stammdaten);");
-    expect(APP).toContain("const nSent=names.filter(n=>waPersonGesendet(week,eins,n,waState,data.stammdaten)).length;");
-    expect(APP).toContain("const sent=waPersonGesendet(week,eins,n,waState,data.stammdaten);");
+    expect(APP).toContain("const eins=useMemo(()=>mae?personenKanon(weekEinsaetze(week).filter(geplanteSchicht),data.stammdaten).eins:weekEinsaetze(week).filter(geplanteSchicht),[mae,week,data.stammdaten]);");   // D5 (39) : recalé sur la forme sous la clé mae:client
+    expect(APP).toContain('if(mae){waGesendet({week,eins,name:cur,stammdaten:data.stammdaten,waState,setWaState}).then((ok)=>{if(ok===false)toast(tt("Sendezeit nicht gespeichert — bitte erneut senden."),"err");});return;}');   // D5 (39) : recalé sur la forme sous la clé mae:client (après la garde P077-1 du 39)
+    expect(APP).toContain("const curSent=mae?waPersonGesendet(week,eins,cur,waState,data.stammdaten):!!waState[curKey];");   // D5 (39) : recalé sur la forme sous la clé mae:client
+    expect(APP).toContain("const nSent=names.filter(n=>mae?waPersonGesendet(week,eins,n,waState,data.stammdaten):waState[wKey(week.tag,n)]).length;");   // D5 (39) : recalé sur la forme sous la clé mae:client
+    expect(APP).toContain("const sent=mae?waPersonGesendet(week,eins,n,waState,data.stammdaten):!!waState[wKey(week.tag,n)];");   // D5 (39) : recalé sur la forme sous la clé mae:client
     expect(APP).not.toContain("waSchluesselDerPerson");
   });
   it("les reprises restent sous la clé de la CELLULE (jour) et de CHAQUE nom (semaine)", () => {
-    expect(APP).toContain("await bestaetigungRepository.antwort({tag:week.tag,name:(z.e&&(z.e.zellName||z.e.name))||cur,");
-    expect(APP).toContain("alleSchichten:bstAlleSchichten(week,(z.e&&(z.e.zellName||z.e.name))||cur)});");
+    expect(APP).toContain("await bestaetigungRepository.antwort({tag:week.tag,name:mae?((z.e&&(z.e.zellName||z.e.name))||cur):cur,");   // D5 (39) : recalé sur la forme sous la clé mae:client
+    expect(APP).toContain("alleSchichten:bstAlleSchichten(week,mae?((z.e&&(z.e.zellName||z.e.name))||cur):cur)});");   // D5 (39) : recalé sur la forme sous la clé mae:client
     expect(APP).toContain("try{await bestaetigungRepository.zuruecknehmen(week.tag,name,a.text.trim());for(const x of zellen)if(!gleicherName(x,name))await bestaetigungRepository.zuruecknehmen(week.tag,x,a.text.trim());");
   });
 });

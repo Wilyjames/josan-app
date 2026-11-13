@@ -56,7 +56,7 @@ describe("Letzte Erinnerung · rendu", () => {
     expect(renderToStaticMarkup(createElement(ErinnerungVermerk, { eintrag: null }))).toBe("");
   });
   it("la liste de l'écran WhatsApp porte le vermerk, sous le nom", () => {
-    expect(APP).toContain("const erinnerungen=useErinnerungenWoche(week&&week.tag);");
-    expect(APP).toContain('<span className="wax-rn">{n}<WaZeileHinweis week={week} eins={eins} name={n} stammdaten={data.stammdaten} erinnerungen={erinnerungen}/></span>');
+    expect(APP).toContain("const erinnerungen=useErinnerungenWoche(mae&&week?week.tag:null);");   // D5 (39) : recalé sur la forme sous la clé mae:client (AUS : aucune lecture)
+    expect(APP).toContain('<span className="wax-rn">{n}{mae&&<WaZeileHinweis week={week} eins={eins} name={n} stammdaten={data.stammdaten} erinnerungen={erinnerungen}/>}</span>');   // D5 (39) : recalé sur la forme sous la clé mae:client
   });
 });

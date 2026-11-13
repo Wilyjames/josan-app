@@ -112,7 +112,9 @@ describe("MJ1 · le repli démo / hors ligne du renommage (App.jsx:3050, imClien
     const im = l.slice(l.indexOf("const imClient=()=>{"), l.indexOf("umbenennenAmServer(mid,alt,neu)"));
     expect(im).toContain("if(!p.geteilt)waOhneUmhaengen(alt,neu,mid).then(n=>{if(n===null){");
     expect(im).toMatch(/if\(n===null\)\{[^}]*return;\}if\(p\.zahlen\.wa\)setWaState\(p\.wa\);\}\);/);
-    expect(im.split("setWaState(p.wa)").length).toBe(2);   //  une seule écriture de la clé, dans la promesse
+    expect(im.split("setWaState(p.wa)").length).toBe(3);   //  D5 (39) : une seule écriture de la clé SOUS la clé mae:client, dans la promesse ; la seconde est la branche AUS (le 38), après le else
+    expect(im).toContain("if(maeClientAn()){if(!p.geteilt)waOhneUmhaengen(alt,neu,mid).then(");   // D5 (39) : la promesse, sous la clé
+    expect(im).toContain(";});}else if(p.zahlen.wa)setWaState(p.wa);");   // D5 (39) : AUS = le 38
     expect(APP).toMatch(/import \{[^}]*\bwaOhneUmhaengen\b[^}]*\} from "\.\.\/modules\/einsatzsteuerung\/planSenden\.js"/);
   });
   it("démo : pas de serveur → imClient ; Jon → Jonathan déplace l'entrée de state:wa_ohne, zuSenden = [Jonathan Doe]", async () => {

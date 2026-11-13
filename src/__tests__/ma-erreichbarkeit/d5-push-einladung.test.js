@@ -25,6 +25,7 @@ const { EINLADUNG_RUHE_KEY, einladungRuht, einladungMerken } = await import("../
 
 const APP = readFileSync(resolve(__dirname, "../../legacy/App.jsx"), "utf8");
 const KOMP = readFileSync(resolve(__dirname, "../../modules/notifications/components/PushEinladung.jsx"), "utf8");
+const LAGE_MA = readFileSync(resolve(__dirname, "../../modules/smart/components/LageMitarbeiter.jsx"), "utf8");   // D5 (39) : l invite du 38 vit sur « Heute » (LageMitarbeiter)
 const T = (iso) => new Date(iso).getTime();
 
 describe("D5 ① au plus une fois par jour (jour de Berlin)", () => {
@@ -46,7 +47,7 @@ describe("D5 ① au plus une fois par jour (jour de Berlin)", () => {
 
 describe("D5 ② l'écran d'arrivée de la MA monte l'invite", () => {
   it("MaPlan rend <PushEinladung toast={toast}/> (sous viewAs : non)", () => {
-    expect(APP).toMatch(/\{!nurLesen&&<PushEinladung toast=\{toast\}\/>\}/);
+    expect(LAGE_MA).toMatch(/\{gruss\}<PushEinladung \/>/);   // D5 (39) : la forme du 38 (PushEinladung déjà monté sur l écran d arrivée « Heute », rien repris dans MaPlan)
   });
   it("App.jsx garde exactement 22520 lignes", () => {
     expect(APP.split("\n").length - (APP.endsWith("\n") ? 1 : 0)).toBe(22520);

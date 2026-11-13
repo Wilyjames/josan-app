@@ -90,7 +90,7 @@ describe("P1 · « reçu » par nom de cellule ; UN message par personne", () =>
     // ma-1 porte aussi « Maxi Muster » — le texte de « Max Muster » porte les trois cellules
     const kanon = PS.personenKanon(roh, STAMM).eins;
     expect(schreib(W2, kanon, "Max Muster").sort()).toEqual([wKey(TAG, "Max Muster"), wKey(TAG, "Maxi Muster")].sort());
-    expect(APP).toContain('const gesendet=()=>{waGesendet({week,eins,name:cur,stammdaten:data.stammdaten,waState,setWaState}).then((ok)=>{if(ok===false)toast(tt("Sendezeit nicht gespeichert — bitte erneut senden."),"err");});};');
+    expect(APP).toContain('if(mae){waGesendet({week,eins,name:cur,stammdaten:data.stammdaten,waState,setWaState}).then((ok)=>{if(ok===false)toast(tt("Sendezeit nicht gespeichert — bitte erneut senden."),"err");});return;}');   // D5 (39) : recalé sur la forme sous la clé mae:client (après la garde P077-1 du 39)
   });
 });
 
@@ -148,10 +148,10 @@ describe("P3 · freigaben pas encore lues / illisibles ; envoi qui ne trouve per
     expect(APP).toMatch(/^function WochenboardGrid\(/m);   // la déclaration d'origine (bancs a5, agenten-responsive)
   });
   it("PlanEdit : la ligne reçoit l'état de lecture ; aucune marque tant que les freigaben ne sont pas lues", () => {
-    expect(APP).toContain("ausser={planAusser} pruefung={vw.urlaubFreigabenStand} telefon={telefon} schreibtPlan/>");
+    expect(APP).toContain("{...(mae?{ausser:planAusser,pruefung:vw.urlaubFreigabenStand}:{})} telefon={telefon} schreibtPlan/>");   // D5 (39) : recalé sur la forme sous la clé mae:client
     // tour 5 (m4) : les marques ne se taisent que pendant la LECTURE (« laedt ») — en
     // « fehler », la grille et la ligne disent la même chose
-    expect(APP).toContain('const nichtGesendet=useMemo(()=>vw.urlaubFreigabenStand==="laedt"?new Map():nichtGesendeteSchichten(');
+    expect(APP).toContain('const nichtGesendet=useMemo(()=>!mae||vw.urlaubFreigabenStand==="laedt"?new Map():nichtGesendeteSchichten(');   // D5 (39) : recalé sur la forme sous la clé mae:client
     expect(VW_HOOK).toContain("urlaubFreigabenStand: fSicht.urlaubFreigabenStand,");
   });
 });

@@ -69,11 +69,11 @@ describe("D1 ② le renvoi : ces seules personnes, en un geste", () => {
 
 describe("D1 ③ l'écran : la marque sur chaque Schicht, et le bouton qui dit à qui il renvoie", () => {
   it("PlanEdit calcule nichtGesendeteSchichten une fois, et la table du Kasten marque la cellule", () => {
-    expect(APP).toMatch(/const nichtGesendet=useMemo\(\(\)=>vw\.urlaubFreigabenStand==="laedt"\?new Map\(\):nichtGesendeteSchichten\(/);   // tour 5 (m4) : silence pendant la LECTURE seulement   // tour 4 (P3) : aucune marque tant que les urlaubFreigaben ne sont pas lues
+    expect(APP).toMatch(/const nichtGesendet=useMemo\(\(\)=>!mae\|\|vw\.urlaubFreigabenStand==="laedt"\?new Map\(\):nichtGesendeteSchichten\(/);   // D5 (39) : recalé sur la forme sous la clé mae:client   // tour 5 (m4) : silence pendant la LECTURE seulement   // tour 4 (P3) : aucune marque tant que les urlaubFreigaben ne sont pas lues
     expect(APP).toMatch(/<NichtGesendetMarke grund=\{ngS\}\/>/);
   });
   it("la carte de la grille de semaine porte la même marque", () => {
-    expect(APP).toMatch(/ngVon=\{\(bi,d,pi\)=>nichtGesendet\.get\(/);
+    expect(APP).toMatch(/ngVon=\{mae\?\(bi,d,pi\)=>nichtGesendet\.get\(/);   // D5 (39) : recalé sur la forme sous la clé mae:client
     expect(APP).toMatch(/<NichtGesendetMarke grund=\{t\.ng\}\/>/);
   });
   it("le bouton, quand la semaine a déjà été envoyée, dit qu'il ne renvoie qu'aux nicht Gesendeten", () => {

@@ -88,7 +88,7 @@ describe("R1 · Urlaub genehmigt : seule une Freigabe « freigegeben » écarte 
     expect(PS.planSendenLage({ week: W, waState: {}, stammdaten: STAMM, ausser: krank }).zuSenden).toEqual(["Bernd B"]);
   });
   it("PlanEdit lit les VRAIES urlaubFreigaben (useVerwaltung), plus `freigaben:null`", () => {
-    expect(APP).toContain("planAusschluss({statusMap:best.statusMap,antraege,freigaben:vw.urlaubFreigaben,monday:week&&week.monday}),[best.statusMap,antraege,vw.urlaubFreigaben,week]);");
+    expect(APP).toContain("planAusschluss({statusMap:best.statusMap,antraege,freigaben:vw.urlaubFreigaben,monday:week&&week.monday}):null,[mae,best.statusMap,antraege,vw.urlaubFreigaben,week]);");   // D5 (39) : recalé sur la forme sous la clé mae:client
     expect(APP).not.toMatch(/planAusschluss\(\{[^}]*freigaben:null/);
     expect(VW_HOOK).toContain("urlaubFreigaben: fSicht.urlaubFreigaben,");   // tour 5 (M1) : lues avec leur état (urlaubFreigabenLesen)
   });

@@ -15,6 +15,7 @@ import { vi } from "vitest";
 vi.mock("../../modules/bestaetigung/maeClient.js", () => ({ MAE_CLIENT: "mae:client", maeClientAn: () => true }));   // D5 (39) : ce banc juge le lot SOUS la clé mae:client (EIN)
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { quelle } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (MaPlan)
 import { istMeineSchicht } from "../../modules/einsatzsteuerung/meineSchicht.js";
 import { antwortRechtFehler } from "../../modules/bestaetigung/repository.js";
 import { setVerlaufAkteur } from "../../lib/verlauf.js";
@@ -41,9 +42,9 @@ describe("D3 ① istMeineSchicht — maId d'abord, nom sinon", () => {
 
 describe("D3 ② MaPlan filtre par istMeineSchicht, remplacement sur place", () => {
   it("la ligne `eins` de MaPlan appelle istMeineSchicht(e,me,name)", () => {
-    const ligne = APP.split("\n").find((l) => /^\s*const eins=useMemo\(\(\)=>all\.filter\(/.test(l));
+    const ligne = quelle().split("\n").find((l) => /^\s*const eins=useMemo\(\(\)=>all\.filter\(/.test(l));   // T36 : MaPlan est sorti d'App.jsx (src/modules/ma/MaPlan.jsx)
     expect(ligne, "la ligne `const eins=useMemo(()=>all.filter(` existe").toBeTruthy();
-    expect(ligne).toMatch(/istMeineSchicht\(e,me,name\)/);
+    expect(ligne).toMatch(/maeClientAn\(\)\?istMeineSchicht\(e,me,name\)/);   // D5 (39) : recalé sur la forme sous la clé mae:client
     expect(ligne).not.toMatch(/all\.filter\(e=>gleicherName\(e\.name,name\)\)/);
   });
   it("App.jsx garde exactement 22520 lignes", () => {
