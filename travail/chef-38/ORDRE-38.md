@@ -222,3 +222,10 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 - 30 · permis v4 @5b78091fa3 : nav37b RENDU (…0e41) 263/265, AUCUN rouge neuf, 0 tentative → vert complet.
 - 33 · gf38 L5 (Leitlinien) : m3/gf-profil-38-l5-1113 @fac4b88736, migration 432570 (OUI A.mig …x4z4, md5 cc69f36d). Merge à blanc PROPRE sur @3d15475f77. ⚠ touche src/lib/roles.js (OUI roles.js = M1) ; A.mig : branche faite sur une tête du 37 qui portait encore 432200 → le porteur fait un MERGE simple de la tête du 37 avant le montage (pas de rebase). ⚠ « relever 58 → 59 dans 4 bancs d'inventaire » = monter une borne : décision M1 SEULE, je ne monte aucune borne.
 - 33 · gf38 L5 : tête NEUVE @b14f48c429 (RENDU …e855 ; sur L1-L4 3bc8e25b69). Merge à blanc PROPRE sur @3d15475f77. roles.js l.1695 + rechte-saat + 4 inventaires (58→59) : OUI M1 (…z2sf), rien retiré. 33 bancs ciblés verts, 0 sortie. 4 bis (L1-L4 et L5) APRÈS la prod du 37. Mise à jour de base : MERGE simple de la tête du 37, PAS de rebase (pas de force-push).
+
+## Mise à jour 11:54Z
+- 31 · ArbZG nuit (FAUTE-A2-plan-09, option A) : m2/a2-plan-09-nacht-1113 @6ca3bdce5d (base coord/train-ecrans-5 @5e92b454df, PAS la tête du 37). RENDU …c5gh : 0 rouge neuf, 0 nav. AUS planung:arbzg_nacht.
+  · Merge à blanc sur @3d15475f77 : conflits LIENS-LAUF-4.json, src/lib/arbzg.js, src/lib/arbzgSchreiben.js, assistent/arbzgZelle.js (son wagon 37 A2-plan a changé arbzg.js). Avec FAUTE-14 @117606bb42 : mêmes 4 conflits.
+  · ⚠ touche src/lib (arbzg.js, arbzgSchreiben.js, planungsAssistent.js) : jeton src/lib à vérifier (question M1).
+  · Le porteur fait un MERGE simple de la tête du 37 dans sa branche (conflits résolus chez lui, pas dans le train), puis de FAUTE-14 ou dans l'ordre que je donnerai.
+  · Affichage App.jsx NON câblé (jeton App.jsx avant d'allumer EIN) : AUS seulement au 38.
