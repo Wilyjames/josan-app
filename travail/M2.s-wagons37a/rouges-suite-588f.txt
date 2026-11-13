@@ -1,0 +1,9 @@
+part-01 | src/__tests__/audit-gesten-und-gardes.test.js ③ (4 gardes backup.js/wiederherstellungRueckfrage.js) | rouge seul sur 7083743689 : oui | rouge aussi sur ee18deeb2c : OUI (même message) → préexistant
+part-01 | src/__tests__/audit-knopf-ohne-grund.test.js (4 boutons) | rouge seul sur 7083743689 : oui | rouge aussi sur ee18deeb2c : OUI → préexistant (connu)
+part-05 | src/__tests__/lauf4/leser-anker-poser.test.js ⑬ (artefact ANKER-APP-A-POSER.md : data-anker littéraux 4007 → 4009) | rouge sur 7083743689 ET sur l'express 034a97c6f2 | VERT sur ee18deeb2c → ROUGE NEUF. Cause : e9da8a6d86 (LN papier, @8a4761fffe) ajoute des data-anker ; artefact non régénéré (il sort de kette.sh)
+part-05 | src/__tests__/lauf4/sceaux-morts-aucun-de-plus.test.js ② | rouge sur 7083743689 ET sur ee18deeb2c → préexistant
+part-06 | src/__tests__/lot-f-lesen-1111/datei-kopf-pglite.test.js ④ (mesure de temps 111.9 < 62.4 ms) | rouge en charge seulement ; rejoué seul : VERT sur 7083743689 ET sur ee18deeb2c → rouge de charge, non neuf (lot-f non touché par les wagons)
+part-07 | src/__tests__/m2-t12/t12-etat-cible-pglite.test.js « ETAT-CIBLE.json couvre chaque garde » (126 déclarées / 129 lues) | rouge sur 7083743689, VERT sur ee18deeb2c → ROUGE NEUF. Cause : Plansperre (429860, 429900) lit 3 gardes read_from non déclarées. Correctif local 588f00b69f (3 lignes ajoutées, null = AUS).
+part-09 | src/__tests__/perf-0311/rls-app-state-pglite.test.js ③④ (médiane authorize/master 0.307 < 0.211) | rouge en charge seulement ; rejoué seul : VERT sur 7083743689 ET ee18deeb2c → rouge de charge
+part-10 | src/__tests__/rechte/c13-rolle-folgt-profilwechsel-pglite + c15-anon-tuer-zu-pglite (hook timeout 20 s, charge 13) | rejoués seuls : VERTS sur 7083743689 ET ee18deeb2c → rouges de charge
+part-11 | src/__tests__/sans-collision/sc1-ma-eigene-zeile-pglite (d) (STACK_TRACE_ERROR = timeout sous charge) | rejoué seul : VERT 50/50 sur 7083743689 ET ee18deeb2c → rouge de charge
