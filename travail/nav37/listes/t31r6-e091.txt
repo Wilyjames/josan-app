@@ -2,3 +2,5 @@ src/__tests__/banc-ohne-prod/build-ohne-variablen.test.js
 src/__tests__/parcours-086-1111/lage-dokument-auffaelligkeit-browser.test.js
 src/__tests__/agenten-11-09-rezepte-dokumentation.test.js
 src/__tests__/lauf4/sceaux-morts-aucun-de-plus.test.js
+src/modules/notation/__tests__/agenten-konf2-S75-das-barem-kam-nicht-zurueck.test.js
+src/modules/verwaltung/__tests__/agenten-konf2-S21-die-spalte-die-die-sonde-nie-las.test.js
