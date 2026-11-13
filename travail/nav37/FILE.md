@@ -74,7 +74,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 64 | M2.nav37 | 3 | M1.a3-lib wagon 37 (…5syv, remplace joi2) | 101ea22002 | 53 | d32bb1d7 | travail/nav37/listes/a3lib.txt |
 | 65 | **M2.nav37b** (GEL 08:45Z) | 3 | M1.a2-gestes (…g3vg) | 9300887d15 | 74 | 0bd4ee54 | travail/nav37/listes/a2gestes.txt |
 | 66 | M2.nav37c | 3 | M2.a2-durch mineures (…su33) | 6a976de877 (…tjv2, après le 37) | 492 | 20cd5e8f | travail/nav37/listes/a2durchmin.txt |
-| 67 | M2.nav37 (GEL 08:45Z) | 3 | M1.ba-21 juge de la pièce (…zh92) : tête ET ee18deeb2c | 1d9eacaad1 + ee18deeb2c | 93 | 656033e7 | travail/nav37/listes/stueck.txt |
+| 67 | M2.nav37 (GEL 08:45Z) | 3 | M1.ba-21 juge de la pièce (…zh92) : tête ET ee18deeb2c | 1d9eacaad1 + ee18deeb2c | 93 | 656033e7 | travail/nav37/listes/stueck.txt | **FAIT 09:46Z**
 | 68 | M2.nav37b | 3 | M1.ba-23 T51 v3 delta (…ssta) | 263f5914c0 | 99 | bc4955b5 | travail/nav37/listes/t51delta.txt | → REMPLACÉE par 86 (…y7j0)
 | 69 | M2.nav37c | 3 | M3.app37 T36 W1 SpeicherView (…mc5r) | 9229fcb370 | 223 | voir liste | travail/nav37/listes/t36w1.txt | **FAIT 08:14Z**
 | 70 | M2.nav37 | 3 | M3.lnp3 LN papier mehrfach (…ce9v), base express 5899 | 5cc7c12202 | 293 | 8fb888f8 | travail/nav37/listes/lnp3.txt |
