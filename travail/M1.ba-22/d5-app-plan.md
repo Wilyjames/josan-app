@@ -1,0 +1,14 @@
+# D5 · plan App.jsx (au jeton chef-37, rang 5 du 39) — M1.ba-22, 13.11 20:35Z
+Source : `git diff db87957998 077e2e1c5 -- src/legacy/App.jsx` (lot ma-erreichbarkeit, 28 lignes REMPLACÉES). Cible : la tête du 39 sur m1/ba-22-d5-39-1113.
+RÈGLE : remplacements seuls (22520 lignes), chaque nouveauté SOUS `maeClientAn()` (import ajouté sur une ligne d'import existante : `import { maeClientAn } from "../modules/bestaetigung/maeClient.js";`). AUS = la ligne du 38 à l'identique en effet.
+Lignes (forme sous clé proposée) :
+1. imports (2 lignes) : ajouter personenKanon, waPersonGesendet, waGesendet, planAusschluss, nichtGesendeteSchichten, zellNamenImText depuis planSenden.js ; verdiktSetter (modules/bestaetigung/verdiktSetter.js) ; meineFiche, istMeineSchicht (modules/einsatzsteuerung/meineSchicht.js) ; useWaOhne, useErinnerungenWoche ; NichtGesendetMarke, WaZeileHinweis — sur les lignes d'import existantes.
+2. PushEinladung dans MaPlan : le 38 l'a déjà (einladungRhythmus) → vérifier la ligne `{!nurLesen&&<PushEinladung …/>}` ; sinon rien (d5-push ② à recaler sur la forme du 38).
+3. setWaState : `verdiktSetter(...)` sous EIN, la forme du 38 sous AUS (un ternaire sur la même ligne).
+4. mitarbeiterUmbenennen / imClient : `waOhne` passé à umbenennenPlan et `if(!p.geteilt)waOhneUmhaengen(alt,neu,…)` sous EIN seulement.
+5. WochenboardGrid : prop `ngVon=null` + `ng:ngVon?ngVon(bi,d,pi):null` + `<NichtGesendetMarke grund={t.ng}/>` (ngVon reste null sous AUS → rien rendu) ; export WochenboardGrid si absent (tour2a M4·M6).
+6. PlanEdit : `planAusser` + `nichtGesendet` (useMemo) — sous AUS `nichtGesendet = new Map()` ; `ngS` ; `<NichtGesendetMarke grund={ngS}/>` ; `<PlanSendenZeile … ausser={planAusser} pruefung={vw.urlaubFreigabenStand…}/>` (passés seulement sous EIN, sinon les props par défaut).
+7. Rückgängig (zellNamenImText) : boucle sur les noms de cellule sous EIN.
+8. Écran WhatsApp : `eins` personenKanon sous EIN ; `useErinnerungenWoche`, `useWaOhne()` (sans lecture sous AUS) ; curSent / nSent / sent par waPersonGesendet sous EIN ; `gesendet` par waGesendet sous EIN ; `<WaZeileHinweis …/>` (rien sous AUS) ; antwort/alleSchichten sous le nom de CELLULE sous EIN.
+9. MaPlan : `me = meineFiche(…)` sous EIN (maByName sous AUS) ; `eins` par istMeineSchicht sous EIN ; `useBestaetigung(week,name,{ausser,maId:maeClientAn()?(me&&me.id||null):null,onLegacy:(alleGruen,zelle)=>{` ; `const k=wKey(week.tag,zelle||name)` (zelle undefined sous AUS → name) ; épingle n303 (alleGruen(?:,zelle)?) avec OUI M4 (dossier M5).
+Bancs à verdir ensuite : d1 ③×2, d3 ②, d5-push ②, lot-letzte-erinnerung, m3 MaPlan, tour10 MJ1, tour2a ×2, tour3 R1, tour4 P1+P3, tour5 B1×2 (recaler leurs textes sur la forme sous clé, sans rien retirer) ; puis plan-als-bild (version du lot ou du 38 selon la forme), lecteurs App.jsx (4 bis complet), nav, contrôle visuel.
