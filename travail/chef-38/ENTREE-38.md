@@ -21,6 +21,8 @@ Règle : rien n'est oublié au 38. Une ligne par lot : porteur | tête | état |
 | a2-plan 14 | M2.a2-plan (non archivée, code la faute 14) | ? | → 38 | décision a2-plan ; FAUTE 09 : question au propriétaire |
 | a2-partiels 06 | M2.a2-partiels | ? | → 38 | casse liens ⑧ ; règle PR-ma-f-06 n°116 |
 | A2-partiels mineures | M2.a2-partiels | @12a982274a | → 38, RENDU …fjk1 reçu | 0 rouge neuf ; 124 nav en attente |
+| G20 correctif t12 @9329e34740 | M1.ba-20 | @9329e34740 | → 38 | NON sur la tête du 37 (déjà corrigé par 5d19e0c919) |
+| a2-durch-fix (wagon sorti du 37) | M2.a2-durch | min4 | → 38 | revert du seul commit 794193d760 ou du wagon entier ; 03 sous AUS, banc EIN + it AUS inchangé |
 | a2-durch (13, w65b Gesehen, 14, 20, 35) | M2.a2-durch | min3 @6a976de877 | → 38 | OUI M1 08:21Z au 38 ; AUS ketten.ja_an_ersatz, anforderungen.antwort_vor_ort, ketten.vorbereitet_nicht_laeuft, abschluss.laufender_monat_zu ; 35 : texte + OUI d'épingle anfragen-premium.test.jsx:83 |
 | a2-modules mineures | sans porteur (a2-modules archivée) | @ebd47be25b sur sa branche | → 38 | chef-38 les prend ; RENDU 4 bis 2421, 0 rouge neuf |
 | a2-ma ajout | M1.a2-ma | @11ea25aa2a | → 38 | |
