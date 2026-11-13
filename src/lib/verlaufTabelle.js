@@ -160,7 +160,9 @@ export function tabelleLesen(arg = {}) {
   const k = JSON.stringify([domaene, von, bis, ref, max]);
   let p = LESEN_IM_FLUG.get(k);
   if (!p) {
-    p = tabelleLesenRoh({ domaene, von, bis, ref, max });
+    // W1-37 (M3.vitesse, 13.11) : au Wochenplan, la Marke (verlaufListe(), domaine null) et PlanEdit (verlaufListe("plan")) partent dans le même montage : un domaine précis se prend dans la lecture LARGE en vol (même fenêtre, sans ref), filtrée ici comme le serveur le fait (domaene ≠ "app" : seul « app » porte un domaene_roh) ; coupée (abgeschnitten) ou en échec : sa propre lecture, comme avant
+    const breit = domaene != null && domaene !== "app" && ref == null ? LESEN_IM_FLUG.get(JSON.stringify([null, von, bis, null, max])) : null;
+    p = breit ? breit.then((r) => (r.abgeschnitten ? tabelleLesenRoh({ domaene, von, bis, ref, max }) : { eintraege: r.eintraege.filter((e) => e.domaene === domaene), abgeschnitten: false }), () => tabelleLesenRoh({ domaene, von, bis, ref, max })) : tabelleLesenRoh({ domaene, von, bis, ref, max });
     LESEN_IM_FLUG.set(k, p);
     const weg = () => { if (LESEN_IM_FLUG.get(k) === p) LESEN_IM_FLUG.delete(k); };
     p.then(weg, weg);

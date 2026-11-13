@@ -12,8 +12,7 @@ Base : a/train36-1112 @ee18deeb2c (36 figé). Branche NEUVE m3/vitesse-w1-37-111
 
 ## Correction (src/lib/verlaufTabelle.js)
 - l.215 (jeton M2 …gk11) : `liveGrenze` arrondie à la minute (les deux lecteurs ont la même borne).
-- l.162-166 (`tabelleLesen`), EXTENSION DEMANDÉE à M2 (…c2bj) : un domaine précis se prend dans la lecture LARGE en vol (même fenêtre, sans ref) et se filtre comme le serveur. SQL 20261103177500 : `domaene = p OR domaene_roh = p`, rendu `coalesce(domaene_roh, domaene)`. Seules les lignes « app » portent un `domaene_roh`, donc « app » est exclu. Lecture large coupée (> 5000) ou en échec : sa propre lecture, comme avant. Pas de cache.
-- Patch complet : docs/m3-vitesse-w1-37/W1-37-verlaufTabelle.patch.
+- l.162-166 (`tabelleLesen`), extension du jeton accordée par M2 (…i8do) : un domaine précis se prend dans la lecture LARGE en vol (même fenêtre, sans ref) et se filtre comme le serveur. SQL 20261103177500 : `domaene = p OR domaene_roh = p`, rendu `coalesce(domaene_roh, domaene)`. Seules les lignes « app » portent un `domaene_roh`, donc « app » est exclu. Lecture large coupée (> 5000) ou en échec : sa propre lecture, comme avant. Pas de cache.
 
 ## Bancs (node, env -u, filtre-transitif)
 - src/__tests__/m3-vitesse-w1-37/wochenplan-zwei-leser.test.js : serveur doublé qui filtre et pagine comme le SQL. Sur le 36 : ROUGE `[null, "plan"]`. Avec l.215 seule : ROUGE pareil (c'est le résultat de preuves-36). Avec l.215 + l.162-166 : VERT 4/4 (« plan » = sa propre lecture ; large coupée ; large en échec ; « app »).
@@ -21,7 +20,9 @@ Base : a/train36-1112 @ee18deeb2c (36 figé). Branche NEUVE m3/vitesse-w1-37-111
 - verlauf-lohn-maske-unveraendert-pglite.test.js (masque de paie 431350, qui est dans le 36) : VERT 3/3.
 - Navigateur : wochenplan-verlauf-seite-nav.test.js, sautée sans M3_NAV=1 ; scripts/r33/boot-bank/bank.mjs --vite-dev (repris de m3/perf-mesure-1111).
 
-## POINT D'ARRÊT (13.11, 03:02Z)
-- Fait : cause, banc rouge → vert, demande d'extension du jeton.
-- En cours : la branche porte l.215 seule ; les l.162-166 attendent l'extension (patch à part).
-- Prochaine étape : extension → commit l.162-166 ; lecteurs + bancs exigés du 37 (TRAIN37-COMMUN.md) ; remise W2 à M1.ba-17.
+- Masque de paie (condition de l'extension) : src/__tests__/m2-verlauf-lohn-1112 (431350) et src/__tests__/m2-431410-1112 (431410) VERTS avec la correction (21/21 avec mes bancs, puis 11/11).
+
+## POINT D'ARRÊT (13.11, 03:08Z)
+- Fait : cause, banc rouge → vert, l.215 + l.162-166 posées (jetons …gk11 et …i8do), masque vert.
+- En cours : remise W2 (bancs de paie sans/avec patch, branche m3/vitesse-w2-37-1112).
+- Prochaine étape : bancs exigés du 37 sous le piège (TRAIN37-COMMUN.md) : lecteurs de verlaufTabelle.js, balayage-62, ensemble fixe ; puis RENDU à M2 et M3.
