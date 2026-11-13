@@ -2008,7 +2008,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
 
   // Une adresse de chantier dans les Stammdaten n'a plus de raison de vivre
   // lorsque ce chantier n'existe plus dans l'Einsatzplanung.
-  const stammdaten = lese("app:stammdaten", {}); const adresseBehalten = adresseNurRechtGesperrt();   // L-REFUS-6 · W4 : sans baustellen.adresse_bearbeiten sous EIN de stammdaten.adresse_nur_recht, l'adresse reste (le serveur la refuserait : 42501, tout le lot tombait)
+  const stammdaten = lese("app:stammdaten", {}); const adresseBehalten = adresseNurRechtGesperrt({ drole });   // L-REFUS-6 · W4 : sans baustellen.adresse_bearbeiten sous EIN de stammdaten.adresse_nur_recht, l'adresse reste (le serveur la refuserait : 42501, tout le lot tombait)
   const baustellenAdr = Object.fromEntries(Object.entries(stammdaten?.baustellenAdr || {})
     .filter(([name]) => adresseBehalten || !istBaustelle(name, plan)));
   // ============================================================
@@ -3174,12 +3174,16 @@ export function auditIdFrei(liste, id) {
 //  Ajouté en fin de module : les lignes du haut sont citées par numéro (lauf4/liens ⑦, preuve gf-c-12).
 // ============================================================
 export const ADRESSE_NUR_RECHT_SCHALTER = "stammdaten.adresse_nur_recht";
-export function adresseNurRechtGesperrt({ karte = null, darf = null } = {}) {
+// FAUTE-A2-droits-01 (13.11.2026) : le droit se juge sur le profil de la SESSION (celui de la cascade :
+// `drole` déclaré, sinon verlaufAkteur().drole — kaskadeRolle, l.130), comme les autres portes. Avant :
+// hatRecht(name) sans profil = profil AKTUELL de lib/rechte.js, que rien ne pose → refus pour TOUS sous EIN.
+// Aucun profil connu : pas de droit (l'adresse reste, comme sans le droit). Sous AUS : inchangé, mot pour mot.
+export function adresseNurRechtGesperrt({ karte = null, darf = null, drole = null } = {}) {
   let k = karte;
   if (!k) { try { k = readFromKarte(); } catch { k = {}; } }
   if (!k || k[ADRESSE_NUR_RECHT_SCHALTER] !== "ein") return false;
   let recht = darf;
-  if (typeof recht !== "boolean") { try { recht = hatRecht("baustellen.adresse_bearbeiten"); } catch { recht = true; } }
+  if (typeof recht !== "boolean") { const d = kaskadeRolle(drole); try { recht = !!d && hatRecht("baustellen.adresse_bearbeiten", d); } catch { recht = true; } }
   return !recht;
 }
 import { readFromKarte } from "../data/backendFlag.js";   // L-REFUS-6 · W4 : import en bas — les lignes du haut sont citées par numéro
