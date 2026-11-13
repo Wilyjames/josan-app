@@ -530,11 +530,6 @@
       "koerper:app_state_still_normwerte(p_gk text)",
       "koerper:app_state_still_zusaetze(p_alt jsonb, p_neu jsonb, p_pfad text, p_muster text)"
     ],
-    "20261112418450": [
-      "funktion:abwesenheit_aenderung_nach_genehmigung_an()",
-      "koerper:abwesenheit_aenderung_nach_genehmigung_an()",
-      "koerper:app_state_antraege_ma_garde()"
-    ],
     "20261112418540": [
       "funktion:app_state_foto_eigen_trg()",
       "funktion:chantier_foto_eigen_an()",
@@ -1117,6 +1112,17 @@
       "koerper:dokumente_ketten_der_ids(p_ids text[])",
       "koerper:dokumente_ma_koepfe_lesen()",
       "koerper:dokumente_ma_wurzeln_schluessel(p_key text, p_wurzeln text[], p_demo boolean)"
+    ],
+    "20261113432610": [
+      "funktion:arbzg_ausnahme_setzen_ref(p_ma_ref text, p_datum date, p_grund text, p_rechtsgrundlage text)",
+      "funktion:arbzg_ausnahmen_tage(p_von date, p_bis date)",
+      "koerper:arbzg_ausnahme_setzen_ref(p_ma_ref text, p_datum date, p_grund text, p_rechtsgrundlage text)",
+      "koerper:arbzg_ausnahmen_tage(p_von date, p_bis date)"
+    ],
+    "20261112418450": [
+      "funktion:abwesenheit_aenderung_nach_genehmigung_an()",
+      "koerper:abwesenheit_aenderung_nach_genehmigung_an()",
+      "koerper:app_state_antraege_ma_garde()"
     ],
     "20261113432330": [
       "funktion:app_state_fuhrpark_schaden_garde()",
