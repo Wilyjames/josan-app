@@ -10,7 +10,7 @@ Règle : rien n'est oublié au 38. Une ligne par lot : porteur | tête | état |
 | C6 + preuve paie | M2.s-noms37 | @a5c64b3738 | → 38 | SELECT joués par M1 (c6/requetes.sql), sorties c6/c6-sorties.txt ; lauf4/liens paie = vrai rouge (2 portes d'écriture hors registre Gate Sweep), au 38 |
 | a2-droits mineures 02/04/05/06 | M2.a2-droits | ? | → 38 | |
 | A2-droits-03 | M2.s-droits37 / a2-droits | m2/s-droits03-37-1113 @18fa264373 | → 38 | partie 2 label par migration : OUI M1, numéro A.mig, sous AUS |
-| 432360 | M2.a2-droits | ? | → 38 | retirée de FILE-37 |
+| 432360 | M2.a2-droits | m2/a2-droits-verlauf-1113 @7c8cb15515 | → 38, RENDU vert (…x9sr, 09:11Z) | retirée de FILE-37 ; 4 bis 1815 md5 7e3e428a ; 0 rouge neuf ; nav 36/37 (p086 = ee18) ; ACCUSÉ chef-38 à faire (M1) |
 | A3-lib-07/09 | M1.a3-lib | ? | → 38 | |
 | A3-lib-13 machbarkeit | M1.a3-lib | @3165a92432 | → 38 | |
 | A3-01 | M1.a3-sql (veille, NON archivée) | @8884569c49 | → 38 | attend ses 69 bancs nav |
@@ -36,8 +36,12 @@ Règle : rien n'est oublié au 38. Une ligne par lot : porteur | tête | état |
 | koepfe P2 | — | — | → 38 | jamais accepté (DECISIONS 05:10Z) |
 | smart-ki (s-ki37) | M1.a3-lib (porteur depuis M1 09:06Z) | m2/s-ki37 @3af1091e43 | → 38 | passation s-ki37 ; RENDU 2 ≈ 10:30Z non tenu |
 | s-wagons37b : decor-colonnes, T40 ét.1-2, km-kopfzahl v2 | M2.s-wagons37b | @ca94bc5303 | → 38 | RENDU ≈ 09:40Z |
-| fileindex Dispo 432350 | M1.ba-24 | @032f92d0c0 | → 38 | RENDU vu 08:46Z |
+| fileindex Dispo 432350 | M1.ba-24 | m1/ba-24-fileindex-dispo-37-1113 @032f92d0c0 (contient A2' @a83815d7d6) | → 38, RENDU vert (…hu9l, 08:46Z) | 4 bis 4638 md5 73093d81 ; 0 rouge neuf ; nav 71/73 = ee18 sur @016fb38407, repasse demandée (…4csr) ; OUI technique A.mig ; ACCUSÉ chef-38 à faire (M1) |
 | piste ma-l-04 −2 (KraftstoffEinstieg → geteilt-ma) | M1.ba-24 / s-secu37 | ? | → 38 | pour tenir 140 assets si besoin |
 
 ## PAS au 38
 - lnp3 (M3-L13 LN papier phase 3) = EXPRESS n° 2 (RENDU visé 09:30Z, par-dessus 5899d6dff3) ; Rechnungsausgang v5 (M3) = EXPRESS n° 3. OUI M1.
+
+## Mise à jour M1.ba-24 (pour chef-38), 09:45Z
+- Merges à blanc de 26 têtes sur a/train37-1113 @b003a4f881 : travail/chef-38/ORDRE-38.md (conflits listés, non résolus ; numéros < 432400 à trancher par A.mig).
+- Inbox M2.chef-38 : 2 RENDUs NON accusés (…x9sr a2-droits, …hu9l fileindex) — M1.ba-24 ne peut pas accuser sous l'adresse M2.chef-38.
