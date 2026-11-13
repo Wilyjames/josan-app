@@ -62,6 +62,7 @@
 -- ROLLBACK :
 --   drop trigger if exists trg_12_fuelreq_rueckzahlung_genehmigt on public.app_state;
 --   drop function if exists public.kraftstoff_rueckzahlung_genehmigt_pruefen();
+--   puis select public.dokumente_probe_wachen_angleichen();  (retire le jumeau probe_*)
 -- =============================================================================
 
 create or replace function public.kraftstoff_rueckzahlung_genehmigt_pruefen()
@@ -138,3 +139,13 @@ create trigger trg_12_fuelreq_rueckzahlung_genehmigt
   before insert or update on public.app_state
   for each row when (new.key in ('state:fuelreq', 'demo:state:fuelreq'))
   execute function public.kraftstoff_rueckzahlung_genehmigt_pruefen();
+
+-- La sonde de dokumente_wache_probe suit les déclencheurs BEFORE d'app_state (jumeau probe_trg_12_fuelreq_*),
+-- comme 20261113432270 (lot B, dokumente_probe_paritaet).
+do $do$
+begin
+  if to_regprocedure('public.dokumente_probe_wachen_angleichen()') is not null then
+    perform public.dokumente_probe_wachen_angleichen();
+  end if;
+end
+$do$;
