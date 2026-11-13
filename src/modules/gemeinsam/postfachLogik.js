@@ -1,7 +1,7 @@
 // ============================================================
 //  WORTLAUT 525 ② ③ (09.10.2026) — LA COQUE COMMUNE DU POSTFACH.
 //  « il doit egalement avoir un lohnpostfach , un unterkunftpoßfach , bref
-//  chaque profil doit avoir un postfach » (Wilfrid, CEO). Concept :
+//  chaque profil doit avoir un postfach » (Proprietaire, CEO). Concept :
 //  docs/KONZEPT-POSTFACH-PRO-PROFIL-2026-10-09.md §3 (une seule coque,
 //  déclinée par domaine ; un domaine DÉCLARE ses sources, il n'écrit pas
 //  d'écran de boîte).
@@ -23,7 +23,7 @@ export const DRINGLICHKEIT_WORT = Object.freeze({
 });
 const RANG = { ueberfaellig: 0, heute: 1, diese_woche: 2, spaeter: 3, ohne_frist: 4 };
 
-const tag = (x) => (/^\d{4}-\d{2}-\d{2}/.test(String(x || "")) ? String(x).slice(0, 10) : null);
+import { berlinTag } from "../../lib/dates.js"; const tag = (x) => { const s = String(x || ""); if (!/^\d{4}-\d{2}-\d{2}/.test(s)) return null; return /^\d{4}-\d{2}-\d{2}T\d{2}:/.test(s) ? (berlinTag(s) || s.slice(0, 10)) : s.slice(0, 10); };   // FAUTE-A2-partiels-15 (13.11) : un horodatage se range au jour de BERLIN (dates.js berlinTag), pas au jour UTC — un dépôt du 01.11 à 00:30 n'est plus « 10.2026 »
 const plusTage = (iso, n) => { const d = new Date(iso + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 
 /** Une source qui a répondu. */

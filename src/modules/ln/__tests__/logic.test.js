@@ -272,7 +272,7 @@ describe("responsabilité LN (Wortlaut 24.07)", () => {
 // ============================================================
 describe("Wortlaut 55 — seul Storniert sort du circuit LN", () => {
   it("lnRelevant : Ausfall bezahlt/unbezahlt/offen dedans, Storniert dehors", () => {
-    // 07.11 ln-nur-bestaetigt (recalage nommé, décision Wilfrid B w1zj) : l'Ausfall n'est pas travaillée → plus de LN.
+    // 07.11 ln-nur-bestaetigt (recalage nommé, décision Proprietaire B w1zj) : l'Ausfall n'est pas travaillée → plus de LN.
     const w = (st, zaehlt) => ({ status: st, wirk: { zaehlt } });
     expect(lnRelevant(w("", true)), "Schicht normale").toBe(true);
     expect(lnRelevant(w("Erfolgreich", true))).toBe(true);
@@ -290,7 +290,7 @@ describe("Wortlaut 55 — seul Storniert sort du circuit LN", () => {
     b2.titles[3] = "Homburg";
     b2.days[3] = { ...b2.days[3], uhrzeit: "08:00-16:00", kunde: "Fwd", status: "Ausfallschicht unbezahlt" };
     b2.pers[0].perDay[3] = { funktion: "150 SA", gemeldet: "Ben", abgerechnet: "", auto: "" };
-    // 07.11 ln-nur-bestaetigt (recalage nommé, décision Wilfrid B w1zj) : l'Ausfall n'est plus demandée ; elle se lit « nicht möglich » avec sa raison.
+    // 07.11 ln-nur-bestaetigt (recalage nommé, décision Proprietaire B w1zj) : l'Ausfall n'est plus demandée ; elle se lit « nicht möglich » avec sa raison.
     const liste = sakraSchichten(data, "Ben");
     expect(liste.some((s) => s.status === "Ausfallschicht unbezahlt"),
       "l'Ausfall unbezahlt n'est plus demandée au Sakra").toBe(false);

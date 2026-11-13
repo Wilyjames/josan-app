@@ -33,7 +33,7 @@
 //  demanderait une empreinte au lieu du code en clair — or un PIN a
 //  quatre chiffres se retrouve par force brute hors ligne quelle que
 //  soit l'empreinte, et `crypto.subtle` n'existe pas toujours sur une
-//  page ouverte en file://. Ce choix-la revient a Wilfrid ; il est ecrit
+//  page ouverte en file://. Ce choix-la revient a Proprietaire ; il est ecrit
 //  dans RAPPORT-L01.md avec le moyen de revenir en arriere en une ligne.
 // ============================================================
 

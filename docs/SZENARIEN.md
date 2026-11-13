@@ -358,22 +358,22 @@ décision porte **nom + date**.
 
 ## B — « Le Sakra qui ne répond pas »
 1. Le chantier « Speyer Bf » n'a pas de LN depuis 9 jours.
-2. Le LN-Management **réclame** au Sakra (Franck).
-3. Franck est **notifié**, la réclamation apparaît dans ses Anträge.
+2. Le LN-Management **réclame** au Sakra (Fabian).
+3. Fabian est **notifié**, la réclamation apparaît dans ses Anträge.
 4. 3 jours sans réponse → **relance**.
-5. Franck dépose enfin un LN — mais **pour le mauvais jour**.
+5. Fabian dépose enfin un LN — mais **pour le mauvais jour**.
 6. Le LN-Management le **réaffecte** au bon jour.
-7. Il **accepte** → coche posée, Franck notifié.
+7. Il **accepte** → coche posée, Fabian notifié.
 8. La facture arrive : elle couvre **Speyer Bf du 20 au 24**.
 9. Il affecte la facture à **tous** les chantiers de la période portant la même
    A-Nummer.
 10. Le Baustellen-Postfach de Speyer montre : LN ✓, facture ✓, Tankbelege,
     matériel.
 11. Le Statistiker voit la **recette** et peut calculer la rentabilité.
-12. Un 2ᵉ LN arrive de Franck pour le même jour → **doublon** à traiter.
+12. Un 2ᵉ LN arrive de Fabian pour le même jour → **doublon** à traiter.
 13. Le LN-Management le **supprime**, avec trace.
 
-**Bilan de vérité** — Franck reçoit ③, ④ et ⑦ · la réaffectation de ⑥ ne crée
+**Bilan de vérité** — Fabian reçoit ③, ④ et ⑦ · la réaffectation de ⑥ ne crée
 **pas** un second LN · après ⑨, les 4 chantiers portent la facture et **un seul**
 montant est compté en recette (pas 4 fois) · la suppression de ⑬ laisse une trace
 et ne retire **pas** la coche du LN valide.

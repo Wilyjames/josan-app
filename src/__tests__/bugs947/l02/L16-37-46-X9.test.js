@@ -342,7 +342,7 @@ describe("X9 — `josan_demo` ne survit plus a la deconnexion", () => {
   });
 
   it("la sortie reste LOCALE — « Abmelden » n'est pas une sortie globale", () => {
-    // Decision de Wilfrid du 24.09, gardee par
+    // Decision de Proprietaire du 24.09, gardee par
     // src/__tests__/abmelden-nur-dieses-geraet.test.js : on ne l'abime pas
     // en reparant le nettoyage.
     expect(GATE).toContain('supabase.auth.signOut({ scope: "local" })');

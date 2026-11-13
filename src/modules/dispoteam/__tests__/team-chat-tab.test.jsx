@@ -95,7 +95,7 @@ describe("Team · l'onglet (modus tab)", () => {
   });
 });
 
-describe("Team · le bandeau des notifications (règle de Wilfrid, 07.11)", () => {
+describe("Team · le bandeau des notifications (règle de Proprietaire, 07.11)", () => {
   it("visible SEULEMENT tant qu'elles sont désactivées ; une fois actives, plus rien", () => {
     const sicht = Object.fromEntries(["inaktiv", "verweigert", "aktiv", "nicht_unterstuetzt", "kein_sw", "nicht_bereit", null].map((s) => [String(s), Modern.teamPushHinweisSichtbar(s)]));
     expect(sicht).toEqual({ inaktiv: true, verweigert: true, aktiv: false, nicht_unterstuetzt: false, kein_sw: false, nicht_bereit: false, null: false });
@@ -116,7 +116,7 @@ describe("Team · le bandeau des notifications (règle de Wilfrid, 07.11)", () =
 describe("Team · ce que la phase 1 ne fait PAS", () => {
   const SRC = join(process.cwd(), "src/modules/dispoteam");
   const lire = (f) => readFileSync(join(SRC, f), "utf8");
-  it("aucune invite push dans Dispo-Team (retrait de Wilfrid), aucun innerHTML", () => {
+  it("aucune invite push dans Dispo-Team (retrait de Proprietaire), aucun innerHTML", () => {
     for (const f of ["components/TeamChat.jsx", "components/TeamPushHinweis.jsx", "components/DispoTeamPanel.jsx"]) {
       expect(lire(f), f + " (même règle que push-einladung-team-m1 : le mot n'y figure pas)").not.toMatch(/PushEinladung/);
       expect(lire(f), f).not.toMatch(/dangerouslySetInnerHTML/);

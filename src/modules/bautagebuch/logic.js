@@ -7,7 +7,7 @@
 //     APRÈS validation du bureau, qui choisit élément par élément ;
 //   ③ (A) une Behinderung saisie part d'office comme Meldung à l'Einsatzleitung.
 //
-//  Le serveur (migration 20261113432260) juge tout : qui écrit, quelle Baustelle (lue dans le
+//  Le serveur (migration 20261113432760) juge tout : qui écrit, quelle Baustelle (lue dans le
 //  plan), la forme. Les mots ci-dessous sont ceux du serveur, pour que l'écran dise la même
 //  chose AVANT l'envoi — et surtout hors ligne, où le serveur ne répond pas.
 // ============================================================

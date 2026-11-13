@@ -10,7 +10,7 @@ metadata:
 
 `app:ui` part par `sSet`, donc dans le magasin **partagé**, exactement comme les semaines ou les Stammdaten. Tout ce qu'on y écrit s'impose à **tous les comptes** à leur prochaine lecture. La clef date d'un temps où l'app n'avait qu'un utilisateur, et personne ne s'en était aperçu.
 
-Décision de Wilfrid le 12.09.2026 : « la sélection de la taille ou de la fonte ne doit agir que sur la session locale », puis « mais l'admin, de son profil, peut setzen la fonte standard qui s'impose à tout le monde ». D'où **trois étages**, du plus faible au plus fort :
+Décision de Proprietaire le 12.09.2026 : « la sélection de la taille ou de la fonte ne doit agir que sur la session locale », puis « mais l'admin, de son profil, peut setzen la fonte standard qui s'impose à tout le monde ». D'où **trois étages**, du plus faible au plus fort :
 
 1. les valeurs de la maison (100 %, police « Standard ») ;
 2. le **standard** posé par le profil `master` seul, dans Mein Konto, rangé dans `app:ui.standard` (langue, police, taille) — le seul réglage d'affichage qui voyage encore ;
@@ -20,6 +20,6 @@ Les fonctions sont dans `src/lib/ui-schrift.js` : `ohneAnzeige` (ce qui a le dro
 
 **Pourquoi :** un réglage d'affichage est personnel ; le faire voyager transforme une préférence en décision d'entreprise, à l'insu de tout le monde.
 
-La **langue** a suivi quelques heures plus tard, le même 12.09.2026, sur décision de Wilfrid (« la langue se change aussi localement », puis « seul le master peut changer ces détails pour toute l'app ») : elle est personnelle, et le master en pose le standard. Le **thème** n'a pas de standard, clair ou sombre ne se décide pas pour autrui. La langue d'un salarié reste celle de son dossier (`stammdaten.sprache`), qui l'emporte dans son portail.
+La **langue** a suivi quelques heures plus tard, le même 12.09.2026, sur décision de Proprietaire (« la langue se change aussi localement », puis « seul le master peut changer ces détails pour toute l'app ») : elle est personnelle, et le master en pose le standard. Le **thème** n'a pas de standard, clair ou sombre ne se décide pas pour autrui. La langue d'un salarié reste celle de son dossier (`stammdaten.sprache`), qui l'emporte dans son portail.
 
 **Comment l'appliquer :** avant d'ajouter un champ à `app:ui`, demander « est-ce que cela doit s'imposer à tous ? ». Si non, il va dans `josan:anzeige`. Garde : `n439` ⑪ à ⑮ ; preuve à l'écran par le pupitre, deux profils et deux navigateurs, recette `rz-anzeige-lokal` (voir [[sonde-efface-sa-propre-preuve]]). Voir [[banc-nest-pas-navigateur]] et [[correctif-non-deploye]].

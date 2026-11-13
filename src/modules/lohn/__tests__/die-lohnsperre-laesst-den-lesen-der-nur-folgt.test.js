@@ -1,6 +1,6 @@
 // ============================================================
 //  Q23 — LA SERRURE DE LA PAIE LAISSE LIRE CELUI QUI NE FAIT QUE SUIVRE.
-//  Décision de Wilfrid, 02.09.2026.
+//  Décision de Proprietaire, 02.09.2026.
 //
 //  Le Bloc 15 (mission 48) du Wortlaut dit mot pour mot : « Le suivi doit être
 //  accessible au : Lohnmanager ; Einsatzleiter ; Geschäftsführer ; Admin. »

@@ -35,7 +35,7 @@ import { geplanteSchicht } from "../../../lib/woche.js";
 import { grussFuer } from "../../../lib/assistent/lesart.js";
 
 const lies = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
-const APP = lies("../../../legacy/App.jsx");
+const APP = quelle();
 const BOARD = lies("../components/UnbestaetigtBoard.jsx");
 const DF = lies("../../durchfuehrung/components/DurchfuehrungBoard.jsx");
 
@@ -139,6 +139,7 @@ import { MEM, setDemo, sGet } from "../../../lib/storage.js";
 import { zugriffVerweigert, EVENTLOG_KEY } from "../../../lib/verlauf.js";
 import { nachtragKandidaten, zahlDe } from "../../projekte/logic.js";
 import { nachtragErkennen } from "../../projekte/nachtrag.js";
+import { quelle } from "../../../__tests__/_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 describe("W3b · un refus simultané s'écrit UNE fois, et les heures se lisent en allemand", () => {
   it("trente refus identiques dans la même minute → une seule ligne au Verlauf", async () => {

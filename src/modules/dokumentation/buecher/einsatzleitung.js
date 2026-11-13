@@ -2,7 +2,7 @@
 //  LE BAUTAGEBUCH — la Baustellen-Chronik de l'Einsatzleitung (12.09.2026).
 //  Pur : aucune I/O.
 //
-//  ORDRE DE WILFRID (Wortlaut 195) : « pour l'Einsatzleitung je veux la
+//  ORDRE DE PROPRIETAIRE (Wortlaut 195) : « pour l'Einsatzleitung je veux la
 //  documentation de tout ce qui s'est fait au chantier avec tout ce qui a été
 //  planifié ». Concept §4.1 : l'objet est la Baustelle, puis le jour ; chaque
 //  Schicht se raconte sur UNE ligne, de bout en bout : Geplant · Zusage ·
@@ -560,7 +560,7 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
     ...(kunde ? [] : [{ label: "Zusagen offen", wert: zaehler.zusageOffen }]),
   ];
   // ============================================================
-  //  12.09.2026, ORDRE DE WILFRID — LA RÈGLE NE SORT PAS DANS LA PIÈCE.
+  //  12.09.2026, ORDRE DE PROPRIETAIRE — LA RÈGLE NE SORT PAS DANS LA PIÈCE.
   //  « Sur la documentation de l'Einsatzleitung, ça ne doit pas sortir sur le
   //  document PDF ou sur un commentaire que tu as pris le nom dans la colonne
   //  "abgerechnet als". » Le document nomme les hommes, un point ; il

@@ -14,12 +14,12 @@ import { tt } from "../../../i18n.js";
 import { lesbar } from "../../../lib/farbeLesbar.js";
 import { euroTausend as euro, euroOderStrich } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
 import { C } from "../../../styles.js"; import { leseZustand } from "../../../lib/leseZustand.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import { useLeseFehler, quelleNeuLaden } from "../../../lib/leseFehlerHook.js";
-// 04.09.2026 — RÈGLE (1) DE WILFRID (13 h 30) : « avant un acte qui peut être
+// 04.09.2026 — RÈGLE (1) DE PROPRIETAIRE (13 h 30) : « avant un acte qui peut être
 // très important, on doit demander si elle est sûre ET dire que c'est
 // irréversible ». Fermer un mois de paie est l'exemple que la règle cite mot
 // pour mot, et le module `abschluss` n'importait même pas `frage` (audit
 // bestaetigung-kacheln A1-2, § E point 2). Il l'importe maintenant.
-import { frage } from "../../../lib/frage.js"; import { logEreignis } from "../../../lib/verlauf.js"; import { lohnAusgleich, abschlussVorher } from "../../lohn/lohnAusgleich.js";   // LN-ABGLEICH : bereits ausgezahlt / Ausgleich
+import { frage } from "../../../lib/frage.js"; import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js"; import { lohnAusgleich, abschlussVorher } from "../../lohn/lohnAusgleich.js";   // LN-ABGLEICH : bereits ausgezahlt / Ausgleich
 import { rechteDienst } from "../../../lib/dienste.js";
 import "./monatZiele.css";   // M3.css-cibles-app (12.11.2026, wagon W7) : flèches ‹ › du mois ≥ 44 px en tactile
 import { DROLE_LABEL, schreibRollen } from "../../../lib/roles.js"; import { wiederOeffnenText, grundBeiErzwungen, schliessenNotiz, nurEinmal, feldFuerMonat, verlaufWarnung, nachRefus } from "../dialogTexte.js";   // 17-M1/M2/M3
@@ -71,15 +71,15 @@ const ZIEL = {
   klaerung: { wo: "Klärungen" },
 };
 
-// 03.09.2026 — WILFRID TRANCHE (Q30). La trace de cloture nommait DEUX profils
+// 03.09.2026 — PROPRIETAIRE TRANCHE (Q30). La trace de cloture nommait DEUX profils
 // en dur : « Lohnbuchhaltung » si le profil etait lohn, « Geschaeftsfuehrung »
 // sinon. Depuis que la matrice est reglable, d autres profils franchissent la
 // porte — et le journal les rangeait tous sous un nom qui n etait pas le leur.
 // La table des libelles en connait quatorze : on ecrit celui qui a agi.
-const akteurName = (drole) => tt(DROLE_LABEL[drole] || "Geschäftsführung");
+const akteurName = (drole) => akteurPerson(verlaufAkteur()) || tt(DROLE_LABEL[drole] || "Geschäftsführung");   // FAUTE-A2-partiels-28 (13.11) : geschlossenVon / wiedergeoeffnetVon portent la PERSONNE de la session (« mit deinem Namen ») ; le libellé du rôle seulement à défaut
 
 export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, drole, toast, goto,
-  // 02.09.2026 — decision de Wilfrid, les 245 : la surcharge de la matrice
+  // 02.09.2026 — decision de Proprietaire, les 245 : la surcharge de la matrice
   // (`stammdaten.schreibrechte`) entre par la porte, comme au Wochenplan
   // (App.jsx) et au Fuhrpark. Tant que l'écran parent ne la passe pas, `null`
   // = la règle standard : le comportement d'aujourd'hui, inchangé.
@@ -115,7 +115,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
   // §14.2 — fermer un mois est un droit comme un autre : il se lit et se
   // regle dans la matrice, il ne se recopie pas dans un composant.
   //
-  // 02.09.2026 — decision de Wilfrid, les 245 : l'écran LIT LE RÉGLAGE.
+  // 02.09.2026 — decision de Proprietaire, les 245 : l'écran LIT LE RÉGLAGE.
   // L'ancienne règle — `rechteDienst.darf("abschluss", drole || "")`, sans le
   // troisième argument — remplacée ici : elle rendait la matrice réglable
   // pour rien. La GF ajoutait la Verwaltung au domaine, l'écran gardait le
@@ -214,7 +214,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
   // ============================================================
   //  05.09.2026, S79 — ROUVRIR UN MOIS DE PAIE SE DEMANDE AUSSI.
   //
-  //  La clôture pose la question depuis le 04.09 (règle (1) de Wilfrid) ; la
+  //  La clôture pose la question depuis le 04.09 (règle (1) de Proprietaire) ; la
   //  RÉOUVERTURE, elle, partait au premier clic sur « Öffnen ». C'est pourtant
   //  le geste qui DÉVERROUILLE les heures, les taux et les suppléments de tout
   //  un mois pour tous les hommes — et depuis ce jour la porte est atteignable

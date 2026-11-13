@@ -163,7 +163,7 @@ describe("T48 · Bautagebuch, le client", () => {
   it("⑥ les mots de l'écran sont ceux du serveur", async () => {
     const L = await import("../logic.js");
     const { readFileSync } = await import("node:fs");
-    const sql = readFileSync(new URL("../../../../supabase/migrations/20261113432260_t48_bautagebuch_eintrag.sql", import.meta.url), "utf8");
+    const sql = readFileSync(new URL("../../../../supabase/migrations/20261113432760_t48_bautagebuch_eintrag.sql", import.meta.url), "utf8");
     const faelle = [{ wetter: "Hagel" }, { temperatur: 99 }, { behinderungen: [{ id: "x", art: "sonstiges", text: " " }] },
       { maengel: [{ id: "x", text: "" }] }, { personal: [{ name: "" }] }, { maengel: [{ id: "x", text: "a" }, { id: "x", text: "b" }] }];
     for (const f of faelle) {

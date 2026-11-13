@@ -88,7 +88,7 @@ describe("train 4 · lot D — les rejeux restants, reconnus", () => {
 
   it("④ l'effacement des protocoles rejoué avec sa clef rend l'acte déjà fait", async () => {
     const { adminProtokolleLoeschen, dashboardResetAudit } = await import("../../lib/backup.js");
-    const a = { wer: "Wilfrid", grund: "LAUF 4, essai lot D", rolle: "master", clientRequestId: "lauf4:essai-prot" };
+    const a = { wer: "Proprietaire", grund: "LAUF 4, essai lot D", rolle: "master", clientRequestId: "lauf4:essai-prot" };
     const r1 = await adminProtokolleLoeschen(a);
     expect(r1.geloescht).toBe(true);
     const n1 = (await dashboardResetAudit()).length;
@@ -96,13 +96,13 @@ describe("train 4 · lot D — les rejeux restants, reconnus", () => {
     expect(r2.unveraendert).toBe(true);
     expect((await dashboardResetAudit()).length, "une seule entrée d'audit par acte").toBe(n1);
     // sans clef, le comportement d'hier : l'acte repart (appelant inconnu)
-    await adminProtokolleLoeschen({ wer: "Wilfrid", grund: "LAUF 4, essai lot D", rolle: "master" });
+    await adminProtokolleLoeschen({ wer: "Proprietaire", grund: "LAUF 4, essai lot D", rolle: "master" });
     expect((await dashboardResetAudit()).length).toBe(n1 + 1);
   });
 
   it("⑤ le reset des dashboards pareil : même clef, même acte", async () => {
     const { dashboardsZuruecksetzen, dashboardResetAudit } = await import("../../lib/backup.js");
-    const a = { wer: "Wilfrid", grund: "LAUF 4, essai lot D", rolle: "master", clientRequestId: "lauf4:essai-dash" };
+    const a = { wer: "Proprietaire", grund: "LAUF 4, essai lot D", rolle: "master", clientRequestId: "lauf4:essai-dash" };
     const r1 = await dashboardsZuruecksetzen(a);
     expect(r1.aktion).toBe("dashboards_zurueckgesetzt");
     const n1 = (await dashboardResetAudit()).length;
@@ -136,12 +136,12 @@ describe("train 4 · lot D — les rejeux restants, reconnus", () => {
     const { globalDemoAktivieren, globalDemoDeaktivieren } = await import("../../modules/demo/global.js");
     await S.sSet("state:msgs", { fils: [] });
     const [a, b] = await Promise.all([
-      globalDemoAktivieren("Wilfrid", "master"),
-      globalDemoAktivieren("Wilfrid", "master"),
+      globalDemoAktivieren("Proprietaire", "master"),
+      globalDemoAktivieren("Proprietaire", "master"),
     ]);
     // la même promesse sert les deux : même réponse, une seule photographie
     expect(JSON.stringify(a)).toBe(JSON.stringify(b));
-    await globalDemoDeaktivieren("Wilfrid", "master").catch(() => {});
+    await globalDemoDeaktivieren("Proprietaire", "master").catch(() => {});
   });
 
   it("⑨ le même décalage de Kasten ne se rejoue pas : la clef du formulaire tranche", async () => {

@@ -19,7 +19,7 @@
 //  CE QUI A ÉTÉ MESURÉ ICI (02.09) : les clés de `ROLE_TOPICS` contre celles de
 //  `DISPO_ALLOW`. Quatorze profils portent `msgs` ; douze seulement étaient
 //  nommés au catalogue. Deux manquaient — `unterkunft` et `fahrgemeinschaft` —
-//  ceux que la décision de Wilfrid du 08.08 a fait passer d'ÉCRANS partagés à
+//  ceux que la décision de Proprietaire du 08.08 a fait passer d'ÉCRANS partagés à
 //  MÉTIERS à part entière.
 //
 //  LE SCÉNARIO MESURÉ. La personne qui tient les logements ouvrait les
@@ -39,7 +39,7 @@
 //  matériel, ni les LN. Le repli n'a PAS bougé : il reste réservé au rôle
 //  inconnu, comme `audit.themen-leer` ④ l'exige.
 //
-//  LA PART QUI RESTE À WILFRID — et elle seule : DEUX sujets (comme
+//  LA PART QUI RESTE À PROPRIETAIRE — et elle seule : DEUX sujets (comme
 //  l'Einsatzleitung) ou ZÉRO (comme le Statistiker) ? Le banc ne mesure que ce
 //  qui n'est pas une opinion : un profil réel de la matrice doit être NOMMÉ au
 //  catalogue, et le repli des inconnus ne peut pas être « la porte grande

@@ -2,7 +2,7 @@
 //  DÉFAUT n°358 — L'EN-TÊTE REPLIÉ PORTE LA COULEUR DU PIRE, ET LE
 //  SCORE ENTEND LE DÉCLARÉ.
 //
-//  Wortlaut 167 (décision de Wilfrid, 26.08, verbatim « q12) a) c) ») :
+//  Wortlaut 167 (décision de Proprietaire, 26.08, verbatim « q12) a) c) ») :
 //  (a) l'en-tête d'un groupe replié hérite du MAXIMUM déclaré de ses
 //  items (kritisch > wichtig > info) ; (c) le score dynamique qui
 //  classe ENTEND la priorité déclarée — un wichtig déclaré ne pèse

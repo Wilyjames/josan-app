@@ -1,6 +1,6 @@
 # TEST-ULTIME — LES CHAÎNES TRANSVERSALES K1..K12
 
-Exigence de Wilfrid (15.08.2026, verbatim) : « tout les modules , tout les fonctions doiventetre tester ..surtout la transversalite..l impact d un module , un profil une fonction sur les autres fonction...donne moi des scenario qui utilise le maxi possible de module et de fonctions »
+Exigence de Proprietaire (15.08.2026, verbatim) : « tout les modules , tout les fonctions doiventetre tester ..surtout la transversalite..l impact d un module , un profil une fonction sur les autres fonction...donne moi des scenario qui utilise le maxi possible de module et de fonctions »
 
 Une chaîne n'est PAS une liste de tests par module : c'est UN SEUL fait métier qui traverse l'application de bout en bout, et le verdict se joue à CHAQUE CHARNIÈRE — l'endroit où un module confie sa valeur au suivant. Les trois familles de défauts (une porte de trop · une valeur que personne ne lit · un déclencheur manquant) vivent exactement là.
 

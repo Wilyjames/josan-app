@@ -1,6 +1,6 @@
 # Runbook · Schalter `doku:bautagebuch` — Bautagebuch der Baustelle (T48)
 
-12.11.2026. Migration `20261113432260_t48_bautagebuch_eintrag.sql`, Client `src/modules/bautagebuch/`.
+12.11.2026. Migration `20261113432760_t48_bautagebuch_eintrag.sql`, Client `src/modules/bautagebuch/`.
 Bänke: `src/modules/bautagebuch/__tests__/t48-bautagebuch-pglite.test.js` (Server, 7) und
 `t48-bautagebuch-client.test.jsx` (Client, 7).
 
@@ -28,7 +28,7 @@ Dokumentations-Leser fragt nicht; das Bautagebuch der Einsatzleitung ist Byte f�
 
 ## Einschalten
 
-Reihenfolge: Code in Produktion → Migration `20261113432260` Staging → Produktion → Schalter EIN → Beobachtung.
+Reihenfolge: Code in Produktion → Migration `20261113432760` Staging → Produktion → Schalter EIN → Beobachtung.
 Der Client verträgt jeden Zwischenstand: ohne Migration lehnt die RPC ab (404/42883), die Feuille zeigt den Grund
 und die Eingabe bleibt auf dem Bildschirm; ein Entwurf aus dem Funkloch wird beim Senden als „abgelehnt“ mit dem
 Grund auf dem Gerät gezeigt, nie stumm verworfen.

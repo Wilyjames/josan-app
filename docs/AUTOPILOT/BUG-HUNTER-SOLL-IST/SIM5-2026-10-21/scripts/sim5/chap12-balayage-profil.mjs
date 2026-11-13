@@ -1,6 +1,6 @@
 // ============================================================
 //  SIM5-2026-10-21 · TRAIN UNTERKUNFT · BALAYAGE COMPLET DU PROFIL
-//  p-rolle-unterkunft (ordre de Wilfrid, 22.10 14h30/14h45 : « chaque
+//  p-rolle-unterkunft (ordre de Proprietaire, 22.10 14h30/14h45 : « chaque
 //  module, chaque profil »).
 //
 //  Les 17 ecrans accordes a drole="unterkunft" (src/lib/roles.js:289,

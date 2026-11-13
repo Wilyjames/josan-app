@@ -1,7 +1,7 @@
 // ============================================================
 //  SIM5 · 24.10.2026 — LE TEAMLEITER VOIT TOUT, IL N'ECRIT QUE CHEZ LUI.
 //
-//  ORDRE DE WILFRID (24.10, Wortlaut integral) : « modifie les droits du
+//  ORDRE DE PROPRIETAIRE (24.10, Wortlaut integral) : « modifie les droits du
 //  teamleiter... tout ce dont il a acces qui n est pas de son travail il doit
 //  juste voir sans pouvoir ecrire et decider.. par exemple le Einsatztabelle
 //  il peut voir sans ecrire... tout ce qui n est pas de son travail il doit
@@ -266,7 +266,7 @@ describe("⑶ SIM5 — le Lohn : l'exception ou meme la lecture tombe", () => {
   it("LE FLUX LOHN STRUCTUREL QUI LUI RESTE, NOMME — le barrage ne vaut que pour le Lohn generaliste", () => {
     // ② demandait : « si tu mesures que le code donne deja au Teamleiter un role
     // structurel dans un flux Lohn precis, NE le casse pas ». La mesure en trouve
-    // UN, et c'est un Wortlaut de Wilfrid : WORTLAUT 222 (cite en tete du banc
+    // UN, et c'est un Wortlaut de Proprietaire : WORTLAUT 222 (cite en tete du banc
     // e4-kette-vom-befund-bis-zum-lohn) — le Lohnmanager qui s'ecarte de ce que
     // le systeme propose « doit pouvoir s'expliquer sous l'oeil attentif du
     // geschaftfuhrer , TEAMLEITER et l'admin ». Il est l'un des TROIS REGARDS sur
@@ -398,7 +398,7 @@ describe("⑸ SIM5 — garde-fou : personne d'autre ne gagne ni ne perd un droit
   it("aucun profil ne perd une VUE : DISPO_ALLOW n'est pas touche par ce lot", () => {
     expect(ALLE_PROFILE).toHaveLength(15);
     const TAILLES = {
-      master: 68, chefin: 67, teamleiter: 36, einsatzleiter: 36, unterkunft: 17,   // QCM C5 b (30.10.2026) : einsatzleiter 36 → 37 (todosall) ; G40 (Wilfrid 09.11) : 37 → 36, lohnauto retiré (l EL ne voit en aucun cas les salaires)
+      master: 68, chefin: 67, teamleiter: 36, einsatzleiter: 36, unterkunft: 17,   // QCM C5 b (30.10.2026) : einsatzleiter 36 → 37 (todosall) ; G40 (Proprietaire 09.11) : 37 → 36, lohnauto retiré (l EL ne voit en aucun cas les salaires)
      
       fahrgemeinschaft: 19, statistiker: 20, kraftstoff: 26, fuhrpark: 26,
       verwaltung: 27, lohn: 24,   // QCM B7 b (30.10.2026) : lohn 23 → 24 (urlaubverw)

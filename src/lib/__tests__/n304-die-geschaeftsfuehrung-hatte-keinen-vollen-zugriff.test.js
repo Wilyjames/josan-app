@@ -2,7 +2,7 @@
 //  n°304 — LA GESCHÄFTSFÜHRUNG N'AVAIT PAS LE « VOLLER ZUGRIFF » QUE
 //  L'ÉCRAN LUI PROMETTAIT.
 //
-//  LA RÈGLE VIENT DE WILFRID, PAS DE MOI. Wortlaut 161 (21.08.2026,
+//  LA RÈGLE VIENT DE PROPRIETAIRE, PAS DE MOI. Wortlaut 161 (21.08.2026,
 //  réponse à Q6 : « corrige le 2 ») : « la phrase de l'écran devient
 //  VRAIE. Sur l'écran Material-QR / MaterialVerfolgung, la
 //  Geschäftsführung reçoit les mêmes pouvoirs que le Master :

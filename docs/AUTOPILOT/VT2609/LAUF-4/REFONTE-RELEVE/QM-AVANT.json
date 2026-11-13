@@ -4697,7 +4697,7 @@
    "schirm": "kontrolle (PhaseC › KontrolleVorbereiten : bloc version / QM-Freigabe)",
    "komponente": "KontrolleVorbereiten",
    "art": "data-anker",
-   "element": "<div> {/* 01.10.2026, correction de Wilfrid relayee par la fenetre integratrice : « l'or revient…",
+   "element": "<div> {/* 01.10.2026, correction de Proprietaire relayee par la fenetre integratrice : « l'or revient…",
    "bedingung": [
     "freigabeGelesen && darfFreigeben && (onFreigeben || onFreigabeZurueckziehen)"
    ],

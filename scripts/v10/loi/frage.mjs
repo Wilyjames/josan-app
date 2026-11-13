@@ -3,7 +3,7 @@
 //
 //  « Le protocole des questions demeure (clauses verbatim, mesure,
 //  branches opposees, aucune preference), et gagne un membre : le
-//  prix. » Wilfrid a deja tranche une fois avec un differentiel mesure
+//  prix. » Proprietaire a deja tranche une fois avec un differentiel mesure
 //  APRES coup (405 euros ramenes a 165 sur un decembre) ; desormais le
 //  chiffre PRECEDE la decision.
 //
@@ -52,7 +52,7 @@ export function neueFrage(id, clauseNummern = []) {
   });
   const doc = `# ${id} — (titre de la question)
 
-ETAT : OUVERTE — en attente de la decision de Wilfrid.
+ETAT : OUVERTE — en attente de la decision de Proprietaire.
 
 ## Les clauses, verbatim
 

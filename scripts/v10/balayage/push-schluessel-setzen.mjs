@@ -1,7 +1,7 @@
 // ============================================================
 //  LA PAIRE VAPID DU WEB PUSH, POSÉE UNE FOIS POUR LES DEUX MONDES.
 //
-//  24.09.2026, décision de Wilfrid (« corrige et fait selon ton vorschlag ») :
+//  24.09.2026, décision de Proprietaire (« corrige et fait selon ton vorschlag ») :
 //  l'ancre mitarbeiter-push (Profil › Benachrichtigungen) restait BLOCKED sur
 //  « Push ist auf diesem Server noch nicht eingerichtet » : état
 //  `kein_schluessel` de push.js#pushSupport, parce que le build n'embarque
@@ -15,7 +15,7 @@
 //      projets Supabase, lus par la fonction de bord push-dispatch
 //      (supabase/functions/push-dispatch/index.ts).
 //
-//  24.09.2026 (chaine push « horloge », decision de Wilfrid « Construire la
+//  24.09.2026 (chaine push « horloge », decision de Proprietaire « Construire la
 //  chaine ») — PLUS DE PUSH_DISPATCH_SECRET ICI. Le secret de l appel
 //  planifie NAIT dans Vault (migration 20260925090000, gen_random_bytes) et
 //  n en sort jamais : l horloge signe un horodatage (HMAC), push-dispatch fait
@@ -86,7 +86,7 @@ const API = "https://api.supabase.com/v1/projects";
 //  dit plus « aktiv » sur la seule foi de la clé : elle relit la chaîne de SON
 //  monde (push_kette_bereit) et reste « nicht in Betrieb » tant qu'elle n'est
 //  pas prête. L'outil le dit à chaque lancement, dans les deux modes.
-export const PROD_WARNUNG = "dès que .env porte la clé, TOUT déploiement de production fait depuis ce .env la sert. Un build qui porte la chaîne (push_kette_bereit) montre alors, dans un monde dont la chaîne n'est pas prête, « Push-Benachrichtigungen sind auf diesem Server gerade nicht in Betrieb », et « Benachrichtigungen aktivieren » seulement quand elle l'est. Un build d'AVANT la chaîne dirait « aktiv » sans rien livrer : la clé ne part donc qu'avec le code de la chaîne, et la mise en service de la production (push-uhr-stellen.mjs production --anwenden) attend l'accord de Wilfrid";
+export const PROD_WARNUNG = "dès que .env porte la clé, TOUT déploiement de production fait depuis ce .env la sert. Un build qui porte la chaîne (push_kette_bereit) montre alors, dans un monde dont la chaîne n'est pas prête, « Push-Benachrichtigungen sind auf diesem Server gerade nicht in Betrieb », et « Benachrichtigungen aktivieren » seulement quand elle l'est. Un build d'AVANT la chaîne dirait « aktiv » sans rien livrer : la clé ne part donc qu'avec le code de la chaîne, et la mise en service de la production (push-uhr-stellen.mjs production --anwenden) attend l'accord de Proprietaire";
 
 export const sha256 = (s) => createHash("sha256").update(String(s)).digest("hex");
 /** L'empreinte courte d'une valeur PUBLIQUE, pour la montrer sans la recopier. */

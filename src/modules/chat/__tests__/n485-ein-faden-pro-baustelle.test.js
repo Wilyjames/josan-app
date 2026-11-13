@@ -1,6 +1,6 @@
 // ============================================================
 //  BANC n°485 — UN FIL PAR (SEMAINE, BAUSTELLE), ET NON PAR KASTEN.
-//  Constat VT2609 n°27, lot K8 du LAUF 4, ordre de Wilfrid du 12.10.2026
+//  Constat VT2609 n°27, lot K8 du LAUF 4, ordre de Proprietaire du 12.10.2026
 //  (« corrige les 3 défauts restants aussi »).
 //
 //  CE QUI SE LISAIT À L'ÉCRAN, et que ce banc tient par les deux bouts :

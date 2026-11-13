@@ -306,7 +306,7 @@ export const probe = {
         // n°371/153/179 (27.08 soir) : le SOLL de cette assertion a changé de
         // sens. K-0023 l'avait écrite contre le défaut d'origine du n°104
         // (« Urlaub payé pour tous »), qui datait d'avant le n°153 (19.08) —
-        // lequel réservait EXPLICITEMENT le régime du Büro. Wilfrid a tranché
+        // lequel réservait EXPLICITEMENT le régime du Büro. Proprietaire a tranché
         // ce soir-là, verbatim : « le urlaub n'est que pour les vertrag vollzeit
         // pour les mitarbeiter du baustelle comme ceux du bureau » (n°179).
         // L'état de production (Urlaub décoché sur les sept contrats

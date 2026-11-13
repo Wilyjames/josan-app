@@ -1,7 +1,7 @@
 // ============================================================
-//  HOTFIX-NAV (11.11.2026, ordre de Wilfrid) — la barre latérale du bureau des profils SANS « Mitarbeiter-Ansicht ».
+//  HOTFIX-NAV (11.11.2026, ordre de Proprietaire) — la barre latérale du bureau des profils SANS « Mitarbeiter-Ansicht ».
 //  Banc navigateur (feuille réelle de l'app, barre reconstituée avec les classes de App.jsx) :
-//   · lignes de 44 px au moins (complément de Wilfrid ; jamais plus petites qu'en prod), 64 px au plus ;
+//   · lignes de 44 px au moins (complément de Proprietaire ; jamais plus petites qu'en prod), 64 px au plus ;
 //   · 9 entrées à 1366×768 : la liste ne défile pas, le vide sous la liste ≤ une ligne ;
 //   · 9 entrées (Material) à 1920×1080 : pas de vide mort (≤ une ligne), lignes plus hautes que 40 px ;
 //   · avec .mvs-grp (Administrator / Geschäftsführung) : lignes à 40 px, la liste défile comme avant (rien ne change).
@@ -32,7 +32,7 @@ function seite(n, admin) {
   const liste = Array.from({ length: n }, (_, i) => eintrag("Eintrag " + (i + 1), i % 3)).join("");
   const mvs = admin ? `<div class="side-grp mvs-grp"><button class="side-grp-h"><span>Mitarbeiter-Ansicht</span></button><div class="side-grp-items"></div></div>` : "";
   return `<!doctype html><html data-theme="light"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body>
-<div class="shell"><aside class="side no-print"><div class="side-brand"><span class="linien-logo" style="display:inline-flex;flex-direction:column;gap:8px"><svg viewBox="0 0 136 60" width="136" height="60"></svg><span class="linien-schrift"><b>JOSAN</b><i>COCKPIT</i></span></span></div>
+<div class="shell"><aside class="side no-print"${admin ? ' data-mvs-grp=""' : ""}><div class="side-brand"><span class="linien-logo" style="display:inline-flex;flex-direction:column;gap:8px"><svg viewBox="0 0 136 60" width="136" height="60"></svg><span class="linien-schrift"><b>JOSAN</b><i>COCKPIT</i></span></span></div>
 <button type="button" class="side-suche no-print"><span>Suchen …</span><kbd>Ctrl K</kbd></button>
 <nav class="side-nav" id="side-nav"><button type="button" class="tut-tor no-print">${ICON}<span>Tutorial</span></button>${liste}
 <div class="side-ordnung no-print"><button class="side-ordnung-b">☑ Nach Nutzung ordnen</button></div>${mvs}</nav>
@@ -98,7 +98,7 @@ describe("HOTFIX-NAV · la barre latérale occupe sa hauteur (profils sans Mitar
     expect(m.ecart, `écart de ${m.ecart} px entre deux entrées`).toBeLessThanOrEqual(8);
     expect(m.ordnungAbstand, `« Nach Nutzung ordnen » à ${m.ordnungAbstand} px de la dernière entrée`).toBeLessThanOrEqual(24);
   }, 30000);
-  it("capture de Wilfrid : 12 entrées sur une barre de 1330 px — lignes constantes ≤ 52 px, plus d'espace réparti entre les entrées", async (ctx) => {
+  it("capture de Proprietaire : 12 entrées sur une barre de 1330 px — lignes constantes ≤ 52 px, plus d'espace réparti entre les entrées", async (ctx) => {
     if (!page) { ctx.skip(); return; }
     await page.setViewportSize({ width: 1920, height: 1330 }); await page.setContent(seite(12, false));
     const m = await page.evaluate(MESS);

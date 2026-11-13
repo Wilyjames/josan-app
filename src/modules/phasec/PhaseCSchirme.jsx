@@ -262,7 +262,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   // au compteur de la maison et invalide la racine « akten » : la Checkliste
   // se relit et montre le numéro. Trois choses se règlent ICI :
   //   · le droit est celui de la porte, le domaine `akte`, ouvert aux
-  //     quatorze profils sur décision de Wilfrid (« le bouton doit s'afficher
+  //     quatorze profils sur décision de Proprietaire (« le bouton doit s'afficher
   //     pour tout le monde », 29.09, roles.js) ; sans lui, le geste n'est pas
   //     offert (la Checkliste ne montre le bouton que si on le lui passe) ;
   //   · la Checkliste appelle le geste sans l'attendre (`geste`) : la réponse
@@ -296,7 +296,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
         // 30.09.2026 · P5 (clause 235) — LA CHECKLISTE NAÎT AVEC LE DOSSIER.
         //
         // « chaque baustelle doit erzeugen automatiquement un baustelle
-        // checkliste … c'est 1 par baustelle » (Wilfrid). Elle n'attendait
+        // checkliste … c'est 1 par baustelle » (Proprietaire). Elle n'attendait
         // pourtant qu'un second clic sur un second bouton : un chantier
         // consolidé repartait SANS sa Checkliste, et rien ne le disait.
         // Elle naît donc ici, avec l'AKTE, par la porte idempotente : une
@@ -331,14 +331,14 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     const nr = clean(gewaehlteAnr).toLowerCase();
     const kaesten = new Set(checklistenKaesten);
     const alle = await dokumenteListeAbfrage().queryFn();   // DOKUMENTE-TETES : les têtes (vorlage, akte, baustelle, anr, zeitraum)
-    if (!Array.isArray(alle)) return;
+    if (!Array.isArray(alle)) { if (typeof sag === "function") sag(tt("Die Dokumente konnten nicht gelesen werden — die Checkliste wurde nicht angelegt."), "warn"); return; }   // FAUTE-A2-partiels-32 (13.11) : « c'est un effet, pas un silence » (l.306)
     const schon = alle.some((d) => d && d.vorlage === CHECKLISTE_VORLAGE
       && ((nummer && d.akte === nummer) || kaesten.has(d.baustelle))
       && clean(d.anr).toLowerCase() === nr && zeitraumKetteGleich(d.zeitraum, checklistenGruppe && checklistenGruppe.zeitraum));
     if (schon) return;
     const bund = postfachDerGruppe(weeks, { ...g, nurAnr: gewaehlteAnr, zeitraum: (checklistenGruppe && checklistenGruppe.zeitraum) || null });
     const entwurf = bund ? checklisteEntwurf(bund, { akte: nummer || null, verbrauchIndex: matQuelle ? verbrauchIndexFuer(bund, weeks, matQuelle) : null }) : null;
-    if (!entwurf) return;
+    if (!entwurf) { if (typeof sag === "function") sag(tt("Für diese A-Nummer liegt kein Plan vor — keine Checkliste angelegt."), "warn"); return; }   // FAUTE-A2-partiels-32 : le second retour muet se dit aussi
     const r = await dokumentAblage.nachfuehren({
       ...entwurf, akte: entwurf.akte || nummer || null,
       baustellen: checklistenKaesten, von: akteur,
@@ -349,7 +349,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   };
 
   // 29.09.2026 — LE SECOND GESTE DE LA CHECKLISTE, BRANCHÉ (« fais le
-  // câblage », Wilfrid). « Entwurf in das Baustellen-Postfach legen » /
+  // câblage », Proprietaire). « Entwurf in das Baustellen-Postfach legen » /
   // « Neue Version aus dem aktuellen Plan erzeugen » n'avait, lui non plus,
   // aucun fil. Il passe `dokumentAblage.nachfuehren`, qui tient UNE
   // Checkliste par dossier (Wortlaut 235) : la chaîne est ouverte si elle
@@ -458,7 +458,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   const kontrollKaesten = checklistenKaesten;
   // ------------------------------------------------------------
   //  A14 · 22.10.2026 — ABZEICHNEN EINES PUNKTES DER CHECKLISTE.
-  //  Note 29 du Wortlaut, amendée sur la parole de Wilfrid : « oui, la
+  //  Note 29 du Wortlaut, amendée sur la parole de Proprietaire : « oui, la
   //  personne qui a contrôlé peut cocher elle-même dans l'app avec son nom et
   //  l'heure ». Le geste vit ICI, avec ses frères `akteAnlegen` et
   //  `entwurfLegen`, chacun sous SON droit — l'écran n'écrit pas, il rend.
@@ -613,7 +613,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   //  30.09.2026 · WORTLAUT 258 — LE PDF SE VOIT AVANT DE DESCENDRE.
   //
   //  « ca doi etre pouvoir visible avant de tellecharger » « en pdf ». Le
-  //  panneau montrait un aperçu HTML ; Wilfrid demande LE fichier, celui qui
+  //  panneau montrait un aperçu HTML ; Proprietaire demande LE fichier, celui qui
   //  part. Le geste fabrique donc exactement la même pièce que
   //  `herunterladenGeste` — MÊME `pdfErzeugen`, même gabarit, même plan — et
   //  la rend à l'appareil sans rien écrire (`pdfAnsehen`, geraet.js).

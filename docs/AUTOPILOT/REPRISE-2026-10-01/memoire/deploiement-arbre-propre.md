@@ -38,7 +38,7 @@ ne sait pas ce qui tourne, et un rollback ne ramène à rien de connu.
   24.09 : le harnais BLOQUE désormais `cmd /c rmdir` (« Remove-Item on system path '/c' »). Retirer la jonction par l'API .NET, qui supprime le LIEN seul sans descendre dans la cible : vérifier `(Get-Item $nm -Force).LinkType -eq "Junction"`, puis `[System.IO.Directory]::Delete($nm, $false)`, puis contrôler que `node_modulesite\package.json` du dépôt existe toujours.
 - Différentiel utile quand la suite est rouge : rejouer les fichiers rouges au
   commit précédent dans le même worktree, `comm -23` des deux listes.
-Lié : [[deploiement-toujours-moi]], [[deploiement-code-sortie]], [[arbre-partage-avec-wilfrid]].
+Lié : [[deploiement-toujours-moi]], [[deploiement-code-sortie]], [[arbre-partage-avec-proprietaire]].
 
 **Depuis le 10.09.2026 au soir : UN SEUL BUILD, DEUX MONDES.** Le monde se
 décide à l'exécution par le nom d'hôte (`src/lib/umgebung.js`) ; `.env`
@@ -60,4 +60,4 @@ Après `worktree add`, forcer la réécriture :
 puis vérifier `file <un test>` = pas de CRLF. Toute rougeur du worktree se
 contre-vérifie d'abord dans le checkout principal avant d'accuser le commit.
 
-**24.09 16 h : la porte deploy-guard produktion (1b45ffba, 72302c5d, Dokumentation).** Une bascule de production qui laisserait le staging derrière est REFUSÉE sur un fait : témoin local `.deploy-zeuge.json` écrit par `scripts/deploy-zeuge.mjs` juste après le wrangler du staging (valable 30 min), ou trois lectures concordantes du staging. Donc : TOUJOURS `npm run deploy:beide` depuis la tête, jamais `npm run deploy` seul ; suite complète AVANT la première publication (sinon le témoin expire entre staging et production) ; relancer après un refus ne sert à rien (le bord met des minutes) ; seule sortie `node scripts/deploy-guard.mjs produktion --nur-produktion "motif"`, journalisée. Ordre de Wilfrid du 24.09 15 h 45 : « ça ne doit plus diverger ». Voir [[tout-en-fonction-de-la-ram]].
+**24.09 16 h : la porte deploy-guard produktion (1b45ffba, 72302c5d, Dokumentation).** Une bascule de production qui laisserait le staging derrière est REFUSÉE sur un fait : témoin local `.deploy-zeuge.json` écrit par `scripts/deploy-zeuge.mjs` juste après le wrangler du staging (valable 30 min), ou trois lectures concordantes du staging. Donc : TOUJOURS `npm run deploy:beide` depuis la tête, jamais `npm run deploy` seul ; suite complète AVANT la première publication (sinon le témoin expire entre staging et production) ; relancer après un refus ne sert à rien (le bord met des minutes) ; seule sortie `node scripts/deploy-guard.mjs produktion --nur-produktion "motif"`, journalisée. Ordre de Proprietaire du 24.09 15 h 45 : « ça ne doit plus diverger ». Voir [[tout-en-fonction-de-la-ram]].

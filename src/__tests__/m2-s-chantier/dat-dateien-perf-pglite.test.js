@@ -133,6 +133,9 @@ describe("dat-05 · le juge d'un file:<id> relit les blobs d'état à chaque cl�
     // 4 blobs = 240, la table enfant passant de 152 à 27 442 lignes), contre plus de 1 000 sans 418600
     expect(pg - pk).toBeLessThanOrEqual(60 * 4);
     expect(M.pufferOhne.gross - M.pufferOhne.klein).toBeGreaterThan(4 * (pg - pk));
+    // BORNE M2 (12.11.2026, via M1) : la référence est la PROD NUE (corps de 421970, petits blobs) ; avec 418600 et
+    // des blobs de 2,7 Mo, le Mitarbeiter lit au plus 1,2 × ses buffers d'aujourd'hui (mesuré : 2862 / 2407 = 1,19)
+    expect(pg).toBeLessThanOrEqual(1.2 * M.pufferOhne.klein);
   }, 300000);
 });
 
