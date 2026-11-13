@@ -329,3 +329,41 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 - 39 merges à blanc refaits : AUCUN changement. A2-ma-07 @c17e36b6f5 inclus.
 - PASSATION : M1.ba-24 PASSE au compte M4 (JUMELLES-M4, ordre du propriétaire). La jumelle reprend à la fiche passation/M1-SUITE/fenetres/M1.ba-24.md.
 - 15:38Z (jumelle ba-24, compte M4) : a/train37-1113 → @43b68e8528 (revert partiel d'a2-gestes-fix, drehbuch 12-03 ; kette). 51 têtes refaites à blanc contre 43b6 : seuls t03 v2 @71c384c88f et b1 @e41b712a2a gagnent un conflit, WORTLAUT-ABDECKUNG.md (chaîne, réglé au montage par kette). Décisions 15:11Z-15:33Z : t03 banc-spielen 30→29 (a) au gel ; 432210 → 432600 après 432590 ; echtzeitKarte.js retiré de t03 (carte au gel) ; a2-gestes drehbuch (2 gestes 12-03 à id réels) DEMANDÉ à M1.a2-gestes.
+
+## LISTE DE CONTRÔLE DU 38 — ordre M4 « tout maintenant » (…mw44, 15:54Z) — tenue par M1.ba-24 (jumelle, compte M4), 16:05Z
+Base des merges à blanc : a/train37-1113 @3bba51ba4b (revert A2-gestes-03 + Gate Sweep 40/40 + kette). a/train38-1113 se crée sur le SHA DE PROD du 37 (pas avant).
+Légende : [x] = prêt à monter (node + nav rendus, 0 rouge neuf) · [~] = en cours / il manque une pièce · [ ] = pas commencé. « chaîne » = conflit sur un fichier régénéré par kette (WORTLAUT, ANKER, LIENS, LIENS-PLAN) → réglé au montage par MA régénération.
+
+| # | lot | porteur | tête (ls-remote 16:00Z) | à blanc sur 3bba | état | manque |
+|---|---|---|---|---|---|---|
+| 1 | T03 v2 (432590) | M1.ba-18 | m1/ba-18-t03-v2-1113 @71c384c88f | chaîne | [~] | suite entière 7270 (8 parts, renfort a3-sql + chef-serveur-2) ; nav 515 (nav37) ; jetons kvEigen.js ACCORDÉ (M4 …mw44), backup.js APRÈS gf38 ; banc-spielen 30→29 au gel (décision 15:22Z) |
+| 2 | A2-ma-07 (mtFoto) | M1.a2-ma | m1/a2-ma-07-38-1113 @c17e36b6f5 | propre | [x] | — (node 1319, 2 rouges = 5e92 ; nav 3/3 …miav) |
+| 3 | a2-gestes : A2-gestes-03 gardé + 2 gestes 12-03 à id réels + rejeu 2 cases rueck ohne-m2 du 04.12 | M2.s-noms37 | (branche neuve m2/a2-gestes-38-1113, à créer) | — | [ ] | tâche …jfrs 15:50Z ; drehbuch/BEWEIS posés par moi au gel ; PAS de CONNUS |
+| 4 | verw-c | M2.s-wagons37b | m2/verw-c-38-1113 @95fff9325c | CONFLIT repository.js | [~] | merge 3bba par le porteur + 4 bis + colonne 5e92 |
+| 5 | T40 v2 ét. 1-2 (+ decor-colonnes, km-kopfzahl v2) | M2.s-wagons37b | m2/s-wagons37b-1113 @ca94bc5303 | propre | [~] | 182 transitifs nav (nav37) à rendre |
+| 6 | W1 app37 (T36) | M3.app37 | m3/t36-w1-37-1113 @c591f91d18 | chaîne | [~] | 3 rouges réglés dans a0b8 → rejouer sur la tête 37 ; nav 265/269 |
+| 7 | b1 ⑥ 432580 | M1.ba-22 | m1/ba-22-b1-38-1113 @e41b712a2a | chaîne | [~] | RENDU 4 bis node 1865 (md5 87b9feee) + colonne 5e92 ; nav 270 FAIT (…a9qx) |
+| 8 | 420800 → 432560 ; 431380/431390 retirés | A.mig | (FILE-38) | — | [~] | FILE-38 d'A.mig avec l'ordre complet |
+| 9 | permis TL/EL v4 (432210 → 432600, après 432590) | M2.s-droits37 | m2/fuehrerschein-v4-38-1113 @8e52233705 | propre | [~] | git mv + merge + 4 bis + 265 nav (…9ino, accusé …kyxw) |
+| 10 | wagon 36 « Gemeldet als » 390 px | M2.s-wagons37b | m2/s-wagons37b-gemeldet390-38-1113 @faf9dfb1ab | propre | [~] | 240 lecteurs nav (nav37) ; après sa prod : rallumer josan.arbzg_tor (M4) |
+| 11 | .jv-namen (wagon 34) | M1.ba-24 | m1/ba-24-jvnamen-38-1113 @979084b845 | propre | [x] | lecteurs 1913 (md5 eeee320c) à jouer AU MONTAGE |
+| 12 | nuit ArbZG a2-plan 09+37+14 | M2.a2-plan (archivée) → moi | @b471f973cb (RENDU …vxwh) | chaîne | [~] | App.jsx l.607 + l.8538 au tour de ba-24 (file jeton) ; jetons src/lib n°9/10 OUI |
+| 13 | a2-durch min4 | M2.a2-durch | m2/a2-durch-min4-1113 @4b95fd55cf | chaîne | [~] | nav 66 sur la tête finale (nav37) ; liens ⑧ 4+3 à la table de jeu au gel |
+| 14 | T07 Bußgeld (432370) | M1.ba-22 | m1/ba-22-T07-37-1113 @c1418bcfd5 | chaîne + audit-schirm-rendu.test.js | [~] | node + nav FAIT (500/505 …1iyb) ; conflit audit-schirm-rendu au montage (UNION) |
+| 15 | torWache 432530 | M2.s-maplan37 | m2/s-maplan37-torwache-1113 @c35045cfbb | CONFLIT ETAT-CIBLE, w4-reihenfolge, manifest | [~] | merge 3bba (UNION) par le porteur ; nav 58/265 à rendre |
+| 16 | FAUTE-A2-droits-03 (432540) | M2.s-droits37 | m2/s-droits03b-38-1113 @65cbbb9188 | propre | [~] | suite entière à relancer ; jeton rechteKatalog.js à vérifier ; nav 469 |
+| 17 | A2-droits mineures 02/04/05/06 | M2.a2-droits | m2/a2-droits-1113 @fca815c8fa | propre | [~] | 4 bis 6221 (≈2 h) |
+| 18 | A3-01 + PT409 | M1.a3-sql | m1/a3-sql-fix-1113 @ce4a8bd17b | CONFLIT manifest | [~] | 2 bancs nav (umzug-u4-material, k436) + 69 nav ; merge 3bba (UNION manifest) |
+| 19 | fiche 334 (postfach:domaenen) | M3 | m3/fiche-postfach-domaenen-37-1113 @21fe827a2e | propre | [x] | doc seulement ; LOT-2 ⑦ après la prod |
+| 20 | t06 (FAKTEN au gel) | M1.ba-24 (orphelin) | m1/ba-02-train37-1113 @7f38fdf8fc | CONFLIT audit-schirm-rendu.test.js | [~] | merge 3bba par moi ; FAKTEN + BEWEIS au gel |
+| 21 | T02 (432330 ; echtzeitKarte) | M1.ba-24 (orphelin) | m1/ba-13-t02-37-1113 @8b809a976d | CONFLIT manifest | [~] | merge 3bba par moi ; liens ⑧ et carte au gel ; nav T02 |
+| 22 | a3-lib (07/09/13) | M1.a3-lib | m1/a3-lib-fix-1113 @d20c94e593 | chaîne | [~] | RENDU lecteurs ~5420 |
+| 23 | smart-ki | M1.a3-lib | m2/s-ki37-1113 @3af1091e43 | CONFLIT ANKER, rechte-saat.mjs, auftragsbuch-pglite, rechteKatalog.js (src/lib), auftragRepository.js | [~] | merge 3bba par le porteur + JETON src/lib rechteKatalog.js (s-lib37) ; 420800 retirée (M1 10:55Z) |
+| — | 030100 | — | — | — | DEHORS | décision (jamais en prod) |
+| — | koepfe P2 | — | — | — | DEHORS | ABANDONNÉ (propriétaire 10:45Z) |
+| — | T18 Worker | propriétaire | fiche @cfe7a65093 | — | DEHORS | installé par le propriétaire APRÈS le 38 |
+
+### File du jeton App.jsx (tenue par M1.ba-24 depuis …mw44) — UN porteur à la fois
+1. M3.rech (en cours, à confirmer) → 2. M1.ba-24 : T4-02 + FAUTE-14 + nuit ArbZG (l.607 import + l.8538) → 3. M3.gf38 (L6) → 4. M3.app37 (T36 W2).
+### Jetons src/lib (M4 …mw44)
+- kvEigen.js → M1.ba-18 : ACCORDÉ. backup.js : d'abord M3.gf38 (a posteriori, relu s-lib37), puis M1.ba-18. echtzeitKarte.js : régénérée par moi au gel. rechteKatalog.js : smart-ki et A2-droits-03 → à vérifier (un porteur à la fois).
