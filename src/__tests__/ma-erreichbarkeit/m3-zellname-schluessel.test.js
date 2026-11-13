@@ -13,6 +13,7 @@
 // ============================================================
 process.env.TZ = "Europe/Berlin";   // m6 (tour 5) : le banc fixe son fuseau, il ne dépend pas de la commande
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+vi.mock("../../modules/bestaetigung/maeClient.js", () => ({ MAE_CLIENT: "mae:client", maeClientAn: () => true }));   // D5 (39) : ce banc juge le lot SOUS la clé mae:client (EIN)
 import { readFileSync } from "node:fs";
 import { MEM, setDemo, sGet } from "../../lib/storage.js";
 import { _resetDemo } from "../../modules/notifications/repository.js";
@@ -147,7 +148,7 @@ describe("M3 · deux homonymes : chacun ne confirme que SES cellules (par maId)"
 
 describe("M3 · le branchement : le hook et l'écran passent par ce chemin", () => {
   it("hooks.js : la sélection par `wer` (maId de session) et l'écriture par wocheNachZellenBestaetigen", () => {
-    expect(HOOK).toMatch(/const wer = name && maId \? \{ name, maId \} : name;/);
+    expect(HOOK).toMatch(/const wer = name && maId && maeClientAn\(\) \? \{ name, maId \} : name;/);   // D5 (39) : sous la clé mae:client
     expect(HOOK).toMatch(/wocheNachZellenBestaetigen\(\{ week, maId,\s+eigene: faelligOhne\(faelligeVon\(week, wer, statusMap\)\)\s+(\/\/[^\n]*\s+)?\.map\(\(e\) => \(\{ name: e\.name, schichtKey: sKey\(e\)/);
     expect(HOOK).toMatch(/faellige: name \? faelligOhne\(faelligeVon\(week, wer, statusMap\)\) : \[\]/);
   });

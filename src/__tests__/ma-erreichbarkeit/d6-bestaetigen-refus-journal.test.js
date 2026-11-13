@@ -15,6 +15,7 @@
 // ============================================================
 process.env.TZ = "Europe/Berlin";   // m6 (tour 5) : le banc fixe son fuseau, il ne dépend pas de la commande
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+vi.mock("../../modules/bestaetigung/maeClient.js", () => ({ MAE_CLIENT: "mae:client", maeClientAn: () => true }));   // D5 (39) : ce banc juge le lot SOUS la clé mae:client (EIN)
 import { schichtBestaetigen } from "../../modules/bestaetigung/befehle.js";
 import { verlaufDienst } from "../../lib/dienste.js";
 import { setVerlaufAkteur } from "../../lib/verlauf.js";

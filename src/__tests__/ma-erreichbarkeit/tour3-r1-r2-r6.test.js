@@ -17,6 +17,7 @@
 // ============================================================
 process.env.TZ = "Europe/Berlin";   // m6 (tour 5) : le banc fixe son fuseau, il ne dépend pas de la commande
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+vi.mock("../../modules/bestaetigung/maeClient.js", () => ({ MAE_CLIENT: "mae:client", maeClientAn: () => true }));   // D5 (39) : ce banc juge le lot SOUS la clé mae:client (EIN)
 import { readFileSync } from "node:fs";
 
 globalThis.window = globalThis.window || { addEventListener() {}, removeEventListener() {}, location: { href: "http://localhost/", search: "" } };
@@ -147,6 +148,6 @@ describe("R6 · réponse unitaire : la projection v1 sous le nom de la CELLULE",
   });
   it("le hook rend (gruen, nom de cellule) à l'hôte par antwortProjektion", () => {
     expect(B_HOOK).toContain("const projektion = antwortProjektion(auswirkungen, e);");
-    expect(B_HOOK).toContain("if (onLegacyRef.current && projektion) onLegacyRef.current(...projektion);");
+    expect(B_HOOK).toContain("if (onLegacyRef.current && projektion) onLegacyRef.current(...(maeClientAn() ? projektion : [projektion[0]]));");   // D5 (39) : sous la clé mae:client
   });
 });

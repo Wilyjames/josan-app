@@ -8,6 +8,8 @@
 // ============================================================
 /* global process */ process.env.TZ = "Europe/Berlin";
 import { describe, it, expect, afterEach } from "vitest";
+import { vi } from "vitest";
+vi.mock("../../modules/bestaetigung/maeClient.js", () => ({ MAE_CLIENT: "mae:client", maeClientAn: () => true }));   // D5 (39) : ce banc juge le lot SOUS la clé mae:client (EIN)
 const vorher = { window: globalThis.window, document: globalThis.document };
 globalThis.window = globalThis.window || { addEventListener() {}, removeEventListener() {}, location: { href: "http://localhost/", search: "" } };
 globalThis.document = globalThis.document || { addEventListener() {}, removeEventListener() {}, hidden: false, documentElement: { style: {}, classList: { add() {}, remove() {} } } };
