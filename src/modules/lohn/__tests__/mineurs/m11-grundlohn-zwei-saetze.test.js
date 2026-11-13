@@ -4,6 +4,8 @@
 // Esprit de la décision 39 (Wilfrid, 06.09) : « le papier dit ce que la paie a fait ». MONDE INVENTÉ.
 import "../../../../__tests__/_ln-abgleich-aus.js";
 import { describe, it, expect, afterEach } from "vitest";
+import { lohnMineureAlleSetzen } from "../../../../lib/lohnMineurs.js";
+lohnMineureAlleSetzen(true);   // D1 (13.11) : ces bancs jugent le lot ALLUMÉ (toutes les clés lohn:… sur « an ») ; AUS : mineurs/d1-aus-identique
 import { nachweisMonat } from "../../nachweis.js";
 import { nachweisVorlageDaten } from "../../nachweisVorlage.js";
 import { berechneLohnMonat } from "../../logic.js";

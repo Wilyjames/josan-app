@@ -14,7 +14,7 @@
 //  L'APPLICATION passe par la porte de l'app (`stammdatenSchreiben`, sous `sSeriell`), jamais par SQL ; par défaut
 //  elle ne fait que CALCULER (`anwenden: false`). La jouer en production est l'affaire de A.
 // ============================================================
-import { vertragWechsel } from "../../lib/vertrag.js";
+import { vertragWechsel } from "../../lib/vertrag.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js";
 import { gleicherName } from "../../lib/format.js";
 import { normSd } from "../../lib/lohn.js";
 import { stammGruppeDarf } from "../../lib/roles.js";
@@ -61,6 +61,7 @@ export function vertragVerlaufAnwenden(sd, plan = []) {
 export async function vertragVerlaufNachtragen({ akteur = {}, anwenden = false, ereignisse = null, lesen = stammdatenLesen, schreiben = sSet } = {}) {
   const drole = akteur && akteur.drole;
   const journal = ereignisse || (await verlaufListe("lohn"));
+  if (anwenden && !lohnMineurAn(LOHN_MINEURS.VERTRAG_VERLAUF)) throw new Error("Nachtrag des Vertragsverlaufs ist ausgeschaltet (lohn:vertrag_verlauf_nachtrag).");   // D1 (13.11) : écrire seulement sous la clé ; lire (plan) reste libre
   if (!anwenden) { const sd = normSd(await lesen()); return { ...vertragVerlaufAusJournal(sd, journal), geschrieben: false }; }
   const r = await sSeriell("app:stammdaten", async () => {
     const frisch = normSd(await lesen());

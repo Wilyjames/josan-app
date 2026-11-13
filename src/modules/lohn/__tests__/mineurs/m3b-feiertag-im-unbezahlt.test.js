@@ -5,6 +5,8 @@
 // donc lun.–ven. du mois (Feiertage compris), un Feiertag hors Unbezahlt n'est jamais retiré. Krank en Wartezeit
 // un Feiertag : le § 2 ne connaît pas de Wartezeit → le Feiertag reste payé. MONDE INVENTÉ.
 import { describe, it, expect } from "vitest";
+import { lohnMineureAlleSetzen } from "../../../../lib/lohnMineurs.js";
+lohnMineureAlleSetzen(true);   // D1 (13.11) : ces bancs jugent le lot ALLUMÉ (toutes les clés lohn:… sur « an ») ; AUS : mineurs/d1-aus-identique
 import { bueroLohnMonat, bueroKategorienJeMa, bueroAbwesenheitDazu, bueroFixAbzugHinweis } from "../../buero.js";
 import { readFileSync } from "node:fs";
 

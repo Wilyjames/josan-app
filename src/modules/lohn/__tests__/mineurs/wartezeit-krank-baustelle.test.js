@@ -3,6 +3,8 @@
 // payait le Krank Vollzeit dès le 1er jour. Wortlaut n°179 : « la même règle des deux côtés : c'est le contrat,
 // jamais le lieu ». Eintritt 01.10 → le droit naît le 29.10 (Eintritt + 28 jours). MONDE INVENTÉ (MA-1).
 import { describe, it, expect } from "vitest";
+import { lohnMineureAlleSetzen } from "../../../../lib/lohnMineurs.js";
+lohnMineureAlleSetzen(true);   // D1 (13.11) : ces bancs jugent le lot ALLUMÉ (toutes les clés lohn:… sur « an ») ; AUS : mineurs/d1-aus-identique
 import { absenzBezahlt, krankInWartezeit } from "../../../../lib/vertrag.js";
 import { kategorienLohn } from "../../../../lib/lohn.js";
 import { bueroKrankInWartezeit } from "../../buero.js";

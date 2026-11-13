@@ -16,7 +16,7 @@
 // `setDemo()` se voit ici sans relire le module.
 import { sGet, sSet, seriellesRepository, DEMO, istTeamModus } from "../../lib/storage.js"; import { csvDeutsch } from "../../lib/export/brand.js"; import { datevPnr } from "../../lib/datevPersonalnr.js";   // E06-4 (Inhaber 28.10) : Dezimalkomma + CRLF
 import { torWache } from "../../lib/torwache.js"; import { konfigAm, konditionDatiertAn, konditionDatieren, bueroEchtesDatum } from "./bueroDatiert.js"; export { BUERO_KONDITION_DATIERT_SCHALTER, bueroKonditionAm, bueroEchtesDatum } from "./bueroDatiert.js";   // L04 (M1.ba-03, AUS) + L05 (M1.ba-03b) : voir bueroDatiert.js
-import { krankInWartezeit, absenzBezahlt } from "../../lib/vertrag.js"; import { abwesenheitInKraft, urlaubUnbezahlt } from "../abwesenheit/regeln.js"; import { gleicherName } from "../../lib/format.js";   // 07.11 · Wartezeit EFZG, Fixgehalt (m3/m12)
+import { krankInWartezeit, absenzBezahlt } from "../../lib/vertrag.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js"; import { abwesenheitInKraft, urlaubUnbezahlt } from "../abwesenheit/regeln.js"; import { gleicherName } from "../../lib/format.js";   // 07.11 · Wartezeit EFZG, Fixgehalt (m3/m12)
 import { queryClient } from "../../data/queryClient.js";
 // 05.09.2026 (16 h) · DÉCISION 29 — la clôture du bureau compte SES fichiers,
 // dans le même journal que le chantier et par le même compteur, à un canal
@@ -813,7 +813,7 @@ const _roh = {
     const personen = (foto && foto.lohn && foto.lohn.mitarbeiter != null)
       ? foto.lohn.mitarbeiter : null;
     const meldung = abschlussMeldungText(dateien, personen);
-    for (const an of ["dispo:lohn"]) {   // Wortlaut n°560 ② (07.11) : la paie seule (le master voit tout) ; plus la chefin
+    for (const an of (lohnMineurAn(LOHN_MINEURS.GLOCKEN_NUR_LOHN) ? ["dispo:lohn"] : ["dispo:chefin", "dispo:lohn"])) {   // Wortlaut n°560 ② (07.11) : la paie seule (le master voit tout) ; plus la chefin — D1 : sous lohn:glocken_nur_lohn
       try {
         await notificationsRepository.sende({
           an, typ: "buero_monat_geschlossen", prioritaet: "wichtig",
@@ -864,7 +864,7 @@ const _roh = {
     // que la clôture, le motif en texte. L'`id` porte l'instant : chaque
     // levée est un acte distinct et se raconte, même mois, même lecteur. Et la
     // cloche ne retient pas la réouverture — le verrou est déjà levé au-dessus.
-    for (const an of ["dispo:lohn"]) {   // Wortlaut n°560 ② (07.11) : la paie seule (le master voit tout) ; plus la chefin
+    for (const an of (lohnMineurAn(LOHN_MINEURS.GLOCKEN_NUR_LOHN) ? ["dispo:lohn"] : ["dispo:chefin", "dispo:lohn"])) {   // Wortlaut n°560 ② (07.11) : la paie seule (le master voit tout) ; plus la chefin — D1 : sous lohn:glocken_nur_lohn
       try {
         await notificationsRepository.sende({
           an, typ: "buero_monat_geoeffnet", prioritaet: "wichtig",
@@ -949,7 +949,7 @@ export function bueroLohnMonat(eintraege, sd, monat, konfig = {}, kategorienJeMa
     if (!k || k.modus !== "fix" || !(+k.fixgehalt > 0) || aus.has(maId)) continue; const anteil = bueroFixAnteil(((sd && sd.mitarbeiter) || []).find((m) => m && m.id === maId), monat); if (!(anteil > 0) && !je[maId]) continue;   // F2 (R355, Inhaber) : nach Kalendertagen im Arbeitsverhältnis ; davor / danach 0 € und keine Zeile
     if (!je[maId]) je[maId] = { stunden: 0, erfasst: 0, betrag: 0, eintraege: 0, fix: false };
     je[maId].betrag = Math.round((+k.fixgehalt) * anteil * 100) / 100;
-    je[maId].fix = true; je[maId].fixgehalt = +k.fixgehalt;   // m3 (07.11) : la base du retrait des jours non payés
+    je[maId].fix = true; if (lohnMineurAn(LOHN_MINEURS.BUERO_FIXGEHALT)) je[maId].fixgehalt = +k.fixgehalt;   // m3 (07.11) : la base du retrait des jours non payés
   }
   return bueroAussendienstDazu(kategorienJeMa ? bueroAbwesenheitDazu(je, sd, monat, kategorienJeMa) : je, eintraege, sd, monat, aus);   // 09.11.2026 · LN-OPTIMIERUNG ⑦b : der VMA Außendienst neben dem Bürolohn (nur markierte Tage)
 }
@@ -1236,6 +1236,7 @@ export function bueroKategorienJeMa({ sd, monat, eintraege = [], antraege = [], 
     const kats = kategorienAusDaten({ monat, ma, antraege: antraege || [], schulungen: schulungen || [], buero: eintraege || [],
       stundenProTag: bueroStundenJeAbwesenheitstag(k, modus), feiertage, einsaetze: einsaetze || [], sd })
       .filter((x) => x && x.kuerzel !== "Büro" && bueroImArbeitsverhaeltnis(ma, x.datum));   // 06.11.2026 · AUDIT L-M1 (décision A, point 7) : hors Eintritt…Austritt, aucun jour d'absence (le férié du 25.12 après une sortie au 15.12 se payait 160 €)
+    if (fix && !lohnMineurAn(LOHN_MINEURS.BUERO_FIXGEHALT)) continue;   // D1 : AUS = le Fixgehalt ne lit pas ses absences, comme avant
     if (fix) for (const a of antraege || []) if (a && abwesenheitInKraft(a) && urlaubUnbezahlt(a) && gleicherName(a.name, ma.name))
       for (const d of _tageVonBis(a.von, a.bis || a.von)) if (d.slice(0, 7) === monat && bueroImArbeitsverhaeltnis(ma, d)) kats.push({ kuerzel: UNBEZAHLT_KUERZEL, datum: d, stunden: 0 });
     if (fix) kats.fix = true;   // la liste d'un Fixgehalt ne sert qu'au retrait ; jamais payée comme un Stundenlohn
@@ -1259,10 +1260,10 @@ export function bueroAbwesenheitDazu(je, sd, monat, kategorienJeMa) {
     if (aus.has(maId)) continue;
     const ma = mas.find((m) => m && m.id === maId);
     if (!ma) continue;
-    if (je[maId] && je[maId].fix) { bueroFixAbzug(je[maId], ma, sd, monat, kats); continue; }   // m3/m12 (07.11)
-    if ((kats && kats.fix) || (kats || []).every((x) => x && x.kuerzel === UNBEZAHLT_KUERZEL)) continue;   // sans ligne fixe (Statistik hors mois entier) : comme avant, rien
+    if (je[maId] && je[maId].fix) { if (lohnMineurAn(LOHN_MINEURS.BUERO_FIXGEHALT)) bueroFixAbzug(je[maId], ma, sd, monat, kats); continue; }   // m3/m12 (07.11) — D1 : sous lohn:buero_fixgehalt_unbezahlt
+    if (lohnMineurAn(LOHN_MINEURS.BUERO_FIXGEHALT) && ((kats && kats.fix) || (kats || []).every((x) => x && x.kuerzel === UNBEZAHLT_KUERZEL))) continue;   // sans ligne fixe (Statistik hors mois entier) : comme avant, rien
     const wartezeit = (kats || []).filter((x) => x && zeitKategorie(x.kuerzel) && zeitKategorie(x.kuerzel).id === "krank" && bueroKrankInWartezeit(ma, x.datum));   // L-B2 : EFZG §3 Abs. 3
-    const maB = ma.vertrag ? ma : { ...ma, vertrag: "vollzeit_168" };   /* m2 (07.11) : la vraie clé Vollzeit de la grille */ const rB = (sd && sd.absenzRegeln) || {}; const kl = kategorienLohn({ ...sd, absenzRegeln: { ...rB, [maB.vertrag]: { ...(rB[maB.vertrag] || {}), krank: true } } }, maB, (kats || []).filter((x) => !wartezeit.includes(x)));   // R355 Nachtrag (#25 6480248442) : im Büro-Lohn Krank IMMER bezahlt, auch Teilzeit (Stunden = Soll/Tag, `bueroStundenJeAbwesenheitstag`) ; die anderen Kategorien behalten das Raster, die Baustellen-Regel `krankBezahlt` bleibt · R355 (Ende-zu-Ende lohn) : eine Büro-Fiche OHNE Vertrag (das Büro-Personal kennt das Feld nicht) gilt als Vollzeit — Krank bezahlt (Inhaber F0) ; ein gesetzter Vertrag bleibt die Regel
+    const maB = ma.vertrag ? ma : { ...ma, vertrag: lohnMineurAn(LOHN_MINEURS.BUERO_FIXGEHALT) ? "vollzeit_168" : "vollzeit" };   /* m2 (07.11) : la vraie clé Vollzeit de la grille — D1 : sous lohn:buero_fixgehalt_unbezahlt */ const rB = (sd && sd.absenzRegeln) || {}; const kl = kategorienLohn({ ...sd, absenzRegeln: { ...rB, [maB.vertrag]: { ...(rB[maB.vertrag] || {}), krank: true } } }, maB, (kats || []).filter((x) => !wartezeit.includes(x)));   // R355 Nachtrag (#25 6480248442) : im Büro-Lohn Krank IMMER bezahlt, auch Teilzeit (Stunden = Soll/Tag, `bueroStundenJeAbwesenheitstag`) ; die anderen Kategorien behalten das Raster, die Baustellen-Regel `krankBezahlt` bleibt · R355 (Ende-zu-Ende lohn) : eine Büro-Fiche OHNE Vertrag (das Büro-Personal kennt das Feld nicht) gilt als Vollzeit — Krank bezahlt (Inhaber F0) ; ein gesetzter Vertrag bleibt die Regel
     if (!(+kl.stunden > 0) && !(+kl.betrag > 0)) continue;
     if (!je[maId]) je[maId] = { stunden: 0, erfasst: 0, betrag: 0, eintraege: 0, fix: false };
     je[maId].abwesenheit = { stunden: Math.round((+kl.stunden || 0) * 100) / 100, betrag: Math.round((+kl.betrag || 0) * 100) / 100, je: kl.je };

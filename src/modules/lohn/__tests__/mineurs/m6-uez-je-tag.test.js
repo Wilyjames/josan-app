@@ -3,6 +3,8 @@
 // « Überstunden (nach X h/Tag) » ; les fiches réelles portent une ligne par jour. La lecture « par mission » (QCM, 30.10)
 // est plus ancienne. Même chemin que L-M4 (VMA par jour civil). MONDE INVENTÉ (_audit-welt.js).
 import { describe, it, expect } from "vitest";
+import { lohnMineureAlleSetzen } from "../../../../lib/lohnMineurs.js";
+lohnMineureAlleSetzen(true);   // D1 (13.11) : ces bancs jugent le lot ALLUMÉ (toutes les clés lohn:… sur « an ») ; AUS : mineurs/d1-aus-identique
 import { berechneLohnMonat } from "../../logic.js";
 import { nachweisMonat } from "../../nachweis.js";
 import { mitUezTagesVorlauf } from "../../../../lib/lohn.js";

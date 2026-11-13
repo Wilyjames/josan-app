@@ -4,6 +4,8 @@
 // « le papier dit ce que la paie a fait » — une ligne par taux de Grundlohn (le taux explicite DIT le total : rateFor).
 import "../../../../__tests__/_ln-abgleich-aus.js";
 import { describe, it, expect } from "vitest";
+import { lohnMineureAlleSetzen } from "../../../../lib/lohnMineurs.js";
+lohnMineureAlleSetzen(true);   // D1 (13.11) : ces bancs jugent le lot ALLUMÉ (toutes les clés lohn:… sur « an ») ; AUS : mineurs/d1-aus-identique
 import { nachweisMonat } from "../../nachweis.js";
 import { nachweisVorlageDaten } from "../../nachweisVorlage.js";
 import { SD, MA_A, MA_B, welt, einsaetzeVon } from "../e2b-welt.js";

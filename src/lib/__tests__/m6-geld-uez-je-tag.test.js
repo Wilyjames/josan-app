@@ -1,6 +1,8 @@
 // 07.11.2026 · MINEURS PAIE m6 (coord/lohn-mineurs) — Statistik/GF (`buildGeld`) juge l'ÜZ PAR JOUR comme la paie.
 // Monde de démo (inventé), Stammdaten normalisées comme la paie (règles LN, ÜZ comprise). Le banc vérifie d'abord qu'il contient un jour à plusieurs Einsätze au-delà de 8 h nettes.
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
+import { lohnMineureAlleSetzen } from "../lohnMineurs.js";
+lohnMineureAlleSetzen(true);   // D1 (13.11) : ces bancs jugent le lot ALLUMÉ (toutes les clés lohn:… sur « an ») ; AUS : mineurs/d1-aus-identique
 import { buildGeld, normFin } from "../geld.js";
 import { demoData } from "../demoData.js";
 import { lohnVoll, normSd } from "../lohn.js";

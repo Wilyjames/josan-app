@@ -7,6 +7,8 @@
 // ne porte AUCUN montant (abschlussMeldungText : fichiers · personnes). Ce banc tient la frontière : une cloche
 // `dispo:lohn` n'atteint que lohn et master ; aucun autre profil ; et le texte du Monatsabschluss reste sans €.
 import { describe, it, expect } from "vitest";
+import { lohnMineureAlleSetzen } from "../../../../lib/lohnMineurs.js";
+lohnMineureAlleSetzen(true);   // D1 (13.11) : ces bancs jugent le lot ALLUMÉ (toutes les clés lohn:… sur « an ») ; AUS : mineurs/d1-aus-identique
 import { passtZuWho, SIEHT_ALLE_DISPO } from "../../../notifications/logic.js";
 import { abschlussMeldungText } from "../../../abschluss/repository.js";
 
@@ -28,9 +30,12 @@ describe("m8 · cloches Lohn : la frontière tenue", () => {
   it("n°560 ② : les quatre cloches de clôture et la Klärung ne s'adressent plus à dispo:chefin", async () => {
     const { readFileSync } = await import("node:fs");
     const lis = (f) => readFileSync(new URL(f, import.meta.url), "utf8");
-    const { LOHN_GLOCKE } = await import("../../../abschluss/repository.js");
+    const { LOHN_GLOCKE, lohnGlocke } = await import("../../../abschluss/repository.js");
     expect([...LOHN_GLOCKE]).toEqual(["dispo:lohn"]);
-    for (const f of ["../../../abschluss/repository.js", "../../buero.js", "../../klaerung.js"]) expect(lis(f), f).not.toMatch(/an(:| of) \[?"dispo:chefin"/);
-    expect(lis("../../buero.js").match(/for \(const an of \["dispo:lohn"\]\)/g)).toHaveLength(2);
+    expect([...lohnGlocke()], "D1 : clé lohn:glocken_nur_lohn sur « an »").toEqual(["dispo:lohn"]);
+    // D1 (13.11) : la chefin ne reste que dans la branche AUS de la clé (comportement prod), jamais en dur
+    expect(lis("../../buero.js").match(/for \(const an of \(lohnMineurAn\(LOHN_MINEURS\.GLOCKEN_NUR_LOHN\) \? \["dispo:lohn"\] : \["dispo:chefin", "dispo:lohn"\]\)\)/g)).toHaveLength(2);
+    expect(lis("../../klaerung.js")).toMatch(/an: lohnMineurAn\(LOHN_MINEURS\.GLOCKEN_NUR_LOHN\) \? "dispo:lohn" : "dispo:chefin", typ: "lohn_klaerung", prioritaet: "wichtig"/);
+    expect(lis("../../../abschluss/repository.js").match(/for \(const an of lohnGlocke\(\)\)/g)).toHaveLength(2);
   });
 });

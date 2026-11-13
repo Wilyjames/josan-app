@@ -2,6 +2,8 @@
 // Réserve 2 de l'audit (rejeu d8ff85a06) : les contrats changés AVANT le correctif n'ont pas de Verlauf → le rejeu
 // rétroactif reste inchangé pour eux. MONDE INVENTÉ (MA-1, MA-2, MA-3).
 import { describe, it, expect } from "vitest";
+import { lohnMineureAlleSetzen } from "../../../../lib/lohnMineurs.js";
+lohnMineureAlleSetzen(true);   // D1 (13.11) : ces bancs jugent le lot ALLUMÉ (toutes les clés lohn:… sur « an ») ; AUS : mineurs/d1-aus-identique
 import { vertragVerlaufAusJournal, vertragVerlaufAnwenden } from "../../vertragVerlaufNachtrag.js";
 import { vertragAm } from "../../../../lib/vertrag.js";
 

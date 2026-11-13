@@ -6,6 +6,8 @@
 //       Wartezeit) se retire au prorata des jours ouvrés du mois : Fixgehalt ÷ Arbeitstage × jours non payés.
 // m12 : un Krank pendant la Wartezeit (EFZG § 3 Abs. 3) gardait le Fixgehalt entier → il se retire comme ci-dessus.
 import { describe, it, expect } from "vitest";
+import { lohnMineureAlleSetzen } from "../../../../lib/lohnMineurs.js";
+lohnMineureAlleSetzen(true);   // D1 (13.11) : ces bancs jugent le lot ALLUMÉ (toutes les clés lohn:… sur « an ») ; AUS : mineurs/d1-aus-identique
 import { bueroLohnMonat, bueroKategorienJeMa, bueroAbwesenheitDazu } from "../../buero.js";
 
 const lohn = (sd, monat, antraege, konfig) => bueroAbwesenheitDazu(bueroLohnMonat([], sd, monat, konfig), sd, monat,

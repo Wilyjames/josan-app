@@ -5,6 +5,8 @@
 //  S3 : deux Schichten qui se chevauchent : la paie compte ce qui est écrit, le Prüfassistent le signale (hoch) et
 //       retient la clôture — une saisie fausse se corrige, elle ne se devine pas.
 import { describe, it, expect } from "vitest";
+import { lohnMineureAlleSetzen } from "../../../../lib/lohnMineurs.js";
+lohnMineureAlleSetzen(true);   // D1 (13.11) : ces bancs jugent le lot ALLUMÉ (toutes les clés lohn:… sur « an ») ; AUS : mineurs/d1-aus-identique
 import { bueroLohnMonat, bueroKategorienJeMa, bueroAbwesenheitDazu } from "../../buero.js";
 import { berechneLohnMonat } from "../../logic.js";
 import { lohnZeilenAus, lohnAnomalien } from "../../pruefassistent.js";

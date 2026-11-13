@@ -5,6 +5,8 @@
 //  MONDE INVENTÉ (MA-1, « Audit Probemann »).
 // ============================================================
 import { describe, it, expect, afterAll } from "vitest";
+import { lohnMineureAlleSetzen } from "../../../../lib/lohnMineurs.js";
+lohnMineureAlleSetzen(true);   // D1 (13.11) : ces bancs jugent le lot ALLUMÉ (toutes les clés lohn:… sur « an ») ; AUS : mineurs/d1-aus-identique
 import { normSd } from "../../../../lib/lohn.js";
 import { nachweisMonat, kategorienAusDaten } from "../../nachweis.js";
 import { bueroNachweisPdfZellen, bueroNachweisPdfHerunterladen } from "../../bueroNachweisPdf.js";

@@ -4,6 +4,8 @@
 // (b) à la sortie avant les 6 mois, (c) à la sortie au premier semestre ; Abs. 2 : une fraction ≥ ½ jour s'arrondit
 // à un jour entier (sans effet pour 24/12 et 12/12, gardé pour la règle). Une saisie à la main (« Urlaub/J. ») reste la décision humaine (Wortlaut n°64). MONDE INVENTÉ.
 import { describe, it, expect } from "vitest";
+import { lohnMineureAlleSetzen } from "../../../../lib/lohnMineurs.js";
+lohnMineureAlleSetzen(true);   // D1 (13.11) : ces bancs jugent le lot ALLUMÉ (toutes les clés lohn:… sur « an ») ; AUS : mineurs/d1-aus-identique
 import { urlaubsAnspruchStandard, vertragsAnspruch } from "../../../../lib/vertrag.js";
 
 const VZ = { id: "ma-1", name: "MA-1", vertrag: "vollzeit_168" };
