@@ -382,3 +382,4 @@ Légende : [x] = prêt à monter (node + nav rendus, 0 rouge neuf) · [~] = en c
 - 18:29Z hotfix 432650 monté @0e3606b312 (97/97). Complément …m94z réparti (OUBLIES-REPARTITION.md). Rouge v10 .jv-namen : correctif m1/ba-24-jv-v10-38-1113 @0a707d1e8e, lecteurs en cours. notiz 432410→432910 : porteur ba-24.
 - 18:30Z css37b : T32 @664cb7f53b + reste @133a11abf9 acceptés, montage après nav37b (reste puis T32 ; LohnBereich résolu par le chef) ; T31 + MaPlan → 39.
 - 18:35Z OUI épingle e2 master-* (A2-droits-03, s-droits37) ; R2 wagon 16 : AV-12 abandon déclaré (doublon A2-gestes-03), le reste au 38 ; s-lib37 OUI datei-waise l.51 ; notiz m1/ba-24-notiz-38-1113 @86009df0b3 (432910, vergleich 0, 1605 lecteurs en file) ; gp-02/03 FAIT.
+- 18:41Z A2-droits mineures @7b1149a1ea accepté (merge à blanc propre, montage après 515 nav) ; jeton App.jsx : L07 G3 (josan37 @a60b32b57b) au rang 5 ; A.mig OUI notiz 432910 (…2p7r).
