@@ -1,0 +1,2530 @@
+{
+ "aus-390-false": {
+  "ein": false,
+  "nur315": false,
+  "nur334": false,
+  "schluessel334": null,
+  "schluessel315": null,
+  "read_from_schluessel": 0,
+  "schirme": [
+   {
+    "nr": "307",
+    "drole": "mitarbeiter",
+    "wo": "ma-tab-plan",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     ""
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 10,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 390
+    },
+    "fokus": [],
+    "zeichen": null,
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    },
+    "thema": "light",
+    "text": "Vorherige Woche KW 46 DIESE WOCHE 09. – 15. Nov. 2026 · 2 Einsätze · 15:30 h Nächste Woche Du fährst diese Woche 2× · Fahrzeug-Start: Musterweg 5, Flörsheim-Dalsheim MO 09 07:00 – 15:00 vorbei Karlsruhe Gbf 100 SI Sakra: Fabian Nack ⭐ Du fährst FN ✓ Ist bestätigt DI 10 20:00 – 04:30 Nacht vorbei Karlsruhe Gbf 100 SI Du fährst Ist-Zeit fehlt LN: fehlt hochladen digital ✓ MI 11 100 SI Storniert Karlsruhe Gbf Kein Einsatz an diesem Tag. · kein Leistungsnachweis nötig DO 12 frei FR 13 frei SA 14 frei SO 15 frei ⏰ Wecker laden (.ics) 🔕 Push blockiert Notfall",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "326",
+    "drole": "teamleiter",
+    "wo": "showroom",
+    "schritte": [
+     "[data-anker=\"team.rail.anfr\"] ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Bestätigungen",
+     "Team"
+    ],
+    "menueOk": false,
+    "menueKopf": {
+     "zentrale": "kommunikation",
+     "kopf": "ja"
+    },
+    "zentrale": true,
+    "menue": [
+     "menue-eintrag-showroom",
+     "zentrale.kommunikation.showroom",
+     "mobbar-showroom"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 16,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [
+      "bald"
+     ],
+     "breite": 390
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    },
+    "thema": "light",
+    "text": "Chats Meldungen 1 Postfach Aufgaben Anträge Anforderung Anfragen DU Zurück Anfragen 1 dringend Alle · 3 Abwesenheiten · 2 Anträge · 1 DRINGEND 1 überfällig oder heute fällig MA Milan Alder eben Abwesenheit Krankmeldung · Krank 13.11.2026 DIESE WOCHE 2 wartet seit einem Tag oder wird bald fällig FN Fabian Nack 1 Tag Antrag Schichttausch · Familientermin — Tausch mit Bertil gewünscht DH Dorian Hellmann eben Abwesenheit Urlaubsantrag · 20.11.2026 · Urlaub: Familienfeier",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "326-qm",
+    "drole": "qm",
+    "wo": "showroom",
+    "schritte": [
+     "[data-anker=\"team.rail.anfr\"] ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Bestätigungen",
+     "Team"
+    ],
+    "menueOk": false,
+    "menueKopf": {
+     "zentrale": "kommunikation",
+     "kopf": "ja"
+    },
+    "zentrale": true,
+    "menue": [
+     "menue-eintrag-showroom",
+     "zentrale.kommunikation.showroom",
+     "mobbar-showroom"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 11,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 390
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    },
+    "thema": "light",
+    "text": "Chats Meldungen 1 Postfach Aufgaben Anträge Anforderung Anfragen DU Zurück Anfragen Alle Alles beantwortet — niemand wartet.",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-chefin",
+    "drole": "chefin",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary absent"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 35,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 370
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    },
+    "thema": "light",
+    "text": "DATENCENTER (3) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info Dokumente Dossiers 3 Zu klären 2 NEU 0 IN BEARBEITUNG 1 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte (2) 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (3) 📄 Leistungsnachweise (2) 🩺 Krank- & Urlaubsnachweise (1) 📄 Leistungsnachweise ln_wiesloch.jpg BÜ Wiesloch 13.11.26 Timon Neuber ● Neu ▾ 👁 Ansehen ⓘ Details 🔍 Prüfen ✎ Bearbeiten 🗑 📄 Leistungsnachweise LN_kaiserslautern_hbf.jpg Karlsruhe Gbf 13.11.26 Dorian Hellmann ✓ Bearbeitet ▾ 👁 Ansehen ⓘ Details 🔍 Prüfen ✎ Bearbeiten 🗑 🩺 Krank- & Urlaubsnachweise AU_Milan_Alder.pdf krank 13.11.26 Milan Alder ● Neu ▾ 👁 Ansehen ⓘ Details 🔍 Prüfen ✎ Bearbeiten 🗑 PRÜFUNG ◔ 2 unvollständig Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-lohn",
+    "drole": "lohn",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary absent"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 15,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 370
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    },
+    "thema": "light",
+    "text": "DATENCENTER (0) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info Dokumente Dossiers 7 Zu klären 21 0 NEU 0 IN BEARBEITUNG 0 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (0) 🗄 In deinem Bereich liegt nichts. 🗄 Ganzes Haus zeigen (2) Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-material",
+    "drole": "material",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary absent"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 22,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 370
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    },
+    "thema": "light",
+    "text": "DATENCENTER (2) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info Dokumente Dossiers 7 Zu klären 21 1 NEU 0 IN BEARBEITUNG 1 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte (1) 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (2) 📄 Leistungsnachweise (2) 📄 Leistungsnachweise ln_wiesloch.jpg BÜ Wiesloch 13.11.26 Timon Neuber ● Neu ▾ 👁 Ansehen ⓘ Details 📄 Leistungsnachweise LN_kaiserslautern_hbf.jpg Karlsruhe Gbf 13.11.26 Dorian Hellmann ✓ Bearbeitet ▾ 👁 Ansehen ⓘ Details PRÜFUNG ◔ 2 unvollständig Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-einsatzleiter",
+    "drole": "einsatzleiter",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary absent"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 15,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 370
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    },
+    "thema": "light",
+    "text": "DATENCENTER (0) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info Dokumente Dossiers 7 Zu klären 21 0 NEU 0 IN BEARBEITUNG 0 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (0) 🗄 In deinem Bereich liegt nichts. 🗄 Ganzes Haus zeigen (2) Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   }
+  ],
+  "anmeldung": {
+   "mitarbeiter": {
+    "konsole": [],
+    "fremd": []
+   },
+   "teamleiter": {
+    "konsole": [],
+    "fremd": []
+   },
+   "qm": {
+    "konsole": [],
+    "fremd": []
+   },
+   "chefin": {
+    "konsole": [],
+    "fremd": []
+   },
+   "lohn": {
+    "konsole": [],
+    "fremd": []
+   },
+   "material": {
+    "konsole": [],
+    "fremd": []
+   },
+   "einsatzleiter": {
+    "konsole": [],
+    "fremd": []
+   }
+  },
+  "breite": 390,
+  "dunkel": false,
+  "nur": [
+   "307",
+   "326",
+   "326-qm",
+   "334-chefin",
+   "334-lohn",
+   "334-material",
+   "334-einsatzleiter"
+  ],
+  "schluesselArg": {
+   "ma:plan_nur_echter_storno": "an",
+   "komm:anfragen_nur_mit_recht": "an",
+   "postfach:domaenen": "an"
+  }
+ },
+ "ein-390-false": {
+  "ein": true,
+  "nur315": false,
+  "nur334": false,
+  "schluessel334": "an",
+  "schluessel315": null,
+  "read_from_schluessel": 2,
+  "schirme": [
+   {
+    "nr": "307",
+    "drole": "mitarbeiter",
+    "wo": "ma-tab-plan",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     ""
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 10,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 390
+    },
+    "fokus": [],
+    "zeichen": null,
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    },
+    "thema": "light",
+    "text": "Vorherige Woche KW 46 DIESE WOCHE 09. – 15. Nov. 2026 · 2 Einsätze · 15:30 h Nächste Woche Du fährst diese Woche 2× · Fahrzeug-Start: Musterweg 5, Flörsheim-Dalsheim MO 09 07:00 – 15:00 vorbei Karlsruhe Gbf 100 SI Sakra: Fabian Nack ⭐ Du fährst FN ✓ Ist bestätigt DI 10 20:00 – 04:30 Nacht vorbei Karlsruhe Gbf 100 SI Du fährst Ist-Zeit fehlt LN: fehlt hochladen digital ✓ MI 11 100 SI Storniert Karlsruhe Gbf Kein Einsatz an diesem Tag. · kein Leistungsnachweis nötig DO 12 frei FR 13 frei SA 14 frei SO 15 frei ⏰ Wecker laden (.ics) 🔕 Push blockiert Notfall",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "326",
+    "drole": "teamleiter",
+    "wo": "showroom",
+    "schritte": [
+     "[data-anker=\"team.rail.anfr\"] ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Bestätigungen",
+     "Team"
+    ],
+    "menueOk": false,
+    "menueKopf": {
+     "zentrale": "kommunikation",
+     "kopf": "ja"
+    },
+    "zentrale": true,
+    "menue": [
+     "menue-eintrag-showroom",
+     "zentrale.kommunikation.showroom",
+     "mobbar-showroom"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 16,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [
+      "bald"
+     ],
+     "breite": 390
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    },
+    "thema": "light",
+    "text": "Chats Meldungen 1 Postfach Aufgaben Anträge Anforderung Anfragen DU Zurück Anfragen 1 dringend Alle · 3 Abwesenheiten · 2 Anträge · 1 DRINGEND 1 überfällig oder heute fällig MA Milan Alder eben Abwesenheit Krankmeldung · Krank 13.11.2026 DIESE WOCHE 2 wartet seit einem Tag oder wird bald fällig FN Fabian Nack 1 Tag Antrag Schichttausch · Familientermin — Tausch mit Bertil gewünscht DH Dorian Hellmann eben Abwesenheit Urlaubsantrag · 20.11.2026 · Urlaub: Familienfeier",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "326-qm",
+    "drole": "qm",
+    "wo": "showroom",
+    "schritte": [
+     "[data-anker=\"team.rail.anfr\"] ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Bestätigungen",
+     "Team"
+    ],
+    "menueOk": false,
+    "menueKopf": {
+     "zentrale": "kommunikation",
+     "kopf": "ja"
+    },
+    "zentrale": true,
+    "menue": [
+     "menue-eintrag-showroom",
+     "zentrale.kommunikation.showroom",
+     "mobbar-showroom"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 11,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 390
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    },
+    "thema": "light",
+    "text": "Chats Meldungen 1 Postfach Aufgaben Anträge Anforderung Anfragen DU Zurück Anfragen Alle Alles beantwortet — niemand wartet.",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-chefin",
+    "drole": "chefin",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 41,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 370
+    },
+    "fokus": [],
+    "zeichen": 1,
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    },
+    "thema": "light",
+    "text": "DATENCENTER (3) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info 📥 Postfach Kraftstoff-Postfach Material-Postfach Lohn-Postfach Zu erledigen Nach Zeitraum Abdeckung Nichts zu erledigen. Dokumente Dossiers 3 Zu klären 2 NEU 0 IN BEARBEITUNG 1 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte (2) 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (3) 📄 Leistungsnachweise (2) 🩺 Krank- & Urlaubsnachweise (1) 📄 Leistungsnachweise ln_wiesloch.jpg BÜ Wiesloch 13.11.26 Timon Neuber ● Neu ▾ 👁 Ansehen ⓘ Details 🔍 Prüfen ✎ Bearbeiten 🗑 📄 Leistungsnachweise LN_kaiserslautern_hbf.jpg Karlsruhe Gbf 13.11.26 Dorian Hellmann ✓ Bearbeitet ▾ 👁 Ansehen ⓘ Details 🔍 Prüfen ✎ Bearbeiten 🗑 🩺 Krank- & Urlaubsnachweise AU_Milan_Alder.pdf krank 13.11.26 Milan Alder ● Neu ▾ 👁 Ansehen ⓘ Details 🔍 Prüfen ✎ Bearbeiten 🗑 PRÜFUNG ◔ 2 unvollständig Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": {
+     "knoepfe": 6,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 340
+    },
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-lohn",
+    "drole": "lohn",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 20,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 370
+    },
+    "fokus": [],
+    "zeichen": 1,
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    },
+    "thema": "light",
+    "text": "DATENCENTER (0) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info 📥 Postfach Kraftstoff-Postfach Lohn-Postfach Zu erledigen Nach Zeitraum Abdeckung Nichts zu erledigen. Dokumente Dossiers 7 Zu klären 21 0 NEU 0 IN BEARBEITUNG 0 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (0) 🗄 In deinem Bereich liegt nichts. 🗄 Ganzes Haus zeigen (2) Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": {
+     "knoepfe": 5,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 340
+    },
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-material",
+    "drole": "material",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 26,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 370
+    },
+    "fokus": [],
+    "zeichen": 1,
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    },
+    "thema": "light",
+    "text": "DATENCENTER (2) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info 📥 Postfach Material-Postfach Zu erledigen Nach Zeitraum Abdeckung Nichts zu erledigen. Dokumente Dossiers 7 Zu klären 21 1 NEU 0 IN BEARBEITUNG 1 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte (1) 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (2) 📄 Leistungsnachweise (2) 📄 Leistungsnachweise ln_wiesloch.jpg BÜ Wiesloch 13.11.26 Timon Neuber ● Neu ▾ 👁 Ansehen ⓘ Details 📄 Leistungsnachweise LN_kaiserslautern_hbf.jpg Karlsruhe Gbf 13.11.26 Dorian Hellmann ✓ Bearbeitet ▾ 👁 Ansehen ⓘ Details PRÜFUNG ◔ 2 unvollständig Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": {
+     "knoepfe": 4,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 340
+    },
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-einsatzleiter",
+    "drole": "einsatzleiter",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 19,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 370
+    },
+    "fokus": [],
+    "zeichen": 1,
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    },
+    "thema": "light",
+    "text": "DATENCENTER (0) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info 📥 Postfach Material-Postfach Zu erledigen Nach Zeitraum Abdeckung Nichts zu erledigen. Dokumente Dossiers 7 Zu klären 21 0 NEU 0 IN BEARBEITUNG 0 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (0) 🗄 In deinem Bereich liegt nichts. 🗄 Ganzes Haus zeigen (2) Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": {
+     "knoepfe": 4,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 340
+    },
+    "konsole": [],
+    "fremd": []
+   }
+  ],
+  "anmeldung": {
+   "mitarbeiter": {
+    "konsole": [],
+    "fremd": []
+   },
+   "teamleiter": {
+    "konsole": [],
+    "fremd": []
+   },
+   "qm": {
+    "konsole": [],
+    "fremd": []
+   },
+   "chefin": {
+    "konsole": [],
+    "fremd": []
+   },
+   "lohn": {
+    "konsole": [],
+    "fremd": []
+   },
+   "material": {
+    "konsole": [],
+    "fremd": []
+   },
+   "einsatzleiter": {
+    "konsole": [],
+    "fremd": []
+   }
+  },
+  "breite": 390,
+  "dunkel": false,
+  "nur": [
+   "307",
+   "326",
+   "326-qm",
+   "334-chefin",
+   "334-lohn",
+   "334-material",
+   "334-einsatzleiter"
+  ],
+  "schluesselArg": {
+   "ma:plan_nur_echter_storno": "an",
+   "komm:anfragen_nur_mit_recht": "an",
+   "postfach:domaenen": "an"
+  }
+ },
+ "aus-390-true": {
+  "ein": false,
+  "nur315": false,
+  "nur334": false,
+  "schluessel334": null,
+  "schluessel315": null,
+  "read_from_schluessel": 0,
+  "schirme": [
+   {
+    "nr": "307",
+    "drole": "mitarbeiter",
+    "wo": "ma-tab-plan",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     ""
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 10,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 390
+    },
+    "fokus": [],
+    "zeichen": null,
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    },
+    "thema": "light",
+    "text": "Vorherige Woche KW 46 DIESE WOCHE 09. – 15. Nov. 2026 · 2 Einsätze · 15:30 h Nächste Woche Du fährst diese Woche 2× · Fahrzeug-Start: Musterweg 5, Flörsheim-Dalsheim MO 09 07:00 – 15:00 vorbei Karlsruhe Gbf 100 SI Sakra: Fabian Nack ⭐ Du fährst FN ✓ Ist bestätigt DI 10 20:00 – 04:30 Nacht vorbei Karlsruhe Gbf 100 SI Du fährst Ist-Zeit fehlt LN: fehlt hochladen digital ✓ MI 11 100 SI Storniert Karlsruhe Gbf Kein Einsatz an diesem Tag. · kein Leistungsnachweis nötig DO 12 frei FR 13 frei SA 14 frei SO 15 frei ⏰ Wecker laden (.ics) 🔕 Push blockiert Notfall",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "326",
+    "drole": "teamleiter",
+    "wo": "showroom",
+    "schritte": [
+     "[data-anker=\"team.rail.anfr\"] ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Bestätigungen",
+     "Team"
+    ],
+    "menueOk": false,
+    "menueKopf": {
+     "zentrale": "kommunikation",
+     "kopf": "ja"
+    },
+    "zentrale": true,
+    "menue": [
+     "menue-eintrag-showroom",
+     "zentrale.kommunikation.showroom",
+     "mobbar-showroom"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 16,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [
+      "bald"
+     ],
+     "breite": 390
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    },
+    "thema": "light",
+    "text": "Chats Meldungen 1 Postfach Aufgaben Anträge Anforderung Anfragen DU Zurück Anfragen 1 dringend Alle · 3 Abwesenheiten · 2 Anträge · 1 DRINGEND 1 überfällig oder heute fällig MA Milan Alder eben Abwesenheit Krankmeldung · Krank 13.11.2026 DIESE WOCHE 2 wartet seit einem Tag oder wird bald fällig FN Fabian Nack 1 Tag Antrag Schichttausch · Familientermin — Tausch mit Bertil gewünscht DH Dorian Hellmann eben Abwesenheit Urlaubsantrag · 20.11.2026 · Urlaub: Familienfeier",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "326-qm",
+    "drole": "qm",
+    "wo": "showroom",
+    "schritte": [
+     "[data-anker=\"team.rail.anfr\"] ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Bestätigungen",
+     "Team"
+    ],
+    "menueOk": false,
+    "menueKopf": {
+     "zentrale": "kommunikation",
+     "kopf": "ja"
+    },
+    "zentrale": true,
+    "menue": [
+     "menue-eintrag-showroom",
+     "zentrale.kommunikation.showroom",
+     "mobbar-showroom"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 11,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 390
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    },
+    "thema": "light",
+    "text": "Chats Meldungen 1 Postfach Aufgaben Anträge Anforderung Anfragen DU Zurück Anfragen Alle Alles beantwortet — niemand wartet.",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-chefin",
+    "drole": "chefin",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary absent"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 35,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 370
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    },
+    "thema": "light",
+    "text": "DATENCENTER (3) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info Dokumente Dossiers 3 Zu klären 2 NEU 0 IN BEARBEITUNG 1 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte (2) 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (3) 📄 Leistungsnachweise (2) 🩺 Krank- & Urlaubsnachweise (1) 📄 Leistungsnachweise ln_wiesloch.jpg BÜ Wiesloch 13.11.26 Timon Neuber ● Neu ▾ 👁 Ansehen ⓘ Details 🔍 Prüfen ✎ Bearbeiten 🗑 📄 Leistungsnachweise LN_kaiserslautern_hbf.jpg Karlsruhe Gbf 13.11.26 Dorian Hellmann ✓ Bearbeitet ▾ 👁 Ansehen ⓘ Details 🔍 Prüfen ✎ Bearbeiten 🗑 🩺 Krank- & Urlaubsnachweise AU_Milan_Alder.pdf krank 13.11.26 Milan Alder ● Neu ▾ 👁 Ansehen ⓘ Details 🔍 Prüfen ✎ Bearbeiten 🗑 PRÜFUNG ◔ 2 unvollständig Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-lohn",
+    "drole": "lohn",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary absent"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 15,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 370
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    },
+    "thema": "light",
+    "text": "DATENCENTER (0) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info Dokumente Dossiers 7 Zu klären 21 0 NEU 0 IN BEARBEITUNG 0 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (0) 🗄 In deinem Bereich liegt nichts. 🗄 Ganzes Haus zeigen (2) Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-material",
+    "drole": "material",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary absent"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 22,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 370
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    },
+    "thema": "light",
+    "text": "DATENCENTER (2) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info Dokumente Dossiers 7 Zu klären 21 1 NEU 0 IN BEARBEITUNG 1 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte (1) 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (2) 📄 Leistungsnachweise (2) 📄 Leistungsnachweise ln_wiesloch.jpg BÜ Wiesloch 13.11.26 Timon Neuber ● Neu ▾ 👁 Ansehen ⓘ Details 📄 Leistungsnachweise LN_kaiserslautern_hbf.jpg Karlsruhe Gbf 13.11.26 Dorian Hellmann ✓ Bearbeitet ▾ 👁 Ansehen ⓘ Details PRÜFUNG ◔ 2 unvollständig Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-einsatzleiter",
+    "drole": "einsatzleiter",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary absent"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 15,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 370
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    },
+    "thema": "light",
+    "text": "DATENCENTER (0) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info Dokumente Dossiers 7 Zu klären 21 0 NEU 0 IN BEARBEITUNG 0 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (0) 🗄 In deinem Bereich liegt nichts. 🗄 Ganzes Haus zeigen (2) Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   }
+  ],
+  "anmeldung": {
+   "mitarbeiter": {
+    "konsole": [
+     "pageerror: TypeError: Cannot read properties of null (reading 'getAttribute')"
+    ],
+    "fremd": []
+   },
+   "teamleiter": {
+    "konsole": [
+     "pageerror: TypeError: Cannot read properties of null (reading 'getAttribute')"
+    ],
+    "fremd": []
+   },
+   "qm": {
+    "konsole": [
+     "pageerror: TypeError: Cannot read properties of null (reading 'getAttribute')"
+    ],
+    "fremd": []
+   },
+   "chefin": {
+    "konsole": [
+     "pageerror: TypeError: Cannot read properties of null (reading 'getAttribute')"
+    ],
+    "fremd": []
+   },
+   "lohn": {
+    "konsole": [
+     "pageerror: TypeError: Cannot read properties of null (reading 'getAttribute')"
+    ],
+    "fremd": []
+   },
+   "material": {
+    "konsole": [
+     "pageerror: TypeError: Cannot read properties of null (reading 'getAttribute')"
+    ],
+    "fremd": []
+   },
+   "einsatzleiter": {
+    "konsole": [
+     "pageerror: TypeError: Cannot read properties of null (reading 'getAttribute')"
+    ],
+    "fremd": []
+   }
+  },
+  "breite": 390,
+  "dunkel": true,
+  "nur": [
+   "307",
+   "326",
+   "326-qm",
+   "334-chefin",
+   "334-lohn",
+   "334-material",
+   "334-einsatzleiter"
+  ],
+  "schluesselArg": {
+   "ma:plan_nur_echter_storno": "an",
+   "komm:anfragen_nur_mit_recht": "an",
+   "postfach:domaenen": "an"
+  }
+ },
+ "ein-390-true": {
+  "ein": true,
+  "nur315": false,
+  "nur334": false,
+  "schluessel334": "an",
+  "schluessel315": null,
+  "read_from_schluessel": 2,
+  "schirme": [
+   {
+    "nr": "307",
+    "drole": "mitarbeiter",
+    "wo": "ma-tab-plan",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     ""
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 10,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 390
+    },
+    "fokus": [],
+    "zeichen": null,
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    },
+    "thema": "light",
+    "text": "Vorherige Woche KW 46 DIESE WOCHE 09. – 15. Nov. 2026 · 2 Einsätze · 15:30 h Nächste Woche Du fährst diese Woche 2× · Fahrzeug-Start: Musterweg 5, Flörsheim-Dalsheim MO 09 07:00 – 15:00 vorbei Karlsruhe Gbf 100 SI Sakra: Fabian Nack ⭐ Du fährst FN ✓ Ist bestätigt DI 10 20:00 – 04:30 Nacht vorbei Karlsruhe Gbf 100 SI Du fährst Ist-Zeit fehlt LN: fehlt hochladen digital ✓ MI 11 100 SI Storniert Karlsruhe Gbf Kein Einsatz an diesem Tag. · kein Leistungsnachweis nötig DO 12 frei FR 13 frei SA 14 frei SO 15 frei ⏰ Wecker laden (.ics) 🔕 Push blockiert Notfall",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "326",
+    "drole": "teamleiter",
+    "wo": "showroom",
+    "schritte": [
+     "[data-anker=\"team.rail.anfr\"] ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Bestätigungen",
+     "Team"
+    ],
+    "menueOk": false,
+    "menueKopf": {
+     "zentrale": "kommunikation",
+     "kopf": "ja"
+    },
+    "zentrale": true,
+    "menue": [
+     "menue-eintrag-showroom",
+     "zentrale.kommunikation.showroom",
+     "mobbar-showroom"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 16,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [
+      "bald"
+     ],
+     "breite": 390
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    },
+    "thema": "light",
+    "text": "Chats Meldungen 1 Postfach Aufgaben Anträge Anforderung Anfragen DU Zurück Anfragen 1 dringend Alle · 3 Abwesenheiten · 2 Anträge · 1 DRINGEND 1 überfällig oder heute fällig MA Milan Alder eben Abwesenheit Krankmeldung · Krank 13.11.2026 DIESE WOCHE 2 wartet seit einem Tag oder wird bald fällig FN Fabian Nack 1 Tag Antrag Schichttausch · Familientermin — Tausch mit Bertil gewünscht DH Dorian Hellmann eben Abwesenheit Urlaubsantrag · 20.11.2026 · Urlaub: Familienfeier",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "326-qm",
+    "drole": "qm",
+    "wo": "showroom",
+    "schritte": [
+     "[data-anker=\"team.rail.anfr\"] ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Bestätigungen",
+     "Team"
+    ],
+    "menueOk": false,
+    "menueKopf": {
+     "zentrale": "kommunikation",
+     "kopf": "ja"
+    },
+    "zentrale": true,
+    "menue": [
+     "menue-eintrag-showroom",
+     "zentrale.kommunikation.showroom",
+     "mobbar-showroom"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 11,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 390
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    },
+    "thema": "light",
+    "text": "Chats Meldungen 1 Postfach Aufgaben Anträge Anforderung Anfragen DU Zurück Anfragen Alle Alles beantwortet — niemand wartet.",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-chefin",
+    "drole": "chefin",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 41,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 370
+    },
+    "fokus": [],
+    "zeichen": 1,
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    },
+    "thema": "light",
+    "text": "DATENCENTER (3) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info 📥 Postfach Kraftstoff-Postfach Material-Postfach Lohn-Postfach Zu erledigen Nach Zeitraum Abdeckung Nichts zu erledigen. Dokumente Dossiers 3 Zu klären 2 NEU 0 IN BEARBEITUNG 1 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte (2) 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (3) 📄 Leistungsnachweise (2) 🩺 Krank- & Urlaubsnachweise (1) 📄 Leistungsnachweise ln_wiesloch.jpg BÜ Wiesloch 13.11.26 Timon Neuber ● Neu ▾ 👁 Ansehen ⓘ Details 🔍 Prüfen ✎ Bearbeiten 🗑 📄 Leistungsnachweise LN_kaiserslautern_hbf.jpg Karlsruhe Gbf 13.11.26 Dorian Hellmann ✓ Bearbeitet ▾ 👁 Ansehen ⓘ Details 🔍 Prüfen ✎ Bearbeiten 🗑 🩺 Krank- & Urlaubsnachweise AU_Milan_Alder.pdf krank 13.11.26 Milan Alder ● Neu ▾ 👁 Ansehen ⓘ Details 🔍 Prüfen ✎ Bearbeiten 🗑 PRÜFUNG ◔ 2 unvollständig Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": {
+     "knoepfe": 6,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 340
+    },
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-lohn",
+    "drole": "lohn",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 20,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 370
+    },
+    "fokus": [],
+    "zeichen": 1,
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    },
+    "thema": "light",
+    "text": "DATENCENTER (0) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info 📥 Postfach Kraftstoff-Postfach Lohn-Postfach Zu erledigen Nach Zeitraum Abdeckung Nichts zu erledigen. Dokumente Dossiers 7 Zu klären 21 0 NEU 0 IN BEARBEITUNG 0 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (0) 🗄 In deinem Bereich liegt nichts. 🗄 Ganzes Haus zeigen (2) Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": {
+     "knoepfe": 5,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 340
+    },
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-material",
+    "drole": "material",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 26,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 370
+    },
+    "fokus": [],
+    "zeichen": 1,
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    },
+    "thema": "light",
+    "text": "DATENCENTER (2) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info 📥 Postfach Material-Postfach Zu erledigen Nach Zeitraum Abdeckung Nichts zu erledigen. Dokumente Dossiers 7 Zu klären 21 1 NEU 0 IN BEARBEITUNG 1 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte (1) 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (2) 📄 Leistungsnachweise (2) 📄 Leistungsnachweise ln_wiesloch.jpg BÜ Wiesloch 13.11.26 Timon Neuber ● Neu ▾ 👁 Ansehen ⓘ Details 📄 Leistungsnachweise LN_kaiserslautern_hbf.jpg Karlsruhe Gbf 13.11.26 Dorian Hellmann ✓ Bearbeitet ▾ 👁 Ansehen ⓘ Details PRÜFUNG ◔ 2 unvollständig Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": {
+     "knoepfe": 4,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 340
+    },
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-einsatzleiter",
+    "drole": "einsatzleiter",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 19,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 370
+    },
+    "fokus": [],
+    "zeichen": 1,
+    "breite": {
+     "scroll": 390,
+     "sicht": 390
+    },
+    "thema": "light",
+    "text": "DATENCENTER (0) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info 📥 Postfach Material-Postfach Zu erledigen Nach Zeitraum Abdeckung Nichts zu erledigen. Dokumente Dossiers 7 Zu klären 21 0 NEU 0 IN BEARBEITUNG 0 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (0) 🗄 In deinem Bereich liegt nichts. 🗄 Ganzes Haus zeigen (2) Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": {
+     "knoepfe": 4,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 340
+    },
+    "konsole": [],
+    "fremd": []
+   }
+  ],
+  "anmeldung": {
+   "mitarbeiter": {
+    "konsole": [
+     "pageerror: TypeError: Cannot read properties of null (reading 'getAttribute')"
+    ],
+    "fremd": []
+   },
+   "teamleiter": {
+    "konsole": [
+     "pageerror: TypeError: Cannot read properties of null (reading 'getAttribute')"
+    ],
+    "fremd": []
+   },
+   "qm": {
+    "konsole": [
+     "pageerror: TypeError: Cannot read properties of null (reading 'getAttribute')"
+    ],
+    "fremd": []
+   },
+   "chefin": {
+    "konsole": [
+     "pageerror: TypeError: Cannot read properties of null (reading 'getAttribute')"
+    ],
+    "fremd": []
+   },
+   "lohn": {
+    "konsole": [
+     "pageerror: TypeError: Cannot read properties of null (reading 'getAttribute')"
+    ],
+    "fremd": []
+   },
+   "material": {
+    "konsole": [
+     "pageerror: TypeError: Cannot read properties of null (reading 'getAttribute')"
+    ],
+    "fremd": []
+   },
+   "einsatzleiter": {
+    "konsole": [
+     "pageerror: TypeError: Cannot read properties of null (reading 'getAttribute')"
+    ],
+    "fremd": []
+   }
+  },
+  "breite": 390,
+  "dunkel": true,
+  "nur": [
+   "307",
+   "326",
+   "326-qm",
+   "334-chefin",
+   "334-lohn",
+   "334-material",
+   "334-einsatzleiter"
+  ],
+  "schluesselArg": {
+   "ma:plan_nur_echter_storno": "an",
+   "komm:anfragen_nur_mit_recht": "an",
+   "postfach:domaenen": "an"
+  }
+ },
+ "aus-1440-false": {
+  "ein": false,
+  "nur315": false,
+  "nur334": false,
+  "schluessel334": null,
+  "schluessel315": null,
+  "read_from_schluessel": 0,
+  "schirme": [
+   {
+    "nr": "307",
+    "drole": "mitarbeiter",
+    "wo": "ma-tab-plan",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     ""
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 17,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1208
+    },
+    "fokus": [],
+    "zeichen": null,
+    "breite": {
+     "scroll": 1440,
+     "sicht": 1440
+    },
+    "thema": "light",
+    "text": "Vorherige Woche KW 46 DIESE WOCHE 09. – 15. Nov. 2026 · 2 Einsätze · 15:30 h Nächste Woche Du fährst diese Woche 2× · Fahrzeug-Start: Musterweg 5, Flörsheim-Dalsheim MO 09 07:00 – 15:00 vorbei Karlsruhe Gbf 100 SI Sakra: Fabian Nack ⭐ Du fährst FN ✓ Ist bestätigt DI 10 20:00 – 04:30 Nacht vorbei Karlsruhe Gbf 100 SI Du fährst Ist-Zeit fehlt LN: fehlt hochladen digital ✓ MI 11 100 SI Storniert Karlsruhe Gbf Kein Einsatz an diesem Tag. · kein Leistungsnachweis nötig DO 12 frei FR 13 frei SA 14 frei SO 15 frei ⏰ Wecker laden (.ics) 🔕 Push blockiert Notfall vorbei Mo., 09. Nov. 2026 07:00 – 15:00 Karlsruhe Gbf 100 SI · Sicherungsposten Du fährst SAP-NR. — SHARE-ID — Sakra Fabian Nack ⭐ Chat Team 2 Personen DH Du 100 SI · 🚗 FN Fabian Nack ⭐ 150 SA · Sakra Als Sicherungsposten bekommst du deine Funktion, das Team, Treffpunkt, Fahrzeug und Material. Auftraggeber, Betra, SiPla und Kontakte hat der Sakra Fabian Nack. Nach der Schicht Ist-Zeit 07:05 – 19:02 ✓ bestätigt Zeiten erfassen Leistungsnachweis macht der Sakra Fabian Nack PSA & Sicherheit 8 Punkte Problem auf dieser Baustelle melden Kann nicht — Einsatzleitung informieren Notfall",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "326",
+    "drole": "teamleiter",
+    "wo": "showroom",
+    "schritte": [
+     "[data-anker=\"team.rail.anfr\"] ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Bestätigungen",
+     "Team"
+    ],
+    "menueOk": false,
+    "menueKopf": {
+     "zentrale": "kommunikation",
+     "kopf": "ja"
+    },
+    "zentrale": true,
+    "menue": [
+     "menue-eintrag-showroom",
+     "zentrale.kommunikation.showroom",
+     "mobbar-showroom"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 16,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [
+      "bald"
+     ],
+     "breite": 1440
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "breite": {
+     "scroll": 1440,
+     "sicht": 1440
+    },
+    "thema": "light",
+    "text": "Chats Meldungen 1 Postfach Aufgaben Anträge Anforderung Anfragen DU Zurück Anfragen 1 dringend Alle · 3 Abwesenheiten · 2 Anträge · 1 DRINGEND 1 überfällig oder heute fällig MA Milan Alder eben Abwesenheit Krankmeldung · Krank 13.11.2026 DIESE WOCHE 2 wartet seit einem Tag oder wird bald fällig FN Fabian Nack 1 Tag Antrag Schichttausch · Familientermin — Tausch mit Bertil gewünscht DH Dorian Hellmann eben Abwesenheit Urlaubsantrag · 20.11.2026 · Urlaub: Familienfeier Anfragen Wähle eine Anfrage aus.",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "326-qm",
+    "drole": "qm",
+    "wo": "showroom",
+    "schritte": [
+     "[data-anker=\"team.rail.anfr\"] ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Bestätigungen",
+     "Team"
+    ],
+    "menueOk": false,
+    "menueKopf": {
+     "zentrale": "kommunikation",
+     "kopf": "ja"
+    },
+    "zentrale": true,
+    "menue": [
+     "menue-eintrag-showroom",
+     "zentrale.kommunikation.showroom",
+     "mobbar-showroom"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 11,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1440
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "breite": {
+     "scroll": 1440,
+     "sicht": 1440
+    },
+    "thema": "light",
+    "text": "Chats Meldungen 1 Postfach Aufgaben Anträge Anforderung Anfragen DU Zurück Anfragen Alle Alles beantwortet — niemand wartet. Anfragen Wähle eine Anfrage aus.",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-chefin",
+    "drole": "chefin",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary absent"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 35,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1108
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "breite": {
+     "scroll": 1440,
+     "sicht": 1440
+    },
+    "thema": "light",
+    "text": "DATENCENTER (3) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info Dokumente Dossiers 3 Zu klären 2 NEU 0 IN BEARBEITUNG 1 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte (2) 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (3) 📄 Leistungsnachweise (2) 🩺 Krank- & Urlaubsnachweise (1) KATEGORIE DOKUMENT ZUORDNUNG DATUM VON STAND 📄 Leistungsnachweise ln_wiesloch.jpg BÜ Wiesloch 13.11.26 Timon Neuber ● Neu ▾ 👁 Ansehen ⓘ Details 🔍 Prüfen ✎ Bearbeiten 🗑 📄 Leistungsnachweise LN_kaiserslautern_hbf.jpg Karlsruhe Gbf 13.11.26 Dorian Hellmann ✓ Bearbeitet ▾ 👁 Ansehen ⓘ Details 🔍 Prüfen ✎ Bearbeiten 🗑 🩺 Krank- & Urlaubsnachweise AU_Milan_Alder.pdf krank 13.11.26 Milan Alder ● Neu ▾ 👁 Ansehen ⓘ Details 🔍 Prüfen ✎ Bearbeiten 🗑 PRÜFUNG ◔ 2 unvollständig Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-lohn",
+    "drole": "lohn",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary absent"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 15,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1108
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "breite": {
+     "scroll": 1440,
+     "sicht": 1440
+    },
+    "thema": "light",
+    "text": "DATENCENTER (0) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info Dokumente Dossiers 7 Zu klären 21 0 NEU 0 IN BEARBEITUNG 0 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (0) 🗄 In deinem Bereich liegt nichts. 🗄 Ganzes Haus zeigen (2) Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-material",
+    "drole": "material",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary absent"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 22,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1108
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "breite": {
+     "scroll": 1440,
+     "sicht": 1440
+    },
+    "thema": "light",
+    "text": "DATENCENTER (2) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info Dokumente Dossiers 7 Zu klären 21 1 NEU 0 IN BEARBEITUNG 1 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte (1) 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (2) 📄 Leistungsnachweise (2) KATEGORIE DOKUMENT ZUORDNUNG DATUM VON STAND 📄 Leistungsnachweise ln_wiesloch.jpg BÜ Wiesloch 13.11.26 Timon Neuber ● Neu ▾ 👁 Ansehen ⓘ Details 📄 Leistungsnachweise LN_kaiserslautern_hbf.jpg Karlsruhe Gbf 13.11.26 Dorian Hellmann ✓ Bearbeitet ▾ 👁 Ansehen ⓘ Details PRÜFUNG ◔ 2 unvollständig Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-einsatzleiter",
+    "drole": "einsatzleiter",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary absent"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 15,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1108
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "breite": {
+     "scroll": 1440,
+     "sicht": 1440
+    },
+    "thema": "light",
+    "text": "DATENCENTER (0) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info Dokumente Dossiers 7 Zu klären 21 0 NEU 0 IN BEARBEITUNG 0 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (0) 🗄 In deinem Bereich liegt nichts. 🗄 Ganzes Haus zeigen (2) Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   }
+  ],
+  "anmeldung": {
+   "mitarbeiter": {
+    "konsole": [],
+    "fremd": []
+   },
+   "teamleiter": {
+    "konsole": [],
+    "fremd": []
+   },
+   "qm": {
+    "konsole": [],
+    "fremd": []
+   },
+   "chefin": {
+    "konsole": [],
+    "fremd": []
+   },
+   "lohn": {
+    "konsole": [],
+    "fremd": []
+   },
+   "material": {
+    "konsole": [],
+    "fremd": []
+   },
+   "einsatzleiter": {
+    "konsole": [],
+    "fremd": []
+   }
+  },
+  "breite": 1440,
+  "dunkel": false,
+  "nur": [
+   "307",
+   "326",
+   "326-qm",
+   "334-chefin",
+   "334-lohn",
+   "334-material",
+   "334-einsatzleiter"
+  ],
+  "schluesselArg": {
+   "ma:plan_nur_echter_storno": "an",
+   "komm:anfragen_nur_mit_recht": "an",
+   "postfach:domaenen": "an"
+  }
+ },
+ "ein-1440-false": {
+  "ein": true,
+  "nur315": false,
+  "nur334": false,
+  "schluessel334": "an",
+  "schluessel315": null,
+  "read_from_schluessel": 2,
+  "schirme": [
+   {
+    "nr": "307",
+    "drole": "mitarbeiter",
+    "wo": "ma-tab-plan",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     ""
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 17,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1208
+    },
+    "fokus": [],
+    "zeichen": null,
+    "breite": {
+     "scroll": 1440,
+     "sicht": 1440
+    },
+    "thema": "light",
+    "text": "Vorherige Woche KW 46 DIESE WOCHE 09. – 15. Nov. 2026 · 2 Einsätze · 15:30 h Nächste Woche Du fährst diese Woche 2× · Fahrzeug-Start: Musterweg 5, Flörsheim-Dalsheim MO 09 07:00 – 15:00 vorbei Karlsruhe Gbf 100 SI Sakra: Fabian Nack ⭐ Du fährst FN ✓ Ist bestätigt DI 10 20:00 – 04:30 Nacht vorbei Karlsruhe Gbf 100 SI Du fährst Ist-Zeit fehlt LN: fehlt hochladen digital ✓ MI 11 100 SI Storniert Karlsruhe Gbf Kein Einsatz an diesem Tag. · kein Leistungsnachweis nötig DO 12 frei FR 13 frei SA 14 frei SO 15 frei ⏰ Wecker laden (.ics) 🔕 Push blockiert Notfall vorbei Mo., 09. Nov. 2026 07:00 – 15:00 Karlsruhe Gbf 100 SI · Sicherungsposten Du fährst SAP-NR. — SHARE-ID — Sakra Fabian Nack ⭐ Chat Team 2 Personen DH Du 100 SI · 🚗 FN Fabian Nack ⭐ 150 SA · Sakra Als Sicherungsposten bekommst du deine Funktion, das Team, Treffpunkt, Fahrzeug und Material. Auftraggeber, Betra, SiPla und Kontakte hat der Sakra Fabian Nack. Nach der Schicht Ist-Zeit 07:05 – 19:02 ✓ bestätigt Zeiten erfassen Leistungsnachweis macht der Sakra Fabian Nack PSA & Sicherheit 8 Punkte Problem auf dieser Baustelle melden Kann nicht — Einsatzleitung informieren Notfall",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "326",
+    "drole": "teamleiter",
+    "wo": "showroom",
+    "schritte": [
+     "[data-anker=\"team.rail.anfr\"] ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Bestätigungen",
+     "Team"
+    ],
+    "menueOk": false,
+    "menueKopf": {
+     "zentrale": "kommunikation",
+     "kopf": "ja"
+    },
+    "zentrale": true,
+    "menue": [
+     "menue-eintrag-showroom",
+     "zentrale.kommunikation.showroom",
+     "mobbar-showroom"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 16,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [
+      "bald"
+     ],
+     "breite": 1440
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "breite": {
+     "scroll": 1440,
+     "sicht": 1440
+    },
+    "thema": "light",
+    "text": "Chats Meldungen 1 Postfach Aufgaben Anträge Anforderung Anfragen DU Zurück Anfragen 1 dringend Alle · 3 Abwesenheiten · 2 Anträge · 1 DRINGEND 1 überfällig oder heute fällig MA Milan Alder eben Abwesenheit Krankmeldung · Krank 13.11.2026 DIESE WOCHE 2 wartet seit einem Tag oder wird bald fällig FN Fabian Nack 1 Tag Antrag Schichttausch · Familientermin — Tausch mit Bertil gewünscht DH Dorian Hellmann eben Abwesenheit Urlaubsantrag · 20.11.2026 · Urlaub: Familienfeier Anfragen Wähle eine Anfrage aus.",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "326-qm",
+    "drole": "qm",
+    "wo": "showroom",
+    "schritte": [
+     "[data-anker=\"team.rail.anfr\"] ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Bestätigungen",
+     "Team"
+    ],
+    "menueOk": false,
+    "menueKopf": {
+     "zentrale": "kommunikation",
+     "kopf": "ja"
+    },
+    "zentrale": true,
+    "menue": [
+     "menue-eintrag-showroom",
+     "zentrale.kommunikation.showroom",
+     "mobbar-showroom"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 11,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1440
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "breite": {
+     "scroll": 1440,
+     "sicht": 1440
+    },
+    "thema": "light",
+    "text": "Chats Meldungen 1 Postfach Aufgaben Anträge Anforderung Anfragen DU Zurück Anfragen Alle Alles beantwortet — niemand wartet. Anfragen Wähle eine Anfrage aus.",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-chefin",
+    "drole": "chefin",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 41,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1108
+    },
+    "fokus": [],
+    "zeichen": 1,
+    "breite": {
+     "scroll": 1440,
+     "sicht": 1440
+    },
+    "thema": "light",
+    "text": "DATENCENTER (3) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info 📥 Postfach Kraftstoff-Postfach Material-Postfach Lohn-Postfach Zu erledigen Nach Zeitraum Abdeckung Nichts zu erledigen. Dokumente Dossiers 3 Zu klären 2 NEU 0 IN BEARBEITUNG 1 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte (2) 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (3) 📄 Leistungsnachweise (2) 🩺 Krank- & Urlaubsnachweise (1) KATEGORIE DOKUMENT ZUORDNUNG DATUM VON STAND 📄 Leistungsnachweise ln_wiesloch.jpg BÜ Wiesloch 13.11.26 Timon Neuber ● Neu ▾ 👁 Ansehen ⓘ Details 🔍 Prüfen ✎ Bearbeiten 🗑 📄 Leistungsnachweise LN_kaiserslautern_hbf.jpg Karlsruhe Gbf 13.11.26 Dorian Hellmann ✓ Bearbeitet ▾ 👁 Ansehen ⓘ Details 🔍 Prüfen ✎ Bearbeiten 🗑 🩺 Krank- & Urlaubsnachweise AU_Milan_Alder.pdf krank 13.11.26 Milan Alder ● Neu ▾ 👁 Ansehen ⓘ Details 🔍 Prüfen ✎ Bearbeiten 🗑 PRÜFUNG ◔ 2 unvollständig Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": {
+     "knoepfe": 6,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1066
+    },
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-lohn",
+    "drole": "lohn",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 20,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1108
+    },
+    "fokus": [],
+    "zeichen": 1,
+    "breite": {
+     "scroll": 1440,
+     "sicht": 1440
+    },
+    "thema": "light",
+    "text": "DATENCENTER (0) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info 📥 Postfach Kraftstoff-Postfach Lohn-Postfach Zu erledigen Nach Zeitraum Abdeckung Nichts zu erledigen. Dokumente Dossiers 7 Zu klären 21 0 NEU 0 IN BEARBEITUNG 0 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (0) 🗄 In deinem Bereich liegt nichts. 🗄 Ganzes Haus zeigen (2) Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": {
+     "knoepfe": 5,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1066
+    },
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-material",
+    "drole": "material",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 26,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1108
+    },
+    "fokus": [],
+    "zeichen": 1,
+    "breite": {
+     "scroll": 1440,
+     "sicht": 1440
+    },
+    "thema": "light",
+    "text": "DATENCENTER (2) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info 📥 Postfach Material-Postfach Zu erledigen Nach Zeitraum Abdeckung Nichts zu erledigen. Dokumente Dossiers 7 Zu klären 21 1 NEU 0 IN BEARBEITUNG 1 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte (1) 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (2) 📄 Leistungsnachweise (2) KATEGORIE DOKUMENT ZUORDNUNG DATUM VON STAND 📄 Leistungsnachweise ln_wiesloch.jpg BÜ Wiesloch 13.11.26 Timon Neuber ● Neu ▾ 👁 Ansehen ⓘ Details 📄 Leistungsnachweise LN_kaiserslautern_hbf.jpg Karlsruhe Gbf 13.11.26 Dorian Hellmann ✓ Bearbeitet ▾ 👁 Ansehen ⓘ Details PRÜFUNG ◔ 2 unvollständig Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": {
+     "knoepfe": 4,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1066
+    },
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-einsatzleiter",
+    "drole": "einsatzleiter",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 19,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1108
+    },
+    "fokus": [],
+    "zeichen": 1,
+    "breite": {
+     "scroll": 1440,
+     "sicht": 1440
+    },
+    "thema": "light",
+    "text": "DATENCENTER (0) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info 📥 Postfach Material-Postfach Zu erledigen Nach Zeitraum Abdeckung Nichts zu erledigen. Dokumente Dossiers 7 Zu klären 21 0 NEU 0 IN BEARBEITUNG 0 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (0) 🗄 In deinem Bereich liegt nichts. 🗄 Ganzes Haus zeigen (2) Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": {
+     "knoepfe": 4,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1066
+    },
+    "konsole": [],
+    "fremd": []
+   }
+  ],
+  "anmeldung": {
+   "mitarbeiter": {
+    "konsole": [],
+    "fremd": []
+   },
+   "teamleiter": {
+    "konsole": [],
+    "fremd": []
+   },
+   "qm": {
+    "konsole": [],
+    "fremd": []
+   },
+   "chefin": {
+    "konsole": [],
+    "fremd": []
+   },
+   "lohn": {
+    "konsole": [],
+    "fremd": []
+   },
+   "material": {
+    "konsole": [],
+    "fremd": []
+   },
+   "einsatzleiter": {
+    "konsole": [],
+    "fremd": []
+   }
+  },
+  "breite": 1440,
+  "dunkel": false,
+  "nur": [
+   "307",
+   "326",
+   "326-qm",
+   "334-chefin",
+   "334-lohn",
+   "334-material",
+   "334-einsatzleiter"
+  ],
+  "schluesselArg": {
+   "ma:plan_nur_echter_storno": "an",
+   "komm:anfragen_nur_mit_recht": "an",
+   "postfach:domaenen": "an"
+  }
+ },
+ "aus-1440-true": {
+  "ein": false,
+  "nur315": false,
+  "nur334": false,
+  "schluessel334": null,
+  "schluessel315": null,
+  "read_from_schluessel": 0,
+  "schirme": [
+   {
+    "nr": "307",
+    "drole": "mitarbeiter",
+    "wo": "ma-tab-plan",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     ""
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 17,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1208
+    },
+    "fokus": [],
+    "zeichen": null,
+    "breite": {
+     "scroll": 1440,
+     "sicht": 1440
+    },
+    "thema": "light",
+    "text": "Vorherige Woche KW 46 DIESE WOCHE 09. – 15. Nov. 2026 · 2 Einsätze · 15:30 h Nächste Woche Du fährst diese Woche 2× · Fahrzeug-Start: Musterweg 5, Flörsheim-Dalsheim MO 09 07:00 – 15:00 vorbei Karlsruhe Gbf 100 SI Sakra: Fabian Nack ⭐ Du fährst FN ✓ Ist bestätigt DI 10 20:00 – 04:30 Nacht vorbei Karlsruhe Gbf 100 SI Du fährst Ist-Zeit fehlt LN: fehlt hochladen digital ✓ MI 11 100 SI Storniert Karlsruhe Gbf Kein Einsatz an diesem Tag. · kein Leistungsnachweis nötig DO 12 frei FR 13 frei SA 14 frei SO 15 frei ⏰ Wecker laden (.ics) 🔕 Push blockiert Notfall vorbei Mo., 09. Nov. 2026 07:00 – 15:00 Karlsruhe Gbf 100 SI · Sicherungsposten Du fährst SAP-NR. — SHARE-ID — Sakra Fabian Nack ⭐ Chat Team 2 Personen DH Du 100 SI · 🚗 FN Fabian Nack ⭐ 150 SA · Sakra Als Sicherungsposten bekommst du deine Funktion, das Team, Treffpunkt, Fahrzeug und Material. Auftraggeber, Betra, SiPla und Kontakte hat der Sakra Fabian Nack. Nach der Schicht Ist-Zeit 07:05 – 19:02 ✓ bestätigt Zeiten erfassen Leistungsnachweis macht der Sakra Fabian Nack PSA & Sicherheit 8 Punkte Problem auf dieser Baustelle melden Kann nicht — Einsatzleitung informieren Notfall",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "326",
+    "drole": "teamleiter",
+    "wo": "showroom",
+    "schritte": [
+     "[data-anker=\"team.rail.anfr\"] ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Bestätigungen",
+     "Team"
+    ],
+    "menueOk": false,
+    "menueKopf": {
+     "zentrale": "kommunikation",
+     "kopf": "ja"
+    },
+    "zentrale": true,
+    "menue": [
+     "menue-eintrag-showroom",
+     "zentrale.kommunikation.showroom",
+     "mobbar-showroom"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 16,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [
+      "bald"
+     ],
+     "breite": 1440
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "breite": {
+     "scroll": 1440,
+     "sicht": 1440
+    },
+    "thema": "light",
+    "text": "Chats Meldungen 1 Postfach Aufgaben Anträge Anforderung Anfragen DU Zurück Anfragen 1 dringend Alle · 3 Abwesenheiten · 2 Anträge · 1 DRINGEND 1 überfällig oder heute fällig MA Milan Alder eben Abwesenheit Krankmeldung · Krank 13.11.2026 DIESE WOCHE 2 wartet seit einem Tag oder wird bald fällig FN Fabian Nack 1 Tag Antrag Schichttausch · Familientermin — Tausch mit Bertil gewünscht DH Dorian Hellmann eben Abwesenheit Urlaubsantrag · 20.11.2026 · Urlaub: Familienfeier Anfragen Wähle eine Anfrage aus.",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "326-qm",
+    "drole": "qm",
+    "wo": "showroom",
+    "schritte": [
+     "[data-anker=\"team.rail.anfr\"] ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Bestätigungen",
+     "Team"
+    ],
+    "menueOk": false,
+    "menueKopf": {
+     "zentrale": "kommunikation",
+     "kopf": "ja"
+    },
+    "zentrale": true,
+    "menue": [
+     "menue-eintrag-showroom",
+     "zentrale.kommunikation.showroom",
+     "mobbar-showroom"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 11,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1440
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "breite": {
+     "scroll": 1440,
+     "sicht": 1440
+    },
+    "thema": "light",
+    "text": "Chats Meldungen 1 Postfach Aufgaben Anträge Anforderung Anfragen DU Zurück Anfragen Alle Alles beantwortet — niemand wartet. Anfragen Wähle eine Anfrage aus.",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-chefin",
+    "drole": "chefin",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary absent"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 35,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1108
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "breite": {
+     "scroll": 1440,
+     "sicht": 1440
+    },
+    "thema": "light",
+    "text": "DATENCENTER (3) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info Dokumente Dossiers 3 Zu klären 2 NEU 0 IN BEARBEITUNG 1 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte (2) 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (3) 📄 Leistungsnachweise (2) 🩺 Krank- & Urlaubsnachweise (1) KATEGORIE DOKUMENT ZUORDNUNG DATUM VON STAND 📄 Leistungsnachweise ln_wiesloch.jpg BÜ Wiesloch 13.11.26 Timon Neuber ● Neu ▾ 👁 Ansehen ⓘ Details 🔍 Prüfen ✎ Bearbeiten 🗑 📄 Leistungsnachweise LN_kaiserslautern_hbf.jpg Karlsruhe Gbf 13.11.26 Dorian Hellmann ✓ Bearbeitet ▾ 👁 Ansehen ⓘ Details 🔍 Prüfen ✎ Bearbeiten 🗑 🩺 Krank- & Urlaubsnachweise AU_Milan_Alder.pdf krank 13.11.26 Milan Alder ● Neu ▾ 👁 Ansehen ⓘ Details 🔍 Prüfen ✎ Bearbeiten 🗑 PRÜFUNG ◔ 2 unvollständig Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-lohn",
+    "drole": "lohn",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary absent"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 15,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1108
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "breite": {
+     "scroll": 1440,
+     "sicht": 1440
+    },
+    "thema": "light",
+    "text": "DATENCENTER (0) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info Dokumente Dossiers 7 Zu klären 21 0 NEU 0 IN BEARBEITUNG 0 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (0) 🗄 In deinem Bereich liegt nichts. 🗄 Ganzes Haus zeigen (2) Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-material",
+    "drole": "material",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary absent"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 22,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1108
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "breite": {
+     "scroll": 1440,
+     "sicht": 1440
+    },
+    "thema": "light",
+    "text": "DATENCENTER (2) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info Dokumente Dossiers 7 Zu klären 21 1 NEU 0 IN BEARBEITUNG 1 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte (1) 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (2) 📄 Leistungsnachweise (2) KATEGORIE DOKUMENT ZUORDNUNG DATUM VON STAND 📄 Leistungsnachweise ln_wiesloch.jpg BÜ Wiesloch 13.11.26 Timon Neuber ● Neu ▾ 👁 Ansehen ⓘ Details 📄 Leistungsnachweise LN_kaiserslautern_hbf.jpg Karlsruhe Gbf 13.11.26 Dorian Hellmann ✓ Bearbeitet ▾ 👁 Ansehen ⓘ Details PRÜFUNG ◔ 2 unvollständig Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-einsatzleiter",
+    "drole": "einsatzleiter",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary absent"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 15,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1108
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "breite": {
+     "scroll": 1440,
+     "sicht": 1440
+    },
+    "thema": "light",
+    "text": "DATENCENTER (0) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info Dokumente Dossiers 7 Zu klären 21 0 NEU 0 IN BEARBEITUNG 0 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (0) 🗄 In deinem Bereich liegt nichts. 🗄 Ganzes Haus zeigen (2) Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   }
+  ],
+  "anmeldung": {
+   "mitarbeiter": {
+    "konsole": [
+     "pageerror: TypeError: Cannot read properties of null (reading 'getAttribute')"
+    ],
+    "fremd": []
+   },
+   "teamleiter": {
+    "konsole": [
+     "pageerror: TypeError: Cannot read properties of null (reading 'getAttribute')"
+    ],
+    "fremd": []
+   },
+   "qm": {
+    "konsole": [
+     "pageerror: TypeError: Cannot read properties of null (reading 'getAttribute')"
+    ],
+    "fremd": []
+   },
+   "chefin": {
+    "konsole": [
+     "pageerror: TypeError: Cannot read properties of null (reading 'getAttribute')"
+    ],
+    "fremd": []
+   },
+   "lohn": {
+    "konsole": [
+     "pageerror: TypeError: Cannot read properties of null (reading 'getAttribute')"
+    ],
+    "fremd": []
+   },
+   "material": {
+    "konsole": [
+     "pageerror: TypeError: Cannot read properties of null (reading 'getAttribute')"
+    ],
+    "fremd": []
+   },
+   "einsatzleiter": {
+    "konsole": [
+     "pageerror: TypeError: Cannot read properties of null (reading 'getAttribute')"
+    ],
+    "fremd": []
+   }
+  },
+  "breite": 1440,
+  "dunkel": true,
+  "nur": [
+   "307",
+   "326",
+   "326-qm",
+   "334-chefin",
+   "334-lohn",
+   "334-material",
+   "334-einsatzleiter"
+  ],
+  "schluesselArg": {
+   "ma:plan_nur_echter_storno": "an",
+   "komm:anfragen_nur_mit_recht": "an",
+   "postfach:domaenen": "an"
+  }
+ },
+ "ein-1440-true": {
+  "ein": true,
+  "nur315": false,
+  "nur334": false,
+  "schluessel334": "an",
+  "schluessel315": null,
+  "read_from_schluessel": 2,
+  "schirme": [
+   {
+    "nr": "307",
+    "drole": "mitarbeiter",
+    "wo": "ma-tab-plan",
+    "schritte": [],
+    "navigiert": true,
+    "titel": [
+     ""
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 17,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1208
+    },
+    "fokus": [],
+    "zeichen": null,
+    "breite": {
+     "scroll": 1440,
+     "sicht": 1440
+    },
+    "thema": "light",
+    "text": "Vorherige Woche KW 46 DIESE WOCHE 09. – 15. Nov. 2026 · 2 Einsätze · 15:30 h Nächste Woche Du fährst diese Woche 2× · Fahrzeug-Start: Musterweg 5, Flörsheim-Dalsheim MO 09 07:00 – 15:00 vorbei Karlsruhe Gbf 100 SI Sakra: Fabian Nack ⭐ Du fährst FN ✓ Ist bestätigt DI 10 20:00 – 04:30 Nacht vorbei Karlsruhe Gbf 100 SI Du fährst Ist-Zeit fehlt LN: fehlt hochladen digital ✓ MI 11 100 SI Storniert Karlsruhe Gbf Kein Einsatz an diesem Tag. · kein Leistungsnachweis nötig DO 12 frei FR 13 frei SA 14 frei SO 15 frei ⏰ Wecker laden (.ics) 🔕 Push blockiert Notfall vorbei Mo., 09. Nov. 2026 07:00 – 15:00 Karlsruhe Gbf 100 SI · Sicherungsposten Du fährst SAP-NR. — SHARE-ID — Sakra Fabian Nack ⭐ Chat Team 2 Personen DH Du 100 SI · 🚗 FN Fabian Nack ⭐ 150 SA · Sakra Als Sicherungsposten bekommst du deine Funktion, das Team, Treffpunkt, Fahrzeug und Material. Auftraggeber, Betra, SiPla und Kontakte hat der Sakra Fabian Nack. Nach der Schicht Ist-Zeit 07:05 – 19:02 ✓ bestätigt Zeiten erfassen Leistungsnachweis macht der Sakra Fabian Nack PSA & Sicherheit 8 Punkte Problem auf dieser Baustelle melden Kann nicht — Einsatzleitung informieren Notfall",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "326",
+    "drole": "teamleiter",
+    "wo": "showroom",
+    "schritte": [
+     "[data-anker=\"team.rail.anfr\"] ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Bestätigungen",
+     "Team"
+    ],
+    "menueOk": false,
+    "menueKopf": {
+     "zentrale": "kommunikation",
+     "kopf": "ja"
+    },
+    "zentrale": true,
+    "menue": [
+     "menue-eintrag-showroom",
+     "zentrale.kommunikation.showroom",
+     "mobbar-showroom"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 16,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [
+      "bald"
+     ],
+     "breite": 1440
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "breite": {
+     "scroll": 1440,
+     "sicht": 1440
+    },
+    "thema": "light",
+    "text": "Chats Meldungen 1 Postfach Aufgaben Anträge Anforderung Anfragen DU Zurück Anfragen 1 dringend Alle · 3 Abwesenheiten · 2 Anträge · 1 DRINGEND 1 überfällig oder heute fällig MA Milan Alder eben Abwesenheit Krankmeldung · Krank 13.11.2026 DIESE WOCHE 2 wartet seit einem Tag oder wird bald fällig FN Fabian Nack 1 Tag Antrag Schichttausch · Familientermin — Tausch mit Bertil gewünscht DH Dorian Hellmann eben Abwesenheit Urlaubsantrag · 20.11.2026 · Urlaub: Familienfeier Anfragen Wähle eine Anfrage aus.",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "326-qm",
+    "drole": "qm",
+    "wo": "showroom",
+    "schritte": [
+     "[data-anker=\"team.rail.anfr\"] ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Bestätigungen",
+     "Team"
+    ],
+    "menueOk": false,
+    "menueKopf": {
+     "zentrale": "kommunikation",
+     "kopf": "ja"
+    },
+    "zentrale": true,
+    "menue": [
+     "menue-eintrag-showroom",
+     "zentrale.kommunikation.showroom",
+     "mobbar-showroom"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 11,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1440
+    },
+    "fokus": [],
+    "zeichen": 0,
+    "breite": {
+     "scroll": 1440,
+     "sicht": 1440
+    },
+    "thema": "light",
+    "text": "Chats Meldungen 1 Postfach Aufgaben Anträge Anforderung Anfragen DU Zurück Anfragen Alle Alles beantwortet — niemand wartet. Anfragen Wähle eine Anfrage aus.",
+    "zeichenMass": null,
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-chefin",
+    "drole": "chefin",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 41,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1108
+    },
+    "fokus": [],
+    "zeichen": 1,
+    "breite": {
+     "scroll": 1440,
+     "sicht": 1440
+    },
+    "thema": "light",
+    "text": "DATENCENTER (3) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info 📥 Postfach Kraftstoff-Postfach Material-Postfach Lohn-Postfach Zu erledigen Nach Zeitraum Abdeckung Nichts zu erledigen. Dokumente Dossiers 3 Zu klären 2 NEU 0 IN BEARBEITUNG 1 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte (2) 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (3) 📄 Leistungsnachweise (2) 🩺 Krank- & Urlaubsnachweise (1) KATEGORIE DOKUMENT ZUORDNUNG DATUM VON STAND 📄 Leistungsnachweise ln_wiesloch.jpg BÜ Wiesloch 13.11.26 Timon Neuber ● Neu ▾ 👁 Ansehen ⓘ Details 🔍 Prüfen ✎ Bearbeiten 🗑 📄 Leistungsnachweise LN_kaiserslautern_hbf.jpg Karlsruhe Gbf 13.11.26 Dorian Hellmann ✓ Bearbeitet ▾ 👁 Ansehen ⓘ Details 🔍 Prüfen ✎ Bearbeiten 🗑 🩺 Krank- & Urlaubsnachweise AU_Milan_Alder.pdf krank 13.11.26 Milan Alder ● Neu ▾ 👁 Ansehen ⓘ Details 🔍 Prüfen ✎ Bearbeiten 🗑 PRÜFUNG ◔ 2 unvollständig Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": {
+     "knoepfe": 6,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1066
+    },
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-lohn",
+    "drole": "lohn",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 20,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1108
+    },
+    "fokus": [],
+    "zeichen": 1,
+    "breite": {
+     "scroll": 1440,
+     "sicht": 1440
+    },
+    "thema": "light",
+    "text": "DATENCENTER (0) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info 📥 Postfach Kraftstoff-Postfach Lohn-Postfach Zu erledigen Nach Zeitraum Abdeckung Nichts zu erledigen. Dokumente Dossiers 7 Zu klären 21 0 NEU 0 IN BEARBEITUNG 0 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (0) 🗄 In deinem Bereich liegt nichts. 🗄 Ganzes Haus zeigen (2) Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": {
+     "knoepfe": 5,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1066
+    },
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-material",
+    "drole": "material",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 26,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1108
+    },
+    "fokus": [],
+    "zeichen": 1,
+    "breite": {
+     "scroll": 1440,
+     "sicht": 1440
+    },
+    "thema": "light",
+    "text": "DATENCENTER (2) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info 📥 Postfach Material-Postfach Zu erledigen Nach Zeitraum Abdeckung Nichts zu erledigen. Dokumente Dossiers 7 Zu klären 21 1 NEU 0 IN BEARBEITUNG 1 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte (1) 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (2) 📄 Leistungsnachweise (2) KATEGORIE DOKUMENT ZUORDNUNG DATUM VON STAND 📄 Leistungsnachweise ln_wiesloch.jpg BÜ Wiesloch 13.11.26 Timon Neuber ● Neu ▾ 👁 Ansehen ⓘ Details 📄 Leistungsnachweise LN_kaiserslautern_hbf.jpg Karlsruhe Gbf 13.11.26 Dorian Hellmann ✓ Bearbeitet ▾ 👁 Ansehen ⓘ Details PRÜFUNG ◔ 2 unvollständig Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": {
+     "knoepfe": 4,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1066
+    },
+    "konsole": [],
+    "fremd": []
+   },
+   {
+    "nr": "334-einsatzleiter",
+    "drole": "einsatzleiter",
+    "wo": "datencenter",
+    "schritte": [
+     "[data-anker=\"datencenter.postfach.rahmen\"] > summary ✓"
+    ],
+    "navigiert": true,
+    "titel": [
+     "Datencenter"
+    ],
+    "wurzel": true,
+    "mass": {
+     "knoepfe": 19,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1108
+    },
+    "fokus": [],
+    "zeichen": 1,
+    "breite": {
+     "scroll": 1440,
+     "sicht": 1440
+    },
+    "thema": "light",
+    "text": "DATENCENTER (0) ⇅ Kategorien ordnen 🗑 Papierkorb ⓘ Info 📥 Postfach Material-Postfach Zu erledigen Nach Zeitraum Abdeckung Nichts zu erledigen. Dokumente Dossiers 7 Zu klären 21 0 NEU 0 IN BEARBEITUNG 0 BEARBEITET 0 ARCHIVIERT 📥 Mein Bereich 🗄 Ganzes Haus ● Nur unerledigte 🔍 ⌕ Hausbegriffe und Text Sortieren nach Datum ▾ ↓ absteigend Alle (0) 🗄 In deinem Bereich liegt nichts. 🗄 Ganzes Haus zeigen (2) Kasten Bitte wählen ▾ von Datum wählen bis Datum wählen Nachweis-Paket vorbereiten",
+    "zeichenMass": {
+     "knoepfe": 4,
+     "kahl": [],
+     "kleber": [],
+     "ohne": [],
+     "breite": 1066
+    },
+    "konsole": [],
+    "fremd": []
+   }
+  ],
+  "anmeldung": {
+   "mitarbeiter": {
+    "konsole": [
+     "pageerror: TypeError: Cannot read properties of null (reading 'getAttribute')"
+    ],
+    "fremd": []
+   },
+   "teamleiter": {
+    "konsole": [
+     "pageerror: TypeError: Cannot read properties of null (reading 'getAttribute')"
+    ],
+    "fremd": []
+   },
+   "qm": {
+    "konsole": [
+     "pageerror: TypeError: Cannot read properties of null (reading 'getAttribute')"
+    ],
+    "fremd": []
+   },
+   "chefin": {
+    "konsole": [
+     "pageerror: TypeError: Cannot read properties of null (reading 'getAttribute')"
+    ],
+    "fremd": []
+   },
+   "lohn": {
+    "konsole": [
+     "pageerror: TypeError: Cannot read properties of null (reading 'getAttribute')"
+    ],
+    "fremd": []
+   },
+   "material": {
+    "konsole": [
+     "pageerror: TypeError: Cannot read properties of null (reading 'getAttribute')"
+    ],
+    "fremd": []
+   },
+   "einsatzleiter": {
+    "konsole": [
+     "pageerror: TypeError: Cannot read properties of null (reading 'getAttribute')"
+    ],
+    "fremd": []
+   }
+  },
+  "breite": 1440,
+  "dunkel": true,
+  "nur": [
+   "307",
+   "326",
+   "326-qm",
+   "334-chefin",
+   "334-lohn",
+   "334-material",
+   "334-einsatzleiter"
+  ],
+  "schluesselArg": {
+   "ma:plan_nur_echter_storno": "an",
+   "komm:anfragen_nur_mit_recht": "an",
+   "postfach:domaenen": "an"
+  }
+ }
+}
