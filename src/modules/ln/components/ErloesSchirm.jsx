@@ -24,6 +24,8 @@ import { darfSchreiben } from "../../../lib/roles.js";
 import { ausgangNummern } from "../rechnung.js";
 import { ERLOES_SCHICHT_QK, ERLOES_BEREICH, schichtenDerWoche, geldeingangJeBaustelle } from "../erloesSchicht.js";
 import { erloesSchichtRepository } from "../erloesSchichtRepository.js";
+import { registerV5An } from "../registerV5.js";
+import ErloesMehrfach from "./ErloesMehrfach.jsx";   // HOTFIX 13.11 (propriétaire) : plusieurs factures par Schicht / Baustelle, numéro tapé + fiche
 
 const eur = euroOderStrich;
 
@@ -55,6 +57,7 @@ export default function ErloesSchirm({ data, week: weekProp = null, rechnreg, fi
     catch (e) { console.warn("[erloes] Geldeingang je Baustelle", e); return null; }
   }, [data, fin, rechnreg, zuordnung, week]);
   const [busy, setBusy] = useState(false);
+  const mehrfach = registerV5An();
 
   const melde = (text, art = "ok") => { if (toast) toast(text, art); };
   const akteur = () => (verlaufAkteur() && verlaufAkteur().name) || "";
@@ -77,6 +80,28 @@ export default function ErloesSchirm({ data, week: weekProp = null, rechnreg, fi
       melde(String((e && e.message) || e), "err");
     } finally { setBusy(false); }
   };
+  // HOTFIX 13.11 · EIN : une facture s'AJOUTE (une Schicht, ou toutes celles d'une Baustelle) ; le retrait vise UN numéro.
+  const hinzu = async (keys, nr, baustelle) => {
+    if (busy) return false;
+    setBusy(true);
+    try {
+      const r = await erloesSchichtRepository.zuordnen({ keys, nr, rechnreg, akteur: akteur(), baustelle, mehrere: true });
+      melde(`${tt("Rechnung der Schicht zugeordnet")}: ${clean(nr)} · ${baustelle} (${r.geaendert})`);
+      return true;
+    } catch (e) { melde(String((e && e.message) || e), "err"); return false; } finally { setBusy(false); }
+  };
+  const weg = async (s, nr) => {
+    if (busy) return;
+    const a = await frage({ titel: tt("Rechnung von der Schicht entfernen"),
+      text: `Nr. ${nr} · ${s.baustelle} · ${s.datum}`, okLabel: tt("Entfernen"), gefahr: true,
+      eingabe: { label: tt("Begründung"), pflicht: true } });
+    if (!a || !a.ok) return;
+    setBusy(true);
+    try {
+      await erloesSchichtRepository.entfernen({ keys: [s.key], nr, akteur: akteur(), baustelle: s.baustelle, grund: a.text });
+      melde(`${tt("Rechnung von der Schicht entfernt")} · ${s.baustelle}`);
+    } catch (e) { melde(String((e && e.message) || e), "err"); } finally { setBusy(false); }
+  };
 
   return (
     <section className="sec" data-anker="erloes-schirm">
@@ -91,6 +116,9 @@ export default function ErloesSchirm({ data, week: weekProp = null, rechnreg, fi
         {darf && !ausgang.length && <div className="hint">{tt("Kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen.")}</div>}
         {!schichten.length
           ? <div className="hint">{tt("Keine Schicht in dieser Woche.")}</div>
+          : mehrfach
+          ? <ErloesMehrfach schichten={schichten} zuordnung={zuordnung} rechnreg={rechnreg} ausgang={ausgang}
+              darf={darf} busy={busy} onZuordnen={hinzu} onEntfernen={weg} />
           : <div className="table-scroll"><table className="tbl">
               <thead><tr>
                 <th>{tt("Tag")}</th><th>{tt("Baustelle")}</th><th>{tt("A-Nr.")}</th>
@@ -125,7 +153,7 @@ export default function ErloesSchirm({ data, week: weekProp = null, rechnreg, fi
               {geld.zeilen.map((z) => <tr key={z.baustelle}>
                 <td>{z.baustelle}</td>
                 <td>{`${z.schichtenMitNr} / ${z.schichten}`}</td>
-                <td>{z.rechnungen.length ? z.rechnungen.map((r) => `${r.nr} (${eur(r.eingNetto)}${r.offen > 0.005 ? ", " + tt("offen") + " " + eur(r.offen) : ""})`).join(" · ") : "—"}</td>
+                <td>{z.rechnungen.length ? z.rechnungen.map((r) => `${r.nr} (${mehrfach && r.storniert ? tt("storniert") : eur(r.eingNetto)}${!(mehrfach && r.storniert) && r.offen > 0.005 ? ", " + tt("offen") + " " + eur(r.offen) : ""})`).join(" · ") : "—"}</td>
                 <td><b>{eur(z.geldeingang)}</b></td>
               </tr>)}
               <tr><td><b>{tt("Summe")}</b></td><td /><td /><td><b>{eur(geld.gesamt)}</b></td></tr>

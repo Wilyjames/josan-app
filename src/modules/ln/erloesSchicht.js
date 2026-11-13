@@ -26,7 +26,7 @@
 import { baustellenDerWoche, istStorno } from "./rechnung.js";
 import { istGutschrift, buildGeld } from "../../lib/geld.js";
 import { clean } from "../../lib/format.js";
-import { dayDate, isoDay } from "../../lib/dates.js";
+import { dayDate, isoDay } from "../../lib/dates.js"; import { registerV5An } from "./registerV5.js";   // HOTFIX 13.11 : plusieurs factures par Schicht (interrupteur rechnung.register_v5)
 
 /** Le magasin : carte `<weekTag>|<bi>|<d>` → { nr, von, ts }. */
 export const ERLOES_SCHICHT_KEY = "state:erloeszuordnung";
@@ -67,12 +67,26 @@ export function schichtenDerWoche(week) {
 
 /** Carte `<schicht>` → Nr. pour `buildGeld` : seules les entrées portant une
  *  Nr. comptent. */
-export function schichtRechnungKarte(zuordnung) {
+export function schichtRechnungKarte(zuordnung, an = registerV5An()) {
   const out = {};
+  const weitere = {};
   Object.entries(zuordnung || {}).forEach(([k, v]) => {
-    const nr = clean((v && v.nr) || "");
-    if (nr && schichtAusKey(k)) out[k] = nr;
+    const nrs = an ? schichtNummern(v) : [clean((v && v.nr) || "")].filter(Boolean);
+    if (nrs.length && schichtAusKey(k)) { out[k] = nrs[0]; if (nrs.length > 1) weitere[k] = nrs.slice(1); }
   });
+  // HOTFIX 13.11 · EIN : les numéros après le premier, lus par `buildGeld`
+  // (lib/geld.js, même clef). Propriété cachée : `Object.entries(karte)` et
+  // `karte[k]` restent ceux d'avant pour tous les autres lecteurs.
+  if (Object.keys(weitere).length) Object.defineProperty(out, Symbol.for("josan.erloes.weitereNr"), { value: weitere, enumerable: false });
+  return out;
+}
+
+/** HOTFIX 13.11 — les numéros d'une entrée `{ nr, nrs? }`, sans doublon, le
+ *  premier en tête (`nr` reste le premier pour les lecteurs d'avant). */
+export function schichtNummern(v) {
+  if (!v) return [];
+  const out = [];
+  [v.nr, ...(Array.isArray(v.nrs) ? v.nrs : [])].forEach((x) => { const n = clean(x || ""); if (n && !out.includes(n)) out.push(n); });
   return out;
 }
 
@@ -96,9 +110,9 @@ const ct = (x) => Math.round((Number(x) || 0) * 100);
  *  Zuordnungen par Schicht. Rend une ligne par Baustelle de la semaine :
  *  `{ baustelle, geldeingang, rechnungen:[{nr, netto, eingNetto, offen}],
  *     schichten, schichtenMitNr }` et le total. */
-export function geldeingangJeBaustelle({ data, fin = null, rechnreg, zuordnung = {}, week }) {
+export function geldeingangJeBaustelle({ data, fin = null, rechnreg, zuordnung = {}, week, an = registerV5An() }) {
   if (!data || !week) return { zeilen: [], gesamt: 0 };
-  const karte = schichtRechnungKarte(zuordnung);
+  const karte = schichtRechnungKarte(zuordnung, an);
   const geld = buildGeld(data, fin, { rechnreg, nurErloes: true, schichtRechnung: karte });
   const regByNr = new Map((((rechnreg && rechnreg.rows) || [])).filter((r) => r && r.nr != null)
     .map((r) => [clean(r.nr), r]));
@@ -107,10 +121,11 @@ export function geldeingangJeBaustelle({ data, fin = null, rechnreg, zuordnung =
     if (!zeilen.has(name)) zeilen.set(name, { baustelle: name, ct: 0, nrs: new Set(), schichten: 0, schichtenMitNr: 0 });
     return zeilen.get(name);
   };
+  const weitere = karte[Symbol.for("josan.erloes.weitereNr")] || {};
   schichtenDerWoche(week).forEach((s) => {
     const z = zeile(s.baustelle || "—");
     z.schichten += 1;
-    if (karte[s.key]) { z.schichtenMitNr += 1; z.nrs.add(karte[s.key]); }
+    if (karte[s.key]) { z.schichtenMitNr += 1; [karte[s.key], ...(weitere[s.key] || [])].forEach((n) => z.nrs.add(n)); }
   });
   geld.valid.filter((e) => e.weekTag === week.tag).forEach((e) => {
     const z = zeile(clean(e.baustelle) || "—");
@@ -124,7 +139,7 @@ export function geldeingangJeBaustelle({ data, fin = null, rechnreg, zuordnung =
     schichtenMitNr: z.schichtenMitNr,
     rechnungen: [...z.nrs].sort().map((nr) => {
       const r = regByNr.get(nr) || {};
-      return { nr, netto: Number(r.netto) || 0, eingNetto: Number(r.eingNetto) || 0, offen: Number(r.offen) || 0 };
+      return { nr, netto: Number(r.netto) || 0, eingNetto: Number(r.eingNetto) || 0, offen: Number(r.offen) || 0, storniert: istStorno(r) };
     }),
   })).sort((a, b) => a.baustelle.localeCompare(b.baustelle));
   return { zeilen: out, gesamt: out.reduce((s, z) => s + ct(z.geldeingang), 0) / 100 };

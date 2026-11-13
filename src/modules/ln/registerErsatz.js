@@ -21,7 +21,7 @@
 //  sur ses lignes existantes (« remplacer, jamais insérer »).
 // ============================================================
 import { clean, euro } from "../../lib/format.js";
-import { isRegStorno, kaestenJeRechnungsNr, nrmBst } from "../../lib/geld.js";
+import { isRegStorno, kaestenJeRechnungsNr, nrmBst } from "../../lib/geld.js"; import { registerV5An, registerZusammenfuehren, bilanzZeilen } from "./registerV5.js";   // HOTFIX 13.11 (propriétaire) : EIN = fusion, rien ne se perd
 
 const cent = (x) => Math.round((Number(x) || 0) * 100);
 const ausCent = (c) => c / 100;
@@ -70,7 +70,7 @@ function baustellenVon(kaesten) {
  *  @returns { alt, neu, ersetzt, geaendert, hinzu, wegfallend, wegfallendNr,
  *             zugeordnetWeg, zugeordnetStorniert, eingAlt, eingNeu }
  */
-export function registerVergleich(altRows, neuRows, data) {
+export function registerVergleich(altRows, neuRows, data, an = registerV5An()) {
   const alt = nachNr(altRows);
   const neu = nachNr(neuRows);
   const kaesten = kaestenJeRechnungsNr(data);
@@ -102,6 +102,8 @@ export function registerVergleich(altRows, neuRows, data) {
     zugeordnetWeg: zugeordnetWeg.sort(nachNummer),
     zugeordnetStorniert: zugeordnetStorniert.sort(nachNummer),
     eingAlt: eingSumme(alt), eingNeu: eingSumme(neu),
+    // HOTFIX 13.11 · EIN : l'import FUSIONNE — rien ne « fällt weg », le bilan dit ce qui change.
+    ...(an ? { bilanz: registerZusammenfuehren(altRows, neuRows).bilanz } : {}),
   };
 }
 
@@ -123,6 +125,13 @@ const rechnungWort = (n) => (n === 1 ? "zugeordnete Rechnung" : "zugeordnete Rec
  */
 export function registerErsatzFrage(v) {
   if (!v || !v.alt) return null;
+  if (v.bilanz) {   // HOTFIX 13.11 · EIN : fusion par numéro, aucune facture effacée, les Zuordnungen restent
+    const zeilen = [`Bisher ${v.alt} Rechnungen · neue Datei ${v.neu} Rechnungen`, ...bilanzZeilen(v.bilanz)];
+    if (v.zugeordnetStorniert.length) zeilen.push(`${v.zugeordnetStorniert.length} ${rechnungWort(v.zugeordnetStorniert.length)} im neuen Register storniert — sie zählen nicht mehr im Geldeingang: ${mitKasten(v.zugeordnetStorniert)}`);
+    zeilen.push("Keine Rechnung wird gelöscht; geänderte Werte bleiben im Verlauf der Rechnung. Die Zuordnungen bleiben erhalten.");
+    return { titel: "Rechnungsausgang aktualisieren?", text: "Die neue Datei wird mit dem bisherigen Rechnungsausgang zusammengeführt (nach Rechnungsnummer).",
+      details: zeilen.join("\n"), okLabel: "Register aktualisieren", gefahr: false };
+  }
   const verlust = v.zugeordnetWeg.length + v.zugeordnetStorniert.length > 0;
   const zeilen = [
     `Bisher ${v.alt} Rechnungen · neue Datei ${v.neu} Rechnungen`,
