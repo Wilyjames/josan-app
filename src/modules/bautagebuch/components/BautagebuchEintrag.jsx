@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { prepFile, anhangOderOhneNetz } from "../../../lib/files.js";
 import { isoDay } from "../../../lib/dates.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de <select> natif
 import { bautagebuchRepository, wacheStarten, ausstehend, abgelehnt, abgelehntVerstanden, aufAenderung, ortSchluessel } from "../repository.js";
 import {
   WETTER, BEHINDERUNG_ARTEN, FOTOS_JE_EINTRAG_SAKRA, OHNE_NETZ_TEXT, FOTOS_NACHREICHEN_TEXT,
@@ -131,9 +132,9 @@ function BautagebuchBlatt({ schicht, me, onClose, toast = null }) {
             <div className="mx-fld"><span>{tt("Behinderungen")} <small>{tt("gehen als Meldung an die Einsatzleitung")}</small></span>
               {f.behinderungen.map((b, i) => (
                 <div key={b.id} className="mx-prof-add">
-                  <select aria-label={tt("Art der Behinderung")} value={b.art} onChange={(e) => beh.set(i, { art: e.target.value })}>
+                  <JosanWahl aria-label={tt("Art der Behinderung")} value={b.art} onChange={(e) => beh.set(i, { art: e.target.value })}>
                     {BEHINDERUNG_ARTEN.map((a) => <option key={a.k} value={a.k}>{tt(a.t)}</option>)}
-                  </select>
+                  </JosanWahl>
                   <input type="text" aria-label={tt("Beschreibung")} value={b.text} onChange={(e) => beh.set(i, { text: e.target.value })} />
                   <button type="button" className="mx-lnk" aria-label={tt("Entfernen")} onClick={() => beh.weg(i)}>✕</button>
                 </div>))}
