@@ -1,0 +1,29 @@
+COMMUN À TOUTES LES FENÊTRES DU TRAIN 37 (compte M2)
+Ton coordinateur en chef est M2 (send_message vers session_01CJuqpnx8RQr5NYYLra4xsN, adresse bus M2). Écris en français simple et court. Le propriétaire a dit OUI à 02:58Z (13.11) : on prépare le train 37 dès maintenant. Rien ne va en staging ni en prod : la pose, c'est M2, plus tard.
+
+DÉMARRAGE
+1. Clone le bus : git clone -q --single-branch -b coord/bus-1111 https://github.com/Wilyjames/josan-app.git "$HOME/bus". Outil : BUS_DIR=$HOME/bus node $HOME/bus/outils/bus.mjs (lire --moi <ton adresse>, ecrire, ack). Commite toute modification du bus AVANT ecrire ou ack.
+2. Lis EN ENTIER : passation/A/REGLES.md, passation/A/PROCEDURES.md, passation/A/DECISIONS.md (surtout les lignes du 13.11 de 00:48Z à 02:55Z : les retraits du 36 et leurs causes).
+3. BASE : a/train36-1112 @ee18deeb2cb718abf7c7435d8e0b1334a7e5c267 (la tête gelée du 36, pas encore en prod). Quand le 36 passe en prod, M2 te le dit : tu fais alors un merge simple de la tête de prod.
+
+BANCS EXIGÉS POUR TOUT RENDU (c'est la leçon de cette nuit)
+Sous le piège (lanceur officiel m2/piege-proxys-1112 @fe84f2af50, scripts/profils-1111/lanceur-sur.sh), avec env -u VITE_SUPABASE_URL -u VITE_SUPABASE_ANON_KEY, et vitest lancé par node node_modules/vitest/vitest.mjs run (jamais npx ni npm exec). « tentatives sortantes : 0 » obligatoire.
+- les bancs rouge → vert de ta faute ;
+- TOUS les lecteurs (grep) de chaque fichier touché ;
+- les 62 bancs de balayage : travail/chef-36/gel/balayage-62.txt sur le bus ;
+- l'ensemble FIXE de PROCEDURES étape 4 : outils/x31b-bancs.txt, src/__tests__/hotfix-*, src/modules/diagnose, src/__tests__/wortlaut-*, src/__tests__/v10.loi*, src/lib/__tests__, src/__tests__/rechte* (dont les 13 c15), src/__tests__/design*, src/__tests__/banc-ohne-prod ;
+- pour TOUT rouge : la colonne « vert sur a5949920d9 (prod) ? ». Un rouge neuf = pas de rendu.
+On ne retire jamais une assertion, on ne monte jamais une borne de banc. Changer une épingle ou une fixture se fait seulement avec un OUI écrit de M2, en montrant pourquoi le fait vérifié est toujours vrai.
+
+RÈGLES ABSOLUES (REGLES.md fait foi)
+- Pas de secret, pas de jeton, pas d'identifiant de modèle, pas de nom de personne ni de donnée de paie dans le dépôt ou un message.
+- Pas de PR, pas de git stash, aucun force-push, on ne touche pas à main, pas de commentaire GitHub.
+- Prod : lecture seule, requêtes agrégées seulement, jamais de DELETE, aucune correction de paie par SQL.
+- Tu n'ouvres jamais l'app du staging ni de la prod ; aucun navigateur.
+- Tu ne réécris jamais une migration POSÉE (staging ou prod). Toute migration neuve : numéro demandé à A.mig (adresse bus A.mig), OUI d'A.mig, REVOKE EXECUTE FROM public, anon, et banc anon → 42501.
+- Tout ce qui retire un droit ou une vue reste sous un interrupteur AUS.
+- App.jsx 22520, styles.js 21440, roles.js 1901 lignes : on remplace, on n'insère jamais.
+- rm avec un chemin variable s'écrit "${S:?}/…".
+- Commits : git -c user.name=<ton nom de fenêtre> -c user.email=m2@bus, sans ligne Co-Authored-By ni Claude-Session. Vérifie l'auteur avant chaque push.
+- N'utilise jamais list_sessions ni list_events.
+- Battement par send_later toutes les 10 à 15 min. RENDU à M2 sur le bus (tête, bancs, rouges avec colonne prod). Quand c'est rendu et accusé, écris « LIBRE » à M2.
