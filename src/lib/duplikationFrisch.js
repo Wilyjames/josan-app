@@ -139,7 +139,7 @@ export function kopieStelle(woche, kennung) {
   const treffer = K.reduce((a, k, i) => (k === kennung ? [...a, i] : a), []);
   return treffer.length === 1 && treffer[0] >= 1 ? treffer[0] : null;
 }
-export const DUPLIKAT_NEU_ZUORDNEN = "plan:duplikat_neu_zuordnen";   // AUS par défaut (« an » pour allumer)
+export const DUPLIKAT_NEU_ZUORDNEN = "planung:duplikat_neu_zuordnen";   // AUS par défaut (« an » pour allumer)
 export const DUPLIKAT_NEU_ZUORDNEN_FRAGE = "Die Kopie steht an einer anderen Stelle als angekündigt. Leistungsnachweise, Durchführungen, Fotos, Kontrollen, Chats und Bestätigungen der Kästen danach jetzt um eins nachrücken lassen?";
 
 export const DUPLIZIEREN_NICHT_GESPEICHERT = "Die Kopie konnte nicht gespeichert werden (keine Verbindung oder keine Berechtigung) — es wurde nichts dupliziert. Bitte neu laden und erneut versuchen.";

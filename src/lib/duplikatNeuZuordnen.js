@@ -16,7 +16,7 @@
 //  `nachDuplikationReindexieren(…, k-1)` pour les autres magasins, écrits par
 //  `duplikationSchreiben` (Listen-Wache).
 //
-//  Derrière l'interrupteur `plan:duplikat_neu_zuordnen` (AUS) et une question
+//  Derrière l'interrupteur `planung:duplikat_neu_zuordnen` (AUS) et une question
 //  à l'écran (App.jsx, `dupB`). Les dépendances d'I/O sont PASSÉES par
 //  l'appelant : ce module se joue au banc sans monde.
 // ============================================================

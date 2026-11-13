@@ -82,7 +82,7 @@ describe("FAUTE-A2-plan-14 · câblage (AUS)", () => {
     expect([...NZ.NACHZIEH_SPEICHER].slice(0, 1)).toEqual(["state:hinweise"]);
   });
   it("derrière l'interrupteur et une question, avant le toast d'aujourd'hui", () => {
-    expect(DF.DUPLIKAT_NEU_ZUORDNEN).toBe("plan:duplikat_neu_zuordnen");
+    expect(DF.DUPLIKAT_NEU_ZUORDNEN).toBe("planung:duplikat_neu_zuordnen");
     const i = APP.indexOf("stammSchalterAn(DUPLIKAT_NEU_ZUORDNEN)&&await frage(");
     expect(i).toBeGreaterThan(APP.indexOf("await duplikatAnlegen("));
     expect(i).toBeLessThan(APP.indexOf("if(!dupErg.ok){toast(tt(dupErg.text)"));
