@@ -29,3 +29,31 @@ Aucune.
 ## Série large
 Complète `--project baenke` : coupée à 1 h (limite). Série ciblée src/lib, src/data, src/modules/{lohn,ln,zeitbefund,einsatzsteuerung} :
 13 894 verts, 1 rouge : `src/lib/__tests__/wortlaut-477-notifikationen.test.js` ⑦ — **même rouge sur la prod** (worktree) : ancien, hors de ce lot.
+
+# LOT 2 — branche a/l-audit-lohn-2-1111 (partie de la tête du lot 1, après L20)
+
+| Point | Commit | Fichiers | Banc avant → après |
+|---|---|---|---|
+| ⑦ dates.js minutenSeitBasisRoh | 9100236391 | src/lib/dates.js (l.683-684 en place, cache l.671 en place, fin de module), backendFlag.js (fin), docs/schalter/lohn-minuten-seit-basis-berlin.md | lot2-07 : UTC 450 min (rouge) → 510 (EIN) ; AUS sous Berlin = paie d'avant |
+| ⑦ suite gelebteMinuten | 0751ae2d5d | src/lib/lohn.js (import l.2 et ligne `vt` en place, fin de module) | lot2-07b : UTC EIN NZ 8 → 8,5 / SZ 6 → 6,5 ; AUS Berlin inchangé. Fuseau à l'ouest d'UTC : non couvert (Zuschläge) |
+| ⑧ lnOptimierung | 831494a5ef | banc lot2-08 (15) | comportement, aucune faute de code |
+| ⑨ lohn.js sans banc | 98ebe55af2 | banc lot2-09 (16) | comportement, aucune faute de code |
+
+Interrupteur AUS posé : `lohn:minuten_seit_basis_berlin` (⑦ et sa suite).
+Question métier (⑧, pas une faute de code) : dès le 01.12, une Schicht commencée le 24.12 à 20:00 n'a AUCUN FZ pour ses heures du 25.12
+(FZ ganze Schicht = jour de DÉBUT). Avant le 01.12 elle en avait 4 h.
+À la fusion avec m2/lohn-entscheide-1111 : conflits texte sur backendFlag.js (fin de module, garder les deux), lohn.js l.1076
+(netMinutes : L02 et la décision C sur la même ligne) et fin de lohn.js ; quand la décision C (`uhrzeitStattGelebt`) s'applique, elle passe devant `gelebteBerlin`.
+
+## ⑩ TERRAIN ba-07 F8 (GF 234,80 / paie 226,81) — cause trouvée, FAUTE (statistik, pas à moi)
+Monde inventé, la Schicht du terrain (09.11.2026, 100 SI, Ist 07:05–19:02, Grundlohn 18, taux 19,50) : la paie rend exactement
+Grund 213,53 + ÜZ 13,28 = 226,81, plus VMA 8,00 à part. Le moteur est le même (lohnVoll → zuschlaegeFuer) ; il n'y a pas d'ÜZ « mensuel ».
+L'écart de 7,99 € = **VMA 8,00 €** que la Rentabilität compte comme coût (BEFUND LNS-005, statistik/logic.js:785, voulu) **− 0,01 €** :
+`baustellenBasis` arrondit la ligne Grundlohn par `ct` (Math.round binaire : 213,525 → 213,52) là où la paie fait `geldLinie` (→ 213,53).
+Patch : docs/AUDIT-1111/a-l-audit-lohn-P10-gf-rundung.patch (statistik/logic.js:814 `ct(geldLinie(eur))` + banc p10 GF = paie).
+Avec le patch : p10 vert, statistik 960/961 — le rouge restant `agenten-phase2-lohn-s59-zwei-schloesser-und-fuenf-posten.test.js:221`
+FIGE l'arrondi `ct` (37,605 → 37,60, la paie dit 37,61). Même cas que L20 : décision nécessaire. Le libellé GF doit aussi dire que
+le Lohn de la Rentabilität inclut le VMA (sinon « 21,27 € de Zuschläge » se lit faux).
+
+## Série large lot 2
+Ciblée (src/lib, src/data, modules lohn/ln/zeitbefund/einsatzsteuerung) : 13 933 verts, 1 rouge = wortlaut-477 ⑦ (ancien, corrigé sur a/wortlaut-477-p097-1111).
