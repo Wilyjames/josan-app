@@ -34,6 +34,7 @@ const NACH_32 = ["20261030130", "20261103120000", "20261103120200", "20261103177
 // 07.11.2026 (doku-mineurs) : 202611082099* (sous-plage doku, A) redéfinit deux vues de 20261107192600 — posée après elle.   // dat-05 (M1.ba-02, 12.11) : 418600 reprend les corps de 421970 (kommt_vor, kommt_vor_wert, vorkommen_bauen) et référence sa table : elle la suit   // ln-04 (M1.ba-02, 12.11) : 418550 greffe ln_einreichen sur le corps de lot L 111200 (dans NACH_32) : elle la suit
 const istNach = (f) => NACH_32.some((p) => f.startsWith(p));
 NACH_32.push("20261111429930");   // 429930 greffe app_state_lesbar (corps de S1 180000, apres la 3.2) — apres, comme en Production ; ligne a part pour ne pas toucher la ligne NACH_32 que G10 429910 modifie
+NACH_32.push("20261111429900");   // zéro Plansperre serveur (M2, 12.11) : 429900 greffe ma_voraussetzung_offen (corps de 112000) et ma_gesperrte_funktionen — après la 3.2, comme en Production (ligne à part : la ligne NACH_32 bouge dans le train)
 NACH_32.push("20261111429942");   // M2 zero-abschluss-oeffnen (12.11) : greffe app_state_journal_nur_anhaengen, posée par G41 110100 (dans NACH_32) — après, comme en Production
 NACH_32.push("20261112418520");   // komm-propre ba-09 (M1.ba-12, 12.11) : 418520 (mitarbeiter_umbenennen, warueck_verwaltung) redéfinit des fonctions posées après la 3.2 — après, comme en Production
 NACH_32.push("20261112431180");   // Anträge eigene (M2.reste-partiel, 12.11) : 431180 reprend le corps de app_state_spec_recht de 428500 : elle la suit
