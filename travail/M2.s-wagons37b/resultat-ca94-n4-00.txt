@@ -1,0 +1,3 @@
+tentatives sortantes : 0
+fichiers 1082 tests ok 2998 ko 1 fichiers rouges 1
+ROUGE src/__tests__/lauf4/sceaux-morts-aucun-de-plus.test.js :: LAUF 4 · les sceaux dont le geste est mort ② AUCUN SCEAU MORT DE PLUS que les vingt-et-un connus

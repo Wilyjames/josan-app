@@ -1,0 +1,3 @@
+tentatives sortantes : 0
+fichiers 1429 tests ok 4328 ko 1 fichiers rouges 1
+ROUGE src/__tests__/wortlaut-532-stammdaten-fiche-pglite.test.js :: CPU 21.10 · une collision ne lève plus 40001 ⑪ plus une seule fonction de la maison ne lève 40001, et les deux écrivains portent PT409

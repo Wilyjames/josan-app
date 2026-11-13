@@ -1,0 +1,4 @@
+tentatives sortantes : 0
+fichiers 1551 tests ok 4974 ko 2 fichiers rouges 2
+ROUGE src/__tests__/audit-gesten-und-gardes.test.js :: AUDIT · aucun garde-fou ne cache un manque ③ tout champ replié sur {} ou [] est écrit quelque part
+ROUGE src/__tests__/audit-knopf-ohne-grund.test.js :: Audit — un bouton qui refuse doit dire pourquoi (S38) aucun bouton ne refuse pour une règle ou un état sans le dire
