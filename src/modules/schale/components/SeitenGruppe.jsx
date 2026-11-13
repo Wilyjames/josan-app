@@ -1,4 +1,8 @@
 // ============================================================
+//  CODE NON MONTÉ (FAUTE-A2-modules-05, 13.11.2026) : aucun écran n'importe ce
+//  fichier. Ses bancs le jouent seul ; ses promesses ne sont PAS tenues à
+//  l'écran par lui. Où vit le vrai code : le vrai groupe du menu est rendu par App.jsx (side-grp), repli par `istGruppeZu` / `menueZuSchalten` de lib/menue.js.
+//  ----
 //  P3 · LA COQUE — UN GROUPE DU MENU, RENDU : SON TITRE, SON REPLI, SES ENTRÉES.
 //  29.09.2026 — clause 228 du Wortlaut, section 4A règles 1 et 2 du concept,
 //  et clause 232 (« tout écran porte des ancres stables »).

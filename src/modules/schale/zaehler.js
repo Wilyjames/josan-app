@@ -1,4 +1,8 @@
 // ============================================================
+//  CODE NON MONTÉ (FAUTE-A2-modules-05, 13.11.2026) : aucun écran n'importe ce
+//  fichier. Ses bancs le jouent seul ; ses promesses ne sont PAS tenues à
+//  l'écran par lui. Où vit le vrai code : le vrai compteur du menu est `gruppenZaehler` de lib/menue.js, lu par App.jsx (menu latéral).
+//  ----
 //  P3 · LA COQUE — LES COMPTEURS DU MENU : UN SEUL CHIFFRE, UNE SEULE SOURCE.
 //  29.09.2026 — section 4A règle 1 du concept : « Chaque entrée porte un
 //  compteur venu de la file unique (F5) : ce qui attend une décision dans
