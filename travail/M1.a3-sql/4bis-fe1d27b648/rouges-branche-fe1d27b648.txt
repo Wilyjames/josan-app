@@ -1,0 +1,14 @@
+src/__tests__/hygiene-base/c-eventlog-stand-ohne-transition-pglite.test.js :: ⑤ structure : 0 table de transition, 99 déclencheurs ; une autre clé ne pose aucune marque
+src/__tests__/lauf4/kontrollen.test.js :: ① les fichiers de jour sont exactement ce que le générateur rend
+src/__tests__/lauf4/kontrollen.test.js :: ⑦ chaque motif cité se lit à sa ligne de source
+src/__tests__/lauf4/leser-anker-poser.test.js :: ⑬ l'artefact sur disque est au niveau de son générateur
+src/__tests__/lauf4/liens.test.js :: ④ aucune porte d'écriture du Gate Sweep n'est oubliée
+src/__tests__/lauf4/liens.test.js :: ⑦ le registre écrit est complet, et ses lignes valent encore dans le code d'aujourd'hui
+src/__tests__/lauf4/liens.test.js :: ⑧ la table de jeu ne nomme que des liens du registre et des gestes qui existent
+src/__tests__/lauf4/liens.test.js :: ⑨ la table écrite est celle du registre, et celle du Drehbuch quand c'est le même Drehbuch
+src/__tests__/lauf4/liens.test.js :: ⑩ la sentinelle du relevé ne tient qu'à ses sources, et ne porte aucun compte en dur
+src/__tests__/lauf4/sceaux-morts-aucun-de-plus.test.js :: ② AUCUN SCEAU MORT DE PLUS que les vingt-et-un connus
+src/__tests__/rechte/c15/c15-e21-kennzeichnung-ohne-serverpruefung-pglite.test.jsx :: SERVER_GEPRUEFT ist genau die Menge der Sonderrechte, die der Server nennt
+src/__tests__/rechte/c15/c15-e21-kennzeichnung-ohne-serverpruefung-pglite.test.jsx :: alle Türen scharf: die Kennzeichnung folgt dem Schalter (gemessen = nicht gekennzeichnet)
+src/__tests__/rechte/c15/c15-e21-kennzeichnung-ohne-serverpruefung-pglite.test.jsx :: der Editor mit scharfen Türen: kein Zeichen bei chat_alle_abteilungen und woche_abrechnen
+src/__tests__/w2-datenschicht.test.js :: la carte générée est identique au relevé du code d'aujourd'hui
