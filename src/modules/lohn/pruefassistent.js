@@ -264,6 +264,20 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
       add(z, "schicht_beginn_gleich_ende", "hoch",
         `${nullSchicht.length} Schicht(en) mit Beginn = Ende (z. B. 07:00–07:00) zählen 0 h — Uhrzeit prüfen`,
         planZiel(nullSchicht[0]));
+    // 07.11.2026 · lohn-mineurs S3 (C.rel-lohn) — DEUX SCHICHTEN QUI SE CHEVAUCHENT le même jour (06–12 + 10–16) : un
+    //    homme ne travaille pas deux fois la même heure. La paie compte les deux saisies (heures, ÜZ du jour) comme elles
+    //    sont écrites ; l'erreur de saisie se CORRIGE, elle ne se devine pas : elle retient la clôture.
+    const _min = (hm) => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(hm || "").trim()); return m ? +m[1] * 60 + +m[2] : null; };
+    const spannen = new Map();
+    for (const s of schichten) { const t = String((s && s.datum) || "").slice(0, 10), a = _min(s && s.von), b0 = _min(s && s.bis);
+      if (!t || a == null || b0 == null || a === b0) continue; const b = b0 <= a ? b0 + 1440 : b0;
+      spannen.set(t, [...(spannen.get(t) || []), { a, b, s }]); }
+    const ueberschnitten = [];
+    for (const [t, l] of spannen) { const o = [...l].sort((x, y) => x.a - y.a); for (let i = 1; i < o.length; i++) if (o[i].a < o[i - 1].b && !(o[i].a === o[i - 1].a && o[i].b === o[i - 1].b)) { ueberschnitten.push({ t, s: o[i].s }); break; } }
+    if (ueberschnitten.length)
+      add(z, "schichten_ueberschneiden", "hoch",
+        `${ueberschnitten.map((x) => x.t).join(", ")}: Schichten überschneiden sich — dieselbe Stunde zweimal erfasst?`,
+        planZiel(ueberschnitten[0].s));
     const ohneDurch = schichten.filter((s) => s && +s.stunden > 0 && s.durchgefuehrt === false);
     if (ohneDurch.length)
       add(z, "stunden_ohne_durchfuehrung", "hoch",
@@ -500,7 +514,8 @@ export const PRUEF_URSACHE = Object.freeze({
   abwesend_mit_stunden: { satz: "Abwesend und trotzdem Stunden", verantwortlich: ["einsatzleiter", "verwaltung"] },
   doppelte_stunden: { satz: "Doppelte Stunden am selben Tag", verantwortlich: ["einsatzleiter"] },
   stunden_tag_hoch: { satz: "Zu viele Stunden an einem Tag", verantwortlich: ["einsatzleiter"] },
-  schicht_beginn_gleich_ende: { satz: "Schicht mit Beginn = Ende (0 h)", verantwortlich: ["einsatzleiter"] },   // AUDIT m5
+  schicht_beginn_gleich_ende: { satz: "Schicht mit Beginn = Ende (0 h)", verantwortlich: ["einsatzleiter"] },
+  schichten_ueberschneiden: { satz: "Schichten überschneiden sich am selben Tag", verantwortlich: ["einsatzleiter"] },   // lohn-mineurs S3   // AUDIT m5
   zukunft_gezaehlt: { satz: "Schicht nach heute schon gezählt", verantwortlich: ["lohn"] },
   zulage_falsch: { satz: "Zulage passt nicht zur Funktion", verantwortlich: ["lohn", "verwaltung"] },
   zuschlag_ungewoehnlich: { satz: "Zuschläge ungewöhnlich hoch", verantwortlich: ["lohn"] },
