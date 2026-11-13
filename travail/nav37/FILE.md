@@ -27,7 +27,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 17 | **M2.nav37c** (GEL 08:45Z) | 3 | M2.a2-modules (…aexq) | a84ff0137c | 48 | 30518ba7 | travail/nav37/listes/a2mod.txt | **FAIT 07:43Z** (46/48, p086 = ee18, h2bis-tour7 charge) **FAIT (l7lq, hors nav37)**
 | 18 | M2.nav37c | 3 | M1.ba-23 T51 v2 (…24pu, remplace yayx) | 07f3065b64 | 281 | 37a4447e | travail/nav37/listes/t51.txt (rouge connu : comparer le MESSAGE à ee18) | **FAIT 06:25Z**
 | 19 | M2.nav37 | 3 | M2.s-secu37 (…ufyd) | 28120c988c | 49 | ee977f56 | travail/nav37/listes/t24.txt | **FAIT 07:30Z**
-| 20 | M2.nav37b (GEL 08:45Z) | 3 | M2.s-droits37 (…kdr5 + …0sua + …fhg4) | 6a9f4dd36f | 246 | 52c8cda3 | travail/nav37/listes/droits.txt |
+| 20 | M2.nav37b (GEL 08:45Z) | 3 | M2.s-droits37 (…kdr5 + …0sua + …fhg4) | 6a9f4dd36f | 246 | 52c8cda3 | travail/nav37/listes/droits.txt | **FAIT 08:29Z** (243/246, ④ p086 = ee18, kopf-klebt charge)
 | 21 | M2.nav37c | 3 | M2.a2-droits (…qacn) | 9995e282a6 | 21 | e3840871 | travail/nav37/listes/a2droits.txt | **FAIT 05:49Z**
 | 22 | M2.nav37 | 3 | M2.s-ki37 (…q8rw) | 3af1091e43 | 181 | 24baa46c | travail/nav37/listes/ki.txt | **FAIT 07:57Z**
 | 23 | **M2.nav37** (GEL 08:45Z) | 3 | M2.a2-plan (…u7bx → …16ba) | f9e7818484 | 370 (contient le delta 217) | b74a6bdf | travail/nav37/listes/a2plan.txt | **FAIT 08:28Z**
