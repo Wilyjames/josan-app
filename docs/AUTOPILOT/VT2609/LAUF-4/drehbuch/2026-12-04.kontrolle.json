@@ -7125,9 +7125,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.aufheben (src/modules/ln/rechnungRepository.js:354)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.aufheben (src/modules/ln/rechnungRepository.js:357)",
    "tor": "rechnungRepository.aufheben",
-   "torOrt": "src/modules/ln/rechnungRepository.js:354",
+   "torOrt": "src/modules/ln/rechnungRepository.js:357",
    "eingabe": {
     "key": "23.11-29.11.26|0",
     "akteur": "Carla Ihde",
@@ -7163,7 +7163,7 @@
      "porte": "rechnungRepository.aufheben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:385",
+     "zeile": "src/modules/ln/rechnungRepository.js:388",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -7211,9 +7211,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zeitraumZuordnen (src/modules/ln/rechnungRepository.js:237)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zeitraumZuordnen (src/modules/ln/rechnungRepository.js:239)",
    "tor": "rechnungRepository.zeitraumZuordnen",
-   "torOrt": "src/modules/ln/rechnungRepository.js:237",
+   "torOrt": "src/modules/ln/rechnungRepository.js:239",
    "eingabe": {
     "keys": [
      "23.11-29.11.26|0",
@@ -7259,7 +7259,7 @@
      "porte": "rechnungRepository.zeitraumZuordnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:385",
+     "zeile": "src/modules/ln/rechnungRepository.js:388",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",

@@ -30,14 +30,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../i18n.js";
 import TutorialStart from "./TutorialStart.jsx";
 import TutorialSpieler from "./TutorialSpieler.jsx";
-// T33 · 12.11.2026 : le registre ÉLARGI (modules/tutorial/kapitel/index.js) — les
-// chapitres de la maison, PUIS un chapitre par grand domaine du profil. Le registre
-// de `lib` reste intact : ce module ajoute, il ne remplace pas.
-import { kapitelFuerAlle as kapitelFuer, kapitelNachAlle as kapitelNach, PROFIL_TEXT, PROFILE } from "./kapitel/index.js";
+import { kapitelFuer, kapitelNach, PROFIL_TEXT, PROFILE } from "../../lib/tutorial/kapitel/index.js";
 import { fortschrittLesen, fortschrittMerken } from "../../lib/tutorial/lauf.js";
 import { tutorialSpeicher } from "../../lib/geraete-konto.js";
 import { auftragSetzen, profilVon, sichtAnker } from "../../lib/tutorial/welt.js";
-import { sichtKapitelAlle as sichtKapitel } from "./kapitel/index.js";
+import { sichtKapitel } from "../../lib/tutorial/sichtRegister.js";
 // T46 · 12.11.2026, phase 2 : l'anneau PAR MODULE, derrière son interrupteur,
 // éteint. Éteint, `modulRinge` rend une liste vide et la page ne change pas.
 import { phase2Aktiv, modulRinge } from "../tutorial-integriert/phase2.js";

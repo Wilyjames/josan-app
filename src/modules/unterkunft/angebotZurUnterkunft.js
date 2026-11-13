@@ -9,7 +9,7 @@
 //  pas : le prix par nuit comptait n+1 nuits, le dossier n. Ici : les deux faits se lisent
 //  UNE fois (le cas, sinon l'offre saisie), et le dossier comme le prix les reçoivent.
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean, euro } from "../../lib/format.js"; const betragText = (v) => { const n = Number(String(clean(v)).replace(",", ".")); return Number.isFinite(n) ? euro(n) : clean(v); };   // T42 au 37 : euro() (banc n91), sinon le texte saisi tel quel
 
 /** Les deux faits du séjour : ceux du cas s'il les porte, sinon les cases de l'offre. */
 export function anreiseAbreise(fall = {}, ang = {}) {
@@ -41,7 +41,7 @@ export function unterkunftAusAngebot({ ang = {}, d = {}, aufenthalt = {} } = {})
     clean(d.mitarbeiterName) ? `für ${clean(d.mitarbeiterName)}` : "",
     clean(ang.quelle) ? `Quelle: ${clean(ang.quelle)}` : "",
     clean(ang.lien) ? `Link: ${clean(ang.lien)}` : "",
-    clean(ang.preis) ? `Preis/Nacht: ${clean(ang.preis)} €` : (clean(ang.gesamt) ? `Gesamtpreis: ${clean(ang.gesamt)} €` : ""),
+    clean(ang.preis) ? `Preis/Nacht: ${betragText(ang.preis)}` : (clean(ang.gesamt) ? `Gesamtpreis: ${betragText(ang.gesamt)}` : ""),
     clean(ang.stornoBedingungen) ? `Storno: ${clean(ang.stornoBedingungen)}` : "",
     clean(ang.geprueftAm) ? `geprüft am ${clean(ang.geprueftAm)}` : "",
   ].filter(Boolean).join(" · ");
