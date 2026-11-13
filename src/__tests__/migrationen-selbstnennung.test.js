@@ -1,5 +1,5 @@
 // ============================================================
-//  25.10.2026 — LA GARDE DE LA SELBSTNENNUNG (ordre de Wilfrid : « toi tu
+//  25.10.2026 — LA GARDE DE LA SELBSTNENNUNG (ordre de Proprietaire : « toi tu
 //  continues sur les migrations », après la pose du train 12).
 //
 //  LE DÉFAUT, MESURÉ TROIS FOIS LE 24.10 : une migration renumérotée garde,

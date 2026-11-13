@@ -5,7 +5,7 @@
 //  Les deux recettes sont écrites en props (« Ouvrir import-vorschau avec fehler rempli, puis laedt, puis ergebnis
 //  nul, puis ergebnis vide »). Le chemin de l'app ne produit jamais « ergebnis nul » hors du chargement (dispoLesen
 //  rend toujours une liste de semaines), et « fehler » exige un classeur reconnu dont la lecture lève : le rapport H3
-//  l'avait instruit (iv-r1 BLOCKED du 01.10). Décision H4 (456) : on ne les range ni sous 497 (seul Wilfrid laisse) ni
+//  l'avait instruit (iv-r1 BLOCKED du 01.10). Décision H4 (456) : on ne les range ni sous 497 (seul Proprietaire laisse) ni
 //  sous 500 (le staging ne les produit pas davantage). On monte le composant RÉEL, celui que l'app importe, dans la
 //  page servie par Vite, sous les styles et la langue de l'app (tuile Administrator chargée), avec les props de la
 //  recette, et on lit chaque état par ses ancres, comme à l'écran. Le verdict le dit dans sa lecture (« composant »).

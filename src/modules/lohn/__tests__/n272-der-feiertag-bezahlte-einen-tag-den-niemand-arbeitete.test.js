@@ -17,7 +17,7 @@
 //  que la grille n°104 croyait servir.
 //  ARGENT INDU MESURÉ : 2 × 120,00 € = 240,00 €.
 //
-//  SOLL — Wortlaut 152 (19.08.2026), correction de Wilfrid qui PRIME sur le
+//  SOLL — Wortlaut 152 (19.08.2026), correction de Proprietaire qui PRIME sur le
 //  défaut « Feiertag payé pour tous » de la grille n°104 :
 //    ① CHANTIER + Einsatz réel ce jour-là → heures effectuées + Feiertags-
 //       zuschlag, TOUTES Vertragsarten. Aucune journée en plus (n°111).

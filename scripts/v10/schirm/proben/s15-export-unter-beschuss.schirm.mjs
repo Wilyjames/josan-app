@@ -10,7 +10,7 @@
 //     Baustelle), hors du temps imparti a ce lot de trois scenarios —
 //     la cascade de suppression est donc marquee « non lue », jamais
 //     SANS_MESURE ;
-//   · Demo-Modus : la Globale Demo est INTERDITE (Wilfrid, 04.09) — cet
+//   · Demo-Modus : la Globale Demo est INTERDITE (Proprietaire, 04.09) — cet
 //     acte est marque « non jouee : geste global » ;
 //   · retrait reel du droit `lohn.export` sur le compte p-rolle-lohn
 //     PARTAGE entre les 5 voies (doctrine : ne pas rendre le sol commun
@@ -147,14 +147,14 @@ export const probe = {
       verdikt: (rechteStructure && rechteStructure.schreibrechte_present) ? "VERT (structure presente)" : "ROUGE — section SCHREIBRECHTE absente",
     });
 
-    // ---- Acte 4 : Demo-Modus — presence seule, jamais entre (interdiction de Wilfrid 04.09) ----
+    // ---- Acte 4 : Demo-Modus — presence seule, jamais entre (interdiction de Proprietaire 04.09) ----
     let demoPresent = null;
     if (navD.ok) {
       demoPresent = await page.evaluate(() => /DEMO-MODUS/i.test(document.body.innerText || ""));
     }
     o.mesure("s15_demo_modus_present", demoPresent);
     akte.push({
-      akt: "master constate la presence de la section DEMO-MODUS sans jamais y entrer (Globale Demo INTERDITE — Wilfrid, 04.09)",
+      akt: "master constate la presence de la section DEMO-MODUS sans jamais y entrer (Globale Demo INTERDITE — Proprietaire, 04.09)",
       bildschirm: navD.ok ? "STAMMDATEN" : "ecran non atteint",
       knopf: "n/a — non jouee : geste global (Demo-Modus interdit)",
       gelesen: `section visible : ${demoPresent}`,

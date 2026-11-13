@@ -21,8 +21,8 @@ const WELT = {
 };
 /** Un profil qui n'a ni le plan ni la paie : ses questions seront refusées
  *  par le DROIT, et c'est exactement le cas que le relais sert. */
-const MATERIAL = { drole: "material", schreibRechte: {}, person: { name: "Wilfrid Nya" } };
-const EINSATZLEITUNG = { drole: "einsatzleiter", schreibRechte: {}, person: { name: "Wilfrid Nya" } };
+const MATERIAL = { drole: "material", schreibRechte: {}, person: { name: "Proprietaire" } };
+const EINSATZLEITUNG = { drole: "einsatzleiter", schreibRechte: {}, person: { name: "Proprietaire" } };
 
 const html = (props) => renderToStaticMarkup(createElement(AssistentFrage, {
   welt: WELT, sprache: "de", gross: true, jetzt: WELT.jetzt, speicher: null, ...props,

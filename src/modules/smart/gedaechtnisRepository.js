@@ -142,7 +142,7 @@ export function gedaechtnisSpeicher({ lokal, rpc, konto, melden = () => {} } = {
           stand[art] = Number(r && r.stand) || 0;
           leeren[art] = false;
         } catch (e) {
-          if (e && e.code === "40001") continue;              // un autre appareil a écrit : relire, fusionner
+          if (e && (e.code === "PT409" || e.code === "40001")) continue;   // un autre appareil a écrit : relire, fusionner (PT409 depuis 432560, 40001 avant)
           throw e;
         }
       }

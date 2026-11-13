@@ -106,7 +106,7 @@ describe("R04 · A15 — les sept entrées du Wortlaut revendiquées, une par un
 
   it("(144) « uebertragVerfaelltAm -> ${jahr}-03-30, coherent en 3 endroits »", () => {
     // VERBATIM, l.3497-3500 : « LE REPORT (UEBERTRAG) VERFAELLT AM 30.03 —
-    // TRANCHE PAR WILFRID. L app etait juste (uebertragVerfaelltAm ->
+    // TRANCHE PAR PROPRIETAIRE. L app etait juste (uebertragVerfaelltAm ->
     // ${jahr}-03-30, coherent en 3 endroits). C est la spec de campagne qui
     // portait 31.03 ; corrigee. »
     for (const j of [2025, 2026, 2027]) expect(uebertragVerfaelltAm(j)).toBe(`${j}-04-01`);

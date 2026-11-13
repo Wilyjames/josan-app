@@ -1,7 +1,7 @@
 // ============================================================
 //  W3 · LE CONFORT DE LA LISTE DES NOMS — LE NOYAU PUR (clause 241 ③)
 //
-//  LE WORTLAUT (clause 241, Wilfrid, 29.09.2026) : « Quand on choisit le nom
+//  LE WORTLAUT (clause 241, Proprietaire, 29.09.2026) : « Quand on choisit le nom
 //  dans la liste deroulante en tapant le nom ca ne doit plus faire de
 //  fehler.. en ecrivant ca doit proposer le nom correspondant dans la liste
 //  deroulante. »
@@ -102,7 +102,7 @@ export function zusatzVon(eintrag, trenner) {
 //  L'ordre n'est pas un classement de goût : c'est celui de la CERTITUDE.
 //  Ce qui est écrit en entier passe devant ce qui est commencé, qui passe
 //  devant ce qui est reconnaissable, qui passe devant ce qui est contenu.
-//  Wilfrid : « préfixe exact > préfixe de mot > contenu ».
+//  Proprietaire : « préfixe exact > préfixe de mot > contenu ».
 // ------------------------------------------------------------
 export const ART = {
   EXAKT: "exakt",             // le nom entier, écrit entier
@@ -174,7 +174,7 @@ export function treffer(eintrag, text) {
 //
 //  Wortlaut 372 : « les nom des mitarbeiter qui sont proposer doivent etre
 //  ceux qui match avec la fonction voulu..par exemple dans la planification ».
-//  Wortlaut 259, la réponse de Wilfrid à « les autres visibles mais
+//  Wortlaut 259, la réponse de Proprietaire à « les autres visibles mais
 //  marqués ? » : « oui mais les noms ne sont pas encore classé.. ».
 //
 //  LES DEUX PHRASES ENSEMBLE DONNENT UNE SEULE RÈGLE : les qualifiés
@@ -259,7 +259,7 @@ export function aufloesenAus(eintraege, text) {
   if (nam.length > 1) return { mehrdeutig: nam.map(gewaehlt) };
   if (exakt.length > 1) return { mehrdeutig: exakt.map(gewaehlt) };
 
-  // (c) LE CONFORT, et c'est exactement ce que Wilfrid demande : si ce qui
+  // (c) LE CONFORT, et c'est exactement ce que Proprietaire demande : si ce qui
   //     est écrit ne désigne qu'UNE personne, il la désigne. « mül » avec un
   //     seul Müller à la maison, c'est Müller. Avec deux, c'est une question.
   const v = vorschlaegeAus(liste, roh, { max: Infinity });
@@ -271,7 +271,7 @@ export function aufloesenAus(eintraege, text) {
 // ------------------------------------------------------------
 //  21.10.2026 · WORTLAUT 552 — LE NOM POSÉ HORS DE SA FONCTION SE VOIT.
 //
-//  Wilfrid, mot pour mot : « lorsqu on veut planifier et qu on choisi un nom
+//  Proprietaire, mot pour mot : « lorsqu on veut planifier et qu on choisi un nom
 //  qui n est pas zugeordnet a la fonction la couleur du nom doit etre
 //  Violet..pour montrer qu il sagit d un nom qui est planifier dans une
 //  fonction qui ne lui es pas zugeordnet ».

@@ -2,7 +2,7 @@ import "../../_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der
 // ============================================================
 //  VT-LNS · STATISTIK ① — LA RENTABILITÄT DES BAUSTELLEN
 //
-//  Cahier allégé (docs/AUTOPILOT/VT-LNS/CAHIER.md, Wilfrid, 05.09.2026) :
+//  Cahier allégé (docs/AUTOPILOT/VT-LNS/CAHIER.md, Proprietaire, 05.09.2026) :
 //   §13 — le Lohn arrive chez le Statistiker AGRÉGÉ PAR BAUSTELLE, et son
 //         total est EXACTEMENT celui du Lohn ;
 //   §14 — les quatre familles de Kosten remontent par leurs modules
@@ -559,7 +559,7 @@ describe("BEFUNDE — ce que ce territoire a mis au jour", () => {
     // → Prüfung → Lohnabzug) : l'homme n'a dépensé que 75,00 € (60,00 € sur
     // B03) et a rendu la différence par la Lohnart 2000 du mois. Le chantier,
     // lui, restait chargé des 100,00 €. RÉPARÉ le 05.09 au soir (décision de
-    // Wilfrid : « le montant CONTRÔLÉ descend au chantier ; sans Beleg
+    // Proprietaire : « le montant CONTRÔLÉ descend au chantier ; sans Beleg
     // contrôlé, l'avance reste la valeur provisoire et le dit »).
     // Attendu : le chantier porte ce que la maison a réellement dépensé —
     // « l'avance MOINS ce que le Mitarbeiter a rendu », mot pour mot. Seule

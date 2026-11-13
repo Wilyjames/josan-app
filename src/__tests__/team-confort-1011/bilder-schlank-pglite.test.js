@@ -1,7 +1,7 @@
 // ============================================================
 //  10.11.2026 · TEAM CONFORT 1 — 20261110111000 sous un vrai Postgres (PGlite) :
 //  les listes de Team sans les photos de groupe, et la lecture groupée des photos.
-//  Wilfrid : « la liste les renvoie toutes à chaque rafraîchissement ».
+//  Proprietaire : « la liste les renvoie toutes à chaque rafraîchissement ».
 //   ① CONTRAT : chaque lecture « schlank » = la lecture d'origine, `bild` remplacé par
 //      `bild_v` (md5, null sans photo) — AUCUNE autre clé ne change ; les fonctions
 //      d'origine rendent toujours la photo (clients encore en cache) ;

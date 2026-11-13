@@ -196,7 +196,7 @@ describe("C · les 7 statuts de la mission", () => {
   it("C1 · chaque statut du catalogue est accepté par le backend", async () => {
     for (const s of TODO_STATUS) {
       const t = await zuweisung({ titel: "Status " + s });
-      // 04.09.2026 (20 h 00), WILFRID : « le même cycle de suivi » — le
+      // 04.09.2026 (20 h 00), PROPRIETAIRE : « le même cycle de suivi » — le
       // neuvième statut, `unzureichend`, s'écrit comme les huit autres, mais
       // JAMAIS sans dire ce qu'il reste à compléter (« avec les choses à
       // compléter »). Le refus de la porte est épinglé juste en dessous.

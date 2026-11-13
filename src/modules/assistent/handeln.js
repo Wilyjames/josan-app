@@ -142,12 +142,8 @@ export async function handelnBefehl(befehl, { tueren = null, karte = null } = {}
     if (typeof t[ANTRAG_TUER] !== "function") return befehl;   // sans la porte de l'hôte : le formulaire, comme avant
     const von = zeitWort(l.zeit);
     zeilen = aa.zeilen(von);
-    if (!von && aa.datumPflicht) pruefungen.push({ art: "zeit", stand: PRUEFUNG.VERWEIGERT, text: "Ohne Datum: welcher Tag ist gemeint?" });
+    if (!von && aa.datumPflicht) pruefungen.push({ art: "zeit", stand: PRUEFUNG.OFFEN, text: "Ohne Datum: du wählst die Tage im Formular." });   // AUDIT2-1113 A2-outils-05 — décision du propriétaire 13.11 05:00Z : sans date, le formulaire Urlaub s'ouvre et le MA y choisit ses dates
     auftrag = aa.auftrag(l);
-
-
-
-
   }
 
   const blockiert = pruefungen.some((p) => p.stand === PRUEFUNG.VERWEIGERT);
@@ -271,4 +267,15 @@ function antragArtFuer(befehl, karte) {
   const f = id === "krank-melden" ? ANTRAG_FORM.krank : id === "material-anfragen" ? ANTRAG_FORM.sonstige : ANTRAG_FORM.urlaub;
   if (f !== ANTRAG_FORM.urlaub && !antragArtenAn(karte)) return null;
   return { ...f, zeilen: (von) => f.zeilen(von, l) };
+}
+
+/** AUDIT2-1113 A2-outils-04 : après le « Ja », la ligne du brouillon prend l'état RÉEL du
+ *  lauf — ERLEDIGT s'il a abouti, GESCHEITERT (avec son motif) sinon. Elle disait toujours
+ *  « Erledigt », même quand la porte, l'ArbZG ou le destinataire avaient refusé. */
+export function entwurfNachLauf(speicher, id, lauf, jetzt = null) {
+  if (!id) return null;
+  if (lauf && lauf.ok) return entwurfSchliessen(speicher, id, true, jetzt);
+  const r = lauf && lauf.refus;
+  const grund = (r && typeof r === "object" ? (r.text || r.grund) : r) || "Nicht ausgeführt.";
+  return auftragSetzen(speicher, id, STAND.GESCHEITERT, String(grund), jetzt);
 }

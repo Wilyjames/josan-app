@@ -2,7 +2,7 @@
 //  Test final 10.08 · DÉFAUT n°53 — LA CLOCHE DOIT ÊTRE LE CENTRE DE TOUS
 //  LES PROFILS.
 //
-//  Demande de Wilfrid, au mot : « la cloche de notification principale doit
+//  Demande de Proprietaire, au mot : « la cloche de notification principale doit
 //  recevoir toutes les notifications relatives au profil… et ça pour tous les
 //  profils de l'app ».
 //
@@ -121,7 +121,7 @@ describe("n°53 · aucun profil n'a une cloche qui ne sonne jamais", () => {
       .toEqual([]);
     // 11.09.2026 — LA LISTE EST VIDE, ET C'EST UN GAIN. `master` était le seul
     // admis ici (« l'Administrator n'a pas de métier propre et voit tout par
-    // ailleurs ») ; l'ordre de Wilfrid du 11.09 lui donne son premier avis
+    // ailleurs ») ; l'ordre de Proprietaire du 11.09 lui donne son premier avis
     // adressé — « la documentation de chaque Abteilung doit pouvoir être
     // envoyée à la Chefin, au Teamleiter ou AU MASTER » (`dispo:master`,
     // modules/dokumentation). Le seuil que ce banc garde ne change pas d'un
@@ -133,7 +133,7 @@ describe("n°53 · aucun profil n'a une cloche qui ne sonne jamais", () => {
 // ============================================================
 //  n°56 (11.08) — LE SEUIL NE SUFFISAIT PAS.
 //
-//  Wilfrid : « les autres profils ne recevaient pas toutes les notifications
+//  Proprietaire : « les autres profils ne recevaient pas toutes les notifications
 //  par la cloche ». Le banc ⑦ ci-dessus ne vérifie qu'un SEUIL — « au moins un
 //  événement métier par profil ». Il a attrapé le n°53 ; il ne dit rien des
 //  événements MANQUANTS à un profil qui en reçoit déjà un.
@@ -216,7 +216,7 @@ describe("n°56 · un avis atteint le métier dont il relève", () => {
 //  était adressé, et aucune diffusion `an:'dispo'` non plus. Sa cloche ne
 //  pouvait rien afficher, jamais.
 //
-//  Décision de Wilfrid : l'Administrator VOIT TOUT le Dispo. C'est une règle
+//  Décision de Proprietaire : l'Administrator VOIT TOUT le Dispo. C'est une règle
 //  de LECTURE — aucun émetteur ne change, aucun profil ne perd rien.
 //
 //  Le banc ⑦ plus haut reste vrai et INCHANGÉ : master n'est toujours la cible

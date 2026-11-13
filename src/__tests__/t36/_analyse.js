@@ -53,8 +53,20 @@ export function analyse(name, modul, ersatz = []) {
     FunctionDeclaration(p) { if (p.node.id && p.node.id.name === name && (p.parentPath.isProgram() || p.parentPath.isExportNamedDeclaration())) fn = p; },
   });
   if (!fn) throw new Error(`${name} : fonction introuvable dans ${rel(datei)}`);
-  const text = src.slice(fn.node.start, fn.node.end);
+  const roh = src.slice(fn.node.start, fn.node.end);
+  // import("…") littéral : un chemin RELATIF change de texte quand l'écran change de dossier. On compare donc sa
+  // CIBLE résolue (fichier du dépôt), pas son orthographe : le texte haché porte le chemin résolu à la place du
+  // littéral, et chaque cible figure dans aufloesung (MaPlan @550e9e2295 : chemin non suivi, l'app ne chargeait plus).
+  const dyn = [];
+  fn.traverse({ CallExpression(q) {
+    const a = q.node.arguments[0];
+    if (q.node.callee.type === "Import" && a && a.type === "StringLiteral" && a.value.startsWith("."))
+      dyn.push({ von: a.start - fn.node.start, bis: a.end - fn.node.start, ziel: rel(path.resolve(path.dirname(datei), a.value)) });
+  } });
+  let text = roh;
+  for (const d of dyn.sort((x, y) => y.von - x.von)) text = text.slice(0, d.von) + JSON.stringify(d.ziel) + text.slice(d.bis);
   const aufloesung = {};
+  for (const d of dyn) aufloesung[`import(${d.ziel})`] = "dynamisch";
   fn.traverse({ ReferencedIdentifier(q) {
     const n = q.node.name;
     if (q.isJSXIdentifier() && (/^[a-z]/.test(n) || (q.parentPath.isJSXMemberExpression() && q.parentPath.node.property === q.node))) return;

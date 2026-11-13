@@ -1,6 +1,6 @@
 // ============================================================
 //  Q10 · LE GABARIT IMPRIMÉ PORTE LUI AUSSI LA CASE « (offen) »
-//  (décision de Wilfrid du 03.09.2026 — « toutes les questions ont comme
+//  (décision de Proprietaire du 03.09.2026 — « toutes les questions ont comme
 //   réponse ta recommandation »).
 //
 //  CE QUI L'A FAIT NAÎTRE. Le 03.09 au matin, R02 a rendu ses heures au
@@ -28,7 +28,7 @@
 //  couleur inventée — le template officiel n'en donne aucune à cette case.
 //
 //  INVARIANT : sur le papier comme à l'écran, damier = Gesamt ; et le gabarit
-//  de Wilfrid reste intact, case par case, tant que chaque Schicht a son code.
+//  de Proprietaire reste intact, case par case, tant que chaque Schicht a son code.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { normSd, statusWirkung } from "../../../lib/lohn.js";
@@ -100,7 +100,7 @@ describe("Q10 · le damier IMPRIMÉ redevient la somme des lignes imprimées", (
   });
 });
 
-describe("Q10 · SAIN — le gabarit de Wilfrid reste intact quand la case serait à zéro", () => {
+describe("Q10 · SAIN — le gabarit de Proprietaire reste intact quand la case serait à zéro", () => {
   const d = vorlage({ funktion: "100 SI" });
 
   it("la case n'est ni produite, ni peinte", () => {

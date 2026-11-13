@@ -261,7 +261,7 @@ async function clause119(context, r) {
 //  REPRISE (ordonnee par le coordinateur cloud, 19h45) — a jouer sous
 //  chefin APRES toutes les clauses Wortlaut, dans la MEME connexion :
 //  Verlauf qui/quand, LO d'octobre (LECTURE SEULE — BLANC-S1-chap3-006
-//  attend toujours la decision de Wilfrid sur la reouverture, aucune
+//  attend toujours la decision de Proprietaire sur la reouverture, aucune
 //  tentative d'ecriture tant qu'elle n'est pas donnee), puis
 //  UnbestaetigtBoard (SEULEMENT si le train 2 est deja servi).
 // ---------------------------------------------------------------
@@ -297,7 +297,7 @@ async function loOctobreLectureSeule(context, r) {
   const ligneCible = page.locator('tr,li', { hasText: "VT2609-B01" }).filter({ hasText: "Frankfurt" }).first();
   o.ligne_trouvee = await ligneCible.count().then((n) => n > 0);
   if (o.ligne_trouvee) o.texte_ligne = await ligneCible.innerText().catch(() => null);
-  o.verdict = "LECTURE SEULE — BLANC-S1-chap3-006 toujours ouvert (aucune decision de Wilfrid trouvee en fusionnant jusqu'a f41f15b80). Aucune tentative d'ecriture/retour tant que la reouverture n'est pas autorisee.";
+  o.verdict = "LECTURE SEULE — BLANC-S1-chap3-006 toujours ouvert (aucune decision de Proprietaire trouvee en fusionnant jusqu'a f41f15b80). Aucune tentative d'ecriture/retour tant que la reouverture n'est pas autorisee.";
   await page.close();
   r.reprise_lo_octobre_lecture_seule = o;
 }
@@ -364,7 +364,7 @@ async function clause519(context, r) {
 // ---------------------------------------------------------------
 function clause522(r) {
   r.clause_522_corriger_et_deployer = {
-    verdict: "PAS UNE CLAUSE D'ECRAN — son propre texte dit que l'objet de la correction n'est pas nomme dans le mot de Wilfrid ('corrig et deploie', 08.10.2026 22h32) : c'est une instruction de PROCESSUS a la coordination (quoi corriger et deployer), pas un comportement d'IHM a jouer sous verwaltung/chefin/teamleiter. Aucun geste d'ecran tente ; a clarifier avec la coordination si un objet precis doit encore lui etre attribue.",
+    verdict: "PAS UNE CLAUSE D'ECRAN — son propre texte dit que l'objet de la correction n'est pas nomme dans le mot de Proprietaire ('corrig et deploie', 08.10.2026 22h32) : c'est une instruction de PROCESSUS a la coordination (quoi corriger et deployer), pas un comportement d'IHM a jouer sous verwaltung/chefin/teamleiter. Aucun geste d'ecran tente ; a clarifier avec la coordination si un objet precis doit encore lui etre attribue.",
   };
 }
 

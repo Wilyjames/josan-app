@@ -1,7 +1,7 @@
 # TRAIN 6 — inventaire des téléversements : ce qui s'ouvre au clic, et ce qui ne s'ouvre pas
 
 > « tout ce qui est upload dans l app doit pouvoir etre visible etreouvrable..lorsquon
-> clik dessus..par la dispo ou par le mitarbeiter » — Wilfrid, 23.10.2026
+> clik dessus..par la dispo ou par le mitarbeiter » — Proprietaire, 23.10.2026
 
 Cet inventaire est le premier livrable de l'exigence 2. Il dit **où j'ai regardé**,
 ce que chaque point de téléversement dépose, et si le fichier déposé est
@@ -132,7 +132,7 @@ sont pas un défaut, et ce train n'y touche pas.
 
 ## 4. Le droit de LIRE, mesuré et non supposé
 
-La demande de Wilfrid nomme les deux côtés. Un fichier ouvrable pour la Dispo
+La demande de Proprietaire nomme les deux côtés. Un fichier ouvrable pour la Dispo
 mais pas pour le Mitarbeiter ne la satisferait pas, et il ne suffit pas de le
 supposer. Ce qui est **mesuré** :
 
@@ -158,7 +158,7 @@ supposer. Ce qui est **mesuré** :
    de BUGS-947 a documenté sans l'armer, faute de pouvoir mesurer qui ouvre quel
    écran. Ce train **ne change rien** à ce droit : il ne l'élargit pas (les
    quatorze écrans lisaient déjà le binaire pour le télécharger) et il ne le
-   restreint pas. **C'est un point laissé ouvert, et il appartient à Wilfrid.**
+   restreint pas. **C'est un point laissé ouvert, et il appartient à Proprietaire.**
 
 ---
 
@@ -167,7 +167,7 @@ supposer. Ce qui est **mesuré** :
 1. **Le droit de lecture sur `file:<id>`** — §4.4 ci-dessus. Aucun changement
    dans ce train.
 2. ~~Les deux téléversements de Leistungsnachweis du LN-Management~~ —
-   **TRANCHÉ par Wilfrid le 23.10** : « oui tout ce qui est LN uniquement en
+   **TRANCHÉ par Proprietaire le 23.10** : « oui tout ce qui est LN uniquement en
    pdf ». `mgmt.lnSelbstHochladen` et le « Papier-Leistungsnachweis erfassen »
    du `LnPostfach` sont fermés eux aussi. **Ce que cela coûte, et il faut le
    savoir avant la pose** : un Nachweis papier arrivait par scanner ou par photo
@@ -176,7 +176,7 @@ supposer. Ce qui est **mesuré** :
 3. **Les trente-neuf autres sélecteurs de fichier** (hors imports de tableur)
    déposent des photos et des justificatifs dont la lecture passe par l'un des
    écrans de §3.1 ou de §3.3. Aucun point de dépôt n'a été trouvé **sans**
-   chemin de lecture ; si Wilfrid en connaît un, il manque à cet inventaire et
+   chemin de lecture ; si Proprietaire en connaît un, il manque à cet inventaire et
    je veux le nom de l'écran.
 4. **Aucune mesure à l'écran réel.** Tout ce qui précède est mesuré par le code
    et par les bancs, pas par une course dans un navigateur sur le staging. Un

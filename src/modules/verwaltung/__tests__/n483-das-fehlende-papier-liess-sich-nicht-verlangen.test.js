@@ -67,9 +67,9 @@ describe("n°483 · la pièce qui manque se réclame, depuis là où on voit qu'
   });
 
   it("② la porte réclame un TYPE, même quand aucune pièce n'existe", async () => {
-    setVerlaufAkteur({ name: "Wilfrid", rolle: "verwaltung" });
+    setVerlaufAkteur({ name: "Proprietaire", rolle: "verwaltung" });
     const typId = await typLegen();
-    const r = await V.dokumentAnfordern({ mitarbeiterId: MA, typId, akteur: "Wilfrid" });
+    const r = await V.dokumentAnfordern({ mitarbeiterId: MA, typId, akteur: "Proprietaire" });
     expect(r.angefordert).toBe(true);
     expect(r.an).toBe(MA);
     const m = (await notificationsRepository.meldungenVomTyp(["dokument_angefordert"])) || [];
@@ -93,7 +93,7 @@ describe("n°483 · la pièce qui manque se réclame, depuis là où on voit qu'
     const typId = await typLegen("Führerschein n483", false);
     const d = await V.dokumentSpeichern({ mitarbeiterId: MA, typId, ausgestelltAm: "2020-01-02" });
     await V.dokumentAnfordern({ mitarbeiterId: MA, typId, dokumentId: d.id,
-      akteur: "Wilfrid", notiz: "Verlängerung angefordert" });
+      akteur: "Proprietaire", notiz: "Verlängerung angefordert" });
     const m = (await notificationsRepository.meldungenVomTyp(["dokument_angefordert"])) || [];
     expect(m[0].text, "sa phrase, mot pour mot").toBe("Verlängerung angefordert");
     const e = (await verlaufListe()).find((x) => x.aktion === "dokument_angefordert");
@@ -104,14 +104,14 @@ describe("n°483 · la pièce qui manque se réclame, depuis là où on voit qu'
 
   it("④ la même demande deux fois ne se raconte pas deux fois", async () => {
     const typId = await typLegen();
-    await V.dokumentAnfordern({ mitarbeiterId: MA, typId, akteur: "Wilfrid", notiz: "bitte" });
+    await V.dokumentAnfordern({ mitarbeiterId: MA, typId, akteur: "Proprietaire", notiz: "bitte" });
     const nach1 = (await verlaufListe()).filter((x) => x.aktion === "dokument_angefordert").length;
-    const r2 = await V.dokumentAnfordern({ mitarbeiterId: MA, typId, akteur: "Wilfrid", notiz: "bitte" });
+    const r2 = await V.dokumentAnfordern({ mitarbeiterId: MA, typId, akteur: "Proprietaire", notiz: "bitte" });
     expect(r2.unveraendert, "l'homme n'a rien reçu de neuf").toBe(true);
     expect((await verlaufListe()).filter((x) => x.aktion === "dokument_angefordert").length,
       "et le dossier ne dit pas « redemandé »").toBe(nach1);
     // Une AUTRE note est une autre demande : elle part, et elle se trace.
-    const r3 = await V.dokumentAnfordern({ mitarbeiterId: MA, typId, akteur: "Wilfrid", notiz: "dritte Mahnung" });
+    const r3 = await V.dokumentAnfordern({ mitarbeiterId: MA, typId, akteur: "Proprietaire", notiz: "dritte Mahnung" });
     expect(r3.unveraendert).toBeUndefined();
     expect((await verlaufListe()).filter((x) => x.aktion === "dokument_angefordert").length).toBe(nach1 + 1);
   });
@@ -125,7 +125,7 @@ describe("n°483 · la pièce qui manque se réclame, depuis là où on voit qu'
     expect(((await notificationsRepository.meldungenVomTyp(["dokument_angefordert"])) || []).length,
       "aucune cloche n'est partie").toBe(0);
     // Un type retiré du catalogue ne se réclame plus non plus.
-    await V.dokumentTypLoeschen(typId, "Wilfrid", "Banc n483");
+    await V.dokumentTypLoeschen(typId, "Proprietaire", "Banc n483");
     await expect(V.dokumentAnfordern({ mitarbeiterId: MA, typId })).rejects.toThrow(/gibt es nicht mehr/);
   });
 

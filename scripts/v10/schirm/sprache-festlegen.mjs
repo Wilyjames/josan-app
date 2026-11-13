@@ -1,7 +1,7 @@
 // ============================================================
 //  12.09.2026 — LA LANGUE DU POSTE DE MESURE SE FIXE, ELLE NE SE SUBIT PAS.
 //
-//  CE QUI S'EST PASSÉ. Ce matin, sur ordre de Wilfrid (Wortlaut n°208, « la
+//  CE QUI S'EST PASSÉ. Ce matin, sur ordre de Proprietaire (Wortlaut n°208, « la
 //  langue se change aussi localement »), la langue est devenue propre à CHAQUE
 //  poste : elle vit dans `localStorage["josan:anzeige"]`, et le choix personnel
 //  l'emporte sur le standard de la maison. C'est le comportement voulu.

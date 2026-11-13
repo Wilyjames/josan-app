@@ -1,5 +1,5 @@
 // ============================================================
-//  BANC — LES RÈGLES DE WILFRID DU 04.09.2026 DANS LE MATÉRIEL
+//  BANC — LES RÈGLES DE PROPRIETAIRE DU 04.09.2026 DANS LE MATÉRIEL
 //
 //  (1) 13 h 30 — demander « es-tu sûr ? » avant d'effacer ; DIRE que c'est
 //      irréversible quand rien ne répare.

@@ -56,10 +56,10 @@ import { herkunftVon } from "../../../lib/smart/herkunft.js";   // 03.11. : die 
 import LageKetten from "./LageKetten.jsx"; import ErneuerungVorschlaege from "../../ketten/components/ErneuerungVorschlaege.jsx"; import { zwillingWocheAn } from "../../einsatzsteuerung/zwillingWocheSchalter.js";   // SMART CH7 / CH8 / CH9 (12.11.) : la vue « Ketten » (smart.kette_kompass), une échéance propose sa chaîne (smart.vorschau_kette), « Was wäre, wenn … » depuis la Herkunft (smart.zwilling_woche) — chacun AUS par défaut
 // SMART CH11 · 12.11.2026 (PLAN-SMART-1112) : le matin (« Heute zuerst ») et le soir dans la Lage, interrupteur smart.morgen_abend (AUS = rien de neuf).
 import { lageMorgenAbend, MORGEN_ABEND_TEXT } from "../morgenAbend.js";
-import { useRadarLage, radarLageLesen } from "../radarRepository.js";
+import { useRadarLage, radarLageLesen } from "../radarRepository.js"; import { readFromKarte } from "../../../data/backendFlag.js"; import { ansichtenVon } from "../../../lib/roles.js";   // AUDIT2-1113 A2-outils-06 (posé sur une ligne existante : fichier cité par numéro)
 import { useRelaisLage, relaisLageLesen } from "../relaisRepository.js";   // SMART CH4 (12.11) : le relais dans la Lage, derrière smart.staffelstab_lage (AUS : rien)
 import { profilWort } from "../../../lib/assistent/staffelstab.js";   // SMART CH6 (12.11) : le Radar vivant, derrière smart.radar_lage (AUS : rien)
-// (06.11.2026, hotfix Wilfrid : PushEinladung et PushAufsHandy ne montent plus sur l'accueil Dispo)   // 06.11. rappels-push P3 : am PC den Push aufs Handy holen (QR)
+// (06.11.2026, hotfix Proprietaire : PushEinladung et PushAufsHandy ne montent plus sur l'accueil Dispo)   // 06.11. rappels-push P3 : am PC den Push aufs Handy holen (QR)
 
 // SMART CH9 · 12.11.2026 — « Was wäre, wenn … » : depuis le « Warum ? » d'un
 // compte, le Zwilling du profil (le Wochenplan, « Diese Woche prüfen », ou la
@@ -283,8 +283,8 @@ function Erledigen({ zeilen, onGehZu }) {
 }
 
 /** SMART CH11 — HEUTE ZUERST (le matin) et, le soir, ce qui est fait et ce qui reste. */
-function MorgenAbend({ ma, onGehZu }) {
-  const m = ma.morgen;
+function MorgenAbend({ ma, onGehZu, warnungen = [] }) {
+  const m = ma ? ma.morgen : { gelesen: true, zuerst: null };
   const z = m.zuerst;
   const a = z ? z.aufgabe : null;
   const geh = onGehZu && a && a.aktion && a.aktion.view ? () => onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null }) : null;
@@ -293,9 +293,9 @@ function MorgenAbend({ ma, onGehZu }) {
     <span className={"sx-tun-ic sx-ton-" + (SCHWERE_TON[a.schwere] || "info")}><i className="sx-dot" aria-hidden="true" /></span>
     <span className="sx-tun-text">
       <b className="sx-tun-verb">{tt(a.text)}</b>
-      {z.wort || namen ? <span className="sx-tun-sub">{z.wort ? <span>{tt(z.wort)}</span> : null}{namen ? <span>{namen}</span> : null}</span> : null}
+      {z.wort || namen || z.zahl > 1 ? <span className="sx-tun-sub">{z.wort ? <span>{tt(z.wort)}</span> : null}{!z.wort && z.zahl > 1 ? <span>{`${tt("Offene Aufgaben")}: ${z.zahl}`}</span> : null}{namen ? <span>{namen}</span> : null}</span> : null}
     </span>
-    <b className="sx-tun-n">{z.zahl}</b>
+    {z.wort ? <b className="sx-tun-n">{z.zahl}</b> : null}
     <StartIcon name="rechts" className="sx-chevron" groesse={18} />
   </>) : null;
   return (
@@ -303,13 +303,15 @@ function MorgenAbend({ ma, onGehZu }) {
       <div className="sx-karte-kopf">
         <h3 className="sx-h" id="sx-zuerst-t"><StartIcon name="sonne" />{tt(MORGEN_ABEND_TEXT.ZUERST)}</h3>
       </div>
-      {!m.gelesen ? <p className="sx-leer" data-anker="lage.heute-zuerst.nicht-gelesen">{tt(MORGEN_ABEND_TEXT.NICHT_GELESEN)}</p>
-        : !a ? <p className="sx-leer sx-leer-gut" data-anker="lage.heute-zuerst.nichts"><StartIcon name="kreishaken" />{tt(MORGEN_ABEND_TEXT.NICHTS)}</p>
-          : <ul className="sx-tun"><li className="sx-tun-li" data-anker="lage.heute-zuerst.zeile" data-regel={a.regel}>
+      {!m.gelesen && !warnungen.length ? <p className="sx-leer" data-anker="lage.heute-zuerst.nicht-gelesen">{tt(MORGEN_ABEND_TEXT.NICHT_GELESEN)}</p>
+        : !a && !warnungen.length ? <p className="sx-leer sx-leer-gut" data-anker="lage.heute-zuerst.nichts"><StartIcon name="kreishaken" />{tt(MORGEN_ABEND_TEXT.NICHTS)}</p>
+          : <ul className="sx-tun">{a ? <li className="sx-tun-li" data-anker="lage.heute-zuerst.zeile" data-regel={a.regel}>
             {geh ? <button type="button" className="sx-tun-zeile" data-anker="lage.heute-zuerst.oeffnen" onClick={geh}>{inhalt}</button>
               : <div className="sx-tun-zeile">{inhalt}</div>}
-          </li></ul>}
-      {ma.abend ? (
+          </li> : null}
+            {warnungen.map((w) => <WarnZeile key={w.art} w={w} onGehZu={onGehZu} />)}
+          </ul>}
+      {ma && ma.abend ? (
         <div data-anker="lage.abend">
           <h4 className="sx-h">{tt(MORGEN_ABEND_TEXT.ABEND)}</h4>
           <ul className="sx-zeilen">
@@ -320,6 +322,28 @@ function MorgenAbend({ ma, onGehZu }) {
           </ul>
         </div>) : null}
     </section>
+  );
+}
+
+/** HOTFIX 13.11.2026 (propriétaire) : Josan warnt vor, UNE ligne par nature dans « Heute zuerst », au dessin des
+ *  autres lignes (pastille rouge, phrase, deux noms puis « +N », compte, chevron). Le détail reste derrière « Öffnen ». */
+function WarnZeile({ w, onGehZu }) {
+  const geh = onGehZu && w.ziel && w.ziel.view ? () => onGehZu({ view: w.ziel.view, anker: null }) : null;
+  const namen = w.namen.map((n) => tt(n)).join(", ") + (w.mehr > 0 ? ` +${w.mehr}` : "");
+  const inhalt = (<>
+    <span className="sx-tun-ic sx-ton-rot"><i className="sx-dot" aria-hidden="true" /></span>
+    <span className="sx-tun-text">
+      <b className="sx-tun-verb">{tt(w.text)}</b>
+      {namen ? <span className="sx-tun-sub"><span>{namen}</span></span> : null}
+    </span>
+    <b className="sx-tun-n">{w.anzahl}</b>
+    <StartIcon name="rechts" className="sx-chevron" groesse={18} />
+  </>);
+  return (
+    <li className="sx-tun-li" data-anker="lage.heute-zuerst.warnung" data-art={w.art}>
+      {geh ? <button type="button" className="sx-tun-zeile" data-anker="lage.josan-vorwarnung.oeffnen" onClick={geh}>{inhalt}</button>
+        : <div className="sx-tun-zeile">{inhalt}</div>}
+    </li>
   );
 }
 
@@ -348,7 +372,7 @@ export default function Lage({
   onGehZu = null, onSpaeter = null, onVertagen = null,
   onAuftragAnnehmen = null, onAuftragVerwerfen = null, onDossier = null, bilanz = null,
   dossiers = null, onDossiers = null, heute = null, erledigen = null,
-  radarLaden = radarLageLesen, relaisLaden = relaisLageLesen,
+  radarLaden = radarLageLesen, relaisLaden = relaisLageLesen, warnungen = null,
 }) {
   const radar = useRadarLage(drole, { laden: radarLaden });
   const relais = useRelaisLage({ laden: relaisLaden });
@@ -392,9 +416,9 @@ export default function Lage({
         </div>
         <p className="sx-stand" data-anker="start.stand"><span className="sx-live" aria-hidden="true" />{tt("Aktualisiert")} {startStand(zeit)}</p>
       </header>
-      {/* 06.11.2026, hotfix Wilfrid : pas de rappel des notifications sur l'accueil de la Dispo (ni invitation, ni QR « aufs Handy ») */}
+      {/* 06.11.2026, hotfix Proprietaire : pas de rappel des notifications sur l'accueil de la Dispo (ni invitation, ni QR « aufs Handy ») */}
       {null}
-      {ma ? <MorgenAbend ma={ma} onGehZu={onGehZu} /> : null}
+      {ma || (Array.isArray(warnungen) && warnungen.length) ? <MorgenAbend ma={ma} onGehZu={onGehZu} warnungen={Array.isArray(warnungen) ? warnungen : []} /> : null}
 
       {(heute || zeilen.length) ? (
         <div className={"sx-raster" + (heute && zeilen.length ? "" : " sx-raster-eins")}>
@@ -465,7 +489,7 @@ export default function Lage({
 
       <RelaisKarte r={relais} />
 
-      <RadarKarte r={radar} onGehZu={onGehZu} />
+      <RadarKarte r={radar} onGehZu={radarOeffnenErlaubt(drole) ? onGehZu : null} />
 
       {/* MEHR : Vorschau, Dossiers, Dimensionen, Bilanz und Aufträge an Josan —
           unverändert, nur nicht mehr die erste Wand der Seite. */}
@@ -534,4 +558,18 @@ export default function Lage({
       </details>
     </section>
   );
+}
+
+// AUDIT2-1113 — posé en FIN de fichier (les lignes du haut sont citées par numéro).
+// A2-outils-12 : dans « Heute zuerst », sans lecture du matin (`wort` vide), le nombre est celui de TOUT
+//  le Kompass — il se dit en mots (« Offene Aufgaben: 7 »), au lieu de se lire « 7 × cette tâche ».
+/** AUDIT2-1113 A2-outils-06 — interrupteur `read_from["smart:radar_oeffnen_recht"]` (AUS par défaut,
+ *  docs/schalter/smart-radar-oeffnen-recht.md). EIN : « Öffnen » du Radar n'est offert qu'au profil qui
+ *  a la vue `projekte` (LN-Management la voyait, et `go` refusait). AUS : comme aujourd'hui. */
+export const RADAR_OEFFNEN_SCHALTER = "smart:radar_oeffnen_recht";
+export function radarOeffnenErlaubt(drole, karte = null) {
+  let an = false;
+  try { const k = karte || readFromKarte(); an = !!k && k[RADAR_OEFFNEN_SCHALTER] === "ein"; } catch { an = false; }
+  if (!an) return true;
+  try { return ansichtenVon(drole).includes("projekte"); } catch { return false; }
 }

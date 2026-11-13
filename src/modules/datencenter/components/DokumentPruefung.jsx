@@ -9,7 +9,7 @@
 //  rattachements volontaires. C'est à celui qui connaît le dossier de
 //  décider — ici on lui montre.
 //
-//  03.09.2026 — WILFRID TRANCHE (Q28) : et la VALIDITÉ. Un document qui
+//  03.09.2026 — PROPRIETAIRE TRANCHE (Q28) : et la VALIDITÉ. Un document qui
 //  expire (Sicherheitsplan, Bescheinigung, Schein, rapport TÜV) porte
 //  désormais son `gueltigBis` depuis `dok()` ; l'écran le passe au §12.2 et
 //  distingue enfin « abgelaufen » de « vorhanden ». Ce qui n'a pas de date
@@ -98,7 +98,7 @@ export default function DokumentPruefung({ dokumente = [], baustellen = [], onOe
       if (!b) continue;
       if (!BAUSTELLEN_KATEGORIEN.has(d.kategorie)) continue;
       if (!orte.has(b)) orte.set(b, []);
-      // 03.09.2026 — WILFRID TRANCHE (Q28) : la ligne ne portait QUE le type,
+      // 03.09.2026 — PROPRIETAIRE TRANCHE (Q28) : la ligne ne portait QUE le type,
       // donc `vollstaendigkeit` — qui sait juger un `gueltigBis` depuis le
       // 02.09 — n'avait jamais rien à juger : toute pièce présente comptait
       // « vorhanden », périmée ou non. MESURÉ : Sicherheitsplan valable
@@ -125,7 +125,7 @@ export default function DokumentPruefung({ dokumente = [], baustellen = [], onOe
     drehung: d.drehung,
   }) })).filter((x) => x.q.maengel.length), [dokumente]);
 
-  // 03.09.2026 — WILFRID TRANCHE (Q28), suite NÉCESSAIRE de la décision.
+  // 03.09.2026 — PROPRIETAIRE TRANCHE (Q28), suite NÉCESSAIRE de la décision.
   // Le §12.2 ne juge que ce qui est rattaché à une Baustelle
   // (BAUSTELLEN_KATEGORIEN) — or les catégories qui EXPIRENT vraiment dans
   // cette maison (Mitarbeiter-Dokumente : BÜP, SiPO, G25, Erste-Hilfe ;
@@ -271,7 +271,7 @@ export default function DokumentPruefung({ dokumente = [], baustellen = [], onOe
                   <span className="kf-chip grau">{v.vorhanden}/{v.zeilen.length}</span>
                 </div>
                 <div className="kf-item-z pruef-chips">
-                  {/* 03.09.2026 — WILFRID TRANCHE (Q28) : « périmé » n'est pas
+                  {/* 03.09.2026 — PROPRIETAIRE TRANCHE (Q28) : « périmé » n'est pas
                       « absent ». Une pièce échue est là, elle a l'air en règle
                       et elle ne l'est plus — c'est le cas le plus cher des
                       cinq états, il se peint en rouge, pas en orange. */}

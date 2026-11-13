@@ -1,5 +1,5 @@
 // ============================================================
-//  HOTFIX 10.11.2026 (Wilfrid) — UNE ABLEHNUNG SE CORRIGE, ET LES HEURES
+//  HOTFIX 10.11.2026 (Proprietaire) — UNE ABLEHNUNG SE CORRIGE, ET LES HEURES
 //  COMPTENT ENSUITE.
 //
 //  Mot pour mot : « lorsque quelqu'un a abgelehnt une Schicht dans son app et

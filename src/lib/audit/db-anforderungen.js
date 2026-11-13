@@ -67,7 +67,7 @@ export const DB_PHASE = Object.freeze({ G: "G", H: "H", I: "I" });
 //  Mesuré ce jour : R14 (plan d'audit, rapport signé, Managementbewertung)
 //  n'a pas de titulaire. La mission S5 porte R13 et R16 et ne le porte pas ;
 //  le titulaire proposé est le profil Qualitätsmanagement, qui n'existera
-//  que si Wilfrid le crée. Devant la Deutsche Bahn, cela s'écrit tel quel.
+//  que si Proprietaire le crée. Devant la Deutsche Bahn, cela s'écrit tel quel.
 // ------------------------------------------------------------
 export const DB_OHNE_TRAEGER =
   "Für diesen Punkt ist bisher niemand benannt: er wird in dieser Erhebung ohne Termin geführt.";

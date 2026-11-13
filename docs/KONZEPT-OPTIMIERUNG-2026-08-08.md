@@ -1,4 +1,4 @@
-# CONCEPT — OPTIMISATION RÉELLE DES MODULES EXISTANTS (Wilfrid, 08.08.2026)
+# CONCEPT — OPTIMISATION RÉELLE DES MODULES EXISTANTS (Proprietaire, 08.08.2026)
 
 > **Autorité du programme d'optimisation transversal.** L'objectif n'est pas
 > de reconstruire : rendre les processus existants plus rapides, plus

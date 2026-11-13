@@ -37,13 +37,13 @@ let KONTO = null; let KONTO_LOKAL = null; let LETZTES_LADEN = 0;
 const LADE_ABSTAND_MS = 60 * 1000;
 
 async function rpc(name, args) {
-  const { supabase } = await import("../../supabase.js");
+  const supabase = await sbLaden();
   const { data, error } = await supabase.rpc(name, args);
   if (error) throw error;
   return data;
 }
 async function kontoId() {
-  const { supabase } = await import("../../supabase.js");
+  const supabase = await sbLaden();
   const { data } = await supabase.auth.getSession();
   return (data && data.session && data.session.user && data.session.user.id) || null;
 }
@@ -52,7 +52,7 @@ function melden() {
 }
 
 /** Pour le banc : remet l'enveloppe à zéro. */
-export function _kontoSpeicherVergessen() { KONTO = null; KONTO_LOKAL = null; LETZTES_LADEN = 0; }
+export function _kontoSpeicherVergessen() { KONTO = null; KONTO_LOKAL = null; LETZTES_LADEN = 0; KONTO_GELADEN_FUER = null; }
 
 /** G8 : l'interrupteur, lu dans la carte d'équipe ; illisible = AUS. */
 export function gedaechtnisServerAn(karte = null) {
@@ -76,6 +76,27 @@ function ch3Speicher({ karte = null, jetzt = Date.now() } = {}) {
   const lokal = lokalSpeicher();
   if (!lokal || !auftragsbuchServerAn(karte)) return lokal;
   if (!KONTO || KONTO_LOKAL !== lokal) { KONTO = kontoSpeicher({ lokal, rpc, konto: kontoId, melden }); KONTO_LOKAL = lokal; LETZTES_LADEN = 0; }
-  if (jetzt - LETZTES_LADEN >= LADE_ABSTAND_MS) { LETZTES_LADEN = jetzt; const warBereit = KONTO.bereit; KONTO.laden().then(() => { if (!warBereit && KONTO && KONTO.bereit) melden(); }, () => {}); }
+  if (jetzt - LETZTES_LADEN >= LADE_ABSTAND_MS) { LETZTES_LADEN = jetzt; const warBereit = KONTO.bereit; const k = KONTO; KONTO.laden().then(() => { if (!warBereit && KONTO && KONTO.bereit) melden(); }, () => {}); kontoId().then((id) => { if (KONTO === k && id) KONTO_GELADEN_FUER = id; }, () => {}); } else kontoPruefen();   // AUDIT2-1113 A2-outils-03 (voir la fin du fichier)
   return KONTO;
+}
+
+// AUDIT2-1113 A2-outils-03 — posé en FIN de fichier : les lignes du haut sont citées par numéro.
+// UNE promesse d'import partagée : `kontoPruefen` lit la session à chaque appel, et des imports
+//  concurrents du même module n'ont pas à se doubler.
+let SB = null;
+function sbLaden() { return (SB ||= import("../../supabase.js").then((m) => m.supabase, (e) => { SB = null; throw e; })); }
+
+// AUDIT2-1113 A2-outils-03 : le compte pour lequel l'enveloppe a été chargée. Sur un poste
+//  partagé, B se connecte dans le même onglet (l'Abmelden ne recharge pas la page) : l'enveloppe
+//  gardait le compte de A jusqu'au prochain `laden()` espacé de 60 s — B lisait et écrivait le
+//  livre des ordres de A. Chaque appel compare donc la session (lecture LOCALE, sans réseau) au
+//  compte chargé, et recharge tout de suite s'ils diffèrent.
+let KONTO_GELADEN_FUER = null;
+function kontoPruefen() {
+  const k = KONTO;
+  kontoId().then((id) => {
+    if (!id || KONTO !== k || id === KONTO_GELADEN_FUER) return;
+    KONTO_GELADEN_FUER = id;
+    k.laden().then(() => melden(), () => {});
+  }, () => {});
 }
