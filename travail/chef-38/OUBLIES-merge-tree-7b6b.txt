@@ -1,0 +1,39 @@
+1|T48|5eb5aae7b2|m1/ba-20-t48-v2-1113|conflits:[ETAT-CIBLE.json ]|mig:20261113432260 |fichiers:21|protégés:0
+2|T18|cb8000f4a5|m1/t18-sicherung-1113|conflits:[manifest-abweichungen.json ]|mig:20261112401800 20261112401810 20261112401820 |fichiers:31|protégés:0
+3a|A2'|a83815d7d6|m2/s-lib37-waise-1113|conflits:[c-eventlog-stand-ohne-transition-pglite.test.js w4-reihenfolge-31-32-pglite.test.js ]|mig:20261113431440 |fichiers:8|protégés:0
+3b|fileindex|032f92d0c0|m1/ba-24-fileindex-dispo-37-1113|conflits:[c-eventlog-stand-ohne-transition-pglite.test.js w4-reihenfolge-31-32-pglite.test.js manifest-abweichungen.json ]|mig:20261113431440 20261113432350 |fichiers:11|protégés:0
+3c|verlauf|7c8cb15515|m2/a2-droits-verlauf-1113|conflits:[w4-reihenfolge-31-32-pglite.test.js manifest-abweichungen.json ]|mig:20261113432360 |fichiers:6|protégés:0
+4|R2purge|b909d071fb|m1/ba-19-t38r16-1113|conflits:[manifest-abweichungen.json ]|mig:20261113432380 |fichiers:4|protégés:0
+5a|A2-sql|1ca9669763|m2/a2-sql-mineurs-1113|conflits:[ETAT-CIBLE.json manifest-abweichungen.json ]|mig:20261113432420 20261113432430 20261113432440 20261113432450 20261113432460 20261113432470 20261113432480 20261113432490 20261113432500 20261113432520 |fichiers:26|protégés:0
+5b|a2-partiels|12a982274a|m2/a2-partiels-mineures-1113|conflits:[befehle.metier.js repository.js MonatsAbschluss.jsx logic.js repository.js DispoAnforderungen.jsx dispoAnsicht.js ErfahrungAbschnitt.jsx AusgabeRueckgabe.jsx ModulSuche.jsx modulSuche.js ordnung.js postfachLogik.js ErsatzKetteHost.jsx ErsatzVorbereiten.jsx wortlaut.js LohnBereich.jsx lnZiel.js anfragen-premium.test.jsx MitteilungenZentrale.jsx warteschlange.js PhaseCSchirme.jsx ]|mig:|fichiers:55|protégés:2
+5c|a2-modules|ebd47be25b|m2/a2-modules-min-1113|conflits:[aucun hors chaîne]|mig:|fichiers:3|protégés:0
+6|L07|d631e38201|m3/josan-g3-37-1113|conflits:[AssistentFrage.jsx handeln.js ]|mig:|fichiers:16|protégés:5
+7a|T33|3b47743b84|m3/t33-38-1113|conflits:[aucun hors chaîne]|mig:|fichiers:9|protégés:0
+7b|T28|c8d52e866e|m3/t28-37-1113|conflits:[aucun hors chaîne]|mig:|fichiers:6|protégés:1
+7c|T10|15b3c7ea53|m1/ba-22-T10-37-1113|conflits:[aucun hors chaîne]|mig:|fichiers:7|protégés:0
+8|uk-06/07|b7925f6002|m1/ba-13-uk0607-37b-1113|conflits:[aucun hors chaîne]|mig:|fichiers:3|protégés:0
+9|ba-05w2|c33b1dec9b|-|conflits:[aucun hors chaîne]|mig:|fichiers:27|protégés:0
+10a|cloche|c5090fbb01|a/hotfix-team-glocke-1111|conflits:[aucun hors chaîne]|mig:20261111428000 20261111430100 |fichiers:9|protégés:0
+10b|lotj-nurLesen|a00889dcc4|a/u-app1-j-1111|conflits:[aucun hors chaîne]|mig:|fichiers:3|protégés:1
+10c|T01-warteschlange|db2c8225ea|m1/ba-04-t01-ohne-netz-1112|conflits:[ArbeitsunfallMelden.jsx ]|mig:|fichiers:5|protégés:0
+10d|ba07-07|9c03195c94|a/chef-uniques-ba07-c502-1112|conflits:[kein-modell-netz-16.test.js ]|mig:|fichiers:2|protégés:0
+10e|wocheArchivieren|e07f9f82cd|a/chef-uniques-wochenarchiv-idem-1112|conflits:[aucun hors chaîne]|mig:|fichiers:2|protégés:0
+11a|l-audit-mix|2c0d64cc2|-|conflits:[dates.js echtzeitKarte.js ]|mig:|fichiers:48|protégés:15
+11b|ba-06|5ca5f3908c|m1/ba-06-verwaltung-1111|conflits:[RAPPORT-a-rev-unterkunft-1111.md BaustellenPostfach.jsx sim5-t6u-cascade-16-le-refus-se-propage.test.js ]|mig:|fichiers:36|protégés:0
+11c|B3|30acf0350d|-|conflits:[aucun hors chaîne]|mig:|fichiers:3|protégés:0
+12|A2-ma-19|c246ac39fc|m1/a2-ma-fix-1113|conflits:[aucun hors chaîne]|mig:|fichiers:18|protégés:0
+13|Lohn-A-G|f430fb0cae|m2/lohn-entscheide-1111|conflits:[backendFlag.js echtzeitKarte.js lnOptimierung.js nachweis.js ]|mig:|fichiers:13|protégés:5
+14a|l-audit-lohn1|bdba06a317|a/l-audit-lohn-1111|conflits:[backendFlag.js vertrag.js ]|mig:|fichiers:15|protégés:5
+14b|l-audit-lohn2|22c04da55e|a/l-audit-lohn-2-1111|conflits:[backendFlag.js dates.js vertrag.js ]|mig:|fichiers:22|protégés:10
+14c|l-audit-lohn3|1128782475|a/l-audit-lohn-3-1111|conflits:[aucun hors chaîne]|mig:|fichiers:5|protégés:0
+15a|ba03-lot1|73b8e70f30|m2/s-lohn04-1113|conflits:[ETAT-CIBLE.json sim5-teamleiter-nur-lesen.test.js w4-reihenfolge-31-32-pglite.test.js rechte.js manifest-abweichungen.json ]|mig:20261112420700 20261112431250 20261112431260 |fichiers:43|protégés:5
+15b|paie|60fd119355|m2/s-lohn04-paie-1113|conflits:[LohnBereich.jsx ]|mig:|fichiers:75|protégés:3
+15c|paie-rouges|9a72ad28b3|m3/paie-rouges-38-1113|conflits:[LohnBereich.jsx ]|mig:|fichiers:79|protégés:3
+15d|C6|a5c64b3738|m2/s-lohn04-c6-preuve-1113|conflits:[aucun hors chaîne]|mig:|fichiers:3|protégés:0
+15e|E1|f64f2b9738|a/ba11-e1-1111|conflits:[echtzeitKarte.js ]|mig:|fichiers:3|protégés:3
+15f|fzteam2|e88cab1776|a/u-app3-fzteam2-1112|conflits:[rechte-saat.mjs sim5-teamleiter-nur-lesen.test.js manifest-abweichungen.json ]|mig:20261112431250 20261112431260 |fichiers:24|protégés:4
+15g|lohn-04|b314309fc3|-|conflits:[aucun hors chaîne]|mig:|fichiers:4|protégés:2
+15h|Q6|b75dc72b6c|a/chef-uniques-q6-app-1112|conflits:[ETAT-CIBLE.json w4-reihenfolge-31-32-pglite.test.js rechte.js manifest-abweichungen.json ]|mig:20261112420700 |fichiers:19|protégés:2
+15i|ba-03|b1283eea7a|m1/ba-03-paie-1111|conflits:[LnDossier.jsx LnManagementView.jsx LohnBereich.jsx repository.js ]|mig:|fichiers:72|protégés:0
+15j|ba-03b|c754e9fe9b|-|conflits:[LnDossier.jsx LnManagementView.jsx LohnBereich.jsx repository.js ]|mig:|fichiers:72|protégés:0
+16|AV-02|85772f5042|m2/zero-verwaltung-av-1111|conflits:[logic.js repository.js ]|mig:|fichiers:33|protégés:0
