@@ -31,3 +31,9 @@ RÈGLES ABSOLUES (REGLES.md fait foi)
 ACCUSÉ OBLIGATOIRE (ajouté le 13.11 à 03:20Z, après une demande restée sans lecture pendant 1 h 20)
 - Toute DEMANDE ou URGENT reçue sur le bus ou par message direct : accusé (ack sur le bus, ou réponse « reçu » en une ligne) dans les 15 minutes.
 - Une fenêtre qui a fini son travail ne s'arrête pas en silence. Elle écrit LIBRE à M2, ou elle garde un battement send_later qui relit le bus toutes les 15 minutes.
+
+NAVIGATEUR (13.11 03:55Z, M2.s-rouges37) — 0 sonde Chromium vers Google
+- Cause : le conteneur pose CHROME_PATH=/usr/bin/google-chrome, et /opt/pw-browsers/chromium est aussi un Chrome COMPLET : tous deux sondent Google au démarrage (32 à 73 tentatives refusées par banc).
+- Règle : lancer Playwright sur le headless-shell AVANT CHROME_PATH : `const CHROME = ["/opt/pw-browsers/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell", process.env.CHROME_PATH].find((p) => p && fs.existsSync(p)); chromium.launch({ executablePath: CHROME, args: ["--no-sandbox", …] })` — ou `chromium.launch()` sans executablePath (Playwright prend seul ce headless-shell). Exemple : m2/s-rouges37-1113 @e552a12e33 (tl-c-lib.mjs, gf-l-lib.mjs).
+- Essai sans toucher au code : `env -u CHROME_PATH -u VITE_SUPABASE_URL -u VITE_SUPABASE_ANON_KEY <lanceur v2 @497c453ffc> node node_modules/vitest/vitest.mjs run <bancs>` (vaut pour les aides qui lisent CHROME_PATH en premier).
+- Vérifier : la dernière ligne du lanceur doit dire « tentatives sortantes : 0 » (sinon le journal liste les hôtes : google.com, googleapis.com = Chrome complet encore lancé).
