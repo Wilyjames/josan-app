@@ -680,10 +680,9 @@ function minutenSeitBasisRoh(basis, tage, minuten) {
   const b = revDate(basis);
   const t = Number(tage), m = Number(minuten);
   if (!b || !Number.isFinite(t) || !Number.isFinite(m)) return null;
+  if (datesSchalterAn(MINUTEN_BERLIN)) { const bt = berlinTeile(b); const n0 = bt && berlinInstant(bt.jahr, bt.monat, bt.tag); const z = bt && berlinInstant(bt.jahr, bt.monat, bt.tag + t, 0, m); if (n0 && z) return Math.round((z.getTime() - n0.getTime()) / 60000); }   /* audit-1111 lot 2 ⑦ (interrupteur AUS) */
   if (DATUM_STRENG) return minutenSeitBasisBerlin(b, t, m); const nullpunkt = new Date(b); nullpunkt.setHours(0, 0, 0, 0);   // D3 (datum_streng) : minuit de BERLIN, pas celui de l'appareil
   const ziel = new Date(nullpunkt); ziel.setDate(ziel.getDate() + t); ziel.setMinutes(m);
-  if (datesSchalterAn(MINUTEN_BERLIN)) { const bt = berlinTeile(b); const n0 = bt && berlinInstant(bt.jahr, bt.monat, bt.tag); const z = bt && berlinInstant(bt.jahr, bt.monat, bt.tag + t, 0, m); if (n0 && z) return Math.round((z.getTime() - n0.getTime()) / 60000); }   /* audit-1111 lot 2 ⑦ (interrupteur AUS) */
-  const nullpunkt = new Date(b); nullpunkt.setHours(0, 0, 0, 0); const ziel = new Date(nullpunkt); ziel.setDate(ziel.getDate() + t); ziel.setMinutes(m);
   return Math.round((ziel.getTime() - nullpunkt.getTime()) / 60000);
 }
 // ============================================================
