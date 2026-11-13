@@ -2,6 +2,8 @@
 // master et chefin écrivent ; les 14 autres (13 profils Dispo + un Mitarbeiter)
 // sont refusés en écriture ; la lecture reste comme aujourd'hui (la règle
 // commune `app_state_lesbar`, identique AVEC et SANS la migration).
+// ⑦ (432620, décision ba-24 …v29v) : sous l'interrupteur AUS-06 « ein », la clé
+// garde sa lecture (ligne app_state_lese_rest '*') — AUS = EIN.
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { schreiben, setzen, U } from "../w4/_ma-schreiben.js";
 import { r32Base, PROFILE, ok, abgewiesen } from "../w4/_r32.js";
@@ -71,5 +73,19 @@ describe("gf38 · state:gfleitlinien — RLS", () => {
   it("⑥ la lecture : les 15 profils Dispo lisent (la GF lit sa vision), le Mitarbeiter non — comme toute clé state:*", async () => {
     for (const wer of PROFILE) expect(await lesbarAls(mit, wer), wer).toBe(true);
     expect(await lesbarAls(mit, MA), MA).toBe(false);
+  }, 300000);
+
+  it("⑦ AUS-06 « ein » : la clé garde sa lecture (ligne app_state_lese_rest '*', migration 432620) — AUS = EIN, pour les 15 profils et le MA", async () => {
+    const zeile = (await q(mit, "select permission from public.app_state_lese_rest where muster = $1", [KEY]))[0];
+    expect(zeile && zeile.permission).toBe("*");
+    const schalter = (an) => mit.query(an
+      ? "update public.app_config set value = value || jsonb_build_object('app_state.lesbar_ohne_else', 'ein') where key = 'read_from'"
+      : "update public.app_config set value = value - 'app_state.lesbar_ohne_else' where key = 'read_from'");
+    const aus = {};
+    for (const wer of [...PROFILE, MA]) aus[wer] = await lesbarAls(mit, wer);
+    try {
+      await schalter(true);
+      for (const wer of [...PROFILE, MA]) expect(await lesbarAls(mit, wer), wer).toBe(aus[wer]);
+    } finally { await schalter(false); }
   }, 300000);
 });
