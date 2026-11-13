@@ -375,3 +375,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 13.11 18:40Z M4 : ERRATUM PERF : la mesure de 18:22Z était fausse (doublon de queryid, cumul depuis le 24.10). Base de prod ≈ 3 % d'un cœur : pas la cause de la lenteur. Mesure client demandée à nav37 (build actuel contre 36/35).
 - 13.11 18:44Z M4 : HOTFIX propriétaire « Ausgeben : 2 types » = remise en main propre OU déposé à un endroit avec photo : fenêtre M4.hotfix-ausgabe-art (session_016ocQJXunM12D2jiKvhnqvM), base 51b741141d.
 - 19:00Z M4 : jumelle M4 lancée (session_016ocQJYaCPmkg1wghHJUM1w), base coord/train-ecrans-5 ; lecture seule jusqu'au « PASSÉ M4 ».
+- 19:13Z M4 : PASSÉ M4 à la jumelle (session_016ocQJYaCPmkg1wghHJUM1w). L'ancien M4 s'archive.
