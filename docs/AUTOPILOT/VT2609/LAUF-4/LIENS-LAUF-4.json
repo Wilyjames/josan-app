@@ -1,6 +1,6 @@
 {
   "format": "liens-lauf-4/2",
-  "erzeugtAm": "2026-11-13T03:06:55.197Z",
+  "erzeugtAm": "2026-11-13T03:09:17.160Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -3971,6 +3971,126 @@
       "vault.decrypted_secrets"
      ]
     },
+    "rechte_je_konto_beenden": {
+     "schreibt": [
+      "app_state",
+      "app_state_bereich_override",
+      "app_state_datei_kopf",
+      "app_state_datei_segment",
+      "app_state_datei_segmente",
+      "app_state_ma_dateiautor",
+      "app_state_signal",
+      "dokumente_blob_stand",
+      "dokumente_kopf_stand",
+      "dokumente_kopf_weg",
+      "dokumente_kopf_zeile",
+      "dokumente_zeilen_stand",
+      "event_idempotenz",
+      "event_log",
+      "eventlog_archiv_marken",
+      "kraftstoff_anfrage_nummern",
+      "kv_dateien_stand",
+      "kv_zeilen",
+      "kv_zeilen_form",
+      "kv_zeilen_fremd",
+      "papierkorb",
+      "plan_week_kopie_ersetzt",
+      "rechte_je_konto",
+      "rechte_katalog",
+      "role_permissions",
+      "schreib_quittungen"
+     ],
+     "liest": [
+      "ansicht_rechte",
+      "app_config",
+      "app_state_c15_schalter",
+      "app_state_dispo_profil",
+      "app_state_eigen_spec",
+      "app_state_feldgruppe",
+      "app_state_feldprojektion",
+      "app_state_lesematrix",
+      "app_state_listen_wache",
+      "app_state_ma_leseliste",
+      "app_state_ma_schalter",
+      "app_state_ma_schreibregel",
+      "app_state_schreibmatrix_ergaenzung",
+      "app_state_teilrecht",
+      "ausgangsdokumente",
+      "c15_e19_abteilung_rollen",
+      "ist_zeiten",
+      "kv_zeilen_domaene_index",
+      "kv_zeilen_domaenen",
+      "mitarbeiter",
+      "monatsabschluesse",
+      "neu",
+      "plan_bloecke",
+      "plan_wochen",
+      "profiles",
+      "schicht_zeilen",
+      "schichten",
+      "storage.objects"
+     ]
+    },
+    "rechte_je_konto_geben": {
+     "schreibt": [
+      "app_state",
+      "app_state_bereich_override",
+      "app_state_datei_kopf",
+      "app_state_datei_segment",
+      "app_state_datei_segmente",
+      "app_state_ma_dateiautor",
+      "app_state_signal",
+      "dokumente_blob_stand",
+      "dokumente_kopf_stand",
+      "dokumente_kopf_weg",
+      "dokumente_kopf_zeile",
+      "dokumente_zeilen_stand",
+      "event_idempotenz",
+      "event_log",
+      "eventlog_archiv_marken",
+      "kraftstoff_anfrage_nummern",
+      "kv_dateien_stand",
+      "kv_zeilen",
+      "kv_zeilen_form",
+      "kv_zeilen_fremd",
+      "papierkorb",
+      "plan_week_kopie_ersetzt",
+      "rechte_je_konto",
+      "rechte_katalog",
+      "role_permissions",
+      "schreib_quittungen"
+     ],
+     "liest": [
+      "ansicht_rechte",
+      "app_config",
+      "app_state_c15_schalter",
+      "app_state_dispo_profil",
+      "app_state_eigen_spec",
+      "app_state_feldgruppe",
+      "app_state_feldprojektion",
+      "app_state_lesematrix",
+      "app_state_listen_wache",
+      "app_state_ma_leseliste",
+      "app_state_ma_schalter",
+      "app_state_ma_schreibregel",
+      "app_state_schreibmatrix_ergaenzung",
+      "app_state_teilrecht",
+      "ausgangsdokumente",
+      "c15_e19_abteilung_rollen",
+      "ist_zeiten",
+      "kv_zeilen_domaene_index",
+      "kv_zeilen_domaenen",
+      "mitarbeiter",
+      "monatsabschluesse",
+      "neu",
+      "plan_bloecke",
+      "plan_wochen",
+      "profiles",
+      "schicht_zeilen",
+      "schichten",
+      "storage.objects"
+     ]
+    },
     "rechte_setzen": {
      "schreibt": [
       "app_state",
@@ -5530,7 +5650,7 @@
    },
    "serveur": {
     "migrations": "supabase/migrations/*.sql",
-    "fonctions": 1589,
+    "fonctions": 1594,
     "triggers": 501,
     "note": "les tables écrites par un rpc sont une borne haute statique : les branches et les clauses when des triggers ne sont pas évaluées ; ueberTrigger marque la table atteinte seulement par un trigger"
    },
@@ -5576,9 +5696,9 @@
     "ouvert": 0,
     "regle": "une fonction à un côté vide reçoit son lien, son geste au Drehbuch, ou une ligne motivée dans EXCLUSIONS-PHASE-B.md ; ouvert = hors classe, ou classée trou-du-releve"
    },
-   "sites": 2170,
+   "sites": 2178,
    "sitesNonResolus": 82,
-   "ecrituresHorsPortes": 253,
+   "ecrituresHorsPortes": 255,
    "rayesSignes": 1,
    "liensSansEcran": 526,
    "liensSansEcranParHypothese": {
@@ -31781,6 +31901,11 @@
       "datei": "src/modules/dispoteam/kontenLeser.js",
       "zeile": 15,
       "einheit": "dispoKontenLesen"
+     },
+     {
+      "datei": "src/modules/rechte/RechteJeKonto.jsx",
+      "zeile": 56,
+      "einheit": "RechteJeKonto"
      }
     ]
    },
@@ -32296,6 +32421,26 @@
       "datei": "src/modules/notifications/repository.js",
       "zeile": 1687,
       "einheit": "tables.pushProbeAnfordern"
+     }
+    ]
+   },
+   {
+    "fait": "rpc:rechte_je_konto_beenden",
+    "orte": [
+     {
+      "datei": "src/lib/rechte.js",
+      "zeile": 292,
+      "einheit": "jeKontoBeenden"
+     }
+    ]
+   },
+   {
+    "fait": "rpc:rechte_je_konto_geben",
+    "orte": [
+     {
+      "datei": "src/lib/rechte.js",
+      "zeile": 287,
+      "einheit": "jeKontoGeben"
      }
     ]
    },
@@ -33910,7 +34055,7 @@
     {"modul":"lib","fonction":"rechteSetzen","datei":"src/lib/rechte.js","zeile":189,"profile":[],"weg":"aufruf","via":["src/lib/rechte.js#rechteLaden"]},
     {"modul":"lib","fonction":"rechteKatalogEinmal","datei":"src/lib/rechteKatalogEinmal.js","zeile":9,"profile":[],"weg":"select"},
     {"modul":"rechte","ecran":"ModuleJeProfil","datei":"src/modules/rechte/ModuleJeProfil.jsx","zeile":23,"profile":[],"weg":"props","via":["src/lib/rechteKatalogEinmal.js#rechteKatalogEinmal","ModuleJeProfil#supabase"]},
-    {"modul":"rechte","ecran":"RechteMatrix","datei":"src/modules/rechte/RechteMatrix.jsx","zeile":28,"profile":[],"weg":"props","via":["src/lib/rechteKatalogEinmal.js#rechteKatalogEinmal","RechteMatrix#supabase"]},
+    {"modul":"rechte","ecran":"RechteMatrix","datei":"src/modules/rechte/RechteMatrix.jsx","zeile":156,"profile":[],"weg":"props","via":["src/lib/rechteKatalogEinmal.js#rechteKatalogEinmal","RechteMatrix#supabase"]},
     {"modul":"stammdaten","ecran":"Stammdaten","datei":"src/modules/stammdaten/StammdatenSchirm.jsx","zeile":130,"profile":[],"weg":"aufruf","via":["src/lib/rechteKatalogEinmal.js#rechteKatalogEinmal"]},
     {"modul":"src","fonction":"<module>","datei":"src/supabase.js","zeile":604,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/rechte.js#rechteLaden","src/lib/rechte.js#starteRechte"]},
     {"modul":"data","fonction":"tabellenLesen","datei":"src/data/repositories/planung.js","zeile":523,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"rpc","rpc":"plan_woche_lesen"},
@@ -35577,7 +35722,7 @@
     {"modul":"phasec","ecran":"PhaseCSchirme","datei":"src/modules/phasec/PhaseCSchirme.jsx","zeile":333,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/data/backendFlag.js#ladeKonfig","src/data/backendFlag.js#modusFuer","src/lib/dokument/useEinDokument.js#einDokumentModus","src/lib/dokument/listenLeser.js#dokumenteListeAbfrage"]},
     {"modul":"projekte","ecran":"AkteAnsicht","datei":"src/modules/projekte/components/AkteAnsicht.jsx","zeile":190,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/data/backendFlag.js#ladeKonfig","src/data/backendFlag.js#modusFuer","src/lib/dokument/useEinDokument.js#einDokumentModus","src/lib/dokument/listenLeser.js#dokumenteListeAbfrage"]},
     {"modul":"rechte","ecran":"ModuleJeProfil","datei":"src/modules/rechte/ModuleJeProfil.jsx","zeile":23,"profile":[],"weg":"props","via":["src/data/backendFlag.js#ladeKonfig","src/data/backendFlag.js#schalterAn","ModuleJeProfil#supabase"]},
-    {"modul":"rechte","ecran":"RechteMatrix","datei":"src/modules/rechte/RechteMatrix.jsx","zeile":28,"profile":[],"weg":"props","via":["src/data/backendFlag.js#ladeKonfig","src/data/backendFlag.js#schalterAn","RechteMatrix#supabase"]},
+    {"modul":"rechte","ecran":"RechteMatrix","datei":"src/modules/rechte/RechteMatrix.jsx","zeile":156,"profile":[],"weg":"props","via":["src/data/backendFlag.js#ladeKonfig","src/data/backendFlag.js#schalterAn","RechteMatrix#supabase"]},
     {"modul":"rueckgaengig","fonction":"toastRueckgaengigAn","datei":"src/modules/rueckgaengig/angebot.js","zeile":38,"profile":[],"weg":"aufruf","via":["src/data/backendFlag.js#ladeKonfig","src/data/backendFlag.js#schalterAn"]},
     {"modul":"smart","fonction":"bandSiebenAn","datei":"src/modules/smart/bandSieben.js","zeile":44,"profile":[],"weg":"aufruf","via":["src/data/backendFlag.js#ladeKonfig","src/data/backendFlag.js#readFromKarte"]},
     {"modul":"smart","fonction":"bandSiebenMischen","datei":"src/modules/smart/bandSieben.js","zeile":199,"profile":[],"weg":"aufruf","via":["src/data/backendFlag.js#ladeKonfig","src/data/backendFlag.js#readFromKarte","src/modules/smart/bandSieben.js#bandSiebenAn"]},

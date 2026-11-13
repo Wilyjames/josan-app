@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-11-13 02:55.
+Compile le 2026-11-13 04:07.
 
 ## Le compte
 
@@ -613,7 +613,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 456 | AUCUN BLOCAGE SUR UNE DÉCISION À PRENDRE : LA COORDINATION TRANCHE | code | — | 15 | — |
 | 457 | RIEN DANS L'APP N'EST LONG À CAUSE DES DONNÉES : UN SYSTÈME DE TAILLE | code | — | 4 | — |
 | 458 | LA FONCTION VOCALE DU JOSAN-ASSISTENT NE FONCTIONNE PAS ET DOIT ÊTRE | code | — | 2 | — |
-| 459 | LES LISTES DE CHOIX NATIVES NE PARAISSENT PLUS DANS L'APP : UNE | code | — | 36 | — |
+| 459 | LES LISTES DE CHOIX NATIVES NE PARAISSENT PLUS DANS L'APP : UNE | code | — | 38 | — |
 | 460 | LA GESTION DES AUTORISATIONS DE L'APPAREIL EST REPRISE : APPAREIL | code | — | 6 | — |
 | 461 | LES CLAUSES 458, 459 ET 460 SONT PROGRAMMÉES PAR DES AGENTS. Reçu le | Revier seul | FENSTER-Koordination (die Klauseln 458, 459 und 460 werden von Agenten programmiert) | 0 | — |
 | 462 | LES PROTOKOLLE AUSSI : ON DÉFILE PARTOUT, POUR QUE RIEN NE SOIT TROP | code | — | 3 | — |

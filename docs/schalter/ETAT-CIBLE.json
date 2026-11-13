@@ -1121,6 +1121,15 @@
    "valeur_ein": "an",
    "fiche": "docs/schalter/verlauf-lohn-verdeckt.md",
    "migration": "20261112431350_m2_verlauf_lohn_verdeckt.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "rechte.je_konto",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/rechte-je-konto.md",
+   "migration": "20261112420700_m2_rechte_je_konto.sql"
   }
  ]
 }
