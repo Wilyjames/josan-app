@@ -59,3 +59,13 @@ export function festhaltenAntwort(r) {
   }
   return { antwort: r, ok: SCHON_DA_TEXT };
 }
+
+/** FAUTE-A2-partiels-31 (audit 13.11) : ce qui manque encore pour « Lehre festhalten », ou null. Le formulaire
+ *  le dit déjà en toutes lettres ; le bouton reste éteint et donne la raison, au lieu de laisser la porte
+ *  refuser après coup (lehren.js lehrePruefen : ohne_geltung, ohne_quelle). */
+export function festhaltenFehlt({ dims = [], geltung = {}, kontext = {}, kandidaten = [], abgewaehlt = {} } = {}) {
+  if (!(dims || []).some((f) => geltung && geltung[f] && kontext && kontext[f])) return "Geltungsbereich fehlt — mindestens einen Bereich wählen.";
+  const q = quelleAusAuswahl(kandidaten || [], abgewaehlt || {});
+  if (!q.verlaufIds.length && !q.dokumente.length) return "Quelle fehlt — ohne Quelle wird keine Lehre festgehalten.";
+  return null;
+}

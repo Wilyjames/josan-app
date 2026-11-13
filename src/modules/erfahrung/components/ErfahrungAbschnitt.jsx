@@ -59,7 +59,7 @@ import {
 } from "../../../lib/erfahrung/statistik.js";
 import { quelleAufloesen, erfahrungFuer, archivNichtGeladen } from "../../../lib/erfahrung/lesen.js";
 import { lehrenRepository, LEHREN_BEREICH } from "../../../lib/erfahrung/repository.js";
-import { quelleSchluessel, quelleAusAuswahl, festhaltenAntwort } from "../festhalten.js"; import { useErfahrungsQuellenAufKlickStand } from "../hooks.js";   // r363.8 TEMPO-ARCH : `archiv="auf-klick"` (Unterkunft) liest das Archiv erst auf Klick ; sonst wie useErfahrungsQuellen
+import { quelleSchluessel, quelleAusAuswahl, festhaltenAntwort, festhaltenFehlt } from "../festhalten.js"; import { useErfahrungsQuellenAufKlickStand } from "../hooks.js";   // r363.8 TEMPO-ARCH : `archiv="auf-klick"` (Unterkunft) liest das Archiv erst auf Klick ; sonst wie useErfahrungsQuellen
 
 const datum = (iso) => {
   const roh = String(iso || ""), s = /^\d{4}-\d{2}-\d{2}$/.test(roh) ? roh : (roh ? berlinTag(roh) : "");   // ein Zeitstempel (Lehre, Verlauf, Schluss) gehört zu SEINEM Berliner Tag ; ein reiner Tag (Zeitraum) bleibt, wie er ist
@@ -279,7 +279,7 @@ function Festhalten({ erfahrung, onSchreiben, eingebettet = false }) {
         : <p className="sm-leer">{tt("Keine Erfahrung aus dem Verlauf zu dieser Situation — ohne Quelle wird keine Lehre festgehalten.")}{archivNichtGeladen(erfahrung) ? ` (${tt("nur die letzten Wochen — Archiv nicht geladen")})` : ""}</p>}
       {refus ? <p className="sm-warn" role="alert" data-anker="erfahrung.refus">{tt(refus)}</p> : null}
       <div className="aktionen-unten kp-akt">
-        <button type="button" className="btn-prim" disabled={laeuft} data-anker="erfahrung.festhalten-speichern"
+        <button type="button" className="btn-prim" disabled={laeuft || !!festhaltenFehlt({ dims, geltung, kontext, kandidaten, abgewaehlt })} title={festhaltenFehlt({ dims, geltung, kontext, kandidaten, abgewaehlt }) ? tt(festhaltenFehlt({ dims, geltung, kontext, kandidaten, abgewaehlt })) : undefined} data-anker="erfahrung.festhalten-speichern"
           onClick={speichern}>{tt("Lehre festhalten")}</button>
       </div>
     </Huelle>
