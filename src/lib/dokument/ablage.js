@@ -46,7 +46,7 @@
 //  cinq traductions (banc k1676).
 // ============================================================
 import { sGet, sSet, sSeriell, seriellesRepository, gelesenVersion, sKopf, frischGelesen, ausstehendeSchreibungen } from "../storage.js"; import { kettenDerIdsLesen, dokumentMaSetzen } from "./dokumentKetten.js"; import { uebernahmePruefen } from "./unterschriftUebernommen.js"; import { nachpruefenVormerken } from "./unterschriftNachpruefen.js";   // K4-SIGNATUR (r363.1) · r363.8 dokumentKetten : MA-Türen ohne die ganze Liste
-import { torWache } from "../torwache.js"; import { serverZaehlen } from "./serverZaehler.js"; import { kontrolleErfassenTuer } from "./kontrolleErfassenTuer.js"; // R34 : la saisie de la Kontrolle, sous dateien || qm_freigabe
+import { torWache } from "../torwache.js"; import { kontrolleOhneDateien, mitKontrolleAusnahme } from "./kontrolleVorbereitenTuer.js"; import { serverZaehlen } from "./serverZaehler.js"; import { kontrolleErfassenTuer } from "./kontrolleErfassenTuer.js"; // R34 : la saisie de la Kontrolle, sous dateien || qm_freigabe
 // n°159 — QUI A FAIT QUOI EST UNE PERSONNE, PAS UN LIBELLÉ DE PROFIL. Chaque
 // champ rangé par ce fichier qui nomme quelqu'un — qui a libéré, qui a signé,
 // qui a demandé une correction, qui a ouvert, qui a rendu — passe par
@@ -659,7 +659,7 @@ const _ablageRoh = {
    */
   async nachfuehren({ vorlage, vorlageVersion = null, akte = null, anr = null, baustelle = null, baustellen = [], sids = null, zeitraum = null, felder = null, tabellen = null, zuErgaenzen = null, von = null, grund = "", id = null, am = null, nurGeburt = false, ohneGeste = false } = {}, { gebuendelt = false } = {}) { // R3.5.5 : `ohneGeste` (planFolger, Koordinator #34 18:50Z) ; R3.4 · 27.10.2026 : `id`, `am` — le planFolger (planFolger.js) nomme une id déterministe et l'heure du changement du plan
     const nein = wache("nachfuehren");
-    if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
+    if (nein && !kontrolleOhneDateien(vorlage)) return { refus: refus("keine_berechtigung", { grund: nein }) };   // FAUTE-A2-partiels-06 : C9 sous interrupteur AUS
     if (!vorlage) return { refus: refus("kein_feldname") };
     const liste = (gebuendelt && liesSchnappschuss()) || await lies();   // R3.5.5 : im Durchgang der Schnappschuss (CAS schützt)
     const nummer = String(akte || "").trim();
@@ -2374,13 +2374,13 @@ const _ablageRoh = {
 // refus de ce magasin : un objet rendu, jamais une exception.
 export const dokumentAblage = seriellesRepository(DOKUMENTE_KEY, _ablageRoh, {
   nurLesen: ["liste", "kette", "aktuell", "fuerBaustelle", "fuerAkte", "revision"],
-  wache: torWache("dateien", {
+  wache: mitKontrolleAusnahme(torWache("dateien", {   // FAUTE-A2-partiels-06 : nachfuehren laisse passer C9 (interrupteur AUS), la garde interne juge la vorlage
     ohneWache: ["unterschreiben", "anManagerZurueck", "geoeffnet", "heruntergeladen", "korrekturAnfordern", "kontrolleErfassen"],
     // Décision Q-B1, ordre de fusion : `archivieren` a ici le même domaine
     // étroit que dans la garde interne (décision 26). Sans lui, l'export
     // jugeait l'archivage sous « dateien », et les deux gardes divergeaient.
     je: { versenden: "dokument-senden", geteilt: "dokument-senden", archivieren: "dokument_archivieren" },
-  }),
+  })),
   verweigert: (grund) => ({ refus: refus("keine_berechtigung", { grund }) }),
 });
 
