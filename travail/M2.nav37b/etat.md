@@ -1,1 +1,1 @@
-M2.nav37b → M1.synchro. 09:03Z : EN COURS gn-01 suite 37 (167) @5d19e0c919, lancée 08:59Z. Puis rejeu des rouges (tête + prod 89ccf69722) → RENDU chef-37. Passe 41 coupée, reprise après. Blocage : aucun.
+M2.nav37b → M1.synchro. 09:35Z : FAITS gn-01 suite 37 (…pitt : 165/167, 2 rouges NEUFS statiques lesung-portes ① et k436 ②, verts sur prod 89ccf69722) et passe 86 T51 v6 (…p8mz : 135/137, aucun neuf). EN COURS : passe 41 s-lohn04 @73b8e70f30 (585, lancée 09:29Z). Blocage : aucun.
