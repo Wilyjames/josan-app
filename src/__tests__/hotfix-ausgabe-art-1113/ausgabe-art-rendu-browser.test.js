@@ -161,18 +161,36 @@ async function zuMaterial(page) {
   await ziel.first().waitFor({ timeout: 60000 });
 }
 
-/** Baustelle › « ↗ Ausgabe » › Empfänger = le MA planifié. Rend la ligne de l'article. */
+/** Baustelle › « ↗ Ausgabe » › Empfänger = le MA. Rend la ligne de l'article.
+ *  Le groupe de la Baustelle n'existe que si du matériel y est dehors ou prévu (baustellenMitPlan) ; s'il n'apparaît
+ *  pas, on passe par « Ausgabe: Baustelle wählen … » puis « + Weiteren Artikel » (chemin du contrôle à la main de nav37,
+ *  RENDU …qgx8 du 13.11), avec un Grund si l'Empfänger n'est pas planifié. */
 async function ausgabeOeffnen(page) {
-  const gruppe = page.locator(`[data-anker="material-baustelle-gruppe"][data-baustelle="${BAUSTELLE}"]`);
-  await gruppe.first().waitFor({ timeout: 60000 });
-  await gruppe.first().locator('[data-anker="material-sammel-ausgabe-baustelle"]').click();
   const form = page.locator('[data-anker="material-sammel-ausgabe-formular"]');
+  const gruppe = page.locator(`[data-anker="material-baustelle-gruppe"][data-baustelle="${BAUSTELLE}"]`);
+  const da = await gruppe.first().waitFor({ timeout: 15000 }).then(() => true, () => false);
+  befund.push({ weg: da ? "gruppe" : "baustelle-waehlen", baustelle: BAUSTELLE });
+  if (da) await gruppe.first().locator('[data-anker="material-sammel-ausgabe-baustelle"]').click();
+  else {
+    await page.locator(".jw-knopf, button", { hasText: "Ausgabe: Baustelle wählen" }).locator("visible=true").first().click();
+    await page.locator('[role="option"]', { hasText: BAUSTELLE }).locator("visible=true").first().click();
+  }
   await form.first().waitFor({ timeout: 30000 });
   await form.first().locator("label", { hasText: "Empfänger" }).locator("button").first().click();
-  await page.locator('[role="option"]', { hasText: MA.name }).first().click();
+  await page.locator('[role="option"]', { hasText: MA.name }).locator("visible=true").first().click();
   await warten(500);
+  const grund = form.first().locator("label", { hasText: "Warum NICHT ein Eingeplanter" }).locator("input");
+  if (await grund.count()) await grund.first().fill("Banc : Vertretung");
   const zeile = form.first().locator(`[data-artikel-zeile="${ART}"]`);
+  if (!(await zeile.count())) {
+    await form.first().locator(".jw-knopf, button", { hasText: "Weiteren Artikel" }).locator("visible=true").first().click();
+    await page.locator('[role="option"]', { hasText: "Absperrgitter" }).locator("visible=true").first().click();
+    await warten(500);
+  }
   await zeile.waitFor({ timeout: 30000 });
+  // sans plan, la Menge proposée vaut 0 : on en donne une (on ne clique jamais un bouton fermé)
+  const menge = zeile.locator("input").first();
+  if (await menge.count() && !String(await menge.inputValue()).trim()) await menge.fill("2");
   return zeile;
 }
 
