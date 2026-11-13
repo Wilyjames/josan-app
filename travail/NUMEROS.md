@@ -8,7 +8,7 @@
 | 20261112418430 | M1.ba-02 | conf2 (garde fine sous AUS AD-5) |
 | 20261112418440 → 418490 | M1 | réserve M1 (à prendre dans l'ordre, et à écrire ici) |
 | 20261112401800 | A.chef-lib (T18, A.t18) | sauvegardes : cron quotidien, export, rétention (attribué 07:44Z avant la réserve ; unique) |
-| 20261112402110 → 402190 | A.chef-lib | réserve A.chef-lib : 402110 T37 · 402120 T20 · 402130 T44 · 402140 T40 · 402150 T41 · 402160 T23 · 402170 T24 · 402180 T37b · 402190 T26 (un par ligne ; la suite dans l'ordre) |
+| 20261112402110 → 402190 | A.chef-lib | réserve A.chef-lib : 402110 T37 · 402120 T20 · 402130 T44 · 402140 T40 · 402150 T41 · 402160 T23 · 402170 T24 · 402180 T37b · 402190 T26 (un par ligne ; la suite dans l'ordre) | — 402170 (T24) RETIRÉ 04:25Z → 20261113432310
 | 20261112431100 → 431190 | M2 | réserve M2 (hors SMART, qui a déjà les siens) |
 | 20261112432100 → 432190 | M3 | réserve M3 |
 | 20261112432100 | M3.ln-ordre | Teilrechte de state:dokumente (empfang, dokument-senden, dokument_archivieren, qm_freigabe), derrière un interrupteur AUS — train 36 ; attribué par A.mig 21:05Z |
@@ -96,3 +96,4 @@
 | 20261113432280 | M2.a2-sql | M-1 FAUTE-A2-sql-03/04 Büro ancien mois : buero_monat_offen/buero_freigabe_frei + aide buero_alter_monat_sperre_an (AUS buero:alter_monat_sperre) — m2/a2-sql-fix-1113 — train 37 (433100 proposé, non retenu) ; attribué par A.mig 04:10Z ; relecture A.mig |
 | 20261113432290 | M2.a2-sql | M-2 FAUTE-A2-sql-05 smart_relais profils secondaires : smart_relais_beantworten/lage + aide smart_relais_meine_profile (AUS smart.staffelstab_lage) — train 37 (433110 proposé, non retenu) ; attribué par A.mig 04:10Z ; relecture A.mig |
 | 20261113432300 | M2.a2-partiels | FAUTE-A2-partiels-06 : part state:dokumente kontrolle_vorbereiten (recht sonder.kontrolle_vorbereiten), sous l interrupteur de règle comme 432110 — APRÈS 432110 — train 37 ; attribué par A.mig 04:10Z ; relecture A.mig |
+| 20261113432310 | M2.s-secu37 | T24 notification_upsert_gruppe (ex 20261112402170, jamais posée, sortie du 35 par ec0f28b05c ; corps inchangé md5 2f45ca63, git mv) — m2/t24-37-1113 — train 37 ; attribué par A.mig 04:25Z ; relecture A.mig |
