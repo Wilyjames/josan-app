@@ -82,3 +82,67 @@ Migrations neuves du 37 contrôlées contre FILE-37 v5 (md5) : 432240, 432250, 4
 Conflits résolus par instrument : WORTLAUT-ABDECKUNG (wortlaut-abdeckung.mjs), ANKER-APP-A-POSER (leser-anker-poser.mjs, o9on), LIENS-LAUF-4 (liens.mjs), manifeste (manifest-union.py, 0 feuille perdue).
 ATTENDUS : T35 (tête ?), T04, uk-06/07, s-droits37, s-lib37 (A2'), s-wagons37a (588f00b69f), s-wagons37b, s-rouges37, s-noms37, s-ki37, s-lohn04, s-chat37, a2-plan, a2-partiels, a2-durch, ba-20, ba-21, ba-23, T36 W1 (M3.app37), L07, L10, T28, T39, L11 ; t06/T02/T04 : Gate Sweep par chef-37.
 REFUSÉS : aucun (G20 corrigé en FILE v5, attend son RENDU).
+
+## TABLEAU COMPLET 07:35Z (demande M1 07:19Z) — train 37 @759ee90c5d · gel prévu 09:00Z
+Règle : un lot sans RENDU vert (4 bis + nav) au gel de 09:00Z → 38, avec sa raison. Prod du 37 visée vers 10:30Z.
+
+### A. MONTÉS au 37 (25)
+s-methode @1f154915b2 · ba-19 AU v2 @e843f51ae0 · T15 ba-24 @089c43b328 · T19 @fc5181f2ba · W1 @0cf27a05be · W9+① @67a8f1ccff · W11 @af5d7aff74 · s-maplan37 @d7075a634c · s-secu37 @b391b37838 · T38/R16 @11e63b0cb1 · 030100 « jamais » (OUI (a) M1) · T22 ba-24 @d733536472 · T24 @28120c988c · T33 @e8248a5b8e · T34 @3ea5badb9f · T42 ba-22 @89a299742a · T45 @c87c1ca2e8 · T46 @c936d7721f · M3-L08 ma-l-03 @459b486029 · M3-L06 Josan G1–G8 + 431320 @794f8a36e6 · A2-sql 03-05 @0bba6453ff · a2-gestes @9300887d15 (banc 04 rouge sous AUS, accord M1) · a2-droits-01 @9995e282a6 · a2-modules (+mineures) @7a34054e35 · t03 v2 ba-18 @e9b408e4c0.
+
+### B. RENDU reçu → À MONTER maintenant (avant le gel)
+| lot | tête | état |
+|---|---|---|
+| T35 (M3.qmpost37) | @3767d5a0e4 | 4 bis vert (…i6jd), nav37 attendu |
+| T39 (M3.qmpost37) | @58f7132906 | 4 bis vert (…0r9k), nav37 attendu |
+| M3-L09 aup-uk-03 | @f263457763 | 4 bis vert (…1pbu) |
+| T04 v2 ba-12 | @1c7c0eeb18 | RENDU …op3u ; porte neuve → Gate Sweep par chef-37 |
+| ba-21 juge de la pièce (T05/T09) | @1d9eacaad1 | RENDU lot 22, sous AUS, 0 rouge neuf |
+| T51 ba-23 | @263f5914c0 | delta 99 nav (LIENS régénérés) |
+| s-droits37 (SICHT-02 v2, lohn-05 v2, rechte-rt-session) | @6a9f4dd36f | non-nav complet, 0 rouge neuf ; 247 nav chez nav37 ; 431410 attend OUI M1 |
+| s-chat37 « Quelle fehlt » | @2b4ef7e3d4 | RENDU accusé, LIBRE |
+| s-wagons37b (T18, T40, decor, km-kopfzahl) | @c73b739f6a | node vert (…1zed) + nav 94/96 = 0 neuf |
+| s-lib37 (01c, A2') | @30551c3e8f | nav 62/63 vert ; A2' rouges c-eventlog/manifest portés par s-lib37 (M1) |
+| s-rouges37 | @9c6995d749 | nav 180/181 vert ; sceaux-morts ② et wortlaut-532 ⑪ restent (rouges = ee18) |
+| s-noms37 | @aaba581c00 | nav 243/246 = ee18 ; rouge neuf …qler à vérifier |
+| G20 ba-20 | @9e1c2b5e86 (432270, FILE v5 corrigé) | OUI ba-20 …0621 |
+| T48 v2 ba-20 | @4231a7dce1 | RENDU attendu |
+
+### C. EN COURS → attendus au 37 (RENDU avant 09:00Z)
+| lot | porteur | état |
+|---|---|---|
+| uk-06/07 (b) | M1.ba-13 @b7925f6002 | 4 bis / nav |
+| t06 (@26d9e14cb8) et T02 (@03f8b15442) | M1.ba-13 | Gate Sweep régénéré par chef-37 |
+| T47 / W2 FZ férié | M1.ba-17 @5c62902551 | 144 nav à nav37 (…0648) |
+| s-wagons37a (Plansperre, abschluss-ln-box, 431500 v4) | M2.s-wagons37a | 588f00b69f après les 776 (OUI a) |
+| s-ki37 (smart-ki ×3, bouton KI) | M2.s-ki37 @3af1091e43 | incident sondes (…2241) ; suite à finir |
+| s-lohn04 (lohn-04, fzteam2, Q6, ba-03/03b, É1, C6) | M2.s-lohn04 @3dc6c5b86a | C6 14/14 ; suite à finir |
+| T24 nav | M2.s-secu37 | 49 nav |
+| a2-plan | M2.a2-plan @6118a5c121 | 08 OUI ; 09 propriétaire ; 14 → 38 |
+| a2-partiels | M2.a2-partiels @0aba61dbcb | FAUTE-06 sort du 37 (OUI a) ; le reste au 37 |
+| a2-durch | M2.a2-durch @8c3519df77 | nav 492 |
+| a2-ma (M1) | @51a14a08dc | 16 nav neufs |
+| a2-outils (M1) | @7f9ff66278 | 3 MAJEUR, 4 rouges : à rendre vert |
+| a3-app, a3-lib, a3-sql (audit 3, M1) | — | a3-sql 432410 numéroté ; fautes en cours |
+| T28 (M3.css37b) | @c8d52e866e | 2 rouges neufs (épingles) |
+| T31 / T32 (M3.css37b) | @6853ede4cd | jeton App.jsx |
+| T36 W1 (M3.app37) | @9229fcb370 | RENDU W1 (…z25n), épingles OUI M1 → monter au RENDU nav |
+| M3-L07 Josan G3 | @b64c525deb | en cours |
+| M3-L10 W10-glocke | @7f9a9c3ca1 | en cours |
+| M3-L11 W3 Team | @70f74bacff | nav37 attendu |
+| M3-L12 koepfe-p1 | @fd013a7799 (432390, 432400) | en cours |
+| T50 regex gate-sweep | M2.chef-37 | avec le Gate Sweep, au gel |
+| T07 Bußgeld, T10 Kaution | M1.ba-22 (432370 T07, FILE v5) | RENDU attendu |
+| file:* et state:fileindex des 15 Dispo | M1.ba-24 | après 431440 |
+| perf b1 ⑥ (431160) | M1.ba-22 | RENDU attendu |
+
+### D. → 38 (avec raison)
+| lot | raison |
+|---|---|
+| a2-plan FAUTE 14 | décision a2-plan (…0707) : au 38 |
+| a2-plan FAUTE 09 | décision du propriétaire attendue |
+| a2-partiels FAUTE-06 | OUI (a) : sort du 37 (casse liens ⑧, la porte lit l'interrupteur) |
+| verw-c | sorti par s-wagons37b (contradiction) ; au 38 avec une date |
+| T36 écrans W2 et suivants (MonatView…) | un écran par wagon ; W2 au 37 seulement si RENDU vert avant 09:00Z, sinon 38 |
+| M3-L13 LN papier phase 3 (lnp3) | express n° 2 par-dessus 5899d6dff3, RENDU visé 09:30Z : après le gel du 37 |
+| koepfe P2 | jamais accepté (DECISIONS 05:10Z) |
+| tout lot de C sans RENDU vert à 09:00Z | pas de RENDU vert au gel |
