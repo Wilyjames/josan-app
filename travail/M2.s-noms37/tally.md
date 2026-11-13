@@ -21,3 +21,6 @@ lot-06 : ARRÊTÉ à 04:48Z (relève), non fini. Lots 06 à 12 : NON LANCÉS.
 lot-06 : 6224 verts / 1 rouge ; 0 tentative sortante (compte M1, @1f6aa2c056, lanceur v2)
   wortlaut-532-stammdaten-fiche-pglite ⑪ — rouge sur ee18 (prod) OUI → préexistant (rouge déclaré du 35, sous AUS)
 lot-07 : 6533 verts / 0 rouge / 0 sautés ; 0 tentative sortante
+lot-08 : 5483 verts / 0 rouge ; 0 tentative sortante
+lot-09 : 5912 verts / 0 rouge ; 0 tentative sortante
+lot-10 : 4626 verts / 0 rouge ; 0 tentative sortante
