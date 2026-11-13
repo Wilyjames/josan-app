@@ -45,7 +45,38 @@ let leser = null;
 const VOR_PROFIL = new Set();
 let ohneProfil = () => false;
 const profilFehlt = () => { try { return !!ohneProfil(); } catch { return false; } };
-const insBand = (k) => { if (!online() || VON_UNS_IM_BAND.has(k)) return; VON_UNS_IM_BAND.add(k); try { quelleFehltMelden(k); } catch { /* Band fehlt */ } };
+const insBand = (k) => { if (!online() || VON_UNS_IM_BAND.has(k)) return; VON_UNS_IM_BAND.add(k); try { quelleFehltMelden(k); } catch { /* Band fehlt */ } nachlesenPlanen(k); };
+
+// ============================================================
+//  HOTFIX 13.11.2026 (Prod, Telefon, Mitarbeiter, Plan) — « QUELLE FEHLT :
+//  plan:praesenz:…, state:warueck, state:planungsfaelle, state:erinner ».
+//  Gemessen : die vier Zeilen sind da ; ein Mitarbeiter liest sie nie (RLS,
+//  kv_tabellen_lesen sagt « verweigert », die Part ist null) — eine GELUNGENE
+//  Lesung macht daraus « abwesend », kein Band. Das Band kam von EINER
+//  gefallenen Lesung (Netz/Frist beim Start, Bündel : alle Schlüssel des
+//  Bündels fallen zusammen). Diese Schlüssel liest danach kein Schirm des
+//  Mitarbeiters neu : der alte Ausfall blieb stehen, bis zum Neustart.
+//  DIE REGEL : ein Schlüssel, der ans Band geht, wird von selbst neu gelesen
+//  (nach 15 s, 60 s, 180 s ; nur online, nur solange er im Band steht).
+//  Gelingt es, löscht `leseFehlerFrei` das Band ; fällt es wieder, bleibt
+//  es — dann ist es wahr. Kein Recht wird geöffnet oder genommen.
+//  Bank : src/__tests__/hotfix-1311-quelle-fehlt-nachlesen.test.js
+// ============================================================
+export const NACHLESEN_MS = Object.freeze([15000, 60000, 180000]);
+const NACHLESEN = new Map();   // key → { versuch, uhr }
+function nachlesenPlanen(k) {
+  if (NACHLESEN.has(k) && NACHLESEN.get(k).uhr) return;
+  const versuch = NACHLESEN.has(k) ? NACHLESEN.get(k).versuch : 0;
+  if (versuch >= NACHLESEN_MS.length) return;
+  const uhr = setTimeout(async () => {
+    const e = NACHLESEN.get(k); if (!e) return; e.uhr = null; e.versuch = versuch + 1;
+    if (!VON_UNS_IM_BAND.has(k)) { NACHLESEN.delete(k); return; }
+    if (online() && leser) { try { await leser(k, null); } catch { /* der Stand entscheidet */ } }
+    if (VON_UNS_IM_BAND.has(k)) nachlesenPlanen(k); else NACHLESEN.delete(k);
+  }, NACHLESEN_MS[versuch]);
+  NACHLESEN.set(k, { versuch, uhr });
+}
+const nachlesenVergessen = (k) => { const e = NACHLESEN.get(k); if (e && e.uhr) clearTimeout(e.uhr); NACHLESEN.delete(k); };
 /** lib/leseFehlerProfil.js setzt hier « kein Profil, aber eines erwartet » ein (kein Importkreis über verlauf.js). */
 export function leseFehlerProfilFrageSetzen(fn) { ohneProfil = typeof fn === "function" ? fn : () => false; }
 /** Die Ausfälle, die vor dem Profil gemerkt und noch nicht ans Band gegeben wurden. */
@@ -81,6 +112,7 @@ export function leseFehlerFrei(key) {
   const k = grund(key);
   VOR_PROFIL.delete(k);
   if (VON_UNS_IM_BAND.delete(k)) { try { quelleWiederDa(k); } catch { /* Band fehlt */ } }
+  if (!(NACHLESEN.get(k) || {}).uhr) NACHLESEN.delete(k);   // HOTFIX 13.11 : gelesen — kein Nachlesen mehr (ein laufender Versuch räumt selbst auf)
   if (FEHLER.delete(k)) melden();
 }
 
@@ -121,6 +153,7 @@ export async function leseFehlerErneut(keys, danach) {
 
 /** Nur für Bänke. */
 export function _leseFehlerVergessen() {
+  for (const k of [...NACHLESEN.keys()]) nachlesenVergessen(k);   // HOTFIX 13.11
   for (const k of VON_UNS_IM_BAND) { try { quelleWiederDa(k); } catch { /* */ } }
   VON_UNS_IM_BAND.clear(); VOR_PROFIL.clear(); FEHLER.clear(); melden();
 }
