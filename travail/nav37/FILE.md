@@ -44,7 +44,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 32 | **M2.nav37** (FAIT 05:17Z, nav37b la saute) | 3 | M1.allumage (…s16j) | ee18deeb2c | 1 | 77dabd57 | travail/nav37/listes/stamm.txt |
 | 35 | M2.nav37b | 3 | M2.a2-partiels (…9jcu) | 0aba61dbcb | 118 | 754155a3 | travail/nav37/listes/partiels.txt |
 | 36 | M2.nav37c | 3 | M2.a2-modules mineures (…xib4, remplace ban7) | ebd47be25b | 65 | b4d02afd | travail/nav37/listes/a2modmin.txt | **FAIT 08:02Z**
-| 37 | M2.nav37 | 3 | M1.ba-13 t06 (…gkq4) | 94e6a0b13a (…aq4t) | 89 | 254e4368 | travail/nav37/listes/t06.txt |
+| 37 | M2.nav37 | 3 | M1.ba-13 t06 (…gkq4) | 94e6a0b13a (…aq4t) | 89 | 254e4368 | travail/nav37/listes/t06.txt | **FAIT 14:52Z**
 | 38 | M2.nav37b | 3 | M1.ba-13 T02 (…gkq4, …p15l) | 8b809a976d (…ml5l) | 98 | 16b97cbe | travail/nav37/listes/t02.txt |
 | 39 | M2.nav37c | 3 | M1.a2-ma (…npdc) | 87a839d318 | 6 + enveloppe | 79d2aa08 | travail/nav37/listes/a2ma.txt + docs/AUDIT2-1113/NAV-A2-ma-06-07.md de la tête (colonne ee18 = faute visible) | @de958a0c9f **FAIT 07:04Z** (06 rouge) ; v3 @51a14a08dc **FAIT 07:31Z** (06-07 prouvés)
 | 40 | M2.nav37 | 3 | M2.s-lib37 A2' (…dzmw) | 7033ef0ddd | 85 | 1047e0e1 | travail/nav37/listes/libwaise.txt | **FAIT 08:47Z**
