@@ -9,6 +9,7 @@
 // ============================================================
 import { useRef, useState } from "react";
 import { tt } from "../../i18n.js";
+import DatumFeld from "../../components/DatumFeld.jsx";
 import { euro, uid } from "../../lib/format.js";
 import { prepFile, saveFile } from "../../lib/files.js";
 import { frage } from "../../lib/frage.js";
@@ -70,7 +71,7 @@ export function TankBlattNotfall({ me, name, toast, onClose, onFertig, einreiche
         </label>
         <label className="mx-fld">{tt("Betrag €")}<input inputMode="decimal" value={betrag} onChange={(e) => setBetrag(e.target.value)} data-t04="betrag" /></label>
         <label className="mx-fld">{tt("Liter")}<input inputMode="decimal" value={liter} onChange={(e) => setLiter(e.target.value)} data-t04="liter" /></label>
-        <label className="mx-fld">{tt("Getankt am")}<input type="date" value={getanktAm} onChange={(e) => setGetanktAm(e.target.value)} data-t04="datum" /></label>
+        <label className="mx-fld">{tt("Getankt am")}<DatumFeld value={getanktAm} onChange={(e) => setGetanktAm(e.target.value)} data-t04="datum" /></label>
         <label className="mx-fld">{tt("Grund (Pflicht)")}<textarea rows={3} value={grund} onChange={(e) => setGrund(e.target.value)} data-t04="grund" /></label>
         {fehler && <p className="mx-nk-h" data-t04="fehlt">{tt(fehler)}</p>}
       </div>
