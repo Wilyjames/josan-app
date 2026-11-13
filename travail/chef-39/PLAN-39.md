@@ -26,7 +26,7 @@ Légende du « manque » : rep = reprise sur la tête du 38/39 ; mig = OUI/numé
 | D8 | bascule zuweisungen → schicht_zeilen | — | M4 + A.mig | décision de séquence ; PAS au gel du 39 sans plan écrit | V5 |
 | D9 | stat-mineurs Kosten/Erlös je MA-Stunde | m1/ba-18-d7-d9-1113 @fce614a889 (base 38 @08b744651f) | M1.ba-18 | FAIT : banc 3 rouges → 4/4 ; 0 ligne insérée ; pas de clé (ni paie ni droit) ; 4 bis 3851 (md5 1dfa5a1c) en cours, nav 214 chez nav37 | V1 |
 | D10 | MaStundenV5 + MJ-D1/D3 | COUVERT par MA-DESIGN-2 (8606ce0923, en prod) ; banc de couverture m1/d10-stunden-v5-1113 @0a613eb054 (MJ-D3 min 6,26:1) | M1.a3-sql (…wy2j) | 4 bis 1085 en cours (906 + 179 nav chez nav37b) ; monte le banc seul | V1 |
-| D11 | mineurs acceptés | m2/d11-39-1113 @17bd42136e (base 38 @08b744651f) | M2.chef-37 | 7 reprises montées (m-l, faul n-2, K2 ⑥, ANC1 m-4, m-k, ln-ml1 anonymisé, ANC1 delta 3) ; bancs touchés 223/223, 0 sortante ; 4 bis à la tête du 39 ; css m2 au jeton App.jsx ; ZF-m1/2/3/5 en V2 | V1 (ZF : V2) |
+| D11 | mineurs acceptés | m2/d11-39-1113 @95dd62a6b1 (+ lot j + css m2) (base 38 @08b744651f) | M2.chef-37 | 7 reprises montées (m-l, faul n-2, K2 ⑥, ANC1 m-4, m-k, ln-ml1 anonymisé, ANC1 delta 3) ; bancs touchés 223/223, 0 sortante ; 4 bis à la tête du 39 ; css m2 au jeton App.jsx ; ZF-m1/2/3/5 en V2 | V1 (ZF : V2) |
 | D12 | rouges-charge 3/4 | m2/charge-rouges-1112 (train 35) | ba-24 au gel du 38 | vérification seulement | — |
 | D13 | décisions Lohn A–G | origin/m2/lohn-entscheide-1111 @f430fb0cae | M3.app37 (ordre M4 20:05Z) | rep, 4b, nav, 7 clés lohn:entscheide_1111_* ÉTEINTES | V2 |
 | D14 | l-audit-lohn 1/2/3 | m4/r-paie-d14-39-1113 @a80bd902ec (base 38 @729e94851f) | M4.r-paie-39 (…h4by) | 17 commits repris ; 3 clés AUS neuves (lohn:lnw_zuschlaege_wie_paie, lohn:lnw_bis_2400, lohn:rentabilitaet_wie_paie) + fiches ; 11 rouges → verts ; jeton src/lib (lohn, vertrag, dates, lnw, lnwMaterial) M4 + s-lib37 ; suite entière en cours (84 %) ; ⚠ dates.js : 2 clés pour la même idée (⑦ lohn:minuten_seit_basis_berlin et D3 VITE_DATUM_STRENG) à unifier plus tard ; ⑦b vs D13 décision C : C passe devant | V2 |
@@ -92,3 +92,5 @@ File du jeton App.jsx du 39 (mise à jour) : lot j → A2-ma-19 → css m2 → T
 - D5 : épingle d4 6→8 OUI (banc neuf du lot ; 8 vérifiées par nom et ordre).
 - Lot j RENDU m2/lot-j-39-1113 @cbc4410971 (App.jsx 2 lignes remplacées, 22520 ; 4 bis 2116/2116, 5 rouges = base e380 ; nav 251 en attente). JETON App.jsx n°2 → a2-ma (…exwf) à 20:21Z.
 - D1 : 8 clés lohn:* AUS OUI (une par règle) SAUF lohn:urlaub_anteilig, sortie du 39 (contredit le refus du propriétaire du 11.11, AD-4) ; question à M4 (…yhaj).
+- JETON App.jsx : n°2 (A2-ma-19) rendu SANS usage (MaPlan.jsx) ; n°3 css m2 FAIT m2/d11-39-1113 @95dd62a6b1 (lot j fusionné ; 1 ligne remplacée ; 22520 ; bancs 26/26) ; n°4 → T05 ba-21 (…ve8d) à 20:23Z.
+- D9 RENDU node (ba-18 …g9kh) : 3637/3637, 0 rouge neuf (5 = base 38).
