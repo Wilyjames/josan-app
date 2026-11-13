@@ -14,7 +14,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 2 | M2.nav37b (GEL 08:45Z) | 2 | M1.ba-12 (…k0ot) | d2334951b3 (…wvpj) | 91 | a55bc0c6 | travail/nav37/listes/ba12b.txt | **FAIT 05:46Z** (89/91, 2 rouges = ee18)
 | 3 | M2.nav37c | 2 | M1.ba-24 (…2tae) | 089c43b328 | 46 | 0037189a | travail/nav37/listes/t15.txt | **FAIT 05:30Z**
 | 4 | M2.nav37 | 2 | M1.ba-24 (…2tae) | d733536472 | 46 | 0037189a | travail/nav37/listes/t22.txt | **FAIT 05:50Z**
-| 5 | M2.nav37b | 2 | M1.ba-22 T07 (…4irw → …090z, suite entière) | c1418bcfd5 | 181 | 24baa46c | travail/nav37/listes/t07.txt |
+| 5 | M2.nav37b | 2 | M1.ba-22 T07, TRAIN 38 (…uw5c : liste LARGE, remplace 090z) | c1418bcfd5 | 333 | bf2c2f91 | travail/nav37/listes/t07.txt |
 | 6 | M2.nav37c | 2 | M1.ba-22 (…4irw) | 15b3c7ea53 (…jg36) | 28 | 4b99ac6d | travail/nav37/listes/t10.txt | **FAIT 05:33Z** v2 @15b3c7ea53 **FAIT 06:53Z**
 | 7 | M2.nav37 | 2 | M1.ba-22 (…4irw) | 89a299742a | 28 | 9a161b76 | travail/nav37/listes/t42.txt | **FAIT 06:35Z**
 | 8 | M2.nav37b | 3 | M3.vitesse (…8lho) | f9f8e386e4 | 1 | d751f3aa | travail/nav37/listes/w1.txt | **FAIT 05:54Z** (1/1 vert)
@@ -33,7 +33,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 21 | M2.nav37c | 3 | M2.a2-droits (…qacn) | 9995e282a6 | 21 | e3840871 | travail/nav37/listes/a2droits.txt | **FAIT 05:49Z**
 | 22 | M2.nav37 | 3 | M2.s-ki37 (…q8rw) | 3af1091e43 | 181 | 24baa46c | travail/nav37/listes/ki.txt | **FAIT 07:57Z**
 | 23 | **M2.nav37** (GEL 08:45Z) | 3 | M2.a2-plan (…u7bx → …16ba) | f9e7818484 | 370 (contient le delta 217) | b74a6bdf | travail/nav37/listes/a2plan.txt | **FAIT 08:28Z**
-| 24 | M2.nav37c | 3 | M2.a2-sql (…wqyx) | 9277613fe0 (…y522, contient 0bba6453ff) | 63 | 58570c02 | travail/nav37/listes/a2sql.txt | **FAIT 06:02Z**
+| 24 | M2.nav37c | 3 | M2.a2-sql (…wqyx) | 9277613fe0 (…y522, contient 0bba6453ff) | 63 | 58570c02 | travail/nav37/listes/a2sql.txt | FAIT 06:02Z sur c8fb207d7a SEULEMENT → voir passe 94
 | 25 | M2.nav37 | 3 | M3.qmpost37 (…0lad) | 3767d5a0e4 (…igtp) | 65 | f4ce75fb | travail/nav37/listes/t35.txt |
 | 26 | M2.nav37b | 3 | M3.css37b T28 (…koto, remplace chsd/tfpo/k1qv) | c8d52e866e (…rfed) | 315 | 52cbff9c | travail/nav37/listes/t28.txt |
 | 27 | M2.nav37c | 3 | M3.metier37 (…jhvk) | 3ea5badb9f (…m4iw) | 41 | 6faadcf1 | travail/nav37/listes/t34.txt | **FAIT 06:28Z**
@@ -101,6 +101,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 91 | M2.nav37 | 3 | M1.ba-20 G20 : 7 hotfix-* retirés (…2opw) | 9329e34740 (…rv97) | 7 | 79f31737 (annoncé) | travail/nav37/listes/g20hot.txt |
 | 92 | **M2.nav37** (prio : allumage) | 1 | M1.allumage banc rendu 37, 21 it (…cl3h, débloque 8vn7) ; RENDU à M1 + M1.allumage, verdict par nr | 04d7e4c937 | 1 | 2a7110f5 | travail/nav37/listes/rendu37.txt |
 | 93 | M2.nav37 | 3 | M1.ba-20 G20 p0.design-premium (…rv97) : tête ET ee18 | 9329e34740 + ee18deeb2c | 1 | — | travail/nav37/listes/designprem.txt |
+| 94 | M2.nav37 | 2 | M2.a2-sql mineurs, TRAIN 38 wagon 11b (…i0hc) ; RENDU → M1.ba-24, copie M2.a2-sql | 1ca9669763 | 63 | 58570c02 | travail/nav37/listes/a2sql.txt |
 
 En attente : W9-37 @67a8f1ccff et W11-37 @af5d7aff74 (listes demandées à M3.css-finir, …0tjc) → passes 33 (W9, nav37) et 34 (W11, nav37b) quand elles arrivent. Toute demande neuve : ajoutée en bas, numéro suivant.
 État : passes 1 et 32 FAITES par M2.nav37 ; passe 9 (ba-18) EN COURS chez M2.nav37. Exceptions au partage : 9 et 32 sont à M2.nav37 (elles étaient déjà lancées). Chaque porteur écrit « FAIT hh:mmZ » dans sa ligne quand le RENDU est parti.
