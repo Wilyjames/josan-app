@@ -26,7 +26,7 @@
 //  voix vivent sur l'appareil (`gedaechtnis.js`, `stimme.js`), jamais envoyés.
 // ============================================================
 import { useEffect, useInsertionEffect, useRef, useState } from "react"; import { zieleStilEinsetzen } from "../../smart/zieleStil.js";   /* 12.11 : cibles ≥ 44 px en tactile (smart.ziele_44, AUS : rien) */ import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";
-import { relaisStellen } from "../../smart/relaisRepository.js";   // SMART CH4 (12.11)
+import { relaisStellen } from "../../smart/relaisRepository.js"; import KiSchalter from "../../smart/components/KiSchalter.jsx";   // SMART CH4 (12.11) ; KiSchalter : SMART bouton « Assistent KI » (train 37, même ligne : ce fichier est cité par numéro, liens ⑦) — smart.ki_knopf + sonder.josan_ki ; AUS : rien
 import { tt, ttFor, activeLocale } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-008 (04.11.2026)
 import { frageStellen, frageSchluessel, FRAGEN, ansichtFuerFrage, woerterDerWelt } from "../../../lib/assistent/faktenraum.js"; import { platzhalterFrageId } from "../platzhalter.js";   // BA-07 F2 (ligne existante)
 // Wortlaut 456 ④ et Wortlaut 455 lot C (08.10.2026) — les ordres appelés
@@ -717,7 +717,7 @@ export default function AssistentFrage({
       ) : (
         <label className="lbl" htmlFor="assistent-eingabe">{tt("Frage an Josan")}</label>
       )}
-      {maModus ? <MaVers jetzt={jetzt} /> : null}
+      {maModus ? <MaVers jetzt={jetzt} /> : null}{gross ? <KiSchalter drole={kontext && kontext.drole} /> : null}{/* train 37 : même ligne (liens ⑦, lignes citées par numéro) */}
 
       {gross ? (
         <nav className="ja-reiter" data-anker="assistent.reiter">

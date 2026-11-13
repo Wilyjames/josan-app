@@ -771,6 +771,10 @@
       "spalte:smart_relais.von_profil",
       "tabelle:smart_relais"
     ],
+    "20261113432960": [
+      "funktion:smart_ki_setzen(p_an boolean)",
+      "koerper:smart_ki_setzen(p_an boolean)"
+    ],
     "20261112420200": [
       "constraint:audit_probe_ablage.audit_probe_ablage_bezeichnung_check",
       "constraint:audit_probe_ablage.audit_probe_ablage_gemessen_von_fkey",
