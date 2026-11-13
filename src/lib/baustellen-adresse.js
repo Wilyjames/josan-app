@@ -134,6 +134,25 @@ export function baustellenAdresseFelder(sd, baustelle) {
   if (f && text && adresseZusammensetzen(f) === text)
     return { text, strasse: sauber(f.strasse), plz: sauber(f.plz), ort: sauber(f.ort), land: sauber(f.land) || LAND_STANDARD,
       lat: koord(f.lat), lon: koord(f.lon), geprueft: sauber(f.geprueft), quelle: "felder" };
+  //  aup-pj-01 · LES COORDONNÉES VÉRIFIÉES APPARTIENNENT À L'ADRESSE, PAS AU
+  //  NOM. Au renommage d'une Baustelle, seul `baustellenAdr` suit ; les champs
+  //  vérifiés (lat/lon/geprueft) restent écrits sous l'ANCIEN nom, et sous le
+  //  nouveau l'adresse retombait en « quelle: text », sans coordonnées — une
+  //  vérification humaine perdue par un simple changement de titre. Quand la
+  //  clé n'a pas de champs, on accepte donc ceux d'une autre clé dont
+  //  l'adresse composée est IDENTIQUE au texte : c'est la même adresse, donc
+  //  les mêmes coordonnées. Le texte reste le maître : rien n'est accepté
+  //  d'un texte différent. (Déplacer l'entrée au renommage reste à faire du
+  //  côté appelant, App.jsx:8772 — ici, elle n'est au moins plus perdue.)
+  if (text && !f) {
+    const alle = (sd && sd.baustellenAdrFelder) || {};
+    for (const key of Object.keys(alle)) {
+      const g = alle[key];
+      if (!g || adresseZusammensetzen(g) !== text) continue;
+      return { text, strasse: sauber(g.strasse), plz: sauber(g.plz), ort: sauber(g.ort), land: sauber(g.land) || LAND_STANDARD,
+        lat: koord(g.lat), lon: koord(g.lon), geprueft: sauber(g.geprueft), quelle: "felder" };
+    }
+  }
   if (!text) return { text: "", strasse: "", plz: "", ort: "", land: LAND_STANDARD, lat: null, lon: null, geprueft: "", quelle: "leer" };
   // Le texte a changé ailleurs (Kraftstoff d'hier, import) : le TEXTE gagne,
   // les champs se relisent depuis lui, et des coordonnées d'un autre texte ne valent plus.
