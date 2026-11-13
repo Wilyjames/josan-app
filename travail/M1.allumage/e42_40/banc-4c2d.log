@@ -1,0 +1,7 @@
+proxy-piège sur 127.0.0.1:34117
+ RUN  v4.1.11 /tmp/claude-0/-home-user-josan-app/51359a64-d237-52cf-8ec6-fc7512b972cf/scratchpad/wt-srv
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  21:29:22
+   Duration  173.31s (transform 324ms, setup 1.10s, import 305ms, tests 171.58s, environment 0ms)
+tentatives sortantes : 0
