@@ -1,0 +1,2 @@
+src/__tests__/banc-ohne-prod/build-ohne-variablen.test.js
+src/__tests__/parcours-086-1111/lage-dokument-auffaelligkeit-browser.test.js
