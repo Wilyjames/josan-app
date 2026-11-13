@@ -1,5 +1,5 @@
 // ============================================================
-//  M1.allumage (13.11.2026, ordre M4 …qnjw) — BANC DE RENDU de fuhrpark:fahrzeug_notiz_eng = "an" (migration 432410, A3-01).
+//  M1.allumage (13.11.2026, ordre M4 …qnjw) — BANC DE RENDU de fuhrpark:fahrzeug_notiz_eng = "an" (migration 432910, A3-01).
 //  v3 : le monde porte les modes de prod (kraftstoff=kv, kvs:fuhrpark=tables ; instantané prod-read-from-1112.json) et
 //  3 véhicules INVENTÉS. En prod l'écran lit les véhicules par le KV : la clé ferme la lecture REST DIRECTE de notiz/daten.
 //  Jugé, 390 px : écrans MA (Tank, Neue Anfrage), fuhrpark et kraftstoff (Lage) ouverts, propres, rien de neuf sous EIN ;

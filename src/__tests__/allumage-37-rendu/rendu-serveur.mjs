@@ -2,7 +2,7 @@
 //  M1.allumage (13.11.2026, ordre M4 …qnjw « tout l'allumage maintenant ») — BANC DE RENDU DES CLÉS SERVEUR LIVRÉES AUS.
 //  Dérivé de rendu-37.mjs (même build local, même monde PGlite scripts/r33/boot-bank/welt.mjs, même double PostgREST).
 //  Une clé à la fois :  node rendu-serveur.mjs --dist <dir> --satz <notiz|maregel|austritt> [--ein] [--neu-bauen] [--bilder <dir>]
-//    notiz    : fuhrpark:fahrzeug_notiz_eng = "an"       (migration 432410) — MA : Tank, Neue Anfrage ; fuhrpark : Fuhrpark.
+//    notiz    : fuhrpark:fahrzeug_notiz_eng = "an"       (migration 432910) — MA : Tank, Neue Anfrage ; fuhrpark : Fuhrpark.
 //    maregel  : app_state.ma_schreiben_nur_regel = "ein" (migration 432530) — MA : Heute, Plan, Anträge, Tank, Profil.
 //    austritt : verlauf:austritt_satz_maske = "an"       (migration 432360) — Verlauf chez teamleiter, qm, lohn, master ;
 //               les deux mondes portent verlauf:lohnsatz_maske = "an" (état de prod depuis 13.11 06:01Z) et une ligne

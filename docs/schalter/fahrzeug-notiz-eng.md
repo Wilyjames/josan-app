@@ -1,6 +1,6 @@
 # Interrupteur · read_from["fuhrpark:fahrzeug_notiz_eng"] — la note libre et l'objet KV d'un véhicule ne se lisent plus en REST direct
 
-M1.a3-sql, A3-a3-sql-01 (audit 3, 13.11.2026). Migration `20261113432410_a3_fahrzeug_notiz_eng.sql`. **Standard AUS** (clé absente). Seul le coordinateur bascule : staging d'abord, puis prod.
+M1.a3-sql, A3-a3-sql-01 (audit 3, 13.11.2026). Migration `20261113432910_a3_fahrzeug_notiz_eng.sql`. **Standard AUS** (clé absente). Seul le coordinateur bascule : staging d'abord, puis prod.
 
 ## Pourquoi
 - La policy `fahrzeuge_select` vaut `using (true)` pour tout compte connecté (20260717200000:299). C'était voulu pour la liste des véhicules (Kraftstoff-Anfrage).

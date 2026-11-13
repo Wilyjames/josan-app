@@ -19,7 +19,7 @@ const KONTO = SPALTEN.filter((s) => s !== "anon");
 let db;
 const M = { aus: {}, an: {}, zurueck: {} };
 const ACL = {};
-const MIG = path.join(process.cwd(), "supabase", "migrations", "20261113432410_a3_fahrzeug_notiz_eng.sql");
+const MIG = path.join(process.cwd(), "supabase", "migrations", "20261113432910_a3_fahrzeug_notiz_eng.sql");
 const acl = async () => (await db.query("select relacl::text a from pg_class where oid = 'public.fahrzeuge'::regclass")).rows[0].a;
 const attacl = async () => (await db.query("select string_agg(attname || '=' || coalesce(attacl::text, '-'), ';' order by attnum) a from pg_attribute where attrelid = 'public.fahrzeuge'::regclass and attnum > 0 and not attisdropped")).rows[0].a;
 const spalten = async () => (await db.query("select column_name from information_schema.column_privileges where table_schema = 'public' and table_name = 'fahrzeuge' and grantee = 'authenticated' and privilege_type = 'SELECT' order by 1")).rows.map((r) => r.column_name);

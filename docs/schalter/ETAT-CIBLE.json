@@ -434,7 +434,7 @@
    "prod": null,
    "staging": null,
    "fiche": "docs/schalter/fahrzeug-notiz-eng.md",
-   "migration": "20261113432410_a3_fahrzeug_notiz_eng.sql"
+   "migration": "20261113432910_a3_fahrzeug_notiz_eng.sql"
   },
   {
    "quelle": "read_from",
