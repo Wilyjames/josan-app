@@ -152,3 +152,8 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 ## Mise à jour 10:09Z
 - a/train37-1113 → @46d2722ffe (correctif a2-gestes FAKTEN + kette). Les 32 merges à blanc refaits : AUCUN changement.
 - 29 · A2-ma-07 @a16508cf87 : RENDU …tkij reçu (5 rouges = c499, nav prouvé, 0 sortie). Épingle gesten-klick mtFoto : le commit cite « OUI M1 08:09Z » ; la règle demande un OUI ÉCRIT DE M2 → à faire confirmer avant le montage.
+
+## Mise à jour 10:16Z (base @46d2722ffe)
+- 3 · T02 : tête neuve m1/ba-13-t02-37-1113 @8b809a976d, migration 418480 → 432330 (git mv, md5 86c67376 gardé, OUI A.mig). RENDU …9yda. Conflit à blanc : manifest seul. ⚠ touche src/lib/echtzeitKarte.js : jeton src/lib à vérifier. Rouges : liens ⑧ (régénération au gel), c-eventlog ⑤ 94→95 (registre au gel). Au GEL par le chef, outils officiels : ERZEUGEN=1 gate-sweep, kette (LAUF-4 + WORTLAUT), DREHBUCH 2026-11-26/27/30, 12-02, 12-03 .kontrolle.json puis BEWEIS. kontrollen ② bis (kraftstoff wocheArchivieren) PRÉEXISTANT depuis la prod 36. nav37 en cours.
+- 30 · permis TL/EL v4 (s-wagons37a) : m2/fuehrerschein-v4-38-1113 @5b78091fa3, migration 432210 (OUI A.mig …ztrj, FILE-37 v7 n°20 ; < 432400 → FILE-38). Conflits à blanc : ETAT-CIBLE, w4-reihenfolge, manifest. RENDU …9npw : 0 rouge neuf ; 265 hors filtre chez nav37b (pas de GO sans eux).
+- 29 · A2-ma-07 : épingle mtFoto = OUI écrit de M1 08:09Z, M2 absent (…ux48) ; condition (seul écart, avant → après dans le commit) remplie selon le porteur. Accepté sous l'autorité de M1.
