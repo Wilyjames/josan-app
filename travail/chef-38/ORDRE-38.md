@@ -25,6 +25,7 @@ ou ordre de pose déclaré.
 | 9 | a2-droits verlauf | m2/a2-droits-verlauf-1113 @7c8cb15515 | 432360 | conflits : w4-reihenfolge, manifest — RENDU vert …x9sr |
 | 10 | T07 Bußgeld | m1/ba-22-T07-37-1113 @c1418bcfd5 | 432370 | conflits : WORTLAUT-ABDECKUNG.md, ANKER-APP-A-POSER.md, LIENS-LAUF-4.json, LIENS-PLAN.json, audit-schirm-rendu.test.js |
 | 11 | A3-01 (a3-sql) | m1/a3-sql-fix-1113 @ce4a8bd17b | 432410 | conflit : manifest-abweichungen.json — RENDU …jwut : 0 rouge neuf ; 69 nav EN ATTENTE (tête de file nav) |
+| 11b | A2-sql mineures 06-29 | m2/a2-sql-mineurs-1113 @1ca9669763 | 432420, 432430, 432440, 432450, 432460, 432470, 432480, 432490, 432500, 432520 (OUI A.mig …r0ol, APRÈS tout le 37) | conflits : ETAT-CIBLE.json, manifest — RENDU …x2f1 : 4 bis 1827 md5 c3e50f45, 0 rouge neuf ; 63 nav EN ATTENTE (…y522) |
 
 Conflits mécaniques qui reviendront à chaque wagon à migration : w4-reihenfolge (une ligne NACH_32 par migration : garder toutes les lignes),
 manifest-abweichungen.json (un bloc ausstehend par migration : garder tous les blocs), ETAT-CIBLE.json (une entrée par interrupteur).
@@ -53,6 +54,11 @@ WORTLAUT-ABDECKUNG.md, ANKER-APP-A-POSER.md, LIENS-*.json : fichiers produits pa
 | 22 | T28 | m3/t28-37-1113 @c8d52e866e | propre | 2 rouges neufs : PAS vert |
 | 23 | L07 Josan G3 | m3/josan-g3-37-1113 @b64c525deb | conflits : assistent/components/AssistentFrage.jsx, assistent/handeln.js | fin de passe 09:40Z |
 | 24 | s-wagons37b | m2/s-wagons37b-1113 @ca94bc5303 | propre | RENDU ≈ 09:40Z |
+| 23 bis | L07 Josan G3 (tête neuve) | m3/josan-g3-37-1113 @d631e38201 (contient L06 @d7e6df3295) | conflits : LIENS-LAUF-4.json, AssistentFrage.jsx, handeln.js | RENDU …r5nh : 2776 blancs, 0 rouge neuf ; 304 nav EN ATTENTE (passe 46) ; jeton App.jsx (2 remplacements) |
+| 25 | T50 mesure (tuto37) | m3/t50-mesure-37-1113 @ff5ea54c81 | propre | 2 rouges ; ne pas fondre la regex seule |
+| 26 | L10 glocke | m3/w10-glocke-37-1113 @355cf9e1ba | propre | si non pris au 37 (non ancêtre de 9a31) |
+| ✗ | T51 assets (ba-23) | m1/ba-23-T51-37-1113 @1b1f2a83c7 | conflits : 4 Tracker*.jsx + trackerStil.js | DOUBLON : le 37 a déjà 469779fc57 (M2.t34-a, 142 → 140, même fichiers, par src/lib/stilEinsetzen.js). À NE PAS monter sans décision M1 |
+| ✗ | a2-outils fix + premier-tour-b | @4a5d554c54, @9e10e2f557 | — | DÉJÀ dans a/train37-1113 : rien au 38 |
 | — | T45 | @c87c1ca2e8 | DÉJÀ dans a/train37-1113 | NE PAS LIVRER e7ad8b75dc |
 
 Têtes non vues (« ? » d'ENTREE-38, pas de merge à blanc) : a2-droits mineures 02/04/05/06, A3-lib-07/09, perf b1 ⑥ (431160), a2-plan 09 et 14,
@@ -72,3 +78,8 @@ puis, dans l'ordre de montage, les listes navigateur de chaque wagon.
 ## RENDUs reçus (accusés par M1.ba-24 sur SON adresse, 09:50Z)
 - A3-01 @ce4a8bd17b (…jwut) · t06 @94e6a0b13a (…4jfd) · A2-droits-03 p.1 @18fa264373 (…fafw).
 - Inbox M2.chef-38 NON accusée : …x9sr (432360), …hu9l (fileindex).
+
+## Mise à jour 09:30Z (horloge machine)
+- a/train37-1113 a bougé : @9a31a62649 (T42 + kette.sh). Les 22 merges à blanc refaits sur 9a31 : MÊMES conflits qu'à b003.
+- Têtes neuves essayées sur 9a31 : A2-sql mineures (11b), L07 @d631 (23 bis), T50 (25), L10 (26), T51 (✗ doublon), a2-outils (✗ déjà au 37).
+- File nav : + A2-sql mineures 63 (…y522), + L07 304 (passe 46), + T51 137 (…y7j0, inutile si T51 n'est pas monté).

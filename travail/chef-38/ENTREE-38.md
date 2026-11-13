@@ -10,11 +10,11 @@ Règle : rien n'est oublié au 38. Une ligne par lot : porteur | tête | état |
 | C6 + preuve paie | M2.s-noms37 | @a5c64b3738 | → 38 | SELECT joués par M1 (c6/requetes.sql), sorties c6/c6-sorties.txt ; lauf4/liens paie = vrai rouge (2 portes d'écriture hors registre Gate Sweep), au 38 |
 | a2-droits mineures 02/04/05/06 | M2.a2-droits | ? | → 38 | |
 | A2-droits-03 | M2.s-droits37 / a2-droits | m2/s-droits03-37-1113 @18fa264373 | → 38 | partie 2 label par migration : OUI M1, numéro A.mig, sous AUS |
-| 432360 | M2.a2-droits | m2/a2-droits-verlauf-1113 @7c8cb15515 | → 38, RENDU vert (…x9sr, 09:11Z) | retirée de FILE-37 ; 4 bis 1815 md5 7e3e428a ; 0 rouge neuf ; nav 36/37 (p086 = ee18) ; ACCUSÉ chef-38 à faire (M1) |
+| 432360 | M2.a2-droits | m2/a2-droits-verlauf-1113 @7c8cb15515 | → 38, RENDU vert (…x9sr, 09:11Z) | retirée de FILE-37 ; 4 bis 1815 md5 7e3e428a ; 0 rouge neuf ; nav 36/37 (p086 = ee18) ; reçu par chef-38 / ba-24 |
 | A3-lib-07/09 | M1.a3-lib | ? | → 38 | |
 | A3-lib-13 machbarkeit | M1.a3-lib | @3165a92432 | → 38 | |
 | A3-01 | M1.a3-sql (veille, NON archivée) | @8884569c49 | → 38 | attend ses 69 bancs nav |
-| A2' (s-lib37) | M2.s-lib37 | @a83815d7d6 | → 38 | arrivé après le gel ; RENDU 4636/4636, 0 rouge neuf |
+| A2' (s-lib37) | M2.s-lib37 | @a83815d7d6 | → 38, RENDU …alhb reçu | 4636/4636 md5 eb0501a4, 0 rouge neuf |
 | perf b1 ⑥ (431160) | M1.ba-22 | ? | → 38 | |
 | T07 Bußgeld | M1.ba-22 | @c1418bcfd5 | → 38 | migration 432370 |
 | a2-plan 09 | M2.a2-plan | ? | → 38 | décision propriétaire attendue |
@@ -31,12 +31,12 @@ Règle : rien n'est oublié au 38. Une ligne par lot : porteur | tête | état |
 | T28 / T31 / T32 | M3.css37b | T28 @c8d52e866e ; T31 @6853ede4cd ; T32 @a975f07025 | → 38 | T28 2 rouges neufs ; T31 jeton App.jsx |
 | T45 e7ad8b75dc | M3.metier37 | e7ad8b75dc (le wagon reste @c87c1ca2e8) | → 38 | NE PAS LIVRER dans le 37 |
 | T50 regex IDIOM.anhaengen | M2.chef-37 | RENDU L5 @ff5ea54c81 | → 38 | 18 portes RÜCKWEG reclassées ; première tâche après le GO du 37 |
-| L07 Josan G3 | M3 | @b64c525deb | → 38 | fin de passe 09:40Z |
+| L07 Josan G3 | M3.josan37 | @d631e38201 (contient L06) | → 38, RENDU …r5nh | 2776 blancs, 0 rouge neuf ; 304 nav en attente |
 | verw-c | s-wagons37b / M3 | ? | → 38 | date à fixer |
 | koepfe P2 | — | — | → 38 | jamais accepté (DECISIONS 05:10Z) |
 | smart-ki (s-ki37) | M1.a3-lib (porteur depuis M1 09:06Z) | m2/s-ki37 @3af1091e43 | → 38 | passation s-ki37 ; RENDU 2 ≈ 10:30Z non tenu |
 | s-wagons37b : decor-colonnes, T40 ét.1-2, km-kopfzahl v2 | M2.s-wagons37b | @ca94bc5303 | → 38 | RENDU ≈ 09:40Z |
-| fileindex Dispo 432350 | M1.ba-24 | m1/ba-24-fileindex-dispo-37-1113 @032f92d0c0 (contient A2' @a83815d7d6) | → 38, RENDU vert (…hu9l, 08:46Z) | 4 bis 4638 md5 73093d81 ; 0 rouge neuf ; nav 71/73 = ee18 sur @016fb38407, repasse demandée (…4csr) ; OUI technique A.mig ; ACCUSÉ chef-38 à faire (M1) |
+| fileindex Dispo 432350 | M1.ba-24 | m1/ba-24-fileindex-dispo-37-1113 @032f92d0c0 (contient A2' @a83815d7d6) | → 38, RENDU vert (…hu9l, 08:46Z) | 4 bis 4638 md5 73093d81 ; 0 rouge neuf ; nav 71/73 = ee18 sur @016fb38407, repasse demandée (…4csr) ; OUI technique A.mig ; reçu par chef-38 / ba-24 |
 | piste ma-l-04 −2 (KraftstoffEinstieg → geteilt-ma) | M1.ba-24 / s-secu37 | ? | → 38 | pour tenir 140 assets si besoin |
 
 ## PAS au 38
@@ -45,3 +45,14 @@ Règle : rien n'est oublié au 38. Une ligne par lot : porteur | tête | état |
 ## Mise à jour M1.ba-24 (pour chef-38), 09:45Z
 - Merges à blanc de 26 têtes sur a/train37-1113 @b003a4f881 : travail/chef-38/ORDRE-38.md (conflits listés, non résolus ; numéros < 432400 à trancher par A.mig).
 - Inbox M2.chef-38 : 2 RENDUs NON accusés (…x9sr a2-droits, …hu9l fileindex) — M1.ba-24 ne peut pas accuser sous l'adresse M2.chef-38.
+
+## Mise à jour 09:30Z
+| lot | porteur | tête | état | note |
+|---|---|---|---|---|
+| A2-sql mineures 06-29 | M2.a2-sql | m2/a2-sql-mineurs-1113 @1ca9669763 | → 38, RENDU …x2f1 reçu | 10 migrations 432420-432520, OUI A.mig ; 63 nav en attente |
+| T51 assets | M1.ba-23 | @1b1f2a83c7 | RENDU …0bmm reçu ; DOUBLON | le 37 a déjà 469779fc57 (t34-a) sur les mêmes fichiers : décision M1 |
+| a2-outils fix + premier-tour-b | M1.a2-outils | @4a5d554c54, @9e10e2f557 | DÉJÀ au 37 | rien au 38 |
+| T50 mesure | M3.tuto37 | @ff5ea54c81 | → 38 | merge propre |
+| L10 glocke | M3 | @355cf9e1ba | → 38 si pas au 37 | merge propre |
+| W1 (app37) | M3.app37 | @4e96bd5640 | à venir | parse App.jsx sur l'union |
+Tous les RENDUs ci-dessus et …x9sr, …hu9l : « reçu par chef-38 / ba-24 ».
