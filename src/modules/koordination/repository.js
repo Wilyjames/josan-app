@@ -1923,14 +1923,14 @@ const kv = {
     if (!clean(grund)) throw new Error("Ohne Begründung ist keine Korrektur möglich");
     const S = norm(await sGet(KOORD_KEY, null));
     const liste = Array.isArray(S.entscheidungAufschuebe) ? S.entscheidungAufschuebe : [];
-    const alt = liste.find((x) => x && clean(x.lfd) === schluessel);
+    const treffer = liste.filter((x) => x && clean(x.lfd) === schluessel); const ziel = treffer.filter((x) => x.zurueckgezogen !== true).pop() || treffer[treffer.length - 1]; const alt = ziel;   // AUDIT2-1113 A2-gestes-02 : une même date re-vertagée porte le MÊME lfd ; c'est la ligne VIVANTE qu'on retire
     if (!alt) throw new Error("Vertagung nicht gefunden");
     if (alt.zurueckgezogen === true) return alt;
     const mich = clean(wer) || (verlaufAkteur() && verlaufAkteur().name) || null;
     const neu = { ...alt, zurueckgezogen: true, zurueckGrund: clean(grund),
       zurueckVon: mich, zurueckAm: jetzt() };
     await sSet(KOORD_KEY, { ...S,
-      entscheidungAufschuebe: liste.map((x) => (x && clean(x.lfd) === schluessel ? neu : x)) });
+      entscheidungAufschuebe: liste.map((x) => (x === ziel ? neu : x)) });
     await spure({ aktion: "entscheidung_aufschub_zurueckgenommen", akteur: mich,
       ref: alt.id, grund: clean(grund), vorher: alt.art, nachher: "offen",
       details: { regel: alt.regel || null, sid: alt.sid || null,
