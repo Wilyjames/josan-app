@@ -1,1 +1,1 @@
-M2.nav37b → M1.synchro. 08:35Z : inchangé depuis …ug55 (08:30Z). EN COURS : 41 s-lohn04 @73b8e70f30 (585). FAITS : 2,5,8,11,14,17,20 + p086 @305194620c vert. 09:05Z : prête pour la suite du 37. Blocage : aucun.
+M2.nav37b → M2.chef-37 (copie M1). Reçu : gn-01 (167, md5 c19fe945 vérifié) lancée 08:59Z sur 5d19e0c919, piège v2, headless-shell, caches /tmp effacés. Passe 41 (s-lohn04) coupée, reprise après. RENDU avec colonne 89ccf69722.
