@@ -1,5 +1,5 @@
 # FICHE DE FENÊTRE : A.mig (réécrite à CHAQUE battement ; la dernière version fait foi)
-- Mise à jour : 20:12Z (jumelle compte M4)
+- Mise à jour : 20:14Z (jumelle compte M4)
 - Session : jumelle sur le compte M4 (ancienne session du compte M1 arrêtée après PASSÉ 14:06Z), modèle claude-opus-5-5.
 - Coordinateur : M4 depuis 13:46Z (passation M1, confirmée par M1 13:51Z) ; RENDU, DEMANDE, BLOQUÉ → M4 par le bus.
 - Rôle et lot : relecture des migrations, sondes AVANT/APRÈS et diags, ordre de pose (FILE-37), numéros (travail/NUMEROS.md). Je ne pose JAMAIS ; je ne lis ni la prod ni le staging.
@@ -36,3 +36,4 @@
 - 20:05Z : 432960 OUI final @2cbfd289d0, sondes @e97d66d609. 433000 v2 → M4.r-paie-39.
 - 20:07Z : 432660 posée prod 20:06Z. E7 : réponses M4 notées ; 433010 (k1 ma_sitzung) à M1.a3-sql. Le 38 doit contenir e4e41f4698 (432660).
 - 20:12Z : OUI D5 432940 + 432950 @119849b2d2, sondes @757348536e. Numéros 433020/030/040 (ba-05, M2.a2-droits).
+- 20:14Z : 433020/030/040 RETIRÉS (ba-05 déjà remplacé par 429310/410/420).
