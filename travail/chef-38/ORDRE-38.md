@@ -217,3 +217,7 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 - Ne contient pas le lot 1 (@73b8e70f30) : monter lot 1 (5) avant.
 - Wagon paie (M1 11:32Z) : jeton src/lib DONNÉ APRÈS COUP à M3.app37 (echtzeitKarte.js, woche.js, ce wagon seul) ; je le MONTE. Conditions : (1) merge-tree T02 @8b809a976d × paie @9a72ad28b3 = PROPRE ; echtzeitKarte.js fusionné garde les deux intentions (T02 : 1 ligne state:fahrgemeinschaften ; paie : clés lohn:* + ECHTZEIT_OHNE_LESER), 0 marqueur. Fichier produit par scripts/echtzeit-karte.mjs : le rejouer au gel sur la tête du train et comparer. (2) Lecteurs de woche.js dans la 4 bis du montage. (3) Rien de retiré, aucune borne neuve.
 - Correction M1 : @60fd = ba-03 paie, au 38 (pas l'express lnp3).
+
+## Mise à jour 11:38Z
+- 30 · permis v4 @5b78091fa3 : nav37b RENDU (…0e41) 263/265, AUCUN rouge neuf, 0 tentative → vert complet.
+- 33 · gf38 L5 (Leitlinien) : m3/gf-profil-38-l5-1113 @fac4b88736, migration 432570 (OUI A.mig …x4z4, md5 cc69f36d). Merge à blanc PROPRE sur @3d15475f77. ⚠ touche src/lib/roles.js (OUI roles.js = M1) ; A.mig : branche faite sur une tête du 37 qui portait encore 432200 → le porteur fait un MERGE simple de la tête du 37 avant le montage (pas de rebase). ⚠ « relever 58 → 59 dans 4 bancs d'inventaire » = monter une borne : décision M1 SEULE, je ne monte aucune borne.
