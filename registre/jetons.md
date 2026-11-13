@@ -371,3 +371,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 13.11 18:02Z M4 : balayage git : 156 branches orphelines ; 432650 posée en prod mais absente du git prod/38 → OBLIGATOIRE au 38 ; liste à trancher envoyée à ba-24 + A.mig.
 - 13.11 18:23Z M4 : LENTEUR signalée par le propriétaire. 70 % de la charge de la base de prod (sur 150 s) = nos outils (API de gestion, app_state lu 8 fois/s). ORDRE à toutes les fenêtres : arrêt immédiat de toute lecture répétée de la prod.
 - 13.11 18:25Z M4 : JETON src/lib/kvLeseRecht.js → M4.hotfix-quelle-dokumente (2 lignes remplacées, relecture s-lib37) ; choix B (pas de bandeau pour le MA quand la lecture est refusée par droit). BON → pose express.
+- 13.11 18:29Z M4 : HOTFIX « Quelle fehlt — Dokumente » (MA) EN PROD 18:29Z @51b741141d (kvLeseRecht.js 2 lignes ; 38/38 verts) ; index-yagW60C1.js sur les 3 URL ; 401 anon ; coord/train-ecrans-5 = 51b741141d. Captures nav en suivi.

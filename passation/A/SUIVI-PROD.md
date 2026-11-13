@@ -51,3 +51,5 @@ Base : a/train37-1113 (WAGONS.md 07:58Z : 40+ montés). GEL 08:45Z. Prod actuell
 (Les « ? » seront remplis par les réponses aux demandes d'état.)
 
 - 13.11 16:35Z : TRAIN 37 EN PROD @3bba51ba4b — index-DlNG-Nnx.js — FILE-37 v11 24/24 — err24 propre. Prochain : allumage après err24 16:50Z.
+
+- 13.11 18:29Z : HOTFIX Quelle fehlt Dokumente EN PROD @51b741141d (index-yagW60C1.js).
