@@ -121,3 +121,4 @@ File du jeton App.jsx du 39 (mise à jour) : lot j → A2-ma-19 → css m2 → T
 - T40 e5 (…9inn) @b7b9c5ef02 : rechteKatalog.js remis (jeton passé par s-droits37, OUI s-lib37) ; reste vertrag.js (jeton après paiea39 → r-paie-39) ; 1 rouge déclaré seulement.
 - D3 v2 @333749d670 : nav 317 en file chez nav37b (…1v9g), départ tard.
 - 22:20Z : décision M4 n°34 → TRAIN 39 = a/train39b-1113 @c7399935ec (auteurs neutres ; T10, verw-c, D23, D25, T01, T48 en squash ; arbre = V1 propre). a/train39-1113 abandonnée. Signalé à M4 et ba-24 : 31 commits d'auteur Claude sur 46b5..4d2b (38).
+- 22:23Z : jeton App.jsx n°4 REPRIS à ba-21 (jamais accusé, muette depuis 11:05Z) → DONNÉ à ba-22 (D5), base a/train39b-1113 @c7399935ec ; T05 après D5 (porteur à confirmer par M5).
