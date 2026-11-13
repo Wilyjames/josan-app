@@ -52,6 +52,7 @@ import { formulieren } from "../../../lib/assistent/formulierung.js";
 import { mitWoher } from "../woher.js"; import Herkunft from "../../smart/components/Herkunft.jsx";   // JA3 (12.11) : « Woher? » sur chaque chiffre, interrupteur josan.woher (AUS = comme avant)
 import { gesteAusfuehren } from "../../../lib/assistent/geste.js";
 // SMART-JA09 (12.11.2026, josan.ma_heute, AUS = prod) — l'onglet Heute du Mitarbeiter : Josan parle le premier, quatre exemples, le vers du jour.
+import { dimensionenAn, wasKommtFrage, wasKommtAntwort } from "../dimensionen.js"; import AntwortDimensionen from "./AntwortDimensionen.jsx";   // G5–G7 (12.11) : Vorschau, Erfahrung, Verbunden, interrupteur josan.dimensionen (AUS = comme avant)
 import { maHeuteAn, istMaHeute, MA_BEISPIELE, MA_BRIEFING, maFrageArt, maAntwort, maVersHeute } from "../maHeute.js";
 // LOT F et LOT M (02.10.2026, clause 340) — la liste des travaux et le retour
 // sous une reponse. Les deux modules sont PURS : le stockage leur est passe.
@@ -366,6 +367,8 @@ export default function AssistentFrage({
   speicher = undefined, jetzt = undefined,
   // SMART-JA09 — le plan que l'hôte du Mitarbeiter tient déjà (`data.weeks`), lu seulement sous `josan.ma_heute`.
   maWochen = null,
+  // G6 (12.11) — banc seulement : la liste brute des leçons ; absente, la requête de la Lage.
+  lehren = undefined,
 }) {
   useInsertionEffect(() => { zieleStilEinsetzen(); }, []);   // 12.11 : posée une fois, avant la mise en page (smart.ziele_44)
   const sp = speicher === undefined ? geraeteSpeicher() : speicher;
@@ -451,6 +454,14 @@ export default function AssistentFrage({
       const fM = maAntwort(maArt, { wochen: maWochen, person: kontext.person, jetzt: jetzt || new Date(), sprache });
       const eintragM = { id: `a${zaehler.current}`, text: q, e: { erkannt: true, frage: null, verstanden: [] }, f: fM, zeit: (jetzt || new Date()).toISOString() };
       setErgebnis(null); setFaden([eintragM]); setText(""); merken(q, fM, eintragM.zeit);
+      return;
+    }
+    // G5 (12.11) — « Was kommt diese Woche? » pour un profil de bureau : les Fristen de SA file (Kompass), sous josan.dimensionen.
+    if (!maArt && !ersetzt && kontext && kontext.drole && dimensionenAn() && wasKommtFrage(q)) {
+      zaehler.current += 1;
+      const fV = wasKommtAntwort({ profil: kontext.drole, welt: fileWeltJetzt() || null, aufschuebe, jetzt: jetzt || new Date(), sprache });
+      const eintragV = { id: `a${zaehler.current}`, text: q, e: { erkannt: true, frage: null, verstanden: [] }, f: fV, zeit: (jetzt || new Date()).toISOString() };
+      setErgebnis(null); setFaden((alt) => (gross ? [...alt, eintragV] : [eintragV])); setText(""); setReiter("gespraech"); merken(q, fV, eintragV.zeit);
       return;
     }
     const e = frageStellen(q, kontext, w0);
@@ -819,6 +830,9 @@ export default function AssistentFrage({
                 onKorrektur={(neu) => stellen(neu)}
                 relais={relaisFuer(x)} onRelais={relaisSenden}
                 gehZu={tueren && typeof tueren.gehZu === "function" ? tueren.gehZu : null} />}
+              {/* G6 · G7 (12.11) — la leçon et le bouton « Verbunden » de l'objet nommé (josan.dimensionen ; AUS : rien). */}
+              {!x.befehl && x.e && dimensionenAn() ? <AntwortDimensionen eintrag={x} kontext={kontext} welt={weltJetzt()} fileWelt={fileWeltJetzt() || null}
+                lehren={lehren} onGehZu={tueren && typeof tueren.gehZu === "function" ? tueren.gehZu : null} /> : null}
               {/* Wortlaut 455, lot F (§9) : une phrase « Plane … » se reconnaît ici
                   et s'ouvre dans le Planungsassistent, en brouillon. Le geste
                   ne paraît que si l'hôte donne la porte de navigation. */}

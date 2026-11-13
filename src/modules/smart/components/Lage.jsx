@@ -46,6 +46,7 @@ import { berufFuer, grussFuer, vorname } from "../../../lib/assistent/lesart.js"
 import { HORIZONTE, HORIZONT, HORIZONT_WORT } from "../../../lib/smart/lage.js";
 import { auftraegeLage } from "../../../lib/assistent/auftraege.js";
 import AuftraegeListe from "../../assistent/components/AuftraegeListe.jsx";
+import { handelnAn, wartendeEntwuerfe } from "../../assistent/handeln.js";   // G2 (12.11) : les brouillons « wartet auf Ja » sur la carte des tâches, derrière josan.handeln (AUS : rien)
 import { JosanMarke, JosanSatz } from "./JosanBand.jsx";
 // 07.10.2026 · lot I (fenêtre « Tâches manquantes ») — LA HERKUNFT : chaque
 // compte de la Lage dit d'où il vient. Rien n'est recalculé : herkunftVon LIT
@@ -120,6 +121,31 @@ export function RadarKarte({ r, onGehZu }) {
           </>}
     </section>
   );
+}
+
+/** G2 (12.11.2026, RAPPORT m2-josan-suite) — les brouillons de Josan qui
+ *  attendent un oui, sur la carte des tâches : une ligne chacun, depuis quand,
+ *  et le chemin vers l'assistant où le oui se donne. Rien ne s'écrit ici. */
+function EntwuerfeWartend({ liste, onGehZu = null }) {
+  const geh = onGehZu ? () => onGehZu({ view: "assistent", anker: null }) : null;
+  return (
+    <ul className="sx-tun" data-anker="start.entwuerfe" aria-label={tt("Wartet auf dein Ja")}>
+      {liste.map((e) => {
+        const inhalt = (<>
+          <span className="sx-tun-ic sx-ton-info"><i className="sx-dot" aria-hidden="true" /></span>
+          <span className="sx-tun-text">
+            <b className="sx-tun-verb">{tt("Wartet auf dein Ja")}</b>
+            <span className="sx-tun-sub"><span>{e.titel}{e.seit ? ` · ${tt("seit")} ${anzeigeTag(String(e.seit).slice(0, 10))}` : ""}</span></span>
+          </span>
+          <StartIcon name="rechts" className="sx-chevron" groesse={18} />
+        </>);
+        return (
+          <li key={e.id} className="sx-tun-li" data-anker="start.entwurf" data-entwurf={e.id}>
+            {geh ? <button type="button" className="sx-tun-zeile" data-anker="start.entwurf.oeffnen" onClick={geh}>{inhalt}</button>
+              : <div className="sx-tun-zeile">{inhalt}</div>}
+          </li>);
+      })}
+    </ul>);
 }
 
 /** SMART CH4 (12.11) — le relais : « Wartet auf dich » (les questions
@@ -345,6 +371,7 @@ export default function Lage({
   const nachts = zeit.getHours() < 5 || zeit.getHours() >= 18;
   const nOffen = zeilen.filter((z) => !z.fertig).length;
   const zuTun = nOffen > 0;
+  const entwuerfe = handelnAn() && l.auftraege && l.auftraege.gelesen ? wartendeEntwuerfe(l.auftraege.liste) : null;   // G2
   const ma = lageMorgenAbend(drole, l, { jetzt: jetzt ? String(jetzt) : zeit.toISOString() });   // SMART CH11 : null quand smart.morgen_abend est AUS
   return (
     <section className="lage start-seite sx" data-anker="lage.schirm">
@@ -406,6 +433,7 @@ export default function Lage({
               })}
             </ul>
           ) : <p className="sx-leer sx-leer-gut"><StartIcon name="kreishaken" />{tt("Keine offenen Aufgaben.")}</p>}
+        {entwuerfe && entwuerfe.length ? <EntwuerfeWartend liste={entwuerfe} onGehZu={onGehZu} /> : null}
         {/* AUD-D19-G1-014 (04.11.2026) : une règle dont la source s'est tue ne
             disparaît pas de l'accueil — elle se NOMME « nicht gemessen », hors
             du Kompass replié (où elle était seule à se dire). */}
