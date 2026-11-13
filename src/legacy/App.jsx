@@ -12393,13 +12393,13 @@ function Bilanz({week,sd,drole,anfragen,lnState,antraege}){
       return<Sec n="06" t="MATERIAL IM EINSATZ">{matAktiv.length?<ByDay items={matAktiv} render={(m,i)=>(
       <div key={i} className="drow"><span className="b w150">{m.name}</span><span className="mono">{matAnzeige(m,{boxWort:tt("Box")})||"–"}</span>
         <span className="grow fns">{m.standort}</span><span>{m.status}</span></div>)}/>
-      :<Empty>{tt("Kein Material erfasst.")}</Empty>}</Sec>;})()}
+      :<Empty schalterQuelle="plan:week:*">{tt("Kein Material erfasst.")}</Empty>}</Sec>;})()}
     {showSec("07")&&<Sec n="07" t="OHNE LEISTUNGSNACHWEIS (LN)"><Missing items={BD.filter(x=>!lnTagGedeckt(lnState,week.tag,x.block,x.tag,{planX:x.ln,dokumente:lnDokQ.data||null,sid:sidFuer((((week.blocks||[])[x.block]||{}).days||[])[x.tag]?.sid,week.tag,x.block,x.tag)}))}/></Sec>}
     {showSec("08")&&<Sec n="08" t="OHNE RECHNUNGSFREIGABE (RE)"><Missing items={BD.filter(x=>!x.re)}/></Sec>}
     {showSec("09")&&<Sec n="09" t="DOPPELSCHICHTEN (GEMELDET ALS)">{S.doppel.length?S.doppel.map((d,i)=>(
       <div key={i} className="drow warn"><span className="b w150">{d.name}</span><span>{tt(DAYS[d.tag])}</span>
         <span className="grow fns">{d.list.map(x=>x.baustelle).join(" + ")}</span><span className="mono">{d.list.length} {tt("Einsätze")}</span></div>))
-      :<Empty>{tt("Keine Doppelschichten.")}</Empty>}</Sec>}</div>);
+      :<Empty schalterQuelle="plan:week:*">{tt("Keine Doppelschichten.")}</Empty>}</Sec>}</div>);
 }
 function ByDay({items,render}){return<>{DAYS.map((day,d)=>{const list=items.filter(x=>x.tag===d);if(!list.length)return null;
   return<div key={d} className="dayblk"><div className="dayname">{day}</div>{list.map(render)}</div>;})}
@@ -12499,7 +12499,7 @@ function FuelSec({week,sd,drole,setStammdaten,anfragen}){
         <td className="r pet">{tot.c?euro(tot.c):"–"}</td></tr></tbody></table></div>
       {fail>0&&!run&&<div className="hint" style={{marginTop:10}}>{fail} {tt("Strecke(n) nicht automatisch ermittelbar — Baustellen-Adresse prüfen oder km manuell eintragen (Automatik benötigt Internet).")}</div>}
       </>
-      :<Empty>{tt("Kein Auto-Einsatz.")}</Empty>}
+      :<Empty schalterQuelle="plan:week:*">{tt("Kein Auto-Einsatz.")}</Empty>}
     {/* Wortlaut 17.07 (a) : Volet BESONDERE FAHRTEN — genehmigte Anfragen ohne Schicht dieser Woche. */}
     {besondere.length>0&&(()=>{const bkm=besondere.reduce((s,a)=>s+(+a.kmBerechnet||0),0);
       const beur=besondere.reduce((s,a)=>s+Math.round((+a.betragFreigegeben||0)*100),0)/100;
@@ -12636,14 +12636,14 @@ function MonatView({data,drole,toast,goto,
           <div key={fn} className="bar"><span className="bl">{fn}{isSakraFn(fn)&&" ⭐"}</span>
             <div className="bt"><div className="bf" style={{width:`${v.net/maxFn*100}%`,background:C.prim}}/></div>
             <span className="bv">{fmtH(v.net)}</span></div>))}
-          {!Object.keys(agg.perFn).length&&<Empty>{tt("Keine Daten.")}</Empty>}</Sec>
+          {!Object.keys(agg.perFn).length&&<Empty schalterQuelle="plan:week:*">{tt("Keine Daten.")}</Empty>}</Sec>
         <Sec n="BST" t="TOP BAUSTELLEN">{Object.entries(agg.perB).sort((a,b)=>b[1].net-a[1].net).slice(0,8).map(([b,v])=>(
           <div key={b} className="drow"><span className="grow b">{b}</span>
             <span className="mono">{v.count} {tt(v.count===1?"Einsatz":"Einsätze")}</span><span className="pet mono">{fmtH(v.net)}</span></div>))}
-          {!Object.keys(agg.perB).length&&<Empty>{tt("Keine Daten.")}</Empty>}</Sec>
+          {!Object.keys(agg.perB).length&&<Empty schalterQuelle="plan:week:*">{tt("Keine Daten.")}</Empty>}</Sec>
         <Sec n="ST" t="STATUS">{Object.entries(agg.status).map(([s,n])=>(
           <span key={s} className={"st-big "+(s==="Erfolgreich"?"g":s==="Problem"?"a":s==="Ausfallschicht"?"r":"n")}>{tt(s)}: <b>{n}</b></span>))}
-          {!Object.keys(agg.status).length&&<Empty>{tt("Keine Status gesetzt.")}</Empty>}</Sec>
+          {!Object.keys(agg.status).length&&<Empty schalterQuelle="plan:week:*">{tt("Keine Status gesetzt.")}</Empty>}</Sec>
       </div>
     </div>
     {/* ============================================================
@@ -12750,7 +12750,7 @@ function QuartalView({data,openWeek,anlegen}){
         {anlegen&&grid.zukunft.map(z=><td key={"z"+z.tag} className="mcell tot"/>)}
         {anlegen&&<td className="mcell tot"/>}
         <td className="sumcol"/></tr></tbody></table></div>
-    {!rows.length&&<Empty>{grid.rows.length?tt("Keine Treffer."):tt("Noch keine Einsätze.")}</Empty>}</div>);
+    {!rows.length&&<Empty schalterQuelle="plan:week:*">{grid.rows.length?tt("Keine Treffer."):tt("Noch keine Einsätze.")}</Empty>}</div>);
 }
 function heat(net){const h=net/60;const a=0.10+Math.min(0.45,h/70*0.45);return`rgba(185,154,86,${a.toFixed(2)})`;}
 
@@ -13635,7 +13635,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
                     if(!r||!r.ok)return;
                     setStatus(a.id,"storniert",(r.text||"").trim());}}>{tt("→ stornieren")}</button>}
                   <button className="linkbtn" onClick={async()=>{const r=await frage({titel:tt("Entscheidung zurücknehmen?"),text:`${a.name||""} · ${tt(label)||""}`,details:st==="genehmigt"?tt(stornoDetails(a)):undefined,gefahr:false,okLabel:tt("Ja, wieder öffnen"),eingabe:{label:tt("Grund (Pflicht)"),pflicht:true}});if(!r||!r.ok)return;setStatus(a.id,"eingereicht",(r.text||"").trim());}}>{tt("→ offen")}</button>{/* P035-1 : défaire une décision demande la question et le motif, comme « → stornieren » */}</span>}</div>}
-          </div>);}):<Empty>{tt("Keine Einträge.")}</Empty>}
+          </div>);}):<Empty schalterQuelle="state:antraege">{tt("Keine Einträge.")}</Empty>}
       </Sec>);})}{auVorschau&&<DateiVorschau file={auVorschau} name={auVorschau.name} onClose={()=>setAuVorschau(null)}/>}
     <div className="hint">{tt("Bestätigte Krankmeldungen und genehmigte Urlaube fließen automatisch in die Planung ein: Abwesende werden bei der Zuweisung markiert und im Cockpit gewarnt.")}</div>
   </div>);
@@ -14696,7 +14696,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
                 onClick={()=>dossierOeffnen(r)}>{tt("Im Dossier öffnen")}</button>}
           </td></tr>))}
         </tbody></table></div>
-      {!rows.length&&<Empty>{tt("Keine Einsätze in dieser Woche.")}</Empty>}
+      {!rows.length&&<Empty schalterQuelle="plan:week:*">{tt("Keine Einsätze in dieser Woche.")}</Empty>}
     </Sec>
     <div className="cock-cols">
     <Sec n="07" t="OHNE LN — DIREKT BEARBEITEN" sub="Je Baustelle: Haken setzen (z. B. per WhatsApp erhalten) oder direkt den Sakra der Schicht anschreiben.">
@@ -14738,7 +14738,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
             {typeof onDossier==="function"&&
               <button className="linkbtn" style={{marginLeft:8}} data-anker="ln-verlauf-dossier"
                 onClick={()=>onDossier(klassischNurLesen({weekTag:v.tag,bi:v.bi,d:v.d}).ziel)}>{tt("Im Dossier öffnen")}</button>}</td></tr>))}
-        </tbody></table></div>:<Empty>{tt("Noch keine LN erfasst.")}</Empty>}
+        </tbody></table></div>:<Empty schalterQuelle="state:ln">{tt("Noch keine LN erfasst.")}</Empty>}
     </Sec>}{lnVorschau&&<DateiVorschau file={lnVorschau} name={lnVorschau.name} onClose={()=>setLnVorschau(null)}/>}
   </div>);
 }
@@ -15729,7 +15729,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
           </div>);})()}
         {((kastenKarte()||{}).material_tagesnachricht_schreibrecht!=="ein"||kannMaterial)&&<MatTeamMsg week={week} bi={bi} title={title} data={data} msgs={msgs} setMsgs={setMsgs} toast={toast}/>}{/* P074 : interrupteur AUS material_tagesnachricht_schreibrecht (EIN = la Tages-Nachricht seulement avec le droit Material) */}
       </Sec>);})}
-    {!planBloecke.length&&<Empty>{tt("Diese Woche hat keine Baustellen.")}</Empty>}
+    {!planBloecke.length&&<Empty schalterQuelle="plan:week:*">{tt("Diese Woche hat keine Baustellen.")}</Empty>}
     <div className="hint">{tt("Änderungen werden sofort gespeichert und beim Excel-Export in die M-Zeilen geschrieben. Die Tages-Nachricht geht an alle MA, die an dem Tag auf der Baustelle eingeplant sind.")}</div>
     </>:<Empty>{tt("Keine Woche vorhanden.")}</Empty>)}
     {seg==="verlauf"&&<>
@@ -15790,7 +15790,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
           deux phrases : sans elles, un bandeau vide se lirait « cette semaine
           n'a pas de matériel ». */}
       {!week&&<Empty>{tt("Keine Woche vorhanden.")}</Empty>}
-      {week&&!schichten.length&&<Empty>{tt("Keine Schicht in dieser Woche")}</Empty>}
+      {week&&!schichten.length&&<Empty schalterQuelle="plan:week:*">{tt("Keine Schicht in dieser Woche")}</Empty>}
       {week&&schichten.length>0&&!verbrauchDaten&&
         <Empty>{tt("Noch keine Schicht gewählt — der Verbrauch gehört immer zu einer Schicht.")}</Empty>}
       {verbrauchDaten&&<MaterialLageVerbrauch
@@ -16832,7 +16832,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
       {/* S34 · KONF2 2e passe — « Keine Einsätze in diesem Monat » était FAUX
           quand le mois portait des Schichten que la porte retenait : le mois
           en avait, personne ne les avait confirmées. */}
-      {!list.length&&!stumm.length&&<Empty>{tt("Keine Einsätze in diesem Monat.")}</Empty>}
+      {!list.length&&!stumm.length&&<Empty schalterQuelle="plan:week:*">{tt("Keine Einsätze in diesem Monat.")}</Empty>}
     </Sec>
     <Sec n="LO" t={`LOHN-FREIGABE (LO) — OFFEN IM ${monthLabel(mk).toUpperCase()}`}
       sub="Baustellen-Tage ohne LO-Haken: hier prüfen und direkt freigeben — Kernaufgabe der Lohnbuchhaltung.">
@@ -16877,7 +16877,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
           {o.katBetrag>0&&<span className="wchip" style={{marginLeft:6}}>{tt("Abw. bez.")} {euro(o.katBetrag)}</span>}</td>
           <td className="r" data-lbl={tt("Einsätze")}>{o.n}</td><td className="r pet" data-lbl={tt("Netto h")}>{fmtH(o.net)}</td>
           <td className="r" data-lbl={tt("Zuschläge")}>{o.zu?euro(o.zu):"–"}</td><td className="r b" data-lbl={tt("Brutto €")}>{euro(o.brutto)}</td></tr>))}
-        </tbody></table></div>:<Empty>{tt("Keine Einsätze.")}</Empty>}
+        </tbody></table></div>:<Empty schalterQuelle="plan:week:*">{tt("Keine Einsätze.")}</Empty>}
     </Sec>
     <Sec n="M" t={`${monthLabel(mk).toUpperCase()} im Detail — jeder Einsatz mit Zuschlägen`}
       sub={`Aktive Regeln: ${zuNames.join(" · ")||"keine"} — einstellbar im Tab „Zuschläge & Feiertage“.`}>
@@ -16907,7 +16907,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
           {/* n°230 : la Summe du mois additionne les TOTAUX AFFICHES de ses lignes — la ligne du plancher (22.10) s'ajoute dessous, à part. */}
           <td className="r pet">{euro(maMonat.reduce((s,e)=>s+einsatzAnzeigeTotal(lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e))),0))}</td></tr>
         {(()=>{const mi8=mindestJeTag(maMonat.map(e=>mindestZeile(e,lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e)),befundKarteHier.istFuer(e))),{name:selMa,sonderfaelle:sfall.karte,sd});return(mi8.tage.length||mi8.sonder)?<tr className="totrow2"><td className="b" colSpan={5+zuNames.length}>⚐ {tt("Mindestvergütung 8 h (Aufstockung)")} · {fmtH(mi8.minuten)}{mi8.sonder?` · ${mi8.sonder}× ${tt("Sonderfall")}`:""}</td><td className="r pet">{euro(geldLinie(mi8.eur))}</td></tr>:null;})()}
-        </tbody></table></div>:<Empty>{tt("In diesem Monat keine Einsätze für")} {selMa}.</Empty>}
+        </tbody></table></div>:<Empty schalterQuelle="plan:week:*">{tt("In diesem Monat keine Einsätze für")} {selMa}.</Empty>}
     </Sec></>}
     {seg==="regeln"&&<fieldset className="zs-lesend" disabled={!darfZuschlaegeBearbeiten(drole)} style={ZS_FS}>{!darfZuschlaegeBearbeiten(drole)&&<div className="hint">{tt(ZS_NUR_LESEN)}</div>}<ZuschlagConfig sd={sd} setStammdaten={setStammdaten} drole={drole}/></fieldset>}{/* K3-ZUSCHLAG-SAETZE 30.10.2026 : ohne lohn.zuschlaege_bearbeiten LESEND (Rechte-Regel ②) ; Server: 20261031099700 */}
     {/* ============================================================
@@ -17491,7 +17491,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
                   auditManuellWeg(r,m.nr);
                 }}>{tt("×")}</button></span>)}</div>}
           </div>);})}</div>
-        {!rowsB.length&&<Empty>{tt("Keine Baustellen in dieser Periode.")}</Empty>}{!!rowsB.length&&!rowsB.some(bstTrifft)&&<Empty>{tt("Keine Baustelle passt zur Suche.")}</Empty>}
+        {!rowsB.length&&<Empty schalterQuelle="plan:week:*">{tt("Keine Baustellen in dieser Periode.")}</Empty>}{!!rowsB.length&&!rowsB.some(bstTrifft)&&<Empty>{tt("Keine Baustelle passt zur Suche.")}</Empty>}
       </Sec>
       </>);})()}
     {tab==="blick"&&<>
@@ -17524,7 +17524,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
             </tr>);})}
         {orphan>0&&<tr><td colSpan="5" className="fns">{tt("nicht zuordenbare Ausgaben")}</td><td className="r">{euro(orphan)}</td></tr>}
         </tbody></table></div>
-      {!pe.length&&<Empty>{tt("Keine Einsätze im Zeitraum.")}</Empty>}</Sec>
+      {!pe.length&&<Empty schalterQuelle="plan:week:*">{tt("Keine Einsätze im Zeitraum.")}</Empty>}</Sec>
     </>}
     {tab==="zeit"&&<>
     <Sec n="M" t="Monat für Monat" sub={vorjahr?`Vorjahresvergleich aus dem Register (Blatt 2025).`:"Vorjahresdaten erscheinen automatisch, wenn das Register 2025-Rechnungen enthält."}>
@@ -17599,7 +17599,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
           <span className="fns">{label}{tt(": eingerechnet")} {z?euro(z.soll):"–"}{istA?` · Ist ${euro(istA)}`:""}</span>
           {z&&istA>z.soll*1.2&&<span className="wchip red">{tt("zu niedrig")}</span>}
           <button className="edp-del" onClick={()=>setFin({...F,kostenmodell:F.kostenmodell.filter(x=>x.id!==km.id)})}>{tt("×")}</button></div>);})
-        :<Empty>{tt("Noch keine Pauschalen — z. B. „PSA/Kleidung · 100 SI · 35 € · €/Monat je MA“.")}</Empty>}
+        :<Empty schalterQuelle="state:finanzen">{tt("Noch keine Pauschalen — z. B. „PSA/Kleidung · 100 SI · 35 € · €/Monat je MA“.")}</Empty>}
     </Sec>
     <Sec n="−€" t="Ausgaben (real)" sub="Kategorien mit Pauschale zählen nicht doppelt — sie speisen den Deckungs-Vergleich. Monatlich oder einmalig (auch zukünftig = geplant).">
       <div className="hint" data-testid="finanzen-ausgaben-nur-lesen" style={{margin:"0 0 10px"}}>
@@ -17621,7 +17621,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
           {gedeckt(a)&&<span className="wchip green">{tt("→ Deckungs-Vergleich")}</span>}
           <span className="grow fns">{a.notiz}</span><span className="b">{euro(a.betrag)}</span>
           </div>))
-        :<Empty>{tt("Noch keine Ausgaben erfasst.")}</Empty>}
+        :<Empty schalterQuelle="state:finanzen">{tt("Noch keine Ausgaben erfasst.")}</Empty>}
       <div className="fin-form" style={{marginTop:10}}>
         <label className="lbl" style={{margin:0}}>{tt("Marge-Ziel %")}<input className="inp" type="number" style={{width:90}} value={F.margeZiel??20}
           onChange={e=>setFin({...F,margeZiel:e.target.value===""?"":+e.target.value})}/></label>
@@ -17662,7 +17662,7 @@ function ZertPflege({sd,qualis,setQualis,toast}){
           if(!ff)return toast(tt("Datei nicht gefunden"),"err");setZVorschau({...ff,name:ff.name||q.name});}}>👁 {tt("ansehen")}</button>}
         <span className="grow"/><span className="fns">{q.ausDokument?tt("Dokumente & Befähigungen"):(q.von||"")}</span>
         {!q.ausDokument&&<button className="edp-del" onClick={()=>setQualis(qualisOhne(qualis,q.id))}>{tt("×")}</button>}</div>);})
-      :<Empty>{tt("Noch keine Nachweise für diese Person.")}</Empty>}{zVorschau&&<DateiVorschau file={zVorschau} name={zVorschau.name} onClose={()=>setZVorschau(null)}/>}
+      :<Empty schalterQuelle="state:qualis">{tt("Noch keine Nachweise für diese Person.")}</Empty>}{zVorschau&&<DateiVorschau file={zVorschau} name={zVorschau.name} onClose={()=>setZVorschau(null)}/>}
   </div>);}
 // Simulation de la gestion des comptes en mode DÉMO (aucun vrai compte / e-mail)
 let DEMO_KONTEN=null;
@@ -18241,7 +18241,7 @@ function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,
       {pinned.length>0&&<Sec n="📌" t={tt("Angepinnte Mitteilungen")}>{pinned.map(PostCard)}</Sec>}
       <Sec n="💬" t="TEAM-FEED" sub="Öffentlicher Austausch der ganzen Disposition — alle Zugänge sehen alles."
         actions={isAdmin&&hasUnpinned?<button className="linkbtn" style={{color:"var(--st-gefahr)"}} onClick={clearFeed}>🗑 {tt("Feed leeren")}</button>:null}>
-        {feed.length?<div className="feed-scroll">{feed.map(PostCard)}</div>:<Empty>{tt("Noch keine Beiträge — schreib den ersten!")}</Empty>}
+        {feed.length?<div className="feed-scroll">{feed.map(PostCard)}</div>:<Empty schalterQuelle="state:showroom">{tt("Noch keine Beiträge — schreib den ersten!")}</Empty>}
       </Sec>
     </>:
       <Sec n="📥" t="Private Nachrichten" sub="Nachrichten, bei denen du Empfänger, in Kopie oder Absender bist.">
@@ -18256,7 +18256,7 @@ function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,
                   {unread&&<span className="tab-badge" style={{position:"static"}}>{tt("neu")}</span>}</div>
                 <div style={{fontSize:"var(--fs-xs)",color:kvFarbe(C.slate),marginTop:1}}>{tt("An")}: {(m.to||[]).map(nameOf).join(", ")}{(m.cc||[]).length?" · CC: "+(m.cc||[]).map(nameOf).join(", "):""}</div>
                 <div style={{whiteSpace:"pre-wrap",fontSize:"var(--fs-lg)",lineHeight:1.5,marginTop:3}}>{m.text}</div></div></div>
-          </div>);})}</div>:<Empty>{tt("Noch keine privaten Nachrichten.")}</Empty>}
+          </div>);})}</div>:<Empty schalterQuelle="state:dispomsgs">{tt("Noch keine privaten Nachrichten.")}</Empty>}
       </Sec>}
   </div>);
 }
@@ -21268,7 +21268,7 @@ function MaStunden({data,name,befund,onZuSchicht}){ // 22.10, ordre de Wilfrid (
       {seg==="tag"&&<>{proPlan.map(r=>(<div key={"p"+isoDay(r.date)} className="drow dim" data-testid="ma-stunden-tag-geplant"><span className="b" style={{minWidth:62}}>{dateLabel(r.date)}</span><span className="grow fns">{[...r.bst].join(" · ")}<span className="wchip">{tt("geplant")}</span></span><span className="mono">{fmtH(r.net)} h</span></div>))}{proTag.length?proTag.map(r=>(
         <div key={isoDay(r.date)} className="drow" role={onZuSchicht?"button":undefined} tabIndex={onZuSchicht?0:undefined} data-testid="ma-stunden-tag-zeile" title={onZuSchicht?tt("Im Plan öffnen, um die Zeiten zu korrigieren"):undefined} style={onZuSchicht?{cursor:"pointer"}:undefined} onClick={onZuSchicht?()=>onZuSchicht(r.ziel):undefined} onKeyDown={onZuSchicht?(ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();onZuSchicht(r.ziel);}}):undefined}><span className="b" style={{minWidth:62}}>{dateLabel(r.date)}</span>
           <span className="grow fns">{[...r.bst].join(" · ")}{r.abr?<span className="wchip amber" title={tt("Stunden vom Lohn-Manager abgerechnet")}>{tt("korrigiert")}</span>:r.ist?<span className="wchip green">{tt("Ist")}</span>:null}</span>
-          <span className="b mono">{fmtH(r.net)} h</span></div>)):<Empty>{tt("Noch keine Einsätze.")}</Empty>}</>}
+          <span className="b mono">{fmtH(r.net)} h</span></div>)):<Empty schalterQuelle="plan:week:*">{tt("Noch keine Einsätze.")}</Empty>}</>}
       {seg==="woche"&&(proWoche.length?proWoche.map(r=>(
         <div key={r.tag} className={"drow"+(r.n?"":" dim")}><span className="grow b">{r.label}</span>
           <span className="fns">{r.n} {tt("Einsätze")}{r.plan>0&&<span className="wchip">+{fmtH(r.plan)} h {tt("geplant")}</span>}</span>
@@ -21276,7 +21276,7 @@ function MaStunden({data,name,befund,onZuSchicht}){ // 22.10, ordre de Wilfrid (
       {seg==="monat"&&(proMonat.length?proMonat.map(r=>(
         <div key={r.mk} className="drow"><span className="grow b">{monthLabel(r.mk)}</span>
           <span className="fns">{r.n} {tt("Einsätze")}</span>
-          <span className="b mono">{fmtH(r.net)} h</span></div>)):<Empty>{tt("Noch keine Einsätze.")}</Empty>)}
+          <span className="b mono">{fmtH(r.net)} h</span></div>)):<Empty schalterQuelle="plan:week:*">{tt("Noch keine Einsätze.")}</Empty>)}
     </Sec>
     <Sec n="Q" t="NETTO-STUNDEN JE WOCHE" sub={`Geleistete Netto-Stunden (ohne Pausen) je Woche, ${zr.label} — erkennbar, ob Auslastung wächst oder fällt.`}>
       <div className="drow"><span className="grow b">{tt("Netto-Stunden")}</span><span className="b mono">{fmtH(qNet)} h</span></div>
@@ -21760,7 +21760,7 @@ export function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf
           {q.fileId&&<button className="linkbtn" onClick={()=>maAnsehen(q.fileId,q.name)}>👁 {tt("ansehen")}</button>}
             {/* 23.10 · Wortlaut : « ansehen » montre la piece ; il la telechargeait */}
           {!q.ausDokument&&<button className="edp-del" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();setQualis(qualisOhne(qualis,q.id));}}>{tt("×")}</button>}</div>);})
-        :<Empty>{tt("Noch keine Nachweise hinterlegt.")}</Empty>}
+        :<Empty schalterQuelle="state:qualis">{tt("Noch keine Nachweise hinterlegt.")}</Empty>}
       <div className="fin-form" style={{marginTop:10}}>
         <input className="inp" placeholder={tt("Bezeichnung (z. B. Sehtest G25)")} value={qn} {...nurLesenFeld} onChange={e=>setQn(e.target.value)}/>
         <DatumFeld className="inp" title={nurLesen?tt(MA_ANSICHT_SPERRWORT):tt("Ablaufdatum")} value={qd} readOnly={nurLesen} disabled={nurLesen} onChange={e=>setQd(e.target.value)}/>
