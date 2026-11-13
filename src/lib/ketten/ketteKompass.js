@@ -152,11 +152,11 @@ export function kettenLage(profil, ketten, opt = {}) {
   const p = txt(profil);
   const w = kettenSchritteWartend(ketten, opt);
   if (!Array.isArray(w)) return { gelesen: false, laeuft: null, wartetAufDich: [], wartetAufAndere: null };
-  const offen = ketten.filter((k) => k && !k.abgebrochen && txt(k.stand) !== "erledigt" && txt(k.stand) !== "abgebrochen");
+  const offen = ketten.filter((k) => k && !k.abgebrochen && txt(k.stand) !== "erledigt" && txt(k.stand) !== "abgebrochen"); const nichtLaeuft = vorbereitetNichtLaeuftAn() ? offen.filter(ohneJaUndOhneStart) : [];   // FAUTE-A2-partiels-14 (13.11, OUI M1 …4q8n) : sous EIN, un dossier sans aucun oui ni étape partie ne « läuft » pas
   const mir = w.filter((x) => x.fuer.includes(p));
   return {
     gelesen: true,
-    laeuft: offen.length,
+    laeuft: offen.length - nichtLaeuft.length, ...(vorbereitetNichtLaeuftAn() ? { vorbereitet: nichtLaeuft.length } : null),   // FAUTE-A2-partiels-14 : compté à part sous EIN ; sous AUS, l'objet d'avant
     wartetAufDich: mir.map((x) => ({ id: x.id, kette: x.kette, schritt: x.schritt, nr: x.nr, art: x.stand, seit: x.zeit || null, name: x.name, ungelesen: x.ungelesen })),
     wartetAufAndere: w.length - mir.length,
   };
@@ -164,3 +164,20 @@ export function kettenLage(profil, ketten, opt = {}) {
 
 // SMART CH8 · 12.11.2026 — import en fin de fichier (hissé).
 import { ERNEUERUNG_KETTEN } from "./erneuerung.js";
+
+// ============================================================
+//  13.11.2026 · FAUTE-A2-partiels-14 (OUI M1 …4q8n) — un dossier ouvert sans
+//  aucun oui ni étape partie n'offre pas « Kette abbrechen » (épinglé :
+//  fn-kette-abbrechen-wiederholen:120, GARDÉ) ; il restait « vorbereitet » et
+//  comptait pour toujours dans « läuft ». Interrupteur
+//  read_from["ketten.vorbereitet_nicht_laeuft"] = "an"
+//  (docs/schalter/ketten-vorbereitet-nicht-laeuft.md) : il compte à part
+//  (`vorbereitet`). Absent = AUS : la Lage d'avant, mot pour mot.
+// ============================================================
+import { schalterAn } from "../../data/backendFlag.js";
+export const VORBEREITET_NICHT_LAEUFT_SCHALTER = "ketten.vorbereitet_nicht_laeuft";
+function vorbereitetNichtLaeuftAn() { try { return schalterAn(VORBEREITET_NICHT_LAEUFT_SCHALTER); } catch { return false; } }
+function ohneJaUndOhneStart(k) {
+  const ss = Array.isArray(k && k.schritte) ? k.schritte : [];
+  return ss.every((s) => s && !s.freigabe && !s.ergebnis && (s.stand === "offen" || s.stand === "zu_genehmigen" || !s.stand));
+}
