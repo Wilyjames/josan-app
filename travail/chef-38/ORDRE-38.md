@@ -258,3 +258,10 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 - 10 · T07 Bußgeld @c1418bcfd5 (432370) : RENDU …d492, 0 sortie. Restes au GEL par le chef : drehbuch (kontrollen ① ⑦ : ligne « Grund ist Pflicht » décalée dans fuhrpark/repository.js), gate-sweep (liens ④ ⑩ : 4 portes neuves fuhrparkAbzug*), générés (WORTLAUT, ANKER, LIENS, LIENS-PLAN).
 - src/lib/echtzeitKarte.js est touché par T02, paie et T07 (régénéré par scripts/echtzeit-karte.mjs) → le RÉGÉNÉRER UNE FOIS au gel sur l'union, et comparer.
 - ANKER-APP-A-POSER.md : une seule régénération au gel, sur l'union (T07, T10, T42, a2-partiels, paie, smart-ki…).
+
+## Mise à jour 12:36Z
+- 11b · A2-sql mineures @1ca9669763 : nav37 RENDU (…w3ke) 62/63, 0 rouge neuf (seul p086 F1 = prod), 0 sortie → VERT COMPLET.
+- FAUTE-A2-droits-01 @9995e282a6 : rejoué au filtre officiel (…fzqe), 0 rouge neuf — tête DÉJÀ dans le 37 (e40a) : rien au 38 ; 185 nav en attente chez nav37 (pour le 37).
+- 16 · a2-durch : tête REMPLACÉE par m2/a2-durch-min4-1113 @9df936022b (min + min2 + min3 @6a976de877 + min4 02/03/04 ; aucune migration). 4 bis = suite entière 7140 : 10 rouges = 4 prod, 1 charge, 5 « de la chaîne » (kontrollen ① jour 2026-12-02, liens ⑦ ⑧) → régénération au gel ? (rouge kontrollen ① déjà vu par nav37c : M1 avait dit « aucun rouge n'entre » → question M1).
+  · Merge à blanc sur @e40a89899d : 11 conflits (rein.rouge.test.js, abschluss/logic.js, MaFuerDich.jsx, fuerDichAnsicht.js, durchfuehrung/repository.js, LohnBereich.jsx, maPlanLogik.js, warteschlange.js, src/lib/befehle.metier.js, src/lib/ketten/ketteKompass.js, src/lib/ketten/repository.js) : le porteur MERGE la tête du 37 dans sa branche.
+  · ⚠ touche src/lib (befehle.metier.js, ketten/ketteKompass.js, ketten/repository.js) : jeton ? (question M1).
