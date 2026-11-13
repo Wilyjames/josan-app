@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-11-13 02:55.
+Compile le 2026-11-13 10:25.
 
 ## Le compte
 
@@ -315,7 +315,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 153 | URLAUB ET KRANKSCHREIBUNG — LE SEUL CONTRAT VOLLZEIT Y A DROIT. | code | R4 | 3 | — |
 | 154 | ÜBERZEIT — TOUJOURS AU COMPTEUR, ET REPORTÉES AU MOIS SUIVANT. | code | R4 | 14 | — |
 | 155 | UNE FACTURE, UN CHANTIER, UNE SEULE AUTORITÉ. | code+dossier | R19 | 14 | R19 |
-| 156 | LA CLÔTURE SUIT LE MOIS CALENDAIRE. Le Monatsabschluss se fait | code | R5 | 1 | — |
+| 156 | LA CLÔTURE SUIT LE MOIS CALENDAIRE. Le Monatsabschluss se fait | code | R5 | 2 | — |
 | 157 | BÜRO — STANDARD, PUIS GRILLE. Deux choses, dans cet ordre. | code | R1 | 4 | — |
 | 158 | LE RÉGLAGE `ÜZ %` ET LA COLONNE `ÜZ` RESTENT — CE N'EST PAS DU | Revier seul | R1 | 0 | — |
 | 159 | LOHNART DATEV DES ZUSCHLÄGE — FIXES, SAISISSABLES, RANG PAR | code+dossier | R1 | 9 | R01 |
