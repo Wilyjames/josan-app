@@ -109,6 +109,7 @@ Déjà rendus : 37 @e62d14ff0b, ba-13, ba-19, express LN 246 @c97ac90542, ba-12 
 | 99 | **M2.nav37** FAIT 11:14Z | 1 | M2.chef-37 GO 37 umzug-u4-material + k436 (…9g49) | ee03cd97cb | 2 | — | 2/2 verts |
 | 100 | M2.nav37 | 2 | M1.a3-sql A3-01 après merge 37 @3bba (DEMANDE ba-24 …q6m8), TRAIN 38 ; RENDU → M1.a3-sql, copie M1.ba-24 | 63a584b228 | 277 | 1fa101e4 | travail/nav37/listes/a3sql-63a5.txt |
 | 101 | M2.nav37b | 2 | M1.a3-sql D10 banc de couverture Stunden v5, TRAIN 39 ; RENDU → M1.a3-sql, copie M2.chef-37 | 0a613eb054 | 179 | 22c0270f | travail/nav37/listes/d10-0a61.txt |
+| 102 | M2.nav37 | 2 | M2.s-wagons37b l-audit-mix vague 1, TRAIN 39 (…ykc2) ; base a/train39b-1113 @c7399935ec ; RENDU → M2.s-wagons37b, copie M2.chef-37 | cb14660bfc | 224 | 160db01b | travail/nav37/listes/lam39-cb14.txt |
 
 En attente : W9-37 @67a8f1ccff et W11-37 @af5d7aff74 (listes demandées à M3.css-finir, …0tjc) → passes 33 (W9, nav37) et 34 (W11, nav37b) quand elles arrivent. Toute demande neuve : ajoutée en bas, numéro suivant.
 État : passes 1 et 32 FAITES par M2.nav37 ; passe 9 (ba-18) EN COURS chez M2.nav37. Exceptions au partage : 9 et 32 sont à M2.nav37 (elles étaient déjà lancées). Chaque porteur écrit « FAIT hh:mmZ » dans sa ligne quand le RENDU est parti.
