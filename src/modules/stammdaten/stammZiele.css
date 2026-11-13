@@ -1,0 +1,19 @@
+/* M3.css-cibles (12.11.2026, wagon W5b-cibles-modules) — boutons de l'en-tête des Stammdaten (« Excel »
+   38 px de large) en TACTILE : bande soulignée qui défile, 18 px entre boutons
+   (refonte/szene.js:227) ; largeur visible inchangée, zone ::after de 44 px dans
+   l'écart.
+   Même geste, en TACTILE, pour le « summary » de l'avis des lacunes de fiche
+   (19 px de haut) et la croix × des lignes (.pause-row, et la cellule d'un
+   tableau .tbl : 32 × 32 en tablette ; styles.js:4823 ne la met à 44 qu'au
+   téléphone).
+   Bout de bande : la bande défile (overflow-x:auto) et rogne à son bord ; le
+   premier et le dernier bouton prennent 4 px vers le bord (la marge de la
+   bande) et le reste vers l'intérieur, dans l'écart de 18 px. */
+@media (pointer:coarse){
+ .shell .content .stamm-kopf>.rowbtns>button{position:relative}
+ .shell .content .stamm-kopf>.rowbtns>button::after{content:"";position:absolute;left:min(-1px,calc((100% - var(--tap,44px)) / 2 - .5px));right:min(-1px,calc((100% - var(--tap,44px)) / 2 - .5px));top:min(0px,calc((100% - var(--tap,44px)) / 2));bottom:min(0px,calc((100% - var(--tap,44px)) / 2))}
+ .shell .content .stamm-kopf>.rowbtns>button:first-child::after{left:-4px;right:min(-1px,calc(100% + 4px - var(--tap,44px) - .5px))}
+ .shell .content .stamm-kopf>.rowbtns>button:last-child::after{right:-4px;left:min(-1px,calc(100% + 4px - var(--tap,44px) - .5px))}
+ .shell .content .stamm-schirm .fiche-luecken>summary,.shell .content .stamm-schirm .pause-row .edp-del,.shell .content .stamm-schirm .tbl td>.edp-del{position:relative}
+ .shell .content .stamm-schirm .fiche-luecken>summary::after,.shell .content .stamm-schirm .pause-row .edp-del::after,.shell .content .stamm-schirm .tbl td>.edp-del::after{content:"";position:absolute;left:min(-1px,calc((100% - var(--tap,44px)) / 2 - .5px));right:min(-1px,calc((100% - var(--tap,44px)) / 2 - .5px));top:min(0px,calc((100% - var(--tap,44px)) / 2));bottom:min(0px,calc((100% - var(--tap,44px)) / 2))}
+}

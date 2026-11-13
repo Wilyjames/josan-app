@@ -34,9 +34,10 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { neuerMitarbeiterMitSpur as ficheMitSpur } from "../mitarbeiterAnlegen.js";   // K1-BAU-BANK6 : la fabrique de « + Mitarbeiter » depuis M16
+import { quelle } from "../../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const VW = readFileSync(new URL("../components/VerwaltungBereich.jsx", import.meta.url), "utf8");
-const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 
 // Le corps d'une fonction nommee, decoupe a l'accolade — les bancs de la
 // maison lisent le JSX comme un texte ; on evite qu'une regex attrape la
@@ -160,7 +161,7 @@ describe("S21 — faux rouge : le bouton de creation existe", () => {
     // l'appelle avec sa propre uid, son logEreignis et sa sperre. Le banc
     // lisait ces deux textes dans App.jsx : il les lit là où ils sont, et il
     // JOUE la fabrique au lieu de croire un commentaire.
-    expect(APP, "App.jsx importe la fabrique").toContain('import { neuerMitarbeiterMitSpur as ficheMitSpurAnlegen } from "../modules/verwaltung/mitarbeiterAnlegen.js";');
+    expect(APP, "l'écran Stammdaten importe la fabrique (RÉÉCRIT ET DÉCLARÉ : import mort d'App.jsx retiré après T36)").toContain('import { neuerMitarbeiterMitSpur as ficheMitSpurAnlegen } from "../verwaltung/mitarbeiterAnlegen.js";');
     expect(APP, "et sa fermeture l'appelle, avec sa uid, sa fonction standard et son journal")
       .toMatch(/const neuerMitarbeiterMitSpur=\(\)=>ficheMitSpurAnlegen\(\{sperre:stammNeueFiche,uid,standardFunktion,logEreignis\b/);
     const borne = [];

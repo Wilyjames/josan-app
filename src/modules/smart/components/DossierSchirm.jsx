@@ -47,6 +47,7 @@ import { DOSSIER_STAND, DOSSIER_STAND_WORT, dossierGesten,
   dossierAufschubBis, dossierMorgen } from "../../../lib/smart/dossierBestand.js";
 import { berlinZeit, berlinDatum } from "../../../lib/dates.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import VerbundenKnopf from "./VerbundenKnopf.jsx";   // PLAN SMART 12.11 · CH5
 
 /** Une section repliable. Fermée d'office quand elle n'a rien à montrer : on
  *  ne fait pas déplier une liste vide à quelqu'un qui cherche un fait.
@@ -293,6 +294,10 @@ function Entscheidungen({ akte }) {
 export default function DossierSchirm({
   dossier, onGehZu = null, akte = null, onGeste = null, traeger = null,
   onListe = null, mitKette = false, jetzt = undefined,
+  // PLAN SMART 12.11 · CH5 — le monde de la file et le profil, pour le volet
+  // « Verbunden » du dossier (AUS smart.verbunden_alle). Sans monde, pas de
+  // bouton : un volet tout « nicht gelesen » n'apprend rien.
+  verbundenWelt = null, profil = "",
 }) {
   // Le dossier n'a pas pu être lu : la page le dit, et distingue le dossier
   // CLOS (la tâche a quitté la file, ce qui est la fin normale) du reste.
@@ -537,6 +542,9 @@ export default function DossierSchirm({
             </ol>
           ) : <div className="ds-leer">{tt("Noch kein Eintrag zu diesem Dossier.")}</div>}
       </Teil>
+      {verbundenWelt && !!dossier.id && (
+        <VerbundenKnopf objekt={{ art: "dossier", id: dossier.id }} welt={verbundenWelt} profil={profil} onGehZu={onGehZu} />
+      )}
     </div>
   );
 }

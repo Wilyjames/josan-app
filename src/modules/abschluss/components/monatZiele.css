@@ -1,0 +1,18 @@
+/* M3.css-cibles-app (12.11.2026, wagon W7-cibles-app) — cibles tactiles ≥ 44 px (WCAG 2.5.8, ordre du propriétaire)
+   sur l'écran « Monat & Statistik » (view monat, MonatView) : les flèches ‹ › du
+   mois (.mp) font 34 × 34 en TACTILE au-dessus de 640 px (styles.js:963 ; la
+   maison ne les met à 44 qu'au téléphone, styles.js:4679).
+   MÊME GESTE que la coquille (navigation/zielZonen.css) : taille VISIBLE
+   inchangée, un ::after transparent étend la zone à --tap, inset
+   min(0, (100 % − 44 px) / 2). Il ne grandit que sous 44 px. Les deux flèches
+   sont séparées par le libellé du mois (≥ 100 px) : aucune zone ne touche
+   sa voisine.
+   Feuille chargée par MonatsAbschluss.jsx (que MonatView rend et qu'App.jsx
+   importe statiquement) ; portée limitée à .co-monat : le Lohn-Monat (.mp de
+   LohnBereich) n'est pas touché. */
+@media (pointer:coarse){
+ .shell .content .co-monat .mp>button{position:relative}
+ .shell .content .co-monat .mp>button::after{content:"";position:absolute;
+  left:min(-1px,calc((100% - var(--tap,44px)) / 2 - 1.5px));right:min(-1px,calc((100% - var(--tap,44px)) / 2 - 1.5px));
+  top:min(0px,calc((100% - var(--tap,44px)) / 2));bottom:min(0px,calc((100% - var(--tap,44px)) / 2))}
+}

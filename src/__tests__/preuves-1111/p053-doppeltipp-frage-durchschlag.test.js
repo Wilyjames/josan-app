@@ -17,7 +17,7 @@ import process from "node:process";
 import { css } from "../../styles.js";
 
 const ROOT = process.cwd();
-const PFAD = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && existsSync(p));
+const PFAD = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell"].find((p) => p && existsSync(p));   // M2 12.11 : CHROME_PATH d abord, sinon le headless-shell ; plus jamais le chrome complet (qui appelle Google)
 let browser = null; let page = null; let grund = ""; let tmp = null; let js = ""; let bauFehler = ""; const seitenFehler = [];
 
 beforeAll(async () => {

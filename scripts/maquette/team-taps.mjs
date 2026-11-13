@@ -35,7 +35,8 @@
 // Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=fondu | bande | jd | voile | akte | iso | push40 | fondu36 | pollmeta | termin | avfarbe | avkontrast | rfkomm | recette | rowmenu | vollbild | vollbildtitel | umbenennen | railweg | profil | k1 | k2 | k2b | k3 | k4 | k4b | css1 | css3 | css4 | css5 | t6 | t7 | t1 | t3 | kopf | n1 | n2 | av | e9 | e10 | e16 | u1 | titel | kontrast | u2 | u3 | wand | k10 | k10u1 | k10u3 | k10av | e8l | anf1 | anf2 | anf3 | tap44 | prem1 | prem2 | prem3 | prem4 | prem5 | n4 | qr44 | kopfbureau.
 //   t6 : un 🔍 sans action dans l'en-tête du fil et un chevron sans action dans la 1re ligne (l'état d'avant B6/B9).
 // Usage : node scripts/maquette/team-taps.mjs [sortie.json]   → code 0 = tout vert.
-import { chromium } from "playwright";
+import "../sondes-garde/nur-vitest.cjs";   // 12.11 · sondes-garde : refuse hors vitest / garde / piège (M3 …bets)
+import { chromium } from "../lib/playwright-garde.mjs";
 import { KONTRAST_JS } from "./team-kontrast.mjs";
 import { spawn } from "node:child_process";
 import fs from "node:fs";
@@ -71,8 +72,8 @@ const MUT_CSS = {
   e10: "#komm-maquette.teamapp #rail .rb:not(.sm){border-width:0!important}",
   k2b: "@media (max-height:520px){.content:has(#komm-maquette .app[data-view=\"thread\"])>.zentrale{display:flex!important}body [data-anker=\"josan-knopf\"]{display:flex!important}}",
 };
-const PORT = 5197, BASE = `http://127.0.0.1:${PORT}`;
-const vite = spawn("npx", ["vite", "--port", String(PORT), "--host", "127.0.0.1", "--strictPort"], { cwd: ROOT, stdio: "ignore" });
+const PORT = 5197, BASE = process.env.SONDE_BASIS || `http://127.0.0.1:${PORT}`;   // sondes-garde : le serveur vient du lanceur
+const vite = process.env.SONDE_BASIS ? { kill() {} } : spawn("npx", ["vite", "--port", String(PORT), "--host", "127.0.0.1", "--strictPort"], { cwd: ROOT, stdio: "ignore" });   // sondes-garde : pas de vite enfant sous le lanceur
 for (let i = 0; i < 120; i++) { try { if ((await fetch(BASE + "/")).ok) break; } catch { /* pas encore */ } await new Promise((r) => setTimeout(r, 500)); }
 const browser = await chromium.launch();
 const klick = async (pa, a) => { const t = await pa.$(`[data-anker="${a}"]`); if (t) { await t.evaluate((e) => e.click()); await pa.waitForTimeout(500); } };

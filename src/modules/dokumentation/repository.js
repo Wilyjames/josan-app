@@ -614,7 +614,7 @@ async function wochenLesen(spanne, { rueckstandTage = 0 } = {}) {
   // PR-verw-l-02 / S-INDEX-09 (11.11.2026) : par lots de 60, une lecture groupée par lot (planung.js#wochenLesen), plus une semaine après l'autre ;
   // sans porte groupée, les semaines en parallèle. Une semaine illisible rend null et manque ici, comme avant ; un lot entier tombé manque de même.
   const gruppe = typeof wochenGruppe === "function" ? wochenGruppe : (ts) => Promise.all(ts.map((t) => planungRepository.readWeek(t, { basis: false }).catch(() => null)));
-  for (let i = 0; i < gewaehlt.length; i += 60) for (const w of await gruppe(gewaehlt.slice(i, i + 60), { basis: false }).catch(() => [])) if (w) weeks.push(w);
+  const merk = wochenMerkAktiv(); if (merk) { await wochenMerkFuellen(merk, gewaehlt, gruppe); for (const t of gewaehlt) { const w = merk.get(t); if (w) weeks.push(w); } } else for (let i = 0; i < gewaehlt.length; i += 60) for (const w of await gruppe(gewaehlt.slice(i, i + 60), { basis: false }).catch(() => [])) if (w) weeks.push(w);   // S-CHANTIER pd-08 (b) : dans un livre composé, chaque semaine se lit UNE fois (fin de fichier)
   return weeks;
 }
 
@@ -1043,12 +1043,12 @@ const _dokumentationRepositoryRoh = {
       // illisible SE NOMME »). On la tient ici aussi : la chute entre dans
       // `fehlend`, et le livre rend une page « nicht verfuegbar » pour cette
       // Abteilung, avec le motif.
-      const fehlend = [];
+      const fehlend = []; const wochenMerk = new Map();   // S-CHANTIER pd-08 (b) : les semaines du plan lues pour une Abteilung servent aux suivantes (fin de fichier)
       for (const a of ABTEILUNGEN) {
         if (a.id === abteilungId || (BUECHER[a.id] && BUECHER[a.id].zusammengesetzt)) continue;
         if (teile && !teile.includes(a.id)) continue;
         try {
-          const r = await this.zusammenstellen({ abteilungId: a.id, art, datum, drole, akteur, schreibRechte, jetzt, fokus, teilVon: abteilungId });
+          const r = await mitWochenMerk(wochenMerk, () => this.zusammenstellen({ abteilungId: a.id, art, datum, drole, akteur, schreibRechte, jetzt, fokus, teilVon: abteilungId }));
           buecher[a.id] = r.buch; labels[a.id] = a.label;
           buecherOhne[a.id] = r.buchOhneBetraege || r.buch;
           if (r.buchOhneBetraege) hatBetraege = true;
@@ -1618,3 +1618,29 @@ export const bilderBlockFuerTest = bilderBlockFuer;
  *  mesurés sans l'écran — le banc quelle-fehlt-lesematrix lit `notation` tel
  *  que le livre le reçoit (Einsatzleitung, Koordination). */
 export const LESER_FUER_TEST = LESER;
+
+// ============================================================
+//  S-CHANTIER pd-08 (b) (12.11.2026, M1.ba-13) — LE LIVRE COMPOSÉ LIT CHAQUE SEMAINE DU PLAN UNE FOIS.
+//  L'Unternehmensbuch (et la Mitarbeiter-Chronik) se compose Abteilung après Abteilung (`zusammenstellen`,
+//  `teilVon`) ; chaque livre relisait par `wochenLesen` les semaines de SA période — les mêmes semaines,
+//  relues d'Abteilung en Abteilung. Pendant la composition d'un livre composé, `wochenLesen` passe par une
+//  mémoire { tag → semaine } : une semaine lue pour une Abteilung est rendue telle quelle aux suivantes,
+//  seules les semaines encore absentes partent (par lots de 60, la même porte groupée). Chaque livre reçoit
+//  EXACTEMENT les semaines de sa période, comme avant ; une semaine illisible reste absente, comme avant.
+//  La mémoire vit le temps d'une composition (`mitWochenMerk` la pose et la retire, finally).
+//  En fin de fichier : ce fichier est cité par numéro de ligne.
+// ============================================================
+let _wochenMerk = null;
+function wochenMerkAktiv() { return _wochenMerk; }
+async function mitWochenMerk(merk, fn) {
+  const vorher = _wochenMerk; _wochenMerk = merk;
+  try { return await fn(); } finally { _wochenMerk = vorher; }
+}
+async function wochenMerkFuellen(merk, tags, gruppe) {
+  const fehlen = tags.filter((t) => !merk.has(t));
+  for (let i = 0; i < fehlen.length; i += 60) {
+    const teil = fehlen.slice(i, i + 60);
+    const r = await gruppe(teil, { basis: false }).catch(() => []);
+    teil.forEach((t, j) => merk.set(t, (Array.isArray(r) && r[j]) || null));
+  }
+}

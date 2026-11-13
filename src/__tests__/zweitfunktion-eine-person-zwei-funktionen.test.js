@@ -40,6 +40,7 @@ import { leereZelle, leereZeile, darfEingeplantWerden, planungsKontext, zellenEn
 import { weekToRows, rowsToWeek } from "../data/repositories/planung.js";
 import { nachweisMonat } from "../modules/lohn/nachweis.js";
 import { berechneLohnMonat } from "../modules/lohn/logic.js";
+import { quelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const lire = (p) => fs.readFileSync(path.resolve(process.cwd(), p), "utf8");
 
@@ -321,7 +322,7 @@ describe("⑩ Sakra et PSA regardent les deux fonctions", () => {
 });
 
 describe("⑪ l'écran — un seul menu, les paires en bas, court dans la carte", () => {
-  const APP = lire("src/legacy/App.jsx");
+  const APP = quelle();
   const STYLES = lire("src/styles.js");
   const AKTIONEN = lire("src/modules/verlauf/aktionen.js");
   it("le menu du Kasten porte la paire comme valeur et les paires réglées en optgroup ; plus de sous-menu", () => {

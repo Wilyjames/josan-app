@@ -30,7 +30,7 @@ import { lohnVoll, zuschlaegeFuer, statusWirkung, lohnStamm, kategorienLohn, gel
 import { gleicherName, namensSchluessel } from "../../lib/format.js";
 import { zuschlaegeErlaubt, vmaVertragErlaubt } from "../../lib/vertrag.js"; import { lnAbgleichGilt } from "../../lib/lnAbgleich.js"; import { vmaAussendienstSatz } from "../../lib/lnOptimierung.js";   // 09.11.2026 · LN-OPTIMIERUNG ⑦
 import { isoDay, dateLabel, monthKey, monthLabel, isoWeek } from "../../lib/dates.js";
-import { wochenStatus, schichtEnde } from "../bestaetigung/logic.js";
+import { wochenStatus, schichtEnde } from "../bestaetigung/logic.js"; import { confKartenDerPaie, zweiRichterAbweichung } from "./bestaetigtRichter.js";   // DÉFAUT 1 (12.11) : deux juges de « bestätigt », lohn:bestaetigt_ein_richter
 // n°231 : les portes d'export ne recalculent pas la clôture, elles la LISENT
 // là où l'écran la lit. Une seule autorité pour un fait critique.
 import { abschlussVermerk, VERMERK_SPALTEN, vermerkFelder } from "../abschluss/logic.js";
@@ -42,6 +42,7 @@ import { ABZUG_LOHNARTEN, VMA_LOHNART, VMA_BEZEICHNUNG, MINDEST_LOHNART, MINDEST
 // `leser.js` est PUR : il n'ouvre ni magasin, ni réseau, ni React — ce fichier
 // reste exactement aussi calculable qu'avant.
 import { karteOder } from "../zeitbefund/leser.js";
+import { minijobBaustelleMindest } from "./minijobMindest.js";   // T47 d)
 
 // ---------- Arrondi ----------
 // n°482 : une seule écriture de l'arrondi dans la maison (`lib/format.js`).
@@ -163,7 +164,7 @@ export function monateVerfuegbar(einsaetze) {
 //     bestätigt ». Fusionne wochenStatus de TOUTES les semaines.
 // ============================================================
 export function statusMapAlle(data, conf, conf2) {
-  const map = new Map();
+  const map = new Map(); [conf, conf2] = confKartenDerPaie(conf, conf2);   // DÉFAUT 1 · É4 : AN, les mêmes clés que la porte TOR
   for (const w of (data && data.weeks) || []) {
     const m = wochenStatus(w, conf, conf2);
     for (const [id, st] of m) map.set(id, st);
@@ -1798,7 +1799,7 @@ export function mindestJeTag(rows, { name = "", sonderfaelle = undefined, sd = n
         && (!MINDEST_NUR_BAUSTELLE || !mindestZeileIstBuero(r))) gearbeitet[tag] = true;   // j1r1 : seule une Schicht de CHANTIER ouvre le plancher
   }
   const tage = []; let minuten = 0, eur = 0, sonder = 0;
-  const minijob = MINDEST_OHNE_MINIJOB && mindestIstMinijob(sd, name);   // j1r1 : contrat geringfügig — pas de plancher tant que Wilfrid n'a pas tranché
+  const minijob = mindestOhneMinijob() && mindestIstMinijob(sd, name);   // T47 d) : AN (lohn:minijob_baustelle_mindest), le Minijob de chantier a le plancher ; AUS, la garde j1r1 d'aujourd'hui (contrat geringfügig sans plancher)
   for (const tag of Object.keys(jeTag).sort()) {
     // Le plancher est DATÉ (MINDEST_PFLICHT_AB) : une journée d'avant l'ordre
     // garde la paie d'avant — un mois déjà payé ne se réécrit pas.
@@ -1978,12 +1979,12 @@ export function fremdeBestaetigungenJeWoche(weeks = [], einsaetze = [], conf = {
     return schluessel.filter((k) => k.startsWith(vor) && !namen[wi].has(k.slice(vor.length))).length;
   });
 }
-export function bestaetigungsStandImMonat({ einsaetze = [], monat, fremdJeWoche = [] } = {}) {
+export function bestaetigungsStandImMonat({ einsaetze = [], monat, fremdJeWoche = [], konfig = null, statusMap = null } = {}) {   // DÉFAUT 1 : `abweichung` = au planning bestätigt, à la paie non (zweiRichterAbweichung)
   const im = (einsaetze || []).filter((e) => e && e.date && monthKey(e.date) === monat);
   const wochen = new Set(im.map((e) => e.wi));
   let fremd = 0;
   for (const wi of wochen) fremd += +(fremdJeWoche || [])[wi] || 0;
-  return { unbestaetigt: im.filter((e) => e.unbestaetigt).length, fremd };
+  const K = konfig ? normLohnKonfig(konfig) : null; return { unbestaetigt: im.filter((e) => e.unbestaetigt).length, fremd, ...(K ? { abweichung: im.filter((e) => zweiRichterAbweichung(e, K, statusMap)).length } : {}) };
 }
 
 // ============================================================
@@ -2047,6 +2048,8 @@ export const LOHN_MANAGER_IST_VOR_BODEN = true;
 //    36/40 h exactement. Pas de plancher pour un contrat geringfügig tant que Wilfrid n'a pas tranché.
 export const MINDEST_NUR_BAUSTELLE = true;
 export const MINDEST_OHNE_MINIJOB = true;
+/** T47 d) (propriétaire 12.11 13:00Z) : la garde Minijob ne vaut que sous AUS de `lohn:minijob_baustelle_mindest` (minijobMindest.js). */
+export const mindestOhneMinijob = () => MINDEST_OHNE_MINIJOB && !minijobBaustelleMindest();
 export const MINDEST_BUERO_CODE = "999";
 /** Une ligne de Büro (code de fonction 999), lue du plan, de la ligne ou du Nachweis. */
 export function mindestZeileIstBuero(r) {
