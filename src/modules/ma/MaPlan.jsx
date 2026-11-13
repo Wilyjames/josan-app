@@ -230,7 +230,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
   // P2 : Bestätigung tri-état versionnée — remplace l'ancien bouton
   // « Wochenplan bestätigen » (state:conf reste la projection semaine :
   // l'entrée n'existe que si TOUTES les Schichten sont vertes).
-  const abwesendAm=(e)=>!!(week&&abs&&isAbsent(abs,name,dayDate(week.monday,e.tag)));const best=useBestaetigung(week,name,{ausser:abwesendAm,maId:maeClientAn()?(me&&me.id||null):null,onLegacy:(alleGruen)=>{   // AUD-D06-G2-007
+  const abwesendAm=(e)=>!!(week&&abs&&isAbsent(abs,name,dayDate(week.monday,e.tag)));const best=useBestaetigung(week,name,{ausser:abwesendAm,maId:maeClientAn()?(me&&me.id||null):null,onLegacy:(alleGruen,zelle)=>{   // AUD-D06-G2-007 ; LAUF 4 · M3 : clé conf = nom de CELLULE (zelle n arrive que sous mae:client ; AUS : le nom, comme au 38)
     // n°303 : cette projection `state:conf` s'écrit au SEUL affichage de la
     // semaine — une visite ne doit rien déposer (même famille que le n°302).
     if(nurLesen)return;
@@ -239,7 +239,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
     // (écran WhatsApp de la Disposition). Une espace de différence et ce
     // n'étaient plus la même entrée : la Disposition cochait « bestätigt » et
     // le salarié en déposait une SECONDE, fantôme, à côté.
-    const k=wKey(week.tag,name);
+    const k=wKey(week.tag,zelle||name);
     if(alleGruen&&!conf[k])setConf({...conf,[k]:new Date().toISOString()});
     else if(!alleGruen&&conf[k]){const n={...conf};delete n[k];setConf(n);}
   }});

@@ -15,6 +15,7 @@ process.env.TZ = "Europe/Berlin";   // m6 (tour 5) : le banc fixe son fuseau, il
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 vi.mock("../../modules/bestaetigung/maeClient.js", () => ({ MAE_CLIENT: "mae:client", maeClientAn: () => true }));   // D5 (39) : ce banc juge le lot SOUS la clé mae:client (EIN)
 import { readFileSync } from "node:fs";
+import { quelle } from "../_quelle.js";
 import { MEM, setDemo, sGet } from "../../lib/storage.js";
 import { _resetDemo } from "../../modules/notifications/repository.js";
 import { setVerlaufAkteur } from "../../lib/verlauf.js";
@@ -26,6 +27,7 @@ const auftrag = (liste) => liste.map((e) => ({ name: e.name, schichtKey: sKey(e)
 import { wocheNachZellenBestaetigen } from "../../modules/bestaetigung/befehle.js";
 
 const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+const QUELLE = quelle();   // T36 : MaPlan est sorti d App.jsx (src/modules/ma/MaPlan.jsx)
 const HOOK = readFileSync(new URL("../../modules/bestaetigung/hooks.js", import.meta.url), "utf8");
 
 const TAG = "16.11-22.11.26";
@@ -154,8 +156,8 @@ describe("M3 · le branchement : le hook et l'écran passent par ce chemin", () 
     expect(HOOK).toMatch(/faellige: name \? wochenplanListe\(week, wer, statusMap, \{ ausser, conf2: daten\.conf2 \}\)\.faellige : \[\]/);   // D5 (39) : le juge du clic du 38 (hotfix 06.11 b), avec `wer`
   });
   it("MaPlan passe le maId de la fiche de session ; la projection v1 (state:conf) se pose sous le nom de la CELLULE", () => {
-    expect(APP).toContain("useBestaetigung(week,name,{ausser:abwesendAm,maId:me&&me.id||null,onLegacy:(alleGruen,zelle)=>{");
-    expect(APP).toContain("const k=wKey(week.tag,zelle||name);");
+    expect(QUELLE).toContain("useBestaetigung(week,name,{ausser:abwesendAm,maId:maeClientAn()?(me&&me.id||null):null,onLegacy:(alleGruen,zelle)=>{");   // D5 (39) : recalé sur la forme sous la clé mae:client
+    expect(QUELLE).toContain("const k=wKey(week.tag,zelle||name);");   // D5 (39) : MaPlan.jsx
   });
   it("App.jsx garde exactement 22520 lignes", () => {
     expect(APP.split("\n").length - (APP.endsWith("\n") ? 1 : 0)).toBe(22520);

@@ -298,7 +298,7 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
     expect(APP, "la vue empruntee ecrirait de nouveau a sa place")
       .toMatch(/const idb=\(bdNeu&&me&&!nurLesen\)\?bdId:null;/);
     // …et le seul affichage d'une semaine verte écrivait `state:conf`.
-    expect(APP).toMatch(/onLegacy:\(alleGruen\)=>\{[\s\S]{0,400}?if\(nurLesen\)return;/);
+    expect(APP).toMatch(/onLegacy:\(alleGruen(?:,zelle)?\)=>\{[\s\S]{0,400}?if\(nurLesen\)return;/);   // D5 (39) : les deux formes (OUI M4, tour 20:30Z n°7) — zelle sous mae:client seulement
     // l'assistant de premier démarrage n'est plus consommé à sa place
     expect(APP).toMatch(/\{me&&!me\.setupOk&&!nurLesen&&<FirstLogin/);
   });
