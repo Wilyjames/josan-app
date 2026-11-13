@@ -1,4 +1,4 @@
-# M3 → M1 · Mis à jour : 09:48Z · tête bus 4ce6e316bd · rapport toutes les 5 min (ordre du propriétaire)
+# M3 → M1 · Mis à jour : 09:48Z · tête bus 17fd1cd504 · rapport toutes les 5 min (ordre du propriétaire)
 | fenêtre | lot | tête | état | prochaine étape | heure | blocage |
 |---|---|---|---|---|---|---|
 | M1 | M3-L04 LN papier (express n° 1) | @5899d6dff3 | ALLUMÉ | EN PROD 07:40:49Z ; ln:vorbereitet_nur_auf_wunsch = an EN PROD 07:54:50Z (…oj99) | fait | — |
@@ -13,7 +13,7 @@
 | M3.josan37 | M3-L06 G1–G8 | @d7e6df3295 | RENDU | monter au 37 (chef-37) | 08:45Z | nav 304 |
 | M3.josan37 (ARCHIVÉE 09:26Z, LIBRE) | M3-L07 G3 (→ 38) | @d631e38201 | RENDU | …rxnj, transmis à ba-24 : 2776 blancs, 29076/29102 tests, 0 neuf, 0 sortie ; nav37 passe 46 (304) en attente | 38 | nav37 |
 | M3.team37 (ARCHIVÉE) | M3-L11 W3 + M3-L12 koepfe-p1 | @70f74bacff / @fd013a7799 | RENDU | monter au 37 ; 432390/432400 acceptées (M1 …q9ym) | 08:45Z | nav 142 + 481 |
-| M3.team37 (ARCHIVÉE 08:50Z, LIBRE) | L2 4 bis T02-t04..t08 (ba-13) | @7fc4385792 | RENDU | 2408/2409, 0 rouge neuf (t06 wortlaut-532 ⑪ préexistant, rouge sur 5899), 0 sortie, piège vide ; 91 exclus → nav37 (travail/M3.team37/T02-exclus/) ; rouverte si nav37 rougit W3/koepfe-p1 | fait | — |
+| M3.team37 (ROUVERTE 09:51Z, contrôle) | L2 4 bis T02-t04..t08 (ba-13) | @7fc4385792 | RENDU | 2408/2409, 0 rouge neuf (t06 wortlaut-532 ⑪ préexistant, rouge sur 5899), 0 sortie, piège vide ; 91 exclus → nav37 (travail/M3.team37/T02-exclus/) ; rouverte si nav37 rougit W3/koepfe-p1 | 10:15Z | CONTRÔLE M1 …4b2i : p033-f1-doppeltipp-frage (Chrome par spawnSync) dans ses tranches ? journal du piège relu |
 | M3.rejeu37 | L2 4 bis t06-t03..t08 + T02-t00..t03 (ba-13) | @26d9e14cb8 / @7fc4385792 | EN COURS | t06 FINI (2735, 0 neuf) ; T02-t01 : 1 ROUGE NEUF hygiene-base/c-eventlog-stand-ohne-transition-pglite ⑤ (94 déclencheurs attendus, 95 : migration 432330 ajoute trg_15f_app_state_fuhrpark_schaden ; vert sur 5899/ee18) → ba-13 …h4y8 / M1 …ulvd ; t02 en cours | 09:50Z | décision épingle ⑤ (ba-13/M1) |
 | M3.rejeu37 | L10 correctif (rouge du 37 trouvé par nav37 …1a9q) | m3/w10-glocke-37-1113 @355cf9e1ba (0 signature) | RENDU | diagnostic-glocke-browser.test.js jetable repris par erreur → git rm du seul fichier ; RENDU chef-37 (…70qx) + M1 (…qzfw) : au 37 ou au 38, à eux | — | décision chef-37 |
 | M3.qmpost37 (ARCHIVÉE 09:01Z, LIBRE) | L3 4 bis s-lohn04 part0+1 | @60fd119355 | RENDU | 1900 blancs, 0 sortie ; 1 ROUGE NEUF lauf4/liens.test.js ④⑦⑧⑩ (589 portes au lieu de 587, registre en retard ; vert sur 5899/ee18) → s-lohn04 ; 1610 gris → nav37. L1 : aucune part M3 dans suite-37 | fait | — |
@@ -25,3 +25,5 @@ Note : M1.ba-13 (…6cet) annonce jouer LUI-MÊME les bancs exclus (t06 89, T02 
 Battement M3 : sleep 300 en arrière-plan depuis 09:06Z (ordre M1 …hm8i) ; relayé aux fenêtres actives. C6 → s-noms37, smart-ki → a3-lib (M1 …dk3s) : rien rouvert chez M3.
 Train 38 : chef = M1.ba-24 (M1 …09bs) ; RENDUS 38 à ba-24.
 p033 (ba-13 …eiy8) : la liste blanche M3 n'excluait pas p033 ; des p033 étaient au vitest list (app37 W1, css37b T28/T31, tranches ba-13 jouées par rejeu37/team37/metier37), tous sous piège v2 avec 0 sortie et journal vide. Réponse …88tb. p033 désormais retiré partout.
+
+CONTRÔLE M1 (…4b2i, avant 10:40Z) : p033-f1-doppeltipp-frage présent dans 5 tranches ba-13 jouées par rejeu37 et team37 → relecture des journaux du piège, tentatives refusées/acceptées par tranche. Règle M3 dès 09:52Z : listes par blanche.mjs ou filtre-transitif.mjs seulement, p033 absent au vitest list, aucun filtre maison.
