@@ -2,7 +2,8 @@
 // La cloche « Kraftstoff über der Wochenschätzung » posée par le SERVEUR, plus seulement par l'écran.
 // Le noyau est kern.js (JS pur, partagé avec le banc src/__tests__/t40/ks-schaetz-waechter-tor-pglite.test.js).
 //
-// ÉTAT : porte AUS seulement. Les sources ne sont pas branchées (BLOQUÉ, bus …b1pw) : sous AN, rien n'est écrit.
+// ÉTAT : porte AUS ; 2 sources sur 8 prêtes (kvQuelle.js : unterkunft, distanz/matrix, banc d'égalité vert). Les 6 autres
+// attendent le OUI de M4 (normaliseurs à extraire, bus …b1pw) : quellenBauen n'est pas posé, sous AN rien n'est écrit.
 // PAS D'HORLOGE NI DE HMAC ici (étape 6, pas commencée). En attendant, seul un appel portant la clé service
 // (Authorization: Bearer <SUPABASE_SERVICE_ROLE_KEY>, injectée par la plateforme) est servi ; tout autre → 401.
 // DÉPLOIEMENT : M4 seulement, staging d'abord. Jamais par le lot.

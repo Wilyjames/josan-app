@@ -19,6 +19,9 @@ const WURZELN = [
   "src/modules/kraftstoff/wegToleranz.js",
   "src/lib/lohn.js",
   "src/lib/woche.js",
+  // T40 e5 (M3.t40e5) : l'edge elle-même — son noyau et sa lecture KV (qui importe kvTabellenLesen.js → kvLeseQuellen.js).
+  "supabase/functions/ks-schaetz-waechter/kern.js",
+  "supabase/functions/ks-schaetz-waechter/kvQuelle.js",
 ];
 const VERBOTEN = [
   "src/lib/storage.js", "src/data/backendFlag.js", "src/data/queryClient.js", "src/supabase.js",

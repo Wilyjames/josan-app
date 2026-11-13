@@ -49,13 +49,16 @@ update public.app_config set value = value - 'kraftstoff:alarm_server' where key
 | Fichier | Rôle |
 |---|---|
 | `supabase/functions/ks-schaetz-waechter/kern.js` | Noyau JS pur, sans import, partagé par l'edge et le banc. Lit `read_from` d'abord. Sous AN : sources → `schaetzLauf.js` → rpc `ks_schaetz_glocken_fuehren`. |
+| `supabase/functions/ks-schaetz-waechter/kvQuelle.js` | Lit une clé KV comme l'app : porte `kv_tabellen_lesen` si `read_from["kvs:<d>"]` vaut dual/tables (même `leseModusFuer`), sinon app_state. Sources prêtes : unterkunft, distanz/matrix. |
 | `supabase/functions/ks-schaetz-waechter/index.ts` | Deno. POST seulement, clé service seulement (sinon 401). Pas d'horloge ni de HMAC : c'est l'étape 6. |
 
 **État au 13.11** : seule la porte est écrite. Les **sources ne sont pas branchées** (BLOQUÉ, bus …b1pw), car 5 normaliseurs sur 8 sont enfermés dans des fichiers qui tirent le navigateur. Sous AN, l'edge rend `{"aus":false,"bereit":false}` et **n'écrit rien**.
 
 **Ordre pour allumer (inchangé, complété)** : migration 402140 posée → sources branchées + banc d'égalité vert → étape 6 (pg_cron + HMAC, migration réservée 20261113431430, OUI M4) → déploiement par M4 (staging, puis prod) → FAUTE VerbrauchWoche.jsx:236 → AN au staging, puis en prod.
 
-**Banc** : `src/__tests__/t40/ks-schaetz-waechter-tor-pglite.test.js`, 6/6 sous le piège, 0 sortie.
+**Différence déclarée** : sans compte (clé service), la porte `kv_tabellen_lesen` refuse la clé (`verweigert`, mesuré sur PGlite). L'edge relit alors app_state, qui reste l'écrivain.
+
+**Bancs** : `ks-schaetz-waechter-kv-gleich-pglite.test.js` 9/9 (l'edge et les vrais repositories, même monde, 5 mondes × 5 cartes). Et `src/__tests__/t40/ks-schaetz-waechter-tor-pglite.test.js`, 6/6 sous le piège, 0 sortie.
 - ① même interrupteur que l'app (12 cartes, illisible compris) ;
 - ② AUS = une seule lecture ;
 - ③ AN sans sources = rien d'écrit ;
