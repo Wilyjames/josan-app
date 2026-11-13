@@ -131,3 +131,7 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 - A2-droits-03 p.2 @124cebf467 : OUI écrit de M2.s-lib37 reçu (…scwu, 31/31 lecteurs de rechteKatalog). Montable au 38 (après la FILE-38 d'A.mig). Remarque non bloquante : le porteur note dans la fiche du schalter que le label « — ohne Wirkung » s'affiche dès la pose.
 - A2-sql mineures (11b) : les 63 nav n'ont PAS été joués (passe 24 de nav37 marquée FAIT par erreur) ; redemandés par a2-sql (…awfw) sur @1ca9669763. Toujours en attente.
 - a/train37-1113 : toujours @c499ae7dcf.
+
+## Mise à jour 09:50Z
+- A2-droits-03 p.2 : tête neuve m2/s-droits03b-38-1113 @65cbbb9188 (docs seul depuis 124cebf467 ; 432540 md5 edb334ce inchangée). Merge à blanc propre sur @c499ae7dcf. Nav : liste wi40 (469) chez nav37.
+- s-wagons37b : déclaration de filtre maison (…fo5n, 0 sortie). RENDU ca94 tient : 1938 node officiels (blanche) joués, 0 p033 ; +8 nav à nav37. verw-c relancé sur la liste officielle (RENDU ≈ 13:00Z).
