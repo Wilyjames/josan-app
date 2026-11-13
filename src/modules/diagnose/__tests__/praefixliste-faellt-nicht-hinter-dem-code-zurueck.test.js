@@ -184,7 +184,6 @@ const DYNAMISCHE_STELLEN = [
   //    les retirer en fin de session ; il n'en crée pas.
   "AuthGate.jsx  k",
   "legacy/App.jsx  droleKey",
-  "legacy/App.jsx  k",
   "lib/assistent/gedaechtnis.js  key",
   // 28.10.2026 — R3.4 Perf (planFolgenAufGeraet) : « josan:planfolger:geraet:<wer> »,
   //  préfixe admis, une signature par personne sur CET appareil — lu, sain.
@@ -235,6 +234,10 @@ const DYNAMISCHE_STELLEN = [
   //  bestaetigung/logic.js (uhrzeitMarkeGesehen / uhrzeitMarkeQuittieren, posée
   //  au seul geste « Verstanden ») ; elle porte en plus le nom — relu, même préfixe.
   "modules/bestaetigung/logic.js  marke.schluessel",
+  // 13.11.2026 (T36 W1, train 37) : ce n'est PAS une clé neuve. C'est le `k` de « legacy/App.jsx  k » (inscrit le 08.10),
+  //  le vidage du cache de l'écran Speicher, qui balaie des clés DÉJÀ présentes (wirdVomCacheGeleert) : il a suivi
+  //  SpeicherView dans modules/dateien/SpeicherView.jsx, texte identique (E1). Même accès, même lecture — lu, sain.
+  "modules/dateien/SpeicherView.jsx  k",
   // 06.11.2026 (K3/wiedervorlage-t4) : `zurueckKey()` vaut « josan.datencenter.zurueckgestellt.<drole|ohne-profil> »,
   //  et `lies(k)` ne reçoit que lui ou ZURUECK_KEY — préfixe admis « josan.datencenter. » — lu, sain.
   "modules/datencenter/zurueckstellung.js  k",
