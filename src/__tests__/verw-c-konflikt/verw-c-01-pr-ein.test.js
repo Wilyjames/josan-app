@@ -10,4 +10,4 @@
 import { _readFromFuerBank } from "../../data/backendFlag.js";
 
 _readFromFuerBank({ "material.fiche_fassung": "ein", "material.ausgabe_lot": "ein", "fuhrpark.fiche_fassung": "ein" });
-await import("../profils-1111/verw-c-01-inventar-bestand-letzter-gewinnt.rouge.test.js");
+await import("../profils-1111/verw-c-01-inventar-bestand-letzter-gewinnt.rouge.constat.js");
