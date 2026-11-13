@@ -100,8 +100,10 @@ export function chatsZeilen({ baustellen = [], unread = {}, letzte = {}, alle = 
     if (!g || !g.id) continue;
     const unt = g.typ === "unterweisung";
     team.push({ id: "gruppe:" + g.id, art: unt ? "unterweisung" : "gruppe", gruppeId: g.id, titel: String(g.name || "Gruppe"),
-      vorschau: g.letzte && g.letzte.text ? mitVon(g.letzte.von || (unt ? "Disposition" : ""), g.letzte.text) : "", ts: g.letzte ? g.letzte.am : null,
-      ungelesen: Number(g.offen) || 0, archiviert: false, ...(uGlocke.has(String(g.id)) ? { bestaetigt: uGlocke.get(String(g.id)).bestaetigt } : {}) });
+      // AUDIT2-1113 A2-ma-05 : le serveur (team_gruppen_meine) nomme l'auteur dans `letzte.wer` et compte les non-lus dans `ungelesen` ;
+      // `offen` (confirmations dues) reste compté : la pastille prend le plus grand des deux. `von` / « Disposition » : repli d'avant.
+      vorschau: g.letzte && g.letzte.text ? mitVon(g.letzte.wer || g.letzte.von || (unt ? "Disposition" : ""), g.letzte.text) : "", ts: g.letzte ? g.letzte.am : null,
+      ungelesen: Math.max(Number(g.ungelesen) || 0, Number(g.offen) || 0), archiviert: false, ...(uGlocke.has(String(g.id)) ? { bestaetigt: uGlocke.get(String(g.id)).bestaetigt } : {}) });
   }
   for (const a of abtFaeden || []) {
     if (!a || !a.konvId) continue;
