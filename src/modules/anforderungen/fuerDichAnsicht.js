@@ -40,7 +40,7 @@ export function fuerDichKarte(a) {
     ziel: a.typ === "dokument_anfordern" ? "profil" : Object.prototype.hasOwnProperty.call(FLUSS_ZIEL, fluss) ? FLUSS_ZIEL[fluss] : null,   // derselbe Fluss wie oben ; TRANCHÉ D1 : « Dokument senden » → Profil (Meine Nachweise), nichts wird ohne Dokument geschlossen
     punkte,
     erledigtePunkte,
-    erinnert: Number(a.erinnert_zahl) > 0, gesehen: a.typ === "erinnerung",   // TRANCHÉ D1 : eine Erinnerung (260100) beantwortet der MA mit « Gesehen » = team_anforderung_antworten(id, {})
+    erinnert: Number(a.erinnert_zahl) > 0, gesehen: a.typ === "erinnerung", jaNein: a.typ === "schicht_bestaetigen",   // FAUTE-A2-partiels-09 : répondre sur place, comme la carte du chat (todoKarten.js:66) — seule team_anforderung_antworten ferme l'Anforderung   // TRANCHÉ D1 : eine Erinnerung (260100) beantwortet der MA mit « Gesehen » = team_anforderung_antworten(id, {})
   };
 }
 
