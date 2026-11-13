@@ -1,0 +1,5 @@
+     15 CONNECT accounts.google.com:443
+      2 CONNECT android.clients.google.com:443
+     24 CONNECT content-autofill.googleapis.com:443
+     10 CONNECT update.googleapis.com:443
+     44 CONNECT www.google.com:443
