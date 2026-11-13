@@ -21,3 +21,9 @@
 - 36 : tour unique de 10 reverts en cours chez chef-36 (4e tête). FILE v6 d'A.mig : a/mig-1111 @59f3cda9e2, df1e1e11, sondes ab14cca2, 5 migrations, app_state 94→94, droits inchangés. Ensuite rejeu COMPLET A/B/C + pglite + 62 balayage + c15 + ensemble fixe, pré-vol t34-a, question au propriétaire (prod vers 03:30–04:00Z).
 - Sortis du 36 → 37 : t03, arbeitsunfall, SICHT-02, lohn-05, smart-ki, MaPlan, T48 (et avant : W1, W9, W11, ba-02, T04, fzteam, Q6, lohn-04…).
 - Fenêtres : chef-36, t34-a, mig-a, t-urgent, chef-serveur-2.
+
+## Photo 02:58Z (13.11)
+- PROD : 35 @a5949920d9, err24 1 h = 0.
+- 36 @ee18deeb2c : part B et pré-vol VERTS (t34-a) ; FILE v6 = la tête (A.mig) ; parts A (chef-36) et C + pglite (t-urgent) en cours, fin vers 03:15Z. Puis la question au propriétaire.
+- 37 lancé (OUI du propriétaire 02:58Z et 02:59Z) : 11 fenêtres M2 neuves (voir FENETRES.md), M1 avec ba-18/19/20 + ba-02/12/13/17, M3 avec W1/W2/W9/W11. Consignes : passation/A/TRAIN37-COMMUN.md.
+- Restent au propriétaire : T38/R16, table des noms v4, vue des signalements uk, allumages.
