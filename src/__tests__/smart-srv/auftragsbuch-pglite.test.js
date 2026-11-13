@@ -118,7 +118,7 @@ describe("④ deux appareils en même temps", () => {
     expect(auftraegeLesen(b.sp).map((x) => x.titel)).toEqual(["B", "A"]);
     expect(await code(geraet("eva").rpc("smart_konto_schreiben", { p_art: "auftraege", p_wert: [], p_stand: 0 }))).toBe("PT409");   // 20261112420800 : PT409, jamais 40001 (PostgREST rejoue les 40001, règle CPU 21.10)
   });
-  it("420800 : un « stand » périmé reçoit PT409 (jamais 40001) ; le client relit, fusionne, rien ne se perd", async () => {
+  it("432560 (remplace 420800) : un « stand » périmé reçoit PT409 (jamais 40001) ; le client relit, fusionne, rien ne se perd", async () => {
     const a = geraet("eva"), b = geraet("eva");
     await a.sp.laden(); await b.sp.laden();
     const codes = [];
