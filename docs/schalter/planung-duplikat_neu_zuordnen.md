@@ -8,5 +8,5 @@
 - Ce qu'il ne change pas : aucun droit, aucune vue. Sans la clé, le comportement est identique à avant.
 - Code : `src/lib/duplikationFrisch.js` (`kopieStelle`, champ `stelle` du résultat « anders ») ; `src/legacy/App.jsx` (`dupB`, variable `nachBi`).
 - Banc : `src/__tests__/audit-a2-plan-1113/duplikat-neu-zuordnen.rouge.test.js`.
-- LIMITE CONNUE (remarque ③ de M2.s-lib37, 13.11) : `duplikatNeuZuordnen` n'est pas idempotent. Après un échec partiel, un deuxième passage décale deux fois les magasins déjà avancés. À corriger AVANT de passer la clé à « an ».
+- LIMITE CONNUE (remarque ③ de M2.s-lib37, 13.11) : `duplikatNeuZuordnen` n'est pas idempotent. Après un échec partiel, un deuxième passage décale deux fois les magasins déjà avancés. À corriger AVANT de passer la clé à « an ». Consigne d'exploitation : après un échec partiel, ne relancer que les magasins listés dans `gefallen` (ne pas relancer tout le décalage).
 - Allumage : staging, puis sonde, puis prod (PROCEDURES, Interrupteur). Retour : `value - 'planung:duplikat_neu_zuordnen'`.
