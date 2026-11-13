@@ -20,3 +20,6 @@ M2.chef-37, A.mig, M1.ba-24, M2.nav37, M2.nav37b, M1.allumage, M2.s-lib37, M2.s-
 ## Restent sur le compte M1 pour l'instant (pas de place)
 M1.liaison-m3 (lien vers M3), M2.chef-serveur-2, M2.s-droits37, M2.s-noms37, M1.a3-sql, M1.ba-18 : continuez normalement ; jumelle quand une place se libère.
 M1.synchro : plus utile (M4 lit le bus) ; finis, fiche, PASSÉ, arrêt.
+
+## Lot 2 (14:3xZ, ordre du propriétaire « lance toutes les fenêtres de M1 dans ce compte »)
+M1.liaison-m3, M2.chef-serveur-2, M2.s-droits37, M2.s-noms37, M1.a3-sql, M1.ba-18 : même protocole (fiche, PASSÉ, arrêt). Leurs jumelles sont créées sur le compte M4.
