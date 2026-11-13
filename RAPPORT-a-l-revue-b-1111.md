@@ -878,3 +878,54 @@ montée, aucun fixture touché.
 **Le POINT D'ARRÊT ci-dessus change sur un point** : il ne reste plus que
 **n°56** (`fileindex.js`, un Kopf sans taille lu comme une absence) écrit et non
 posé. Head : **`b1064bd11a`**. Tout le reste de la pause tient.
+
+## LOT 18 ter — n°56 NON POSÉ, et c'est la mesure qui l'a dit
+
+Ordre d'A.chef-lib : « Pose aussi n°56 (`fileindex.js`), de la même façon :
+banc avant le code ». J'ai commencé par la mesure, et **elle a tué le
+correctif**.
+
+**Ce que je croyais avoir mesuré** (note de la fenêtre précédente) : « `file:b`
+présent avec ses octets, son Kopf rendu avec `groesse: null` → *1 Zeile(n) ohne
+Datei*, `stimmt: false` ». C'était **une sonde sur un état fabriqué par moi**,
+pas un état que le serveur peut produire. Le mot « mesuré » ne vaut que si
+l'entrée est atteignable ; celle-là ne l'est pas.
+
+**Ce que le serveur fait vraiment** —
+`supabase/migrations/20261030390000_ext32_datei_meta.sql`, le corps de
+`app_state_datei_meta` :
+
+```sql
+length(j.wert ->> 'data')::bigint
+```
+
+Donc : pas de clé `data` → `->>` rend NULL → `length(NULL)` = NULL →
+`groesse: null`. **Un Kopf sans taille veut dire que la pièce n'a pas d'octets**
+— exactement `!!f.data === false`. `data: ""` rend `0`, et c'est aussi une
+ligne morte. La porte neuve (`app_state_datei_meta_kopf`, migration
+`20261111106100`) ne change rien : sans Kopf valide elle refait « die Rechnung
+von 20261105030000 **Wort für Wort** ».
+
+L'en-tête de `fileindex.js` l'écrit déjà, et je l'avais lu sans l'entendre :
+« `groesse > 0` ⇔ `data` non vide — **dasselbe Urteil wie `!!f.data`** ». Le
+banc existant `r3638-tempo-diagnose-koepfe` ② l'épingle même nommément : sa
+pièce `f-d` est « Datei ohne data », et il exige que le chemin des Köpfe rende
+**le même verdict** que la lecture complète — ligne morte des deux côtés.
+
+**Vérifié quand même, patch appliqué** (puis le fichier remis à HEAD) : le banc
+de r363.8 reste **vert, 5 cas, exit 0** — « file:*-GETs 1, Datei-Octets 0 ». Le
+correctif ne casse rien **et ne corrige rien** : il déplace vers l'ancien
+chemin une pièce qui finit ligne morte de toute façon, pour un cas que le
+serveur ne produit pas. Un correctif qui ne change aucun verdict atteignable
+n'a pas de banc rouge-avant possible — donc il ne se pose pas.
+
+**`src/lib/fileindex.js` est inchangé** (`git status` propre, aucun diff contre
+HEAD).
+
+**Deux fois dans la journée, la règle « le banc avant le code » a arrêté un
+patch** : n°58, dont la première version cassait la bonne recherche de plaque,
+et n°56, qui ne corrigeait rien. Les deux étaient écrits et me paraissaient
+justes.
+
+**Il ne reste donc PLUS RIEN d'écrit et non posé.** Le POINT D'ARRÊT du lot 18
+tient pour tout le reste.
