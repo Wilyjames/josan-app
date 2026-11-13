@@ -1,0 +1,6 @@
+src/modules/maB3/__tests__/rev-mab3-1111-beleg-blur.test.js
+src/modules/maB3/__tests__/rev-mab3-1111-null-euro.test.js
+src/__tests__/mod-rev-ma-design-1111/p002-ist-formular-schliesst.test.js
+src/__tests__/mod-rev-ma-design-1111/p002-nachtschicht-vorbei.test.js
+src/__tests__/mod-rev-ma-design-1111/p002-stunden-gemeldet-ist-fehlt.test.js
+src/__tests__/mod-rev-ma-design-1111/p002-zeiten-erfassen-ziel.test.js
