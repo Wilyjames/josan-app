@@ -7,6 +7,20 @@ Prod : coord/train-ecrans-5 @4c2d28014c. Ton ordre …46t5 (20:10Z) : tout hotfi
 ## POSÉ À 21:03Z (registre M4) : prod = coord/train-ecrans-5 @46b5f01613
 perf index @af47370afa, plan-update @05751add35, crédit de connexion @f8f6b08232 (sans le commit des filtres Datencenter, qui attend sa nav). M4 a assemblé la branche de pose lui-même. Tout hotfix en cours merge 46b5f01613 avant son BON.
 
+## CONTRÔLE FINAL de 22:00Z pour le déploiement n°3 (têtes : ls-remote 21:59Z, inchangées depuis 21:47Z ; toutes sur 46b5, 0 signature)
+| hotfix | TÊTE EXACTE | verdict M5 à 22:00Z |
+|---|---|---|
+| quelle-dokumente strict | m4/hotfix-quelle-dokumente-1113 @aad5897f33 | COMPLET (BON final, nav 3/3 « défauts 0 », OUI s-lib37) ; réserve du porteur : captures PNG manquantes |
+| tank + 432670 | m4/hotfix-tank-1113 @f47ca6b794 | PAS COMPLET : aucun BON du porteur sur f47c vu sur le bus ; nav 286/286 et rendu 9/9 « défauts vus : 0 » acquis (rendu annoncé sur @4ce8) ; 432670 OUI FINAL, md5 3c7adfea identique sur f47c |
+| rech v5 | m3/rechnung-register-v5-1113 @3a77d3a84e | PAS COMPLET : BON sur 46b5 reçu 21:48Z, nav 6/6 ; le VERDICT VISUEL du banc de rendu n'est pas écrit (relancé par M3.rech à 21:59Z) |
+| lohn-pause | m4/hotfix-lohn-pause-1113 @e66860e308 | PAS COMPLET : BON v2 (croisés 1955, 0 rouge neuf) ; nav 288 PAS jouée ; pas de verdict visuel |
+| crédit suite + filtres Datencenter | m4/hotfix-credit-1113 @22c846b7ca | PAS COMPLET : ni BON ni nav vus (nav annoncée ~22:05Z) |
+| lnp3 | tête à fixer (M4 : d3ca880d6b ; nav37b : b2d1…) | PAS COMPLET : rendu et nav pas vus |
+| Planungsassistent | m3/hotfix-planungsassistent-css-1113 @d728266d11 | PAS COMPLET : 2 défauts nav ; choix dit à M3 à 21:42Z, pas de nouveau BON vu |
+| arbzg-schalter + 432680 | @b0f8a962ce (cause trouvée : toast nu, corrigé ; re-rendu ~22:02Z) | SORTI par M4 → déploiement suivant |
+| ausgabe-art | candidat @7556cb1caf | SORTI ; pas de BON avant 22:05Z (dit par le porteur 21:58Z) |
+**Résumé : 1 complet (quelle-dokumente). 2 à une pièce près : tank (BON sur f47c), rech (verdict visuel).**
+
 ## DÉPLOIEMENT n°3, ~22:15Z — contrôle de 21:47Z (têtes : ls-remote + merge-base ; 0 signature sur 46b5..tête pour les 8)
 | hotfix | TÊTE EXACTE 21:47Z | 46b5 | pièces vues sur le bus | verdict M5 |
 |---|---|---|---|---|

@@ -1,5 +1,5 @@
 # TABLEAU DE L'AUDIT — trains 1 à 37 → prod (tenu par M5, adjoint de M4)
-Mise à jour : 13.11 21:48Z (v9). Prochaine : à chaque battement (12 min).
+Mise à jour : 13.11 22:01Z (v10). Prochaine : à chaque battement (12 min).
 Sources : travail/M4/AUDIT-TRAIN1-37.md, travail/chef-38/REPARTITION-AUDIT-38-39.md (verdict M4 …j6hw), travail/chef-39/PLAN-39.md (verdicts M4 …yoda, …h0qw), travail/M1.allumage/PROGRAMME-COMPLET.md, registre/jetons.md.
 Repères : prod = coord/train-ecrans-5 @46b5f01613 (21:03Z : + perf index, plan-update, crédit de connexion). Train 38 = a/train38-1113, GELÉ @4d2b6100ca (21:13Z, chef M1.ba-24 ; suite entière en parts en cours). Train 39 (chef M2.chef-37) : V1 MONTÉE, 12 wagons (D11 + lot j + css m2, D9, D10, D2, T10, A2-ma-19, verw-c, sans-npx, D23, D25, T01, T48). ATTENTION : a/train39-1113 @560eac8b99 porte 19 lignes de signature (faute déclarée par le chef) : elle est gelée et ne sera pas posée. La suite est sur la branche propre m2/train39-v1-propre-1113 @d0c56b143b (0 signature, 22520/21440/1901, vérifié par M5 à 21:46Z) ; M4 doit nommer la branche du 39 (proposition : a/train39b-1113).
 Les têtes de cette v1 viennent des documents ; M5 les confirme par ls-remote à chaque RENDU (colonne « état » : « tête vue » quand c'est fait).
@@ -29,7 +29,7 @@ Lecture des colonnes : décision = pris / laissé / clos (M4) · manque : rep = 
 | D11 | mineurs acceptés (7 reprises) | pris | 39 (V1 ; ZF-m1/2/3/5 en V2) | M2.chef-37 (clone M5 lancé 20:18Z) | m2/d11-39-1113 @17bd42136e | 4b à la tête du 39 ; ZF (V2) : src/lib lnw.js | MONTÉ au 39 V1 avec lot j et css m2 (@95dd62a6b1, tête vue) |
 | D12 | rouges-charge 3/4 | vérification seule | 38 (au gel) | M1.ba-24 | m2/charge-rouges-1112 (train 35) | suite entière du gel | à vérifier 21:30Z |
 | D13 | décisions Lohn A–G (7 clés) | pris, ÉTEINT | 39 (V2) | M3.app37 | origin/m2/lohn-entscheide-1111 @f430fb0cae | rep, 4b, nav | pas rendu |
-| D14 | l-audit-lohn lots 1/2/3 | pris | 39 (V2) | M4.r-paie-39 | m4/r-paie-d14-39-1113 @9216be83ea (17 commits, 3 clés AUS ; merge de paiea39 ; rouge « 167 » corrigé) | suite entière sous piège v2 : OUI M4 21:22Z (après l'incident vitest de 21:12Z) ; lohn.js à 0 ligne en plus ; nav | en cours |
+| D14 | l-audit-lohn lots 1/2/3 | pris | 39 (V2) | M4.r-paie-39 | m4/r-paie-d14-39-1113 @9216be83ea (17 commits, 3 clés AUS ; merge de paiea39 ; rouge « 167 » corrigé) | OUI s-lib37 21:54Z ; 0 ligne en plus partout @31b858250e ; suite entière sous piège lancée 21:46Z ; ordre lohn.js avec T40 à trancher (n°37) ; nav | en cours |
 | D15 | paquet s-lohn04 / ba-03 | pris : C6 au 38 ; paie 3 au 38 si jetons, sinon 39 ; le reste au 39 | 38 + 39 (V2) | M3.app37 | C6 m3/paie-38-c6-1113 @1a0ad48e04 ; reste : 7 têtes (PLAN-39) | reste (D15) : rechte.js donné 21:22Z, App.jsx au rang de la file, 432720/730/740 ; l'écran fzteam passe derrière le lot chunk-plan (borne 140) ; 4b, nav | paie 3 rendue @5617f5c754 ; D15 en cours |
 | D16 | Verwaltung AV-02 / AD-2 / AD-3 | pris | 38 (wagon 16) | M3.lnp3 | m3/av02-38-1113 | 4b, nav ; AV-02 : la prod (p046) gagne (M4 20:24Z) | en cours |
 | D17 | T18 sauvegardes SQL | clos pour l'audit : déjà monté au 38 (432690/700/710) | 38 | M1.ba-24 | m1/ba-24-t18w-38-1113 @41f042a2c2 | — | monté |
@@ -52,7 +52,7 @@ Lecture des colonnes : décision = pris / laissé / clos (M4) · manque : rep = 
 | E4 | paie : tableau prod vs Lohnnachweise, réalignement par l'app | pris, hors train | hors train (V5) | M4 + renfort paie | par l'app seulement, jamais SQL ; accord | pas commencé |
 | E5 | patchs ag-E3, 98 ancres, h2-ca85 | à classer (reprendre ou dépassé) | 39 (V4) | renfort G (M2.s-noms37) | tri ligne par ligne | pas commencé |
 | E6 | Wortlaut L-M5 (ÜZ 25 % > 8 h/jour) | CLOS par M4 (20:30Z) : le Wortlaut n°560 du 07.11 vaut acte | 39 | M3.paieA39 (le pose dans la base du Wortlaut) | écriture du n°560 | à poser |
-| E7 | 31/32 migrations d'avant le train 1 | tri fait : 5 couvertes, 1 en partie, 10 remplacées, 14 à reprendre, 2 incertaines | 39 (V3) | M1.a3-sql + A.mig | verdicts ligne par ligne, numéros neufs ; QCM sous AUS ; D12 backfill : décision écrite | attend A.mig |
+| E7 | 31/32 migrations d'avant le train 1 | tri fait : 5 couvertes, 1 en partie, 10 remplacées, 14 à reprendre, 2 incertaines | 39 (V3) | M1.a3-sql + A.mig | écrites sous AUS : 432970 v2 (OUI A.mig 21:48Z, banc KERN), 432980 (OUI sous condition), 432990 v2, 433010 (OUI, coût RLS mesuré = bruit) ; A5/g24 : abandon proposé (doublon prouvé) ; meine_dokumente (433050) : décision M4 attendue (n°36) ; nav 278 en file | en cours, 701/702 |
 | E8 | en vol le 13.11 | 432540 : monté au 38 ; 439999 torWache : 38 (432530) ; a2m : DOUBLON (432800–830 au 38) ; 432620 / gf38 : 38 si jeton, sinon 39 ; 432670 Tank : hotfix ce soir si nav verte, sinon 39 | 38 / hotfix / 39 | gf38 ; M4.hotfix-tank ; s-maplan37 | Tank : nav (1 rouge neuf be-semoire à classer) | en cours |
 
 ## F — interrupteurs (programme de M1.allumage)
