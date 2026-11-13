@@ -56,9 +56,14 @@ await db.query("update public.app_state_c15_schalter set scharf = true where tue
 const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
 const browser = await chromium.launch({ args: ["--no-sandbox", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
 const DOK = /state(:|%3A)dokumente(?![\w:])/i;
+// nav37b d6au : une sonde de version (select=version,updated_at) tombe sans bande (sKopf rend null) — on ne vise que la VALEUR.
 const kannFallen = (methode, url, body) =>
-  (methode === "GET" && /\/rest\/v1\/app_state\?/.test(url) && /key=eq\.state(:|%3A)dokumente(&|$)/i.test(url))
+  (methode === "GET" && /\/rest\/v1\/app_state\?/.test(url) && /key=eq\.state(:|%3A)dokumente(&|$)/i.test(url) && /[?&]select=[^&]*value/i.test(url))
   || (methode === "POST" && /\/rest\/v1\/rpc\/app_state_eigen_lesen(\?|$)/.test(url) && DOK.test(String(body || "")));
+// nav37b d6au : le MA ne lit JAMAIS la ligne tant que ses portes répondent (maKatalog.js) ; la ligne n'est lue qu'en REPLI,
+// quand la porte des têtes échoue (dokumentAblage.liste → sGet). On fait donc tomber UNE fois la porte des têtes (503),
+// comme une porte surchargée en prod, puis la première lecture de la valeur. Côté Dispo : rien de plus.
+const TUER = /\/rest\/v1\/rpc\/dokumente_(wahlkoepfe_lesen|ma_koepfe_lesen|wahlkoepfe_seit|ma_koepfe_seit)(\?|$)/;
 
 const konto = KONTEN.find((k) => k.drole === DROLE);
 const out = { drole: DROLE, breite: BREITE, dunkel: DUNKEL, gefallen: [], dokAnfragen: [], fremd: [], konsole: [] };
@@ -78,13 +83,18 @@ try {
       else if (event === "heartbeat" || event === "access_token" || event === "phx_leave") antwort({});
     });
   });
-  let schonGefallen = false; let angemeldet = false;
+  let schonGefallen = false; let angemeldet = false; let tuerGefallen = DROLE !== "mitarbeiter"; out.tuerFall = []; out.rpc = [];
   await ctx.route("**/*", async (route) => {
     const r = route.request(); const url = r.url();
     if (url.startsWith(APP.slice(0, -1))) return route.continue();
     if (!url.startsWith(FAKE)) { out.fremd.push(url.slice(0, 120)); return route.abort(); }
     const body = r.postData();
     if (angemeldet && (DOK.test(decodeURIComponent(url)) || DOK.test(String(body || "")))) out.dokAnfragen.push(r.method() + " " + url.replace(FAKE, "").slice(0, 140));
+    if (angemeldet && /\/rest\/v1\/rpc\//.test(url) && out.rpc.length < 200) out.rpc.push(url.replace(FAKE + "/rest/v1/rpc/", "").split("?")[0]);
+    if (angemeldet && !tuerGefallen && r.method() === "POST" && TUER.test(url)) {
+      tuerGefallen = true; out.tuerFall.push(url.replace(FAKE, "").slice(0, 140));
+      return route.fulfill({ status: 503, headers: { "content-type": "application/json", "access-control-allow-origin": "*" }, body: JSON.stringify({ message: "Service Unavailable (banc, porte)" }) });
+    }
     if (angemeldet && !schonGefallen && kannFallen(r.method(), url, body)) {
       schonGefallen = true; out.gefallen.push(r.method() + " " + url.replace(FAKE, "").slice(0, 140));
       return route.fulfill({ status: 503, headers: { "content-type": "application/json", "access-control-allow-origin": "*" }, body: JSON.stringify({ message: "Service Unavailable (banc)" }) });
