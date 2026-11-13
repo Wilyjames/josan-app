@@ -11,9 +11,9 @@ Ordre : M4 …knqu (transfert, vague 1) ; règle …j60a : le clone attend le PA
 | 4 | M2.chef-serveur-2 | session_013TyqLGgdoXnULGyYGNtDv9 | m4/hotfix-perf-index-1113 | 20:19Z | 20:30Z @af47370afa | | attend le PASSÉ |
 | 5 | M1.a2-ma | session_013TyqLE5XdJocH4h32qgttN | m1/a2-ma-fix-1113 | 20:19Z | 20:30Z @83b62c0d26 | | attend le PASSÉ |
 | 6 | M2.s-droits37 | session_013TyqLEQCXJoHNh3C4ysApw | m2/s-koord-d3-39-1113 | 20:20Z | 20:30Z @5b5c6d0fff | | attend le PASSÉ |
-| 7 | M2.s-noms37 | session_013TyqLEpNachM38BMFSsE5t | m2/lot-j-39-1113 | 20:22Z | | | lancé |
+| 7 | M2.s-noms37 | session_013TyqLEpNachM38BMFSsE5t | m2/lot-j-39-1113 | 20:22Z | 20:32Z @cbc4410971 | | attend le PASSÉ |
 | 8 | M1.a3-sql | session_013TyqLJqiJsFRgsnjRogfHF | m1/e7-qcm-1113 | 20:23Z | | | lancé |
-| 9 | M2.s-maplan37 | session_013TyqLJdEiYUGUnTcVft7wf | m2/s-maplan37-torwache-1113 | 20:23Z | | | lancé |
+| 9 | M2.s-maplan37 | session_013TyqLJdEiYUGUnTcVft7wf | m2/s-maplan37-torwache-1113 | 20:23Z | 20:32Z @c2d87c0e97 | | attend le PASSÉ |
 | 10 | M1.ba-18 | session_013TyqLGVRcZ44mDvNfGnED1 | m1/ba-18-d7-d9-1113 | 20:24Z | | | lancé |
 | 11 | M1.ba-22 | session_013TyqLHmwKFfEv4C7mxPm9X | m1/ba-22-d5-39-1113 | 20:26Z | | | lancé |
 | 12 | M2.s-wagons37b | session_013TyqLHNYPeJmvVaoCKXwyM | m2/verw-c-38-1113 | 20:26Z | | | lancé (ordre M4 …yfex) |
@@ -27,4 +27,4 @@ Ordre : M4 …knqu (transfert, vague 1) ; règle …j60a : le clone attend le PA
 - Première place à libérer : M2.s-maplan37 (attend seulement la nav de torWache) ou M2.s-wagons37b (après le 4 bis verw-c).
 ## À ARCHIVER (origine, compte M4) : seulement après CLONE PRÊT + PASSÉ
 - M1.liaison-m3 : CLONE PRÊT 20:22Z + PASSÉ 20:29Z → « À ARCHIVER » écrit à M4 à 20:33Z.
-(6 CLONE PRÊT reçus, 1 PASSÉ)
+(8 CLONE PRÊT reçus, 1 PASSÉ)
