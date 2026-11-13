@@ -15,3 +15,4 @@
 | 20261113T082022Z-M3-M1-rh6k (L16 hotfix Rechnung, questions a/b/c + OUI/NON lnp3 express 2) | M3 | 08:20Z | 08:25Z | — | 08:28Z VERDICT (a)(b)(c) | FERMÉ |
 | 20261113T082817Z-M3_rech-M1-bbxb (jeton App.jsx upReg 4 l.) | M3.rech | 08:28Z | 08:33Z | — | 08:33Z JETON OUI (…) | FERMÉ |
 | (M1→M3) porteur épingle audit-ba01 ④ : metier37 archivée | M1 | 08:41Z | — | 08:40Z M1 : hors train 37, au 38, pas d urgence | OUVERT (porteur 38 à nommer) |
+| URGENT M1→M3 (battement sleep 300, qmpost37 C6, tuto37 smart-ki, base da87c48200) | M1 | 08:58Z | posté 08:59Z | attendu : REÇU + heures | OUVERT |
