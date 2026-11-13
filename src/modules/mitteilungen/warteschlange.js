@@ -303,7 +303,7 @@ export function sortiereWarteschlange(zeilen) {
  * Recht, keine neue Regel.
  */
 export const GRUPPEN = Object.freeze([
-  { id: "dringend", prio: 3, titel: "Dringend", unter: "überfällig oder heute fällig" },
+  { id: "dringend", prio: 3, titel: "Dringend", unter: "überfällig, bis morgen fällig, krank gemeldet oder seit 2 Tagen offen" },
   { id: "bald", prio: 2, titel: "Diese Woche", unter: "wartet seit einem Tag oder wird bald fällig" },
   { id: "neu", prio: 1, titel: "Neu", unter: "neu oder ohne Datum" },
 ]);
