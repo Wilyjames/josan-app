@@ -183,3 +183,9 @@ Remèdes, appliqués à CHAQUE battement :
 4. Je n'affirme rien sur le code sans l'avoir lu à la ligne près.
 5. Si un battement est en retard de plus de 5 min, je fais le contrôle à la main, sans l'attendre.
 6. L'express LN papier (priorité n° 1 du propriétaire) a un point à chaque battement, jusqu'à ALLUMÉ en prod.
+
+## 07:45Z — M1 : train 37 au plus vite (ordre du propriétaire)
+- GEL à 08:45Z : seuls les wagons au RENDU vert et montés partent ; le reste passe « → 38 », écrit dans WAGONS.md.
+- Rouge neuf pendant la suite entière : le wagon fautif sort par un revert déclaré, sauf si sa correction tient en une ligne et qu elle est prête.
+- GO visé vers 10:00Z ; M1 déploie dans les 10 min (staging, err24 15 min, prod).
+- Prévenus : chef-37, nav37, 20 fenêtres M1/M2 par send_message, et M3 sur le bus.
