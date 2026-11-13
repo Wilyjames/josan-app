@@ -324,3 +324,7 @@ Seuls blanche.mjs ou filtre-transitif.mjs servent à choisir les bancs ; AUCUN f
 - M1 13:51Z : CONFIRME la passation. M4 est le coordinateur en chef ; RENDU/GO/BLOQUÉ/DEMANDE → M4 par le bus ; M1 ne tranche plus rien (ses dernières décisions transmises à M4, …psdl).
 - 29 · A2-ma-07 : tête NEUVE m1/a2-ma-07-38-1113 @c17e36b6f5 (merge de a0b8 + it A2-ma-07 remis ; …k4va). Passe node en cours.
 - M4 13:50Z (…xdxo) : josan.arbzg_tor ÉTEINT en staging et prod. Wagon 36 (gemeldet390) reste nécessaire avant tout rallumage.
+
+## Mise à jour 14:03Z — tête candidate du 37 @656f5a40ce (kette sur a0b8)
+- 39 merges à blanc refaits : AUCUN changement. A2-ma-07 @c17e36b6f5 inclus.
+- PASSATION : M1.ba-24 PASSE au compte M4 (JUMELLES-M4, ordre du propriétaire). La jumelle reprend à la fiche passation/M1-SUITE/fenetres/M1.ba-24.md.
