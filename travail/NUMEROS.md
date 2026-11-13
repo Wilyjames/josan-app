@@ -3,7 +3,7 @@
 |---|---|---|
 | 20261112402100 | A.chef-lib (T21) | archivage d'une semaine de plan (déjà rendu) |
 | 20261112418401 | M1.ba-05 | H-MAT-VERLUST (express) |
-| 20261112418410 | M1.ba-12 | T04 Kraftstoff MA (règle state:fuelreq.anfragen sous AUS) |
+| 20261112418410 | M1.ba-12 | T04 Kraftstoff MA (règle state:fuelreq.anfragen sous AUS) | — RETIRÉ 04:10Z (jamais posé) → 20261113432230
 | 20261112418420 | M1.ba-01 | T03 Unterkunft signalement | (RENUMÉROTÉ par A.mig 03:40Z → 20261113431450 puis 20261113432200 (03:50Z) pour le 37 ; 418420 libéré, jamais posé)
 | 20261112418430 | M1.ba-02 | conf2 (garde fine sous AUS AD-5) |
 | 20261112418440 → 418490 | M1 | réserve M1 (à prendre dans l'ordre, et à écrire ici) |
@@ -36,13 +36,13 @@
 | 20261112431200 | M2.t-serveur (W1 vitesse, reprise M3) | verlauf_seite rend aussi le domaine brut — inscrit par M2 |
 | 20261112418440 | M1.ba-12 | T11 garde chat après la fin |
 | 20261112418450 | M1.ba-02 | T06 Urlaub accordé : raccourcir/annuler (garde trg_15v, AUS abwesenheit:aenderung_nach_genehmigung) |
-| 20261112418460 | M1.ba-04 | T01 Arbeitsunfall (remplace 20261111418300, jamais attribué) |
+| 20261112418460 | M1.ba-04 | T01 Arbeitsunfall (remplace 20261111418300, jamais attribué) | — RETIRÉ 04:10Z (jamais posé) → 20261113432240
 | 20261112418500 | M1.ba-14 | T49 retirer un message envoyé (AUS komm:zuruecknehmen) | (renuméroté par A 09:07Z : 418470 = T48)
 | 20261112418480 | M1.ba-05 | T02 dégâts : écriture directe fermée (AUS fuhrpark:schaden_nur_eigenes_fahrzeug) — réservé |
 | 20261112418490 | M1.ba-11 | T47 FZ coupure de minuit — réservé |
 | 20261112418450 | M1.ba-02 | T06 Urlaub accordé : raccourcir/annuler |
-| 20261112418460 | M1 | T01 Arbeitsunfall (renuméroté depuis 418300, qui n'était pas dans la réserve) |
-| 20261112418470 | M1.ba-15 | T48 Bautagebuch (418440 était déjà à T11 : collision évitée) |
+| 20261112418460 | M1 | T01 Arbeitsunfall (renuméroté depuis 418300, qui n'était pas dans la réserve) | — RETIRÉ 04:10Z (jamais posé) → 20261113432240
+| 20261112418470 | M1.ba-15 | T48 Bautagebuch (418440 était déjà à T11 : collision évitée) | — RETIRÉ 04:10Z (jamais posé) → 20261113432260
 
 | 20261112418510 → 418590 | M1 | NOUVELLE réserve M1 (A, 09:07Z) — à prendre dans l'ordre, à inscrire ici |
 | 20261112418510 | M1.ba-13 | T08 protocole véhicule daté après coup (remplace le provisoire 990000) |
@@ -59,8 +59,8 @@
 | 20261112418600 | M1.ba-02 | it.fails dat-05 : segments datei_vorkommen en lignes (« = any(segmente) » croît avec le blob), relecture A.mig |
 | 20261112418610 | M1.ba-02 | ln-02 : la GF juge les LN, interrupteur AUS chantier:ln_gf_pruefen (décision propriétaire 13:48Z), relecture A.mig |
 | 20261112418620 | M1.ba-04 | pd-05 : garde serveur, pas de suppression d un projet avec avenants sans schreiben.nachtrag, interrupteur AUS projekte:loeschen-nur-mit-nachtrag, relecture A.mig |
-| 20261112418630 | M1.ba-15 | G20, seconde Meldung = Ergänzung — m1/ba-15-g20-1112 @c8ee3dae5e, v4 option (a), md5 ee513c6809178a0e7d89a03cc19e9e91 confirmé, OUI A.mig + OUI fautes-serveur — ÉTAT : 36 (sortie du 35) |
-| 20261112418640 | M1.ba-04 | FAUTE-ARBEITSUNFALL-01 : le juge des fichiers lit arbeitsunfaelle.foto_datei (file:unfall-* = lesen.verbandbuch ∪ auteur), sans réécrire 418460 — m1/fix-arbeitsunfall-01-1112, relecture A.mig avant pose — ÉTAT : réservé |
+| 20261112418630 | M1.ba-15 | G20, seconde Meldung = Ergänzung — m1/ba-15-g20-1112 @c8ee3dae5e, v4 option (a), md5 ee513c6809178a0e7d89a03cc19e9e91 confirmé, OUI A.mig + OUI fautes-serveur — ÉTAT : 36 (sortie du 35) | — RETIRÉ 04:10Z (jamais posé) → 20261113432270
+| 20261112418640 | M1.ba-04 | FAUTE-ARBEITSUNFALL-01 : le juge des fichiers lit arbeitsunfaelle.foto_datei (file:unfall-* = lesen.verbandbuch ∪ auteur), sans réécrire 418460 — m1/fix-arbeitsunfall-01-1112, relecture A.mig avant pose — ÉTAT : réservé | — RETIRÉ 04:10Z (jamais posé) → 20261113432250
 | 20261112418650 | M1 (SICHT-02, 8 types d'Antrag) | RÉSERVÉ par A.mig 21:19Z (M2), seulement si la tête de SICHT-02 contient une migration — train 36 |
 | 20261112431240 | M2.fautes-serveur | cloche Kraftstoff-Geld bureau (glocke:kraftstoff_geld_buero, AUS) — numéro définitif A.mig 14:31Z, OUI aaa1c83c |
 | 20261112401810 | M2.t-serveur | T18 voie C : rôle sicherung_robot — numéro définitif A.mig 14:31Z, OUI 33d42fe4, après 401800 v3 |
@@ -88,3 +88,11 @@
 | 20261113432200 | M1.ba-18 (porteur t03) | T03 state:unterkunft_probleme, clé NEUVE : corps de 418420 sans changement + UN bloc final app_state_lesematrix (state:unterkunft_probleme → schreiben.unterkunft, scharf) ; droits nés avec la clé (b) ; manifeste : clé ausstehend 20261112418420 renommée 20261113432200 — train 37 ; attribué par A.mig 03:50Z ; relecture A.mig |
 | 20261113432210 | M2.s-wagons37a | 431500 v4 permis TL/EL : 13 lignes role_permissions par insert simple on conflict do nothing, fuhrpark_fs_rechte_ergaenzen() supprimée, fuhrpark_fs_anwenden() sans recalcul de droit (AUS fuhrpark:fuehrerschein_tl_el) — train 37 ; attribué par A.mig 03:50Z ; relecture A.mig |
 | 20261113432220 | M2.a2-plan | FAUTE-A2-plan-02/04 : create or replace arbzg_tag_befund(uuid,date) (durée = brut − pause légale ; pas de repos entre deux services du même jour), derrière planung:arbzg_streng (AUS) — m2/a2-plan-fix-1113 — train 37 ; attribué par A.mig 03:50Z ; relecture A.mig |
+| 20261113432230 | M1.ba-12 | T04 Kraftstoff MA (ex 20261112418410, corps inchangé, git mv) — m1/ba-12-t04-t37-1112 — train 37 ; attribué par A.mig 04:10Z ; relecture A.mig |
+| 20261113432240 | M1.ba-19 | T01 Arbeitsunfall v2 (ex 20261112418460, corps inchangé) — m1/ba-19-arbeitsunfall-v2-1113 — train 37 ; AVANT 432250 ; attribué par A.mig 04:10Z ; relecture A.mig |
+| 20261113432250 | M1.ba-19 | FAUTE-ARBEITSUNFALL-01 (ex 20261112418640, corps inchangé) — APRÈS 432240 — train 37 ; attribué par A.mig 04:10Z ; relecture A.mig |
+| 20261113432260 | M1.ba-20 | T48 Bautagebuch v2 (ex 20261112418470, corps inchangé) — m1/ba-20-t48-v2-1113 — train 37 ; attribué par A.mig 04:10Z ; relecture A.mig |
+| 20261113432270 | M1.ba-20 | G20 seconde Meldung (ex 20261112418630, corps inchangé) — m1/ba-15-g20-1112 — train 37 ; attribué par A.mig 04:10Z ; relecture A.mig |
+| 20261113432280 | M2.a2-sql | M-1 FAUTE-A2-sql-03/04 Büro ancien mois : buero_monat_offen/buero_freigabe_frei + aide buero_alter_monat_sperre_an (AUS buero:alter_monat_sperre) — m2/a2-sql-fix-1113 — train 37 (433100 proposé, non retenu) ; attribué par A.mig 04:10Z ; relecture A.mig |
+| 20261113432290 | M2.a2-sql | M-2 FAUTE-A2-sql-05 smart_relais profils secondaires : smart_relais_beantworten/lage + aide smart_relais_meine_profile (AUS smart.staffelstab_lage) — train 37 (433110 proposé, non retenu) ; attribué par A.mig 04:10Z ; relecture A.mig |
+| 20261113432300 | M2.a2-partiels | FAUTE-A2-partiels-06 : part state:dokumente kontrolle_vorbereiten (recht sonder.kontrolle_vorbereiten), sous l interrupteur de règle comme 432110 — APRÈS 432110 — train 37 ; attribué par A.mig 04:10Z ; relecture A.mig |
