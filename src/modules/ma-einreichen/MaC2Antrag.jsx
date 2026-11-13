@@ -10,8 +10,12 @@ import { prepFile } from "../../lib/files.js";
 import { fehlerInSicht } from "../../lib/fehlerInSicht.js";
 import { abwesenheitDatumFehler, DATUM_UNGUELTIG_TEXT } from "../abwesenheit/logic.js";
 import { C2Krank, C2Gespraech, C2Sonst, C2Vorschuss } from "./MaC2Einreichen.jsx";
-import { ANTRAG_LABEL, antragWerte, antragMitDatei } from "./ma-c2-verdrahtung.js";
+import { ANTRAG_LABEL, antragWerte, antragMitDatei, zurueckMelden } from "./ma-c2-verdrahtung.js";
 import "./ma-c2-host.css";
+import { schalterAn } from "../../data/backendFlag.js";
+import { ARBEITSUNFALL_SCHALTER } from "../arbeitsunfall/logic.js";
+import { arbeitsunfallRepository } from "../arbeitsunfall/repository.js";
+import KrankUnfallFeld, { KRANK_UNFALL_WAEHLEN } from "../arbeitsunfall/components/KrankUnfallFeld.jsx";   // T01 (12.11) : la case « Arbeitsunfall », derrière read_from["ma:arbeitsunfall"]
 
 
 const SICHT = { krank: C2Krank, gespraech: C2Gespraech, sonstige: C2Sonst, vorschuss: C2Vorschuss };
@@ -29,6 +33,9 @@ export default function MaC2Antrag({ typ, onClose, onSubmit }) {
   const refuse = (msg, ...ids) => { setFeld(ids); return setFehler(msg); };
   const onFeld = (id) => setFeld((f) => (f.includes(id) ? f.filter((x) => x !== id) : f));
   useEffect(() => { if (fehler && typeof document !== "undefined") fehlerInSicht(document.getElementById("wferr")); }, [fehler]);
+  const unfallAn = typ === "krank" && schalterAn(ARBEITSUNFALL_SCHALTER);
+  const [unfaelle, setUnfaelle] = useState(null); const [unfall, setUnfall] = useState({ an: false, id: "" });
+  useEffect(() => { if (!unfallAn) return undefined; let lebt = true; arbeitsunfallRepository.eigene().then((l) => { if (lebt) setUnfaelle(l); }, () => { if (lebt) setUnfaelle([]); }); return () => { lebt = false; }; }, [unfallAn]);
   // P005-05 : Échap ferme la feuille, comme AntragModal (Urlaub). Crochet posé avant le retour anticipé.
   useEffect(() => {
     if (typeof window === "undefined") return undefined;
@@ -38,7 +45,7 @@ export default function MaC2Antrag({ typ, onClose, onSubmit }) {
   }, [onClose]);
   if (!Sicht) return null;
 
-  const onAktion = ({ a }) => { if (a === "w-sheetx" || a === "w-sheet" || a === "hintergrund") onClose && onClose(); };
+  const onAktion = ({ a }) => { if (a === "w-sheetx" || a === "w-sheet" || a === "hintergrund") onClose && onClose(); if (a === "w-sheet") zurueckMelden(); };   // A2-ma-20
   const onSenden = async (form) => {
     setFehler(""); setFeld([]);
     const { von, bis, detail, betrag, datei } = antragWerte(typ, form);
@@ -48,6 +55,7 @@ export default function MaC2Antrag({ typ, onClose, onSubmit }) {
     if (von && bis && String(bis) < String(von)) return refuse(tt("Bis-Datum liegt vor Von-Datum."), "wf-bis");
     if (typ === "vorschuss" && !(+betrag > 0)) return refuse(tt(String((form.querySelector("#wf-betrag") || {}).value || "").trim() ? "Bitte Betrag als Zahl angeben, z. B. 300 oder 300,50." : "Bitte Betrag angeben."), "wf-betrag");   // revue 25 H1
     if (typ === "sonstige" && !String(detail || "").trim()) return refuse(tt("Bitte dein Anliegen beschreiben."), "wf-anl");
+    if (unfallAn && unfall.an && !unfall.id) { refuse(tt(KRANK_UNFALL_WAEHLEN), "wf-unfall"); return; }
     const erstellt = new Date().toISOString();
     if (sendetRef.current) return;
     sendetRef.current = true; setBusy(true);
@@ -64,9 +72,12 @@ export default function MaC2Antrag({ typ, onClose, onSubmit }) {
       grund: typ === "sonstige" ? (String(detail || "").trim() || undefined) : undefined,
       detail: typ === "krank" ? `Krank ${von}${bis && bis !== von ? " – " + bis : ""}${detail ? " · " + detail : ""}`
         : detail || ANTRAG_LABEL[typ],
-    }); } catch (err) { setFehler(String((err && err.message) || tt("Senden fehlgeschlagen. Bitte erneut versuchen."))); }
+    });
+    // T01 : la Krankmeldung partie, la case la lie à SA déclaration (best-effort : la Krankmeldung ne tombe jamais pour le lien).
+    if (unfallAn && unfall.an && unfall.id) { try { await arbeitsunfallRepository.krankVerknuepfen(unfall.id, entwurfId); } catch (e) { console.warn("[arbeitsunfall] Krankmeldung verknüpfen", e); } }
+    } catch (err) { setFehler(String((err && err.message) || tt("Senden fehlgeschlagen. Bitte erneut versuchen."))); }
     sendetRef.current = false; setBusy(false);
   };
-  const blatt = <div className="ma-c2-hote ma-c2-fix" data-anker={"antrag." + typ}><Sicht onAktion={onAktion} onSenden={onSenden} fehler={fehler} fehlerFeld={feld} onFeld={onFeld} busy={busy} /></div>;
+  const blatt = <div className="ma-c2-hote ma-c2-fix" data-anker={"antrag." + typ}><Sicht onAktion={onAktion} onSenden={onSenden} fehler={fehler} fehlerFeld={feld} onFeld={onFeld} busy={busy} zusatz={unfallAn ? <KrankUnfallFeld wert={unfall} onWert={setUnfall} liste={unfaelle} /> : null} /></div>;
   return blatt;
 }

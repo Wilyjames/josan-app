@@ -1,4 +1,4 @@
-// KOMM-DESIGN 08.11.2026 — PORTE de l'écran Team (exigée par A / Wilfrid) : l'app, nourrie en dev avec
+// KOMM-DESIGN 08.11.2026 — PORTE de l'écran Team (exigée par A / Proprietaire) : l'app, nourrie en dev avec
 // EXACTEMENT les données de démo de team-app.html (?dev=dispo&welt=komm), doit rendre la maquette à
 // moins de 1 % de pixels différents, à 1440×900 et à 390×844.
 //

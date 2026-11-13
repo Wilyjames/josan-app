@@ -1,4 +1,4 @@
-// REVUE anforderungen 11.11 · second tour — les décisions TRANCHÉES (délégation de Wilfrid du 10.11), bancs de COMPORTEMENT.
+// REVUE anforderungen 11.11 · second tour — les décisions TRANCHÉES (délégation de Proprietaire du 10.11), bancs de COMPORTEMENT.
 //  D1 · « Erinnerung » : le Mitarbeiter répond « Gesehen » (team_anforderung_antworten(id, {}), migration 260100) ;
 //       « Dokument senden » : le tap mène au Profil (Meine Nachweise), il ne ferme rien sans document.
 //  D3 · Tausch : la Schicht se lit en date (« Di, 03.11. »), plus « 02.11-08.11.26 · Di (KW+1) ».

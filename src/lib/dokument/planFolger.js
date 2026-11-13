@@ -5,7 +5,7 @@
 //  « le system de signature de leistungsnachweis n est pas deployer..les cran
 //  n existe pas..pour les templates » puis « il ya pas les ecrans neccessaire
 //  pour la signature...ca existe seulement dans la demo..mais pas en
-//  production » (Wilfrid, CEO, 08.10.2026, 12 h 55 et 13 h 05).
+//  production » (Proprietaire, CEO, 08.10.2026, 12 h 55 et 13 h 05).
 //
 //  LA CAUSE, LUE DANS LE CODE. L'écran de signature (DokumentAnsicht, le
 //  lecteur 475, le pad) existe et il est hébergé : la Mappe de la Sakra
@@ -43,7 +43,7 @@
 //  08.10.2026 · WORTLAUT 516 — EN PRODUCTION, SUR LES VRAIES DONNÉES, IL N'Y
 //  AVAIT TOUJOURS PAS D'ÉCRAN POUR SIGNER. « ouvre le server...tume montre
 //  comment unterschreiben..il ya pasl ecran....ce que u vois n est que pour
-//  la demo.. » puis « montre moicomment on signe » (Wilfrid, CEO, 17 h 25).
+//  la demo.. » puis « montre moicomment on signe » (Proprietaire, CEO, 17 h 25).
 //
 //  LA CAUSE, MESURÉE SUR LA COPIE DE LA KW 42 DE LA PRODUCTION (sauvegarde
 //  377, docs/AUTOPILOT/LN-516/MESSUNG.md) : dix grappes ; huit dérivaient
@@ -55,7 +55,7 @@
 //
 //  CE QUI CHANGE (décision 456, motif écrit) : UNE PRÉCONDITION QUI MANQUE
 //  NE REFUSE PLUS LE DOCUMENT, ELLE S'ÉCRIT DEDANS (« Noch zu ergänzen »,
-//  décision de Wilfrid du 02.10 : une Pflichtangabe ouverte ne refuse pas ;
+//  décision de Proprietaire du 02.10 : une Pflichtangabe ouverte ne refuse pas ;
 //  514 : avertir, ne pas bloquer).
 //   · Kunde sans LNW-Typ réglé : le gabarit se choisit d'après le nom
 //     (InfraGO, FWD, FSG, Fahrwegdienste ; `lnwTypAusName`), sinon le

@@ -1,7 +1,7 @@
 // ============================================================
 //  LES COULEURS EN DUR HORS DES VARIABLES DE THÈME.
 //
-//  Ordre de Wilfrid du 12.10 : « le dark mode doit être corrigé et optimisé
+//  Ordre de Proprietaire du 12.10 : « le dark mode doit être corrigé et optimisé
 //  pour toute l'application ». Une couleur écrite en hex ou en rgb() DANS un
 //  composant ne suit aucun thème : elle reste la même en clair et en sombre.
 //  Elle se relève même sans défaut visible aujourd'hui, parce qu'elle est la

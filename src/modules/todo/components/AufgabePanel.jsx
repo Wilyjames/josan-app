@@ -608,12 +608,12 @@ export default function AufgabePanel({
                     onSchliessen={() => setGewaehlt("")}
                   />
                 )
-                : (
+                : sichtbar.length ? (
                   <div className="empty aufg-leer aufg-leer-detail">
                     <p>{tt("Keine Aufgabe gewählt.")}</p>
-                    <p className="empty-grund">{tt("Links eine Zeile wählen — sie öffnet sich hier in voller Breite.")}</p>
+                    <p className="empty-grund">{tt("Eine Zeile der Liste wählen — sie öffnet sich hier.")}</p>{/* BA-07 F1 : le detail est sous la liste au telephone, pas de links ; une liste vide n a rien a choisir */}
                   </div>
-                )}
+                ) : null}
             </div>
           </div>
         )}

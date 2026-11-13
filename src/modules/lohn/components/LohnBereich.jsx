@@ -16,12 +16,12 @@
 //  et que buildGeld) ; les conditions vivent dans stammdaten (édition via
 //  setStammdaten) — app = source unique. N'altère pas le Lohn v1.
 // ============================================================
-import { meldeLohnDivergenz } from "../../../lib/sentinelle.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { meldeLohnDivergenz } from "../../../lib/sentinelle.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { useWurzelMarke, stFormKette } from "../../gemeinsam/wurzelMarke.js"; import Verbandbuch from "../../arbeitsunfall/components/Verbandbuch.jsx"; import { ARBEITSUNFALL_SCHALTER } from "../../arbeitsunfall/logic.js"; import { schalterAn as t01SchalterAn } from "../../../data/backendFlag.js";   /* T01 (12.11) : Verbandbuch */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { NUR_SUIVI_ROLLEN } from "../rechte.js";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query"; import LohnPostfach from "./LohnPostfach.jsx"; import { lohnPostfachAn } from "../lohnPostfach.js"; import { readFromKarte } from "../../../data/backendFlag.js"; // M2.reste-non-fait 12.11 : Wortlaut 525 Lohn-Postfach, AUS postfach:lohn (collé)
-import { tt } from "../../../i18n.js"; import RechnungsausgangImport from "./RechnungsausgangImport.jsx";   // G1 (Wilfrid 09.11.2026)
+import { tt } from "../../../i18n.js"; import RechnungsausgangImport from "./RechnungsausgangImport.jsx";   // G1 (Proprietaire 09.11.2026)
 import { clean, euroTausend as euro, fmtH, gleicherName, namensSchluessel, rund2 } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
 import { dateLabel, monthKey, monthLabel, dayDate, DAYS_S, heuteIso, berlinDatum } from "../../../lib/dates.js";
 // 04.09.2026, scénario S34 — « die Waisenzeile, die ihren Namen behält ». La
@@ -131,7 +131,7 @@ import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/e
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
 import { erzeugePremiumExcel } from "../../../lib/export/excel.js";
 import { exEuro, exStundenDez, dateiName, lohnDateiname, csvMitBom } from "../../../lib/export/brand.js";
-import { mitarbeiterVerlaufDokument } from "../export.js"; import AzkAuszahlungFelder from "./AzkAuszahlungFelder.jsx"; import VmaAussendienstFeld from "./VmaAussendienstFeld.jsx"; import AzkModusJeMa from "./AzkModusJeMa.jsx"; import FeiertageListe from "./FeiertageListe.jsx"; import { StammdatenSchreiben } from "./nachweis/stammdatenSchreiben.js"; import AzkMonatsentscheid from "./AzkMonatsentscheid.jsx"; import { useAzkAuszahlung, AZK_EINSTELLUNGEN_QK, AZK_AUSZAHLUNG_KETTE_QK, azkAuszahlungKetteLesen } from "../useAzkAuszahlung.js"; import { lohnMonatZeileRechner, geldMonateVon } from "../lohnMonatRezept.js"; import { lohnAusgleichBauer } from "../lohnMonatQuelle.js"; import { kategorienJeMaBauer, lohnEinsaetzeAus, lohnMonatKonfig, lohnMonatArgumente, ausgleichArgument, useLohnStatusMap, lohnZaehltMarkiert } from "../lohnMonatQuelle.js"; import { istUnentschieden } from "../../zeitbefund/logic.js";   // EXT-15 · B-13 (K1E-17) · ZF-04 : istUnentschieden (l'import AVANT le commentaire, train 24)
+import { mitarbeiterVerlaufDokument } from "../export.js"; import AzkAuszahlungFelder from "./AzkAuszahlungFelder.jsx"; import VmaAussendienstFeld from "./VmaAussendienstFeld.jsx"; import AzkModusJeMa from "./AzkModusJeMa.jsx"; import FeiertageListe from "./FeiertageListe.jsx"; import { StammdatenSchreiben } from "./nachweis/stammdatenSchreiben.js"; import AzkMonatsentscheid from "./AzkMonatsentscheid.jsx"; import { useAzkAuszahlung, AZK_EINSTELLUNGEN_QK, AZK_AUSZAHLUNG_KETTE_QK, azkAuszahlungKetteLesen } from "../useAzkAuszahlung.js"; import { lohnMonatZeileRechner, geldMonateVon } from "../lohnMonatRezept.js"; import { lohnAusgleichBauer } from "../lohnMonatQuelle.js"; import { kategorienJeMaBauer, lohnEinsaetzeAus, lohnMonatKonfig, lohnMonatArgumente, ausgleichArgument, useLohnStatusMap, lohnZaehltMarkiert } from "../lohnMonatQuelle.js"; import { istUnentschieden } from "../../zeitbefund/logic.js"; import { lnVorbereitetNurAufWunsch } from "../../../lib/lnPapier.js";   // EXT-15 · B-13 (K1E-17) · ZF-04 : istUnentschieden (l'import AVANT le commentaire, train 24) ; 12.11 abschluss-ln-box : lnVorbereitetNurAufWunsch (ligne neutre)
 
 // Bloc 11 (mission 48) : le filtre de la recherche globale par Mitarbeiter.
 const sucheTrifft = (suche, name) =>
@@ -343,7 +343,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   onVorschau = null,
   // Clause 419 ④ : les semaines estimees du Kraftstoff (`null` tant que non lues).
   alleWochen = null }) {
-  // 02.09.2026 (décision de Wilfrid, K-1417) — LE MOIS OÙ L'ON VIT S'OUVRE
+  // 02.09.2026 (décision de Proprietaire, K-1417) — LE MOIS OÙ L'ON VIT S'OUVRE
   // TOUJOURS, même vide : on doit pouvoir y lire le zéro, qui est la réponse
   // juste. `monateVerfuegbar` reste PURE (ses bancs ne dépendent d'aucune
   // horloge) ; c'est ici que l'horloge entre, à un seul endroit.
@@ -550,8 +550,8 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
 
   const pruefung = useMemo(() => abschlussPruefung({ einsaetze, statusMap, monat: mk,
     offeneIstZeiten, lnState, lohnBlocker: lohnBlocker.gesamt,
-    offeneKlaerungen: offeneKlaerungen.length, nachweisTage, nurBestaetigt: !!(konfig && konfig.nurBestaetigt) }),
-  [einsaetze, statusMap, mk, offeneIstZeiten, lnState, lohnBlocker, offeneKlaerungen, nachweisTage, konfig]);
+    offeneKlaerungen: offeneKlaerungen.length, nachweisTage, nurBestaetigt: !!(konfig && konfig.nurBestaetigt), wochen: lnVorbereitetNurAufWunsch() ? alleWochen : null }),   // 12.11 abschluss-ln-box : la box entière, comme l'écran 07 (AUS : c502)
+  [einsaetze, statusMap, mk, offeneIstZeiten, lnState, lohnBlocker, offeneKlaerungen, nachweisTage, konfig, alleWochen]);
 
   // BUGS-947 · S165-2 / S165-5 — LE MOIS D'AVANT EST CELUI DU CALENDRIER,
   // pas « la case précédente de la barre ». `monate` ne liste que les mois
@@ -762,7 +762,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     return s && s.gruende && s.gruende.length ? s.gruende : null;
   };
   // ============================================================
-  //  04.09.2026 — RÈGLE (1) DE WILFRID : LA FREIGABE SE DEMANDE (audit A1-1).
+  //  04.09.2026 — RÈGLE (1) DE PROPRIETAIRE : LA FREIGABE SE DEMANDE (audit A1-1).
   //
   //  « Lohn freigeben » partait au premier clic : c'est le geste par lequel
   //  l'argent d'un homme s'arrête et part en Lohnbuchhaltung. On nomme donc
@@ -1135,7 +1135,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
             {" "}{tt("Bezahlte Abwesenheiten (Urlaub, Krank, UP, Feiertag) zählen im Brutto — nackter Grundlohn, ohne Zuschläge.")}
           </div>
           {/* ============================================================
-              03.09.2026 — WILFRID TRANCHE (Q4). LE CHIFFRE NE SE VÉRIFIE PAS
+              03.09.2026 — PROPRIETAIRE TRANCHE (Q4). LE CHIFFRE NE SE VÉRIFIE PAS
               À LA CALCULETTE, ET IL DOIT LE DIRE.
 
               MESURE (R02, ce matin, modules/lohn/nachweis.js l.313) :
@@ -1215,7 +1215,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
                   <th>{tt("Mitarbeiter")}</th><th className="r">{tt("Einsätze")}</th>
                   <th className="r">{tt("Netto h")}</th><th className="r">{tt("Grundlohn")}</th>
                   <th className="r">{tt("Zuschläge")}</th><th className="r">{tt("Brutto €")}</th>
-                  {/* n°113 — Wilfrid, 11.08 : « le montant SANS Abzüge, après
+                  {/* n°113 — Proprietaire, 11.08 : « le montant SANS Abzüge, après
                       le montant AVEC Abzüge », et « ça doit être dans Lohn ».
                       Le Verlauf l'avait ; ce tableau-ci, celui de tout le
                       mois, s'arrêtait au Brutto. */}
@@ -1477,7 +1477,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
 
   // 11.08 — LES ABZÜGE DE CETTE PERSONNE, PÉRIODE PAR PÉRIODE.
   //
-  // Wilfrid : « ça doit être dans Lohn », et « qu'on voie le montant SANS
+  // Proprietaire : « ça doit être dans Lohn », et « qu'on voie le montant SANS
   // Abzüge, après le montant AVEC Abzüge ». Les deux sources sont celles qui
   // les DÉTIENNENT — les Vorschüsse coupés (module Anträge) et les coupures
   // carburant confirmées (module Kraftstoff) — et non un compteur recopié
@@ -1522,7 +1522,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
       // l'autorité » (02.09.2026, agents). Quinze lignes plus haut, la porte
       // du Vorschuss applique déjà la loi du n°321/n°345 — `gleicherName` —
       // pendant que celle-ci comparait deux chaînes brutes. Décision de
-      // Wilfrid du 26.08 (Wortlaut 169) : « Hans Müller » et « hans müller »
+      // Proprietaire du 26.08 (Wortlaut 169) : « Hans Müller » et « hans müller »
       // sont le MÊME homme, PARTOUT. Les deux moitiés d'un seul montant
       // posaient deux questions différentes : la coupe n'entrait jamais dans
       // le Verlauf, et l'écran affichait une Auszahlung trop haute.
@@ -1808,7 +1808,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
                   <th className="r">{tt("Zuschläge")}</th><th className="r">{tt("Abw. bez.")}</th>
                   {miVerlauf && <th className="r">{tt("Aufstockung 8 h")}</th>}{/* AUD-D16-G5-003 (04.11.2026) : la colonne n'existe que si le plancher paie quelque chose, comme aux exports */}
                   {azkVerlauf && <th className="r">{tt("AZK-Geld")}</th>}{agVerlauf && <th className="r">{tt("Ausgleich Vormonat")}</th>}<th className="r">{tt("Brutto €")}</th>{vmaVerlauf && <th className="r">{tt("VMA")}</th>}
-                  {/* 11.08 (Wilfrid) : « on doit voir le montant SANS Abzüge,
+                  {/* 11.08 (Proprietaire) : « on doit voir le montant SANS Abzüge,
                       après le montant AVEC Abzüge » — et « ça doit être dans
                       Lohn », pas au Protokoll global. Ici, à côté des heures
                       qui produisent le Brutto. */}
@@ -1915,7 +1915,7 @@ const spurVorher = {};
 // Un taux en lecture : « 16,50 » (virgule allemande), ou le signe du vide.
 // Inhaber 30.10.2026 : dit désormais `matrixZelle` (stundensatz.js) — le taux DU JOUR, « 15 (Std.) » hérité, « 0 € » marqué.
 
-function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = null }) { const darfZ = darfZuschlaegeBearbeiten(drole);   // K3-ZUSCHLAG-SAETZE : lohn.zuschlaege_bearbeiten — ohne Recht LESEND (Rechte-Regel 6491613069 ②, K3-PRÜFER-G 6522716428)
+function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = null }) { const formMarke = useWurzelMarke("data-rf-form", stFormKette); /* M3 11.11 PR-verw-l-06 */ const darfZ = darfZuschlaegeBearbeiten(drole);   // K3-ZUSCHLAG-SAETZE : lohn.zuschlaege_bearbeiten — ohne Recht LESEND (Rechte-Regel 6491613069 ②, K3-PRÜFER-G 6522716428)
   const konfig = kf.konfig;
   // 24.09.2026 (VT2609, BE|lohn|lohn-stundenloehne) — les fonctions que
   // chaque homme exerce, pour les nommer sous son nom au tableau des
@@ -2064,7 +2064,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
     setStammdaten({ ...sd, absenzRegeln: A });
   };
 
-  // DÉCISION WILFRID 07.08 (JOSAN-P0-005) : « je dois pouvoir einstellen cela
+  // DÉCISION PROPRIETAIRE 07.08 (JOSAN-P0-005) : « je dois pouvoir einstellen cela
   // dans l'app » — UNE source. NZ/SZ/FZ écrivent directement la RÈGLE de
   // Zuschlag correspondante (celle que la paie applique) ; le Nachweis en
   // dérive ses taux. ÜZ n'est pas une règle horaire : il reste à part.
@@ -2121,7 +2121,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
   // ============================================================
   //  05.09.2026 · BEFUND LNS-005 — LE CHOIX A OU B, ICI, EN DEUX OPTIONS.
   //
-  //  ORDRE DE WILFRID (05.09, 23 h 15) : « programme de telle sorte qu'on
+  //  ORDRE DE PROPRIETAIRE (05.09, 23 h 15) : « programme de telle sorte qu'on
   //  puisse choisir soit A soit B ». Le VMA — 14,00 € par jour dès 8 h nettes
   //  en déplacement, exonéré d'impôt et de charges — était CALCULÉ et IMPRIMÉ
   //  dans « Lohnkosten-Gesamt » du Stundenzettel, et ne sortait par AUCUNE
@@ -2337,8 +2337,8 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
         <div className="sec-h"><span className="sec-n">{secIkone("⚙")}</span>
           <span className="sec-t">{tt("AUTOMATISCHER LOHN — REGELN")}</span></div>
         <div className="sec-b">
-          <div className="st-form">
-            {/* D1, 26.10.2026 — décision de Wilfrid : « jamais de Zuschläge » sur un Ausfall bezahlt. La case
+          <div className="st-form" ref={formMarke}>
+            {/* D1, 26.10.2026 — décision de Proprietaire : « jamais de Zuschläge » sur un Ausfall bezahlt. La case
                 « Ausfall (bezahlt): Zuschläge einrechnen » est RETIRÉE : à partir du 01.10.2026 le moteur ne l'écoute
                 plus (lib/lohn.js#ausfallZuschlagAltRecht) ; la valeur rangée ne vaut que pour les mois déjà payés. */}
             <label className="chk"><input type="checkbox" data-anker="lohn.konfig.nurBestaetigt" checked={!!konfig.nurBestaetigt}
@@ -2607,7 +2607,7 @@ function upRegelAbSetzen(sd, setStammdaten, journal, wert) {
 // ============================================================
 //  Écran — onglets internes
 // ============================================================
-export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStammdaten = null, toast, drole, goto, onZiel, lnState = {}, rechnreg = null, setRechnreg = null,   // G1 (Wilfrid 09.11.2026) : le Rechnungsausgang, importé par Lohn chaque mois (onglet Büro)
+export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStammdaten = null, toast, drole, goto, onZiel, lnState = {}, rechnreg = null, setRechnreg = null,   // G1 (Proprietaire 09.11.2026) : le Rechnungsausgang, importé par Lohn chaque mois (onglet Büro)
   // 07.10.2026 · SMART v2, lot J : `onVorschau(quellen)` — voir MonatTab.
   onVorschau = null,
   // I1 · update 16 : la carte des Befunds descend de App.jsx avec le sidecar
@@ -2629,7 +2629,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
   // d'autre du module Lohn (pas de Nachweis, Abzüge, Klärung, Konditionen).
   //
   // 01.10.2026 · LE QUALITÄTSMANAGEMENT Y ENTRE, et la raison est mesurée.
-  // Wilfrid lui a ouvert la paie en LECTURE (clause 309 : « nn il doit lire
+  // Proprietaire lui a ouvert la paie en LECTURE (clause 309 : « nn il doit lire
   // ca..pour pouvoir signaler quand linfo est manquante »), donc il voit cet
   // écran. Mais le Prüfassistent complet envoie vers la Durchführung, les
   // Bestätigungen et le carburant, trois écrans que des cloisonnements décidés
@@ -2790,7 +2790,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
           porte de paie. Sans lui il imprimait le PLAN à côté d'un euro calculé
           sur le RÉEL — 7,5 h · 165,00 € contre 4 h · 88,00 € le 19.08. */}
       {seg === "nachweis" && <StammdatenSchreiben.Provider value={setStammdaten}><NachweisTab einsaetze={einsaetze} sd={sd} ist={ist} toast={toast} suche={suche} befund={befund} sonderfaelle={sonderfaelle} /></StammdatenSchreiben.Provider>}
-      {seg === "buero" && <RechnungsausgangImport drole={drole} rechnreg={rechnreg} setRechnreg={setRechnreg} data={data} toast={toast} />}{seg === "buero" && <BueroTab {...gemein} mutiereStammdaten={mutiereStammdaten} />}
+      {seg === "buero" && t01SchalterAn(ARBEITSUNFALL_SCHALTER) && <Verbandbuch toast={toast} />}{seg === "buero" && <RechnungsausgangImport drole={drole} rechnreg={rechnreg} setRechnreg={setRechnreg} data={data} toast={toast} />}{seg === "buero" && <BueroTab {...gemein} mutiereStammdaten={mutiereStammdaten} />}
       {/* 11.08 — « refuse la coupe qui dépasse, reporte le reste au mois
           suivant ». Pour connaître le plafond, celui qui coupe doit connaître
           la paie du mois : il reçoit les mêmes entrées que Lohn-Monat et

@@ -1,4 +1,4 @@
-// 09.11.2026 · KOMM-11 — FIX-TEAM (ordre de Wilfrid relayé par A) : « chaque Abteilung a son émoticône ». Côté Dispo, un service se montre
+// 09.11.2026 · KOMM-11 — FIX-TEAM (ordre de Proprietaire relayé par A) : « chaque Abteilung a son émoticône ». Côté Dispo, un service se montre
 // par un rond de SA couleur et un pictogramme blanc (table partagée src/lib/abteilungIkonen.js) — plus jamais d'initiales (LN, KR, EI…).
 // Le banc (app locale, ?dev=dispo&welt=komm, Geschäftsführung), à 1440 et 390 :
 //  ① Team › Postfach : chaque ligne de service porte un rond .km-abt avec son pictogramme (svg path), sans texte ; ≥ 5 services ;

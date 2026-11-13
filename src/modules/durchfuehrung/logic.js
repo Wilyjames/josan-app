@@ -136,7 +136,7 @@ export function praesenzWortlaut(status, grund) {
 // ============================================================
 //  06.09.2026 · DÉCISION 38 (S05) — LA MELDUNG DU SAKRA LAISSE SA LIGNE.
 //
-//  Wilfrid, mot pour mot : « La Meldung du Sakra (S05) — marquer un absent
+//  Proprietaire, mot pour mot : « La Meldung du Sakra (S05) — marquer un absent
 //  depuis le téléphone : TRACE OUI (n°158), MOTIF FACULTATIF — chaque Meldung
 //  laisse une ligne de Verlauf (qui, quand, qui est absent) ; le motif reste à
 //  l'Einsatzleitung. »
@@ -409,7 +409,7 @@ export function normierteIstZeit(x) {
 //
 //  Les textes et le seuil sont ceux de `zeitbefund/logic.js` sur la branche
 //  rev-zeitbefund (IST_DAUER_NULL, IST_UNPLAUSIBEL_LANG,
-//  IST_PLAUSIBEL_MAX_MINUTEN = 14 h, VALEUR PROVISOIRE de Wilfrid). Ils sont
+//  IST_PLAUSIBEL_MAX_MINUTEN = 14 h, VALEUR PROVISOIRE de Proprietaire). Ils sont
 //  recopiés ICI parce que la base de cette branche ne les porte pas encore :
 //  une importation casserait la base. Quand les deux revues sont fondues,
 //  ces trois lignes doivent s'importer de là — une seule autorité.

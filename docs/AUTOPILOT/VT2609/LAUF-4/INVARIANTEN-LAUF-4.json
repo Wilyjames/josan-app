@@ -472,7 +472,7 @@
           "woher": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl, 12.10.2026 — n°466 (Klasse A, der Riegel prueft nur den Anfang der Periode) und n°467 (Klasse C, der Tabellenweg hat gar keinen Riegel), vom Los K7 gemessen und vom Los M4 numeriert und eingetragen",
           "klasse": "A und C",
           "satz": "Das Tor der Rechnungs-Zuordnung prueft nur den ANFANG des Leistungszeitraums (`rechnungMonatVerriegelt(zrVon)`, ln/rechnungRepository.js Z. 122 und 163 (nach n°465 vom 12.10, das die Wiederholungsfrage vor den Riegel gestellt hat)), und die Serverfunktion `rechnung_zeitraum_zuordnen` prueft den Monat gar nicht.",
-          "folge": "Teil (c) dieser Pruefung wird am 07.12 rot werden, und das ist GEWOLLT: Wilfrid hat am 12.10 entschieden, den Befund nach dem LAUF 4 zu behandeln. Der Lauf soll ihn ZEIGEN. Kein Los flickt ihn unterwegs."
+          "folge": "Teil (c) dieser Pruefung wird am 07.12 rot werden, und das ist GEWOLLT: Proprietaire hat am 12.10 entschieden, den Befund nach dem LAUF 4 zu behandeln. Der Lauf soll ihn ZEIGEN. Kein Los flickt ihn unterwegs."
         }
       ]
     },
@@ -1262,7 +1262,7 @@
     {
       "id": "BETT-NIE-ZWEIMAL",
       "satz_vorschlag": "Ein Bett, einmal vergeben, wird am selben Tag nicht zweimal vergeben.",
-      "motiv": "Der heutige Code verbietet es NICHT, und das ist eine Entscheidung Wilfrids: `Regel 15 — ALERTE, JAMAIS BLOCAGE` (unterkunft/logic.js Z. 113-116: `on n'invente pas un refus — l'homme dort quelque part ce soir`). Als Verbot formuliert waere der Invariant eine erfundene Regel. Er lebt weiter als DOPPELBETT-NIE-STUMM: die Ueberschneidung ist erlaubt, das Schweigen nicht."
+      "motiv": "Der heutige Code verbietet es NICHT, und das ist eine Entscheidung Proprietaires: `Regel 15 — ALERTE, JAMAIS BLOCAGE` (unterkunft/logic.js Z. 113-116: `on n'invente pas un refus — l'homme dort quelque part ce soir`). Als Verbot formuliert waere der Invariant eine erfundene Regel. Er lebt weiter als DOPPELBETT-NIE-STUMM: die Ueberschneidung ist erlaubt, das Schweigen nicht."
     },
     {
       "id": "BAUSTELLE-FERTIG-KEINE-PLANUNG",

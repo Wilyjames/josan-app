@@ -1,7 +1,7 @@
 // ============================================================
 //  SIM5 · T6-S — UN REFUS N'EST PAS UN CONFLIT.
 //
-//  DÉCISION DE WILFRID (23.10, « décide selon ton vorschlag »). Le défaut
+//  DÉCISION DE PROPRIETAIRE (23.10, « décide selon ton vorschlag »). Le défaut
 //  de production, cause racine du hotfix J-LOHN-BLOCK : le profil `qm` VOIT
 //  la paie et ne l'ÉCRIT pas. Son geste (une ligne PSA, avant le volet ③)
 //  redéposait `state:lohnsaetze` inchangé ; la policy d'UPDATE filtrait la
@@ -151,7 +151,7 @@ describe("T6-S (b) — la RLS filtre la ligne : c'est un REFUS, pas une collisio
     expect(e.status).toBe(403);
     const file = S.ausstehendeSchreibungen();
     //  24.10.2026 — `wartetAufBestaetigung` était `true` ici. Il vaut désormais
-    //  TOUJOURS `false` (`99af3856b`), sur l'ordre que Wilfrid a dit trois fois
+    //  TOUJOURS `false` (`99af3856b`), sur l'ordre que Proprietaire a dit trois fois
     //  (14.10, 16.10, 22.10) : « je ne veux plus voir ces bandes jaunes. tout
     //  doit se faire automatiquement, sans qu'on ne clique sur ok ». CE QUE LA
     //  CLAUSE DIT DANS SON TITRE N'A PAS BOUGÉ et reste mesuré : l'entrée RESTE

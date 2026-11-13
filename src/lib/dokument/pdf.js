@@ -892,7 +892,7 @@ export function dokumentDateiName(gabarit, dokument) {
 //
 //  LE FAIT. Les quatre sorties ci-dessous traçaient TOUJOURS la feuille que la
 //  maison dessine (`baueDokumentPdf`) : mêmes rubriques que le formulaire de
-//  Wilfrid, autre mise en page, autre papier. La Baustellen-Checkliste, la
+//  Proprietaire, autre mise en page, autre papier. La Baustellen-Checkliste, la
 //  Baustellenkontrolle et les trois Leistungsnachweise sortaient donc sur un
 //  document qui RESSEMBLAIT à l'original sans l'être.
 //
@@ -901,7 +901,7 @@ export function dokumentDateiName(gabarit, dokument) {
 //  porter (la liste « Noch zu ergänzen », les annexes de la maison, un article
 //  sans ligne imprimée, un texte coupé faute de place) part sur une FEUILLE
 //  ANNEXE ajoutée après le formulaire et tracée par le moteur de la maison :
-//  rien n'est tu, et le formulaire reste celui de Wilfrid.
+//  rien n'est tu, et le formulaire reste celui de Proprietaire.
 //
 //  Un gabarit sans original sort comme avant. La MESURE (`messeDokumentPdf`)
 //  ne change pas : elle sert toujours l'aperçu et le jugement de l'écran.

@@ -1,5 +1,5 @@
 // ============================================================
-//  cs4n (09.11.2026, Wilfrid) — « bis wann gilt diese Anfrage ? »
+//  cs4n (09.11.2026, Proprietaire) — « bis wann gilt diese Anfrage ? »
 //  Une Schicht de plusieurs jours : le MA choisit, parmi SES jours planifiés
 //  de la même Schicht, jusqu'à quel jour la demande vaut, et le nombre de
 //  trajets par jour. Une seule Anfrage couvre alors N trajets ; le montant

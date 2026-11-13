@@ -107,7 +107,7 @@ describe("la porte — freigabeZuruecknehmen", () => {
   it("MOIS CLOS : la porte refuse et NOMME la sortie — rouvrir le mois d'abord", async () => {
     const frei = await bisFreigegeben();
     await abschlussRepository.schliessen({
-      monat: MONAT, akteur: "Wilfrid", rolle: "master", erzwungen: true,
+      monat: MONAT, akteur: "Proprietaire", rolle: "master", erzwungen: true,
       schnappschuss: { lohn: { mitarbeiter: 1, netMin: 0, brutto: null, auszahlung: null } },
     });
     await expect(lohnKlaerungRepository.freigabeZuruecknehmen(frei.id, "Korrektur", "Irina", "lohn"))
@@ -115,7 +115,7 @@ describe("la porte — freigabeZuruecknehmen", () => {
 
     // Et la sortie fonctionne : on rouvre le mois, la reprise passe.
     await abschlussRepository.oeffnen({ monat: MONAT, grund: "Korrektur einer Freigabe",
-      akteur: "Wilfrid", rolle: "master" });
+      akteur: "Proprietaire", rolle: "master" });
     const z = await lohnKlaerungRepository.freigabeZuruecknehmen(frei.id, "Korrektur", "Irina", "lohn");
     expect(z.status).toBe("geklärt");
   });
@@ -204,7 +204,7 @@ describe("l'écran de la reprise", () => {
   // 06.09.2026 — CE BANC SE RESSERRE, IL NE SE DÉSARME PAS.
   //
   // Il citait le LIBELLÉ du bouton (« geklärt »), pas sa règle. L'ordre de
-  // Wilfrid du 06.09 (03 h 20) — « l'onglet Klärung dans Lohn doit être mieux
+  // Proprietaire du 06.09 (03 h 20) — « l'onglet Klärung dans Lohn doit être mieux
   // designé — les textes, etc. » — a retiré de cet écran le doublon que ce
   // libellé faisait : le jeton de statut dit DÉJÀ « geklärt », et le bouton
   // qui ouvrait la saisie répétait le même mot suivi de trois points de

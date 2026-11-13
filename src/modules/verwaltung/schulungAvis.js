@@ -1,7 +1,7 @@
 // ============================================================
 //  23.10.2026 · LES AVIS DE LA SCHULUNG — ANNULATION, RETOUR, ET LE LIEU.
 //
-//  Ordre de Wilfrid §0 bis (780b40e76) : une Schulung inscrite prévient le
+//  Ordre de Proprietaire §0 bis (780b40e76) : une Schulung inscrite prévient le
 //  Mitarbeiter, « avec la date, le lieu et l'intitulé », et « une modification
 //  OU UNE ANNULATION le prévient de la même façon ».
 //

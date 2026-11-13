@@ -17,10 +17,10 @@
 //  POURQUOI CE N'EST PAS UN BANC, ET POURQUOI IL EN FAUT UN AUSSI. La fenêtre
 //  Wochenplan écrit un banc sur les cellules EXACTES de ces deux onglets :
 //  c'est lui qui empêchera la régression demain, et il tourne sans le fichier
-//  de Wilfrid. Celui-ci est l'autre moitié : il mesure le VRAI classeur, celui
+//  de Proprietaire. Celui-ci est l'autre moitié : il mesure le VRAI classeur, celui
 //  que la clause nomme, et c'est le seul qui peut prononcer la troisième
 //  condition. Un banc vert sur des cellules recopiées ne prouve pas que le
-//  fichier de Wilfrid passe.
+//  fichier de Proprietaire passe.
 //
 //  USAGE
 //    node scripts/dispo/kw41-42-abnahme.mjs                  (chemin par défaut)

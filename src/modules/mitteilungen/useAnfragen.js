@@ -1,5 +1,5 @@
 // ============================================================
-//  09.11.2026 · KOMM-12 — la file « Anfragen der Mitarbeiter » sans l'ancien écran (Wilfrid : « l'intégration des Anfragen
+//  09.11.2026 · KOMM-12 — la file « Anfragen der Mitarbeiter » sans l'ancien écran (Proprietaire : « l'intégration des Anfragen
 //  est très mauvaise … dans Team tout l'ancien système doit disparaître »). Les lectures (useQuellen) sont celles de
 //  MitteilungenZentrale, DÉPLACÉES ici telles quelles ; useAnfragen y ajoute la file (warteschlange.js). Mêmes sources,
 //  mêmes droits (sichtbareArten : allow + schreibRechte du profil) — Team les dessine à sa façon.
@@ -102,9 +102,9 @@ export function useAnfragen({ data = null, drole = null, ansichten = [], schreib
   const takt = useSyncExternalStore(minutenTakt, minute, minute);
   const schlange = useMemo(() => anfragenWarteschlange({ drole, ansichten, schreibRechte, quellen, mitarbeiter, topics }),
     [drole, ansichtenKey, schreibRechte, quellen, mitarbeiter, topicsKey, takt]);   // eslint-disable-line react-hooks/exhaustive-deps
-  // 09.11 (Wilfrid : « Anfragen reste juste avec les Anfragen des Mitarbeiter ») : les Nachrichten (fil MA → Abteilung, ancien
+  // 09.11 (Proprietaire : « Anfragen reste juste avec les Anfragen des Mitarbeiter ») : les Nachrichten (fil MA → Abteilung, ancien
   //  brett msgs) ne sont plus une Anfrage — elles vivent dans Team (Postfach, fil du Mitarbeiter). La file Team ne les montre plus.
-  // 09.11 (capture de Wilfrid, « Unterkunft prüfen » de Behzad Khairi : « les Anfragen, c'est ce qu'envoient les Mitarbeiter ») :
+  // 09.11 (capture de Proprietaire, « Unterkunft prüfen » de Behzad Khairi : « les Anfragen, c'est ce qu'envoient les Mitarbeiter ») :
   //  le besoin d'Unterkunft vient du PLAN, pas d'un Mitarbeiter — il se traite dans le module Unterkunft, pas dans Team.
   const zeilen = useMemo(() => schlange.zeilen.filter((x) => !NICHT_IN_TEAM.has(x.art)), [schlange.zeilen]);
   const arten = useMemo(() => schlange.arten.filter((a) => !NICHT_IN_TEAM.has(a)), [schlange.arten]);

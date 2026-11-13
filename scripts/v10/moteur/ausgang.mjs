@@ -122,7 +122,7 @@ export function schliesseAlle(couloir, muster, was) {
 // 02.09 (soir) : une ligne que le registre refuse POUR ELLE-MEME (sans
 // schluessel valable, id pose par le couloir, JSON casse...) ne doit ni
 // bloquer les lignes suivantes ni disparaitre : elle part a l'ecart, avec
-// son motif, dans une boite que personne n'ingere et que Wilfrid peut lire.
+// son motif, dans une boite que personne n'ingere et que Proprietaire peut lire.
 function beiseiteLegen(couloir, k, fehler, resultat) {
   resultat.abgelehnt += 1;
   const motif = String(fehler || "").split("\n")[0].slice(0, 300);

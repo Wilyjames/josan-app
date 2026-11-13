@@ -25,7 +25,7 @@ Liste : 20 fichiers, 1 473 745 o br, dont les chunks de démarrage que le MA té
 - m-1 : le vorrat ne peut plus faire tomber le worker. `vorratAnstossen` a son `.catch`, et l'appel dans `fetch` est sous `try`. Mutant R5 tué.
 - m-2 : budget global `VORRAT_BUDGET_MS` de 60 s. Chaque fetch est coupé à min(15 s, reste du budget) ; au-delà, les fichiers restants sont nommés « (Budget) » et rien n'est retiré. Mutants R8, R9 et R10 tués.
 - m-3 (décision) : le vorrat sort de `install`. Il part au premier `fetch` servi par le worker, 8 s plus tard, gardé en vie par `FetchEvent.waitUntil`. Un seul passage à la fois ; un passage complet clôt le vorrat ; un passage incomplet est repris 60 s plus tard au plus tôt.
-  - Raison : décision du 06.09 et Wilfrid le 14.10 (citée dans sw.js, `activate`) : « quand on fait un update pendant que quelqu'un travaille, ça le déconnecte ». Une mise à jour doit être immédiate et ne pas gêner. Le Wortlaut n'en parle pas, on tranche par analogie.
+  - Raison : décision du 06.09 et Proprietaire le 14.10 (citée dans sw.js, `activate`) : « quand on fait un update pendant que quelqu'un travaille, ça le déconnecte ». Une mise à jour doit être immédiate et ne pas gêner. Le Wortlaut n'en parle pas, on tranche par analogie.
   - Pourquoi pas `activate` : tant que son waitUntil n'est pas résolu, les fetch de la page attendent.
   - Ce que ça apporte en plus : le démarrage de la page passe avant le vorrat, et un vorrat empêché hors ligne à l'installation est repris au retour du réseau.
 - État 06.11 : unitaire 0 (14 cas) ; offline 0 (13/13) ; coupure 0 (28/28) ; 18 fichiers de test voisins du SW 0 ; mutants R5, R8, R9, R10, R11, R12, R13, R14, M1 et M2 tous à 1 (tués) ; ESLint 0, liens 0, refus 0, build 0.

@@ -103,7 +103,7 @@ AssertionError: l'invite du champ côté Disposition passe par `themenSatz`: exp
 +       setMsgs(p=>(p||[]).map(m=>m.maId===sel&&m.from==="ma"&&vis(m)?{...m,rd:true}:m));
 +   },[sel,msgs]);
 +   useEffect(()=>{endRef.current?.scrollIntoView?.({block:"end"});},[thread.length,sel]);
-+   // 04.09.2026 (20 h 05) — WILFRID : « les profils ne reçoivent pas de
++   // 04.09.2026 (20 h 05) — PROPRIETAIRE : « les profils ne reçoivent pas de
 +   // notifications centrales quand ils reçoivent les messages ». Le même tort
 +   // vivait ici, dans l'autre sens : une Mitteilung écrite au Mitarbeiter
 +   // n'allumait AUCUNE cloche chez lui — il ne l'apprenait qu'en ouvrant
@@ -168,7 +168,7 @@ AssertionError: l'invite du champ côté Disposition passe par `themenSatz`: exp
 +         L'identifiant du lecteur valait `drole:einsatzleiter` : le MÊME pour
 +         toute personne portant ce profil. Un avis lu par un seul Einsatzleiter
 +         s'affichait donc « gelesen ✓ » chez TOUS les autres — l'observation de
-+         Wilfrid : un avis marqué lu sans que personne (de ces personnes-là)
++         Proprietaire : un avis marqué lu sans que personne (de ces personnes-là)
 +         n'ait cliqué. Côté Mitarbeiter l'identité était déjà la bonne (`me.id`),
 +         d'où l'asymétrie qui a masqué le défaut si longtemps.
 +         `dpAvatarId(email)` est la clé PAR PERSONNE déjà employée ailleurs dans
@@ -310,7 +310,7 @@ AssertionError: l'invite du champ côté Disposition passe par `themenSatz`: exp
 +     <div className="plan-toolbar no-print"><input className="inp search" value={q}
 +       placeholder={tt("Mitarbeiter suchen …")} onChange={e=>{setQ(e.target.value);setSel(s=>sichtbareWahl(mas,e.target.value,s));}}/></div>
 +     <Sec n="⇧" t="LOHNABRECHNUNG HOCHLADEN" sub="PDF oder Foto (max. ~2,5 MB). Der Mitarbeiter sieht sie sofort in seinem Profil.">
-+       {/* 04.09.2026 (17 h 20), Wilfrid : « LOHNABRECHNUNG HOCHLADEN : la date
++       {/* 04.09.2026 (17 h 20), Proprietaire : « LOHNABRECHNUNG HOCHLADEN : la date
 +           n'entre pas dans le cadre. » Le champ Monat vivait dans une colonne de
 +           grille de 150 px, SANS étiquette : « MM.JJJJ » plus l'icône native du
 +           calendrier n'y tenaient pas, et le cinquième enfant (le ✕ qui apparaît
@@ -371,7 +371,7 @@ AssertionError: l'invite du champ côté Disposition passe par `themenSatz`: exp
 +   useEffect(()=>{if(satzZiel&&satzZiel.name)setQ(satzZiel.name);
 +   },[satzZiel&&satzZiel.t]);
 +   const[zOffen,setZOffen]=useState(null); // maId de l'éditeur ouvert
-+   // DÉCISION 08.08.2026 (Wilfrid) : « ceci est dependant du mitarbeiter..il
++   // DÉCISION 08.08.2026 (Proprietaire) : « ceci est dependant du mitarbeiter..il
 +   // ya pas de cas general ». Le Zusatz par Mitarbeiter existait, mais il
 +   // vivait derrière un « ± » que personne ne trouvait, sous un tableau
 +   // global présenté comme LA règle. Il s'ouvre désormais pour tout le monde

@@ -162,11 +162,11 @@ describe("A6 · la repetition : double Speichern, cochee-decochee-cochee", () =>
   });
 
   it("l acte, lui, ne se repete pas : le mois deja ferme refuse une seconde cloture, et chaque acte laisse SA ligne", async () => {
-    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Wilfrid Nya", rolle: "chefin" });
-    await expect(abschlussRepository.schliessen({ monat: MONAT, akteur: "Wilfrid Nya", rolle: "chefin" }))
+    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Proprietaire", rolle: "chefin" });
+    await expect(abschlussRepository.schliessen({ monat: MONAT, akteur: "Proprietaire", rolle: "chefin" }))
       .rejects.toThrow(/bereits geschlossen/);
-    await abschlussRepository.oeffnen({ monat: MONAT, grund: "Korrektur", akteur: "Wilfrid Nya", rolle: "chefin" });
-    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Wilfrid Nya", rolle: "chefin" });
+    await abschlussRepository.oeffnen({ monat: MONAT, grund: "Korrektur", akteur: "Proprietaire", rolle: "chefin" });
+    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Proprietaire", rolle: "chefin" });
     const log = await sGet(EVENTLOG_KEY, []);
     const meins = log.filter((e) => e.ref === MONAT);
     expect(meins.map((e) => e.aktion)).toEqual([
@@ -311,7 +311,7 @@ describe("TRANSVERSAL · integrite et cascades", () => {
 
   it("les cles du territoire sont celles que le dossier nomme, et rien de plus n est ecrit", async () => {
     await panneauSpeichern("plan", ["master", "chefin", "teamleiter"]);
-    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Wilfrid Nya", rolle: "chefin" });
+    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Proprietaire", rolle: "chefin" });
     const beruehrt = Object.keys(MEM).sort();
     expect(beruehrt).toContain(STAMM_KEY);              // les roles dans app:stammdaten
     expect(beruehrt).toContain(EVENTLOG_KEY);           // la trace

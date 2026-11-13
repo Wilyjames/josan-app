@@ -1,5 +1,5 @@
 // ============================================================
-//  24.10.2026 · ORDRE DE WILFRID — LE PLAN S'ENVOIE D'À CÔTÉ DU PLAN.
+//  24.10.2026 · ORDRE DE PROPRIETAIRE — LE PLAN S'ENVOIE D'À CÔTÉ DU PLAN.
 //
 //  « Le bouton là doit être à côté du einsatzplan et ça envoie la
 //  notification à tous les mitarbeiter planifiés... le einsatzleiter doit
@@ -47,7 +47,7 @@ export const planSendenEinsaetze = (week) =>
   week ? weekEinsaetze(week).filter(geplanteSchicht) : [];
 
 // ------------------------------------------------------------
-//  24.10.2026, quatrième ordre de Wilfrid sur le même geste, mot pour mot :
+//  24.10.2026, quatrième ordre de Proprietaire sur le même geste, mot pour mot :
 //  « Comment se fait-il qu'un collaborateur peut déjà voir dans son
 //  application son plan de travail alors que l'Einsatzleiter n'a pas encore
 //  cliqué sur Plan senden ? C'est pas possible. La confirmation, la
@@ -79,7 +79,7 @@ export const planSendenEinsaetze = (week) =>
 //  Berlin, parce qu'elle sert aussi des bornes construites en local
 //  (dates.js:95-112). La règle est ainsi vraie sous tout fuseau de machine.
 //
-//  06.11.2026 · ORDRE DE WILFRID (hotfix prod) — PLUS AUCUNE EXCEPTION.
+//  06.11.2026 · ORDRE DE PROPRIETAIRE (hotfix prod) — PLUS AUCUNE EXCEPTION.
 //  « Un Mitarbeiter ne voit SA planification (et une Schicht ajoutée) QUE
 //  lorsque l'Einsatzleiter clique Plan senden. Aucune exception. » Et : « ils
 //  peuvent même bestätigen des Schichten DU PASSÉ. Ça ne doit pas être le cas. »
@@ -109,14 +109,14 @@ export function schichtFreigegeben({ tag, monday, name, waState, heute }) {
 }
 
 /**
- *  24.10.2026, CINQUIÈME ORDRE DE WILFRID — IL NAVIGUE, MAIS IL NE CONFIRME
+ *  24.10.2026, CINQUIÈME ORDRE DE PROPRIETAIRE — IL NAVIGUE, MAIS IL NE CONFIRME
  *  PAS ENCORE. Ce fabricant VIDAIT les cases du Mitarbeiter dans toute
  *  semaine à venir non envoyée : « pour lui la semaine est vide ». Il
  *  appliquait le QUATRIÈME ordre, cité plus haut, qui nommait trois choses
  *  d'un souffle — la confirmation, la notification, ET l'apparition de la
  *  Schicht dans son compte.
  *
- *  Wilfrid a depuis séparé les trois, mot pour mot : « le collaborateur doit
+ *  Proprietaire a depuis séparé les trois, mot pour mot : « le collaborateur doit
  *  avoir la possibilité de naviguer même dans les semaines futures... il peut
  *  naviguer dans son plan même 2 semaines après ou à l'avance. Mais je dis
  *  seulement qu'il REÇOIT sa planification dans son téléphone quand le
@@ -134,7 +134,7 @@ export function schichtFreigegeben({ tag, monday, name, waState, heute }) {
  *  TEL QUEL ; `schichtFreigegeben` reste l'autorité UNIQUE du « cette semaine
  *  lui a-t-elle été envoyée ? », et c'est elle que la Bestätigung interroge.
  */
-//  06.11.2026 · ORDRE DE WILFRID (hotfix prod) — CE QUI PRÉCÈDE EST REMPLACÉ.
+//  06.11.2026 · ORDRE DE PROPRIETAIRE (hotfix prod) — CE QUI PRÉCÈDE EST REMPLACÉ.
 //  La décision du 24.10 (60e28611c, « il navigue, mais il ne confirme pas
 //  encore ») laissait VOIR les Schichten non envoyées. L'ordre du 06.11 :
 //  « un Mitarbeiter ne voit SA planification (et une Schicht ajoutée) QUE
@@ -149,14 +149,14 @@ export function schichtFreigegeben({ tag, monday, name, waState, heute }) {
 //      Un jour déjà passé d'une semaine envoyée reste visible : une
 //      correction après coup n'efface pas un jour travaillé (et
 //      `selbstAntwortErlaubt` interdit de toute façon de le confirmer).
-//  DÉCISION DE WILFRID DU 06.11 SUR LE PASSÉ (variante b) : une semaine
+//  DÉCISION DE PROPRIETAIRE DU 06.11 SUR LE PASSÉ (variante b) : une semaine
 //  ENTIÈREMENT PASSÉE jamais envoyée (512 Schichten, 62 MA mesurés en prod en
 //  lecture seule) reste VISIBLE à l'homme, en lecture seule — elle n'est
 //  jamais bestätigbar (`schichtFreigegeben` dit non, et la Schicht est finie).
 //  La règle stricte vaut à partir de la semaine EN COURS.
 //  Plan, cases, Bestätigung, .ics, chat et cloche du portail lisent ce monde-ci
 //  (App.jsx, `MA`) : vider la case ferme tout d'un geste.
-//  07.11.2026 · HOTFIX « PLAN SENDEN » (ordre de Wilfrid) — LE JUGE EST PAR
+//  07.11.2026 · HOTFIX « PLAN SENDEN » (ordre de Proprietaire) — LE JUGE EST PAR
 //  PERSONNE, ET CE QUI A ÉTÉ ENVOYÉ RESTE VALIDE.
 //  « la modification ne doit pas effacer ce qui avait deja ete envoyer
 //  anterieurement... tant que la modification n es pas envoyer... ce qui a ete
@@ -316,7 +316,7 @@ export function weltFuerMa(data, name, waState, heute) {
 }
 
 /**
- *  24.10.2026, deuxième ordre de Wilfrid sur le même bouton : « si un
+ *  24.10.2026, deuxième ordre de Proprietaire sur le même bouton : « si un
  *  mitarbeiter a déjà reçu le planning, ça ne doit plus envoyer à ce
  *  mitarbeiter-là. Ça ne doit envoyer qu'à ceux qui n'ont pas reçu. »
  *  Et le chiffre affiché doit dire CELA — pas le compte brut des noms du
@@ -337,7 +337,7 @@ export function planSendenLage({ week, waState, stammdaten, eins = null, heute =
   const ws = waState || {};
   const offen = mitFiche.filter((n) => !ws[wKey(week && week.tag, n)]);
   // ------------------------------------------------------------
-  //  24.10.2026, troisième ordre de Wilfrid sur le même geste : « il doit
+  //  24.10.2026, troisième ordre de Proprietaire sur le même geste : « il doit
   //  avoir un système d'assistance qui lui rappelle qu'une modification
   //  qu'il a faite n'a pas encore été envoyée. »
   //  Le fait existe déjà, daté des deux côtés : chaque Schicht changée

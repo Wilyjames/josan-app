@@ -40,7 +40,7 @@
 //     toutes les 15 s : le silence reseau n'est pas un etat, c'est un creux
 //     a viser. On charge en `domcontentloaded` et on pose une accalmie
 //     BORNEE ;
-//   · Chrome s'ouvrait hors de l'ECLUSE (decision de Wilfrid du 29.08 : un
+//   · Chrome s'ouvrait hors de l'ECLUSE (decision de Proprietaire du 29.08 : un
 //     seul Chrome vit a la fois, la machine a 7,2 Go), et ne se fermait pas
 //     si une lecture jetait. Ecluse prise, navigateur et jeton rendus dans
 //     un `finally`.
@@ -239,7 +239,7 @@ async function surSol(nav, base, nom, prefixe) {
 }
 
 // ============================================================
-//  L'ECLUSE DU NAVIGATEUR (29.08, decision de Wilfrid) : un seul Chrome vit
+//  L'ECLUSE DU NAVIGATEUR (29.08, decision de Proprietaire) : un seul Chrome vit
 //  a la fois. Cette sonde l'ouvrait sans demander — elle figurait pour cela
 //  dans scripts/v10/schirm/LANCEURS-SANS-ECLUSE.json, la liste gelee des 70
 //  lanceurs anterieurs. Cette liste ne peut que RETRECIR : voici une ligne

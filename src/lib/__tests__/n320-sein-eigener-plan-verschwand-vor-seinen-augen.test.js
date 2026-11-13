@@ -63,7 +63,7 @@
 //  `gleicherName` est `clean` des deux côtés — donc SENSIBLE À LA CASSE. Une
 //  majuscule différente tapée au plan continue d'effacer l'homme ici.
 //  L'élargir inventerait une règle métier : c'est la question `Q15`, ouverte
-//  à Wilfrid, et `modules/kraftstoff/hooks.js` l.195 y répond déjà
+//  à Proprietaire, et `modules/kraftstoff/hooks.js` l.195 y répond déjà
 //  autrement (`toLowerCase`). Ce site-là NE BOUGE PAS, et ce banc VÉRIFIE
 //  qu'il ne bouge pas et que son gel reste documenté (⑯ ⑰).
 //
@@ -398,7 +398,7 @@ describe("n°320 · SOURCE — plus d'égalité stricte, et les définitions LOC
     // nommer la loi qui l'a remplacé, et importer l'autorité.
     expect(HOOKS, "la décision est écrite là où vivait le gel").toMatch(/Wortlaut 169|n°345/);
     expect(HOOKS, "le module lit l'autorité").toMatch(/import \{[^}]*gleicherName[^}]*\} from "\.\.\/\.\.\/lib\/format\.js"/);
-    const FRAGEN = readFileSync(new URL("../../../docs/TEST-ULTIME/FRAGEN-WILFRID.md", import.meta.url), "utf8");
-    expect(FRAGEN, "…et la question est TRANCHÉE chez Wilfrid").toMatch(/q15\)a|Wortlaut 169/);
+    const FRAGEN = readFileSync(new URL("../../../docs/TEST-ULTIME/FRAGEN-PROPRIETAIRE.md", import.meta.url), "utf8");
+    expect(FRAGEN, "…et la question est TRANCHÉE chez Proprietaire").toMatch(/q15\)a|Wortlaut 169/);
   });
 });

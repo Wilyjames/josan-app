@@ -18,7 +18,7 @@
 //  MÊME clef de fichier — or un nouvel essai en frappe une neuve. La forme (a)
 //  tient dans les deux cas : elle juge l'ENVOI, pas la pièce.
 //
-//  LA CORRECTION, forme (a) tranchée par Wilfrid le 14.10.2026 :
+//  LA CORRECTION, forme (a) tranchée par Proprietaire le 14.10.2026 :
 //  `src/modules/fuhrpark/repository.js:1022`.
 //
 //  À blanc : MEM, mode démo, horloge réelle, aucun réseau, aucune base.

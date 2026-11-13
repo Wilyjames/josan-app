@@ -3,7 +3,7 @@
 //  (semoir `SAAT["kraftstoff-saat"]` de be/mitarbeiter-2.mjs, consommateurs
 //  be/kraftstoff-1.mjs et be/gf-2.mjs).
 //
-//  LA DECISION (Wilfrid, 24.09.2026, 14 h, reco n°⑨ de la fenetre Gate
+//  LA DECISION (Proprietaire, 24.09.2026, 14 h, reco n°⑨ de la fenetre Gate
 //  Sweep). La semence d une Anfrage Kraftstoff PORTE un justificatif, pour
 //  que la garde « ouvrir avant de decider » soit vraiment levee a l ecran
 //  avant « ✓ Annehmen » et « ✕ Ablehnen ».
@@ -402,7 +402,7 @@ export async function ksBelegeOeffnen(page, ziel, { sekunden = 240, neuMontieren
     return { ok: false, statut: "BLOCKED", ohneBeleg: true, lu: { beleg_mangel: "ohne", dateien: 0, garde: garde(vor) },
       grund: "la carte ne porte AUCUN justificatif (aucun `.kf-datei button.linkbtn`, LeitstandAnfragen.jsx l.246-250) : "
         + "la garde `dateiGeprueft` (l.77) est levee d office, `[].every(...)` vaut vrai, et une decision prise ici ne prouverait pas la garde "
-        + "(decision de Wilfrid du 24.09, 14 h). Rien n a ete decide" };
+        + "(decision de Proprietaire du 24.09, 14 h). Rien n a ete decide" };
   }
   // Un apercu d un geste precedent couvrirait la carte : on le referme d abord.
   if (vor.vorschau && !(await vorschauZu())) {

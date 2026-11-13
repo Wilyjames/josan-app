@@ -1,7 +1,7 @@
 // ============================================================
 //  P1 · LES ECRANS DES PHASES A ET B, RAFFINES — clause 228, section 4C.
 //
-//  D OU VIENT CE BANC. Wilfrid, 29.09.2026 : il n est pas satisfait du
+//  D OU VIENT CE BANC. Proprietaire, 29.09.2026 : il n est pas satisfait du
 //  design ni du rendu ; tout ce qui a ete livre en phases A, B et C et
 //  tout ce qui viendra doit etre mobile responsive, raffine, beau,
 //  premium, au telephone comme sur ordinateur, pour TOUS les updates.

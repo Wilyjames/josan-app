@@ -100,7 +100,7 @@
 //     porte, LIT tout ce que la boite exige (motif obligatoire, mot a recopier,
 //     ce qui reste, ce qui bascule), annule, verifie que rien n a bouge, et rend
 //     BLOCKED avec ce motif. Le geste complet est ecrit juste en dessous.
-//     24.09.2026, decision de Wilfrid (« Oui, staging seul ») : il ne se joue
+//     24.09.2026, decision de Proprietaire (« Oui, staging seul ») : il ne se joue
 //     QUE dans la sequence finale, dernier destructeur avant la restauration
 //     de A, arme par les DEUX cles `JOSAN_BE_WERKSRESET=1` et
 //     `JOSAN_V10_SCHLUSSSEQUENZ=spielen` que pose be-schluss.mjs, et dans une
@@ -131,7 +131,7 @@
 //     simulation ne trouve RIEN a changer (`geaendert === 0`), le bouton
 //     « v2-Rollen jetzt setzen » n existe pas, par conception : la fonction est
 //     alors jouee en entier, et c est un PASS.
-//     24.09.2026 — la decision de Wilfrid (« staging seul », dans la sequence
+//     24.09.2026 — la decision de Proprietaire (« staging seul », dans la sequence
 //     finale) a ete examinee pour « setzen » et NE s y applique pas : ce qu il
 //     ecrit est `profiles.rolle`, hors du magasin, que la photo A ne porte pas,
 //     et AUCUN geste d ecran ne le repose (admin-accounts ne touche que
@@ -157,7 +157,7 @@
 //     de la sequence finale, l ancre lit la carte et rend BLOCKED sans
 //     cliquer ; armee, elle refuse encore de partir si un seul domaine du
 //     Lese-Umschalter est pose sur « tables ».
-//     24.09.2026, decision de Wilfrid (« Oui, staging seul », photo A avant et
+//     24.09.2026, decision de Proprietaire (« Oui, staging seul », photo A avant et
 //     restauration apres) : il ecrit des TABLES que la photo A de l app ne
 //     porte pas (des tables de REFERENCE, mitarbeiter, fahrzeuge,
 //     fuehrerscheine, fahrzeug_dokumente, le lien profiles.mitarbeiter_uuid,
@@ -736,7 +736,7 @@ const schalterKlickenJetzt = (page, sigel) => page.evaluate((sigel) => {
 //  qu il s ouvre ou qu il DISE un motif, 240 s au plus. Un bouton ferme AVEC
 //  un titre est un refus de l ecran, rendu tout de suite comme avant. Au bout
 //  des 240 s, le motif nomme `busy6` : une bascule qui ne rend jamais la main
-//  n est plus un chargement, c est un constat a presenter a Wilfrid.
+//  n est plus un chargement, c est un constat a presenter a Proprietaire.
 // ------------------------------------------------------------
 const SCHALTER_WARTE_S = 240;
 async function schalterFreiWarten(page, sigel, sekunden = SCHALTER_WARTE_S) {
@@ -951,7 +951,7 @@ const zahlen = (t) => (String(t || "").match(/-?\d+(?:[.,]\d+)?/g) || []).map((x
 // ------------------------------------------------------------
 //  24.09.2026 — LA SORTIE D USINE DANS LA SEQUENCE FINALE.
 //
-//  LA DECISION. Wilfrid, 24.09, dans le chat : « Oui, staging seul », dans la
+//  LA DECISION. Proprietaire, 24.09, dans le chat : « Oui, staging seul », dans la
 //  sequence finale, photo A avant et restauration apres, jamais en
 //  production. Le conducteur (be-schluss.mjs, regle D) place `master-werksreset`
 //  en DERNIER destructeur, juste avant restaurer A ×2, et rejoue sa porte
@@ -1269,7 +1269,7 @@ async function werksresetAnker(page, o) {
       nichts_bewegt: !!nachher && nachher.werksreset.erklaerung === backupZeileVorher,
       wie_scharf_stellen: "dans la sequence finale seulement : be-schluss.mjs pose JOSAN_BE_WERKSRESET=1 et JOSAN_V10_SCHLUSSSEQUENZ=spielen sur le staging",
       schluss: { phase: SCHLUSS_PHASE, pupitre_arme: SCHARF_WERKSRESET },
-    }, grund: "la porte est ouverte et lue (motif obligatoire, mot « " + (boite.wort || "?") + " », ce qui reste, « Monat geschlossen → offen », la promesse du Vollbackup) puis ANNULEE : l executer effacerait le monde de la campagne VT2609 sur le staging (plan, Bestätigungen, LN, Belege, Chats, Protokolle et state:monatsabschluss — le septembre clos se rouvrirait), dont dependent les quatorze autres profils du bloc BE et l oracle. Le geste complet ne se joue que dans la sequence finale (decision de Wilfrid du 24.09, staging seulement) : be-schluss.mjs le place en dernier destructeur, photo A avant, restauration apres." };
+    }, grund: "la porte est ouverte et lue (motif obligatoire, mot « " + (boite.wort || "?") + " », ce qui reste, « Monat geschlossen → offen », la promesse du Vollbackup) puis ANNULEE : l executer effacerait le monde de la campagne VT2609 sur le staging (plan, Bestätigungen, LN, Belege, Chats, Protokolle et state:monatsabschluss — le septembre clos se rouvrirait), dont dependent les quatorze autres profils du bloc BE et l oracle. Le geste complet ne se joue que dans la sequence finale (decision de Proprietaire du 24.09, staging seulement) : be-schluss.mjs le place en dernier destructeur, photo A avant, restauration apres." };
   }
 
   // --- Le geste arme -----------------------------------------------------
@@ -1500,7 +1500,7 @@ export const GESTE = {
       werksreset_am_ende: amEnde.schalter.werksreset && amEnde.schalter.werksreset.knopf,
       extinction_rendue: { knopf_frei: freiAmEnde.ok, gewartet_s: freiAmEnde.gewartet_s,
         hinweis: freiAmEnde.ok ? "busy6 est retombe : globalDemoDeaktivieren a rendu la main (Verlauf compris)"
-          : `busy6 ne retombe pas en ${freiAmEnde.gewartet_s} s apres l extinction : la carte 🎛 reste fermee sans motif (DiagnoseView.jsx l.788, l.890, l.926) — a presenter a Wilfrid` },
+          : `busy6 ne retombe pas en ${freiAmEnde.gewartet_s} s apres l extinction : la carte 🎛 reste fermee sans motif (DiagnoseView.jsx l.788, l.890, l.926) — a presenter a Proprietaire` },
       hinweis: "la maison est ressortie de la demo par CETTE ancre : le drapeau durable a ete prouve par le rechargement, rien n obligeait a y rester. L ancre voisine (master-demo-globale-off) refabrique sa propre precondition.",
     } };
   },
@@ -1649,7 +1649,7 @@ export const GESTE = {
   //  phrase qui la borne. Puis on ANNULE, et on verifie que rien n a bouge (la
   //  date du dernier Vollbackup affichee sur la carte est la meme qu avant).
   //
-  //  POUR LE JOUER POUR DE BON — 24.09.2026, decision de Wilfrid (« Oui,
+  //  POUR LE JOUER POUR DE BON — 24.09.2026, decision de Proprietaire (« Oui,
   //  staging seul »). Le geste ne part QUE dans la sequence finale : les deux
   //  cles `JOSAN_BE_WERKSRESET=1` ET `JOSAN_V10_SCHLUSSSEQUENZ=spielen`, que
   //  seul le conducteur be-schluss.mjs pose, sur l etape placee en DERNIER
@@ -2114,7 +2114,7 @@ export const GESTE = {
   //  qu elle a trouve : hors de la sequence finale, l ancre lit la carte et
   //  rend BLOCKED, sans cliquer le bouton.
   //
-  //  24.09.2026, DECISION DE WILFRID (« Oui, staging seul », photo A avant et
+  //  24.09.2026, DECISION DE PROPRIETAIRE (« Oui, staging seul », photo A avant et
   //  restauration apres) : ce qu il ecrit et supprime vit dans les TABLES,
   //  et la PHOTO A DES TABLES du conducteur (be_schluss_photo, staging
   //  seulement) les rend a l identique apres la restauration de A, empreintes
@@ -2163,7 +2163,7 @@ export const GESTE = {
         werkzeuge: vorher.werkzeuge.map((w) => w.text),
         wie_scharf_stellen: "dans la sequence finale seulement : be-schluss.mjs pose JOSAN_BE_BACKFILL=1 et JOSAN_V10_SCHLUSSSEQUENZ=spielen sur le staging, sous la photo A des tables",
         schluss: { phase: SCHLUSS_PHASE, pupitre_arme: SCHARF_BACKFILL },
-      }, grund: "l Edge Function « backfill » ne fait pas que des upserts : elle SUPPRIME les schichten de l ancien format (index.ts l.192-196), toutes les schichten d une semaine absentes du KV (l.290-296) et les zuweisungen de chaque Schicht (l.264), et ecrit des tables de reference et le lien profiles.mitarbeiter_uuid : des lignes TROUVEES, que cette recette n a pas posees. Le geste complet ne se joue que dans la sequence finale (decision de Wilfrid du 24.09, staging seulement) : be-schluss.mjs le place en premier destructeur, sous la photo A des tables, qui les rend apres la restauration de A." };
+      }, grund: "l Edge Function « backfill » ne fait pas que des upserts : elle SUPPRIME les schichten de l ancien format (index.ts l.192-196), toutes les schichten d une semaine absentes du KV (l.290-296) et les zuweisungen de chaque Schicht (l.264), et ecrit des tables de reference et le lien profiles.mitarbeiter_uuid : des lignes TROUVEES, que cette recette n a pas posees. Le geste complet ne se joue que dans la sequence finale (decision de Proprietaire du 24.09, staging seulement) : be-schluss.mjs le place en premier destructeur, sous la photo A des tables, qui les rend apres la restauration de A." };
     }
 
     // 23.09.2026 : branche armee, donc garde d hote avant le geste.

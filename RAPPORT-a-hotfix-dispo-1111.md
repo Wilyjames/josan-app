@@ -3,7 +3,7 @@
 ## Hotfix 1 (a/hotfix-dispo-vollbild-1111) — en prod (express 31g/31h)
 Bouton Team de la Kopfleiste → Team en Vollbild.
 
-## Hotfix 2 (a/hotfix-dispo-standard-1111) — ordre de Wilfrid 14:55Z
+## Hotfix 2 (a/hotfix-dispo-standard-1111) — ordre de Proprietaire 14:55Z
 « Team Dispo s'ouvre DE FAÇON STANDARD : le menu caché ; qui veut les menus du haut clique au préalable. »
 - `KommVollbild.jsx` : `lesen = () => true` — chaque montage de Team (= chaque ouverture) part en Vollbild ; plus de sessionStorage ;
   « Zurück » / Échap montrent les menus pour CETTE ouverture seulement. Si la personne est déjà sur Team, rien n'est réinitialisé.

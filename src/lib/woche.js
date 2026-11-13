@@ -108,7 +108,7 @@ export function normFeld(feld,wert){
 export function gleicherFingerprint(a,b){
   const A=String(a??"").split("|"),B=String(b??"").split("|");
   const gleich=(i,feld)=>normFeld(feld,A[i])===normFeld(feld,B[i]);
-  if(!(gleich(0,"d")&&gleich(2,"b")&&gleich(3,"t")))return false; // 22.10.2026, ordre de Wilfrid (15 h 12, famille clause 553) : l'Uhrzeit (champ u, index 1) ne périme plus une confirmation — l'empreinte stockée la garde, la comparaison l'ignore.
+  if(!(gleich(0,"d")&&gleich(2,"b")&&gleich(3,"t")))return false; // 22.10.2026, ordre de Proprietaire (15 h 12, famille clause 553) : l'Uhrzeit (champ u, index 1) ne périme plus une confirmation — l'empreinte stockée la garde, la comparaison l'ignore.
   if(A.length<5||B.length<5)return true; // fonction inconnue d'un côté
   return gleich(4,"f");}
 const NICHT_BESTAETIGT={zaehlt:false,lohn:false,zuschl:false,fuel:false,pending:false,label:"Nicht bestätigt"};
@@ -211,7 +211,7 @@ export const STATUS=["","Erfolgreich","Ausfallschicht bezahlt","Ausfallschicht u
 //  s'affichait « Offen », impossible à distinguer d'un chantier sans statut.
 //  Constaté sur Homburg (Saar), annulé dans les données de démo depuis
 //  toujours. C'est le trou exact du n°116 (« storniert = storniert partout »),
-//  et la question de Wilfrid : « je ne sais pas d'où sort le statut geplant ? ».
+//  et la question de Proprietaire : « je ne sais pas d'où sort le statut geplant ? ».
 //
 //  La table vit désormais À CÔTÉ du catalogue : les deux ne peuvent plus
 //  diverger. Un statut vide n'a PAS de libellé — on n'affiche alors aucune
@@ -501,7 +501,7 @@ export function packWeek(w){return {tag:w&&w.tag,monday:revDate(w&&w.monday)?.to
       const bx=istAtws(m)?boxenZahl(m.boxen):null;
       // n°109 : l'UNITÉ (index 8) — les index 5-7 sont posés dès qu'un
       // champ au-delà existe, pour que la position reste stable.
-      //  16.10.2026, ordre de Wilfrid : index 10 = `regel` — « le einsatzleiter
+      //  16.10.2026, ordre de Proprietaire : index 10 = `regel` — « le einsatzleiter
       //  doit pouvoir dire que c'est le meme materiel qui laufen sur le reste
       //  du chantier ou pas ». SEUL « taeglich » s'ecrit : l'absence EST la
       //  regle du concept (Vorhaltung, le sejour), et une semaine ancienne
@@ -1132,7 +1132,7 @@ export function ruheVerstoesse(data,fromD,toD){
   allEinsaetze(data).forEach(e=>{if(!geplanteSchicht(e)||!e.monday)return;
     const d=dayDate(e.monday,e.tag);if(!d)return;
     const a=parseHM(e.von||""),b=parseHM(e.bis||"");if(a==null||b==null)return;
-    // 02.09.2026 — décision de Wilfrid, les 245 : LE JOUR SUIVANT SE CALCULE
+    // 02.09.2026 — décision de Proprietaire, les 245 : LE JOUR SUIVANT SE CALCULE
     // AVEC L'AUTORITÉ DES DATES (dayDate), JAMAIS 86 400 000 ms FIXES. Ce qui
     // est remplacé : le passage au lendemain écrit en millisecondes, l.595.
     // Une nuit de changement d'heure dure 23 ou 25 heures : l'ajout fixe
@@ -1248,7 +1248,7 @@ export const isAbsent=(abs,name,date)=>date?(abs.get(absKey(name,date))||absNorm
 /** L'équipe d'un jour a-t-elle un Sakra RÉELLEMENT présent ?
  *  `abs` : la map des absences ; `datum` : le jour concerné (Date|null).
  *
- *  DÉCISION 12.08 (Wilfrid) : « **un BÜP ne peut pas remplacer un Sakra** ».
+ *  DÉCISION 12.08 (Proprietaire) : « **un BÜP ne peut pas remplacer un Sakra** ».
  *  On lit donc `isSakraFn` — codes 150 / 175 — et surtout PAS `traegtLn`, qui
  *  englobe les BÜP 325/350. Les deux notions se ressemblent et ne sont pas la
  *  même : le n°94 a établi que le BÜP PORTE le Leistungsnachweis comme le
@@ -1309,7 +1309,7 @@ export function teamHatSakra(team,d,{abs=null,datum=null}={}){
 //  `clean` des deux côtés — donc SENSIBLE À LA CASSE. Une majuscule
 //  différente tapée au plan continue d'effacer l'homme ici. Élargir à la
 //  casse inventerait une règle métier — c'est la question `Q15` ouverte à
-//  Wilfrid (`modules/kraftstoff/hooks.js` l. 167 y répond déjà autrement),
+//  Proprietaire (`modules/kraftstoff/hooks.js` l. 167 y répond déjà autrement),
 //  et elle ne se tranche pas ici.
 // ============================================================
 export function nextShifts(data,name,now=new Date(),mitAbgesagten=false){

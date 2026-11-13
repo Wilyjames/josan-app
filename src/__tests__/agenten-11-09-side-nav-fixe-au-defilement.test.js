@@ -1,5 +1,5 @@
 // ============================================================
-//  11.09.2026 — DEFAUT D'ECRAN RAPPORTE PAR WILFRID (capture a l'appui) :
+//  11.09.2026 — DEFAUT D'ECRAN RAPPORTE PAR PROPRIETAIRE (capture a l'appui) :
 //  « en defilant, le menu de navigation doit rester FIXE — meme en
 //  defilant on doit toujours avoir acces au menu ».
 //
@@ -34,7 +34,7 @@
 //  le tiroir mobile (menu en tiroir sur petit ecran) n'a pas ete touche.
 //  CE QUE CE BANC NE PROUVE PAS : qu'aucun navigateur reel ne fait
 //  exception (un banc n'est pas un navigateur) — a rejouer a l'ecran par
-//  Wilfrid, en particulier sur la page la plus longue qu'il avait sous les
+//  Proprietaire, en particulier sur la page la plus longue qu'il avait sous les
 //  yeux au moment de la capture.
 // ============================================================
 import { describe, it, expect } from "vitest";
@@ -89,11 +89,11 @@ describe("11.09 — le menu lateral (nav.side-nav) reste accessible pendant le d
 
   it("le panneau .side est position:sticky, colle en haut, sur toute la hauteur de la fenetre, avec un z-index explicite", () => {
     // 12.09.2026 — CE BANC S'EST CASSE SUR UNE DECISION DE GOUT, PAS SUR UN
-    // DEFAUT. Il attrapait la regle par ses trois couleurs exactes ; Wilfrid a
+    // DEFAUT. Il attrapait la regle par ses trois couleurs exactes ; Proprietaire a
     // demande le bleu nuit a la place du presque-noir (« la couleur de la nav
     // etait bleu nuit pas noir »), et le banc est devenu rouge alors que le
     // menu tenait toujours. Une garde doit s'accrocher a CE QU'ELLE GARDE :
-    // ici la tenue au defilement, jamais la teinte du fond, que Wilfrid peut
+    // ici la tenue au defilement, jamais la teinte du fond, que Proprietaire peut
     // changer quand il veut sans rien casser.
     // 08.10.2026 · charte du menu : le fond est devenu un jeton (`var(--navy)`) ;
     // la garde s accroche donc au debut de la regle, pas a la forme du fond.

@@ -17,7 +17,7 @@ appelé depuis une session lancée par l'application Claude rend **toujours**
 « absent », alors que le superviseur tourne dehors et tient bien son mutex.
 Conséquence réelle : un veilleur de remplacement a conclu « déjà mort », n'a
 rien fait, et a rendu `SWAP=DEJA_MORT` — le plafond de 120 min n'est pas
-entré en service et je l'ai annoncé à Wilfrid comme s'il l'était.
+entré en service et je l'ai annoncé à Proprietaire comme s'il l'était.
 
 **La sonde qui traverse** : compter les PROCESSUS.
 
@@ -32,5 +32,5 @@ Même famille que [[port-ouvert-navigateur-mort]] : la sonde testait le canal
 un objet nommé, à travers une frontière de paquet, ne prouve rien.
 
 ⚠ `status-marathon.ps1` porte encore cette sonde par mutex — elle est juste
-quand Wilfrid la lance depuis un terminal ordinaire, fausse quand elle est
+quand Proprietaire la lance depuis un terminal ordinaire, fausse quand elle est
 lancée depuis l'app. Voir [[marathon-v6]].

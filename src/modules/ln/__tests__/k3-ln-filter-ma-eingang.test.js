@@ -23,6 +23,7 @@ import {
   filtern, vonMitarbeiter, maStatusTrifft, MA_STATUS, mitarbeiterAuswahl, baustellenAuswahl,
   EINGANG_MITARBEITER, MA_HINWEIS_SIGNIERT,
 } from "../postfach.js";
+import { quelle, appAllein } from "../../../__tests__/_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const TAG = "28.09-04.10.26";
 const MONTAG = new Date(2026, 8, 28).toISOString();
@@ -99,9 +100,9 @@ describe("K3-LN-FILTER — les LN reçus des Mitarbeitern se filtrent", () => {
   });
 
   it("le bouton « digital erfasst » du MaPlan écrit `quelle: mitarbeiter` ; un rec ancien sans quelle reste dehors", () => {
-    const APP = fs.readFileSync(path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8");
+    const APP = quelle();
     expect(APP).toContain('{st:"digital",wer:name,quelle:"mitarbeiter",ts:new Date().toISOString()}');
-    expect(APP.split("\n").length).toBe(22521);   // 22520 lignes + la fin de fichier : zeilenneutral
+    expect(appAllein().split("\n").length).toBe(22521);   // T36 MaPlan : le compte de lignes lit App.jsx SEUL   // 22520 lignes + la fin de fichier : zeilenneutral
     const welt = (r) => postfachRechnen({ dokumente: [], lnState: { [lnKey(TAG, 0, 1)]: r }, weeks: [WOCHE] }).lesung.dossiers;
     const neu = welt({ st: "digital", wer: "P-Mitarbeiter D", quelle: "mitarbeiter", ts: "2026-10-28T11:00:00.000Z" });
     expect(wer(filtern(neu, { eingang: EINGANG_MITARBEITER, maStatus: "eingegangen" }))).toEqual(["P-Mitarbeiter D|offen"]);

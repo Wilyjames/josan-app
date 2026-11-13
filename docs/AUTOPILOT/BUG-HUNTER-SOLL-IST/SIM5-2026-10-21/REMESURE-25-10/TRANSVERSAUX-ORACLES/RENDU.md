@@ -454,7 +454,7 @@ coordination :
    du tableau plus haut). C'est la voie propre.
 2. **Élargir explicitement le mandat d'un lot de mesure** à « jouer le geste
    sous test, y compris en écriture », avec la liste nominative des portes
-   autorisées. À décider par Wilfrid, pas par un lot.
+   autorisées. À décider par Proprietaire, pas par un lot.
 3. Les laisser ouvertes et l'**assumer** dans le bilan.
 
 Deux remarques pour éclairer le choix : X07 sur une porte défectueuse crée

@@ -1,6 +1,6 @@
 // ============================================================
 //  07.11.2026 · T2-a étape 3 — CONTRÔLE RESPONSIVE des formulaires v31 (AntragModal),
-//  condition d acceptation (Wilfrid, INFO xxhb) : 320, 375, 414, 768, 1024, 1440, 568×320, 844×390.
+//  condition d acceptation (Proprietaire, INFO xxhb) : 320, 375, 414, 768, 1024, 1440, 568×320, 844×390.
 //  App réelle sur le serveur de dev LOCAL (`npx vite --port 5199`, harnais `?demo=ma`, données démo
 //  locales) — jamais prod ni staging. Mesure : défilement horizontal, formulaire dans la largeur,
 //  chaque bouton et champ atteignable (premier sous le doigt), texte réellement coupé, cartes sur une

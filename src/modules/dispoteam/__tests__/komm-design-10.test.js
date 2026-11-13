@@ -1,4 +1,4 @@
-// 08.11.2026 · KOMM-DESIGN-10 — le masquage du bloc du haut (demande de Wilfrid) : somme des compteurs cachés, mémoire par appareil.
+// 08.11.2026 · KOMM-DESIGN-10 — le masquage du bloc du haut (demande de Proprietaire) : somme des compteurs cachés, mémoire par appareil.
 import { describe, it, expect } from "vitest";
 const { kopfZahlen, kopfZuLesen, kopfZuSchreiben, KOPF_KEY, QUICK } = await import("../komm/kommAnsicht.js");
 
@@ -72,7 +72,7 @@ describe("E13 / E14 · aperçu des Eingänge, texte riche de la palette", () => 
   it("ohneZeichen : l'aperçu sans les marques (plain de la palette)", () => {
     expect(ohneZeichen("auf *14 Uhr*.")).toBe("auf 14 Uhr.");
   });
-  // HOTFIX 09.11 (décision de Wilfrid, via A : « les messages automatiques du système ne doivent pas apparaître ») :
+  // HOTFIX 09.11 (décision de Proprietaire, via A : « les messages automatiques du système ne doivent pas apparaître ») :
   //  les Eingänge sont un flux d'avis automatiques — plus de ligne dans Chats, ni aperçu, ni compteur (ils vivent dans Anfragen).
   it("Eingänge : plus de ligne dans la liste des chats (avis automatiques)", () => {
     const e = [{ id: "e1", art: "urlaub", abteilung: "verwaltung", ts: "2026-11-12T05:58:00Z", wer: "MA-17" }];

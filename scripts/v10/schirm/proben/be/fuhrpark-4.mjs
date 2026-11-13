@@ -71,7 +71,7 @@
 //  ------------------------------------------------------------
 //  CE QUE CE LOT NE FAIT JAMAIS — la regle qui prime sur le vert.
 //
-//  « Ne pas effacer les donnees de test » (Wilfrid, 13.09). Ce lot ecrit
+//  « Ne pas effacer les donnees de test » (Proprietaire, 13.09). Ce lot ecrit
 //  quatre fois et n efface qu une seule chose : la ligne de cout qu il vient
 //  lui-meme de poser sous son propre nom.
 //   · les deux ancres Kfz-Kosten travaillent sur des positions dont la

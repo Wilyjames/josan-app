@@ -20,7 +20,7 @@
 //   ③ « la modification remet-elle a zero les accuses de lecture ? Oui, quand
 //     la modification touche le fond » — `1/6` → `0/6`, et l ecran le dit
 //     (« Bitte erneut lesen »). Les signatures, elles, RESTENT au magasin :
-//     elles datent un fait (decision de Wilfrid du 02.09, doctrine R7 du
+//     elles datent un fait (decision de Proprietaire du 02.09, doctrine R7 du
 //     04.09). Garder n est pas compter.
 //   ④ la suppression exige une confirmation qui NOMME la cible, et la piece
 //     jointe ne meurt pas avec l avis : elle passe `archiviert`.

@@ -39,8 +39,9 @@ import { durchfuehrungRepository } from "../repository.js";
 import { sakraGrund, anwesenVorher, praesenzGrundFehler, praesenzWortlaut,
   SAKRA_MELDUNG_AKTION } from "../logic.js";
 import { AKTION_LABEL, aktionLabel } from "../../verlauf/aktionen.js";
+import { quelle } from "../../../__tests__/_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
-const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8")
+const APP = quelle()
   .replace(/\r\n/g, "\n");
 // ============================================================
 //  29.09.2026 · Z4 — LA FENÊTRE SE FERME SUR UNE BORNE, PLUS SUR UN NOMBRE.
@@ -88,7 +89,7 @@ const zeilen = async () => (await verlaufListe("durchfuehrung"))
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 
 // ============================================================

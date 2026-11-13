@@ -1,7 +1,7 @@
 // ============================================================
 //  DOKUMENTATION — LES RÈGLES DES AUFFÄLLIGKEITEN (pur, sans I/O).
 //
-//  ORDRE DE WILFRID (12.09.2026, Wortlaut 197, décision ⑥) : « les seuils des
+//  ORDRE DE PROPRIETAIRE (12.09.2026, Wortlaut 197, décision ⑥) : « les seuils des
 //  Auffälligkeiten valent 7 jours pour un Leistungsnachweis, 14 pour un
 //  Tankbeleg, 30 pour un article chez un Mitarbeiter, 3 pour une Ausgabe in
 //  Prüfung, 30 pour l'échéance TÜV, réglables par la Geschäftsführung ».

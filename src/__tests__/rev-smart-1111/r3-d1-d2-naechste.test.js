@@ -1,5 +1,5 @@
 // ============================================================
-//  REVUE smart · 11.11.2026 — D1 et D2 (délégation de Wilfrid du 10.11). D1 RÉVISÉ par P001-2
+//  REVUE smart · 11.11.2026 — D1 et D2 (délégation de Proprietaire du 10.11). D1 RÉVISÉ par P001-2
 //  (parcours 001, MAJEUR) : la nuit d'hier qui court est « la » Schicht jusqu'à sa fin ; l'accueil
 //  de repli ne dit plus « Heute frei » pendant qu'elle court. D2 : statu quo. Monde INVENTÉ.
 // ============================================================

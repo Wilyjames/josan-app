@@ -1,6 +1,6 @@
 // ============================================================
 //  24.09.2026 (bloc BE) — LE TEAMLEITER RECLAME UN LEISTUNGSNACHWEIS, ET
-//  RIEN D AUTRE DU LN. Decision de Wilfrid : « droit etroit ».
+//  RIEN D AUTRE DU LN. Decision de Proprietaire : « droit etroit ».
 //
 //  Mesure a l ecran (ancre teamleiter-ln-anfordern, BEWEIS-BE-teamleiter,
 //  tours du 23.09 au 24.09) : « 📨 LN anfordern » clique sur une
@@ -90,7 +90,7 @@ describe("roles.js · ln_anforderung — `ln` plus le Teamleiter, rien d autre",
   });
 
   it("③ reglable comme les autres ; `unentziehbar` protege master + chefin (Q9 resserree), comme `entscheidung_vorschlag`", () => {
-    // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter »). `unentziehbar` ne filtre plus `DARF_RECHTE_AENDERN` mais `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1. La RECLAMATION du 24.09 (« droit etroit », « chasser, pas decider ») lui RESTE : elle n est pas de celles que l ordre retire, c est sa case qui se decoche.
+    // 24.10.2026, ORDRE DE PROPRIETAIRE (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter »). `unentziehbar` ne filtre plus `DARF_RECHTE_AENDERN` mais `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1. La RECLAMATION du 24.09 (« droit etroit », « chasser, pas decider ») lui RESTE : elle n est pas de celles que l ordre retire, c est sa case qui se decoche.
     expect(unentziehbar("ln_anforderung").sort()).toEqual(["chefin", "master"]);
     expect(darfSchreiben("ln_anforderung", "teamleiter"), "il reclame toujours").toBe(true);
     // L ecran ACCEPTE desormais d enregistrer une liste sans le Teamleiter…

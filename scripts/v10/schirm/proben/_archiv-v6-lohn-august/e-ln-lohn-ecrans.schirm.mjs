@@ -9,7 +9,7 @@
 //   ⑤ managementRepository.entkoppeln (LN — Baustelle entfallen)
 //   ⑥ lnEntscheider / LN_ENTSCHEIDER_STANDARD lisent la matrice
 //
-//  ORDRE DE WILFRID (04.09, 16h10) : « la démo n'est pas toujours identique
+//  ORDRE DE PROPRIETAIRE (04.09, 16h10) : « la démo n'est pas toujours identique
 //  à l'app — il doit jouer sur l'app normale ». Cette sonde REMPLACE la
 //  version du matin (11h58, sous Démo globale) : AUCUNE Démo ici — le
 //  build local parle à la MÊME base que la production, et chaque geste
@@ -24,7 +24,7 @@
 //  Si aucune ligne « P- » n'existe dans le mois ouvert, le GESTE D'ÉCRITURE
 //  (①②③) part SANS_MESURE, nommé — construire un salarié de paie complet
 //  (Grundlohn, Schicht du mois) est un SCÉNARIO, hors du périmètre fixé par
-//  Wilfrid le 04.09 à 10h20 (« sans faire les scénarios »). L'écran, le
+//  Proprietaire le 04.09 à 10h20 (« sans faire les scénarios »). L'écran, le
 //  bouton et le rôle gardé restent mesurés dans tous les cas.
 // ============================================================
 import { klickText } from "../../../gemeinsam.mjs";
@@ -463,7 +463,7 @@ export const probe = {
     } else if (nav1.ok) {
       o.mesure("lohn_geste_sans_mesure",
         "aucune ligne « P- » disponible dans le mois ouvert pour jouer le geste d'écriture réelle (①②③) — MODE NORMAL interdit d'écrire sur un salarié réel ;"
-        + " fabriquer un salarié de paie complet (Grundlohn + Schicht du mois) est un SCÉNARIO, hors du périmètre fixé par Wilfrid le 04.09 (10h20)."
+        + " fabriquer un salarié de paie complet (Grundlohn + Schicht du mois) est un SCÉNARIO, hors du périmètre fixé par Proprietaire le 04.09 (10h20)."
         + " L'écran, le bouton (présence pour master, absence pour Einsatzleitung) restent MESURÉS ci-dessus.");
     }
 

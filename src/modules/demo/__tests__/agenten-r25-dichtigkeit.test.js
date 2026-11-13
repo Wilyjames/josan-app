@@ -73,7 +73,7 @@ afterEach(() => setGlobalDemo(false));
 //  A6 / A14 — LA REPETITION ET LES DEUX DRAPEAUX
 // ============================================================
 describe("R25 · le drapeau LOCAL et le drapeau SERVEUR peuvent diverger", () => {
-  // 02.09.2026 — decision de Wilfrid, les 245 : ce fait-la a ete mesure, puis
+  // 02.09.2026 — decision de Proprietaire, les 245 : ce fait-la a ete mesure, puis
   // REFUTE, et la refutation tient. La divergence des deux drapeaux est reelle
   // (la garde de `werksReset` lit le drapeau SERVEUR, global.js:204-205, ses
   // ecritures suivent le drapeau LOCAL, storage.js:59), mais le scenario des
@@ -139,7 +139,7 @@ describe("R25 · le drapeau LOCAL et le drapeau SERVEUR peuvent diverger", () =>
     // lisait ELLE-MEME, donc le second clic EFFACAIT le monde parallele au lieu
     // de le refaire.
     //
-    // 03.09.2026 — WILFRID TRANCHE (Q2). Les deux lectures refermaient le
+    // 03.09.2026 — PROPRIETAIRE TRANCHE (Q2). Les deux lectures refermaient le
     // defaut ; il a choisi la porte IDEMPOTENTE : tant que le drapeau DURABLE
     // dit « aktiv », le second clic ne fait RIEN. La demo en cours continue, ce
     // qui a ete saisi dedans survit, et une seule decision est tracee — parce

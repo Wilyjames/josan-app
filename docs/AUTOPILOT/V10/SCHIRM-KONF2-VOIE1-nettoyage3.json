@@ -8,7 +8,7 @@
   "sondes": [
     {
       "nom": "s83-89-93-konf2-voie1",
-      "origine": "PASSAGE DE CONFIRMATION KONF2 (voie1, 06.09) — repariert[] de 83.fix.json / S89.fix.json / 93.fix.json uniquement, ordre de Wilfrid 19h50 (ne pas rejouer les scenarios).",
+      "origine": "PASSAGE DE CONFIRMATION KONF2 (voie1, 06.09) — repariert[] de 83.fix.json / S89.fix.json / 93.fix.json uniquement, ordre de Proprietaire 19h50 (ne pas rejouer les scenarios).",
       "verdict": "VERT",
       "assertions": [
         {

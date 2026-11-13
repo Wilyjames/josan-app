@@ -63,7 +63,7 @@ import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : O
 //      depuis le TEST 48 / n°230 (banc n230-der-euro-hatte-zwei-rundungen :
 //      « ratio net/brut = 450/480 = 0,9375 »). Poser 5,50/3,00 exigerait un
 //      champ neuf sur la Schicht et changerait l'argent de tous les mois
-//      deja payes : c'est une DECISION DE FOND, elle monte a Wilfrid.
+//      deja payes : c'est une DECISION DE FOND, elle monte a Proprietaire.
 //
 //  (B) LE CAHIER VEUT « Somme exacte des Zuschlaege : 47,25 EUR — et non
 //      47,26 EUR (10,13 + 37,13) ». C'est le CONTRAIRE MOT POUR MOT de la
@@ -291,7 +291,7 @@ describe("S09 ⑤ — ce que le cahier demande en plus, et que la doctrine refus
     // Le cahier place la pause a 21:30-22:00 pour obtenir 5,50 h de dimanche
     // et 3,00 h de nuit. Le modele ne porte pas cette information : la seule
     // entree est `net`, et le prorata est la seule repartition qui n'invente
-    // rien. Ce banc EPINGLE l'ecart pour que la decision de Wilfrid se voie.
+    // rien. Ce banc EPINGLE l'ecart pour que la decision de Proprietaire se voie.
     const sz = zeileVon(monat(), ELENA).zuschlaege.Sonntagszuschlag;
     expect(sz.h).not.toBeCloseTo(5.5, 2);
     expect(sz.h).toBeCloseTo(5.571428, 5);
@@ -328,7 +328,7 @@ describe("S09 ⑤ — ce que le cahier demande en plus, et que la doctrine refus
 //  identiques, ils divergent d'un centime — et l'ecart grandit avec le nombre
 //  de Schichten, parce qu'il se cumule a chaque arrondi.
 //  RIEN N'EST CORRIGE ICI : choisir laquelle des deux surfaces cede est une
-//  decision d'ARGENT. Le banc EPINGLE l'ecart avec ses chiffres, pour Wilfrid.
+//  decision d'ARGENT. Le banc EPINGLE l'ecart avec ses chiffres, pour Proprietaire.
 // ============================================================
 describe("S09 ⑥ — Statistik contre Lohn : ou le centime se separe", () => {
   const zweiNaechte = [

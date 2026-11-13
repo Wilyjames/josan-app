@@ -1,14 +1,14 @@
 // ============================================================
 //  LE REGISTRE DE COUVERTURE DES 191 PAGES — le bloc BE du cahier, au banc.
 //
-//  POURQUOI CE FICHIER EXISTE (ordre de Wilfrid, 11.09.2026). Le bloc BE du
+//  POURQUOI CE FICHIER EXISTE (ordre de Proprietaire, 11.09.2026). Le bloc BE du
 //  cahier V10 (docs/AUTOPILOT/VT2609/CAHIER-V10-14-TAGE.md §16) dit : « Le
 //  PDF entier devient un registre d'exigences. Chaque fonction identifiée
 //  dans les 191 pages reçoit une ligne de coverage. Cette mécanique empêche
 //  qu'une fonction disparaisse simplement parce qu'elle n'apparaît pas dans
 //  la narration principale. » Ce registre n'existait nulle part : ni dans
 //  src/, ni au banc, ni à l'écran — la sonde du master le constatait le
-//  07.10 et rendait BLOCKED. Wilfrid a tranché : il doit EXISTER et se LIRE
+//  07.10 et rendait BLOCKED. Proprietaire a tranché : il doit EXISTER et se LIRE
 //  À L'ÉCRAN, dans l'app, par le Master.
 //
 //  QUEL PDF. `docs/AUTOPILOT/V10/ABBILDUNG-JOSAN-COCKPIT-2026-09-05.pdf`

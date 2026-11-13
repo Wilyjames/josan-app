@@ -1,6 +1,6 @@
 // ============================================================
 //  TUTORIAL · L'INVENTAIRE DE L'EXISTANT, MESURÉ DANS LE CODE.
-//  (LAUF 4, lot K16, phase 1 ; ordre de Wilfrid du 12.10.2026 : les pages
+//  (LAUF 4, lot K16, phase 1 ; ordre de Proprietaire du 12.10.2026 : les pages
 //  Tutorial de chaque profil seront remplacées par un tutoriel interactif
 //  intégré à chaque écran. CE LOT NE SUPPRIME RIEN : il relève.)
 //
@@ -139,7 +139,7 @@ async function main() {
     if (!sichten[k.sicht].profile.includes(k.profil)) sichten[k.sicht].profile.push(k.profil);
   }
 
-  // Module → chapitres (précision de Wilfrid du 12.10 : l'unité d'organisation).
+  // Module → chapitres (précision de Proprietaire du 12.10 : l'unité d'organisation).
   const module = {};
   for (const k of kapitel) {
     const m = k.modul || "(ohne Modul)";
@@ -172,7 +172,7 @@ async function main() {
   const basis = execSync("git rev-parse --short=9 HEAD", { cwd: WURZEL }).toString().trim();
 
   const inventar = {
-    _: "LAUF 4 · lot K16, phase 1 : l'inventaire de l'existant du Tutorial, mesuré dans le code (ordre de Wilfrid du 12.10.2026 : suppression des pages Tutorial de chaque profil, remplacement par un tutoriel interactif intégré à chaque écran ; précision du même jour : organisé par MODULE, animé, avec emplacement vidéo). Règle de la maison : un chapitre vit sur UNE seule vue (champ sicht du registre). Ce fichier se régénère par « node scripts/tutorial/inventar.mjs » ; rien n'y est écrit à la main.",
+    _: "LAUF 4 · lot K16, phase 1 : l'inventaire de l'existant du Tutorial, mesuré dans le code (ordre de Proprietaire du 12.10.2026 : suppression des pages Tutorial de chaque profil, remplacement par un tutoriel interactif intégré à chaque écran ; précision du même jour : organisé par MODULE, animé, avec emplacement vidéo). Règle de la maison : un chapitre vit sur UNE seule vue (champ sicht du registre). Ce fichier se régénère par « node scripts/tutorial/inventar.mjs » ; rien n'y est écrit à la main.",
     erzeugt: new Date().toISOString().slice(0, 10),
     basis: "origin/v2-socle " + basis,
     lot: "K16",

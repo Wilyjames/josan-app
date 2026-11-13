@@ -195,9 +195,9 @@ describe("n258 KETTE — du magasin réel jusqu'aux écrans qui le lisent", () =
     const artikel = await materialRepository.inventarSpeichern({ rolle: "material",
       name: "P-TEST40-Kegel", kategorie: "absperrung", bestand: 10, mindest: 3, preis: 120 });
     await materialRepository.bewegungBuchen({ artikelId: artikel.id, typ: "ausgabe",
-      baustelle: "T12-C", menge: 6, wer: "wilfried_r@yahoo.fr", empfaenger: "Alex Nguefack" });
+      baustelle: "T12-C", menge: 6, wer: "ma-4@example.invalid", empfaenger: "Alex Nguefack" });
     const depot = await materialRepository.bewegungBuchen({ artikelId: artikel.id, typ: "ausgabe",
-      baustelle: "T12-C", menge: 2, wer: "wilfried_r@yahoo.fr", empfaenger: "Alex Nguefack",
+      baustelle: "T12-C", menge: 2, wer: "ma-4@example.invalid", empfaenger: "Alex Nguefack",
       uebergabeArt: "depot" });
     return { artikel, depot };
   }
@@ -211,7 +211,7 @@ describe("n258 KETTE — du magasin réel jusqu'aux écrans qui le lisent", () =
       .toBe("Ausgabe in Prüfung");
 
     const markiert = await materialRepository.fehlschlagVerbuchen(depot.id,
-      "wilfried_r@yahoo.fr", "Material nie an der Baustelle angekommen");
+      "ma-4@example.invalid", "Material nie an der Baustelle angekommen");
     expect(markiert.fehlgeschlagen, "le magasin marque l'écriture d'origine").toBe(true);
 
     const apres = await materialRepository.uebersicht();
@@ -226,7 +226,7 @@ describe("n258 KETTE — du magasin réel jusqu'aux écrans qui le lisent", () =
 
   it("AMONT · le mot affiché est celui que l'audit du magasin a inscrit", async () => {
     const { artikel, depot } = await terrain();
-    await materialRepository.fehlschlagVerbuchen(depot.id, "wilfried_r@yahoo.fr", "nie angekommen");
+    await materialRepository.fehlschlagVerbuchen(depot.id, "ma-4@example.invalid", "nie angekommen");
     const S = await materialRepository.uebersicht();
     const eintrag = S.audit.find((a) => a.aktion === "ausgabe_fehlgeschlagen");
     const zeile = materialDokumentVerlauf([], { inventar: S.inventar, bewegungen: S.bewegungen,
@@ -253,7 +253,7 @@ describe("n258 KETTE — du magasin réel jusqu'aux écrans qui le lisent", () =
 
   it("AVAL · logic → dateien : le volet Material du Postfach suit l'autorité", async () => {
     const { artikel, depot } = await terrain();
-    await materialRepository.fehlschlagVerbuchen(depot.id, "wilfried_r@yahoo.fr", "nie angekommen");
+    await materialRepository.fehlschlagVerbuchen(depot.id, "ma-4@example.invalid", "nie angekommen");
     const S = await materialRepository.uebersicht();
     const weeks = woche([posFuer(artikel)]);
     const panel = postfachMaterial(weeks[0], 0, { inventar: S.inventar,
@@ -277,7 +277,7 @@ describe("n258 KETTE — du magasin réel jusqu'aux écrans qui le lisent", () =
     const dehors = (S) => weeks[0].blocks[0].mat.filter((m) => DRAUSSEN_STATUS.includes(
       m.status || materialPlanStatus(m, "T12-C", S.inventar, S.bewegungen, S.rueckgaben).status)).length;
     expect(dehors(avant), "en attente de remise : ni dedans ni dehors, c'est exact").toBe(0);
-    await materialRepository.fehlschlagVerbuchen(depot.id, "wilfried_r@yahoo.fr", "nie angekommen");
+    await materialRepository.fehlschlagVerbuchen(depot.id, "ma-4@example.invalid", "nie angekommen");
     const apres = await materialRepository.uebersicht();
     expect(dehors(apres), "6 pièces sont chez un homme : la position est dehors").toBe(1);
     expect(artikel.id).toBeTruthy();
@@ -285,7 +285,7 @@ describe("n258 KETTE — du magasin réel jusqu'aux écrans qui le lisent", () =
 
   it("AVAL · l'échec prévient bien quelqu'un — la cloche du magasin n'est pas muette", async () => {
     const { depot } = await terrain();
-    await materialRepository.fehlschlagVerbuchen(depot.id, "wilfried_r@yahoo.fr", "nie angekommen");
+    await materialRepository.fehlschlagVerbuchen(depot.id, "ma-4@example.invalid", "nie angekommen");
     const liste = await notificationsRepository.list("material");
     expect(Array.isArray(liste)).toBe(true);
   });

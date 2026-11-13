@@ -11,7 +11,7 @@
 //      VERROUILLE-T-ELLE LA PLANIFICATION DE QUICONQUE ?
 //
 //      02.09.2026 — CE BORD EST REPARE, L'EN-TETE LE DIT (K-1525..K-1542,
-//      Wilfrid a retenu toutes les recommandations). L'ancienne mesure —
+//      Proprietaire a retenu toutes les recommandations). L'ancienne mesure —
 //      "schulungsSperren() ignore toute Schulung dont mitarbeiterId est
 //      vide, une Gruppenschulung ne bloque PERSONNE" (defaut n°425,
 //      K-0263/K-0265) — n'est plus l'etat du code. Relu cette nuit,

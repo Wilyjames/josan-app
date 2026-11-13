@@ -5,7 +5,7 @@
 // titre, 8 px devant lui, en texte nu (ni bord ni fond) — « + Vollbild Aufgaben » se lit comme un seul titre — à verdir par
 // le §55 « point 4 » de M1.t-dispoteam (kommRahmen.css : bord + fond + 12 px d'air ; wagon rendu à A pour le train 31).
 // ============================================================
-//  HOTFIX-TEAM-CSS-4 (Wilfrid, 11.11.2026 : « 4 "+ Vollbild" collé au titre ») —
+//  HOTFIX-TEAM-CSS-4 (Proprietaire, 11.11.2026 : « 4 "+ Vollbild" collé au titre ») —
 //  banc NAVIGATEUR (Chromium, Vite), scène browser/vollbild.jsx (sortie réelle + rubrique réelle, feuilles réelles, aucun réseau).
 //  Vu dans l'app bâtie (monde de banc, Einsatzleitung, les 4 tailles, plein écran ET après « Zurück »), AVANT correction :
 //  bord droit du geste → bord gauche du titre = 8 px partout (1900 : 423 → 431 ; 1440 : 413 → 421 ; 390 et 360 : 113 → 121),
@@ -20,7 +20,7 @@
 //
 //  CE QUE CE BANC NE JUGE PAS, et qui reste vrai : avec la réponse du §55, le titre démarre encore à 101–111 px du bord de sa
 //  colonne au lieu de ~20 px — il ne s'aligne pas sur le texte qui le suit. C'est noté dans HOTFIX-TEAM-CSS/RAPPORT.md comme
-//  observation mesurée, pas comme rouge : le « collé » de l'ordre de Wilfrid est levé.
+//  observation mesurée, pas comme rouge : le « collé » de l'ordre de Proprietaire est levé.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createServer } from "vite";
@@ -80,7 +80,7 @@ describe("HOTFIX-TEAM-CSS-4 · Team : la sortie du plein écran n'est pas collé
         const eigeneZeile = m.knopf.b <= m.titel.t;
         const luft = m.titel.l - m.knopf.r;
         // DEUX GESTES, DEUX RÈGLES — et la différence est écrite dans la feuille, pas choisie pour obtenir du vert :
-        //  · « ⤢ Vollbild » (hors plein écran) est CE QUE WILFRID A MONTRÉ : en texte nu, 8 px devant le titre, il se lit
+        //  · « ⤢ Vollbild » (hors plein écran) est CE QUE PROPRIETAIRE A MONTRÉ : en texte nu, 8 px devant le titre, il se lit
         //    comme un mot du titre. Il doit être au-dessus du titre OU détaché avec une surface à lui (≥ 12 px d'air ET un
         //    bord ou un fond) — c'est la réponse du §55 de M1.t-dispoteam, retenue pour le train 31.
         //  · « ⤡ Zurück zum Menü » (en plein écran) : la l. 1356 écrit que « la sortie du plein écran reste lisible, SANS

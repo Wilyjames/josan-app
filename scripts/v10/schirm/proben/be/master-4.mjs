@@ -33,7 +33,7 @@
 // ------------------------------------------------------------
 //  ① S189 — POURQUOI CETTE FONCTION NE SE JOUE PAS D OFFICE SUR SEPTEMBRE.
 // ------------------------------------------------------------
-//  L ordre de Wilfrid du 13.09 est litteral : une recette n a pas le droit de
+//  L ordre de Proprietaire du 13.09 est litteral : une recette n a pas le droit de
 //  « supprimer, annuler, defaire, ecraser ou ROUVRIR un objet TROUVE dans le
 //  monde ». Or le seul mois clos du staging est SEPTEMBRE 2026 : la campagne
 //  l a ferme le 04.10 (registre BEWEIS-2026-10-04, « 🔒 September 2026

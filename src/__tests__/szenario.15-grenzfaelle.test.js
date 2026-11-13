@@ -193,7 +193,7 @@ describe("15B — l'ordre : ce qui arrive après, et qui change tout", () => {
     expect(st.get(mo.id).st, "① le dernier mot").toBe("abgelehnt");
 
     // ② une modification du Schicht APRÈS confirmation invalide la promesse —
-    // SAUF l'heure seule : depuis l'ordre de Wilfrid du 22.10 (15 h 12,
+    // SAUF l'heure seule : depuis l'ordre de Proprietaire du 22.10 (15 h 12,
     // famille clause 553, volet 5 Istzeiten), l'Uhrzeit ne périme plus une
     // Bestätigung. L'empreinte la garde, la comparaison l'ignore ; la
     // Baustelle, elle, invalide toujours.

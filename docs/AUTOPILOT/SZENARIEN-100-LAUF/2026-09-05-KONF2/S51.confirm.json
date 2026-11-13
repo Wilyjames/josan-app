@@ -3,7 +3,7 @@
   "verdikt": "ROUGE",
   "sonde": "scripts/v10/schirm/proben/s50-51-52-konf2-voie2.schirm.mjs",
   "fix_source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/51.fix.json",
-  "mandat": "ordre Wilfrid 05.09 19h50 — confirmation ecran des SEULES lignes repariert[], aucune replay du scenario, aucune lecture du tableau d'impact",
+  "mandat": "ordre Proprietaire 05.09 19h50 — confirmation ecran des SEULES lignes repariert[], aucune replay du scenario, aucune lecture du tableau d'impact",
   "akte": [
     {
       "akt": "repariert[2] — garde d'invariant (aucun code change) : un second depot PLEIN (belegEinreichen) sur la MEME transaction doit rester impossible ; seul `Beleg nachreichen` (belegErgaenzen) doit exister apres le 1er depot. Situation construite : KA grantee (Freigabe admin d'une carte P-KETTE reelle du temoin, trouvee parmi plusieurs candidates en cherchant celle qui porte encore un bouton Annehmen), 1er Beleg reel depose (photo + 42,00 €) sous p-rolle-mitarbeiter, tentative d'un 2e depot plein sur le meme widget.",

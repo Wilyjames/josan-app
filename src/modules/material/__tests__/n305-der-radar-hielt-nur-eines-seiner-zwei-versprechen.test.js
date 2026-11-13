@@ -1,7 +1,7 @@
 // ============================================================
 //  n°305 — LE RÜCKGABE-RADAR NE TENAIT QU'UNE DE SES DEUX PROMESSES.
 //
-//  LA RÈGLE VIENT DE WILFRID, PAS DE MOI. Wortlaut 160 (21.08.2026,
+//  LA RÈGLE VIENT DE PROPRIETAIRE, PAS DE MOI. Wortlaut 160 (21.08.2026,
 //  réponse à Q5 : « corrige le 1 ») :
 //   « LA RÈGLE : le radar montre TOUT matériel jamais rendu qui remplit
 //     L'UNE OU L'AUTRE condition — ① dernier mouvement plus vieux que

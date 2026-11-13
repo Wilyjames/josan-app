@@ -35,7 +35,7 @@ d'écran `LnManagementView` (1244, même-ligne) → `LnwTab` → `LnwVorbereitun
 
 ## Volet 2 — les six accès, par les rôles existants
 
-Le mot de Wilfrid : LN-Manager, Lohnmanager, Einsatzleiter, Geschäftsführung,
+Le mot de Proprietaire : LN-Manager, Lohnmanager, Einsatzleiter, Geschäftsführung,
 Teamleiter, Administrator lisent et corrigent — via roles.js/torWache,
 « jamais une seconde liste ».
 

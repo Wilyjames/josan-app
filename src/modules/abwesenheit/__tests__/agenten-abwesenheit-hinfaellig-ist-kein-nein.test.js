@@ -1,7 +1,7 @@
 // ============================================================
 //  RENVOI n°14 — « HINFÄLLIG » N'EST PAS « ABGELEHNT ».
 //
-//  03.09.2026 — WILFRID TRANCHE : chaque état de la file des libérations
+//  03.09.2026 — PROPRIETAIRE TRANCHE : chaque état de la file des libérations
 //  s'affiche sous SON mot.
 //
 //  CE QUI ÉTAIT MESURÉ. La file de l'Einsatzleitung (`urlaubFreigaben`) porte

@@ -30,8 +30,10 @@ export function VorbereitungenListe({ vorbereitungen, serverListe = null, dauerL
             <li key={v.dauerauftragId + "@" + v.faelligAm} className="jah-zeile">
               <span className="jah-satz">{v.satz}</span>
               <button type="button" className="ja-btn ja-btn-stark" data-anker="assistent.dauer.server-ja" disabled={busy || !onJa}
+                title={!onJa ? tt("Bestätigen ist in dieser Ansicht nicht möglich.") : ""}
                 onClick={() => onJa && onJa(v)}>{tt("Ja, vorbereiten")}</button>
               <button type="button" className="ja-btn" data-anker="assistent.dauer.server-nein" disabled={busy || !onNein}
+                title={!onNein ? tt("Ablehnen ist in dieser Ansicht nicht möglich.") : ""}
                 onClick={() => onNein && onNein(v)}>{tt("Nein")}</button>
             </li>))}
         </ul>) : null}

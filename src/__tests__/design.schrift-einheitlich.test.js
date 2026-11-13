@@ -137,7 +137,7 @@ const EINZELSTUECKE = new Set([38, 42, 44, 56, 72]);
 //  · styles/mobilFein.js : 10, le badge de la cloche sur téléphone (`.nbell-badge`) : 10 px EXACTS, pas
 //    var(--fs-xxs) (qui y rendait 12 px, soit plus de 1 px d'écart — C.rel-cets).
 const PRO_DATEI = { "styles/mobilFein.js": [10], "AuthGate.jsx": [94] };
-// 05.11.2026 · Wilfrid, refonte : « px exacts partout » (réponse à K3, canvas v32 validé,
+// 05.11.2026 · Proprietaire, refonte : « px exacts partout » (réponse à K3, canvas v32 validé,
 // refonte/canvas-v32 @ c32f2cf6). Les feuilles de src/styles/refonte/ posent les tailles EXACTES
 // des planches — et SEULEMENT celles-là (relevé de toutes les font-size des .dc.html du canvas).
 // Le reste de l'app garde l'échelle FS_SKALA.

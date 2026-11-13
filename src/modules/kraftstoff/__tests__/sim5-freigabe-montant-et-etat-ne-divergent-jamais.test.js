@@ -1,5 +1,5 @@
 // ============================================================
-//  SIM5 — O6 · KRAFTSTOFF, REGLE ② de Wilfrid (§0 bis, 22.10 23 h 45)
+//  SIM5 — O6 · KRAFTSTOFF, REGLE ② de Proprietaire (§0 bis, 22.10 23 h 45)
 //  « si on actualise la somme freigegeben ca doit egalemnt se freigeben
 //    automatiquement.. »
 //  Lecture de la consigne (CONSIGNES-SIM5.md l.318) : « quand le montant

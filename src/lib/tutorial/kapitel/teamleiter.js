@@ -8,7 +8,7 @@
 //  d'ici : constater, lire ce qui a changé, préparer le Leistungsnachweis.
 //
 //  QUI SIGNE « FIRMENINTERN GEPRÜFT » N'EST PAS ÉTABLI. Le registre disait « Du
-//  zeichnest „Firmenintern geprüft“ », écrit par une fenêtre ; Wilfrid ne l'a
+//  zeichnest „Firmenintern geprüft“ », écrit par une fenêtre ; Proprietaire ne l'a
 //  jamais dit (question du 02.10, sans réponse à ce jour). Le formulaire ne
 //  nomme que « Unterschrift Vorgesetzter ». Aucun chapitre ne l'affirme.
 //

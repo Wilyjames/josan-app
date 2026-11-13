@@ -1,4 +1,4 @@
-// 14.10.2026, Wilfrid : « la fonction 310 (SAT) doit être complètement
+// 14.10.2026, Proprietaire : « la fonction 310 (SAT) doit être complètement
 // supprimée de l'app, et la définition de SAS adaptée » (SAS =
 // Schaltantragsteller). Ce script lit les deux magasins qui portent la
 // fonction (KV app:stammdaten / state:verwaltung / state:lohnsaetze, et la
@@ -61,7 +61,7 @@ const vw = await kvLesen("state:verwaltung");
   const typen = Array.isArray(v.dokumentTypen) ? v.dokumentTypen : [];
   const weg = typen.filter((t) => (t.voraussetzungFuerFunktionen || []).map(String).includes("310") || /\b310\b|\bSAT\b/.test(t.name || ""));
   v.dokumentTypen = typen.filter((t) => !weg.includes(t)).map((t) => /Sakra Selbstsicherung/.test(t.name || "") ? { ...t, name: t.name.replace("Sakra Selbstsicherung", "Schaltantragsteller") } : t);
-  // Wilfrid, 14.10.2026 : « la 310 doit complètement disparaître de tout » —
+  // Proprietaire, 14.10.2026 : « la 310 doit complètement disparaître de tout » —
   // le type de Prüfungsschein 310 est RETIRÉ (pas de Papierkorb) ; aucun
   // document ne le référence (mesuré). Le fichier f310-vorher-*.json du
   // scratchpad garde l'état d'avant.

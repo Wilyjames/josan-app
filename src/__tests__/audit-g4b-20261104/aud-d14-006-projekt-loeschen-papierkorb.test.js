@@ -42,7 +42,7 @@ describe("AUD-D14-006 · le projet et ses Nachträge passent par le Papierkorb",
     const p = aufrufe.find((a) => a.k.endsWith(PROJEKTE_KEY));
     const n = aufrufe.find((a) => a.k.endsWith(NACHTRAG_KEY));
     expect(p && p.teil).toEqual({ entfernen: ["p-a"], grund: "AUDIT Testdaten" });
-    // G25 (Wilfrid 09.11.2026) : seul le Nachtrag NON décidé (n3) part, annoncé, au Papierkorb ;
+    // G25 (Proprietaire 09.11.2026) : seul le Nachtrag NON décidé (n3) part, annoncé, au Papierkorb ;
     // genehmigt (n1) et abgerechnet (n2) restent, ARCHIVÉS (jamais supprimés).
     expect(n && n.teil).toEqual({ entfernen: ["n3"], grund: "AUDIT Testdaten" });
     expect(MEM[NACHTRAG_KEY].map((x) => [x.id, !!x.archiviert])).toEqual([["n1", true], ["n2", true], ["n9", false]]);

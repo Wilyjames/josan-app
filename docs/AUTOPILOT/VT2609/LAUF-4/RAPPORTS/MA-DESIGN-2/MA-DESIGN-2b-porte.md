@@ -404,7 +404,7 @@ mein Team » (sakraTeil, accepté). Panneau 0–240 : en-tête de coque et fond 
 r3638 ③ : rouge depuis 2bbbc4ad4b (07.11 23:40, « MA v22 Plan P3 », jeton 7oz9, session 013TyqLJctdjGK7doHgHrUrw) —
 la classe `mc-auf/mc-zu` de MaPlan a changé ; pas à moi, non corrigé.
 
-## « TOUT CORRIGER » (Wilfrid 06:07Z, A 06:05Z) — porte BRUTE, bandes 120 + tol3, sans masque
+## « TOUT CORRIGER » (Proprietaire 06:07Z, A 06:05Z) — porte BRUTE, bandes 120 + tol3, sans masque
 
 | Mesure | Écart brut |
 |---|---|

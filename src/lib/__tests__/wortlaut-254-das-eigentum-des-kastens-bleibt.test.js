@@ -1,7 +1,7 @@
 // ============================================================
 //  WORTLAUT 254 — LA MARQUE DU KASTEN SURVIT A L ENREGISTREMENT.
 //
-//  Wilfrid (30.09.2026, remarque 7) : « le eigentum du maßnahme se lit
+//  Proprietaire (30.09.2026, remarque 7) : « le eigentum du maßnahme se lit
 //  egalement dans le panel du baustelle (wochenplannung) ..sur chaque
 //  baustelle on doit pouvoir dire si c est de josan ou si c est d une
 //  fremdfirma...tu prend tout ces infos la bas ».

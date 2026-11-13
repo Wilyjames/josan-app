@@ -1,5 +1,5 @@
 // ============================================================
-//  URGENCE 14.10.2026 (soir) — WILFRID, MOT POUR MOT :
+//  URGENCE 14.10.2026 (soir) — PROPRIETAIRE, MOT POUR MOT :
 //   · « les änderung ne sont pas en echtzeit… on ne doit pas prüfen et senden
 //     un update… on a pas besoin de bestätigen un changement ça doit se faire
 //     tout seul » ;
@@ -19,9 +19,10 @@
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
+import { quelle } from "./_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const lies = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
-const APP = lies("../legacy/App.jsx");
+const APP = quelle();
 const STYLES = lies("../styles.js");
 const SPEICHER = lies("../lib/storage.js");
 const SUPA = lies("../supabase.js");
@@ -72,7 +73,7 @@ describe("① la file : une session morte ne retient plus rien — la saisie rep
   });
 
   // 22.10.2026 — LA RÈGLE DU 14.10 VA AU BOUT. Ici, la collision « attendait
-  // toujours un OK » ; Wilfrid, le 22.10 : « tout doit se faire
+  // toujours un OK » ; Proprietaire, le 22.10 : « tout doit se faire
   // automatiquement, sans qu'on ne clique sur ok ». Elle se règle désormais
   // seule (relue, fusionnée, renvoyée) : voir urgence-2210-nichts-wartet-auf-ok.
   it("22.10 : une COLLISION ne retient plus non plus — la cause reste écrite, la saisie repart seule", async () => {

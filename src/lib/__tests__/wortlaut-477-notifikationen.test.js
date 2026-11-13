@@ -2,7 +2,7 @@
 //  08.10.2026 · Wortlaut 477 — LE SYSTÈME DE NOTIFICATION, EXAMINÉ ET RÉPARÉ.
 //
 //  « tu dois aussi untersuchen le systeme de notification ... si tout est ok
-//  sinon tu les verbessern et les optimise » (Wilfrid, 08.10.2026).
+//  sinon tu les verbessern et les optimise » (Proprietaire, 08.10.2026).
 //
 //  Ce banc tient l'INVENTAIRE des cloches contre les règles de la maison, en
 //  lisant la source comme l'audit l'a lue (docs/AUTOPILOT/NOTIFIKATION-477) :
@@ -34,6 +34,7 @@ import { schichtZuweisungNotif, schichtZuweisungId, beantworteteSchichtNotifs, b
 import { aktionenFuer, passtZuWho, kontoAdresse, zaehleUngelesen, AKTION_KINDS } from "../../modules/notifications/logic.js";
 import { relaisVorschlagen, relaisAntworten, istRelaisAntwort, istRelaisFrage, RELAIS_TYP } from "../assistent/staffelstab.js";
 import { DATEIEN_GLOCKE_AN } from "../../modules/datencenter/registerRepository.js";
+import { quelle } from "../../__tests__/_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const lies = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
@@ -142,7 +143,7 @@ describe("477 · ④ la cloche « bitte bestätigen » se retire avec la répons
   beforeEach(() => {
     for (const k of Object.keys(MEM)) delete MEM[k];
     setDemo(false);
-    setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+    setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
     _resetDemo();
   });
   const ZIEL = { wi: 0, weekTag: "05.10-11.10.26", block: 1, tag: 2 };
@@ -187,7 +188,7 @@ describe("477 · ④ la cloche « bitte bestätigen » se retire avec la répons
     expect(repo).toMatch(/schichtenGlockenErledigen\(/);
     expect(lies("src/modules/bestaetigung/befehle.js")).toMatch(/maId: einsatz\.maId \|\| null/);
     expect(lies("src/modules/bestaetigung/hooks.js")).toMatch(/maId: e\.maId \|\| null/);
-    const app = lies("src/legacy/App.jsx");
+    const app = quelle();
     const i = app.indexOf("const meldeEntfernt=");
     expect(i).toBeGreaterThan(0);
     const koerper = koerperAb(app, i);
@@ -202,7 +203,7 @@ describe("477 · ⑤ le relais de l'Assistant a un retour", () => {
   beforeEach(() => {
     for (const k of Object.keys(MEM)) delete MEM[k];
     setDemo(false);
-    setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+    setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
     _resetDemo();
   });
 
@@ -238,7 +239,7 @@ describe("477 · ⑥ ⑦ lecteurs et compteur", () => {
     const n = { an: kontoAdresse("uuid-1"), typ: "recht_geaendert" };
     expect(passtZuWho(n, { art: "dispo", drole: "lohn" })).toBe(false);
     expect(passtZuWho(n, { art: "dispo", drole: "lohn", kontoId: "uuid-1" })).toBe(true);
-    const app = lies("src/legacy/App.jsx");
+    const app = quelle();
     expect(app).toMatch(/const glockeWer=useMemo\(\(\)=>\(\{art:"dispo",drole,kontoId:/);
     expect(app).toMatch(/<NotificationBell who=\{glockeWer\}/);
     expect(app).toMatch(/useSmartMeldungen\(glockeWer\)/);
@@ -285,7 +286,7 @@ describe("477 · ⑧ file bornée et porte de permission", () => {
   });
 
   it("clause 460 : le bouton du plan passe par la chaîne push, explique avant, et ne ment plus", () => {
-    const app = lies("src/legacy/App.jsx");
+    const app = quelle();
     const i = app.indexOf("const askNotif=");
     const k = koerperAb(app, i);
     expect(k).toMatch(/frage\(\{titel:tt\("Benachrichtigungen aktivieren"\)/);

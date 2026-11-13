@@ -43,7 +43,7 @@ using Microsoft.Win32;
 [assembly: AssemblyDescription("Josan Cockpit für Windows")]
 [assembly: AssemblyCompany("Josan GmbH")]
 [assembly: AssemblyProduct("Josan Cockpit")]
-[assembly: AssemblyCopyright("© 2026 · Entwickelt von Romuald Wilfrid Nya")]
+[assembly: AssemblyCopyright("© 2026 · Entwickelt von Romuald Proprietaire")]
 [assembly: AssemblyVersion(JosanCockpit.Programm.VERSION + ".0")]
 [assembly: AssemblyFileVersion(JosanCockpit.Programm.VERSION + ".0")]
 [assembly: AssemblyInformationalVersion(JosanCockpit.Programm.VERSION)]

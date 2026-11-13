@@ -32,7 +32,7 @@ import { geldLinie } from "../../../lib/lohn.js";
 const HIER = JSON.parse(readFileSync(new URL("./e2b-octets-hier.json", import.meta.url), "utf8"));
 const sha = (s) => createHash("sha256").update(s, "utf8").digest("hex");
 // 07.10.2026 — LA SEULE RÉÉCRITURE ADMISE DE LA RÉFÉRENCE : le renommage des
-// sigles ordonné par Wilfrid (« BE ( Bahnerder ) doit etre BAE et ATWS -B doit
+// sigles ordonné par Proprietaire (« BE ( Bahnerder ) doit etre BAE et ATWS -B doit
 // etre ATWS -BED »). Le code (250, 400) ne bouge pas, donc ni les heures ni les
 // euros : seul le libellé imprimé change. La référence d'hier reste intacte ;
 // une sortie qui diffère de son empreinte n'est admise que si ses OCTETS BRUTS

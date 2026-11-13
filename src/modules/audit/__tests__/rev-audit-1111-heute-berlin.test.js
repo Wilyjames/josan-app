@@ -1,5 +1,5 @@
 // ============================================================
-//  11.11.2026 · REV-AUDIT 8 — TRANCHÉ (délégation de Wilfrid) : la borne
+//  11.11.2026 · REV-AUDIT 8 — TRANCHÉ (délégation de Proprietaire) : la borne
 //  « aujourd'hui » de MOD-AUDIT 1 se lit sur l'horloge du poste, mais le JOUR
 //  se compte à Berlin, comme partout dans la maison (`heuteIso` = berlinTag).
 //  Avant : `isoDay(jetzt)` comptait le jour du fuseau de l'appareil. Un poste

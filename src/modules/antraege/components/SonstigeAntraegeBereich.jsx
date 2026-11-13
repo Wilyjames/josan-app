@@ -126,7 +126,7 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
   };
 
   // ============================================================
-  //  24.09.2026 — ORDRE DE WILFRID (100 % Seitenabdeckung) : LA DISPOSITION
+  //  24.09.2026 — ORDRE DE PROPRIETAIRE (100 % Seitenabdeckung) : LA DISPOSITION
   //  N'AVAIT AUCUN BOUTON SUR UN TAUSCH « KOLLEGE ».
   //
   //  Mesuré à l'écran : ["beantragt","pruefung","rueckfrage"] (plus bas)

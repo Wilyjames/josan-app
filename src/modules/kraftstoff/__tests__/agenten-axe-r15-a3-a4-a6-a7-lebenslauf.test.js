@@ -66,7 +66,7 @@ beforeEach(async () => {
   setDemo(true);
   for (const k of Object.keys(MEM)) delete MEM[k];
   _resetDemo();
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
   setBestaetigungsTor(null);
   await planungRepository.writeWeek(TAG, woche());
   MEM[CONF_KEY] = {};

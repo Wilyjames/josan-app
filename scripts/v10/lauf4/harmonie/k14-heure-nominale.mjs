@@ -1,5 +1,5 @@
 // ============================================================
-//  ⚠ NE PAS LANCER SANS UN ORDRE EXPLICITE DE WILFRID. Ce script ÉCRIT sur le
+//  ⚠ NE PAS LANCER SANS UN ORDRE EXPLICITE DE PROPRIETAIRE. Ce script ÉCRIT sur le
 //  STAGING RÉEL. Ce qu'il écrirait, exactement :
 //    · --etape poser : crée une Baustelle nommée « M3-ESSAI-K14 » (adresse
 //      « Teststrasse 1, 60311 Frankfurt am Main ») dans la semaine KW52
@@ -24,7 +24,7 @@
 //  déjà en données). Le rapport M3-PHASE-D.md le détaille. La voie qui
 //  marcherait est un Kasten qui EXISTE déjà, donc le lundi 12.10 (KW42).
 // ============================================================
-//  K14 · L'HEURE NOMINALE SUR LE LUNDI 21.12 (demande de Wilfrid, 12.10).
+//  K14 · L'HEURE NOMINALE SUR LE LUNDI 21.12 (demande de Proprietaire, 12.10).
 //
 //  La passe precedente avait cree la Schicht mais elle etait nee « ohne
 //  Uhrzeit », et la ligne avait disparu avant la saisie : une ligne SANS

@@ -1,7 +1,7 @@
 // ============================================================
 //  n°451 (24.09.2026) — UNE FONCTION DE LA MAISON PEUT-ELLE SPERRER ?
 //
-//  LA QUESTION, posée par Wilfrid le 17.09 en fermant les fonctions réglables :
+//  LA QUESTION, posée par Proprietaire le 17.09 en fermant les fonctions réglables :
 //  « ein Prüfungsschein-Typ für 450 FLAPO, falls diese Funktion sperren soll ».
 //  Autrement dit : maintenant que la maison peut CRÉER une fonction (450
 //  FLAPO, Flankenschutzposten), peut-elle aussi exiger un papier pour elle, ou
@@ -22,7 +22,7 @@
 //    ④ et il ne ferme QUE celle-là : un homme planifié sur une autre fonction
 //       n'est pas touché.
 //
-//  CE QUI RESTE À WILFRID : créer le type (Verwaltung › Dokumente & Scheine ›
+//  CE QUI RESTE À PROPRIETAIRE : créer le type (Verwaltung › Dokumente & Scheine ›
 //  Dokumenttyp, sans « Pflicht », en cochant 450 FLAPO). Le banc ne décide pas
 //  à sa place — il prouve que le geste suffit.
 // ============================================================

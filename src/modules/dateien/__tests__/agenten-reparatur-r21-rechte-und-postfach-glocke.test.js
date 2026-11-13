@@ -88,7 +88,7 @@ describe("④ le domaine `dateien` existe, et il est une MESURE de l'existant", 
     }
   });
 
-  // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter ») — `unentziehbar` filtre `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1.
+  // 24.10.2026, ORDRE DE PROPRIETAIRE (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter ») — `unentziehbar` filtre `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1.
   it("reglable comme les quatorze autres, et Q9 protege les deux qui restent", () => {
     expect(schreibRollen("dateien", null)).toEqual(SCHREIB_BEREICHE.dateien.standard);
     expect(darfSchreiben("dateien", "material", { dateien: ["material"] })).toBe(true);

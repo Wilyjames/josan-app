@@ -16,7 +16,7 @@ Migrations (sous-plage 20261108202000-202999) : **202000**, **202100**, **202200
 | T2-i | `team_alle_*` | D6 : tout compte actif (Dispo + MA, hors test) lit et écrit ; texte seul ; pas d'uuid/e-mail/lecture d'autrui | `t2i-…` 17 cas |
 | fuite | — | un MA ne lit pas le fil d'une Baustelle où il n'est pas planifié (REST, miroir, écrire-pour-participer, RPC) | `t2-fuite-…` 8 cas (①②③ garde de prod verte des deux côtés, ④ rouge) |
 
-Décisions du lot (dans l'esprit des décisions de Wilfrid) : pas de push dans « Alle Mitarbeiter » (T2-h) ; texte seul ;
+Décisions du lot (dans l'esprit des décisions de Proprietaire) : pas de push dans « Alle Mitarbeiter » (T2-h) ; texte seul ;
 moderation = retirer sa propre nouvelle ; « krank » : seulement pour personal.gesundheit_lesen ou lohn.betraege_lesen, sinon « abwesend » sans ref ni id parlante (verdict q3e2).
 
 ## État

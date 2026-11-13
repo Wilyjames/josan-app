@@ -1,7 +1,7 @@
 // ============================================================
 //  W7 · LA CLASSIFICATION DE TOUS LES MITARBEITER PAR FONCTION — PURE.
 //
-//  LE WORTLAUT (clause 259, Wilfrid, 30.09.2026), à la question « la liste
+//  LE WORTLAUT (clause 259, Proprietaire, 30.09.2026), à la question « la liste
 //  déroulante de la cellule doit-elle ne proposer que les noms qualifiés
 //  pour la fonction de la ligne, les autres visibles mais marqués ? » :
 //  « oui mais les noms ne sont pas encore classé..il va falloir une liste
@@ -24,7 +24,7 @@
 //    vert à l'envers. On lit donc les deux, dans l'ordre que la maison
 //    applique déjà, et on DIT laquelle a parlé (`quelleBestaetigt`).
 //  ② LE CHAMP EST SOUVENT VIDE. C'est le « c est pas encore le cas » de
-//    Wilfrid : rien ne le remplit aujourd'hui sauf une saisie à la main
+//    Proprietaire : rien ne le remplit aujourd'hui sauf une saisie à la main
 //    (VerwaltungBereich.jsx l.725, un champ de texte « 150 SA, 100 SI »).
 //  ③ TROIS SOURCES SAVENT DÉJÀ, ET AUCUNE N'ÉTAIT LUE POUR CELA :
 //     · le SCHEIN (`state:qualis` + `FUNKTION_SCHEIN`) dit qu'un homme

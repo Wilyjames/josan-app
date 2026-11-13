@@ -716,7 +716,7 @@ async function tabellenSpiegel(sd, drole) {
 }
 
 // ============================================================
-//  J-LOHN-BLOCK — 23.10.2026 · SIM5, HOTFIX DE PRODUCTION (Wilfrid).
+//  J-LOHN-BLOCK — 23.10.2026 · SIM5, HOTFIX DE PRODUCTION (Proprietaire).
 //  QUI VOIT LA PAIE SANS L'ÉCRIRE NE LA DÉPOSE PLUS, ET N'EST PLUS BLOQUÉ
 //  PAR ELLE.
 //
@@ -856,7 +856,7 @@ function lohnSchluesselWeg(sd, drole) {
 }
 
 // ============================================================
-//  STAMM-NEUE-FICHE-ZEILE-DA — 25.10.2026 · HOTFIX DE PRODUCTION (Wilfrid,
+//  STAMM-NEUE-FICHE-ZEILE-DA — 25.10.2026 · HOTFIX DE PRODUCTION (Proprietaire,
 //  « le Stammdaten ne fonctionne pas … on ne peut pas ajouter de nouveaux
 //  Mitarbeiter, et quand on ajoute et on recharge ça donne le mauvais »).
 //
@@ -928,7 +928,7 @@ function lohnSchluesselWeg(sd, drole) {
 
 // ============================================================
 //  STAMM-AUSTRITT-ZEILE-ANDERS — 25.10.2026 · HOTFIX DE PRODUCTION
-//  (Wilfrid : « ON NE PEUT PAS LÖSCHEN UN MITARBEITER »).
+//  (Proprietaire : « ON NE PEUT PAS LÖSCHEN UN MITARBEITER »).
 //
 //  LE MEME DEFAUT QUE STAMM-NEUE-FICHE-ZEILE-DA, SUR L'AUTRE BOUCLE.
 //  Celle des DEPARTS refusait le geste entier des que la ligne ne disait plus

@@ -46,6 +46,7 @@ import { berufFuer, grussFuer, vorname } from "../../../lib/assistent/lesart.js"
 import { HORIZONTE, HORIZONT, HORIZONT_WORT } from "../../../lib/smart/lage.js";
 import { auftraegeLage } from "../../../lib/assistent/auftraege.js";
 import AuftraegeListe from "../../assistent/components/AuftraegeListe.jsx";
+import { handelnAn, wartendeEntwuerfe } from "../../assistent/handeln.js";   // G2 (12.11) : les brouillons « wartet auf Ja » sur la carte des tâches, derrière josan.handeln (AUS : rien)
 import { JosanMarke, JosanSatz } from "./JosanBand.jsx";
 // 07.10.2026 · lot I (fenêtre « Tâches manquantes ») — LA HERKUNFT : chaque
 // compte de la Lage dit d'où il vient. Rien n'est recalculé : herkunftVon LIT
@@ -55,10 +56,10 @@ import { herkunftVon } from "../../../lib/smart/herkunft.js";   // 03.11. : die 
 import LageKetten from "./LageKetten.jsx"; import ErneuerungVorschlaege from "../../ketten/components/ErneuerungVorschlaege.jsx"; import { zwillingWocheAn } from "../../einsatzsteuerung/zwillingWocheSchalter.js";   // SMART CH7 / CH8 / CH9 (12.11.) : la vue « Ketten » (smart.kette_kompass), une échéance propose sa chaîne (smart.vorschau_kette), « Was wäre, wenn … » depuis la Herkunft (smart.zwilling_woche) — chacun AUS par défaut
 // SMART CH11 · 12.11.2026 (PLAN-SMART-1112) : le matin (« Heute zuerst ») et le soir dans la Lage, interrupteur smart.morgen_abend (AUS = rien de neuf).
 import { lageMorgenAbend, MORGEN_ABEND_TEXT } from "../morgenAbend.js";
-import { useRadarLage, radarLageLesen } from "../radarRepository.js";
+import { useRadarLage, radarLageLesen } from "../radarRepository.js"; import { readFromKarte } from "../../../data/backendFlag.js"; import { ansichtenVon } from "../../../lib/roles.js";   // AUDIT2-1113 A2-outils-06 (posé sur une ligne existante : fichier cité par numéro)
 import { useRelaisLage, relaisLageLesen } from "../relaisRepository.js";   // SMART CH4 (12.11) : le relais dans la Lage, derrière smart.staffelstab_lage (AUS : rien)
 import { profilWort } from "../../../lib/assistent/staffelstab.js";   // SMART CH6 (12.11) : le Radar vivant, derrière smart.radar_lage (AUS : rien)
-// (06.11.2026, hotfix Wilfrid : PushEinladung et PushAufsHandy ne montent plus sur l'accueil Dispo)   // 06.11. rappels-push P3 : am PC den Push aufs Handy holen (QR)
+// (06.11.2026, hotfix Proprietaire : PushEinladung et PushAufsHandy ne montent plus sur l'accueil Dispo)   // 06.11. rappels-push P3 : am PC den Push aufs Handy holen (QR)
 
 // SMART CH9 · 12.11.2026 — « Was wäre, wenn … » : depuis le « Warum ? » d'un
 // compte, le Zwilling du profil (le Wochenplan, « Diese Woche prüfen », ou la
@@ -120,6 +121,31 @@ export function RadarKarte({ r, onGehZu }) {
           </>}
     </section>
   );
+}
+
+/** G2 (12.11.2026, RAPPORT m2-josan-suite) — les brouillons de Josan qui
+ *  attendent un oui, sur la carte des tâches : une ligne chacun, depuis quand,
+ *  et le chemin vers l'assistant où le oui se donne. Rien ne s'écrit ici. */
+function EntwuerfeWartend({ liste, onGehZu = null }) {
+  const geh = onGehZu ? () => onGehZu({ view: "assistent", anker: null }) : null;
+  return (
+    <ul className="sx-tun" data-anker="start.entwuerfe" aria-label={tt("Wartet auf dein Ja")}>
+      {liste.map((e) => {
+        const inhalt = (<>
+          <span className="sx-tun-ic sx-ton-info"><i className="sx-dot" aria-hidden="true" /></span>
+          <span className="sx-tun-text">
+            <b className="sx-tun-verb">{tt("Wartet auf dein Ja")}</b>
+            <span className="sx-tun-sub"><span>{e.titel}{e.seit ? ` · ${tt("seit")} ${anzeigeTag(String(e.seit).slice(0, 10))}` : ""}</span></span>
+          </span>
+          <StartIcon name="rechts" className="sx-chevron" groesse={18} />
+        </>);
+        return (
+          <li key={e.id} className="sx-tun-li" data-anker="start.entwurf" data-entwurf={e.id}>
+            {geh ? <button type="button" className="sx-tun-zeile" data-anker="start.entwurf.oeffnen" onClick={geh}>{inhalt}</button>
+              : <div className="sx-tun-zeile">{inhalt}</div>}
+          </li>);
+      })}
+    </ul>);
 }
 
 /** SMART CH4 (12.11) — le relais : « Wartet auf dich » (les questions
@@ -267,9 +293,9 @@ function MorgenAbend({ ma, onGehZu, warnungen = [] }) {
     <span className={"sx-tun-ic sx-ton-" + (SCHWERE_TON[a.schwere] || "info")}><i className="sx-dot" aria-hidden="true" /></span>
     <span className="sx-tun-text">
       <b className="sx-tun-verb">{tt(a.text)}</b>
-      {z.wort || namen ? <span className="sx-tun-sub">{z.wort ? <span>{tt(z.wort)}</span> : null}{namen ? <span>{namen}</span> : null}</span> : null}
+      {z.wort || namen || z.zahl > 1 ? <span className="sx-tun-sub">{z.wort ? <span>{tt(z.wort)}</span> : null}{!z.wort && z.zahl > 1 ? <span>{`${tt("Offene Aufgaben")}: ${z.zahl}`}</span> : null}{namen ? <span>{namen}</span> : null}</span> : null}
     </span>
-    <b className="sx-tun-n">{z.zahl}</b>
+    {z.wort ? <b className="sx-tun-n">{z.zahl}</b> : null}
     <StartIcon name="rechts" className="sx-chevron" groesse={18} />
   </>) : null;
   return (
@@ -369,6 +395,7 @@ export default function Lage({
   const nachts = zeit.getHours() < 5 || zeit.getHours() >= 18;
   const nOffen = zeilen.filter((z) => !z.fertig).length;
   const zuTun = nOffen > 0;
+  const entwuerfe = handelnAn() && l.auftraege && l.auftraege.gelesen ? wartendeEntwuerfe(l.auftraege.liste) : null;   // G2
   const ma = lageMorgenAbend(drole, l, { jetzt: jetzt ? String(jetzt) : zeit.toISOString() });   // SMART CH11 : null quand smart.morgen_abend est AUS
   return (
     <section className="lage start-seite sx" data-anker="lage.schirm">
@@ -389,7 +416,7 @@ export default function Lage({
         </div>
         <p className="sx-stand" data-anker="start.stand"><span className="sx-live" aria-hidden="true" />{tt("Aktualisiert")} {startStand(zeit)}</p>
       </header>
-      {/* 06.11.2026, hotfix Wilfrid : pas de rappel des notifications sur l'accueil de la Dispo (ni invitation, ni QR « aufs Handy ») */}
+      {/* 06.11.2026, hotfix Proprietaire : pas de rappel des notifications sur l'accueil de la Dispo (ni invitation, ni QR « aufs Handy ») */}
       {null}
       {ma || (Array.isArray(warnungen) && warnungen.length) ? <MorgenAbend ma={ma} onGehZu={onGehZu} warnungen={Array.isArray(warnungen) ? warnungen : []} /> : null}
 
@@ -430,6 +457,7 @@ export default function Lage({
               })}
             </ul>
           ) : <p className="sx-leer sx-leer-gut"><StartIcon name="kreishaken" />{tt("Keine offenen Aufgaben.")}</p>}
+        {entwuerfe && entwuerfe.length ? <EntwuerfeWartend liste={entwuerfe} onGehZu={onGehZu} /> : null}
         {/* AUD-D19-G1-014 (04.11.2026) : une règle dont la source s'est tue ne
             disparaît pas de l'accueil — elle se NOMME « nicht gemessen », hors
             du Kompass replié (où elle était seule à se dire). */}
@@ -461,7 +489,7 @@ export default function Lage({
 
       <RelaisKarte r={relais} />
 
-      <RadarKarte r={radar} onGehZu={onGehZu} />
+      <RadarKarte r={radar} onGehZu={radarOeffnenErlaubt(drole) ? onGehZu : null} />
 
       {/* MEHR : Vorschau, Dossiers, Dimensionen, Bilanz und Aufträge an Josan —
           unverändert, nur nicht mehr die erste Wand der Seite. */}
@@ -530,4 +558,18 @@ export default function Lage({
       </details>
     </section>
   );
+}
+
+// AUDIT2-1113 — posé en FIN de fichier (les lignes du haut sont citées par numéro).
+// A2-outils-12 : dans « Heute zuerst », sans lecture du matin (`wort` vide), le nombre est celui de TOUT
+//  le Kompass — il se dit en mots (« Offene Aufgaben: 7 »), au lieu de se lire « 7 × cette tâche ».
+/** AUDIT2-1113 A2-outils-06 — interrupteur `read_from["smart:radar_oeffnen_recht"]` (AUS par défaut,
+ *  docs/schalter/smart-radar-oeffnen-recht.md). EIN : « Öffnen » du Radar n'est offert qu'au profil qui
+ *  a la vue `projekte` (LN-Management la voyait, et `go` refusait). AUS : comme aujourd'hui. */
+export const RADAR_OEFFNEN_SCHALTER = "smart:radar_oeffnen_recht";
+export function radarOeffnenErlaubt(drole, karte = null) {
+  let an = false;
+  try { const k = karte || readFromKarte(); an = !!k && k[RADAR_OEFFNEN_SCHALTER] === "ein"; } catch { an = false; }
+  if (!an) return true;
+  try { return ansichtenVon(drole).includes("projekte"); } catch { return false; }
 }

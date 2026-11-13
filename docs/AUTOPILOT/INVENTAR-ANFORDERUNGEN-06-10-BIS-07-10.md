@@ -1,6 +1,6 @@
-# Inventaire des exigences de Wilfrid, du mardi 06.10.2026 au mercredi 07.10.2026 au soir, MOT POUR MOT
+# Inventaire des exigences de Proprietaire, du mardi 06.10.2026 au mercredi 07.10.2026 au soir, MOT POUR MOT
 
-Le registre fait foi : `docs/ANFORDERUNGEN-WORTLAUT.md`. Ici, chaque exigence est donnée dans les mots de Wilfrid, tels qu'ils sont inscrits au registre, sans résumé ; sous chacune, le numéro de clause et l'état au 07.10 à 21 h 55. « En ligne » veut dire : dans le paquet que la production sert (bascules de 16 h 43, 17 h 27 et 21 h 41). Les mots que Wilfrid a donnés à d'autres fenêtres et qui ne sont pas encore au registre sont nommés en fin de document.
+Le registre fait foi : `docs/ANFORDERUNGEN-WORTLAUT.md`. Ici, chaque exigence est donnée dans les mots de Proprietaire, tels qu'ils sont inscrits au registre, sans résumé ; sous chacune, le numéro de clause et l'état au 07.10 à 21 h 55. « En ligne » veut dire : dans le paquet que la production sert (bascules de 16 h 43, 17 h 27 et 21 h 41). Les mots que Proprietaire a donnés à d'autres fenêtres et qui ne sont pas encore au registre sont nommés en fin de document.
 
 ## Clause 374
 
@@ -12,7 +12,7 @@ Registre : LE WOCHENPLAN SE RESTRUCTURE : UNE BAUSTELLE PAR LIGNE, ALIGNÉE SUR 
 
 ## Clause 375
 
-« 1 ) toutes les infos 2 ) heures vides 3 ) non 4)ca doit etre le plus confortable possible on doit avoir tout les outils a notre dispo 5) au choix ..ca peut aller meme a 3 schicht avec le nachtschicht 6) oui » Précision du point 3, choisie par Wilfrid à la question posée en retour : « Ne pas copier le vécu ».
+« 1 ) toutes les infos 2 ) heures vides 3 ) non 4)ca doit etre le plus confortable possible on doit avoir tout les outils a notre dispo 5) au choix ..ca peut aller meme a 3 schicht avec le nachtschicht 6) oui » Précision du point 3, choisie par Proprietaire à la question posée en retour : « Ne pas copier le vécu ».
 
 Registre : LES SIX RÉPONSES AU CONCEPT DU WOCHENPLAN EN LIGNES : TOUTES LES INFOS SONT OBLIGATOIRES ; LES HEURES RESTENT VIDES ; LE VÉCU N'EST PAS COPIÉ ; LA DUPLICATION OFFRE TOUS LES OUTILS ; DEUX OU TROIS SCHICHTEN AU CHOIX ; UNE SCHICHT INCOMPLÈTE PEUT ÊTRE ENVOYÉE. Reçu le 06.10.2026. Tracé au §11 de docs/KONZEPT-WOCHENPLAN-ZEILEN-2026-10-06.md.]
 
@@ -32,7 +32,7 @@ Registre : LE NOM DE « ABGERECHNET ALS » FAIT TOUT : LA COULEUR DE LA BESTÄTI
 
 Registre : LES KW 41 ET 42 (SEMAINES DU 05.10 ET DU 12.10.2026) SE PLANIFIENT DANS L'APP DEPUIS L'EXCEL « Einsatzplanung Dispo 2026 (3).xlsx », SANS OUBLIER AUCUN DÉTAIL, CHAQUE LIGNE SUR UNE MÊME HORIZONTALE, ET SEULEMENT QUAND TOUT EST CORRIGÉ. Reçu le 07.10.2026.]
 
-État : Décision prise par Wilfrid le 07.10 au soir dans la fenêtre Wochenplan : « Excel fait foi, vécu gardé », puis « Oui, écris-la ». La fusion est prête sur sa branche ; l'écriture en production revient à « Tâches manquantes » sous condition de version (901 et 239), avec relecture. Pas encore écrite.
+État : Décision prise par Proprietaire le 07.10 au soir dans la fenêtre Wochenplan : « Excel fait foi, vécu gardé », puis « Oui, écris-la ». La fusion est prête sur sa branche ; l'écriture en production revient à « Tâches manquantes » sous condition de version (901 et 239), avec relecture. Pas encore écrite.
 
 ## Clause 378
 
@@ -72,7 +72,7 @@ Registre : LE PLANUNGSASSISTENT ET LE PRÜFASSISTENT ONT CHACUN LEUR SECTION COM
 
 « est ce possible d avoir un assistant adapter pour chaque profil? » « d avoir egalement un assistant pour chaque profil? » « oui ajoute la question au §14 »
 
-Registre : UN ASSISTANT ADAPTÉ À CHAQUE PROFIL : LA QUESTION ENTRE AU §14 DU CONCEPT (ONZIÈME QUESTION). Reçu le 07.10.2026. Réponse donnée : c'est possible et c'est le principe depuis la version 4 (seize postes dans lib/assistent/lesart.js, seize matins dans morgen.js) ; deux manières, un seul Josan à seize postes (recommandé, il porte le relais entre profils) ou seize assistants distincts ; Wilfrid tranche…
+Registre : UN ASSISTANT ADAPTÉ À CHAQUE PROFIL : LA QUESTION ENTRE AU §14 DU CONCEPT (ONZIÈME QUESTION). Reçu le 07.10.2026. Réponse donnée : c'est possible et c'est le principe depuis la version 4 (seize postes dans lib/assistent/lesart.js, seize matins dans morgen.js) ; deux manières, un seul Josan à seize postes (recommandé, il porte le relais entre profils) ou seize assistants distincts ; Proprietaire tranche…
 
 État : Fait (réponse 11 : un seul Josan à seize postes).
 
@@ -112,7 +112,7 @@ Registre : CETTE FENÊTRE COORDONNE AUSSI LE TRAVAIL DE TOUTES LES AUTRES : TOUT
 
 « jevais dormir continu jusqua la fin »
 
-Registre : WILFRID DORT ; LE TRAVAIL CONTINUE JUSQU'À LA FIN SANS LUI. Reçu le 07.10.2026 vers 01h55, après « super execute le concept.ne t arette que quand tout est terminer » « ensuite tu comit et deploie » redits le même soir. Les décisions de droit et de conception restent à lui ; les rouges se corrigent sans demander ; la chaîne finale se joue quand tout est posé.] « il ya un probleme avec ces onglet wh…
+Registre : PROPRIETAIRE DORT ; LE TRAVAIL CONTINUE JUSQU'À LA FIN SANS LUI. Reçu le 07.10.2026 vers 01h55, après « super execute le concept.ne t arette que quand tout est terminer » « ensuite tu comit et deploie » redits le même soir. Les décisions de droit et de conception restent à lui ; les rouges se corrigent sans demander ; la chaîne finale se joue quand tout est posé.] « il ya un probleme avec ces onglet wh…
 
 État : Fait.
 
@@ -120,7 +120,7 @@ Registre : WILFRID DORT ; LE TRAVAIL CONTINUE JUSQU'À LA FIN SANS LUI. Reçu le
 
 (Sans citation propre au registre : clause dérivée de la précédente ou tranchée à l'oral.)
 
-Registre : LES DEUX ONGLETS WHATSAPP ET BESTÄTIGUNGEN SE RÉPÈTENT, LE MESSAGE EST INCOMPLET, ET TOUS LES MITARBEITER NE SONT PAS LOCALISÉS. Reçu le 07.10.2026, avec deux captures : l'onglet WhatsApp (KW 41, « 1/5 gesendet », cinq noms, un message d'une seule journée annulée) et l'onglet Bestätigungen (« WER HAT NICHT BESTÄTIGT (24) »). Wilfrid nomme « le module durchfuhrung » pour le second message incomplet…
+Registre : LES DEUX ONGLETS WHATSAPP ET BESTÄTIGUNGEN SE RÉPÈTENT, LE MESSAGE EST INCOMPLET, ET TOUS LES MITARBEITER NE SONT PAS LOCALISÉS. Reçu le 07.10.2026, avec deux captures : l'onglet WhatsApp (KW 41, « 1/5 gesendet », cinq noms, un message d'une seule journée annulée) et l'onglet Bestätigungen (« WER HAT NICHT BESTÄTIGT (24) »). Proprietaire nomme « le module durchfuhrung » pour le second message incomplet…
 
 État : En ligne (fenêtre WhatsApp).
 
@@ -130,7 +130,7 @@ Registre : LES DEUX ONGLETS WHATSAPP ET BESTÄTIGUNGEN SE RÉPÈTENT, LE MESSAGE
 
 Registre : LE PROFIL VERWALTUNG INVITE LES MITARBEITER, ET EUX SEULS — JAMAIS LES GÉRANTS DES PROFILS — ET IL ATTRIBUE LES FONCTIONS. Reçu le 07.10.2026. Le droit est ÉTROIT et vaut aux deux bouts : `darfMitarbeiterEinladen` (roles.js) ouvre `list`, `invite` et `reinvite`, et l'Edge Function `admin-accounts` rejoue la même liste et refuse un `invite` dont le rôle n'est pas « mitarbeiter » ; `setRole`, `setDr…
 
-État : En ligne, mais le bouton était sans droit en production (constaté par Wilfrid le 07.10 au soir) : la fonction serveur admin-accounts doit être déployée ; voir 409.
+État : En ligne, mais le bouton était sans droit en production (constaté par Proprietaire le 07.10 au soir) : la fonction serveur admin-accounts doit être déployée ; voir 409.
 
 ## Clause 391
 
@@ -160,13 +160,13 @@ Registre : LE MODE CLIENT PASSE EN ALLEMAND DÈS QU'IL S'OUVRE ET REVIENT À LA 
 
 « ne me laisse ocune commande corrige tt toi mm et deploie » « j suis connecter »
 
-Registre : AUCUNE COMMANDE N'EST LAISSÉE À WILFRID : CETTE FENÊTRE CORRIGE TOUT ELLE-MÊME ET DÉPLOIE. WILFRID EST CONNECTÉ ET APPROUVE D'UN CLIC CE QUI DOIT L'ÊTRE. Reçu le 07.10.2026 vers 05h20. Exécuté dans la foulée : la migration du Wörterbuch en production (POSEE, prouvée par le schéma) et la suppression des cinq branches hotfix jugées ; les dossiers vides de leurs anciens worktrees restent sur le disqu…
+Registre : AUCUNE COMMANDE N'EST LAISSÉE À PROPRIETAIRE : CETTE FENÊTRE CORRIGE TOUT ELLE-MÊME ET DÉPLOIE. PROPRIETAIRE EST CONNECTÉ ET APPROUVE D'UN CLIC CE QUI DOIT L'ÊTRE. Reçu le 07.10.2026 vers 05h20. Exécuté dans la foulée : la migration du Wörterbuch en production (POSEE, prouvée par le schéma) et la suppression des cinq branches hotfix jugées ; les dossiers vides de leurs anciens worktrees restent sur le disqu…
 
 État : Appliqué ; aucun clic n'a été nécessaire.
 
 ## Clause 395
 
-« corrige et continu...il faut aussi que l orsque quelqun ouvre une session et est incactif pendant 25 min..la session se deconnecte automatiquement » (07.10.2026, Wilfrid, CEO)
+« corrige et continu...il faut aussi que l orsque quelqun ouvre une session et est incactif pendant 25 min..la session se deconnecte automatiquement » (07.10.2026, Proprietaire, CEO)
 
 Registre : UNE SESSION INACTIVE PENDANT VINGT-CINQ MINUTES SE FERME TOUTE SEULE. Reçu le 07.10.2026. Livré : `lib/sitzungsablauf.js` (pur : le délai, la dernière minute d'avertissement, et les gestes qui comptent comme une présence) et `components/SitzungsWache.jsx` (il écoute, il avertit, il appelle la porte de déconnexion de la coque). Trois refus écrits dans la règle, parce qu'une déconnexion injuste coût…
 
@@ -174,7 +174,7 @@ Registre : UNE SESSION INACTIVE PENDANT VINGT-CINQ MINUTES SE FERME TOUTE SEULE.
 
 ## Clause 396
 
-« non inclues les lots Les lots Q5, Q6 et Q7 dans ce deploiement ci » (07.10.2026, Wilfrid, CEO ; en réponse à « Les lots Q5, Q6 et Q7 ne sont pas dans cette bascule, conformément à ton ordre : ils entreront ensemble dans le déploiement suivant »)
+« non inclues les lots Les lots Q5, Q6 et Q7 dans ce deploiement ci » (07.10.2026, Proprietaire, CEO ; en réponse à « Les lots Q5, Q6 et Q7 ne sont pas dans cette bascule, conformément à ton ordre : ils entreront ensemble dans le déploiement suivant »)
 
 Registre : LES LOTS Q5, Q6 ET Q7 DU CONCEPT QUALITÄTSMANAGEMENT ENTRENT DANS CE DÉPLOIEMENT-CI, ENSEMBLE. Cette clause remplace l'ordre antérieur « ça va entrer dans le déploiement après celui-ci » et garde la règle « Q5, Q6 et Q7 doivent aller une fois dans le même déploiement » : les trois lots sont indissociables, et ils entrent par UNE fusion de la branche qui les porte (origin/qm-q5-q7, tête 92769e87, q…
 
@@ -190,7 +190,7 @@ Registre : LE LECTEUR DE LA DISPO EST ADAPTÉ À « EINSATZPLANUNG DISPO 2026 (3
 
 ## Clause 398
 
-« corrige » puis « corrige tout les rouges en amont » (07.10.2026, Wilfrid, CEO ; pendant que la suite complète de la bascule tournait sur b9e67788 et que quatre rouges venaient d'être instruits avant son verdict)
+« corrige » puis « corrige tout les rouges en amont » (07.10.2026, Proprietaire, CEO ; pendant que la suite complète de la bascule tournait sur b9e67788 et que quatre rouges venaient d'être instruits avant son verdict)
 
 Registre : TOUS LES ROUGES SE CORRIGENT EN AMONT DE LA CHAÎNE, PAS APRÈS. Un rouge que la suite nomme se corrige AVANT que la chaîne parte, quelle que soit la fenêtre qui l'a causé, et la correction entre dans la tête déployée : on ne déploie pas sur du rouge et on ne reporte pas un rouge connu à la bascule suivante. Les rouges de délai se rejouent seuls avant d'être comptés ; les rouges qui tiennent à un `d…
 
@@ -198,15 +198,15 @@ Registre : TOUS LES ROUGES SE CORRIGENT EN AMONT DE LA CHAÎNE, PAS APRÈS. Un r
 
 ## Clause 399
 
-« on va encore travailler sur le wochenplannung...il faut maintenant que tudisponiert selon ce que tu as vue sur leexcel tabelle...les miniature doivent avoir un ecart identique. et si il ya plus de mitarbeiter on doit pouvoir scrollen..mais la miniature doit etre de meme taille et plus premium. » (07.10.2026, Wilfrid, CEO ; après la bascule de 16 h 43)
+« on va encore travailler sur le wochenplannung...il faut maintenant que tudisponiert selon ce que tu as vue sur leexcel tabelle...les miniature doivent avoir un ecart identique. et si il ya plus de mitarbeiter on doit pouvoir scrollen..mais la miniature doit etre de meme taille et plus premium. » (07.10.2026, Proprietaire, CEO ; après la bascule de 16 h 43)
 
 Registre : LE WOCHENPLAN DISPOSE COMME LE CLASSEUR EXCEL : MINIATURES À ÉCART IDENTIQUE, DE MÊME TAILLE, PLUS PREMIUM, ET UN DÉFILEMENT QUAND IL Y A PLUS DE MITARBEITER. La disposition des cases du Wochenplan suit ce que la lecture du classeur « Einsatzplanung Dispo 2026 » a montré (clauses 374 à 379, 397) : les miniatures (les cartes de personne et de matériel dans une ligne) ont toutes la même taille et le…
 
-État : Fenêtre Wochenplan : maquette HTML faite et montrée à Wilfrid, code à écrire après son verdict.
+État : Fenêtre Wochenplan : maquette HTML faite et montrée à Proprietaire, code à écrire après son verdict.
 
 ## Clause 400
 
-« et ou est l option rum um die uhr? ou est l option programmer fruh , spaet , nacht? » puis « mais un rouge plus harmonieux quand le baustelle st unvollständigt » (07.10.2026, Wilfrid, CEO ; en regardant la production après la bascule de 16 h 43)
+« et ou est l option rum um die uhr? ou est l option programmer fruh , spaet , nacht? » puis « mais un rouge plus harmonieux quand le baustelle st unvollständigt » (07.10.2026, Proprietaire, CEO ; en regardant la production après la bascule de 16 h 43)
 
 Registre : LA PORTE VERS FRÜH, SPÄT, NACHT ET « RUND UM DIE UHR » DOIT SE VOIR SANS CHERCHER, ET LE ROUGE DE LA BAUSTELLE INCOMPLÈTE DEVIENT PLUS HARMONIEUX. La fonction existe et est en ligne (clauses 374 et 375 : le bouton « ＋ Schicht » de l'étiquette d'une ligne ouvre « Schichten der Baustelle » avec « Rund um die Uhr » et le choix Früh, Spät, Nacht, Tag), mais le CEO ne l'a pas trouvée : c'est un défaut …
 
@@ -214,7 +214,7 @@ Registre : LA PORTE VERS FRÜH, SPÄT, NACHT ET « RUND UM DIE UHR » DOIT SE VO
 
 ## Clause 401
 
-« la recherche doit se faire a cote du wochenplannung pas loin en haut comme c est le cas now.. » (07.10.2026, Wilfrid, CEO ; même regard sur la production)
+« la recherche doit se faire a cote du wochenplannung pas loin en haut comme c est le cas now.. » (07.10.2026, Proprietaire, CEO ; même regard sur la production)
 
 Registre : LA RECHERCHE DU WOCHENPLAN SE FAIT À CÔTÉ DE LA GRILLE, PAS LOIN EN HAUT. Le champ de recherche (Suchen : Baustelle, A-Nr., Mitarbeiter, Material, Treffpunkt, Funktion, avec son filtre) se place à côté du Wochenplan, à portée de la grille qu'il filtre, et non loin au-dessus dans la barre de la page comme aujourd'hui. Il reste le même champ, avec la même ancre et la même règle de filtre ; seule sa …
 
@@ -222,7 +222,7 @@ Registre : LA RECHERCHE DU WOCHENPLAN SE FAIT À CÔTÉ DE LA GRILLE, PAS LOIN E
 
 ## Clause 402
 
-« il doit avoir un systeme de navigation qui permet de vite remonter ou de descendre bis unten sans trop scroller » (07.10.2026, Wilfrid, CEO ; même regard sur la production, à la suite des clauses 399 à 401)
+« il doit avoir un systeme de navigation qui permet de vite remonter ou de descendre bis unten sans trop scroller » (07.10.2026, Proprietaire, CEO ; même regard sur la production, à la suite des clauses 399 à 401)
 
 Registre : LE WOCHENPLAN A UNE NAVIGATION POUR REMONTER EN HAUT ET DESCENDRE TOUT EN BAS SANS TROP FAIRE DÉFILER. Sur le Wochenplan, un système de navigation permet d'aller vite en haut et tout en bas (bis unten) de la grille, et d'une Baustelle à l'autre, sans défilement long : flèches haut/bas toujours visibles, ou sommaire des lignes (une entrée par Baustelle, cliquable), ou les deux ; au téléphone, au po…
 
@@ -230,7 +230,7 @@ Registre : LE WOCHENPLAN A UNE NAVIGATION POUR REMONTER EN HAUT ET DESCENDRE TOU
 
 ## Clause 403
 
-« l application doit pouvoir s adapter a toutes les tailles de l ecran sans probleme..il doit etre totalement responsive.. et mme lorsquon augmente la taille de la police tout doit etre harmonieux » (07.10.2026, Wilfrid, CEO ; pendant la seconde chaîne du jour)
+« l application doit pouvoir s adapter a toutes les tailles de l ecran sans probleme..il doit etre totalement responsive.. et mme lorsquon augmente la taille de la police tout doit etre harmonieux » (07.10.2026, Proprietaire, CEO ; pendant la seconde chaîne du jour)
 
 Registre : L'APPLICATION S'ADAPTE À TOUTES LES TAILLES D'ÉCRAN SANS PROBLÈME, TOTALEMENT RESPONSIVE, ET RESTE HARMONIEUSE QUAND LA TAILLE DE POLICE AUGMENTE. Tous les écrans de tous les profils tiennent à toute largeur (du téléphone de 320 px à l'écran de travail 21:9) sans défilement horizontal de la page, sans texte coupé ni chevauchement, et restent harmonieux quand la police grandit (le réglage de l'app,…
 
@@ -238,7 +238,7 @@ Registre : L'APPLICATION S'ADAPTE À TOUTES LES TAILLES D'ÉCRAN SANS PROBLÈME,
 
 ## Clause 404
 
-« quand on clicke sur un kasten on doit pouvoir uniquement voir le kasten du jour ciiquer pas tout le kasten avecles autres jours le mode noir doit etre ameliorer et optimiser quan un schicht a le fruh le spaet , nacht tout reste sur le kasten...pas besoin de prendre une ligne suplementaire pour le fruh , le spaet ou le nacht. tout doit se faire dans une ligne... donc un les 3 schichts restent sur une ligne il doit avoir un systeme tres moderne et professionel de navigation un systeme de navigation tres pousser dans l app cntinu » (07.10.2026, Wilfrid, CEO ; après la seconde chaîne de 17 h 27)
+« quand on clicke sur un kasten on doit pouvoir uniquement voir le kasten du jour ciiquer pas tout le kasten avecles autres jours le mode noir doit etre ameliorer et optimiser quan un schicht a le fruh le spaet , nacht tout reste sur le kasten...pas besoin de prendre une ligne suplementaire pour le fruh , le spaet ou le nacht. tout doit se faire dans une ligne... donc un les 3 schichts restent sur une ligne il doit avoir un systeme tres moderne et professionel de navigation un systeme de navigation tres pousser dans l app cntinu » (07.10.2026, Proprietaire, CEO ; après la seconde chaîne de 17 h 27)
 
 Registre : UN CLIC SUR UN KASTEN N'OUVRE QUE LE KASTEN DU JOUR CLIQUÉ, PAS LE KASTEN ENTIER AVEC LES AUTRES JOURS. Le détail qui s'ouvre au clic sur une case du Wochenplan montre la Schicht de CE jour (heure, client, A-Nummer, équipe, matériel, remarques de ce jour) ; les autres jours de la même ligne ne s'y mêlent pas. Passer à un autre jour est un geste explicite (barre des jours ou flèches), jamais une li…
 
@@ -270,7 +270,7 @@ Registre : L'APPLICATION A UN SYSTÈME DE NAVIGATION TRÈS MODERNE, PROFESSIONNE
 
 ## Clause 408
 
-« le leistungsnachweisemanager doit pouvoir fair un akte pour pouvoir faire le leistungsnachweis..il devrai avoi un guide pour » (07.10.2026, Wilfrid, CEO)
+« le leistungsnachweisemanager doit pouvoir fair un akte pour pouvoir faire le leistungsnachweis..il devrai avoi un guide pour » (07.10.2026, Proprietaire, CEO)
 
 Registre : LE LN-MANAGEMENT PEUT OUVRIR L'AKTE LUI-MÊME, ET UN GUIDE LUI DIT LES PAS. Reçu le 07.10.2026 vers 20h30. Mesuré d'abord sur les semaines réelles (sauvegarde de production de 16h53) : sur 62 Baustellen offertes à la LNW-Vorbereitung, 49 répondaient « keine Akte » et renvoyaient à la Checkliste, un écran que ce profil n'a pas. Deux causes : 44 cases vides du plan (ni nom, ni A-Nummer, ni personne) …
 
@@ -278,15 +278,15 @@ Registre : LE LN-MANAGEMENT PEUT OUVRIR L'AKTE LUI-MÊME, ET UN GUIDE LUI DIT LE
 
 ## Clause 409
 
-« le verwaltungsmanager a le bouton pour einladen mais il n a keine berechtigung..corrige cela stp » « il doit pouvoir einladen les mitarbeiter » (07.10.2026, Wilfrid, CEO)
+« le verwaltungsmanager a le bouton pour einladen mais il n a keine berechtigung..corrige cela stp » « il doit pouvoir einladen les mitarbeiter » (07.10.2026, Proprietaire, CEO)
 
 Registre : LA VERWALTUNG INVITE LES MITARBEITER, ET LE SERVEUR L'ACCEPTE. Reçu le 07.10.2026 vers 20h30. Mesuré : l'écran (`darfMitarbeiterEinladen`, roles.js) et la fonction serveur `admin-accounts` (EINLADE_ROLLEN) nomment les trois mêmes rôles, master, chefin et verwaltung, et l'écran envoie bien `role: "mitarbeiter"`. La règle est écrite depuis dff61f08 (clause 390), et l'arbre partagé ne diffère du socl…
 
-État : Rien à coder : la fonction serveur admin-accounts doit être déployée en production (geste réservé à Wilfrid par la décision du 08.08 ; je peux le faire sur son mot).
+État : Rien à coder : la fonction serveur admin-accounts doit être déployée en production (geste réservé à Proprietaire par la décision du 08.08 ; je peux le faire sur son mot).
 
 ## Clause 410
 
-« le leistungsnachweisvorbereitung doit prendre le dernier etat modifier...(que ca soit modifier par le leistungsnachweis manager ou par un changement dans le wochenplannung)..c est le dernier etat modifier qui prime..et meme lorsqu on modifie un materiel..la ligne dans bemerkung doit suivre...le remplissage du leistungsnachweis doit etre interconnecter avec lesmodifications...si on change une info tout doit se recalculer selon les anforderungen..pareil pour le checkliste et le baustelle control..et dans le leistungsnachweis la fonction Helfer ( correspondant a arbeiter (arb) ne doit jamais entrer ou etre note...le mitarbeiter qui est arbeiter ou helfer ne doit pas sortir dansle leistungsnachweis..son payement est deja pauschal et n est plus taxer.. » (07.10.2026, Wilfrid, CEO ; les numéros 408 et 409 sont réservés aux deux ordres reçus par la fenêtre Wochenplan au même moment)
+« le leistungsnachweisvorbereitung doit prendre le dernier etat modifier...(que ca soit modifier par le leistungsnachweis manager ou par un changement dans le wochenplannung)..c est le dernier etat modifier qui prime..et meme lorsqu on modifie un materiel..la ligne dans bemerkung doit suivre...le remplissage du leistungsnachweis doit etre interconnecter avec lesmodifications...si on change une info tout doit se recalculer selon les anforderungen..pareil pour le checkliste et le baustelle control..et dans le leistungsnachweis la fonction Helfer ( correspondant a arbeiter (arb) ne doit jamais entrer ou etre note...le mitarbeiter qui est arbeiter ou helfer ne doit pas sortir dansle leistungsnachweis..son payement est deja pauschal et n est plus taxer.. » (07.10.2026, Proprietaire, CEO ; les numéros 408 et 409 sont réservés aux deux ordres reçus par la fenêtre Wochenplan au même moment)
 
 Registre : LA LEISTUNGSNACHWEIS-VORBEREITUNG PREND LE DERNIER ÉTAT MODIFIÉ, D'OÙ QU'IL VIENNE ; TOUT SE RECALCULE À CHAQUE MODIFICATION ; HELFER ET ARBEITER N'ENTRENT JAMAIS DANS LE LEISTUNGSNACHWEIS. ① Le dernier état modifié prime, qu'il vienne du Leistungsnachweis-Manager ou d'un changement du Wochenplan : la Vorbereitung lit l'état le plus récent des deux, daté, et le dit (quelle source, quand). ② Une mo…
 
@@ -294,9 +294,9 @@ Registre : LA LEISTUNGSNACHWEIS-VORBEREITUNG PREND LE DERNIER ÉTAT MODIFIÉ, D'
 
 ## Clause 411
 
-« dans le wochenplan...la colonne baustelle n a pas sa place...tout ces paramentre peuvent deja etre inclu danle baustelleksten » (07.10.2026, Wilfrid, CEO ; même regard sur la production)
+« dans le wochenplan...la colonne baustelle n a pas sa place...tout ces paramentre peuvent deja etre inclu danle baustelleksten » (07.10.2026, Proprietaire, CEO ; même regard sur la production)
 
-« cette colonne n a pas sa place....tout ces einstellung peuvent entrer directement dans le baustelle kasten » (07.10.2026, Wilfrid, CEO, redit avec une capture de la colonne : la carte « FSG(NW) · A831495 · FSG - Fwd · 7 Schichten · 2 Personen · 6 unvollständig · Soll · + Schicht », puis « Rastatt · A650864 · InfraGo - SAG · 4 Schichten · 2 Personen · 4 unvollständig »)
+« cette colonne n a pas sa place....tout ces einstellung peuvent entrer directement dans le baustelle kasten » (07.10.2026, Proprietaire, CEO, redit avec une capture de la colonne : la carte « FSG(NW) · A831495 · FSG - Fwd · 7 Schichten · 2 Personen · 6 unvollständig · Soll · + Schicht », puis « Rastatt · A650864 · InfraGo - SAG · 4 Schichten · 2 Personen · 4 unvollständig »)
 
 Registre : LA COLONNE « BAUSTELLE » DU WOCHENPLAN DISPARAÎT : SES PARAMÈTRES VIVENT DANS LE KASTEN DE LA BAUSTELLE. La colonne d'étiquette à gauche de la grille (nom de la Baustelle, boutons Soll et « ＋ Schicht », marque rund um die Uhr) n'a pas sa place comme colonne séparée : tout ce qu'elle porte entre dans le Kasten de la Baustelle lui-même (dans la case du jour ou en tête de la ligne, à l'intérieur de l…
 
@@ -304,15 +304,15 @@ Registre : LA COLONNE « BAUSTELLE » DU WOCHENPLAN DISPARAÎT : SES PARAMÈTRES
 
 ## Clause 412
 
-« regarde ca sur mon ordi c est trop grossier et trop moche...tout dois etreresponsive et adapter a l eccran.ceci est trop moche..le wochenplan est ttrop moche ps styler pas raffnée.. » (07.10.2026, Wilfrid, CEO, avec une capture de la grille en production à 1 333 px : six Kästen « FSG(NW) » identiques côte à côte, chacun avec la pastille « MO–SO · DURCHGEHEND », « STORNIERT », un grand bloc rouge « UNVOLLSTÄNDIG · 4 fehlen · Kunde · A-Nummer · Ansprechpartner · … » qui prend un tiers de la case, l'heure, deux personnes en pastilles rondes, le matériel, « LN RE LO 0/2 » ; en dessous quatre Kästen « Rastatt » avec le même bloc rouge « 2 fehlen · Treffpunkt · Fahrzeug (oder „Ohne Fahrzeug“) »)
+« regarde ca sur mon ordi c est trop grossier et trop moche...tout dois etreresponsive et adapter a l eccran.ceci est trop moche..le wochenplan est ttrop moche ps styler pas raffnée.. » (07.10.2026, Proprietaire, CEO, avec une capture de la grille en production à 1 333 px : six Kästen « FSG(NW) » identiques côte à côte, chacun avec la pastille « MO–SO · DURCHGEHEND », « STORNIERT », un grand bloc rouge « UNVOLLSTÄNDIG · 4 fehlen · Kunde · A-Nummer · Ansprechpartner · … » qui prend un tiers de la case, l'heure, deux personnes en pastilles rondes, le matériel, « LN RE LO 0/2 » ; en dessous quatre Kästen « Rastatt » avec le même bloc rouge « 2 fehlen · Treffpunkt · Fahrzeug (oder „Ohne Fahrzeug“) »)
 
 Registre : LE WOCHENPLAN EST TROP GROSSIER ET TROP LAID SUR L'ÉCRAN DE TRAVAIL : IL DEVIENT STYLÉ ET RAFFINÉ, RESPONSIVE ET ADAPTÉ À L'ÉCRAN. Ce que la capture montre et qui doit disparaître : le même bandeau « MO–SO · DURCHGEHEND » répété dans chaque case d'une même ligne (il appartient à la ligne, une fois) ; le bloc rouge « UNVOLLSTÄNDIG · n fehlen · liste des champs » qui occupe un tiers de la case et cr…
 
-État : Fenêtre Wochenplan, dans la maquette ; clichés avant/après à Wilfrid avant de poser.
+État : Fenêtre Wochenplan, dans la maquette ; clichés avant/après à Proprietaire avant de poser.
 
 ## Clause 413
 
-« pour les leistungsnachweis dans schicht detail on doit pouvoir mettre plusieurs statut par material ( vorhalten , usw...) et ca doit ressortir dans les leistungsnachweisvorbereitung » (07.10.2026, Wilfrid, CEO, au soir)
+« pour les leistungsnachweis dans schicht detail on doit pouvoir mettre plusieurs statut par material ( vorhalten , usw...) et ca doit ressortir dans les leistungsnachweisvorbereitung » (07.10.2026, Proprietaire, CEO, au soir)
 
 Registre : DANS LE DÉTAIL D'UNE SCHICHT, UN MATÉRIEL PEUT PORTER PLUSIEURS STATUTS (AUFBAU, VORHALTUNG, ABBAU, AUFBAU UND ABBAU…), ET ILS RESSORTENT DANS LA LEISTUNGSNACHWEIS-VORBEREITUNG. Le statut du matériel d'un jour (clause 237 : Aufbau le premier jour, Vorhaltung entre, Abbau le dernier, « Aufbau und Abbau » pour un montage et démontage quotidien) se choisit dans le détail de la Schicht, PAR matériel e…
 
@@ -324,11 +324,11 @@ Registre : DANS LE DÉTAIL D'UNE SCHICHT, UN MATÉRIEL PEUT PORTER PLUSIEURS STA
 
 Registre : KW 41 ET 42 : L'EXCEL FAIT FOI, LE VÉCU EST GARDÉ, ET L'ÉCRITURE A ÉTÉ ACCORDÉE SUR LA LISTE MONTRÉE. Outil : scripts/dispo-fusion-kw41-42.mjs, branche kw41-42-fusion (00d38812). Deux pièges tenus : la personne s'apparie par identité (« Alain Nguemnang » est « Alain Pierre Nguemnang », sa fiche et sa confirmation restent), aucun index de Kasten ne bouge (les neufs vont à la fin). L'ÉCRITURE N'A PA…
 
-État : ÉCRIT en production le 07.10 à 21 h 48 sur le mot de Wilfrid, après sauvegarde fraîche (versions 910 et 244) et fusion rejouée à blanc : KW 41 59 → 67 Kästen, 132 → 175 personnes, 19 → 26 matériels ; KW 42 4 → 7 Kästen, 3 → 33 personnes, 7 → 13 matériels. Relu après écriture : versions 911 et 245. Photo backup:kw41-42-ersetzen:2026-10-07T19-48-04-566Z, retour possible.
+État : ÉCRIT en production le 07.10 à 21 h 48 sur le mot de Proprietaire, après sauvegarde fraîche (versions 910 et 244) et fusion rejouée à blanc : KW 41 59 → 67 Kästen, 132 → 175 personnes, 19 → 26 matériels ; KW 42 4 → 7 Kästen, 3 → 33 personnes, 7 → 13 matériels. Relu après écriture : versions 911 et 245. Photo backup:kw41-42-ersetzen:2026-10-07T19-48-04-566Z, retour possible.
 
 ## Clause 415
 
-« continu » (07.10.2026, Wilfrid, CEO), dit après que la maquette du Wochenplan raffiné (docs/AUTOPILOT/WOCHENPLAN-MAQUETTE-399/maquette.html, a44c9937) lui a été montrée.
+« continu » (07.10.2026, Proprietaire, CEO), dit après que la maquette du Wochenplan raffiné (docs/AUTOPILOT/WOCHENPLAN-MAQUETTE-399/maquette.html, a44c9937) lui a été montrée.
 
 Registre : LA MAQUETTE DU WOCHENPLAN SE CONSTRUIT. Lu comme un feu vert pour construire la maquette dans l'application (clauses 399 à 402, 404, 406, 411, 412), et non comme un verdict de détail : les clichés de la grille construite lui sont montrés avant la pose.]
 
@@ -336,7 +336,7 @@ Registre : LA MAQUETTE DU WOCHENPLAN SE CONSTRUIT. Lu comme un feu vert pour con
 
 ## Clause 416
 
-« tu dois update egalement le profil kraffstoß..on doit egalement avoir une estimation de la consommation de chaque mitarbeiter par semaine et par jour en fonction du wochenplan donc chaque mitarbeiter doit avoir une estimation de sa consommation de la semaine. et chaque decaissement du tank est en fonction de son programme de la semaine...si le motif est autre que son planning ( comme material abholung usw....) il est compté a part...mais les decaissement fais par rapport a un schicht journalier doit defalquer sur l estimation de la semaine...et le suivie doit donc se faire comme ca...le repere general c est l estimation de la consommation pour le woche qui s update en temps reels..et chaque montant envoyé se defalque sur l estimation du woche pour avoir un suivie reel...voila un peu le concept optimise le et execute » (07.10.2026, Wilfrid, CEO, au soir)
+« tu dois update egalement le profil kraffstoß..on doit egalement avoir une estimation de la consommation de chaque mitarbeiter par semaine et par jour en fonction du wochenplan donc chaque mitarbeiter doit avoir une estimation de sa consommation de la semaine. et chaque decaissement du tank est en fonction de son programme de la semaine...si le motif est autre que son planning ( comme material abholung usw....) il est compté a part...mais les decaissement fais par rapport a un schicht journalier doit defalquer sur l estimation de la semaine...et le suivie doit donc se faire comme ca...le repere general c est l estimation de la consommation pour le woche qui s update en temps reels..et chaque montant envoyé se defalque sur l estimation du woche pour avoir un suivie reel...voila un peu le concept optimise le et execute » (07.10.2026, Proprietaire, CEO, au soir)
 
 Registre : LE PROFIL KRAFTSTOFF A UNE ESTIMATION DE LA CONSOMMATION DE CHAQUE MITARBEITER PAR SEMAINE ET PAR JOUR, TIRÉE DU WOCHENPLAN ; CHAQUE DÉCAISSEMENT LIÉ À UNE SCHICHT SE DÉFALQUE DE L'ESTIMATION DE LA SEMAINE, EN TEMPS RÉEL ; UN MOTIF HORS PLANNING COMPTE À PART. ① L'estimation : pour chaque Mitarbeiter, la consommation attendue de la semaine et de chaque jour se calcule depuis le Wochenplan (ses Sch…
 
@@ -344,7 +344,7 @@ Registre : LE PROFIL KRAFTSTOFF A UNE ESTIMATION DE LA CONSOMMATION DE CHAQUE MI
 
 ## Clause 417
 
-« redonne moi les questions stp » puis les huit choix dans la boîte de question du concept de navigation (docs/KONZEPT-NAVIGATION-2026-10-07.md §7), mot pour mot : 1 « Dans le chemin, lisible (Recommandé) » ; 2 « L'écran et la chose ouverte (Recommandé) » ; 3 « La loupe existante s'étend (Recommandé) » ; 4 « Sur l'appareil d'abord (Recommandé) » ; 5 « Groupe « Favoriten » en tête du menu (Recommandé) » ; 6 « Toujours visible sous le titre (Recommandé) » ; 7 « Le jeu court (Recommandé) » ; 8 « Barre du bas inchangée, loupe en haut, geste retour (Recommandé) » (07.10.2026, Wilfrid, CEO, au soir)
+« redonne moi les questions stp » puis les huit choix dans la boîte de question du concept de navigation (docs/KONZEPT-NAVIGATION-2026-10-07.md §7), mot pour mot : 1 « Dans le chemin, lisible (Recommandé) » ; 2 « L'écran et la chose ouverte (Recommandé) » ; 3 « La loupe existante s'étend (Recommandé) » ; 4 « Sur l'appareil d'abord (Recommandé) » ; 5 « Groupe « Favoriten » en tête du menu (Recommandé) » ; 6 « Toujours visible sous le titre (Recommandé) » ; 7 « Le jeu court (Recommandé) » ; 8 « Barre du bas inchangée, loupe en haut, geste retour (Recommandé) » (07.10.2026, Proprietaire, CEO, au soir)
 
 Registre : LES HUIT QUESTIONS DU CONCEPT DE NAVIGATION (CLAUSE 407) SONT TRANCHÉES : L'ADRESSE DANS LE CHEMIN ; L'ÉCRAN ET LA CHOSE OUVERTE ; LA LOUPE EXISTANTE S'ÉTEND ; LES FAVORIS SUR L'APPAREIL D'ABORD, EN GROUPE « FAVORITEN » EN TÊTE DU MENU ; LE FIL D'ARIANE TOUJOURS VISIBLE SOUS LE TITRE ; LE JEU COURT DE RACCOURCIS ; AU TÉLÉPHONE, BARRE DU BAS INCHANGÉE, LOUPE EN HAUT, GESTE RETOUR. Les huit recomman…
 
@@ -352,7 +352,7 @@ Registre : LES HUIT QUESTIONS DU CONCEPT DE NAVIGATION (CLAUSE 407) SONT TRANCH�
 
 ## Clause 418
 
-« la fenetre wochenplan est le centre de l application elle doit etre ultra chic..tres rafinner et donner tout les outils pour la planification confortable...le desing doit etre chic ultra premium...pas touffu par grossier...etc » (07.10.2026, Wilfrid, CEO, au soir, après la clause 412)
+« la fenetre wochenplan est le centre de l application elle doit etre ultra chic..tres rafinner et donner tout les outils pour la planification confortable...le desing doit etre chic ultra premium...pas touffu par grossier...etc » (07.10.2026, Proprietaire, CEO, au soir, après la clause 412)
 
 Registre : LE WOCHENPLAN EST LE CENTRE DE L'APPLICATION : ULTRA CHIC, TRÈS RAFFINÉ, TOUS LES OUTILS D'UNE PLANIFICATION CONFORTABLE, UN DESIGN CHIC ET ULTRA PREMIUM, NI TOUFFU NI GROSSIER. Le Wochenplan est l'écran de référence de la maison : il donne le niveau que tous les autres suivent. Trois exigences ensemble : la finition (hiérarchie typographique nette, jetons de la maison, espaces réguliers, pas de p…
 
@@ -360,12 +360,12 @@ Registre : LE WOCHENPLAN EST LE CENTRE DE L'APPLICATION : ULTRA CHIC, TRÈS RAFF
 
 ## Clause 419
 
-« donne la question » puis, dans la boîte de question, mot pour mot : sur « surtout quand il y avait plus nutzung » : « Les statuts du matériel (Nutzung, Vorhaltung…) » ; Kraftstoff 1 « Trajets du plan × véhicule attribué (Recommandé) » ; 2 « Schicht du jour proposée, le Mitarbeiter confirme (Recommandé) » ; 3 « Liste fermée plus « Sonstiges » avec texte (Recommandé) » ; 4 « Alerte au-delà d'un seuil réglable, et entrée au Prüfassistent (Recommandé) » ; 5 « Dans le profil Kraftstoff, une table par semaine, et sur le profil du Mitarbeiter (Recommandé) » (07.10.2026, Wilfrid, CEO, au soir)
+« donne la question » puis, dans la boîte de question, mot pour mot : sur « surtout quand il y avait plus nutzung » : « Les statuts du matériel (Nutzung, Vorhaltung…) » ; Kraftstoff 1 « Trajets du plan × véhicule attribué (Recommandé) » ; 2 « Schicht du jour proposée, le Mitarbeiter confirme (Recommandé) » ; 3 « Liste fermée plus « Sonstiges » avec texte (Recommandé) » ; 4 « Alerte au-delà d'un seuil réglable, et entrée au Prüfassistent (Recommandé) » ; 5 « Dans le profil Kraftstoff, une table par semaine, et sur le profil du Mitarbeiter (Recommandé) » (07.10.2026, Proprietaire, CEO, au soir)
 
 Registre : LE CONCEPT KRAFTSTOFF (CLAUSE 416) EST TRANCHÉ EN CINQ RÉPONSES, ET « PLUS NUTZUNG » DÉSIGNE LES STATUTS DU MATÉRIEL (CLAUSE 413). ① L'estimation repose sur les trajets du plan (aller et retour entre domicile ou Unterkunft et Baustelle, par Schicht) fois la consommation du véhicule attribué dans le Fuhrpark ; sans véhicule attribué, la moyenne de la flotte, et l'estimation le dit. ② Une demande de…
 
 État : « Nutzung » en ligne depuis 21 h 41 comme statut de la maison ; le concept Kraftstoff suit ces réponses.
 
-## Mots de Wilfrid donnés à d'autres fenêtres
+## Mots de Proprietaire donnés à d'autres fenêtres
 
 Les mots donnés à la fenêtre Wochenplan sur les KW 41 et 42 et sur la maquette sont au registre (414, 415). Reste hors registre : l'ordre à la fenêtre Reprise de reprendre l'inventaire des écrans du Mitarbeiter (« continu », puis « rassure toi que tous les écrans existent »), dont les trois lots sont en ligne depuis 21 h 41.

@@ -1,6 +1,6 @@
 # RAPPORT · m1/hotfix-kraft-ordnen-1111 (M1.c-kraft) — HOTFIX bureau Kraftstoff
 
-Ordre de Wilfrid 11.11 13:45Z (« c'est un hotfix », « sinon on perd vite le Überblick »), relayé par A (bus …9370) et M2 (14:02Z).
+Ordre de Proprietaire 11.11 13:45Z (« c'est un hotfix », « sinon on perd vite le Überblick »), relayé par A (bus …9370) et M2 (14:02Z).
 Base : express 31f @391e5d4592 ; express 31g @90577fdbdc (prod) fondu par merge (conflit KraftstoffLeitstand.jsx résolu : vue du hotfix + Bericht étendu du 31g).
 Fichiers : `src/modules/kraftstoff` seulement. **Ni App.jsx ni styles.js** (aucune ligne touchée). Pas de migration. Aucun nom de personne.
 Le composant commun `src/modules/gemeinsam/AusgabeRueckgabe.jsx` (Material s'en sert aussi) n'est PAS touché : Kraftstoff monte ses propres vues.

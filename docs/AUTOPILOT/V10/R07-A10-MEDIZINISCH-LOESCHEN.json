@@ -48,7 +48,7 @@
   "dernieres_lignes_eventlog": [
    {
     "aktion": "steuerklasse geaendert",
-    "akteur": "wilfried_r@yahoo.fr",
+    "akteur": "ma-4@example.invalid",
     "rolle": "lohn",
     "ref": {
      "mitarbeiter": "P-R01-VOLLZEIT"
@@ -56,7 +56,7 @@
    },
    {
     "aktion": "zuschlag-regel hinzugefuegt",
-    "akteur": "wilfried_r@yahoo.fr",
+    "akteur": "ma-4@example.invalid",
     "rolle": "master",
     "ref": {
      "regel": "Neuer Zuschlag"
@@ -64,7 +64,7 @@
    },
    {
     "aktion": "zuschlag-regel hinzugefuegt",
-    "akteur": "wilfried_r@yahoo.fr",
+    "akteur": "ma-4@example.invalid",
     "rolle": "master",
     "ref": {
      "regel": "Neuer Zuschlag"
@@ -72,13 +72,13 @@
    },
    {
     "aktion": "dokument_erfasst",
-    "akteur": "wilfried_r@yahoo.fr",
+    "akteur": "ma-4@example.invalid",
     "rolle": "master",
     "ref": "cc080b00-c691-4980-8956-d468e704d563"
    },
    {
     "aktion": "dokument_geloescht",
-    "akteur": "wilfried_r@yahoo.fr",
+    "akteur": "ma-4@example.invalid",
     "rolle": "master",
     "ref": "21fb79ba-d22c-4e35-b38f-e7a9164ed9d3"
    }

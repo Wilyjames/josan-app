@@ -25,7 +25,7 @@
 //  **La porte n'a pas refusé** — l'avis mesuré (« Neue Kraftstoff-Anfrage » à
 //  `dispo:kraftstoff`) est l'avis NORMAL d'une demande acceptée. Et le refus
 //  attendu est nommé par la fiche : « SB-VT 2604 · TÜV abgelaufen seit
-//  03.12.2026 — Kraftstoff-Anfrage nicht möglich » (décision n°11 de Wilfrid,
+//  03.12.2026 — Kraftstoff-Anfrage nicht möglich » (décision n°11 de Proprietaire,
 //  05.09.2026 : « le carburant ne se demande pas pour une voiture qui n'a pas
 //  le droit de rouler »).
 //  POURQUOI LE VERROU S'EST TU : `tuevTor(anfrage)` interroge

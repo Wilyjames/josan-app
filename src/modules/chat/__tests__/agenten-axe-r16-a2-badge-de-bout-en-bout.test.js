@@ -35,7 +35,7 @@ const FADEN = "konv-r16-a2";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true); // KV en memoire — aucune I/O, aucun reseau
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 afterEach(() => { setVerlaufAkteur(null); setDemo(false); });
 
@@ -155,7 +155,7 @@ describe("R16 · A13 — chaque message a son auteur REEL, chaque envoi sa trace
     expect(e.akteur).not.toBe("—");
   });
 
-  it("une LECTURE ne va PAS au journal universel (Q8, tranchee par Wilfrid) — et on le prouve", async () => {
+  it("une LECTURE ne va PAS au journal universel (Q8, tranchee par Proprietaire) — et on le prouve", async () => {
     await schreibe("Zu lesen");
     const vorher = ((await verlaufListe("chat")) || []).length;
     await chatRepository.alsGelesen(FADEN, LESER.id);

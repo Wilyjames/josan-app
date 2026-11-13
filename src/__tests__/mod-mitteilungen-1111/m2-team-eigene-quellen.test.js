@@ -1,7 +1,7 @@
 // ============================================================
 //  11.11.2026 · audit mod-mitteilungen · M2 — TEAM › ANFRAGEN JUGE « CHARGEMENT » SUR SES PROPRES SOURCES, ET NE LIT QU'ELLES.
 //
-//  La file de Team ne montre ni les Nachrichten ni le besoin d'Unterkunft (Wilfrid 09.11, NICHT_IN_TEAM). Mais `laedt` se
+//  La file de Team ne montre ni les Nachrichten ni le besoin d'Unterkunft (Proprietaire 09.11, NICHT_IN_TEAM). Mais `laedt` se
 //  calculait sur la file ENTIÈRE :
 //   · une ligne d'Unterkunft (cachée) + des Anträge pas encore lus → « Alles beantwortet — niemand wartet. » (n°450 :
 //     on ne dit jamais « rien d'ouvert » sans avoir lu) ;

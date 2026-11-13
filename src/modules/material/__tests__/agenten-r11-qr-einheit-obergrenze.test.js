@@ -48,7 +48,7 @@ beforeEach(() => {
 
 describe("R11 · l'étiquette imprimée et la porte du comptoir", () => {
   // ---- le fait nu, sans jugement : c'est ce que la maison imprime ----
-  //  RÉPARÉ le 02.09.2026 (Q56, « bug franc » tranché par Wilfrid) : le
+  //  RÉPARÉ le 02.09.2026 (Q56, « bug franc » tranché par Proprietaire) : le
   //  Bestand est le plafond de l'imprimeuse — trois pièces, trois étiquettes.
   //  L'étiquette n° 10 n'est plus imprimée ; le code et la loupe, eux, savent
   //  toujours l'écrire et la relire (n°300), et c'est ce qui est mesuré ici.
@@ -92,7 +92,7 @@ describe("R11 · l'étiquette imprimée et la porte du comptoir", () => {
   //  de QR partent à l'imprimante, sept objets les portent, et AUCUN des
   //  sept ne peut être sorti du Lager.
   //  RÈGLE MÉTIER : qui gagne, `qrAnzahl` (on imprime d'avance) ou
-  //  `bestand` (on ne sort que ce qu'on possède) ? Wilfrid tranche.
+  //  `bestand` (on ne sort que ce qu'on possède) ? Proprietaire tranche.
   //  TRANCHÉ le 02.09.2026 — « bug franc » : le BESTAND est le plafond des
   //  deux branches. `qrAnzahl` dit toujours COMBIEN on tire (il prime sur le
   //  switch de catégorie), jamais au-dessus de ce que le magasin possède.

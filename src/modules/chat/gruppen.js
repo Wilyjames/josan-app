@@ -71,7 +71,7 @@ const server = {
   zitate: async (g) => { try { return await rpc("team_gruppe_zitate", { p_gruppe: g }); } catch { return null; } },
   zurueckziehen: (id) => rpc("team_gruppe_zurueckziehen", { p_id: id }),
   verlassen: (g) => rpc("team_gruppe_verlassen", { p_gruppe: g }),
-  nachrichtInfo: (id) => rpc("team_gruppe_nachricht_info", { p_nachricht: id }),   // KOMM-12 ⑤b (migration 20261109112100) : « vu par », l'auteur seul   // KOMM-12 ③ (Wilfrid) : quitter un groupe — le serveur garde l'historique (ausgetreten_am)
+  nachrichtInfo: (id) => rpc("team_gruppe_nachricht_info", { p_nachricht: id }),   // KOMM-12 ⑤b (migration 20261109112100) : « vu par », l'auteur seul   // KOMM-12 ③ (Proprietaire) : quitter un groupe — le serveur garde l'historique (ausgetreten_am)
   bestaetigen: (id) => geteiltSchreiben(["team", "nachweise"], () => rpc("team_gruppe_bestaetigen", { p_nachricht: id })),   // LOT M (11.11) : la seule écriture des Nachweise (20261108203200) — elle oublie la liste gardée, avant et après
   nachweise: () => geteiltLesen(["team", "nachweise"], () => rpc("team_gruppen_meine_nachweise", {}), { frischMs: LESE_FRISCH_MS }),   // LOT M : le retour sur le Profil ne relit pas (30 s ; oubli : bestaetigen, cloche, compte)
 };

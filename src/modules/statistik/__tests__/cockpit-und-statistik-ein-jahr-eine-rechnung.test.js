@@ -1,5 +1,5 @@
 // ============================================================
-//  26.10.2026 · DÉCISIONS DE WILFRID — « le GF-Cockpit lit l'année en cours,
+//  26.10.2026 · DÉCISIONS DE PROPRIETAIRE — « le GF-Cockpit lit l'année en cours,
 //  par la même fonction que la Statistik "Jahr" » ; « surtout si tous les
 //  Kosten remontent » ; Leerstand « au total entreprise » ; carburant « payé,
 //  sinon estimation ».

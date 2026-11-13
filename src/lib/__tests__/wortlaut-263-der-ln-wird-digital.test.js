@@ -3,7 +3,7 @@
 //  VORBEREITET SE CORRIGE À LA MAIN, S'ENVOIE, SE FAIT SIGNER DANS L'APP ET
 //  REVIENT SIGNÉ.
 //
-//  CE QUE WILFRID A DIT (30.09.2026, vers 17h40) : « une fois que le
+//  CE QUE PROPRIETAIRE A DIT (30.09.2026, vers 17h40) : « une fois que le
 //  leistungsnachweis a ete vorbereitet par l app..le leistungsnachweis manager
 //  peut modifier manuellement toutes les infos..ensuite le Ln conforme doit
 //  etre envoyer au sakra ou a kide droit via l app et via whassap..le
@@ -735,7 +735,7 @@ describe("CHAÎNE · Wortlaut 263 ② — l'écran rendu offre la correction, et
 //
 //  « ensuite le Ln conforme doit etre envoyer au sakra ou a kide droit via
 //  l app et via whassap..le Leistungsnachweis vorbereitet conforme doit
-//  egalement etre tellecharger » (Wilfrid, 30.09).
+//  egalement etre tellecharger » (Proprietaire, 30.09).
 //
 //  CE QUE CE BLOC MESURE. Les trois sorties existaient pour tous les
 //  documents du monde `lib/dokument` ; la clause demande qu'elles existent
@@ -867,7 +867,7 @@ describe("CHAÎNE · Wortlaut 263 ③ — le LN conforme s'envoie dans l'app, pa
 //  Wortlaut 263 ⑥ — LE GESTE EXPLICITE DU RECEVEUR, À L'ÉCRAN.
 //
 //  « Ensuite le ln signer doit pouvoir etre tellecharger en pdf, et egalement
-//  renvoyer par pdf au leistungsnachweis manager » (Wilfrid, 30.09).
+//  renvoyer par pdf au leistungsnachweis manager » (Proprietaire, 30.09).
 //
 //  La porte part DÉJÀ toute seule à la dernière signature (bloc plus haut) ;
 //  ici on mesure l'AUTRE chemin, celui du receveur qui le redemande : le

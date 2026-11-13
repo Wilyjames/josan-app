@@ -77,19 +77,19 @@
   "dernieres_lignes_eventlog": [
    {
     "aktion": "dokument_geloescht",
-    "akteur": "wilfried_r@yahoo.fr",
+    "akteur": "ma-4@example.invalid",
     "rolle": "master",
     "ref": "92929589-7baf-4f1d-ba17-2054d2386774"
    },
    {
     "aktion": "dokument_erfasst",
-    "akteur": "wilfried_r@yahoo.fr",
+    "akteur": "ma-4@example.invalid",
     "rolle": "master",
     "ref": "197c7827-a300-4e55-8093-bd43f7591c25"
    },
    {
     "aktion": "dokument_geprueft",
-    "akteur": "wilfried_r@yahoo.fr",
+    "akteur": "ma-4@example.invalid",
     "rolle": "master",
     "ref": {
      "dokumentId": "197c7827-a300-4e55-8093-bd43f7591c25",
@@ -99,13 +99,13 @@
    },
    {
     "aktion": "dokument_erfasst",
-    "akteur": "wilfried_r@yahoo.fr",
+    "akteur": "ma-4@example.invalid",
     "rolle": "master",
     "ref": "a5ca7358-9db9-4ac3-ba09-7a3ba3bd365b"
    },
    {
     "aktion": "dokument_geloescht",
-    "akteur": "wilfried_r@yahoo.fr",
+    "akteur": "ma-4@example.invalid",
     "rolle": "master",
     "ref": "a5ca7358-9db9-4ac3-ba09-7a3ba3bd365b"
    }

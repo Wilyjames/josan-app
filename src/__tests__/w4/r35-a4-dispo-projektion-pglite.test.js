@@ -188,7 +188,7 @@ describe("r35 · A4 Dispo-Projektion", () => {
         const s = await sicht(KONTO[d], k);
         let darf = MENUE[k].some((v) => m.includes(v));
         for (const a of AUSNAHME[k]) darf = darf || await recht(d, a);
-        // DROITS-FUITES B2 (06.11.2026, décision de Wilfrid) : state:verwaltung ENTIÈRE (pièces médicales comprises)
+        // DROITS-FUITES B2 (06.11.2026, décision de Proprietaire) : state:verwaltung ENTIÈRE (pièces médicales comprises)
         // seulement avec dokumente.medizinisch.select ; le menu et l'exception « abschluss » ouvrent la part sans le médical.
         if (k === "state:verwaltung") darf = await recht(d, "dokumente.medizinisch.select");
         if (s.ganz !== darf) ohne.push(`${d}:${k}`);
@@ -223,7 +223,7 @@ describe("r35 · A4 Dispo-Projektion — was wegfällt, und für wen", () => {
     for (const d of ["kraftstoff", "statistiker", "lnb"]) {
       const v = (await sicht(KONTO[d], "state:verwaltung")).wert;
       const med = v.maDokumente.find((x) => x.id === "d-med"), fs = v.maDokumente.find((x) => x.id === "d-fs");
-      // r35 retirait le fichier et la note ; B2 (décision de Wilfrid, 06.11.2026) retire la pièce entière.
+      // r35 retirait le fichier et la note ; B2 (décision de Proprietaire, 06.11.2026) retire la pièce entière.
       expect(med, d).toBeUndefined();
       expect(fs.dateiId, d + " : ein Führerschein bleibt im Datencenter").toBe("file-fs");
       for (const f of ["medizinischZugriffe", "urlaubKonto", "urlaubVorlage", "psaArtikel", "psaBestellungen"]) expect(v, `${d} ${f}`).not.toHaveProperty(f);

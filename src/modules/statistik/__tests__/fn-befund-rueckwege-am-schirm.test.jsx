@@ -26,7 +26,7 @@ const SCHIRM = readFileSync(join(ICI, "..", "components", "Wirtschaft.jsx"), "ut
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Statistiker", drole: "statistiker" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Statistiker", drole: "statistiker" });
 });
 
 const BEFUND = { baustelle: "BAU-NORD", titel: "Hotel doppelt", besitzerRolle: "verwaltung",
@@ -104,22 +104,22 @@ describe("mois clos : les boutons ne sont pas offerts", () => {
 
 describe("le geste : confirmation, motif, trace au Verlauf", () => {
   it("sans oui, rien n'est écrit", async () => {
-    const b = await befundRepository.befundAnlegen(BEFUND, "Wilfrid");
+    const b = await befundRepository.befundAnlegen(BEFUND, "Proprietaire");
     let appels = 0;
-    await rueckwegAusfuehren({ art: "zuruecknehmen", befund: b, akteur: "Wilfrid",
+    await rueckwegAusfuehren({ art: "zuruecknehmen", befund: b, akteur: "Proprietaire",
       fragen: async () => ({ ok: false, text: "" }), ruf: async () => { appels++; } });
     expect(appels).toBe(0);
     expect((await befundRepository.liste())[0].status).toBe("offen");
   });
 
   it("zurücknehmen puis wiedereröffnen : deux lignes au Verlauf", async () => {
-    const b = await befundRepository.befundAnlegen(BEFUND, "Wilfrid");
+    const b = await befundRepository.befundAnlegen(BEFUND, "Proprietaire");
     const ruf = async (fn) => { await fn(); };
-    await rueckwegAusfuehren({ art: "zuruecknehmen", befund: b, akteur: "Wilfrid",
+    await rueckwegAusfuehren({ art: "zuruecknehmen", befund: b, akteur: "Proprietaire",
       fragen: async () => ({ ok: true, text: "Irrtum" }), ruf });
     expect((await befundRepository.liste())[0].status).toBe("zurueckgenommen");
     await rueckwegAusfuehren({ art: "wiedereroeffnen", befund: { ...b, status: "zurueckgenommen" },
-      akteur: "Wilfrid", fragen: async () => ({ ok: true, text: "doch richtig" }), ruf });
+      akteur: "Proprietaire", fragen: async () => ({ ok: true, text: "doch richtig" }), ruf });
     expect((await befundRepository.liste())[0].status).toBe("offen");
     const log = (await verlaufListe("statistik")).map((e) => e.aktion);
     expect(log).toContain("befund_zurueckgenommen");
@@ -127,10 +127,10 @@ describe("le geste : confirmation, motif, trace au Verlauf", () => {
   });
 
   it("aufgabe trennen : le lien tombe, le Verlauf le dit", async () => {
-    const b0 = await befundRepository.befundAnlegen(BEFUND, "Wilfrid");
-    const b = await befundRepository.aufgabeVerknuepfen({ id: b0.id, akteur: "Wilfrid" });
+    const b0 = await befundRepository.befundAnlegen(BEFUND, "Proprietaire");
+    const b = await befundRepository.aufgabeVerknuepfen({ id: b0.id, akteur: "Proprietaire" });
     expect(b.aufgabeId).toBeTruthy();
-    await rueckwegAusfuehren({ art: "trennen", befund: b, akteur: "Wilfrid",
+    await rueckwegAusfuehren({ art: "trennen", befund: b, akteur: "Proprietaire",
       fragen: async () => ({ ok: true, text: "falscher Besitzer" }), ruf: async (fn) => { await fn(); } });
     expect((await befundRepository.liste())[0].aufgabeId).toBeNull();
     expect((await verlaufListe("statistik")).map((e) => e.aktion)).toContain("befund_aufgabe_getrennt");

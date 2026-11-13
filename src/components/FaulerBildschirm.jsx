@@ -59,7 +59,7 @@ export function versucheNeuLaden(fehler, jetzt = Date.now()) {
 const NACHGEHOLT = "diag:neuladen-nachgeholt";
 
 /**
- * 02.10.2026 · ordre de Wilfrid : « l update de l app doit se faire
+ * 02.10.2026 · ordre de Proprietaire : « l update de l app doit se faire
  * automatiquement ». Quand `versucheNeuLaden` a dû renoncer, on ne laisse
  * plus le bouton comme seule issue :
  *  · une saisie en cours → on attend qu elle finisse, puis on recharge ;

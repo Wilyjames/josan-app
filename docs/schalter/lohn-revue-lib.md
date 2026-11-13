@@ -1,6 +1,6 @@
 # Interrupteur `lohn_revue_lib` — règles de paie de la revue lib (audit lib G1, G5, G6 ; R24 lot 4 VMA)
 
-**Position par défaut : AUS.** Ce sont des règles de PAIE : A bascule après preuve (délégation de Wilfrid, PROTOCOLE §5).
+**Position par défaut : AUS.** Ce sont des règles de PAIE : A bascule après preuve (délégation de Proprietaire, PROTOCOLE §5).
 Un seul interrupteur (décision A.chef-lib, 11.11) : il remplace les trois noms provisoires `lohn_minute_streng`,
 `lohn_abwesenheit_rund2`, `lohn_zuschlag_negativ_streng` (jamais déployés). Aucun autre fichier ne le lit : format.js
 (A.l-f12) et tarifZahl.js (A.l-revue-d) ne touchent qu'à l'affichage.

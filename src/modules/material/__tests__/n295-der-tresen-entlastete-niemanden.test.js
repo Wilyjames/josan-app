@@ -78,7 +78,7 @@ const ID_ALEX = "alex-nguefack";
 const STORNO = "T4-MA-STORNO";
 const ID_STORNO = "74mhuf0";
 /** L'opérateur du comptoir : il tient le stylo, il n'a jamais rien porté. */
-const LAGER = "wilfried_r@yahoo.fr";
+const LAGER = "ma-4@example.invalid";
 
 const WEEKS = [{ tag: "10.08-16.08", monday: "2026-08-10", blocks: [{ titles: [BAU], days: [
   { uhrzeit: "07:00-15:00" }, {}, {}, {}, {}, {}, { uhrzeit: "07:00-15:00" }] }] }];

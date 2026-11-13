@@ -41,12 +41,12 @@ const KEY = kontrollKey(WOCHE, 0, 0);
 beforeEach(() => {
   setDemo(true);
   Object.keys(MEM).forEach((k) => delete MEM[k]);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "einsatzleiter" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "einsatzleiter" });
 });
 
 /** L'attestation d'origine, posée pendant que le mois était OUVERT. */
 const attestieren = () => kontrolleRepository.setzen({
-  tag: WOCHE, bi: 0, d: 0, status: "bestaetigt", wer: "Wilfrid",
+  tag: WOCHE, bi: 0, d: 0, status: "bestaetigt", wer: "Proprietaire",
   baustelle: "P-TEST17-STORNO", schichtDatum: TAG, rolle: "einsatzleiter" });
 
 const monatSchliessen = () => abschlussRepository.schliessen({
@@ -60,7 +60,7 @@ describe("n°239 · UNIT — la Präsenz-Kontrolle d'un mois clos n'est plus une
   it("mois OUVERT : rien ne change — pas de motif exigé, l'action garde son nom ordinaire", async () => {
     await attestieren();
     await kontrolleRepository.setzen({ tag: WOCHE, bi: 0, d: 0, status: "offen",
-      wer: "Wilfrid", schichtDatum: TAG, rolle: "einsatzleiter" });
+      wer: "Proprietaire", schichtDatum: TAG, rolle: "einsatzleiter" });
     const v = await verlaufListe("durchfuehrung");
     expect(v.find((x) => x.aktion === "kontrolle_offen"),
       "le geste de tous les jours ne doit pas changer d'un pouce").toBeTruthy();
@@ -74,7 +74,7 @@ describe("n°239 · UNIT — la Präsenz-Kontrolle d'un mois clos n'est plus une
     await monatSchliessen();
 
     await expect(kontrolleRepository.setzen({ tag: WOCHE, bi: 0, d: 0, status: "offen",
-      wer: "Wilfrid", schichtDatum: TAG, rolle: "einsatzleiter" }))
+      wer: "Proprietaire", schichtDatum: TAG, rolle: "einsatzleiter" }))
       .rejects.toThrow(/Grund/i);
 
     const nachher = (await sGet(KONTROLLE_KEY, {}))[KEY];
@@ -97,7 +97,7 @@ describe("n°239 · UNIT — la Präsenz-Kontrolle d'un mois clos n'est plus une
     await monatSchliessen();
 
     await kontrolleRepository.setzen({ tag: WOCHE, bi: 0, d: 0, status: "offen",
-      wer: "Wilfrid", bemerkung: "Stundenzettel nachgereicht", baustelle: "P-TEST17-STORNO",
+      wer: "Proprietaire", bemerkung: "Stundenzettel nachgereicht", baustelle: "P-TEST17-STORNO",
       schichtDatum: TAG, rolle: "einsatzleiter" });
 
     expect((await sGet(KONTROLLE_KEY, {}))[KEY], "le contrôle est bien rouvert").toBeUndefined();
@@ -113,7 +113,7 @@ describe("n°239 · UNIT — la Präsenz-Kontrolle d'un mois clos n'est plus une
     expect(k.details.wirktAuf, "elle dit ce qu'elle fait bouger").toContain("Lohn");
     expect(k.details.was, "et de quelle porte elle vient").toBe("kontrolle");
     // Ce que la mesure du TEST 53 avait perdu : l'attestation REMPLACÉE.
-    expect(k.details.ersetzt.wer).toBe("Wilfrid");
+    expect(k.details.ersetzt.wer).toBe("Proprietaire");
     expect(k.details.ersetzt.status).toBe("bestaetigt");
     expect(k.details.ersetzt.ts).toBe(origine.ts);
     expect(v.some((x) => x.aktion === "kontrolle_offen"),
@@ -124,7 +124,7 @@ describe("n°239 · UNIT — la Präsenz-Kontrolle d'un mois clos n'est plus une
     await monatSchliessen();
     for (const status of ["bestaetigt", "abgeschlossen"]) {
       await expect(kontrolleRepository.setzen({ tag: WOCHE, bi: 0, d: 0, status,
-        wer: "Wilfrid", schichtDatum: TAG, rolle: "einsatzleiter" }))
+        wer: "Proprietaire", schichtDatum: TAG, rolle: "einsatzleiter" }))
         .rejects.toThrow(/Grund/i);
     }
     expect(await sGet(KONTROLLE_KEY, {}), "aucune des trois n'a écrit").toEqual({});
@@ -140,14 +140,14 @@ describe("n°239 · KETTE — abschluss → kontrolle → verlauf, sans rien sim
 
     // mois ouvert : la même commande, sans motif, passe.
     await kontrolleRepository.setzen({ tag: WOCHE, bi: 0, d: 0, status: "abgeschlossen",
-      wer: "Wilfrid", schichtDatum: TAG, rolle: "einsatzleiter" });
+      wer: "Proprietaire", schichtDatum: TAG, rolle: "einsatzleiter" });
     expect((await sGet(KONTROLLE_KEY, {}))[KEY].status).toBe("abgeschlossen");
 
     // le voisin ferme le mois — rien d'autre ne change dans le monde.
     await monatSchliessen();
     expect(await abschlussRepository.istGeschlossen(MONAT)).toBe(true);
     await expect(kontrolleRepository.setzen({ tag: WOCHE, bi: 0, d: 0, status: "offen",
-      wer: "Wilfrid", schichtDatum: TAG, rolle: "einsatzleiter" }))
+      wer: "Proprietaire", schichtDatum: TAG, rolle: "einsatzleiter" }))
       .rejects.toThrow(/Grund/i);
 
     // le voisin rouvre le mois — la garde se retire d'elle-même.
@@ -155,14 +155,14 @@ describe("n°239 · KETTE — abschluss → kontrolle → verlauf, sans rien sim
       akteur: "Chefin", rolle: "chefin" });
     expect(await abschlussRepository.istGeschlossen(MONAT)).toBe(false);
     await kontrolleRepository.setzen({ tag: WOCHE, bi: 0, d: 0, status: "offen",
-      wer: "Wilfrid", schichtDatum: TAG, rolle: "einsatzleiter" });
+      wer: "Proprietaire", schichtDatum: TAG, rolle: "einsatzleiter" });
     expect((await sGet(KONTROLLE_KEY, {}))[KEY]).toBeUndefined();
   });
 
   it("AMONT · un AUTRE mois clos ne verrouille pas celui-ci", async () => {
     await abschlussRepository.schliessen({ monat: "2026-05", akteur: "Chefin", rolle: "chefin" });
     await kontrolleRepository.setzen({ tag: WOCHE, bi: 0, d: 0, status: "bestaetigt",
-      wer: "Wilfrid", schichtDatum: TAG, rolle: "einsatzleiter" });
+      wer: "Proprietaire", schichtDatum: TAG, rolle: "einsatzleiter" });
     expect((await sGet(KONTROLLE_KEY, {}))[KEY].status,
       "juin n'est pas mai — la garde ne se déclenche pas au hasard").toBe("bestaetigt");
   });
@@ -171,13 +171,13 @@ describe("n°239 · KETTE — abschluss → kontrolle → verlauf, sans rien sim
     await attestieren();
     await monatSchliessen();
     await kontrolleRepository.setzen({ tag: WOCHE, bi: 0, d: 0, status: "abgeschlossen",
-      wer: "Wilfrid", bemerkung: "Nachtrag beim Kunden eingereicht", baustelle: "P-TEST17-STORNO",
+      wer: "Proprietaire", bemerkung: "Nachtrag beim Kunden eingereicht", baustelle: "P-TEST17-STORNO",
       schichtDatum: TAG, rolle: "einsatzleiter" });
 
     // consommateur 1 — le journal que lit l'écran Verlauf (autre module)
     const v = await verlaufListe("durchfuehrung");
     const k = v.find((x) => String(x.aktion || "").startsWith("korrektur_"));
-    expect(k.akteur, "sous son nom").toBe("Wilfrid");
+    expect(k.akteur, "sous son nom").toBe("Proprietaire");
     expect(k.rolle, "et sous son rôle de session").toBe("einsatzleiter");
     expect(k.grund).toBe("Nachtrag beim Kunden eingereicht");
     expect(k.ref.schichtDatum, "le jour corrigé est nommé").toBe(TAG);
@@ -195,7 +195,7 @@ describe("n°239 · KETTE — abschluss → kontrolle → verlauf, sans rien sim
     await monatSchliessen();
     const avant = (await verlaufListe("durchfuehrung")).length;
     await expect(kontrolleRepository.setzen({ tag: WOCHE, bi: 0, d: 0, status: "offen",
-      wer: "Wilfrid", schichtDatum: TAG, rolle: "einsatzleiter" })).rejects.toThrow();
+      wer: "Proprietaire", schichtDatum: TAG, rolle: "einsatzleiter" })).rejects.toThrow();
     expect((await verlaufListe("durchfuehrung")).length,
       "un geste refusé n'est pas un geste fait").toBe(avant);
   });

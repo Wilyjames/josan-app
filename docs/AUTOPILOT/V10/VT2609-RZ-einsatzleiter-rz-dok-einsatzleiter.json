@@ -8,7 +8,7 @@
   "sondes": [
     {
       "nom": "rz-dok-einsatzleiter",
-      "origine": "Wortlaut n°189 (11.09.2026) · preuves 3 et 4, reprise du soir : la colonne « Abgerechnet als » posée à l'écran par l'Einsatzleitung, puis relue dans le PDF — décision de Wilfrid du 11.09 à 17 h 40, aucun repli sur « gemeldet »",
+      "origine": "Wortlaut n°189 (11.09.2026) · preuves 3 et 4, reprise du soir : la colonne « Abgerechnet als » posée à l'écran par l'Einsatzleitung, puis relue dans le PDF — décision de Proprietaire du 11.09 à 17 h 40, aucun repli sur « gemeldet »",
       "verdict": "VERT",
       "assertions": [
         {
@@ -739,7 +739,7 @@
   "anmeldung_im_fenster": {
     "ja": false,
     "code": "kein_couloir",
-    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Proprietaire (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
     "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-einsatzleiter\\JOSAN-COULOIR.json absent)"
   },
   "profilwahl": {

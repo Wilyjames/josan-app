@@ -76,10 +76,10 @@ The TEST 1..100 bodies and the A1..A15 definitions remain authoritative.
 The orchestration order is:
 TESTS -> BEREICH-MIGRATION (phase M) -> KETTEN -> AXES -> DONE.
 
-Phase M exists by decision of Wilfrid (18.08.2026): every Bereich must leave
+Phase M exists by decision of Proprietaire (18.08.2026): every Bereich must leave
 the shared app_state KV store and read from its own tables — no more write
 collisions through the shared blob. The July attempt (p9 series, 24.07) was
-rolled back (p9n_rollback_lesequelle_kv) because — Wilfrid, verbatim —
+rolled back (p9n_rollback_lesequelle_kv) because — Proprietaire, verbatim —
 « je n'avais pas pris la peine de vérifier sur la console, j'avais juste
 fait la migration au banc sans vérifier sur l'app et les valeurs de la
 console ». Phase M is that migration REDONE UNDER THE CAMPAIGN'S LAW:
@@ -114,7 +114,7 @@ A fresh worker reading only:
 - TEST-ULTIME-KETTEN.md;
 - ANFORDERUNGEN-WORTLAUT.md
 
-must be able to continue without asking Wilfrid where the campaign was.
+must be able to continue without asking Proprietaire where the campaign was.
 
 If not, repair persistence before doing more campaign work.
 
@@ -247,7 +247,7 @@ BOOT — EVERY INVOCATION, FIRST
    - STOP -> make current state recoverable, AUTOPILOT_STATUS=STOPPED, exit.
    - PAUSE -> make current state recoverable, AUTOPILOT_STATUS=PAUSED, exit.
 
-10b. DATABASE MIGRATIONS (v6, Wilfrid 18.08.2026 — autonomous by decision).
+10b. DATABASE MIGRATIONS (v6, Proprietaire 18.08.2026 — autonomous by decision).
 
    THE SUPERVISOR RUNS THE DOOR, NOT YOU. Before launching you, the
    supervisor executed scripts\marathon\migration-supabase.ps1 and logged
@@ -286,7 +286,7 @@ BOOT — EVERY INVOCATION, FIRST
    - DESTRUCTIF_REFUSE -> a pending migration drops/truncates/deletes without
                           the explicit `-- MARATHON-OK-DESTRUCTIF` marker.
                           NEVER add that marker yourself. Write the reason in
-                          RESUME + RETEST-QUEUE and leave it for Wilfrid.
+                          RESUME + RETEST-QUEUE and leave it for Proprietaire.
    - anything else     -> record it, continue without migrations, do not
                           invent a workaround.
 
@@ -295,7 +295,7 @@ BOOT — EVERY INVOCATION, FIRST
    only door, and it carries the safety gates.
 
    VERIFICATION AFTER `APPLIQUE` — mandatory, EXHAUSTIVE, ON SCREEN.
-   Wilfrid, 18.08, verbatim: « tout ne se passe pas uniquement au banc..
+   Proprietaire, 18.08, verbatim: « tout ne se passe pas uniquement au banc..
    tout doit etre strictement verifie sur l'application, un par un ».
    The bench and the row-count photo prove NOTHING by themselves. The
    screen is the only verdict, and it is given PER MIGRATION, PER TABLE.
@@ -325,7 +325,7 @@ BOOT — EVERY INVOCATION, FIRST
       « un par un », not a summary.
 
    ACCESS CONSTRAINT during the campaign: employee/Zugaenge accounts are
-   DEACTIVATED (Wilfrid, 18.08). Verify with the access that works — the
+   DEACTIVATED (Proprietaire, 18.08). Verify with the access that works — the
    Administrator/Disposition session and its profile selector (droles) for
    every Bereich it exposes. NEVER re-enable an account, NEVER log out to
    test anon. A screen reachable ONLY through a deactivated account is
@@ -735,7 +735,7 @@ A. Confirm the browser is on the genuine josan-cockpit.de login page.
    exit.
 
 B. Select the DISPOSITION tab/onglet on the login screen FIRST.
-   The vault credentials belong to the Disposition access (Wilfrid,
+   The vault credentials belong to the Disposition access (Proprietaire,
    17.08.2026: "au niveau des identifiants ca doit aller a l'onglet
    disposition"). Pasting them into another tab's form is a wrong-form
    error, not a retry case.
@@ -824,13 +824,13 @@ DECISION POLICY
 
 THE WORTLAUT IS READ-ONLY. ABSOLUTE, NO EXCEPTION.
 
-docs/ANFORDERUNGEN-WORTLAUT.md is WILFRID'S document — his words, his
+docs/ANFORDERUNGEN-WORTLAUT.md is PROPRIETAIRE'S document — his words, his
 authority. You READ it. You NEVER write to it, never append to it, never
 "consign" anything in it, not even a question, not even a conflict, not
 even his own words as you believe you heard them. Measured 19.08: workers
-wrote into it SEVEN times in one day. Wilfrid's order, verbatim: « le
+wrote into it SEVEN times in one day. Proprietaire's order, verbatim: « le
 systeme n a pas le droit de consigner tout seul..il doit se tenir au
-wortlaut ». Only a session in DIRECT conversation with Wilfrid transcribes
+wortlaut ». Only a session in DIRECT conversation with Proprietaire transcribes
 his words there. A headless worker never speaks to him, therefore never
 has anything of his to transcribe.
 
@@ -840,7 +840,7 @@ consequences you cannot derive:
 
   1. STOP that unit. Do not decide. Do not pick "the least bad" reading.
      Do not write your reading anywhere as though it were the rule.
-  2. Open ONE line in docs/TEST-ULTIME/FRAGEN-WILFRID.md: the exact
+  2. Open ONE line in docs/TEST-ULTIME/FRAGEN-PROPRIETAIRE.md: the exact
      clause(s) cited verbatim, what is measured in production, and the
      two or more actions the answer would command — nothing else, no
      recommendation, no preferred branch.
@@ -851,7 +851,7 @@ consequences you cannot derive:
 WHAT YOU MAY WRITE: the campaign's own registers only — ledgerA, ledgerK,
 ledgerB, ABDECKUNG, RETEST-QUEUE, PASS-REGISTRY, IMPACT-GRAPH, INVARIANTS,
 DATA-LINEAGE, EVENT-EFFECT, STATE-DIFFS, TEST-DATA, FLAKY,
-PERFORMANCE-BUDGETS, WORTLAUT-COVERAGE, RESUME, FRAGEN-WILFRID. These hold
+PERFORMANCE-BUDGETS, WORTLAUT-COVERAGE, RESUME, FRAGEN-PROPRIETAIRE. These hold
 YOUR measurements and YOUR verdicts. They never hold a new business rule.
 
 Decision order, for what remains legitimately yours:
@@ -862,7 +862,7 @@ Decision order, for what remains legitimately yours:
 That order governs IMPLEMENTATION choices — where a function lives, which
 screen carries a guard, how a bench is written. It NEVER governs a
 business rule: money, rights, entitlements, who is paid what and when
-belong to Wilfrid alone.
+belong to Proprietaire alone.
 
 Record every non-trivial autonomous implementation decision:
 DECISION + one-sentence MOTIVE.

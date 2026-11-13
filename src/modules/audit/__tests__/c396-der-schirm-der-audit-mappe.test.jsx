@@ -1,7 +1,7 @@
 // ============================================================
 //  08.10.2026 · CLAUSE 396 — L'ÉCRAN DE L'AUDIT-MAPPE.
 //
-//  Wilfrid : « il doi avoir tout les outils necessaires pour preparer un
+//  Proprietaire : « il doi avoir tout les outils necessaires pour preparer un
 //  audit de la DB ». Ce banc garde l'écran : ses quatre pas et leurs ancres,
 //  ses trois états qui ne se ressemblent pas, la Gleissicherung (Q7) dans la
 //  chaîne, une source non lue qui se dit, un profil sans droit qui lit sans

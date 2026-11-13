@@ -23,21 +23,28 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { FAUX_URL, FAUX_KEY, istFalscheAdresse } from "../../../scripts/lib/banc-ohne-prod.mjs";
 import http from "node:http";
 import process from "node:process";
 import { execSync } from "node:child_process";
+import { gardeP015, viteBin, bauUmgebung } from "./_garde-p015.mjs";   // 12.11 · garde p099 (M1.ba-02) : sous lanceur-sur.sh seulement, sans VITE_SUPABASE_*
 
 const ROOT = process.cwd();
 const DIST = path.join(os.tmpdir(), "parcours-015-dist");
 const FAKE = "https://bank.supabase.co";
-const CHROME = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && fs.existsSync(p));
+// 12.11.2026 (M1.ba-14, garde navigateur, modèle p047/p099) : plus de Chromium COMPLET (chemin de lancement explicite) — le headless-shell
+// par défaut de Playwright ; le build ne reçoit AUCUNE VITE_SUPABASE_* du conteneur (la prod et les anciennes aux adresses MORTES de banc-ohne-prod : sinon src/supabase.js garde la prod écrite en dur comme repli ; la staging au faux hôte), et un dist n'est
+// réutilisé que s'il porte la marque de ce build-là (un dist plus ancien, bâti avec les adresses du conteneur, est jeté).
 let browser = null, server = null, db = null, KONTEN = null, PASSWORT = null, PgRest = null, APP = "", grund = "";
 
 async function bauen() {
-  if (fs.existsSync(path.join(DIST, "index.html"))) return;
+  const MARKE = path.join(DIST, ".bank-ohne-container-env-prod-tot");
+  if (fs.existsSync(path.join(DIST, "index.html")) && fs.existsSync(MARKE)) return;
+  fs.rmSync(DIST, { recursive: true, force: true });
   // Même recette que la boot-bank (scripts/r33/boot-bank/bank.mjs) : un vite build hors du processus de banc.
-  execSync(`npx vite build --outDir ${JSON.stringify(DIST)} --emptyOutDir`, { cwd: ROOT, stdio: ["ignore", "ignore", "inherit"],
-    env: { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^VITEST|^NODE_ENV$|^TEST$/.test(k))), VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" } });
+  execSync(`${JSON.stringify(viteBin(ROOT))} build --outDir ${JSON.stringify(DIST)} --emptyOutDir`, {   // train 36 : vite LOCAL (test -x), plus de lanceur de paquets cwd: ROOT, stdio: ["ignore", "ignore", "inherit"],
+    env: bauUmgebung({ ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^VITEST|^NODE_ENV$|^TEST$|^VITE_SUPABASE_/.test(k))), VITE_SUPABASE_URL_PRODUKTION: FAUX_URL, VITE_SUPABASE_KEY_PRODUKTION: FAUX_KEY, VITE_SUPABASE_URL: FAUX_URL, VITE_SUPABASE_KEY: FAUX_KEY, VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" }) });   // train 36 : proxys d'outils retirés, piège gardé, NODE_USE_ENV_PROXY=1
+  fs.writeFileSync(MARKE, "bâti sans les VITE_SUPABASE_* du conteneur\n");
 }
 
 async function sitzung(drole, { uhr = null } = {}) {
@@ -75,7 +82,7 @@ async function sitzung(drole, { uhr = null } = {}) {
 const antraegeLesen = async () => JSON.parse((await db.query("select value from public.app_state where key = 'state:antraege'")).rows[0].value);
 
 beforeAll(async () => {
-  if (!CHROME) { grund = "kein Chromium im Container"; return; }
+  gardeP015();   // REFUS avant tout build et tout navigateur (le fichier rougit, la raison est nommée)
   await bauen();
   ({ KONTEN, PASSWORT } = await import("../../../scripts/r33/boot-bank/welt.mjs"));
   ({ PgRest } = await import("../../../scripts/r33/boot-bank/pgrest.mjs"));
@@ -98,7 +105,7 @@ beforeAll(async () => {
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   APP = `http://bank.staging.localhost:${server.address().port}/`;
   const { chromium } = await import("playwright");
-  browser = await chromium.launch({ executablePath: CHROME, args: ["--headless", "--no-sandbox", "--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1"] });
+  browser = await chromium.launch({ args: ["--no-sandbox", "--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1"] });
 }, 300000);
 
 afterAll(async () => { if (browser) await browser.close(); if (server) server.close(); if (db) await db.close().catch(() => {}); });
@@ -106,6 +113,16 @@ afterAll(async () => { if (browser) await browser.close(); if (server) server.cl
 const ohne = () => { if (!browser) { console.warn("[parcours-015] übersprungen: " + grund); return true; } return false; };
 
 describe("Parcours 015 · Teamleiter · Abwesenheiten (téléphone)", () => {
+  it("garde : le dist ne porte aucune valeur VITE_SUPABASE_* du conteneur", () => {
+    expect(fs.existsSync(path.join(DIST, ".bank-ohne-container-env-prod-tot")), "dist sans la marque de ce build").toBe(true);
+    const werte = Object.entries(process.env).filter(([k, v]) => /^VITE_SUPABASE_/.test(k) && v && v.length > 3 && v !== FAUX_KEY && !(/_URL/.test(k) && istFalscheAdresse(v))).map(([, v]) => v);   // les valeurs mortes (banc-ohne-prod) ne comptent pas
+    const dateien = []; const lauf = (d) => { for (const n of fs.readdirSync(d)) { const f = path.join(d, n); if (fs.statSync(f).isDirectory()) lauf(f); else if (/\.(js|html|json|webmanifest)$/.test(n)) dateien.push(f); } };
+    lauf(DIST);
+    expect(dateien.length, "dist vide").toBeGreaterThan(0);
+    const treffer = dateien.filter((f) => { const t = fs.readFileSync(f, "utf8"); return werte.some((v) => t.includes(v)); });
+    expect(treffer, "une valeur VITE_SUPABASE_* du conteneur est dans le dist").toEqual([]);
+  });
+
   it("F7 · Abwesenheiten restée ouverte : à minuit, « Heute abwesend » passe au jour nouveau", async () => {
     if (ohne()) return;
     const { page, ctx } = await sitzung("teamleiter", { uhr: "2026-11-19T22:58:00Z" });   // 19.11.2026, 23:58 à Berlin

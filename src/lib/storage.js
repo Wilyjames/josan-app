@@ -16,7 +16,7 @@ export const istVerweigert=(fehler)=>{
   return (String(fehler&&fehler.code||"")==="42501"||/Keine Berechtigung/i.test(String(fehler&&fehler.message||""))||Number.isFinite(st)&&st>=400&&st<500&&st!==401&&st!==408&&st!==429)&&!istSitzungTot(fehler);  // ABW-REFUS-SANS-STATUT-NOMME-HORS-LIGNE : voir en fin de fichier
 };
 // Les motifs de file qui ne repartent JAMAIS seuls : ils attendent un geste (`ausstandBestaetigen`).
-// 14.10.2026, Wilfrid : « un changement doit s'appliquer en Echtzeit sans demander mon avis » — « sitzung » n'en fait plus partie : la saisie repart seule dès qu'une session est là (sa version lue voyage toujours avec elle : une collision reste retenue).
+// 14.10.2026, Proprietaire : « un changement doit s'appliquer en Echtzeit sans demander mon avis » — « sitzung » n'en fait plus partie : la saisie repart seule dès qu'une session est là (sa version lue voyage toujours avec elle : une collision reste retenue).
 const HALTEGRUENDE=new Set(["kollision","verweigert"]);const BEKANNTE_GRUENDE=new Set(["sitzung","kollision","verweigert"]);
 // ============================================================
 //  12.08 · DÉFAUT n°98 — L'APP ENTIÈRE ÉTAIT RETOMBÉE SUR LE localStorage.
@@ -678,7 +678,7 @@ function meldeSchreiben(key){
 }
 
 // ============================================================
-//  GARDE ANTI-ÉCHO (06.08, bug réel signalé par Wilfrid : « la saisie est
+//  GARDE ANTI-ÉCHO (06.08, bug réel signalé par Proprietaire : « la saisie est
 //  compromise et s'efface seule »). Chaque écriture LOCALE est horodatée ;
 //  le cycle temps réel d'App consulte kuerzlichGeschrieben() et NE recharge
 //  PAS une clé que CE client vient d'écrire — l'écho du serveur arrivait
@@ -776,7 +776,7 @@ export function setzeSchreibBeobachter(fn){ schreibBeobachter = typeof fn === "f
 //  28.09 · DÉFAUT n°460 ① — DEUX GESTES RAPPROCHÉS SUR LA MÊME CLÉ SE
 //  REFUSAIENT L'UN L'AUTRE, ET L'ÉCRAN ACCUSAIT UN APPAREIL ABSENT.
 //
-//  LE FAIT (Wilfrid, 28.09.2026) : « a peine on change quelque choses dans
+//  LE FAIT (Proprietaire, 28.09.2026) : « a peine on change quelque choses dans
 //  l app il ya ce genre d erreur ».
 //
 //  `spiegelSchreiben` (App.jsx) écrit l'état React tel quel, hors de la file
@@ -2110,7 +2110,7 @@ export async function sGetBereich(rohPraefix, von, bis) { werteKontoAngleichen()
 //
 //  Banc : src/lib/__tests__/sim5-t5-refus-muet-beim-nachsenden.test.js
 // ============================================================
-//  22.10.2026 — TROISIÈME ORDRE DE WILFRID : RIEN N'ATTEND PLUS UN OK.
+//  22.10.2026 — TROISIÈME ORDRE DE PROPRIETAIRE : RIEN N'ATTEND PLUS UN OK.
 //
 //  « on a pas besoin de bestätigen un changement ça doit se faire tout seul »
 //  (14.10) ; « je ne veux plus voir cette ligne jaune » (16.10) ; « je ne veux
@@ -2474,7 +2474,7 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
 //  24.10.2026 · LOT CORBEILLE 1424 — DEUX CORRECTIFS JUSTES, POSÉS SUR DEUX
 //  BASES QUI NE SE VOYAIENT PAS : LE SECOND N'A JAMAIS TOURNÉ.
 //
-//  LE FAIT. Le 22.10 à 10:18, Wilfrid écrit `99af3856b` (« le refus de droit
+//  LE FAIT. Le 22.10 à 10:18, Proprietaire écrit `99af3856b` (« le refus de droit
 //  va a la corbeille ») : au rejeu de la file, un refus de droit n'attend plus
 //  un geste — il part à la corbeille (`verweigertBeiseitelegen`, spure
 //  `ausstand_automatisch_beiseitegelegt`), récupérable, et le serveur qui
@@ -2486,9 +2486,9 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
 //  garde, on réessaiera », gardait `netz`, et repartait toutes les dix
 //  secondes, refusé, sans un mot. Les deux lignes se sont retrouvées à la
 //  fusion, trois lignes l'une au-dessus de l'autre. La PREMIÈRE `continue` :
-//  depuis le 23.10 12:54, la ligne de Wilfrid était DU CODE MORT.
+//  depuis le 23.10 12:54, la ligne de Proprietaire était DU CODE MORT.
 //
-//  LA MESURE. Un `throw` planté dans la ligne de Wilfrid laissait 44 bancs et
+//  LA MESURE. Un `throw` planté dans la ligne de Proprietaire laissait 44 bancs et
 //  530 essais ENTIÈREMENT VERTS — y compris son propre banc canonique
 //  (urgence-2210-nichts-wartet-auf-ok) : sa clause ④ entre par `sSet`, donc
 //  la file est déjà garée et c'est le chemin des `HALTEGRUENDE` (plus haut
@@ -2502,7 +2502,7 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
 //  Verlauf) pour une saisie que la file réglait elle-même, ce que la ronde S41
 //  interdit nommément (« l'alarme criait sur un fait qui n'avait pas eu lieu »).
 //
-//  LE RÉTABLISSEMENT, 1:1. La ligne porte maintenant le geste de Wilfrid
+//  LE RÉTABLISSEMENT, 1:1. La ligne porte maintenant le geste de Proprietaire
 //  D'ABORD, et ne retombe sur celui de SIM5 que si la mise de côté n'aboutit
 //  PAS (`korbSchreiben` rend `false` sur un disque plein, ou le pas est figé
 //  et `mitFrist` rend « offen », ou ça jette) : alors, et alors seulement,
@@ -3375,7 +3375,7 @@ export function ausstandAlsDatei(key){
 function hostKenntKonten(){try{return typeof window!=="undefined"&&!!window.storage&&typeof window.storage.kontoId==="function";}catch{return false;}}
 function kontoUnbekanntParken(e){if(!e||!hostKenntKonten()||h2Geparkt(e))return;e.grund=HALTEGRUENDE.has(e.grund)?e.grund:"kollision";e.geparkt={ursache:"konto_unbekannt",am:Date.now()};}
 function geparktKontoSignieren(e){if(e&&e.konto)return{};const k=kontoJetzt();return k?{konto:k}:{};}
-function rueckkehrGeschuetzt(e){return !!(e&&typeof e==="object"&&!e.vorab&&!h2Geparkt(e)&&!HALTEGRUENDE.has(e.grund)&&e.erw&&typeof e.erw==="object"&&e.erw.da===true&&e.erw.v!=null);}   // PR-off-c-01 (11.11.2026) : la raison de H2-ter · 1 est « sans `erw`, la valeur du collègue est écrasée sans regard » — une entrée du compte qui revient, avec la version qu'elle a lue, ni `vorab` ni déjà retenue, repart seule (Wilfrid 16.10 / 22.10 : « tout doit se faire automatiquement ») ; banc src/__tests__/l-storage-1111/off-c-01-rueckkehr-mit-erwartung-geht-allein.test.js
+function rueckkehrGeschuetzt(e){return !!(e&&typeof e==="object"&&!e.vorab&&!h2Geparkt(e)&&!HALTEGRUENDE.has(e.grund)&&e.erw&&typeof e.erw==="object"&&e.erw.da===true&&e.erw.v!=null);}   // PR-off-c-01 (11.11.2026) : la raison de H2-ter · 1 est « sans `erw`, la valeur du collègue est écrasée sans regard » — une entrée du compte qui revient, avec la version qu'elle a lue, ni `vorab` ni déjà retenue, repart seule (Proprietaire 16.10 / 22.10 : « tout doit se faire automatiquement ») ; banc src/__tests__/l-storage-1111/off-c-01-rueckkehr-mit-erwartung-geht-allein.test.js
 function kontoRueckkehrParken(e){if(!e||typeof e!=="object"||h2Geparkt(e))return e;return{...e,grund:HALTEGRUENDE.has(e.grund)?e.grund:"kollision",geparkt:{ursache:"konto_rueckkehr",am:Date.now()}};}   // H2-ter · 1 : sorties existantes (« Prüfen & senden », « Verwerfen »)
 // ------------------------------------------------------------
 //  H2-ter · 4 (supabase.js:353) — UNE PART LUE AVANT UN CHANGEMENT DE DROITS. Une saisie composée sur une PART
@@ -3429,7 +3429,7 @@ export function ausstandServerBehalten(key){
 //  11.11.2026 · LOT G 1 — L'INTERRUPTEUR. `app_config.read_from["offline_sensibel"] = "ein"`
 //  (data/backendFlag.js le pose ici à chaque lecture de la carte ; surcharge locale `v2:read_from`
 //  comme partout). Absent ou toute autre valeur : AUS — la file règle seule, à l'heure, tracé, exactement
-//  comme depuis le 22.10 (ordre de Wilfrid : « tout doit se faire automatiquement, sans qu'on ne clique
+//  comme depuis le 22.10 (ordre de Proprietaire : « tout doit se faire automatiquement, sans qu'on ne clique
 //  sur ok », banc urgence-2210-nichts-wartet-auf-ok). EIN : un champ sensible changé des deux côtés est
 //  garé et la personne choisit. Retour : retirer la valeur (relue toutes les 5 minutes) ; une entrée déjà
 //  garée reste garée jusqu'à sa décision. Runbook : docs/schalter/offline-sensibel.md

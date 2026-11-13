@@ -1083,7 +1083,7 @@ describe("LAUF 4 · banc · la famille de l'Ablage, l'identifiant en première p
 //  le dit — on n'invente pas une fiche de registre.
 describe("LAUF 4 · banc · la famille du registre de documents", () => {
   const ctx = () => ({ tag: "2026-11-28", geste: { id: "essai-reg", uhr: "2026-11-28T09:30" },
-    akteur: { profil: "master", konto: "p-rolle-master", name: "Wilfrid Nya", drole: "master", maId: null } });
+    akteur: { profil: "master", konto: "p-rolle-master", name: "Proprietaire", drole: "master", maId: null } });
   // (tor, nom du premier argument) — tel que la signature le nomme.
   const PORTES = [
     ["dokumentregisterRepository.ablegen", "fiche"],
@@ -1116,7 +1116,7 @@ describe("LAUF 4 · banc · la famille du registre de documents", () => {
     const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
     for (const [tor, nom] of PORTES) {
       const v = valeur(nom);
-      const r = await argumenteBauen(tor, { [nom]: v, von: "Wilfrid Nya",
+      const r = await argumenteBauen(tor, { [nom]: v, von: "Proprietaire",
         basis: { art: "rest", tabelle: "app_state", methode: "PATCH" } }, ctx());
       expect(r.modus, tor).toBe("adaptateur");
       expect(r.args, tor).toHaveLength(2);
@@ -1131,7 +1131,7 @@ describe("LAUF 4 · banc · la famille du registre de documents", () => {
     // `vorschlagBestaetigen(id, { von, jetzt })` : pas de `grund`, même si le
     // geste en écrit un — la porte ne le nomme pas.
     const b = await argumenteBauen("dokumentregisterZeigerRepository.vorschlagBestaetigen",
-      { id: "z1", von: "Wilfrid Nya", jetzt: "2026-12-04T09:00:00.000Z", grund: "ignoré" }, ctx());
+      { id: "z1", von: "Proprietaire", jetzt: "2026-12-04T09:00:00.000Z", grund: "ignoré" }, ctx());
     expect(Object.keys(b.args[1]).sort()).toEqual(["jetzt", "von"]);
     // `vorschlagVerwerfen(id, { von, jetzt, grund })` : les trois.
     const v = await argumenteBauen("dokumentregisterZeigerRepository.vorschlagVerwerfen",
@@ -1146,20 +1146,20 @@ describe("LAUF 4 · banc · la famille du registre de documents", () => {
     // joueur à l'heure du geste. Lui fabriquer un horodatage, ce serait le
     // banc qui daterait l'acte à la place de la maison.
     const r = await argumenteBauen("dokumentregisterZeigerRepository.zeigerSchliessen",
-      { id: "z1", von: "Wilfrid Nya" }, ctx());
+      { id: "z1", von: "Proprietaire" }, ctx());
     expect("jetzt" in r.args[1]).toBe(false);
-    expect(r.args[1].von).toBe("Wilfrid Nya");
+    expect(r.args[1].von).toBe("Proprietaire");
   });
 
   it("④ `von` vient du geste, ou de la session quand il se tait", async () => {
     const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
     const r = await argumenteBauen("dokumentregisterZeigerRepository.zeigerSchliessen", { id: "z1" }, ctx());
-    expect(r.args[1].von).toBe("Wilfrid Nya");
+    expect(r.args[1].von).toBe("Proprietaire");
   });
 
   it("⑤ un geste qui ne porte pas son premier argument est INJOUABLE, et le NOMME", async () => {
     const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
-    const r = await argumenteBauen("dokumentregisterRepository.ablegen", { von: "Wilfrid Nya" }, ctx());
+    const r = await argumenteBauen("dokumentregisterRepository.ablegen", { von: "Proprietaire" }, ctx());
     expect(r.unspielbar).toMatch(/ne nomme aucun/);
     expect(r.unspielbar).toMatch(/fiche/);
     expect(r.monde).toBeUndefined();
@@ -1681,8 +1681,8 @@ describe("LAUF 4 · banc · les fichiers d'un chantier", () => {
     const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
     // Témoin : la généralisation de la fabrique n'a pas déplacé `von`.
     const r = await argumenteBauen("dokumentregisterRepository.ablegen",
-      { fiche: { wurzel: "dr:q:re:RE-1" } }, ctx("master", "Wilfrid Nya"));
-    expect(r.args[1].von).toBe("Wilfrid Nya");
+      { fiche: { wurzel: "dr:q:re:RE-1" } }, ctx("master", "Proprietaire"));
+    expect(r.args[1].von).toBe("Proprietaire");
     expect(r.args[1].drole).toBeUndefined();
   });
 
@@ -1776,7 +1776,7 @@ describe("LAUF 4 · banc · la conduite des chantiers", () => {
 //  `felder`) — d'où `huelle`, et la porte n'en sait rien.
 describe("LAUF 4 · banc · les huit dernières familles du relevé", () => {
   const ctx = () => ({ tag: "2026-11-28", geste: { id: "essai-m7", uhr: "2026-11-28T10:00" },
-    akteur: { profil: "master", konto: "p-rolle-master", name: "Wilfrid Nya",
+    akteur: { profil: "master", konto: "p-rolle-master", name: "Proprietaire",
       drole: "master", maId: null } });
 
   it("⓪ les onze portes ont leur entrée, et plus aucune porte MESURÉE du relevé n'en manque", async () => {
@@ -1795,7 +1795,7 @@ describe("LAUF 4 · banc · les huit dernières familles du relevé", () => {
     const r = await argumenteBauen("aktenRepository.setzen",
       { register: { eintraege: [] }, optionen: { drole: "master", grund: "consolidation" } }, ctx());
     expect(r.args).toEqual([{ eintraege: [] },
-      { drole: "master", schreibRechte: undefined, akteur: "Wilfrid Nya", grund: "consolidation" }]);
+      { drole: "master", schreibRechte: undefined, akteur: "Proprietaire", grund: "consolidation" }]);
     const v = await argumenteBauen("projekteRepository.varianteSpeichern",
       { projektId: "p1", felder: { option: "plan", grund: "", ergebnis: "machbar" },
         akteur: "Anne Vogel" }, ctx());
@@ -1812,7 +1812,7 @@ describe("LAUF 4 · banc · les huit dernières familles du relevé", () => {
     expect(r.args[0]).toEqual({ gruppe, kunde: "DB InfraGO · RB Mitte",
       jetzt: "2026-11-28T10:00:00.000Z" });
     expect(r.args[1].drole).toBe("master");
-    expect(r.args[1].akteur).toBe("Wilfrid Nya");
+    expect(r.args[1].akteur).toBe("Proprietaire");
   });
 
   it("③ `varianteAnnehmen` : CINQ positions, deux déstructurées — la plus chargée du relevé", async () => {
@@ -1857,7 +1857,7 @@ describe("LAUF 4 · banc · les huit dernières familles du relevé", () => {
     const sansMaison = await argumenteBauen("unterkunft.problemMelden",
       { text: "Kein Schlüssel für die Haustür." }, ctx());
     expect(sansMaison.args[0].unterkunftId).toBeNull();
-    expect(sansMaison.args[1]).toBe("Wilfrid Nya");
+    expect(sansMaison.args[1]).toBe("Proprietaire");
     // Mais un signalement SANS TEXTE n'est pas un signalement : c'est le seul
     // champ que la porte exige (repository.js:2041).
     const muet = await argumenteBauen("unterkunft.problemMelden", { unterkunftId: "vt2609-uk-01" }, ctx());
@@ -2502,7 +2502,7 @@ describe("LAUF 4 · banc · la déclaration lue au fichier refuse de deviner", (
     const { torAufloesen } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
     return { tag: "2026-11-27", geste: { id: "essai-devine", uhr: "2026-11-27T09:00" },
       tor: await torAufloesen(torName),
-      akteur: { profil: "master", konto: "p-rolle-master", name: "Wilfrid Nya",
+      akteur: { profil: "master", konto: "p-rolle-master", name: "Proprietaire",
         drole: "master", maId: null } };
   };
 
@@ -2544,7 +2544,7 @@ describe("LAUF 4 · banc · la déclaration lue au fichier refuse de deviner", (
     const ok = await argumenteBauen("projekteRepository.katalogSetzen",
       { kunde: "AVG Karlsruhe", code: "250", preis: 62.5 }, c);
     expect(ok.modus).toBe("signature");
-    expect(ok.args).toEqual(["AVG Karlsruhe", "250", 62.5, "Wilfrid Nya"]);
+    expect(ok.args).toEqual(["AVG Karlsruhe", "250", 62.5, "Proprietaire"]);
   });
 });
 
@@ -3058,7 +3058,7 @@ describe("les refus d'OUTIL · trois formes, trois réponses", () => {
 
   it("une PROSE là où un tableau va rend un injouable qui NOMME, et ne balaye rien", async () => {
     const b = await bauen("baustelleCascade.verwaisteBaustellendatenBereinigen",
-      { weeks: "props.data?.weeks — les semaines ACTUELLEMENT CHARGÉES par l'écran", wer: "Wilfrid Nya" });
+      { weeks: "props.data?.weeks — les semaines ACTUELLEMENT CHARGÉES par l'écran", wer: "Proprietaire" });
     expect(b.unspielbar).toBeTruthy();
     expect(b.args).toBeUndefined();
     // Le motif doit rappeler POURQUOI le banc ne choisit pas : ce geste efface.
