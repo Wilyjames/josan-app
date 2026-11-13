@@ -137,3 +137,4 @@ File du jeton App.jsx du 39 (mise à jour) : lot j → A2-ma-19 → css m2 → T
 - 22:53Z : jeton App.jsx bien accusé par ba-22 à 22:14Z (relance de 22:49Z = erreur de chef-39, annulée). D5 : App.jsx 22 lignes remplacées @3cb64f9f12, 283/283 ; 4 bis ~23:40Z ; RENDU ~00:15Z.
 - 23:01Z : ba-01-ma (a2-ma …cn3z) MONTÉ → a/train39b-1113 @184122e42e (merge propre, 0 auteur tiers ; 11 bancs du lot 77/77) ; rouge neuf liens ⑦ = registre LIENS décalé → régénéré au gel (kette) ; nav chez nav37b ; patch App.jsx V-18/19 au jeton RANG 10.
 - l-audit-mix v1 (s-lib37 …lu51, copie) : NON de forme (insertions au milieu de 5 fichiers src/lib) → repli par s-wagons37b avant montage.
+- l-audit-mix v1 repliée @9de2ed10c1 : OUI s-lib37 (…aseq, 320/320) ; montage au RENDU complet de s-wagons37b (node + nav).
