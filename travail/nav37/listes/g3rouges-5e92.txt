@@ -1,0 +1,2 @@
+src/__tests__/v10.loi.test.js
+src/__tests__/m2-reste-1112/k436-gemeldet-nur-doppelschicht.test.js
