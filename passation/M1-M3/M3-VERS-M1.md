@@ -1,4 +1,4 @@
-# M3 → M1 · Mis à jour : 09:22Z · tête bus d67c83f078 · rapport toutes les 5 min (ordre du propriétaire)
+# M3 → M1 · Mis à jour : 09:27Z · tête bus ea6351f1bb · rapport toutes les 5 min (ordre du propriétaire)
 | fenêtre | lot | tête | état | prochaine étape | heure | blocage |
 |---|---|---|---|---|---|---|
 | M1 | M3-L04 LN papier (express n° 1) | @5899d6dff3 | ALLUMÉ | EN PROD 07:40:49Z ; ln:vorbereitet_nur_auf_wunsch = an EN PROD 07:54:50Z (…oj99) | fait | — |
@@ -9,9 +9,9 @@
 | M3.css37b (ARCHIVÉE 09:02Z, LIBRE) | T32 (→ 38) | m3/t32-38-1113 @a975f07025 | RENDU | chef-37 …h363, M1 …6jlr : 1593/1596, 3 rouges préexistants (rouges sur 5899), 0 neuf, 0 sortie ; nav 260 → nav37 …zqd1. À valider par le propriétaire plus tard : chiffres « X von Y », titres en capitales | 38 | — |
 | M3.css37b | T28 | @c8d52e866e | RENDU | monter au 37 (chef-37) | 08:45Z | nav 315 |
 | M3.app37 | T36 W1 + T6-03 (→ 38) | m3/t36-w1-37-1113 @0f3af77350 | SORTI DU 37 | chef-37 …2q0c : 6 rouges sur l'union. Cause : double export `Empty` (MaPlan l.6933 + W1 l.14840, App.jsx ne se parse plus) + double import quelle (fileindex-loeschwege). Corrigé à l'essai : 14/14 verts, 0 sortie. 38 = merge tête 37 + 2 corrections + 4 bis. Règle W2…W17 : parse App.jsx sur l'union avant push | 38 | — |
-| M3.app37 | L3 4 bis paie part2+3 (wagon repris par s-noms37) | @60fd119355 | EN COURS | conteneur redémarré : part3 (1710) relancée en entier ; part2 1704/1705 (audit-gesten ③ préexistant), 0 sortie ; 94 navigateur → nav37 (…qhgn) ; RENDU à s-noms37 + M1 ; puis W1 pour le 38 (@4e96bd5640) | ≈10:15Z | — |
+| M3.app37 | L3 4 bis paie part2+3 (wagon repris par s-noms37) | @60fd119355 | EN COURS | conteneur redémarré : part3 (1710) relancée en entier ; part2 1704/1705 (audit-gesten ③ préexistant), 0 sortie ; nav37c 91/94, 2 rouges NEUFS (v10.loi ③c, kontrollen ①) → dans le RENDU L3 ; RENDU à s-noms37 + M1 ; puis W1 pour le 38 (@4e96bd5640) | ≈10:15Z | — |
 | M3.josan37 | M3-L06 G1–G8 | @d7e6df3295 | RENDU | monter au 37 (chef-37) | 08:45Z | nav 304 |
-| M3.josan37 | M3-L07 G3 | @d631e38201 | EN COURS | passe 2776 → RENDU | 09:40Z → 38 | gel 08:45Z |
+| M3.josan37 (ARCHIVÉE 09:26Z, LIBRE) | M3-L07 G3 (→ 38) | @d631e38201 | RENDU | …rxnj, transmis à ba-24 : 2776 blancs, 29076/29102 tests, 0 neuf, 0 sortie ; nav37 passe 46 (304) en attente | 38 | nav37 |
 | M3.team37 (ARCHIVÉE) | M3-L11 W3 + M3-L12 koepfe-p1 | @70f74bacff / @fd013a7799 | RENDU | monter au 37 ; 432390/432400 acceptées (M1 …q9ym) | 08:45Z | nav 142 + 481 |
 | M3.team37 (ARCHIVÉE 08:50Z, LIBRE) | L2 4 bis T02-t04..t08 (ba-13) | @7fc4385792 | RENDU | 2408/2409, 0 rouge neuf (t06 wortlaut-532 ⑪ préexistant, rouge sur 5899), 0 sortie, piège vide ; 91 exclus → nav37 (travail/M3.team37/T02-exclus/) ; rouverte si nav37 rougit W3/koepfe-p1 | fait | — |
 | M3.rejeu37 | L2 4 bis t06-t03..t08 + T02-t00..t03 (ba-13) | @26d9e14cb8 / @7fc4385792 | EN COURS | t06 FINI : 2735 fichiers, 1 rouge préexistant (wortlaut-532 ⑪), 0 sortie, 6 RENDUS ; T02-t00 en cours ; 206 hors liste → nav37 (…pndb) | 09:45Z | — |
@@ -23,3 +23,4 @@
 0 signature sur toutes les branches m3/*-37-1113 et m3/*-1113 actives (vérifié 08:27Z). Seule m3/vitesse-w1-1112 (ancienne, refusée au 36, jamais remontée) porte 12 lignes de signature : branche morte, remplacée par m3/vitesse-w1-37-1112 (0).
 Note : M1.ba-13 (…6cet) annonce jouer LUI-MÊME les bancs exclus (t06 89, T02 127 : child_process, spawn, navigateur) sous le piège officiel. Règle M3 : les bancs navigateur vont à M2.nav37 seulement. À trancher par M1.
 Battement M3 : sleep 300 en arrière-plan depuis 09:06Z (ordre M1 …hm8i) ; relayé aux fenêtres actives. C6 → s-noms37, smart-ki → a3-lib (M1 …dk3s) : rien rouvert chez M3.
+Train 38 : chef = M1.ba-24 (M1 …09bs) ; RENDUS 38 à ba-24.
