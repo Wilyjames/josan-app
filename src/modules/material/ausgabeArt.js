@@ -20,7 +20,8 @@ import { schalterAn } from "../../data/backendFlag.js";
 import { clean } from "../../lib/format.js";
 
 export const AUSGABE_ABLAGE_FOTO_SCHALTER = "material:ausgabe_ablage_foto";
-export const UEBERGABE = Object.freeze({ PERSOENLICH: "persoenlich", ABGELEGT: "abgelegt" });
+import { UEBERGABE, uebergabeWort } from "./ausgabeArtWort.js";
+export { UEBERGABE, uebergabeWort };
 export const UEBERGABEN = Object.freeze([UEBERGABE.PERSOENLICH, UEBERGABE.ABGELEGT]);
 export const ORT_MAX = 80;
 
@@ -54,12 +55,4 @@ export function uebergabePruefen({ typ = null, uebergabe = null, ablageOrt = nul
   else if (ueb === UEBERGABE.ABGELEGT && !ort) fehler = "Ablageort fehlt (z. B. Container, Baustelle, Fahrzeug)";
   else if (ueb === UEBERGABE.ABGELEGT && !clean(fotoId)) fehler = "Foto des Ablageorts ist Pflicht";
   return { ueb, ort, fehler };
-}
-
-/** Das Wort des Verlaufs ; null bei Bewegungen ohne dieses Feld (alte Zeilen). */
-export function uebergabeWort(b) {
-  if (!b) return null;
-  if (b.uebergabe === UEBERGABE.ABGELEGT) return "📍 Abgelegt: " + (clean(b.ablageOrt) || "—");
-  if (b.uebergabe === UEBERGABE.PERSOENLICH) return "🤝 Persönlich übergeben";
-  return null;
 }

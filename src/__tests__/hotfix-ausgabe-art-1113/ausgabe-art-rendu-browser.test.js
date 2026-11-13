@@ -11,7 +11,7 @@
 //   ① Material › Übersicht › Baustelle › « ↗ Ausgabe » › Empfänger › « ↗ Ausgeben » : le CHOIX (deux options) ;
 //   ② « An einem Ort abgelegt (mit Foto) » : Ablageort + Foto, bouton « Ablage buchen » fermé, motif ⚠️ ;
 //   ③ lieu « Container 3 » + photo : bouton ouvert ;
-//   ④ « Ablage buchen » : la ligne écrite (uebergabe abgelegt, depot, ablageOrt, fotoId) ; Journal : « 📍 Abgelegt: Container 3 ».
+//   ④ « Ablage buchen » : la ligne écrite (uebergabe abgelegt, depot, ablageOrt, fotoId) ; MATERIAL-VERLAUF : « 📍 Abgelegt: Container 3 ».
 //  Mesures : aucun défilement de côté ; on ne clique JAMAIS un bouton désactivé.
 //  Captures : RENDU_DIR=<dossier> → ausgabe-<n>-<rolle>-<breite>-<theme>.png. DONNÉES INVENTÉES.
 // ============================================================
@@ -238,14 +238,20 @@ describe("hotfix Ausgabe-Art 13.11 — rendu (Admin et Material-Manager)", () =>
         expect(nach.length).toBe(vor + 1);
         expect(nach[nach.length - 1]).toMatchObject({ uebergabe: "abgelegt", uebergabeArt: "depot", ablageOrt: "Container 3" });
         expect(String(nach[nach.length - 1].fotoId || "")).not.toBe("");
-        const journal = page.locator('[data-anker="material.verfolgung-tab-journal"]');
-        if (await journal.count()) {
-          await journal.first().click(); await warten(2000);
-          const chip = page.locator('[data-anker="material-verlauf-uebergabe"]', { hasText: "Abgelegt: Container 3" });
-          if (await chip.count()) await chip.first().scrollIntoViewIfNeeded().catch(() => {});
-          expect(await bild(page, k(4), breite, theme)).toBeLessThanOrEqual(breite);
-          expect(await chip.count()).toBeGreaterThan(0);
+        // ④ le MATERIAL-VERLAUF (Material › QR-Verfolgung & Verlauf › « Verlauf », App.jsx seg « verlauf ») :
+        //    colonne « Dokumentation » = « 📍 Abgelegt: Container 3 » (nav37 13.11, défaut 1 : le Journal n'était pas ce chemin).
+        const verlaufKnopf = page.locator('button[data-gruppe="verfolgung"]', { hasText: /^\s*Verlauf\s*$/ }).locator("visible=true");
+        if (!(await verlaufKnopf.count())) {
+          const bereich = page.locator("button, a", { hasText: "QR-Verfolgung & Verlauf" }).locator("visible=true");
+          if (await bereich.count()) { await bereich.first().click(); await warten(1500); }
         }
+        await verlaufKnopf.first().click();
+        await warten(2000);
+        const doku = page.getByText("📍 Abgelegt: Container 3").locator("visible=true");
+        await doku.first().waitFor({ timeout: 30000 });
+        await doku.first().scrollIntoViewIfNeeded().catch(() => {});
+        expect(await bild(page, k(4), breite, theme)).toBeLessThanOrEqual(breite);
+        expect(await doku.count()).toBeGreaterThan(0);
       } finally { await ctx.close(); }
     }, 600000);
   }

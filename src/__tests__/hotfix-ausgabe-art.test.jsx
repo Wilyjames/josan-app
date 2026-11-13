@@ -30,6 +30,7 @@ import {
   AUSGABE_ABLAGE_FOTO_SCHALTER, ausgabeAblageFotoAn, UEBERGABE, uebergabeFelder, ablageFehler, uebergabeWort,
 } from "../modules/material/ausgabeArt.js";
 import AusgabeArtWahl from "../modules/material/components/AusgabeArtWahl.jsx";
+import { materialDokumentVerlauf } from "../modules/material/logic.js";
 
 const QUELLE = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 
@@ -78,6 +79,10 @@ describe("② le choix en deux options", () => {
     const ok = renderToStaticMarkup(createElement(AusgabeArtWahl, { ...props, stufe: "abgelegt", ort: "Container", fotoName: "a.jpg", fehler: null }));
     expect(ok).not.toMatch(/data-anker="material-ausgabe-ablage-buchen"[^>]*disabled=""/);
     expect(ok).toContain("a.jpg");
+    expect(ok.split("a.jpg").length - 1).toBe(1);
+    expect(ok).toMatch(/<label class="btn-ghost"[^>]*>📷/);
+    expect(ok).toMatch(/type="file"[^>]*style="position:absolute;width:1px;height:1px;opacity:0/);
+    expect(ok).not.toMatch(/placeholder="z\. B\. Container, Baustelle, Fahrzeug"/);
   });
 });
 
@@ -153,8 +158,18 @@ describe("⑥ l'écran et le Verlauf (câblage)", () => {
     expect(src).toMatch(/prepFile\(/);
     expect(src).toMatch(/saveFile\(/);
   });
-  it("le Verlauf montre la manière et le lieu", () => {
+  it("le Journal montre la manière et le lieu", () => {
     const v = QUELLE("../modules/material/components/MaterialVerfolgung.jsx");
     expect(v).toMatch(/uebergabeWort\(b\)/);
+  });
+  it("le MATERIAL-VERLAUF (colonne Dokumentation) montre la manière et le lieu ; une ligne d'avant ne change pas (nav37 13.11, défaut 1)", () => {
+    const zeilen = materialDokumentVerlauf([], { inventar: [{ id: "a", name: "Gitter" }], bewegungen: [
+      { id: "b1", artikelId: "a", typ: "ausgabe", menge: 2, baustelle: "S", empfaenger: "T", uebergabe: "abgelegt", uebergabeArt: "depot", ablageOrt: "Container 3", fotoId: "f", ts: "2026-11-13T10:00:00.000Z" },
+      { id: "b2", artikelId: "a", typ: "ausgabe", menge: 1, baustelle: "S", empfaenger: "T", uebergabe: "persoenlich", uebergabeArt: "direkt", ts: "2026-11-13T09:00:00.000Z" },
+      { id: "b3", artikelId: "a", typ: "ausgabe", menge: 1, baustelle: "S", empfaenger: "T", uebergabeArt: "direkt", ts: "2026-11-13T08:00:00.000Z" }] });
+    const je = Object.fromEntries(zeilen.filter((z) => z.quelle !== "planung").map((z) => [z.id, z.dokumentation]));
+    expect(je.b1).toBe("📍 Abgelegt: Container 3");
+    expect(je.b2).toBe("🤝 Persönlich übergeben");
+    expect(je.b3).toBe(null);
   });
 });
