@@ -4,10 +4,9 @@ Liste md5 : d05fb50d. Lots de 225.
 
 | lot | fichiers | tests | verts | rouges | sortantes | md5 lot |
 |---|---|---|---|---|---|---|
-## g004-0	g004-0 prévus 225 joués 225 manquants 0 | tests 2291 verts 2291 rouges 0 ignorés 0	tentatives sortantes : 0
---	## g004-1	g004-1 prévus 225 joués 225 manquants 0 | tests 2883 verts 2883 rouges 0 ignorés 0
-tentatives sortantes : 0	--	## g004-2
-g004-2 prévus 225 joués 225 manquants 0 | tests 2130 verts 2130 rouges 0 ignorés 0	tentatives sortantes : 0	--
-## g004-3	g004-3 prévus 221 joués 221 manquants 0 | tests 1864 verts 1864 rouges 0 ignorés 0	tentatives sortantes : 0
+| g004-0 | 225/225 | 2291 | 2291 | 0 | 0 | 92c7b77d |
+| g004-1 | 225/225 | 2883 | 2883 | 0 | 0 | c6c6eaae |
+| g004-2 | 225/225 | 2130 | 2130 | 0 | 0 | 7ad2137d |
+| g004-3 | 221/221 | 1864 | 1864 | 0 | 0 | 1dc79685 |
 
 Aucun rouge, aucun manquant, aucun ignoré. Rien à rejouer.

@@ -4,10 +4,9 @@ Liste md5 : 5e90c425. Lots de 225.
 
 | lot | fichiers | tests | verts | rouges | sortantes | md5 lot |
 |---|---|---|---|---|---|---|
-## g005-0	g005-0 prévus 225 joués 225 manquants 0 | tests 1987 verts 1987 rouges 0 ignorés 0	tentatives sortantes : 0
---	## g005-1	g005-1 prévus 225 joués 225 manquants 0 | tests 2149 verts 2149 rouges 0 ignorés 0
-tentatives sortantes : 0	--	## g005-2
-g005-2 prévus 225 joués 225 manquants 0 | tests 2130 verts 2130 rouges 0 ignorés 0	tentatives sortantes : 0	--
-## g005-3	g005-3 prévus 115 joués 115 manquants 0 | tests 1242 verts 1242 rouges 0 ignorés 0	tentatives sortantes : 0
+| g005-0 | 225/225 | 1987 | 1987 | 0 | 0 | 4cf73f54 |
+| g005-1 | 225/225 | 2149 | 2149 | 0 | 0 | 3e9c964c |
+| g005-2 | 225/225 | 2130 | 2130 | 0 | 0 | 6da116fe |
+| g005-3 | 115/115 | 1242 | 1242 | 0 | 0 | e6280abb |
 
 Aucun rouge, aucun manquant, aucun ignoré. Rien à rejouer.
