@@ -10,9 +10,10 @@ Ordre : M4 …knqu (transfert, vague 1) ; règle …j60a : le clone attend le PA
 | 3 | M2.a2-durch | session_013TyqLF2gVyK2FXR5T5ThGm | m2/a2-durch-ki-1113 | 20:19Z | | | lancé |
 | 4 | M2.chef-serveur-2 | session_013TyqLGgdoXnULGyYGNtDv9 | m4/hotfix-perf-index-1113 | 20:19Z | | | lancé |
 | 5 | M1.a2-ma | session_013TyqLE5XdJocH4h32qgttN | m1/a2-ma-fix-1113 | 20:19Z | | | lancé |
+| 6 | M2.s-droits37 | session_013TyqLEQCXJoHNh3C4ysApw | m2/s-koord-d3-39-1113 | 20:20Z | | | lancé |
 
 ## En attente de FICHE PRÊTE (vague 1)
-M1.allumage, M2.s-droits37, M2.a2-droits, M1.ba-22, M1.ba-18, M1.a3-sql, M2.s-noms37, M1.a3-lib, M4.r-paie-39, M2.s-maplan37.
+M1.allumage, M2.a2-droits, M1.ba-22, M1.ba-18, M1.a3-sql, M2.s-noms37, M1.a3-lib, M4.r-paie-39, M2.s-maplan37.
 ## Fiche prête, pas encore cloné
 M2.s-wagons37b @5963b21cbd (m2/verw-c-38-1113) : question posée à M4 (…eqk9).
 ## Compte des places

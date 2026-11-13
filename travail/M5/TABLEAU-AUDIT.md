@@ -1,0 +1,96 @@
+# TABLEAU DE L'AUDIT — trains 1 à 37 → prod (tenu par M5, adjoint de M4)
+Mise à jour : 13.11 20:22Z (v1). Prochaine : à chaque battement (12 min).
+Sources : travail/M4/AUDIT-TRAIN1-37.md, travail/chef-38/REPARTITION-AUDIT-38-39.md (verdict M4 …j6hw), travail/chef-39/PLAN-39.md (verdicts M4 …yoda, …h0qw), travail/M1.allumage/PROGRAMME-COMPLET.md, registre/jetons.md.
+Repères : prod = coord/train-ecrans-5 @4c2d28014c (20:08Z). Train 38 = a/train38-1113, gel 21:30Z (chef M1.ba-24). Train 39 = a/train39-1113, créée au gel du 38 (chef M2.chef-37).
+Les têtes de cette v1 viennent des documents ; M5 les confirme par ls-remote à chaque RENDU (colonne « état » : « tête vue » quand c'est fait).
+
+Lecture des colonnes : décision = pris / laissé / clos (M4) · manque : rep = reprise, mig = OUI A.mig, 4b = 4 bis (lecteurs complets), nav = banc navigateur + contrôle visuel, jeton = App.jsx / styles.js / roles.js / src/lib, accord = phrase du propriétaire.
+
+## En bref (pour le propriétaire)
+- 26 oubliés (D) : 3 clos ou déjà en prod (D2, D7, D10), 1 à vérifier seulement (D12), 6 au train 38, 13 au train 39, 3 hors train (D6, D8 : gestes de M4 seul ; D26 en partie).
+- 8 « jamais tranchés » (E) : 4 hors train chez M4 (E1 à E4), 3 au 39 (E5, E7, reste de E8), 1 acte du propriétaire (E6).
+- Interrupteurs (F) : lot L1 allumé en prod à 20:12Z (3 clés). Restent L2 (affichage), L3 (serveur), L4 (droits), L5 (paie).
+- Abandonnés (G) : chaque ligne est tranchée « pris » ou « laissé » avec sa raison ; rien n'est laissé sans raison écrite.
+- Rien n'est sans train, sauf ce qui est un geste de M4 seul (données, staging, allumage).
+
+## D — oubliés
+| # | item | décision M4 | train | porteur | tête | manque | état |
+|---|---|---|---|---|---|---|---|
+| D1 | lohn-mineurs (paie, accepté le 07.11) | pris, ÉTEINT (clé lohn:mineurs_0711) | 39 (V2) | M3.paieA39 ; L-D7 v2 (433000) : M4.r-paie-39 | origin/coord/lohn-mineurs (15 commits) | rep, jetons App.jsx (5 lignes) + src/lib (vertrag, lohn, geld, kvEigen), mig L-D7, 4b, nav | en cours, pas rendu |
+| D2 | restes audit paie (L-M17, L-M7/M12, L-B2) | clos : déjà en prod (trains 24/25) ; on monte le banc témoin | 39 (V1) | M3.paieB39 | m3/d2-temoin-39-1113 @f9f40c20b9 | montage du banc ; E6 reste ouvert | banc 7/7 |
+| D3 | R3 koord / T1 (droit majeur) | pris, sous AUS koordination:aufgaben_garde | 39 (V3) | M2.s-droits37 (clone M5 lancé 20:20Z) | m2/s-koord-d3-39-1113 @5b5c6d0fff | 4b en cours (k00 fait), 271 nav chez nav37b, relecture SQL A.mig (432920, OUI tnt3) | 22/22 ciblés |
+| D4 | rueckzahlung-garde | pris, sous AUS | 39 (V3) | M2.a2-droits | @d914a88907 (432930) | 4b, mig, nav | en cours |
+| D5 | ma-erreichbarkeit client | pris, sous AUS mae:client | 39 (V4) | M1.ba-22 + M1.ba-18 | m1/ba-22-d5-39-1113 @0c92882c7c ; serveur 432940, 432950 | jeton App.jsx (rang 5), src/lib backup.js, s-lib37, 4b, nav | conditions …auih remplies |
+| D6 | R7 ist-maid (112/640 cases sans maId) | pris, hors train | hors train (V5) | M4 (outil de données) | origin/coord/ist-maid-r7* | staging puis prod, par M4 seul | pas commencé |
+| D7 | aktueller_mitarbeiter_id | CLOS (lecture prod unique de M4, 19:50Z : 3 = 3 sur 48) | — | M1.ba-18 | banc 6/6 sur le 38 | rien | clos |
+| D8 | bascule zuweisungen → schicht_zeilen | pris, hors train | hors train (V5) | M4 + A.mig | — | plan écrit, staging d'abord | pas commencé |
+| D9 | stat-mineurs Kosten/Erlös je MA-Stunde | pris | 39 (V1) | M1.ba-18 | m1/ba-18-d7-d9-1113 @fce614a889 | 4b 3851 en cours, nav 214 chez nav37 | banc 4/4 |
+| D10 | MaStundenV5 + MJ-D1/D3 | clos : couvert par MA-DESIGN-2 (en prod) ; on monte le banc | 39 (V1) | M1.a3-sql | m1/d10-stunden-v5-1113 @0a613eb054 | nav 179 chez nav37b | node 906/906 |
+| D11 | mineurs acceptés (7 reprises) | pris | 39 (V1 ; ZF-m1/2/3/5 en V2) | M2.chef-37 (clone M5 lancé 20:18Z) | m2/d11-39-1113 @17bd42136e | 4b à la tête du 39 ; css m2 : jeton App.jsx (rang 3) ; ZF : src/lib lnw.js | 223/223 |
+| D12 | rouges-charge 3/4 | vérification seule | 38 (au gel) | M1.ba-24 | m2/charge-rouges-1112 (train 35) | suite entière du gel | à vérifier 21:30Z |
+| D13 | décisions Lohn A–G (7 clés) | pris, ÉTEINT | 39 (V2) | M3.app37 | origin/m2/lohn-entscheide-1111 @f430fb0cae | rep, 4b, nav | pas rendu |
+| D14 | l-audit-lohn lots 1/2/3 | pris | 39 (V2) | M4.r-paie-39 | @bdba06a317 / 22c04da55e / 1128782475 | rep, 4b, nav | en cours |
+| D15 | paquet s-lohn04 / ba-03 | pris : C6 au 38 ; paie 3 au 38 si jetons, sinon 39 ; le reste au 39 | 38 + 39 (V2) | M3.app37 | C6 m3/paie-38-c6-1113 @1a0ad48e04 ; reste : 7 têtes (PLAN-39) | C6 : 199 nav ; reste : mig neuves, src/lib (echtzeitKarte.js, woche.js), 4b, nav | C6 accepté |
+| D16 | Verwaltung AV-02 / AD-2 / AD-3 | pris | 38 (wagon 16) | M3.lnp3 | m3/av02-38-1113 | 4b, nav ; verdict M4 attendu : AV-02 en double avec p046 (…v6af) | en cours |
+| D17 | T18 sauvegardes SQL | clos pour l'audit : déjà monté au 38 (432690/700/710) | 38 | M1.ba-24 | m1/ba-24-t18w-38-1113 @41f042a2c2 | — | monté |
+| D18 | T48 Bautagebuch v2 (→ 432760) | pris | 38 si rendu avant 21:00Z, sinon 39 | M3.rech | @5eb5aae7b2 (audit) | 4b, nav | à confirmer à 21:00Z |
+| D19 | T03 v2 Unterkunft (432590) | pris | 38 | M1.ba-18 | @71c384c88f | jeton src/lib backup.js (après gf38), 515 nav | node 7270/7270 |
+| D20 | purge 432380 / austritt 432360 / Notiz 432410 / maregel | pris | 38 : austritt → 432780, Notiz → 432910, torWache 432530 ; purge → 432790 : 38 si avant 21:00Z, sinon 39 | M2.a2-droits ; M1.ba-24 ; M2.s-maplan37 ; M3.rech | Notiz @86009df0b3 | austritt : 4b ; torWache : nav ; purge : 4b | en cours |
+| D21 | A2-sql mineures ; a2-partiels 06 ; A2-ma-19 | A2-sql : pris (38, 432800…) ; a2-partiels : DOUBLON prouvé ; A2-ma-19 : pris sous AUS zeiten:ist_offen_bis_antwort | 38 + 39 (V1) | M3.lnp3 ; M1.a2-ma (clone M5 lancé 20:19Z) | A2-ma-19 : m1/a2-ma-fix-1113 @83b62c0d26 | A2-ma-19 : jeton App.jsx (rang 2), 4b (s-noms37), nav (nav37, ~21:45Z) | en cours |
+| D22 | T10 Kaution / T28 / T05 / T45 / a2-plan-14 | T10, T28, T05 : pris ; T45 : LAISSÉ (« ne pas livrer », le vrai wagon est en prod) | T10 : 38 si avant 21:00Z ; T28 : 38 ; T05 : 39 (V1) | M1.ba-22 ; M3.css37b ; M1.ba-21 | T10 @6d79a7e2e7 ; T28 @13bacaf384 ; T05 @2fc7d0d5d7 | T10 : 4b + nav ; T28 : 259 nav ; T05 : jeton App.jsx (rang 4), 4b, nav | en cours |
+| D23 | ba-05 w2 (K-01, R-02) ; ba-05-material | w2 : pris ; material : clos (déjà remplacé, 3 clés AUS à allumer) | 39 (V1) ; allumage hors train | M3.rech ; M4 + M1.allumage | m3/ba05-w2-38-1113 @691d7122d9 | 4b, nav ; 3 clés : fiche + accord | en cours |
+| D24 | lot j ; T01 hors ligne ; L07 Josan G3 | lot j : pris ; T01 : pris sans la photo ; L07 : pris | lot j, T01 : 39 (V1) ; L07 : 38 si passé à 21:00Z | M2.s-noms37 ; M3.rech ; M3.josan37 | m2/lot-j-39-1113 ; T01 @3023b2b2ae ; L07 @a60b32b57b | lot j : jeton App.jsx (rang 1, donné), 4b, nav ; T01 : 4b, nav | en cours |
+| D25 | ba-06 aup-uk / dt-01 + B3 | pris | 39 (V1) | M3.rech | m3/ba06-b3-38-1113 @59dc6c7b3d | 4b ET nav | conflits réglés |
+| D26 | anciens sans successeur | SQL anciens : pris (numéros neufs > 432910) ; s-flotte : clos (déjà remplacé, reste l'allumage geld_sicht.material) ; LAISSÉS : 429910, T45, ZF-m4 ; mod-tutorial : pris comme base du tutoriel | 39 (V3, V4) | M1.a3-sql + A.mig ; W1 : M3.app37 ; fix-verw-2 reste : M3.lnp3 ; tutoriel : M3.tuto37 | voir PLAN-39 et D26-TRI | numéros A.mig, 4b, nav ; porteurs À NOMMER : l-audit-mix, l-revue-b, ba-01-ma-propre (jetons src/lib) | tri fait |
+
+## E — pas commencé / jamais tranché
+| # | item | décision M4 | train | porteur | manque | état |
+|---|---|---|---|---|---|---|
+| E1 | idle_in_transaction_session_timeout 60 s | pris, hors train | hors train (V5) | M4 + chef-serveur-2 ; M1.a3-sql (432970–432990) | observation staging d'abord | en préparation |
+| E2 | admin-accounts avec vérification du jeton | pris, hors train | hors train (V5) | M4 | redéploiement staging puis prod | pas commencé |
+| E3 | staging : août 2026 fermé, miroir Stammdaten | pris, hors train | staging seul (V5) | M4 | geste staging | pas commencé |
+| E4 | paie : tableau prod vs Lohnnachweise, réalignement par l'app | pris, hors train | hors train (V5) | M4 + renfort paie | par l'app seulement, jamais SQL ; accord | pas commencé |
+| E5 | patchs ag-E3, 98 ancres, h2-ca85 | à classer (reprendre ou dépassé) | 39 (V4) | renfort G (M2.s-noms37) | tri ligne par ligne | pas commencé |
+| E6 | Wortlaut L-M5 (ÜZ 25 % > 8 h/jour) | à acter par le propriétaire, via M4 | préalable de D2 | M4 | accord (phrase du propriétaire) | ouvert |
+| E7 | 31/32 migrations d'avant le train 1 | tri fait : 5 couvertes, 1 en partie, 10 remplacées, 14 à reprendre, 2 incertaines | 39 (V3) | M1.a3-sql + A.mig | verdicts ligne par ligne, numéros neufs ; QCM sous AUS ; D12 backfill : décision écrite | attend A.mig |
+| E8 | en vol le 13.11 | 432540 : monté au 38 ; 439999 torWache : 38 (432530) ; a2m : DOUBLON (432800–830 au 38) ; 432620 / gf38 : 38 si jeton, sinon 39 ; 432670 Tank : hotfix ce soir si nav verte, sinon 39 | 38 / hotfix / 39 | gf38 ; M4.hotfix-tank ; s-maplan37 | Tank : nav (1 rouge neuf be-semoire à classer) | en cours |
+
+## F — interrupteurs (programme de M1.allumage)
+| lot | clés | classe | décision | manque | état |
+|---|---|---|---|---|---|
+| L1 | ma:plan_nur_echter_storno, komm:anfragen_nur_mit_recht, postfach:domaenen | affichage | ALLUMÉ en prod 20:12Z (accord permanent 20:11Z) | — | fait |
+| L2 | smart.band_sieben, smart.verbunden_alle, smart.erfahrung_verbunden, anschlaege:nur_besetzte_rollen, material:stueck_familien, verwaltung:kosten_archiviert, projekte:nachtrag_tracker (+ lot 1 du jour : 9 clés smart/josan à sonder) | affichage | pris | contrôle visuel par clé : band_sieben prêt ; verbunden_alle et erfahrung en attente (nav37) ; anschlaege : rendu nav à écrire ; nachtrag_tracker : W1 pas monté (M3.app37) | en préparation |
+| L3 | verlauf:archiv_tabelle, kraftstoff:wochen_archiv, josan.gedaechtnis, chat:nach_abschluss(+_tage), eigen_zeile, eigen_eintrag, nk:zweite_meldung, kraftstoff:ma_nachtraeglich, ma:arbeitsunfall, funktion.code_normalisieren, kvs:dokumente, dokumente:ma_beteiligt_schluessel | serveur | pris, une clé à la fois, staging d'abord | 4b du banc de chaque fiche ; kvs:dokumente : question D2 du propriétaire jamais tranchée ; funktion.code_normalisieren : comptage avant | pas commencé |
+| L4 | c15 e42_40 en tête, puis chantier:spiegel_lesen_wie_kv, verlauf:antraege_wie_bildschirm, arbeitsunfall:foto_nur_verbandbuch, stunden_ohne_plan_write, plan.sperre_serveur + plansperre.je_funktion, c15 e21_02, e23, db:pflichten | droits | ÉTEINT jusqu'à preuve | comptage des comptes qui perdent, banc AUS/EIN, phrase d'accord | pas commencé |
+| L5 | lohn:abrechnung_nur_lohn, buero:alter_monat_sperre, lohn:bestaetigt_ein_richter, lohn:feiertag_stundengenau, lohn:minijob_baustelle_mindest, lohn:urlaub_ohne_vertrag_unbezahlt | paie | ÉTEINT jusqu'à preuve | preuve de paie par personne (AUS contre EIN), phrase d'accord, une clé à la fois | pas commencé |
+| HORS | planung:arbzg_streng, josan.arbzg_tor, josan.vorwarnen ; smart.kein_modell ; smart.auftragsbuch_server | — | LAISSÉS éteints : décision du propriétaire (ArbZG coupé le 13.11 ; kein_modell par QCM ; auftragsbuch interdit au registre) | réallumage ArbZG : seulement sur OK du propriétaire | raison écrite |
+| après le 38 | 23 clés de fiche sans code en prod (22 au 38, 1 ni prod ni 38 : bestaetigung.homonyme_getrennt → 39) | — | allumables après la prod du 38 | une ligne chacune au programme du 38 | attend le 38 |
+| à trancher | 3 clés de ba-05-material (429310/410/420) et geld_sicht.material (s-flotte) | droits/argent | reste l'allumage (M4) | fiche, comptage, accord | à inscrire au programme |
+
+## G — abandonnés / remplacés
+| item | décision M4 | train | porteur | manque / raison |
+|---|---|---|---|---|
+| smart-ki-36 (420600 ; 420800 → 432560) | PRIS ; smart.kein_modell reste éteint | 39 (V4) | M2.a2-durch (clone M5 lancé 20:19Z), m2/a2-durch-ki-1113 @2cbfd289d0 | jeton src/lib rechteKatalog.js (2 lignes, donné …80ao, OUI s-lib37 demandé), numéro pour 420600, suite entière, 517 nav |
+| koepfe P2 + koepfe-direkt (431370) | PRIS, réécrits sur 432400 | 39 (V4) | M2.s-noms37 | numéro A.mig, 4b, nav |
+| l-perf | PRIS après le hotfix perf, seulement ce qui gagne | 39 (V4) | M2.chef-serveur-2 (clone M5 lancé 20:19Z) | mesure avant/après par nav37 |
+| design-stamm5-refus | PRIS | 39 (V4) | M3.css37b | jeton App.jsx (rang 6), contrôle visuel |
+| mod-tutorial | PRIS comme base du tutoriel 13 chapitres | 39 (V4) | M3.tuto37 | jeton src/lib/tutorial, 12 chapitres à corriger avant |
+| zero-g38 PDF (429880), 431360, 20261108990000 | PRIS seulement si l'apport manque en prod, sinon doublon prouvé | 39 (V3) | M1.a3-sql + A.mig | preuve d'apport |
+| AD-4 prorata | LAISSÉ : refus écrit du propriétaire (11.11) | — | M3.lnp3 (contrôle « rien ne proratise ») | preuve |
+| la vidéo | LAISSÉE, définitif (propriétaire 19:58Z) | — | — | — |
+| R1 unterkunft, kvs:lohnsaetze, Q1/Q4 | LAISSÉS : décisions du propriétaire déjà exécutées | — | — | — |
+| 030100 | LAISSÉ : reste hors prod (règle permanente) | — | — | — |
+| 57 migrations renumérotées, branches dépassées (h3*, train-A, refonte-fix, kaskade), 429910, ketten-einmal 431340, T45, k3/deploy-t27, s-lib37-waise-brouillon, ZF-m4, dispoteam_praesenz, glocke_droits…liste | LAISSÉS : doublons, déjà en prod sous un autre numéro ou par une autre tête | — | A.mig (preuve écrite des doublons) | preuve à écrire |
+| 10 abandonnés sans description | à donner par M4 à chef-37 | 39 (tri) | M2.chef-37 | liste attendue |
+
+## Points à trancher par M4 (relevés par M5)
+1. AV-02 en double au 38 (wagon 16 contre p046) : verdict attendu (…v6af).
+2. Porteurs à nommer : l-audit-mix, l-revue-b, ba-01-ma-propre.
+3. lauf4/leser-anker-poser ⑬ : rouge aussi sur la prod 51b7, hors des rouges acceptés du 37 : à classer avant le gel du 39.
+4. 3 clés de ba-05-material et geld_sicht.material : absentes du PROGRAMME-COMPLET, à inscrire.
+5. E6 : phrase du propriétaire à demander (voir ci-dessous).
+
+## Phrases d'accord à préparer (pour M4)
+- E6 : « Les heures au-delà de 8 h par jour sont-elles majorées de 25 % (audit L-M5), ou garde-t-on la règle n°154 du Wortlaut ? »
+- kvs:dokumente : « Les documents se lisent par les tables (plus rapide, même écran) : oui ? »
+- L4 et L5 : une phrase par clé, écrite quand le comptage (droits) ou la preuve par personne (paie) existe.
