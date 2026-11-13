@@ -1,0 +1,7 @@
+HOTFIX ArbZG GF — 20261113432610 (A.mig, 13.11.2026). Porteur M2.s-wagons37b, m2/hotfix-arbzg-gf-1113 @636abf1f21.
+Fichier : supabase/migrations/20261113432610_hotfix_arbzg_ausnahme_gf_ref_und_tage.sql, md5 d91d829a314e7becffee120ffe737162.
+Pose : par M4 seul, APRÈS la FILE-37 v11 (24), staging puis prod. Sonde GARDES_432610 avant (7 vraies, sinon on ne pose pas), APRES_432610 après (7 vraies).
+Essai A.mig (PG16 local, bouchons hat_recht/auth.uid/mitarbeiter/arbzg_ausnahmen, 402180 recopiée, privilèges par défaut Supabase simulés) :
+GARDES 7/7, pose ×2 OK, APRÈS 7/7 ; sans droit ref inconnue = ref connue = 42501 ; GF ok ; GF ref ambiguë 22023 ; anon refusé ; tage sans droit 42501, avec schreiben.plan ok.
+Retour : drop function public.arbzg_ausnahme_setzen_ref(text, date, text, text); drop function public.arbzg_ausnahmen_tage(date, date);  (rien d'autre n'est touché)
+Sondes : docs/a-mig-34/sondes-432610.sql (générées par outils/gen-sondes-432610.py depuis 402180 et 432610 ; md5 des corps = prosrc entre les $$).
