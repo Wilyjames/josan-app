@@ -28,3 +28,21 @@ describe("g5 · machbarkeit — Auftrag de plus de 62 nuits", () => {
     expect(f.naechte.length).toBe(91);
   });
 });
+
+describe("g5 · machbarkeit — au-delà de la borne nommée, la coupe se DIT (A3-lib-13, M1 : « Zeitraum gekürzt » doit dire la vérité)", () => {
+  it("un Auftrag de 400 nuits : 366 jugées, 34 nommées dans grenzen", async () => {
+    const { MAX_AUFTRAG_NAECHTE, zeitraumGekuerzt } = await import("../../../lib/zwilling/machbarkeit.js");
+    const lang = { ...auftrag, von: "2027-01-01", bis: "2028-02-04" }; // 400 nuits (2027 + 35 jours de 2028)
+    const n = auftragNaechte(lang);
+    expect(MAX_AUFTRAG_NAECHTE).toBe(366);
+    expect(n.naechte.length).toBe(366);
+    expect(n.gekuerzt).toBe(400 - 366);
+    const r = machbarkeit({ auftrag: lang, weeks: [], sd: { mitarbeiter: [] }, verf: {}, antraege: [], dokumente: null, jetzt: "2026-11-13T10:00:00Z" });
+    expect(r.stand.grenzen).toContain(zeitraumGekuerzt(34));
+    expect(zeitraumGekuerzt(34)).toMatch(/Zeitraum gekürzt: nur die ersten 366 Nächte werden geprüft, 34 weitere nicht\./);
+  });
+  it("un Auftrag de 91 nuits n'est pas coupé et ne porte pas la grenze", () => {
+    const r = machbarkeit({ auftrag, weeks: [], sd: { mitarbeiter: [] }, verf: {}, antraege: [], dokumente: null, jetzt: "2026-11-13T10:00:00Z" });
+    expect(r.stand.grenzen.some((g) => g.startsWith("Zeitraum gekürzt"))).toBe(false);
+  });
+});
