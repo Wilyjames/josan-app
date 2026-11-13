@@ -43,6 +43,7 @@
 - 21:39Z : 433000 v2 @77f51423d2 (md5 263a9d28) : diff = 2 lignes de commentaire (décision M4 …ey7i) → OUI tient. Reste 4 bis + jeton kvEigen.js.
 - 21:45Z : 433010 condition coût levée (mesure b = bruit) → OUI final @e55d82a40e md5 8f8d94e5.
 - 21:48Z : 432970 v2 @fe1d27b648 (md5 2905ef53) OUI : classe system + banc KERN. Sondes @928c32fa8a.
+- 21:50Z : A5/g24 ABANDON confirmé (banc corbeille). meine_dokumente : 433050 réservé sous condition OUI M4 (question AUS posée).
 - 20:41Z : OUI 432930 complément (926f4842) ; OUI 432990 v2 (170c3b58), sondes @2b279ebf8e ; NON 432970 (classe + banc KERN).
 - 20:49Z : D3 432920 : option A possible (porte e18_t1) → re-relecture si réécrite.
 - 21:05Z : prod coord/train-ecrans-5 @46b5f01613 ; vs 1e9ec7af02 : +432650 +432660 seulement (cohérent avec les poses). 432680 pas encore dans l'arbre de prod.
