@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-13T01:01:35.034Z",
+ "erzeugtAm": "2026-11-13T01:54:45.340Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3878,
+  "ancresDansLeCode": 3876,
   "vues": 77,
   "ancresIntrouvables": 215,
   "avecCandidate": 48,
@@ -341,27 +341,27 @@
    {
     "anker": "assistent.beispiel",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 881
+    "zeile": 879
    },
    {
     "anker": "assistent.beispiele",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 879
+    "zeile": 877
    },
    {
     "anker": "assistent.block",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 124
+    "zeile": 123
    },
    {
     "anker": "assistent.briefing",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 800
+    "zeile": 798
    },
    {
     "anker": "assistent.buehne",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 700
+    "zeile": 699
    },
    {
     "anker": "assistent.dauer",
@@ -441,57 +441,57 @@
    {
     "anker": "assistent.eingabe",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 909
+    "zeile": 907
    },
    {
     "anker": "assistent.ergebnis",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 851
+    "zeile": 849
    },
    {
     "anker": "assistent.faden",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 772
+    "zeile": 770
    },
    {
     "anker": "assistent.favoriten",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 739
+    "zeile": 737
    },
    {
     "anker": "assistent.feierabend",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 233
+    "zeile": 232
    },
    {
     "anker": "assistent.feld",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 698
+    "zeile": 697
    },
    {
     "anker": "assistent.frage",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 803
+    "zeile": 801
    },
    {
     "anker": "assistent.fragen",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 921
+    "zeile": 919
    },
    {
     "anker": "assistent.geste-",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 336
+    "zeile": 335
    },
    {
     "anker": "assistent.gesten",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 333
+    "zeile": 332
    },
    {
     "anker": "assistent.grenze",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 278
+    "zeile": 277
    },
    {
     "anker": "assistent.heute",
@@ -516,7 +516,7 @@
    {
     "anker": "assistent.hinweise",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 276
+    "zeile": 275
    },
    {
     "anker": "assistent.kennzahl",
@@ -534,84 +534,74 @@
     "zeile": 63
    },
    {
-    "anker": "assistent.ki-schalter",
-    "datei": "src/modules/smart/components/KiSchalter.jsx",
-    "zeile": 27
-   },
-   {
-    "anker": "assistent.ki-schalter-knopf",
-    "datei": "src/modules/smart/components/KiSchalter.jsx",
-    "zeile": 29
-   },
-   {
     "anker": "assistent.lernen.rueckgaengig",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 902
+    "zeile": 900
    },
    {
     "anker": "assistent.lernen.weniger",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 897
+    "zeile": 895
    },
    {
     "anker": "assistent.mehr",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 149
+    "zeile": 148
    },
    {
     "anker": "assistent.mikro",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 915
+    "zeile": 913
    },
    {
     "anker": "assistent.plan-satz",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 828
+    "zeile": 826
    },
    {
     "anker": "assistent.plan-satz-oeffnen",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 829
+    "zeile": 827
    },
    {
     "anker": "assistent.quelle",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 154
+    "zeile": 153
    },
    {
     "anker": "assistent.reiter",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 714
+    "zeile": 712
    },
    {
     "anker": "assistent.reiter-",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 717
+    "zeile": 715
    },
    {
     "anker": "assistent.relais",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 309
+    "zeile": 308
    },
    {
     "anker": "assistent.relais-an",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 319
+    "zeile": 318
    },
    {
     "anker": "assistent.relais-antwort",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 788
+    "zeile": 786
    },
    {
     "anker": "assistent.relais-ja",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 323
+    "zeile": 322
    },
    {
     "anker": "assistent.rueckfrage",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 282
+    "zeile": 281
    },
    {
     "anker": "assistent.rueckmeldung",
@@ -636,82 +626,82 @@
    {
     "anker": "assistent.satz",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 132
+    "zeile": 131
    },
    {
     "anker": "assistent.stern",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 806
+    "zeile": 804
    },
    {
     "anker": "assistent.stimme-code",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 931
+    "zeile": 929
    },
    {
     "anker": "assistent.stimme-fehlt",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 929
+    "zeile": 927
    },
    {
     "anker": "assistent.verfeinern",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 295
+    "zeile": 294
    },
    {
     "anker": "assistent.verlauf",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 753
+    "zeile": 751
    },
    {
     "anker": "assistent.verlauf-leeren",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 765
+    "zeile": 763
    },
    {
     "anker": "assistent.vers",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 231
+    "zeile": 230
    },
    {
     "anker": "assistent.verstanden",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 194
+    "zeile": 193
    },
    {
     "anker": "assistent.verstanden-ok",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 208
+    "zeile": 207
    },
    {
     "anker": "assistent.vorlesen",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 251
+    "zeile": 250
    },
    {
     "anker": "assistent.vorschlag",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 287
+    "zeile": 286
    },
    {
     "anker": "assistent.woher",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 267
+    "zeile": 266
    },
    {
     "anker": "assistent.woher-quelle",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 270
+    "zeile": 269
    },
    {
     "anker": "assistent.zustimmung",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 868
+    "zeile": 866
    },
    {
     "anker": "assistent.zustimmung-ja",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 871
+    "zeile": 869
    },
    {
     "anker": "bild.zuschnitt",
@@ -5711,7 +5701,7 @@
    {
     "anker": "tutorial.anstoss",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 65
+    "zeile": 63
    },
    {
     "anker": "tutorial.anstoss-fortsetzen",
@@ -5786,17 +5776,17 @@
    {
     "anker": "tutorial.leiste",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 51
+    "zeile": 49
    },
    {
     "anker": "tutorial.leiste-beenden",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 54
+    "zeile": 52
    },
    {
     "anker": "tutorial.leiste-kapitel",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 53
+    "zeile": 51
    },
    {
     "anker": "tutorial.leitsatz",
@@ -6248,27 +6238,27 @@
    {
     "anker": "assistent.beispiel",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 881
+    "zeile": 879
    },
    {
     "anker": "assistent.beispiele",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 879
+    "zeile": 877
    },
    {
     "anker": "assistent.block",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 124
+    "zeile": 123
    },
    {
     "anker": "assistent.briefing",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 800
+    "zeile": 798
    },
    {
     "anker": "assistent.buehne",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 700
+    "zeile": 699
    },
    {
     "anker": "assistent.dauer",
@@ -6348,57 +6338,57 @@
    {
     "anker": "assistent.eingabe",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 909
+    "zeile": 907
    },
    {
     "anker": "assistent.ergebnis",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 851
+    "zeile": 849
    },
    {
     "anker": "assistent.faden",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 772
+    "zeile": 770
    },
    {
     "anker": "assistent.favoriten",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 739
+    "zeile": 737
    },
    {
     "anker": "assistent.feierabend",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 233
+    "zeile": 232
    },
    {
     "anker": "assistent.feld",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 698
+    "zeile": 697
    },
    {
     "anker": "assistent.frage",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 803
+    "zeile": 801
    },
    {
     "anker": "assistent.fragen",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 921
+    "zeile": 919
    },
    {
     "anker": "assistent.geste-",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 336
+    "zeile": 335
    },
    {
     "anker": "assistent.gesten",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 333
+    "zeile": 332
    },
    {
     "anker": "assistent.grenze",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 278
+    "zeile": 277
    },
    {
     "anker": "assistent.heute",
@@ -6423,7 +6413,7 @@
    {
     "anker": "assistent.hinweise",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 276
+    "zeile": 275
    },
    {
     "anker": "assistent.kennzahl",
@@ -6441,84 +6431,74 @@
     "zeile": 63
    },
    {
-    "anker": "assistent.ki-schalter",
-    "datei": "src/modules/smart/components/KiSchalter.jsx",
-    "zeile": 27
-   },
-   {
-    "anker": "assistent.ki-schalter-knopf",
-    "datei": "src/modules/smart/components/KiSchalter.jsx",
-    "zeile": 29
-   },
-   {
     "anker": "assistent.lernen.rueckgaengig",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 902
+    "zeile": 900
    },
    {
     "anker": "assistent.lernen.weniger",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 897
+    "zeile": 895
    },
    {
     "anker": "assistent.mehr",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 149
+    "zeile": 148
    },
    {
     "anker": "assistent.mikro",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 915
+    "zeile": 913
    },
    {
     "anker": "assistent.plan-satz",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 828
+    "zeile": 826
    },
    {
     "anker": "assistent.plan-satz-oeffnen",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 829
+    "zeile": 827
    },
    {
     "anker": "assistent.quelle",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 154
+    "zeile": 153
    },
    {
     "anker": "assistent.reiter",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 714
+    "zeile": 712
    },
    {
     "anker": "assistent.reiter-",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 717
+    "zeile": 715
    },
    {
     "anker": "assistent.relais",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 309
+    "zeile": 308
    },
    {
     "anker": "assistent.relais-an",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 319
+    "zeile": 318
    },
    {
     "anker": "assistent.relais-antwort",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 788
+    "zeile": 786
    },
    {
     "anker": "assistent.relais-ja",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 323
+    "zeile": 322
    },
    {
     "anker": "assistent.rueckfrage",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 282
+    "zeile": 281
    },
    {
     "anker": "assistent.rueckmeldung",
@@ -6543,82 +6523,82 @@
    {
     "anker": "assistent.satz",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 132
+    "zeile": 131
    },
    {
     "anker": "assistent.stern",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 806
+    "zeile": 804
    },
    {
     "anker": "assistent.stimme-code",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 931
+    "zeile": 929
    },
    {
     "anker": "assistent.stimme-fehlt",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 929
+    "zeile": 927
    },
    {
     "anker": "assistent.verfeinern",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 295
+    "zeile": 294
    },
    {
     "anker": "assistent.verlauf",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 753
+    "zeile": 751
    },
    {
     "anker": "assistent.verlauf-leeren",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 765
+    "zeile": 763
    },
    {
     "anker": "assistent.vers",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 231
+    "zeile": 230
    },
    {
     "anker": "assistent.verstanden",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 194
+    "zeile": 193
    },
    {
     "anker": "assistent.verstanden-ok",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 208
+    "zeile": 207
    },
    {
     "anker": "assistent.vorlesen",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 251
+    "zeile": 250
    },
    {
     "anker": "assistent.vorschlag",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 287
+    "zeile": 286
    },
    {
     "anker": "assistent.woher",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 267
+    "zeile": 266
    },
    {
     "anker": "assistent.woher-quelle",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 270
+    "zeile": 269
    },
    {
     "anker": "assistent.zustimmung",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 868
+    "zeile": 866
    },
    {
     "anker": "assistent.zustimmung-ja",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 871
+    "zeile": 869
    },
    {
     "anker": "bild.zuschnitt",
@@ -9913,7 +9893,7 @@
    {
     "anker": "tutorial.anstoss",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 65
+    "zeile": 63
    },
    {
     "anker": "tutorial.anstoss-fortsetzen",
@@ -9988,17 +9968,17 @@
    {
     "anker": "tutorial.leiste",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 51
+    "zeile": 49
    },
    {
     "anker": "tutorial.leiste-beenden",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 54
+    "zeile": 52
    },
    {
     "anker": "tutorial.leiste-kapitel",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 53
+    "zeile": 51
    },
    {
     "anker": "tutorial.leitsatz",
@@ -11366,27 +11346,27 @@
    {
     "anker": "assistent.beispiel",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 881
+    "zeile": 879
    },
    {
     "anker": "assistent.beispiele",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 879
+    "zeile": 877
    },
    {
     "anker": "assistent.block",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 124
+    "zeile": 123
    },
    {
     "anker": "assistent.briefing",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 800
+    "zeile": 798
    },
    {
     "anker": "assistent.buehne",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 700
+    "zeile": 699
    },
    {
     "anker": "assistent.dauer",
@@ -11466,57 +11446,57 @@
    {
     "anker": "assistent.eingabe",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 909
+    "zeile": 907
    },
    {
     "anker": "assistent.ergebnis",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 851
+    "zeile": 849
    },
    {
     "anker": "assistent.faden",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 772
+    "zeile": 770
    },
    {
     "anker": "assistent.favoriten",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 739
+    "zeile": 737
    },
    {
     "anker": "assistent.feierabend",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 233
+    "zeile": 232
    },
    {
     "anker": "assistent.feld",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 698
+    "zeile": 697
    },
    {
     "anker": "assistent.frage",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 803
+    "zeile": 801
    },
    {
     "anker": "assistent.fragen",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 921
+    "zeile": 919
    },
    {
     "anker": "assistent.geste-",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 336
+    "zeile": 335
    },
    {
     "anker": "assistent.gesten",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 333
+    "zeile": 332
    },
    {
     "anker": "assistent.grenze",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 278
+    "zeile": 277
    },
    {
     "anker": "assistent.heute",
@@ -11541,7 +11521,7 @@
    {
     "anker": "assistent.hinweise",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 276
+    "zeile": 275
    },
    {
     "anker": "assistent.kennzahl",
@@ -11559,84 +11539,74 @@
     "zeile": 63
    },
    {
-    "anker": "assistent.ki-schalter",
-    "datei": "src/modules/smart/components/KiSchalter.jsx",
-    "zeile": 27
-   },
-   {
-    "anker": "assistent.ki-schalter-knopf",
-    "datei": "src/modules/smart/components/KiSchalter.jsx",
-    "zeile": 29
-   },
-   {
     "anker": "assistent.lernen.rueckgaengig",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 902
+    "zeile": 900
    },
    {
     "anker": "assistent.lernen.weniger",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 897
+    "zeile": 895
    },
    {
     "anker": "assistent.mehr",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 149
+    "zeile": 148
    },
    {
     "anker": "assistent.mikro",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 915
+    "zeile": 913
    },
    {
     "anker": "assistent.plan-satz",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 828
+    "zeile": 826
    },
    {
     "anker": "assistent.plan-satz-oeffnen",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 829
+    "zeile": 827
    },
    {
     "anker": "assistent.quelle",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 154
+    "zeile": 153
    },
    {
     "anker": "assistent.reiter",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 714
+    "zeile": 712
    },
    {
     "anker": "assistent.reiter-",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 717
+    "zeile": 715
    },
    {
     "anker": "assistent.relais",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 309
+    "zeile": 308
    },
    {
     "anker": "assistent.relais-an",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 319
+    "zeile": 318
    },
    {
     "anker": "assistent.relais-antwort",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 788
+    "zeile": 786
    },
    {
     "anker": "assistent.relais-ja",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 323
+    "zeile": 322
    },
    {
     "anker": "assistent.rueckfrage",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 282
+    "zeile": 281
    },
    {
     "anker": "assistent.rueckmeldung",
@@ -11661,22 +11631,22 @@
    {
     "anker": "assistent.satz",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 132
+    "zeile": 131
    },
    {
     "anker": "assistent.stern",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 806
+    "zeile": 804
    },
    {
     "anker": "assistent.stimme-code",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 931
+    "zeile": 929
    },
    {
     "anker": "assistent.stimme-fehlt",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 929
+    "zeile": 927
    },
    {
     "anker": "assistent.tor",
@@ -11686,62 +11656,62 @@
    {
     "anker": "assistent.verfeinern",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 295
+    "zeile": 294
    },
    {
     "anker": "assistent.verlauf",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 753
+    "zeile": 751
    },
    {
     "anker": "assistent.verlauf-leeren",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 765
+    "zeile": 763
    },
    {
     "anker": "assistent.vers",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 231
+    "zeile": 230
    },
    {
     "anker": "assistent.verstanden",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 194
+    "zeile": 193
    },
    {
     "anker": "assistent.verstanden-ok",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 208
+    "zeile": 207
    },
    {
     "anker": "assistent.vorlesen",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 251
+    "zeile": 250
    },
    {
     "anker": "assistent.vorschlag",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 287
+    "zeile": 286
    },
    {
     "anker": "assistent.woher",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 267
+    "zeile": 266
    },
    {
     "anker": "assistent.woher-quelle",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 270
+    "zeile": 269
    },
    {
     "anker": "assistent.zustimmung",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 868
+    "zeile": 866
    },
    {
     "anker": "assistent.zustimmung-ja",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 871
+    "zeile": 869
    },
    {
     "anker": "herkunft.blatt",
@@ -12565,7 +12535,7 @@
    {
     "anker": "statistiker-periode",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 233
+    "zeile": 232
    }
   ],
   "bestaetigungen": [
@@ -13605,32 +13575,32 @@
    {
     "anker": "entscheidung.",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 742
+    "zeile": 741
    },
    {
     "anker": "entscheidung.ablehnen",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 785
+    "zeile": 784
    },
    {
     "anker": "entscheidung.ablehnung-aufheben",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 788
+    "zeile": 787
    },
    {
     "anker": "entscheidung.status-weiter",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 780
+    "zeile": 779
    },
    {
     "anker": "entscheidung.wirkung",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 784
+    "zeile": 783
    },
    {
     "anker": "entscheidung.wirkung-korrigieren",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 791
+    "zeile": 790
    },
    {
     "anker": "erloes-geldeingang-je-baustelle",
@@ -13655,147 +13625,147 @@
    {
     "anker": "pm-rentabilitaet",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1373
+    "zeile": 1372
    },
    {
     "anker": "rentab.marge-rechnung",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1360
+    "zeile": 1359
    },
    {
     "anker": "statistik.rentabilitaet.herkunft",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1420
+    "zeile": 1419
    },
    {
     "anker": "statistik.rentabilitaet.herkunft-",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 988
+    "zeile": 987
    },
    {
     "anker": "statistik.wirtschaft",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 2141
+    "zeile": 2140
    },
    {
     "anker": "statistiker-alarme",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 364
+    "zeile": 363
    },
    {
     "anker": "statistiker-alle-zuruecksetzen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 644
+    "zeile": 643
    },
    {
     "anker": "statistiker-eigene-kosten-erfassen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1728
+    "zeile": 1727
    },
    {
     "anker": "statistiker-eigene-kosten-loeschen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1789
+    "zeile": 1788
    },
    {
     "anker": "statistiker-eigene-kosten-wiederherstellen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1826
+    "zeile": 1825
    },
    {
     "anker": "statistiker-entscheidung-korrigieren",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 795
+    "zeile": 794
    },
    {
     "anker": "statistiker-entscheidung-vorschlagen",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 735
+    "zeile": 734
    },
    {
     "anker": "statistiker-kostenmodell-aendern",
     "datei": "src/modules/statistik/components/KostenInventar.jsx",
-    "zeile": 166
+    "zeile": 165
    },
    {
     "anker": "statistiker-kostenmodell-standard",
     "datei": "src/modules/statistik/components/KostenInventar.jsx",
-    "zeile": 182
+    "zeile": 181
    },
    {
     "anker": "statistiker-leistungszeitraum",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 851
+    "zeile": 850
    },
    {
     "anker": "statistiker-leistungszeitraum-reset",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 906
+    "zeile": 905
    },
    {
     "anker": "statistiker-masse-ablehnen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 604
+    "zeile": 603
    },
    {
     "anker": "statistiker-periode",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 233
+    "zeile": 232
    },
    {
     "anker": "statistiker-pilotage",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 411
+    "zeile": 410
    },
    {
     "anker": "statistiker-remontees",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 595
+    "zeile": 594
    },
    {
     "anker": "statistiker-rentab-analysieren",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1388
+    "zeile": 1387
    },
    {
     "anker": "statistiker-rentab-export",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1251
+    "zeile": 1250
    },
    {
     "anker": "statistiker-simulation",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 870
+    "zeile": 869
    },
    {
     "anker": "statistiker-vorschlag-entscheiden",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 709
+    "zeile": 708
    },
    {
     "anker": "statistiker-wirtschaftsregeln-aendern",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 463
+    "zeile": 462
    },
    {
     "anker": "statistiker-wirtschaftsregeln-reset",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 464
+    "zeile": 463
    },
    {
     "anker": "statkosten",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1591
+    "zeile": 1590
    },
    {
     "anker": "statzuord",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 2112
+    "zeile": 2111
    },
    {
     "anker": "wirtschaft-cockpit.erloes-stufen",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 696
+    "zeile": 695
    },
    {
     "anker": "wirtschaft.aktionen",
@@ -16065,7 +16035,7 @@
    {
     "anker": "statistiker-periode",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 233
+    "zeile": 232
    }
   ],
   "fahrgemeinschaft": [
@@ -22180,7 +22150,7 @@
    {
     "anker": "statistiker-periode",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 233
+    "zeile": 232
    }
   ],
   "konto": [
@@ -28944,27 +28914,27 @@
    {
     "anker": "assistent.beispiel",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 881
+    "zeile": 879
    },
    {
     "anker": "assistent.beispiele",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 879
+    "zeile": 877
    },
    {
     "anker": "assistent.block",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 124
+    "zeile": 123
    },
    {
     "anker": "assistent.briefing",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 800
+    "zeile": 798
    },
    {
     "anker": "assistent.buehne",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 700
+    "zeile": 699
    },
    {
     "anker": "assistent.dauer",
@@ -29044,57 +29014,57 @@
    {
     "anker": "assistent.eingabe",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 909
+    "zeile": 907
    },
    {
     "anker": "assistent.ergebnis",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 851
+    "zeile": 849
    },
    {
     "anker": "assistent.faden",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 772
+    "zeile": 770
    },
    {
     "anker": "assistent.favoriten",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 739
+    "zeile": 737
    },
    {
     "anker": "assistent.feierabend",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 233
+    "zeile": 232
    },
    {
     "anker": "assistent.feld",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 698
+    "zeile": 697
    },
    {
     "anker": "assistent.frage",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 803
+    "zeile": 801
    },
    {
     "anker": "assistent.fragen",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 921
+    "zeile": 919
    },
    {
     "anker": "assistent.geste-",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 336
+    "zeile": 335
    },
    {
     "anker": "assistent.gesten",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 333
+    "zeile": 332
    },
    {
     "anker": "assistent.grenze",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 278
+    "zeile": 277
    },
    {
     "anker": "assistent.heute",
@@ -29119,7 +29089,7 @@
    {
     "anker": "assistent.hinweise",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 276
+    "zeile": 275
    },
    {
     "anker": "assistent.kennzahl",
@@ -29137,84 +29107,74 @@
     "zeile": 63
    },
    {
-    "anker": "assistent.ki-schalter",
-    "datei": "src/modules/smart/components/KiSchalter.jsx",
-    "zeile": 27
-   },
-   {
-    "anker": "assistent.ki-schalter-knopf",
-    "datei": "src/modules/smart/components/KiSchalter.jsx",
-    "zeile": 29
-   },
-   {
     "anker": "assistent.lernen.rueckgaengig",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 902
+    "zeile": 900
    },
    {
     "anker": "assistent.lernen.weniger",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 897
+    "zeile": 895
    },
    {
     "anker": "assistent.mehr",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 149
+    "zeile": 148
    },
    {
     "anker": "assistent.mikro",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 915
+    "zeile": 913
    },
    {
     "anker": "assistent.plan-satz",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 828
+    "zeile": 826
    },
    {
     "anker": "assistent.plan-satz-oeffnen",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 829
+    "zeile": 827
    },
    {
     "anker": "assistent.quelle",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 154
+    "zeile": 153
    },
    {
     "anker": "assistent.reiter",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 714
+    "zeile": 712
    },
    {
     "anker": "assistent.reiter-",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 717
+    "zeile": 715
    },
    {
     "anker": "assistent.relais",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 309
+    "zeile": 308
    },
    {
     "anker": "assistent.relais-an",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 319
+    "zeile": 318
    },
    {
     "anker": "assistent.relais-antwort",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 788
+    "zeile": 786
    },
    {
     "anker": "assistent.relais-ja",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 323
+    "zeile": 322
    },
    {
     "anker": "assistent.rueckfrage",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 282
+    "zeile": 281
    },
    {
     "anker": "assistent.rueckmeldung",
@@ -29239,82 +29199,82 @@
    {
     "anker": "assistent.satz",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 132
+    "zeile": 131
    },
    {
     "anker": "assistent.stern",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 806
+    "zeile": 804
    },
    {
     "anker": "assistent.stimme-code",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 931
+    "zeile": 929
    },
    {
     "anker": "assistent.stimme-fehlt",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 929
+    "zeile": 927
    },
    {
     "anker": "assistent.verfeinern",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 295
+    "zeile": 294
    },
    {
     "anker": "assistent.verlauf",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 753
+    "zeile": 751
    },
    {
     "anker": "assistent.verlauf-leeren",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 765
+    "zeile": 763
    },
    {
     "anker": "assistent.vers",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 231
+    "zeile": 230
    },
    {
     "anker": "assistent.verstanden",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 194
+    "zeile": 193
    },
    {
     "anker": "assistent.verstanden-ok",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 208
+    "zeile": 207
    },
    {
     "anker": "assistent.vorlesen",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 251
+    "zeile": 250
    },
    {
     "anker": "assistent.vorschlag",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 287
+    "zeile": 286
    },
    {
     "anker": "assistent.woher",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 267
+    "zeile": 266
    },
    {
     "anker": "assistent.woher-quelle",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 270
+    "zeile": 269
    },
    {
     "anker": "assistent.zustimmung",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 868
+    "zeile": 866
    },
    {
     "anker": "assistent.zustimmung-ja",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 871
+    "zeile": 869
    },
    {
     "anker": "datei-vorschau-ersatz",
@@ -31286,6 +31246,11 @@
   ],
   "ma:plan": [
    {
+    "anker": "U-ZE-12",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 813
+   },
+   {
     "anker": "bestaetigung.ja",
     "datei": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx",
     "zeile": 139
@@ -31306,29 +31271,39 @@
     "zeile": 73
    },
    {
+    "anker": "einsatzleiter-plan-semaine-naviguer",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 3409
+   },
+   {
+    "anker": "lade.wache",
+    "datei": "src/components/LadeWache.jsx",
+    "zeile": 19
+   },
+   {
     "anker": "ma-anwesenheit-",
-    "datei": "src/modules/ma/MaPlan.jsx",
-    "zeile": 527
+    "datei": "src/legacy/App.jsx",
+    "zeile": 20956
    },
    {
     "anker": "ma-ist-abgerechnet",
-    "datei": "src/modules/ma/MaPlan.jsx",
-    "zeile": 666
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21095
    },
    {
     "anker": "ma-ist-hinweis",
-    "datei": "src/modules/ma/MaPlan.jsx",
-    "zeile": 680
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21109
    },
    {
     "anker": "ma-ln-monat-zu",
-    "datei": "src/modules/ma/MaPlan.jsx",
-    "zeile": 652
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21081
    },
    {
     "anker": "ma-plan",
-    "datei": "src/modules/ma/MaPlan.jsx",
-    "zeile": 356
+    "datei": "src/legacy/App.jsx",
+    "zeile": 20785
    },
    {
     "anker": "ma-plan-beleg-zeile",
@@ -31382,13 +31357,13 @@
    },
    {
     "anker": "ma-plan-karte-details",
-    "datei": "src/modules/ma/MaPlan.jsx",
-    "zeile": 474
+    "datei": "src/legacy/App.jsx",
+    "zeile": 20903
    },
    {
     "anker": "ma-plan-keine-naechste",
-    "datei": "src/modules/ma/MaPlan.jsx",
-    "zeile": 431
+    "datei": "src/legacy/App.jsx",
+    "zeile": 20860
    },
    {
     "anker": "ma-plan-leer",
@@ -31407,8 +31382,8 @@
    },
    {
     "anker": "ma-plan-naechste",
-    "datei": "src/modules/ma/MaPlan.jsx",
-    "zeile": 421
+    "datei": "src/legacy/App.jsx",
+    "zeile": 20850
    },
    {
     "anker": "ma-plan-sakra-chat",
@@ -31447,8 +31422,8 @@
    },
    {
     "anker": "ma-sakra-zeit",
-    "datei": "src/modules/ma/MaPlan.jsx",
-    "zeile": 355
+    "datei": "src/legacy/App.jsx",
+    "zeile": 20784
    },
    {
     "anker": "ma-schicht-adresse",
@@ -31507,28 +31482,498 @@
    },
    {
     "anker": "mitarbeiter-ist-zeit",
-    "datei": "src/modules/ma/MaPlan.jsx",
-    "zeile": 674
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21103
    },
    {
     "anker": "mitarbeiter-ln",
-    "datei": "src/modules/ma/MaPlan.jsx",
-    "zeile": 651
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21080
    },
    {
     "anker": "mitarbeiter-notfall",
-    "datei": "src/modules/ma/MaPlan.jsx",
-    "zeile": 744
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21173
    },
    {
     "anker": "mitarbeiter-psa",
-    "datei": "src/modules/ma/MaPlan.jsx",
-    "zeile": 697
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21126
    },
    {
     "anker": "mitarbeiter-sakra-team",
-    "datei": "src/modules/ma/MaPlan.jsx",
-    "zeile": 542
+    "datei": "src/legacy/App.jsx",
+    "zeile": 20971
+   },
+   {
+    "anker": "ze-abr",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1475
+   },
+   {
+    "anker": "ze-abr-abbrechen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1638
+   },
+   {
+    "anker": "ze-abr-abweichung",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1497
+   },
+   {
+    "anker": "ze-abr-beleg",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1534
+   },
+   {
+    "anker": "ze-abr-blick",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1553
+   },
+   {
+    "anker": "ze-abr-eingabe-beleg",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1621
+   },
+   {
+    "anker": "ze-abr-eingabe-kategorie",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1594
+   },
+   {
+    "anker": "ze-abr-euro",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1509
+   },
+   {
+    "anker": "ze-abr-form",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1576
+   },
+   {
+    "anker": "ze-abr-gesehen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1565
+   },
+   {
+    "anker": "ze-abr-grund",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1525
+   },
+   {
+    "anker": "ze-abr-mindest",
+    "datei": "src/modules/zeitbefund/components/MindestGrundFeld.jsx",
+    "zeile": 13
+   },
+   {
+    "anker": "ze-abr-mindest-grund",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1527
+   },
+   {
+    "anker": "ze-abr-mindest-hinweis",
+    "datei": "src/modules/zeitbefund/components/MindestGrundFeld.jsx",
+    "zeile": 14
+   },
+   {
+    "anker": "ze-abr-minuten",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1490
+   },
+   {
+    "anker": "ze-abr-nachtrag",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1650
+   },
+   {
+    "anker": "ze-abr-nachtrag-hinweis",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1578
+   },
+   {
+    "anker": "ze-abr-nachtrag-marke",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1542
+   },
+   {
+    "anker": "ze-abr-oeffnen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1644
+   },
+   {
+    "anker": "ze-abr-offen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1491
+   },
+   {
+    "anker": "ze-abr-ohne-basis",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1517
+   },
+   {
+    "anker": "ze-abr-ohne-vorschlag",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1480
+   },
+   {
+    "anker": "ze-abr-speichern",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1634
+   },
+   {
+    "anker": "ze-abr-ungemessen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1410
+   },
+   {
+    "anker": "ze-abr-vorschlag",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1477
+   },
+   {
+    "anker": "ze-abr-wert",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1487
+   },
+   {
+    "anker": "ze-abr-zurueck",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1657
+   },
+   {
+    "anker": "ze-abschluss",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 824
+   },
+   {
+    "anker": "ze-abschluss-ungesehen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 854
+   },
+   {
+    "anker": "ze-abschluss-ungesehen-frei",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 864
+   },
+   {
+    "anker": "ze-abschluss-ungesehen-keine",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 859
+   },
+   {
+    "anker": "ze-abschluss-ungesehen-offen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 872
+   },
+   {
+    "anker": "ze-abschluss-ungesehen-ungemessen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 856
+   },
+   {
+    "anker": "ze-abschluss-ungesehen-zahl",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 862
+   },
+   {
+    "anker": "ze-abschluss-ungesehen-zeile",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 868
+   },
+   {
+    "anker": "ze-abwesenheit",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1051
+   },
+   {
+    "anker": "ze-alle-anwesend",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 977
+   },
+   {
+    "anker": "ze-chip-abweichung",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1197
+   },
+   {
+    "anker": "ze-chip-abwesenheit",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1133
+   },
+   {
+    "anker": "ze-chip-durchfuehrung",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1254
+   },
+   {
+    "anker": "ze-chip-korrekturen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1297
+   },
+   {
+    "anker": "ze-chip-praesenz",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1210
+   },
+   {
+    "anker": "ze-detail",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1306
+   },
+   {
+    "anker": "ze-detail-ohne-quelle",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1315
+   },
+   {
+    "anker": "ze-detail-quelle",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1313
+   },
+   {
+    "anker": "ze-doppelt-eingeteilt",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1142
+   },
+   {
+    "anker": "ze-durch-grund",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1268
+   },
+   {
+    "anker": "ze-durch-wahl",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1260
+   },
+   {
+    "anker": "ze-export-lnw",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 819
+   },
+   {
+    "anker": "ze-export-nachweis",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 814
+   },
+   {
+    "anker": "ze-filter",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 884
+   },
+   {
+    "anker": "ze-filter-baustelle",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 899
+   },
+   {
+    "anker": "ze-filter-kanal",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 915
+   },
+   {
+    "anker": "ze-filter-person",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 907
+   },
+   {
+    "anker": "ze-gitter",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 956
+   },
+   {
+    "anker": "ze-gruppe",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 958
+   },
+   {
+    "anker": "ze-historie",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1278
+   },
+   {
+    "anker": "ze-historie-tafel",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1679
+   },
+   {
+    "anker": "ze-historie-zu",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1683
+   },
+   {
+    "anker": "ze-ist-bis",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1157
+   },
+   {
+    "anker": "ze-ist-freigeben",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1185
+   },
+   {
+    "anker": "ze-ist-gemeldet",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1148
+   },
+   {
+    "anker": "ze-ist-geprueft",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1192
+   },
+   {
+    "anker": "ze-ist-inzwischen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1165
+   },
+   {
+    "anker": "ze-ist-korrigiert",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1192
+   },
+   {
+    "anker": "ze-ist-speichern",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1159
+   },
+   {
+    "anker": "ze-ist-von",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1154
+   },
+   {
+    "anker": "ze-journal-ungemessen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1744
+   },
+   {
+    "anker": "ze-kanal",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1250
+   },
+   {
+    "anker": "ze-kasten",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 973
+   },
+   {
+    "anker": "ze-kasten-durchgefuehrt",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 987
+   },
+   {
+    "anker": "ze-klaerung",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1283
+   },
+   {
+    "anker": "ze-klaerung-liste",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1728
+   },
+   {
+    "anker": "ze-klaerung-n",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1293
+   },
+   {
+    "anker": "ze-klaerung-ungemessen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1722
+   },
+   {
+    "anker": "ze-kopf",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 808
+   },
+   {
+    "anker": "ze-kopf-abrechnung",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1006
+   },
+   {
+    "anker": "ze-korrektur",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1280
+   },
+   {
+    "anker": "ze-leer-filter",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 947
+   },
+   {
+    "anker": "ze-leer-sicht",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 935
+   },
+   {
+    "anker": "ze-leer-ungemessen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 940
+   },
+   {
+    "anker": "ze-meldung",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 924
+   },
+   {
+    "anker": "ze-nach-plan",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 982
+   },
+   {
+    "anker": "ze-ohne-befund",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1245
+   },
+   {
+    "anker": "ze-praesenz-grund",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1228
+   },
+   {
+    "anker": "ze-praesenz-grund-hinweis",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1240
+   },
+   {
+    "anker": "ze-praesenz-wahl",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1216
+   },
+   {
+    "anker": "ze-ruecknahme",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1055
+   },
+   {
+    "anker": "ze-schirm",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 807
+   },
+   {
+    "anker": "ze-unten",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1050
+   },
+   {
+    "anker": "ze-wo",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 834
+   },
+   {
+    "anker": "ze-zeile",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1129
+   },
+   {
+    "anker": "ze-zelle-schliessen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1318
+   },
+   {
+    "anker": "ze-zusatz-fehlt",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 926
    }
   ],
   "ma:profil": [
@@ -38793,32 +39238,32 @@
    {
     "anker": "entscheidung.",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 742
+    "zeile": 741
    },
    {
     "anker": "entscheidung.ablehnen",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 785
+    "zeile": 784
    },
    {
     "anker": "entscheidung.ablehnung-aufheben",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 788
+    "zeile": 787
    },
    {
     "anker": "entscheidung.status-weiter",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 780
+    "zeile": 779
    },
    {
     "anker": "entscheidung.wirkung",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 784
+    "zeile": 783
    },
    {
     "anker": "entscheidung.wirkung-korrigieren",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 791
+    "zeile": 790
    },
    {
     "anker": "erloes-geldeingang-je-baustelle",
@@ -38843,147 +39288,147 @@
    {
     "anker": "pm-rentabilitaet",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1373
+    "zeile": 1372
    },
    {
     "anker": "rentab.marge-rechnung",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1360
+    "zeile": 1359
    },
    {
     "anker": "statistik.rentabilitaet.herkunft",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1420
+    "zeile": 1419
    },
    {
     "anker": "statistik.rentabilitaet.herkunft-",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 988
+    "zeile": 987
    },
    {
     "anker": "statistik.wirtschaft",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 2141
+    "zeile": 2140
    },
    {
     "anker": "statistiker-alarme",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 364
+    "zeile": 363
    },
    {
     "anker": "statistiker-alle-zuruecksetzen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 644
+    "zeile": 643
    },
    {
     "anker": "statistiker-eigene-kosten-erfassen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1728
+    "zeile": 1727
    },
    {
     "anker": "statistiker-eigene-kosten-loeschen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1789
+    "zeile": 1788
    },
    {
     "anker": "statistiker-eigene-kosten-wiederherstellen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1826
+    "zeile": 1825
    },
    {
     "anker": "statistiker-entscheidung-korrigieren",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 795
+    "zeile": 794
    },
    {
     "anker": "statistiker-entscheidung-vorschlagen",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 735
+    "zeile": 734
    },
    {
     "anker": "statistiker-kostenmodell-aendern",
     "datei": "src/modules/statistik/components/KostenInventar.jsx",
-    "zeile": 166
+    "zeile": 165
    },
    {
     "anker": "statistiker-kostenmodell-standard",
     "datei": "src/modules/statistik/components/KostenInventar.jsx",
-    "zeile": 182
+    "zeile": 181
    },
    {
     "anker": "statistiker-leistungszeitraum",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 851
+    "zeile": 850
    },
    {
     "anker": "statistiker-leistungszeitraum-reset",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 906
+    "zeile": 905
    },
    {
     "anker": "statistiker-masse-ablehnen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 604
+    "zeile": 603
    },
    {
     "anker": "statistiker-periode",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 233
+    "zeile": 232
    },
    {
     "anker": "statistiker-pilotage",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 411
+    "zeile": 410
    },
    {
     "anker": "statistiker-remontees",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 595
+    "zeile": 594
    },
    {
     "anker": "statistiker-rentab-analysieren",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1388
+    "zeile": 1387
    },
    {
     "anker": "statistiker-rentab-export",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1251
+    "zeile": 1250
    },
    {
     "anker": "statistiker-simulation",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 870
+    "zeile": 869
    },
    {
     "anker": "statistiker-vorschlag-entscheiden",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 709
+    "zeile": 708
    },
    {
     "anker": "statistiker-wirtschaftsregeln-aendern",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 463
+    "zeile": 462
    },
    {
     "anker": "statistiker-wirtschaftsregeln-reset",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 464
+    "zeile": 463
    },
    {
     "anker": "statkosten",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1591
+    "zeile": 1590
    },
    {
     "anker": "statzuord",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 2112
+    "zeile": 2111
    },
    {
     "anker": "wirtschaft-cockpit.erloes-stufen",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 696
+    "zeile": 695
    },
    {
     "anker": "wirtschaft.aktionen",
@@ -40478,32 +40923,32 @@
    {
     "anker": "entscheidung.",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 742
+    "zeile": 741
    },
    {
     "anker": "entscheidung.ablehnen",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 785
+    "zeile": 784
    },
    {
     "anker": "entscheidung.ablehnung-aufheben",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 788
+    "zeile": 787
    },
    {
     "anker": "entscheidung.status-weiter",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 780
+    "zeile": 779
    },
    {
     "anker": "entscheidung.wirkung",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 784
+    "zeile": 783
    },
    {
     "anker": "entscheidung.wirkung-korrigieren",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 791
+    "zeile": 790
    },
    {
     "anker": "erloes-geldeingang-je-baustelle",
@@ -40528,147 +40973,147 @@
    {
     "anker": "pm-rentabilitaet",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1373
+    "zeile": 1372
    },
    {
     "anker": "rentab.marge-rechnung",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1360
+    "zeile": 1359
    },
    {
     "anker": "statistik.rentabilitaet.herkunft",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1420
+    "zeile": 1419
    },
    {
     "anker": "statistik.rentabilitaet.herkunft-",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 988
+    "zeile": 987
    },
    {
     "anker": "statistik.wirtschaft",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 2141
+    "zeile": 2140
    },
    {
     "anker": "statistiker-alarme",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 364
+    "zeile": 363
    },
    {
     "anker": "statistiker-alle-zuruecksetzen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 644
+    "zeile": 643
    },
    {
     "anker": "statistiker-eigene-kosten-erfassen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1728
+    "zeile": 1727
    },
    {
     "anker": "statistiker-eigene-kosten-loeschen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1789
+    "zeile": 1788
    },
    {
     "anker": "statistiker-eigene-kosten-wiederherstellen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1826
+    "zeile": 1825
    },
    {
     "anker": "statistiker-entscheidung-korrigieren",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 795
+    "zeile": 794
    },
    {
     "anker": "statistiker-entscheidung-vorschlagen",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 735
+    "zeile": 734
    },
    {
     "anker": "statistiker-kostenmodell-aendern",
     "datei": "src/modules/statistik/components/KostenInventar.jsx",
-    "zeile": 166
+    "zeile": 165
    },
    {
     "anker": "statistiker-kostenmodell-standard",
     "datei": "src/modules/statistik/components/KostenInventar.jsx",
-    "zeile": 182
+    "zeile": 181
    },
    {
     "anker": "statistiker-leistungszeitraum",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 851
+    "zeile": 850
    },
    {
     "anker": "statistiker-leistungszeitraum-reset",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 906
+    "zeile": 905
    },
    {
     "anker": "statistiker-masse-ablehnen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 604
+    "zeile": 603
    },
    {
     "anker": "statistiker-periode",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 233
+    "zeile": 232
    },
    {
     "anker": "statistiker-pilotage",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 411
+    "zeile": 410
    },
    {
     "anker": "statistiker-remontees",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 595
+    "zeile": 594
    },
    {
     "anker": "statistiker-rentab-analysieren",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1388
+    "zeile": 1387
    },
    {
     "anker": "statistiker-rentab-export",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1251
+    "zeile": 1250
    },
    {
     "anker": "statistiker-simulation",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 870
+    "zeile": 869
    },
    {
     "anker": "statistiker-vorschlag-entscheiden",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 709
+    "zeile": 708
    },
    {
     "anker": "statistiker-wirtschaftsregeln-aendern",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 463
+    "zeile": 462
    },
    {
     "anker": "statistiker-wirtschaftsregeln-reset",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 464
+    "zeile": 463
    },
    {
     "anker": "statkosten",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1591
+    "zeile": 1590
    },
    {
     "anker": "statzuord",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 2112
+    "zeile": 2111
    },
    {
     "anker": "wirtschaft-cockpit.erloes-stufen",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 696
+    "zeile": 695
    },
    {
     "anker": "wirtschaft.aktionen",
@@ -41045,32 +41490,32 @@
    {
     "anker": "entscheidung.",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 742
+    "zeile": 741
    },
    {
     "anker": "entscheidung.ablehnen",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 785
+    "zeile": 784
    },
    {
     "anker": "entscheidung.ablehnung-aufheben",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 788
+    "zeile": 787
    },
    {
     "anker": "entscheidung.status-weiter",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 780
+    "zeile": 779
    },
    {
     "anker": "entscheidung.wirkung",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 784
+    "zeile": 783
    },
    {
     "anker": "entscheidung.wirkung-korrigieren",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 791
+    "zeile": 790
    },
    {
     "anker": "erloes-geldeingang-je-baustelle",
@@ -41095,147 +41540,147 @@
    {
     "anker": "pm-rentabilitaet",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1373
+    "zeile": 1372
    },
    {
     "anker": "rentab.marge-rechnung",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1360
+    "zeile": 1359
    },
    {
     "anker": "statistik.rentabilitaet.herkunft",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1420
+    "zeile": 1419
    },
    {
     "anker": "statistik.rentabilitaet.herkunft-",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 988
+    "zeile": 987
    },
    {
     "anker": "statistik.wirtschaft",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 2141
+    "zeile": 2140
    },
    {
     "anker": "statistiker-alarme",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 364
+    "zeile": 363
    },
    {
     "anker": "statistiker-alle-zuruecksetzen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 644
+    "zeile": 643
    },
    {
     "anker": "statistiker-eigene-kosten-erfassen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1728
+    "zeile": 1727
    },
    {
     "anker": "statistiker-eigene-kosten-loeschen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1789
+    "zeile": 1788
    },
    {
     "anker": "statistiker-eigene-kosten-wiederherstellen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1826
+    "zeile": 1825
    },
    {
     "anker": "statistiker-entscheidung-korrigieren",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 795
+    "zeile": 794
    },
    {
     "anker": "statistiker-entscheidung-vorschlagen",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 735
+    "zeile": 734
    },
    {
     "anker": "statistiker-kostenmodell-aendern",
     "datei": "src/modules/statistik/components/KostenInventar.jsx",
-    "zeile": 166
+    "zeile": 165
    },
    {
     "anker": "statistiker-kostenmodell-standard",
     "datei": "src/modules/statistik/components/KostenInventar.jsx",
-    "zeile": 182
+    "zeile": 181
    },
    {
     "anker": "statistiker-leistungszeitraum",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 851
+    "zeile": 850
    },
    {
     "anker": "statistiker-leistungszeitraum-reset",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 906
+    "zeile": 905
    },
    {
     "anker": "statistiker-masse-ablehnen",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 604
+    "zeile": 603
    },
    {
     "anker": "statistiker-periode",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 233
+    "zeile": 232
    },
    {
     "anker": "statistiker-pilotage",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 411
+    "zeile": 410
    },
    {
     "anker": "statistiker-remontees",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 595
+    "zeile": 594
    },
    {
     "anker": "statistiker-rentab-analysieren",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1388
+    "zeile": 1387
    },
    {
     "anker": "statistiker-rentab-export",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1251
+    "zeile": 1250
    },
    {
     "anker": "statistiker-simulation",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 870
+    "zeile": 869
    },
    {
     "anker": "statistiker-vorschlag-entscheiden",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 709
+    "zeile": 708
    },
    {
     "anker": "statistiker-wirtschaftsregeln-aendern",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 463
+    "zeile": 462
    },
    {
     "anker": "statistiker-wirtschaftsregeln-reset",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 464
+    "zeile": 463
    },
    {
     "anker": "statkosten",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 1591
+    "zeile": 1590
    },
    {
     "anker": "statzuord",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 2112
+    "zeile": 2111
    },
    {
     "anker": "wirtschaft-cockpit.erloes-stufen",
     "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "zeile": 696
+    "zeile": 695
    },
    {
     "anker": "wirtschaft.aktionen",
@@ -46140,32 +46585,32 @@
      {
       "anker": "pm-rentabilitaet",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1373
+      "zeile": 1372
      },
      {
       "anker": "rentab.marge-rechnung",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1360
+      "zeile": 1359
      },
      {
       "anker": "statistik.rentabilitaet.herkunft",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1420
+      "zeile": 1419
      },
      {
       "anker": "statistik.rentabilitaet.herkunft-",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 988
+      "zeile": 987
      },
      {
       "anker": "statistiker-rentab-analysieren",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1388
+      "zeile": 1387
      },
      {
       "anker": "statistiker-rentab-export",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1251
+      "zeile": 1250
      }
     ]
    }
@@ -47061,32 +47506,32 @@
      {
       "anker": "pm-rentabilitaet",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1373
+      "zeile": 1372
      },
      {
       "anker": "rentab.marge-rechnung",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1360
+      "zeile": 1359
      },
      {
       "anker": "statistik.rentabilitaet.herkunft",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1420
+      "zeile": 1419
      },
      {
       "anker": "statistik.rentabilitaet.herkunft-",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 988
+      "zeile": 987
      },
      {
       "anker": "statistiker-rentab-analysieren",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1388
+      "zeile": 1387
      },
      {
       "anker": "statistiker-rentab-export",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 1251
+      "zeile": 1250
      }
     ]
    },
@@ -47186,7 +47631,7 @@
      {
       "anker": "statzuord",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 2112
+      "zeile": 2111
      }
     ]
    },
@@ -48119,7 +48564,7 @@
      "2026-11-26|statistiker|falscher-akteur|bestaetigungRepository.antwort#kontrolle",
      "2026-11-29|einsatzleiter|recht-entzogen|bestaetigungRepository.antwort#kontrolle"
     ],
-    "ancresDeLaVue": 49,
+    "ancresDeLaVue": 146,
     "candidates": [
      {
       "anker": "ma-plan-schicht",
