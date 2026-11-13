@@ -1,1 +1,2 @@
 src/__tests__/u-app3-1111/gf-l-04-schalter.test.js
+src/modules/stammdaten/__tests__/perf-stamm-1111/stamm-oeffnen-browser.test.js
