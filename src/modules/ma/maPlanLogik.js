@@ -44,7 +44,7 @@ export function wochenBlickTage({ tage, datumVon, eins = [], statusVon, abwesend
       abw: (abwesend && abwesend(dd)) || null,
       schichten: eins.filter((e) => e.tag === d).map((e) => ({
         id: e.id, block: e.block, tag: e.tag, baustelle: e.baustelle || "", zeit: e.uhrzeit || "",
-        punkt: blickPunkt(((statusVon && statusVon(e)) || {}).st, !!(e.wirk && !e.wirk.zaehlt && !e.unbestaetigt)),
+        punkt: blickPunkt(((statusVon && statusVon(e)) || {}).st, !!(e.wirk && !e.wirk.zaehlt && !e.unbestaetigt && !e.wirk.pending)),   // FAUTE-A2-partiels-04 : un Ausfall en attente (« Entscheidung offen ») reste SA Schicht, pas « storno »
       })),
     };
   });
