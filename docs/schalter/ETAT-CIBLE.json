@@ -1106,15 +1106,6 @@
   },
   {
    "quelle": "read_from",
-   "cle": "lohn:abrechnung_nur_lohn",
-   "prod": null,
-   "staging": null,
-   "valeur_ein": "an",
-   "fiche": "docs/schalter/lohn-abrechnung-nur-lohn.md",
-   "migration": "20261112431400_m2_lohn_abrechnung_nur_lohn_schalter.sql"
-  },
-  {
-   "quelle": "read_from",
    "cle": "dokumente:archiv_ohne_warten",
    "prod": null,
    "staging": null,
