@@ -1,5 +1,5 @@
 # FICHE DE FENÊTRE : A.mig (réécrite à CHAQUE battement ; la dernière version fait foi)
-- Mise à jour : 20:05Z (jumelle compte M4)
+- Mise à jour : 20:07Z (jumelle compte M4)
 - Session : jumelle sur le compte M4 (ancienne session du compte M1 arrêtée après PASSÉ 14:06Z), modèle claude-opus-5-5.
 - Coordinateur : M4 depuis 13:46Z (passation M1, confirmée par M1 13:51Z) ; RENDU, DEMANDE, BLOQUÉ → M4 par le bus.
 - Rôle et lot : relecture des migrations, sondes AVANT/APRÈS et diags, ordre de pose (FILE-37), numéros (travail/NUMEROS.md). Je ne pose JAMAIS ; je ne lis ni la prod ni le staging.
@@ -34,3 +34,4 @@
 - 19:56Z : E7 verdicts (travail/A.mig/E7-verdicts.md) : 15 abandons, 432970/980/990 (QCM), 4 questions à M4 (D12, A5/g24, k1, zeile_c/d), 4 droits sans lecteur → abandon proposé, meine_dokumente à l'app.
 - 19:58Z : 433000 réservé (D1 L-D7, M3.paiea39) : NON tel quel (retrait sans AUS) ; forme AUS proposée.
 - 20:05Z : 432960 OUI final @2cbfd289d0, sondes @e97d66d609. 433000 v2 → M4.r-paie-39.
+- 20:07Z : 432660 posée prod 20:06Z. E7 : réponses M4 notées ; 433010 (k1 ma_sitzung) à M1.a3-sql. Le 38 doit contenir e4e41f4698 (432660).

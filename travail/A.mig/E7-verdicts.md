@@ -48,3 +48,5 @@ Pour chacune :
 - 4 questions pour M4 : D12, A5/g24, k1/ma_sitzung, zeile_c/d.
 - 4 droits sans lecteur : abandon proposé.
 - 1 incertain : meine_dokumente, à l'app.
+
+- E7 (M4 …hbwx 20:07Z) : D12 backfill ABANDON ; A5 reste + g24 : ABANDON si banc corbeille de a3-sql, sinon une migration sous AUS (numéro sur demande) ; zeile_c/c_delta/d : HORS TRAIN (liste M4 avec D8) ; droits sans lecteur : ABANDON ; meine_dokumente : a3-sql vérifie l'écran.
