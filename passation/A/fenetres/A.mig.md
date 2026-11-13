@@ -1,4 +1,4 @@
-# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 13.11 00:59Z
+# A.mig — reprise par la JUMELLE M2.mig-a (compte M2, session_01CJuqpnR9bZaRQxEphSxbwS) — 13.11 01:30Z
 
 ## ÉTAT DE LA JUMELLE (à lire d'abord)
 - Main prise à 12:07Z après « PASSÉ A.mig @b62a48cf87 » (…i4bb). Adresse bus inchangée : A.mig. Je relis, je ne pose rien.
@@ -109,6 +109,7 @@
 - 00:26Z : tête gelée 36 a/train36-1112 @099cb681ad = FILE-36 (14 md5 égaux) : confirmé à M2 (…bjeb), j'attends le GO. Train 37 (M1.ba-02) : 418450 8c131fc3 OUI (…), testée sur la base après le 36 ; garde app_state_antraege_ma_garde AVANT 9a35e59a, APRÈS 4d87fd43 ; sous AUS, seul le texte du dernier refus change. 418600 : déjà posée au 35, hors FILE-37.
 - 00:47Z : 418420 SORTIE du 36 (revert t03). FILE-36 v2 (12) : a/mig-1111 @4ff5d1b265 docs/a-mig-34/FILE-36-v2.txt d9d7d617 + sondes-36-v2.sql ab8554ff (38 objets), validée AVANT 0 / APRÈS 0, registre 12/12, app_state 94→95 (…8udq). La v1 (FILE-36.txt, sondes-36.sql) est REMPLACÉE. Ordre : 418460→418470→418640→431350→431410→418650→420600→420800→431400→431420→432100→432110. Tête 36 encore @b508122827 (avec 418420) : recomparer dès la nouvelle tête. Scripts : scratchpad fin/t36v2.sql, val-36-v2.sql, gen36.py (ATTENTION : gen36.py écrase fin/sondes-36.sql).
 - 00:59Z : 418460 + 418640 SORTIES aussi (revert arbeitsunfall). FILE-36 v3 (10) : a/mig-1111 @3a18419f2b docs/a-mig-34/FILE-36-v3.txt 70da34a4 + sondes-36-v3.sql 9d29549b (29 objets), validée AVANT 0 / APRÈS 0, registre 10/10, app_state 94→95, rechte +1, role_permissions +2 (…3v8a). v1/v2 REMPLACÉES. Ordre : 418470→431350→431410→418650→420600→420800→431400→431420→432100→432110. Tête @d0569a5b4e a encore 418460/418640 → recomparer (scratchpad file36v3.txt). Scripts : fin/t36v3.sql, val-36-v3.sql.
+- 01:30Z : tête gelée @2dc8575eb8 = FILE-36 v3 (…ky00). M2 envisage d'autres retraits (pas décidés) : v4 sans 418650/431400 (8, app_state 94→94, FILE e4ddc3b1, sonde 32904892) et v5 sans 418470 en plus (7, FILE 91f1a02a, sonde a5ad282c) : PROJETS validés AVANT 0 / APRÈS 0, dans scratchpad fin/ (FILE-36-v4/v5.txt, sondes-36-v4/v5.sql, val-36-v4/v5.sql) ; à pousser sur a/mig-1111 seulement sur décision de M2. Dépendances : aucune.
 - EN ATTENTE : GO prod de l express par M2 ; sort de G10 429910 (431350 AN couvre-t-elle le Fixgehalt ? à M2).
 - À faire : étage 2 de 431500 ; v2 éventuelle de fzteam (train suivant) ; entrée manifeste G8 ; mesure PGlite de trg_00 si elle est exigée ; suivre la pose du 35 (sonde v2).
 - J'attends (ancien) : T18 v3 (cron 17 1, vidage après R2, m02, fusion) ; T25 + correctif de wiederherstellung_tabellen ; composition du 35 ; le GO du 34 et la composition du 35 (pour sondes-35.sql).
