@@ -1,0 +1,3 @@
+src/modules/chat/__tests__/ma-chat-sprache-ui.test.jsx	execSync	src/modules/chat/__tests__/ma-chat-sprache-ui.test.jsx
+src/modules/chat/__tests__/ma-chat-termin-ui.test.jsx	execSync	src/modules/chat/__tests__/ma-chat-termin-ui.test.jsx
+src/modules/dispoteam/__tests__/komm-vertrag.test.js	execFile	src/modules/dispoteam/__tests__/komm-vertrag.test.js

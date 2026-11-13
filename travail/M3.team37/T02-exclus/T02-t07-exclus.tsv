@@ -1,0 +1,5 @@
+src/lib/__tests__/r35-offline-teil-nachsenden.test.js	spawn	src/__tests__/_pglite-modell.js
+src/lib/__tests__/r3637a-sentinelle-ma-schreibt-nicht.test.js	spawnSync	src/lib/__tests__/r3637a-sentinelle-ma-schreibt-nicht.test.js
+src/lib/dispo/__tests__/okt-entscheidungen.test.js	execFile	scripts/v10/balayage/sql-mondes.mjs
+src/lib/dispo/__tests__/okt-essai-a-blanc.test.js	execFile	scripts/v10/balayage/sql-mondes.mjs
+src/lib/dispo/__tests__/wortlaut-527-woche-ersetzen.test.js	execFile	scripts/v10/balayage/sql-mondes.mjs
