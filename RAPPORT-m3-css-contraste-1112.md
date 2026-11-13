@@ -7,6 +7,22 @@ neuve depuis `ed6b4c7ad0`, avec `m3/css-postfach-sombre-1112` @`fee73911f7` **fo
 
 ---
 
+## POINT D'ARRÊT — W9 POUR LE 37 (13.11, ~03:10Z) — branche m3/css-contraste-37-1112, depuis le 36 figé ee18deeb2c
+
+- W9 + ① reverté du 36 (f2a5cf3507) pour le rouge navigateur ziele-44-browser (M2.preuves-36, bissection 2d8a6af1cd vert →
+  f9de32a9a8 rouge) : « AUS · dispo · lage · 820 px : la cible reste sous 44 px » → expected 0 to be greater than 0.
+- CAUSE (lecture) : ① src/styles/refonte/telefonZiel.js. TABLET_GESTE_CSS donne min-height:var(--tap) à tout bouton de .main
+  sous (pointer:coarse), et tabletZiel reprenait 2 règles de l'assistant : le lien « Tagesplan öffnen » de la Lage
+  (button.sx-link, 32 px) passait à 44 px SANS l'interrupteur smart.ziele_44, qui possède ces cibles (zieleStil.js).
+- CORRECTION : ZIELE_44_EIGEN (les 5 cibles de zieleStil.js) exclues par :not(:where(…)) (poids nul) de TABLET_GESTE_CSS et
+  filtrées de tabletZiel. zieleStil.js et le banc ziele-44 non touchés. Banc node w9-ziele44-aus.test.js : ROUGE 2/5 → VERT 5/5.
+- Branche : revert du revert f2a5cf3507 (styles.js à part), puis les 13 remplacements styles.js un commit chacun
+  (21440 lignes), puis la correction. Auteur M3, 0 signature.
+- Bancs node du wagon : 252/252 (contraste-modules 6/6 : w9-zone est dans le 36).
+- En cours : l'ensemble exigé par M2 (…9et8) sous le lanceur-piège @fe84f2af50 : balayage-62, étape 4 (x31b, hotfix-*, diagnose,
+  wortlaut-*, v10.loi*, lib/__tests__, rechte*, design*, banc-ohne-prod), 13 c15, tests changés, lecteurs = 1099 fichiers.
+- Bancs NAVIGATEUR (M2.preuves) : smart-ziele44/ziele-44-browser.test.js (attendu 5/5) ; css-contraste-1112/banc-contraste.nav.test.js.
+
 ## POINT D'ARRÊT FINAL — M3.css-finir (12.11, ~21:20Z) — RENDU W9 + ① pour le 36
 
 - Refusion (merge) de la tête du 35 @4a331d3bb6. styles.js : 13 remplacements rejoués un commit chacun (ae8b390811..2cbf8d5fcb), état identique, 21440 lignes.
