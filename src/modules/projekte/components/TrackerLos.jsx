@@ -10,7 +10,8 @@ import { tt } from "../../../i18n.js";
 import { euro, clean } from "../../../lib/format.js";
 import { losFarbe } from "../trackerEinstellungen.js";
 import { pct1, mengeDe, tagDe, statusKlasse, lnFeldPatch } from "../trackerDaten.js";
-import "./tracker.css";
+import { trackerStilEinsetzen } from "./trackerStil.js";
+trackerStilEinsetzen("t51-tracker");   // pas un import .css : un asset de moins (MAX_ASSETS)
 
 const St = ({ s }) => (s ? <span className={`trk-st trk-st-${statusKlasse(s)}`}>{tt(s)}</span> : null);
 const KPI = [

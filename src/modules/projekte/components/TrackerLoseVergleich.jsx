@@ -16,8 +16,8 @@ import { losFarbe } from "../trackerEinstellungen.js";
 import { pct1 } from "../trackerDaten.js";
 import { fixedDe } from "../tracker.js";
 import { handlungsbedarf } from "../alarmZentrale.js";
-import "./tracker.css";
-import "./trackerLoseVergleich.css";
+import { trackerStilEinsetzen } from "./trackerStil.js";
+trackerStilEinsetzen("t51-tracker"); trackerStilEinsetzen("t51-tracker-lose-vergleich");   // pas d import .css : un asset de moins (MAX_ASSETS)
 
 const zahl = (x) => (Number.isFinite(+x) ? +x : 0);
 const monatKurz = (iso) => { const [y, m] = String(iso).split("-"); return `${m}.${String(y).slice(2)}`; };

@@ -11,7 +11,8 @@ import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { losFarbe } from "../trackerEinstellungen.js";
 import { pct1 } from "../trackerDaten.js";
-import "./tracker.css";
+import { trackerStilEinsetzen } from "./trackerStil.js";
+trackerStilEinsetzen("t51-tracker");   // pas un import .css : un asset de moins (MAX_ASSETS)
 
 const B = 640, H = 220, L = 44, R = 92, O = 12, U = 28;   // largeur, hauteur, marges gauche / droite / haut / bas
 const STRICH = ["", "6 3", "2 3", "8 3 2 3"];
