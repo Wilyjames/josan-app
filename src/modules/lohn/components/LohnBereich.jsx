@@ -21,7 +21,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { NUR_SUIVI_ROLLEN } from "../rechte.js";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query"; import LohnPostfach from "./LohnPostfach.jsx"; import { lohnPostfachAn } from "../lohnPostfach.js"; import { readFromKarte } from "../../../data/backendFlag.js"; // M2.reste-non-fait 12.11 : Wortlaut 525 Lohn-Postfach, AUS postfach:lohn (collé)
-import { tt } from "../../../i18n.js"; import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx";   // T32 : kopf sous ui:zentrale_kopf (AUS : rien) import RechnungsausgangImport from "./RechnungsausgangImport.jsx";   // G1 (Wilfrid 09.11.2026)
+import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt } from "../../../i18n.js"; import RechnungsausgangImport from "./RechnungsausgangImport.jsx";   // G1 (Wilfrid 09.11.2026)
 import { clean, euroTausend as euro, fmtH, gleicherName, namensSchluessel, rund2 } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
 import { dateLabel, monthKey, monthLabel, dayDate, DAYS_S, heuteIso, berlinDatum } from "../../../lib/dates.js";
 // 04.09.2026, scénario S34 — « die Waisenzeile, die ihren Namen behält ». La

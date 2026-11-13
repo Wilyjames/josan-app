@@ -28,7 +28,7 @@
 // ============================================================
 import { useEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { tt } from "../../../i18n.js"; import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx";   // T32 : kopf sous ui:zentrale_kopf (AUS : rien) import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // G6 (30.10)
+import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // G6 (30.10)
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { clean } from "../../../lib/format.js";

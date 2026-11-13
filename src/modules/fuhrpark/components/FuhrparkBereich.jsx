@@ -28,7 +28,7 @@ function useFormularSichtbar(offen) {
   }, [offen]);
   return ref;
 }
-import { tt, ttSatz } from "../../../i18n.js"; import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx";   // T32 : kopf sous ui:zentrale_kopf (AUS : rien)
+import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt, ttSatz } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx";   // 11.11 · Lot E
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";

@@ -15,7 +15,7 @@ import { KAT_LABEL } from "../kostenKategorien.js"; import { fahrzeugHerkunftTex
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
-import { tt, activeLocale } from "../../../i18n.js"; import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx";   // T32 : kopf sous ui:zentrale_kopf (AUS : rien)
+import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { buildGeld } from "../../../lib/geld.js"; import { useLohnPforte } from "../lohnPforte.js";   // LAUF 4 · R2
 // n°108 : les Nachträge GENEHMIGT remontent chez le Statistiker — le pont.
