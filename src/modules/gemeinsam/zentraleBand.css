@@ -3,3 +3,7 @@
 .shell .zentrale .zentrale-glieder[data-ueberlauf=start]{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent)}
 .shell .zentrale .zentrale-glieder[data-ueberlauf=mitte]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent)}
 .shell .zentrale .zentrale-glieder[data-ueberlauf=ende]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 20px);mask-image:linear-gradient(90deg,transparent,#000 20px)}
+/* HOTFIX 13.11 (propriétaire, contrôle visuel nav37) — un Ressort d'UN seul module du même nom (Leistungsnachweise) :
+   la bande compacte lisait « Leistungsnachweise | Leistungsnachweise ». Le nom du Ressort reste ; la pastille qui le
+   répète, sans autre module où aller, se retire (data-einzeln, posé par ZentraleBand.jsx). */
+.shell .zentrale[data-kompakt][data-einzeln] .zentrale-glieder{display:none}
