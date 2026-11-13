@@ -7914,7 +7914,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   // jour actif AVANT d, sans écraser l'existant ; notifs dédupliquées.
   // Bloc 6 (mission 48) : la règle de fusion vit dans lib/vortag.js (testée) —
   // un VORSCHLAG pur : seules les cellules vides sont remplies.
-  const teamVomVortag=(bi,d)=>{if(nurLesen)return;if(sim&&!simAus.current){toast(tt("Im Zwilling nicht möglich — erst übernehmen oder verwerfen."),"warn");return;}   /* AUDIT3 A3-app-T3-04/T4-03 (13.11) : pendant la simulation, ce geste écrivait le VRAI plan et prévenait ; il est fermé jusqu'à « übernehmen » ou « Verwerfen » */
+  const teamVomVortag=(bi,d)=>{if(nurLesen)return;if(stammSchalterAn("planung:edit_monat_zu")&&monatSperrt(d))return;/* AUDIT3 A3-app-T3-01 (13.11) : le mois clos, sous interrupteur AUS planung:edit_monat_zu — docs/schalter/planung-edit-monat-zu.md */if(sim&&!simAus.current){toast(tt("Im Zwilling nicht möglich — erst übernehmen oder verwerfen."),"warn");return;}   /* AUDIT3 A3-app-T3-04/T4-03 (13.11) : pendant la simulation, ce geste écrivait le VRAI plan et prévenait ; il est fermé jusqu'à « übernehmen » ou « Verwerfen » */
     const b=week.blocks[bi];if(!b)return;
     const p=letzterTagMitTeam(b,d);
     if(p<0){toast(tt("Kein vorheriger Tag mit Team in dieser Baustelle."),"warn");return;}
