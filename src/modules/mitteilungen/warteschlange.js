@@ -29,7 +29,7 @@ import { kannBearbeiten, vorschussBetragSichtbar } from "../antraege/logic.js";
 import { abwesenheitUnentschieden } from "../abwesenheit/logic.js";
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
 import { darfSchreiben, msgTopic } from "../../lib/roles.js";
-import { kwVon } from "../gemeinsam/modulNavigation.js"; import { euro, zahlAusDe } from "../../lib/format.js"; import { berlinTag } from "../../lib/dates.js";
+import { kwVon } from "../gemeinsam/modulNavigation.js"; import { euro, zahlAusDe } from "../../lib/format.js"; import { berlinTag } from "../../lib/dates.js"; import { schalterAn } from "../../data/backendFlag.js";   // FAUTE-A2-partiels-03 : interrupteur en fin de fichier
 
 const clean = (s) => String(s == null ? "" : s).trim();
 const TAG_MS = 24 * 60 * 60 * 1000;
@@ -69,9 +69,9 @@ export function sichtbareArten({ drole, ansichten = [], schreibRechte = null, oh
     antrag: hat("antr") && (kannBearbeiten(d, "sonstige") || kannBearbeiten(d, "tausch") || kannBearbeiten(d, "vorschuss")),
     kraftstoff: hat("fuel") && rechtOderStandard("kraftstoff.bearbeiten", d, ["master", "chefin", "kraftstoff"]),
     material: hat("material") && darfSchreiben("material", d, schreibRechte),
-    ln: hat("ln"),
+    ln: hat("ln") && (!nurMitEntscheidungAn() || darfSchreiben("ln", d, schreibRechte)),   // FAUTE-A2-partiels-03 : sous EIN, seulement à qui décide
     unterkunft: hat("unterkunft"),
-    stellungnahme: hat("notation"),
+    stellungnahme: hat("notation") && (!nurMitEntscheidungAn() || darfSchreiben("notation", d, schreibRechte)),   // FAUTE-A2-partiels-03
   };
   return ART_REIHE.filter((a) => darf[a]);
 }
@@ -391,3 +391,14 @@ export function initialen(name) {
 }
 
 export const _intern = { isoTag, tageBis };
+
+// ============================================================
+//  13.11.2026 · FAUTE-A2-partiels-03 (OUI M1 10:06Z) — LA FILE MONTRAIT DU
+//  TRAVAIL SANS DROIT DE DÉCISION. Teamleiter et QM voient les vues « ln » et
+//  « notation » en lecture seule, mais la file leur listait les LN et les
+//  Stellungnahmen comme du travail à faire. Sous EIN, ces deux sortes ne
+//  vont qu'à qui peut décider (darfSchreiben). Sous AUS (défaut), la file
+//  d'avant, mot pour mot. Fiche : docs/schalter/mitteilungen-arten-nur-mit-entscheidung.md
+// ============================================================
+export const NUR_MIT_ENTSCHEIDUNG_SCHALTER = "mitteilungen.arten_nur_mit_entscheidung";
+function nurMitEntscheidungAn() { try { return schalterAn(NUR_MIT_ENTSCHEIDUNG_SCHALTER); } catch { return false; } }

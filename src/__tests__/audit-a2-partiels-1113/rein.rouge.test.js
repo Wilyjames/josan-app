@@ -1,6 +1,6 @@
 // AUDIT A2-partiels (13.11) — bancs ROUGES sur des fonctions pures. Monde inventé.
 import { describe, it, expect } from "vitest";
-import { anfragenWarteschlange, sichtbareArten } from "../../modules/mitteilungen/warteschlange.js";
+import { anfragenWarteschlange, sichtbareArten, NUR_MIT_ENTSCHEIDUNG_SCHALTER } from "../../modules/mitteilungen/warteschlange.js"; import { _readFromFuerBank } from "../../data/backendFlag.js";   // FAUTE-A2-partiels-03 : banc joué sous EIN (OUI M1 10:06Z)
 import { DISPO_ALLOW } from "../../lib/roles.js";
 import { wochenBlickTage } from "../../modules/ma/maPlanLogik.js";
 import { abschlussDatenJeSchicht, abschlussAmpel } from "../../modules/durchfuehrung/abschluss.js";
@@ -20,11 +20,11 @@ describe("FAUTE-A2-partiels-02 · file des Anfragen : un Tausch lu au numéro du
 describe("FAUTE-A2-partiels-03 · file des Anfragen : du travail montré sans droit de décision", () => {
   for (const drole of ["teamleiter", "qm"]) {
     it(`${drole} : ni « ln » ni « stellungnahme » (vue seule, darfSchreiben faux)`, () => {
-      const a = sichtbareArten({ drole, ansichten: DISPO_ALLOW[drole] || [] });
+      _readFromFuerBank({ [NUR_MIT_ENTSCHEIDUNG_SCHALTER]: "an" }); let a; try { a = sichtbareArten({ drole, ansichten: DISPO_ALLOW[drole] || [] }); } finally { _readFromFuerBank(null); }
       expect(a).not.toContain("ln");
       expect(a).not.toContain("stellungnahme");
     });
-  }
+  }  it("AUS (défaut) : la prod est inchangée — teamleiter et qm gardent « ln » et « stellungnahme » ; chefin les garde sous EIN", () => { _readFromFuerBank({}); try { for (const d of ["teamleiter", "qm"]) { const a = sichtbareArten({ drole: d, ansichten: DISPO_ALLOW[d] || [] }); expect(a).toContain("ln"); expect(a).toContain("stellungnahme"); } _readFromFuerBank({ [NUR_MIT_ENTSCHEIDUNG_SCHALTER]: "an" }); const c = sichtbareArten({ drole: "chefin", ansichten: DISPO_ALLOW.chefin || [] }); expect(c).toContain("ln"); expect(c).toContain("stellungnahme"); } finally { _readFromFuerBank(null); } });
 });
 
 describe("FAUTE-A2-partiels-04 · semaine du MA : une Ausfallschicht en attente affichée « storno »", () => {
