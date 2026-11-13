@@ -1112,6 +1112,15 @@
    "valeur_ein": "an",
    "fiche": "docs/schalter/verlauf-lohn-verdeckt.md",
    "migration": "20261112431350_m2_verlauf_lohn_verdeckt.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "buero:alter_monat_sperre",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/buero-alter-monat.md",
+   "migration": "20261113433100_a2_buero_alter_monat_sperre.sql"
   }
  ]
 }
