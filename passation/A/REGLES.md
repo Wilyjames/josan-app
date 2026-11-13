@@ -29,3 +29,4 @@
 - 12.11 17:45Z : LANCEUR-PIÈGE OFFICIEL = m2/piege-proxys-1112 @fe84f2af50 (t-urgent ; OUI de chef-serveur-2 : R1 NODE_USE_ENV_PROXY=1, R2 port aléatoire + « prêt », R3 toutes les SUPABASE_* retirées). Tout banc qui sonde le réseau passe par lui. L'avertissement « EnvHttpProxyAgent experimental » sur stderr est accepté.
 - 12.11 17:45Z : toute fonction SQL neuve fait REVOKE EXECUTE FROM public, anon, puis GRANT seulement là où il le faut, avec un banc anon → 42501.
 - 12.11 18:17Z (PROPRIÉTAIRE) : M2 coordonne M3 ; synchro M2↔M3 toutes les 10 min (tâche planifiée de M2). Toute fenêtre (M2, jumelle -a ou M3) sans travail, avec ses têtes poussées, est ARCHIVÉE.
+- 13.11 03:12Z RÈGLE du propriétaire : toute fenêtre se lance avec le modèle Opus 5.5, en le nommant EXPLICITEMENT à la création (paramètre model), jamais par défaut. Vérification à 03:12Z : les 11 fenêtres du 37 tournent sur Opus 5.5, d'après le serveur (modèle de la session et dernier modèle servi).
