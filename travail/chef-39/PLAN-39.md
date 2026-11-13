@@ -85,3 +85,5 @@ File du jeton App.jsx du 39 (mise à jour) : lot j → A2-ma-19 → css m2 → T
 - A2-ma-19 + FG du jour + brouillon Team : m1/a2-ma-fix-1113 @83b62c0d26 (tous AUS) → 39 sans rien refaire (M4 …9gs3, a2-ma …7vdf) ; 4 bis par s-noms37, nav par nav37 (~21:45Z) ; App.jsx rang 2.
 - 20:08Z : nouvelle prod @4c2d28014c (ln-css, sakra, GF+pause, 432660) : le 39 la contient (merge à la création si le 38 ne l'a pas).
 - D5 : conditions …auih remplies @0c92882c7c (d5-wer-unter-aus 4/4, d5-veraltet-kopie-unter-ein 15/15).
+- D10 RENDU node (a3-sql …java) : 906/906, 0 rouge de sa faute ; nav 179 chez nav37b. À SURVEILLER au gel : lauf4/leser-anker-poser ⑬ rouge AUSSI sur la prod 51b741141d (pas dans les rouges acceptés du 37 : vient des hotfix d'après le 37 ?) → à vérifier sur 4c2d au gel du 39.
+- ba-05-material : déjà remplacé (429310/429410/429420, AUS) ; reste l'allumage de 3 clés (M4).
