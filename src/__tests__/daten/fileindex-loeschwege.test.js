@@ -68,8 +68,14 @@ describe("Teil 2 · kein Löschweg ohne seine Index-Zeile", () => {
     const app = readFileSync(join(SRC, "legacy/App.jsx"), "utf8");
     expect(app).toMatch(/import \{[^}]*\bdateiEntfernen\b[^}]*\} from "\.\.\/lib\/files\.js";/);
     // T36 W1 (train 37) : six des huit Löschwege sont partis avec SpeicherView (modules/dateien/SpeicherView.jsx, même import
-    //  de ../../lib/files.js) ; le compte se fait sur quelle() = App.jsx PUIS les écrans sortis. Même nombre : 8.
-    expect((quelle().match(/await dateiEntfernen\(/g) || []).length).toBe(8);
+    //  de ../../lib/files.js) ; le compte se fait sur quelle() = App.jsx PUIS les écrans sortis.
+    // AUDIT3 A3-app-T6-03 (OUI M1 07:32Z) : les 3 boucles de « Alle empfangenen Uploads löschen » vivent dans l'aide pure
+    //  modules/dateien/speicherAlle.js, qui REÇOIT dateiEntfernen (`entfernen:dateiEntfernen`). On compte les SITES d'appel :
+    //  5 `await dateiEntfernen(` + 1 `entfernen:dateiEntfernen` = 6. Et l'aide n'a pas d'autre porte que ce qu'elle reçoit.
+    expect((quelle().match(/await dateiEntfernen\(|entfernen:dateiEntfernen\b/g) || []).length).toBe(6);
+    const alle = readFileSync(join(SRC, "modules/dateien/speicherAlle.js"), "utf8");
+    expect(alle).toMatch(/await entfernen\(id\)/);
+    expect(alle).not.toMatch(/sSet\(|removeItem/);
   });
 
   it("Datei löschen → Binär null UND Zeile weg ; das Index stimmt", async () => {
