@@ -151,7 +151,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
   //  reconnexion après la panne ne fait pas une seconde cloche.
   // ============================================================
   const saveIst=async(e,dd,von,bis)=>{if(nurLesen)return sperrHinweis();
-    if(!istHM(von)||!istHM(bis))return toast(tt("Zeiten im Format HH:MM"),"warn");const rueckfrage=istRueckfrage({von:e.von,bis:e.bis},von,bis);if(rueckfrage&&!await frage({titel:tt("Ist-Zeit prüfen"),text:tt(rueckfrage),okLabel:tt("So speichern"),gefahr:false}))return;   // TRANCHÉ P062 : une Ist-Zeit improbable se fait confirmer — l app demande, elle ne bloque pas (même règle que Zeiterfassung.jsx)
+    if(!istHM(von)||!istHM(bis))return toast(tt("Zeiten im Format HH:MM"),"warn");const rueckfrage=istRueckfrage({von:e.von,bis:e.bis},von,bis);if(rueckfrage&&!await frage({titel:tt("Ist-Zeit prüfen"),text:tt(rueckfrage),okLabel:tt("So speichern"),gefahr:false}))return false;   // TRANCHÉ P062 : une Ist-Zeit improbable se fait confirmer — l app demande, elle ne bloque pas (même règle que Zeiterfassung.jsx)
     const istN=netMinutes(von,bis,dd);   // 01-B9 : la nuit du changement d'heure se mesure comme le plan (woche.js, avec la date)
     const vorherIst=ist[e.id];const neuerWert=!vorherIst||vorherIst.von!==von||vorherIst.bis!==bis;const entschieden=!!(vorherIst&&vorherIst.st&&vorherIst.st!=="offen");const imToleranz=Math.abs(istN-e.net)<=tol;const st=(entschieden&&!neuerWert)?vorherIst.st:"offen";   // AUD-D07-G2-005 (04.11.2026) : le salarié DÉCLARE, il ne libère pas — « ok » seulement par un profil sonder.ist_freigabe (R3.3 · F5)
     const mon=dd?monthKey(dd):(e.date?monthKey(e.date):null);
@@ -166,7 +166,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
         details:tt("Deine Ist-Zeit kann nach dem Monatsabschluss nicht mehr direkt geändert werden. Die Lohnabteilung prüft deine Korrektur."),
         eingabe:{label:tt("Grund (Pflicht)"),pflicht:true,mehrzeilig:true},
         okLabel:tt("Korrektur anfragen")});
-      if(!a||!a.ok)return;
+      if(!a||!a.ok)return false;
       try{
         await lohnKlaerungRepository.anlegen({name,monat:mon,schicht:e.id,
           grund:`${tt("Ist-Zeit-Korrektur nach Monatsabschluss")} · ${von}–${bis} (${tt("geplant")} ${fmtH(e.net)} h) — ${a.text}`},name);
@@ -175,12 +175,12 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
           titel:tt("Ist-Zeit nach Monatsabschluss"),
           text:`${name} · ${monthLabel(mon)} — ${a.text}`,ziel:{view:"lohn"}});
         toast(tt("Korrektur angefragt — die Lohnabteilung meldet sich."));
-      }catch(err){toast(schreibFehlerText(err),"err");}
+      }catch(err){toast(schreibFehlerText(err),"err");return false;}
       return;
     }
     // S04 — la porte pure décide (bloc au-dessus de `saveIst`), l'écran applique.
     const meldung=istMeldung({vorher:ist[e.id],plan:{von:e.von,bis:e.bis},ist:{von,bis},datum:dd||e.date||null});
-    const r=meldung.neu?await rueckmeldung(setIst(p=>({...(p||{}),[e.id]:{von,bis,st,ts:new Date().toISOString(),plan:e.net,...(me&&me.id?{maId:me.id}:{}),name}})),"state:ist"):null;if(r&&!r.ok)return;   // W1-f · 03-H2 : la porte a refusé → ni Verlauf, ni cloche, ni « gespeichert »
+    const r=meldung.neu?await rueckmeldung(setIst(p=>({...(p||{}),[e.id]:{von,bis,st,ts:new Date().toISOString(),plan:e.net,...(me&&me.id?{maId:me.id}:{}),name}})),"state:ist"):null;if(r&&!r.ok)return false;   // W1-f · 03-H2 : la porte a refusé → ni Verlauf, ni cloche, ni « gespeichert »
     if(meldung.neu){
       logEreignis({domaene:"durchfuehrung",aktion:"ist_gemeldet",akteur:name,
         vorher:meldung.vorherText,nachher:meldung.nachherText,

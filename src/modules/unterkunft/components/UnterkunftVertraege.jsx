@@ -8,7 +8,7 @@
 //  · Regeln : les seuils du module, réglés ICI, jamais codés en dur (§17).
 // ============================================================
 import { useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { rufFuerInhalt } from "../schirmRegeln.js";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import KautionSchluessel from "./KautionSchluessel.jsx"; import { ukKautionSchluesselAn } from "../kautionSchluessel.js";   // M1.ba-01 12.11 · T10
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { monthKey, heuteIso as heute } from "../../../lib/dates.js";
@@ -304,10 +304,10 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                 <div className="uk-fakten">
                   <span>📆 {datumDe(v.von)} → {v.bis ? datumDe(v.bis) : tt("offen")}</span>
                   {+v.nebenkosten > 0 && <span>💡 {tt("Nebenkosten")}: {euro(+v.nebenkosten)}</span>}
-                  {+v.kaution > 0 && <span>🔒 {tt("Kaution")}: {euro(+v.kaution)}</span>}
+                  {+v.kaution > 0 && !ukKautionSchluesselAn() && <span>🔒 {tt("Kaution")}: {euro(+v.kaution)}</span>}
                   {v.zyklus && v.zyklus !== "monatlich" && <span>🔁 {tt(ZYKLUS_WORT[v.zyklus] || v.zyklus)}</span>}
                   {v.notiz && <span>📝 {v.notiz}</span>}
-                </div>
+                </div>{ukKautionSchluesselAn() && <KautionSchluessel vertrag={v} akteur={akteur} drole={drole} schreibRechte={schreibRechte} toast={toast} />}
 
                 {/* ---- §5D : l'échéancier de CE contrat ---- */}
                 {eigene.length > 0 &&

@@ -9,7 +9,7 @@
 //  entrée renvoie à l'écran qui traite (`zuSchirm`, la porte de la recherche).
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import { ueberlauf } from "../gemeinsam/ueberlauf.js";   // 13.11 hotfix : les rangées d onglets coupées à 390 disent qu elles continuent (fondu : gemeinsam/zentraleBand.css, déjà dans la coque : pas d asset de plus)
 import { ansichtenVon } from "../../lib/roles.js";
 import { zuSchirm } from "../suche/ziel.js";
 import { sichtbareDomaenen, quellenLesen, zuErledigen, nachZeitraum, abdeckung,
@@ -51,7 +51,7 @@ export function DomaenenPostfachInhalt({ drole = "", ansichten = null, quellen =
   const l = lesungen.includes(lesung) ? lesung : "erledigen";
   return (
     <div data-anker="datencenter.postfach">
-      <div className="dc-blicke no-print" role="tablist" aria-label={tt("Postfach")}>
+      <div className="dc-blicke no-print" ref={ueberlauf} role="tablist" aria-label={tt("Postfach")}>
         {domaenen.map((d) => {
           const z = ergebnisse ? zaehler(ergebnisse.find((r) => r.domaene === d.id), zeit) : null;
           return (
@@ -62,7 +62,7 @@ export function DomaenenPostfachInhalt({ drole = "", ansichten = null, quellen =
           );
         })}
       </div>
-      <div className="dc-blicke no-print" role="tablist" aria-label={tt("Lesung")}>
+      <div className="dc-blicke no-print" ref={ueberlauf} role="tablist" aria-label={tt("Lesung")}>
         {lesungen.map((x) => (
           <button key={x} role="tab" aria-selected={l === x} className={"dc-blick-tab dc-tap" + (l === x ? " an" : "")}
             onClick={() => setLesung(x)}>{tt(LESUNG_WORT[x])}</button>
@@ -86,7 +86,7 @@ export function DomaenenPostfachInhalt({ drole = "", ansichten = null, quellen =
       })()}
       {erg && erg.ok && l === "zeitraum" && (
         <>
-          <div className="dc-blicke no-print" role="tablist" aria-label={tt("Zeitraum")}>
+          <div className="dc-blicke no-print" ref={ueberlauf} role="tablist" aria-label={tt("Zeitraum")}>
             {STUFEN.map((s) => (
               <button key={s} role="tab" aria-selected={stufe === s} className={"dc-blick-tab dc-tap" + (stufe === s ? " an" : "")}
                 onClick={() => setStufe(s)}>{tt(STUFE_WORT[s])}</button>
