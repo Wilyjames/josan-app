@@ -1288,7 +1288,7 @@ export default function LnManagementView(props) {
                l'écriture ne l'est pas. */
             drole={drole}
             schreibRechte={(data && data.stammdaten && data.stammdaten.schreibrechte) || null}
-            toast={toast} onZuStammdaten={props.goto ? () => props.goto("stamm", { anker: "stammdaten.kunden" }) : undefined}/>
+            toast={toast} onZuStammdaten={props.goto ? () => props.goto("stamm", { anker: "stammdaten.kunden" }) : undefined} mutiereStammdaten={typeof props.mutiereStammdaten === "function" ? props.mutiereStammdaten : null}/>
         </Sec>}
 
       {/* ---------- 30.09.2026 · Wortlaut 266 : LE LEISTUNGSNACHWEIS-POSTFACH ---------- */}
