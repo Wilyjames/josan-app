@@ -107,15 +107,63 @@ describe("MJ1 · le renommage emporte state:wa_ohne", () => {
 
 describe("MJ1 · le repli démo / hors ligne du renommage (App.jsx:3050, imClient)", () => {
   const ligne = () => (APP.match(/^.*const mitarbeiterUmbenennen=\(mid,alt,neu\)=>\{.*$/m) || [""])[0];
+  // ============================================================
+  //  RÉ-ANCRAGE EXPLICITE — P3 P90 m-a (14.11.2026, décision M4 16:54Z).
+  //
+  //  CE TÉMOIN A CHANGÉ DE TEXTE, PAR DESSEIN. Voici pourquoi, en toutes
+  //  lettres, pour que personne n'ait à le deviner.
+  //
+  //  Ce qu'il protège n'a pas bougé d'un pouce : (a) la liste part AVANT la
+  //  clé neuve de state:wa ; (b) la clé ne bouge pas si la liste est refusée ;
+  //  (c) la voie AUS reste celle du 38. Ces trois promesses sont toujours
+  //  épinglées ci-dessous, et AUCUNE assertion n'a été retirée.
+  //
+  //  Ce qui a changé, c'est la FORME de l'écriture sous mae:client, et c'est
+  //  un correctif : `p.wa` était calculé AVANT l'attente `waOhneUmhaengen` et
+  //  écrit APRÈS elle. Une heure d'envoi posée entre-temps — temps réel,
+  //  second onglet — n'est pas dans `p.wa`, et l'écrire l'effaçait : la
+  //  cellule repassait pour « jamais envoyée », donc un plan renvoyé à
+  //  quelqu'un qui l'avait déjà reçu. Le renommage se rejoue donc sur la carte
+  //  du MOMENT, par `karteUmhaengen` — la fonction même qu'emploie
+  //  `umbenennenPlan` (umbenennen.js:136), pour que la règle reste UNE.
+  //
+  //  DEUX CHAÎNES ÉPINGLÉES ONT DONC ÉTÉ RÉ-ANCRÉES : la forme de l'écriture
+  //  dans la promesse, et le compte des `setWaState(p.wa)` (2 → 1, celui de la
+  //  branche AUS). Trois assertions NEUVES prennent la suite, qui tiennent le
+  //  COMPORTEMENT plutôt que le texte : l'écriture est fonctionnelle, elle
+  //  passe par `karteUmhaengen`, et la voie AUS garde `p.wa`.
+  // ============================================================
   it("épingle : la liste part AVANT la clé neuve de state:wa, et la clé ne bouge pas si la liste est refusée", () => {
     const l = ligne();
     const im = l.slice(l.indexOf("const imClient=()=>{"), l.indexOf("umbenennenAmServer(mid,alt,neu)"));
     expect(im).toContain("if(!p.geteilt)waOhneUmhaengen(alt,neu,mid).then(n=>{if(n===null){");
-    expect(im).toMatch(/if\(n===null\)\{[^}]*return;\}if\(p\.zahlen\.wa\)setWaState\(p\.wa\);\}\);/);
-    expect(im.split("setWaState(p.wa)").length).toBe(3);   //  D5 (39) : une seule écriture de la clé SOUS la clé mae:client, dans la promesse ; la seconde est la branche AUS (le 38), après le else
+    //  (a)+(b) ré-ancrés : l'ordre et le retour sur refus sont les mêmes ; seule
+    //  la forme de l'écriture a changé (voir l'en-tête de ce bloc).
+    expect(im).toMatch(/if\(n===null\)\{[^}]*return;\}if\(p\.zahlen\.wa\)setWaState\(\(v\)=>karteUmhaengen\(v,alt,neu\)\.karte\);\}\);/);
+    expect(im.split("setWaState(p.wa)").length).toBe(2);   //  ré-ancré (était 3) : UNE seule écriture de `p.wa`, celle de la branche AUS (le 38) ; sous mae:client on écrit désormais sur la carte fraîche
     expect(im).toContain("if(maeClientAn()){if(!p.geteilt)waOhneUmhaengen(alt,neu,mid).then(");   // D5 (39) : la promesse, sous la clé
-    expect(im).toContain(";});}else if(p.zahlen.wa)setWaState(p.wa);");   // D5 (39) : AUS = le 38
+    expect(im).toContain(";});}else if(p.zahlen.wa)setWaState(p.wa);");   // (c) D5 (39) : AUS = le 38, inchangé
     expect(APP).toMatch(/import \{[^}]*\bwaOhneUmhaengen\b[^}]*\} from "\.\.\/modules\/einsatzsteuerung\/planSenden\.js"/);
+  });
+
+  //  Les trois assertions neuves : elles tiennent le COMPORTEMENT, pour que ce
+  //  témoin n'ait plus à être ré-ancré la prochaine fois qu'une forme change.
+  it("P90 m-a · sous mae:client, on écrit sur la carte du MOMENT, pas sur celle d'avant l'attente", () => {
+    const l = ligne();
+    const dansLeThen = l.slice(l.indexOf("waOhneUmhaengen(alt,neu,mid)"), l.indexOf("}else", l.indexOf("waOhneUmhaengen(alt,neu,mid)")));
+    expect(dansLeThen, "la carte calculée avant l'attente n'est plus écrite telle quelle").not.toMatch(/setWaState\(p\.wa\)/);
+    expect(dansLeThen, "forme fonctionnelle : setWaState reçoit une fonction").toMatch(/setWaState\(\s*\(\s*\w+\s*\)\s*=>/);
+    expect(dansLeThen, "et la règle du renommage reste UNE : karteUmhaengen").toMatch(/karteUmhaengen\(/);
+  });
+
+  it("P90 m-a · la voie SYNCHRONE (hors mae:client) garde p.wa — rien ne s'écrit entre le calcul et l'écriture", () => {
+    const l = ligne();
+    const sansMae = l.slice(l.indexOf("}else", l.indexOf("waOhneUmhaengen(alt,neu,mid)")));
+    expect(sansMae).toMatch(/else if\(p\.zahlen\.wa\)setWaState\(p\.wa\)/);
+  });
+
+  it("P90 m-a · karteUmhaengen est importée dans App.jsx", () => {
+    expect(APP).toMatch(/import \{[^}]*karteUmhaengen[^}]*\} from "\.\.\/lib\/bugs947\/umbenennen\.js"/);
   });
   it("démo : pas de serveur → imClient ; Jon → Jonathan déplace l'entrée de state:wa_ohne, zuSenden = [Jonathan Doe]", async () => {
     ST.setDemo(true);
