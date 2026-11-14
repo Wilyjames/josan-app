@@ -331,3 +331,9 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 ## 14:21Z — kontrollen @b036af68fc : CONFORME
 - --pruefen OK ; vitest 5 fichiers 41/41 verts (worktree jetable) ; merge-tree sur gel 48b0970094 : 0 conflit ; témoin M4 identique à l'octet ; DIAG 22/22.
 - Verdict envoyé à M4 ; attente sha gel final → liens RAPPELS → contrôle complet → gel figé.
+
+## 14:22Z — G4 da, porte v2, banc DIAG
+- G4 @504e80b9ae : CONFORME par commande (ancêtre 9709deca16, contient P101 c4644e01ec, 0 trailer, 0 modèle, 51/51 en worktree jetable) → ASM-41-42 pour le 42 après SQL t41.
+- ÉCART : RAPPELS a relancé sa suite entière sans feu CTRL (règle VERLAUF) ; accordé après coup, rappel fait.
+- porte-escalier v2 @1667b3d8b4 ACCEPTÉE par a2-droits (40/40, contre-épreuve 4 rouges) → train à fixer par M4.
+- DIAG banc projektion-lecteurs VERT seul (13/1 skip/0) ; ec6d92d53f (E66 145→144) → décision M4.
