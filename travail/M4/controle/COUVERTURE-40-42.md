@@ -753,3 +753,11 @@ Lignes retenues : non prouvées « dans le candidat » par message de commit, ni
 - Lecture en contenu confiée à A11Y-TUTO (libre, lecture seule) : PRÉSENT @fichier:ligne (candidat v2 de son train) ou ABSENT. Alerte envoyée à M4.
 
 - Mise à jour M4 17:11Z : 42 A9 = M5 s-droits37, FAIT @c7c8fe7fa4 (m5/t42-a9-1114) ; 42 P107 = CLOS (= P1 P51, geste de données dans l'app, propriétaire). Restent 10 à lire par A11Y-TUTO.
+
+## Passe 5 (17:26Z, date -u)
+- J5 (40 l.32, tutoriel, 13 chapitres) : M4 dit « jamais ouvert ». La passe 2 bis a trouvé « DANS (ancêtre) 58fdd91534 » (m3/tutorial-13-39-1113) dans le 40 → A11Y-TUTO vérifie EN LECTURE si ce commit porte tout J5. Porteur : A11Y-TUTO, au 40, priorité avant P31.
+- P100 (42, C-KOMM) : 5 parties (G4, m-R1, m-S3b, b3-2, mn8) ; texte entier ajouté par M4 à la fin de TRAIN-42. État demandé à RAPPELS, partie par partie, avec sha.
+- P31 (40) : A11Y-TUTO, réservé (PORTEURS).
+- P12 (40) : M5 paie (prévenu par M4). B14 (42) : a2-droits client + catalogue ; serveur couvert par le droit existant ; la fuite serveur attend la décision M4.
+- uk.entscheiden rot N1 : M5 paie, au 41, part de P36.
+- LIVRÉ non posé (colonne) : M5 C-LN-a m5/t41-ln-a-1114-r (reste), m3/t41-ma-a-1114 (P41 = P3 P56, P42 = P3 P55), P33 m5/t41-LE-a-1114-r @f18fc3631e ; M3.plan-b m3/t42b-plan-b-1114 @54c57c417a (P92 7913b7eb0d, P98 54c57c417a, déplacés par M3 lui-même, avance rapide). Liste complète de M5 attendue. Contrôle CTRL puis lot à ASM-41-42 après le RENDU 42.

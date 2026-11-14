@@ -947,3 +947,10 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - ST-04 (A7 : avertissement à la clôture du mois en cours) : l'écran REFUSE déjà la clôture du mois courant (AUD-D16-G5-002, au gel) ; abschluss.laufender_monat_zu (13.11) ferme aussi la porte du dépôt, mais seulement sous EIN. Cette clé n'est ni dans ALLUMAGES-38 ni dans ALLUMAGES-43 ni dans TRAIN-43. Verdict : le geste visible est COUVERT (refus plus fort qu'un avertissement) ; la porte n'est couverte que si l'allumage est inscrit → à M4.
 - P31 réservé à A11Y dans PORTEURS-40-43 (sonde navigateur, jsdom vert par construction).
 - RAPPELS : la ligne P100 (TRAIN-42 l.68) est tronquée après « ; No ». Le texte complet (PLAN-3 l.125) ajoute « Notfall d'avant le 01.11 sans bouton (b3-2) ; retrait d'une Erinnerung adressée par la présence (mn8) » → M4 corrige le registre.
+
+## 17:26Z — passe 17:25Z
+- Verrou 39 : ba04-8 SOMBRE sur fe28c08b14 = 0 défaut (nav37, bundle index-BJagQrxr.js). Clair + sombre tenus. Restent : 60 captures (1440) + 2 captures de la cloche à 390. Conditions 2 (staging 39 posé) et 3 (VERROU = AUCUN) tenues.
+- 42 : ASM (B) local a1ad805f82 (A18 forme du 41, grep = 0). a18-1114 ② rouge (juge B) ; ⑤ « kunde » sans équivalent → gardé, VERLAUF ajoute la clause kunde à p52, puis a18 sort par un commit déclaré.
+- audit-schirm-rendu sur 41 @de9ab99c9b : 3 rouges attendus, GfReiter vert (SOCLE).
+- m3 : t42b-plan-b 1dffe8317f → 54c57c417a, par M3.plan-b (P92, P98), avance rapide, E64 = 0. Conforme.
+- Décisions M4 17:25Z transmises : ⑥ pas de bouton sans ziel (RAPPELS) ; J5 à A11Y en priorité ; H9 inscrite au 43 ; P100 entier.
