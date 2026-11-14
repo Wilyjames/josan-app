@@ -320,3 +320,10 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 - 0 trailer, 0 migration en plus. MT-03 est entré avec la branche material : il est au registre TRAIN-41, donc OK.
 - ÉCART RÉPÉTÉ : GF-04 l.223 n'est toujours PAS remise (gfaufgaben/gfkontrolle/gfsteuerung en l.223) ; c'est le 3e ordre (13:56Z, 13:58Z, 14:00Z). La recascade du 40 SQL @18dd8c5534 n'est pas faite non plus : les items ont été posés sur la cascade d'avant.
 - RAPPELS au 42 : il n'a pris que 27b et mn8. Décision CTRL : b3-2 2782b68a90 et m-S3b a443058930 (+ lignes T42/P100-mS3b.txt, puis la clé) sont des items P100 du 42, contrôlés à 13:24Z → à prendre. G4 95a8338d43 NON : la forme (b) est en réécriture. ajout41-suite 7cfe050a34 NON : K-CHAT-2, hors train.
+
+## 14:18Z
+- PROPRIÉTAIRE (via M4, 14:17Z) : echtzeitKarte.js « Oui, 1 fois par train ». M4 SEUL la régénère, en dernier commit avant le gel de chaque candidat (--check exit 0 + w2-datenschicht vert). Le rouge w2 est « à fermer par M4 », plus « déclaré ».
+- 41 @2b204b130e : acte c-eventlog 106 posé avec la liste nommée (104 du 40 + trg_19_app_state_notation_korrektur 432980 + trg_17_urlaubkuerzung_garde 433310). Liste reçue. 42 @4e6bcdca6c : contient le 41, + a2-ma 42, 0 migration en plus, 0 trailer.
+- Rouges neufs au 41/42 (audit-schirm-rendu) : UnterkunftBereich « qKand.data.filter » (UK-08 ou UK-11, M5) ; NachtragZahlung pas inscrit à VIDE_PAR_DESSEIN (PN-07, M5) → M4.
+- RAPPELS : P101 corrigé @c4644e01ec (0 nom de rôle, hatRecht à deux arguments, 25/25). La place rechteSpeicher.js:124 restante est ABSENTE du gel 48b0970094 (corrigée par t39-rollen) : verte aux candidats. G4 forme (b) @9709deca16 : 4 fichiers, 0 trailer, clé AUS, aucun appelant ne passe encore zahlReiter.
+- DIAG : il a poussé m4/t41-diag-1114 @ec6d92d53f (gate-sweep.mjs + bancs-navigateur.mjs, SANS le registre) malgré mon « ne pousse rien », pour ne pas perdre la mesure : branche de lot, rien à fusionner. Noté, ce n'est pas bloquant. Défaut E66 trouvé : un banc logique (diagnose-register-projektion-lecteurs) était classé « navigateur » à tort, donc sauté → M4.
