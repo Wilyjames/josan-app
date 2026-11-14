@@ -4,7 +4,7 @@
 | M4 (coordinateur) | session_016ocQJYaCPmkg1wghHJUM1w | gels, poses, déploiements, allumages, jetons, lectures prod | — | — | — |
 | CTRL (contrôleur) | session_016ocQJZZfBtKDBN9TQW42UH | contrôle du programme | — | — | — |
 | A.mig | session_016ocQJaHxQ6iB9BoxaMETWz | SQL | E1, F2 | A5, A7, A8, A14, B1, B15, B16, C2, D5–D8 | A11–A12, A16, A17, A19–A22, B6, B7, E2, L3 |
-| a2-droits | session_016ocQJbTSRwy1DvJF5q94Qb | DROITS-LIB | — | A6, A8 client, A15 | A9, A12 client |
+| a2-droits | session_016ocQJbTSRwy1DvJF5q94Qb | DROITS-LIB | — | A6, A8 client, A15 | A12 client (A9 = M5 C6a, correction 11:48Z) |
 | nav37 | session_016ocQJaFS667cTGxwDxysDc | AUTH | C1, C7 | — | C10, C11, I5 |
 | A11Y-TUTO (neuve) | session_016ocQJa5RLibq9jxkbkQo33 | A11Y + TUTO | J3, J5 | J1 (hors jeton) | J4 |
 | SOCLE-RESEAU (neuve) | session_016ocQJZ63WZk2kVEJhWaWZR | SOCLE-RESEAU | G4, H3 | C5, G5, G7, I3 | — |

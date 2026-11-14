@@ -205,7 +205,7 @@ Q6 droits par compte (432720, RechteJeKonto, RechteMatrix, `a/chef-uniques-q6-ap
 | SOCLE-RESEAU | src/supabase.js, src/lib/storage.js, src/data/netzTot.js, sessionMeldungen.js, sitzungsmagazin.js, frische.js | C5, G4, G5 (hors App.jsx), G7, H3, I3 | 1 (séquentiel : storage.js est le cœur) |
 | HORS-LIGNE | public/sw.js, public/_headers, vite.config.js | G1, G2, G3, G6 | 1 |
 | VERLAUF | src/lib/verlauf.js, verlaufTabelle.js, duplikationSchreiben.js, baustelleCascade.js, src/data/repositories/planung.js | F3, F4, F6, F8, F10, H1, H2 | 1 |
-| PERF | scripts/lib/chunk-plan.mjs, src/main.jsx, src/lib/imLeerlauf.js, maStart*.js, teilVorab.js, src/ma/MaSchlank.jsx | H4, H6, H7, H9, H10 | 1 |
+| PERF | scripts/lib/chunk-plan.mjs, src/main.jsx, src/lib/imLeerlauf.js, src/lib/kraftstoffVorladen.js (ajout M4 14.11 11:48Z, H4), maStart*.js, teilVorab.js, src/ma/MaSchlank.jsx | H4, H6, H7, H9, H10 | 1 |
 | DATENCENTER | src/modules/datencenter/*, src/data/repositories/auditMappe.js | B3, B4, B5, B11 | 1 |
 | DIAG | src/modules/diagnose/*, src/diagnose/*.json, scripts/v10/*, scripts/lib/register-projektion.mjs | B9, B12, H8, K1, K2, K3 | 1 |
 | A11Y + TUTO | composants des modales (hors App.jsx), src/modules/gemeinsam/barrierefrei.js, src/lib/tutorial/* | J2, J3, J4, J5 | 1 |
