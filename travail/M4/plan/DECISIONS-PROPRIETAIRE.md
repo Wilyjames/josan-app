@@ -39,3 +39,12 @@
 ## 14.11 09:49Z — allumage des interrupteurs du train 38
 Proposition de M4 : « dès que les captures sont propres, j'allume les 10 autres interrupteurs un par un, staging d'abord ». Réponse du propriétaire : « tu tranches selon ton vorschlag ».
 Donc : les 10 interrupteurs du 38 (hors fuhrpark:fahrzeug_notiz_eng, 403 sous EIN, à corriger d'abord) s'allument AVANT le train 43, un par un, staging puis prod, chacun seulement si : captures locales AUS/EIN 390/1440 clair/sombre sans défaut ; prérequis de la table d'allumage remplis (ex. fuhrpark:fuehrerschein_tl_el attend A8/A9 en prod) ; contrôle de la prod après chaque allumage (err24). Cette phrase vaut accord du propriétaire pour ces UPDATE de read_from en prod.
+
+## 14.11 ~10:25Z — circulation de l'information (ordre du propriétaire, pour économiser l'usage)
+Verbatim : « pour economiser l usage les fenetres elle meme ne communique q uexclusivement entre elle qu a travers le coordinateur...c est le coordinateur qui recoit l info et partage aux fenetres de son compte correspondant ».
+Règle appliquée :
+- Une fenêtre n'écrit JAMAIS directement à une autre fenêtre (ni de son compte, ni d'un autre compte). Elle écrit seulement à son coordinateur.
+- Coordinateurs : M3 pour les fenêtres M3 ; M5 pour les fenêtres M5 ; pour les fenêtres M4, CTRL est le point d'entrée unique (il traite, et remonte à M4 seulement ce qui demande une décision).
+- Entre comptes : seulement de coordinateur à coordinateur (M3 ↔ M4 ↔ M5). Le coordinateur qui reçoit redistribue aux fenêtres de son compte concernées.
+- Un message bus adressé directement à une fenêtre d'un autre compte n'est plus envoyé ; s'il arrive, la fenêtre ne le traite pas et le renvoie à son coordinateur.
+- Les messages restent courts : un seul message regroupé par sujet, pas d'accusé de réception séparé quand une réponse suit dans les 20 min.
