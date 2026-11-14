@@ -746,3 +746,12 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 
 ## 13:40Z
 - SOCLE (b) mesuré : antraege / sonstige_antraege « aus » sous EIN = garde Eigen du KERN v2i (20261101565000 l.133-134), PAS un défaut 40–42. (a), (b) et (c) vont dans TROUS D7-BANC (porteur SOCLE, après 43). Option proposée : 1 assertion dans son cas (d) au 42 → à M4.
+
+## Passe 13:45Z
+- m3/* : 38/38 têtes inchangées.
+- Gel 39 = @1d36fd43c5 (conforme, 13:38Z). Restent : kontrollen (corrections ③ recht/domaene + citations, à faire par DIAG sur le feu de M4) ; liens (RAPPELS) ; ba04-8.
+- ba04-8 RENDU par M5 : m5/t39-ba048-1114 @c6d43e3407 (13:35Z), sur 2e374e8ba3. 4 fichiers (fiche, schalter, repository durchfuehrung, banc), 0 migration, 0 trailer. Fusion à blanc avec le gel 1d36fd43c5 : PROPRE. Banc 5/5. → M4 peut fusionner.
+- 40 @c379df9428 : F6 @6b69caab79 à prendre ; carte périmée (décision M4) ; feu SQL après l'épingle 433000 (a2-droits sur P04 @d830b3ea85).
+- 41/42 inchangés (f62eaafd35 / 45f75e7dc4) : cascade 40 pas encore faite.
+- A.mig : t40 1a730ccaf1 (432590 acceptée), t41 68404700f8 (432970 v3, aux quatre yeux), t42 c5fb984d4a (433660 encore avec DELETE).
+- Verrou allumage : aucun allumage, CTRL le tient.
