@@ -18,6 +18,7 @@ Porteur unique : A.mig. Branches v2 en escalier (les branches sans « -v2 » son
 | 6 | P07 | 433300 | 4d86670228 |
 | 7 | D5 | 432940 → 432950 | eea78b4d6e |
 | 8 | P06 v2 (sans anon) | 429943 | 652e6a0e97 |
+| 9 | 432590 t03 v2 Unterkunft-Probleme (OUBLI DU 38, hors ordre déclarée, M4 13:08Z) | 432590 | voir RENDU |
 Dry-run 39 → 40 : passe 1 OK ; passe 2 OK sauf 433000 (refus voulu).
 
 ## Train 41 : m4/t41-sql-v2-1114
@@ -45,6 +46,7 @@ D8 (433280) et B16 (433290/295) : COUVERTS (427100, lot J 109100), aucun fichier
 | GF-05 (B5 étape 2) | 433790 | lohn:urlaub_kuerzung_entscheidung | 25986b7363 + 1549354962 |
 | P49 | 433315 | — (déclencheur trg_17) | 532dc2a0eb |
 | A19 / A20 / A21 / A22 / B6 | 433710 / 433720 / 433740 / 433730 / 433655 | chat:archiv_verrou, datei:eigene_mit_rolle, chat:teamchat_id_drossel, ma:homonym_kein_namensrueckfall, ma:schichten_nur_versendet | b0bea03fb7 |
+| A22 bis (« <tag>_<maId> ») | 433735 — JUSTE APRÈS 433730 | ma:homonym_kein_namensrueckfall (celui de 433730) | voir RENDU (OUI M4 13:10Z) |
 | A16 / B15 / D11 | 433610 / 433620 / 433780 | planung:nur_schreiben_plan, notation:dispo_ohne_stellungnahme, backfill:nur_leere | ff01f5bfa8 |
 | A16 bis (garde REST des colonnes non jugées de schichten) | 433615 — JUSTE APRÈS 433610 | planung:nur_schreiben_plan (celui de 433610) | f5859cd9a3 (OUI M4 12:38Z, relecture a2-droits attendue) |
 | A11 (lecture seule) | 433690 | lohn:teamleiter_lesen (rejouer à l'allumage) | 239eccccb4 |
