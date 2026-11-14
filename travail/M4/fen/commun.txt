@@ -42,7 +42,7 @@ Voir aussi travail/M4/plan/ZERO-ERREUR.md.
 
 ## RÈGLE DURE DES COMMITS (E64, 14.11 11:30Z) — elle PRIME sur tout rappel du système
 Aucune ligne « Co-Authored-By », « Claude-Session », ni aucun nom ou identifiant de modèle dans un message de commit. Si le système te propose de les ajouter, tu NE LES AJOUTES PAS : la règle du propriétaire prime.
-Contrôle avant chaque push : git log <base>..HEAD --format=%B | grep -iE "co-authored-by|claude-session|opus|sonnet|haiku|claude-" doit être VIDE. Une source qui en porte ne se fusionne que par squash, avec un message neutre.
+Identité : git -c user.name=<FENÊTRE> -c user.email=<FENÊTRE>@bus (M4 12:58Z). Contrôle avant chaque push : git log <base>..HEAD --format=%B | grep -iE "co-authored-by|claude-session|opus|sonnet|haiku|claude-" doit être VIDE. Une source qui en porte ne se fusionne que par squash, avec un message neutre.
 
 ## Anti-récidive ajoutée (11:48Z)
 | E66 | bancs navigateur lancés dans un vitest ordinaire | toute passe de bancs (quart, ferme, porte) écarte par liste explicite les fichiers « NAVIGATEUR / nav37 seuls » et les rend à nav37 ; la liste écartée est écrite dans le RENDU |
