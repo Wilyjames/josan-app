@@ -1,0 +1,44 @@
+# aktionen.js · train 41 · écrivain unique VERLAUF (M4) — 2 LIGNES, remplacement seul, 0 insertion.
+# ANCIENNES LIGNES LUES SUR origin/m4/train41-cand-v2-1114 @3854cb20b2 (1486 lignes avant comme après, node --check OK).
+#
+# LIGNE 1213 — DEMANDE : BA-05 · AB-98 (M2.audit-flotte), relayée par CTRL le 14.11 à 13:58Z.
+#   Le banc src/modules/kraftstoff/__tests__/ba05-ab98-verlauf-label.test.js est ROUGE sur le candidat :
+#   il exige que `aktionLabel("bewegung_storniert")` ne parle PAS de Material et nomme Kraftstoff.
+#   MESURÉ : ce code n'a qu'UN émetteur dans tout le dépôt — modules/kraftstoff/repository.js:2314
+#   (`kraftstoffRepository.bewegungStornieren`, domaene "kraftstoff") ; aucun code du matériel ne l'émet
+#   (le matériel a les siens : material_verbrauch_zurueckgenommen et compagnie). Le libellé nommait donc
+#   le mauvais module : la reprise d'une dette carburant se lisait « Materialbewegung storniert ».
+#   « Buchung » est le mot que la porte elle-même dit à l'écran (« Diese Buchung ist bereits storniert »).
+#
+# LIGNE 789 — PERSONNE NE L'A DEMANDÉE : TROUVÉE EN JOUANT LE BALAYAGE (k1676 ②) SUR CETTE TÊTE.
+#   Deux codes émis sans libellé : `problem_in_bearbeitung` (unterkunft/repository.js:2594,
+#   `unterkunftProblemInBearbeitung`) et `problem_erledigt` (:2613, `unterkunftProblemErledigen`),
+#   domaene "unterkunft" — les deux pas du MILIEU du problème d'Unterkunft, alors que les deux bouts
+#   ont leur libellé depuis longtemps (« Problem gemeldet » sur cette même ligne, « Problem wieder
+#   geöffnet » l.1019). Les mots viennent du statut du magasin : gemeldet → in_bearbeitung → erledigt.
+#   Leurs émetteurs sont déjà dans le candidat : la règle de l'émetteur d'abord est tenue.
+#
+# ÉTAT DU BALAYAGE SUR @3854cb20b2, pour l'assembleuse :
+#   AVANT ces deux lignes, le candidat est ROUGE TOUT SEUL sur
+#     · kraftstoff/ba05-ab98-verlauf-label : 2 essais (« expected 'Materialbewegung storniert' not to match
+#       /Material/ » et « … to match /Kraftstoff/ ») ;
+#     · verlauf/k1676 ② « CHAQUE code émis par le dépôt a son libellé allemand » : trois codes nommés —
+#       problem_erledigt, problem_in_bearbeitung et nachtrag_zahlung_erfasst.
+#   APRÈS ces deux lignes : ba05-ab98 2/2 VERTS, et k1676 ② ne nomme plus que `nachtrag_zahlung_erfasst`.
+#   CELUI-LÀ EST DÉJÀ DÉPOSÉ : travail/M4/lignes/T41/PN-07-aktionen.txt (l.728). Son émetteur
+#   (projekte/repository.js, `nachtragZahlung`) EST MAINTENANT DANS LE CANDIDAT — c3b est entré — et son
+#   ANCIENNE est encore exacte au mot sur @3854cb20b2 : la ligne est donc à poser, elle n'attend plus rien.
+#   Les trois lignes posées ensemble (ces deux-ci + PN-07) : k1676 et ba05-ab98 = 11/11 VERTS, mesuré.
+#
+
+--- LIGNE 789   (VERLAUF (balayage) · problem_in_bearbeitung + problem_erledigt)
+ANCIEN:
+  problem_gemeldet: "Problem gemeldet",
+NOUVEAU:
+  problem_gemeldet: "Problem gemeldet", problem_in_bearbeitung: "Problem in Bearbeitung", problem_erledigt: "Problem erledigt",   // VERLAUF (14.11.2026) — TROUVÉ AU BALAYAGE, personne ne l'avait demandé : les deux pas du milieu du problème d'Unterkunft étaient émis sans libellé (unterkunft/repository.js:2594 `unterkunftProblemInBearbeitung` et :2613 `unterkunftProblemErledigen`, domaene "unterkunft"), alors que les deux bouts l'avaient depuis longtemps — « Problem gemeldet » ici et « Problem wieder geöffnet » l.1019. Le statut du magasin donne les mots : gemeldet → in_bearbeitung → erledigt.
+
+--- LIGNE 1213   (BA-05 · AB-98 · bewegung_storniert)
+ANCIEN:
+  bewegung_storniert: "Materialbewegung storniert",
+NOUVEAU:
+  bewegung_storniert: "Kraftstoff-Buchung storniert",   // BA-05 · AB-98 (M2.audit-flotte ; libellé posé par VERLAUF, 14.11.2026) — LE LIBELLÉ NOMMAIT LE MAUVAIS MODULE. MESURÉ : `bewegung_storniert` n'a qu'UN émetteur dans tout le dépôt, modules/kraftstoff/repository.js:2314 (`kraftstoffRepository.bewegungStornieren`, domaene "kraftstoff") — aucun code du matériel ne l'émet (le matériel a les siens, `material_verbrauch_zurueckgenommen` et compagnie). La reprise d'une dette carburant se lisait donc « Materialbewegung storniert » : un geste du compte Kraftstoff rangé sous le nom d'un autre module. « Buchung » est le mot que la porte elle-même dit à l'écran (« Diese Buchung ist bereits storniert »). Banc : kraftstoff/__tests__/ba05-ab98-verlauf-label.test.js
