@@ -1375,11 +1375,11 @@ export function meinFahrzeug(bestand, wer) {
   const id = clean(wer && typeof wer === "object" ? wer.id : wer);
   const imSpiegel = id ? fahrzeuge.find((f) => f && clean(f.mitarbeiterId) === id) : null;
   if (imSpiegel) return { fahrzeug: imSpiegel, grund: "zugeordnet", protokoll: null };
-  const gueltig = ((bestand && bestand.protokolle) || []).filter((p) => p && !p.widerrufen);
+  // BA-05 / R-04 (M2.audit-flotte) : UNE seule lecture du dernier PV, `letztesProtokoll` (l'ordre
+  // d'ÉCRITURE du tableau). Trier par `ts` (l'horloge du téléphone) laissait au MA une voiture rendue
+  // quand le rendu portait une heure plus ancienne que la prise.
   for (const f of fahrzeuge) {
-    const liste = gueltig.filter((p) => p.fahrzeugId === f.id)
-      .sort((a, b) => String(a.ts || "").localeCompare(String(b.ts || "")));
-    const letztes = liste[liste.length - 1];
+    const letztes = letztesProtokoll((bestand && bestand.protokolle) || [], f.id);
     if (letztes && letztes.art === "uebernahme" && istDieserMa(letztes.maId, letztes.maName, wer))
       return { fahrzeug: f, grund: "uebernahme", protokoll: letztes };
   }

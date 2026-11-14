@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-13T19:47:36.713Z",
+ "erzeugtAm": "2026-11-14T01:59:58.003Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7939
+   "gestes": 7980
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -24,20 +24,20 @@
   ]
  },
  "summe": {
-  "liens": 5274,
+  "liens": 5275,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7939,
-  "gestesPorteurs": 5905,
-  "liensOuverts": 5239,
-  "liensFermes": 953,
-  "liensSansGeste": 35,
-  "portesSansGeste": 6,
+  "gestes": 7980,
+  "gestesPorteurs": 5946,
+  "liensOuverts": 5275,
+  "liensFermes": 955,
+  "liensSansGeste": 0,
+  "portesSansGeste": 0,
   "portesEcriture": 596,
   "chaines": 17,
   "portesCiteesInconnues": 53,
-  "lectures": 13946,
-  "ancresIntrouvables": 217
+  "lectures": 14002,
+  "ancresIntrouvables": 216
  },
  "parJour": {
   "2026-11-26": {
@@ -19098,6 +19098,22 @@
      ]
     },
     {
+     "id": "2026-11-27|mitarbeiter|ohne-grund|fuhrparkRepository.panneMelden#kontrolle",
+     "tor": "fuhrparkRepository.panneMelden",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:fuhrparkRepository.panneMelden>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.panneMelden>kv:state:notifv2",
+      "lien:fuhrparkRepository.panneMelden>lokal:josan.glocke.warteschlange",
+      "lien:fuhrparkRepository.panneMelden>tabelle:app_state",
+      "lien:fuhrparkRepository.panneMelden>tabelle:kv_dateien_stand",
+      "lien:fuhrparkRepository.panneMelden>tabelle:notifications",
+      "lien:fuhrparkRepository.panneMelden>tabelle:papierkorb",
+      "lien:fuhrparkRepository.panneMelden>tabelle:rechte_katalog",
+      "lien:fuhrparkRepository.panneMelden>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-11-27|mitarbeiter|ohne-grund|maNachtraeglichRepository.belegVerlustMelden#kontrolle",
      "tor": "maNachtraeglichRepository.belegVerlustMelden",
      "akteur": "mitarbeiter",
@@ -26988,6 +27004,29 @@
      ]
     },
     {
+     "id": "2026-11-28|fuhrpark|ohne-grund|fuhrparkAbzugTuer.abzugVorschlagen#kontrolle",
+     "tor": "fuhrparkAbzugTuer.abzugVorschlagen",
+     "akteur": "fuhrpark",
+     "deckt": [
+      "lien:fuhrparkAbzugTuer.abzugVorschlagen>kv:state:fuhrpark",
+      "lien:fuhrparkAbzugTuer.abzugVorschlagen>kv:state:notifv2",
+      "lien:fuhrparkAbzugTuer.abzugVorschlagen>lokal:josan.glocke.warteschlange",
+      "lien:fuhrparkAbzugTuer.abzugVorschlagen>lokal:v2:schalter_gemerkt",
+      "lien:fuhrparkAbzugTuer.abzugVorschlagen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-28|fuhrpark|ohne-grund|fuhrparkAbzugTuer.abzugZurueckziehen#kontrolle",
+     "tor": "fuhrparkAbzugTuer.abzugZurueckziehen",
+     "akteur": "fuhrpark",
+     "deckt": [
+      "lien:fuhrparkAbzugTuer.abzugZurueckziehen>kv:state:fuhrpark",
+      "lien:fuhrparkAbzugTuer.abzugZurueckziehen>kv:state:notifv2",
+      "lien:fuhrparkAbzugTuer.abzugZurueckziehen>lokal:josan.glocke.warteschlange",
+      "lien:fuhrparkAbzugTuer.abzugZurueckziehen>lokal:v2:schalter_gemerkt"
+     ]
+    },
+    {
      "id": "2026-11-28|fuhrpark|ohne-grund|fuhrparkRepository.ereignisLoeschen#kontrolle",
      "tor": "fuhrparkRepository.ereignisLoeschen",
      "akteur": "fuhrpark",
@@ -27013,6 +27052,18 @@
       "lien:fuhrparkRepository.protokollWiderrufen>kv:state:notifv2",
       "lien:fuhrparkRepository.protokollWiderrufen>lokal:josan.glocke.warteschlange",
       "lien:fuhrparkRepository.protokollWiderrufen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-28|fuhrpark|ohne-r2|fuhrparkAbzugTuer.abzugVorschlagen#kontrolle",
+     "tor": "fuhrparkAbzugTuer.abzugVorschlagen",
+     "akteur": "fuhrpark",
+     "deckt": [
+      "lien:fuhrparkAbzugTuer.abzugVorschlagen>kv:state:fuhrpark",
+      "lien:fuhrparkAbzugTuer.abzugVorschlagen>kv:state:notifv2",
+      "lien:fuhrparkAbzugTuer.abzugVorschlagen>lokal:josan.glocke.warteschlange",
+      "lien:fuhrparkAbzugTuer.abzugVorschlagen>lokal:v2:schalter_gemerkt",
+      "lien:fuhrparkAbzugTuer.abzugVorschlagen>tabelle:notifications"
      ]
     },
     {
@@ -27042,6 +27093,29 @@
       "lien:fuhrparkRepository.panneStatusSetzen>kv:state:notifv2",
       "lien:fuhrparkRepository.panneStatusSetzen>lokal:josan.glocke.warteschlange",
       "lien:fuhrparkRepository.panneStatusSetzen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-28|fuhrpark|passage|fuhrparkAbzugTuer.abzugVorschlagen#kontrolle",
+     "tor": "fuhrparkAbzugTuer.abzugVorschlagen",
+     "akteur": "fuhrpark",
+     "deckt": [
+      "lien:fuhrparkAbzugTuer.abzugVorschlagen>kv:state:fuhrpark",
+      "lien:fuhrparkAbzugTuer.abzugVorschlagen>kv:state:notifv2",
+      "lien:fuhrparkAbzugTuer.abzugVorschlagen>lokal:josan.glocke.warteschlange",
+      "lien:fuhrparkAbzugTuer.abzugVorschlagen>lokal:v2:schalter_gemerkt",
+      "lien:fuhrparkAbzugTuer.abzugVorschlagen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-28|fuhrpark|passage|fuhrparkAbzugTuer.abzugZurueckziehen#kontrolle",
+     "tor": "fuhrparkAbzugTuer.abzugZurueckziehen",
+     "akteur": "fuhrpark",
+     "deckt": [
+      "lien:fuhrparkAbzugTuer.abzugZurueckziehen>kv:state:fuhrpark",
+      "lien:fuhrparkAbzugTuer.abzugZurueckziehen>kv:state:notifv2",
+      "lien:fuhrparkAbzugTuer.abzugZurueckziehen>lokal:josan.glocke.warteschlange",
+      "lien:fuhrparkAbzugTuer.abzugZurueckziehen>lokal:v2:schalter_gemerkt"
      ]
     },
     {
@@ -27097,6 +27171,29 @@
       "lien:fuhrparkRepository.panneStatusSetzen>kv:state:notifv2",
       "lien:fuhrparkRepository.panneStatusSetzen>lokal:josan.glocke.warteschlange",
       "lien:fuhrparkRepository.panneStatusSetzen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-28|fuhrpark|veraltet|fuhrparkAbzugTuer.abzugVorschlagen#kontrolle",
+     "tor": "fuhrparkAbzugTuer.abzugVorschlagen",
+     "akteur": "fuhrpark",
+     "deckt": [
+      "lien:fuhrparkAbzugTuer.abzugVorschlagen>kv:state:fuhrpark",
+      "lien:fuhrparkAbzugTuer.abzugVorschlagen>kv:state:notifv2",
+      "lien:fuhrparkAbzugTuer.abzugVorschlagen>lokal:josan.glocke.warteschlange",
+      "lien:fuhrparkAbzugTuer.abzugVorschlagen>lokal:v2:schalter_gemerkt",
+      "lien:fuhrparkAbzugTuer.abzugVorschlagen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-28|fuhrpark|veraltet|fuhrparkAbzugTuer.abzugZurueckziehen#kontrolle",
+     "tor": "fuhrparkAbzugTuer.abzugZurueckziehen",
+     "akteur": "fuhrpark",
+     "deckt": [
+      "lien:fuhrparkAbzugTuer.abzugZurueckziehen>kv:state:fuhrpark",
+      "lien:fuhrparkAbzugTuer.abzugZurueckziehen>kv:state:notifv2",
+      "lien:fuhrparkAbzugTuer.abzugZurueckziehen>lokal:josan.glocke.warteschlange",
+      "lien:fuhrparkAbzugTuer.abzugZurueckziehen>lokal:v2:schalter_gemerkt"
      ]
     },
     {
@@ -29079,6 +29176,29 @@
      ]
     },
     {
+     "id": "2026-11-28|kraftstoff|falscher-akteur|fuhrparkAbzugTuer.abzugVorschlagen#kontrolle",
+     "tor": "fuhrparkAbzugTuer.abzugVorschlagen",
+     "akteur": "kraftstoff",
+     "deckt": [
+      "lien:fuhrparkAbzugTuer.abzugVorschlagen>kv:state:fuhrpark",
+      "lien:fuhrparkAbzugTuer.abzugVorschlagen>kv:state:notifv2",
+      "lien:fuhrparkAbzugTuer.abzugVorschlagen>lokal:josan.glocke.warteschlange",
+      "lien:fuhrparkAbzugTuer.abzugVorschlagen>lokal:v2:schalter_gemerkt",
+      "lien:fuhrparkAbzugTuer.abzugVorschlagen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-28|kraftstoff|falscher-akteur|fuhrparkAbzugTuer.abzugZurueckziehen#kontrolle",
+     "tor": "fuhrparkAbzugTuer.abzugZurueckziehen",
+     "akteur": "kraftstoff",
+     "deckt": [
+      "lien:fuhrparkAbzugTuer.abzugZurueckziehen>kv:state:fuhrpark",
+      "lien:fuhrparkAbzugTuer.abzugZurueckziehen>kv:state:notifv2",
+      "lien:fuhrparkAbzugTuer.abzugZurueckziehen>lokal:josan.glocke.warteschlange",
+      "lien:fuhrparkAbzugTuer.abzugZurueckziehen>lokal:v2:schalter_gemerkt"
+     ]
+    },
+    {
      "id": "2026-11-28|kraftstoff|falscher-akteur|fuhrparkRepository.ereignisLoeschen#kontrolle",
      "tor": "fuhrparkRepository.ereignisLoeschen",
      "akteur": "kraftstoff",
@@ -30291,6 +30411,25 @@
       "lien:kraftstoffRepository.lohnabzugAblehnen>tabelle:papierkorb",
       "lien:kraftstoffRepository.lohnabzugAblehnen>tabelle:rechte_katalog",
       "lien:kraftstoffRepository.lohnabzugAblehnen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-28|lohn|passage|fuhrparkAbzugRepository.ablehnen#kontrolle",
+     "tor": "fuhrparkAbzugRepository.ablehnen",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:fuhrparkAbzugRepository.ablehnen>kv:state:eventlog",
+      "lien:fuhrparkAbzugRepository.ablehnen>kv:state:lohnabzug_fuhrpark",
+      "lien:fuhrparkAbzugRepository.ablehnen>kv:state:notifv2",
+      "lien:fuhrparkAbzugRepository.ablehnen>lokal:josan.glocke.warteschlange",
+      "lien:fuhrparkAbzugRepository.ablehnen>lokal:v2:schalter_gemerkt",
+      "lien:fuhrparkAbzugRepository.ablehnen>lokal:verlauf:offen",
+      "lien:fuhrparkAbzugRepository.ablehnen>tabelle:app_state",
+      "lien:fuhrparkAbzugRepository.ablehnen>tabelle:kv_dateien_stand",
+      "lien:fuhrparkAbzugRepository.ablehnen>tabelle:notifications",
+      "lien:fuhrparkAbzugRepository.ablehnen>tabelle:papierkorb",
+      "lien:fuhrparkAbzugRepository.ablehnen>tabelle:rechte_katalog",
+      "lien:fuhrparkAbzugRepository.ablehnen>tabelle:role_permissions"
      ]
     },
     {
@@ -37714,6 +37853,27 @@
     "fgProblemRepository.wiederOeffnen>tabelle:papierkorb",
     "fgProblemRepository.wiederOeffnen>tabelle:rechte_katalog",
     "fgProblemRepository.wiederOeffnen>tabelle:role_permissions",
+    "fuhrparkAbzugRepository.ablehnen>kv:state:eventlog",
+    "fuhrparkAbzugRepository.ablehnen>kv:state:lohnabzug_fuhrpark",
+    "fuhrparkAbzugRepository.ablehnen>kv:state:notifv2",
+    "fuhrparkAbzugRepository.ablehnen>lokal:josan.glocke.warteschlange",
+    "fuhrparkAbzugRepository.ablehnen>lokal:v2:schalter_gemerkt",
+    "fuhrparkAbzugRepository.ablehnen>lokal:verlauf:offen",
+    "fuhrparkAbzugRepository.ablehnen>tabelle:app_state",
+    "fuhrparkAbzugRepository.ablehnen>tabelle:kv_dateien_stand",
+    "fuhrparkAbzugRepository.ablehnen>tabelle:notifications",
+    "fuhrparkAbzugRepository.ablehnen>tabelle:papierkorb",
+    "fuhrparkAbzugRepository.ablehnen>tabelle:rechte_katalog",
+    "fuhrparkAbzugRepository.ablehnen>tabelle:role_permissions",
+    "fuhrparkAbzugTuer.abzugVorschlagen>kv:state:fuhrpark",
+    "fuhrparkAbzugTuer.abzugVorschlagen>kv:state:notifv2",
+    "fuhrparkAbzugTuer.abzugVorschlagen>lokal:josan.glocke.warteschlange",
+    "fuhrparkAbzugTuer.abzugVorschlagen>lokal:v2:schalter_gemerkt",
+    "fuhrparkAbzugTuer.abzugVorschlagen>tabelle:notifications",
+    "fuhrparkAbzugTuer.abzugZurueckziehen>kv:state:fuhrpark",
+    "fuhrparkAbzugTuer.abzugZurueckziehen>kv:state:notifv2",
+    "fuhrparkAbzugTuer.abzugZurueckziehen>lokal:josan.glocke.warteschlange",
+    "fuhrparkAbzugTuer.abzugZurueckziehen>lokal:v2:schalter_gemerkt",
     "fuhrparkRepository.ereignisLoeschen>kv:state:fuhrpark",
     "fuhrparkRepository.ereignisLoeschen>lokal:v2:schalter_gemerkt",
     "fuhrparkRepository.ereignisSpeichern>kv:state:fuhrpark",
@@ -41218,6 +41378,7 @@
      "akteur": "fuhrpark",
      "deckt": [
       "lien:fuhrparkRepository.speichern>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
       "lien:fuhrparkRepository.speichern>tabelle:fahrzeuge"
      ]
     },
@@ -41744,6 +41905,7 @@
      "akteur": "gf",
      "deckt": [
       "lien:fuhrparkRepository.speichern>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
       "lien:fuhrparkRepository.speichern>tabelle:fahrzeuge"
      ]
     },
@@ -44195,6 +44357,7 @@
      "akteur": "qm",
      "deckt": [
       "lien:fuhrparkRepository.speichern>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
       "lien:fuhrparkRepository.speichern>tabelle:fahrzeuge"
      ]
     },
@@ -47120,6 +47283,7 @@
      "akteur": "fuhrpark",
      "deckt": [
       "lien:fuhrparkRepository.speichern>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
       "lien:fuhrparkRepository.speichern>tabelle:fahrzeuge"
      ]
     },
@@ -49524,6 +49688,7 @@
     "fuhrparkRepository.loeschen>kv:state:notifv2",
     "fuhrparkRepository.loeschen>lokal:josan.glocke.warteschlange",
     "fuhrparkRepository.speichern>kv:state:fuhrpark",
+    "fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
     "fuhrparkRepository.speichern>tabelle:fahrzeuge",
     "fuhrparkRepository.versicherungLoeschen>kv:state:fuhrpark",
     "fuhrparkRepository.versicherungSpeichern>kv:state:fuhrpark",
@@ -51892,6 +52057,29 @@
      ]
     },
     {
+     "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkAbzugTuer.abzugVorschlagen#kontrolle",
+     "tor": "fuhrparkAbzugTuer.abzugVorschlagen",
+     "akteur": "fuhrpark",
+     "deckt": [
+      "lien:fuhrparkAbzugTuer.abzugVorschlagen>kv:state:fuhrpark",
+      "lien:fuhrparkAbzugTuer.abzugVorschlagen>kv:state:notifv2",
+      "lien:fuhrparkAbzugTuer.abzugVorschlagen>lokal:josan.glocke.warteschlange",
+      "lien:fuhrparkAbzugTuer.abzugVorschlagen>lokal:v2:schalter_gemerkt",
+      "lien:fuhrparkAbzugTuer.abzugVorschlagen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkAbzugTuer.abzugZurueckziehen#kontrolle",
+     "tor": "fuhrparkAbzugTuer.abzugZurueckziehen",
+     "akteur": "fuhrpark",
+     "deckt": [
+      "lien:fuhrparkAbzugTuer.abzugZurueckziehen>kv:state:fuhrpark",
+      "lien:fuhrparkAbzugTuer.abzugZurueckziehen>kv:state:notifv2",
+      "lien:fuhrparkAbzugTuer.abzugZurueckziehen>lokal:josan.glocke.warteschlange",
+      "lien:fuhrparkAbzugTuer.abzugZurueckziehen>lokal:v2:schalter_gemerkt"
+     ]
+    },
+    {
      "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.einstellungenSpeichern#kontrolle",
      "tor": "fuhrparkRepository.einstellungenSpeichern",
      "akteur": "fuhrpark",
@@ -52051,6 +52239,7 @@
      "akteur": "fuhrpark",
      "deckt": [
       "lien:fuhrparkRepository.speichern>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
       "lien:fuhrparkRepository.speichern>tabelle:fahrzeuge"
      ]
     },
@@ -52201,6 +52390,15 @@
       "lien:verwaltungRepository.urlaubVerbuchen>tabelle:papierkorb",
       "lien:verwaltungRepository.urlaubVerbuchen>tabelle:rechte_katalog",
       "lien:verwaltungRepository.urlaubVerbuchen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-30|gf|veraltet|abwesenheitAenderungTor.aenderungEntscheiden#kontrolle",
+     "tor": "abwesenheitAenderungTor.aenderungEntscheiden",
+     "akteur": "gf",
+     "deckt": [
+      "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
+      "lien:abwesenheitAenderungTor.aenderungEntscheiden>lokal:v2:schalter_gemerkt"
      ]
     },
     {
@@ -52422,6 +52620,44 @@
       "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:papierkorb",
       "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:rechte_katalog",
       "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-30|gf|veraltet|fuhrparkAbzugRepository.ablehnen#kontrolle",
+     "tor": "fuhrparkAbzugRepository.ablehnen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:fuhrparkAbzugRepository.ablehnen>kv:state:eventlog",
+      "lien:fuhrparkAbzugRepository.ablehnen>kv:state:lohnabzug_fuhrpark",
+      "lien:fuhrparkAbzugRepository.ablehnen>kv:state:notifv2",
+      "lien:fuhrparkAbzugRepository.ablehnen>lokal:josan.glocke.warteschlange",
+      "lien:fuhrparkAbzugRepository.ablehnen>lokal:v2:schalter_gemerkt",
+      "lien:fuhrparkAbzugRepository.ablehnen>lokal:verlauf:offen",
+      "lien:fuhrparkAbzugRepository.ablehnen>tabelle:app_state",
+      "lien:fuhrparkAbzugRepository.ablehnen>tabelle:kv_dateien_stand",
+      "lien:fuhrparkAbzugRepository.ablehnen>tabelle:notifications",
+      "lien:fuhrparkAbzugRepository.ablehnen>tabelle:papierkorb",
+      "lien:fuhrparkAbzugRepository.ablehnen>tabelle:rechte_katalog",
+      "lien:fuhrparkAbzugRepository.ablehnen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-30|gf|veraltet|fuhrparkAbzugRepository.bestaetigen#kontrolle",
+     "tor": "fuhrparkAbzugRepository.bestaetigen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:fuhrparkAbzugRepository.bestaetigen>kv:state:eventlog",
+      "lien:fuhrparkAbzugRepository.bestaetigen>kv:state:lohnabzug_fuhrpark",
+      "lien:fuhrparkAbzugRepository.bestaetigen>kv:state:notifv2",
+      "lien:fuhrparkAbzugRepository.bestaetigen>lokal:josan.glocke.warteschlange",
+      "lien:fuhrparkAbzugRepository.bestaetigen>lokal:v2:schalter_gemerkt",
+      "lien:fuhrparkAbzugRepository.bestaetigen>lokal:verlauf:offen",
+      "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:app_state",
+      "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:kv_dateien_stand",
+      "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:notifications",
+      "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:papierkorb",
+      "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:rechte_katalog",
+      "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:role_permissions"
      ]
     },
     {
@@ -53947,6 +54183,44 @@
      ]
     },
     {
+     "id": "2026-11-30|lohn|ohne-grund|fuhrparkAbzugRepository.ablehnen#kontrolle",
+     "tor": "fuhrparkAbzugRepository.ablehnen",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:fuhrparkAbzugRepository.ablehnen>kv:state:eventlog",
+      "lien:fuhrparkAbzugRepository.ablehnen>kv:state:lohnabzug_fuhrpark",
+      "lien:fuhrparkAbzugRepository.ablehnen>kv:state:notifv2",
+      "lien:fuhrparkAbzugRepository.ablehnen>lokal:josan.glocke.warteschlange",
+      "lien:fuhrparkAbzugRepository.ablehnen>lokal:v2:schalter_gemerkt",
+      "lien:fuhrparkAbzugRepository.ablehnen>lokal:verlauf:offen",
+      "lien:fuhrparkAbzugRepository.ablehnen>tabelle:app_state",
+      "lien:fuhrparkAbzugRepository.ablehnen>tabelle:kv_dateien_stand",
+      "lien:fuhrparkAbzugRepository.ablehnen>tabelle:notifications",
+      "lien:fuhrparkAbzugRepository.ablehnen>tabelle:papierkorb",
+      "lien:fuhrparkAbzugRepository.ablehnen>tabelle:rechte_katalog",
+      "lien:fuhrparkAbzugRepository.ablehnen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-30|lohn|ohne-grund|fuhrparkAbzugRepository.bestaetigen#kontrolle",
+     "tor": "fuhrparkAbzugRepository.bestaetigen",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:fuhrparkAbzugRepository.bestaetigen>kv:state:eventlog",
+      "lien:fuhrparkAbzugRepository.bestaetigen>kv:state:lohnabzug_fuhrpark",
+      "lien:fuhrparkAbzugRepository.bestaetigen>kv:state:notifv2",
+      "lien:fuhrparkAbzugRepository.bestaetigen>lokal:josan.glocke.warteschlange",
+      "lien:fuhrparkAbzugRepository.bestaetigen>lokal:v2:schalter_gemerkt",
+      "lien:fuhrparkAbzugRepository.bestaetigen>lokal:verlauf:offen",
+      "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:app_state",
+      "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:kv_dateien_stand",
+      "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:notifications",
+      "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:papierkorb",
+      "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:rechte_katalog",
+      "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-11-30|lohn|ohne-grund|kraftstoffRepository.lohnabzugStornieren#kontrolle",
      "tor": "kraftstoffRepository.lohnabzugStornieren",
      "akteur": "lohn",
@@ -54058,6 +54332,25 @@
       "lien:notificationsRepository.sende>kv:state:notifv2",
       "lien:notificationsRepository.sende>lokal:josan.glocke.warteschlange",
       "lien:notificationsRepository.sende>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-30|lohn|passage|fuhrparkAbzugRepository.bestaetigen#kontrolle",
+     "tor": "fuhrparkAbzugRepository.bestaetigen",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:fuhrparkAbzugRepository.bestaetigen>kv:state:eventlog",
+      "lien:fuhrparkAbzugRepository.bestaetigen>kv:state:lohnabzug_fuhrpark",
+      "lien:fuhrparkAbzugRepository.bestaetigen>kv:state:notifv2",
+      "lien:fuhrparkAbzugRepository.bestaetigen>lokal:josan.glocke.warteschlange",
+      "lien:fuhrparkAbzugRepository.bestaetigen>lokal:v2:schalter_gemerkt",
+      "lien:fuhrparkAbzugRepository.bestaetigen>lokal:verlauf:offen",
+      "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:app_state",
+      "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:kv_dateien_stand",
+      "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:notifications",
+      "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:papierkorb",
+      "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:rechte_katalog",
+      "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:role_permissions"
      ]
     },
     {
@@ -54198,6 +54491,25 @@
       "lien:kraftstoffRepository.lohnabzugStornieren>tabelle:papierkorb",
       "lien:kraftstoffRepository.lohnabzugStornieren>tabelle:rechte_katalog",
       "lien:kraftstoffRepository.lohnabzugStornieren>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-30|lohn|rueckweg|fuhrparkAbzugRepository.bestaetigen#kontrolle",
+     "tor": "fuhrparkAbzugRepository.ablehnen",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:fuhrparkAbzugRepository.ablehnen>kv:state:eventlog",
+      "lien:fuhrparkAbzugRepository.ablehnen>kv:state:lohnabzug_fuhrpark",
+      "lien:fuhrparkAbzugRepository.ablehnen>kv:state:notifv2",
+      "lien:fuhrparkAbzugRepository.ablehnen>lokal:josan.glocke.warteschlange",
+      "lien:fuhrparkAbzugRepository.ablehnen>lokal:v2:schalter_gemerkt",
+      "lien:fuhrparkAbzugRepository.ablehnen>lokal:verlauf:offen",
+      "lien:fuhrparkAbzugRepository.ablehnen>tabelle:app_state",
+      "lien:fuhrparkAbzugRepository.ablehnen>tabelle:kv_dateien_stand",
+      "lien:fuhrparkAbzugRepository.ablehnen>tabelle:notifications",
+      "lien:fuhrparkAbzugRepository.ablehnen>tabelle:papierkorb",
+      "lien:fuhrparkAbzugRepository.ablehnen>tabelle:rechte_katalog",
+      "lien:fuhrparkAbzugRepository.ablehnen>tabelle:role_permissions"
      ]
     },
     {
@@ -54981,6 +55293,15 @@
      ]
     },
     {
+     "id": "2026-11-30|mitarbeiter|ohne-grund|abwesenheitAenderungTor.aenderungBeantragen#kontrolle",
+     "tor": "abwesenheitAenderungTor.aenderungBeantragen",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
+      "lien:abwesenheitAenderungTor.aenderungBeantragen>lokal:v2:schalter_gemerkt"
+     ]
+    },
+    {
      "id": "2026-11-30|mitarbeiter|ohne-grund|abwesenheitTor.zurueckziehen#kontrolle",
      "tor": "abwesenheitTor.zurueckziehen",
      "akteur": "mitarbeiter",
@@ -55017,6 +55338,15 @@
      ]
     },
     {
+     "id": "2026-11-30|mitarbeiter|passage|abwesenheitAenderungTor.aenderungBeantragen#kontrolle",
+     "tor": "abwesenheitAenderungTor.aenderungBeantragen",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
+      "lien:abwesenheitAenderungTor.aenderungBeantragen>lokal:v2:schalter_gemerkt"
+     ]
+    },
+    {
      "id": "2026-11-30|mitarbeiter|passage|abwesenheitTor.zurueckziehen#kontrolle",
      "tor": "abwesenheitTor.zurueckziehen",
      "akteur": "mitarbeiter",
@@ -55036,6 +55366,15 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:notificationsRepository.ablehnungGrundKorrigieren>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-30|mitarbeiter|veraltet|abwesenheitAenderungTor.aenderungBeantragen#kontrolle",
+     "tor": "abwesenheitAenderungTor.aenderungBeantragen",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
+      "lien:abwesenheitAenderungTor.aenderungBeantragen>lokal:v2:schalter_gemerkt"
      ]
     },
     {
@@ -55251,6 +55590,44 @@
       "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:papierkorb",
       "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:rechte_katalog",
       "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-30|qm|falscher-akteur|fuhrparkAbzugRepository.ablehnen#kontrolle",
+     "tor": "fuhrparkAbzugRepository.ablehnen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:fuhrparkAbzugRepository.ablehnen>kv:state:eventlog",
+      "lien:fuhrparkAbzugRepository.ablehnen>kv:state:lohnabzug_fuhrpark",
+      "lien:fuhrparkAbzugRepository.ablehnen>kv:state:notifv2",
+      "lien:fuhrparkAbzugRepository.ablehnen>lokal:josan.glocke.warteschlange",
+      "lien:fuhrparkAbzugRepository.ablehnen>lokal:v2:schalter_gemerkt",
+      "lien:fuhrparkAbzugRepository.ablehnen>lokal:verlauf:offen",
+      "lien:fuhrparkAbzugRepository.ablehnen>tabelle:app_state",
+      "lien:fuhrparkAbzugRepository.ablehnen>tabelle:kv_dateien_stand",
+      "lien:fuhrparkAbzugRepository.ablehnen>tabelle:notifications",
+      "lien:fuhrparkAbzugRepository.ablehnen>tabelle:papierkorb",
+      "lien:fuhrparkAbzugRepository.ablehnen>tabelle:rechte_katalog",
+      "lien:fuhrparkAbzugRepository.ablehnen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-30|qm|falscher-akteur|fuhrparkAbzugRepository.bestaetigen#kontrolle",
+     "tor": "fuhrparkAbzugRepository.bestaetigen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:fuhrparkAbzugRepository.bestaetigen>kv:state:eventlog",
+      "lien:fuhrparkAbzugRepository.bestaetigen>kv:state:lohnabzug_fuhrpark",
+      "lien:fuhrparkAbzugRepository.bestaetigen>kv:state:notifv2",
+      "lien:fuhrparkAbzugRepository.bestaetigen>lokal:josan.glocke.warteschlange",
+      "lien:fuhrparkAbzugRepository.bestaetigen>lokal:v2:schalter_gemerkt",
+      "lien:fuhrparkAbzugRepository.bestaetigen>lokal:verlauf:offen",
+      "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:app_state",
+      "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:kv_dateien_stand",
+      "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:notifications",
+      "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:papierkorb",
+      "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:rechte_katalog",
+      "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:role_permissions"
      ]
     },
     {
@@ -55885,6 +56262,15 @@
       "lien:verlaufRepository.richtigstellen>tabelle:papierkorb",
       "lien:verlaufRepository.richtigstellen>tabelle:rechte_katalog",
       "lien:verlaufRepository.richtigstellen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-30|statistiker|falscher-akteur|abwesenheitAenderungTor.aenderungBeantragen#kontrolle",
+     "tor": "abwesenheitAenderungTor.aenderungBeantragen",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
+      "lien:abwesenheitAenderungTor.aenderungBeantragen>lokal:v2:schalter_gemerkt"
      ]
     },
     {
@@ -56565,6 +56951,15 @@
       "lien:wirtschaftRegelnRepository.zuruecksetzen>tabelle:papierkorb",
       "lien:wirtschaftRegelnRepository.zuruecksetzen>tabelle:rechte_katalog",
       "lien:wirtschaftRegelnRepository.zuruecksetzen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-30|teamleiter|falscher-akteur|abwesenheitAenderungTor.aenderungEntscheiden#kontrolle",
+     "tor": "abwesenheitAenderungTor.aenderungEntscheiden",
+     "akteur": "teamleiter",
+     "deckt": [
+      "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
+      "lien:abwesenheitAenderungTor.aenderungEntscheiden>lokal:v2:schalter_gemerkt"
      ]
     },
     {
@@ -57317,6 +57712,51 @@
       "lien:unterkunftVertragRepository.anlegen>tabelle:papierkorb",
       "lien:unterkunftVertragRepository.anlegen>tabelle:rechte_katalog",
       "lien:unterkunftVertragRepository.anlegen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-30|verwaltung|ohne-grund|abwesenheitAenderungTor.aenderungEntscheiden#kontrolle",
+     "tor": "abwesenheitAenderungTor.aenderungEntscheiden",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
+      "lien:abwesenheitAenderungTor.aenderungEntscheiden>lokal:v2:schalter_gemerkt"
+     ]
+    },
+    {
+     "id": "2026-11-30|verwaltung|ohne-r2|abwesenheitAenderungTor.aenderungEntscheiden#kontrolle",
+     "tor": "abwesenheitAenderungTor.aenderungEntscheiden",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
+      "lien:abwesenheitAenderungTor.aenderungEntscheiden>lokal:v2:schalter_gemerkt"
+     ]
+    },
+    {
+     "id": "2026-11-30|verwaltung|passage|abwesenheitAenderungTor.aenderungEntscheiden#kontrolle",
+     "tor": "abwesenheitAenderungTor.aenderungEntscheiden",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
+      "lien:abwesenheitAenderungTor.aenderungEntscheiden>lokal:v2:schalter_gemerkt"
+     ]
+    },
+    {
+     "id": "2026-11-30|verwaltung|recht-entzogen|abwesenheitAenderungTor.aenderungBeantragen#kontrolle",
+     "tor": "abwesenheitAenderungTor.aenderungBeantragen",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
+      "lien:abwesenheitAenderungTor.aenderungBeantragen>lokal:v2:schalter_gemerkt"
+     ]
+    },
+    {
+     "id": "2026-11-30|verwaltung|recht-entzogen|abwesenheitAenderungTor.aenderungEntscheiden#kontrolle",
+     "tor": "abwesenheitAenderungTor.aenderungEntscheiden",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
+      "lien:abwesenheitAenderungTor.aenderungEntscheiden>lokal:v2:schalter_gemerkt"
      ]
     },
     {
@@ -58444,6 +58884,7 @@
      "akteur": "fuhrpark",
      "deckt": [
       "lien:fuhrparkRepository.speichern>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
       "lien:fuhrparkRepository.speichern>tabelle:fahrzeuge"
      ]
     },
@@ -60711,7 +61152,9 @@
     "abschlussRepository.schliessen>tabelle:rechte_katalog",
     "abschlussRepository.schliessen>tabelle:role_permissions",
     "abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
+    "abwesenheitAenderungTor.aenderungBeantragen>lokal:v2:schalter_gemerkt",
     "abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
+    "abwesenheitAenderungTor.aenderungEntscheiden>lokal:v2:schalter_gemerkt",
     "abwesenheitTor.erfassen>kv:state:antraege",
     "abwesenheitTor.erfassen>kv:state:eventlog",
     "abwesenheitTor.erfassen>lokal:verlauf:offen",
@@ -61200,6 +61643,39 @@
     "fgVorschlagRepository.speichern>tabelle:papierkorb",
     "fgVorschlagRepository.speichern>tabelle:rechte_katalog",
     "fgVorschlagRepository.speichern>tabelle:role_permissions",
+    "fuhrparkAbzugRepository.ablehnen>kv:state:eventlog",
+    "fuhrparkAbzugRepository.ablehnen>kv:state:lohnabzug_fuhrpark",
+    "fuhrparkAbzugRepository.ablehnen>kv:state:notifv2",
+    "fuhrparkAbzugRepository.ablehnen>lokal:josan.glocke.warteschlange",
+    "fuhrparkAbzugRepository.ablehnen>lokal:v2:schalter_gemerkt",
+    "fuhrparkAbzugRepository.ablehnen>lokal:verlauf:offen",
+    "fuhrparkAbzugRepository.ablehnen>tabelle:app_state",
+    "fuhrparkAbzugRepository.ablehnen>tabelle:kv_dateien_stand",
+    "fuhrparkAbzugRepository.ablehnen>tabelle:notifications",
+    "fuhrparkAbzugRepository.ablehnen>tabelle:papierkorb",
+    "fuhrparkAbzugRepository.ablehnen>tabelle:rechte_katalog",
+    "fuhrparkAbzugRepository.ablehnen>tabelle:role_permissions",
+    "fuhrparkAbzugRepository.bestaetigen>kv:state:eventlog",
+    "fuhrparkAbzugRepository.bestaetigen>kv:state:lohnabzug_fuhrpark",
+    "fuhrparkAbzugRepository.bestaetigen>kv:state:notifv2",
+    "fuhrparkAbzugRepository.bestaetigen>lokal:josan.glocke.warteschlange",
+    "fuhrparkAbzugRepository.bestaetigen>lokal:v2:schalter_gemerkt",
+    "fuhrparkAbzugRepository.bestaetigen>lokal:verlauf:offen",
+    "fuhrparkAbzugRepository.bestaetigen>tabelle:app_state",
+    "fuhrparkAbzugRepository.bestaetigen>tabelle:kv_dateien_stand",
+    "fuhrparkAbzugRepository.bestaetigen>tabelle:notifications",
+    "fuhrparkAbzugRepository.bestaetigen>tabelle:papierkorb",
+    "fuhrparkAbzugRepository.bestaetigen>tabelle:rechte_katalog",
+    "fuhrparkAbzugRepository.bestaetigen>tabelle:role_permissions",
+    "fuhrparkAbzugTuer.abzugVorschlagen>kv:state:fuhrpark",
+    "fuhrparkAbzugTuer.abzugVorschlagen>kv:state:notifv2",
+    "fuhrparkAbzugTuer.abzugVorschlagen>lokal:josan.glocke.warteschlange",
+    "fuhrparkAbzugTuer.abzugVorschlagen>lokal:v2:schalter_gemerkt",
+    "fuhrparkAbzugTuer.abzugVorschlagen>tabelle:notifications",
+    "fuhrparkAbzugTuer.abzugZurueckziehen>kv:state:fuhrpark",
+    "fuhrparkAbzugTuer.abzugZurueckziehen>kv:state:notifv2",
+    "fuhrparkAbzugTuer.abzugZurueckziehen>lokal:josan.glocke.warteschlange",
+    "fuhrparkAbzugTuer.abzugZurueckziehen>lokal:v2:schalter_gemerkt",
     "fuhrparkRepository.einstellungenSpeichern>kv:state:fuhrpark",
     "fuhrparkRepository.einstellungenSpeichern>tabelle:app_config",
     "fuhrparkRepository.ereignisLoeschen>kv:state:fuhrpark",
@@ -61250,6 +61726,7 @@
     "fuhrparkRepository.protokollWiderrufen>lokal:josan.glocke.warteschlange",
     "fuhrparkRepository.protokollWiderrufen>tabelle:notifications",
     "fuhrparkRepository.speichern>kv:state:fuhrpark",
+    "fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
     "fuhrparkRepository.speichern>tabelle:fahrzeuge",
     "fuhrparkRepository.versicherungLoeschen>kv:state:fuhrpark",
     "fuhrparkRepository.versicherungSpeichern>kv:state:fuhrpark",
@@ -67399,6 +67876,51 @@
      ]
     },
     {
+     "id": "2026-12-02|master|lesung|fuhrparkAbzugRepository.bestaetigte#kontrolle",
+     "tor": "fuhrparkAbzugRepository.bestaetigte",
+     "akteur": "master",
+     "relit": [
+      "lien:fuhrparkAbzugRepository.ablehnen>kv:state:lohnabzug_fuhrpark",
+      "lien:fuhrparkAbzugRepository.bestaetigen>kv:state:lohnabzug_fuhrpark"
+     ]
+    },
+    {
+     "id": "2026-12-02|master|lesung|fuhrparkAbzugRepository.uebersicht#kontrolle",
+     "tor": "fuhrparkAbzugRepository.uebersicht",
+     "akteur": "master",
+     "relit": [
+      "lien:backup.dashboardsZuruecksetzen>kv:state:fuhrpark",
+      "lien:fuhrparkAbzugRepository.ablehnen>kv:state:lohnabzug_fuhrpark",
+      "lien:fuhrparkAbzugRepository.bestaetigen>kv:state:lohnabzug_fuhrpark",
+      "lien:fuhrparkAbzugTuer.abzugVorschlagen>kv:state:fuhrpark",
+      "lien:fuhrparkAbzugTuer.abzugZurueckziehen>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.einstellungenSpeichern>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.ereignisLoeschen>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.ereignisSpeichern>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.fahrzeugAnfrageErledigen>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.fahrzeugAnfrageStellen>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.fahrzeugDokumentAnlegen>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.fahrzeugDokumentLoeschen>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.kfzKostenLoeschen>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.kfzKostenSpeichern>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.loeschen>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.panneMelden>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.panneStatusSetzen>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.protokollAnlegen>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.protokollWiderrufen>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.speichern>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.versicherungLoeschen>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.versicherungSpeichern>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.zuordnen>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.zuordnungPeriodeBearbeiten>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.zuordnungPeriodeLoeschen>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.zuordnungPeriodeSpeichern>kv:state:fuhrpark",
+      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:fuhrpark"
+     ]
+    },
+    {
      "id": "2026-12-02|master|lesung|fuhrparkRepository.einstellungen#kontrolle",
      "tor": "fuhrparkRepository.einstellungen",
      "akteur": "master",
@@ -71992,7 +72514,9 @@
     "fgVorschlagRepository.entfernen>kv:state:fahrgemeinschaft_vorschlaege",
     "fgVorschlagRepository.speichern>kv:state:fahrgemeinschaft_vorschlaege",
     "fgVorschlagRepository.speichern>kv:state:notifv2",
+    "fuhrparkAbzugRepository.ablehnen>kv:state:lohnabzug_fuhrpark",
     "fuhrparkAbzugRepository.ablehnen>kv:state:notifv2",
+    "fuhrparkAbzugRepository.bestaetigen>kv:state:lohnabzug_fuhrpark",
     "fuhrparkAbzugRepository.bestaetigen>kv:state:notifv2",
     "fuhrparkAbzugTuer.abzugVorschlagen>kv:state:fuhrpark",
     "fuhrparkAbzugTuer.abzugVorschlagen>kv:state:notifv2",
@@ -73075,6 +73599,42 @@
      ]
     },
     {
+     "id": "2026-12-03|einsatzleiter|monat-zu|rueckRepository.validieren#kontrolle",
+     "tor": "rueckRepository.validieren",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:rueckRepository.validieren>kv:state:conf2",
+      "lien:rueckRepository.validieren>kv:state:eventlog",
+      "lien:rueckRepository.validieren>kv:state:notifv2",
+      "lien:rueckRepository.validieren>kv:state:warueck",
+      "lien:rueckRepository.validieren>lokal:josan.glocke.warteschlange",
+      "lien:rueckRepository.validieren>lokal:v2:schalter_gemerkt",
+      "lien:rueckRepository.validieren>lokal:verlauf:offen",
+      "lien:rueckRepository.validieren>tabelle:app_state",
+      "lien:rueckRepository.validieren>tabelle:kv_dateien_stand",
+      "lien:rueckRepository.validieren>tabelle:notifications",
+      "lien:rueckRepository.validieren>tabelle:papierkorb",
+      "lien:rueckRepository.validieren>tabelle:rechte_katalog",
+      "lien:rueckRepository.validieren>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-03|einsatzleiter|monat-zu|rueckRepository.zuruecknehmen#kontrolle",
+     "tor": "rueckRepository.zuruecknehmen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:rueckRepository.zuruecknehmen>kv:state:conf2",
+      "lien:rueckRepository.zuruecknehmen>kv:state:eventlog",
+      "lien:rueckRepository.zuruecknehmen>kv:state:warueck",
+      "lien:rueckRepository.zuruecknehmen>lokal:verlauf:offen",
+      "lien:rueckRepository.zuruecknehmen>tabelle:app_state",
+      "lien:rueckRepository.zuruecknehmen>tabelle:kv_dateien_stand",
+      "lien:rueckRepository.zuruecknehmen>tabelle:papierkorb",
+      "lien:rueckRepository.zuruecknehmen>tabelle:rechte_katalog",
+      "lien:rueckRepository.zuruecknehmen>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-12-03|einsatzleiter|monat-zu|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle",
      "tor": "sonstigeAntraegeRepository.checkinKorrigieren",
      "akteur": "einsatzleiter",
@@ -73565,6 +74125,18 @@
       "lien:fgVorschlagRepository.speichern>tabelle:papierkorb",
       "lien:fgVorschlagRepository.speichern>tabelle:rechte_katalog",
       "lien:fgVorschlagRepository.speichern>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-03|fuhrpark|monat-zu|fuhrparkAbzugTuer.abzugVorschlagen#kontrolle",
+     "tor": "fuhrparkAbzugTuer.abzugVorschlagen",
+     "akteur": "fuhrpark",
+     "deckt": [
+      "lien:fuhrparkAbzugTuer.abzugVorschlagen>kv:state:fuhrpark",
+      "lien:fuhrparkAbzugTuer.abzugVorschlagen>kv:state:notifv2",
+      "lien:fuhrparkAbzugTuer.abzugVorschlagen>lokal:josan.glocke.warteschlange",
+      "lien:fuhrparkAbzugTuer.abzugVorschlagen>lokal:v2:schalter_gemerkt",
+      "lien:fuhrparkAbzugTuer.abzugVorschlagen>tabelle:notifications"
      ]
     },
     {
@@ -75341,6 +75913,25 @@
      ]
     },
     {
+     "id": "2026-12-03|lohn|monat-zu|fuhrparkAbzugRepository.bestaetigen#kontrolle",
+     "tor": "fuhrparkAbzugRepository.bestaetigen",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:fuhrparkAbzugRepository.bestaetigen>kv:state:eventlog",
+      "lien:fuhrparkAbzugRepository.bestaetigen>kv:state:lohnabzug_fuhrpark",
+      "lien:fuhrparkAbzugRepository.bestaetigen>kv:state:notifv2",
+      "lien:fuhrparkAbzugRepository.bestaetigen>lokal:josan.glocke.warteschlange",
+      "lien:fuhrparkAbzugRepository.bestaetigen>lokal:v2:schalter_gemerkt",
+      "lien:fuhrparkAbzugRepository.bestaetigen>lokal:verlauf:offen",
+      "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:app_state",
+      "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:kv_dateien_stand",
+      "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:notifications",
+      "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:papierkorb",
+      "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:rechte_katalog",
+      "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-12-03|lohn|monat-zu|kraftstoffRepository.lohnabzugAblehnen#kontrolle",
      "tor": "kraftstoffRepository.lohnabzugAblehnen",
      "akteur": "lohn",
@@ -75937,6 +76528,44 @@
       "lien:azkKorrekturRepository.zuruecknehmen>tabelle:papierkorb",
       "lien:azkKorrekturRepository.zuruecknehmen>tabelle:rechte_katalog",
       "lien:azkKorrekturRepository.zuruecknehmen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-03|lohn|recht-entzogen|fuhrparkAbzugRepository.ablehnen#kontrolle",
+     "tor": "fuhrparkAbzugRepository.ablehnen",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:fuhrparkAbzugRepository.ablehnen>kv:state:eventlog",
+      "lien:fuhrparkAbzugRepository.ablehnen>kv:state:lohnabzug_fuhrpark",
+      "lien:fuhrparkAbzugRepository.ablehnen>kv:state:notifv2",
+      "lien:fuhrparkAbzugRepository.ablehnen>lokal:josan.glocke.warteschlange",
+      "lien:fuhrparkAbzugRepository.ablehnen>lokal:v2:schalter_gemerkt",
+      "lien:fuhrparkAbzugRepository.ablehnen>lokal:verlauf:offen",
+      "lien:fuhrparkAbzugRepository.ablehnen>tabelle:app_state",
+      "lien:fuhrparkAbzugRepository.ablehnen>tabelle:kv_dateien_stand",
+      "lien:fuhrparkAbzugRepository.ablehnen>tabelle:notifications",
+      "lien:fuhrparkAbzugRepository.ablehnen>tabelle:papierkorb",
+      "lien:fuhrparkAbzugRepository.ablehnen>tabelle:rechte_katalog",
+      "lien:fuhrparkAbzugRepository.ablehnen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-03|lohn|recht-entzogen|fuhrparkAbzugRepository.bestaetigen#kontrolle",
+     "tor": "fuhrparkAbzugRepository.bestaetigen",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:fuhrparkAbzugRepository.bestaetigen>kv:state:eventlog",
+      "lien:fuhrparkAbzugRepository.bestaetigen>kv:state:lohnabzug_fuhrpark",
+      "lien:fuhrparkAbzugRepository.bestaetigen>kv:state:notifv2",
+      "lien:fuhrparkAbzugRepository.bestaetigen>lokal:josan.glocke.warteschlange",
+      "lien:fuhrparkAbzugRepository.bestaetigen>lokal:v2:schalter_gemerkt",
+      "lien:fuhrparkAbzugRepository.bestaetigen>lokal:verlauf:offen",
+      "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:app_state",
+      "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:kv_dateien_stand",
+      "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:notifications",
+      "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:papierkorb",
+      "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:rechte_katalog",
+      "lien:fuhrparkAbzugRepository.bestaetigen>tabelle:role_permissions"
      ]
     },
     {
@@ -80889,6 +81518,35 @@
     "fgVorschlagRepository.speichern>tabelle:papierkorb",
     "fgVorschlagRepository.speichern>tabelle:rechte_katalog",
     "fgVorschlagRepository.speichern>tabelle:role_permissions",
+    "fuhrparkAbzugRepository.ablehnen>kv:state:eventlog",
+    "fuhrparkAbzugRepository.ablehnen>kv:state:lohnabzug_fuhrpark",
+    "fuhrparkAbzugRepository.ablehnen>kv:state:notifv2",
+    "fuhrparkAbzugRepository.ablehnen>lokal:josan.glocke.warteschlange",
+    "fuhrparkAbzugRepository.ablehnen>lokal:v2:schalter_gemerkt",
+    "fuhrparkAbzugRepository.ablehnen>lokal:verlauf:offen",
+    "fuhrparkAbzugRepository.ablehnen>tabelle:app_state",
+    "fuhrparkAbzugRepository.ablehnen>tabelle:kv_dateien_stand",
+    "fuhrparkAbzugRepository.ablehnen>tabelle:notifications",
+    "fuhrparkAbzugRepository.ablehnen>tabelle:papierkorb",
+    "fuhrparkAbzugRepository.ablehnen>tabelle:rechte_katalog",
+    "fuhrparkAbzugRepository.ablehnen>tabelle:role_permissions",
+    "fuhrparkAbzugRepository.bestaetigen>kv:state:eventlog",
+    "fuhrparkAbzugRepository.bestaetigen>kv:state:lohnabzug_fuhrpark",
+    "fuhrparkAbzugRepository.bestaetigen>kv:state:notifv2",
+    "fuhrparkAbzugRepository.bestaetigen>lokal:josan.glocke.warteschlange",
+    "fuhrparkAbzugRepository.bestaetigen>lokal:v2:schalter_gemerkt",
+    "fuhrparkAbzugRepository.bestaetigen>lokal:verlauf:offen",
+    "fuhrparkAbzugRepository.bestaetigen>tabelle:app_state",
+    "fuhrparkAbzugRepository.bestaetigen>tabelle:kv_dateien_stand",
+    "fuhrparkAbzugRepository.bestaetigen>tabelle:notifications",
+    "fuhrparkAbzugRepository.bestaetigen>tabelle:papierkorb",
+    "fuhrparkAbzugRepository.bestaetigen>tabelle:rechte_katalog",
+    "fuhrparkAbzugRepository.bestaetigen>tabelle:role_permissions",
+    "fuhrparkAbzugTuer.abzugVorschlagen>kv:state:fuhrpark",
+    "fuhrparkAbzugTuer.abzugVorschlagen>kv:state:notifv2",
+    "fuhrparkAbzugTuer.abzugVorschlagen>lokal:josan.glocke.warteschlange",
+    "fuhrparkAbzugTuer.abzugVorschlagen>lokal:v2:schalter_gemerkt",
+    "fuhrparkAbzugTuer.abzugVorschlagen>tabelle:notifications",
     "fuhrparkRepository.einstellungenSpeichern>kv:state:fuhrpark",
     "fuhrparkRepository.einstellungenSpeichern>tabelle:app_config",
     "fuhrparkRepository.ereignisLoeschen>kv:state:fuhrpark",
@@ -82024,6 +82682,28 @@
     "rechnungRepository.zeitraumZuordnen>tabelle:papierkorb",
     "rechnungRepository.zeitraumZuordnen>tabelle:rechte_katalog",
     "rechnungRepository.zeitraumZuordnen>tabelle:role_permissions",
+    "rueckRepository.validieren>kv:state:conf2",
+    "rueckRepository.validieren>kv:state:eventlog",
+    "rueckRepository.validieren>kv:state:notifv2",
+    "rueckRepository.validieren>kv:state:warueck",
+    "rueckRepository.validieren>lokal:josan.glocke.warteschlange",
+    "rueckRepository.validieren>lokal:v2:schalter_gemerkt",
+    "rueckRepository.validieren>lokal:verlauf:offen",
+    "rueckRepository.validieren>tabelle:app_state",
+    "rueckRepository.validieren>tabelle:kv_dateien_stand",
+    "rueckRepository.validieren>tabelle:notifications",
+    "rueckRepository.validieren>tabelle:papierkorb",
+    "rueckRepository.validieren>tabelle:rechte_katalog",
+    "rueckRepository.validieren>tabelle:role_permissions",
+    "rueckRepository.zuruecknehmen>kv:state:conf2",
+    "rueckRepository.zuruecknehmen>kv:state:eventlog",
+    "rueckRepository.zuruecknehmen>kv:state:warueck",
+    "rueckRepository.zuruecknehmen>lokal:verlauf:offen",
+    "rueckRepository.zuruecknehmen>tabelle:app_state",
+    "rueckRepository.zuruecknehmen>tabelle:kv_dateien_stand",
+    "rueckRepository.zuruecknehmen>tabelle:papierkorb",
+    "rueckRepository.zuruecknehmen>tabelle:rechte_katalog",
+    "rueckRepository.zuruecknehmen>tabelle:role_permissions",
     "sonderfallNamenRepository.umhaengen>kv:state:eventlog",
     "sonderfallNamenRepository.umhaengen>kv:state:lohnfreigabe",
     "sonderfallNamenRepository.umhaengen>kv:state:lohnsonderfall",
@@ -84065,26 +84745,6 @@
      ]
     },
     {
-     "id": "2026-12-04|einsatzleiter|ohne-m2|rueckRepository.validieren#kontrolle",
-     "tor": "rueckRepository.validieren",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:rueckRepository.validieren>kv:state:conf2",
-      "lien:rueckRepository.validieren>kv:state:eventlog",
-      "lien:rueckRepository.validieren>kv:state:notifv2",
-      "lien:rueckRepository.validieren>kv:state:warueck",
-      "lien:rueckRepository.validieren>lokal:josan.glocke.warteschlange",
-      "lien:rueckRepository.validieren>lokal:v2:schalter_gemerkt",
-      "lien:rueckRepository.validieren>lokal:verlauf:offen",
-      "lien:rueckRepository.validieren>tabelle:app_state",
-      "lien:rueckRepository.validieren>tabelle:kv_dateien_stand",
-      "lien:rueckRepository.validieren>tabelle:notifications",
-      "lien:rueckRepository.validieren>tabelle:papierkorb",
-      "lien:rueckRepository.validieren>tabelle:rechte_katalog",
-      "lien:rueckRepository.validieren>tabelle:role_permissions"
-     ]
-    },
-    {
      "id": "2026-12-04|einsatzleiter|ohne-m2|rueckRepository.verwerfen#kontrolle",
      "tor": "rueckRepository.verwerfen",
      "akteur": "einsatzleiter",
@@ -84097,22 +84757,6 @@
       "lien:rueckRepository.verwerfen>tabelle:papierkorb",
       "lien:rueckRepository.verwerfen>tabelle:rechte_katalog",
       "lien:rueckRepository.verwerfen>tabelle:role_permissions"
-     ]
-    },
-    {
-     "id": "2026-12-04|einsatzleiter|ohne-m2|rueckRepository.zuruecknehmen#kontrolle",
-     "tor": "rueckRepository.zuruecknehmen",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:rueckRepository.zuruecknehmen>kv:state:conf2",
-      "lien:rueckRepository.zuruecknehmen>kv:state:eventlog",
-      "lien:rueckRepository.zuruecknehmen>kv:state:warueck",
-      "lien:rueckRepository.zuruecknehmen>lokal:verlauf:offen",
-      "lien:rueckRepository.zuruecknehmen>tabelle:app_state",
-      "lien:rueckRepository.zuruecknehmen>tabelle:kv_dateien_stand",
-      "lien:rueckRepository.zuruecknehmen>tabelle:papierkorb",
-      "lien:rueckRepository.zuruecknehmen>tabelle:rechte_katalog",
-      "lien:rueckRepository.zuruecknehmen>tabelle:role_permissions"
      ]
     },
     {
@@ -84702,6 +85346,17 @@
      ]
     },
     {
+     "id": "2026-12-04|fuhrpark|ohne-m2|fuhrparkAbzugTuer.abzugZurueckziehen#kontrolle",
+     "tor": "fuhrparkAbzugTuer.abzugZurueckziehen",
+     "akteur": "fuhrpark",
+     "deckt": [
+      "lien:fuhrparkAbzugTuer.abzugZurueckziehen>kv:state:fuhrpark",
+      "lien:fuhrparkAbzugTuer.abzugZurueckziehen>kv:state:notifv2",
+      "lien:fuhrparkAbzugTuer.abzugZurueckziehen>lokal:josan.glocke.warteschlange",
+      "lien:fuhrparkAbzugTuer.abzugZurueckziehen>lokal:v2:schalter_gemerkt"
+     ]
+    },
+    {
      "id": "2026-12-04|fuhrpark|ohne-m2|fuhrparkRepository.einstellungenSpeichern#kontrolle",
      "tor": "fuhrparkRepository.einstellungenSpeichern",
      "akteur": "fuhrpark",
@@ -84778,6 +85433,7 @@
      "akteur": "fuhrpark",
      "deckt": [
       "lien:fuhrparkRepository.speichern>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
       "lien:fuhrparkRepository.speichern>tabelle:fahrzeuge"
      ]
     },
@@ -87896,6 +88552,15 @@
      ]
     },
     {
+     "id": "2026-12-04|mitarbeiter|ohne-m2|abwesenheitAenderungTor.aenderungBeantragen#kontrolle",
+     "tor": "abwesenheitAenderungTor.aenderungBeantragen",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
+      "lien:abwesenheitAenderungTor.aenderungBeantragen>lokal:v2:schalter_gemerkt"
+     ]
+    },
+    {
      "id": "2026-12-04|mitarbeiter|ohne-m2|anschlaegeRepository.alsGelesen#kontrolle",
      "tor": "anschlaegeRepository.alsGelesen",
      "akteur": "mitarbeiter",
@@ -89594,6 +90259,15 @@
      ]
     },
     {
+     "id": "2026-12-04|verwaltung|ohne-m2|abwesenheitAenderungTor.aenderungEntscheiden#kontrolle",
+     "tor": "abwesenheitAenderungTor.aenderungEntscheiden",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
+      "lien:abwesenheitAenderungTor.aenderungEntscheiden>lokal:v2:schalter_gemerkt"
+     ]
+    },
+    {
      "id": "2026-12-04|verwaltung|ohne-m2|abwesenheitTor.erfassen#kontrolle",
      "tor": "abwesenheitTor.erfassen",
      "akteur": "verwaltung",
@@ -91217,7 +91891,9 @@
     "abschlussRepository.schliessen>tabelle:rechte_katalog",
     "abschlussRepository.schliessen>tabelle:role_permissions",
     "abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
+    "abwesenheitAenderungTor.aenderungBeantragen>lokal:v2:schalter_gemerkt",
     "abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
+    "abwesenheitAenderungTor.aenderungEntscheiden>lokal:v2:schalter_gemerkt",
     "abwesenheitTor.erfassen>kv:state:antraege",
     "abwesenheitTor.erfassen>kv:state:eventlog",
     "abwesenheitTor.erfassen>lokal:verlauf:offen",
@@ -92248,6 +92924,10 @@
     "fgVorschlagRepository.entfernen>tabelle:papierkorb",
     "fgVorschlagRepository.entfernen>tabelle:rechte_katalog",
     "fgVorschlagRepository.entfernen>tabelle:role_permissions",
+    "fuhrparkAbzugTuer.abzugZurueckziehen>kv:state:fuhrpark",
+    "fuhrparkAbzugTuer.abzugZurueckziehen>kv:state:notifv2",
+    "fuhrparkAbzugTuer.abzugZurueckziehen>lokal:josan.glocke.warteschlange",
+    "fuhrparkAbzugTuer.abzugZurueckziehen>lokal:v2:schalter_gemerkt",
     "fuhrparkRepository.einstellungenSpeichern>kv:state:fuhrpark",
     "fuhrparkRepository.einstellungenSpeichern>tabelle:app_config",
     "fuhrparkRepository.fahrzeugAnfrageErledigen>kv:state:fuhrpark",
@@ -92276,6 +92956,7 @@
     "fuhrparkRepository.protokollAnlegen>lokal:v2:schalter_gemerkt",
     "fuhrparkRepository.protokollAnlegen>tabelle:notifications",
     "fuhrparkRepository.speichern>kv:state:fuhrpark",
+    "fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
     "fuhrparkRepository.speichern>tabelle:fahrzeuge",
     "fuhrparkRepository.versicherungSpeichern>kv:state:fuhrpark",
     "fuhrparkRepository.zuordnen>kv:state:fuhrpark",
@@ -93670,19 +94351,6 @@
     "rueckRepository.fallErledigt>tabelle:papierkorb",
     "rueckRepository.fallErledigt>tabelle:rechte_katalog",
     "rueckRepository.fallErledigt>tabelle:role_permissions",
-    "rueckRepository.validieren>kv:state:conf2",
-    "rueckRepository.validieren>kv:state:eventlog",
-    "rueckRepository.validieren>kv:state:notifv2",
-    "rueckRepository.validieren>kv:state:warueck",
-    "rueckRepository.validieren>lokal:josan.glocke.warteschlange",
-    "rueckRepository.validieren>lokal:v2:schalter_gemerkt",
-    "rueckRepository.validieren>lokal:verlauf:offen",
-    "rueckRepository.validieren>tabelle:app_state",
-    "rueckRepository.validieren>tabelle:kv_dateien_stand",
-    "rueckRepository.validieren>tabelle:notifications",
-    "rueckRepository.validieren>tabelle:papierkorb",
-    "rueckRepository.validieren>tabelle:rechte_katalog",
-    "rueckRepository.validieren>tabelle:role_permissions",
     "rueckRepository.verwerfen>kv:state:eventlog",
     "rueckRepository.verwerfen>kv:state:warueck",
     "rueckRepository.verwerfen>lokal:verlauf:offen",
@@ -93691,15 +94359,6 @@
     "rueckRepository.verwerfen>tabelle:papierkorb",
     "rueckRepository.verwerfen>tabelle:rechte_katalog",
     "rueckRepository.verwerfen>tabelle:role_permissions",
-    "rueckRepository.zuruecknehmen>kv:state:conf2",
-    "rueckRepository.zuruecknehmen>kv:state:eventlog",
-    "rueckRepository.zuruecknehmen>kv:state:warueck",
-    "rueckRepository.zuruecknehmen>lokal:verlauf:offen",
-    "rueckRepository.zuruecknehmen>tabelle:app_state",
-    "rueckRepository.zuruecknehmen>tabelle:kv_dateien_stand",
-    "rueckRepository.zuruecknehmen>tabelle:papierkorb",
-    "rueckRepository.zuruecknehmen>tabelle:rechte_katalog",
-    "rueckRepository.zuruecknehmen>tabelle:role_permissions",
     "sonderfallNamenRepository.umhaengen>kv:state:eventlog",
     "sonderfallNamenRepository.umhaengen>kv:state:lohnfreigabe",
     "sonderfallNamenRepository.umhaengen>kv:state:lohnsonderfall",
@@ -104075,6 +104734,7 @@
      "glied": 7,
      "deckt": [
       "lien:fuhrparkRepository.speichern>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
       "lien:fuhrparkRepository.speichern>tabelle:fahrzeuge"
      ]
     },
@@ -105039,6 +105699,7 @@
     "fuhrparkRepository.protokollAnlegen>lokal:v2:schalter_gemerkt",
     "fuhrparkRepository.protokollAnlegen>tabelle:notifications",
     "fuhrparkRepository.speichern>kv:state:fuhrpark",
+    "fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
     "fuhrparkRepository.speichern>tabelle:fahrzeuge",
     "funktionenRepository.funktionenBestaetigen>kv:app:stammdaten",
     "funktionenRepository.funktionenBestaetigen>kv:state:eventlog",
@@ -109434,6 +110095,7 @@
      "akteur": "kraftstoff",
      "deckt": [
       "lien:fuhrparkRepository.speichern>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
       "lien:fuhrparkRepository.speichern>tabelle:fahrzeuge"
      ]
     },
@@ -112038,6 +112700,7 @@
     "fuhrparkRepository.einstellungenSpeichern>kv:state:fuhrpark",
     "fuhrparkRepository.einstellungenSpeichern>tabelle:app_config",
     "fuhrparkRepository.speichern>kv:state:fuhrpark",
+    "fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
     "fuhrparkRepository.speichern>tabelle:fahrzeuge",
     "funktionenRepository.funktionenBestaetigen>kv:app:stammdaten",
     "funktionenRepository.funktionenBestaetigen>kv:state:eventlog",
@@ -121272,6 +121935,7 @@
     "fuhrparkRepository.protokollAnlegen>lokal:v2:schalter_gemerkt",
     "fuhrparkRepository.protokollAnlegen>tabelle:notifications",
     "fuhrparkRepository.speichern>kv:state:fuhrpark",
+    "fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
     "fuhrparkRepository.speichern>tabelle:fahrzeuge",
     "fuhrparkRepository.zuordnen>kv:state:fuhrpark",
     "fuhrparkRepository.zuordnen>kv:state:notifv2",
@@ -122286,155 +122950,7 @@
    ]
   }
  },
- "sansGeste": [
-  {
-   "porte": "abwesenheitAenderungTor.aenderungBeantragen",
-   "modul": "abwesenheit",
-   "datei": "src/modules/abwesenheit/repository.js",
-   "zeile": 364,
-   "profile": [],
-   "ecrans": [
-    {
-     "datei": "src/modules/abwesenheit/components/MaUrlaubAenderung.jsx",
-     "zeile": 42,
-     "ecran": "MaUrlaubAenderung",
-     "ansichten": [],
-     "ancres": [
-      "ma-urlaub-aenderung",
-      "ma-urlaub-aenderung-abgelehnt",
-      "ma-urlaub-aenderung-fehler",
-      "ma-urlaub-aenderung-knopf",
-      "ma-urlaub-aenderung-offen",
-      "ma-urlaub-aenderung-senden"
-     ]
-    }
-   ],
-   "liens": [
-    "abwesenheitAenderungTor.aenderungBeantragen>lokal:v2:schalter_gemerkt"
-   ]
-  },
-  {
-   "porte": "abwesenheitAenderungTor.aenderungEntscheiden",
-   "modul": "abwesenheit",
-   "datei": "src/modules/abwesenheit/repository.js",
-   "zeile": 397,
-   "profile": [],
-   "ecrans": [
-    {
-     "datei": "src/modules/abwesenheit/components/UrlaubAenderungen.jsx",
-     "zeile": 43,
-     "ecran": "UrlaubAenderungen",
-     "ansichten": [],
-     "ancres": [
-      "abw-urlaub-aenderung-ablehnen.",
-      "abw-urlaub-aenderung-annehmen.",
-      "abw-urlaub-aenderung.",
-      "abw-urlaub-aenderungen"
-     ]
-    }
-   ],
-   "liens": [
-    "abwesenheitAenderungTor.aenderungEntscheiden>lokal:v2:schalter_gemerkt"
-   ]
-  },
-  {
-   "porte": "fuhrparkAbzugRepository.ablehnen",
-   "modul": "lohn",
-   "datei": "src/modules/lohn/fuhrparkAbzug.js",
-   "zeile": 104,
-   "profile": [],
-   "ecrans": [
-    {
-     "datei": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx",
-     "zeile": 52,
-     "ecran": "FuhrparkAbzuegeTeil",
-     "ansichten": [],
-     "ancres": [
-      "lohn-abzuege-fuhrpark-decide",
-      "lohn-fuhrpark-abzug-ablehnen",
-      "lohn-fuhrpark-abzug-bestaetigen"
-     ]
-    }
-   ],
-   "liens": [
-    "fuhrparkAbzugRepository.ablehnen>kv:state:eventlog",
-    "fuhrparkAbzugRepository.ablehnen>kv:state:lohnabzug_fuhrpark",
-    "fuhrparkAbzugRepository.ablehnen>kv:state:notifv2",
-    "fuhrparkAbzugRepository.ablehnen>lokal:josan.glocke.warteschlange",
-    "fuhrparkAbzugRepository.ablehnen>lokal:v2:schalter_gemerkt",
-    "fuhrparkAbzugRepository.ablehnen>lokal:verlauf:offen",
-    "fuhrparkAbzugRepository.ablehnen>tabelle:app_state",
-    "fuhrparkAbzugRepository.ablehnen>tabelle:kv_dateien_stand",
-    "fuhrparkAbzugRepository.ablehnen>tabelle:notifications",
-    "fuhrparkAbzugRepository.ablehnen>tabelle:papierkorb",
-    "fuhrparkAbzugRepository.ablehnen>tabelle:rechte_katalog",
-    "fuhrparkAbzugRepository.ablehnen>tabelle:role_permissions"
-   ]
-  },
-  {
-   "porte": "fuhrparkAbzugRepository.bestaetigen",
-   "modul": "lohn",
-   "datei": "src/modules/lohn/fuhrparkAbzug.js",
-   "zeile": 77,
-   "profile": [],
-   "ecrans": [
-    {
-     "datei": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx",
-     "zeile": 42,
-     "ecran": "FuhrparkAbzuegeTeil",
-     "ansichten": [],
-     "ancres": [
-      "lohn-abzuege-fuhrpark-decide",
-      "lohn-fuhrpark-abzug-ablehnen",
-      "lohn-fuhrpark-abzug-bestaetigen"
-     ]
-    }
-   ],
-   "liens": [
-    "fuhrparkAbzugRepository.bestaetigen>kv:state:eventlog",
-    "fuhrparkAbzugRepository.bestaetigen>kv:state:lohnabzug_fuhrpark",
-    "fuhrparkAbzugRepository.bestaetigen>kv:state:notifv2",
-    "fuhrparkAbzugRepository.bestaetigen>lokal:josan.glocke.warteschlange",
-    "fuhrparkAbzugRepository.bestaetigen>lokal:v2:schalter_gemerkt",
-    "fuhrparkAbzugRepository.bestaetigen>lokal:verlauf:offen",
-    "fuhrparkAbzugRepository.bestaetigen>tabelle:app_state",
-    "fuhrparkAbzugRepository.bestaetigen>tabelle:kv_dateien_stand",
-    "fuhrparkAbzugRepository.bestaetigen>tabelle:notifications",
-    "fuhrparkAbzugRepository.bestaetigen>tabelle:papierkorb",
-    "fuhrparkAbzugRepository.bestaetigen>tabelle:rechte_katalog",
-    "fuhrparkAbzugRepository.bestaetigen>tabelle:role_permissions"
-   ]
-  },
-  {
-   "porte": "fuhrparkAbzugTuer.abzugVorschlagen",
-   "modul": "fuhrpark",
-   "datei": "src/modules/fuhrpark/abzugTuer.js",
-   "zeile": 55,
-   "profile": [],
-   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
-   "liens": [
-    "fuhrparkAbzugTuer.abzugVorschlagen>kv:state:fuhrpark",
-    "fuhrparkAbzugTuer.abzugVorschlagen>kv:state:notifv2",
-    "fuhrparkAbzugTuer.abzugVorschlagen>lokal:josan.glocke.warteschlange",
-    "fuhrparkAbzugTuer.abzugVorschlagen>lokal:v2:schalter_gemerkt",
-    "fuhrparkAbzugTuer.abzugVorschlagen>tabelle:notifications"
-   ]
-  },
-  {
-   "porte": "fuhrparkAbzugTuer.abzugZurueckziehen",
-   "modul": "fuhrpark",
-   "datei": "src/modules/fuhrpark/abzugTuer.js",
-   "zeile": 89,
-   "profile": [],
-   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
-   "liens": [
-    "fuhrparkAbzugTuer.abzugZurueckziehen>kv:state:fuhrpark",
-    "fuhrparkAbzugTuer.abzugZurueckziehen>kv:state:notifv2",
-    "fuhrparkAbzugTuer.abzugZurueckziehen>lokal:josan.glocke.warteschlange",
-    "fuhrparkAbzugTuer.abzugZurueckziehen>lokal:v2:schalter_gemerkt"
-   ]
-  }
- ],
+ "sansGeste": [],
  "portesCiteesInconnues": {
   "admin-accounts.invite": {
    "gestes": [
@@ -135510,14 +136026,6 @@
    "2026-11-29|lohn|funktion|lohn-klaerung-freigabe-zurueck#v3",
    "2026-11-29|lohn|funktion|lohn-klaerung-freigeben#v3",
    "2026-11-29|lohn|funktion|lohn-klaerung-verwerfen#v3"
-  ],
-  "chefin-rentab-defizit": [
-   "2026-11-26|statistiker|funktion|statistiker-alarme#v3",
-   "2026-11-26|statistiker|funktion|statistiker-eigene-kosten-erfassen#v3",
-   "2026-11-26|statistiker|funktion|statistiker-eigene-kosten-korrigieren#v3",
-   "2026-11-26|statistiker|funktion|statistiker-eigene-kosten-loeschen#v3",
-   "2026-11-26|statistiker|funktion|statistiker-eigene-kosten-wiederherstellen#v3",
-   "2026-11-26|statistiker|funktion|statistiker-pilotage#v3"
   ],
   "data-uw-stand": [
    "2026-12-14|mitarbeiter|unterweisung-lesen|M16#woche3",

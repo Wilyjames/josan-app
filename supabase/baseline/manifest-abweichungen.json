@@ -23,7 +23,7 @@
     "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)": "corps de 030100, jamais posée, règle du propriétaire (REGLES.md) ; décision M1 13.11 05:58Z"
   },
   "ausstehend": {
-    "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit. · 20261111424000 : à poser dans la MÊME pose que 424010, ordre dur 424000 → 424010 (acte de registre du train 32b, A.mig §11.22). · 20261112402100 (T21, a/t21-1112) : 9 écarts — t21_*, plan_woche_archivieren, et papierkorb_wiederherstellen_innen redéfinie par T21 (l'ancien corps, empreinte = Production, gardé sous _vor_t21) ; mesurés A.mig 12.11 09:22Z sur a/train34-1112 @808f27b1f8. · 20261112402110 (T37, a/t37-1112) : 35 écarts — table arbzg_ausnahmen (RLS, lecture authenticated), 2 constraint triggers différés sur schichten/zuweisungen, 6 fonctions arbzg_* ; interrupteur AUS (arbzg_streng_an). · 20261112402180 (T37b, a/t37b-1112) : 2 écarts — arbzg_tor_faellig() neuve (les arbzg_* redéfinies sont déjà sous 402110) ; à poser dans la même pose que 402110, après elle. · 20261111431000 (m3/perf-team-1111) : 2 écarts — team_buendel_lesen (SECURITY INVOKER, authenticated). · 20261112431350 (m2/verlauf-lohn-verdeckt-1112) : 12 écarts — 6 fonctions verlauf_lohn_* nouvelles (fonction + corps) ; sous AUS aucun objet existant ne change (corps et policies de event_log mot pour mot) ; mesurés M2.smart-f4 12.11 par m02. · 20261113431440 (A2', m2/s-lib37-waise-1113) : 23 écarts — table app_state_datei_waise, 4 fonctions app_state_datei_waise_* (SECURITY DEFINER, ni public ni anon ni authenticated), trg_97_app_state_datei_waise_demarque ; sous AUS (read_from app_state.datei_waise_eng) ; mesurés par m02 sur 7033ef0ddd. · 20261113432720 (Q6, m2/q6-je-konto-1112) : 28 écarts — table rechte_je_konto (RLS, lecture : le compte et rechte.write ; aucune écriture directe), 5 fonctions rechte_je_konto_* ; authorize et hat_recht_fuer GREFFÉS (corps de la Production + « or rechte_je_konto_gilt_fuer », retour exact par le ROLLBACK écrit) ; interrupteur AUS (read_from « rechte.je_konto ») ; posée APRÈS 420600.",
+    "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit. · 20261111424000 : à poser dans la MÊME pose que 424010, ordre dur 424000 → 424010 (acte de registre du train 32b, A.mig §11.22). · 20261112402100 (T21, a/t21-1112) : 9 écarts — t21_*, plan_woche_archivieren, et papierkorb_wiederherstellen_innen redéfinie par T21 (l'ancien corps, empreinte = Production, gardé sous _vor_t21) ; mesurés A.mig 12.11 09:22Z sur a/train34-1112 @808f27b1f8. · 20261112402110 (T37, a/t37-1112) : 35 écarts — table arbzg_ausnahmen (RLS, lecture authenticated), 2 constraint triggers différés sur schichten/zuweisungen, 6 fonctions arbzg_* ; interrupteur AUS (arbzg_streng_an). · 20261112402180 (T37b, a/t37b-1112) : 2 écarts — arbzg_tor_faellig() neuve (les arbzg_* redéfinies sont déjà sous 402110) ; à poser dans la même pose que 402110, après elle. · 20261111431000 (m3/perf-team-1111) : 2 écarts — team_buendel_lesen (SECURITY INVOKER, authenticated). · 20261112431350 (m2/verlauf-lohn-verdeckt-1112) : 12 écarts — 6 fonctions verlauf_lohn_* nouvelles (fonction + corps) ; sous AUS aucun objet existant ne change (corps et policies de event_log mot pour mot) ; mesurés M2.smart-f4 12.11 par m02. · 20261113431440 (A2', m2/s-lib37-waise-1113) : 23 écarts — table app_state_datei_waise, 4 fonctions app_state_datei_waise_* (SECURITY DEFINER, ni public ni anon ni authenticated), trg_97_app_state_datei_waise_demarque ; sous AUS (read_from app_state.datei_waise_eng) ; mesurés par m02 sur 7033ef0ddd. · 20261113432720 (Q6, m2/q6-je-konto-1112) : 28 écarts — table rechte_je_konto (RLS, lecture : le compte et rechte.write ; aucune écriture directe), 5 fonctions rechte_je_konto_* ; authorize et hat_recht_fuer GREFFÉS (corps de la Production + « or rechte_je_konto_gilt_fuer », retour exact par le ROLLBACK écrit) ; interrupteur AUS (read_from « rechte.je_konto ») ; posée APRÈS 420600. · 20261113432910 (A3-a3-sql-01, m1/a3-sql-fix-1113) : 5 écarts — les 2 fonctions et le déclencheur de l'interrupteur fuhrpark:fahrzeug_notiz_eng (AUS), mesurés par rekonstruktionPruefen le 13.11.",
     "20261112402160": [
       "constraint:edge_drossel.edge_drossel_bereich_check",
       "koerper:edge_drossel_zaehlen(p_uid uuid, p_bereich text, p_max integer, p_fenster_s integer)"
@@ -1317,6 +1317,123 @@
       "spalte:rechte_je_konto.konto",
       "spalte:rechte_je_konto.recht",
       "tabelle:rechte_je_konto"
+    ],
+    "20261113432960": [
+      "funktion:smart_ki_setzen(p_an boolean)",
+      "koerper:smart_ki_setzen(p_an boolean)"
+    ],
+    "20261113432760": [
+      "constraint:bautagebuch_eintraege.bautagebuch_eintraege_baustelle_check",
+      "constraint:bautagebuch_eintraege.bautagebuch_eintraege_block_check",
+      "constraint:bautagebuch_eintraege.bautagebuch_eintraege_pkey",
+      "constraint:bautagebuch_eintraege.bautagebuch_eintraege_tag_index_check",
+      "constraint:bautagebuch_eintraege.bautagebuch_eintraege_verfasser_rolle_check",
+      "constraint:bautagebuch_eintraege.bautagebuch_eintraege_week_tag_check",
+      "funktion:bautagebuch_an()",
+      "funktion:bautagebuch_elemente(e jsonb)",
+      "funktion:bautagebuch_freigeben(p_id uuid, p_schluessel text, p_frei boolean)",
+      "funktion:bautagebuch_liste(p_von date, p_bis date)",
+      "funktion:bautagebuch_ort(p_week text, p_bi integer, p_d integer)",
+      "funktion:bautagebuch_pruefen(p jsonb)",
+      "funktion:bautagebuch_schicht_lesen(p_week text, p_bi integer, p_d integer)",
+      "funktion:bautagebuch_schreiben(p_id uuid, p_week text, p_bi integer, p_d integer, p_eintrag jsonb)",
+      "funktion:bautagebuch_wer(p_week text, p_bi integer, p_d integer)",
+      "index:bautagebuch_eintraege_pkey",
+      "index:bautagebuch_eintraege_tag_idx",
+      "index:bautagebuch_eintraege_tag_uidx",
+      "koerper:bautagebuch_an()",
+      "koerper:bautagebuch_elemente(e jsonb)",
+      "koerper:bautagebuch_freigeben(p_id uuid, p_schluessel text, p_frei boolean)",
+      "koerper:bautagebuch_liste(p_von date, p_bis date)",
+      "koerper:bautagebuch_ort(p_week text, p_bi integer, p_d integer)",
+      "koerper:bautagebuch_pruefen(p jsonb)",
+      "koerper:bautagebuch_schicht_lesen(p_week text, p_bi integer, p_d integer)",
+      "koerper:bautagebuch_schreiben(p_id uuid, p_week text, p_bi integer, p_d integer, p_eintrag jsonb)",
+      "koerper:bautagebuch_wer(p_week text, p_bi integer, p_d integer)",
+      "recht:bautagebuch_eintraege anon",
+      "recht:bautagebuch_eintraege authenticated",
+      "recht:bautagebuch_eintraege service_role",
+      "spalte:bautagebuch_eintraege.archiviert_am",
+      "spalte:bautagebuch_eintraege.baustelle",
+      "spalte:bautagebuch_eintraege.baustelle_schluessel",
+      "spalte:bautagebuch_eintraege.behinderungen",
+      "spalte:bautagebuch_eintraege.block",
+      "spalte:bautagebuch_eintraege.erstellt_am",
+      "spalte:bautagebuch_eintraege.fotos",
+      "spalte:bautagebuch_eintraege.freigaben",
+      "spalte:bautagebuch_eintraege.geaendert_am",
+      "spalte:bautagebuch_eintraege.geaendert_profil",
+      "spalte:bautagebuch_eintraege.id",
+      "spalte:bautagebuch_eintraege.korrekturen",
+      "spalte:bautagebuch_eintraege.leistung",
+      "spalte:bautagebuch_eintraege.maengel",
+      "spalte:bautagebuch_eintraege.personal",
+      "spalte:bautagebuch_eintraege.tag",
+      "spalte:bautagebuch_eintraege.tag_index",
+      "spalte:bautagebuch_eintraege.temperatur",
+      "spalte:bautagebuch_eintraege.verfasser_name",
+      "spalte:bautagebuch_eintraege.verfasser_profil",
+      "spalte:bautagebuch_eintraege.verfasser_rolle",
+      "spalte:bautagebuch_eintraege.week_tag",
+      "spalte:bautagebuch_eintraege.wetter",
+      "tabelle:bautagebuch_eintraege"
+    ],
+    "20261113432800": [
+      "koerper:buero_tag_nicht_doppelt()"
+    ],
+    "20261113432830": [
+      "koerper:notification_upsert(p_empfaenger uuid, p_typ text, p_prioritaet notification_prioritaet, p_titel text, p_text text, p_ziel jsonb, p_quelle_id text, p_absender uuid, p_vor_start boolean)"
+    ],
+    "20261113432840": [
+      "koerper:uk_fristen_glocken(p_heute date)"
+    ],
+    "20261113432850": [
+      "koerper:reprise_durchfuehrung_aus_kv()",
+      "koerper:reprise_lohn_buero_aus_kv(p_prefix text)",
+      "koerper:reprise_material_aus_kv()",
+      "koerper:uebernahme_antraege()",
+      "koerper:uebernahme_plan_woche(p_tag text)",
+      "koerper:uebernahme_verwaltung()"
+    ],
+    "20261113432860": [
+      "koerper:rechnung_zeitraum_zuordnen(p_rechnung_id uuid, p_von date, p_bis date, p_request_id text)",
+      "koerper:rechnung_zuordnen(p_rechnung_id uuid, p_baustelle_id uuid, p_betrag_anteil numeric, p_request_id text)"
+    ],
+    "20261113432870": [
+      "koerper:uebernahme_ln_und_rechnungen_zuruecknehmen()",
+      "koerper:uebernahme_zuruecknehmen()"
+    ],
+    "20261113432880": [
+      "koerper:kvs_kaskaden(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_notifstatus_eintraege(p_text text)",
+      "koerper:kvs_verwaltung(p_alt text, p_neu text, p_version bigint, p_key text)"
+    ],
+    "20261113432660": [
+      "koerper:arbzg_tag_befund(p_ma uuid, p_datum date)"
+    ],
+    "20261113432910": [
+      "funktion:a3_fahrzeug_notiz_schalten(p_an boolean)",
+      "funktion:a3_fahrzeug_notiz_schalter_folgen()",
+      "koerper:a3_fahrzeug_notiz_schalten(p_an boolean)",
+      "koerper:a3_fahrzeug_notiz_schalter_folgen()",
+      "trigger:app_config.trg_95_a3_fahrzeug_notiz_schalter"
+    ],
+    "20261113432930": [
+      "funktion:kraftstoff_rueckzahlung_genehmigt_pruefen()",
+      "koerper:kraftstoff_rueckzahlung_genehmigt_pruefen()",
+      "trigger:app_state.trg_12_fuelreq_rueckzahlung_genehmigt",
+      "trigger:dokumente_wache_probe.probe_trg_12_fuelreq_rueckzahlung_genehmigt"
+    ],
+    "20261113432670": [
+      "funktion:kraftstoff_schicht_neu_garde()",
+      "koerper:kraftstoff_schicht_neu_garde()",
+      "trigger:app_state.trg_15u_kraftstoff_schicht_neu",
+      "trigger:dokumente_wache_probe.probe_trg_15u_kraftstoff_schicht_neu"
+    ],
+    "20261113432530": [
+      "funktion:app_state_ma_schreib_urteil(p_key text)",
+      "koerper:app_state_ma_schreib_urteil(p_key text)",
+      "koerper:app_state_schreibbar(p_key text)"
     ]
   },
   "jamais": {

@@ -12,7 +12,7 @@ import { planungRepository } from "../../data/repositories/planung.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { dayDate, today0 } from "../../lib/dates.js";
 import { clean, gleicherName } from "../../lib/format.js"; import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
-import { kraftstoffRepository } from "./repository.js";
+import { kraftstoffRepository, kraftstoffKorrektur } from "./repository.js";
 import { schichtWaehlbar, schichtWochenImFenster, schichtAuswahl } from "./logic.js";
 // Bloc 17 : « une Tank-Anfrage ne peut être créée que pour une Schicht
 // CONFIRMÉE » — l'état Bestätigung voyage avec chaque Schicht proposée.
@@ -62,7 +62,7 @@ export function useKraftstoff(me) {
         const r = await kraftstoffRepository.einreichen({ ...anfrage, maId }, mitRelesen(opt, refresh));
         refresh();
         return r;
-      },
+      }, korrigieren: async ({ anfrageId, eingabe, akteur }) => { const r = await kraftstoffKorrektur.anfrageKorrigieren({ anfrageId, maId, eingabe, akteur }); refresh(); return r; },   // HOTFIX TANK (C) 13.11 : sa demande offen, sous kraftstoff:anfrage_korrektur
       belegEinreichen: async (args, opt) => {   // R3.4 : même contrat que `einreichen`
         const r = await kraftstoffRepository.belegEinreichen({ ...args, maId, geschrieben: mitRelesen(opt, refresh).geschrieben });
         refresh(); void tankbelegAnforderungSchliessen({ ergebnis: r, transaktionId: args && args.transaktionId });   // décision n° 15 : interrupteur AUS par défaut, best-effort, jamais attendu

@@ -56,7 +56,7 @@
 .maapp .mxb3-nk .hint{color:var(--tx-muted);font-size:var(--mx-fs-sm);background:none;border:0;padding:0}
 .maapp .mxb3-nk .kfs-opt,.maapp .mxb3-nk .kfs-opts button{border-radius:var(--sp-3);background:var(--flaeche);border:0;box-shadow:inset 0 0 0 calc(var(--sp-1) * .375) var(--linie);color:var(--tinte)}
 .maapp .mxb3-nk .kfs-opt.on,.maapp .mxb3-nk .kfs-opts button.on{box-shadow:inset 0 0 0 calc(var(--sp-1) / 2) var(--mx-gold);background:var(--mx-hover)}
-.maapp .mxb3-nk .btn-prim{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:var(--mx-ziel);padding:0 var(--sp-4);border-radius:var(--sp-3);border:0;background:var(--mx-gold);color:var(--auf-akzent);font-weight:var(--fw-text);font-size:var(--mx-fs-lg)}
+.maapp .mxb3-nk .btn-prim{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:var(--mx-ziel);padding:0 var(--sp-4);border-radius:var(--sp-3);border:0;background:var(--mx-gold);color:var(--auf-akzent);font-weight:var(--fw-text);font-size:var(--mx-fs-lg)}.maapp .mxb3-nk .btn-prim:disabled{opacity:.6;cursor:not-allowed;box-shadow:none;transform:none}/* HOTFIX TANK 13.11 : « Weiter › » fermé sous le refus (B) doit en avoir l'air */
 .maapp .mxb3-nk .btn-ghost{display:inline-flex;align-items:center;justify-content:center;min-height:var(--mx-ziel);padding:0 var(--sp-4);border-radius:var(--sp-3);border:0;background:var(--flaeche);box-shadow:inset 0 0 0 calc(var(--sp-1) / 4) var(--linie);color:var(--tinte);font-weight:var(--fw-text)}
 .maapp .mxb3-nk .linkbtn{color:var(--mx-gold-tief);font-weight:var(--fw-text);background:none;border:0}
 .maapp .mxb3-nk .kfs-nav{display:flex;gap:var(--sp-2);align-items:center;margin-top:var(--sp-3);padding:0;background:none;border:0;position:static}
