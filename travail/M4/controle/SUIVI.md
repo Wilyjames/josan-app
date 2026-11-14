@@ -1174,3 +1174,9 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 ## 2026-11-14T21:59:41Z — VERROU STAGING 40 POSÉ (M6.CTRL)
 - Condition (c) remplie par mesure : build vite de 6534be05d0 et 5fc8653fd6 (scratchpad, sans VITE_SUPABASE_*), 159 fichiers chacun ; après remplacement des empreintes de noms (-XXXXXXXX.js → -H.js) dans les noms ET les contenus : seuls diffèrent assets/gate-sweep (données du registre Diagnose) et sw.js (ordre de la liste de pré-cache). Aucun code d'écran ne change → les 60 captures nav37 valent pour 5fc8653fd6. Complément nav37 annulé.
 - Verrou posé ; n°7 prod et n°8 attendent sa levée.
+
+## 2026-11-14T22:13:15Z — STAGING 40 contrôlé (M6.CTRL)
+- FEU M4 22:09Z (kxtz/dvol) ; geste M6 22:08:50Z→22:10:29Z ; 14/14 migrations de LISTE-40 dans schema_migrations staging (vérifié par commande sur schema-migrations-staging.txt) ; bundle index-D1oSZj9M.js ; logs sans secret. err24 +2 et +15 (22:25Z) attendus.
+- Verrou TRAIN 40 GARDÉ jusqu'à la prod 40 (témoin valable 30 min → refaire deploy:staging si FEU prod après 22:40Z, prévu par M6).
+- M4 5f3u : APRES-43.txt (une ligne par entrée de TROUS.md) → compté dans chaque passe COUVERTURE, contrôle section par section.
+- ST-21 : OUI M4 22:09Z, au 42, captures nav37 avant pose.
