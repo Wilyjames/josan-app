@@ -68,6 +68,6 @@ describe("m-L1 (i) · la différence est écrite dans le code", () => {
     expect(L).toMatch(/m-L1, OPTION \(i\) — DEUX LISTES, VOLONTAIREMENT DIFFÉRENTES/);
     expect(L).toMatch(/NE PAS ALIGNER/);
     expect(M.match(/m-L1 \(i\), 07\.11\.2026/g)).toHaveLength(2);
-    expect(M).toContain('const nachweisPflichtig = clean(D.status) !== "Storniert";');
+    expect(M).toContain('const nachweisPflichtig = !istStorniert(D.status);');   // attendu RÉÉCRIT DÉCLARÉ (pas retiré) : décision M4 …b7a2 point 4 + chef-39 …rblh (a3-lib A3-lib-09 × D11)
   });
 });
