@@ -121,7 +121,7 @@ export const rechteTabelle = () => TABELLE;
  *  ne dit rien (pas lue, ou droit pas encore semé) : l'appelant garde sa règle. */
 export function ansichtOffen(ansicht, drole) {
   const menue = liveRollen("ansicht." + ansicht);
-  if (!menue) return !TABELLE && !LESUNG_FEHLT && drole !== "master" && menueErstNachTabelle() ? false : null;   // A2-droits-04 (AUS rechte:menue_erst_nach_tabelle) : EIN = fermé tant que la table n'est pas lue ; lecture en échec → le standard
+  if (!menue) return !TABELLE && !LESUNG_FEHLT && !rechtOderStandard("sonder.vollzugriff", drole, ["master"]) && menueErstNachTabelle() ? false : null;   // A2-droits-04 (AUS rechte:menue_erst_nach_tabelle) : EIN = fermé tant que la table n'est pas lue ; lecture en échec → le standard   /* rollen (39) : l exception de master passe par un DROIT (sonder.vollzugriff), jamais par un nom de rôle ; table pas lue ici → la liste standard ["master"] répond : même comportement */
   if (!menue.includes(drole)) return false;
   return (ANSICHT_BRAUCHT[ansicht] || []).every((p) => { const l = liveRollen(p); return !l || l.includes(drole); });
 }
