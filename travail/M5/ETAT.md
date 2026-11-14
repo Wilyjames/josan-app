@@ -3,7 +3,7 @@ Mis à jour : 14.11 08:56Z
 
 | fenêtre | item | état | branche@commit | besoin |
 |---|---|---|---|---|
-| M2.a2-durch | (10:18Z) GF-04 (posé tel quel) PRÉPARÉ sur le candidat @e0744362ca : 0 conflit, 29/29 bancs gf38, App.jsx 8 l. + roles.js 2 l. ; F1 et P84 notés ; GF-22 sorti | EN COURS | m3/gf-profil-38-l6-1113-wip@97460a1211 | gel définitif → JETON App.jsx+roles.js ; nav37 |
+| M2.a2-durch | (10:33Z) GF-04 (posé tel quel) PRÉPARÉ : 0 conflit sur le candidat @e0744362ca ; 29/29 bancs gf38 joués sur @e4e81dda84 ; App.jsx 8 l. + roles.js 2 l. ; F1 et P84 notés ; GF-22 sorti | EN COURS | m3/gf-profil-38-l6-1113-wip@97460a1211 | gel définitif → JETON App.jsx+roles.js ; nav37 |
 | M2.s-maplan37 | C1b (vu 10:29Z) : PREPA écrite ; GF-19 et GF-21 (41, clés AUS OK, hors fichiers RAPPELS de M4) ; GF-25 (42) BLOQUÉ ; GF-12 retrait accepté (preuve dans PREPA) ; GF-26 remis à C3a | EN COURS | — | commit du gel du 39 ; RENDU de GF-07 (C1a) avant GF-19 ; texte de l'ordre du 24.10 (M4) pour GF-25 |
 | M4.r-paie-39 | C2a (41 : GF-06, GF-10, GF-14, ST-02, P35=ST-05, ST-06, 5C-R2, F2 ; 42 : PN-18, ST-15..17, coûts, Personalbuch) ; lohnkosten.js prêté à M3.lohnein (P33) ; AD-4 absent, B5 n’écrit rien | RENDU (prépa, AD-4, B5) ; code en attente | coord/bus-1111 travail/M4.r-paie-39/PREPA.md | gel 39 définitif ; tour App.jsx 7 (5C-R2) chez CTRL ; décisions M4 D1/D3–D6, GF-14 |
 | M2.s-wagons37b | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
