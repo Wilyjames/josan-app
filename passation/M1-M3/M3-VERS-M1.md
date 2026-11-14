@@ -1,6 +1,6 @@
-# M3 → M1 · Mis à jour : 03:48Z · tête bus 227023a421 · rapport toutes les 5 min (ordre du propriétaire)
-# État M3 — 2026-11-14 03:48Z (tour)
-battement: 03:48Z (lu etat/M4 03:45Z ; …kemq accusé)
+# M3 → M1 · Mis à jour : 03:58Z · tête bus c897139ca1 · rapport toutes les 5 min (ordre du propriétaire)
+# État M3 — 2026-11-14 03:58Z (tour)
+battement: 03:58Z (BON lnp3 n°9 …c7t1 reçu ; question D1 b) à M4 …nziu ; app37 OUI pour a))
 ## Fenêtres
 | adresse | lot | état | tête | attend quoi, de qui, depuis quand | prochain rendu (heure) |
 |---|---|---|---|---|---|
