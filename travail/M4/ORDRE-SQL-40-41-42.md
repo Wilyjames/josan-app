@@ -16,7 +16,7 @@ Porteur unique : A.mig. Branches v2 en escalier (les branches sans « -v2 » son
 | 4 | P04 | 433000 (ne se rejoue pas, voulu) | c5fb5ae454 |
 | 5 | P05 | 432360 | b89b67e0e7 |
 | 6 | P07 | 433300 | 4d86670228 |
-| 7 | D5 | 432940 → 432950 | eea78b4d6e |
+| 7 | D5 | 432940 → 432950 → 432951 (jumeau SQL de 1761c31333, aussitôt après 432950) | eea78b4d6e + m4/t40-d5-sql-jumeau-1114@20fa5ea318 |
 | 8 | P06 v2 (sans anon) | 429943 | 652e6a0e97 |
 | 9 | 432590 t03 v2 Unterkunft-Probleme (OUBLI DU 38, hors ordre déclarée, M4 13:08Z) | 432590 | voir RENDU |
 Dry-run 39 → 40 : passe 1 OK ; passe 2 OK sauf 433000 (refus voulu).
