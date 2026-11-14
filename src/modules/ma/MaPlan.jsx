@@ -74,7 +74,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
   useEffect(()=>{if(!schichtZiel||schichtZiel.block==null)return;
     const id=`mcard-${schichtZiel.block}-${schichtZiel.tag}`;setMcAuf(p=>({...p,[schichtZiel.block+"-"+schichtZiel.tag]:true}));/* r363.8 : das Ziel klappt auf */
     setTimeout(()=>{const el=typeof document!=="undefined"&&document.getElementById(id);
-      if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("mcard-flash");
+      if(el){if(schichtZiel.abschnitt!=="psa")el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("mcard-flash");/* ba-01 V-19 (sonde nav37 …v5ie) : à 1440 la carte et la feuille partagent le défilement de la page ; ce recentrage, 120 ms après le saut PSA du Plan, ramenait la page à 0. La PSA garde son saut. */
         setTimeout(()=>el.classList.remove("mcard-flash"),1800);}},120);
   },[schichtZiel&&schichtZiel.t]);
   const[istOpen,setIstOpen]=useState({});const istTipp=useRef({});

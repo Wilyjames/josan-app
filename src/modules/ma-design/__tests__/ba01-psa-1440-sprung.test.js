@@ -8,6 +8,8 @@ import { fileURLToPath } from "node:url";
 const lire = (r) => readFileSync(fileURLToPath(new URL(r, import.meta.url)), "utf8");
 const plan = lire("../../maDesign2/plan/Plan.jsx");
 const zeile = plan.split("\n").find((l) => l.includes("[psaZiel]);")) || "";
+const maPlan = lire("../../ma/MaPlan.jsx");
+const ziel = maPlan.split("\n").find((l) => l.includes("mcard-flash") && l.includes("scrollIntoView")) || "";
 
 describe("V-19 · PSA à 1440 : un saut, après la mise en page", () => {
   it("① la page de la maison défile en douceur (la raison du défaut)", () => {
@@ -25,5 +27,14 @@ describe("V-19 · PSA à 1440 : un saut, après la mise en page", () => {
   it("⑤ la section reste dépliée tout de suite (open = true avant le saut)", () => {
     expect(zeile.indexOf("el.open = true")).toBeGreaterThan(-1);
     expect(zeile.indexOf("el.open = true")).toBeLessThan(zeile.indexOf("requestAnimationFrame"));
+  });
+  // sonde nav37 (…v5ie) : le saut porte (t 97, page à 743), puis l'effet deep-link de MaPlan recentre la carte
+  // en smooth (t 178) et la page revient à 0. Avec abschnitt « psa », la carte clignote mais ne recentre plus.
+  it("⑥ MaPlan : pas de recentrage de la carte quand l'abschnitt est « psa »", () => {
+    expect(ziel).toMatch(/if\(schichtZiel\.abschnitt!=="psa"\)el\.scrollIntoView\(\{behavior:"smooth",block:"center"\}\)/);
+  });
+  it("⑦ MaPlan : la carte clignote toujours (mcard-flash), et les autres deep-links recentrent toujours", () => {
+    expect(ziel).toMatch(/el\.classList\.add\("mcard-flash"\)/);
+    expect(ziel.match(/scrollIntoView/g)).toHaveLength(1);
   });
 });
