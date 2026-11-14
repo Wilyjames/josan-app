@@ -348,6 +348,10 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
       // « showroom » (App.jsx, view==="showroom"&&<TeamChat), que les quatre profils du standard
       // [master, chefin, teamleiter, einsatzleiter] ont ; la clause le vérifie d elle-même.
       chat_gruppen: ["showroom"],
+      // gf38 L5 (13.11.2026, M3.gf38 ; OUI M1 …z2sf ; migration 20261113432570) : schreiben.leitlinien — la GF règle la vision (Leitlinien, Schwerpunkte,
+      // Ampel-Schwellen) ; l écran vit dans le cockpit GF (GfKontrolle › GfLeitlinien, vue gfcockpit-famille),
+      // que master et chefin, les deux du standard, ont.
+      leitlinien: ["gfcockpit"],
     };
     expect(Object.keys(TUER).sort()).toEqual(BEREICHE.slice().sort());
     for (const b of BEREICHE) {
@@ -635,7 +639,7 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // 27.10.2026 (W4, A14) : cinquante-deux, + `checkliste_abzeichnen` (Note 29, « QM behält seine Kontrollen »).
     // 07.11.2026 : cinquante-huit, + `chat_gruppen` (décision 07.11.2026, A, jetons ghbb, 899831549a ; 20261108203200_team_gruppen.sql) — écart NOMMÉ, quatre rôles exacts :
     expect(SCHREIB_BEREICHE.chat_gruppen.standard.slice().sort(), "décision 07.11 : chat_gruppen = 4 rôles").toEqual(["chefin", "einsatzleiter", "master", "teamleiter"]);
-    expect(BEREICHE.length).toBe(58);  // 58 : + chat_gruppen (07.11.2026, décision A) ; 57 (Vereinigung K3-TRAIN-2, roles.js gezaehlt) ; 56 le 30.10.2026 (QCM B7 b, Inhaber : + urlaubkonto) ; 54 le 28.10.2026 (r35, Inhaber : + stammdaten_import) ; 55 le 28.10.2026 (Koordinator 13:3x : + dossier, Lücke state:dossiers ohne Matrixzeile geschlossen, qm verpasst vier statt drei) ; 51 depuis « nachfassen » (22.10, §0 bis l.280), 52 le 27.10 ; 53 le 27.10.2026 (R3.3 Inhaber-Entscheid : + lohnkosten_ablage)  +  56 le 30.10.2026 (QCM A1, K1-ERLOES : + erloes_zuordnung) ; 54 le 28.10.2026 (r35, Inhaber : + stammdaten_import) ; 55 le 28.10.2026 (Koordinator 13:3x : + dossier, Lücke state:dossiers ohne Matrixzeile geschlossen, qm verpasst vier statt drei) ; 51 depuis « nachfassen » (22.10, §0 bis l.280), 52 le 27.10 ; 53 le 27.10.2026 (R3.3 Inhaber-Entscheid : + lohnkosten_ablage)
+    expect(BEREICHE.length).toBe(59);  // 59 : + leitlinien (gf38 L5 (13.11.2026, M3.gf38 ; OUI M1 …z2sf ; migration 20261113432570), master + chefin) ; 58 : + chat_gruppen (07.11.2026, décision A) ; 57 (Vereinigung K3-TRAIN-2, roles.js gezaehlt) ; 56 le 30.10.2026 (QCM B7 b, Inhaber : + urlaubkonto) ; 54 le 28.10.2026 (r35, Inhaber : + stammdaten_import) ; 55 le 28.10.2026 (Koordinator 13:3x : + dossier, Lücke state:dossiers ohne Matrixzeile geschlossen, qm verpasst vier statt drei) ; 51 depuis « nachfassen » (22.10, §0 bis l.280), 52 le 27.10 ; 53 le 27.10.2026 (R3.3 Inhaber-Entscheid : + lohnkosten_ablage)  +  56 le 30.10.2026 (QCM A1, K1-ERLOES : + erloes_zuordnung) ; 54 le 28.10.2026 (r35, Inhaber : + stammdaten_import) ; 55 le 28.10.2026 (Koordinator 13:3x : + dossier, Lücke state:dossiers ohne Matrixzeile geschlossen, qm verpasst vier statt drei) ; 51 depuis « nachfassen » (22.10, §0 bis l.280), 52 le 27.10 ; 53 le 27.10.2026 (R3.3 Inhaber-Entscheid : + lohnkosten_ablage)
     expect(BEREICHE).toContain("checkliste_abzeichnen");
     expect(BEREICHE).toContain("audit_mappe");
     expect(BEREICHE).toContain("nichtkonformitaet_massnahme");
@@ -731,9 +735,9 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // Qualitätsmanager. »
     // 08.10.2026, clause 396 : cinquante depuis `audit_mappe` (l Audit-Mappe).
     // 07.11.2026 : + `chat_gruppen` (décision 07.11.2026, A, jetons ghbb, 899831549a ; 20261108203200_team_gruppen.sql) — master et chefin en sont, donc 58.
-    expect(audit.find((a) => a.profil === "master").schreibt).toBe(58);  // 58 : + chat_gruppen (07.11.2026, décision A) ; 57 (Vereinigung K3-TRAIN-2, roles.js gezaehlt) ; + urlaubkonto (30.10.2026, QCM B7 b) ; + dossier (28.10.2026, Koordinator 13:3x) ; + stammdaten_import (28.10.2026 r35, Inhaber) ; +« nachfassen », + checkliste_abzeichnen (27.10.2026), + lohnkosten_ablage (27.10.2026 R3.3 Inhaber-Entscheid)  +  + erloes_zuordnung (30.10.2026, QCM A1) ; + dossier (28.10.2026, Koordinator 13:3x) ; + stammdaten_import (28.10.2026 r35, Inhaber) ; +« nachfassen », + checkliste_abzeichnen (27.10.2026), + lohnkosten_ablage (27.10.2026 R3.3 Inhaber-Entscheid)
+    expect(audit.find((a) => a.profil === "master").schreibt).toBe(59);  // 59 : + leitlinien (gf38 L5 (13.11.2026, M3.gf38 ; OUI M1 …z2sf ; migration 20261113432570)) ; 58 : + chat_gruppen (07.11.2026, décision A) ; 57 (Vereinigung K3-TRAIN-2, roles.js gezaehlt) ; + urlaubkonto (30.10.2026, QCM B7 b) ; + dossier (28.10.2026, Koordinator 13:3x) ; + stammdaten_import (28.10.2026 r35, Inhaber) ; +« nachfassen », + checkliste_abzeichnen (27.10.2026), + lohnkosten_ablage (27.10.2026 R3.3 Inhaber-Entscheid)  +  + erloes_zuordnung (30.10.2026, QCM A1) ; + dossier (28.10.2026, Koordinator 13:3x) ; + stammdaten_import (28.10.2026 r35, Inhaber) ; +« nachfassen », + checkliste_abzeichnen (27.10.2026), + lohnkosten_ablage (27.10.2026 R3.3 Inhaber-Entscheid)
     // Les deux qui ecrivent PARTOUT sont donc a 50, et ce sont toujours les memes deux.
-    expect(audit.filter((a) => a.schreibt === 58).map((a) => a.profil)).toEqual(["master", "chefin"]);  // 58 : + chat_gruppen (07.11.2026, décision A) ; 57 (Vereinigung K3-TRAIN-2, roles.js gezaehlt) ; 30.10.2026 QCM B7 b : 56 (+ urlaubkonto) ; r35 : 54 ; 28.10.2026 (Koordinator 13:3x, + dossier) : 55  +  QCM A1 : 56 ; r35 : 54 ; 28.10.2026 (Koordinator 13:3x, + dossier) : 55
+    expect(audit.filter((a) => a.schreibt === 59).map((a) => a.profil)).toEqual(["master", "chefin"]);  // 59 : + leitlinien (gf38 L5 (13.11.2026, M3.gf38 ; OUI M1 …z2sf ; migration 20261113432570)) ; 58 : + chat_gruppen (07.11.2026, décision A) ; 57 (Vereinigung K3-TRAIN-2, roles.js gezaehlt) ; 30.10.2026 QCM B7 b : 56 (+ urlaubkonto) ; r35 : 54 ; 28.10.2026 (Koordinator 13:3x, + dossier) : 55  +  QCM A1 : 56 ; r35 : 54 ; 28.10.2026 (Koordinator 13:3x, + dossier) : 55
     // …et personne d autre ne s en approche : le troisieme au classement reste
     // loin derriere,  ne lui ayant valu qu UN domaine de plus.
     // 29.09.2026, update 17 : le Teamleiter passe de vingt-deux a vingt-trois

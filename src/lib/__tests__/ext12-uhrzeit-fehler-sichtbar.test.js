@@ -40,7 +40,7 @@ describe("EXT-12 · Uhrzeit-Formatfehler sichtbar am Feld", () => {
   });
 
   it("② le juge et le cadre rouge sont inchangés", () => {
-    expect(BLOC).toContain("const ok=!clean(D.uhrzeit)||(m=>!!m&&+m[1]<24&&+m[2]<60&&((+m[3]<24&&+m[4]<60)||(+m[3]===24&&+m[4]===0))&&!(+m[1]===+m[3]&&+m[2]===+m[4]))(/^\\s*(\\d{1,2})[:.](\\d{2})\\s*[-–]\\s*(\\d{1,2})[:.](\\d{2})\\s*$/.exec(D.uhrzeit||\"\"));");   // u-app1-g : 031-F2 — le juge de la FORME juge aussi l heure (Lot C b58cf86fc7) ; le cadre rouge, lui, est inchangé
+    expect(BLOC).toContain("const ok=!clean(D.uhrzeit)||(m=>!!m&&+m[1]<24&&+m[2]<60&&((+m[3]<24&&+m[4]<60)||(+m[3]===24&&+m[4]===0))&&!(+m[1]===+m[3]&&+m[2]===+m[4]))(/^\\s*(\\d{1,2})[:.](\\d{2})\\s*[-–]\\s*(\\d{1,2})[:.](\\d{2})\\s*$/.exec(String(D.uhrzeit||\"\").replace(/[\\s(,/]+(?:ohne\\s*pause|p(?:ause)?\\s*[:=]?\\s*0+\\s*(?:min\\.?|[\\'′])?)\\s*\\)?\\s*$/i,\"\")));");   // hotfix 13.11 lohn ohne Pause, décision M4 (b) …hzvj : épingle réécrite DÉCLARÉE (le juge lit l heure sans le marqueur « ohne Pause / P0 »)
     expect(BLOC).toContain("style={ok?undefined:{borderColor:C.red,boxShadow:`0 0 0 2px ${C.red}33`}}");
     expect(BLOC).toContain('onCommit={(v)=>setDay(bi,d,"uhrzeit",v)}');
   });

@@ -31,7 +31,7 @@ import { lnLohnWirkungText, ersterZuMonat, useGeschlosseneMonate } from "../lnMo
 // ci-dessous). Il ouvre desormais une vue.
 // 23.10.2026 · Wortlaut « oui tout ce qui est LN uniquement en pdf » — le depot
 // direct du LN-Manager rejoint les deux chemins du Sakra.
-import { PDF_ACCEPT } from "../../../lib/dokument/nurPdf.js"; import { lnVorbereitetNurAufWunsch, lnPapierDarf, lnArtKarteAus, lnArtWirksam, LN_ART } from "../../../lib/lnPapier.js";
+import { PDF_ACCEPT } from "../../../lib/dokument/nurPdf.js"; import { lnVorbereitetNurAufWunsch, lnPapierDarf, lnArtKarteAus, lnArtWirksam, LN_ART } from "../../../lib/lnPapier.js"; import { lnPapierStandardZeitraum, lnPapierBoxZeitraum, lnPapierZeitraum, LN_PAPIER_DIALOG_TITEL, LN_PAPIER_ZEITRAUM_FEHLT } from "../../../lib/lnPapierMehrfach.js"; import { zielBefund as zielBefundP3 } from "../../dateien/logic.js"; import DatumFeld from "../../../components/DatumFeld.jsx";   /* HOTFIX LN-PAPIER phase 3 (13.11) */
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { euroOderStrich } from "../../../lib/format.js";
@@ -184,7 +184,7 @@ export default function LnManagementView(props) {
   const boxMonatZu = useGeschlosseneMonate(boxen.flatMap(boxMonate));
   const boxZuGrund = (b) => lnLohnWirkungText(ersterZuMonat(boxMonate(b), boxMonatZu));
   // Identité du membre courant pour le Sakra-Kanal (rôle Dispo → écrit comme rôle).
-  const mich = { name: akteur, drole: drole || "lnb" };   const lnPapierAn = lnPapierDarf(drole || null); const [lnArtKarte, setLnArtKarte] = useState(null); useEffect(() => { if (!lnPapierAn) return; let weg = false; sGet("state:ln", {}).then((s) => { if (!weg) setLnArtKarte(lnArtKarteAus(s)); }).catch(() => {}); return () => { weg = true; }; }, [lnPapierAn, week && week.tag]);   // HOTFIX LN-PAPIER 12.11 (AN) : le choix du LN par Schicht (écran 07)
+  const mich = { name: akteur, drole: drole || "lnb" };   const lnPapierAn = lnPapierDarf(drole || null); const [p3Dialog, setP3Dialog] = useState(null);   /* HOTFIX LN-PAPIER phase 3 : le dialogue du Leistungszeitraum */ const [lnArtKarte, setLnArtKarte] = useState(null); useEffect(() => { if (!lnPapierAn) return; let weg = false; sGet("state:ln", {}).then((s) => { if (!weg) setLnArtKarte(lnArtKarteAus(s)); }).catch(() => {}); return () => { weg = true; }; }, [lnPapierAn, week && week.tag]);   // HOTFIX LN-PAPIER 12.11 (AN) : le choix du LN par Schicht (écran 07)
 
   // États d'interaction (panneaux inline)
   const [ablehnZiel, setAblehnZiel] = useState(null);   // key ciblée
@@ -539,13 +539,13 @@ export default function LnManagementView(props) {
     setBoxZuordZiel(null);
   };
   // Source (c) : le LN-Manager uploade lui-même le LN de la box.
-  const lnUploadStart = (box) => { uploadBox.current = box; fileInput.current && fileInput.current.click(); };
+  const lnUploadStart = (box) => { if (lnPapierAn && box) { const ws = (data && data.weeks) || []; const std = lnPapierBoxZeitraum(box) || lnPapierStandardZeitraum(ws, zielBefundP3(ws, { name: box.title }).ziele); setP3Dialog({ box, von: (std && std.von) || "", bis: (std && std.bis) || "" }); return; } uploadBox.current = box; fileInput.current && fileInput.current.click(); };   // HOTFIX LN-PAPIER phase 3 (AN, lnb/master/chefin) : d'abord le Leistungszeitraum de CE dépôt (défaut : la box, M4 …f29y ; l'utilisateur élargit) ; AUS : comme avant
   const onFilePicked = async (ev) => {
     const f = ev.target.files && ev.target.files[0];
     ev.target.value = "";
     const box = uploadBox.current;
     if (!f || !box) return;
-    try { await mgmt.lnSelbstHochladen(box, f); }
+    try { if (box.p3) await mgmt.lnPapierMehrfachHochladen(box, f, { von: box.p3.von, bis: box.p3.bis, drole: drole || null }); else await mgmt.lnSelbstHochladen(box, f); }   // HOTFIX LN-PAPIER phase 3 : un dépôt de PLUS, jamais un remplacement
     //  Le refus de format se NOMME, traduit, avec le nom du fichier a cote :
     //  la phrase est une clef, la donnee ne rentre pas dedans.
     catch (err) { toast && toast(tt(err.message) + (err.datei ? ` · ${err.datei}` : ""), "err"); }
@@ -907,8 +907,8 @@ export default function LnManagementView(props) {
         <div className="ln-card-z" style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
           {tageOpts.map((d) => {
             const t = (box.tage || []).find((x) => x.d === d) || {};
-            return <span key={d} className={"wchip " + (t.planX ? "green" : "amber")}>
-              {tt(DAYS_S[d])} {t.planX ? "✓" : tt("LN?")}</span>;
+            return <span key={d} className={"wchip " + ((t.planX || (lnVorbereitetNurAufWunsch() && t.lnStatus === "akzeptiert")) ? "green" : "amber")}>
+              {tt(DAYS_S[d])} {(t.planX || (lnVorbereitetNurAufWunsch() && t.lnStatus === "akzeptiert")) ? "✓" : tt("LN?")}</span>;
           })}
         </div>
 
@@ -1156,7 +1156,7 @@ export default function LnManagementView(props) {
       {ansicht.datei &&
         <DateiVorschau file={ansicht.datei} name={ansicht.datei.name} onClose={ansicht.schliessen} />}
       {/* Input caché — upload direct d'un LN par le LN-Manager (source c, §92) */}
-      <input ref={fileInput} type="file" accept={lnVorbereitetNurAufWunsch() ? "image/*,.heic,.heif," + PDF_ACCEPT : PDF_ACCEPT} style={{ display: "none" }} onChange={onFilePicked} />{/* HOTFIX LN-PAPIER 12.11 (AN) : la photo reçue par WhatsApp (galerie ou fichiers du téléphone), convertie en PDF à la source */}
+      <input ref={fileInput} type="file" accept={lnVorbereitetNurAufWunsch() ? "image/*,.heic,.heif," + PDF_ACCEPT : PDF_ACCEPT} style={{ display: "none" }} onChange={onFilePicked} />{p3Dialog && <LnPapierZeitraumDialog dialog={p3Dialog} onClose={() => setP3Dialog(null)} onWaehlen={(z) => { uploadBox.current = { ...p3Dialog.box, p3: z }; setP3Dialog(null); fileInput.current && fileInput.current.click(); }} />}{/* HOTFIX LN-PAPIER 12.11 (AN) : la photo reçue par WhatsApp (galerie ou fichiers du téléphone), convertie en PDF à la source */}
 
       {/* n°110 : LE GROS WARNUNG — tant que le LN n'est pas bearbeitet,
           il crie ici, chez le Mitarbeiter (Sakra/BÜP) et chez le
@@ -1827,5 +1827,33 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
 
       {ansicht.datei &&
         <DateiVorschau file={ansicht.datei} name={ansicht.datei.name} onClose={ansicht.schliessen} />}
+    </div>);
+}
+
+// ============================================================
+//  HOTFIX LN-PAPIER · PHASE 3 (13.11.2026, propriétaire) — LE DIALOGUE DU
+//  LEISTUNGSZEITRAUM. « Pour CHAQUE dépôt, il règle le Leistungszeitraum
+//  (von → bis) ». Défaut : la box ouverte (M4 …f29y). Ensuite seulement, le
+//  choix du fichier (photo ou PDF). Sous AN, pour lnb, master et chefin.
+// ============================================================
+function LnPapierZeitraumDialog({ dialog, onClose, onWaehlen }) {
+  const [von, setVon] = useState(dialog.von || "");
+  const [bis, setBis] = useState(dialog.bis || "");
+  const z = lnPapierZeitraum(von, bis);
+  return (
+    <div className="modal-bg" role="dialog" aria-modal="true" onClick={onClose}>
+      <div className="modal" data-anker="ln.papier.zeitraum" onClick={(e) => e.stopPropagation()}>
+        <div className="modal-h"><b>📎 {tt(LN_PAPIER_DIALOG_TITEL)}</b><button className="m-x" aria-label="Schließen" onClick={onClose}>{tt("×")}</button></div>
+        <div className="modal-b">
+          <div className="fns">{(dialog.box && dialog.box.title) || ""}</div>
+          <label className="lbl">{tt("von")}<DatumFeld className="inp" data-anker="ln.papier.zeitraum.von" value={von} onChange={(e) => setVon(e.target.value)} /></label>
+          <label className="lbl">{tt("bis")}<DatumFeld className="inp" data-anker="ln.papier.zeitraum.bis" value={bis} onChange={(e) => setBis(e.target.value)} /></label>
+          {!z && <div className="fns" style={{ color: "var(--st-warn)" }}>{tt(LN_PAPIER_ZEITRAUM_FEHLT)}</div>}
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 8 }}>
+            <button type="button" className="btn btn-sm" data-anker="ln.papier.zeitraum.datei" disabled={!z} title={!z ? tt(LN_PAPIER_ZEITRAUM_FEHLT) : ""} onClick={() => z && onWaehlen(z)}>📎 {tt("Datei wählen")}</button>
+            <button type="button" className="btn btn-sm" onClick={onClose}>{tt("Abbrechen")}</button>
+          </div>
+        </div>
+      </div>
     </div>);
 }

@@ -202,7 +202,7 @@ export const STATE_KEYS = [
 export const ZUSATZ_BACKUP_KEYS = [
   "state:monatsabschluss", "state:datencenter", "state:durchfuehrung",
   // 12.09.2026 — les seuils des Auffälligkeiten de la Dokumentation (décision ⑥) : réglés par la GF, ils se sauvegardent.
-  "state:dokumentation_regeln",
+  "state:dokumentation_regeln", "state:gfleitlinien",   // 13.11.2026 · gf38 L5 — la vision de la GF : se sauvegarde, le reset n'y touche pas.
   "state:dokumentationen",
   // 29.09.2026 — F1, le registre des dossiers AKTE (lib/akte.js) : ses
   // entrées se sauvegardent ici ; son COMPTEUR vit dans

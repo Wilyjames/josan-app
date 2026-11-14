@@ -58,8 +58,7 @@ it("die Sitzung trägt die E-Mail, und das Brett signiert über dispoLeser", asy
   setVerlaufAkteur({ name: "Bert", rolle: "x", drole: "einsatzleiter" });
   expect(verlaufAkteur().email).toBeUndefined();
   setVerlaufAkteur(null);
-  const { readFileSync } = await import("node:fs");
-  const app = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+  const app = (await import("../../../__tests__/t36/appMitMsgsView.js")).appMitMsgsView();   // T36 W3 : MsgsView vit dans modules/mitteilungen ; App.jsx lu avec MsgsView remis à sa place (réécriture déclarée)
   expect(app).toMatch(/droles:droleList,email:account\?\.email\|\|""\}\);/);
   expect(app).toMatch(/const dl=dispoLeser\(\{email:\(a&&a\.email\)\|\|"",name:n,drole\},\{dispoProfile:dispoProfiles\}\);/);
   expect(app).toMatch(/return \{istDispo:true,drole,id:dl\.id,frueher:dl\.frueher,/);

@@ -544,6 +544,9 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // explication lui est demandée ; son banc le mesure
       // (lib/audit/__tests__/nk-erklaerung-des-mitarbeiters).
       "audit/MaNkErklaerungen",
+      "bautagebuch/BautagebuchBuero",      // T48 · 12.11.2026 : `if (!ein) return null` — interrupteur read_from["doku:bautagebuch"] AUS (absent) : le bureau ne voit pas l'onglet ; peint sous AN dans bautagebuch/__tests__/t48-bautagebuch-client
+      "bautagebuch/BautagebuchEintrag",    // T48 · 12.11.2026 : `if (!schicht) return null` — sans Schicht, aucune feuille à ouvrir ; la feuille peinte est bancée dans bautagebuch/__tests__/t48-bautagebuch-client
+      "bautagebuch/BautagebuchKnopf",      // T48 · 12.11.2026 : `if (!ein || nurLesen || !schicht || !schicht.binSakra) return null` — AUS, ou pas le Sakra de cette Schicht : pas de bouton
       "bestaetigung/GanzeWocheLeiste",     // `if (!sammel && !neu) return null`
       // 24.10.2026 · TRAIN 9 rueckzug-sagt-sich-dem-ma — le bandeau « Deine
       // Bestätigung wurde zurückgestellt » : sans statut pendeln motivé
@@ -623,7 +626,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // (bande, bouton, Lage) et lib/smart/__tests__/smart-i-herkunft.
       "smart/Herkunft",
       "smart/JosanBand",
-      "smart/JosanKnopf",
+      "smart/JosanKnopf", "smart/KiSchalter",   /* 12.11 (train 36) : sans read_from[smart.ki_knopf] = ein ET le droit sonder.josan_ki, rien (AUS = DOM d aujourd hui) ; peint dans modules/smart/__tests__/ki-schalter-sichtbar */
       "smart/Lage", "smart/LageKetten", /* SMART CH7 (12.11.) : sans `ketten` (interrupteur smart.kette_kompass AUS) la vue se tait ; peinte dans modules/smart/__tests__/lage-ketten-gerendert. Sur la ligne de la voisine : aucune ligne citée ne bouge. */ "smart/LageZiele", /* Hotfix 02.11. : ohne Datenquelle (QueryClient) und ohne offene Ziele schweigt der Block ; gemalt in src/__tests__/hotfix-0211-ziele-alle-abteilungen-empfang (LageZieleTafel). Auf der Zeile der Nachbarin : keine zitierte Zeile bewegt sich. */ "assistent/JosanVorwarnung", /* JA7 (12.11.) : interrupteur josan.vorwarnen AUS, ou rien à prévenir → la carte se tait ; peinte EIN dans modules/smart/__tests__/josan-vorwarnen. Sur la ligne de la voisine : aucune ligne citée ne bouge. */ "smart/VerbundenKnopf", /* SMART CH5 (12.11.) : interrupteur smart.verbunden_alle AUS → le bouton se tait ; peint EIN dans modules/smart/__tests__/verbunden-acht (②). Sur la ligne de la voisine : aucune ligne citée ne bouge. */ "notifications/PushEinladung", /* 03.11.2026 (design/lage-real, nachgetragen) : die Einladung zu den Benachrichtigungen schweigt ohne bereites Gerät (kein Push-Support, schon abonniert oder « Später ») ; gemalt in src/__tests__/hotfix-0311/push-einladung. Auf der Zeile der Nachbarin : keine zitierte Zeile bewegt sich. */
       // 01.10.2026 · Wortlaut 322 : le veilleur de l'Unterkunft. Il tourne en
       // arrière-plan, inscrit des candidats et sonne ; il ne peint rien, comme

@@ -14,7 +14,7 @@ import { monthKey, heuteIso as heute } from "../../../lib/dates.js";
 // échéance (§5D) tient le mois, le versement entre par elle.
 import { unterkunftRepository, unterkunftZahlungRepository } from "../repository.js";
 import { aufenthaltRepository, aufenthaltKuenftig } from "../aufenthaltEntfernen.js";
-import { unterkunftMitVertragAnlegen, vertragZurFiche, lebenderVertrag, hausAenderungPatch, vertragsfelderAusVertrag, vertragsPeriodeFehler } from "../anlegenMitVertrag.js";
+import { unterkunftMitVertragAnlegen, vertragZurFiche, lebenderVertrag, hausAenderungGegenBasis, vertragsfelderAusVertrag, vertragsPeriodeFehler } from "../anlegenMitVertrag.js"; import { KOLLISION_MELDUNG } from "../../../lib/storage.js";
 import { unterkunftZuordnen } from "../../../lib/befehle.metier.js";
 // 03.09.2026, agents (R13 · batterie V10, axe A1) — LA MATRICE D'ECRITURE,
 // lue par l'ECRAN et non plus seulement par UNE commande sur six.
@@ -281,7 +281,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
       setVorlaeufige((l) => [...l.filter((v) => v.belegung.clientRequestId !== ruf), { unterkunftId: beleg.unterkunftId,
         belegung: { maId: (ma && ma.id) || null, name: beleg.wer, von: beleg.von, bis: beleg.bis || "", bett: beleg.bett || "",
           clientRequestId: ruf } }]);
-      const { auswirkungen } = await unterkunftZuordnen({
+      const { auswirkungen, ergebnis } = await unterkunftZuordnen({
         unterkunftId: beleg.unterkunftId, akteur, drole,
         // C1 : le lit voyage avec le séjour. `unterkunftZuordnen` (befehle.metier)
         // transmet la Belegung telle quelle — rien à changer côté lib.
@@ -318,6 +318,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
       // ============================================================
       const hdbl = auswirkungen.find((a) => a.was === "haus_doppelt");
       if (hdbl) toast && toast(hausKonfliktSatz(hdbl.konflikte), "warn");
+      else if (ergebnis && (ergebnis.selbstWarnung || ergebnis.platzWarnung)) toast && toast(tt(ergebnis.selbstWarnung || ergebnis.platzWarnung), "warn");   // PR-dispo-c-09 : le même homme deux fois, la maison pleine — dits au geste (règle 15)
       else if (dbl) toast && toast(bettKonfliktSatz(dbl.bett, dbl.konflikte), "warn");
       else toast && toast(tt("Belegt ✓") + (k ? " · " + tt(k.text) : ""));
     } catch (e) { if (ruf) setVorlaeufige((l) => l.filter((v) => v.belegung.clientRequestId !== ruf)); toast && toast(e.message, "err"); }
@@ -350,7 +351,10 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
     const u = unterkuenfte.find((x) => x.id === aendern.id);
     if (!u) { setAendern(null); return; }
     const alt = felderVon(u);
-    const patch = hausAenderungPatch(alt, aendern, { vertragGesperrt: !!lebenderVertrag(u.id, vertraege) });   // R35 U4″ : un bail vivant ne se réécrit pas d'ici
+    // PR-dispo-c-10 (r28) : contre la PHOTO D'OUVERTURE (`aendern.basis`), pas contre la maison fraîche ; collision nommée
+    const frisch = { ...alt, ...vertragsfelderAusVertrag(lebenderVertrag(u.id, vertraege)) };
+    const { patch, kollision } = hausAenderungGegenBasis(aendern.basis || frisch, frisch, aendern, { vertragGesperrt: !!lebenderVertrag(u.id, vertraege) });   // R35 U4″ : un bail vivant ne se réécrit pas d'ici
+    if (kollision.length) { toast && toast(tt(KOLLISION_MELDUNG), "err"); setAendern({ id: u.id, ...frisch, basis: frisch }); return; }
     if (!Object.keys(patch).length) { setAendern(null); toast && toast(tt("Nichts geändert")); return; } const periodeFehler = vertragsPeriodeFehler(alt, patch); if (periodeFehler) { toast && toast(tt(periodeFehler), "err"); return; }   // P069-03 · porte « Ändern » : refus avant écriture, saisie gardée
     try {
       await unterkunftRepository.aendern(aendern.id, patch, akteur);
@@ -584,12 +588,12 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                           onBlur={(e) => (e.target.value || "") !== (b.bis || "") && periodeSetzen(u, b, "bis", e.target.value)} />
                         : <span className="tnum">{datumDe(b.bis) || tt("offen")}</span>}</td>
                       <td className="no-print">{b.vorlaeufig ? <span className="dim" data-anker="unterkunft.haeuser.karte.belegung-vorlaeufig">⏳ {tt("Wird gespeichert …")}</span> : darfIchSchreiben && (!b.bis && !aufenthaltKuenftig(b, heute())
-                        ? <button className="linkbtn" onClick={async () => {
+                        ? <button className="linkbtn" onClick={() => einmal(aendernLaeuftRef, "freigeben:" + b.id, async () => {   // PR-dispo-c-11 : un geste, une fois
                           try {
                             await unterkunftRepository.freigeben(u.id, b.id, heute(), akteur);
                             toast && toast(tt("Freigegeben ✓"));
                           } catch (e) { toast && toast(e.message, "err"); }
-                        }}>↩ {tt("auszieht heute")}</button>
+                        })}>↩ {tt("auszieht heute")}</button>
                         /* R34 : un séjour À VENIR n'a pas eu d'Auszug — il se retire. */
                         : aufenthaltKuenftig(b, heute()) ? <button className="linkbtn" data-anker="unterkunft.haeuser.karte.aufenthalt-entfernen"
                           title={tt("Der Aufenthalt hat noch nicht begonnen — er wird entfernt")}
@@ -664,7 +668,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                 {/* n°176 : ce qu'on peut saisir, on doit pouvoir le corriger. */}
                 <button className="btn-ghost sm" data-anker="unterkunft.haeuser.karte.aendern"
                   title={tt("Adresse, Baustelle, Plätze, Miete … korrigieren")}
-                  onClick={() => setAendern(aendern && aendern.id === u.id ? null : { id: u.id, ...felderVon(u), ...vertragsfelderAusVertrag(lebenderVertrag(u.id, vertraege)) })}>
+                  onClick={() => { const f = { ...felderVon(u), ...vertragsfelderAusVertrag(lebenderVertrag(u.id, vertraege)) }; setAendern(aendern && aendern.id === u.id ? null : { id: u.id, ...f, basis: f }); }}>
                   ✏️ {tt("Ändern")}</button>
                 <button className="btn-ghost sm" data-anker="unterkunft.haeuser.karte.einquartieren"
                   onClick={() => { belegRufRef.current = ""; setBeleg({ unterkunftId: u.id, wer: "", von: heute(), bis: "", bett: "" }); }}>

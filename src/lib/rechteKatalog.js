@@ -37,7 +37,7 @@ export const ANSICHT_LABEL = Object.freeze({
   fzliste: ["Fahrzeugliste", "Fuhrpark"], fzzuord: ["Auto ↔ Mitarbeiter", "Fuhrpark"], fzprotokoll: ["Übergabe-Protokolle", "Fuhrpark"],
   fzpostfach: ["Fahrzeugpostfach", "Fuhrpark"], fzfuehrerschein: ["Führerscheine", "Fuhrpark"], fzadac: ["ADAC", "Fuhrpark"],
   fzwartung: ["TÜV & Wartung", "Fuhrpark"], fzereignis: ["Ereignisse", "Fuhrpark"], fzfahrten: ["Fahrten je Fahrzeug", "Fuhrpark"],
-  fzversicherung: ["Versicherung", "Fuhrpark"], fzkosten: ["Kfz-Kosten", "Fuhrpark"],
+  fzversicherung: ["Versicherung", "Fuhrpark"], fzkosten: ["Kfz-Kosten", "Fuhrpark"], fzteam: ["Fahrzeuge meines Teams", "Fuhrpark"],   // fzteam (12.11.2026, PROPRIÉTAIRE, DECISIONS.md:47) : Teamleiter, LECTURE
   dokumente: ["Dokumente & Scheine", "Personal & Kosten"], schulungen: ["Schulungen", "Personal & Kosten"],
   urlaubverw: ["Urlaub", "Personal & Kosten"], bestaetigungen: ["Bestätigungen (Personal)", "Personal & Kosten"],
   kosten: ["Kosten", "Personal & Kosten"], psakleidung: ["PSA & Kleidung", "Personal & Kosten"],
@@ -112,14 +112,14 @@ export const SONDERRECHTE = Object.freeze([
     standard: ["chefin", "teamleiter", "master"] }, { recht: "sonder.smart_radar", gruppe: "Smart", label: "Compliance-Radar in der Lage", erklaerung: "Sieht in der Lage den Radar (Ergebnis der letzten Audit-Probe je Baustelle) und legt das Ergebnis einer Audit-Probe ab.", standard: ["master", "chefin", "teamleiter", "qm", "lnb", "projektmanager"] },   // SMART CH6 (12.11.2026, M2.smart-f2, remarque A.mig) : le Radar de la Lage juge sur ce droit réglable (audit_probe_ablegen / audit_probe_lage, 20261112420200, derrière read_from["smart.radar_lage"])
   // 27.10.2026 · W4, 2e vague : les listes écrites dans les modules et l'écran,
   // reprises 1:1 (le standard = la liste du code, le banc les compare).
-  ...[
+  ...[   ["sonder.josan_ki", "Smart", "Assistent KI ein-/ausschalten", "Schaltet im Josan-Assistenten die KI (Umformulierung durch das Sprachmodell) für alle ein oder aus. Wirkt nur, wenn der Schalter „smart.ki_knopf“ an ist.", ["master", "chefin"]],   // SMART · bouton Assistent KI (12.11.2026, train 36) : semé par 20261113432960 ; smart_ki_setzen refuse sans le droit
     ["sonder.josan_bilanz", "Smart", "Josan-Bilanz sehen und anlegen", "Sieht in der Lage die Bilanz „Was hat Josan verhindert?“ und legt Momentaufnahmen an.", ["master", "chefin", "teamleiter", "qm"]],
     ["sonder.datencenter_alles", "Planung", "Datencenter: alle Kategorien", "Sieht im Datencenter alle Kategorien, auch die vertraulichen anderer Abteilungen.", ["master", "chefin", "teamleiter"]],
     ["sonder.schicht_nachbearbeiten", "Kommunikation", "Abgeschlossene Schicht ändern", "Ändert eine bereits abgeschlossene Schicht (mit Pflicht-Grund).", ["einsatzleiter", "master", "chefin", "teamleiter"]],
     ["sonder.note_korrigieren", "Planung", "Notenpunkt korrigieren", "Nimmt einen Punkt der Notation (Bewertung) zurück oder korrigiert ihn.", ["master", "chefin", "teamleiter", "einsatzleiter"]],
     ["sonder.verwaltung_rueckweg", "Personal & Kosten", "Verwaltung: Rückweg in die Akte", "Holt ein entferntes Stück in die Personalakte zurück.", ["master", "chefin", "verwaltung"]],
     ["sonder.zeit_abrechnen", "Lohn", "Zeiten abrechnen", "Rechnet erfasste Zeiten für den Lohn ab.", ["lohn", "chefin", "master"]],
-    ["sonder.zeit_nachtrag", "Lohn", "Zeit-Nachtrag setzen", "Setzt einen Nachtrag auf eine bereits abgerechnete Zeit.", ["chefin"]], ["sonder.arbzg_ausnahme", "Planung", "ArbZG-Ausnahme setzen", "Setzt für eine Person und einen Tag eine Ausnahme von der ArbZG-Sperre (über 10 Stunden oder unter 11 Stunden Ruhe), mit schriftlicher Begründung und Rechtsgrundlage; sieht die gesetzten Ausnahmen. Prüft der Server.", ["chefin"]],
+    ["sonder.zeit_nachtrag", "Lohn", "Zeit-Nachtrag setzen", "Setzt einen Nachtrag auf eine bereits abgerechnete Zeit.", ["chefin"]], ["sonder.arbzg_ausnahme", "Planung", "ArbZG-Ausnahme setzen", "Setzt für eine Person und einen Tag eine Ausnahme von der ArbZG-Sperre (über 10 Stunden oder unter 11 Stunden Ruhe), mit schriftlicher Begründung und Rechtsgrundlage; sieht die gesetzten Ausnahmen. Prüft der Server.", ["chefin"]], ["sonder.arbzg_regelung", "Planung", "Arbeitszeitregelung ein- und ausschalten", "Schaltet die Arbeitszeitregelung (ArbZG-Prüfung) im Wochenplan an oder aus. Aus: keine ArbZG-Prüfung, keine ArbZG-Warnung, nichts wird gesperrt. Jede Änderung steht im Verlauf. Prüft der Server.", ["chefin", "master"]],   // HOTFIX 13.11 (20261113432680)
     ["sonder.ist_freigabe", "Lohn", "Ist-Zeiten freigeben (Zeiterfassung)", "Gibt Ist-Zeiten in der Zeiterfassung für die Abrechnung frei.", ["lohn", "chefin", "master", "lnb"]],
     ["sonder.korrektur_gesehen", "Lohn", "Zeitkorrektur als gesehen markieren", "Markiert eine Zeitkorrektur als gesehen.", ["chefin", "teamleiter", "master"]],
     ["sonder.chat_alle_abteilungen", "Kommunikation", "Post aller Abteilungen lesen", "Liest die Abteilungs-Postfächer aller Abteilungen.", ["master", "chefin"]],
@@ -168,10 +168,10 @@ export const SONDERRECHTE = Object.freeze([
 // rötet, wenn die Liste nicht mehr stimmt. Alle anderen Sonderrechte wirken
 // nur im Bildschirm: ein Entzug blendet aus, der Server lehnt nicht ab.
 export const SERVER_GEPRUEFT = Object.freeze([
-  "rechte.write", "sonder.vollzugriff", "mitarbeiter.write", "sonder.mitarbeiter_einladen", "sonder.arbzg_ausnahme",
+  "rechte.write", "sonder.vollzugriff", "mitarbeiter.write", "sonder.mitarbeiter_einladen", "sonder.arbzg_ausnahme", "sonder.arbzg_regelung",
   "sonder.fuehrerschein_pflegen", "sonder.zeit_abrechnen", "lohn.zuschlaege_bearbeiten", "sonder.papierkorb_lesen", "sonder.lohnsperren_baustelle",   // DROITS-FUITES B2 : planbar_medizinisch_berechtigt
   "baustellen.adresse_bearbeiten", "sonder.baustelle_ueberall_loeschen", "sonder.werksreset",   // S1 (20261103180000 ③ + 180290 EIN) : app_state_schreibmatrix_ergaenzung (kaskade_journal, admin_reset_audit, backup:*)
-  "sonder.smart_radar", "sonder.doku_schwellen", "sonder.josan_bilanz",   // KV-DROITS A10/A11 (20261108100200) : app_state_teilrecht (dokumentation_regeln, smart-bilanz) ; SMART CH6 (20261112420200) : audit_probe_ablegen/lage refusent sans le droit
+  "sonder.smart_radar", "sonder.doku_schwellen", "sonder.josan_bilanz", "sonder.josan_ki",   // KV-DROITS A10/A11 (20261108100200) : app_state_teilrecht (dokumentation_regeln, smart-bilanz) ; SMART CH6 (20261112420200) : audit_probe_ablegen/lage refusent sans le droit
   "sonder.aufgabe_geben",   // 07.11.2026 (Proprietaire 8ost, 2) : dispo_nachricht_senden refuse une « aufgabe » sans le droit (20261108210000)
   "sonder.betriebsregeln",   // 09.11.2026 (KOMM-12, 20261109100000) : dispo_gruppe_profil_setzen refuse sans le droit (nom/photo du groupe Dispo)
 ]);

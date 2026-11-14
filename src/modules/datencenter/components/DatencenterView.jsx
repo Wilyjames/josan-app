@@ -9,7 +9,7 @@
 import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import PdfSeiten from "../../../components/PdfSeiten.jsx";
 import { stilEinsetzen as datencenterZieleStil } from "../datencenterZieleStil.js"; datencenterZieleStil();   // M3.css-fuhrpark-kw 12.11 : cibles 44 px (🗑, Suche) à 768/820, posées une fois dans <head> au chargement du module (aucun fichier de plus dans dist/assets ; pas de hook : les bancs appellent la vue comme une fonction)
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx"; import { ueberlauf } from "../../gemeinsam/ueberlauf.js";   // 13.11 hotfix : à 390 la ligne « Mein Bereich · Ganzes Haus · Nur uner… » défilait sans le dire
 import { DROLE_LABEL, darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { C } from "../../../styles.js";
@@ -160,7 +160,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
   // Elle n'agit que quand on l'allume : la recherche d'aujourd'hui reste
   // celle que les sondes et les habitudes connaissent.
   const suchErgebnis = useMemo(() => {
-    if (!volltext || !String(dz.suche || "").trim() || !lz.lesung) return null;
+    if (!volltext || dz.papierkorb || !String(dz.suche || "").trim() || !lz.lesung) return null;   // BA06-B3 (12.11) : la lecture ne porte que les pièces ACTIVES — au Papierkorb, la recherche filtre la liste du Papierkorb (`dz.sichtbar`)
     const dateiIds = eintraege.flatMap((e) => (Array.isArray(e.dateien) ? e.dateien.map((x) => x.dateiId) : [])).filter(Boolean);
     return dokumenteSuchen(eintraege, dz.suche, {
       personen: (dz.quellen && dz.quellen.mitarbeiter) || [],
@@ -170,7 +170,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
     });
     // textStandNr : l'index vit hors de React ; ce compteur dit qu'il a bougé.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [volltext, dz.suche, lz.lesung, eintraege, dz.quellen, weeks, textStandNr]);
+  }, [volltext, dz.papierkorb, dz.suche, lz.lesung, eintraege, dz.quellen, weeks, textStandNr]);
   const fundGruende = useMemo(() => (suchErgebnis ? suchTrefferZeilen(suchErgebnis) : null), [suchErgebnis]);
   const zeilen = fundGruende ? dz.sichtbarOhneSuche.filter((d) => fundGruende.has(String(d.id))) : dz.sichtbar;
   const textStand = suchErgebnis ? textStandAnzeige(suchErgebnis.stand) : null;
@@ -516,7 +516,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
               par une seule classe (`.dz-leiste`) : même cadence, gouttière de
               l'échelle, et au pouce des boutons qui se répartissent la ligne
               au lieu de se serrer. `.kf-lt-akt` porte déjà le repli. */}
-          <div className="kf-lt-akt dz-leiste no-print">
+          <div className="kf-lt-akt dz-leiste no-print" ref={ueberlauf}>
             <button className={"btn-ghost sm" + (dz.nurMeine ? " fp-typ-on" : "")}
               aria-pressed={!!dz.nurMeine}
               onClick={() => dz.setNurMeine(true)}>📥 {tt("Mein Bereich")}</button>
@@ -599,7 +599,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
             </div>}
 
           {/* Filtres par catégorie (comptés) */}
-          <div className="kf-lt-akt dz-leiste no-print">
+          <div className="kf-lt-akt dz-leiste no-print" ref={ueberlauf}>
             <button className={"btn-ghost sm" + (dz.kategorie ? "" : " fp-typ-on")}
               aria-pressed={!dz.kategorie}
               onClick={() => dz.setKategorie(null)}>{tt("Alle")} ({dz.meine.length})</button>

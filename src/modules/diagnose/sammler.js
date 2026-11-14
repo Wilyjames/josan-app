@@ -66,6 +66,7 @@ export const ERLAUBTE_PREFIXE = [
   "komm.team.wand", "komm.team.ungelesen-markiert", "komm.team.vollbild" /* A 08.11 : plein écran Team au bureau, choix de CET appareil (KommVollbild.jsx), sans données */, // 08.11.2026 · MA-DESIGN (relevé, clés de KOMM, dispoteam/komm/KommTeam.jsx) : fond d'écran choisi et ids des fils marqués non lus, réglages d'affichage de CET appareil, aucun contenu
   "josan:pwa:", "josan:team-bilder" /* 10.11.2026 · TEAM CONFORT 1 : les photos de groupe déjà reçues, gardées sur CET appareil et bornées (modules/chat/bilderSchlank.js) — la clé s'ajoute à la liste, jamais l'inverse (audit2 restes) */, // 05.11.2026 · E5 : sessionStorage — « App aktualisiert » après le rechargement automatique (modules/pwa/updateHinweis.js), sans données
   "ausstand:",   // file des écritures en attente (hors ligne)
+  "bautagebuch:", // 12.11.2026 · T48 : les entrées du Bautagebuch en attente / refusées sur CET appareil (modules/bautagebuch/repository.js AUSSTEHEND_LAGER, ABGELEHNT_LAGER) — la clé s'ajoute à la liste, jamais l'inverse
   "diag:",       // journal d'erreurs de l'écran Diagnose
   "v2:",         // drapeaux et brouillons du palier v2
   "sb-",         // session Supabase — écrite par la librairie, pas par nous

@@ -601,6 +601,8 @@ export const AKTION_LABEL = {
   funktionen_zurueckgenommen: "Funktionen zurückgenommen",
   geaendert: "Geändert",
   geloescht: "Gelöscht",
+  // 13.11.2026 · gf38 L5 — la GF change ses Leitlinien, Schwerpunkte ou Ampel-Schwellen (koordination/gfLeitlinien.js).
+  gf_leitlinien_geaendert: "Unternehmensleitlinien geändert",
   // S04 (05.09.2026) — la SAISIE de l'Ist-Zeit par le salarié. Le cahier
   // attend DEUX lignes au Verlauf pour cette Schicht : la saisie (akteur
   // Marek) PUIS la décision (akteur Nadine, `kontrolle_bestaetigt`). La
@@ -1195,7 +1197,7 @@ export const AKTION_LABEL = {
   // Tankgeld ») : le candidat à la main, le retour de fin de séjour, les
   // étapes jusqu'à la réservation. Libellés posés le 01.10 (banc k1676 ②).
   unterkunft_kandidat_angelegt: "Unterkunft-Kandidat angelegt",
-  unterkunft_kandidat_entfernt: "Unterkunft-Kandidat entfernt",
+  unterkunft_kandidat_entfernt: "Unterkunft-Kandidat entfernt", schluessel_ausgegeben: "Schlüssel ausgegeben", schluessel_zurueck: "Schlüssel zurückgegeben",   // T10 (13.11) : unterkunft/kautionSchluessel.js (k1676 ②)
   unterkunft_rueckblick_gesetzt: "Unterkunft-Rückblick festgehalten",
   unterkunft_schritt_gesetzt: "Unterkunft-Schritt gesetzt",
   // 24.10.2026 · la marque que l'Einsatzleiter pose sur un couple (personne,
@@ -1453,7 +1455,7 @@ export const AKTION_PRAEFIX = {
   nachtrag_: "Nachtrag",
   praesenz_: "Präsenz",
   schicht_: "Schicht",
-  tausch_kollege_: "Tausch mit Kollege",
+  tausch_kollege_: "Tausch mit Kollege", kaution_: "Kaution", protokoll_: "Unterkunftsprotokoll",   // T10 (13.11) : familles de unterkunft/kautionSchluessel.js, kaution_<art> et protokoll_<art> (k1676 ⑥)
 };
 
 /** Le repli d'avant K-1676, gardé mot pour mot : aucun code ne disparaît. */

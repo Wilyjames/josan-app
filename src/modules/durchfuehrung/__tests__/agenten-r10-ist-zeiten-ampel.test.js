@@ -153,7 +153,7 @@ describe("R10 · A2 — KETTE : d'où vient l'heure que l'Ampel regarde", () => 
     expect(app).toContain("export { ISTZEIT_PFLICHT_AB };");
     expect(app).toContain("const istPflicht=!!dd&&isoDay(dd)>=ISTZEIT_PFLICHT_AB;");
     // L'ancien contrôle survit — sous son vrai nom, et il ne SUFFIT plus.
-    expect(app).toContain('const formatOk=/^\\s*\\d{1,2}[:.]\\d{2}\\s*-\\s*\\d{1,2}[:.]\\d{2}\\s*$/.test(D.uhrzeit||"");');
+    expect(app).toContain("const formatOk=/^\\s*\\d{1,2}[:.]\\d{2}\\s*-\\s*\\d{1,2}[:.]\\d{2}\\s*$/.test(String(D.uhrzeit||\"\").replace(/[\\s(,/]+(?:ohne\\s*pause|p(?:ause)?\\s*[:=]?\\s*0+\\s*(?:min\\.?|[\\'′])?)\\s*\\)?\\s*$/i,\"\"));");   // hotfix 13.11 lohn ohne Pause, décision M4 (b) …hzvj : épingle réécrite DÉCLARÉE (le juge lit l heure sans le marqueur « ohne Pause / P0 »)
     expect(app).toContain("const zeitOk=istPflicht?(formatOk&&istAlleErfasst):formatOk;");
     // Et la question du réel part vers la table `ist`, clé d'Einsatz de
     // lib/woche.js — plus vers `D.uhrzeit`.
