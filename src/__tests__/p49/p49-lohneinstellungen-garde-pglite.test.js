@@ -142,6 +142,31 @@ describe("P49 · migration Lohn-Einstellungen : le droit, la clé, la garde", ()
     expect(JSON.parse(v).map((x) => x.schluessel)).toEqual(["minijob.grenze"]);
     await oeffnen(neu); await leeren(neu);
   });
+  it("v4 (a2-droits 15:14Z) : RENOMMER la ligne (dans les deux sens) → 42501 lohneinstellungen_schluessel, pour lohn ET master ; la liste reste sous sa clé", async () => {
+    await leeren(neu); await oeffnen(neu);
+    await roh(neu, "delete from public.app_state where key in ('state:lohneinstellungen_alt', 'state:lohneinstellungen_fremd')");
+    const sub = (await neu.query("select id from public.profiles where drole = 'master' limit 1")).rows[0].id;
+    await roh(neu, "update public.profiles set email = 'master@df.test', aktiv = true where id = $1", [sub]);
+    expect(await schreiben(neu, "lohn", [V("minijob.grenze", 650, "2026-10")])).toBe("ok");
+    await schliessen(neu, "2026-10");
+    const umbenennen = (wer, von, nach) => als(neu, wer, async () => {
+      await neu.exec("begin");
+      try { const r = await neu.query("update public.app_state set key = $2 where key = $1", [von, nach]); await neu.exec("commit"); return r.affectedRows ?? "ok"; }
+      catch (e) { await neu.exec("rollback"); return { code: e.code, hint: e.hint }; }
+    });
+    for (const wer of ["lohn", "master"])
+      expect(await umbenennen(wer, K, "state:lohneinstellungen_alt"), wer).toEqual({ code: "42501", hint: "lohneinstellungen_schluessel" });
+    // sens inverse : une autre ligne renommée VERS la clé (après avoir mis la vraie ligne de côté sans déclencheurs)
+    await roh(neu, "insert into public.app_state (key, value) values ('state:lohneinstellungen_fremd', '[]') on conflict (key) do update set value = excluded.value");
+    await roh(neu, "update public.app_state set key = 'state:lohneinstellungen_parkiert' where key = $1", [K]);
+    for (const wer of ["lohn", "master"])
+      expect(await umbenennen(wer, "state:lohneinstellungen_fremd", K), wer).toEqual({ code: "42501", hint: "lohneinstellungen_schluessel" });
+    await roh(neu, "update public.app_state set key = $1 where key = 'state:lohneinstellungen_parkiert'", [K]);
+    const v = (await neu.query("select value from public.app_state where key = $1", [K])).rows[0].value;
+    expect(JSON.parse(v).map((x) => x.gueltigAb)).toEqual(["2026-10"]);
+    await roh(neu, "delete from public.app_state where key in ('state:lohneinstellungen_alt', 'state:lohneinstellungen_fremd', 'state:lohneinstellungen_parkiert')");
+    await oeffnen(neu); await leeren(neu);
+  });
   it("RÜCKWEG sans DELETE (v2) : aucun « delete from » dans la migration, commentaires compris", () => {
     expect(fs.readFileSync(path.join(process.cwd(), "supabase/migrations", MIG), "utf8")).not.toMatch(/\bdelete\s+from\b/i);
   });

@@ -6,6 +6,11 @@
 --   « ajout seul » (il peut retirer ou changer des versions : restauration). La forme (liste ; chaque version touchée :
 --   schluessel, gueltigAb, grund) et le mois clos (aucune version touchée — neuve, changée OU retirée — dont un mois
 --   entre gueltigAb et le mois courant est clos) le gardent comme tout le monde.
+-- v4 A.mig (14.11, relecture a2-droits 15:14Z, M4) : le RENOMMAGE de la ligne contournait la garde (trg_17 ne
+--   regardait que new.key). Modèle 20261106150400 : déclencheur UPDATE « new.key … or old.key … », déclencheur
+--   INSERT séparé (trg_17_lohneinstellungen_garde_neu : OLD n'existe pas pour un INSERT) ; dans la fonction,
+--   old.key distinct de new.key → 42501 (hint lohneinstellungen_schluessel), pour TOUS sauf service_role/migrations,
+--   master compris. 0 DELETE.
 -- =============================================================================
 --  14.11.2026 · P1 P49 (train 42, couloir LE-b, M3.paiea39) — LOHN-EINSTELLUNGEN : LE DROIT, LA CLÉ, LA GARDE
 --  Numéro : à choisir par A.mig / M4 (bloc 4333xx paie). Ce fichier n'est PAS posé par la fenêtre.
@@ -37,6 +42,7 @@
 --
 --  RÜCKWEG :
 --   drop trigger if exists trg_17_lohneinstellungen_garde on public.app_state;
+--   drop trigger if exists trg_17_lohneinstellungen_garde_neu on public.app_state;
 --   select public.dokumente_probe_wachen_angleichen();
 --   drop function if exists public.lohneinstellungen_garde();
 --   (v2 : AUCUN DELETE) les lignes de app_state_lesematrix / app_state_schreibmatrix de state:lohneinstellungen et la
@@ -104,6 +110,11 @@ declare
   i        int;
 begin
   if v_claims = '' or coalesce(v_claims::jsonb ->> 'role', '') = 'service_role' then return new; end if;
+  -- v4 : la ligne ne change jamais de clé (ni vers, ni depuis state:lohneinstellungen) — master compris
+  if tg_op = 'UPDATE' and old.key is distinct from new.key then
+    raise exception 'Lohn-Einstellungen: der Schlüssel der Zeile wird nie geändert'
+      using errcode = '42501', hint = 'lohneinstellungen_schluessel';
+  end if;
   -- R1 (v2) : l'exception master de 20261106150400 (l.106) — le master ACTIF et RÉEL (pas de compte de test) écrit la
   -- ligne entière : restauration (backup.js), reset. Personne d'autre ; anon jamais.
   -- v3 (R3) : cette exception ne lève QUE la règle « ajout seul » ; forme et mois clos restent gardés.
@@ -179,8 +190,15 @@ $$;
 revoke all on function public.lohneinstellungen_garde() from public, anon, authenticated;
 
 drop trigger if exists trg_17_lohneinstellungen_garde on public.app_state;
+drop trigger if exists trg_17_lohneinstellungen_garde_neu on public.app_state;
+-- v4 : UPDATE vu aussi par l'ancienne clé (renommage) ; INSERT séparé (modèle 20261106150400)
 create trigger trg_17_lohneinstellungen_garde
-  before insert or update on public.app_state
+  before update on public.app_state
+  for each row when (new.key in ('state:lohneinstellungen', 'demo:state:lohneinstellungen')
+                  or old.key in ('state:lohneinstellungen', 'demo:state:lohneinstellungen'))
+  execute function public.lohneinstellungen_garde();
+create trigger trg_17_lohneinstellungen_garde_neu
+  before insert on public.app_state
   for each row when (new.key in ('state:lohneinstellungen', 'demo:state:lohneinstellungen'))
   execute function public.lohneinstellungen_garde();
 

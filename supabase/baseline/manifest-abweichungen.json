@@ -1612,6 +1612,7 @@
       "funktion:lohneinstellungen_garde()",
       "koerper:lohneinstellungen_garde()",
       "trigger:app_state.trg_17_lohneinstellungen_garde",
+      "trigger:app_state.trg_17_lohneinstellungen_garde_neu",
       "trigger:dokumente_wache_probe.probe_trg_17_lohneinstellungen_garde"
     ],
     "20261113433710": [
