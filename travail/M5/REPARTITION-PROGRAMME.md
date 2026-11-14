@@ -39,3 +39,14 @@ M5, 14.11 08:56Z. Source : travail/M4/plan/ (PLAN-DE-TRAVAIL, PLAN-4, registre/T
 - Retraits « déjà en prod » demandés à M4 : FZ-14, GF-14, MT-07, UK-12, GF-12.
 - Clés AUS nommées : gf:cockpit_periode, gf:kachel_nicht_gemessen, koordination:frist_pflicht_auftrag, koordination:befund_wiederkehr, fahrgemeinschaft:meine_meldungen, fahrgemeinschaft:handfahrten_ma, projekte:nachtrag_zahlung, projekte:nachtrag_storno, projekte:monat_geaendert_hinweis, kraftstoff:rueckzahlung_ausnahme, kraftstoff:offline_wartet_netz.
 - File des jetons App.jsx du train 40 (demandée à M4) : PN-14 (C3a) → FZ-06 (C6a) → KS-09 (C5, demande reçue : 6 lignes 7530, 12201, 15039, 17664, 19521, 19526). backup.js : UK-01 (C8).
+
+## Changements de 09:55Z (M4 …l95j, …k6c8, …bwfy, …gghr, …86z3)
+- Train 39, travaux immédiats sur le candidat @0a05ed208b :
+  - A AD-4 → M4.r-paie-39 ;
+  - B rouges → M2.s-wagons37b ;
+  - C lint → M2.s-noms37 ;
+  - KS-05 → M2.chef-serveur-2 (m4/t39-ks05-1114).
+- Train 40 : + notiz_eng 403 → C6a (M1.a2-ma). File App.jsx : GF-04 → PN-14 → FZ-06 → KS-09 ; backup.js : UK-01.
+- Retirés : GF-22 (M4 RAPPELS), ST-03 et ST-04 (M3), PN-06 (M3), KS-15 (M4 PERF), GF-16 (déjà au 39).
+- KS-12 (geld.js) : porté par C5.
+- ST-25, inventaire de TOUS les coûts vers la Statistik : C2a, train 42.
