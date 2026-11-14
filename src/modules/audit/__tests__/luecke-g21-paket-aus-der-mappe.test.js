@@ -95,7 +95,19 @@ describe("G21 · die Tür bekommt Umfang, Zeitraum und Lücken", () => {
     //  les 548 lignes d'avant ne bougent pas d'une, aucune ancre de registre ne
     //  glisse ; le fichier en compte 14 de plus, toutes apres la derniere.
     expect(n("src/modules/audit/components/AuditMappe.jsx")).toBe(562);
-    expect(n("src/modules/datencenter/components/DatencenterNachweisPaket.jsx")).toBe(118);
+    //  14.11 · DatencenterNachweisPaket : LE NOMBRE NE DIT PLUS RIEN D'UTILE.
+    //  BA06-B4 (train 41, M3.app37 @9e8c3547dc) ajoute 12 lignes a ce fichier
+    //  — une case « alle Wochen dieser Baustelle im Zeitraum » et son indice.
+    //  C'est un ajout VOULU et NOMME, etranger a G21. Un nombre fige ici ne
+    //  mesurait donc pas G21 : il mesurait les autres.
+    //  Ce que G21 exigeait vraiment : NE RIEN INSERER dans ce fichier — la
+    //  version PDF part sur la ligne MEME du JSON, et son import sur la ligne
+    //  d'import qui existait. C'est cela qui est verifie, directement, et qui
+    //  reste vrai quoi que les autres items ajoutent.
+    const paket = fs.readFileSync(path.resolve("src/modules/datencenter/components/DatencenterNachweisPaket.jsx"), "utf8");
+    expect(paket).toMatch(/await nachweisPaketHerunterladen\(r\.manifest\);[^\n]*nachweisPaketPdfHerunterladen\(r\.manifest/);
+    expect(paket).toMatch(/import \{ nachweisPaketHerunterladen, nachweisPaketPdfHerunterladen \} from "\.\.\/\.\.\/\.\.\/lib\/dokument\/geraet\.js";/);
+    expect(paket.split("\n").filter((l) => /nachweisPaketPdfHerunterladen/.test(l))).toHaveLength(2);
   });
 });
 
