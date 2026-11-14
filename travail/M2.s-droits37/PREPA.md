@@ -17,7 +17,7 @@ Lecture seule, AUCUN CODE avant le commit du gel du 39. Références : PROD = or
 ## Réponses de M5 (…qahw, …fdt1, …4qbl, 09:10Z) et contrôle sur le candidat de gel
 - Clés OUI, AUS : `fahrgemeinschaft:meine_meldungen` (FZ-08), `fahrgemeinschaft:handfahrten_ma` (FZ-09).
 - fahrgemeinschaft/repository.js : porté par moi (zone C6b) ; M1.a2-ma me remet les lignes de FZ-07 qui y touchent.
-- Un seul jeton App.jsx, FZ-08 puis FZ-09, à la suite, par moi.
+- PLUS DE JETON (M5 ua14) : App.jsx n'est JAMAIS touché dans ma branche. Les lignes FZ-08 + FZ-09 vont dans UN fichier travail/M4/lignes/T41/FZ-08-FZ-09.txt (format « fichier | n° / --- ANCIENNE (exacte) / --- NOUVELLE »), numérotées sur la tête du gel DÉFINITIF ; l.468 et l.20188 écrites une seule fois (FZ-08 + FZ-09 combinés). Les assembleurs de M4 les posent. Ordre décidé par M5 : FZ-08 puis FZ-09.
 - FZ-14 : retrait demandé à M4 par M5 ; M4 tranche.
 - Pas de recalage : les conflits se règlent ici. Branche : m5/t41-c6b-1114 (minuscules).
 - Candidat de gel origin/m4/train39-gel-1114 @e80fdb44ef (PAS de code dessus) : App.jsx 22520 lignes, les 10 lignes visées par FZ-08/FZ-09 aux MÊMES numéros que ci-dessus ; fix/k3-fg-ma : mêmes 2 conflits (logic.js, repository.js).
