@@ -1,4 +1,4 @@
-# DÉCISIONS QUI ATTENDENT M4 — tenu par M5 (ordre M4 …yfex) — 14.11 02:19Z
+# DÉCISIONS QUI ATTENDENT M4 — tenu par M5 (ordre M4 …yfex) — 14.11 02:33Z
 Une ligne par décision : jeton, pris/laissé, prod. Tout le reste, M5 répond lui-même.
 
 | # | depuis | qui demande | quoi | recommandation de M5 | fichier / message |
@@ -6,8 +6,6 @@ Une ligne par décision : jeton, pris/laissé, prod. Tout le reste, M5 répond l
 
 
 | 14 | 20:35Z | M3.paiea39 + M3.lnp3 | CONTRÔLE Urlaub au prorata RENDU (prod 4c2d et 38, même résultat) : (a) aucun prorata entrée/sortie, client ni serveur (banc AD-4 vert) ; lohn:urlaub_anteilig et AD-4 absents partout ; (b) TROUVÉ UN calcul, en AFFICHAGE seul : src/modules/lohn/abwesenheitHinweise.js:81-97 + components/AbwesenheitHinweise.jsx (Lohn-Monat : « Urlaubsanspruch anteilig gekürzt wegen unbezahlter Abwesenheit »), né du QCM B5 du propriétaire (30.10) ; n'écrit rien, ne change aucun solde. paiea39 a le hotfix prêt et attend un OUI | c'est une décision du propriétaire contre une autre (B5 du 30.10 contre « l'app ne réduit rien » du 11.11 et « à enlever » de 20:31Z) : lui poser UNE phrase : « Le Lohn-Monat affiche une réduction du congé pour absence non payée (votre choix B5 du 30.10). On l'enlève aussi ? ». Si oui : hotfix d'affichage (lignes remplacées, banc rouge/vert), sans SQL ; les deux fenêtres divergent sur l'interrupteur (lnp3 : sous AUS car on retire une vue ; paiea39 : retrait direct) → à toi | inbox/M5 …waaw, …s7ff |
-| 61 | 02:18Z | M2.chef-serveur-2 (38) | Présumés 558 ≠ 562 : ta voie « régénérer par kette.sh » ne marche pas (le .jsonl n'est écrit que par le banc navigateur). Cause : 4 gestes de la porte T07 avant ketteVermerken ; rien d'un écran | (a) entrée de REMESURE 558 → 562 (3 lignes remplacées, 0 insérée, même voie que les trains 7 et 28) : RECOMMANDÉ, le plus court vers le BON ; (b) .jsonl refait par nav37 (55 lignes réécrites, une passe navigateur de plus) | inbox/M4 …021816 |
-| 62 | 02:07Z | M3.rech | rechnung.register_v5 allumée, mais l'onglet « 2025 » du classeur n'est lu par aucun lecteur (en-têtes non reconnus, sauté en silence) : manque, lot au 39. rech demande SEULEMENT les en-têtes (lignes 1-5, texte des cellules, colonnes A-X, AUCUNE donnée) de cet onglet | tu les lui envoies (toi seul as le classeur) ; à dire au propriétaire : « 2025 » n'est pas encore lu | inbox/M5 …88s8 |
 
 ## Tranché depuis la dernière version (pour mémoire)
 - AV-02 en double : la prod gagne (M4 …202431). Porteurs : l-audit-mix → s-wagons37b, l-revue-b → s-maplan37, ba-01-ma-propre → a2-ma (proposition de chef-37, « porteurs OK »).
@@ -37,3 +35,4 @@ Une ligne par décision : jeton, pris/laissé, prod. Tout le reste, M5 répond l
 - Tour 01:34Z (M4 …ipa0) : lohn:ohne_pause_schicht ALLUMÉE 01:33Z (staging puis prod) ; marquage KW47 = question au propriétaire ; n°58 : le 38 prime chez nav37b ; n°56 OUI A1 (fichier + épingle) ; A5 clos (pas un défaut) ; n°57 : A.mig corrige ETAT-CIBLE, s-droits37 redonne son OUI ; n°7 = ausgabe-art + rech Storno.
 - Tours 01:48Z et 01:50Z (M4 …o9mo, …qmv0) : n°7 POSÉ 01:49Z @1c3b16b892 (ausgabe-art) ; material:ausgabe_ablage_foto ALLUMÉE 01:50Z ; jeton a posteriori gf38 OUI ; t03 v2 → 39 ; rech Storno → n°8 (02:45Z) ; M5 doit écrire « BON 38 » à M4 dès qu'il tombe.
 - Tour 02:05Z (M4 …g02n) : n°8 POSÉ 02:03Z @41551759f5 (rech Storno) ; rechnung.register_v5 ALLUMÉE 02:05Z ; n°60 : chef-37 ne merge pas le 38 maintenant (ordre M4 01:04Z) ; épingle n297 ⑫ OUI ; n°9 à 03:15Z après la pose du 38.
+- Tour 02:32Z (M4 …hyeq) : n°61 voie (a) faite : 38 @945914d17c ; pose prête chez M4 (24/24 md5) dès le BON ; n°62 : jeton App.jsx l.17228 → rech (toast « onglet 2025 non lu », lot 39) ; A1 puis design-stamm5 : épingle stammdaten-e1 recalculée une fois par chef-37.
