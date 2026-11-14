@@ -517,7 +517,7 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 
 | clé | état prod | état suivi | condition | date UTC |
 |---|---|---|---|---|
-| `abwesenheit:aenderung_nach_genehmigung` | AUS | BLOQUÉ | correctif M5 au 40 (geste MA introuvable + « · » orphelin) | 2026-11-14T09:41Z |
+| `abwesenheit:aenderung_nach_genehmigung` | AUS | BLOQUÉ | correctif = AJOUT du 40 chez M5 (couloir C9 proposé, bus …3vht) ; App.jsx:20023 par jeton ; chatsZeilen.js par RAPPELS | 2026-11-14T09:41Z |
 | `app_state.datei_waise_eng` | AUS | EN ATTENTE | contrôle visuel 38 + accord propriétaire | 2026-11-14T09:41Z |
 | `app_state.fileindex_dispo_eng` | AUS | EN ATTENTE | contrôle visuel 38 + accord propriétaire | 2026-11-14T09:41Z |
 | `app_state.ma_schreiben_nur_regel` | AUS | EN ATTENTE | contrôle visuel 38 + accord propriétaire | 2026-11-14T09:41Z |
@@ -527,7 +527,7 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 | `fuhrpark:schaden_nur_eigenes_fahrzeug` | AUS | EN ATTENTE | contrôle visuel 38 + accord propriétaire | 2026-11-14T09:41Z |
 | `ma_wochen_index` | AUS (staging an) | EN STAGING | captures OK ; prod après n°3 | 2026-11-14T09:41Z |
 | `planung:archivierte_woche_gesperrt` | AUS | EN ATTENTE | contrôle visuel 38 + accord propriétaire | 2026-11-14T09:41Z |
-| `uebernahme:rueckgabe_gesperrt` | AUS (staging an) | EN STAGING | prod confirmée par CTRL | 2026-11-14T09:41Z |
+| `uebernahme:rueckgabe_gesperrt` | AN (prod 10:19:47Z) | ALLUMÉ | garde a=b=true ; err24 0 | 2026-11-14T09:41Z |
 
 État du contrôle visuel 38 : bancs navigateur nav37 2486/2494 verts (RESULTAT-nav37.md), AUCUNE capture → captures des 11 interrupteurs commandées à nav37 après C1 (2026-11-14T09:44Z).
 
