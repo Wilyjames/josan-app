@@ -61,3 +61,4 @@ Base : a/train37-1113 (WAGONS.md 07:58Z : 40+ montés). GEL 08:45Z. Prod actuell
 - 13.11 22:32Z migration 20261113432670 posée prod (staging 22:23Z), sondes v2 vertes ; clé kraftstoff:anfrage_korrektur aus.
 - 13.11 22:34Z prod = coord/train-ecrans-5 @dcbc08928a (n°3 : quelle-dokumente, tank).
 - 13.11 23:27Z prod = coord/train-ecrans-5 @718cd806cf (n°4 : lohn-pause, Planungsassistent).
+- 14.11 00:09Z prod = coord/train-ecrans-5 @4220f6b695 (n°5 : rech v5 AUS, Datencenter 390, lueur connexion).
