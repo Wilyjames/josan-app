@@ -79,3 +79,6 @@ audit:mappe_pdf n'a aucune fiche docs/schalter (dette d'avant le gel 41). Écrir
 
 ## CATALOGUE-433790-CHEFIN-EXTINCTION (18:10Z, M4)
 20261113433790 écrit « chefin » pour de bon dans rechte_katalog.standard sous AN ; après AN→AUS le catalogue serveur le garde, le code client non. À traiter avant toute extinction de cette clé (signalé SOCLE 18:07Z).
+
+## LOGIC-IMPORTE-BACKENDFLAG (18:20Z, M4, signalé DIAG)
+src/modules/notifications/logic.js importe statiquement src/data/backendFlag.js (câblage à l'import) ; logic.js est lu par des scripts node (kontrollen.mjs, invarianten/pruefungen.mjs, porte.mjs, sondes schirm). Aucune retombée mesurée aujourd'hui. Dette : un effet ajouté un jour à l'import de backendFlag.js atteindrait le générateur. Premier endroit à regarder si un rouge de génération inexpliqué apparaît.
