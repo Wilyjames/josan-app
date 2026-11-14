@@ -38,3 +38,11 @@ DÉCIDÉ M4 : (1) Le lecteur GF-02 de state:gfleitlinien → M5 C6b (C-QM). (2) 
 - ASM-41-42 ← P40 (m3/t41-lu-1114 @6cc84ef773) ; lignes P68 (après P20) ; P46 noté COUVERT. → PROCHAINE ÉTAPE : fusionner, appliquer P68 à son tour.
 - nav37 ← 4 bancs à navigateur de P11 (agenten-fix-instrument-lohn-lesbar-2026-09-03-soir, lauf4/banc-spielen, agenten-konf2-S07-…, messung-r01-k1569-…) et les écrans de P08, P09, P14 et P40 quand ils seront fusionnés.
 - A11Y-TUTO ← P99 (42) ; RAPPELS ← P100, P101, P106, P108, P123 (42) → PROCHAINE ÉTAPE : après leurs items 40 et 41.
+
+## 11:12Z — ZÉRO ERREUR (demande du propriétaire), lire travail/M4/plan/ZERO-ERREUR.md
+À RÉPARTIR AUX FENÊTRES M4 (CTRL) :
+- PERF → écrire scripts/porte-rendu.mjs (§ 3), branche m4/t40-perf-1114, PRIORITÉ 1 → PROCHAINE ÉTAPE : RENDU sous 45 min ; ASM-40 et ASM-41-42 la jouent ensuite sur chaque RENDU.
+- CTRL → PORTEURS-40-43.md devient le registre de réservation (§ 1) ; verrou « allumage en cours » (§ 5) ; règle anti-récidive pour chaque écart (§ 8), à reprendre pour E42, E52, E53 et E58.
+- ASM-40, ASM-41-42 → en attendant la porte : faire la même liste à la main sur chaque RENDU (couloir, base, build, bancs, clé AUS, grep des refus).
+- a2-droits, A.mig → relecture tierce (§ 4) de tout RENDU sur les droits, src/lib, SQL, backup.js ou auth.
+- Toutes les fenêtres → contrôle des doublons (§ 2) avant chaque item.
