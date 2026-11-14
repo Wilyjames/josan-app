@@ -5,8 +5,8 @@
 //   ① AUS : le défaut d'avant (« monat » ; « buero » pour le Suivi), rien écrit ;
 //   ② EIN : le segment choisi revient ; une valeur inconnue (ou « postfach ») rend « monat » ;
 //   ③ EIN : une mémoire qui jette rend le défaut, sans lever ;
-//   ④ LohnBereich : l'état part de lohnSegmentStart, le clic passe par
-//     lohnSegmentMerken, un lien (tabZiel) ne retient rien.
+//   ④ LohnBereich : l'état d'avant reste (épingles), le segment retenu
+//     s'applique au 1er rendu, l'écriture passe par un effet (pas pendant le rendu).
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
@@ -49,10 +49,10 @@ describe("P32 · lohn:segment_merken", () => {
     expect(() => M.lohnSegmentMerken("buero")).not.toThrow();
     expect(M.lohnSegmentStart(false)).toBe("monat");
   });
-  it("④ LohnBereich : départ, clic, lien", () => {
+  it("④ LohnBereich : l'état d'avant reste, le segment retenu s'applique au 1er rendu, l'écriture passe par un effet", () => {
     const LB = readFileSync("src/modules/lohn/components/LohnBereich.jsx", "utf8");
-    expect(LB).toContain("const [seg, setSegRoh] = useState(() => lohnSegmentStart(nurSuivi)); const setSeg = (x) => { setSegRoh(x); if (!nurSuivi) lohnSegmentMerken(x); };");
-    expect(LB).toContain("if (tabZiel && tabZiel.tab && !nurSuivi) setSegRoh(tabZiel.tab); }");
-    for (const s of ["monat", "verlauf", "nachweis", "buero", "klaerung", "konditionen"]) expect(LB, s).toContain(`onClick={() => setSeg("${s}")}`);
+    expect(LB, "épingle los-r1b-c3 tenue").toContain('const [seg, setSeg] = useState(nurSuivi ? "buero" : "monat");');
+    expect(LB).toContain("const [segStart] = useState(() => lohnSegmentStart(nurSuivi)); const [segGeladen, setSegGeladen] = useState(false); if (!segGeladen) { setSegGeladen(true); if (segStart !== seg) setSeg(segStart); } useEffect(() => { if (!nurSuivi) lohnSegmentMerken(seg); }, [seg, nurSuivi]);");
+    expect(LB, "épingle w3f tenue").toMatch(/if \(tabZiel && tabZiel\.tab && !nurSuivi\) setSeg\(tabZiel\.tab\)/);
   });
 });

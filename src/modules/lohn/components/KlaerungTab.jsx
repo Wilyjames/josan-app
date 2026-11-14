@@ -4,7 +4,7 @@
 //  DEPUIS le cas) → Antwort erhalten → geklärt → für Lohn freigegeben.
 //  Les candidats (Ausfall offen, nicht bestätigt) remontent d'eux-mêmes.
 // ============================================================
-import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { useGeschlosseneMonate } from "../../ln/lnMonatSperre.js";
+import { useMemo, useRef, useState } from "react"; import { useContext } from "react"; import { MonatGeteiltKontext } from "./monatGeteilt.js";   /* P28 */ import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { useGeschlosseneMonate } from "../../ln/lnMonatSperre.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -84,8 +84,8 @@ function Fakt({ k, v, breit }) {
     </div>);
 }
 
-export default function KlaerungTab({ einsaetze, sd, toast, suche, drole, gemeinsamerMonat = null, onMonat = null }) {   // P28 (lohn:monat_geteilt) : AUS = props absentes
-  const [monat, setMonatLokal] = useState(gemeinsamerMonat || monthKey(new Date())); const setMonat = (m) => { setMonatLokal(m); if (onMonat && m) onMonat(m); };   // P28 (16-M1) : le mois vient de LohnBereich et y retourne
+export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
+  const { gemeinsamerMonat = null, onMonat = null } = useContext(MonatGeteiltKontext) || {}; const [monat, setMonatLokal] = useState(gemeinsamerMonat || monthKey(new Date())); const setMonat = (m) => { setMonatLokal(m); if (onMonat && m) onMonat(m); };   // P28 (16-M1, lohn:monat_geteilt) : le mois vient de LohnBereich (contexte) et y retourne ; AUS = {} → le mois d'avant
   const [zeigeErledigte, setZeigeErledigte] = useState(false);
   // Formulaire « Fall anlegen »
   const [fName, setFName] = useState("");

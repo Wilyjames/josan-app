@@ -5,8 +5,8 @@
 //   ① AUS : monatGeteiltProps rend {} — aucun onglet ne reçoit de mois commun
 //     (chaque onglet garde son mois, comme au gel 39) ;
 //   ② EIN : { gemeinsamerMonat, onMonat } ;
-//   ③ LohnBereich tient le mois et le passe (par {...mGeteilt}) à Monat,
-//     Nachweis, Klärung ; chaque onglet part du mois commun et rend son choix.
+//   ③ LohnBereich tient le mois et le pose en CONTEXTE autour des onglets
+//     (Monat, Nachweis, Klärung lisent useContext) ; les balises ne changent pas.
 //  (La part Büro de P28 vient après P23 du couloir LM, sur BueroTab.jsx.)
 //  DONNÉES INVENTÉES.
 // ============================================================
@@ -33,16 +33,15 @@ describe("P28 · lohn:monat_geteilt", () => {
     const set = () => {};
     expect(monatGeteiltProps("2026-09", set)).toEqual({ gemeinsamerMonat: "2026-09", onMonat: set });
   });
-  it("③ LohnBereich passe le mois commun à Monat, Nachweis, Klärung", () => {
+  it("③ LohnBereich pose le contexte du mois commun autour des onglets ; les balises des onglets ne bougent pas", () => {
     expect(LB).toContain("const [lohnMonat, setLohnMonat] = useState(null); const mGeteilt = monatGeteiltProps(lohnMonat, setLohnMonat);");
-    expect(LB).toMatch(/<MonatTab [^\n]*\{\.\.\.mGeteilt\} \/>/);
-    expect(LB).toMatch(/<NachweisTab [^\n]*\{\.\.\.mGeteilt\} \/>/);
-    expect(LB).toMatch(/<KlaerungTab [^\n]*\{\.\.\.mGeteilt\} \/>/);
-    expect(LB).toContain("useState(gemeinsamerMonat || null); useEffect(() => { if (mkGewaehlt && onMonat) onMonat(mkGewaehlt); }, [mkGewaehlt, onMonat]);");
+    expect(LB).toContain('<MonatGeteiltKontext.Provider value={mGeteilt}>{seg === "monat" && <MonatTab ');
+    expect(LB).toContain("</MonatGeteiltKontext.Provider>{/* P28 : fin du contexte du mois commun */}");
+    expect(LB, "épingle r33-e2 tenue").toContain("<NachweisTab einsaetze={einsaetze} sd={sd} ist={ist} toast={toast} suche={suche} befund={befund} sonderfaelle={sonderfaelle} />");
+    expect(LB).toContain("useContext(MonatGeteiltKontext) || {}; const [mkGewaehlt, setMk] = useState(gemeinsamerMonat || null); useEffect(() => { if (mkGewaehlt && onMonat) onMonat(mkGewaehlt); }, [mkGewaehlt, onMonat]);");
     for (const f of ["NachweisTab", "KlaerungTab"]) {
       const s = lies(`src/modules/lohn/components/${f}.jsx`);
-      expect(s, f).toContain("gemeinsamerMonat = null, onMonat = null");
-      expect(s, f).toContain("useState(gemeinsamerMonat || monthKey(new Date())); const setMonat = (m) => { setMonatLokal(m); if (onMonat && m) onMonat(m); };");
+      expect(s, f).toContain("const { gemeinsamerMonat = null, onMonat = null } = useContext(MonatGeteiltKontext) || {}; const [monat, setMonatLokal] = useState(gemeinsamerMonat || monthKey(new Date())); const setMonat = (m) => { setMonatLokal(m); if (onMonat && m) onMonat(m); };");
     }
   });
 });
