@@ -1,0 +1,7 @@
+allumage 38 n°1 · read_from["abwesenheit:aenderung_nach_genehmigung"] · PRODUCTION · M6 · verrou M6.CTRL · feu M4 DECISIONS 17:51Z + confirmation CTRL 182304Z-powf
+18:26:39Z AVANT  : v=null · md5(read_from)=0efcc063f7a68a778ffcbdc3cd40d933
+18:26:40Z UPDATE : update public.app_config set value = value || jsonb_build_object('abwesenheit:aenderung_nach_genehmigung','an') where key='read_from' → v=an
+18:26:42Z APRÈS  : v=an · md5(read_from)=17b4f98e78b9c7333fb4b89d693bd80a
+18:27:07Z err24 production 0,2 h : 0 erreur (2 lignes « info | Hook ran successfully »)
+18:43:21Z err24 production 0,3 h (+16 min) : 0 erreur (3 lignes « info | Hook ran successfully »)
+retour arrière : value - 'abwesenheit:aenderung_nach_genehmigung'
