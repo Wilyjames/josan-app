@@ -2959,7 +2959,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       wort:tt("LÖSCHEN"),okLabel:tt("OK, löschen")}))return;
     const plan=baustellenLoeschplan(data.weeks,{alles:true});
     try{
-      await baustelleSidecarsLoeschen(plan,{wer:account?.email||"Administration",grund:"Gesamte Einsatzplanung entfernt"});
+      await baustelleSidecarsLoeschen(plan,{wer:verlaufAkteur()?.name||DROLE_LABEL[session?.drole]||"Administration",grund:"Gesamte Einsatzplanung entfernt"});   // B10 (14.11) : un NOM, jamais une adresse — `wer` part au Verlauf ET au protocole de suppression que le Datencenter affiche ; meme forme qu a la l.8698
       // Une semaine vide est aussi ecrite pour purger le backend tables/dual ;
       // l'index vide suffit ensuite pour le backend KV.
       const erg=await Promise.allSettled((data.weeks||[]).map(w=>planungRepository.writeWeek(w.tag,{...w,blocks:[]})));const kaputt=erg.filter(r=>r.status==="rejected").length;if(kaputt)toast(tt("Nicht gespeichert")+" — "+kaputt+"/"+erg.length,"err");
@@ -17963,7 +17963,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
         entzogen.forEach(d=>{
           const verloren=Object.keys(SCHREIB_BEREICHE).filter(b=>
             darfSchreiben(b,d,srMatrix)&&!rollenSel.some(r=>darfSchreiben(b,r,srMatrix)));
-          const n=rechtEntzogenNotif({kontoId:ziel.id,name:ziel.name||ziel.email||"",
+          const n=rechtEntzogenNotif({kontoId:ziel.id,name:ziel.name||dispoName(ziel.email,dispoProfiles,null)||"",   // B10/P123 (14.11) : la notification nomme la personne, jamais son adresse (dispoName : nom du profil, puis nom tire de l e-mail, puis « Kollege »)
             drole:DROLE_LABEL[d]||d,
             bereich:verloren.map(b=>(SCHREIB_BEREICHE[b]&&SCHREIB_BEREICHE[b].label)||b).join(", "),
             wer:werAendert});
