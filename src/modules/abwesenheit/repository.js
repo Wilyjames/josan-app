@@ -50,7 +50,7 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js"; import { offenerVorschussGleicherTag } from "./vorschussTag.js";   // AUDIT2-1113 A2-ma-03 (ligne 51 : la l.54 est prêtée au T06 du 37)
 import { torWache } from "../../lib/torwache.js"; import { logEreignis } from "../../lib/verlauf.js"; import { namensSchluessel } from "../../lib/format.js";   // audit ba-16 MA-05
-import { abwesenheitUeberschneidung, abwesenheitDatumFehler, abwesenheitUnentschieden } from "./logic.js";
+import { abwesenheitUeberschneidung, abwesenheitDatumFehler, abwesenheitUnentschieden, auNachreichenFehler, mitAuNachgereicht } from "./logic.js";   // K3-FIX-MA-AU · 02-H1 : la règle de l'AU nachgereicht, lue par la porte ci-dessous
 import { ueberschneidungVerdikt } from "../antraege/logic.js"; import { aenderungAn, aenderungFehler, entscheidFehler } from "./aenderung.js"; import { aenderungSpur } from "./aenderungSpur.js";   // T06 (12.11) : imports sur cette ligne, la porte et ses numéros de ligne ne bougent pas
 /** AUDIT FONCTIONS 09.11 ② : la demande n'existe plus sur l'état frais — le geste ne passe pas, et il le DIT. */
 export const ANTRAG_FEHLT_MELDUNG = "Antrag nicht mehr vorhanden — er wurde inzwischen geändert oder entfernt. Nichts wurde entschieden ; bitte die Liste neu laden."; export const ANTRAG_UEBERHOLT_MELDUNG = "Dieser Antrag wurde inzwischen auf einem anderen Gerät entschieden — nichts wurde geändert ; bitte die Liste neu laden.";   // P025-F7
@@ -188,6 +188,22 @@ const kv = {
       verdikt: null, konflikt: null, antrag: a, antraege: liste, fehlt: false };
   },
 
+  /**
+   * K3-FIX-MA-AU · 02-H1 (Audit 30.10.2026) — LA PORTE DE L'AU NACHGEREICHT.
+   * Le Mitarbeiter (et plus seulement le bureau) dépose la pièce de SA
+   * Krankmeldung. La porte relit l'état frais : la règle (`auNachreichenFehler`)
+   * juge l'Antrag tel qu'il est MAINTENANT, et `mitAuNachgereicht` repart de
+   * la liste fraîche — une AU déjà déposée n'est jamais remplacée.
+   * → { ok, fehler, antrag, antraege }
+   */
+  async auNachreichen({ id, fileId, fname = "", akteur = null, jetzt = null, schreibe } = {}) {
+    const frisch = await frischeListe();
+    const a = frisch.find((x) => x && x.id === id) || null;
+    const fehler = auNachreichenFehler(a, { fileId });
+    if (fehler) return { ok: false, fehler, antrag: a, antraege: frisch };
+    const liste = mitAuNachgereicht(frisch, id, { fileId, fname, akteur, jetzt });
+    return { ok: await durchSchreiber(schreibe, liste), fehler: null, antrag: a, antraege: liste };
+  },
   /**
    * 31.10.2026 · FEHLER 71 (b) — LE MITARBEITER REPREND SA PROPRE DEMANDE.
    * Derriere le schalter `read_from["abwesenheit:selbstrueckzug"] = "an"`.
