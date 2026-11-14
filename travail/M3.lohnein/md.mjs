@@ -25,7 +25,7 @@ L.push("# TRI lohnein — 74 branches m3/ (a→l) · LECTURE SEULE", "",
 "- Aucun nom de personne ni montant (messages de commit nettoyés).", "");
 const synth = [], details = [];
 for (const b of o) {
-  const z = b.zeilen || []; const c = { DEJA: 0, DEJA_R: 0, REPRIS: 0, rien: 0, ersetzt: 0 }; for (const x of z) c[x.art]++;
+  const z = b.zeilen || []; const c = { DEJA: 0, DEJA_R: 0, REPRIS: 0, rien: 0, ersetzt: 0 }; for (const x of z) { if ((x.art === "REPRIS" || x.art.startsWith("DEJA")) && (x.files || []).every((f) => f.startsWith("scripts/"))) x.art = "outil"; } for (const x of z) c[x.art === "outil" ? "rien" : x.art]++;
   const anc = git(["merge-base", "--is-ancestor", "origin/" + b.b, PROD]) !== "" || (() => { try { execFileSync("git", ["merge-base", "--is-ancestor", "origin/" + b.b, PROD], { cwd: REPO }); return true; } catch { return false; } })();
   const bilan = !z.length ? (anc ? "EN PROD (tête ancêtre)" : "aucun commit propre hors prod") : c.REPRIS ? (c.DEJA + c.DEJA_R ? "partiel" : "à reprendre") : c.DEJA + c.DEJA_R ? "tout en prod" : "rien d'app";
   synth.push(`| ${b.datum} | ${b.b} | ${b.tip} | ${z.length} | ${c.DEJA} | ${c.DEJA_R} | ${c.REPRIS} | ${c.rien + c.ersetzt} | ${bilan} |`);
@@ -38,6 +38,7 @@ for (const b of o) {
     const fs = (x.files || []).map(kurz); const fl = fs.slice(0, 4).join(", ") + (fs.length > 4 ? ` (+${fs.length - 4})` : "");
     let v, p;
     if (x.art === "rien") { v = "pas de fonction"; p = `fichiers : ${(x.files || []).slice(0, 5).join(", ")}${(x.files || []).length > 5 ? " …" : ""}`; }
+    else if (x.art === "outil") { v = "pas de fonction"; p = `outil de sonde/banc (scripts/ seulement) : ${(x.files || []).slice(0, 5).join(", ")}`; }
     else if (x.art === "ersetzt") { v = "pas de fonction"; p = "remplacé plus loin dans la branche"; }
     else if (x.art === "DEJA" || x.art === "DEJA_R") { v = x.art === "DEJA" ? "DÉJÀ" : "DÉJÀ (réécrit)"; const f0 = (x.beleg || "").split(/[: ]/)[0]; const bc = f0 ? banc(f0) : null; p = `${x.beleg} · ${x.inP}/${x.tot} identiques${x.inR ? `, ${x.inR} réécrites` : ""}${bc ? ` · banc ${bc}` : " · banc : aucun en PROD ne nomme le fichier"}`; }
     else {
