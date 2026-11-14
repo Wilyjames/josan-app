@@ -23,6 +23,10 @@
 --   du Wochenplan ne trouve plus d'événements par personne (« 0/N », non mesuré).
 -- AUS (standard, clé absente) : retire EXACTEMENT les chemins que la porte AN a
 --   ajoutés (table e7_432970_zusatz) ; un chemin déjà présent avant reste.
+-- v3 SANS DELETE (décision M4 13:20Z, « une migration neuve n'AJOUTE aucun DELETE ») : le retour AUS ne
+--   supprime plus les lignes de e7_432970_zusatz ; il les MARQUE (aufgehoben_am = now(), aufgehoben_von =
+--   auth.uid(), journal log_event « e7.notation_dispo.aufgehoben »). Seules les lignes « aufgehoben_am is null »
+--   comptent ; un nouvel AN ajoute une ligne neuve (index unique sur pfad parmi les lignes ouvertes).
 -- INTERRUPTEUR : app_config.read_from["notation:dispo_zusammenfassung"] = "an".
 --   Le déclencheur trg_95_e7_notation_dispo_schalter (AFTER sur app_config,
 --   key = 'read_from') n'agit que si CET interrupteur change d'état.
@@ -40,9 +44,13 @@
 -- =============================================================================
 
 create table if not exists public.e7_432970_zusatz (
-  pfad jsonb primary key,
-  gesetzt_am timestamptz not null default now()
+  id             bigint generated always as identity primary key,
+  pfad           jsonb not null,
+  gesetzt_am     timestamptz not null default now(),
+  aufgehoben_am  timestamptz,
+  aufgehoben_von uuid
 );
+create unique index if not exists e7_432970_zusatz_offen on public.e7_432970_zusatz (pfad) where aufgehoben_am is null;
 alter table public.e7_432970_zusatz enable row level security;
 revoke all on table public.e7_432970_zusatz from public, anon, authenticated;
 comment on table public.e7_432970_zusatz is
@@ -73,6 +81,7 @@ declare
                              ["stellungnahmen", "*", "schuldfrage", "*", "begruendung"]]';
   v_ohne jsonb;
   v_i    int;
+  v_n    int;
   p      jsonb;
 begin
   if to_regclass('public.app_state_eigen_spec') is null then return; end if;
@@ -92,16 +101,22 @@ begin
     for p in select x from jsonb_array_elements(v_neu) x loop
       if not exists (select 1 from jsonb_array_elements(v_ohne -> v_i -> 'pfade') y where y = p) then
         v_ohne := jsonb_set(v_ohne, array[v_i::text, 'pfade'], (v_ohne -> v_i -> 'pfade') || jsonb_build_array(p));
-        insert into public.e7_432970_zusatz (pfad) values (p) on conflict (pfad) do nothing;
+        insert into public.e7_432970_zusatz (pfad) values (p) on conflict (pfad) where aufgehoben_am is null do nothing;
       end if;
     end loop;
   else
     if v_i is not null then
       v_ohne := jsonb_set(v_ohne, array[v_i::text, 'pfade'], coalesce((
         select jsonb_agg(y order by n) from jsonb_array_elements(v_ohne -> v_i -> 'pfade') with ordinality as u(y, n)
-         where not exists (select 1 from public.e7_432970_zusatz z where z.pfad = u.y)), '[]'::jsonb));
+         where not exists (select 1 from public.e7_432970_zusatz z where z.pfad = u.y and z.aufgehoben_am is null)), '[]'::jsonb));
     end if;
-    delete from public.e7_432970_zusatz;
+    -- v3 : marquer, jamais supprimer
+    update public.e7_432970_zusatz set aufgehoben_am = now(), aufgehoben_von = auth.uid() where aufgehoben_am is null;
+    get diagnostics v_n = row_count;
+    if v_n > 0 then
+      perform public.log_event('e7.notation_dispo.aufgehoben', 'e7_432970_zusatz', null,
+        jsonb_build_object('chemins', v_n, 'von', auth.uid()));
+    end if;
   end if;
   update public.app_state_eigen_spec
      set spec = jsonb_set(spec, '{dispo,ohne}', v_ohne)
