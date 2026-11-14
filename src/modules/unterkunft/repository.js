@@ -34,6 +34,7 @@ import { unterkunftFehler, deckt, tagVorher, kapazitaetsBilanz,
   // porte ne fait que l'appliquer et sonner.
   nachfassLage, nachfassFaelligAm, NACHFASS_STUNDEN, vertragStornoFehler, vertragStorniert, VERTRAG_STORNIERT, zuordnungDoppel, vertraegeImZeitraum, monatsEnde } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js"; import { raeumeBettDoppelt } from "./bettGlocke.js";
+import { schalterAn } from "../../data/backendFlag.js";   // UK-11 : unterkunft:austritt_monat_zu
 // Ordre du 24.10 : la Weg-Toleranz du Tankgeld, lue à la PORTE du module
 // Kraftstoff et injectée dans les Regeln de l'Entscheidung à la lecture —
 // une seule valeur, une seule autorité (voir _entscheidungRegeln.lesen).
@@ -55,6 +56,27 @@ export const UNTERKUNFT_QK = ["unterkunft"];
 /** 03.09.2026, agents (R13) — la borne de debut d'une Belegung, lue comme
  *  partout ailleurs dans le module (jour ISO, sans l'heure). */
 const tagVon = (b) => String((b && b.von) || "").slice(0, 10);
+
+// ------------------------------------------------------------
+//  UK-11 (14.11.2026, décision du propriétaire) — AUSTRITT AVEC UN LIT DANS UN
+//  MOIS CLOS. Avant : le premier mois clos rencontré refusait LE RETRAIT ENTIER
+//  (tout ou rien, TRAIN 5 · porte ⑯), et les lits libérables restaient occupés.
+//  Désormais, sous `read_from["unterkunft:austritt_monat_zu"] = "an"` :
+//  le séjour du mois clos GARDE son lit et part dans `gesperrt` (une cloche le
+//  nomme), les autres lits se libèrent comme avant. AUS : rien ne change.
+// ------------------------------------------------------------
+export const AUSTRITT_MONAT_ZU_SCHALTER = "unterkunft:austritt_monat_zu";
+export const austrittMonatZuAn = () => { try { return schalterAn(AUSTRITT_MONAT_ZU_SCHALTER); } catch { return false; } };
+/** La cloche des lits GARDÉS : un seul envoi, id déterministe (« 5 cloches, aucun doublon », S33). */
+async function ukAustrittGesperrtMelden(maId, gesperrt) {
+  if (!gesperrt.length) return;
+  await melde({ id: `uk-austritt-monat-zu:${maId}`, an: "dispo:unterkunft",
+    typ: "unterkunft_austritt_monat_zu", prioritaet: "wichtig",
+    titel: "Bett bleibt belegt — Monat geschlossen",
+    text: gesperrt.map(({ u, b }) => `${u.name || "—"}${b.bett ? ` · Bett ${b.bett}` : ""}`).join(" · ")
+      + ` — ${gesperrt[0].b.name || maId} wurde aus dem Datencenter entfernt; der Monatsabschluss muss zuerst geöffnet werden.`,
+    ziel: { view: "unterkunft" } });
+}
 
 /** 04.09.2026, constructeur R6 — LE VERROU DU MOIS CLOS, une seule fois.
  *  Modelé sur `korrekturKontext` (durchfuehrung/repository.js l.99-106) :
@@ -871,7 +893,18 @@ const _roh = {
     if (!offen.length) return { belegungen: 0, haeuser: 0 };
     const bisFuer = (b) => (ende < tagVon(b) ? tagVon(b) : ende);
     const kuenftig = (b) => tagVon(b) > ende; // K14 : il n'a pas eu lieu — il se retire (tracé), il ne se raccourcit pas à une nuit fantôme
-    const betroffeneHaeuser = new Set(offen.map((x) => x.u.id)); for (const { b } of offen) for (const m of auszugMonate({ alt: b, ende: kuenftig(b) ? tagVon(b) : bisFuer(b) })) await monatSperrePruefen(m, "Auszug"); if (arguments[3] && arguments[3].nurPruefen) return { belegungen: 0, haeuser: 0, nurGeprueft: offen.length }; // T6-U · cascade ⑯ : `{ nurPruefen }` (4e argument, lu par `arguments` comme la l.66 : la signature l.828 est citée) — même calcul, même verrou, RIEN n'est écrit : la question que la cascade de verwaltung pose avant toute écriture. TRAIN 5 · porte ⑯ : le geste de `freigeben` (l.661), sa porte et son mot — c'est L'APPEL qui manquait ; tous les séjours demandés AVANT toute écriture : tout ou rien
+    // UK-11 : chaque séjour est jugé SEUL. Un mois clos ne refuse plus que LUI (interrupteur AUS : on relance l'erreur, donc tout ou rien comme avant).
+    const gesperrt = [];
+    for (const x of [...offen]) {
+      try { for (const m of auszugMonate({ alt: x.b, ende: kuenftig(x.b) ? tagVon(x.b) : bisFuer(x.b) })) await monatSperrePruefen(m, "Auszug"); }
+      catch (e) {
+        if (!austrittMonatZuAn() || !(e && e.monatGeschlossen)) throw e;   // TRAIN 5 · porte ⑯ : AUS, le refus entier reste
+        gesperrt.push({ ...x, grund: e.message }); offen.splice(offen.indexOf(x), 1);
+      }
+    }
+    if (arguments[3] && arguments[3].nurPruefen) return { belegungen: 0, haeuser: 0, nurGeprueft: offen.length, ...(gesperrt.length ? { gesperrt: gesperrt.length } : {}) }; // T6-U · cascade ⑯ : `{ nurPruefen }` (4e argument, lu par `arguments` comme la l.66 : la signature est citée) — même calcul, même verrou, RIEN n'est écrit : la question que la cascade de verwaltung pose avant toute écriture
+    if (!offen.length) { await ukAustrittGesperrtMelden(maId, gesperrt); return { belegungen: 0, haeuser: 0, gesperrt: gesperrt.length }; }   // UK-11 : tout est gardé — aucune écriture, mais la cloche part
+    const betroffeneHaeuser = new Set(offen.map((x) => x.u.id));
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((u) => (betroffeneHaeuser.has(u.id)
       ? { ...u, belegungen: (u.belegungen || []).filter((b) => !(b && offen.some((o) => o.b === b) && kuenftig(b))).map((b) => ((b && offen.some((o) => o.b === b))
         ? { ...b, bis: bisFuer(b), beendetGrund: "Mitarbeiter entfernt",
@@ -894,7 +927,8 @@ const _roh = {
         + (kuenftig(b) ? ` künftiger Aufenthalt ${tagVon(b)}→${b.bis || "offen"} gestrichen` : ` frei ab ${bisFuer(b)}`)).join(" · ")
         + ` — ${offen[0].b.name || maId} wurde aus dem Datencenter entfernt.`,
       ziel: { view: "unterkunft" } });
-    return { belegungen: offen.length, haeuser: betroffeneHaeuser.size };
+    await ukAustrittGesperrtMelden(maId, gesperrt);   // UK-11 : et la cloche des lits gardés, à côté
+    return { belegungen: offen.length, haeuser: betroffeneHaeuser.size, ...(gesperrt.length ? { gesperrt: gesperrt.length } : {}) };   // UK-11 : `gesperrt` n'apparaît QUE s'il y en a — les épingles d'avant (K14, porte ⑯) lisent la même forme
   },
 };
 
