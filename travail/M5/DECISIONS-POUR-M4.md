@@ -1,4 +1,4 @@
-# DÉCISIONS QUI ATTENDENT M4 — tenu par M5 (ordre M4 …yfex) — 14.11 04:09Z
+# DÉCISIONS QUI ATTENDENT M4 — tenu par M5 (ordre M4 …yfex) — 14.11 04:24Z
 Une ligne par décision : jeton, pris/laissé, prod. Tout le reste, M5 répond lui-même.
 
 | # | depuis | qui demande | quoi | recommandation de M5 | fichier / message |
@@ -6,6 +6,8 @@ Une ligne par décision : jeton, pris/laissé, prod. Tout le reste, M5 répond l
 
 
 | 14 | 20:35Z | M3.paiea39 + M3.lnp3 | CONTRÔLE Urlaub au prorata RENDU (prod 4c2d et 38, même résultat) : (a) aucun prorata entrée/sortie, client ni serveur (banc AD-4 vert) ; lohn:urlaub_anteilig et AD-4 absents partout ; (b) TROUVÉ UN calcul, en AFFICHAGE seul : src/modules/lohn/abwesenheitHinweise.js:81-97 + components/AbwesenheitHinweise.jsx (Lohn-Monat : « Urlaubsanspruch anteilig gekürzt wegen unbezahlter Abwesenheit »), né du QCM B5 du propriétaire (30.10) ; n'écrit rien, ne change aucun solde. paiea39 a le hotfix prêt et attend un OUI | c'est une décision du propriétaire contre une autre (B5 du 30.10 contre « l'app ne réduit rien » du 11.11 et « à enlever » de 20:31Z) : lui poser UNE phrase : « Le Lohn-Monat affiche une réduction du congé pour absence non payée (votre choix B5 du 30.10). On l'enlève aussi ? ». Si oui : hotfix d'affichage (lignes remplacées, banc rouge/vert), sans SQL ; les deux fenêtres divergent sur l'interrupteur (lnp3 : sous AUS car on retire une vue ; paiea39 : retrait direct) → à toi | inbox/M5 …waaw, …s7ff |
+| 66 | 04:09Z | M3.paiea39 (B5) | Demande d'un NUMÉRO de migration neuf pour B5 étape 2 : droit lohn.urlaubkuerzung_entscheiden aussi à la Geschäftsführung (réponse du propriétaire), après 433060 | numéro donné par A.mig (pas par M5) ; A.mig relit | inbox/M5 …qysq |
+| 67 | 04:17Z | M4 → PROPRIÉTAIRE | Marquage « P0 » de la KW47 : M4 attend du propriétaire le COMPTE QUI SIGNE le marquage | à poser / rappeler au propriétaire | inbox/M5 …9txc point 8 |
 
 ## Tranché depuis la dernière version (pour mémoire)
 - AV-02 en double : la prod gagne (M4 …202431). Porteurs : l-audit-mix → s-wagons37b, l-revue-b → s-maplan37, ba-01-ma-propre → a2-ma (proposition de chef-37, « porteurs OK »).
@@ -42,3 +44,4 @@ Une ligne par décision : jeton, pris/laissé, prod. Tout le reste, M5 répond l
 - 03:24Z et tour 03:33Z (M4 …07xw, …klkn) : 433070 POSÉE (staging puis prod, clé éteinte) ; t03 v2 au 39 (432590 dans la file du 39) ; src/lib reste pur : lohn.js et lohnMineurs.js sans backendFlag, ordre T40, D1, D14 ; 433090 à relire par s-droits37 après 433080 ; n°63 chunk-plan d'accord ; n°64 L2 sur « L2 PRÊT » ; n°9 à 03:58Z.
 - Tour 03:45Z (M4 …gr8a) : chunk-plan : épingle r35 ① réécrite déclarée OUI ; wagon 16 au 39 ; D1 reste à M3.paiea39 ; 432590 dans la file du 39 ; n°9 à 03:58Z, sinon n°10 ~04:30Z.
 - Tours 03:58Z et 04:04Z (M4 …6853, …9h4b) : n°9 POSÉ 04:01Z @86cba9abef ; n°65 : exception déclarée pour la seule arête dynamique (s-lib37) ; 433090 jamais allumée avant d8:ohne_zuweisungen ; 6 RÉPONSES DU PROPRIÉTAIRE (KW47 par M4 ; D6 par l'app ; B5 aussi Geschäftsführung ; D8 gemeldet_mitarbeiter_id, ArbZG éteint ; « 2025 » laissé ; lot LOHN-EINSTELLUNGEN : inventaire donné par M5 à M4.r-paie-39).
+- Tour 04:17Z (M4 …9txc) : gf38 = oubli, AU 39 ; D6 concept OUI ; LOHN-EINSTELLUNGEN : inventaire = r-paie-39 seule, concept d'écran = M3.app37 ; 433100 / 433110 à relire ; A8 : clé éteinte jusqu'au rejeu nav vert ; 39 = @e62014b12c, tous fusionnent cette tête.

@@ -15,10 +15,10 @@ perf index @af47370afa, plan-update @05751add35, crédit de connexion @f8f6b0823
 ## DÉPLOIEMENT n°8 : POSÉ EN PROD 02:03Z (14.11) @41551759f5 (rech Storno @e1f61f145c, aucun écran). Vérifié par M5 : 1c3b..4155 = 0 signature, 0 auteur « Claude », 22520/21440/1901. ALLUMÉE 02:05Z : rechnung.register_v5 (staging puis prod ; contrôle du vrai classeur fait EN LOCAL par M4 : 742 lignes = ancien lecteur, 126 Stornos, 0 doublon).
 RÉSERVE rech : l'onglet « 2025 » n'est lu par AUCUN des deux lecteurs (en-têtes non reconnus, sauté en silence) : pas une régression, mais un MANQUE → lot au 39 (M3.rech ; il lui faut les en-têtes seuls de cet onglet, donnés par M4).
 ## DÉPLOIEMENT n°9 : POSÉ EN PROD 04:01Z (14.11) @86cba9abef (lnp3 @51675a6977 + ArbZG @f8205fc7f0 ; migration 432680 : staging 03:59Z, prod 04:00Z ; planung:arbzg_streng reste éteinte). Vérifié par M5 : d1566eb86a..86cba9abef = 34 commits (2 de pose d'auteur M4), 0 signature, 0 auteur « Claude », 22520/21440/1901, 432680 présente.
-## DÉPLOIEMENT n°10 (~04:30Z) — 04:09Z
-Base : 86cba9abef. bande Zentrale m4/hotfix-zentrale-390-1114 @5a94fd196f : BON 03:38Z ; MANQUE le re-rendu nav « défauts vus : 0 » (et le merge de 86cb si un fichier du lot est touché).
-## TRAIN 39 (chef M2.chef-37 ; pose par UN commit de M4) — 03:54Z
-a/train39b-1113 @70a18ba19f : sur la prod d1566eb86a ; part du 39 : 0 auteur « Claude », 0 signature ; 22520/21440/1901 (vérifié 03:54Z). L'histoire porte encore les 31 commits « Claude » du 38 d'origine : pose par commit unique, comme le 38.
+## DÉPLOIEMENT n°10 — 04:24Z
+Base : 86cba9abef. bande Zentrale m4/hotfix-zentrale-390-1114 @8d266b1e65 (tête neuve ; sur 86cb, 0 auteur « Claude », 0 signature, 22520/21440/1901) : MANQUE le re-rendu nav « défauts vus : 0 » + BON sur 8d26. Part seulement avec ce rendu (M4 04:17Z).
+## TRAIN 39 (chef M2.chef-37 ; pose par UN commit de M4) — 04:24Z
+a/train39b-1113 @e62014b12c : contient la prod n°9 @86cba9abef ; lot « 2025 » retiré (revert) ; part du 39 : 0 auteur « Claude », 0 signature ; 22520/21440/1901 (vérifié 04:24Z). Pose par commit unique. AJOUTS M4 04:17Z : gf38 (profil Geschäftsführung, L1-L5 + W3, clé gf:profil_v2 éteinte) = OUBLI du 38, entre au 39 ; wagon 16 ; t03 v2 (nav 328/330, 0 rouge de t03).
 À MONTER (liste M4 03:06Z) : D1, D13, D14, L-D7 v2, D3, D4, D5, D15, E7, B5 étape 1, T31, a3-lib, verw-c, l-revue-b, l-audit-mix, a2-ma-fix, ba-01, t03 v2, design-stamm5, anciens A1-A8, rech 2025, lot H. Puis gel, suite, nav, BON.
 ## TRAIN 38 : EN PROD 03:05Z (14.11) @d1566eb86a
 BON de chef-serveur-2 à 03:02Z sur a/train38-1113 @945914d17c. Migrations : 24/24 en prod 03:02Z → 03:04Z (gardes 6/6, AVANT 0 écart, APRÈS 77 ok / 0 écart, 102 déclencheurs, anon 0). Code : UN commit d'auteur M4 sur la prod 41551759f5. konto_gueltig_sperre_setzen(true) rejouée : 266.
