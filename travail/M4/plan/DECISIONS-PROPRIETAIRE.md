@@ -106,5 +106,5 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
   - (b) seuil 430 → 620 pour les 3 pièces solidaires seulement (.mobbar, --mobbar-raum, .content). Le reste du bloc @media(max-width:430px) ne bouge pas.
   - (c) on retire la place de 72 px quand il n'y a pas d'image. Rien ne change quand l'image existe. .wis-kopf : mesure nav37 avant d'écrire.
 - Captures n°7 et fahrzeug_notiz_eng prouvées : allumage APRÈS la pose du 39, une à la fois, avec le verrou.
-- 12:08Z · n484 paquet-02 (S2 VERLAUF-DOPPELZAEHLUNG-ARCHIV-01) : le porteur est VERLAUF (lot-n484-paquet, verlauf.js). Au gel, la vidange par paquets ne tourne toujours pas (verlauf.js l.653 saute la tranche). « 50 pour 50 » ne prouve donc rien. VERLAUF re-mesure paquet-02 APRÈS son correctif paquet-01, sur sa branche. Si l'écart est clos, il l'écrit avec la preuve. Sinon le banc reste rouge et déclaré. Aucun banc retiré.
-- 12:08Z · E72 : d'accord avec CTRL (DATENCENTER seul porteur des lignes App.jsx 1350/1379/2962).
+- 12:07Z · n484 paquet-02 (S2 VERLAUF-DOPPELZAEHLUNG-ARCHIV-01) : le porteur est VERLAUF (lot-n484-paquet, verlauf.js). Au gel, la vidange par paquets ne tourne toujours pas (verlauf.js l.653 saute la tranche). « 50 pour 50 » ne prouve donc rien. VERLAUF re-mesure paquet-02 APRÈS son correctif paquet-01, sur sa branche. Si l'écart est clos, il l'écrit avec la preuve. Sinon le banc reste rouge et déclaré. Aucun banc retiré.
+- 12:07Z · E72 : d'accord avec CTRL (DATENCENTER seul porteur des lignes App.jsx 1350/1379/2962).
