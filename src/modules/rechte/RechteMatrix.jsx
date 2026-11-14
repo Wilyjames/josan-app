@@ -102,7 +102,7 @@ export function RechteMatrixRollen({ supabase, toast = () => {}, tt = (s) => s, 
       </div>
       <div className="muted" data-anker="rechte.vorschau">
         {`${tt(rolleLabel(rolle))}: ${anzahl} / ${katalog.length} ${tt("Rechte")}`}
-        {!live && " · " + tt("Standard aus dem Code (Server-Tabelle nicht geladen) — Änderungen erst nach dem Laden möglich.")}
+        {!live && " · " + tt("Standard aus dem Code (Server-Tabelle nicht geladen) — Änderungen erst nach dem Laden möglich.")}{rolle === "mitarbeiter" && maSchutzAn() && <span data-anker="rechte.ma-gesperrt">{" · " + tt("Spalte „Mitarbeiter“ gesperrt: nur Rechte, die für Mitarbeiter vorgesehen sind, lassen sich geben. Entziehen geht immer.")}</span>}
       </div>
       <div className="kf-liste ganz">{/* Foto 4 : des <details> nus, triangles collés — chaque groupe devient une carte (kf-item) d'une liste (kf-liste). */}{[...gruppen.entries()].map(([g, liste]) => (
         <div key={g} className="kf-item"><details open={!!suche || nurVorschau}>
@@ -114,7 +114,7 @@ export function RechteMatrixRollen({ supabase, toast = () => {}, tt = (s) => s, 
               return (
                 <li key={e.recht} style={{ display: "flex", gap: 8, alignItems: "flex-start" }}>
                   <input type="checkbox" data-anker={"recht." + e.recht + "." + rolle} checked={an}
-                    disabled={!darf || laeuft === e.recht || (an && gesperrt(e)) || e.recht === "rechte.write"}
+                    disabled={!darf || laeuft === e.recht || (an && gesperrt(e)) || e.recht === "rechte.write" || (!an && maSpalteGesperrt(rolle, e.recht, e))}
                     onChange={(ev) => umschalten(e, ev.target.checked)} style={{ marginTop: 3 }} />
                   <div style={{ minWidth: 0 }}>
                     <div><b>{tt(e.label)}</b> <code className="muted" style={{ fontSize: "0.8em" }}>{e.recht}</code></div>
@@ -159,3 +159,4 @@ export default function RechteMatrix(props) {
 }
 import RechteJeKonto from "./RechteJeKonto.jsx";   // Q6 : imports en bas — les lignes du haut sont citées par numéro
 import { jeKontoAn } from "../../lib/rechte.js";
+import { maSpalteGesperrt, maSchutzAn } from "../../lib/rechteMaSpalte.js";   // A6 (41) : K1-MA-SCHUTZ, colonne Mitarbeiter sous ma:schutz_kontoart — import en bas (lignes citées)
