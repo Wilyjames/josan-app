@@ -1,4 +1,4 @@
-# L5 · résultat de la lecture (M4, 12:06Z) — prod et staging identiques
+# L5 · résultat de la lecture (M4, 12:03Z) — prod et staging identiques
 - ① pg_cron 1.6.4 présent ; job team-anforderung-auto-erinnern actif, */15 (jobid 14 en prod, 19 en staging).
 - ② q3/q4 du fichier : cron.job_run_details n'a PAS de colonne jobname (erreur 42703). Rejoué par jobid : 323 passages sur 7 jours, tous « succeeded » (du 2026-11-11 03:30 au 2026-11-14 12:00), return_message « 1 row ».
   → À corriger dans le fichier : filtrer par jobid (sous-requête sur cron.job), pas par jobname.
