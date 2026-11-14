@@ -363,4 +363,12 @@ ${LAGE} .sx-raster>*{align-self:start}
 ${LAGE} .sx-tun-zeile{padding:12px 16px;gap:12px}
 }
 /* ---- fin ANKER-css-seite-lage ---- */
+/* A7 (défaut ancien, train 39 ; passe écran nav37 visuel-38) — le bloc « Entwurf » de la carte de commande
+   (AuftragKarte) rend une liste libellé · valeur (<dl>) qu'aucune règle ne visait : retrait du navigateur
+   (40 px sur dd), libellé et valeur sur deux lignes. Une ligne par paire, libellé à gauche, valeur à droite,
+   sans retrait ; la valeur peut aller à la ligne. Rien d'autre de la carte ne change. */
+.jab dl{margin:0;display:flex;flex-direction:column;gap:4px}
+.jab dl>div{display:grid;grid-template-columns:minmax(5.5em,max-content) minmax(0,1fr);column-gap:12px}
+.jab dt{margin:0;font-size:var(--fs-sm);color:var(--tx-muted)}
+.jab dd{margin:0;min-width:0;overflow-wrap:break-word;color:var(--tx-body)}
 `;
