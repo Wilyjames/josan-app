@@ -1379,6 +1379,15 @@
    "valeur_ein": "an",
    "fiche": "docs/schalter/datencenter-nur-sichtbare-quellen.md",
    "migration": null
+  },
+  {
+   "quelle": "read_from",
+   "cle": "lohn:buero_ueberlappung_server",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/lohn-buero-ueberlappung-server.md",
+   "migration": "20261113432990_e7_w1d1_buero_ueberlappung_server.sql"
   }
  ]
 }

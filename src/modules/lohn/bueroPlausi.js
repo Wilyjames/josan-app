@@ -26,7 +26,7 @@
 //  Bank fragen dieselbe Stelle.
 // ============================================================
 import { tt } from "../../i18n.js";
-import { netMinutes, grundlohnAm } from "../../lib/lohn.js";
+import { netMinutes, grundlohnAm } from "../../lib/lohn.js"; import { algoOktAn } from "../../lib/lohnSchalter1114.js";
 
 /** Ab hier fragt der Schirm nach (ArbZG § 3 Satz 1: 8 h, verlängerbar auf 10 h). */
 export const BUERO_STUNDEN_RUECKFRAGE = 10;
@@ -40,10 +40,10 @@ const minuten = (hm) => {
 };
 
 /** Die Nettostunden, genau wie `eintragen` sie bildet. */
-export function bueroNetto({ von = "", bis = "", stunden = null } = {}) {
+export function bueroNetto({ von = "", bis = "", stunden = null, datum = null } = {}) {   // P1 P21 (lohn:algo_okt_1114, AUS) : `datum` — die Pausenregel des Tages, wie die Porte
   return stunden != null && stunden !== ""
     ? Math.max(0, +stunden || 0)
-    : Math.round((netMinutes(von, bis) / 60) * 100) / 100;
+    : Math.round((netMinutes(von, bis, algoOktAn() ? (datum || null) : undefined) / 60) * 100) / 100;
 }
 
 /** 11.11.2026 · « 07:00–07:00 » (Beginn = Ende) zählt 0 h (lib/lohn.js#netMinutes, Audit 25.07 —
@@ -77,7 +77,7 @@ export function bueroStundenGrenze(net) {
  *  Rend `[{ code, text }]` — leer = nichts zu fragen. */
 export function bueroRueckfragen({ alt = [], maId, datum, von = "", bis = "", stunden = null, ohneId = null } = {}) {
   const fragen = [];
-  const net = bueroNetto({ von, bis, stunden });
+  const net = bueroNetto({ von, bis, stunden, datum });
   // P052-3 : ce que la porte refusera (0 h, au-delà de la borne) ne se demande pas — le refus vient tout de suite.
   if (!(net > 0) || net > BUERO_STUNDEN_MAX) return [];
   const mitUhr = !(stunden != null && stunden !== "");
