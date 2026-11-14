@@ -363,3 +363,5 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 ## 14:42Z — 41 @0c36344ee6 CONFORME
 - SQL t41 1005e7ff5f (seule 432970, DELETE sweep = 433010/433130, ETAT 181/verlauf 1/0 doublon), DIAG 98b08a5b5b, GF-04 badb93e753+3e076831d8+0c36344ee6 (6 lignes v1 remises au gel, diff = 3, koordination 92/92). 0 trailer.
 - ÉCARTS : A22 renvoyé (conflit P18 train 40 sur befehle.js l.271) → M4/M5 ; E66 147≠145 → DIAG ; t12-etat-cible rouge : 4 clés client entrées AU 41 (6f53e301f2, bc8efdc665) → reco retrait au 41, OUI M4 demandé ; e2-stammdaten (4) → clauses demandées ; porte 40 non cascadée → ASM.
+
+## 14:47Z — E66 145/147 expliqué : 41 a ec6d92d53f sans 6069ba160d (H8 épingles, item 41). Essai 41+6069 : lecteurs 13+1 skip, projektion 14/14, E66 147 sans le banc. Reco 6069ba160d au 41 (ensemble ou aucun) → OUI M4 demandé.
