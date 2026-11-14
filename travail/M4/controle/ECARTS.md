@@ -144,3 +144,8 @@ Une ligne par écart au programme. Gravité : ALERTE (bloque) / ÉCART / À TRAN
 ## Contrôle gel 39 @2e374e8ba3 · 13:04Z — conforme (prouvé)
 - e5aa6faa42 est l'ancêtre. Delta = e1 @192241bef1, 2 fixtures t36. 0 trailer sur e0744362ca..2e374e8ba3, 0 modèle, anteilig 0, cov 13.
 - Reste : kontrollen (DIAG), liens (RAPPELS, après FAKTEN).
+
+## E80 — OUBLI du 38 : migration 20261113432590 (t03 v2, M1.ba-18) · 13:06Z
+- Inscrite « TRAIN 38 » (NUMEROS.md l.126 et règle de pose hors ordre l.133). Absente de la prod 86cba9abef, du gel 2e374e8ba3, du cand40 v2 et de la SQL du 42. Elle n'existe que sur m1/ba-18-t03-v2-1113 @5beb0fe3f2 (crée app_state_ma_uk_probleme_sicht, sème app_state_eigen_spec).
+- Effet : la ligne UK-01 l.38 de kvEigen.js (40) est bloquée (kv-eigen et w4-kv-eigen-adapter ⑥ rougiraient). Le code UK-01 déjà posé n'appelle pas la fonction.
+- Reco CTRL → M4 : réintégration au 40 avec UK-01, par A.mig, en pose hors ordre déclarée. Décision M4 attendue.

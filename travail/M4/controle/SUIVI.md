@@ -667,3 +667,6 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 
 ## 13:05Z
 - M4 13:03Z : SOCLE ne prend pas A16. Correction E79 validée (bloc SQL A.mig sans 433745 + delta client SOCLE). Doublon de clé de plan-a demandé à M5. Coque MA : nav37 compare en local avec la prod 86cba9abef (énoncé périmé → PERF ; sinon rouge de l'item).
+
+## 13:06Z
+- F9 (41) : relu acceptable par a2-droits, mais sans banc du comportement neuf → banc demandé à VERLAUF (travail/M4/lignes/T41/F9/), posé avec F9.
