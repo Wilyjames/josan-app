@@ -375,3 +375,8 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - M5 : P50/P52 rendus (scripts en lecture seule, après quatre yeux) ; clés fahrgemeinschaft:* et ma:meine_meldungen absentes en staging et en prod (vérifié) ; K09.8b clos (l'ordre du 10.11 prime).
 - M3 : rien de neuf ; ma-a/ma-b attendent les shas.
 - err24 0.
+
+## 19:46Z · M4 modérateur
+- notiz_eng fini (+17 min, 0 erreur). n°7 en STAGING à 19:43Z ; sa prod attend la preuve du propriétaire en staging, avec un profil MA.
+- P52 lancé en READ ONLY : 129 pointages à revoir (sorties hors dépôt). P50 attend la tête relue.
+- err24 0.
