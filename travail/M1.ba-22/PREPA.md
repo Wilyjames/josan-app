@@ -46,3 +46,10 @@ Méthode : diff source (base = merge-base avec la prod) appliqué au candidat : 
 - Candidat : MaterialVerfolgung.jsx:1084 `{darfIchSchreiben && <button … data-anker="material-transferieren"` : le bouton est CACHÉ sans le droit (et une 2e fois plus bas, le « ⇄ » de l'écran de rapport).
 - Source r34-material-knopf : garde le bouton VISIBLE, `disabled={transferAus}` + `title={ttTransfer(transferAus)}` (« Nur lesen — Transferieren braucht das Schreibrecht für Material. »), `transferAus = !darfIchSchreiben` sur la ligne de darfIchSchreiben (l.97 au candidat, signature différente : surcharge Stammdaten).
 - Donc : remplacement de 4 lignes + 1 fonction en fin de fichier ; le patch de la source ne s'applique pas tel quel (la garde `darfIchSchreiben &&` n'existait pas à sa base). Banc : rouge d'abord sur « bouton présent et grisé avec motif sans le droit ».
+
+## MT-05, tri de la source (11:01Z) — la branche porte PLUS que l'item
+a/corr-g3-divers-1111 touche 8 fichiers de material. Seules ces trois fonctions sont MT-05 :
+- P064-02, brouillon périmé : repository.js `MIETE_FEHLER.veraltet` (« Der Mietvorgang wurde inzwischen geändert — bitte neu öffnen »), `stand: m.geaendertAm || m.createdAt` dans la fiche ouverte, et le refus `(daten.stand || null) !== (alt.geaendertAm || alt.createdAt || null)` à l'écriture.
+- P064-06, zurücknehmen nomme l'article, et « 1 offener Vorschlag » au singulier : côté écran (MaterialVerfolgung / AktionSheet).
+- MaterialMiete.jsx : le formulaire se montre quand un brouillon s'ouvre (ref + scrollIntoView).
+NE PAS prendre dans ce lot : P034-02 (unité à la pièce, mengeGanzFehler), colonne « Menge » du tableau Miete, gardes « Artikel wurde inzwischen gelöscht » — autres items, autres bancs. À signaler à M5 si personne ne les porte.
