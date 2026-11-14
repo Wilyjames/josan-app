@@ -19,7 +19,7 @@
 import { klickZeile } from "../../gemeinsam/barrierefrei.js"; import { meldeLohnDivergenz } from "../../../lib/sentinelle.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { useWurzelMarke, stFormKette } from "../../gemeinsam/wurzelMarke.js"; import Verbandbuch from "../../arbeitsunfall/components/Verbandbuch.jsx"; import { ARBEITSUNFALL_SCHALTER } from "../../arbeitsunfall/logic.js"; import { schalterAn as t01SchalterAn } from "../../../data/backendFlag.js";   /* T01 (12.11) : Verbandbuch */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { NUR_SUIVI_ROLLEN } from "../rechte.js";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react"; import { useContext } from "react"; import { MonatGeteiltKontext, monatGeteiltProps } from "./monatGeteilt.js"; import { lohnSegmentStart, lohnSegmentMerken } from "../lohnSegmentMerken.js";   // P28 (lohn:monat_geteilt) ; P32 (lohn:segment_merken)
 import { useQuery, useQueryClient } from "@tanstack/react-query"; import LohnPostfach from "./LohnPostfach.jsx"; import { lohnPostfachAn } from "../lohnPostfach.js"; import { readFromKarte, schalterAn } from "../../../data/backendFlag.js"; // M2.reste-non-fait 12.11 : Wortlaut 525 Lohn-Postfach, AUS postfach:lohn (collé)
 import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt } from "../../../i18n.js"; import RechnungsausgangImport from "./RechnungsausgangImport.jsx";   // G1 (Proprietaire 09.11.2026)
 import { clean, euroTausend as euro, fmtH, gleicherName, namensSchluessel, rund2 } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
@@ -388,7 +388,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // L'atterrissage ne bouge pas : le mois courant s'il porte des données,
   // sinon le DERNIER mois qui en porte — jamais un écran vide à l'ouverture.
   // BUGS-947 (S165-1) : derive, pas un effet — le POURQUOI juste apres.
-  const [mkGewaehlt, setMk] = useState(null); const [zielT, setZielT] = useState(null); if (monatZiel && monatZiel.monat && monatZiel.t !== zielT) { setZielT(monatZiel.t); setMk(monatZiel.monat); }   // 27.10.2026 (liste n°5) : un lien qui nomme le mois l'ouvre (« Monat abschließen », la tuile « Lohnsumme ») — ajusté au rendu, pas dans un effet
+  const { gemeinsamerMonat = null, onMonat = null } = useContext(MonatGeteiltKontext) || {}; const [mkGewaehlt, setMk] = useState(gemeinsamerMonat || null); useEffect(() => { if (mkGewaehlt && onMonat) onMonat(mkGewaehlt); }, [mkGewaehlt, onMonat]); /* P28 (16-M1) : le mois commun (contexte de LohnBereich) ; AUS = {} → useState(null) d'avant */ const [zielT, setZielT] = useState(null); if (monatZiel && monatZiel.monat && monatZiel.t !== zielT) { setZielT(monatZiel.t); setMk(monatZiel.monat); }   // 27.10.2026 (liste n°5) : un lien qui nomme le mois l'ouvre (« Monat abschließen », la tuile « Lohnsumme ») — ajusté au rendu, pas dans un effet
   const mk = mkGewaehlt
     || (monateMitDaten.includes(monatJetzt)
       ? monatJetzt
@@ -2640,7 +2640,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
   // LA LISTE EST NOMMÉE ICI ET LUE À CETTE SOURCE par le banc : une liste
   // recopiée dans un test cesse d'être vraie au premier changement.
   const nurSuivi = NUR_SUIVI_ROLLEN.includes(drole);
-  const [seg, setSeg] = useState(nurSuivi ? "buero" : "monat");
+  const [seg, setSeg] = useState(nurSuivi ? "buero" : "monat"); const [segStart] = useState(() => lohnSegmentStart(nurSuivi)); const [segGeladen, setSegGeladen] = useState(false); if (!segGeladen) { setSegGeladen(true); if (segStart !== seg) setSeg(segStart); } useEffect(() => { if (!nurSuivi) lohnSegmentMerken(seg); }, [seg, nurSuivi]); /* P32 (16-K4) : le dernier segment, par appareil — AUS lohn:segment_merken = le défaut d'avant, rien écrit */ const [lohnMonat, setLohnMonat] = useState(null); const mGeteilt = monatGeteiltProps(lohnMonat, setLohnMonat);   // P28 (16-M1) : UN mois pour Monat, Nachweis, Büro, Klärung (contexte) — AUS : {}
   const [zielT, setZielT] = useState(() => Symbol("ungesehen")); const zielJetzt = tabZiel && tabZiel.t; if (zielJetzt !== zielT) { setZielT(zielJetzt); if (tabZiel && tabZiel.tab && !nurSuivi) setSeg(tabZiel.tab); }   // R355 (5) : derselbe Auslöser wie der frühere Effect (`tabZiel.t`), aber beim Rendern angeglichen — kein synchrones setState im Effect (react-hooks/set-state-in-effect)
   // Bloc 11 (mission 48) : « Ajoute une recherche globale par Mitarbeiter
   // dans tout le module Lohn » — UN champ, valable pour TOUS les onglets
@@ -2784,7 +2784,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
           placeholder={tt("Mitarbeiter suchen …")} onChange={(e) => setSuche(e.target.value)}
           title={tt("Gilt in allen Lohn-Bereichen: Monat, Verlauf, Nachweis/AZK, Büro, Abzüge")}/>
       </div>
-      {seg === "monat" && <MonatTab {...gemein} fremdJeWoche={fremdJeWoche} monatZiel={tabZiel && tabZiel.monat ? tabZiel : null} />}
+      <MonatGeteiltKontext.Provider value={mGeteilt}>{seg === "monat" && <MonatTab {...gemein} fremdJeWoche={fremdJeWoche} monatZiel={tabZiel && tabZiel.monat ? tabZiel : null} />}
       {seg === "verlauf" && <VerlaufTab {...gemein} />}
       {/* n°275 : le Stundenzettel reçoit le constat de Durchführung, comme la
           porte de paie. Sans lui il imprimait le PLAN à côté d'un euro calculé
@@ -2801,7 +2801,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
       {seg === "postfach" && !nurSuivi && lohnPostfachAn(readFromKarte()) && <LohnPostfach onSeg={setSeg} />}{seg === "klaerung" && <KlaerungTab einsaetze={einsaetze} sd={sd} toast={toast} suche={suche} drole={drole} />}
       {/* BEFUND LNS-005 : le régime VMA passe par une PORTE gardée — l'onglet
           lui donne donc le profil de la session, comme les boutons d'export. */}
-      {seg === "konditionen" && <KonditionenTab sd={sd} setStammdaten={setStammdaten} kf={kf} toast={toast} drole={drole} goto={goto} />}{seg === "azk" && <AzkEinstellungen sd={sd} toast={toast} drole={drole} />}{seg === "azk" && <AzkModusJeMa sd={sd} setStammdaten={setStammdaten} toast={toast} drole={drole} />}{/* 30.10.2026 · K1-AZK : les réglages de l'AZK, « gültig ab », par le Lohnmanager (porte : lohn/azkEinstellungen.js). */}
+      {seg === "konditionen" && <KonditionenTab sd={sd} setStammdaten={setStammdaten} kf={kf} toast={toast} drole={drole} goto={goto} />}{seg === "azk" && <AzkEinstellungen sd={sd} toast={toast} drole={drole} />}{seg === "azk" && <AzkModusJeMa sd={sd} setStammdaten={setStammdaten} toast={toast} drole={drole} />}{/* 30.10.2026 · K1-AZK : les réglages de l'AZK, « gültig ab », par le Lohnmanager (porte : lohn/azkEinstellungen.js). */}</MonatGeteiltKontext.Provider>{/* P28 : fin du contexte du mois commun */}
     </div>
   );
 }

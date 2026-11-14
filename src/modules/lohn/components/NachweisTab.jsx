@@ -5,7 +5,7 @@
 //  Le solde AZK du mois précédent se saisit UNE fois (la chaîne s'établit
 //  à partir du premier mois tenu ici) et reste mémorisé.
 // ============================================================
-import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { bueroNachweisStundenProTag } from "../buero.js"; import { abschlussRepository as nwAbschluss } from "../../abschluss/repository.js"; import { schalterAn as ntSchalterAn } from "../../../data/backendFlag.js"; export const AZK_VORMONAT_MONAT_ZU_SCHALTER = "lohn:azk_vormonat_monat_zu";   /* L23 (M1.ba-03) : interrupteur AUS — « AZK Vormonat (h) » refuse un mois clos, comme azk.js#korrigieren */
+import { useMemo, useState } from "react"; import { useContext } from "react"; import { MonatGeteiltKontext } from "./monatGeteilt.js";   /* P28 */ import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { bueroNachweisStundenProTag } from "../buero.js"; import { abschlussRepository as nwAbschluss } from "../../abschluss/repository.js"; import { schalterAn as ntSchalterAn } from "../../../data/backendFlag.js"; export const AZK_VORMONAT_MONAT_ZU_SCHALTER = "lohn:azk_vormonat_monat_zu";   /* L23 (M1.ba-03) : interrupteur AUS — « AZK Vormonat (h) » refuse un mois clos, comme azk.js#korrigieren */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // audit2 restes R1 : « 2,5 » ne devient plus « 25 »
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -36,7 +36,7 @@ const fs = (h) => (Math.round((+h || 0) * 100) / 100).toLocaleString("de-DE");
  *  plan : 4 h · 88,00 € contre 7,5 h · 165,00 € pour la même Schicht. */
 export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, befund = null, sonderfaelle = undefined }) {
   const [name, setName] = useState("");
-  const [monat, setMonat] = useState(monthKey(new Date()));
+  const { gemeinsamerMonat = null, onMonat = null } = useContext(MonatGeteiltKontext) || {}; const [monat, setMonatLokal] = useState(gemeinsamerMonat || monthKey(new Date())); const setMonat = (m) => { setMonatLokal(m); if (onMonat && m) onMonat(m); };   // P28 (16-M1, lohn:monat_geteilt) : le mois vient de LohnBereich (contexte) et y retourne ; AUS = {} → le mois d'avant
   // Wortlaut n°143 (09.08) : « un mitarbeiter qui travaille au bureau peut
   // aussi aller au baustelle .. mais dans ce cas il a DEUX nachweis
   // INDÉPENDANTS l'un de l'autre ». Le Büro n'est pas une catégorie d'absence :
