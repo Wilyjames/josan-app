@@ -77,10 +77,10 @@ Bâti le 2026-11-14T09:01Z depuis travail/M4/plan/registre/ (477 lignes) + AJOUT
 | P4 VW-09 | 39+ | M5 | ? | AU TRAIN | candidat e80fdb44ef→0a05ed208b (contrôle CTRL E13) | 2026-11-14T09:16Z | design-stamm-5 : 2 tailles au jeton de taille ; 3 champs Kraftstoff en |
 | P4 VW-10 | 39+ | M5 | ? | AU TRAIN | candidat e80fdb44ef→0a05ed208b (contrôle CTRL E13) | 2026-11-14T09:16Z | Stammdaten A1 : lecture des comptes ratée → pas de toast par-dessus l' |
 | P4 VW-12 | 39+ | M5 | ? | AU TRAIN | candidat e80fdb44ef→0a05ed208b (contrôle CTRL E13) | 2026-11-14T09:16Z | ZahlFeld partagé (Kraftstoff-Einstellungen, WegToleranz, AZK, Büro, Na |
-| P1 P04 | 40 | M3 | M3.t40e5 | PRÉVU | — | — | L-D7 v2 : le Brutto libéré n'est lu qu'avec le droit `lohn.freigabe_br |
-| P1 P05 | 40 | M3 | M3.t40e5 | PRÉVU | — | — | Le Stundenlohn d'un MA retiré se tait au serveur pour qui n'a pas lohn |
-| P1 P06 | 40 | M3 | M3.t40e5 | PRÉVU | — | — | Journaux de clôture en ajout seul (monatsabschluss_verlauf, buero_absc |
-| P1 P07 | 40 | M3 | M3.t40e5 | PRÉVU | — | — | Le Disponent qui a une fiche est jugé comme un Mitarbeiter sur les 6 c |
+| P1 P04 | 40 | M4 | M4.a2-droits | PRÉVU | — | — | L-D7 v2 : le Brutto libéré n'est lu qu'avec le droit `lohn.freigabe_br |
+| P1 P05 | 40 | M4 | M4.a2-droits | PRÉVU | — | — | Le Stundenlohn d'un MA retiré se tait au serveur pour qui n'a pas lohn |
+| P1 P06 | 40 | M4 | M4.a2-droits | PRÉVU | — | — | Journaux de clôture en ajout seul (monatsabschluss_verlauf, buero_absc |
+| P1 P07 | 40 | M4 | M4.a2-droits | PRÉVU | — | — | Le Disponent qui a une fiche est jugé comme un Mitarbeiter sur les 6 c |
 | P1 P08 | 40 | M3 | M3.app37 | PRÉVU | — | — | W1D.1 : le serveur refuse deux lignes Büro qui se chevauchent (même pe |
 | P1 P09 | 40 | M3 | M3.app37 | PRÉVU | — | — | c-lohn2 : Nachweis en état « fehler » si une source manque (L-1), Samm |
 | P1 P10 | 40 | M3 | M3.app37 | PRÉVU | — | — | Le chemin Lohn ne redéplie plus le plan à chaque appel (cache) |
@@ -110,24 +110,24 @@ Bâti le 2026-11-14T09:01Z depuis travail/M4/plan/registre/ (477 lignes) + AJOUT
 | P2 J5 | 40 | M4 | M4.nav37b | AU TRAIN (39, en avance) | m3/tutorial-13-39-1113 @58fdd91534 ; candidat e4e81dda84 | 2026-11-14T09:39Z | Tutoriel : les 13 chapitres qui pointaient vers un élément absent sont |
 | P2 L6 | 40 (déployer l'Edge) | M4 | M4.plan-update | PRÉVU | — | — | Push serveur : le lien profond encode l'id (+ & #) |
 | P3 P18 | 40 | M3 | M3.rech | PRÉVU | — | — | D5 ma-erreichbarkeit + hotfix Schicht mi-5 : « Plan senden » exact par |
-| P3 P19 | 40 | M3 | M3.rech | PRÉVU | — | — | E7 QCM serveur : « Meine Dokumente » (le MA voit ses pièces dans « Mei |
+| P3 P19 | 40 | M5 | M5 C6b (M2.s-droits37) | PRÉVU | — | — | E7 QCM serveur : « Meine Dokumente » (le MA voit ses pièces dans « Mei |
 | P3 P20 | 40 | M3 | M3.rech | PRÉVU | — | — | T05 Heures du MA : « Tag nachmelden », « Reklamieren », « Zeiten bestr |
 | P3 P21 | 40 | M3 | M3.app37 | PRÉVU | — | — | A2-plan-14 « Kästen neu zuordnen » : après un « Kasten duplizieren » f |
 | P3 P22 | 40 | M3 | M3.app37 | PRÉVU | — | — | T51 W1 : pastille Projekt·Los sur le Kasten et facette « Projekt » du  |
 | P3 P23 | 40 | M3 | M3.app37 | PRÉVU | — | — | Plan senden : l'avis d'affectation pointe sur le premier JOUR travaill |
-| P3 P24 | 40 | M3 | M3.lohnein | PRÉVU | — | — | Entscheidungen : « Unvollständig gezählt » nomme la source muette par  |
+| P3 P24 | 40 | M5 | M5 C6b (M2.s-droits37) | PRÉVU | — | — | Entscheidungen : « Unvollständig gezählt » nomme la source muette par  |
 | P3 P25 | 40 | M3 | M3.app37 | PRÉVU | — | — | Schicht ajoutée après l'envoi : le client juge comme le serveur (plus  |
-| P3 P26 | 40 | M3 | M3.app37 | PRÉVU | — | — | HOTFIX-ECRANS bureau lot 3 : champs et petits gestes à 44 px |
+| P3 P26 | 40 | M4 | M4.A11Y-TUTO | PRÉVU | — | — | HOTFIX-ECRANS bureau lot 3 : champs et petits gestes à 44 px |
 | P3 P27 | 40 | M3 | M3.lohnein | PRÉVU | — | — | perf-plan-2 : une lecture de domaine du Verlauf réutilise la lecture e |
-| P3 P28 | 40 | M3 | M3.komm | PRÉVU | — | — | lot j : le rappel WhatsApp nomme la section PARAMETER (et non ZUGRIFF) |
+| P3 P28 | 40 | M4 | M4.RAPPELS | PRÉVU | — | — | lot j : le rappel WhatsApp nomme la section PARAMETER (et non ZUGRIFF) |
 | P3 P29 | 40 | M3 | M3.ma-a | PRÉVU | — | — | Anträge et Tausch : un refus motivé ne se rouvre pas sans motif ; un T |
-| P3 P30 | 40 | M3 | M3.komm | PRÉVU | — | — | Team au téléphone : le geste Retour ferme le fil et reste dans Team |
-| P3 P31 | 40 | M3 | M3.css37b | PRÉVU | — | — | Sonde « 15 fils × 390/820/1440 sans débordement » |
+| P3 P30 | 40 | M4 | M4.RAPPELS | PRÉVU | — | — | Team au téléphone : le geste Retour ferme le fil et reste dans Team |
+| P3 P31 | 40 | M4 | M4.A11Y-TUTO | PRÉVU | — | — | Sonde « 15 fils × 390/820/1440 sans débordement » |
 | P3 P32 | 40 | M3 | M3.app37 | PRÉVU | — | — | Nachweis-Paket : dit la période réellement couverte ; case « alle Woch |
 | P3 P33 | 40 | M3 | M3.ma-b | PRÉVU | — | — | u-app3-e : MA « Tankbelege konnten nicht gelesen werden » au lieu du s |
-| P3 P34 | 40 | M3 | M3.komm | PRÉVU | — | — | Push : le lien profond /?notif=<id> encode l'id (+ & #) |
-| P3 P35 | 40 | M3 | M3.lohnein | PRÉVU | — | — | Fil d'Ariane plus facile à la souris (17,8 → 24 px) |
-| P3 P36 | 40 | M3 | M3.paiea39 | PRÉVU | — | — | « Gemeldet als » à 390 px : équipe du Kasten en 2 colonnes, .nwahl-ref |
+| P3 P34 | 40 | M4 | M4.RAPPELS | PRÉVU | — | — | Push : le lien profond /?notif=<id> encode l'id (+ & #) |
+| P3 P35 | 40 | M4 | M4.A11Y-TUTO | PRÉVU | — | — | Fil d'Ariane plus facile à la souris (17,8 → 24 px) |
+| P3 P36 | 40 | M4 | M4.A11Y-TUTO | PRÉVU | — | — | « Gemeldet als » à 390 px : équipe du Kasten en 2 colonnes, .nwahl-ref |
 | P4 PN-14 | 40 | M5 | ? | PRÉVU | — | — | T51 W1 : pastille Projekt·Los du Kasten et facette « Projekt » du Woch |
 | P4 KS-09 | 40 | M5 | ? | PRÉVU | — | — | u-app3-e : bandeau des lectures en échec (FG, Tankbeleg-Zuordnung) ; l |
 | P4 FZ-06 | 40 | M5 | ? | PRÉVU | — | — | T07 Bußgeld : le conducteur à la date lit l'heure DÉCLARÉE du protocol |
@@ -210,11 +210,11 @@ Bâti le 2026-11-14T09:01Z depuis travail/M4/plan/registre/ (477 lignes) + AJOUT
 | P3 P46 | 41 | M3 | M3.lu | PRÉVU | — | — | Cockpit/Plan (l4c-d1) : puce de présence colorée selon l'état ; suppre |
 | P3 P47 | 41 | M3 | ? | PRÉVU | — | — | qcm-p1 : « offen » en orange au tableau des confirmations ; profil lec |
 | P3 P48 | 41 | M3 | ? | PRÉVU | — | — | Bestätigung : une absence sur un jour FUTUR confirmé met la mission en |
-| P3 P49 | 41 | M3 | M3.paiea39 | PRÉVU | — | — | Cloche « Schicht » sans cible : seulement « Im Plan öffnen » |
+| P3 P49 | 41 | M4 | M4.RAPPELS | PRÉVU | — | — | Cloche « Schicht » sans cible : seulement « Im Plan öffnen » |
 | P3 P50 | 41 | M3 | ? | PRÉVU | — | — | Scripts du plan : notes de case qui changent de semaine (sauvegarde, c |
 | P3 P51 | 41 | M3 | ? | PRÉVU | — | — | Import d'une semaine Dispo sans créer de fiche (option anlegen:false) |
 | P3 P52 | 41 | M3 | M3.lnp3 | PRÉVU | — | — | Verlauf : akteur = la personne (adresseGeaendert, fahrzeug_dokument_an |
-| P3 P53 | 41 | M3 | ? | PRÉVU | — | — | Ancres de test manquantes (Kasten nommer, konto-passwort, ma-profil-fo |
+| P3 P53 | 41 | M5 | M5 C6b (M2.s-droits37) | PRÉVU | — | — | Ancres de test manquantes (Kasten nommer, konto-passwort, ma-profil-fo |
 | P3 P54 | 41 | M3 | M3.app37 | PRÉVU | — | — | Baustelle renommée dans le Wochenplan : coordonnées vérifiées et adres |
 | P3 P55 | 41 | M3 | M3.rech | PRÉVU | — | — | MA-Anträge : « Zurückziehen » d'une demande ouverte ; motif du refus/R |
 | P3 P56 | 41 | M3 | M3.rech | PRÉVU | — | — | AU nachreichen : le MA dépose l'AU de sa Krankmeldung ; cloche « AU ei |
@@ -226,14 +226,14 @@ Bâti le 2026-11-14T09:01Z depuis travail/M4/plan/registre/ (477 lignes) + AJOUT
 | P3 P62 | 41 | M3 | M3.ma-b | PRÉVU | — | — | Retour Android ferme la feuille MA ouverte (Heute-Panel, Einreichen, S |
 | P3 P63 | 41 | M3 | M3.ma-b | PRÉVU | — | — | Team MA : « stellen » du bouton Antrag se retire jusqu'à 389 px |
 | P3 P64 | 41 | M3 | M3.ma-b | PRÉVU | — | — | « Meine Meldungen » en lecture seule dans MEIN FAHRZEUG et MEINE FAHRG |
-| P3 P65 | 41 | M3 | M3.gf38 | PRÉVU | — | — | Arbeitsunfall hors ligne : la déclaration part sans photo et le dit (F |
+| P3 P65 | 41 | M5 | M5 C6b (M2.s-droits37) | PRÉVU | — | — | Arbeitsunfall hors ligne : la déclaration part sans photo et le dit (F |
 | P3 P66 | 41 | M3 | M3.ma-b | PRÉVU | — | — | Abwesenheiten : colonne « Resturlaub » (si droit urlaubverw) ; Krank c |
 | P3 P67 | 41 | M3 | ? | PRÉVU | — | — | Antrag du MA : les cloches partent en un seul lot |
 | P3 P68 | 41 | M3 | ? | PRÉVU | — | — | T05 : cloche au Sakra pour une Ist contestée (patch App.jsx) |
-| P3 P69 | 41 | M3 | M3.komm | PRÉVU | — | — | rev-chat : saisie gardée pendant l'envoi, texte corrigé = nouvel id, f |
-| P3 P70 | 41 | M3 | ? | PRÉVU | — | — | Chat : destinataire en simple id ne fait plus échouer l'envoi ; répara |
-| P3 P71 | 41 | M3 | ? | PRÉVU | — | — | Notifications : faecherBasis ne replie le profil qu'après le préfixe ; |
-| P3 P72 | 41 | M3 | M3.komm | PRÉVU | — | — | Notifications : un objet sans destinataire est refusé (envoi seul) ou  |
+| P3 P69 | 41 | M4 | M4.RAPPELS | PRÉVU | — | — | rev-chat : saisie gardée pendant l'envoi, texte corrigé = nouvel id, f |
+| P3 P70 | 41 | M4 | M4.RAPPELS | PRÉVU | — | — | Chat : destinataire en simple id ne fait plus échouer l'envoi ; répara |
+| P3 P71 | 41 | M4 | M4.RAPPELS | PRÉVU | — | — | Notifications : faecherBasis ne replie le profil qu'après le préfixe ; |
+| P3 P72 | 41 | M4 | M4.RAPPELS | PRÉVU | — | — | Notifications : un objet sans destinataire est refusé (envoi seul) ou  |
 | P3 P73 | 41 | M3 | ? | PRÉVU | — | — | Schwarzes Brett Dispo joignable (BLOQUANT P047-F1, part App.jsx manqua |
 | P3 P74 | 41 | M3 | M3.lnp3 | PRÉVU | — | — | LN-Zeitraum par Baustelle (Tag … frei) ; LN-Vorbereitung et Checkliste |
 | P3 P75 | 41 | M3 | ? | PRÉVU | — | — | qcm-los-l1 : LN signé gelé, nouveaux jours dans un LN de suite, archiv |
@@ -241,14 +241,14 @@ Bâti le 2026-11-14T09:01Z depuis travail/M4/plan/registre/ (477 lignes) + AJOUT
 | P3 P77 | 41 | M3 | ? | PRÉVU | — | — | Kompass : pas de faux « LN ohne Zuordnung » pour une semaine non lue ( |
 | P3 P78 | 41 | M3 | ? | PRÉVU | — | — | LN : accepter deux fois n'avertit pas deux fois le Sakra ; « Sakra ans |
 | P3 P79 | 41 | M3 | M3.lnp3 | PRÉVU | — | — | LN-ORDRE W1–W7, reste non posé (tête unique, 4 groupes, « Prüfen » par |
-| P3 P80 | 41 | M3 | M3.ln-b | PRÉVU | — | — | Dokumente et Audit : versions « gilt » + prédécesseur ; « Dokument arc |
+| P3 P80 | 41 | M4 | M4.DATENCENTER | PRÉVU | — | — | Dokumente et Audit : versions « gilt » + prédécesseur ; « Dokument arc |
 | P3 P81 | 41 | M3 | ? | PRÉVU | — | — | Datencenter : ne lit que les sources des catégories visibles (paie, AU |
-| P3 P82 | 41 | M3 | ? | PRÉVU | — | — | Audit-Mappe : texte T-14 corrigé ; parcours guidé en six pas |
+| P3 P82 | 41 | M4 | M4.DATENCENTER | PRÉVU | — | — | Audit-Mappe : texte T-14 corrigé ; parcours guidé en six pas |
 | P3 P83 | 41 | M3 | M3.ln-b | PRÉVU | — | — | Audit-Mappe : une version nomme la personne, jamais son e-mail (F16) |
-| P3 P84 | 41 | M3 | M3.gf38 | PRÉVU | — | — | QM : contrôle par visite ; file de travail « écarts pas encore évalués |
-| P3 P85 | 41 | M3 | ? | PRÉVU | — | — | Notation : texte de la note objective corrigé ; Krank et storniert ne  |
-| P3 P86 | 41 | M3 | M3.gf38 | PRÉVU | — | — | Audit NK : même mesure / même demande saisie deux fois = pas recréée |
-| P3 P87 | 41 | M3 | M3.css37b | PRÉVU | — | — | Grand écran ≥ 1600/1920/2400 (échelle, Cockpit 8 tuiles) ; tactile (ci |
+| P3 P84 | 41 | M5 | M5 C6b (M2.s-droits37) | PRÉVU | — | — | QM : contrôle par visite ; file de travail « écarts pas encore évalués |
+| P3 P85 | 41 | M5 | M5 C6b (M2.s-droits37) | PRÉVU | — | — | Notation : texte de la note objective corrigé ; Krank et storniert ne  |
+| P3 P86 | 41 | M5 | M5 C6b (M2.s-droits37) | PRÉVU | — | — | Audit NK : même mesure / même demande saisie deux fois = pas recréée |
+| P3 P87 | 41 | M4 | M4.A11Y-TUTO | PRÉVU | — | — | Grand écran ≥ 1600/1920/2400 (échelle, Cockpit 8 tuiles) ; tactile (ci |
 | P3 P88 | 41 | M3 | ? | PRÉVU | — | — | Couleurs : 4 noms de couleurs inexistants remplacés (fonds, traits, su |
 | P4 GF-04 | 40 (avancé, jeton n°1) | M5 | ? | PRÉVU | — | — | gf38 L6 : menu GF (gfNav / gfNavAlle), atterrissage chefin, « gfsteuer |
 | P4 GF-06 | 41 | M5 | ? | PRÉVU | — | — | Période du GF-Cockpit : Monat/Quartal/Jahr avec ‹ ›, archive lue à l'o |
@@ -329,8 +329,8 @@ Bâti le 2026-11-14T09:01Z depuis travail/M4/plan/registre/ (477 lignes) + AJOUT
 | P4 VW-05 | 41 | M5 | ? | PRÉVU | — | — | Verwaltung : clef d'envoi des documents déterministe ; Urlaubskonto re |
 | P4 VW-06 | 41 | M5 | ? | PRÉVU | — | — | Schulung : l'avertissement « avis non envoyé » vient APRÈS le succès ; |
 | P4 VW-18 | 41 | M5 | ? | PRÉVU | — | — | Urlaub au changement d'année : report = reste au 31.12, compte sans po |
-| P1 P47 | 42 | M3 | M3.t40e5 | PRÉVU | — | — | Teamleiter : accès à toute la paie et écriture (4 vues lohn + 5 domain |
-| P1 P48 | 42 | M3 | M3.t40e5 | PRÉVU | — | — | Geschäftsführung dans le droit Urlaub (ordre du propriétaire 14.11) |
+| P1 P47 | 42 | M4 | M4.a2-droits | PRÉVU | — | — | Teamleiter : accès à toute la paie et écriture (4 vues lohn + 5 domain |
+| P1 P48 | 42 | M4 | M4.a2-droits | PRÉVU | — | — | Geschäftsführung dans le droit Urlaub (ordre du propriétaire 14.11) |
 | P1 P49 | 42 | M3 | M3.paiea39 | PRÉVU | — | — | Écran Lohn-Einstellungen : un seul panneau (Zuschläge / ÜZ / VMA / « z |
 | P1 P50 | 42 (rapport) puis 43 (gestes) | M3 | ? | PRÉVU | — | — | E4 : tableau paie prod contre documents (Lohnnachweise) par personne,  |
 | P1 P51 | 42 (geste) | M3 | ? | PRÉVU | — | — | « Lohn ohne Pause » reste : marquer « P0 » les 2 Main KORIDOR de la KW |
@@ -497,7 +497,7 @@ Bâti le 2026-11-14T09:01Z depuis travail/M4/plan/registre/ (477 lignes) + AJOUT
 | AJ R6 | 39 (ajout) | M4 | ? | AU TRAIN | candidat e80fdb44ef→0a05ed208b | 2026-11-14T09:16Z | m4/r-paie-a7-39-1114 (A7 Entwurf) |
 | AJ F4 | 39 (ajout) | M4 | ? | AU TRAIN | candidat e80fdb44ef→0a05ed208b | 2026-11-14T09:16Z | m2/rouges-p4-39-1114 @e0a792aa57 sammler.js |
 | AJ E1-fix | 39 (ajout) | M4 | ? | AU TRAIN | candidat e80fdb44ef→0a05ed208b | 2026-11-14T09:16Z | fix/d15-testkonten-bezug-null @07c3c9c2ff (avant C4) |
-| AJ R1 | 40 (ajout) | M3 | M3 C-CSS | PRÉVU | — | — | magold contraste QR (≠ « R1 ancien » refusé) |
+| AJ R1 | 40 (ajout) | M4 | M4.A11Y-TUTO | PRÉVU | — | — | magold contraste QR (≠ « R1 ancien » refusé) |
 | AJ R2 | 40 (ajout) | M5 | M5 C4 | PRÉVU | — | — | a/g13-demo-1112 |
 | AJ R7 | 40 (ajout) | M4 | M4 VERLAUF | PRÉVU | — | — | patch R24-01 |
 | AJ R8 | 40 (ajout) | M3 | M3 C-MA-b | PRÉVU | — | — | telHref (sim5/essai-cloud-sonnet5) |

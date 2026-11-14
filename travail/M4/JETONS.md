@@ -7,10 +7,10 @@ Règle : une fenêtre à la fois par fichier ; on remplace des lignes, on n'en i
 - backup.js : 1 UK-01 (M5 C8) → 2 P3 P18 part backup.js (M3 plan-b, state:wa_ohne dans BACKUP_KEYS)
 
 ## Train 41 (après les couloirs)
-- App.jsx : 1 J1 (M4 A11Y-TUTO, 9 lignes) → 2 C6+F5 (M4) → 3 C8+C9 (M4) → 4 H5 (M4 PERF) → 5 G5 (M4 SOCLE) → 6 5C-R1 Speicher (M4 VERLAUF) → 7 5C-R2 Monat (M5 C2a) → 8 F1 (M5 C1a) → 9 items M3 « jeton seul » : P68 (rech, après P20) → P45 (plan-a) → P54 (plan-a) → P67 (ma-a) → P53 (gf38) ; P73 et P88 déjà en prod (pas de tour) → 10 items M5 restants → 11 E5 (M4 SOCLE, le plus gros, en dernier)
+- App.jsx : 1 J1 (M4 A11Y-TUTO, 9 lignes) → 2 C6+F5 (M4) → 3 C8+C9 (M4) → 4 H5 (M4 PERF) → 5 G5 (M4 SOCLE) → 6 5C-R1 Speicher (M4 VERLAUF) → 7 5C-R2 Monat (M5 C2a) → 8 F1 (M5 C1a) → 9 items M3 « jeton seul » : P68 (rech, après P20) → P45 (plan-a) → P54 (plan-a) → P67 (ma-a) → P53 (M5 C6b, ex-gf38 ; rééquilibrage 09:59Z) ; P73 et P88 déjà en prod (pas de tour) → 10 items M5 restants → 11 E5 (M4 SOCLE, le plus gros, en dernier)
 - backup.js : 1 F9 (M4) → 2 E5 part backup.js (M4 SOCLE)
 - roles.js : rien au 41 hors GF-04
-- styles.js : P88 (M3 css37b) et tout item CSS demandé, un à la fois
+- styles.js : P88 déjà en prod (pas de tour) ; items CSS (C-CSS passé à M4 A11Y-TUTO), un à la fois
 
 ## Règle générale (M4, 14.11 09:55Z) — appliquée seule par CTRL
 Dans un train : premier PRÊT, premier servi (branche verte sur le gel + liste des lignes). Contraintes fixes : 40 → GF-04 en premier sur App.jsx + roles.js ; 41 → J1 en premier sur App.jsx, E5 en dernier sur App.jsx et backup.js ; 5C-R1 avant 5C-R2 avant F2 ; P68 après P20 ; tout item dont un autre dépend passe avant lui. Plusieurs fichiers à jeton dans un même item : tous les jetons ensemble, ou on attend. roles.js au 41 : autorisé, même règle.
