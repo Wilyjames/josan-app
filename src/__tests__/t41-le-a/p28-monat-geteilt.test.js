@@ -7,7 +7,7 @@
 //   ② EIN : { gemeinsamerMonat, onMonat } ;
 //   ③ LohnBereich tient le mois et le pose en CONTEXTE autour des onglets
 //     (Monat, Nachweis, Klärung lisent useContext) ; les balises ne changent pas.
-//  (La part Büro de P28 vient après P23 du couloir LM, sur BueroTab.jsx.)
+//  Part Büro (BueroTab.jsx) posée après P23 du couloir LM (m3/t41-lm2-1114).
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
@@ -39,7 +39,7 @@ describe("P28 · lohn:monat_geteilt", () => {
     expect(LB).toContain("</MonatGeteiltKontext.Provider>{/* P28 : fin du contexte du mois commun */}");
     expect(LB, "épingle r33-e2 tenue").toContain("<NachweisTab einsaetze={einsaetze} sd={sd} ist={ist} toast={toast} suche={suche} befund={befund} sonderfaelle={sonderfaelle} />");
     expect(LB).toContain("useContext(MonatGeteiltKontext) || {}; const [mkGewaehlt, setMk] = useState(gemeinsamerMonat || null); useEffect(() => { if (mkGewaehlt && onMonat) onMonat(mkGewaehlt); }, [mkGewaehlt, onMonat]);");
-    for (const f of ["NachweisTab", "KlaerungTab"]) {
+    for (const f of ["NachweisTab", "KlaerungTab", "BueroTab"]) {
       const s = lies(`src/modules/lohn/components/${f}.jsx`);
       expect(s, f).toContain("const { gemeinsamerMonat = null, onMonat = null } = useContext(MonatGeteiltKontext) || {}; const [monat, setMonatLokal] = useState(gemeinsamerMonat || monthKey(new Date())); const setMonat = (m) => { setMonatLokal(m); if (onMonat && m) onMonat(m); };");
     }
