@@ -1395,6 +1395,11 @@
       "koerper:kraftstoff_schicht_neu_garde()",
       "trigger:app_state.trg_15u_kraftstoff_schicht_neu",
       "trigger:dokumente_wache_probe.probe_trg_15u_kraftstoff_schicht_neu"
+    ],
+    "20261113432530": [
+      "funktion:app_state_ma_schreib_urteil(p_key text)",
+      "koerper:app_state_ma_schreib_urteil(p_key text)",
+      "koerper:app_state_schreibbar(p_key text)"
     ]
   },
   "jamais": {
