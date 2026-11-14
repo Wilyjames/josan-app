@@ -292,3 +292,6 @@ PROCHAINE ÉTAPE : verrou prod 39 ; ba04 ; FAKTEN ; P49 v4 (paiea39-r).
 - 41 @a8a77b8ead : ba04-8 VERT → le blocage paie est levé. Dernier verrou du générateur kontrollen : la fiche zuruecksetzen, à refaire sans noms (M5).
 - Prod 39 : le build « gel » de nav37 était le candidat 40 (52a0ddf0a8) → toutes ses captures sont rejouées sur fe28c08b14 seul. Pas de verrou.
 - H10 : kit joué (staging, prod), chiffres au bus. P94 serveur au SQL 42.
+
+## 17:13Z — M4 : sicherung-taeglich (signal PERF via CTRL)
+Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en prod le 14.11 vers 04:03Z. Premier passage : 15.11 à 01:17Z. 0 passage aujourd'hui = normal. Tâches cron : 0 échec. À VÉRIFIER le 15.11 après 01:30Z : un passage succeeded + une photo « taeglich » dans public.sicherungen.
