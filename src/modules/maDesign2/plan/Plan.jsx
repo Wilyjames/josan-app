@@ -32,7 +32,7 @@ import { fgDerSchicht } from "../../maHeute/logic.js"; import { schichtVorbei, z
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { avKlasse, mq2StilEinsetzen } from "../stil.js"; import { planChatZiel } from "../../maTeamB1/planChatZiel.js";
 import { Emo } from "../Emo.jsx";
-import ZeitFeld from "../../../components/ZeitFeld.jsx";
+import ZeitFeld from "../../../components/ZeitFeld.jsx"; import { istBisAntwort } from "./istOffen.js";   // AUDIT2-1113 A2-ma-19
 
 /** Le motif d'un bouton désactivé en vue empruntée (title) ; vide sinon. */
 const lesenGrund = (nurLesen) => (nurLesen ? tt(MA_ANSICHT_SPERRWORT) : "");
@@ -710,7 +710,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
               <div className="mx-sd-r" data-anker="mitarbeiter-ist-zeit" data-id={e.id} ref={istRef}>
                 <label className="mx-fld">{tt("von")}<ZeitFeld className="mx-q-zeit" value={von} readOnly={nurLesen} onChange={(ev) => setVon(ev.target.value)} /></label>
                 <label className="mx-fld">{tt("bis")}<ZeitFeld className="mx-q-zeit" value={bis} readOnly={nurLesen} onChange={(ev) => setBis(ev.target.value)} /></label>
-                <button className="mx-mini gold" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => { if (nurLesen) return; Promise.resolve(saveIst(e, dd, von, bis)).then((ok) => { if (ok === false) setIstAuf(true); }).catch((err) => console.warn("[ma] Ist-Zeit", err)); /* P002-8 : refusée (heure illisible, ou la porte rend false), la saisie reste ouverte */ if (istHM(von) && istHM(bis)) setIstAuf(false); }}>{tt("speichern")}</button>
+                <button className="mx-mini gold" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => { if (nurLesen) return; Promise.resolve(saveIst(e, dd, von, bis)).then((ok) => { if (istBisAntwort() && ok !== false && istHM(von) && istHM(bis)) setIstAuf(false); }).catch((err) => console.warn("[ma] Ist-Zeit", err)); /* P002-8 : heure illisible → la saisie reste ouverte. AUDIT2-1113 A2-ma-19 (interrupteur zeiten:ist_offen_bis_antwort) : EIN, elle ne se ferme qu'après la réponse sans refus ; AUS, comme avant (fermée au tap) */ if (!istBisAntwort() && istHM(von) && istHM(bis)) setIstAuf(false); }}>{tt("speichern")}</button>
               </div>
             )}
             {darfLn && geplant ? (

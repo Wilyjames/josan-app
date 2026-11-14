@@ -19,7 +19,7 @@ import { createPortal } from "react-dom";
 import { tt } from "../../i18n.js";
 import { vorlesen, vorlesenStoppen, vorlesenVerfuegbar } from "../assistent/stimme.js";
 import { laufStart, laufSchritt, laufStand, laufWeiter, laufZurueck, beweisErbracht } from "../../lib/tutorial/lauf.js";
-import { escapeVerlaesst, fokusAuf } from "./tasten.js";
+import { escapeVerlaesst, fokusAuf } from "./tasten.js"; import { verborgen, ausserSicht, tippZiel, geduldVorbei } from "./hostGesten.js";
 
 const RAND = 6;            // l'air entre l'élément et le halo, en px
 const WARTEN_MS = 6000;    // au-delà, l'élément est dit absent, pas attendu sans fin
@@ -31,7 +31,7 @@ function elementVon(anker) {
   const alle = document.querySelectorAll('[data-anker="' + String(anker).replace(/"/g, "") + '"]');
   for (const el of alle) {
     const r = el.getBoundingClientRect();
-    if (r.width > 0 && r.height > 0) return el;
+    if (r.width > 0 && r.height > 0 && !verborgen(el)) return el;
   }
   return null;
 }
@@ -85,12 +85,12 @@ export function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLa
   useEffect(() => {
     if (!schritt || fertig) return undefined;
     if (!schritt.anker) return undefined;
-    if (!seitRef.current) seitRef.current = Date.now();
+    seitRef.current = Date.now();   // la patience repart à CHAQUE étape (hostGesten ⑦)
     const messen = () => {
       const el = elementVon(schritt.anker);
       if (!el) {
         setRahmen(null);
-        if (Date.now() - seitRef.current > WARTEN_MS) setFehlt(true);
+        if (geduldVorbei(seitRef.current, Date.now(), WARTEN_MS)) setFehlt(true);
         return;
       }
       if (gerolltRef.current !== el) {
@@ -99,6 +99,7 @@ export function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLa
         try { el.scrollIntoView({ block: gross ? "start" : "center", inline: gross ? "start" : "center", behavior: "instant" }); } catch { el.scrollIntoView(); }
       }
       const r = el.getBoundingClientRect();
+      if (ausserSicht(r, window.innerWidth, window.innerHeight)) gerolltRef.current = null;   // la page a bougé : on le ramène au prochain battement
       setFehlt(false);
       setRahmen((alt) => (alt && Math.abs(alt.x - r.left) < 1 && Math.abs(alt.y - r.top) < 1 && Math.abs(alt.b - r.width) < 1 && Math.abs(alt.h - r.height) < 1
         ? alt : { x: r.left, y: r.top, b: r.width, h: r.height }));
@@ -153,8 +154,7 @@ export function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLa
   //  il fait defiler) sans garder leurs identifiants, et aucun nettoyage ne les coupait. Apres le ✕, ils
   //  continuaient : ils CLIQUAIENT sur l element de l ecran reel, ils ECRIVAIENT dans le champ reel, et
   //  ils appelaient `setLauf` sur un composant parti : un geste de l application fait par un Tutorial ferme.
-  //  Les identifiants vivent donc dans un ref, et une seule fonction les coupe :
-  //  elle est appelee au demontage, et par le ✕ avant de rendre la main.
+  //  Les identifiants vivent donc dans un ref, et une seule fonction les coupe : au demontage, et par le ✕.
   // ------------------------------------------------------------
   const uhrenRef = useRef([]);
   const merkeUhr = useCallback((id) => { uhrenRef.current.push(id); return id; }, []);
@@ -178,7 +178,7 @@ export function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLa
     setModus("zeigt");
     const fertigMachen = () => { setErledigt(true); if (dann) merkeUhr(setTimeout(dann, 700)); else setModus("ruhe"); };
     if (!el || geste === "lesen" || geste === "unterschreiben") { merkeUhr(setTimeout(fertigMachen, 900)); return; }
-    if (geste === "tippen") { merkeUhr(setTimeout(() => { try { el.click(); } catch { /* l'étape suivante dira ce qui manque */ } fertigMachen(); }, 1100)); return; }
+    if (geste === "tippen") { merkeUhr(setTimeout(() => { try { tippZiel(el).click(); } catch { /* l'étape suivante dira ce qui manque */ } fertigMachen(); }, 1100)); return; }
     if (geste === "schreiben") {
       const feld = el.matches("input,textarea") ? el : el.querySelector("input,textarea");
       const text = String(schritt.beispiel || "");

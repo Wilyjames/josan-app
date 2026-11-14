@@ -1077,6 +1077,15 @@
   },
   {
    "quelle": "read_from",
+   "cle": "doku:bautagebuch",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/doku-bautagebuch.md",
+   "migration": "20261113432760_t48_bautagebuch_eintrag.sql"
+  },
+  {
+   "quelle": "read_from",
    "cle": "chantier:foto_eigen",
    "prod": null,
    "staging": null,
@@ -1137,6 +1146,15 @@
    "valeur_ein": "ein",
    "fiche": "docs/schalter/kraftstoff-motiv-pflicht.md",
    "migration": "20261112431330_m2_kraftstoff_motiv_pflicht.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "kraftstoff:anfrage_korrektur",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/kraftstoff-anfrage-korrektur.md",
+   "migration": "20261113432670_hotfix_tank_anfrage_korrektur.sql"
   },
   {
    "quelle": "read_from",
@@ -1317,6 +1335,15 @@
    "valeur_ein": "an",
    "fiche": "docs/schalter/planung-archivierte-woche-gesperrt.md",
    "migration": "20261113432890_a2m_plan_woche_archiv_garde.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "app_state.ma_schreiben_nur_regel",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/app-state-ma-schreiben-nur-regel.md",
+   "migration": "20261113432530_m2_app_state_ma_schreiben_nur_regel.sql"
   }
  ]
 }
