@@ -276,3 +276,9 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 - P04 client 692b665d01 est déjà au 40 (6 fichiers identiques à l'octet). Donc apport net = d830b3ea85 (UK-01 kvEigen) + 07f078f1b2 (épingle).
 - rollen-inventar-wache (rechteSpeicher.js:124) : le correctif m4/t39-rollen-1114 @158a2eebc2 est DANS le gel 1d36fd43c5 → au 40, il doit être vert.
 - Conditions du feu : 432590 acceptée par a2-droits (13:42Z) ; épingle posée ; aucun DELETE neuf. FEU : t40-sql @1a730ccaf1 + P04 apport net (d830b3ea85, 07f078f1b2), un seul assemblage, conflits l.190 et l.229 = UNION.
+
+## 13:56Z
+- a2-droits : 432970 v3 ACCEPTÉE (RELECTURE-432970-v3.md, 381/382). La condition de contenu du feu SQL t41 est remplie. L'ordre dépend de la décision M4 (écart ASM-41-42 de 13:53Z).
+- VERLAUF (lecture seule) : DISPO_ALLOW.chefin passe de 67 à 70 au candidat 41 (gfaufgaben, gfkontrolle, gfsteuerung), par c75ff7fa67 GF-04 roles.js l.223. M4 a DÉCIDÉ à 13:54Z « l.223 retirée » → la ligne déjà posée au 41 doit revenir à celle du gel (nouveau commit, pas de revert de l'historique). ASM-41-42.
+- gate-sweep konfigSetzen : la porte a glissé de la l.677 à la l.682, le registre gate-sweep.json est périmé (pas une porte perdue) → DIAG régénère au 41, après le gel.
+- eventlog-direkt-garde : scripts/dispo/woche-ersetzen-tabellen.mjs (d5f7997080, M3.plan-a) n'est pas classé → porteur M5 (reprise M3) via M4.
