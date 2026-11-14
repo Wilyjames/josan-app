@@ -1603,6 +1603,12 @@
     "20261113433120": [
       "funktion:ist_person_zuordnen(p_version bigint, p_eintraege jsonb)",
       "koerper:ist_person_zuordnen(p_version bigint, p_eintraege jsonb)"
+    ],
+    "20261113433315": [
+      "funktion:lohneinstellungen_garde()",
+      "koerper:lohneinstellungen_garde()",
+      "trigger:app_state.trg_17_lohneinstellungen_garde",
+      "trigger:dokumente_wache_probe.probe_trg_17_lohneinstellungen_garde"
     ]
   },
   "jamais": {
