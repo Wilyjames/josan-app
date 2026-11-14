@@ -110,7 +110,7 @@ describe("le plan : seuls les jours a venir reclament un lit", () => {
   const WOCHE = (lundi, status = "") => ({ monday: lundi, blocks: [{
     titles: { 0: "Speyer Bf", 1: "Speyer Bf" },
     days: { 0: { status }, 1: { status } },
-    pers: [{ perDay: { 0: { gemeldet: "A", abgerechnet: "A" }, 1: { gemeldet: "B", abgerechnet: "B" } } }] }] });
+    pers: [{ perDay: { 0: { gemeldet: "A" }, 1: { gemeldet: "B" } } }] }] });
   const MAS = [{ name: "A", start: "10115 Berlin" }, { name: "B", start: "20095 Hamburg" }];
 
   it("une Schicht passee ne compte pas, une a venir compte", () => {

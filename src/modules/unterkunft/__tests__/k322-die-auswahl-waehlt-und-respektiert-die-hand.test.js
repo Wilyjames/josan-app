@@ -227,8 +227,8 @@ describe("Le tour complet : un plan entre, des candidats sortent", () => {
       titles: { 0: "Musterstadt", 1: "Musterstadt", 2: "Musterstadt", 3: "Musterstadt", 4: "Musterstadt" },
       days: { 0: { uhrzeit: "07:00-16:00" }, 1: { uhrzeit: "07:00-16:00" }, 2: { uhrzeit: "07:00-16:00" },
         3: { uhrzeit: "07:00-16:00" }, 4: { uhrzeit: "07:00-16:00" } },
-      pers: [{ perDay: { 0: { gemeldet: "Anton Muster", abgerechnet: "Anton Muster" }, 1: { gemeldet: "Anton Muster", abgerechnet: "Anton Muster" },
-        2: { gemeldet: "Anton Muster", abgerechnet: "Anton Muster" }, 3: { gemeldet: "Anton Muster", abgerechnet: "Anton Muster" }, 4: { gemeldet: "Anton Muster", abgerechnet: "Anton Muster" } } }],
+      pers: [{ perDay: { 0: { gemeldet: "Anton Muster" }, 1: { gemeldet: "Anton Muster" },
+        2: { gemeldet: "Anton Muster" }, 3: { gemeldet: "Anton Muster" }, 4: { gemeldet: "Anton Muster" } } }],
     }],
   }];
   const MONDE = {
@@ -296,8 +296,8 @@ describe("Une liste qui contient tout le monde ne protège personne", () => {
       titles: { 0: "Musterstadt", 1: "Musterstadt", 2: "Musterstadt", 3: "Musterstadt", 4: "Musterstadt" },
       days: { 0: { uhrzeit: "07:00-16:00" }, 1: { uhrzeit: "07:00-16:00" }, 2: { uhrzeit: "07:00-16:00" },
         3: { uhrzeit: "07:00-16:00" }, 4: { uhrzeit: "07:00-16:00" } },
-      pers: [{ perDay: { 0: { gemeldet: "Anton Muster", abgerechnet: "Anton Muster" }, 1: { gemeldet: "Anton Muster", abgerechnet: "Anton Muster" },
-        2: { gemeldet: "Anton Muster", abgerechnet: "Anton Muster" }, 3: { gemeldet: "Anton Muster", abgerechnet: "Anton Muster" }, 4: { gemeldet: "Anton Muster", abgerechnet: "Anton Muster" } } }],
+      pers: [{ perDay: { 0: { gemeldet: "Anton Muster" }, 1: { gemeldet: "Anton Muster" },
+        2: { gemeldet: "Anton Muster" }, 3: { gemeldet: "Anton Muster" }, 4: { gemeldet: "Anton Muster" } } }],
     }],
   }];
   const monde = (start, extra = {}) => ({
@@ -401,8 +401,8 @@ describe("Un tour qui écarte quelqu'un le nomme, et dit pourquoi", () => {
       titles: { 0: "Musterstadt", 1: "Musterstadt", 2: "Musterstadt", 3: "Musterstadt", 4: "Musterstadt" },
       days: { 0: { uhrzeit: "07:00-16:00" }, 1: { uhrzeit: "07:00-16:00" }, 2: { uhrzeit: "07:00-16:00" },
         3: { uhrzeit: "07:00-16:00" }, 4: { uhrzeit: "07:00-16:00" } },
-      pers: [{ perDay: { 0: { gemeldet: "Anton Muster", abgerechnet: "Anton Muster" }, 1: { gemeldet: "Anton Muster", abgerechnet: "Anton Muster" },
-        2: { gemeldet: "Anton Muster", abgerechnet: "Anton Muster" }, 3: { gemeldet: "Anton Muster", abgerechnet: "Anton Muster" }, 4: { gemeldet: "Anton Muster", abgerechnet: "Anton Muster" } } }],
+      pers: [{ perDay: { 0: { gemeldet: "Anton Muster" }, 1: { gemeldet: "Anton Muster" },
+        2: { gemeldet: "Anton Muster" }, 3: { gemeldet: "Anton Muster" }, 4: { gemeldet: "Anton Muster" } } }],
     }],
   }];
   const monde = (start, baustellenAdr) => ({

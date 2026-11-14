@@ -25,7 +25,7 @@ const kasten = (addr) => ({
   titles: [0, 1, 2, 3, 4, 5, 6].map((d) => (d < 5 ? "ECRAN-TEST" : "")),
   days: [0, 1, 2, 3, 4, 5, 6].map(() => ({ uhrzeit: "07:00-15:30" })),
   addr,
-  pers: [{ perDay: [0, 1, 2, 3, 4, 5, 6].map((d) => (d < 5 ? { gemeldet: "Andrei Popescu", maId: "p-vt2609-m06", abgerechnet: "Andrei Popescu", abMaId: "p-vt2609-m06", funktion: "150 SA" } : {})) }],
+  pers: [{ perDay: [0, 1, 2, 3, 4, 5, 6].map((d) => (d < 5 ? { gemeldet: "Andrei Popescu", maId: "p-vt2609-m06", funktion: "150 SA" } : {})) }],
 });
 const woche = (addr) => ({ tag: "02.11-08.11.26", monday: new Date(2026, 10, 2).toISOString(), blocks: [kasten(addr)] });
 

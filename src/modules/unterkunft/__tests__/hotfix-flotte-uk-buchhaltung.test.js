@@ -53,7 +53,7 @@ describe("HOTFIX-FLOTTE · Buchhaltung Unterkunft", () => {
 const montag = "2026-11-09";   // KW 46
 const woche = (namen, titel = "BS Süd") => ({ monday: montag + "T00:00:00", blocks: [{ addr: "Hauptstr. 1, 12345 Musterstadt",
   titles: Array.from({ length: 7 }, (_, d) => (d < 4 ? titel : "")), days: Array.from({ length: 7 }, () => ({})),
-  pers: namen.map((n) => ({ perDay: Array.from({ length: 7 }, (_, d) => (d < 4 ? { gemeldet: n, abgerechnet: n } : null)) })) }] });
+  pers: namen.map((n) => ({ perDay: Array.from({ length: 7 }, (_, d) => (d < 4 ? { gemeldet: n } : null)) })) }] });
 const MA = [{ id: "m1", name: "MA Eins", start: "Weitweg 5, 99999 Fernstadt" }, { id: "m2", name: "MA Zwei", start: "Weitweg 6, 99999 Fernstadt" }];
 
 describe("HOTFIX-FLOTTE · besoin de la semaine et de la suivante", () => {
