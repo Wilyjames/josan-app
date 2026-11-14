@@ -414,3 +414,8 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
 - REMÈDE 1 : read_from planung:woche_archivieren → « aus », d'abord sur staging, puis en prod. 0 semaine archivée, donc rien de visible n'est perdu. Retour possible : remettre « an ». C'est un UPDATE app_config en prod hors allumage prévu → il faut la PHRASE DU PROPRIÉTAIRE. Demandée à 23:01Z.
 - PAS de retour du front pour l'instant : il enlèverait tout le 40, sans preuve qu'il corrige la cause n°2 (« lent depuis le 39 »).
 - Correctif de code (Promise.all, cache gardé sur null, un getSession par démarrage) → train 41, écrit par VERLAUF et mesuré par PERF.
+
+## 23:02Z · PHRASE DU PROPRIÉTAIRE (UPDATE app_config hors allumage prévu)
+- Le propriétaire, mot pour mot : « Éteindre l'archivage des semaines en prod. C'est le plus rapide, mais c'est un changement de configuration en prod : il me faudra ta phrase claire pour le faire. Eteind »
+- Portée : la seule clé read_from « planung:woche_archivieren » passe à « aus », d'abord sur staging, puis en prod. Rien d'autre.
+- FEU ÉCRIT M4 donné à M6 à 23:02Z. Verrou CTRL exigé. Photo md5 avant et après. Retour en arrière : la même ligne avec « an ».
