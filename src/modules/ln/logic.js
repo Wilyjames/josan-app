@@ -24,6 +24,7 @@ import { weekEinsaetze, buildAbsences, isAbsent } from "../../lib/woche.js";
 import { isSakraFn } from "../../lib/lohn.js";
 import { dayDate, isoDay, montagVonWeekTag } from "../../lib/dates.js";
 import { isX, clean, gleicherName, splitUhrzeit } from "../../lib/format.js";
+import { istStorniert } from "../../lib/istStorniert.js";   // 13.11 · A3-lib-09 : « storniert » se lit plié, comme la paie
 
 /** Clé stable d'un LN dans state:ln (identique au legacy lnKey). */
 export const lnKey = (tag, bi, d) => `${tag}|${bi}|${d}`;
@@ -106,7 +107,7 @@ export function lnFehltFuerMa({ weeks = [], name, heute = new Date(), antraege =
   for (const w of weeks || []) for (const e of weekEinsaetze(w)) {
     if (!gleicherName(e.name, name) || !traegtLn(e.funktion)) continue;   // n°320
     if (abs && isAbsent(abs, e.name, dayDate(w.monday, e.tag))) continue;
-    if (clean(e.status) === "Storniert") continue;   // n°55
+    if (istStorniert(e.status)) continue;   // n°55
     if (e.ln) continue;                              // haken = bearbeitet
     const d = dayDate(w.monday, e.tag); const iso = d ? isoDay(d) : null;
     if (!iso || iso >= heuteIso) continue;           // seul le passé warnt
@@ -120,7 +121,7 @@ export function lnFehltGesamt({ weeks = [], heute = new Date() } = {}) {
   const heuteIso = isoDay(heute);
   const je = new Map(); // weekTag|bi|d -> {baustelle, datum, sakras[]}
   for (const w of weeks || []) for (const e of weekEinsaetze(w)) {
-    if (clean(e.status) === "Storniert" || e.ln) continue;
+    if (istStorniert(e.status) || e.ln) continue;
     const d = dayDate(w.monday, e.tag); const iso = d ? isoDay(d) : null;
     if (!iso || iso >= heuteIso) continue;
     const k = `${w.tag}|${e.block}|${e.tag}`;
@@ -648,4 +649,29 @@ export function lnOffenFuerMa({ data, name, lnState = {}, antraege = null, heute
     .map((e) => ({ weekTag: e.tag, tag: e.d, block: e.bi, key: e.key, datum: e.dd ? isoDay(e.dd) : "",
       baustelle: e.baustelle, funktion: e.funktion, status: e.status, motiv: e.motiv || "" }))
     .sort((a, b) => a.datum.localeCompare(b.datum));
+}
+
+// ============================================================
+//  HOTFIX LN-PAPIER · PHASE 3 (13.11.2026) — LA CLÔTURE LIT LA PÉRIODE.
+//  Le jour d'une Schicht sans Nachweis propre est COUVERT quand un Nachweis
+//  ACCEPTÉ d'un autre jour de la même Baustellenbox porte une période qui
+//  l'englobe (même règle que `deckenderLn`, n°207, mais seulement les états
+//  acceptés : la clôture ne se contente pas d'un dépôt à prüfen). `iso` : le
+//  jour civil (AAAA-MM-JJ), une Date locale ou une chaîne ISO.
+//  Lu par abschluss/logic.js sous AN de `ln:vorbereitet_nur_auf_wunsch` seul.
+// ============================================================
+export function lnTagAkzeptiertGedeckt(lnState, { tag, bi, iso, key } = {}) {
+  if (!lnState || !tag || bi == null || bi === "") return null;
+  const jour = iso instanceof Date ? isoDay(iso) : String(iso || "").trim().slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(jour)) return null;
+  const prefix = `${tag}|${bi}|`;
+  for (const k of Object.keys(lnState)) {
+    if (k === key || !k.startsWith(prefix) || !/^\d+$/.test(k.slice(prefix.length))) continue;
+    const r = lnState[k];
+    if (!r || !LN_AKZEPTIERT_ST.includes(r.st)) continue;
+    const z = r.zeitraum;
+    if (!z || !z.von || !z.bis) continue;
+    if (String(z.von) <= jour && jour <= String(z.bis)) return { key: k, rec: r };
+  }
+  return null;
 }

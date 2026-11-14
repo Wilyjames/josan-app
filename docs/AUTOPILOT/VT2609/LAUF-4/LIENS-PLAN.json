@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-13T21:07:28.017Z",
+ "erzeugtAm": "2026-11-14T01:59:58.003Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -24,12 +24,12 @@
   ]
  },
  "summe": {
-  "liens": 5274,
+  "liens": 5275,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 7980,
   "gestesPorteurs": 5946,
-  "liensOuverts": 5274,
+  "liensOuverts": 5275,
   "liensFermes": 955,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
@@ -37,7 +37,7 @@
   "chaines": 17,
   "portesCiteesInconnues": 53,
   "lectures": 14002,
-  "ancresIntrouvables": 217
+  "ancresIntrouvables": 216
  },
  "parJour": {
   "2026-11-26": {
@@ -41378,6 +41378,7 @@
      "akteur": "fuhrpark",
      "deckt": [
       "lien:fuhrparkRepository.speichern>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
       "lien:fuhrparkRepository.speichern>tabelle:fahrzeuge"
      ]
     },
@@ -41904,6 +41905,7 @@
      "akteur": "gf",
      "deckt": [
       "lien:fuhrparkRepository.speichern>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
       "lien:fuhrparkRepository.speichern>tabelle:fahrzeuge"
      ]
     },
@@ -44355,6 +44357,7 @@
      "akteur": "qm",
      "deckt": [
       "lien:fuhrparkRepository.speichern>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
       "lien:fuhrparkRepository.speichern>tabelle:fahrzeuge"
      ]
     },
@@ -47280,6 +47283,7 @@
      "akteur": "fuhrpark",
      "deckt": [
       "lien:fuhrparkRepository.speichern>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
       "lien:fuhrparkRepository.speichern>tabelle:fahrzeuge"
      ]
     },
@@ -49684,6 +49688,7 @@
     "fuhrparkRepository.loeschen>kv:state:notifv2",
     "fuhrparkRepository.loeschen>lokal:josan.glocke.warteschlange",
     "fuhrparkRepository.speichern>kv:state:fuhrpark",
+    "fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
     "fuhrparkRepository.speichern>tabelle:fahrzeuge",
     "fuhrparkRepository.versicherungLoeschen>kv:state:fuhrpark",
     "fuhrparkRepository.versicherungSpeichern>kv:state:fuhrpark",
@@ -52234,6 +52239,7 @@
      "akteur": "fuhrpark",
      "deckt": [
       "lien:fuhrparkRepository.speichern>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
       "lien:fuhrparkRepository.speichern>tabelle:fahrzeuge"
      ]
     },
@@ -58878,6 +58884,7 @@
      "akteur": "fuhrpark",
      "deckt": [
       "lien:fuhrparkRepository.speichern>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
       "lien:fuhrparkRepository.speichern>tabelle:fahrzeuge"
      ]
     },
@@ -61719,6 +61726,7 @@
     "fuhrparkRepository.protokollWiderrufen>lokal:josan.glocke.warteschlange",
     "fuhrparkRepository.protokollWiderrufen>tabelle:notifications",
     "fuhrparkRepository.speichern>kv:state:fuhrpark",
+    "fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
     "fuhrparkRepository.speichern>tabelle:fahrzeuge",
     "fuhrparkRepository.versicherungLoeschen>kv:state:fuhrpark",
     "fuhrparkRepository.versicherungSpeichern>kv:state:fuhrpark",
@@ -85425,6 +85433,7 @@
      "akteur": "fuhrpark",
      "deckt": [
       "lien:fuhrparkRepository.speichern>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
       "lien:fuhrparkRepository.speichern>tabelle:fahrzeuge"
      ]
     },
@@ -92947,6 +92956,7 @@
     "fuhrparkRepository.protokollAnlegen>lokal:v2:schalter_gemerkt",
     "fuhrparkRepository.protokollAnlegen>tabelle:notifications",
     "fuhrparkRepository.speichern>kv:state:fuhrpark",
+    "fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
     "fuhrparkRepository.speichern>tabelle:fahrzeuge",
     "fuhrparkRepository.versicherungSpeichern>kv:state:fuhrpark",
     "fuhrparkRepository.zuordnen>kv:state:fuhrpark",
@@ -104724,6 +104734,7 @@
      "glied": 7,
      "deckt": [
       "lien:fuhrparkRepository.speichern>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
       "lien:fuhrparkRepository.speichern>tabelle:fahrzeuge"
      ]
     },
@@ -105688,6 +105699,7 @@
     "fuhrparkRepository.protokollAnlegen>lokal:v2:schalter_gemerkt",
     "fuhrparkRepository.protokollAnlegen>tabelle:notifications",
     "fuhrparkRepository.speichern>kv:state:fuhrpark",
+    "fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
     "fuhrparkRepository.speichern>tabelle:fahrzeuge",
     "funktionenRepository.funktionenBestaetigen>kv:app:stammdaten",
     "funktionenRepository.funktionenBestaetigen>kv:state:eventlog",
@@ -110083,6 +110095,7 @@
      "akteur": "kraftstoff",
      "deckt": [
       "lien:fuhrparkRepository.speichern>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
       "lien:fuhrparkRepository.speichern>tabelle:fahrzeuge"
      ]
     },
@@ -112687,6 +112700,7 @@
     "fuhrparkRepository.einstellungenSpeichern>kv:state:fuhrpark",
     "fuhrparkRepository.einstellungenSpeichern>tabelle:app_config",
     "fuhrparkRepository.speichern>kv:state:fuhrpark",
+    "fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
     "fuhrparkRepository.speichern>tabelle:fahrzeuge",
     "funktionenRepository.funktionenBestaetigen>kv:app:stammdaten",
     "funktionenRepository.funktionenBestaetigen>kv:state:eventlog",
@@ -121921,6 +121935,7 @@
     "fuhrparkRepository.protokollAnlegen>lokal:v2:schalter_gemerkt",
     "fuhrparkRepository.protokollAnlegen>tabelle:notifications",
     "fuhrparkRepository.speichern>kv:state:fuhrpark",
+    "fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
     "fuhrparkRepository.speichern>tabelle:fahrzeuge",
     "fuhrparkRepository.zuordnen>kv:state:fuhrpark",
     "fuhrparkRepository.zuordnen>kv:state:notifv2",
@@ -132205,7 +132220,6 @@
     "glocke_lesestand"
    ],
    "parCeQuElleAppelle": [
-    "ansichtenVon",
     "demoPush.set",
     "eigeneId",
     "fehltLesestand",
@@ -132214,7 +132228,8 @@
     "nochGeplant",
     "nsVon",
     "pushBackend",
-    "pushDienst"
+    "pushDienst",
+    "queryClient.invalidateQueries"
    ],
    "liensParCeQuElleAppelle": [
     "abschlussRepository.oeffnen>tabelle:notifications",
@@ -136011,14 +136026,6 @@
    "2026-11-29|lohn|funktion|lohn-klaerung-freigabe-zurueck#v3",
    "2026-11-29|lohn|funktion|lohn-klaerung-freigeben#v3",
    "2026-11-29|lohn|funktion|lohn-klaerung-verwerfen#v3"
-  ],
-  "chefin-rentab-defizit": [
-   "2026-11-26|statistiker|funktion|statistiker-alarme#v3",
-   "2026-11-26|statistiker|funktion|statistiker-eigene-kosten-erfassen#v3",
-   "2026-11-26|statistiker|funktion|statistiker-eigene-kosten-korrigieren#v3",
-   "2026-11-26|statistiker|funktion|statistiker-eigene-kosten-loeschen#v3",
-   "2026-11-26|statistiker|funktion|statistiker-eigene-kosten-wiederherstellen#v3",
-   "2026-11-26|statistiker|funktion|statistiker-pilotage#v3"
   ],
   "data-uw-stand": [
    "2026-12-14|mitarbeiter|unterweisung-lesen|M16#woche3",

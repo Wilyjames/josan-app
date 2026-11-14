@@ -465,14 +465,6 @@
   },
   {
    "quelle": "read_from",
-   "cle": "fuhrpark:fahrzeug_notiz_eng",
-   "prod": null,
-   "staging": null,
-   "fiche": "docs/schalter/fahrzeug-notiz-eng.md",
-   "migration": "20261113432910_a3_fahrzeug_notiz_eng.sql"
-  },
-  {
-   "quelle": "read_from",
    "cle": "glocke:team_alle",
    "prod": null,
    "staging": null,
@@ -1077,15 +1069,6 @@
   },
   {
    "quelle": "read_from",
-   "cle": "doku:bautagebuch",
-   "prod": null,
-   "staging": null,
-   "valeur_ein": "an",
-   "fiche": "docs/schalter/doku-bautagebuch.md",
-   "migration": "20261113432760_t48_bautagebuch_eintrag.sql"
-  },
-  {
-   "quelle": "read_from",
    "cle": "chantier:foto_eigen",
    "prod": null,
    "staging": null,
@@ -1146,15 +1129,6 @@
    "valeur_ein": "ein",
    "fiche": "docs/schalter/kraftstoff-motiv-pflicht.md",
    "migration": "20261112431330_m2_kraftstoff_motiv_pflicht.sql"
-  },
-  {
-   "quelle": "read_from",
-   "cle": "kraftstoff:anfrage_korrektur",
-   "prod": null,
-   "staging": null,
-   "valeur_ein": "ein",
-   "fiche": "docs/schalter/kraftstoff-anfrage-korrektur.md",
-   "migration": "20261113432670_hotfix_tank_anfrage_korrektur.sql"
   },
   {
    "quelle": "read_from",
@@ -1317,6 +1291,50 @@
    "valeur_ein": "an",
    "fiche": "docs/schalter/ma_wochen_index.md",
    "migration": "20261113432580_m2_ma_zellen_index.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fuhrpark:team_sicht",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/fuhrpark-team-sicht.md",
+   "migration": "20261113432740_m2_fzteam_team_fahrzeuge_lesen.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "rechte.je_konto",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/rechte-je-konto.md",
+   "migration": "20261113432720_m2_rechte_je_konto.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fuhrpark:fahrzeug_notiz_eng",
+   "prod": null,
+   "staging": null,
+   "fiche": "docs/schalter/fahrzeug-notiz-eng.md",
+   "migration": "20261113432910_a3_fahrzeug_notiz_eng.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "doku:bautagebuch",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/doku-bautagebuch.md",
+   "migration": "20261113432760_t48_bautagebuch_eintrag.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "kraftstoff:anfrage_korrektur",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "ein",
+   "fiche": "docs/schalter/kraftstoff-anfrage-korrektur.md",
+   "migration": "20261113432670_hotfix_tank_anfrage_korrektur.sql"
   },
   {
    "quelle": "read_from",
