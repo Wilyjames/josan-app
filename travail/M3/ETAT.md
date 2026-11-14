@@ -1,0 +1,20 @@
+# ETAT M3 — programme trains 40–43 (lu par CTRL)
+Base : tête du 39 gelé (commit M4 attendu). Avant le gel : lecture du plan, aucun code.
+
+| fenêtre | couloir | items T40 | items T41 | état | branche@commit | besoin |
+|---|---|---|---|---|---|---|
+| M3.rech | LZ Zeiterfassung | P1 P15 (=P3 P20) | P1 P17, P18, P19, P20, P55, P56, P57, P59 | LECTURE DU PLAN | — | commit du gel |
+| M3.app37 | LM Lohn moteur | P1 P08, P09, P10, P13, P14 (=P3 P32) | P1 P21, P22, P23, P25, P26, P54, P60 | LECTURE DU PLAN | — | commit du gel |
+| M3.lohnein | LE-a verrou + Abschluss | P1 P11, P12, P16 | P1 P24, P27–P35 | LECTURE DU PLAN | — | commit du gel |
+| M3.paiea39 | LE-b B5 + Einstellungen | — | P1 P36, P49 | LECTURE DU PLAN | — | commit du gel |
+| M3.lu | LU Urlaub/Abwesenheit | — | P1 P38, P40, P43, P44, P46, P58, P61 | LECTURE DU PLAN | — | commit du gel |
+| M3.t40e5 | LD droits paie | P1 P04, P05, P06, P07 | P1 P47, P48 | LECTURE DU PLAN | — | commit du gel |
+| M3.plan-a | C-PLAN-a planung/Plansperre/archive | P3 P21, P27 | P3 (part C-PLAN-a) | LECTURE DU PLAN | — | commit du gel |
+| M3.plan-b | C-PLAN-b einsatzsteuerung/bestaetigung | P3 P18, P22, P23, P25 | P3 (part C-PLAN-b) | LECTURE DU PLAN | — | commit du gel |
+| M3.ma-a | C-MA-a Anträge/Abwesenheit MA | P3 P29 | P3 P55–P61 (part) | LECTURE DU PLAN | — | commit du gel |
+| M3.ma-b | C-MA-b coque/Heute/Profil | P3 P33 | P3 P62, P63, P64, P66 | LECTURE DU PLAN | — | commit du gel |
+| M3.komm | C-KOMM | P3 P28, P30, P34 | P3 P49, P69–P72 | LECTURE DU PLAN | — | commit du gel |
+| M3.lnp3 | C-LN-a LN | — | P3 P52 (2), P74–P79 | LECTURE DU PLAN | — | commit du gel |
+| M3.ln-b | C-LN-b Dokumente/Audit/Datencenter | — | P3 P80–P83 | LECTURE DU PLAN | — | commit du gel |
+| M3.gf38 | C-QM | P3 P19, P24 | P3 P65, P84–P86 | LECTURE DU PLAN | — | commit du gel |
+| M3.css37b | C-CSS | P3 P26, P31, P35, P36 | P3 P87 | LECTURE DU PLAN | — | commit du gel |
