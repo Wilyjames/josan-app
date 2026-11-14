@@ -5,7 +5,8 @@
 //  `lohn.urlaubkuerzung_entscheiden`, le mois ouvert. Le serveur juge les deux
 //  dernières à nouveau (migration B5). Un refus s'écrit (`zugriff_verweigert`).
 // ============================================================
-import { sGet, sSet, sSeriell } from "../../lib/storage.js";
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
 import { logEreignis, zugriffVerweigert } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -28,18 +29,16 @@ async function gardes({ drole, monat, porte }) {
 
 const neuLaden = () => { try { queryClient.invalidateQueries({ queryKey: URLAUB_KUERZUNG_QK }); } catch { /* hors React */ } };
 
-export const urlaubKuerzungRepository = {
+const _roh = {
   async liste() { const s = await sGet(URLAUB_KUERZUNG_KEY, {}); return s && typeof s === "object" && !Array.isArray(s) ? s : {}; },
 
   /** { maId, name, jahr, monat, vorschlag, entscheidung: "anwenden"|"nicht", tage, grund, anspruch, drole, akteur } */
   async entscheiden(a) {
     await gardes({ drole: a.drole, monat: a.monat, porte: "urlaubkuerzung_entscheiden" });
-    const neu = await sSeriell(URLAUB_KUERZUNG_KEY, async () => {
-      const s = await this.liste();
-      const n = kuerzungEintragen(s, { ...a, von: a.akteur || a.drole });
-      await sSet(URLAUB_KUERZUNG_KEY, n);
-      return n[kuerzungSchluessel(a.maId, a.jahr)];
-    });
+    const s = await _roh.liste();
+    const n = kuerzungEintragen(s, { ...a, von: a.akteur || a.drole });
+    await sSet(URLAUB_KUERZUNG_KEY, n);
+    const neu = n[kuerzungSchluessel(a.maId, a.jahr)];
     logEreignis({ domaene: "lohn", aktion: "urlaubkuerzung_entschieden", ref: { mitarbeiter: neu.name },
       details: { maId: neu.maId, jahr: neu.jahr, monat: neu.monat, entscheidung: neu.entscheidung, tage: neu.tage, vorschlag: neu.vorschlag, grund: neu.grund },
       nachher: JSON.stringify({ entscheidung: neu.entscheidung, tage: neu.tage }) }).catch(() => {});
@@ -50,12 +49,10 @@ export const urlaubKuerzungRepository = {
   /** { maId, jahr, monat, grund, drole, akteur } — tant que le mois est ouvert. */
   async zuruecknehmen(a) {
     await gardes({ drole: a.drole, monat: a.monat, porte: "urlaubkuerzung_zuruecknehmen" });
-    const alt = await sSeriell(URLAUB_KUERZUNG_KEY, async () => {
-      const s = await this.liste();
-      const n = kuerzungZuruecknehmen(s, { ...a, von: a.akteur || a.drole });
-      await sSet(URLAUB_KUERZUNG_KEY, n);
-      return n[kuerzungSchluessel(a.maId, a.jahr)];
-    });
+    const s = await _roh.liste();
+    const n = kuerzungZuruecknehmen(s, { ...a, von: a.akteur || a.drole });
+    await sSet(URLAUB_KUERZUNG_KEY, n);
+    const alt = n[kuerzungSchluessel(a.maId, a.jahr)];
     logEreignis({ domaene: "lohn", aktion: "urlaubkuerzung_zurueckgenommen", ref: { mitarbeiter: alt.name },
       details: { maId: alt.maId, jahr: alt.jahr, monat: a.monat, grund: clean(a.grund) },
       vorher: JSON.stringify({ entscheidung: alt.entscheidung, tage: alt.tage }), nachher: JSON.stringify({ status: "zurueckgenommen" }) }).catch(() => {});
@@ -63,3 +60,8 @@ export const urlaubKuerzungRepository = {
     return alt;
   },
 };
+
+// Écritures SÉRIALISÉES sur la clé (comme lohn/repository.js) ; le domaine d'écriture `lohn`
+// est déclaré ici, là où la matrice du code le lit (_matrix-aus-dem-code.js ①) — c'est le même
+// que la schreibmatrix de la migration 20261113433060. Les gardes ci-dessus restent les juges.
+export const urlaubKuerzungRepository = seriellesRepository(URLAUB_KUERZUNG_KEY, _roh, { nurLesen: ["liste"], wache: torWache("lohn") });

@@ -17,7 +17,7 @@ const zahl = (x) => (x == null ? "—" : String(x).replace(".", ","));
 const datum = (iso) => String(iso || "").slice(0, 10).split("-").reverse().join(".");
 export const KUERZUNG_VORSCHLAG_TEXT = "Vorschlag: Urlaubsanspruch kürzen wegen unbezahlter Abwesenheit";
 
-export default function UrlaubKuerzungEntscheidung({ k, maId, monat, drole, akteur = null, toast = null, store: storeProp = null }) {
+export default function UrlaubKuerzungEntscheidung({ k = {}, maId, monat, drole, akteur = null, toast = null, store: storeProp = null }) {
   const jahr = Number(String(monat || "").slice(0, 4));
   const q = useQuery({ queryKey: URLAUB_KUERZUNG_QK, queryFn: () => urlaubKuerzungRepository.liste(), enabled: storeProp == null });
   const store = storeProp != null ? storeProp : (q.data || {});
@@ -31,6 +31,7 @@ export default function UrlaubKuerzungEntscheidung({ k, maId, monat, drole, akte
     try { await fn(); setGrund(""); } catch (err) { melde(tt(String((err && err.message) || err)), "err"); } finally { setLaeuft(false); }
   };
   const basis = { maId, name: k.name, jahr, monat, drole, akteur, anspruch: k.anspruch };
+  if (!k || !k.name) return null;   // sans proposition (props absentes) : rien à peindre
   if (e) {
     return (
       <div data-anker="lohn-urlaub-kuerzung-entschieden" data-id={k.name}>

@@ -752,7 +752,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // 09.11.2026 · G1 (Proprietaire : « Lohn/Büro importe le Rechnungsausgang chaque mois ») : `lohn/RechnungsausgangImport`
       // rend `null` sans `setRechnreg` ou sans le droit rechnung.register.import — le sac de ce banc n'a ni l'un ni l'autre.
       // Il PEINT nourri (profil Lohn, registre) : modules/lohn/__tests__/g1-rechnungsausgang-import ④.
-      "lohn/RechnungsausgangImport", "lohn/FuhrparkAbzuegeTeil", /* T07 (13.11.2026, M1.ba-22) : `if (!an) return null` (lohn/components/FuhrparkAbzuegeTeil.jsx) — interrupteur fuhrpark:bussgeld_abzug AUS = l'écran Lohnabzüge d'aujourd'hui, à l'identique ; il PEINT sous EIN (banc t07-1112). */
+      "lohn/RechnungsausgangImport", "lohn/UrlaubKuerzungEntscheidung", /* B5 (13.11.2026, M3.paiea39) : `if (!k || !k.name) return null` — sans proposition rien à peindre ; peint nourri : modules/lohn/__tests__/b5-entscheidung ③ */ "lohn/FuhrparkAbzuegeTeil", /* T07 (13.11.2026, M1.ba-22) : `if (!an) return null` (lohn/components/FuhrparkAbzuegeTeil.jsx) — interrupteur fuhrpark:bussgeld_abzug AUS = l'écran Lohnabzüge d'aujourd'hui, à l'identique ; il PEINT sous EIN (banc t07-1112). */
       // 10.11.2026 · HOTFIX Ablehnung (Proprietaire : « rattraper une Schicht abgelehnt, avec Grund ») : `bestaetigung/AblehnungKorrigieren`
       // rend `null` sans Schicht dont le statut courant est « abgelehnt » — le sac de ce banc n'en a pas. Il PEINT nourri :
       // modules/bestaetigung/__tests__/hotfix-1011-ablehnung-korrigieren.
