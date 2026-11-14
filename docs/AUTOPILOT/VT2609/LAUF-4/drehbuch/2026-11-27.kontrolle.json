@@ -19,7 +19,7 @@
     "neu": {
      "id": "krank-df-lauf4-m10-2711",
      "typ": "krank",
-     "name": "Tobias Reim",
+     "name": "Mitarbeiter 10",
      "maId": "m10",
      "von": "2026-11-27",
      "bis": "2026-11-27",
@@ -28,7 +28,7 @@
      "detail": "Durchführung: Krank gemeldet — zu klären (Baustelle VT2609-B01 Frankfurt)"
     },
     "schreibe": "direkt",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -147,7 +147,7 @@
     "spielbar": false,
     "motif": "aucun écran pour le chemin direkt : le constat « nicht durchgeführt, krank » de la Durchführung (durchfuehrung/repository.js setzen) appelle krankAusDurchfuehrung (src/modules/abwesenheit/ausDurchfuehrung.js:35) ; la saisie de l'écran passe par la même porte avec setAntraege (App.jsx telErfassen)"
    },
-   "text": "Petra Sommer : une absence dans state:antraege (Krankmeldung, Urlaub…) déposée par la porte de saisie : relecture fraîche, refus d'une période mal formée ou en chevauchement, puis écriture. Depuis R3.2 F9 (27.10.2026) la porte tient aussi la plume elle-même (`schreibe: \"direkt\"`, écrivain direktSchreiber l.81) pour la Krankmeldung « zu klären » née d'un constat de Durchführung, qui n'a pas d'écran (abwesenheitTor.erfassen), passage du geste"
+   "text": "Verwaltung : une absence dans state:antraege (Krankmeldung, Urlaub…) déposée par la porte de saisie : relecture fraîche, refus d'une période mal formée ou en chevauchement, puis écriture. Depuis R3.2 F9 (27.10.2026) la porte tient aussi la plume elle-même (`schreibe: \"direkt\"`, écrivain direktSchreiber l.81) pour la Krankmeldung « zu klären » née d'un constat de Durchführung, qui n'a pas d'écran (abwesenheitTor.erfassen), passage du geste"
   },
   {
    "id": "2026-11-27|statistiker|falscher-akteur|abwesenheitTor.erfassen#kontrolle",
@@ -165,7 +165,7 @@
     "neu": {
      "id": "krank-df-lauf4-m10-2711",
      "typ": "krank",
-     "name": "Tobias Reim",
+     "name": "Mitarbeiter 10",
      "maId": "m10",
      "von": "2026-11-27",
      "bis": "2026-11-27",
@@ -174,7 +174,7 @@
      "detail": "Durchführung: Krank gemeldet — zu klären (Baustelle VT2609-B01 Frankfurt)"
     },
     "schreibe": "direkt",
-    "akteur": "Jonas Reuter",
+    "akteur": "Statistik",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -218,7 +218,7 @@
     "spielbar": false,
     "motif": "aucun écran pour le chemin direkt : le constat « nicht durchgeführt, krank » de la Durchführung (durchfuehrung/repository.js setzen) appelle krankAusDurchfuehrung (src/modules/abwesenheit/ausDurchfuehrung.js:35) ; la saisie de l'écran passe par la même porte avec setAntraege (App.jsx telErfassen)"
    },
-   "text": "Jonas Reuter (sans le droit) tente abwesenheitTor.erfassen : refus, l'action est absente de son écran",
+   "text": "Statistik (sans le droit) tente abwesenheitTor.erfassen : refus, l'action est absente de son écran",
    "nach": [
     "2026-11-27|verwaltung|passage|abwesenheitTor.erfassen#kontrolle"
    ],
@@ -246,7 +246,7 @@
     "neu": {
      "id": "krank-df-lauf4-m10-2711-b",
      "typ": "krank",
-     "name": "Tobias Reim",
+     "name": "Mitarbeiter 10",
      "maId": "m10",
      "von": "2026-11-27",
      "bis": "2026-11-27",
@@ -255,7 +255,7 @@
      "detail": "second onglet"
     },
     "schreibe": "direkt",
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-27|verwaltung|passage|abwesenheitTor.erfassen#kontrolle"
     }
@@ -311,7 +311,7 @@
     "spielbar": false,
     "motif": "aucun écran pour le chemin direkt : le constat « nicht durchgeführt, krank » de la Durchführung (durchfuehrung/repository.js setzen) appelle krankAusDurchfuehrung (src/modules/abwesenheit/ausDurchfuehrung.js:35) ; la saisie de l'écran passe par la même porte avec setAntraege (App.jsx telErfassen)"
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit abwesenheitTor.erfassen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit abwesenheitTor.erfassen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "nach": [
     "2026-11-27|verwaltung|passage|abwesenheitTor.erfassen#kontrolle"
    ]
@@ -659,7 +659,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente sonstigeAntraegeRepository.tauschKollegeAntwort : refus, l'action est absente de son écran",
+   "text": "Statistik (sans le droit) tente sonstigeAntraegeRepository.tauschKollegeAntwort : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "ma:antr",
     "anker": [
@@ -976,7 +976,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : une case de la matrice des distances (state:distanzmatrix : art, von, nach vers km, quelle, lage, am), corrigée à la main avec son motif (distanzRepository.setzen), passage du geste",
+   "text": "Einsatzleitung : une case de la matrice des distances (state:distanzmatrix : art, von, nach vers km, quelle, lage, am), corrigée à la main avec son motif (distanzRepository.setzen), passage du geste",
    "rezept": {
     "schirm": "plan",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche distanzRepository.setzen : ansicht « plan », chemin « Wochenplan › Entfernungs-Matrix › ✎ Entfernung korrigieren »"
@@ -1060,7 +1060,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente distanzRepository.setzen : refus, l'action est visible et refusée",
+   "text": "Statistik (sans le droit) tente distanzRepository.setzen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "plan",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche distanzRepository.setzen : ansicht « plan », chemin « Wochenplan › Entfernungs-Matrix › ✎ Entfernung korrigieren »"
@@ -1165,7 +1165,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit distanzRepository.setzen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit distanzRepository.setzen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "plan",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche distanzRepository.setzen : ansicht « plan », chemin « Wochenplan › Entfernungs-Matrix › ✎ Entfernung korrigieren »"
@@ -1334,7 +1334,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : un paquet de cases de la matrice des distances en une seule écriture (le runner géo, le semis) ; rend le nombre de cases écrites (distanzRepository.setzenViele), passage du geste",
+   "text": "Einsatzleitung : un paquet de cases de la matrice des distances en une seule écriture (le runner géo, le semis) ; rend le nombre de cases écrites (distanzRepository.setzenViele), passage du geste",
    "rezept": {
     "schirm": "plan",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche distanzRepository.setzenViele : ansicht « plan », chemin « Wochenplan › Entfernungs-Matrix (GeoLauf) › Strecken berechnen »"
@@ -1431,7 +1431,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente distanzRepository.setzenViele : refus, l'action est visible et refusée",
+   "text": "Statistik (sans le droit) tente distanzRepository.setzenViele : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "plan",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche distanzRepository.setzenViele : ansicht « plan », chemin « Wochenplan › Entfernungs-Matrix (GeoLauf) › Strecken berechnen »"
@@ -1539,7 +1539,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit distanzRepository.setzenViele depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit distanzRepository.setzenViele depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "plan",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche distanzRepository.setzenViele : ansicht « plan », chemin « Wochenplan › Entfernungs-Matrix (GeoLauf) › Strecken berechnen »"
@@ -1564,9 +1564,9 @@
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27 (m14 + m07 + m15)}",
     "person": {
      "maId": "m07",
-     "name": "Kamil Nowak"
+     "name": "Mitarbeiter 7"
     },
-    "akteur": "Kamil Nowak",
+    "akteur": "Mitarbeiter 7",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -1725,9 +1725,9 @@
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27 (m14 + m07 + m15)}",
     "person": {
      "maId": "m07",
-     "name": "Kamil Nowak"
+     "name": "Mitarbeiter 7"
     },
-    "akteur": "Kamil Nowak",
+    "akteur": "Mitarbeiter 7",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -1777,7 +1777,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente fahrgemeinschaftenRepository.empfangBestaetigen : refus, l'action est absente de son écran",
+   "text": "Statistik (sans le droit) tente fahrgemeinschaftenRepository.empfangBestaetigen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "ma:profil",
     "anker": [
@@ -1815,9 +1815,9 @@
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27}",
     "person": {
      "maId": "m15",
-     "name": "Burak Şahin"
+     "name": "Mitarbeiter 15"
     },
-    "akteur": "Burak Şahin",
+    "akteur": "Mitarbeiter 15",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-27|mitarbeiter|passage|fahrgemeinschaftenRepository.empfangBestaetigen#kontrolle"
     }
@@ -1910,7 +1910,7 @@
    "torOrt": "src/modules/fuhrpark/repository.js:1727",
    "eingabe": {
     "maId": "m10",
-    "maName": "Tobias Reim",
+    "maName": "Mitarbeiter 10",
     "grund": "",
     "fahrzeugId": null,
     "basis": {
@@ -1987,7 +1987,7 @@
    "torOrt": "src/modules/fuhrpark/repository.js:1727",
    "eingabe": {
     "maId": "m10",
-    "maName": "Tobias Reim",
+    "maName": "Mitarbeiter 10",
     "grund": "LAUF 4, essai : Ersatzfahrzeug für Montag, Baustelle B02 Mannheim",
     "fahrzeugId": null,
     "basis": {
@@ -2134,7 +2134,7 @@
    "torOrt": "src/modules/fuhrpark/repository.js:1727",
    "eingabe": {
     "maId": "m10",
-    "maName": "Tobias Reim",
+    "maName": "Mitarbeiter 10",
     "grund": "LAUF 4, essai : Ersatzfahrzeug für Montag, Baustelle B02 Mannheim",
     "fahrzeugId": null,
     "basis": {
@@ -2186,7 +2186,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente fuhrparkRepository.fahrzeugAnfrageStellen : refus, l'action est absente de son écran",
+   "text": "Statistik (sans le droit) tente fuhrparkRepository.fahrzeugAnfrageStellen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "ma:profil",
     "anker": [
@@ -2223,7 +2223,7 @@
    "torOrt": "src/modules/fuhrpark/repository.js:1727",
    "eingabe": {
     "maId": "m02",
-    "maName": "Emre Kaya",
+    "maName": "Mitarbeiter 2",
     "grund": "LAUF 4, essai : Fahrzeug für die Fahrt nach Darmstadt",
     "fahrzeugId": null,
     "_zweitesOnglet": {
@@ -2237,7 +2237,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1223"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1240"
      },
      {
       "was": "état final",
@@ -2274,7 +2274,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1223"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1240"
      },
      "endzustand": "les deux Anfragen (m10 et m02) sont offen dans state:fuhrpark ; la seconde, rejouée sur l'état frais, s'ajoute ; deux lignes fahrzeug_anfrage_gestellt"
     }
@@ -2320,7 +2320,7 @@
    "eingabe": {
     "fahrzeugId": "vt2609-fz-05",
     "maId": "m01",
-    "maName": "Jonas Weber",
+    "maName": "Mitarbeiter 1",
     "beschreibung": "LAUF 4, essai : Reifendruck-Warnung leuchtet, Fahrzeug steht am Parkplatz B05",
     "fotoId": null,
     "basis": {
@@ -2399,7 +2399,7 @@
    "eingabe": {
     "fahrzeugId": "vt2609-fz-05",
     "maId": "m01",
-    "maName": "Jonas Weber",
+    "maName": "Mitarbeiter 1",
     "beschreibung": "LAUF 4, essai : Reifendruck-Warnung leuchtet, Fahrzeug steht am Parkplatz B05",
     "fotoId": null,
     "basis": {
@@ -2554,7 +2554,7 @@
    "eingabe": {
     "fahrzeugId": "vt2609-fz-05",
     "maId": "m01",
-    "maName": "Jonas Weber",
+    "maName": "Mitarbeiter 1",
     "beschreibung": "LAUF 4, essai : Reifendruck-Warnung leuchtet, Fahrzeug steht am Parkplatz B05",
     "fotoId": null,
     "basis": {
@@ -2606,7 +2606,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente fuhrparkRepository.panneMelden : refus, l'action est absente de son écran",
+   "text": "Statistik (sans le droit) tente fuhrparkRepository.panneMelden : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "ma:profil",
     "anker": [
@@ -2644,7 +2644,7 @@
    "eingabe": {
     "fahrzeugId": "vt2609-fz-05",
     "maId": "m01",
-    "maName": "Jonas Weber",
+    "maName": "Mitarbeiter 1",
     "beschreibung": "LAUF 4, essai : Motorkontrollleuchte an",
     "fotoId": null,
     "_zweitesOnglet": {
@@ -2658,7 +2658,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1493"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1510"
      },
      {
       "was": "état final",
@@ -2695,7 +2695,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1493"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1510"
      },
      "endzustand": "les deux pannes (Reifendruck, Motorkontrollleuchte) sont au dossier du véhicule, chacune en panneStatus gemeldet : la seconde écriture, rejouée sur l'état frais, s'ajoute ; deux lignes panne_gemeldet"
     }
@@ -2872,7 +2872,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : la Rückmeldung de l'Abteilung visée (status gemeldet, gemeldetAm/Von/Notiz) sur un Ziel. Suppose le Ziel vt2609-ziel-einsatzleiter-01 (rolle einsatzleiter, gesetztVon teamleiter, status offen, posé avant par zielSpeichern avec cet id) (koordinationRepository.zielRueckmelden), passage du geste",
+   "text": "Einsatzleitung : la Rückmeldung de l'Abteilung visée (status gemeldet, gemeldetAm/Von/Notiz) sur un Ziel. Suppose le Ziel vt2609-ziel-einsatzleiter-01 (rolle einsatzleiter, gesetztVon teamleiter, status offen, posé avant par zielSpeichern avec cet id) (koordinationRepository.zielRueckmelden), passage du geste",
    "rezept": {
     "schirm": "todos",
     "anker": [
@@ -2949,7 +2949,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Sabine Krug (sans le droit) tente koordinationRepository.zielRueckmelden : refus, l'action est visible et refusée",
+   "text": "Lohnbuchhaltung (sans le droit) tente koordinationRepository.zielRueckmelden : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "todos",
     "anker": [
@@ -3054,7 +3054,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, second onglet ouvert avant le passage, écrit koordinationRepository.zielRueckmelden depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Einsatzleitung, second onglet ouvert avant le passage, écrit koordinationRepository.zielRueckmelden depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "todos",
     "anker": [
@@ -3084,7 +3084,7 @@
    "eingabe": {
     "id": "<id du Ziel « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
     "status": "erreicht",
-    "wer": "Marco Lenz",
+    "wer": "Teamleitung",
     "rolle": "teamleiter",
     "basis": {
      "art": "rest",
@@ -3211,7 +3211,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz : le verdict du poseur sur un Ziel (offen, unzureichend, erreicht, verfehlt) avec entschiedenAm/Von et la première atteinte erreichtAm. Suppose le Ziel vt2609-ziel-einsatzleiter-01 gemeldet par l'Einsatzleitung (zielRueckmelden), gesetztVon teamleiter (koordinationRepository.zielStatus), passage du geste",
+   "text": "Teamleitung : le verdict du poseur sur un Ziel (offen, unzureichend, erreicht, verfehlt) avec entschiedenAm/Von et la première atteinte erreichtAm. Suppose le Ziel vt2609-ziel-einsatzleiter-01 gemeldet par l'Einsatzleitung (zielRueckmelden), gesetztVon teamleiter (koordinationRepository.zielStatus), passage du geste",
    "rezept": {
     "schirm": "ziele",
     "anker": [
@@ -3240,7 +3240,7 @@
    "eingabe": {
     "id": "<id du Ziel « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
     "status": "erreicht",
-    "wer": "Marek Wolf",
+    "wer": "Einsatzleitung",
     "rolle": "einsatzleiter",
     "basis": {
      "art": "rest",
@@ -3291,7 +3291,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf (sans le droit) tente koordinationRepository.zielStatus : refus, l'action est absente de son écran",
+   "text": "Einsatzleitung (sans le droit) tente koordinationRepository.zielStatus : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "ziele",
     "anker": [
@@ -3330,7 +3330,7 @@
    "eingabe": {
     "id": "<id du Ziel « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
     "status": "verfehlt",
-    "wer": "Bettina Rau",
+    "wer": "Geschäftsführung",
     "rolle": "chefin",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-27|teamleiter|passage|koordinationRepository.zielStatus#kontrolle"
@@ -3395,7 +3395,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz, second onglet ouvert avant le passage, écrit koordinationRepository.zielStatus depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Teamleitung, second onglet ouvert avant le passage, écrit koordinationRepository.zielStatus depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "ziele",
     "anker": [
@@ -3654,7 +3654,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente kraftstoffRepository.belegEinreichen : refus, l'action est absente de son écran",
+   "text": "Statistik (sans le droit) tente kraftstoffRepository.belegEinreichen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "ma:antr",
     "anker": [
@@ -4019,7 +4019,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente kraftstoffRepository.belegErgaenzen : refus, l'action est absente de son écran",
+   "text": "Statistik (sans le droit) tente kraftstoffRepository.belegErgaenzen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "ma:antr",
     "anker": [
@@ -4155,7 +4155,7 @@
     "anfrageId": "{anfrageId}",
     "maId": "m13",
     "grund": "",
-    "akteur": "Piotr Zieliński",
+    "akteur": "Mitarbeiter 13",
     "karte": {
      "kraftstoff:ma_nachtraeglich": "ein"
     },
@@ -4231,7 +4231,7 @@
     "anfrageId": "{anfrageId}",
     "maId": "m13",
     "grund": "Quittung an der Tankstelle nicht mitgenommen",
-    "akteur": "Piotr Zieliński",
+    "akteur": "Mitarbeiter 13",
     "karte": {
      "kraftstoff:ma_nachtraeglich": "ein"
     },
@@ -4377,7 +4377,7 @@
     "anfrageId": "{anfrageId}",
     "maId": "m13",
     "grund": "Quittung an der Tankstelle nicht mitgenommen",
-    "akteur": "Piotr Zieliński",
+    "akteur": "Mitarbeiter 13",
     "karte": {
      "kraftstoff:ma_nachtraeglich": "ein"
     },
@@ -4430,7 +4430,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente maNachtraeglichRepository.belegVerlustMelden : refus, l'action est absente de son écran",
+   "text": "Statistik (sans le droit) tente maNachtraeglichRepository.belegVerlustMelden : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "ma:antr",
     "ankerVorschlag": [
@@ -4465,7 +4465,7 @@
     "anfrageId": "{anfrageId}",
     "maId": "m13",
     "grund": "zweites Fenster",
-    "akteur": "Piotr Zieliński",
+    "akteur": "Mitarbeiter 13",
     "karte": {
      "kraftstoff:ma_nachtraeglich": "ein"
     },
@@ -4557,7 +4557,7 @@
    "tor": "backup.adminProtokolleLoeschen",
    "torOrt": "src/lib/backup.js:1327",
    "eingabe": {
-    "wer": "Wilfrid Nya",
+    "wer": "Inhaber",
     "grund": ""
    },
    "erwartet": {
@@ -4598,7 +4598,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya tente backup.adminProtokolleLoeschen sans motif : refus (l'effacement définitif des journaux : state:eventlog, state:eventlog_archiv, TOUTES les tranches de jour de l'archive (clause 480) avec leur compteur remis à zéro, et l'audit du matériel (state:material.audit). Ce qui SURVIT, et c'est décidé : l'audit des remises à zéro (state:admin_reset_audit, Q48 du 02.09), auquel ce geste ajoute sa propre entrée, et une ligne de Verlauf qui devient la PREMIÈRE du journal neuf. Les Stammdaten, les réglages et la planification ne sont pas touchés.)",
+   "text": "Inhaber tente backup.adminProtokolleLoeschen sans motif : refus (l'effacement définitif des journaux : state:eventlog, state:eventlog_archiv, TOUTES les tranches de jour de l'archive (clause 480) avec leur compteur remis à zéro, et l'audit du matériel (state:material.audit). Ce qui SURVIT, et c'est décidé : l'audit des remises à zéro (state:admin_reset_audit, Q48 du 02.09), auquel ce geste ajoute sa propre entrée, et une ligne de Verlauf qui devient la PREMIÈRE du journal neuf. Les Stammdaten, les réglages et la planification ne sont pas touchés.)",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -4623,7 +4623,7 @@
    "tor": "backup.adminProtokolleLoeschen",
    "torOrt": "src/lib/backup.js:1327",
    "eingabe": {
-    "wer": "Wilfrid Nya",
+    "wer": "Inhaber",
     "grund": "Protokolle der Aufbauwoche geleert: der Probelauf beginnt mit einem frischen Journal"
    },
    "erwartet": {
@@ -4741,7 +4741,7 @@
     "spielbar": false,
     "motif": "porte destructrice : l'essai d'écran est retardé en séance finale (2027-01-07), pour ne pas détruire le monde partagé en mi-parcours ; voir 2027-01-07|master|passage-ecran-final|backup.adminProtokolleLoeschen#kontrolle"
    },
-   "text": "Wilfrid Nya : l'effacement définitif des journaux : state:eventlog, state:eventlog_archiv, TOUTES les tranches de jour de l'archive (clause 480) avec leur compteur remis à zéro, et l'audit du matériel (state:material.audit). Ce qui SURVIT, et c'est décidé : l'audit des remises à zéro (state:admin_reset_audit, Q48 du 02.09), auquel ce geste ajoute sa propre entrée, et une ligne de Verlauf qui devient la PREMIÈRE du journal neuf. Les Stammdaten, les réglages et la planification ne sont pas touchés. (backup.adminProtokolleLoeschen), passage du geste",
+   "text": "Inhaber : l'effacement définitif des journaux : state:eventlog, state:eventlog_archiv, TOUTES les tranches de jour de l'archive (clause 480) avec leur compteur remis à zéro, et l'audit du matériel (state:material.audit). Ce qui SURVIT, et c'est décidé : l'audit des remises à zéro (state:admin_reset_audit, Q48 du 02.09), auquel ce geste ajoute sa propre entrée, et une ligne de Verlauf qui devient la PREMIÈRE du journal neuf. Les Stammdaten, les réglages et la planification ne sont pas touchés. (backup.adminProtokolleLoeschen), passage du geste",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -4769,7 +4769,7 @@
    "tor": "backup.adminProtokolleLoeschen",
    "torOrt": "src/lib/backup.js:1327",
    "eingabe": {
-    "wer": "Wilfrid Nya",
+    "wer": "Inhaber",
     "grund": "Protokolle der Aufbauwoche geleert: der Probelauf beginnt mit einem frischen Journal"
    },
    "erwartet": {
@@ -4912,7 +4912,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya, second onglet ouvert avant le passage, écrit backup.adminProtokolleLoeschen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Inhaber, second onglet ouvert avant le passage, écrit backup.adminProtokolleLoeschen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -4940,9 +4940,9 @@
    "tor": "backup.backupWiederherstellen",
    "torOrt": "src/lib/backup.js:1655",
    "eingabe": {
-    "obj": "la photo posée par la réouverture du mois : la clé VOR_MONAT_OEFFNEN_KEY « backup:vor_monat_oeffnen:latest », lue par vorMonatOeffnenBackup() et portant { app: \"josan-cockpit\", typ: \"backup\", version: 2, welt: \"echt\", anlass: \"monat_oeffnen\", monat: \"2026-10\", grund: <le motif de la réouverture>, wer: \"Wilfrid Nya\", keys: { … } }",
+    "obj": "la photo posée par la réouverture du mois : la clé VOR_MONAT_OEFFNEN_KEY « backup:vor_monat_oeffnen:latest », lue par vorMonatOeffnenBackup() et portant { app: \"josan-cockpit\", typ: \"backup\", version: 2, welt: \"echt\", anlass: \"monat_oeffnen\", monat: \"2026-10\", grund: <le motif de la réouverture>, wer: \"Inhaber\", keys: { … } }",
     "optionen": {
-     "wer": "Wilfrid Nya",
+     "wer": "Inhaber",
      "schnappschuss": true
     }
    },
@@ -5081,7 +5081,7 @@
     "spielbar": false,
     "motif": "porte destructrice : l'essai d'écran est retardé en séance finale (2027-01-07), pour ne pas détruire le monde partagé en mi-parcours ; voir 2027-01-07|master|passage-ecran-final|backup.backupWiederherstellen#kontrolle"
    },
-   "text": "Wilfrid Nya : le retour de TOUTE l'application à l'instant d'une photo : chaque clé de la photo REMPLACE celle du magasin (une restauration ne fusionne pas), les semaines absentes de la photo sont retirées de plan:index, les blobs nés après elle partent avec leurs index, et les tranches du journal archivé que la photo ne nomme pas sont vidées (clause 480). Un instantané du présent est posé AVANT, pour que la restauration elle-même s'annule. (backup.backupWiederherstellen), passage du geste",
+   "text": "Inhaber : le retour de TOUTE l'application à l'instant d'une photo : chaque clé de la photo REMPLACE celle du magasin (une restauration ne fusionne pas), les semaines absentes de la photo sont retirées de plan:index, les blobs nés après elle partent avec leurs index, et les tranches du journal archivé que la photo ne nomme pas sont vidées (clause 480). Un instantané du présent est posé AVANT, pour que la restauration elle-même s'annule. (backup.backupWiederherstellen), passage du geste",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -5111,9 +5111,9 @@
    "tor": "backup.backupWiederherstellen",
    "torOrt": "src/lib/backup.js:1655",
    "eingabe": {
-    "obj": "la photo posée par la réouverture du mois : la clé VOR_MONAT_OEFFNEN_KEY « backup:vor_monat_oeffnen:latest », lue par vorMonatOeffnenBackup() et portant { app: \"josan-cockpit\", typ: \"backup\", version: 2, welt: \"echt\", anlass: \"monat_oeffnen\", monat: \"2026-10\", grund: <le motif de la réouverture>, wer: \"Wilfrid Nya\", keys: { … } }",
+    "obj": "la photo posée par la réouverture du mois : la clé VOR_MONAT_OEFFNEN_KEY « backup:vor_monat_oeffnen:latest », lue par vorMonatOeffnenBackup() et portant { app: \"josan-cockpit\", typ: \"backup\", version: 2, welt: \"echt\", anlass: \"monat_oeffnen\", monat: \"2026-10\", grund: <le motif de la réouverture>, wer: \"Inhaber\", keys: { … } }",
     "optionen": {
-     "wer": "Wilfrid Nya",
+     "wer": "Inhaber",
      "schnappschuss": true
     }
    },
@@ -5257,7 +5257,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya, second onglet ouvert avant le passage, écrit backup.backupWiederherstellen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Inhaber, second onglet ouvert avant le passage, écrit backup.backupWiederherstellen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -5285,7 +5285,7 @@
    "tor": "backup.dashboardsZuruecksetzen",
    "torOrt": "src/lib/backup.js:1047",
    "eingabe": {
-    "wer": "Wilfrid Nya",
+    "wer": "Inhaber",
     "grund": ""
    },
    "erwartet": {
@@ -5326,7 +5326,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya tente backup.dashboardsZuruecksetzen sans motif : refus (la remise à zéro de TOUS les tableaux opérationnels de la maison : chaque clé de STATE_KEYS repart à sa forme vide, sauf quatre gardées (state:dispoprofiles, state:lohnkonfig, state:personalakte, state:qualis) et quatre vidées en partie (material garde inventar et qrEinzelKategorien, fuhrpark garde fahrzeuge, einstellungen et versicherungen, verwaltung garde dokumentTypen, maFunktionen, psaArtikel, maDokumente et le droit à congé, finanzen garde margeZiel, matpreise, kostenmodell et reglinks). La planification, les Stammdaten, les profils Dispo et les réglages UI ne sont pas touchés. Une photo du magasin ET des tables est posée avant.)",
+   "text": "Inhaber tente backup.dashboardsZuruecksetzen sans motif : refus (la remise à zéro de TOUS les tableaux opérationnels de la maison : chaque clé de STATE_KEYS repart à sa forme vide, sauf quatre gardées (state:dispoprofiles, state:lohnkonfig, state:personalakte, state:qualis) et quatre vidées en partie (material garde inventar et qrEinzelKategorien, fuhrpark garde fahrzeuge, einstellungen et versicherungen, verwaltung garde dokumentTypen, maFunktionen, psaArtikel, maDokumente et le droit à congé, finanzen garde margeZiel, matpreise, kostenmodell et reglinks). La planification, les Stammdaten, les profils Dispo et les réglages UI ne sont pas touchés. Une photo du magasin ET des tables est posée avant.)",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -5351,7 +5351,7 @@
    "tor": "backup.dashboardsZuruecksetzen",
    "torOrt": "src/lib/backup.js:1047",
    "eingabe": {
-    "wer": "Wilfrid Nya",
+    "wer": "Inhaber",
     "grund": "Ende der Aufbauwoche: die operativen Tabellen des Probelaufs werden geleert, Planung und Stammdaten bleiben"
    },
    "erwartet": {
@@ -5471,7 +5471,7 @@
     "spielbar": false,
     "motif": "porte destructrice : l'essai d'écran est retardé en séance finale (2027-01-07), pour ne pas détruire le monde partagé en mi-parcours ; voir 2027-01-07|master|passage-ecran-final|backup.dashboardsZuruecksetzen#kontrolle"
    },
-   "text": "Wilfrid Nya : la remise à zéro de TOUS les tableaux opérationnels de la maison : chaque clé de STATE_KEYS repart à sa forme vide, sauf quatre gardées (state:dispoprofiles, state:lohnkonfig, state:personalakte, state:qualis) et quatre vidées en partie (material garde inventar et qrEinzelKategorien, fuhrpark garde fahrzeuge, einstellungen et versicherungen, verwaltung garde dokumentTypen, maFunktionen, psaArtikel, maDokumente et le droit à congé, finanzen garde margeZiel, matpreise, kostenmodell et reglinks). La planification, les Stammdaten, les profils Dispo et les réglages UI ne sont pas touchés. Une photo du magasin ET des tables est posée avant. (backup.dashboardsZuruecksetzen), passage du geste",
+   "text": "Inhaber : la remise à zéro de TOUS les tableaux opérationnels de la maison : chaque clé de STATE_KEYS repart à sa forme vide, sauf quatre gardées (state:dispoprofiles, state:lohnkonfig, state:personalakte, state:qualis) et quatre vidées en partie (material garde inventar et qrEinzelKategorien, fuhrpark garde fahrzeuge, einstellungen et versicherungen, verwaltung garde dokumentTypen, maFunktionen, psaArtikel, maDokumente et le droit à congé, finanzen garde margeZiel, matpreise, kostenmodell et reglinks). La planification, les Stammdaten, les profils Dispo et les réglages UI ne sont pas touchés. Une photo du magasin ET des tables est posée avant. (backup.dashboardsZuruecksetzen), passage du geste",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -5504,7 +5504,7 @@
    "tor": "backup.dashboardsZuruecksetzen",
    "torOrt": "src/lib/backup.js:1047",
    "eingabe": {
-    "wer": "Wilfrid Nya",
+    "wer": "Inhaber",
     "grund": "Ende der Aufbauwoche: die operativen Tabellen des Probelaufs werden geleert, Planung und Stammdaten bleiben"
    },
    "erwartet": {
@@ -5647,7 +5647,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya, second onglet ouvert avant le passage, écrit backup.dashboardsZuruecksetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Inhaber, second onglet ouvert avant le passage, écrit backup.dashboardsZuruecksetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -5676,7 +5676,7 @@
    "torOrt": "src/lib/baustelleCascade.js:3033",
    "eingabe": {
     "weeks": "props.data?.weeks — les semaines ACTUELLEMENT CHARGÉES par l'écran au moment du clic (DiagnoseView.jsx:902), pas nécessairement toute l'histoire du plan",
-    "wer": "Wilfrid Nya"
+    "wer": "Inhaber"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -5804,7 +5804,7 @@
     "spielbar": false,
     "motif": "porte destructrice : l'essai d'écran est retardé en séance finale (2027-01-07), pour ne pas détruire le monde partagé en mi-parcours ; voir 2027-01-07|master|passage-ecran-final|baustelleCascade.verwaisteBaustellendatenBereinigen#kontrolle"
    },
-   "text": "Wilfrid Nya : Calcule la liste des noms de Baustelle qui apparaissent dans AU MOINS UN des magasins KV listés par QUELLEN_FUER_WAISEN (= BACKUP_KEYS moins les magasins de trace : Verlauf, son archive, le journal de cascade, l'audit des suppressions, les chroniques, Wortlaut 310/334) MAIS n'ont plus aucun Einsatz dans les semaines `weeks` passées en argument (`aktiveBaustellenNamen(weeks)`). Pour CHAQUE nom ainsi trouvé « orphelin », prend un backup complet (réversible, AUTO_RESET_BACKUP_KEY), puis appelle baustelleSidecarsLoeschen qui PURGE ce nom dans la quasi-totalité des magasins métier de l'app en une seule cascade best-effort par branche : state:material, state:ln, state:rechnungzuordnung, state:baustellenfotos, state:dateien_status, state:elkontrolle, state:hinweise, state:tankbelegzuordnung, state:conf2, state:conf, state:durchfuehrung, state:chatindex, state:lnklaerung, state:ist, state:anwesen, state:psaq, state:wa, state:erinner, state:warueck, state:fuelreq, state:sonstige_antraege, state:koordination, state:fahrgemeinschaft, state:eventlog, state:planungsfaelle, state:dispomsgs, state:msgs, state:antraege, state:showroom, state:lohn, state:finanzen, state:verwaltung, state:statistik, state:fuhrpark, app:stammdaten, state:notation, state:notifv2, state:notifstatus, PLUS les Kästen des semaines `weeks` qui référencent ce nom (retirés du plan et réécrits par planungRepository.writeWeek) et les fichiers/documents attachés archivés., DANGER NOMMÉ PAR LE FICHIER LUI-MÊME (commentaire l.1711-1735, S-150, défaut n°122) : « actif » se définit UNIQUEMENT par rapport aux semaines passées en `weeks` par l'appelant. L'incident mesuré en production : avec seulement 2 semaines chargées à l'écran, 215 VRAIS chantiers (Frankfurt Hbf, Mainz, Saarbrücken, Koblenz, Würzburg…) ont été classés « orphelins » et auraient été purgés, un seul des 215 noms étant un artefact de test. Le correctif posé (verwaisteBaustellenFinden, lecture seule, pour que l'écran montre la liste et son compte AVANT de demander le mot LÖSCHEN) rend l'ampleur VISIBLE à l'humain ; il ne change PAS la définition d'« actif », qui dépend toujours entièrement de ce que l'appelant passe comme `weeks`. (baustelleCascade.verwaisteBaustellendatenBereinigen), passage du geste",
+   "text": "Inhaber : Calcule la liste des noms de Baustelle qui apparaissent dans AU MOINS UN des magasins KV listés par QUELLEN_FUER_WAISEN (= BACKUP_KEYS moins les magasins de trace : Verlauf, son archive, le journal de cascade, l'audit des suppressions, les chroniques, Wortlaut 310/334) MAIS n'ont plus aucun Einsatz dans les semaines `weeks` passées en argument (`aktiveBaustellenNamen(weeks)`). Pour CHAQUE nom ainsi trouvé « orphelin », prend un backup complet (réversible, AUTO_RESET_BACKUP_KEY), puis appelle baustelleSidecarsLoeschen qui PURGE ce nom dans la quasi-totalité des magasins métier de l'app en une seule cascade best-effort par branche : state:material, state:ln, state:rechnungzuordnung, state:baustellenfotos, state:dateien_status, state:elkontrolle, state:hinweise, state:tankbelegzuordnung, state:conf2, state:conf, state:durchfuehrung, state:chatindex, state:lnklaerung, state:ist, state:anwesen, state:psaq, state:wa, state:erinner, state:warueck, state:fuelreq, state:sonstige_antraege, state:koordination, state:fahrgemeinschaft, state:eventlog, state:planungsfaelle, state:dispomsgs, state:msgs, state:antraege, state:showroom, state:lohn, state:finanzen, state:verwaltung, state:statistik, state:fuhrpark, app:stammdaten, state:notation, state:notifv2, state:notifstatus, PLUS les Kästen des semaines `weeks` qui référencent ce nom (retirés du plan et réécrits par planungRepository.writeWeek) et les fichiers/documents attachés archivés., DANGER NOMMÉ PAR LE FICHIER LUI-MÊME (commentaire l.1711-1735, S-150, défaut n°122) : « actif » se définit UNIQUEMENT par rapport aux semaines passées en `weeks` par l'appelant. L'incident mesuré en production : avec seulement 2 semaines chargées à l'écran, 215 VRAIS chantiers (Frankfurt Hbf, Mainz, Saarbrücken, Koblenz, Würzburg…) ont été classés « orphelins » et auraient été purgés, un seul des 215 noms étant un artefact de test. Le correctif posé (verwaisteBaustellenFinden, lecture seule, pour que l'écran montre la liste et son compte AVANT de demander le mot LÖSCHEN) rend l'ampleur VISIBLE à l'humain ; il ne change PAS la définition d'« actif », qui dépend toujours entièrement de ce que l'appelant passe comme `weeks`. (baustelleCascade.verwaisteBaustellendatenBereinigen), passage du geste",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -5830,7 +5830,7 @@
    "torOrt": "src/lib/baustelleCascade.js:3033",
    "eingabe": {
     "weeks": "props.data?.weeks — les semaines ACTUELLEMENT CHARGÉES par l'écran au moment du clic (DiagnoseView.jsx:902), pas nécessairement toute l'histoire du plan",
-    "wer": "Marek Wolf",
+    "wer": "Einsatzleitung",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -5881,7 +5881,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf (sans le droit) tente baustelleCascade.verwaisteBaustellendatenBereinigen : refus, l'action est absente de son écran",
+   "text": "Einsatzleitung (sans le droit) tente baustelleCascade.verwaisteBaustellendatenBereinigen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -5979,7 +5979,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya, second onglet ouvert avant le passage, écrit baustelleCascade.verwaisteBaustellendatenBereinigen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Inhaber, second onglet ouvert avant le passage, écrit baustelleCascade.verwaisteBaustellendatenBereinigen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -6020,7 +6020,7 @@
      "baustelle": "VT2609-B01 Frankfurt",
      "anr": "A9001001"
     },
-    "von": "Carla Ihde",
+    "von": "LN-Management",
     "kennung": "vt2609-ln-b01-kw48",
     "basis": {
      "art": "rest",
@@ -6140,7 +6140,7 @@
     "spielbar": false,
     "motif": "Aucun écran : seuls les semis de démonstration appellent la porte (dokumente.demodata.js:69), l'écran LNW passe par nachfuehren"
    },
-   "text": "Carla Ihde : le brouillon d'un Leistungsnachweis InfraGO de la Schicht de référence B01 (fiche dokument, état Entwurf, version 1) (dokumentAblage.entwurfAnlegen), passage du geste"
+   "text": "LN-Management : le brouillon d'un Leistungsnachweis InfraGO de la Schicht de référence B01 (fiche dokument, état Entwurf, version 1) (dokumentAblage.entwurfAnlegen), passage du geste"
   },
   {
    "id": "2026-11-27|statistiker|falscher-akteur|dokumentAblage.entwurfAnlegen#kontrolle",
@@ -6168,7 +6168,7 @@
      "baustelle": "VT2609-B01 Frankfurt",
      "anr": "A9001001"
     },
-    "von": "Jonas Reuter",
+    "von": "Statistik",
     "kennung": "vt2609-ln-b01-kw48",
     "basis": {
      "art": "rest",
@@ -6213,7 +6213,7 @@
     "spielbar": false,
     "motif": "Aucun écran : seuls les semis de démonstration appellent la porte (dokumente.demodata.js:69), l'écran LNW passe par nachfuehren"
    },
-   "text": "Jonas Reuter (sans le droit) tente dokumentAblage.entwurfAnlegen : refus, l'action est absente de son écran",
+   "text": "Statistik (sans le droit) tente dokumentAblage.entwurfAnlegen : refus, l'action est absente de son écran",
    "nach": [
     "2026-11-27|lnb|passage|dokumentAblage.entwurfAnlegen#kontrolle"
    ],
@@ -6251,7 +6251,7 @@
      "baustelle": "VT2609-B02 Mannheim",
      "anr": "A9001002"
     },
-    "von": "Bettina Rau",
+    "von": "Geschäftsführung",
     "kennung": "vt2609-ln-b02-kw48",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-27|lnb|passage|dokumentAblage.entwurfAnlegen#kontrolle"
@@ -6304,7 +6304,7 @@
     "spielbar": false,
     "motif": "Aucun écran : seuls les semis de démonstration appellent la porte (dokumente.demodata.js:69), l'écran LNW passe par nachfuehren"
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit dokumentAblage.entwurfAnlegen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit dokumentAblage.entwurfAnlegen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "nach": [
     "2026-11-27|lnb|passage|dokumentAblage.entwurfAnlegen#kontrolle"
    ]
@@ -6323,7 +6323,7 @@
    "torOrt": "src/lib/dokument/ablage.js:1222",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
-    "von": "Jonas Weber",
+    "von": "Mitarbeiter 1",
     "maId": "m01"
    },
    "erwartet": {
@@ -6479,7 +6479,7 @@
    "torOrt": "src/lib/dokument/ablage.js:1222",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
-    "von": "Camille Perrin",
+    "von": "Mitarbeiter 3",
     "maId": "m03",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-27|mitarbeiter|passage|dokumentAblage.geoeffnet#kontrolle"
@@ -6574,7 +6574,7 @@
    "torOrt": "src/lib/dokument/ablage.js:1222",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
-    "von": "Jonas Reuter",
+    "von": "Statistik",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -6607,7 +6607,7 @@
      "grund": "W3",
      "bedeutung": "Feststellung (@feststellung, im Export ohne Bereich erklärt): das Tor hält fest, was bereits geschehen ist (eine Ansicht wurde geöffnet, ein PDF heruntergeladen). Es entscheidet nichts, läutet nicht und schreibt seine Spur — eine Feststellung zu verweigern hieße, die Akte über das Geschehene schweigen zu lassen",
      "ergebnis": "ok",
-     "erwartung": "W3 : un profil sans le droit dateien (Statistik Jonas Reuter) ouvre le document : le fait est écrit quand même dans umlauf et au Verlauf, rien n'est refusé"
+     "erwartung": "W3 : un profil sans le droit dateien (Statistik Statistik) ouvre le document : le fait est écrit quand même dans umlauf et au Verlauf, rien n'est refusé"
     }
    ],
    "deckt": [
@@ -6620,7 +6620,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "WRONG ACTOR (W3) de dokumentAblage.geoeffnet : W3 : un profil sans le droit dateien (Statistik Jonas Reuter) ouvre le document : le fait est écrit quand même dans umlauf et au Verlauf, rien n'est refusé",
+   "text": "WRONG ACTOR (W3) de dokumentAblage.geoeffnet : W3 : un profil sans le droit dateien (Statistik Statistik) ouvre le document : le fait est écrit quand même dans umlauf et au Verlauf, rien n'est refusé",
    "rezept": {
     "schirm": "ma:heute",
     "anker": [
@@ -6664,7 +6664,7 @@
      "baustelle": "VT2609-B01 Frankfurt",
      "anr": "A9001001"
     },
-    "von": "Carla Ihde"
+    "von": "LN-Management"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -6742,7 +6742,7 @@
      "baustelle": "VT2609-B01 Frankfurt",
      "anr": "A9001001"
     },
-    "von": "Carla Ihde",
+    "von": "LN-Management",
     "grund": "Leistungsnachweis aus dem aktuellen Plan erzeugt",
     "basis": {
      "art": "rest",
@@ -6851,7 +6851,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Carla Ihde : la pièce unique d'un dossier tenue à jour : brouillon version 1, ou version neuve chaînée quand le plan a changé, ou rien (unveraendert) (dokumentAblage.nachfuehren), passage du geste",
+   "text": "LN-Management : la pièce unique d'un dossier tenue à jour : brouillon version 1, ou version neuve chaînée quand le plan a changé, ou rien (unveraendert) (dokumentAblage.nachfuehren), passage du geste",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -6997,7 +6997,7 @@
      "baustelle": "VT2609-B02 Mannheim",
      "anr": "A9001002"
     },
-    "von": "Bettina Rau",
+    "von": "Geschäftsführung",
     "grund": "Leistungsnachweis aus dem aktuellen Plan erzeugt",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-27|lnb|passage|dokumentAblage.nachfuehren#kontrolle"
@@ -7062,7 +7062,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit dokumentAblage.nachfuehren depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit dokumentAblage.nachfuehren depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -7092,7 +7092,7 @@
    "torOrt": "src/lib/dokument/ablage.js:720",
    "eingabe": {
     "dokument": "<fiche complète de dok-vt2609-ln-b01-kw48 relue, libérée par freigeben, avec felder.baustelle = VT2609-B01 Frankfurt Hbf>",
-    "von": "Carla Ihde",
+    "von": "LN-Management",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -7211,7 +7211,7 @@
     "spielbar": false,
     "motif": "Aucun écran : l'enregistrement d'un brouillon passe par nachfuehren (Checkliste › Entwurf speichern)"
    },
-   "text": "Carla Ihde : la fiche d'un brouillon vivant remplacée entière par id ; une libération existante est reprise (décision freigabe_zurueckgenommen) (dokumentAblage.speichern), passage du geste"
+   "text": "LN-Management : la fiche d'un brouillon vivant remplacée entière par id ; une libération existante est reprise (décision freigabe_zurueckgenommen) (dokumentAblage.speichern), passage du geste"
   },
   {
    "id": "2026-11-27|statistiker|falscher-akteur|dokumentAblage.speichern#kontrolle",
@@ -7227,7 +7227,7 @@
    "torOrt": "src/lib/dokument/ablage.js:720",
    "eingabe": {
     "dokument": "<fiche complète de dok-vt2609-ln-b01-kw48 relue, libérée par freigeben, avec felder.baustelle = VT2609-B01 Frankfurt Hbf>",
-    "von": "Jonas Reuter",
+    "von": "Statistik",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -7271,7 +7271,7 @@
     "spielbar": false,
     "motif": "Aucun écran : l'enregistrement d'un brouillon passe par nachfuehren (Checkliste › Entwurf speichern)"
    },
-   "text": "Jonas Reuter (sans le droit) tente dokumentAblage.speichern : refus, l'action est absente de son écran",
+   "text": "Statistik (sans le droit) tente dokumentAblage.speichern : refus, l'action est absente de son écran",
    "nach": [
     "2026-11-27|lnb|passage|dokumentAblage.speichern#kontrolle"
    ],
@@ -7297,7 +7297,7 @@
    "torOrt": "src/lib/dokument/ablage.js:720",
    "eingabe": {
     "dokument": "<la même fiche relue avant la collision, avec felder.anr = A9001001-N à la place de felder.baustelle>",
-    "von": "Bettina Rau",
+    "von": "Geschäftsführung",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-27|lnb|passage|dokumentAblage.speichern#kontrolle"
     }
@@ -7349,7 +7349,7 @@
     "spielbar": false,
     "motif": "Aucun écran : l'enregistrement d'un brouillon passe par nachfuehren (Checkliste › Entwurf speichern)"
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit dokumentAblage.speichern depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit dokumentAblage.speichern depuis sa lecture périmée : collision, reprise sur l'état frais",
    "nach": [
     "2026-11-27|lnb|passage|dokumentAblage.speichern#kontrolle"
    ]
@@ -7372,12 +7372,12 @@
     "zone": "sakra",
     "bild": "data:image/png;base64,iVBORw0KGgo=",
     "person": {
-     "name": "Jonas Weber",
+     "name": "Mitarbeiter 1",
      "maId": "m01",
      "drole": "mitarbeiter"
     },
     "kundenName": "",
-    "einsaetze": "<Einsätze des Schichten du document : B01 Frankfurt, 27.11, M01 Jonas Weber en 150 SA>",
+    "einsaetze": "<Einsätze des Schichten du document : B01 Frankfurt, 27.11, M01 Mitarbeiter 1 en 150 SA>",
     "ereignisId": "ev-vt2609-m01-sakra-1",
     "zeit": "2026-11-27T14:05:00.000Z"
    },
@@ -7558,12 +7558,12 @@
     "zone": "sakra",
     "bild": "data:image/png;base64,iVBORw0KGgo=",
     "person": {
-     "name": "Jonas Weber",
+     "name": "Mitarbeiter 1",
      "maId": "m01",
      "drole": "mitarbeiter"
     },
     "kundenName": "",
-    "einsaetze": "<Einsätze des Schichten du document : B01 Frankfurt, 27.11, M01 Jonas Weber en 150 SA>",
+    "einsaetze": "<Einsätze des Schichten du document : B01 Frankfurt, 27.11, M01 Mitarbeiter 1 en 150 SA>",
     "ereignisId": "ev-vt2609-m01-sakra-1",
     "zeit": "2026-11-27T14:05:00.000Z",
     "basis": {
@@ -7616,7 +7616,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Carla Ihde (sans le droit) tente dokumentAblage.unterschreiben : refus, l'action est absente de son écran",
+   "text": "LN-Management (sans le droit) tente dokumentAblage.unterschreiben : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "ma:heute",
     "anker": [
@@ -7659,12 +7659,12 @@
     "zone": "auftraggeber",
     "bild": "data:image/png;base64,iVBORw0KGgo=",
     "person": {
-     "name": "Jonas Weber",
+     "name": "Mitarbeiter 1",
      "maId": "m01",
      "drole": "mitarbeiter"
     },
     "kundenName": "Hr. Keller",
-    "einsaetze": "<Einsätze des Schichten du document : B01 Frankfurt, 27.11, M01 Jonas Weber en 150 SA>",
+    "einsaetze": "<Einsätze des Schichten du document : B01 Frankfurt, 27.11, M01 Mitarbeiter 1 en 150 SA>",
     "ereignisId": "ev-vt2609-m01-auftraggeber-1",
     "zeit": "2026-11-27T14:07:00.000Z",
     "_zweitesOnglet": {
@@ -7771,7 +7771,7 @@
      "tag": "2026-11-27"
     },
     "geplant": 2,
-    "akteur": "Tim Reuter",
+    "akteur": "Materialwirtschaft",
     "quelle": "hand",
     "rolle": "material",
     "schreibRechte": null,
@@ -7900,7 +7900,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Tim Reuter : un Verbrauch confirmé (le fait que du matériel a servi) dans state:material.verbrauch, rattaché à une Schicht (materialRepository.verbrauchBuchen), passage du geste",
+   "text": "Materialwirtschaft : un Verbrauch confirmé (le fait que du matériel a servi) dans state:material.verbrauch, rattaché à une Schicht (materialRepository.verbrauchBuchen), passage du geste",
    "rezept": {
     "schirm": "material",
     "anker": [
@@ -8027,7 +8027,7 @@
      "tag": "2026-11-30"
     },
     "geplant": 1,
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "quelle": "hand",
     "rolle": "chefin",
     "schreibRechte": null,
@@ -8094,7 +8094,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit materialRepository.verbrauchBuchen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit materialRepository.verbrauchBuchen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "material",
     "anker": [
@@ -8124,7 +8124,7 @@
     "geprueft": true,
     "optionen": {
      "drole": "projektmanager",
-     "akteur": "Ruben Alt",
+     "akteur": "Projektmanagement",
      "grund": ""
     }
    },
@@ -8242,7 +8242,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Ruben Alt : le visa d'UN point de la Baustellen-Checkliste, rangé sous sa CLÉ STABLE sur l'entrée de l'AKTE (state:akten) : geprueft, geprueftVon, geprueftAm, rolle ; sur une reprise, zurueckVon et zurueckAm s'ajoutent SANS effacer l'aller (aktenRepository.punktGeprueft), passage du geste",
+   "text": "Projektmanagement : le visa d'UN point de la Baustellen-Checkliste, rangé sous sa CLÉ STABLE sur l'entrée de l'AKTE (state:akten) : geprueft, geprueftVon, geprueftAm, rolle ; sur une reprise, zurueckVon et zurueckAm s'ajoutent SANS effacer l'aller (aktenRepository.punktGeprueft), passage du geste",
    "rezept": {
     "schirm": "Baustellen-Checkliste",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche aktenRepository.punktGeprueft : ansicht « aucune », chemin « Phase C › Baustellen-Checkliste › colonne OK, la case d'une ligne de contrôle »"
@@ -8266,7 +8266,7 @@
     "geprueft": true,
     "optionen": {
      "drole": "projektmanager",
-     "akteur": "Ruben Alt",
+     "akteur": "Projektmanagement",
      "grund": ""
     },
     "basis": {
@@ -8353,7 +8353,7 @@
     "geprueft": false,
     "optionen": {
      "drole": "projektmanager",
-     "akteur": "Ruben Alt",
+     "akteur": "Projektmanagement",
      "grund": "second onglet, reprise du visa"
     },
     "_zweitesOnglet": {
@@ -8371,7 +8371,7 @@
      },
      {
       "was": "état final",
-      "wert": "la lecture du registre et le calcul de l'état neuf sont rejoués dans la file de state:akten après la collision : le point porte la reprise du second onglet (geprueft faux, zurueckVon « Ruben Alt »), et le visa du premier reste lisible à côté (geprueftVon, geprueftAm), une reprise n'efface pas l'aller"
+      "wert": "la lecture du registre et le calcul de l'état neuf sont rejoués dans la file de state:akten après la collision : le point porte la reprise du second onglet (geprueft faux, zurueckVon « Projektmanagement »), et le visa du premier reste lisible à côté (geprueftVon, geprueftAm), une reprise n'efface pas l'aller"
      }
     ]
    },
@@ -8406,7 +8406,7 @@
       "motif": "Kollision: state:akten",
       "clefQuelle": "src/modules/projekte/repository.js:231"
      },
-     "endzustand": "la lecture du registre et le calcul de l'état neuf sont rejoués dans la file de state:akten après la collision : le point porte la reprise du second onglet (geprueft faux, zurueckVon « Ruben Alt »), et le visa du premier reste lisible à côté (geprueftVon, geprueftAm), une reprise n'efface pas l'aller"
+     "endzustand": "la lecture du registre et le calcul de l'état neuf sont rejoués dans la file de state:akten après la collision : le point porte la reprise du second onglet (geprueft faux, zurueckVon « Projektmanagement »), et le visa du premier reste lisible à côté (geprueftVon, geprueftAm), une reprise n'efface pas l'aller"
     }
    ],
    "deckt": [
@@ -8419,7 +8419,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit aktenRepository.punktGeprueft depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit aktenRepository.punktGeprueft depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "Baustellen-Checkliste",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche aktenRepository.punktGeprueft : ansicht « aucune », chemin « Phase C › Baustellen-Checkliste › colonne OK, la case d'une ligne de contrôle »"
@@ -8447,7 +8447,7 @@
       "gesamt": 36000
      }
     },
-    "akteur": "Ruben Alt",
+    "akteur": "Projektmanagement",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -8571,7 +8571,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Ruben Alt : les champs d'un Projekt existant (budget, Soll-Stunden, Soll-Material, Zeitraum, Preise) dans state:projekte (projekteRepository.aendern), passage du geste",
+   "text": "Projektmanagement : les champs d'un Projekt existant (budget, Soll-Stunden, Soll-Material, Zeitraum, Preise) dans state:projekte (projekteRepository.aendern), passage du geste",
    "rezept": {
     "schirm": "projekte",
     "anker": [
@@ -8695,7 +8695,7 @@
     "patch": {
      "sollPersonal": "2 Gleisbauer, 1 Bauleiter"
     },
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-27|projektmanager|passage|projekteRepository.aendern#kontrolle"
     }
@@ -8759,7 +8759,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit projekteRepository.aendern depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit projekteRepository.aendern depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "projekte",
     "anker": [
@@ -8806,7 +8806,7 @@
      "sollPersonal": "",
      "anforderungen": ""
     },
-    "akteur": "Ruben Alt",
+    "akteur": "Projektmanagement",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -8930,7 +8930,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Ruben Alt : un Projekt (Maßnahme) ajouté à state:projekte, avec son Soll, son budget et son Zeitraum (projekteRepository.anlegen), passage du geste",
+   "text": "Projektmanagement : un Projekt (Maßnahme) ajouté à state:projekte, avec son Soll, son budget et son Zeitraum (projekteRepository.anlegen), passage du geste",
    "rezept": {
     "schirm": "projekte",
     "anker": [
@@ -9069,7 +9069,7 @@
      "bis": "2026-12-05",
      "budget": 8000
     },
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-27|projektmanager|passage|projekteRepository.anlegen#kontrolle"
     }
@@ -9133,7 +9133,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit projekteRepository.anlegen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit projekteRepository.anlegen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "projekte",
     "anker": [
@@ -9164,7 +9164,7 @@
     "kunde": "AVG Karlsruhe",
     "code": "250",
     "preis": 62.5,
-    "akteur": "Ruben Alt",
+    "akteur": "Projektmanagement",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -9288,7 +9288,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Ruben Alt : le prix de vente d'un code de fonction dans le catalogue d'un Kunde (state:kundenkataloge) ; un prix vide retire le code (projekteRepository.katalogSetzen), passage du geste",
+   "text": "Projektmanagement : le prix de vente d'un code de fonction dans le catalogue d'un Kunde (state:kundenkataloge) ; un prix vide retire le code (projekteRepository.katalogSetzen), passage du geste",
    "rezept": {
     "schirm": "projekte",
     "anker": [
@@ -9404,7 +9404,7 @@
     "kunde": "AVG Karlsruhe",
     "code": "275",
     "preis": 71,
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-27|projektmanager|passage|projekteRepository.katalogSetzen#kontrolle"
     }
@@ -9468,7 +9468,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit projekteRepository.katalogSetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit projekteRepository.katalogSetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "projekte",
     "anker": [
@@ -9497,7 +9497,7 @@
    "torOrt": "src/modules/smart/woerterbuchRepository.js:96",
    "eingabe": {
     "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
-    "wer": "Wilfrid Nya",
+    "wer": "Inhaber",
     "rolle": "master",
     "zeit": "2026-11-27T10:15:00.000Z",
     "basis": {
@@ -9728,7 +9728,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : accepte une proposition de mot : l'entrée passe « angenommen » avec la main et la date ; seul un mot accepté est résolu par Josan ; la Disposition est avertie (woerterbuchRepository.annehmen), passage du geste",
+   "text": "Inhaber : accepte une proposition de mot : l'entrée passe « angenommen » avec la main et la date ; seul un mot accepté est résolu par Josan ; la Disposition est avertie (woerterbuchRepository.annehmen), passage du geste",
    "rezept": {
     "schirm": "assistent",
     "anker": [
@@ -9751,7 +9751,7 @@
    "torOrt": "src/modules/smart/woerterbuchRepository.js:96",
    "eingabe": {
     "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
-    "wer": "Marco Lenz",
+    "wer": "Teamleitung",
     "rolle": "teamleiter",
     "zeit": "2026-11-27T10:15:00.000Z",
     "basis": {
@@ -9803,7 +9803,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz (sans le droit) tente woerterbuchRepository.annehmen : refus, l'action est visible et refusée",
+   "text": "Teamleitung (sans le droit) tente woerterbuchRepository.annehmen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "assistent",
     "anker": [
@@ -9836,7 +9836,7 @@
    "torOrt": "src/modules/smart/woerterbuchRepository.js:96",
    "eingabe": {
     "id": "kaiserslauten|baustelle|vt2609-b06 nuernberg",
-    "wer": "Bettina Rau",
+    "wer": "Geschäftsführung",
     "rolle": "chefin",
     "zeit": "2026-11-27T10:15:05.000Z",
     "_zweitesOnglet": {
@@ -9902,7 +9902,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya, second onglet ouvert avant le passage, écrit woerterbuchRepository.annehmen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Inhaber, second onglet ouvert avant le passage, écrit woerterbuchRepository.annehmen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "assistent",
     "anker": [
@@ -9932,7 +9932,7 @@
      "art": "baustelle",
      "name": "VT2609-B07 Kaiserslautern"
     },
-    "von": "Wilfrid Nya",
+    "von": "Inhaber",
     "rolle": "master",
     "zeit": "2026-11-27T10:00:00.000Z",
     "basis": {
@@ -10053,7 +10053,7 @@
     "spielbar": false,
     "motif": "aucun bouton : la porte est exposée par useWoerterbuch.vorschlagen, aucun écran ne l'appelle encore (le Wörterbuch ne montre que annehmen et ablehnen)"
    },
-   "text": "Wilfrid Nya : une proposition de mot (« kaiserslauten » veut dire la Baustelle VT2609-B07 Kaiserslautern) dans state:woerterbuch, au stand « vorgeschlagen » ; elle ne résout rien tant qu'elle n'est pas acceptée (woerterbuchRepository.vorschlagen), passage du geste"
+   "text": "Inhaber : une proposition de mot (« kaiserslauten » veut dire la Baustelle VT2609-B07 Kaiserslautern) dans state:woerterbuch, au stand « vorgeschlagen » ; elle ne résout rien tant qu'elle n'est pas acceptée (woerterbuchRepository.vorschlagen), passage du geste"
   },
   {
    "id": "2026-11-27|teamleiter|falscher-akteur|woerterbuchRepository.vorschlagen#kontrolle",
@@ -10073,7 +10073,7 @@
      "art": "baustelle",
      "name": "VT2609-B07 Kaiserslautern"
     },
-    "von": "Marco Lenz",
+    "von": "Teamleitung",
     "rolle": "teamleiter",
     "zeit": "2026-11-27T10:00:00.000Z",
     "basis": {
@@ -10119,7 +10119,7 @@
     "spielbar": false,
     "motif": "aucun bouton : la porte est exposée par useWoerterbuch.vorschlagen, aucun écran ne l'appelle encore (le Wörterbuch ne montre que annehmen et ablehnen)"
    },
-   "text": "Marco Lenz (sans le droit) tente woerterbuchRepository.vorschlagen : refus, l'action est absente de son écran",
+   "text": "Teamleitung (sans le droit) tente woerterbuchRepository.vorschlagen : refus, l'action est absente de son écran",
    "nach": [
     "2026-11-27|master|passage|woerterbuchRepository.vorschlagen#kontrolle"
    ],
@@ -10149,7 +10149,7 @@
      "art": "baustelle",
      "name": "VT2609-B06 Nürnberg"
     },
-    "von": "Bettina Rau",
+    "von": "Geschäftsführung",
     "rolle": "chefin",
     "zeit": "2026-11-27T10:00:05.000Z",
     "_zweitesOnglet": {
@@ -10203,7 +10203,7 @@
     "spielbar": false,
     "motif": "aucun bouton : la porte est exposée par useWoerterbuch.vorschlagen, aucun écran ne l'appelle encore (le Wörterbuch ne montre que annehmen et ablehnen)"
    },
-   "text": "Wilfrid Nya, second onglet ouvert avant le passage, écrit woerterbuchRepository.vorschlagen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Inhaber, second onglet ouvert avant le passage, écrit woerterbuchRepository.vorschlagen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "nach": [
     "2026-11-27|master|passage|woerterbuchRepository.vorschlagen#kontrolle"
    ]
@@ -10223,7 +10223,7 @@
    "eingabe": {
     "id": "{id de la proposition posée par vorschlagen}",
     "status": "In Prüfung",
-    "akteur": "Marco Lenz",
+    "akteur": "Teamleitung",
     "notiz": null
    },
    "erwartet": {
@@ -10291,7 +10291,7 @@
    "eingabe": {
     "id": "{id de la proposition posée par vorschlagen}",
     "status": "In Prüfung",
-    "akteur": "Marco Lenz",
+    "akteur": "Teamleitung",
     "notiz": "LAUF 4, essai : Vorschlag wird geprüft",
     "basis": {
      "art": "rest",
@@ -10405,7 +10405,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz : un pas du cycle d'une décision (Vorgeschlagen, In Prüfung, Entschieden, In Umsetzung, Umgesetzt, Abgelehnt) avec son verlauf (entscheidungRepository.statusSetzen), passage du geste",
+   "text": "Teamleitung : un pas du cycle d'une décision (Vorgeschlagen, In Prüfung, Entschieden, In Umsetzung, Umgesetzt, Abgelehnt) avec son verlauf (entscheidungRepository.statusSetzen), passage du geste",
    "rezept": {
     "schirm": "rentab",
     "anker": [
@@ -10436,7 +10436,7 @@
    "eingabe": {
     "id": "{id de la proposition posée par vorschlagen}",
     "status": "In Prüfung",
-    "akteur": "Jonas Reuter",
+    "akteur": "Statistik",
     "notiz": "LAUF 4, essai : Vorschlag wird geprüft",
     "basis": {
      "art": "rest",
@@ -10487,7 +10487,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente entscheidungRepository.statusSetzen : refus, l'action est visible et refusée",
+   "text": "Statistik (sans le droit) tente entscheidungRepository.statusSetzen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "rentab",
     "anker": [
@@ -10525,7 +10525,7 @@
    "eingabe": {
     "id": "{id de la proposition posée par vorschlagen}",
     "status": "Entschieden",
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "notiz": "LAUF 4, essai : second onglet",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-27|teamleiter|passage|entscheidungRepository.statusSetzen#kontrolle"
@@ -10590,7 +10590,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit entscheidungRepository.statusSetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit entscheidungRepository.statusSetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "rentab",
     "anker": [
@@ -10621,7 +10621,7 @@
    "eingabe": {
     "id": "{id de la proposition posée par vorschlagen}",
     "erreicht": 350,
-    "akteur": "Marco Lenz",
+    "akteur": "Teamleitung",
     "notiz": null,
     "optionen": {
      "erreichtKosten": 300,
@@ -10750,7 +10750,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz : la mesure du résultat d'une décision (économie et recette obtenues contre le potentiel prévu) avec le jugement Wirkung bestätigt ou Ohne Wirkung (entscheidungRepository.wirkungErfassen), passage du geste",
+   "text": "Teamleitung : la mesure du résultat d'une décision (économie et recette obtenues contre le potentiel prévu) avec le jugement Wirkung bestätigt ou Ohne Wirkung (entscheidungRepository.wirkungErfassen), passage du geste",
    "rezept": {
     "schirm": "rentab",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.wirkungErfassen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › 📏 Wirkung erfassen »"
@@ -10774,7 +10774,7 @@
    "eingabe": {
     "id": "{id de la proposition posée par vorschlagen}",
     "erreicht": 350,
-    "akteur": "Jonas Reuter",
+    "akteur": "Statistik",
     "notiz": null,
     "optionen": {
      "erreichtKosten": 300,
@@ -10829,7 +10829,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente entscheidungRepository.wirkungErfassen : refus, l'action est visible et refusée",
+   "text": "Statistik (sans le droit) tente entscheidungRepository.wirkungErfassen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "rentab",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.wirkungErfassen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › 📏 Wirkung erfassen »"
@@ -10861,7 +10861,7 @@
    "eingabe": {
     "id": "{id d'une seconde proposition}",
     "erreicht": 120,
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "notiz": null,
     "optionen": {
      "erreichtKosten": 120,
@@ -10930,7 +10930,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit entscheidungRepository.wirkungErfassen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit entscheidungRepository.wirkungErfassen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "rentab",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.wirkungErfassen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › 📏 Wirkung erfassen »"
@@ -10953,8 +10953,8 @@
    "torOrt": "src/modules/unterkunft/repository.js:2446",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
-    "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
-    "akteur": "Camille Perrin",
+    "text": "Mitarbeiter 3: Die Heizung in Zimmer 2 fällt nachts aus.",
+    "akteur": "Mitarbeiter 3",
     "mitarbeiter": "M03",
     "monat": "2026-11",
     "grund": ""
@@ -11024,8 +11024,8 @@
    "torOrt": "src/modules/unterkunft/repository.js:2446",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
-    "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
-    "akteur": "Camille Perrin",
+    "text": "Mitarbeiter 3: Die Heizung in Zimmer 2 fällt nachts aus.",
+    "akteur": "Mitarbeiter 3",
     "mitarbeiter": "M03",
     "monat": "2026-11"
    },
@@ -11172,8 +11172,8 @@
    "torOrt": "src/modules/unterkunft/repository.js:2446",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
-    "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
-    "akteur": "Camille Perrin",
+    "text": "Mitarbeiter 3: Die Heizung in Zimmer 2 fällt nachts aus.",
+    "akteur": "Mitarbeiter 3",
     "mitarbeiter": "M03",
     "monat": "2026-11",
     "viewAs": true
@@ -11256,8 +11256,8 @@
    "torOrt": "src/modules/unterkunft/repository.js:2446",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
-    "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
-    "akteur": "Camille Perrin",
+    "text": "Mitarbeiter 3: Die Heizung in Zimmer 2 fällt nachts aus.",
+    "akteur": "Mitarbeiter 3",
     "mitarbeiter": "M03",
     "monat": "2026-11"
    },
@@ -11326,7 +11326,7 @@
    "eingabe": {
     "id": "vt2609-uk-01",
     "belegungId": "<id d'une Belegung fällig dans vt2609-uk-01>",
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "rolle": "unterkunft",
     "basis": {
      "art": "rest",
@@ -11446,7 +11446,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk : la date de regard (nachgefasstAm) d'une Belegung : la question « Noch aktuell ? » reçoit sa réponse (unterkunftRepository.nachfassBestaetigen), passage du geste",
+   "text": "Unterkunft : la date de regard (nachgefasstAm) d'une Belegung : la question « Noch aktuell ? » reçoit sa réponse (unterkunftRepository.nachfassBestaetigen), passage du geste",
    "rezept": {
     "schirm": "unterkunft",
     "anker": [
@@ -11561,7 +11561,7 @@
    "eingabe": {
     "id": "vt2609-uk-01",
     "belegungId": "<id d'une autre Belegung fällig dans vt2609-uk-01>",
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "rolle": "chefin",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-27|unterkunft|passage|unterkunftRepository.nachfassBestaetigen#kontrolle"
@@ -11574,7 +11574,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:810"
+      "clefQuelle": "src/modules/unterkunft/repository.js:826"
      },
      {
       "was": "état final",
@@ -11611,7 +11611,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft",
-      "clefQuelle": "src/modules/unterkunft/repository.js:810"
+      "clefQuelle": "src/modules/unterkunft/repository.js:826"
      },
      "endzustand": "les deux Belegungen portent nachgefasstAm : la seconde, rejouée sur l'état frais, relit la maison avec la première date de regard et y ajoute la sienne"
     }
@@ -11626,7 +11626,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit unterkunftRepository.nachfassBestaetigen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit unterkunftRepository.nachfassBestaetigen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "unterkunft",
     "anker": [
@@ -11663,7 +11663,7 @@
      "325 BÜP",
      "400 ATWS BED"
     ],
-    "von": "Petra Sommer"
+    "von": "Verwaltung"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -11731,7 +11731,7 @@
      "325 BÜP",
      "400 ATWS BED"
     ],
-    "von": "Petra Sommer",
+    "von": "Verwaltung",
     "grund": "Von Hand zugeordnet"
    },
    "erwartet": {
@@ -11843,7 +11843,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer : la liste des Funktionen d'un Mitarbeiter dans sa fiche (app:stammdaten, mitarbeiter[].funktionen), puis la Zuordnung de la Verwaltung remise en phase par cascade (funktionenSetzen) (funktionenRepository.funktionenBestaetigen), passage du geste",
+   "text": "Verwaltung : la liste des Funktionen d'un Mitarbeiter dans sa fiche (app:stammdaten, mitarbeiter[].funktionen), puis la Zuordnung de la Verwaltung remise en phase par cascade (funktionenSetzen) (funktionenRepository.funktionenBestaetigen), passage du geste",
    "rezept": {
     "schirm": "stamm",
     "anker": [
@@ -11877,7 +11877,7 @@
      "325 BÜP",
      "400 ATWS BED"
     ],
-    "von": "Marco Lenz",
+    "von": "Teamleitung",
     "grund": "Von Hand zugeordnet",
     "basis": {
      "art": "rest",
@@ -11929,7 +11929,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz (sans le droit) tente funktionenRepository.funktionenBestaetigen : refus, l'action est visible et refusée",
+   "text": "Teamleitung (sans le droit) tente funktionenRepository.funktionenBestaetigen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "stamm",
     "anker": [
@@ -11970,7 +11970,7 @@
      "325 BÜP",
      "400 ATWS BED"
     ],
-    "von": "Bettina Rau",
+    "von": "Geschäftsführung",
     "grund": "second onglet, liste lue avant la première écriture",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-27|verwaltung|passage|funktionenRepository.funktionenBestaetigen#kontrolle"
@@ -12035,7 +12035,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit funktionenRepository.funktionenBestaetigen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit funktionenRepository.funktionenBestaetigen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "stamm",
     "anker": [
@@ -12062,9 +12062,9 @@
    "eingabe": {
     "regel": "auch_fehlend",
     "drole": "master",
-    "akteur": "Wilfrid Jamesson",
+    "akteur": "l'Inhaber Jamesson",
     "mitarbeiter": "M03",
-    "name": "Camille Perrin",
+    "name": "Mitarbeiter 3",
     "vorher": "nur_abgelaufen"
    },
    "erwartet": {
@@ -12185,7 +12185,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : le régime documentaire de la planification : deux valeurs seulement (nur_abgelaufen, auch_fehlend) ; le changer rend non planables ceux auxquels il manque un Nachweis, leur envoie une cloche nommée par fonction, et retire les cloches de ceux qui ne sont plus bloqués (verwaltung.dokumentRegelSetzen), passage du geste",
+   "text": "Inhaber : le régime documentaire de la planification : deux valeurs seulement (nur_abgelaufen, auch_fehlend) ; le changer rend non planables ceux auxquels il manque un Nachweis, leur envoie une cloche nommée par fonction, et retire les cloches de ceux qui ne sont plus bloqués (verwaltung.dokumentRegelSetzen), passage du geste",
    "rezept": {
     "schirm": "Stammdaten",
     "ankerVorschlag": [
@@ -12212,9 +12212,9 @@
    "eingabe": {
     "regel": "auch_fehlend",
     "drole": "einsatzleiter",
-    "akteur": "Wilfrid Jamesson",
+    "akteur": "l'Inhaber Jamesson",
     "mitarbeiter": "M03",
-    "name": "Camille Perrin",
+    "name": "Mitarbeiter 3",
     "vorher": "nur_abgelaufen"
    },
    "erwartet": {
@@ -12257,7 +12257,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf (sans le droit) tente verwaltung.dokumentRegelSetzen : refus, l'action est absente de son écran",
+   "text": "Einsatzleitung (sans le droit) tente verwaltung.dokumentRegelSetzen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "Stammdaten",
     "ankerVorschlag": [
@@ -12294,9 +12294,9 @@
    "eingabe": {
     "regel": "auch_fehlend",
     "drole": "master",
-    "akteur": "Wilfrid Jamesson",
+    "akteur": "l'Inhaber Jamesson",
     "mitarbeiter": "M03",
-    "name": "Camille Perrin",
+    "name": "Mitarbeiter 3",
     "vorher": "nur_abgelaufen"
    },
    "erwartet": {
@@ -12494,7 +12494,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer : une Kostenposition (catégorie, montant, date, chantier, règle de répartition) : saisie ou correction (verwaltungRepository.kostenSpeichern), passage du geste",
+   "text": "Verwaltung : une Kostenposition (catégorie, montant, date, chantier, règle de répartition) : saisie ou correction (verwaltungRepository.kostenSpeichern), passage du geste",
    "rezept": {
     "schirm": "kosten",
     "anker": [
@@ -12686,7 +12686,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit verwaltungRepository.kostenSpeichern depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit verwaltungRepository.kostenSpeichern depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "kosten",
     "anker": [
@@ -12851,7 +12851,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer : une Schulung (thème, période von-bis, coût, statut de paiement) dans state:verwaltung.schulungen ; elle ferme les journées du Mitarbeiter à la planification (verwaltungRepository.schulungSpeichern), passage du geste",
+   "text": "Verwaltung : une Schulung (thème, période von-bis, coût, statut de paiement) dans state:verwaltung.schulungen ; elle ferme les journées du Mitarbeiter à la planification (verwaltungRepository.schulungSpeichern), passage du geste",
    "rezept": {
     "schirm": "schulungen",
     "anker": [
@@ -13038,7 +13038,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit verwaltungRepository.schulungSpeichern depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit verwaltungRepository.schulungSpeichern depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "schulungen",
     "anker": [
@@ -13079,7 +13079,7 @@
       "uebertrag": 1
      }
     },
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -13203,7 +13203,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer : le compte de congés d'un Mitarbeiter (Anspruch, Genommen, Übertrag, année) dans state:verwaltung.urlaubKonto, écrit comme différence entre la saisie et la base lue à l'ouverture de la fiche (verwaltungRepository.urlaubSpeichern), passage du geste",
+   "text": "Verwaltung : le compte de congés d'un Mitarbeiter (Anspruch, Genommen, Übertrag, année) dans state:verwaltung.urlaubKonto, écrit comme différence entre la saisie et la base lue à l'ouverture de la fiche (verwaltungRepository.urlaubSpeichern), passage du geste",
    "rezept": {
     "schirm": "urlaubverw",
     "anker": [
@@ -13337,7 +13337,7 @@
       "uebertrag": 1
      }
     },
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-27|verwaltung|passage|verwaltungRepository.urlaubSpeichern#kontrolle"
     }
@@ -13401,7 +13401,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit verwaltungRepository.urlaubSpeichern depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit verwaltungRepository.urlaubSpeichern depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "urlaubverw",
     "anker": [
@@ -13431,7 +13431,7 @@
    "eingabe": {
     "fileId": "urlaubvorlage-vt2609-01",
     "fname": "Urlaubsantrag-Vorlage-2026.pdf",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -13550,7 +13550,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer : la Vorlage officielle de l'Urlaubsantrag (state:verwaltung.urlaubVorlage : fileId, nom, auteur, horodatage) que chaque Mitarbeiter télécharge (verwaltungRepository.urlaubVorlageSetzen), passage du geste",
+   "text": "Verwaltung : la Vorlage officielle de l'Urlaubsantrag (state:verwaltung.urlaubVorlage : fileId, nom, auteur, horodatage) que chaque Mitarbeiter télécharge (verwaltungRepository.urlaubVorlageSetzen), passage du geste",
    "rezept": {
     "schirm": "urlaubverw",
     "anker": [
@@ -13664,7 +13664,7 @@
    "eingabe": {
     "fileId": "urlaubvorlage-vt2609-02",
     "fname": "Urlaubsantrag-Vorlage-2026-v2.pdf",
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-27|verwaltung|passage|verwaltungRepository.urlaubVorlageSetzen#kontrolle"
     }
@@ -13728,7 +13728,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit verwaltungRepository.urlaubVorlageSetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit verwaltungRepository.urlaubVorlageSetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "urlaubverw",
     "anker": [
@@ -13762,7 +13762,7 @@
       "sid": null,
       "tag": "2026-11-26",
       "person": {
-       "name": "Jonas Weber",
+       "name": "Mitarbeiter 1",
        "maId": "m01"
       },
       "ort": {
@@ -13780,7 +13780,7 @@
       "sid": null,
       "tag": "2026-11-26",
       "person": {
-       "name": "Emre Kaya",
+       "name": "Mitarbeiter 2",
        "maId": "m02"
       },
       "ort": {
@@ -13795,7 +13795,7 @@
       "planNetto": 690
      }
     ],
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "rolle": "einsatzleiter"
    },
    "erwartet": {
@@ -13912,7 +13912,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : reprise en masse des heures du plan comme heures réelles (Ist) pour tout un Kasten, canal nach_plan, sous confirmation explicite (bestaetigt:true) (zeitbefundRepository.kastenNachPlan), passage du geste",
+   "text": "Einsatzleitung : reprise en masse des heures du plan comme heures réelles (Ist) pour tout un Kasten, canal nach_plan, sous confirmation explicite (bestaetigt:true) (zeitbefundRepository.kastenNachPlan), passage du geste",
    "rezept": {
     "schirm": "durchfuehrung",
     "anker": [
@@ -13940,7 +13940,7 @@
       "sid": null,
       "tag": "2026-11-26",
       "person": {
-       "name": "Jonas Weber",
+       "name": "Mitarbeiter 1",
        "maId": "m01"
       },
       "ort": {
@@ -13958,7 +13958,7 @@
       "sid": null,
       "tag": "2026-11-26",
       "person": {
-       "name": "Emre Kaya",
+       "name": "Mitarbeiter 2",
        "maId": "m02"
       },
       "ort": {
@@ -14054,7 +14054,7 @@
       "sid": null,
       "tag": "2026-11-26",
       "person": {
-       "name": "Jonas Weber",
+       "name": "Mitarbeiter 1",
        "maId": "m01"
       },
       "ort": {
@@ -14067,7 +14067,7 @@
       "bis": "19:00"
      }
     ],
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "rolle": "chefin",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-27|einsatzleiter|passage|zeitbefundRepository.kastenNachPlan#kontrolle"
@@ -14132,7 +14132,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit zeitbefundRepository.kastenNachPlan depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit zeitbefundRepository.kastenNachPlan depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "durchfuehrung",
     "anker": [
@@ -14158,7 +14158,7 @@
    "torOrt": "src/lib/dokument/ablage.js:1222",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
-    "von": "Marek Wolf",
+    "von": "Einsatzleitung",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -14233,7 +14233,7 @@
    "tor": "backup.adminProtokolleLoeschen",
    "torOrt": "src/lib/backup.js:1327",
    "eingabe": {
-    "wer": "Wilfrid Nya",
+    "wer": "Inhaber",
     "grund": "Protokolle der Aufbauwoche geleert: der Probelauf beginnt mit einem frischen Journal"
    },
    "erwartet": {
@@ -14278,7 +14278,7 @@
     "spielbar": false,
     "motif": "la garde de cette porte ne lit pas la Rechte-Matrix : aucun droit ne s'y retire pendant la session"
    },
-   "text": "Wilfrid Nya, droit retiré dans la même session, tente backup.adminProtokolleLoeschen : refus",
+   "text": "Inhaber, droit retiré dans la même session, tente backup.adminProtokolleLoeschen : refus",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -14306,9 +14306,9 @@
    "tor": "backup.backupWiederherstellen",
    "torOrt": "src/lib/backup.js:1655",
    "eingabe": {
-    "obj": "la photo posée par la réouverture du mois : la clé VOR_MONAT_OEFFNEN_KEY « backup:vor_monat_oeffnen:latest », lue par vorMonatOeffnenBackup() et portant { app: \"josan-cockpit\", typ: \"backup\", version: 2, welt: \"echt\", anlass: \"monat_oeffnen\", monat: \"2026-10\", grund: <le motif de la réouverture>, wer: \"Wilfrid Nya\", keys: { … } }",
+    "obj": "la photo posée par la réouverture du mois : la clé VOR_MONAT_OEFFNEN_KEY « backup:vor_monat_oeffnen:latest », lue par vorMonatOeffnenBackup() et portant { app: \"josan-cockpit\", typ: \"backup\", version: 2, welt: \"echt\", anlass: \"monat_oeffnen\", monat: \"2026-10\", grund: <le motif de la réouverture>, wer: \"Inhaber\", keys: { … } }",
     "optionen": {
-     "wer": "Wilfrid Nya",
+     "wer": "Inhaber",
      "schnappschuss": true
     }
    },
@@ -14354,7 +14354,7 @@
     "spielbar": false,
     "motif": "la garde de cette porte ne lit pas la Rechte-Matrix : aucun droit ne s'y retire pendant la session"
    },
-   "text": "Wilfrid Nya, droit retiré dans la même session, tente backup.backupWiederherstellen : refus",
+   "text": "Inhaber, droit retiré dans la même session, tente backup.backupWiederherstellen : refus",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -14382,7 +14382,7 @@
    "tor": "backup.dashboardsZuruecksetzen",
    "torOrt": "src/lib/backup.js:1047",
    "eingabe": {
-    "wer": "Wilfrid Nya",
+    "wer": "Inhaber",
     "grund": "Ende der Aufbauwoche: die operativen Tabellen des Probelaufs werden geleert, Planung und Stammdaten bleiben"
    },
    "erwartet": {
@@ -14427,7 +14427,7 @@
     "spielbar": false,
     "motif": "la garde de cette porte ne lit pas la Rechte-Matrix : aucun droit ne s'y retire pendant la session"
    },
-   "text": "Wilfrid Nya, droit retiré dans la même session, tente backup.dashboardsZuruecksetzen : refus",
+   "text": "Inhaber, droit retiré dans la même session, tente backup.dashboardsZuruecksetzen : refus",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -14456,7 +14456,7 @@
    "torOrt": "src/lib/baustelleCascade.js:3033",
    "eingabe": {
     "weeks": "props.data?.weeks — les semaines ACTUELLEMENT CHARGÉES par l'écran au moment du clic (DiagnoseView.jsx:902), pas nécessairement toute l'histoire du plan",
-    "wer": "Wilfrid Nya",
+    "wer": "Inhaber",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -14509,7 +14509,7 @@
     "spielbar": false,
     "motif": "la garde de cette porte ne lit pas la Rechte-Matrix : aucun droit ne s'y retire pendant la session"
    },
-   "text": "Wilfrid Nya, droit retiré dans la même session, tente baustelleCascade.verwaisteBaustellendatenBereinigen : refus",
+   "text": "Inhaber, droit retiré dans la même session, tente baustelleCascade.verwaisteBaustellendatenBereinigen : refus",
    "rezept": {
     "schirm": "diagnose",
     "anker": [
@@ -14542,12 +14542,12 @@
     "zone": "sakra",
     "bild": "data:image/png;base64,iVBORw0KGgo=",
     "person": {
-     "name": "Jonas Weber",
+     "name": "Mitarbeiter 1",
      "maId": "m01",
      "drole": "mitarbeiter"
     },
     "kundenName": "",
-    "einsaetze": "<Einsätze des Schichten du document : B01 Frankfurt, 27.11, M01 Jonas Weber en 150 SA>",
+    "einsaetze": "<Einsätze des Schichten du document : B01 Frankfurt, 27.11, M01 Mitarbeiter 1 en 150 SA>",
     "ereignisId": "ev-vt2609-m01-sakra-1",
     "zeit": "2026-11-27T14:05:00.000Z",
     "basis": {
@@ -14634,8 +14634,8 @@
    "torOrt": "src/modules/unterkunft/repository.js:2446",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
-    "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
-    "akteur": "Camille Perrin",
+    "text": "Mitarbeiter 3: Die Heizung in Zimmer 2 fällt nachts aus.",
+    "akteur": "Mitarbeiter 3",
     "mitarbeiter": "M03",
     "monat": "2026-11"
    },
@@ -14710,7 +14710,7 @@
    "torOrt": "src/modules/smart/woerterbuchRepository.js:116",
    "eingabe": {
     "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
-    "wer": "Wilfrid Nya",
+    "wer": "Inhaber",
     "grund": "LAUF 4, essai : falsche Baustelle gemeint",
     "rolle": "master",
     "zeit": "2026-11-27T10:20:00.000Z",
@@ -14765,7 +14765,7 @@
     "spielbar": false,
     "motif": "la garde de cette porte ne lit pas la Rechte-Matrix : aucun droit ne s'y retire pendant la session"
    },
-   "text": "Wilfrid Nya, droit retiré dans la même session, tente woerterbuchRepository.ablehnen : refus",
+   "text": "Inhaber, droit retiré dans la même session, tente woerterbuchRepository.ablehnen : refus",
    "rezept": {
     "schirm": "assistent",
     "anker": [
@@ -14788,7 +14788,7 @@
    "torOrt": "src/modules/smart/woerterbuchRepository.js:96",
    "eingabe": {
     "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
-    "wer": "Wilfrid Nya",
+    "wer": "Inhaber",
     "rolle": "master",
     "zeit": "2026-11-27T10:15:00.000Z",
     "basis": {
@@ -14842,7 +14842,7 @@
     "spielbar": false,
     "motif": "la garde de cette porte ne lit pas la Rechte-Matrix : aucun droit ne s'y retire pendant la session"
    },
-   "text": "Wilfrid Nya, droit retiré dans la même session, tente woerterbuchRepository.annehmen : refus",
+   "text": "Inhaber, droit retiré dans la même session, tente woerterbuchRepository.annehmen : refus",
    "rezept": {
     "schirm": "assistent",
     "anker": [
@@ -14872,7 +14872,7 @@
      "art": "baustelle",
      "name": "VT2609-B07 Kaiserslautern"
     },
-    "von": "Wilfrid Nya",
+    "von": "Inhaber",
     "rolle": "master",
     "zeit": "2026-11-27T10:00:00.000Z",
     "basis": {
@@ -14919,7 +14919,7 @@
     "spielbar": false,
     "motif": "la garde de cette porte ne lit pas la Rechte-Matrix : aucun droit ne s'y retire pendant la session"
    },
-   "text": "Wilfrid Nya, droit retiré dans la même session, tente woerterbuchRepository.vorschlagen : refus",
+   "text": "Inhaber, droit retiré dans la même session, tente woerterbuchRepository.vorschlagen : refus",
    "nach": [
     "2026-11-27|master|passage|woerterbuchRepository.vorschlagen#kontrolle"
    ]
@@ -14965,7 +14965,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master retire le droit « Entscheidungen umsetzen » à Marco Lenz pendant que son écran est ouvert",
+   "text": "Le Master retire le droit « Entscheidungen umsetzen » à Teamleitung pendant que son écran est ouvert",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -14989,7 +14989,7 @@
    "eingabe": {
     "id": "{id de la proposition posée par vorschlagen}",
     "status": "In Prüfung",
-    "akteur": "Marco Lenz",
+    "akteur": "Teamleitung",
     "notiz": "LAUF 4, essai : Vorschlag wird geprüft",
     "basis": {
      "art": "rest",
@@ -15040,7 +15040,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz, droit retiré dans la même session, tente entscheidungRepository.statusSetzen : refus",
+   "text": "Teamleitung, droit retiré dans la même session, tente entscheidungRepository.statusSetzen : refus",
    "rezept": {
     "schirm": "rentab",
     "anker": [
@@ -15076,7 +15076,7 @@
    "eingabe": {
     "id": "{id de la proposition posée par vorschlagen}",
     "erreicht": 350,
-    "akteur": "Marco Lenz",
+    "akteur": "Teamleitung",
     "notiz": null,
     "optionen": {
      "erreichtKosten": 300,
@@ -15131,7 +15131,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz, droit retiré dans la même session, tente entscheidungRepository.wirkungErfassen : refus",
+   "text": "Teamleitung, droit retiré dans la même session, tente entscheidungRepository.wirkungErfassen : refus",
    "rezept": {
     "schirm": "rentab",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.wirkungErfassen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › 📏 Wirkung erfassen »"
@@ -15187,7 +15187,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master rend le droit « Entscheidungen umsetzen » à Marco Lenz",
+   "text": "Le Master rend le droit « Entscheidungen umsetzen » à Teamleitung",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -15241,7 +15241,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master retire le droit « Urlaubskonten (Anspruch, Übertrag) » à Petra Sommer pendant que son écran est ouvert",
+   "text": "Le Master retire le droit « Urlaubskonten (Anspruch, Übertrag) » à Verwaltung pendant que son écran est ouvert",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -15265,7 +15265,7 @@
    "eingabe": {
     "maId": "m03",
     "jahr": 2027,
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -15315,7 +15315,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.urlaubJahrUebernehmen : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltungRepository.urlaubJahrUebernehmen : refus",
    "rezept": {
     "schirm": "urlaubverw",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubJahrUebernehmen : ansicht « urlaubverw », chemin « Urlaub-Verwaltung (à l'ouverture d'un dossier, sans bouton) »"
@@ -15354,7 +15354,7 @@
       "uebertrag": 1
      }
     },
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -15404,7 +15404,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.urlaubSpeichern : refus",
+   "text": "Verwaltung, droit retiré dans la même session, tente verwaltungRepository.urlaubSpeichern : refus",
    "rezept": {
     "schirm": "urlaubverw",
     "anker": [
@@ -15465,7 +15465,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master rend le droit « Urlaubskonten (Anspruch, Übertrag) » à Petra Sommer",
+   "text": "Le Master rend le droit « Urlaubskonten (Anspruch, Übertrag) » à Verwaltung",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -15519,7 +15519,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master retire le droit « Tages- & Wochenziele » à Marco Lenz pendant que son écran est ouvert",
+   "text": "Le Master retire le droit « Tages- & Wochenziele » à Teamleitung pendant que son écran est ouvert",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -15592,7 +15592,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.zielLoeschen : refus",
+   "text": "Teamleitung, droit retiré dans la même session, tente koordinationRepository.zielLoeschen : refus",
    "rezept": {
     "schirm": "ziele",
     "anker": [
@@ -15680,7 +15680,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.zielSpeichern : refus",
+   "text": "Teamleitung, droit retiré dans la même session, tente koordinationRepository.zielSpeichern : refus",
    "rezept": {
     "schirm": "ziele",
     "anker": [
@@ -15741,7 +15741,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master rend le droit « Tages- & Wochenziele » à Marco Lenz",
+   "text": "Le Master rend le droit « Tages- & Wochenziele » à Teamleitung",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -15818,7 +15818,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf tente sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen sans motif : refus (la réponse du collègue, reprise : kollegeAntwort remis à null, statut revenu à kollege, la reprise gardée dans kollegeRuecknahmen)",
+   "text": "Einsatzleitung tente sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen sans motif : refus (la réponse du collègue, reprise : kollegeAntwort remis à null, statut revenu à kollege, la reprise gardée dans kollegeRuecknahmen)",
    "rezept": {
     "schirm": "antr",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen : ansicht « antr », chemin « Anträge › carte Tausch › ↩ Antwort des Kollegen zurücknehmen »"
@@ -15986,7 +15986,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : la réponse du collègue, reprise : kollegeAntwort remis à null, statut revenu à kollege, la reprise gardée dans kollegeRuecknahmen (sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen), passage du geste",
+   "text": "Einsatzleitung : la réponse du collègue, reprise : kollegeAntwort remis à null, statut revenu à kollege, la reprise gardée dans kollegeRuecknahmen (sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen), passage du geste",
    "rezept": {
     "schirm": "antr",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen : ansicht « antr », chemin « Anträge › carte Tausch › ↩ Antwort des Kollegen zurücknehmen »"
@@ -16167,7 +16167,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "antr",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen : ansicht « antr », chemin « Anträge › carte Tausch › ↩ Antwort des Kollegen zurücknehmen »"
@@ -16240,7 +16240,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf tente sonstigeAntraegeRepository.tauschZurueckziehen sans motif : refus (un Schichttausch encore ouvert (kollege ou beantragt) retiré : statut entfallen, avec le motif du demandeur ou de la Disposition)",
+   "text": "Einsatzleitung tente sonstigeAntraegeRepository.tauschZurueckziehen sans motif : refus (un Schichttausch encore ouvert (kollege ou beantragt) retiré : statut entfallen, avec le motif du demandeur ou de la Disposition)",
    "rezept": {
     "schirm": "antr",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.tauschZurueckziehen : ansicht « antr », chemin « Anträge › carte Tausch › Antrag zurückziehen (côté Mitarbeiter : Meine Tauschanträge › zurückziehen) »"
@@ -16408,7 +16408,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit sonstigeAntraegeRepository.tauschZurueckziehen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit sonstigeAntraegeRepository.tauschZurueckziehen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "familie": "tausch-zurueckziehen-ma"
    },
@@ -16479,7 +16479,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya tente distanzRepository.entfernenWo sans motif : refus (les cases de la matrice des distances dont la clé satisfait le prédicat, retirées avec leur motif (purge du semis) ; `pruefer` est une fonction, non reproduite en JSON)",
+   "text": "Inhaber tente distanzRepository.entfernenWo sans motif : refus (les cases de la matrice des distances dont la clé satisfait le prédicat, retirées avec leur motif (purge du semis) ; `pruefer` est une fonction, non reproduite en JSON)",
    "rezept": {
     "schirm": "plan",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche distanzRepository.entfernenWo : ansicht « plan », chemin « Wochenplan › 🌱 SAAT (?saat=1) › Strecken purgieren »"
@@ -16624,7 +16624,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : les cases de la matrice des distances dont la clé satisfait le prédicat, retirées avec leur motif (purge du semis) ; `pruefer` est une fonction, non reproduite en JSON (distanzRepository.entfernenWo), passage du geste",
+   "text": "Inhaber : les cases de la matrice des distances dont la clé satisfait le prédicat, retirées avec leur motif (purge du semis) ; `pruefer` est une fonction, non reproduite en JSON (distanzRepository.entfernenWo), passage du geste",
    "rezept": {
     "schirm": "plan",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche distanzRepository.entfernenWo : ansicht « plan », chemin « Wochenplan › 🌱 SAAT (?saat=1) › Strecken purgieren »"
@@ -16703,7 +16703,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente distanzRepository.entfernenWo : refus, l'action est visible et refusée",
+   "text": "Statistik (sans le droit) tente distanzRepository.entfernenWo : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "plan",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche distanzRepository.entfernenWo : ansicht « plan », chemin « Wochenplan › 🌱 SAAT (?saat=1) › Strecken purgieren »"
@@ -16798,7 +16798,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit distanzRepository.entfernenWo depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit distanzRepository.entfernenWo depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "plan",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche distanzRepository.entfernenWo : ansicht « plan », chemin « Wochenplan › 🌱 SAAT (?saat=1) › Strecken purgieren »"
@@ -16823,10 +16823,10 @@
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27 (m14 + m07 + m15), m07 a dit « Ich komme »}",
     "person": {
      "maId": "m07",
-     "name": "Kamil Nowak"
+     "name": "Mitarbeiter 7"
     },
     "grund": "",
-    "akteur": "Kamil Nowak",
+    "akteur": "Mitarbeiter 7",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -16902,10 +16902,10 @@
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27 (m14 + m07 + m15), m07 a dit « Ich komme »}",
     "person": {
      "maId": "m07",
-     "name": "Kamil Nowak"
+     "name": "Mitarbeiter 7"
     },
     "grund": "LAUF 4, essai : mon enfant est malade, je ne peux plus venir",
-    "akteur": "Kamil Nowak",
+    "akteur": "Mitarbeiter 7",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -17120,10 +17120,10 @@
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27 (m14 + m07 + m15), m07 a dit « Ich komme »}",
     "person": {
      "maId": "m07",
-     "name": "Kamil Nowak"
+     "name": "Mitarbeiter 7"
     },
     "grund": "LAUF 4, essai : mon enfant est malade, je ne peux plus venir",
-    "akteur": "Kamil Nowak",
+    "akteur": "Mitarbeiter 7",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -17173,7 +17173,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente fahrgemeinschaftenRepository.empfangZurueckziehen : refus, l'action est absente de son écran",
+   "text": "Statistik (sans le droit) tente fahrgemeinschaftenRepository.empfangZurueckziehen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "ma:profil",
     "anker": [
@@ -17211,10 +17211,10 @@
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27}",
     "person": {
      "maId": "m07",
-     "name": "Kamil Nowak"
+     "name": "Mitarbeiter 7"
     },
     "grund": "second onglet, même retrait",
-    "akteur": "Kamil Nowak",
+    "akteur": "Mitarbeiter 7",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-27|mitarbeiter|passage|fahrgemeinschaftenRepository.empfangZurueckziehen#kontrolle"
     }
@@ -17313,10 +17313,10 @@
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27 (m14 + m07 + m15)}",
     "person": {
      "maId": "m15",
-     "name": "Burak Şahin"
+     "name": "Mitarbeiter 15"
     },
     "grund": "",
-    "akteur": "Burak Şahin",
+    "akteur": "Mitarbeiter 15",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -17392,10 +17392,10 @@
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27 (m14 + m07 + m15)}",
     "person": {
      "maId": "m15",
-     "name": "Burak Şahin"
+     "name": "Mitarbeiter 15"
     },
     "grund": "LAUF 4, essai : je ne peux pas mitfahren, rendez-vous médical",
-    "akteur": "Burak Şahin",
+    "akteur": "Mitarbeiter 15",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -17605,10 +17605,10 @@
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27 (m14 + m07 + m15)}",
     "person": {
      "maId": "m15",
-     "name": "Burak Şahin"
+     "name": "Mitarbeiter 15"
     },
     "grund": "LAUF 4, essai : je ne peux pas mitfahren, rendez-vous médical",
-    "akteur": "Burak Şahin",
+    "akteur": "Mitarbeiter 15",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -17658,7 +17658,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente fahrgemeinschaftenRepository.mitfahrtAbsagen : refus, l'action est absente de son écran",
+   "text": "Statistik (sans le droit) tente fahrgemeinschaftenRepository.mitfahrtAbsagen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "ma:profil",
     "anker": [
@@ -17696,10 +17696,10 @@
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27}",
     "person": {
      "maId": "m07",
-     "name": "Kamil Nowak"
+     "name": "Mitarbeiter 7"
     },
     "grund": "second onglet, autre passager qui ne peut pas venir",
-    "akteur": "Kamil Nowak",
+    "akteur": "Mitarbeiter 7",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-27|mitarbeiter|passage|fahrgemeinschaftenRepository.mitfahrtAbsagen#kontrolle"
     }
@@ -17840,7 +17840,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz tente koordinationRepository.zielLoeschen sans motif : refus (la suppression d'un Ziel (avec motif) et le retrait de ses trois cloches. Suppose le Ziel vt2609-ziel-fuhrpark-01 (rolle fuhrpark, posé avant par le Teamleiter via zielSpeichern avec cet id). Arguments positionnels (id, grund) écrits en objet)",
+   "text": "Teamleitung tente koordinationRepository.zielLoeschen sans motif : refus (la suppression d'un Ziel (avec motif) et le retrait de ses trois cloches. Suppose le Ziel vt2609-ziel-fuhrpark-01 (rolle fuhrpark, posé avant par le Teamleiter via zielSpeichern avec cet id). Arguments positionnels (id, grund) écrits en objet)",
    "rezept": {
     "schirm": "ziele",
     "anker": [
@@ -18016,7 +18016,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit koordinationRepository.zielLoeschen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit koordinationRepository.zielLoeschen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "ziele",
     "anker": [
@@ -18046,7 +18046,7 @@
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-6",
     "dateiId": "datei-tankbeleg-anfrage-nr-6",
-    "akteur": "Carla Ihde",
+    "akteur": "LN-Management",
     "grund": "LAUF 4, essai : photo déposée en double",
     "basis": {
      "art": "rest",
@@ -18143,7 +18143,7 @@
      "grund": "N0",
      "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
-     "erwartung": "N0 : aucun avis ne part ; les cloches de Mehmet Yıldız (m09, déposant du Beleg), du kraftstoff, du lnb et du teamleiter restent sans avis de ce geste"
+     "erwartung": "N0 : aucun avis ne part ; les cloches de Mitarbeiter 9 (m09, déposant du Beleg), du kraftstoff, du lnb et du teamleiter restent sans avis de ce geste"
     }
    ],
    "deckt": [
@@ -18160,7 +18160,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Carla Ihde : le fichier d'un Tankbeleg dans state:fuelreq (dateiId null, dateiGeloescht true, billet dateiPapierkorb ; le Beleg reste) (lnManagementRepository.tankbelegDateiLoeschen), passage du geste",
+   "text": "LN-Management : le fichier d'un Tankbeleg dans state:fuelreq (dateiId null, dateiGeloescht true, billet dateiPapierkorb ; le Beleg reste) (lnManagementRepository.tankbelegDateiLoeschen), passage du geste",
    "rezept": {
     "schirm": "ln",
     "ankerVorschlag": [
@@ -18190,7 +18190,7 @@
    "eingabe": {
     "id": "{id du Verbrauch confirmé par verbrauchBuchen}",
     "grund": "",
-    "wer": "Tim Reuter",
+    "wer": "Materialwirtschaft",
     "rolle": "material",
     "schreibRechte": null,
     "basis": {
@@ -18240,7 +18240,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Tim Reuter tente materialRepository.verbrauchZuruecknehmen sans motif : refus (un Verbrauch confirmé marqué storniert (stornoGrund, stornoVon, stornoTs) ; la ligne reste lisible et le bilan cesse de la compter)",
+   "text": "Materialwirtschaft tente materialRepository.verbrauchZuruecknehmen sans motif : refus (un Verbrauch confirmé marqué storniert (stornoGrund, stornoVon, stornoTs) ; la ligne reste lisible et le bilan cesse de la compter)",
    "rezept": {
     "schirm": "material",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verbrauchZuruecknehmen : ansicht « material », chemin « Material › Material-Lage mit Verbrauch › Verbrauch widerrufen »"
@@ -18261,7 +18261,7 @@
    "eingabe": {
     "id": "{id du Verbrauch confirmé par verbrauchBuchen}",
     "grund": "LAUF 4, essai : Verbrauch confirmé par erreur",
-    "wer": "Tim Reuter",
+    "wer": "Materialwirtschaft",
     "rolle": "material",
     "schreibRechte": null,
     "basis": {
@@ -18399,7 +18399,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Tim Reuter : un Verbrauch confirmé marqué storniert (stornoGrund, stornoVon, stornoTs) ; la ligne reste lisible et le bilan cesse de la compter (materialRepository.verbrauchZuruecknehmen), passage du geste",
+   "text": "Materialwirtschaft : un Verbrauch confirmé marqué storniert (stornoGrund, stornoVon, stornoTs) ; la ligne reste lisible et le bilan cesse de la compter (materialRepository.verbrauchZuruecknehmen), passage du geste",
    "rezept": {
     "schirm": "material",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verbrauchZuruecknehmen : ansicht « material », chemin « Material › Material-Lage mit Verbrauch › Verbrauch widerrufen »"
@@ -18512,7 +18512,7 @@
    "eingabe": {
     "id": "{id du Verbrauch}",
     "grund": "LAUF 4, essai : second onglet, même retrait",
-    "wer": "Bettina Rau",
+    "wer": "Geschäftsführung",
     "rolle": "chefin",
     "schreibRechte": null,
     "_zweitesOnglet": {
@@ -18578,7 +18578,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit materialRepository.verbrauchZuruecknehmen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit materialRepository.verbrauchZuruecknehmen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "material",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verbrauchZuruecknehmen : ansicht « material », chemin « Material › Material-Lage mit Verbrauch › Verbrauch widerrufen »"
@@ -18603,7 +18603,7 @@
     "id": "<id du projet VT2609-B08 LAUF 4 Essai, posé par projekteRepository.anlegen>",
     "titel": "VT2609-B08 LAUF 4 Essai",
     "pnr": "VT2609-B08",
-    "akteur": "Ruben Alt",
+    "akteur": "Projektmanagement",
     "grund": ""
    },
    "erwartet": {
@@ -18644,7 +18644,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Ruben Alt tente projekteRepository.loeschen sans motif : refus (supprime un Projekt de state:projekte avec tous ses Nachträge (state:nachtraege), sous motif, et trace projekt_geloescht)",
+   "text": "Projektmanagement tente projekteRepository.loeschen sans motif : refus (supprime un Projekt de state:projekte avec tous ses Nachträge (state:nachtraege), sous motif, et trace projekt_geloescht)",
    "rezept": {
     "schirm": "projekte",
     "anker": [
@@ -18675,7 +18675,7 @@
     "id": "<id du projet VT2609-B08 LAUF 4 Essai, posé par projekteRepository.anlegen>",
     "titel": "VT2609-B08 LAUF 4 Essai",
     "pnr": "VT2609-B08",
-    "akteur": "Ruben Alt",
+    "akteur": "Projektmanagement",
     "grund": "LAUF 4, essai : projet d'essai supprimé"
    },
    "erwartet": {
@@ -18802,7 +18802,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Ruben Alt : supprime un Projekt de state:projekte avec tous ses Nachträge (state:nachtraege), sous motif, et trace projekt_geloescht (projekteRepository.loeschen), passage du geste",
+   "text": "Projektmanagement : supprime un Projekt de state:projekte avec tous ses Nachträge (state:nachtraege), sous motif, et trace projekt_geloescht (projekteRepository.loeschen), passage du geste",
    "rezept": {
     "schirm": "projekte",
     "anker": [
@@ -18921,7 +18921,7 @@
     "id": "<id du projet VT2609-B09 LAUF 4 Essai>",
     "titel": "VT2609-B09 LAUF 4 Essai",
     "pnr": "VT2609-B09",
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "grund": "second onglet",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-27|projektmanager|passage|projekteRepository.loeschen#kontrolle"
@@ -18986,7 +18986,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit projekteRepository.loeschen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit projekteRepository.loeschen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "projekte",
     "anker": [
@@ -19015,7 +19015,7 @@
    "torOrt": "src/modules/smart/woerterbuchRepository.js:116",
    "eingabe": {
     "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
-    "wer": "Wilfrid Nya",
+    "wer": "Inhaber",
     "grund": "",
     "rolle": "master",
     "zeit": "2026-11-27T10:20:00.000Z",
@@ -19066,7 +19066,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya tente woerterbuchRepository.ablehnen sans motif : refus (écarte une proposition de mot, avec son motif : l'entrée passe « abgelehnt » ; la Disposition est avertie)",
+   "text": "Inhaber tente woerterbuchRepository.ablehnen sans motif : refus (écarte une proposition de mot, avec son motif : l'entrée passe « abgelehnt » ; la Disposition est avertie)",
    "rezept": {
     "schirm": "assistent",
     "anker": [
@@ -19089,7 +19089,7 @@
    "torOrt": "src/modules/smart/woerterbuchRepository.js:116",
    "eingabe": {
     "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
-    "wer": "Wilfrid Nya",
+    "wer": "Inhaber",
     "grund": "LAUF 4, essai : falsche Baustelle gemeint",
     "rolle": "master",
     "zeit": "2026-11-27T10:20:00.000Z",
@@ -19321,7 +19321,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : écarte une proposition de mot, avec son motif : l'entrée passe « abgelehnt » ; la Disposition est avertie (woerterbuchRepository.ablehnen), passage du geste",
+   "text": "Inhaber : écarte une proposition de mot, avec son motif : l'entrée passe « abgelehnt » ; la Disposition est avertie (woerterbuchRepository.ablehnen), passage du geste",
    "rezept": {
     "schirm": "assistent",
     "anker": [
@@ -19352,7 +19352,7 @@
    "torOrt": "src/modules/smart/woerterbuchRepository.js:116",
    "eingabe": {
     "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
-    "wer": "Marco Lenz",
+    "wer": "Teamleitung",
     "grund": "LAUF 4, essai : falsche Baustelle gemeint",
     "rolle": "teamleiter",
     "zeit": "2026-11-27T10:20:00.000Z",
@@ -19405,7 +19405,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz (sans le droit) tente woerterbuchRepository.ablehnen : refus, l'action est visible et refusée",
+   "text": "Teamleitung (sans le droit) tente woerterbuchRepository.ablehnen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "assistent",
     "anker": [
@@ -19438,7 +19438,7 @@
    "torOrt": "src/modules/smart/woerterbuchRepository.js:116",
    "eingabe": {
     "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
-    "wer": "Bettina Rau",
+    "wer": "Geschäftsführung",
     "grund": "second onglet, même rejet",
     "rolle": "chefin",
     "zeit": "2026-11-27T10:20:05.000Z",
@@ -19509,7 +19509,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya, second onglet ouvert avant le passage, écrit woerterbuchRepository.ablehnen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Inhaber, second onglet ouvert avant le passage, écrit woerterbuchRepository.ablehnen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "assistent",
     "anker": [
@@ -19538,7 +19538,7 @@
     "codes": [
      "100 SI"
     ],
-    "von": "Petra Sommer",
+    "von": "Verwaltung",
     "grund": ""
    },
    "erwartet": {
@@ -19579,7 +19579,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer tente funktionenRepository.funktionenZuruecknehmen sans motif : refus (retrait de codes de Funktion (ou de tous) dans la fiche d'un Mitarbeiter (app:stammdaten), puis Zuordnung de la Verwaltung remise en phase)",
+   "text": "Verwaltung tente funktionenRepository.funktionenZuruecknehmen sans motif : refus (retrait de codes de Funktion (ou de tous) dans la fiche d'un Mitarbeiter (app:stammdaten), puis Zuordnung de la Verwaltung remise en phase)",
    "rezept": {
     "schirm": "stamm",
     "anker": [
@@ -19605,7 +19605,7 @@
     "codes": [
      "100 SI"
     ],
-    "von": "Petra Sommer",
+    "von": "Verwaltung",
     "grund": "LAUF 4, essai : 100 SI zu Unrecht bestätigt"
    },
    "erwartet": {
@@ -19718,7 +19718,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer : retrait de codes de Funktion (ou de tous) dans la fiche d'un Mitarbeiter (app:stammdaten), puis Zuordnung de la Verwaltung remise en phase (funktionenRepository.funktionenZuruecknehmen), passage du geste",
+   "text": "Verwaltung : retrait de codes de Funktion (ou de tous) dans la fiche d'un Mitarbeiter (app:stammdaten), puis Zuordnung de la Verwaltung remise en phase (funktionenRepository.funktionenZuruecknehmen), passage du geste",
    "rezept": {
     "schirm": "stamm",
     "anker": [
@@ -19748,7 +19748,7 @@
     "codes": [
      "100 SI"
     ],
-    "von": "Marco Lenz",
+    "von": "Teamleitung",
     "grund": "LAUF 4, essai : 100 SI zu Unrecht bestätigt",
     "basis": {
      "art": "rest",
@@ -19800,7 +19800,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz (sans le droit) tente funktionenRepository.funktionenZuruecknehmen : refus, l'action est visible et refusée",
+   "text": "Teamleitung (sans le droit) tente funktionenRepository.funktionenZuruecknehmen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "stamm",
     "anker": [
@@ -19836,7 +19836,7 @@
     "codes": [
      "400 ATWS BED"
     ],
-    "von": "Bettina Rau",
+    "von": "Geschäftsführung",
     "grund": "second onglet, autre code à reprendre",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-27|verwaltung|passage|funktionenRepository.funktionenZuruecknehmen#kontrolle"
@@ -19901,7 +19901,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit funktionenRepository.funktionenZuruecknehmen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit funktionenRepository.funktionenZuruecknehmen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "stamm",
     "anker": [
@@ -19928,7 +19928,7 @@
    "eingabe": {
     "id": "{kosten:Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai}",
     "grund": "",
-    "akteur": "Petra Sommer"
+    "akteur": "Verwaltung"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -19968,7 +19968,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer tente verwaltungRepository.kostenLoeschen sans motif : refus (une Kostenposition retirée vers le Papierkorb avec son motif ; sa Zuordnung du Statistiker (state:statistik) est gardée sous le bras pour le retour)",
+   "text": "Verwaltung tente verwaltungRepository.kostenLoeschen sans motif : refus (une Kostenposition retirée vers le Papierkorb avec son motif ; sa Zuordnung du Statistiker (state:statistik) est gardée sous le bras pour le retour)",
    "rezept": {
     "schirm": "kosten",
     "anker": [
@@ -19995,7 +19995,7 @@
    "eingabe": {
     "id": "{kosten:Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai}",
     "grund": "LAUF 4, essai : saisie en double",
-    "akteur": "Petra Sommer"
+    "akteur": "Verwaltung"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -20121,7 +20121,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer : une Kostenposition retirée vers le Papierkorb avec son motif ; sa Zuordnung du Statistiker (state:statistik) est gardée sous le bras pour le retour (verwaltungRepository.kostenLoeschen), passage du geste",
+   "text": "Verwaltung : une Kostenposition retirée vers le Papierkorb avec son motif ; sa Zuordnung du Statistiker (state:statistik) est gardée sous le bras pour le retour (verwaltungRepository.kostenLoeschen), passage du geste",
    "rezept": {
     "schirm": "kosten",
     "anker": [
@@ -20142,7 +20142,7 @@
       "id": "{kosten:Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai, au Papierkorb}",
       "bezeichnung": "Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai",
       "grund": "LAUF 4, Rückweg : position remise au registre",
-      "akteur": "Petra Sommer",
+      "akteur": "Verwaltung",
       "drole": "verwaltung"
      }
     }
@@ -20242,7 +20242,7 @@
    "eingabe": {
     "id": "{kosten:Verpflegung VT2609-B02 Mannheim · LAUF 4 essai}",
     "grund": "LAUF 4, second onglet : autre position",
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-27|verwaltung|passage|verwaltungRepository.kostenLoeschen#kontrolle"
     }
@@ -20306,7 +20306,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit verwaltungRepository.kostenLoeschen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit verwaltungRepository.kostenLoeschen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "kosten",
     "anker": [
@@ -20336,7 +20336,7 @@
    "eingabe": {
     "id": "vt2609-up-m02-2026-12-01",
     "grund": "",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -20384,7 +20384,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer tente verwaltungRepository.schulungLoeschen sans motif : refus (une Schulung : elle quitte schulungen pour schulungenPapierkorb avec son coût, sa période et le motif)",
+   "text": "Verwaltung tente verwaltungRepository.schulungLoeschen sans motif : refus (une Schulung : elle quitte schulungen pour schulungenPapierkorb avec son coût, sa période et le motif)",
    "rezept": {
     "schirm": "schulungen",
     "anker": [
@@ -20411,7 +20411,7 @@
    "eingabe": {
     "id": "vt2609-up-m02-2026-12-01",
     "grund": "LAUF 4, essai : Schulung doppelt angelegt",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -20541,7 +20541,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer : une Schulung : elle quitte schulungen pour schulungenPapierkorb avec son coût, sa période et le motif (verwaltungRepository.schulungLoeschen), passage du geste",
+   "text": "Verwaltung : une Schulung : elle quitte schulungen pour schulungenPapierkorb avec son coût, sa période et le motif (verwaltungRepository.schulungLoeschen), passage du geste",
    "rezept": {
     "schirm": "schulungen",
     "anker": [
@@ -20658,7 +20658,7 @@
    "eingabe": {
     "id": "vt2609-up-m02-2026-12-01",
     "grund": "second onglet, même Schulung",
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-27|verwaltung|passage|verwaltungRepository.schulungLoeschen#kontrolle"
     }
@@ -20722,7 +20722,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit verwaltungRepository.schulungLoeschen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit verwaltungRepository.schulungLoeschen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "schulungen",
     "anker": [
@@ -20752,7 +20752,7 @@
    "eingabe": {
     "jahr": 2026,
     "grund": "",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "drole": "verwaltung",
     "basis": {
      "art": "rest",
@@ -20801,7 +20801,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer tente verwaltungRepository.uebertragVerfallAufheben sans motif : refus (la marque « Verfall gebucht » d'une année est retirée (uebertragVerfallGebucht[jahr]) : le report de congé de l'an passé n'est plus déclaré perdu)",
+   "text": "Verwaltung tente verwaltungRepository.uebertragVerfallAufheben sans motif : refus (la marque « Verfall gebucht » d'une année est retirée (uebertragVerfallGebucht[jahr]) : le report de congé de l'an passé n'est plus déclaré perdu)",
    "rezept": {
     "schirm": "urlaubverw",
     "anker": [
@@ -20916,7 +20916,7 @@
    "eingabe": {
     "jahr": 2026,
     "grund": "second onglet, même marque",
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "drole": "chefin",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-26|verwaltung|passage|verwaltungRepository.uebertragVerfallAufheben#kontrolle"
@@ -20985,7 +20985,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit verwaltungRepository.uebertragVerfallAufheben depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit verwaltungRepository.uebertragVerfallAufheben depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "urlaubverw",
     "anker": [
@@ -21014,7 +21014,7 @@
    "torOrt": "src/modules/verwaltung/repository.js:3547",
    "eingabe": {
     "grund": "",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "drole": "verwaltung"
    },
    "erwartet": {
@@ -21055,7 +21055,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer tente verwaltungRepository.urlaubVorlageEntfernen sans motif : refus (la Vorlage officielle de l'Urlaubsantrag (state:verwaltung.urlaubVorlage) repasse à null, avec son binaire et sa ligne d'index)",
+   "text": "Verwaltung tente verwaltungRepository.urlaubVorlageEntfernen sans motif : refus (la Vorlage officielle de l'Urlaubsantrag (state:verwaltung.urlaubVorlage) repasse à null, avec son binaire et sa ligne d'index)",
    "rezept": {
     "schirm": "urlaubverw",
     "anker": [
@@ -21081,7 +21081,7 @@
    "torOrt": "src/modules/verwaltung/repository.js:3547",
    "eingabe": {
     "grund": "LAUF 4, essai : falsche Vorlage hochgeladen",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "drole": "verwaltung"
    },
    "erwartet": {
@@ -21182,7 +21182,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer : la Vorlage officielle de l'Urlaubsantrag (state:verwaltung.urlaubVorlage) repasse à null, avec son binaire et sa ligne d'index (verwaltungRepository.urlaubVorlageEntfernen), passage du geste",
+   "text": "Verwaltung : la Vorlage officielle de l'Urlaubsantrag (state:verwaltung.urlaubVorlage) repasse à null, avec son binaire et sa ligne d'index (verwaltungRepository.urlaubVorlageEntfernen), passage du geste",
    "rezept": {
     "schirm": "urlaubverw",
     "anker": [
@@ -21299,7 +21299,7 @@
    "torOrt": "src/modules/verwaltung/repository.js:3547",
    "eingabe": {
     "grund": "second onglet, même Vorlage",
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "drole": "chefin",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-27|verwaltung|passage|verwaltungRepository.urlaubVorlageEntfernen#kontrolle"
@@ -21364,7 +21364,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit verwaltungRepository.urlaubVorlageEntfernen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit verwaltungRepository.urlaubVorlageEntfernen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "urlaubverw",
     "anker": [
@@ -21397,7 +21397,7 @@
       "sid": null,
       "tag": "2026-11-26",
       "person": {
-       "name": "Jonas Weber",
+       "name": "Mitarbeiter 1",
        "maId": "m01"
       },
       "ort": {
@@ -21408,7 +21408,7 @@
       }
      }
     ],
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "rolle": "einsatzleiter",
     "grund": "Reprise erronée, l'Ist réel diffère du plan"
    },
@@ -21536,7 +21536,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : la reprise d'heures posées « nach Plan », et seulement celles-là ; une Ist saisie par quelqu'un n'est jamais retirée par cette porte (zeitbefundRepository.kastenNachPlanZuruecknehmen), passage du geste",
+   "text": "Einsatzleitung : la reprise d'heures posées « nach Plan », et seulement celles-là ; une Ist saisie par quelqu'un n'est jamais retirée par cette porte (zeitbefundRepository.kastenNachPlanZuruecknehmen), passage du geste",
    "rezept": {
     "schirm": "durchfuehrung",
     "anker": [
@@ -21569,7 +21569,7 @@
     "sid": null,
     "tag": "2026-11-26",
     "person": {
-     "name": "Jonas Weber",
+     "name": "Mitarbeiter 1",
      "maId": "m01"
     },
     "ort": {
@@ -21580,7 +21580,7 @@
     },
     "kategorie": "zeit_falsch",
     "text": "",
-    "akteur": "Sabine Krug",
+    "akteur": "Lohnbuchhaltung",
     "rolle": "lohn"
    },
    "erwartet": {
@@ -21647,7 +21647,7 @@
     "sid": null,
     "tag": "2026-11-26",
     "person": {
-     "name": "Jonas Weber",
+     "name": "Mitarbeiter 1",
      "maId": "m01"
     },
     "ort": {
@@ -21744,7 +21744,7 @@
     "sid": null,
     "tag": "2026-11-26",
     "person": {
-     "name": "Jonas Weber",
+     "name": "Mitarbeiter 1",
      "maId": "m01"
     },
     "ort": {
@@ -21755,7 +21755,7 @@
     },
     "kategorie": "nachgemeldet",
     "text": "Deuxième onglet, lecture périmée",
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "rolle": "chefin",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-26|lohn|passage|zeitbefundRepository.korrigieren#kontrolle"
@@ -21820,7 +21820,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit zeitbefundRepository.korrigieren depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit zeitbefundRepository.korrigieren depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "durchfuehrung",
     "anker": [
@@ -21848,7 +21848,7 @@
     "sid": null,
     "tag": "2026-11-26",
     "person": {
-     "name": "Jonas Weber",
+     "name": "Mitarbeiter 1",
      "maId": "m01"
     },
     "ort": {
@@ -21857,7 +21857,7 @@
      "d": "26.11",
      "pi": 0
     },
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "rolle": "einsatzleiter",
     "grund": ""
    },
@@ -21899,7 +21899,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf tente zeitbefundRepository.qualifizierungZuruecknehmen sans motif : refus (la reprise d'une qualification de présence : la case redevient « offen », sans motif conservé, la Meldung suivante repart de zéro)",
+   "text": "Einsatzleitung tente zeitbefundRepository.qualifizierungZuruecknehmen sans motif : refus (la reprise d'une qualification de présence : la case redevient « offen », sans motif conservé, la Meldung suivante repart de zéro)",
    "rezept": {
     "schirm": "durchfuehrung",
     "anker": [
@@ -21924,7 +21924,7 @@
     "sid": null,
     "tag": "2026-11-26",
     "person": {
-     "name": "Jonas Weber",
+     "name": "Mitarbeiter 1",
      "maId": "m01"
     },
     "ort": {
@@ -22012,7 +22012,7 @@
     "sid": null,
     "tag": "2026-11-26",
     "person": {
-     "name": "Jonas Weber",
+     "name": "Mitarbeiter 1",
      "maId": "m01"
     },
     "ort": {
@@ -22021,7 +22021,7 @@
      "d": "26.11",
      "pi": 0
     },
-    "akteur": "Sabine Krug",
+    "akteur": "Lohnbuchhaltung",
     "rolle": "lohn",
     "grund": "Deuxième onglet, lecture périmée",
     "_zweitesOnglet": {
@@ -22087,7 +22087,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit zeitbefundRepository.qualifizierungZuruecknehmen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit zeitbefundRepository.qualifizierungZuruecknehmen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "durchfuehrung",
     "anker": [
@@ -22115,9 +22115,9 @@
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-26}",
     "typName": "Aufenthaltstitel und Arbeitserlaubnis",
     "mitarbeiterId": "m15",
-    "mitarbeiterName": "Burak Şahin",
+    "mitarbeiterName": "Mitarbeiter 15",
     "grund": "",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "drole": "verwaltung"
    },
    "erwartet": {
@@ -22158,7 +22158,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer tente verwaltungRepository.dokumentEndgueltigLoeschen sans motif : refus (la purge définitive (Art. 17 DSGVO) d'un document déjà archivé : pièce, fichier et note de la Personalakte, binaire et ligne d'index)",
+   "text": "Verwaltung tente verwaltungRepository.dokumentEndgueltigLoeschen sans motif : refus (la purge définitive (Art. 17 DSGVO) d'un document déjà archivé : pièce, fichier et note de la Personalakte, binaire et ligne d'index)",
    "rezept": {
     "schirm": "dokumente",
     "ankerVorschlag": [
@@ -22186,7 +22186,7 @@
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-26}",
     "typName": "Aufenthaltstitel und Arbeitserlaubnis",
     "mitarbeiterId": "m15",
-    "mitarbeiterName": "Burak Şahin",
+    "mitarbeiterName": "Mitarbeiter 15",
     "grund": "LAUF 4, essai : purge Art. 17 DSGVO sur demande de l'intéressé",
     "akteur": "Qualitätsmanagement",
     "drole": "qm"
@@ -22269,9 +22269,9 @@
     "id": "{dokument:m14/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-26}",
     "typName": "Aufenthaltstitel und Arbeitserlaubnis",
     "mitarbeiterId": "m14",
-    "mitarbeiterName": "Stefan Huber",
+    "mitarbeiterName": "Mitarbeiter 14",
     "grund": "LAUF 4, second onglet : autre pièce archivée",
-    "akteur": "Wilfrid Nya",
+    "akteur": "Inhaber",
     "drole": "master",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle"
@@ -22336,7 +22336,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit verwaltungRepository.dokumentEndgueltigLoeschen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit verwaltungRepository.dokumentEndgueltigLoeschen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "dokumente",
     "ankerVorschlag": [
@@ -22367,7 +22367,7 @@
     "id": "{kosten:Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai, au Papierkorb}",
     "bezeichnung": "Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai",
     "grund": "",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "drole": "verwaltung"
    },
    "erwartet": {
@@ -22408,7 +22408,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer tente verwaltungRepository.kostenWiederherstellen sans motif : refus (une Kostenposition du Papierkorb remise dans la rentabilité, avec sa Zuordnung du Statistiker, son motif et sa date d'origine)",
+   "text": "Verwaltung tente verwaltungRepository.kostenWiederherstellen sans motif : refus (une Kostenposition du Papierkorb remise dans la rentabilité, avec sa Zuordnung du Statistiker, son motif et sa date d'origine)",
    "rezept": {
     "schirm": "kosten",
     "anker": [
@@ -22436,7 +22436,7 @@
     "id": "{kosten:Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai, au Papierkorb}",
     "bezeichnung": "Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai",
     "grund": "LAUF 4, essai : position remise",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "drole": "verwaltung"
    },
    "erwartet": {
@@ -22560,7 +22560,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer : une Kostenposition du Papierkorb remise dans la rentabilité, avec sa Zuordnung du Statistiker, son motif et sa date d'origine (verwaltungRepository.kostenWiederherstellen), passage du geste",
+   "text": "Verwaltung : une Kostenposition du Papierkorb remise dans la rentabilité, avec sa Zuordnung du Statistiker, son motif et sa date d'origine (verwaltungRepository.kostenWiederherstellen), passage du geste",
    "rezept": {
     "schirm": "kosten",
     "anker": [
@@ -22678,7 +22678,7 @@
     "id": "{kosten:Verpflegung VT2609-B02 Mannheim · LAUF 4 essai, au Papierkorb}",
     "bezeichnung": "Verpflegung VT2609-B02 Mannheim · LAUF 4 essai",
     "grund": "LAUF 4, second onglet : autre position remise",
-    "akteur": "Wilfrid Nya",
+    "akteur": "Inhaber",
     "drole": "master",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-27|verwaltung|passage|verwaltungRepository.kostenWiederherstellen#kontrolle"
@@ -22743,7 +22743,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit verwaltungRepository.kostenWiederherstellen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit verwaltungRepository.kostenWiederherstellen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "kosten",
     "anker": [
@@ -22773,7 +22773,7 @@
    "eingabe": {
     "id": "vt2609-up-m02-2026-12-01",
     "grund": "",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "drole": "verwaltung",
     "basis": {
      "art": "rest",
@@ -22822,7 +22822,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer tente verwaltungRepository.schulungWiederherstellen sans motif : refus (une Schulung retirée : elle revient du Papierkorb dans schulungen avec son coût et sa période)",
+   "text": "Verwaltung tente verwaltungRepository.schulungWiederherstellen sans motif : refus (une Schulung retirée : elle revient du Papierkorb dans schulungen avec son coût et sa période)",
    "rezept": {
     "schirm": "schulungen",
     "anker": [
@@ -22849,7 +22849,7 @@
    "eingabe": {
     "id": "vt2609-up-m02-2026-12-01",
     "grund": "LAUF 4, essai : Schulung wird doch gebraucht",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "drole": "verwaltung",
     "basis": {
      "art": "rest",
@@ -22970,7 +22970,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer : une Schulung retirée : elle revient du Papierkorb dans schulungen avec son coût et sa période (verwaltungRepository.schulungWiederherstellen), passage du geste",
+   "text": "Verwaltung : une Schulung retirée : elle revient du Papierkorb dans schulungen avec son coût et sa période (verwaltungRepository.schulungWiederherstellen), passage du geste",
    "rezept": {
     "schirm": "schulungen",
     "anker": [
@@ -23089,7 +23089,7 @@
    "eingabe": {
     "id": "vt2609-up-m02-2026-12-01",
     "grund": "second onglet, même Schulung",
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "drole": "chefin",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-27|verwaltung|passage|verwaltungRepository.schulungWiederherstellen#kontrolle"
@@ -23158,7 +23158,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit verwaltungRepository.schulungWiederherstellen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit verwaltungRepository.schulungWiederherstellen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "schulungen",
     "anker": [
@@ -23406,9 +23406,9 @@
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27 (m14 + m07 + m15)}",
     "person": {
      "maId": "m07",
-     "name": "Kamil Nowak"
+     "name": "Mitarbeiter 7"
     },
-    "akteur": "Kamil Nowak",
+    "akteur": "Mitarbeiter 7",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -23475,10 +23475,10 @@
       "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27}",
       "person": {
        "maId": "m07",
-       "name": "Kamil Nowak"
+       "name": "Mitarbeiter 7"
       },
       "grund": "LAUF 4, essai R2 : la Zusage est reprise",
-      "akteur": "Kamil Nowak"
+      "akteur": "Mitarbeiter 7"
      }
     }
    }
@@ -23497,7 +23497,7 @@
    "torOrt": "src/modules/fuhrpark/repository.js:1727",
    "eingabe": {
     "maId": "m10",
-    "maName": "Tobias Reim",
+    "maName": "Mitarbeiter 10",
     "grund": "LAUF 4, essai : Ersatzfahrzeug für Montag, Baustelle B02 Mannheim",
     "fahrzeugId": null,
     "basis": {
@@ -23651,7 +23651,7 @@
      "eingabe": {
       "id": "<id du Ziel « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
       "status": "offen",
-      "wer": "Marco Lenz",
+      "wer": "Teamleitung",
       "rolle": "teamleiter"
      }
     }
@@ -23672,7 +23672,7 @@
    "eingabe": {
     "id": "<id du Ziel « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
     "status": "erreicht",
-    "wer": "Marco Lenz",
+    "wer": "Teamleitung",
     "rolle": "teamleiter",
     "basis": {
      "art": "rest",
@@ -23740,7 +23740,7 @@
      "eingabe": {
       "id": "<id du Ziel « Keine kritische Schicht unbestätigt » (Einsatzleitung)>",
       "status": "offen",
-      "wer": "Marco Lenz",
+      "wer": "Teamleitung",
       "rolle": "teamleiter"
      }
     }
@@ -23762,7 +23762,7 @@
     "anfrageId": "{anfrageId}",
     "maId": "m13",
     "grund": "Quittung an der Tankstelle nicht mitgenommen",
-    "akteur": "Piotr Zieliński",
+    "akteur": "Mitarbeiter 13",
     "karte": {
      "kraftstoff:ma_nachtraeglich": "ein"
     },
@@ -23840,7 +23840,7 @@
     "geprueft": true,
     "optionen": {
      "drole": "projektmanager",
-     "akteur": "Ruben Alt",
+     "akteur": "Projektmanagement",
      "grund": ""
     }
    },
@@ -23896,7 +23896,7 @@
       "geprueft": false,
       "optionen": {
        "drole": "teamleiter",
-       "akteur": "Marco Lenz",
+       "akteur": "Teamleitung",
        "grund": "LAUF 4, essai R2 : visa repris"
       }
      }
@@ -23922,7 +23922,7 @@
       "gesamt": 36000
      }
     },
-    "akteur": "Ruben Alt",
+    "akteur": "Projektmanagement",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -23992,7 +23992,7 @@
         "gesamt": "<budget lu avant le geste>"
        }
       },
-      "akteur": "Ruben Alt"
+      "akteur": "Projektmanagement"
      }
     }
    }
@@ -24013,7 +24013,7 @@
     "kunde": "AVG Karlsruhe",
     "code": "250",
     "preis": 62.5,
-    "akteur": "Ruben Alt",
+    "akteur": "Projektmanagement",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -24079,7 +24079,7 @@
       "kunde": "AVG Karlsruhe",
       "code": "250",
       "preis": "",
-      "akteur": "Ruben Alt"
+      "akteur": "Projektmanagement"
      }
     }
    }
@@ -24098,7 +24098,7 @@
    "torOrt": "src/modules/smart/woerterbuchRepository.js:96",
    "eingabe": {
     "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
-    "wer": "Wilfrid Nya",
+    "wer": "Inhaber",
     "rolle": "master",
     "zeit": "2026-11-27T10:15:00.000Z",
     "basis": {
@@ -24166,7 +24166,7 @@
      "tor": "woerterbuchRepository.ablehnen",
      "eingabe": {
       "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
-      "wer": "Wilfrid Nya",
+      "wer": "Inhaber",
       "grund": "LAUF 4, essai R2 : acceptation reprise",
       "rolle": "master",
       "zeit": "2026-11-27T10:30:00.000Z"
@@ -24192,7 +24192,7 @@
      "art": "baustelle",
      "name": "VT2609-B07 Kaiserslautern"
     },
-    "von": "Wilfrid Nya",
+    "von": "Inhaber",
     "rolle": "master",
     "zeit": "2026-11-27T10:00:00.000Z",
     "basis": {
@@ -24253,7 +24253,7 @@
    "eingabe": {
     "id": "{id de la proposition posée par vorschlagen}",
     "status": "In Prüfung",
-    "akteur": "Marco Lenz",
+    "akteur": "Teamleitung",
     "notiz": "LAUF 4, essai : Vorschlag wird geprüft",
     "basis": {
      "art": "rest",
@@ -24320,7 +24320,7 @@
      "eingabe": {
       "id": "{id de la proposition posée par vorschlagen}",
       "status": "Vorgeschlagen",
-      "akteur": "Marco Lenz",
+      "akteur": "Teamleitung",
       "notiz": "LAUF 4, essai R2 : ancien statut reposé"
      }
     }
@@ -24340,8 +24340,8 @@
    "torOrt": "src/modules/unterkunft/repository.js:2446",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
-    "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
-    "akteur": "Camille Perrin",
+    "text": "Mitarbeiter 3: Die Heizung in Zimmer 2 fällt nachts aus.",
+    "akteur": "Mitarbeiter 3",
     "mitarbeiter": "M03",
     "monat": "2026-11"
    },
@@ -24415,7 +24415,7 @@
    "eingabe": {
     "id": "vt2609-uk-01",
     "belegungId": "<id d'une Belegung fällig dans vt2609-uk-01>",
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "rolle": "unterkunft",
     "basis": {
      "art": "rest",
@@ -24496,9 +24496,9 @@
    "eingabe": {
     "regel": "auch_fehlend",
     "drole": "master",
-    "akteur": "Wilfrid Jamesson",
+    "akteur": "l'Inhaber Jamesson",
     "mitarbeiter": "M03",
-    "name": "Camille Perrin",
+    "name": "Mitarbeiter 3",
     "vorher": "nur_abgelaufen"
    },
    "erwartet": {
@@ -24581,7 +24581,7 @@
       "uebertrag": 1
      }
     },
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -24651,7 +24651,7 @@
        "uebertrag": 1,
        "jahr": 2026
       },
-      "akteur": "Petra Sommer"
+      "akteur": "Verwaltung"
      }
     }
    }
@@ -24671,7 +24671,7 @@
    "eingabe": {
     "fileId": "urlaubvorlage-vt2609-01",
     "fname": "Urlaubsantrag-Vorlage-2026.pdf",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -24736,7 +24736,7 @@
      "eingabe": {
       "fileId": "urlaubvorlage-vt2609-01",
       "fname": "Urlaubsantrag-Vorlage-2026.pdf",
-      "akteur": "Petra Sommer"
+      "akteur": "Verwaltung"
      }
     }
    }
@@ -24756,7 +24756,7 @@
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-6",
     "dateiId": "datei-tankbeleg-anfrage-nr-6",
-    "akteur": "Carla Ihde",
+    "akteur": "LN-Management",
     "grund": "LAUF 4, essai : photo déposée en double",
     "basis": {
      "art": "rest",
@@ -24837,7 +24837,7 @@
     "codes": [
      "100 SI"
     ],
-    "von": "Petra Sommer",
+    "von": "Verwaltung",
     "grund": "LAUF 4, essai : 100 SI zu Unrecht bestätigt"
    },
    "erwartet": {
@@ -24908,7 +24908,7 @@
    "eingabe": {
     "id": "vt2609-up-m02-2026-12-01",
     "grund": "LAUF 4, essai : Schulung doppelt angelegt",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -24988,7 +24988,7 @@
    "torOrt": "src/modules/verwaltung/repository.js:3547",
    "eingabe": {
     "grund": "LAUF 4, essai : falsche Vorlage hochgeladen",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "drole": "verwaltung"
    },
    "erwartet": {
@@ -25062,7 +25062,7 @@
    "eingabe": {
     "id": "vt2609-up-m02-2026-12-01",
     "grund": "LAUF 4, essai : Schulung wird doch gebraucht",
-    "akteur": "Petra Sommer",
+    "akteur": "Verwaltung",
     "drole": "verwaltung",
     "basis": {
      "art": "rest",
@@ -25176,7 +25176,7 @@
     "spielbar": false,
     "motif": "aucun écran pour le chemin direkt : le constat « nicht durchgeführt, krank » de la Durchführung (durchfuehrung/repository.js setzen) appelle krankAusDurchfuehrung (src/modules/abwesenheit/ausDurchfuehrung.js:35) ; la saisie de l'écran passe par la même porte avec setAntraege (App.jsx telErfassen)"
    },
-   "text": "Petra Sommer défait abwesenheitTor.erfassen par abwesenheitTor.entscheiden : l'état d'avant revient",
+   "text": "Verwaltung défait abwesenheitTor.erfassen par abwesenheitTor.entscheiden : l'état d'avant revient",
    "nach": [
     "2026-11-27|verwaltung|passage|abwesenheitTor.erfassen#kontrolle"
    ]
@@ -25262,9 +25262,9 @@
    "tor": "kraftstoffRepository.belegverlustZuruecknehmen",
    "torOrt": "src/modules/kraftstoff/repository.js:2719",
    "eingabe": {
-    "verlustId": "{Belegverlust de Piotr Zieliński (m13), Anfrage nr 13 — VT2609-B04 Saarbrücken, 300 €, reconnu le 26.11}",
+    "verlustId": "{Belegverlust de Mitarbeiter 13 (m13), Anfrage nr 13 — VT2609-B04 Saarbrücken, 300 €, reconnu le 26.11}",
     "grund": "LAUF 4, essai : reprise",
-    "bearbeiter": "Hakan Öz",
+    "bearbeiter": "Kraftstoff",
     "rolle": "kraftstoff",
     "schreibRechte": null
    },
@@ -25332,9 +25332,9 @@
    "tor": "kraftstoffRepository.belegverlustZuruecknehmen",
    "torOrt": "src/modules/kraftstoff/repository.js:2732",
    "eingabe": {
-    "verlustId": "{Belegverlust de Piotr Zieliński (m13), Anfrage nr 13 — VT2609-B04 Saarbrücken, 300 €, reconnu le 26.11}",
+    "verlustId": "{Belegverlust de Mitarbeiter 13 (m13), Anfrage nr 13 — VT2609-B04 Saarbrücken, 300 €, reconnu le 26.11}",
     "grund": "LAUF 4, essai : reprise",
-    "bearbeiter": "Hakan Öz",
+    "bearbeiter": "Kraftstoff",
     "rolle": "kraftstoff",
     "schreibRechte": null
    },
@@ -25404,7 +25404,7 @@
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "grund": "LAUF 4, essai : Brouillon zurückgezogen, er verlässt die laufende Liste",
-    "von": "Wilfrid Nya"
+    "von": "Inhaber"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -25435,7 +25435,7 @@
     "spielbar": false,
     "motif": "Aucun écran : seuls les semis de démonstration appellent la porte (dokumente.demodata.js:69), l'écran LNW passe par nachfuehren"
    },
-   "text": "Carla Ihde défait dokumentAblage.entwurfAnlegen par dokumentAblage.archivieren : l'état d'avant revient",
+   "text": "LN-Management défait dokumentAblage.entwurfAnlegen par dokumentAblage.archivieren : l'état d'avant revient",
    "nach": [
     "2026-11-27|lnb|passage|dokumentAblage.entwurfAnlegen#kontrolle"
    ]
@@ -25455,7 +25455,7 @@
    "eingabe": {
     "id": "<id dok-… rendu par nachfuehren>",
     "grund": "LAUF 4, essai : Vorbereitung zurückgezogen, sie verlässt die laufende Liste",
-    "von": "Wilfrid Nya"
+    "von": "Inhaber"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -25493,7 +25493,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Carla Ihde défait dokumentAblage.nachfuehren par dokumentAblage.archivieren : l'état d'avant revient",
+   "text": "LN-Management défait dokumentAblage.nachfuehren par dokumentAblage.archivieren : l'état d'avant revient",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -25531,7 +25531,7 @@
       "wert": "VT2609-B01 Frankfurt"
      }
     ],
-    "von": "Carla Ihde",
+    "von": "LN-Management",
     "grund": "LAUF 4, essai : ancienne valeur du champ remise par la correction"
    },
    "erwartet": {
@@ -25563,7 +25563,7 @@
     "spielbar": false,
     "motif": "Aucun écran : l'enregistrement d'un brouillon passe par nachfuehren (Checkliste › Entwurf speichern)"
    },
-   "text": "Carla Ihde défait dokumentAblage.speichern par dokumentAblage.korrigieren : l'état d'avant revient",
+   "text": "LN-Management défait dokumentAblage.speichern par dokumentAblage.korrigieren : l'état d'avant revient",
    "nach": [
     "2026-11-27|lnb|passage|dokumentAblage.speichern#kontrolle"
    ]
@@ -25583,7 +25583,7 @@
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "grund": "LAUF 4, essai : Korrektur nach der Unterschrift, neue Fassung ohne Unterschriften",
-    "von": "Carla Ihde"
+    "von": "LN-Management"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -25654,7 +25654,7 @@
    "eingabe": {
     "id": "{id de la proposition posée par vorschlagen}",
     "erreicht": 350,
-    "akteur": "Marco Lenz",
+    "akteur": "Teamleitung",
     "notiz": "LAUF 4, essai R2 : ancienne mesure reposée",
     "optionen": {
      "erreichtKosten": 300,
@@ -25697,7 +25697,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz défait entscheidungRepository.wirkungErfassen par entscheidungRepository.wirkungErfassen : l'état d'avant revient",
+   "text": "Teamleitung défait entscheidungRepository.wirkungErfassen par entscheidungRepository.wirkungErfassen : l'état d'avant revient",
    "rezept": {
     "schirm": "rentab",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.wirkungErfassen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › 📏 Wirkung erfassen »"
@@ -25728,7 +25728,7 @@
      "325 BÜP",
      "400 ATWS BED"
     ],
-    "von": "Petra Sommer",
+    "von": "Verwaltung",
     "grund": "LAUF 4, essai R2 : ancienne liste reposée"
    },
    "erwartet": {
@@ -25767,7 +25767,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Petra Sommer défait funktionenRepository.funktionenBestaetigen par funktionenRepository.funktionenBestaetigen : l'état d'avant revient",
+   "text": "Verwaltung défait funktionenRepository.funktionenBestaetigen par funktionenRepository.funktionenBestaetigen : l'état d'avant revient",
    "rezept": {
     "schirm": "stamm",
     "anker": [
