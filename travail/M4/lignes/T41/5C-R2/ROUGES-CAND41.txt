@@ -1,0 +1,49 @@
+src/__tests__/audit-g3-20261104/aud-d10-301-die-virgule-tombe-plus.test.js > ④ plus aucun champ décimal en <input type="number"> > aucun step fractionnaire, aucun champ € / l/100 km en type=number
+src/__tests__/audit1011-teamleiter-ohne-toten-genehmigen.test.js > Urlaub M3 · pas de « Genehmigen » qu'une porte refusera > ① Teamleiter : ni Urlaub ni Krank à décider (il n'écrit plus `abwesenheit`)
+src/__tests__/audit1011-teamleiter-ohne-toten-genehmigen.test.js > Urlaub M3 · pas de « Genehmigen » qu'une porte refusera > ② rien retiré : GF, Admin, Lohn, Verwaltung décident l'Urlaub ; l'EL la Krank ; GF et Admin les « sonstige » (décision n°6 : plus le Teamleiter)
+src/__tests__/beiseite/rollenlisten-auf-rechte.test.js > ⑥ Anträge — entscheiden, sehen, zählen (antraege/logic.js, App.jsx seesAntrag/sees/limited) → sonder.antrag_urlaub/_krank/_sonstige, antraege.vorschuss_entscheiden > keine feste Rolle mehr in App.jsx ; Liste, Zähler und Abzeichen fragen dieselbe Funktion
+src/__tests__/bugs947/l01/l16-routes-3-30-34-x18.test.js > X18 — les compteurs du Cockpit sont filtres par role > ET UNE DIVERGENCE TROUVEE EN ECRIVANT CE BANC, CORRIGEE
+src/__tests__/daten/fileindex-loeschwege.test.js > Teil 2 · kein Löschweg ohne seine Index-Zeile > App.jsx : die acht Löschwege gehen durch `dateiEntfernen` (importiert aus lib/files.js)
+src/__tests__/doku-d123/a2-speicher-woche-geteilte-datei.test.js > A2 · Speicher freigeben (Woche) efface la pièce d'un LN d'une autre semaine > App.jsx : freigebenWoche et freigebenAlle n'effacent que lnFreigabeDateien(…).entfernen
+src/__tests__/lenteur-0611/l1b-faul-vorladen.test.js > lenteur B-1bis · plugin faul-karte > vite.config.js branche le plugin (la liste figée par r355-css-kommentare reste)
+src/__tests__/m2-reste-1112/k436-gemeldet-nur-doppelschicht.test.js > 436 · « gemeldet » ne fonde aucune indication hors Doppelschicht > ② src/ ne porte que les lectures nommées ici, au même nombre
+src/__tests__/n171-belegt-war-kein-gesamt.test.js > n°171 · KETTE — l'écran interroge la porte, plus une liste à la main > ⑥ l'inventaire lit l'index de tous les fichiers stockés
+src/__tests__/n171-belegt-war-kein-gesamt.test.js > n°171 · KETTE — l'écran interroge la porte, plus une liste à la main > ⑦ et il distingue ce qui vient des AUTRES écrans, au lieu de le taire
+src/__tests__/parcours-005-1111/p005-02-antrag-glocken-empfaenger.test.js > P005-02 · la cloche d'un Antrag sonne chez ceux que l'écran nomme > Krankmeldung : l'Einsatzleitung la reçoit toujours (« bekommt sie auch »)
+src/__tests__/parcours-005-1111/p005-02-antrag-glocken-empfaenger.test.js > P005-02 · la cloche d'un Antrag sonne chez ceux que l'écran nomme > Krankmeldung : « Geht sofort an Verwaltung & Lohnbuchhaltung » → leurs deux cloches
+src/__tests__/parcours-005-1111/p005-02-antrag-glocken-empfaenger.test.js > P005-02 · la cloche d'un Antrag sonne chez ceux que l'écran nomme > Mitarbeitergespräch : Verwaltung, Geschäftsführung & Einsatzleitung
+src/__tests__/parcours-005-1111/p005-02-antrag-glocken-empfaenger.test.js > P005-02 · la cloche d'un Antrag sonne chez ceux que l'écran nomme > Sonstiger Antrag : Verwaltung, Geschäftsführung & Einsatzleitung
+src/__tests__/parcours-005-1111/p005-02-antrag-glocken-empfaenger.test.js > P005-02 · la cloche d'un Antrag sonne chez ceux que l'écran nomme > chaque cloche suit la règle de la maison (antragGlockenEmpfaenger), comme le chemin Vorschuss
+src/__tests__/parcours-005-1111/p005-02-antrag-glocken-empfaenger.test.js > P005-02 · la cloche d'un Antrag sonne chez ceux que l'écran nomme > le titre de la cloche d'un Gespräch nomme le type (pas « Neu: Antrag »)
+src/__tests__/parcours-005-1111/p005-02-antrag-glocken-empfaenger.test.js > P005-02 · la cloche d'un Antrag sonne chez ceux que l'écran nomme > témoin (vert) : le bloc se joue, Urlaub sonne chez la Verwaltung
+src/__tests__/parcours-005-1111/p005-02-antrag-glocken-empfaenger.test.js > P005-02 · lot C — rien n'est retiré, les clés sont retrouvables > gespraech : les destinataires d'avant y sont toujours ; une cloche par profil ; clés de la maison
+src/__tests__/parcours-005-1111/p005-02-antrag-glocken-empfaenger.test.js > P005-02 · lot C — rien n'est retiré, les clés sont retrouvables > krank : les destinataires d'avant y sont toujours ; une cloche par profil ; clés de la maison
+src/__tests__/parcours-005-1111/p005-02-antrag-glocken-empfaenger.test.js > P005-02 · lot C — rien n'est retiré, les clés sont retrouvables > sonstige : les destinataires d'avant y sont toujours ; une cloche par profil ; clés de la maison
+src/__tests__/parcours-005-1111/p005-02-antrag-glocken-empfaenger.test.js > P005-02 · lot C — rien n'est retiré, les clés sont retrouvables > urlaub : les destinataires d'avant y sont toujours ; une cloche par profil ; clés de la maison
+src/__tests__/srv-app-state-declencheurs/kv-paritaet-lesen-pglite.test.js > 20261107100200 · kv_paritaet_lesen : la parité en comptes, pour la voie read-only > (a) sous le rôle read-only, tous les domaines du registre (+ bestaetigungen_spiegel)
+src/__tests__/srv-app-state-declencheurs/kv-paritaet-lesen-pglite.test.js > 20261107100200 · kv_paritaet_lesen : la parité en comptes, pour la voie read-only > (h) chaque mutant est tué par (a)–(f)
+src/__tests__/t36/e1-maplan-gleicher-text.test.js > T36 · E1 — MaPlan : même texte, mêmes sources > chaque nom libre se résout vers la même source
+src/__tests__/t36/e1-maplan-gleicher-text.test.js > T36 · E1 — MaPlan : même texte, mêmes sources > le texte de la fonction est identique, octet pour octet
+src/__tests__/t36/e2-stammdaten-gleiches-dom.test.jsx > T36 · E2 — Stammdaten : même DOM pour les mêmes données > master-demo : le HTML est celui de la base
+src/__tests__/t36/e2-stammdaten-gleiches-dom.test.jsx > T36 · E2 — Stammdaten : même DOM pour les mêmes données > master-leer : le HTML est celui de la base
+src/__tests__/t36/e2-stammdaten-gleiches-dom.test.jsx > T36 · E2 — Stammdaten : même DOM pour les mêmes données > master-voll : le HTML est celui de la base
+src/__tests__/t36/e2-stammdaten-gleiches-dom.test.jsx > T36 · E2 — Stammdaten : même DOM pour les mêmes données > master-ziel : le HTML est celui de la base
+src/__tests__/urgence-1410-echtzeit-ohne-ok-und-310-weg.test.js > ① la file : une session morte ne retient plus rien — la saisie repart seule > SOURCE : HALTEGRUENDE sans « sitzung », la cause gardée par BEKANNTE_GRUENDE
+src/__tests__/w2-datenschicht.test.js > P04 — chaque clé nommée par le code a ses lecteurs, et la carte est à jour > aucune clé nommée par le code ne retombe sur la relecture totale
+src/__tests__/w2-datenschicht.test.js > P04 — chaque clé nommée par le code a ses lecteurs, et la carte est à jour > la carte générée est identique au relevé du code d'aujourd'hui
+src/__tests__/wortlaut-459-keine-nativen-listen.test.js > Wortlaut 459 : plus de liste deroulante native dans l'app > chaque <select natif restant est une exception nommee, avec sa raison
+src/data/__tests__/s01-quellen-register.test.js > S01 · le registre des sources par domaine et opération > ② chaque opération cite son code, et le code dit ce que le registre lui prête
+src/lib/__tests__/agenten-konf2-s37-die-tuer-des-mitarbeiter-portals.test.js > KONF2 · S37 ⑦ — les cinq lignes du fix, relues dans le source servi > [0] le TYPE existe : ANTRAG_META, le mot, la cible, et rien dans les absences
+src/lib/__tests__/agenten-szenario-s37-der-antrag-ohne-schublade.test.js > S37 · ce qui ne doit PAS bouger — et c'est la preuve > ⑩ l'Einsatzleiter ne voit toujours que Urlaub et Krank — le « sonstige » est au Teamleiter
+src/lib/__tests__/n462-der-plan-ging-nur-an-die-die-schon-geantwortet-hatten.test.js > n°462 · un geste, un seul écran > ⑧  l'écran d'envoi lit l'autorité du plan, plus `wirk.zaehlt`
+src/modules/abwesenheit/__tests__/r33-lohn-sieht-urlaub-und-krank.test.js > R3.3 F1 Lohn sieht Urlaub und Krank in den Anträgen > const sees=(a)=>{ — Lohn: Urlaub/Krank ja, Sonstiges/Tausch/Vorschuss nein
+src/modules/abwesenheit/__tests__/r33-lohn-sieht-urlaub-und-krank.test.js > R3.3 F1 Lohn sieht Urlaub und Krank in den Anträgen > const sees=(a)=>{ — andere Profile unverändert
+src/modules/abwesenheit/__tests__/r33-lohn-sieht-urlaub-und-krank.test.js > R3.3 F1 Lohn sieht Urlaub und Krank in den Anträgen > const seesAntrag=(a)=>{ — Lohn: Urlaub/Krank ja, Sonstiges/Tausch/Vorschuss nein
+src/modules/abwesenheit/__tests__/r33-lohn-sieht-urlaub-und-krank.test.js > R3.3 F1 Lohn sieht Urlaub und Krank in den Anträgen > const seesAntrag=(a)=>{ — andere Profile unverändert
+src/modules/antraege/__tests__/t2a-e3-antragmodal.test.js > T2-a étape 3 · le formulaire Antrag (v31) — montrer, sans rien décider > ⑤ ok() — contrôles et envoi — est octet pour octet celui de fa50f0de3
+src/modules/chat/__tests__/team-ma-t2a.test.jsx > T2-a · écran Team MA > ① v20 : aucune route ne disparaît ; Profil sur l'avatar, Tank = KraftstoffBereich (J2-J9)
+src/modules/diagnose/__tests__/praefixliste-faellt-nicht-hinter-dem-code-zurueck.test.js > Le contrôle des clés suit le code, pas une photo > aucun accès illisible de plus qu'on n'en a regardé à la main
+src/modules/maDesign2/__tests__/mq2-nurlesen-schreiben.test.js > MA-DESIGN-2b · vue empruntée : rien ne s'écrit, rien du compte qui regarde (7wro) > ① feuille du jour : sous nurLesen, aucune saisie proposée ; sinon « Zeiten erfassen »
+src/modules/maDesign2/__tests__/mq2-stunden.test.js > MA-DESIGN-2 · Stunden > Schalter an, Lücken benannt, alter Schirm als Rückfall in App.jsx
+src/modules/maDesign2/__tests__/mq2-woche-urlaub-app.test.js > MA-DESIGN-2b · App.jsx L1442 (semaine du jour) et L20011 (Urlaub) > ② L20011 : onUrlaub gardé par nurLesen → AntragModal typ=urlaub ; mutants rouges
+src/modules/verwaltung/__tests__/sim5-t6u-cascade-16-le-refus-se-propage.test.js > SIM5 T6-U — cascade ⑯ : le refus du mois clos se propage > ⑨ LES FICHIERS CITÉS NE BOUGENT PAS

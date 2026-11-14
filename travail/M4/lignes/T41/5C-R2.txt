@@ -339,3 +339,19 @@ export { MonatView, MonatsAbschluss };   // T36 W2 : MonatView réexporté (banc
 # Essai gel + 5C-R1 + 5C-R2 + F2 + GF-06 : t36 et t41-c2a (F2, GF-06) = 15 fichiers, 64 verts ; 6 rouges = e1-maplan,
 #   e1-stammdaten, e2-stammdaten, IDENTIQUES sur la base. E1-monat 4/4, E2-monat vert (DOM inchangé sous AUS).
 #   Mutant : un espace non déclaré dans la fonction → E1 rouge.
+
+# --- RECALAGE 16:15Z (décision M4 …6nak via M5 …9rie : GF-06 = C1a, clé gf:cockpit_periode) — SUR LE CANDIDAT 41
+# Cible : m4/train41-cand-v2-1114 @202fb77b83 (5C-R1 y est DÉJÀ : Kpi + SpeicherView exportés l.14840, _quelle l.11 = SpeicherView).
+# Bloc 12527–12677 : mêmes numéros. ANCIEN ci-dessus = le texte du candidat 41 ; une seule ligne a changé depuis cad00277cf :
+#   l.12613 (libellé GF-06 de C1a, gfCockpitPeriodeAn). NOUVEAU : inchangé. _quelle.js l.11 : inchangé (union SpeicherView + MonatView).
+# MonatView.jsx (m5/t41-c2a-1114 @003d10135a, fusionné gel 39 @ce3a2a0192) : l.107 = la l.12613 du candidat mot pour mot ;
+#   import { gfCockpitPeriodeAn } from "../koordination/gfPeriode.js" ; QUARTAL_SPRUNG retiré de monatSchalter.js.
+# E1 (5C-R2/e1-monat-gleicher-text.test.js) : RUECK = F2 ×5 SEULEMENT (le libellé GF-06 voyage avec le texte source).
+#   Fixture 5C-R2/monat-e1.json régénérée UNE fois sur le candidat 41 AVANT déplacement (MonatView encore dans App.jsx) :
+#   sha 59f69ac1… → 3f4f182a… ; noms libres + gfCockpitPeriodeAn (koordination/gfPeriode.js), + quartalLabel (lib/dates.js).
+# Lecteur w3-pm-lohn-und-unbestaetigt-hinweis (5C-R2/lecteurs/) : RÉÉCRIT (F2) — la ligne Netto h accepte la cellule
+#   « Ist h » (heures seules) ; 18 → 18 expect. (Mon essai F2 d'avant n'avait pas rejoué les lecteurs : trou corrigé.)
+# PREUVE (piège v2, tentatives sortantes : 0 des deux côtés) — 1066 lecteurs d'App.jsx / _quelle / MonatView / t36 :
+#   essai (cand 41 + 5C-R2 + MonatView/monatSchalter/istStunden + E1/E2 + 7 lecteurs) : 49 tests rouges / 28 fichiers ;
+#   candidat 41 pur, mêmes fichiers (1062, sans les 4 nouveaux) : 49 tests rouges / 28 fichiers — IDENTIQUES (comm vide).
+#   Liste : 5C-R2/ROUGES-CAND41.txt. E1-monat 4/4, E2-monat, f2, gf06 : verts.
