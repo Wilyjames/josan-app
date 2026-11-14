@@ -1170,3 +1170,7 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - nav37 a retiré son alerte « hotfix absent » (lignes Dispo identiques à la prod, mesurées) ; décalage de 8 px du fil d'Ariane = J3, voulu ; collés anciens = trou.
 - Identité : aucun commit « Claude » sur le bus depuis 21:41Z.
 - VW-03/04 au 41 : m5/t41-vw03-04-1114@231b201e5b + P57-B a2-ma @ab5509ae58 ; RENDU s-noms37 attendu.
+
+## 2026-11-14T21:59:41Z — VERROU STAGING 40 POSÉ (M6.CTRL)
+- Condition (c) remplie par mesure : build vite de 6534be05d0 et 5fc8653fd6 (scratchpad, sans VITE_SUPABASE_*), 159 fichiers chacun ; après remplacement des empreintes de noms (-XXXXXXXX.js → -H.js) dans les noms ET les contenus : seuls diffèrent assets/gate-sweep (données du registre Diagnose) et sw.js (ordre de la liste de pré-cache). Aucun code d'écran ne change → les 60 captures nav37 valent pour 5fc8653fd6. Complément nav37 annulé.
+- Verrou posé ; n°7 prod et n°8 attendent sa levée.

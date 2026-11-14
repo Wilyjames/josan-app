@@ -1,6 +1,6 @@
 # VERROU — un seul geste prod/staging à la fois (ZERO-ERREUR § 5, règle E42)
 
-**allumage en cours = AUCUN** (levé par M6.CTRL 2026-11-14T19:44:26Z ; n°7 staging fait 19:43Z, prod en attente de la preuve du propriétaire ; n°8 attend n°7 en prod)
+**allumage en cours = TRAIN 40 STAGING** (posé par M6.CTRL 2026-11-14T21:59:41Z ; gel m4/train40-gel-1114 @5fc8653fd6, LISTE-40 14 migrations ; geste = M6/M4 sur FEU écrit de M4 ; n°7 prod et n°8 ATTENDENT la levée)
 
 Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pose le verrou → staging, err24, prod, err24 à 2 et 15 min → M4 envoie la preuve → CTRL lève le verrou. Aucun second geste tant que le verrou porte une clé.
 
@@ -14,3 +14,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 | 2026-11-14T19:15:29Z | fuhrpark:fahrzeug_notiz_eng (ALLUMAGES-38 « après ») | staging 19:17Z, prod 19:25:40Z (relacl conforme, err24 +8 s = 0 ; +17 min 19:42:48Z = 0) | LEVÉ M6.CTRL 2026-11-14T19:32:00Z (geste fini ; +15 à contrôler) |
 | 2026-11-14T19:27:37Z | hotfix Dispo partie 4 @fd7fe7b181 | staging 19:28:07Z, prod 19:28:34Z (index-BQm51HOR.js), err24 0 | PRIS et RENDU par M4 (p6ah/j7ta) — pris pendant la fenêtre +15 de notiz_eng (2e fois, voir ECARTS) |
 | 2026-11-14T19:32:00Z | fuhrpark:schaden_jedes_fahrzeug (n°7) | STAGING SEUL 19:43:01Z an, err24 staging 0 | LEVÉ M6.CTRL 2026-11-14T19:44:26Z (prod : nouveau verrou après la preuve) |
+| 2026-11-14T21:59:41Z | TRAIN 40 staging (gel @5fc8653fd6, LISTE-40) | conditions : (1) captures nav37 60/0 sur 6534be05d0, valables pour 5fc8653fd6 (build des deux arbres par M6.CTRL : après normalisation des empreintes de noms, seul le morceau de données gate-sweep diffère ; sw.js = ordre de liste) ; (2) prérequis : ferme diff 0 neuf, kontrollen DIAG 146/146, E66 nommé, gel ⊇ prod (patch-id) ; (3) rien d'autre en cours | POSÉ M6.CTRL 2026-11-14T21:59:41Z — en attente du FEU M4 |
