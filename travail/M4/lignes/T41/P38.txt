@@ -1,0 +1,33 @@
+# P3-P38 · src/legacy/App.jsx · base candidat 41 @ef7531a740 · M1.allumage, 14.11.2026
+# REMPLACEMENT seul, 0 insertion (App.jsx reste a 22520 lignes).
+#
+# CE QUE CES DEUX LIGNES MONTENT. Le composant `PlanNichtGesendetHinweis` est
+# livre sur ma branche m5/t41-plan-b-1114-r (PlanSendenKnopf.jsx, export nomme).
+# Il ne s'allume que sous `plan:nicht_gesendet_signal` ; AUS il rend `null`, et
+# ces deux lignes ne changent alors RIEN a l'ecran du 41.
+#
+# POURQUOI DANS App.jsx. Le commit source (40b030c75c) le dit lui-meme : « le
+# signal du haut doit etre monte dans App.jsx ». Il vit en haut du Wochenplan,
+# dans la `plan-toolbar`, pas dans la ligne repliee qu'il sert a trouver.
+#
+# LES PROPS SONT CELLES DE LA LIGNE (l.11926), au `ausser` pres : le signal et
+# la ligne lisent la MEME `planSendenLage` (mae:client compris), sinon ils
+# diraient deux chiffres differents. Le signal n'envoie rien : il ouvre le
+# depliant et amene la ligne a l'ecran.
+#
+# PORTEE : l.74 et l.11148. Aucun autre depot du T41 ne les cite (verifie le
+# 14.11 sur travail/M4/lignes/T41 : le plus proche est P3-P45, l.11157).
+# Banc : src/modules/einsatzsteuerung/__tests__/p38-plan-nicht-gesendet-telefon.test.jsx
+# Fiche : docs/schalter/plan-nicht-gesendet-signal.md
+
+--- LIGNE 74
+ANCIEN:
+import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt, planModell, planBildBegleittext, schichtModell } from "../lib/planNachricht.js"; import MaSchichtInfo from "../components/MaSchichtInfo.jsx"; import { planAnAlleSenden, weltFuerMa, schichtFreigegeben, nichtGesendeteSchichten, planAusschluss, waGesendet, waPersonGesendet, zellNamenImText, personenKanon, waOhneUmhaengen } from "../modules/einsatzsteuerung/planSenden.js"; export { WochenboardGrid }; import PlanSendenZeile from "../modules/einsatzsteuerung/components/PlanSendenKnopf.jsx"; import { useErinnerungenWoche } from "../modules/bestaetigung/erinnerungenWoche.js"; import { useWaOhne } from "../modules/einsatzsteuerung/useWaOhne.js"; import WaZeileHinweis from "../modules/einsatzsteuerung/components/WaZeileHinweis.jsx"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */   // 24.10 : l'envoi du plan a UN fabricant, et sa ligne vit au Planungsassistent apres Zwilling (imports poses sur une ligne existante — App.jsx est cite par numero de ligne)
+NOUVEAU:
+import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt, planModell, planBildBegleittext, schichtModell } from "../lib/planNachricht.js"; import MaSchichtInfo from "../components/MaSchichtInfo.jsx"; import { planAnAlleSenden, weltFuerMa, schichtFreigegeben, nichtGesendeteSchichten, planAusschluss, waGesendet, waPersonGesendet, zellNamenImText, personenKanon, waOhneUmhaengen } from "../modules/einsatzsteuerung/planSenden.js"; export { WochenboardGrid }; import PlanSendenZeile, { PlanNichtGesendetHinweis } from "../modules/einsatzsteuerung/components/PlanSendenKnopf.jsx"; import { useErinnerungenWoche } from "../modules/bestaetigung/erinnerungenWoche.js"; import { useWaOhne } from "../modules/einsatzsteuerung/useWaOhne.js"; import WaZeileHinweis from "../modules/einsatzsteuerung/components/WaZeileHinweis.jsx"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */   // 24.10 : l'envoi du plan a UN fabricant, et sa ligne vit au Planungsassistent apres Zwilling (imports poses sur une ligne existante — App.jsx est cite par numero de ligne)
+
+--- LIGNE 11148
+ANCIEN:
+      <div className="conf-pill" title={tt("Nur grün bestätigte Schichten zählen in die bestätigten Stunden")}>✓ {best.bilanz.gruen}/{best.bilanz.gesamt} {tt("Leute bestätigt")} · {fmtH(best.bilanz.minuten)} h</div>
+NOUVEAU:
+      <div className="conf-pill" title={tt("Nur grün bestätigte Schichten zählen in die bestätigten Stunden")}>✓ {best.bilanz.gruen}/{best.bilanz.gesamt} {tt("Leute bestätigt")} · {fmtH(best.bilanz.minuten)} h</div>{/* P3 P38 (sous plan:nicht_gesendet_signal, AUS) : au telephone la ligne « Plan senden » est repliee — le signal du haut dit la dette et mene au bouton (ancre plan.senden-zeile). Rendu pose sur la ligne existante, App.jsx est cite par numero de ligne */}{!nurLesen&&<PlanNichtGesendetHinweis data={data} week={week} waState={waState} drole={drole} {...(mae?{ausser:planAusser}:{})}/>}
