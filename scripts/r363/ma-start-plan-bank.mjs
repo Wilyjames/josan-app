@@ -16,7 +16,9 @@
 //    ② KW = die aktuelle nach Europe/Berlin (Woche im WeekPicker, App.jsx l.3402) ;
 //    ③ die heutige Schicht (sonst die nächste dieser KW) : ihr Tag steht oben im Blick : sichtbar
 //       (nicht unter dem festen Kopf) und im oberen Viertel des Bildschirms.
-//    ④ Median « Plan steht » ≤ Schwelle (Standard 5000 ms).
+//    ④ Median « Plan steht » ≤ Schwelle (Standard 5000 ms) ;
+//    ⑤ nur mit Schale (Build mit VITE_MA_SCHLANK=an) : W2-k 36-10, die Leiste der Schale bei 390 rollt nicht
+//       waagrecht, jeder Knopf ≥ 44 px, der letzte (« Profil ») ganz im Bild, unten fest wie die der App.
 //
 //    node scripts/r363/ma-start-plan-bank.mjs [--laeufe 3] [--schwelle 5000] [--uhr 2026-10-28T09:00:00+01:00] [--dist <dir>] [--neu-bauen] [--json <datei>]
 //  --nur-blick : nur ①–③ (Start, KW, Blick) entscheiden den Ausgang ; ④ wird gemessen und gezeigt.
@@ -119,7 +121,12 @@ function planZustand() {
   const txt = ((document.querySelector(".macontent") || document.body || {}).innerText || "");
   const laedt = /Lädt …|Lade …|wird geladen/i.test(txt);
   const karten = document.querySelectorAll(".mdays .mcard[id]").length;
-  return { reiter, boot, laedt, karten, tabs: !!document.querySelector('[data-anker="ma-tab-plan"]') };
+  // W2-k · 36-10 : die Leiste der Schale (ma/MaSchlank.jsx), solange sie steht
+  const sl = document.querySelector(".ma-schlank nav");
+  const schale = sl ? (() => { const kn = [...sl.querySelectorAll("button")].map((b) => b.getBoundingClientRect());
+    return { rollt: sl.scrollWidth > sl.clientWidth + 1, minHoehe: Math.round(Math.min(...kn.map((r) => r.height))), rechts: Math.round(Math.max(...kn.map((r) => r.right))),
+      unten: Math.round(window.innerHeight - sl.getBoundingClientRect().bottom), breite: window.innerWidth }; })() : null;
+  return { reiter, boot, laedt, karten, schale, tabs: !!document.querySelector('[data-anker="ma-tab-plan"]') };
 }
 
 async function lauf(browser) {
@@ -163,6 +170,7 @@ async function lauf(browser) {
   while (performance.now() < ende) {
     const z = await page.evaluate(planZustand).catch(() => null);
     const dt = Math.round(performance.now() - t0);
+    if (z && z.schale && !ev.schale) ev.schale = z.schale;
     if (z && z.tabs && ev.startreiter == null && !z.boot) { ev.startreiter = z.reiter; ev.reiter_da = dt; }
     if (z && z.tabs && z.reiter && z.reiter !== "plan" && !ev.getippt) {   // VORHER : der kürzeste Weg zum Plan
       ev.getippt = true; await page.evaluate(() => document.querySelector('[data-anker="ma-tab-plan"]').click()).catch(() => {});
@@ -202,6 +210,8 @@ const pruef = {
   "① Startreiter plan ohne Tippen": laeufe.every((e) => e.startreiter === "plan" && !e.getippt),
   "② KW aktuell (Europe/Berlin)": laeufe.every((e) => e.blick && e.blick.woche && e.blick.woche.includes(e.kw_soll)),
   "③ Baustelle des Tages oben": laeufe.every((e) => e.blick && e.blick.ziel != null && e.blick.top != null && e.blick.sichtbar && e.blick.top < e.blick.hoehe / 4),
+  ...(laeufe.some((e) => e.schale) ? { "⑤ Schalen-Leiste 390 (kein Rollen, ≥ 44 px, « Profil » im Bild, unten)": laeufe.every((e) => e.schale && !e.schale.rollt
+    && e.schale.minHoehe >= 44 && e.schale.rechts <= e.schale.breite && Math.abs(e.schale.unten) <= 1) } : {}),
   [`④ Plan steht kalt ≤ ${SCHWELLE} ms (Median ${median})`]: median <= SCHWELLE,
 };
 const NUR_BLICK = process.argv.includes("--nur-blick");
