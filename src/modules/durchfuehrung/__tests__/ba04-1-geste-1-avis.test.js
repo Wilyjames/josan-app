@@ -34,9 +34,10 @@ beforeEach(() => {
 afterEach(() => { vi.restoreAllMocks(); setVerlaufAkteur(null); });
 
 /** Constat krank, puis on compte les avis du SEUL geste « offen ». */
-async function geste({ genehmigt = false, nach = "offen" } = {}) {
+async function geste({ genehmigt = false, nach = "offen", ohneKrankDf = false } = {}) {
   await durchfuehrungRepository.setzen({ ...basis, status: "nicht_durchgefuehrt", grundId: "krank" });
   if (genehmigt) await sSet(ABWESENHEIT_KEY, (await sGet(ABWESENHEIT_KEY, [])).map((x) => (x && x.quelle === "durchfuehrung" ? { ...x, status: "genehmigt" } : x)));
+  if (ohneKrankDf) await sSet(ABWESENHEIT_KEY, (await sGet(ABWESENHEIT_KEY, [])).filter((x) => !(x && x.quelle === "durchfuehrung")));
   gesendet.length = 0;
   await durchfuehrungRepository.setzen({ ...basis, status: nach });
   return gesendet.filter((n) => n && n.an === "dispo:verwaltung" && KRANK_TYPEN.includes(n.typ));
@@ -72,5 +73,15 @@ describe("ba04 · 1 geste = 1 avis (constat krank → offen)", () => {
     karte[KRANK_DF_ZURUECKNEHMEN_SCHALTER] = "an"; karte[KRANK_ZURUECK_SCHALTER] = "an";
     const a = await geste({ nach: "durchgefuehrt" });
     expect(a.map((n) => n.typ)).toEqual(["krank_aus_durchfuehrung_zurueck"]);
+  });
+  it("les deux EIN, krank-df ABSENTE (porte refusée à la création, Krankmeldung saisie à la main) : un avis, la cloche de repli de ba04-8 (paiea39-r …t9ej)", async () => {
+    karte[KRANK_DF_ZURUECKNEHMEN_SCHALTER] = "an"; karte[KRANK_ZURUECK_SCHALTER] = "an";
+    const a = await geste({ ohneKrankDf: true });
+    expect(a.map((n) => n.typ)).toEqual(["krank_aus_durchfuehrung"]);
+    expect(a[0].text).toContain("keine offene Krankmeldung");
+  });
+  it("ba04-8 EIN seul, krank-df ABSENTE : la même cloche de repli, une fois", async () => {
+    karte[KRANK_DF_ZURUECKNEHMEN_SCHALTER] = "an";
+    expect((await geste({ ohneKrankDf: true })).map((n) => n.typ)).toEqual(["krank_aus_durchfuehrung"]);
   });
 });

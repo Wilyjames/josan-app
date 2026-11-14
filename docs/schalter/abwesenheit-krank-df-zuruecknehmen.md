@@ -17,6 +17,8 @@ status « storniert », motif « Durchführung korrigiert », qui et quand, lign
 - Une Krankmeldung déjà **accordée** ou **refusée**, ou saisie à la main (sans `quelle: "durchfuehrung"`), ne bouge pas.
 - Mois clos ou porte refusée (profil sans `abwesenheit`) : rien n'est retiré, la Verwaltung reçoit une cloche
   « Durchführung korrigiert — Krankmeldung prüfen ».
+- Krankmeldung krank-df **absente** (porte refusée à la création, Krankmeldung saisie à la main) : la même cloche,
+  motif « keine offene Krankmeldung » (T41, NON paiea39-r …t9ej : sinon aucun avis ne sortait).
 - « durchgeführt » → « offen » ne touche à rien.
 
 ## Qui perd / gagne quoi
