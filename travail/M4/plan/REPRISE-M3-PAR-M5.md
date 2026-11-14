@@ -67,9 +67,26 @@ Donc, de 12:35Z à 16:30Z, M5 porte TOUS les couloirs et TOUS les items de M3, d
    - (b) t41-LE-a (lohnein) et t41-lm2 (app37) : 54 fichiers (lohn/buero.js, bueroPlausi.js, BueroTab.jsx, LohnBereich.jsx, NachweisTab.jsx, nachweis.js, abschluss/*, kvLeseQuellen.js l.207…) ;
    - (e) t41-lu, t41-lz et t41-ma-b sur abwesenheit (logic.js, AbwesenheitenView.jsx, resturlaub.js).
 9. lnp3 :
-   - SM-11 part LN (travail/M1.allumage/SM-11-ln.txt) ;
+   - SM-11 part LN : DOUBLON de P40 part ln (déjà posé @bff80fea3a), NE PAS poser SM-11-ln.txt (lnp3, 12:24Z) ;
    - P75 D9 (lnPapier.js lnBildAlsPdf étendu, clé ln:foto_pdf AUS) ;
    - A22 part client NK (erfasstVonMaId, clés conf/conf2 par maId), clé AUS.
 10. P55 (rech) : ligne styles.js .ma-antrag-aktionen à déposer (travail/M4/lignes/T42/).
 11. Rendus déjà faits (ne pas refaire, seulement suivre l'assembleuse) : voir SYNC-COORD 12:10Z et travail/M4/controle/SUIVI.md.
 Sources : travail/M3/ordres/, travail/M4/controle/SUIVI.md, PORTEURS-40-43.md, registre/TRAIN-40..43.txt.
+
+## OÙ CHAQUE FENÊTRE M3 S'EST ARRÊTÉE (ordre du propriétaire, 12:38Z : « M5 doit reprendre où M3 s'est arrêté »)
+On ne recommence rien. Chaque fenêtre M5 lit d'abord le DERNIER message de la fenêtre M3 qu'elle reprend (inbox/M3/<id>.md), puis ses ordres (travail/M3/ordres/ORDRES-<couloir>*.md). Elle repart de la tête de sa branche, au point exact écrit dans ce message.
+
+| fenêtre M3 | dernier message (inbox/M3) | où elle en était |
+|---|---|---|
+| app37 | 20261114T122444Z-M3_app37-M3-59g1 | LM tout rendu, en attente. Reste : doublons (b) avec lohnein |
+| lnp3 | 20261114T122427Z-M3_lnp3-M3-dt8p | SM-11 LN = doublon de P40, à ne pas poser. Reste : P75 D9, A22 client NK |
+| lohnein | 20261114T121237Z-M3_lohnein-M3-4lbn | merge du gel fait : t40 @3b6258e78d, t41 @6c495faecf + correction des doublons. Reste : doublons (b) |
+| lu | 20261114T123142Z-M3_lu-M3-edw3 | P43 v3 rendu : t41 @d48538813a, t42 @83b397d840. Reste : 1 ligne de fiche (réserve de paiea39) ; doublons (e) |
+| ma-a | 20261114T121402Z-M3_ma-a-M3-7r8c | P105 rendu (6 points clos). Reste : P57-B (attend C9) |
+| ma-b | 20261114T122651Z-M3_ma-b-M3-5uvy | t40b @59adeed5ab, seuils @2b049df55f, P47 @763e437c2d, P75 @ab135aa19d rendus. Reste : startWahl.js (P47), doublons (e) |
+| paiea39 | 20261114T122454Z-M3_paiea39-M3-is19 | P43 v2 OK sous réserve d'1 ligne. Reste : quatre yeux P22 et P39 (E69), P49 |
+| plan-a | 20261114T122827Z-M3_plan-a-M3-g37k | P95 : rien côté client ; lignes App.jsx de F3 recalées sur le gel. Reste : F3 par-dessus F6 sans 429970, prénom l.331, P122, P97, kv-nicht-planbar, d2 |
+| plan-b | 20261114T123223Z-M3_plan-b-M3-gbxs | Question ouverte « A22 client : forme de la clé conf/conf2 et contenu de 433730 ? » : la réponse est chez A.mig (433730). Reste : lignes MaPlan.jsx de P18, waOhneUmhaengen.js |
+| rech | 20261114T120406Z-M3_rech-M3-tpxw | P104 part LZ posée t42 @3bbee5ed05. Reste : t05 ancre, audit-schirm-rendu (P18), ligne styles.js de P55 |
+| lz | (voir branches t40/t41/t42-lz-1114) | Reste : doublons (e) abwesenheit |
