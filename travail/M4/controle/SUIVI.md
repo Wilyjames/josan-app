@@ -66,7 +66,7 @@ Bâti le 2026-11-14T09:01Z depuis travail/M4/plan/registre/ (477 lignes) + AJOUT
 | P4 ST-09 | 39+ | M5 | ? | PRÉVU | — | — | A6 : ErloesSchirm (sous AUS) en cartes à 390 px, liste entière |
 | P4 MT-11 | 39 | M5 | ? | PRÉVU | — | — | D23 Material-Postfach, ba05 wagon 2 (K-01, R-02) |
 | P4 KS-01 | 39 | M5 | ? | PRÉVU | — | — | D4 Rückzahlung-garde : Rückforderung seulement pour une Anfrage genehm |
-| P4 KS-05 | 39+ (sinon 40) | M5 | ? | RECALÉ→40 | msg M4 → CTRL | 2026-11-14T09:01Z | T40 étape 5 : l'alerte de consommation calculée par le serveur comme p |
+| P4 KS-05 | 39+ (sinon 40) | M4 (résolution) | M4.hotfix-tank | EN COURS | origin/m4/t39-ks05-1114 @5ee40d6282 (4 rouges) ; recalé ANNULÉ par M4 | 2026-11-14T09:13Z | T40 étape 5 : l'alerte de consommation calculée par le serveur comme p |
 | P4 FZ-15 | 39 | M5 | ? | PRÉVU | — | — | fzteam : Teamleiter voit « Fahrzeuge meines Teams » en lecture |
 | P4 UK-02 | 39 | M5 | ? | PRÉVU | — | — | T10 : Kaution, clés, état des lieux |
 | P4 UK-03 | 39 | M5 | ? | PRÉVU | — | — | D25 aup-uk-01/02, dt-01 + B3 (anlegen mit Vertrag, Buchhaltung, Suche) |
