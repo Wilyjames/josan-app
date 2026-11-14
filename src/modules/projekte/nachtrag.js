@@ -19,7 +19,7 @@ import { clean, euro } from "../../lib/format.js";
 // déjà par Intl (jamais un décalage écrit à la main — l'heure d'été se
 // déplace) ; ce fichier le recalculait en UTC et se trompait de jour entre
 // 00:00 et 02:00 à Berlin.
-import { berlinTag } from "../../lib/dates.js";
+import { berlinTag } from "../../lib/dates.js"; import { schalterAn as karteSchalterAn } from "../../lib/schalterKarte.js";   // PN-10 : lecteur PUR de la carte (aucun magasin importé)
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100; const de = (x) => String(R2(x)).replace(".", ","); // W3 · 27.10 : l'app parle allemand — « 335,6 h », pas « 335.6 h »
 const norm = (s) => clean(s).toLowerCase(); const deTag = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso); return m ? `${m[3]}.${m[2]}.${m[1]}` : iso; };   // audit 11.11 : « bis 26.11.2026 », pas l'ISO du magasin
@@ -148,7 +148,7 @@ export const NACHTRAG_UEBERGANG = {
   genehmigt: ["abgerechnet"],
   abgelehnt: ["pruefung"],   // un refus se retravaille, il ne s'efface pas
   abgerechnet: [], storniert: [],
-};
+}; export const NACHTRAG_STORNO_SCHALTER = "projekte:nachtrag_storno"; /** PN-10 (QCM A5.b, 41) : read_from[...] = "an" → un Nachtrag GENEHMIGT se storniert aussi (GF seule, motif obligatoire) ; AUS = le chemin d'avant. */ export const nachtragNaechste = (von) => (von === "genehmigt" && karteSchalterAn(NACHTRAG_STORNO_SCHALTER) ? [...(NACHTRAG_UEBERGANG.genehmigt || []), "storniert"] : (NACHTRAG_UEBERGANG[von] || []));
 
 /** null = le pas est permis, sinon le refus. */
 export function nachtragUebergangFehler(von, nach, { istGf = false, betrag = null, notiz = "" } = {}) {
@@ -156,9 +156,9 @@ export function nachtragUebergangFehler(von, nach, { istGf = false, betrag = nul
   if (!bekannt.includes(von)) return "unbekannter Ausgangsstatus";
   if (!bekannt.includes(nach)) return "unbekannter Zielstatus";
   if (von === nach) return null;
-  if (!(NACHTRAG_UEBERGANG[von] || []).includes(nach))
+  if (!nachtragNaechste(von).includes(nach))   // PN-10 : le chemin passe par nachtragNaechste (genehmigt → storniert sous AN)
     return `von „${NACHTRAG_STATUS_WORT[von]}“ direkt nach „${NACHTRAG_STATUS_WORT[nach]}“ ist nicht vorgesehen`;
-  if ((nach === "genehmigt" || nach === "abgelehnt") && !istGf)
+  if ((nach === "genehmigt" || nach === "abgelehnt" || (von === "genehmigt" && nach === "storniert")) && !istGf)   // PN-10 : stornieren, ce qui était accordé, est une décision GF
     return "nur die Geschäftsführung entscheidet über einen Nachtrag";
   // Audit 10.11.2026 (baustelle-ln M1) : un Nachtrag à 0,00 € ne s'accorde pas tel quel — « Bearbeiten » pour le
   // chiffrer, ou le motif de la décision (p. ex. « Kunde trägt nur die Menge, Preis folgt »). `betrag` absent
@@ -249,7 +249,7 @@ export function forecast({ budgetCt = 0, istKostenCt = 0, restKostenCt = 0,
     // Rentabilität « UNVOLLSTÄNDIG », StatistikBereich). Le nombre reste rendu, pour les bancs et le PDF.
     erloesFehlt: erloesSicherCt === 0,
     // la phrase qui empêche de confondre les deux
-    text: `${euro(R2(margeSicherCt / 100))} Marge gesichert`
+    text: `${euro(R2(margeSicherCt / 100))} Restbudget`   // PN-09 (QCM A2, 30.10.2026) : « Marge gesichert » → « Restbudget », le calcul ne change pas
       + (erloesMoeglichCt
         ? ` — bis ${euro(R2(margeMoeglichCt / 100))}, wenn ${euro(R2(erloesMoeglichCt / 100))} offene Erlöse kommen`
         : "")
