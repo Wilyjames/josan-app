@@ -270,3 +270,9 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 - DELETE : seuls 433010 et 433130 (identiques à la prod, acceptés). 0 trailer sur f62eaafd35..d2db6353a1 (70 commits).
 - Conséquence : le 41 porte la SQL du 40 alors que le candidat 40 ne l'a pas encore. 432590 (40) entrera après des migrations du 41 qui ont un numéro plus haut (pose hors ordre déjà déclarée par A.mig, à vérifier au rejeu).
 - VERLAUF, balayage du 41 sur f62eaafd35 : H1 cassé par l'absence de 433260. C'est RÉSOLU dans d2db6353a1 (433260 présente, octet identique à t41-sql). Les 12 autres « régressions » sont à rejouer sur la tête après la cascade.
+
+## 13:54Z — FEU SQL t40 donné à ASM-40
+- a2-droits, épingle 433000 : P04 @07f078f1b2, suite de d830b3ea85, 1 fichier (ligne l.190 remplacée), 0 trailer. Son rouge unterkunft_probleme venait d'une fusion d'essai en -X theirs : ce n'était pas un vrai rouge. Rejeu en fusion normale : zurueck vert.
+- P04 client 692b665d01 est déjà au 40 (6 fichiers identiques à l'octet). Donc apport net = d830b3ea85 (UK-01 kvEigen) + 07f078f1b2 (épingle).
+- rollen-inventar-wache (rechteSpeicher.js:124) : le correctif m4/t39-rollen-1114 @158a2eebc2 est DANS le gel 1d36fd43c5 → au 40, il doit être vert.
+- Conditions du feu : 432590 acceptée par a2-droits (13:42Z) ; épingle posée ; aucun DELETE neuf. FEU : t40-sql @1a730ccaf1 + P04 apport net (d830b3ea85, 07f078f1b2), un seul assemblage, conflits l.190 et l.229 = UNION.
