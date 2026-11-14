@@ -24,3 +24,28 @@ export const PLAN_HINWEIS_SATZ = "Planen ist still — senden ist dein Klick";
 export function planSendenHinweisAn() {
   try { return schalterAn(PLAN_HINWEIS_SCHALTER) === true; } catch { return false; }
 }
+
+// ------------------------------------------------------------
+//  P3 P38 (train 41) — LE PLAN NON ENVOYÉ, VU DU TÉLÉPHONE.
+//  `read_from["plan:nicht_gesendet_signal"] = "an"`, AUS par défaut.
+//
+//  Depuis les dépliants (DispoFalte), la ligne « Plan senden » est REPLIÉE au
+//  téléphone : son chiffre vit derrière un résumé qu'il faut penser à ouvrir,
+//  et au téléphone personne ne l'ouvre. Deux gestes sous cette clé :
+//   ① le dépliant s'ouvre SEUL quand quelqu'un attend (n > 0) ;
+//   ② un signal « 📨 Plan noch nicht gesendet (n) » se monte en haut du
+//      Wochenplan et renvoie à la ligne (ancre `plan.senden-zeile`).
+//  Le chiffre du signal est celui de la ligne : même `planSendenLage`.
+//
+//  Reprise de m1/ba-02-plan-gesendet-1111 @2e4974398f (item 40b030c75c) :
+//  les deux gestes et les deux ancres, pas son calcul — le `useSendeLage` de
+//  la source ignore `mae:client` (waSicht, ausser) et rendrait au signal un
+//  autre chiffre que la ligne.
+// ------------------------------------------------------------
+
+export const PLAN_SIGNAL_SCHALTER = "plan:nicht_gesendet_signal";
+
+/** AUS dès que la lecture tombe : l'écran du 41, inchangé. */
+export function planNichtGesendetSignalAn() {
+  try { return schalterAn(PLAN_SIGNAL_SCHALTER) === true; } catch { return false; }
+}

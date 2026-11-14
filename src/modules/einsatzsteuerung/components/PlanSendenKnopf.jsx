@@ -23,8 +23,24 @@ import { tt } from "../../../i18n.js";
 import { DispoFalte } from "./DispoFalten.jsx";
 import { planAnAlleSenden, planSendenLage, versandUnvollstaendig, waSicht } from "../planSenden.js";
 import { useWaOhne } from "../useWaOhne.js"; import { maeClientAn } from "../../bestaetigung/maeClient.js";
-import { planSendenHinweisAn, PLAN_HINWEIS_SATZ } from "../planSendenHinweis.js";   // P3 P39
+import { planSendenHinweisAn, PLAN_HINWEIS_SATZ, planNichtGesendetSignalAn } from "../planSendenHinweis.js";   // P3 P39, P3 P38
 import { darfSchreiben } from "../../../lib/roles.js";
+
+//  P3 P38 — L'ANCRE DE LA LIGNE : le nom stable que le signal du haut vise.
+const ANKER_ZEILE = "plan.senden-zeile";
+
+//  P3 P38 — LE CALCUL, À UN SEUL ENDROIT. La ligne et le signal du haut
+//  doivent dire le MÊME chiffre : ils lisent la même lage, `mae:client`
+//  compris (waSicht, ausser). Un second calcul, c'est deux chiffres.
+function useSendeLage({ data, week, waState, drole, ausser = null }) {
+  const darf = !!drole && darfSchreiben("plan", drole, (data && data.stammdaten && data.stammdaten.schreibrechte) || null);
+  //  Tour 9 (D5, sous mae:client) : la liste des orphelines (state:wa_ohne) entre dans la vue ; la ligne se recalcule à sa lecture. AUS : rien de lu, la vue du 38.
+  const maeAn = maeClientAn();
+  const waOhne = useWaOhne();
+  const lage = useMemo(() => planSendenLage({ week, waState: maeAn ? waSicht(waState, waOhne) : waState, stammdaten: data && data.stammdaten, ...(maeAn ? { ausser } : {}) }),
+    [week, waState, waOhne, data, ausser, maeAn]);
+  return { darf, maeAn, lage };
+}
 
 export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast,
   setMsgs, setWaState, waState, telefon = false, schreibtPlan = false, ausser = null, pruefung = "gelesen" }) {
@@ -37,12 +53,7 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
   // SCHREIB_BEREICHE.plan) — role_permissions `schreiben.plan` zuerst, sonst die Surcharge der
   // Stammdaten, sonst der Standard. Vorher fragte die Zeile `hatRecht("schreiben.plan")` ohne
   // Surcharge : wer schreiben durfte, sah die Zeile manchmal ohne ein Wort verschwinden.
-  const darf = !!drole && darfSchreiben("plan", drole, (data && data.stammdaten && data.stammdaten.schreibrechte) || null);
-  //  Tour 9 (D5, sous mae:client) : la liste des orphelines (state:wa_ohne) entre dans la vue ; la ligne se recalcule à sa lecture. AUS : rien de lu, la vue du 38.
-  const maeAn = maeClientAn();
-  const waOhne = useWaOhne();
-  const lage = useMemo(() => planSendenLage({ week, waState: maeAn ? waSicht(waState, waOhne) : waState, stammdaten: data && data.stammdaten, ...(maeAn ? { ausser } : {}) }),
-    [week, waState, waOhne, data, ausser, maeAn]);
+  const { darf, maeAn, lage } = useSendeLage({ data, week, waState, drole, ausser });
   //  URGENCE KW44, second temps (ordre de Proprietaire, 24.10 au soir) : la garde
   //  lisait `mitFiche`. Si AUCUN eingeplanter n'avait de fiche, la ligne
   //  entière disparaissait — et avec elle la seule phrase qui dit que ces
@@ -95,10 +106,14 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
   //  la CAUSE — qu'écrire le plan ne prévient personne. La phrase la nomme, à côté du
   //  libellé ; le bouton la porte aussi en `title`, pour qui n'a pas l'écran large.
   const hinweis = planSendenHinweisAn();
+  //  P3 P38 (sous plan:nicht_gesendet_signal, AUS) : au téléphone la ligne est
+  //  repliée — quand quelqu'un attend, le dépliant s'ouvre SEUL, et la ligne
+  //  porte l'ancre que le signal du haut vise. AUS : l'écran du 41, replié.
+  const signalAn = planNichtGesendetSignalAn();
   const unvollstaendig = maeAn ? versandUnvollstaendig(week && week.tag) : [];
   return (
-    <DispoFalte k="plan-senden" telefon={telefon} titel={tt("Plan senden")} zahl={n || null}>
-      <div className="geld-banner no-print reihe">
+    <DispoFalte k="plan-senden" telefon={telefon} titel={tt("Plan senden")} zahl={n || null} offen={signalAn && n > 0}>
+      <div className="geld-banner no-print reihe" data-anker={signalAn ? ANKER_ZEILE : undefined}>
         <b>📨 {tt("Plan senden")}</b>
         {hinweis && <span className="plansend-h">{tt(PLAN_HINWEIS_SATZ)}</span>}
         <span className="fns">{n
@@ -120,4 +135,39 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
           {schonGesendet ? tt("Nicht gesendete Schichten senden") : tt("Plan an alle senden")} ({n})</button>}
       </div>
     </DispoFalte>);
+}
+
+// ------------------------------------------------------------
+//  P3 P38 · LE SIGNAL DU HAUT — « 📨 Plan noch nicht gesendet (n) ».
+//
+//  Le fait était déjà compté, mais seulement DANS la ligne, et la ligne est
+//  repliée au téléphone : qui n'ouvre pas le dépliant ne sait pas que
+//  personne n'a reçu sa Schicht. Le signal se monte en HAUT du Wochenplan,
+//  dit la dette en toutes lettres, et le clic ouvre le dépliant puis amène
+//  la ligne à l'écran (ancre `plan.senden-zeile`).
+//
+//  Il n'ENVOIE rien : le seul geste d'envoi reste le bouton de la ligne.
+//  Le chiffre est celui de la ligne (`useSendeLage`, la même lage).
+//  Sous `plan:nicht_gesendet_signal`, AUS : rien n'est monté.
+//
+//  Le montage dans le Wochenplan est dans App.jsx — il part en lignes.
+// ------------------------------------------------------------
+export function PlanNichtGesendetHinweis({ data, week, waState, drole, ausser = null }) {
+  const { darf, lage } = useSendeLage({ data, week, waState, drole, ausser });
+  const an = planNichtGesendetSignalAn();
+  const n = (lage && lage.zuSenden && lage.zuSenden.length) || 0;
+  if (!an || !darf || !week || !n) return null;
+  const hin = () => {
+    if (typeof document === "undefined") return;
+    //  Le dépliant d'abord : au téléphone la ligne est dans un <details>
+    //  fermé, et `scrollIntoView` sur un contenu replié ne montre rien.
+    const falte = document.querySelector('details[data-falte="plan-senden"]');
+    if (falte) falte.open = true;
+    const ziel = document.querySelector(`[data-anker="${ANKER_ZEILE}"]`) || falte;
+    if (ziel && ziel.scrollIntoView) ziel.scrollIntoView({ block: "center", behavior: "smooth" });
+  };
+  return (
+    <button type="button" className="conf-pill wchip amber no-print" data-anker="plan.nicht-gesendet"
+      title={tt("Ohne Senden sieht niemand seine Schicht — zum Knopf „Plan an alle senden“")}
+      onClick={hin}>📨 {tt("Plan noch nicht gesendet")} ({n})</button>);
 }
