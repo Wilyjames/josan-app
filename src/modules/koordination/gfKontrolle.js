@@ -174,7 +174,7 @@ export function gfAufgabenblick({ todos = null, ziele = null, berichte = null, f
 //  NAVG (App.jsx) et rend le menu à montrer.
 //   · AUS (défaut) ou tout autre profil que chefin : NAVG LUI-MÊME (le même
 //     objet), donc le menu d'aujourd'hui au caractère près ;
-//   · "an" + chefin : en tête les quatre écrans GF, puis les groupes de
+//   · "an" + chefin : en tête le cockpit GF (ses 4 onglets), puis les groupes de
 //     Disposition (PLANUNG — Material et Kraftstoff y sont —, UNTERKUNFT &
 //     FAHRTEN) et KOMMUNIKATION, copiés de NAVG tels quels, dans l'ordre de
 //     NAVG. Tout le reste sort du MENU, pas des droits : « Details ansehen »
@@ -182,14 +182,33 @@ export function gfAufgabenblick({ todos = null, ziele = null, berichte = null, f
 // ------------------------------------------------------------
 export const GF_NAV_GRUPPE = "GESCHÄFTSFÜHRUNG";
 export const GF_NAV_BLEIBEN = Object.freeze(["PLANUNG", "KOMMUNIKATION", "UNTERKUNFT & FAHRTEN"]);
-export const GF_NAV_ANSICHTEN = Object.freeze(["gfaufgaben", "gfcockpit", "gfkontrolle", "gfsteuerung"]);
+// Décision M4 (14.11, …44fl) : les quatre écrans sont des ONGLETS de la vue gfcockpit (même vue,
+// même droit) ; aucune vue neuve dans DISPO_ALLOW, aucun droit neuf, aucune migration.
+export const GF_NAV_ANSICHTEN = Object.freeze(["gfcockpit"]);
+export const GF_REITER = Object.freeze([
+  Object.freeze(["gfaufgaben", "Aufgabenblick"]),
+  Object.freeze(["gfcockpit", "Lagebild"]),
+  Object.freeze(["gfkontrolle", "Abteilungen im Blick"]),
+  Object.freeze(["gfsteuerung", "Steuerung & Leitlinien"]),
+]);
+export const GF_REITER_START = "gfaufgaben";   // la GF arrive sur son Aufgabenblick
+/** Les onglets ne s'allument que sur la vue gfcockpit, pour chefin, sous "an", et quand l'HÔTE
+ *  montre le menu GF (`gfReiter`, posé par App.jsx). Sans l'hôte, le cockpit reste celui
+ *  d'aujourd'hui même EIN (banc gf38-aus-bit-genau, L3-L4). */
+export function gfReiterAktiv(view, akteur, an = gfProfilV2An, gastgeber = true) {
+  return gastgeber === true && view === "gfcockpit" && akteur === "chefin" && an() === true;
+}
+/** Le même menu que gfNav, groupe par groupe, pour la ligne `const NAV=NAVG.map(…)` d'App.jsx
+ *  (le texte de cette ligne est épinglé) : AUS ou autre profil = `items` lui-même ; "an" + chefin :
+ *  le cockpit GF seul pour GESCHÄFTSFÜHRUNG, les groupes gardés tels quels, les autres vides (la
+ *  ligne les retire, `.filter(g=>g[1].length)`). Ordre : celui de NAVG (SMART sort, la GF est en tête). */
+export function gfMenuGruppe(drole, grp, items, I = {}, an = gfProfilV2An) {
+  if (drole !== "chefin" || !an()) return items;
+  if (grp === GF_NAV_GRUPPE) return gfNavKopf(I)[1];
+  return GF_NAV_BLEIBEN.includes(grp) ? items : [];
+}
 export function gfNavKopf(I = {}) {
-  return [GF_NAV_GRUPPE, [
-    ["gfaufgaben", "Aufgabenblick", I.inbox],
-    ["gfcockpit", "Lagebild", I.chart],
-    ["gfkontrolle", "Abteilungen im Blick", I.cockpit],
-    ["gfsteuerung", "Steuerung & Leitlinien", I.check],
-  ]];
+  return [GF_NAV_GRUPPE, [["gfcockpit", "Geschäftsführung", I.chart]]];
 }
 export function gfNav(drole, navg, I = {}, an = gfProfilV2An) {
   if (drole !== "chefin" || !an()) return navg;

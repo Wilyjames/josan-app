@@ -562,6 +562,55 @@ export const PLAFOND_HELFER = 24;
  *  d'un verdict, et c'est exactement ce qu'on vient d'enlever. */
 export const helferGipfel = { hoehe: 0, tor: null, zeile: 0 };
 
+/* ------------------------------------------------------------
+ *  14.11.2026 · train 41 · P1 P25 — UNE PREUVE QUI NE TOURNE PAS N'EST PAS
+ *  UNE PREUVE : LE MIROIR « best-effort » DES TABLES.
+ *
+ *  MESURE (M4 …upei, banc P25 @ce7065b35f, couloir app37/M5). Le registre
+ *  declarait `lohnRepository.konfigSetzen · IDEMPOTENCE gruen` en citant
+ *  `lohn/repository.js:104` — `.upsert({ key: "lohn_konfig", … }, { onConflict:
+ *  "key" })`. Cette ligne vit dans `tUpsertConfig`, le miroir best-effort vers
+ *  `app_config`, et la facade ne l'appelle QUE sous `if (dualSchreiben())` —
+ *  faux par defaut (storage.js:1810 : DEMO, pas de window.storage, ou
+ *  `v2:write_to !== "tables"`). Le mot `upsert` de `IDIOM.kennungStabil`
+ *  venait donc d'un chemin qui ne tourne pas : le vert etait appuye sur rien.
+ *
+ *  CE QUI EST VRAI DU COMPORTEMENT, et c'est le banc P25 qui le mesure (deux
+ *  appels du meme patch, `dualSchreiben: () => false`) : le magasin ne change
+ *  pas, aucune seconde ligne `lohn_konfig_geaendert`, une seule clef. La porte
+ *  ecrit la clef ENTIERE (`kv.konfigSetzen` → `sSet(LOHN_KONFIG_KEY, neu)`) :
+ *  le juste verdict est donc `ohne` I0 — « eine Wiederholung ersetzt, sie
+ *  haeuft nichts an » —, pas un vert cite a la mauvaise ligne.
+ *
+ *  LA REGLE, ET SA PORTEE EXACTE. Les lignes d'une fonction d'appui que la
+ *  facade n'appelle QUE sous `dualSchreiben()` sont marquees `spiegel`, et
+ *  ⑧ seul les ecarte de sa recherche d'ADRESSE STABLE. Les autres controles
+ *  les lisent encore : ce n'est pas un oubli, c'est la portee de la mesure —
+ *  P25 n'a mesure que ⑧. Deux cellules changent, les deux portes nommees ici.
+ *
+ *  CE QUE JE NE SAIS PAS, ET QUI EST AU RAPPORT : ⑦ (DOUBLE CLICK) de ces
+ *  deux memes portes est vert en citant la ligne de GARDE du miroir
+ *  (lohn:680, fuhrpark:1726 — `if (dualSchreiben())`). Le fait est mesure ;
+ *  savoir si ce vert-la est faux demande sa propre mesure, que personne n'a
+ *  faite. Je ne l'ai donc pas touche, et je le NOMME plutot que de l'eteindre.
+ * ------------------------------------------------------------ */
+/** Chaque appel de `fnName` dans la facade est-il garde par `dualSchreiben()` ?
+ *  Un seul appel nu suffit a dire non : le chemin tourne alors vraiment. */
+export function nurUnterSpiegel(eigen, fnName) {
+  const ruft = new RegExp("\\b" + fnName + "\\s*\\(");
+  let gesehen = 0;
+  for (let i = 0; i < eigen.length; i++) {
+    const c = eigen[i].code || "";
+    if (!ruft.test(c)) continue;
+    gesehen++;
+    // la garde est sur la ligne meme, ou juste au-dessus (`if (dualSchreiben())`
+    // puis l'appel a la ligne suivante, forme du fuhrpark).
+    const umfeld = [c, (eigen[i - 1] || {}).code || "", (eigen[i - 2] || {}).code || ""].join("\n");
+    if (!/\bdualSchreiben\s*\(/.test(umfeld)) return false;
+  }
+  return gesehen > 0;
+}
+
 export function korpusVon(methode, zeilen, nz, objekte, funktionen) {
   const eigen = zeilenVon(methode, zeilen, nz);
   const tabellen = backendTabellen(zeilen);
@@ -618,8 +667,10 @@ export function korpusVon(methode, zeilen, nz, objekte, funktionen) {
     schonGesehen.add(fnName);
     geholt++;
     const durch = reichtDurch(fassade, new RegExp("\\b" + fnName + "\\s*\\("), eigeneParams);
+    const spiegel = nurUnterSpiegel(eigen, fnName);
     for (let i = fn.zeile - 1; i < fn.bis && i < zeilen.length; i++)
       raus.push({ nr: i + 1, txt: zeilen[i], code: nz[i], seg: segment,
+        ...(spiegel ? { spiegel: true } : {}),
         ...(durch && i === fn.zeile - 1 ? { kopf: true } : {}) });
     segment++;
   }
@@ -1937,7 +1988,9 @@ export function kontrollenVon(tor) {
   // s'appuie plus que sur une adresse STABLE ; une identite fabriquee a
   // l'ecriture, sur une porte qui EMPILE, est le contraire d'un rejeu sans
   // effet, et elle est desormais rouge (I2) au lieu d'etre verte.
-  const kennStabilWo = suche(korpus, IDIOM.kennungStabil);
+  // 14.11.2026 · P25 — l'adresse stable se lit sur un chemin QUI TOURNE :
+  // les lignes du miroir best-effort (voir `nurUnterSpiegel`) sont ecartees.
+  const kennStabilWo = suche(korpus.filter((z) => !z.spiegel), IDIOM.kennungStabil);
   const frischWo = suche(korpus, IDIOM.kennungFrisch);
   // UNE IDENTITE CALCULEE DEPUIS L'APPEL EST UNE ADRESSE, et c'est le mot de
   // la maison : « l'ecrit est ADRESSE par un identifiant stable ».
@@ -3225,7 +3278,30 @@ export const KRITERIEN = JSON.stringify({
     //    et six autres, chacune lue à sa ligne d'écriture ; aucune cellule
     //    d'une porte non reclassée ne bouge ; verts 4469 -> 4559, rouges
     //    0 -> 47, tous sur les 27 reclassées.
-    "schreibHuelle"],
+    "schreibHuelle",
+    //  · `spiegelHelfer` (14.11.2026, train 41 · P1 P25, preuve demandee par
+    //    M4 …upei) — UNE PREUVE QUI NE TOURNE PAS N'EST PAS UNE PREUVE. Les
+    //    lignes d'une fonction d'appui que la facade n'appelle QUE sous
+    //    `dualSchreiben()` — le miroir best-effort vers les tables, faux par
+    //    defaut (storage.js:1810) — sont ecartees de la recherche d'ADRESSE
+    //    STABLE de ⑧, et d'elle seule. Deux portes citaient le mot `upsert`
+    //    d'un tel miroir : `lohnRepository.konfigSetzen` (lohn:104, le miroir
+    //    `app_config`) et `fuhrparkRepository.einstellungenSpeichern`
+    //    (fuhrpark:1677, le meme). Le COMPORTEMENT, lui, ne depend pas du
+    //    miroir, et le banc P25 (@ce7065b35f, `dualSchreiben: () => false`)
+    //    le mesure : deux fois le meme patch, magasin inchange, aucune
+    //    seconde ligne de journal, une seule clef. Les deux portes ecrivent
+    //    la clef ENTIERE (sSet(LOHN_KONFIG_KEY, neu) ; sSet(FUHRPARK_KEY,
+    //    { ...S, einstellungen })) : le juste verdict est `ohne` I0, pas un
+    //    vert cite a une ligne morte. Mesure : DEUX cellules, les deux de
+    //    `gruen` vers `ohne` ; verts 4775 -> 4773, `ohne` 3473 -> 3475,
+    //    rouges INCHANGES a 68, aucune autre cellule ne bouge.
+    //    CE QUE JE NE SAIS PAS, et qui est au rapport : ⑦ de ces deux memes
+    //    portes est vert en citant la ligne de GARDE du miroir (lohn:680,
+    //    fuhrpark:1726, `if (dualSchreiben())`). Le fait est mesure ; savoir
+    //    si ce vert-la est faux demande sa propre mesure, que personne n'a
+    //    faite. Il n'est donc pas touche ici — il est NOMME.
+    "spiegelHelfer"],
 });
 
 // ------------------------------------------------------------
