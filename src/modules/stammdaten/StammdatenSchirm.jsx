@@ -554,7 +554,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
     if(d&&d.error)throw new Error(d.error);return d;};
   // S32 — « échec ≠ absence » (même famille que les n°57 / n°165 / n°339).
   const kontenSchl=(drole||"")+"|"+(demoOn?"demo":"live");const loadKonten=async()=>{try{kontenCacheBinden(supabase);const d=await callAdmin({action:"list"});setKonten(kontenMerken(kontenSchl,d.profiles||[]));setKontenFehler("");}   /* 04.11.2026 · AUD-D01-G1-012 : liste gardée 60 s (lib/kontenCache.js), relue après chaque écriture */
-    catch(e){setKonten(k=>k||[]);setKontenFehler((e&&e.message)||tt("Dieser Bereich konnte nicht geladen werden."));toast&&toast(e.message,"warn");}};
+    catch(e){setKonten(k=>k||[]);setKontenFehler((e&&e.message)||tt("Dieser Bereich konnte nicht geladen werden."));if(!(typeof konten!=="undefined"&&konten===null))toast&&toast(e.message,"warn");}};   /* A1 anciens-39 (14.11) : la lecture d'OUVERTURE (liste encore jamais lue : konten === null) ne lance plus de toast par-dessus l'écran (il couvrait « Baustelle → Büro umstellen » à 390) ; son échec se lit à sa place (l.1193). Une relecture ratée, liste déjà là, garde son toast (C1). `typeof` : les bancs qui découpent loadKonten (lot-c C1, k4 ⑧) ne passent pas `konten` — ils gardent le toast d'avant. */
   useEffect(()=>{if(isAdmin||darfEinladen){const c=kontenAusCache(kontenSchl);if(c)setKonten(c);else loadKonten();} },[]);
   const accOf=(m)=>kontoDerAdresse((konten||[]).filter(p=>p.mitarbeiter_id===m.id||(p.role==="mitarbeiter"&&!p.mitarbeiter_id&&mailGleich(p.email,m.email))),m);   // R29A-6 (11.11) : la clé de la maison (trim + NFKC + casse), comme inviteMA · r33 : apres une adresse corrigee, deux comptes portent la fiche — celui de l adresse ACTUELLE d abord (verwaltung/logic.js)
   const inviteMA=async(m)=>{if(!m.email)return toast&&toast("Zuerst E-Mail eintragen","warn");
@@ -1190,7 +1190,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
           onClick={alleEinladen}>
           ✉ <span>{tt("Alle einladbaren einladen (")}{einladbare.length})</span></button>
         {sammelLauf&&<span className="fns">{sammelLauf.fertig}/{sammelLauf.gesamt} · {sammelLauf.name}</span>}
-        {!einladbare.length&&!kontenFehler&&konten!==null&&
+        {kontenFehler?<span className="fns" role="status" data-testid="stamm-konten-fehler">⚠ {kontenFehler}</span>:!einladbare.length&&konten!==null&&
           <span className="fns">{tt("Alle eingeladen — niemand offen.")}</span>}
       </div>}
       {(isAdmin||darfEinladen)&&<div className="hint" style={{marginTop:8}}>{tt("„Einladen“ sendet eine E-Mail; die Person legt selbst ihr Passwort fest. Ein Mitarbeiter-Konto ist strikt an diesen Namen gebunden.")}
