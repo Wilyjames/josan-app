@@ -1864,7 +1864,7 @@ const kv = {
   /** Le Kraftstoff-Manager fait remonter la dette dans la paie du mois.
    *  Il PROPOSE, il ne coupe pas : la paie n'est pas son domaine. */
   async lohnabzugVorschlagen({ maId, maName, monat, bearbeiter, grund, rolle = null, schreibRechte = null }) {
-    const rf = entscheidungsRechtFehler(rolle, schreibRechte); if (rf) throw new Error(rf);   // BA-05 · AB-60 : une retenue sur salaire est une décision d'ARGENT — même porte que `annehmen`
+    const rf = lohnabzugRechtStrengAn() ? entscheidungsRechtFehler(rolle, schreibRechte) : null; if (rf) throw new Error(rf);   // BA-05 · AB-60 : une retenue sur salaire est une décision d'ARGENT — même porte que `annehmen`
     const S = norm(await sGet(FUELREQ_KEY, null));
     if (!maId) throw new Error("Mitarbeiter fehlt");
     const schuld = schuldVon(S.bewegungen, maId);
@@ -3605,6 +3605,9 @@ async function doppelVersucheLesen() {
   return ALS_LISTE(S.doppelVersuche).filter((v) => v && (v.status === "offen" || wartend(v)))
     .map((v) => ({ ...v, wartet: v.status !== "offen", gegen: S.belege.find((b) => b.id === v.gegenBelegId) || null }));
 }
+/** KS-10 (C5, verdict M5) : lohnabzugVorschlagen exige le droit de décision Kraftstoff seulement si read_from["kraftstoff:lohnabzug_recht_streng"] = "ein" (STANDARD AUS = le contrôle d'aujourd'hui). */
+export const LOHNABZUG_RECHT_SCHALTER = "kraftstoff:lohnabzug_recht_streng";
+export function lohnabzugRechtStrengAn(karte = null) { try { return (karte || readFromKarte())[LOHNABZUG_RECHT_SCHALTER] === "ein"; } catch { return false; } }
 import "./schreibZeile.js";   // K1-UMZUG-U5 (31.10.2026) : fuelreq / tankbelegzuordnung / fuelwk schreiben je Zeile (Schalter schreib_zeile.<d>, Standard AUS) — en fin de fichier : les lignes citées restent
 
 /** KA-<n> : le numéro lisible d'une demande, servi par le serveur (migration 250900, RPC kraftstoff_anfrage_nummern_lesen).
