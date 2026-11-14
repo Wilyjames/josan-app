@@ -8,7 +8,7 @@ Ce tableau ne juge que la PARTIE MIGRATION d'une branche. Le reste (fichiers d'a
 - **89 fichiers (A) : DÉJÀ POSÉS sous le même nom, mais la branche en porte une AUTRE version.** NE JAMAIS fusionner ces fichiers (règle : une migration posée ne se réécrit pas). Liste plus bas.
 - **6 fichiers (B) : DÉJÀ POSÉS sous un autre numéro, contenu identique** (renumérotés au 37 ou au 38).
 - **3 fichiers (C) : déjà dans le 39 sous un autre numéro, contenu identique.**
-- **72 fichiers (D) : jamais posés sous ce contenu.** Détail par sujet ci-dessous. Une fois les doublons entre branches retirés : 48 sujets.
+- **72 fichiers (D) : jamais posés sous ce contenu.** Détail par sujet ci-dessous. Une fois les doublons entre branches retirés : 52 noms de fichier.
   - 38 sont DÉJÀ couverts (une autre migration posée ou au 39 fait la même chose, ou plus récente), ou ABANDONNÉS par décision écrite.
   - 3 sont À REPRENDRE (programme d'après l'audit).
   - 2 posent une question de dérive staging/git.
