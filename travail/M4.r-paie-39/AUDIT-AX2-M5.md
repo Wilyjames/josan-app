@@ -63,7 +63,7 @@ Section 5 : les 96 ordres de inbox/M5 (DEMANDE, VERDICT, URGENT, JETON, BLOQUE, 
 | TABLEAU D12 | 13.11 | M4 → M1.ba-24 | rouges-charge 3/4 (vérification) | EN PROD : m2/charge-rouges-1112 @ec373afffa ancêtre de la prod |
 | TABLEAU D13 | 13.11 | M4 → M3.app37 | décisions Lohn A–G (7 clés éteintes) | PAS EN PROD : m2/lohn-entscheide-1111 @f430fb0cae ; repris par m3/paie-39-d13-1113 @4a470c5e4e ; ni prod ni 39 |
 | TABLEAU D14 | 13.11 | M4 → M4.r-paie-39 | l-audit-lohn lots 1/2/3 (L01, L02, L03, L20, ⑦, ⑩, sous clés AUS) | PAS EN PROD : m4/r-paie-d14-39-1113 @649e5ef7a2 ; les 6 clés lohn:* sont absentes de la prod, du 39 et de D13 |
-| TABLEAU D15 | 13.11 | M4 → M3.app37 | C6 au 38 (paie s-lohn04) | EN PROD par le contenu (38 squash) : src/modules/lohn/fuhrparkAbzug.js:47 (ligne du wagon C6 @1a0ad48e04) |
+| TABLEAU D15 | 13.11 | M4 → M3.app37 | C6 au 38 (paie s-lohn04 : fiche unique lohn:bestaetigt_ein_richter + preuve AVANT/APRÈS) | EN PROD par le contenu (38 squash) : docs/schalter/lohn-bestaetigt-ein-richter.md, docs/ALLUMAGE-1113/C6-PREUVE.md et src/__tests__/allumage-c6/c6-preuve-avant-apres.test.js IDENTIQUES à l'octet à m2/s-lohn04-c6-preuve-1113 (commits a5c64b3738, 3dc6c5b86a) |
 | TABLEAU D15 (reste) | 13.11 | M4 → M3.app37 | paie 3 et le reste de s-lohn04 / ba-03 (7 têtes du PLAN-39) | PAS EN PROD : au 39, porteur M3.app37 (« ce que D1 ne porte pas », M4 …eenb) |
 | TABLEAU D16 | 13.11 | M4 → M3.lnp3 | Verwaltung AV-02 / AD-2 / AD-3 (wagon 16) | PAS EN PROD : m3/av02-38-1113 @3238ef5132 ; docs/schalter/verwaltung-av02-bestandsschutz-erneuerung.md seulement dans le 39 (et dans D13) |
 | TABLEAU D17 | 13.11 | M4 → M1.ba-24 | T18 sauvegardes SQL (432690/700/710) | EN PROD : supabase/migrations/20261113432690_t18_sicherung_taeglich_und_aussen.sql, …432700_t18_sicherung_robot.sql, …432710_t18_sicherung_export_scheiben.sql |
@@ -75,7 +75,7 @@ Section 5 : les 96 ordres de inbox/M5 (DEMANDE, VERDICT, URGENT, JETON, BLOQUE, 
 | TABLEAU D21 | 13.11 | M4 → M3.lnp3 | A2-sql mineures (432800–432830) | EN PROD : supabase/migrations/20261113432800_a2m_buero_tag_storniert.sql … 20261113432830_a2m_notification_upsert.sql |
 | TABLEAU D21 | 13.11 | M4 | a2-partiels 06 | PAS EN PROD : rien à écrire, DOUBLON prouvé (M4) |
 | TABLEAU D21 | 13.11 | M4 → M1.a2-ma | A2-ma-19, clé zeiten:ist_offen_bis_antwort | PAS EN PROD : la clé est absente de la prod ; dans le 39 seulement comme patch (docs/AUDIT2-1113/PATCH-A2-ma-19.md) |
-| TABLEAU D22 | 13.11 | M4 → M3.css37b | T28 états vides (au 38) | EN PROD par le contenu (38 squash) : src/legacy/App.jsx:16835 (ligne de c8d52e866e, wagon T28 @13bacaf384) |
+| TABLEAU D22, …ypng | 13.11 ; 14.11 04:46Z | M4 → M3.css37b | T28 états vides (accepté pour le 38) | PAS EN PROD : ses 4 commits propres (c8d52e866e, 03598822a5, 89f3207a25, 72aa9b7d48) ajoutent 67 lignes d'app, et seules 21 se retrouvent sur la prod (des lignes génériques). Oublié du 38 ; remis au 39 : m3/t28-39-1114 @96ccacf84f (jeton App.jsx de 23 lignes demandé) |
 | TABLEAU D22 | 13.11 | M4 → M1.ba-22 / M1.ba-21 | T10 Kaution ; T05 | PAS EN PROD : T10 @6d79a7e2e7 (« MONTÉ au 39 », en un commit) ; T05 au 39 après D5 |
 | TABLEAU D22 | 13.11 | M4 | T45 | REFUSÉ PROPRIÉTAIRE (T45) |
 | TABLEAU D22 | 13.11 | M4 → (M5 nomme) | a2-plan-14 | PAS EN PROD : m2/a2-plan-14-1113 (tête @117606bb42 selon M4 …eenb) |
@@ -132,3 +132,50 @@ Section 5 : les 96 ordres de inbox/M5 (DEMANDE, VERDICT, URGENT, JETON, BLOQUE, 
 | …1z7f, …fzur | 14.11 00:19Z–00:22Z | M2.chef-serveur-2 ; M4 | regel du 38 (rg-000 à rg-007, ancres T07, torWache) ; le 38 fusionne la prod 4220 avant la suite | EN PROD : contenu du 38, posé par d1566eb86a (section 1) |
 | …c0t0 | 14.11 00:36Z | M4 | D8 étape 0 (lecture agrégée : prod zuweisungen = 0) | PAS EN PROD : lecture seule faite par M4, aucun code ; suite de D8 en section 3 |
 | …udr2 (2) | 14.11 00:51Z | M4 | B5 : jeton src/lib/backup.js + acte de registre c-eventlog 101 → 102 | PAS EN PROD pour B5 (section 3). Le banc c-eventlog ⑤ ATTEND 102 déclencheurs (côté prod, selon le merge du 39 bfb0ff2e17). Rejoué seul sur bfb0ff2e17, il en COMPTE 103 : c'est un rouge du 39 (vu par le banc L-D7). Je ne l'ai pas rejoué sur la prod |
+| **5. inbox/M5 : les ordres (49 à 96 sur 96)** | | | | |
+| …qxmr | 14.11 01:04Z | M4 | n°6 = rech cartes 390 + lohn-pause écran (App.jsx l.10203 + l.10231) | EN PROD (section 1) |
+| …e26y, …a4ao, …9txc (1) | 14.11 01:08Z–04:17Z | M3.gf38 ; M4 | T36 W3 (App.jsx du 39, rang 7) ; gf38 L1-L5 (profil Geschäftsführung, gf:profil_v2 AUS) = oubli du 38, au 39 | PAS EN PROD : m3/t36-w3-38-1113 @495ece9540, gf38 @dd8a57159c et @5839139f7c, tous dans le 39, aucun ancêtre de la prod |
+| …9txc (2) | 14.11 04:17Z | M4 → M3.gf38 | gf38 L6 (menu, roles.js l.223, GfCockpit) | PAS EN PROD : jamais écrit (jeton App.jsx + roles.js donné pour plus tard ; HALTE) |
+| …8pul, …prx0, …zkdb, …hyeq | 14.11 01:18Z–02:32Z | M4 ; M2.chef-serveur-2 | 38 : acte de registre c-eventlog 101 → 102 ; acte 558 → 562 (T07_ABZUG_28_11) ; nav du 38 répartie | EN PROD : contenu du 38, posé par d1566eb86a |
+| …npuz, …wenc, …gx7u | 14.11 01:19Z–01:26Z | M2.a2-durch | A1 : plan, banc @5de75eb6a8, banc navigateur rouge | PAS EN PROD : voir A1 (section 2) |
+| …k5dp, …9yjr, …07xw | 14.11 01:21Z–03:24Z | M2.s-droits37 ; M4 | 433070 (D8 étape 3 ①) : relecture OUI @df80cc1961, posée en base 03:23Z/03:24Z | PAS EN PROD dans le dépôt : fichier seulement sur a/d8-1114 (ÉCART, section 1) |
+| …ipa0 | 14.11 01:34Z | M4 | ALLUMER lohn:ohne_pause_schicht (staging puis prod 01:33Z) | Code EN PROD : src/lib/ohnePauseSchicht.js:12. L'état « an » est en base, non lu ici |
+| …o9mo, …qmv0 | 14.11 01:48Z–01:50Z | M4 | n°7 ausgabe-art ; ALLUMER material:ausgabe_ablage_foto | Code EN PROD : src/modules/material/ausgabeArt.js:15. L'état « an » est en base, non lu |
+| …g02n | 14.11 02:05Z | M4 | n°8 rech Storno ; ALLUMER rechnung.register_v5 | Code EN PROD : src/legacy/App.jsx:17224. L'état « an » est en base, non lu |
+| …88s8, …k47z | 14.11 02:07Z–02:25Z | M3.rech | onglet « 2025 » non lu : lot 39 (registerV5.js, App.jsx l.17228) | PAS EN PROD : m3/rech-2025-39-1114 ; sorti du 39 par ordre du propriétaire (revert ce9f37334d) |
+| …wf6t, …5ouq, …mj8i | 14.11 02:49Z–03:06Z | M4 | pose du 38 (arrêtée sur écarts de sondes, puis faite 03:02Z–03:05Z) | EN PROD : d1566eb86a (section 1) |
+| …62ci, …4yia | 14.11 03:10Z–03:26Z | M2.s-droits37 | D3 : fusionner la prod / le 39 dans la branche (@d1daac97e4) | PAS EN PROD : voir D3 (section 3) |
+| …850l, …n3wm | 14.11 03:21Z, 04:39Z | M4 ; propriétaire | L2 (4 clés), puis « TOUT ALLUMER, seule condition le visuel CSS » | PAS FAIT : annulé par la HALTE de 04:47Z (…dwam) ; aucun allumage depuis |
+| …klkn (1) | 14.11 03:33Z | M4 | t03 v2 (432590 + backup.js l.279) au 39 | PAS EN PROD : voir D19 (section 3) |
+| …klkn (2), …hyl2, …6853 | 14.11 03:33Z–03:58Z | M4 ; M3.paiea39 | src/lib pur : lohn.js et lohnMineurs.js sans backendFlag (D1 lit ./schalterKarte.js ; exception déclarée pour l'arête dynamique) | PAS EN PROD : D1 m3/d1-lohn-mineurs-39-1113 @734d02c181 ; src/lib/schalterKarte.js absent de la prod (T40 m3/t40-e5-39-1113 @7600c78db4, ni prod ni 39) |
+| …gr8a | 14.11 03:45Z | M4 | chunk-plan 39 : épingle r35 ① réécrite déclarée ; wagon 16 (R2 lnp3, banc AV-12 @3238ef5132) au 39 | PAS EN PROD : chunk-plan au 39 (section 3 G) ; wagon 16 = D16 (section 3) |
+| …9h4b | 14.11 04:04Z | M4 (6 réponses du propriétaire) | D6 par l'app ; B5 aussi Geschäftsführung ; D8 colonne gemeldet_mitarbeiter_id ; ArbZG éteint ; « 2025 » laissé ; lot LOHN-EINSTELLUNGEN | PAS EN PROD pour D6, B5, D8 et LOHN-EINSTELLUNGEN (jamais écrits ou suspendus par la HALTE) ; « 2025 » retiré du 39 ; ArbZG éteint : planung:arbzg_streng lue par src/data/repositories/planung.js:847, état « aus » non lu ici |
+| …qysq | 14.11 04:09Z | M3.paiea39 | B5 étape 2 : migration qui ajoute geschaeftsfuehrung au droit lohn.urlaubkuerzung_entscheiden (après 433060) | PAS EN PROD : jamais écrit (numéro neuf demandé ; 433060 ni en prod ni dans le 39) |
+| …mioq, …8ikp (1) | 14.11 04:10Z–04:30Z | M3.t40e5 ; M4 | T40 e5 : fusion de la prod (8 conflits) ; jeton ohnePauseSchicht.js (import vers ./schalterKarte.js) | PAS EN PROD : m3/t40-e5-39-1113 @7600c78db4, ni prod ni 39 |
+| …6f6c | 14.11 04:28Z | propriétaire, relayé par M4 | E1 à E4 | Voir E1–E4 (section 3) |
+| …qvgv, …kybs | 14.11 04:29Z–04:44Z | M2.s-droits37 ; M4 | 433080 : relecture OUI, puis « POSÉE staging + prod 04:44Z, AUS » | PAS EN PROD dans le dépôt : 433080 absente de supabase/migrations de la prod et du 39, fichier seulement sur a/d8-1114 @0c43792ded. **ÉCART À SIGNALER**, comme 433070 : appliquée en base, absente de la branche de prod |
+| …kybs (2) | 14.11 04:44Z | M4 | E1 v2 staging | PAS FAIT : non joué, écart à la sonde ① (un autre rôle a déjà ce réglage) ; voir E1 |
+| …g5hw | 14.11 04:40Z | propriétaire, relayé par M4 | kvs:dokumente = OUI (« les documents se lisent par les tables ») → paquet 1 de L3 | Code EN PROD : src/components/MaDokument.jsx:38. Allumage PAS FAIT (HALTE). À ne pas confondre avec kvs:lohnsaetze (REFUSÉ PROPRIÉTAIRE) |
+| …ln1a, …9vm2, …pqjk, …msgu | 14.11 04:42Z–04:51Z | M4 ; propriétaire | balai par le contenu (462 absentes) ; « tout doit retourner » ; audit axe 2 | PAS EN PROD : ce sont des ordres d'audit (lecture seule) ; leur résultat est dans TRI-OUBLIS et dans ce fichier |
+| …1skd | 14.11 04:43Z | M4 | 11 absents du 38 → 39 avec porteurs (T28, T36 W1 Speicher, paie 3, R2 purge 432790, T03 v2, gf38, A2-plan-14, A2-plan-09 nuit, A2-droits mineures, A2-droits verlauf/austritt, gemeldet390, a2-durch-min3, ba-13-t06-37) | PAS EN PROD, chacun : T28 m3/t28-39-1114 @96ccacf84f ; a2-plan-14 @117606bb42 ; A2-plan-09 nuit @a51c55cd1f (m2/a2-plan-09-nacht-1113) ; A2-droits mineures @fca815c8fa ; verlauf/austritt @7c8cb15515 ; gemeldet390 @faf9dfb1ab ; R2 432790 et T03 v2 432590 : voir section 3 |
+| …1skd (D6) | 14.11 04:43Z | M4 | D6 (a) la marque « zugeordnet » ne bat jamais une cellule qui a déjà un autre maId ; (b) 2 épingles IST_MAID_SHA256 réécrites déclarées | PAS EN PROD : jamais écrit (lot suspendu par la HALTE) |
+| …vduf | 14.11 04:46Z | M3.paiea39 | B5 étape 2 : lecture Verwaltung, A (droit neuf) / B (copie dérivée) / C (rien) | PAS EN PROD : non tranché (DECISIONS n°71) |
+| …dwam, …rb8n | 14.11 04:47Z–05:01Z | propriétaire, relayé par M4 | HALTE : aucun allumage, aucune pose, aucun gel, aucun lot neuf ; audit seul | En vigueur. Le code de la prod n'a pas bougé depuis : origin/coord/train-ecrans-5 = @86cba9abef au fetch de 05:17Z |
+| **4. travail/M5/DECISIONS-POUR-M4.md (encore ouvertes)** | | | | |
+| DECISIONS n°67 | 14.11 04:17Z | M4 → propriétaire | marquage « P0 » de la KW47 : compte qui signe | PAS FAIT : attend le propriétaire |
+| DECISIONS n°68 | 14.11 04:36Z | M3.app37 → propriétaire | concept LOHN-EINSTELLUNGEN v2 : 5 points à trancher (FZ 125 ou 100, Stichtage en lecture, défauts contraires à la loi, Mindestlohn/Pfändung en alerte, Bundesland) | PAS EN PROD : jamais écrit (LE-1 suspendu par la HALTE) ; concept travail/M3.app37/lohn-einstellungen-konzept.md |
+| DECISIONS n°69 | 14.11 04:31Z | M2.a2-droits | D6 : « la cellule gagne » + une question avant de coder l'écran | PAS EN PROD : tranché par M4 …1skd (a)/(b), code jamais écrit |
+| DECISIONS n°70 | 14.11 04:35Z | M1.allumage | L2 : ordre de nav37b | PAS FAIT : annulé par la HALTE |
+| DECISIONS n°71 | 14.11 04:59Z | M3.paiea39 | B5 étape 2, lecture Verwaltung (A/B/C) | PAS EN PROD : non tranché |
+
+## Comptes
+- Lus :
+  - travail/M5 : DOSSIERS-POSE (104 lignes), ANCIENS-39 (14), TABLEAU-AUDIT (108), DECISIONS-POUR-M4 (53) ;
+  - inbox/M5 : 96 ordres (DEMANDE 36, VERDICT 30, URGENT 6, JETON 2, BLOQUE 4, et les TOURS/INFO de M4).
+- Les ordres de pure COORDINATION sont comptés, sans ligne : transfert et clones (…knqu, …j60a, …yfex), tour de 10 min (…d28o), demandes de passe navigateur ou de rendu (…fh6b, …8lps, …5k0u, …t4rn, …4yia, …prx0, …gx7u, …yt83, …dzpk), tours de M4 sans fonction neuve (…9nse, …3tju, …ib1d, …a9we, …cesv, …p04k, …z5yz, …v0yk, …1lm2, …de46, …fzur, …c0t0, …rb8n), jetons rendus (…e26y, …a4ao). Ils renvoient tous à une fonction déjà ligne ci-dessus.
+
+## Constats pour M4 (à trancher, je ne touche à rien)
+1. **433070 et 433080 sont appliquées en base, mais absentes du dépôt de prod.** M4 les dit posées en base (…07xw 03:24Z, …kybs 04:44Z). Pourtant aucun des deux fichiers n'est dans supabase/migrations de origin/coord/train-ecrans-5 @86cba9abef ni de a/train39b-1113 ; ils ne vivent que sur a/d8-1114 @0c43792ded. Une pose qui part de la prod ne les connaît pas.
+2. **T28 a été déclaré « monté au 38 » mais il est ABSENT de la prod** : 21 lignes sur 67 seulement. M3 l'a vu aussi (…ypng).
+3. **Le filtre des bancs navigateur qui suit les sous-processus n'est pas sur le bus vivant.** Il n'existe que sur m2/filtre-nav-1112 @f020af9521. C'est la cause d'au moins une sortie de Chromium (13.11, …c1x7).
+4. **Plusieurs têtes citées « MONTÉ au 39 en un commit »** (D23, D25, T10, T01) **ne sont pas ancêtres du 39.** C'est normal pour un commit squash. La preuve doit alors se faire par le contenu au moment de la pose du 39.
