@@ -88,7 +88,7 @@ export default function RechteJeKonto({ supabase, toast = () => {}, tt = (s) => 
 
   return (
     <div data-anker="rechte.je-konto" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-      <div className="muted">{tt("Ein Recht nur für eine Person — nicht für ihr ganzes Profil. Beenden setzt ein Ende; der Eintrag bleibt als Spur.")}</div>
+      <div className="muted" style={{ fontSize: "0.9em" }}>{tt("Ein Recht nur für eine Person — nicht für ihr ganzes Profil. Beenden setzt ein Ende; der Eintrag bleibt als Spur.")}</div>
       <label className="lbl" style={{ margin: 0 }}>{tt("Person")}{" "}
         <JosanWahl className="inp" data-anker="rechte.je-konto.person" value={wahl} onChange={(ev) => setWahl(ev.target.value)}>
           <option value="">{konten === null ? tt("Lädt …") : tt("— Person wählen —")}</option>
