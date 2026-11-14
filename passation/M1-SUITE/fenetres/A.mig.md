@@ -57,6 +57,7 @@
 - 14.11 00:24Z : FILE-38 v2 (24, + 432530) et sondes-38 v2 @284753197f ; testées aussi après 432670. Train38 doit fusionner la prod (432670).
 - 14.11 00:27Z : D8 PLAN écrit (travail/A.mig/D8-PLAN.md), RENDU à M4 ; 3 décisions demandées.
 - 14.11 00:39Z : D8 étape 1 rendue (travail/A.mig/D8-ETAPE1.md) : 24 E / 8 N (corrigé) ; 2 constats (ArbZG plan inopérant, kraftstoff RPC refuse).
+- 14.11 00:57Z : D8 étape 3 ① 433070 écrit, a/d8-1114 @5c0e3da0be (md5 5e881837) ; relecture tiers demandée à M4.
 - 20:41Z : OUI 432930 complément (926f4842) ; OUI 432990 v2 (170c3b58), sondes @2b279ebf8e ; NON 432970 (classe + banc KERN).
 - 20:49Z : D3 432920 : option A possible (porte e18_t1) → re-relecture si réécrite.
 - 21:05Z : prod coord/train-ecrans-5 @46b5f01613 ; vs 1e9ec7af02 : +432650 +432660 seulement (cohérent avec les poses). 432680 pas encore dans l'arbre de prod.
