@@ -1,0 +1,190 @@
+From 86092c80b78c231cc3dbbb9009e082b987a6970e Mon Sep 17 00:00:00 2001
+From: ADR <m2@bus>
+Date: Sat, 14 Nov 2026 12:19:20 +0100
+Subject: [PATCH] =?UTF-8?q?t42=20C11=20:=20marque=20spiegel-konto=20(inter?=
+ =?UTF-8?q?rupteur=20lesen:spiegel=5Fkonto=5Fmarke,=20AUS=20par=20d=C3=A9f?=
+ =?UTF-8?q?aut)=20+=20banc=20+=20fiche?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ docs/schalter/lesen-spiegel-konto-marke.md    |  22 ++++
+ src/AuthGate.jsx                              |   6 +-
+ .../auth-1114/c11-spiegel-konto-marke.test.js | 104 ++++++++++++++++++
+ 3 files changed, 129 insertions(+), 3 deletions(-)
+ create mode 100644 docs/schalter/lesen-spiegel-konto-marke.md
+ create mode 100644 src/__tests__/auth-1114/c11-spiegel-konto-marke.test.js
+
+diff --git a/docs/schalter/lesen-spiegel-konto-marke.md b/docs/schalter/lesen-spiegel-konto-marke.md
+new file mode 100644
+index 0000000000..155929d301
+--- /dev/null
++++ b/docs/schalter/lesen-spiegel-konto-marke.md
+@@ -0,0 +1,22 @@
++# Schalter `read_from["lesen:spiegel_konto_marke"]` — der lokale Spiegel trägt den Namen seines Kontos
++
++TRAIN 42 (C11, couloir AUTH), 14.11.2026. Keine Migration, kein Edge, nur Client (`src/AuthGate.jsx`, `spiegelKontoPruefen`, zwischen den Marken `C11-START` und `C11-ENDE` auf der Importzeile : AuthGate.jsx wird nach Zeilennummern zitiert, keine Zeile kam hinzu).
++Bank : `src/__tests__/auth-1114/c11-spiegel-konto-marke.test.js`.
++
++## Befund
++AuthGate leert den Spiegel `spiegel:*` beim gesehenen Abgang (SIGNED_OUT, `josan:sitzung-tot`), `storage.js#werteKontoAngleichen` wenn es das vorige Konto im Speicher kennt. Browser ohne gesehenen Abgang geschlossen, am nächsten Tag meldet sich ein ANDERES Konto an : der Speicher beginnt leer, niemand leert den Spiegel, Konto B kann offline den Spiegel von A lesen.
++
++## Was der Schalter tut
++| Wert | Verhalten |
++|---|---|
++| fehlt / alles ausser `"an"` (**Standard: AUS**) | wie bisher : kein Lesen, kein Schreiben, kein Leeren. |
++| `"an"` | der lokale Schlüssel `spiegel-konto` trägt die uid des Spiegels. Bei jeder gesehenen Identität : gleiche uid → nichts ; andere uid → `spiegelVergessen()` + `kontoWerteVergessen()` VOR dem Lesen von B, dann neue Marke ; noch keine Marke (erster Start nach dem Einschalten) → markieren, nichts leeren. Ohne `localStorage` oder bei einem Fehler : kein Wurf. `ausstand:*` bleibt immer (Doktrin B). |
++
++Hinweis Diagnose : der Schlüssel `spiegel-konto` steht in `modules/diagnose/sammler.js` auf der Liste der nicht erhobenen Schlüssel (Zeile bei Fenster DIAG).
++
++## Umlegen (zuerst Staging, dann Prod)
++```sql
++update public.app_config set value = value || '{"lesen:spiegel_konto_marke":"an"}'::jsonb where key = 'read_from';
++```
++Rückweg : `update public.app_config set value = value - 'lesen:spiegel_konto_marke' where key = 'read_from';` — der Client liest `read_from` alle 5 Minuten neu. Die Marke bleibt liegen und schadet nicht.
++Wert, den der Code liest : `"an"` (`git grep "lesen:spiegel_konto_marke"`). ETAT-CIBLE-Zeile : bei A.mig anzulegen.
+diff --git a/src/AuthGate.jsx b/src/AuthGate.jsx
+index 86cad1c2ed..ffb7ffe68f 100644
+--- a/src/AuthGate.jsx
++++ b/src/AuthGate.jsx
+@@ -33,7 +33,7 @@ import { istSitzungTot, sitzungTotMelden } from "./lib/sitzung-tot.js"; import L
+ import { PROFIL_OFFLINE_KEY, ANMELDE_WELT_KEY } from "./lib/geraete-schluessel.js";
+ // L6 · 01.10.2026 — module léger, sans portes ni PDF : la déconnexion efface la
+ // Mappe du jour gardée pour unterwegs.
+-import { ankunftGemerkt, ankunftVergessen } from "./lib/ankunft.js"; import { startseiteBeiAnmeldung, startseiteBeiAbmeldung } from "./lib/startAnsicht.js"; import { useStartWache } from "./components/StartWache.jsx"; import { START_WACHE_TEXT } from "./lib/startWache.js"; import { mappeVerwerfen } from "./lib/unterwegs-mappe.js"; import { spiegelVergessen, kontoWerteVergessen } from "./lib/storage.js";   // SIM5 X14 — l'oubli du miroir appartient à son écrivain ; sur une seule ligne car AuthGate.jsx est cité par numéro de ligne (LAUF 4, l.909)
++import { ankunftGemerkt, ankunftVergessen } from "./lib/ankunft.js"; import { startseiteBeiAnmeldung, startseiteBeiAbmeldung } from "./lib/startAnsicht.js"; import { useStartWache } from "./components/StartWache.jsx"; import { START_WACHE_TEXT } from "./lib/startWache.js"; import { mappeVerwerfen } from "./lib/unterwegs-mappe.js"; import { spiegelVergessen, kontoWerteVergessen } from "./lib/storage.js"; import { schalterAn } from "./data/backendFlag.js"; /*C11-START*/ export const SPIEGEL_KONTO_SCHALTER = "lesen:spiegel_konto_marke"; export const SPIEGEL_KONTO_KEY = "spiegel-konto"; export function spiegelKontoPruefen(uid, { speicher = typeof localStorage === "undefined" ? null : localStorage, vergessen = () => { spiegelVergessen(); kontoWerteVergessen(); }, an = null } = {}) { try { if (!uid || !speicher || !(an === null ? schalterAn(SPIEGEL_KONTO_SCHALTER) : an)) return false; const vorher = speicher.getItem(SPIEGEL_KONTO_KEY); if (vorher === uid) return false; if (vorher) vergessen(); speicher.setItem(SPIEGEL_KONTO_KEY, uid); return !!vorher; } catch { return false; } } /*C11-ENDE*/   // SIM5 X14 — l'oubli du miroir appartient à son écrivain ; sur une seule ligne car AuthGate.jsx est cité par numéro de ligne (LAUF 4, l.909)
+ // BUGS-947 · L16 X9 — les deux clefs du monde d'exercice, LUES de leur
+ // module et jamais recopiees : un nom en dur divergerait au premier
+ // renommage, et la demonstration survivrait de nouveau en silence.
+@@ -400,7 +400,7 @@ export default function AuthGate() {
+     const leser = sitzungsLeser({ still: setSitzungStill, frist: () => sitzungWartefrist({ online: netzDa() }), lesen: () => supabase.auth.getSession().then(({ data }) => {
+       setZustand(zustandBeiNeuerSitzung); setSession(data.session);
+       kontoMelden(kontoVonSitzung(data.session));        // 14.10 — l'appareil partagé
+-      if (data.session) sitzungWarDa.current = true; cacheIdentitaet(data.session && data.session.user && data.session.user.id);     // n°338 · W2 A04
++      if (data.session) sitzungWarDa.current = true; cacheIdentitaet(data.session && data.session.user && data.session.user.id); spiegelKontoPruefen(data.session && data.session.user && data.session.user.id);     // n°338 · W2 A04
+     }) }); sitzungNeu.current = leser.lauf; leser.lauf();   // W2 O02 — échéance + « Erneut versuchen »
+     const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
+       setZustand(zustandBeiNeuerSitzung);
+@@ -411,7 +411,7 @@ export default function AuthGate() {
+       // refus quand on l'ajuste ici. Et la règle de transition garde sa place
+       // de première instruction, que le banc n°165 ⑫ exige voisine de l'appel.
+       kontoMelden(kontoVonSitzung(s)); cacheIdentitaet(s && s.user && s.user.id); anzeigeBeiKontowechsel(kontoVonSitzung(s));   // 05.11 PERF S2 (c) : un AUTRE compte arrive → son affichage, sans attendre le réseau (lib/ui-schrift.js) · W2 A04 — autre compte/départ : cache vidé ; jeton renouvelé : rien
+-      if (s) sitzungWarDa.current = true;                // n°338
++      if (s) sitzungWarDa.current = true; spiegelKontoPruefen(s && s.user && s.user.id);                // n°338
+       if (event === "PASSWORD_RECOVERY") setRecovery(true);
+       // n°338 — le seul endroit où l'on sait DIRE pourquoi le formulaire
+       // est revenu. On consomme les deux drapeaux (une expiration ne se
+diff --git a/src/__tests__/auth-1114/c11-spiegel-konto-marke.test.js b/src/__tests__/auth-1114/c11-spiegel-konto-marke.test.js
+new file mode 100644
+index 0000000000..53b20a536b
+--- /dev/null
++++ b/src/__tests__/auth-1114/c11-spiegel-konto-marke.test.js
+@@ -0,0 +1,104 @@
++// ============================================================
++//  C11 (train 42, couloir AUTH, 14.11.2026) — LE MIROIR LOCAL PORTE LE NOM DE SON COMPTE.
++//
++//  Trou (audit 30.10, G32) : AuthGate vide le miroir `spiegel:*` au départ VU (SIGNED_OUT, josan:sitzung-tot),
++//  et storage.js (werteKontoAngleichen) quand il a vu le compte d'AVANT en mémoire. Navigateur fermé sans
++//  départ vu, puis un AUTRE compte le lendemain : la mémoire repart à zéro, personne ne vide rien, et B peut
++//  lire hors ligne le miroir de A.
++//  Correction : la clé locale `spiegel-konto` porte le compte du miroir ; à chaque identité vue, un compte
++//  DIFFÉRENT vide le miroir (spiegelVergessen + kontoWerteVergessen) avant que B lise. Derrière
++//  read_from["lesen:spiegel_konto_marke"] = "an" ; AUS (Standard) = rien n'est lu, rien n'est écrit.
++//  La fonction vit DANS AuthGate.jsx (pas de fichier src/lib), sur la ligne d'imports : AuthGate.jsx est cité
++//  par numéro de ligne, aucune ligne n'est ajoutée. Ce banc lit le fichier et évalue la fonction entre ses deux
++//  marques (même méthode que k4-welle-profil-eine-lesung). DONNÉES INVENTÉES.
++// ============================================================
++import { describe, it, expect, vi } from "vitest";
++import fs from "node:fs";
++import path from "node:path";
++
++const AG = fs.readFileSync(path.join(process.cwd(), "src/AuthGate.jsx"), "utf8");
++const a = AG.indexOf("/*C11-START*/"), e = AG.indexOf("/*C11-ENDE*/");
++const CODE = AG.slice(a + "/*C11-START*/".length, e).replace(/\bexport\s+/g, "");
++
++function bauen({ schalter = false } = {}) {
++  const spiegelVergessen = vi.fn(), kontoWerteVergessen = vi.fn(), schalterAn = vi.fn(() => schalter);
++  const f = new Function("schalterAn", "spiegelVergessen", "kontoWerteVergessen", `${CODE}\nreturn { spiegelKontoPruefen, SPIEGEL_KONTO_SCHALTER, SPIEGEL_KONTO_KEY };`)(schalterAn, spiegelVergessen, kontoWerteVergessen);
++  return { ...f, spiegelVergessen, kontoWerteVergessen, schalterAn };
++}
++const speicher = (start = {}) => { const m = { ...start }; return { getItem: (k) => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); }, m }; };
++
++describe("C11 · la fonction est dans AuthGate.jsx, entre ses marques", () => {
++  it("les marques existent et le code se lit", () => {
++    expect(a).toBeGreaterThan(0); expect(e).toBeGreaterThan(a);
++    expect(CODE).toContain("spiegelKontoPruefen");
++  });
++  it("l'interrupteur et la clé sont ceux de la fiche docs/schalter/lesen-spiegel-konto-marke.md", () => {
++    const b = bauen();
++    expect(b.SPIEGEL_KONTO_SCHALTER).toBe("lesen:spiegel_konto_marke");
++    expect(b.SPIEGEL_KONTO_KEY).toBe("spiegel-konto");
++  });
++});
++
++describe("C11 · AUS (Standard) : rien ne change", () => {
++  it("l'interrupteur lu seul : ni lecture de la marque, ni écriture, ni oubli", () => {
++    const b = bauen({ schalter: false }); const s = speicher({ "spiegel-konto": "compte-a" });
++    expect(b.spiegelKontoPruefen("compte-b", { speicher: s })).toBe(false);
++    expect(b.spiegelVergessen).not.toHaveBeenCalled(); expect(b.kontoWerteVergessen).not.toHaveBeenCalled();
++    expect(s.m["spiegel-konto"]).toBe("compte-a");
++    expect(b.schalterAn).toHaveBeenCalledWith("lesen:spiegel_konto_marke");
++  });
++});
++
++describe("C11 · EIN", () => {
++  it("pas encore de marque (premier démarrage) : on marque, on ne vide rien", () => {
++    const b = bauen({ schalter: true }); const s = speicher();
++    expect(b.spiegelKontoPruefen("compte-a", { speicher: s })).toBe(false);
++    expect(s.m["spiegel-konto"]).toBe("compte-a"); expect(b.spiegelVergessen).not.toHaveBeenCalled();
++  });
++  it("même compte (rechargement, jeton renouvelé) : rien", () => {
++    const b = bauen({ schalter: true }); const s = speicher({ "spiegel-konto": "compte-a" });
++    expect(b.spiegelKontoPruefen("compte-a", { speicher: s })).toBe(false);
++    expect(b.spiegelVergessen).not.toHaveBeenCalled(); expect(b.kontoWerteVergessen).not.toHaveBeenCalled();
++  });
++  it("un AUTRE compte, sans départ vu : le miroir de A part AVANT que B lise, la marque passe à B", () => {
++    const b = bauen({ schalter: true }); const s = speicher({ "spiegel-konto": "compte-a" });
++    expect(b.spiegelKontoPruefen("compte-b", { speicher: s })).toBe(true);
++    expect(b.spiegelVergessen).toHaveBeenCalledTimes(1); expect(b.kontoWerteVergessen).toHaveBeenCalledTimes(1);
++    expect(s.m["spiegel-konto"]).toBe("compte-b");
++  });
++  it("puis B revient : plus rien à vider", () => {
++    const b = bauen({ schalter: true }); const s = speicher({ "spiegel-konto": "compte-a" });
++    b.spiegelKontoPruefen("compte-b", { speicher: s }); b.spiegelKontoPruefen("compte-b", { speicher: s });
++    expect(b.spiegelVergessen).toHaveBeenCalledTimes(1);
++  });
++  it("pas d'identité (départ) : rien — le départ est l'affaire d'AuthGate", () => {
++    const b = bauen({ schalter: true }); const s = speicher({ "spiegel-konto": "compte-a" });
++    expect(b.spiegelKontoPruefen(null, { speicher: s })).toBe(false); expect(b.spiegelKontoPruefen(undefined, { speicher: s })).toBe(false);
++    expect(s.m["spiegel-konto"]).toBe("compte-a"); expect(b.spiegelVergessen).not.toHaveBeenCalled();
++  });
++  it("sans disque (localStorage absent ou qui lève) : jamais d'exception, rien n'est vidé", () => {
++    const b = bauen({ schalter: true });
++    expect(b.spiegelKontoPruefen("compte-b", { speicher: null })).toBe(false);
++    const casse = { getItem() { throw new Error("refusé"); }, setItem() { throw new Error("refusé"); } };
++    expect(() => b.spiegelKontoPruefen("compte-b", { speicher: casse })).not.toThrow();
++    expect(b.spiegelVergessen).not.toHaveBeenCalled();
++  });
++  it("disque plein à l'écriture de la marque : le miroir de A est quand même parti", () => {
++    const b = bauen({ schalter: true }); const s = speicher({ "spiegel-konto": "compte-a" }); s.setItem = () => { throw new Error("quota"); };
++    expect(() => b.spiegelKontoPruefen("compte-b", { speicher: s })).not.toThrow();
++    expect(b.spiegelVergessen).toHaveBeenCalledTimes(1);
++  });
++});
++
++describe("C11 · le câblage dans AuthGate.jsx", () => {
++  it("appelée au premier getSession, dans le même tour que l'identité du cache (avant tout rendu)", () => {
++    expect(AG).toMatch(/if \(data\.session\) sitzungWarDa\.current = true; cacheIdentitaet\(data\.session && data\.session\.user && data\.session\.user\.id\); spiegelKontoPruefen\(data\.session && data\.session\.user && data\.session\.user\.id\);/);
++  });
++  it("appelée à chaque identité vue (onAuthStateChange), après le drapeau n°338 ; kontoMelden reste première", () => {
++    expect(AG).toMatch(/if \(s\) sitzungWarDa\.current = true; spiegelKontoPruefen\(s && s\.user && s\.user\.id\);/);
++    expect(AG).toMatch(/kontoMelden\(kontoVonSitzung\(s\)\); cacheIdentitaet\(s && s\.user && s\.user\.id\); anzeigeBeiKontowechsel/);
++  });
++  it("un seul interrupteur, nommé une fois", () => {
++    expect(AG.split('"lesen:spiegel_konto_marke"')).toHaveLength(2);
++  });
++});
+-- 
+2.43.0
+
