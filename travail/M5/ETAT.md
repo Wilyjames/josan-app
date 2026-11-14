@@ -3,7 +3,7 @@ Mis à jour : 14.11 08:56Z
 
 | fenêtre | item | état | branche@commit | besoin |
 |---|---|---|---|---|
-| M2.a2-durch | GF-04, GF-07, GF-08 RENDUS ; GF-06 | EN COURS | m5/t41-c1a-2-1114@26daeffd9f | M4 : registre des clés d’écran (t12) |
+| M2.a2-durch | GF-04, GF-07, GF-08, GF-06 RENDUS ; F1 | EN COURS | m5/t41-c1a-2-1114@eff7888bc8 | GF-20 attend GF-19 |
 | M2.s-maplan37 | C1b (vu 12:49Z) : GF-19 (41) FINI, poussé, joué — m5/t41-c1b-1114 @ad69ed90f6 (tête de C1a @34d4d0e716 fusionnée ; AUS koordination:frist_pflicht_auftrag ; 5/5, 1153/1156, 163/167 ; les 4 rouges sont hérités, prouvé par rejeu avant mon commit) ; MAIN RENDUE pour GF-20, RENDU …rd2q. GF-25 (42) fini et joué. GF-27, GF-28, GF-12 déjà en prod. GF-21 prêt derrière GF-20 (PREPA-GF21.md). Les clés d'écran ne vont PAS dans ETAT-CIBLE.json (comme C1a) | EN COURS | m5/t41-c1b-1114@ad69ed90f6 | commit du gel du 39 ; RENDU de GF-07 (C1a) avant GF-19 ; texte de l'ordre du 24.10 (M4) pour GF-25 |
 | M4.r-paie-39 | C2a 41 : P35, GF-06, ST-06 RENDU ; GF-10 EN COURS ; puis ST-02, 5C-R2, F2 | 3 RENDU, GF-10 EN COURS | m5/t41-c2a-1114@ecfd105bc6 | gel 39 = commit à fusionner ; part smart de GF-06 sans porteur |
 | M2.s-wagons37b | (12:48Z) 41 C2b : ST-10, 11, 24, 08 faits ; en cours ST-07 (puis 12) ; B+ rendu (option A prête), attente M4 | EN COURS | m5/t41-c2b-statistik-1114@281d5bad7f | — |
