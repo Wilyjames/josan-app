@@ -43,3 +43,10 @@
 - EN ATTENTE : vérification par M4 des FINAL A.mig et a2-droits (ACCUSÉ FINAL conformes : cbjr, ipn4) ; ACCUSÉ de DIAG 5.5 → PRÊT DIAG ; GEL d'ASM-41-42 et ASM-40 (M4, après REPRIS CTRL) ; GEL de nav37 après le hotfix Dispo fein.
 - ALLUMAGES 38 : photo avant (lecture, 18:13Z), n°1 abwesenheit:aenderung_nach_genehmigung = null en staging et en prod. Verrou n°1 demandé à M6.CTRL, avec la question des captures (gel cad00277cf contre prod fe28c08b14).
 - À TRANCHER : rien (A.mig attend une réponse sur la clé AUS de P89 → CTRL).
+
+## 2026-11-14 18:22Z
+- FAIT : REPRIS SOCLE-RESEAU et VERLAUF (…5joz). Total REPRIS : 7. PRÊT DIAG (…m5zy).
+- FAIT : allumage 38 n°1 en STAGING à 18:15Z (« an », err24 staging 0), verrou M6.CTRL. Prod : j'attends la confirmation de CTRL.
+- E64 : branches A11Y 40/41 par squash seulement (URGENT 7lcp).
+- EN ATTENTE : vérification par M4 des FINAL A.mig et a2-droits ; FINAL RAPPELS ; GEL DIAG, ASM-41-42, ASM-40 ; nav37 après le hotfix Planungsassistent (priorité du propriétaire, posé par M4).
+- DEMANDES reçues, à traiter : DATENCENTER (liste de 5 interrupteurs pour le staging, 2 blocages écrits), PERF (kit H9-43 de 10 SELECT à jouer en lecture prod, au 43).
