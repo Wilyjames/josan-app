@@ -260,6 +260,14 @@ async function schirm(sitz, s) {
         const kette = await page.evaluate((q) => { const out = []; for (let e = document.querySelector(q); e && out.length < 6; e = e.parentElement) { const c = getComputedStyle(e);
           out.push({ tag: e.tagName, cls: String(e.className || "").slice(0, 60), anker: e.getAttribute("data-anker"), bg: c.backgroundColor, bgi: c.backgroundImage.slice(0, 80), col: c.color, op: c.opacity, fi: c.filter }); } return out; }, sel);
         r.sonde[sel] = { regeln, kette };
+        if (sel === s.zeichen) r.sondeZeit = await page.evaluate((q) => new Promise((ok) => {   // remontages du bandeau sur 4 s + animations en cours
+          const t0 = performance.now(), ein = [], anim = []; let alt = document.querySelector(q);
+          const mo = new MutationObserver(() => { const neu = document.querySelector(q); if (neu && neu !== alt) { ein.push(Math.round(performance.now() - t0)); alt = neu; } });
+          mo.observe(document.body, { childList: true, subtree: true });
+          const blick = () => { const e = document.querySelector(q); anim.push({ t: Math.round(performance.now() - t0), op: e ? getComputedStyle(e).opacity : null, a: e ? e.getAnimations({ subtree: true }).map((x) => (x.animationName || x.constructor.name) + "@" + Math.round(x.currentTime || 0) + "/" + x.playState + "/" + (x.effect && x.effect.target ? x.effect.target.tagName + "." + String(x.effect.target.className || "").slice(0, 30) : "")) : null }); };
+          blick(); const iv = setInterval(blick, 250);
+          setTimeout(() => { clearInterval(iv); mo.disconnect(); ok({ remontages: ein, blicke: anim }); }, 4000);
+        }), sel);
         await cdp.detach();
       } catch (e) { r.sonde[sel] = "Fehler: " + String(e).slice(0, 160); }
     }
@@ -274,6 +282,7 @@ async function schirm(sitz, s) {
   r.text = r.wurzel ? await page.evaluate((w) => ((document.querySelector(w) || {}).innerText || "").replace(/\s+/g, " ").trim(), s.wurzel) : null;
   r.zeichenMass = s.zeichen && r.zeichen ? await page.evaluate(messen, s.zeichen) : null;
   if (DUNKEL) await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
+  if (SONDE && s.zeichen) r.sondeBild = await page.evaluate((q) => { const e = document.querySelector(q); return e ? { op: getComputedStyle(e).opacity, a: document.getAnimations().filter((x) => x.effect && x.effect.target && (x.effect.target === e || x.effect.target.contains(e) || e.contains(x.effect.target))).map((x) => (x.animationName || "?") + "@" + Math.round(x.currentTime || 0) + "/" + x.playState + "/" + x.effect.target.tagName + "." + String(x.effect.target.className || "").slice(0, 30)) } : null; }, s.zeichen);   // juste avant la capture
   if (BILDER) { fs.mkdirSync(BILDER, { recursive: true }); await page.screenshot({ path: path.join(BILDER, `${EIN ? "ein" : "aus"}-${s.nr}${SUFFIX}.png`), fullPage: SUFFIX ? true : false }).catch(() => {}); }
   if (s.danach && r.zeichen) {
     await klick(page, s.danach.klick); await warten(2000);
