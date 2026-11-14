@@ -14233,7 +14233,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund der Stornierung ist Pflicht.",
-    "quelle": "src/modules/unterkunft/repository.js:1605"
+    "quelle": "src/modules/unterkunft/repository.js:1630"
    },
    "lesen": [
     {
@@ -14255,7 +14255,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund der Stornierung ist Pflicht.",
-     "quelle": "src/modules/unterkunft/repository.js:1605"
+     "quelle": "src/modules/unterkunft/repository.js:1630"
     }
    ],
    "deckt": [
@@ -14368,7 +14368,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Vertrag ist bereits storniert.",
-      "quelle": "src/modules/unterkunft/logic.js:1945"
+      "quelle": "src/modules/unterkunft/logic.js:1988"
      },
      "gelesen": "un seul contrat Storniert et une seule ligne vertrag_storniert : le second clic relit le contrat déjà storniert et vertragStornoFehler le refuse (logic.js) ; avec la même clientRequestId, la porte rend le contrat sans rien écrire (l.1579)"
     },
@@ -14538,7 +14538,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Vertrag ist bereits storniert.",
-    "quelle": "src/modules/unterkunft/logic.js:1945",
+    "quelle": "src/modules/unterkunft/logic.js:1988",
     "werte": [
      {
       "was": "collision du magasin",
@@ -14578,7 +14578,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Vertrag ist bereits storniert.",
-     "quelle": "src/modules/unterkunft/logic.js:1945",
+     "quelle": "src/modules/unterkunft/logic.js:1988",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -33814,7 +33814,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/fuhrpark/repository.js:949"
+    "quelle": "src/modules/fuhrpark/repository.js:967"
    },
    "lesen": [
     {
@@ -33836,7 +33836,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/fuhrpark/repository.js:949"
+     "quelle": "src/modules/fuhrpark/repository.js:967"
     }
    ],
    "deckt": [
@@ -34069,7 +34069,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/fuhrpark/repository.js:539"
+    "quelle": "src/modules/fuhrpark/repository.js:551"
    },
    "lesen": [
     {
@@ -34091,7 +34091,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/fuhrpark/repository.js:539"
+     "quelle": "src/modules/fuhrpark/repository.js:551"
     }
    ],
    "deckt": [
@@ -38817,7 +38817,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Eine Rücknahme braucht einen Grund — bitte die Notiz ausfüllen.",
-    "quelle": "src/modules/unterkunft/repository.js:2245"
+    "quelle": "src/modules/unterkunft/repository.js:2270"
    },
    "lesen": [
     {
@@ -38839,7 +38839,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Eine Rücknahme braucht einen Grund — bitte die Notiz ausfüllen.",
-     "quelle": "src/modules/unterkunft/repository.js:2245"
+     "quelle": "src/modules/unterkunft/repository.js:2270"
     }
    ],
    "deckt": [
@@ -38965,7 +38965,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Diese Entscheidung wurde bereits zurückgenommen.",
-      "quelle": "src/modules/unterkunft/repository.js:2250"
+      "quelle": "src/modules/unterkunft/repository.js:2275"
      },
      "gelesen": "une seule reprise, une seule ligne unterkunft_entscheidung_zurueckgenommen, un seul avis par destinataire : le second appel trouve la décision déjà reprise et se fait refuser"
     },
@@ -39169,7 +39169,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Diese Entscheidung wurde bereits zurückgenommen.",
-    "quelle": "src/modules/unterkunft/repository.js:2250",
+    "quelle": "src/modules/unterkunft/repository.js:2275",
     "werte": [
      {
       "was": "collision du magasin",
@@ -39209,7 +39209,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Entscheidung wurde bereits zurückgenommen.",
-     "quelle": "src/modules/unterkunft/repository.js:2250",
+     "quelle": "src/modules/unterkunft/repository.js:2275",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -40141,7 +40141,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund der Löschung ist Pflicht — eine Forderung verschwindet nie stumm.",
-    "quelle": "src/modules/unterkunft/repository.js:1878"
+    "quelle": "src/modules/unterkunft/repository.js:1903"
    },
    "lesen": [
     {
@@ -40163,7 +40163,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund der Löschung ist Pflicht — eine Forderung verschwindet nie stumm.",
-     "quelle": "src/modules/unterkunft/repository.js:1878"
+     "quelle": "src/modules/unterkunft/repository.js:1903"
     }
    ],
    "deckt": [

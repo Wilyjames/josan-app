@@ -1919,7 +1919,7 @@
    "tor": "abwesenheitTor.erfassen",
    "torOrt": "src/modules/abwesenheit/repository.js:97",
    "eingabe": {
-    "name": "Emre Kaya",
+    "name": "Mitarbeiter 2",
     "typ": "urlaub",
     "art": "Urlaub",
     "von": "2026-12-21",
@@ -2173,7 +2173,7 @@
    "eingabe": {
     "typ": "vorschuss",
     "mitarbeiterId": "m09",
-    "name": "Mehmet Yıldız",
+    "name": "Mitarbeiter 9",
     "betrag": 250,
     "grund": "Vorschuss Dezember"
    },
@@ -2268,7 +2268,7 @@
    "eingabe": {
     "typ": "vorschuss",
     "mitarbeiterId": "m09",
-    "name": "Mehmet Yıldız",
+    "name": "Mitarbeiter 9",
     "betrag": 300,
     "grund": "Vorschuss Dezember, mehr"
    },
@@ -2339,7 +2339,7 @@
    "tor": "zeitbefundRepository.abrechnungNachtragen",
    "torOrt": "src/modules/zeitbefund/repository.js:787",
    "eingabe": {
-    "mitarbeiter": "Stefan Huber (M14)",
+    "mitarbeiter": "Mitarbeiter 14 (M14)",
     "baustelle": "VT2609-B06 Nürnberg",
     "tag": "2026-11-30",
     "schicht": "06:00-19:00",
@@ -2659,7 +2659,7 @@
    "tor": null,
    "eingabe": {
     "ansicht": "Lohn-Monat November",
-    "mitarbeiter": "Stefan Huber (M14)"
+    "mitarbeiter": "Mitarbeiter 14 (M14)"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2731,7 +2731,7 @@
    "tor": "zeitbefundRepository.abrechnungNachtragen",
    "torOrt": "src/modules/zeitbefund/repository.js:787",
    "eingabe": {
-    "mitarbeiter": "Stefan Huber (M14)",
+    "mitarbeiter": "Mitarbeiter 14 (M14)",
     "tag": "2026-11-30",
     "kategorie": "schicht_vor_ort_geaendert",
     "text": "Rückfahrt im Stau",
@@ -3096,7 +3096,7 @@
     "menge": 2,
     "baustelle": "VT2609-B03 Karlsruhe",
     "maId": "m11",
-    "maName": "Sarah Collins",
+    "maName": "Mitarbeiter 11",
     "zustand": "einsatzbereit",
     "foto": "Material-Rückgabe.jpg"
    },
@@ -3552,7 +3552,7 @@
    "tor": "materialRepository.rueckgabeEntscheiden",
    "torOrt": "src/modules/material/repository.js:2325",
    "eingabe": {
-    "rueckgabe": "2 × VT2609 Funkgerät · VT2609-B03 Karlsruhe · Sarah Collins",
+    "rueckgabe": "2 × VT2609 Funkgerät · VT2609-B03 Karlsruhe · Mitarbeiter 11",
     "status": "akzeptiert",
     "wer": "Materialwirtschaft"
    },
@@ -3814,7 +3814,7 @@
    "torOrt": "src/modules/fuhrpark/repository.js:1465",
    "eingabe": {
     "fahrzeug": "KA-VT 2603 (vt2609-fz-03, Pritsche Karlsruhe)",
-    "periode": "Sarah Collins (M11), laufend",
+    "periode": "Mitarbeiter 11 (M11), laufend",
     "bis": "2026-12-10",
     "rolle": "fuhrpark"
    },
@@ -4138,7 +4138,7 @@
     "empfaenger": [
      {
       "id": "m11",
-      "name": "Sarah Collins"
+      "name": "Mitarbeiter 11"
      }
     ],
     "ganzesTeam": false,
@@ -4411,12 +4411,12 @@
     "belegungen": [
      {
       "lit": "M08",
-      "name": "Léa Martin",
+      "name": "Mitarbeiter 8",
       "bis": "2026-12-10"
      },
      {
       "lit": "M11",
-      "name": "Sarah Collins",
+      "name": "Mitarbeiter 11",
       "bis": "2026-12-10"
      }
     ],
@@ -4938,10 +4938,10 @@
    "tor": "chatRepository.senden",
    "torOrt": "src/modules/chat/repository.js:560",
    "eingabe": {
-    "faden": "Lohnbuchhaltung · Andrei Popescu",
+    "faden": "Lohnbuchhaltung · Mitarbeiter 6",
     "konvId": "a_lohn_m06",
     "text": "Ist meine Krankmeldung vom 30.11 in der Lohnabrechnung November bezahlt?",
-    "vonName": "Andrei Popescu"
+    "vonName": "Mitarbeiter 6"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -5019,7 +5019,7 @@
    "tor": "abwesenheitTor.entscheiden",
    "torOrt": "src/modules/abwesenheit/repository.js:132",
    "eingabe": {
-    "antrag": "Urlaub Emre Kaya 21.12.2026 bis 31.12.2026",
+    "antrag": "Urlaub Mitarbeiter 2 21.12.2026 bis 31.12.2026",
     "status": "genehmigt"
    },
    "erwartet": {
@@ -5289,7 +5289,7 @@
    "tor": "chatRepository.senden",
    "torOrt": "src/modules/chat/repository.js:560",
    "eingabe": {
-    "faden": "Lohnbuchhaltung · Andrei Popescu",
+    "faden": "Lohnbuchhaltung · Mitarbeiter 6",
     "konvId": "a_lohn_m06",
     "text": "Die Krankmeldung vom 30.11 steht im Lohn-Monat November als Abwesenheit Krank; bezahlt wird sie nach Ihrer Vertragsart vollzeit_168, die Zeile sagt es."
    },

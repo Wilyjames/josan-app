@@ -75,7 +75,7 @@ import {
   LAUF4_DIR, BEWEIS_ORDNER, DATEI_MUSTER,
   beweisTraegtSeinGeste, beweisZeilen, beweisZeilenLesungen, beweisZeilenEntfaltungen, beweisZeilenCacheLeeren, idDerZeile, kontrollZiele,
   HORS_BANC, RACINE as RACINE_PROJEKT, VERTS_EN_DOUTE, ENTSCHIEDENES_VERHALTEN,
-  einzelparameterTore, einzelOffen, basculeGemessen,
+  einzelparameterTore, einzelOffen, basculeGemessen, WARUM_OFFEN,
 } from "../../scripts/v10/lauf4/register-spalten.mjs";
 
 const ZIEL = join(SRC, "diagnose", "gate-sweep.json");
@@ -1216,6 +1216,8 @@ describe("GATE SWEEP · la mémoire du fichier committé", () => {
       // Wortlaut 541 : ce que les colonnes veulent dire, ce qu'elles comptent, d'où elles viennent.
       spalten: SPALTEN_GATE,
       summeSpalten: SPALTEN.summe,
+      // 07.11.2026 (K12) : pourquoi chaque « nicht gespielt » ne l'est pas, par motif dérivé.
+      summeWarumSpalten: SPALTEN.summeWarum,
       quellenLauf4: SPALTEN.quellen,
       // 13.10.2026 — ce qui est hors registre se compte et se NOMME ici :
       // une mesure qui ne se pose nulle part ne doit pas pour autant
@@ -1794,7 +1796,7 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
     }
   });
 
-  it("㉒ GARDE — un rouge qui cite un comportement DÉCIDÉ porte des citations qui existent, et la cellule reste rouge", () => {
+  it("㉒ GARDE — un rouge qui cite un comportement DÉCIDÉ porte des citations qui existent, et la cellule suit sa preuve", () => {
     // 15.10.2026 — POURQUOI, ET J'AVAIS ÉCRIT LE CONTRAIRE LA VEILLE.
     //
     //  J'ai publié qu'« un export rejoué qui ajoute une seconde ligne d'export
@@ -1825,16 +1827,85 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
             `${e.anker} : ${b.datei} ne dit plus « ${b.erwartet} » — la citation a dérivé`).toBe(true);
         }
       }
-      // ET LA CELLULE RESTE ROUGE : nommer n'est pas repeindre.
+      // ET LA CELLULE SUIT SA PREUVE : nommer n'est pas repeindre.
+      // 07.11.2026 (K12, train 24) — la garde figeait « FAIL » comme une
+      // DONNÉE. La course 10 (a564b526a) a rejoué le geste : la ligne citée
+      // (`BEWEIS-BANC-2026-12-04.jsonl:68`) dit maintenant PASS par le
+      // détecteur corrigé (code D5, deux sorties réelles). Le registre qui
+      // la recopie ne repeint rien ; c'est la garde qui mentait. Ce qui est
+      // gardé reste la loi : la cellule vaut le verdict de SA ligne de
+      // preuve, jamais celui que la déclaration suggérerait — et la
+      // déclaration n'est lue par AUCUNE dérivation (grep de
+      // register-spalten.mjs : une seule occurrence, la sienne).
       const abdeckungPfad = join(RACINE_PROJEKT, "src", "diagnose", "seiten-abdeckung.json");
       const abdeckung = existsSync(abdeckungPfad)
         ? JSON.parse(readFileSync(abdeckungPfad, "utf8")) : { zeilen: [] };
       const z = (abdeckung.zeilen || []).find((x) => x.anker === e.anker);
-      if (z && z.banc) {
+      // 07.11.2026 (verdict C.rel-k12, mutant M8) : une cellule jouée SANS sa
+      // preuve ne se saute pas — c'est exactement le vert à la main que cette
+      // garde existe pour refuser.
+      if (z && z.banc && (z.banc.stand === "PASS" || z.banc.stand === "FAIL")) {
+        expect(z.banc.beweis && z.banc.beweis.datei,
+          `${e.anker} : la cellule banc dit ${z.banc.stand} sans citer sa preuve — un verdict sans ligne est peint`).toBeTruthy();
+        const zeilen = beweisZeilen(z.banc.beweis.datei);
+        const roh = zeilen[z.banc.beweis.zeile - 1];
+        expect(roh, `${e.anker} : la preuve citée ${z.banc.beweis.datei}:${z.banc.beweis.zeile} n'existe pas`).toBeTruthy();
+        const zeile = JSON.parse(roh);
+        expect(zeile.id, `${e.anker} : la ligne citée ne porte pas le geste cité`).toBe(z.banc.beweis.geste);
         expect(z.banc.stand,
-          `${e.anker} : le registre a été repeint — un comportement décidé se NOMME, il ne se blanchit pas`).toBe("FAIL");
+          `${e.anker} : le registre ne suit plus sa preuve — un comportement décidé se NOMME, il ne se blanchit pas`).toBe(zeile.verdict);
       }
     }
+  });
+
+  it("GARDE §11 — aucune cellule « nicht gespielt » muette : chaque contrôle non joué porte son motif, DÉRIVÉ et revérifié ici", () => {
+    // 07.11.2026 (K12, train 24) — mesuré sur 39f14f7cc : 1 940 cellules banc
+    // et 3 783 écran sans un mot. Le motif ne change pas l'état ; il dit
+    // pourquoi, et chaque motif se revérifie contre la donnée.
+    const parId = new Map(BEWEISE.drehbuch.map((g) => [g.id, g]));
+    const mauvais = [];
+    for (const s of SEITEN) {
+      const tage = new Set(BEWEISE[s].dateien.map((n) => n.match(/(\d{4}-\d{2}-\d{2})\.jsonl$/)[1]));
+      const zaehler = {};
+      for (const t of SPALTEN.tore) for (const [k, kc] of Object.entries(t.kontrollen)) {
+        const c = kc[s];
+        const wo = `${t.porte} · ${k} · ${s}`;
+        if (c.stand !== OFFEN) { if (c.warum) mauvais.push(`${wo} : motif sur un état ${c.stand}`); continue; }
+        const w = c.warum;
+        if (!w || !WARUM_OFFEN.includes(w.art)) { mauvais.push(`${wo} : sans motif connu`); continue; }
+        zaehler[w.art] = (zaehler[w.art] || 0) + 1;
+        if (w.art === "nicht spielbar") {
+          const roh = beweisZeilen(w.beweis.datei)[w.beweis.zeile - 1] || "";
+          if (idDerZeile(roh) !== w.beweis.geste) mauvais.push(`${wo} : la ligne citée ne porte pas le geste`);
+          if (!w.grund) mauvais.push(`${wo} : non jouable sans phrase`);
+          // La phrase de la recette ne se perd pas : si la ligne en porte une,
+          // le motif n'a pas le droit de dire « sans motif ».
+          let o = {}; try { o = JSON.parse(roh); } catch { /* nommé plus haut */ }
+          const ke = Array.isArray(o.kontrollen) ? o.kontrollen.find((x) => x && x.kontrolle === k) : null;
+          const phrase = (ke && (ke.motif || ke.grund)) || o.grund || o.motif;
+          if (phrase && /sans motif/.test(w.grund)) mauvais.push(`${wo} : la recette a écrit une phrase, le motif l'a perdue`);
+          const l = BEWEISE[s].letzte.find((x) => x.datei === w.beweis.datei && x.zeile === w.beweis.zeile);
+          if (!l || l.veraltet) mauvais.push(`${wo} : « nicht spielbar » sur une ligne périmée ou absente`);
+        }
+        if (w.art === "veraltet") {
+          const l = BEWEISE[s].letzte.find((x) => x.datei === w.beweis.datei && x.zeile === w.beweis.zeile);
+          if (!l || !l.veraltet) mauvais.push(`${wo} : « veraltet » sur une ligne qui ne l'est pas`);
+        }
+        if (w.art === "wartet") {
+          if (!w.tage.length || w.tage.some((d) => tage.has(d))) mauvais.push(`${wo} : « wartet » avec un jour joué ou sans jour`);
+          if (s === "ecran" && w.phase !== "F") mauvais.push(`${wo} : à l'écran, l'attente est celle de la phase F`);
+          if (s === "banc" && w.phase !== undefined) mauvais.push(`${wo} : au banc, aucune phase n'est inventée`);
+        }
+        if (w.art === "ohne Zeile") {
+          if (!(w.gesten > 0) || !w.beispiele.length) mauvais.push(`${wo} : « ohne Zeile » sans geste nommé`);
+          if (!w.tage.length || !w.tage.every((d) => tage.has(d))) mauvais.push(`${wo} : « ohne Zeile » cite un jour non joué`);
+          for (const id of w.beispiele) if (!parId.has(id)) mauvais.push(`${wo} : geste cité ${id} absent du Drehbuch`);
+        }
+      }
+      expect(SPALTEN.summeWarum[s], `${s} : le compte des motifs ne recompte pas`).toEqual(zaehler);
+      expect(Object.values(zaehler).reduce((a, b) => a + b, 0), `${s} : motifs ≠ cellules non jouées`).toBe(SPALTEN.summe[s].nichtGespielt);
+    }
+    expect(mauvais, mauvais.slice(0, 10).join(" | ")).toEqual([]);
   });
 
   it("GARDE — « hors banc » n'est pas une phrase : les deux lignes qui la prouvent sont là, et la mesure la confirme", () => {

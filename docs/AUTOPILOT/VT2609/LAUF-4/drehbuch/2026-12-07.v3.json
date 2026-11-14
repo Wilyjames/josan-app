@@ -108,7 +108,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/einsatzleiter/1",
    "prosa": "Schicht M05 · VT2609-B07 Kaiserslautern · 100 SI · 08:00-18:29 · Ausgleich dérivé, 569 minutes nettes (cellule S)",
-   "text": "L'Einsatzleitung planifie M05 (Lukas Brandt) sur VT2609-B07 Kaiserslautern, fonction 100 SI, de 08:00 à 18:29 (Ausgleich dérivé, 569 minutes nettes (cellule S))",
+   "text": "L'Einsatzleitung planifie M05 (Mitarbeiter 5) sur VT2609-B07 Kaiserslautern, fonction 100 SI, de 08:00 à 18:29 (Ausgleich dérivé, 569 minutes nettes (cellule S))",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
@@ -121,7 +121,7 @@
     "datum": "2026-12-07",
     "fall": "Ausgleich dérivé, 569 minutes nettes (cellule S)",
     "baustelleName": "VT2609-B07 Kaiserslautern",
-    "maName": "Lukas Brandt"
+    "maName": "Mitarbeiter 5"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -742,7 +742,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/einsatzleiter/0",
    "prosa": "Schicht M03 · VT2609-B01 Frankfurt · 325 BÜP · 13:00-19:00 · Büro am Vormittag, Baustelle am Nachmittag (5,5 h)",
-   "text": "L'Einsatzleitung planifie M03 (Camille Perrin) sur VT2609-B01 Frankfurt, fonction 325 BÜP, de 13:00 à 19:00 (Büro am Vormittag, Baustelle am Nachmittag (5,5 h))",
+   "text": "L'Einsatzleitung planifie M03 (Mitarbeiter 3) sur VT2609-B01 Frankfurt, fonction 325 BÜP, de 13:00 à 19:00 (Büro am Vormittag, Baustelle am Nachmittag (5,5 h))",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
@@ -755,7 +755,7 @@
     "datum": "2026-12-07",
     "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)",
     "baustelleName": "VT2609-B01 Frankfurt",
-    "maName": "Camille Perrin"
+    "maName": "Mitarbeiter 3"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -4362,7 +4362,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/lohn/0",
    "prosa": "Bürotag M03 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)",
-   "text": "Le Lohn saisit le Bürotag de M03 (Camille Perrin) du 07.12, 08:00-12:00",
+   "text": "Le Lohn saisit le Bürotag de M03 (Mitarbeiter 3) du 07.12, 08:00-12:00",
    "tor": "bueroRepository.eintragen",
    "torOrt": "src/modules/lohn/buero.js:208",
    "knopf": "src/modules/lohn/components/BueroTab.jsx:586 « Erfassen » (carte « Tag für Tag »)",
