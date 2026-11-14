@@ -20,3 +20,5 @@
 | E58 | déplacements hors programme | la colonne train ne change que par le registre ; CTRL compare registre ↔ SUIVI ↔ JETONS à chaque passe |
 | piège | backendFlag.js l.403 finit par // | un ajout en fin de ligne commentée est inerte : poser le code AVANT le commentaire, le prouver par un banc |
 | fiche fausse | P36 « identique au candidat » | ne jamais croire une fiche : vérifier la ligne sur e0744362ca par commande avant de la déposer |
+| E59 | branche d'un train qui porte un item d'un autre train | avant chaque RENDU, comparer chaque migration et chaque item de la branche à registre/TRAIN-N.txt ; un objet d'un autre train = commit séparé sur la branche de CE train ; l'assembleuse refuse sinon |
+| E60 | déclencheur ajouté sans acte de registre (c-eventlog) | tout objet SQL neuf (déclencheur, fonction, policy) est inscrit dans le registre/manifeste dans le MÊME commit que sa migration |
