@@ -6,18 +6,18 @@ Base : tête du 39 gelé (commit M4 attendu). Avant le gel : lecture du plan, au
 |---|---|---|---|---|
 | rech (LZ) | P1 P15 (=P3 P20) | P1 P17–P20 (P20 = PN-06, un seul RENDU) | P1 P55, P56, P57, P59 | P3 P68 (T05, lié à P20) |
 | app37 (LM) | P1 P08, P09, P10, P13, P14 (=P3 P32) | P1 P21, P22, P23, P25, P26 | P1 P54, P60 | — |
-| lohnein (LE-a) | P1 P11, P12, P16 | P1 P24, P27–P35, ST-03, ST-04 | — | — ; + découpe R5 |
+| lohnein (LE-a) | P1 P11, P12, P16 | P1 P24, P27–P35, ST-03, ST-04, R5-20, 21, 25+28 | — | — ; + découpe R5 |
 | paiea39 (LE-b) | — | P1 P36 | P1 P49 | — |
 | lu (LU) | — | P1 P37–P46 (les 10) | P1 P58, P61 | — |
 | t40e5 (LD) | P1 P04–P07 | — | P1 P47, P48 | — |
-| plan-a (C-PLAN-a) | P3 P21, P27 | P3 P40, P41, P42, P43, P50, P51, P52 (part 1) | F3 | P3 P45 |
-| plan-b (C-PLAN-b) | P3 P18, P22, P23, P25 | P3 P37, P38, P39, P44, P46, P47, P48 | — | P3 P54 |
+| plan-a (C-PLAN-a) | P3 P21 (P27 → M4 VERLAUF) | P3 P40, P41, P42, P43, P50, P51, P52 (part 1) | F3 | P3 P45, P3 P54 |
+| plan-b (C-PLAN-b) | P3 P18, P22, P23, P25 | P3 P37, P38, P39, P44, P46, P47, P48, R5-16, 17, 29, 30 | — | — |
 | ma-a (C-MA-a) | P3 P29 | P3 P55–P61 | — | P3 P67 |
 | ma-b (C-MA-b) | P3 P33, R8 | P3 P62, P63, P64, P66, R4 | — | — |
-| komm (C-KOMM) | P3 P28, P30, P34 | P3 P49, P69–P72 | — | P3 P73 |
-| lnp3 (C-LN-a) | — | P3 P52 (part 2), P74–P79 | — | — |
+| komm (C-KOMM) | P3 P28, P30, P34 | P3 P49, P69–P72, R5-12, 13, 14, 15, 18, 19, 35, 36 | — | P3 P73 |
+| lnp3 (C-LN-a) | — | P3 P52 (part 2), P74–P79, R5-33 | — | — |
 | ln-b (C-LN-b) | — | P3 P80, P82 (P81, P83 = M4 DATENCENTER) | — | — |
-| gf38 (C-QM) | P3 P19, P24 | P3 P65, P84–P86 | — | P3 P53 |
+| gf38 (C-QM) | P3 P19, P24 | P3 P65, P84–P86, R5-26, 31, 32 | — | P3 P53 |
 | css37b (C-CSS) | P3 P26, P31, P35, P36, R1 | P3 P87 | — | P3 P88 |
 Train 42 du plan 3 (P89–P108, P122, P123) : réparti plus tard par M3.
 Hors zone : la règle reste « on règle, on ne recale pas » ; un fichier hors zone se demande au couloir porteur par le bus (copie M3), un fichier à jeton se demande à M4.
