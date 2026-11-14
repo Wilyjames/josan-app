@@ -360,7 +360,7 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - M3 : 4 fenêtres archivées, ma-a (41) et ma-b (42) attendent les shas de CTRL.
 - err24 0.
 
-## 19:23Z · M4 modérateur
+## 19:22Z · M4 modérateur
 - FINAL nav37 @cd8432e19 vérifié (5 têtes sur origin) → M6 (0s3x) ; on attend REPRIS nav37, puis l'archivage.
 - Hotfix partie 4 @fd7fe7b181 (① 72 px retiré) : banc en cours ; déploiement après le RENDU de notiz_eng (verrou M6.CTRL 19:15:29Z).
 - DÉCIDÉ : P37 accepté ; schalterAn importé au 41 (M5, remplacement de ligne) ; 91cbddfd2c n'entre que par squash ; P04 → M5.
