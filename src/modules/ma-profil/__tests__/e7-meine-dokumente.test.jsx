@@ -3,7 +3,8 @@
 //  ① la RPC part dans SA vue, jamais sous viewAs ;
 //  ② null (pas de serveur) ou [] (interrupteur AUS) : AUCUNE section, l'écran
 //    est celui d'aujourd'hui (mêmes sections, même ordre) ;
-//  ③ une liste : la section pf-dok, juste après les bulletins, un bouton
+//  ③ une liste : le bloc pf-dok DANS la carte « Meine Nachweise » (pf-nachw ;
+//    aucune section ni pastille de plus, inventaire n°13), un bouton
 //    « ansehen » par pièce qui a un fichier, « keine Datei » sinon ;
 //  ④ la forme des lignes (dokAusReihe).
 //  Décor repris de profil-maquette.test.jsx (crochets minimaux). DONNÉES INVENTÉES.
@@ -82,29 +83,32 @@ describe("E7 433050 · Meine Dokumente au Profil", () => {
     spy.dok.mockResolvedValue([{ id: "d1", name: "Arbeitsvertrag", fileId: "f-1", fname: "v.pdf", ausgestellt: "", ablauf: "" }]);
     const tree = Profil(props({ viewAs: "Anna Muster", nurLesen: true }));
     expect(spy.dok).not.toHaveBeenCalled();
-    expect(sektionen(tree)).not.toContain("pf-dok");
+    expect(alle(tree, (e) => e.props && e.props.id === "pf-dok")).toHaveLength(0);
   });
   for (const [nom, wert] of [["null (pas de serveur)", null], ["[] (interrupteur AUS)", []]]) {
     it(`② ${nom} : aucune section, l'ordre d'aujourd'hui`, async () => {
       spy.dok.mockResolvedValue(wert);
       Profil(props()); await ruhe();
       expect(spy.dok).toHaveBeenCalledTimes(1);
-      expect(sektionen(Profil(props()))).toEqual(ORDRE);
+      const tree = Profil(props());
+      expect(sektionen(tree)).toEqual(ORDRE);
+      expect(alle(tree, (e) => e.props && e.props.id === "pf-dok")).toHaveLength(0);
     });
   }
-  it("③ une liste : pf-dok après les bulletins, ansehen par fichier, « keine Datei » sinon", async () => {
+  it("③ une liste : le bloc pf-dok dans pf-nachw, mêmes sections, ansehen par fichier, « keine Datei » sinon", async () => {
     spy.dok.mockResolvedValue([
       { id: "d1", name: "Arbeitsvertrag", fileId: "f-1", fname: "vertrag-erfunden.pdf", ausgestellt: "2026-01-02", ablauf: "" },
       { id: "d2", name: "Sipo-Schein", fileId: "", fname: "", ausgestellt: "", ablauf: "2027-03-01" },
     ]);
     Profil(props()); await ruhe();
     const tree = Profil(props());
-    const ids = sektionen(tree);
-    expect(ids.indexOf("pf-dok")).toBe(ids.indexOf("pf-lohn") + 1);
-    const karte = alle(tree, (e) => e.type === "section" && e.props.id === "pf-dok")[0];
+    expect(sektionen(tree)).toEqual(ORDRE);
+    const nachw = alle(tree, (e) => e.type === "section" && e.props.id === "pf-nachw")[0];
+    const karte = alle(nachw, (e) => e.props && e.props.id === "pf-dok")[0];
+    expect(karte).toBeTruthy();
     expect(knopf(karte, /^ansehen$/)).toHaveLength(1);
     expect(alle(karte, (e) => e.props && e.props["data-wert"] === "ohne-datei")).toHaveLength(1);
-    expect(JSON.stringify(alle(karte, (e) => e.type === "b").map(text))).toBe(JSON.stringify(["Arbeitsvertrag", "Sipo-Schein"]));
+    expect(JSON.stringify(alle(karte, (e) => e.type === "b").map(text))).toBe(JSON.stringify(["Meine Dokumente", "Arbeitsvertrag", "Sipo-Schein"]));
   });
   it("④ dokAusReihe : la forme de l'écran", async () => {
     const { dokAusReihe } = await vi.importActual("../meineDokumente.js");

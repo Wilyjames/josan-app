@@ -430,20 +430,19 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
         </div>) : <div className="mx-none">{tt("Noch keine Lohnabrechnungen abgelegt — die Disposition stellt sie hier bereit.")}</div>}
       </div>
     </section>);
-  // E7 433050 (K3 04-1) : « Meine Dokumente » — SEULEMENT si le serveur rend au moins une pièce (AUS → [] → rien à l'écran).
-  const sDok = !viewAs && Array.isArray(meineDok) && meineDok.length ? (
-    <section className="mx-card mx-pfs" id="pf-dok" data-anker="mitarbeiter-meine-dokumente" key="dok">
-      <Kopf n="nachw" t="MEINE DOKUMENTE" />
-      <div className="mx-pfs-b">
-        {meineDok.map((d) => <div className="mx-mat" key={d.id}>
-          <span className="mx-tx">
-            <b>{d.name}</b>
-            <small>{[d.ausgestellt ? tt("ausgestellt am") + " " + anzeigeTag(d.ausgestellt) : "", d.ablauf ? tt("gültig bis") + " " + anzeigeTag(d.ablauf) : ""].filter(Boolean).join(" · ") || d.fname}</small>
-          </span>
-          {d.fileId ? <button className="mx-mini" onClick={() => maAnsehen(d.fileId, d.fname || d.name)}>{tt("ansehen")}</button> : <span className="mx-mst p" data-wert="ohne-datei">{tt("keine Datei")}</span>}
-        </div>)}
-      </div>
-    </section>) : null;
+  // E7 433050 (K3 04-1) : « Meine Dokumente » — un bloc DANS la carte « Meine Nachweise » (pas de 15e pastille, inventaire n°13),
+  // SEULEMENT si le serveur rend au moins une pièce (AUS → [] → rien à l'écran) ; jamais sous viewAs.
+  const dokBlock = !viewAs && Array.isArray(meineDok) && meineDok.length ? (
+    <div id="pf-dok" data-anker="mitarbeiter-meine-dokumente">
+      <div className="mx-mat"><span className="mx-tx"><b>{tt("Meine Dokumente")}</b><small>{tt("von der Verwaltung hinterlegt")}</small></span></div>
+      {meineDok.map((d) => <div className="mx-mat" key={d.id}>
+        <span className="mx-tx">
+          <b>{d.name}</b>
+          <small>{[d.ausgestellt ? tt("ausgestellt am") + " " + anzeigeTag(d.ausgestellt) : "", d.ablauf ? tt("gültig bis") + " " + anzeigeTag(d.ablauf) : ""].filter(Boolean).join(" · ") || d.fname}</small>
+        </span>
+        {d.fileId ? <button className="mx-mini" onClick={() => maAnsehen(d.fileId, d.fname || d.name)}>{tt("ansehen")}</button> : <span className="mx-mst p" data-wert="ohne-datei">{tt("keine Datei")}</span>}
+      </div>)}
+    </div>) : null;
   const sDaten = (
     <section className="mx-card mx-pfs" id="pf-daten" data-anker="mitarbeiter-meine-daten" key="daten">
       <Kopf n="daten" t="MEINE DATEN" sub="Startpunkt/Adresse und Telefon kannst du selbst pflegen — die Änderung landet sofort in den Stammdaten der Disposition (auch Basis der Kraftstoff-Berechnung)." />
@@ -517,6 +516,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           {!nurLesen && Array.isArray(meineQ) && meineQ.some((q) => q && q.dateiNachreichen && !q.fileId) && <input type="file" accept="image/*,application/pdf" hidden ref={refNach} data-anker="nachweis-datei-nachreichen" onChange={(e) => { const f = e.target.files?.[0] || null; e.target.value = ""; return dateiNachreichen(f); }} />}
           {!nurLesen && <button className="mx-btn pri full" data-anker="mitarbeiter-nachweise" onClick={addQuali}>{tt("Speichern")}</button>}
         </div>
+        {dokBlock}
       </div>
     </section>);
   const sSchul = (
@@ -771,8 +771,8 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   // FIX-TANK 08.11 (n°26) : « Meine Unterschriften » (montée par App.jsx, passée ici) est une carte du Profil, AVANT le pied (Abmelden) ;
   // au bureau, en bas de la colonne de gauche (spalten.js). Elle venait après « Abmelden », seule et en pleine largeur.
   const sUnters = unterschriften ? <div className="mx-prof-unters" id="pf-unters" key="unters">{unterschriften}</div> : null;
-  const A = [sFoto, sFolgen, sLohn, sDok, sDaten, sNachw, sSchul, sAnz, sNotf, sVerf, sPush, sPw], B = [sFz, sUnterk, sFg, sUnters];
-  const alle = { "pf-foto": sFoto, "pf-folgen": sFolgen, "pf-lohn": sDok ? [sLohn, sDok] : sLohn, "pf-daten": sDaten, "pf-nachw": sNachw, "pf-schul": sSchul, "pf-anz": sAnz, "pf-notf": sNotf, "pf-verf": sVerf, "pf-push": sPush, "pf-pw": sPw, "pf-fz": sFz, "pf-unterk": sUnterk, "pf-fg": sFg, "pf-unters": sUnters, fuss };
+  const A = [sFoto, sFolgen, sLohn, sDaten, sNachw, sSchul, sAnz, sNotf, sVerf, sPush, sPw], B = [sFz, sUnterk, sFg, sUnters];
+  const alle = { "pf-foto": sFoto, "pf-folgen": sFolgen, "pf-lohn": sLohn, "pf-daten": sDaten, "pf-nachw": sNachw, "pf-schul": sSchul, "pf-anz": sAnz, "pf-notf": sNotf, "pf-verf": sVerf, "pf-push": sPush, "pf-pw": sPw, "pf-fz": sFz, "pf-unterk": sUnterk, "pf-fg": sFg, "pf-unters": sUnters, fuss };
   return (
     <>
       <style>{PROFIL_STIL}</style>
