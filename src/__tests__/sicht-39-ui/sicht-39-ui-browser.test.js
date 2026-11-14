@@ -55,7 +55,7 @@ for (const [gi, g] of GRUPPEN.entries()) {
       for (const nr of g.nr) {
         it(`${nr} : ouvert, thème, rien de collé, aucun bouton natif, focus visible, aucun débordement, 0 sortie`, () => {
           const e = finde(R[`${gi}-ein-${b}-${d}`], nr); const a = finde(R[`${gi}-aus-${b}-${d}`], nr);
-          if (e.sonde) console.log("SONDE", g.schl, b, d ? "dunkel" : "hell", nr, JSON.stringify(e.sonde)); if (e.sondeZeit || e.sondeBild) console.log("SONDE-ZEIT", g.schl, b, d ? "dunkel" : "hell", nr, JSON.stringify({ zeit: e.sondeZeit, bild: e.sondeBild }));
+          if (e.sonde) console.log("SONDE", g.schl, b, d ? "dunkel" : "hell", nr, JSON.stringify(e.sonde)); if (e.sondeStapel) console.log("SONDE-STAPEL", g.schl, b, d ? "dunkel" : "hell", nr, JSON.stringify(e.sondeStapel)); if (e.sondeZeit || e.sondeBild) console.log("SONDE-ZEIT", g.schl, b, d ? "dunkel" : "hell", nr, JSON.stringify({ zeit: e.sondeZeit, bild: e.sondeBild }));
           console.log("SICHT-AUS", g.schl, b, d ? "dunkel" : "hell", nr, "zeichen AUS", a.zeichen, "EIN", e.zeichen, JSON.stringify(maengel(a)));
           expect(e.fehler, `EIN ${nr}`).toBeUndefined();
           expect(e.wurzel, `racine ${nr}`).toBe(true);

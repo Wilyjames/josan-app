@@ -282,6 +282,14 @@ async function schirm(sitz, s) {
   r.text = r.wurzel ? await page.evaluate((w) => ((document.querySelector(w) || {}).innerText || "").replace(/\s+/g, " ").trim(), s.wurzel) : null;
   r.zeichenMass = s.zeichen && r.zeichen ? await page.evaluate(messen, s.zeichen) : null;
   if (DUNKEL) await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
+  if (SONDE && s.zeichen) r.sondeStapel = await page.evaluate((q) => {   // sonde n°3 : toute la pile au centre du bandeau, sur le titre et sur le sur-titre
+    const e = document.querySelector(q); if (!e) return null;
+    const pseudo = (el, w) => { const c = getComputedStyle(el, w); return c.content === "none" || c.content === "normal" ? null : { content: c.content.slice(0, 30), pos: c.position, inset: [c.top, c.right, c.bottom, c.left].join(" "), z: c.zIndex, bg: c.backgroundColor, bgi: c.backgroundImage.slice(0, 120), op: c.opacity, w: c.width, h: c.height, mix: c.mixBlendMode, bf: c.backdropFilter }; };
+    const punkte = []; const rb = e.getBoundingClientRect(); punkte.push(["mitte", rb.left + rb.width / 2, rb.top + rb.height / 2]);
+    for (const [n, sel] of [["titel", ".mod-kopf-titel"], ["ueber", ".mod-kopf-ueber"]]) { const t = e.querySelector(sel); if (t) { const r2 = t.getBoundingClientRect(); punkte.push([n, r2.left + Math.min(20, r2.width / 2), r2.top + r2.height / 2]); } }
+    return { rect: [Math.round(rb.left), Math.round(rb.top), Math.round(rb.width), Math.round(rb.height)], scrollY: window.scrollY, punkte: punkte.map(([n, x, y]) => ({ n, x: Math.round(x), y: Math.round(y), stapel: document.elementsFromPoint(x, y).slice(0, 14).map((el) => { const c = getComputedStyle(el);
+      return { tag: el.tagName, cls: String(el.className && el.className.baseVal !== undefined ? el.className.baseVal : el.className || "").slice(0, 70), anker: el.getAttribute("data-anker"), pos: c.position, z: c.zIndex, op: c.opacity, bg: c.backgroundColor, bgi: c.backgroundImage.slice(0, 100), bf: c.backdropFilter, fi: c.filter, mix: c.mixBlendMode, iso: c.isolation, before: pseudo(el, "::before"), after: pseudo(el, "::after") }; }) })) };
+  }, s.zeichen);
   if (SONDE && s.zeichen) r.sondeBild = await page.evaluate((q) => { const e = document.querySelector(q); return e ? { op: getComputedStyle(e).opacity, a: document.getAnimations().filter((x) => x.effect && x.effect.target && (x.effect.target === e || x.effect.target.contains(e) || e.contains(x.effect.target))).map((x) => (x.animationName || "?") + "@" + Math.round(x.currentTime || 0) + "/" + x.playState + "/" + x.effect.target.tagName + "." + String(x.effect.target.className || "").slice(0, 30)) } : null; }, s.zeichen);   // juste avant la capture
   if (BILDER) { fs.mkdirSync(BILDER, { recursive: true }); await page.screenshot({ path: path.join(BILDER, `${EIN ? "ein" : "aus"}-${s.nr}${SUFFIX}.png`), fullPage: SUFFIX ? true : false }).catch(() => {}); }
   if (s.danach && r.zeichen) {
