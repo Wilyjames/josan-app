@@ -172,7 +172,7 @@ function StatusChip({ status, tage }) {
 //  geste copié trois fois, c'est trois gestes qui divergeront.
 // ============================================================
 function AnfordernKnopf({ vw, toast, maId, typId, typName, dokumentId = null, akteur = null,
-  klein = false, gesperrt = null }) {
+  klein = false, gesperrt = null, mitName = false }) {   // K09.13 (Cockpit-Test 30.10) : `mitName` — le radar met le nom du type SUR le bouton (n°483 le promettait)
   const [laeuft, setLaeuft] = useState(false); const wache = useSchreibWache("verwaltung", "dokumentAnfordern");   // r33 E3 : QM etc. — la garde AVANT le dialogue
   if (!maId || !typId) return null;
   const zu = !!(gesperrt && gesperrt.disabled) || !!wache;
@@ -204,7 +204,7 @@ function AnfordernKnopf({ vw, toast, maId, typId, typName, dokumentId = null, ak
             : "Anforderung gesendet — im Verlauf dokumentiert."));
         } catch (err) { toast && toast(tt((err && err.message) || "Fehler"), "err"); }
         finally { setLaeuft(false); }
-      }}>📨 {tt("Dokument anfordern")}</button>);
+      }}>📨 {tt("Dokument anfordern")}{mitName && clean(typName) ? `: ${clean(typName)}` : ""}</button>);
 }
 
 function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "", darfRueckweg = false,
@@ -352,7 +352,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
                     {(m.gruende || []).filter((g) => g && g.typId).map((g) => (
                       <AnfordernKnopf key={g.typId} vw={vw} toast={toast} maId={m.id}
                         typId={g.typId} typName={g.typName} dokumentId={g.dokumentId || null}
-                        akteur={akteur} klein gesperrt={null} />))}
+                        akteur={akteur} klein gesperrt={null} mitName />))}
                   </div>
                 </div>
               ))}

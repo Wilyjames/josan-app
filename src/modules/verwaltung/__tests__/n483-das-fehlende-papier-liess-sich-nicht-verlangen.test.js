@@ -136,7 +136,7 @@ describe("n°483 · la pièce qui manque se réclame, depuis là où on voit qu'
     // Les radars sont des conteneurs cliquables : le clic du bouton ne doit
     // pas ouvrir le dossier derrière lui.
     const i = SCHIRM.indexOf("function AnfordernKnopf(");
-    const bloc = SCHIRM.slice(i, SCHIRM.indexOf('{tt("Dokument anfordern")}</button>', i));
+    const bloc = SCHIRM.slice(i, SCHIRM.indexOf('{tt("Dokument anfordern")}', i));
     expect(bloc).toContain("e.stopPropagation();");
     // Sans porteur ou sans type, pas de bouton : il ne promet rien qu'il ne tienne.
     expect(bloc).toContain("if (!maId || !typId) return null;");
