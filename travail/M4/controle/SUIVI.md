@@ -670,3 +670,7 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 
 ## 13:06Z
 - F9 (41) : relu acceptable par a2-droits, mais sans banc du comportement neuf → banc demandé à VERLAUF (travail/M4/lignes/T41/F9/), posé avec F9.
+
+## 13:07Z
+- ASM-41-42 41 @c75ff7fa67, 42 @28dce0b061 : KS-10 PRIS malgré le « ne pas prendre » → revert demandé. Rouges : e2-stammdaten (GF-04 roles.js) et aud-d16 (P54a l.11198) → M4/M5 ; e1-maplan fermé par le gel 2e374e8ba3 ; kvs:dispomsgs sans fiche → RAPPELS.
+- nav37 : coque 390 avec la clé EIN, aucun saut, mais l'effet de la clé n'est pas démontré (départ sur Heute) → refaire avec un départ sur Plan. Question à PERF.
