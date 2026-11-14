@@ -727,3 +727,6 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 ## 13:24Z
 - ASM-41-42 : 41/42 propres, mais la cascade 40 manque → PAS de feu SQL t41-sql-v2 (433010/433130 en décision M4, 432970/433660 encore avec DELETE).
 - RAPPELS P100 G4/b3-2/m-S3b reçus ; lignes T42/P100-mS3b.txt présentes ; 5 trailers après 11:30Z (E64) ; mn8 → M4.
+
+## 13:29Z
+- M4 13:28Z : akteNoetig.js + export rechteProfil = PERF H7 (quatre yeux a2-droits) ; C9 retire sa copie ; ordre au 41 : H7 puis C9. Transmis à PERF et ASM-41-42.
