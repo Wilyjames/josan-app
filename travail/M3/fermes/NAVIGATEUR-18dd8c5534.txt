@@ -1,11 +1,11 @@
-# Bancs NAVIGATEUR de l'arbre 18dd8c5534 — filtre E66 **v3** — 172 fichiers sur 8197
-# v3 = v2 (playwright / playwright-core / chromium.launch / --dist) + les fichiers d'aide (trouvaille app37) :
-#   _feuille.js | _chromium.js | chromiumStarten | chromiumOeffnen | pw-browsers | tl-c-lib.mjs | weltStarten
-# v2 en donnait 148 ; v3 en ajoute 24. Vérifié à la main : josanwahl-* importe chromiumOeffnen de ./_chromium.js et jette
-#   « kein Chromium — ce banc ne prouve rien sans navigateur » ; p057-lohn-kommunikation passe par p057-_welt.mjs, qui importe
-#   chromium de playwright et construit un dist. Leur VERT sans navigateur ne prouve donc RIEN.
-# Établi par M3.ma-b le 2026-11-14T16:48Z. À ÉCARTER de toute passe de ferme et à rendre à nav37.
 
+#   _feuille.js | _chromium.js | chromiumStarten | chromiumOeffnen | pw-browsers | tl-c-lib.mjs | weltStarten
+#   chromium de playwright et construit un dist. Leur VERT sans navigateur ne prouve donc RIEN.
+#   « kein Chromium — ce banc ne prouve rien sans navigateur » ; p057-lohn-kommunikation passe par p057-_welt.mjs, qui importe
+# Bancs NAVIGATEUR de l'arbre 18dd8c5534 — filtre E66 **v3** — 172 fichiers sur 8197
+# v2 en donnait 148 ; v3 en ajoute 24. Vérifié à la main : josanwahl-* importe chromiumOeffnen de ./_chromium.js et jette
+# v3 = v2 (playwright / playwright-core / chromium.launch / --dist) + les fichiers d'aide (trouvaille app37) :
+# Établi par M3.ma-b le 2026-11-14T16:48Z. À ÉCARTER de toute passe de ferme et à rendre à nav37.
 src/__tests__/anciens-39/a1-stamm-konten-404.test.js
 src/__tests__/audit2-1113/a2-ma/a2-ma-06-07-material-browser.test.js
 src/__tests__/banc-ohne-prod/enveloppe-sondes.test.js
@@ -80,6 +80,8 @@ src/__tests__/mod-gemeinsam-1111/suche-emoji-und-andere-schrift.test.jsx
 src/__tests__/mod-papierkorb-1111/papierkorb-verhalten-browser.test.js
 src/__tests__/mod-pflichten-1111/pflichten-kopf-browser.test.js
 src/__tests__/mod-pwa-1111/mod-pwa-2-pastille-360.test.js
+src/__tests__/mod-rev-ma-design-1111/p002-ist-formular-schliesst.test.js
+src/__tests__/mod-rev-ma-design-1111/p002-zeiten-erfassen-ziel.test.js
 src/__tests__/mod-rev-navigation-1111/faden-360-im-browser.test.js
 src/__tests__/mod-rev-navigation-1111/tastenblatt-rand-im-browser.test.js
 src/__tests__/mod-unterkunft-1111/p099-unterkunft-fahrtregel-komma.test.js
