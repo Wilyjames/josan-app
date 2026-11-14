@@ -4,6 +4,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 
 const schalter = new Set();
 vi.mock("../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (d) => schalter.has(d) }));
+vi.mock("../../lib/schalterKarte.js", async (orig) => ({ ...(await orig()), schalterAn: (d) => schalter.has(d) }));   // T41 VERLAUF n°4 : l'interrupteur se lit au lecteur pur
 const { abwesenheitUeberschneidung } = await import("../../modules/abwesenheit/logic.js");
 const { ZF_MINEURS_SCHALTER, zfMineursAn } = await import("../../modules/zeitbefund/zfMineurs.js");
 

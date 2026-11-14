@@ -10,6 +10,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 const karte = {};
 vi.mock("../../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (d) => karte[d] === "an" }));
+vi.mock("../../../lib/schalterKarte.js", async (orig) => ({ ...(await orig()), schalterAn: (d) => karte[d] === "an" }));   // T41 VERLAUF n°4 : l'interrupteur se lit au lecteur pur
 
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { setRechteZeilen, setRechteKatalog } from "../../../lib/rechteSpeicher.js";

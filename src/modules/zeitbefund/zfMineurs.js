@@ -7,7 +7,7 @@
 //   ZF-m3 · la pause déclarée et vérifiée fait foi sur le LNW (sinon la règle, marquée « prévue ») ;
 //   ZF-m5 · un Krank accordé puis repris prévient l'Einsatzleitung (Schichten planifiées).
 // ============================================================
-import { schalterAn } from "../../data/backendFlag.js";
+import { schalterAn } from "../../lib/schalterKarte.js";   // T41 VERLAUF n°4 : lecteur pur (même carte que backendFlag, qui le pose), comme P76
 
 export const ZF_MINEURS_SCHALTER = "zeit:zf_mineurs";
 /** L'interrupteur, lu sans jamais jeter (hors session : AUS). */

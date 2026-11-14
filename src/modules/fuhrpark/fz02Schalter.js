@@ -5,7 +5,7 @@
 //  EIN : la date de TÜV impossible et 0 € sont refusés, l'Ampel nomme les deux échelles,
 //  « Zuordnen & beantworten » sur la carte d'une Anfrage, cloche d'expiration du permis 60/30/7.
 // ============================================================
-import { schalterAn } from "../../data/backendFlag.js";
+import { schalterAn } from "../../lib/schalterKarte.js";   // T41 VERLAUF n°4 : lecteur pur (même carte que backendFlag, qui le pose), comme P76
 
 export const FZ02_SCHALTER = "fuhrpark:fz02_fristen_glocken";
 /** AUS par défaut ; une carte illisible vaut AUS. */
