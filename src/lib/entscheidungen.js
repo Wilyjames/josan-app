@@ -1536,6 +1536,7 @@ export const ENTSCHEIDUNG_AKTIONEN = Object.freeze({
 //  Interrupteur : read_from["smart.kette_kompass"] = "an" (docs/schalter/smart-kette-kompass.md).
 // ------------------------------------------------------------
 export const KETTE_KOMPASS_SCHALTER = "smart.kette_kompass";
+export const NK_BEWERTUNG_OFFEN_SCHALTER = "qm:nk_bewertung_offen";   // P84 (T41)
 export const SCHALTER_REGELN = Object.freeze([
   {
     // « Chaque étape d'une Kette nourrit le Kompass de son responsable »
@@ -1561,6 +1562,9 @@ export const SCHALTER_REGELN = Object.freeze([
       },
     },
   },
+  // P84 (T41) · QCM E4 (Inhaber, 30.10.2026) : la liste de travail du QM pour les écarts neufs (Audit 24-5).
+  // Derrière read_from["qm:nk_bewertung_offen"] = "an" (docs/schalter/qm-nk-bewertung-offen.md) ; AUS = la file d'avant.
+  { regel: "nk_bewertung_offen", herkunft: "lücke", schalter: NK_BEWERTUNG_OFFEN_SCHALTER, abschluss: "Die Abweichung ist bewertet.", quellen: ["nkBewertungOffen"], schwere: "orange", ic: "🆕", impakt: "sicherheit", schicht: "befund", ziel: "abweichungen", besitzer: "qm", text: "Neue Abweichung — bewerten", ursache: "Eine Abweichung ist erfasst und noch nicht bewertet ; ohne Bewertung beginnen weder Sofortmaßnahme noch Ursachenanalyse." },
 ]);
 
 /** Les règles actives : la table d'avant, plus celles dont l'interrupteur est

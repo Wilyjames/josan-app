@@ -433,3 +433,43 @@ export function istDauerPruefung(von, bis) {
   if (a === b) return { fehler: IST_DAUER_NULL_DF, rueckfrage: "" };
   return { fehler: "", rueckfrage: dauer > IST_PLAUSIBEL_MAX_MINUTEN_DF ? IST_UNPLAUSIBEL_LANG_DF : "" };
 }
+
+// P85 (T41) : posé EN FIN de fichier (les lignes au-dessus sont citées par numéro) ; la porte ne s'en sert que sous le Schalter notation:abzug_nach_grund EIN.
+// ============================================================
+//  30.10.2026 · QCM K27.4b — ENTSCHEID DES INHABERS :
+//  « Non pour la maladie et l'annulation par l'entreprise ;
+//    remplacement à décider »
+//
+//  GEMESSEN (Cockpit-Test K4, Kapitel 27, F2) : jeder Status
+//  « nicht durchgeführt » buchte über `bewertungEinmalig` pauschal −5 auf die
+//  Zuverlässigkeitsnote — GLEICH WELCHER GRUND dabeistand. „Krank gemeldet"
+//  und „Einsatz kurzfristig storniert" kosteten also genauso viel wie
+//  „Nicht erschienen (ohne Abmeldung)".
+//
+//  DAS IST DER FEHLER, DEN DER ENTSCHEID BENENNT. Eine Krankheit ist kein
+//  Verhalten, das man jemandem vorrechnet, und eine Stornierung ist eine
+//  Entscheidung DES HAUSES — dem Mann die Note dafür zu senken, heißt ihm die
+//  eigene Disposition in Rechnung stellen. Beide Gründe kosten ab hier NICHTS.
+//
+//  „Durch andere Person ersetzt" BLEIBT bei −5, und das ist kein Versehen :
+//  der Inhaber hat „remplacement à décider" angekreuzt. Solange nicht
+//  entschieden ist, wird nichts erfunden — eine ausgedachte Regel wäre
+//  schlimmer als eine offen gelassene Frage. Der Tag der Entscheidung ändert
+//  genau EINEN Eintrag in `AUSFALL_OHNE_NOTE`.
+//
+//  DIE REGEL WOHNT HIER, in reiner Logik, weil der Speicher nicht der einzige
+//  Weg ist (Doktrin S-072) : eine Regel, die nur im Depot stünde, liefe durch
+//  jeden anderen Aufrufer aus, und der Schirm soll denselben Satz lesen
+//  können wie das Tor.
+// ============================================================
+/** Die Ausfall-Gründe, die die Note NICHT senken (QCM K27.4b). */
+export const AUSFALL_OHNE_NOTE = Object.freeze(["krank", "storniert"]);
+
+/** Was ein Ausfall mit diesem Grund die Zuverlässigkeitsnote kostet. 0 heißt
+ *  « nichts zu buchen » — und nicht « eine Null buchen » : ein Punkt mit Delta
+ *  0 stünde in der Übersicht als Vorwurf ohne Gewicht. */
+export const AUSFALL_DELTA = -5;
+export function ausfallNoteDelta(grund) {
+  return AUSFALL_OHNE_NOTE.includes(clean(grund)) ? 0 : AUSFALL_DELTA;
+}
+

@@ -1477,6 +1477,15 @@
    "valeur_ein": "an",
    "fiche": "docs/schalter/d8-arbzg-zeilen.md",
    "migration": "20261113433110_d8_arbzg_schicht_zeilen.sql"
+  },
+  {
+   "quelle": "read_from",
+   "cle": "d8:ohne_zuweisungen",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": null,
+   "migration": "20261113433070_d8_e1_schichten_presence_ohne_zuweisungen.sql"
   }
  ]
 }

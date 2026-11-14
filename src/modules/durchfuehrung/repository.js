@@ -41,8 +41,8 @@ import { korrekturPruefen } from "./abschluss.js"; import { krankZurueckMelden }
 // la Baustelle et le motif restent des DONNEES entre elles. La cloche est
 // ECRITE une fois et relue longtemps : on traduit A L ECRITURE, comme
 // `verwaltung/repository.js` le fait pour ses cloches de documents.
-import { tt } from "../../i18n.js"; import { schalterAn } from "../../data/backendFlag.js";   // FAUTE-A2-partiels-08 (13.11) : interrupteur du cadenas (fin de fichier)
-import { DURCH_KEY, DURCH_QK, dwKey, DURCH_STATUS, grundLabel, ausfallGrundFehler,
+import { tt } from "../../i18n.js"; import { schalterAn } from "../../data/backendFlag.js"; export const ABZUG_NACH_GRUND_SCHALTER = "notation:abzug_nach_grund"; const abzugNachGrundAn = () => { try { return schalterAn(ABZUG_NACH_GRUND_SCHALTER); } catch { return false; } };   // P85 (T41) : QCM K27.4b derrière un Schalter (Standard AUS = −5 pour tout motif, comme hier) ;   // FAUTE-A2-partiels-08 (13.11) : interrupteur du cadenas (fin de fichier)
+import { DURCH_KEY, DURCH_QK, dwKey, DURCH_STATUS, grundLabel, ausfallGrundFehler, ausfallNoteDelta,
   // 06.09.2026 · décision 38 — la règle de la Meldung du Sakra vit en logique
   // pure (motif reconduit, clic sans effet, état d'avant sous ses deux formes) :
   // la porte l'APPELLE, elle ne la recopie pas (doctrine S-072).
@@ -423,10 +423,10 @@ const _durchfuehrungRepositoryRoh = {
         ziel: { tab: "plan" },
       });
       // Note de fiabilité : une seule fois par Schicht (refId = la clé).
-      if (maId) {
-        try {
+      if (maId) { const delta = abzugNachGrundAn() ? ausfallNoteDelta(grund) : -5;   // P85 · QCM K27.4b : sous Schalter EIN, « krank » et « storniert » ne coûtent rien et retirent le point déjà posé (nimmNoteZurueck) ; AUS = −5 comme hier
+        if (!delta) await nimmNoteZurueck(maId, tag, schichtKey); else try {
           await notationRepository.bewertungEinmalig({
-            mitarbeiterId: maId, quelle: "manuell", delta: -5,
+            mitarbeiterId: maId, quelle: "manuell", delta,
             refTabelle: "durchfuehrung", refId: `${tag}:${schichtKey}`,
             notiz: `Schicht nicht durchgeführt${wo}${warum ? " — " + warum : ""}`,
             erstelltVon: akteur || "Einsatzplanung",
