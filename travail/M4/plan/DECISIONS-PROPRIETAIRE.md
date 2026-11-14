@@ -435,3 +435,9 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
   (c) la façon de recopier en « abgerechnet » les cases à garder, PAR L'APP ;
   (d) mon FEU, puis une information au propriétaire avant la pose.
 - 23:15Z · Le propriétaire répète, mot pour mot : « Je t ai dit que gemwldet c est uniquement pour le doppelschischt..tt lw reste c est abgerechnet als ». La règle consignée à 23:15Z est la bonne. « gemeldet als » ne sert QUE pour le Doppelschicht. Partout ailleurs, l'app ne doit plus prendre « gemeldet » quand « abgerechnet » est vide : ni la paie, ni l'Unterkunft, ni la voiture, ni le Tankgeld, ni aucun autre lecteur.
+
+## 23:17Z · CORRECTION DU PROPRIÉTAIRE · une case vide veut dire LE MÊME NOM (« wie gemeldet »), PAS « personne »
+- Le propriétaire, mot pour mot : « Abgerechnet als est souvent ecrit wie gemeldet alors c est le mm nom ». À la question de confirmation de M4, il répond : « Oui, vide = même nom ».
+- RÈGLE DÉFINITIVE : on prend « abgerechnet als ». S'il est vide (« wie gemeldet »), c'est la même personne que « gemeldet als ». Le Doppelschicht suit « gemeldet als ». C'est exactement effektiveZelle (woche.js l.792).
+- ANNULÉ : « Vide = personne » (22:45Z) et l'élargissement à la paie (23:15Z). La paie ne change PAS. Les textes « wie gemeldet » restent. Le comptage (qyfa) et la comparaison de paie M5 (42b9) sont ANNULÉS.
+- HOTFIX m4/hotfix-1114-uk-abgerechnet, recadré : Unterkunft, voiture et Tankgeld suivent le nom EFFECTIF, c'est-à-dire abgerechnet s'il est rempli, sinon gemeldet. L'id suit le même choix : abMaId si abgerechnet est rempli, sinon maId. On retire tout ce qui traitait une case vide comme « personne ». Le banc est à refaire sur ce point, en partant du rouge : un cas où abgerechnet est rempli et différent de gemeldet doit viser abgerechnet.
