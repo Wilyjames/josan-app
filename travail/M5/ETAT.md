@@ -8,7 +8,7 @@ Mis à jour : 14.11 08:56Z
 | M4.r-paie-39 | C2a : PREPA + carte des conflits sur gel candidat @e80fdb44ef ; GfCockpit remis à C1a | RENDU (prépa) | coord/bus-1111 travail/M4.r-paie-39/PREPA.md | gel 39 définitif ; décisions M4 (ST-03/04, D1/D3–D6, GF-14) |
 | M2.s-wagons37b | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
 | M2.chef-37 | C3a : PREPA relue sur gel candidat @e80fdb44ef (10 items avec R3 et GF-26) ; PN-15 déjà dans le 39 ; PN-14 prouvé ; conflits PN-01..05 (3) et R3 (supabase.js) : je les règle | EN COURS | — | gel définitif du 39 ; jeton App.jsx 6 l. (PN-14) ; accord statistik pour PN-19 |
-| M1.liaison-m3 | C3b : PREPA écrite (PN-07…PN-11, PN-20 ; travail/M1.liaison-m3/PREPA.md) ; aucun item déjà en prod ; 0 migration, 0 jeton | EN COURS | — | commit du gel du 39 ; OUI sur 3 interrupteurs ; lignes partagées aktionen.js/befehle.metier.js → M1.a3-sql |
+| M1.liaison-m3 | C3b : PREPA écrite et relue sur le candidat gel @e80fdb44ef (PN-07…PN-11, PN-20) ; clés et lignes partagées : OUI M5 (…xr4e) ; PRÊT 09:39Z | EN COURS | — | commit définitif du gel du 39 |
 | M1.allumage | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
 | M2.chef-serveur-2 | C5 : PREPA écrite et tranchée (…xydg) ; KS-09 remesuré sur le candidat e80fdb44ef : 0 conflit, 6 l. App.jsx | EN COURS (prépa finie) | — | commit définitif du gel du 39 ; JETON App.jsx KS-09 (après PN-14, FZ-06) ; porteur de geld.js (KS-12) |
 | M1.a2-ma | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
