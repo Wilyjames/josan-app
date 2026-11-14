@@ -1,0 +1,9 @@
+### production — date -u : 2026-11-14T23:20:13Z
+AVANT md5 : [{"m":"5b81369d10bfe4673d4a643a93be4f94","v":"an"}]
+UPDATE returning : [{"v":"aus"}]
+APRÈS md5 : [{"m":"fe98c236753c47940b17aa8b52d81332","v":"aus"}]
+DIFF jsonb (clés changées) :
+   planung:woche_archivieren : "an" → "aus"
+   total clés changées : 1 | clés avant 427 après 427
+fin : 2026-11-14T23:20:19Z
+production 0.1 h : 0 lignes d'erreur (plafond 1000)

@@ -1,0 +1,8 @@
+### staging — date -u : 2026-11-14T23:19:58Z
+AVANT md5 : [{"m":"880d0ac059951eb6189e7c86ce12189b","v":"an"}]
+UPDATE returning : [{"v":"aus"}]
+APRÈS md5 : [{"m":"1b7e76c1fcd15808bfb439713790fe33","v":"aus"}]
+DIFF jsonb (clés changées) :
+   planung:woche_archivieren : "an" → "aus"
+   total clés changées : 1 | clés avant 432 après 432
+fin : 2026-11-14T23:20:04Z
