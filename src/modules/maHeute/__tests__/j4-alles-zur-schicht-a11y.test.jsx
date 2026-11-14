@@ -8,8 +8,7 @@
 //  ① AUS (standard) : le rendu ne change pas d'un attribut — pas de tabindex ;
 //  ② EIN : la feuille prend le focus (tabindex="-1" rendu par dialogA11y) ;
 //  ③ Échap et le fond ferment (ce qui existait : on le prouve, on n'y touche pas) ;
-//  ④ à la fermeture le focus revient à la ligne : le sélecteur du nettoyage
-//     désigne vraiment une ligne du rendu (il ne peut pas pourrir en silence).
+//  ④ à la fermeture le focus revient au bouton, par sheetOeffnen (P104, réutilisé).
 //  Rouge sans les 3 lignes de HeuteKarten.jsx, vert avec.
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
@@ -74,16 +73,40 @@ describe("J4 · « Alles zur Schicht » au clavier", () => {
     expect(SOURCE).toContain('className="mc-sheet-grund"');
     expect(SOURCE).toContain("if (ev.target === ev.currentTarget) setOffen(null)");
   });
-  it("④ à la fermeture, le focus revient à la ligne qui a ouvert", async () => {
-    // le nettoyage de l'effet rend le focus, et seulement sous EIN
-    expect(SOURCE).toContain('document.querySelector(\'[data-anker="heute.alles-zur-schicht.zeile"][data-k="\' + offen + \'"]\')');
-    expect(SOURCE).toContain("if (!barrierefreiAn()) return;");
-    expect(SOURCE).toContain('b.focus({ preventScroll: true })');
-    // le sélecteur désigne vraiment une ligne du rendu : les deux attributs y sont, sur le même élément
+  //  14.11, P104 (M3.ma-b) demandait LA MEME chose que J4 par un autre chemin :
+  //  sheetOeffnen (src/modules/ma-design/sheetFokus.js), deja prouve par
+  //  src/__tests__/mod-rev-ma-design-1111/sheet-fokus.test.js. Doublon regle en
+  //  gardant la REUTILISATION (une seule ecoute d'Echap pour la vie de la feuille,
+  //  focus sur « Schliessen », focus rendu a l'element d'avant) ET l'interrupteur :
+  //  sous AUS l'Echap d'aujourd'hui, mot pour mot.
+  it("④ à la fermeture, le focus revient au bouton : EIN passe par sheetOeffnen", async () => {
+    expect(SOURCE).toContain('if (barrierefreiAn()) return sheetOeffnen({ doc: document, zuRef, knopf: xRef.current });');
+    expect(SOURCE).toContain('import { sheetOeffnen } from "../../ma-design/sheetFokus.js"');
+    expect(SOURCE).toContain('zuRef.current = () => setOffen(null)');
+    expect(SOURCE).toContain('data-anker="heute.panel.schliessen" ref={xRef}');
+    // AUS : l'ecoute d'Echap d'aujourd'hui est toujours la, intacte
+    expect(SOURCE).toContain('const esc = (ev) => { if (ev.key === "Escape") setOffen(null); }; document.addEventListener("keydown", esc); return () => document.removeEventListener("keydown", esc);');
+    // le bouton « Schliessen » porte vraiment la reference dans le rendu
     const { AllesZurSchicht } = await lade(true);
     const html = renderToStaticMarkup(<AllesZurSchicht ms={MS} startOffen="kontakte" />);
+    expect(html).toContain("heute.panel.schliessen");
     const lignes = html.match(/<button[^>]*data-anker="heute\.alles-zur-schicht\.zeile"[^>]*>/g) || [];
-    expect(lignes.length).toBeGreaterThan(0);
     expect(lignes.some((b) => /data-k="kontakte"/.test(b))).toBe(true);
+  });
+  it("④ sheetOeffnen fait bien le travail : Échap ferme, le focus va au bouton et revient", async () => {
+    const { sheetOeffnen } = await import("../../ma-design/sheetFokus.js");
+    const avant = { focus() { doc.activeElement = avant; } };
+    const knopf = { focus() { doc.activeElement = knopf; } };
+    const ecoutes = {};
+    const doc = { activeElement: avant, contains: () => true,
+      addEventListener: (t, f) => { ecoutes[t] = f; }, removeEventListener: (t) => { delete ecoutes[t]; } };
+    let ferme = 0;
+    const zu = sheetOeffnen({ doc, zuRef: { current: () => { ferme++; } }, knopf });
+    expect(doc.activeElement).toBe(knopf);          // a l'ouverture : « Schliessen »
+    ecoutes.keydown({ key: "Escape" });
+    expect(ferme).toBe(1);                           // Echap ferme
+    zu();
+    expect(doc.activeElement).toBe(avant);           // a la fermeture : l'element d'avant
+    expect(ecoutes.keydown).toBeUndefined();         // une seule ecoute, retiree
   });
 });
