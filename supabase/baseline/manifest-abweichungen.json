@@ -1511,6 +1511,10 @@
       "koerper:app_state_ma_eigene_garde()",
       "koerper:app_state_schreibbar(p_key text)",
       "koerper:app_state_stunden_fiche_eigen(p_key text)"
+    ],
+    "20261113432950": [
+      "funktion:wa_ohne_umbenennen_karte(p_karte jsonb, p_a text, p_neu text, p_id text)",
+      "koerper:wa_ohne_umbenennen_karte(p_karte jsonb, p_a text, p_neu text, p_id text)"
     ]
   },
   "jamais": {
