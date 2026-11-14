@@ -290,6 +290,14 @@ describe("SIM5 T6-U — cascade ⑯ : le refus du mois clos se propage", () => {
     //  (V[1097], V[3487]) sont dans verwaltung/repository.js, que le train 41
     //  ne touche pas — elles n'ont pas bougé d'un caractère. Aucune assertion
     //  n'est retirée, aucune n'est affaiblie ; seul le nombre suit le fichier.
+    //
+    //  POUR L'ASSEMBLEUSE — LES DEUX TRAINS NE PORTENT PAS LE MÊME NOMBRE,
+    //  et c'est normal : la branche du TRAIN 40 (m5/t40-uk-01-1114) ne porte
+    //  qu'UK-01, donc 2532 + 67 = 2599 ; celle du 41 porte en plus UK-11,
+    //  UK-08 et UK-10, donc 2532 + 169 = 2701. La fusion du 40 dans le 41 a
+    //  été faite ici le 14.11.2026 et RÉSOLUE EN FAVEUR DE 2701 : le 41
+    //  contient tout le 40. Si le conflit se représente plus bas dans la
+    //  chaîne, c'est 2701 qu'il faut garder, pas 2599.
     // ============================================================
     expect(lignes("../../unterkunft/repository.js").length).toBe(2701);
     expect(V[1097].startsWith('    if (!clean(grund)) throw new Error("Grund ist Pflicht");'), "l.1098 garde son motif en tête")
