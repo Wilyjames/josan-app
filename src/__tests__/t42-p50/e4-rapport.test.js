@@ -126,12 +126,21 @@ describe("P50 · E4 — le rapport de lecture seule", () => {
   it("⑧ garde à la forme exacte de uid() (lib/format.js:323) : un nom avec un chiffre ne passe pas (…38hi)", () => {
     for (const k of ["k7x2m9q", "0a1b2c3", "abcdefg"]) expect(maKleeSicher(k), k).toBe(true);
     for (const k of ["meier2026", "probe3", "m2", "Probe7x", "anna 12", "k7x2m9q8", "", null]) expect(maKleeSicher(k), String(k)).toBe(false);
-    const mit = { ...resultate, "E4-01:DETAIL": [{ ref: "meier2026" }, { ref: "k7x2m9q" }] };
+    const mit = { ...resultate, "E4-01:DETAIL": [{ ref: "meier2026" }, { ref: "k7x2m9q" }], TABLEAU: [...resultate.TABLEAU, { ref: "k7x2m9q", name: "Probe Acht" }] };
     const { lisible, privat } = rapport(mit);   // la garde RÉELLE, sans le monde du banc
     expect(lisible).not.toContain("meier2026");
     expect(lisible).toMatch(/^\| k7x2m9q \| E4-01 \|$/m);
     expect(lisible).not.toMatch(/^\| m\d \| /m);   // hors du monde du banc, m1…m4 sortent eux aussi anonymes
     expect(privat).toMatch(/\| k-\d{3} \| meier2026 \|/);
+  });
+  it("⑨ garde v3 (…0tco) : en clair seulement un id de fiche connue, qui ne ressemble à aucun nom de fiche", () => {
+    const fiches = [...resultate.TABLEAU, { ref: "k7x2m9q", name: "Probe Acht" }, { ref: "schmidt", name: "Ulla Schmidt" }, { ref: "x9y8z7w", name: "X9y8z7w Neun" }];
+    const mit = { ...resultate, TABLEAU: fiches, "E4-01:DETAIL": [{ ref: "schmidt" }, { ref: "weberin" }, { ref: "k7x2m9q" }, { ref: "x9y8z7w" }, { ref: "a1b2c3d" }] };
+    const { lisible, privat } = rapport(mit);   // la garde RÉELLE
+    for (const k of ["schmidt", "weberin", "x9y8z7w", "a1b2c3d"]) expect(lisible, k).not.toContain(k);
+    expect(lisible).toMatch(/^\| k7x2m9q \| E4-01 \|$/m);   // forme uid, fiche connue, aucun nom semblable
+    for (const k of ["schmidt", "weberin", "x9y8z7w", "a1b2c3d"]) expect(privat, k).toMatch(new RegExp(`\\| k-\\d{3} \\| ${k} \\|`));
+    expect(rapport({ ...mit, TABLEAU: [] }).lisible).not.toContain("k7x2m9q");   // sans liste de fiches, rien en clair
   });
   it("⑥ le rapport ne s'écrit jamais dans le dépôt ; hors du dépôt, deux fichiers", () => {
     expect(ausserhalbDesRepos(path.join(process.cwd(), "tmp-e4"))).toBe(false);
