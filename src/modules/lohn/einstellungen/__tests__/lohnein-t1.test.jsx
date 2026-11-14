@@ -22,7 +22,7 @@ import { berechneLohnMonat } from "../../logic.js";
 import { LOHN_EINSTELLUNGEN, ENTSCHEIDUNG, LOHN_EINSTELLUNGEN_RECHT_STANDARD, eintragFuer } from "../katalog.js";
 import { versionAm, einstellungAm, verlaufVon, versionPruefen, nurAngefuegt, vorschauVergleich, wertLesen, FEHLER } from "../regel.js";
 import { lohnEinstellungenAn, darfLohnEinstellungen, lohnEinstellungenRepository, AUS_TEXT } from "../repository.js";
-import LohnEinstellungen, { ersterOffenerMonat } from "../LohnEinstellungen.jsx";
+import LohnEinstellungen from "../LohnEinstellungen.jsx"; import { ersterOffenerMonat } from "../regel.js";
 
 describe("① Katalog ⊇ Tabelle 1, Standard = heute", () => {
   it("jede Zeile T1-1 … T1-24 hat mindestens einen Eintrag", () => {
@@ -133,8 +133,8 @@ describe("③ Regel", () => {
   it("Verlauf : neueste zuerst", () => {
     expect(verlaufVon(liste, "mindest.tagMinuten").map((v) => v.wert)).toEqual([460, 450, 420]);
   });
-  it("in Tranche 1 ist kein Eintrag angebunden : Speichern unmöglich", () => {
-    expect(LOHN_EINSTELLUNGEN.filter((e) => e.angebunden)).toEqual([]);
+  it("angebunden ist nur, was der Rechnung wirklich ankommt (P1 P49 : A9) ; sonst Speichern unmöglich", () => {
+    expect(LOHN_EINSTELLUNGEN.filter((e) => e.angebunden).map((e) => e.id)).toEqual(["A9-fz-schicht"]);
     expect(versionPruefen({ schluessel: "mindest.tagMinuten", wert: 400, gueltigAb: "2027-01", grund: "x" }).fehler).toEqual([FEHLER.NICHT_EINSTELLBAR]);
   });
   const pr = (eingabe, ctx = {}) => versionPruefen({ schluessel: "mindest.tagMinuten", ...eingabe }, { eintrag: PROBE, ...ctx });
@@ -244,8 +244,9 @@ describe("⑧ Schirm, erster Rendu", () => {
     expect(h).toContain("Code fest");
     expect(h).toContain("Anbindung folgt");
   });
-  it("kein « Ändern » ohne Anbindung, für niemanden", () => {
-    for (const r of ["master", "lohn", "chefin"]) expect(html(r)).not.toMatch(/>Ändern</);
+  it("« Ändern » nur an einer angebundenen Zeile (P1 P49 : A9) und nur mit dem Recht", () => {
+    for (const r of ["master", "lohn"]) expect((html(r).match(/>Ändern</g) || []).length, r).toBe(1);
+    expect(html("chefin")).not.toMatch(/>Ändern</);
   });
   it("erster offener Monat", () => {
     expect(ersterOffenerMonat({}, "2026-11")).toBe("2025-11");
