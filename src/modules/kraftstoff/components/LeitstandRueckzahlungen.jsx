@@ -18,7 +18,7 @@ import { darfSchreiben } from "../../../lib/roles.js";
 // finit en coupure de salaire, et partait au premier clic (audit A1-6).
 import { frage } from "../../../lib/frage.js";
 // 04.09.2026 (ronde 7) — la forme commune des portes de retour du module.
-import RevisionKnopf from "./RevisionKnopf.jsx";
+import RevisionKnopf from "./RevisionKnopf.jsx"; import AusnahmeRegister, { AusnahmeKnopf } from "./RueckzahlungAusnahmen.jsx";   // KS-04 : l'exception du Tankmanager (AUS kraftstoff:rueckzahlung_ausnahme)
 
 export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
   durchfuehrungNicht, wer = "", schreibRechte = null }) {
@@ -162,7 +162,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
                   <span>📅 {anfrageZeitpunkt(f.anfrage) ? dateLabel(new Date(anfrageZeitpunkt(f.anfrage))) : "—"}</span></div>
                 <div className="kf-lt-akt no-print">
                   {darfRevidieren && <button className="btn-prim fp-einst-btn" data-anker="kraftstoff-rueckzahlung-anfordern" data-id={f.anfrage.id} disabled={!!busy}
-                    onClick={() => anfordern(f)}>↩ {tt("Rückzahlung anfordern")}</button>}
+                    onClick={() => anfordern(f)}>↩ {tt("Rückzahlung anfordern")}</button>}<AusnahmeKnopf lt={lt} drole={drole} busy={busy} nimm={nimm} gib={gib} toast={toast} schluessel={f.anfrage.id} anfrageId={f.anfrage.id} maName={f.anfrage.name || f.anfrage.maId} betrag={f.betrag} forderungGrund={tt(f.grundLabel)} />
                 </div>
               </div>
             ))}
@@ -249,7 +249,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
                   {darfFehlendesGeldBuchen(drole, schreibRechte) &&
                     <button className="btn-ghost sm" data-anker="kraftstoff-nicht-zurueckgezahlt" data-id={r.id} disabled={!!busy}
                       title={tt("Bloc 17: nicht zurückgezahlt → fehlendes Geld (Konto, getrennt vom Lohn)")}
-                      onClick={() => alsFehlend(r)}>✗ {tt("Nicht zurückgezahlt → fehlendes Geld")}</button>}
+                      onClick={() => alsFehlend(r)}>✗ {tt("Nicht zurückgezahlt → fehlendes Geld")}</button>}<AusnahmeKnopf lt={lt} drole={drole} busy={busy} nimm={nimm} gib={gib} toast={toast} schluessel={r.id} anfrageId={r.anfrageId} maName={r.maName || r.maId} betrag={r.betrag} forderungGrund={r.grund} />
                 </div>
               </div>
             ))}
@@ -289,7 +289,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
             </div>
           ))}
         </div></div>
-      </section>}
+      </section>}<AusnahmeRegister lt={lt} drole={drole} />
     </div>
   );
 }
