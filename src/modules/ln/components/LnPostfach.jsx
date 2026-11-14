@@ -75,7 +75,7 @@ import { prepFile, getFile, downloadDataUrl } from "../../../lib/files.js";
 // SCAN d un Nachweis papier. La regle coute ici quelque chose, et Proprietaire l a
 // tranchee en connaissant le mot « tout » : celui qui range un papier le
 // convertit en PDF d abord. L autorite est celle des quatre chemins.
-import { PDF_ACCEPT, nurPdfPruefen } from "../../../lib/dokument/nurPdf.js";
+import { PDF_ACCEPT, nurPdfPruefen } from "../../../lib/dokument/nurPdf.js"; import { DIGITAL_HINWEIS } from "../logic.js"; import { lnDigitalHinweisAn } from "../../../lib/dokument/lnL1Schalter.js";   // P75 · QCM D6
 import { schreibFehlerText } from "../../../lib/storage.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
@@ -573,7 +573,7 @@ export default function LnPostfach({
               : tt("Leistungszeitraum ungeklärt")}
           </span>
           <span className="wchip slate">{d.modellBekannt ? d.modell : tt("Vorlage unbekannt")}</span>
-          <span className="wchip slate">{d.herkunftText ? tt(d.herkunftText) : d.traeger ? tt(traegerWort(d.traeger)) : tt(NICHT_GEMESSEN)}</span>
+          <span className="wchip slate" title={lnDigitalHinweisAn() && !d.herkunftText && d.traeger === "digital" ? tt(DIGITAL_HINWEIS) : undefined}>{d.herkunftText ? tt(d.herkunftText) : d.traeger ? tt(traegerWort(d.traeger)) : tt(NICHT_GEMESSEN)}</span>
           <span className="wchip slate">{tt(d.herkunft === "klassisch" ? "Klassischer Ablauf" : "Dokument")}</span>{dossierHerkunft(d) ? <span className="wchip slate" data-anker="ln-postfach.herkunft">{tt("Herkunft")}: {dossierHerkunft(d)}</span> : null}{/* AUD-D08-405 (04.11.2026) : ce qui est saisi se relit */}
           {marke && marke.marke ? <span className="wchip amber">{tt(marke.marke)}</span> : null}
           {marke && marke.bis ? <span className="wchip slate">{tt("bis")} {/^\d{4}-\d{2}-\d{2}$/.test(String(marke.bis)) ? dateLabel(revDate(marke.bis)) : marke.bis}</span> : null}
