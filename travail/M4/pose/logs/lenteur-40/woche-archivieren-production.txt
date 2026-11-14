@@ -7,3 +7,7 @@ DIFF jsonb (clés changées) :
    total clés changées : 1 | clés avant 427 après 427
 fin : 2026-11-14T23:20:19Z
 production 0.1 h : 0 lignes d'erreur (plafond 1000)
+2026-11-14T23:20:19.000Z → 2026-11-14T23:30:25.182Z 200 {"result":[{"n":10}]}
+production 0.25 h : 2 lignes d'erreur (plafond 1000)
+   1 | warning | request completed | Session not found | api | #
+   1 | info | Hook ran successfully | api
