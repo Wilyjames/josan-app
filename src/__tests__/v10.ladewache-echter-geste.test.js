@@ -31,8 +31,11 @@
 //     `naviZu`, et par la page de garde avant le choix du profil — toujours
 //     AVANT le premier acte de l instrument ;
 //   ⑦ les ecouteurs globaux de l app sur le pointeur sont ceux qui ont ete
-//     verifies (trois lignes) : un nouveau fera rougir ce banc, et il faudra
-//     reverifier que le fond reste neutre.
+//     verifies — la liste epinglee plus bas, QUATORZE fichiers au 14.11.2026 :
+//     un nouveau fera rougir ce banc, et il faudra reverifier que le fond
+//     reste neutre. (« trois lignes » datait de la premiere version ; la liste
+//     en comptait treize quand je l ai lue, et c est elle qui fait foi, pas ce
+//     nombre-ci : chaque entree porte sa date et son banc de fond neutre.)
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync, readdirSync, statSync } from "node:fs";
