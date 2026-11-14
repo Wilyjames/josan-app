@@ -3,7 +3,7 @@ Mis à jour : 14.11 08:56Z
 
 | fenêtre | item | état | branche@commit | besoin |
 |---|---|---|---|---|
-| M2.a2-durch | GF-04 réécrit (onglets de gfcockpit, l.223 retirée) | EN COURS | m5/t41-c1a-gf04-1114@38f5802b12 | 42 rendu (GF-23/24 DÉJÀ) |
+| M2.a2-durch | T41 rendus (GF-04 réécrit @dc3d76ab35) ; 42 rendu | LIBRE | m5/t41-c1a-gf04-1114@dc3d76ab35, m5/t41-c1a-2-1114@ec379d22fb | attend la suite de M5 |
 | M2.s-maplan37 | C1b fini + plan-a, EN VEILLE (vu 14:26Z) : eventlog-direkt-garde RENDU (…fny3) — m5/t41-plan-a-1114-r @80e3c1cd58, banc 17/17, 1399/1400 au large (le seul rouge compte des déclencheurs de migration, rejoué rouge sur HEAD~1 : hérité). woche-ersetzen-tabellen.mjs n'était PAS un lecteur, il ÉCRIVAIT state:eventlog en direct : classé FERMÉ comme ses 4 frères. Avant : GF-21, GF-19, GF-25, e1 du 39 et du 40, RÈGLE DURE, plan-a vérifié. Je lis le bus toutes les 12 min | VEILLE | m5/t41-c1b-1114@4306d45ca8 · m5/t40-e1-1114@5bda0241bd · m5/t39-e1-1114@192241bef1 · m5/t42-f3-plan-a-1114-r@d8d4e464c1 | commit du gel du 39 ; RENDU de GF-07 (C1a) avant GF-19 ; texte de l'ordre du 24.10 (M4) pour GF-25 |
 | M4.r-paie-39 | C2a 41 : P35, GF-06 (+ libellé Monat), ST-06, GF-10, ST-02, 5C-R2, F2 RENDU ; E1 recalé (RUECK) | 7 RENDU — 41 fini côté code | m5/t41-c2a-1114@56efd45209 | quatre yeux paiea39-r sur le recalage E1 ; gel 39 définitif à fusionner |
 | M2.s-wagons37b | (14:22Z) VEILLE — ST-12 banc clé (ligne 380 à a3-sql) ; ST-18 = P54(a), retiré ; 41/42 C2b finis | RENDU | m5/t42-c2b-statistik-1114@715ec80075 | — |

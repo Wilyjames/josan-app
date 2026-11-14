@@ -1,64 +1,28 @@
-# T41 · GF-04 (gf38 L6 : menu GF, atterrissage chefin, « GF-Steuerung ») — lignes de src/legacy/App.jsx et src/lib/roles.js
-# Déposé par M2.a2-durch (couloir C1a), ordre M5 …s89y. Source : m3/gf-profil-38-l6-1113-wip @97460a1211 (écrit par M3.gf38, posé tel quel).
-# Base des numéros : candidat gel 39 e0744362ca. On REMPLACE la ligne entière, on n'insère jamais. 10 lignes : App.jsx 8, roles.js 2.
-# Prouvé en local : fusion --no-ff de @97460a1211 sur le candidat, sans conflit ; App.jsx 22520, styles.js 21440, roles.js 1901 ; bancs gf38 29/29 verts (sur @e4e81dda84, à rejouer au gel définitif). Interrupteurs : gf:profil_v2, ui:toast_rueckgaengig (AUS).
+# T41 · GF-04 (gf38 L6 : menu GF sous gf:profil_v2 ; les 4 écrans GF en onglets de gfcockpit, décision M4 …44fl) — lignes de src/legacy/App.jsx, src/lib/roles.js
+# Déposé par M2.a2-durch (couloir C1a). Source : m3/gf-profil-38-l6-1113-wip @97460a1211, réécrite le 14.11 : roles.js l.223 RETIRÉE (DISPO_ALLOW intact) ; App.jsx : 3 lignes au lieu de 8 (NAVG lu tel quel partout ailleurs) ; reste de l'item sur m5/t41-c1a-gf04-1114.
+# Base des numéros : tête du gel 39 2e374e8ba3. On REMPLACE la ligne entière, on n'insère jamais.
+# 4 lignes.
 
 ## ligne 28 — GF-04
 FICHIER: src/legacy/App.jsx
 LIGNE: 28
 ANCIENNE: import { weltFuerKoordination } from "../modules/koordination/sichten.js";import { toastRueckgaengigAn, RUECKGAENGIG_MS } from "../modules/rueckgaengig/angebot.js"; import { meldeWieder } from "../modules/rueckgaengig/wiederMelden.js"; import { rueckgaengigGesperrt } from "../modules/rueckgaengig/monatGarde.js";   // T29 12.11 : interrupteur read_from["ui:toast_rueckgaengig"], AUS par défaut (import posé sur une ligne existante — App.jsx est cité par numéro de ligne)
-NOUVELLE: import { weltFuerKoordination } from "../modules/koordination/sichten.js"; import { gfNav, gfNavAlle, GF_NAV_ANSICHTEN } from "../modules/koordination/gfKontrolle.js";import { toastRueckgaengigAn, RUECKGAENGIG_MS } from "../modules/rueckgaengig/angebot.js"; import { meldeWieder } from "../modules/rueckgaengig/wiederMelden.js"; import { rueckgaengigGesperrt } from "../modules/rueckgaengig/monatGarde.js";   // T29 12.11 : interrupteur read_from["ui:toast_rueckgaengig"], AUS par défaut (import posé sur une ligne existante — App.jsx est cité par numéro de ligne)
+NOUVELLE: import { weltFuerKoordination } from "../modules/koordination/sichten.js"; import { gfMenuGruppe } from "../modules/koordination/gfKontrolle.js";import { toastRueckgaengigAn, RUECKGAENGIG_MS } from "../modules/rueckgaengig/angebot.js"; import { meldeWieder } from "../modules/rueckgaengig/wiederMelden.js"; import { rueckgaengigGesperrt } from "../modules/rueckgaengig/monatGarde.js";   // T29 12.11 : interrupteur read_from["ui:toast_rueckgaengig"], AUS par défaut (import posé sur une ligne existante — App.jsx est cité par numéro de ligne)
 
 ## ligne 4040 — GF-04
 FICHIER: src/legacy/App.jsx
 LIGNE: 4040
 ANCIENNE:   const NAV=NAVG.map(([grp,items])=>[grp,(grp==="SMART"&&kastenKarte()["smart.radar_lage"]==="ein"?[...items,["auditmappe","Audit-Probe",I.check]]:items).filter(it=>allow.includes(it[0]))]).filter(g=>g[1].length);   // SMART CH6 (12.11, M2.smart-f2) : V5 §15 r.2 — l'Audit-Probe entre au groupe SMART (sans quitter QUALITÄT) quand smart.radar_lage est EIN ; AUS : le menu d'hier
-NOUVELLE:   const NAV=gfNav(drole,NAVG,I).map(([grp,items])=>[grp,(grp==="SMART"&&kastenKarte()["smart.radar_lage"]==="ein"?[...items,["auditmappe","Audit-Probe",I.check]]:items).filter(it=>allow.includes(it[0]))]).filter(g=>g[1].length);   // SMART CH6 (12.11, M2.smart-f2) : V5 §15 r.2 — l'Audit-Probe entre au groupe SMART (sans quitter QUALITÄT) quand smart.radar_lage est EIN ; AUS : le menu d'hier
+NOUVELLE:   const NAV=NAVG.map(([grp,items])=>[grp,gfMenuGruppe(drole,grp,(grp==="SMART"&&kastenKarte()["smart.radar_lage"]==="ein"?[...items,["auditmappe","Audit-Probe",I.check]]:items),I).filter(it=>allow.includes(it[0]))]).filter(g=>g[1].length);   /* GF-04 gf38 L6 : sous gf:profil_v2 "an", le menu de la chefin = le cockpit GF (4 onglets), PLANUNG, KOMMUNIKATION, UNTERKUNFT & FAHRTEN ; AUS : items lui-même */   // SMART CH6 (12.11, M2.smart-f2) : V5 §15 r.2 — l'Audit-Probe entre au groupe SMART (sans quitter QUALITÄT) quand smart.radar_lage est EIN ; AUS : le menu d'hier
 
-## ligne 4168 — GF-04
+## ligne 6102 — GF-04
 FICHIER: src/legacy/App.jsx
-LIGNE: 4168
-ANCIENNE:   const[openGrp,setOpenGrp]=useState(()=>{const v=startAnsicht(drole);return (NAVG.find(g=>g[1].some(it=>it[0]===v))||NAVG[0]||["",[]])[0];});
-NOUVELLE:   const[openGrp,setOpenGrp]=useState(()=>{const v=startAnsicht(drole);return (gfNav(drole,NAVG,I).find(g=>g[1].some(it=>it[0]===v))||gfNav(drole,NAVG,I)[0]||["",[]])[0];});
-
-## ligne 4271 — GF-04
-FICHIER: src/legacy/App.jsx
-LIGNE: 4271
-ANCIENNE:     setOpenGrp((NAVG.find(g=>g[1].some(it=>it[0]===d))||NAVG[0]||["",[]])[0]);}
-NOUVELLE:     setOpenGrp((gfNav(drole,NAVG,I).find(g=>g[1].some(it=>it[0]===d))||gfNav(drole,NAVG,I)[0]||["",[]])[0]);}
-
-## ligne 4635 — GF-04
-FICHIER: src/legacy/App.jsx
-LIGNE: 4635
-ANCIENNE:   const label=NAVG.flatMap(g=>g[1]).find(n=>n[0]===view)?.[1]||"";
-NOUVELLE:   const label=gfNavAlle(drole,NAVG,I).flatMap(g=>g[1]).find(n=>n[0]===view)?.[1]||"";
-
-## ligne 4698 — GF-04
-FICHIER: src/legacy/App.jsx
-LIGNE: 4698
-ANCIENNE:     const nom=NAVG.flatMap(g=>g[1]).find(n=>n[0]===v)?.[1]||null;   /* P019-F6 : une vue que le menu ne connaît pas n a pas de nom — ce n est pas un refus de profil */
-NOUVELLE:     const nom=gfNavAlle(drole,NAVG,I).flatMap(g=>g[1]).find(n=>n[0]===v)?.[1]||null;   /* P019-F6 : une vue que le menu ne connaît pas n a pas de nom — ce n est pas un refus de profil */
-
-## ligne 4981 — GF-04
-FICHIER: src/legacy/App.jsx
-LIGNE: 4981
-ANCIENNE:   const navFaden=fadenBauen({navg:NAVG,view,
-NOUVELLE:   const navFaden=fadenBauen({navg:gfNavAlle(drole,NAVG,I),view,
-
-## ligne 6101 — GF-04
-FICHIER: src/legacy/App.jsx
-LIGNE: 6101
-ANCIENNE:         {["gfcockpit","berichte","entscheidungen"].includes(view)&&
-NOUVELLE:         {["gfcockpit","berichte","entscheidungen",...GF_NAV_ANSICHTEN].includes(view)&&
-
-## ligne 223 — GF-04
-FICHIER: src/lib/roles.js
-LIGNE: 223
-ANCIENNE:  chefin:["datencenter","dokumentation","abweichungen","qmcockpit","unterkunft","fahrgemeinschaft","gfcockpit","berichte","cockpit","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","lohn","lohnmonat","loehne","speicher","verlauf","projekte","stamm","dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch","notation","todos","konto","showroom","entscheidungen","assistent","lage","auditmappe"],
-NOUVELLE:  chefin:["datencenter","dokumentation","abweichungen","qmcockpit","unterkunft","fahrgemeinschaft","gfcockpit","berichte","cockpit","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","lohn","lohnmonat","loehne","speicher","verlauf","projekte","stamm","dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch","notation","todos","konto","showroom","entscheidungen","assistent","lage","auditmappe","gfaufgaben","gfkontrolle","gfsteuerung"],   /* gf38 L6 (13.11, OUI M4) : +3 vues GF (Aufgabenblick, Abteilungen im Blick, Steuerung & Leitlinien) — AUS : hors menu, et GfCockpit les rend comme gfcockpit ; rien retiré */
+LIGNE: 6102
+ANCIENNE:           <GfCockpit view={view} toast={props.toast} akteur={drole} person={akteurPerson(verlaufAkteur())||""}
+NOUVELLE:           <GfCockpit view={view} gfReiter toast={props.toast} akteur={drole} person={akteurPerson(verlaufAkteur())||""}
 
 ## ligne 670 — GF-04
 FICHIER: src/lib/roles.js
 LIGNE: 670
 ANCIENNE:   const menu=ansichtenVon(drole);   /* K3-FIX-W1M-RECHTE · 30.10.2026 (Audit 20-M1) : l'accueil se choisit dans le menu VIVANT (role_permissions) — un écran retiré n'est plus jamais l'accueil ; sans table, le menu est la liste du code, et rien ne change */if(menu.includes(LAGE_ANSICHT))return LAGE_ANSICHT;
-NOUVELLE:   const menu=ansichtenVon(drole);   /* K3-FIX-W1M-RECHTE · 30.10.2026 (Audit 20-M1) : l'accueil se choisit dans le menu VIVANT (role_permissions) — un écran retiré n'est plus jamais l'accueil ; sans table, le menu est la liste du code, et rien ne change */if(drole==="chefin"&&menu.includes("gfaufgaben")&&(()=>{try{const k=SCHALTER_KARTE?SCHALTER_KARTE():null;return !!k&&k["gf:profil_v2"]==="an";}catch{return false;}})())return "gfaufgaben"; /* gf38 L6 (13.11) : read_from["gf:profil_v2"]="an" — la GF atterrit sur son Aufgabenblick (la Lage sort de son menu) ; AUS : la règle de la Lage, inchangée */if(menu.includes(LAGE_ANSICHT))return LAGE_ANSICHT;
+NOUVELLE:   const menu=ansichtenVon(drole);   /* K3-FIX-W1M-RECHTE · 30.10.2026 (Audit 20-M1) : l'accueil se choisit dans le menu VIVANT (role_permissions) — un écran retiré n'est plus jamais l'accueil ; sans table, le menu est la liste du code, et rien ne change */if(drole==="chefin"&&menu.includes("gfcockpit")&&(()=>{try{const k=SCHALTER_KARTE?SCHALTER_KARTE():null;return !!k&&k["gf:profil_v2"]==="an";}catch{return false;}})())return "gfcockpit"; /* gf38 L6 (13.11 ; onglets, décision M4 14.11) : read_from["gf:profil_v2"]="an" — la GF atterrit sur son cockpit, onglet Aufgabenblick (la Lage sort de son menu) ; AUS : la règle de la Lage, inchangée */if(menu.includes(LAGE_ANSICHT))return LAGE_ANSICHT;
