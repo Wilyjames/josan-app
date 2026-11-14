@@ -612,3 +612,11 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - JETONS.md l.36 : chemin MaPlan.jsx corrigé (src/modules/ma/MaPlan.jsx).
 - FZ-06 : ASM-40 m'attribue un quatre yeux sur le comportement (« tu l'as vérifié »). C'est FAUX : j'ai vérifié seulement la base, l'attribution et les fichiers. Un changement de comportement sans interrupteur → décision M4.
 - a1-stamm-konten-404 → nav37 avec son lanceur sur bb2bd27e98 (M4 12:46Z). PORTEURS l.13 B8 complété par M4.
+
+## 12:49Z
+- 41 @bf3d9a1ad9 (gel bb2bd27e98 en squash, P60, 5C-R1) ; 42 @b3cf1661c0. 0 attribution.
+- a2-droits : t41 @221e1b6853 (fiche ma:schutz_kontoart → DROITS t41 + C6) ; t42 @fc7e71c1b4 (P47 v2, clé lohn:teamleiter_lesen = « an »). ASM-41-42 remplace la ligne v1 du 42 (e491d6e4a8).
+- A12 : NE PAS POSER, couvert par la mesure d'A.mig (a12-matrice-b4 ; ORDRE-SQL « 433700 libérée »). DÉCIDÉ.
+- Option « A11 sème ansicht.* du Teamleiter » → M4 (reco CTRL : non).
+- t36/e1-maplan rouge au 41 = gel e1 ×2 (M5, m5/t39-e1-1114).
+- nav37 P09 Nachweis + Büro : 0 défaut.
