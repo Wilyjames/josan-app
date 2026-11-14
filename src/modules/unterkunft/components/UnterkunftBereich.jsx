@@ -111,7 +111,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   // dans la clé des décisions, et rejoignent les cas tirés du plan.
   const qKand = useQuery({ queryKey: UK_ENTSCHEIDUNG_ROH_QK, select: ukKandidatenAus,   // UK-08 : une seule lecture de la clé, partagée avec l'onglet et le veilleur
     queryFn: () => unterkunftEntscheidungRepository.beides() });
-  const kandidaten = useMemo(() => (qKand.data || []).filter((k) => k && !k.entfernt), [qKand.data]);
+  const kandidaten = useMemo(() => ukKandidatenAus(qKand.data).filter((k) => k && !k.entfernt), [qKand.data]);   // 14.11 : l'extracteur AUSSI ici — `select` ne tourne pas partout
 
   // ============================================================
   //  05.09.2026, ronde PREMIUM — LE VIDE QUI RESSEMBLAIT À UN FAIT.
@@ -309,7 +309,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
         </div>}
 
       {seg === "postfach" && ukPostfachAn(readFromKarte()) && <UnterkunftPostfach qZahlungen={qZa} qVertraege={qV} qEntscheidungen={qEnt} unterkuenfte={unterkuenfte} onSeg={setSeg} />/* M2.reste-non-fait : Wortlaut 525, AUS postfach:unterkunft */}{ukProblemFallAn() && <UkProbleme toast={toast} akteur={akteur} drole={drole} schreibRechte={ukRechte} />}{/* M1.ba-01 12.11 : signalements MA (interrupteur unterkunft:meldung_status) */}{alleGeladen && seg === "entscheidung" &&
-        <UnterkunftEntscheidung faelle={mitElBerechtigung(faelleMitVerbund, { marken: qEl.isSuccess ? qEl.data : null, dossiers: qEnt.isSuccess ? qEnt.data : null })} unterkuenfte={unterkuenfte}
+        <UnterkunftEntscheidung faelle={mitElBerechtigung(faelleMitVerbund, { marken: qEl.isSuccess ? qEl.data : null, dossiers: qEnt.isSuccess ? ukEntscheidungenAus(qEnt.data) : null })} unterkuenfte={unterkuenfte}
           messen={messen} toast={toast} akteur={akteur} geladen={alleGeladen}
           mitarbeiterNamen={baustellenPersonal(mitarbeiter || []).map((m) => m && m.name).filter(Boolean)}
           baustellenNamen={(baustellen || []).map((b) => (typeof b === "string" ? b : b && (b.name || b.titel))).filter(Boolean)}
@@ -324,7 +324,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
           schreibRechte={ukRechte} kraftstoffWerte={kraftstoffWerte} drole={drole} />}
       {alleGeladen && seg === "uebersicht" &&
         <UnterkunftUebersicht schreibRechte={ukRechte} unterkuenfte={unterkuenfte} zuordnungen={zuordnungen}
-          vertraege={vertraege} zahlungen={zahlungen} regeln={regeln} baustellen={baustellen} sucheAufgaben={sucheSichtbarFuer(drole) && qEnt.isSuccess && Array.isArray(qEnt.data) ? planFreigaben({ entscheidungen: qEnt.data, tt, ortVon: (e) => ortDesDossiers(e, { faelle, baustellenAdr }) }).aufgaben : []}
+          vertraege={vertraege} zahlungen={zahlungen} regeln={regeln} baustellen={baustellen} sucheAufgaben={sucheSichtbarFuer(drole) && qEnt.isSuccess && ukEntscheidungenAus(qEnt.data).length ? planFreigaben({ entscheidungen: ukEntscheidungenAus(qEnt.data), tt, ortVon: (e) => ortDesDossiers(e, { faelle, baustellenAdr }) }).aufgaben : []}
           // n°316 — le garde du n°266 est chez l'APPELANT : lui seul sait si
           // ses sources ont abouti. `isSuccess` et non `!isLoading` : une
           // requête en erreur ne charge plus non plus, et rendrait un balayage

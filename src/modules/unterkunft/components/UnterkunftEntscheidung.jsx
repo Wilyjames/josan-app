@@ -1022,7 +1022,7 @@ export default function UnterkunftEntscheidung({
     queryFn: () => unterkunftEntscheidungRegelnRepository.lesen() });
   // `null` N'EST PAS `[]`. Tant que la lecture n'a pas abouti, on ne dit pas
   // « aucune décision enregistrée » : on ne dit rien.
-  const entscheidungen = qE.isSuccess && Array.isArray(qE.data) ? qE.data : null;
+  const entscheidungen = qE.isSuccess ? ukEntscheidungenAus(qE.data) : null;   // 14.11 : l'extracteur AUSSI ici — `select` ne tourne pas partout
   // WORTLAUT 273 ② : sans règle dite dans les paramètres, le Tankgeld avec
   // les valeurs de Kraftstoff. Une seule source, aucun second calcul.
   // perf 03.11 : la même règle d'un rendu à l'autre — sans cela `dossiers` se recalculait à CHAQUE rendu.
