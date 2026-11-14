@@ -111,7 +111,7 @@ Résultat : 252 lignes examinées ; **87 SANS PORTEUR** ci-dessous ; les autres 
 ## ATTRIBUTIONS (2026-11-14T11:07Z) — décision M4 11:03Z (« vaut décision M4 sauf non dans les 10 min » pour les P2 du 42)
 | item | train | porteur | raison |
 |---|---|---|---|
-| P2 B8 | 40 | M3.plan-b | M4 ; vérifie d'abord le doublon métier |
+| P2 B8 | 40 | M3.plan-b | DOUBLON PROUVÉ (2026-11-14T11:18Z) : = P3 P25 (même source m2/fix-nach-versand-client-1111 @6578e2aa0a, même clé schicht:nach_versand_streng) → COUVERT par P3 P25, m3/t40-plan-b-1114 @850c041a0b |
 | P2 C6 | 41 | M4.a2-droits | M4 ; lignes App.jsx → lignes/T41 |
 | P2 F9 | 41 | M4.VERLAUF | M4 ; lignes backup.js → lignes/T41 ; relecture a2-droits |
 | P4 SM-15 | 41 | M5 C4 (M1.allumage) | M4 (relais M4 → M5) |
