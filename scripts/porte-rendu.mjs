@@ -154,32 +154,14 @@ sagen(3, "aucun fichier à jeton, aucune migration, jamais echtzeitKarte.js", ve
 // fiche d'interrupteur NEUVE. Un banc qui EXISTE appartient à son auteur : la porte
 // ne tranche pas, elle le signale (REFUS, à lever à quatre yeux).
 const NEBEN = ["src/__tests__/**", "docs/schalter/**", "docs/**"];
-// EN ESCALIER, « NEUF » ne suffit pas (défaut trouvé le 14.11 sur le t42 de PERF).
-// Un train se bâtit sur le précédent du MÊME couloir : le banc et la fiche que ce
-// couloir a créés au train d'avant existent donc déjà dans la base, et la porte
-// refusait à leur auteur de les corriger. Avec `--gel <ref>` (le socle d'avant le
-// programme) et les `marques` du couloir, un banc ou une fiche qui (1) n'existait
-// PAS au gel et (2) porte la marque du couloir dans son chemin est traité comme
-// NEUF, même modifié : c'est le couloir qui l'a écrit. Sans `--gel`, rien ne change
-// — la porte reste stricte et le dit.
-const GEL = opt("--gel");
-const MARQUES = COUL.marques || [];
-const imGel = (f) => { try { sh("git", ["cat-file", "-e", `${GEL}:${f}`], { stdio: "pipe" }); return true; } catch { return false; } };
-/** Un banc/fiche né APRÈS le gel et marqué par ce couloir : il est à lui. */
-const eigenesNeben = (f) => !!GEL && MARQUES.length > 0 && MARQUES.some((m) => f.includes(m)) && !imGel(f);
-const draussen = [], fremd = [], erlaubt = [], eigen = [];
+const draussen = [], fremd = [], erlaubt = [];
 for (const { datei, stand } of dateien) {
   if (inZonen(datei, COUL.zones || [])) continue;
   // Une exception accordée par M4 (--ausnahme, avec sa raison) : elle n'est JAMAIS
   // tue, elle est écrite au rapport. Sans --wegen, elle ne compte pas.
   if (WEGEN && AUSNAHMEN.some((a) => datei === a || passt(datei, a))) { erlaubt.push(datei); continue; }
   if (inZonen(datei, KARTE.jeton) || inZonen(datei, KARTE.jamais) || (!migrOk && inZonen(datei, KARTE.migrations))) continue;  // déjà dit en ③
-  if (inZonen(datei, NEBEN)) {
-    if (stand === "A") continue;
-    if (eigenesNeben(datei)) { eigen.push(datei); continue; }
-    fremd.push(`${datei} (modifié, pas créé${GEL ? `, et pas né après le gel sous une marque de ${COULOIR}` : " — donne --gel <ref> si c'est ce couloir qui l'a écrit"})`);
-    continue;
-  }
+  if (inZonen(datei, NEBEN)) { if (stand === "A") continue; fremd.push(`${datei} (modifié, pas créé)`); continue; }
   draussen.push(datei);
 }
 if (COUL.prose) {
@@ -190,9 +172,8 @@ if (COUL.prose) {
   if (AUSNAHMEN.length && !WEGEN) fremd.push("une --ausnahme a été donnée SANS --wegen : elle ne compte pas");
   const schlecht = [...draussen.map((f) => `${f} (hors couloir ${COULOIR})`), ...fremd];
   const ausText = erlaubt.length ? ` · EXCEPTION ACCORDÉE pour ${erlaubt.join(", ")} — raison donnée : « ${WEGEN} »` : "";
-  const eigenText = eigen.length ? ` · banc(s)/fiche(s) de ce couloir, nés après le gel ${GEL} et modifiés par leur auteur : ${eigen.join(", ")}` : "";
   sagen(2, "les fichiers touchés sont dans le couloir", schlecht.length ? REFUS : PASSE,
-    (schlecht.length ? schlecht.join(" ; ") : `tous dans ${COULOIR} (ou banc/fiche NEUFS)`) + ausText + eigenText);
+    (schlecht.length ? schlecht.join(" ; ") : `tous dans ${COULOIR} (ou banc/fiche NEUFS)`) + ausText);
 }
 
 // ---------------------------------------------------------------------------
