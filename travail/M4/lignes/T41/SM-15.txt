@@ -1,0 +1,26 @@
+# SM-15 · train 41 · couloir C4 (M1.allumage) — bande Josan « chic », DANS le bloc consolidé.
+# Référence (NON POSÉE) : josan-band-chic @b28a616c8c. Je ne la reprends pas : elle date du 07.10, elle vise
+# l'ancien endroit (styles.js:17916) et elle réécrit une vingtaine de règles que la consolidation du 13.11 a
+# refondues depuis. La reprendre écraserait ce travail. J'écris donc le strict nécessaire, dans le bloc consolidé.
+#
+# CE QUI EST DÉJÀ FAIT, et que je ne retouche donc pas (vérifié sur le gel) :
+#   - « une ligne par phrase au bureau » : .jd-satz passe en grille 2 colonnes sous @media screen and
+#     (min-width:621px) — styles.js:18981-18986 ;
+#   - « chevron du Warum » : .jd-g[aria-expanded]::after pose le chevron « › » et le fait pivoter — l.18971-18972.
+# IL NE RESTE QUE LE FILET D'OR EN TÊTE, à la place du liseré de gauche. 3 lignes remplacées, 0 insérée.
+#
+# ATTENTION, DEUX ÉCRITURES DE .jd-band COEXISTENT, et c'est voulu : l'ancienne à l.17916 (border-left:3px) et
+# la consolidée à l.18947 (border-left:2px), qui gagne. Il ne suffit donc PAS de retirer le liseré de la seconde :
+# celui de la première reprendrait la main. La ligne 18948 redéclare pour cela border-left en bordure uniforme.
+# Le filet est posé en ::before plutôt qu'en border-top pour ne pas toucher à la boîte ; il est arrondi en haut
+# comme le cadre, ce qui évite un overflow:hidden sur .jd-band — lequel aurait pu gêner le défilement de
+# .jd-band .jd-liste (max-height déclarée l.20210 et l.20243).
+#
+# Numéros établis sur la tête du gel 39 @cad00277cf ; styles.js = 21440 lignes ; les 3 anciennes lignes sont
+# uniques dans le fichier (grep -cxF = 1 chacune). Aucun .jd-band::before n'existe encore.
+# Contrôle d'écran à demander : bande Josan (Wochenplan, MA, Lage), clair et sombre, 375 et 1280 px.
+# Format : fichier · n° · ancienne ligne exacte · nouvelle ligne
+
+src/styles.js · 18947 · .jd-band{gap:0;padding:var(--sp-3) var(--sp-4);border:1px solid var(--linie); · .jd-band{position:relative;gap:0;padding:var(--sp-3) var(--sp-4);border:1px solid var(--linie);
+src/styles.js · 18948 ·  border-left:2px solid var(--akzent);border-radius:var(--r-m);box-shadow:var(--sh-1)} ·  border-left:1px solid var(--linie);border-radius:var(--r-m);box-shadow:var(--sh-1)}.jd-band::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;border-radius:var(--r-m) var(--r-m) 0 0;background:var(--akzent)}   /* SM-15 : le filet d'or passe en tete ; le lisere de gauche redevient une bordure comme les autres. */
+src/styles.js · 18949 · .jd-band-stumm{border-left-color:var(--linie)} · .jd-band-stumm::before{background:var(--linie)}   /* SM-15 : la bande muette eteint le filet, comme elle eteignait le lisere. */
