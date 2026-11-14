@@ -273,3 +273,6 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
 - 17:07Z · Fiche FAKTEN zuruecksetzen : refaite par M5 sur le 41 @a8a77b8ead (ou plus récent), rôles gardés, AUCUN nom, seule la ligne zuruecksetzen + recalage. Dernier verrou du générateur kontrollen (gel 41).
 - 17:07Z · scripts/dispo/woche-ersetzen-tabellen.mjs (d5f7997080, couloir plan-a du 41, repris par M5) : ne doit plus écrire de sauvegardes de prod dans docs/AUTOPILOT/ et doit être classé par une garde eventlog. Correction au 41 par M5.
 - 17:07Z · P91 « déjà tenu » accepté (geste dans « Deine Woche », DESIGN PLAN 03.11 : un seul « Wochenplan bestätigen »). VW-16 déjà en prod (30ffa7dd36) : clos.
+- 17:08Z · H10 / 433760 : OUI au périmètre « inventaire » (familles app_state + index idx_scan = 0, en lignes 'offen' dans archiv.aufbewahrung_register ; aucun DELETE/DROP/GRANT). NON à pg_stat_reset() (écriture en prod, perte d'historique).
+- 17:08Z · audit-schirm-rendu (41) : (b) UnterkunftBereich se défend par ukKandidatenAus(qKand.data) (M5.C8) ; NachtragZahlung entre dans VIDE_PAR_DESSEIN, ligne datée avec sa raison (M5.C3b). Les deux au 41.
+- 17:08Z · P94 : il faut kein_recht quand il n'y a pas de profil (A2-droits-01), et non « mitarbeiter » ; catalogue par a2-droits (texte d'A.mig). Au 42.
