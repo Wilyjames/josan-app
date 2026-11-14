@@ -10,7 +10,7 @@
 //  genehmigt (filtre Tag/Woche/Monat).
 // ============================================================
 import { clean, euroTausend } from "../../lib/format.js";
-import { berlinTag, berlinTageDiff } from "../../lib/dates.js"; import { inTagenWort } from "./tageWort.js";
+import { berlinTag, berlinTageDiff } from "../../lib/dates.js"; import { inTagenWort } from "./tageWort.js"; import { kalenderDatumFehler } from "./plausibel.js"; import { fz02An } from "./fz02Schalter.js";   // FZ-02 (09-K4)
 // Réutilisation PURE du module kraftstoff (aucun cycle : kraftstoff/logic
 // n'importe que format.js). Une Fahrt provient d'une Anfrage genehmigt.
 import { periodenKey, periodenLabel, istGenehmigt, kmDerAnfrage, betragDerAnfrage, anfrageZeitpunkt } from "../kraftstoff/logic.js";
@@ -311,7 +311,7 @@ export function fahrzeugFehler(f, vorhandene = []) {
   if (x.typ !== "auto" && x.typ !== "bus") return "Fahrzeugtyp wählen";
   if (x.verbrauch != null && String(x.verbrauch) !== "" && !(+x.verbrauch > 0))
     return "Verbrauch muss größer 0 sein";
-  if (x.status != null && !FAHRZEUG_STATUS.includes(x.status)) return "Unbekannter Status";
+  if (x.status != null && !FAHRZEUG_STATUS.includes(x.status)) return "Unbekannter Status"; if (fz02An()) { const tdf = kalenderDatumFehler(x.tuevBis, "TÜV-Datum"); if (tdf) return tdf; }   // FZ-02 (09-K4) : un 30 février n'existe pas
   const ohneLeer = (k) => kennzeichenNorm(k).replace(/\s+/g, ""); const eigen = x.id && vorhandene.find((v) => v && v.id === x.id); const kzNeu = !eigen || kennzeichenNorm(eigen.kennzeichen) !== kz; if (vorhandene.some((v) => v && v.id !== x.id && (kennzeichenNorm(v.kennzeichen) === kz || (kzNeu && ohneLeer(v.kennzeichen) === ohneLeer(kz)))))   // REV-FUHRPARK 18 (P099-05) : « gg-js123 » = « GG-JS 123 » (l'espace ne distingue rien, le trait d'union si) ; une plaque INCHANGÉE n'est pas re-jugée — deux fiches anciennes restent éditables
     return "Kennzeichen bereits vergeben";
   return null;
@@ -719,7 +719,7 @@ export function kfzKostenFehler(k) {
   const x = k || {};
   if (!KFZ_KOSTEN_ART.includes(x.art)) return "Kostenart wählen";
   if (x.betrag == null || String(x.betrag) === "" || isNaN(+x.betrag)) return "Betrag ist Pflicht";
-  if (+x.betrag < 0) return "Betrag darf nicht negativ sein";
+  if (fz02An() ? !(+x.betrag > 0) : +x.betrag < 0) return +x.betrag < 0 ? "Betrag darf nicht negativ sein" : "Betrag muss größer 0 sein";   // FZ-02 (09-K4) : 0 € n'est pas une Kostenposition (AUS : comme avant)
   return null;
 }
 
