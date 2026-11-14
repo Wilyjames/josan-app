@@ -59,11 +59,11 @@
 //  jamais ouvert la période, il n'y a rien — et l'écran doit le dire, car se
 //  taire reste préférable à afficher zéro.
 // ============================================================
-import { sGet, sSet, DEMO, istTeamModus, istVerweigert } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, istTeamModus, istVerweigert, istGlobalDemo } from "../../lib/storage.js"; import { schalterAn } from "../../data/backendFlag.js";   // ST-12 (41)
 import { rechteGeladen, rechteAbonnieren, liveRollen } from "../../lib/rechteSpeicher.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
 import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
-import { sortiereRentabilitaet } from "./logic.js"; import { istKleineGruppe } from "./lohnSichtbarkeit.js"; import { nachLadefenster } from "../../lib/sentinelle.js"; import { schalterAn } from "../../data/backendFlag.js";   // AUD-D19-G1-004 · T41 P33 : interrupteur de la clôture (fin de fichier)
+import { sortiereRentabilitaet, periodenKey } from "./logic.js"; import { istKleineGruppe } from "./lohnSichtbarkeit.js"; import { nachLadefenster } from "../../lib/sentinelle.js";   // AUD-D19-G1-004 · ST-12 (41) : periodenKey, voir fin de fichier · T41 P33 : schalterAn vient de la l.62 (ST-12)
 
 export const LOHNKOSTEN_KEY = "state:lohnkosten";
 export const LOHNKOSTEN_QK = ["lohnkosten"];
@@ -360,6 +360,64 @@ export function mitLohnkosten(res, agregat) {
         kostenJeBaustelle: eur2(s.kosten) } },
     ergaenzt, fehlend, seaue,
   };
+}
+
+// ============================================================
+//  ST-12 (train 41, C2b Statistik) — LE LOHN PAR CHANTIER, CALCULÉ PAR LE SERVEUR.
+//  Interrupteur `statistik.lohnkosten_server` (fiche docs/schalter/statistik-lohnkosten-server.md).
+//  Code neuf en FIN de fichier : ce fichier est cité par numéro de ligne (gate-sweep).
+//
+//  La fonction serveur `lohnkosten_je_baustelle(p_monat text, p_demo boolean)` (SQL rédigé par M1.a3-sql,
+//  posé et numéroté par M4 ; droit `personalkosten.select`) rend, pour UN mois, une ligne par chantier :
+//  `{ baustelle, summe_ct }` (centimes, jamais une fiche, jamais un nom). Zéro ligne = « ? » : le mois n'est
+//  pas mesuré, l'écran dit « nicht gemessen » — jamais zéro. Un refus du serveur REMONTE (il ne devient
+//  pas « zéro ligne » : un refus et un mois sans données ne disent pas la même chose).
+//
+//  AUS (défaut) : la clé `state:lohnkosten` (agrégat déposé par celui qui a les taux), comme avant.
+//  EIN (« an »), en mode équipe : pour chaque MOIS regardé, l'agrégat du serveur remplace celui de la clé ;
+//  les autres périodes (semaines, année) gardent la clé. Hors mode équipe : rien ne change.
+// ============================================================
+export const LOHNKOSTEN_SERVER_SCHALTER = "statistik.lohnkosten_server";
+export function lohnkostenServerAn() { try { return schalterAn(LOHNKOSTEN_SERVER_SCHALTER) && istTeamModus(); } catch { return false; } }
+
+/** Les mois (YYYY-MM) des périodes « monat » regardées, sans doublon, triés. */
+export function serverMonate(perioden) {
+  const out = new Set();
+  for (const p of perioden || []) {
+    if (!p || p.periode !== "monat") continue;
+    const k = periodenKey(p.anker instanceof Date ? p.anker.toISOString() : p.anker, "monat");
+    if (k && /^\d{4}-(0[1-9]|1[0-2])$/.test(k)) out.add(k);
+  }
+  return [...out].sort();
+}
+
+/** Les lignes du serveur → l'agrégat d'un mois (chantier → centimes). Zéro ligne utilisable → null (« ? »). */
+export function serverZeilenAgregat(zeilen) {
+  const out = {};
+  for (const r of zeilen || []) {
+    const b = clean(r && r.baustelle);
+    const n = r && r.summe_ct != null ? Number(r.summe_ct) : NaN;
+    if (!b || !Number.isFinite(n)) continue;
+    out[b] = (out[b] || 0) + Math.round(n);
+  }
+  return Object.keys(out).length ? out : null;
+}
+
+/** La lecture des écrans : AUS → la clé ; EIN → la clé, et pour chaque mois l'agrégat du serveur à la place.
+ *  `rpc` : pour le banc (sinon le client Supabase). */
+export async function lohnkostenLaden(monate = [], { rpc = null, an = lohnkostenServerAn() } = {}) {
+  const basis = await lohnkostenRepository.liste();
+  const liste = (monate || []).filter((m) => /^\d{4}-(0[1-9]|1[0-2])$/.test(String(m || "")));
+  if (!an || !liste.length) return basis;
+  const rufe = rpc || (async (name, args) => (await import("../../supabase.js")).supabase.rpc(name, args));
+  const out = { ...basis };
+  for (const m of liste) {
+    const { data, error } = await rufe("lohnkosten_je_baustelle", { p_monat: m, p_demo: !!istGlobalDemo() });
+    if (error) throw new Error("lohnkosten_je_baustelle: " + (error.message || String(error)));
+    const ag = serverZeilenAgregat(data);
+    if (ag) out[m] = ag; else delete out[m];   // « ? » : pas d'agrégat déposé qui parlerait à la place du serveur
+  }
+  return out;
 }
 
 // ============================================================
