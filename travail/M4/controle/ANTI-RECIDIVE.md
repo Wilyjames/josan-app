@@ -22,3 +22,5 @@
 | fiche fausse | P36 « identique au candidat » | ne jamais croire une fiche : vérifier la ligne sur e0744362ca par commande avant de la déposer |
 | E59 | branche d'un train qui porte un item d'un autre train | avant chaque RENDU, comparer chaque migration et chaque item de la branche à registre/TRAIN-N.txt ; un objet d'un autre train = commit séparé sur la branche de CE train ; l'assembleuse refuse sinon |
 | E60 | déclencheur ajouté sans acte de registre (c-eventlog) | tout objet SQL neuf (déclencheur, fonction, policy) est inscrit dans le registre/manifeste dans le MÊME commit que sa migration |
+| E61 | même comportement codé par deux fenêtres (P1 P40 / P3 P66) | au moment de la réservation dans PORTEURS, CTRL cherche la phrase du plan et la branche source dans les 4 PLAN ; deux items à même source = un seul réservé, l'autre noté « couvert par » |
+| E62 | deux branches pour le même travail | une fenêtre = une branche par train ; une réécriture remplace l'ancienne (dire laquelle dans le RENDU), jamais deux branches vivantes |
