@@ -52,6 +52,8 @@ D8 (433280) et B16 (433290/295) : COUVERTS (427100, lot J 109100), aucun fichier
 | A11 (lecture seule) | 433690 | lohn:teamleiter_lesen (rejouer à l'allumage) | 239eccccb4 |
 | A12 | — (433700 libérée : mesure seule) | — | 239eccccb4 (banc) |
 | P101 partie 1 | 433745 | chat:alle_entfernen_leitung | 86de7e9d34 |
+| P49 v3 (resserré : master dispensé de l'ajout seul SEULEMENT) | 433315 | — (trg_17) | 1d96520adb (quatre yeux paiea39-r + a2-droits attendus) |
+| KS-02 (S6) | 433800 — après 433790, dernier du 42 | kraftstoff:rueckzahlung_nur_genehmigt (celui de 432930) | c81c2ed75c |
 Non écrits dans ce lot : A13 433640, E3 433660/670, 433680, E2 433750, H10 433760, 433770, L3 (voir NUMEROS).
 Déclencheurs ajoutés au 42 et comptés par c-eventlog (A21 trg_15 sur team_gruppen_nachrichten, P49 trg_17) : l'acte c-eventlog est écrit par ASM-41-42, relu par A.mig.
 Ordre de pose : 40 → 41 → 42, dans l'ordre des numéros (433610 puis 433615 aussitôt), hors-ordre déclarés seulement là où le tableau le dit.
