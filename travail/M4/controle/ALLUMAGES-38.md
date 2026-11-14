@@ -1,0 +1,24 @@
+# Allumages du train 38 avant le train 43 — liste CTRL (2026-11-14T09:50Z)
+
+Décision du propriétaire 14.11 09:49Z (DECISIONS-PROPRIETAIRE.md). Un par un, staging puis prod. Avant chacun, CTRL confirme à M4 :
+(1) captures locales nav37 AUS/EIN · 390/1440 · clair/sombre · 0 défaut ;
+(2) prérequis de PLAN-2 § 4 / PLAN-4 § 4 remplis ;
+(3) aucun autre allumage en cours.
+
+État au départ : AUCUNE capture (nav37 : bancs 2486/2494, 0 capture ; captures commandées après C1). Donc aujourd'hui, aucun n'est prêt.
+
+| ordre proposé | interrupteur | prérequis (source) | état |
+|---|---|---|---|
+| 1 | `abwesenheit:aenderung_nach_genehmigung` | absent des tables § 4 → captures seules | attend : captures nav37 |
+| 2 | `ma_wochen_index` | absent des tables § 4 → captures seules | attend : captures nav37 |
+| 3 | `uebernahme:rueckgabe_gesperrt` | absent des tables § 4 → captures seules | attend : captures nav37 |
+| 4 | `app_state.ma_schreiben_nur_regel` | absent des tables § 4 → captures seules | attend : captures nav37 |
+| 5 | `app_state.datei_waise_eng` | absent des tables § 4 → captures seules | attend : captures nav37 |
+| 6 | `app_state.fileindex_dispo_eng` | absent des tables § 4 → captures seules | attend : captures nav37 |
+| 7 | `fuhrpark:schaden_jedes_fahrzeug` | PLAN-4 § 4 rang 6 : contrôle Ereignisse, Lohnabzüge (FZ-06 ne vaut que pour bussgeld) | attend : captures nav37 (Ereignisse, Lohnabzüge) |
+| 8 | `fuhrpark:schaden_nur_eigenes_fahrzeug` | idem rang 6 ; après schaden_jedes_fahrzeug | attend : captures nav37 + n°7 allumé |
+| 9 | `planung:archivierte_woche_gesperrt` | PLAN-3 P41 (train 41, C-PLAN) : la semaine archivée revient encore par plan:index / copie KV côté client tant que P41 n'est pas en prod | attend : captures + **P41 en prod (41) — à confirmer par M4** |
+| 10 | `fuhrpark:fuehrerschein_tl_el` | PLAN-2 § 4 rang 8 : A8 (41) et A9 (42, M5 Fuhrpark) en prod | attend : captures + A8 + A9 en prod |
+| après | `fuhrpark:fahrzeug_notiz_eng` | 403 sous EIN (banc 9/11) | attend : correctif M5 C6a (train 40) + captures |
+
+Ordre : les 6 sans prérequis d'abord (écran le plus simple en premier), puis Fuhrpark Schaden (7 → 8), puis ceux qui attendent un item d'un train.
