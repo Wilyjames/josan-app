@@ -162,3 +162,36 @@ zuschlagBasisAb, zuschlagRegelnAb, pauseZuschlagAb, pausenregelAb, vmaAb, feiert
 7. **Bundesland :** Hessen est en dur pour les fériés des années hors 2026.
 8. **Interrupteurs :** onze interrupteurs `lohn:*` en app_config n'ont aucun écran (droit config.write). VITE_LOHN_REVUE_LIB est une variable de build, pas un réglage.
 9. **Constantes LN-OPT en dur :** NZ_MAX_6H, FZ_GANZE_SCHICHT, WERKSTUDENT_OHNE_ZULAGEN, MINIJOB_REST_INS_AZK, AUSSENDIENST_MARKIERUNG. Ce sont les plus simples à ouvrir, en versions datées et derrière une clé AUS.
+
+## §E4 · Script de lecture seule (travail/M4.r-paie-39/E4-lecture-prod.sql)
+
+Joué par M4 seul, sur la prod, dans une transaction READ ONLY terminée par ROLLBACK. Il produit deux fichiers PRIVÉS :
+- e4-detail.txt (noms et taux, hors bus) :
+  - A. un tableau par personne active (Vertragsart, Urlaubstage, Grundlohn de l'app et de la table, Zusätze propres, mois avec document / Freigabe / abgerechnet sur 12 mois), à poser à côté des Lohnnachweise ;
+  - B. les écarts ligne par ligne.
+- e4-comptes.txt (comptes seulement, peut aller sur le bus).
+
+Codes des écarts : chacun dit le PARAMÈTRE en cause. Le réalignement se fait par les écrans, jamais par SQL.
+
+| code | paramètre | ce que ça veut dire | écran pour réaligner |
+|---|---|---|---|
+| E4-01 | Grundlohn absent | personne active sans aucun taux : l'app paie 0 | StundensatzMatrix / KonditionenGueltigAb |
+| E4-02 | Grundlohn app ≠ table | le blob (state:lohnsaetze) et la table lohn_stundensaetze ne disent pas le même taux | idem (réenregistrer le taux daté) |
+| E4-03 | Grundlohn d'un seul côté | taux dans l'app seulement, ou dans la table seulement | idem |
+| E4-04 | Vertragsart absente | pas de contrat : Urlaub/Krank/AZK prennent le cas « sans contrat » | Stammdaten (vertragWechsel) |
+| E4-05 | Vertragsart inconnue | id hors du catalogue vertrag.js:21-30 | Stammdaten |
+| E4-06 | Urlaubstage = défaut | pas de droit annuel propre : 24 / 12 / aucun selon le contrat | Stammdaten (urlaubTage) |
+| E4-07 | Krank non payé (défaut) | non-Vollzeit sans case absenzRegeln : Krank NON payé | Lohn › Konditionen (grille) |
+| E4-08 | Contrat ohne Zuschläge | contrat *_oz : aucun Zuschlag calculé | Stammdaten (contrat) |
+| E4-09 | Document sans Freigabe | une Lohnabrechnung est déposée, mais le mois n'est pas libéré | Lohn › Freigabe |
+| E4-10 | Freigabe sans document | mois libéré sans document déposé | Lohn › Abrechnungen |
+| E4-11 | Abgerechnet sans Freigabe | mois marqué abgerechnet sans Freigabe | Lohn › Abschluss |
+| E4-12 | Funktionszusatz app ≠ table | barème global d'une fonction divergent | KonditionenGueltigAb |
+| E4-13 | Zuschlag-Regel app ≠ table | %, aktiv ou gültig ab divergent (FZ 125/100 en premier) | ZuschlagSaetze |
+| E4-14 | Stichtag posé (sd.*Ab) | une date d'effet est réglée à la main (aucun écran) | — (à décider : inventaire §3.2) |
+| E4-15 | minijobGrenze réglée | la Grenze diffère du défaut du code | — (aucun écran : §3.3) |
+
+Essai : PGlite, toutes les migrations du dépôt, données INVENTÉES (5 personnes fictives), sous piège (0 sortie). Chaque code se déclenche sur son cas posé (19 lignes), la personne archivée est exclue, et une écriture est refusée en read only.
+Limites :
+- le script ne lit pas le CONTENU des documents déposés (ce sont des fichiers). La comparaison chiffre par chiffre avec les Lohnnachweise se fait à la main, sur le tableau A ;
+- `austritt` passé ou `archiviert` = non actif.
