@@ -155,3 +155,8 @@
 - PROPRIÉTAIRE : prod lente après le 40 (M4 dj8b). Mesure sans login : 4,2 s puis 1,3 s → lenteur après connexion. Pas de profil de test. PERF mesure 40 vs fd7fe7b181 (hcys, avant 23:20Z).
 - Retour front PRÉPARÉ sans geste : wrangler rollback a1a19fc8 (19:28Z) ou worktree /home/user/r39 @fd7fe7b181. Migrations 40 additives.
 - Hotfix : socle-reseau @18a7cf0c35, ajouts hnmj transmis ; migration A.mig à décider par M4.
+
+## 23:00Z (date -u 22:59:52Z)
+- PERF pzjn : cause f820bc97a4 (archivierteWochen en série). Lecture prod : woche_archivieren = an (CTRL f2mu se trompait), 0 semaine archivée.
+- Remède 1 (clé → aus) prêt, attend phrase propriétaire + FEU M4 + verrou. Remède 2 retour front prêt. Bissection depuis le 39 chez PERF (0jrt) avant 23:30Z.
+- Erreur E74 de mon RENDU hpf2 (22:59Z écrit pour 22:54Z) corrigée auprès de M4.
