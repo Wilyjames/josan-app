@@ -131,6 +131,7 @@ export const SONDERRECHTE = Object.freeze([
     ["sonder.vorschlaege_alle", "Koordination", "Vorschläge aller Abteilungen sehen", "Sieht die Aufgaben-Vorschläge aller Abteilungen.", ["master", "chefin", "teamleiter"]],
     ["sonder.postfach_ln", "Leistungsnachweise", "Baustellen-Postfach: LN ablegen", "Legt Leistungsnachweise ins Baustellen-Postfach.", ["master", "chefin", "teamleiter", "lnb"]],
     ["sonder.postfach_rechnung", "Leistungsnachweise", "Baustellen-Postfach: Rechnung ablegen", "Legt Rechnungen ins Baustellen-Postfach.", ["master", "chefin", "teamleiter", "lnb"]],
+    ["ln.sakra_aendern", "Leistungsnachweise", "Sakra: Leistungsnachweis der eigenen Baustelle ändern", "Der Sakra ändert den digitalen Leistungsnachweis seiner Baustelle (Zeiten, Personen, Material, Bemerkungen), solange der Kunde nicht unterschrieben und der LN-Manager ihn nicht angenommen hat. Jede Änderung wird eine neue Fassung; die alte bleibt erhalten.", ["mitarbeiter"]],   // 14.11.2026 · P94 (C-LN) : texte et standard = 20261113433490 (A.mig, aucun semis de role_permissions) ; lecteur lib/dokument/sakraAendern.js
     ["sonder.postfach_tankbeleg", "Kraftstoff", "Baustellen-Postfach: Tankbeleg ablegen", "Legt Tankbelege ins Baustellen-Postfach.", ["master", "chefin", "teamleiter", "kraftstoff", "lnb"]],
     ["sonder.postfach_foto", "Planung", "Baustellen-Postfach: Foto hochladen", "Lädt Baustellenfotos ins Baustellen-Postfach.", ["master", "chefin", "teamleiter", "einsatzleiter"]],
     ["sonder.antraege_alle_sehen", "Kommunikation", "Alle Anträge sehen", "Sieht alle Anträge (Tausch, Vorschuss …), auch ohne sie entscheiden zu dürfen.", ["verwaltung", "einsatzleiter", "lohn", "chefin", "teamleiter", "master"]],
@@ -172,6 +173,7 @@ export const SONDERRECHTE = Object.freeze([
 // rötet, wenn die Liste nicht mehr stimmt. Alle anderen Sonderrechte wirken
 // nur im Bildschirm: ein Entzug blendet aus, der Server lehnt nicht ab.
 export const SERVER_GEPRUEFT = Object.freeze([
+  "ln.sakra_aendern",   // P94 : jugé par ln_sakra_fassung_grund (20261113433490)
   "rechte.write", "sonder.vollzugriff", "mitarbeiter.write", "sonder.mitarbeiter_einladen", "sonder.arbzg_ausnahme", "sonder.arbzg_regelung",
   "sonder.fuehrerschein_pflegen", "sonder.zeit_abrechnen", "lohn.zuschlaege_bearbeiten", "sonder.papierkorb_lesen", "sonder.lohnsperren_baustelle",   // DROITS-FUITES B2 : planbar_medizinisch_berechtigt
   "baustellen.adresse_bearbeiten", "sonder.baustelle_ueberall_loeschen", "sonder.werksreset",   // S1 (20261103180000 ③ + 180290 EIN) : app_state_schreibmatrix_ergaenzung (kaskade_journal, admin_reset_audit, backup:*)
