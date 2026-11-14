@@ -6,6 +6,16 @@
  "eintraege": [
   {
    "quelle": "read_from",
+   "cle": "ma:startpunkt_meldung",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/ma.startpunkt_meldung.md",
+   "migration": null,
+   "bemerkung": "QCM B9 (P3 P60 = P1 P45, train 41, M3.ma-a) — le point de départ changé par le salarié se dit à Kraftstoff et à la Dispo. Clé CLIENT, aucune migration. AUS = le Startpunkt s'enregistre comme aujourd'hui, sans avis."
+  },
+  {
+   "quelle": "read_from",
    "cle": "ma:heute_karte",
    "prod": null,
    "staging": null,
