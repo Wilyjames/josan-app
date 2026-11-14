@@ -1208,3 +1208,8 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - Piste M4 archivKvSperre (planung.js) : INACTIVE tant que read_from["planung:woche_archivieren"] n'est pas « an » (wocheArchivAn → false → aucune requête) ; cette clé n'a jamais été allumée (absente d'ALLUMAGES et de VERROU). Idem netzTot.js (clé start_wache_netz_tot AUS). → Piste peu probable ; à confirmer par PERF.
 - RETOUR DU FRONT à fd7fe7b181 : COMPATIBLE (contrôle par commande) — les révocations des 14 migrations portent sur des fonctions neuves ou non appelées par le front 39 (s2_aufbewahrung_purgen : seulement dans un inventaire de test) ; les triggers neufs (app_state buero_ueberlappung, zuweisungen d8, schicht_zeilen arbzg) restent côté serveur, communs aux deux fronts.
 - Hotfix abgerechnet : socle-reseau @18a7cf0c35 (client fait, 7 commits, E64 0) ; ajouts M4 0k6g (abMaId, textes « wie gemeldet », 3 cas) ; migration serveur à décider ; PASSE APRÈS la lenteur.
+
+## 2026-11-14T23:09:56Z — passe 23:09Z (M6.CTRL)
+- Verrou woche_archivieren → aus tenu ; geste M6 pas encore rendu (lenteur-40/ : lectures prod seulement).
+- PERF bissection (wvv2) : 39 sans régression client mesurable ; seule régression = 40 f820bc97a4 (+650 ms). « Lent depuis le 39 » à chercher côté prod (volumes 71 Mo, pg_stat_statements, clés allumées, verrou d'auth au téléphone) → lectures M6.
+- Hotfix @613c0fcc28 : IDs = abMaId (banc 3 cas rouge→vert 12/12). « wie gemeldet » du Wochenplan (App.jsx l.10836, l.16094) : HORS, à noter pour ABGERECHNET-PARTOUT (APRES-43).
