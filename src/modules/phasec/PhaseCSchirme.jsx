@@ -337,6 +337,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
    *  Sans A-Nummer choisie il n'y a rien à engendrer : la clause veut une
    *  Checkliste par A-Nummer, et en deviner une serait fabriquer un fait. */
   const checklisteMitAkte = async (g, nummer, sag) => {
+    if (await (await import("../../lib/dokument/planFolger.js")).planFolgerAufKommando()) return;   // P3 P74 (T41, reprise de m2/hotfix-ln-zeitraum-1111) : interrupteur ln:auf_kommando EIN — la Checkliste naît du bouton, pas de l'Akte ; AUS = écran d'hier. Ligne posée par C-LN-a, accord écrit de C-QM (…093426Z-rufy).
     if (!g || !gewaehlteAnr) return;
     const nr = clean(gewaehlteAnr).toLowerCase();
     const kaesten = new Set(checklistenKaesten);

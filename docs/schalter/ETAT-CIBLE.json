@@ -1370,22 +1370,6 @@
    "staging": false,
    "fiche": "docs/schalter/koordination-aufgaben-garde.md",
    "migration": "20261113432920_t1_koord_aufgaben_garde.sql"
-  },
-  {
-   "quelle": "read_from",
-   "cle": "ln:kompass_nur_gelesen",
-   "prod": null,
-   "staging": null,
-   "fiche": "docs/schalter/ln-kompass-nur-gelesen.md",
-   "migration": null
-  },
-  {
-   "quelle": "read_from",
-   "cle": "ln:rechnung_rueckweg",
-   "prod": null,
-   "staging": null,
-   "fiche": "docs/schalter/ln-rechnung-rueckweg.md",
-   "migration": null
   }
  ]
 }
