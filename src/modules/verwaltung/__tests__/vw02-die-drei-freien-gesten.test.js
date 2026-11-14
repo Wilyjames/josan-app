@@ -9,9 +9,13 @@
 //     registre. AUS : la copie masquée repart telle quelle (le vrai nom est
 //     perdu, c'est le défaut d'aujourd'hui). AN : le vrai nom revient et le
 //     drapeau « maskiert » part.
-//   ② AV-16 — le bouton « × » des Stammdaten suit la PORTE de la cascade
-//     (domaine verwaltung), pas le droit d'écriture sur les Stammdaten :
-//     fermé au Teamleiter. AUS : l'écran garde la valeur qu'il calculait.
+//   ② AV-16 — DÉJÀ POSÉ DANS LE GEL, par un ordre POSTÉRIEUR à l'audit M2
+//     (019-F1/F2 + K3-FIX-BEISEITE, 29-30.10.2026) : le « × » des Stammdaten
+//     est `disabled={!maDarf||!personalaktenDarf}` avec
+//     `personalaktenDarf = darfSchreiben("verwaltung", …)`, c'est-à-dire la
+//     porte elle-même. Rien n'est reposé ici — deux juges pour un geste, c'est
+//     précisément le défaut qu'AV-16 dénonce. Ce banc se contente de TENIR
+//     l'acquis : si quelqu'un rouvre le bouton au Teamleiter, il devient rouge.
 //   ③ AV-22 — une pièce Pflicht passée à « geprueft » sonne chez
 //     l'Einsatzleitung ET chez le Lohn, sans jamais nommer le type
 //     (Art. 9 DSGVO). AUS : aucune cloche neuve.
@@ -32,7 +36,6 @@ const alles = (an) => {
   for (const k of Object.keys(SCHALTER)) delete SCHALTER[k];
   if (!an) return;
   SCHALTER["verwaltung:medizin_name_bewahren"] = "an";
-  SCHALTER["verwaltung:entfernen_tor_folgt_recht"] = "an";
   SCHALTER["verwaltung:pflicht_freigabe_glocke"] = "an";
   SCHALTER["verwaltung:ablauf_j7_hoch"] = "an";
 };
@@ -78,31 +81,26 @@ describe("① AV-08 : le nom masqué ne repart pas dans le registre", () => {
 });
 
 // ---------------------------------------------------------------- ② AV-16
-describe("② AV-16 : le bouton « × » suit la porte, fermée au Teamleiter", () => {
-  // Porte standard du domaine « verwaltung » : master, chefin, verwaltung.
-  // Le Teamleiter n'y est pas — c'est tout le défaut d'AV-16.
-  const RECHTE = null;
-
-  it("AN : la Verwaltung passe, le Teamleiter non", async () => {
-    alles(true);
-    const { darfMitarbeiterEntfernen } = await import("../mitarbeiterEntfernenDarf.js");
-    expect(darfMitarbeiterEntfernen("verwaltung", RECHTE)).toBe(true);
-    expect(darfMitarbeiterEntfernen("teamleiter", RECHTE)).toBe(false);
-    expect(darfMitarbeiterEntfernen("", RECHTE)).toBe(false);
-    expect(darfMitarbeiterEntfernen(null, RECHTE)).toBe(false);
+describe("② AV-16 : la porte du retrait est DÉJÀ la bonne — on tient l'acquis", () => {
+  it("le juge du retrait est darfSchreiben(verwaltung) : Verwaltung oui, Teamleiter non", async () => {
+    const { darfPersonalakte } = await import("../../stammdaten/stammSchirm.js");
+    expect(darfPersonalakte("verwaltung")).toBe(true);
+    expect(darfPersonalakte("chefin")).toBe(true);
+    expect(darfPersonalakte("teamleiter")).toBe(false);
   });
 
-  it("AUS : l'écran garde EXACTEMENT la valeur qu'il calculait déjà", async () => {
-    const { entfernenKnopfSichtbar } = await import("../mitarbeiterEntfernenDarf.js");
-    expect(entfernenKnopfSichtbar("teamleiter", true, RECHTE)).toBe(true);
-    expect(entfernenKnopfSichtbar("verwaltung", false, RECHTE)).toBe(false);
+  it("le bouton « × » lit bien ce juge, et pas seulement mitarbeiter.write", async () => {
+    const fs = await import("node:fs");
+    const src = fs.readFileSync(new URL("../../stammdaten/StammdatenSchirm.jsx", import.meta.url), "utf8");
+    const zeile = src.split("\n").find((l) => l.includes('data-anker="verwaltung-stamm-mitarbeiter-entfernen"'));
+    expect(zeile, "la ligne du bouton « × » des Stammdaten").toBeTruthy();
+    expect(zeile).toContain("!personalaktenDarf");
+    expect(src).toContain('const personalaktenDarf=darfSchreiben("verwaltung",drole,schreibRechte)');
   });
 
-  it("AN : l'écran suit la porte et ferme le Teamleiter", async () => {
-    alles(true);
-    const { entfernenKnopfSichtbar } = await import("../mitarbeiterEntfernenDarf.js");
-    expect(entfernenKnopfSichtbar("teamleiter", true, RECHTE)).toBe(false);
-    expect(entfernenKnopfSichtbar("verwaltung", false, RECHTE)).toBe(true);
+  it("stammGruppeDarf(mitarbeiter) SEUL laisserait passer le Teamleiter — d'où la seconde garde", async () => {
+    const { stammGruppeDarf } = await import("../../../lib/roles.js");
+    expect(stammGruppeDarf("mitarbeiter", "teamleiter")).toBe(true);
   });
 });
 
