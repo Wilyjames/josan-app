@@ -12,6 +12,8 @@ import { verlaufListe } from "../../../lib/verlauf.js";
 import { verwaltungRepository, VERWALTUNG_KEY } from "../repository.js";
 import { luSchalterSetzen, LU_SCHALTER } from "../../abwesenheit/luSchalter.js";
 import { urlaubOpId, urlaubOpWahl, urlaubOpJeton } from "../urlaubOp.js";
+import { urlaubAnspruchAusFiche, URLAUB_SAISIE_FEST_SCHALTER } from "../urlaubSaisieFest.js";
+import { _readFromFuerBank } from "../../../data/backendFlag.js";
 
 const MA = "p43-ma";
 const QUI = "Verwaltung";
@@ -200,5 +202,18 @@ describe("P1 P43 v2 · AN — un jeton par envoi (4 yeux paie)", () => {
     const src = readFileSync(new URL("../components/VerwaltungBereich.jsx", import.meta.url), "utf8");
     expect(src).toContain("...(luAn(LU_SCHALTER.OP_ID_EINMAL) ? { opId: urlaubOpJeton() } : {})");
     expect(src).toContain('if (erg && erg.schonGetan) { toast && toast(tt("Bereits gebucht — nichts geändert"), "warn");');
+  });
+});
+
+describe("P1 P43 v2 · AN — la saisie de la fiche (urlaubAnspruchAusFiche) porte aussi son jeton", () => {
+  beforeEach(() => { luSchalterSetzen(K, true); _readFromFuerBank({ [URLAUB_SAISIE_FEST_SCHALTER]: "ein" }); });
+  afterEach(() => { luSchalterSetzen(K, null); _readFromFuerBank(null); });
+  it("fiche 25 → 26 → 25 → 26 : chaque saisie s'applique, le droit finit à 26", async () => {
+    for (const t of [25, 26, 25, 26]) {
+      const r = await urlaubAnspruchAusFiche(MA, t, QUI);
+      expect(r && r.schonGetan, `saisie ${t}`).toBeFalsy();
+    }
+    expect((await konto()).anspruch).toBe(26);
+    expect((await konto()).opId).toBeUndefined();
   });
 });
