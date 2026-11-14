@@ -1,52 +1,51 @@
-# SQL des trains 40 + 41 + 42 : ordre, numéros, état (A.mig, 11:35Z)
-Porteur unique : A.mig. Branches en escalier :
-- m4/t39-m02-1114@1665db853b : candidat e0744362ca + correctif m02
-- m4/t40-sql-1114@b1d40912f4
-- m4/t41-sql-1114@71be5962eb
-- m4/t42-sql-1114 : à créer
+# SQL des trains 40 + 41 + 42 : ordre, numéros, état — v2 (A.mig, 12:27Z)
+Porteur unique : A.mig. Branches v2 en escalier (les branches sans « -v2 » sont PÉRIMÉES) :
+- m4/t39-m02-1114@1665db853b : candidat + correctif m02 (433070/433080 au manifeste)
+- m4/t40-sql-v2-1114@652e6a0e97
+- m4/t41-sql-v2-1114@9eb103f5c1 (sur t40 v2)
+- m4/t42-sql-v2-1114@86de7e9d34 (sur t41 v2)
 À chaque commit : db-manifest vergleich = 0 écart, m02 et w4-reihenfolge verts.
+433160 (cron des orphelins) : FUSIONNÉ au gel 39, hors de ces branches.
 
-## Train 40 : m4/t40-sql-1114 (un commit par item)
-| ordre | item | migrations | commit | bancs |
-|---|---|---|---|---|
-| 1 | E7 = P19 (P08 compris) | 433010 → 432970 → 432980 → 432990 → 433050 (hors ordre déclaré) | e7e490d3b0 | e7-1113 |
-| 2 | E1 (D8) | 433090 v2 → 433100 → 433110 | 2df16741ad | d8-1114 26/26 |
-| 3 | F2 (R2) | 433130 | 5bfc7b840e | t38r16 7/7 |
-| 4 | P04 L-D7 v2 | 433000 (hors ordre ; ne se rejoue pas, voulu) | c967744d6e | 250/250 |
-| 5 | P05 = B1 | 432360 (hors ordre) | 89e577d7ac | 14/14 |
-| 6 | P06 = D7 | 429943 | **BLOQUÉ** | casse s-secu37-anon ② : v2 sans anon proposée à M4 |
-| 7 | P07 = D6 | 433300 (ex-428600) | 9905c4b5d3 | w4 |
-| 8 | D5 (P18) | 432940 → 432950 (hors ordre) | 8ed9b6007d | w4 ; bancs D5 avec le client |
-| 9 | cron des orphelins | 433160 (job horaire, minute 23, seulement si datei_waise_an()) | b1d40912f4 | t40-sql 4/4 |
-Rouge de la BASE, pas de cette branche : hygiene c-eventlog ⑤ (103 déclencheurs sur app_state au lieu de 102, déjà sur le candidat). Il faut un acte de registre ; la borne n'a pas été montée.
-
-## Train 41 : m4/t41-sql-1114 (sur t40)
-| ordre | item | migration | source (corps tel quel, en-tête seul) | commit | état |
-|---|---|---|---|---|---|
-| 1 | A8 | 433210 | ex-404700 @a2559725b7 (68edeea4) | 90bcce85fe | banc F94 avec le client (DROITS-LIB) |
-| 2 | C2 | 433220 | ex-429880 @aa0d06acb9 (33bcf685) | 066de9dbc8 | zero-g38 verts |
-| 3 | D5 | 433230 | ex-429920 @0e8d0888bb (3ba54d44) | a70c4b4141 | zero-g42 vert |
-| 4 | H1 | 433260 | ex-431200 @2331a52873 (3654fdee) | f8313609a6 | banc w1 avec verlaufTabelle.js (VERLAUF) |
-| 5 | A14 | 433270 | ÉCRITE (greffe d'un message sur 433010) | 71be5962eb | t41-sql 4/4 |
-| 6 | P26 = E4 | 433305 | miroir seul (432bd79d) | 12234440c0 | nom 20261113433305_p26_kvs_azkeinstellungen.sql |
-| — | D8 | 433280 | ex-426100 | **ABANDON proposé** | 426100 retirée au 32 : doublon de 427100 déjà posée (verdict A.mig §11.20) |
-| — | B16 | 433290 / 433295 | ex-422000 / 422200 | **DOUBLON probable** | la prod a déjà lesematrix state:material = material.miete_geld (lot J 109100, AUS via geld_sicht.material) ; 422000 refuse de se poser (« porte déjà state:material ») |
-A5, A7, B15 (432970) et B1, D6, D7 sont passés au 40.
-Dry-run cumulé, copie prod + 39 → 40 → 41 : passe 1 OK sur les 7 fichiers (sauf B16, refus voulu), passe 2 OK.
-
-## Train 42 : à écrire (numéros 4336xx réservés)
-| item | numéro | source | état |
+## Train 40 : m4/t40-sql-v2-1114
+| ordre | item | migrations | commit |
 |---|---|---|---|
-| A16 Wochenplan : seul schreiben.plan écrit | 433610 | fix/cockpit-k4-k05-plan-schreiben @332ce27609 | à réécrire sur plan_woche_schreiben de 431130 |
-| B15 K26.7c notation sans Stellungnahme | 433620 | fix/cockpit-k4-k26-notation-projektion @eea145405b | à réécrire sur 432970 |
-| A17 cloches des veilleurs liées au droit | 433630 | fix/k3-waechter-server @a1bd382c70 | à réécrire |
-| A19 fil archivé / message retiré : verrou serveur | voir NUMEROS | jamais écrit | à écrire |
-| A20 file:a1 / claims sans rôle | voir NUMEROS | jamais écrit | à écrire |
-| A21 chat d'équipe : id préfixé + débit | voir NUMEROS | jamais écrit | à écrire |
-| A22 restes audit-droits (homonymes NK, conf « jour_nom », 23505) | voir NUMEROS | jamais écrit | à écrire |
-| B6 + B7 Schichten non envoyées + wa_ohne caché | 433650 | jamais écrit | à écrire, AUS (après D5 432940) |
-| D11 backfill du plan (lignes vides + essai) | voir NUMEROS | feat/qcm-los-d2 @acb7f21446 | à réécrire sur 099400 |
-| L3 passation waechter_uhr | voir NUMEROS | jamais écrit | à écrire (allumage au 43) |
-| GF-05 droit lohn.urlaubkuerzung_entscheiden à la GF | voir NUMEROS | — | à écrire (suit B5, AUS) |
-| A11–A12 (SQL), E2 | 433690… | PLAN-2 | à écrire |
-Prochain pas : créer m4/t42-sql-1114 sur t41 et écrire dans cet ordre : B6/B7 → A16 → B15 → A17 → A19 → A20 → A21 → A22 → D11 → GF-05 → L3. Un RENDU par item.
+| 1 | E7 (= P19, P57) | 432990 → 433050 | eb95adcdbf |
+| 2 | E1 (D8) | 433090 v2 → 433100 → 433110 | 92b157ee35 |
+| 3 | F2 | 433130 | 3e7a209ea2 |
+| 4 | P04 | 433000 (ne se rejoue pas, voulu) | c5fb5ae454 |
+| 5 | P05 | 432360 | b89b67e0e7 |
+| 6 | P07 | 433300 | 4d86670228 |
+| 7 | D5 | 432940 → 432950 | eea78b4d6e |
+| 8 | P06 v2 (sans anon) | 429943 | 652e6a0e97 |
+Dry-run 39 → 40 : passe 1 OK ; passe 2 OK sauf 433000 (refus voulu).
+
+## Train 41 : m4/t41-sql-v2-1114
+| ordre | item | migration | commit |
+|---|---|---|---|
+| 1 | A5, A7, B15 | 433010, 432980, 432970 | c29a2d11f7 |
+| 2 | A8 | 433210 | e22bf4a04a |
+| 3 | C2 | 433220 | 38c4b6c4e7 |
+| 4 | D5-G42 | 433230 | e9129ab45a |
+| 5 | H1 | 433260 | e5e1445be7 |
+| 6 | P26 (miroir seul) | 433305 | 147ad7dcac |
+| 7 | A14 | 433270 | 492d52e934 |
+| 8 | B5 étape 1 | 433310 (ex-433060) | 3f1cde6d4b |
+| 9 | D6 | 433120 | 9eb103f5c1 |
+D8 (433280) et B16 (433290/295) : COUVERTS (427100, lot J 109100), aucun fichier.
+
+## Train 42 : m4/t42-sql-v2-1114 (tout derrière un interrupteur AUS)
+| item | migration | interrupteur read_from[…] | commit |
+|---|---|---|---|
+| B7 | 433650 | ma:wa_ohne_verbergen | 954c22c479 |
+| A17 | 433630 | waechter:glocken_recht | bcf16b5f5c |
+| GF-05 (B5 étape 2) | 433790 | lohn:urlaub_kuerzung_entscheidung | 25986b7363 + 1549354962 |
+| P49 | 433315 | — (déclencheur trg_17) | 532dc2a0eb |
+| A19 / A20 / A21 / A22 / B6 | 433710 / 433720 / 433740 / 433730 / 433655 | chat:archiv_verrou, datei:eigene_mit_rolle, chat:teamchat_id_drossel, ma:homonym_kein_namensrueckfall, ma:schichten_nur_versendet | b0bea03fb7 |
+| A16 / B15 / D11 | 433610 / 433620 / 433780 | planung:nur_schreiben_plan, notation:dispo_ohne_stellungnahme, backfill:nur_leere | ff01f5bfa8 |
+| A11 (lecture seule) | 433690 | lohn:teamleiter_lesen (rejouer à l'allumage) | 239eccccb4 |
+| A12 | — (433700 libérée : mesure seule) | — | 239eccccb4 (banc) |
+| P101 partie 1 | 433745 | chat:alle_entfernen_leitung | 86de7e9d34 |
+Non écrits dans ce lot : A13 433640, E3 433660/670, 433680, E2 433750, H10 433760, 433770, L3 (voir NUMEROS).
+Déclencheurs sur app_state ajoutés au 42 (A21 trg_15, P49 trg_17) : l'acte c-eventlog est écrit par ASM-41-42, relu par A.mig.
+Ordre de pose : 40 → 41 → 42, dans l'ordre des numéros, hors-ordre déclarés seulement là où le tableau le dit.
