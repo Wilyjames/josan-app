@@ -438,3 +438,4 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 - 16:30Z (date -u) : ÉCART CTRL — mes messages de 16:31Z à 16:36Z portaient des heures écrites sans date -u, en avance de 2 à 6 min. Corrigé ; date -u avant chaque heure.
 - 16:39Z (date -u) : ÉCART CTRL — les 3 messages de la passe 16:34Z portent « 16:40Z », écrits sans date -u (heure réelle 16:38–16:39Z).
 - 16:43Z (date -u) : ÉCART CTRL — les 6 messages marqués « 16:45Z » et les 2 « 16:42–16:43Z » ont été écrits sans date -u ; heure réelle 16:41–16:43Z. Règle reprise : date -u juste avant chaque lot de messages.
+- 16:44Z : ROUGE AU GEL 39 signalé (RAPPELS) : lauf4/ecran-leseplan ④ passagen 1397 ≠ 1402 sur db9e585574 ; vérification sur fe28c08b14 demandée à DIAG. Régressions 41 vs prod (5 bancs lauf4) : bloquant gel 41.
