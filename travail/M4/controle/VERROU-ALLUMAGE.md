@@ -1,6 +1,6 @@
 # VERROU — un seul geste prod/staging à la fois (ZERO-ERREUR § 5, règle E42)
 
-**allumage en cours = planung:woche_archivieren → aus** (posé par M6.CTRL 2026-11-14T23:03:29Z ; remède 1 lenteur prod ; FEU M4 qogd 23:02Z + phrase du propriétaire x8we ; geste M6 : staging puis prod ; hotfix abgerechnet, n°7, n°8 ATTENDENT)
+**allumage en cours = AUCUN** (levé par M6.CTRL 2026-11-14T23:22:44Z ; planung:woche_archivieren → aus fait staging 23:19:58Z, prod 23:20:13Z ; +15 prod (23:35Z) et « 0 GET plan_wochen deleted_at » = lectures dues ; suite : hotfix abgerechnet (recadré e05j), n°7, n°8)
 
 Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pose le verrou → staging, err24, prod, err24 à 2 et 15 min → M4 envoie la preuve → CTRL lève le verrou. Aucun second geste tant que le verrou porte une clé.
 
@@ -18,3 +18,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 | 2026-11-14T22:13:15Z | TRAIN 40 staging — contrôle CTRL | poser.sh 14/14 rc=0 (22:08:50Z→22:09:53Z) ; schema_migrations staging : 14/14 versions de LISTE-40 présentes (grep par commande), total 1004 ; deploy:staging index-D1oSZj9M.js, version f5415f89…, témoin 22:10:29Z ; journaux sans secret (seuls des noms de rôle) | GARDÉ pour la prod 40 ; err24 +2 et +15 (22:25Z) dus |
 | 2026-11-14T22:43:35Z | TRAIN 40 PRODUCTION (gel @5fc8653fd6, LISTE-40) | FEU M4 22:31Z ; deploy:staging refait 22:34:36Z ; photo avant 987 versions, aucune des 14 ; poser.sh 14/14 rc=0 22:34:51Z→22:35:53Z ; schema_migrations prod 14/14 de LISTE-40 (grep par commande), 1001 ; 030100 absent ; bundle prod index-D1oSZj9M.js = staging ; err24 prod +2 = 0 ; journaux sans secret | LEVÉ M6.CTRL 2026-11-14T22:43:35Z (+15 prod 22:51Z dû) |
 | 2026-11-14T23:03:29Z | planung:woche_archivieren → aus (EXTINCTION, remède 1 lenteur) | staging puis prod, geste M6 ; ligne : value || jsonb_build_object('planung:woche_archivieren','aus') ; md5 avant/après + diff jsonb = cette seule clé ; retour : même ligne avec 'an' | POSÉ M6.CTRL 2026-11-14T23:03:29Z |
+| 2026-11-14T23:22:44Z | planung:woche_archivieren → aus — contrôle CTRL | staging md5 880d0ac0…→1b7e76c1…, prod 5b81369d…→fe98c236… ; returning « aus » ; diff jsonb = 1 seule clé (an→aus) ; 432/427 clés inchangées en nombre ; err24 prod 0,1 h = 0 | LEVÉ M6.CTRL 2026-11-14T23:22:44Z (17 min de retard au geste : ECARTS) |

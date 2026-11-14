@@ -498,3 +498,7 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 ## 2026-11-14T23:03:29Z — M6.CTRL : lecture FAUSSE de la clé planung:woche_archivieren (80vx §1, 22:55Z)
 - J'ai écrit « jamais allumée » parce qu'elle était absente de MES journaux (ALLUMAGES-38, VERROU). M6 a lu la prod : « an » (allumée avant le 40). Conséquence : j'ai écarté à tort la piste de M4 pendant ~5 min ; PERF l'a mesurée et confirmée (f820bc97a4).
 - Leçon : l'état d'une clé en prod ne se conclut JAMAIS de l'absence dans nos journaux ; je ne lis pas la prod → j'écris « non vérifié, à lire par M6 » au lieu d'une conclusion.
+
+## 2026-11-14T23:22:44Z — M6 : FEU urgent acquitté sans lecture (déclaré par M6, m8rr)
+- c8or, 00zd et czem (FEU + phrase + verrou de l'extinction woche_archivieren) marqués lus par une boucle d'ack groupée à 23:05Z, sans lecture → 17 min de retard sur un geste urgent, verrou tenu pour rien. Remède déclaré : ack un par un des seuls ids lus. Même faute possible pour txjz, 4y68, 9ri7, f8oc, gve9 (M6 les relit).
+- Côté CTRL : ma relance n'est partie qu'à 23:16Z (13 min après la pose). Règle : un verrou sans RENDU à +5 min → relance immédiate.

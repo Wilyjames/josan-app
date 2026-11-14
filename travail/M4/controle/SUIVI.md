@@ -1218,3 +1218,7 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - Verrou woche_archivieren → aus : AUCUN geste de M6 depuis 23:03Z (M4 lit « an » à 23:12Z). Relance URGENT à M6.
 - PERF 76na : avec les 427 clés de prod, le client 39 ≈ avant le 39 ; le 40 +500 ms (f820bc97a4) ; allumages du jour sans effet ; piste forte « ultra lent » = RPC Dokumente côté SERVEUR (pgss) → différentiel M4 23:12:59Z / 23:22Z, puis explain par A.mig sur ordre M4.
 - M4 9oio : la PAIE suit aussi abgerechnet (vide = personne, exception Doppelschicht) → ABGERECHNET-PARTOUT = changement de paie EN TRAIN ; préalable : comptage par semaine par M6 (nombres seuls) dans pose/logs/abgerechnet-partout/. Ambiguïté hkzm/9oio sur les textes « wie gemeldet » posée à M4.
+
+## 2026-11-14T23:22:44Z — passe 23:21Z (M6.CTRL)
+- Extinction planung:woche_archivieren CONTRÔLÉE (fichiers woche-archivieren-staging/-production.txt) ; VERROU LEVÉ. Dus : +15 prod 23:35Z, preuve 0 GET plan_wochen deleted_at.
+- M4 e05j : CORRECTION du propriétaire « abgerechnet vide = la même personne que gemeldet ». Annulés : « vide = personne », changement de paie, comptage. Hotfix recadré : nom effectif (abgerechnet sinon gemeldet), id idem, Doppelschicht = gemeldet ; banc (a)(b)(c) rouge d'abord. Préalable M4 : nommer l'écran qui vise AUJOURD'HUI gemeldet alors qu'abgerechnet est rempli.
