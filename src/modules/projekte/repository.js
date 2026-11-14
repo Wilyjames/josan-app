@@ -25,7 +25,7 @@ import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY, NACHTRAG_STATUS, NACHTRAG_TYP 
 import { AKTEN_KEY, aktenRegisterAus, aktenRegisterZurueck, normAktenRegister } from "../../lib/akte.js"; import { akteKonsolidierenMitServer } from "../../lib/akteNummer.js";   // LOT G 3, suite (11.11.2026)
 import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js";
 import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../lib/roles.js";
-import { nachtragUebergangFehler } from "./nachtrag.js"; import { mengenGenehmigtAnwenden } from "./trackerStatus.js";   // T51 W3 : Menge genehmigt (E4)
+import { nachtragUebergangFehler, NACHTRAG_ZAHLUNG_SCHALTER, nachtragZahlungFehler } from "./nachtrag.js";   /* PN-07 */ import { mengenGenehmigtAnwenden } from "./trackerStatus.js";   // T51 W3 : Menge genehmigt (E4)
 import { varianteBauen, varianteAnnehmenAnwenden, varianteText } from "../../lib/zwilling/variante.js";
 
 export const PROJEKTE_QK = ["projekte"];
@@ -856,3 +856,34 @@ _projekteRepositoryRoh.antragDatumFestschreiben = async function antragDatumFest
   return n;
 };
 projekteRepository.antragDatumFestschreiben = mitWache({ antragDatumFestschreiben: _projekteRepositoryRoh.antragDatumFestschreiben }, torWache("nachtrag")).antragDatumFestschreiben;   // sous `nachtrag`, comme le circuit (PJ-01)
+
+// ============================================================
+//  PN-07 (train 41, couloir C3b, 14.11.2026) — QCM K21.17(b) : L'ENCAISSEMENT, UN PAS À PART ET FACULTATIF.
+//  Source feat/qcm-g1 @48a53638f6 (nachtragZahlung), réécrit sur le gel 39. Permis seulement sur un Nachtrag
+//  « abgerechnet » (encaisser ce qui n'est pas facturé n'est pas un fait du dossier) ; ne change NI le statut NI
+//  l'Erlös ; s'ajoute à `zahlungen` ; trace au Verlauf (nachtrag_zahlung_erfasst, libellé demandé à M4 VERLAUF).
+//  AUS projekte:nachtrag_zahlung : la porte refuse (aucune écriture). Même porte que le circuit (torWache « nachtrag »).
+//  En fin de fichier : repository.js est cité par numéro de ligne.
+// ============================================================
+_projekteRepositoryRoh.nachtragZahlung = async function nachtragZahlung({ id, betrag, datum, hinweis = "" } = {}, akteur) {
+  if (!schalterAn(NACHTRAG_ZAHLUNG_SCHALTER)) throw new Error("Zahlungseingang ist noch nicht freigeschaltet");
+  const fehler = nachtragZahlungFehler({ betrag, datum });
+  if (fehler) throw new Error(fehler);
+  const wert = Math.round(Number(String(betrag).replace(",", ".")) * 100) / 100;
+  let n = null;
+  await sSeriell(NACHTRAG_KEY, async () => {
+    const alle = await sGet(NACHTRAG_KEY, []);
+    const i = (alle || []).findIndex((x) => x && x.id === id);
+    if (i < 0) throw new Error("Nachtrag nicht gefunden");
+    if (alle[i].status !== "abgerechnet") throw new Error("Ein Zahlungseingang gehört zu einem abgerechneten Nachtrag");
+    const eintrag = { id: uid(), betrag: wert, datum: clean(datum), hinweis: clean(hinweis), erfasstVon: akteurPerson(akteur), ts: new Date().toISOString() };
+    n = { ...alle[i], zahlungen: [...(alle[i].zahlungen || []), eintrag] };
+    const kopie = [...alle]; kopie[i] = n;
+    await sSet(NACHTRAG_KEY, kopie);
+  });
+  await logEreignis({ domaene: "projekte", aktion: "nachtrag_zahlung_erfasst", akteur,
+    ref: { nachtragId: id, nr: n.nr, projektId: n.projektId }, nachher: String(wert), grund: clean(hinweis) || undefined });
+  await invalidiere();
+  return n;
+};
+projekteRepository.nachtragZahlung = mitWache({ nachtragZahlung: _projekteRepositoryRoh.nachtragZahlung }, torWache("nachtrag")).nachtragZahlung;
