@@ -170,3 +170,49 @@ Relecture tierce DIAG · vérification de (A) par CTRL · décision sur le libel
 `scripts/porte-rendu.mjs` ⑦ n'extrait les clés que par 5 motifs exigeant une chaîne EN DUR (l.294-300) : 109 sites de lecture neufs depuis le gel, **10** littéraux, **99** invisibles ; **13** clés client neuves hors de sa vue (toutes avec fiche à ce jour). Correction recommandée, la plus petite : si `schalterWort` est vrai et l'ensemble des clés VIDE, dire NE SAIT PAS au lieu de PASSE. Couloir PERF — ce couloir n'y a pas touché. Même angle mort dans `aktionen-balayage.js` (l.42) : un code émis en variable est compté MORT (il m'a mordu sur F8, corrigé en littéral).
 
 PROPRE VERLAUF : couloir gelé à 18:09Z. Tout est poussé (origin = les sha du tableau ci-dessus), les deux arbres de travail sont propres, 0 attribution interdite (E64) sur mes commits du 42, aucun geste en cours, aucun item de registre de ce couloir ouvert sauf le libellé de Lohn décrit ci-dessus.
+
+---
+
+## ADDENDUM 18:14Z — verdict de la relecture tierce, et la condition qui reste à poser
+
+DIAG a rendu (relayé par CTRL à 18:13Z) : **OUI sur (B)**, et **une condition sur (A)** —
+« le banc doit verrouiller l'identité du refus ».
+
+Je ne la pose pas : le GEL de M4 interdit un commit neuf, et M4 a confirmé la veille à 18:12Z.
+Elle est donc écrite ici, prête à poser, pour que personne n'ait à la redériver.
+
+### Ce que la condition demande, et pourquoi elle est juste
+(A) touche la ligne même du refus (backup.js l.2266). Mes 7 clauses prouvent que la ligne de
+Verlauf arrive, que rien n'est écrit et que le stand AUS est identique — mais **aucune ne
+verrouille que le refus lui-même est resté LE MÊME**. Un jour où quelqu'un remplacerait
+l'`Object.assign` par une erreur neuve (autre classe, autre texte), mes bancs resteraient verts
+alors que les appelants qui lisent ce refus — écran, hotfix de cascade, bancs r26 — verraient
+passer autre chose. DIAG a raison.
+
+### L'assertion exacte à ajouter (banc f8-die-photo-sagt-was-sie-nicht-lesen-konnte.test.js)
+Une clause ⑧, sans toucher au code de production :
+1. jouer `cascadeQuiTombe()` **interrupteur AUS**, garder `{ nom: jete.constructor.name, msg: String(jete.message) }` ;
+2. rejouer **interrupteur ALLUMÉ**, garder la même paire ;
+3. `expect(apres).toEqual(avant)` — classe ET message identiques, caractère pour caractère :
+   la ligne de Verlauf est la SEULE différence entre AUS et ALLUMÉ ;
+4. `expect(jete.message).toBe("Löschen abgebrochen: Stand nicht vollständig lesbar (state:material)")`
+   — le texte de R24-01 en littéral, pour qu'un changement de formulation soit vu ;
+5. `expect(Object.keys(jete)).toEqual(["h3Unsicher"])` — (A) n'ajoute QUE ce champ ;
+   `fotoMitNotiz` ne doit pas avoir posé `verweigert` ni rien d'autre sur l'erreur de passage.
+Mutant qui doit la tuer : remplacer l'`Object.assign` de backup.js l.2266 par
+`throw new Error("Stand nicht lesbar")` — la clause ⑧ doit partir au rouge.
+
+### Deux précisions d'horloge et de canal, pour le repreneur
+· Le GO de CTRL sur le libellé `lohn_einstellung_gesetzt` était parti **vers 18:04Z** ; le tampon
+  « 18:11Z » de son message était une erreur d'heure de sa part. Rien ne change au fond : le gel
+  primait, et **M4 a tranché à 18:12Z — c'est M6.VERLAUF qui posera ce libellé après REPRIS,
+  avec la vérification du Wortlaut D'ABORD** (chercher la formulation dans l'écran ou le
+  repository de Lohn ; s'il n'y en a pas, s'arrêter et le dire, condition de CTRL).
+· La boîte du bus pour le nouveau contrôle est `inbox/M6.ctrl`, écrite par
+  `node outils/bus.mjs ecrire --a M6.ctrl` (`init` crée d'abord ./.bus ; `BUS_DIR` déplace ce
+  dossier hors du dépôt). Ma ligne PROPRE y a été relayée par CTRL.
+
+### État à cette minute, inchangé
+F8 entier et poussé (`m4/t42-f8-1114` @24663adea6), interrupteur `planung:kaskade_foto_h3` AUS,
+tout poussé, les deux arbres de travail propres, aucun geste en cours.
+**Deux gestes en attente, tous deux écrits ci-dessus : le libellé de Lohn, et la clause ⑧ de DIAG.**
