@@ -65,10 +65,13 @@ describe("P12 · lohnabrechnungenGruppen", () => {
     expect(lohnabrechnungenGruppen([], MAS, "")).toEqual([]);
     expect(lohnabrechnungenGruppen(null, null, undefined)).toEqual([]);
   });
-  it("la référence est bien le code d'App.jsx du gel (les trois lignes existent encore telles quelles)", () => {
+  it("App.jsx : soit la logique en ligne du gel 39 (train 40), soit l'appel de la fonction (train 41) — jamais les deux, jamais aucun", () => {
     const app = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
-    expect(app).toContain("const kopfName=(k,list)=>(mas.find(m=>m.id===k)||{}).name||(list[0]&&list[0].name)||k;");
-    expect(app).toContain("lohn.forEach(l=>{const k=l.maId||l.name;(grouped[k]=grouped[k]||[]).push(l);});");
-    expect(app).toContain("Object.entries(grouped).filter(([k,list])=>passt(kopfName(k,list))).sort(([a,la],[b,lb])=>kopfName(a,la).localeCompare(kopfName(b,lb)))");
+    expect(app).toContain("const kopfName=(k,list)=>(mas.find(m=>m.id===k)||{}).name||(list[0]&&list[0].name)||k;");   // le titre de l'en-tête, des deux côtés
+    const enLigne = app.includes("lohn.forEach(l=>{const k=l.maId||l.name;(grouped[k]=grouped[k]||[]).push(l);});")
+      && app.includes("Object.entries(grouped).filter(([k,list])=>passt(kopfName(k,list))).sort(([a,la],[b,lb])=>kopfName(a,la).localeCompare(kopfName(b,lb)))");
+    const appel = app.includes("{lohn.length?lohnabrechnungenGruppen(lohn,mas,q).map(({key:name,liste:list})=>(")
+      && app.includes('import { lohnabrechnungenGruppen } from "../modules/lohn/lohnabrechnungen.js";');
+    expect(enLigne !== appel, `en ligne=${enLigne} appel=${appel}`).toBe(true);
   });
 });
