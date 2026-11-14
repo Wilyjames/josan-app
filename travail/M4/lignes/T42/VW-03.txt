@@ -1,0 +1,73 @@
+# VW-03 · AV-18 · train 42 · couloir C9 · M2.s-noms37 · branche m5/t42-c9-1114
+# « Le journal propre de la Verwaltung montre aussi le domaine stammdaten. »
+# Fichier à LIGNES : src/legacy/App.jsx. UN SEUL REMPLACEMENT, 0 insertion, 0 suppression :
+#   App.jsx garde ses 22520 lignes.
+# Source : a/u-app3-d-1111 @e3eb223f02 (élargissement ; la lecture est déjà permise au
+#   serveur, donc AUCUN interrupteur, et rien à poser côté base).
+# Mesuré sur le gel fe28c08b14 : les lignes 3825-3827 y sont telles quelles (sed -n).
+#
+# LA PART HORS App.jsx EST DÉJÀ POSÉE sur m5/t42-c9-1114 (commit à suivre) :
+#   src/modules/verlauf/sicht.js (+49 en FIN de fichier, l.10 remplacée 1↔1 ; 95 → 144 l.,
+#     aucune citation déplacée) : ENGE_SICHT_OHNE, inEngerSichtVerdeckt,
+#     ohneVerdeckteInEngerSicht.
+#   src/modules/verlauf/components/VerlaufView.jsx (2 lignes remplacées 1↔1, 670 l. tenues) :
+#     la branche BORNÉE du filtre passe par le silence, À LA SOURCE.
+#   src/modules/verlauf/__tests__/vw03-enge-sicht-ohne-ma-abgang.test.js (8 cas, 8 verts).
+#
+# POURQUOI LE SILENCE VA AVEC LA LIGNE (arbitrage PLAN-4 : « garder stammdaten, sans
+# mitarbeiter_entfernt ») : l'entrée `stammdaten/mitarbeiter_entfernt`
+# (StammdatenSchirm.jsx:488, `stundenlohn` l.504 au gel) RECOPIE le taux horaire de la
+# personne qui s'en va, et ce taux n'est masqué QUE derrière l'interrupteur n°26
+# `verlauf:lohnsatz_maske` (lohnMaske.js:42, dans la branche `if (lohnsatz)`, AUS par
+# défaut) — alors que la Verwaltung n'a pas `sonder.verdienst_je_person`. Posée SEULE,
+# cette ligne ouvre donc les taux horaires à la Verwaltung.
+# C'est une PAIRE (domaine, action) : la ligne de tête `verwaltung/mitarbeiter_entfernt`
+# (verwaltung/repository.js:1263) ne porte aucun taux et reste lisible — sinon
+# l'élargissement retirerait au passage ce que la Verwaltung lit depuis le train 4.
+
+--- REMPLACEMENT 1 · ligne 3826 (1 ligne → 1 ligne)
+ANCIEN :
+  verwaltung:["verwaltung","antraege","dateien"],
+NOUVEAU :
+  verwaltung:["verwaltung","antraege","dateien","stammdaten"],   // AV-18 : le journal montre aussi les gestes Stammdaten (lecture déjà permise au serveur) ; le retrait d'un MA s'y tait, il recopie le Stundenlohn — verlauf/sicht.js ⑤
+
+--- BANC À ADAPTER AVEC LA LIGNE · src/__tests__/agenten-bau-app-ronde6.test.js ligne 190
+#   (1 ligne → 1 ligne. Ce cas devient ROUGE à la seconde où la ligne est posée : il
+#   épelle la table. Il n'est pas retiré, il est complété — et il garde le garde-fou
+#   `not.toContain("material:")` de la ligne 191, inchangé.)
+ANCIEN :
+    expect(tab).toContain('verwaltung:["verwaltung","antraege","dateien"]');
+NOUVEAU :
+    expect(tab).toContain('verwaltung:["verwaltung","antraege","dateien","stammdaten"]');   // AV-18 (t42) : + le domaine stammdaten
+
+--- BANC À AJOUTER AVEC LA LIGNE · src/__tests__/u-app3-1111/av-18-verwaltung-journal-stammdaten.test.js
+#   Fichier NEUF, repris de la source @e3eb223f02 — avec UNE correction : chez nous le
+#   geste s'écrit dans src/modules/stammdaten/StammdatenSchirm.jsx, pas dans App.jsx
+#   (l'assertion de la source cherchait `logEreignis({domaene:"stammdaten"…` dans App.jsx :
+#   elle serait rouge au gel 39, la source a une base plus ancienne). Et le cas dit
+#   maintenant les DEUX moitiés de la décision : le domaine s'ouvre, le retrait se tait.
+// AV-18 (M2.audit-verwaltung, m2/audit-verwaltung-1111 @e2ca7ac630 ; repris par
+// a/u-app3-d-1111 @e3eb223f02) — copie sans skip du banc .rouge : le journal
+// « Verwaltung » montre aussi le domaine stammdaten (le geste s'y écrit ; le serveur
+// permet la lecture). VW-03 (t42) : et le RETRAIT d'un MA s'y tait, parce qu'il recopie
+// le Stundenlohn (verlauf/sicht.js ⑤, banc vw03-enge-sicht-ohne-ma-abgang.test.js).
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { ENGE_SICHT_OHNE } from "../../modules/verlauf/sicht.js";
+
+describe("AV-18 — journal Verwaltung avec le domaine stammdaten", () => {
+  it("EIGENE_VERLAUF_DOMAENEN.verwaltung contient « stammdaten »", () => {
+    const src = readFileSync("src/legacy/App.jsx", "utf8");
+    const m = src.match(/export const EIGENE_VERLAUF_DOMAENEN=\{\s*verwaltung:(\[[^\]]*\])/);
+    expect(m).toBeTruthy();
+    expect(JSON.parse(m[1])).toContain("stammdaten");
+  });
+
+  it("le geste s'écrit bien dans ce domaine — et son retrait porte le taux", () => {
+    const schirm = readFileSync("src/modules/stammdaten/StammdatenSchirm.jsx", "utf8");
+    expect(schirm).toMatch(/logEreignis\(\{domaene:"stammdaten",aktion:"mitarbeiter_entfernt"/);
+    expect(schirm).toMatch(/stundenlohn:/);
+    expect(ENGE_SICHT_OHNE, "donc la vue bornée se tait sur cette paire")
+      .toContainEqual({ domaene: "stammdaten", aktion: "mitarbeiter_entfernt" });
+  });
+});
