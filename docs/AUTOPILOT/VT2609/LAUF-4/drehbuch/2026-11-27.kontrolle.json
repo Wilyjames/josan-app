@@ -1703,7 +1703,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:707 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:724 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -1783,7 +1783,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:707 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:724 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -1887,7 +1887,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:707 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:724 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -11033,6 +11033,10 @@
     "ergebnis": "ok",
     "werte": [
      {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
       "was": "écritures après la répétition du geste",
       "wert": 1
      }
@@ -11072,10 +11076,11 @@
    ],
    "kontrollen": [
     "GOOD ACTOR",
+    "DOUBLE CLICK",
     "IDEMPOTENCE",
     "AUDIT",
     "NOTIFICATION",
-    "DOUBLE CLICK"
+    "RÜCKWEG"
    ],
    "pruefungen": [
     {
@@ -11085,6 +11090,16 @@
      "zeile": "src/modules/unterkunft/repository.js:2471",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
+    },
+    {
+     "porte": "unterkunft.problemMelden",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/repository.js:2488",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "gelesen": "deux appels en vol font DEUX lignes de Verlauf et SIX cloches : la boucle sur UNTERKUNFT_PROBLEM_EMPFAENGER (l.2001) appelle melde sans aucun identifiant, donc chaque avis naît neuf. Rien ne compte, rien ne compare, rien ne se remplace."
     },
     {
      "porte": "unterkunft.problemMelden",
@@ -11121,20 +11136,21 @@
     },
     {
      "porte": "unterkunft.problemMelden",
-     "kontrolle": "DOUBLE CLICK",
-     "stand": "ohne",
-     "grund": "D3",
-     "bedeutung": "Das Tor behält keinen Zustand: seine EINZIGE Schreibung ist die Verlauf-Zeile, die eine Übergabe (einen Download) festhält — ein zweiter Klick ist eine zweite Übergabe, die ebenfalls ihre Zeile schuldet; ihn abzulehnen hieße, die Datei zu verweigern",
+     "kontrolle": "RÜCKWEG",
+     "stand": "rot",
+     "grund": "R1",
+     "bedeutung": "Kein symmetrisches Tor in diesem Repository: was das Tor setzt, lässt sich nicht zurücknehmen",
      "ergebnis": "ok",
-     "erwartung": "D3 selon le registre, mais la source dit autre chose : deux appels en vol font DEUX lignes de Verlauf et SIX cloches : la boucle sur UNTERKUNFT_PROBLEM_EMPFAENGER (l.2001) appelle melde sans aucun identifiant, donc chaque avis naît neuf. Rien ne compte, rien ne compare, rien ne se remplace."
+     "erwartung": "R? : aucun chemin de retour. Un problème signalé ne se dé-signale pas : ni la porte ni le domaine n'ont d'inverse, et les trois cloches ne se retirent pas (aucun identifiant déterministe ne permettrait de les retrouver). Ce qui existe est la SUITE du geste (traiter le problème), pas son annulation."
     }
    ],
    "deckt": [
     "kontrolle:unterkunft.problemMelden|GOOD ACTOR",
+    "kontrolle:unterkunft.problemMelden|DOUBLE CLICK",
     "kontrolle:unterkunft.problemMelden|IDEMPOTENCE",
     "kontrolle:unterkunft.problemMelden|AUDIT",
     "kontrolle:unterkunft.problemMelden|NOTIFICATION",
-    "kontrolle:unterkunft.problemMelden|DOUBLE CLICK",
+    "kontrolle:unterkunft.problemMelden|RÜCKWEG",
     "tor:unterkunft.problemMelden"
    ],
    "banc": {
@@ -11243,7 +11259,7 @@
    }
   },
   {
-   "id": "2026-11-27|mitarbeiter|ohne-s3|unterkunft.problemMelden#kontrolle",
+   "id": "2026-11-27|mitarbeiter|veraltet|unterkunft.problemMelden#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T19:42",
    "akteur": {
@@ -11255,16 +11271,35 @@
    "tor": "unterkunft.problemMelden",
    "torOrt": "src/modules/unterkunft/repository.js:2471",
    "eingabe": {
-    "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
-    "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
-    "akteur": "Camille Perrin",
-    "mitarbeiter": "M03",
-    "monat": "2026-11"
+    "unterkunftId": "l'id de VT2609-U02 Karlsruhe",
+    "text": "M09: Kein Schlüssel für die Haustür.",
+    "akteur": "M09",
+    "_zweitesOnglet": {
+     "gelesenVor": "2026-11-27|mitarbeiter|passage|unterkunft.problemMelden#kontrolle"
+    }
    },
    "erwartet": {
-    "ergebnis": "ok"
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "collision du magasin",
+      "wert": "Kollision: {key}",
+      "quelle": "src/supabase.js:386",
+      "lacune": "aucune écriture de magasin lue dans src/modules/unterkunft/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
+     },
+     {
+      "was": "état final",
+      "wert": "deux signalements de deux hommes sur deux logements coexistent sans se toucher : la porte n'écrit que du journal et des cloches, elle ne modifie aucun objet partagé, donc il n'y a RIEN à faire collisionner. C'est le seul des onze contrôles où l'absence de version est sans conséquence."
+     }
+    ]
    },
    "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:profil",
+     "anker": "mitarbeiter-unterkunft",
+     "ort": "Profil › Meine Unterkunft › Problem melden"
+    },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
@@ -11279,11 +11314,17 @@
     {
      "porte": "unterkunft.problemMelden",
      "kontrolle": "STALE VERSION/CAS",
-     "stand": "ohne",
-     "grund": "S3",
-     "bedeutung": "Das Tor schreibt nicht selbst: es lässt schreiben (Journal, Glocke, anderes Repository). Die Version führt das Tor, das wirklich schreibt",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/repository.js:2596",
+     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
-     "erwartung": "C0 : sans objet par nature, voir cas : la porte n'écrit que du journal et des cloches, il n'y a aucun objet partagé à écraser"
+     "kollision": {
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1594",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/modules/unterkunft/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
+     },
+     "endzustand": "deux signalements de deux hommes sur deux logements coexistent sans se toucher : la porte n'écrit que du journal et des cloches, elle ne modifie aucun objet partagé, donc il n'y a RIEN à faire collisionner. C'est le seul des onze contrôles où l'absence de version est sans conséquence."
     }
    ],
    "deckt": [
@@ -11296,7 +11337,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "STALE VERSION/CAS (S3) de unterkunft.problemMelden : C0 : sans objet par nature, voir cas : la porte n'écrit que du journal et des cloches, il n'y a aucun objet partagé à écraser",
+   "text": "mitarbeiter, second onglet ouvert avant le passage, écrit unterkunft.problemMelden depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "ma:profil",
     "anker": [
@@ -16880,7 +16921,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:707 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:724 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -17089,7 +17130,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:707 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:724 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -17179,7 +17220,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:707 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:724 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -17288,7 +17329,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:707 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:724 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -17370,7 +17411,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:707 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:724 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -17574,7 +17615,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:707 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:724 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -17664,7 +17705,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:707 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:724 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -17769,7 +17810,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:707 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:724 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -23678,7 +23719,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:707 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:724 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -24545,83 +24586,9 @@
    }
   },
   {
-   "id": "2026-11-27|mitarbeiter|ohne-r2|unterkunft.problemMelden#kontrolle",
-   "tag": "2026-11-27",
-   "uhr": "2026-11-27T21:57",
-   "akteur": {
-    "profil": "mitarbeiter",
-    "konto": "p-vt2609-m03"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2471)",
-   "tor": "unterkunft.problemMelden",
-   "torOrt": "src/modules/unterkunft/repository.js:2471",
-   "eingabe": {
-    "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
-    "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
-    "akteur": "Camille Perrin",
-    "mitarbeiter": "M03",
-    "monat": "2026-11"
-   },
-   "erwartet": {
-    "ergebnis": "ok"
-   },
-   "lesen": [
-    {
-     "profil": "mitarbeiter",
-     "schirm": "ma:profil",
-     "anker": "mitarbeiter-unterkunft",
-     "ort": "Profil › Meine Unterkunft › Problem melden"
-    }
-   ],
-   "kontrollen": [
-    "RÜCKWEG"
-   ],
-   "pruefungen": [
-    {
-     "porte": "unterkunft.problemMelden",
-     "kontrolle": "RÜCKWEG",
-     "stand": "ohne",
-     "grund": "R2",
-     "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
-     "ergebnis": "ok",
-     "erwartung": "R? : aucun chemin de retour. Un problème signalé ne se dé-signale pas : ni la porte ni le domaine n'ont d'inverse, et les trois cloches ne se retirent pas (aucun identifiant déterministe ne permettrait de les retrouver). Ce qui existe est la SUITE du geste (traiter le problème), pas son annulation."
-    }
-   ],
-   "deckt": [
-    "kontrolle:unterkunft.problemMelden|RÜCKWEG",
-    "tor:unterkunft.problemMelden"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "RÜCKWEG (R2) de unterkunft.problemMelden : R? : aucun chemin de retour. Un problème signalé ne se dé-signale pas : ni la porte ni le domaine n'ont d'inverse, et les trois cloches ne se retirent pas (aucun identifiant déterministe ne permettrait de les retrouver). Ce qui existe est la SUITE du geste (traiter le problème), pas son annulation.",
-   "rezept": {
-    "schirm": "ma:profil",
-    "anker": [
-     "mitarbeiter-unterkunft"
-    ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20162 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunft.problemMelden : ansicht « profil », chemin « Profil › Meine Unterkunft › Problem melden »"
-   },
-   "funktion": [
-    "BE|mitarbeiter|mitarbeiter-unterkunft"
-   ],
-   "nach": [
-    "2026-11-27|mitarbeiter|passage|unterkunft.problemMelden#kontrolle"
-   ],
-   "kontrollParameter": {
-    "RÜCKWEG": {
-     "tor": "unterkunft.problemMelden"
-    }
-   }
-  },
-  {
    "id": "2026-11-27|unterkunft|ohne-r2|unterkunftRepository.nachfassBestaetigen#kontrolle",
    "tag": "2026-11-27",
-   "uhr": "2026-11-27T21:58",
+   "uhr": "2026-11-27T21:57",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -24702,7 +24669,7 @@
   {
    "id": "2026-11-27|master|ohne-r2|verwaltung.dokumentRegelSetzen#kontrolle",
    "tag": "2026-11-27",
-   "uhr": "2026-11-27T21:59",
+   "uhr": "2026-11-27T21:58",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -24777,7 +24744,7 @@
   {
    "id": "2026-11-27|verwaltung|ohne-r2|verwaltungRepository.urlaubSpeichern#kontrolle",
    "tag": "2026-11-27",
-   "uhr": "2026-11-27T22:00",
+   "uhr": "2026-11-27T21:59",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -24877,7 +24844,7 @@
   {
    "id": "2026-11-27|verwaltung|ohne-r2|verwaltungRepository.urlaubVorlageSetzen#kontrolle",
    "tag": "2026-11-27",
-   "uhr": "2026-11-27T22:01",
+   "uhr": "2026-11-27T22:00",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -24962,7 +24929,7 @@
   {
    "id": "2026-11-27|lnb|ohne-r0|lnManagementRepository.tankbelegDateiLoeschen#kontrolle",
    "tag": "2026-11-27",
-   "uhr": "2026-11-27T22:02",
+   "uhr": "2026-11-27T22:01",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -25041,7 +25008,7 @@
   {
    "id": "2026-11-27|verwaltung|ohne-r0|funktionenRepository.funktionenZuruecknehmen#kontrolle",
    "tag": "2026-11-27",
-   "uhr": "2026-11-27T22:03",
+   "uhr": "2026-11-27T22:02",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -25114,7 +25081,7 @@
   {
    "id": "2026-11-27|verwaltung|ohne-r0|verwaltungRepository.schulungLoeschen#kontrolle",
    "tag": "2026-11-27",
-   "uhr": "2026-11-27T22:04",
+   "uhr": "2026-11-27T22:03",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -25195,7 +25162,7 @@
   {
    "id": "2026-11-27|verwaltung|ohne-r0|verwaltungRepository.urlaubVorlageEntfernen#kontrolle",
    "tag": "2026-11-27",
-   "uhr": "2026-11-27T22:05",
+   "uhr": "2026-11-27T22:04",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -25268,7 +25235,7 @@
   {
    "id": "2026-11-27|lnb|ohne-r0|lnManagementRepository.tankbelegDateiWiederherstellen#kontrolle",
    "tag": "2026-11-27",
-   "uhr": "2026-11-27T22:06",
+   "uhr": "2026-11-27T22:05",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -25345,7 +25312,7 @@
   {
    "id": "2026-11-27|verwaltung|ohne-r0|verwaltungRepository.schulungWiederherstellen#kontrolle",
    "tag": "2026-11-27",
-   "uhr": "2026-11-27T22:07",
+   "uhr": "2026-11-27T22:06",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -25427,7 +25394,7 @@
   {
    "id": "2026-11-27|verwaltung|rueckweg|abwesenheitTor.erfassen#kontrolle",
    "tag": "2026-11-27",
-   "uhr": "2026-11-27T22:08",
+   "uhr": "2026-11-27T22:07",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -25479,7 +25446,7 @@
   {
    "id": "2026-11-27|fuhrpark|rueckweg|fuhrparkRepository.panneMelden#kontrolle",
    "tag": "2026-11-27",
-   "uhr": "2026-11-27T22:09",
+   "uhr": "2026-11-27T22:08",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -25547,7 +25514,7 @@
   {
    "id": "2026-11-27|mitarbeiter|rueckweg|kraftstoffRepository.belegEinreichen#kontrolle",
    "tag": "2026-11-27",
-   "uhr": "2026-11-27T22:10",
+   "uhr": "2026-11-27T22:09",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -25617,7 +25584,7 @@
   {
    "id": "2026-11-27|mitarbeiter|rueckweg|kraftstoffRepository.belegErgaenzen#kontrolle",
    "tag": "2026-11-27",
-   "uhr": "2026-11-27T22:11",
+   "uhr": "2026-11-27T22:10",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m03"
@@ -25687,7 +25654,7 @@
   {
    "id": "2026-11-27|lnb|rueckweg|dokumentAblage.entwurfAnlegen#kontrolle",
    "tag": "2026-11-27",
-   "uhr": "2026-11-27T22:12",
+   "uhr": "2026-11-27T22:11",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -25738,7 +25705,7 @@
   {
    "id": "2026-11-27|lnb|rueckweg|dokumentAblage.nachfuehren#kontrolle",
    "tag": "2026-11-27",
-   "uhr": "2026-11-27T22:13",
+   "uhr": "2026-11-27T22:12",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -25807,7 +25774,7 @@
   {
    "id": "2026-11-27|lnb|rueckweg|dokumentAblage.speichern#kontrolle",
    "tag": "2026-11-27",
-   "uhr": "2026-11-27T22:14",
+   "uhr": "2026-11-27T22:13",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -25866,7 +25833,7 @@
   {
    "id": "2026-11-27|mitarbeiter|rueckweg|dokumentAblage.unterschreiben#kontrolle",
    "tag": "2026-11-27",
-   "uhr": "2026-11-27T22:15",
+   "uhr": "2026-11-27T22:14",
    "akteur": {
     "profil": "mitarbeiter",
     "konto": "p-vt2609-m01"
@@ -25937,7 +25904,7 @@
   {
    "id": "2026-11-27|teamleiter|rueckweg|entscheidungRepository.wirkungErfassen#kontrolle",
    "tag": "2026-11-27",
-   "uhr": "2026-11-27T22:16",
+   "uhr": "2026-11-27T22:15",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -26005,7 +25972,7 @@
   {
    "id": "2026-11-27|verwaltung|rueckweg|funktionenRepository.funktionenBestaetigen#kontrolle",
    "tag": "2026-11-27",
-   "uhr": "2026-11-27T22:17",
+   "uhr": "2026-11-27T22:16",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"

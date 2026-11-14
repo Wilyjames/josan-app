@@ -1625,9 +1625,9 @@
    ]
   },
   {
-   "id": "2026-11-26|gf|ohne-g0|sonstigeAntraegeRepository.antragBearbeiten#kontrolle",
+   "id": "2026-11-26|gf|ohne-grund|sonstigeAntraegeRepository.antragBearbeiten#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T18:05",
+   "uhr": "2026-11-26T18:07",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -1637,15 +1637,24 @@
    "tor": "sonstigeAntraegeRepository.antragBearbeiten",
    "torOrt": "src/modules/antraege/repository.js:1765",
    "eingabe": {
-    "id": "vt2609-av-m12-vorschuss",
-    "status": "abgelehnt",
-    "notiz": "",
-    "bearbeitetVon": "chefin"
+    "id": "<id du Vorschuss de 300 € de M01, rendu par 2026-11-26|mitarbeiter|passage|sonstigeAntraegeRepository.antragStellen#kontrolle>",
+    "status": "genehmigt",
+    "notiz": "LAUF 4, essai : 300 € accordés, coupe au salaire du 15.12.",
+    "bearbeitetVon": "chefin",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:sonstige_antraege"
+     }
+    },
+    "grund": ""
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Eine Ablehnung braucht einen Grund — bitte die Notiz ausfüllen",
-    "quelle": "src/modules/antraege/repository.js:573"
+    "motif": "refus introuvable dans la source (voir le compte rendu K4)",
+    "quelle": null
    },
    "lesen": [
     {
@@ -1662,13 +1671,12 @@
     {
      "porte": "sonstigeAntraegeRepository.antragBearbeiten",
      "kontrolle": "MISSING REASON",
-     "stand": "ohne",
-     "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
+     "stand": "gruen",
+     "zeile": "src/modules/antraege/repository.js:569",
+     "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
-     "motif": "Eine Ablehnung braucht einen Grund — bitte die Notiz ausfüllen",
-     "quelle": "src/modules/antraege/repository.js:573",
-     "erwartung": "le code G0 dit qu'aucun motif n'est dû ; la source exige pourtant un motif pour une Ablehnung : un Vorschuss refusé sans notiz est refusé par la porte (un genehmigt sans notiz, lui, passe)"
+     "motif": "refus introuvable dans la source (voir le compte rendu K4)",
+     "quelle": null
     }
    ],
    "deckt": [
@@ -1681,7 +1689,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "MISSING REASON (G0) de sonstigeAntraegeRepository.antragBearbeiten : le code G0 dit qu'aucun motif n'est dû ; la source exige pourtant un motif pour une Ablehnung : un Vorschuss refusé sans notiz est refusé par la porte (un genehmigt sans notiz, lui, passe)",
+   "text": "Bettina Rau tente sonstigeAntraegeRepository.antragBearbeiten sans motif : refus (la décision sur un Antrag (Vorschuss de M01, 300 €) : statut genehmigt ou abgelehnt, bearbeitetVon, bearbeitungNotiz, échéance abzugFaellig posée à l'accord)",
    "rezept": {
     "schirm": "antr",
     "anker": [
@@ -1692,6 +1700,9 @@
    "funktion": [
     "BE|gf|chefin-vorschuss",
     "BE|teamleiter|teamleiter-antrag-urlaub"
+   ],
+   "nach": [
+    "2026-11-26|mitarbeiter|passage|sonstigeAntraegeRepository.antragStellen#kontrolle"
    ]
   },
   {
@@ -1863,7 +1874,7 @@
     "BE|teamleiter|teamleiter-antrag-urlaub"
    ],
    "nach": [
-    "2026-11-26|gf|ohne-g0|sonstigeAntraegeRepository.antragBearbeiten#kontrolle",
+    "2026-11-26|gf|ohne-grund|sonstigeAntraegeRepository.antragBearbeiten#kontrolle",
     "2026-11-26|mitarbeiter|passage|sonstigeAntraegeRepository.antragStellen#kontrolle"
    ]
   },
@@ -7358,9 +7369,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnExportRepository.hinterlegen (src/modules/dateien/lohnexport.js:360)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnExportRepository.hinterlegen (src/modules/dateien/lohnexport.js:407)",
    "tor": "lohnExportRepository.hinterlegen",
-   "torOrt": "src/modules/dateien/lohnexport.js:360",
+   "torOrt": "src/modules/dateien/lohnexport.js:407",
    "eingabe": {
     "eintrag": {
      "monat": "2026-10",
@@ -7429,7 +7440,7 @@
      "porte": "lohnExportRepository.hinterlegen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/lohnexport.js:413",
+     "zeile": "src/modules/dateien/lohnexport.js:469",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -7437,7 +7448,7 @@
      "porte": "lohnExportRepository.hinterlegen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/lohnexport.js:399",
+     "zeile": "src/modules/dateien/lohnexport.js:446",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "chaque appel écrit une pièce neuve (uid) et archive celle de même clé encore aktuelle : une seule pièce « aktuell » par clé, l'ancienne passe archiviert avec ersetztAm et ersetztDurch, et la porte rend { ersetzt } pour que l'écran dise « Ersetzt die Datei vom … »",
@@ -7447,7 +7458,7 @@
      "porte": "lohnExportRepository.hinterlegen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/lohnexport.js:386",
+     "zeile": "src/modules/dateien/lohnexport.js:433",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohn_export_abgelegt",
@@ -7521,9 +7532,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnExportRepository.hinterlegen (src/modules/dateien/lohnexport.js:360)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnExportRepository.hinterlegen (src/modules/dateien/lohnexport.js:407)",
    "tor": "lohnExportRepository.hinterlegen",
-   "torOrt": "src/modules/dateien/lohnexport.js:360",
+   "torOrt": "src/modules/dateien/lohnexport.js:407",
    "eingabe": {
     "eintrag": {
      "monat": "2026-10",
@@ -7571,7 +7582,7 @@
      "porte": "lohnExportRepository.hinterlegen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/lohnexport.js:413",
+     "zeile": "src/modules/dateien/lohnexport.js:469",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Export“ nicht schreiben",
@@ -7625,9 +7636,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnExportRepository.hinterlegen (src/modules/dateien/lohnexport.js:360)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnExportRepository.hinterlegen (src/modules/dateien/lohnexport.js:407)",
    "tor": "lohnExportRepository.hinterlegen",
-   "torOrt": "src/modules/dateien/lohnexport.js:360",
+   "torOrt": "src/modules/dateien/lohnexport.js:407",
    "eingabe": {
     "eintrag": {
      "monat": "2026-10",
@@ -7656,7 +7667,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnexporte",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/dateien/lohnexport.js:378"
+      "clefQuelle": "src/modules/dateien/lohnexport.js:425"
      },
      {
       "was": "état final",
@@ -7686,14 +7697,14 @@
      "porte": "lohnExportRepository.hinterlegen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/lohnexport.js:378",
+     "zeile": "src/modules/dateien/lohnexport.js:425",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnexporte",
-      "clefQuelle": "src/modules/dateien/lohnexport.js:378"
+      "clefQuelle": "src/modules/dateien/lohnexport.js:425"
      },
      "endzustand": "les deux pièces (DATEV et CSV du mois) sont « aktuell » : clés différentes, rien n'est archivé ; la seconde écriture, rejouée sur l'état frais, relit la liste du premier dépôt et y ajoute la sienne"
     }
@@ -8542,7 +8553,7 @@
      "porte": "durchfuehrungRepository.setzen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/durchfuehrung/repository.js:384",
+     "zeile": "src/modules/durchfuehrung/repository.js:352",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -10862,7 +10873,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:707 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:724 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft",
@@ -10941,7 +10952,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:707 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:724 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft",
@@ -11044,7 +11055,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:707 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:724 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft",
@@ -40592,9 +40603,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnExportRepository.hinterlegen (src/modules/dateien/lohnexport.js:360)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnExportRepository.hinterlegen (src/modules/dateien/lohnexport.js:407)",
    "tor": "lohnExportRepository.hinterlegen",
-   "torOrt": "src/modules/dateien/lohnexport.js:360",
+   "torOrt": "src/modules/dateien/lohnexport.js:407",
    "eingabe": {
     "eintrag": {
      "monat": "2026-10",
@@ -40642,7 +40653,7 @@
      "porte": "lohnExportRepository.hinterlegen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dateien/lohnexport.js:413",
+     "zeile": "src/modules/dateien/lohnexport.js:469",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Export“ nicht schreiben",
@@ -67660,9 +67671,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnExportRepository.hinterlegen (src/modules/dateien/lohnexport.js:360)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnExportRepository.hinterlegen (src/modules/dateien/lohnexport.js:407)",
    "tor": "lohnExportRepository.hinterlegen",
-   "torOrt": "src/modules/dateien/lohnexport.js:360",
+   "torOrt": "src/modules/dateien/lohnexport.js:407",
    "eingabe": {
     "eintrag": {
      "monat": "2026-10",
@@ -71475,7 +71486,7 @@
     "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:707 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:724 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft",
