@@ -1,0 +1,42 @@
+CONFLIT MT-04 (m5/t41-material-1114) contre J1 (A11Y-TUTO) — LA RESOLUTION, VERIFIEE
+train 41 · ecrit le 14.11.2026 15:4xZ par A11Y-TUTO · base du calcul : candidat 41 @08d738bcb1
+
+CE QUE C'EST
+Un conflit de VOISINAGE seulement : aucune ligne commune. Dans chacun des deux
+fichiers, MT-04 change une ligne d'import et J1 en change une autre, voisine ;
+les deux tombent dans la fenetre de contexte de git, qui marque donc un conflit.
+Une seule region par fichier, deux lignes chacune. On GARDE LES DEUX : une ligne
+de chaque cote. Rien a arbitrer, rien a perdre.
+
+=== 1. src/modules/material/components/MaterialAktionSheet.jsx ===
+La region va de <<<<<<< a >>>>>>> ; elle est remplacee par ces DEUX lignes,
+dans cet ordre (ligne 1 = notre cote HEAD, ligne 2 = le cote MT-04) :
+
+L1 (HEAD / J1) :
+import DatumFeld from "../../../components/DatumFeld.jsx"; import { dialogA11y } from "../../../lib/dialogFokus.js";
+
+L2 (MT-04) :
+/* AUD-D09-301 (04.11.2026) : « 7,5 » restait 75 dans un champ numérique — ZahlFeld lit la virgule. */ import ZahlFeld from "../../../components/ZahlFeld.jsx"; import { zahlAnzeige } from "../../../lib/zahlEingabe.js"; import { artikelStand, matEinheitCode, matKategorieLabel, matKategorieIcon, einheitFehler, rueckgabeFehler, rueckgabeStand, einheitHalter, matQrKennung, stueckGanzFehler, normName, planMengeNachAusgabe } from "../logic.js"; import { artikelEinheit, einheitZusatz } from "../materialName.js";
+
+=== 2. src/modules/material/components/MaterialMaBereich.jsx ===
+Meme chose, mais l'ordre est inverse (ligne 1 = le cote MT-04, ligne 2 = notre
+cote HEAD), parce que c'est la ligne de logic.js qui vient d'abord dans ce fichier :
+
+L1 (MT-04) :
+import { meinMaterial, meinMaterialOhneUnterwegs, istAblehnungsGegenbuchung, maVerlaufWort, meinVerlauf, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle, matQrKennung, matDeepZiel, MAT_QR_ERSETZT, mengenJeEinheit, stueckGanzFehler, normName } from "../logic.js"; import { nichtGesendetIds, nichtGesendetHinweisIds, NICHT_GESENDET_WORT, maRueckgabeAnzeige, ohneUngesendete, mitGeparkten, ausstehendeRueckgaben } from "../rueckgabeTuer.js"; import { ausstandEintrag } from "../../../lib/storage.js";   // K1-MATERIAL-FIX 31.10 : une Rückgabe seulement garée sur l'appareil le DIT
+
+L2 (HEAD / J1) :
+import MaterialScan from "./MaterialScan.jsx"; import { dialogA11y } from "../../../lib/dialogFokus.js";
+
+PREUVE (sur l'arbre fusionne, les deux fichiers resolus ainsi)
+- src/lib/__tests__/t31-dialog-fokus.test.js : EXIT=0, 10 verts
+  (le banc de J1, qui balaie tous les .jsx : les deux dialogues gardent leur dialogA11y)
+- src/modules/material/__tests__/das-aktionsblatt-nennt-seine-ursache-und-seine-einheit.test.jsx
+  + p024-08-aktionsheet-escape.test.js + p094-06-v15-ma-bereich-felder.test.js : EXIT=0, 20 verts
+- 0 marqueur de conflit restant dans les deux fichiers ; dialogA11y present 2 fois dans
+  chacun (l'import et l'emploi), et les imports de MT-04 (normName, planMengeNachAusgabe)
+  sont la.
+
+LES AUTRES CONFLITS DE CETTE FUSION NE SONT PAS A MOI, je n'y touche pas :
+docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-11-28.kontrolle.json, 2026-11-30, 2026-12-04,
+scripts/v10/lauf4/kontrollen.mjs, src/modules/durchfuehrung/repository.js.
