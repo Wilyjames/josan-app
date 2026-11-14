@@ -402,3 +402,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 - 14.11 01:48Z M4 : JETON a posteriori gf38 L1-L5 @5839139f7c : backup.js l.205, roles.js l.1695 (1901), verlauf/aktionen +2. err24 prod 0 après allumage lohn:ohne_pause_schicht.
 - 14.11 01:50Z M4 : DÉPLOIEMENT n°7 EN PROD 01:49Z @1c3b16b892 (index-zuklTsRR.js, 140) : ausgabe-art @68692a6372. ALLUMÉ material:ausgabe_ablage_foto = an (staging puis prod, 01:50Z).
 - 14.11 02:05Z M4 : DÉPLOIEMENT n°8 EN PROD 02:03Z @41551759f5 (index-DCNK5H1G.js, 140) : rech Storno @e1f61f145c. ALLUMÉ rechnung.register_v5 = an (staging puis prod, 02:05Z) après lecture LOCALE du vrai classeur (742 lignes, 126 Stornos, 35 Ersatz, 0 introuvable). OUI épingle n297 ⑫ (chef-37).
+- 14.11 02:19Z M4 : OUI acte déclaré 558 → 562 lauf4/m4-rejeu-des-presumes (38, porte T07 432370). rech : onglet 2025 non lu = formules sans valeurs en cache (pas l en-tête).
