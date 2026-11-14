@@ -771,7 +771,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // modules/projekte/__tests__/t51-w4-onglet (AN, un Los). Le nom n'est attendu que si le fichier existe (W4 pas encore
       // fusionné sur W1) : sitôt présent, il doit se taire ici, et il rougit ce banc le jour où il peint ou disparaît d'un arbre qui l'a.
       ...(Object.keys(SOURCES).some((p) => nomDe(p) === "projekte/TrackerAlarm") ? ["projekte/TrackerAlarm"] : []),
-      "zeitbefund/IstOhnePerson",          // T41 · P1 P18 (D6) : sous read_from["zeit:ist_person_zuordnen"] AUS (ou sans le droit sonder.ist_person_zuordnen) → `return null` ; peint AN dans zeitbefund/__tests__/d6-ohne-person ③
+      "zeitbefund/IstOhnePerson", ...(Object.keys(SOURCES).some((p) => nomDe(p) === "verwaltung/UrlaubJahreswechselKnopf") ? ["verwaltung/UrlaubJahreswechselKnopf"] : []), /* T41 · P1 P37 (lu ; reprise M3 rech 14.11) : sous urlaub:jahreswechsel_18h AUS (luAn), ou sans compte resté sur l'an passé → `return null` (son en-tête le dit pour ce banc) ; attendu seulement si le fichier existe, comme TrackerAlarm */          // T41 · P1 P18 (D6) : sous read_from["zeit:ist_person_zuordnen"] AUS (ou sans le droit sonder.ist_person_zuordnen) → `return null` ; peint AN dans zeitbefund/__tests__/d6-ohne-person ③
     ];
     const vides = RAPPORT.filter((r) => r.art === "ok" && r.laenge === 0).map((r) => r.nom).sort();
     expect(vides,
