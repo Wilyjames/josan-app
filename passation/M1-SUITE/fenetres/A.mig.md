@@ -88,3 +88,9 @@
 ## RÈGLE DU PROPRIÉTAIRE (10:27Z, relayée par CTRL) — EN TÊTE DE TOUT
 J'écris SEULEMENT à CTRL (session_016ocQJZZfBtKDBN9TQW42UH) : plus à M4, ni aux autres fenêtres (M3, M5, a2-droits…), ni par le bus ni par send_message. CTRL route. Format court : ÉTAT A.mig : <item> · <état> · <branche@commit> · <besoin>.
 État 10:27Z : train 40 = 15 SQL (E7 433010/432970/432980/432990/433050 · E1 433090/100/110 · F2 433130 · paie 433000/432360/429943/433300 · D5 432940/432950), dry-run 15/15 ; j'attends « gel 39 = <commit> ». Détail : travail/A.mig/ORDRE-SQL-40-41.md.
+
+## ÉTAT 11:36Z (remplace les états précédents)
+- FAIT : m4/t39-m02-1114@1665db853b (m02 vert) ; m4/t40-sql-1114@b1d40912f4 (E7, E1, F2, P04, P05, P07, D5, cron 433160) ; m4/t41-sql-1114@71be5962eb (A8, C2, D5-G42, H1, A14 écrite, P26). Ordre : travail/M4/ORDRE-SQL-40-41-42.md.
+- J'ATTENDS (M4 via CTRL) : P06 v2 sans anon ? ; D8 433280 abandon ? ; B16 doublon du lot J 109100 ?
+- EN COURS : m4/t42-sql-1114 (B6/B7 → A16 → B15 → A17 → A19 → A20 → A21 → A22 → D11 → GF-05 → L3).
+- Pièges : manifeste fusionné en JSON (scratchpad/manimerge.py) ; renumérotation = en-tête seul (scratchpad/renum.sh) ; marqueurs de greffe anciens gardés dans les bancs ; bancs qui lisent du code client → restent au client ; rouge base c-eventlog ⑤ (103/102) : pas de borne montée.
