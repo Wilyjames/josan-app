@@ -1,0 +1,28 @@
+# T41 · P3 P56 (= P1 P41) · AU nachreichen — lignes de src/legacy/App.jsx
+# Déposé par M3.ma-a (couloir C-MA-a). Base des numéros : candidat gel 39 e0744362ca.
+# On REMPLACE la ligne entière, on n'insère jamais. 4 lignes, toutes dans src/legacy/App.jsx.
+# Prouvé chez moi en appliquant ces 4 lignes sur e0744362ca (bancs verts, voir RENDU) ; non commité dans ma branche.
+
+## ligne 403 — P56 : le bouton « AU nachreichen » du salarié
+FICHIER: src/legacy/App.jsx
+LIGNE: 403
+ANCIENNE: import { abwesenheitTor } from "../modules/abwesenheit/repository.js"; import { abwesenheitWirkung, feiertageFuerKonto, feiertageZeitraum, nachrichtEinfuegen } from "../modules/abwesenheit/wirkung.js"; import { UrlaubVorschauZeile } from "../modules/abwesenheit/components/UrlaubGenehmigungZeile.jsx"; import { useUrlaubVorschau } from "../modules/abwesenheit/useUrlaubVorschau.js"; import { genehmigungDetails, stornoDetails, vorschauZeile, bezahltNichtVomKonto } from "../modules/abwesenheit/urlaubGenehmigung.js";
+NOUVELLE: import { abwesenheitTor } from "../modules/abwesenheit/repository.js"; import MaAuNachreichen from "../modules/abwesenheit/components/MaAuNachreichen.jsx"; import { abwesenheitWirkung, feiertageFuerKonto, feiertageZeitraum, nachrichtEinfuegen } from "../modules/abwesenheit/wirkung.js"; import { UrlaubVorschauZeile } from "../modules/abwesenheit/components/UrlaubGenehmigungZeile.jsx"; import { useUrlaubVorschau } from "../modules/abwesenheit/useUrlaubVorschau.js"; import { genehmigungDetails, stornoDetails, vorschauZeile, bezahltNichtVomKonto } from "../modules/abwesenheit/urlaubGenehmigung.js";
+
+## ligne 20023 — P56 : MaAntraege reçoit l'écrivain de la liste (le dépôt repeint la ligne sans recharger)
+FICHIER: src/legacy/App.jsx
+LIGNE: 20023
+ANCIENNE:       {(tab==="antr"||tab==="tank")&&<MaAntraege onTeam={zuTeam} key={tab} nur={tab==="tank"?"kraftstoff":null} antraege={antraege} name={name} setModal={setModal} me={me} data={data} toast={toast} setLnState={setLnState} oeffne={tab==="tank"?null:antrOeffne} nurLesen={nurLesen} meId={(konto&&konto.mitarbeiter_id)||null}
+NOUVELLE:       {(tab==="antr"||tab==="tank")&&<MaAntraege onTeam={zuTeam} key={tab} nur={tab==="tank"?"kraftstoff":null} antraege={antraege} name={name} setModal={setModal} me={me} data={data} toast={toast} setLnState={setLnState} setAntraege={setAntraege} oeffne={tab==="tank"?null:antrOeffne} nurLesen={nurLesen} meId={(konto&&konto.mitarbeiter_id)||null}
+
+## ligne 21467 — P56 : même écrivain, passé au bouton
+FICHIER: src/legacy/App.jsx
+LIGNE: 21467
+ANCIENNE: function MaAntraege({onTeam,antraege,name,setModal,me,data,toast,setLnState,zurueckZuTeam=false,oeffne,meId=null,zurSchicht,nur=null,nurLesen=false}){
+NOUVELLE: function MaAntraege({onTeam,antraege,name,setModal,me,data,toast,setLnState,zurueckZuTeam=false,oeffne,meId=null,zurSchicht,nur=null,setAntraege=null,nurLesen=false}){
+
+## ligne 21550 — P56 : sous sa Krankmeldung sans AU, le geste de dépôt (02-H1)
+FICHIER: src/legacy/App.jsx
+LIGNE: 21550
+ANCIENNE:           return <>{d.art?tt(d.art):""}{detailZumZeigen(d.text)}</>;})()}{a.betrag?` · ${euro(a.betrag)}`:""}{a.von?` · ${berlinDatum(a.von)}→${berlinDatum(a.bis||a.von)}`:""}{a.fileId?tt("· 📎 AU"):""}</span></div><AbwesenheitWaechter.Zurueckziehen antrag={a} name={name} toast={toast} nurLesen={nurLesen}/>
+NOUVELLE:           return <>{d.art?tt(d.art):""}{detailZumZeigen(d.text)}</>;})()}{a.betrag?` · ${euro(a.betrag)}`:""}{a.von?` · ${berlinDatum(a.von)}→${berlinDatum(a.bis||a.von)}`:""}{a.fileId?tt("· 📎 AU"):""}</span></div><AbwesenheitWaechter.Zurueckziehen antrag={a} name={name} toast={toast} nurLesen={nurLesen}/><MaAuNachreichen antrag={a} name={name} setAntraege={setAntraege} toast={toast} nurLesen={nurLesen}/>
