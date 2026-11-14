@@ -1,0 +1,150 @@
+# P3-P18 · src/legacy/App.jsx (22 lignes) + src/lib/backup.js (1 ligne) · base origin/m4/train39-gel-1114 @e0744362ca
+# source m1/ba-22-d5-39-1113 @a25007278a (diff depuis a/train39b @bfb0ff2e17)
+# D5 ma-erreichbarkeit : « Plan senden » exact par cellule. Interrupteur mae:client — AUS.
+# REMPLACEMENT seul, 0 insertion — VÉRIFIÉ : App.jsx 22521 → 22521, backup.js 2308 → 2308.
+# Les 23 anciennes lignes sont IDENTIQUES au candidat (aucun recalage).
+# backup.js l.355 : ajoute "state:wa_ohne" à ZUSATZ_BACKUP_KEYS (sauvegarde seule, pas STATE_KEYS).
+#
+# PREUVE DE POSE (faite en local sur ma branche, puis défaite) :
+#   ma branche seule ................................ 22 rouges / 283 essais (ma-erreichbarkeit)
+#   + ces 23 lignes + MaPlan.jsx (C-MA-b) ...........  9 rouges, tous pglite
+#   + les 2 migrations 432940/432950 (M4) ........... 25 fichiers VERTS, 283/283, EXIT=0
+# Les 9 derniers rouges étaient donc bien ceux des migrations, et rien d autre.
+
+--- src/legacy/App.jsx LIGNE 73
+ANCIEN:
+import { gemerkt, wochenFuerMonate, wochenUm } from "../lib/planSelektoren.js"; import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, euroTausend, fmtH, stunden, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js"; import { uhrzeitAnzeige } from "../lib/uhrzeitAnzeige.js";   /* R35 Cockpit : l heure se lit d une seule graphie */ import { msgsErinnerungErneuern } from "../lib/msgsErneuern.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */
+NOUVEAU:
+import { gemerkt, wochenFuerMonate, wochenUm } from "../lib/planSelektoren.js"; import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, euroTausend, fmtH, stunden, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js"; import { uhrzeitAnzeige } from "../lib/uhrzeitAnzeige.js"; import { meineFiche } from "../modules/einsatzsteuerung/meineSchicht.js"; import NichtGesendetMarke from "../modules/einsatzsteuerung/components/NichtGesendetMarke.jsx"; import { maeClientAn } from "../modules/bestaetigung/maeClient.js";   /* R35 Cockpit : l heure se lit d une seule graphie */ import { msgsErinnerungErneuern } from "../lib/msgsErneuern.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */
+
+--- src/legacy/App.jsx LIGNE 74
+ANCIEN:
+import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt, planModell, planBildBegleittext, schichtModell } from "../lib/planNachricht.js"; import MaSchichtInfo from "../components/MaSchichtInfo.jsx"; import { planAnAlleSenden, weltFuerMa, schichtFreigegeben } from "../modules/einsatzsteuerung/planSenden.js"; import PlanSendenZeile from "../modules/einsatzsteuerung/components/PlanSendenKnopf.jsx"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */   // 24.10 : l'envoi du plan a UN fabricant, et sa ligne vit au Planungsassistent apres Zwilling (imports poses sur une ligne existante — App.jsx est cite par numero de ligne)
+NOUVEAU:
+import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt, planModell, planBildBegleittext, schichtModell } from "../lib/planNachricht.js"; import MaSchichtInfo from "../components/MaSchichtInfo.jsx"; import { planAnAlleSenden, weltFuerMa, schichtFreigegeben, nichtGesendeteSchichten, planAusschluss, waGesendet, waPersonGesendet, zellNamenImText, personenKanon, waOhneUmhaengen } from "../modules/einsatzsteuerung/planSenden.js"; export { WochenboardGrid }; import PlanSendenZeile from "../modules/einsatzsteuerung/components/PlanSendenKnopf.jsx"; import { useErinnerungenWoche } from "../modules/bestaetigung/erinnerungenWoche.js"; import { useWaOhne } from "../modules/einsatzsteuerung/useWaOhne.js"; import WaZeileHinweis from "../modules/einsatzsteuerung/components/WaZeileHinweis.jsx"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */   // 24.10 : l'envoi du plan a UN fabricant, et sa ligne vit au Planungsassistent apres Zwilling (imports poses sur une ligne existante — App.jsx est cite par numero de ligne)
+
+--- src/legacy/App.jsx LIGNE 3050
+ANCIEN:
+  const mitarbeiterUmbenennen=(mid,alt,neu)=>{const p=umbenennenPlan({mitarbeiter:data&&data.stammdaten&&data.stammdaten.mitarbeiter,weeks:data&&data.weeks,conf,wa:waState,durchfuehrung,antraege,id:mid,alt,neu});if(p.nichts)return p;const imClient=()=>{p.wochen.forEach(x=>updateWeek(x.tag,w=>{wocheUmbenennen(w,alt,neu,mid);}));if(p.zahlen.conf)setConf(p.conf);if(p.zahlen.wa)setWaState(p.wa);if(p.zahlen.durchfuehrung){setDurchfuehrung(p.durchfuehrung);setDurchfuehrungState(p.durchfuehrung);sSet("state:durchfuehrung",p.durchfuehrung).catch(e=>console.warn("[stammdaten] Zeitbefund-Umbenennung",e));}if(p.zahlen.antraege)setAntraege(p.antraege);if(!p.geteilt)bestaetigungNamenRepository.umhaengen(alt,neu).catch(e=>console.warn("[stammdaten] Bestätigungs-Umbenennung",e));if(!p.geteilt){zeitbefundNamenRepository.umhaengen(alt,neu,{mitarbeiter:data&&data.stammdaten&&data.stammdaten.mitarbeiter,id:mid}).catch(e=>console.warn("[stammdaten] Zeitbefund-Umbenennung (state:zeitbefunde)",e));sonderfallNamenRepository.umhaengen(alt,neu,{mitarbeiter:data&&data.stammdaten&&data.stammdaten.mitarbeiter,id:mid}).catch(e=>console.warn("[stammdaten] Sonderfall-Umbenennung",e));}};p.fertig=umbenennenAmServer(mid,alt,neu).then(r=>{if(r===null){imClient();return true;}try{if(frischLesen.current)frischLesen.current({});}catch{/* le filet des deux minutes reste */}return true;}).catch(e=>{console.warn("[stammdaten] Umbenennung (Server)",e);toast(String((e&&e.message)||e),"err");return false;});return p;};   /* P019-F1b : le serveur d abord — la cascade du plan ne part plus du client quand le serveur la fait (25 refus « Einsatztabelle ») ; `fertig` dit si le succès peut se dire */   /* R3.3 (Befund Produktion, ´ → ’) : en équipe, toute la cascade passe par mitarbeiter_umbenennen (une transaction, droit schreiben.verwaltung) ; imClient = repli démo/hors ligne */const shared={mitarbeiterUmbenennen,onTutorial:tutOeffnen,data,wi,setWi,antraege,setAntraege,hinweise,setHinweise,conf,setConf,waState,setWaState,
+NOUVEAU:
+  const mitarbeiterUmbenennen=(mid,alt,neu)=>{const p=umbenennenPlan({mitarbeiter:data&&data.stammdaten&&data.stammdaten.mitarbeiter,weeks:data&&data.weeks,conf,wa:waState,durchfuehrung,antraege,id:mid,alt,neu});if(p.nichts)return p;const imClient=()=>{p.wochen.forEach(x=>updateWeek(x.tag,w=>{wocheUmbenennen(w,alt,neu,mid);}));if(p.zahlen.conf)setConf(p.conf);if(maeClientAn()){if(!p.geteilt)waOhneUmhaengen(alt,neu,mid).then(n=>{if(n===null){console.warn("[stammdaten] state:wa_ohne nicht frisch gelesen — Sendezeiten bleiben beim alten Namen (erneut senden)");return;}if(p.zahlen.wa)setWaState(p.wa);});}else if(p.zahlen.wa)setWaState(p.wa);   /* D5 (39) : sous mae:client */if(p.zahlen.durchfuehrung){setDurchfuehrung(p.durchfuehrung);setDurchfuehrungState(p.durchfuehrung);sSet("state:durchfuehrung",p.durchfuehrung).catch(e=>console.warn("[stammdaten] Zeitbefund-Umbenennung",e));}if(p.zahlen.antraege)setAntraege(p.antraege);if(!p.geteilt)bestaetigungNamenRepository.umhaengen(alt,neu).catch(e=>console.warn("[stammdaten] Bestätigungs-Umbenennung",e));if(!p.geteilt){zeitbefundNamenRepository.umhaengen(alt,neu,{mitarbeiter:data&&data.stammdaten&&data.stammdaten.mitarbeiter,id:mid}).catch(e=>console.warn("[stammdaten] Zeitbefund-Umbenennung (state:zeitbefunde)",e));sonderfallNamenRepository.umhaengen(alt,neu,{mitarbeiter:data&&data.stammdaten&&data.stammdaten.mitarbeiter,id:mid}).catch(e=>console.warn("[stammdaten] Sonderfall-Umbenennung",e));}};p.fertig=umbenennenAmServer(mid,alt,neu).then(r=>{if(r===null){imClient();return true;}try{if(frischLesen.current)frischLesen.current({});}catch{/* le filet des deux minutes reste */}return true;}).catch(e=>{console.warn("[stammdaten] Umbenennung (Server)",e);toast(String((e&&e.message)||e),"err");return false;});return p;};   /* P019-F1b : le serveur d abord — la cascade du plan ne part plus du client quand le serveur la fait (25 refus « Einsatztabelle ») ; `fertig` dit si le succès peut se dire */   /* R3.3 (Befund Produktion, ´ → ’) : en équipe, toute la cascade passe par mitarbeiter_umbenennen (une transaction, droit schreiben.verwaltung) ; imClient = repli démo/hors ligne */const shared={mitarbeiterUmbenennen,onTutorial:tutOeffnen,data,wi,setWi,antraege,setAntraege,hinweise,setHinweise,conf,setConf,waState,setWaState,
+
+--- src/legacy/App.jsx LIGNE 6484
+ANCIEN:
+function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onOpen,onAddDay,onDelSchicht,onTagAktivieren,onDuplizieren,onSpuren,onSoll,vorwoche=null,onVerschieben=null,onLoeschen,onZwilling=null,zwillingLage=null,sperreVon=null,ukVon=null}){
+NOUVEAU:
+function WochenboardGrid({week,conf,bestVon,ngVon=null,search,filters,maxH,qualis,arbzg,onOpen,onAddDay,onDelSchicht,onTagAktivieren,onDuplizieren,onSpuren,onSoll,vorwoche=null,onVerschieben=null,onLoeschen,onZwilling=null,zwillingLage=null,sperreVon=null,ukVon=null}){
+
+--- src/legacy/App.jsx LIGNE 6545
+ANCIEN:
+        farbe:bestVon?bestVon(bi,d,pi):null, /* T7 23.10 (Proprietaire : « ça doit être bien visuel ») : le jeton 🏠 du jour, règle unique du parent (ukVon) */ sperre:sperreVon&&effektiveZelle(pd).name?sperreVon(pd,dayDate(week.monday,d)):null,uk:ukVon&&effektiveZelle(pd).name?ukVon(effektiveZelle(pd).name,dayDate(week.monday,d),b.addr,clean(b.titles&&b.titles[d])):null}));
+NOUVEAU:
+        farbe:bestVon?bestVon(bi,d,pi):null,ng:ngVon?ngVon(bi,d,pi):null, /* LAUF 4 · D1 : nicht gesendet */ /* T7 23.10 (Proprietaire : « ça doit être bien visuel ») : le jeton 🏠 du jour, règle unique du parent (ukVon) */ sperre:sperreVon&&effektiveZelle(pd).name?sperreVon(pd,dayDate(week.monday,d)):null,uk:ukVon&&effektiveZelle(pd).name?ukVon(effektiveZelle(pd).name,dayDate(week.monday,d),b.addr,clean(b.titles&&b.titles[d])):null}));
+
+--- src/legacy/App.jsx LIGNE 6723
+ANCIEN:
+                    <b className={t.nm&&t.farbe?"bst-nm-"+t.farbe:""}>{t.nm||tt("offen")}</b>{(t.auto||t.uk||t.sperre)&&<span className="wm-zusatz">{t.sperre&&<span className="wm-car wm-sperre" role="img" aria-label={t.sperre} title={t.sperre}>⛔</span>}{t.auto&&<span className="wm-car" title={tt("mit Fahrzeug")}>🚗</span>}{t.uk&&<span className={"wm-uk "+t.uk.ton} role="img" aria-label={t.uk.title} title={t.uk.title}>{t.uk.zeichen}</span>}</span>}</div>))}</div>
+NOUVEAU:
+                    <b className={t.nm&&t.farbe?"bst-nm-"+t.farbe:""}>{t.nm||tt("offen")}</b><NichtGesendetMarke grund={t.ng}/>{(t.auto||t.uk||t.sperre)&&<span className="wm-zusatz">{t.sperre&&<span className="wm-car wm-sperre" role="img" aria-label={t.sperre} title={t.sperre}>⛔</span>}{t.auto&&<span className="wm-car" title={tt("mit Fahrzeug")}>🚗</span>}{t.uk&&<span className={"wm-uk "+t.uk.ton} role="img" aria-label={t.uk.title} title={t.uk.title}>{t.uk.zeichen}</span>}</span>}</div>))}</div>
+
+--- src/legacy/App.jsx LIGNE 7237
+ANCIEN:
+  const best=useBestaetigung(week);
+NOUVEAU:
+  const best=useBestaetigung(week);const mae=maeClientAn();const planAusser=useMemo(()=>mae?planAusschluss({statusMap:best.statusMap,antraege,freigaben:vw.urlaubFreigaben,monday:week&&week.monday}):null,[mae,best.statusMap,antraege,vw.urlaubFreigaben,week]);const nichtGesendet=useMemo(()=>!mae||vw.urlaubFreigabenStand==="laedt"?new Map():nichtGesendeteSchichten({week,waState,stammdaten:data&&data.stammdaten,ausser:planAusser}),[mae,week,waState,data,planAusser,vw.urlaubFreigabenStand]);   // LAUF 4 · D1 : nicht gesendet, Schicht par Schicht ; D5 (39) : sous mae:client
+
+--- src/legacy/App.jsx LIGNE 10756
+ANCIEN:
+              const bstFarbe=best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`); // "gruen"|"orange"|"rot"|null
+NOUVEAU:
+              const bstFarbe=best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`);const ngS=nichtGesendet.get(`${week.tag}_${bi}_${d}_${pi}`)||null; // "gruen"|"orange"|"rot"|null
+
+--- src/legacy/App.jsx LIGNE 10845
+ANCIEN:
+                  chips={<>{auslChip(nmC)}{ruheChip(nmC,week.tag,d)}{noteChip(nmC,pd)}{a&&<span className="wchip red">{a}!</span>}{/* 02.10.2026 · SMART v1 §6 — la personne est absente sur sa Schicht : la chaîne du remplacement s ouvre ICI, là où l absence se voit. */}{sakraAbgesagtZeile(bi,pi,d)&&<span className="wchip red" data-anker="kasten.sakra-abgesagt" title={tt("Der Sakra dieser Schicht hat abgelehnt — die Schicht hat keinen Sakra.")}>⚠ {tt("Sakra hat abgesagt")}</span>}{(a||ketteOffenFuer(bi,pi,d))&&!nurLesen&&<button type="button" className="wchip" data-anker="kette.oeffnen" title={tt("Ersatz vorbereiten")} onClick={()=>setErsatzKette({bi,pi,d,kontext:a?null:ketteOffenFuer(bi,pi,d)})}>🔁 {tt("Ersatz vorbereiten")}</button>}{exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ {tt("Zert. abgelaufen")}</span>}{az.map((w,wj)=><span key={wj} className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}</>}
+NOUVEAU:
+                  chips={<><NichtGesendetMarke grund={ngS}/>{auslChip(nmC)}{ruheChip(nmC,week.tag,d)}{noteChip(nmC,pd)}{a&&<span className="wchip red">{a}!</span>}{/* 02.10.2026 · SMART v1 §6 — la personne est absente sur sa Schicht : la chaîne du remplacement s ouvre ICI, là où l absence se voit. */}{sakraAbgesagtZeile(bi,pi,d)&&<span className="wchip red" data-anker="kasten.sakra-abgesagt" title={tt("Der Sakra dieser Schicht hat abgelehnt — die Schicht hat keinen Sakra.")}>⚠ {tt("Sakra hat abgesagt")}</span>}{(a||ketteOffenFuer(bi,pi,d))&&!nurLesen&&<button type="button" className="wchip" data-anker="kette.oeffnen" title={tt("Ersatz vorbereiten")} onClick={()=>setErsatzKette({bi,pi,d,kontext:a?null:ketteOffenFuer(bi,pi,d)})}>🔁 {tt("Ersatz vorbereiten")}</button>}{exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ {tt("Zert. abgelaufen")}</span>}{az.map((w,wj)=><span key={wj} className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}</>}
+
+--- src/legacy/App.jsx LIGNE 11926
+ANCIEN:
+    })()}{/* 24.10 : la ligne « Plan senden » vit APRES Zwilling (ordre de Proprietaire, capture a l'appui) — rendu pose sur la ligne existante, App.jsx est cite par numero de ligne */}{!nurLesen&&<PlanSendenZeile data={data} week={week} wi={wi} hinweise={hinweise} drole={drole} toast={toast} setMsgs={setMsgs} setWaState={setWaState} waState={waState} telefon={telefon} schreibtPlan/>}
+NOUVEAU:
+    })()}{/* 24.10 : la ligne « Plan senden » vit APRES Zwilling (ordre de Proprietaire, capture a l'appui) — rendu pose sur la ligne existante, App.jsx est cite par numero de ligne */}{!nurLesen&&<PlanSendenZeile data={data} week={week} wi={wi} hinweise={hinweise} drole={drole} toast={toast} setMsgs={setMsgs} setWaState={setWaState} waState={waState} {...(mae?{ausser:planAusser,pruefung:vw.urlaubFreigabenStand}:{})} telefon={telefon} schreibtPlan/>}
+
+--- src/legacy/App.jsx LIGNE 11950
+ANCIEN:
+    <WochenboardGrid week={week} wi={wi} conf={conf} bestVon={(bi,d,pi)=>best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`)} search={search} filters={filters} maxH={openBi!=null?mosaicH:null} qualis={qualis} arbzg={arbzg} onOpen={openKasten} onAddDay={nurLesen?null:addForDay} onDelSchicht={nurLesen?null:delSchicht} onTagAktivieren={nurLesen?null:(bi,d)=>{toggleDay(bi,d).catch(e=>console.warn("[plan] Tag aktivieren",e));}}
+NOUVEAU:
+    <WochenboardGrid week={week} wi={wi} conf={conf} bestVon={(bi,d,pi)=>best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`)} ngVon={mae?(bi,d,pi)=>nichtGesendet.get(`${week.tag}_${bi}_${d}_${pi}`)||null:null} search={search} filters={filters} maxH={openBi!=null?mosaicH:null} qualis={qualis} arbzg={arbzg} onOpen={openKasten} onAddDay={nurLesen?null:addForDay} onDelSchicht={nurLesen?null:delSchicht} onTagAktivieren={nurLesen?null:(bi,d)=>{toggleDay(bi,d).catch(e=>console.warn("[plan] Tag aktivieren",e));}}
+
+--- src/legacy/App.jsx LIGNE 12824
+ANCIEN:
+    const n={...conf};delete n[key];
+NOUVEAU:
+    const n={...conf};const zellen=mae?zellNamenImText(eins,name):[];delete n[key];zellen.forEach(x=>delete n[wKey(week.tag,x)]);   // tour 5 (B1) : chaque nom de cellule de la personne (D5 : sous mae:client)
+
+--- src/legacy/App.jsx LIGNE 12825
+ANCIEN:
+    try{await bestaetigungRepository.zuruecknehmen(week.tag,name,a.text.trim()); // P2 : le tri-état repart à « offen »
+NOUVEAU:
+    try{await bestaetigungRepository.zuruecknehmen(week.tag,name,a.text.trim());for(const x of zellen)if(!gleicherName(x,name))await bestaetigungRepository.zuruecknehmen(week.tag,x,a.text.trim()); // P2 : le tri-état repart à « offen »
+
+--- src/legacy/App.jsx LIGNE 12830
+ANCIEN:
+  const eins=useMemo(()=>weekEinsaetze(week).filter(geplanteSchicht),[week]);
+NOUVEAU:
+  const mae=maeClientAn();const eins=useMemo(()=>mae?personenKanon(weekEinsaetze(week).filter(geplanteSchicht),data.stammdaten).eins:weekEinsaetze(week).filter(geplanteSchicht),[mae,week,data.stammdaten]);const erinnerungen=useErinnerungenWoche(mae&&week?week.tag:null);useWaOhne();   // LAUF 4 · tour 5 (B1) ; D5 (39) : sous mae:client (AUS : le 38, aucune lecture)
+
+--- src/legacy/App.jsx LIGNE 12874
+ANCIEN:
+  const curSent=!!waState[curKey];
+NOUVEAU:
+  const curSent=mae?waPersonGesendet(week,eins,cur,waState,data.stammdaten):!!waState[curKey];
+
+--- src/legacy/App.jsx LIGNE 12920
+ANCIEN:
+      await bestaetigungRepository.antwort({tag:week.tag,name:cur,maId:(z.e&&z.e.maId)||null,schichtKey:z.schichtKey,   /* QCM 30.10.2026 · E1 */
+NOUVEAU:
+      await bestaetigungRepository.antwort({tag:week.tag,name:mae?((z.e&&(z.e.zellName||z.e.name))||cur):cur,maId:(z.e&&z.e.maId)||null,schichtKey:z.schichtKey,   /* QCM 30.10.2026 · E1 */
+
+--- src/legacy/App.jsx LIGNE 12922
+ANCIEN:
+        alleSchichten:bstAlleSchichten(week,cur)});
+NOUVEAU:
+        alleSchichten:bstAlleSchichten(week,mae?((z.e&&(z.e.zellName||z.e.name))||cur):cur)});
+
+--- src/legacy/App.jsx LIGNE 12973
+ANCIEN:
+  const nSent=names.filter(n=>waState[wKey(week.tag,n)]).length;
+NOUVEAU:
+  const nSent=names.filter(n=>mae?waPersonGesendet(week,eins,n,waState,data.stammdaten):waState[wKey(week.tag,n)]).length;
+
+--- src/legacy/App.jsx LIGNE 13024
+ANCIEN:
+  const gesendet=()=>{if(!darfConf&&!["bestaetigung","plan","verwaltung"].some(b=>darfSchreiben(b,drole,data&&data.stammdaten&&data.stammdaten.schreibrechte)))return;return setWaState({...waState,[curKey]:new Date().toISOString()});};   // P077-1 : sans droit d écrire state:wa (S1 20261103180000 : bestaetigung|plan|verwaltung|sonder.wa_bestaetigen), aucun essai — le serveur refusait déjà
+NOUVEAU:
+  const gesendet=()=>{if(!darfConf&&!["bestaetigung","plan","verwaltung"].some(b=>darfSchreiben(b,drole,data&&data.stammdaten&&data.stammdaten.schreibrechte)))return;if(mae){waGesendet({week,eins,name:cur,stammdaten:data.stammdaten,waState,setWaState}).then((ok)=>{if(ok===false)toast(tt("Sendezeit nicht gespeichert — bitte erneut senden."),"err");});return;}return setWaState({...waState,[curKey]:new Date().toISOString()});};   // P077-1 : sans droit d écrire state:wa (S1 20261103180000 : bestaetigung|plan|verwaltung|sonder.wa_bestaetigen), aucun essai — le serveur refusait déjà
+
+--- src/legacy/App.jsx LIGNE 13083
+ANCIEN:
+        {names.map(n=>{const sent=!!waState[wKey(week.tag,n)];const z=zustandVon(n);const ok=z.alle>0&&z.offen===0&&z.ab===0;
+NOUVEAU:
+        {names.map(n=>{const sent=mae?waPersonGesendet(week,eins,n,waState,data.stammdaten):!!waState[wKey(week.tag,n)];const z=zustandVon(n);const ok=z.alle>0&&z.offen===0&&z.ab===0;
+
+--- src/legacy/App.jsx LIGNE 13087
+ANCIEN:
+            <span className="wax-rn">{n}</span>
+NOUVEAU:
+            <span className="wax-rn">{n}{mae&&<WaZeileHinweis week={week} eins={eins} name={n} stammdaten={data.stammdaten} erinnerungen={erinnerungen}/>}</span>
+
+--- src/legacy/App.jsx LIGNE 19580
+ANCIEN:
+  const me=maByName(data.stammdaten,name);
+NOUVEAU:
+  const me=maeClientAn()?meineFiche(data.stammdaten,name,!viewAs&&konto&&konto.mitarbeiter_id):maByName(data.stammdaten,name);   // LAUF 4 · D3 tour 2 ; D5 (39) : sous mae:client
+
+--- src/lib/backup.js LIGNE 355
+ANCIEN:
+  "state:eventlog_stand",
+NOUVEAU:
+  "state:eventlog_stand", "state:wa_ohne",   // 06.11.2026 · LAUF 4 ma-erreichbarkeit tour 10 (MJ4) : state:wa_ohne, la liste des orphelines à l'envoi, compagne de state:wa (planSenden.js, 20261113432940 au 39, ex-20261106150500) — hors de la photo, une restauration rendrait les heures d'envoi SANS leurs listes (l'orpheline devenue livrable passerait pour reçue) ; sauvegarde seule, pas STATE_KEYS : la sortie d'usine remet state:wa à zéro, une liste sans clé d'envoi ne dit plus rien
