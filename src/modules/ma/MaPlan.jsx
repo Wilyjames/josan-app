@@ -15,7 +15,7 @@ import { archivAbrufen } from "../../lib/archivAbruf.js";
 import { ersterGesperrterMonat } from "../../lib/bugs947/monatsgarde.js";
 import { istHM } from "../../lib/bugs947/zeit.js";
 import { DAYS, DAYS_S, dateLabel, dayDate, isoDay, isoWeek, monthKey, monthLabel, tageBis } from "../../lib/dates.js";
-import { PDF_ACCEPT, nurPdfPruefen } from "../../lib/dokument/nurPdf.js";
+import { PDF_ACCEPT, nurPdfPruefen } from "../../lib/dokument/nurPdf.js"; import { lnFotosAlsPdf, lnFotoPdfAn, LN_FOTO_ACCEPT } from "../../lib/lnPapier.js";   // P75 D9 : sous ln:foto_pdf AUS, la piece passe telle quelle
 import { WARTET_TEXT, rueckmeldung, wartetInSchlange } from "../../lib/ehrlicheRueckmeldung.js";
 import { dateiEntfernen, downloadText, prepFile, saveFile } from "../../lib/files.js";
 import { clean, fmtCountdown, fmtH, gleicherName, normTel, slug, uid } from "../../lib/format.js";
@@ -93,7 +93,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
       if(!iso||iso<vo||iso>bi2)continue;
       if(eins.some(x=>x.block===lnForm.block&&x.tag===dd2))tage.push(dd2);}
     if(!tage.length)return toast(tt("Kein Einsatztag im Zeitraum"),"warn");if(lnLaeuft.current)return;lnLaeuft.current=true;setLnSendet(true);const lnZuM=await ersterGesperrterMonat([...new Set(tage.map(t=>monthKey(dayDate(week.monday,t))))],mk=>abschlussRepository.istGeschlossen(mk)).catch(e=>{lnLaeuft.current=false;setLnSendet(false);throw e;});   // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 11:40Z) : on dépose TOUJOURS ; le mois clos se dit, il ne refuse pas
-    try{await nurPdfPruefen(f); /* nur PDF : les octets tranchent, pas le nom */ const pf=await prepFile(f,1600);const fid=uid();await saveFile(fid,pf);
+    try{const fPdf=await lnFotosAlsPdf(f);await nurPdfPruefen(fPdf); /* nur PDF : les octets tranchent, pas le nom */ const pf=await prepFile(fPdf,1600);const fid=uid();await saveFile(fid,pf);
       const meta={st:"hochgeladen",fileId:fid,fname:pf.name,wer:name,quelle:"mitarbeiter",
         baustelle:lnForm.baustelle,anr:clean(lnForm.anr),von:vo,bis:bi2,tage,ts:new Date().toISOString()};
       const lnR=await rueckmeldung(setLnState(p=>{const nn={...(p||{})};tage.forEach(dd2=>{nn[lnKey(week.tag,lnForm.block,dd2)]=meta;});return nn;}),"state:ln");   // nuit 1121 · W1-f : refusé → le refus a déjà sa phrase ; en file hors ligne → WARTET_TEXT
@@ -757,7 +757,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
             text:`🚨 NOTFALL-STANDORT von ${name}: ${url}`,ts:new Date().toISOString(),rd:false,rm:true};setMsgs(p=>[...(p||[]),m]);const ok=await maMeldungSenden(notificationsRepository,"notfall",{msgId:m.id,text:m.text});
           ok?toast(tt("Standort an die Einsatzleitung gesendet")):toast(tt("Standort im Chat gespeichert — Benachrichtigung nicht gesendet"),"warn");},()=>toast(tt("Standort nicht verfügbar"),"warn"));}}><MaIcon n="standort"/>{ohneEmoji(tt("📍 Meinen Standort senden"))}</button>
     </div></div>
-    <input ref={lnFileRef} type="file" accept={PDF_ACCEPT} style={{display:"none"}} onChange={upLn}/>
+    <input ref={lnFileRef} type="file" accept={lnFotoPdfAn() ? LN_FOTO_ACCEPT : PDF_ACCEPT} style={{display:"none"}} onChange={upLn}/>
     {lnForm&&<div className="modal-bg" onClick={ev=>ev.target===ev.currentTarget&&setLnForm(null)}>
       <div className="modal" {...dialogA11y(tt("Leistungsnachweis hochladen"))}><div className="modal-h"><span className="antrag-ic" style={{background:C.green}}>📄</span>
         <b>{tt("Leistungsnachweis hochladen")}</b><button className="m-x" aria-label={tt("Schließen")} onClick={()=>setLnForm(null)}>{tt("×")}</button></div>
