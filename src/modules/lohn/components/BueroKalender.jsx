@@ -65,7 +65,7 @@ import { sGet } from "../../../lib/storage.js";
 // 30.09.2026 : le jour montré à la personne s'écrit « 28.09.2026 » (berlinDatum,
 // comme le reste du Lohn) ; la clé ISO reste dans les attributs et le magasin.
 import { DAYS_S, monthLabel, berlinDatum } from "../../../lib/dates.js";
-import { bueroRepository } from "../buero.js"; import { halbtageVerbuchen } from "../bueroUrlaubHalbtag.js";   // fix congés ② (11.11)
+import { bueroRepository, BUERO_SAMMEL_SCHALTER } from "../buero.js"; import { schalterAn } from "../../../data/backendFlag.js"; const sammelAn = () => { try { return schalterAn(BUERO_SAMMEL_SCHALTER); } catch { return false; } };   /* P30 (buero:monat_uebernehmen_sammel) */ import { halbtageVerbuchen } from "../bueroUrlaubHalbtag.js";   // fix congés ② (11.11)
 import {
   kalenderVorschlag, ausnahmeSetzen, eintraegeAus, kalenderBilanz, tastaturZiel,
   klicksNachUebernahme, AUSNAHME_ARTEN, GRUND_PFLICHT, ART_LABEL, QUELLE_LABEL, LEGENDE,
@@ -244,7 +244,7 @@ export default function BueroKalender({ monat, sd, bkonfig = {}, liste = null,
       || (uebernahmeRufRef.current = "r-" + Math.random().toString(36).slice(2, 12)
         + "-" + Date.now().toString(36));
     let ok = 0; const schlecht = []; const geschrieben = new Set();
-    for (const e of neue) {
+    if (sammelAn()) { try { const r = await bueroRepository.eintragen({ akteur: wer, sammel: neue.map((e) => ({ maId: e.maId, datum: e.datum, von: e.von, bis: e.bis, stunden: e.stunden, notiz: e.notiz, quelle: e.quelle, clientRequestId: `${lotRuf}-${e.maId}-${e.datum}` })) }); for (const g of (r && r.geschrieben) || []) { ok++; geschrieben.add(g.datum); } for (const f of (r && r.fehler) || []) schlecht.push(`${berlinDatum(f.datum)}: ${f.message}`); } catch (err) { for (const e of neue) schlecht.push(`${berlinDatum(e.datum)}: ${err.message}`); } } else for (const e of neue) {   // P30 (16-M6) : sous buero:monat_uebernehmen_sammel, UN envoi pour le mois (buero.js eintragen({ sammel }), couloir LM) ; AUS = la boucle d'avant, jour après jour
       try {
         await bueroRepository.eintragen({ maId: e.maId, datum: e.datum, von: e.von, bis: e.bis,
           stunden: e.stunden, notiz: e.notiz, akteur: wer, quelle: e.quelle,
