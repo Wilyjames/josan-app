@@ -23,3 +23,11 @@ Même mesure que le candidat 41, MA 390×844, Heute / Plan / Team / Tank, clair 
 - CANDIDAT 41 : exactement les mêmes valeurs (6 onglets, 63 px, 49 px, mêmes libellés).
 - **Profil sur la PROD** : par ≡ (`ma-kopf-menu`) puis l'avatar (`ma-kopf-gesten › ma-avatar`) → écran « Profil » (PROFILFOTO…) atteint, comme au candidat. Pas d'onglet « Profil » dans la barre sur la prod non plus.
 **Conclusion : la prod a aussi 6 onglets et le Profil par ≡ › avatar → l'énoncé (7 onglets, « Profil » entier) est périmé ; la coque n'a pas changé entre la prod et le candidat 41 ; aucun commit à nommer.**
+
+## 13:40Z — perf:ma_heute_wartet AUS/EIN avec DÉPART SUR PLAN (ordre CTRL 13:06Z) — local, ma graine, 0 sortie
+Code : m4/t41-perf-1114 @850f0d4ca0 + ligne H4 posée EN LOCAL (non commitée, retirée). Départ à froid : page rouverte à la racine, session gardée, MA 390×844, sondes dès le 1er script (mesures-perf-wartet-plan.json).
+- Départ sur Plan ACQUIS : `history.replaceState(…, "/ma/plan")` à ~120 ms dans les 4 passages (AUS/EIN × clair/sombre) → `maStartPlan` est vrai.
+- Barre du bas : `nav.mx-tabbar` y784/h60/w390 à chaque sonde, AUS et EIN, clair et sombre : AUCUN SAUT. Layout-shift : 1 seul, 0,009 (~1 s), identique partout.
+- Effet de l'interrupteur, par ressource (performance.getEntriesByType) : mêmes 42 ressources dans les deux modes. Seule différence mesurable : le chunk `maKatalog-*.js` (la tête de catalogue lancée par `los`) part à **113 ms en AUS, 189 ms en EIN (+76 ms)** ; les autres chunks (MaSchlank, App, faulVorladen…) partent aux mêmes instants (±15 ms) ; les chunks « Heute » (geteilt-ma, LageMitarbeiter) arrivent à ~8,5 s dans les deux modes (autre mécanisme).
+- Pourquoi si peu : `wennMaSteht` attend `maSteht(doc)` = présence de `[data-anker="ma-tabbar"]`. Or la coque MaSchlank (chunk chargé à ~87 ms) porte déjà ce data-anker (src/ma/MaSchlank.jsx:65) → la condition est vraie presque tout de suite, l'attente ne dure que le temps d'un setTimeout(0) / d'une mutation. (Hypothèse de lecture du code, cohérente avec le +76 ms ; non prouvée par un test dédié.)
+Défauts vus : 0. Conclusion : sans saut ; l'interrupteur est sûr pour la barre, mais son gain est ~0 dans ce départ ; à PERF de dire si « maSteht » devait attendre l'App et pas la coque.
