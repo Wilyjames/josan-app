@@ -1,0 +1,27 @@
+# REGISTRE APRÈS-43 — tout ce qui est inscrit dans TROUS.md, une ligne par entrée (M4, 14.11 22:15Z)
+# Règle : rien de TROUS ne se perd. Chaque entrée est ici, avec la section de TROUS.md qui la décrit.
+# Ce registre est le PREMIER programme après le 43 : le propriétaire valide son ordre avant tout code.
+# M6.CTRL le compte dans chaque passe de COUVERTURE. Toute nouvelle entrée de TROUS ajoute une ligne ici, le même jour.
+# Format : clé | quoi (voir TROUS.md § clé) | train | porteur | état
+A. M5 — branches finies absentes des plans | voir TROUS.md § « A. M5 — branches finies absentes des plans (19) » | après 43 | — | inscrit
+B. M5 — branches citées par des ordres, hors de tout découpage, jamais jugées | voir TROUS.md § « B. M5 — branches citées par des ordres, hors de tout découpage, jamais jugées (54) » | après 43 | — | inscrit
+C. M4 — 2 | voir TROUS.md § « C. M4 — 2 » | après 43 | — | inscrit
+D. M3 — lots et branches de la découpe absents | voir TROUS.md § « D. M3 — lots et branches de la découpe absents (22) » | après 43 | — | inscrit
+E. Interrupteurs de la section F absents des plans | voir TROUS.md § « E. Interrupteurs de la section F absents des plans » | après 43 | — | inscrit
+F. Décisions de la passation du 10.11 jamais posées au propriétaire | voir TROUS.md § « F. Décisions de la passation du 10.11 jamais posées au propriétaire » | après 43 | — | inscrit
+Ajouts 12:03Z | voir TROUS.md § « Ajouts 12:03Z (M4, DÉCIDÉ : après 43, hors train) » | après 43 | — | inscrit
+A11Y-P87-SYNCHRONE | voir TROUS.md § « A11Y-P87-SYNCHRONE (16:22Z, M4) » | après 43 | — | inscrit
+STYLES-PURES | voir TROUS.md § « STYLES-PURES (16:32Z, M4) » | après 43 | — | inscrit
+SWEEP-WRITER-PUR | voir TROUS.md § « SWEEP-WRITER-PUR (16:41Z, M4) » | après 43 | — | inscrit
+PURGE-NOMS | voir TROUS.md § « PURGE-NOMS (17:19Z, M4, HAUTE) » | après 43 | — | inscrit
+I0-94-GESTES | voir TROUS.md § « I0-94-GESTES (17:19Z, M4 ; agrandi à 94 à 17:42Z : + 5 « ohne I3 » + 3 « rot I1 ») » | après 43 | — | inscrit
+ABSCHLUSS-LAUFENDER-MONAT-ALLUMAGE | voir TROUS.md § « ABSCHLUSS-LAUFENDER-MONAT-ALLUMAGE (17:25Z, M4) » | après 43 | — | inscrit
+UK-05-ALLUMAGE | voir TROUS.md § « UK-05-ALLUMAGE (17:42Z, M4) » | après 43 | — | inscrit
+VW-15-PURGE-BLOB | voir TROUS.md § « VW-15-PURGE-BLOB (17:42Z, M4) » | après 43 | — | inscrit
+PORTE-RENDU-7-CORRECTION-2 | voir TROUS.md § « PORTE-RENDU-7-CORRECTION-2 (17:42Z, M4) » | après 43 | — | inscrit
+FICHE-AUDIT-MAPPE-PDF | voir TROUS.md § « FICHE-AUDIT-MAPPE-PDF (17:42Z, M4) » | après 43 | — | inscrit
+CATALOGUE-433790-CHEFIN-EXTINCTION | voir TROUS.md § « CATALOGUE-433790-CHEFIN-EXTINCTION (18:10Z, M4) » | après 43 | — | inscrit
+LOGIC-IMPORTE-BACKENDFLAG | voir TROUS.md § « LOGIC-IMPORTE-BACKENDFLAG (18:20Z, M4, signalé DIAG) » | après 43 | — | inscrit
+E4-13-TABLE-ZUSCHLAGSREGELN | voir TROUS.md § « E4-13-TABLE-ZUSCHLAGSREGELN (20:50Z, M4, signalé M5) » | après 43 | — | inscrit
+E4-04-CONTRAT-SANS-VERLAUF | voir TROUS.md § « E4-04-CONTRAT-SANS-VERLAUF (21:13Z, M4, mesuré par M5/r-paie-39) » | après 43 | — | inscrit
+VW-05-REPRISE-AU-CLIC | voir TROUS.md § « VW-05-REPRISE-AU-CLIC (22:08Z, M4, signalé M5/s-noms37) » | après 43 | — | inscrit
