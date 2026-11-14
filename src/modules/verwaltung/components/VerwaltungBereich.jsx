@@ -67,7 +67,7 @@ import {
   // S22 (05.09.2026) — les paliers d'alerte d'un type se SAISISSENT enfin.
   warnungTageParsen, warnungTageText,
 } from "../logic.js"; import { medizinStand, medizinVerdeckt } from "../medizinUrteil.js";
-import ZahlFeld from "../../../components/ZahlFeld.jsx"; import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; /* PLAN SMART 12.11 · CH5 : « Verbunden » sur le document (AUS smart.verbunden_alle) */ import PersonalSuche from "./PersonalSuche.jsx"; /* SUCHE-MODULE L1 (09.11.2026) */ /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ import { luAn, LU_SCHALTER } from "../../abwesenheit/luSchalter.js";   /* P1 P38/P43 (couloir LU) */ // n°75 : un type est PFLICHT ou non — plus de lien aux fonctions.
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; /* PLAN SMART 12.11 · CH5 : « Verbunden » sur le document (AUS smart.verbunden_alle) */ import PersonalSuche from "./PersonalSuche.jsx"; /* SUCHE-MODULE L1 (09.11.2026) */ /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ import { luAn, LU_SCHALTER } from "../../abwesenheit/luSchalter.js"; import { urlaubOpJeton } from "../urlaubOp.js";   /* P1 P38/P43 (couloir LU) */ // n°75 : un type est PFLICHT ou non — plus de lien aux fonctions.
 // 11.09.2026 : … OU il nomme les fonctions qu'il conditionne. Ce predicat-ci
 // repond a la question large (« ce type peut-il bloquer quelqu'un ? ») ;
 // `pflichtFuerAlle`, juste dessous, repond a celle de la colonne.
@@ -1893,14 +1893,14 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
   const speichern = async (maId) => {
     const akteur = (verlaufAkteur() && verlaufAkteur().name) || null;
     const vorher = stempelNehmen(); try {
-      await vw.urlaubSpeichern(maId, {
+      const erg = await vw.urlaubSpeichern(maId, {
         anspruch: anspruchZumSpeichern(entwurf.anspruch, entwurf.std), genommen: zahl(entwurf.genommen) ?? 0,
         uebertrag: zahl(entwurf.uebertrag) ?? 0, jahr: +entwurf.jahr || now.getFullYear(), ...(luAn(LU_SCHALTER.JAHRESWECHSEL) && (entwurf.uebertragHinweisAm ?? "") !== ((entwurf.basis || {}).uebertragHinweisAm ?? "") ? { uebertragHinweisAm: entwurf.uebertragHinweisAm || "" } : {}),   // P1 P37 (AN) · QCM U2 : l'avertissement ne part que s'il a été touché
         // ce que la fiche affichait à l'ouverture — le repository en tire la
         // différence, et n'écrase donc pas ce qui a bougé entre-temps.
-        basis: entwurf.basis || null, ...kontoOpts(maId),   // P1 P37 (AN) · 18-H1 : un passage par le formulaire calcule le report avec le MÊME droit et les MÊMES faits que la liste
+        basis: entwurf.basis || null, ...kontoOpts(maId), ...(luAn(LU_SCHALTER.OP_ID_EINMAL) ? { opId: urlaubOpJeton() } : {}),   // P1 P37 (AN) · 18-H1 : un passage par le formulaire calcule le report avec le MÊME droit et les MÊMES faits que la liste
       }, akteur);
-      if (!ehrlichMelden(vorher, toast, "✓ " + tt("Urlaubskonto gespeichert"))) return;
+      if (erg && erg.schonGetan) { toast && toast(tt("Bereits gebucht — nichts geändert"), "warn"); setEdit(null); return; } if (!ehrlichMelden(vorher, toast, "✓ " + tt("Urlaubskonto gespeichert"))) return;   // P1 P43 v2 (AN) : la garde se dit
       setEdit(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
