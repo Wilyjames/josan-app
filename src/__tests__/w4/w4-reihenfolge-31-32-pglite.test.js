@@ -47,6 +47,7 @@ NACH_32.push("20261113432770");   // fileindex Dispo (M1.ba-24, 13.11) : 432350 
 NACH_32.push("20261113432530");   // torWache/MA (M2.s-maplan37, train 38) : 432530 greffe app_state_schreibbar (corps de S1 180000, dans NACH_32) — après, comme en Production
 NACH_32.push("20261113432990");   // E7 au 40 (A.mig 14.11 : 432980 passe au 41) : trg_19b sur app_state, posés après les sondes (dans NACH_32), comme en Production ; chacune réaligne dokumente_wache_probe (angleichen)
 NACH_32.push("20261113432360");   // 432360 (M2.a2-droits, 13.11) : redéfinit verlauf_details_maske et verlauf_direkt_verdeckt depuis 304000 / 304200 (dans NACH_32) : elle les suit, comme en Production
+NACH_32.push("20261113433300");   // P07 = D6 (ex-428600, A.mig 14.11) : greffe app_state_schreibbar (corps de S1 180000 + 432530, dans NACH_32) et app_state_ma_eigene_garde — après, comme en Production
 
 async function bauen(reihe) {
   const db = new PGlite({ extensions: { pgcrypto } });

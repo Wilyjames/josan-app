@@ -1505,6 +1505,12 @@
       "koerper:verlauf_austritt_satz_zeile(p_aktion text, p_payload jsonb)",
       "koerper:verlauf_details_maske(p_aktion text, p_payload jsonb, p_euro boolean)",
       "koerper:verlauf_direkt_verdeckt(p_aktion text, p_payload jsonb)"
+    ],
+    "20261113433300": [
+      "funktion:app_state_stunden_fiche_eigen(p_key text)",
+      "koerper:app_state_ma_eigene_garde()",
+      "koerper:app_state_schreibbar(p_key text)",
+      "koerper:app_state_stunden_fiche_eigen(p_key text)"
     ]
   },
   "jamais": {
