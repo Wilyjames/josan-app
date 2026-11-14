@@ -74,10 +74,24 @@ describe("T2-a · écran Team MA", () => {
     expect(z[20022]).toContain('oeffne={tab==="tank"?null:antrOeffne}');
     expect(z.some((l) => l.includes('{tab==="profil"&&<MaProfil'))).toBe(true);
     expect(z[20038]).toContain('{tab==="antr"&&<MaStellungnahme');
-    expect(z[21384]).toContain("einreichen=null,viewAs,nurLesen=false}){");
+    // TRAIN 41, 14.11.2026 (P3 P55, posé par d9c0e7cda9 depuis le fichier de lignes T41/P55.txt,
+    // repère « 02-M2 : la signature du fil ») : la signature de MaChat reçoit UN paramètre de plus,
+    // `start=null`, lu par sa ligne sœur `useEffect(…start.seg==="dispo"…)`. Rien d'autre ne bouge :
+    // einreichen, viewAs et nurLesen sont toujours là, dans cet ordre, et la ligne finit pareil.
+    // Ancienne épingle, avant le 41 : "einreichen=null,viewAs,nurLesen=false}){".
+    // La garde d'abord : si une insertion faisait glisser les lignes, l'épingle ci-dessous tomberait
+    // sur une ligne étrangère sans qu'on sache pourquoi. On vérifie donc d'abord QUI est là.
+    expect(z[21384], "l.21385 n'est plus la signature de MaChat — l'ancrage de ce banc a glissé")
+      .toMatch(/^function MaChat\(/);
+    expect(z[21384]).toContain("einreichen=null,start=null,viewAs,nurLesen=false}){");
     // E2 : « disposition » ouvre le segment Disposition de MaChat, avec son topic
     expect(z[21431]).toContain('einreichen={(z)=>{if(z&&z.seg==="fd"){setSeg("fd");return;}if(z&&z.faden==="disposition"){setSeg("dispo");if(z.topic)setDtopic(z.topic);return;}if(einreichen)einreichen(z);}}/>');
-    expect(z[21466]).toContain("function MaAntraege({onTeam,antraege,"); expect(z[21466]).toContain("zurSchicht,nur=null,nurLesen=false}){"); // B3 : + onTeam en tête (montage Tank)
+    expect(z[21466]).toContain("function MaAntraege({onTeam,antraege,"); // B3 : + onTeam en tête (montage Tank)
+    // TRAIN 41, 14.11.2026 (dépôt T41/P55.txt, « LIGNE 21467 COMBINÉE P55+P56 », même commit d9c0e7cda9) :
+    // la signature de MaAntraege reçoit `setAntraege=null,zumChat=null` — P55 02-M2 « la liste reçoit le saut
+    // vers le fil » et P56 dans la même ligne. zurSchicht, nur et nurLesen restent là, dans cet ordre.
+    // Ancienne épingle, avant le 41 : "zurSchicht,nur=null,nurLesen=false}){".
+    expect(z[21466]).toContain("zurSchicht,nur=null,setAntraege=null,zumChat=null,nurLesen=false}){");
     expect(z[21473]).toContain("const[bereich,setBereichRoh]=useState(nur);const setBereich=(b)=>setBereichRoh(nur||b);");
     const { MA_ADRESS_TABS, maAdresseLesen } = await import("../../../lib/navigation/adresse.js");
     expect([...MA_ADRESS_TABS]).toEqual(["heute", "plan", "stunden", "chat", "tank", "material", "antr", "profil"]);
