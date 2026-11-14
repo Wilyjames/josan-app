@@ -20,7 +20,7 @@
 //
 //  AUS tant qu'aucun lecteur n'est posé : le rejeu reste alors exactement
 //  celui d'aujourd'hui (une saisie vieille part comme avant).
-//  Fiche : docs/schalter/offline-ausstand-verfall.md
+//  Fiche : docs/schalter/offline-ausstand_verfall.md
 // ============================================================
 export const AUSSTAND_VERFALL_SCHALTER = "offline:ausstand_verfall";
 
