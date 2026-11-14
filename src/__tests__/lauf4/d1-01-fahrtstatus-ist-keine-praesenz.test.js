@@ -46,7 +46,12 @@
 //  de masse en fait et ce que le miroir repose. Chaque règle a son témoin
 //  contraire.
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi, afterEach } from "vitest";
+// T41 · P1 P19 : les deux corrections D1 sont sous read_from["zeit:schicht_fahrt_nachtrag"] (AUS par défaut).
+// Ce banc les joue AN ; le dernier bloc rejoue AUS (le comportement d'aujourd'hui, inchangé).
+const SCH = vi.hoisted(() => ({ an: true }));
+vi.mock("../../data/backendFlag.js", async (orig) => { const o = await orig();
+  return { ...o, schalterAn: (d) => (d === "zeit:schicht_fahrt_nachtrag" ? SCH.an : o.schalterAn(d)) }; });
 import { readFileSync } from "node:fs";
 import { emptyBlock, weekEinsaetze } from "../../lib/woche.js";
 import { zeitbefundAus, zurueckInAlteSchluessel } from "../../modules/zeitbefund/adapter.js";
@@ -259,5 +264,27 @@ describe("⑤ Aucune garde n'a été contournée en chemin", () => {
     expect(PRAESENZ_STATUS).toEqual(["anwesend", "abwesend", "offen"]);
     expect(FAHRT_STATUS).toEqual(["unterwegs", "vorort", "feierabend"]);
     for (const s of FAHRT_STATUS) expect(PRAESENZ_STATUS).not.toContain(s);
+  });
+});
+
+// ------------------------------------------------------------
+//  AUS (T41 · P1 P19) — l'interrupteur fermé : la lecture d'aujourd'hui
+// ------------------------------------------------------------
+describe("AUS · zeit:schicht_fahrt_nachtrag fermé : rien ne change", () => {
+  afterEach(() => { SCH.an = true; });
+  it("un état de trajet reste lu comme aujourd'hui (recopié dans la présence), sans branche `fahrt`", () => {
+    SCH.an = false;
+    for (const st of FAHRT_STATUS) {
+      const zb = befund(st);
+      expect(zb.praesenz.status, st).toBe(st);
+      expect(zb.fahrt, st).toBe(null);
+    }
+  });
+  it("une vraie présence et le magasin muet : identiques AN et AUS", () => {
+    for (const st of [...PRAESENZ_STATUS.filter((x) => x !== "offen"), null]) {
+      SCH.an = true; const an = befund(st).praesenz;
+      SCH.an = false; const aus = befund(st).praesenz;
+      expect(aus, String(st)).toEqual(an);
+    }
   });
 });

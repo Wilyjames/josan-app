@@ -155,7 +155,11 @@ describe("① n°466 · les trois lignes citées, relues dans le code d'aujourd'
       "...monateZwischen(zrVon, zrBis), ...tageDesKastens(key, tage)",
       "...(von || bis ? monateZwischen(von, bis) : keys.map((k) => tagVonKey(k)))",
       "...tageDesKastens(key, tage)", "...tageDesKastens(key, tage)",
-      "...monateZwischen(alt.zr_von, alt.zr_bis), ...tageDesKastens(key, tage)"]);
+      "...monateZwischen(alt.zr_von, alt.zr_bis), ...tageDesKastens(key, tage)",
+      // 14.11.2026 · TRAIN 41 · P3 P40 (F-PLAN-08) — RÉÉCRITURE DÉCLARÉE : une 5e porte,
+      // `zuruecksetzen` (le retour arrière quand le plan refuse), lit la période de l'état
+      // qu'elle REMET et le Kasten par ses jours — la même règle que `aufheben` ci-dessus.
+      "...monateZwischen(vorher && vorher.zr_von, vorher && vorher.zr_bis), ...tageDesKastens(key, tage)"]);
     expect(SRC).toMatch(/async function geschlosseneMonate\(\.\.\.tage\) \{/);
   });
 });
