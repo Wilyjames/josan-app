@@ -317,7 +317,7 @@ export const ZUSATZ_BACKUP_KEYS = [
   //     des bulletins dont plus personne ne pourrait dire s'ils sont libérés.
   //  Toutes deux entrent dans la SAUVEGARDE et PAS dans `STATE_KEYS` : ce
   //  qu'un reset détruit ne change pas ici.
-  "state:fahrgemeinschaft_papierkorb", "state:lohnfreigabe",
+  "state:fahrgemeinschaft_papierkorb", "state:lohnfreigabe", "state:urlaubkuerzung",   // B5 13.11.2026 : la décision du Lohnmanager sur la réduction du droit à l'Urlaub (lohn/urlaubKuerzungRepository.js) — même place que la Freigabe, même raison
   // 05.09.2026 · DÉCISION 28 — LE DÉPÔT DES FICHIERS DE PAIE SORTIS
   //  (`dateien/lohnexport.js`, LOHNEXPORT_KEY). Il est né à 16 h et les deux
   //  gardes l'ont vu le soir même, avant qu'il n'ait servi une seule fois :
