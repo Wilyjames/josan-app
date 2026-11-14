@@ -209,7 +209,7 @@
 | 20261113433730 | A.mig (couloir SQL) | TRAIN 42/43 : A22 clé conf (PLAN-2 433430) ; RÉSERVÉ 09:01Z |
 | 20261113433740 | A.mig (couloir SQL) | TRAIN 42/43 : A21 id chat préfixé + débit (PLAN-2 433440) ; RÉSERVÉ 09:01Z |
 | 20261113433750 | A.mig (couloir SQL) | TRAIN 42/43 : E2 fin de zuweisungen (PLAN-2 433450) ; RÉSERVÉ 09:01Z |
-| 20261113433760 | A.mig (couloir SQL) | TRAIN 42/43 : H10 hygiène base (PLAN-2 433460) ; RÉSERVÉ 09:01Z |
+| 20261113433760 | A.mig (couloir SQL) | TRAIN 42 : H10 inventaire SEUL des familles de clés app_state (table archiv.kv_familien_befunde + kv_familien_befund_markieren(p_anwenden default false)), modèle PERF travail/M4.perf/433760-MODELE-pour-A.mig.sql, contrat = banc PERF m4/t42-h10-1114@9489bf2f14 ; 0 DELETE/DROP/TRUNCATE/GRANT ; branche m4/t42-sql-h10-1114 ; feu CTRL 17:11Z (décision M4 17:09Z) ; 17:13Z (réservé 09:01Z, PLAN-2 433460) |
 | 20261113433770 | A.mig (couloir SQL) | TRAIN 42/43 : passation uebernommen des veilles (PLAN-2 433470) ; RÉSERVÉ 09:01Z |
 | 20261113433780 | A.mig (couloir SQL) | TRAIN 42/43 : D11 backfill lignes vides + essai (PLAN-2 433480) ; RÉSERVÉ 09:01Z |
 | 20261113433300 | A.mig (couloir SQL) | TRAIN 40 · P07 (PLAN-1) = D6 : Disponent avec fiche jugé comme MA sur les clés d'heures ; ex-20261111428600 (m2/zero-ein-fix-stunden-1111 @a000822ffa, md5 601aafdc, corps TEL QUEL, seul l'en-tête change ; le marqueur « 428600 » des greffes reste) ; renuméroté car objets communs avec posées après (app_state_schreibbar ← 432530 ; app_state_lesbar ← 429500, 432770) ; attribué par A.mig 09:31Z (M4 …P04-P07) |
