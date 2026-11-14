@@ -84,6 +84,8 @@ describe("② ③ EIN : le même compte sur deux appareils, et lui seul", () => 
     expect(auftraegeLesen(e.sp)).toEqual([]);
     expect(aufschuebeLesen(e.sp)).toEqual([]);
     expect(await code(geraet(null).rpc("smart_konto_lesen", { p_art: "auftraege" }))).toBe("42501");
+    expect(await code(geraet(null).rpc("smart_konto_schreiben", { p_art: "auftraege", p_wert: [], p_stand: 0 }))).toBe("42501");   // 420800 : REVOKE ALL FROM public, anon
+    expect((await db.query("select has_function_privilege('anon', 'public.smart_konto_schreiben(text, jsonb, integer)', 'execute') a")).rows[0].a).toBe(false);
     expect(await code(geraet("alt").rpc("smart_konto_lesen", { p_art: "auftraege" }))).toBe("42501");
     expect(await code(geraet("tom").rpc("smart_konto_lesen", { p_art: "passwoerter" }))).toBe("22023");
     expect(["42501", 0]).toContain(await als(db, "eva", () => db.query("select count(*)::int r from public.smart_konto_ablage")).then((x) => x.rows[0].r, (er) => er.code));
@@ -115,6 +117,26 @@ describe("④ deux appareils en même temps", () => {
     expect(auftraegeLesen(a.sp).map((x) => x.titel)).toEqual(["B", "A"]);
     expect(auftraegeLesen(b.sp).map((x) => x.titel)).toEqual(["B", "A"]);
     expect(await code(geraet("eva").rpc("smart_konto_schreiben", { p_art: "auftraege", p_wert: [], p_stand: 0 }))).toBe("PT409");
+  });
+  it("432560 (remplace 420800) : un « stand » périmé reçoit PT409 (jamais 40001) ; le client relit, fusionne, rien ne se perd", async () => {
+    const a = geraet("eva"), b = geraet("eva");
+    await a.sp.laden(); await b.sp.laden();
+    const codes = [];
+    const echt = a.sp;
+    auftragMerken(b.sp, auftragNeu({ titel: "C", stufe: STUFE.VORBEREITEN, person: "Eva Einsatz", zeit: "2026-11-12T10:02:00.000Z" }));
+    await b.sp.warten();
+    // a écrit sur son stand d'avant : le serveur refuse une fois en PT409, a relit et réécrit
+    const spion = kontoSpeicher({ lokal: a.lokal, konto: async () => KONTEN.eva.sub,
+      rpc: (n, x) => a.rpc(n, x).catch((e) => { codes.push(e.code); throw e; }) });
+    await spion.laden();
+    await b.sp.laden();
+    auftragMerken(b.sp, auftragNeu({ titel: "D", stufe: STUFE.VORBEREITEN, person: "Eva Einsatz", zeit: "2026-11-12T10:03:00.000Z" }));
+    await b.sp.warten();
+    auftragMerken(spion, auftragNeu({ titel: "E", stufe: STUFE.VORBEREITEN, person: "Eva Einsatz", zeit: "2026-11-12T10:04:00.000Z" }));
+    await spion.warten();
+    expect(codes).toEqual(["PT409"]);
+    await echt.laden();
+    expect(auftraegeLesen(echt).map((x) => x.titel).slice(0, 3)).toEqual(["E", "D", "C"]);
   });
   it("la vieille liste de l'appareil passe au premier compte, et à lui seul", async () => {
     const g = geraet("tom");

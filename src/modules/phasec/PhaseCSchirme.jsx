@@ -31,7 +31,7 @@ import { clean } from "../../lib/format.js";
 // getMonth / getDate), qui lit le fuseau de l'APPAREIL, et ailleurs il passait
 // une Date à `clean`, qui en rend « Mon Sep 07 2026 ».
 import { berlinTag } from "../../lib/dates.js";
-import { AKTEN_KEY, aktenRegisterAus } from "../../lib/akte.js";
+import { AKTEN_KEY, aktenRegisterAus, akteZuordnen } from "../../lib/akte.js";
 // Les compteurs d'AKTE vivent au carnet des documentations (`akte|<année>`,
 // lib/akte.js l.14) : la clé « dienste » lue ici jusqu'au 29.09 n'existait
 // nulle part — lire une clé inconnue rendait « aucun numéro » comme un fait
@@ -278,6 +278,16 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     [weeks, gruppe]);
   const kannAkteAnlegen = darfSchreiben("akte", drole, schreibRechte);
   const akteLaeuft = useRef(false);
+  // A3-lib-08 (13.11) — « EIN MENSCH ENTSCHEIDET », ET IL A ENFIN UN GESTE. Le dossier choisi prend la grappe,
+  // les autres la rendent ; l'écriture passe par la porte du registre (droit « projekte », trace au Verlauf avec son motif).
+  const akteWaehlen = (g, nr) => {
+    const sag = (text, art) => { if (toast) toast(text, art); };
+    aktenRepository.lesen()
+      .then((reg) => { const r = akteZuordnen(reg, g, nr); if (!r.ok) throw new Error(r.grund);
+        return aktenRepository.setzen(r.register, { drole, schreibRechte, akteur, grund: `Akte ${nr} gewählt (mehrere Akten berührt)` }); })
+      .then(() => sag(`${tt("Akte gewählt")}: ${nr}`))
+      .catch((e) => sag(tt(e && e.message ? e.message : "Unbekannter Fehler"), "warn"));
+  };
   const akteAnlegen = (g) => {
     if (akteLaeuft.current) return;
     akteLaeuft.current = true;
@@ -331,14 +341,14 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     const nr = clean(gewaehlteAnr).toLowerCase();
     const kaesten = new Set(checklistenKaesten);
     const alle = await dokumenteListeAbfrage().queryFn();   // DOKUMENTE-TETES : les têtes (vorlage, akte, baustelle, anr, zeitraum)
-    if (!Array.isArray(alle)) return;
+    if (!Array.isArray(alle)) { if (typeof sag === "function") sag(tt("Die Dokumente konnten nicht gelesen werden — die Checkliste wurde nicht angelegt."), "warn"); return; }   // FAUTE-A2-partiels-32 (13.11) : « c'est un effet, pas un silence » (l.306)
     const schon = alle.some((d) => d && d.vorlage === CHECKLISTE_VORLAGE
       && ((nummer && d.akte === nummer) || kaesten.has(d.baustelle))
       && clean(d.anr).toLowerCase() === nr && zeitraumKetteGleich(d.zeitraum, checklistenGruppe && checklistenGruppe.zeitraum));
     if (schon) return;
     const bund = postfachDerGruppe(weeks, { ...g, nurAnr: gewaehlteAnr, zeitraum: (checklistenGruppe && checklistenGruppe.zeitraum) || null });
     const entwurf = bund ? checklisteEntwurf(bund, { akte: nummer || null, verbrauchIndex: matQuelle ? verbrauchIndexFuer(bund, weeks, matQuelle) : null }) : null;
-    if (!entwurf) return;
+    if (!entwurf) { if (typeof sag === "function") sag(tt("Für diese A-Nummer liegt kein Plan vor — keine Checkliste angelegt."), "warn"); return; }   // FAUTE-A2-partiels-32 : le second retour muet se dit aussi
     const r = await dokumentAblage.nachfuehren({
       ...entwurf, akte: entwurf.akte || nummer || null,
       baustellen: checklistenKaesten, von: akteur,
@@ -953,6 +963,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
             pruefungen={checklistenPruefungen} material={matQuelle} ketten={checklistenKetten} darfZeitraum={kannEntwurfLegen} onZeitraum={(z) => { setZrWahl({ fuer: zielKennung + "|" + gewaehlteAnr, zeitraum: z }); zeitraumMerken(zrMerkKey, z); }}
             onPunktGeprueft={kannPunktPruefen ? punktPruefen : undefined}
             onAkteAnlegen={kannAkteAnlegen ? akteAnlegen : undefined}
+            onAkteWaehlen={darfSchreiben("projekte", drole, schreibRechte) ? akteWaehlen : undefined}
             onEntwurfSpeichern={kannEntwurfLegen ? entwurfLegen : undefined}
             /* L'ouverture d'un document repasse PAR LA PORTE — jamais par un
                `setZiel` direct : une seconde entrée aurait échappé au contrôle

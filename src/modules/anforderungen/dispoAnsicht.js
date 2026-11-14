@@ -7,7 +7,7 @@
 //  filtrer, nommer et bâtir la demande de « stellen » ; le serveur juge tout
 //  (droit Dispo, type, Frist obligatoire, destinataires avec compte).
 // ============================================================
-import { ANFORDERUNG_TYP, neueAnforderungId } from "./anforderungen.js";
+import { ANFORDERUNG_TYP, neueAnforderungId } from "./anforderungen.js"; import { ficheAktiv } from "../stammdaten/ficheLuecken.js";   // FAUTE-A2-partiels-30 (13.11)
 
 /** Les filtres du panneau (maquette : Alle · Überfällig · Heute & morgen). */
 export const ANFORDERUNG_FILTER = Object.freeze([
@@ -72,10 +72,10 @@ export function anforderungenPastille(lesung) {
 }
 
 /** Les Mitarbeiter proposés comme destinataires (Stammdaten), actifs, triés, filtrés par la recherche. */
-export function empfaengerWahl(mitarbeiter, suche = "") {
+export function empfaengerWahl(mitarbeiter, suche = "", { austrittPruefen = false, heute = "" } = {}) {   // FAUTE-A2-partiels-30 : sous EIN (l'appelant lit l'interrupteur), une fiche sortie (`austritt` passé, ficheAktiv) n'est plus proposée
   const q = String(suche || "").trim().toLowerCase();
   return (Array.isArray(mitarbeiter) ? mitarbeiter : [])
-    .filter((m) => m && m.id && m.name && m.aktiv !== false && !m.ausgetreten)
+    .filter((m) => m && m.id && m.name && m.aktiv !== false && !m.ausgetreten && !(austrittPruefen && !ficheAktiv(m, heute)))
     .filter((m) => !q || String(m.name).toLowerCase().includes(q))
     .map((m) => ({ id: String(m.id), name: String(m.name) }))
     .sort((x, y) => x.name.localeCompare(y.name, "de"));
@@ -123,3 +123,24 @@ export function fristStandardZeit(datum, jetzt = new Date()) {
   if ("12:00" > nun) return "12:00";
   return FRIST_ZEITEN.find((z) => z > nun) || FRIST_ZEITEN[FRIST_ZEITEN.length - 1];
 }
+
+// 13.11.2026 · FAUTE-A2-partiels-29 — l'heure de la Frist n'était pas revue
+// quand la DATE changeait : demain 12:00, puis aujourd'hui à 15:10, il restait
+// 12:00 — une Frist déjà passée, que le serveur refusait ensuite. L'heure
+// choisie reste tant qu'elle est encore à venir ; sinon, la règle de
+// `fristStandardZeit` (la prochaine heure de la liste).
+export function fristBeiDatumWechsel(datum, zeit, jetzt = new Date()) {
+  if (!zeit) return fristStandardZeit(datum, jetzt);
+  const p = (n) => String(n).padStart(2, "0");
+  const heute = `${jetzt.getFullYear()}-${p(jetzt.getMonth() + 1)}-${p(jetzt.getDate())}`;
+  const nun = p(jetzt.getHours()) + ":" + p(jetzt.getMinutes());
+  return datum === heute && zeit <= nun ? fristStandardZeit(datum, jetzt) : zeit;
+}
+
+// 13.11.2026 · FAUTE-A2-partiels-30 — le filtre `!m.ausgetreten` lisait un
+// champ qu'aucune fiche ne porte : une sortie s'écrit `austritt: "AAAA-MM-JJ"`
+// (ficheLuecken.js `ficheAktiv`, décision n°25). Interrupteur
+// read_from["anforderungen.austritt_filter"] = "an"
+// (docs/schalter/anforderungen-austritt-filter.md), lu par l'appelant.
+export const AUSTRITT_FILTER_SCHALTER = "anforderungen.austritt_filter";
+

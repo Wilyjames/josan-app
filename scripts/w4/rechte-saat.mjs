@@ -16,7 +16,7 @@ export const ENDE = "-- <<< W4-SAAT";
 /** 29.10.2026 · Koordinator #36 6494868053 : 20261028030000 est JOUÉE en Prod — on ne la touche plus jamais.
  *  Les droits entrés au catalogue du code APRÈS elle ont leur ligne de catalogue dans LEUR migration ;
  *  le bloc W4 les ignore. `saatFehlt` garde la loi : un droit du code sans saat dans AUCUNE migration reste rouge. */
-export const NACH_W4 = new Set(["schreiben.chat_gruppen", "sonder.aufgabe_geben", "sonder.smart_radar", "sonder.papierkorb_lesen", "schreiben.urlaubkonto", "baustellen.adresse_bearbeiten", "schreiben.erloes_zuordnung", "sonder.baustelle_ueberall_loeschen", "sonder.kontrolle_vorbereiten", "sonder.lohnsperren_baustelle", "lohn.saetze_pflegen", "lohn.zuschlaege_bearbeiten", "material.miete_geld", "antraege.vorschuss_betrag_sehen", "sonder.arbzg_ausnahme", "schreiben.leitlinien"]);   // 20261031097010 · schreiben.urlaubkonto : 20261031138100 (QCM B7 b, 30.10.2026)  +  20261031097010 · 20261031146100  +  20261031097010 · 20261031099910 (K1-ERLOES, QCM A1)  +  QCM LOS-R2 : 20261031137000  +  20261031097010 · 20261031099700 (K3-ZUSCHLAG-SAETZE)  +  LOT J · 20261111109000 (Geld-Sicht)  +  SMART CH6 · 20261112420200 (sonder.smart_radar)  +  gf38 L5 · 20261113432570 (schreiben.leitlinien)
+export const NACH_W4 = new Set(["schreiben.chat_gruppen", "sonder.aufgabe_geben", "sonder.smart_radar", "sonder.josan_ki", "sonder.papierkorb_lesen", "schreiben.urlaubkonto", "baustellen.adresse_bearbeiten", "schreiben.erloes_zuordnung", "sonder.baustelle_ueberall_loeschen", "sonder.kontrolle_vorbereiten", "sonder.lohnsperren_baustelle", "lohn.saetze_pflegen", "lohn.zuschlaege_bearbeiten", "material.miete_geld", "antraege.vorschuss_betrag_sehen", "sonder.arbzg_ausnahme", "ansicht.fzteam", "sonder.arbzg_regelung", "schreiben.leitlinien"]);   // 20261031097010 · schreiben.urlaubkonto : 20261031138100 (QCM B7 b, 30.10.2026)  +  20261031097010 · 20261031146100  +  20261031097010 · 20261031099910 (K1-ERLOES, QCM A1)  +  QCM LOS-R2 : 20261031137000  +  20261031097010 · 20261031099700 (K3-ZUSCHLAG-SAETZE)  +  LOT J · 20261111109000 (Geld-Sicht)  +  SMART CH6 · 20261112420200 (sonder.smart_radar)
 /** 30.10.2026 · QCM LOS-R1 (Inhaber-Entscheide B7, C5) : ein Recht der W4 bekommt NACH ihr einen Profil-Standard
  *  mehr. Der W4-Block bleibt byte-gleich (er schreibt den Standard OHNE diese Profile) ; die Gewährung und die
  *  neue Katalogzeile trägt die genannte Migration — `standardNachW4Fehlt` hält das rot, wenn sie fehlt. */
@@ -40,7 +40,26 @@ export const w4StandardVon = (recht, standard) => {
   if (!(n.weg || []).length) return ohne;
   return [...ohne, ...n.weg.filter((d) => !ohne.includes(d))].sort((x, y) => W4_ORDNUNG.indexOf(x) - W4_ORDNUNG.indexOf(y));
 };
-const w4Stand = (e) => (STANDARD_NACH_W4[e.recht] ? { ...e, standard: w4StandardVon(e.recht, e.standard) } : e);
+/** 13.11.2026 · FAUTE-A2-droits-03 partie 2 (OUI M1 h9oz) : un droit de la W4 change de TEXTE (label, erklaerung) APRÈS elle.
+ *  Le bloc W4 reste byte-égal (il est rejoué avec le texte de la W4, ci-dessous) ; le texte neuf est porté par la migration
+ *  nommée, et `textNachW4Fehlt` reste rouge si elle ne nomme pas le droit. Même voie que STANDARD_NACH_W4. */
+export const TEXT_NACH_W4 = Object.freeze({
+  "sonder.verdienst_eigen": { label: "Eigenen Verdienst in € sehen (Mitarbeiter-App)",
+    erklaerung: "Der Mitarbeiter sieht in seiner App die Euro-Beträge seines eigenen Verdienstes.",
+    migration: "20261113432540_m2_verdienst_eigen_ohne_wirkung.sql" },
+});
+const w4Text = (e) => (TEXT_NACH_W4[e.recht] ? { ...e, label: TEXT_NACH_W4[e.recht].label, erklaerung: TEXT_NACH_W4[e.recht].erklaerung } : e);
+const w4Stand = (e) => w4Text(STANDARD_NACH_W4[e.recht] ? { ...e, standard: w4StandardVon(e.recht, e.standard) } : e);
+/** Les textes d'après la W4 dont la migration manque, ne nomme pas le droit ou ne porte pas le texte du code. */
+export function textNachW4Fehlt(katalog = rechteKatalog()) {
+  return Object.entries(TEXT_NACH_W4).filter(([r, { migration }]) => {
+    const f = path.join(process.cwd(), "supabase", "migrations", migration);
+    const e = katalog.find((x) => x.recht === r);
+    if (!e || !fs.existsSync(f)) return true;
+    const sql = fs.readFileSync(f, "utf8");
+    return !sql.includes("'" + r + "'") || !sql.includes("'" + e.label.replace(/'/g, "''") + "'") || !sql.includes("'" + e.erklaerung.replace(/'/g, "''") + "'");
+  }).map(([r]) => r);
+}
 /** Die Nachträge, deren Migration fehlt oder das Recht nicht nennt. */
 export function standardNachW4Fehlt() {
   return Object.entries(STANDARD_NACH_W4).filter(([r, { migration }]) => {
@@ -56,8 +75,8 @@ export function saatFehlt(katalog = rechteKatalog(), migrationen = fs.readdirSyn
 }
 /** Droits serveur déjà semés par leurs migrations : on ne les ressème pas. */
 export const SERVER_VORHANDEN = new Set(["rechte.write", "mitarbeiter.write", "schreiben.chat_gruppen",   // 07.11.2026 · semé par 20261108203200 (team_gruppen, ghbb)
-  "sonder.aufgabe_geben", "sonder.smart_radar",   // 07.11.2026 : semé par 20261108210000 (Proprietaire 8ost, 2) ; sonder.smart_radar : semé par 20261112420200 (SMART CH6, 12.11.2026)
-  "sonder.arbzg_ausnahme",   // 12.11.2026 · T37b : semé par 20261112402180 (standard chefin)
+  "sonder.aufgabe_geben", "sonder.smart_radar", "sonder.josan_ki",   // 07.11.2026 : semé par 20261108210000 (Proprietaire 8ost, 2) ; sonder.smart_radar : semé par 20261112420200 (SMART CH6, 12.11.2026) ; sonder.josan_ki : semé par la migration smart_ki_schalter (bouton Assistent KI)
+  "sonder.arbzg_ausnahme", "sonder.arbzg_regelung",   // 12.11.2026 · T37b : semé par 20261112402180 (standard chefin) ; HOTFIX 13.11 : sonder.arbzg_regelung semé par 20261113432680 (chefin, master)
   "lohn.vertragsstunden_pflegen",   // 27.10.2026 : semé par 20261028040000 (Stundenkonto)
   "sonder.doku_schwellen", "sonder.papierkorb_lesen", "baustellen.adresse_bearbeiten", "schreiben.erloes_zuordnung", "sonder.baustelle_ueberall_loeschen", "sonder.kontrolle_vorbereiten", "sonder.lohnsperren_baustelle", "lohn.saetze_pflegen", "lohn.zuschlaege_bearbeiten"]);   // 27.10.2026 · r33 : semé par 20261029130000 (Dokumentation, Schwellen) · 29.10.2026 Koordinator #36 6493013719 (A5) : sonder.papierkorb_lesen semé par 20261031097010 · 30.10.2026 K1 : baustellen.adresse_bearbeiten semé par 20261031146100  +  30.10.2026 QCM A1 (K1-ERLOES) : schreiben.erloes_zuordnung semé par 20261031099910 ;   // 27.10.2026 · r33 : semé par 20261029130000 (Dokumentation, Schwellen) · 29.10.2026 Koordinator #36 6493013719 (A5) : sonder.papierkorb_lesen semé par 20261031097010  +  QCM LOS-R2 (30.10.2026) : semés par 20261031137000   // 27.10.2026 · r33 : semé par 20261029130000 (Dokumentation, Schwellen) · 29.10.2026 Koordinator #36 6493013719 (A5) : sonder.papierkorb_lesen semé par 20261031097010
 

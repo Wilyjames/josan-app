@@ -12,16 +12,20 @@
 // ============================================================
 import { berlinTag } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
-import { istGenehmigt, betragDerAnfrage } from "./logic.js";
+import { istGenehmigt, betragDerAnfrage, anfrageZeitpunkt } from "./logic.js";
 import { ausgabeTyp, wocheDerAusgabe, wochenSollIst, AUSGABE_TYP_WORT } from "./wochenPrognose.js";
 import { VERBRAUCH_SCHWELLE_STANDARD } from "./verbrauchSchaetzung.js";
 
 const r1 = (x) => Math.round(x * 10) / 10;
 const r2 = (x) => Math.round(x * 100) / 100;
 
+// BA-05 / K-01 (M2.audit-flotte) : `schichtInfo.datum` est un libellé d'écran (« 07.10.26 ») ; `new Date()`
+// le lisait mois et jour inversés ou Invalid. Le jour vient de l'autorité unique `anfrageZeitpunkt`
+// (id de la Schicht, puis le libellé lu « JJ.MM.AA », puis createdAt).
 const tagDer = (a) => {
-  const d = new Date((a && a.schichtInfo && a.schichtInfo.datum) || (a && a.createdAt));
-  return isNaN(d) ? "" : berlinTag(d);
+  const z = anfrageZeitpunkt(a);
+  const d = z ? new Date(z) : null;
+  return !d || isNaN(d) ? "" : berlinTag(d);
 };
 
 function fahrzeugDer(a, fahrzeuge) {

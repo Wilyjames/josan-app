@@ -220,7 +220,7 @@ describe("⑵ SIM5 — voir sans ecrire : aucune vue ne se ferme", () => {
       "dokumentation", "abweichungen", "assistent", "finanzen", "fuel", "material",
       "matverfolgung", "ln", "wa", "unbest", "durchfuehrung", "msgs", "antr",
       "abwesenheiten", "notation", "verlauf", "projekte", "stamm", "rentab", "todos",
-      "konto", "showroom",
+      "konto", "showroom", "fzteam",   // fzteam (12.11.2026, PROPRIÉTAIRE 14:18Z, DECISIONS.md:47) : 36 → 37, « Fahrzeuge meines Teams » en LECTURE, en dernier
     ]);
   });
 
@@ -400,7 +400,7 @@ describe("⑸ SIM5 — garde-fou : personne d'autre ne gagne ni ne perd un droit
   it("aucun profil ne perd une VUE : DISPO_ALLOW n'est pas touche par ce lot", () => {
     expect(ALLE_PROFILE).toHaveLength(15);
     const TAILLES = {
-      master: 68, chefin: 67, teamleiter: 36, einsatzleiter: 36, unterkunft: 17,   // QCM C5 b (30.10.2026) : einsatzleiter 36 → 37 (todosall) ; G40 (Proprietaire 09.11) : 37 → 36, lohnauto retiré (l EL ne voit en aucun cas les salaires)
+      master: 68, chefin: 67, teamleiter: 37, einsatzleiter: 36, unterkunft: 17,   // QCM C5 b (30.10.2026) : einsatzleiter 36 → 37 (todosall) ; G40 (Proprietaire 09.11) : 37 → 36, lohnauto retiré (l EL ne voit en aucun cas les salaires) ; fzteam (12.11.2026, PROPRIÉTAIRE, DECISIONS.md:47) : teamleiter 36 → 37
      
       fahrgemeinschaft: 19, statistiker: 20, kraftstoff: 26, fuhrpark: 26,
       verwaltung: 27, lohn: 24,   // QCM B7 b (30.10.2026) : lohn 23 → 24 (urlaubverw)

@@ -244,10 +244,18 @@ describe("SIM5 T6-U — cascade ⑯ : le refus du mois clos se propage", () => {
     // Même lot, AUDIT-KOSTEN K10/K10b : +11 lignes — la cloche de l'homme dans `belegungAendern` (2), dans `tagSetzen` (4 : la liste `mitKonto`, 2 poussées, son envoi ; la 3e poussée est sur la ligne `neuOhneKonto`, modifiée) et la fabrique `meldeBelegungMa` après `melde` (5). Mesure 2478.
     // Même lot, AUDIT-KOSTEN K14 : +1 ligne — `kuenftig` dans `mitarbeiterEntfernt` (le séjour futur d'un homme retiré se retire) ; la signature citée l.839 ne bouge pas. Mesure 2479.
     // Même lot, AUDIT-KOSTEN K17 : +1 ligne — la garde « Storniert nur über Stornieren » en tête de `_vertraege.aendern`. Mesure 2480.
-    // 11.11.2026 (M1.ba-06, ROUGE sur la prod @a8a8357607 : 2507) : +27 lignes — 08a474a9c0 (PR-verw-c-05/06 : +28 −2),
-    // ddcb0478e3 (P049-F1 : ±1), d71aae5401 (r28 train 32 : +1). Changement voulu ; ancres de ce banc non touchées. Mesure 2507.
-    // Train 32 (11.11.2026, r28) : +27 lignes, trois gestes voulus — PR-verw-c-06 (08a474a9c0, +8 : `_roh.loeschen` écrit la liste des maisons APRÈS sa cascade), PR-verw-c-05 (08a474a9c0, +18 : `erfassen` refuse l'Ist périmé et l'échéance soldée), storno (d71aae5401, +1 : `_vertraege.stornieren` passe par monatSperrePruefen). Mesure 2507 ; les ancres de ce banc sont dans verwaltung/repository.js, non touché.
-    expect(lignes("../../unterkunft/repository.js").length).toBe(2507);
+    // 11.11.2026 (M1.ba-06, épingle recalée sur origin/coord/train-ecrans-5 @c15b37dde7, ROUGE avant : 2507) : +27 lignes,
+    // trois commits de rev-unterkunft fondus au train — 08a474a9c0 (PR-verw-c-05/06 : +28 −2), ddcb0478e3 (P049-F1 : ±1),
+    // d71aae5401 (r28 train 32, monatSperrePruefen dans stornieren : +1). Changement voulu ; les ancres de ce banc
+    // sont dans verwaltung/repository.js, non touché. Mesure 2507.
+    // Même jour (M1.ba-06, reprise par fusion de a/rev-unterkunft-1111, jamais fondu) : +16 lignes — 6f1af09529
+    // (PR-dispo-c-09/10/11 : belegen refuse le doublon, ändern contre la photo, auszieht une fois : +16 −2) et 6cbd1a2355
+    // (selbstWarnung : +9 −7). Mesure 2523 (2507 + 16) ; ancres de ce banc non touchées.
+    // 12.11.2026 (M1.ba-06, AUDIT 1111 Unterkunft) : +9 lignes — aup-uk-04 et aup-uk-07 (Grund Pflicht + terme
+    // d'un bail/Zuordnung expiré gardé, 2 × 2 lignes dans les deux `beenden`) et aup-uk-05 (garde zuordnungDoppel dans
+    // `_zuordnungen.aendern`, +5). Ancres de ce banc non touchées. Mesure 2532.
+    // 13.11.2026 (R1, merge au train 38) : le 38 portait 2507 (mêmes trois commits fondus) ; les +25 de ba-06 s'y ajoutent, ligne du verrou monateSperrePruefenMit du 38 gardée. Mesure 2532.
+    expect(lignes("../../unterkunft/repository.js").length).toBe(2532);
     expect(V[1097].startsWith('    if (!clean(grund)) throw new Error("Grund ist Pflicht");'), "l.1098 garde son motif en tête")
       .toBe(true);
     expect(V[3487].startsWith("    return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName, grund"),

@@ -1,0 +1,224 @@
+diff --git a/src/lib/tutorial/kapitel/fuhrpark.js b/src/lib/tutorial/kapitel/fuhrpark.js
+index b95eb2090..908a200e3 100644
+--- a/src/lib/tutorial/kapitel/fuhrpark.js
++++ b/src/lib/tutorial/kapitel/fuhrpark.js
+@@ -27,8 +27,10 @@ export const KAPITEL_FUHRPARK = Object.freeze([
+         satz: "Eine Karte ist ein Fahrzeug. Ihre Farbe folgt seinem Stand: frei, unterwegs, gesperrt." },
+       { id: "bearbeiten", anker: "fp.fahrzeug-bearbeiten", geste: "lesen",
+         satz: "„Bearbeiten“ ändert Kennzeichen, Typ, Sitze und Fristen. Jede Änderung steht im Verlauf." },
+-      { id: "unnoetig", anker: "fp.unnoetig", geste: "lesen",
+-        satz: "Hier steht, was der Fuhrpark unnötig kostet: Fahrzeuge, die stehen, und Fahrten, die doppelt laufen." },
++      // 11.11.2026 (audit, mesuré à l'écran) : le bloc n'est rendu que s'il y a quelque chose à dire
++      // (`unnoetig.length > 0`) ; l'étape le DIT, sans halo sur du vide.
++      { id: "unnoetig", anker: null, geste: "lesen",
++        satz: "Kostet der Fuhrpark unnötig Geld, steht es über der Liste: Fahrzeuge, die stehen, und Fahrten, die doppelt laufen." },
+     ],
+     merke: [
+       "Ein gesperrtes Fahrzeug lässt sich keiner Fahrt zuordnen. Die Sperre nennt ihren Grund.",
+@@ -42,14 +44,17 @@ export const KAPITEL_FUHRPARK = Object.freeze([
+     titel: "Übergabe und Rückgabe protokollieren",
+     wozu: "Wer ein Fahrzeug übernimmt, und wer es zurückgibt, unterschreibt ein Protokoll: Kilometer, Tank, Schäden.",
+     schritte: [
+-      { id: "anfragen", anker: "fp.anfragen", geste: "lesen",
+-        satz: "Oben stehen die Anfragen der Mitarbeiter, die ein Fahrzeug brauchen. Jede wartet auf deine Antwort." },
++      // 11.11.2026 (audit, mesuré à l'écran) : les Anfragen et la liste des protocoles ne sont rendues
++      // que s'il y en a ; elles se DISENT. Le chapitre commence par ce qui est toujours là, et la
++      // signature se montre sur le bouton de la carte du véhicule.
+       { id: "uebergabe", anker: "fp.uebergabe", geste: "lesen",
+         satz: "Je Fahrzeug siehst du, bei wem es ist und welches Protokoll offen ist." },
+-      { id: "protokolle", anker: "fp.protokolle", geste: "lesen",
+-        satz: "Die Protokolle stehen mit Datum, Person, Kilometern und Stand." },
+-      { id: "unterschrift", anker: "fp.protokoll-unterschrift", geste: "lesen",
+-        satz: "„Unterschrift“ öffnet das Protokoll zur Unterschrift. Die Person unterschreibt selbst, auf ihrem Gerät oder auf Papier." },
++      { id: "anfragen", anker: null, geste: "lesen",
++        satz: "Braucht ein Mitarbeiter ein Fahrzeug, steht seine Anfrage darüber. Jede wartet auf deine Antwort." },
++      { id: "unterschrift", anker: "fuhrpark-protokoll-unterschreiben", geste: "lesen",
++        satz: "„Protokoll unterschreiben“ öffnet das Protokoll zur Unterschrift. Die Person unterschreibt selbst, auf ihrem Gerät oder auf Papier." },
++      { id: "protokolle", anker: null, geste: "lesen",
++        satz: "Die unterschriebenen Protokolle stehen danach oben, mit Datum, Person, Kilometern und Stand." },
+     ],
+     merke: [
+       "Ein irrtümliches Protokoll wird widerrufen, nicht gelöscht. Es bleibt lesbar.",
+diff --git a/src/lib/tutorial/kapitel/lohn.js b/src/lib/tutorial/kapitel/lohn.js
+index f078cac31..42dd65d43 100644
+--- a/src/lib/tutorial/kapitel/lohn.js
++++ b/src/lib/tutorial/kapitel/lohn.js
+@@ -30,8 +30,10 @@ export const KAPITEL_LOHN = Object.freeze([
+         satz: "Die Pastillen sagen für jede Person, was bekannt ist. Die Präsenz zuerst." },
+       { id: "durchfuehrung", anker: "ze-chip-durchfuehrung", geste: "lesen",
+         satz: "Die Durchführung sagt, ob die Schicht stattgefunden hat. Eine nicht durchgeführte Schicht wird nicht bezahlt." },
+-      { id: "abweichung", anker: "ze-chip-abweichung", geste: "lesen",
+-        satz: "„Abweichung“ heißt: die gemeldeten Stunden weichen vom Plan ab. „Nicht gemessen“ heißt: niemand hat Stunden gemeldet." },
++      // 11.11.2026 (audit, mesuré à l'écran) : la pastille n'existe que pour une ligne mesurée ;
++      // la ligne, elle, est toujours là, et sa colonne « Abweichung » dit l'un ou l'autre.
++      { id: "abweichung", anker: "ze-zeile", geste: "lesen",
++        satz: "In der Zeile heißt „Abweichung“: die gemeldeten Stunden weichen vom Plan ab. „Nicht gemessen“ heißt: niemand hat Stunden gemeldet." },
+       { id: "abrechnung", anker: "ze-kopf-abrechnung", geste: "lesen",
+         satz: "Die Spalte „Abrechnung“ ist deine. Dort steht, was du für den Lohn festhältst." },
+     ],
+@@ -51,14 +53,17 @@ export const KAPITEL_LOHN = Object.freeze([
+       { id: "volet", anker: "lm-volet-zeit", geste: "tippen",
+         satz: "Du beginnst in der Zeiterfassung des Monats.",
+         beweis: { art: "anker_da", anker: "ze-kopf" } },
+-      { id: "abweichung", anker: "ze-chip-abweichung", geste: "lesen",
+-        satz: "Fang bei den Abweichungen an. Dein Kompass nennt sie auch, sobald die Ist-Zeit bestätigt ist." },
++      // 11.11.2026 (audit, mesuré à l'écran) : la pastille n'existe que pour une ligne mesurée ; le
++      // filtre « Abweichung » est toujours là.
++      { id: "abweichung", anker: "ze-filter-abweichung", geste: "lesen",
++        satz: "Fang bei den Abweichungen an: dieser Filter zeigt nur sie. Dein Kompass nennt sie auch, sobald die Ist-Zeit bestätigt ist." },
+       { id: "oeffnen", anker: "ze-abr-oeffnen", geste: "tippen",
+         satz: "„Abrechnen“ öffnet das Formular für diese Schicht.",
+         beweis: { art: "anker_da", anker: "ze-abr-form" } },
+       { id: "vorschlag", anker: "ze-abr-vorschlag", geste: "lesen",
+         satz: "Der Vorschlag kommt aus der bestätigten Ist-Zeit, sonst aus dem Plan. Er ist kein Urteil." },
+-      { id: "minuten", anker: "ze-abr-minuten", geste: "lesen",
++      // 11.11.2026 (audit) : `ze-abr-minuten` est la valeur ENREGISTRÉE ; dans le formulaire ouvert, le champ est `ze-abr-eingabe-minuten`.
++      { id: "minuten", anker: "ze-abr-eingabe-minuten", geste: "lesen",
+         satz: "Die Minuten sind deine Entscheidung. Die Abweichung zum Vorschlag steht in Minuten und in Euro daneben." },
+       { id: "kategorie", anker: "ze-abr-eingabe-kategorie", geste: "lesen",
+         satz: "Kategorie und Grund sind Pflicht. Ein Beleg kommt aus der Ablage, nie von einem losen Foto." },
+diff --git a/src/lib/tutorial/kapitel/projektmanager.js b/src/lib/tutorial/kapitel/projektmanager.js
+index 6bad6f960..5b5911c49 100644
+--- a/src/lib/tutorial/kapitel/projektmanager.js
++++ b/src/lib/tutorial/kapitel/projektmanager.js
+@@ -53,14 +53,17 @@ export const KAPITEL_PROJEKTMANAGER = Object.freeze([
+         satz: "Die Anfrage nennt Ort, Nächte und die Funktionen, die jede Schicht braucht." },
+       { id: "pruefen", anker: "machbarkeit.pruefen", geste: "tippen",
+         satz: "„Machbarkeit prüfen“ rechnet mit Wochenplan, Nachweisen, Abwesenheiten, Material und Unterkünften.",
+-        beweis: { art: "anker_da", anker: "machbarkeit.tabelle" } },
+-      { id: "tabelle", anker: "machbarkeit.tabelle", geste: "lesen",
+-        satz: "Die Tabelle sagt für jeden Punkt, was der Plan hergibt: gedeckt, offen oder zu bestätigen." },
+-      { id: "optionen", anker: "machbarkeit.optionen", geste: "lesen",
++        beweis: { art: "anker_da", anker: "machbarkeit.stand" } },
++      // 11.11.2026 (audit, mesuré à l'écran) : le résultat s'ouvre toujours sur son Stand ; le tableau,
++      // les options, la Wirtschaft et « Variante speichern » n'existent que si la demande a un Zeitraum
++      // et des fonctions. Le Stand se montre ; la suite se DIT.
++      { id: "tabelle", anker: "machbarkeit.stand", geste: "lesen",
++        satz: "Das Ergebnis beginnt mit seinem Stand. Darunter sagt die Tabelle für jeden Punkt, was der Plan hergibt: gedeckt, offen oder zu bestätigen." },
++      { id: "optionen", anker: null, geste: "lesen",
+         satz: "Unter einer offenen Nacht stehen Optionen. Wer jemanden versetzt, sieht, was er am anderen Ort aufreißt." },
+-      { id: "wirtschaft", anker: "machbarkeit.wirtschaft", geste: "lesen",
++      { id: "wirtschaft", anker: null, geste: "lesen",
+         satz: "Die Wirtschaft vergleicht die Varianten: tägliche Fahrt oder Unterkunft, mit dem Ergebnis jeder Variante." },
+-      { id: "variante", anker: "machbarkeit.variante.speichern", geste: "lesen",
++      { id: "variante", anker: null, geste: "lesen",
+         satz: "„Variante speichern“ hält deine Wahl fest. Der Wochenplan ändert sich erst nach der erlaubten Entscheidung." },
+     ],
+     merke: [
+diff --git a/src/lib/tutorial/kapitel/statistiker.js b/src/lib/tutorial/kapitel/statistiker.js
+index 9252f8c5e..c6e7ddf30 100644
+--- a/src/lib/tutorial/kapitel/statistiker.js
++++ b/src/lib/tutorial/kapitel/statistiker.js
+@@ -59,8 +59,9 @@ export const KAPITEL_STATISTIKER = Object.freeze([
+         satz: "Die Lücke ist der Teil des Abstands, den noch niemand erklärt hat." },
+       { id: "beitraege", anker: "wirtschaft.beitraege", geste: "lesen",
+         satz: "Darunter stehen die Beiträge: benannte Ursachen mit ihrem Betrag." },
+-      { id: "ungedeckt", anker: "wirtschaft.beitraege.ungedeckt", geste: "lesen",
+-        satz: "Was keine Ursache hat, bleibt sichtbar. Eine Lücke verschwindet nicht, weil man sie nicht benennt." },
++      // 11.11.2026 (audit, mesuré à l'écran) : la ligne n'est rendue que s'il reste une part non expliquée.
++      { id: "ungedeckt", anker: null, geste: "lesen",
++        satz: "Was keine Ursache hat, bleibt sichtbar: es steht unter den Beiträgen. Eine Lücke verschwindet nicht, weil man sie nicht benennt." },
+       { id: "vorschlagen", anker: "wirtschaft.beitrag.vorschlagen", geste: "lesen",
+         satz: "Du schlägst eine Ursache vor; eintragen tut sie erst ein Mensch, der zustimmt." },
+     ],
+@@ -82,15 +83,17 @@ export const KAPITEL_STATISTIKER = Object.freeze([
+       { id: "nenner", anker: "wirtschaft.vergleich.nenner-wahl", geste: "tippen",
+         satz: "Wähle, worauf du beziehst — zwei Baustellen verschiedener Größe vergleichen sich nicht roh.",
+         beweis: { art: "anker_da", anker: "wirtschaft.vergleich.ergebnis" } },
+-      { id: "kein", anker: "wirtschaft.vergleich.kein", geste: "lesen",
+-        satz: "Fehlt einer Seite ihre Zahl, sagt der Schirm es, statt eine Null zu vergleichen." },
++      // 11.11.2026 (audit, mesuré à l'écran) : ce message n'est rendu que si la comparaison est impossible.
++      { id: "kein", anker: null, geste: "lesen",
++        satz: "Fehlt einer Seite ihre Zahl, sagt der Schirm es an dieser Stelle, statt eine Null zu vergleichen." },
+       { id: "achse", anker: "wirtschaft.reihen.achse-wahl", geste: "tippen",
+         satz: "In der Reihe wählst du die Achse: Woche, Monat oder Jahr.",
+         beweis: { art: "anker_da", anker: "wirtschaft.reihen.tabelle" } },
+       { id: "tabelle", anker: "wirtschaft.reihen.tabelle", geste: "lesen",
+         satz: "Die Tabelle zeigt jeden Punkt der Reihe mit seinem Wert." },
+-      { id: "ohne-datum", anker: "wirtschaft.reihen.ohne-datum", geste: "lesen",
+-        satz: "Was kein Datum trägt, steht gesondert: Es gehört zu keiner Periode und wird in keine gerechnet." },
++      // 11.11.2026 (audit, mesuré à l'écran) : la ligne n'est rendue que s'il existe un mouvement sans date.
++      { id: "ohne-datum", anker: null, geste: "lesen",
++        satz: "Was kein Datum trägt, steht gesondert unter der Tabelle: Es gehört zu keiner Periode und wird in keine gerechnet." },
+     ],
+     merke: [
+       "Ein Ausreißer ist erst einer, wenn die Reihe lang genug ist, um ihn zu erkennen.",
+diff --git a/src/lib/tutorial/kapitel/teamleiter.js b/src/lib/tutorial/kapitel/teamleiter.js
+index a46acb251..e42299222 100644
+--- a/src/lib/tutorial/kapitel/teamleiter.js
++++ b/src/lib/tutorial/kapitel/teamleiter.js
+@@ -40,8 +40,10 @@ export const KAPITEL_TEAMLEITER = Object.freeze([
+         satz: "„Nicht durchgeführt“ verlangt einen Grund. Diese Schicht wird nicht vergütet und zählt nicht in der Statistik." },
+       { id: "alle", anker: "df.alle-bestaetigen", geste: "lesen",
+         satz: "War alles wie geplant, bestätigst du die offenen Zeilen in einem Zug. Die Zahl sagt vorher, wie viele es sind." },
+-      { id: "zurueck", anker: "df.zuruecknehmen", geste: "lesen",
+-        satz: "Eine Feststellung lässt sich zurücknehmen. In einem abgeschlossenen Monat nur mit Grund." },
++      // 11.11.2026 (audit, mesuré à l'écran) : « Feststellung zurücknehmen » n'est rendu que dans une
++      // ligne déjà constatée ; l'étape le DIT.
++      { id: "zurueck", anker: null, geste: "lesen",
++        satz: "In einer festgestellten Zeile steht „Feststellung zurücknehmen“. In einem abgeschlossenen Monat geht das nur mit Grund." },
+     ],
+     merke: [
+       "Eine offene Zeile ist keine durchgeführte. Ohne Feststellung geht nichts in den Lohn.",
+@@ -59,12 +61,14 @@ export const KAPITEL_TEAMLEITER = Object.freeze([
+       { id: "volet", anker: "df-volet-board", geste: "tippen",
+         satz: "Du bleibst auf der Tafel der Durchführung.",
+         beweis: { art: "anker_da", anker: "df.schichten" } },
+-      { id: "abschluss", anker: "df.abschluss", geste: "lesen",
+-        satz: "Der Abschluss sagt in Prozent, wie vollständig die Woche festgestellt ist." },
+-      { id: "anders", anker: "df.abweichungen", geste: "lesen",
+-        satz: "„Was anders war“ nennt jede Abweichung vom Plan: eine andere Person, eine andere Zeit, ein Ausfall." },
+-      { id: "widersprueche", anker: "df.widersprueche", geste: "lesen",
+-        satz: "Die Widersprüche zeigen, was nicht zusammenpasst. Sie blockieren nicht: sie zeigen sich, und du entscheidest." },
++      // 11.11.2026 (audit, mesuré à l'écran) : les trois blocs ne sont rendus que s'ils ont quelque
++      // chose à dire (une semaine avec ampels, une différence, une contradiction) ; ils se DISENT.
++      { id: "abschluss", anker: null, geste: "lesen",
++        satz: "Über den Schichten steht der Abschluss: er sagt in Prozent, wie vollständig die Woche festgestellt ist." },
++      { id: "anders", anker: null, geste: "lesen",
++        satz: "„Was anders war“ erscheint, sobald etwas vom Plan abweicht: eine andere Person, eine andere Zeit, ein Ausfall." },
++      { id: "widersprueche", anker: null, geste: "lesen",
++        satz: "Die Widersprüche erscheinen, wenn etwas nicht zusammenpasst. Sie blockieren nicht: sie zeigen sich, und du entscheidest." },
+     ],
+     merke: [
+       "Ein Widerspruch ist eine Frage, keine Sperre. Er bleibt sichtbar, bis jemand ihn klärt.",
+@@ -78,6 +82,10 @@ export const KAPITEL_TEAMLEITER = Object.freeze([
+     titel: "Den Leistungsnachweis vorbereiten",
+     wozu: "Du bereitest den Nachweis aus dem Muster des Kunden vor. Danach geht er zur Unterschrift.",
+     schritte: [
++      // 11.11.2026 (audit, mesuré à l'écran) : la préparation vit dans le Bereich « Vorbereitung ».
++      { id: "bereich", anker: "ln.bereich-vorbereitung", geste: "tippen",
++        satz: "Die Vorbereitung liegt in ihrem eigenen Bereich. Ein Tipp öffnet ihn.",
++        beweis: { art: "anker_da", anker: "ln.lnw-vorbereitung" } },
+       { id: "vorbereitung", anker: "ln.lnw-vorbereitung", geste: "lesen",
+         satz: "Hier bereitest du den Leistungsnachweis vor: nach Kunde und Periode, aus dem Muster des Kunden." },
+       { id: "wahl", anker: "lnw.wahl", geste: "lesen",
+diff --git a/src/lib/tutorial/kapitel/verwaltung.js b/src/lib/tutorial/kapitel/verwaltung.js
+index 02d95682f..8a4acc12a 100644
+--- a/src/lib/tutorial/kapitel/verwaltung.js
++++ b/src/lib/tutorial/kapitel/verwaltung.js
+@@ -50,6 +50,11 @@ export const KAPITEL_VERWALTUNG = Object.freeze([
+         satz: "Der Unterlagenkasten zeigt die Nachweise einer Person." },
+       { id: "wahl", anker: "verwaltung.ma-wahl", geste: "lesen",
+         satz: "Wähle zuerst die Person. Ihr Kasten öffnet sich darunter." },
++      // 11.11.2026 (audit, mesuré à l'écran) : sans personne choisie, ni « Dokument hinzufügen » ni le
++      // formulaire n'existent ; un toucher sur une ligne de l'Übersicht choisit la personne.
++      { id: "zeile", anker: "verwaltung.uebersicht.zeile", geste: "tippen",
++        satz: "Ein Tipp auf eine Zeile der Übersicht wählt die Person auch.",
++        beweis: { art: "anker_da", anker: "verwaltung.dokument-neu" } },
+       { id: "neu", anker: "verwaltung.dokument-neu", geste: "tippen",
+         satz: "„Dokument hinzufügen“ öffnet das Formular.",
+         beweis: { art: "anker_da", anker: "verwaltung.dokument-form" } },
+@@ -70,8 +75,12 @@ export const KAPITEL_VERWALTUNG = Object.freeze([
+     titel: "Einen Nachweis prüfen",
+     wozu: "Ein erfasster Nachweis ist noch kein geprüfter. Die Prüfung sagt, dass jemand das Original gesehen hat.",
+     schritte: [
++      // 11.11.2026 (audit, mesuré à l'écran) : une pièce n'est à l'écran qu'une fois la personne choisie.
++      { id: "zeile", anker: "verwaltung.uebersicht.zeile", geste: "tippen",
++        satz: "Wähle zuerst die Person: ein Tipp auf ihre Zeile öffnet ihren Unterlagenkasten.",
++        beweis: { art: "anker_da", anker: "verwaltung.dokument" } },
+       { id: "dokument", anker: "verwaltung.dokument", geste: "lesen",
+-        satz: "Öffne den Nachweis, den du prüfen willst." },
++        satz: "Suche den Nachweis, den du prüfen willst." },
+       { id: "geprueft", anker: "verwaltung.dokument-geprueft", geste: "lesen",
+         satz: "„Geprüft“ heißt: du hast das Original gesehen, und es stimmt. Dein Name und die Uhrzeit stehen dabei." },
+       { id: "unklar", anker: "verwaltung.dokument-unklar", geste: "lesen",

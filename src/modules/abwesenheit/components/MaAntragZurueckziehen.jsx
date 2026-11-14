@@ -21,14 +21,14 @@ import { frage } from "../../../lib/frage.js";
 import { schalterAn } from "../../../data/backendFlag.js";
 import { berlinDatum } from "../../../lib/dates.js";
 import { abwesenheitTor, zeilenSchreiber, SELBSTRUECKZUG_SCHALTER } from "../repository.js";
-import { abwesenheitUnentschieden } from "../logic.js";
+import { abwesenheitUnentschieden } from "../logic.js"; import MaUrlaubAenderung from "./MaUrlaubAenderung.jsx"; import { aenderungAn } from "../aenderung.js";   // T06 (12.11) : un Urlaub GENEHMIGT a son geste à lui
 
 export default function MaAntragZurueckziehen({ antrag, name, toast = null, nurLesen = false }) {
   const [weg, setWeg] = useState(false);
   let an;
   try { an = schalterAn(SELBSTRUECKZUG_SCHALTER) === true; } catch { an = false; }
   if (weg) return <span className="hint" data-anker="ma-antrag-zurueckgezogen">{tt("zurückgezogen")}</span>;
-  if (!an || nurLesen || !antrag || !abwesenheitUnentschieden(antrag.status)) return null;
+  if (antrag && antrag.typ === "urlaub" && antrag.status === "genehmigt" && aenderungAn()) return <MaUrlaubAenderung antrag={antrag} name={name} toast={toast} nurLesen={nurLesen} />;   /* T06 : derrière son propre interrupteur (AUS → rien) */ if (!an || nurLesen || !antrag || !abwesenheitUnentschieden(antrag.status)) return null;
   const meld = (t, art) => { if (toast) toast(t, art); };
   const los = async () => {
     try {

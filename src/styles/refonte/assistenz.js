@@ -125,11 +125,19 @@ ${LAGE} .sx-pille-gelb>i{width:6px;height:6px;background:currentColor}
 ${LAGE} .sx-pille-ok{background:var(--rfa-ok-fl);color:var(--rfa-ok)}
 ${LAGE} .sx-pille-ok .sx-ic{color:var(--rfa-ok)}
 ${LAGE} .sx-mehr-zeile{margin:0;padding:10px 20px;border-top:1px solid var(--rfa-weich);font-size:var(--fs-sm);color:var(--rfa-leise)}
+/* HOTFIX 13.11.2026 (propriétaire) : le bilan du soir de « Heute zuerst » (lage.abend) était nu dans la carte à padding 0 :
+   titre et phrases collés au bord gauche. Même dessin que les autres lignes de la carte : filet, 20 px, chiffre à droite. */
+${LAGE} [data-anker="lage.abend"]{border-top:1px solid var(--rfa-weich)}
+${LAGE} [data-anker="lage.abend"]>.sx-h{display:flex;align-items:center;margin:0;padding:14px 20px 4px;font-size:14px;font-weight:650;line-height:1.3;color:var(--rfa-tinte)}
+${LAGE} [data-anker="lage.abend"] .sx-zeile-li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0;padding:10px 20px;font-size:13.5px;line-height:1.4;color:var(--rfa-leise)}
+${LAGE} [data-anker="lage.abend"] .sx-zeile-li>b{font-size:15px;font-weight:700;color:var(--rfa-tinte);font-variant-numeric:tabular-nums}
 @media (min-width:760px){
 ${LAGE} .sx-zeile{grid-template-columns:110px minmax(0,1fr) auto auto}
 }
 @media (max-width:759px){
 ${LAGE} .sx-zeile{padding:12px 16px}
+${LAGE} [data-anker="lage.abend"]>.sx-h{padding:12px 16px 4px}
+${LAGE} [data-anker="lage.abend"] .sx-zeile-li{padding:10px 16px}
 ${LAGE} .sx-tun-zeile{padding:12px 16px;gap:12px}
 ${LAGE} .sx-karte-kopf,${LAGE} .sx-ziele>.lage-h{padding:14px 16px}
 ${LAGE} .sx-stats{padding:14px 16px}
@@ -204,9 +212,10 @@ ${unter(LAGE, ".lage-fristketten .sx-tun-li,.lage-radar>.lage-h,.lage-relais>.la
 .shell .josan-vorwarnung .jv-gruppe-kopf{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .shell .josan-vorwarnung .jv-text{font-size:15px;font-weight:650;line-height:1.35;color:var(--rfa-tinte)}
 .shell .josan-vorwarnung .jv-liste{list-style:none;margin:8px 0 0;padding:0}
-.shell .josan-vorwarnung .jv-zeile{display:flex;justify-content:space-between;gap:8px;padding:6px 0;font-size:13.5px;line-height:1.4;color:var(--rfa-leise);overflow-wrap:anywhere}
+.shell .josan-vorwarnung .jv-zeile{display:flex;justify-content:space-between;gap:8px;padding:6px 0;font-size:13.5px;line-height:1.4;color:var(--rfa-leise);overflow-wrap:break-word}
 .shell .josan-vorwarnung .jv-zeile+.jv-zeile{border-top:1px solid var(--rfa-weich)}
 .shell .josan-vorwarnung .jv-n{color:var(--rfa-tinte)}
+.shell .josan-vorwarnung .jv-namen{min-width:0;overflow-wrap:break-word}
 .shell .josan-vorwarnung .jv-mehr>summary{min-height:44px;display:flex;align-items:center;font-size:13.5px;font-weight:600;color:var(--rfa-tinte);cursor:pointer}
 .shell .josan-vorwarnung .jv-mehr>summary:focus-visible{outline:2px solid var(--rfa-gold);outline-offset:2px}
 .shell .josan-vorwarnung .jv-aktionen{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-top:10px}
@@ -337,6 +346,21 @@ ${EF} .ef-btn{min-height:44px}
    à partir de 1280 px, la grille 7/5 de la maison revient. */
 @media (min-width:1024px) and (max-width:1279px){
 ${LAGE} .sx-raster:not(.sx-raster-eins){grid-template-columns:minmax(0,1fr)}
+}
+/* HOTFIX 13.11.2026 (propriétaire, contrôle visuel nav37 @ac4659d5b8) — trois défauts de la Lage :
+   ① le bouton J (.jd-knopf, fixe, 56 px à 16 px du bas et de la droite) couvrait la colonne de droite (chevron de
+     « Leistungsnachweise einholen ») et la fin de la page : la Lage garde à droite et en bas la place du bouton,
+     dès qu'il flotte sur la page (au téléphone, ≤ 430 px, il loge dans la barre du bas : rien à réserver) ;
+   ② ≥ 1280 px : « Heute im Einsatz » s'étirait à la hauteur de « Jetzt erledigen » (~110 px vides) : chaque carte
+     de la grille garde sa propre hauteur ;
+   ③ ≤ 759 px : la règle du téléphone des lignes (16 px) était posée AVANT la règle de base (20 px) et perdait ;
+     les lignes de « Heute zuerst » sortaient à 20 px, son en-tête et son bilan du soir à 16 px. Reposée après. */
+@media (min-width:431px){
+${LAGE}{padding-right:calc(56px + var(--sp-2));padding-bottom:calc(56px + var(--sp-4) + var(--sp-2))}
+}
+${LAGE} .sx-raster>*{align-self:start}
+@media (max-width:759px){
+${LAGE} .sx-tun-zeile{padding:12px 16px;gap:12px}
 }
 /* ---- fin ANKER-css-seite-lage ---- */
 `;

@@ -6,7 +6,7 @@
 //  dont `faelligkeit` est posée). Aucune règle d'échéance recopiée, aucun SQL.
 //  Le Mitarbeiter ne lit JAMAIS « Aufgabe » (v23) : le titre est `ma`.
 // ============================================================
-import { ANFORDERUNG_TYP, fuerDichGruppiert } from "./anforderungen.js";
+import { ANFORDERUNG_TYP, fuerDichGruppiert } from "./anforderungen.js"; import { schalterAn } from "../../data/backendFlag.js";   // FAUTE-A2-partiels-09
 
 /** Où mène chaque flux existant (onglet de l'app MA). `null` = répondre sur place. */
 export const FLUSS_ZIEL = Object.freeze({
@@ -40,7 +40,7 @@ export function fuerDichKarte(a) {
     ziel: a.typ === "dokument_anfordern" ? "profil" : Object.prototype.hasOwnProperty.call(FLUSS_ZIEL, fluss) ? FLUSS_ZIEL[fluss] : null,   // derselbe Fluss wie oben ; TRANCHÉ D1 : « Dokument senden » → Profil (Meine Nachweise), nichts wird ohne Dokument geschlossen
     punkte,
     erledigtePunkte,
-    erinnert: Number(a.erinnert_zahl) > 0, gesehen: a.typ === "erinnerung", jaNein: a.typ === "schicht_bestaetigen",   // FAUTE-A2-partiels-09 : répondre sur place, comme la carte du chat (todoKarten.js:66) — seule team_anforderung_antworten ferme l'Anforderung   // TRANCHÉ D1 : eine Erinnerung (260100) beantwortet der MA mit « Gesehen » = team_anforderung_antworten(id, {})
+    erinnert: Number(a.erinnert_zahl) > 0, gesehen: a.typ === "erinnerung", jaNein: a.typ === "schicht_bestaetigen", vorOrt: !antwortVorOrtAn() ? null : a.typ === "aushang_lesebestaetigung" ? { label: "Gelesen & verstanden", antwort: { ja: true } } : a.typ === "wochenplan_senden" ? { label: "Gesehen", antwort: { ja: true } } : null,   // FAUTE-A2-partiels-09 : répondre sur place, comme la carte du chat (todoKarten.js:66) — seule team_anforderung_antworten ferme l'Anforderung   /* FAUTE wochenplan_senden (13.11, OUI M1 …4q8n) : « Gesehen » ferme l'Anforderung, le lien Plan reste */   /* FAUTE-A2-partiels-09 (13.11, OUI M1) : sous EIN, l'Aushang se confirme SUR PLACE */   // TRANCHÉ D1 : eine Erinnerung (260100) beantwortet der MA mit « Gesehen » = team_anforderung_antworten(id, {})
   };
 }
 
@@ -53,3 +53,16 @@ export function fuerDichAnsicht(lesung) {
   const erledigt = Array.isArray(lesung && lesung.erledigt) ? lesung.erledigt.length : 0;
   return { gruppen, offen: n, erledigt, ueberfaellig: Number(lesung && lesung.ueberfaellig) || 0 };
 }
+
+// ============================================================
+//  13.11.2026 · FAUTE-A2-partiels-09 (partie Aushang, OUI M1) — « Für dich »
+//  et la carte du chat ne faisaient que MENER à l'Aushang : seule
+//  team_anforderung_antworten ferme une Anforderung, elle restait offen,
+//  passait überfällig, et la relance partait. Interrupteur
+//  read_from["anforderungen.antwort_vor_ort"] = "an"
+//  (docs/schalter/anforderungen-antwort-vor-ort.md) : un bouton
+//  « Gelesen & verstanden » répond sur place (ja=true). Le lien reste.
+// ============================================================
+export const ANTWORT_VOR_ORT_SCHALTER = "anforderungen.antwort_vor_ort";
+export function antwortVorOrtAn() { try { return schalterAn(ANTWORT_VOR_ORT_SCHALTER); } catch { return false; } }
+

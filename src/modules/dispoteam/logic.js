@@ -794,6 +794,18 @@ export function verweisOeffnen(ziel) {
   } catch { return false; }
 }
 
+/** HOTFIX 11.11 (Team-Glocke) : la cible d'une cloche → le fil de KommTeam. Le groupe Dispo
+ *  (« gruppe:dispo ») ouvre le fil Team, un groupe Team (« g:<id> ») son fil, « alle » le fil Alle,
+ *  une adresse la conversation à deux (« dm:<email> »). Avant : tout partait en « dm:… ». */
+export function dtZielFaden(a) {
+  const z = em(a);
+  if (!z) return null;
+  if (z === "gruppe:dispo" || z === "team") return "team";
+  if (z === "alle") return "alle";
+  if (z.startsWith("g:") && z.length > 2) return z;
+  return "dm:" + z;
+}
+
 /** Das Fenster öffnen — von überall (Leiste, Glocke). Die Kopfleiste hört zu. */
 export const OEFFNEN_EREIGNIS = "dispoteam:oeffnen";
 let dtAusstehend = null; export function dtAusstehendNehmen() { const e = dtAusstehend; dtAusstehend = null; return e; }   /* 09.11 Proprietaire : la cible attend l'écran Team (KommTeam la prend au montage) */ export function dispoTeamOeffnen(email = "") {

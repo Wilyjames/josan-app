@@ -41,6 +41,7 @@
 // ============================================================
 import { readFromKarte } from "../../data/backendFlag.js";
 import { STUFE, auftragNeu, auftragMerken, auftragSetzen, STAND } from "../../lib/assistent/auftraege.js";
+import { arbzgRegelungAn } from "./arbzgRegelung.js";   // HOTFIX 13.11 : la Arbeitszeitregelung
 
 export const HANDELN_SCHALTER = "josan.handeln";
 export const HANDELN_ART = Object.freeze({ SCHICHT: "schicht", ANTRAG: "antrag", NACHFASSEN: "nachfassen" });
@@ -80,7 +81,7 @@ function artVon(befehl) {
   const id = txt(befehl && befehl.auftrag && befehl.auftrag.id) || txt(befehl && befehl.id);
   if (id === "plan-schreiben") return HANDELN_ART.SCHICHT;
   if (id === "erinnern" || id === "verfuegbarkeit-fragen") return HANDELN_ART.NACHFASSEN;
-  if (id === "urlaub-beantragen") return HANDELN_ART.ANTRAG;
+  if (id === "urlaub-beantragen" || ANTRAG_ARTEN_IDS.includes(id)) return HANDELN_ART.ANTRAG;   // G3 : krank-melden, material-anfragen (josan.antrag_arten)
   return null;
 }
 
@@ -110,7 +111,7 @@ export async function handelnBefehl(befehl, { tueren = null, karte = null } = {}
       const u = txt(r && r.urteil);
       pruefungen.push({ art: "arbzg", stand: u === "verweigert" ? PRUEFUNG.VERWEIGERT : (u === "frei" || u === "hinweis") ? PRUEFUNG.OK : PRUEFUNG.OFFEN,
         text: u === "verweigert" ? (txt(r && r.grund) || "Arbeitszeitgesetz: so nicht erlaubt.") : u ? "Arbeitszeitgesetz geprüft." : "Arbeitszeitgesetz: nicht bewertet." });
-    } else {
+    } else if (arbzgRegelungAn(t.arbzgSchalter || null)) {   // HOTFIX 13.11 : Arbeitszeitregelung AUS → aucune ligne ArbZG
       pruefungen.push({ art: "arbzg", stand: PRUEFUNG.OFFEN, text: "Arbeitszeitgesetz: hier nicht geprüft (die ArbZG-Tür ist aus)." });
     }
     if (typeof t[ZWILLING_TUER] === "function") {
@@ -138,16 +139,12 @@ export async function handelnBefehl(befehl, { tueren = null, karte = null } = {}
     }
   }
 
-  if (art === HANDELN_ART.ANTRAG) {
+  if (art === HANDELN_ART.ANTRAG) { const aa = antragArtFuer(befehl, karte); if (!aa) return befehl;   // G3 : AUS josan.antrag_arten → Krank/Material restent le formulaire d'hier
     if (typeof t[ANTRAG_TUER] !== "function") return befehl;   // sans la porte de l'hôte : le formulaire, comme avant
     const von = zeitWort(l.zeit);
-    zeilen = [["Antrag", "Urlaub"], ["Wann", von]].filter(([, w]) => w);
-    if (!von) pruefungen.push({ art: "zeit", stand: PRUEFUNG.OFFEN, text: "Ohne Datum: du wählst die Tage im Formular." });   // AUDIT2-1113 A2-outils-05 — décision du propriétaire 13.11 05:00Z : sans date, le formulaire Urlaub s'ouvre et le MA y choisit ses dates
-    auftrag = {
-      id: "antrag-vorbereiten", titel: "Urlaubsformular öffnen", stufe: STUFE.AUSFUEHREN,
-      schritte: [{ porte: ANTRAG_TUER, args: { art: "urlaub", zeit: l.zeit || null }, text: "Das Urlaubsformular öffnen" }],
-      vorschau: ["Das Urlaubsformular öffnen", "Du trägst den Tag ein und schickst den Antrag selbst ab"],
-    };
+    zeilen = aa.zeilen(von);
+    if (!von && aa.datumPflicht) pruefungen.push({ art: "zeit", stand: PRUEFUNG.OFFEN, text: "Ohne Datum: du wählst die Tage im Formular." });   // AUDIT2-1113 A2-outils-05 — décision du propriétaire 13.11 05:00Z : sans date, le formulaire Urlaub s'ouvre et le MA y choisit ses dates
+    auftrag = aa.auftrag(l);
   }
 
   const blockiert = pruefungen.some((p) => p.stand === PRUEFUNG.VERWEIGERT);
@@ -205,6 +202,74 @@ export function entwurfSchliessen(speicher, id, ja, jetzt = null) {
   if (!id) return null;
   return auftragSetzen(speicher, id, ja ? STAND.ERLEDIGT : STAND.VERWORFEN, ja ? null : "Nein gesagt.", jetzt);
 }
+
+// ============================================================
+//  G3 · 12.11.2026 — ANTRAG : KRANK ET MATERIAL, PAS SEULEMENT URLAUB
+//  (RAPPORT smart-f2 m2/josan-suite-1112 §G3 ; plan M2.smart-f4, GO M2 14:36Z).
+//
+//  « Ich bin krank » ⇒ brouillon « Krankmeldung » ; « Ich brauche Handschuhe »
+//  ⇒ brouillon « Sonstiger Antrag » (S37 : la demande de Material du MA). Le oui
+//  OUVRE le formulaire de la maison (porte `antragVorbereiten`, art réel) ; la
+//  personne remplit et envoie elle-même. AUCUN droit nouveau : le MA dépose déjà
+//  ces deux formulaires lui-même.
+//  INTERRUPTEUR `josan.antrag_arten` (en plus de `josan.handeln`) : AUS → ces
+//  deux ordres rendent le befehl LUI-MÊME (le formulaire d'hier, niveau
+//  « zeigen ») ; Urlaub est rendu au bit près comme avant, EIN comme AUS.
+// ============================================================
+export const ANTRAG_ARTEN_SCHALTER = "josan.antrag_arten";
+export const ANTRAG_ARTEN_IDS = Object.freeze(["krank-melden", "material-anfragen"]);
+
+export function antragArtenAn(karte = null) {
+  try { const k = karte || readFromKarte(); return !!k && k[ANTRAG_ARTEN_SCHALTER] === "ein"; } catch { return false; }
+}
+
+/** Ce que la personne a nommé (« Handschuhe ») : le mot lu comme objet. */
+function vorlageVon(l) {
+  const v = Array.isArray(l && l.verstanden) ? l.verstanden.find((x) => x && x.feld === "objekt") : null;
+  return txt(v && v.text);
+}
+
+/** Les trois formulaires, et ce que le brouillon en dit. Urlaub : les mêmes
+ *  littéraux qu'avant G3 (le brouillon Urlaub ne change pas d'un octet). */
+const ANTRAG_FORM = Object.freeze({
+  urlaub: {
+    datumPflicht: true,
+    zeilen: (von) => [["Antrag", "Urlaub"], ["Wann", von]].filter(([, w]) => w),
+    auftrag: (l) => ({
+      id: "antrag-vorbereiten", titel: "Urlaubsformular öffnen", stufe: STUFE.AUSFUEHREN,
+      schritte: [{ porte: ANTRAG_TUER, args: { art: "urlaub", zeit: l.zeit || null }, text: "Das Urlaubsformular öffnen" }],
+      vorschau: ["Das Urlaubsformular öffnen", "Du trägst den Tag ein und schickst den Antrag selbst ab"],
+    }),
+  },
+  krank: {
+    datumPflicht: false,
+    zeilen: (von) => [["Antrag", "Krankmeldung"], ["Ab", von]].filter(([, w]) => w),
+    auftrag: (l) => ({
+      id: "antrag-vorbereiten", titel: "Krankmeldung öffnen", stufe: STUFE.AUSFUEHREN,
+      schritte: [{ porte: ANTRAG_TUER, args: { art: "krank", zeit: l.zeit || null }, text: "Die Krankmeldung öffnen" }],
+      vorschau: ["Die Krankmeldung öffnen", "Du trägst die Tage ein, fügst das AU-Foto an und schickst sie selbst ab"],
+    }),
+  },
+  sonstige: {
+    datumPflicht: false,
+    zeilen: (von, l) => [["Antrag", "Material (Sonstiger Antrag)"], ["Was", vorlageVon(l)], ["Wann", von]].filter(([, w]) => w),
+    auftrag: (l) => ({
+      id: "antrag-vorbereiten", titel: "Antrag für Material öffnen", stufe: STUFE.AUSFUEHREN,
+      schritte: [{ porte: ANTRAG_TUER, args: { art: "sonstige", zeit: l.zeit || null, vorlage: vorlageVon(l) || null }, text: "Den Sonstigen Antrag öffnen" }],
+      vorschau: ["Den Sonstigen Antrag öffnen", "Du schreibst hinein, was dir fehlt" + (vorlageVon(l) ? ` (${vorlageVon(l)})` : "") + ", und schickst ihn selbst ab"],
+    }),
+  },
+});
+
+/** Le formulaire d'un befehl ANTRAG, ou `null` (= rendre le befehl tel quel). */
+function antragArtFuer(befehl, karte) {
+  const id = txt(befehl && befehl.auftrag && befehl.auftrag.id) || txt(befehl && befehl.id);
+  const l = (befehl && befehl.lesart) || {};
+  const f = id === "krank-melden" ? ANTRAG_FORM.krank : id === "material-anfragen" ? ANTRAG_FORM.sonstige : ANTRAG_FORM.urlaub;
+  if (f !== ANTRAG_FORM.urlaub && !antragArtenAn(karte)) return null;
+  return { ...f, zeilen: (von) => f.zeilen(von, l) };
+}
+
 /** AUDIT2-1113 A2-outils-04 : après le « Ja », la ligne du brouillon prend l'état RÉEL du
  *  lauf — ERLEDIGT s'il a abouti, GESCHEITERT (avec son motif) sinon. Elle disait toujours
  *  « Erledigt », même quand la porte, l'ArbZG ou le destinataire avaient refusé. */

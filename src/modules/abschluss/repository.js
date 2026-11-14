@@ -8,9 +8,9 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
-import { herkunftFelder } from "../../lib/herkunft.js";
+import { herkunftFelder } from "../../lib/herkunft.js"; import { schalterAn } from "../../data/backendFlag.js";   // FAUTE-A2-partiels-25 (13.11) : interrupteur en fin de fichier (les numéros de ce fichier sont cités)
 import { queryClient } from "../../data/queryClient.js";
-import { abschlussFehler, exportKanal, EXPORT_KANAELE } from "./logic.js";
+import { abschlussFehler, exportKanal, EXPORT_KANAELE, monatLaeuftNoch } from "./logic.js";
 // 05.09.2026 · BEFUND LNS-L02 — LA CLOCHE COMPTE CE QUE LA MAISON GARDE.
 // Décision 28, mot pour mot : « La cloche compte alors ce que la maison garde,
 // plus ce que le journal a vu partir. » Le dépôt tient le premier nombre
@@ -197,7 +197,7 @@ const kv = {
   async schliessen({ monat, schnappschuss, akteur, erzwungen = false, notiz, rolle, schreibRechte = null, hintergrund = false }) {
     const rf = rolleFehler(rolle, schreibRechte); monat = String(monat == null ? "" : monat).trim();   // mod-abschluss F3 : la forme était jugée sur le mois NETTOYÉ, le verrou posé sous la clé BRUTE — un verrou que personne ne lit
     if (rf) throw new Error(rf);
-    const fehler = abschlussFehler({ monat }) || zukunftFehler(monat);
+    const fehler = abschlussFehler({ monat }) || zukunftFehler(monat) || laufendZuFehler(monat) || ((erzwungen && erzwungenNotizAn() && !String(notiz == null ? "" : notiz).trim()) ? "Ein erzwungener Abschluss braucht eine Notiz (Begründung)." : "");   // FAUTE-A2-partiels-25 : sous EIN, « erzwungen » exige son motif (règle 17-M3) À LA PORTE
     if (fehler) throw new Error(fehler);
     const S = await sGet(ABSCHLUSS_KEY, {});
     const alt = (S || {})[monat];
@@ -231,7 +231,7 @@ const kv = {
       geschlossenVon: akteur || null, geschlossenAm: jetzt,
       // Historique des ouvertures/fermetures : qui a touché à quoi, et quand.
       verlauf: [...((alt && alt.verlauf) || []),
-        { id: uid(), aktion: "geschlossen", akteur: akteur || null, ts: jetzt, erzwungen: !!erzwungen }],
+        { id: uid(), aktion: "geschlossen", akteur: akteur || null, ts: jetzt, erzwungen: !!erzwungen, ...(erzwungenNotizAn() ? { notiz: notiz || null } : {}) }],   // FAUTE-A2-partiels-25 : sous EIN, chaque clôture garde SON motif dans le verlauf (une re-clôture n'efface plus l'ancien)
       ...herkunftFelder(akteur, jetzt),
     };
     await sSet(ABSCHLUSS_KEY, { ...(S || {}), [monat]: neu });
@@ -436,3 +436,31 @@ export const archivMeldung = (d) => {
   }
   return { typ: "ok", text: `${tt("Monatsbücher archiviert:")} ${ok}` };
 };
+
+// ============================================================
+//  13.11.2026 · FAUTE-A2-partiels-25 — « ERZWUNGEN » SANS MOTIF.
+//  La porte acceptait `erzwungen:true` sans `notiz` (la règle 17-M3 n'était
+//  tenue que par dialogTexte.js), et une re-clôture écrasait l'ancien motif
+//  sans que le `verlauf` du mois le garde. Interrupteur
+//  read_from["abschluss.erzwungen_mit_notiz"] = "an"
+//  (docs/schalter/abschluss-erzwungen-mit-notiz.md). Absent = AUS : la
+//  porte d'avant, mot pour mot.
+// ============================================================
+export const ERZWUNGEN_NOTIZ_SCHALTER = "abschluss.erzwungen_mit_notiz";
+function erzwungenNotizAn() { try { return schalterAn(ERZWUNGEN_NOTIZ_SCHALTER); } catch { return false; } }
+
+// ============================================================
+//  13.11.2026 · FAUTE-A2-partiels-20 (OUI M1 …4q8n) — LE MOIS COURANT
+//  SE FERMAIT PAR LE DÉPÔT. L'écran refuse « Monat schließen » tant que le
+//  mois court (AUD-D16-G5-002), mais la porte du dépôt l'acceptait (Q15) :
+//  un appel direct, un second onglet ou un geste de fond fermait un mois
+//  qui reçoit encore ses Schichten. Sous EIN, la porte dit la même chose
+//  que l'écran, au jour de Berlin. Sous AUS (défaut), la porte d'avant,
+//  mot pour mot. Aucune migration. Fiche : docs/schalter/abschluss-laufender-monat-zu.md
+// ============================================================
+export const LAUFENDER_MONAT_ZU_SCHALTER = "abschluss.laufender_monat_zu";
+function laufenderMonatZuAn() { try { return schalterAn(LAUFENDER_MONAT_ZU_SCHALTER); } catch { return false; } }
+function laufendZuFehler(monat) {
+  if (!laufenderMonatZuAn()) return null;
+  return monatLaeuftNoch(monat, heuteIso()) ? "Monat schließen — erst nach dem Monatsende möglich" : null;
+}
