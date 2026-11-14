@@ -165,3 +165,8 @@
 - M4 hqao : rafale RPC du téléphone du propriétaire (kv_zeilen_setzen ×37 pour 4 lignes écrites) = boucle de réessai ; conflit avec sa propre écriture de 22:48.
 - Lecture code M6 → PERF (mtoi) : couche KV inchangée A→D sauf netzTot (AUS) ; piste echtzeitKarte (gel 39).
 - ERREUR E74 répétée : mtoi porte « 23:04Z », date -u = 23:01:59Z. Règle : lancer date -u AVANT de rédiger le corps.
+
+## 23:11Z (date -u 23:10:43Z)
+- PERF 4y68 : 39 ne ralentit pas le client ; seul écart = 40 woche_archivieren. Lectures prod M6 (1u0s/b0mj) : 427 clés déposées ; RPC dokumente 2-4 s moy. (cumul depuis 22.10).
+- Hotfix @613c0fcc28 (abMaId ok). Question textes « wie gemeldet » App.jsx 10836/16094 → M4 (avis M6 : paie, ne pas toucher).
+- Attente décision M4 lenteur. err24 prod : 2 lignes anciennes.
