@@ -1,0 +1,9 @@
+kontrollen.test.js | wt-a6  Tests 2 failed | 8 passed (10) sortantes : 0 | wt-b38  Tests 2 failed | 8 passed (10) sortantes : 0 | mêmes: oui
+leser-anker-poser.test.js | wt-a6  Tests 1 failed | 20 passed (21) sortantes : 0 | wt-b38  Tests 1 failed | 20 passed (21) sortantes : 0 | mêmes: oui
+leser-anker.test.js | wt-a6  Tests 2 failed | 26 passed (28) sortantes : 0 | wt-b38  Tests 2 failed | 26 passed (28) sortantes : 0 | mêmes: oui
+liens.test.js | wt-a6  Tests 1 failed | 10 passed (11) sortantes : 0 | wt-b38  Tests 1 failed | 10 passed (11) sortantes : 0 | mêmes: oui
+sceaux-morts-aucun-de-plus.test.js | wt-a6  Tests 1 failed | 4 passed (5) sortantes : 0 | wt-b38  Tests 1 failed | 4 passed (5) sortantes : 0 | mêmes: oui
+sim5-a18-rechnungsausgang-v3-import.test.js | wt-a6  Tests 1 failed | 31 passed (32) sortantes : 0 | wt-b38  Tests 1 failed | 31 passed (32) sortantes : 0
+sim5-geld-meldung.test.js | wt-a6  Tests 1 failed | 6 passed (7) sortantes : 0 | wt-b38  Tests 1 failed | 6 passed (7) sortantes : 0
+n297-das-wort-sagte-abmelden-und-meldete-niemanden-ab.test.js | wt-a6  Tests 1 failed | 13 passed (14) sortantes : 0 | wt-b38  Tests 1 failed | 13 passed (14) sortantes : 0
+praefixliste-faellt-nicht-hinter-dem-code-zurueck.test.js | wt-a6  Tests 1 failed | 6 passed (7) sortantes : 0 | wt-b38  Tests 1 failed | 6 passed (7) sortantes : 0
