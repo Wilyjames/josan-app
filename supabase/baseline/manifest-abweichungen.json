@@ -1355,6 +1355,21 @@
       "koerper:d8_zuweisungen_zu()",
       "koerper:d8_zuweisungen_zu_garde()",
       "trigger:zuweisungen.trg_000_d8_zu"
+    ],
+    "20261113433100": [
+      "funktion:d8_buero_zeilen()",
+      "koerper:buero_tag_nicht_doppelt()",
+      "koerper:d8_buero_zeilen()"
+    ],
+    "20261113433110": [
+      "funktion:arbzg_zeile_tor()",
+      "funktion:d8_arbzg_zeilen()",
+      "koerper:arbzg_schicht_tor()",
+      "koerper:arbzg_tag_befund(p_ma uuid, p_datum date)",
+      "koerper:arbzg_zeile_tor()",
+      "constraint:schicht_zeilen.arbzg_zeile_tor",
+      "koerper:d8_arbzg_zeilen()",
+      "trigger:schicht_zeilen.arbzg_zeile_tor"
     ]
   },
   "jamais": {
