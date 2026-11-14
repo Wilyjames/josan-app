@@ -1,0 +1,42 @@
+0-aus-390-false
+1. span.fns «Nachweis (fest)» ⊂ section.sec «FUNKTIONEN — EIGENE ERGÄNZENDi»
+2. span.fns «Nachweis (fest)» ⊂ section.sec «FUNKTIONEN — EIGENE ERGÄNZENDi»
+3. span.fns «Nachweis (fest)» ⊂ section.sec «FUNKTIONEN — EIGENE ERGÄNZENDi»
+4. span.fns «Nachweis (fest)» ⊂ section.sec «FUNKTIONEN — EIGENE ERGÄNZENDi»
+5. span.fns «Nachweis (fest)» ⊂ section.sec «FUNKTIONEN — EIGENE ERGÄNZENDi»
+6. span.fns «Nachweis (fest)» ⊂ section.sec «FUNKTIONEN — EIGENE ERGÄNZENDi»
+7. span.fns «Nachweis (fest)» ⊂ section.sec «FUNKTIONEN — EIGENE ERGÄNZENDi»
+8. span.fns «Nachweis (fest)» ⊂ section.sec «FUNKTIONEN — EIGENE ERGÄNZENDi»
+9. span.fns «Nachweis (fest)» ⊂ section.sec «FUNKTIONEN — EIGENE ERGÄNZENDi»
+10. span.fns «Nachweis (fest)» ⊂ section.sec «FUNKTIONEN — EIGENE ERGÄNZENDi»
+11. span.fns «Nachweis (fest)» ⊂ section.sec «FUNKTIONEN — EIGENE ERGÄNZENDi»
+12. span.fns «Nachweis (fest)» ⊂ section.sec «FUNKTIONEN — EIGENE ERGÄNZENDi»
+13. span.fns «Nachweis (fest)» ⊂ section.sec «FUNKTIONEN — EIGENE ERGÄNZENDi»
+14. b «SA/BAE» ⊂ section.sec «DOPPELFUNKTIONEN — PAARE FÜR D»
+15. b «SAS/BAE» ⊂ section.sec «DOPPELFUNKTIONEN — PAARE FÜR D»
+16. b «SI/BAE» ⊂ section.sec «DOPPELFUNKTIONEN — PAARE FÜR D»
+17. b «HIB/SI» ⊂ section.sec «DOPPELFUNKTIONEN — PAARE FÜR D»
+18. b «SA/ATWS BED» ⊂ section.sec «DOPPELFUNKTIONEN — PAARE FÜR D»
+19. b «HELFER/BAE» ⊂ section.sec «DOPPELFUNKTIONEN — PAARE FÜR D»
+20. b «302 SAS/BAE» ⊂ section.sec «KOMBINATIONEN — EIGENER CODE F»
+0-aus-390-true
+1. span.fns «Nachweis (fest)» ⊂ section.sec «FUNKTIONEN — EIGENE ERGÄNZENDi»
+2. span.fns «Nachweis (fest)» ⊂ section.sec «FUNKTIONEN — EIGENE ERGÄNZENDi»
+3. span.fns «Nachweis (fest)» ⊂ section.sec «FUNKTIONEN — EIGENE ERGÄNZENDi»
+4. span.fns «Nachweis (fest)» ⊂ section.sec «FUNKTIONEN — EIGENE ERGÄNZENDi»
+5. span.fns «Nachweis (fest)» ⊂ section.sec «FUNKTIONEN — EIGENE ERGÄNZENDi»
+6. span.fns «Nachweis (fest)» ⊂ section.sec «FUNKTIONEN — EIGENE ERGÄNZENDi»
+7. span.fns «Nachweis (fest)» ⊂ section.sec «FUNKTIONEN — EIGENE ERGÄNZENDi»
+8. span.fns «Nachweis (fest)» ⊂ section.sec «FUNKTIONEN — EIGENE ERGÄNZENDi»
+9. span.fns «Nachweis (fest)» ⊂ section.sec «FUNKTIONEN — EIGENE ERGÄNZENDi»
+10. span.fns «Nachweis (fest)» ⊂ section.sec «FUNKTIONEN — EIGENE ERGÄNZENDi»
+11. span.fns «Nachweis (fest)» ⊂ section.sec «FUNKTIONEN — EIGENE ERGÄNZENDi»
+12. span.fns «Nachweis (fest)» ⊂ section.sec «FUNKTIONEN — EIGENE ERGÄNZENDi»
+13. span.fns «Nachweis (fest)» ⊂ section.sec «FUNKTIONEN — EIGENE ERGÄNZENDi»
+14. b «SA/BAE» ⊂ section.sec «DOPPELFUNKTIONEN — PAARE FÜR D»
+15. b «SAS/BAE» ⊂ section.sec «DOPPELFUNKTIONEN — PAARE FÜR D»
+16. b «SI/BAE» ⊂ section.sec «DOPPELFUNKTIONEN — PAARE FÜR D»
+17. b «HIB/SI» ⊂ section.sec «DOPPELFUNKTIONEN — PAARE FÜR D»
+18. b «SA/ATWS BED» ⊂ section.sec «DOPPELFUNKTIONEN — PAARE FÜR D»
+19. b «HELFER/BAE» ⊂ section.sec «DOPPELFUNKTIONEN — PAARE FÜR D»
+20. b «302 SAS/BAE» ⊂ section.sec «KOMBINATIONEN — EIGENER CODE F»
