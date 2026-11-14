@@ -434,3 +434,4 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
   (b) une comparaison de paie avant/après (P50/P52) sur un mois clos, faite hors dépôt ;
   (c) la façon de recopier en « abgerechnet » les cases à garder, PAR L'APP ;
   (d) mon FEU, puis une information au propriétaire avant la pose.
+- 23:15Z · Le propriétaire répète, mot pour mot : « Je t ai dit que gemwldet c est uniquement pour le doppelschischt..tt lw reste c est abgerechnet als ». La règle consignée à 23:15Z est la bonne. « gemeldet als » ne sert QUE pour le Doppelschicht. Partout ailleurs, l'app ne doit plus prendre « gemeldet » quand « abgerechnet » est vide : ni la paie, ni l'Unterkunft, ni la voiture, ni le Tankgeld, ni aucun autre lecteur.
