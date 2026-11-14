@@ -1,19 +1,22 @@
 -- =============================================================================
--- sondes-38.sql — A.mig, 13.11.2026. FILE-38 = a/train38-1113 GELÉ @4d2b6100ca, 23 migrations. LECTURE SEULE. Générée (gen-sondes-38.py) : ne pas l'éditer à la main.
+-- sondes-38.sql — A.mig, 13.11.2026. FILE-38 v2 = a/train38-1113 @4f6290473c (regel 38 3/3 : + 432530), 24 migrations. LECTURE SEULE. Générée (gen-sondes-38.py) : ne pas l'éditer à la main.
 -- Base = copie locale de la PROD @46b5f01613 (arbre coord/train-ecrans-5 rejoué, sans 20261105030100 jamais posée ; 6 corps CRLF de la prod),
 --  PG16 local ; UNE adaptation locale de la référence seulement (20261105090100 : « set expression » PG17 → drop/add de la colonne générée,
 --  même résultat ; aucun objet de la FILE-38 n'y touche). Privilèges par défaut RÉELS de Supabase : postgres + service_role (pas anon, pas authenticated).
--- Pose locale : 23/23 sans erreur, une transaction par fichier, ordre des numéros ; deux constructions = empreinte identique.
--- 77 objets changent ou naissent (F fonction md5(prosrc) + proacl, T déclencheur, R table rls + acl, P politique). acl vérifiée pour les objets NEUFS.
--- ATTENDU : GARDES toutes vraies (sinon ON NE POSE PAS) ; AVANT ecarts = 0 ; APRÈS ecarts = 0 ; ANON 0 ; APP_STATE 97 → 101 ;
---  SANS_CLASSE prod : 1 avant (audit_g6_nz_sicherung_20261104), 0 après ; AUDIT_G6 : table là avant ET après, inchangée ; REGISTRE 0 → 23.
+-- Pose locale : 24/24 sans erreur, une transaction par fichier, ordre des numéros ; deux constructions = empreinte identique.
+-- AUSSI rejouée APRÈS 432670 (hotfix tank, n°4) : mêmes 78 objets, même état APRÈS. 432670 avant ou après la FILE-38 : indifférent.
+-- 78 objets changent ou naissent (F fonction md5(prosrc) + proacl, T déclencheur, R table rls + acl, P politique). acl vérifiée pour les objets NEUFS.
+-- ATTENDU : GARDES toutes vraies (sinon ON NE POSE PAS) ; AVANT ecarts = 0 ; APRÈS ecarts = 0 ; ANON 0 ; APP_STATE AVANT + 4 (97 → 101, ou 98 → 102 si 432670 déjà posée) ;
+--  SANS_CLASSE prod : 1 avant (audit_g6_nz_sicherung_20261104), 0 après ; AUDIT_G6 : table là avant ET après, inchangée ; REGISTRE 0 → 24.
 -- =============================================================================
 -- GARDES (avant la pose ; une seule fausse = on ne pose pas, prévenir A.mig)
 select 'GARDES_38' as sonde,
-  (select count(*) from supabase_migrations.schema_migrations where version in ('20261113432320', '20261113432330', '20261113432370', '20261113432540', '20261113432580', '20261113432600', '20261113432630', '20261113432690', '20261113432700', '20261113432710', '20261113432750', '20261113432770', '20261113432800', '20261113432810', '20261113432820', '20261113432830', '20261113432840', '20261113432850', '20261113432860', '20261113432870', '20261113432880', '20261113432890', '20261113432910')) = 0 as aucune_deja_posee,
+  (select count(*) from supabase_migrations.schema_migrations where version in ('20261113432320', '20261113432330', '20261113432370', '20261113432530', '20261113432540', '20261113432580', '20261113432600', '20261113432630', '20261113432690', '20261113432700', '20261113432710', '20261113432750', '20261113432770', '20261113432800', '20261113432810', '20261113432820', '20261113432830', '20261113432840', '20261113432850', '20261113432860', '20261113432870', '20261113432880', '20261113432890', '20261113432910')) = 0 as aucune_deja_posee,
   (select count(*) from supabase_migrations.schema_migrations where version in ('20261113432610','20261113432650','20261113432660')) = 3 as hotfixes_poses,
   not exists (select 1 from supabase_migrations.schema_migrations where version in ('20261113432640','20261112418450','20261112401800','20261112401810','20261112401820','20261113431440','20261113432350','20261113432410')) as anciens_numeros_absents,
-  (select count(*) from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal) = 97 as app_state_97,
+  (select count(*) from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal)
+    = 97 + (select count(*) from supabase_migrations.schema_migrations where version = '20261113432670') as app_state_97_ou_98,
+  (select md5(prosrc) from pg_proc where oid = to_regprocedure('public.app_state_schreibbar(text)')) = '3bd9779b3e974f9655ffb16e113e8f09' as schreibbar_prod_3bd9779b,
   to_regclass('public.audit_g6_nz_sicherung_20261104') is not null as audit_g6_la;
 
 -- AVANT (prod @46b5f01613 attendue ; audit_g6 vérifiée à part)
@@ -36,6 +39,7 @@ with soll(k, o, m, acl) as (values
   ('F', 'app_state_fuhrpark_schaden_garde()', null, null),
   ('F', 'app_state_lesbar(text)', '72ecdaf9685a11c83615622047a6b7c2', null),
   ('F', 'app_state_ma_projektion(text,text,jsonb)', 'd504d020b93e6c1c0ab477b207641469', null),
+  ('F', 'app_state_ma_schreib_urteil(text)', null, null),
   ('F', 'app_state_ma_wochen_kurz(text,text[],text,text)', '49059d83aaf430675c3df293e78fe6ac', null),
   ('F', 'app_state_ma_zellen_an()', null, null),
   ('F', 'app_state_ma_zellen_ausloeser()', null, null),
@@ -139,12 +143,13 @@ with soll(k, o, m, acl) as (values
   ('F', 'app_state_fuhrpark_schaden_garde()', 'ccc43fc2455910f67383d63d3a0c537b', 'postgres=X/postgres'),
   ('F', 'app_state_lesbar(text)', '3c5580b7a97cf68c1b8897ee60657436', null),
   ('F', 'app_state_ma_projektion(text,text,jsonb)', 'c0370324ade9509a00d998bb52870053', null),
+  ('F', 'app_state_ma_schreib_urteil(text)', '6e8a520335801d46e8fa9a86ba9e7bc1', 'postgres=X/postgres,service_role=X/postgres'),
   ('F', 'app_state_ma_wochen_kurz(text,text[],text,text)', 'b812a8a0eb94c83751808908eebda62f', null),
   ('F', 'app_state_ma_zellen_an()', 'f12c2a2cb35ecc7826883dd558d241b8', 'postgres=X/postgres,service_role=X/postgres'),
   ('F', 'app_state_ma_zellen_ausloeser()', 'bcf18bc0f8fd591be9adfa37d6908a12', 'postgres=X/postgres,service_role=X/postgres'),
   ('F', 'app_state_ma_zellen_nachfuellen()', 'a111bf6253f1e88b323b61da844f4480', 'postgres=X/postgres,service_role=X/postgres'),
   ('F', 'app_state_ma_zellen_setzen(text,text,bigint)', '2b90246fe74c605ac621edfaa2ad289d', 'postgres=X/postgres,service_role=X/postgres'),
-  ('F', 'app_state_schreibbar(text)', 'ced15f3384097690c10b5940d080a5f6', null),
+  ('F', 'app_state_schreibbar(text)', 'd0756439460fb96e1fbb170b8b06e04c', null),
   ('F', 'buero_tag_nicht_doppelt()', '3d81ce2c4b456f241ad51969a8229553', null),
   ('F', 'fuehrerscheine_planung()', '9cc06bc7ed16d166a5d5ea4d63c8397b', 'authenticated=X/postgres,postgres=X/postgres,service_role=X/postgres'),
   ('F', 'fuhrpark_fs_an()', 'd3c1e3378fffdcbd3c63e9eb85134075', 'postgres=X/postgres,service_role=X/postgres'),
@@ -233,10 +238,10 @@ select 'AUDIT_G6' as sonde, c.relrowsecurity as rls, c.relforcerowsecurity as fo
 -- ANON : aucune fonction NEUVE du 38 exécutable par anon (attendu 0)
 select 'ANON_38' as sonde, count(*) filter (where has_function_privilege('anon', p.oid, 'execute')) as anon_neuves,
        string_agg(p.oid::regprocedure::text, ' ; ') filter (where has_function_privilege('anon', p.oid, 'execute')) as liste
-  from pg_proc p where p.pronamespace = 'public'::regnamespace and p.oid::regprocedure::text in ('a3_fahrzeug_notiz_schalten(boolean)', 'a3_fahrzeug_notiz_schalter_folgen()', 'abwesenheit_aenderung_nach_genehmigung_an()', 'app_state_datei_waise_an()', 'app_state_datei_waise_demarque_trg()', 'app_state_datei_waise_urteil(text)', 'app_state_datei_waisen_berechnen()', 'app_state_fileindex_dispo_an()', 'app_state_fileindex_dispo_schreib_urteil(text)', 'app_state_fileindex_dispo_sicht(text,jsonb)', 'app_state_fileindex_dispo_urteil(text)', 'app_state_fuhrpark_dispo_sicht(jsonb)', 'app_state_fuhrpark_garde(jsonb,jsonb)', 'app_state_fuhrpark_schaden_garde()', 'app_state_ma_zellen_an()', 'app_state_ma_zellen_ausloeser()', 'app_state_ma_zellen_nachfuellen()', 'app_state_ma_zellen_setzen(text,text,bigint)', 'fuehrerscheine_planung()', 'fuhrpark_fs_an()', 'fuhrpark_fs_anwenden()', 'fuhrpark_fs_kosten()', 'fuhrpark_fs_kostenfelder()', 'fuhrpark_fs_voll()', 'fuhrpark_schaden_genutzt(jsonb,text,text[])', 'fuhrpark_schaden_melden(jsonb)', 'sicherung_archiv_leeren(uuid,text)', 'sicherung_aufbewahrung_markieren(date)', 'sicherung_export_buendel()', 'sicherung_export_plan()', 'sicherung_export_scheibe(text,tid,integer)', 'sicherung_export_tabellen()', 'sicherung_nacht_abschluss(date,text)', 'sicherung_r2_bestaetigen(date,text)', 'sicherung_tabelle_fingerabdruck(text)', 'sicherung_tabellen_schreiben_intern(uuid)', 'sicherung_taeglich(date)');
+  from pg_proc p where p.pronamespace = 'public'::regnamespace and p.oid::regprocedure::text in ('a3_fahrzeug_notiz_schalten(boolean)', 'a3_fahrzeug_notiz_schalter_folgen()', 'abwesenheit_aenderung_nach_genehmigung_an()', 'app_state_datei_waise_an()', 'app_state_datei_waise_demarque_trg()', 'app_state_datei_waise_urteil(text)', 'app_state_datei_waisen_berechnen()', 'app_state_fileindex_dispo_an()', 'app_state_fileindex_dispo_schreib_urteil(text)', 'app_state_fileindex_dispo_sicht(text,jsonb)', 'app_state_fileindex_dispo_urteil(text)', 'app_state_fuhrpark_dispo_sicht(jsonb)', 'app_state_fuhrpark_garde(jsonb,jsonb)', 'app_state_fuhrpark_schaden_garde()', 'app_state_ma_schreib_urteil(text)', 'app_state_ma_zellen_an()', 'app_state_ma_zellen_ausloeser()', 'app_state_ma_zellen_nachfuellen()', 'app_state_ma_zellen_setzen(text,text,bigint)', 'fuehrerscheine_planung()', 'fuhrpark_fs_an()', 'fuhrpark_fs_anwenden()', 'fuhrpark_fs_kosten()', 'fuhrpark_fs_kostenfelder()', 'fuhrpark_fs_voll()', 'fuhrpark_schaden_genutzt(jsonb,text,text[])', 'fuhrpark_schaden_melden(jsonb)', 'sicherung_archiv_leeren(uuid,text)', 'sicherung_aufbewahrung_markieren(date)', 'sicherung_export_buendel()', 'sicherung_export_plan()', 'sicherung_export_scheibe(text,tid,integer)', 'sicherung_export_tabellen()', 'sicherung_nacht_abschluss(date,text)', 'sicherung_r2_bestaetigen(date,text)', 'sicherung_tabelle_fingerabdruck(text)', 'sicherung_tabellen_schreiben_intern(uuid)', 'sicherung_taeglich(date)');
 
--- APP_STATE : 97 avant, 101 après (432330 trg_15f, 432750 trg_97, 432580 trg_98 ×2)
-select 'APP_STATE_38' as sonde, count(*) as declencheurs, 101 as attendu_apres from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal;
+-- APP_STATE : AVANT + 4 (432330 trg_15f, 432750 trg_97, 432580 trg_98 ×2) : 97 → 101, ou 98 → 102 si 432670 posée avant
+select 'APP_STATE_38' as sonde, count(*) as declencheurs, 101 + (select count(*) from supabase_migrations.schema_migrations where version = '20261113432670') as attendu_apres from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal;
 
 -- SANS_CLASSE : prod avant = 1 (audit_g6_nz_sicherung_20261104), après = 0
 select 'SANS_CLASSE_38' as sonde, count(*) as tables, string_agg(c.relname, ' ; ') as liste
@@ -246,6 +251,6 @@ select 'SANS_CLASSE_38' as sonde, count(*) as tables, string_agg(c.relname, ' ; 
 -- INTERRUPTEURS : la FILE-38 n'allume rien. Valeurs de read_from à comparer AVANT / APRÈS (doivent être identiques).
 select 'READ_FROM_38' as sonde, md5(coalesce((select value::text from public.app_config where key = 'read_from'), '')) as empreinte_read_from;
 
--- REGISTRE : 0 avant ; 23 après
-select 'REGISTRE_38' as sonde, count(*) as inscrites, 23 as attendues
-  from supabase_migrations.schema_migrations where version in ('20261113432320', '20261113432330', '20261113432370', '20261113432540', '20261113432580', '20261113432600', '20261113432630', '20261113432690', '20261113432700', '20261113432710', '20261113432750', '20261113432770', '20261113432800', '20261113432810', '20261113432820', '20261113432830', '20261113432840', '20261113432850', '20261113432860', '20261113432870', '20261113432880', '20261113432890', '20261113432910');
+-- REGISTRE : 0 avant ; 24 après
+select 'REGISTRE_38' as sonde, count(*) as inscrites, 24 as attendues
+  from supabase_migrations.schema_migrations where version in ('20261113432320', '20261113432330', '20261113432370', '20261113432530', '20261113432540', '20261113432580', '20261113432600', '20261113432630', '20261113432690', '20261113432700', '20261113432710', '20261113432750', '20261113432770', '20261113432800', '20261113432810', '20261113432820', '20261113432830', '20261113432840', '20261113432850', '20261113432860', '20261113432870', '20261113432880', '20261113432890', '20261113432910');
