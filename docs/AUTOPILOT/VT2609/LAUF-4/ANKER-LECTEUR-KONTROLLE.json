@@ -2404,6 +2404,14 @@
     "quoi": "le bouton « Beleg verloren » d'une Anfrage payée dont le Tankbeleg manque (le motif est demandé par frage())"
    },
    "vocabulaire": "fiche"
+  },
+  "durchfuehrung.krank-df-zuruecknehmen": {
+   "proposition": "resolu",
+   "motif": "POSÉE DANS LE CODE (T41, lot ba04-8, décision M4) : `<span data-anker=\"durchfuehrung.krank-df-zuruecknehmen\">` autour du libellé du bouton « ↩ Feststellung zurücknehmen » (src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:589), dans le bouton `df.zuruecknehmen` / `chefin-durchfuehrung` (l.588) et le cadre `einsatzleiter-durch-zuruecknehmen` (l.587). MÊME GESTE, QUATRIÈME NOM : le Drehbuch lit ici le retrait de la Krankmeldung krank-df (abwesenheitTor.ausDurchfuehrungErledigen, ba04-8 sous read_from[\"abwesenheit:krank_df_zuruecknehmen\"], AUS). Le bouton et le cadre portent déjà leurs deux attributs : le span est la seule place qui reste sans toucher à ce qui est consommé. L'attribut ne change pas l'écran.",
+   "anker": [
+    "durchfuehrung.krank-df-zuruecknehmen"
+   ],
+   "vocabulaire": "nom-du-code"
   }
  },
  "ce_qui_reste": {
