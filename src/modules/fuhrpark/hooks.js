@@ -10,7 +10,7 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
-import { fuhrparkRepository, FUHRPARK_KEY } from "./repository.js"; import { quelleNeuLaden } from "../../lib/leseFehlerHook.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";
+import { fuhrparkRepository, FUHRPARK_KEY } from "./repository.js"; import { quelleNeuLaden } from "../../lib/leseFehlerHook.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";   import { fuhrparkAbzugTuer } from "./abzugTuer.js";   // T07
 import { fahrzeugTuevQuelle, fuehrerscheinQuelle } from "../../lib/vorschau/fuhrpark.js";
 
 export function useFuhrpark() {
@@ -73,7 +73,7 @@ export function useFuhrpark() {
       periodeLoeschen: aktion((a) => fuhrparkRepository.zuordnungPeriodeLoeschen(a)),
       einstellungenSpeichern: aktion((a) => fuhrparkRepository.einstellungenSpeichern(a)),
       ereignisSpeichern: aktion((a) => fuhrparkRepository.ereignisSpeichern(a)),
-      ereignisLoeschen: aktion((a) => fuhrparkRepository.ereignisLoeschen(a)),
+      ereignisLoeschen: aktion((a) => fuhrparkRepository.ereignisLoeschen(a)), abzugVorschlagen: aktion((a) => fuhrparkAbzugTuer.abzugVorschlagen(a)), abzugZurueckziehen: aktion((a) => fuhrparkAbzugTuer.abzugZurueckziehen(a)),   // T07
       kfzKostenSpeichern: aktion((a) => fuhrparkRepository.kfzKostenSpeichern(a)),
       kfzKostenLoeschen: aktion((a) => fuhrparkRepository.kfzKostenLoeschen(a)),
       versicherungSpeichern: aktion((a) => fuhrparkRepository.versicherungSpeichern(a)),

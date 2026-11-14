@@ -1,0 +1,39 @@
+# =============================================================================
+# T18 (C) · Worker « josan-sicherung » — SÉPARÉ de l'app (wrangler.jsonc à la racine n'est pas touché).
+# AUCUN SECRET ICI. Ce que le propriétaire règle lui-même : docs/sicherung/WORKER-EINRICHTUNG.md.
+# Rien n'est déployé par ce fichier : le déploiement est un geste à part, avec sa question au propriétaire.
+# =============================================================================
+name = "josan-sicherung"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = false            # aucune adresse publique : le Worker n'a pas de route
+
+# Cloudflare compte en UTC. DEUX réveils (00:17 et 01:17 UTC) ; src/uhr.js n'en laisse travailler qu'UN : 02:17 Berlin
+# été comme hiver (03:17 le seul dimanche de mars où 02:17 n'existe pas). Le pg_cron de 432690 reste à 01:17 UTC : la
+# photo du jour est idempotente, le Worker la demande lui-même.
+[triggers]
+crons = ["17 0 * * *", "17 1 * * *"]
+
+# La liaison R2 native (pas de jeton S3). Compartiment en juridiction UE, verrou et cycle de vie 30 + 12
+# posés par le propriétaire.
+[[r2_buckets]]
+binding = "SICHERUNG"
+bucket_name = "josan-sicherung"
+jurisdiction = "eu"
+
+# Postgres par Hyperdrive, utilisateur sicherung_robot. L'identifiant est celui que rend
+# `wrangler hyperdrive create` chez le propriétaire ; le mot de passe vit dans Hyperdrive, pas ici.
+# CACHE ARRÊTÉ (création avec --caching-disabled) : sinon l'export, un SELECT, pourrait être servi depuis le
+# cache — une vieille photo avec une preuve juste. Le Worker le contrôle aussi (erstellt_am frais, sinon arrêt).
+# Tant que cette valeur n'est pas remplacée, le déploiement échoue (voulu).
+[[hyperdrive]]
+binding = "DB"
+id = "HYPERDRIVE_ID_A_REMPLACER"
+
+[observability]
+enabled = true
+
+# v3 par table (≈ 200 Mo à compresser et chiffrer en prod) : 5 min de CPU au plus (plan Workers Paid).
+[limits]
+cpu_ms = 300000
