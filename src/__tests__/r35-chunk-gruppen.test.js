@@ -19,9 +19,9 @@ describe("R3.5 · groupes de morceaux", () => {
     const g = config.build && config.build.rolldownOptions && config.build.rolldownOptions.output
       && config.build.rolldownOptions.output.codeSplitting && config.build.rolldownOptions.output.codeSplitting.groups;
     expect(Array.isArray(g)).toBe(true);
-    expect(g.map((x) => x.name)).toEqual(["vendor-start", "stil", "start", "vendor", "geteilt", "geteilt-ma", "geteilt-spaet"]);
+    expect(g.map((x) => x.name)).toEqual(["vendor-start", "stil", "start", "vendor", "geteilt", "geteilt-ma", "geteilt-spaet", "demodata"]);   // 14.11.2026 · chunk-plan 39 (épingle RÉÉCRITE DÉCLARÉE, OUI M4 …8vy0, M2.chef-serveur-2) : + « demodata », dernier (priorité 5) : les semis de démo en un fichier, borne MAX_ASSETS 140 inchangée
     for (let i = 1; i < g.length; i++) expect(g[i - 1].priority).toBeGreaterThan(g[i].priority);
-    const [, stil, , vendor, geteilt, ma, spaet] = g;
+    const [, stil, , vendor, geteilt, ma, spaet, demo] = g; expect(demo.test("/home/u/josan-app/src/lib/demo/smart.demodata.js")).toBe(true); expect(demo.test("/home/u/josan-app/src/lib/rechte.js")).toBe(false); expect(demo.test("/home/u/josan-app/src/lib/demo/saatSitzung.js")).toBe(false);
     expect(ma.test("/home/u/josan-app/src/modules/maB3/MaterialMaEinstieg.jsx")).toBe(false); // ohne Graph : leer
     expect(ma.test("/x/node_modules/react/index.js")).toBe(false);
     expect(stil.test("/home/u/josan-app/src/styles.js")).toBe(true);
