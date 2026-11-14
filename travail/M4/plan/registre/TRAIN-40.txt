@@ -26,6 +26,7 @@ P2 G4 | Réseau mort avec onLine vrai : storage.js et supabase.js le voient, la 
 P2 H2 | perf-plan-2 : une lecture de domaine se sert de la lecture entière déjà en vol | 40 | VERLAUF | —
 P2 H3 | tl-l-02 : 4 portes de lecture (frische.js l.108) | 40 | SOCLE-RESEAU | —
 P2 H10 | Hygiène base : rétention ~47 Mo, index role_permissions, stockage en double, pg_stat_statements, relevés cron ; 17 600 transactions annulées/jour à expliquer ; fichiers temporaires ; 95 rech | 40 (kit) / 42 (correctifs) | PERF | —
+P2 E52 | Outil de H10 : scripts lanceur-sur.sh + proxy-piege.mjs (bancs de lanceur, famille E66), décision M4 12:31Z | 40 | PERF | —
 P2 J2 | T31/T32 reste : étiquettes reliées aux champs, lignes au clavier ; ZentraleKopf | 40 | A11Y | ui:barrierefrei, ui:zentrale_kopf AUS→AN
 P2 J3 | Cibles : fil d'Ariane 17,8 → 24 px ; champs et petits gestes du bureau à 44 px | 40 | A11Y (doublon  | —
 P2 J5 | Tutoriel : les 13 chapitres qui pointaient vers un élément absent sont corrigés | 40 | TUTO | —
