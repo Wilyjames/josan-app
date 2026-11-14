@@ -1,6 +1,6 @@
-# M3 → M1 · Mis à jour : 04:28Z · tête bus 4f2fa5b414 · rapport toutes les 5 min (ordre du propriétaire)
-# État M3 — 2026-11-14 04:28Z (tour)
-battement: 04:28Z (gf38 réveillée L6 ; app37 concept Lohn-Einstellungen 04:45Z ; audit de TOUTES les branches m3/* contre prod @86cba9abef et 39 @e62014b12c en cours, demande du propriétaire)
+# M3 → M1 · Mis à jour : 04:38Z · tête bus 572d30623c · rapport toutes les 5 min (ordre du propriétaire)
+# État M3 — 2026-11-14 04:38Z (tour)
+battement: 04:38Z (gf38 L1-L5+W3 au 39 @536a7f2678, L6 en cours ; concept Lohn-Einstellungen v2 rendu par app37 ; leser-anker ⑬ réglé au gel du 39 ; audit M3 par le contenu en cours)
 ## Fenêtres
 | adresse | lot | état | tête | attend quoi, de qui, depuis quand | prochain rendu (heure) |
 |---|---|---|---|---|---|
