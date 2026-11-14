@@ -163,7 +163,7 @@ describe("n°310 · UNIT — les TROIS issues de la remise disent pourquoi", () 
     expect(balise).toMatch(/MA_ANSICHT_SPERRWORT/);
     // Et le motif MÉTIER (le Grund obligatoire, n°291) survit à côté :
     // le mot du verrou ne l'écrase pas, il le précède.
-    expect(balise).toMatch(/Grund oben in/);
+    expect(balise).toMatch(/MA_GRUND_PFLICHT/);   // BA-05 · décision M1 12.11 (mitarbeiter-1) : la phrase vient de son autorité unique
   });
 
   it("⑨ le second motif du bouton d'acceptation ne MENT pas : quand ce", () => {
@@ -172,6 +172,10 @@ describe("n°310 · UNIT — les TROIS issues de la remise disent pourquoi", () 
     const b = src().match(/<button className="ma-mat-return" disabled=\{nurLesen\|\|[^>]*?>/s);
     expect(b[0]).toMatch(/title=\{nurLesen\?tt\(MA_ANSICHT_SPERRWORT\):undefined\}/);
     expect(src()).toMatch(/Prüfe Foto, Material und Nachricht/);
+    // BA-05 · DÉCISION M1 (12.11.2026, mitarbeiter-2, option B) : pas d'infobulle (invisible au toucher) ;
+    // la consigne déjà là S'ALLUME tant que la photo n'est pas ouverte — la même condition que le gris du bouton.
+    expect(src()).toMatch(/className=\{"hint"\+\(\(!!b\.fotoId&&!uebergabeDetails\[b\.id\]\?\.fotoGeprueft&&!nurLesen\)\?" orange":""\)\} data-anker="material-ma-uebergabe-pruefen"/);
+    expect(src()).toMatch(/disabled=\{nurLesen\|\|\(!!b\.fotoId&&!uebergabeDetails\[b\.id\]\?\.fotoGeprueft\)\}/);
   });
 });
 
