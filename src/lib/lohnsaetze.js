@@ -88,8 +88,8 @@ import { stammdatenUnterschied, maZeileNennen, zeilenZuerstSchreiben }
 // Verwaltung qui entrait ensuite, jusqu'au prochain rechargement. Le souvenir
 // est donc tenu là où `AuthGate.jsx` peut le vider au changement de compte —
 // un module sans aucun import, que l'écran de connexion joint pour rien.
-import { rechtVerweigertMerken, rechtWiederFragen, nichtJetzt, rueckschlagMerken, erfolgMerken,
-  RECHT_FICHEN, RECHT_LOHN } from "./recht-gedaechtnis.js";
+import { rechtVerweigertMerken, rechtWiederFragen, nichtJetzt, rueckschlagMerken as rueckschlagRoh, erfolgMerken, rechteGeaendert, istNetzAusfall } from "./recht-gedaechtnis.js"; import { rechteAbonnieren, rechteTabelle } from "./rechteSpeicher.js";   // FAUTE-A2-droits-05 (13.11.2026) : (a) une panne réseau ne compte plus vers le 7e refus (le serveur n'a rien refusé) ; (b) un refus de DROIT tombe quand la table des droits CHANGE pour de vrai (rechte_setzen en direct) — une relecture à l'identique n'oublie rien. Banc : src/__tests__/m2-a2-droits/a2-droits-05-panne-und-rechtewechsel.test.js. Lignes remplacées en place (registre des liens).
+import { RECHT_FICHEN, RECHT_LOHN } from "./recht-gedaechtnis.js"; const rueckschlagMerken = (bereich, e) => rueckschlagRoh(bereich, Date.now(), { netz: istNetzAusfall((e && e.cause) || e) || istNetzAusfall(e) }); const rechteSignatur = () => { const t = rechteTabelle(); return t ? [...t].map(([p, s]) => p + ":" + [...s].sort().join(",")).sort().join("|") : null; }; let letzteRechteSignatur = rechteSignatur(); rechteAbonnieren(() => { const s = rechteSignatur(); if (s === null) { letzteRechteSignatur = null; return; } if (letzteRechteSignatur !== null && s !== letzteRechteSignatur) rechteGeaendert(); letzteRechteSignatur = s; });
 
 export const STAMMDATEN_KEY = "app:stammdaten";
 /** `state:lohn…` : la serrure du 13.08 la couvre par son LIKE, dès sa naissance. */
@@ -324,7 +324,7 @@ async function lohnAbgleichen(ls, schreiben = true) {   // 26.10.2026 · S02 : `
   if (nichtJetzt(RECHT_LOHN)) return;
   let ist;
   try { ist = await lohnZeilenLesen(); }
-  catch (e) { rueckschlagMerken(RECHT_LOHN); abgleichZaehlen("lohn", "lesen_fehlgeschlagen"); console.warn("[lohnsaetze] Tabellen nicht gelesen:", e && e.message); return; }
+  catch (e) { rueckschlagMerken(RECHT_LOHN, e); abgleichZaehlen("lohn", "lesen_fehlgeschlagen"); console.warn("[lohnsaetze] Tabellen nicht gelesen:", e && e.message); return; }
   const liste = lohnAenderungen(lohnKarte(ls), ist);
   if (!liste.length) { abgleichZaehlen("lohn", "gleich"); return; } abgleichListeZaehlen("lohn", liste, lohnAbweichungsArt); if (!schreiben) { abgleichZaehlen("lohn", "abweichend_ungeschrieben"); return; }
   try {
@@ -333,7 +333,7 @@ async function lohnAbgleichen(ls, schreiben = true) {   // 26.10.2026 · S02 : `
       await logEreignis({ domaene: "lohn", aktion: "lohn_tabellen_nachgezogen", ref: "state:lohnsaetze",
         details: { anzahl: liste.length, grund: "Stundenlöhne ausserhalb der Tabellen geschrieben" } });
     } catch { /* journal best-effort */ }
-  } catch (e) { rueckschlagMerken(RECHT_LOHN); abgleichZaehlen("lohn", e && e.code === "kein_recht" ? "kein_recht" : "fehlgeschlagen");
+  } catch (e) { rueckschlagMerken(RECHT_LOHN, e); abgleichZaehlen("lohn", e && e.code === "kein_recht" ? "kein_recht" : "fehlgeschlagen");
     if (e && e.code === "kein_recht") { rechtVerweigertMerken(RECHT_LOHN); return; }
     console.warn("[lohnsaetze] Sätze nicht in die Tabellen nachgezogen — das KV gilt:", e && e.message);
   }
@@ -376,7 +376,7 @@ async function fichenAbgleichen(sd, schreiben = true) {   // 26.10.2026 · S02 :
   if (nichtJetzt(RECHT_FICHEN) || !sd || !Array.isArray(sd.mitarbeiter)) return; if (!(verlaufAkteur() || {}).drole && akteurWirdErwartet()) { fichenNachDemProfil(sd, schreiben); return; } if (!fichenServerLesbar((verlaufAkteur() || {}).drole, (verlaufAkteur() || {}).droles)) { abgleichZaehlen("verwaltung", "kein_recht"); return; }   // W3 · 27.10 : un profil que `mitarbeiter.write` ne nomme pas ne DEMANDE plus — le 403 par session (lohn, einsatzleiter, fuhrpark, salarié) n'était que du bruit
   let fichen;
   try { fichen = await fichenZeilenLesen(null); }
-  catch (e) { rueckschlagMerken(RECHT_FICHEN); abgleichZaehlen("verwaltung", e && e.code === "kein_recht" ? "kein_recht" : "lesen_fehlgeschlagen");
+  catch (e) { rueckschlagMerken(RECHT_FICHEN, e); abgleichZaehlen("verwaltung", e && e.code === "kein_recht" ? "kein_recht" : "lesen_fehlgeschlagen");
     if (e && e.code === "kein_recht") { rechtVerweigertMerken(RECHT_FICHEN); return; }
     console.warn("[stammdaten] Fichen nicht gelesen — das KV gilt:", e && e.message);
     return;
@@ -396,7 +396,7 @@ async function fichenAbgleichen(sd, schreiben = true) {   // 26.10.2026 · S02 :
         details: { anzahl: liste.length, refs: liste.slice(0, 20).map((x) => String(x.fiche.id)),
           grund: "Stammdaten ausserhalb der Tabellen geschrieben" } });
     } catch { /* journal best-effort */ }
-  } catch (e) { rueckschlagMerken(RECHT_FICHEN); abgleichZaehlen("verwaltung", e && e.code === "kein_recht" ? "kein_recht" : "fehlgeschlagen");
+  } catch (e) { rueckschlagMerken(RECHT_FICHEN, e); abgleichZaehlen("verwaltung", e && e.code === "kein_recht" ? "kein_recht" : "fehlgeschlagen");
     if (e && e.code === "kein_recht") { rechtVerweigertMerken(RECHT_FICHEN); return; }
     console.warn("[stammdaten] Fichen nicht in die Tabellen nachgezogen — das KV gilt:", e && e.message);
   }
@@ -470,7 +470,7 @@ async function fichenZuerst(basis, neuSd) {
   const neuFiche = new Map(((neuSd && neuSd.mitarbeiter) || []).filter((m) => m && m.id != null).map((m) => [String(m.id), m]));
   let ist;
   try { ist = await fichenZeilenLesen([...geaendert, ...weg]); }
-  catch (e) { rueckschlagMerken(RECHT_FICHEN);
+  catch (e) { rueckschlagMerken(RECHT_FICHEN, e);
     if (e && e.code === "kein_recht") { rechtVerweigertMerken(RECHT_FICHEN); return; }
     throw e;
   }
@@ -488,7 +488,7 @@ async function fichenZuerst(basis, neuSd) {
   }
   if (!liste.length) return;
   try { await fichenSchreiben(liste); erfolgMerken(RECHT_FICHEN); }
-  catch (e) { rueckschlagMerken(RECHT_FICHEN);
+  catch (e) { rueckschlagMerken(RECHT_FICHEN, e);
     if (e && e.code === "fiche_geaendert") throw kollisionWegen(neuFiche.get(String(e.ref)) || altFiche.get(String(e.ref)), e);
     if (e && e.code === "kein_recht") { rechtVerweigertMerken(RECHT_FICHEN); return; }
     throw e;

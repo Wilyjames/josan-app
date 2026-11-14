@@ -34,7 +34,7 @@
 import { describe, it, expect, vi, beforeEach, afterAll } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const ANFRAGEN = [];
@@ -219,12 +219,19 @@ describe("④ ohne Ganz-Recht heisst der Hinweis « eingeschränkte Sicht »", (
 //  ⑤ EINE Quelle im Code : der Spiegel der Lesematrix
 // ------------------------------------------------------------
 describe("⑤ die Rechte kommen aus der Lesematrix, nicht aus einem Namensschema", () => {
-  const SQL = readFileSync(fileURLToPath(new URL("../../../supabase/migrations/20261029180500_r35_dispo_projektion.sql", import.meta.url)), "utf8");
-  /** Die Lesezeilen der Migration : Schlüssel → alle Rechte aus « a|b|c ». */
+  // A2-droits-02 (13.11.2026, OUI écrit M1 …6sm4) : l'épingle compare à la DERNIÈRE ligne de la lesematrix,
+  // toutes migrations confondues (dans l'ordre de la chaîne, commentaires SQL ôtés) — plus à 20261029180500
+  // seule : 20261106120500 (B2) a reposé state:verwaltung sur dokumente.medizinisch.select. Le fait vérifié
+  // ne change pas (« le miroir = la lesematrix du serveur, ligne pour ligne ») ; seule la source suit la chaîne.
+  const MIG = fileURLToPath(new URL("../../../supabase/migrations/", import.meta.url));
+  /** Les lignes de la lesematrix, la dernière gagne : Schlüssel → alle Rechte aus « a|b|c ». */
   const ausMigration = () => {
     const out = {};
-    const re = /update public\.app_state_lesematrix set permission = '([^']+)'[\s\S]*?where grundschluessel = '([^']+)'/g;
-    for (let m = re.exec(SQL); m; m = re.exec(SQL)) out[m[2]] = m[1].split("|");
+    const re = /update public\.app_state_lesematrix\s+set permission = '([^']+)'(?:(?!\bupdate\b)[\s\S])*?where grundschluessel = '([^']+)'/g;
+    for (const f of readdirSync(MIG).filter((n) => n.endsWith(".sql")).sort()) {
+      const SQL = readFileSync(MIG + f, "utf8").replace(/--[^\n]*/g, "");
+      for (let m = re.exec(SQL); m; m = re.exec(SQL)) out[m[2]] = m[1].split("|");
+    }
     return out;
   };
   it("die drei Schlüssel der Projektion stehen mit ALLEN ihren Rechten im Code", () => {

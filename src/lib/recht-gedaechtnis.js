@@ -49,13 +49,18 @@ export const RECHT_LOHN = "lohn";
 
 /** Les domaines où le serveur a dit non à CETTE session. */
 const verweigert = new Set();
+/** FAUTE-A2-droits-05 (13.11.2026) : parmi eux, ceux refusés pour un DROIT
+ *  (42501 / « kein_recht »). Depuis W4, l'Administrator règle les droits en
+ *  direct (`rechte_setzen`, temps réel) : un tel refus n'est plus « pour
+ *  toujours », il tombe quand la table des droits CHANGE (`rechteGeaendert`). */
+const ausRecht = new Set();
 /** Le dernier compte ANNONCÉ, jamais un compte nul : « personne n'est là »
  *  n'est pas une identité, et ne doit donc pas servir de point de
  *  comparaison au suivant. */
 let letztesKonto = null;
 
 /** Le serveur vient de refuser ce domaine : on ne le redemandera plus. */
-export function rechtVerweigertMerken(bereich) { verweigert.add(bereich); }
+export function rechtVerweigertMerken(bereich) { verweigert.add(bereich); ausRecht.add(bereich); }
 
 /** Ce domaine a-t-il déjà été refusé à cette session ? */
 export function rechtVerweigert(bereich) { return verweigert.has(bereich); }
@@ -63,8 +68,28 @@ export function rechtVerweigert(bereich) { return verweigert.has(bereich); }
 /** Oublie le refus d'un domaine — on redemandera une fois. Sans argument :
  *  les deux domaines. Les bancs s'en servent pour repartir d'une page neuve. */
 export function rechtWiederFragen(bereich) {
-  if (bereich === undefined) { verweigert.clear(); rueckschlag.clear(); }
-  else { verweigert.delete(bereich); rueckschlag.delete(bereich); }
+  if (bereich === undefined) { verweigert.clear(); rueckschlag.clear(); ausRecht.clear(); }
+  else { verweigert.delete(bereich); rueckschlag.delete(bereich); ausRecht.delete(bereich); }
+}
+
+/** FAUTE-A2-droits-05 (13.11.2026) : la table des droits a CHANGÉ (pas une
+ *  simple relecture à l'identique — l'appelant compare). Seuls les refus de
+ *  DROIT tombent : on redemandera une fois, pour le droit peut-être rendu. Les
+ *  reculs des autres refus (40001, 28000 …) restent, mot pour mot la règle du
+ *  21.10. Rend vrai si un refus a été oublié ici. */
+export function rechteGeaendert() {
+  if (!ausRecht.size) return false;
+  for (const b of ausRecht) { verweigert.delete(b); rueckschlag.delete(b); }
+  ausRecht.clear();
+  return true;
+}
+
+/** FAUTE-A2-droits-05 : une PANNE RÉSEAU n'est pas un refus du serveur (même
+ *  règle que `netzFehler`, lib/schreibZeile.js — recopiée : ce module n'importe
+ *  rien). Sans code d'erreur, et un texte de transport. */
+export function istNetzAusfall(error) {
+  const m = String((error && error.message) || error || "");
+  return !(error && error.code) && /fetch|network|netz|load failed|timeout/i.test(m);
 }
 
 // ============================================================
@@ -103,10 +128,19 @@ const rueckschlag = new Map();
 
 /** Le serveur vient de refuser ce domaine, quelle que soit la raison. Rend le
  *  recul posé en millisecondes, ou `Infinity` quand le domaine est désormais
- *  refusé pour la session. */
-export function rueckschlagMerken(bereich, jetzt = Date.now()) {
+ *  refusé pour la session.
+ *  FAUTE-A2-droits-05 (13.11.2026) : `{ netz: true }` = le serveur n'a RIEN dit
+ *  (panne réseau). Le recul grandit pareil, mais s'arrête au dernier palier
+ *  (20 min 15) : une panne d'une demi-heure ne ferme plus le domaine pour la
+ *  session ; au retour du réseau, le premier succès efface le compte. */
+export function rueckschlagMerken(bereich, jetzt = Date.now(), { netz = false } = {}) {
   const vorher = rueckschlag.get(bereich);
   const anzahl = (vorher ? vorher.anzahl : 0) + 1;
+  if (netz && anzahl > RUECKSCHLAG_STUFEN.length) {
+    const pause = RUECKSCHLAG_STUFEN[RUECKSCHLAG_STUFEN.length - 1];
+    rueckschlag.set(bereich, { anzahl: RUECKSCHLAG_STUFEN.length, frueheste: jetzt + pause });
+    return pause;
+  }
   if (anzahl > RUECKSCHLAG_STUFEN.length) {
     verweigert.add(bereich);
     rueckschlag.set(bereich, { anzahl, frueheste: Infinity });
@@ -160,6 +194,7 @@ export function kontoMelden(kontoId) {
   const gab = verweigert.size > 0 || rueckschlag.size > 0;
   verweigert.clear();
   rueckschlag.clear();
+  ausRecht.clear();
   return gab;
 }
 
@@ -173,5 +208,6 @@ export const gemeldetesKonto = () => letztesKonto;
 export function rechtGedaechtnisVergessen() {
   verweigert.clear();
   rueckschlag.clear();
+  ausRecht.clear();
   letztesKonto = null;
 }

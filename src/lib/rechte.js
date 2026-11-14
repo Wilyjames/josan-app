@@ -11,7 +11,7 @@
 //  Nommage : `<domaine>.select|write` (droits serveur historiques),
 //  `schreiben.<bereich>`, `ansicht.<vue>`, `lesen.<…>`, `sonder.<nom>`.
 // ============================================================
-import { liveRollen, setRechteZeilen, setRechteKatalog, rechteGeladen, rechteAbonnieren, setRechteBedarf, rechteRoh, DROLE_ZU_ROLLE } from "./rechteSpeicher.js";
+import { liveRollen, setRechteZeilen, setRechteKatalog, rechteGeladen, rechteAbonnieren, setRechteBedarf, rechteRoh, DROLE_ZU_ROLLE, rechteLesungFehlt } from "./rechteSpeicher.js";   // A2-droits-04 : rechteLesungFehlt (ligne remplacée en place)
 import { standardRollen, rechteKatalog } from "./rechteKatalog.js";
 import { gemerkteWelt, WELT_MA } from "./profil-laden.js";
 import { ANMELDE_WELT_KEY, RECHTE_STAND_KEY } from "./geraete-schluessel.js"; import { sitzungDa } from "../data/sitzungsPoll.js";   // L-REFUS 11.11 : même ligne — rechte.js est cité par numéro (:60, :63)
@@ -136,7 +136,7 @@ export function starteRechte(supabase, { entprellen = 2000 } = {}) {
     const rollen = nurRollen;
     const p = sitzungDa(supabase.auth).then((da) => (!da ? undefined : rechteLaden(supabase, undefined, { rollen })
       .then((ok) => { gelesenFuer = konto; gelesenMit = rollen; if (ok) rechteStandMerken(konto, rollen); else rechteStandNehmen(konto, rollen); },
-        (e) => { console.warn("[rechte] lecture", e); rechteStandNehmen(konto, rollen); })))   // 20-K4 : hors ligne, la table lue en dernier
+        (e) => { console.warn("[rechte] lecture", e); rechteStandNehmen(konto, rollen); rechteLesungFehlt(); })))   // 20-K4 : hors ligne, la table lue en dernier ; A2-droits-04 : sans table gardée, le standard reprend
       .finally(() => { if (imFlug === p) imFlug = null; });
     imFlug = p;
     return p;
