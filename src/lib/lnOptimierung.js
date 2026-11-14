@@ -103,7 +103,7 @@ export function azkModusSetzen(sd, maId, modus) {
 // ---------- ② Minijob ----------
 export const istGeringfuegig = (ma) => /^geringfuegig/.test(String((ma && ma.vertrag) || ""));
 export function minijobGrenze(sd, monat) {   // P1 P49 : `monat` (JJJJ-MM ou date) — la Minijob-Grenze réglée « gültig ab » (F1) ; sans mois ou AUS = comme avant
-  const e = lohnEinstellungWert("minijob.grenze", monat, null); const n = Number(String(e ?? (sd && sd.minijobGrenze) ?? "").replace(",", "."));
+  const e = lohnEinstellungWert("minijob.grenze", monat, NaN); const n = Number.isFinite(e) && e > 0 ? e : Number(String((sd && sd.minijobGrenze) ?? "").replace(",", "."));   // P1 P49 (relecture a2-droits) : une version illisible ou ≤ 0 retombe sur sd.minijobGrenze, puis 603 — jamais sur 603 en sautant sd
   return Number.isFinite(n) && n > 0 ? n : MINIJOB_GRENZE_EUR;
 }
 export function minijobDeckelGilt(sd, ma, monat) {

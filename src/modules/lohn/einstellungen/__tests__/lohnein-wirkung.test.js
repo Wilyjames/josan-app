@@ -46,6 +46,14 @@ describe("P49 · F1 minijobGrenze", () => {
     expect(minijobGrenze({ minijobGrenze: 520 }, "2026-12")).toBe(520);
     expect(minijobGrenze({ minijobGrenze: 520 }, "2027-01")).toBe(700);
   });
+  it("EIN : une version illisible ou 0 retombe sur sd.minijobGrenze, puis sur 603 (relecture a2-droits)", () => {
+    AN();
+    for (const w of ["x", 0, -5, null, ""]) {
+      lohnEinstellungenAnwenden([{ schluessel: "minijob.grenze", wert: w, gueltigAb: "2026-01", ts: "t" }]);
+      expect(minijobGrenze({ minijobGrenze: 520 }, "2026-12"), String(w)).toBe(520);
+      expect(minijobGrenze({}, "2026-12"), String(w)).toBe(MINIJOB_GRENZE_EUR);
+    }
+  });
 });
 
 describe("P49 · A9 fz.ganzeSchicht", () => {
