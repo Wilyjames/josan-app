@@ -4,7 +4,7 @@ Base : corps de la copie locale de la prod (= arbre @4220f6b695 pour ces objets)
 Règle de lecture, table VIDE : EXISTS → faux ; NOT EXISTS → VRAI ; boucle → 0 tour ; select … into → null ;
 update/delete → 0 ligne ; jointure → vide. Retirer la branche n'est ÉQUIVALENT que si on la remplace par CETTE valeur.
 
-## E — ÉQUIVALENT : la branche se retire sans aucun changement (25 des 32 fonctions ; les 7 autres = N)
+## E — ÉQUIVALENT : la branche se retire sans aucun changement (24 des 32 fonctions ; les 8 autres = N)
 | fonction | branche zuweisungen | valeur à vide | où elle vit |
 |---|---|---|---|
 | hat_zuweisung_auf_baustelle, ist_eigene_zuweisung, ist_im_gleichen_schicht, ist_kollege, ist_sakra_auf_schicht_key, team_kollege | exists / join | faux | aides RLS de 11 policies (famille B) |
@@ -22,7 +22,7 @@ update/delete → 0 ligne ; jointure → vide. Retirer la branche n'est ÉQUIVAL
 | pruefe_spalten_rechte | elsif tg_table_name = 'zuweisungen' | jamais atteint hors zuweisungen | spalten_check de 3 tables |
 | plan_sperre_tabelle_pruefen | if p_tabelle = 'zuweisungen' | jamais atteint hors zuweisungen | plan_sperre |
 | plan_sperre_zuweisung_wache, schicht_team_entfernen, zuweisung_benachrichtigen (+ verbuchung, ln_anfordern trg, team_sync, status_richter, deadline_reset, basis) | déclencheurs DE zuweisungen | ne partent jamais | s'arrêtent avec la table (étape 6) |
-| bestaetigung_erinnerung_setzen, rpc_schicht_antwort (log), whatsapp_rueckmeldung_erfassen (log) | texte 'zuweisungen' seulement (ref_tabelle, log_event) | — | aucun accès à la table |
+| bestaetigung_erinnerung_setzen | texte 'zuweisungen' seulement (ref_tabelle, log_event) | — | aucun accès à la table |
 
 ## N — NON ÉQUIVALENT : retirer la branche CHANGERAIT le comportement (à ne PAS toucher à l'étape 3)
 1. **kraftstoff_anfrage_einreichen** (RPC, appelée par kraftstoff/repository.js:2530, « best-effort à côté du KV ») :
