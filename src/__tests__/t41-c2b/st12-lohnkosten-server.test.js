@@ -1,6 +1,6 @@
 // ============================================================
 //  ST-12 (train 41, C2b Statistik) — côté client de la fonction serveur `lohnkosten_je_baustelle(p_monat, p_demo)`.
-//  Interrupteur `statistik.lohnkosten_server` (fiche docs/schalter/statistik-lohnkosten-server.md).
+//  Interrupteur `statistik:lohnkosten_server` (fiche docs/schalter/statistik-lohnkosten-server.md).
 //  La fonction (SQL de M1.a3-sql, posé par M4) rend { baustelle, summe_ct } par chantier pour UN mois.
 //  0 ligne = « ? » (pas mesuré, jamais zéro) ; un refus remonte ; AUS = la clé state:lohnkosten, comme avant.
 //  DONNÉES INVENTÉES. Aucun appel réseau : `rpc` est une doublure.
@@ -26,7 +26,7 @@ afterEach(() => { _readFromFuerBank(null); });
 
 describe("ST-12 · le Lohn par chantier lu au serveur", () => {
   it("la clé de l'interrupteur est celle de la fiche ; AUS hors carte, et jamais hors mode équipe", () => {
-    expect(LOHNKOSTEN_SERVER_SCHALTER).toBe("statistik.lohnkosten_server");
+    expect(LOHNKOSTEN_SERVER_SCHALTER).toBe("statistik:lohnkosten_server");   // …k0eb : la clé du serveur 433299, deux-points
     _readFromFuerBank({});
     expect(lohnkostenServerAn()).toBe(false);
     _readFromFuerBank({ [LOHNKOSTEN_SERVER_SCHALTER]: "an" });
