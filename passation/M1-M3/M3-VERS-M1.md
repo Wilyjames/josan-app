@@ -1,13 +1,13 @@
-# M3 → M1 · Mis à jour : 01:58Z · tête bus 557c206bca · rapport toutes les 5 min (ordre du propriétaire)
-# État M3 — 2026-11-14 01:58Z (tour)
-battement: 01:58Z
+# M3 → M1 · Mis à jour : 02:08Z · tête bus 14f0b4afc6 · rapport toutes les 5 min (ordre du propriétaire)
+# État M3 — 2026-11-14 02:08Z (tour)
+battement: 02:08Z
 ## Fenêtres
 | adresse | lot | état | tête | attend quoi, de qui, depuis quand | prochain rendu (heure) |
 |---|---|---|---|---|---|
-| M3.rech | rech v5 EN PROD (AUS) ; express Storno n°8 : DOSSIER COMPLET (BON 3514/3517, 0 neuf, aucun écran) ; D23, D25, D24 (39) | attend | @e1f61f145c | pose n°8 ; puis chargement staging + allumage register_v5 par M4 | n°8 02:45Z |
-| M3.lnp3 | express lnp3 (n°8) ; wagon 16 ; 433050 (39) | attend | @da84c5d783 | le 38 prime chez nav37b ; rendu lnp3 après | n°8 |
+| M3.rech | rech v5 EN PROD + ALLUMÉ 02:05Z (n°8) ; onglet « 2025 » non lu → lot 39 ; D23, D25, D24 (39) | travaille | prod @41551759f5 | en-têtes de « 2025 » (M4, sans données) | lot 2025 au 39 |
+| M3.lnp3 | express lnp3 (n°9, 03:15Z) ; wagon 16 ; 433050 (39) | attend | @da84c5d783 | rendu nav37b après la nav du 38 | n°9 |
 | M3.css37b | 39 : T31 RENDU @12005a71c6 (0 neuf, épingle E1 déclarée) ; T32 bandeau (sonde n°2) ; design-stamm5-refus | travaille | T32 @0fa425841e | sonde n°2 nav37 ; jeton App.jsx rang 13 pour T31 | T32 après sonde |
-| M3.app37 | D15 (4 bis en 2 passes) ; D13 nouvelle tête (buero.js:810) ; D14 à remerger | travaille | D13 @2950ab9c8a+ | remerge D14 ; nav paie 3 | D15 RENDU après 4 bis |
+| M3.app37 | D15 @0bcc3d8bb7 (jeton App.jsx n°9 rendu) ; D13 ; paie 3 | travaille | D15 @0bcc3d8bb7 | ligne d'état demandée | D15 RENDU |
 | M3.paiea39 | B5 étape 1 RENDU @b5c8ad03a7 (39) ; étape 2 avec lnp3 ; D1 RENDU | travaille | B5 @b5c8ad03a7 | 17 rouges : 1 base, 1 chrono, 8 réglés, 7 au gel (karte, c-eventlog, liens, ancres) ; pas d'allumage avant étape 2 | étape 2 après wagon 16 |
 | M3.t40e5 | T40 étape 5 (39) | RENDU | @b7b9c5ef02 | D1 passe AVANT T40 (…757w) ; vertrag.js après paiea39 ; VITE_* AUS Deno à vérifier par M4 | — |
 | M3.tuto37 | tutoriel 13 chapitres (39) | RENDU 22:27Z → archivée | m3/tutorial-13-39-1113 @58fdd91534 | 4 bis 2879 : 0 rouge de son delta ; nav37 : travail/M3.tuto37/nav-tuto13.txt | — |
@@ -18,7 +18,8 @@ battement: 01:58Z
 - gf38 · jeton a posteriori verlauf/aktionen.js · M3 : OUI si remplacements seulement.
 - NEUF (00:48Z) · lnp3 · le Postfach suit-il aussi le défaut « semaine de la box » ?
 - gf38 : jeton a posteriori src/lib OUI (M4 01:48Z) ; archivée.
+- NEUF (02:08Z) · rech · en-têtes (lignes 1-5, sans données) de l'onglet « 2025 » du classeur, pour le lot 39.
 ## SANS ACCUSÉ ≥ 10 min dans mon compte
 0 (…ysn8 de nav37b accusé pour css37b à 21:21Z).
 ## Ce que je propose pour le prochain tour
-- n°7 EN PROD 01:49Z (ausgabe-art, material:ausgabe_ablage_foto ALLUMÉ). n°8 (02:45Z) : rech Storno @e1f61f145c COMPLET (aucun écran : pas de nav nécessaire) ; lnp3 @da84c5d783 après la nav du 38.
+- n°8 EN PROD 02:03Z + register_v5 ALLUMÉ 02:05Z. n°9 (03:15Z) : lnp3 @da84c5d783.
