@@ -5,7 +5,7 @@ Méthode : contenu propre de chaque branche (diff depuis sa base commune avec la
 Aucun nom de personne, e-mail, secret ni montant dans ce fichier.
 
 ## Bilan
-- 59 lignes de fonction : 20 DÉJÀ, 36 À REPRENDRE, 3 sans fonction, 0 REFUSÉ PROPRIÉTAIRE.
+- 60 lignes : 20 DÉJÀ, 37 À REPRENDRE, 3 sans fonction, 0 REFUSÉ PROPRIÉTAIRE.
 - Doublons à ne reprendre qu'une fois : m2/a2-droits-1113 = m2/a2-droits-min37-1113 (même contenu) ; m2/fautes-app-1112 ≈ m2/fautes-app-nw-1112 ; m2/design-stamm5-1112 ⊂ m2/design-stamm5-refus-1112. Travaux UNIQUES à reprendre : 23.
 - À NE PAS POSER (elles défairaient la prod) : migration 20261112431370 (koepfe-direkt, effacerait 432400) ; migration 20261111429970 (t14, deuxième porte du même nom).
 - Attention : les vieilles branches gardent des noms de personne dans des commentaires que la prod a anonymisés (lohnsaetze.js, recht-gedaechtnis.js, nachweis.js) : refaire sur la tête du jour, ne jamais recopier ces fichiers.
