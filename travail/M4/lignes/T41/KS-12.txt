@@ -1,3 +1,4 @@
+# CADUC (13:58Z) : M4 a décidé que M2.chef-serveur-2 écrit geld.js lui-même (…y6ye) — posé sur m5/t41-c5-1114. Ne pas poser ce fichier.
 # KS-12 (train 41, C5) — LIGNES À REMPLACER dans src/lib/geld.js + 1 FICHIER NEUF src/lib/fuelwkTreffpunkt.js — M2.chef-serveur-2
 # geld.js n'est JAMAIS dans ma branche : M5 demande à M4 qui l'écrit (…syol). src/lib est hors C5 : le fichier neuf va au même porteur.
 # base : candidat du gel 39 @f09c18d6d6 ; 4 lignes REMPLACÉES, aucune insertion ; geld.js reste à 767 lignes.
