@@ -165,10 +165,10 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
   - R1 : exception master, comme 20261106150400 l.106 (même précédent), avec un banc de restauration ;
   - R2 : simplification permise, sans changer le résultat ;
   - le RÜCKWEG ne contient AUCUN DELETE (règle dure) : retour par UPDATE inverse ou par note « pas de retour automatique ».
-- 13:18Z · 433660 (E3, l.338, kv_blob_aus_zurueck : « delete from kv_blob_aus where domaene = d ») : NON au DELETE. La règle dure « jamais de DELETE en prod » ne connaît pas d'exception technique. La migration n'est pas posée, A.mig la change :
+- 13:17Z · 433660 (E3, l.338, kv_blob_aus_zurueck : « delete from kv_blob_aus where domaene = d ») : NON au DELETE. La règle dure « jamais de DELETE en prod » ne connaît pas d'exception technique. La migration n'est pas posée, A.mig la change :
   - la marque reçoit une colonne aufgehoben_am (timestamptz, null par défaut) ;
   - kv_blob_aus_zurueck fait un UPDATE (aufgehoben_am = now(), auteur, log_event) ;
   - tous les lecteurs de kv_blob_aus ne comptent que « aufgehoben_am is null » ;
   - un remarquage est un nouvel INSERT, ou un UPDATE qui remet null, au choix d'A.mig, avec un banc.
   Banc : retour sans DELETE, aucune autre table touchée, le lecteur ignore la marque levée. Quatre yeux : a2-droits. Même règle pour tout RÜCKWEG (cf. P49).
-- 13:18Z · PERF t40 ⑦ : OUI. Le t40 n'apporte aucun comportement d'app : kit SQL H10 en lecture seule et jamais joué en prod, scripts de banc E52, porte.
+- 13:17Z · PERF t40 ⑦ : OUI. Le t40 n'apporte aucun comportement d'app : kit SQL H10 en lecture seule et jamais joué en prod, scripts de banc E52, porte.
