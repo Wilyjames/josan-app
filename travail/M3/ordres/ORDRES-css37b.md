@@ -1,4 +1,4 @@
-# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 9 (au fil de l'eau)
+# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 10 (au fil de l'eau)
 
 Lecture seule (halte). Prod = coord/train-ecrans-5 @86cba9abef ; 39 = a/train39b-1113 @536a7f2678. Auteur : M3.css37b. Format : travail/M4/audit/CONSIGNE.md (« branches orphelines »).
 
@@ -98,7 +98,7 @@ La plupart sont des ordres de fonctionnement (relève vers M1 le 13.11 04:40Z, S
 | 20261112T073057Z-M2_reste-partiel-M1-p61q | plan : envoi strict après Versand (nachVersandStreng) | PAS EN PROD : m2/fix-nach-versand-client-1111@6578e2aa0a ; src/modules/einsatzsteuerung/nachVersandStreng.js absent de @86cba9abef ; aucun verdict lu |
 | 20261112T124320Z-A_chef-lib-M2-b708 (W1 v2 OUI) | Verlauf : page brute serveur + verlaufTabelle | PAS EN PROD : a/w1-verlauf-lib-1112@3600fbe41b (OUI) ni en prod ni au 39 ; migration 20261112431200 absente |
 | 20261113T201303Z-M2_chef-37-M3_lnp3-644h | fix-verw-2 reste (AV-08/16/19/20/22/23) | PAS EN PROD : m3/fix-verw-2-reste-39-1113@f2213a7a23 ni en prod ni au 39 (lot du 39, halte) |
-| 20261112T174513Z-M2_fautes-serveur-M2-63py | koepfe direkt | ABANDONNÉ par son auteur (« NON proposé », gain 3 à 6 %) : m2/koepfe-direkt-1112@01aaed3445 |
+| 20261112T174513Z-M2_fautes-serveur-M2-63py | koepfe direkt | PAS EN PROD : m2/koepfe-direkt-1112@01aaed3445 ni en prod ni au 39. CORRIGÉ (rendu 8 disait « abandonné ») : le verdict final inbox/M2.chef-37/20261113T195048Z-M4-M2_chef-37-h0qw.md le PREND au 39 (voir 0.h) |
 | 20261112T091106Z-…-27x1 (archivage semaine) | archiver la semaine | DÉJÀ EN PROD : supabase/migrations/20261112402100_t21_plan_woche_archivieren.sql @86cba9abef ; 429970 sortie (doublon) |
 | 20261113T080252Z-M3_app37-M2_chef-37-wfug | T28 (sources vides, GF cockpit) | PAS EN PROD : m3/t28-39-1114@96ccacf84f (mon lot, livré sous halte) ; partie App.jsx jamais écrite |
 | 20261114T044944Z-M2_s-droits37-M5-73j7 | D8 colonne « affecté » | PAS EN PROD : a/d8-1114@0c43792ded (halte) |
@@ -108,6 +108,19 @@ La plupart sont des ordres de fonctionnement (relève vers M1 le 13.11 04:40Z, S
 | m2/s-lib37-waise-brouillon-1113@d33aa0e24f | migration « datei waise » | DÉJÀ EN PROD (dépôt) : une migration *waise* dans supabase/migrations @86cba9abef (numéro final, non le 439990 brouillon) |
 | m3/t36-w1-37-1113@709dfbf88f | Speicher : vue « tous les fichiers » (W1-38) | PAS EN PROD : src/modules/dateien/speicherAlle.js absent de @86cba9abef et de @536a7f2678 ; déjà listé dans le RENDU 20261114T044128Z (11 lots du 38 absents) |
 | m2/fautes-app-nw-1112, m2/preuve-34-ensemble-1112, m1/ba-04-chantier-1111, m2/zero-g10-verlauf-maske-1111 | divers | NON VÉRIFIÉ À LA MAIN : mesure par contenu PAS EN PROD ou PARTIEL, à reprendre |
+
+### 0.h VERDICT FINAL « ABANDONNÉS » (inbox/M2.chef-37/20261113T195048Z-M4-M2_chef-37-h0qw.md, tranché sur demande du propriétaire) — items PRIS au 39
+
+| source | ce qui était décidé (simple) | état |
+|---|---|---|
+| h0qw | koepfe P2 + koepfe-direkt, réécrits sur 432400, numéro neuf | PAS EN PROD : m2/koepfe-direkt-1112@01aaed3445, m2/koepfe-mesure-1112@a05dca0217, m2/koepfe-schluessel-1112@5d4a47e3d6 ni en prod ni au 39 ; seule la P1 est en prod (supabase/migrations/20261113432400_m3_koepfe_p1_schluessel_lesen_v2.sql @86cba9abef) ; réécriture P2 « jamais écrite » (aucune branche trouvée) |
+| h0qw | AD-4 prorata (Verwaltung), éteint derrière une clé | PAS EN PROD : m2/verwaltung-ad4-prorata-1111@825dde3edb ; reste porté par m3/fix-verw-2-reste-39-1113@f2213a7a23, ni en prod ni au 39 |
+| h0qw | l-perf, après le hotfix index, ne garder que ce qui gagne | PAS EN PROD : a/l-perf-1111@3fadf21efd ni en prod ni au 39 ; mesure nav37 non trouvée |
+| h0qw | smart-ki-36, code monté, clé éteinte | DÉJÀ EN PROD : m2/smart-ki-36-1112@c96bad0c29 et m2/smart-ki-schalter-1112@16e092c2cf ancêtres de @86cba9abef |
+| h0qw | design-stamm5-refus, avec jeton App.jsx et contrôle visuel | PAS EN PROD : m3/design-stamm5-39-1113@568eb9e620 (livré, RENDU …4rov) ni en prod ni au 39 (halte) |
+| h0qw | mod-tutorial comme base du tutoriel 13 chapitres | PAS EN PROD : m3/tutorial-13-39-1113@58fdd91534 et a/mod-tutorial-1111@aa7ba1d191 ni en prod ni au 39 |
+| h0qw | zero-g38 PDF (429880), 431360, 20261108990000 : pris SI A.mig montre un apport | PAS EN PROD : m2/zero-g38-pdf-1111@aa0d06acb9 ; preuve A.mig non trouvée sur le bus |
+| h0qw | « la vidéo » : à décrire par M3 avant verdict | réponse non trouvée sur le bus |
 
 ### 0.c Premières lignes vérifiées
 
