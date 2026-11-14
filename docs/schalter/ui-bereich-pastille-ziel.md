@@ -2,10 +2,12 @@
 
 14.11.2026, Couloir RAPPELS. Entscheidung : der PLAN hat Vorrang (M4, 12:05Z). Die Zeile « pas de
 correctif » kam aus einem Audit (AUDIT-notifications.md:348), NICHT von den Entscheidungen des Inhabers.
+Die FORM ist ebenfalls entschieden (M4, 13:54Z, DECISIONS-PROPRIETAIRE) : es ist **(b)**, eine
+GEORDNETE LISTE — siehe « Was den Aufrufern bleibt ».
 Regel (rein) : `src/modules/gemeinsam/modulBereiche.js#bereichZiel` und `#bereichZahl`
 (`BEREICH_ZIEL_SCHALTER`).
 Schirm : `src/modules/gemeinsam/ModulBereiche.jsx` — er ruft nur die zwei Pforten, er kopiert die Regel nicht.
-Bank : `src/__tests__/rappels-1114/p100-g4-pastille-ouvre-l-onglet.test.js` (17 Klauseln).
+Bank : `src/__tests__/rappels-1114/p100-g4-pastille-ouvre-l-onglet.test.js` (21 Klauseln).
 KEINE Migration : eine Client-Lesung von `read_from`, kein Server-Wächter. Steht deshalb NICHT in
 `docs/schalter/ETAT-CIBLE.json`.
 
@@ -28,27 +30,38 @@ richtig, der Reiter war falsch.
 AUS (Standard, und so fährt der Zug los; der Schlüssel fehlt heute in `read_from`) : `ersterReiterIn`, genau
 wie heute, und die Pastille zeigt dieselbe Zahl. Der Schirm ändert sich um kein Zeichen.
 
-EIN : der Klick öffnet den ERSTEN VERFÜGBAREN Reiter (`da(seg)`), der eine Zahl > 0 trägt — in der Reihenfolge
-der Tabelle `segs`, die die der Maquette ist. Trägt keiner eine Zahl, oder ist der Träger verborgen :
+EIN : der Klick öffnet den ERSTEN Eintrag der LISTE `zahlReiter[bereichId]`, dessen `n > 0` ist und dessen
+Reiter verfügbar ist (`da(seg)`). Die Reihenfolge der LISTE gilt, nicht die von `segs` : der Aufrufer weiß,
+welcher seiner Reiter zuerst drängt. Trägt kein Eintrag eine Zahl, oder ist jeder Träger verborgen :
 `ersterReiterIn`, wie heute.
+
+Drei Grenzen, jede mit ihrer Klausel in der Bank :
+* ein Reiter, der NICHT zu diesem Bereich gehört, wird weder gezählt noch geöffnet — eine schlecht gefüllte
+  Liste führt den Klick nicht aus seinem Bereich hinaus ;
+* ein verborgener Reiter wird nie geöffnet ; die SUMME der Pastille filtert dagegen NICHT nach `da` : sie
+  zeigt, was der Aufrufer gezählt hat — das ist seine Entscheidung ;
+* `n` zählt nur als echte Zahl > 0 (`"3"`, `NaN`, `−4` zählen nicht).
 
 ## Ohne Gefahr, auch vor den Aufrufern
 
-Eine Zahl, die PRO BEREICH gegeben wird, nennt keinen Reiter — die Auskunft existiert nicht. Unter EIN fällt
-die Regel darum auf den ersten Reiter zurück, und es ändert sich NICHTS, solange kein Aufrufer seine Zahlen
-pro Reiter gibt (Klausel ④ der Bank). Den Schlüssel im Voraus anzuzünden ist also wirkungslos, nie irreführend.
+Ohne `zahlReiter` nennt nichts einen Reiter — die Auskunft existiert nicht. Unter EIN fällt die Regel darum
+auf den ersten Reiter zurück, und es ändert sich NICHTS, solange kein Aufrufer seine Liste gibt (Klausel ④
+der Bank). Den Schlüssel im Voraus anzuzünden ist also wirkungslos, nie irreführend.
 
 ## Was den Aufrufern bleibt (nicht mein Couloir)
 
-`bereichZahl` liest beide Formen und rendet IMMER dieselbe angezeigte Zahl : eine Zahl pro Bereich (heute),
-ein Objekt `{ <reiter>: n }` unter dem Bereich, oder die Zahlen flach pro Reiter. Damit die Korrektur greift,
-gibt ein Aufrufer seine Zahlen pro Reiter, z. B. :
+Die entschiedene Form (b) : eine GEORDNETE LISTE pro Bereich, als eigene Eigenschaft `zahlReiter` neben dem
+heutigen `zahlen`. Die Pastille zeigt die SUMME der `n`.
 
 ```jsx
-zahlen={{ pruefen: { pruefung: offenePruefungen.length, vorschlaege: vorschlaege.length }, ueberblick: { uebersicht: kz.ueberfaellig || 0 } }}
+zahlReiter={{ pruefen: [{ seg: "pruefung", n: offenePruefungen.length }, { seg: "vorschlaege", n: vorschlaege.length }] }}
 ```
 
-Betroffene Zeilen, Modul für Modul (Träger je Modul, nicht RAPPELS) :
+Das Beispiel von M4, Wort für Wort : `planung = [ { seg: "woche", n: knapp }, { seg: "ar", n: pruef } ]`.
+`bereichZahl` liest weiter die heutige Form (eine Zahl pro Bereich) und rendet dieselbe angezeigte Zahl ;
+ist eine Liste da, hat sie Vorrang.
+
+Betroffene Zeilen, Modul für Modul (Träger je Modul, M5, NICHT RAPPELS — selber Schlüssel) :
 `src/modules/material/components/MaterialVerfolgung.jsx:830`,
 `src/modules/material/components/MaterialModulKopf.jsx:46`,
 `src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:288`.
@@ -59,6 +72,8 @@ Bereiche mit nur EINEM Reiter (Fahrten, Probleme, Statistik) brauchen nichts : d
 ```sql
 update public.app_config set value = value || '{"ui:bereich_pastille_ziel": "an"}'::jsonb where key = 'read_from';
 ```
+
+Reihenfolge : erst die Aufrufer (M5) geben ihre Listen, dann anzünden — vorher ändert EIN nichts.
 
 ## Löschen
 

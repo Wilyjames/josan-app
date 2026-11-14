@@ -31,8 +31,18 @@ export function bereicheLuecken(bereiche, segs) {
 
 // ============================================================
 //  P3 P100 · part G4, 14.11.2026 — LA PASTILLE D'UN BEREICH OUVRE L'ONGLET
-//  QUI PORTE LE COMPTE. Décision : le PLAN prime (M4, 12:05Z) ; la ligne
-//  « pas de correctif » venait d'un audit, pas du propriétaire.
+//  QUI PORTE LE COMPTE. Décisions : le PLAN prime (M4, 12:05Z) ; la ligne
+//  « pas de correctif » venait d'un audit, pas du propriétaire. Puis la
+//  FORME (M4, 13:54Z, DECISIONS-PROPRIETAIRE) : c'est (b).
+//      zahlReiter = { [bereichId]: [ { seg, n }, … ] }   ← une liste ORDONNÉE
+//      · la pastille montre la SOMME des n ;
+//      · le clic ouvre le PREMIER seg de la liste qui a n > 0 ;
+//      · exemple Material : planung = [ {seg:"woche", n:knapp}, {seg:"ar", n:pruef} ].
+//
+//  POURQUOI UNE LISTE, ET PAS UN OBJET. L'ORDRE est une information que seul
+//  l'appelant possède : il sait lequel de ses onglets presse d'abord. Un objet
+//  { seg: n } ne l'aurait pas portée, et la règle aurait dû retomber sur
+//  l'ordre de `segs` — qui est l'ordre de la maquette, pas celui de l'urgence.
 //
 //  LE DÉFAUT. Le clic ouvrait `ersterReiterIn` — le PREMIER onglet du Bereich
 //  — alors que la pastille peut montrer un compte venu d'un AUTRE onglet du
@@ -42,17 +52,26 @@ export function bereicheLuecken(bereiche, segs) {
 //  trois Vorschläge : la pastille dit « 3 » et le clic ouvrait « Prüfung »,
 //  vide. Le compte était vrai, l'onglet était faux.
 //
-//  CE QUE CES DEUX PORTES FONT. `bereichZahl` lit un compte donné PAR BEREICH
-//  (un nombre, la forme d'aujourd'hui) OU par onglet (un objet, ou à plat) et
-//  rend TOUJOURS le même chiffre à afficher. `bereichZiel` rend l'onglet à
-//  ouvrir : sous EIN, le premier onglet DISPONIBLE qui porte un compte ;
-//  sinon, et sous AUS, `ersterReiterIn` exactement comme aujourd'hui.
+//  CE QUE CES DEUX PORTES FONT. `bereichZahl` rend TOUJOURS le chiffre à
+//  afficher : la somme de la liste quand elle est donnée, sinon le nombre par
+//  Bereich de la forme d'aujourd'hui. `bereichZiel` rend l'onglet à ouvrir :
+//  sous EIN, le premier seg de la LISTE qui porte un compte ; sinon, et sous
+//  AUS, `ersterReiterIn` exactement comme avant.
 //
-//  SANS DANGER AVANT LES APPELANTS. Un compte donné par Bereich ne nomme aucun
-//  onglet : l'information n'existe pas. Sous EIN, la règle retombe donc sur le
-//  premier onglet et RIEN ne change tant qu'un appelant n'a pas donné ses
-//  comptes par onglet (clause ④ du banc). Allumer la clé d'avance est
-//  inoffensif, jamais trompeur.
+//  TROIS GARDE-FOUS, et le banc les tient un par un :
+//   · un seg ÉTRANGER au Bereich n'est ni compté ni ouvert — une liste mal
+//     remplie ne fait pas sortir le clic de son Bereich ;
+//   · un onglet CACHÉ (`da`) n'est jamais ouvert : on prend le porteur
+//     suivant, et à défaut `ersterReiterIn`. La SOMME, elle, ne filtre pas
+//     par `da` : la pastille montre ce que l'appelant a compté, c'est sa
+//     décision, pas la nôtre ;
+//   · `n` n'est un compte que s'il est un VRAI nombre > 0 ("3", NaN, −4 : non).
+//
+//  SANS DANGER AVANT LES APPELANTS. Sans `zahlReiter`, aucun onglet n'est
+//  nommé : sous EIN la règle retombe sur le premier onglet et RIEN ne change
+//  (clause ④ du banc). Allumer la clé d'avance est inoffensif, jamais
+//  trompeur. Les appelants (Material, Fahrgemeinschaft) sont à M5, sous la
+//  MÊME clé.
 //  Banc : src/__tests__/rappels-1114/p100-g4-pastille-ouvre-l-onglet.test.js.
 //  Fiche : docs/schalter/ui-bereich-pastille-ziel.md.
 // ============================================================
@@ -61,26 +80,34 @@ function bereichZielAn({ an } = {}) {
   if (an !== undefined) return an === true;
   try { return schalterAn(BEREICH_ZIEL_SCHALTER) === true; } catch { return false; }   // interrupteur illisible : AUS
 }
-/** Les comptes par onglet d'un Bereich : `zahlen[id]` s'il est un objet, sinon `zahlen` à plat. */
-const jeReiter = (zahlen, id) => {
-  const v = zahlen && zahlen[id];
-  return v && typeof v === "object" ? v : zahlen || {};
+/** La liste ordonnée d'un Bereich, ou `null` si l'appelant n'en a pas donné. */
+const reiterListe = (zahlReiter, id) => {
+  const v = zahlReiter && zahlReiter[id];
+  return Array.isArray(v) ? v : null;
 };
-/** Le nombre que la pastille montre : un compte par Bereich, ou la somme des comptes par onglet. */
-export function bereichZahl(bereiche, id, zahlen = {}, _da = () => true) {
+/** Un compte n'est un compte que s'il est un vrai nombre > 0. */
+const zahlVon = (n) => (typeof n === "number" && Number.isFinite(n) && n > 0 ? n : 0);
+
+/** Le nombre que la pastille montre : la somme de la liste, sinon le compte par Bereich. */
+export function bereichZahl(bereiche, id, zahlen = {}, zahlReiter = null) {
+  const l = reiterListe(zahlReiter, id);
+  if (l) {
+    const b = (bereiche || []).find((x) => x.id === id);
+    if (!b) return 0;
+    return l.reduce((s, e) => s + (e && b.segs.includes(e.seg) ? zahlVon(e.n) : 0), 0);
+  }
   const v = zahlen && zahlen[id];
-  if (typeof v === "number") return v || 0;
-  const b = (bereiche || []).find((x) => x.id === id);
-  if (!b) return 0;
-  const je = jeReiter(zahlen, id);
-  return b.segs.reduce((s, seg) => s + (Number(je[seg]) || 0), 0);
+  return typeof v === "number" ? v || 0 : 0;
 }
-/** L'onglet qu'ouvre la pastille : celui qui PORTE le compte, sinon le premier disponible. */
-export function bereichZiel(bereiche, id, da = () => true, zahlen = {}, opts) {
+
+/** L'onglet qu'ouvre la pastille : le premier de la LISTE qui porte un compte, sinon le premier disponible. */
+export function bereichZiel(bereiche, id, da = () => true, zahlReiter = null, opts) {
   const erster = ersterReiterIn(bereiche, id, da);
   if (!bereichZielAn(opts)) return erster;
   const b = (bereiche || []).find((x) => x.id === id);
   if (!b) return erster;
-  const je = jeReiter(zahlen, id);
-  return b.segs.find((s) => da(s) && (Number(je[s]) || 0) > 0) || erster;
+  const l = reiterListe(zahlReiter, id);
+  if (!l) return erster;
+  const t = l.find((e) => e && b.segs.includes(e.seg) && da(e.seg) && zahlVon(e.n) > 0);
+  return t ? t.seg : erster;
 }
