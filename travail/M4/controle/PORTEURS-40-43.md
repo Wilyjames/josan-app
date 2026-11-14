@@ -153,3 +153,11 @@ Résultat : 252 lignes examinées ; **87 SANS PORTEUR** ci-dessous ; les autres 
 
 | 40 | l.47 | P3 P31 « Sonde 15 fils × 390/820/1440 sans débordement » | A11Y-TUTO (décision M4 17:22Z) | m4/t40-p31-sonde-1114, base m4/train40-cand-v2-1114 @ea65521fc4 | réservé 14.11 17:24Z, inscrit par CTRL 17:24Z |
 | 40 | l.47 | P3 P31 | A11Y-TUTO | m4/t40-p31-sonde-1114@af93901a4f | RENDU 14.11 17:33Z, contrôlé CTRL 17:35Z |
+
+## JAMAIS FAITS → M3.app37 (décision M4 17:57Z, ordre M3 18:01Z) — réservé 14.11 18:03Z
+| train | item | porteur | branche | état |
+|---|---|---|---|---|
+| 42 | P4 FZ-05 tuevNeu → ereignisSpeichern avec clientRequestId | M3.app37 | m3/t42d-app37-1114 (depuis m4/train42-cand-v2-1114 @30d8f7acd0) | réservé 18:03Z (anti-doublon : aucune branche m3/m4/m5/m6 n'a clientRequestId dans tuevNeu.js ; prévu C6a M5 dans REPARTITION, jamais codé) |
+| 42 | P4 FZ-13 fahrzeuge.aktueller_mitarbeiter_id écrit par l'app + rattrapage | M3.app37 | m3/t42d-app37-1114 | réservé 18:03Z (anti-doublon : aucune branche n'écrit aktueller_mitarbeiter_id ; prévu C6a M5, jamais codé) |
+| 41 | P4 UK-07 | — (DÉJÀ FAIT par M5 C8) | m5/t41-c8-unterkunft-1114 @dfab240fb9 « UK-07 (audit 08-B7/B8) » | pas pris |
+| 42 | P4 FZ-14 | — (DÉJÀ EN PROD) | 999894eb10, ancêtre de la prod 86cba9abef | pas pris |
