@@ -252,3 +252,8 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 - PAS ENCORE FAIT, vérifié par commande : ③ recht.bereich est toujours "dateien" (le code juge sur "ln") ; les citations ① « l.80 » / « l.83-87 » et ④ « l.478 » sont inchangées ; ③(b) zweifel l.455 aussi. Renvoyé à DIAG (DÉCIDÉ CTRL, correction de son propre livrable signalée par les quatre yeux).
 - liens ⑨ (DIAG) : option (b), liens régénéré EN DERNIER sur le gel final par RAPPELS. DIAG ne touche pas la table.
 - 41 (DIAG @2f7b0a55c2) : le pin l1b-faul-vorladen.test.js:138 doit être recalé (groupe optionnel registerProjektionPlugin) → jeton M4.
+
+## 13:48Z — A.mig t42-sql @055f328c09 (433660 v2 + P49 v2)
+- Suite de c5fb984d4a. 5 fichiers, 0 trailer, 0 modèle. 433660 md5 a141e8ed et 433315 md5 ffa188af : 0 DELETE hors commentaire. Sur t42, les seuls DELETE restants sont 433010 et 433130, identiques à la prod et acceptés.
+- Bancs : expect P49 24→31, e3 27→37. Aucune assertion retirée par le compte.
+- Quatre yeux : a2-droits pour E3 v2 ; paiea39-r pour P49 v2 (R1 exception master réel, RÜCKWEG sans DELETE) → M4 l'adresse.
