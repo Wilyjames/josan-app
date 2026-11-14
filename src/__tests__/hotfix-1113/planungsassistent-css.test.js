@@ -37,9 +37,12 @@ describe("Hotfix 13.11 · Planungsassistent", () => {
     expect(px(regel(".dispo-plan .pa2-satz>.pa2-btn"), "min-height")).toBe(px(regel(".dispo-plan .pa2-satz>.pa2-satz-feld"), "min-height"));
     expect(regel(".dispo-plan .pa2-satz>.pa2-btn:disabled")).toContain("opacity:1");
   });
-  it("⑦ carte « Reihenfolge der Vorschläge » : même rythme, étiquette lisible (pas de petites capitales)", () => {
-    expect(px(regel(".dispo-plan .geld-banner.reihe"), "padding")).toBeGreaterThanOrEqual(16);
-    const b = regel(".dispo-plan .geld-banner.reihe>b"); expect(b).toContain("text-transform:none"); expect(px(b, "font-size")).toBe(15);
+  it("⑦ RETOUR VOULU PAR LE PROPRIÉTAIRE (14.11, capture de la Dispo du bureau) : les lignes .geld-banner.reihe reprennent leur aspect d'avant (marge, étiquette, champ) — le hotfix ne les touche plus", () => {
+    // Remplace l'ancienne assertion « padding ≥ 16 px / étiquette 15 px sans petites capitales » : le propriétaire veut l'aspect mince d'avant le 13.11.
+    expect(css).not.toContain(".dispo-plan .geld-banner.reihe{");
+    expect(css).not.toContain(".dispo-plan .geld-banner.reihe>b{");
+    expect(css).not.toContain(".dispo-plan .geld-banner.reihe>.k2-in{");
+    expect(css).not.toMatch(/\.dispo-plan \.geld-banner\.reihe\{padding:12px 16px\}/);
   });
   it("⑧ règles de la feuille : ni couleur en dur, ni rgba, ni !important, ni graisse 900 dans le bloc", () => {
     const blk = css.slice(css.indexOf("HOTFIX PROPRIÉTAIRE (capture 17:20Z)"), css.indexOf("fin HOTFIX Planungsassistent"));

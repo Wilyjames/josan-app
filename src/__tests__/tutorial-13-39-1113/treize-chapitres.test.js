@@ -109,3 +109,81 @@ describe("tutorial-13 · el-planungsassistent au téléphone (360 px)", () => {
     expect(tippZiel({ tagName: "SECTION" }).tagName).toBe("SECTION");
   });
 });
+
+// ============================================================
+//  14.11.2026 · J5 (A11Y-TUTO, train 40) — LES TROIS CHAPITRES QUI N'AVAIENT
+//  AUCUNE GARDE. Registre TRAIN-40.txt l.32 : « les 13 chapitres qui
+//  pointaient vers un élément absent sont corrigés ».
+//
+//  Lecture faite le 14.11 : les 13 sont corrigés et J5 est absorbé dans le gel
+//  39 (58fdd91534 est ancêtre de fe28c08b14 ; fe28c08b14..58fdd91534 est vide).
+//  MAIS ce banc n'en nommait que DIX. Trois — st-beitraege, st-reihen,
+//  pm-machbarkeit (RAPPORT-a-mod-tutorial-1111.md § « Reste », lignes
+//  « statistiker » et « projektmanager ») — étaient corrigés dans les données
+//  SANS qu'aucune assertion ne les tienne : un retour en arrière sur l'un
+//  d'eux ne faisait tomber aucun banc. C'est ce trou qu'on ferme ici.
+//
+//  Aucune donnée du tutoriel n'est touchée : on épingle ce qui existe déjà.
+// ============================================================
+const SANS_ANKER = {
+  // chapitre : les étapes dont l'élément n'existe que si une donnée est là.
+  // La correction retenue (rapport, § « Reste ») : l'étape DIT le geste, `anker: null`.
+  "st-beitraege": ["ungedeckt"],                        // rapport : st-beitraege 3
+  "st-reihen": ["kein", "ohne-datum"],                  // rapport : st-reihen 3, 6
+  "pm-machbarkeit": ["optionen", "wirtschaft", "variante"], // rapport : pm-machbarkeit 5-7
+};
+
+/** Rend la liste des fautes d'un chapitre : une étape épinglée qui a retrouvé une ancre. */
+const fautesOhneAnker = (kap, sids) => sids
+  .map((sid) => {
+    const s = (kap?.schritte || []).find((x) => x.id === sid);
+    if (!s) return `${kap?.id}/${sid} : étape disparue — l'ancrage de cette garde est faux`;
+    if (s.anker !== null) return `${kap.id}/${sid} : anker: ${JSON.stringify(s.anker)} au lieu de null`;
+    return null;
+  })
+  .filter(Boolean);
+
+describe("J5 · les trois chapitres que ce banc ne nommait pas", () => {
+  for (const [kid, sids] of Object.entries(SANS_ANKER)) {
+    it(`${kid} : ses étapes conditionnelles DISENT le geste (anker: null)`, () => {
+      const kap = K.get(kid);
+      expect(kap, `${kid} a disparu — l'ancrage de cette garde est faux`).toBeTruthy();
+      expect(fautesOhneAnker(kap, sids), "une étape épinglée a retrouvé une ancre").toEqual([]);
+      for (const sid of sids) expect(schritt(kid, sid).geste, `${kid}/${sid}`).toBe("lesen");
+      expect(kapitelPruefen(kap), kid).toBe(null);
+    });
+  }
+
+  // pm-machbarkeit ④ est le seul cas où l'ancre RESTE, et c'est voulu : l'étape ③
+  // touche le bouton et sa preuve est l'apparition de cette ancre même. Si ce
+  // toucher partait, l'étape ④ viserait de nouveau un élément absent — sans que
+  // rien ne le dise. D'où cette garde, qui tient les deux bouts.
+  it("pm-machbarkeit : l'étape ④ garde son ancre PARCE QUE ③ la fait apparaître", () => {
+    const pruefen = schritt("pm-machbarkeit", "pruefen");
+    const tabelle = schritt("pm-machbarkeit", "tabelle");
+    expect(pruefen, "l'étape ③ a disparu").toBeTruthy();
+    expect(pruefen.geste, "③ ne touche plus rien : ④ viserait un élément absent").toBe("tippen");
+    expect(pruefen.anker).toBe("machbarkeit.pruefen");
+    expect(pruefen.beweis, "③ n'a plus de preuve").toBeTruthy();
+    expect(pruefen.beweis.art).toBe("anker_da");
+    expect(pruefen.beweis.anker, "la preuve de ③ n'est plus l'ancre de ④").toBe("machbarkeit.stand");
+    expect(tabelle.anker, "④ ne vise plus ce que ③ fait apparaître").toBe("machbarkeit.stand");
+    // et l'élément existe vraiment à l'écran
+    expect(quelle("modules/projekte/components/MachbarkeitPanel.jsx"))
+      .toMatch(/data-anker="machbarkeit\.stand"/);
+  });
+
+  // LA CONTRE-ÉPREUVE, dans le banc : on remet une ancre sur une étape épinglée
+  // et la garde doit tomber. Sans elle, on ne saurait pas si elle mord.
+  it("contre-épreuve : une ancre remise sur une étape épinglée fait tomber la garde", () => {
+    const vrai = K.get("st-reihen");
+    expect(fautesOhneAnker(vrai, SANS_ANKER["st-reihen"]), "le vrai chapitre est déjà en faute").toEqual([]);
+    const mutant = { ...vrai, schritte: vrai.schritte.map((s) => (s.id === "kein" ? { ...s, anker: "wirtschaft.reihen.kein" } : s)) };
+    const fautes = fautesOhneAnker(mutant, SANS_ANKER["st-reihen"]);
+    expect(fautes.length, "la garde ne mord pas : elle serait verte par construction").toBe(1);
+    expect(fautes[0]).toContain("st-reihen/kein");
+    // et une étape disparue est dite, elle aussi
+    const ampute = { ...vrai, schritte: vrai.schritte.filter((s) => s.id !== "ohne-datum") };
+    expect(fautesOhneAnker(ampute, SANS_ANKER["st-reihen"])[0]).toContain("étape disparue");
+  });
+});
