@@ -1,0 +1,21 @@
+# C6 (41) · T-02 : mot de passe 10 caractères minimum derrière read_from["auth:passwort_zehn"] (AUS = 6, comportement actuel)
+# base e0744362ca · App.jsx 22520 lignes inchangé · REMPLACER, jamais insérer
+# banc + fiche : m4/t41-droits-1114 @dd99911fad (t02 4/4 ; 23 lecteurs passwort 344/344 ; piège v2, tentatives sortantes : 0)
+
+src/legacy/App.jsx | 129
+--- ANCIENNE (exacte)
+import { frischGelesen, kontoAktuell } from "../lib/storage.js"; import { entfernenAnkuendigen } from "../lib/schrumpfRefus.js"; import { krankIstKonflikte, krankIstDetails, krankIstZuruecksetzen } from "../modules/abwesenheit/krankIst.js"; import { useAbwesenheitsPruefer } from "../modules/abwesenheit/useAbwesenheitsPruefer.js"; const BILANZ_GEFRAGT={current:""};   /* AUD-G2 04.11.2026 : krankIst (D06-G2-009), Abwesenheits-Prüfer (D04-G2-008), garde de la photo au niveau module (D04-G2-005) */   // EXT-19 3.5.4 (Listen-Wache) : un retrait voulu s'annonce
++++ NOUVELLE
+import { frischGelesen, kontoAktuell } from "../lib/storage.js"; import { entfernenAnkuendigen } from "../lib/schrumpfRefus.js"; import { krankIstKonflikte, krankIstDetails, krankIstZuruecksetzen } from "../modules/abwesenheit/krankIst.js"; import { useAbwesenheitsPruefer } from "../modules/abwesenheit/useAbwesenheitsPruefer.js"; const BILANZ_GEFRAGT={current:""};   /* AUD-G2 04.11.2026 : krankIst (D06-G2-009), Abwesenheits-Prüfer (D04-G2-008), garde de la photo au niveau module (D04-G2-005) */ import { schalterAn as authSchalterAn } from "../data/backendFlag.js"; const PASSWORT_MIN=()=>(authSchalterAn("auth:passwort_zehn")?10:6);   /* C6 · T-02 (audit transverse, 41) : plancher 10 derrière read_from["auth:passwort_zehn"] (AUS = 6 comme avant ; fiche docs/schalter/auth-passwort-zehn.md) */   // EXT-19 3.5.4 (Listen-Wache) : un retrait voulu s'annonce
+
+src/legacy/App.jsx | 3602
+--- ANCIENNE (exacte)
+  const save=async()=>{if(p1.length<6){setErr(tt("Passwort: mindestens 6 Zeichen"));return;}
++++ NOUVELLE
+  const save=async()=>{if(p1.length<6||(typeof PASSWORT_MIN==="function"&&PASSWORT_MIN()>6&&p1.length<10)){setErr(tt(typeof PASSWORT_MIN==="function"&&PASSWORT_MIN()>6?"Passwort: mindestens 10 Zeichen":"Passwort: mindestens 6 Zeichen"));return;}
+
+src/legacy/App.jsx | 21651
+--- ANCIENNE (exacte)
+  const savePassword=async()=>{if(p1.length<6)return toast(tt("Passwort: mindestens 6 Zeichen"),"warn");
++++ NOUVELLE
+  const savePassword=async()=>{if(p1.length<6||(typeof PASSWORT_MIN==="function"&&PASSWORT_MIN()>6&&p1.length<10))return toast(tt(typeof PASSWORT_MIN==="function"&&PASSWORT_MIN()>6?"Passwort: mindestens 10 Zeichen":"Passwort: mindestens 6 Zeichen"),"warn");
