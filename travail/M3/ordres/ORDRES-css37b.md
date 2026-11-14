@@ -1,4 +1,4 @@
-# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 23 (au fil de l'eau, périmètre v2)
+# ORDRES-css37b — audit axe 2 (ordres reçus par M2.*) — rendu 24 (au fil de l'eau, périmètre v2)
 
 Lecture seule (halte). Prod = coord/train-ecrans-5 @86cba9abef ; 39 = a/train39b-1113 @536a7f2678. Auteur : M3.css37b. Format : travail/M4/audit/CONSIGNE.md (« branches orphelines »).
 
@@ -229,6 +229,16 @@ La plupart sont des ordres de fonctionnement (relève vers M1 le 13.11 04:40Z, S
 | inbox/M2.chef-37/20261114T041421Z-M3-M2_chef-37-hfea | « profil GF restructuré » | AU 39 : m3/gf-profil-38-l5-1113@5839139f7c (6d65918217), PAS EN PROD |
 | inbox/M2.chef-37/20261113T055903Z-A_mig-M2_chef-37-ixut | « les classes vont dans LA MÊME migration que les tables » (T38/R16) | DÉJÀ EN PROD : supabase/migrations/20261113432340_t38r16_klassen_system_und_reprise.sql @86cba9abef ; la purge R2 432380 reste PAS EN PROD (0.i) |
 | inbox/M2.a2-droits/20261113T225433Z, 224339Z | D6 : « à qui va l'heure », « paie par l'app, jamais par SQL », « le Lohnmanager » | PAS EN PROD (0.e / 0.n) |
+
+### 0.p V2 — lignes « LOT EN PROD par une autre branche » de mes boîtes, vérifiées par contenu
+
+| source | ce qui était demandé (simple) | état |
+|---|---|---|
+| 20261111T195413Z RENDU PR-ma-f-03 | MA : le geste Retour (Android / bouton du navigateur) ferme la feuille ouverte au lieu de quitter l'onglet | PARTIEL : le crochet existe (src/modules/maB3/rueckTaste.js @86cba9abef) mais seul src/modules/maB3/MaterialMa.jsx l'utilise ; MaHeute.jsx, MaC2EinreichenBlatt.jsx, MaC2Suche.jsx, maB3/Blatt.jsx, maDesign2/Blatt.jsx, NotificationBell.jsx sans lui. Branche m2/zero-pr-ma-f-03-1111@73f6f6dc42 (10/25 lignes en prod, idem au 39) |
+| 20261111T195413Z RENDU PR-ma-f-05 | MA : style ma-app.js | DÉJÀ EN PROD (1/1 ligne, src/styles/ma-app.js) |
+| 20261112T081917Z (P098-3) | Lohnabrechnungen : grouper par Mitarbeiter avec le NOM en titre et la recherche par nom (au lieu de l'identifiant) | PAS EN PROD ni au 39 : m2/zero-p098-3-lohn-gruppe-1111@a3f63c7349 ; src/modules/lohn/lohnabrechnungen.js et `lohnabrechnungenGruppen` absents de @86cba9abef et @536a7f2678 |
+| 20261113T095701Z (a2-plan-14) | FAUTE-14 doublons | PAS EN PROD (voir 0.j) |
+| v03, v04, v06, v14, v16, v18, parcours-020, rouges-p001-025, zero-pr-off-f-01/04, allumage-37, audit-dispo | bancs de preuve, rapports | aucun fichier src ni migration (git diff) : rien à monter |
 
 ### 0.c Premières lignes vérifiées
 
