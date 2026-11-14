@@ -4,7 +4,7 @@ Mis à jour : 14.11 08:56Z
 | fenêtre | item | état | branche@commit | besoin |
 |---|---|---|---|---|
 | M2.a2-durch | GF-04 (posé tel quel) PRÉPARÉ sur le candidat @e4e81dda84 : 0 conflit, 29/29 bancs gf38, App.jsx 8 l. + roles.js 2 l. ; F1 et P84 notés ; GF-22 sorti | EN COURS | m3/gf-profil-38-l6-1113-wip@97460a1211 | gel définitif → JETON App.jsx+roles.js ; nav37 |
-| M2.s-maplan37 | C1b (vu 10:14Z) : PREPA écrite ; GF-19 et GF-21 (41, clés AUS OK, hors fichiers RAPPELS de M4) ; GF-25 (42) BLOQUÉ ; GF-12 retrait accepté (preuve dans PREPA) ; GF-26 remis à C3a | EN COURS | — | commit du gel du 39 ; RENDU de GF-07 (C1a) avant GF-19 ; texte de l'ordre du 24.10 (M4) pour GF-25 |
+| M2.s-maplan37 | C1b (vu 10:16Z) : PREPA écrite ; GF-19 et GF-21 (41, clés AUS OK, hors fichiers RAPPELS de M4) ; GF-25 (42) BLOQUÉ ; GF-12 retrait accepté (preuve dans PREPA) ; GF-26 remis à C3a | EN COURS | — | commit du gel du 39 ; RENDU de GF-07 (C1a) avant GF-19 ; texte de l'ordre du 24.10 (M4) pour GF-25 |
 | M4.r-paie-39 | t39 AD-4 (porte du gel) : ABSENT du candidat @e4e81dda84, rien à retirer ; C2a PREPA faite | RENDU (AD-4 …fqar ; prépa C2a) | coord/bus-1111 travail/M4.r-paie-39/AD4-PREUVE.md | gel 39 définitif ; 5C-R1 de M4 ; décisions M4 ST-03/04, D1/D3–D6, GF-14, Hinweis B5 |
 | M2.s-wagons37b | lecture du plan, vérification des sources | EN COURS | — | commit du gel du 39 |
 | M2.chef-37 | C3a (10:02Z) : PREPA 10 items ; essai à sec sur gel candidat @e4e81dda84 : mêmes conflits (PN-01..05 : 3 fichiers ; R3 : supabase.js), PN-14 propre, PN-15 déjà au 39 | EN COURS | — | gel définitif du 39 ; jeton App.jsx 6 l. (PN-14) ; accord statistik pour PN-19 |
