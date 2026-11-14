@@ -31,3 +31,9 @@ INTERRUPTEUR : unterkunft:schreibrechte (AUS au départ)
 ÉCRAN À CONTRÔLER : Unterkunft → tous les onglets, bouton « Haus zuordnen »
 BANC : src/modules/unterkunft/__tests__/uk07-schreibrechte-bis-zu-den-reitern.test.jsx
 BRANCHE : m5/t41-c8-unterkunft-1114
+
+--------------------------------------------------------------------
+REVERIFIE LE 14.11.2026 a 17:25Z par M1.ba-18, CONTRE LE GEL FIGE
+fe28c08b14 (et non plus @cad00277cf, sur lequel ce numero avait ete pose) :
+  src/legacy/App.jsx l.6041 : ancienne ligne IDENTIQUE au mot pres -> OK
+Le numero vaut donc tel quel sur le gel fige.

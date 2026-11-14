@@ -33,3 +33,14 @@ nouvelle:
   "state:fahrgemeinschaft", "state:fahrgemeinschaft_vorschlaege", "state:fahrgemeinschaft_probleme", "state:unterkunft_probleme",   // 12.11.2026 — Unterkunft : le MA ne lit que ses signalements (20261113432590)
 
 Les deux lignes sont SANS EFFET tant que unterkunft:meldung_status est AUS.
+
+--------------------------------------------------------------------
+REVERIFIE LE 14.11.2026 a 17:25Z par M1.ba-18, CONTRE LE GEL FIGE
+fe28c08b14 (et non plus @cad00277cf, sur lequel ces numeros avaient ete
+poses) :
+  src/lib/backup.js  l.279 : ancienne ligne IDENTIQUE au mot pres  -> OK
+  src/lib/kvEigen.js l.38  : ancienne ligne IDENTIQUE au mot pres  -> OK
+  "state:unterkunft_probleme" n'est encore posee NI dans l'un NI dans
+  l'autre : les deux lignes sont toujours necessaires, et aucune n'a ete
+  posee deux fois.
+Les deux numeros valent donc tels quels sur le gel fige.
