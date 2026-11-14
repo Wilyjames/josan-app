@@ -126,7 +126,7 @@ export function chunkPlan({ startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, ma
     // PR-ma-l-04 : même raison d'ordre — la Hülle des écrans MA est fermée (ses dépendances y sont toutes) ; elle
     // passe AVANT geteilt-spaet, sinon geteilt-spaet la prendrait avec lui.
     { name: "geteilt-ma", test: (id) => plan.maGeteilt.has(id), priority: 12 },
-    { name: "geteilt-spaet", test: (id) => SRC.test(norm(id)) && !NM.test(id), priority: 10, minShareCount: 2 },
+    { name: "geteilt-spaet", test: (id) => SRC.test(norm(id)) && !NM.test(id), priority: 10, minShareCount: 2 },   { name: "demodata", test: (id) => /\/src\/lib\/demo\/[^/]+\.demodata\.js$/.test(norm(id)), priority: 5 },   // CHUNK-PLAN 39 (M2.chef-serveur-2, jeton M4 …rgkb) : les semis de démo en UN fichier (14 → 1), APRÈS geteilt-spaet : il ne prend que les restes
   ];
   return { plugin, gruppen, plan: () => plan };
 }
