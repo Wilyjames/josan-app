@@ -705,3 +705,6 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - 2 recalages de nombres (gs0-d2 300→303, m4-rejeu 562→565) → décision M4 (reco : DIAG, même branche).
 - Défaut en prod : ba04-8 (ausDurchfuehrungErledigen sans appelant) → M4 (item TROUS). Domaene « app » des Tankbelege → M4.
 - RAPPELS : liens à refaire sur le gel avec kontrollen.
+
+## 13:16Z — passe 13:14Z
+- Gel 2e374e8ba3 ; kontrollen @88723899cf en relecture SOCLE ; liens à refaire. 40 @e90755a8e5 contient le gel ; 41 @c75ff7fa67 et 42 @28dce0b061 = gel en squash, 24/31 fichiers identiques (manquent cb0202, e5aa, 2e37 et la tête du 40) → cascade ordonnée. m3/* : aucun push. Passe suivante 13:29Z (prompt corrigé : date -u seul, lire la sortie, puis écrire).
