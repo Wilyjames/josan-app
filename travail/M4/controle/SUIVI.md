@@ -588,3 +588,10 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - PERF H7 : OUI de M4, sous conditions. Banc rouge et fiches ; quatre yeux d'a2-droits sur rechte.js et eigene-unterweisungen.js ; verwaltung/repository.js l.531 en lignes T42/H7.txt (écrivain P43 au 41, E54).
 - .wis-kopf et « Mitglie-der » : NON REPRODUITS par nav37 (0 px). A11Y ne pose aucune ligne .wis-kopf. Énoncé sans source.
 - liens : à refaire sur bb2bd27e98 APRÈS les FAKTEN de DIAG (M4 12:39Z).
+
+## 12:41Z — 433615 : conditions 2 et 3 PROUVÉES
+- (2) Le banc a16-rest-spalten-ln-material est rouge sans 433615 (2/6 : LN écrit en plus belegt, roh et sid), et 6/6 avec. Commit f5859cd9a3, qui contient la migration et le banc.
+- (3) ORDRE-SQL-40-41-42.md l.46 « A16 bis | 433615 — JUSTE APRÈS 433610 » et l.52 « 433610 puis 433615 aussitôt » (lu).
+- Reste (1) : la relecture d'a2-droits.
+- sonder.verdienst_je_person : M4 a lu le journal en prod. Le droit a été donné par un compte administrator le 30.10, donc APRÈS la décision du 27.10. Question au propriétaire, rien n'est retiré sans sa réponse (inscrit dans TROUS ; un retrait irait avec le geste G n°54).
+- rollen : M4 le fusionne au gel après les quatre yeux de SOCLE. CTRL le prévient.
