@@ -18,3 +18,5 @@ Couloir : src/modules/unterkunft/**, src/modules/dokumentation/buecher/unterkunf
 | 42 « lit en mois clos » (UK-11) : retrait accepté, lit gardé + cloche | 42 | l4c-d3 @013b50b65a | voir UK-10 | unterkunft/repository.js (part d3), cascade verwaltung/repository.js +407, logic.js +88, VerwaltungBereich.jsx +17 (C9) | non | AUS | Datencenter › retirer un MA | décision prise (plan partie 4, l.559) ; la cascade Verwaltung est en C9 (M2.s-noms37) |
 
 Prêt à partir dès le gel : UK-01 (jeton backup.js à demander à M5 au gel ; SQL 432590 à remettre à M1.a3-sql).
+
+09:13Z — contrôle contre le candidat de gel origin/m4/train39-gel-1114 @e80fdb44ef (M5 …rla9, lecture seule) : mêmes résultats que contre le 39. UK-01 0 conflit (22 fichiers, +877) ; UK-06, UK-12, UK-13 : 1 conflit chacun dans le couloir ; UK-05, UK-07/08, UK-10 : conflits surtout hors couloir (je ne reprends que la part Unterkunft) ; UK-04 et ST-14 : 0. Pas de recalage : je règle les conflits moi-même, sur le gel définitif.
