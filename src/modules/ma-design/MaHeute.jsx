@@ -451,7 +451,7 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
   // Le Zusatz brut d'un Einsatz (Einweisung : art, zeit, ort, akteur) et les stammdaten (PSA par fonction).
   const zusatzFuer = useCallback((e) => (daten ? zusatzDerSchicht(daten, e) : null), [daten]);
   const quellen = { basis, me: q && q.me, name, sd: daten ? daten.stammdaten || null : null, zusatzFuer, verf: q && q.verf, psaq: q && q.psaq, anwesen: q && q.anwesen, heute, mappe: q && q.mappe, istSakra: q && q.istSakra,
-    jetzt: zeit, onTab: q && q.onTab, onSchicht: q && q.onSchicht, onProfil: q && q.onProfil, onAushaenge, basisGelesen, nurLesen: !!(q && q.nurLesen) };
+    jetzt: zeit, onTab: q && q.onTab, onSchicht: q && q.onSchicht, onProfil: q && q.onProfil, onAushaenge, onTeamGruppe: (q && q.onTeamGruppe) || null, basisGelesen, nurLesen: !!(q && q.nurLesen) };
   const A = useHeuteAufgaben(quellen);
   const { liste: alle, erledigt, gelesen } = V.aufgaben || A;
   // Jour libre (heute-frei.png, « Für dich » : 3 lignes) : ce qui a déjà SA carte sur l'écran n'est pas répété dans la
@@ -500,7 +500,10 @@ const zuWartetN = zurUnterschrift && zurUnterschrift.gemessen ? zurUnterschrift.
   const morgen = new Date(zeit); morgen.setDate(morgen.getDate() + 1);
   const naechsteWoche = !s0 && zeit.getDay() === 0;
   const wocheKarte = q ? <WocheKarte tage={V.woche || (naechsteWoche ? wocheMoSo(q.data, name, morgen).map((t) => ({ ...t, heute: false })) : wocheMoSo(q.data, name, zeit))}
-    kw={naechsteWoche ? (startKw(morgen) || kw) : kw} frei={!s0} onPlan={onPlan}
+    // ba-01 (11.11, parcours local 390 px, un mercredi libre) : « Ab morgen · KW 46 · 2 Schichten » avec lundi et mardi PASSÉS
+    // (« vorbei » au Plan) — le titre mentait. « Ab morgen » n'est vrai que lorsque la carte montre la semaine qui commence
+    // demain (dimanche libre) ; sinon elle montre la semaine en cours, passé compris : « Diese Woche ».
+    kw={naechsteWoche ? (startKw(morgen) || kw) : kw} frei={naechsteWoche} onPlan={onPlan}
     onTag={(t, s) => q.onSchicht && q.onSchicht({ ...s, weekTag: t.weekTag })} /> : null;
   const woche = wocheKarte;
   const abwBlatt = abwOffen && q && q.me && !nurLesen ? <Sheet titel={tt("Abweichung melden")} onZu={() => setAbwOffen(false)}>

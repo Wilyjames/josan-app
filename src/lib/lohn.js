@@ -1,4 +1,4 @@
-import { clean, gleicherName, parseHM, rund2 } from "./format.js"; import { einsatzWeltGeaendert } from "./einsatzWelt.js"; import { PAUSE_AUS_SCHICHTMODELL, schichtmodellPauseMin, schichtPausenTafel, zuschlagStundenOpt, satzFunktionAm } from "./lnOptimierung.js"; import { lnTag, lnOptAb } from "./lnAbgleich.js"; import { lohnEntscheidAn, LOHN_ENTSCHEIDE_SCHALTER } from "./lohnEntscheide1111.js";   // 09.11.2026 · LN-OPTIMIERUNG ③ ④ ⑤
+import { clean, gleicherName, parseHM, rund2 } from "./format.js"; import { einsatzWeltGeaendert } from "./einsatzWelt.js"; import { PAUSE_AUS_SCHICHTMODELL, schichtmodellPauseMin, schichtPausenTafel, zuschlagStundenOpt, satzFunktionAm } from "./lnOptimierung.js"; import { lnTag, lnOptAb } from "./lnAbgleich.js"; import { ohnePauseSchicht } from "./ohnePauseSchicht.js"; import { lohnEntscheidAn, LOHN_ENTSCHEIDE_SCHALTER } from "./lohnEntscheide1111.js";   // 09.11.2026 · LN-OPTIMIERUNG ③ ④ ⑤
 import { revDate, isoDay, minutenSeitBasis, berlinTag } from "./dates.js";
 import { ROLLEN_DEF } from "./roles.js";
 import { mitStandardStammdaten, ausgeschiedenerStamm } from "./stammdaten.js";
@@ -845,7 +845,7 @@ export function istEinsatz(e,istRec,datum){
     return{e:mitVersatz({...e,von,bis:clean(istRec.bis)||e.bis,net:abr.minuten},clean(istRec.von)?istTagVersatz(e.von,e.bis,von,clean(istRec.bis)||e.bis):0),ist:true,abrechnung:true};}
   if(e&&istRec&&istMarke(istRec)==="ok"&&istRec.von&&istRec.bis){
     const v=istTagVersatz(e.von,e.bis,istRec.von,istRec.bis);
-    const n=netMinutes(istRec.von,istRec.bis,tagPlus(datum||(e&&(e.date||e.datum))||null,v));   // R3.3 : la nuit du changement d heure se compte en minutes VECUES, comme le plan (woche.js) et le Vorschlag · ZF-01 : au jour VÉCU de l Ist
+    const n=netMinutes(istRec.von,istRec.bis,tagPlus(datum||(e&&(e.date||e.datum))||null,v),e&&e.uhrzeit);   // R3.3 : la nuit du changement d heure se compte en minutes VECUES, comme le plan (woche.js) et le Vorschlag · ZF-01 : au jour VÉCU de l Ist · hotfix 13.11 : la cellule du plan suit l Ist (poste « ohne Pause »)
     if(n>0)return{e:mitVersatz({...e,von:istRec.von,bis:istRec.bis,net:n},v),ist:true};}
   return{e,ist:false};}
 export const KONSTAT_PFLICHT_AB="2026-10-01"; export const KONSTAT_OFFEN={zaehlt:false,lohn:false,zuschl:false,fuel:false,pending:true,label:"Durchführung nicht konstatiert · Entscheidung offen"}; export function konstatOffen(e,istRec,date){const w=e&&(e.wirk||statusWirkung(e.status));if(!e||e.konstatOffen!==true||!w||!w.zuschl)return false;const d=regelStichtag(date);const t=d?isoDay(d):"";if(!t||t<KONSTAT_PFLICHT_AB||t>=berlinTag(new Date()))return false;return !istEinsatz(e,istRec).ist;}   // D2, 26.10.2026 — décision de Proprietaire : une Schicht PASSÉE (à partir du 01.10, dernier mois payé septembre), confirmée, sans constat de Durchführung NI pointage, n'est pas payée tant que ce n'est pas tranché ; un pointage suffit. Seules les Schichten marquées `konstatOffen` par `weekEinsaetze` (état de Durchführung chargé) sont jugées.
@@ -1478,7 +1478,7 @@ export function setSchichtmodellPausen(sd){SCHICHT_PAUSEN_SD=sd&&sd.schichtPause
 export function schichtmodellZustand(z){if(z===undefined)return[SCHICHT_PAUSEN_SD,PAUSE_MODELL_AB_SD,UHRZEIT_AB_SD];SCHICHT_PAUSEN_SD=z[0];PAUSE_MODELL_AB_SD=z[1];UHRZEIT_AB_SD=z[2];einsatzWeltGeaendert("schichtPausen",JSON.stringify(SCHICHT_PAUSEN_SD||null)+"|"+String(PAUSE_MODELL_AB_SD)+"|"+JSON.stringify(UHRZEIT_AB_SD||null));return z;}
 export const pauseSchichtmodellAb=()=>PAUSE_MODELL_AB_SD||lnOptAb(null,"pauseSchichtmodellAb");
 function pauseFuerSchicht(von,bis,brutto,datum,quelle){
-  if(PAUSE_AUS_SCHICHTMODELL&&datum!=null&&datum!==""){const t=lnTag(datum);
+  if(ohnePauseSchicht(quelle))return 0;   /* hotfix 13.11 (propriétaire) : poste marqué « P0 / ohne Pause » + lohn:ohne_pause_schicht AN → aucune pause (lnOptimierung.js) */ if(PAUSE_AUS_SCHICHTMODELL&&datum!=null&&datum!==""){const t=lnTag(datum);
     if(t&&t>=pauseSchichtmodellAb()){const p=schichtmodellPauseMin(von,bis,{quelle,tafel:SCHICHT_PAUSEN_SD||null});if(p!=null&&p>=0&&p<brutto)return p;}}
   return pauseMinFor(brutto,datum);}
 // ============================================================

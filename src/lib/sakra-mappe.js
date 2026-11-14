@@ -187,7 +187,7 @@ export function kontakteDerSchicht(e, zusatz) {
     if (!k) continue;
     const art = txt(k.art);
     aus.push({ name: txt(k.name), art, label: KONTAKT_LABEL[art] || art,
-      telefon: txt(k.telefon), quelle: "zusatz" });
+      telefon: txt(k.tel || k.telefon), quelle: "zusatz" });   // 13.11 · A3-lib-12 : le Zusatz range le numéro sous `tel` (zusatz.js:297)
   }
   if (!zusatz && !ap) return nichtGemessen();
   return { gemessen: true, liste: aus };

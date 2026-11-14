@@ -25,7 +25,7 @@ import { torWache } from "../../lib/torwache.js"; import { ablaufBestandLesen, a
 import { queryClient } from "../../data/queryClient.js";
 // 28.09.2026 (F3) : le levier de lecture d'équipe, celui que System-Health pose.
 import { backendFuer } from "../../data/backendFlag.js";   import { d5EinSchreiber, d5SchreibZeile } from "../../lib/umzug/d5Zeilen.js";   // K1-UMZUG-D5 : dokument_typen hat EINE Hand (Spiegel/Tür), sobald schreib_zeile.verwaltung an ist — même ligne (fichier cité par numéro)
-import { herkunftFelder } from "../../lib/herkunft.js"; import { pruefungNachAenderungAn } from "./pruefungNachAenderung.js"; import { medizinVerdeckt } from "./medizinUrteil.js"; import { urlaubSaisieFestAn, anspruchStempel } from "./urlaubSaisieFest.js";   // DROITS-FUITES B2 tour 2
+import { herkunftFelder } from "../../lib/herkunft.js"; import { medizinVerdeckt } from "./medizinUrteil.js"; import { ersterPassage, gesteFertig } from "./zweiSchluesselRejeu.js"; import { schulungZwischenMonate } from "./schulungMonatZu.js"; import { av02BestandsschutzErneuerungAn, ERNEUERT_FELD } from "./bestandsschutzErneuerung.js"; import { uebertragJahrFeld } from "./uebertragJahr.js"; import { pruefungNachAenderungAn } from "./pruefungNachAenderung.js"; import { urlaubSaisieFestAn, anspruchStempel } from "./urlaubSaisieFest.js";   // AD-2 : le report garde son année · AV-02 : la marque du renouvellement sans contrôle (interrupteur AUS) · AV-17 : les mois traversés (interrupteur AUS) · DROITS-FUITES B2 tour 2 · AV-03/04/05 : la première lecture d'un geste à deux clés (fichier NEUF, même ligne)
 import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js"; import { befaehigungsFelder } from "../../lib/befaehigungen.js";
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js";
@@ -215,7 +215,7 @@ import {
   // 11.09.2026 (pupitre) — le semis v3 dérive les exemplaires par fonction du
   // Prüfungsschein générique : il lit les fonctions d'un homme et leur clef.
   funktionenVon, funktionsSchluessel,
-  jahresUebergang } from "./logic.js";
+  jahresUebergang, uebertragVerfaelltAm } from "./logic.js";
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
 import { notificationsRepository } from "../notifications/repository.js";
 // 03.09.2026 — la cascade du retrait appelle la porte du voisin, elle ne
@@ -834,7 +834,7 @@ const kv = {
     // au-dessus), et ici c'est le document qui bouge sous la vérification.
     // Une pièce changée repart donc à « noch nicht kontrolliert », ce qui
     // BLOQUE la planification jusqu'au contrôle — exactement l'effet voulu.
-    const altAkte = (alt && A.dokumente && A.dokumente[alt.id]) || null;
+    const altAkte = ersterPassage(dok, () => (alt && A.dokumente && A.dokumente[alt.id]) || null);   // AV-03 : au rejeu après Kollision, l'Akte porte déjà le fichier neuf — on juge sur l'Akte du premier passage
     const dateiGewechselt = !!alt
       && (sensibel.dateiId || null) !== ((altAkte && altAkte.dateiId) || null);
     const ablaufGewechselt = !!alt && (felder.ablaufAm || null) !== (alt.ablaufAm || null);
@@ -844,7 +844,7 @@ const kv = {
       ? { ...ohneSensibles(alt), ...felder, ...(pruefungOeffentlich ? { pruefung: pruefungOeffentlich } : {}) }
       : { id: dok.id || (clientRequestId ? `dok-${clientRequestId}` : uid()), ...felder,   /* PR-verw-c-07 : un rejeu après collision réécrit la MÊME entrée d'Akte */ ...(pruefungOeffentlich ? { pruefung: pruefungOeffentlich } : {}),
           clientRequestId, deletedAt: null, createdAt: new Date().toISOString() };
-    if (pruefungVerfaellt) delete neu.pruefung;   if (pruefungNachAenderungAn()) { if (pruefungVerfaellt) neu.pruefungOffenSeit = new Date().toISOString(); else if (neu.pruefung) delete neu.pruefungOffenSeit; }   // p046 ① (12.11.2026, interrupteur AUS) : la pièce changée ne retombe pas dans le Bestandsschutz (logic.js dokumentPruefung)
+    if (pruefungVerfaellt) { delete neu.pruefung; if (av02BestandsschutzErneuerungAn()) neu[ERNEUERT_FELD] = new Date().toISOString(); }   if (pruefungNachAenderungAn()) { if (pruefungVerfaellt) neu.pruefungOffenSeit = new Date().toISOString(); else if (neu.pruefung) delete neu.pruefungOffenSeit; }   // p046 ① (12.11.2026, interrupteur AUS) : la pièce changée ne retombe pas dans le Bestandsschutz (logic.js dokumentPruefung)   // AV-02 : sous EIN, le renouvellement sans contrôle se MARQUE, et le Bestandsschutz ne le couvre plus (AUS : rien n'est écrit de plus)
     await sSet(PERSONALAKTE_KEY, { ...A, dokumente: { ...A.dokumente,
       [neu.id]: { ...(A.dokumente[neu.id] || {}), ...sensibel,
         ...(pruefung ? { pruefungNotiz: pruefung.notiz } : {}),
@@ -872,7 +872,7 @@ const kv = {
       details: { mitarbeiterId: neu.mitarbeiterId, ...(heikel ? { medizinisch: true } : { typId: neu.typId }),
         fname: heikel ? null : sensibel.fname,
         ...(heikel ? { datei: sensibel.fname ? "vorhanden" : "keine" } : {}) } });
-    return { ...neu, ...sensibel, ...(pruefung ? { pruefung } : {}) };
+    return gesteFertig(dok, { ...neu, ...sensibel, ...(pruefung ? { pruefung } : {}) });
   },
 
   // ------------------------------------------------------------
@@ -965,7 +965,7 @@ const kv = {
   //     même pièce ne trouve plus rien à détruire (« Dokument nicht gefunden »),
   //     donc il ne peut pas emporter la voisine.
   // ------------------------------------------------------------
-  async dokumentEndgueltigLoeschen({ id, grund, akteur, drole } = {}) {
+  async dokumentEndgueltigLoeschen(ruf = {}) { const { id, grund, akteur, drole } = ruf;   // AV-04 : `ruf` garde la première lecture de l'Akte d'un rejeu à l'autre
     rueckwegRolleWache(drole);
     const g = rueckwegGrundWache(grund);
     const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
@@ -981,8 +981,8 @@ const kv = {
     // contrôle. C'est là que vivait `g25-frei-2025.pdf` (n°403).
     const A = await h3AkteFuerGeste();   // H3 · tour 2 (relecture) : une Personalakte lue en ÉCHEC n'est pas une Akte vide — le geste est refusé, rien n'est écrit (verwaltung/sichereLesung.js)
     const dokumente = { ...(A.dokumente || {}) };
-    const sensibelWeg = !!dokumente[id];
-    const dateiId = clean((dokumente[id] || {}).dateiId) || null;
+    const ersteAkte = ersterPassage(ruf, () => dokumente[id] || null);   // AV-04 (RGPD art. 17) : au rejeu après Kollision, l'entrée d'Akte est déjà partie — on juge sur celle du premier passage, et le binaire est détruit
+    const sensibelWeg = !!ersteAkte; const dateiId = clean((ersteAkte || {}).dateiId) || null;
     delete dokumente[id];
     await sSet(PERSONALAKTE_KEY, { ...A, dokumente });
     await sSet(VERWALTUNG_KEY, { ...S,
@@ -1017,9 +1017,9 @@ const kv = {
       titel: tt("Dokument endgültig gelöscht"), text: g,
       ziel: { view: "dokumente" } });
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
-    return { id, endgueltig: true, dateiEntfernt: sensibelWeg,
+    return gesteFertig(ruf, { id, endgueltig: true, dateiEntfernt: sensibelWeg,
       binaerEntfernt: !!(dateiWeg && dateiWeg.datei),
-      indexzeileEntfernt: !!(dateiWeg && dateiWeg.zeile) };
+      indexzeileEntfernt: !!(dateiWeg && dateiWeg.zeile) });
   },
 
   // ------------------------------------------------------------
@@ -1273,7 +1273,7 @@ const kv = {
   /** Bloc 9 (mission 48) : le CONTRÔLE d'un document — « personne ayant
    *  vérifié ; date de vérification ». status : geprueft | unklar | ungueltig.
    *  unklar/ungueltig exigent un motif ; tout est tracé au Verlauf central. */
-  async dokumentPruefen({ id, status, akteur, notiz }) {
+  async dokumentPruefen(ruf) { const { id, status, akteur, notiz } = ruf;   // AV-05 : `ruf` garde la première lecture de l'Akte d'un rejeu à l'autre
     if (!["geprueft", "unklar", "ungueltig"].includes(status))
       throw new Error("Unbekannter Prüf-Status");
     if (status !== "geprueft" && !clean(notiz))
@@ -1291,9 +1291,9 @@ const kv = {
     // heure de controle, pas de seconde ligne au Verlauf, pas de seconde
     // cloche chez le porteur. Un statut DIFFERENT ou une note changee reste
     // une vraie decision et passe.
-    if (alt.pruefung && alt.pruefung.status === status
-      && ((A.dokumente[id] || {}).pruefungNotiz || null) === pruefungNotiz)
-      return alt.pruefung;
+    const notizVorher = (ersterPassage(ruf, () => A.dokumente[id] || {}).pruefungNotiz || null);   // AV-05 : au rejeu après Kollision, l'Akte porte déjà la note neuve — le double clic se juge sur la note du premier passage
+    if (alt.pruefung && alt.pruefung.status === status && notizVorher === pruefungNotiz)
+      return gesteFertig(ruf, alt.pruefung);
     await sSet(PERSONALAKTE_KEY, { ...A, dokumente: { ...A.dokumente, [id]: { ...(A.dokumente[id] || {}), pruefungNotiz } } });
     await sSet(VERWALTUNG_KEY, { ...S,
       maDokumente: S.maDokumente.map((d) => (d.id === id ? { ...ohneSensibles(d), pruefung } : d)) });
@@ -1314,7 +1314,7 @@ const kv = {
       grund: clean(notiz) || null, ref: { dokumentId: id, typId: alt.typId, mitarbeiterId: alt.mitarbeiterId },
       dateien: alt.dateiId ? [alt.dateiId] : null });
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
-    return pruefung;
+    return gesteFertig(ruf, pruefung);
   },
 
   // ============================================================
@@ -1866,13 +1866,13 @@ const kv = {
     // avec — une période qu'on allonge jusque dans un mois clos y pose des
     // journées non planifiables et des heures de paie.
     if (alt) {
-      await monatsWache(alt.von || alt.datum);
+      await monatsWache(alt.von || alt.datum); for (const m of schulungZwischenMonate(alt.von || alt.datum, alt.bis || alt.bisDatum)) await monatsWache(m);   // AV-17 (interrupteur verwaltung:av17_schulung_monat_zu, AUS = rien) : les mois au MILIEU de l'ancienne période
       const altBis = alt.bis || alt.bisDatum;
       if (altBis && String(altBis).slice(0, 7) !== String(alt.von || alt.datum || "").slice(0, 7))
         await monatsWache(altBis);
     }
     if (felder.bis && String(felder.bis).slice(0, 7) !== String(felder.von || "").slice(0, 7))
-      await monatsWache(felder.bis);
+      { await monatsWache(felder.bis); for (const m of schulungZwischenMonate(felder.von, felder.bis)) await monatsWache(m); }   // AV-17 : et ceux au MILIEU de la nouvelle (28.09 → 02.11 traverse octobre) — AUS : la liste est vide
     const neu = alt ? { ...alt, ...felder } : { id: s.id || uid(), ...felder, clientRequestId: schulRuf, createdAt: new Date().toISOString() };
     await sSet(VERWALTUNG_KEY, {
       ...S,
@@ -2112,7 +2112,7 @@ const kv = {
       genommen: ueb.uebernommen
         ? ueb.konto.genommen
         : feld("genommen", bisher.genommen),
-      uebertrag: feld("uebertrag", bisher.uebertrag),
+      uebertrag: feld("uebertrag", bisher.uebertrag), ...uebertragJahrFeld(bisher, ueb, feld("uebertrag", bisher.uebertrag)),   // AD-2 : la marque d'année du report suit la bascule, et tombe sur une saisie neuve
       jahr: zielJahr,
       ...herkunftFelder(wer), ...(urlaubSaisieFestAn() ? anspruchStempel(bisher.anspruch, anspruchStandard ? "" : feld("anspruch", bisher.anspruch)) : {}),   // fix congés ③ (EIN) : la date de la saisie du droit
     };
@@ -2530,8 +2530,8 @@ const kv = {
   //  ce sont des JOURS DE CONGÉ, donc de l'argent, sur tous les comptes à la
   //  fois. La marque se retire donc, nommément, par un rôle habilité, avec un
   //  motif ; l'annulation ne s'efface pas non plus — la trace garde les deux.
-  //  Le verrou du mois porte sur MARS de l'année suivante, le mois où la
-  //  déchéance a été bookée (30.03) et dont la paie a pu déjà en tenir compte.
+  //  Le verrou du mois porte sur le mois où la déchéance a eu lieu (AD-3, 11.11 :
+  //  le 01.04 de l'année `jahr`, et non plus mars de l'année suivante) — sa paie a pu en tenir compte.
   // ------------------------------------------------------------
   async uebertragVerfallAufheben({ jahr, grund, akteur, drole } = {}) {
     rueckwegRolleWache(drole);
@@ -2540,7 +2540,7 @@ const kv = {
     const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
     const marken = S.uebertragVerfallGebucht || {};
     if (!marken[j]) throw new Error("Für dieses Jahr ist kein Verfall gebucht");
-    await monatsWache(`${j + 1}-03-30`);
+    await monatsWache(uebertragVerfaelltAm(j));   // AD-3 (décision du propriétaire 11.11, suite d'AD-2) : la marque `j` est celle des reports morts le 01.04 de l'année `j` (l'écran envoie l'année de l'échéance) — le verrou porte sur CE mois, plus sur mars de l'année suivante (décalé d'un an)
     const vorher = marken[j];
     const rest = { ...marken };
     delete rest[j];
@@ -2637,7 +2637,7 @@ const kv = {
     // 09.10.2026 : l'avis dont le document a changé de date (ou a disparu) part
     // de la cloche, chez le bureau et chez le porteur. Sans cela, un Schein
     // prolongé gardait « bis <ancienne date> » à la cloche pour toujours.
-    const veraltet = veralteteAblaufMeldungen(schonDa, S.maDokumente, { unbekanntBleibt: medizinVerdeckt() });   // B2 tour 2 : pièce invisible = état inconnu, la cloche reste
+    const lesungSicher = h3SicherGelesen(VERWALTUNG_KEY); if (!lesungSicher) gestolpert = true; const veraltet = lesungSicher && S.maDokumente.length > 0 ? veralteteAblaufMeldungen(schonDa, S.maDokumente, { unbekanntBleibt: medizinVerdeckt() }) : [];   // B2 tour 2 : pièce invisible = état inconnu, la cloche reste · AV-07 : un registre lu en ÉCHEC (ou vide : hors équipe, c'est le seul signe d'une lecture tombée) n'est pas « toutes les pièces ont disparu » — aucune cloche n'est retirée, et une lecture non sûre laisse la passe à rejouer
     // `zurueckziehenAlle` prend au plus 50 identifiants par appel : on découpe.
     const inPaketen = async (ids, was) => {
       for (let i = 0; i < ids.length; i += 50) {
@@ -2664,7 +2664,7 @@ const kv = {
         {
           lot.push({ an: "dispo:verwaltung", typ: "dokument_ablauf",
             prioritaet: weg ? "hoch" : "wichtig", id,
-            titel: weg ? tt("Dokument ABGELAUFEN") : tt("Dokument läuft ab"),
+            titel: weg ? "Dokument ABGELAUFEN" : "Dokument läuft ab", textTeile: [{ v: d.maName || "" }, ...(d.maFehlt ? [{ v: "(" }, { t: "nicht mehr vorhanden" }, { v: ")" }] : []), { v: "·" }, { v: d.typName || "" }, { v: "—" }, ...(weg ? [{ t: "seit" }, { v: d.ablaufAm ? berlinDatum(d.ablaufAm) : "?" }, { t: "abgelaufen" }, { v: "—" }, { t: "nicht mehr planbar" }] : [{ t: "bis" }, { v: d.ablaufAm ? berlinDatum(d.ablaufAm) : "?" }])],   // RETEST l.261 (M1.ba-06, 11.11.2026) : titre allemand de source + textTeile traduits chez le LECTEUR (n°163, S22) — `tt` chez l'écrivain figeait la cloche du bureau dans sa langue ; `text` reste la retombée plate (push)
             text: weg
               ? `${wer} · ${d.typName || ""} — ${tt("seit")} ${d.ablaufAm ? berlinDatum(d.ablaufAm) : "?"} ${tt("abgelaufen")} — ${tt("nicht mehr planbar")}`
               : `${wer} · ${d.typName || ""} — ${tt("bis")} ${d.ablaufAm ? berlinDatum(d.ablaufAm) : "?"}`,   // r29c-04 (11.11.2026) : TT.MM.JJJJ comme chez le porteur (S22) ; l'id garde l'ISO, aucun palier ne resonne
@@ -3315,7 +3315,7 @@ const kv = {
     // payer, et `psaUnterMindest` croyait le minimum couvert par une
     // marchandise fantôme. Décision de Proprietaire : bug franc — la suppression
     // défait AUSSI le stock, exactement les deux gestes de la livraison.
-    const geliefert = b && b.status === "geliefert" && b.artikelId;
+    const geliefert = b && b.status === "geliefert" && b.artikelId; const bestandVor = geliefert ? (+((S.psaArtikel.find((a) => a.id === b.artikelId) || {}).bestand) || 0) : 0; const zurueck = geliefert ? bestandVor - Math.max(0, bestandVor - (+b.menge || 0)) : 0;   // AV-14 : on note ce qui est VRAIMENT sorti du stock (le plancher à 0 en garde une part), pas la menge entière — sinon le retour crée un stock fantôme
     const psaArtikel = geliefert
       ? S.psaArtikel.map((a) => (a.id === b.artikelId
         ? { ...a, bestand: Math.max(0, (+a.bestand || 0) - (+b.menge || 0)), rev: (+a.rev || 0) + 1 } : a))
@@ -3340,14 +3340,14 @@ const kv = {
         ? [...korb.filter((x) => x && x.id !== id),
           { ...b, geloescht: true, deletedAt: new Date().toISOString(),
             geloeschtVon: akteur || null, geloeschtGrund: g,
-            bestandZurueckgenommen: geliefert ? (+b.menge || 0) : 0,
+            bestandZurueckgenommen: zurueck,
             kostenVorher }]
         : korb,
     });
     await spure({ aktion: "psa_bestellung_geloescht", akteur: akteur || null, ref: id,
       vorher: b ? b.artikelName : null, nachher: null, grund: g,
       details: b ? { artikelName: b.artikelName, menge: b.menge, betrag: b.betrag, status: b.status,
-        kostenId: b.kostenId || null, bestandZurueck: geliefert ? (+b.menge || 0) : 0,
+        kostenId: b.kostenId || null, bestandZurueck: zurueck,
         papierkorb: true } : null });
     return { id };
   },

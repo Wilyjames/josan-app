@@ -28,6 +28,8 @@ import { unterkunftFehler, deckt, tagVorher, kapazitaetsBilanz,
   bettKonflikte, bettWarnungText,
   // 05.09.2026 · S53 — la même tête dans DEUX maisons les mêmes nuits.
   hausKonflikte, hausWarnungText,
+  // PR-dispo-c-09 (r28) : la maison pleine et le même homme deux fois.
+  platzBelegung, platzWarnungText, selbeKopf, zeitraumUeberlappt,
   // 05.09.2026 · S98 — la relance 168 h : la règle vit dans logic.js, cette
   // porte ne fait que l'appliquer et sonner.
   nachfassLage, nachfassFaelligAm, NACHFASS_STUNDEN, vertragStornoFehler, vertragStorniert, VERTRAG_STORNIERT, zuordnungDoppel, vertraegeImZeitraum, monatsEnde } from "./logic.js";
@@ -341,9 +343,15 @@ const _roh = {
     if (schon) {
       const kSchon = bettKonflikte(u, schon, { ausser: schon.id });
       const hSchon = hausKonflikte(alt, schon, { ausserHaus: id, ausser: schon.id });
+      const pSchon = platzBelegung(u, schon, { ausser: schon.id });
       return { ...schon, bettKonflikte: kSchon, bettWarnung: bettWarnungText(schon.bett, kSchon),
-        hausKonflikte: hSchon, hausWarnung: hausWarnungText(hSchon), doppelt: true };
+        hausKonflikte: hSchon, hausWarnung: hausWarnungText(hSchon), platzBelegt: pSchon, platzWarnung: platzWarnungText(u, pSchon),
+        selbstWarnung: (u.belegungen || []).some((x) => x && x.id !== schon.id && selbeKopf(x, schon) && zeitraumUeberlappt(x.von, x.bis, schon.von, schon.bis)) ? "Wohnt in diesem Zeitraum schon hier." : "", doppelt: true };
     }
+    // PR-dispo-c-09 (r28, 11.11) : LE MÊME HOMME DEUX FOIS DANS LA MÊME MAISON, les mêmes nuits. TRANCHÉ :
+    // ALERTE, pas refus — règle 15 (Proprietaire, 04.09, « alerte, jamais blocage ») et la décision déjà jugée
+    // au banc S53 ⑥b (« c'est le LIT qui parle alors ») ; ce qui manquait était LE MOT : il remonte avec le séjour.
+    const selbstHier = (u.belegungen || []).filter((x) => x && selbeKopf(x, { maId, name }) && zeitraumUeberlappt(x.von, x.bis, von, bis));
     await monateSperrePruefenMit({ stand: () => abschlussRepository.list(), einzeln: monatSperrePruefen }, anlegenMonate({ von, bis }), "Belegung anlegen", ZEITRAUM_RAT); const b = { id: rid(), clientRequestId: ruf, maId: maId || null, name: name || "", // TRAIN 5 · DÉCISION DÉLÉGUÉE : un mois clos l'est pour TOUTES les portes — une période qui le touche est refusée, nommée, avec quoi faire ; APRÈS le rejeu (un non-geste ne se demande pas)   // S-CHANTIER uk-06 (12.11, M1.ba-13) : le verrou de TOUTE la période se lit UNE fois (monateSperrePruefen, fin de fichier) — même ordre, même refus
       von, bis, bett: clean(bett) || "" };
     // ============================================================
@@ -362,6 +370,7 @@ const _roh = {
     // 05.09.2026 · S53 — et la MÊME question une maison plus loin : cette
     // tête dort-elle déjà ailleurs ces nuits-là ? Deux loyers pour un corps.
     const hausK = hausKonflikte(alt, b, { ausserHaus: id });
+    const platzBelegt = platzBelegung(u, b);   // PR-dispo-c-09 : la capacité, lue AVANT d'écrire (dans la fonction rejouée par sSeriell : vaut pour la course)
     const neu = { ...u, belegungen: [...(u.belegungen || []), b] };
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "belegt", akteur, ref: id,
@@ -438,7 +447,11 @@ const _roh = {
     // ============================================================
     return { ...b, bettKonflikte: konflikte, bettWarnung: warnung,
       // S53 : le double loyer remonte AVEC le séjour, comme le double lit.
-      hausKonflikte: hausK, hausWarnung: hausWarnung };
+      hausKonflikte: hausK, hausWarnung: hausWarnung,
+      // PR-dispo-c-09 : la maison pleine remonte AVEC le séjour, règle 15 (alerte, jamais blocage).
+      platzBelegt, platzWarnung: platzWarnungText(u, platzBelegt),
+      selbstHier: selbstHier.map((x) => ({ id: x.id, von: x.von, bis: x.bis || "" })),
+      selbstWarnung: selbstHier.length ? "Wohnt in diesem Zeitraum schon hier." : "" };
   },
 
   /** EINSTELLEN une période (Wortlaut 45) : von/bis/nom modifiables après
@@ -692,6 +705,9 @@ const _roh = {
     // donc de la vacance, donc des euros repartis a la Statistik. Meme
     // question, meme message, meme autorite que l'autre porte.
     if (ende < tagVon(b)) throw new Error("Ende liegt vor dem Beginn.");
+    // PR-dispo-c-11 (r28, 11.11) : le séjour est DÉJÀ terminé à cette date (second appui, rejeu) — rien à
+    // réécrire, aucune seconde ligne « freigegeben ». Avant le verrou du mois : un non-geste ne se demande pas.
+    if (clean(b.bis).slice(0, 10) === ende) return true;
     // 18.10.2026 · train 4, colonne PRÜFSTAND (BEFUNDE-M4 « freigeben (Auszug)
     // écrit le bis d'un séjour dans un mois CLOS sans refus », réparation
     // ordonnée par Proprietaire) — LA PORTE DE SORTIE DEMANDE LE MOIS, comme sa
@@ -1275,7 +1291,12 @@ const _zuordnungen = {
     // Q24 (02.09.2026, agents) — même règle qu'à la création : la somme des
     // parts manuelles de la maison doit faire 100 %, sinon rien ne s'écrit.
     const anteilFehler = anteilSummeFehler(alt, nz);
-    if (anteilFehler) throw new Error(anteilFehler); for (const m of belegungPatchMonate({ alt: z, neu: nz, patch })) await monatSperrePruefen(m, "Zuordnung ändern"); // VERROU ABSENT 23.10 : ce crayon deplace des nuits donc la cle de repartition du loyer, et ne demandait AUCUN mois — alors que son voisin belegungAendern (l.460) le demande depuis le train 4. Meme geste, meme calcul
+    if (anteilFehler) throw new Error(anteilFehler);
+    // AUDIT 1111 · aup-uk-05 (M1.ba-06) : la garde de `anlegen` (AUD-D12-002) vaut aussi pour le crayon —
+    // une ligne qui devient la copie d'une autre sortirait des comptes (zuordnungenOhneDoppel).
+    { const g = zuordnungDoppel(alt.map((x) => (x.id === id ? nz : x))).find((d) => d.doppel === nz || d.original === nz);
+      if (g) { const o = g.doppel === nz ? g.original : g.doppel; throw new Error(`Diese Zuordnung besteht bereits (${o.baustelle || "—"}, ${o.von} → ${o.bis || "offen"}, ${+o.geplant || 0} geplant) — bitte die bestehende ändern.`); } }
+    for (const m of belegungPatchMonate({ alt: z, neu: nz, patch })) await monatSperrePruefen(m, "Zuordnung ändern"); // VERROU ABSENT 23.10 : ce crayon deplace des nuits donc la cle de repartition du loyer, et ne demandait AUCUN mois — alors que son voisin belegungAendern (l.460) le demande depuis le train 4. Meme geste, meme calcul
     const neu = alt.map((x) => (x.id === id ? nz : x));
     await sSet(UNTERKUNFT_ZUORDNUNG_KEY, { zuordnungen: neu });
     await logEreignis({ domaene: "unterkunft", aktion: "zuordnung_geaendert", akteur, ref: id,
@@ -1293,7 +1314,9 @@ const _zuordnungen = {
     const alt = await _zuordnungen.liste();
     const z = alt.find((x) => x.id === id);
     if (!z) throw new Error("Zuordnung nicht gefunden.");
-    const ende = bis || heuteIso();
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");   // AUDIT 1111 · aup-uk-07 (VT #111) : comme wiederOeffnen et l'écran
+    // AUDIT 1111 · aup-uk-04 : clore une ligne DÉJÀ expirée ne la prolonge pas jusqu'à aujourd'hui.
+    const ende = !z.beendet && clean(z.status) !== "Beendet" && z.bis && String(z.bis).slice(0, 10) < (bis || heuteIso()) ? String(z.bis).slice(0, 10) : (bis || heuteIso());   // (une ligne déjà Beendet dont on corrige la date reste un acte neuf : w6 ③)
     // 05.11.2026 (W6, sonde LAUF 4 du 10.12) — LE REJEU NE MANGE PLUS LE TERME D'AVANT : une Zuordnung déjà close à cette date est rendue telle quelle (même règle que `_vertraege.beenden`, Gate Sweep ①).
     if (z.beendet && clean(z.bis) === ende) return z;
     // 03.09.2026, agents (R13 · A5 / T-integrite) — meme asymetrie que
@@ -1541,7 +1564,9 @@ const _vertraege = {
     const v = alt.find((x) => x.id === id);
     if (!v) throw new Error("Vertrag nicht gefunden.");
     if (vertragStorniert(v)) throw new Error("Ein stornierter Vertrag wird nicht beendet.");
-    const ende = bis || heuteIso();
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");   // AUDIT 1111 · aup-uk-07 (VT #111) : comme wiederOeffnen et l'écran
+    // AUDIT 1111 · aup-uk-04 : clore un bail DÉJÀ expiré ne le prolonge pas (un mois de loyer naissait).
+    const ende = !v.beendet && clean(v.status) !== "Beendet" && v.bis && String(v.bis).slice(0, 10) < (bis || heuteIso()) ? String(v.bis).slice(0, 10) : (bis || heuteIso());   // (une ligne déjà Beendet dont on corrige la date reste un acte neuf : w6 ③)
     // 03.09.2026, agents (R13 · A5 / T-integrite) — la troisieme porte de la
     // meme famille. `vertragFehler` refuse une fin avant le debut ; `beenden`
     // ne le demandait pas. Or le TERME fait autorite sur le MONTANT depuis le

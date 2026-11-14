@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-13T23:11:10.576Z",
+ "erzeugtAm": "2026-11-14T01:59:58.003Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -24,20 +24,20 @@
   ]
  },
  "summe": {
-  "liens": 5285,
+  "liens": 5275,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 7980,
   "gestesPorteurs": 5946,
-  "liensOuverts": 5277,
-  "liensFermes": 957,
-  "liensSansGeste": 8,
-  "portesSansGeste": 1,
-  "portesEcriture": 598,
+  "liensOuverts": 5275,
+  "liensFermes": 955,
+  "liensSansGeste": 0,
+  "portesSansGeste": 0,
+  "portesEcriture": 596,
   "chaines": 17,
   "portesCiteesInconnues": 53,
   "lectures": 14002,
-  "ancresIntrouvables": 217
+  "ancresIntrouvables": 216
  },
  "parJour": {
   "2026-11-26": {
@@ -14330,7 +14330,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -14746,7 +14745,6 @@
     "abschlussRepository.oeffnen>tabelle:role_permissions",
     "abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
     "abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-    "abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
     "abwesenheitTor.erfassen>kv:state:antraege",
     "abwesenheitTor.erfassen>kv:state:eventlog",
     "abwesenheitTor.erfassen>lokal:verlauf:offen",
@@ -21415,7 +21413,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -22146,7 +22143,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -24415,7 +24411,6 @@
     "abschlussRepository.oeffnen>tabelle:role_permissions",
     "abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
     "abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-    "abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
     "abwesenheitTor.erfassen>kv:state:antraege",
     "abwesenheitTor.erfassen>kv:state:eventlog",
     "abwesenheitTor.erfassen>lokal:verlauf:offen",
@@ -41383,6 +41378,7 @@
      "akteur": "fuhrpark",
      "deckt": [
       "lien:fuhrparkRepository.speichern>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
       "lien:fuhrparkRepository.speichern>tabelle:fahrzeuge"
      ]
     },
@@ -41909,6 +41905,7 @@
      "akteur": "gf",
      "deckt": [
       "lien:fuhrparkRepository.speichern>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
       "lien:fuhrparkRepository.speichern>tabelle:fahrzeuge"
      ]
     },
@@ -42284,7 +42281,6 @@
       "lien:lohnKlaerungRepository.fallVerwerfen>kv:state:lohnklaerung",
       "lien:lohnKlaerungRepository.fallVerwerfen>kv:state:notifv2",
       "lien:lohnKlaerungRepository.fallVerwerfen>lokal:josan.glocke.warteschlange",
-      "lien:lohnKlaerungRepository.fallVerwerfen>lokal:v2:schalter_gemerkt",
       "lien:lohnKlaerungRepository.fallVerwerfen>lokal:verlauf:offen",
       "lien:lohnKlaerungRepository.fallVerwerfen>tabelle:app_state",
       "lien:lohnKlaerungRepository.fallVerwerfen>tabelle:kv_dateien_stand",
@@ -42339,7 +42335,6 @@
       "lien:lohnKlaerungRepository.freigeben>kv:state:lohnklaerung",
       "lien:lohnKlaerungRepository.freigeben>kv:state:notifv2",
       "lien:lohnKlaerungRepository.freigeben>lokal:josan.glocke.warteschlange",
-      "lien:lohnKlaerungRepository.freigeben>lokal:v2:schalter_gemerkt",
       "lien:lohnKlaerungRepository.freigeben>lokal:verlauf:offen",
       "lien:lohnKlaerungRepository.freigeben>tabelle:app_state",
       "lien:lohnKlaerungRepository.freigeben>tabelle:kv_dateien_stand",
@@ -43375,7 +43370,6 @@
       "lien:lohnKlaerungRepository.fallVerwerfen>kv:state:lohnklaerung",
       "lien:lohnKlaerungRepository.fallVerwerfen>kv:state:notifv2",
       "lien:lohnKlaerungRepository.fallVerwerfen>lokal:josan.glocke.warteschlange",
-      "lien:lohnKlaerungRepository.fallVerwerfen>lokal:v2:schalter_gemerkt",
       "lien:lohnKlaerungRepository.fallVerwerfen>lokal:verlauf:offen",
       "lien:lohnKlaerungRepository.fallVerwerfen>tabelle:app_state",
       "lien:lohnKlaerungRepository.fallVerwerfen>tabelle:kv_dateien_stand",
@@ -43481,7 +43475,6 @@
       "lien:lohnKlaerungRepository.freigeben>kv:state:lohnklaerung",
       "lien:lohnKlaerungRepository.freigeben>kv:state:notifv2",
       "lien:lohnKlaerungRepository.freigeben>lokal:josan.glocke.warteschlange",
-      "lien:lohnKlaerungRepository.freigeben>lokal:v2:schalter_gemerkt",
       "lien:lohnKlaerungRepository.freigeben>lokal:verlauf:offen",
       "lien:lohnKlaerungRepository.freigeben>tabelle:app_state",
       "lien:lohnKlaerungRepository.freigeben>tabelle:kv_dateien_stand",
@@ -43551,7 +43544,6 @@
       "lien:lohnKlaerungRepository.fallVerwerfen>kv:state:lohnklaerung",
       "lien:lohnKlaerungRepository.fallVerwerfen>kv:state:notifv2",
       "lien:lohnKlaerungRepository.fallVerwerfen>lokal:josan.glocke.warteschlange",
-      "lien:lohnKlaerungRepository.fallVerwerfen>lokal:v2:schalter_gemerkt",
       "lien:lohnKlaerungRepository.fallVerwerfen>lokal:verlauf:offen",
       "lien:lohnKlaerungRepository.fallVerwerfen>tabelle:app_state",
       "lien:lohnKlaerungRepository.fallVerwerfen>tabelle:kv_dateien_stand",
@@ -43606,7 +43598,6 @@
       "lien:lohnKlaerungRepository.freigeben>kv:state:lohnklaerung",
       "lien:lohnKlaerungRepository.freigeben>kv:state:notifv2",
       "lien:lohnKlaerungRepository.freigeben>lokal:josan.glocke.warteschlange",
-      "lien:lohnKlaerungRepository.freigeben>lokal:v2:schalter_gemerkt",
       "lien:lohnKlaerungRepository.freigeben>lokal:verlauf:offen",
       "lien:lohnKlaerungRepository.freigeben>tabelle:app_state",
       "lien:lohnKlaerungRepository.freigeben>tabelle:kv_dateien_stand",
@@ -44366,6 +44357,7 @@
      "akteur": "qm",
      "deckt": [
       "lien:fuhrparkRepository.speichern>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
       "lien:fuhrparkRepository.speichern>tabelle:fahrzeuge"
      ]
     },
@@ -44679,7 +44671,6 @@
       "lien:lohnKlaerungRepository.fallVerwerfen>kv:state:lohnklaerung",
       "lien:lohnKlaerungRepository.fallVerwerfen>kv:state:notifv2",
       "lien:lohnKlaerungRepository.fallVerwerfen>lokal:josan.glocke.warteschlange",
-      "lien:lohnKlaerungRepository.fallVerwerfen>lokal:v2:schalter_gemerkt",
       "lien:lohnKlaerungRepository.fallVerwerfen>lokal:verlauf:offen",
       "lien:lohnKlaerungRepository.fallVerwerfen>tabelle:app_state",
       "lien:lohnKlaerungRepository.fallVerwerfen>tabelle:kv_dateien_stand",
@@ -44734,7 +44725,6 @@
       "lien:lohnKlaerungRepository.freigeben>kv:state:lohnklaerung",
       "lien:lohnKlaerungRepository.freigeben>kv:state:notifv2",
       "lien:lohnKlaerungRepository.freigeben>lokal:josan.glocke.warteschlange",
-      "lien:lohnKlaerungRepository.freigeben>lokal:v2:schalter_gemerkt",
       "lien:lohnKlaerungRepository.freigeben>lokal:verlauf:offen",
       "lien:lohnKlaerungRepository.freigeben>tabelle:app_state",
       "lien:lohnKlaerungRepository.freigeben>tabelle:kv_dateien_stand",
@@ -46427,7 +46417,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -47294,6 +47283,7 @@
      "akteur": "fuhrpark",
      "deckt": [
       "lien:fuhrparkRepository.speichern>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
       "lien:fuhrparkRepository.speichern>tabelle:fahrzeuge"
      ]
     },
@@ -47904,7 +47894,6 @@
       "lien:lohnKlaerungRepository.freigeben>kv:state:lohnklaerung",
       "lien:lohnKlaerungRepository.freigeben>kv:state:notifv2",
       "lien:lohnKlaerungRepository.freigeben>lokal:josan.glocke.warteschlange",
-      "lien:lohnKlaerungRepository.freigeben>lokal:v2:schalter_gemerkt",
       "lien:lohnKlaerungRepository.freigeben>lokal:verlauf:offen",
       "lien:lohnKlaerungRepository.freigeben>tabelle:app_state",
       "lien:lohnKlaerungRepository.freigeben>tabelle:kv_dateien_stand",
@@ -47938,7 +47927,6 @@
       "lien:lohnKlaerungRepository.fallVerwerfen>kv:state:lohnklaerung",
       "lien:lohnKlaerungRepository.fallVerwerfen>kv:state:notifv2",
       "lien:lohnKlaerungRepository.fallVerwerfen>lokal:josan.glocke.warteschlange",
-      "lien:lohnKlaerungRepository.fallVerwerfen>lokal:v2:schalter_gemerkt",
       "lien:lohnKlaerungRepository.fallVerwerfen>lokal:verlauf:offen",
       "lien:lohnKlaerungRepository.fallVerwerfen>tabelle:app_state",
       "lien:lohnKlaerungRepository.fallVerwerfen>tabelle:kv_dateien_stand",
@@ -49129,7 +49117,6 @@
     "abschlussRepository.schliessen>tabelle:role_permissions",
     "abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
     "abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-    "abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
     "abwesenheitTor.erfassen>kv:state:antraege",
     "abwesenheitTor.erfassen>kv:state:eventlog",
     "abwesenheitTor.erfassen>lokal:verlauf:offen",
@@ -49701,6 +49688,7 @@
     "fuhrparkRepository.loeschen>kv:state:notifv2",
     "fuhrparkRepository.loeschen>lokal:josan.glocke.warteschlange",
     "fuhrparkRepository.speichern>kv:state:fuhrpark",
+    "fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
     "fuhrparkRepository.speichern>tabelle:fahrzeuge",
     "fuhrparkRepository.versicherungLoeschen>kv:state:fuhrpark",
     "fuhrparkRepository.versicherungSpeichern>kv:state:fuhrpark",
@@ -50206,7 +50194,6 @@
     "lohnKlaerungRepository.fallVerwerfen>kv:state:lohnklaerung",
     "lohnKlaerungRepository.fallVerwerfen>kv:state:notifv2",
     "lohnKlaerungRepository.fallVerwerfen>lokal:josan.glocke.warteschlange",
-    "lohnKlaerungRepository.fallVerwerfen>lokal:v2:schalter_gemerkt",
     "lohnKlaerungRepository.fallVerwerfen>lokal:verlauf:offen",
     "lohnKlaerungRepository.fallVerwerfen>tabelle:app_state",
     "lohnKlaerungRepository.fallVerwerfen>tabelle:kv_dateien_stand",
@@ -50240,7 +50227,6 @@
     "lohnKlaerungRepository.freigeben>kv:state:lohnklaerung",
     "lohnKlaerungRepository.freigeben>kv:state:notifv2",
     "lohnKlaerungRepository.freigeben>lokal:josan.glocke.warteschlange",
-    "lohnKlaerungRepository.freigeben>lokal:v2:schalter_gemerkt",
     "lohnKlaerungRepository.freigeben>lokal:verlauf:offen",
     "lohnKlaerungRepository.freigeben>tabelle:app_state",
     "lohnKlaerungRepository.freigeben>tabelle:kv_dateien_stand",
@@ -52253,6 +52239,7 @@
      "akteur": "fuhrpark",
      "deckt": [
       "lien:fuhrparkRepository.speichern>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
       "lien:fuhrparkRepository.speichern>tabelle:fahrzeuge"
      ]
     },
@@ -58897,6 +58884,7 @@
      "akteur": "fuhrpark",
      "deckt": [
       "lien:fuhrparkRepository.speichern>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
       "lien:fuhrparkRepository.speichern>tabelle:fahrzeuge"
      ]
     },
@@ -59070,7 +59058,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -59088,7 +59075,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -61169,7 +61155,6 @@
     "abwesenheitAenderungTor.aenderungBeantragen>lokal:v2:schalter_gemerkt",
     "abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
     "abwesenheitAenderungTor.aenderungEntscheiden>lokal:v2:schalter_gemerkt",
-    "abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
     "abwesenheitTor.erfassen>kv:state:antraege",
     "abwesenheitTor.erfassen>kv:state:eventlog",
     "abwesenheitTor.erfassen>lokal:verlauf:offen",
@@ -61741,6 +61726,7 @@
     "fuhrparkRepository.protokollWiderrufen>lokal:josan.glocke.warteschlange",
     "fuhrparkRepository.protokollWiderrufen>tabelle:notifications",
     "fuhrparkRepository.speichern>kv:state:fuhrpark",
+    "fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
     "fuhrparkRepository.speichern>tabelle:fahrzeuge",
     "fuhrparkRepository.versicherungLoeschen>kv:state:fuhrpark",
     "fuhrparkRepository.versicherungSpeichern>kv:state:fuhrpark",
@@ -64338,7 +64324,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -64651,7 +64636,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -64669,7 +64653,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -64687,7 +64670,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -64705,7 +64687,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -65720,7 +65701,6 @@
    "liens": [
     "abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
     "abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-    "abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
     "abwesenheitTor.erfassen>kv:state:antraege",
     "abwesenheitTor.erfassen>kv:state:eventlog",
     "abwesenheitTor.erfassen>lokal:verlauf:offen",
@@ -67065,7 +67045,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -67081,7 +67060,6 @@
      "relit": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -67373,7 +67351,6 @@
      "relit": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:aktenRepository.konsolidieren>kv:state:dokumentationen",
       "lien:aktenRepository.setzen>kv:state:dokumentationen",
@@ -67525,7 +67502,6 @@
       "lien:lnManagementRepository.lnHochladen>kv:state:ln",
       "lien:lnManagementRepository.neuZuordnen>kv:state:ln",
       "lien:lnManagementRepository.tankbelegDateiLoeschen>kv:state:fuelreq",
-      "lien:lnManagementRepository.tankbelegDateiWiederherstellen>kv:state:fuelreq",
       "lien:lnManagementRepository.zeitraumAlleZuordnen>kv:state:ln",
       "lien:lnRepository.einreichen>kv:state:ln",
       "lien:lnRepository.entfernen>kv:state:ln",
@@ -68218,7 +68194,6 @@
       "lien:kraftstoffRepository.wocheArchivieren>kv:state:fuelreq",
       "lien:kraftstoffRepository.wochenBegruendungSpeichern>kv:state:fuelreq",
       "lien:lnManagementRepository.tankbelegDateiLoeschen>kv:state:fuelreq",
-      "lien:lnManagementRepository.tankbelegDateiWiederherstellen>kv:state:fuelreq",
       "lien:maNachtraeglichRepository.anfrageKorrigieren>kv:state:fuelreq",
       "lien:maNachtraeglichRepository.anfrageZurueckziehen>kv:state:fuelreq",
       "lien:maNachtraeglichRepository.belegVerlustMelden>kv:state:fuelreq"
@@ -68264,7 +68239,6 @@
       "lien:kraftstoffRepository.wocheArchivieren>kv:state:fuelreq",
       "lien:kraftstoffRepository.wochenBegruendungSpeichern>kv:state:fuelreq",
       "lien:lnManagementRepository.tankbelegDateiLoeschen>kv:state:fuelreq",
-      "lien:lnManagementRepository.tankbelegDateiWiederherstellen>kv:state:fuelreq",
       "lien:maNachtraeglichRepository.anfrageKorrigieren>kv:state:fuelreq",
       "lien:maNachtraeglichRepository.anfrageZurueckziehen>kv:state:fuelreq",
       "lien:maNachtraeglichRepository.belegVerlustMelden>kv:state:fuelreq"
@@ -68310,7 +68284,6 @@
       "lien:kraftstoffRepository.wocheArchivieren>kv:state:fuelreq",
       "lien:kraftstoffRepository.wochenBegruendungSpeichern>kv:state:fuelreq",
       "lien:lnManagementRepository.tankbelegDateiLoeschen>kv:state:fuelreq",
-      "lien:lnManagementRepository.tankbelegDateiWiederherstellen>kv:state:fuelreq",
       "lien:maNachtraeglichRepository.anfrageKorrigieren>kv:state:fuelreq",
       "lien:maNachtraeglichRepository.anfrageZurueckziehen>kv:state:fuelreq",
       "lien:maNachtraeglichRepository.belegVerlustMelden>kv:state:fuelreq"
@@ -68356,7 +68329,6 @@
       "lien:kraftstoffRepository.wocheArchivieren>kv:state:fuelreq",
       "lien:kraftstoffRepository.wochenBegruendungSpeichern>kv:state:fuelreq",
       "lien:lnManagementRepository.tankbelegDateiLoeschen>kv:state:fuelreq",
-      "lien:lnManagementRepository.tankbelegDateiWiederherstellen>kv:state:fuelreq",
       "lien:maNachtraeglichRepository.anfrageKorrigieren>kv:state:fuelreq",
       "lien:maNachtraeglichRepository.anfrageZurueckziehen>kv:state:fuelreq",
       "lien:maNachtraeglichRepository.belegVerlustMelden>kv:state:fuelreq"
@@ -68402,7 +68374,6 @@
       "lien:kraftstoffRepository.wocheArchivieren>kv:state:fuelreq",
       "lien:kraftstoffRepository.wochenBegruendungSpeichern>kv:state:fuelreq",
       "lien:lnManagementRepository.tankbelegDateiLoeschen>kv:state:fuelreq",
-      "lien:lnManagementRepository.tankbelegDateiWiederherstellen>kv:state:fuelreq",
       "lien:maNachtraeglichRepository.anfrageKorrigieren>kv:state:fuelreq",
       "lien:maNachtraeglichRepository.anfrageZurueckziehen>kv:state:fuelreq",
       "lien:maNachtraeglichRepository.belegVerlustMelden>kv:state:fuelreq"
@@ -68448,7 +68419,6 @@
       "lien:kraftstoffRepository.wocheArchivieren>kv:state:fuelreq",
       "lien:kraftstoffRepository.wochenBegruendungSpeichern>kv:state:fuelreq",
       "lien:lnManagementRepository.tankbelegDateiLoeschen>kv:state:fuelreq",
-      "lien:lnManagementRepository.tankbelegDateiWiederherstellen>kv:state:fuelreq",
       "lien:maNachtraeglichRepository.anfrageKorrigieren>kv:state:fuelreq",
       "lien:maNachtraeglichRepository.anfrageZurueckziehen>kv:state:fuelreq",
       "lien:maNachtraeglichRepository.belegVerlustMelden>kv:state:fuelreq"
@@ -68494,7 +68464,6 @@
       "lien:kraftstoffRepository.wocheArchivieren>kv:state:fuelreq",
       "lien:kraftstoffRepository.wochenBegruendungSpeichern>kv:state:fuelreq",
       "lien:lnManagementRepository.tankbelegDateiLoeschen>kv:state:fuelreq",
-      "lien:lnManagementRepository.tankbelegDateiWiederherstellen>kv:state:fuelreq",
       "lien:maNachtraeglichRepository.anfrageKorrigieren>kv:state:fuelreq",
       "lien:maNachtraeglichRepository.anfrageZurueckziehen>kv:state:fuelreq",
       "lien:maNachtraeglichRepository.belegVerlustMelden>kv:state:fuelreq"
@@ -68540,7 +68509,6 @@
       "lien:kraftstoffRepository.wocheArchivieren>kv:state:fuelreq",
       "lien:kraftstoffRepository.wochenBegruendungSpeichern>kv:state:fuelreq",
       "lien:lnManagementRepository.tankbelegDateiLoeschen>kv:state:fuelreq",
-      "lien:lnManagementRepository.tankbelegDateiWiederherstellen>kv:state:fuelreq",
       "lien:maNachtraeglichRepository.anfrageKorrigieren>kv:state:fuelreq",
       "lien:maNachtraeglichRepository.anfrageZurueckziehen>kv:state:fuelreq",
       "lien:maNachtraeglichRepository.belegVerlustMelden>kv:state:fuelreq"
@@ -70674,7 +70642,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -70692,7 +70659,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -70710,7 +70676,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -70728,7 +70693,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -71698,7 +71662,6 @@
    "liens": [
     "abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
     "abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-    "abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
     "abwesenheitTor.erfassen>kv:state:antraege",
     "abwesenheitTor.erfassen>kv:state:eventlog",
     "abwesenheitTor.erfassen>lokal:verlauf:offen",
@@ -72260,7 +72223,6 @@
     "abschlussRepository.schliessen>kv:state:notifv2",
     "abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
     "abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-    "abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
     "abwesenheitTor.erfassen>kv:state:antraege",
     "aktenRepository.konsolidieren>kv:state:akten",
     "aktenRepository.konsolidieren>kv:state:dokumentationen",
@@ -72777,7 +72739,6 @@
     "lnManagementRepository.neuZuordnen>kv:state:ln",
     "lnManagementRepository.tankbelegAufheben>kv:state:tankbelegzuordnung",
     "lnManagementRepository.tankbelegDateiLoeschen>kv:state:fuelreq",
-    "lnManagementRepository.tankbelegDateiWiederherstellen>kv:state:fuelreq",
     "lnManagementRepository.tankbelegMehrfachZuordnen>kv:state:tankbelegzuordnung",
     "lnManagementRepository.tankbelegZuordnen>kv:state:tankbelegzuordnung",
     "lnManagementRepository.tankbelegZuordnungFreigeben>kv:state:notifv2",
@@ -76033,7 +75994,6 @@
       "lien:lohnKlaerungRepository.fallVerwerfen>kv:state:lohnklaerung",
       "lien:lohnKlaerungRepository.fallVerwerfen>kv:state:notifv2",
       "lien:lohnKlaerungRepository.fallVerwerfen>lokal:josan.glocke.warteschlange",
-      "lien:lohnKlaerungRepository.fallVerwerfen>lokal:v2:schalter_gemerkt",
       "lien:lohnKlaerungRepository.fallVerwerfen>lokal:verlauf:offen",
       "lien:lohnKlaerungRepository.fallVerwerfen>tabelle:app_state",
       "lien:lohnKlaerungRepository.fallVerwerfen>tabelle:kv_dateien_stand",
@@ -76632,7 +76592,6 @@
       "lien:lohnKlaerungRepository.fallVerwerfen>kv:state:lohnklaerung",
       "lien:lohnKlaerungRepository.fallVerwerfen>kv:state:notifv2",
       "lien:lohnKlaerungRepository.fallVerwerfen>lokal:josan.glocke.warteschlange",
-      "lien:lohnKlaerungRepository.fallVerwerfen>lokal:v2:schalter_gemerkt",
       "lien:lohnKlaerungRepository.fallVerwerfen>lokal:verlauf:offen",
       "lien:lohnKlaerungRepository.fallVerwerfen>tabelle:app_state",
       "lien:lohnKlaerungRepository.fallVerwerfen>tabelle:kv_dateien_stand",
@@ -76687,7 +76646,6 @@
       "lien:lohnKlaerungRepository.freigeben>kv:state:lohnklaerung",
       "lien:lohnKlaerungRepository.freigeben>kv:state:notifv2",
       "lien:lohnKlaerungRepository.freigeben>lokal:josan.glocke.warteschlange",
-      "lien:lohnKlaerungRepository.freigeben>lokal:v2:schalter_gemerkt",
       "lien:lohnKlaerungRepository.freigeben>lokal:verlauf:offen",
       "lien:lohnKlaerungRepository.freigeben>tabelle:app_state",
       "lien:lohnKlaerungRepository.freigeben>tabelle:kv_dateien_stand",
@@ -82213,7 +82171,6 @@
     "lohnKlaerungRepository.fallVerwerfen>kv:state:lohnklaerung",
     "lohnKlaerungRepository.fallVerwerfen>kv:state:notifv2",
     "lohnKlaerungRepository.fallVerwerfen>lokal:josan.glocke.warteschlange",
-    "lohnKlaerungRepository.fallVerwerfen>lokal:v2:schalter_gemerkt",
     "lohnKlaerungRepository.fallVerwerfen>lokal:verlauf:offen",
     "lohnKlaerungRepository.fallVerwerfen>tabelle:app_state",
     "lohnKlaerungRepository.fallVerwerfen>tabelle:kv_dateien_stand",
@@ -82247,7 +82204,6 @@
     "lohnKlaerungRepository.freigeben>kv:state:lohnklaerung",
     "lohnKlaerungRepository.freigeben>kv:state:notifv2",
     "lohnKlaerungRepository.freigeben>lokal:josan.glocke.warteschlange",
-    "lohnKlaerungRepository.freigeben>lokal:v2:schalter_gemerkt",
     "lohnKlaerungRepository.freigeben>lokal:verlauf:offen",
     "lohnKlaerungRepository.freigeben>tabelle:app_state",
     "lohnKlaerungRepository.freigeben>tabelle:kv_dateien_stand",
@@ -85477,6 +85433,7 @@
      "akteur": "fuhrpark",
      "deckt": [
       "lien:fuhrparkRepository.speichern>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
       "lien:fuhrparkRepository.speichern>tabelle:fahrzeuge"
      ]
     },
@@ -87396,7 +87353,6 @@
       "lien:lohnKlaerungRepository.freigeben>kv:state:lohnklaerung",
       "lien:lohnKlaerungRepository.freigeben>kv:state:notifv2",
       "lien:lohnKlaerungRepository.freigeben>lokal:josan.glocke.warteschlange",
-      "lien:lohnKlaerungRepository.freigeben>lokal:v2:schalter_gemerkt",
       "lien:lohnKlaerungRepository.freigeben>lokal:verlauf:offen",
       "lien:lohnKlaerungRepository.freigeben>tabelle:app_state",
       "lien:lohnKlaerungRepository.freigeben>tabelle:kv_dateien_stand",
@@ -91116,7 +91072,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -91132,7 +91087,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -91148,7 +91102,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -91941,7 +91894,6 @@
     "abwesenheitAenderungTor.aenderungBeantragen>lokal:v2:schalter_gemerkt",
     "abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
     "abwesenheitAenderungTor.aenderungEntscheiden>lokal:v2:schalter_gemerkt",
-    "abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
     "abwesenheitTor.erfassen>kv:state:antraege",
     "abwesenheitTor.erfassen>kv:state:eventlog",
     "abwesenheitTor.erfassen>lokal:verlauf:offen",
@@ -93004,6 +92956,7 @@
     "fuhrparkRepository.protokollAnlegen>lokal:v2:schalter_gemerkt",
     "fuhrparkRepository.protokollAnlegen>tabelle:notifications",
     "fuhrparkRepository.speichern>kv:state:fuhrpark",
+    "fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
     "fuhrparkRepository.speichern>tabelle:fahrzeuge",
     "fuhrparkRepository.versicherungSpeichern>kv:state:fuhrpark",
     "fuhrparkRepository.zuordnen>kv:state:fuhrpark",
@@ -93816,7 +93769,6 @@
     "lohnKlaerungRepository.freigeben>kv:state:lohnklaerung",
     "lohnKlaerungRepository.freigeben>kv:state:notifv2",
     "lohnKlaerungRepository.freigeben>lokal:josan.glocke.warteschlange",
-    "lohnKlaerungRepository.freigeben>lokal:v2:schalter_gemerkt",
     "lohnKlaerungRepository.freigeben>lokal:verlauf:offen",
     "lohnKlaerungRepository.freigeben>tabelle:app_state",
     "lohnKlaerungRepository.freigeben>tabelle:kv_dateien_stand",
@@ -104782,6 +104734,7 @@
      "glied": 7,
      "deckt": [
       "lien:fuhrparkRepository.speichern>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
       "lien:fuhrparkRepository.speichern>tabelle:fahrzeuge"
      ]
     },
@@ -104814,7 +104767,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -104830,7 +104782,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -104846,7 +104797,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -104862,7 +104812,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -104878,7 +104827,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -104894,7 +104842,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -104910,7 +104857,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -104926,7 +104872,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -104942,7 +104887,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -104958,7 +104902,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -104974,7 +104917,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -104990,7 +104932,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -105610,7 +105551,6 @@
    "liens": [
     "abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
     "abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-    "abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
     "abwesenheitTor.erfassen>kv:state:antraege",
     "abwesenheitTor.erfassen>kv:state:eventlog",
     "abwesenheitTor.erfassen>lokal:verlauf:offen",
@@ -105759,6 +105699,7 @@
     "fuhrparkRepository.protokollAnlegen>lokal:v2:schalter_gemerkt",
     "fuhrparkRepository.protokollAnlegen>tabelle:notifications",
     "fuhrparkRepository.speichern>kv:state:fuhrpark",
+    "fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
     "fuhrparkRepository.speichern>tabelle:fahrzeuge",
     "funktionenRepository.funktionenBestaetigen>kv:app:stammdaten",
     "funktionenRepository.funktionenBestaetigen>kv:state:eventlog",
@@ -108354,7 +108295,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -108370,7 +108310,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -108386,7 +108325,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -109444,7 +109382,6 @@
    "liens": [
     "abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
     "abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-    "abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
     "abwesenheitTor.erfassen>kv:state:antraege",
     "abwesenheitTor.erfassen>kv:state:eventlog",
     "abwesenheitTor.erfassen>lokal:verlauf:offen",
@@ -110158,6 +110095,7 @@
      "akteur": "kraftstoff",
      "deckt": [
       "lien:fuhrparkRepository.speichern>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
       "lien:fuhrparkRepository.speichern>tabelle:fahrzeuge"
      ]
     },
@@ -112762,6 +112700,7 @@
     "fuhrparkRepository.einstellungenSpeichern>kv:state:fuhrpark",
     "fuhrparkRepository.einstellungenSpeichern>tabelle:app_config",
     "fuhrparkRepository.speichern>kv:state:fuhrpark",
+    "fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
     "fuhrparkRepository.speichern>tabelle:fahrzeuge",
     "funktionenRepository.funktionenBestaetigen>kv:app:stammdaten",
     "funktionenRepository.funktionenBestaetigen>kv:state:eventlog",
@@ -113371,7 +113310,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -114058,7 +113996,6 @@
    "liens": [
     "abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
     "abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-    "abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
     "abwesenheitTor.erfassen>kv:state:antraege",
     "abwesenheitTor.erfassen>kv:state:eventlog",
     "abwesenheitTor.erfassen>lokal:verlauf:offen",
@@ -115004,7 +114941,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -115020,7 +114956,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -115550,7 +115485,6 @@
    "liens": [
     "abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
     "abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-    "abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
     "abwesenheitTor.erfassen>kv:state:antraege",
     "abwesenheitTor.erfassen>kv:state:eventlog",
     "abwesenheitTor.erfassen>lokal:verlauf:offen",
@@ -118075,7 +118009,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -118295,7 +118228,6 @@
    "liens": [
     "abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
     "abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-    "abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
     "abwesenheitTor.erfassen>kv:state:antraege",
     "abwesenheitTor.erfassen>kv:state:eventlog",
     "abwesenheitTor.erfassen>lokal:verlauf:offen",
@@ -119043,7 +118975,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -119163,7 +119094,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -119179,7 +119109,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -119272,7 +119201,6 @@
       "lien:lohnKlaerungRepository.freigeben>kv:state:lohnklaerung",
       "lien:lohnKlaerungRepository.freigeben>kv:state:notifv2",
       "lien:lohnKlaerungRepository.freigeben>lokal:josan.glocke.warteschlange",
-      "lien:lohnKlaerungRepository.freigeben>lokal:v2:schalter_gemerkt",
       "lien:lohnKlaerungRepository.freigeben>lokal:verlauf:offen",
       "lien:lohnKlaerungRepository.freigeben>tabelle:app_state",
       "lien:lohnKlaerungRepository.freigeben>tabelle:kv_dateien_stand",
@@ -119589,7 +119517,6 @@
     "abschlussRepository.oeffnen>tabelle:role_permissions",
     "abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
     "abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-    "abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
     "abwesenheitTor.erfassen>kv:state:antraege",
     "abwesenheitTor.erfassen>kv:state:eventlog",
     "abwesenheitTor.erfassen>lokal:verlauf:offen",
@@ -119787,7 +119714,6 @@
     "lohnKlaerungRepository.freigeben>kv:state:lohnklaerung",
     "lohnKlaerungRepository.freigeben>kv:state:notifv2",
     "lohnKlaerungRepository.freigeben>lokal:josan.glocke.warteschlange",
-    "lohnKlaerungRepository.freigeben>lokal:v2:schalter_gemerkt",
     "lohnKlaerungRepository.freigeben>lokal:verlauf:offen",
     "lohnKlaerungRepository.freigeben>tabelle:app_state",
     "lohnKlaerungRepository.freigeben>tabelle:kv_dateien_stand",
@@ -120337,7 +120263,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -120353,7 +120278,6 @@
      "deckt": [
       "lien:abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
       "lien:abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-      "lien:abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
       "lien:abwesenheitTor.erfassen>kv:state:antraege",
       "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
       "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -120811,7 +120735,6 @@
     "abschlussRepository.schliessen>tabelle:role_permissions",
     "abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
     "abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-    "abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
     "abwesenheitTor.erfassen>kv:state:antraege",
     "abwesenheitTor.erfassen>kv:state:eventlog",
     "abwesenheitTor.erfassen>lokal:verlauf:offen",
@@ -122012,6 +121935,7 @@
     "fuhrparkRepository.protokollAnlegen>lokal:v2:schalter_gemerkt",
     "fuhrparkRepository.protokollAnlegen>tabelle:notifications",
     "fuhrparkRepository.speichern>kv:state:fuhrpark",
+    "fuhrparkRepository.speichern>lokal:v2:schalter_gemerkt",
     "fuhrparkRepository.speichern>tabelle:fahrzeuge",
     "fuhrparkRepository.zuordnen>kv:state:fuhrpark",
     "fuhrparkRepository.zuordnen>kv:state:notifv2",
@@ -122665,7 +122589,6 @@
    "liens": [
     "abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
     "abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-    "abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
     "abwesenheitTor.erfassen>kv:state:antraege",
     "abwesenheitTor.erfassen>kv:state:eventlog",
     "abwesenheitTor.erfassen>lokal:verlauf:offen",
@@ -123027,48 +122950,7 @@
    ]
   }
  },
- "sansGeste": [
-  {
-   "porte": "lnManagementRepository.tankbelegDateiWiederherstellen",
-   "modul": "ln",
-   "datei": "src/modules/ln/managementRepository.js",
-   "zeile": 1109,
-   "profile": [
-    "master",
-    "gf",
-    "lnb"
-   ],
-   "ecrans": [
-    {
-     "datei": "src/modules/ln/components/LnManagementView.jsx",
-     "zeile": 177,
-     "ecran": "LnManagementView",
-     "ansichten": [
-      "ln"
-     ],
-     "ancres": [
-      "ln",
-      "ln-ar-andere-wochen",
-      "ln-praesenz-zeit",
-      "ln-volet-ausgabe-rueckgabe",
-      "ln-volet-dossier",
-      "ln-volet-postfach"
-     ],
-     "durch": "src/modules/ln/hooks.js#useLnManagement"
-    }
-   ],
-   "liens": [
-    "lnManagementRepository.tankbelegDateiWiederherstellen>kv:state:eventlog",
-    "lnManagementRepository.tankbelegDateiWiederherstellen>kv:state:fuelreq",
-    "lnManagementRepository.tankbelegDateiWiederherstellen>lokal:verlauf:offen",
-    "lnManagementRepository.tankbelegDateiWiederherstellen>tabelle:app_state",
-    "lnManagementRepository.tankbelegDateiWiederherstellen>tabelle:kv_dateien_stand",
-    "lnManagementRepository.tankbelegDateiWiederherstellen>tabelle:papierkorb",
-    "lnManagementRepository.tankbelegDateiWiederherstellen>tabelle:rechte_katalog",
-    "lnManagementRepository.tankbelegDateiWiederherstellen>tabelle:role_permissions"
-   ]
-  }
- ],
+ "sansGeste": [],
  "portesCiteesInconnues": {
   "admin-accounts.invite": {
    "gestes": [
@@ -123097,7 +122979,6 @@
    "liensDuMemeFait": [
     "abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
     "abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-    "abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
     "abwesenheitTor.erfassen>kv:state:antraege",
     "backup.dashboardsZuruecksetzen>kv:state:antraege",
     "verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -123329,7 +123210,6 @@
    "liensParCeQuElleAppelle": [
     "abwesenheitAenderungTor.aenderungBeantragen>kv:state:antraege",
     "abwesenheitAenderungTor.aenderungEntscheiden>kv:state:antraege",
-    "abwesenheitTor.ausDurchfuehrungErledigen>kv:state:antraege",
     "abwesenheitTor.erfassen>kv:state:antraege",
     "anschlaegeRepository.aendern>kv:state:anschlaege",
     "anschlaegeRepository.alsGelesen>kv:state:anschlag_lesungen",
@@ -123585,7 +123465,6 @@
     "lnManagementRepository.neuZuordnen>kv:state:ln",
     "lnManagementRepository.tankbelegAufheben>kv:state:tankbelegzuordnung",
     "lnManagementRepository.tankbelegDateiLoeschen>kv:state:fuelreq",
-    "lnManagementRepository.tankbelegDateiWiederherstellen>kv:state:fuelreq",
     "lnManagementRepository.tankbelegMehrfachZuordnen>kv:state:tankbelegzuordnung",
     "lnManagementRepository.tankbelegZuordnen>kv:state:tankbelegzuordnung",
     "lnManagementRepository.tankbelegZuordnungFreigeben>kv:state:tankbelegzuordnung",
@@ -125090,11 +124969,6 @@
     "lnManagementRepository.tankbelegDateiLoeschen>tabelle:papierkorb",
     "lnManagementRepository.tankbelegDateiLoeschen>tabelle:rechte_katalog",
     "lnManagementRepository.tankbelegDateiLoeschen>tabelle:role_permissions",
-    "lnManagementRepository.tankbelegDateiWiederherstellen>tabelle:app_state",
-    "lnManagementRepository.tankbelegDateiWiederherstellen>tabelle:kv_dateien_stand",
-    "lnManagementRepository.tankbelegDateiWiederherstellen>tabelle:papierkorb",
-    "lnManagementRepository.tankbelegDateiWiederherstellen>tabelle:rechte_katalog",
-    "lnManagementRepository.tankbelegDateiWiederherstellen>tabelle:role_permissions",
     "lnManagementRepository.tankbelegMehrfachZuordnen>tabelle:app_state",
     "lnManagementRepository.tankbelegMehrfachZuordnen>tabelle:kv_dateien_stand",
     "lnManagementRepository.tankbelegMehrfachZuordnen>tabelle:papierkorb",
@@ -128148,11 +128022,6 @@
     "lnManagementRepository.tankbelegDateiLoeschen>tabelle:papierkorb",
     "lnManagementRepository.tankbelegDateiLoeschen>tabelle:rechte_katalog",
     "lnManagementRepository.tankbelegDateiLoeschen>tabelle:role_permissions",
-    "lnManagementRepository.tankbelegDateiWiederherstellen>tabelle:app_state",
-    "lnManagementRepository.tankbelegDateiWiederherstellen>tabelle:kv_dateien_stand",
-    "lnManagementRepository.tankbelegDateiWiederherstellen>tabelle:papierkorb",
-    "lnManagementRepository.tankbelegDateiWiederherstellen>tabelle:rechte_katalog",
-    "lnManagementRepository.tankbelegDateiWiederherstellen>tabelle:role_permissions",
     "lnManagementRepository.tankbelegMehrfachZuordnen>tabelle:app_state",
     "lnManagementRepository.tankbelegMehrfachZuordnen>tabelle:kv_dateien_stand",
     "lnManagementRepository.tankbelegMehrfachZuordnen>tabelle:papierkorb",
@@ -130779,11 +130648,6 @@
     "lnManagementRepository.tankbelegDateiLoeschen>tabelle:papierkorb",
     "lnManagementRepository.tankbelegDateiLoeschen>tabelle:rechte_katalog",
     "lnManagementRepository.tankbelegDateiLoeschen>tabelle:role_permissions",
-    "lnManagementRepository.tankbelegDateiWiederherstellen>tabelle:app_state",
-    "lnManagementRepository.tankbelegDateiWiederherstellen>tabelle:kv_dateien_stand",
-    "lnManagementRepository.tankbelegDateiWiederherstellen>tabelle:papierkorb",
-    "lnManagementRepository.tankbelegDateiWiederherstellen>tabelle:rechte_katalog",
-    "lnManagementRepository.tankbelegDateiWiederherstellen>tabelle:role_permissions",
     "lnManagementRepository.tankbelegMehrfachZuordnen>tabelle:app_state",
     "lnManagementRepository.tankbelegMehrfachZuordnen>tabelle:kv_dateien_stand",
     "lnManagementRepository.tankbelegMehrfachZuordnen>tabelle:papierkorb",
@@ -132356,7 +132220,6 @@
     "glocke_lesestand"
    ],
    "parCeQuElleAppelle": [
-    "ansichtenVon",
     "demoPush.set",
     "eigeneId",
     "fehltLesestand",
@@ -132365,7 +132228,8 @@
     "nochGeplant",
     "nsVon",
     "pushBackend",
-    "pushDienst"
+    "pushDienst",
+    "queryClient.invalidateQueries"
    ],
    "liensParCeQuElleAppelle": [
     "abschlussRepository.oeffnen>tabelle:notifications",
@@ -134291,11 +134155,6 @@
     "lnManagementRepository.tankbelegDateiLoeschen>tabelle:papierkorb",
     "lnManagementRepository.tankbelegDateiLoeschen>tabelle:rechte_katalog",
     "lnManagementRepository.tankbelegDateiLoeschen>tabelle:role_permissions",
-    "lnManagementRepository.tankbelegDateiWiederherstellen>tabelle:app_state",
-    "lnManagementRepository.tankbelegDateiWiederherstellen>tabelle:kv_dateien_stand",
-    "lnManagementRepository.tankbelegDateiWiederherstellen>tabelle:papierkorb",
-    "lnManagementRepository.tankbelegDateiWiederherstellen>tabelle:rechte_katalog",
-    "lnManagementRepository.tankbelegDateiWiederherstellen>tabelle:role_permissions",
     "lnManagementRepository.tankbelegMehrfachZuordnen>tabelle:app_state",
     "lnManagementRepository.tankbelegMehrfachZuordnen>tabelle:kv_dateien_stand",
     "lnManagementRepository.tankbelegMehrfachZuordnen>tabelle:papierkorb",
@@ -136167,14 +136026,6 @@
    "2026-11-29|lohn|funktion|lohn-klaerung-freigabe-zurueck#v3",
    "2026-11-29|lohn|funktion|lohn-klaerung-freigeben#v3",
    "2026-11-29|lohn|funktion|lohn-klaerung-verwerfen#v3"
-  ],
-  "chefin-rentab-defizit": [
-   "2026-11-26|statistiker|funktion|statistiker-alarme#v3",
-   "2026-11-26|statistiker|funktion|statistiker-eigene-kosten-erfassen#v3",
-   "2026-11-26|statistiker|funktion|statistiker-eigene-kosten-korrigieren#v3",
-   "2026-11-26|statistiker|funktion|statistiker-eigene-kosten-loeschen#v3",
-   "2026-11-26|statistiker|funktion|statistiker-eigene-kosten-wiederherstellen#v3",
-   "2026-11-26|statistiker|funktion|statistiker-pilotage#v3"
   ],
   "data-uw-stand": [
    "2026-12-14|mitarbeiter|unterweisung-lesen|M16#woche3",
