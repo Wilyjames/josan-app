@@ -226,10 +226,23 @@ const DROLES_MIT_MA = [...ALLE_PROFILE, "mitarbeiter"];
 // La liste de menus ÉCRITE dans le code — jamais `ansichtenVon`, qui lit la table vivante.
 const ansichtenStandard = (p) => DISPO_ALLOW[p] || [];
 
+// 14.11.2026 · TRAIN 41 · VW-04 (M2.a2-droits ; décision M4 17:42Z) — un droit de LECTURE du serveur que le client lit
+// (medizinSicht.liestGesundheit) sans l'avoir au catalogue. Texte = 20261028030000 l.1268 (art lesen) ; standard = le
+// serveur (semis 20261027040700 + 20261028030100 ⑤ : administrator, geschaeftsfuehrung, verwaltung, teamleiter,
+// einsatzleiter). Au catalogue SEULEMENT sous read_from["personal:medizin_dokument_maske"] = "an" : AUS, le catalogue
+// et l'écran des droits sont ceux d'hier. Le repli de liestGesundheit reste strict (medizinSicht.js).
+const SERVER_LESERECHTE = Object.freeze([
+  { recht: "personal.gesundheit_lesen", gruppe: "Personal & Kosten", label: "Gesundheitsunterlagen lesen",
+    erklaerung: "Liest die AU-Dateien der Krankmeldungen; medizinische Dokumente der Personalakte brauchen zusätzlich „Personal lesen“ (personal.select). Der Mitarbeiter liest seine eigene Datei immer.",
+    standard: ["master", "chefin", "verwaltung", "teamleiter", "einsatzleiter"] },
+]);
+function medizinMaskeKatalogAn() { try { return schalterAn("personal:medizin_dokument_maske") === true; } catch { return false; } }
+
 /** Le catalogue complet, dans l'ordre de l'écran : sonder, schreiben, ansicht, lesen. */
 export function rechteKatalog() {
   const k = [];
   for (const s of SONDERRECHTE) k.push({ ...s, art: "sonder", standard: sonderStandard(s), unentziehbar: ["master"] });   // sonderStandard : fin de fichier (FAUTE-A2-droits-03)
+  if (medizinMaskeKatalogAn()) for (const s of SERVER_LESERECHTE) k.push({ ...s, art: "lesen", standard: [...s.standard], unentziehbar: [] });   // VW-04 : seulement sous personal:medizin_dokument_maske (M4 17:42Z)
   for (const [b, def] of Object.entries(SCHREIB_BEREICHE)) {
     k.push({ recht: "schreiben." + b, art: "schreiben", gruppe: BEREICH_GRUPPE[b] || "Allgemein", label: def.label,
       erklaerung: `Darf im Bereich „${def.label}“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.`,
