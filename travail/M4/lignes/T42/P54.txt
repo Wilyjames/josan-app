@@ -13,3 +13,14 @@ NOUVELLE:       const lohnS=wochenLohnSchaetzung(data.stammdaten,EV,(x)=>dayDate
 == src/legacy/App.jsx · ligne 11198
 ANCIENNE:         {...x,wirk:statusWirkung(x.status)},dayDate(week.monday,x.tag),befundKarteHier.istFuer(x),{schaetzung:true}).total,0);   // AUD-D04-G2-006 : une estimation, pas la paie — la porte D2 n'y joue pas
 NOUVELLE:         /* AUD-D04-G2-006 : une estimation, pas la paie — la porte D2 n'y joue pas */
+
+# ---- P1 P54 (b) · ajouté 11:5xZ · branche m3/t42-lm-1114 @e5cc75997e · prérequis src/modules/lohn/ArbeitstageProWocheFeld.jsx, src/lib/vertrag.js
+# Sous lohn:urlaub_mindest_teilzeit AUS, le composant rend null : l'écran est identique.
+
+== src/legacy/App.jsx · ligne 608
+ANCIENNE: import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel, vertragWechsel } from "../lib/vertrag.js";
+NOUVELLE: import ArbeitstageProWocheFeld from "../modules/lohn/ArbeitstageProWocheFeld.jsx"; import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel, vertragWechsel } from "../lib/vertrag.js";
+
+== src/legacy/App.jsx · ligne 14128
+ANCIENNE:               {VERTRAGSARTEN.map(v=><option key={v.id} value={v.id}>{v.label}{volumenVon(v)?` → ${volumenVon(v)} h`:""}</option>)}</JosanWahl></td>
+NOUVELLE:               {VERTRAGSARTEN.map(v=><option key={v.id} value={v.id}>{v.label}{volumenVon(v)?` → ${volumenVon(v)} h`:""}</option>)}</JosanWahl><ArbeitstageProWocheFeld ma={m} disabled={!!lohnSperre} onSetzen={(n)=>{journal("arbeitstage_pro_woche_geaendert",{mitarbeiter:m.name},m.arbeitstageProWoche,n);setMa(m.id,{arbeitstageProWoche:n??undefined});}}/></td>
