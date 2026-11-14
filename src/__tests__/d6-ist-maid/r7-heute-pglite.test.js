@@ -124,7 +124,7 @@ describe("D6 · R7 sur le monde d'aujourd'hui : l'écriture de l'outil et le mir
         const gelesen = JSON.parse((await lesen("state:ist")).value);
         expect(gelesen).toEqual(r.nachher);
         for (const k of Object.keys(r.vorher)) {
-          const { maId: _a, ...ohneNeu } = gelesen[k]; const { maId: _b, ...ohneAlt } = r.vorher[k];
+          const ohneNeu = { ...gelesen[k] }; delete ohneNeu.maId; const ohneAlt = { ...r.vorher[k] }; delete ohneAlt.maId;   // eslint no-unused-vars (T41 P18)
           expect(ohneNeu, k).toEqual(ohneAlt);
         }
         expect(gelesen[`${TAG}_0_0_0`].maId).toBe(ID_A);

@@ -28,7 +28,12 @@
 //  l'épingle dans les deux sens, parce qu'une garde qui ferme les deux est un
 //  bâillon.
 // ============================================================
-import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+// T41 · P1 P19 : les deux corrections D1 sont sous read_from["zeit:schicht_fahrt_nachtrag"] (AUS par défaut).
+// Ce banc les joue AN ; le dernier bloc rejoue AUS (le comportement d'aujourd'hui, inchangé).
+const SCH = vi.hoisted(() => ({ an: true }));
+vi.mock("../../data/backendFlag.js", async (orig) => { const o = await orig();
+  return { ...o, schalterAn: (d) => (d === "zeit:schicht_fahrt_nachtrag" ? SCH.an : o.schalterAn(d)) }; });
 import { MEM, setDemo, setGlobalDemo, sGet, sSet } from "../../lib/storage.js";
 import { setVerlaufAkteur } from "../../lib/verlauf.js";
 import { setSchreibRechteAktuell } from "../../lib/roles.js";
@@ -157,3 +162,16 @@ describe("① `abrechnungNachtragen` — le rejeu à l'identique ne pose rien", 
 // Train 41 · P1 P19 (LZ) : la section ② (abwesenheitEintragen) de l4c-d1 n'est pas reprise. Le candidat 39 ferme déjà
 // le double clic de ce chemin par sa propre règle (clientRequestId + abwesenheitUeberschneidung, S36 du 27.10) :
 // le second appel identique est REFUSÉ comme recouvrement, rien n'est écrit deux fois. P19 ne garde que ①.
+
+describe("AUS · zeit:schicht_fahrt_nachtrag fermé : le rejeu se comporte comme aujourd'hui", () => {
+  afterEach(() => { SCH.an = true; });
+  it("le second appel identique pose un second décompte (le défaut d'aujourd'hui, que l'interrupteur ferme)", async () => {
+    SCH.an = false;
+    await schliessen();
+    setVerlaufAkteur(GF);
+    await nachtragen();
+    const second = await nachtragen();
+    expect(second.unveraendert).toBeUndefined();
+    expect(await nachtraege()).toHaveLength(2);
+  });
+});

@@ -68,6 +68,7 @@ import { ABRECHNUNG_ART, BLICK_ZIELE, abrechnungFehler, abrechnungRolleFehler,
   // le dépôt existant — règles pures, prouvées sans magasin.
   nachtragRolleFehler, NACHTRAG_OHNE_GRUND, NACHTRAG_MONAT_OFFEN,
   belegNorm, letzteAbrechnung } from "./abrechnung.js";
+import { schichtFahrtNachtragAn } from "./schichtFahrtNachtrag.js";   // T41 P1 P19
 
 // ------------------------------------------------------------
 //  LES LECTEURS DES ANCIENNES CLÉS — LA LISTE NOMMÉE.
@@ -1095,7 +1096,7 @@ const _roh = {
       && JSON.stringify(x.beleg || null) === JSON.stringify(belegRef || null)
       && clean(x.nachtrag && x.nachtrag.grund) === clean(grund)
       && (x.nachtrag && x.nachtrag.monat) === monat;
-    const schon = vorhanden.find(gleich);
+    const schon = schichtFahrtNachtragAn() ? vorhanden.find(gleich) : null;   // T41 P1 P19 ② (zeit:schicht_fahrt_nachtrag) — AUS : comme aujourd'hui
     if (schon) return { ...schon, unveraendert: true };
     await zusatzSchreiben(id, (alt) => {
       const z = leeresZusatz(alt, { sid, tag, person, ort });
