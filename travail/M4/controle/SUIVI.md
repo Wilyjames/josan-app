@@ -718,3 +718,8 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - M4 13:19Z : le GEL passe d'abord (VERLAUF : domaene Tankbeleg, puis F6). Règle pour toutes les fenêtres.
 - a2-droits : A14, P101 v2, banc A16 ACCEPTÉS (33/33) → 433745 v2 entre.
 - ASM-40 @b542dd63bf : doublons ETAT d'A.mig t40 combinés (170, 0 doublon). A.mig retire ; ASM-41-42 contrôle les doublons ETAT à la fusion SQL.
+
+## 13:22Z
+- 433010 / 433130 : diff ≠ prod (ajouts seuls, 9 et 13 lignes) → REFUS selon la règle M4, rapporté.
+- A.mig : 432970 à refaire sans DELETE.
+- ASM-40 @a4a90bc902 (FZ-06 sous clé, 390/390, t12 6/6) : accusé ; attend VERLAUF F6, puis A.mig 432590 / a2-droits.

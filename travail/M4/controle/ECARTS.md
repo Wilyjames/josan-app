@@ -156,3 +156,9 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 - 432970 (41, E7 K26) l.104 « delete from public.e7_432970_zusatz » : NEUF. C'est une table technique créée par la même migration (mémoire de chemins pour l'interrupteur). Même cas qu'433660 → décision M4 demandée.
 - 433010 (41, E7 K1) l.143/146, DELETE dans role_permissions (rechte_setzen, retrait d'un droit) : PAS NEUF. Même geste que la prod depuis 20261028030000_w4_rechte_einheit.sql (l'écran des droits retire par DELETE). Signalé à M4.
 - 433130 (40, R2 purge) l.157/177 : corps de s2_aufbewahrung_purgen « À L'IDENTIQUE » de 20261103180320, déjà en prod (rétention S2). PAS NEUF. Signalé.
+
+## 13:22Z — preuve par diff 433010 / 433130 (ordre M4 13:20Z)
+- 433010 (`origin/m4/t41-sql-v2-1114`) `rechte_setzen` vs prod `20261028030000_w4_rechte_einheit.sql` (dernière déf prod, 86cba9abef) : signature identique, corps DIFFÉRENT — 9 lignes ajoutées (v_k1 sous read_from[ma:schutz_kontoart], garde 42501 colonne Mitarbeiter), 0 ligne prod retirée.
+- 433130 `s2_aufbewahrung_purgen` vs prod `20261103180320_s2_aufbewahrung_sechs_monate.sql` : signature identique, corps DIFFÉRENT — 13 lignes ajoutées (maillon « purge » audit_kette, INSERT, aucun DELETE ajouté), 0 ligne prod retirée.
+- Règle M4 « une seule différence = refus » → les deux REFUSÉES en l'état. Rapporté à M4 ; décision M4.
+- 432970 : refaite sans DELETE (même traitement qu'433660), n'entre pas avant → donnée à A.mig.
