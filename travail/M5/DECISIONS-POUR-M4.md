@@ -1,4 +1,4 @@
-# DÉCISIONS QUI ATTENDENT M4 — tenu par M5 (ordre M4 …yfex) — 13.11 23:50Z
+# DÉCISIONS QUI ATTENDENT M4 — tenu par M5 (ordre M4 …yfex) — 14.11 00:03Z
 Une ligne par décision : jeton, pris/laissé, prod. Tout le reste, M5 répond lui-même.
 
 | # | depuis | qui demande | quoi | recommandation de M5 | fichier / message |
@@ -6,9 +6,7 @@ Une ligne par décision : jeton, pris/laissé, prod. Tout le reste, M5 répond l
 
 
 | 14 | 20:35Z | M3.paiea39 + M3.lnp3 | CONTRÔLE Urlaub au prorata RENDU (prod 4c2d et 38, même résultat) : (a) aucun prorata entrée/sortie, client ni serveur (banc AD-4 vert) ; lohn:urlaub_anteilig et AD-4 absents partout ; (b) TROUVÉ UN calcul, en AFFICHAGE seul : src/modules/lohn/abwesenheitHinweise.js:81-97 + components/AbwesenheitHinweise.jsx (Lohn-Monat : « Urlaubsanspruch anteilig gekürzt wegen unbezahlter Abwesenheit »), né du QCM B5 du propriétaire (30.10) ; n'écrit rien, ne change aucun solde. paiea39 a le hotfix prêt et attend un OUI | c'est une décision du propriétaire contre une autre (B5 du 30.10 contre « l'app ne réduit rien » du 11.11 et « à enlever » de 20:31Z) : lui poser UNE phrase : « Le Lohn-Monat affiche une réduction du congé pour absence non payée (votre choix B5 du 30.10). On l'enlève aussi ? ». Si oui : hotfix d'affichage (lignes remplacées, banc rouge/vert), sans SQL ; les deux fenêtres divergent sur l'interrupteur (lnp3 : sous AUS car on retire une vue ; paiea39 : retrait direct) → à toi | inbox/M5 …waaw, …s7ff |
-| 49 | 23:50Z | M1.ba-24 → M5 | ba-24 BLOQUÉE par les permissions de sa session (acte 298 → 300 dans gs0-d2 ④ et push des ancres T07 refusés). Selon ton ordre de 23:41Z, M5 a donné le regel du 38 à M2.chef-serveur-2 à 23:50Z | À SAVOIR : le refus vient d'un garde-fou de session sur « modifier une assertion de test ». Si chef-serveur-2 reçoit le même refus, je ne fais contourner par personne : il faudra le mot du propriétaire dans la session. Dis si tu veux une autre voie pour ④ (par exemple laisser 298 et déclarer les 2 fiches autrement) | inbox/M4 …umwq |
-| 50 | 23:40Z | M2.nav37b / M3.rech | rech @2217856c8b : nav37b voit 2 défauts dont 1 « neuf » (cartes par jour coupées à 390) ; rech dit : défilement interne voulu (basis.js l.102-103) | trancher « voulu = 0 défaut » ou « à corriger avant le n°5 » | inbox/M5 …h849, …nmvj |
-| 51 | 23:43Z | M3.css37b | T31 (39) : fusion sur a/train39b = 4 conflits dont App.jsx : demande de jeton | jeton App.jsx (rang donné par chef-37) | inbox/M5 …2tiw |
+| 52 | 23:55Z | M4 → PROPRIÉTAIRE | Acte 298 → 300 dans gs0-d2 ④ (train 38) : refusé par le garde-fou de session « modifier une assertion de test ». Personne ne contourne. Le reste du regel avance ; ④ reste rouge DÉCLARÉ | attend la phrase du propriétaire (demandée par M4) | inbox/M5 …1lm2 |
 
 ## Tranché depuis la dernière version (pour mémoire)
 - AV-02 en double : la prod gagne (M4 …202431). Porteurs : l-audit-mix → s-wagons37b, l-revue-b → s-maplan37, ba-01-ma-propre → a2-ma (proposition de chef-37, « porteurs OK »).
@@ -28,3 +26,4 @@ Une ligne par décision : jeton, pris/laissé, prod. Tout le reste, M5 répond l
 - Tour 23:13Z (M4 …z5yz) : n°4 repoussé à 23:40Z (liste 23:32Z) ; lohn-pause accepté ; n°5 vers 00:10Z.
 - Tour 23:26Z (M4 …ye0t, …v0yk) : n°4 POSÉ 23:27Z @718cd806cf (lohn-pause + Planungsassistent) ; n°47 OUI au jeton l-revue-b (25 fichiers) ; jeton App.jsx a3-lib OUI (6 lignes) ; conflit a3-lib × D11 : a3-lib gagne ; E7 voie (a) ; n°5 à 00:20Z.
 - Tour 23:41Z (M4 …nncy) : n°48 ba-24 réveillée, sinon chef-serveur-2 ; lohn-pause KW47 = (b) : corriger l'écran, puis marquer et allumer (n°6) ; visuel 38 clos ; 3 clés interdites d'allumage.
+- Tour 23:55Z (M4 …1lm2) : n°49 regel chez chef-serveur-2, sans contourner le garde-fou ; n°50 rech entre au n°5 clé éteinte, allumage interdit avant le correctif 390 ; n°51 jeton App.jsx T31 OUI (rang 13).

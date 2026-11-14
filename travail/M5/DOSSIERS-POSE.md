@@ -9,17 +9,18 @@ perf index @af47370afa, plan-update @05751add35, crédit de connexion @f8f6b0823
 
 ## DÉPLOIEMENT n°3 : POSÉ EN PROD 22:34Z @dcbc08928a (quelle-dokumente @aad5897f33 + tank @f47ca6b794 + 432670). Planungsassistent et ausgabe-art : reportés au n°4.
 ## DÉPLOIEMENT n°4 : POSÉ EN PROD 23:27Z @718cd806cf (lohn-pause @c5f8472e85, clé éteinte + Planungsassistent @140c716938). Vérifié par M5 : dcbc..718c = 0 signature, 0 auteur « Claude ».
-## DÉPLOIEMENT n°5 (00:20Z ; dossier complet 00:10Z) — contrôle M5 de 23:33Z
-Base : 718cd806cf. Re-merge demandé SEULEMENT à qui touche lohn.js, weekEinsaetzeCache.js, echtzeitKarte.js, PlanungsVergleich.jsx, styles/refonte/dispo.js ; sinon M4 merge lui-même.
-| hotfix | branche @tête | état | manque |
+## DÉPLOIEMENT n°5 (00:20Z ; dossier complet 00:10Z) — contrôle M5 de 00:03Z
+Base : 718cd806cf. Têtes vues par ls-remote à 00:00Z.
+| hotfix | branche @tête | état | verdict M5 |
 |---|---|---|---|
-| rech v5 | m3/rechnung-register-v5-1113 @2217856c8b | BON express 23:21Z ; merge-tree 718c propre ; rendu nav37b 23:40Z : défauts vus 2, dont 1 dit NEUF (cartes par jour coupées à 390) ; rech répond : défilement interne voulu | M4 tranche « neuf » ou « voulu » |
-| Datencenter + lueur | m4/hotfix-credit-1113 @6c91413b4c (TÊTE NEUVE 23:4xZ ; sur 718c, 0 auteur « Claude », 0 signature, 22520/21440/1901) | BON donné sur a4ad | dire ce que change 6c91 ; BON sur 6c91 ; rendu nav37b 390 |
-| lnp3 | m3/ln-papier-mehrfach-37-1113 @4a23d5a002 | propre | BON ; nav37b (8 rouges sur l'ancienne tête) |
-| ausgabe-art | m4/hotfix-ausgabe-art-1113 @17a2ffd91d | propre | BON ; re-rendu nav (2 mineurs 390) |
-| arbzg-schalter | m4/hotfix-arbzg-schalter-1113 @dc868511ab | pas sur dcbc | merge ; bloc Stammdaten AVANT/APRÈS ; 432680 (OUI A.mig ?) |
+| rech v5 | m3/rechnung-register-v5-1113 @2217856c8b | ENTRE (M4 23:55Z), clé rechnung.register_v5 ÉTEINTE ; allumage interdit avant le correctif 390 | COMPLET pour la pose |
+| Datencenter + lueur | m4/hotfix-credit-1113 @6c91413b4c | BON reçu par M4 ; propre | MANQUE : rendu nav37b 390 « défauts vus : 0 » |
+| ausgabe-art | m4/hotfix-ausgabe-art-1113 @17a2ffd91d | lecteurs 0 neuf ; propre | MANQUE : re-rendu nav « défauts vus : 0 » |
+| lnp3 | m3/ln-papier-mehrfach-37-1113 @4a23d5a002 | propre | MANQUE : passe 4239 + nav verts |
+| arbzg-schalter | m4/hotfix-arbzg-schalter-1113 @dc868511ab | pas prêt | n°6 |
+n°6 : lohn-pause écran (b) @851268db2a (4 bis + visuel nav37), correctif 390 de rech, ArbZG.
 ## TRAIN 38 (pose par UN commit de M4) — 23:50Z
-a/train38-1113 toujours @4d2b6100ca. Visuel : CLOS, rien ne bloque la pose. M1.ba-24 a répondu à 23:42Z : BLOQUÉE par les permissions de sa session (l'acte 298 → 300 et le push des ancres T07 lui sont refusés) ; elle propose de passer le regel. Ordre de M4 (23:41Z, point 1) appliqué par M5 à 23:50Z : REGEL DU 38 → M2.chef-serveur-2 (recette de ba-24 : inbox/M4 …umwq).
+a/train38-1113 toujours @4d2b6100ca. Visuel : CLOS, rien ne bloque la pose. M1.ba-24 a répondu à 23:42Z : BLOQUÉE par les permissions de sa session (l'acte 298 → 300 et le push des ancres T07 lui sont refusés) ; elle propose de passer le regel. Ordre de M4 (23:41Z, point 1) appliqué par M5 à 23:50Z : REGEL DU 38 → M2.chef-serveur-2 (recette de ba-24 : inbox/M4 …umwq). PRIS à 23:57Z, branche m2/chef-serveur-2-regel38-1113.
 MANQUE : tête de regel, suite (parts), BON. RÉSERVE : si la session de chef-serveur-2 refuse aussi l'acte 298 → 300, personne ne contourne : c'est le propriétaire qui ouvre la permission.
 INTERDITS D'ALLUMAGE après la pose (M4 23:41Z) : ui:zentrale_kopf, fuhrpark:fahrzeug_notiz_eng, josan.vorwarnen.
 
