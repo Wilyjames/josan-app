@@ -1,0 +1,71 @@
+# P1 P39 (Audit 18-K4/K5 + 02-M5) · train 41 · couloir LU · M3.lu · branche m3/t41-lu-1114
+# Remplacements purs (aucune insertion) ; numéros lus sur le candidat e0744362ca (App.jsx = 22520 lignes, inchangé après).
+# 02-M6 (l.19755–19763, cloches en un lot) N'EST PAS ici : il passe à M3.ma-a (= P3 P67).
+# Interrupteurs : urlaub:uebertrag_verfall_waechter (la sentinelle, montée l.5568, ne fait rien AUS) ; antraege:gespraech_glocke (l.19746, AUS = undefined → repli Verwaltung d'aujourd'hui).
+# Les lignes 21361–21366 sont un commentaire (18-K5 : la date du report = 31.03 inclus).
+# Sources : fix/k3-abwesenheit-rest 5845ffc011, 63477bfb86 (02-M5) ; mon code : m3/t41-lu-1114 (luSchalter.js, UebertragVerfallWaechter.jsx).
+fichier : src/legacy/App.jsx
+ligne : 404
+ancienne ligne EXACTE :
+import AbwesenheitWaechter from "../modules/abwesenheit/components/AbwesenheitWaechter.jsx";
+nouvelle ligne :
+import AbwesenheitWaechter from "../modules/abwesenheit/components/AbwesenheitWaechter.jsx"; import UebertragVerfallWaechter from "../modules/verwaltung/components/UebertragVerfallWaechter.jsx"; import { luAn, LU_SCHALTER } from "../modules/abwesenheit/luSchalter.js";   // Audit 18-K4 + 02-M5 (P1 P39, couloir LU) : la sentinelle et la cloche « Gespräch » sous leurs clés AUS
+
+fichier : src/legacy/App.jsx
+ligne : 5568
+ancienne ligne EXACTE :
+          <AbwesenheitWaechter antraege={props.antraege} mitarbeiter={data.stammdaten.mitarbeiter}/>
+nouvelle ligne :
+          <AbwesenheitWaechter antraege={props.antraege} mitarbeiter={data.stammdaten.mitarbeiter}/><UebertragVerfallWaechter mitarbeiter={data.stammdaten.mitarbeiter}/>
+
+fichier : src/legacy/App.jsx
+ligne : 19746
+ancienne ligne EXACTE :
+        tausch:["dispo:einsatzleiter"],
+nouvelle ligne :
+        tausch:["dispo:einsatzleiter"],gespraech:luAn(LU_SCHALTER.GESPRAECH_GLOCKE)?["dispo:teamleiter","dispo:chefin"]:undefined,   // Audit 02-M5 (P1 P39) : le Gespräch sonne chez qui décide (ENTSCHEID_RECHT.gespraech) ; clé AUS = undefined → le repli Verwaltung d'aujourd'hui
+
+fichier : src/legacy/App.jsx
+ligne : 21361
+ancienne ligne EXACTE :
+                  uebertragGueltig → now < `${jahr}-03-30T00:00:00`
+nouvelle ligne :
+                  uebertragGueltig → now < `${jahr}-04-01T00:00:00` (27.10, F3)
+
+fichier : src/legacy/App.jsx
+ligne : 21362
+ancienne ligne EXACTE :
+              Le report expire donc le 30 mars AU MATIN. Un Mitarbeiter qui lit
+nouvelle ligne :
+              Le report vaut donc jusqu'au 31.03 inclus (Audit 18-K5) — et la
+
+fichier : src/legacy/App.jsx
+ligne : 21363
+ancienne ligne EXACTE :
+              « 31.03 » sur SON écran peut poser un jour le 30 en croyant son
+nouvelle ligne :
+              ligne ci-dessous dit « gilt bis 31.03. », la même date. (Le 14.08,
+
+fichier : src/legacy/App.jsx
+ligne : 21364
+ancienne ligne EXACTE :
+              report encore valable, et découvrir qu'il a été décompté de son
+nouvelle ligne :
+              la règle tombait encore au 30.03 : l'écran et la logique ne
+
+fichier : src/legacy/App.jsx
+ligne : 21365
+ancienne ligne EXACTE :
+              droit courant. Sur un solde de congés, un jour d'écart est un
+nouvelle ligne :
+              disaient pas le même jour. Sur un solde de congés, un jour d'écart
+
+fichier : src/legacy/App.jsx
+ligne : 21366
+ancienne ligne EXACTE :
+              litige, pas une coquille.
+nouvelle ligne :
+              est un litige, pas une coquille.)
+
+# BANC À AJOUTER PAR L'ASSEMBLEUSE AVEC CES LIGNES (il lit App.jsx) : src/modules/abwesenheit/__tests__/p39-app-lignes.test.js
+# contenu : travail/M4/lignes/T41/P1-P39-banc.test.js (à copier tel quel).
