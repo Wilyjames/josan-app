@@ -19,3 +19,4 @@ Références : PROD = origin/coord/train-ecrans-5 @86cba9abef ; T39 = origin/a/t
 ## Mes items maintenant
 - 41 : GF-19 (après le RENDU de GF-07 par C1a), puis GF-21 (après le RENDU de GF-20 par C1a). GF-12 : en attente du retrait par M4.
 - 42 : GF-25 (en attente de M4).
+- …9ic1 (M5, URGENT, 09:51Z) : frontière RAPPELS — M4 écrit SEUL todo/erinnerungsWaechter.js, todo/repository.js, koordination/components/KoordinationWaechter.jsx et supabase/functions/push-dispatch. Vérifié : GF-19 (d2702ad865) et GF-21 (25a02790c4) ne touchent AUCUN de ces fichiers (seul le banc todo/__tests__/repository.test.js est cité ; s'il faut le recaler, je le demande à M4). Je garde TodoEcke.jsx et le reste de koordination/**. GF-25 : BLOQUÉ, rien codé. GF-12 : preuve de retrait = src/modules/todo/components/AufgabePanel.jsx:611-616 + banc src/modules/todo/__tests__/ba07-01-leeres-detail-ohne-links.test.jsx (prod @86cba9abef).
