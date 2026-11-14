@@ -192,3 +192,7 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
   - (b) antraege et sonstige_antraege répondent « aus » sous EIN ;
   - (c) du code mort l.373 et l.441.
   SOCLE mesure d'abord (b) : si c'est le défaut d'un item 40–42, son porteur le corrige DANS son train. Sinon, (a), (b) et (c) vont dans TROUS (D7-BANC), après 43, porteur SOCLE.
+
+## 13:34Z — réponses du propriétaire (mot pour mot : « 1 . Oui laisse comme ca . 2 -oui tu peux »)
+- 1. teamleiter → sonder.verdienst_je_person (allumé par l'écran des droits le 30.10) : VOULU, « laisse comme ça ». On ne le retire pas. Il ne fait PAS partie du geste G n°54 (les 6 droits d'écriture restent prévus au 43). Cela précise la décision du 27.10 pour ce seul droit de LECTURE.
+- 2. echtzeitKarte.js : « oui tu peux ». UNE SEULE régénération au gel 39, par son générateur (node scripts/echtzeit-karte.mjs), pour remettre au vert w2-datenschicht P04. La règle « echtzeitKarte.js n'entre jamais dans un lot » reste valable pour tout le reste.
