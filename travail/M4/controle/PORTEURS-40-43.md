@@ -1,0 +1,109 @@
+# PORTEURS 40–43 — contrôle CTRL 2026-11-14T11:02Z
+
+Méthode (rejouable) : scratchpad porteurs.py — pour chaque ligne de SUIVI aux trains 40–43 sans fenêtre, recherche du code dans FENETRES.md (M4), fen/*.txt, fiches M3, REPARTITION-PROGRAMME.md (M5), plages A19–A22 / MT-01 à MT-09 comprises, codes nus P1/P3 dans les fiches du bon plan.
+
+Résultat : 252 lignes examinées ; **87 SANS PORTEUR** ci-dessous ; les autres ont au moins une fenêtre qui les cite (à confirmer au RENDU).
+
+
+## Train 40/41 — sans porteur (6)
+| item | train | quoi |
+|---|---|---|
+| P1 P03 | 39 (ajout ; sinon tête du 40 si le banc | Paquet paie D14 en un wagon (P03a–P03e), toutes les règles d |
+| P2 D10 | 39–41 | Pose des numéros < 433080 après 433070/433080 (432920, 43297 |
+| P2 B8 | 40 | Client « Schicht nach dem Versand » juge comme le serveur | |
+| P2 C6 | 41 | Mot de passe : 10 caractères minimum (PasswordModal, MaProfi |
+| P2 F9 | 41 | Remise à zéro des tableaux : le Verlauf compte les domaines  |
+| P4 SM-15 | 41 | Bande Josan « chic » : filet d'or, une ligne par phrase au b |
+
+## Train 42 — sans porteur (39)
+| item | train | quoi |
+|---|---|---|
+| P2 A18 | 42 | Documents : la demande de correction « feld » passe sous le  |
+| P2 A23 | 42 | Bancs droits jamais écrits : garde 120510 qui se contente d' |
+| P2 A24 | 42 | Requête de lecture qui compte en prod les cellules aux clés  |
+| P2 B2 | 42 (preuve seule) | Masque Lohn du Verlauf (G10) | |
+| P2 B10 | 42 | E-mail gardé : App.jsx utilise l'e-mail comme nom (`wer`, se |
+| P2 B13 | 42 | Notfallkontakt : texte « qui voit » aligné sur role_permissi |
+| P2 B14 | 42 | Documents médicaux : nom de l'examinateur et note masqués sa |
+| P2 B17 | 42 | « abwesend » montré aussi pour les congés, pour qu'on ne dev |
+| P2 D11 | 42 | Backfill du plan : ne remplit que les lignes vides + mode es |
+| P2 E3 | 42 | ZEILE-C « Blob aus » par domaine + liste de validation (kv_b |
+| P2 E4 | 42 | AZK-Einstellungen : copie serveur en lignes + inscription au |
+| P2 I1 | 42 | 46 messages d'erreur passent par fehlerKlartext (29 modules) |
+| P2 I2 | 42 | Canal d'erreurs des requêtes (meta.lesefehler) nommé dans «  |
+| P2 I4 | 42 | Listes vides : « Konnte nicht geladen werden » + « Erneut la |
+| P3 P89 | 42 | D5 suite : juge SQL par clé de cellule + lecture de state:wa |
+| P3 P90 | 42 | D5 restes : grille PlanEdit recalculée à l'arrivée de la lis |
+| P3 P91 | 42 | « Ganze Woche bestätigen » d'un geste dans MaPlan (sammeln c |
+| P3 P92 | 42 | Dispo : écart audit plan-schicht — l'index 17 montre les ent |
+| P3 P94 | 42 | Sakra modifie le LN digital de son chantier (nouvelle versio |
+| P3 P95 | 42 | Garde serveur du Wochenplan : seul « schreiben.plan » écrit  |
+| P3 P97 | 42 | Duplizieren : la ré-indexation ne réécrit plus 8 magasins ap |
+| P3 P98 | 42 | A12 : refus de l'hôte ≠ arrêt des Schichten suivantes ; un s |
+| P3 P99 | 42 | CSS Komm jamais écrits : toast « Neue Benachrichtigung » cou |
+| P3 P100 | 42 | Cloches : la pastille d'un Bereich ouvre l'onglet qui porte  |
+| P3 P101 | 42 | Team « Alle Mitarbeiter » : retrait d'un message abusif par  |
+| P3 P102 | 42 | Anträge : sur un refus non nommé, la porte ne rend plus `ant |
+| P3 P103 | 42 | Abwesenheit : panneau « Auswirkungen » aussi sur un congé ;  |
+| P3 P104 | 42 | MA Heute et profil, défauts jamais corrigés : deux titres «  |
+| P3 P105 | 42 | Contrôle visuel MA-design contre les maquettes (1b, b1r9, b1 |
+| P3 P106 | 42 | Tâches MA : cartes Rückgabe / Nachweise ; phrase Sakra-Kanal |
+| P3 P107 | 42 | KW47 : marquer « P0 » les 2 Main KORIDOR (ordre « fais-le ») |
+| P3 P108 | 42 | À PROUVER par le contenu : hotfix sakra-team, hotfix plan-up |
+| P3 P122 | 42 | Plan : chaque sauvegarde relit la semaine entière avant d'éc |
+| P3 P123 | 42 | Team/Chat : l'e-mail sert encore de nom (App.jsx l.2962 « we |
+| P4 GF-15 | 42 | ba-07 F3 : le bouton flottant Josan couvre « Fragen » de l'A |
+| P4 GF-27 | 42 | PR-gf-f-01 : champs < 16 px au téléphone (216 sur 375 en pro |
+| P4 GF-28 | 42 | PR-gf-f-03 : lignes styles.js 3337, 2888, 5060 (= PR-tl-f-02 |
+| P4 ST-21 | 42 | `.wis-kopf` (Wirtschaft) colle à 0 sous un fil à 3 niveaux | |
+| P4 ST-22 | 42 | c-stat 08 : au bureau les boutons tombent à 35 px | |
+
+## Train 43 — sans porteur (42)
+| item | train | quoi |
+|---|---|---|
+| P2 A10 | 43 | Permis TL/EL v4 : la clé est livrée, il manque l'allumage | |
+| P2 A13 | 43 | Droit séparé « LN-Postfach : accepter, archiver, clôturer »  |
+| P2 C13 | 43 | Déconnexion forcée de tous les comptes après e16_01 | |
+| P2 D9 | 43 (geste staging) | Dérive staging : 20261108270900 waechter_uk_bedarf_berlin «  |
+| P2 E6 | 43 | state:dokumente (3,25 Mo, réécrit entier, +14 %/jour) : pose |
+| P2 F7 | 43 | Archiver (jamais supprimer) la semaine aberrante du 28.08.20 |
+| P2 L2 | 43 | E3 staging : août 2026 « geschlossen » hors KV aligné ; miro |
+| P2 L7 | 43 | Déployer en prod les Edge admin-accounts, notify, kartenlink |
+| P3 P109 | 43 | Allumage Plansperre (3 clés) | |
+| P3 P110 | 43 | Allumage joignabilité | |
+| P3 P111 | 43 | Allumage « seulement ses propres messages » | |
+| P3 P112 | 43 | Allumage Bautagebuch v2 | |
+| P3 P113 | 43 | Allumage Arbeitsunfall MA | |
+| P3 P114 | 43 | Allumage NK et Dokumente | |
+| P3 P115 | 43 | Allumage kvs:dokumente (OUI du propriétaire 14.11 04:39Z) | |
+| P3 P117 | 43 | Allumage Dokumente stricts | |
+| P3 P118 | 43 | Allumages Plan divers | |
+| P3 P119 | 43 | Allumages écrans | |
+| P3 P120 | 43 | Allumages livrés AUS (Komm/Anträge/MA) — partagés | |
+| P3 P121 | 43 (non allumé) | ArbZG : planung:arbzg_streng, josan.arbzg_tor, josan.vorwarn |
+| P4 GF-29 | 43 | Audit CSS du profil GF (2920 cases, 146 écrans, 10 défauts)  |
+| P4 SM-05 | 43 | Auftragsbuch serveur (livre des ordres côté serveur) | |
+| P4 SM-06 | 43 | Gedächtnis : mémoire et veilles de Josan côté serveur (G8) | |
+| P4 SM-07 | 43 | Réglages Smart : bande à 7 lignes, Verbunden partout, Erfahr |
+| P4 SM-08 | 43 | Autres clés smart.* livrées (dauerauftrag_server, kette_komp |
+| P4 SM-10 | 43 | kein_modell (classé « abandonné », à réintégrer) : fiche d'a |
+| P4 SM-16 | 43 (abandon tranché : ne pas fusionner) | Les branches SMART d'octobre : smart-ketten-hosts @fcb39ee7c |
+| P4 SM-18 | 43 (ne pas reprendre) | a/chef-uniques-smart-1112 @365a394fbf (union smart-ch4 + jos |
+| P4 PN-13 | 43 | Nachtrag-Tracker (alarme du suivi des Nachträge) | |
+| P4 PN-17 | 43 | `chantier:spiegel_lesen_wie_kv` : la Baustelle se lit comme  |
+| P4 PN-21 | 43 (abandon proposé) | G24 : ajouter 'storniert' à l'enum `nachtrag_status` | |
+| P4 PN-22 | 43 (abandon : la prod archive, G25) | qcm_a5 nachtraege_wache (20261031141700) | |
+| P4 PN-23 | 43 (abandon maintenu) | s-chantier datei-vorkommen 421910, 421920, 421940, 421960 | |
+| P4 ST-13 | 43 (abandon) | Seuil MIN_KOEPFE = 2 (montant caché sous 2 personnes) | |
+| P4 ST-14 | 43 | Leerstand : une maison sans occupant compte 100 % Leerstand  |
+| P4 ST-25 | 43 | Décisions Statistiques D1, D3–D6 jamais tranchées | |
+| P4 MT-10 | 43 | `material:stueck_familien` : fiche en prod ; code porté par  |
+| P4 KS-13 | 43 | Archive hebdomadaire Kraftstoff | |
+| P4 KS-14 | 43 | Saisie Kraftstoff après coup par le MA | |
+| P4 FZ-16 | 43 | Livrés AUS au 38 : T02 Schaden sur tout véhicule (432330), T |
+| P4 UK-14 | 43 (abandon de 422000/422200 : couvert) | s-flotte : montants Miete et état de la Kaution aux seuls pr |
+| P4 VW-19 | 43 | 7 fiches stammdaten divergentes entre le blob et la table (C |
+
+## Trouvé à la main
+- P3 P81 → M4.DATENCENTER (porte le code ; M3 a P81/P83 sur le même sujet)
+
