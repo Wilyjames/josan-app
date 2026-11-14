@@ -1,0 +1,26 @@
+# PREPA — couloir C2a Statistik (M4.r-paie-39) · 14.11 · prod @86cba9abef
+Aucun code avant le gel du 39. Une ligne par item : source@tête · commit utile · fichiers (+/-, hors tests) · état en prod · taille · besoin.
+Toutes les branches sources CONFLICTENT avec la prod ET le 39 (merge-tree) : on reporte le commit utile à la main, pas de fusion de branche.
+
+## Train 41
+- GF-06 (part statistik) · fix/luecken-statistik@1f5e507515 · e897795485 · statistik/logic.js 1/1, lib/smart/bilanzWoche.js 13/1, BilanzWoche.jsx 1/1, App.jsx 6/6, GfCockpit.jsx 10/10 (→ C1a) · absent de la prod (periodeSchritt, « Keine Momentaufnahme ») ; quartalLabel déjà dans lib/dates.js · P/M · JETON App.jsx (6 lignes, remplacement) + partage GfCockpit avec C1a.
+- GF-10 · fix/cockpit-k23-kachel-luecke@2892a16e9c · d59681812b (part statistik) · firmenkosten.js 19/2, lohnkosten.js 1/1, logic.js 57/8 (à marier avec `ohneLohn` de la prod), StatistikBereich.jsx 20/20, WirtschaftCockpit.jsx 1/1 ; GfCockpit 9/9 → C1a ; projekte/* hors couloir · absent de la prod · M · dépend GF-07 ; laisser projekte/* à son couloir.
+- GF-14 · m1/ba-07-gf-1111@54d60e0245 · fe645237d0 · KostenInventar.jsx 10/0 · DÉJÀ EN PROD (« ✓ Standard » + « angepasst », ancre statistiker-kostenmodell-ist-standard) · 0 · à clore par preuve de contenu, rien à coder.
+- ST-02 · feat/qcm-g1@48a53638f6 · d2702ad865 (WIP) · wirtschaft.js 25/0, WirtschaftCockpit.jsx 7/2 ; koordination/* 100+ lignes hors couloir · absent de la prod (K20.15 Frist Pflicht) · P côté statistik · commit marqué WIP « ungeprüft » : relire avant report ; koordination → son couloir.
+- ST-03 · feat/qcm-los-a1@3074351c06 · 3074351c06 · statistik/lohnkosten.js 66/0 (lohnkostenBeimAbschluss, abschlussPerioden, kategorienSpanne, lohnkostenAgregatVon), MonatsAbschluss.jsx 5/5, LohnBereich.jsx 3/3 · absent de la prod (lohnkostenAblegen existe déjà : LohnkostenAblage.jsx) · M · ZONE PAIE/abschluss (M3) → qui porte ? derrière AUS.
+- ST-04 · feat/qcm-los-a1@3074351c06 · 3074351c06 · abschluss/logic.js 14/1 (laufenderMonatWarnung), MonatsAbschluss.jsx · absent de la prod ; la prod a l'interrupteur abschluss.laufender_monat_zu (A2-durch, repository.js:461) = autre chose (porte), pas l'avertissement · P · zone abschluss (M3) → même question.
+- ST-05 · feat/qcm-los-a1@3074351c06 · 3074351c06 · statistik/befunde.js 11/11 (monatsTor nachAbschlussErlaubt) · absent de la prod · P · derrière AUS.
+- ST-06 · fix/cockpit-k23-kachel-luecke@2892a16e9c · d59681812b · statistik/logic.js (periodenDatum, dans les 57/8 de GF-10) · absent de la prod · P · dépend GF-06 ; même commit que GF-10.
+
+## Train 42 (jamais écrits)
+- PN-18 · aucune source · ancre StatistikBereich.jsx:922 · P · dépend GF-06.
+- ST-15 (Finanzen = paie) · aucune source · M · zone paie → derrière AUS, clé à nommer.
+- ST-16, ST-17 · aucune source · P chacun.
+- Inventaire « tous les coûts → Statistiker » · aucune source · base DECISIONS-PROPRIETAIRE l.37 + mon LOHN-PARAMETER-INVENTAIRE · M.
+- « Personalbuch → Statistik » · aucune source · DECISIONS l.30 (Lohnbuchhaltung + GF, côté serveur aussi) · M · côté serveur = SQL sans numéro → M1.a3-sql.
+
+## Questions à M5
+1. ST-03/ST-04 touchent abschluss (zone M3) : je les porte ou M3 ?
+2. GF-06/GF-10 partagent GfCockpit.jsx avec C1a (M2.a2-durch) : je laisse GfCockpit à C1a.
+3. « Statistik D1, D3–D6 » (train 42) n'est dans aucune liste : à qui ?
+4. GF-14 déjà en prod : je le clos par preuve de contenu ?
