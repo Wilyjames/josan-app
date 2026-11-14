@@ -250,8 +250,17 @@ const kv = {
     // refuser une ligne que Dispo a tranchée entre-temps.
     const ok = await durchSchreiber(schreibe, liste, { gelesen: a });
     if (!ok) {
-      const jetztDa = (await frischeListe()).find((x) => x && x.id === id) || null;
+      const frischNach = await frischeListe();
+      const jetztDa = frischNach.find((x) => x && x.id === id) || null;
       if (jetztDa && !abwesenheitUnentschieden(jetztDa.status)) return nein({ entschieden: true });
+      // P102 (train 42) — REFUS NON NOMMÉ : l'écrivain a dit non sans dire
+      // pourquoi (hors ligne, 42501, conflit de version) et la demande est
+      // restée ouverte. La porte ne rend alors QUE ce qu'elle a lu : la
+      // demande telle qu'elle est au magasin et la liste fraîche. Rendre
+      // `neu` et `liste` — l'état qu'elle VOULAIT écrire — faisait peindre
+      // « zurückgezogen » sur une demande qui ne l'est pas.
+      return { ok: false, aus: false, fehlt: !jetztDa, fremd: false, entschieden: false,
+        antrag: jetztDa, antraege: frischNach };
     }
     if (ok) await logEreignis({ domaene: "antraege", aktion: "antrag_zurueckgezogen", akteur: neu.zurueckgezogenVon,
       vorher: a.status, nachher: "storniert", grund: neu.zurueckGrund,
