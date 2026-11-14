@@ -227,3 +227,6 @@ Validation du propriétaire (11:20Z) : « je suis d'accord avec ce programme » 
 - 14:47Z · A22 contre P18 (befehle.js l.271, 41) : UNE ligne. Le maId explicite de P18 a la priorité ; celui d'A22 n'est qu'un repli, sous ma:homonym_kein_namensrueckfall. Sous AUS, même comportement que P18. Écrit par le déposant M5, banc rouge d'abord.
 - 14:47Z · t12-etat-cible (41) : les 4 clés client (ln:kompass_nur_gelesen, ln:rechnung_rueckweg, ma:heute_karte, ma:startpunkt_meldung) sont retirées de l'ETAT AU 41 par A.mig ; leurs fiches restent (règle ⑦).
 - 14:47Z · GF-06 MonatView (41) : porteur C1a, clé gf:cockpit_periode ; C2a s'aligne (QUARTAL_SPRUNG retiré). ST-12 @9ad5fbd74d OUI au 41 (apport net). ST-14 @4e90a159c1 OUI au 42.
+- 14:49Z · kraftstoff-sans-source.mjs : ce n'est pas un banc (aucun appelant, exit 0) ; c'est un outil de diagnostic, sa dérive va dans TROUS. Il ne bloque pas le gel 39.
+- 14:49Z · P49 v2 (433315, 42) : R3 de paiea39-r → RESSERRER. A.mig v3 : l'exception du master réel ne lève QUE « ajout seul » ; le contrôle de forme et celui des mois clos restent. 0 DELETE, quatre yeux paiea39-r + a2-droits.
+- 14:49Z · KS-02 (42) : numéro par A.mig, dans t42-sql. KS-16 (42) : JOUBAR-TABELLE.json régénéré UNE fois par M4 au gel du 42 (scripts/v10/lauf4/joubar.mjs), même règle que la carte.
