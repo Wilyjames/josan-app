@@ -67,3 +67,4 @@ Base : a/train37-1113 (WAGONS.md 07:58Z : 40+ montés). GEL 08:45Z. Prod actuell
 - 14.11 01:49Z prod = coord/train-ecrans-5 @1c3b16b892 (n°7 : ausgabe-art) ; clé material:ausgabe_ablage_foto = an (01:50Z).
 - 14.11 02:03Z prod = coord/train-ecrans-5 @41551759f5 (n°8 : rech Storno) ; clé rechnung.register_v5 = an (02:05Z).
 - 14.11 03:04Z FILE-38 v2 posée en prod (24) ; 03:05Z prod = coord/train-ecrans-5 @d1566eb86a (TRAIN 38, squash).
+| 14.11 03:24Z | migration 20261113433070 (D8 ①) | staging 03:23Z, prod 03:24Z | sondes v2 @038bb77873 conformes ; AUS |
