@@ -21,6 +21,9 @@ import { DAYS_S } from "../../../lib/dates.js";
 import { isRegStorno } from "../../../lib/geld.js";
 import { schichtNummern } from "../erloesSchicht.js";
 import { rechnungZuNr, rechnungFelder, vorschlaegeFuerSchicht } from "../registerV5.js";
+// n°6 (nav37b …yxn4, M4 …im6w) : à 390 px, la règle commune « liste de cartes bornée à 62vh » (refonte/basis.js l.103)
+// coupait les cartes par jour dans une boîte à défilement interne. Ce bloc montre la liste ENTIÈRE (style en ligne, aucun CSS global).
+const GANZ = { maxHeight: "none", overflow: "visible" };
 
 const eur = euroOderStrich;
 
@@ -74,7 +77,7 @@ export default function ErloesMehrfach({ schichten = [], zuordnung = {}, rechnre
     </span>;
   };
   return <div data-anker="erloes-mehrfach">
-    <div className="table-scroll ts-karten"><table className="tbl tbl-karten">
+    <div className="table-scroll ts-karten" style={GANZ}><table className="tbl tbl-karten">
       <thead><tr>
         <th>{tt("Tag")}</th><th>{tt("Baustelle")}</th><th>{tt("A-Nr.")}</th>
         <th>{tt("Rechnung (Kasten)")}</th><th>{tt("Rechnungen (Schicht)")}</th>
@@ -99,7 +102,7 @@ export default function ErloesMehrfach({ schichten = [], zuordnung = {}, rechnre
         })}
       </tbody>
     </table></div>
-    {darf && baustellen.length > 0 && <div className="table-scroll ts-karten"><table className="tbl tbl-karten" data-anker="erloes-baustelle-zuordnen">
+    {darf && baustellen.length > 0 && <div className="table-scroll ts-karten" style={GANZ}><table className="tbl tbl-karten" data-anker="erloes-baustelle-zuordnen">
       <thead><tr><th>{tt("Baustelle")}</th><th>{tt("Rechnung für alle Schichten der Baustelle")}</th></tr></thead>
       <tbody>
         {baustellen.map(([name, ss]) => <tr key={name}>
