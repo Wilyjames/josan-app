@@ -464,3 +464,9 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 ## 2026-11-14T18:46:47Z — verrou : deux clés pendant 7 min (E42, information)
 - 18:31Z M4 écrit « VERROU LEVÉ » pour n°1 (kd1l) alors que CTRL le tenait jusqu'à err24 +15 (fichier non levé) ; 18:38:33Z M4 prend le verrou pour le hotfix partie 1 (jw32) pendant la fenêtre +15 de n°1. Aucun geste simultané (n°1 : prod faite 18:26:42Z, reste une lecture err24). Pas de dommage.
 - Règle : le verrou ne change de main que par VERROU-ALLUMAGE.md ; un geste urgent du propriétaire passe par un message à CTRL qui lève puis repose, dans la minute. CTRL lit le bus toutes les 5 min tant qu'un verrou est tenu.
+
+## 2026-11-14T18:55:09Z — gel 39 : deux écarts VOULUS (M4 DECISIONS 18:45Z, rien à défaire)
+- Voile Zentrale 24 px ; compteur tutoriel 0/1. Notés à la demande de M4 ; voulus.
+
+## 2026-11-14T18:55:09Z — organisation (ordre du propriétaire relayé par M4 18:54Z)
+- Toute communication par outils/bus.mjs ; une seule source de vérité (plan/, controle/, NUMEROS, fen/commun.txt). Écart relevé : VERLAUF a déposé sa ligne PROPRE dans travail/M6.ctrl/PROPRE-VERLAUF.txt et ASM-40 dans inbox/M6.ctrl/PROPRE-ASM-40.md à la main (sans en-tête) → corrigé en avant : désormais bus.mjs seul.

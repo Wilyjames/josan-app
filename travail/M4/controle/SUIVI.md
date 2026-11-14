@@ -1070,3 +1070,11 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - n°1 FINI : err24 prod +16 min = 0 → verrou n°1 levé. Verrou actuel : M4, hotfix partie 1 @dbf7415f25 (pris 18:38:33Z). Écart E42 noté (information).
 - Hotfix partie 2 @5da007bdfd (même branche, nav37) : 1 commit, dispo.js −34/+1 (le bloc du hotfix 13.11 du Planungsassistent retiré), banc hotfix-1113 réécrit clause par clause (8 it → 8 it, 20 expect retirés / 25 ajoutés, chaque clause remplacée et nommée « retour voulu »), 988 migrations, E64 0. Mesures pa2 (travail/M2.nav37/hotfix-dispo-fein/pa2/) : V2 = référence d'avant le 13.11 à 1440 et 390 (recouvrement de la bulle à 390 = déjà dans la référence). CONFORME → 2e geste, APRÈS le RENDU de la partie 1.
 - Ordre des allumages 38 (E51, par commande) : n°5/n°6 BLOQUÉS (cron horaire AJOUT 40 A.mig pas en prod : le 40 n'est pas en prod) ; n°7 `fuhrpark:schaden_jedes_fahrzeug` PRÊT (captures aaade41fde ⊂ gel ; lecteurs SchadenMelden.jsx/schadenMelden.js inchangés ; seul fuhrpark/repository.js diffère : 1 import inutilisé retiré, bcc5af9c2a) ; puis n°8 (après n°7) ; puis `fuhrpark:fahrzeug_notiz_eng` (432910 en prod, captures OK) ; n°9 attend F6 en prod (40) + captures ; n°10 attend A8 + A9 en prod.
+
+## 2026-11-14T18:55:09Z — passe 18:54Z (M6.CTRL)
+- Verrou : M4, hotfix partie 1 (depuis 18:38:33Z) ; RENDU pas encore reçu.
+- Registre corrigé (M4 18:45Z) : TRAIN-41 l.149 ST-04 SANS OBJET ; l.163 MT-06 SANS OBJET ; TRAIN-42 l.7 P53 DÉJÀ FAIT bf82ccef5a (ancêtre du 42, vérifié). Aucun changement de train.
+- F8 (A) v2 @ec04a9b764 : OUI M6.diag (8 mutants rouges, 33/33) → F8 complet (B 1dfd6993df + libellé 45bd1ed211 + A v2 ec04a9b764) à ASM-41-42 au 42.
+- B9 @ff4f1e0f97 : OUI M6.diag + 1 réserve (frontière REL_PARAM_RE : = : [ ` ; refresh token opaque sort entier) → correctif d'une ligne + témoin par M3.plan-b AVANT la pose.
+- P94 client m3/t42c-ln-a-1114 @608dcaaa49 : OUI M6.a2-droits (kein_recht sans profil ; 1312 verts, 0 rouge neuf) → ASM-41-42 au 42.
+- 40 @52899929ec : RENDU-tête ASM-40 (J5 d740a4a03d + ACTE 433000), 49/49, E64 0 : CONFORME.

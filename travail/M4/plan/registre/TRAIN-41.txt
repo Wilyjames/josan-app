@@ -146,7 +146,7 @@ P4 PN-10 | Storno d'un Nachtrag DÉJÀ genehmigt, motif obligatoire, ne compte p
 P4 PN-11 | Après création/modification d'un projet, l'écran attend la relecture (12 appels `invalidiere`) | 41 | C3 | —
 P4 ST-02 | K20.15 : Frist obligatoire pour une décision / mesure du Wirtschafts-Cockpit | 41 | C2 | —
 P4 ST-03 | A4 : à la clôture du mois de paie, le coût salarial par chantier s'archive seul | 41 | C2 (+ zone pai | —
-P4 ST-04 | A7 : avertissement quand on clôture le mois en cours | 41 | zone paie | (voir `abschluss.laufender_monat` posé a
+P4 ST-04 | A7 : avertissement quand on clôture le mois en cours | 41 | zone paie | (voir `abschluss.laufender_monat` posé a · ÉTAT : SANS OBJET pour le code (M4 DECISIONS 17:25Z et 18:45Z : l'écran refuse déjà la clôture du mois courant, AUD-D16-G5-002 au gel ; allumage abschluss.laufender_monat_zu → TROUS) — annoté M6.CTRL 18:55Z
 P4 ST-05 | K0304.11b : un Befund et sa tâche se créent dans un mois clos (chiffres inchangés) | 41 | C2 | —
 P4 ST-06 | G16-b : bornes de période lues au jour de Berlin | 41 | C2 | —
 P4 ST-07 | rev-statistik : « Lohn vorläufig » au Cockpit et lacune à la Wirtschaft (P038, = ba-07 F7 BLOQUANT) ; trier/changer de période sans refaire buildGeld (c-stat 01-02) ; Befunde mois clos en un | 41 | C2 (part GfCoc | —
@@ -160,7 +160,7 @@ P4 MT-02 | ba-05 Fehlschlag / Storno / Korrektur : transfer_strittig hors veille
 P4 MT-03 | ba-05 divers : Defekt traité par pièce entière (C3) ; badge « unter Mindest » sur le disponible (C4) ; Ausgabe·Rückgabe nomme le receveur (C5) ; Baustelle = normName (D1) ; jambe de départ p | 41 | C7 | —
 P4 MT-04 | ba-05-suite : droit Material sur inventarFeld (material-1) ; Teilannahme « fehlt » (motif MA lu, reliquat gesperrt, cloche `restFehlt`) ; « Verbrauch ohne Ausgabe » pour le Lager (A2) ; cons | 41 | C7 (+J) | `material_inventarfeld_recht` AUS + inte
 P4 MT-05 | Miete : un brouillon ouvert avant une modif d'un autre onglet ne l'écrase plus (P064-02) ; zurücknehmen nomme l'article (P064-06) ; « 1 offener Vorschlag » au singulier | 41 | C7 | —
-P4 MT-06 | Catalogue de base semé une seule fois au démarrage, ligne Verlauf « Material-Stammdaten in den Bestand übernommen » | 41 | C7 (+J) | —
+P4 MT-06 | Catalogue de base semé une seule fois au démarrage, ligne Verlauf « Material-Stammdaten in den Bestand übernommen » | 41 | C7 (+J) | — · ÉTAT : SANS OBJET (M4 DECISIONS 18:45Z) : R33 4349522271 (27.10) dérive le catalogue sans écrire ; poser la porte du wagon régresserait bugs947/l06 ⑧ (mesure M3.plan-a 18:12Z) — annoté M6.CTRL 18:55Z
 P4 MT-07 | Material du Teamleiter en lecture seule (mot du propriétaire du 24.10) | 41 | jeton | —
 P4 MT-08 | « ⇄ Transferieren » grisé avec motif sans `schreiben.material` (R33) | 41 | C7 | —
 P4 MT-09 | Ancre `data-anker="material"` (racine Material) | 41 | jeton | —

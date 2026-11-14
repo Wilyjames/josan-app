@@ -4,7 +4,7 @@ P1 P49 | **Écran Lohn-Einstellungen** : un seul panneau (Zuschläge / ÜZ / VMA
 P1 P50 | E4 : tableau paie prod contre documents (Lohnnachweise) par personne, puis réalignement des PARAMÈTRES par l'app | 42 (rapport) puis 43 (gestes) | — | —
 P1 P51 | « Lohn ohne Pause » reste : marquer « P0 » les 2 Main KORIDOR de la KW47 (ordre « fais-le ») | 42 (geste) | — | `lohn:ohne_pause_schicht` (déjà AN)
 P1 P52 | R5-15 : le Lohn-Manager revoit les pointages de la semaine dupliquée d'octobre | 42 (geste) | — | —
-P1 P53 | Écrire au Wortlaut la règle n°560 (ÜZ 25 % au-delà de 8 h, par jour civil ; cloches Lohn + master ; Wartezeit EFZG) = E6 / L-M5 | 42 | — | —
+P1 P53 | Écrire au Wortlaut la règle n°560 (ÜZ 25 % au-delà de 8 h, par jour civil ; cloches Lohn + master ; Wartezeit EFZG) = E6 / L-M5 | 42 | — | — · ÉTAT : DÉJÀ FAIT bf82ccef5a (Wortlaut n°560, ANFORDERUNGEN-WORTLAUT.md:9651 dans les candidats 41/42 ; M4 DECISIONS 18:45Z) — annoté M6.CTRL 18:55Z
 P1 P54 | 3 mineurs de l'audit Lohn jamais écrits : bandeau « Lohn ≈ » et Statistik qui estiment l'ÜZ par Schicht ; plancher légal des congés Teilzeit ; BueroTab détaille les jours retirés du Fixgehal | 42 | LM | à créer AUS
 P1 P55 | `ist_zeiten_leitung` écrit encore en direct : le fermer comme ZF-m4 | 42 | LZ | —
 P1 P56 | ZF-06 risques résiduels : case sans ligne miroir ; plan non écrit en 10 s | 42 | LZ | —
