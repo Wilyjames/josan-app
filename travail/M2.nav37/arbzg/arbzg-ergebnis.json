@@ -131,8 +131,8 @@
        [
         [
          "100 SI",
-         "Dorian Hellmann",
-         "Dorian Hellmann",
+         "«compte MA de la graine» Hellmann",
+         "«compte MA de la graine» Hellmann",
          "X"
         ],
         [
@@ -225,8 +225,8 @@
         ],
         [
          "100 SI",
-         "Dorian Hellmann",
-         "Dorian Hellmann",
+         "«compte MA de la graine» Hellmann",
+         "«compte MA de la graine» Hellmann",
          "X"
         ],
         [
@@ -275,8 +275,8 @@
         ],
         [
          "100 SI",
-         "Dorian Hellmann",
-         "Dorian Hellmann",
+         "«compte MA de la graine» Hellmann",
+         "«compte MA de la graine» Hellmann",
          ""
         ],
         [
@@ -810,7 +810,7 @@
         ],
         [
          "100 SI",
-         "Dorian Hellmann",
+         "«compte MA de la graine» Hellmann",
          "",
          null,
          "dorian-hellmann",
@@ -1730,7 +1730,7 @@
    "lang": {
     "bi": 2,
     "gefunden": true,
-    "gemeldet": "Dorian Hellmann",
+    "gemeldet": "«compte MA de la graine» Hellmann",
     "abgerechnet": ""
    },
    "el": {
@@ -1763,7 +1763,7 @@
   },
   "kandidaten": [
    {
-    "name": "Dorian Hellmann",
+    "name": "«compte MA de la graine» Hellmann",
     "funktion": "100 SI"
    },
    {
@@ -1889,20 +1889,20 @@
    "versuche": [
     {
      "pi": 0,
-     "name": "Dorian Hellmann",
+     "name": "«compte MA de la graine» Hellmann",
      "feld": true,
      "vorher": "",
      "disabled": false,
      "listeOffen": false,
      "refus": "",
      "refusA11y": null,
-     "wertNach": "Dorian Hellmann",
+     "wertNach": "«compte MA de la graine» Hellmann",
      "toastsFrueh": [],
      "toastsAlle": [
       {
        "ms": 471,
        "typ": "err",
-       "text": "ArbZG: Speichern verweigert — Dorian Hellmann (Tag 6: tag_plafond, ruhe)"
+       "text": "ArbZG: Speichern verweigert — «compte MA de la graine» Hellmann (Tag 6: tag_plafond, ruhe)"
       },
       {
        "ms": 2853,
@@ -1922,20 +1922,20 @@
    ],
    "ergebnis": {
     "pi": 0,
-    "name": "Dorian Hellmann",
+    "name": "«compte MA de la graine» Hellmann",
     "feld": true,
     "vorher": "",
     "disabled": false,
     "listeOffen": false,
     "refus": "",
     "refusA11y": null,
-    "wertNach": "Dorian Hellmann",
+    "wertNach": "«compte MA de la graine» Hellmann",
     "toastsFrueh": [],
     "toastsAlle": [
      {
       "ms": 471,
       "typ": "err",
-      "text": "ArbZG: Speichern verweigert — Dorian Hellmann (Tag 6: tag_plafond, ruhe)"
+      "text": "ArbZG: Speichern verweigert — «compte MA de la graine» Hellmann (Tag 6: tag_plafond, ruhe)"
      },
      {
       "ms": 2853,
@@ -1965,7 +1965,7 @@
     "knoepfe": 0,
     "wiederholt": [],
     "zuOft": [],
-    "text": "ArbZG: Speichern verweigert — Dorian Hellmann (Tag 6: tag_plafond, ruhe)",
+    "text": "ArbZG: Speichern verweigert — «compte MA de la graine» Hellmann (Tag 6: tag_plafond, ruhe)",
     "klassen": "toast err",
     "links": 10,
     "rechts": 380,
@@ -2148,20 +2148,20 @@
    "versuche": [
     {
      "pi": 0,
-     "name": "Dorian Hellmann",
+     "name": "«compte MA de la graine» Hellmann",
      "feld": true,
      "vorher": "",
      "disabled": false,
      "listeOffen": false,
      "refus": "",
      "refusA11y": null,
-     "wertNach": "Dorian Hellmann",
+     "wertNach": "«compte MA de la graine» Hellmann",
      "toastsFrueh": [],
      "toastsAlle": [
       {
        "ms": 461,
        "typ": "err",
-       "text": "ArbZG: Speichern verweigert — Dorian Hellmann (Tag 6: tag_plafond, ruhe)"
+       "text": "ArbZG: Speichern verweigert — «compte MA de la graine» Hellmann (Tag 6: tag_plafond, ruhe)"
       },
       {
        "ms": 3297,
@@ -2181,20 +2181,20 @@
    ],
    "ergebnis": {
     "pi": 0,
-    "name": "Dorian Hellmann",
+    "name": "«compte MA de la graine» Hellmann",
     "feld": true,
     "vorher": "",
     "disabled": false,
     "listeOffen": false,
     "refus": "",
     "refusA11y": null,
-    "wertNach": "Dorian Hellmann",
+    "wertNach": "«compte MA de la graine» Hellmann",
     "toastsFrueh": [],
     "toastsAlle": [
      {
       "ms": 461,
       "typ": "err",
-      "text": "ArbZG: Speichern verweigert — Dorian Hellmann (Tag 6: tag_plafond, ruhe)"
+      "text": "ArbZG: Speichern verweigert — «compte MA de la graine» Hellmann (Tag 6: tag_plafond, ruhe)"
      },
      {
       "ms": 3297,
@@ -2224,7 +2224,7 @@
     "knoepfe": 0,
     "wiederholt": [],
     "zuOft": [],
-    "text": "ArbZG: Speichern verweigert — Dorian Hellmann (Tag 6: tag_plafond, ruhe)",
+    "text": "ArbZG: Speichern verweigert — «compte MA de la graine» Hellmann (Tag 6: tag_plafond, ruhe)",
     "klassen": "toast err",
     "links": 10,
     "rechts": 380,
@@ -2501,8 +2501,8 @@
        [
         [
          "100 SI",
-         "Dorian Hellmann",
-         "Dorian Hellmann",
+         "«compte MA de la graine» Hellmann",
+         "«compte MA de la graine» Hellmann",
          "X"
         ],
         [
@@ -2595,8 +2595,8 @@
         ],
         [
          "100 SI",
-         "Dorian Hellmann",
-         "Dorian Hellmann",
+         "«compte MA de la graine» Hellmann",
+         "«compte MA de la graine» Hellmann",
          "X"
         ],
         [
@@ -2645,8 +2645,8 @@
         ],
         [
          "100 SI",
-         "Dorian Hellmann",
-         "Dorian Hellmann",
+         "«compte MA de la graine» Hellmann",
+         "«compte MA de la graine» Hellmann",
          ""
         ],
         [
@@ -3180,7 +3180,7 @@
         ],
         [
          "100 SI",
-         "Dorian Hellmann",
+         "«compte MA de la graine» Hellmann",
          "",
          null,
          "dorian-hellmann",
@@ -4100,7 +4100,7 @@
    "lang": {
     "bi": 2,
     "gefunden": true,
-    "gemeldet": "Dorian Hellmann",
+    "gemeldet": "«compte MA de la graine» Hellmann",
     "abgerechnet": ""
    },
    "el": {
@@ -4133,7 +4133,7 @@
   },
   "kandidaten": [
    {
-    "name": "Dorian Hellmann",
+    "name": "«compte MA de la graine» Hellmann",
     "funktion": "100 SI"
    },
    {
@@ -4259,12 +4259,12 @@
    "versuche": [
     {
      "pi": 0,
-     "name": "Dorian Hellmann",
+     "name": "«compte MA de la graine» Hellmann",
      "feld": true,
      "vorher": "",
      "disabled": false,
      "listeOffen": false,
-     "refus": "ArbZG: Speichern verweigert — Dorian Hellmann (Tag 6: tag_plafond, ruhe)",
+     "refus": "ArbZG: Speichern verweigert — «compte MA de la graine» Hellmann (Tag 6: tag_plafond, ruhe)",
      "refusA11y": {
       "role": "status",
       "ariaLive": null,
@@ -4275,7 +4275,7 @@
       "sicht": 390,
       "ueberlauf": false
      },
-     "wertNach": "Dorian Hellmann",
+     "wertNach": "«compte MA de la graine» Hellmann",
      "toastsFrueh": [],
      "toastsAlle": [],
      "server": {
@@ -4290,12 +4290,12 @@
    ],
    "ergebnis": {
     "pi": 0,
-    "name": "Dorian Hellmann",
+    "name": "«compte MA de la graine» Hellmann",
     "feld": true,
     "vorher": "",
     "disabled": false,
     "listeOffen": false,
-    "refus": "ArbZG: Speichern verweigert — Dorian Hellmann (Tag 6: tag_plafond, ruhe)",
+    "refus": "ArbZG: Speichern verweigert — «compte MA de la graine» Hellmann (Tag 6: tag_plafond, ruhe)",
     "refusA11y": {
      "role": "status",
      "ariaLive": null,
@@ -4306,7 +4306,7 @@
      "sicht": 390,
      "ueberlauf": false
     },
-    "wertNach": "Dorian Hellmann",
+    "wertNach": "«compte MA de la graine» Hellmann",
     "toastsFrueh": [],
     "toastsAlle": [],
     "server": {
@@ -4330,7 +4330,7 @@
     "knoepfe": 0,
     "wiederholt": [],
     "zuOft": [],
-    "text": "ArbZG: Speichern verweigert — Dorian Hellmann (Tag 6: tag_plafond, ruhe)",
+    "text": "ArbZG: Speichern verweigert — «compte MA de la graine» Hellmann (Tag 6: tag_plafond, ruhe)",
     "klassen": "nwahl-refus",
     "links": 104,
     "rechts": 416,
@@ -4494,20 +4494,20 @@
    "versuche": [
     {
      "pi": 0,
-     "name": "Dorian Hellmann",
+     "name": "«compte MA de la graine» Hellmann",
      "feld": true,
      "vorher": "",
      "disabled": false,
      "listeOffen": false,
      "refus": "",
      "refusA11y": null,
-     "wertNach": "Dorian Hellmann",
+     "wertNach": "«compte MA de la graine» Hellmann",
      "toastsFrueh": [],
      "toastsAlle": [
       {
        "ms": 519,
        "typ": "err",
-       "text": "ArbZG: Speichern verweigert — Dorian Hellmann (Tag 6: tag_plafond, ruhe)"
+       "text": "ArbZG: Speichern verweigert — «compte MA de la graine» Hellmann (Tag 6: tag_plafond, ruhe)"
       },
       {
        "ms": 3471,
@@ -4527,20 +4527,20 @@
    ],
    "ergebnis": {
     "pi": 0,
-    "name": "Dorian Hellmann",
+    "name": "«compte MA de la graine» Hellmann",
     "feld": true,
     "vorher": "",
     "disabled": false,
     "listeOffen": false,
     "refus": "",
     "refusA11y": null,
-    "wertNach": "Dorian Hellmann",
+    "wertNach": "«compte MA de la graine» Hellmann",
     "toastsFrueh": [],
     "toastsAlle": [
      {
       "ms": 519,
       "typ": "err",
-      "text": "ArbZG: Speichern verweigert — Dorian Hellmann (Tag 6: tag_plafond, ruhe)"
+      "text": "ArbZG: Speichern verweigert — «compte MA de la graine» Hellmann (Tag 6: tag_plafond, ruhe)"
      },
      {
       "ms": 3471,
@@ -4570,7 +4570,7 @@
     "knoepfe": 0,
     "wiederholt": [],
     "zuOft": [],
-    "text": "ArbZG: Speichern verweigert — Dorian Hellmann (Tag 6: tag_plafond, ruhe)",
+    "text": "ArbZG: Speichern verweigert — «compte MA de la graine» Hellmann (Tag 6: tag_plafond, ruhe)",
     "klassen": "toast err",
     "links": 10,
     "rechts": 380,
