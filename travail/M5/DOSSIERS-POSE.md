@@ -12,19 +12,16 @@ perf index @af47370afa, plan-update @05751add35, crédit de connexion @f8f6b0823
 ## DÉPLOIEMENT n°5 : POSÉ EN PROD 00:09Z (14.11) @4220f6b695 (rech v5 @2217856c8b, clé éteinte + Datencenter et lueur @6c91413b4c). Vérifié par M5 : 718c..4220 = 0 signature, 0 auteur « Claude », 22520.
 ## DÉPLOIEMENT n°6 : POSÉ EN PROD 01:04Z (14.11) @9af8019d5b (rech cartes 390 @89205b1387, clé éteinte + lohn-pause écran @62ecc34f0e). Vérifié par M5 : 4220..9af8 = 0 signature, 0 auteur « Claude », 22520/21440/1901.
 ## DÉPLOIEMENT n°7 : POSÉ EN PROD 01:49Z (14.11) @1c3b16b892 (ausgabe-art @68692a6372, 0 migration). Vérifié par M5 : 9af8..1c3b = 0 signature, 0 auteur « Claude », 22520/21440/1901. ALLUMÉE 01:50Z : material:ausgabe_ablage_foto (staging puis prod).
-## DÉPLOIEMENT n°8 (02:45Z) — contrôle M5 de 02:04Z
-Base : 1c3b16b892 (delta = src/modules/material/ + styles/refonte/material.js : allègement pour les autres).
-| hotfix | branche @tête (02:04Z) | pièces | manque |
-|---|---|---|---|
-| rech Storno | m3/rech-v5-storno-39-1113 @e1f61f145c | BON 01:56Z (3514/3517, 0 neuf) ; aucun écran | COMPLET (puis allumage rechnung.register_v5 par M4) |
-| bande Zentrale 390 | m4/hotfix-zentrale-390-1114 @84176e9b03 (tête neuve) | — | BON ; rendu nav (après la nav du 38) |
-| lnp3 | m3/ln-papier-mehrfach-37-1113 @da84c5d783 | — | 4 bis ; bancs ; rendu nav « défauts vus : 0 » |
-| ArbZG | m4/hotfix-arbzg-schalter-1113 @9790e0352a | — | si prêt ; 432680 |
+## DÉPLOIEMENT n°8 : POSÉ EN PROD 02:03Z (14.11) @41551759f5 (rech Storno @e1f61f145c, aucun écran). Vérifié par M5 : 1c3b..4155 = 0 signature, 0 auteur « Claude », 22520/21440/1901. ALLUMÉE 02:05Z : rechnung.register_v5 (staging puis prod ; contrôle du vrai classeur fait EN LOCAL par M4 : 742 lignes = ancien lecteur, 126 Stornos, 0 doublon).
+RÉSERVE rech : l'onglet « 2025 » n'est lu par AUCUN des deux lecteurs (en-têtes non reconnus, sauté en silence) : pas une régression, mais un MANQUE → lot au 39 (M3.rech ; il lui faut les en-têtes seuls de cet onglet, donnés par M4).
+## DÉPLOIEMENT n°9 (03:15Z, après la pose du 38) — 02:19Z
+Base : 41551759f5. bande Zentrale m4/hotfix-zentrale-390-1114 @84176e9b03 ; lnp3 m3/ln-papier-mehrfach-37-1113 @da84c5d783 ; ArbZG m4/hotfix-arbzg-schalter-1113 @9790e0352a. Aucun n'a BON + rendu nav.
 ## TRAIN 38 (pose par UN commit de M4) — 02:04Z
 a/train38-1113 @f5698fe663 (vérifiée propre à 01:31Z, inchangée). Suite node 8/8 verte.
 NAV-REGEL : nav37 (lignes 1-264) RENDUE 02:00Z : 2486/2494, 0 sortante, 2 fichiers rouges : (1) notiz-rendu : connu, sous EIN seulement, défaut du banc (A8) : ne bloque pas la pose ; (2) lauf4/m4-rejeu-des-presumes : 558 au lieu de 562, ROUGE au 38, VERT en prod : NEUF, un compte, pas un écran : À TRANCHER par chef-serveur-2 / M4 avant le BON. nav37b (265-527) : en cours, rendu ~02:20Z.
 t03 v2 : PAS dans le 38 → 39.
-MANQUE : verdict sur le rouge « présumés 558 ≠ 562 » ; rendu de nav37b ; BON. Puis M4 : file v2 (24 migrations), commit unique, déploiement. M5 envoie « BON 38 » à M4 dès qu'il tombe.
+ROUGE « présumés 558 ≠ 562 » (02:19Z) : CAUSE trouvée par chef-serveur-2 : la porte T07 (432370) pose 4 gestes avant ketteVermerken ; rien d'un écran, aucun geste retiré. M4 (02:05Z) voulait régénérer par kette.sh : IMPOSSIBLE (le fichier n'est écrit que par le banc navigateur). Deux voies proposées à M4 à 02:18Z : (a) entrée de REMESURE 558 → 562, 3 lignes remplacées, comme aux trains 7 et 28 ; (b) refaire le .jsonl par nav37. EN ATTENTE DU MOT DE M4.
+MANQUE : mot de M4 (a)/(b) + rejeu de ce banc ; rendu de nav37b (pas encore là à 02:19Z) ; BON. Puis M4 : file v2 (24 migrations), commit unique, déploiement.
 INTERDITS D'ALLUMAGE après la pose : ui:zentrale_kopf, fuhrpark:fahrzeug_notiz_eng (tombe après un rendu nav vert du banc corrigé), josan.vorwarnen, planung:arbzg_streng.
 
 ## CONTRÔLE de 22:27Z pour le déploiement n°3 de 22:40Z (têtes : fetch + merge-base ; signatures et auteur « Claude » sur 46b5..tête)
