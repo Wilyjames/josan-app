@@ -1137,3 +1137,9 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - GEL 40 posé par M6 : m4/train40-gel-1114 @6534be05d0 = e518edeb4f + echtzeitKarte + WORTLAUT régénérés (E64 0, auteur M6). LISTE-40 FIGÉE (14 migrations, 0 retirée, md5 par fichier). Restent pour le verrou staging : fichier E66 nommé ; kontrollen DIAG (rouge ① déclaré).
 - A23 m3/t42e-lnp3-1114 @502f0cb22e : 3 bancs NEUFS, base 42, E64 0, 0 assertion retirée, 3 it.fails DÉCLARÉS (vrais défauts garde waechter_uhr 120510 → A.mig) → CONFORME ; à l'ASM avec A24 (même branche).
 - M5 : ST-05 CLOS (doublon P35, 989c5be6ef) ; GF-25 au 42 = f82de27a28 ; VW-03/04 au 41 sur m5/t41-vw03-04-1114.
+
+## 2026-11-14T21:09:26Z — passe 21:08Z (M6.CTRL)
+- Verrou staging 40, condition (a) REMPLIE : E66 nommé par ASM-40 (04ka) = src/__tests__/mod-rev-ma-design-1111/p002-zeiten-erfassen-ziel.test.js (aide _browser.js, req("playwright")) ; + p002-ist-formular-schliesst.test.js ; ajoutés à NAVIGATEUR-18dd8c5534.txt (vérifié : 2 lignes p002) ; nav37 prévenu ; leur vert ne compte pas ; « 0 neuf » inchangé. Filtre v4 (_browser.js|browserStarten|req("playwright")) en balayage chez ASM-40.
+- Restent : (b) kontrollen DIAG sur 6534be05d0, (c) captures nav37 sur 6534be05d0. (d) verrou = AUCUN ; n°7 prod en attente (pas en cours).
+- Commits gel M6 (0ba69a60e1, 6534be05d0) contrôlés : E64 0, 2 fichiers engendrés seuls.
+- A24 BLOQUÉ (lnp3) : définition D16 « cellules aux clés parasites » absente de git → question à M4.

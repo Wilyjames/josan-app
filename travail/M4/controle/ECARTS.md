@@ -488,3 +488,6 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 
 ## 2026-11-14T20:31:40Z — M6.CTRL : I2/I4 donnés à M3.plan-b contre DECISIONS 18:03Z (vu par M6, tf9y)
 - DECISIONS l.316 (17:57Z) excluait I2 des lots M3 ; l.324 (18:03Z) donne I1/I2/I4 à DIAG (errorLog, un fichier = un écrivain). Mon lot 20:04Z les donnait à plan-b, qui fait déjà B9 (errorLog.js) → deux écrivains (E54). Aucune décision plus récente. Repris : I1/I2/I4 → M6.diag, sur le 42 après la pose de B9 (ff4f1e0f97). plan-b : rien commencé. Règle : avant tout lot, grep de la ligne dans DECISIONS-PROPRIETAIRE.
+
+## 2026-11-14T21:09:26Z — M6.CTRL : A23/A24 donnés à M3.lnp3 alors que DECISIONS 17:57Z les excluait (« A23/A24/I2 → BANCS/FEHLER du 42 »)
+- Même faute que I2/I4. Circonstance : le porteur BANCS (M4.PERF) a été archivé à 18:21Z et n'avait rien commencé ; A23 est fait et conforme (@502f0cb22e). Demande de ratification à M4 (garder lnp3 pour A23/A24 ou rendre au couloir BANCS).
