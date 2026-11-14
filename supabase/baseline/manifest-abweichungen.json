@@ -1323,6 +1323,17 @@
       "koerper:a3_fahrzeug_notiz_schalten(p_an boolean)",
       "koerper:a3_fahrzeug_notiz_schalter_folgen()",
       "trigger:app_config.trg_95_a3_fahrzeug_notiz_schalter"
+    ],
+    "20261113432530": [
+      "funktion:app_state_ma_schreib_urteil(p_key text)",
+      "koerper:app_state_ma_schreib_urteil(p_key text)",
+      "koerper:app_state_schreibbar(p_key text)"
+    ],
+    "20261113432670": [
+      "funktion:kraftstoff_schicht_neu_garde()",
+      "koerper:kraftstoff_schicht_neu_garde()",
+      "trigger:app_state.trg_15u_kraftstoff_schicht_neu",
+      "trigger:dokumente_wache_probe.probe_trg_15u_kraftstoff_schicht_neu"
     ]
   },
   "jamais": {
