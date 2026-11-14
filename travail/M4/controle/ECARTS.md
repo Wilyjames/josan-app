@@ -431,3 +431,5 @@ Balayage de « delete from » dans toutes les migrations ajoutées ou modifiées
 ## 15:49Z — 41 @5d9c80a6e2 : P67 posé (branche + 3 lignes App.jsx), abwesenheit 442 verts sauf r33 (P68). 42 @e893d97ec2.
 
 ## 15:50Z — DIAG recascade 501f877d28 : noms résolus (0 nom kontrollen + 16 jours, 16 noms de plus purgés). ⚠ durchfuehrung remis côté 41 → ba04-8 du gel ABSENT du 41 : reco bloquant gel 41 jusqu au correctif ba04 M5. ⚠ 3 FAKTEN manquantes (rechnung.zuruecksetzen P40ln ; urlaubKuerzung.entscheiden/.zuruecknehmen P1 P36) → générateur bloqué, 12 clauses rouges ; reco porteurs écrivent leurs fiches au 41. P36 = décision À LA MAIN ≠ refus AD-4 automatique (vérifié registre) → confirmation M4 demandée.
+
+## 15:51Z — M4 : ASM prend 501f877d28 (recascade) ; « ba04-8 ABSENT du 41 » = ROUGE BLOQUANT gel 41 (levé seulement par ba04 M5.a2-ma, relu paiea39-r) ; FAKTEN par porteurs P40ln et P1 P36 au 41 ; P36 ≠ AD-4 CONFIRMÉ. Feu recascade donné à ASM.
