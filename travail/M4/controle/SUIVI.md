@@ -1159,3 +1159,7 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - CONFORMES (→ ASM-41-42) : A24 m3/t42e-lnp3-1114@3b60e577d7 (SQL : 0 mot d'écriture ; banc 5/5 ; E64 0) ; VW-02 m5/t41-vw02-1114@5183bb50fb (E64 0, 0 assertion retirée, contient une fusion du candidat : ne prendre que les commits) + a2-droits m4/t41-vw02-medizinsicht-1114@f1d7a6761a (2 lignes 1↔1) ; VW-18 m5/t41-vw18-1114@6741ea44c8 (3 assertions REMPLACÉES 1↔1 par la forme urlaubMaKonto ; règle de pose : avec P37 et T41/VW-18.txt ensemble) ; ST-22 T42 styles.js l.3345 (ancienne ligne IDENTIQUE au 42 @79373459bd, 21440 l.).
 - ST-21 : ne pas poser (décision M4 attendue). Épingle ⑨ sim5 : réglée à la pose par l'ASM (compte mesuré, pas une borne relevée).
 - Verrou staging 40 : attend le RENDU nav37 sur 5fc8653fd6.
+
+## 2026-11-14T21:39:25Z — passe 21:38Z (M6.CTRL)
+- Gel 40 inchangé @5fc8653fd6. nav37 : pas de RENDU → relancé. Verrou staging 40 NON posé.
+- Identité du bus : appliquée chez moi ; diffusée aux 15 fenêtres M6 ; écart noté.
