@@ -1,5 +1,5 @@
 # PREPA — couloir C8 Unterkunft — M1.ba-18 (compte M5), 14.11 09:02Z
-ETAT 14:40Z — UK-07 LIVRE (branche m5/t41-c8-unterkunft-1114 @dfab240fb9). Couloir vert 169 fichiers / 1580 essais. Reste : UK-10, UK-05, puis train 42 (Leerstand).
+ETAT 14:48Z — UK-07 et UK-10 LIVRES (m5/t41-c8-unterkunft-1114 @b39bda1057). Couloir vert 170 fichiers / 1588 essais. Reste : UK-05, puis train 42 (Leerstand).
 Fusion à blanc `git merge-tree --write-tree` ; tailles = diff de la fusion contre la réf., fichiers du couloir seulement.
 Couloir : src/modules/unterkunft/**, src/modules/dokumentation/buecher/unterkunft.js. Hors couloir = jeton ou autre fenêtre (noté).
 
