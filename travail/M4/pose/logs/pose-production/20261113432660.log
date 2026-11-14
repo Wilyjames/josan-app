@@ -1,0 +1,11 @@
+Monde    : production
+Fichier  : supabase/migrations/20261113432660_hotfix_arbzg_pause_der_paie.sql
+Contenu  : 56 lignes, dont 38 qui agissent
+Fonctions: arbzg_tag_befund
+Registre : 20261113432660 · hotfix_arbzg_pause_der_paie (inscrit APRES une application reussie)
+État     : arbzg_tag_befund existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+
+… application …
+appliqué. Relecture :
+État     : arbzg_tag_befund existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+Registre : 20261113432660 inscrit dans supabase_migrations.schema_migrations, et relu.

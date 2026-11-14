@@ -1,0 +1,9 @@
+Monde    : staging
+Fichier  : supabase/migrations/20261113432630_a_mig_klasse_audit_g6_nz_sicherung.sql
+Contenu  : 37 lignes, dont 18 qui agissent
+Fonctions: (aucune create or replace function)
+Registre : 20261113432630 · a_mig_klasse_audit_g6_nz_sicherung (inscrit APRES une application reussie)
+
+… application …
+appliqué. Relecture :
+Registre : 20261113432630 inscrit dans supabase_migrations.schema_migrations, et relu.

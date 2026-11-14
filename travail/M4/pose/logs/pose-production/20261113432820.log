@@ -1,0 +1,11 @@
+Monde    : production
+Fichier  : supabase/migrations/20261113432820_a2m_josan_zweitprofile.sql
+Contenu  : 46 lignes, dont 29 qui agissent
+Fonctions: josan_lernen_garde
+Registre : 20261113432820 · a2m_josan_zweitprofile (inscrit APRES une application reussie)
+État     : josan_lernen_garde existe · security definer oui · search_path="" · execute: postgres, service_role
+
+… application …
+appliqué. Relecture :
+État     : josan_lernen_garde existe · security definer oui · search_path="" · execute: postgres, service_role
+Registre : 20261113432820 inscrit dans supabase_migrations.schema_migrations, et relu.

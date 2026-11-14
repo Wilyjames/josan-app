@@ -1,0 +1,11 @@
+Monde    : staging
+Fichier  : supabase/migrations/20261113432840_a2m_uk_glocke_ma.sql
+Contenu  : 89 lignes, dont 67 qui agissent
+Fonctions: uk_fristen_glocken
+Registre : 20261113432840 · a2m_uk_glocke_ma (inscrit APRES une application reussie)
+État     : uk_fristen_glocken existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+
+… application …
+appliqué. Relecture :
+État     : uk_fristen_glocken existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+Registre : 20261113432840 inscrit dans supabase_migrations.schema_migrations, et relu.

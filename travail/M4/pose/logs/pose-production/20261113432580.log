@@ -1,0 +1,15 @@
+Monde    : production
+Fichier  : supabase/migrations/20261113432580_m2_ma_zellen_index.sql
+Contenu  : 231 lignes, dont 176 qui agissent
+Fonctions: app_state_ma_zellen_an, app_state_ma_zellen_setzen, app_state_ma_zellen_ausloeser, app_state_ma_zellen_nachfuellen, app_state_ma_wochen_kurz
+Registre : 20261113432580 · m2_ma_zellen_index (inscrit APRES une application reussie)
+État     : app_state_ma_wochen_kurz existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+
+… application …
+appliqué. Relecture :
+État     : app_state_ma_zellen_nachfuellen existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : app_state_ma_wochen_kurz existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : app_state_ma_zellen_setzen existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : app_state_ma_zellen_an existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : app_state_ma_zellen_ausloeser existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+Registre : 20261113432580 inscrit dans supabase_migrations.schema_migrations, et relu.

@@ -1,0 +1,9 @@
+Monde    : staging
+Fichier  : supabase/migrations/20261113432870_a2m_uebernahme_rueckgabe.sql
+Contenu  : 67 lignes, dont 40 qui agissent
+Fonctions: (aucune create or replace function)
+Registre : 20261113432870 · a2m_uebernahme_rueckgabe (inscrit APRES une application reussie)
+
+… application …
+appliqué. Relecture :
+Registre : 20261113432870 inscrit dans supabase_migrations.schema_migrations, et relu.

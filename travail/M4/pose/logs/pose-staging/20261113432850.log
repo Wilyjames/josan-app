@@ -1,0 +1,19 @@
+Monde    : staging
+Fichier  : supabase/migrations/20261113432850_a2m_reprise_mineurs.sql
+Contenu  : 1144 lignes, dont 980 qui agissent
+Fonctions: reprise_lohn_buero_aus_kv, reprise_durchfuehrung_aus_kv, reprise_material_aus_kv, uebernahme_verwaltung, uebernahme_antraege
+Registre : 20261113432850 · a2m_reprise_mineurs (inscrit APRES une application reussie)
+État     : reprise_lohn_buero_aus_kv existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : uebernahme_antraege existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : reprise_material_aus_kv existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : reprise_durchfuehrung_aus_kv existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : uebernahme_verwaltung existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+
+… application …
+appliqué. Relecture :
+État     : uebernahme_antraege existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : reprise_material_aus_kv existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : reprise_durchfuehrung_aus_kv existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : uebernahme_verwaltung existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : reprise_lohn_buero_aus_kv existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+Registre : 20261113432850 inscrit dans supabase_migrations.schema_migrations, et relu.

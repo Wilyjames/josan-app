@@ -1,0 +1,15 @@
+Monde    : staging
+Fichier  : supabase/migrations/20261113432720_m2_rechte_je_konto.sql
+Contenu  : 260 lignes, dont 163 qui agissent
+Fonctions: rechte_je_konto_gebbar, rechte_je_konto_an, rechte_je_konto_gilt_fuer, rechte_je_konto_geben, rechte_je_konto_beenden
+Registre : 20261113432720 · m2_rechte_je_konto (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+… application …
+appliqué. Relecture :
+État     : rechte_je_konto_gebbar existe · security definer NON · search_path=public, pg_temp · execute: postgres, service_role, authenticated
+État     : rechte_je_konto_an existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role, authenticated
+État     : rechte_je_konto_gilt_fuer existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : rechte_je_konto_geben existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role, authenticated
+État     : rechte_je_konto_beenden existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role, authenticated
+Registre : 20261113432720 inscrit dans supabase_migrations.schema_migrations, et relu.

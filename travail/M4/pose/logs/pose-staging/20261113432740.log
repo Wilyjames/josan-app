@@ -1,0 +1,11 @@
+Monde    : staging
+Fichier  : supabase/migrations/20261113432740_m2_fzteam_team_fahrzeuge_lesen.sql
+Contenu  : 147 lignes, dont 112 qui agissent
+Fonctions: team_fahrzeuge_lesen
+Registre : 20261113432740 · m2_fzteam_team_fahrzeuge_lesen (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+… application …
+appliqué. Relecture :
+État     : team_fahrzeuge_lesen existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role, authenticated
+Registre : 20261113432740 inscrit dans supabase_migrations.schema_migrations, et relu.

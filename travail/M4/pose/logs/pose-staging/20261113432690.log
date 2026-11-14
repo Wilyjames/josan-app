@@ -1,0 +1,18 @@
+Monde    : staging
+Fichier  : supabase/migrations/20261113432690_t18_sicherung_taeglich_und_aussen.sql
+Contenu  : 253 lignes, dont 182 qui agissent
+Fonctions: sicherung_aufbewahrung_markieren, sicherung_tabellen_schreiben_intern, sicherung_taeglich, sicherung_tabelle_fingerabdruck, sicherung_export_tabellen, sicherung_export_buendel, sicherung_r2_bestaetigen, sicherung_archiv_leeren
+Registre : 20261113432690 · t18_sicherung_taeglich_und_aussen (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+… application …
+appliqué. Relecture :
+État     : sicherung_tabellen_schreiben_intern existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : sicherung_tabelle_fingerabdruck existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : sicherung_export_tabellen existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : sicherung_aufbewahrung_markieren existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : sicherung_taeglich existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : sicherung_export_buendel existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : sicherung_archiv_leeren existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : sicherung_r2_bestaetigen existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+Registre : 20261113432690 inscrit dans supabase_migrations.schema_migrations, et relu.

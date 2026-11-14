@@ -1,0 +1,13 @@
+Monde    : production
+Fichier  : supabase/migrations/20261113432330_fuhrpark_schaden_jedes_fahrzeug.sql
+Contenu  : 223 lignes, dont 169 qui agissent
+Fonctions: fuhrpark_schaden_melden, fuhrpark_schaden_genutzt, app_state_fuhrpark_schaden_garde
+Registre : 20261113432330 · fuhrpark_schaden_jedes_fahrzeug (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+… application …
+appliqué. Relecture :
+État     : fuhrpark_schaden_melden existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role, authenticated
+État     : fuhrpark_schaden_genutzt existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : app_state_fuhrpark_schaden_garde existe · security definer oui · search_path=public, pg_temp · execute: postgres
+Registre : 20261113432330 inscrit dans supabase_migrations.schema_migrations, et relu.

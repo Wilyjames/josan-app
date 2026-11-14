@@ -1,0 +1,19 @@
+Monde    : staging
+Fichier  : supabase/migrations/20261113432760_t48_bautagebuch_eintrag.sql
+Contenu  : 447 lignes, dont 382 qui agissent
+Fonctions: bautagebuch_an, bautagebuch_ort, bautagebuch_wer, bautagebuch_pruefen, bautagebuch_elemente, bautagebuch_schreiben, bautagebuch_schicht_lesen, bautagebuch_liste, bautagebuch_freigeben
+Registre : 20261113432760 · t48_bautagebuch_eintrag (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+… application …
+appliqué. Relecture :
+État     : bautagebuch_an existe · security definer oui · search_path="" · execute: postgres, service_role, authenticated
+État     : bautagebuch_ort existe · security definer oui · search_path="" · execute: postgres, service_role
+État     : bautagebuch_wer existe · security definer oui · search_path="" · execute: postgres, service_role
+État     : bautagebuch_pruefen existe · security definer NON · search_path="" · execute: postgres, service_role
+État     : bautagebuch_elemente existe · security definer NON · search_path="" · execute: postgres, service_role
+État     : bautagebuch_schreiben existe · security definer oui · search_path="" · execute: postgres, service_role, authenticated
+État     : bautagebuch_schicht_lesen existe · security definer oui · search_path="" · execute: postgres, service_role, authenticated
+État     : bautagebuch_liste existe · security definer oui · search_path="" · execute: postgres, service_role, authenticated
+État     : bautagebuch_freigeben existe · security definer oui · search_path="" · execute: postgres, service_role, authenticated
+Registre : 20261113432760 inscrit dans supabase_migrations.schema_migrations, et relu.

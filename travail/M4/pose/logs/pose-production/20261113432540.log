@@ -1,0 +1,9 @@
+Monde    : production
+Fichier  : supabase/migrations/20261113432540_m2_verdienst_eigen_ohne_wirkung.sql
+Contenu  : 24 lignes, dont 4 qui agissent
+Fonctions: (aucune create or replace function)
+Registre : 20261113432540 · m2_verdienst_eigen_ohne_wirkung (inscrit APRES une application reussie)
+
+… application …
+appliqué. Relecture :
+Registre : 20261113432540 inscrit dans supabase_migrations.schema_migrations, et relu.

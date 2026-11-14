@@ -1,0 +1,12 @@
+Monde    : production
+Fichier  : supabase/migrations/20261113432710_t18_sicherung_export_scheiben.sql
+Contenu  : 85 lignes, dont 52 qui agissent
+Fonctions: sicherung_export_plan, sicherung_export_scheibe
+Registre : 20261113432710 · t18_sicherung_export_scheiben (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+… application …
+appliqué. Relecture :
+État     : sicherung_export_scheibe existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role, sicherung_robot
+État     : sicherung_export_plan existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role, sicherung_robot
+Registre : 20261113432710 inscrit dans supabase_migrations.schema_migrations, et relu.

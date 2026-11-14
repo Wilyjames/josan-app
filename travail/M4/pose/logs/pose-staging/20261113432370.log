@@ -1,0 +1,9 @@
+Monde    : staging
+Fichier  : supabase/migrations/20261113432370_t07_lohnabzug_fuhrpark_schreibmatrix.sql
+Contenu  : 36 lignes, dont 3 qui agissent
+Fonctions: (aucune create or replace function)
+Registre : 20261113432370 · t07_lohnabzug_fuhrpark_schreibmatrix (inscrit APRES une application reussie)
+
+… application …
+appliqué. Relecture :
+Registre : 20261113432370 inscrit dans supabase_migrations.schema_migrations, et relu.

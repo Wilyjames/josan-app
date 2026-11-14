@@ -1,0 +1,9 @@
+Monde    : staging
+Fichier  : supabase/migrations/20261113432880_a2m_kvs_mineurs.sql
+Contenu  : 162 lignes, dont 121 qui agissent
+Fonctions: (aucune create or replace function)
+Registre : 20261113432880 · a2m_kvs_mineurs (inscrit APRES une application reussie)
+
+… application …
+appliqué. Relecture :
+Registre : 20261113432880 inscrit dans supabase_migrations.schema_migrations, et relu.

@@ -1,0 +1,14 @@
+[ {  "sonde": "GARDES_38",  "aucune_deja_posee": true,  "hotfixes_poses": true,  "anciens_numeros_absents": true,  "app_state_97_ou_98": true,  "schreibbar_prod_3bd9779b": true,  "audit_g6_la": true }]
+
+[ {  "sonde": "AVANT_38",  "ok": 77,  "ecarts": 0,  "liste": null }]
+
+[ {  "sonde": "AUDIT_G6",  "rls": true,  "force": false,  "colonnes": "id:uuid,gemeldet_mitarbeiter_id:uuid,abgerechnet_mitarbeiter_id:uuid,gesichert_am:timestamp with time zone",  "anon_lit": false,  "auth_lit": false,  "klasse": null }]
+
+[ {  "sonde": "APP_STATE_38",  "declencheurs": 98,  "attendu_apres": 102 }]
+
+[ {  "sonde": "SANS_CLASSE_38",  "tables": 1,  "liste": "audit_g6_nz_sicherung_20261104" }]
+
+[ {  "sonde": "READ_FROM_38",  "empreinte_read_from": "dc464776143cf18d437c9da734881ec8" }]
+
+[ {  "sonde": "REGISTRE_38",  "inscrites": 0,  "attendues": 24 }]
+

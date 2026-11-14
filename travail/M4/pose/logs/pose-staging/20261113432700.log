@@ -1,0 +1,11 @@
+Monde    : staging
+Fichier  : supabase/migrations/20261113432700_t18_sicherung_robot.sql
+Contenu  : 50 lignes, dont 25 qui agissent
+Fonctions: sicherung_nacht_abschluss
+Registre : 20261113432700 · t18_sicherung_robot (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+… application …
+appliqué. Relecture :
+État     : sicherung_nacht_abschluss existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role, sicherung_robot
+Registre : 20261113432700 inscrit dans supabase_migrations.schema_migrations, et relu.

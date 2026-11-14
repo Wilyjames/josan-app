@@ -1,0 +1,12 @@
+Monde    : staging
+Fichier  : supabase/migrations/20261113432910_a3_fahrzeug_notiz_eng.sql
+Contenu  : 89 lignes, dont 54 qui agissent
+Fonctions: a3_fahrzeug_notiz_schalten, a3_fahrzeug_notiz_schalter_folgen
+Registre : 20261113432910 · a3_fahrzeug_notiz_eng (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+… application …
+appliqué. Relecture :
+État     : a3_fahrzeug_notiz_schalten existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : a3_fahrzeug_notiz_schalter_folgen existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+Registre : 20261113432910 inscrit dans supabase_migrations.schema_migrations, et relu.

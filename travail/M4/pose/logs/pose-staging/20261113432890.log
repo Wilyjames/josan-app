@@ -1,0 +1,9 @@
+Monde    : staging
+Fichier  : supabase/migrations/20261113432890_a2m_plan_woche_archiv_garde.sql
+Contenu  : 54 lignes, dont 26 qui agissent
+Fonctions: (aucune create or replace function)
+Registre : 20261113432890 · a2m_plan_woche_archiv_garde (inscrit APRES une application reussie)
+
+… application …
+appliqué. Relecture :
+Registre : 20261113432890 inscrit dans supabase_migrations.schema_migrations, et relu.

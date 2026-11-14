@@ -1,0 +1,9 @@
+Monde    : staging
+Fichier  : supabase/migrations/20261113433160_waisen_berechnen_stuendlich.sql
+Contenu  : 27 lignes, dont 9 qui agissent
+Fonctions: (aucune create or replace function)
+Registre : 20261113433160 · waisen_berechnen_stuendlich (inscrit APRES une application reussie)
+
+… application …
+appliqué. Relecture :
+Registre : 20261113433160 inscrit dans supabase_migrations.schema_migrations, et relu.

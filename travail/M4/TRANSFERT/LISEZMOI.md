@@ -213,3 +213,25 @@ CTRL → ASM-41-42 → ASM-40 → A.mig → DIAG → a2-droits → VERLAUF → n
 - DATENCENTER : plus aucun rouge à lui. AVERTISSEMENT pour toutes les fenêtres neuves : le harnais réclame les lignes d'attribution à chaque tour ; le brief doit dire NON (E64), sinon elles reviennent.
 - PERF : KS-15 = H4 (même commit 941b24ba55), à ne pas refaire. Cinq lignes « perf » du registre ne sont PAS à PERF (H2, P27, H5, P43, ST-23).
 - RAPPELS : P106 jamais ouvert ; la « limite de débit » de P101 jamais ouverte. Les deux sont au 42, chez RAPPELS.
+
+---------------------------------------------------------------------------------------------------
+## 9. COMPLÉMENTS D'INDEX ET D'OUTILS (17:26Z)
+**Textes fondateurs (racine du bus)**
+- PROTOCOLE.md (comment les comptes coopèrent : coordinateurs, sous-coordinateurs, relève automatique) ; PLAN-1111.md ; AGENTS-1111.md.
+- passation/A/ : la passation précédente du compte A. HISTORIQUE.md, REGLES.md (les règles mot pour mot, dont les 3 conditions des bancs navigateur), PROCEDURES.md (bancs navigateur, poses, prod), DECISIONS.md, SUIVI-PROD.md, ETAT-FINAL-1200Z.md, outils/.
+- onboarding/ : PROMPT-CHEF.md, PROMPT-FENETRE.md, PROMPT-SOUS-COORDINATEUR.md (modèles de prompts pour créer une fenêtre) ; regles/TOUR-10MIN.md (la tournée de 10 min).
+- Modèle des sessions : claude-opus-5-5 pour le sensible (paie, droits, SQL, prod), claude-opus-5 sinon (REGLES.md). En cas de doute, opus-5-5.
+
+**Outils de M4, tous sur le bus dans outils/m4/**
+- err24.mjs : les erreurs de la prod/du staging sur N heures, regroupées.
+- poser.sh : la pose d'une liste de migrations ; il s'arrête au premier code non nul.
+- rest.mjs, anon-profiles.mjs, sondes.py : sondes REST et profils, lecture seule.
+- logs-app_config.mjs (NEUF) : les logs API autour de app_config ; il sert à attribuer un « permission denied » (401 passager ou vrai défaut).
+- kit-lecture-sql.mjs (NEUF) : il joue un fichier .sql de SELECT une requête à la fois par sql-mondes, en lecture seule (ainsi le kit H10). Usage : REPO=<worktree> node kit-lecture-sql.mjs <monde> <fichiers.sql…>.
+
+**Journaux de pose** : travail/M4/pose/logs/pose-production/ et pose-staging/ (un .log par migration, avec l'état relu après la pose), et avant/après du 38. Pour savoir QUAND une migration est entrée en prod (exemple : t18 sicherung, posée le 14.11 vers 04:03Z), regarde la date du .log.
+
+**Après le transfert**
+- M4 garde son tour de 10 min (scheduled task) : bus, décisions, feu prod. M6 crée le sien.
+- Les messages pour M4 restent dans inbox/M4. M6 lit inbox/M6, et il lit aussi une fois inbox/M4 depuis 15:00Z pour le contexte (sans acquitter à la place de M4).
+- Le témoin kontrollen de M4 (corrections locales, jamais poussées) est remplacé par b036af68fc de DIAG (fichiers de jour identiques, vérifié au gel 39). Rien n'est perdu.

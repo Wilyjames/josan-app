@@ -1,0 +1,14 @@
+[ {  "sonde": "APRES_38",  "ok": 77,  "ecarts": 0,  "liste": null }]
+
+[ {  "sonde": "AUDIT_G6",  "rls": true,  "force": false,  "colonnes": "id:uuid,gemeldet_mitarbeiter_id:uuid,abgerechnet_mitarbeiter_id:uuid,gesichert_am:timestamp with time zone",  "anon_lit": false,  "auth_lit": false,  "klasse": "system" }]
+
+[ {  "sonde": "ANON_38",  "anon_neuves": 0,  "liste": null }]
+
+[ {  "sonde": "APP_STATE_38",  "declencheurs": 102,  "attendu_apres": 102 }]
+
+[ {  "sonde": "SANS_CLASSE_38",  "tables": 0,  "liste": null }]
+
+[ {  "sonde": "READ_FROM_38",  "empreinte_read_from": "dc464776143cf18d437c9da734881ec8" }]
+
+[ {  "sonde": "REGISTRE_38",  "inscrites": 24,  "attendues": 24 }]
+

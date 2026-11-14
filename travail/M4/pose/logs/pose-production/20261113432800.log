@@ -1,0 +1,11 @@
+Monde    : production
+Fichier  : supabase/migrations/20261113432800_a2m_buero_tag_storniert.sql
+Contenu  : 47 lignes, dont 26 qui agissent
+Fonctions: buero_tag_nicht_doppelt
+Registre : 20261113432800 · a2m_buero_tag_storniert (inscrit APRES une application reussie)
+État     : buero_tag_nicht_doppelt existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+
+… application …
+appliqué. Relecture :
+État     : buero_tag_nicht_doppelt existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+Registre : 20261113432800 inscrit dans supabase_migrations.schema_migrations, et relu.

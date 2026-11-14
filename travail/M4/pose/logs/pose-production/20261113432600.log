@@ -1,0 +1,18 @@
+Monde    : production
+Fichier  : supabase/migrations/20261113432600_m2_fuhrpark_fuehrerschein_tl_el_v4.sql
+Contenu  : 397 lignes, dont 301 qui agissent
+Fonctions: fuhrpark_fs_an, fuhrpark_fs_kostenfelder, app_state_fuhrpark_dispo_sicht, app_state_fuhrpark_garde, fuhrpark_fs_anwenden, fuhrpark_fs_voll, fuhrpark_fs_kosten, fuehrerscheine_planung
+Registre : 20261113432600 · m2_fuhrpark_fuehrerschein_tl_el_v4 (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+… application …
+appliqué. Relecture :
+État     : fuhrpark_fs_an existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : fuhrpark_fs_kostenfelder existe · security definer NON · search_path=public, pg_temp · execute: postgres, service_role
+État     : app_state_fuhrpark_garde existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : app_state_fuhrpark_dispo_sicht existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : fuhrpark_fs_anwenden existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : fuhrpark_fs_voll existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role, authenticated
+État     : fuhrpark_fs_kosten existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role, authenticated
+État     : fuehrerscheine_planung existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role, authenticated
+Registre : 20261113432600 inscrit dans supabase_migrations.schema_migrations, et relu.

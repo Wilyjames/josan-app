@@ -1,0 +1,11 @@
+Monde    : staging
+Fichier  : supabase/migrations/20261113432680_hotfix_arbzg_regelung_schalter.sql
+Contenu  : 98 lignes, dont 61 qui agissent
+Fonctions: arbzg_regelung_setzen
+Registre : 20261113432680 · hotfix_arbzg_regelung_schalter (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+… application …
+appliqué. Relecture :
+État     : arbzg_regelung_setzen existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role, authenticated
+Registre : 20261113432680 inscrit dans supabase_migrations.schema_migrations, et relu.

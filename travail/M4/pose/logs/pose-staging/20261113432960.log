@@ -1,0 +1,11 @@
+Monde    : staging
+Fichier  : supabase/migrations/20261113432960_smart_ki_schalter.sql
+Contenu  : 98 lignes, dont 59 qui agissent
+Fonctions: smart_ki_setzen
+Registre : 20261113432960 · smart_ki_schalter (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+… application …
+appliqué. Relecture :
+État     : smart_ki_setzen existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role, authenticated
+Registre : 20261113432960 inscrit dans supabase_migrations.schema_migrations, et relu.
