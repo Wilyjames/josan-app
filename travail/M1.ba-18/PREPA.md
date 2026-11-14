@@ -31,4 +31,4 @@ Source coord/unterkunft-f2 @4a3414d098 ; ses gestes d'app, un par un, contre PRO
 | K14 : Austritt, séjour futur retiré (tracé « entfernt (künftig) »), séjour daté qui dépasse borné | ba36efba55 | src/modules/unterkunft/repository.js:857 et :869 (mêmes lignes) |
 Les 2 lignes que la fusion à blanc montre encore côté branche (imTerm, écriture zahlungen) sont l'ANCIENNE forme des lignes 1673-1680 de PROD : rien à reprendre.
 Verdict code : UK-12 DÉJÀ EN PROD.
-Contrôle visuel 390 et 1280 EN LOCAL : demandé à M2.nav37 (ma règle : navigateur seulement par M2.nav37 / M2.nav37b) — en attente. Écrans : Unterkunft › Verträge (crayon d'un contrat, statut « Storniert » refusé ; bouton « Stornieren ») et Unterkunft › Zahlungen (échéance d'un contrat dont le loyer monte).
+Contrôle visuel 390 et 1280 EN LOCAL : demandé à M2.nav37 à 09:58Z (…df5t), avant la règle « n'écrire qu'à M5 » (…am0p) : reprise par M5 — en attente. Écrans : Unterkunft › Verträge (crayon d'un contrat, statut « Storniert » refusé ; bouton « Stornieren ») et Unterkunft › Zahlungen (échéance d'un contrat dont le loyer monte).
