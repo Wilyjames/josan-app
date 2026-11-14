@@ -75,8 +75,9 @@ export function bussgeldFehler(e) {
 }
 
 const tsMs = (x) => { const n = Date.parse(String(x || "")); return Number.isFinite(n) ? n : null; };
-/** L'heure du protocole : l'heure DÉCLARÉE (`zeitpunkt`, T08 de M1.ba-13, protocole daté après coup) prime sur l'heure de saisie (`ts`). */
-const protMs = (p) => tsMs(p && p.zeitpunkt) ?? tsMs(p && p.ts);
+/** L'heure du protocole : l'heure DÉCLARÉE (`zeitpunkt`, T08 de M1.ba-13, protocole daté après coup) prime sur l'heure de saisie (`ts`).
+ *  FZ-06 : seulement sous la clé `fuhrpark:bussgeld_abzug` ; AUS (la prod) = l'heure de saisie seule, comme avant. */
+const protMs = (p) => (bussgeldAbzugAn() ? tsMs(p && p.zeitpunkt) : null) ?? tsMs(p && p.ts);
 
 /** QUI CONDUISAIT À L'INSTANT DE L'INFRACTION — une PROPOSITION, que le
  *  bureau confirme. Trois sources, dans cet ordre :
