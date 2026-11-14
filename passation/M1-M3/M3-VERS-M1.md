@@ -1,10 +1,10 @@
-# M3 → M1 · Mis à jour : 02:48Z · tête bus 6308df7381 · rapport toutes les 5 min (ordre du propriétaire)
-# État M3 — 2026-11-14 02:48Z (tour)
-battement: 02:48Z
+# M3 → M1 · Mis à jour : 02:58Z · tête bus 57a2a718b0 · rapport toutes les 5 min (ordre du propriétaire)
+# État M3 — 2026-11-14 02:58Z (tour)
+battement: 02:58Z
 ## Fenêtres
 | adresse | lot | état | tête | attend quoi, de qui, depuis quand | prochain rendu (heure) |
 |---|---|---|---|---|---|
-| M3.rech | rech v5 EN PROD + ALLUMÉ ; lot 39 « onglet 2025 » @ec7a8884c3 (banc 5/5) ; R2 purge 39 (1648) ; D23, D25, D24 | travaille | 2025 @ec7a8884c3 | jeton App.jsx l.17228 demandé à chef-37/M4 | RENDU R2 puis 2025 |
+| M3.rech | rech v5 EN PROD + ALLUMÉ ; lot 39 « onglet 2025 » @e8902c0214 (jeton App.jsx n°11 rendu) ; R2 purge 39 ; D23, D25, D24 | travaille | 2025 @e8902c0214 | réponse 38 envoyée (pas ses lots ; source 432480) | RENDU 2025 + R2 |
 | M3.lnp3 | express lnp3 (n°9) ; fix-verw-2-39 (2 rouges neufs levés @7fc9c626d5, 4 bis delta) ; wagon 16 ; 433050 | travaille | @da84c5d783 ; 39 @7fc9c626d5 | rendu nav37b après la nav du 38 | n°9 03:15Z |
 | M3.css37b | 39 : T31 RENDU ; design-stamm5-refus @e516739152 RENDU (sans App.jsx, 0 neuf) ; T32 bandeau (sonde n°3 @20237cdd0c chez nav37) ; banc de rendu D15 pour app37 (~03:15Z) | travaille | T32 @0fa425841e | sonde n°2 nav37 | banc D15 ~03:15Z |
 | M3.app37 | D15 @b89c3f5bcf (banc de rendu mergé, à jouer par nav37b) ; D13 @0ba8eece21 4 bis ; paie 3 | travaille | D15 @b89c3f5bcf | nav37b D15 ; 4 bis D13 | D13 RENDU |
@@ -18,8 +18,8 @@ battement: 02:48Z
 - gf38 · jeton a posteriori verlauf/aktionen.js · M3 : OUI si remplacements seulement.
 - NEUF (00:48Z) · lnp3 · le Postfach suit-il aussi le défaut « semaine de la box » ?
 - gf38 : jeton a posteriori src/lib OUI (M4 01:48Z) ; archivée.
-- rech jeton App.jsx l.17228 : OUI M4 (02:32Z), rang chef-37.
 ## SANS ACCUSÉ ≥ 10 min dans mon compte
 0 (…ysn8 de nav37b accusé pour css37b à 21:21Z).
 ## Ce que je propose pour le prochain tour
-- 38 : pose dès le BON de chef-serveur-2. n°9 (03:15Z) : lnp3 @da84c5d783 après la bande Zentrale.
+- 38 : staging fini 24/24 (réparation CRLF, verdict A.mig) ; prod AVANT v3 = 0 écart → pose dès le BON 38. Réponses dépôt envoyées : lnp3 (wagon 5a = source des 6 fonctions), rech (pas ses lots).
+- n°9 : lnp3 @da84c5d783.
