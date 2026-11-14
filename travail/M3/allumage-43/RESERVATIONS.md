@@ -58,3 +58,9 @@ Je prends les AUTRES lignes. Dossier par ligne de type A ou V ; les G et X sont 
 39 PN-13 → RÉATTRIBUÉ par M3 à M3.app37 16:31Z
 40 PN-17 → RÉATTRIBUÉ par M3 à M3.app37 16:31Z
 (plan-a garde : LISTE-G-X.md, et tout dossier qu'il a DÉJÀ commencé — il le dit)
+31 GF-29 : existe : travail/M3/allumage-43/31-GF-29.md (M3.app37 16:30Z, pas refait)
+32 SM-05 : existe : travail/M3/allumage-43/32-SM-05.md (M3.app37 16:30Z, pas refait)
+33 SM-06 : existe : travail/M3/allumage-43/33-SM-06.md (M3.app37 16:30Z, pas refait)
+40 P4 PN-17 M3.app37 16:30Z (pris)
+39 P4 PN-13 M3.app37 16:30Z (pris)
+36 P4 SM-10 M3.app37 16:30Z (pris)
