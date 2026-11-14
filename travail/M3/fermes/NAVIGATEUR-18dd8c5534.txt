@@ -1,10 +1,13 @@
-# Bancs NAVIGATEUR de l'arbre 18dd8c5534 — 148 fichiers sur les 8197 de la liste de la ferme 40
-# Trouvés par le filtre E66 v2 (ce que le banc FAIT, pas son nom) :
-#   grep -lE "from ['\"]playwright|require\(['\"]playwright|playwright-core|chromium\.launch|--dist"
-# Établi par M3.ma-b le 2026-11-14T16:19Z sur l'arbre figé. À ÉCARTER de toute passe de ferme et à rendre à nav37.
-# ATTENTION : la plupart ne portent PAS « browser » dans leur nom (u-styles-1111/, preuves-1111/, parcours-*-1111/).
-# Répartition par paquet : n°1 aa 4 · n°2 ab 0 · n°3 ac 45 · n°4 ad 1 · n°5 ae 11 · n°6 af 26 · n°7 ag 20 · n°8 ah 15 · n°9 ai 0 · n°10 aj 6 · n°11 ak 12 · n°12 al 3 · n°13 am 0 · n°14 an 2 · n°15 ao 2 · n°16 ap 0 · n°17 aq 1
+# Bancs NAVIGATEUR de l'arbre 18dd8c5534 — filtre E66 **v3** — 172 fichiers sur 8197
+# v3 = v2 (playwright / playwright-core / chromium.launch / --dist) + les fichiers d'aide (trouvaille app37) :
+#   _feuille.js | _chromium.js | chromiumStarten | chromiumOeffnen | pw-browsers | tl-c-lib.mjs | weltStarten
+# v2 en donnait 148 ; v3 en ajoute 24. Vérifié à la main : josanwahl-* importe chromiumOeffnen de ./_chromium.js et jette
+#   « kein Chromium — ce banc ne prouve rien sans navigateur » ; p057-lohn-kommunikation passe par p057-_welt.mjs, qui importe
+#   chromium de playwright et construit un dist. Leur VERT sans navigateur ne prouve donc RIEN.
+# Établi par M3.ma-b le 2026-11-14T16:48Z. À ÉCARTER de toute passe de ferme et à rendre à nav37.
 
+src/__tests__/anciens-39/a1-stamm-konten-404.test.js
+src/__tests__/audit2-1113/a2-ma/a2-ma-06-07-material-browser.test.js
 src/__tests__/banc-ohne-prod/enveloppe-sondes.test.js
 src/__tests__/banc-ohne-prod/garde-navigateur.test.js
 src/__tests__/corr-g3-divers-1111/f2-zur-anfrage-scrollen-palette.test.js
@@ -55,6 +58,7 @@ src/__tests__/hotfix-team-css-1111/h8-tablette-titel-nicht-zerschnitten.test.js
 src/__tests__/hotfix-team-css-1111/h9-anfragen-suchfeld-tap.test.js
 src/__tests__/hotfix-zentrale-390-1114/zentrale-band-browser.test.js
 src/__tests__/hotfix4-signatur-pad-layout.test.jsx
+src/__tests__/lauf4/chromium-resoudre.test.js
 src/__tests__/lot-c-app-1111/p061-5-kasten-uhrzeit-ganz.test.js
 src/__tests__/m2-link-kopieren-1111/link-kopieren-recht-browser.test.js
 src/__tests__/mod-dispoteam-1111/p017-team-gruppe-zu-lang-stumm.test.js
@@ -62,6 +66,17 @@ src/__tests__/mod-dispoteam-1111/p017-team-liste-liest-mit.test.js
 src/__tests__/mod-dispoteam-1111/p017-team-zu-langer-text.test.js
 src/__tests__/mod-dispoteam-1111/p027-6-schwarzes-brett-in-team.test.js
 src/__tests__/mod-dispoteam-1111/p027-team-einsatzleiter-browser.test.js
+src/__tests__/mod-gemeinsam-1111/bildzuschnitt-ein-versand.test.jsx
+src/__tests__/mod-gemeinsam-1111/bildzuschnitt-eine-lesung-je-foto.test.jsx
+src/__tests__/mod-gemeinsam-1111/bildzuschnitt-rahmen-360.test.jsx
+src/__tests__/mod-gemeinsam-1111/bildzuschnitt-telefon-quer.test.jsx
+src/__tests__/mod-gemeinsam-1111/josanwahl-escape-bleibt-in-der-liste.test.jsx
+src/__tests__/mod-gemeinsam-1111/josanwahl-gesperrt-auch-per-tastatur.test.jsx
+src/__tests__/mod-gemeinsam-1111/josanwahl-lange-liste-im-blick.test.jsx
+src/__tests__/mod-gemeinsam-1111/josanwahl-tab-schliesst.test.jsx
+src/__tests__/mod-gemeinsam-1111/josanwahl-telefon-schublade.test.jsx
+src/__tests__/mod-gemeinsam-1111/modulnavigation-filterblatt-telefon.test.jsx
+src/__tests__/mod-gemeinsam-1111/suche-emoji-und-andere-schrift.test.jsx
 src/__tests__/mod-papierkorb-1111/papierkorb-verhalten-browser.test.js
 src/__tests__/mod-pflichten-1111/pflichten-kopf-browser.test.js
 src/__tests__/mod-pwa-1111/mod-pwa-2-pastille-360.test.js
@@ -91,6 +106,7 @@ src/__tests__/preuves-1111/p023-f3-kraftstoff-kasten-schnapp-telefon.test.js
 src/__tests__/preuves-1111/p028-einsatzleitung-assistent-doku-browser.test.js
 src/__tests__/preuves-1111/p051-grund-label-390.test.js
 src/__tests__/preuves-1111/p053-doppeltipp-frage-durchschlag.test.js
+src/__tests__/preuves-1111/p057-lohn-kommunikation.test.js
 src/__tests__/preuves-1111/p065-g4-antrag-notiz-laeuft-aus-der-karte.test.js
 src/__tests__/preuves-1111/p069-kunde-anlegen-rueckmeldung.test.js
 src/__tests__/rev-components-1111/p030-5-lupe-doppeltipp-telefon.test.js
@@ -100,12 +116,18 @@ src/__tests__/rev-dispoteam-1111/alte-fenster-browser.test.js
 src/__tests__/rev-dispoteam-1111/feld-hoehe-layout-browser.test.js
 src/__tests__/rev-dispoteam-1111/h3-gruppe-dringend-browser.test.js
 src/__tests__/rev-dispoteam-1111/p077-2-team-retour-browser.test.js
+src/__tests__/rev-dispoteam-1111/parcours/p057-lohn-kommunikation.test.js
+src/__tests__/rev-dispoteam-1111/parcours/p067-gf-team-browser.test.js
 src/__tests__/rev-dispoteam-1111/parcours/p087-team-material-gesten.test.js
 src/__tests__/rev-dispoteam-1111/parcours/p087-team-push-banner-zeile.test.js
 src/__tests__/rev-dispoteam-1111/parcours/p097-team-chat-geste.test.js
 src/__tests__/rev-einsatzsteuerung-1111/p061-5-kasten-uhrzeit-abgeschnitten.test.js
 src/__tests__/rev-fuhrpark-1111/p099-fuehrerschein-formular-telefon.test.js
 src/__tests__/rev-fuhrpark-1111/p099-fuehrerschein-geprueft-von.test.js
+src/__tests__/rev-gemeinsam-1111/aria-controls-zeigt-auf-etwas.test.jsx
+src/__tests__/rev-gemeinsam-1111/bildzuschnitt-pinch-dann-ein-finger.test.jsx
+src/__tests__/rev-gemeinsam-1111/josanwahl-gleicher-wert-kein-change.test.jsx
+src/__tests__/rev-gemeinsam-1111/modulnavigation-modulwechsel.test.jsx
 src/__tests__/rev-mateam-1111/p007-team-ma-browser.test.js
 src/__tests__/rev-papierkorb-1111/papierkorb-revue-browser.test.js
 src/__tests__/rev-papierkorb-1111/papierkorb-revue-css-breiten.test.js
@@ -131,7 +153,10 @@ src/__tests__/u-styles-1111/tl-f-02-03-slate2-und-44px.test.js
 src/__tests__/u-styles-1111/verw-f-01-champs-sous-16px-telephone.test.js
 src/__tests__/u-styles-1111/wagon4-x3-dispo04-lohn03-tl01-tablette.test.js
 src/__tests__/u-styles-1111/x3b-aufgabe-form-nicht-verdeckt.test.js
+src/__tests__/u-styles-hotfix-1111/hotfix-team-1-mobbar-platz-vollbild.test.js
 src/__tests__/u-styles-hotfix-1111/p1-uebernehmen-knopf-in-der-zeile.test.js
+src/__tests__/zero-pr-1111/pr-tl-c-01-ist-feld-veraltet.test.js
+src/__tests__/zero-pr-1111/pr-tl-c-02-03-praesenz-zeit.test.js
 src/modules/assistent/__tests__/rev-1111-spaete-ki-antwort-browser.test.js
 src/modules/audit/__tests__/mod-audit-1111-gleis-saisie-browser.test.js
 src/modules/audit/__tests__/rev-audit-1111-gleis-fremder-stand-browser.test.js
