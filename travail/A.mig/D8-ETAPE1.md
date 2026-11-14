@@ -49,3 +49,11 @@ par MA/Dispo/anon) ; mutant = branche remplacée par la valeur CONTRAIRE (exists
 Ordre proposé : ① déclencheurs de schichten/presence/buero_zeiten (schicht_version_sync, schicht_storno_benachrichtigen,
 presence_genehmigt_pruefen, buero_tag_nicht_doppelt, arbzg_schicht_tor) ; ② ln_* ; ③ push/uebernahme/whatsapp_eingang ;
 les aides RLS (famille B) restent pour l'étape 2 (elles seront RÉÉCRITES, pas vidées).
+
+## Mise à jour 14.11 02:59Z — joignabilité (copie de la prod + code)
+- MORTES, aucun appelant, aucune policy, aucun EXECUTE client : ln_zustaendig, ln_verantwortliche_melden.
+  ln_anfordern : appelée SEULEMENT par zuweisung_ln_anfordern (déclencheur de zuweisungen, ne part jamais).
+- uebernahme_sonstige_antraege : appelée seulement par uebernahme_verwaltung_personal_notation (outil de reprise, une fois).
+- whatsapp_eingang_benachrichtigen : déclencheur de la table whatsapp_rueckmeldungen_17_07 (table de juillet).
+- VIVANTE : push_nicht_stoeren_lage (push-dispatch, service_role) → 433080.
+→ Lot ② et reste du ③ : ABANDON proposé (les réécrire ne changerait rien ; ils deviennent inertes à l'étape 6).
