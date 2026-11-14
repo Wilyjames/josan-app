@@ -78,6 +78,19 @@ describe("18-K4 · la déchéance du report se booke sans écran ouvert", () => 
     expect(verfallBetroffene(ma, konten, new Date("2027-04-02T10:00:00"))).toEqual(["MA A (3)"]);
   });
 
+  it("même filtre et même montant que l'écran (R5) : seule la part NON consommée tombe", async () => {
+    const { verfallBetroffene } = await import("../../verwaltung/uebertragVerfall.js");
+    const ma = [{ id: "a", name: "MA A" }, { id: "b", name: "MA B" }];
+    const tage = (l) => ({ "A-1": { tage: l.length, tageListe: l, von: l[0], bis: l[l.length - 1] } });
+    const konten = {
+      a: { jahr: 2027, uebertrag: 3, genommen: 3, gebuchteAntraege: tage(["2027-02-01", "2027-02-02", "2027-02-03"]) },   // tout pris avant le 01.04
+      b: { jahr: 2027, uebertrag: 5, genommen: 2, gebuchteAntraege: tage(["2027-02-01", "2027-02-02"]) },                    // 2 consommés, 3 tombent
+    };
+    expect(verfallBetroffene(ma, konten, new Date("2027-04-02T10:00:00"))).toEqual(["MA B (3)"]);
+    const VB = lies("../../verwaltung/components/VerwaltungBereich.jsx");
+    expect(VB).toContain("+k.uebertrag - uebertragWirksam(k, now) > 0");
+  });
+
   it("P1 P39 : la sentinelle ne fait RIEN clé AUS (urlaub:uebertrag_verfall_waechter)", () => {
     const W = lies("../../verwaltung/components/UebertragVerfallWaechter.jsx");
     expect(LU_SCHALTER.UEBERTRAG_VERFALL_WAECHTER).toBe("urlaub:uebertrag_verfall_waechter");
