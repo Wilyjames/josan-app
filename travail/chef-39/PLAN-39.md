@@ -153,3 +153,4 @@ File du jeton App.jsx du 39 (mise à jour) : lot j → A2-ma-19 → css m2 → T
 - D5 (…ut8r) : RENDU repoussé ~01:35Z ; 1 rouge neuf corrigé (gardien f2-08, commentaire) @81c0bf3908. Chef-39 demande le retour du JETON App.jsx tout de suite (part App.jsx finie) pour débloquer la file (css37b rang 6).
 - 23:58Z : a/train39b-1113 @6e8c3d108e (prod n°4 718c mergée, 0 conflit) POUSSÉE ; lecteurs node du delta prod (3066, liste par nom) relancés en 3 tranches JSON dans un worktree à part (1re passe coupée par la limite de 20 min, sans résumé) ; rejeu complet au gel de toute façon.
 - LOT H reste (css37b …gyvi) MONTÉ → @5a99c078f1 (0 auteur tiers ; s1-waechter-uhr 11/11).
+- 00:06Z : jeton App.jsx rendu par ba-22 (D5 @81c0bf3908, 22 l. remplacées) → DONNÉ à css37b (rang 6, design-stamm5-refus), vérif. de non-chevauchement avec D5 demandée ; rendre le jeton dès la part App.jsx poussée.
