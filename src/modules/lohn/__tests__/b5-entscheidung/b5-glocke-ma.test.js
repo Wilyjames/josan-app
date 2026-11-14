@@ -37,7 +37,8 @@ describe("P36 · N1 — la cloche au Mitarbeiter", () => {
     urlaubKuerzungEntscheidungSetzen(true);
     await urlaubKuerzungRepository.entscheiden(A);
     expect(GLOCKE).toHaveLength(1);
-    expect(GLOCKE[0]).toMatchObject({ an: "ma:b5", typ: "urlaub_kuerzung", prioritaet: "info", id: "urlaubkuerzung:b5|2026" });
+    expect(GLOCKE[0]).toMatchObject({ an: "ma:b5", typ: "urlaub_kuerzung", prioritaet: "info" });
+    expect(GLOCKE[0].id).toMatch(/^urlaubkuerzung:b5\|2026:/);
     expect(GLOCKE[0].text).toMatch(/2026/);
     expect(GLOCKE[0].text).toMatch(/2/);
   });
@@ -52,6 +53,15 @@ describe("P36 · N1 — la cloche au Mitarbeiter", () => {
     await urlaubKuerzungRepository.entscheiden(A);
     await expect(urlaubKuerzungRepository.entscheiden(A)).rejects.toThrow(/zuerst zurücknehmen/);
     expect(GLOCKE).toHaveLength(1);
+  });
+  it("reprise puis nouvelle décision : une seconde cloche, d'une autre clé", async () => {
+    urlaubKuerzungEntscheidungSetzen(true);
+    await urlaubKuerzungRepository.entscheiden(A);
+    await urlaubKuerzungRepository.zuruecknehmen({ maId: "b5", jahr: 2026, monat: "2026-10", grund: "Irrtum", drole: "lohn" });
+    await new Promise((r) => setTimeout(r, 2));
+    await urlaubKuerzungRepository.entscheiden({ ...A, entscheidung: "nicht", tage: 0, grund: "Vereinbarung" });
+    expect(GLOCKE).toHaveLength(2);
+    expect(GLOCKE[1].id).not.toBe(GLOCKE[0].id);
   });
   it("une cloche en panne ne défait pas la décision déjà écrite", async () => {
     urlaubKuerzungEntscheidungSetzen(true);
