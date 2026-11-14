@@ -232,9 +232,12 @@ describe("S104-2 / S104-3 — le badge et le rafraichissement", () => {
 //  S102-3 / S102-6 / S102-7 / S102-8 — LES ECRANS DU CENTRE
 // ------------------------------------------------------------
 describe("S102-x — ce que les ecrans du centre disent", () => {
-  it("les trois champs du paquet effacent le resultat precedent (S102-3)", () => {
-    expect(PAKET.split("setPaket(null)").length - 1).toBe(3);
-    for (const anker of ["kasten", "von", "bis"]) {
+  //  14.11.2026 (t40, d8cc63590a BA06-B4) : un 4e champ, la case « alle Wochen dieser
+  //  Baustelle », change les Kästen visés (ziele) : le paquet déjà prêt ne vaut plus,
+  //  il s'efface comme pour kasten, von et bis.
+  it("les quatre champs du paquet effacent le resultat precedent (S102-3, BA06-B4)", () => {
+    expect(PAKET.split("setPaket(null)").length - 1).toBe(4);
+    for (const anker of ["kasten", "von", "bis", "ganze-baustelle"]) {
       const i = PAKET.indexOf(`datencenter.nachweis-paket.${anker}`);
       expect(i).toBeGreaterThan(0);
       expect(PAKET.slice(Math.max(0, i - 220), i)).toContain("setPaket(null)");
