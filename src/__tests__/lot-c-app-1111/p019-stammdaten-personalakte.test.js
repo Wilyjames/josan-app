@@ -55,7 +55,7 @@ describe("LOT C · P019-F1b — renommer : le serveur d'abord", () => {
       umbenennenPlan: () => ({ wochen: [{ tag: "KW46-26" }, { tag: "KW47-26" }], zahlen: { conf: 1, wa: 0, durchfuehrung: 0, antraege: 0, plan: 2 }, conf: { neu: 1 }, geteilt: true }),
       updateWeek: (tag) => plan.push(tag), wocheUmbenennen: () => {}, setConf: (c) => klient.push(c), setWaState: () => {}, setDurchfuehrung: () => {}, setDurchfuehrungState: () => {}, sSet: async () => {},
       setAntraege: () => {}, bestaetigungNamenRepository: { umhaengen: async () => {} }, zeitbefundNamenRepository: { umhaengen: async () => {} }, sonderfallNamenRepository: { umhaengen: async () => {} },
-      umbenennenAmServer: server, frischLesen: { current: () => {} }, toast: (t, k) => toasts.push([t, k]), console: { warn: () => {} } });
+      maeClientAn: () => false, umbenennenAmServer: server, frischLesen: { current: () => {} }, toast: (t, k) => toasts.push([t, k]), console: { warn: () => {} } });
     const p = fn("m1", "Alt Name", "Neu Name");
     const fertig = await p.fertig;
     return { plan, toasts, klient, fertig };
