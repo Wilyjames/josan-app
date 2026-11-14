@@ -96,7 +96,7 @@ export function useKoordination({ drole = "", akteur = "", schreibRechte = null 
       fadenEroeffnen: (ouverture) => chatRepository.dispoSenden(
         ouverture.konvId, ouverture.msg, { drole, schreibRechte }),
       todoStatus: aktion((a) => koordinationRepository.todoStatus(a)),
-      todoOrganisation: aktion((a) => koordinationRepository.todoOrganisation(a)),
+      todoOrganisation: aktion((a) => koordinationRepository.todoOrganisation(a)), faktenGesehen: aktion((a) => koordinationRepository.faktenGesehen(a)),   /* GF-21 · K23.7 : l'écran du Morgen-Digest note ce qu'il a VU ; au troisième jour, la porte pose la tâche au Teamleiter */
       todoOrganisationAkzeptieren: aktion((a) => koordinationRepository.todoOrganisationAkzeptieren(a)),
       // 04.09.2026 — R6 : les deux retours que l'audit a nommés.
       todoOrganisationZurueckziehen: aktion((a) => koordinationRepository.todoOrganisationZurueckziehen(a)),
