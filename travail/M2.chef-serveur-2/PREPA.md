@@ -35,3 +35,9 @@ Remesuré 09:24Z sur le candidat du gel origin/m4/train39-gel-1114 @e80fdb44ef (
 
 Remesure KS-09 11:10Z sur le candidat du gel @e0744362ca (à blanc, rien poussé) : 62464913ed + 90d3e9485d + 84d6e82f12 + 8dbea0042a passent sans conflit ; App.jsx 6 lignes remplacées, 22520 tenu ; 5 bancs (2 neufs + modul-liste-9 + 2 b3-qualis) 65 tests verts, tentatives 0. Sans 8dbea0042a, 2 rouges (ancres zertpflege-loeschen) : le commit est obligatoire. Ligne aktionen.js nachweis_entfernt : DÉJÀ inscrite dans travail/M4/AKTIONEN-DEMANDES.md (train 40, P3 P33, M3.ma-b, même source 84d6e82f12) → je ne la double pas et ne touche pas aktionen.js.
 KS-10 : libellé bewegung_storniert inscrit dans AKTIONEN-DEMANDES.md (remplacement de la l.1213 du gel).
+Remesure du 41 à blanc sur le gel @e0744362ca (11:08Z, rien poussé) :
+- KS-10 : dans l'ordre de la branche (ceafa71d22, f494f7eafe, d20a54d62b, 1e9e00682b) → 0 conflit, 16 fichiers (+263/−14). 162 bancs kraftstoff, 1496 tests verts, tentatives 0. Hors de mon lot : la ligne aktionen.js (demandée à M4 VERLAUF) ; tant qu'elle n'est pas posée, ba05-ab98-verlauf-label reste rouge sur ma branche → je le dirai au RENDU. Interrupteur AUS kraftstoff:offline_wartet_netz à poser autour de offlineWartend.
+- KS-04 : 5 conflits (RENDU.md, i18n.auto.js, roles.js, LeitstandRueckzahlungen.jsx, repository.js), inchangé.
+- KS-07 : App.jsx + waechter-server-client.test.jsx en conflit ; à faire sur la tête de KS-09.
+- KS-08 : bc9ce27e53 en conflit (waechter-server-client.test.jsx, LeitstandBelege.jsx, logic.js).
+- KS-11 : 78b71b975a en conflit sur docs/…/TABLEAU/D1.md seulement (doc, pas d'app).
