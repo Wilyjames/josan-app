@@ -1,0 +1,85 @@
+# T41 · FZ-07 et FZ-10 — lignes de src/modules/fahrgemeinschaft/repository.js, pour C6b (ordre M5 …nuyw)
+# Déposé par M1.a2-ma (C6a). Base des numéros : TÊTE du gel 39 m4/train39-gel-1114 @e2a4323d6e (fichier identique sur e0744362ca). Remplacement ligne à ligne, aucune insertion.
+# FZ-07 : source m1/ba-05-suite-1111 @b9d2a0f3b6 (fusion à 3 voies sur le gel ; le seul conflit, l.11-13 imports, se résout par la source : le gel a déjà fgAlsFahrten l.13).
+# FZ-10 : source a/rev-fahrgemeinschaft-1111 @432e0667d0 → 0 LIGNE. Fusion à 3 voies après FZ-07 : les 4 conflits sont des formes plus anciennes de lignes que le gel a déjà (train 32a et suivants) ; hors conflits, rien ne reste. FahrgemeinschaftBereich.jsx : 1 conflit, même cas (le gel a en plus la note P099-07). FZ-10 est donc DÉJÀ dans le gel : je propose de le retirer du 41.
+# Essai local sur @e2a4323d6e, fichier fusionné posé : 76 bancs lecteurs de fahrgemeinschaft/repository.js, 872/872, tentatives sortantes 0 (p027-team-einsatzleiter-browser joué à part : voir message à M5).
+# Clé de FZ-07 : fahrgemeinschaft_register_recht (l.108, AUS par défaut, fiche docs/schalter/fahrgemeinschaft-register-recht.md dans la source).
+
+## ligne 11 — FZ-07
+FICHIER: src/modules/fahrgemeinschaft/repository.js
+LIGNE: 11
+ANCIENNE: import { logEreignis } from "../../lib/verlauf.js";
+NOUVELLE: import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
+
+## ligne 12 — FZ-07
+FICHIER: src/modules/fahrgemeinschaft/repository.js
+LIGNE: 12
+ANCIENNE: import { berlinTag } from "../../lib/dates.js";
+NOUVELLE: import { berlinTag, berlinTagPlus, berlinTeile } from "../../lib/dates.js";
+
+## ligne 18 — FZ-07
+FICHIER: src/modules/fahrgemeinschaft/repository.js
+LIGNE: 18
+ANCIENNE: import { darfSchreiben } from "../../lib/roles.js";
+NOUVELLE: import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { schalterAn } from "../../data/backendFlag.js";
+
+## ligne 108 — FZ-07
+FICHIER: src/modules/fahrgemeinschaft/repository.js
+LIGNE: 108
+ANCIENNE: }
+NOUVELLE: } export const FG_REGISTER_RECHT_SCHALTER = "fahrgemeinschaft_register_recht"; function registerRechtPruefen(rolle, schreibRechte) { let an = false; try { an = schalterAn(FG_REGISTER_RECHT_SCHALTER); } catch { an = false; } const ak = verlaufAkteur() || {}; const rf = an ? fahrgemeinschaftRechtFehler(clean(rolle) || ak.drole || null, schreibRechte ?? schreibRechteAktuell()) : null; if (rf) throw new Error(rf); } function berlinMinute(x) { const t = berlinTeile(x); if (!t) return String(x || "").slice(0, 16).replace("T", " "); const z = (n) => String(n).padStart(2, "0"); return `${t.jahr}-${z(t.monat)}-${z(t.tag)} ${z(t.stunde)}:${z(t.minute)}`; }   // BA-05 · AB2-3 (VT2609) : le registre §23b (bestaetigen/ablehnen/statusSetzen) garde le droit, DERRIÈRE l'interrupteur AUS ; fiche docs/schalter/fahrgemeinschaft-register-recht.md
+
+## ligne 293 — FZ-07
+FICHIER: src/modules/fahrgemeinschaft/repository.js
+LIGNE: 293
+ANCIENNE:     if (schon) throw new Error("Sitzt schon in diesem Auto."); einsteigenPruefen(alt, f, { maId, name }); // 27.10.2026 · audit FG n°10
+NOUVELLE:     if (schon) throw new Error("Sitzt schon in diesem Auto."); einsteigenPruefen([...alt, ...fgAlsFahrten(((await sGet(FAHRGN_KEY, {})) || {}).fahrgemeinschaften, f.datum).filter((x) => !((x.fahrerId && x.fahrerId === f.fahrerId) || (clean(x.fahrerName) && gleicherName(x.fahrerName, f.fahrerName))))], f, { maId, name }); // 27.10.2026 · audit FG n°10 ; BA-05 · G-01 : la FG confirmée du jour compte aussi (sauf celle du MÊME conducteur : c'est la même voiture)
+
+## ligne 625 — FZ-07
+FICHIER: src/modules/fahrgemeinschaft/repository.js
+LIGNE: 625
+ANCIENNE:   return `${fg.baustelle} am ${tagDe(fg.datum)}`
+NOUVELLE:   const vorher = +fg.abfahrtTageVorher > 0 ? +fg.abfahrtTageVorher : 0, abTag = vorher && fg.abfahrtZeit ? berlinTagPlus(fg.datum, -vorher) : ""; return `${fg.baustelle} am ${tagDe(fg.datum)}`   // BA-05 · G-02 : départ LA VEILLE dit avec son jour
+
+## ligne 626 — FZ-07
+FICHIER: src/modules/fahrgemeinschaft/repository.js
+LIGNE: 626
+ANCIENNE:     + (fg.abfahrtZeit ? ` · Abfahrt ${fg.abfahrtZeit}` : fg.uhrzeit ? ` · Beginn ${fg.uhrzeit}` : "")
+NOUVELLE:     + (fg.abfahrtZeit ? ` · Abfahrt ${fg.abfahrtZeit}` + (abTag ? ` am ${tagDe(abTag)} (${vorher > 1 ? vorher + " Tage vorher" : "Vortag"})` : "") : fg.uhrzeit ? ` · Beginn ${fg.uhrzeit}` : "")
+
+## ligne 778 — FZ-07
+FICHIER: src/modules/fahrgemeinschaft/repository.js
+LIGNE: 778
+ANCIENNE:   async bestaetigen(daten, akteur) {
+NOUVELLE:   async bestaetigen(daten, akteur) { registerRechtPruefen(daten && daten.rolle, daten && daten.schreibRechte);
+
+## ligne 780 — FZ-07
+FICHIER: src/modules/fahrgemeinschaft/repository.js
+LIGNE: 780
+ANCIENNE:     delete fg.fahrzeuge; delete fg.pruefung;
+NOUVELLE:     delete fg.fahrzeuge; delete fg.pruefung; delete fg.rolle; delete fg.schreibRechte;
+
+## ligne 843 — FZ-07
+FICHIER: src/modules/fahrgemeinschaft/repository.js
+LIGNE: 843
+ANCIENNE:   async ablehnen(daten, grund, akteur) {
+NOUVELLE:   async ablehnen(daten, grund, akteur) { registerRechtPruefen(daten && daten.rolle, daten && daten.schreibRechte);
+
+## ligne 1186 — FZ-07
+FICHIER: src/modules/fahrgemeinschaft/repository.js
+LIGNE: 1186
+ANCIENNE:   async statusSetzen(id, status, akteur, grund) {
+NOUVELLE:   async statusSetzen(id, status, akteur, grund, { rolle = null, schreibRechte = null } = {}) { registerRechtPruefen(rolle, schreibRechte);
+
+## ligne 1311 — FZ-07
+FICHIER: src/modules/fahrgemeinschaft/repository.js
+LIGNE: 1311
+ANCIENNE:       vorher: `zugesagt am ${String(bisher).slice(0, 16).replace("T", " ")}`,
+NOUVELLE:       vorher: `zugesagt am ${berlinMinute(bisher)}`,   // BA-05 · G-07a : l'heure de Berlin, pas l'UTC
+
+## ligne 1335 — FZ-07
+FICHIER: src/modules/fahrgemeinschaft/repository.js
+LIGNE: 1335
+ANCIENNE:     if (!fg) throw new Error("Fahrgemeinschaft nicht gefunden.");
+NOUVELLE:     if (!fg) throw new Error("Fahrgemeinschaft nicht gefunden."); if (fg.status === "Beendet") throw new Error("Diese Fahrgemeinschaft ist bereits beendet — eine Absage ist nicht mehr nötig.");   // BA-05 · G-06 : une FG dissoute ne redevient pas « Problem »
+
