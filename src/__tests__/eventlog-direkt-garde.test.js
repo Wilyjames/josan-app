@@ -54,6 +54,8 @@ export const geschlossen = (text) => /^[ \t]*historischGesperrt\(\s*["'][^"']+["
 //  FERMÉS : écrivaient le texte de state:eventlog ; refusent de démarrer.
 export const GESCHLOSSEN = [
   "scripts/dispo/kw41-42-ersetzen.mjs", "scripts/dispo/kw41-loeschen.mjs", "scripts/dispo/kw42-name-korrigieren.mjs", "scripts/dispo/kw43-material-artikel.mjs",
+  //  14.11.2026 : le cinquième de la même famille (KW 44, ordre du 24.10). Il écrivait EVENTLOG_KEY en direct par `schreiben(welt, …)` (l.351, dans un try best-effort) sur n'importe quel --welt, prod comprise : exactement ce que la garde interdit. FERMÉ, pas listé comme lecteur.
+  "scripts/dispo/woche-ersetzen-tabellen.mjs",
   "scripts/v10/balayage/excel-import-zuruecknehmen.mjs", "scripts/v10/balayage/kaskade-von-hand-schliessen.mjs", "scripts/v10/balayage/produktion-putzen.mjs",
   "scripts/v10/balayage/reset-september.mjs", "scripts/v10/balayage/verlauf-zuruecksetzen.mjs", "scripts/v10/balayage/zeugen-wiederherstellen.mjs",
   //  06.11 (coordinateur) : la remise à zéro d'usine efface state:eventlog sans trace ; rouverte le jour d'une décision explicite.

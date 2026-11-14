@@ -78,6 +78,8 @@ import { namenAnwenden, namenZuordnen, sidsUebernehmen, wocheZaehlen, schichtenV
 import { artikelZuName, einheitlicherName } from "../../src/modules/material/materialName.js";
 import { planStandStempeln } from "../../src/lib/planStand.js";
 import { uid, clean } from "../../src/lib/format.js";
+import { historischGesperrt } from "../lib/historisch.mjs";
+historischGesperrt("woche-ersetzen-tabellen");   // 14.11.2026 : fermé (écrivait state:eventlog en direct, l.351) — avant toute lecture. Même traitement que ses quatre frères de scripts/dispo (kw41-42-ersetzen, kw41-loeschen, kw42-name-korrigieren, kw43-material-artikel), fermés le 06.11.
 
 const APP_STATE = "public.app_state";
 const PHOTO_PREFIX = "backup:woche-ersetzen:";
