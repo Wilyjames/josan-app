@@ -447,6 +447,42 @@ MÉTHODE. (a) coord/audit-gfcockpit et coord/audit-kosten : lus rapport par rapp
 | coord/audit-droits:AUDIT-droits.md:17 | m-1 (mineur) : la MA lit entières les marques de lecture des collègues (anschlag_lesungen, brettack) | DÉJÀ : supabase/migrations/20261107132600_brett_ma_projektion_zielgruppe.sql:1 @86cba9abef (notation-brett dbe607a4f ancêtre) |
 | coord/audit-droits:AUDIT-droits.md:18 | m-2 (mineur) : notify zurueckziehen jugé par le rôle « disposition » au lieu de la session | À VÉRIFIER : supabase/functions/notify/index.ts:308 et :349 jugent encore absender.role === "disposition" @86cba9abef ; le rapport dit m-2 traité par admin-a3 (ancêtre), sans ligne qui le montre |
 | coord/audit-droits:AUDIT-droits.md:19 | m-3 (mineur, latent) : une MA ajoute au Verlauf KV une entrée qui prime sur la table | DÉJÀ : kv-droits-a10 08b9ed71f ancêtre de la prod (ligne de src/lib/verlaufTabelle.js à pointer : À VÉRIFIER) |
+| coord/audit-lohn:AUDIT-lohn.md:5-31 | L-B1 (bloquant, paie) : heures Krank comptées dans l'AZK-Ist d'un Werkstudent | DÉJÀ : lohn-buero f624d86e3 ancêtre de la prod (ligne de nachweis.js à pointer : À VÉRIFIER) |
+| coord/audit-lohn:AUDIT-lohn.md:5-31 | L-B2 (bloquant, paie, tranché) : Krank Büro payé selon le contrat | DÉJÀ : lohn-buero f624d86e3 ancêtre de la prod |
+| coord/audit-lohn:AUDIT-lohn.md:5-31 | L-M1 (majeur) : Büro sorti, férié après la sortie payé (entrée/sortie non lues) | DÉJÀ : lohn-buero f624d86e3 ancêtre |
+| coord/audit-lohn:AUDIT-lohn.md:5-31 | L-M2 (majeur) : heures « nach Vertrag » proposées avant l'entrée | DÉJÀ : lohn-buero f624d86e3 ancêtre |
+| coord/audit-lohn:AUDIT-lohn.md:5-31 | L-B4 (bloquant, paie) : Vertragsart sans date, heures retenues à tort au changement de contrat | DÉJÀ : lohn-buero d8ff85a06 ancêtre ; supabase/migrations/20261107155000_lohn_buero_vertrag_verlauf_recht.sql:1 @86cba9abef |
+| coord/audit-lohn:AUDIT-lohn.md:5-31 | L-B4 réserve 2 : refaire le vertragVerlauf depuis le journal (vertragVerlaufNachtrag.js) | PAS EN PROD : coord/lohn-ouverts@cfc21c8bb1 |
+| coord/audit-lohn:AUDIT-lohn.md:5-31 | L-B5 (bloquant, paie) : sortie, fiche retirée, sortie non lue, montant retenu | DÉJÀ : lohn-buero d8ff85a06 ancêtre |
+| coord/audit-lohn:AUDIT-lohn.md:5-31 | L-M9 (majeur, paie) : changement de contrat en cours de mois, majoration de nuit perdue | DÉJÀ : lohn-buero d8ff85a06 ancêtre |
+| coord/audit-lohn:AUDIT-lohn.md:5-31 | L-M10 (majeur) : Urlaub Teilzeit imprimé à 8 h/jour au Nachweis Büro | DÉJÀ : lohn-buero d8ff85a06 ancêtre |
+| coord/audit-lohn:AUDIT-lohn.md:5-31 | L-M11 (majeur) : MA sorti dans le mois absent du Sammel-PDF | DÉJÀ : lohn-buero d8ff85a06 ancêtre |
+| coord/audit-lohn:AUDIT-lohn.md:5-31 | L-M16 (majeur, affichage) : AZK calculé avant plafonnement au Nachweis | DÉJÀ : lohn-buero d8ff85a06 ancêtre |
+| coord/audit-lohn:AUDIT-lohn.md:120 | L-M17 : Schlussauszahlung | DÉJÀ : lohn-buero 2367aa068 ancêtre |
+| coord/audit-lohn:AUDIT-lohn.md:5-31 | L-B3 (bloquant, paie/export) : lignes du CSV DATEV Lohn-Grundlage fausses | DÉJÀ : paie-reelle 5bad598bd3 / cf4e5afe70 dans la prod (porte DATEV, App.jsx) |
+| coord/audit-lohn:AUDIT-lohn.md:5-31 | L-M3 (majeur, paie) : règle de nuit ajoutée, Lohn-Monat/DATEV ≠ Nachweis | DÉJÀ : paie-reelle 3fdd539e69 dans la prod |
+| coord/audit-lohn:AUDIT-lohn.md:5-31 | L-M4 (majeur, paie) : VMA jugé par Einsatz, pas par jour civil | DÉJÀ : paie-reelle a407d08ba8 dans la prod |
+| coord/audit-lohn:AUDIT-lohn.md:5-31 | L-M8 (majeur, paie) : la Freigabe ne fige aucun montant | DÉJÀ : paie-reelle 70f0c7d962 dans la prod |
+| coord/audit-lohn:AUDIT-lohn.md:5-31 | L-m5 (mineur) : Schicht de 24 h payée 0 sans alerte | DÉJÀ : paie-reelle c86dc8e1da dans la prod |
+| coord/audit-lohn:AUDIT-lohn.md:5-31 | L-m7 (mineur, latent) : mindestAusGeld ignore sd.mindestAusAb | DÉJÀ : paie-reelle a402fe2a7f / 9e16b34da5 dans la prod |
+| coord/audit-lohn:AUDIT-lohn.md:5-31 | L-M7 (majeur, Kosten) : Schicht non confirmée comptée en Lohnkosten Statistik/GF | DÉJÀ : stat-kosten 40b00d81a ancêtre (FinanzenView passe useLohnPforte) |
+| coord/audit-lohn:AUDIT-lohn.md:5-31 | L-M12 (majeur, Kosten) : Statistik/GF ignorent le décompte du Lohn-Manager | DÉJÀ : stat-kosten 40b00d81a ancêtre |
+| coord/audit-lohn:AUDIT-lohn.md:5-31 | L-M13 / L-M14 / L-M15 (majeurs, Kosten) : Urlaub/Krank/Fixgehalt Büro mal comptés en Statistik | DÉJÀ : stat-kosten e360fbebc ancêtre |
+| coord/audit-lohn:AUDIT-lohn.md:5-31 | L-D1 (bloquant, droit) : après re-clôture, tout compte lit la projection de clôture | DÉJÀ : supabase/migrations/20261107152500_lohndroits_d1_monatsabschluss_projektion.sql:1 @86cba9abef |
+| coord/audit-lohn:AUDIT-lohn.md:5-31 | L-D2 (bloquant, droit) : monatsabschluesse.daten lisible dès la 1re clôture | DÉJÀ : supabase/migrations/20261107152600_lohndroits_d2_monatsabschluesse_daten.sql:1 @86cba9abef |
+| coord/audit-lohn:AUDIT-lohn.md:5-31 | L-D3 (bloquant, droit/paie) : le MA ajoute une correction Kraftstoff sans Beleg | DÉJÀ : supabase/migrations/20261107152700_lohndroits_d3_kraftstoff_konto.sql:1 @86cba9abef |
+| coord/audit-lohn:AUDIT-lohn.md:5-31 | L-D4 / L-D5 (bloquants, droit/paie) : le MA ou l'EL changent l'état d'un Vorschuss accordé | DÉJÀ : supabase/migrations/20261107152800_lohndroits_d45_vorschuss_genehmigt.sql:1 @86cba9abef |
+| coord/audit-lohn:AUDIT-lohn.md:5-31 | L-D6 (majeur) : retenue Kraftstoff écrite sur un mois clos | DÉJÀ : supabase/migrations/20261107152900_lohndroits_d6_lohnabzug_monat_sperre.sql:1 @86cba9abef |
+| coord/audit-lohn:AUDIT-lohn.md:5-31 | L-D8 (bloquant, droit) : l'Einsatzleiter lit le Büro-Ausgleich en € | DÉJÀ : supabase/migrations/20261107153000_lohndroits_d8_bueroabschluss_projektion.sql:1 @86cba9abef |
+| coord/audit-lohn:AUDIT-lohn.md:5-31 | L-D9 (bloquant, droit) : Chronik / Unternehmensbuch archivés avec montants | DÉJÀ : supabase/migrations/20261107153100_lohndroits_d9_datei_urteil_alte_form.sql:1 @86cba9abef |
+| coord/audit-lohn:AUDIT-lohn.md:146 | L-D7 (rouvert) : depuis L-M8 la Freigabe garde le Brutto, lisible par l'EL | PAS EN PROD : coord/lohn-ouverts@cfc21c8bb1 (migration 20261107190100 absente de la prod) |
+| coord/audit-lohn:AUDIT-lohn.md:140 | m6 : ÜZ > 8 h par jour civil (paie, Lohn-Monat, Nachweis, DATEV, PDF) | PAS EN PROD : coord/lohn-ouverts@cfc21c8bb1 |
+| coord/audit-lohn:AUDIT-lohn.md:141 | Wartezeit EFZG au chantier (krankInWartezeit) | PAS EN PROD : coord/lohn-ouverts@cfc21c8bb1 |
+| coord/audit-lohn:AUDIT-lohn.md:142 | m11 : Stundenzettel au taux unique faux si le taux change dans le mois | PAS EN PROD : coord/lohn-ouverts@cfc21c8bb1 |
+| coord/audit-lohn:AUDIT-lohn.md:143 | m2 / m3 / m12 : Fixgehalt Büro ignore grille, Unbezahlt et Wartezeit | PAS EN PROD : coord/lohn-ouverts@cfc21c8bb1 |
+| coord/audit-lohn:AUDIT-lohn.md:144 | m1 : congés sans prorata entrée/sortie | PAS EN PROD : coord/lohn-ouverts@cfc21c8bb1 |
+| coord/audit-lohn:AUDIT-lohn.md:145 | m8 : cloches de paie encore chez la chefin | PAS EN PROD : coord/lohn-ouverts@cfc21c8bb1 |
+| coord/audit-lohn:AUDIT-lohn.md:151-157 | 6 mineurs restés ouverts (taux par fonction au Stundenzettel, estimation ÜZ du Wochenplan, plancher légal Teilzeit, détail BueroTab, Feiertag pendant Unbezahlt, Anträge chez la chefin) | PAS EN PROD : jamais écrit (ouverts au rapport, dernier gardé par décision) |
 | coord/audit-notifications:AUDIT-notifications.md:12 | A1 (majeur, droits) : un salarié écrit une cloche de sa plume à un collègue | DÉJÀ : glocke-droits ee09029c3 / 099629ea8 ancêtres de la prod ; supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:1 @86cba9abef |
 | coord/audit-notifications:AUDIT-notifications.md:13 | A6 (majeur, droits) : glocke_zurueckziehen ouvert à tous, retrait chez tous les destinataires | DÉJÀ : supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:1 @86cba9abef |
 | coord/audit-notifications:AUDIT-notifications.md:14 | A12 (majeur, paie indirecte) : « Plan senden » plie N Schichten en une cloche soldée sur la première | DÉJÀ : notif-a12-mineurs 3e28e65fa / 7f4bc8eb6 ancêtres de la prod (ligne à pointer : À VÉRIFIER) |
@@ -541,6 +577,7 @@ MÉTHODE. (a) coord/audit-gfcockpit et coord/audit-kosten : lus rapport par rapp
 <!-- coord/audit-droits (rapport, tableau des constats) : 9 défauts, 5 en prod avec ligne, 0 pas en prod, 4 à vérifier (ligne à pointer ou m-2 encore visible) -->
 <!-- coord/audit-notifications (rapport, audits 1 et 2) : 16 lignes, 12 en prod (dont 8 sans ligne pointée), 3 pas en prod (mineurs), 1 à vérifier (A8) -->
 <!-- coord/audit-remontee (rapport) : 6 défauts, 6 en prod (2 sans ligne pointée), 0 pas en prod -->
+<!-- coord/audit-lohn (rapport) : 36 lignes, 28 en prod, 8 pas en prod (coord/lohn-ouverts@cfc21c8bb1 non posée : 7 lignes ; 6 mineurs jamais écrits : 1 ligne) -->
 <!-- BILANS-RAPPORTS --> FIN
 
 ## Reste pour 09:30Z : défauts écrits seulement dans les rapports de ces branches
