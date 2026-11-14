@@ -5,12 +5,12 @@ Ordre de conduite (synchro, archivage, accusés) : écrit « CONDUITE », sans c
 Migrations : « dans l'arbre » = fichier supabase/migrations/<numéro>_… présent dans 86cba9abef.
 
 ## Avancement
-- 05:50Z : 144 / 144 messages prioritaires lus ; RENDU/INFO (446) à suivre.
+- 06:00Z : 144 / 144 messages prioritaires lus et tranchés ; RENDU/INFO (446) en cours.
 
 ## Lignes
 | source | date | qui | ce qui était demandé | EN PROD / PAS EN PROD |
 |---|---|---|---|---|
-| …z58c, …5wbn, …nivc | 11.11 10:59–11:40Z | coordinateur (A) | l-storage @d5986d3422 : codes nus des bancs voisins et lecteurs de storage.js, rejoués sur l'arbre fusionné | EN PROD : tête d5986d3422 ancêtre de la prod |
+| …z58c, …5wbn, …nivc | 11.11 10:59–11:40Z | coordinateur (A) | l-storage @d5986d3422 : codes nus des bancs voisins et lecteurs de storage.js, rejoués sur l'arbre fusionné | EN PROD : src/lib/storage.js:554 (PR-tl-l-03, dernier commit l-storage 15) ; tête d5986d3422 ancêtre |
 | …y0tj | 11.11 14:17Z | coordinateur (A.chef-lib) | deckung.js:220 : un titre ne doit plus être jugé par sous-chaîne (LF dans HELFER) ; même règle dans planungsAssistent | EN PROD : src/lib/pflichten/deckung.js:221 appelle scheinTitelPasst (src/lib/pflichten/scheinTitel.js:21) |
 | …y4qx | 11.11 14:36Z | coordinateur (M2) | HOTFIX NAV : entrées de nav à 44 px minimum à toutes les hauteurs, défilement si besoin | EN PROD : src/styles/refonte/side.js:19 (« chaque cible garde ses 44 px ») ; banc src/__tests__/hotfix-nav-1111/seitenleiste-verteilt.test.js:52 |
 | …yhtj | 11.11 14:42Z | coordinateur (A.chef-lib) | D-2 : candidat unique relié seulement si tous les mots du classeur sont dans la fiche | EN PROD : src/lib/dispo/wocheErsetzenPlan.js:356 (alleWoerter, défini l.340) |
@@ -21,7 +21,14 @@ Migrations : « dans l'arbre » = fichier supabase/migrations/<numéro>_… pré
 | …jwrh, …qfej | 11.11 16:35Z, 18:24Z | coordinateur (A) | NE PAS POSER 109000, 030100, 420400, 421500 | PAS EN PROD pour 030100 (aucun 20261111030100 dans l'arbre). ÉCART à trancher : 20261111109000_geld_sicht_rechte.sql, 20261111420400_s_paie_09_pfad_ohne_linear.sql, 20261111421500_s_chantier_spiegel_lesen_wie_kv_schalter.sql sont DANS l'arbre de prod (absents de supabase/baseline/manifest-produktion.json) |
 | …ajca | 11.11 18:05Z | propriétaire (relayé par A) | ZÉRO ERREUR en prod : inventaire complet des rouges, un propriétaire par rouge, aucun rouge « connu » accepté | CONDUITE (règle) ; inventaire sur a/inventaire-zero-32b-1111 |
 | …rnsa, …ywe2 | 11.11 18:00Z | coordinateur (A), M2.chef-serveur | hotfix-0611-rpc-woche ④ : schicht_bestaetigen sur Schicht cachée refusé en 42501 (migration réservée 424500) | EN PROD : banc corrigé, tête m2/zero-schicht-bestaetigen-1111 @728df24421 ancêtre de la prod ; src/modules/einsatzsteuerung/__tests__/hotfix-0611-rpc-woche-pglite.test.js:45-47 (④ sur semaine future) ; aucune migration 424500 (le serveur n'avait pas changé) |
-| …rnsa | 11.11 18:00Z | coordinateur (A) | 8 autres rouges de prod tranche 1 (wortlaut-459, p021-f4-3, r02, s-index-16, sceaux-morts, checkin-nachtschicht, poseur-team-aufgabe, r5-p001-2) | voir lignes par rouge plus bas (en cours de vérification) |
+| …rnsa | 11.11 18:00Z | coordinateur (A) | wortlaut-459 : pas de <select> natif dans UnterkunftBuchhaltung | EN PROD : src/modules/unterkunft/components/UnterkunftBuchhaltung.jsx:8 (JosanWahl) |
+| …rnsa | 11.11 18:00Z | coordinateur (A) | p021-f4-3 : bestätigen ✓ fermé sans Schicht | EN PROD : banc ex-.rouge devenu src/__tests__/u-prep1-1111/p021-f4-3-bestaetigen-zu.test.js |
+| …rnsa | 11.11 18:00Z | coordinateur (A) | lohn r02 : catch istSitzungTot dans la lecture Storage | EN PROD : src/modules/lohn/__tests__/agenten-r02-schirm-panne-und-tastenschlag.test.js:126 (cite le catch de storage.js) |
+| …rnsa | 11.11 18:00Z | coordinateur (A) | s-index-16 : le plan de app_state_praefix_schluessel utilise l'index | EN PROD : banc rendu réaliste (commit 8588dedc71, ANALYZE sur table de taille réelle) ; migration supabase/migrations/20261111400300_app_state_praefix_schluessel.sql:11 inchangée |
+| …rnsa | 11.11 18:00Z | coordinateur (A) | lauf4 sceaux-morts-aucun-de-plus : sceau mort neuf | PAS EN PROD : src/__tests__/lauf4/sceaux-morts-aucun-de-plus.test.js reste rouge sur la base 39 et la prod dans mes rejeux du 13–14.11 (bus travail/M2.s-wagons37b/resultat-a6-13fd-rouges.txt, resultat-a6-b85f-rouges.txt) |
+| …rnsa | 11.11 18:00Z | coordinateur (A) | checkin-nachtschicht : on pointe pendant une Schicht de nuit commencée la veille | EN PROD : src/modules/antraege/logic.js:926 (checkinTagFehler prend { von, bis }) ; appel src/modules/antraege/components/MaSonstigeAntraege.jsx:86 |
+| …rnsa | 11.11 18:00Z | coordinateur (A) | poseur-team-aufgabe : contrat tranché (gesetztVon = profil) | EN PROD : src/__tests__/rev-koordination-1111/poseur-team-aufgabe.test.js:24 |
+| …rnsa | 11.11 18:00Z | coordinateur (A) | r5-p001-2 : « No QueryClient set » | EN PROD : src/__tests__/rev-smart-1111/r5-p001-2-kein-heute-frei.test.jsx:10 (QueryClientProvider) |
 | …pk7e, …vckg | 11.11 18:06Z | coordinateur (A, A.chef-lib) | 55 refus « permission denied » en prod : aucune lecture vouée au refus, un banc par lecteur | EN PROD : garde de session src/lib/rechte.js:131, src/data/backendFlag.js:177, src/data/repositories/planung.js:636 et :1823, src/data/sitzungsPoll.js:89 (L-REFUS) |
 | …mz7m | 11.11 18:21Z | coordinateur (A.chef-lib) | P100-06 : chunkFehler.js exporte chunkFehlerArt (cherry-pick 7d72ceb85a) | EN PROD : banc src/__tests__/parcours-100-1111/p100-offline-neu-laden-verliert-app-nicht.test.js:49 (ex-.rouge, vert) |
 | …mz7m | 11.11 18:21Z | coordinateur (A.chef-lib) | P100-10 : la loupe trouve « Papierkorb » (dokumente) et « Einstellungen/Profil/Passwort » (konto) | EN PROD : src/lib/globalSuche.js:139 |
@@ -107,7 +114,7 @@ Migrations : « dans l'arbre » = fichier supabase/migrations/<numéro>_… pré
 | …cstd | 12.11 09:27Z | coordinateur (A.chef-lib) | T41 v2 (402150) relu | EN PROD : supabase/migrations/20261112402150_t41_ln_signatur_konto.sql |
 | …zl83 | 12.11 09:30Z | M1.ba-02 | conf2 : garde AD-5 trg_15z sur state:conf2 (418430) | EN PROD : supabase/migrations/20261112418430_conf2_stellvertretend_ad5_garde.sql |
 | …eq7b, …m27c | 12.11 09:30Z | A.chef-train | has-invalidation refait sur m3/has-invalidation @4cb092d46b avec le patch App.jsx | EN PROD : src/legacy/App.jsx:3640 (PR-verw-l-06) ; têtes a/chef-uniques-hasinval-1111 @58134bb44d et m3/has-invalidation-1111 @9663e8b8bb ancêtres de la prod |
-| …iwk6, …tzxg | 12.11 09:32Z, 09:50Z | M1.ba-05, M1.ba-16 | audit-knopf-ohne-grund : App.jsx:15291 et :19303 disent pourquoi le bouton refuse | en cours de vérification |
+| …iwk6, …tzxg | 12.11 09:32Z, 09:50Z | M1.ba-05, M1.ba-16 | audit-knopf-ohne-grund : App.jsx:15291 et :19303 disent pourquoi le bouton refuse | EN PROD : src/legacy/App.jsx:15291 (title sur « berechnen ») ; le bouton « + Mitarbeiter » a déménagé avec T36, son title est à src/modules/stammdaten/StammdatenSchirm.jsx:1110 |
 | …w422 | 12.11 10:03Z | A.chef-train | w460 : KraftstoffDossier dans VIDE_PAR_DESSEIN, avec sa raison | EN PROD : src/__tests__/audit-schirm-rendu.test.js:530 et :581 |
 | …097r, …24da, …ofll | 12.11 10:03–14:34Z | A.chef-train, M2 (verdict), A.u-app1 | bancs navigateur : seulement sous le lanceur-piège avec chrome-headless-shell, vague chez une seule fenêtre ; écarts déclarés et comptés | CONDUITE |
 | …fcpg | 12.11 10:16Z | coordinateur (M2) | SMART 35 : tête finale m2/smart-union-1112 @35113683e6 (18 têtes, 6 migrations) | EN PROD : 35113683e6 ancêtre de la prod ; migrations 420100–420500 et 429930 dans l'arbre (voir plus haut) |
@@ -118,7 +125,7 @@ Migrations : « dans l'arbre » = fichier supabase/migrations/<numéro>_… pré
 | …ow9h | 12.11 13:01Z | M2.smart-f3 | jeton styles.js rendu (W9) | CONDUITE |
 | …jaol | 12.11 13:17Z | A.u-app3 | fzteam : vue « Fahrzeuge meines Teams » (App.jsx:3470, roles.js, fuhrpark:team_sicht) | PAS EN PROD : « fzteam » absent de src ; a/u-app3-fzteam-1112 @4568b863f0 et a/chef-uniques-fzteam35-1112 @2d0a29b227 non ancêtres |
 | …vsp4, …v3x0 | 12.11 13:20Z, 13:24Z | M2.smart-f3 | patch .wm-tage-leiste puis RETRAIT (cause fausse, règle sombre existante) | CONDUITE (retrait) ; m2/css-wm-tage-leiste-1112 @61db1181ed non ancêtre (conforme au retrait) |
-| …be84, …b4xe | 12.11 14:19Z, 14:43Z | A.u-app1 | vt2609 : compte 5 (import mort App.jsx:314) — voie (a) ou (b) | en cours de vérification |
+| …be84, …b4xe | 12.11 14:19Z, 14:43Z | A.u-app1 | vt2609 : compte 5 (import mort App.jsx:314) — voie (a) ou (b) | EN PROD voie (a) : src/__tests__/vt2609/welt/messung.js:675 compte StammdatenSchirm.jsx seul ; l'import reste à src/legacy/App.jsx:314, muet pour eslint |
 | …7cxg, …selt, …duh8 | 12.11 15:00–16:00Z | A.u-app1 | T36 MaPlan déplacé hors d'App.jsx (plage l.20491–21220), imports muets pour eslint | EN PROD : a/t36-maplan-1112 @cdf977fa78 remis au 37 (commit ce1f161557, revert du revert 7d70210ec1) ; fichier src/modules/ma/MaPlan.jsx |
 | …g3mi | 12.11 16:03Z | M2.smart-f1 | JA7 : montage de JosanVorwarnung dans App.jsx | EN PROD : src/legacy/App.jsx:115 (import vorwarnZeilen) et :5683 |
 | …iubi | 12.11 16:21Z | A.chef-train | T36 + m3t2 : une tête union pour le 35 | EN PROD : voir la ligne T36 MaPlan (wagon au 37) |
