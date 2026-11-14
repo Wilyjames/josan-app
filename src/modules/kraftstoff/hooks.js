@@ -26,9 +26,7 @@ import { unterkunftRepository, UNTERKUNFT_QK } from "../unterkunft/repository.js
 import { wochenVerbrauch } from "./verbrauchSchaetzung.js";
 // Ordre du 24.10 : la Weg-Toleranz s'applique aussi à l'estimation — même
 // règle lue (verbrauchRegeln), jamais un second chiffre.
-import { wegToleranzWert } from "./wegToleranz.js";
-import { wartendMerken, mitWartenden, wartendAbonnieren, wartendVersion } from "./offlineWartend.js";   // BA-05 E2E hors ligne
-import { istOffline } from "./freigabeQuittung.js";
+import { wegToleranzWert } from "./wegToleranz.js"; import { istOffline } from "./freigabeQuittung.js"; import { wartendMerken, mitWartenden, wartendAbonnieren, wartendVersion } from "./offlineWartend.js";   // BA-05 E2E hors ligne
 
 export const VERBRAUCH_REGELN_QK = ["kraftstoff", "verbrauch-regeln"];
 
@@ -40,8 +38,7 @@ export function useKraftstoff(me) {
     queryFn: () => kraftstoffRepository.uebersicht(maId),
     enabled: !!maId,
   });
-  const daten = q.data || { anfragen: [], bewegungen: [], saldo: 0, chats: [], lohnabzuege: [] };
-  const wartendN = useSyncExternalStore(wartendAbonnieren, wartendVersion, wartendVersion);   // BA-05 : une demande mise en file hors ligne redessine TOUTES les listes
+  const daten = q.data || { anfragen: [], bewegungen: [], saldo: 0, chats: [], lohnabzuege: [] }; const wartendN = useSyncExternalStore(wartendAbonnieren, wartendVersion, wartendVersion);   // BA-05 : une demande mise en file hors ligne redessine TOUTES les listes
 
   return useMemo(() => {
     const refresh = () =>
@@ -61,10 +58,8 @@ export function useKraftstoff(me) {
         refresh();
         return r;
       },
-      einreichen: async (anfrage, opt) => {   // R3.4 : `opt.geschrieben` — l'écran confirme dès l'écriture
-        const offline = istOffline();
-        const r = await kraftstoffRepository.einreichen({ ...anfrage, maId }, mitRelesen(opt, refresh));
-        if (offline) wartendMerken(maId, anfrage);
+      einreichen: async (anfrage, opt) => { const offline = istOffline();   // R3.4 : `opt.geschrieben` — l'écran confirme dès l'écriture
+        const r = await kraftstoffRepository.einreichen({ ...anfrage, maId }, mitRelesen(opt, refresh)); if (offline) wartendMerken(maId, anfrage);
         refresh();
         return r;
       }, korrigieren: async ({ anfrageId, eingabe, akteur }) => { const r = await kraftstoffKorrektur.anfrageKorrigieren({ anfrageId, maId, eingabe, akteur }); refresh(); return r; },   // HOTFIX TANK (C) 13.11 : sa demande offen, sous kraftstoff:anfrage_korrektur
@@ -319,9 +314,7 @@ export function zielAdresseVon(week, e, sd) {
 export function useMeineSchichten(name, sd) {
   const q = useQuery({
     queryKey: ["kraftstoff", "schichten", name || "?"],
-    enabled: !!name,
-    // BA-05 E2E 11.11 : la confirmation vient d'être donnée dans le Plan → chaque ouverture de l'assistant la relit (staleTime global 30 s).
-    refetchOnMount: "always",
+    enabled: !!name, refetchOnMount: "always",   // BA-05 E2E 11.11 : la confirmation vient d'être donnée dans le Plan → chaque ouverture de l'assistant la relit (staleTime global 30 s).
     queryFn: async () => {
       const tags = (await planungRepository.listWeeks()) || [];
       // Correctif 24.07 (« le schicht du mitarbeiter n'est pas automatiquement

@@ -44,11 +44,7 @@ import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../../fuhrpark/logic.js
 // Clause 419 ② et ③ (07.10.2026) : la Schicht du jour proposee, le Mitarbeiter
 // confirme ; hors planning, une liste fermee de motifs, « Sonstiges » avec un mot.
 import { FAHRT_MOTIVE, motivInfo, motivDerAnfrage, schichtDesTages } from "../verbrauchSchaetzung.js";
-import { heuteIso } from "../../../lib/dates.js";
-import { bestaetigungsZiel, NICHT_BESTAETIGT_FEHLER } from "../bestaetigungsZiel.js";
-import { kmOffenText } from "../kmOffen.js";
-import { anfrageQuittung } from "../offlineWartend.js";
-import { istOffline } from "../freigabeQuittung.js";
+import { heuteIso } from "../../../lib/dates.js"; import { bestaetigungsZiel, NICHT_BESTAETIGT_FEHLER } from "../bestaetigungsZiel.js"; import { kmOffenText } from "../kmOffen.js"; import { anfrageQuittung } from "../offlineWartend.js"; import { istOffline } from "../freigabeQuittung.js";
 import { IC } from "../../ma-design/icons.jsx";
 // Icône de la palette (jeu IC de ma-design), taille --mx-ic-m, écart --sp-1 — plus d'emoji (charte premium R4).
 const KfIc = ({ n }) => <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: "var(--mx-ic-m, 1.125em)", height: "var(--mx-ic-m, 1.125em)", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", flex: "none", verticalAlign: "middle", marginRight: "var(--sp-1)" }} dangerouslySetInnerHTML={{ __html: IC[n] || "" }} />;

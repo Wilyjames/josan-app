@@ -4,8 +4,7 @@
 //  la transaction (photo + montant saisi + OCR-Vorschlag lazy).
 //  Les DEUX montants (Vorschlag / freigegeben) restent visibles.
 // ============================================================
-import { useRef, useState } from "react";
-import { WARTET_AUF_NETZ } from "../offlineWartend.js";   // BA-05 E2E hors ligne
+import { useRef, useState } from "react"; import { WARTET_AUF_NETZ } from "../offlineWartend.js";   // BA-05 E2E hors ligne
 import { tt } from "../../../i18n.js";
 // n°310 (famille (ii), Wortlaut 162) : une seule autorite pour le mot
 // du verrou — roles.js l. 400-402.
