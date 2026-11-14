@@ -17,7 +17,7 @@
 //  P93, couvert par LN-ORDRE W6 (décision M3 14.11 16:13Z).
 //  Fiches : docs/schalter/<clé>.md.
 // ============================================================
-import { schalterAn } from "../../data/backendFlag.js";
+import { schalterAn } from "../schalterKarte.js";   // lecteur pur de la carte (relecture a2-droits ③) : aucun import de data/backendFlag.js
 
 export const LN_POSTFACH_TAFEL_SCHALTER = "ln:postfach_tafel";
 export const LN_PAPIER_PRUEFEN_SCHALTER = "ln:papier_pruefen";
