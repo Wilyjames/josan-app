@@ -4,7 +4,7 @@
 //  CE QU'ELLE MESURE. `aktionenFuer` (src/modules/notifications/logic.js) pour
 //  16 types d'avis × 4 états de cible (ziel ABSENT, COMPLET, PARTIEL, objet
 //  VIDE) × 2 modes (normal, `nurAnsicht`) = 128 lignes, une par cas, sous la
-//  for« type | état du ziel | mode | kind:key,… ».
+//  forme « type | état du ziel | mode | kind:key,… ».
 //
 //  POURQUOI 128 ET PAS UN CAS. Une retouche de `aktionenFuer` se juge sur ce
 //  qu'elle NE change pas. Lire le diff dit l'intention ; ce balayage dit le
