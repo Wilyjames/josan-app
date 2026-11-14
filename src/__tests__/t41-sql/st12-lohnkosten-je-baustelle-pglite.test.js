@@ -13,7 +13,12 @@ import process from "node:process";
 import { describe, it, expect, beforeAll } from "vitest";
 import { weltAufbauen, als, SPALTEN } from "../m2-s-droits/_welt.js";
 
-const ST12 = fs.readFileSync(path.join(process.cwd(), "supabase", "vorschlaege", "t41_st12_lohnkosten_je_baustelle.sql"), "utf8");
+// Une fois numéroté par A.mig (supabase/migrations/<n°>_t41_st12_lohnkosten_je_baustelle.sql), le banc lit CE fichier et le
+// retire du monde de départ : l'« avant » reste l'avant, le fichier joué reste celui qui part.
+const ST12_POSE = fs.readdirSync(path.join(process.cwd(), "supabase", "migrations")).filter((f) => f.endsWith("_t41_st12_lohnkosten_je_baustelle.sql"));
+const ST12 = fs.readFileSync(ST12_POSE.length === 1
+  ? path.join(process.cwd(), "supabase", "migrations", ST12_POSE[0])
+  : path.join(process.cwd(), "supabase", "vorschlaege", "t41_st12_lohnkosten_je_baustelle.sql"), "utf8");
 const SCHALTER = "statistik:lohnkosten_server";
 const FOTO = {
   "2026-10": { "VT2609-A Mannheim": 1072020, "VT2609-B Speyer": 50000.4, "#ohneBaustelle:abwesenheit": 15600, _ts: "2026-10-31T10:00:00Z", _koepfe: { x: 1 }, kaputt: "abc" },
@@ -43,7 +48,7 @@ async function matrix() {
 }
 
 beforeAll(async () => {
-  db = await weltAufbauen();
+  db = await weltAufbauen({ ohne: ST12_POSE });
   await setzeFoto("state:lohnkosten", JSON.stringify(FOTO));
   await setzeFoto("demo:state:lohnkosten", JSON.stringify(DEMO));
   await db.exec(ST12); await db.exec(ST12);

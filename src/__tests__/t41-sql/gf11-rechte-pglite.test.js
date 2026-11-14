@@ -11,8 +11,12 @@ import process from "node:process";
 import { describe, it, expect, beforeAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../m2-s-droits/_welt.js";
 
-const lies = (n) => fs.readFileSync(path.join(process.cwd(), "supabase", "vorschlaege", n), "utf8");
-const GF11 = lies("t41_gf11_reparatur_freigabe_recht.sql");
+// Une fois numéroté par A.mig (supabase/migrations/<n°>_t41_gf11_reparatur_freigabe_recht.sql), le banc lit CE fichier et le
+// retire du monde de départ : l'« avant » reste l'avant, le fichier joué reste celui qui part.
+const GF11_POSE = fs.readdirSync(path.join(process.cwd(), "supabase", "migrations")).filter((f) => f.endsWith("_t41_gf11_reparatur_freigabe_recht.sql"));
+const GF11 = fs.readFileSync(GF11_POSE.length === 1
+  ? path.join(process.cwd(), "supabase", "migrations", GF11_POSE[0])
+  : path.join(process.cwd(), "supabase", "vorschlaege", "t41_gf11_reparatur_freigabe_recht.sql"), "utf8");
 let db;
 const M = {};
 const perms = async () => (await db.query("select rolle::text r, permission p from public.role_permissions order by 1, 2")).rows;
@@ -28,7 +32,7 @@ async function darf(wer, recht) {
 const ohne = (rows, recht) => rows.filter((r) => r.recht !== recht && r.p !== recht);
 
 beforeAll(async () => {
-  db = await weltAufbauen();
+  db = await weltAufbauen({ ohne: GF11_POSE });
   M.perm0 = await perms();
   M.gf0 = await zeile("sonder.reparatur_freigeben");
   M.darf0 = { chefin: await darf("chefin", "sonder.reparatur_freigeben") };

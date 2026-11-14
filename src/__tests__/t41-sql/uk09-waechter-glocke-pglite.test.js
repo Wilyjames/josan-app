@@ -12,7 +12,12 @@ import process from "node:process";
 import { describe, it, expect, beforeAll } from "vitest";
 import { weltAufbauen, KONTEN, als, code } from "../m2-s-droits/_welt.js";
 
-const UK09 = fs.readFileSync(path.join(process.cwd(), "supabase", "vorschlaege", "t41_uk09_waechter_glocke_nur_mit_recht.sql"), "utf8");
+// Une fois numéroté par A.mig (supabase/migrations/<n°>_t41_uk09_waechter_glocke_nur_mit_recht.sql), le banc lit CE fichier et le
+// retire du monde de départ : l'« avant » reste l'avant, le fichier joué reste celui qui part.
+const UK09_POSE = fs.readdirSync(path.join(process.cwd(), "supabase", "migrations")).filter((f) => f.endsWith("_t41_uk09_waechter_glocke_nur_mit_recht.sql"));
+const UK09 = fs.readFileSync(UK09_POSE.length === 1
+  ? path.join(process.cwd(), "supabase", "migrations", UK09_POSE[0])
+  : path.join(process.cwd(), "supabase", "vorschlaege", "t41_uk09_waechter_glocke_nur_mit_recht.sql"), "utf8");
 const SCHALTER = "waechter:glocke_nur_mit_recht";
 let db;
 const M = {};
@@ -65,7 +70,7 @@ async function szenario() {
 }
 
 beforeAll(async () => {
-  db = await weltAufbauen();
+  db = await weltAufbauen({ ohne: UK09_POSE });
   M.ohne = await szenario();          // avant le fichier
   await db.exec(UK09); await db.exec(UK09);
   M.aus = await szenario();           // fichier posé, clé absente
