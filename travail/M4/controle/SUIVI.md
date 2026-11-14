@@ -1150,3 +1150,12 @@ Sondes serveur prod rejouées par M4 09:4xZ : 10/10 (APRES_38 77/77, REGISTRE 24
 - (c) nav37 : attendu.
 - M4 v04w : A23/A24 → lnp3 RATIFIÉ ; D16 = lecture (a) ; mesure prod par M6, comptes seuls.
 - VW-02 (41) : m5/t41-vw02-1114@5183bb50fb + a2-droits m4/t41-vw02-medizinsicht-1114@f1d7a6761a ; VW-18 m5/t41-vw18-1114@6741ea44c8 + T41/VW-18.txt → à contrôler.
+
+## 2026-11-14T21:29:44Z — passe 21:28Z (M6.CTRL)
+- Arrêt M6 (hotfix absent du gel) LEVÉ par M4 21:25Z. Vérifié par commande : `git cherry gel40 fd7fe7b181 fe28c08b14` → les 4 commits hotfix « − » (équivalent présent). gel 39 fe28c08b14 ⊂ gel 40. origin/m4/hotfix-1114-dispo-fein = fd7fe7b181 = le seul front posé en prod depuis le gel 39 (VERROU : seule ligne front prod). → AUCUN autre commit de prod ne manque au gel 40.
+- Règle ajoutée : présence d'un commit = patch-id (git cherry) ou « cherry picked from », jamais l'ascendance seule.
+- Tête du gel 40 inchangée @5fc8653fd6. M6 : --check echtzeitKarte « aktuell », WORTLAUT = horodatage seul → rien à régénérer.
+- E66 v4 (ASM-40) : +25 bancs navigateur (NAVIGATEUR 207 l.) ; aucun dans la ferme 40 → « 0 neuf » inchangé.
+- CONFORMES (→ ASM-41-42) : A24 m3/t42e-lnp3-1114@3b60e577d7 (SQL : 0 mot d'écriture ; banc 5/5 ; E64 0) ; VW-02 m5/t41-vw02-1114@5183bb50fb (E64 0, 0 assertion retirée, contient une fusion du candidat : ne prendre que les commits) + a2-droits m4/t41-vw02-medizinsicht-1114@f1d7a6761a (2 lignes 1↔1) ; VW-18 m5/t41-vw18-1114@6741ea44c8 (3 assertions REMPLACÉES 1↔1 par la forme urlaubMaKonto ; règle de pose : avec P37 et T41/VW-18.txt ensemble) ; ST-22 T42 styles.js l.3345 (ancienne ligne IDENTIQUE au 42 @79373459bd, 21440 l.).
+- ST-21 : ne pas poser (décision M4 attendue). Épingle ⑨ sim5 : réglée à la pose par l'ASM (compte mesuré, pas une borne relevée).
+- Verrou staging 40 : attend le RENDU nav37 sur 5fc8653fd6.
