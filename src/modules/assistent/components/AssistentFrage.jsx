@@ -26,7 +26,7 @@
 //  voix vivent sur l'appareil (`gedaechtnis.js`, `stimme.js`), jamais envoyés.
 // ============================================================
 import { useEffect, useInsertionEffect, useRef, useState } from "react"; import { zieleStilEinsetzen } from "../../smart/zieleStil.js";   /* 12.11 : cibles ≥ 44 px en tactile (smart.ziele_44, AUS : rien) */ import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";
-import { relaisStellen } from "../../smart/relaisRepository.js";   // SMART CH4 (12.11)
+import { relaisStellen } from "../../smart/relaisRepository.js"; import KiSchalter from "../../smart/components/KiSchalter.jsx";   // SMART CH4 (12.11) ; KiSchalter : SMART bouton « Assistent KI » (train 37, même ligne : ce fichier est cité par numéro, liens ⑦) — smart.ki_knopf + sonder.josan_ki ; AUS : rien
 import { tt, ttFor, activeLocale } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-008 (04.11.2026)
 import { frageStellen, frageSchluessel, FRAGEN, ansichtFuerFrage, woerterDerWelt } from "../../../lib/assistent/faktenraum.js"; import { platzhalterFrageId } from "../platzhalter.js";   // BA-07 F2 (ligne existante)
 // Wortlaut 456 ④ et Wortlaut 455 lot C (08.10.2026) — les ordres appelés
@@ -38,7 +38,7 @@ import {
   dauerauftraegeLesen, dauerauftragNeu, dauerauftragMerken, dauerauftragSetzen, dauerauftragGetan,
 } from "../../../lib/assistent/dauerauftraege.js";
 import AuftragKarte from "./AuftragKarte.jsx";
-import { handelnAn, handelnBefehl, entwurfMerken, entwurfSchliessen, entwurfNachLauf } from "../handeln.js";   // SMART JA5 (12.11) : agir avec oui — brouillon, contrôles, « wartet auf Ja » (josan.handeln ; AUS : rien)
+import { handelnAn, handelnBefehl, entwurfMerken, entwurfSchliessen, antragArtenAn, entwurfNachLauf } from "../handeln.js";   // SMART JA5 (12.11) : agir avec oui — brouillon, contrôles, « wartet auf Ja » (josan.handeln ; AUS : rien)
 import HeuteReiter from "./HeuteReiter.jsx";
 // SMART §7.3 (07.10.2026) — le relais entre profils, et le livre qui l'envoie.
 import { relaisVorschlagen, relaisAlsAuftrag, istRelaisAntwort } from "../../../lib/assistent/staffelstab.js";
@@ -468,7 +468,7 @@ export default function AssistentFrage({
     // Wortlaut 456 ④ — UNE PHRASE QUI N'EST PAS UNE QUESTION PEUT ÊTRE UN ORDRE.
     // Le Faktenraum garde la priorité ; sinon le catalogue des ordres la lit, et
     // l'ordre attend son oui dans le fil, avec son aperçu.
-    const befehl = auftragAusSatz(q, { erkannt: !!e.erkannt, tueren, woerter: woerterDerWelt(w0), jetzt: (jetzt || new Date()).toISOString() });
+    const befehl = auftragAusSatz(q, { erkannt: !!e.erkannt, tueren, woerter: woerterDerWelt(w0), jetzt: (jetzt || new Date()).toISOString(), ...(antragArtenAn() ? { zusatz: ["antrag"] } : {}) });   // G3 : Krank et Material derrière josan.antrag_arten
     if (befehl) {
       zaehler.current += 1;
       const eintragB = { id: `a${zaehler.current}`, text: kiSatz ? kiSatz.frage : q, befehl, stand: "offen", dauerId, zeit: (jetzt || new Date()).toISOString(), ...(kiSatz ? { kiSatz: kiSatz.satz } : {}) };
@@ -717,7 +717,7 @@ export default function AssistentFrage({
       ) : (
         <label className="lbl" htmlFor="assistent-eingabe">{tt("Frage an Josan")}</label>
       )}
-      {maModus ? <MaVers jetzt={jetzt} /> : null}
+      {maModus ? <MaVers jetzt={jetzt} /> : null}{gross ? <KiSchalter drole={kontext && kontext.drole} /> : null}{/* train 37 : même ligne (liens ⑦, lignes citées par numéro) */}
 
       {gross ? (
         <nav className="ja-reiter" data-anker="assistent.reiter">

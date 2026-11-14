@@ -34,6 +34,7 @@ describe("HOTFIX Kraftstoff › Adressen — le champ suit baustellen.adresse_be
     expect(geschrieben).toEqual([["T", "Neue Str. 9, 12345 Ort"]]);
   });
   it("la section dit le verrou à qui n'a pas le droit", () => {
-    expect(zeile('data-anker="kraftstoff-adressen.nur-lesen"')).toContain("!darfBaustellenAdresseBearbeiten(drole)&&");
+    // RÉÉCRIT ET DÉCLARÉ (Q6, 12.11, A.chef-uniques) : « && » devient « ? … : » — la branche « sinon » porte « Freigegeben für dich » ; le motif reste le même, pour la même condition.
+    expect(zeile('data-anker="kraftstoff-adressen.nur-lesen"')).toContain("!darfBaustellenAdresseBearbeiten(drole)?");
   });
 });

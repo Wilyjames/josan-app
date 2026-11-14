@@ -16,7 +16,7 @@ import { KAT_LABEL } from "../kostenKategorien.js"; import { fahrzeugHerkunftTex
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
-import { tt, activeLocale } from "../../../i18n.js";
+import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { buildGeld } from "../../../lib/geld.js"; import { useLohnPforte } from "../lohnPforte.js";   // LAUF 4 · R2
 // n°108 : les Nachträge GENEHMIGT remontent chez le Statistiker — le pont.
@@ -1373,15 +1373,15 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
                     <tr data-anker="pm-rentabilitaet" data-such-key={"baustelle:" + r.baustelle} key={r.baustelle} className={r.defizit ? "st-neg" : ""}>
                       <td data-lbl={tt("Baustelle")}><b>{r.baustelle}</b></td>
                       <td className="muted" data-lbl={tt("Kunde")}>{r.kunde || "—"}</td>
-                      <td className="r tnum" data-lbl={tt("Erlös")}>{eur(r.erloes)}</td>
+                      <td className="r tnum" data-lbl={tt("Erlös")} data-anker="chefin-rentab-defizit" data-id={r.baustelle} data-wert="erloes">{eur(r.erloes)}</td>
                       <td className="r tnum" data-lbl={tt("Lohn")} title={lohnUnbekannt ? tt("Die Lohndaten stehen diesem Profil nicht zur Verfügung — der Wert ist unbekannt, nicht null.") : undefined}>{lohnUnbekannt ? tt(LOHN_NICHT_SICHTBAR) : eur(r.lohn)}{!lohnUnbekannt && r.kleineGruppe ? <span className="muted" data-testid="renta-kleine-gruppe" title={tt(KLEINE_GRUPPE_HINWEIS)}> ⚠</span> : null}</td>
                       <td className="r tnum" data-lbl={tt("Kraftstoff")}>{herkunftKnopf(r, "kraftstoff")}</td>
                       <td className="r tnum" data-lbl={tt("Material")}>{eur(r.material)}</td>
                       <td className="r tnum" data-lbl={tt("Unterkunft")}>{herkunftKnopf(r, "unterkunft")}</td>
                       <td className="r tnum" data-lbl={tt("Sonstige")}>{herkunftKnopf(r, "sonstige")}</td>
                       <td className="r tnum muted" data-lbl={tt("Pauschal-Umlage")}>{eur(r.pauschalUmlage)}</td>
-                      <td className="r tnum" data-lbl={tt("Kosten")}>{eur(r.kosten)}{lohnUnbekannt ? " *" : ""}</td>
-                      <td data-lbl={tt("Gewinn")} className={"r tnum " + (r.gewinn < 0 ? "st-rot" : "st-gruen")}>
+                      <td className="r tnum" data-lbl={tt("Kosten")} data-anker="chefin-rentab-defizit" data-id={r.baustelle} data-wert="kosten">{eur(r.kosten)}{lohnUnbekannt ? " *" : ""}</td>
+                      <td data-lbl={tt("Gewinn")} className={"r tnum " + (r.gewinn < 0 ? "st-rot" : "st-gruen")} data-anker="chefin-rentab-defizit" data-id={r.baustelle} data-wert="gewinn">
                         <b>{r.gewinn >= 0 ? "▲ " : "▼ "}{eur(r.gewinn)}{lohnUnbekannt ? " *" : ""}</b></td>
                       <td className="r tnum" data-lbl={tt("Marge")}>{prozent(r.marge)}{lohnUnbekannt && r.marge != null ? " *" : ""}</td>
                       <td className="r">
@@ -2075,7 +2075,7 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
   // SUCHE-MODULE L4 : la MÊME liste de Zuordnung que l'écran (ZuordnungTab), et la recherche des quatre écrans du Controlling.
   const suchZuordnung = useMemo(() => { const ein = allEinsaetze(data); const bs = [...new Set(ein.map((e) => `${clean(e.baustelle)}|${clean(e.anr)}`))].map((k) => { const [baustelle, anr] = k.split("|"); return { baustelle, anr }; }).filter((b) => b.baustelle && b.baustelle !== "—"); return kostenZuordnungListe({ kostenPositionen: unterkunftBelegungenAufloesen(st.alleKosten, ein), decisions: st.zuordnungen, einstellungen: st.einstellungen, baustellen: bs }); }, [st.alleKosten, st.zuordnungen, st.einstellungen, data]);
   const suchQuellen = useMemo(() => controllingSuchQuellen({ zeilen: rentab.res && rentab.res.zeilen, zuordnung: suchZuordnung, eigeneKosten: st.eigeneKosten, label: { kosten: kostenPositionLabel, kategorie: kostenKategorieLabel, status: (x) => tt(zuordnungStatusInfo(x).label) }, oeffnen: (zielView, k) => zuSchirm(zielView, k, { aktuelleView: view }), ohneLohn: !!(rentab.lohnDatenFehlen && !rentab.ausAgregat) }), [rentab.res, rentab.lohnDatenFehlen, rentab.ausAgregat, suchZuordnung, st.eigeneKosten, view]);
-  const suchKopf = <SucheKopf modulId="controlling" quellen={suchQuellen} views={["statzuord", "rentab", "statkosten", "defizit"]} view={view} label={tt("Controlling durchsuchen")} platzhalter={tt("Baustelle, Kunde, Kostenposition oder Vorschlag suchen")} kurz={tt("Controlling durchsuchen")} />;
+  const suchKopf = <><ZentraleKopf anker="controlling-zentrale" titel="Controlling" /><SucheKopf modulId="controlling" quellen={suchQuellen} views={["statzuord", "rentab", "statkosten", "defizit"]} view={view} label={tt("Controlling durchsuchen")} platzhalter={tt("Baustelle, Kunde, Kostenposition oder Vorschlag suchen")} kurz={tt("Controlling durchsuchen")} /></>;
 
   // 05.09.2026, langue de design §7 — UN CONTENU DE FORME CONNUE CHARGE EN
   // SQUELETTE. L'ecran qui arrive est toujours le meme : un en-tete, une
