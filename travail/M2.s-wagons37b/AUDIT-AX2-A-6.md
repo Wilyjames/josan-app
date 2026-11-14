@@ -1,0 +1,48 @@
+# AUDIT-AX2-A-6 — axe 2, paquet AX2-A-6 (590 messages, liste travail/M5/ax2/AX2-A-6.txt)
+Fenêtre : M2.s-wagons37b. LECTURE SEULE. Référence : origin/coord/train-ecrans-5 @86cba9abef (« prod »).
+Méthode : DEMANDE, VERDICT, URGENT, JETON, BLOQUE lus en entier ; RENDU/INFO par le sujet, puis le corps quand il porte un ordre ou un défaut. Preuve = git grep / git show sur 86cba9abef ; « ancêtre » = git merge-base --is-ancestor <tête> 86cba9abef.
+Ordre de conduite (synchro, archivage, accusés) : écrit « CONDUITE », sans code attendu, donc ni EN PROD ni PAS EN PROD.
+Migrations : « dans l'arbre » = fichier supabase/migrations/<numéro>_… présent dans 86cba9abef.
+
+## Avancement
+- 05:50Z : 25 / 144 messages prioritaires lus (ordre chronologique) ; RENDU/INFO à suivre.
+
+## Lignes
+| source | date | qui | ce qui était demandé | EN PROD / PAS EN PROD |
+|---|---|---|---|---|
+| …z58c, …5wbn, …nivc | 11.11 10:59–11:40Z | coordinateur (A) | l-storage @d5986d3422 : codes nus des bancs voisins et lecteurs de storage.js, rejoués sur l'arbre fusionné | EN PROD : tête d5986d3422 ancêtre de la prod |
+| …y0tj | 11.11 14:17Z | coordinateur (A.chef-lib) | deckung.js:220 : un titre ne doit plus être jugé par sous-chaîne (LF dans HELFER) ; même règle dans planungsAssistent | EN PROD : src/lib/pflichten/deckung.js:221 appelle scheinTitelPasst (src/lib/pflichten/scheinTitel.js:21) |
+| …y4qx | 11.11 14:36Z | coordinateur (M2) | HOTFIX NAV : entrées de nav à 44 px minimum à toutes les hauteurs, défilement si besoin | EN PROD : src/styles/refonte/side.js:19 (« chaque cible garde ses 44 px ») ; banc src/__tests__/hotfix-nav-1111/seitenleiste-verteilt.test.js:52 |
+| …yhtj | 11.11 14:42Z | coordinateur (A.chef-lib) | D-2 : candidat unique relié seulement si tous les mots du classeur sont dans la fiche | EN PROD : src/lib/dispo/wocheErsetzenPlan.js:356 (alleWoerter, défini l.340) |
+| …zbsb | 11.11 14:54Z | coordinateur (A.chef-lib) | n°39/41 : refus « schon_unterwegs » sous un interrupteur AUS commun schon_unterwegs_streng, fiche docs/schalter, bancs AUS/AN | PAS EN PROD pour l'interrupteur : le refus est en prod sans interrupteur (src/lib/dokument/kontrolleErfassenTuer.js:81) ; « schon_unterwegs_streng » absent de src et de docs/schalter (jamais écrit) |
+| …zbsb | 11.11 14:54Z | coordinateur (A.chef-lib) | anrOffen ouvert, attribution = premier retour, codes non unifiés : constats au RAPPORT | CONDUITE (constats, aucun code attendu) |
+| …xst1 | 11.11 16:25Z | propriétaire (relayé par A) | SYNC générale : état de chaque coordinateur sous 15 min ; toute branche fusionne fe43e3832f | CONDUITE |
+| …jwrh | 11.11 16:35Z | coordinateur (A) | 32b : 423210 levée, 424100 pose séparée, rev-verlauf et s-chantier-3 OUI | EN PROD : supabase/migrations/20261111423210_s_komm_chat_tabellen_schutz.sql, 20261111424100_m2_droits_konto_vor_anfrage.sql, 20261111304000_rev_verlauf_h1_lohnsatz_maske_helfer.sql … 304300, 20261111421970_s_chantier_datei_segmente.sql dans l'arbre |
+| …jwrh, …qfej | 11.11 16:35Z, 18:24Z | coordinateur (A) | NE PAS POSER 109000, 030100, 420400, 421500 | PAS EN PROD pour 030100 (aucun 20261111030100 dans l'arbre). ÉCART à trancher : 20261111109000_geld_sicht_rechte.sql, 20261111420400_s_paie_09_pfad_ohne_linear.sql, 20261111421500_s_chantier_spiegel_lesen_wie_kv_schalter.sql sont DANS l'arbre de prod (absents de supabase/baseline/manifest-produktion.json) |
+| …ajca | 11.11 18:05Z | propriétaire (relayé par A) | ZÉRO ERREUR en prod : inventaire complet des rouges, un propriétaire par rouge, aucun rouge « connu » accepté | CONDUITE (règle) ; inventaire sur a/inventaire-zero-32b-1111 |
+| …rnsa, …ywe2 | 11.11 18:00Z | coordinateur (A), M2.chef-serveur | hotfix-0611-rpc-woche ④ : schicht_bestaetigen sur Schicht cachée refusé en 42501 (migration réservée 424500) | EN PROD : banc corrigé, tête m2/zero-schicht-bestaetigen-1111 @728df24421 ancêtre de la prod ; src/modules/einsatzsteuerung/__tests__/hotfix-0611-rpc-woche-pglite.test.js:45-47 (④ sur semaine future) ; aucune migration 424500 (le serveur n'avait pas changé) |
+| …rnsa | 11.11 18:00Z | coordinateur (A) | 8 autres rouges de prod tranche 1 (wortlaut-459, p021-f4-3, r02, s-index-16, sceaux-morts, checkin-nachtschicht, poseur-team-aufgabe, r5-p001-2) | voir lignes par rouge plus bas (en cours de vérification) |
+| …pk7e, …vckg | 11.11 18:06Z | coordinateur (A, A.chef-lib) | 55 refus « permission denied » en prod : aucune lecture vouée au refus, un banc par lecteur | EN PROD : garde de session src/lib/rechte.js:131, src/data/backendFlag.js:177, src/data/repositories/planung.js:636 et :1823, src/data/sitzungsPoll.js:89 (L-REFUS) |
+| …mz7m | 11.11 18:21Z | coordinateur (A.chef-lib) | P100-06 : chunkFehler.js exporte chunkFehlerArt (cherry-pick 7d72ceb85a) | EN PROD : banc src/__tests__/parcours-100-1111/p100-offline-neu-laden-verliert-app-nicht.test.js:49 (ex-.rouge, vert) |
+| …mz7m | 11.11 18:21Z | coordinateur (A.chef-lib) | P100-10 : la loupe trouve « Papierkorb » (dokumente) et « Einstellungen/Profil/Passwort » (konto) | EN PROD : src/lib/globalSuche.js:139 |
+| …qfej | 11.11 18:24Z | coordinateur (A) | TRAIN 33 : 107000/107100, 307000, 420900, 422100, 422300, 422400, 424100+424110, 430000, interrupteurs AUS | EN PROD : supabase/migrations/20261111107000_lot_g_nummer_ziehen.sql, 107100, 307000, 420900, 422100, 422300, 422400, 424110, 430000 dans l'arbre. PAS EN PROD : 20261111303000 (aucun fichier de ce numéro) |
+| …qfej | 11.11 18:24Z | coordinateur (A) | JAMAIS 421910/421920/421940/421960, 422000/422200, 426100 ; lot_d 104000 corrigé avant le 33 | EN PROD conforme : aucun 421910, 426100 dans l'arbre ; 20261111104000_lot_d_feld_merge_kern.sql et 104200 dans l'arbre |
+| …ho0o | 11.11 18:52Z | coordinateur (A.chef-lib) | verwaltung-persistenz ③ : citation de storage.js transposée au texte nouveau | EN PROD : src/lib/__tests__/verwaltung-persistenz-die-lesung-die-nie-antwortete.test.js:192 |
+| …ho0o | 11.11 18:52Z | coordinateur (A.chef-lib) | r02 « SAIN » : prouver que gesteZurueck ne rejette jamais, puis transposer le littéral | EN PROD : src/modules/lohn/__tests__/agenten-r02-schirm-panne-und-tastenschlag.test.js:123-126 |
+| …7exg | 11.11 19:06Z | coordinateur (A.chef-lib) | P040-02 : la loupe ne montre plus les factures sans droit, interrupteur suche:rechnungen_nur_recht AUS | EN PROD : docs/schalter/suche-rechnungen_nur_recht.md ; constante dans src/lib/globalSuche.js (RAPPORT-a-l-zero-1111.md:59) |
+| …7exg | 11.11 19:06Z | coordinateur (A.chef-lib) | 031-F2 paie : Uhrzeit à la minute impossible refusée (cherry-pick 0506a4de31) | EN PROD : src/__tests__/preuves-1111/p031-uhrzeit-minute-unmoeglich.test.js:1 (vert, sous lohn_revue_lib) |
+| …7exg, …jw1x | 11.11 19:06Z, 19:18Z | coordinateur (A.chef-lib) | P028-1 / P083-F1 : « Öffnen und zeigen » ouvre vraiment l'écran | EN PROD : src/lib/assistent/auftragKatalog.js:206 |
+| …jw1x | 11.11 19:18Z | coordinateur (A.chef-lib) | P083-F2 : « Kraftstoff auffällig ? » ne reçoit plus les heures du plan | EN PROD : src/lib/assistent/fachfragen.js:189 |
+| …jw1x | 11.11 19:18Z | coordinateur (A.chef-lib) | 060-F3 : montant et état d'une facture manuelle cachés sans finanzen/ln, même interrupteur | EN PROD : src/lib/globalSuche.js:275 (rechnungenLesbar garde la ligne :282) |
+| …jw1x | 11.11 19:18Z | coordinateur (A.chef-lib) | P098-5 : question DATEV sans danger (gefahr:false) | EN PROD : src/lib/datevPersonalnr.js:121-122 |
+| …6lp6 | 11.11 19:06Z | coordinateur (A.chef-lib) | ext21 papierkorb ⑧ rendu déterministe (témoin compté) | PAS EN PROD : src/__tests__/ext21/papierkorb-pglite.test.js:335-355 juge encore le temps (dSetzen < 30) ; le travail est sur a/l-revue-b-1111 (0b19f8ea76), tête 4751b27e6e non ancêtre |
+| …6lp6 | 11.11 19:06Z | coordinateur (A.chef-lib) | PR-verw-l-04 : au démarrage, Fuhrpark/Kraftstoff ne relisent plus tout state:dokumente (8 Mo) | PAS EN PROD : aucune trace « verw-l-04 » dans src ; banc de mesure sur a/l-revue-b-1111 (184ebf276d) |
+| …6lp6 | 11.11 19:06Z | coordinateur (A.chef-lib) | retrait de la copie passwortFehlerText (kontenFehler.js) | PAS EN PROD : la copie reste à src/lib/kontenFehler.js:162 (sans appelant hors bancs ; App.jsx:3606 passe par fehlerKlartext) ; retrait sur a/l-revue-b-1111 (4751b27e6e) |
+| …1lxf | 11.11 19:31Z | coordinateur (A.chef-lib) | P037-F6 : « Alle Mitarbeiter-Nachrichten gelesen » / « Mitarbeiter-Nachrichten beantworten » | EN PROD : src/lib/smart/startTag.js:160 |
+| …57v0 | 11.11 19:43Z | coordinateur (A.chef-lib) | P002-5 : « LN entfernen » : l'entrée et le fichier partent ensemble | EN PROD : src/lib/files.js:330 (P002-5) et :203 |
+| …glyh | 11.11 19:43Z | coordinateur (A.chef-lib) | 020-F3 : la loupe cherche dans le Ressort de la barre latérale | EN PROD : src/lib/globalSuche.js:27 et :178 |
+| …glyh | 11.11 19:43Z | coordinateur (A.chef-lib) | P008-3 : clé conf de demoData écrite par namensSchluessel | EN PROD : src/lib/demoData.js:274 |
+| …ic9u | 11.11 19:55Z | coordinateur (A.chef-lib) | P100-11 : fehlerKlartext lit error.code avant le texte | EN PROD : src/lib/fehlerKlartext.js:211 |
+| …ic9u | 11.11 19:55Z | coordinateur (A.chef-lib) | PR-ma-f-04 : contraste de #00a884 porté à 4,5:1 | EN PROD : src/lib/komm12-ma-premium.css:192 (L-REFUS-3 · PR-ma-f-04, texte sur --wa-knopf-tx #008069, l.137) |
+| …ic9u | 11.11 19:55Z | coordinateur (A.chef-lib) | PR-lohn-l-01 3e cas : appelants de Lohn via allEinsaetzeGemerkt | EN PROD : banc src/__tests__/l-woche-1111/pr-lohn-l-01-alleinsaetze-gemerkt.test.js:16 |
+| …uccv | 11.11 20:58Z | propriétaire (relayé par A) | SYNCHRO + ARCHIVAGE de toute fenêtre sans tâche | CONDUITE |
