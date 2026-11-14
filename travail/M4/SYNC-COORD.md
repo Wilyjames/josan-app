@@ -217,3 +217,10 @@ Décidé (DECISIONS 13:54–13:55Z) : GF-04 oui (onglets de gfcockpit) ; G4 form
 Prod err24 : 0 ligne.
 À RÉPARTIR AUX FENÊTRES M4 : envoyé à CTRL (DIAG, PERF, VERLAUF, RAPPELS, nav37, SOCLE) et directement à ASM-41-42 (ordre SQL).
 PROCHAINE ÉTAPE : OK paie de ba04-8 → push du gel ; kontrollen corrigé ; liens régénéré ; gel figé.
+
+## 14:01Z — synchro des coordinateurs (M4 + M5)
+GEL 39 poussé @48b0970094 (+ ba04-8 ; OK paie, CTRL conforme). Restent : kontrollen (DIAG, 4 corrections, relancé deux fois par CTRL), puis liens régénéré.
+Décidé : R1 krank direct → TROUS haute ; 5C-R2 ordre gardé + sha E1 recalé une fois ; KS-04 sans domaine neuf accepté.
+Prod err24 : 0 ligne. 40 @89e4a4286a avec sa SQL ; 41 @3854cb20b2 ; 42 @9625170254.
+À RÉPARTIR AUX FENÊTRES M4 : nav37 → écrans GF-21, GF-07/08, KS-04 ; DIAG → kontrollen en priorité absolue.
+PROCHAINE ÉTAPE : kontrollen → liens → contrôle CTRL → « gel 39 = ».
