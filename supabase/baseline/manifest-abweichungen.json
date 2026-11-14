@@ -1589,6 +1589,10 @@
     ],
     "20261113433650": [
       "koerper:app_state_ma_verborgen(p_key text)"
+    ],
+    "20261113433630": [
+      "koerper:ks_beleg_mahnungen_fuehren()",
+      "koerper:uk_bedarf_fuehren()"
     ]
   },
   "jamais": {
