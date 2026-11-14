@@ -647,7 +647,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
               <span>Bei mir</span>
               <b>{[meins.name, meins.modell].filter(Boolean).join(" · ") || meins.kennzeichen}</b>
               <span>Kennzeichen</span>
-              <b>{meins.kennzeichen || "—"}</b>
+              <b className="mx-plak">{meins.kennzeichen || "—"}</b>   {/* P104 (ORDRES-LOT-17 l.115) : une plaque ne se coupe pas au trait d'union */}
               {tuev && <><span>{tt(tuev.text)}</span><b>{dateLabel(tuev.datum)}</b></>}
             </div>
             {maAdacText(meins, dateLabel) && <p className="mx-hint2" data-anker="ma-fz-adac">{maAdacText(meins, dateLabel)}</p>}

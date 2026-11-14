@@ -3,6 +3,10 @@
 //  (même manière que PW_STIL, App.jsx:3535), lue par design.klassen-existieren.
 // ============================================================
 export const PROFIL_STIL = `
+/* 14.11.2026 · P104 (ORDRES-LOT-17 l.115, preuves-ma-c1 T2/T3) — UNE PLAQUE NE SE COUPE PAS AU TRAIT D'UNION.
+   « BS-014 » et le Kennzeichen (« GG-JS … ») revenaient à la ligne après le tiret dans Mein Fahrzeug : la
+   valeur qui porte une plaque reçoit .mx-plak et reste d'un seul tenant. Affichage seul, aucune donnée lue. */
+.maapp .mx-kv b.mx-plak{white-space:nowrap}
 /* ============================================================
    PROFIL · les règles de mise en page que la palette n'a pas reprises.
    Source : prototype Mitarbeiter-App, blocs « v19 · Profil » et « v20 · Profil »
